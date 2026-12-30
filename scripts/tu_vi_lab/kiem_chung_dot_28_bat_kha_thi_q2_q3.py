@@ -68,6 +68,7 @@ def _get_12_tu_vi_states() -> dict[int, dict[str, int]]:
 def _scan_table(fn: str, states: dict[int, dict[str, int]]) -> dict:
     rows = json.loads((ROOT / "data/tu_vi" / fn).read_text(encoding="utf-8"))["y"]
     impossibles = []
+    checked_rows = 0
     for r in rows:
         khi = r.get("khi", "")
         if not khi:
@@ -81,6 +82,16 @@ def _scan_table(fn: str, states: dict[int, dict[str, int]]) -> dict:
             )
         if not base_sao:
             continue
+        has_checked_op = any(
+            n == "" and (
+                (m in ("co", "hoi", "khong") and any(s in STAR_VN for s in ds))
+                or m == "chi"
+                or (m == "hoimot" and ds and all(s in STAR_VN for s in ds))
+            )
+            for n, m, ds in dk
+        )
+        if has_checked_op:
+            checked_rows += 1
         ok = False
         for tv in range(12):
             ct = states[tv]
@@ -114,6 +125,8 @@ def _scan_table(fn: str, states: dict[int, dict[str, int]]) -> dict:
                 ok = True
                 break
         if not ok:
+            raw_txt = r.get("viet", r.get("trich", ""))
+            clean_txt = " ".join(str(x) for x in raw_txt) if isinstance(raw_txt, list) else str(raw_txt)
             impossibles.append({
                 "id": r.get("ma", r.get("id")),
                 "sao": r.get("sao"),
@@ -121,11 +134,12 @@ def _scan_table(fn: str, states: dict[int, dict[str, int]]) -> dict:
                 "trang": r.get("trang"),
                 "khi": khi,
                 "han": r.get("han", ""),
-                "text": str(r.get("viet", r.get("trich", "")))[:120],
+                "text": clean_txt.strip(),
             })
     return {
         "file": fn,
         "total_rows": len(rows),
+        "checked_ge1_cond": checked_rows,
         "impossible_count": len(impossibles),
         "impossibles": impossibles,
     }
@@ -144,13 +158,15 @@ def build_report(data: dict) -> str:
         "- **Tệp số liệu gốc:** `docs/nghien-cuu-tu-vi/so-lieu-dot-28-bat-kha-thi-q2-q3.json`.",
         "- **Thái độ học thuật:** Giữ nguyên văn bản cổ và chỉ ra mâu thuẫn hình học bằng chứng minh đồng dư `mod 12`, tôn trọng tác giả cổ nhân (không tự ý xóa dữ liệu cổ tịch).",
         "",
-        f"## 1. Kết quả quét {_vn_int(data['total_rows_scanned'])} luật trên 6 bảng cốt lõi",
+        f"## 1. Kết quả quét {_vn_int(data['total_rows_scanned'])} dòng ({_vn_int(data['total_checked_ge1_cond'])} dòng thực kiểm `≥1` điều kiện) trên 6 bảng cốt lõi",
         "",
-        "| Bảng dữ liệu | Tổng số dòng | Số luật bất khả thi (`0/12` vị trí `Tử Vi`) |",
-        "| --- | ---: | ---: |",
+        "Phạm vi bộ quét chỉ xét ràng buộc cùng cung (`noi == \"\"`) với 5 toán tử thuần hình học 14 chính tinh (`co`, `hoi`, `hoimot` thuần chính tinh, `chi`, `khong`); bộ quét bỏ qua các dòng `khi=\"\"`, dòng thiếu `base_sao` chính tinh, `noi != \"\"`, `tai:`, `sang:/toi:`, `hoa:`, `mot`, `khonghoi`, `it2`, `vcd/cochinh/don/hai`.",
+        "",
+        "| Bảng dữ liệu | Tổng số dòng | Dòng thực kiểm | Số luật bất khả thi (`0/12` vị trí `Tử Vi`) |",
+        "| --- | ---: | ---: | ---: |",
     ]
     for tbl in data["tables"]:
-        lines.append(f"| `{tbl['file']}` | {_vn_int(tbl['total_rows'])} | **{tbl['impossible_count']}** |")
+        lines.append(f"| `{tbl['file']}` | {_vn_int(tbl['total_rows'])} | {_vn_int(tbl['checked_ge1_cond'])} | **{tbl['impossible_count']}** |")
 
     lines += [
         "",
@@ -175,11 +191,11 @@ def build_report(data: dict) -> str:
         "### 3.3. `toan_thu_q3.json #10228` & `#10229` (tr. 131, cung Tử Tức) — Nghi nhầm `Thiên Cơ` ↔ `Thiên Đồng`",
         "- **`#10228`:** `sao=thien_co`, `khi=co:thien_luong chi:dan`, Hán văn: `天梁同,在寅宫,有二、三人` (\"hai, ba con\").",
         "- **`#10229`:** `sao=thien_co`, `khi=co:thien_luong chi:than`, Hán văn: `在申宫,女多男少,只可一子` (\"gái nhiều trai ít, chỉ một con trai\").",
-        "- **Chứng minh:** Trên cả 12 vị trí `Tử Vi`, `Thiên Cơ + Thiên Lương` chỉ đồng cung tại **`Thìn, Tuất`** (`0 / 518.400` tại `Dần, Thân`), trong khi cặp đồng cung tại **`Dần, Thân`** chính là **`Thiên Đồng + Thiên Lương`**. Nhiều khả năng đây là lỗi khắc nhầm hoặc xếp lạc dòng từ mục `Thiên Đồng` sang mục `Thiên Cơ` ở chính bản in cổ *Toàn Thư* quyển 3 (tr. 131) — minh chứng thực nghiệm rõ nét của hiện tượng *tam sao thất bản*.",
+        "- **Chứng minh:** Trên cả 12 vị trí `Tử Vi`, `Thiên Cơ + Thiên Lương` chỉ đồng cung tại **`Thìn, Tuất`** (`0 / 518.400` tại `Dần, Thân`), trong khi cặp đồng cung tại **`Dần, Thân`** chính là **`Thiên Đồng + Thiên Lương`**. Nhiều khả năng đây là lỗi khắc nhầm hoặc xếp lạc dòng ở chính bản in cổ *Toàn Thư* quyển 3 (tr. 131) — minh chứng thực nghiệm rõ nét của hiện tượng *tam sao thất bản* (lưu ý mục `thien_dong` cùng trang đã có sẵn `#10247`, `#10248`, `#10249` với lời văn khác).",
         "",
         "## 4. Kết luận ứng dụng",
         "",
-        "1. Bốn bảng `toan_thu_q1.json` (289), `trung_chau_q1.json` (1.172), `nguyet_do_dieu_kien.json` (371) và `tan_bien_cung.json` (767) đều **sạch 0/12 bất khả thi hình học 14 chính tinh** (lưu ý `nguyet_do` vẫn giữ kiểm tra chéo khác cung `noi != ''`).",
+        "1. Bốn bảng `toan_thu_q1.json` (289), `trung_chau_q1.json` (1.172), `nguyet_do_dieu_kien.json` (371) và `tan_bien_cung.json` (767) đều **không có luật bất khả thi dưới phạm vi 5 toán tử cùng cung (`co/hoi/hoimot/chi/khong`) đã quét** (kiểm tra chéo khác cung `noi != \"\"` được xử lý lúc chạy trong `engine/tu_vi/nguyet_do.py`, không thuộc bộ quét này; kiểm tra độ sáng `sang:/toi:` theo bảng riêng từng sách có thể tách sang đợt kiểm toán tiếp theo).",
         "2. Giữ nguyên văn bản cổ 4 mục `#175`, `#270`, `#10228`, `#10229` trong kho dữ liệu để bảo toàn chứng cứ văn bản học; chỉ ghi chú rõ ràng khi bình giải để không suy diễn sai lệch.",
         "",
     ]
@@ -192,6 +208,7 @@ def main() -> None:
     data = {
         "batch": "dot_28",
         "total_rows_scanned": sum(t["total_rows"] for t in tables),
+        "total_checked_ge1_cond": sum(t["checked_ge1_cond"] for t in tables),
         "total_impossibles": sum(t["impossible_count"] for t in tables),
         "modular_invariants": {
             "thien_phu_minus_pha_quan_mod12": sorted({(states[tv]["Thiên Phủ"] - states[tv]["Phá Quân"]) % 12 for tv in range(12)}),

@@ -4,16 +4,18 @@
 - **Tệp số liệu gốc:** `docs/nghien-cuu-tu-vi/so-lieu-dot-28-bat-kha-thi-q2-q3.json`.
 - **Thái độ học thuật:** Giữ nguyên văn bản cổ và chỉ ra mâu thuẫn hình học bằng chứng minh đồng dư `mod 12`, tôn trọng tác giả cổ nhân (không tự ý xóa dữ liệu cổ tịch).
 
-## 1. Kết quả quét 4.117 luật trên 6 bảng cốt lõi
+## 1. Kết quả quét 4.117 dòng (2.146 dòng thực kiểm `≥1` điều kiện) trên 6 bảng cốt lõi
 
-| Bảng dữ liệu | Tổng số dòng | Số luật bất khả thi (`0/12` vị trí `Tử Vi`) |
-| --- | ---: | ---: |
-| `toan_thu_q1.json` | 289 | **0** |
-| `toan_thu_q2.json` | 464 | **2** |
-| `toan_thu_q3.json` | 1.054 | **2** |
-| `trung_chau_q1.json` | 1.172 | **0** |
-| `nguyet_do_dieu_kien.json` | 371 | **0** |
-| `tan_bien_cung.json` | 767 | **0** |
+Phạm vi bộ quét chỉ xét ràng buộc cùng cung (`noi == ""`) với 5 toán tử thuần hình học 14 chính tinh (`co`, `hoi`, `hoimot` thuần chính tinh, `chi`, `khong`); bộ quét bỏ qua các dòng `khi=""`, dòng thiếu `base_sao` chính tinh, `noi != ""`, `tai:`, `sang:/toi:`, `hoa:`, `mot`, `khonghoi`, `it2`, `vcd/cochinh/don/hai`.
+
+| Bảng dữ liệu | Tổng số dòng | Dòng thực kiểm | Số luật bất khả thi (`0/12` vị trí `Tử Vi`) |
+| --- | ---: | ---: | ---: |
+| `toan_thu_q1.json` | 289 | 67 | **0** |
+| `toan_thu_q2.json` | 464 | 242 | **2** |
+| `toan_thu_q3.json` | 1.054 | 464 | **2** |
+| `trung_chau_q1.json` | 1.172 | 593 | **0** |
+| `nguyet_do_dieu_kien.json` | 371 | 213 | **0** |
+| `tan_bien_cung.json` | 767 | 567 | **0** |
 
 ## 2. Năm bất biến đồng dư `mod 12` chứng minh trên cả 12 vị trí `Tử Vi`
 
@@ -36,9 +38,9 @@
 ### 3.3. `toan_thu_q3.json #10228` & `#10229` (tr. 131, cung Tử Tức) — Nghi nhầm `Thiên Cơ` ↔ `Thiên Đồng`
 - **`#10228`:** `sao=thien_co`, `khi=co:thien_luong chi:dan`, Hán văn: `天梁同,在寅宫,有二、三人` ("hai, ba con").
 - **`#10229`:** `sao=thien_co`, `khi=co:thien_luong chi:than`, Hán văn: `在申宫,女多男少,只可一子` ("gái nhiều trai ít, chỉ một con trai").
-- **Chứng minh:** Trên cả 12 vị trí `Tử Vi`, `Thiên Cơ + Thiên Lương` chỉ đồng cung tại **`Thìn, Tuất`** (`0 / 518.400` tại `Dần, Thân`), trong khi cặp đồng cung tại **`Dần, Thân`** chính là **`Thiên Đồng + Thiên Lương`**. Nhiều khả năng đây là lỗi khắc nhầm hoặc xếp lạc dòng từ mục `Thiên Đồng` sang mục `Thiên Cơ` ở chính bản in cổ *Toàn Thư* quyển 3 (tr. 131) — minh chứng thực nghiệm rõ nét của hiện tượng *tam sao thất bản*.
+- **Chứng minh:** Trên cả 12 vị trí `Tử Vi`, `Thiên Cơ + Thiên Lương` chỉ đồng cung tại **`Thìn, Tuất`** (`0 / 518.400` tại `Dần, Thân`), trong khi cặp đồng cung tại **`Dần, Thân`** chính là **`Thiên Đồng + Thiên Lương`**. Nhiều khả năng đây là lỗi khắc nhầm hoặc xếp lạc dòng ở chính bản in cổ *Toàn Thư* quyển 3 (tr. 131) — minh chứng thực nghiệm rõ nét của hiện tượng *tam sao thất bản* (lưu ý mục `thien_dong` cùng trang đã có sẵn `#10247`, `#10248`, `#10249` với lời văn khác).
 
 ## 4. Kết luận ứng dụng
 
-1. Bốn bảng `toan_thu_q1.json` (289), `trung_chau_q1.json` (1.172), `nguyet_do_dieu_kien.json` (371) và `tan_bien_cung.json` (767) đều **sạch 0/12 bất khả thi hình học 14 chính tinh** (lưu ý `nguyet_do` vẫn giữ kiểm tra chéo khác cung `noi != ''`).
+1. Bốn bảng `toan_thu_q1.json` (289), `trung_chau_q1.json` (1.172), `nguyet_do_dieu_kien.json` (371) và `tan_bien_cung.json` (767) đều **không có luật bất khả thi dưới phạm vi 5 toán tử cùng cung (`co/hoi/hoimot/chi/khong`) đã quét** (kiểm tra chéo khác cung `noi != ""` được xử lý lúc chạy trong `engine/tu_vi/nguyet_do.py`, không thuộc bộ quét này; kiểm tra độ sáng `sang:/toi:` theo bảng riêng từng sách có thể tách sang đợt kiểm toán tiếp theo).
 2. Giữ nguyên văn bản cổ 4 mục `#175`, `#270`, `#10228`, `#10229` trong kho dữ liệu để bảo toàn chứng cứ văn bản học; chỉ ghi chú rõ ràng khi bình giải để không suy diễn sai lệch.

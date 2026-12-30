@@ -17,6 +17,7 @@ def test_dot_28_artifact_and_live_mod12_invariants() -> None:
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     assert data["batch"] == "dot_28"
     assert data["total_rows_scanned"] == 4_117
+    assert data["total_checked_ge1_cond"] == 2_146
     assert data["total_impossibles"] == 4
 
     by_file = {t["file"]: t for t in data["tables"]}
@@ -26,6 +27,13 @@ def test_dot_28_artifact_and_live_mod12_invariants() -> None:
     assert by_file["tan_bien_cung.json"]["impossible_count"] == 0
     assert [x["id"] for x in by_file["toan_thu_q2.json"]["impossibles"]] == [175, 270]
     assert [x["id"] for x in by_file["toan_thu_q3.json"]["impossibles"]] == [10228, 10229]
+    assert not any(x["text"].startswith("[") for t in data["tables"] for x in t["impossibles"])
+
+    # Đối chiếu trực tiếp _scan_table với JSON đã lưu trên 2 bảng có ngoại lệ
+    from scripts.tu_vi_lab.kiem_chung_dot_28_bat_kha_thi_q2_q3 import _get_12_tu_vi_states, _scan_table
+    states = _get_12_tu_vi_states()
+    assert _scan_table("toan_thu_q2.json", states) == by_file["toan_thu_q2.json"]
+    assert _scan_table("toan_thu_q3.json", states) == by_file["toan_thu_q3.json"]
 
     # Kiểm thử sống 5 bất biến mod 12 trên toàn bộ 12 vị trí Tử Vi
     seen = {}
