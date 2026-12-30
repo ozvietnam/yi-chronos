@@ -538,43 +538,43 @@ Sợ cuối cùng sẽ tối tăm.
 
 Thứ hai: Sai lầm trong việc dùng quẻ linh sớ.
 Rực rỡ nhờ con rùa, vốn xuất hiện từ bùn mà nhập vào mỡ.
-Dùng lời đoán rằng: Sai lầm khi dùng quẻ và rực rỡ nhờ con rùa.
+Lời Trắc: Sai lầm khi dùng quẻ và rực rỡ nhờ con rùa.
 Đây là so sánh với đạo sáng.
 
 Thứ ba: Đông phương có sao sáng để soi tỏ.
 Nhưng không thể đi được.
-Dùng lời đoán rằng: Đông phương có sao sáng để soi tỏ.
+Lời Trắc: Đông phương có sao sáng để soi tỏ.
 Sao không thể tiến tới?
 
 Thứ tư: Hoặc là người ở sau lại làm trước, hoặc là người ở trước lại bị người sau chi phối.
 Trước hết ban phát ánh sáng lớn.
-Dùng lời đoán rằng: Hoặc là người ở sau lại làm trước.
+Lời Trắc: Hoặc là người ở sau lại làm trước.
 Đây là ý nghĩa của việc trước hết làm cho ánh sáng to lớn.
 
 Thứ năm: Chọc phá đống rơm để tìm con hươu sừng dài.
 Kết quả thu được không đẹp.
-Dùng lời đoán rằng: Chọc phá đống rơm để tìm con hươu sừng dài.
+Lời Trắc: Chọc phá đống rơm để tìm con hươu sừng dài.
 Việc thu được kết quả không phải là điều mừng vui.
 
 Thứ sáu: Mở toang màn cửa lớn.
 Để đón tiếp vị khách phương xa.
-Dùng lời đoán rằng: Mở toang màn cửa lớn.
+Lời Trắc: Mở toang màn cửa lớn.
 Đây là việc ngắm nhìn ánh sáng của quần chúng.
 
 Thứ bảy: Sửa soạn cho người lùn.
 So sánh với người lùn họ Chu.
-Dùng lời đoán rằng: Việc sửa soạn cho người lùn họ Chu thì không thể làm gì được nữa.
+Lời Trắc: Việc sửa soạn cho người lùn họ Chu thì không thể làm gì được nữa.
 
 Thứ tám: Hoặc là đánh nó, hoặc là đâm nó.
 Sửa soạn chiếc gương huyền diệu của mình.
 Thay đổi vận mệnh.
-Dùng lời đoán rằng: Đánh nó và đâm nó.
+Lời Trắc: Đánh nó và đâm nó.
 Đây là việc quá đáng dẫn đến suy tàn.
 
 Cửu trên.
 Con hươu non chạm trán con tê giác.
 Đốt cháy đầu nó thành tro.
-Dùng lời đoán rằng: Con hươu non chạm trán con tê giác.
+Lời Trắc: Con hươu non chạm trán con tê giác.
 Đây là việc tự gây vướng víu cho chính mình.
 
 ---
@@ -589,49 +589,49 @@ Vạn vật cũng theo đó mà gia tăng.
 Mặt trời chiếu sáng khiến vạn vật nảy nở.
 Bản đồ thứ nhất: Nghe lời chính, tăng thêm sự im lặng.
 Người ngoài không thể biết được.
-Dự đoán rằng: Nghe lời chính, tăng thêm sự im lặng.
+Lời Trắc: Nghe lời chính, tăng thêm sự im lặng.
 Là nhận thức về nội tâm.
 
 Bản đồ thứ hai: Không gia tăng phương diện đó.
 Mà chỉ gia tăng ánh sáng.
 Tối tăm.
-Dự đoán rằng: Không gia tăng phương diện đó.
+Lời Trắc: Không gia tăng phương diện đó.
 Chỉ là trang trí bề ngoài.
 
 Bản đồ thứ ba: Cây gỗ dừng lại, dần dần gia tăng.
-Dự đoán rằng: Cây gỗ dừng lại, dần dần gia tăng.
+Lời Trắc: Cây gỗ dừng lại, dần dần gia tăng.
 Không thể che lấp được.
 
 Bản đồ thứ tư: Phải không thể khuất phục.
 Hoặc là gia tăng lên đỉnh đầu.
-Dự đoán rằng: Phải không thể khuất phục.
+Lời Trắc: Phải không thể khuất phục.
 Có thể bị bại.
 
 Bản đồ thứ năm: Nước làm thấp hèn dung mạo của mình.
 Đám đông cùng chung sự ẩm ướt.
-Dự đoán rằng: Nước làm thấp hèn dung mạo.
+Lời Trắc: Nước làm thấp hèn dung mạo.
 Là khiêm tốn, nhu hòa thì lớn lao.
 
 Bản đồ thứ sáu: Xe đỏ và nến chia phần.
 Một ngày gia tăng cho ta ba ngàn.
 Kẻ quân tử mừng vui.
 Kẻ tiểu nhân bị tổn thương.
-Dự đoán rằng: Sự gia tăng của xe đỏ không phù hợp với kẻ tiểu nhân.
+Lời Trắc: Sự gia tăng của xe đỏ không phù hợp với kẻ tiểu nhân.
 
 Bản đồ thứ bảy: Gia tăng độ cao.
 Cắt sắc như gươm ở chỗ hiểm trở.
 Đồi núi chính.
-Dự đoán rằng: Tăng cao, cắt sắc.
+Lời Trắc: Tăng cao, cắt sắc.
 Thì mọi sự tổn hại đều xảy ra.
 
 Bản đồ thứ tám: Dùng vỏ ốc làm tiền để sai khiến.
 Đi thì có lợi, về lại càng thêm lợi.
-Dự đoán rằng: Dùng vỏ ốc làm tiền trước là mừng, sau là vong.
+Lời Trắc: Dùng vỏ ốc làm tiền trước là mừng, sau là vong.
 
 **Cửu Dương.**
 Núi cao không sụp đổ.
 Nhờ vào sự vững chãi của núi non.
-Dự đoán rằng: Các bậc sĩ phu đều kiên cường.
+Lời Trắc: Các bậc sĩ phu đều kiên cường.
 
 **Tuyệt.**
 Dương khí trở nên sắc bén và nhọn.
@@ -639,46 +639,46 @@ Vạn vật sinh ra đều chuyên nhất mà không chia hai.
 
 Bản đồ thứ nhất: Con cua bò ngoằn ngoèo.
 Sau đó kéo theo dòng suối vàng.
-Dự đoán rằng: Con cua bò ngoằn ngoèo.
+Lời Trắc: Con cua bò ngoằn ngoèo.
 Là tâm không chuyên nhất.
 
 Bản đồ thứ hai: Tuyệt sắc, không gì là không thông đạt.
-Dự đoán rằng: Giữ vững đạo lý thì tất nhiên như vậy.
+Lời Trắc: Giữ vững đạo lý thì tất nhiên như vậy.
 
 Bản đồ thứ ba: Căm giận và tuyệt sắc gây ra sự hỗn loạn.
-Dự đoán rằng: Sự hỗn loạn do căm giận và tuyệt sắc.
+Lời Trắc: Sự hỗn loạn do căm giận và tuyệt sắc.
 Không thể giữ được một chỗ.
 
 Bản đồ thứ tư: Tuyệt sắc đúng thời cơ.
 Không có gì là không lợi.
-Dự đoán rằng: Tuyệt sắc đúng thời cơ.
+Lời Trắc: Tuyệt sắc đúng thời cơ.
 Là tìm được sự thích hợp.
 
 Bản đồ thứ năm: Tuyệt hướng về phía Đông.
 Quên mất phương Tây.
 Chỉ thấy mặt sau.
 Không thấy tâm.
-Dự đoán rằng: Tuyệt về Đông mà quên Tây thì không thể tránh khỏi tai ương.
+Lời Trắc: Tuyệt về Đông mà quên Tây thì không thể tránh khỏi tai ương.
 
 Bản đồ thứ sáu: Tuyệt sắc xấu xí.
 Chứa đựng trong năm con đường, vạn chiếc chuông.
 Chính.
-Dự đoán rằng: Tuyệt về sự xấu xí.
+Lời Trắc: Tuyệt về sự xấu xí.
 Phúc lộc vô lượng.
 
 Bản đồ thứ bảy: Tuyệt vì lợi mà bị sỉ nhục, điều ác đến nơi.
-Dự đoán rằng: Tuyệt vì lợi.
+Lời Trắc: Tuyệt vì lợi.
 Sỉ nhục chỉ ở một phương.
 
 Bản đồ thứ tám: Tuyệt sắc của chính mình.
 Cứu vớt sự bại hoại.
-Dự đoán rằng: Tuyệt sắc của chính mình.
+Lời Trắc: Tuyệt sắc của chính mình.
 Sợ rằng sẽ chuyển thành tai ương.
 
 **Cửu Dương.**
 Núi cao, bờ dốc hiểm trở.
 Đổ sập.
-Dự đoán rằng: Núi cao, bờ dốc hiểm trở.
+Lời Trắc: Núi cao, bờ dốc hiểm trở.
 Tuyệt cực tất nhiên phải sụp đổ.
 
 **Thông.**
@@ -687,36 +687,36 @@ Vạn vật không gì là không thông đạt.
 
 Bản đồ thứ nhất: Trong tối mà riêng mình thông đạt.
 Độc lập, không chịu khuất phục.
-Dự đoán rằng: Trong tối mà riêng mình thông đạt, hiểu rõ nội tâm nhưng không biết phương hướng bên ngoài.
+Lời Trắc: Trong tối mà riêng mình thông đạt, hiểu rõ nội tâm nhưng không biết phương hướng bên ngoài.
 
 Bản đồ thứ hai: Mù bụng mà sáng mắt.
 Mù bụng sáng mắt là đạo lý chưa minh bạch.
 
 Bản đồ thứ ba: Cây xanh mướt chảy trôi.
 Vẻ đẹp của nó có thể thông đạt đến quả dưa và bao hoa.
-Dự đoán rằng: Cây xanh mướt chảy trôi.
+Lời Trắc: Cây xanh mướt chảy trôi.
 Là dùng lòng nhân để cân nhắc.
 
 Bản đồ thứ tư: Lợi nhỏ, thông đạt nhỏ.
 Mù lớn.
 Nhỏ bé không thể cứu vãn.
-Dự đoán rằng: Thông đạt nhỏ mà mù lớn.
+Lời Trắc: Thông đạt nhỏ mà mù lớn.
 Chỉ hiểu biết một góc nhỏ.
 
 Bản đồ thứ năm: Thông đạt đến đường trung ương.
 Lớn nhỏ đều không còn sự mù lòa.
-Dự đoán rằng: Thông đạt đến đường trung ương.
+Lời Trắc: Thông đạt đến đường trung ương.
 Đạo có bốn lối thông suốt.
 
 Bản đồ thứ sáu: Thông đạt lớn mà không có ranh giới.
 Không nên dừng lại ở hào Cầu (hầm rãnh) để làm việc.
 Phủ.
-Dự đoán rằng: Thông đạt lớn mà không có ranh giới.
+Lời Trắc: Thông đạt lớn mà không có ranh giới.
 Không thể phổ biến cho tất cả mọi người theo cùng một cách.
 
 Bản đồ thứ bảy: Thông đạt đến sự cắt xẻ bằng đá nhọn.
 Trước thì vong, sau lại nhờ cậy.
-Dự đoán rằng: Thông đạt đến sự cắt xẻ bằng đá nhọn.
+Lời Trắc: Thông đạt đến sự cắt xẻ bằng đá nhọn.
 Cuối cùng cũng không bị bỏ rơi.
 
 ### Thái Huyền Kinh · Diễn Giải – Đoạn 3 (1)
@@ -807,24 +807,24 @@ Tiếp theo là năm: Đại quý chim tập trung ở cung điện.
 ### Thủ 23: Hề (Chờ Đợi — Tiếp) & Lời Đoán
 
 Người nhỏ thấp hèn, nhìn vào hư không.
-Dự đoán rằng: Chức tước của kẻ trung dung.
+Lời Trắc: Chức tước của kẻ trung dung.
 Không thể đạt được một cách suông.
 Lục lần thứ hai: Mong phước lành, giữ vững đạo chính.
 Ăn ở nơi kim loại.
-Dự đoán rằng: Mong phước lành, giữ vững đạo chính.
+Lời Trắc: Mong phước lành, giữ vững đạo chính.
 Chính là thời điểm có thể tuân phục.
 Bảy lần thứ ba: Mong tai họa, thận trọng cẩn mật.
 Là thư tín của kẻ hung ác.
-Dự đoán rằng: Mong tai họa, thận trọng cẩn mật.
+Lời Trắc: Mong tai họa, thận trọng cẩn mật.
 Là thời hạn vận tải tai họa sẽ đến.
 Tám lần thứ tư: Không có tai họa mà lại gặp tai họa.
 Mong trời cứu sống ta.
-Dự đoán rằng: Tai họa không phải là tai họa.
+Lời Trắc: Tai họa không phải là tai họa.
 Không phải lỗi của mình.
 Cửu lần cuối cùng.
 Mong người gầy yếu, run rẩy.
 Trời đánh vào trán.
-Dự đoán rằng: Mong người gầy yếu bị đánh.
+Lời Trắc: Mong người gầy yếu bị đánh.
 Cuối cùng cũng không thể trị liệu được nữa.
 
 Dấu hiệu thuận lợi.
@@ -833,17 +833,17 @@ Vạn vật ngước nhìn chân của nó.
 Ban đầu: Mặt trời âm u, nữ nhân cai quản.
 Mặt trăng tối tăm theo sau.
 Nền tảng.
-Dự đoán rằng: Mặt trời tối, mặt trăng theo.
+Lời Trắc: Mặt trời tối, mặt trăng theo.
 Tướng sĩ ứng với nền tảng.
 
 Hai lần thứ hai: Vừa mới xuất hiện, ánh sáng rực rỡ.
 Bạn bè theo đuổi kẻ xấu của ngươi.
-Dự đoán rằng: Vừa mới xuất hiện, bạn bè theo đuổi.
+Lời Trắc: Vừa mới xuất hiện, bạn bè theo đuổi.
 Không biết đi về đâu.
 
 Ba lần thứ ba: Người không tấn công.
 Tự nhiên chứng minh.
-Dự đoán rằng: Người không tấn công.
+Lời Trắc: Người không tấn công.
 Tự nhiên chứng minh vậy.
 
 ---
@@ -852,41 +852,41 @@ Tự nhiên chứng minh vậy.
 
 # Thái Huyền Kinh — Phần IV
 
-**Lần tư:** Tiếng kêu không ẩn giấu. Có người nữ thừa nhận dòng máu của nó, rồi mất đi. Đoán rằng: Tiếng kêu mà mất đi, há đáng làm bạn đâu.
-**Lần năm:** Theo nước mà xét. Đầy tràn. Đoán rằng: Theo nước mà xét, tự mình không vượt qua được.
-**Lần sáu:** Theo con mắt. Mất cái bụng. Đoán rằng: Theo mắt mà mất bụng, muốn lớn lao nhưng không theo kịp.
-**Lần bảy:** Xóa bỏ điều ác, theo đuổi điều thiện. Con đực vàng ăn thịt. Đoán rằng: Xóa ác theo thiện, cứu vãn hung hiểm.
-**Lần tám:** Theo cái xấu. Tai họa bay đi mà không bị đuổi theo. Đoán rằng: Theo cái xấu, tai họa không thể kiện cáo được.
-**Cửu trên:** Theo dấu hiệu rực rỡ, rồi thăng lên bậc thang. Kết thúc. Đoán rằng: Theo dấu hiệu rực rỡ, sau đó mới lập được công.
+**Lần tư:** Tiếng kêu không ẩn giấu. Có người nữ thừa nhận dòng máu của nó, rồi mất đi. Lời Trắc: Tiếng kêu mà mất đi, há đáng làm bạn đâu.
+**Lần năm:** Theo nước mà xét. Đầy tràn. Lời Trắc: Theo nước mà xét, tự mình không vượt qua được.
+**Lần sáu:** Theo con mắt. Mất cái bụng. Lời Trắc: Theo mắt mà mất bụng, muốn lớn lao nhưng không theo kịp.
+**Lần bảy:** Xóa bỏ điều ác, theo đuổi điều thiện. Con đực vàng ăn thịt. Lời Trắc: Xóa ác theo thiện, cứu vãn hung hiểm.
+**Lần tám:** Theo cái xấu. Tai họa bay đi mà không bị đuổi theo. Lời Trắc: Theo cái xấu, tai họa không thể kiện cáo được.
+**Cửu trên:** Theo dấu hiệu rực rỡ, rồi thăng lên bậc thang. Kết thúc. Lời Trắc: Theo dấu hiệu rực rỡ, sau đó mới lập được công.
 
 ** Tiến.** Dương khí dẫn dắt mà tiến lên. Vạn vật xuất hiện rầm rộ. Mở sáng và bước tới trước.
-**Ban đầu:** Tối tăm mà tiến, không phải là thuận lợi. Làm việc như người mẹ lùi lại. Đoán rằng: Tối tăm mà tiến, tà đạo làm việc như người mẹ lùi lại.
-**Lần hai:** Tiến bằng hình phạt ở giữa. Người lớn chỉ thấy một mình. Đoán rằng: Tiến bằng hình phạt ở giữa, hình phạt không thể bỏ ngoài.
-**Lần ba:** Điêu cuồng, ồn ào. Không được đi đường trung bình. Đoán rằng: Điêu cuồng, ồn ào, tiến mà không ở giữa.
-**Lần bốn:** Mặt trời bay lượn trên bóng tối. Vạn vật hòa hợp. Đoán rằng: Mặt trời bay lượn trên bóng tối, đạo vua trị nước thịnh vượng.
-**Lần năm:** Tiến bằng sự thô bạo và xa cách. Hoặc dùng gậy để đỡ lấy. Đoán rằng: Tiến bằng sự thô bạo và xa cách, bị chi phối bởi tông tộc.
-**Lần sáu:** Tiến bằng sự cao minh. Nhận lãnh thổ không biên giới. Đoán rằng: Tiến bằng sự cao minh, đạo của nó quanh co.
-**Lần bảy:** Tiến không đúng phương cách. Nghe tiếng trách móc và nghẽn tai. Đoán rằng: Tiến không đúng phương cách, hủy hoại càng thêm rõ ràng.
-**Lần tám:** Tiến vào vực sâu. Người quân tử dùng thuyền. Đoán rằng: Tiến vào vực sâu mà dùng thuyền, theo đạo để hành động.
-**Cửu trên.** Ngược lại dựa vào sông núi. Ba năm không trở về. Đoán rằng: Ngược lại dựa vào sông núi, cuối cùng không thể trường tồn.
+**Ban đầu:** Tối tăm mà tiến, không phải là thuận lợi. Làm việc như người mẹ lùi lại. Lời Trắc: Tối tăm mà tiến, tà đạo làm việc như người mẹ lùi lại.
+**Lần hai:** Tiến bằng hình phạt ở giữa. Người lớn chỉ thấy một mình. Lời Trắc: Tiến bằng hình phạt ở giữa, hình phạt không thể bỏ ngoài.
+**Lần ba:** Điêu cuồng, ồn ào. Không được đi đường trung bình. Lời Trắc: Điêu cuồng, ồn ào, tiến mà không ở giữa.
+**Lần bốn:** Mặt trời bay lượn trên bóng tối. Vạn vật hòa hợp. Lời Trắc: Mặt trời bay lượn trên bóng tối, đạo vua trị nước thịnh vượng.
+**Lần năm:** Tiến bằng sự thô bạo và xa cách. Hoặc dùng gậy để đỡ lấy. Lời Trắc: Tiến bằng sự thô bạo và xa cách, bị chi phối bởi tông tộc.
+**Lần sáu:** Tiến bằng sự cao minh. Nhận lãnh thổ không biên giới. Lời Trắc: Tiến bằng sự cao minh, đạo của nó quanh co.
+**Lần bảy:** Tiến không đúng phương cách. Nghe tiếng trách móc và nghẽn tai. Lời Trắc: Tiến không đúng phương cách, hủy hoại càng thêm rõ ràng.
+**Lần tám:** Tiến vào vực sâu. Người quân tử dùng thuyền. Lời Trắc: Tiến vào vực sâu mà dùng thuyền, theo đạo để hành động.
+**Cửu trên.** Ngược lại dựa vào sông núi. Ba năm không trở về. Lời Trắc: Ngược lại dựa vào sông núi, cuối cùng không thể trường tồn.
 
 ** Giải.** Dương khí hòa hợp với chấn động. Vòng tròn ấm áp giải thoát vạn vật. Tất cả đều giảm bớt sự khô héo và cởi bỏ giáp xác của chúng.
-**Ban đầu:** Động mà không có danh hiệu đứng đầu. Đoán rằng: Động mà không có danh hiệu, không thể được gọi tên.
-**Lần hai:** Động trong hướng nhìn cảnh vật. Đoán rằng: Động trong hướng nhìn cảnh vật, không đáng để quan sát và lắng nghe.
-**Lần ba:** Gió động, sấm nổi lên. Theo cái cao lớn. Đoán rằng: Gió động, sấm nổi lên, động mà có hành vi.
-**Lần bốn:** Động ở trên đồi núi. Mất đi ẩm nhuận và bạn bè. Đoán rằng: Động ở trên đồi núi, mất đi sự nguy hiểm từ phía dưới.
-**Lần năm:** Hòa giải chất mỡ của sự giải thoát. Bốn nước đều bình yên. Đoán rằng: Hòa giải chất mỡ của sự giải thoát, dân chúng vui mừng không biên giới.
-**Lần sáu:** Chấn động ở sân đình. Mất đi hòa hợp và chính trực. Đoán rằng: Chấn động ở sân đình, hòa hợp và chính trực cùng mất đi.
-**Lần bảy:** Chấn động liên tiếp mà không bị khinh miệt. Rửa sạch sự sỉ nhục. Đoán rằng: Chấn động liên tiếp mà không bị khinh miệt, giải thoát khỏi Chỉ Nhục không phương cách nào.
-**Lần tám:** Chấn động vì lợi ích dẫn đến ngã và chết. Đoán rằng: Chấn động vì lợi ích, đi cùng với cái chết.
-**Cửu trên.** Hiện tại trong ngục, sau đó là mùa màng. Cuối cùng giải thoát xiềng xích. Đoán rằng: Hiện tại trong ngục, sau đó là mùa màng, ở nơi kia giải thoát tai ương.
+**Ban đầu:** Động mà không có danh hiệu đứng đầu. Lời Trắc: Động mà không có danh hiệu, không thể được gọi tên.
+**Lần hai:** Động trong hướng nhìn cảnh vật. Lời Trắc: Động trong hướng nhìn cảnh vật, không đáng để quan sát và lắng nghe.
+**Lần ba:** Gió động, sấm nổi lên. Theo cái cao lớn. Lời Trắc: Gió động, sấm nổi lên, động mà có hành vi.
+**Lần bốn:** Động ở trên đồi núi. Mất đi ẩm nhuận và bạn bè. Lời Trắc: Động ở trên đồi núi, mất đi sự nguy hiểm từ phía dưới.
+**Lần năm:** Hòa giải chất mỡ của sự giải thoát. Bốn nước đều bình yên. Lời Trắc: Hòa giải chất mỡ của sự giải thoát, dân chúng vui mừng không biên giới.
+**Lần sáu:** Chấn động ở sân đình. Mất đi hòa hợp và chính trực. Lời Trắc: Chấn động ở sân đình, hòa hợp và chính trực cùng mất đi.
+**Lần bảy:** Chấn động liên tiếp mà không bị khinh miệt. Rửa sạch sự sỉ nhục. Lời Trắc: Chấn động liên tiếp mà không bị khinh miệt, giải thoát khỏi Chỉ Nhục không phương cách nào.
+**Lần tám:** Chấn động vì lợi ích dẫn đến ngã và chết. Lời Trắc: Chấn động vì lợi ích, đi cùng với cái chết.
+**Cửu trên.** Hiện tại trong ngục, sau đó là mùa màng. Cuối cùng giải thoát xiềng xích. Lời Trắc: Hiện tại trong ngục, sau đó là mùa màng, ở nơi kia giải thoát tai ương.
 
 ** Cách.** Dương khí cầu xin nội bộ mạnh mẽ. Có thể cách trở với quần chúng âm khí. Xua đuổi và đẩy lùi chúng.
-**Ban đầu:** Cách nội bộ điều thiện. Mất đi chính trực giống nhau. Đoán rằng: Cách nội bộ điều thiện, giữa không phải là đêm.
-**Lần hai:** Cách nội bộ điều ác. Tối tăm và chính trực. Đoán rằng: Cách nội bộ điều ác, tối tăm và chính trực thật tinh vi.
-**Lần ba:** Váy cách đai móc. Thay đổi. Đoán rằng: Váy cách đai móc, không có gì để chế ngự.
-**Lần bốn:** Hoàn thành cách bắt chim. Con chim của sự chính trực. Đoán rằng: Hoàn thành cách bắt chim, vị trí pháp luật chính đáng.
-**Lần năm:** Keo và nhựa giải thoát. Cung không bắn. Sừng không rời. Đoán rằng: Keo và nhựa giải thoát, tín nghĩa không kết nối được.
+**Ban đầu:** Cách nội bộ điều thiện. Mất đi chính trực giống nhau. Lời Trắc: Cách nội bộ điều thiện, giữa không phải là đêm.
+**Lần hai:** Cách nội bộ điều ác. Tối tăm và chính trực. Lời Trắc: Cách nội bộ điều ác, tối tăm và chính trực thật tinh vi.
+**Lần ba:** Váy cách đai móc. Thay đổi. Lời Trắc: Váy cách đai móc, không có gì để chế ngự.
+**Lần bốn:** Hoàn thành cách bắt chim. Con chim của sự chính trực. Lời Trắc: Hoàn thành cách bắt chim, vị trí pháp luật chính đáng.
+**Lần năm:** Keo và nhựa giải thoát. Cung không bắn. Sừng không rời. Lời Trắc: Keo và nhựa giải thoát, tín nghĩa không kết nối được.
 **Lần sáu:** Hơi thở của vàng tan chảy đá. Đi nhỏ đến lớn.
 
 ---
@@ -898,86 +898,86 @@ Tự nhiên chứng minh vậy.
 Cửu Thượng.
 Hai hổ tranh cắn nhau.
 Người biết cách chế ngự thì toàn vẹn.
-Duy đoán nói: Hai hổ tranh cắn nhau.
+Lời Trắc: Hai hổ tranh cắn nhau.
 Biết được chỗ cần chế ngự.
 Vụ.
 Khí âm gắng sức làm việc.
 Vạn vật đều theo ý chí của nó mà tổng hợp công việc.
 Ban đầu: Khởi vụ không phương hướng.
 Người tiểu nhân cũng dùng lưới.
-Duy đoán nói: Khởi vụ không phương hướng.
+Lời Trắc: Khởi vụ không phương hướng.
 Không phải điều người tiểu nhân nên quản lý.
 Lần hai: Mới mẻ tự tìm cầu.
 Chân sạch tinh hoa của nó.
 Đức giả đi theo đường đó.
-Duy đoán nói: Mới mẻ tự tìm cầu.
+Lời Trắc: Mới mẻ tự tìm cầu.
 Ánh sáng chiếu vào chính mình.
 Lần ba: Không kìm hãm, không chế ngự thì tâm hư hỏng và thối nát.
-Duy đoán nói: Không kìm hãm, không chế ngự.
+Lời Trắc: Không kìm hãm, không chế ngự.
 Thể chất không toàn vẹn.
 Lần bốn: Thấy tên tự bay lên.
 Có lợi cho cánh chim cùng bè bạn.
 Đậy lấy sự việc mà gánh vác.
-Duy đoán nói: Tên và đường đậy đều như vậy.
+Lời Trắc: Tên và đường đậy đều như vậy.
 Lần năm: Vụ của nhện.
 Không bằng tằm dệt lụa.
-Duy đoán nói: Vụ của nhện.
+Lời Trắc: Vụ của nhện.
 Không có lợi ích gì cho con người.
 Lần sáu: Hoa quả thơm ngon.
 Dùng thì tốt đẹp.
-Duy đoán nói: Hoa thơm dùng là tốt.
+Lời Trắc: Hoa thơm dùng là tốt.
 Có lợi cho năm nay.
 Lần bảy: Mất hương thơm.
 Không đi đâu cả.
-Duy đoán nói: Mất hương thơm rồi.
+Lời Trắc: Mất hương thơm rồi.
 Đức đã suy giảm.
 Lần tám: Ở giữa màu vàng tránh khỏi tai họa.
 Chân chính.
-Duy đoán nói: Ở giữa màu vàng tránh khỏi tai họa.
+Lời Trắc: Ở giữa màu vàng tránh khỏi tai họa.
 Sự hòa hợp đúng đắn.
 Cửu Thượng.
 Vụ thành thì tự bại.
 Mưa thành thì tự rơi.
-Duy đoán nói: Vụ thành thì tự bại.
+Lời Trắc: Vụ thành thì tự bại.
 Không phải mệnh trời.
 Sự.
 Khí dương lớn lao khuyến khích làm rõ chức phận.
 Vạn vật đều tín nhiệm, mỗi người đều dốc hết sức lực.
 Ban đầu: Sự không có sự.
 Đến chỗ không có gì cũng là sự.
-Duy đoán nói: Sự không có sự thì theo đạo mà hành động.
+Lời Trắc: Sự không có sự thì theo đạo mà hành động.
 Lần hai: Sự ở trục.
 Không trách mắng, không phạt.
 Mất đi phù hiệu của trí tuệ.
-Duy đoán nói: Không hỏi, không phạt.
+Lời Trắc: Không hỏi, không phạt.
 Tri thức đã mất.
 Lần ba: Thời đi thời lại.
 Giữa không có chỗ cho mũi tên.
-Duy đoán nói: Thời đến và thời đi.
+Lời Trắc: Thời đến và thời đi.
 Không biết hướng đi.
 Lần bốn: Sự của nam nữ.
 Không thay đổi chữ họ.
-Duy đoán nói: Sự của nam nữ.
+Lời Trắc: Sự của nam nữ.
 Không phải là công việc của mình.
 Lần năm: Làm việc của mình.
 Vua giả vờ ăn uống.
-Duy đoán nói: Làm việc của mình là chức phận được giao.
+Lời Trắc: Làm việc của mình là chức phận được giao.
 Lần sáu: Nhậm trọng thì tự làm việc.
 Phía đến không thể cứu giúp.
-Duy đoán nói: Nhậm trọng thì tự làm việc.
+Lời Trắc: Nhậm trọng thì tự làm việc.
 Làm sao có thể gánh vác nổi.
 Lần bảy: Người già đỡ đứa trẻ mồ côi.
 Đứa trẻ xách bình rượu.
-Duy đoán nói: Người già đỡ đứa trẻ mồ côi.
+Lời Trắc: Người già đỡ đứa trẻ mồ côi.
 Đứa nhỏ biết lẽ phải.
 Lần tám: Sự của nữ và nam.
 Mười năm không dạy bảo.
-Duy đoán nói: Sự của nữ và nam.
+Lời Trắc: Sự của nữ và nam.
 Cuối cùng nhà không được hưng thông.
 Cửu Thượng.
 Đến tuổi sáu mươi dừng lại.
 Sự chân chính.
-Duy đoán nói: Đến tuổi sáu mươi dừng lại.
+Lời Trắc: Đến tuổi sáu mươi dừng lại.
 Ngược nghe thuận hành.
 Thay đổi.
 Khí dương đã bay lên.
@@ -985,22 +985,22 @@ Biến thế đổi hình.
 Vạn vật cải biến linh tính.
 Ban đầu: Tối tăm hóa ra không chân chính.
 Như tính cách.
-Duy đoán nói: Tối tăm hóa ra không chân chính.
+Lời Trắc: Tối tăm hóa ra không chân chính.
 Ít thay đổi phương hướng.
 Lần hai: Thời bảy thời chín.
 Chuyển trục đường của mình.
-Duy đoán nói: Thời bảy thời chín.
+Lời Trắc: Thời bảy thời chín.
 Không sai lệch đúng đắn.
 Lần ba: Hóa trắng trong bùn.
 Tô màu đen.
-Duy đoán nói: Hóa trắng trong bùn thì biến đổi không rõ ràng.
+Lời Trắc: Hóa trắng trong bùn thì biến đổi không rõ ràng.
 Lần bốn: Thay đổi nhỏ mà được lợi.
 Dùng là không có gì bất lợi.
-Duy đoán nói: Thay đổi nhỏ mà được lợi.
+Lời Trắc: Thay đổi nhỏ mà được lợi.
 Là điều dân chúng mong đợi.
 Lần năm: Trẻ con sừng bò, đầu ngựa.
 Không theo thời nay cũng không theo cổ xưa.
-Duy đoán nói: Trẻ con sừng bò, đầu ngựa.
+Lời Trắc: Trẻ con sừng bò, đầu ngựa.
 Thay đổi thường lệ của trời.
 Lần sáu: Vào nước thì chở xe.
 Rời nước thì chở thuyền.
@@ -1160,47 +1160,47 @@ Hào thượng cửu: Trang bị vào lúc hoàng hôn. Thái Huyền Kinh nói 
 Đại quân không bày trận đồ.
 Con linh thú hoặc làm lễ phối hợp.
 Ấn tượng ấm áp.
-Dự đoán rằng: Quân binh không có lưỡi dao.
+Lời Trắc: Quân binh không có lưỡi dao.
 Là do đức độ khuất phục mọi phương mà không cần dùng võ lực.
 
 Đoạn ba: Quân đội hoặc buộc xe lại với nhau.
 Người già lớn phá hủy con cháu.
 Bên trong lộ ra vết nhơ.
-Dự đoán rằng: Quân đội hoặc buộc xe lại.
+Lời Trắc: Quân đội hoặc buộc xe lại.
 Chiến đấu tại miếu mạo dẫn đến tổn thương nội bộ.
 
 Đoạn bốn: Hổ gầm vang động, làm rung chuyển nhà cửa.
 Con báo thắng thế trên cái riêng tư của mình.
 Cái không thuận lợi.
-Dự đoán rằng: Hổ gầm vang động.
+Lời Trắc: Hổ gầm vang động.
 Như con chim ưng đang vươn cánh.
 
 Đoạn năm: Chiến đấu rầm rộ, tiếng kêu ồ ạt.
 Giống như con gấu hoặc con long mạch.
-Dự đoán rằng: Chiến đấu rầm rộ.
+Lời Trắc: Chiến đấu rầm rộ.
 Lấy sức mạnh làm việc để xưng vương.
 
 Đoạn sáu: Binh đại như sấm sét.
 Làm rung chuyển tai nghe.
 Chỉ dùng bụng cong co lại.
-Dự đoán rằng: Binh đại như sấm sét.
+Lời Trắc: Binh đại như sấm sét.
 Sức uy chấn động không có biên giới.
 
 Đoạn bảy: Cờ xí vướng vào lưới.
 Gậy cầm quân bị nhện bám đầy.
 Đại quân khóc than và nhìn về phía dân chúng.
-Dự đoán rằng: Cờ xí vướng lưới.
+Lời Trắc: Cờ xí vướng lưới.
 Là sự căm hận lớn lao của dân chúng.
 
 Đoạn tám: Binh lực suy yếu dần.
 Thấy được bệnh tật.
 Không thấy xác người nằm trên xe.
-Dự đoán rằng: Binh lực suy yếu.
+Lời Trắc: Binh lực suy yếu.
 Không cần dùng đến máu Nhận (lưỡi dao) để quyết định.
 
 Hàng chín.
 Lưỡi cuốc bị mẻ, thân cuốc bị gãy, có thể dừng lại nhưng không thể tiến công, đi trước sẽ gặp máu.
-Dự đoán rằng: "Lưỡi mẻ", "thân gãy" nghĩa là tướng quân không đủ sức để tiến lên.
+Lời Trắc: "Lưỡi mẻ", "thân gãy" nghĩa là tướng quân không đủ sức để tiến lên.
 
  Mật.
 Dương khí cầu xin gần gũi với trời.
@@ -1209,50 +1209,50 @@ Tất cả đều kín đáo không có kẽ hở.
 
 Đoạn một: Nhìn vào mà không thấy kẽ hở.
 Cánh cửa của sự tối tăm lớn lao.
-Dự đoán rằng: Nhìn vào mà không thấy kẽ hở.
+Lời Trắc: Nhìn vào mà không thấy kẽ hở.
 Kín đáo không có phương hướng nào.
 
 Đoạn hai: Không kín đáo cũng không hòa hợp.
 Tâm tôi chính là chỗ thứ hai.
-Dự đoán rằng: Không kín đáo cũng không hòa hợp.
+Lời Trắc: Không kín đáo cũng không hòa hợp.
 Vi phạm với phương hướng của nó.
 
 Đoạn ba: Kín đáo đối với người thân.
 Lợi ích để tạo ra con người.
-Dự đoán rằng: Kín đáo đối với người thân.
+Lời Trắc: Kín đáo đối với người thân.
 Là điều lợi lớn lao.
 
 Đoạn bốn: Kín đáo đối với mùi tanh hôi.
 Ba ngày không thể nhận biết.
 Hỗn loạn.
-Dự đoán rằng: Kín đáo đối với mùi tanh hôi.
+Lời Trắc: Kín đáo đối với mùi tanh hôi.
 Là sự thông đạt của cái ác nhỏ.
 
 Đoạn năm: Kín đáo mà không có khe hở.
 Phối hợp với trời.
-Dự đoán rằng: Kín đáo mà không có khe hở.
+Lời Trắc: Kín đáo mà không có khe hở.
 Chia sẻ công lao của trời.
 
 Đoạn sáu: Sự so sánh của cái ác lớn lao.
 Hoặc được thêm sự lo lắng.
-Dự đoán rằng: Sự so sánh của cái ác lớn lao.
+Lời Trắc: Sự so sánh của cái ác lớn lao.
 Là sự tương đồng giữa những kẻ khác biệt.
 
 Đoạn bảy: Kín đáo có miệng.
 Cái nhỏ như vảy cá.
 Đại quân đang ở đó.
 Không có hậu quả.
-Dự đoán rằng: Miệng kín đáo, vảy nhỏ.
+Lời Trắc: Miệng kín đáo, vảy nhỏ.
 Nhờ vào vị quân chủ mà đạt được điều mong muốn.
 
 Đoạn tám: Mài răng dựa vào lợi.
 Ba năm không có quân chủ.
-Dự đoán rằng: Mài răng dựa vào lợi.
+Lời Trắc: Mài răng dựa vào lợi.
 Quân chủ tự mình bị lật đổ.
 
 Hàng chín.
 Sự so sánh của tai họa kín đáo, trước tiên đi xuống sau đó mới chết.
-Dự đoán rằng: Sự so sánh của tai họa kín đáo, cuối cùng không thể cướp đoạt được.
+Lời Trắc: Sự so sánh của tai họa kín đáo, cuối cùng không thể cướp đoạt được.
 
  Thân.
 Dương khí đang thực hiện lòng nhân ái.
@@ -1261,33 +1261,33 @@ Vạn vật đều thân thiết hòa thuận.
 
 Đoạn một: Thân cận nhưng không phải là da thịt của mình.
 Ý chí bị cắn xé.
-Dự đoán rằng: Thân cận nhưng không phải da thịt.
+Lời Trắc: Thân cận nhưng không phải da thịt.
 Trong lòng đang rảnh rang, thiếu sự gắn kết.
 
 Đoạn hai: Tin tưởng vào bên trong.
 Ý chí dựa vào mối quan hệ họ hàng.
-Dự đoán rằng: Tin tưởng vào bên trong.
+Lời Trắc: Tin tưởng vào bên trong.
 Không ai can thiệp.
 
 Đoạn ba: Con nhện không thuộc về tổ.
 Con ong bắp cày bắt lấy nó.
 Không đón nhận sự hãm hại của ngư dân.
-Dự đoán rằng: Con nhện không thuộc về tổ.
+Lời Trắc: Con nhện không thuộc về tổ.
 Mất đi bản thể của mình.
 
 Đoạn bốn: Khách và chủ thân cận theo lễ nghi.
 Ăn uống gần gũi.
-Dự đoán rằng: Khách và chủ thân cận theo lễ nghi.
+Lời Trắc: Khách và chủ thân cận theo lễ nghi.
 Khách và chủ cùng nhau hòa hợp.
 
 Đoạn năm: Sâu không sâu.
 Người bạn sẽ bỏ đi.
-Dự đoán rằng: Sâu không sâu.
+Lời Trắc: Sâu không sâu.
 Mất đi đồng loại mà không có phương hướng.
 
 Đoạn sáu: Rất sâu sắc.
 Kẻ quân tử cầm lấy cái đấu.
-Dự đoán rằng: Kẻ quân tử rất sâu sắc.
+Lời Trắc: Kẻ quân tử rất sâu sắc.
 Được người giúp đỡ không có biên giới.
 
 Đoạn bảy: Căng thẳng dây leo cao vút.
@@ -1431,43 +1431,43 @@ Phù hợp với đức thâm huyền.
 # Thái Huyền Kinh — Phần VII
 
 **PHẦN MỘT: LẦN BA**
-Lần ba: Tâm chứa lợi lộc đầy ngực. Không thuận cho đại công. Đo lường nói: Tâm chứa lợi lộc đầy ngực. Là cửa ngõ mưu cầu lợi.
-Lần bốn: Tiểu nhân thịnh vượng, thần tử tuân phục. Cửa của bậc đại nhân. Đo lường nói: Tiểu nhân thịnh vượng, thần tử tuân phục. Việc thờ phụng người nhân đức hiền tài.
-Lần năm: Phúc khí đầy vai. Nâng tai họa vung tay. Đo lường nói: Phúc khí đầy vai, nâng tai họa. Là đạo của tiểu nhân.
-Lần sáu: Ánh sáng trời ban. Mở rộng biên cương. Người khiêm tốn có phước lành. Đo lường nói: Ánh sáng trời ban. Người khiêm tốn thì đại thịnh.
-Lần bảy: Cưỡi lửa, nước lạnh đến. Đo lường nói: Cưỡi lửa, nước lạnh đến. Tai họa không xa.
-Lần tám: Chạm vào sự đầy đặn rực rỡ. Gặp nguy cơ sụp đổ sau này. Đo lường nói: Chạm vào sự đầy đặn. Nguy cơ khó tránh khỏi.
-Cửu trên: Cực thịnh không thể cứu vãn. Tai họa giáng từ trời. Đo lường nói: Cực thịnh không thể cứu. Đạo trời đảo ngược.
+Lần ba: Tâm chứa lợi lộc đầy ngực. Không thuận cho đại công. Lời Trắc: Tâm chứa lợi lộc đầy ngực. Là cửa ngõ mưu cầu lợi.
+Lần bốn: Tiểu nhân thịnh vượng, thần tử tuân phục. Cửa của bậc đại nhân. Lời Trắc: Tiểu nhân thịnh vượng, thần tử tuân phục. Việc thờ phụng người nhân đức hiền tài.
+Lần năm: Phúc khí đầy vai. Nâng tai họa vung tay. Lời Trắc: Phúc khí đầy vai, nâng tai họa. Là đạo của tiểu nhân.
+Lần sáu: Ánh sáng trời ban. Mở rộng biên cương. Người khiêm tốn có phước lành. Lời Trắc: Ánh sáng trời ban. Người khiêm tốn thì đại thịnh.
+Lần bảy: Cưỡi lửa, nước lạnh đến. Lời Trắc: Cưỡi lửa, nước lạnh đến. Tai họa không xa.
+Lần tám: Chạm vào sự đầy đặn rực rỡ. Gặp nguy cơ sụp đổ sau này. Lời Trắc: Chạm vào sự đầy đặn. Nguy cơ khó tránh khỏi.
+Cửu trên: Cực thịnh không thể cứu vãn. Tai họa giáng từ trời. Lời Trắc: Cực thịnh không thể cứu. Đạo trời đảo ngược.
 
 **PHẦN HAI: DƯỞNG**
 Dương khí đang chiếm lĩnh bề mặt, hiển hách. Làm thành tường thành cho vạn vật. Vạn vật đều vượt qua.
-Ban đầu: Không danh tiếng, không tội lỗi. Giữ vững nhà cửa. Đo lường nói: Không danh tiếng, tránh tội lỗi. Đạo ấy thường hằng.
-Lần hai: Nhà không có ấm. Bà con cháu tiếp nối. Hoặc rửa sạch bụi bẩn. Đo lường nói: Nhà không có ấm. Không ai tiếp nối được.
-Lần ba: Trưởng trẻ phân thứ tự. Con khắc phục cha. Đo lường nói: Con khắc phục cha. Mới có thể hưng thịnh.
-Lần bốn: Thấy lợn ở bên hiên. Chó bám theo dấu vết. Đo lường nói: Thấy lợn ở hiên. Thân phận không phước lành.
-Lần năm: Đầu đuôi thuyền điều hòa an ổn. Thuận lợi cho giàu có và chính trực. Đo lường nói: Đầu đuôi thuyền an toàn. Tuân theo biên cương của mình.
-Lần sáu: Bỏ ngoài giếng và bếp lò. Ba năm nhìn thấy lưng quay đi. Đo lường nói: Bỏ ngoài giếng và bếp. Ba năm không được hưởng thụ.
-Lần bảy: Lão phụ mặc áo cưỡi xe. Thiếu nữ xách ấm. Thuận lợi cho việc khảo sát nhà cửa. Đo lường nói: Lão phụ mặc áo cưỡi xe. Thân phận ấy cường tráng.
-Lần tám: Quay lại cơ hội. Đôi khi chia đôi. Nhà cửa không tốt đẹp. Đo lường nói: Quay lại cơ hội, đôi khi chia đôi. Việc dùng trong nhà không tốt.
-Cửu trên: Cây mọc chồi non. Giống nòi không dứt. Đo lường nói: Cây mọc chồi non. Loài ấy sẽ dài lâu.
+Ban đầu: Không danh tiếng, không tội lỗi. Giữ vững nhà cửa. Lời Trắc: Không danh tiếng, tránh tội lỗi. Đạo ấy thường hằng.
+Lần hai: Nhà không có ấm. Bà con cháu tiếp nối. Hoặc rửa sạch bụi bẩn. Lời Trắc: Nhà không có ấm. Không ai tiếp nối được.
+Lần ba: Trưởng trẻ phân thứ tự. Con khắc phục cha. Lời Trắc: Con khắc phục cha. Mới có thể hưng thịnh.
+Lần bốn: Thấy lợn ở bên hiên. Chó bám theo dấu vết. Lời Trắc: Thấy lợn ở hiên. Thân phận không phước lành.
+Lần năm: Đầu đuôi thuyền điều hòa an ổn. Thuận lợi cho giàu có và chính trực. Lời Trắc: Đầu đuôi thuyền an toàn. Tuân theo biên cương của mình.
+Lần sáu: Bỏ ngoài giếng và bếp lò. Ba năm nhìn thấy lưng quay đi. Lời Trắc: Bỏ ngoài giếng và bếp. Ba năm không được hưởng thụ.
+Lần bảy: Lão phụ mặc áo cưỡi xe. Thiếu nữ xách ấm. Thuận lợi cho việc khảo sát nhà cửa. Lời Trắc: Lão phụ mặc áo cưỡi xe. Thân phận ấy cường tráng.
+Lần tám: Quay lại cơ hội. Đôi khi chia đôi. Nhà cửa không tốt đẹp. Lời Trắc: Quay lại cơ hội, đôi khi chia đôi. Việc dùng trong nhà không tốt.
+Cửu trên: Cây mọc chồi non. Giống nòi không dứt. Lời Trắc: Cây mọc chồi non. Loài ấy sẽ dài lâu.
 
 **PHẦN BA: PHÁP**
 Dương khí cao vút, thiết lập pháp luật. Vạn vật ngước nhìn văn tự của nó. Không ai không chịu tuân theo.
-Ban đầu: Tạo ra pháp luật nhưng không tuân thủ. Đo lường nói: Tạo ra pháp luật nhưng không tuân thủ. Không đủ để sử dụng.
-Lần hai: Mô phỏng pháp luật để đạt trung đạo. Có thể thành công. Đo lường nói: Mô phỏng pháp luật để đạt trung đạo. Là điều chung của mọi người.
-Lần ba: Thước kẻ và dây dọi không thẳng. Mất đi quy tắc. Đo lường nói: Thước kẻ và dây dọi không thẳng. Việc sử dụng sai lệch.
-Lần bốn: Thước kẻ, dây dọi, quy tắc. Không vi phạm việc tôi thực hiện. Đo lường nói: Thước kẻ, dây dọi, quy tắc. Thực hành từ chính mình.
-Lần năm: Dây thừng lủng củng. Chai lọ đầy bụng. Nước giếng mênh mông. Cuối cùng không được ăn uống. Đo lường nói: Chai lọ đầy bụng. Không phải là học phương pháp đúng đắn.
-Lần sáu: Ở kỷ cương, ở Cương lĩnh. Chỉ ra ánh sáng chính trực. Đo lường nói: Ở kỷ cương, ở Cương lĩnh. Đại thống minh mẫn.
-Lần bảy: Mạng lưới dày rời khỏi vực sâu. Không thuận lợi cho cá vảy. Đo lường nói: Mạng lưới dày rời khỏi vực. Pháp luật khắc nghiệt được trương lên.
-Lần tám: Chính kẻ có tội. Đối mặt với tôi vô tà. Đo lường nói: Chính kẻ có tội. Bị đánh đập mà đến.
-Cửu trên: Giếng không có thành. Nước thẳng lan tràn. Không phải suối, không phải thung lũng. Cuối cùng là lỗi lầm. Đo lường nói: Giếng không có thành. Pháp luật hoang mang tự ý.
+Ban đầu: Tạo ra pháp luật nhưng không tuân thủ. Lời Trắc: Tạo ra pháp luật nhưng không tuân thủ. Không đủ để sử dụng.
+Lần hai: Mô phỏng pháp luật để đạt trung đạo. Có thể thành công. Lời Trắc: Mô phỏng pháp luật để đạt trung đạo. Là điều chung của mọi người.
+Lần ba: Thước kẻ và dây dọi không thẳng. Mất đi quy tắc. Lời Trắc: Thước kẻ và dây dọi không thẳng. Việc sử dụng sai lệch.
+Lần bốn: Thước kẻ, dây dọi, quy tắc. Không vi phạm việc tôi thực hiện. Lời Trắc: Thước kẻ, dây dọi, quy tắc. Thực hành từ chính mình.
+Lần năm: Dây thừng lủng củng. Chai lọ đầy bụng. Nước giếng mênh mông. Cuối cùng không được ăn uống. Lời Trắc: Chai lọ đầy bụng. Không phải là học phương pháp đúng đắn.
+Lần sáu: Ở kỷ cương, ở Cương lĩnh. Chỉ ra ánh sáng chính trực. Lời Trắc: Ở kỷ cương, ở Cương lĩnh. Đại thống minh mẫn.
+Lần bảy: Mạng lưới dày rời khỏi vực sâu. Không thuận lợi cho cá vảy. Lời Trắc: Mạng lưới dày rời khỏi vực. Pháp luật khắc nghiệt được trương lên.
+Lần tám: Chính kẻ có tội. Đối mặt với tôi vô tà. Lời Trắc: Chính kẻ có tội. Bị đánh đập mà đến.
+Cửu trên: Giếng không có thành. Nước thẳng lan tràn. Không phải suối, không phải thung lũng. Cuối cùng là lỗi lầm. Lời Trắc: Giếng không có thành. Pháp luật hoang mang tự ý.
 
 **PHẦN BỐN: ỨNG**
 Dương khí đạt đến cực điểm ở trên. Âm tín nẩy mầm từ dưới lên trên. Dưới cùng tương ứng.
-Ban đầu: Sáu thân cây trải ra như lưới. Năm cành rời rạc như vậy. Đo lường nói: Sáu thân cây trải ra như lưới. Bám dính vào quân chủ.
-Lần hai: Trên ban hành. Dưới hòa hợp theo. Nếu không đúng thì không được. Đo lường nói: Trên ban hành, dưới hòa hợp. Cơ quan không phải là chân chính.
-Lần ba: Một dọc một ngang. Mạng trời chằng chịt. Đo lường nói: Một dọc một ngang. Kinh Vĩ được bày ra.
+Ban đầu: Sáu thân cây trải ra như lưới. Năm cành rời rạc như vậy. Lời Trắc: Sáu thân cây trải ra như lưới. Bám dính vào quân chủ.
+Lần hai: Trên ban hành. Dưới hòa hợp theo. Nếu không đúng thì không được. Lời Trắc: Trên ban hành, dưới hòa hợp. Cơ quan không phải là chân chính.
+Lần ba: Một dọc một ngang. Mạng trời chằng chịt. Lời Trắc: Một dọc một ngang. Kinh Vĩ được bày ra.
 Lần bốn: Cầm lấy lưới của tôi. Gắn vào lưới ở đồng vùng đất.
 
 ---
@@ -1478,25 +1478,25 @@ Lần bốn: Cầm lấy lưới của tôi. Gắn vào lưới ở đồng vùn
 
 Đoạn thứ năm: Chén lớn có thể uống rượu.
 Không đều đặn, không trang nghiêm.
-Dự đoán rằng: Chén lớn có thể uống rượu.
+Lời Trắc: Chén lớn có thể uống rượu.
 Tiệc ăn không có ý nghĩa.
 Đoạn thứ sáu: Năm vị giác hòa hợp điều chỉnh như đẹp đẽ vậy.
 Tiệc của bậc đại nhân.
-Dự đoán rằng: Tiệc ăn do hương vị hòa hợp.
+Lời Trắc: Tiệc ăn do hương vị hòa hợp.
 Việc của tể tướng và phụ chính.
 Đoạn thứ bảy: Thịt bò mỡ, lớp mỡ đúng chỗ.
 Không rửa nồi mà nấu.
 Thì bệnh ói mửa sẽ đến ngay.
-Dự đoán rằng: Thịt bò mỡ bị ói ra.
+Lời Trắc: Thịt bò mỡ bị ói ra.
 Là tâm chí không sạch sẽ.
 Đoạn thứ tám: Ăn phần thừa thãi.
 Cho dù đói cũng không phá hủy.
-Dự đoán rằng: Ăn phần thừa thãi.
+Lời Trắc: Ăn phần thừa thãi.
 Chấp nhận đức hạnh của mình.
 Hạng trên chín.
 Lò bếp tắt lửa.
 Chỉ là tai họa của gia đình.
-Dự đoán rằng: Lò bếp tắt lửa là kẻ trộm của quốc gia.
+Lời Trắc: Lò bếp tắt lửa là kẻ trộm của quốc gia.
  lớn.
 Âm khí hư trong nội bộ.
 Dương khí mênh mông ở bên ngoài.
@@ -1504,87 +1504,87 @@ Vật cùng với nắp đĩa.
 Ban đầu một: Sâu thẳn bao la rộng lớn.
 Bao trùm không phương hướng.
 Mịt mờ tối tăm.
-Dự đoán rằng: Sâu thẳm bao la rộng lớn.
+Lời Trắc: Sâu thẳm bao la rộng lớn.
 Tài trợ và bao bọc không phương hướng.
 Ban đầu hai: Mở rộng suy nghĩ của mình.
 Cố gắng tự rèn giũa bản thân.
-Dự đoán rằng: Mở rộng suy nghĩ của mình.
+Lời Trắc: Mở rộng suy nghĩ của mình.
 Bị tư tưởng làm tổn thương.
 Ban đầu ba: Lớn nhưng không thực sự lớn.
 Lợi ích để trở nên vĩ đại.
-Dự đoán rằng: Lớn nhưng không thực sự lớn.
+Lời Trắc: Lớn nhưng không thực sự lớn.
 Dùng cái nhỏ làm nền tảng.
 Ban đầu bốn: Mở rộng cổng thành và ngoại vi.
 Không được dùng dao.
 Gọi là hư vô.
-Dự đoán rằng: Mở rộng cổng thành và ngoại vi.
+Lời Trắc: Mở rộng cổng thành và ngoại vi.
 Thực tế đi, danh tiếng đến.
 Ban đầu năm: Bao trùm sự hoang dã nhưng giữ lấy trung tâm.
 Có thể chiến thắng.
-Dự đoán rằng: Bao trùm sự hoang dã nhưng giữ lấy trung tâm.
+Lời Trắc: Bao trùm sự hoang dã nhưng giữ lấy trung tâm.
 Giám sát chín bộ tộc phương Bắc.
 Ban đầu sáu: Lớn mất nhỏ.
 Mất nhiều, mất ít.
-Dự đoán rằng: Lớn mất nhỏ.
+Lời Trắc: Lớn mất nhỏ.
 Tai họa bắt nguồn từ vi tế.
 Ban đầu bảy: Lớn quá xa hoa và Du ngoặt.
 Tự cắt giảm để trở nên vuông vức.
 Hoặc được thêm vào bữa ăn.
-Dự đoán rằng: Xa hoa và Du ngoặt dẫn đến bị cắt giảm.
+Lời Trắc: Xa hoa và Du ngoặt dẫn đến bị cắt giảm.
 Biết tự phê phán bản thân.
 Ban đầu tám: Tường cao, nền dốc đứng.
 Ba năm không xây dựng lại.
 Sụp đổ.
-Dự đoán rằng: Tường cao, nền dốc đứng.
+Lời Trắc: Tường cao, nền dốc đứng.
 Sự sụp đổ không chậm trễ.
 Hạng trên chín.
 Đoàn người lớn bị khinh miệt.
 Từ chối xuất hiện từ ngoài trời.
-Dự đoán rằng: Kết thúc vĩ đại nhưng bị khinh miệt.
+Lời Trắc: Kết thúc vĩ đại nhưng bị khinh miệt.
 Cái nhỏ trở thành nguồn lực cho cái lớn.
  bao la.
 Âm khí thu lại và làm cho nó mệt mỏi.
 Dương khí vẫn mênh mông và mở rộng nó.
 Ban đầu một: Mở rộng và bao la.
 Không chỉnh sửa nền móng của mình.
-Dự đoán rằng: Mở rộng và bao la.
+Lời Trắc: Mở rộng và bao la.
 Nền tảng ban đầu bị nghiêng lệch.
 Ban đầu hai: Khung bằng vàng, cột bằng ngọc.
 Mở rộng tại thành trì.
-Dự đoán rằng: Khung bằng vàng, cột bằng ngọc.
+Lời Trắc: Khung bằng vàng, cột bằng ngọc.
 Phù trợ chính đáng.
 Ban đầu ba: Mở rộng không có con cái.
 Phòng chứa đá và người vợ.
-Dự đoán rằng: Mở rộng không có con cái.
+Lời Trắc: Mở rộng không có con cái.
 Làm sao mà sinh được hậu thế.
 Ban đầu bốn: Mở rộng cổng cửa.
 Dùng để ngăn chặn kẻ cướp và tù binh.
-Dự đoán rằng: Mở rộng cổng cửa.
+Lời Trắc: Mở rộng cổng cửa.
 Hoạt động quy mô lớn.
 Ban đầu năm: Cổng trời mở toang.
 Mở rộng bậc thềm của đại sảnh.
 Hoặc sinh ra sự sai biệt.
-Dự đoán rằng: Cổng trời mở toang.
+Lời Trắc: Cổng trời mở toang.
 Đức hạnh không thể lấp đầy đại sảnh.
 Ban đầu sáu: Giữ cho cao lớn và tôn vinh.
 Hàng trăm chư hầu đều hùng mạnh.
 Đây là nơi đức hạnh được hưng thịnh.
-Dự đoán rằng: Giữ cho cao lớn và tôn vinh.
+Lời Trắc: Giữ cho cao lớn và tôn vinh.
 Đây chính là thời thái bình.
 Ban đầu bảy: Bên ngoài lớn, bên trong trống rỗng.
 Người quân tử đến chốn hoang dã.
 Người tiểu nhân vào nhà ở.
-Dự đoán rằng: Bên ngoài lớn.
+Lời Trắc: Bên ngoài lớn.
 Trong lòng không có người.
 Ban đầu tám: Mở rộng bên ngoài.
 Trống rỗng bên trong.
 Lợi dụng trống trận và chiêng đồng.
-Dự đoán rằng: Mở rộng bên ngoài, trống rỗng bên trong.
+Lời Trắc: Mở rộng bên ngoài, trống rỗng bên trong.
 Như vậy mới có thể được biết đến.
 Hạng trên chín.
 Đạt đến mức mở rộng tối đa tại vùng cao nguyên.
 Ba năm không có trẻ con.
-Dự đoán rằng: Đạt đến mức mở rộng tối đa tại vùng cao nguyên.
+Lời Trắc: Đạt đến mức mở rộng tối đa tại vùng cao nguyên.
 Cuối cùng không có ai làm tôi tớ.
  văn chương.
 Âm khí thu lại chất liệu bên trong.
@@ -1653,35 +1653,35 @@ Không có chỗ dung thân cho tư lợi.
 
 ### Thủ 53: Đường (Khoáng đạt — Tiếp) & Thủ 54: Thường (Hằng thường) & Thủ 55: Độ (Chừng mực)
 
-* **Hào bảy (Thủ Đường):** Bắn ba con chim đang bay; rõ ràng lên đường chinh phạt, suốt ngày chẳng quay về. Trắc viết: Bắn ba con chim đang bay, vì đi mãi không biết chốn theo về vậy.
-* **Hào tám:** Thất thế mà thu lại bổng lộc; thần xã tắc ngừng khóc, hoặc được ban ơn tắm gội. Trắc viết: Thu lại bổng lộc mà cuối cùng vẫn mất vậy.
-* **Hào chín:** Dùng minh châu bắn vào thịt chim đang bay, cái được chẳng bù nổi cái mất. Trắc viết: Dùng ngọc châu bắn thịt chim, ấy là phí tổn chẳng tương xứng vậy.
+* **Hào bảy (Thủ Đường):** Bắn ba con chim đang bay; rõ ràng lên đường chinh phạt, suốt ngày chẳng quay về. Lời Trắc: Bắn ba con chim đang bay, vì đi mãi không biết chốn theo về vậy.
+* **Hào tám:** Thất thế mà thu lại bổng lộc; thần xã tắc ngừng khóc, hoặc được ban ơn tắm gội. Lời Trắc: Thu lại bổng lộc mà cuối cùng vẫn mất vậy.
+* **Hào chín:** Dùng minh châu bắn vào thịt chim đang bay, cái được chẳng bù nổi cái mất. Lời Trắc: Dùng ngọc châu bắn thịt chim, ấy là phí tổn chẳng tương xứng vậy.
 
 ### Thủ 54: Thường (Hằng thường)
 Khí Âm dùng để biết đạo bề tôi, khí Dương dùng để biết đạo bậc quân vương; ấy là đạo vua tôi, muôn đời không đổi.
 
-* **Sơ nhất:** Đội mực thước thần linh, bước theo khuôn phép lành; lấy một sánh với muôn, rốt cuộc không gặt hái. Trắc viết: Đội mực thước thần linh, là thể hiện cái dáng vẻ thuần nhất vậy.
-* **Thứ hai:** Trong lòng thường ẩn nữ nhân, giữ chính thì nguy. Trắc viết: Trong lòng thường ẩn nữ nhân, là chẳng ngay thẳng vậy.
-* **Thứ ba:** Hằng ngày giữ vững đức mình, ba năm chẳng màng ăn uống. Trắc viết: Hằng ngày giữ vững đức mình, ấy là đạo làm vua vậy.
-* **Thứ tư:** Mặt trăng không giữ độ thường, hoặc lệch đường đi. Trắc viết: Mặt trăng không giữ độ thường, là bề tôi mất phép tắc hành xử vậy.
-* **Thứ năm:** Tung hoành ngang dọc đều giữ phép thường của trời đất. Trắc viết: Tung hoành giữ phép, ấy là lẽ thường của vua tôi vậy.
-* **Thứ sáu:** Đạt bảy mà đến chín, mềm yếu uốn cong cái cương cường, chẳng thắng nổi lẽ thường. Trắc viết: Đạt bảy mà đến chín, ấy là bỏ lúc thịnh mà cưỡi lên lúc suy vậy.
-* **Thứ bảy:** Dào dạt qua lại, giữ lẽ thường dù có vẻ suy giảm, vẫn gánh vác được đạo chính. Trắc viết: Dào dạt qua lại, là lấy lẽ chính để nối tiếp chỗ sai vậy.
-* **Thứ tám:** Bệnh thường mà coi như không bệnh, lỗi thành chẳng ai truy xét. Trắc viết: Bệnh thường mà chẳng lo chữa, là chẳng thể tự trị vậy.
-* **Thượng cửu:** Biết bệnh của mình mà lo chữa trị, thầy cúng và thầy thuốc đều không lầm lỗi. Trắc viết: Lo chữa cái bệnh của mình, ấy là có thể tự trị vậy.
+* **Sơ nhất:** Đội mực thước thần linh, bước theo khuôn phép lành; lấy một sánh với muôn, rốt cuộc không gặt hái. Lời Trắc: Đội mực thước thần linh, là thể hiện cái dáng vẻ thuần nhất vậy.
+* **Thứ hai:** Trong lòng thường ẩn nữ nhân, giữ chính thì nguy. Lời Trắc: Trong lòng thường ẩn nữ nhân, là chẳng ngay thẳng vậy.
+* **Thứ ba:** Hằng ngày giữ vững đức mình, ba năm chẳng màng ăn uống. Lời Trắc: Hằng ngày giữ vững đức mình, ấy là đạo làm vua vậy.
+* **Thứ tư:** Mặt trăng không giữ độ thường, hoặc lệch đường đi. Lời Trắc: Mặt trăng không giữ độ thường, là bề tôi mất phép tắc hành xử vậy.
+* **Thứ năm:** Tung hoành ngang dọc đều giữ phép thường của trời đất. Lời Trắc: Tung hoành giữ phép, ấy là lẽ thường của vua tôi vậy.
+* **Thứ sáu:** Đạt bảy mà đến chín, mềm yếu uốn cong cái cương cường, chẳng thắng nổi lẽ thường. Lời Trắc: Đạt bảy mà đến chín, ấy là bỏ lúc thịnh mà cưỡi lên lúc suy vậy.
+* **Thứ bảy:** Dào dạt qua lại, giữ lẽ thường dù có vẻ suy giảm, vẫn gánh vác được đạo chính. Lời Trắc: Dào dạt qua lại, là lấy lẽ chính để nối tiếp chỗ sai vậy.
+* **Thứ tám:** Bệnh thường mà coi như không bệnh, lỗi thành chẳng ai truy xét. Lời Trắc: Bệnh thường mà chẳng lo chữa, là chẳng thể tự trị vậy.
+* **Thượng cửu:** Biết bệnh của mình mà lo chữa trị, thầy cúng và thầy thuốc đều không lầm lỗi. Lời Trắc: Lo chữa cái bệnh của mình, ấy là có thể tự trị vậy.
 
 ### Thủ 55: Độ (Chừng mực)
 Khí Âm mỗi ngày một rộn ràng, khí Dương mỗi ngày một nghỉ ngơi; rộn ràng hay nghỉ ngơi thảy đều đạt đúng độ mức của mình.
 
-* **Sơ nhất:** Giữa chừng mất độ mức riêng lẻ. Trắc viết: Giữa chừng mất độ, chẳng thể nên việc vậy.
-* **Thứ hai:** Rót tràn không dứt, giữ được chừng mực trong chỗ u tối. Trắc viết: Rót tràn không dứt, thế mới giữ được lẽ ngay thẳng vậy.
-* **Thứ ba:** Độ nhỏ chênh lệch, ấy là thềm bậc của sự nghiêng đổ lớn. Trắc viết: Độ nhỏ chênh lệch, thì độ lớn ắt nghiêng vậy.
-* **Thứ tư:** Cột trụ rường cột có lợi cho thành lũy. Trắc viết: Cái lợi của rường cột, ấy là thuận lợi cho việc dựng xây kinh doanh vậy.
-* **Thứ năm:** Cột trụ chẳng ngay, nghiêng đổ nơi doanh trại. Trắc viết: Cột trụ chẳng ngay, chẳng thể yên ổn vậy.
-* **Thứ sáu:** Bậc đại nhân giữ độ lớn, kiểm xét phép tắc, bày tượng nơi trời, rủ xuống khuôn mẫu. Trắc viết: Bậc đại nhân giữ độ, bày tượng giữ chính vậy.
-* **Thứ bảy:** Không giữ chừng mực phép tắc, quỷ thần liền chê cười. Trắc viết: Không giữ phép tắc, bị bậc minh sát chê cười vậy.
-* **Thứ tám:** Đá son không thể cướp sắc đỏ, ấy là cái tất yếu của kẻ sĩ giữ tiết tháo. Trắc viết: Đá son không bị cướp sắc, có thể cùng giao ước tin cậy vậy.
-* **Thượng cửu:** Sai lệch tích lũy, đến khi mượn mười năm cũng khó phục hồi. Trắc viết: Sai lệch tích lũy như nợ vay, chẳng thể tự tạo lập được nữa vậy.
+* **Sơ nhất:** Giữa chừng mất độ mức riêng lẻ. Lời Trắc: Giữa chừng mất độ, chẳng thể nên việc vậy.
+* **Thứ hai:** Rót tràn không dứt, giữ được chừng mực trong chỗ u tối. Lời Trắc: Rót tràn không dứt, thế mới giữ được lẽ ngay thẳng vậy.
+* **Thứ ba:** Độ nhỏ chênh lệch, ấy là thềm bậc của sự nghiêng đổ lớn. Lời Trắc: Độ nhỏ chênh lệch, thì độ lớn ắt nghiêng vậy.
+* **Thứ tư:** Cột trụ rường cột có lợi cho thành lũy. Lời Trắc: Cái lợi của rường cột, ấy là thuận lợi cho việc dựng xây kinh doanh vậy.
+* **Thứ năm:** Cột trụ chẳng ngay, nghiêng đổ nơi doanh trại. Lời Trắc: Cột trụ chẳng ngay, chẳng thể yên ổn vậy.
+* **Thứ sáu:** Bậc đại nhân giữ độ lớn, kiểm xét phép tắc, bày tượng nơi trời, rủ xuống khuôn mẫu. Lời Trắc: Bậc đại nhân giữ độ, bày tượng giữ chính vậy.
+* **Thứ bảy:** Không giữ chừng mực phép tắc, quỷ thần liền chê cười. Lời Trắc: Không giữ phép tắc, bị bậc minh sát chê cười vậy.
+* **Thứ tám:** Đá son không thể cướp sắc đỏ, ấy là cái tất yếu của kẻ sĩ giữ tiết tháo. Lời Trắc: Đá son không bị cướp sắc, có thể cùng giao ước tin cậy vậy.
+* **Thượng cửu:** Sai lệch tích lũy, đến khi mượn mười năm cũng khó phục hồi. Lời Trắc: Sai lệch tích lũy như nợ vay, chẳng thể tự tạo lập được nữa vậy.
 
 ---
 
@@ -1980,55 +1980,55 @@ Hàng ba: Nhìn vào phẩm đức của họ thì có thể gánh vác việc n
 
 ### Phần 1: Thái Huyền Kinh – Đoạn 11 (1)
 
-Thứ tư: Phấn son điểm trang cho trán, mưa rào làm ướt râu tóc. Nhìn thì không thấy vẻ đẹp. Đoán rằng: Phấn son điểm trán, mưa rào ướt râu. Không thể nhẫn nại để chiêm ngưỡng.
+Thứ tư: Phấn son điểm trang cho trán, mưa rào làm ướt râu tóc. Nhìn thì không thấy vẻ đẹp. Lời Trắc: Phấn son điểm trán, mưa rào ướt râu. Không thể nhẫn nại để chiêm ngưỡng.
 
-Thứ năm: Phượng hoàng và chim loan bay lượn hỗn loạn. Đức hạnh của chúng cũng hỗn loạn như vậy. Đoán rằng: Chim loan phượng hoàng bay lượn hỗn loạn. Đức sáng ngời rực rỡ.
+Thứ năm: Phượng hoàng và chim loan bay lượn hỗn loạn. Đức hạnh của chúng cũng hỗn loạn như vậy. Lời Trắc: Chim loan phượng hoàng bay lượn hỗn loạn. Đức sáng ngời rực rỡ.
 
-Thứ sáu: Xe trắng, mái che màu xanh lục. Nhìn thấy điều này là tai hại. Chính đạo. Đoán rằng: Xe trắng, mái che xanh lục. Chỉ biết ham mê bên ngoài.
+Thứ sáu: Xe trắng, mái che màu xanh lục. Nhìn thấy điều này là tai hại. Chính đạo. Lời Trắc: Xe trắng, mái che xanh lục. Chỉ biết ham mê bên ngoài.
 
-Thứ bảy: Nhìn vào vết nứt. Không có sự ô uế. Đoán rằng: Nhìn vào vết nứt. Có thể tự sửa chữa mình.
+Thứ bảy: Nhìn vào vết nứt. Không có sự ô uế. Lời Trắc: Nhìn vào vết nứt. Có thể tự sửa chữa mình.
 
-Thứ tám: Chim Phượng vĩ (phỉ thúy) đang bay. Rách cánh của nó. Lông của con cáo Hỗn (con chim nhỏ) (hùng). Kẻ thù của chính thân mình. Đoán rằng: Chim phỉ thúy và cáo hùng. Thích làm điều gây tội lỗi.
+Thứ tám: Chim Phượng vĩ (phỉ thúy) đang bay. Rách cánh của nó. Lông của con cáo Hỗn (con chim nhỏ) (hùng). Kẻ thù của chính thân mình. Lời Trắc: Chim phỉ thúy và cáo hùng. Thích làm điều gây tội lỗi.
 
-Thứ chín: Mặt trời lặn mất ánh sáng. Tỏa sáng về phương Đông. Dùng để xem khởi đầu của nó. Đoán rằng: Mặt trời lặn mà tỏa sáng về phương Đông. Cuối cùng quay lại nhìn đầu nguồn.
+Thứ chín: Mặt trời lặn mất ánh sáng. Tỏa sáng về phương Đông. Dùng để xem khởi đầu của nó. Lời Trắc: Mặt trời lặn mà tỏa sáng về phương Đông. Cuối cùng quay lại nhìn đầu nguồn.
 
  Lặng. Âm thầm ấp ủ trong lòng dương. Dương thầm ấp ủ trong lòng âm. Ý chí hướng về cung điện Huyền.
 
-Ban đầu thứ nhất: Tai chìm vào cửa sổ. Không nghe được điều chính đạo. Đoán rằng: Tai chìm vào cửa sổ. Mất đi thể chất của đức hạnh.
+Ban đầu thứ nhất: Tai chìm vào cửa sổ. Không nghe được điều chính đạo. Lời Trắc: Tai chìm vào cửa sổ. Mất đi thể chất của đức hạnh.
 
-Thứ hai: Mắt chìm nhìn thấy cái trắng tự nó hiện ra. Tốt hơn là cái nhìn hời hợt của kẻ tầm thường. Đoán rằng: Mắt chìm nhìn thấy. Được cái đẹp chính đáng.
+Thứ hai: Mắt chìm nhìn thấy cái trắng tự nó hiện ra. Tốt hơn là cái nhìn hời hợt của kẻ tầm thường. Lời Trắc: Mắt chìm nhìn thấy. Được cái đẹp chính đáng.
 
-Thứ ba: Chìm đắm trong cái đẹp. Mũi tên của sự chính trực bị mất. Đoán rằng: Chìm đắm trong cái đẹp. Làm cho mình trở nên điếc và mù.
+Thứ ba: Chìm đắm trong cái đẹp. Mũi tên của sự chính trực bị mất. Lời Trắc: Chìm đắm trong cái đẹp. Làm cho mình trở nên điếc và mù.
 
-Thứ tư: Con chim Uy Du (vân Đồ (con chim non)) chìm vào việc nhìn. Ăn thứ đắng nhưng giữ được chính đạo. Đoán rằng: Chim vân Đồ (con chim non) chìm vào việc nhìn. Chọn lựa thức ăn một cách đúng đắn.
+Thứ tư: Con chim Uy Du (vân Đồ (con chim non)) chìm vào việc nhìn. Ăn thứ đắng nhưng giữ được chính đạo. Lời Trắc: Chim vân Đồ (con chim non) chìm vào việc nhìn. Chọn lựa thức ăn một cách đúng đắn.
 
-Thứ năm: Diều hâu bay cao vút. Chìm bụng của nó. Thích thịt tươi, ghét cháo loãng. Đoán rằng: Diều hâu bay cao vút. Sống dựa vào thức ăn thối rữa.
+Thứ năm: Diều hâu bay cao vút. Chìm bụng của nó. Thích thịt tươi, ghét cháo loãng. Lời Trắc: Diều hâu bay cao vút. Sống dựa vào thức ăn thối rữa.
 
-Thứ sáu: Nhìn thấy hạt gạo như một chuỗi liên tiếp. Sáng suốt. Có lợi để giúp vua chính trị. Đoán rằng: Nhìn thấy hạt gạo như chuỗi. Đạo của nó sáng rõ.
+Thứ sáu: Nhìn thấy hạt gạo như một chuỗi liên tiếp. Sáng suốt. Có lợi để giúp vua chính trị. Lời Trắc: Nhìn thấy hạt gạo như chuỗi. Đạo của nó sáng rõ.
 
-Thứ bảy: Bay đi như cái lồng, bay lại như cái lồng. Thịt đỏ của chim cú mèo và diều hâu hung dữ. Thận trọng. Đoán rằng: Chim cú mèo và thịt đỏ. Ăn thứ không tốt.
+Thứ bảy: Bay đi như cái lồng, bay lại như cái lồng. Thịt đỏ của chim cú mèo và diều hâu hung dữ. Thận trọng. Lời Trắc: Chim cú mèo và thịt đỏ. Ăn thứ không tốt.
 
-Thứ tám: Nhìn thấy được thuốc men. Có lợi cho việc chinh phạt. Đoán rằng: Nhìn thấy được thuốc men. Có lợi cho việc tiến bước chinh phạt.
+Thứ tám: Nhìn thấy được thuốc men. Có lợi cho việc chinh phạt. Lời Trắc: Nhìn thấy được thuốc men. Có lợi cho việc tiến bước chinh phạt.
 
-Thứ chín: Máu cứng như sắt. Chìm vào trán. Trước là thi thể, sau là tang tóc. Đoán rằng: Máu cứng chìm vào trán. Cuối cùng thất bại vì tham lam.
+Thứ chín: Máu cứng như sắt. Chìm vào trán. Trước là thi thể, sau là tang tóc. Lời Trắc: Máu cứng chìm vào trán. Cuối cùng thất bại vì tham lam.
 
  Nội. Âm rời khỏi bên trong mà ở bên ngoài. Dương rời khỏi bên ngoài mà ở bên trong. Vạn vật đã kết thúc.
 
-Ban đầu thứ nhất: Cẩn trọng khi cầu xin số chín từ người vợ. Đầu tiên là chính đạo, sau đó là bình an. Đoán rằng: Cẩn trọng khi cầu xin từ người vợ. Quản lý chính sự của phụ nữ.
+Ban đầu thứ nhất: Cẩn trọng khi cầu xin số chín từ người vợ. Đầu tiên là chính đạo, sau đó là bình an. Lời Trắc: Cẩn trọng khi cầu xin từ người vợ. Quản lý chính sự của phụ nữ.
 
-Thứ hai: Người chủ bên trong bị tà khí xâm nhập. Ở trên chiếc giường vàng kia. Đoán rằng: Người chủ bên trong bị tà khí. Xa rời sự bình an.
+Thứ hai: Người chủ bên trong bị tà khí xâm nhập. Ở trên chiếc giường vàng kia. Lời Trắc: Người chủ bên trong bị tà khí. Xa rời sự bình an.
 
-Thứ ba: Bạn ấy làm lễ nghi nhưng lại bi thương. Chạm vào bậc thang phía tây của tôi. Đoán rằng: Bạn ấy làm lễ nghi nhưng bi thương. Thay thế tình cảm của mẹ.
+Thứ ba: Bạn ấy làm lễ nghi nhưng lại bi thương. Chạm vào bậc thang phía tây của tôi. Lời Trắc: Bạn ấy làm lễ nghi nhưng bi thương. Thay thế tình cảm của mẹ.
 
-Thứ tư: Thích cái nhỏ, thích cái nguy hiểm. Mất chiếc áo lông thú ấm áp. Thận trọng. Đoán rằng: Thích cái nhỏ, thích cái nguy hiểm. Không đủ để vinh hiển.
+Thứ tư: Thích cái nhỏ, thích cái nguy hiểm. Mất chiếc áo lông thú ấm áp. Thận trọng. Lời Trắc: Thích cái nhỏ, thích cái nguy hiểm. Không đủ để vinh hiển.
 
-Thứ năm: Rồng xuống bùn lầy. Người quân tử lợi dụng việc cầu xin từ người vợ. Gặp người bình thường và thấp hèn. Đoán rằng: Rồng xuống bùn. Dương hạ xuống âm.
+Thứ năm: Rồng xuống bùn lầy. Người quân tử lợi dụng việc cầu xin từ người vợ. Gặp người bình thường và thấp hèn. Lời Trắc: Rồng xuống bùn. Dương hạ xuống âm.
 
-Thứ sáu: Chim hoàng hôn bay vào trong. Chùm lông của nó. Dù muốn lấp đầy cung điện. Không thấy bóng dáng người con gái. Đoán rằng: Hoàng hôn, chùm lông vào trong. Không thể tự kìm chế mình.
+Thứ sáu: Chim hoàng hôn bay vào trong. Chùm lông của nó. Dù muốn lấp đầy cung điện. Không thấy bóng dáng người con gái. Lời Trắc: Hoàng hôn, chùm lông vào trong. Không thể tự kìm chế mình.
 
-Thứ bảy: Tường khô nứt nẻ mọc cỏ dại. Đầu trọc, bên trong có những thiếu nữ trẻ tuổi. Có. Đoán rằng: Tường khô mọc cỏ dại. Vạn vật mừng rỡ giống nhau.
+Thứ bảy: Tường khô nứt nẻ mọc cỏ dại. Đầu trọc, bên trong có những thiếu nữ trẻ tuổi. Có. Lời Trắc: Tường khô mọc cỏ dại. Vạn vật mừng rỡ giống nhau.
 
-Thứ tám: Bên trong không thể khuất phục được người vợ. Nhà cửa và đất nước bị hoang tàn. Dấn sâu mà không nghiêng lệch. Đoán rằng: Bên trong không khuất phục được người vợ. Là tai họa của quốc gia.
+Thứ tám: Bên trong không thể khuất phục được người vợ. Nhà cửa và đất nước bị hoang tàn. Dấn sâu mà không nghiêng lệch. Lời Trắc: Bên trong không khuất phục được người vợ. Là tai họa của quốc gia.
 
 ### Phần 1: Thái Huyền Kinh - Đoạn 11 (Tiếp)
 
@@ -2420,13 +2420,13 @@ Lần chín: Âm dương mở ra khe nứt, biến đổi thành màu đỏ và 
 
 Thái Huyền Kinh nói rằng: Âm dương khởi động, vạn vật sinh sôi. Đỉnh điểm rồi lại quay về đối lập. Sự mất mát là do thiếu sót. Âm thịnh lớn lên như kẻ trộm. Dương không thể chiếm lĩnh được. Vật chất rơi vào bẫy mà không thể lường trước.
 
-* **Sơ nhất (Thủ Thất):** Đâm vào khoảng hư không mà gãy lưỡi dao. Trắc viết: Đâm vào khoảng không, tự dò xét điều sâu kín nơi vi tế vậy.
-* **Thứ hai:** Coi thường đức hạnh linh diệu nơi vi tế nên thất lạc. Trắc viết: Coi thường đức hạnh nên mất, vì chẳng biết sợ điều nhỏ nhặt vậy.
-* **Thứ ba:** Bỗng nhiên bước theo, lo lắng mà kinh sợ trong gốc rễ lòng mình. Trắc viết: Bỗng nhiên biết theo, ấy là có thể tự sửa đổi mình vậy.
-* **Thứ tư:** Tin quá hóa không ăn, đến mức trăng khuyết cuối tháng (trắc nặc). Trắc viết: Tin quá mà mất thực, mất đi bổng lộc chính đáng vậy.
-* **Thứ năm:** Nhi đồng áo vàng giữ trung đạo mà thịnh, người quân tử lấy đó tẩy rửa lỗi lầm. Trắc viết: Nhi đồng giữ trung đạo, dùng để tẩy rửa lầm lỗi vậy.
-* **Thứ sáu:** Đầy ắp kho tàng mà bỏ hoang đồng ruộng, ăn mất quả báu mà chẳng nuôi dưỡng gốc rễ. Trắc viết: Đầy kho hoang ruộng, chẳng biết tu sửa gốc rễ vậy.
-* **Thứ bảy:** Có bệnh thì dùng thuốc, việc vu đồng thì dùng rượu tế. Trắc viết: Có bệnh dùng thuốc, vu dùng rượu tế, tai họa có thể chuyển hóa được vậy.
+* **Sơ nhất (Thủ Thất):** Đâm vào khoảng hư không mà gãy lưỡi dao. Lời Trắc: Đâm vào khoảng không, tự dò xét điều sâu kín nơi vi tế vậy.
+* **Thứ hai:** Coi thường đức hạnh linh diệu nơi vi tế nên thất lạc. Lời Trắc: Coi thường đức hạnh nên mất, vì chẳng biết sợ điều nhỏ nhặt vậy.
+* **Thứ ba:** Bỗng nhiên bước theo, lo lắng mà kinh sợ trong gốc rễ lòng mình. Lời Trắc: Bỗng nhiên biết theo, ấy là có thể tự sửa đổi mình vậy.
+* **Thứ tư:** Tin quá hóa không ăn, đến mức trăng khuyết cuối tháng (trắc nặc). Lời Trắc: Tin quá mà mất thực, mất đi bổng lộc chính đáng vậy.
+* **Thứ năm:** Nhi đồng áo vàng giữ trung đạo mà thịnh, người quân tử lấy đó tẩy rửa lỗi lầm. Lời Trắc: Nhi đồng giữ trung đạo, dùng để tẩy rửa lầm lỗi vậy.
+* **Thứ sáu:** Đầy ắp kho tàng mà bỏ hoang đồng ruộng, ăn mất quả báu mà chẳng nuôi dưỡng gốc rễ. Lời Trắc: Đầy kho hoang ruộng, chẳng biết tu sửa gốc rễ vậy.
+* **Thứ bảy:** Có bệnh thì dùng thuốc, việc vu đồng thì dùng rượu tế. Lời Trắc: Có bệnh dùng thuốc, vu dùng rượu tế, tai họa có thể chuyển hóa được vậy.
 
 ---
 
@@ -2555,22 +2555,22 @@ Không đáng tin cậy.
 
 Lục lần thứ sáu: Mặt trời mất đi vẻ rực rỡ.
 Người quân tử sẽ suy giảm vận mệnh.
-Dự đoán rằng: Mặt trời mất đi vẻ rực rỡ,
+Lời Trắc: Mặt trời mất đi vẻ rực rỡ,
 Tự mình tỏa sáng lớn lao.
 
 Lục lần thứ bảy: Thuyền bị đâm thủng, xe bị lật nhào.
 Họa hại không ở xa.
-Dự đoán rằng: Thuyền bị đâm thủng, xe bị lật nhào,
+Lời Trắc: Thuyền bị đâm thủng, xe bị lật nhào,
 Không tránh khỏi họa tai gần kề.
 
 Lục lần thứ tám: Trẻ nhỏ nằm trong vực sâu.
 Người già lớn chèo thuyền cứu vớt.
-Dự đoán rằng: Người già lớn chèo thuyền,
+Lời Trắc: Người già lớn chèo thuyền,
 Cứu giúp thế giới yếu đuối.
 
 Lục lần thứ chín: Con dâu tằm bám vào cây dâu khô cằn.
 Kén của nó không chuyển sang màu vàng.
-Dự đoán rằng: Bám vào cây khô mà kén không vàng,
+Lời Trắc: Bám vào cây khô mà kén không vàng,
 Công lao của con dâu tằm thất bại.
 
  Khó khăn.
@@ -2579,47 +2579,47 @@ Nước đóng băng tạo thành giếng đất.
 Khí dương yếu ớt trong vực sâu.
 
 Canh nhất: Khó khăn khiến ta chìm trong bóng tối.
-Dự đoán rằng: Khó khăn khiến ta chìm trong bóng tối,
+Lời Trắc: Khó khăn khiến ta chìm trong bóng tối,
 Chưa hình thành rõ rệt.
 
 Canh hai: Đóng băng trong nước đá và bùn lầy.
 Con ngựa điên va vào cây gỗ.
-Dự đoán rằng: Con ngựa điên va vào cây gỗ,
+Lời Trắc: Con ngựa điên va vào cây gỗ,
 Sinh ra những điều phi lý.
 
 Canh ba: Phần giữa kiên định và cứng rắn.
 Khó khăn đối với những việc bất thường.
-Dự đoán rằng: Phần giữa kiên định,
+Lời Trắc: Phần giữa kiên định,
 Cuối cùng không bị nghiêng đổ.
 
 Canh bốn: Trứng vỡ, đá tròn lăn đi.
-Dự đoán rằng: Trứng vỡ thành đá tròn,
+Lời Trắc: Trứng vỡ thành đá tròn,
 Là khó khăn của kẻ tiểu nhân.
 
 Canh năm: Khó khăn không có kẽ hở.
 Khó khăn lớn nhưng không cần nỗ lực nhiều.
-Dự đoán rằng: Khó khăn không có kẽ hở,
+Lời Trắc: Khó khăn không có kẽ hở,
 Phần giữa kín mít bị chặn đứng.
 
 Canh sáu: Xe lớn chạy trên dòng sông.
 Trục trên chạm núi, trục dưới chạm nước.
-Dự đoán rằng: Xe lớn chạy trên dòng sông,
+Lời Trắc: Xe lớn chạy trên dòng sông,
 Trục xe hoạt động ở cả trên và dưới.
 
 Canh bảy: Kéo đá ra khỏi mặt đất.
 Sức lực tiêu hao để kéo dẫn.
-Dự đoán rằng: Kéo đá ra khỏi mặt đất,
+Lời Trắc: Kéo đá ra khỏi mặt đất,
 Lợi dụng thời cơ thuận lợi.
 
 Canh tám: Va vào đá làm vỡ gỗ.
 Gai dây bị gãy ở góc cạnh.
-Dự đoán rằng: Va vào đá làm vỡ gỗ,
+Lời Trắc: Va vào đá làm vỡ gỗ,
 Không phải là điều cần trị liệu.
 
 Canh chín: Sừng thú bị lột bỏ.
 Cuối cùng vẫn giữ được sự thẳng thắn.
 Nếu có kẻ xâm phạm.
-Dự đoán rằng: Sừng thú bị lột bỏ,
+Lời Trắc: Sừng thú bị lột bỏ,
 Cuối cùng vẫn giữ được sự thẳng thắn.
 
  Nỗ lực.
@@ -2628,52 +2628,52 @@ Khí dương ẩn mình trong bóng tối, tích lũy sức mạnh bên trong.
 
 Canh nhất: Nỗ lực mưu tính trong tâm trí.
 Không thuận lợi cho sự chính trực.
-Dự đoán rằng: Nỗ lực mưu tính nhưng không chính trực,
+Lời Trắc: Nỗ lực mưu tính nhưng không chính trực,
 Phần giữa không đúng đắn.
 
 Canh hai: Lao động mang lại ân huệ.
 Nỗ lực chân thành và khiêm tốn.
 Người quân tử có phần trung tâm.
-Dự đoán rằng: Lao động mang lại ân huệ,
+Lời Trắc: Lao động mang lại ân huệ,
 Có những tình cảm thực sự.
 
 Canh ba: Bị trói buộc ở góc cạnh của ta.
 Tiếng khóc rống vang.
 Chưa được vàng bạc hỗ trợ.
-Dự đoán rằng: Bị trói buộc ở góc cạnh của ta,
+Lời Trắc: Bị trói buộc ở góc cạnh của ta,
 Không được mệnh lệnh ban hành.
 
 Canh bốn: Nỗ lực về sức lực.
 Quên ăn vì làm việc quá sức.
 Người lớn có thể khắc phục.
-Dự đoán rằng: Nỗ lực quên ăn,
+Lời Trắc: Nỗ lực quên ăn,
 Là đức hạnh của người lớn.
 
 Canh năm: Ngựa điên và khó khăn.
 Họa tai ở gần, phúc lành ở xa.
-Dự đoán rằng: Sự điên cuồng và khó khăn,
+Lời Trắc: Sự điên cuồng và khó khăn,
 Xa lánh khỏi phúc lành.
 
 Canh sáu: Nỗ lực đạt được thành công.
 Gần gũi với trời đất.
-Dự đoán rằng: Nỗ lực đạt được thành công,
+Lời Trắc: Nỗ lực đạt được thành công,
 Trời đất ban phước trợ giúp.
 
 Canh bảy: Lao động bị kéo lê.
 Không thể điều khiển mũi theo đuôi.
 Hỏng hóc.
-Dự đoán rằng: Lao động bị kéo lê dẫn đến hỏng hóc,
+Lời Trắc: Lao động bị kéo lê dẫn đến hỏng hóc,
 Đường đi của nó nghịch lại.
 
 Canh tám: Lao động mệt mỏi.
 Tâm trí mê muội, không chịu bỏ qua việc đốt củi.
-Dự đoán rằng: Lao động mệt mỏi,
+Lời Trắc: Lao động mệt mỏi,
 Mình hy sinh vì nước nhà.
 
 Canh chín: Nỗ lực và nỗ lực.
 Chở xe xuống vực sâu.
 Cõng thuyền lên núi cao.
-Dự đoán rằng: Nỗ lực và nỗ lực,
+Lời Trắc: Nỗ lực và nỗ lực,
 Lao động không đạt được kết quả.
 
  Dưỡng dục: Khí âm phát triển mạnh ở đồng vùng đất, khí dương làm vạn vật đâm chồi nảy lộc.
@@ -2681,12 +2681,12 @@ Lao động không đạt được kết quả.
 
 Canh nhất: Ẩn tâm trong vực sâu.
 Làm đẹp cho gốc linh thiêng của nó.
-Dự đoán rằng: Ẩn tâm trong vực sâu,
+Lời Trắc: Ẩn tâm trong vực sâu,
 Thần thức không thoát ra ngoài.
 
 Canh hai: Dưỡng dục tà đạo.
 Hàm nguyên không phải là chính trực.
-Dự đoán rằng: Dưỡng dục tà đạo,
+Lời Trắc: Dưỡng dục tà đạo,
 Trung tâm bị thất bại.
 
 Canh ba: Phân bón để làm cho đồi núi phì nhiêu.
@@ -2736,7 +2736,7 @@ Chân vịn vào một bên, giá lạnh leo lên trời đỏ, bình yên nhậ
 ### Luận Thuật Ngữ Kinh Điển (Đoạn 14)
 
 Linh và Tạng, một hư một thực, sinh ra từ sự lệch lạc của số lẻ.
-Dự đoán rằng: Hư và Tạng, Linh và Lệch, là những biến chuyển liên miên không ngừng nghỉ.
+Lời Trắc: Hư và Tạng, Linh và Lệch, là những biến chuyển liên miên không ngừng nghỉ.
 Căn cứ vào "Trung" thì dương bắt đầu khởi phát, căn cứ vào "Ứng" thì âm bắt đầu sinh thành.
 "Chu" quay trở lại với đức, "Dinh" đi ngược lại với hình phạt.
 "Lạc" mang đến nỗi bi thương lớn lao, "Gặp" mang đến nguyện vọng nhỏ bé.
@@ -3167,43 +3167,43 @@ Mô phỏng là bắt chước.
 Bản đồ là hình tượng.
 Thông báo là con đường họ đi đến.
 
-*Trời mở mang sinh ra nhân dân, khiến họ có mặt để vận động, miệng để nói, mắt để nhìn, tai để nghe, tâm để suy nghĩ; có pháp tắc thì thành tựu, không pháp tắc thì không thành tựu, thực sự nếu thiếu uy nghiêm sẽ không được.
+Trời mở mang sinh ra nhân dân, khiến họ có mặt để vận động, miệng để nói, mắt để nhìn, tai để nghe, tâm để suy nghĩ; có pháp tắc thì thành tựu, không pháp tắc thì không thành tựu, thực sự nếu thiếu uy nghiêm sẽ không được.
 Đây là kinh mô phỏng.
 
-*Trời ban phát sợi gai làm áo, gấp nếp vải làm váy; hình ảnh áo và váy này nhằm biểu thị cho thiên hạ.
+Trời ban phát sợi gai làm áo, gấp nếp vải làm váy; hình ảnh áo và váy này nhằm biểu thị cho thiên hạ.
 Đây là mô phỏng ở chương ba tám.
 
-*Dùng da thú làm giáp, dùng mũ đội đầu làm giáo; mặc giáp cầm giáo để uy hiếp những kẻ không tuân lệnh.
+Dùng da thú làm giáp, dùng mũ đội đầu làm giáo; mặc giáp cầm giáo để uy hiếp những kẻ không tuân lệnh.
 Đây là mô phỏng ở chương bốn chín.
 
-*Người lớn được tôn trọng gọi là quân, người nhỏ bị hạ thấp gọi là thần; chế độ quân thần, trên dưới giao tiếp với nhau.
+Người lớn được tôn trọng gọi là quân, người nhỏ bị hạ thấp gọi là thần; chế độ quân thần, trên dưới giao tiếp với nhau.
 Đây là mô phỏng ở chương hai bảy.
 
-*Quỷ thần hoang dã khó lường, tưởng tượng không có phương hướng; không có mùa đông cũng không có mùa hè, việc tế lễ không có giới hạn, nên bậc thánh nhân ban hành điển lễ tế tự.
+Quỷ thần hoang dã khó lường, tưởng tượng không có phương hướng; không có mùa đông cũng không có mùa hè, việc tế lễ không có giới hạn, nên bậc thánh nhân ban hành điển lễ tế tự.
 Đây là mô phỏng ở chương một sáu.
 
-*Cùng trời thuận thời, cùng đất dùng sức, lấy rượu và thức ăn làm trọng, từ đó bắt đầu trồng trọt.
+Cùng trời thuận thời, cùng đất dùng sức, lấy rượu và thức ăn làm trọng, từ đó bắt đầu trồng trọt.
 Đây là mô phỏng ở chương năm năm.
 
-*Người xưa coi trọng mai rùa và vỏ ốc làm tiền tệ, đời sau bậc quân tử thay đổi bằng vàng đồng; quốc gia nhờ đó mà thông thương, vạn dân nhờ đó mà sinh sống.
+Người xưa coi trọng mai rùa và vỏ ốc làm tiền tệ, đời sau bậc quân tử thay đổi bằng vàng đồng; quốc gia nhờ đó mà thông thương, vạn dân nhờ đó mà sinh sống.
 Đây là mô phỏng về sự suy nghĩ.
 
-*Xây dựng chư hầu mở nước, ban thưởng tước vị và phẩm trật, nhằm dẫn dắt trăm điều phước lành.
+Xây dựng chư hầu mở nước, ban thưởng tước vị và phẩm trật, nhằm dẫn dắt trăm điều phước lành.
 Đây là mô phỏng về phúc.
 
-*Ngã xuống không theo mệnh lệnh, phải dùng năm hình phạt.
+Ngã xuống không theo mệnh lệnh, phải dùng năm hình phạt.
 Đây là mô phỏng về họa.
 
-*Nâng ngọc Khuê đội ngọc bội, dâng lên trước mặt các bậc quân chủ.
+Nâng ngọc Khuê đội ngọc bội, dâng lên trước mặt các bậc quân chủ.
 Đây là mô phỏng ở tám mươi một đầu chương.
 
-*Dùng cây gai làm khung dệt, dùng gỗ Huyết làm cối giã; khi khung và cối đã được sử dụng, dân chúng mới có thể ấm no.
-Đây là mô phỏng về kinh Vĩ (kinh vĩ).
+Dùng cây gai làm khung dệt, dùng gỗ Huyết làm cối giã; khi khung và cối đã được sử dụng, dân chúng mới có thể ấm no.
+Đây là mô phỏng về kinh vĩ.
 
-*Cắt xẻ bầu, tre, da, gỗ, đất, kim loại, đánh đá và gảy dây đàn, để hòa hợp thiên hạ.
+Cắt xẻ bầu, tre, da, gỗ, đất, kim loại, đánh đá và gảy dây đàn, để hòa hợp thiên hạ.
 Đây là mô phỏng ở tám phong.
 
-*Âm dương sai khác, nam nữ không giao tiếp tùy tiện; người người vật vật, mỗi loài đều theo đúng dòng họ của mình.
+Âm dương sai khác, nam nữ không giao tiếp tùy tiện; người người vật vật, mỗi loài đều theo đúng dòng họ của mình.
 Đây là mô phỏng về hư vinh.
 
 ### Thuật Ngữ Kinh Điển & Luận Giải Đạo Huyền (Đoạn 18)

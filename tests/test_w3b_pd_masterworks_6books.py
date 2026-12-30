@@ -41,7 +41,9 @@ _QUALITY_RE = re.compile(
     r"|Lý Tử Bình|phong thủy và tử vi|Tiêu đề phụ|Thế Sát|Tháng Sát|Năm mỏng|Hành Ngoan, Liệt"
     r"|Mạnh Ký|Trọng Ký|Ký Mạnh|Ký Trọng|Ký Ký|Khuê Tử|lao lao|Vào vào|Ngọ Kỷ|\x22\x22|\*\*[^\s*][^*\n]*?(?<!\*)\*(?!\*)\s+[^\s*][^*\n]*?\*(?!\*)"
     r"|(?<!can\s)\b(?:chi|cung|tại|xung)\s+Kỷ\b(?!\s+(?:Mão|Tỵ|Dậu|Sửu|Mùi|Hợi))|Dần,\s*Kỷ,\s*Thân|\bKỷ,\s*Ngọ|\bKỷ\s+(?:Ngọ|Dần|Thân|Thìn|Tý|Tuất)"
-    r"|\bMão\s+Tử\b|\bHợi\s+Tử\b|Thần Hậu Tử|\bTử và Ngọ\b|\bTử giờ\b|Khổng Tử nói:\s*\x22Đi qua biển",
+    r"|\bMão\s+Tử\b|\bHợi\s+Tử\b|Thần Hậu Tử|\bTử và Ngọ\b|\bTử giờ\b|Khổng Tử nói:\s*\x22Đi qua biển"
+    r"|Cốt và Dụng|Thức Thần|\(Thái Thần\)|Cấng Bắc|cung hộ Tử|trung cung Ất|trăng sao sao|\x22Cửng\x22"
+    r"|đất \[\.\]|Kỷ Hợi,\s*Dần Thân|Xà cộng với can Kỷ|Ngọ Thận|Tân Hợi,\s*Đinh",
     re.IGNORECASE,
 )
 _STRICT_FOREIGN_WORD_RE = re.compile(
@@ -89,7 +91,11 @@ def _check_tue_duc_hop_and_trac(md_text: str, bid: str) -> None:
         assert "Ất, Đinh, Kỷ, Tân, Quý" in md_text, bid
         assert "Giáp, Bính, Mậu, Canh, Nhâm" in md_text, bid
     if bid == "ha-lac-thai-huyen-kinh-duong-hung-pd":
-        assert not re.search(r"^(?:Đo lường nói|Đo lường rằng|Đoán rằng|Đo lường nói rằng|Trắc viết):", md_text, re.M), bid
+        bad_trac = re.search(
+            r"(?:Dự đoán rằng|Đoán rằng|Đo lường nói|Đo lường rằng|Đo lường nói rằng|Trắc viết|Duy đoán nói|Dùng lời đoán rằng):",
+            md_text,
+        )
+        assert bad_trac is None, (bid, bad_trac.group(0))
 
 _EXPECTED_BOOKS = {
     "bat-tu-trich-thien-tuy-nguyen-ban-pd": ("bat_tu", 42),
@@ -175,12 +181,15 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
             dup_paras = [p[:60] for p in set(paras) if paras.count(p) > 1]
             assert dup_paras == [], (bid, pno, dup_paras)
             prose_paras = [p for p in paras if not p.startswith(("* ", "**Tháng", "Vào năm", "Năm "))]
-            for idx_p in range(len(prose_paras) - 1):
+            for idx_p in range(len(prose_paras)):
                 w1 = set(re.findall(r"[^\W\d_]{2,}", prose_paras[idx_p].lower()))
-                w2 = set(re.findall(r"[^\W\d_]{2,}", prose_paras[idx_p + 1].lower()))
-                if len(w1) >= 25 and len(w2) >= 25:
-                    jacc = len(w1 & w2) / len(w1 | w2)
-                    assert jacc < 0.68, (bid, pno, round(jacc, 2), prose_paras[idx_p][:50], prose_paras[idx_p + 1][:50])
+                if len(w1) < 25:
+                    continue
+                for idx_q in range(idx_p + 1, len(prose_paras)):
+                    w2 = set(re.findall(r"[^\W\d_]{2,}", prose_paras[idx_q].lower()))
+                    if len(w2) >= 25:
+                        jacc = len(w1 & w2) / len(w1 | w2)
+                        assert jacc < 0.68, (bid, pno, round(jacc, 2), prose_paras[idx_p][:50], prose_paras[idx_q][:50])
             last_ln = body.splitlines()[-1].strip() if body else ""
             assert not last_ln.startswith("#"), (bid, pno, last_ln)
             assert not _BAD_PAGE_END_RE.search(last_ln), (bid, pno, last_ln)
@@ -190,6 +199,9 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
         for lno, line in enumerate(md_text.splitlines(), 1):
             assert line.count("`") % 2 == 0, (bid, lno, line)
             assert line.count("(") == line.count(")"), (bid, lno, line)
+            assert not (re.match(r"^\*[^\s*]", line) and "*" not in line[1:]), (bid, lno, line)
+            rep_p = re.search(r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", line, re.IGNORECASE)
+            assert rep_p is None, (bid, lno, rep_p.group(0), line[:100])
             assert not line.startswith("#### "), (bid, lno, line)
             for w in re.findall(r"\b[A-Za-zÀ-ỹ]{2,}\b", line):
                 if all(ord(c) < 128 for c in w) and w.lower() not in _ROMAN_ALLOW:

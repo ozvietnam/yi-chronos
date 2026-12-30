@@ -78,7 +78,7 @@ Thái Tuế xoay vần mười hai cung: Tuế Phá và Đại Hao đối xung v
 * **Giá Sắc:** Sửu, Sửu, Thìn, Thìn, Mùi, Mùi, Tuất, Tuất, Tuất, Tuất.
 * **Dương Nhẫn:** Mão, Thìn, Ngọ, Mùi, Ngọ, Mùi, Dậu, Tuất, Tý, Sửu.
 * **Thiên La:** Mão, Tỵ, Ngọ, Thân, Ngọ, Thân, Dậu, Hợi, Tý, Dần *(một vị trước ngày)*.
-* **Thiên Khuyết (khuyết):** Hợi, Thân, Mùi, Sửu, Dậu, Hợi, Thân, Mùi, Sửu, Dậu.
+* **Thiên Khuyết:** Hợi, Thân, Mùi, Sửu, Dậu, Hợi, Thân, Mùi, Sửu, Dậu.
 * **Tam Kỳ:** Ất Bính Đinh; Giáp Mậu Canh; Tân Nhâm Quý.
 
 **Thần Sát Thuộc Mười Hai Địa Chi (Tý -> Hợi):**
@@ -130,7 +130,7 @@ Mỗi ngày giờ Dần Thiên Cang đóng ở kinh Phổi, giờ Mão chảy v�
 * **Thiên Đạo / Thiên Tặc theo mùa:** Xuân Bính, Hạ Ngọ, Thu Dậu, Đông Tý. **Thiên Sát:** Tháng Giêng ở Sửu, nghịch bốn mùa; cộng thêm Tuất nghịch 12 chi cùng Chu Tước khắc Nhật chủ sinh quái dị.
 * **Nguyệt Xung:** Thân thuận 12 chi. **Nguyệt Phá:** Hợi, Ngọ, Sửu, Thân, Mão, Tuất, Tỵ, Tý, Mùi, Dần, Dậu, Thìn. **Nguyệt Hình:** Tỵ, Tý, Thìn, Thân, Ngọ, Sửu, Dần, Dậu, Mùi, Hợi, Mão, Tuất. **Nguyệt Hại:** Tỵ nghịch 12 chi. **Nguyệt Yếm:** Tuất nghịch 12 chi.
 * **Tỉnh Sát:** Mùi thuận 12 chi. **Phi Liêm:** Tuất, Tỵ, Ngọ, Mùi, Thân, Dậu, Thìn, Hợi, Tý, Sửu, Dần, Mão. **Tiểu Sát:** Dần, Mão, Mão, Tỵ, Mùi, Dậu, Hợi, Sửu, Mão, Tỵ, Mùi, Dậu.
-* **Sát Thần:** Xuân Hợi/Thìn, Hạ Sửu/Thân, Thu Hợi/Dần. **Đại Thời:** Đông Tỵ, Xuân Mão, Hạ Tý, Thu Ngọ? *(Dần Thân Tỵ Hợi theo mùa)*. **Tiểu Thời:** Chính là Tử Khí của Nguyệt Kiến, Ngọ thuận 12 chi.
+* **Sát Thần:** Xuân Hợi/Thìn, Hạ Sửu/Thân, Thu Hợi/Dần. **Đại Thời:** Đông Tỵ, Xuân Mão, Hạ Tý, Thu Ngọ *(cùng Tý Ngọ Mão Dậu và Dần Thân Tỵ Hợi theo mùa)*. **Tiểu Thời:** Chính là Tử Khí của Nguyệt Kiến, Ngọ thuận 12 chi.
 * **Địa Ngục:** Xuân Thìn, Hạ Ngọ, Thu Tuất, Đông Sửu. **Thụ Tử:** Đông Tý, các tháng lần lượt Tuất, Thìn, Hợi, Tỵ, Tý, Ngọ, Sửu, Mùi, Dần, Thân, Mão, Dậu. **Thị Tào:** Thìn, Hợi, Tý, Sửu, Thân, Dậu, Tuất, Tỵ, Ngọ, Mùi, Dần, Mão.
 * **Tử Thần:** Tỵ thuận 12 chi. **Du Họa:** Tỵ nghịch 12 chi. **Mộ Môn:** Hợi, Thân, Tỵ, Dần.
 * **Phi Họa:** Xuân Thân, Hạ Dần, Thu Tỵ, Đông Hợi. **Tặc Thần:** Xuân Mão, Hạ Ngọ, Thu Dậu, Đông Tý. **Thời Đạo:** Xuân Tỵ, Hạ Mão, Thu Dậu, Đông Tý. **Ngũ Đạo:** Đông Tý. **Hàm Trì:** Mão, Tý, Dậu, Ngọ.
@@ -326,7 +326,7 @@ Mỗi ngày giờ Dần Thiên Cang đóng ở kinh Phổi, giờ Mão chảy v�
 ### Đức
 Đức là thần chủ về phước lành và sự che chở. Mọi khi Đức thần lâm vào ngày hoặc nhập vào truyền, đều có khả năng chuyển hóa hung khí thành cát tường; danh xưng của nó gồm bốn loại. Bốn trường hợp Đức thần nhập vào truyền đều là những ngày tốt, trong đó Đức thần càng thêm cát tường thì mọi việc đều thích hợp với thế sinh vượng, không nên gặp thế hưu Tù (hưu suy). Mọi khi Đức thần nhập vào truyền mà kỵ gặp Không Vong hoặc rơi vào Không Vong, đồng thời kỵ các thần và tướng bên ngoài chiến đấu.
 
-Mọi khi Đức thần gia trên can, phát dụng thành quỷ vẫn phải luận là Đức, tuyệt đối không được luận là quỷ; bởi vì Đức thần có thể hóa giải quỷ thành cát tường (trừ trường hợp bốn khóa: Dần, Tỵ, Thân, Ất, Kỷ, Tân Hợi, Đinh).
+Mọi khi Đức thần gia trên can, phát dụng thành quỷ vẫn phải luận là Đức, tuyệt đối không được luận là quỷ; bởi vì Đức thần có thể hóa giải quỷ thành cát tường (trừ trường hợp bốn khóa: Dần, Tỵ, Thân, Ất, Kỷ, Tân, Hợi, Đinh).
 
 Mọi khi dưới Đức thần bị can trên phát dụng khắc, nhưng lại có quý thần sinh trợ thì vẫn luận là toàn phần cát tường; nếu không có sự sinh trợ mà lại thấy bị khắc hoặc bị tiết khí, chủ về chỗ vui sẽ sinh ra lo âu (ví dụ như ngày Bính Ngọ, Thân gia Ngọ phát dụng: Thân là Đức của Ất bị Ngọ khắc, nhưng Âm Dương quý thần thuộc Thổ thoát khỏi Ngọ để sinh cho Thân, vẫn luận theo thể toàn phần cát tường).
 
@@ -411,11 +411,11 @@ Chủ về tình thế trước tốt sau xấu, có đầu mà không có cuố
 
 ### Sáu: Thế Hợp Hình
 Chủ về việc trong sự hòa thuận đẹp đẽ lại nảy sinh tranh chấp, hoặc mỗi bên đều không nhường nhịn lý lẽ của nhau.
-(Thí dụ: Ngày Quý Mão, thần trên Can là Tuất (gây hình cho Can) lại tương hợp với Chi; ngoài ra còn có các thế xung khắc như Kỷ Hợi, Dần Thân).
+(Thí dụ: Ngày Quý Mão, thần trên Can là Tuất (gây hình cho Can) lại tương hợp với Chi; ngoài ra còn có các thế xung khắc như Tỵ Hợi, Dần Thân).
 
 ### Bảy: Thế Hợp Xung
 Chủ về việc trước hợp sau ly, không phân biệt thân sơ hay ngũ luân nào.
-(Thí dụ: Ngày Giáp Thân, thần trên Can là Tị lại tương hợp với Chi; thần trên Chi là Hợi lại tương hợp với Can; đồng thời còn có các thế xung khắc như Kỷ Hợi, Dần Thân).
+(Thí dụ: Ngày Giáp Thân, thần trên Can là Tị lại tương hợp với Chi; thần trên Chi là Hợi lại tương hợp với Can; đồng thời còn có các thế xung khắc như Tỵ Hợi, Dần Thân).
 
 ### Tám: Thế Hợp Khắc
 Chủ về việc trong quá trình giao tiếp nảy sinh kiện tụng, hoặc ẩn chứa oán hận, bạn hữu mà thực chất là kẻ thù, cười trên miệng nhưng giấu dao trong lòng.
@@ -838,7 +838,7 @@ Tinh Kim ẩn tại trên, Hỏa táng tại dưới, mang hình tượng Thiên
 Khi thêm vào Niên Mệnh thì chủ về bệnh chân.
 
 ### Chủ thành quách, chùa chiền, đồi núi, nhà tù
-Khi làm Câu Trần thì chủ về lò nung nấu kim loại; khi Xà cộng với can Kỷ thì chủ về nhà trống vắng hoặc phòng người hầu (phòng tôi tớ); khi Hổ phát dụng thì chủ về đất và mộ phần; khi thêm vào Dần ngày Giáp thì chủ về tường rào.
+Khi làm Câu Trần thì chủ về lò nung nấu kim loại; khi Đằng Xà gia Tỵ thì chủ về nhà trống vắng hoặc phòng người hầu (phòng tôi tớ); khi Hổ phát dụng thì chủ về đất và mộ phần; khi thêm vào Dần ngày Giáp thì chủ về tường rào.
 
 ### Chủ triều phục, ấn Thiệu
 Chủ về áo mũ triều đình và ấn chương.
@@ -977,7 +977,7 @@ Thần Chu Tước chủ săn bắn hoặc cướp công kích chưa giải quy�
 
 **Đại Thường chủ hộ:** Bảo vệ cha mẹ, người già, phụ mẫu kế.
 * Khi thêm vào Hợi: Chủ mẹ kế.
-* Khi thêm vào Dậu: Chủ cô, chị em họ, dì, bạn gái, môi giới,góa phụ (góa phụ), đạo sĩ, thợ rượu, thợ mũ.
+* Khi thêm vào Dậu: Chủ cô, chị em họ, dì, bạn gái, môi giới, góa phụ, đạo sĩ, thợ rượu, thợ mũ.
 
 **Chức năng thỉnh triệu:**
 * **Thanh Long tỷ Nhật:** Mừng tiệc, chia ly (khi thấy Hành Niên và Thần Ly).
@@ -1197,7 +1197,7 @@ Thái Âm chủ về âm tư, Thiên Hậu chủ về nữ sắc, Lục Hợp ch
 
 Mười hai vị thiên tướng: Thiên Ất Quý nhân là chủ, ở giữa; phía trước có năm vị: một là Xà, hai là Tước (Chu Tước), ba là Hợp, bốn là Câu, năm là Long. Đây là thần của Thủy, Hỏa, Thổ. Ở bên trái có năm vị: sau là Hậu, hai là Âm, ba là Huyền, bốn là Thường, năm là Hổ. Đây là thần của Kim, Thủy, Thổ. Còn về phía trời, dù nói đến sáu vị ở sau có danh mà không có vật thực tại, bởi vì Quý nhân đối diện thì không có vật gì xung khắc; điều này tương tự như việc gặp tháng rằm thì có Nguyệt Không (Trống trăng). Mọi sự việc đều có thể ứng nghiệm theo cách này. Theo quy tắc đặt Thiên Bàn khởi từ vị thần của Quý nhân và định địa bàn để xác định thứ tự thuận nghịch: nếu bố trí thuận thì quay lưng ra cửa trời, còn nếu bố trí nghịch thì hướng về cửa đất. Trong môn học Nhâm, điều tốt xấu đều phụ thuộc vào ngũ hành của thiên tướng; tuy mỗi vị đều có thuộc tính riêng, nhưng việc quyết định chủ yếu dựa vào thần đang cưỡi trên Thiên Bàn. Ví dụ: Quý nhân thuộc Thổ, nhưng nếu cưỡi lên Hợi hay Tý thì lại thuộc Thủy; khi luận sinh khắc đều lấy Thủy để bàn. Sinh ngày là điều tốt, dù tướng xấu cũng hóa thành tốt; khắc ngày là điều xấu, dù tướng tốt cũng hóa thành xấu. Điểm mấu chốt không thể rời khỏi hai chữ "sinh" và "khắc". Tướng tốt ưa được sinh trợ, kỵ bị khắc chế; tướng xấu thì ngược lại. Hơn nữa, cần phải xem xét thần đang cưỡi thêm vào vị trí nào trên bàn, nếu sinh khắc, vượng hay suy, hưu hay Tù (hưu), thì điều tốt nên ở trạng thái vượng, còn điều kỵ nên ở trạng thái hưu.
 
-Kinh *Di Chỉ* nói: "Bốn khóa ba truyền tuy là nhất định không đổi, nhưng mười hai vị thần tướng lại vận chuyển vô cùng như bốn mùa. Người ta thường nói Thanh long (Long) là tướng tốt, Bạch Hổ là thần xấu, Thái Thường chủ về ăn uống, Câu Trần nhất định dẫn đến việc bị giữ lại. Tuy nhiên, người ta không biết rằng: Long nếu không có vảy (ở vị trí Mùi) thì gây hại làm tổn thương thân thể; nếu ở vị trí Thân hay Dậu thì dẫn đến tranh chấp kiện tụng. Hổ nếu leo lên núi (ở vị trí Mùi) thì nắm quyền hành ngoài cửa cung; nếu mang văn thư (ở vị trí Thân) thì truyền tin trên đường đi. Thái Thường gánh trên vai (ở vị trí Tý) thì bị trói buộc bằng xiềng xích; Câu Trần Phủng Ấn (nâng ấn ở vị trí Tỵ) thì được chuyển chức. Những ví dụ như vậy là thế gian ít người biết đến." Kinh lại nói: "Mười hai thiên quan ứng với mười hai thần ở trời, biểu hiện mười hai phân vùng đất ở đất, trong năm là mười hai tháng, trong người là mười hai kinh mạch."
+Kinh *Di Chỉ* nói: "Bốn khóa ba truyền tuy là nhất định không đổi, nhưng mười hai vị thần tướng lại vận chuyển vô cùng như bốn mùa. Người ta thường nói Thanh Long là tướng tốt, Bạch Hổ là thần xấu, Thái Thường chủ về ăn uống, Câu Trần nhất định dẫn đến việc bị giữ lại. Tuy nhiên, người ta không biết rằng: Long nếu không có vảy (ở vị trí Mùi) thì gây hại làm tổn thương thân thể; nếu ở vị trí Thân hay Dậu thì dẫn đến tranh chấp kiện tụng. Hổ nếu leo lên núi (ở vị trí Mùi) thì nắm quyền hành ngoài cửa cung; nếu mang văn thư (ở vị trí Thân) thì truyền tin trên đường đi. Thái Thường gánh trên vai (ở vị trí Tý) thì bị trói buộc bằng xiềng xích; Câu Trần Phủng Ấn (nâng ấn ở vị trí Tỵ) thì được chuyển chức. Những ví dụ như vậy là thế gian ít người biết đến." Kinh lại nói: "Mười hai thiên quan ứng với mười hai thần ở trời, biểu hiện mười hai phân vùng đất ở đất, trong năm là mười hai tháng, trong người là mười hai kinh mạch."
 
 **Giải thích về Mười Hai Tướng**
 
@@ -1253,7 +1253,7 @@ Trong thần của Thiên Ất, chính là Quý nhân; có lợi khi đi yết k
 Luận về Đằng Xà: Khi ở trên trời, sự việc liên quan đến Thiên Ất là xe cộ, kỵ sĩ, chức vụ Đô úy, thần của bộ Sấm sét cầm roi điều khiển ngựa, vị trí đứng trước, gia đinh. Hỏa vượng tại Tỵ, sáu mươi ngày là tướng hung. Đằng Xà là Thái Ất chiếu thì phúc sinh; vượt quá thì họa sinh. Mọi sự việc tạo ra cớ, phát đầu đều do thần này. Sau khi đã qua, phong hỏa, đao binh, đại kiếp, tiểu đạo, lưu tai, hạn hán, phong thủy, sâu mọt, trộm cắp, độc trùng, dịch bệnh thường hành động trên đường tối, ẩn nấp; phụ nữ mang thai, sự việc không minh bạch. Yêu sợ Âm Hổ, Long Huyền Hậu, kỵ Tuất.
 
 **Về Thần Xà:**
-Thần Xà chủ về văn tự, hư danh, tín nhiệm nhỏ và tài sản nhỏ; là nơi giao thoa giữa thủy và hỏa, mang tính xung khắc. Chủ về sự kiện có lửa, ánh sáng, kinh hoàng, giấc mộng quái dị, tiếng nồi đồng kêu vang,quan phủ (quan sự), khẩu thiệt, tai ương máu me. Sự ứng nghiệm thường xảy ra vào các ngày Bính, Đinh, Tỵ, Ngọ. Nếu thần Xà ở thế vượng, tương, sinh khí hoặc bình hòa thì là cát; nếu ở thế suy, hưu, Tù (tù) thì biến thành hung họa. Nếu gặp không vong thì tai ương giảm đi một nửa. Nếu bị hình phạt và mang sát tinh thì bệnh tật tai ương lập tức ập đến.
+Thần Xà chủ về văn tự, hư danh, tín nhiệm nhỏ và tài sản nhỏ; là nơi giao thoa giữa thủy và hỏa, mang tính xung khắc. Chủ về sự kiện có lửa, ánh sáng, kinh hoàng, giấc mộng quái dị, tiếng nồi đồng kêu vang, quan phủ (quan sự), khẩu thiệt, tai ương máu me. Sự ứng nghiệm thường xảy ra vào các ngày Bính, Đinh, Tỵ, Ngọ. Nếu thần Xà ở thế vượng, tương, sinh khí hoặc bình hòa thì là cát; nếu ở thế suy, hưu, tù thì biến thành hung họa. Nếu gặp không vong thì tai ương giảm đi một nửa. Nếu bị hình phạt và mang sát tinh thì bệnh tật tai ương lập tức ập đến.
 
 Khi thần Xà dính vào các thần vượng tương và được sinh khí hỗ trợ, chủ về niềm vui mang thai, sinh nở và hôn nhân; bởi vì nó là thần của chuyện riêng tư và ánh sáng máu. Đối với người quân tử, nó biểu thị uy quyền và tướng mạo hung dữ, do nó dẫn đầu xe ngựa và binh mã hùng dũng. Nếu thần Xà dính vào "Huyết Kỵ" (kiêng kỵ về máu) hoặc mang hình phạt sát tinh mà quẻ hỏi về thai sản thì chắc chắn sẽ sẩy thai; nếu đang sinh nở thì đứa trẻ sẽ ra đời ngay.
 
@@ -1267,13 +1267,13 @@ Thần Xà vượng chủ về quan huyện và kiện tụng; tương chủ v�
 Thần Xà quái dị che mắt khi ở Hợi thì khó tiêu trừ tai ương; ở Sửu là hình tượng rùa, chủ về họa do dâm dục nhưng phúc cho người thiện; ở Dần lộ răng; ở Dậu tiến dụng không phải kiện tụng mà phúc họa hai đường; cưỡi sương ở Ngọ, bay không ở Tỵ thì cát hung khó phân biệt. Đều chủ về việc tiến vọng vào rừng thì ở Mùi có thể phòng ngừa rơi xuống nước; ở Tý từ tâm vô hại; ở Mão đương cửa chính thì gây thương tích cho người trong nhà và bất hòa tại cửa ngõ; còn một cách giải khác là chủ về máu me. Ở Thân là kim khí, hợp với tướng hình phạt gây nội chiến. Tuất là kho của hỏa, tượng trưng cho giường ngủ, nên khi vào mộ thì lo chuyện tan vỡ. Thìn là điện đường của Long, thêm vào Thìn gọi là tự cuộn, chỉ có thể ở xa không được ở gần. Thần Xà ở cung Thìn gọi là tiến hóa, hung quái đều chỉ một phần mười. Chủ về việc quan sự của phụ nữ mang thai.
 
 **Bài thơ về Thần Xà:**
-Trước tiên là Thần Xà, xe ngựa và vị trí quan đội Hỏa thần, kinh hoàng quái dị không an ổn. Người quân tử làm quan lo mất chức; người tiểu nhân tranh đấu bệnh tật quấn quanh. Khi vượng tương sinh khí thì tai ương chưa phát; khi chết Tù (tù) hình phạt khắc chế thì họa liên miên. Người bệnh đau đầu mắt và tứ chi. Thủy và Mộc thần đến gây oan uổng.
+Trước tiên là Thần Xà, xe ngựa và vị trí quan đội Hỏa thần, kinh hoàng quái dị không an ổn. Người quân tử làm quan lo mất chức; người tiểu nhân tranh đấu bệnh tật quấn quanh. Khi vượng tương sinh khí thì tai ương chưa phát; khi chết tù hình phạt khắc chế thì họa liên miên. Người bệnh đau đầu mắt và tứ chi. Thủy và Mộc thần đến gây oan uổng.
 
 Phân loại: Văn hóa, kim hỏa mỗi vật biến đổi đều là tinh hoa của kim hỏa. Đối với con người là kinh hoàng điên cuồng; phụ nữ hoặc làm Hoàng hoặc (nguyệt thực); tiểu nhân là quỷ quấy rối. Thủy, Mộc, Thổ thần hoặc không chôn cất khách; quỷ ở bệnh gây sưng tấy đầu mắt và tứ chi, chảy máu. Ở ngũ cốc là đậu thóc; ở thú vật là rắn rồng; ăn đồ ngọt màu đỏ sẫm, số bốn.
 
 ###Chu Tước (Thần Điểu)
 **Luận về Thần Điểu:**
-Trong thiên sự, Thiên Ất làm Tướng quân Vũ Lâm; trong bộ hành của Sấm sét đi theo Hỏa cũng gọi là Thần Chiêu Phong. Vị trí đứng thứ hai, gia chủ Bính Ngọ thuộc mùa Hạ vượng, mùa Xuân tương, là hung tướng. Âm hỏa nương vào Trọng Ly, là thần dương cực phản âm, không đủ khí.lại gọi là (còn gọi) là Điểu bay, lửa chảy, kim chảy. Yêu hổ, sợ âm, kiêng kỵ hậu vận, không lập ở Hợi, Tý, Tuất.
+Trong thiên sự, Thiên Ất làm Tướng quân Vũ Lâm; trong bộ hành của Sấm sét đi theo Hỏa cũng gọi là Thần Chiêu Phong. Vị trí đứng thứ hai, gia chủ Bính Ngọ thuộc mùa Hạ vượng, mùa Xuân tương, là hung tướng. Âm hỏa nương vào Trọng Ly, là thần dương cực phản âm, không đủ khí, lại gọi là Điểu bay, lửa chảy, kim chảy. Yêu hổ, sợ âm, kiêng kỵ hậu vận, không lập ở Hợi, Tý, Tuất.
 
 ---
 
@@ -1281,7 +1281,7 @@ Trong thiên sự, Thiên Ất làm Tướng quân Vũ Lâm; trong bộ hành c�
 
 ### Lục Nhâm Đại Toàn, Quyển Hai (7)
 
-Chu Tước (Tước) gặp được chủ đất, văn chương, ấn tín, chỉ dụ, phẩm phục và việc triều đình thì cát; nếu mất chủ đất thì hung, chủ về hỏa hoạn thiêu rụi, khẩu thiệt sinh bệnh, kiện tụng, văn tự, tài vật tổn thất, ngựa súc tai ương thương hại v.v. Nếu Tước ở thế vượng tương, bị hình khắc mang sát thì họa ắt sâu; ngược lại thì nhẹ. Đại thể khi bói việc công, nếu Tước nghịch lý, hình phạt trộm cướp, ngày can quan nhất định sẽ giận trách; ngược lại thì vô hại. Khi bói khoa cử hay dâng văn sách, Tước không nhập truyền cũng phải tìm kiếm; càng thích hợp nhất là gặp niên tháng xây dựng và nguyệt tướng, dù không hợp với niên tháng ngày nhưng mang lộc, phụ mã và đức gia lâm ở địa phương sinh vượng thì văn sách nhất định trúng tuyển. Nếu bị hình khắc hoặc rơi vào không vong, thêm vào thế chết tuyệt thì văn chương nhất định không đạt tiêu chuẩn. Lại nữa, nếu quái thể ba truyền đều cát cũng không nhất thiết phải dùng điều này để kết luận.
+Chu Tước gặp được chủ đất, văn chương, ấn tín, chỉ dụ, phẩm phục và việc triều đình thì cát; nếu mất chủ đất thì hung, chủ về hỏa hoạn thiêu rụi, khẩu thiệt sinh bệnh, kiện tụng, văn tự, tài vật tổn thất, ngựa súc tai ương thương hại v.v. Nếu Tước ở thế vượng tương, bị hình khắc mang sát thì họa ắt sâu; ngược lại thì nhẹ. Đại thể khi bói việc công, nếu Tước nghịch lý, hình phạt trộm cướp, ngày can quan nhất định sẽ giận trách; ngược lại thì vô hại. Khi bói khoa cử hay dâng văn sách, Tước không nhập truyền cũng phải tìm kiếm; càng thích hợp nhất là gặp niên tháng xây dựng và nguyệt tướng, dù không hợp với niên tháng ngày nhưng mang lộc, phụ mã và đức gia lâm ở địa phương sinh vượng thì văn sách nhất định trúng tuyển. Nếu bị hình khắc hoặc rơi vào không vong, thêm vào thế chết tuyệt thì văn chương nhất định không đạt tiêu chuẩn. Lại nữa, nếu quái thể ba truyền đều cát cũng không nhất thiết phải dùng điều này để kết luận.
 
 Chu Tước là trưởng của loài chim có lông vũ, là thần chủ về văn thư thông tin, khẩu thiệt và hình phạt giết người; chức phận làm ấn tín cũng chia lớn nhỏ, hoặc là thiên giới, hoặc là công văn triều đình, hoặc là Tư Tín (tư thư) của sứ giả. Thường thấy vào tháng Hạ gặp Sơn Nặc chơi đùa trên đường mà bói được Sửu Tước phụ Thiên Hỷ lâm môn hộ phát dụng hợp chủ về văn tự triều đình; nếu không thì là điềm kinh động thiên hạ. Khi đêm tối bỗng có gió mưa vài chục ngày rồi dừng lại, bởi vì Sửu là Thái Tuế, là Phong Bá và Vũ Sư, phụ Thiên Hỷ lâm môn hộ quả ứng thiên giới. Lại nữa, trong vòng mười ngày có Ngự Bang (sắc chỉ của hoàng đế) đến, các tướng lĩnh kinh động, phỏng theo cách này để kết luận.
 
@@ -1297,7 +1297,7 @@ Tuy nhiên, theo trạng thái vượng suy của Tước:
 - Tù chủ về bị giam cầm.
 
 ### Phép Tắc Cát Hung Của Chu Tước
-Chu Tước thuộc phương Nam, chủ văn thư, có thể phòng ngừa tổn hại; nếu ở vị trí Tý thì tự gây thương tích và tai nạn che lấp mắt; tại Sửu thì dùng sự tĩnh lặng sẽ được hưng vượng; tại Dần và Mão thì an tổ chim sẻ nên chậm trễ, chìm đắm; tại Thìn và Tuất thì bị quăng vào lưới nên sai lầm, thất lạc; tại Thân thì gọi là "mồm dữ tợn"; tại Ngọ thì gọi là "ngậm phù", chủ quái dị, kinh quan, kiện tụng; tại Mùi thì gọi là "tới mồ", chủ tang thương; tại Hợi thì gọi là "vào nước", chủ bi ai. Hơn nữa, Chu Tước ở trong chuồng gà thì chủ quan tai do tiếng gáy đêm khuya; tại Dậu thì thư tín đến, đều do bay ban ngày; tại Tị thì Chu Tước mang lửa, vì ở Tý bị khắc nên chủ tự gây thương tích. Lại có lời rằng: Có ấn tín công văn tại Quý Sửu gọi là "phá đầu", chỉ nên giữ tĩnh lặng; lại nói việc điền thổ khởi từ Dần Mão thì văn thư không động; lại nói an tổ chim tại Dần thì chủ văn thư, tin tức xa đến; tại Mão ngồi trong rừng là tượng oán ức; Thìn Tuất chủ văn thư thất lạc; lại nói chủ có thông tin, khẩu thiệt, ngục tụng. Thân bị khắc thương nên gọi là "mồm dữ tợn", chủ kinh sợ quái lạ; lại Thân chủ tin tức trên đường. Ngọ là chính quan nên gọi là "ngậm phù", chủ kiện tụng. Một lời nữa nói chủ hôn nhân. Mộc là cha mẹ của Hỏa, tại Mùi là mộ của cha mẹ nên gọi là "tới mồ", chủ sự tang thương. Lại tại Mùi là nơi chim mổ ăn tìm tài lộc tốt; Hợi là bào thai nuôi dưỡng của Hỏa nên gọi là "vào nước", chỉ nên giữ tĩnh lặng, không nên dâng kế sách. Lại nói tắm gội chủ mất tiền bạc; tại Tý thì quăng sông chủ tai họa lui. Dậu là nơi Hỏa bị khắc, vào giờ đêm chủ quan phi, khẩu thiệt, lại chủ bệnh tật. Tại Tỵ là đất [.] tiến, vào ban ngày chủ văn thư, tin tức. Lại nói ở bên ngoài xa cách cao vời.
+Chu Tước thuộc phương Nam, chủ văn thư, có thể phòng ngừa tổn hại; nếu ở vị trí Tý thì tự gây thương tích và tai nạn che lấp mắt; tại Sửu thì dùng sự tĩnh lặng sẽ được hưng vượng; tại Dần và Mão thì an tổ chim sẻ nên chậm trễ, chìm đắm; tại Thìn và Tuất thì bị quăng vào lưới nên sai lầm, thất lạc; tại Thân thì gọi là "mồm dữ tợn"; tại Ngọ thì gọi là "ngậm phù", chủ quái dị, kinh quan, kiện tụng; tại Mùi thì gọi là "tới mồ", chủ tang thương; tại Hợi thì gọi là "vào nước", chủ bi ai. Hơn nữa, Chu Tước ở trong chuồng gà thì chủ quan tai do tiếng gáy đêm khuya; tại Dậu thì thư tín đến, đều do bay ban ngày; tại Tị thì Chu Tước mang lửa, vì ở Tý bị khắc nên chủ tự gây thương tích. Lại có lời rằng: Có ấn tín công văn tại Quý Sửu gọi là "phá đầu", chỉ nên giữ tĩnh lặng; lại nói việc điền thổ khởi từ Dần Mão thì văn thư không động; lại nói an tổ chim tại Dần thì chủ văn thư, tin tức xa đến; tại Mão ngồi trong rừng là tượng oán ức; Thìn Tuất chủ văn thư thất lạc; lại nói chủ có thông tin, khẩu thiệt, ngục tụng. Thân bị khắc thương nên gọi là "mồm dữ tợn", chủ kinh sợ quái lạ; lại Thân chủ tin tức trên đường. Ngọ là chính quan nên gọi là "ngậm phù", chủ kiện tụng. Một lời nữa nói chủ hôn nhân. Mộc là cha mẹ của Hỏa, tại Mùi là mộ của cha mẹ nên gọi là "tới mồ", chủ sự tang thương. Lại tại Mùi là nơi chim mổ ăn tìm tài lộc tốt; Hợi là bào thai nuôi dưỡng của Hỏa nên gọi là "vào nước", chỉ nên giữ tĩnh lặng, không nên dâng kế sách. Lại nói tắm gội chủ mất tiền bạc; tại Tý thì quăng sông chủ tai họa lui. Dậu là nơi Hỏa bị khắc, vào giờ đêm chủ quan phi, khẩu thiệt, lại chủ bệnh tật. Tại Tỵ là đất [bản Tứ Khố khuyết một chữ] tiến, vào ban ngày chủ văn thư, tin tức. Lại nói ở bên ngoài xa cách cao vời.
 
 **Thơ:**
 Trước hết hai Chu Tước gọi là Lâm Vũ, tai ương sấm sét, sao Hỏa tinh, người lớn cuộn văn thư lo lắng khảo xét trăm quan, vợ con tài lộc vất vả cay đắng. Khí vượng thì hỗ trợ tình cảm giải thích; khí suy không thì khắc chế sự việc chậm trễ. Bệnh thương tâm bụng lại phát nôn mửa tiêu chảy. Ngày nên xem Tý Ngọ Thìn.
@@ -1323,7 +1323,7 @@ Phẩm văn: Thần Lục Hợp, hôn nhân hội họp tốt đẹp tại Hợi
 
 Hợi là đất sinh của Mộc, lại là địa phương tam hợp nên hôn nhân trăm sự đều cát tường; Tỵ là đất sinh của Kim tức là nơi trộm cướp nên không tốt. Một lời khác nói Tỵ gọi là Hạ Thư (mừng thư) chủ tin tức, gặp quý tử Mão và Tý tương hình trong ân tình chủ oán hận, hôn nhân không thành, vợ chồng bất hòa. Lại nói cầm hốt nên cẩn thận tai ương bệnh tật; Dậu là cửa riêng tư, lâm vào thì chủ con trai chạy theo dâm nữ, lại đi chân trần chủ về không tiến bước. Tại Dần vạn sự đều thông suốt; lại nói Dần chủ xuất ngoại cầu việc tốt đẹp. Tại Thân một lời cho rằng là cởi tóc mới khỏi bệnh tổn hại. Thìn và Tuất là ngục tù, lại Mão và Tuất hợp riêng nên chủ về gian dâm mạo tội. Tại Thìn một lời nói cầm khăn chủ hôn nhân; tại Tuất một lời nói lên đường. Ngọ là chính vị nên lên đường công lý; một lời khác chủ nửa thành tựu. Lại nói tháng mười bói cửa nhà thì miệng nhỏ bất lợi. Mão là cửa ngõ nên vào phòng tốt. Một lời khác miệng nhỏ tai ương. Mùi là tam hợp nên nạp thái; Sửu là lâm Kim nên trang điểm nghiêm chỉnh. Một lời khác Mùi là áo trắng, Sửu là nằm bệnh.
 
-Thơ: Ba trước Lục Hợp, vị trí quan Đại Phu (Đại phu) hòa hội hôn nhân là điềm tốt hỗ trợ bậc quân tử thăng chức tăng lương bổng, tiểu nhân ăn uống thêm vui vẻ; tương sinh mưu cầu sản nghiệp nhiều cát tường; bị chế thì gian trộm dùng mưu âm thầm. Hỏi bệnh âm dương đau bụng, người cha mệnh chủ tế lễ sẽ hồi phục (người cha một lời khác là Thổ thần).
+Thơ: Ba trước Lục Hợp, vị trí quan Đại phu hòa hội hôn nhân là điềm tốt hỗ trợ bậc quân tử thăng chức tăng lương bổng, tiểu nhân ăn uống thêm vui vẻ; tương sinh mưu cầu sản nghiệp nhiều cát tường; bị chế thì gian trộm dùng mưu âm thầm. Hỏi bệnh âm dương đau bụng, người cha mệnh chủ tế lễ sẽ hồi phục (người cha một lời khác là Thổ thần).
 
 ### Lục Nhâm Đại Toàn – Quyển Hai (7)
 
@@ -1348,7 +1348,7 @@ Khi quẻ hỏi trời nắng hay mưa, rất thích hợp khi Câu Trần nhậ
 ### Phần Lục Nhâm Đại Toàn, Quyển Hai (8)
 
 **Về sự giam cầm, hình phạt và khắc chế khi chủ sự:**
-Khi sao Câu Trần (Câu Trần) xuất hiện với thế rút kiếm, chủ bệnh tật, tương hại và tranh chấp. Tháng đầu tiên khởi hành từ vị trí Mùi, đi ngược lại theo thứ tự mười hai cung. Nếu gặp giao hội với Thìn, Tuất, Sửu, Hợi thì tai họa sâu nặng; Thìn và Tuất là đại hung, Sửu và Hợi chủ khẩu thiệt. Lại nữa, nếu Câu Trần mang hình phạt và sát khí, thì tai ương tội lỗi ập đến ngay.
+Khi sao Câu Trần xuất hiện với thế rút kiếm, chủ bệnh tật, tương hại và tranh chấp. Tháng đầu tiên khởi hành từ vị trí Mùi, đi ngược lại theo thứ tự mười hai cung. Nếu gặp giao hội với Thìn, Tuất, Sửu, Hợi thì tai họa sâu nặng; Thìn và Tuất là đại hung, Sửu và Hợi chủ khẩu thiệt. Lại nữa, nếu Câu Trần mang hình phạt và sát khí, thì tai ương tội lỗi ập đến ngay.
 
 Câu Trần khi vượng chủ quý nhân chiến đấu, tranh chấp với quý nhân về tài sản, vật dụng; thế tù ngục chủ tranh tụng, bị giam cầm; thế hưu chủ bệnh nhân, điền thổ nhà cửa.
 
@@ -1394,7 +1394,7 @@ Bói đi thi, tấu đối cũng tốt vì Thiên Không là thần của văn t
 
 Đặt người mưu sự thì phải phòng ngừa hư dối gian trá.
 
-Bói nhà cửa, mộ phần: Nếu trên nhà hoặc mộ thấy thủy thần, hoặc ở cửa ngõ thấy Thiên Không cùng tồn tại thì nhất định chủ về đường nước bị chặn, tường thành bị tắc nghẽn, bùn lầy ứ đọng bất tiện. Đối với nhà và mộ: Cung âm nhà ở vị trí Mùi, mộ ở Thìn; Thương âm nhà ở Dậu, mộ ở Sửu; Giác âm nhà ở Mão, mộ ở Mùi;Trưng âm nhà ở Ngọ, mộ ở Tuất; Vũ âm nhà ở Tý, mộ ở Thìn. Chỉ có niên tướng của âm thanh liên kết, ví dụ Thiên Không hành Thổ Ngọ Tuất là Trưng âm cùng Thương, Vũ âm; Thái Thường hành Thổ Kỷ Mùi, Quý Nhân hành Thổ Kỷ Sửu đều là Thương âm cùng Giác âm; Câu Trần hành Thổ Ngọ Thận là Cung, Vũ,Trưng âm. Mọi khi bói được Niên Tướng thì nhất định chủ về đại tiểu mộ liên kết.
+Bói nhà cửa, mộ phần: Nếu trên nhà hoặc mộ thấy thủy thần, hoặc ở cửa ngõ thấy Thiên Không cùng tồn tại thì nhất định chủ về đường nước bị chặn, tường thành bị tắc nghẽn, bùn lầy ứ đọng bất tiện. Đối với nhà và mộ: Cung âm nhà ở vị trí Mùi, mộ ở Thìn; Thương âm nhà ở Dậu, mộ ở Sửu; Giác âm nhà ở Mão, mộ ở Mùi;Trưng âm nhà ở Ngọ, mộ ở Tuất; Vũ âm nhà ở Tý, mộ ở Thìn. Chỉ có niên tướng của âm thanh liên kết, ví dụ Thiên Không Mậu Tuất Thổ là Trưng âm cùng Thương, Vũ âm; Thái Thường Kỷ Mùi Thổ, Quý Nhân Kỷ Sửu Thổ đều là Thương âm cùng Giác âm; Câu Trần Mậu Thìn Thổ là Cung, Vũ, Trưng âm. Mọi khi bói được Niên Tướng thì nhất định chủ về đại tiểu mộ liên kết.
 
 ---
 

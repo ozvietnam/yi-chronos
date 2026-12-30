@@ -130,8 +130,6 @@ Cục Mộc Hợi - Mão - Mùi vốn đã đủ vượng. Nếu thêm Dần ho�
 
 ---
 
-Như mộc cục, mộc phương cùng đến thì cần phải vận hành theo thứ tự thiên can để không bị sai lệch.
-
 Nếu cục Mộc và phương vị Mộc đều đến đầy đủ, thì cần phải có thứ tự thuận theo thiên can; khi đi vận sẽ không bị nghịch lý.
 
 **Chú giải:**
@@ -181,7 +179,7 @@ Trường hợp có cả Kiếp Tài và Tỷ Kiên cùng xuất hiện:
 * Nếu Sát có thể khiến Quan bị hỗn loạn, thì đó là trường hợp Sát nặng, Quan theo sát.
 * Nếu chỉ có một Sát mà gặp Thương Quan, thì Quan giúp đỡ Sát, không gọi là hỗn loạn với Sát; lúc này thế cục nghiêng về phía Quan.
 
-Nếu Quan có căn cơ (có gốc rễ), thì tình cảm của Sát sẽ nương tựa vào Quan; khi ấy, nếu tuổi tác hỗ trợ để làm cho Quan bị hỗn loạn, thì cũng không thể chấp nhận được. Ngược lại, nếu thế cục nghiêng về phía Sát, và Sát có căn cơ, thì tình cảm của Quan sẽ nương tựa vào Sát; lúc này, nếu tuổi tác kiêng kỵ (kỵ) mà muốn làm cho Quan bị hỗn loạn với Sát, thì cũng không thể chấp nhận được.
+Nếu Quan có căn cơ (có gốc rễ), thì tình cảm của Sát sẽ nương tựa vào Quan; khi ấy, nếu tuổi tác hỗ trợ để làm cho Quan bị hỗn loạn, thì cũng không thể chấp nhận được. Ngược lại, nếu thế cục nghiêng về phía Sát, và Sát có căn cơ, thì tình cảm của Quan sẽ nương tựa vào Sát; lúc này, nếu tuổi tác kiêng kỵ mà muốn làm cho Quan bị hỗn loạn với Sát, thì cũng không thể chấp nhận được.
 
 Cụ thể:
 * Nếu năm tháng lộ ra Quan, thiên can thần trợ giúp Quan, hợp Quan để lưu lại Sát, tất cả đều tạo thành khí của Sát, không thể để Quan bị hỗn loạn.
@@ -246,12 +244,6 @@ Sau khi đã thành hóa, nếu lại gặp thêm các can Giáp hoặc Ất th�
 
 # Trích Thiên Tủy - Phần 08: Luận về Giả Tòng và Giả Hóa
 
-Ngày chủ vốn đã suy nhược, tài và quan lại cường thịnh, không thể không tìm sự trợ giúp từ bên trong; nếu giả vờ theo mệnh, dù là giả từ cũng có thể đạt được phú quý. Tuy nhiên, người ấy khó lòng tránh khỏi tai ương hoặc tâm địa không chính trực.
-
-Nhật chủ cô lập và yếu ớt, khi gặp được thần hợp thì không thể không hóa. Tuy nhiên, nếu có sự hỗ trợ âm thầm cho nhật chủ, nhưng thần hợp lại quá hư nhược thì việc hóa không chân chính. Đến khi niên vận giúp đỡ làm mạnh thần hợp, chế phục được thần kỵ, dù là giả hóa cũng có thể lấy dụng. Người này tuy mang tính chất của con nuôi ngoại tộc (họ khác) nhưng vẫn có thể xuất chúng vượt trội. Tuy nhiên, đa số họ thường cứng nhắc, cố chấp và ương ngạnh; việc làm trắc trở khó khăn, chỉ gặp được sự khắc chế từ người thân trong gia đình mà thôi.
-
----
-
 ### Trường Hợp Giả Tòng
 
 Nhật chủ vốn đã yếu ớt, mà Tài và Quan lại quá cường thịnh, thì không thể không theo chiều hướng của chúng (tức là phải lập luận theo phép "Tòng"). Tuy nhiên, nếu trong cục diện đó vẫn còn có sự trợ giúp ngầm cho nhật chủ, thì đó chính là trường hợp "Giả Tòng". Khi đến vận hạn, nếu Tài và Quan được đắc địa (đắc thế lực), dù đó chỉ là Giả Tòng, người ấy cũng có thể đạt được phú quý. Tuy nhiên, người này không thể tránh khỏi tai ương, hoặc do tâm địa không trong sạch.
@@ -298,20 +290,7 @@ Ví như đại vận là Canh mà năm là Tân, hoặc đại vận là Tân m
 
 # Trích Thiên Tủy (10): Luận về Thể và Dụng trong Mệnh Lý
 
-Có lấy Nhật chủ làm thể, thì Thực thần, Tài tinh, Quan tinh đều do ta làm chủ sử dụng; Nhật chủ yếu thì những thứ nâng đỡ thân mình cũng đều do ta làm chủ sử dụng.
- Có trường hợp lấy Đề cương làm Thể, Hỷ thần làm Dụng; lại có trường hợp Nhật chủ không thể lấy Đề cương làm Dụng: khi Tài, Quan, Thực Thần tại Đề cương quá vượng, bèn lấy Ấn, Tỷ ở năm tháng giờ làm Hỷ thần, còn Nhật chủ lại trở thành Dụng; khi Ấn, Tỷ tại Đề cương quá vượng, bèn lấy Thực, Thương, Tài, Quan ở năm tháng giờ làm Hỷ thần, còn Nhật chủ lại trở thành Dụng. Hai phép ấy mới là chính pháp về Thể và Dụng.
- Có kẻ lấy Tứ trụ làm thể, Ám thần làm dụng: nhất thiết phải cả Tứ trụ đều không có thần nào có thể dùng, mới lấy được thần Ám xung, Ám hợp.
- Có người lấy Tứ trụ làm thể, hóa thần làm dụng; nếu trong Tứ trụ có hợp thần mà không có hóa thần, thì lấy Tứ trụ làm thể và lấy thần được tạo thành từ sự hợp hóa làm dụng.
- Có người lấy Thần hóa làm bản thể, Tứ trụ làm dụng cụ; những kẻ hóa chân chính thì Thần hóa chính là bản thể, còn lấy những thứ trong Tứ trụ sinh khắc với Thần hóa làm dụng.
- Có người lấy Tứ Trụ làm thể, Ám thần làm dụng: nhất thiết phải khi Tứ trụ đều không có gì có thể dùng mới lấy thần Ám xung, Ám hợp mà dùng.
- Có lấy Thần Hỷ làm thể, lấy Thần trợ hỷ làm dụng; bởi lẽ thần được hỷ không thể tự dùng, nên lấy làm thể và dùng thần trợ hỷ để hỗ trợ.
- Có những trường hợp lấy "Cục Tượng" làm bản thể và lấy "Nhật chủ" (Ngũ hành ngày sinh) làm Dụng thần. Trong đó, các yếu tố như Khí tượng, Thần ẩn, Thần hóa, Thần kỵ, Thần khắc đều cấu thành một chỉnh thể; khi khí tượng ấy không dính dáng tới Nhật chủ, không liên quan đến Nhật chủ, hoặc bị thương tổn Nhật chủ quá mức, hoặc được hỗ trợ Nhật chủ quá dư thừa. Lúc này cần phân biệt rõ ràng giữa Thể (Cục Tượng) và Dụng. Nếu không có dấu vết của Cục Tượng, thì chỉ còn cách dựa vào chính Nhật chủ để tìm tinh thần mà mình ưa thích; đừng tìm đường sống khác ngoài điều đó.
-
-Trường hợp "Dụng" mạnh hơn "Thể", ví dụ dùng Thực Thần nhưng Tài và Quan lại hoàn toàn ẩn dấu, thì sẽ trở nên quá lộ liễu, tản mạn. Còn trường hợp Cốt và Dụng đối lập nhau (Góc lập), cả hai đều vượng, không phân thắng bại; vận hạn lại không có sự phân biệt nặng nhẹ, trên dưới rõ ràng, thì việc đối lập giữa Cốt và Dụng đều bị trì trệ. Ví dụ như Mộc và Hỏa cùng vượng mà không gặp Kim hoặc Thổ, thì tất cả đều bị ứ đọng, không thể chỉ dựa vào một mặt để quyết định.
-
-Tuy nhiên, "Dụng" của Cốt và Dụng (trong mối quan hệ Cốt-Dụng) khác với "Dụng thần". Nếu lấy "Dụng" của Cốt-Dụng làm Dụng thần thì chắc chắn không đúng; nhưng cũng không thể bỏ qua điều này mà tìm Dụng thần khác. Chỉ cần cân nhắc kỹ lưỡng sự chính xác giữa Cốt và Dụng, rồi chọn ra yếu tố quan trọng nhất làm Dụng thần là được; dù có hai hay ba Dụng thần cũng không sao, miễn là điều chỉnh nhẹ nhàng để phân biệt mức độ ưu tiên, tránh tình trạng dư thừa hoặc thiếu hụt là được.
-
-Có trường hợp lấy **Nhật Chủ** (Nhật Chủ, tức sao chủ mệnh) làm **Thể**, thì những tinh thần được nêu lên làm Cương (đề cương, điểm mấu chốt) là **Thức Thần** (Thực Thần), **Tài Thần** (Thái Thần) và **Quan Thần** (Quan Sát), đều trở thành **Dụng** cho Nhật Chủ. Khi Nhật Chủ yếu, thì trong đề cương có vật giúp đỡ thân mình, những thứ dùng để chế ngự các thần quá mạnh ấy, cũng đều trở thành **Dụng** cho Nhật Chủ.
+Có trường hợp lấy **Nhật Chủ** (ngôi sao chủ mệnh) làm **Thể**, thì những tinh thần được nêu lên làm Cương (đề cương, điểm mấu chốt) là **Thực Thần**, **Tài Thần** và **Quan Sát**, đều trở thành **Dụng** cho Nhật Chủ. Khi Nhật Chủ yếu, thì trong đề cương có vật giúp đỡ thân mình, những thứ dùng để chế ngự các thần quá mạnh ấy, cũng đều trở thành **Dụng** cho Nhật Chủ.
 
 Có trường hợp lấy **Đề Cương** làm **Thể**, lấy **Hỷ Thần** (thần được ưa thích) làm **Dụng**, thì lúc đó Nhật Chủ không thể sử dụng được Đề Cương nữa. Nếu Đề Cương gồm Tài Thần, Quan Thần và Thực Thần quá vượng, thì phải lấy Ấn Thần và Tỷ Thần (sinh trợ) xuất hiện ở cột năm, tháng, giờ làm Hỷ Thần để dùng. Ngược lại, nếu Đề Cương gồm Ấn Thần và Tỷ Thần quá vượng, thì phải lấy Thực Thương, Tài Thần và Quan Thần xuất hiện ở cột năm, tháng, giờ làm Hỷ Thần để dùng. Hai trường hợp này chính là phương pháp đúng đắn của Thể và Dụng.
 
@@ -325,7 +304,7 @@ Có trường hợp lấy **Tứ Trụ** làm **Thể** và **Tuế Vận** (tu�
 
 Có trường hợp lấy **Hỷ Thần** làm **Thể**, lấy thần hỗ trợ cho Hỷ Thần làm **Dụng**: bởi lẽ những thần được ưa thích không thể tự mình sử dụng được, nên coi chúng làm Thể, còn dùng các thần hỗ trợ cho Hỷ Thần làm Dụng.
 
-Có trường hợp lấy **Cục Tượng** (cấu trúc và khí tượng của mệnh) làm **Thể**, lấy **Nhật Chủ** làm **Dụng**: những thứ như Cục, Tượng, Ám Thần, Hóa Thần, Kỵ Thần và Khắc Thần đều tạo thành một thể đoạn, nhưng chỉ là một mặt khí tượng, không liên quan gì đến Nhật Chủ; hoặc thì thương khắc Nhật Chủ quá mức, hoặc thì giúp đỡ Nhật Chủ quá mức. Trong trường hợp này, cần phải phân biệt rõ Thể và Dụng. Nếu lại không có hình tích rõ ràng, thì đành dùng Nhật Chủ tự mình dẫn sinh ra Hỷ Thần, tìm một con đường sống khác. Khi Dụng vượt quá Thể, ví dụ như dùng Thực Thần mà Tài và Quan đều ẩn khuất, thì sẽ trở nên quá lộ liễu, tản mạn. Có trường hợp Thể và Dụng đối lập nhau (gọi là "ngang hàng đối lập (giác lập)"), khi cả Thể lẫn Dụng đều vượng, không phân thắng bại, lại thêm vận hạn đi đến không có sự phân biệt trọng nhẹ (trọng nhẹ), thì tình trạng này gọi là "ngang hàng đối lập (giác lập)". Có trường hợp cả Thể lẫn Dụng đều bị trì trệ (gọi là "Cùng Trệ"), ví dụ như Mộc và Hỏa cùng vượng mà không gặp Kim và Thổ, thì cả hai đều bị trì trệ. Không thể chỉ dựa vào một mặt để kết luận.
+Có trường hợp lấy **Cục Tượng** (cấu trúc và khí tượng của mệnh) làm **Thể**, lấy **Nhật Chủ** làm **Dụng**: những thứ như Cục, Tượng, Ám Thần, Hóa Thần, Kỵ Thần và Khắc Thần đều tạo thành một thể đoạn, nhưng chỉ là một mặt khí tượng, không liên quan gì đến Nhật Chủ; hoặc thì thương khắc Nhật Chủ quá mức, hoặc thì giúp đỡ Nhật Chủ quá mức. Trong trường hợp này, cần phải phân biệt rõ Thể và Dụng. Nếu lại không có hình tích rõ ràng, thì đành dùng Nhật Chủ tự mình dẫn sinh ra Hỷ Thần, tìm một con đường sống khác. Khi Dụng vượt quá Thể, ví dụ như dùng Thực Thần mà Tài và Quan đều ẩn khuất, thì sẽ trở nên quá lộ liễu, tản mạn. Có trường hợp Thể và Dụng đối lập nhau (gọi là "ngang hàng đối lập (giác lập)"), khi cả Thể lẫn Dụng đều vượng, không phân thắng bại, lại thêm vận hạn đi đến không có sự phân biệt trọng nhẹ, thì tình trạng này gọi là "ngang hàng đối lập (giác lập)". Có trường hợp cả Thể lẫn Dụng đều bị trì trệ (gọi là "Cùng Trệ"), ví dụ như Mộc và Hỏa cùng vượng mà không gặp Kim và Thổ, thì cả hai đều bị trì trệ. Không thể chỉ dựa vào một mặt để kết luận.
 
 Tuy nhiên, **Dụng của Thể và Dụng** khác với **Dụng Thần**. Nếu lấy Dụng của Thể và Dụng làm Dụng Thần thì chắc chắn không được; nhưng nếu bỏ qua điều này mà tìm Dụng Thần nơi khác cũng không được. Chỉ cần cân nhắc kỹ lưỡng sự chân thực của Thể và Dụng, rồi chọn ra yếu tố quan trọng nhất làm Dụng Thần là được, dù chỉ có hai ba Dụng Thần cũng chẳng sao, miễn là phải nhấn mạnh hay giảm nhẹ cho hợp lý, đừng để xảy ra tình trạng dư thừa hoặc thiếu hụt.
 
@@ -340,10 +319,10 @@ Tuy nhiên, **Dụng của Thể và Dụng** khác với **Dụng Thần**. N�
 Ngũ hành, xét về đại thể, lấy Kim và Thủy làm tinh khí; lấy Mộc và Hỏa làm thần khí; còn Thổ thì dùng để thực chất (làm nền tảng) cho chúng.
 
 **Chú giải học thuật:**
-* **Ngũ hành (Ngũ Hành):** Năm yếu tố cơ bản cấu thành vũ trụ và con người trong triết lý Đông phương: Kim, Mộc, Thủy, Hỏa, Thổ.
-* **Tinh khí (Tinh Khí):** Chỉ sự vật chất, huyết dịch, thể xác, nguồn năng lượng sinh tồn cụ thể. Trong Tử Bình, Kim và Thủy đại diện cho phần "thể", cho cái gốc rễ sâu kín, âm thầm nuôi dưỡng.
-* **Thần khí (Thần Khí):** Chỉ tinh thần, ý chí, linh hồn, sự sáng tạo và biểu hiện ra bên ngoài. Mộc và Hỏa đại diện cho phần "dụng", cho cái ngọn lửa bùng cháy, tư duy hoạt động.
-* **Thực chi (Thực Chi):** Thổ đóng vai trò như đất đai, nền tảng vững chắc để chứa đựng và nuôi dưỡng Tinh khí cũng như Thần khí. Không có Thổ thì Tinh và Thần sẽ không có chỗ bám víu, trở nên hời hợt.
+* **Ngũ Hành:** Năm yếu tố cơ bản cấu thành vũ trụ và con người trong triết lý Đông phương: Kim, Mộc, Thủy, Hỏa, Thổ.
+* **Tinh Khí:** Chỉ sự vật chất, huyết dịch, thể xác, nguồn năng lượng sinh tồn cụ thể. Trong Tử Bình, Kim và Thủy đại diện cho phần "thể", cho cái gốc rễ sâu kín, âm thầm nuôi dưỡng.
+* **Thần Khí:** Chỉ tinh thần, ý chí, linh hồn, sự sáng tạo và biểu hiện ra bên ngoài. Mộc và Hỏa đại diện cho phần "dụng", cho cái ngọn lửa bùng cháy, tư duy hoạt động.
+* **Thực Chi:** Thổ đóng vai trò như đất đai, nền tảng vững chắc để chứa đựng và nuôi dưỡng Tinh khí cũng như Thần khí. Không có Thổ thì Tinh và Thần sẽ không có chỗ bám víu, trở nên hời hợt.
 
 ---
 
@@ -360,23 +339,21 @@ Các mệnh đề trên liệt kê vô số biến thể phức tạp của mộ
  * *Dư thừa và thiếu hụt:* Sự chênh lệch giữa Tinh và Thần tạo ra các thế cục khác nhau, đòi hỏi cách xử lý riêng biệt.
 3. **Trạng thái nghịch lý (Nghịch lý của sự hỗ trợ):** Đây là điểm tinh tế nhất. Thông thường người ta nghĩ "Tinh giúp Tinh" hay "Thần giúp Thần" là tốt. Tuy nhiên, đoạn văn chỉ ra rằng đôi khi việc bổ sung quá mức hoặc hỗ trợ không đúng cách lại dẫn đến hậu quả ngược lại:
  * *Tinh giúp Tinh mà bị hao tán:* Có thể hiểu là khi cố gắng bồi đắp cho phần thể chất (Tinh) bằng các yếu tố tương sinh nhưng lại làm lộ rõ nhược điểm, khiến bản thân càng thêm suy kiệt (ví dụ: dùng Thủy để nuôi Kim nhưng Thủy quá vượng làm Kim chìm).
- * *Thần giúp Thần mà bị tiêu vong:* Tương tự, cố gắng kích hoạt phần tinh thần (Thần) quá mức có thể dẫn đến sự cháy nổ, mất kiểm soát hoặc sụp đổ ý chí.
+ * *Thần giúp Thần mà bị tiêu vong:* Tương tự, cố gắng kích hoạt phần tinh thần quá mức có thể dẫn đến sự cháy nổ, mất kiểm soát hoặc sụp đổ ý chí.
 
 ---
 
 ## III. Luận điểm: Nguyên nhân gốc rễ và phương pháp điều chỉnh
 
-Có Tinh đủ mà không thấy Thần nhưng Thần tự đầy đủ; có Thần đủ mà thiếu Tinh, hoặc Tinh thần đều thiếu mà Khí vẫn vượng. Trái lại, nếu Tinh trợ Tinh mà Tinh ngược lại bị tiết thoát, Thần trợ Thần mà Thần ngược lại tàn lụi — tất cả đều do thiếu Khí để sinh thành. Chớ dùng cái nhìn phiến diện mà cầu; phải biết bớt chỗ thừa, bù chỗ thiếu sao cho tiến thoái đắc trung.
-
-Tất cả các trường hợp trên đều là do thiếu "Khí" để sinh thành. Đối với mọi biến thể như vậy, không thể chỉ tìm kiếm theo một chiều hướng đơn nhất; mà cần phải điều chỉnh tăng giảm (tùy cơ ứng biến) vào sự tiến và lui của các yếu tố, nhằm mục đích không để chúng đi quá mức hoặc chưa đến mức cần thiết là được.
+Đối với mọi biến thể như vậy, tất cả đều do thiếu "Khí" để sinh thành; không thể chỉ tìm kiếm theo một chiều hướng đơn nhất, mà cần phải tùy cơ điều tiết sự tiến thoái của các yếu tố để đạt tới cân bằng.
 
 **Chú giải học thuật:**
-* **Vô khí dĩ sinh (Vô Khí Dĩ Sinh):** Đây là nguyên nhân gốc rễ của mọi bất ổn trong mệnh cục. "Khí" ở đây không chỉ là năng lượng chung mà còn là sự lưu thông, nhịp điệu hài hòa giữa các yếu tố. Khi "Khí" bị tắc nghẽn hoặc suy yếu, mối quan hệ giữa Tinh và Thần sẽ rối loạn, dẫn đến những trạng thái thiếu hụt hay dư thừa kể trên.
+* **Vô Khí Dĩ Sinh:** Đây là nguyên nhân gốc rễ của mọi bất ổn trong mệnh cục. "Khí" ở đây không chỉ là năng lượng chung mà còn là sự lưu thông, nhịp điệu hài hòa giữa các yếu tố. Khi "Khí" bị tắc nghẽn hoặc suy yếu, mối quan hệ giữa Tinh và Thần sẽ rối loạn, dẫn đến những trạng thái thiếu hụt hay dư thừa kể trên.
 * **Không thể một chiều (Bất khả nhất biên cầu chi):** Không có công thức chung cho tất cả mọi người. Một mệnh cục cần được phân tích riêng biệt dựa trên đặc thù của nó.
 * **Tùy cơ điều tiết:** Phải biết thêm bớt theo lẽ tiến thoái, cân chỉnh sự vượng suy của các ngũ hành.
  * *Tiến:* Sự phát triển, tăng cường.
  * *Thoái:* Sự thu hồi, giảm bớt.
-* **Trung đạo (Trung Đạo):** Mục tiêu cuối cùng là "chớ để quá thịnh hay bất cập" – không để yếu tố nào quá thịnh vượng (quá hưng) cũng như không để yếu tố nào quá suy nhược (bất cập). Đây chính là tinh thần của sự cân bằng âm dương, đạt đến trạng thái hòa hợp tối ưu.
+* **Trung Đạo:** Mục tiêu cuối cùng là "chớ để quá thịnh hay bất cập" – không để yếu tố nào quá thịnh vượng (quá hưng) cũng như không để yếu tố nào quá suy nhược (bất cập). Đây chính là tinh thần của sự cân bằng âm dương, đạt đến trạng thái hòa hợp tối ưu.
 
 ---
 
@@ -384,11 +361,9 @@ Tất cả các trường hợp trên đều là do thiếu "Khí" để sinh th
 
 # Trích Thiên Tủy – Phần 12: Nguyên lý sinh khắc và sự cân bằng âm dương trong mệnh cục
 
-Khi vượng thì thích hợp để tiết xuất hoặc tổn thương; khi suy thì ưa sự giúp đỡ và hỗ trợ, đó là đạo lý của Tử Bình. Tuy nhiên, trong trạng thái vượng vẫn tồn tại yếu tố suy, không thể làm tổn hại đến phần yếu ấy; trong trạng thái suy vẫn tồn tại yếu tố vượng, không thể thêm vào phần vượng ấy. Khi vượng đã đạt đến cực điểm thì không thể tổn hại vì bản thân nó đã chứa đựng sự suy giảm; khi suy đã đạt đến cực điểm thì không thể bổ sung vì bản thân nó đã chứa đựng sự thịnh vượng. Đến những lúc cần phải tổn hại mà lại tổn hại thì biến thành hung, những lúc cần phải bổ ích mà lại bổ ích thì trở thành hại. Những chân lý vi diệu trong đó ai cũng có thể thấu hiểu, vậy còn gì khó khăn trong việc lập mệnh và thâm nhập vào huyền cơ tinh tế ấy?
+Khi một hành (ngũ hành) thịnh vượng thì thích hợp để tiết khí hoặc chế khắc; khi một hành suy yếu thì ưa thích được Tỷ Kiếp đồng hành bang trợ và Ấn Thụ tương sinh phù trì. Đây là đạo lý cơ bản của học thuyết Tử Bình. Tuy nhiên, trong trạng thái thịnh vượng vẫn tồn tại những phần suy yếu, không thể làm tổn hại đến chúng; còn trong trạng thái suy yếu vẫn ẩn chứa những phần thịnh vượng, không thể thêm vào đó.
 
-Khi một hành (ngũ hành) thịnh vượng thì thích hợp để được tiết lộ (tiết khí) hoặc bị tổn thương (chế khắc); khi một hành suy yếu thì ưa thích được Tỷ Kiếp đồng hành bang trợ và Ấn Thụ tương sinh phù trì. Đây là đạo lý cơ bản của học thuyết Tử Bình. Tuy nhiên, trong trạng thái thịnh vượng vẫn tồn tại những phần suy yếu, không thể làm tổn hại đến chúng; còn trong trạng thái suy yếu vẫn ẩn chứa những phần thịnh vượng, không thể thêm vào đó.
-
-Khi một hành đạt đến cực thịnh thì không thể làm giảm bớt, bởi vì nếu làm giảm sẽ gây tổn hại ngay bên trong chính nó; khi một hành đạt đến cực suy thì không thể thêm vào, bởi vì việc thêm vào cũng đã tiềm ẩn nguy cơ. Đến mức độ mà những gì đáng để làm giảm lại bị giảm đi thì trở thành hung họa, và những gì đáng để tăng cường lại được tăng lên thì ngược lại gây tai hại. Tất cả những chân lý tinh vi ẩn chứa trong đó đều có thể thấu hiểu, vậy còn gì là khó khăn khi muốn lập nên một mệnh cục (quyết định vận mệnh) ở những chỗ vi tế sâu Áo ấy chứ?
+Khi một hành đạt đến cực thịnh thì không thể làm giảm bớt, bởi vì nếu làm giảm sẽ gây tổn hại ngay bên trong chính nó; khi một hành đạt đến cực suy thì không thể thêm vào, bởi vì việc thêm vào cũng đã tiềm ẩn nguy cơ. Đến mức độ mà những gì đáng để làm giảm lại bị giảm đi thì trở thành hung họa, và những gì đáng để tăng cường lại được tăng lên thì ngược lại gây tai hại. Tất cả những chân lý tinh vi ẩn chứa trong đó đều có thể thấu hiểu, vậy còn gì là khó khăn khi muốn lập nên một mệnh cục ở những chỗ vi tế sâu áo ấy chứ?
 
 ---
 
@@ -527,7 +502,7 @@ Khí Âm và Dương vốn mong muốn hòa hợp để sinh sản lẫn nhau: M
  * Những tình trạng này đều tạo thành **"Quan"** (Cái Quan - Cánh cửa đóng lại, sự cách trở).
 
 **3. Luận về "Thông Quan" (Việc mở thông cái Quan):**
-* **"Nếu trong cục, vận niên và vận tháng có được các thần hội hợp, tương trợ thì cát lợi."**: Để giải quyết vấn đề trên, cần xem xét trong lá số mệnh cục (cục) và vận hạn năm tháng (tuổi). Phải biết cách gọi đến các tinh thần (ngũ hành, cung vị) có khả năng hội hợp.
+* **"Nếu trong cục, vận niên và vận tháng có được các thần hội hợp, tương trợ thì cát lợi."**: Để giải quyết vấn đề trên, cần xem xét trong lá số mệnh cục và vận hạn năm tháng (tuổi). Phải biết cách gọi đến các tinh thần (ngũ hành, cung vị) có khả năng hội hợp.
 * **"Loại bỏ những trở ngại giữa đường, hòa giải những xung khắc, chế ngự những tranh đoạt và bù trừ lẫn nhau."**:
  * Loại bỏ sự ngăn trở bằng cách dùng các yếu tố hòa giải.
  * Hòa hoãn những xung khắc hình phạt (ví dụ: dùng Thủy để chế Hỏa trong thế Hình, hoặc dùng Thổ để hóa giải Kim Mộc).
@@ -560,9 +535,7 @@ Nếu trong trụ mệnh không tìm thấy được khí Thanh nào khác, mà 
 
 Nếu Mộc Hỏa lộ rõ, sinh vào tháng Dần mà tụ được chân khí, chớ để Kim Thủy làm loạn; như vậy thần chân sẽ đắc dụng, không bị hại bởi thần kỵ, tất nhiên sẽ phát đạt quý hiển. Nếu Kim Thủy hung hăng mà dùng Kim Thủy, thì Kim Thủy không đắc lệnh, lại bất hòa với Mộc Hỏa, đó là người tầm thường bình phàm.
 
-Trong mệnh lý, Thần Chân là tinh thần đắc lệnh, Thần Giả là tinh thần đắc cục mà nhiều bè đảng; hoặc Thần Giả đắc lệnh mà Thần Chân đắc cục kết đảng nên không lộ rõ dấu vết Chân Giả. Nếu Chân Giả cùng đắc lệnh đắc trợ mà không phân định được thắng bại thì tuy chẳng gặp họa lớn, suốt đời vẫn truân chuyên ít an vui. Ví như người sinh tháng Dần không thấu Mộc Hỏa mà lại thấu Kim Thủy làm dụng thần (tức đề cương không chiếu ứng); nếu được Tỵ Sửu ám mời (chờ cung Dậu), Mậu Kỷ chuyển sinh Dậu để xung Mão, hoặc Ất Canh ám hóa chuyển sang Kim khí phương Tây, thì trong cái Giả ấy lại có Chân và vẫn có thể phát phúc. Trên chỉ nêu một ví dụ; còn mọi phép hội cục hợp thần, tòng hóa dụng thần, tinh thần hình tượng, tài đức tà chính, hoãn cấp sinh tử tiến thoái đều có Chân Giả riêng, cần phải biện biệt tường tận.
-
-Những gì nêu trên chỉ là một khía cạnh nhỏ mà thôi. Trong các vấn đề như: hội cục, hợp thần, sự theo hóa (tòng hóa), thần dụng, tinh thần, hình tượng, tài đức tà chính, sự khẩn cấp hay chậm trễ, sinh tử, tiến thoái. thì mọi thứ đều tồn tại sự phân biệt giữa Chân và Giả. Điều này cần phải được phân tích và nhận định một cách tường tận, kỹ lưỡng nhất.
+Trong mệnh lý, Thần Chân là tinh thần đắc lệnh, Thần Giả là tinh thần đắc cục mà nhiều bè đảng; hoặc Thần Giả đắc lệnh mà Thần Chân đắc cục kết đảng nên không lộ rõ dấu vết Chân Giả. Nếu Chân Giả cùng đắc lệnh đắc trợ mà không phân định được thắng bại thì tuy chẳng gặp họa lớn, suốt đời vẫn truân chuyên ít an vui. Ví như người sinh tháng Dần không thấu Mộc Hỏa mà lại thấu Kim Thủy làm dụng thần (tức đề cương không chiếu ứng); nếu được Tỵ Sửu ám mời (chờ cung Dậu), Mậu Kỷ chuyển sinh Dậu để xung Mão, hoặc Ất Canh ám hóa chuyển sang Kim khí phương Tây, thì trong cái Giả ấy lại có Chân và vẫn có thể phát phúc. Trên chỉ nêu một ví dụ; còn mọi phép hội cục hợp thần, tòng hóa dụng thần, tinh thần hình tượng, tài đức tà chính, sự khẩn cấp hay chậm trễ, sinh tử, tiến thoái đều có phân biệt Chân Giả riêng, cần phải biện biệt tường tận.
 
 ---
 
@@ -572,7 +545,7 @@ Những gì nêu trên chỉ là một khía cạnh nhỏ mà thôi. Trong các 
 2. **Thần Giả (Giả thần):** Chỉ những tinh thần không đắc lệnh nhưng lại có nhiều trợ giúp từ các chi khác trong lá số, tạo thành thế cục mạnh mẽ.
 3. **Đắc lệnh (Đắc Lệnh (Có lệnh)):** Là thuật ngữ chỉ ngũ hành đó đang ở vào thời điểm vượng nhất theo quy luật mùa tiết của tháng sinh.
 4. **Thần Kỵ (Kỵ Thần):** Những tinh thần bất lợi cho mệnh chủ, thường là những ngũ hành khắc chế hoặc làm suy yếu Thần Dụng.
-5. **Phát quý (Phát Quý):** Chỉ việc thăng quan tiến chức, đạt được địa vị xã hội cao sang.
+5. **Phát Quý:** Chỉ việc thăng quan tiến chức, đạt được địa vị xã hội cao sang.
 6. **kẻ dung tục tầm thường:** Chỉ những người tầm thường, không có thành tựu gì đặc biệt trong cuộc đời.
 7. **Truân Bĩ:** "Truân" là tượng buổi đầu gian nan chông gai; "Bĩ" là tượng bế tắc bất thông. Hai chữ ghép lại chỉ cảnh đời nhiều trắc trở.
 8. **Đề cương không chiếu (Đề cương bất chiếu):** Chỉ việc vi phạm nguyên tắc cơ bản nhất của lá số (ví dụ: sinh tháng Mộc mà dùng Kim Thủy khắc chế), khiến toàn cục mất cân bằng.
@@ -618,7 +591,7 @@ Chương này thuộc bộ *Trích Thiên Tủy*, một trong những kinh đi�
 * *"Khi bên mạnh đông mà đối phương ít thì thế cục nằm ở việc loại bỏ phe ít."*: Khi bên mình có nhiều người, sức mạnh to lớn (cường) mà đối phương lại ít ỏi, yếu ớt (nhược), thì xu thế tất nhiên là phải loại bỏ, tiêu trừ đi phần yếu đó. Đây là nguyên tắc "Thất Sát" hay "Thiên Tướng" trong phong thủy và tử bình: khi có thế áp đảo, cần tận dụng để dẹp yên hung tinh hoặc đối thủ.
 
 **2. Luận về "Nhược Đả Cường" (Yếu đánh mạnh):**
-* *"Khi bên mạnh ít mà đối phương đông thì thế cục nằm ở việc thành tựu của phe đông."*: Ngược lại, nếu bên mình ít ỏi, yếu ớt mà đối phương hùng hậu, đông đảo, thì không thể dùng sức mạnh trực diện để đối đầu. Xu thế lúc này là phải "Thành" – tức là kết hợp, liên minh, hòa nhập vào đại chúng (những người có thế lực) để tạo thành một khối lượng đủ lớn, từ đó mới có thể xoay chuyển cục diện.
+* *"Khi bên mình ít mà đối phương đông thì thế cục nằm ở việc thành tựu của phe đông."*: Ngược lại, nếu bên mình ít ỏi, yếu ớt mà đối phương hùng hậu, đông đảo, thì không thể dùng sức mạnh trực diện để đối đầu. Xu thế lúc này là phải "Thành" – tức là kết hợp, liên minh, hòa nhập vào đại chúng (những người có thế lực) để tạo thành một khối lượng đủ lớn, từ đó mới có thể xoay chuyển cục diện.
 
 **3. Luận về sự lựa chọn khi yếu đánh mạnh:**
 * *"Khi quân yếu đối địch với quân mạnh thì hung; khi quân mạnh được hỗ trợ thì cát lợi."*: Trong trường hợp bên mình yếu mà đối phương mạnh, việc "ưa chuộng cái mạnh" (tìm kiếm những thế lực khác cũng mạnh để liên kết) và "trợ giúp cho cái mạnh" là điều mang lại may mắn (cát). Đây là chiến lược "Hợp Long" hay "Thiên Ấp": khi không thể thắng bằng sức riêng, phải dựa vào thế lực lớn hơn để cùng nhau đối phó với áp lực từ bên ngoài.
@@ -633,9 +606,7 @@ Chương này thuộc bộ *Trích Thiên Tủy*, một trong những kinh đi�
 
 # Trích Thiên Tủy — Phần 25: Phấn Phát và Uất Ức
 
-Khi khí Dương sáng sủa nắm lệnh, dụng thần đắc lực thì trời đất giao thái, tinh thần hiển lộ thông suốt — đại đa số phát đạt hanh thông; còn khi khí Âm tối tăm nắm lệnh, tình ý quyến luyến riêng tư, nhật chủ yếu mà bề tôi mạnh, thần tối tinh thoát — đại thể là thế bế tắc u uất. Thế thuần Dương nếu thân vượng mà Tài Quan vượng ắt phát đạt; thế thuần Âm nếu thân nhược mà Quan Sát nhiều ắt khốn đốn.
-
-Khi **Dương Minh** (chỉ khí Dương sáng sủa hiển đạt) đang nắm quyền vận hành, thì thần dụng được sức mạnh, trời đất giao hòa thái bình, tinh thần hiển lộ và thông suốt. Phần lớn mọi sự đều phấn khởi tiến lên. Ngược lại, khi **Âm Hối** (chỉ khí Âm tối tăm uất ức) đang nắm quyền, tâm tình thường nhiều ưu tư riêng tư, nhật chủ yếu mà bề tôi cường thịnh, thần khí tối tăm và tinh hoa bị hao tán, phần lớn mọi sự đều gặp cảnh bế tắc u uất.
+Khi **Dương Minh** (chỉ khí Dương sáng sủa hiển đạt) đang nắm quyền vận hành, thì thần dụng được sức mạnh, trời đất giao hòa thái bình, tinh thần hiển lộ và thông suốt — phần lớn mọi sự đều phấn khởi tiến lên. Ngược lại, khi **Âm Hối** (chỉ khí Âm tối tăm uất ức) đang nắm quyền, tâm tình thường nhiều ưu tư riêng tư, nhật chủ yếu mà bề tôi cường thịnh, thần khí tối tăm và tinh hoa bị hao tán — phần lớn mọi sự đều gặp cảnh bế tắc u uất.
 
 Trong thế cục thuần dương, người thân thể vượng mà tài lộc và quan vận cũng vượng thì nhất định sẽ phát đạt; còn trong cục diện thuần âm, người thân thể nhược mà quan sát và sát tinh nhiều thì nhất định sẽ gặp khó khăn.
 
@@ -719,7 +690,7 @@ Tất cả những hiện tượng này đều thuộc về thế cục phản n
 
 Khi các thiên can gặp Giáp và Canh, hoặc Ất và Tân, gọi là "thiên chiến" (chiến tranh trên trời); nếu được đất thuận tĩnh thì không có hại. Các chi gặp Dần và Thân, Mão và Dậu, gọi là "địa chiến" (chiến tranh dưới đất), lúc ấy thiên can không thể phát huy tác dụng, thế cục nhanh chóng dẫn đến hung hiểm, bởi lẽ chủ động thuộc về trời còn tĩnh tại thuộc về đất. Ví như Canh-Thân, Giáp-Dần, Ất-Mão, Tân-Dậu. những trường hợp này đều được gọi là "thiên địa giao chiến", nhất định là hung mà không nghi ngờ gì nữa. Nếu gặp vận hoặc niên hợp lại với nhau, cần xem xét ai thắng ai thua; trong đó cũng có thể tồn tại hoặc phát triển. Đối với những trường hợp hai bên xung khắc, chỉ cần một thần hợp có lực, hoặc thần hội, hoặc thần khố, hoặc thần quý, để thu nhận khí động, làm dịu bớt khí tranh chấp, thì cũng có thể là tốt đẹp. Còn đối với thần cát bị ẩn náu trong trạng thái chết hoặc tuyệt, lại cần phải dùng xung khắc để kích động, dẫn dắt khí sinh phát.
 
-Thần cát có khả năng hợp trợ giúp: lấy Canh làm thần cát, được Ất hợp mà trợ giúp, bởi vì Ất hóa thành Kim; thần hung có khả năng hợp để loại bỏ: lấy Giáp làm thần hung, được Kỷ hợp để đưa đi, bởi vì Kỷ hóa thành Thổ. Cục diện động có thể hợp để tĩnh: ví như Tý và Ngọ xung nhau, được Sửu hợp thì trở nên tĩnh tại; cục diện sinh có thể hợp để thành tựu: ví như Giáp sinh vào Hợi, được Dần hợp thì thành tựu, đều là điều đáng mong đợi. Nếu lại trợ giúp cho thần hung hợp lại, ví dụ Kỷ là thần hung, Giáp hợp với nó thì lại trợ giúp Kỷ, bởi vì Giáp hóa thành Thổ; hoặc trói buộc thần cát đang hợp, ví dụ Ất là thần cát, Canh hợp với nó thì trói buộc Ất, bởi vì Canh hóa thành Kim; hoặc Sửu và Mùi là thần cát, Tý và Ngọ hợp với chúng thì biến thành nhàn thần; hoặc Mộc Giáp là thần kỵ, Dần và Hợi hợp với nhau thì tăng thêm hung khí, đều không nên. Đại khái nhiều hợp thì khí không lưu thông, không thể phấn phát, dù có khí thanh tú (thanh tú) cũng không thể gọi là kỳ lạ.
+Thần cát có khả năng hợp trợ giúp: lấy Canh làm thần cát, được Ất hợp mà trợ giúp, bởi vì Ất hóa thành Kim; thần hung có khả năng hợp để loại bỏ: lấy Giáp làm thần hung, được Kỷ hợp để đưa đi, bởi vì Kỷ hóa thành Thổ. Cục diện động có thể hợp để tĩnh: ví như Tý và Ngọ xung nhau, được Sửu hợp thì trở nên tĩnh tại; cục diện sinh có thể hợp để thành tựu: ví như Giáp sinh vào Hợi, được Dần hợp thì thành tựu, đều là điều đáng mong đợi. Nếu lại trợ giúp cho thần hung hợp lại, ví dụ Kỷ là thần hung, Giáp hợp với nó thì lại trợ giúp Kỷ, bởi vì Giáp hóa thành Thổ; hoặc trói buộc thần cát đang hợp, ví dụ Ất là thần cát, Canh hợp với nó thì trói buộc Ất, bởi vì Canh hóa thành Kim; hoặc Sửu và Mùi là thần cát, Tý và Ngọ hợp với chúng thì biến thành nhàn thần; hoặc Mộc Giáp là thần kỵ, Dần và Hợi hợp với nhau thì tăng thêm hung khí, đều không nên. Đại khái nhiều hợp thì khí không lưu thông, không thể phấn phát, dù có khí thanh tú cũng không thể gọi là kỳ lạ.
 
 ---
 
@@ -905,7 +876,7 @@ Khi Tài và Quan vô lực, Thần Dụng cũng vô lực, chỉ là không th�
 
 ### Luận Giải Quý Tiện, Bần Phú & Tuổi Thọ
 
-Người có tính tĩnh lặng thường thọ mệnh lâu dài; nếu trong trụ không gặp xung khắc, không có hợp hóa, không khuyết tổn và không tham hợp, thì bản tính của họ vốn đã tĩnh tại. Người mà Nguyên Thần (nguyên thần) dày dặn, không chỉ hàm ý khí thần tĩnh lặng đầy đủ mà còn bao gồm cả sự viên mãn về tinh khí. Khi sao Quan không đứt đoạn, tài thần không tiêu vong, thương quan có khí, thân chủ yếu mà ấn nhẹ, cần dùng đề cương để trợ giúp chủ thể, thần dụng có lực mạnh, thời trụ sinh căn, vận hạn không gặp đất tuyệt, tất cả đều là biểu hiện của Nguyên Thần dày dặn. Đại khái mà nói, khí của Giáp Ất Dần Mão, nếu không gặp xung chiến làm hao tổn khí, dù có thịnh vượng hay trôi nổi cũng sẽ được an định vào chỗ thích hợp thì nhất định thọ mệnh; Mộc thuộc về đức Nhân, người có đức Nhân thường thọ mệnh, điều này thường xuyên đều ứng nghiệm. Nếu là số phận nghèo hèn mà vẫn thọ mệnh lâu dài, đó là do khí thanh thản và thân chủ thịnh vượng, hoặc thân chủ yếu nhưng vận hạn đi vào đất sinh, chỉ cần an ổn nhỏ bé, lương thực không thiếu thì cũng được gọi là thọ.
+Người có tính tĩnh lặng thường thọ mệnh lâu dài; nếu trong trụ không gặp xung khắc, không có hợp hóa, không khuyết tổn và không tham hợp, thì bản tính của họ vốn đã tĩnh tại. Người mà Nguyên Thần dày dặn, không chỉ hàm ý khí thần tĩnh lặng đầy đủ mà còn bao gồm cả sự viên mãn về tinh khí. Khi sao Quan không đứt đoạn, tài thần không tiêu vong, thương quan có khí, thân chủ yếu mà ấn nhẹ, cần dùng đề cương để trợ giúp chủ thể, thần dụng có lực mạnh, thời trụ sinh căn, vận hạn không gặp đất tuyệt, tất cả đều là biểu hiện của Nguyên Thần dày dặn. Đại khái mà nói, khí của Giáp Ất Dần Mão, nếu không gặp xung chiến làm hao tổn khí, dù có thịnh vượng hay trôi nổi cũng sẽ được an định vào chỗ thích hợp thì nhất định thọ mệnh; Mộc thuộc về đức Nhân, người có đức Nhân thường thọ mệnh, điều này thường xuyên đều ứng nghiệm. Nếu là số phận nghèo hèn mà vẫn thọ mệnh lâu dài, đó là do khí thanh thản và thân chủ thịnh vượng, hoặc thân chủ yếu nhưng vận hạn đi vào đất sinh, chỉ cần an ổn nhỏ bé, lương thực không thiếu thì cũng được gọi là thọ.
 
 Số mệnh có khí đục và thần khô héo rất dễ nhận biết: khi Ấn Thụ quá thịnh, ngày chủ không có chỗ bám víu; khi Tài Sát quá thịnh, ngày chủ không có chỗ nương tựa; khi thần kỵ lẫn lộn với thần thích hợp mà tranh đấu hỗn loạn; khi tứ trụ và vận hạn xung khắc ngược lại, tạo thành tình thế tuyệt vọng mà không hòa hợp, tĩnh lặng nhưng không chuyên nhất, ẩm ướt mà trì trệ, khô ráo mà uất ức; tinh khí lưu lạc và khí bị hao tán, tất cả đều là số mệnh khó trường thọ.
 

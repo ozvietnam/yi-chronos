@@ -381,7 +381,7 @@ Sau lưng cần có kim khí để cưỡi, phía trước cần hợp nước �
 
 Nếu cố chấp tuân thủ pháp luật để cắt bỏ nó đi, thì chủ nhân sẽ bại hoại và tuyệt diệt; đây chính là điểm khó nhận biết nhất của huyệt cao trên gò đất.
 
-"Cửng" (thừa) nghĩa là nơi khí sinh khởi.
+"Thừa" nghĩa là nơi khí sinh khởi.
 Nói về nguồn gốc mà khí sinh phát đến; nhờ hiểu rõ nơi nó đến mà biết được nơi nó dừng lại, nên người làm việc chôn cất mới có thể thừa hưởng khí ấy, không để xảy ra sai lệch dù chỉ một phân hay một tấc.
 
 "Mạch" không rời khỏi quan tài, quan tài cũng không rời khỏi mạch; quan tài và mạch hòa hợp với nhau, phương pháp đúng là phải dựa vào hóa sinh não (vùng đỉnh huyệt), theo mạch nhìn xuống dưới, cần phải Tế ý nhận định các tên gọi "gà dấu", "tôm mắt", "ba văn" cùng những chỗ giao nhau, giọt đứt, hoặc chia thành chữ thập, hoặc không chia chữ thập; quan sát xem âm dương có phối hợp hay không, dựa vào sự mạnh yếu, thuận nghịch, nhanh chậm, sinh tử, nổi chìm, hư thực của con người để xác định việc gia tăng hay giảm bớt, thừa hay thiếu.
@@ -445,7 +445,7 @@ Long mạch thuộc dương rơi vào huyệt, khi đặt quan tài phải cho n
 
 ### Phần I: Nguyên tắc điều hòa khí và năm loại núi không thể an táng
 
-nếu không thông hiểu phương pháp cắt xén, sắp xếp, nâng lên hạ xuống để điều hòa khí, thì khi cần phải thở ra lại phải hít vào, khi cần hít vào lại phải thở ra; khi thuận lý lại phải nghịch hành, khi nghịch hành lại phải thuận theo. Nếu đến lúc biết rõ cách phun hơi bên trái hay bên phải, độ sâu hay nông mà không nắm được bí quyết, thì không thể tránh khỏi sát khí để đón lấy sinh khí. Khi đó, sinh khí sẽ biến thành sát khí. Cho dù địa thế cao thấp không sai lệch, hướng trái phải vừa vặn, độ sâu nông hợp lý, vẫn chưa thể thoát khỏi tai họa, huống chi là những nơi chưa đúng với đạo lý!
+Nếu không thông hiểu phương pháp cắt xén, sắp xếp, nâng lên hạ xuống để điều hòa khí, thì khi cần phải thở ra lại phải hít vào, khi cần hít vào lại phải thở ra; khi thuận lý lại phải nghịch hành, khi nghịch hành lại phải thuận theo. Nếu đến lúc biết rõ cách phun hơi bên trái hay bên phải, độ sâu hay nông mà không nắm được bí quyết, thì không thể tránh khỏi sát khí để đón lấy sinh khí. Khi đó, sinh khí sẽ biến thành sát khí. Cho dù địa thế cao thấp không sai lệch, hướng trái phải vừa vặn, độ sâu nông hợp lý, vẫn chưa thể thoát khỏi tai họa, huống chi là những nơi chưa đúng với đạo lý!
 
 Ca dao xưa có nói: "Nếu chỉ sai lệch một ngón tay, cũng như cách biệt vạn tầng núi non."
 

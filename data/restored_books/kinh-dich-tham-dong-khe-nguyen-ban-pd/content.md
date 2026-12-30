@@ -196,7 +196,7 @@ Muốn nuôi dưỡng bản tính, kéo dài sinh mệnh và lùi kỳ hạn tà
 
 # Chương 21: Nhị Khí Cảm Hóa — Sự Cảm Hóa Của Hai Khí
 
-Lấy lửa bằng gương đồng dương toại, không có mặt trời ắt chẳng phát ra ánh sáng; dùng gương phương chư đón sương, thiếu trăng sao sao thu được dòng nước trong? Hai khí xa xôi huyền diệu mà còn cảm hóa tương thông với nhau như thế, huống hồ chúng tồn tại ngay gần gũi trong thân thể, khẩn thiết ở ngay trong tâm ngực ta! Âm Dương phối hợp như mặt trời và mặt trăng, nước và lửa chính là bằng chứng xác thực nhất.
+Lấy lửa bằng gương đồng dương toại, không có mặt trời ắt chẳng phát ra ánh sáng; dùng gương phương chư đón sương, thiếu trăng thì sao thu được dòng nước trong? Hai khí xa xôi huyền diệu mà còn cảm hóa tương thông với nhau như thế, huống hồ chúng tồn tại ngay gần gũi trong thân thể, khẩn thiết ở ngay trong tâm ngực ta! Âm Dương phối hợp như mặt trời và mặt trăng, nước và lửa chính là bằng chứng xác thực nhất.
 
 ---
 
@@ -232,7 +232,7 @@ Giờ Tý phải xoay chuyển sang phải, giờ Ngọ chuyển động như b�
 
 # Chương 25: Như Thẩm Tao Phùng — Nếu Quả Thực Gặp Duyên
 
-Nếu quả thực gặp đúng cơ duyên, hãy xem xét cho rõ đầu mối của nó. Lấy đồng loại mà so sánh, suy lường đầu cuối của muôn vật. Ngũ Hành tương khắc, lại chuyển thành cha mẹ; mẹ chứa dịch chất nuôi dưỡng, cha chủ việc trao truyền, ngưng tụ tinh hoa thành hình thể, bền vững như vàng đá chẳng hư hoại. Chăm chú giữ gìn không để rò rỉ, ắt thành tựu đại đạo. Rõ ràng tựa dựng sào thấy bóng, gọi vào hang nghe tiếng vang: há chẳng linh ứng sao! Đó chính là hình tượng chí cao của trời đất. Nếu nuốt một tấc lá ngón (Dã Cát) và một lạng hạt ba đậu (Ba Đậu), mới tới cổ họng đã lập tức cứng đờ, không thể cúi ngẩng; lúc ấy dù Vua Chu Văn bói cỏ thi, Khổng Tử xem tượng quẻ, danh y Biển Thước cầm kim châm cứu, hay thầy cúng Vu Hàm gõ trống cầu khẩn, làm sao khiến sống lại mà chạy nhảy được nữa?
+Nếu quả thực gặp đúng cơ duyên, hãy xem xét cho rõ đầu mối của nó. Lấy đồng loại mà so sánh, suy lường đầu cuối của muôn vật. Ngũ Hành tương khắc, lại chuyển thành cha mẹ; mẹ chứa dịch chất nuôi dưỡng, cha chủ việc trao truyền, ngưng tụ tinh hoa thành hình thể, bền vững như vàng đá chẳng hư hoại. Chăm chú giữ gìn không để rò rỉ, ắt thành tựu đại đạo. Rõ ràng tựa dựng sào thấy bóng, gọi vào hang nghe tiếng vang: há chẳng linh ứng sao! Đó chính là hình tượng chí cao của trời đất. Nếu nuốt một tấc lá ngón (Dã Cát) và một lạng hạt ba đậu, mới tới cổ họng đã lập tức cứng đờ, không thể cúi ngẩng; lúc ấy dù Vua Chu Văn bói cỏ thi, Khổng Tử xem tượng quẻ, danh y Biển Thước cầm kim châm cứu, hay thầy cúng Vu Hàm gõ trống cầu khẩn, làm sao khiến sống lại mà chạy nhảy được nữa?
 
 ---
 
