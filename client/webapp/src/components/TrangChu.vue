@@ -847,6 +847,23 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   .tc-seg-group {
     flex: 1 1 100%;
   }
+  .tc :deep(.ons) {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+  .tc :deep(.ons > label:nth-child(3)) {
+    grid-column: 1 / -1;
+  }
+  .tc :deep(.ons > label.ons-gio) {
+    grid-column: span 1;
+  }
+  .tc :deep(.ons select),
+  .tc :deep(.ons input) {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 0.94rem;
+    box-sizing: border-box;
+  }
   .tc-nut .chinh {
     flex: 1 1 100%;
   }

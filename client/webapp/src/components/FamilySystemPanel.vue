@@ -288,7 +288,7 @@ h6 {
 
 .member-row {
   display: grid;
-  grid-template-columns: 100px 1fr 80px 1fr 30px;
+  grid-template-columns: 124px minmax(124px, 1fr) 124px minmax(160px, 1.2fr) 36px;
   gap: 6px; align-items: center;
 }
 
@@ -297,6 +297,7 @@ h6 {
 .fs-form > input[type="datetime-local"] {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
+  width: 100%; min-width: 0; box-sizing: border-box;
 }
 
 .del-btn {
@@ -414,4 +415,41 @@ h6 {
 .b-bridge { color: var(--read-jade-soft); font-size: 0.78rem; }
 .b-bridge b { color: var(--read-jade-soft); }
 .b-no-bridge { color: var(--read-vermilion-text); font-size: 0.78rem; font-style: italic; }
+
+@media (max-width: 720px) {
+  .member-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--read-border);
+    border-radius: 8px;
+    background: var(--read-bg-soft);
+  }
+  .member-row select,
+  .member-row input,
+  .member-row :deep(.pp),
+  .member-row :deep(.pp-sel),
+  .fs-form > input[type="datetime-local"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .member-row :deep(.pp) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .member-row :deep(.pp-sel) {
+    flex: 1 1 100%;
+  }
+  .del-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+  .fs-row,
+  .unified-block {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

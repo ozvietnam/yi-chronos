@@ -693,7 +693,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   box-shadow: none;
 }
 .hp-year-input {
-  width: 96px; padding: 8px 10px; border: 1px solid var(--read-border);
+  min-width: 124px; width: 128px; padding: 8px 10px; border: 1px solid var(--read-border);
   background: var(--read-bg-soft); color: var(--read-text); border-radius: 4px; font-size: 14px;
   box-sizing: border-box;
 }

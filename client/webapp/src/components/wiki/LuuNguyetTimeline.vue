@@ -114,8 +114,8 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
       </p>
     </header>
 
+    <ActivePersonBar />
     <div class="lnt-form">
-      <ActivePersonBar />
       <label>
         <span>3 năm so sánh:</span>
         <input v-model="yearChiList[0]" placeholder="Giáp Thìn" />
@@ -205,6 +205,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 .lnt-form input {
   background: var(--read-bg-soft); color: var(--read-text); border: 1px solid var(--read-border);
   padding: 0.25rem 0.4rem; border-radius: 4px; font-size: 0.82rem; min-width: 120px; width: 132px;
+  box-sizing: border-box;
 }
 .lnt-form input[type=datetime-local] { width: 180px; }
 .btn-load {
@@ -248,6 +249,24 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 .lvd-error { color: var(--read-vermilion-text); padding: 0.4rem 0.8rem; }
 
 @media (max-width: 700px) {
+  .lnt-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lnt-form label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .lnt-form input,
+  .lnt-form input[type=datetime-local],
+  .lnt-form select,
+  .lnt-form .btn-load {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
   .lnt-drawer { width: 100%; }
 }
 </style>
