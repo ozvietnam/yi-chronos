@@ -227,3 +227,47 @@ def test_sach_ma_y_co_du_dan_doc_va_tu_dien_6_chuong():
     # Đảm bảo không dính dòng **Gợi ý... ngay sát hàng bảng Markdown hoặc danh sách ngay sát chữ đậm
     assert _re.search(r"^\|\s*[^\n]+\n\*\*Gợi ý", txt, _re.M) is None
     assert _re.search(r"^\*\*[^\n]+\n(?:[-*] |\d+\. )", txt, _re.M) is None
+
+
+def test_bon_an_pham_song_ngu_du_dan_doc_va_pdf_khop_manifest():
+    """Khóa hồi quy trọn bộ 4/4 ấn phẩm PDF song ngữ (Đợt 22–25): dẫn đọc, dấu Việt, fitz & manifest."""
+    import re as _re
+    try:
+        import fitz  # type: ignore[import-not-found]
+    except ImportError:
+        fitz = None
+
+    specs = (
+        ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "**Dẫn đọc & Dịch ý tiếng Việt:**", 11, 3000),
+        ("nhan-tuong-ma-y-toan-bien-thai-thanh", "### Dẫn đọc & Dịch ý tiếng Việt", 6, 3000),
+        ("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu", "**Dẫn đọc & Dịch ý tiếng Việt:**", 20, 3000),
+        ("nhan-tuong-tay-phuong-cheiro-galton", "**Dẫn đọc & Tóm lược tiếng Việt:**", 13, 2200),
+    )
+    bad_terms = (
+        "t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-",
+        "PUBLIC-DOMAIN", "CITATION-ONLY", "李建军", "李建軍", "mayi_003",
+    )
+    viet_re = _re.compile(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]")
+    dbl_re = _re.compile(r"\b(\d+)\.\s+\1\.\s")
+
+    for slug, marker, expected_guides, min_viet in specs:
+        bdir = BOOKS_ROOT / slug
+        md_txt = (bdir / "content.md").read_text(encoding="utf-8")
+        man = json.loads((bdir / "manifest.json").read_text(encoding="utf-8"))
+        assert md_txt.count(marker) == expected_guides, f"{slug}: lệch số mục dẫn đọc"
+        viet_n = len(viet_re.findall(md_txt.lower()))
+        assert viet_n >= min_viet, f"{slug}: quá ít dấu tiếng Việt ({viet_n} < {min_viet})"
+        assert not _re.search(r"^\*\*[^\n]+\n(?:[-*] |\d+\. )", md_txt, _re.M), f"{slug}: thiếu dòng trống trước danh sách"
+
+        pdf_path = ROOT / man["published_pdf"]
+        assert pdf_path.is_file(), f"Thiếu PDF {pdf_path}"
+        raw = pdf_path.read_bytes()
+        assert raw.startswith(b"%PDF-")
+        assert len(raw) == man["pdf_bytes"], f"{slug}: lệch pdf_bytes"
+        if fitz is not None:
+            with fitz.open(pdf_path) as doc:
+                assert len(doc) == man["total_pages"], f"{slug}: lệch total_pages"
+                pdf_txt = "\n".join(pg.get_text("text") for pg in doc)
+            for bad in bad_terms:
+                assert bad not in pdf_txt, f"{pdf_path.name}: lọt mã cấm {bad!r}"
+            assert not dbl_re.findall(pdf_txt), f"{pdf_path.name}: dính danh sách đánh số kép"
