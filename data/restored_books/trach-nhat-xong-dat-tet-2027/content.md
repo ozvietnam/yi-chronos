@@ -247,6 +247,40 @@ Trên 1.000 mốc giờ ngẫu nhiên giai đoạn 2020–2029, hai phái khác 
 4. Nếu xem kèm Kỳ Môn từ **Mùng 8–10**, ghi rõ đang dùng phái *Sách Bổ* hay *Đặt Nhuận* (Mùng 1–7 hai phái hoàn toàn thống nhất).
 5. Giữ tinh thần chủ động: lịch pháp truyền thống là khung tham khảo nhịp sinh hoạt và an toàn, không thay thế quyết định thực tế.
 
+## Phần 7 — Giao Thời Lập Xuân 2027, Tỷ Lệ Nền Phi Tinh 36 Năm & Thần Số Học Năm Thế Giới
+
+### 7.1. Lập Xuân 2027 đến sớm hơn Mùng 1 Tết 2 ngày (lưu ý sinh đầu tháng 2/2027)
+
+Trong giai đoạn 2020-2030, có **5/11 năm** tiết *Lập Xuân* đến trước Mùng 1 Tết âm lịch. Riêng năm **2027**, *Lập Xuân* rơi vào **04/02/2027 08:45:59** (giờ Việt Nam, UTC+7), sớm hơn Mùng 1 Tết **2027-02-06** đúng **+2 ngày**. Do đó, khoảng từ sau 08:45:59 ngày 04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm Giao thừa — 29 Chạp; tháng Chạp năm Bính Ngọ 2026 là tháng thiếu 29 ngày, không có đêm 30 Tết), âm lịch vẫn thuộc tháng Chạp năm 2026 (*Bính Ngọ*) nhưng trụ năm Bát Tự đã chuyển sang **Đinh Mùi**.
+
+| Năm | Tiết Lập Xuân (giờ VN) | Mùng 1 Tết | Chênh lệch (Tết − Lập Xuân) |
+|---|---|---|---|
+| 2020 | 04/02/2020 16:03 | 2020-01-25 | -10 ngày |
+| 2021 | 03/02/2021 21:58 | 2021-02-12 | +9 ngày (Lập Xuân trước) |
+| 2022 | 04/02/2022 03:50 | 2022-02-01 | -3 ngày |
+| 2023 | 04/02/2023 09:42 | 2023-01-22 | -13 ngày |
+| 2024 | 04/02/2024 15:26 | 2024-02-10 | +6 ngày (Lập Xuân trước) |
+| 2025 | 03/02/2025 21:10 | 2025-01-29 | -5 ngày |
+| 2026 | 04/02/2026 03:01 | 2026-02-17 | +13 ngày (Lập Xuân trước) |
+| 2027 | 04/02/2027 08:45 | 2027-02-06 | +2 ngày (Lập Xuân trước) |
+| 2028 | 04/02/2028 14:30 | 2028-01-26 | -9 ngày |
+| 2029 | 03/02/2029 20:20 | 2029-02-13 | +10 ngày (Lập Xuân trước) |
+| 2030 | 04/02/2030 02:08 | 2030-02-03 | -1 ngày |
+
+Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`), mỗi trong 10 Thiên Can xuất hiện đúng 3 lần (16/30 ngày Hoàng Đạo, 11/30 ngày có cờ kỵ); kiểm định độc lập giữa ngũ hành ngày và Hoàng Đạo cho χ² = 1,875, p = 0,7587 (không có bằng chứng hành nào ưu thế hơn).
+
+### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 36 năm (47,22%)
+
+- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) và 5 → *Cấn* (nữ) khóa cứng **5/9 (55,56%)** dân số thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* (quét 1900-2050: nam 84/151, nữ 85/151).
+- **Năm Đinh Mùi 2027 (sao 9 Cửu Tử nhập Trung Cung, Vận 9):** có **4/8** hướng mang cờ cảnh báo (Bắc, Tây, Tây Nam, Đông Bắc). Nhóm *Đông Tứ* còn **12/16** cặp hướng hợp sạch cờ (3/4 hướng mỗi quái), trong khi *Tây Tứ* chỉ còn **4/16** (1/4, duy nhất *Tây Bắc*). Có đúng **3 lần** *Nhị Ngũ giao gia* (tháng tiết khí 3, 9, 12).
+- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ đủ 36 năm (2020-2055), mọi năm đều có từ **3/8 đến 5/8** hướng mang cờ cảnh báo (trung bình **3,78/8 = 47,22%**). Không có năm nào sạch cả 8/8 hướng — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.
+
+### 7.3. Thần Số Học năm 2027 (Số Chủ 11/2) & phân bố nền 1900–2050
+
+- **Năm thế giới 2027 (2 + 0 + 2 + 7 = 11):** Nếu giữ Số Chủ 11/22/33 ở bước cuối năm cá nhân, có **38/366 (10,38%)** tổ hợp ngày–tháng sinh (gồm 9 ngày 11, 27 ngày 22, 2 ngày 33) đạt Số Chủ thay vì số đơn (trên thế kỷ 1900–1999: 3.800/36.524 = 10,40%).
+- **Đối sánh 3 công thức Đường Đời trên 55.152 ngày (1900-01-01..2050-12-31):** số đơn 1..9 **lệch 0/55.152 (0,00%)** do đồng dư mô-đun 9; toàn bộ **20,90%** khác biệt giữa chuẩn *Decoz cách A* và 2 cách tính tắt đều do Số Chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại).
+- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở **25,20%** (13.900/55.152) ngày sinh; *Thử thách chính* số 1 chiếm **25,95%**, nhóm 0/1/2 chiếm **61,42%**, còn số 8 chỉ **0,62%**.
+
 ## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
 
 *Lưu ý cho bạn đọc đón Tết:* phần phụ lục ngắn này chỉ ghi lại số liệu đối chứng nhằm minh bạch phương pháp chống lời giải thích chung chung "ai nghe cũng thấy đúng" — không bắt buộc đọc khi tra lịch xuất hành, xông đất hay chọn hướng.
