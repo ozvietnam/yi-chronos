@@ -696,7 +696,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     # render thật Mệnh + Phúc Đức + Đại vận hiện tại + Thái Dương/Thái Âm miếu hãm
     birth_year = None
     try:
-        # person.birth_datetime_local thường dạng "1988-06-05 23:30"
+        # person.birth_datetime_local thường dạng "1990-05-15 10:30"
         birth_year = int(str(person.birth_datetime_local)[:4])
     except Exception:
         pass
