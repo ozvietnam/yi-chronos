@@ -86,18 +86,18 @@ def interpret_personal_chart(
             "title": f"⚔️ Hình Cách (đại hung) — sinh trong khoảnh khắc khởi binh cực hung",
             "cung": cung_hc,
             "category": "hung",
-            "dam_lien_quote": "Hình Cách: Thiên Bàn Lục Canh, Địa Bàn Lục Kỷ. Khởi binh cực hung, xuất hành gặp nhiều khó khăn cản trở, muôn việc đều không tốt. (Đàm Liên page 50)",
+            "dam_lien_quote": "Hình Cách: Thiên Bàn Lục Canh, Địa Bàn Lục Kỷ. Khởi binh cực hung, xuất hành gặp nhiều khó khăn cản trở, muôn việc đều không tốt. (Đàm Liên tr. 50)",
             "elements": [
                 ("Cung phát hiện", cung_hc),
                 ("Thiên Bàn", "Canh 庚"),
                 ("Địa Bàn", "Kỷ 己"),
             ],
             "paradigm": (
-                "Anh sinh ra trong khoảnh khắc cung "
+                "Bạn sinh ra trong khoảnh khắc cung "
                 f"{cung_hc} mang khí 'khởi binh cực hung'. Đây là một trong những "
-                "hung cách nặng nhất KMDG. KHÔNG dự đoán đời anh — đây là CẤU TRÚC "
-                "năng lượng thời-không tại lúc anh ra đời. Đọc đồng dạng: hướng "
-                f"{cung_hc} là điểm KHÔNG nên 'khởi binh' (action lớn) cho anh."
+                "hung cách nặng nhất Kỳ Môn. Không dự đoán đời bạn — đây là cấu trúc "
+                "năng lượng thời-không tại lúc bạn ra đời. Đọc đồng dạng: hướng "
+                f"{cung_hc} là điểm không nên 'khởi binh' (hành động lớn) của bạn."
             ),
             "life_application": (
                 "Khi cần quyết định hành động lớn (khởi nghiệp / mở rộng mạo hiểm), "
@@ -125,7 +125,7 @@ def interpret_personal_chart(
                     "Tam Kỳ = 3 thiên thể sáng (Nhật/Nguyệt/Tinh kỳ). "
                     "Khi 2 Tam Kỳ hội tụ cùng 1 cung trên Thiên + Địa Bàn — cấu trúc "
                     "ánh sáng đặc thù, hiếm. Cộng Khai môn (Tứ thông bát đạt — may "
-                    "mắn mọi đường) thành CÁT KÉP. (Đàm Liên page 38, 41)"
+                    "mắn mọi đường) thành CÁT KÉP. (Đàm Liên tr. 38, 41)"
                 ),
                 "elements": [
                     ("Cung", cung_vn),
@@ -134,16 +134,16 @@ def interpret_personal_chart(
                     ("Môn", mon_cell.get("mon_vn", "-")),
                 ],
                 "paradigm": (
-                    f"Cung {cung_vn} của anh có 2 Tam Kỳ hội tụ ({tam_ky_names[thien_can]} + "
+                    f"Cung {cung_vn} của bạn có 2 Tam Kỳ hội tụ ({tam_ky_names[thien_can]} + "
                     f"{tam_ky_names[dia_can]}) — đây là cấu trúc 'ánh sáng đôi'. Cộng "
-                    f"môn {mon_cell.get('mon_vn', '?')} → đây là HƯỚNG KHỞI ĐẦU TỎA SÁNG "
-                    "đặc thù cho anh trong cấu trúc bẩm sinh."
+                    f"môn {mon_cell.get('mon_vn', '?')} → đây là hướng khởi đầu tỏa sáng "
+                    "đặc thù của bạn trong cấu trúc bẩm sinh."
                 ),
                 "life_application": (
-                    f"Hướng {cung_vn} ({t_cell.get('direction', '')}) là hướng anh nên "
-                    f"'khai mở' những việc cần TỎA SÁNG (lập danh, ra mắt, present, "
+                    f"Hướng {cung_vn} ({t_cell.get('direction', '')}) là hướng bạn nên "
+                    f"'khai mở' những việc cần tỏa sáng (lập danh, ra mắt, trình bày, "
                     f"công bố). Khi cần năng lượng 'ánh sáng đôi' — hướng về cung "
-                    f"{cung_vn} cả vật lý (workspace) lẫn tâm thức (focus direction)."
+                    f"{cung_vn} cả về không gian làm việc lẫn sự tập trung."
                 ),
             })
 
@@ -155,13 +155,13 @@ def interpret_personal_chart(
             ti_cell = tinh.get(cung_vn, {})
             insights.append({
                 "id": "tri_phu_cung",
-                "title": f"👑 Trị Phù ở cung {cung_vn} — trục vận khí + điểm cứu cấp của anh",
+                "title": f"👑 Trị Phù ở cung {cung_vn} — trục vận khí + điểm cứu cấp của bạn",
                 "cung": cung_vn,
                 "category": "đại cát",
                 "dam_lien_quote": (
                     "Trị Phù là thần Thiên Ất, là thân đầu tiên trong các vị thần, "
                     "đi đến BẤT KÌ NƠI NÀO mọi điều xấu đều XOÁ TAN HẾT. CÓ VIỆC GẤP "
-                    "nên xuất phát từ đây. (Đàm Liên page 43)"
+                    "nên xuất phát từ đây. (Đàm Liên tr. 43)"
                 ),
                 "elements": [
                     ("Cung", cung_vn),
@@ -172,15 +172,15 @@ def interpret_personal_chart(
                 ],
                 "paradigm": (
                     f"Trị Phù (thần đầu Bát thần — chủ tể vận khí) trú cung {cung_vn} "
-                    f"({t_cell.get('direction', '')}) trong bàn sinh của anh. Đây là "
-                    "ĐIỂM CỨU CẤP — Đàm Liên dạy 'có việc gấp xuất phát từ đây'. "
+                    f"({t_cell.get('direction', '')}) trong bàn sinh của bạn. Đây là "
+                    "điểm cứu cấp — Đàm Liên dạy 'có việc gấp xuất phát từ đây'. "
                     "Cung này là trục bảo vệ bẩm sinh."
                 ),
                 "life_application": (
-                    f"Khi anh gặp KHỦNG HOẢNG GẤP (career crisis, family crisis, "
+                    f"Khi bạn gặp khủng hoảng gấp (công việc, gia đình, "
                     f"sức khỏe khẩn cấp): hướng về cung {cung_vn} ({t_cell.get('direction', '')}). "
-                    f"Vật lý: workspace face {t_cell.get('direction', '')}. Network: tìm hỗ "
-                    f"trợ từ người có vị trí địa lý hướng {t_cell.get('direction', '')}. "
+                    f"Không gian: bàn làm việc quay hướng {t_cell.get('direction', '')}. Quan hệ: tìm hỗ "
+                    f"trợ từ người ở hướng {t_cell.get('direction', '')}. "
                     "Tâm thức: tâm tĩnh + chân thật = Trị Phù tự kích hoạt."
                 ),
             })
@@ -202,7 +202,7 @@ def interpret_personal_chart(
                         "Thương môn chính là HUNG MÔN XẤU NHẤT. Khi đi ra ngoài dễ "
                         "gặp xấu như mắc bệnh, tai nạn thương vong, gây nên thị phi. "
                         "NHƯNG nếu đòi nợ thì lại đạt được kết quả cao, dễ bắt được "
-                        "tội phạm đã trốn thoát. (Đàm Liên page 39)"
+                        "tội phạm đã trốn thoát. (Đàm Liên tr. 39)"
                     ),
                     "elements": [
                         ("Cung", cung_vn),
@@ -214,15 +214,15 @@ def interpret_personal_chart(
                     "paradigm": (
                         f"Nhật Kỳ (Ất — mặt trời, ánh sáng cao nhất Tam Kỳ) rơi vào "
                         f"cung {cung_vn} có Thương môn (hung môn xấu nhất). Đây là cấu "
-                        "trúc 'ÁNH SÁNG ĐI VỚI TỔN THƯƠNG'. Anh có DANH TIẾNG + tài năng "
-                        "(Nhật Kỳ) nhưng PHẢI QUA THỊ PHI / TRANH ĐẤU / vết thương để đến."
+                        "trúc 'ánh sáng đi kèm tổn thương'. Bạn có danh tiếng và tài năng "
+                        "(Nhật Kỳ) nhưng dễ phải đi qua thị phi, tranh đấu hoặc va chạm."
                     ),
                     "life_application": (
-                        "Anh sẽ KHÔNG có danh tiếng 'phẳng lặng'. Mỗi bước thăng tiến đi "
-                        "kèm thị phi / công kích / vết thương. PARADOX của Thương môn: "
-                        "ANH VẪN TỐT cho 'đòi nợ' + 'bắt tội phạm' (đối kháng trực diện). "
-                        "Đừng trốn xung đột — chọn xung đột CHÍNH NGHĨA. Hãy đối chiếu thêm "
-                        "thần và tinh cùng cung để cân bằng cách xử lý."
+                        "Bạn ít khi có hành trình 'phẳng lặng'. Mỗi bước tiến dễ đi "
+                        "kèm thị phi hoặc va chạm. Nghịch lý của Thương môn là vẫn hợp "
+                        "cho việc đối kháng trực diện chính đáng như đòi lại công bằng hay xử lý tồn đọng. "
+                        "Đừng trốn xung đột cần thiết — hãy chọn cách xử lý minh bạch và đối chiếu thêm "
+                        "thần, tinh cùng cung để cân bằng."
                     ),
                 })
             break
@@ -243,10 +243,10 @@ def interpret_personal_chart(
                     "dam_lien_quote": (
                         "Tử môn là một trong những môn có mức độ HUNG HIỂM CAO. Kiêng "
                         "không xuất hành, xây dựng hay đi tìm việc, nếu không sẽ thiệt "
-                        "hại người + của, dễ bị hành hình, gặp tang tóc. (page 39)\n\n"
+                        "hại người + của, dễ bị hành hình, gặp tang tóc. (tr. 39)\n\n"
                         "Thiên Anh — KHÔNG nên kết hôn, đi xa hay di dời. Cầu danh, cầu "
                         "tài đều không có kết quả gì. Đây là SAO XẤU nên mọi việc đều "
-                        "KHÔNG MAY MẮN. (page 42)"
+                        "KHÔNG MAY MẮN. (tr. 42)"
                     ),
                     "elements": [
                         ("Cung", f"{cung_vn} ({'Tây Bắc - Càn' if cung_vn=='Càn' else t_cell.get('direction', '')})"),
@@ -284,7 +284,7 @@ def interpret_personal_chart(
                 }
                 insights.append({
                     "id": "sinh_thien_bong",
-                    "title": f"🌱⚠️ Sinh môn + Thiên Bồng ở {cung_vn} — paradox 'sinh sôi mà có thủy tặc'",
+                    "title": f"🌱⚠️ Sinh môn + Thiên Bồng ở {cung_vn} — nghịch lý 'sinh sôi kèm rủi ro'",
                     "cung": cung_vn,
                     "category": "paradox",
                     "dam_lien_quote": (
@@ -292,7 +292,7 @@ def interpret_personal_chart(
                         "NÊN kết hôn, xây dựng, hay di dời... NHƯNG nếu gặp Sinh môn "
                         "kết hợp với Bính Kỳ, Đinh Kỳ thì lại có thể làm những việc "
                         "trên, mùa xuân và mùa hè có thể áp dụng nhưng không thể vào "
-                        "mùa thu và mùa đông. (Đàm Liên page 41)"
+                        "mùa thu và mùa đông. (Đàm Liên tr. 41)"
                     ),
                     "elements": [
                         ("Cung", cung_vn),
@@ -339,7 +339,7 @@ def interpret_personal_chart(
             "dam_lien_quote": (
                 "Dương độn từ Đông Chí đến Hạ Chí, Âm độn từ Hạ Chí đến Đông Chí. "
                 "Mỗi tiết khí chia 3 nguyên (Thượng/Trung/Hạ), gồm 9 cục tuần hoàn. "
-                "(Đàm Liên Chương II pages 51-56)"
+                "(Đàm Liên Chương II tr. 51–56)"
             ),
             "elements": [
                 ("Tiết khí", tiet_khi_vn_local),
@@ -375,9 +375,9 @@ def interpret_personal_chart(
                     "dam_lien_quote": (
                         "Nhân Độn: Thiên Bàn Đinh, Trung Bàn Hưu Môn, Thần Bàn Thái "
                         "Âm. Nên Ẩn giấu, tập kích, thám thính, gặp người quyền quý, "
-                        "cưới gả, giao dịch. (Đàm Liên page 45)\n\n"
+                        "cưới gả, giao dịch. (Đàm Liên tr. 45)\n\n"
                         "Thiên Tâm gặp TIÊN NHÂN CHO THUỐC QUÝ... chữa bệnh NHANH "
-                        "CHÓNG. VẠN SỰ ĐỀU MAY MẮN, CÁT TƯỜNG. (page 41)"
+                        "CHÓNG. VẠN SỰ ĐỀU MAY MẮN, CÁT TƯỜNG. (tr. 41)"
                     ),
                     "elements": [
                         ("Cung", cung_vn),
@@ -410,20 +410,20 @@ def interpret_personal_chart(
             "dam_lien_quote": (
                 "3 đại cát tinh = Phụ, Cầm, Tâm. Thiên Phụ 'vì vạn vật vì dân chúng' "
                 "(cát mọi việc). Thiên Cầm 'rất dễ đi xa, làm ăn buôn bán nhiều lợi "
-                "lộc'. Thiên Tâm 'VẠN SỰ MAY MẮN, CÁT TƯỜNG'. (Đàm Liên page 42-43)"
+                "lộc'. Thiên Tâm 'VẠN SỰ MAY MẮN, CÁT TƯỜNG'. (Đàm Liên tr. 42–43)"
             ),
             "elements": [
                 ("Số sao đại cát trong bàn", str(len(cat_cungs))),
                 ("Vị trí", ", ".join(cat_cungs)),
             ],
             "paradigm": (
-                f"Bàn sinh anh có {len(cat_cungs)} sao đại cát (Phụ/Cầm/Tâm) phân bố ở "
-                f"{len(cat_cungs)} cung khác nhau. Trong KMDG, đây là cấu trúc 'rải "
-                "đại cát' — vận khí có NHIỀU đường để hồi phục khi gặp hung."
+                f"Bàn sinh bạn có {len(cat_cungs)} sao đại cát (Phụ/Cầm/Tâm) phân bố ở "
+                f"{len(cat_cungs)} cung khác nhau. Trong Kỳ Môn, đây là cấu trúc 'rải "
+                "đại cát' — vận khí có nhiều hướng hỗ trợ khi gặp trở ngại."
             ),
             "life_application": (
-                "Anh có 'redundancy' của may mắn: 1 mặt bị hung không có nghĩa toàn "
-                "đời hung. Khi 1 hướng tắc, hướng đại cát khác mở."
+                "Bạn có sức dự phòng thuận lợi: một hướng gặp khó không có nghĩa toàn bộ "
+                "bàn đều tắc. Khi một hướng vướng, vẫn có thể tham khảo hướng cát khác."
             ),
         })
 
@@ -452,7 +452,7 @@ def interpret_personal_chart(
         "category": "structural",
         "dam_lien_quote": (
             "Lạc Thư 9 cung tổ chức theo 4 trục đối xứng. Đọc đồng dạng từng cặp "
-            "cung đối diện theo môn, tinh và thần thực có trên bàn. (Đàm Liên Chương II pages 51-53)"
+            "cung đối diện theo môn, tinh và thần thực có trên bàn. (Đàm Liên Chương II tr. 51–53)"
         ),
         "elements": axis_elements,
         "paradigm": (
@@ -516,7 +516,7 @@ def interpret_personal_chart(
             "cung": "Trung cung số 5",
             "category": "structural",
             "dam_lien_quote": (
-                "Trung cung là 'gửi vào Khôn số 2' (Đàm Liên page 33) vì 3 tầng "
+                "Trung cung là 'gửi vào Khôn số 2' (Đàm Liên tr. 33) vì 3 tầng "
                 "dưới che lấp. Khi Trung cung có cùng thiên can Quý trên Thiên và Địa "
                 "Bàn → cấu trúc nội tâm sâu theo tượng Thủy âm."
             ),
@@ -540,13 +540,13 @@ def interpret_personal_chart(
     hung_than_count = sum(1 for c in than.values() if c.get("cat_hung") in {"hung", "đại hung"})
     insights.append({
         "id": "than_ratio",
-        "title": f"⚖️ Bát thần: {cat_than_count} cát / {hung_than_count} hung — anh có gì",
+        "title": f"⚖️ Bát thần: {cat_than_count} cát / {hung_than_count} hung — bạn có gì",
         "cung": "(tổng thể)",
         "category": "structural" if cat_than_count == hung_than_count else ("đại cát" if cat_than_count > hung_than_count else "hung"),
         "dam_lien_quote": (
-            "8 thần KMDG: Trị Phù + Cửu Thiên + Cửu Địa + Thái Âm + Lục Hợp (5 cát) "
-            "vs Đằng Xà + Câu Trần + Chu Tước (3 hung). Tỉ lệ cát/hung BẨM SINH = 5:3. "
-            "Nhưng phân bố trong bàn anh có thể khác — Đàm Liên (page 43): 'mỗi cung "
+            "8 thần Kỳ Môn: Trị Phù + Cửu Thiên + Cửu Địa + Thái Âm + Lục Hợp (5 cát) "
+            "đối chiếu Đằng Xà + Câu Trần + Chu Tước (3 hung). Tỉ lệ cát/hung gốc = 5:3. "
+            "Nhưng phân bố trong bàn bạn có thể khác — Đàm Liên (tr. 43): 'mỗi cung "
             "có 1 thần đặc thù, đọc đồng dạng theo vị trí'."
         ),
         "elements": [
@@ -626,8 +626,8 @@ def interpret_personal_chart(
             "cung": "Cấn (ĐB) + Chấn (Đ) + Tốn (ĐN)",
             "category": "đại cát",
             "dam_lien_quote": (
-                "3 cát môn KMDG = Khai (mở đầu), Hưu (sum họp), Sinh (sinh sôi) "
-                "(Đàm Liên page 38). Khi cả 3 cát môn nằm liên tiếp ở Cấn–Chấn–Tốn, "
+                "3 cát môn Kỳ Môn = Khai (mở đầu), Hưu (sum họp), Sinh (sinh sôi) "
+                "(Đàm Liên tr. 38). Khi cả 3 cát môn nằm liên tiếp ở Cấn–Chấn–Tốn, "
                 "bàn xuất hiện cụm cát môn phía Đông."
             ),
             "elements": [

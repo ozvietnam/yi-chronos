@@ -76,7 +76,7 @@ def test_engine_cast_paradigm_note():
 
     r = cast(1988, 6, 5, 23, 30)
     assert "đồng dạng" in r["paradigm_note"]
-    assert "predict" in r["paradigm_note"].lower()
+    assert "dự đoán" in r["paradigm_note"].lower()
 
 
 def test_engine_methods():
@@ -617,7 +617,7 @@ def test_combo_luan_giai_triple_cat():
     assert "Khai_TrieuPhu_CuuThien" in COMBO_LUAN_GIAI
     cat = COMBO_LUAN_GIAI["Khai_TrieuPhu_CuuThien"]
     assert "đại cát" in cat["loai"]
-    assert "expansion" in cat["luan"].lower() or "MỞ" in cat["luan"]
+    assert "mở rộng" in cat["luan"].lower() or "mở đường" in cat["luan"].lower()
 
 
 def test_api_combo_patterns():

@@ -25,6 +25,21 @@ const chuoiGio = (f) => {
 };
 const gioNhap = computed(() => chuoiGio(form.value));
 
+function formatTuTruVi(st) {
+  if (!st) return "";
+  const tt = st.tu_tru;
+  const parts = ["year", "month", "day", "hour"]
+    .map((k) => {
+      const p = tt?.[k];
+      return p?.can?.vn && p?.chi?.vn ? `${p.can.vn} ${p.chi.vn}` : "";
+    })
+    .filter(Boolean);
+  if (parts.length) {
+    return st.tu_tru_zh ? `${parts.join(" · ")} (${st.tu_tru_zh})` : parts.join(" · ");
+  }
+  return st.tu_tru_zh || "";
+}
+
 const state = ref(null);
 const loading = ref(false);
 const error = ref("");
@@ -364,7 +379,7 @@ const catHungClass = (label) => {
 
       <div v-if="personalInsights" class="km-personal-result">
         <div class="km-personal-meta">
-          <div><span class="lbl">Tứ trụ:</span> <span class="mono">{{ personalInsights.state.tu_tru_zh }}</span></div>
+          <div><span class="lbl">Tứ trụ:</span> <span class="mono">{{ formatTuTruVi(personalInsights.state) }}</span></div>
           <div><span class="lbl">Tiết khí:</span> {{ personalInsights.state.tiet_khi_vn }}</div>
           <div><span class="lbl">Bài cục:</span>
             {{ personalInsights.state.bai_cuc?.duong_am }} {{ personalInsights.state.bai_cuc?.cuc_so }}
@@ -470,7 +485,7 @@ const catHungClass = (label) => {
         <p class="km-hero-meta">
           🕐 <strong>{{ state.tiet_khi_vn }}</strong>
           · {{ state.bai_cuc?.duong_am }} {{ state.bai_cuc?.cuc_so }} — {{ state.bai_cuc?.nguyen }}
-          · Tứ trụ <span class="mono">{{ state.tu_tru_zh }}</span>
+          · Tứ trụ <span class="mono">{{ formatTuTruVi(state) }}</span>
         </p>
 
         <div v-if="state.task_analysis.huong_tot.length" class="km-hero-section km-hero-tot">
@@ -527,7 +542,7 @@ const catHungClass = (label) => {
         <p class="km-hero-meta">
           🕐 <strong>{{ state.tiet_khi_vn }}</strong>
           · {{ state.bai_cuc?.duong_am }} {{ state.bai_cuc?.cuc_so }} — {{ state.bai_cuc?.nguyen }}
-          · Tứ trụ <span class="mono">{{ state.tu_tru_zh }}</span>
+          · Tứ trụ <span class="mono">{{ formatTuTruVi(state) }}</span>
         </p>
         <p class="km-hero-empty">
           <em>Chọn "Việc muốn quan sát" ở biểu mẫu phía trên và lập lại quẻ để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>
