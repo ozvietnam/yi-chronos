@@ -90,3 +90,22 @@ def test_privacy_and_gieo_duyen_copy_clean() -> None:
     gd = (_ROOT / "client/webapp/src/content/gieo-duyen.md").read_text(encoding="utf-8")
     assert "paradigm" not in gd.lower()
     assert "YI-Chronos" not in gd
+
+
+def test_van_trong_van_and_gps_bad_inputs_return_422() -> None:
+    r1 = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "start_date": "not-a-date"})
+    assert r1.status_code == 422, r1.text
+    r2 = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "timezone": "Mars/Phobos"})
+    assert r2.status_code == 422, r2.text
+    r3 = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "span_days": 0})
+    assert r3.status_code == 422, r3.text
+    r4 = _CLIENT.post("/api/van-trong-van-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "start_date": "bad", "span_days": 7})
+    assert r4.status_code == 422, r4.text
+    r5 = _CLIENT.post("/api/van-trong-van-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "span_days": "abc"})
+    assert r5.status_code == 422, r5.text
+    r6 = _CLIENT.post("/api/gps-day-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"})
+    assert r6.status_code == 422, r6.text
+    r7 = _CLIENT.post("/api/gps-pre-register-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"})
+    assert r7.status_code == 422, r7.text
+    r_ok = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "start_date": "2026-12-31", "span_days": 3})
+    assert r_ok.status_code == 200, r_ok.text

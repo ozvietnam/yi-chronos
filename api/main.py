@@ -922,6 +922,22 @@ def _parse_family_members(raw: list | None) -> list:
     ]
 
 
+def _parse_optional_start_dt(start_iso: str | None, timezone: str) -> datetime | None:
+    """Chuyển chuỗi start_date tùy chọn kèm múi giờ hợp lệ; sai định dạng trả HTTP 422."""
+    if not start_iso:
+        return None
+    from zoneinfo import ZoneInfoNotFoundError
+
+    try:
+        tz = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    except (ZoneInfoNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+    try:
+        return datetime.fromisoformat(str(start_iso).strip()).replace(tzinfo=tz)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Ngày bắt đầu không hợp lệ (định dạng YYYY-MM-DD).") from exc
+
+
 @app.post("/api/van-trong-van-with-family")
 def van_trong_van_with_family(payload: dict) -> dict[str, object]:
     """30-day outlook with optional family overlay per day.
@@ -931,22 +947,23 @@ def van_trong_van_with_family(payload: dict) -> dict[str, object]:
       members: [...] (optional, same shape as /api/family-resonance)
     }
     """
-    from datetime import datetime as _dt
-    from zoneinfo import ZoneInfo
-
     birth_local = payload.get("birth_datetime_local")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    span_days = int(payload.get("span_days", 30))
+    timezone = str(payload.get("timezone") or "Asia/Ho_Chi_Minh").strip()
     if not birth_local:
         return {"status": "error", "message": "birth_datetime_local required"}
+    try:
+        span_days = int(payload.get("span_days", 30))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Số ngày span_days phải là số nguyên.") from exc
+    if not 1 <= span_days <= 366:
+        raise HTTPException(status_code=422, detail="Số ngày span_days phải trong khoảng 1–366.")
 
-    natal = compute_natal_hexagram(birth_local, timezone)
+    start_dt = _parse_optional_start_dt(payload.get("start_date"), timezone)
+    try:
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     family = _parse_family_members(payload.get("members"))
-    start_iso = payload.get("start_date")
-    if start_iso:
-        start_dt = _dt.fromisoformat(start_iso).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
-    else:
-        start_dt = None
 
     result = compute_van_trong_van(
         natal,
@@ -965,14 +982,16 @@ def gps_day_with_family(payload: dict) -> dict[str, object]:
 
     birth_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 55))
+    timezone = str(payload.get("timezone") or "Asia/Ho_Chi_Minh").strip()
     if not birth_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local + target_date required"}
-
-    natal = compute_natal_hexagram(birth_local, timezone)
+    try:
+        min_score = int(payload.get("min_score", 55))
+        target = _date.fromisoformat(str(target_date).strip())
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+    except (TypeError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông số ngày giờ, múi giờ hoặc điểm tối thiểu không hợp lệ.") from exc
     family = _parse_family_members(payload.get("members"))
-    target = _date.fromisoformat(target_date)
     gps = compute_gps_day(
         natal, target, timezone,
         min_score_for_trigger=min_score,
@@ -988,14 +1007,16 @@ def gps_pre_register_with_family(payload: dict) -> dict[str, object]:
 
     birth_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 70))
+    timezone = str(payload.get("timezone") or "Asia/Ho_Chi_Minh").strip()
     if not birth_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local + target_date required"}
-
-    natal = compute_natal_hexagram(birth_local, timezone)
+    try:
+        min_score = int(payload.get("min_score", 70))
+        target = _date.fromisoformat(str(target_date).strip())
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+    except (TypeError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông số ngày giờ, múi giờ hoặc điểm tối thiểu không hợp lệ.") from exc
     family = _parse_family_members(payload.get("members"))
-    target = _date.fromisoformat(target_date)
     gps = compute_gps_day(
         natal, target, timezone,
         min_score_for_trigger=min_score,
@@ -1078,15 +1099,16 @@ def van_trong_van(
     span_days: int = 30,
 ) -> dict[str, object]:
     """30-day forward outlook of compatibility with quẻ bản mệnh."""
-    from zoneinfo import ZoneInfo
-
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    if start_date:
-        start_dt = datetime.fromisoformat(start_date).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
-    else:
-        start_dt = None
+    tz = str(timezone).strip()
+    if not 1 <= span_days <= 366:
+        raise HTTPException(status_code=422, detail="Số ngày span_days phải trong khoảng 1–366.")
+    start_dt = _parse_optional_start_dt(start_date, tz)
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), tz)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     result = compute_van_trong_van(
-        natal, start_date=start_dt, span_days=span_days, timezone_name=timezone
+        natal, start_date=start_dt, span_days=span_days, timezone_name=tz
     )
     return result.to_dict()
 
