@@ -138,10 +138,13 @@ async def render_from_birth(birth: BirthInput) -> dict:
     birth_dt = (birth.birth_datetime_local or "").strip()
     validated_dt = _validate_iso_datetime(birth_dt)
     tz_name = (birth.timezone or "").strip()
+    if not tz_name:
+        raise HTTPException(status_code=422, detail="Múi giờ không được để trống.")
     try:
         from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+        from core import doi_gio
 
-        ZoneInfo(tz_name)
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
     except (ZoneInfoNotFoundError, ValueError, KeyError):
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}.")
     cast = tu_vi_cast(TuViCastRequest(
