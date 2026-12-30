@@ -674,7 +674,7 @@ onBeforeUnmount(() => {
         </div>
         <TrangChu />
       </template>
-      <MoiDangKy v-else-if="tabHien === 'moi-dang-ky'" :key="activeMainTab" :ten="CAN_TAI_KHOAN[activeMainTab][0]" :gi="CAN_TAI_KHOAN[activeMainTab][1]" />
+      <MoiDangKy v-else-if="tabHien === 'moi-dang-ky'" :key="activeMainTab" :muc="activeMainTab" :ten="CAN_TAI_KHOAN[activeMainTab][0]" :gi="CAN_TAI_KHOAN[activeMainTab][1]" />
       <p v-else-if="tabHien === 'cho-dang-nhap'" class="status-message" role="status">Đang mở…</p>
 
       <!-- Tab 1: Hồ sơ — unified entity management (Persons/Families/Orgs/Events) -->
