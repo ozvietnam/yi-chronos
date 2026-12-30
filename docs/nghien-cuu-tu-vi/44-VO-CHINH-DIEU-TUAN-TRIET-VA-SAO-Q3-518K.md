@@ -1,6 +1,6 @@
 # Chuyên khảo 44 — *Vô Chính Diệu*, mượn sao đối cung, *Tuần–Triệt–Tam Không* và bất biến `sao_q3` trên `518.400` lá số
 
-> **Thời gian chạy:** **`0,28 s`** vét cạn toàn bộ **`518.400`** lá số (`60` Hoa Giáp × `12` tháng × `30` ngày × `12` giờ × `2` giới).
+> **Thời gian chạy:** **`0,26 s`** vét cạn toàn bộ **`518.400`** lá số (`60` Hoa Giáp × `12` tháng × `30` ngày × `12` giờ × `2` giới).
 > **Đối chứng trực tiếp `cast_la_so()`:** **`120`** lá số phân tầng (đủ `60` Hoa Giáp × `2` giới) — **`0` sai lệch** (`mismatches = 0`).
 > **Số liệu gốc:** [`so-lieu-dot-88-vcd-tuan-triet-518k.json`](so-lieu-dot-88-vcd-tuan-triet-518k.json) · **Kịch bản:** [`kiem_chung_dot_88_vcd_tuan_triet_518k.py`](../../scripts/tu_vi_lab/kiem_chung_dot_88_vcd_tuan_triet_518k.py).
 > **Tinh thần đọc cổ tịch:** *Mọi con số là tỷ lệ nền (`base rate` — tần suất xuất hiện thuần do quy luật an sao) trên không gian lá số hợp lệ, dùng để đọc kinh nghiệm cổ nhân đúng bối cảnh xác suất, không phán đoán số phận.*
@@ -30,15 +30,16 @@ Khi cung `Mệnh` trống chính tinh, chỉ có đúng **`12` cặp chính tinh
 - **Trung bình (`7.200` lá mỗi cặp, `8,3893%` — `8` cặp):** `Thiên Cơ + Thái Âm`, `Cự Môn + Thái Dương`, `Thiên Lương + Thiên Đồng`, `Tham Lang + Vũ Khúc`, `Thiên Đồng + Thái Âm`, `Liêm Trinh + Tham Lang`, `Thiên Cơ + Thiên Lương`, `Tham Lang + Tử Vi`.
 - **Thấp nhất (`6.624` lá mỗi cặp, `7,7181%` — `2` cặp):** `Cự Môn + Thiên Đồng`, `Thiên Lương + Thái Dương`.
 
-Chênh lệch khi chấm độ sáng cặp sao mượn giữa **`3` sách** (`BRIGHT_LEVELS` = miếu/vượng/đắc/lợi; `DIM_LEVELS` = hãm/bất đắc/lạc/nhàn):
+Chênh lệch khi chấm độ sáng cặp sao mượn giữa **`3` sách** (`BRIGHT_LEVELS` = `miếu/vượng/đắc/lợi`; `DIM_LEVELS` = `hãm/bất đắc/lạc`). Theo ghi chú gốc `do_sang_trung_chau.json:8` (trang tệp 31: *"bình tốt hơn nhàn, cả hai ảnh hưởng không lớn"*), mức **`nhàn`** được xếp chung nhóm trung tính với `bình` (không gán là *"sao yếu"*); dòng cuối ghi thêm độ nhạy nếu coi `nhàn` là yếu (giống cách đọc *"cung nhàn"* trong một số đoạn *Toàn Thư* Q2):
 
-| Bảng độ sáng | Cả `2` sao sáng (`all_bright`) | Có ít nhất `1` sao yếu (`any_dim`) | Pha bình/hỗn hợp (`mixed_or_binh`) |
+| Bảng độ sáng | Cả `2` sao sáng (`all_bright`) | Có ít nhất `1` sao yếu (`any_dim`) | Pha bình/nhàn/hỗn hợp (`mixed_or_binh`) |
 | :--- | :---: | :---: | :---: |
 | **`Toàn Thư Hán`** (`do_sang_toan_thu_zh.json`) | `54.432` (**`63,4228%`**) | `29.376` (`34,2282%`) | `2.016` (`2,3490%`) |
 | **`Tân Biên`** (`do_sang_tan_bien.json`) | `52.704` (**`61,4094%`**) | `33.120` (`38,5906%`) | `0` (`0,0000%`) |
-| **`Trung Châu`** (`do_sang_trung_chau.json`) | `35.136` (**`40,9396%`**) | `38.016` (`44,2953%`) | `12.672` (`14,7651%`) |
+| **`Trung Châu`** (`nhàn` xếp trung tính — chuẩn tr.31) | `35.136` (**`40,9396%`**) | **`25.056` (`29,1946%`)** | **`25.632` (`29,8658%`)** |
+| *Độ nhạy `Trung Châu` nếu coi `nhàn` là yếu* | `35.136` (`40,9396%`) | *`38.016` (`44,2953%`)* | *`12.672` (`14,7651%`)* |
 
-> **Kết luận thực chứng:** Cùng một lá số `Mệnh VCD`, nhãn *"được cặp sao đối cung sáng chiếu"* dao động **`63,42%` (*Toàn Thư Hán*) xuống `40,94%` (*Trung Châu*)** — chênh **`22,48` điểm phần trăm** thuần túy do khác bảng độ sáng. Vì vậy, mọi nhận định *"đắc sáng đối cung"* cần nêu rõ đang đối chiếu theo sách nào.
+> **Kết luận thực chứng:** Cùng một lá số `Mệnh VCD`, nhãn *"được cặp sao đối cung sáng chiếu"* dao động **`63,42%` (*Toàn Thư Hán*) xuống `40,94%` (*Trung Châu*)** — chênh **`22,48` điểm phần trăm** thuần túy do khác bảng độ sáng. Riêng quy ước xếp mức **`nhàn`** làm đổi **`12.960` lá (`15,1007%` của `Mệnh VCD`)**, đảo ngược thứ hạng `any_dim` của *Trung Châu* từ **thấp nhất (`29,1946%`)** thành **cao nhất (`44,2953%`)**. Vì vậy, mọi nhận định *"đắc sáng / yếu đối cung"* cần nêu rõ cả tên sách lẫn cách xếp mức `nhàn`.
 
 ---
 
@@ -57,16 +58,16 @@ Cả `Tuần` lẫn `Triệt` đều phân hoạch `12` chi thành đúng **`6` 
 | `Mệnh` gặp `Tuần` | `86.400` | `16,6667%` | — |
 | `Mệnh` gặp `Triệt` | `86.400` | `16,6667%` | — |
 | `Mệnh` gặp **cả** `Tuần + Triệt` | `14.400` | `2,7778%` | — |
-| `Mệnh` gặp `Tuần` **hoặc** `Triệt` | `158.400` | **`30,5556%`** (~1/3) | — |
+| `Mệnh` gặp `Tuần` **hoặc** `Triệt` | `158.400` | **`30,5556%`** (~3/10) | — |
 | `Mệnh VCD` + `Tuần` | `14.304` | `2,7593%` | `16,6667%` |
 | `Mệnh VCD` + `Triệt` | `14.688` | `2,8333%` | `17,1141%` |
-| `Mệnh VCD` + `Tuần` **hoặc** `Triệt` | `26.544` | `5,1204%` | **`30,9284%`** (~1/3) |
+| `Mệnh VCD` + `Tuần` **hoặc** `Triệt` | `26.544` | `5,1204%` | **`30,9284%`** (~3/10) |
 | `Mệnh VCD` + `Tuần + Triệt` | `2.448` | `0,4722%` | `2,8523%` |
 | `Mệnh VCD` + `Địa Không` | `7.152` | `1,3796%` | `8,3333%` |
 | `Mệnh VCD` + `Thiên Không` | `7.152` | `1,3796%` | `8,3333%` |
 | **Tam Không A:** `Mệnh VCD` + `Tuần + Triệt + Địa Không` | **`204`** | **`0,0394%`** (~1/2.541) | `0,2377%` |
-| **Tam Không B:** `Mệnh VCD` + `Tuần + Triệt + Thiên Không` | **`48`** | **`0,0093%`** (~1/10.800) | `0,0559%` |
-| **Tứ Không:** `Mệnh VCD` + `Tuần + Triệt + Địa Không + Thiên Không` | **`4`** | **`0,0008%`** (~1/129.600) | `0,0047%` |
+| **Tam Không B:** `Mệnh VCD` + `Tuần + Triệt + Thiên Không` | **`48`** | **`0,0093%`** (đúng 1/10.800) | `0,0559%` |
+| **Tứ Không:** `Mệnh VCD` + `Tuần + Triệt + Địa Không + Thiên Không` | **`4`** | **`0,0008%`** (đúng 1/129.600) | `0,0047%` |
 
 > **Định lý duy nhất của `Thiên Không` trong `Tuần == Triệt`:** Trong `10` năm `Tuần == Triệt`, **duy nhất năm `Quý Hợi`** (`Tuần = Triệt = Tý–Sửu`, `Thiên Không = Hợi + 1 = Tý`) đưa `Thiên Không` rơi vào trong cặp `Tuần–Triệt`. Đó là lý do `Tam Không B` chỉ có đúng `48` lá và `Tứ Không` chỉ có đúng `4` lá trên toàn không gian `518.400`. *(Ghi chú: trong cổ tịch cũng có cách hiểu "Tam Không" khác nhau theo phái — phép đo ở đây kiểm rõ từng định nghĩa hiển minh.)*
 
@@ -84,4 +85,5 @@ Cả `Tuần` lẫn `Triệt` đều phân hoạch `12` chi thành đúng **`6` 
 ## 5. Giới hạn phép kiểm
 
 - Nghiên cứu kiểm chứng công thức **đang chạy trong kho mã** (`an_sao.py`, `sao_q3.py`, `la_so_input_builder.py`) và `3` bảng độ sáng `data/tu_vi/do_sang_*.json`; chưa đối chiếu biến thể `Triệt` theo phái khác nếu có sách tách `Tuần`/`Triệt` không theo `6` cặp liền kề.
+- Bảng `hinh` trong `do_sang_toan_thu_zh.json` có `162/168` ô (`6` ô trống và `1` ô lặp `Phá Quân` tại `Mùi`), nhưng **không ảnh hưởng** `24` ô cặp sao mượn của `Mệnh VCD` (`0` lần tra `None` — đã kiểm cưỡng bức trong kịch bản); riêng mục lời văn `loi_quyen_2.lech_hinh` có ghi nhận bất đồng ở `Thái Âm` tại `Dần` (`4.320` lá) và `Thiên Lương` tại `Thân` (`3.456` lá).
 - Không sửa bất kỳ tệp `engine/` hay `data/tu_vi/tan_bien_cung.json` nào (`26` luật `tuan_khong`/`triet_khong` giữ nguyên).

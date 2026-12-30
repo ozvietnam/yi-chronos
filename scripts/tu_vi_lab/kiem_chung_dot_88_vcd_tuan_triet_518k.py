@@ -35,7 +35,10 @@ from engine.tu_vi.sao_q3 import BRANCHES, STEMS, giai_than, nguyet_duc, thien_du
 CHI_KEY = ["ty", "suu", "dan", "mao", "thin", "ti", "ngo", "mui", "than", "dau", "tuat", "hoi"]
 CHI_KEY_TO_IDX = {k: i for i, k in enumerate(CHI_KEY)}
 BRIGHT_LEVELS = {"miếu", "vượng", "đắc", "lợi", "mieu", "vuong", "dac", "loi"}
-DIM_LEVELS = {"hãm", "bất đắc", "lạc", "nhàn", "ham", "bat_dac", "lac", "nhan"}
+DIM_LEVELS = {"hãm", "bất đắc", "lạc", "ham", "bat_dac", "lac"}
+# Theo do_sang_trung_chau.json:8 (trang tệp 31): "bình tốt hơn nhàn, cả hai ảnh hưởng không lớn" -> xếp chung trung tính,
+# nhưng vẫn xuất thêm độ nhạy trung_chau_if_nhan_is_dim để đối chiếu khi theo cách đọc coi nhàn là yếu.
+DIM_WITH_NHAN = DIM_LEVELS | {"nhàn", "nhan"}
 
 KEY_PALACES = (
     ("menh", 0),
@@ -87,20 +90,26 @@ def _precompute_tu_vi_patterns(tables: dict[str, dict[tuple[str, int], str]]) ->
         borrowed_pair: dict[int, str] = {}
         borrowed_all_bright: dict[str, dict[int, bool]] = {t: {} for t in tables}
         borrowed_any_dim: dict[str, dict[int, bool]] = {t: {} for t in tables}
+        borrowed_any_dim_with_nhan: dict[int, bool] = {}
         for i in vcd_set:
             opp = (i + 6) % 12
             stars_opp = sorted(by_b[opp])
             borrowed_pair[i] = " + ".join(stars_opp)
             for tname, tmap in tables.items():
                 lvls = [tmap.get((s, opp)) for s in stars_opp]
+                if any(lv is None for lv in lvls):
+                    raise ValueError(f"Thiếu độ sáng {tname} tại {stars_opp} @ {BRANCHES[opp]}")
                 borrowed_all_bright[tname][i] = all(lv in BRIGHT_LEVELS for lv in lvls)
                 borrowed_any_dim[tname][i] = any(lv in DIM_LEVELS for lv in lvls)
+                if tname == "trung_chau":
+                    borrowed_any_dim_with_nhan[i] = any(lv in DIM_WITH_NHAN for lv in lvls)
         patterns[tv] = {
             "vcd_set": vcd_set,
             "vcd_count": len(vcd_set),
             "borrowed_pair": borrowed_pair,
             "borrowed_all_bright": borrowed_all_bright,
             "borrowed_any_dim": borrowed_any_dim,
+            "borrowed_any_dim_with_nhan": borrowed_any_dim_with_nhan,
         }
     return patterns
 
@@ -129,6 +138,7 @@ def run_sweep() -> dict:
     menh_than_both_vcd = 0
     menh_vcd_borrowed_pairs: Counter[str] = Counter()
     menh_vcd_brightness: dict[str, Counter[str]] = {t: Counter() for t in tables}
+    tc_with_nhan_brightness: Counter[str] = Counter()
 
     # Tuần / Triệt / Tam Không
     tuan_triet_overlap_len: Counter[int] = Counter()
@@ -231,6 +241,12 @@ def run_sweep() -> dict:
                             menh_vcd_brightness[tname]["any_dim"] += w
                         else:
                             menh_vcd_brightness[tname]["mixed_or_binh"] += w
+                    if pat["borrowed_all_bright"]["trung_chau"][menh_i]:
+                        tc_with_nhan_brightness["all_bright"] += w
+                    elif pat["borrowed_any_dim_with_nhan"][menh_i]:
+                        tc_with_nhan_brightness["any_dim"] += w
+                    else:
+                        tc_with_nhan_brightness["mixed_or_binh"] += w
                     if m_tuan:
                         menh_vcd_tuan += w
                     if m_triet:
@@ -309,7 +325,7 @@ def run_sweep() -> dict:
                 in_file += 1
             try:
                 raw = json.loads(txt)
-            except Exception:
+            except json.JSONDecodeError:
                 continue
             # Recursive search for match_rule dicts
             stack = [raw]
@@ -348,8 +364,18 @@ def run_sweep() -> dict:
             for pair, cnt in menh_vcd_borrowed_pairs.most_common()
         ],
         "menh_vcd_borrowed_brightness": {
-            tname: {k: {"count": v, "pct_of_menh_vcd": pct(v, key_palace_vcd["menh"])} for k, v in sorted(cnt.items())}
+            tname: {
+                bucket: {"count": cnt.get(bucket, 0), "pct_of_menh_vcd": pct(cnt.get(bucket, 0), key_palace_vcd["menh"])}
+                for bucket in ("all_bright", "any_dim", "mixed_or_binh")
+            }
             for tname, cnt in menh_vcd_brightness.items()
+        },
+        "trung_chau_if_nhan_is_dim": {
+            bucket: {
+                "count": tc_with_nhan_brightness.get(bucket, 0),
+                "pct_of_menh_vcd": pct(tc_with_nhan_brightness.get(bucket, 0), key_palace_vcd["menh"]),
+            }
+            for bucket in ("all_bright", "any_dim", "mixed_or_binh")
         },
         "tuan_triet": {
             "overlap_len_over_60_years": {str(k): v for k, v in sorted(tuan_triet_overlap_len.items())},
@@ -365,13 +391,13 @@ def run_sweep() -> dict:
         "menh_vcd_khong_combinations": {
             "menh_vcd_tuan": {"count": menh_vcd_tuan, "pct_of_all": pct(menh_vcd_tuan), "pct_of_menh_vcd": pct(menh_vcd_tuan, key_palace_vcd["menh"])},
             "menh_vcd_triet": {"count": menh_vcd_triet, "pct_of_all": pct(menh_vcd_triet), "pct_of_menh_vcd": pct(menh_vcd_triet, key_palace_vcd["menh"])},
-            "menh_vcd_tuan_and_triet": {"count": menh_vcd_tuan_and_triet, "pct_of_all": pct(menh_vcd_tuan_and_triet)},
+            "menh_vcd_tuan_and_triet": {"count": menh_vcd_tuan_and_triet, "pct_of_all": pct(menh_vcd_tuan_and_triet), "pct_of_menh_vcd": pct(menh_vcd_tuan_and_triet, key_palace_vcd["menh"])},
             "menh_vcd_tuan_or_triet": {"count": menh_vcd_any_khong_tuan_triet, "pct_of_all": pct(menh_vcd_any_khong_tuan_triet), "pct_of_menh_vcd": pct(menh_vcd_any_khong_tuan_triet, key_palace_vcd["menh"])},
-            "menh_vcd_dia_khong": {"count": menh_vcd_dia_khong, "pct_of_all": pct(menh_vcd_dia_khong)},
-            "menh_vcd_thien_khong": {"count": menh_vcd_thien_khong, "pct_of_all": pct(menh_vcd_thien_khong)},
-            "menh_vcd_tam_khong_tuan_triet_dia_khong": {"count": menh_vcd_tam_khong_tt_dk, "pct_of_all": pct(menh_vcd_tam_khong_tt_dk)},
-            "menh_vcd_tam_khong_tuan_triet_thien_khong": {"count": menh_vcd_tam_khong_tt_tk, "pct_of_all": pct(menh_vcd_tam_khong_tt_tk)},
-            "menh_vcd_tu_khong": {"count": menh_vcd_tu_khong, "pct_of_all": pct(menh_vcd_tu_khong)},
+            "menh_vcd_dia_khong": {"count": menh_vcd_dia_khong, "pct_of_all": pct(menh_vcd_dia_khong), "pct_of_menh_vcd": pct(menh_vcd_dia_khong, key_palace_vcd["menh"])},
+            "menh_vcd_thien_khong": {"count": menh_vcd_thien_khong, "pct_of_all": pct(menh_vcd_thien_khong), "pct_of_menh_vcd": pct(menh_vcd_thien_khong, key_palace_vcd["menh"])},
+            "menh_vcd_tam_khong_tuan_triet_dia_khong": {"count": menh_vcd_tam_khong_tt_dk, "pct_of_all": pct(menh_vcd_tam_khong_tt_dk), "pct_of_menh_vcd": pct(menh_vcd_tam_khong_tt_dk, key_palace_vcd["menh"])},
+            "menh_vcd_tam_khong_tuan_triet_thien_khong": {"count": menh_vcd_tam_khong_tt_tk, "pct_of_all": pct(menh_vcd_tam_khong_tt_tk), "pct_of_menh_vcd": pct(menh_vcd_tam_khong_tt_tk, key_palace_vcd["menh"])},
+            "menh_vcd_tu_khong": {"count": menh_vcd_tu_khong, "pct_of_all": pct(menh_vcd_tu_khong), "pct_of_menh_vcd": pct(menh_vcd_tu_khong, key_palace_vcd["menh"])},
         },
         "sao_q3_invariants": {
             "loc_ton_palaces_over_60_years": dict(sorted(loc_ton_palaces.items())),

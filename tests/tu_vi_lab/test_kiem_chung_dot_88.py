@@ -40,8 +40,17 @@ def test_dot88_json_matches_live_sweep_and_invariants() -> None:
     assert len(tt["tuan_triet_same_years"]) == 10
     assert tt["menh_tuan_or_triet"]["count"] == 158400
 
+    # Bảng độ sáng: Trung Châu chuẩn tr.31 (nhàn trung tính) + độ nhạy nếu coi nhàn là yếu
+    mb = saved["menh_vcd_borrowed_brightness"]
+    assert mb["tan_bien"]["mixed_or_binh"] == {"count": 0, "pct_of_menh_vcd": 0.0}
+    assert mb["trung_chau"]["any_dim"] == {"count": 25056, "pct_of_menh_vcd": 29.1946}
+    assert mb["trung_chau"]["mixed_or_binh"] == {"count": 25632, "pct_of_menh_vcd": 29.8658}
+    assert saved["trung_chau_if_nhan_is_dim"]["any_dim"] == {"count": 38016, "pct_of_menh_vcd": 44.2953}
+    assert saved["trung_chau_if_nhan_is_dim"]["mixed_or_binh"] == {"count": 12672, "pct_of_menh_vcd": 14.7651}
+
     # Tam / Tứ Không và năm duy nhất Quý Hợi
     vk = saved["menh_vcd_khong_combinations"]
+    assert all("pct_of_menh_vcd" in v for v in vk.values())
     assert vk["menh_vcd_tam_khong_tuan_triet_dia_khong"]["count"] == 204
     assert vk["menh_vcd_tam_khong_tuan_triet_thien_khong"]["count"] == 48
     assert vk["menh_vcd_tu_khong"]["count"] == 4
@@ -74,7 +83,15 @@ def test_dot88_report_cites_exact_numbers() -> None:
         "63,4228%",
         "61,4094%",
         "40,9396%",
+        "29,1946%",
+        "29,8658%",
+        "44,2953%",
+        "12.960",
+        "15,1007%",
         "22,48",
+        "~3/10",
+        "đúng 1/10.800",
+        "đúng 1/129.600",
         "158.400",
         "204",
         "48",
