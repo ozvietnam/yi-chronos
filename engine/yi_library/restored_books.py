@@ -534,112 +534,58 @@ def _blocked_pdf_url_fetcher(url: str) -> dict[str, Any]:
 _TABLE_SEP_RE = r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$"
 
 
-def _collect_star_closers(text: str) -> tuple[list[int], list[int], list[int]]:
-    """Thu thập 1 lượt các vị trí đóng hợp lệ cho '*', '**', '***' (O(n))."""
-    c1: list[int] = []
-    c2: list[int] = []
-    c3: list[int] = []
-    n = len(text)
-    i = 0
-    while i < n:
-        pos = text.find("*", i)
-        if pos == -1:
-            break
-        end = pos
-        while end < n and text[end] == "*":
-            end += 1
-        if pos > 0 and not text[pos - 1].isspace():
-            run_len = end - pos
-            if run_len >= 3:
-                c3.append(pos)
-            elif run_len == 2:
-                c2.append(pos)
-            else:
-                c1.append(pos)
-        i = end
-    return c1, c2, c3
-
-
 def _apply_emphasis_linear(text: str) -> str:
-    """Chuyển ***đậm nghiêng***, **đậm**, *nghiêng* theo thời gian tuyến tính O(n)."""
+    """Chuyển *nghiêng*, **đậm**, ***đậm nghiêng*** kiểu CommonMark tuyến tính O(n)."""
     if "*" not in text:
         return text
-    c1, c2, c3 = _collect_star_closers(text)
-    k1 = k2 = k3 = 0
-    out: list[str] = []
+    chunks: list[str] = []
+    # Token: None cho văn bản thường; hoặc [stars_left, can_open, can_close, open_tags, close_tags]
+    stars_meta: dict[int, list[Any]] = {}
+    open_stack: list[int] = []
     n = len(text)
     i = 0
     while i < n:
         j = text.find("*", i)
         if j == -1:
-            out.append(text[i:])
+            chunks.append(text[i:])
             break
         if j > i:
-            out.append(text[i:j])
+            chunks.append(text[i:j])
         run_end = j
         while run_end < n and text[run_end] == "*":
             run_end += 1
         run_len = run_end - j
         can_open = run_end < n and not text[run_end].isspace()
-        if run_len >= 3 and can_open:
-            while k3 < len(c3) and c3[k3] <= run_end:
-                k3 += 1
-            if k3 < len(c3):
-                close = c3[k3]
-                out.append(f"<strong><em>{text[run_end:close]}</em></strong>")
-                i = close + 3
-                continue
-        if run_len == 2 and can_open:
-            while k2 < len(c2) and c2[k2] <= run_end:
-                k2 += 1
-            if k2 < len(c2):
-                close = c2[k2]
-                inner = _apply_single_italic_linear(text[run_end:close])
-                out.append(f"<strong>{inner}</strong>")
-                i = close + 2
-                continue
-        if run_len == 1 and can_open:
-            while k1 < len(c1) and c1[k1] <= run_end:
-                k1 += 1
-            if k1 < len(c1):
-                close = c1[k1]
-                out.append(f"<em>{text[run_end:close]}</em>")
-                i = close + 1
-                continue
-        out.append(text[j:run_end])
+        can_close = j > 0 and not text[j - 1].isspace()
+        idx = len(chunks)
+        chunks.append("*" * run_len)
+        meta: list[Any] = [run_len, can_open, can_close, [], []]
+        stars_meta[idx] = meta
+        if can_close:
+            # Ghép từ đỉnh ngăn xếp để giữ đúng lồng nhau (*a *b* -> *a <em>b</em>)
+            while meta[0] > 0 and open_stack:
+                op_idx = open_stack[-1]
+                op_meta = stars_meta[op_idx]
+                use = 2 if (op_meta[0] >= 2 and meta[0] >= 2) else 1
+                tag = "strong" if use == 2 else "em"
+                op_meta[0] -= use
+                meta[0] -= use
+                # Thẻ mở đặt sát phía sau '*' dư của opener; thẻ đóng đặt sát phía trước '*' dư của closer
+                op_meta[3].append(f"<{tag}>")
+                meta[4].append(f"</{tag}>")
+                if op_meta[0] == 0:
+                    open_stack.pop()
+        if meta[0] > 0 and can_open:
+            open_stack.append(idx)
         i = run_end
-    return "".join(out)
 
-
-def _apply_single_italic_linear(text: str) -> str:
-    if "*" not in text:
-        return text
-    c1, _, _ = _collect_star_closers(text)
-    k1 = 0
-    out: list[str] = []
-    n = len(text)
-    i = 0
-    while i < n:
-        pos = text.find("*", i)
-        if pos == -1:
-            out.append(text[i:])
-            break
-        if pos > i:
-            out.append(text[i:pos])
-        run_end = pos
-        while run_end < n and text[run_end] == "*":
-            run_end += 1
-        if run_end - pos == 1 and run_end < n and not text[run_end].isspace():
-            while k1 < len(c1) and c1[k1] <= run_end:
-                k1 += 1
-            if k1 < len(c1):
-                close = c1[k1]
-                out.append(f"<em>{text[run_end:close]}</em>")
-                i = close + 1
-                continue
-        out.append(text[pos:run_end])
-        i = run_end
-    return "".join(out)
+    for idx, meta in stars_meta.items():
+        leftover = "*" * meta[0]
+        # open_tags bọc nội dung phía sau nên ở sau phần '*' chưa ghép; close_tags bọc nội dung phía trước
+        close_html = "".join(meta[4])
+        open_html = "".join(reversed(meta[3]))
+        chunks[idx] = f"{close_html}{leftover}{open_html}"
+    return "".join(chunks)
 
 
 def _escape_inline_md(raw: str) -> str:
@@ -647,30 +593,33 @@ def _escape_inline_md(raw: str) -> str:
     import re as _re
 
     esc = _html.escape(raw, quote=True)
-    links: list[str] = []
-    codes: list[str] = []
-
-    def _stash_link(m: _re.Match[str]) -> str:
-        idx = len(links)
-        links.append(f'<a href="{m.group(2)}">{m.group(1)}</a>')
-        return f"\x00LINK{idx}\x00"
+    # Chọn tiền tố đánh dấu không tồn tại trong văn bản để chống va chạm và phình đệ quy
+    sentinel = "\x00YI"
+    while sentinel in esc:
+        sentinel += "X"
+    stash: list[str] = []
 
     def _stash_code(m: _re.Match[str]) -> str:
-        idx = len(codes)
-        codes.append(f"<code>{m.group(1)}</code>")
-        return f"\x00CODE{idx}\x00"
+        idx = len(stash)
+        stash.append(f"<code>{m.group(1)}</code>")
+        return f"{sentinel}{idx}\x00"
 
+    def _stash_link(m: _re.Match[str]) -> str:
+        idx = len(stash)
+        stash.append(f'<a href="{m.group(2)}">{m.group(1)}</a>')
+        return f"{sentinel}{idx}\x00"
+
+    # Đóng băng `code` TRƯỚC link để `[x](https://...)` trong code không bị biến thành <a>
+    esc = _re.sub(r"`([^`]+)`", _stash_code, esc)
     esc = _re.sub(
         r"\[([^\[\]]+)\]\((https://[^)\s]+)\)",
         _stash_link,
         esc,
     )
-    esc = _re.sub(r"`([^`]+)`", _stash_code, esc)
     esc = _apply_emphasis_linear(esc)
-    for idx, code_html in enumerate(codes):
-        esc = esc.replace(f"\x00CODE{idx}\x00", code_html)
-    for idx, anchor in enumerate(links):
-        esc = esc.replace(f"\x00LINK{idx}\x00", anchor)
+    if stash:
+        pattern = _re.compile(rf"{_re.escape(sentinel)}(\d+)\x00")
+        esc = pattern.sub(lambda m: stash[int(m.group(1))], esc)
     return esc
 
 

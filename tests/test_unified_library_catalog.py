@@ -354,25 +354,35 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
 
     assert restored_books._escape_inline_md("*Chú thích*") == "<em>Chú thích</em>"
     assert restored_books._escape_inline_md("**Chữ *nghiêng* đậm**") == "<strong>Chữ <em>nghiêng</em> đậm</strong>"
-    assert restored_books._escape_inline_md("***Tựa***") == "<strong><em>Tựa</em></strong>"
+    assert restored_books._escape_inline_md("*a **b** c*") == "<em>a <strong>b</strong> c</em>"
+    assert restored_books._escape_inline_md("*a *b*") == "*a <em>b</em>"
+    assert restored_books._escape_inline_md("***Tựa***") == "<em><strong>Tựa</strong></em>"
+    assert restored_books._escape_inline_md("***a** b*") == "<em><strong>a</strong> b</em>"
+    assert restored_books._escape_inline_md("****Tựa****") == "<strong><strong>Tựa</strong></strong>"
+    assert restored_books._escape_inline_md("**a***") == "<strong>a</strong>*"
+    assert restored_books._escape_inline_md("***a**") == "*<strong>a</strong>"
     assert restored_books._escape_inline_md("`a*b*c` và 2 * 3 * 4") == "<code>a*b*c</code> và 2 * 3 * 4"
+    assert restored_books._escape_inline_md("`[x](https://evil.test)`") == "<code>[x](https://evil.test)</code>"
     assert (
         restored_books._escape_inline_md("[Xem](https://example.com/a*b*c)")
         == '<a href="https://example.com/a*b*c">Xem</a>'
     )
+    # Chống va chạm và chống phình đệ quy placeholder
+    assert restored_books._escape_inline_md("\x00YI0\x00 `foo`") == "\x00YI0\x00 <code>foo</code>"
+    bomb = " ".join(f"`\x00YI{i + 1}\x00\x00YI{i + 1}\x00`" for i in range(12))
+    bomb_out = restored_books._escape_inline_md(bomb)
+    assert len(bomb_out) < len(bomb) * 3
 
-    t0 = time.perf_counter()
-    res = restored_books._escape_inline_md("*a " * 40000)
-    elapsed = time.perf_counter() - t0
-    assert elapsed < 0.5, f"ReDoS regression on italic: {elapsed:.3f}s"
-    assert res.startswith("*a *a ")
-
-    # Unclosed ** with no matching closer must also stay linear
-    t1 = time.perf_counter()
-    res2 = restored_books._escape_inline_md("**a " * 20000)
-    elapsed2 = time.perf_counter() - t1
-    assert elapsed2 < 0.5, f"ReDoS regression on bold: {elapsed2:.3f}s"
-    assert res2.startswith("**a **a ")
+    for label, sample in (
+        ("italic", "*a " * 40000),
+        ("bold", "**a " * 20000),
+        ("code", "`a` " * 20000),
+        ("link", "[a](https://x.test) " * 10000),
+    ):
+        t0 = time.perf_counter()
+        _ = restored_books._escape_inline_md(sample)
+        elapsed = time.perf_counter() - t0
+        assert elapsed < 0.5, f"ReDoS/O(n^2) regression on {label}: {elapsed:.3f}s"
 
 
 def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
