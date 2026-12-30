@@ -67,7 +67,7 @@ def _clean_public_overview_text(text: str) -> str:
     """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine khỏi văn bản công khai."""
     s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
     s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
-    s = s.replace("YI-Chronos", "hệ thống").replace("yi-chronos", "hệ thống")
+    s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)

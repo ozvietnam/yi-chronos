@@ -234,10 +234,26 @@ _STRICT_DEV_TRIGGERS = (
 _PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
-_TRAILING_DANGLING_RE = re.compile(
-    r"(?:[\s,:;—–-]+(?:theo|của|cho|với|tại|như|và|hoặc|\())+\s*$",
-    re.IGNORECASE,
-)
+_TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
+_TRAILING_SEPS = " \t,:;—–-"
+
+
+def _strip_trailing_dangling_linear(text: str) -> str:
+    """Cắt bỏ liên từ/giới từ treo ở cuối dòng theo thời gian tuyến tính O(n)."""
+    s = text.rstrip(_TRAILING_SEPS)
+    while s:
+        if s.endswith("("):
+            s = s[:-1].rstrip(_TRAILING_SEPS)
+            continue
+        idx = len(s)
+        while idx > 0 and s[idx - 1] not in _TRAILING_SEPS:
+            idx -= 1
+        last_word = s[idx:].lower()
+        if idx > 0 and last_word in _TRAILING_DANGLING_WORDS:
+            s = s[:idx].rstrip(_TRAILING_SEPS)
+            continue
+        break
+    return s
 
 
 def _has_dev_trigger(text: str) -> bool:
@@ -258,6 +274,9 @@ def _clean_json_str_list(raw: object) -> object:
         if isinstance(parsed, list):
             kept = [x for x in parsed if not (isinstance(x, str) and _has_dev_trigger(x))]
             return json.dumps(kept, ensure_ascii=False)
+    if isinstance(raw, str) and "," in raw and _has_dev_trigger(raw):
+        kept = [p.strip() for p in raw.split(",") if p.strip() and not _has_dev_trigger(p)]
+        return ", ".join(kept)
     return raw
 
 
@@ -291,7 +310,7 @@ def _clean_mutated_line(line: str) -> str:
         s = " ".join(kept_sents).strip()
     if not s:
         return ""
-    s = _TRAILING_DANGLING_RE.sub("", s).strip(" -–—;,")
+    s = _strip_trailing_dangling_linear(s).strip(" -–—;,")
     # Cân bằng markdown ** nếu bị cắt dở
     if s.count("**") % 2 == 1:
         s = s.replace("**", "")
