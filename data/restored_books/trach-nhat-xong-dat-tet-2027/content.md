@@ -6,62 +6,64 @@
 
 ### 1. Ngày Đẹp Mùa Tết Đinh Mùi 2027 (`2027-02-06` → `2027-02-20`)
 
-Tỷ lệ nền tháng Giêng (`n = 30`, Wilson 95%): **19/30 = 63,33%** `[45,51% – 78,13%]` ngày sạch cờ kỵ dân gian (`Tam Nương`, `Nguyệt Kỵ`, `Nguyệt Phá`, `Dương Công Kỵ Nhật`).
+Tỷ lệ nền tháng Giêng (30 ngày, khoảng tin cậy Wilson 95%): **19/30 = 63,33%** `[45,51% – 78,13%]` ngày sạch cờ kỵ dân gian (Tam Nương, Nguyệt Kỵ, Nguyệt Phá, Dương Công Kỵ Nhật).
 
 | Mục đích | Top ngày tham khảo | Âm lịch | Can Chi | Trực / Hoàng Hắc | Hướng ưu tiên | Giờ Hoàng Đạo đầu | Điểm |
 |---|---|---|---|---|---|---|---|
-| Xuất hành | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ | Tây Nam (Hỷ Thần) | `03:00–04:59` | 3 |
-| Xuất hành | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long | Đông Bắc (Hỷ Thần) | `23:00–00:59` | 3 |
-| Khai trương | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ | Chính Đông (Tài Thần) | `03:00–04:59` | 3 |
-| Khai trương | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long | Đông Nam (Tài Thần) | `23:00–00:59` | 3 |
-| Khai trương | `2027-02-20` | `15/01` | Canh Ngọ | Định / Bạch Hổ | Tây Nam (Tài Thần) | `23:00–00:59` | 3 |
-| Mở hàng | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ | Chính Đông (Tài Thần) | `03:00–04:59` | 3 |
-| Mở hàng | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long | Đông Nam (Tài Thần) | `23:00–00:59` | 3 |
-| Mở hàng (hạng 3) | `2027-02-07` | `02/01` | Đinh Tỵ | Bình / Thiên Đức | Chính Đông (Tài Thần) | `01:00–02:59` | 2 |
+| Xuất hành | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ (Hoàng đạo) | Tây Nam (Hỷ Thần) | `03:00–04:59` | 3 |
+| Xuất hành | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long (Hoàng đạo) | Đông Bắc (Hỷ Thần) | `23:00–00:59` | 3 |
+| Xuất hành (hạng 3) | `2027-02-17` | `12/01` | Đinh Mão | Trừ / Chu Tước (Hắc đạo) | Chính Nam (Hỷ Thần) * | `23:00–00:59` | 3 |
+| Xuất hành (hạng 4) | `2027-02-20` | `15/01` | Canh Ngọ | Định / Bạch Hổ (Hắc đạo) | Tây Bắc (Hỷ Thần) | `23:00–00:59` | 3 |
+| Khai trương | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ (Hoàng đạo) | Chính Đông (Tài Thần) | `03:00–04:59` | 3 |
+| Khai trương | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long (Hoàng đạo) | Đông Nam (Tài Thần) | `23:00–00:59` | 3 |
+| Khai trương (hạng 3) | `2027-02-20` | `15/01` | Canh Ngọ | Định / Bạch Hổ (Hắc đạo) | Tây Nam (Tài Thần) | `23:00–00:59` | 3 |
+| Mở hàng | `2027-02-06` | `01/01` | Bính Thìn | Mãn / Kim Quỹ (Hoàng đạo) | Chính Đông (Tài Thần) | `03:00–04:59` | 3 |
+| Mở hàng | `2027-02-14` | `09/01` | Giáp Tý | Khai / Thanh Long (Hoàng đạo) | Đông Nam (Tài Thần) | `23:00–00:59` | 3 |
+| Mở hàng (hạng 3) | `2027-02-07` | `02/01` | Đinh Tỵ | Bình / Thiên Đức (Hoàng đạo) | Chính Đông (Tài Thần) | `01:00–02:59` | 2 |
 
-> Lưu ý: mọi canh giờ Hoàng Đạo luôn đúng **6/12 = 50%**. Ngày `2027-02-08` (`03/01`) rơi vào `Tam Nương` nên tự xếp sau các ngày sạch cờ kỵ.
+> Lưu ý: mọi canh giờ Hoàng Đạo luôn đúng **6/12 = 50%**. Thứ tự xếp hạng ưu tiên tuyệt đối: **sạch cờ kỵ → điểm cao nhất → ngày Hoàng đạo trước Hắc đạo**. Do đó trong 15 ngày đầu Tết, hai ngày Xuất hành `2027-02-17` (`12/01` Đinh Mão, Hắc đạo Chu Tước, Hạc Thần trùng phương Hỷ Thần tại Chính Nam — xem dấu `*` ở Phần 3) và `2027-02-20` (`15/01` Canh Ngọ, Hắc đạo Bạch Hổ) tuy đồng điểm `3` nhưng xếp sau `2027-02-06` và `2027-02-14` (cả hai đều Hoàng đạo); còn bản rút gọn trước đó chỉ trích 2 ngày Hoàng đạo đầu tiên nên chưa liệt kê hai ngày này. Ngày `2027-02-08` (`03/01`) rơi vào Tam Nương nên tự xếp sau các ngày sạch cờ kỵ.
 
 ### 2. Gieo Quẻ Đầu Xuân (*Mai Hoa* — Mùng 1, Giờ Thìn)
-- **Chính quái:** `Đoài / Cấn` (động hào `3`) → **Hỗ quái:** `Càn / Tốn` → **Biến quái:** `Đoài / Khôn`.
-- **Quan hệ Thể–Dụng:** **`DUNG_SINH_THE`** (`Cấn` Thổ sinh `Đoài` Kim) — cả quẻ chính lẫn quẻ biến đều thuận lực hỗ trợ.
+- **Chính quái:** Đoài / Cấn (động hào 3) → **Hỗ quái:** Càn / Tốn → **Biến quái:** Đoài / Khôn.
+- **Quan hệ Thể–Dụng:** **Dụng sinh Thể** (Cấn Thổ sinh Đoài Kim) — cả quẻ chính lẫn quẻ biến đều thuận lực hỗ trợ.
 - **Đọc đúng tinh thần:** khung tự soi kế hoạch đầu năm, **không phải lời tiên tri chắc chắn**.
 
 ### 3. Phong Thủy Năm Đinh Mùi 2027 (Vận 9)
-- **Trung cung năm:** sao `9` · **Trung cung tháng Giêng:** sao `5`.
-- **Thái Tuế:** cung `2` (Tây Nam — `Mùi`) · **Tuế Phá:** cung `8` (Đông Bắc — `Sửu`) · **Tam Sát:** cung `7` (Tây).
-- **Hướng ngày Mùng 1 (`Bính Thìn`):** Hỷ Thần `Tây Nam` (*Hiệp Kỷ*), Tài Thần `Chính Đông` (dị bản *Lịch Vạn Sự* Việt Nam). *Lưu ý:* `Hạc Thần` an theo chu kỳ 60 Hoa Giáp nên không gộp vào bảng 10 Thiên Can.
+- **Trung cung năm:** sao 9 · **Trung cung tháng Giêng:** sao 5.
+- **Thái Tuế:** cung 2 (Tây Nam — Mùi) · **Tuế Phá:** cung 8 (Đông Bắc — Sửu) · **Tam Sát:** cung 7 (Tây).
+- **Hướng ngày Mùng 1 (Bính Thìn):** Hỷ Thần Tây Nam (*Hiệp Kỷ*), Tài Thần Chính Đông (dị bản *Lịch Vạn Sự* Việt Nam). *Lưu ý:* Hạc Thần an theo chu kỳ 60 Hoa Giáp nên không gộp vào bảng 10 Thiên Can.
 
 ## Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027
 
-### 1. Xông Đất / Mở Hàng: Tỷ Lệ Nền Trên Toàn Bộ `60 × 60 = 3.600` Cặp Hoa Giáp (`2027 Đinh Mùi`)
+### 1. Xông Đất / Mở Hàng: Tỷ Lệ Nền Trên Toàn Bộ 60 × 60 = 3.600 Cặp Hoa Giáp (2027 Đinh Mùi)
 
-Quét trọn `60` tuổi chủ nhà × `60` tuổi khách (`1964–2023`, mỗi trụ xuất hiện đúng 1 lần):
+Quét trọn 60 tuổi chủ nhà × 60 tuổi khách (1964–2023, mỗi trụ xuất hiện đúng 1 lần):
 
-| Dải đánh giá | Số cặp / `3.600` | Tỷ lệ (Wilson 95%) | Ý nghĩa thực chứng chống `Barnum` |
+| Dải đánh giá | Số cặp / 3.600 | Tỷ lệ (Wilson 95%) | Ý nghĩa thực chứng chống hiệu ứng chung chung |
 |---|---|---|---|
-| **Không dính Lục Xung (`no_clash`)** | **`3.025 / 3.600`** | **`84,03%`** `[82,79% – 85,19%]` | Khớp giải tích `(55/60)² = 121/144 = 84,03%` |
-| Ưu tiên cao (`uu_tien_cao`, tổng `>= 5`) | `548 / 3.600` | **`15,22%`** `[14,09% – 16,43%]` | Tương đối chọn lọc (~1/7 cặp) |
-| Khả hòa (`kha_hoa`, tổng `1..4`) | `1.417 / 3.600` | **`39,36%`** `[37,78% – 40,97%]` | Rất phổ biến (~2/5 cặp) |
-| Trung bình / lưu ý (`<= 0`, không xung) | `1.060 / 3.600` | **`29,44%`** `[27,98% – 30,95%]` | Gần 1/3 cặp |
-| Nên tránh Lục Xung (`nen_tranh_xung`) | `575 / 3.600` | **`15,97%`** `[14,81% – 17,21%]` | Chủ yếu tuổi Sửu xung Thái Tuế Mùi + xung chủ nhà |
+| **Không dính Lục Xung** | **3.025 / 3.600** | **84,03%** `[82,79% – 85,19%]` | Khớp giải tích `(55/60)² = 121/144 = 84,03%` |
+| Ưu tiên cao (tổng từ 5 điểm trở lên) | 548 / 3.600 | **15,22%** `[14,09% – 16,43%]` | Tương đối chọn lọc (~1/7 cặp) |
+| Khả hòa (tổng 1–4 điểm) | 1.417 / 3.600 | **39,36%** `[37,78% – 40,97%]` | Rất phổ biến (~2/5 cặp) |
+| Trung bình / lưu ý (từ 0 điểm trở xuống, không xung) | 1.060 / 3.600 | **29,44%** `[27,98% – 30,95%]` | Gần 1/3 cặp |
+| Nên tránh Lục Xung | 575 / 3.600 | **15,97%** `[14,81% – 17,21%]` | Chủ yếu tuổi Sửu xung Thái Tuế Mùi + xung chủ nhà |
 
-### 2. Top Ngày Đẹp Trọn Tháng Giêng Đinh Mùi 2027 (`days = 30`, `2027-02-06 → 2027-03-07`)
+### 2. Top Ngày Đẹp Trọn Tháng Giêng Đinh Mùi 2027 (30 ngày, `2027-02-06 → 2027-03-07`)
 
-Nền chung tháng Giêng (`2027-02-06` → `2027-03-07`, `n = 30`): sạch cờ kỵ **`19/30 = 63,33%`** `[45,51% – 78,13%]`, Hoàng Đạo **`16/30 = 53,33%`** `[36,14% – 69,77%]`.
+Nền chung tháng Giêng (`2027-02-06` → `2027-03-07`, 30 ngày): sạch cờ kỵ **19/30 = 63,33%** `[45,51% – 78,13%]`, Hoàng Đạo **16/30 = 53,33%** `[36,14% – 69,77%]`.
 
-| Mục đích | Top 3 ngày trên trọn `30` ngày (`score`) |
+| Mục đích | Top 3 ngày trên trọn 30 ngày (điểm) |
 |---|---|
-| **Xuất hành** | **`2027-02-24`** (`19/01` Giáp Tuất · Thành · Tư Mệnh · Đông Bắc · điểm `5`) · `2027-02-06` (`01/01` Bính Thìn · Mãn · Kim Quỹ · Tây Nam · điểm `3`) · `2027-02-14` (`09/01` Giáp Tý · Khai · Thanh Long · Đông Bắc · điểm `3`) |
-| **Khai trương** | **`2027-02-24`** (`19/01` Giáp Tuất · Thành · Tư Mệnh · Đông Nam · điểm `5`) · `2027-02-06` (`01/01` Bính Thìn · Mãn · Kim Quỹ · Chính Đông · điểm `3`) · `2027-02-14` (`09/01` Giáp Tý · Khai · Thanh Long · Đông Nam · điểm `3`) |
-| **Mở hàng** | **`2027-02-24`** (`19/01` Giáp Tuất · Thành · Tư Mệnh · Đông Nam · điểm `5`) · `2027-02-06` (`01/01` Bính Thìn · Mãn · Kim Quỹ · Chính Đông · điểm `3`) · `2027-02-14` (`09/01` Giáp Tý · Khai · Thanh Long · Đông Nam · điểm `3`) |
+| **Xuất hành** | **2027-02-24** (19/01 Giáp Tuất · Thành · Tư Mệnh · Đông Bắc · điểm 5) · 2027-02-06 (01/01 Bính Thìn · Mãn · Kim Quỹ · Tây Nam · điểm 3) · 2027-02-14 (09/01 Giáp Tý · Khai · Thanh Long · Đông Bắc · điểm 3) |
+| **Khai trương** | **2027-02-24** (19/01 Giáp Tuất · Thành · Tư Mệnh · Đông Nam · điểm 5) · 2027-02-06 (01/01 Bính Thìn · Mãn · Kim Quỹ · Chính Đông · điểm 3) · 2027-02-14 (09/01 Giáp Tý · Khai · Thanh Long · Đông Nam · điểm 3) |
+| **Mở hàng** | **2027-02-24** (19/01 Giáp Tuất · Thành · Tư Mệnh · Đông Nam · điểm 5) · 2027-02-06 (01/01 Bính Thìn · Mãn · Kim Quỹ · Chính Đông · điểm 3) · 2027-02-14 (09/01 Giáp Tý · Khai · Thanh Long · Đông Nam · điểm 3) |
 
-> *Phạm vi chưa xét ở bản đầu:* chưa chấm `Tam Hình` (`Sửu–Mùi–Tuất`), `Tự Hình`, hoặc trọng số riêng cho `Thiên Khắc Địa Xung`. *(Lưu ý: `2027-02-06` là ngày đẹp nhất trong 15 ngày đầu Tết; nếu mở rộng trọn tháng Giêng `30` ngày thì `2027-02-24` đứng #1 với điểm `5`.)*
+> *Phạm vi chưa xét ở bản đầu:* chưa chấm Tam Hình (Sửu–Mùi–Tuất), Tự Hình, hoặc trọng số riêng cho Thiên Khắc Địa Xung. *(Lưu ý: trong 15 ngày đầu Tết, `2027-02-06` đứng đầu; mở rộng trọn 30 ngày tháng Giêng thì `2027-02-24` đứng #1 với điểm 5, và cho Xuất hành thì hai ngày Hoàng đạo `2027-02-26`, `2027-03-02` cùng điểm 3 cũng xếp trước các ngày Hắc đạo đồng điểm 3 như `2027-02-17`, `2027-02-20`, `2027-03-01`.)*
 
 > *Lưu ý nhận thức:* Toàn bộ gợi ý ở đây là quy ước văn hóa tham khảo cổ thư, không phán định tốt/xấu tuyệt đối.
 
 ## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày Tháng Giêng Đinh Mùi 2027
 
-Dữ liệu tính tất định trên lịch thiên văn `sxtwl` (giờ Việt Nam `UTC+7`), đối chiếu *Hiệp Kỷ Biện Phương Thư* và *Hạc Thần 60 Hoa Giáp*:
+Dữ liệu tính tất định trên lịch thiên văn chuẩn (múi giờ Việt Nam, UTC+7), đối chiếu *Hiệp Kỷ Biện Phương Thư* và *Hạc Thần 60 Hoa Giáp*:
 
 | Dương lịch | Âm lịch | Can Chi | Trực | Hoàng/Hắc | Hỷ / Tài Thần | Hạc Thần | Cờ kỵ | Giờ Hoàng Đạo đầu | Điểm |
 |---|---|---|---|---|---|---|---|---|---|
@@ -100,7 +102,7 @@ Dữ liệu tính tất định trên lịch thiên văn `sxtwl` (giờ Việt N
 
 ## Phần 4 — Bảng Tra Cứu Xông Đất Đầy Đủ 60/60 Tuổi Gia Chủ (Năm Đinh Mùi 2027)
 
-Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **84,03%** (3.025/3.600) không Lục Xung, **15,22%** (548/3.600) đạt ưu tiên cao (điểm `>= 5`). Bảng dưới neo đủ 60 năm liên tiếp `1964–2023` (mỗi Can–Chi lặp đúng 60 năm một lần):
+Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **84,03%** (3.025/3.600) không Lục Xung, **15,22%** (548/3.600) đạt ưu tiên cao (từ 5 điểm trở lên). Bảng dưới neo đủ 60 năm liên tiếp 1964–2023 (mỗi Can–Chi lặp đúng 60 năm một lần):
 
 | Năm mẫu | Tuổi gia chủ | Nạp Âm | Top 5 tuổi khách hợp nhất (không Lục Xung) | Tuổi cần tránh Lục Xung |
 |---|---|---|---|---|
@@ -169,7 +171,9 @@ Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **84,03%** (3.025/3.
 
 ## Phần 5 — Định Hướng Đầu Xuân 8 Cung Phi Bát Trạch & Phi Tinh 2027
 
-Năm **Đinh Mùi 2027** (Vận `9`): sao năm trung cung **`9`**, Thái Tuế **`2`**, Tuế Phá **`8`**, Tam Sát **`7`**.
+Năm **Đinh Mùi 2027** (Vận 9): sao năm trung cung **9**, Thái Tuế cung **2**, Tuế Phá cung **8**, Tam Sát cung **7**.
+
+### Bảng 1 — 4 Hướng Hợp Theo 8 Cung Phi (Bát Trạch Minh Cảnh)
 
 | Cung Phi | Nhóm | Sinh Khí | Thiên Y | Diên Niên | Phục Vị |
 |---|---|---|---|---|---|
@@ -182,25 +186,56 @@ Năm **Đinh Mùi 2027** (Vận `9`): sao năm trung cung **`9`**, Thái Tuế *
 | Cấn | Tây Tứ Mệnh | Tây Nam | Tây Bắc | Tây | Đông Bắc |
 | Đoài | Tây Tứ Mệnh | Tây Bắc | Tây Nam | Đông Bắc | Tây |
 
-## Phụ lục — Kiểm Chứng Barnum Thần Số Học Pytago & Chaldean
+### Bảng 2 — Tra Nhanh Năm Sinh (1964–2023) & Giới Tính → Cung Phi
 
-### 1. Số Đo Thực Nghiệm Thật (`3.652` ngày `1970–1979` · `120` tên tổ hợp)
+*Cách tra 2 giây:* tìm năm sinh Can–Chi ở Bảng 2 để biết **Cung Phi** (Nam / Nữ), rồi đối chiếu đúng dòng Cung Phi đó ở **Bảng 1 ngay phía trên** để xem 4 hướng hợp (*Sinh Khí, Thiên Y, Diên Niên, Phục Vị*). Người sinh trước tiết Lập Xuân (thường từ 01/01 đến 03–05/02 dương lịch) dùng năm âm lịch liền trước.
 
-| Chỉ số kiểm định | Số đo | Wilson 95% | Đánh giá khoa học |
+| Năm sinh (1964–1983) | Nam | Nữ | Năm sinh (1984–2003) | Nam | Nữ | Năm sinh (2004–2023) | Nam | Nữ |
+|---|---|---|---|---|---|---|---|---|
+| **1964** Giáp Thìn | Ly (Đông) | Càn (Tây) | **1984** Giáp Tý | Đoài (Tây) | Cấn (Tây) | **2004** Giáp Thân | Khôn (Tây) | Khảm (Đông) |
+| **1965** Ất Tỵ | Cấn (Tây) | Đoài (Tây) | **1985** Ất Sửu | Càn (Tây) | Ly (Đông) | **2005** Ất Dậu | Tốn (Đông) | Khôn (Tây) |
+| **1966** Bính Ngọ | Đoài (Tây) | Cấn (Tây) | **1986** Bính Dần | Khôn (Tây) | Khảm (Đông) | **2006** Bính Tuất | Chấn (Đông) | Chấn (Đông) |
+| **1967** Đinh Mùi | Càn (Tây) | Ly (Đông) | **1987** Đinh Mão | Tốn (Đông) | Khôn (Tây) | **2007** Đinh Hợi | Khôn (Tây) | Tốn (Đông) |
+| **1968** Mậu Thân | Khôn (Tây) | Khảm (Đông) | **1988** Mậu Thìn | Chấn (Đông) | Chấn (Đông) | **2008** Mậu Tý | Khảm (Đông) | Cấn (Tây) |
+| **1969** Kỷ Dậu | Tốn (Đông) | Khôn (Tây) | **1989** Kỷ Tỵ | Khôn (Tây) | Tốn (Đông) | **2009** Kỷ Sửu | Ly (Đông) | Càn (Tây) |
+| **1970** Canh Tuất | Chấn (Đông) | Chấn (Đông) | **1990** Canh Ngọ | Khảm (Đông) | Cấn (Tây) | **2010** Canh Dần | Cấn (Tây) | Đoài (Tây) |
+| **1971** Tân Hợi | Khôn (Tây) | Tốn (Đông) | **1991** Tân Mùi | Ly (Đông) | Càn (Tây) | **2011** Tân Mão | Đoài (Tây) | Cấn (Tây) |
+| **1972** Nhâm Tý | Khảm (Đông) | Cấn (Tây) | **1992** Nhâm Thân | Cấn (Tây) | Đoài (Tây) | **2012** Nhâm Thìn | Càn (Tây) | Ly (Đông) |
+| **1973** Quý Sửu | Ly (Đông) | Càn (Tây) | **1993** Quý Dậu | Đoài (Tây) | Cấn (Tây) | **2013** Quý Tỵ | Khôn (Tây) | Khảm (Đông) |
+| **1974** Giáp Dần | Cấn (Tây) | Đoài (Tây) | **1994** Giáp Tuất | Càn (Tây) | Ly (Đông) | **2014** Giáp Ngọ | Tốn (Đông) | Khôn (Tây) |
+| **1975** Ất Mão | Đoài (Tây) | Cấn (Tây) | **1995** Ất Hợi | Khôn (Tây) | Khảm (Đông) | **2015** Ất Mùi | Chấn (Đông) | Chấn (Đông) |
+| **1976** Bính Thìn | Càn (Tây) | Ly (Đông) | **1996** Bính Tý | Tốn (Đông) | Khôn (Tây) | **2016** Bính Thân | Khôn (Tây) | Tốn (Đông) |
+| **1977** Đinh Tỵ | Khôn (Tây) | Khảm (Đông) | **1997** Đinh Sửu | Chấn (Đông) | Chấn (Đông) | **2017** Đinh Dậu | Khảm (Đông) | Cấn (Tây) |
+| **1978** Mậu Ngọ | Tốn (Đông) | Khôn (Tây) | **1998** Mậu Dần | Khôn (Tây) | Tốn (Đông) | **2018** Mậu Tuất | Ly (Đông) | Càn (Tây) |
+| **1979** Kỷ Mùi | Chấn (Đông) | Chấn (Đông) | **1999** Kỷ Mão | Khảm (Đông) | Cấn (Tây) | **2019** Kỷ Hợi | Cấn (Tây) | Đoài (Tây) |
+| **1980** Canh Thân | Khôn (Tây) | Tốn (Đông) | **2000** Canh Thìn | Ly (Đông) | Càn (Tây) | **2020** Canh Tý | Đoài (Tây) | Cấn (Tây) |
+| **1981** Tân Dậu | Khảm (Đông) | Cấn (Tây) | **2001** Tân Tỵ | Cấn (Tây) | Đoài (Tây) | **2021** Tân Sửu | Càn (Tây) | Ly (Đông) |
+| **1982** Nhâm Tuất | Ly (Đông) | Càn (Tây) | **2002** Nhâm Ngọ | Đoài (Tây) | Cấn (Tây) | **2022** Nhâm Dần | Khôn (Tây) | Khảm (Đông) |
+| **1983** Quý Hợi | Cấn (Tây) | Đoài (Tây) | **2003** Quý Mùi | Càn (Tây) | Ly (Đông) | **2023** Quý Mão | Tốn (Đông) | Khôn (Tây) |
+
+> *Ghi chú phương pháp:* Công thức Bát Trạch chuẩn cổ điển tính theo đủ 4 chữ số năm Can–Chi (Nam: `11 − s`, Nữ: `s + 4`, quy về 1–9; cung 5 nhập Khôn cho Nam, Cấn cho Nữ), liên tục qua mốc năm 2000.
+
+## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
+
+*Lưu ý cho bạn đọc đón Tết:* phần phụ lục ngắn này chỉ ghi lại số liệu đối chứng nhằm minh bạch phương pháp chống lời giải thích chung chung "ai nghe cũng thấy đúng" — không bắt buộc đọc khi tra lịch xuất hành, xông đất hay chọn hướng.
+
+### 1. Số Đo Thực Nghiệm (3.652 ngày giai đoạn 1970–1979 · 120 tổ hợp họ tên)
+
+| Chỉ số kiểm định | Số đo | Khoảng tin cậy Wilson 95% | Đánh giá thực tế |
 |---|---|---|---|
-| Master Number (`11/22/33`) | `385 / 3.652` | **`10,54%`** `[9,59% – 11,58%]` | **`thuong_gap`** — cứ ~9 người có 1 người, không phải "rất hiếm" |
-| Karmic Debt (`13/14/16/19`) | `870 / 3.652` | **`23,82%`** `[22,47% – 25,23%]` | **`thuong_gap`** — gần 1/4 dân số |
-| Lệch giữa Decoz Method A & shortcut ngày sinh | `902 / 3.652` | **`24,70%`** `[23,33% – 26,12%]` | Sai lệch lớn khi web/app cộng gộp sai công thức |
-| Shortcut che mất Karmic Debt trung gian | `791 / 3.652` | **`21,66%`** `[20,35% – 23,02%]` | Cần hiển thị vết tính `steps` minh bạch |
-| **Bất đồng Pythagorean vs Chaldean (Expression)** | `108 / 120` | **`90,00%`** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi nhãn trường phái |
-| Lệch Decoz tách họ–đệm–tên vs cộng phẳng | `13 / 120` | **`10,83%`** `[6,44% – 17,66%]` | Giữ chuẩn Decoz tách phần |
-| Trùng lặp token `reading` JSON (tên cố định, 9 ngày đủ `LP 1..9`) | `36` cặp | **`mean = 0,8645` (`max = 1,0`)** | Sau tối ưu chống lặp: `0,9574 → 0,8645`; tập chuỗi nội dung: `0,9538 → 0,8525` (ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật); nhóm 9 tên khác nhau: `0,7955 → 0,6630` |
-| **Độ phân biệt 9 nguyên mẫu `1..9` (`single_number_1_to_9_jaccard`)** | `36` cặp | **`mean = 0,1357` (`max = 0,1848`)** | **`< 0,45` ĐẠT**; cả 12 số (`1..9, 11, 22, 33`): **`0,1280` (`max = 0,2083`)** |
-| **Trung bình `role_matched` 9 hồ sơ khác nhau (`13` vai trò)** | `36` cặp/vai | **`mean = 0,2768`** | **`< 0,45` ĐẠT** (không vượt ngưỡng cảnh báo trùng lặp 0,65); có gắn nhãn hệ quy chiếu tiếng Việt |
+| Số Chủ (11/22/33) | 385 / 3.652 | **10,54%** `[9,59% – 11,58%]` | **Thường gặp** — cứ ~9 người có 1 người, không phải "rất hiếm" |
+| Nợ Nghiệp (13/14/16/19) | 870 / 3.652 | **23,82%** `[22,47% – 25,23%]` | **Thường gặp** — gần 1/4 dân số |
+| Lệch giữa công thức tách phần (Decoz) & cách cộng tắt | 902 / 3.652 | **24,70%** `[23,33% – 26,12%]` | Sai lệch lớn khi trang web cộng gộp sai công thức |
+| Cách cộng tắt che mất Nợ Nghiệp trung gian | 791 / 3.652 | **21,66%** `[20,35% – 23,02%]` | Cần hiển thị rõ từng bước cộng để bạn đọc tự kiểm |
+| **Bất đồng giữa hệ Pytago và Chaldean (Số Sứ Mệnh)** | 108 / 120 | **90,00%** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi rõ trường phái |
+| Lệch cách tách họ–đệm–tên (Decoz) so với cộng phẳng | 13 / 120 | **10,83%** `[6,44% – 17,66%]` | Giữ chuẩn tách họ, đệm, tên riêng biệt |
+| Trùng lặp từ ngữ giữa các bản luận (cùng 1 tên, 9 ngày đủ Đường Đời 1–9) | 36 cặp | **trung bình 0,8645** (cao nhất 1,0) | Sau tối ưu chống lặp: giảm từ 0,9574 xuống 0,8645; nếu chỉ xét tập câu chữ: 0,9538 xuống 0,8525 (ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật); trên nhóm 9 tên khác nhau: 0,7955 xuống 0,6630 |
+| **Độ phân biệt giữa 9 số đơn 1–9** | 36 cặp | **trung bình 0,1357** (cao nhất 0,1848) | **Đạt (< 0,45)**; xét đủ cả 12 số (1–9, 11, 22, 33): trung bình 0,1280 (cao nhất 0,2083) |
+| **Trung bình ghép cặp cùng mục đọc trên 9 hồ sơ khác nhau (13 mục)** | 36 cặp/mục | **trung bình 0,2768** | **Đạt (< 0,45)**, không vượt ngưỡng cảnh báo 0,65; có ghi rõ tên trường phái tiếng Việt |
 
-### 2. Giải Thích Trung Thực Độ Trùng `Jaccard` & Giới Hạn Còn Lại
-- Bản biên tập rút gọn mô tả cho `karmic_lessons`, `hidden_passion`, `bridges`; lược lặp văn bản thừa ở tóm tắt lời thường (vẫn giữ ghi chú số chủ trên từng ý và xoá từ `"predict"` ở gợi ý chu kỳ); và gắn `system` + nhãn hệ quy chiếu tiếng Việt (`Pythagorean` ghi rõ công thức Decoz riêng với nền `Balliett ~1908`; `Chaldean` ghi rõ `Cheiro 1926 PD` chỉ áp cho số tên, Đường Đời & Chu kỳ giữ Pythagorean).
-- **Lý do đáy trùng tập giá trị (`sample_core_value_set_jaccard`):** 6 số cốt lõi rút **CÓ hoàn lại** từ `{1..9}` (có thể dính `11/22/33`); trên 9 hồ sơ mẫu (`kích thước tập = [6, 5, 5, 5, 5, 5, 5, 3, 4]`), Jaccard thuần tập giá trị đã là **`0,3345` (`max = 0,6667`)**.
-- **Chi tiết `13` vai trò trên 9 hồ sơ khác nhau (nhóm 9 tên khác nhau):** `attitude 0,1343 (max 0,1719)` · `personal_year 0,1343 (max 0,1719)` · `core.birthday 0,1401 (max 0,1846)` · `core.life_path 0,1487 (max 0,1846)` · `hidden_passion 0,1963 (max 1,0)` · `core.expression 0,2120 (max 1,0)` · `core.maturity 0,2122 (max 1,0)` · `core.soul_urge 0,2172 (max 1,0)` · `core.personality 0,2340 (max 1,0)` · `karmic_debts 0,2710 (max 0,9512)` · `karmic_lessons 0,3625 (max 0,7778)` · `tóm tắt lời thường 0,5764 (max 0,7801)` · **`bridges 0,7593 (max 1,0)`** *(6 vai trò có `max = 1,0` khi 2 hồ sơ trùng đúng cùng 1 số; riêng `bridges` trên tên cố định tăng `0,5934 → 0,6603` vì bản rút gọn đối chiếu cắt bớt từ đặc trưng nhưng giữ nguyên `name_vi` lặp)*.
+### 2. Giải Thích Trung Thực Mức Trùng Từ Ngữ & Giới Hạn Còn Lại
+- Bản biên tập đã rút gọn phần mô tả cho **Bài Học Còn Thiếu**, **Đam Mê Ẩn** và **Số Cầu Nối**; lược bớt câu lặp ở phần tóm tắt lời thường (vẫn giữ ghi chú Số Chủ trên từng ý và bỏ cách diễn đạt mang nghĩa "tiên đoán" ở gợi ý chu kỳ); đồng thời gắn nhãn trường phái tiếng Việt rõ ràng (*Pytago* ghi chú rõ công thức Decoz riêng so với nền Balliett ~1908; *Chaldean* theo tư liệu Cheiro 1926 phạm vi công cộng chỉ áp cho các số tính từ tên, còn Đường Đời và Chu kỳ giữ hệ Pytago).
+- **Lý do vẫn còn độ trùng nền của 6 số cốt lõi:** sáu số này đều rút **có lặp lại** từ tập 1–9 (đôi khi kèm 11/22/33); trên 9 hồ sơ mẫu (mỗi hồ sơ có 3–6 số khác nhau), mức trùng lặp thuần giữa hai tập giá trị đã là **0,3345** (cao nhất 0,6667).
+- **Chi tiết mức trùng từ ngữ của 13 mục đọc (nhóm 9 tên khác nhau):** Số Thái Độ 0,1343 (cao nhất 0,1719) · Năm Cá Nhân 0,1343 (cao nhất 0,1719) · Số Ngày Sinh 0,1401 (cao nhất 0,1846) · Số Đường Đời 0,1487 (cao nhất 0,1846) · Đam Mê Ẩn 0,1963 (cao nhất 1,0) · Số Biểu Đạt (Sứ Mệnh) 0,2120 (cao nhất 1,0) · Số Trưởng Thành 0,2122 (cao nhất 1,0) · Số Linh Hồn 0,2172 (cao nhất 1,0) · Số Nhân Cách 0,2340 (cao nhất 1,0) · Nợ Nghiệp 0,2710 (cao nhất 0,9512) · Bài Học Còn Thiếu 0,3625 (cao nhất 0,7778) · Tóm tắt lời thường 0,5764 (cao nhất 0,7801) · **Số Cầu Nối 0,7593 (cao nhất 1,0)** *(6 mục đạt mức cao nhất 1,0 khi hai hồ sơ trùng đúng cùng 1 con số; riêng Số Cầu Nối trên cùng một tên tăng từ 0,5934 lên 0,6603 vì bản rút gọn lược bớt từ mô tả riêng nhưng vẫn giữ phần tên tiếng Việt lặp lại)*.
 
 > *Bản quyền:* Tư liệu nền phạm vi công cộng (*Balliett ~1908* & *Cheiro 1926*); công thức Decoz hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, không dùng mô hình ngôn ngữ trả phí.
