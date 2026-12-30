@@ -35,7 +35,7 @@
 | 清靈 | 清醒靈動 | Thanh linh | Tâm trí sáng suốt, linh hoạt và phản ứng điềm đạm trước tình huống mới. |
 
 ## 3. Ma Y Thần Tướng — Ngũ Pháp: Trọng Thần và Thanh Âm
-- **Nguyên đề:** `麻衣神相・五法` · **Nguồn đối chiếu:** [https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md](https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md)
+- **Nguyên đề:** `麻衣神相・五法` · **Nguồn đối chiếu:** [https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md](https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md)
 - **Nguyên văn trích dẫn:**
 
 > 上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。
@@ -93,3 +93,33 @@
 |---|---|---|---|
 | 知性知心 | 由表察內自省 | Tri tính tri tâm | Mượn quan sát bên ngoài như tấm gương để soi lại tính khí và nội tâm. |
 | 水鏡集 | 宋明相學古本 | Thủy Kính Tập | Bản khắc cổ hợp biên Ma Y, hiện lưu trữ bản quét công cộng trên Wikimedia Commons. |
+
+## 7. Ma Y Thần Tướng — Luận Khí Sắc theo 24 tiết khí
+- **Nguyên đề:** `麻衣神相・論氣色` · **Nguồn đối chiếu:** [https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md](https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md)
+- **Nguyên văn trích dẫn:**
+
+> 气色半月一换，交一节气，子时既变矣。
+
+- **Giải nghĩa tổng quan:** Ma Y nhắc khí sắc luôn đổi theo nhịp 24 tiết khí nửa tháng một lần chứ không đứng yên cả đời. Đây là điểm nối trực tiếp giữa quan sát hiện tại với lịch tiết khí trong Bát Tự và Đông Y vận khí, khẳng định không thể lấy một tấm ảnh cũ để đoán xu hướng dài hạn.
+- **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
+
+### Từ điển 4 cột
+| Cổ văn | Bình giải gốc | Hán Việt | Giải nghĩa hiện đại |
+|---|---|---|---|
+| 節氣 | 四時氣候節點 | Tiết khí | 24 mốc chuyển mùa trong năm âm dương lịch Đông Á. |
+| 真氣色 | 安靜潤澤之色 | Chân khí sắc | Vẻ tươi tỉnh tự nhiên khi nghỉ ngơi đủ, phân biệt với sắc tạm do ánh đèn. |
+
+## 8. Thái Thanh Thần Giám — Khí hòa thần định & tầng ẩn của Thần
+- **Nguyên đề:** `太清神鑑・卷一・氣和神定` · **Nguồn đối chiếu:** [https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md](https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md)
+- **Nguyên văn trích dẫn:**
+
+> 肉隐骨中骨隐体，色隐神中神隐眸。
+
+- **Giải nghĩa tổng quan:** Câu thơ cổ khái quát trọn vẹn trật tự sâu dần từ ngoài vào trong: sắc da ẩn trong thần thái, thần thái lắng sâu trong ánh mắt. Người giữ được khí hòa, thần định bền bỉ thì phong thái ổn định đáng tin hơn vẻ ngoài chớp nhoáng.
+- **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
+
+### Từ điển 4 cột
+| Cổ văn | Bình giải gốc | Hán Việt | Giải nghĩa hiện đại |
+|---|---|---|---|
+| 氣和神定 | 氣息平和神態穩 | Khí hòa thần định | Hơi thở điều hòa và tâm trí vững vàng tạo sự tin cậy lâu dài. |
+| 神隱眸 | 精神蘊含於眼 | Thần ẩn mâu | Nội lực tĩnh tại thể hiện tự nhiên trong ánh mắt điềm đạm. |

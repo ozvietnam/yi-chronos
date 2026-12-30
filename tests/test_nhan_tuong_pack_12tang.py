@@ -21,12 +21,12 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
     monos = data["monographs"]
     cards = data["rule_cards"]
     assert data["pack_id"] == "pack_nhan_tuong_hoc"
-    assert len(monos) == 17
-    assert len(cards) == 17
+    assert len(monos) == 19
+    assert len(cards) == 19
 
     my_slugs = {m["slug"] for m in monos}
     my_cards = {c["card_id"] for c in cards}
-    assert len(my_slugs) == 17 and len(my_cards) == 17
+    assert len(my_slugs) == 19 and len(my_cards) == 19
 
     for pack in load_diamond_packs():
         if pack["_source_file"] == PACK_PATH.name:
@@ -40,6 +40,10 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
         blob = json.dumps(m, ensure_ascii=False)
         assert "Hình < Khí < Thần < Tâm" in blob
         assert "PII" in blob or "sinh trắc" in blob
+        for field in ("title_vi", "summary_vi", "epistemic_stop_boundary_vi"):
+            val = str(m.get(field) or "")
+            for bad in ("t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-"):
+                assert bad not in val, f"{m['slug']}.{field} còn lọt {bad!r}"
 
 
 def test_hai_bo_sach_phuc_dung_day_du():

@@ -349,7 +349,7 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
     assert "<table>" not in not_table
 
 
-def test_all_three_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
+def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
     forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
     for slug in (
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu",

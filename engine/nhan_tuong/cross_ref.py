@@ -10,9 +10,9 @@ from typing import Any
 from engine.nhan_tuong.schemas import T0ProfileRef
 from engine.yi_wiki.strata12 import route_progressive_reading
 
-# Chủ đích nạp đúng 18 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
+# Chủ đích nạp đúng 20 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
 # - diamond_tnow_nhan_tuong_hoc.json (1 thẻ: than_khi_on_dinh)
-# - pack_nhan_tuong_hoc.json (17 thẻ: Băng Giám 7 thiên, Tâm Tướng, Tuân Tử, Nhân Luân, Ma Y 3 thiên, Toàn Biên, Thái Thanh & Thủy Kính Tập, Cheiro, Galton)
+# - pack_nhan_tuong_hoc.json (19 thẻ: Băng Giám 7 thiên, Tâm Tướng, Tuân Tử, Nhân Luân, Ma Y 4 thiên, Toàn Biên, Thái Thanh 2 thiên & Thủy Kính Tập, Cheiro, Galton)
 # (10 thẻ của pack_hien_truong_tnow.json dùng bộ cờ AST riêng trong engine/yi_wiki/chart_facts_tnow.py.)
 _PACK_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
 _DIAMOND_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "diamond_tnow_nhan_tuong_hoc.json"
@@ -173,6 +173,8 @@ _CLASSIC_FRIENDLY_META: dict[str, tuple[str, str]] = {
     "card-nt-mayi-ngu-phap-01": ("Ma Y Thần Tướng · Ngũ Pháp & Thanh Âm", "Trọng tâm quan sát dồn vào ánh mắt (Thần) và giọng nói sáng rõ (Thanh âm), tránh soi vụn vặt."),
     "card-nt-sxqb-tam-tien-01": ("Thần Tướng Toàn Biên · Tâm ở trước Hình", "Trần Đồ Nam khẳng định 'có tâm không tướng, tướng theo tâm sinh': tu dưỡng thói quen chuyển hóa thần thái."),
     "card-nt-tqsj-hinh-tinh-01": ("Thái Thanh Thần Giám & Thủy Kính Tập", "Mượn quan sát hình dáng làm gương hiểu tính khí và nội tâm, không dùng để phán định mệnh cố định."),
+    "card-nt-mayi-khi-sac-24-01": ("Ma Y Thần Tướng · Khí sắc theo 24 tiết khí", "Sắc diện biến chuyển nửa tháng một lần theo nhịp mùa và giấc ngủ, nối liền với lịch tiết khí Đông Á."),
+    "card-nt-tqsj-khi-hoa-01": ("Thái Thanh Thần Giám · Khí hòa thần định", "Sắc ẩn trong thần, thần lắng trong ánh mắt điềm đạm — giữ nhịp sống ổn định quý hơn vẻ ngoài nhất thời."),
 }
 
 
