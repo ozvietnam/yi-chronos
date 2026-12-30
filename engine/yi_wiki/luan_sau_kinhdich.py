@@ -417,7 +417,8 @@ _INTERNAL_LINE_RE = re.compile(
     r"Áp\s+dụng\s+debug|Áp\s+dụng\s+listener|"
     r"Áp\s+dụng\s+modern|newbie\s+engineer|co-founder|\bfounder\b|\bCEO\b|"
     r"bug\s+(?:recurring|nhỏ|fix\s+delay)|open\s+source|family-business|"
-    r"series\s+f|crisis\s+comms|vc\s+seed)",
+    r"series\s+f|crisis\s+comms|vc\s+seed|\bengineer(?:ing)?\b|code\s+review|"
+    r"critic\s+agent|security\s+audit|on-call|\bC-level\b|\bSLA\b)",
     re.I,
 )
 
@@ -507,6 +508,8 @@ def _clean_public_hexagram_markdown(body: str) -> str:
         if _INTERNAL_LINE_RE.search(raw_line):
             # Giữ câu sạch cùng dòng nếu là câu bình có dính chú thích ngắn cuối dòng
             raw_s = raw_line.strip()
+            if re.match(r"^(?:→|->|[-*]\s*→?)\s*\*\*Áp\s+dụng\b", raw_s, flags=re.I) or re.match(r"^[-*]\s+(?:Engineer|Founder|CEO|Co-founder|Bug\s+|Engineering)", raw_s, flags=re.I):
+                continue
             if re.search(r"[-—–]\s*như\s+privacy\s+incident.*$", raw_s, flags=re.I):
                 cleaned_s = re.sub(r"\s*[-—–]\s*như\s+privacy\s+incident[^.]*\.?", ".", raw_s, flags=re.I)
                 parts_c = [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned_s) if p.strip()]
