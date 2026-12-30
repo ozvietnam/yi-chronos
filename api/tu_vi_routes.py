@@ -36,12 +36,18 @@ _SAFETY_PUBLIC_RAW_FIELDS = ("key_phrase_hv", "key_phrase_zh")
 
 def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> datetime:
     try:
-        return datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (ValueError, OverflowError):
         raise HTTPException(
             status_code=422,
             detail=f"{field_name} không đúng định dạng ISO 8601 (ví dụ: 1990-05-15T10:30:00).",
         )
+    if not (1850 <= dt.year <= 2149):
+        raise HTTPException(
+            status_code=422,
+            detail=f"{field_name} phải nằm trong khoảng năm 1850–2149.",
+        )
+    return dt
 
 
 def _public_safety_pattern(pattern: dict) -> dict:
