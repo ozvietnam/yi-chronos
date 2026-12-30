@@ -55,7 +55,7 @@ def test_ky_mon_phi_dieu_thanh_long_and_da_thanh_note():
     # Ghi chú đa thanh ADR-0002 về 39,35% chabu vs zhirun.
     st = km_cast.cast(2024, 5, 10, 14, 0, method="chabu")
     assert "39,35%" in st["da_thanh_ghi_chu"]
-    assert "chabu" in st["da_thanh_ghi_chu"] and "zhirun" in st["da_thanh_ghi_chu"]
+    assert "Sách Bổ" in st["da_thanh_ghi_chu"] and "Đặt Nhuận" in st["da_thanh_ghi_chu"]
 
 
 def test_ky_mon_personal_reading_zero_1988_leak_over_200_charts():
