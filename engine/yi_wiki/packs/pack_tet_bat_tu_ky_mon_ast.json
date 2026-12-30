@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_tet_bat_tu_ky_mon_ast",
+  "work_package_id": "TET-2027-DOT-4",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Gói Thẻ AST Chuyển Vận Lập Xuân (Bát Tự & Kỳ Môn) — Đợt 4 Tết Đinh Mùi 2027",
+  "epistemic_framing_vi": "100% PUBLIC-DOMAIN, đọc theo xác suất tham chiếu ADR-0002 và hợp đồng ADR-0042 (KHÔNG tự ý đổi dụng thần). Toàn bộ 4 trích dẫn và CTS URN tái dùng nguyên văn từ pack_bat_tu.json / pack_bien_chung_chiem_su_mo_rong.json đã kiểm chứng offset. Các khoá chart_facts có thật gồm tmth_balance_check, has_branch_clash_pair, clash_same_pillar_root (Bát Tự) và duong_am ('Dương Cục'/'Âm Cục'), has_tuan_khong, cach_cuc_count (Kỳ Môn); các khoá tet_2027_*_context, chi_ra_soat_du_kien, mon_vo_khi_hoac_buc là cờ ngữ cảnh tường minh do người gọi truyền để tránh bắn trùng thẻ nền. Không sửa base_rate_empirical.json ở nhánh này để tránh xung đột gộp với Đợt 2 (đồng bộ sau khi gộp main).",
+  "monographs": [],
+  "rule_cards": [
+    {
+      "card_id": "card-tet27-bt-lap-xuan-tiet-khi",
+      "monograph_slug": "bat-tu-nhat-chu-nguyet-lenh-trung-hoa",
+      "school": "bat_tu",
+      "source_rule_id": "tet27-bt-01",
+      "source_wave": "W07_TET_2027",
+      "cts_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p2:8786-8819",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%BA%8C",
+      "source_quote_zh": "循环无端，周而复始，造物大体与人相似，循环十二宫亦若人世轮回也。",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "tmth_balance_check", "value": true },
+          { "op": "EQ", "field": "tet_2027_lap_xuan_context", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "GTE",
+        "field": "self_party_pct",
+        "value": 80
+      },
+      "primary_statement_vi": "Chu kỳ 12 tháng/cung vận hành nối tiếp không đứt đoạn: mốc đổi trụ năm Bát Tự luôn bám giờ giao tiết Lập Xuân (2027-02-04 08:46 +07:00, tức 01:46 UTC / 09:46 +08:00 theo sxtwl jq=3 và đối chiếu DE440s 314,99979°→315,00049°), sớm hơn Mùng 1 Tết âm lịch Đinh Mùi (2027-02-06); xét cân bằng phải dùng đúng Nguyệt lệnh tiết khí.",
+      "reversed_statement_vi": "Khi tỷ lệ phe mình đạt cực biên (>= 80%) quanh mốc chuyển tiết: giữ cảnh báo ADR-0042 — KHÔNG tự ý đổi dụng thần đã tính của máy chủ chỉ dựa trên điểm số một chiều; phải nêu song song hai cách đọc.",
+      "why_root_vi": "Bám chu kỳ thiên văn tuần hoàn 12 cung / tiết khí (ROOT_CYCLE, DONG_DANG) và giữ ranh giới ADR-0042.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tet27-bt-01-base",
+          "label_vi": "Chuyển tiết Lập Xuân vùng cân bằng (< 80%)",
+          "facts": { "tmth_balance_check": true, "tet_2027_lap_xuan_context": true, "self_party_pct": 52 },
+          "expect_reversed": false
+        },
+        {
+          "id": "tet27-bt-01-rev",
+          "label_vi": "Ngưỡng cực biên (>= 80%, ADR-0042)",
+          "facts": { "tmth_balance_check": true, "tet_2027_lap_xuan_context": true, "self_party_pct": 84 },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tet27-bt-xung-nhat-nguyet-khai-van",
+      "monograph_slug": "bat-tu-mau-thin-mau-tuat-nguyen-hoi",
+      "school": "bat_tu",
+      "source_rule_id": "tet27-bt-02",
+      "source_wave": "W07_TET_2027",
+      "cts_urn": "urn:yi:wikisource:tam-menh-thong-hoi:p1:13644-13664",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%2F%E5%8D%B7%E4%B8%80",
+      "source_quote_zh": "戊辰、戊戌不为冲，土得正位，干守元会也。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "has_branch_clash_pair", "value": true },
+          { "op": "EQ", "field": "tet_2027_dinh_mui_context", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "clash_same_pillar_root",
+        "value": true
+      },
+      "primary_statement_vi": "Trong bối cảnh chuyển sang năm Đinh Mùi (2027), cặp địa chi Lục Xung (như Mùi–Sửu) chỉ phản ánh tín hiệu điều chỉnh nhịp kế hoạch và đổi pha vận động, không phải nhãn xấu tuyệt đối.",
+      "reversed_statement_vi": "Theo Tam Mệnh Thông Hội, hai trụ Thổ đồng thiên can giữ chính vị (Mậu Thìn–Mậu Tuất) không luận là phá gốc; trong mọi trường hợp KHÔNG tự ý đổi dụng thần khi chưa rà toàn cục (ADR-0042).",
+      "why_root_vi": "Kiểm chứng nền gốc trước khi luận xung trong ngữ cảnh năm mới (ROOT_FIVE_PHASES, KHAC_TA).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tet27-bt-02-base",
+          "label_vi": "Lục xung thông thường năm Đinh Mùi",
+          "facts": { "has_branch_clash_pair": true, "tet_2027_dinh_mui_context": true, "clash_same_pillar_root": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "tet27-bt-02-rev",
+          "label_vi": "Đồng can chính vị Thổ (Mậu Thìn–Mậu Tuất)",
+          "facts": { "has_branch_clash_pair": true, "tet_2027_dinh_mui_context": true, "clash_same_pillar_root": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tet27-km-khong-vong-xuat-hanh",
+      "monograph_slug": "ky-mon-khong-vong-dich-ma",
+      "school": "ky_mon",
+      "source_rule_id": "tet27-km-01",
+      "source_wave": "W07_TET_2027",
+      "cts_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:822-838",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+      "source_quote_zh": "五不遇時龍不精，號為日月損光明。",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "duong_am", "value": "Dương Cục" },
+          { "op": "EQ", "field": "has_tuan_khong", "value": true },
+          { "op": "EQ", "field": "tet_2027_xuat_hanh_context", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "chi_ra_soat_du_kien",
+        "value": true
+      },
+      "primary_statement_vi": "Khi lập bàn Kỳ Môn Dương Cục dịp xuất hành đầu xuân có Tuần Không, nên kiểm chéo thêm điều kiện Ngũ Bất Ngộ Thời (nền 35/360 ≈ 9,72% bàn năm theo Yên Ba Điếu Tẩu Ca): đây là tín hiệu dễ lệch thông tin, tránh chốt cam kết gấp.",
+      "reversed_statement_vi": "Nếu khung giờ này chỉ dùng để rà soát nội bộ, chuẩn bị lộ trình và kiểm chứng dữ kiện thay vì xuất chi hay ký gấp thì mức rủi ro sai lệch giảm đáng kể.",
+      "why_root_vi": "Kết hợp cờ thật chart_facts_tq_tnow (duong_am='Dương Cục', has_tuan_khong) với nhắc kiểm Ngũ Bất Ngộ Thời (ROOT_D12_MOD60, KHAC_TA).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tet27-km-01-base",
+          "label_vi": "Dương Cục xuất hành có Tuần Không khi chốt gấp",
+          "facts": { "duong_am": "Dương Cục", "has_tuan_khong": true, "tet_2027_xuat_hanh_context": true, "chi_ra_soat_du_kien": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "tet27-km-01-rev",
+          "label_vi": "Chuyển sang rà soát nội bộ",
+          "facts": { "duong_am": "Dương Cục", "has_tuan_khong": true, "tet_2027_xuat_hanh_context": true, "chi_ra_soat_du_kien": true },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tet27-km-tam-cat-cua-xuat-hanh",
+      "monograph_slug": "ky-mon-bat-mon-tam-cat-tu-kinh",
+      "school": "ky_mon",
+      "source_rule_id": "tet27-km-02",
+      "source_wave": "W07_TET_2027",
+      "cts_urn": "urn:yi:wikisource:ky-mon-don-giap-co:p1:1618-1634",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E7%85%99%E6%B3%A2%E9%87%A3%E5%8F%9F%E6%AD%8C",
+      "source_quote_zh": "小凶無氣變為吉，大凶無氣卻平平。",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "when_ast": {
+        "op": "ALL",
+        "args": [
+          { "op": "EQ", "field": "duong_am", "value": "Dương Cục" },
+          { "op": "GTE", "field": "cach_cuc_count", "value": 1 },
+          { "op": "EQ", "field": "tet_2027_khai_truong_context", "value": true }
+        ]
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "mon_vo_khi_hoac_buc",
+        "value": true
+      },
+      "primary_statement_vi": "Khi bàn Dương Cục khai trương đầu năm có cách cục hình thành (cach_cuc_count >= 1), cần xét khí mùa thực tế theo Yên Ba Điếu Tẩu Ca thay vì nhìn nhãn cửa: ngay cả cửa hung nhỏ gặp suy khí cũng chuyển bình ổn, không quá cứng nhắc tránh giờ vì tên gọi bề mặt.",
+      "reversed_statement_vi": "Ngược lại, dù rơi vào Tam Cát Môn (nền 132/360 ≈ 36,67%) nhưng cung cửa lại gặp vô khí hoặc Môn Bức (môn khắc cung) thì lợi thế bề mặt suy giảm rõ rệt.",
+      "why_root_vi": "Hiệu lực Bát Môn phụ thuộc mùa lệnh ngũ hành trên bàn thật (duong_am, cach_cuc_count; ROOT_FIVE_PHASES, SINH_TA).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tet27-km-02-base",
+          "label_vi": "Dương Cục khai trương có cách cục, xét khí mùa",
+          "facts": { "duong_am": "Dương Cục", "cach_cuc_count": 1, "tet_2027_khai_truong_context": true, "mon_vo_khi_hoac_buc": false },
+          "expect_reversed": false
+        },
+        {
+          "id": "tet27-km-02-rev",
+          "label_vi": "Cửa gặp vô khí hoặc Môn Bức",
+          "facts": { "duong_am": "Dương Cục", "cach_cuc_count": 1, "tet_2027_khai_truong_context": true, "mon_vo_khi_hoac_buc": true },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}
