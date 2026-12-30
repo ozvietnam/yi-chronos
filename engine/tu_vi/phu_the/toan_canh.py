@@ -21,7 +21,7 @@ PHASE 5 — Lục thân (Huynh/Phụ/Tật/Điền):
   Q23: Liêm Trinh Hóa Kỵ ở Huynh Đệ + Phá Quân ở Phu Thê → bất hòa anh em
   Q24: Cự Môn ở Phụ Mẫu + Phu Thê → bất hòa thân gia
   Q25: Vũ Khúc Hóa Kỵ ở Điền Trạch + Phu Thê → tổ ấm + hôn nhân cùng phá
-  Q26: Sát tinh nặng ở Tật Ách (Bạch Hổ + Phi Xà + Đà La...) → cảnh báo sức khỏe bạn đời
+  Q26: Sát tinh nặng ở Tật Ách (Bạch Hổ + Đà La/Kình/Linh...) → cảnh báo sức khỏe bạn đời
   Q27: Meta — đếm tổng số cảnh báo + điểm cát toàn bộ 27 quy luật
 
 Source: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi) — section 5.x + 3.x
@@ -489,11 +489,17 @@ def _Q25_vu_khuc_ki_dien_trach(la_so: dict) -> dict[str, Any]:
 def _Q26_sat_tat_ach_phu_the(la_so: dict) -> dict[str, Any]:
     """Q26: Sát tinh nặng ở Tật Ách → cảnh báo sức khỏe bạn đời.
 
-    Sách: Bạch Hổ + Phi Xà + Đà La cùng ở Tật Ách → bạn đời nhiều bệnh.
+    Sách: Bạch Hổ + Đà La (cùng nhóm sát tinh) ở Tật Ách → bạn đời nhiều bệnh.
+    Lưu ý: 'Phi Xà' thuộc Lục Hào (Lục Thần), không phải sao Tử Vi nên bỏ khỏi tập lọc.
     """
     tat_stars = _stars_at_named_palace(la_so, "Tật Ách")
-    all_tat = set(tat_stars["phu_tinh"] + tat_stars["sat_tinh"] + tat_stars["sao_q2"])
-    BAD = {"Bạch Hổ", "Phi Xà", "Đà La", "Kình Dương", "Linh Tinh"}
+    all_tat = set(
+        tat_stars["phu_tinh"]
+        + tat_stars["sat_tinh"]
+        + tat_stars["sao_q2"]
+        + tat_stars.get("thai_tue_belt", [])
+    )
+    BAD = {"Bạch Hổ", "Đà La", "Kình Dương", "Linh Tinh"}
     found = all_tat & BAD
 
     detected = len(found) >= 2

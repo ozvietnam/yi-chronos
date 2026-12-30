@@ -1,0 +1,19 @@
+{
+  "book_id": "kinh-dich-tham-dong-khe-nguyen-ban-pd",
+  "title_vi": "Chu Dịch Tham Đồng Khế — Dịch Lý, Nạp Giáp & Nguyệt Tướng (35 Chương)",
+  "title_orig": "周易參同契 (三十五章)",
+  "author": "Ngụy Bá Dương (Đông Hán)",
+  "year": "Đông Hán",
+  "school": "chu_dich",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E5%8F%83%E5%90%8C%E5%A5%91",
+  "extractor": "lop_chu",
+  "pages": 35,
+  "total_pages": 35,
+  "page_range": [
+    1,
+    35
+  ]
+}

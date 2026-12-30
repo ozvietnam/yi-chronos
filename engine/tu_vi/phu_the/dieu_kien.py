@@ -39,7 +39,7 @@ THIEN_HINH = "Thiên Hình"
 ALWAYS_APPLY: set[str] = {
     "to_hop", "phan_loai", "tinh_chat", "co_ban", "y_nghia",
     "cung_menh", "cung_han_ung_nghiem", "tuoi_tac",
-    "khuyen", "khuyen_tuoi", "case_founder",
+    "khuyen", "khuyen_tuoi",
     "ham_muon_vat_chat", "duc_tinh",
     "doc_toa", "doi_cung", "diem_chot",
     "tai_hon", "khong_nen_tai_hon",
@@ -479,7 +479,7 @@ def check_condition(
 
     # ─── tuoi-tac / khuyen — non-conditional ─────────────────
     if key in ("khuyen", "khuyen_tuoi", "tuoi_tac", "tinh_chat", "y_nghia",
-               "case_founder", "cung_han_ung_nghiem"):
+               "cung_han_ung_nghiem"):
         return True, "luôn áp dụng"
 
     # ─── đặc thù vị trí ──────────────────────────────────────
@@ -635,7 +635,6 @@ _LABEL_MAP = {
     "tuoi_tac": "Tuổi tác",
     "khuyen": "Lời khuyên",
     "khuyen_tuoi": "Khuyên tuổi tác",
-    "case_founder": "Áp dụng riêng lá số",
     "doc_toa": "Độc tọa",
     "doi_cung": "Đối cung",
     "tai_hon": "Khi tái hôn",

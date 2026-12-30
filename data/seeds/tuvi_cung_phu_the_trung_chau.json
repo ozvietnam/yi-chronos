@@ -59,7 +59,7 @@
           "to_hop": "Tử Vi + Tham Lang",
           "phan_loai": "Phải phân biệt: 'ham muốn vật chất' VS 'dục tình'",
           "ham_muon_vat_chat": "Bạn đời có chí tiến thủ",
-          "duc_tinh": "Trước hôn nhân sóng gió + sau kết hôn dễ ngoại tình",
+          "duc_tinh": "Trước hôn nhân dễ có sóng gió; sách cổ nhắc lưu ý giữ ranh giới và sự chung thủy sau kết hôn",
           "voi_xuong_khuc": "Phần nhiều thành hôn giản dị, ít nghi lễ cầu kỳ nhưng giữ được sự gắn bó bền lâu",
           "voi_liem_trinh_hoa_loc": "Bạn đời không lo cho gia đình",
           "voi_liem_trinh_hoa_ki": "Bạn đời thông minh nhưng dễ thất chí, ưa tìm cảm giác kích thích",
@@ -68,7 +68,7 @@
         "thin_tuat": {
           "to_hop": "Tử Vi + Thiên Tướng",
           "tuoi_tac": "Nam nên lấy vợ nhỏ tuổi (chênh tối đa 12); Nữ nên lấy chồng lớn tuổi (8-12 tuổi)",
-          "vo_tinh": "Nếu thuộc 'vô tình' → vợ chồng phải chênh lệch tuổi mới bù đắp, không thì sinh ly",
+          "vo_tinh": "Nếu thuộc 'vô tình', sách cổ gợi ý độ tuổi hoặc tính cách bù trừ để hạn chế xa cách",
           "huu_tinh": "Tả-Hữu + cát tinh → phu xướng phụ tùy, sáng lập sự nghiệp"
         },
         "ty_hoi": {
@@ -119,7 +119,7 @@
         },
         "thin_tuat": {
           "to_hop": "Thiên Cơ + Thiên Lương",
-          "co_ban": "Kết hôn muộn / trước có sóng gió, nếu không sinh ly",
+          "co_ban": "Sách cổ nghiêng về kết hôn muộn hoặc trải qua thử thách trước để giảm nguy cơ xa cách",
           "voi_cat_tinh": "Vợ chồng nên chênh tuổi mới đến bạc đầu"
         },
         "ty_hoi": {
@@ -140,7 +140,7 @@
           "co_ban": "Bạn đời tính soi bói, bới móc; thêm Hỏa/Linh càng nặng",
           "voi_khong_kiep": "Kết hôn muộn / hôn ước khó kết hợp",
           "thai_duong_hoa_ki": "Sách cổ lưu ý hôn nhân dễ nhiều trắc trở hoặc phải tự lập sớm (nếu sinh ban đêm cần lưu tâm hơn)",
-          "ban_dem_sinh_nu_menh_hoa_ki": "Hôn nhân bất lợi, sinh ly hoặc rắc rối tình cảm",
+          "ban_dem_sinh_nu_menh_hoa_ki": "Hôn nhân cần lưu ý thử thách, dễ xa cách hoặc vướng rắc rối tình cảm",
           "nam_30+": "Dễ thay lòng đổi dạ (sinh ban đêm càng nặng)"
         },
         "ngo": {
@@ -177,7 +177,7 @@
           "doi_cung": "Thái Âm",
           "co_ban": "Trước hôn nhân sóng gió, bạn cũ gặp lại rồi lấy nhau",
           "thin_voi_cu_mon_hoa_ki": "Sách cổ lưu ý dễ phát sinh xa cách, cần khéo léo giữ gìn giao tiếp",
-          "tuat_voi_cu_mon_hoa_ki": "Bất lợi nghiêm trọng",
+          "tuat_voi_cu_mon_hoa_ki": "Cần đặc biệt cẩn trọng trong giao tiếp và kỳ vọng hôn nhân",
           "voi_hoa_loc_thin": "Có thể kết hôn người nước ngoài"
         },
         "ty_hoi": {
@@ -200,7 +200,7 @@
           "can_co_loc": "Mới chủ về hôn nhân hạnh phúc; hội Liêm Trinh Hóa Lộc mới tốt",
           "vu_khuc_hoa_loc_nam": "Vợ có năng lực giỏi hơn chồng → 'vợ đoạt quyền'",
           "vu_khuc_hoa_ki_nu": "Hôn nhân đứt đoạn (chồng bệnh / thay lòng)",
-          "vu_khuc_hoa_ki_nam": "Vợ chồng sinh ly",
+          "vu_khuc_hoa_ki_nam": "Vợ chồng dễ xa cách hoặc thiếu kết nối (sách cổ)",
           "voi_phu_ta": "Bị người đã có gia đình theo đuổi"
         },
         "suu_mui": {
@@ -372,7 +372,7 @@
       "vi_tri": {
         "mao_dau": {
           "mao_doi_thien_dong": "Cung Dậu tốt hơn — bạn đời có sự nghiệp riêng",
-          "mao_de_sinh_ly": "Cung Mão dễ sinh ly hoặc gặp ít xa nhiều",
+          "mao_de_sinh_ly": "Cung Mão (sách cổ) thường gặp cảnh ít gần nhiều xa, cần chủ động giữ gắn kết",
           "dau_+_thien_dong_hoa_ki_+_dao_hoa_+_sao_le": "Nữ có khuynh hướng đồng tính"
         },
         "thin_tuat": {
@@ -432,7 +432,7 @@
       "voi_kinh_+_thien_hinh_HOAC_hoa_kinh": "Sách cổ lưu ý dễ nảy sinh bất hòa, xa cách; thêm Hóa Kỵ tại đại hạn càng cần nhường nhịn và giữ gìn",
       "vi_tri": {
         "ty_ngo": {
-          "ta_huu_xuong_khuc_chia_ra_2_cung": "SINH LY (mỗi sao một cung Mệnh/Phu Thê)",
+          "ta_huu_xuong_khuc_chia_ra_2_cung": "Dễ xa cách / thiếu đồng nhịp (sách cổ, khi mỗi sao nằm riêng một cung Mệnh/Phu Thê)",
           "voi_cat_hoa_+_cat_tinh": "Nam: vợ thông tuệ xinh đẹp; Nữ: chồng sự nghiệp vững"
         },
         "thin_tuat": {
@@ -550,7 +550,7 @@
       "khong_che_doi_phuong": "Phá Quân ở Phu Thê — nam nữ đều khuynh hướng KHỐNG CHẾ bạn đời → gặp sát rất dễ chia lìa",
       "to_hop": {
         "tu_pha": "Tử-Phá: tuổi chênh nhiều mới tốt; vợ đoạt quyền chồng",
-        "lien_pha_+_sao_le_HOAC_sat": "Bất hòa; thêm đào hoa → ngoại tình",
+        "lien_pha_+_sao_le_HOAC_sat": "Dễ bất hòa; sách cổ nhắc nếu thêm đào hoa nên giữ ranh giới rõ ràng",
         "vu_pha_+_sat": "Hình khắc hoặc vợ chồng ở 2 nơi"
       },
       "vi_tri": {
