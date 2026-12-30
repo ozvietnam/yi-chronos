@@ -268,6 +268,7 @@ defineExpose({ openTask });
           <div class="m-overall">
             <span class="m-overall-label">{{ mResult.overall?.label }}</span>
             <p class="m-summary">{{ mResult.overall?.narrative }}</p>
+            <p v-if="mResult.overall?.base_rate_note" class="m-base-rate">{{ mResult.overall.base_rate_note }}</p>
           </div>
 
           <div class="m-layers">
@@ -569,6 +570,7 @@ defineExpose({ openTask });
 .m-closing { font-size: 0.875rem; color: var(--read-text-dim); line-height: 1.6; margin: 0.7rem 0 0.3rem; font-style: italic; }
 .m-paradigm { font-size: 0.8125rem; color: var(--read-text-dim); line-height: 1.5; margin: 0.3rem 0 0; }
 .m-summary { font-size: 0.9rem; color: var(--read-text); padding: 0.3rem 0 0.2rem; line-height: 1.6; }
+.m-base-rate { font-size: 0.8125rem; color: var(--read-text-dim); margin: 0.25rem 0 0; line-height: 1.5; }
 
 .m-layers { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.65rem 0; }
 .m-layer {
