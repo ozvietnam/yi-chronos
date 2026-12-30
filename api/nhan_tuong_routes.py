@@ -43,6 +43,13 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 _PACK_PATH = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
 _SVG_DIR = _REPO_ROOT / "docs" / "nghien-cuu-nhan-tuong" / "hinh"
 
+
+def _resolve_svg_dir() -> Path:
+    embedded = _REPO_ROOT / "embedded_data" / "nhan_tuong_svg"
+    if embedded.is_dir() and any(embedded.glob("*.svg")):
+        return embedded
+    return _SVG_DIR
+
 _MAX_MULTIPART_BYTES = 3 * MAX_IMAGE_BYTES + 256 * 1024  # 3 ảnh × 5 MB + overhead header/JSON
 _MAX_PAYLOAD_JSON_BYTES = 64 * 1024
 _BOUNDARY_RE = re.compile(r'boundary=(?:"([^"]+)"|([^;\s]+))', re.IGNORECASE)
@@ -183,7 +190,7 @@ def nhan_tuong_svg(kind: str) -> RawResponse:
     fname = _SVG_ALLOWLIST.get(kind)
     if fname is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy sơ đồ giải phẫu yêu cầu.")
-    path = _SVG_DIR / fname
+    path = _resolve_svg_dir() / fname
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Tệp sơ đồ chưa sẵn sàng trên máy chủ.")
     return RawResponse(

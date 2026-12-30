@@ -58,9 +58,10 @@ data/tu_vi/oracle_cards/
 !data/than_so/master/
 !data/than_so/master/*.json
 
-# Viện Nhân Tướng Thực Chứng — ma trận 24 tiết khí Khí Sắc & kiểm định Đợt 6–8 (44 KB)
+# Viện Nhân Tướng Thực Chứng — ma trận 24 tiết khí Khí Sắc dùng lúc chạy (13 KB)
 !data/nhan_tuong/
-!data/nhan_tuong/*.json
+data/nhan_tuong/*
+!data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json
 
 # Docs (not needed in runtime image) — except citation markdown:
 # .md files trong skills/kinh-dich/ phải vào image cho RAG luận sâu
@@ -90,6 +91,12 @@ docs/nghien-cuu/*
 !docs/nghien-cuu/du-lieu-thi-diem/
 docs/nghien-cuu/du-lieu-thi-diem/*
 !docs/nghien-cuu/du-lieu-thi-diem/*.json
+# 4 sơ đồ giải phẫu SVG Nhân Tướng dùng trực tiếp ở /api/nhan-tuong/svg/{kind}
+!docs/nghien-cuu-nhan-tuong/
+docs/nghien-cuu-nhan-tuong/*
+!docs/nghien-cuu-nhan-tuong/hinh/
+docs/nghien-cuu-nhan-tuong/hinh/*
+!docs/nghien-cuu-nhan-tuong/hinh/*.svg
 **/*.md
 !README.md
 # Lời nhắc của sage, trọng tài và trợ lý: mã ĐỌC các tệp này lúc chạy. Thiếu dòng dưới thì máy chủ chạy với lời nhắc rỗng
