@@ -1,0 +1,249 @@
+{
+  "batch": "dot_50_doi_chieu_alias",
+  "star_aliases": {
+    "alias_count": 66,
+    "unique_casefold_count": 64,
+    "casefold_dups": 2,
+    "casefold_dup_pairs": [
+      {
+        "norm": "huyết tinh",
+        "keys": [
+          "Huyết tinh",
+          "huyết tinh"
+        ],
+        "targets": [
+          "that_sat"
+        ]
+      },
+      {
+        "norm": "khố tinh",
+        "keys": [
+          "Khố tinh",
+          "khố tinh"
+        ],
+        "targets": [
+          "thien_phu"
+        ]
+      }
+    ],
+    "empty_targets": [],
+    "unique_canonical_targets": 40,
+    "top_10_canonical_targets": [
+      {
+        "code": "tu_vi",
+        "aliases": 8
+      },
+      {
+        "code": "liem_trinh",
+        "aliases": 8
+      },
+      {
+        "code": "vu_khuc",
+        "aliases": 8
+      },
+      {
+        "code": "thien_phu",
+        "aliases": 7
+      },
+      {
+        "code": "that_sat",
+        "aliases": 7
+      },
+      {
+        "code": "tham_lang",
+        "aliases": 7
+      },
+      {
+        "code": "thien_tuong",
+        "aliases": 6
+      },
+      {
+        "code": "thai_duong",
+        "aliases": 5
+      },
+      {
+        "code": "thai_am",
+        "aliases": 5
+      },
+      {
+        "code": "cu_mon",
+        "aliases": 5
+      }
+    ],
+    "palace_alias_groups": 12,
+    "palace_alias_phrases": 44,
+    "bad_palace_keys": []
+  },
+  "alias_mining_report": {
+    "atoms_scanned": 9671,
+    "corpora_count": 5,
+    "definition_sentences_matched": 283,
+    "total_found": 85,
+    "type_counts": {
+      "concept": 63,
+      "palace": 4,
+      "star": 18
+    },
+    "zero_count_items": [],
+    "missing_atom_id": [],
+    "star_total": 18,
+    "star_matched_count": 15,
+    "star_missing_count": 3,
+    "star_matched": [
+      {
+        "alias": "Thiên Ất quý nhân",
+        "canonical": "Thiên Khôi + Thiên Việt (bộ Khôi Việt)",
+        "count": 8,
+        "atom_id": 4793,
+        "matched_key": "Thiên Ất quý nhân"
+      },
+      {
+        "alias": "Khố tinh",
+        "canonical": "Thiên Phủ",
+        "count": 2,
+        "atom_id": 3124,
+        "matched_key": "khố tinh"
+      },
+      {
+        "alias": "Ấn tinh / sao giữ ấn",
+        "canonical": "Thiên Tướng",
+        "count": 5,
+        "atom_id": 3125,
+        "matched_key": "Ấn tinh"
+      },
+      {
+        "alias": "Ám tinh",
+        "canonical": "Cự Môn",
+        "count": 14,
+        "atom_id": 2672,
+        "matched_key": "Ám tinh"
+      },
+      {
+        "alias": "Sao đào hoa chính",
+        "canonical": "Tham Lang",
+        "count": 5,
+        "atom_id": 1619,
+        "matched_key": "sao đào hoa chính"
+      },
+      {
+        "alias": "Sao đào hoa thứ",
+        "canonical": "Liêm Trinh",
+        "count": 9,
+        "atom_id": 1617,
+        "matched_key": "sao đào hoa thứ"
+      },
+      {
+        "alias": "Tù tinh / Chính trực quan / Đào hoa tinh",
+        "canonical": "Liêm Trinh (3 tên theo đặc tính trội)",
+        "count": 3,
+        "atom_id": 5705,
+        "matched_key": "Tù tinh"
+      },
+      {
+        "alias": "Sao giao tế",
+        "canonical": "Tham Lang",
+        "count": 2,
+        "atom_id": 150,
+        "matched_key": "sao giao tế"
+      },
+      {
+        "alias": "Sao tiền tài (tiển tài)",
+        "canonical": "Vũ Khúc",
+        "count": 26,
+        "atom_id": 578,
+        "matched_key": "sao tiền tài"
+      },
+      {
+        "alias": "Huyết tinh",
+        "canonical": "Thất Sát",
+        "count": 2,
+        "atom_id": 2828,
+        "matched_key": "huyết tinh"
+      },
+      {
+        "alias": "Dịch Mã",
+        "canonical": "Thiên Mã (tại cung Thân/Mệnh)",
+        "count": 1,
+        "atom_id": 4799,
+        "matched_key": "Dịch Mã"
+      },
+      {
+        "alias": "Kế Đô của phái yếu",
+        "canonical": "Hóa Kỵ (đối với nữ mệnh)",
+        "count": 1,
+        "atom_id": 4895,
+        "matched_key": "Kế Đô của phái yếu"
+      },
+      {
+        "alias": "Đệ nhất giải thần",
+        "canonical": "Hóa Khoa",
+        "count": 1,
+        "atom_id": 6686,
+        "matched_key": "Đệ nhất giải thần"
+      },
+      {
+        "alias": "Đài Các tinh",
+        "canonical": "Hoa Cái",
+        "count": 2,
+        "atom_id": 6709,
+        "matched_key": "Đài Các tinh"
+      },
+      {
+        "alias": "Ấm tinh (sao che chở)",
+        "canonical": "Thiên Lương",
+        "count": 8,
+        "atom_id": 3243,
+        "matched_key": "ấm tinh"
+      }
+    ],
+    "star_missing": [
+      {
+        "alias": "Không Vong (tên khác của Thiên Không)",
+        "canonical": "Thiên Không",
+        "count": 22,
+        "atom_id": 4821,
+        "matched_key": null
+      },
+      {
+        "alias": "Nam Đẩu chủ tinh",
+        "canonical": "Thiên Phủ (Bắc Đẩu chủ = Tử Vi, Trung Thiên chủ = Thái Dương)",
+        "count": 1,
+        "atom_id": 997,
+        "matched_key": null
+      },
+      {
+        "alias": "Sao giữ mạng sống và thêm phúc",
+        "canonical": "Thiên Đồng",
+        "count": 1,
+        "atom_id": 1097,
+        "matched_key": null
+      }
+    ],
+    "palace_items": [
+      {
+        "alias": "Thiên La Địa Võng",
+        "canonical": "Hai cung Thìn (Thiên La) và Tuất (Địa Võng)",
+        "count": 55,
+        "atom_id": 815
+      },
+      {
+        "alias": "Cung Giao Hữu",
+        "canonical": "Cung Nô Bộc (tên cũ)",
+        "count": 98,
+        "atom_id": 17052
+      },
+      {
+        "alias": "Cung cường",
+        "canonical": "Cung Sự Nghiệp (đối với nam mệnh, theo quan điểm cổ nhân)",
+        "count": 6,
+        "atom_id": 17157
+      },
+      {
+        "alias": "Tứ Mộ / Mộ Khố / Mộ cung",
+        "canonical": "Bốn cung Thìn, Tuất, Sửu, Mùi",
+        "count": 63,
+        "atom_id": 1062
+      }
+    ]
+  }
+}
