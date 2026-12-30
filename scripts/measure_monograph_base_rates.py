@@ -659,6 +659,7 @@ def _build_luc_hao_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, in
     c_hidden = 0
     c_hds = 0
     c_hdk = 0
+    c_static_day_clash = 0
     c_the_ung_sinh = 0
 
     for i in range(n):
@@ -725,6 +726,15 @@ def _build_luc_hao_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, in
         if has_k:
             c_hdk += 1
 
+        # Ám động / Nhật phá: ít nhất 1 hào TĨNH bị chi ngày xung trực diện
+        day_br = (lh.get("calendar_checks") or {}).get("day_branch")
+        if day_br and any(
+            (not ln.get("moving")) and (ln.get("branch"), day_br) in _LUC_XUNG_PAIRS
+            for ln in lines
+            if isinstance(ln, Mapping)
+        ):
+            c_static_day_clash += 1
+
         t_el = _elem_idx((lh.get("the_info") or {}).get("element"))
         u_el = _elem_idx((lh.get("ung_info") or {}).get("element"))
         if t_el is not None and u_el is not None and _elem_relation(u_el, t_el) in ("a_sinh_b", "ty_hoa"):
@@ -742,8 +752,8 @@ def _build_luc_hao_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, in
         "luc-hao-nguyet-pha-thuc-dien": (sp, c_mb, n, "Quẻ có ít nhất 1 hào Nguyệt phá"),
         "luc-hao-phuc-than-phi-than": (sp, c_hidden, n, "Quẻ phát sinh ứng viên Phục Thần ẩn dưới Phi Thần"),
         "luc-hao-doc-phat-luong-hien": (sp, c_mv1, n, "Tỷ lệ xuất hiện quẻ Độc phát (1 hào động)"),
-        "luc-hao-hoi-dau-sinh-khac": (sp, c_hds, n, "Quẻ có hào động hóa Hồi đầu sinh (đối chiếu najia_per_yao)"),
-        "luc-hao-nhap-mo-tam-mo": (sp, c_hdk, n, "Quẻ có hào động hóa Hồi đầu khắc (đối chiếu najia_per_yao)"),
+        "luc-hao-hoi-dau-sinh-khac": (sp, c_hdk, n, "Quẻ có hào động hóa Hồi đầu khắc (khớp chuyên khảo 卦變回頭剋, đối chiếu najia_per_yao)"),
+        "luc-hao-nhap-mo-tam-mo": (sp, c_static_day_clash, n, "Quẻ có ít nhất 1 hào tĩnh chịu Nhật xung (Ám động / Nhật phá — khớp 暗動與日破)"),
         "luc-hao-the-ung-gian-hao": (sp, c_the_ung_sinh, n, "Hào Ứng sinh trợ hoặc Tỷ hòa hào Thế"),
     }
     meta = {
@@ -764,8 +774,11 @@ def _build_ky_mon_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int
     start = datetime(2026, 1, 1, 0, 30)
     duong_cnt = 0
     chabu_diff = 0
-    has_cach = 0
-    has_tk_palace = 0
+    kich_hinh = 0
+    ngu_bat_ngo = 0
+    tam_cat_door = 0
+    than_thien_dia = 0
+    thien_vong_low = 0
     phuc_ngam = 0
     phan_ngam = 0
     mon_buc = 0
@@ -773,9 +786,10 @@ def _build_ky_mon_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int
     thuong_ng = 0
     ha_ng = 0
     noi_ban_fast = 0
-    ung_ky_tuan_khong = 0
     opp_cung = {"坎": "離", "離": "坎", "艮": "坤", "坤": "艮", "震": "兌", "兌": "震", "巽": "乾", "乾": "巽"}
     duong_palaces = {"坎", "艮", "震", "巽"}
+    kich_hinh_pairs = {("戊", "震"), ("己", "坤"), ("庚", "艮"), ("辛", "離"), ("壬", "巽"), ("癸", "巽")}
+    stem_idx = {s: idx for idx, s in enumerate(_STEMS)}
 
     for i in range(n):
         # Trải đều từ 2026-01-01 đến hết 2026-12-31 (8760 giờ / 360 bước)
@@ -792,23 +806,33 @@ def _build_ky_mon_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int
             thuong_ng += 1
         if "Hạ" in str(bc.get("nguyen") or ""):
             ha_ng += 1
-        cach = km.get("cach_cuc_detected") or []
-        if cach:
-            has_cach += 1
-        tk = km.get("tuan_khong") or {}
-        if any(bool(v) for v in tk.values()):
-            has_tk_palace += 1
 
-        # Trực phù / Trực sử thật (`tri_phu_tri_su` = {'tri_phu_tinh_cung': ['蓬','坤'], 'tri_su_mon_cung': ['休','兌']})
+        # Ngũ Bất Ngộ Thời thật: can giờ khắc can ngày cùng cực âm/dương (`(h_idx - d_idx) % 10 == 6`)
+        tt = km.get("tu_tru") or {}
+        d_can = ((tt.get("day") or {}).get("can") or {}).get("vn")
+        h_can = ((tt.get("hour") or {}).get("can") or {}).get("vn")
+        if d_can in stem_idx and h_can in stem_idx and ((stem_idx[h_can] - stem_idx[d_can]) % 10 == 6):
+            ngu_bat_ngo += 1
+
+        # Trực phù / Trực sử thật
         tp = km.get("tri_phu_tri_su") or {}
         tp_cung = (tp.get("tri_phu_tinh_cung") or ["", ""])[1] if isinstance(tp.get("tri_phu_tinh_cung"), list) else ""
+        ts_mon = (tp.get("tri_su_mon_cung") or ["", ""])[0] if isinstance(tp.get("tri_su_mon_cung"), list) else ""
         ts_cung = (tp.get("tri_su_mon_cung") or ["", ""])[1] if isinstance(tp.get("tri_su_mon_cung"), list) else ""
         if tp_cung in duong_palaces:
             noi_ban_fast += 1
-        if km.get("ma_tinh") and any(bool(v) for v in tk.values()):
-            ung_ky_tuan_khong += 1
+        if ts_mon in ("休", "生", "開"):
+            tam_cat_door += 1
 
-        # Môn Bức thật: hành của cửa (`ngu_hanh`) khắc hành của cung (`cung_ngu_hanh`) trong danh sách 8 cửa
+        # Bát thần: Cửu Thiên ('天') hoặc Cửu Địa ('地') đồng cung cửa Trực Sử
+        than_list = km.get("than") or []
+        if any(
+            isinstance(e, Mapping) and e.get("cung_zh") == ts_cung and e.get("than_zh") in ("天", "地")
+            for e in than_list
+        ):
+            than_thien_dia += 1
+
+        # Môn Bức thật: hành của cửa (`ngu_hanh`) khắc hành của cung (`cung_ngu_hanh`)
         mon_list = km.get("mon") or []
         if isinstance(mon_list, list):
             for entry in mon_list:
@@ -820,13 +844,18 @@ def _build_ky_mon_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int
                     mon_buc += 1
                     break
 
-        # Thiên bàn & Địa bàn thật (danh sách 9 dict có `cung_zh`, `can_zh`, `is_tam_ky`)
+        # Thiên bàn & Địa bàn thật
         tb_list = km.get("thien_ban") or []
         db_list = km.get("dia_ban") or []
         tb_map = {e.get("cung_zh"): e.get("can_zh") for e in tb_list if isinstance(e, Mapping) and e.get("cung_zh")}
         db_map = {e.get("cung_zh"): e.get("can_zh") for e in db_list if isinstance(e, Mapping) and e.get("cung_zh")}
         if any(e.get("is_tam_ky") and e.get("cung_zh") == ts_cung for e in tb_list if isinstance(e, Mapping)):
             ky_dac_su += 1
+        if any((e.get("can_zh"), e.get("cung_zh")) in kich_hinh_pairs for e in tb_list if isinstance(e, Mapping)):
+            kich_hinh += 1
+        # Thiên Võng đáy thấp (Quý '癸' đóng tại cung 1 Khảm '坎' hoặc 2 Khôn '坤': "一二網底有路蹤")
+        if any(e.get("can_zh") == "癸" and e.get("cung_zh") in ("坎", "坤") for e in tb_list if isinstance(e, Mapping)):
+            thien_vong_low += 1
         outer_cungs = tuple(opp_cung.keys())
         if tb_map and db_map:
             if sum(1 for c in outer_cungs if tb_map.get(c) and tb_map.get(c) == db_map.get(c)) >= 4:
@@ -843,12 +872,12 @@ def _build_ky_mon_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int
         # 8 chuyên khảo mở rộng Đợt 2 (ky_mon 4 → 12)
         "ky-mon-tam-ky-dac-su": (sp, ky_dac_su, n, "Tỷ lệ bàn có Tam Kỳ (Ất/Bính/Đinh) đồng cung cửa Trực Sử"),
         "ky-mon-cuu-tinh-phuc-phan-ngam": (sp, min(n, phuc_ngam + phan_ngam), n, "Tỷ lệ bàn xuất hiện Phục ngâm / Phản ngâm thiên–địa bàn"),
-        "ky-mon-bat-than-truc-phu-cuu-dia-thien": (sp, ha_ng, n, "Tỷ lệ bàn thuộc Hạ nguyên (pha khép chu kỳ 5 ngày)"),
-        "ky-mon-luc-nghi-kich-hinh": (sp, has_cach, n, "Tỷ lệ bàn kích hoạt ít nhất 1 cách cục đặc biệt (cach_cuc_detected)"),
-        "ky-mon-khong-vong-dich-ma": (sp, ung_ky_tuan_khong, n, "Tỷ lệ bàn có đồng thời Dịch Mã và Không Vong xác định"),
-        "ky-mon-bat-mon-tam-cat-tu-kinh": (sp, duong_cnt, n, "Tỷ lệ bàn thuộc pha Dương Độn (ưu tiên Sinh/Khai/Hưu)"),
+        "ky-mon-bat-than-truc-phu-cuu-dia-thien": (sp, than_thien_dia, n, "Tỷ lệ bàn có Cửu Thiên hoặc Cửu Địa đồng cung cửa Trực Sử"),
+        "ky-mon-luc-nghi-kich-hinh": (sp, kich_hinh, n, "Tỷ lệ bàn có ít nhất 1 can Lục Nghi rơi vào cung Kích Hình cổ điển"),
+        "ky-mon-khong-vong-dich-ma": (sp, ngu_bat_ngo, n, "Tỷ lệ bàn phát sinh Ngũ Bất Ngộ Thời (can giờ khắc can ngày cùng cực âm/dương)"),
+        "ky-mon-bat-mon-tam-cat-tu-kinh": (sp, tam_cat_door, n, "Tỷ lệ bàn có cửa Trực Sử thuộc Tam Cát Môn (Hưu/Sinh/Khai)"),
         "ky-mon-noi-ngoai-ban-chu-khach": (sp, noi_ban_fast, n, "Tỷ lệ bàn có cung Trực Phù ở nhóm cung Nội/Dương (Khảm/Cấn/Chấn/Tốn)"),
-        "ky-mon-ung-ky-xung-thuc-dien-thuc": (sp, has_tk_palace, n, "Tỷ lệ bàn xác lập Tuần Không (cơ sở xung thực / điền thực)"),
+        "ky-mon-ung-ky-xung-thuc-dien-thuc": (sp, thien_vong_low, n, "Tỷ lệ bàn có Quý (Thiên Võng) đóng ở cung 1 Khảm / 2 Khôn (一二網底有路蹤)"),
     }
     meta = {
         sp: {
