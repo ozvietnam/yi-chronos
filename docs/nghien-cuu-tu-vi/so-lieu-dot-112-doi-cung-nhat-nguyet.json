@@ -1,0 +1,121 @@
+{
+  "elapsed_sec": 1.06,
+  "seed": 20261231,
+  "n_perm": 20000,
+  "alpha_bonferroni_6_tests": 0.008333,
+  "by_book": {
+    "toan_thu": {
+      "all_14_stars": {
+        "same_pairs": 50,
+        "polarized_pairs": 60,
+        "asymmetric_pairs": 10,
+        "luminaries_share_of_asym_pct": 80.0
+      },
+      "non_luminaries_12_even_symmetry": {
+        "same_pairs": 48,
+        "polarized_pairs": 50,
+        "same_pct": 96.0,
+        "perfect_stars_out_of_12": 10,
+        "asymmetric_by_star": {
+          "Thiên Lương": [
+            "Dần(sang)-Thân(toi)"
+          ],
+          "Thiên Đồng": [
+            "Tý(sang)-Ngọ(toi)"
+          ]
+        },
+        "p_within_star_one_sided": 0.0001,
+        "survives_bonf": true
+      },
+      "luminaries_2_odd_antisymmetry": {
+        "opposite_polarity_pairs": 8,
+        "polarized_pairs": 10,
+        "antisym_pct": 80.0,
+        "p_within_star_one_sided": 0.073996,
+        "survives_bonf": false,
+        "sun_vs_moon_same_branch_opposite": "9/10",
+        "sun_vs_moon_opposite_pct": 90.0
+      }
+    },
+    "trung_chau": {
+      "all_14_stars": {
+        "same_pairs": 42,
+        "polarized_pairs": 52,
+        "asymmetric_pairs": 10,
+        "luminaries_share_of_asym_pct": 60.0
+      },
+      "non_luminaries_12_even_symmetry": {
+        "same_pairs": 42,
+        "polarized_pairs": 46,
+        "same_pct": 91.3,
+        "perfect_stars_out_of_12": 8,
+        "asymmetric_by_star": {
+          "Phá Quân": [
+            "Mão(sang)-Dậu(toi)"
+          ],
+          "Thiên Lương": [
+            "Dần(sang)-Thân(toi)"
+          ],
+          "Thiên Đồng": [
+            "Tý(sang)-Ngọ(toi)"
+          ],
+          "Vũ Khúc": [
+            "Mão(toi)-Dậu(sang)"
+          ]
+        },
+        "p_within_star_one_sided": 0.00015,
+        "survives_bonf": true
+      },
+      "luminaries_2_odd_antisymmetry": {
+        "opposite_polarity_pairs": 6,
+        "polarized_pairs": 6,
+        "antisym_pct": 100.0,
+        "p_within_star_one_sided": 0.034898,
+        "survives_bonf": false,
+        "sun_vs_moon_same_branch_opposite": "7/7",
+        "sun_vs_moon_opposite_pct": 100.0
+      }
+    },
+    "tan_bien": {
+      "all_14_stars": {
+        "same_pairs": 63,
+        "polarized_pairs": 79,
+        "asymmetric_pairs": 16,
+        "luminaries_share_of_asym_pct": 62.5
+      },
+      "non_luminaries_12_even_symmetry": {
+        "same_pairs": 61,
+        "polarized_pairs": 67,
+        "same_pct": 91.04,
+        "perfect_stars_out_of_12": 8,
+        "asymmetric_by_star": {
+          "Cự Môn": [
+            "Tỵ(toi)-Hợi(sang)"
+          ],
+          "Thiên Cơ": [
+            "Dần(toi)-Thân(sang)",
+            "Tỵ(sang)-Hợi(toi)"
+          ],
+          "Thiên Lương": [
+            "Mão(sang)-Dậu(toi)"
+          ],
+          "Thiên Đồng": [
+            "Tý(sang)-Ngọ(toi)",
+            "Mão(sang)-Dậu(toi)"
+          ]
+        },
+        "p_within_star_one_sided": 5e-05,
+        "survives_bonf": true
+      },
+      "luminaries_2_odd_antisymmetry": {
+        "opposite_polarity_pairs": 10,
+        "polarized_pairs": 12,
+        "antisym_pct": 83.33,
+        "p_within_star_one_sided": 0.061447,
+        "survives_bonf": false,
+        "sun_vs_moon_same_branch_opposite": "10/12",
+        "sun_vs_moon_opposite_pct": 83.33
+      }
+    }
+  }
+}
