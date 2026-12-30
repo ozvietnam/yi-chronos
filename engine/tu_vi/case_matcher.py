@@ -16,7 +16,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE_STUDIES_PATH = ROOT / "data/tu_vi/case_studies.json"
+_CASE_CANDIDATES = (
+    ROOT / "embedded_data/tu_vi/case_studies.json",
+    ROOT / "data/tu_vi/case_studies.json",
+)
+CASE_STUDIES_PATH = next((p for p in _CASE_CANDIDATES if p.exists()), _CASE_CANDIDATES[-1])
 BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
 _cases_cache: dict | None = None

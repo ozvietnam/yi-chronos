@@ -15,7 +15,12 @@ from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import CORPUS, _ke, doc_bang
 from engine.tu_vi.viet_names import vi_chi
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q3_sau.json"
+_ROOT = Path(__file__).resolve().parents[2]
+_TEP_CANDIDATES = (
+    _ROOT / "embedded_data" / "tu_vi" / "toan_thu_q3_sau.json",
+    _ROOT / "data" / "tu_vi" / "toan_thu_q3_sau.json",
+)
+TEP = next((p for p in _TEP_CANDIDATES if p.exists()), _TEP_CANDIDATES[-1])
 _TEN_CAN = {v: k for k, v in CAN_VI_TO_CANON.items()}
 
 
