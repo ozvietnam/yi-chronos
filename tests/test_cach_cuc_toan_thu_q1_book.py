@@ -53,11 +53,15 @@ def test_cach_cuc_toan_thu_q1_manifest_and_content() -> None:
         "Kim dư phù giá",
         "Thiên Mã gặp Kình Dương",
         "Ấm Ấn củng Thân",
-        "~Số lá / 518.400",
+        "Số lá / 518.400",
+        "86.400",
+        "126 / 518.400",
+        "13.032 lá đủ hình nhưng bị phá",
         "mục 3 (Cự Môn Thìn, Tuất, người năm Tân)",
         "#### 134. ",
     ):
         assert marker in md, f"Missing marker: {marker}"
+    assert "~" not in md, "Unexpected ~ approximation remaining in exact-count edition"
 
     cleaned = re.sub(r"\*\*[^*]+\*\*", "", md)
     assert "*" not in cleaned

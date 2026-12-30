@@ -78,7 +78,7 @@ def build_content() -> str:
         "",
         f"Khi tìm hiểu Tử Vi cổ điển, câu hỏi tự nhiên nhất luôn là: trong **{_vn_int(UNIVERSE)} lá số** hợp lệ (`12` tháng × `30` ngày × `12` giờ × `60` năm Hoa Giáp × `2` giới tính), một cách cục nổi tiếng trong \"Tử Vi Đẩu Số Toàn Thư\" thực chất hiếm đến đâu? Có cách cục nào được truyền miệng rộng rãi nhưng lại **không thể xảy ra về mặt toán học** theo phép an sao chuẩn hay không?",
         "",
-        f"Ấn phẩm này tập hợp nguyên văn **{len(cach)} cách cục** rút từ bản khắc Hán văn \"Tử Vi Đẩu Số Toàn Thư\" quyển 1 (thời Minh, phạm vi công cộng; trang bản quét 17–80, tức trang in 1–64; số trang dẫn tại mỗi mục là trang bản quét): gồm **{len(cats)} cách cát**, **{len(trungs)} cách trung tính**, **{len(hungs)} cách hung/cảnh báo**, kèm **{len(khong_the)} phép chứng minh bất khả thi** và **{len(chua_dung)} mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ tỷ lệ phần trăm đo trên không gian {_vn_int(UNIVERSE)} lá số (nguồn lưu 4 chữ số có nghĩa, nên quy đổi số lá kèm dấu `~`).",
+        f"Ấn phẩm này tập hợp nguyên văn **{len(cach)} cách cục** rút từ bản khắc Hán văn \"Tử Vi Đẩu Số Toàn Thư\" quyển 1 (thời Minh, phạm vi công cộng; trang bản quét 17–80, tức trang in 1–64; số trang dẫn tại mỗi mục là trang bản quét): gồm **{len(cats)} cách cát**, **{len(trungs)} cách trung tính**, **{len(hungs)} cách hung/cảnh báo**, kèm **{len(khong_the)} phép chứng minh bất khả thi** và **{len(chua_dung)} mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ số lá và tỷ lệ phần trăm là kết quả đếm vét cạn chính xác trên toàn bộ {_vn_int(UNIVERSE)} lá số (kèm số lá đủ hình nhưng bị phá khi sách nêu điều kiện phá cách).",
         "",
         "> Nguyên tắc đọc: Tần suất xuất hiện là sự thật toán học có thể kiểm chứng 100%. Ý nghĩa cát/hung ghi lại trong sách cổ là di sản kinh nghiệm văn hóa của tiền nhân để tham khảo và tự quán chiếu — tuyệt đối không phải bản án định mệnh cố định cho bất kỳ ai.",
         "",
@@ -88,27 +88,29 @@ def build_content() -> str:
         "",
         "### 1.1. 15 cách cục hiếm nhất",
         "",
-        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |",
+        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     loai_vi = {"cat": "Cát", "trung": "Trung tính", "hung": "Cảnh báo"}
     for idx, c in enumerate(rarest_15, 1):
         ts = float(c["tan_suat"])
+        so = int(c["so_la"])
         parts.append(
-            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | ~{_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
+            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | {_vn_int(so)} | {c['trang']} |"
         )
 
     parts += [
         "",
         "### 1.2. 10 cách cục phổ biến nhất",
         "",
-        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |",
+        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for idx, c in enumerate(common_10, 1):
         ts = float(c["tan_suat"])
+        so = int(c["so_la"])
         parts.append(
-            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | ~{_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
+            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | {_vn_int(so)} | {c['trang']} |"
         )
 
     parts += [
@@ -158,13 +160,16 @@ def build_content() -> str:
         for c in items:
             num += 1
             ts = float(c["tan_suat"])
+            so = int(c["so_la"])
+            so_pha = int(c["so_la_bi_pha"])
+            pha_note = f" (ngoài ra {_vn_int(so_pha)} lá đủ hình nhưng bị phá)" if so_pha > 0 else ""
             parts += [
                 f"#### {num}. {_clean(c['ten'])} — {_vn_pct(ts)} ({_one_in(ts)})",
                 "",
                 f"- **Nguyên văn Hán (tr. {c['trang']}):** {_clean(c['cau'])}",
                 f"- **Bản dịch:** {_clean(c['vi'])}",
                 f"- **Điều kiện lập cách:** {_clean(c['dieu_kien'])}",
-                f"- **Mức độ hiếm:** ~{_vn_int(round(ts * UNIVERSE))} / {_vn_int(UNIVERSE)} lá số ({_vn_pct(ts)}).",
+                f"- **Mức độ hiếm:** {_vn_int(so)} / {_vn_int(UNIVERSE)} lá số ({_vn_pct(ts)}){pha_note}.",
             ]
             if c.get("ke_than"):
                 parts.append("- **Lưu ý:** Điều kiện sách áp dụng cho cả cung Mệnh hoặc cung Thân.")
