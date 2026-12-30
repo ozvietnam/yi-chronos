@@ -1,0 +1,316 @@
+{
+  "schema": "nt-dot6-invariance-v1",
+  "zero_pii": true,
+  "reference_paper": "Ward, Ward, Fried & Paskhover (2018), JAMA Facial Plastic Surgery",
+  "summary": {
+    "total_cases": 20,
+    "calibrated_delta_z_mm": 81.22,
+    "near_selfie_gate_recall": "10/10",
+    "far_portrait_false_positive": "0/10",
+    "bad_lighting_gate_recall": "16/16",
+    "daylight_even_false_positive": "0/4",
+    "reference_symmetry_180cm": 0.998,
+    "recommended_capture_distance_cm": 150
+  },
+  "matrix": [
+    {
+      "distance_cm": 30,
+      "lighting": "daylight_even",
+      "pinhole_nasal_inflation_pct": 29.7,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 30.0,
+      "lighting_blocked": false,
+      "lighting_issues": [],
+      "mean_luminance": 163.6,
+      "skin_coverage": 0.344,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 30,
+      "lighting": "dim_indoor",
+      "pinhole_nasal_inflation_pct": 29.7,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 30.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ánh sáng vùng mặt quá tối.",
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 40.6,
+      "skin_coverage": 0.312,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 1.0
+    },
+    {
+      "distance_cm": 30,
+      "lighting": "harsh_backlight",
+      "pinhole_nasal_inflation_pct": 29.7,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 30.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ngược sáng (nền sáng hơn mặt đáng kể)."
+      ],
+      "mean_luminance": 83.2,
+      "skin_coverage": 0.325,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.997
+    },
+    {
+      "distance_cm": 30,
+      "lighting": "strong_warm_cast",
+      "pinhole_nasal_inflation_pct": 29.7,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 30.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Nghiêng ám màu đèn môi trường, làm lệch sắc thái da."
+      ],
+      "mean_luminance": 176.8,
+      "skin_coverage": 0.019,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.998
+    },
+    {
+      "distance_cm": 30,
+      "lighting": "flat_low_contrast",
+      "pinhole_nasal_inflation_pct": 29.7,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 30.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 148.4,
+      "skin_coverage": 0.334,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 1.0
+    },
+    {
+      "distance_cm": 50,
+      "lighting": "daylight_even",
+      "pinhole_nasal_inflation_pct": 12.93,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 18.0,
+      "lighting_blocked": false,
+      "lighting_issues": [],
+      "mean_luminance": 163.9,
+      "skin_coverage": 0.231,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.998
+    },
+    {
+      "distance_cm": 50,
+      "lighting": "dim_indoor",
+      "pinhole_nasal_inflation_pct": 12.93,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 18.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ánh sáng vùng mặt quá tối.",
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 40.7,
+      "skin_coverage": 0.211,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 1.0
+    },
+    {
+      "distance_cm": 50,
+      "lighting": "harsh_backlight",
+      "pinhole_nasal_inflation_pct": 12.93,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 18.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ngược sáng (nền sáng hơn mặt đáng kể)."
+      ],
+      "mean_luminance": 83.4,
+      "skin_coverage": 0.218,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.997
+    },
+    {
+      "distance_cm": 50,
+      "lighting": "strong_warm_cast",
+      "pinhole_nasal_inflation_pct": 12.93,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 18.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét.",
+        "Nghiêng ám màu đèn môi trường, làm lệch sắc thái da."
+      ],
+      "mean_luminance": 186.0,
+      "skin_coverage": 0.013,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 50,
+      "lighting": "flat_low_contrast",
+      "pinhole_nasal_inflation_pct": 12.93,
+      "selfie_gate_triggered": true,
+      "engine_nasal_inflation_pct": 18.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 148.4,
+      "skin_coverage": 0.225,
+      "tam_dinh_source": "image_ram_proxy_blocked_selfie",
+      "symmetry_index": 1.0
+    },
+    {
+      "distance_cm": 100,
+      "lighting": "daylight_even",
+      "pinhole_nasal_inflation_pct": 2.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": false,
+      "lighting_issues": [],
+      "mean_luminance": 163.9,
+      "skin_coverage": 0.13,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.998
+    },
+    {
+      "distance_cm": 100,
+      "lighting": "dim_indoor",
+      "pinhole_nasal_inflation_pct": 2.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ánh sáng vùng mặt quá tối.",
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 40.7,
+      "skin_coverage": 0.119,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 100,
+      "lighting": "harsh_backlight",
+      "pinhole_nasal_inflation_pct": 2.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ngược sáng (nền sáng hơn mặt đáng kể)."
+      ],
+      "mean_luminance": 83.6,
+      "skin_coverage": 0.123,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.996
+    },
+    {
+      "distance_cm": 100,
+      "lighting": "strong_warm_cast",
+      "pinhole_nasal_inflation_pct": 2.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét.",
+        "Nghiêng ám màu đèn môi trường, làm lệch sắc thái da."
+      ],
+      "mean_luminance": 194.3,
+      "skin_coverage": 0.007,
+      "tam_dinh_source": "image_ram_proxy",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 100,
+      "lighting": "flat_low_contrast",
+      "pinhole_nasal_inflation_pct": 2.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 148.4,
+      "skin_coverage": 0.127,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 1.0
+    },
+    {
+      "distance_cm": 180,
+      "lighting": "daylight_even",
+      "pinhole_nasal_inflation_pct": -0.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": false,
+      "lighting_issues": [],
+      "mean_luminance": 164.4,
+      "skin_coverage": 0.09,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.998
+    },
+    {
+      "distance_cm": 180,
+      "lighting": "dim_indoor",
+      "pinhole_nasal_inflation_pct": -0.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ánh sáng vùng mặt quá tối.",
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 40.7,
+      "skin_coverage": 0.083,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 180,
+      "lighting": "harsh_backlight",
+      "pinhole_nasal_inflation_pct": -0.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Ngược sáng (nền sáng hơn mặt đáng kể)."
+      ],
+      "mean_luminance": 83.1,
+      "skin_coverage": 0.086,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 0.995
+    },
+    {
+      "distance_cm": 180,
+      "lighting": "strong_warm_cast",
+      "pinhole_nasal_inflation_pct": -0.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét.",
+        "Nghiêng ám màu đèn môi trường, làm lệch sắc thái da."
+      ],
+      "mean_luminance": 197.6,
+      "skin_coverage": 0.005,
+      "tam_dinh_source": "image_ram_proxy",
+      "symmetry_index": 0.999
+    },
+    {
+      "distance_cm": 180,
+      "lighting": "flat_low_contrast",
+      "pinhole_nasal_inflation_pct": -0.95,
+      "selfie_gate_triggered": false,
+      "engine_nasal_inflation_pct": 0.0,
+      "lighting_blocked": true,
+      "lighting_issues": [
+        "Độ tương phản quá phẳng, khó tách đường nét."
+      ],
+      "mean_luminance": 148.5,
+      "skin_coverage": 0.088,
+      "tam_dinh_source": "image_ram_skin_roi",
+      "symmetry_index": 1.0
+    }
+  ]
+}
