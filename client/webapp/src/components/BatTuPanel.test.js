@@ -433,4 +433,53 @@ describe("BatTuPanel: năm mục đời sống", () => {
     host2.remove();
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("chỉ hiện cảnh báo giao thời Lập Xuân – Tết khi tháng 12 âm đã qua tiết Lập xuân", async () => {
+    expect(host.querySelector('[data-test="lap-xuan-truoc-tet-note"]')).toBeNull();
+    const mountWith = async (birthIso, lunar, termName, yearGz) => {
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/api/bat-tu/cast")) {
+          const body = {
+            bat_tu_state: {
+              ...MAU.bat_tu_state,
+              birth_datetime_local: birthIso,
+              tu_tru: {
+                ...MAU.bat_tu_state.tu_tru,
+                lunar: { ...MAU.bat_tu_state.tu_tru.lunar, ...lunar },
+                solar_term: { ...(MAU.bat_tu_state.tu_tru.solar_term || {}), name_vi: termName },
+                ganzhi_raw: { ...MAU.bat_tu_state.tu_tru.ganzhi_raw, year: yearGz },
+              },
+            },
+          };
+          return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                   json: async () => body, text: async () => JSON.stringify(body) };
+        }
+        const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+        const payload = duong ? DUONG[duong]() : {};
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const node = h.querySelector('[data-test="lap-xuan-truoc-tet-note"]');
+      const txt = node?.textContent || null;
+      a.unmount();
+      h.remove();
+      return txt;
+    };
+    const hit = await mountWith("2027-02-04T09:00:00", { year: 2026, month: 12, day: 28 }, "Lập xuân", "Đinh Mùi");
+    expect(hit).toContain("Lập Xuân – Tết Nguyên Đán");
+    expect(hit).toContain("28/12 âm lịch năm 2026");
+    expect(hit).toContain("Đinh Mùi");
+    expect(await mountWith("2027-02-04T08:00:00", { year: 2026, month: 12, day: 28 }, "Đại hàn", "Bính Ngọ")).toBeNull();
+    expect(await mountWith("2027-02-06T00:10:00", { year: 2027, month: 1, day: 1 }, "Lập xuân", "Đinh Mùi")).toBeNull();
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
