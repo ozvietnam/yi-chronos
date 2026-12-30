@@ -1190,7 +1190,12 @@ onBeforeUnmount(() => {
             </label>
             <details class="nt-mini-details nt-cheiro-drawer">
               <summary>Đối chiếu 7 dáng bàn tay Cheiro &amp; phản biện Galton (1892)</summary>
-              <CheiroPalmGuide v-model="form.palm.hand_type" />
+              <CheiroPalmGuide
+                v-model="form.palm.hand_type"
+                :tam-dao="form.palm.tam_dao"
+                :tri-dao="form.palm.tri_dao"
+                :sinh-dao="form.palm.sinh_dao"
+              />
             </details>
           </div>
         </div>
