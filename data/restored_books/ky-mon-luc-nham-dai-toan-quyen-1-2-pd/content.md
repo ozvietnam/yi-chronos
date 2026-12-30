@@ -649,7 +649,7 @@ Phàm can chi tương hại phạm thế "ngoài đẹp trong gai góc" *(Ngoạ
 
 Những thượng thần tạo thành hợp thế, chi gia can lân cận tương hội chỉ kéo dài ba ngày.
 
-### Nhâm Tử
+### Nhâm Tý
 (Tý Nhâm) Bính Ngọ (Ngọ Bính) Mậu Ngọ (Ngọ Mậu)
 
 Phàm mọi sự việc vui mừng, nếu có Tam Lục Hợp thì chỉ kéo dài tám ngày chín khóa.
@@ -1166,7 +1166,7 @@ Tử là đầu của thập nhị chi, có đạo quân vương; trong mười 
 ### Thần Hậu mặt tròn màu đen, xưa nay là đàn bà dâm dục.
 Chính lộc không có gửi, tượng Thiên Hậu, âm cung, số chín, vị mặn, tinh Nữ Hư Vĩ, chim Dơi Chuột Yến, cung Bảo Bình, phân vùng đất Tề Thanh Châu, thuộc vị trí chuột phương Bắc chính.
 ### Chủ việc âm tư ám muội sự của đàn bà
-Giống như sao Thiên Hoa Phủ, lại là Hà Thúi (ngày Bính Đinh trên Thìn), trời âm (thêm vào Dậu), mưa lớn (ngày Tử Huyền Long), tuyết (sau Đông Chí thêm vào Tị Ngọ).
+Giống như sao Thiên Hậu, lại là Hà Khôi (ngày Bính Đinh trên Thìn), trời âm (thêm vào Dậu), mưa lớn (ngày Tý Huyền Long), tuyết (sau Đông Chí thêm vào Tỵ Ngọ).
 ### Về hậu phi dâm nữ vú nuôi mai mối
 
 (Tùy theo cách diễn giải khác là Lục Hợp) Thiếu nữ (nếu viết sau thêm chữ Ngọ hoặc thay bằng Thiên Không, lại nếu ngày Giáp thì gọi là Tiểu Khẩu và cùng với Hổ sẽ chịu khắc của Thổ dẫn đến chết), Trẻ em (Ngân gia tại Hợi), Bà già (gia tại Mùi hoặc gia tại Sửu), Vợ đã gả (Tý gia tại Tị), Phụ nữ quân nhân (gia tại Thìn và hóa làm Hổ), Góa phụ (Vô gia tại Dậu), Đĩ điếm (Thái Thường), Nô tỳ thiếp (Thái Âm), Ông già bà cụ (gia tại Nhật hoặc Thần), Nhạc công, thợ nhuộm, kẻ trộm, người còng lưng (Câu Trần), Ma tà (Không gia tại Mão hoặc Thân Mộc), Tăng ni (Quý hợp gia tại Thân hoặc Hợi), Chết đuối.
@@ -1491,13 +1491,13 @@ Tương tự như Thiên Hậu hoặc nói là người hầu hạ thấp hèn, 
 
 **Thiên Hậu**
 
-Luận về Thiên Hậu: Khi luận về việc trời, Thiên Hậu là vị thần của hậu phi, thuộc bộ sấm sét, là thần chủ về mưa âm u, sương mù và mưa phùn. Vị trí của nàng đứng trước nhà một gia đình mang mệnh Nhâm tại tử (nhị), nơi nước vượng vào ba tháng đông, là tướng tốt. Thiên Hậu là cực điểm của lục âm, con gái thứ năm của Hoàng Đế phương Bắc, cư ngụ ở vị trí tôi thần, sử dụng tài vật làm việc của âm Hộ (cửa âm), nắm giữ hậu cung, phối hợp với nhiều quý nhân, tính tình đa phần nhu thuận, chủ về sự chậm trễ. Nàng thể hiện địa vị tối cao của trời đất, làm mẹ từ bi cho các chư hầu. Khi đắc địa thì thanh khiết liêm chính, cao quý tôn trọng; khi thất địa thì dâm loạn gian tà, hỗn loạn nhân luân. Nàng yêu rồng, thường gặp quý, hợp với Hầu (Cầu) và không sợ Không (trống rỗng) (Hư), nhưng không thể lập trên đất thần trong bốn mùa.
+Luận về Thiên Hậu: Khi luận về việc trời, Thiên Hậu là vị thần của hậu phi, thuộc bộ sấm sét, là thần chủ về mưa âm u, sương mù và mưa phùn. Vị trí của nàng đứng trước cung Nhâm một nhà, tức tại cung Tý, nơi nước vượng vào ba tháng đông, là tướng tốt. Thiên Hậu là cực điểm của lục âm, con gái thứ năm của Hoàng Đế phương Bắc, cư ngụ ở vị trí tôi thần, sử dụng tài vật làm việc của âm Hộ (cửa âm), nắm giữ hậu cung, phối hợp với nhiều quý nhân, tính tình đa phần nhu thuận, chủ về sự chậm trễ. Nàng thể hiện địa vị tối cao của trời đất, làm mẹ từ bi cho các chư hầu. Khi đắc địa thì thanh khiết liêm chính, cao quý tôn trọng; khi thất địa thì dâm loạn gian tà, hỗn loạn nhân luân. Nàng yêu rồng, thường gặp quý, hợp với Hầu (Thân) và không sợ Không (Vong), nhưng không thể lập trên đất thần trong bốn mùa.
 
-Thiên Hậu chủ về cung đình, chuyện âm thầm, vui mừng, của cải vật chất của phụ nữ, hôn nhân, thai sản, cùng các sự thưởng phạt, xá tội, chúc mừng và ân huệ. Nếu phạm vào điều cấm kỵ thì chủ về Vị Đốc (Lễ giáo) (lưới che cửa sổ) không chỉnh tề, chuyện âm thầm không rõ ràng, lừa dối không chân thực, tranh cãi, thất lạc. Trong mọi việc bói toán, nếu Thiên Hậu cưỡi Thái Tuế thêm vào ngày và lâm vào cửa nhà, là điềm báo ân xá sẽ đến ngay lập tức; càng chính xác hơn nữa nếu gặp ba dương và ba quang. Nếu dùng để bói việc công, rất nên thấy nàng ấy. Nếu không lâm vào cửa nhà mà chỉ nhập vào bài truyền thì chủ về sự chậm trễ. Thần mà Thiên Hậu cưỡi tuyệt đối kỵ bị thần trên khắc (dưới khắc trên), nhất định sẽ có chuyện nhỏ nhân làm nhục; bởi vì Hậu là sao Hoàng hậu, tượng của nữ giới yếu đuối, không nên bị người dưới chế ngự.
+Thiên Hậu chủ về cung đình, chuyện âm thầm, vui mừng, của cải vật chất của phụ nữ, hôn nhân, thai sản, cùng các sự thưởng phạt, xá tội, chúc mừng và ân huệ. Nếu phạm vào điều cấm kỵ thì chủ về màn trướng (lễ giáo hậu cung) không chỉnh tề, chuyện âm thầm không rõ ràng, lừa dối không chân thực, tranh cãi, thất lạc. Trong mọi việc bói toán, nếu Thiên Hậu cưỡi Thái Tuế thêm vào ngày và lâm vào cửa nhà, là điềm báo ân xá sẽ đến ngay lập tức; càng chính xác hơn nữa nếu gặp tam dương và tam quang. Nếu dùng để bói việc công, rất nên thấy nàng ấy. Nếu không lâm vào cửa nhà mà chỉ nhập vào bài truyền thì chủ về sự chậm trễ. Thần mà Thiên Hậu cưỡi tuyệt đối kỵ bị thần trên khắc (dưới khắc trên), nhất định sẽ có chuyện tiểu nhân làm nhục; bởi vì Hậu là sao Hoàng hậu, tượng của nữ giới yếu đuối, không nên bị người dưới chế ngự.
 
 Khi bói hôn nhân, hợp lý nếu Thiên Hậu sinh với Nhật và tam lục hợp thì thành; ngược lại thì không thành. Nếu Thiên Hậu khắc Nhật can, chủ về gái ham nam mà không chịu lấy; nếu Nhật can khắc Thiên Hậu, chủ về nam ham nữ mà nữ không chịu. Nếu quẻ truyền đại cát chủ về trước bị cản sau thành công. Thần mà Thiên Hậu cưỡi có thể định tính tình và dung mạo của người con gái.
 
-Thiên Hậu cưỡi Mã, mệnh gặp Giải thần thì chủ về người âm ly biệt; nếu Thiên Hậu làm Huyền (đen) (Huyền) thì ám muội không rõ ràng; nếu làm Hổ thì chủ về vợ bệnh, hung hiểm; nếu Thiên Cang làm Thiên Hậu thêm vào năm của phụ nữ thì chủ về sẩy thai.
+Thiên Hậu cưỡi Mã, mệnh gặp Giải thần thì chủ về người âm ly biệt; nếu Thiên Hậu làm Huyền Vũ thì ám muội không rõ ràng; nếu làm Bạch Hổ thì chủ về vợ bệnh, hung hiểm; nếu Thiên Cang làm Thiên Hậu thêm vào niên mệnh của phụ nữ thì chủ về sẩy thai.
 
 Thiên Hậu thuộc Âm Thân và Dương Dậu chủ về dâm loạn chưa sáng tỏ. Một là Thiên Hậu thường do bói chuyện phụ nữ mà gặp, nếu đột nhiên gặp Thổ vượng thì chủ tai ương tổn thất. Nếu lâm vào Ngọ hoặc Mùi cùng với Nhâm hoặc Quý, mọi sự mười mưu không có một lời thật.
 
