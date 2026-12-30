@@ -266,7 +266,7 @@
         "field": "thieu_hieu_chinh_mui_gio_mat_troi",
         "value": true
       },
-      "primary_statement_vi": "Hai khung chia phổ biến nhất của Thiết Bản là Sơ Khắc (Sơ Khắc 96 ô (8 × 12)) và Tiểu Khắc (Tiểu Khắc 120 ô (10 × 12)); từ mốc khớp đó mới cộng thêm các bước dịch cố định để tra nhóm điều văn liên quan.",
+      "primary_statement_vi": "Hai khung chia phổ biến nhất của Thiết Bản là Sơ Khắc (96 ô, 8 × 12) và Tiểu Khắc (120 ô, 10 × 12); từ mốc khớp đó mới cộng thêm các bước dịch cố định để tra nhóm điều văn liên quan.",
       "reversed_statement_vi": "Phải hiệu chỉnh lịch sử đổi múi giờ Bắc/Nam và giờ chân mặt trời trước khi tính khắc sinh.",
       "why_root_vi": "Đồng hồ dân sự trước năm 1975 ở Việt Nam từng đổi múi giờ Bắc/Nam nhiều lần — sai lệch 1 giờ đồng hồ tương đương lệch tới 4–5 khắc liên tiếp.",
       "replaces_legacy_atom_ids": [],
