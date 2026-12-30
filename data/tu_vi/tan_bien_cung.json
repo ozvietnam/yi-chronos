@@ -489,7 +489,7 @@
   {"ma": 20486, "cung": "tat_ach", "sao": "thien_co", "khi": "co:thien_luong", "loi": "Bệnh ở hạ bộ.", "trang": 173},
   {"ma": 20487, "cung": "tat_ach", "sao": "thien_co", "khi": "co:thai_am", "loi": "Có nhiều mụn nhọt.", "trang": 173, "dong": ["da, mụn nhọt, dị ứng"]},
   {"ma": 20488, "cung": "tat_ach", "sao": "thai_am", "khi": "", "loi": "Đau bụng.", "trang": 173, "dong": ["dạ dày, tiêu hóa"]},
-  {"ma": 20489, "cung": "tat_ach", "sao": "thai_am", "khi": "toi", "loi": "Đau phổi.", "trang": 173},
+  {"ma": 20489, "cung": "tat_ach", "sao": "thai_am", "khi": "toi:thai_am", "loi": "Đau phổi.", "trang": 173},
   {"ma": 20490, "cung": "tat_ach", "sao": "tham_lang", "khi": "don chi:dan,than", "loi": "Bệnh ở chân.", "trang": 173, "dong": ["tay chân, xương khớp, thương tích"]},
   {"ma": 20491, "cung": "tat_ach", "sao": "tham_lang", "khi": "don chi:ty,ngo", "loi": "Chơi bời mà mắc bệnh.", "trang": 173},
   {"ma": 20492, "cung": "tat_ach", "sao": "cu_mon", "khi": "", "loi": "Bệnh ở hạ bộ. Mặt thường có vết. Lúc ít tuổi có nhiều mụn nhọt.", "trang": 174, "dong": ["da, mụn nhọt, dị ứng"]},
