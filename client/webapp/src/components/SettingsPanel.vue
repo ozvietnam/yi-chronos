@@ -15,6 +15,10 @@ import {
 import { currentUser, currentPerson, isOwner, isAuthenticated, changePassword, logout } from "../stores/authStore.js";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 
+const props = defineProps({
+  mode: { type: String, default: "personal" }, // 'personal' | 'admin'
+});
+
 const {
   theme: readingTheme,
   setTheme: setReadingTheme,
@@ -209,7 +213,7 @@ async function runResendTest() {
 }
 
 onMounted(() => {
-  if (isOwner.value) {
+  if (isOwner.value && props.mode === "admin") {
     load();
     loadResendStatus();
   }
@@ -218,18 +222,21 @@ onMounted(() => {
 
 <template>
   <div class="settings-panel">
-    <header class="page-head">
-      <h2>Cài đặt</h2>
+    <header v-if="mode === 'admin'" class="page-head">
+      <h2>Khóa AI &amp; Email hệ thống</h2>
       <button v-if="isOwner" class="btn-ghost" @click="load" :disabled="loading">
         {{ loading ? "Đang tải…" : "Làm mới" }}
       </button>
+    </header>
+    <header v-else class="page-head">
+      <h2>Cài đặt cá nhân</h2>
     </header>
 
     <p v-if="message" class="msg ok">{{ message }}</p>
     <p v-if="error" class="msg error">{{ error }}</p>
 
     <!-- ───────── Giao diện & Cảnh đọc — ai cũng dùng được ───────── -->
-    <section class="section">
+    <section v-if="mode === 'personal'" class="section">
       <header><h3>Cảnh đọc &amp; cỡ chữ</h3></header>
       <p class="hint">Tùy chỉnh được lưu ngay trên trình duyệt của bạn.</p>
       <div class="theme-cards" role="group" aria-label="Chọn cảnh đọc">
@@ -272,7 +279,7 @@ onMounted(() => {
     </section>
 
     <!-- ───────── Personal section — ai cũng thấy ───────── -->
-    <section v-if="isAuthenticated" class="section">
+    <section v-if="mode === 'personal' && isAuthenticated" class="section">
       <header><h3>Tài khoản của bạn</h3></header>
       <div class="account-grid">
         <div><span class="label">Email</span><span>{{ currentUser?.email }}</span></div>
@@ -310,12 +317,12 @@ onMounted(() => {
       </p>
     </section>
 
-    <p v-else class="msg">
+    <p v-else-if="mode === 'personal'" class="msg">
       Bạn chưa đăng nhập. Bấm nút <b>Đăng nhập</b> ở góc trên-phải để vào hệ thống hoặc đăng ký tài khoản mới.
     </p>
 
     <!-- ───────── Owner-only section — AI providers ───────── -->
-    <section v-if="isOwner" class="section">
+    <section v-if="isOwner && mode === 'admin'" class="section">
       <header>
         <h3>🔑 AI Providers (API Keys + Ghi chú)</h3>
         <button class="btn-ghost-sm" @click="resetHealthClick">
@@ -440,7 +447,7 @@ onMounted(() => {
     </section>
 
     <!-- ───────── Owner-only section — Resend (email "quên mật khẩu") ───────── -->
-    <section v-if="isOwner" class="section">
+    <section v-if="isOwner && mode === 'admin'" class="section">
       <header><h3>📧 Email (Resend) — gửi link đặt lại mật khẩu</h3></header>
       <p class="hint">
         Dùng để gửi email "Quên mật khẩu" cho user. Đăng ký tài khoản miễn phí tại
