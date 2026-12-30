@@ -142,8 +142,8 @@ TASK_PROFILES = {
         "note": "Nhân Giả = 'bắt bớ, tù đày'. Thương + Kinh môn PARADOX dùng được.",
     },
     "Quan-sát chung": {
-        "label": "Quan-sát chung (không task cụ thể)",
-        "note": "Không task. Em hiển thị paradigm chung + cách cục dominant. Iron Rule #4: đọc đồng dạng, không predict.",
+        "label": "Quan sát chung (chưa chọn việc cụ thể)",
+        "note": "Chưa chọn việc cụ thể. Bàn hiển thị góc nhìn tổng quan và các cách cục nổi bật để đọc đồng dạng, không phán đoán trước.",
     },
 }
 

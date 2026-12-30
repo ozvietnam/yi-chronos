@@ -124,7 +124,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
       Một người không phải hòn đảo. Khi anh có vợ + con, năng lượng cộng hưởng.
       Hệ thống tính: <b>(1)</b> Quẻ Gia Đạo từ ngày cưới · <b>(2)</b> Thái Tuế Nhập Quái —
       chi sinh từng người ánh vào lá số · <b>(3)</b> Số học Mai Hoa hợp nhất ·
-      <b>(4)</b> Element bridging — phát hiện ai làm cầu nối thông quan.
+      <b>(4)</b> Nhịp ngũ hành trung gian — phát hiện ai làm cầu nối thông quan.
     </p>
 
     <div class="fs-form">
@@ -199,7 +199,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
         <div class="formula">
           <div>
             Số lý của từng thành viên =
-            <code>year_branch_idx + lunar_month + lunar_day</code>
+            <span>chỉ số chi năm sinh + tháng âm lịch + ngày âm lịch</span>
           </div>
           <ul class="sig-list">
             <li v-for="s in unifiedSig" :key="s.name">
@@ -241,7 +241,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
       </div>
 
       <!-- Method 4: Bridges -->
-      <h5>Cầu nối ngũ hành (Element bridging)</h5>
+      <h5>Cầu nối ngũ hành (Nhịp ngũ hành trung gian)</h5>
       <ul class="bridges-list">
         <li v-for="(b, i) in bridges" :key="i" :class="['bridge', `clash-${b.clash_type}`]">
           <span class="b-pair">

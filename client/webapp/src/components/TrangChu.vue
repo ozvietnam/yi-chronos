@@ -4,7 +4,7 @@
  * bấm một nút là có lá số bằng lời thường, không cần tài khoản. Người đã có hồ sơ thì thấy luôn
  * lá số của mình. Phần đọc lấy từ /3-layer/from-birth (mở cho khách, không gọi máy viết).
  */
-import { computed, nextTick, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { isAuthenticated, setupProfile } from "../stores/authStore.js";
 import { activePerson, loadMyPersons, personLabel, persons, setActivePerson } from "../stores/userDataStore.js";
 import { addPerson, updatePerson } from "../stores/profileStore.js";
@@ -103,6 +103,20 @@ async function tai() {
     if (cuaLuot === luot) dangTai.value = false;
   }
 }
+onMounted(() => {
+  moO();
+});
+watch(
+  [
+    () => activePerson.value?.birth_datetime_local,
+    () => activePerson.value?.gender,
+    () => activePerson.value?.person_key,
+    () => activePerson.value?.name,
+  ],
+  () => {
+    moO();
+  }
+);
 watch([() => activePerson.value?.birth_datetime_local, () => activePerson.value?.gender, () => activePerson.value?.person_key, () => activePerson.value?.timezone, phaiTuHoa], tai, { immediate: true });
 watch(hienO, async (hien) => { if (hien) moO(); else { await nextTick(); oKetQua.value?.scrollIntoView?.({ block: "start" }); } });
 

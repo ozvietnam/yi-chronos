@@ -246,6 +246,58 @@ function setNow() {
   form.value.minute = d.getMinutes();
 }
 
+const CAN_HAN_VIET = {
+  "甲": "Giáp", "乙": "Ất", "丙": "Bính", "丁": "Đinh", "戊": "Mậu",
+  "己": "Kỷ", "庚": "Canh", "辛": "Tân", "壬": "Nhâm", "癸": "Quý",
+};
+const CHI_HAN_VIET = {
+  "子": "Tý", "丑": "Sửu", "寅": "Dần", "卯": "Mão", "辰": "Thìn", "巳": "Tỵ",
+  "午": "Ngọ", "未": "Mùi", "申": "Thân", "酉": "Dậu", "戌": "Tuất", "亥": "Hợi",
+};
+const CUNG_HAN_VIET = {
+  "坎": "Khảm", "艮": "Cấn", "震": "Chấn", "巽": "Tốn",
+  "離": "Ly", "坤": "Khôn", "兌": "Đoài", "乾": "Càn", "中": "Trung",
+};
+const TINH_HAN_VIET = {
+  "蓬": "Thiên Bồng", "任": "Thiên Nhậm", "沖": "Thiên Xung", "衝": "Thiên Xung", "冲": "Thiên Xung",
+  "輔": "Thiên Phụ", "禽": "Thiên Cầm", "心": "Thiên Tâm",
+  "柱": "Thiên Trụ", "英": "Thiên Anh", "芮": "Thiên Nhuế",
+};
+const MON_HAN_VIET = {
+  "休": "Hưu", "生": "Sinh", "傷": "Thương", "杜": "Đỗ",
+  "景": "Cảnh", "死": "Tử", "驚": "Kinh", "開": "Khai",
+};
+
+function glossCanChi(token) {
+  const s = String(token || "");
+  if (s.length === 2 && CAN_HAN_VIET[s[0]] && CHI_HAN_VIET[s[1]]) {
+    return `${CAN_HAN_VIET[s[0]]} ${CHI_HAN_VIET[s[1]]} (${s})`;
+  }
+  if (s.length === 1 && CAN_HAN_VIET[s]) return `${CAN_HAN_VIET[s]} (${s})`;
+  if (s.length === 1 && CHI_HAN_VIET[s]) return `${CHI_HAN_VIET[s]} (${s})`;
+  return s;
+}
+
+function formatTriPhuCan(list) {
+  return (list || []).map(glossCanChi).join(", ");
+}
+
+function formatTinhCung(pair) {
+  const [tinh, cung] = pair || [];
+  const parts = [];
+  if (tinh) parts.push(TINH_HAN_VIET[tinh] ? `${TINH_HAN_VIET[tinh]} (${tinh})` : tinh);
+  if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);
+  return parts.join(" → ");
+}
+
+function formatMonCung(pair) {
+  const [mon, cung] = pair || [];
+  const parts = [];
+  if (mon) parts.push(MON_HAN_VIET[mon] ? `${MON_HAN_VIET[mon]} (${mon})` : mon);
+  if (cung) parts.push(CUNG_HAN_VIET[cung] ? `${CUNG_HAN_VIET[cung]} (${cung})` : cung);
+  return parts.join(" → ");
+}
+
 const catHungClass = (label) => {
   if (label === "đại cát") return "ch-dai-cat";
   if (label === "cát") return "ch-cat";
@@ -281,7 +333,7 @@ const catHungClass = (label) => {
       </div>
     </section>
 
-    <!-- 📜 Paradigm banner — LUÔN hiển thị (Iron Rule #4 + #6 enforcement) -->
+    <!-- 📜 Lưu ý nguyên tắc đọc bàn — luôn hiển thị -->
     <div class="km-paradigm-banner">
       <strong>Lưu ý:</strong>
       Kỳ Môn Độn Giáp giúp <strong>quan sát sự tương ứng</strong> giữa thời điểm đang xem và hoàn cảnh thực tế —
@@ -386,8 +438,8 @@ const catHungClass = (label) => {
         <label>Phút <input type="number" v-model.number="form.minute" min="0" max="59" /></label>
         <label>Phương pháp
           <select v-model="form.method">
-            <option value="chabu">Chabu 拆補 (giờ, phổ thông)</option>
-            <option value="zhirun">Zhirun 置閏 (giờ, lịch nhuận)</option>
+            <option value="chabu">Phép Sách Bổ (拆補) (giờ, phổ thông)</option>
+            <option value="zhirun">Phép Trí Nhuận (置閏) (giờ, lịch nhuận)</option>
             <option value="minute">Khắc gia 刻家 (mười phút một bàn)</option>
             <option value="gpan">Kim Hàm Ngọc Kính 金函玉鏡 (ngày)</option>
           </select>
@@ -469,16 +521,16 @@ const catHungClass = (label) => {
         </p>
       </div>
 
-      <!-- 🌌 Quan-sát chung — chỉ hiển thị khi task = "Quan-sát chung" hoặc không task -->
+      <!-- 🌌 Quan sát chung — chỉ hiển thị khi chưa chọn việc cụ thể -->
       <div v-else class="km-hero km-hero-quan-sat">
-        <h3 class="km-hero-title">🌌 Bàn này — Quan-sát chung</h3>
+        <h3 class="km-hero-title">🌌 Bàn này — Quan sát chung</h3>
         <p class="km-hero-meta">
           🕐 <strong>{{ state.tiet_khi_vn }}</strong>
           · {{ state.bai_cuc?.duong_am }} {{ state.bai_cuc?.cuc_so }} — {{ state.bai_cuc?.nguyen }}
           · Tứ trụ <span class="mono">{{ state.tu_tru_zh }}</span>
         </p>
         <p class="km-hero-empty">
-          <em>Chọn "Việc muốn quan sát" ở form phía trên + cast lại để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>
+          <em>Chọn "Việc muốn quan sát" ở biểu mẫu phía trên và lập lại quẻ để xem 3 hướng tốt nhất / hướng tránh cho việc cụ thể.</em>
         </p>
       </div>
 
@@ -503,9 +555,9 @@ const catHungClass = (label) => {
       <div class="km-tri-phu" v-if="state.tri_phu_tri_su">
         <h4>Trị Phù – Trị Sử (trục bàn)</h4>
         <div class="km-tri-phu-grid">
-          <div><span class="lbl">Trị Phù thiên can:</span> <span class="mono">{{ state.tri_phu_tri_su.tri_phu_can?.join(", ") }}</span></div>
-          <div><span class="lbl">Trị Phù tinh-cung:</span> <span class="mono">{{ state.tri_phu_tri_su.tri_phu_tinh_cung?.join(" → ") }}</span></div>
-          <div><span class="lbl">Trị Sử môn-cung:</span> <span class="mono">{{ state.tri_phu_tri_su.tri_su_mon_cung?.join(" → ") }}</span></div>
+          <div><span class="lbl">Trị Phù thiên can:</span> <span class="mono">{{ formatTriPhuCan(state.tri_phu_tri_su.tri_phu_can) }}</span></div>
+          <div><span class="lbl">Trị Phù tinh-cung:</span> <span class="mono">{{ formatTinhCung(state.tri_phu_tri_su.tri_phu_tinh_cung) }}</span></div>
+          <div><span class="lbl">Trị Sử môn-cung:</span> <span class="mono">{{ formatMonCung(state.tri_phu_tri_su.tri_su_mon_cung) }}</span></div>
         </div>
       </div>
 

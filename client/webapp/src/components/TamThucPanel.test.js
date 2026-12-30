@@ -97,4 +97,7 @@ it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 
   expect(host.textContent).toContain("55 / 72");
   expect(host.textContent).toContain("10155943");
   expect(host.textContent).toContain("chỉ số đại số rút gọn");
+  expect(host.textContent).toContain("cổ thư phạm vi công cộng");
+  expect(host.textContent).not.toContain("PUBLIC-DOMAIN");
+  expect(host.textContent).toContain("Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
 });

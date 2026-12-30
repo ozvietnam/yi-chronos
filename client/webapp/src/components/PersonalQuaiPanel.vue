@@ -250,22 +250,50 @@ function isToday(d) {
   margin: 0; line-height: 1.5;
 }
 .pq-form {
-  display: grid; grid-template-columns: 2fr 1fr auto;
+  display: grid; grid-template-columns: minmax(140px, 1fr) auto;
   gap: 8px; align-items: end;
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
+}
+.pq-form :deep(.apb) {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0;
+  box-sizing: border-box;
 }
 .pq-form label {
   display: flex; flex-direction: column; gap: 4px;
   font-size: 0.78rem; color: var(--read-text-dim);
+  min-width: 120px;
 }
 .pq-form input {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 6px 8px; font-size: 0.85rem;
+  min-width: 120px; min-height: 44px; box-sizing: border-box;
 }
 .apply-btn {
   background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
   color: var(--read-han); padding: 8px 16px; border-radius: 6px;
   font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .pq-panel {
+    padding: 8px;
+  }
+  .pq-form {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    padding: 8px;
+  }
+  .pq-form label,
+  .pq-form input,
+  .pq-form .apply-btn {
+    width: 100%;
+    min-width: 120px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }
 .apply-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 

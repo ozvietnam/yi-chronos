@@ -151,4 +151,39 @@ describe("TrangChu", () => {
     expect(activePerson.value.person_key).toBe(activePersonKey.value);
     expect(activePerson.value).toMatchObject({ gender: "nữ", relationship: "self" });
   });
+
+  it("nhận ngày sinh + giới tính từ URL sau khi mount → tự điền đủ và bấm Xem lá số chạy ngay", async () => {
+    window.history.replaceState({}, "", "/?birth=1988-06-05T23:30&gender=nam");
+    const { applyBirthFromUrlOnMount } = await import("../composables/useBirthShare.js");
+    applyBirthFromUrlOnMount();
+    await cho();
+    // Khi URL có cả gender, lá số mở thẳng với đúng ngày giờ và giới tính.
+    expect(thanGoi("from-birth")).toHaveLength(1);
+    expect(thanGoi("from-birth")[0]).toMatchObject({
+      birth_datetime_local: "1988-06-05T23:30",
+      gender: "nam",
+    });
+    // Bấm "Xem ngày sinh khác" thì ô ngày/tháng/năm/giờ và radio Nam đều đã điền sẵn, bấm Xem lá số chạy ngay.
+    [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Xem ngày sinh khác")).click();
+    await cho();
+    expect([o("Ngày sinh").value, o("Tháng sinh").value, o("Năm sinh").value, o("Giờ sinh").value]).toEqual(["5", "6", "1988", "23"]);
+    expect(host.querySelector('input[value="nam"]').checked).toBe(true);
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    expect(host.querySelector("[role=alert]")).toBeNull();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("nhận ngày sinh từ URL chưa có gender → vẫn điền đủ ngày/tháng/năm/giờ vào ô nhập, không báo thiếu ngày", async () => {
+    window.history.replaceState({}, "", "/?birth=1988-06-05T23:30");
+    const { applyBirthFromUrlOnMount } = await import("../composables/useBirthShare.js");
+    applyBirthFromUrlOnMount();
+    await cho();
+    expect([o("Ngày sinh").value, o("Tháng sinh").value, o("Năm sinh").value, o("Giờ sinh").value]).toEqual(["5", "6", "1988", "23"]);
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    expect(host.querySelector("[role=alert]").textContent).not.toContain("Xin nhập đủ ngày, tháng, năm sinh.");
+    expect(host.querySelector("[role=alert]").textContent).toContain("chọn nam hay nữ");
+    window.history.replaceState({}, "", "/");
+  });
 });
