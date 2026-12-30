@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 from skyfield.framelib import ecliptic_frame
 
 from engine.sky import (
@@ -56,14 +57,60 @@ def _signed_diff(a: float, b: float) -> float:
     return (a - b + 540.0) % 360.0 - 180.0
 
 
-def _bulk_longitudes(eph, ts, body_key: str, datetimes: list[datetime]):
+def _signed_diff_vec(a: np.ndarray, b: float | np.ndarray) -> np.ndarray:
+    return (a - b + 540.0) % 360.0 - 180.0
+
+
+def _bulk_longitudes(earth_at, body) -> np.ndarray:
     """Vectorized geocentric apparent ecliptic longitudes (degrees)."""
-    times = ts.from_datetimes(datetimes)
-    earth = eph["earth"]
-    body = eph[body_key]
-    apparent = earth.at(times).observe(body).apparent()
-    _lat, lon, _dist = apparent.frame_latlon(ecliptic_frame)
-    return [v % 360.0 for v in lon.degrees.tolist()]
+    _lat, lon, _dist = earth_at.observe(body).apparent().frame_latlon(ecliptic_frame)
+    return np.atleast_1d(lon.degrees % 360.0)
+
+
+def _bisect_aspects_vec(
+    earth,
+    ts,
+    body,
+    targets: np.ndarray,
+    lo_dts: list[datetime],
+    hi_dts: list[datetime],
+    max_iter: int = 40,
+) -> tuple[list[datetime], np.ndarray]:
+    """Vectorized bisection matching scalar _bisect_aspect to the microsecond."""
+    n = len(targets)
+    if n == 0:
+        return [], np.empty(0, dtype=float)
+
+    lo_ts = np.array([d.timestamp() for d in lo_dts], dtype=float)
+    hi_ts = np.array([d.timestamp() for d in hi_dts], dtype=float)
+
+    def _lon_at_epochs(epochs: np.ndarray) -> np.ndarray:
+        dts = [datetime.fromtimestamp(float(s), tz=timezone.utc) for s in epochs]
+        return _bulk_longitudes(earth.at(ts.from_datetimes(dts)), body)
+
+    d_lo = _signed_diff_vec(_lon_at_epochs(lo_ts), targets)
+    result_ts = lo_ts.copy()
+    exact_zero = d_lo == 0
+    active = ~exact_zero
+
+    for _ in range(max_iter):
+        active = active & ((hi_ts - lo_ts) >= 3600.0)
+        idx = np.flatnonzero(active)
+        if idx.size == 0:
+            break
+        mid_ts = lo_ts[idx] + (hi_ts[idx] - lo_ts[idx]) / 2.0
+        d_mid = _signed_diff_vec(_lon_at_epochs(mid_ts), targets[idx])
+        go_left = (d_lo[idx] * d_mid) <= 0
+        hi_ts[idx[go_left]] = mid_ts[go_left]
+        right_idx = idx[~go_left]
+        lo_ts[right_idx] = mid_ts[~go_left]
+        d_lo[right_idx] = d_mid[~go_left]
+
+    non_zero = ~exact_zero
+    result_ts[non_zero] = lo_ts[non_zero] + (hi_ts[non_zero] - lo_ts[non_zero]) / 2.0
+    exact_dts = [datetime.fromtimestamp(float(s), tz=timezone.utc) for s in result_ts]
+    exact_lons = _lon_at_epochs(result_ts)
+    return exact_dts, exact_lons
 
 
 def _bisect_aspect(eph, ts, body_key: str, target_point: float, t_low: datetime, t_high: datetime, max_iter: int = 40) -> datetime:
@@ -110,7 +157,11 @@ def compute_transit_hits(
     else:
         birth_dt = birth_dt.astimezone(timezone.utc)
 
+    if span_years < 0 or step_days <= 0:
+        return []
+
     eph, ts = _load_ephemeris()
+    earth = eph["earth"]
     natal_t = ts.from_datetime(birth_dt)
 
     natal_lons: dict[str, float] = {}
@@ -130,40 +181,59 @@ def compute_transit_hits(
         sample_dts.append(cur)
         cur = cur + step
 
+    if len(sample_dts) < 2:
+        return []
+
+    earth_at_coarse = earth.at(ts.from_datetimes(sample_dts))
     hits: list[TransitHit] = []
     for transit_name in TRANSIT_SLOW_BODIES:
-        transit_key = BODY_EPHEMERIS_KEYS[transit_name]
-        transit_lons = _bulk_longitudes(eph, ts, transit_key, sample_dts)
+        body = eph[BODY_EPHEMERIS_KEYS[transit_name]]
+        transit_lons = _bulk_longitudes(earth_at_coarse, body)
+
+        targets: list[float] = []
+        lo_dts: list[datetime] = []
+        hi_dts: list[datetime] = []
+        meta: list[tuple[str, str, float]] = []
 
         for natal_name, natal_lon in natal_lons.items():
             for aspect_name, aspect_angle in TRANSIT_ASPECTS:
                 target = (natal_lon + aspect_angle) % 360.0
-                diffs = [_signed_diff(l, target) for l in transit_lons]
+                diffs = _signed_diff_vec(transit_lons, target)
+                prev_d = diffs[:-1]
+                cur_d = diffs[1:]
+                mask = (prev_d * cur_d < 0) & (np.abs(prev_d) < 25.0) & (np.abs(cur_d) < 25.0)
+                for idx in np.flatnonzero(mask):
+                    i = int(idx) + 1
+                    targets.append(target)
+                    lo_dts.append(sample_dts[i - 1])
+                    hi_dts.append(sample_dts[i])
+                    meta.append((natal_name, aspect_name, float(aspect_angle)))
 
-                for i in range(1, len(diffs)):
-                    prev_d = diffs[i - 1]
-                    cur_d = diffs[i]
-                    if prev_d * cur_d < 0 and abs(prev_d) < 25.0 and abs(cur_d) < 25.0:
-                        exact = _bisect_aspect(eph, ts, transit_key, target, sample_dts[i - 1], sample_dts[i])
-                        age = (exact - birth_dt).total_seconds() / (365.25 * 86400.0)
-                        if age < 0 or age > span_years:
-                            continue
-                        lon_at, _ = _ecliptic_longitude(eph, transit_key, ts.from_datetime(exact))
-                        sign, sign_deg = _longitude_to_sign(lon_at)
-                        date_iso = exact.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-                        hits.append(
-                            TransitHit(
-                                date_utc=date_iso,
-                                age_years=round(age, 3),
-                                transit_body=transit_name,
-                                natal_point=natal_name,
-                                aspect_type=aspect_name,
-                                aspect_angle=float(aspect_angle),
-                                transit_sign=sign,
-                                transit_degree=round(sign_deg, 3),
-                                importance=_classify_importance(transit_name, natal_name, aspect_name),
-                            )
-                        )
+        if not targets:
+            continue
+
+        exact_dts, exact_lons = _bisect_aspects_vec(
+            earth, ts, body, np.array(targets, dtype=float), lo_dts, hi_dts
+        )
+        for exact, lon_at, (natal_name, aspect_name, aspect_angle) in zip(exact_dts, exact_lons, meta):
+            age = (exact - birth_dt).total_seconds() / (365.25 * 86400.0)
+            if age < 0 or age > span_years:
+                continue
+            sign, sign_deg = _longitude_to_sign(float(lon_at))
+            date_iso = exact.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            hits.append(
+                TransitHit(
+                    date_utc=date_iso,
+                    age_years=round(age, 3),
+                    transit_body=transit_name,
+                    natal_point=natal_name,
+                    aspect_type=aspect_name,
+                    aspect_angle=aspect_angle,
+                    transit_sign=sign,
+                    transit_degree=round(sign_deg, 3),
+                    importance=_classify_importance(transit_name, natal_name, aspect_name),
+                )
+            )
 
     hits.sort(key=lambda h: h.age_years)
     return hits

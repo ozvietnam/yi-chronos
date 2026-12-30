@@ -68,3 +68,14 @@ def test_determinism():
     a = [r.to_dict() for r in compute_solar_returns(birth, span_years=10)]
     b = [r.to_dict() for r in compute_solar_returns(birth, span_years=10)]
     assert a == b
+
+
+def test_solar_returns_90y_fast_and_edge_case():
+    import time
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    assert compute_solar_returns(birth, span_years=-1) == []
+    t0 = time.perf_counter()
+    res = compute_solar_returns(birth, lat=21.0285, lon=105.8542, span_years=90)
+    elapsed = time.perf_counter() - t0
+    assert len(res) == 91
+    assert elapsed < 1.5, f"solar_returns 90y took {elapsed:.2f}s"
