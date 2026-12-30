@@ -220,7 +220,6 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
             loading="eager"
             decoding="async"
           />
-          <span class="tc-portrait-slip">Chủ tinh</span>
         </button>
 
         <div class="tc-dau-main">
@@ -234,7 +233,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
               </svg>
               <h2 class="tc-kq-title">Lá số của {{ personLabel(activePerson) }}</h2>
             </div>
-            <ActivePersonBar v-if="isAuthenticated" />
+            <ActivePersonBar v-if="isAuthenticated" hide-name />
             <button v-else type="button" class="tc-doi-ngay" @click="nhapLai = true">Xem ngày sinh khác</button>
           </div>
 
@@ -284,7 +283,7 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
     </div>
 
     <HopTranhSao :tranh="tranhDangXem" @close="tranhDangXem = null" />
-    <QuickTasksPanel ref="viecNhanh" />
+    <QuickTasksPanel ref="viecNhanh" :collapsed="!hienO" />
   </div>
 </template>
 
@@ -672,17 +671,6 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   object-fit: cover;
   border-radius: 3px;
 }
-.tc-portrait-slip {
-  display: block;
-  padding: 2px 4px 1px;
-  color: var(--read-text-dim);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-style: italic;
-  font-weight: 500;
-  text-align: center;
-  white-space: nowrap;
-}
 .tc-dau-main {
   display: flex;
   flex-direction: column;
@@ -824,10 +812,6 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
     padding: 5px;
     gap: 4px;
     margin-inline: auto;
-  }
-  .tc-portrait-slip {
-    font-size: 0.7rem;
-    padding: 2px 3px 1px;
   }
   .tc-dau-top {
     flex-direction: column;

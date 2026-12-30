@@ -15,7 +15,6 @@ const props = defineProps({
 });
 const emit = defineEmits(["xem-cung", "xem-tranh"]);
 
-const AN_TRIEN = ["命", "祿", "緣", "運"];
 const tranhThe = computed(() => bonTranhBinhPhong(props.tomTat.bon_the, props.muoiHai));
 
 const dongThongTin = computed(() => {
@@ -85,7 +84,6 @@ function tachY(text) {
 
     <div class="btk-grid">
       <article v-for="(the, i) in tomTat.bon_the" :key="the.ma" class="btk-card yi-corners" :style="{ '--stagger': `${i * 55}ms` }">
-        <span class="btk-seal-char" aria-hidden="true">{{ AN_TRIEN[i] || (i + 1) }}</span>
         <header class="btk-card-head">
           <button
             v-if="tranhThe[i]"
@@ -272,32 +270,11 @@ g.active .btk-svg-label {
   transform: translateY(-2px);
   border-color: var(--read-rule);
 }
-.btk-seal-char {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 3px;
-  border: 1px solid var(--read-vermilion);
-  background: var(--read-vermilion-soft);
-  color: var(--read-vermilion-text);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1;
-  opacity: 0.72;
-  pointer-events: none;
-  user-select: none;
-}
 .btk-card-head {
   display: flex;
   align-items: center;
   gap: 14px;
   padding-bottom: 13px;
-  padding-right: 40px;
   border-bottom: 1px solid var(--read-border);
 }
 .btk-cameo {

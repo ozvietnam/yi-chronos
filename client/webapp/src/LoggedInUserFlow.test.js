@@ -167,6 +167,10 @@ describe("Luồng người dùng thường sau đăng nhập (role=user)", () =>
     expect(labels).toEqual(["Luận giải", "Môn cổ học", "Thư viện & Đời sống", "Tài khoản"]);
     expect(host.querySelector(".tab-admin-entry")).toBeNull();
     expect(host.querySelector(".diag-button")).toBeNull();
+    expect(host.querySelector(".topbar-actions .rc-fab")).not.toBeNull();
+    expect(host.querySelector(".topbar-actions .hermes-fab")).not.toBeNull();
+    expect(host.querySelector(".theme-seg")).toBeNull();
+    expect(host.querySelector(".hoi-tu-entry-strip")).toBeNull();
     expect(host.textContent).not.toContain("Khám phá thêm");
     expect(host.textContent).not.toContain("Điển tịch · Quản trị");
 

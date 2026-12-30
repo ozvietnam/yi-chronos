@@ -10,6 +10,10 @@ import { computed } from "vue";
 import { persons, activePerson, activePersonKey, setActivePerson, personLabel } from "../stores/userDataStore.js";
 import GioDongHo from "./GioDongHo.vue";
 
+const props = defineProps({
+  hideName: { type: Boolean, default: false },
+});
+
 const hasPerson = computed(() => !!activePerson.value);
 const list = computed(() => persons.value || []);
 
@@ -27,7 +31,7 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
 <template>
   <div class="apb">
     <template v-if="hasPerson">
-      <span class="apb-name">{{ personLabel(activePerson) }}</span>
+      <span v-if="!hideName" class="apb-name">{{ personLabel(activePerson) }}</span>
       <span class="apb-meta">
         sinh {{ fmtBirth(activePerson.birth_datetime_local) }} <em>dương</em>
         <template v-if="activePerson.gender"> · {{ activePerson.gender }}</template>

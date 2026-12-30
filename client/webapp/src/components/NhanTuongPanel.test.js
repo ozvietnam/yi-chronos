@@ -430,5 +430,17 @@ describe("NhanTuongPanel", () => {
     expect(techDetails).not.toBeNull();
     expect(techDetails.hasAttribute("open")).toBe(false);
     expect(techDetails.textContent).toContain("bytes_zeroized=true");
+
+    // 4 thẻ chi tiết kênh cũng được thu gọn mặc định cho gọn mắt
+    const channelDetails = host.querySelector("details.nt-channel-details");
+    expect(channelDetails).not.toBeNull();
+    expect(channelDetails.hasAttribute("open")).toBe(false);
+
+    // Chế độ ảnh thu gọn phần chỉnh tay vào details.nt-optional-manual
+    btn("Tải ảnh / Camera").click();
+    await flush();
+    const optManual = host.querySelector("details.nt-optional-manual");
+    expect(optManual).not.toBeNull();
+    expect(optManual.hasAttribute("open")).toBe(false);
   });
 });

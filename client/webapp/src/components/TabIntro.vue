@@ -21,10 +21,13 @@ defineProps({
         <p>{{ purpose }}</p>
       </div>
     </div>
-    <ol v-if="steps.length" class="ti-steps">
-      <li v-for="(s, i) in steps" :key="i">{{ s }}</li>
-    </ol>
-    <p v-if="warning" class="ti-warning">⚠ {{ warning }}</p>
+    <details v-if="steps.length || warning" class="ti-more">
+      <summary>Cách xem &amp; lưu ý</summary>
+      <ol v-if="steps.length" class="ti-steps">
+        <li v-for="(s, i) in steps" :key="i">{{ s }}</li>
+      </ol>
+      <p v-if="warning" class="ti-warning">⚠ {{ warning }}</p>
+    </details>
   </section>
 </template>
 
@@ -34,12 +37,23 @@ defineProps({
   border: 0;
   border-bottom: 1px solid var(--read-border);
   border-radius: 0;
-  padding: 6px 0 16px;
-  margin-bottom: 18px;
+  padding: 2px 0 12px;
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
+.ti-more {
+  font-size: 0.84rem;
+  color: var(--read-text-dim);
+}
+.ti-more summary {
+  cursor: pointer;
+  color: var(--read-text-soft);
+  font-weight: 600;
+  user-select: none;
+}
+.ti-more[open] summary { margin-bottom: 6px; }
 
 .ti-head { display: flex; gap: 14px; align-items: flex-start; }
 .ti-icon {

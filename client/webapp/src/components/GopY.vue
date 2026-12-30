@@ -22,13 +22,15 @@ async function gui() {
   <section class="gy">
     <p v-if="xong" class="gy-xong">Cảm ơn bạn. Lời góp ý đã tới người làm trang.</p>
     <template v-else>
-      <h3>Phần vừa đọc có dễ hiểu không?</h3>
-      <div class="gy-muc" role="group" aria-label="Mức dễ hiểu">
-        <button v-for="[m, t] in MUC" :key="m" type="button" :aria-pressed="chon === m" :class="{ on: chon === m }" @click="chon = m">{{ t }}</button>
+      <div class="gy-bar">
+        <h3>Phần vừa đọc có dễ hiểu không?</h3>
+        <div class="gy-muc" role="group" aria-label="Mức dễ hiểu">
+          <button v-for="[m, t] in MUC" :key="m" type="button" :aria-pressed="chon === m" :class="{ on: chon === m }" @click="chon = m">{{ t }}</button>
+        </div>
       </div>
       <template v-if="chon">
         <label>Chỗ nào làm bạn vướng, hay muốn có thêm gì? (không bắt buộc)
-          <textarea v-model="loi" rows="3" maxlength="1000"></textarea>
+          <textarea v-model="loi" rows="2" maxlength="1000"></textarea>
         </label>
         <p class="gy-phu">Góp ý gửi đi không kèm tên hay ngày sinh. Xin đừng ghi chuyện riêng tư vào đây.</p>
         <button type="button" class="gy-gui" :disabled="ban" @click="gui">{{ ban ? "Đang gửi…" : "Gửi góp ý" }}</button>
@@ -39,10 +41,11 @@ async function gui() {
 </template>
 
 <style scoped>
-.gy { padding: 20px 0 6px; border-top: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
-.gy h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.1rem; color: var(--read-heading); }
+.gy { padding: 12px 0 4px; border-top: 1px solid var(--read-border); background: transparent; color: var(--read-text); }
+.gy-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+.gy h3 { margin: 0; font-family: var(--font-display); font-size: 0.94rem; color: var(--read-text-soft); font-weight: 600; }
 .gy-muc { display: inline-flex; flex-wrap: nowrap; border: 1px solid var(--read-border); border-radius: 8px; overflow: hidden; }
-.gy-muc button { min-height: 44px; padding: 8px 16px; border: 0; border-right: 1px solid var(--read-border); border-radius: 0; background: transparent; color: var(--read-text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.gy-muc button { min-height: 36px; padding: 6px 14px; border: 0; border-right: 1px solid var(--read-border); border-radius: 0; background: transparent; color: var(--read-text); font: inherit; font-size: 0.85rem; cursor: pointer; }
 .gy-muc button:last-child { border-right: 0; }
 .gy-muc button.on { background: var(--read-cite-bg); color: var(--read-heading); font-weight: 700; }
 .gy .gy-gui { margin-top: 8px; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--bg-app); font: inherit; font-weight: 700; cursor: pointer; }

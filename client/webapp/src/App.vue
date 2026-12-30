@@ -496,12 +496,7 @@ function handleLucHaoCastResult(payload) {
   latestLucHaoMeta.value = payload.meta;
 }
 
-const { startReadingPrefs, theme: readingTheme, setTheme: setReadingTheme } = useReadingPrefs();
-const TAM_CANH = [
-  { id: "sepia", label: "Sơn mài", title: "Cảnh Sơn Mài Hắc Kim" },
-  { id: "paper", label: "Giấy dó", title: "Cảnh Tống Bản Tuyên Chỉ (Giấy dó)" },
-  { id: "dark", label: "Đài đêm", title: "Cảnh Đài Quan Tượng Đêm" },
-];
+const { startReadingPrefs } = useReadingPrefs();
 
 // ActivePersonBar "Đổi người / Nhập ở tab Hồ sơ" → chuyển sang tab quản lý hồ sơ.
 function onNavTab(e) {
@@ -578,21 +573,8 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="topbar-actions">
-          <div class="theme-seg" role="group" aria-label="Chọn cảnh đọc">
-            <button
-              v-for="c in TAM_CANH"
-              :key="c.id"
-              type="button"
-              class="theme-seg-btn"
-              :class="{ active: readingTheme === c.id }"
-              :title="c.title"
-              :aria-pressed="readingTheme === c.id"
-              @click="setReadingTheme(c.id)"
-            >
-              <span class="theme-seg-dot" :class="`theme-seg-dot--${c.id}`" aria-hidden="true"></span>
-              <span class="theme-seg-lbl">{{ c.label }}</span>
-            </button>
-          </div>
+          <YiHermesChat v-if="isAuthenticated" inline :active-tab="activeMainTab" @navigate="(tab) => (activeMainTab = tab)" />
+          <ReadingControls inline />
           <UserBadge />
           <button v-if="tabHien === 'universe'" class="refresh-button" type="button" @click="loadUniverse" :title="loadingUniverse ? 'Đang tải dữ liệu vũ trụ' : 'Tải lại dữ liệu vũ trụ'">
             <RotateCcw :size="16" :class="{ spinning: loadingUniverse }" />
@@ -663,15 +645,6 @@ onBeforeUnmount(() => {
       <p v-if="feedbackStatus" class="status-message success">{{ feedbackStatus }}</p>
 
       <template v-if="tabHien === 'trang-chu'">
-        <div class="hoi-tu-entry-strip">
-          <span class="hoi-tu-entry-copy">
-            Mới: <strong>Trang Hội Tụ 12 Môn</strong> — gom bản mệnh, câu hỏi quyết định và lịch pháp trên 1 trang.
-          </span>
-          <button type="button" class="hoi-tu-entry-btn" @click="onOpenPage('hoi-tu')">
-            <SchoolIcon name="hoi-tu" :size="15" />
-            <span>Mở Trang Hội Tụ →</span>
-          </button>
-        </div>
         <TrangChu />
       </template>
       <MoiDangKy v-else-if="tabHien === 'moi-dang-ky'" :key="activeMainTab" :muc="activeMainTab" :ten="CAN_TAI_KHOAN[activeMainTab][0]" :gi="CAN_TAI_KHOAN[activeMainTab][1]" />
@@ -1027,17 +1000,6 @@ onBeforeUnmount(() => {
 
       <!-- Tab Nhân Tướng Học Thực Chứng (Zero-Storage — không lưu ảnh) -->
       <section v-else-if="tabHien === 'nhan-tuong'" class="single-column" aria-label="Nhân Tướng Học">
-        <TabIntro
-          icon="nhan-tuong"
-          title="Nhân Tướng Học Thực Chứng"
-          purpose="Phân tích hình thái tham khảo theo cổ tịch (Băng Giám, Tâm Tướng, Cheiro 1897, Galton 1892). Ảnh chỉ xử lý tạm trong bộ nhớ và xóa sạch ngay sau khi trả kết quả."
-          :steps="[
-            'Chọn kênh phân tích (khuôn mặt, lòng bàn tay, vân tay hoặc sách 12 tầng).',
-            'Không lưu ảnh, không lưu đặc trưng sinh trắc học xuống máy chủ.',
-            'Đọc đối chiếu cổ văn và nhãn độ tin cậy khoa học.'
-          ]"
-          warning="Không dùng làm kết luận y khoa, tuyển dụng hay phán đoán số phận."
-        />
         <NhanTuongPanel />
       </section>
 
@@ -1211,54 +1173,13 @@ onBeforeUnmount(() => {
       </section>
     </section>
 
-    <!-- Floating Hermes chat — luôn hiện ở góc dưới phải mọi tab -->
-    <YiHermesChat v-if="isAuthenticated" :active-tab="activeMainTab" @navigate="(tab) => (activeMainTab = tab)" />
-
     <!-- Global wiki popup — hiển thị khi click 1 thuật ngữ Tử Vi trong panel -->
     <WikiPopup />
 
     <!-- First-time profile setup — bắt user mới đăng ký nhập birth_datetime 1 lần -->
     <OnboardingModal />
-
-    <!-- Reading comfort: global text-size + reading-theme control (floating) -->
-    <ReadingControls />
   </main>
 </template>
-
-<style scoped>
-.hoi-tu-entry-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 14px;
-  max-width: 980px;
-  margin: 0 auto 12px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--read-border-strong);
-  background: var(--read-cite-bg);
-  color: var(--read-text-soft);
-  font-size: 0.875rem;
-}
-.hoi-tu-entry-copy strong { color: var(--read-heading); }
-.hoi-tu-entry-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--read-border-strong);
-  background: var(--read-btn-bg);
-  color: var(--read-btn-fg);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.hoi-tu-entry-btn:hover { filter: brightness(1.05); }
-.hoi-tu-entry-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
-</style>
 
 <style>
 /* Độ ưu tiên cao hơn html[data-reading="paper"] .workspace-editorial .main-tabs button (0,3,2 / 0,4,2) trong main.css */
@@ -1307,7 +1228,6 @@ html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-
   .app-shell:has(.ht-shell) .topbar-v2,
   .app-shell:has(.ht-shell) .main-tabs,
   .app-shell:has(.ht-shell) .url-birth-banner,
-  .app-shell:has(.ht-shell) .hoi-tu-entry-strip,
   .app-shell:has(.ht-shell) .rc-root,
   .app-shell:has(.ht-shell) .hermes-fab,
   .app-shell:has(.ht-shell) .hermes-overlay {

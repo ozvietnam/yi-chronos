@@ -1592,53 +1592,6 @@ textarea {
   box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px var(--read-vermilion-soft);
 }
 
-/* ─── Bộ chuyển nhanh Tam Cảnh (Sơn mài · Giấy dó · Đài đêm) ─── */
-.theme-seg {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
-  border: 1px solid var(--read-border);
-  background: var(--read-bg-soft);
-}
-.theme-seg-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--read-text-dim);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
-}
-.theme-seg-btn:hover {
-  color: var(--read-heading);
-  background: var(--read-overlay-hover);
-}
-.theme-seg-btn.active {
-  background: var(--read-surface-elevated);
-  border-color: var(--read-border-strong);
-  color: var(--read-heading);
-  font-weight: 700;
-}
-.theme-seg-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex: none;
-  border: 1px solid rgba(133, 70, 18, 0.45);
-}
-.theme-seg-dot--sepia { background: #251d16; box-shadow: inset 0 0 0 1.5px #e8be5a; }
-.theme-seg-dot--paper { background: #f3ead6; box-shadow: inset 0 0 0 1.5px #a62b1a; }
-.theme-seg-dot--dark { background: #162026; box-shadow: inset 0 0 0 1.5px #6da89a; }
-
 /* ─── Đồng bộ biến cho .app-shell theo 3 cảnh đọc ─── */
 .app-shell:has(.workspace-editorial) {
   background-color: var(--read-bg);
@@ -1763,37 +1716,106 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
   border: 0;
   border-bottom: 1px solid var(--read-border);
   border-radius: 0;
-  padding: 6px 0 0;
-  margin: 0 0 26px;
+  padding: 4px 0 0;
+  margin: 0 0 18px;
   gap: 4px;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.workspace-editorial .main-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 @media (max-width: 980px) {
   .workspace-editorial .main-tabs {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    row-gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    row-gap: 0;
     padding-right: 14px;
   }
   .workspace-editorial .main-tabs button,
   .workspace-editorial .nav-dd-trigger {
     padding: 8px 10px 9px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    flex-shrink: 0;
   }
 }
 
-@media (max-width: 480px) {
-  .theme-seg-lbl {
+@media (max-width: 640px) {
+  .workspace-editorial .topbar-v2 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    overflow: visible;
+  }
+  .workspace-editorial .topbar-brand {
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .workspace-editorial .brand-glyph {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .workspace-editorial .brand-glyph svg {
+    width: 22px;
+    height: 22px;
+  }
+  .workspace-editorial .topbar-brand-text h1 {
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+  }
+  .workspace-editorial .topbar-brand-text p:not(:has(.ruleset-pill)) {
     display: none;
   }
-  .theme-seg-btn {
-    padding: 0 9px;
+  .workspace-editorial .topbar-actions {
+    gap: 5px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    width: auto;
+    max-width: none;
+  }
+  .workspace-editorial .ub-pill {
+    padding: 6px 10px;
     min-height: 36px;
-    min-width: 36px;
-    justify-content: center;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 420px) {
+  .workspace-editorial .topbar-v2 {
+    padding: 8px 6px;
+    gap: 6px;
+  }
+  .workspace-editorial .brand-glyph {
+    width: 26px;
+    height: 26px;
+  }
+  .workspace-editorial .brand-glyph svg {
+    width: 19px;
+    height: 19px;
+  }
+  .workspace-editorial .topbar-brand-text h1 {
+    font-size: 0.86rem;
+    letter-spacing: 0.01em;
+  }
+  .workspace-editorial .ub-pill {
+    padding: 6px 8px;
+    font-size: 0.73rem;
   }
 }
 
@@ -1837,18 +1859,14 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
 
   .workspace-editorial .main-tabs {
     background: var(--read-bg);
-    padding: 6px 14px 0;
+    padding: 4px 12px 0;
     margin-inline: -14px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     width: calc(100% + 28px);
   }
 }
 
 @media (max-width: 560px) {
-  .workspace-editorial .topbar-brand-text h1 {
-    font-size: 1.35rem;
-  }
-
   .workspace-editorial .topbar-brand-text p {
     font-size: 0.8125rem;
   }
