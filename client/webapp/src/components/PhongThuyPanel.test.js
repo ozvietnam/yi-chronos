@@ -156,3 +156,40 @@ it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ
   expect(host.textContent).toContain("84,03%");
   expect(host.textContent).toContain("15,22%");
 });
+
+it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông báo khi không có tuổi khách", async () => {
+  await mountPanel();
+  const links = [...host.querySelectorAll(".pt-pdf-quicklinks a")].map((a) => ({
+    href: a.getAttribute("href"),
+    target: a.getAttribute("target"),
+    rel: a.getAttribute("rel"),
+  }));
+  expect(links).toEqual([
+    {
+      href: "/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
+  ]);
+
+  // Giả lập lỗi rồi đổi tab -> lỗi cũ phải biến mất
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/phong-thuy/duong-trach")) {
+      return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({ detail: "Lỗi thử" }) });
+    }
+    return okJson({
+      target_year: 2027, target_can_chi: "Đinh Mùi", host_year: 1988,
+      host: { can_chi: "Mậu Thìn", nap_am: "Đại Lâm Mộc" },
+      clean_no_clash_count: 0, total_evaluated: 0, top_guests: [],
+    });
+  }));
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  expect(host.querySelector(".pt-error")).not.toBeNull();
+  host.querySelectorAll(".pt-tab")[3].click();
+  await flush();
+  expect(host.querySelector(".pt-error")).toBeNull();
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  expect(host.querySelector(".pt-xd-empty")?.textContent).toContain("Chưa có tuổi khách phù hợp");
+});

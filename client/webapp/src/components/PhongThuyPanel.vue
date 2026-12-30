@@ -60,6 +60,11 @@ const compassAngleStyle = computed(() => ({
 const fmtNum = (val, digits = 1) =>
   Number(val ?? 0).toFixed(digits).replace(".", ",");
 
+function switchTab(tab) {
+  activeTab.value = tab;
+  error.value = "";
+}
+
 async function runDuongTrach() {
   loading.value = true;
   error.value = "";
@@ -175,7 +180,7 @@ async function runXongDat() {
           :aria-selected="activeTab === 'duong_trach'"
           class="pt-tab"
           :class="{ active: activeTab === 'duong_trach' }"
-          @click="activeTab = 'duong_trach'"
+          @click="switchTab('duong_trach')"
         >
           Dương Trạch 360°
         </button>
@@ -185,7 +190,7 @@ async function runXongDat() {
           :aria-selected="activeTab === 'trach_nhat'"
           class="pt-tab"
           :class="{ active: activeTab === 'trach_nhat' }"
-          @click="activeTab = 'trach_nhat'"
+          @click="switchTab('trach_nhat')"
         >
           Trạch Nhật Hiệp Kỷ
         </button>
@@ -195,7 +200,7 @@ async function runXongDat() {
           :aria-selected="activeTab === 'tet_xuat_hanh'"
           class="pt-tab"
           :class="{ active: activeTab === 'tet_xuat_hanh' }"
-          @click="activeTab = 'tet_xuat_hanh'"
+          @click="switchTab('tet_xuat_hanh')"
         >
           Xuất Hành Tết 2027
         </button>
@@ -205,7 +210,7 @@ async function runXongDat() {
           :aria-selected="activeTab === 'xong_dat'"
           class="pt-tab"
           :class="{ active: activeTab === 'xong_dat' }"
-          @click="activeTab = 'xong_dat'"
+          @click="switchTab('xong_dat')"
         >
           Xông Đất Tết 2027
         </button>
@@ -512,10 +517,24 @@ async function runXongDat() {
                 <td>{{ bandLabelVi(g.band) }}</td>
                 <td>{{ (g.reasons || []).join("; ") }}</td>
               </tr>
+              <tr v-if="!(xdResult.top_guests || []).length" class="pt-xd-empty">
+                <td colspan="6" class="pt-muted">Chưa có tuổi khách phù hợp trong khoảng đã chọn — hãy nới rộng khoảng năm sinh.</td>
+              </tr>
             </tbody>
           </table>
         </div>
         <p class="pt-muted">{{ xdResult.disclaimer_vi || "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ để tham khảo chọn người vui vẻ, hòa hợp đầu năm — không phải phán định tốt/xấu tuyệt đối." }}</p>
+      </div>
+    </div>
+
+    <div class="pt-pdf-box" aria-label="Ấn phẩm PDF Trạch Nhật Tết 2027">
+      <p class="pt-pdf-note">Sổ tay phạm vi công cộng (30 ngày tháng Giêng, 60 Hoa Giáp Xông Đất &amp; 8 Cung Phi):</p>
+      <div class="pt-pdf-quicklinks">
+        <a
+          href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Trạch Nhật &amp; Xông Đất Tết 2027</a>
       </div>
     </div>
   </section>
@@ -661,9 +680,30 @@ async function runXongDat() {
 .pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
 .pt-table th { color: var(--read-han, #e8be5a); }
 .pt-good { color: var(--read-green, #9ecbb3); font-weight: 600; }
+.pt-pdf-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+}
+.pt-pdf-note { margin: 0; font-size: 0.84rem; color: var(--read-text-dim, #bfa98b); }
+.pt-pdf-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pt-pdf-quicklinks a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, var(--read-border, rgba(232, 190, 90, 0.21)));
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  color: var(--read-heading, #fffaf0);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
 @media (max-width: 640px) {
   .pt-tabs { flex-wrap: wrap; }
-  .pt-tab, .pt-btn-primary { min-height: 44px; }
+  .pt-tab, .pt-btn-primary, .pt-pdf-quicklinks a { min-height: 44px; }
   .pt-form-grid { grid-template-columns: 1fr; }
   .pt-form-grid label { width: 100%; min-width: 0; }
   .pt-form-grid input,
