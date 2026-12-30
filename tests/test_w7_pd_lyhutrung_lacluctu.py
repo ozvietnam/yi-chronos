@@ -73,6 +73,11 @@ def test_w7_pd_ly_hu_trung_and_lac_luc_tu() -> None:
         for lno, ln in enumerate(md_text.splitlines(), 1):
             assert ln.count("`") % 2 == 0, (bid, lno, ln)
             assert ln.count("(") == ln.count(")"), (bid, lno, ln)
+            assert ln.count("**") % 2 == 0, (bid, lno, ln)
+            assert "***" not in ln, (bid, lno, ln)
+            assert not re.match(r"^\s+\*\s+", ln), (bid, lno, ln)
+            assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
+            assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
             assert not ln.startswith("#### "), (bid, lno, ln)
             rep_p = re.search(r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", ln, re.IGNORECASE)
             assert rep_p is None, (bid, lno, rep_p.group(0))
@@ -105,12 +110,15 @@ def test_w7_pd_ly_hu_trung_and_lac_luc_tu() -> None:
             fitz = None
         if fitz is not None:
             doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-            for pno, p in enumerate(doc):
-                assert "#### " not in p.get_text(), (bid, pno + 1)
-                for l in p.get_links():
-                    assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
-                for f in p.get_fonts():
-                    assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            try:
+                for pno, p in enumerate(doc):
+                    assert "#### " not in p.get_text(), (bid, pno + 1)
+                    for l in p.get_links():
+                        assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                    for f in p.get_fonts():
+                        assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            finally:
+                doc.close()
 
 
 def test_w7_all_60_hoa_giap_in_ly_hu_trung_and_tu_binh_core() -> None:
