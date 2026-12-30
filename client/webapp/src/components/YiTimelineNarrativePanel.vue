@@ -9,12 +9,12 @@ const props = defineProps({
 });
 
 const ROLE_COLOR = {
-  chanh: "#e8c95a",  // Gold — surface
-  ho:    "#7a5ab0",  // Violet — hidden
-  bien:  "#5ab07a",  // Green — direction
-  giao:  "#c25a78",  // Crimson — opposing
-  phuc:  "#4ab0c2",  // Cyan — reverse view
-  bao:   "#9a7b4a"   // Earth — frame
+  chanh: "var(--read-han)",            // Mặt nổi — vàng hán tự
+  ho:    "var(--read-text-soft)",      // Động lực ẩn — mực trung tính
+  bien:  "var(--read-note-accent)",    // Hướng biến chuyển — ngọc nhạt
+  giao:  "var(--read-vermilion-text)", // Mặt đối lập — chu sa
+  phuc:  "var(--read-jade)",           // Góc nhìn ngược — ngọc bích
+  bao:   "var(--read-rule)"            // Khung bao — đồng cổ
 };
 
 const data = ref(null);
@@ -61,8 +61,8 @@ watch(() => useCustom.value, () => load());
 <template>
   <section class="panel narrative-panel">
     <div class="panel-title">
-      <span>Kịch bản 6 quẻ — Timeline narrative</span>
-      <small>{{ data?.method_id || "mai_hoa_nntt_v1" }}</small>
+      <span>Kịch bản 6 quẻ — Diễn biến theo thời gian</span>
+      <small>{{ data?.method_id === "mai_hoa_nntt_v1" || !data?.method_id ? "Mai Hoa · Niên Nguyệt Nhật Thời" : data.method_id }}</small>
     </div>
 
     <p class="n-note">

@@ -589,12 +589,12 @@ function clockXY(i, r) {
   background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border);
   border-radius: 6px;
-  color: var(--text-primary, rgba(230, 238, 245, 0.85));
+  color: var(--read-text);
   font-size: 12.5px;
   cursor: pointer;
 }
-.dh-tab.active { border-color: var(--accent-gold, #e8c95a); background: var(--read-cite-bg); color: var(--accent-gold, #e8c95a); }
-.dh-note, .dh-error { font-size: 12.5px; color: var(--text-secondary, rgba(230,238,245,0.7)); }
+.dh-tab.active { border-color: var(--read-han); background: var(--read-cite-bg); color: var(--read-han); }
+.dh-note, .dh-error { font-size: 12.5px; color: var(--read-text-soft); }
 .dh-error { color: var(--read-vermilion-text); }
 .dh-pane { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
 .dh-svg {
@@ -602,29 +602,29 @@ function clockXY(i, r) {
   background: radial-gradient(circle at 50% 45%, var(--read-cite-bg), transparent 70%);
   border-radius: 8px;
 }
-.dh-axis { fill: var(--text-secondary, rgba(230,238,245,0.5)); font-size: 9px; }
+.dh-axis { fill: var(--read-text-soft); font-size: 9px; }
 .dh-que { cursor: pointer; }
-.dh-que:hover .dh-que-label { fill: var(--accent-gold, #e8c95a); }
-.dh-que-label { fill: var(--text-primary, rgba(230,238,245,0.9)); font-size: 11px; }
-.dh-que-sub { fill: var(--text-secondary, rgba(230,238,245,0.55)); font-size: 8.5px; }
+.dh-que:hover .dh-que-label { fill: var(--read-han); }
+.dh-que-label { fill: var(--read-text); font-size: 11px; }
+.dh-que-sub { fill: var(--read-text-soft); font-size: 8.5px; }
 .dh-center { fill: var(--read-text-dim); font-size: 13px; font-weight: 700; letter-spacing: 2px; }
 .dh-hado { cursor: pointer; }
-.dh-hado-num { fill: var(--text-primary, rgba(230,238,245,0.95)); font-size: 13px; font-weight: 600; }
-.dh-hado-sep { fill: var(--text-secondary, rgba(230,238,245,0.5)); }
-.dh-hado-hanh { fill: var(--text-secondary, rgba(230,238,245,0.7)); font-size: 9px; }
+.dh-hado-num { fill: var(--read-text); font-size: 13px; font-weight: 600; }
+.dh-hado-sep { fill: var(--read-text-soft); }
+.dh-hado-hanh { fill: var(--read-text-soft); font-size: 9px; }
 .dh-lac { cursor: pointer; }
-.dh-lac-num { fill: var(--text-primary, rgba(230,238,245,0.95)); font-size: 15px; font-weight: 700; }
-.dh-lac-sub { fill: var(--text-secondary, rgba(230,238,245,0.55)); font-size: 7.5px; }
-.dh-tong { color: var(--accent-gold, #e8c95a) !important; font-size: 12px !important; }
+.dh-lac-num { fill: var(--read-text); font-size: 15px; font-weight: 700; }
+.dh-lac-sub { fill: var(--read-text-soft); font-size: 7.5px; }
+.dh-tong { color: var(--read-han) !important; font-size: 12px !important; }
 .dh-na { cursor: pointer; }
 .dh-na-hanh { font-size: 12px; font-weight: 700; }
-.dh-na-khi { fill: var(--text-secondary, rgba(230,238,245,0.6)); font-size: 8px; }
+.dh-na-khi { fill: var(--read-text-soft); font-size: 8px; }
 .dh-info { flex: 1; min-width: 200px; }
-.dh-info p { margin: 0 0 6px 0; font-size: 12.5px; line-height: 1.55; color: var(--text-secondary, rgba(230,238,245,0.8)); }
-.dh-info b { color: var(--text-primary, rgba(230,238,245,0.92)); }
-.dh-tacgia { color: var(--accent-gold, #e8c95a) !important; font-style: italic; }
+.dh-info p { margin: 0 0 6px 0; font-size: 12.5px; line-height: 1.55; color: var(--read-text-soft); }
+.dh-info b { color: var(--read-text); }
+.dh-tacgia { color: var(--read-han) !important; font-style: italic; }
 .dh-info ul { margin: 4px 0 0 0; padding-left: 16px; }
-.dh-info li { font-size: 12px; line-height: 1.5; color: var(--text-secondary, rgba(230,238,245,0.75)); }
+.dh-info li { font-size: 12px; line-height: 1.5; color: var(--read-text-soft); }
 .dh-hover {
   margin-top: 8px !important; padding: 7px 10px;
   background: var(--read-cite-bg);
@@ -636,16 +636,16 @@ function clockXY(i, r) {
 .lg-sinh { color: var(--read-jade-soft) !important; background: var(--read-note-bg); }
 .lg-khac { color: var(--read-han) !important; background: var(--read-cite-bg); }
 .dh-skch-list { margin-top: 8px; }
-.dh-skch-list summary { cursor: pointer; font-size: 12px; color: var(--accent-gold, #e8c95a); }
+.dh-skch-list summary { cursor: pointer; font-size: 12px; color: var(--read-han); }
 .dh-skch-list ul { margin: 6px 0 0 0; padding-left: 16px; }
-.dh-skch-list li { font-size: 12px; line-height: 1.7; color: var(--text-secondary, rgba(230,238,245,0.8)); }
+.dh-skch-list li { font-size: 12px; line-height: 1.7; color: var(--read-text-soft); }
 .ch-che { color: var(--read-han); font-weight: 600; }
 .ch-hoa { color: var(--read-jade-soft); font-weight: 600; }
-.dh-dh-chi { fill: var(--text-primary, rgba(230,238,245,0.95)); font-size: 10px; font-weight: 700; }
-.dh-dh-kinh { fill: var(--text-secondary, rgba(230,238,245,0.62)); font-size: 7px; }
+.dh-dh-chi { fill: var(--read-text); font-size: 10px; font-weight: 700; }
+.dh-dh-kinh { fill: var(--read-text-soft); font-size: 7px; }
 .lg-bang { color: var(--read-link) !important; background: var(--read-cite-bg); }
-.dh-th-name { fill: var(--text-primary, rgba(230,238,245,0.92)); font-size: 9.5px; font-weight: 600; }
-.dh-th-dau { fill: var(--text-secondary, rgba(230,238,245,0.6)); font-size: 7.5px; }
-.dh-truc { margin: 10px 0 2px 0; font-size: 11.5px; color: var(--text-secondary, rgba(230,238,245,0.65)); }
-.dh-nguon { margin: 0; font-size: 11px; font-style: italic; color: var(--text-secondary, rgba(230,238,245,0.5)); }
+.dh-th-name { fill: var(--read-text); font-size: 9.5px; font-weight: 600; }
+.dh-th-dau { fill: var(--read-text-soft); font-size: 7.5px; }
+.dh-truc { margin: 10px 0 2px 0; font-size: 11.5px; color: var(--read-text-soft); }
+.dh-nguon { margin: 0; font-size: 11px; font-style: italic; color: var(--read-text-soft); }
 </style>

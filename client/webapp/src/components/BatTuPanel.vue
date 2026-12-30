@@ -2043,7 +2043,7 @@ function formatSolarDateTime(iso) {
 .lg-strength-row[data-tag="strong"] .lg-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .lg-strength-row[data-tag="weak"] .lg-tag { background: var(--read-note-bg); color: var(--read-jade-soft); }
 .lg-strength-row[data-tag="balanced"] .lg-tag { background: var(--read-note-bg); color: var(--read-green); }
-.lg-strength-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
+.lg-strength-row small { color: var(--read-text-dim); font-size: 11px; }
 
 .lg-can-bo {
   background: var(--read-note-bg);
@@ -2084,7 +2084,7 @@ function formatSolarDateTime(iso) {
   display: block;
   margin-top: 6px;
   font-size: 10.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-family: ui-monospace, monospace;
   font-style: italic;
 }
@@ -2108,7 +2108,7 @@ function formatSolarDateTime(iso) {
 }
 .lg-tt-weight {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   background: var(--read-overlay-subtle);
   padding: 1px 6px;
   border-radius: 3px;
@@ -2165,7 +2165,7 @@ function formatSolarDateTime(iso) {
 .lg-stars li[data-polarity="lành"] { color: var(--read-green); }
 .lg-stars li[data-polarity="dữ"] { color: var(--read-vermilion-text); }
 .lg-stars li[data-polarity="trung tính"] { color: var(--read-text-dim); }
-.lg-stars small { color: var(--text-muted, var(--read-text-dim)); font-size: 10px; }
+.lg-stars small { color: var(--read-text-dim); font-size: 10px; }
 
 .lg-dv-current { border-left-color: var(--read-border-strong); }
 
@@ -2198,7 +2198,7 @@ function formatSolarDateTime(iso) {
 }
 .lg-bo-cat small {
   min-width: 60px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -2286,7 +2286,7 @@ function formatSolarDateTime(iso) {
 .ln-overall[data-verdict="thử thách"] .ln-verdict-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .ln-overall[data-verdict="hỗn tạp"] .ln-verdict-tag { background: var(--read-cite-bg); color: var(--read-han); }
 .ln-overall[data-verdict="trung tính"] .ln-verdict-tag { background: var(--read-overlay-hover); color: var(--read-text-dim); }
-.ln-verdict-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11.5px; }
+.ln-verdict-row small { color: var(--read-text-dim); font-size: 11.5px; }
 
 .ln-pillars-grid {
   display: grid;
@@ -2317,7 +2317,7 @@ function formatSolarDateTime(iso) {
 }
 .ln-inter-row small {
   min-width: 24px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-size: 10px;
 }
 .ln-inter-row[data-polarity="lành"] span { color: var(--read-green); }
@@ -2339,7 +2339,7 @@ function formatSolarDateTime(iso) {
 .ln-luu-nguyet { border-left-color: var(--read-border); }
 .ln-month-legend {
   font-size: 11px !important;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   margin: 0 0 8px 0 !important;
 }
 .ln-month-grid {
@@ -2376,7 +2376,7 @@ function formatSolarDateTime(iso) {
   gap: 5px;
 }
 .ln-month-cell header strong { font-size: 11px; color: var(--read-heading); }
-.ln-month-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
+.ln-month-cell header small { font-size: 9.5px; color: var(--read-text-dim); font-style: italic; }
 .ln-month-gz {
   font-weight: 700;
   color: var(--read-heading);
@@ -2389,7 +2389,7 @@ function formatSolarDateTime(iso) {
 }
 .ln-month-marker {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
 }
 
@@ -2446,7 +2446,7 @@ function formatSolarDateTime(iso) {
   border-radius: 3px;
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
 }
-.hn-tang-can small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
+.hn-tang-can small { color: var(--read-text-dim); font-size: 11px; }
 .hn-tang-item {
   font-size: 12px;
   background: var(--read-overlay-subtle);
@@ -2483,7 +2483,7 @@ function formatSolarDateTime(iso) {
 .hn-stars li[data-polarity="lành"] strong { color: var(--read-green); }
 .hn-stars li[data-polarity="dữ"] strong { color: var(--read-vermilion-text); }
 .hn-stars li[data-polarity="trung tính"] strong { color: var(--read-text-dim); }
-.hn-stars li span { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
+.hn-stars li span { color: var(--read-text-dim); font-size: 11px; }
 
 .hn-timing { border-left-color: var(--read-vermilion); }
 .hn-fav-cycles {
@@ -2500,7 +2500,7 @@ function formatSolarDateTime(iso) {
 }
 .hn-cycle-cell header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
 .hn-cycle-cell header strong { font-size: 12px; color: var(--read-vermilion-text); }
-.hn-cycle-cell header small { font-size: 10.5px; color: var(--text-muted, var(--read-text-dim)); }
+.hn-cycle-cell header small { font-size: 10.5px; color: var(--read-text-dim); }
 .hn-cycle-cell ul { margin: 0 0 0 16px; padding: 0; font-size: 11px; }
 .hn-cycle-cell li { color: var(--read-text-soft); margin: 1px 0; }
 
@@ -2581,7 +2581,7 @@ function formatSolarDateTime(iso) {
 }
 .sn-ind:last-child { border-bottom: 0; }
 .sn-ind strong { display: block; font-size: 11.5px; color: var(--read-heading); }
-.sn-ind small { font-size: 11px; color: var(--text-muted, var(--read-text-dim)); }
+.sn-ind small { font-size: 11px; color: var(--read-text-dim); }
 
 .sn-cach-list {
   margin-top: 10px;
@@ -2640,9 +2640,9 @@ function formatSolarDateTime(iso) {
 }
 .sn-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
 .sn-dv-cell header strong { font-size: 11px; color: var(--hanh-thuy); }
-.sn-dv-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); }
+.sn-dv-cell header small { font-size: 9.5px; color: var(--read-text-dim); }
 .sn-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
-.sn-dv-mark { font-size: 10px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
+.sn-dv-mark { font-size: 10px; color: var(--read-text-dim); font-style: italic; }
 
 /* ── Bát Tự Hà Lạc section ──────────────────────────────────────────────── */
 .hl-trigger-section {
@@ -2693,7 +2693,7 @@ function formatSolarDateTime(iso) {
 .hl-quai-cell header h5 {
   margin: 0 0 3px 0;
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -2706,7 +2706,7 @@ function formatSolarDateTime(iso) {
 }
 .hl-quai-cell.hl-tien header strong { color: var(--read-heading); }
 .hl-quai-cell header small {
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-size: 11px;
   font-family: ui-monospace, monospace;
 }
@@ -2721,8 +2721,8 @@ function formatSolarDateTime(iso) {
   color: var(--read-heading);
   font-weight: 600;
 }
-.hl-trigram-sep { color: var(--text-muted, var(--read-text-dim)); font-size: 14px; }
-.hl-quai-trigrams small { color: var(--text-muted, var(--read-text-dim)); font-size: 10.5px; }
+.hl-trigram-sep { color: var(--read-text-dim); font-size: 14px; }
+.hl-quai-trigrams small { color: var(--read-text-dim); font-size: 10.5px; }
 .hl-nd {
   margin-top: 4px;
   padding: 5px 8px;
@@ -2863,7 +2863,7 @@ function formatSolarDateTime(iso) {
 }
 .tv-balance[data-polarity="lành"] .tv-balance-tag { background: var(--read-note-bg); color: var(--read-green); }
 .tv-balance[data-polarity="cảnh báo cao"] .tv-balance-tag { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
-.tv-balance-row small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
+.tv-balance-row small { color: var(--read-text-dim); font-size: 11px; }
 .tv-recommend {
   margin-top: 6px;
   padding: 6px 9px;
@@ -2966,7 +2966,7 @@ function formatSolarDateTime(iso) {
 .tv-actionable em { color: var(--read-heading); }
 
 .tv-timing { border-left-color: var(--read-rule); }
-.tv-legend { font-size: 11px !important; color: var(--text-muted, var(--read-text-dim)); margin: 0 0 8px 0 !important; }
+.tv-legend { font-size: 11px !important; color: var(--read-text-dim); margin: 0 0 8px 0 !important; }
 
 .tv-dv-grid {
   display: grid;
@@ -2995,9 +2995,9 @@ function formatSolarDateTime(iso) {
 }
 .tv-dv-cell header { display: flex; justify-content: space-between; align-items: baseline; }
 .tv-dv-cell header strong { font-size: 11px; color: var(--read-han); }
-.tv-dv-cell header small { font-size: 9.5px; color: var(--text-muted, var(--read-text-dim)); }
+.tv-dv-cell header small { font-size: 9.5px; color: var(--read-text-dim); }
 .tv-dv-gz { font-weight: 700; color: var(--read-heading); font-family: ui-monospace, monospace; font-size: 11.5px; }
-.tv-dv-verdict { font-size: 10.5px; color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
+.tv-dv-verdict { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 .tv-dv-reasons {
   margin: 4px 0 0 14px;
   padding: 0;
@@ -3083,7 +3083,7 @@ function formatSolarDateTime(iso) {
 .sk-warning header { display: flex; gap: 8px; align-items: baseline; margin-bottom: 3px; }
 .sk-warning[data-type="excess"] strong { color: var(--read-vermilion-text); font-size: 12.5px; }
 .sk-warning[data-type="deficient"] strong { color: var(--read-jade-soft); font-size: 12.5px; }
-.sk-warning small { color: var(--text-muted, var(--read-text-dim)); font-size: 11px; }
+.sk-warning small { color: var(--read-text-dim); font-size: 11px; }
 .sk-warning p { margin: 0; font-size: 12px; }
 
 .sk-dv-warn { border-left-color: var(--read-vermilion); }
@@ -3109,7 +3109,7 @@ function formatSolarDateTime(iso) {
 }
 .sk-diet-cell header strong { font-size: 12px; color: var(--read-heading); }
 .sk-diet-cell[data-role="hy"] header strong { color: var(--read-jade-soft); }
-.sk-diet-cell small { display: block; font-size: 11px; color: var(--text-muted, var(--read-text-dim)); margin: 3px 0; }
+.sk-diet-cell small { display: block; font-size: 11px; color: var(--read-text-dim); margin: 3px 0; }
 .sk-diet-cell ul { margin: 4px 0 0 18px; padding: 0; font-size: 11.5px; }
 .sk-diet-avoid { color: var(--read-vermilion-text) !important; }
 
@@ -3127,7 +3127,7 @@ function formatSolarDateTime(iso) {
 .bt-form label { display: flex; flex-direction: column; gap: 4px; }
 .bt-form label span {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -3157,7 +3157,7 @@ function formatSolarDateTime(iso) {
 }
 .bs-label {
   min-width: 90px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
@@ -3168,7 +3168,7 @@ function formatSolarDateTime(iso) {
   font-weight: 500;
 }
 .bs-weekday, .bs-ganzhi {
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-size: 12px;
 }
 .bs-ganzhi {
@@ -3179,7 +3179,7 @@ function formatSolarDateTime(iso) {
 .section-h {
   margin: 14px 0 6px 0;
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -3212,7 +3212,7 @@ function formatSolarDateTime(iso) {
 }
 .pillar-head small {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .pillar-stem-branch { display: flex; gap: 6px; }
 .pillar-stem, .pillar-branch {
@@ -3254,7 +3254,7 @@ function formatSolarDateTime(iso) {
 }
 .pillar-hidden li {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   line-height: 1.4;
 }
 .pillar-hidden em { color: var(--read-heading); font-style: normal; }
@@ -3272,7 +3272,7 @@ function formatSolarDateTime(iso) {
 .dm-strength { display: flex; flex-direction: column; gap: 4px; }
 .dm-label {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -3285,7 +3285,7 @@ function formatSolarDateTime(iso) {
 .dm-strength[data-tag="balanced"] strong { color: var(--read-green); }
 .dm-strength small {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .dm-breakdown { display: flex; flex-direction: column; gap: 4px; }
 .dm-bar {
@@ -3295,7 +3295,7 @@ function formatSolarDateTime(iso) {
   gap: 8px;
   font-size: 11px;
 }
-.dm-bar-label { color: var(--text-muted, var(--read-text-dim)); }
+.dm-bar-label { color: var(--read-text-dim); }
 .dm-bar-track {
   height: 6px;
   background: var(--read-overlay-subtle);
@@ -3350,7 +3350,7 @@ function formatSolarDateTime(iso) {
   border-radius: 5px;
   margin: 0;
 }
-.ha-lac-intro b { color: var(--accent-teal, var(--read-jade-soft)); }
+.ha-lac-intro b { color: var(--read-note-accent); }
 
 .halac-quai-pair {
   display: grid;
@@ -3365,7 +3365,7 @@ function formatSolarDateTime(iso) {
   padding: 12px;
 }
 .halac-quai[data-which="tien"] { border-left: 3px solid var(--read-han); }
-.halac-quai[data-which="hau"]  { border-left: 3px solid var(--accent-teal, var(--read-jade)); }
+.halac-quai[data-which="hau"]  { border-left: 3px solid var(--read-note-accent); }
 .halac-quai header h5 {
   margin: 0 0 2px 0;
   font-size: 13px;
@@ -3373,7 +3373,7 @@ function formatSolarDateTime(iso) {
 }
 .halac-quai header small {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .halac-quai-body {
   display: flex;
@@ -3393,14 +3393,14 @@ function formatSolarDateTime(iso) {
 }
 .halac-quai-body small {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .halac-quai-body p {
   margin: 2px 0;
   font-size: 12px;
   color: var(--read-text-soft);
 }
-.nd-tag { color: var(--accent-teal, var(--read-jade-soft)) !important; }
+.nd-tag { color: var(--read-note-accent) !important; }
 .nd-tag b { color: var(--read-han); }
 .halac-arrow {
   font-size: 28px;
@@ -3430,7 +3430,7 @@ function formatSolarDateTime(iso) {
   background: var(--read-cite-bg);
   border-color: var(--read-border-strong);
 }
-.traj-stage.is-hau { border-left: 3px solid var(--accent-teal, var(--read-jade)); }
+.traj-stage.is-hau { border-left: 3px solid var(--read-note-accent); }
 .traj-stage.is-tien { border-left: 3px solid var(--read-han); }
 .traj-age {
   display: flex;
@@ -3444,7 +3444,7 @@ function formatSolarDateTime(iso) {
 }
 .traj-age small {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .traj-info { display: flex; flex-direction: column; gap: 1px; }
 .traj-label {
@@ -3453,12 +3453,12 @@ function formatSolarDateTime(iso) {
 }
 .traj-meta {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 
 .halac-notes-block {
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   background: var(--read-vermilion-soft);
   border-left: 2px solid var(--read-vermilion-text);
   padding: 8px 12px;
@@ -3521,7 +3521,7 @@ function formatSolarDateTime(iso) {
   font-size: 11px;
   border-radius: 10px;
   background: var(--read-note-bg);
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-note-accent);
   margin-left: 4px;
 }
 .tn-tag[data-grade="khanh_tuong"] { background: var(--read-cite-bg); color: var(--read-heading); }
@@ -3557,7 +3557,7 @@ function formatSolarDateTime(iso) {
   margin-top: 10px;
   font-size: 11px;
   font-style: italic;
-  color: var(--text-secondary, var(--read-text-dim));
+  color: var(--read-text-soft);
   border-top: 1px dashed var(--read-border);
   padding-top: 8px;
 }
@@ -3575,7 +3575,7 @@ function formatSolarDateTime(iso) {
   margin: 10px 0 6px;
 }
 .md-h6 {
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-note-accent);
   font-size: 12.5px;
   margin: 8px 0 4px;
   font-weight: 600;
@@ -3594,7 +3594,7 @@ function formatSolarDateTime(iso) {
   font-size: 13px;
   font-style: italic;
   color: var(--read-text-soft);
-  border-left: 2px solid var(--accent-teal, var(--read-jade));
+  border-left: 2px solid var(--read-note-accent);
   padding-left: 12px;
   margin: 0;
 }
@@ -3638,10 +3638,10 @@ function formatSolarDateTime(iso) {
   color: var(--read-text-dim);
 }
 .cc-based-on b { color: var(--read-heading); }
-.cc-based-on em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
+.cc-based-on em { color: var(--read-note-accent); font-style: normal; }
 .cc-label {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   margin-right: 4px;
@@ -3684,7 +3684,7 @@ function formatSolarDateTime(iso) {
 }
 .cc-note {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
   margin: 0;
 }
@@ -3714,7 +3714,7 @@ function formatSolarDateTime(iso) {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-weight: 700;
 }
 .dt-cell strong {
@@ -3739,15 +3739,15 @@ function formatSolarDateTime(iso) {
 }
 .dt-note {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
   margin: 0;
   border-top: 1px dashed var(--read-border);
   padding-top: 8px;
 }
-.dt-note em { color: var(--text-muted, var(--read-text-dim)); font-style: italic; }
-.dv-distance { color: var(--accent-teal, var(--read-jade-soft)); font-size: 12px; }
-.dv-distance small { color: var(--text-muted, var(--read-text-dim)); }
+.dt-note em { color: var(--read-text-dim); font-style: italic; }
+.dv-distance { color: var(--read-note-accent); font-size: 12px; }
+.dv-distance small { color: var(--read-text-dim); }
 
 /* ── Trường Sinh ───────────────────────────────────────────────────────── */
 .truongsinh-grid {
@@ -3775,7 +3775,7 @@ function formatSolarDateTime(iso) {
 .ts-cell h6 {
   margin: 0;
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -3805,7 +3805,7 @@ function formatSolarDateTime(iso) {
 /* ── Thần Sát ──────────────────────────────────────────────────────────── */
 .ts-empty {
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
   padding: 8px 12px;
   background: var(--read-overlay-subtle);
@@ -3857,7 +3857,7 @@ function formatSolarDateTime(iso) {
 .ts-sach summary {
   cursor: pointer;
   font-size: 12px;
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-note-accent);
 }
 .ts-star[data-polarity="lành"] { border-left: 3px solid var(--read-jade); }
 .ts-star[data-polarity="dữ"] { border-left: 3px solid var(--read-vermilion); }
@@ -3870,7 +3870,7 @@ function formatSolarDateTime(iso) {
 .ts-tag {
   background: var(--read-note-bg);
   border: 1px solid var(--read-border-strong);
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-note-accent);
   padding: 1px 6px;
   border-radius: 3px;
   font-size: 10px;
@@ -3881,11 +3881,11 @@ function formatSolarDateTime(iso) {
   padding: 1px 6px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .ts-where {
   font-size: 10.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   margin-left: auto;
 }
 .ts-desc {
@@ -3902,7 +3902,7 @@ function formatSolarDateTime(iso) {
   margin: 0;
 }
 .dv-meta b { color: var(--read-heading); }
-.dv-meta small { color: var(--text-muted, var(--read-text-dim)); }
+.dv-meta small { color: var(--read-text-dim); }
 .dai-van-list {
   list-style: none;
   margin: 0;
@@ -3928,7 +3928,7 @@ function formatSolarDateTime(iso) {
 }
 .dv-age small {
   font-size: 9.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
 }
 .dv-stembr {
   flex: 1;
@@ -3951,12 +3951,12 @@ function formatSolarDateTime(iso) {
   top: 4px;
   right: 6px;
   font-size: 9.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-weight: 700;
 }
 .dv-note {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim);
   font-style: italic;
   margin: 4px 0 0 0;
 }
