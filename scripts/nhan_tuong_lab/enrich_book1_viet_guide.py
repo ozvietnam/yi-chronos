@@ -26,9 +26,9 @@ INSERT_AFTER: list[tuple[str, str]] = [
     (
         "- **Nguyên đề:** `神骨章第一` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
         f"{MARKER} *Băng Giám* mở đầu bằng ví von nổi tiếng: **đập bỏ vỏ trấu mới lộ hạt gạo (*Thần*); núi sụt mà đá vẫn trấn giữ (*Cốt*)**. "
-        "Toàn thân tinh thần tụ ở đôi mắt; để phân biệt chính – tà phải xem **lúc tĩnh và lúc động** (*tĩnh như ngậm ngọc, động như nước tràn*), và xem kỹ chỗ **tiếp nối việc chưa xong** (*thoát lược* — sự phóng khoáng ở việc lớn) lẫn **đường kim mũi chỉ ở việc đã xong** (*châm tuyến* — sự chu đáo không làm ẩu). "
+        "Toàn thân tinh thần tụ ở đôi mắt; để phân biệt chính – tà phải xem **lúc tĩnh và lúc động** (*tĩnh như ngậm châu/ngọc trai, động như nước tràn*), và xem kỹ chỗ **tiếp nối việc chưa xong** (*thoát lược* — sự phóng khoáng ở việc lớn) lẫn **đường kim mũi chỉ ở việc đã xong** (*châm tuyến* — sự chu đáo không làm ẩu). "
         "Cuối thiên mô tả 9 điểm nổi khung xương đầu – mặt (*cửu khởi*), đọc hiện đại chỉ xem như lịch sử mỹ thuật quan sát.\n\n"
-        "**Lưu ý đọc phản biện cổ văn:** Câu gắn gò má với tử tức hay sống mũi với thọ yểu là quan niệm xưa; bản đọc giữ nguyên để tra cứu và không áp đặt lên bất kỳ ai.",
+        "**Lưu ý đọc phản biện cổ văn:** Câu gắn gò má với tử tức hay sống mũi phạm lông mày với tuổi thọ cha mẹ (*đường thượng bất thọ*) là quan niệm xưa; bản đọc giữ nguyên để tra cứu và không áp đặt lên bất kỳ ai.",
     ),
     (
         "- **Nguyên đề:** `剛柔章第二` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
@@ -49,7 +49,7 @@ INSERT_AFTER: list[tuple[str, str]] = [
     ),
     (
         "- **Nguyên đề:** `鬚眉章第五` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
-        f"{MARKER} Ngay đầu thiên *Tu Mi*, chính tác giả tự đặt **ngoại lệ lịch sử** để bẻ gãy tư duy máy móc: *mặt tía không râu vẫn quý, má vuông ít râu vẫn vinh* (dẫn chuyện Quách Tử Nghi và Hoắc Khứ Bệnh). "
+        f"{MARKER} Ngay đầu thiên *Tu Mi*, chính tác giả tự đặt **ngoại lệ lịch sử** để bẻ gãy tư duy máy móc: *mặt tía không lông mày vẫn quý, má vuông ít râu vẫn vinh* (dẫn chuyện Quách Tử Nghi và Hoắc Khứ Bệnh). "
         "Nguyên tắc cốt lõi là xem nét **hài hòa toàn cục** thay vì bới móc một đặc điểm tóc, râu hay lông mày đơn lẻ.",
     ),
     (
@@ -72,8 +72,8 @@ INSERT_AFTER: list[tuple[str, str]] = [
     (
         "- **Nguồn:** https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
         f"{MARKER} Hơn 2.200 năm trước, Tuân Tử đã viết bài phản biện logic sắc bén nhất chống lại thuật xem tướng định mệnh bằng mệnh đề kinh điển: **“Tướng hình bất như luận tâm, luận tâm bất như trạch thuật; hình bất thắng tâm, tâm bất thắng thuật”** (*Xem dáng không bằng xét lòng; xét lòng không bằng chọn phương pháp rèn luyện đúng*). "
-        "Ông liệt kê hàng loạt danh nhân cổ có ngoại hình hoàn toàn trái ngược nhau (Nghiêu cao, Thuấn thấp; Chu Công thấp, Khổng Tử cao; Tôn Thúc Ngao gù/hói; Công Tôn Lữ mặt dài quá cỡ) nhưng đều lập công lớn nhờ trí tuệ và lễ nghĩa — ngược lại Kiệt, Trụ khôi ngô vạm vỡ mà mất nước. "
-        "Phần sau bàn sâu về **nghệ thuật ngôn từ và tự rèn mình**: tự đo mình bằng thước thẳng (*dĩ thằng*), đối đãi rộng lượng với người khác (*dụng duật*).",
+        "Ông liệt kê hàng loạt danh nhân cổ có ngoại hình hoàn toàn trái ngược nhau (Nghiêu cao, Thuấn thấp; Chu Công thấp, Khổng Tử cao; Tôn Thúc Ngao hói và chân trái dài hơn; Công Tôn Lữ mặt dài quá cỡ) nhưng đều lập công lớn nhờ trí tuệ và lễ nghĩa — ngược lại Kiệt, Trụ khôi ngô vạm vỡ mà mất nước. "
+        "Phần sau bàn sâu về **nghệ thuật ngôn từ và tự rèn mình**: tự đo mình bằng thước thẳng (*dĩ thằng*), đối đãi mềm mỏng rộng lượng với người khác (*dụng duệ / diết*).",
     ),
     (
         "### Quyển Thượng (Trích toàn phần mở đầu)",
@@ -84,7 +84,7 @@ INSERT_AFTER: list[tuple[str, str]] = [
     (
         "### Quyển Hạ (Thanh âm, bàn tay & tổng thể hành vi)",
         f"{MARKER} Quyển Hạ mở rộng từ tai, mũi, nhân trung, miệng, răng, lưỡi, cổ, lưng, bàn tay, bụng, bước chân cho tới **khí – thần – thanh âm** ở đoạn kết rất đáng giá: "
-        "**“Đoản tiểu tinh hãn giả, hình bất túc nhi thần hữu dư; trường đại sàm nhược giả, hình hữu dư nhi thần bất túc”** (*Người nhỏ nhắn nhưng lanh lợi là hình tuy nhỏ mà thần dư dả; người cao lớn mà yếu ớt là hình thừa mà thần thiếu*). "
+        "**“Đoản tiểu tinh hãn giả, hình bất túc nhi thần hữu dư; trường đại sàn nhược giả, hình hữu dư nhi thần bất túc”** (*Người nhỏ nhắn nhưng lanh lợi là hình tuy nhỏ mà thần dư dả; người cao lớn mà yếu ớt là hình thừa mà thần thiếu*). "
         "Và ví von âm thanh: *tiếng vang sáng như khánh đá, rộng rãi như gọi giữa thung lũng* — trở về đúng nguyên tắc **Khí – Thần – Tâm đứng trên Hình**.\n\n"
         "**Lưu ý đọc phản biện cổ văn:** Mở đầu Quyển Hạ chứa định kiến giới nặng nề (*“duy nữ phú chất... phu tất tang”*) và nhiều câu gán bệnh tật/đói nghèo/chết dữ vào nốt ruồi hay dáng răng. Độc giả chỉ xem như tư liệu văn bản học lịch sử, tuyệt đối không áp dụng trong đời sống hay y tế.",
     ),
