@@ -1,0 +1,15 @@
+{
+  "book_id": "phong-thuy-nghi-long-kinh-thap-van-pd",
+  "title_vi": "Nghi Long Kinh & Nghi Long Thập Vấn Toàn Tập — Dương Quân Tùng",
+  "author": "Dương Quân Tùng (Đời Đường)",
+  "subject_id": "lich_phong_thuy",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%96%91%E9%BE%8D%E7%B6%93",
+  "pages": 4,
+  "total_pages": 4,
+  "page_range": [1, 4],
+  "language": "vi",
+  "notes_vi": "Bản phục dựng học thuật toàn văn 3 thiên Thượng/Trung/Hạ của Nghi Long Kinh kèm trọn bộ 10 câu Hỏi-Đáp Nghi Long Thập Vấn (cán chi, thủy khẩu, diện bối, hoa giả huyệt, bác hoán 9-12 tiết)."
+}
