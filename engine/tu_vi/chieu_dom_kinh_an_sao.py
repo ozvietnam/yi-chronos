@@ -242,7 +242,7 @@ def cast_chieu_dom_kinh(
             "Q4 p0273 r006 — An Mệnh lệ",
             "Q4 p0273 r010 — Khởi Đại Hạn lệ",
         ],
-        "paradigm_note": "Chiếu Đởm Kinh là PARALLEL paradigm với Tử Vi Đẩu Số chính thống (14 chính tinh). 18 Phi Tinh KHÁC. Iron Rule: KHÔNG merge với main an_sao engine.",
+        "paradigm_note": "Chiếu Đởm Kinh là hệ thống song song độc lập với Tử Vi Đẩu Số chính thống (14 chính tinh), dùng bộ 18 Phi Tinh riêng để tham khảo chéo — không trộn chung cách an sao với lá số chính.",
     }
 
 
