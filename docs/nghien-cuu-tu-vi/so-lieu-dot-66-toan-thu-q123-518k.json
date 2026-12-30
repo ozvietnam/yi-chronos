@@ -5600,7 +5600,15 @@
       "toan_thu_gian_the": 18240
     }
   ],
-  "sang_school_diffs_count": 118,
+  "sang_school_tested_count": 138,
+  "sang_school_diffs_count": 122,
+  "sang_60260_in_diffs": true,
+  "sang_60260_counts_toi_any": {
+    "toan_thu": 6312,
+    "": 11352,
+    "trung_chau": 6936,
+    "tan_bien": 11352
+  },
   "sang_school_diffs_top20": [
     {
       "q": "q3",
@@ -5841,6 +5849,23 @@
       "delta_tb_vs_tt": 13536
     },
     {
+      "q": "q3",
+      "ma": 10459,
+      "cung": "tat_ach",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 135,
+      "counts": {
+        "toan_thu": 2784,
+        "": 14184,
+        "trung_chau": 9672,
+        "tan_bien": 14184
+      },
+      "delta_md_vs_tt": 11400,
+      "delta_tc_vs_tt": 6888,
+      "delta_tb_vs_tt": 11400
+    },
+    {
       "q": "q1",
       "ma": 60160,
       "cung": "menh",
@@ -5924,25 +5949,9 @@
       "delta_md_vs_tt": -6624,
       "delta_tc_vs_tt": -7200,
       "delta_tb_vs_tt": -6624
-    },
-    {
-      "q": "q3",
-      "ma": 10046,
-      "cung": "huynh_de",
-      "sao": "tham_lang",
-      "khi": "toi:tham_lang",
-      "trang": 128,
-      "counts": {
-        "toan_thu": 7200,
-        "": 21024,
-        "trung_chau": 7200,
-        "tan_bien": 21024
-      },
-      "delta_md_vs_tt": 13824,
-      "delta_tc_vs_tt": 0,
-      "delta_tb_vs_tt": 13824
     }
   ],
+  "toi_wildcard_note": "toi:* được biên dịch thành toi_any (>=1 sao chính tối) — khớp ý nghĩa Đợt 67; trên seed=20261231 (300 lá), câu #60260 không gặp thế >=2 sao tối nên kiểm chứng lệch hành vi cũ ==1 được tách riêng ở new_findings.q1_60260_toi_wildcard_bug.",
   "hoa_and_sang_overlap": [
     60047,
     60087,
@@ -6257,5 +6266,5 @@
       }
     ]
   },
-  "elapsed_sec": 39.25
+  "elapsed_sec": 39.03
 }

@@ -42,7 +42,10 @@ def test_dot66_json_invariants_and_new_findings() -> None:
     assert b["dropped_pct_of_intended"] == 19.39
 
     assert d["tu_hoa_school_diffs_count"] == 156
-    assert d["sang_school_diffs_count"] == 118
+    assert d["sang_school_tested_count"] == 138
+    assert d["sang_school_diffs_count"] == 122
+    assert d["sang_60260_in_diffs"] is True
+    assert d["sang_60260_counts_toi_any"] == {"toan_thu": 6312, "": 11352, "trung_chau": 6936, "tan_bien": 11352}
     assert d["hoa_and_sang_overlap"] == [60047, 60087, 10459, 10817]
 
 
@@ -50,7 +53,7 @@ def test_dot66_monograph_matches_key_numbers() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     for tok in (
         "518.400", "1.807", "0 / 542.100", "10081", "10082", "10102",
-        "1.224", "6.312", "19,39%", "156", "118 / 138", "4.896", "28.800",
-        "60.768", "41.472", "44.928", "0 / 144",
+        "1.224", "6.312", "19,39%", "156", "122 / 138", "88,41%", "4.896", "28.800",
+        "60.768", "41.472", "44.928", "0 / 144", "11.352", "6.936",
     ):
         assert tok in md, f"Missing token {tok!r}"

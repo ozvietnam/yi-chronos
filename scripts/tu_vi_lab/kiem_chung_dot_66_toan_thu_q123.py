@@ -17,7 +17,6 @@ import json
 import random
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,8 +65,6 @@ for _s_vi, _chis in CHO_SANG.items():
         _mask |= 1 << BRANCHES.index(_c)
     CHO_SANG_IDX[_code] = _mask
 
-CHI_TO_IDX = {c: i for i, c in enumerate(IDX_TO_CHI)}
-CHI_NAME_TO_CANON = {vi_chi(c): c for c in IDX_TO_CHI}
 PHAI_LIST = ("mac_dinh", "trung_chau", "toan_thu_gian_the")
 SANG_LIST = ("toan_thu", "", "trung_chau", "tan_bien")
 YEAR_MINOR_STARS = ("bach_ho", "hong_loan", "tang_mon", "thai_tue", "thien_hu", "thien_khoc")
@@ -116,7 +113,6 @@ def _eval_compiled(
     sang_mask: dict[str, int],
     toi_mask: dict[str, int],
     hoa_ky_star: str,
-    hoa_ky_ci: int,
 ) -> bool:
     for noi, muc, arg in cdk:
         g = menh_i if noi == "menh" else ci
@@ -531,7 +527,7 @@ def main() -> int:
                 ci_r = la.cung[r["cung"]]
             real_ok = (r["sao"] in la.cho[ci_r]) and (la.dung(r["dk"], ci_r) is not None)
             fast_ok = bool(pm[ci_r] & r["sao_bit"]) and _eval_compiled(
-                r["cdk"], pm, ci_r, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_star, ky_ci
+                r["cdk"], pm, ci_r, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_star
             )
             checks += 1
             if real_ok != fast_ok:
@@ -596,13 +592,7 @@ def main() -> int:
         if any(not rules[i]["uses_hoa"] for i in idxs)
     ]
 
-    # Pre-split sang non-hoa vs hoa rules
-    sang_non_hoa_cung_sao = {
-        c: [(sb, [i for i in idxs if not rules[i]["uses_hoa"]]) for sb, idxs in grp if any(not rules[i]["uses_hoa"] for i in idxs)]
-        for c, grp in sang_cung_sao_map.items()
-    }
-    sang_non_hoa_cung_sao = {c: v for c, v in sang_non_hoa_cung_sao.items() if v}
-
+    # Evaluate ALL 138 uses_sang rules (including the 4 hoa+sang overlap rules) under baseline mac_dinh Tu Hoa
     total_charts = 0
     for cc in range(60):
         si, bi = cc % 10, cc % 12
@@ -656,11 +646,11 @@ def main() -> int:
                                 if not r["cdk"]:
                                     cnt_base[idx] += 2
                                 elif r["has_gioi"]:
-                                    if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md, ky_ci_md):
+                                    if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md):
                                         cnt_base[idx] += 1
-                                    if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_tt, tm_tt, ky_s_md, ky_ci_md):
+                                    if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_tt, tm_tt, ky_s_md):
                                         cnt_base[idx] += 1
-                                elif _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md, ky_ci_md):
+                                elif _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md):
                                     cnt_base[idx] += 2
 
                     # Non-hoa Q2 han rules (at menh + any of 12 palaces)
@@ -676,21 +666,21 @@ def main() -> int:
                                     cnt_base[idx] += 2
                             elif r["has_gioi"]:
                                 for g_code in ("M", "F"):
-                                    if _eval_compiled(r["cdk"], pm_md, p_ci, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_s_md, ky_ci_md):
+                                    if _eval_compiled(r["cdk"], pm_md, p_ci, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_s_md):
                                         cnt_han_any["mac_dinh"][idx] += 1
                                         if p_ci == menh_i:
                                             cnt_base[idx] += 1
                             else:
-                                if _eval_compiled(r["cdk"], pm_md, p_ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md, ky_ci_md):
+                                if _eval_compiled(r["cdk"], pm_md, p_ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s_md):
                                     cnt_han_any["mac_dinh"][idx] += 2
                                     if p_ci == menh_i:
                                         cnt_base[idx] += 2
 
-                    # Brightness sensitivity (sang != "toan_thu") for non-hoa sang rules
+                    # Brightness sensitivity (sang != "toan_thu") for ALL 138 uses_sang rules (baseline mac_dinh)
                     for sk in ("", "trung_chau", "tan_bien"):
                         sm_k, tm_k = sang_maps[sk]
                         arr_k = cnt_sang_school[sk]
-                        for c_name, grp in sang_non_hoa_cung_sao.items():
+                        for c_name, grp in sang_cung_sao_map.items():
                             ci = cung_to_ci[c_name]
                             p_bit = pm_md[ci]
                             for sb, idxs in grp:
@@ -699,24 +689,22 @@ def main() -> int:
                                 for idx in idxs:
                                     r = rules[idx]
                                     if r["has_gioi"]:
-                                        if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_k, tm_k, ky_s_md, ky_ci_md):
+                                        if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_k, tm_k, ky_s_md):
                                             arr_k[idx] += 1
-                                        if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_k, tm_k, ky_s_md, ky_ci_md):
+                                        if _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_k, tm_k, ky_s_md):
                                             arr_k[idx] += 1
-                                    elif _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_k, tm_k, ky_s_md, ky_ci_md):
+                                    elif _eval_compiled(r["cdk"], pm_md, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_k, tm_k, ky_s_md):
                                         arr_k[idx] += 2
 
                     # Tu Hoa-dependent rules across all 3 schools
                     for phai, h_list, ky_s in hoa_lists:
                         if phai == "mac_dinh":
                             pm = pm_md
-                            ky_ci = ky_ci_md
                         else:
                             pm = pos_base[:]
                             for h_star, t_star in h_list:
                                 t_ci = t14[t_star] if t_star in t14 else (tp_i if t_star == "ta_phu" else hb_i if t_star == "huu_bat" else ba[t_star])
                                 pm[t_ci] |= STAR_BIT[h_star]
-                            ky_ci = t14[ky_s] if ky_s in t14 else (tp_i if ky_s == "ta_phu" else hb_i if ky_s == "huu_bat" else ba[ky_s])
                         arr_p = cnt_hoa_school[phai]
                         for c_name, grp in hoa_cung_sao.items():
                             ci = cung_to_ci[c_name]
@@ -727,11 +715,11 @@ def main() -> int:
                                 for idx in idxs:
                                     r = rules[idx]
                                     if r["has_gioi"]:
-                                        if _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s, ky_ci):
+                                        if _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s):
                                             arr_p[idx] += 1
-                                        if _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_tt, tm_tt, ky_s, ky_ci):
+                                        if _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "F", sm_tt, tm_tt, ky_s):
                                             arr_p[idx] += 1
-                                    elif _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s, ky_ci):
+                                    elif _eval_compiled(r["cdk"], pm, ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s):
                                         arr_p[idx] += 2
                         for sb, idxs in q2h_hoa_groups:
                             p_ci = next((cx for cx in range(12) if pm[cx] & sb), -1)
@@ -741,12 +729,12 @@ def main() -> int:
                                 r = rules[idx]
                                 if r["has_gioi"]:
                                     for g_code in ("M", "F"):
-                                        if _eval_compiled(r["cdk"], pm, p_ci, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_s, ky_ci):
+                                        if _eval_compiled(r["cdk"], pm, p_ci, menh_i, than_i, can_canon, chi_nam_canon, g_code, sm_tt, tm_tt, ky_s):
                                             cnt_han_any[phai][idx] += 1
                                             if p_ci == menh_i:
                                                 arr_p[idx] += 1
                                 else:
-                                    if _eval_compiled(r["cdk"], pm, p_ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s, ky_ci):
+                                    if _eval_compiled(r["cdk"], pm, p_ci, menh_i, than_i, can_canon, chi_nam_canon, "M", sm_tt, tm_tt, ky_s):
                                         cnt_han_any[phai][idx] += 2
                                         if p_ci == menh_i:
                                             arr_p[idx] += 2
@@ -763,7 +751,7 @@ def main() -> int:
                 cnt_han_any["trung_chau"][idx] = cnt_han_any["mac_dinh"][idx]
                 cnt_han_any["toan_thu_gian_the"][idx] = cnt_han_any["mac_dinh"][idx]
         cnt_sang_school["toan_thu"][idx] = cnt_base[idx]
-        if not r["uses_sang"] or r["uses_hoa"]:
+        if not r["uses_sang"]:
             for sk in ("", "trung_chau", "tan_bien"):
                 cnt_sang_school[sk][idx] = cnt_base[idx]
 
@@ -819,10 +807,10 @@ def main() -> int:
                 "delta_tc_vs_md": c_tc - c_md, "delta_tt_vs_md": c_tt - c_md,
             })
 
-    # Brightness school diffs (toan_thu vs "", trung_chau, tan_bien)
+    # Brightness school diffs (toan_thu vs "", trung_chau, tan_bien) across ALL 138 uses_sang rules (baseline mac_dinh)
     sang_diffs = []
     for i, r in enumerate(rules):
-        if not r["uses_sang"] or r["uses_hoa"]:
+        if not r["uses_sang"]:
             continue
         vals = {sk: cnt_sang_school[sk][i] for sk in SANG_LIST}
         if len(set(vals.values())) > 1:
@@ -867,8 +855,12 @@ def main() -> int:
             }
             for i in range(n_rules) if rules[i]["uses_hoa"]
         ],
+        "sang_school_tested_count": sum(1 for r in rules if r["uses_sang"]),
         "sang_school_diffs_count": len(sang_diffs),
+        "sang_60260_in_diffs": any(x["ma"] == 60260 for x in sang_diffs),
+        "sang_60260_counts_toi_any": next(({sk: cnt_sang_school[sk][i] for sk in SANG_LIST} for i, r in enumerate(rules) if r["ma"] == 60260), None),
         "sang_school_diffs_top20": sang_diffs[:20],
+        "toi_wildcard_note": "toi:* được biên dịch thành toi_any (>=1 sao chính tối) — khớp ý nghĩa Đợt 67; trên seed=20261231 (300 lá), câu #60260 không gặp thế >=2 sao tối nên kiểm chứng lệch hành vi cũ ==1 được tách riêng ở new_findings.q1_60260_toi_wildcard_bug.",
         "hoa_and_sang_overlap": hoa_and_sang,
         "hygiene": hygiene,
         "elapsed_sec": round(time.time() - t0, 2),

@@ -1,6 +1,6 @@
 # 34. Kiểm Chứng Vét Cạn `518.400` Lá Cho `1.807` Luật *Toàn Thư* Q1–Q2–Q3 (`toan_thu_q1`, `toan_thu_q2`, `toan_thu_q3`)
 
-Chuyên khảo này khép kín toàn bộ bộ luật trích sách *Tử Vi Đẩu Số Toàn Thư* quyển 1–3 (`289 + 464 + 1.054 = 1.807` luật, nối tiếp chuyên khảo `33` cho `toan_thu_q3_sau.json`), kết hợp chứng minh đại số và quét vét cạn (`exhaustive sweep`) đủ **`518.400` lá số hợp lệ** (`60` can chi năm × `12` tháng × `30` ngày × `12` giờ × `2` giới). Mọi con số dưới đây trích trực tiếp từ [`so-lieu-dot-66-toan-thu-q123-518k.json`](so-lieu-dot-66-toan-thu-q123-518k.json), tái lập `100%` bằng `scripts/tu_vi_lab/kiem_chung_dot_66_toan_thu_q123.py` (**`39,25 s`**, đối chứng chéo **`0 / 542.100` sai lệch** trên `300` lá ngẫu nhiên cố định hạt giống với `La.dung()` thật; riêng câu `#60260` `toi:*` kiểm tách riêng ở mục 4).
+Chuyên khảo này khép kín toàn bộ bộ luật trích sách *Tử Vi Đẩu Số Toàn Thư* quyển 1–3 (`289 + 464 + 1.054 = 1.807` luật, nối tiếp chuyên khảo `33` cho `toan_thu_q3_sau.json`), kết hợp chứng minh đại số và quét vét cạn (`exhaustive sweep`) đủ **`518.400` lá số hợp lệ** (`60` can chi năm × `12` tháng × `30` ngày × `12` giờ × `2` giới). Mọi con số dưới đây trích trực tiếp từ [`so-lieu-dot-66-toan-thu-q123-518k.json`](so-lieu-dot-66-toan-thu-q123-518k.json), tái lập `100%` bằng `scripts/tu_vi_lab/kiem_chung_dot_66_toan_thu_q123.py` (**`39,03 s`**, đối chứng chéo **`0 / 542.100` sai lệch** trên `300` lá ngẫu nhiên cố định hạt giống `20261231` với `La.dung()` thật; lưu ý `toi:*` biên dịch thành `toi_any` (`>= 1` sao chính tối), và trên `300` lá ngẫu nhiên này `#60260` chỉ gặp thế `1` sao tối nên kiểm chứng lỗi hành vi cũ `== 1` được tách riêng ở mục 4).
 
 > Lưu ý cách đọc: phần xác suất, bất biến vị trí sao và lỗi điều kiện là **sự thật toán học xác định** của bộ mã hiện hành. Các lời kinh nghiệm cổ nhân mang giá trị di sản văn bản và xác suất tham chiếu, không phải phán định số phận cứng.
 
@@ -66,7 +66,7 @@ Hệ quả trên `518.400` lá:
 - Hành vi cũ (`len(thay) == 1`): chỉ bật **`5.088` lá** (`0,9815%`).
 - **Rơi oan:** **`1.224` lá (`19,39%` tổng lá đáng lẽ bật)**.
 - Đúng ý nghĩa (`len(thay) >= 1`): **`6.312` lá** (`1,2176%`).
-*(Lỗi này được sửa dứt điểm kèm kiểm thử hồi quy ở Đợt 67.)*
+*(Lỗi này được sửa dứt điểm kèm kiểm thử hồi quy ở Đợt 67 / PR `#425`. Khi đếm theo `toi_any`, `#60260` cũng nằm trong nhóm `122` luật đổi theo bảng độ sáng: `toan_thu = 6.312`, `mac_dinh` / `tan_bien = 11.352`, `trung_chau = 6.936`.)*
 
 ---
 
@@ -87,7 +87,7 @@ Dù không có toán tử `hoa:`, vẫn có **`249` luật** tham chiếu sao `h
 
 *(Trên Q2 `menh` `#348` `ky:tot`: `mac_dinh` & `trung_chau` = `3.744`, `toan_thu_gian_the` = `5.472`. Riêng `4` luật vừa phụ thuộc Tứ Hóa vừa phụ thuộc độ sáng: `60047, 60087, 10459, 10817`.)*
 
-### 5.2. Lệch theo `4` bảng độ sáng (`118 / 138` = **`85,51%`** luật `sang`/`toi` thay đổi)
+### 5.2. Lệch theo `4` bảng độ sáng (`122 / 138` = **`88,41%`** luật `sang`/`toi` thay đổi, gồm cả `4` luật `hoa + sang` dưới nền `mac_dinh`)
 
 | Mã Q3 | Cung · Sao · `khi` | `toan_thu` (mặc định `doc_bang`) | `mac_dinh` (`""`) | `trung_chau` | `tan_bien` |
 | ---: | --- | ---: | ---: | ---: | ---: |
