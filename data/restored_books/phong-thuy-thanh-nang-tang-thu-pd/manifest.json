@@ -1,0 +1,19 @@
+{
+  "book_id": "phong-thuy-thanh-nang-tang-thu-pd",
+  "title_vi": "Thanh Nang Kinh & Táng Thư — Khí Mạch Phong Thủy Cổ Điển",
+  "title_orig": "青囊經 · 葬書 (內篇·外篇·雜篇)",
+  "author": "Hoàng Thạch Công · Quách Phác (Đông Tấn)",
+  "year": "Tấn",
+  "school": "phong_thuy",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8",
+  "extractor": "lop_chu",
+  "pages": 11,
+  "total_pages": 11,
+  "page_range": [
+    1,
+    11
+  ]
+}

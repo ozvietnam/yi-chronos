@@ -1,0 +1,19 @@
+{
+  "book_id": "bat-tu-trich-thien-tuy-nguyen-ban-pd",
+  "title_vi": "Trích Thiên Tủy — Bản Nguyên Văn & Cổ Chú Kinh Điển",
+  "title_orig": "滴天髓 (四十二章全)",
+  "author": "Kinh Đô Lý Thị · Lưu Bá Ôn chú (Minh) · Nhậm Thiết Tiều hiệu đính (Thanh)",
+  "year": "Minh–Thanh",
+  "school": "bat_tu",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93",
+  "extractor": "lop_chu",
+  "pages": 42,
+  "total_pages": 42,
+  "page_range": [
+    1,
+    42
+  ]
+}
