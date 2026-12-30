@@ -370,9 +370,10 @@ def _build_2027_empirical_part7_section() -> list[str]:
     lx_block = d10["lap_xuan_vs_tet_2020_2030"]
     lx27 = lx_block["year_2027"]
     lx27_vn = datetime.fromisoformat(lx27["lap_xuan_iso"]).astimezone(timezone(timedelta(hours=7)))
-    lx27_str = lx27_vn.strftime("%d/%m/%Y %H:%M")
+    lx27_str = lx27_vn.strftime("%d/%m/%Y %H:%M:%S")
     nc = d10["nhat_chu_thang_gieng_2027"]
     ts27 = d10["than_so_2027"]
+    ts27_bd = ts27["hidden_master_breakdown_366"]
 
     t27 = d11["tn27_bat_trach_symmetry"]
     t28 = d11["tn28_phi_tinh_2027_overlap"]
@@ -381,6 +382,7 @@ def _build_2027_empirical_part7_section() -> list[str]:
     t30 = d12["tn30_method_divergence"]
     t31 = d12["tn31_base_rates"]
     c3 = t31["challenges_0_to_8"]["C3"]
+    c3_012_pct = (c3["0"]["count"] + c3["1"]["count"] + c3["2"]["count"]) * 100.0 / d12["n_days"]
 
     lines = [
         "## Phần 7 — Giao Thời Lập Xuân 2027, Tỷ Lệ Nền Phi Tinh 36 Năm & Thần Số Học Năm Thế Giới",
@@ -390,8 +392,9 @@ def _build_2027_empirical_part7_section() -> list[str]:
         f"Trong giai đoạn {lx_block['years']}, có **{lx_block['lap_xuan_before_tet_count']}/{lx_block['n_years']} năm** "
         f"tiết *Lập Xuân* đến trước Mùng 1 Tết âm lịch. Riêng năm **2027**, *Lập Xuân* rơi vào "
         f"**{lx27_str}** (giờ Việt Nam, UTC+7), sớm hơn Mùng 1 Tết **2027-02-06** đúng "
-        f"**+{lx27['tet_minus_lap_xuan_days']} ngày**. Do đó, khoảng từ sau {lx27_vn.strftime('%H:%M')} ngày "
-        f"04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm 30), âm lịch vẫn thuộc tháng Chạp năm 2026 "
+        f"**+{lx27['tet_minus_lap_xuan_days']} ngày**. Do đó, khoảng từ sau {lx27_vn.strftime('%H:%M:%S')} ngày "
+        f"04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm Giao thừa — 29 Chạp; tháng Chạp năm Bính Ngọ 2026 "
+        f"là tháng thiếu 29 ngày, không có đêm 30 Tết), âm lịch vẫn thuộc tháng Chạp năm 2026 "
         f"(*Bính Ngọ*) nhưng trụ năm Bát Tự đã chuyển sang **Đinh Mùi**.",
         "",
         "| Năm | Tiết Lập Xuân (giờ VN) | Mùng 1 Tết | Chênh lệch (Tết − Lập Xuân) |",
@@ -431,7 +434,7 @@ def _build_2027_empirical_part7_section() -> list[str]:
         "",
         f"- **Năm thế giới 2027 (2 + 0 + 2 + 7 = 11):** Nếu giữ Số Chủ 11/22/33 ở bước cuối năm cá nhân, có "
         f"**{ts27['hidden_master_count_366']}/{ts27['n_month_day_combos']} ({_vn_pct(ts27['hidden_master_pct_366'])})** "
-        f"tổ hợp ngày–tháng sinh (gồm 9 ngày 11, 27 ngày 22, 2 ngày 33) đạt Số Chủ thay vì số đơn "
+        f"tổ hợp ngày–tháng sinh (gồm {ts27_bd['11']} ngày 11, {ts27_bd['22']} ngày 22, {ts27_bd['33']} ngày 33) đạt Số Chủ thay vì số đơn "
         f"(trên thế kỷ 1900–1999: {_vn_int(ts27['century_1900_1999_hidden_master_count'])}/{_vn_int(ts27['century_1900_1999_n'])} = "
         f"{_vn_pct(ts27['century_1900_1999_hidden_master_pct'])}).",
         f"- **Đối sánh 3 công thức Đường Đời trên {_vn_int(d12['n_days'])} ngày ({d12['range']}):** "
@@ -441,7 +444,7 @@ def _build_2027_empirical_part7_section() -> list[str]:
         f"{t30['decoz_vs_digit_string_top_pairs']['33 vs 6']} ngày chiều ngược lại).",
         f"- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở "
         f"**{_vn_pct(t30['karmic_decoz_any_pct'])}** ({_vn_int(t30['karmic_decoz_any_count'])}/{_vn_int(d12['n_days'])}) ngày sinh; "
-        f"*Thử thách chính* số 1 chiếm **{_vn_pct(c3['1']['pct'])}**, nhóm 0/1/2 chiếm **61,42%**, còn số 8 chỉ **{_vn_pct(c3['8']['pct'])}**.",
+        f"*Thử thách chính* số 1 chiếm **{_vn_pct(c3['1']['pct'])}**, nhóm 0/1/2 chiếm **{_vn_pct(c3_012_pct)}**, còn số 8 chỉ **{_vn_pct(c3['8']['pct'])}**.",
         "",
     ])
     return lines

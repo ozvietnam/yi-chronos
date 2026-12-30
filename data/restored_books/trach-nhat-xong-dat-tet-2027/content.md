@@ -251,7 +251,7 @@ Trên 1.000 mốc giờ ngẫu nhiên giai đoạn 2020–2029, hai phái khác 
 
 ### 7.1. Lập Xuân 2027 đến sớm hơn Mùng 1 Tết 2 ngày (lưu ý sinh đầu tháng 2/2027)
 
-Trong giai đoạn 2020-2030, có **5/11 năm** tiết *Lập Xuân* đến trước Mùng 1 Tết âm lịch. Riêng năm **2027**, *Lập Xuân* rơi vào **04/02/2027 08:45** (giờ Việt Nam, UTC+7), sớm hơn Mùng 1 Tết **2027-02-06** đúng **+2 ngày**. Do đó, khoảng từ sau 08:45 ngày 04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm 30), âm lịch vẫn thuộc tháng Chạp năm 2026 (*Bính Ngọ*) nhưng trụ năm Bát Tự đã chuyển sang **Đinh Mùi**.
+Trong giai đoạn 2020-2030, có **5/11 năm** tiết *Lập Xuân* đến trước Mùng 1 Tết âm lịch. Riêng năm **2027**, *Lập Xuân* rơi vào **04/02/2027 08:45:59** (giờ Việt Nam, UTC+7), sớm hơn Mùng 1 Tết **2027-02-06** đúng **+2 ngày**. Do đó, khoảng từ sau 08:45:59 ngày 04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm Giao thừa — 29 Chạp; tháng Chạp năm Bính Ngọ 2026 là tháng thiếu 29 ngày, không có đêm 30 Tết), âm lịch vẫn thuộc tháng Chạp năm 2026 (*Bính Ngọ*) nhưng trụ năm Bát Tự đã chuyển sang **Đinh Mùi**.
 
 | Năm | Tiết Lập Xuân (giờ VN) | Mùng 1 Tết | Chênh lệch (Tết − Lập Xuân) |
 |---|---|---|---|
