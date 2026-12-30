@@ -48,7 +48,7 @@ _PHUC_X_PHU_THE = {
     # Liêm-Thất Phúc Đức + Tử-Tham Phu Thê — phân biệt nam/nữ theo Trung Châu Q2 §5.3.6 + V17
     ("Liêm Trinh", "Thất Sát"): {
         "nữ": (
-            "⚠ Phúc Đức = Liêm-Thất → sách cổ *Trung Châu Q2 §5.3.6* có cách diễn đạt khắt khe về nữ mệnh thời xưa; "
+            "⚠ Phúc Đức = Liêm-Thất → sách cổ Trung Châu Q2 §5.3.6 có cách diễn đạt khắt khe về nữ mệnh thời xưa; "
             "khi đọc trong bối cảnh hiện đại chỉ hiểu là lời nhắc về sức hút cảm xúc và vật chất đan xen — "
             "cần giữ kỷ luật bản thân, ranh giới rõ ràng và chọn bạn đời có nguyên tắc"
         ),
@@ -56,7 +56,7 @@ _PHUC_X_PHU_THE = {
             "⚖ Phúc Đức = Liêm-Thất + Tử-Tham Phu Thê (NAM MỆNH, Trung Châu Q2 V17 p358): "
             "phân biệt 'PHẤN CHẤN' (Xương-Khúc + Lộc, không sát) vs 'CƯƠNG BẠO'. "
             "Tinh thần đa chiều — lý tưởng tinh thần + thực tế kiếm tiền song song "
-            "(lưu ý: cách luận đó chỉ ghi cho nữ mệnh cổ, không áp dụng cho hiện đại)"
+            "(lưu ý: với cách luận khắt khe khác về tổ hợp này — cách luận đó chỉ ghi cho nữ mệnh cổ, không áp dụng cho hiện đại)"
         ),
     },
     ("Tử Vi", "Phá Quân"): "Phúc Đức Tử-Phá → tâm bất an, dễ thay đổi quyết định hôn nhân",
