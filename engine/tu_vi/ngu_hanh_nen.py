@@ -439,7 +439,7 @@ def vong_sinh_khac() -> dict:
             "bang": NGU_HANH_QUY_LUAT,
             "y_nghia": "Một hành hiện diện ĐỒNG DẠNG xuyên mùa / lục khí / ngũ vận / thiên can / "
                        "địa chi / tiết quý / bát quái / cửu cung / phương hướng / khí — "
-                       "bằng chứng cụ thể của paradigm 'đọc đồng dạng', không phải predict.",
+                       "bằng chứng cụ thể của góc nhìn 'đọc đồng dạng', không phải dự đoán cứng.",
             "nguon": "Lê Văn Sửu p110-113 (Bảng 3-12)",
         },
         "nap_am_menh": {
@@ -452,7 +452,7 @@ def vong_sinh_khac() -> dict:
             "biet_le": "Mậu Tý, Kỷ Sửu, Mậu Ngọ, Kỷ Mùi: theo bát quái ra Kim nhưng lấy HỎA "
                        "(tích lịch hỏa / thiên thượng hỏa) — vì là năm 'thiên phù' (vận đồng với khí "
                        "đều là hỏa), hỏa khí lấn át nhịp âm dương + cung quái.",
-            "bang_tra": "Bảng nạp âm đầy đủ 60 hoa giáp đã có trong engine Bát Tự (NAP_AM_MAP) — khớp.",
+            "bang_tra": "Bảng nạp âm đầy đủ 60 hoa giáp đã có sẵn và đối chiếu khớp.",
             "nguon": "Lê Văn Sửu p102-105 (Bảng 3-8, 3-9)",
         },
         "the_dung_tinh_menh": {
@@ -482,13 +482,13 @@ def vong_sinh_khac() -> dict:
                        "tây-núi/bắc-lạnh/nam-nóng — loại trừ chỉ còn lưu vực Dương Tử và lưu vực "
                        "HỒNG HÀ; (2) khí chất sinh học người Việt ở hai giác quan nghe-nhìn khớp "
                        "quy luật âm dương ngũ hành (tác giả hứa chứng minh ở cuối sách). Hệ TÔN "
-                       "TRỌNG nhưng GẮN NHÃN ATTRIBUTION: đây là position của tác giả, cần đối "
+                       "TRỌNG nhưng GHI RÕ NGUỒN: đây là quan điểm riêng của tác giả, cần đối "
                        "chiếu đa nguồn, KHÔNG khẳng định như sự thật lịch sử. (Lê Văn Sửu p122,133)",
             "phe_phan_dinh_menh_hoa": "Cổ nhân phong kiến biến ngũ hành (vốn là quy luật TỰ NHIÊN) "
                        "thành công cụ cai trị: 'vua = con trời thay trời điều hành'; thuận quy luật "
                        "= minh quân, trái thì đổ tội cho trời phạt cả dân tộc → ngũ hành thành mê "
                        "tín, phản quyền lợi con người. Coi ngũ hành là quy luật xã hội học/triết "
-                       "học = NHẬN THỨC SAI. Củng cố Iron Rule không-predict/không-định-mệnh. "
+                       "học = NHẬN THỨC SAI. Nhắc lại nguyên tắc: không dự đoán cứng, không định mệnh hóa. "
                        "(Lê Văn Sửu p124-125)",
             "nguon": "Lê Văn Sửu — chương 'Xuất xứ quy luật ngũ hành' + 'Triển vọng', p121-140",
         },
@@ -514,7 +514,7 @@ def vong_sinh_khac() -> dict:
                        "~2h sáng (giờ Sửu = Can/gan); chu kỳ tạng phủ trùng 12 địa chi; màu sắc "
                        "tác động tim mạch trùng tương ứng ngũ hành. Nơi thí nghiệm cách xa hàng "
                        "ngàn dặm + hàng ngàn năm vẫn cho tương ứng như nhau.",
-            "nguon": "Lê Văn Sửu p136-137 (Dương Kế Châu, Châm cứu đại thành 1601) — điểm nối engine dong_y",
+            "nguon": "Lê Văn Sửu p136-137 (Dương Kế Châu, Châm cứu đại thành 1601) — liên kết phần Đông y",
         },
         "hanh_chi": HANH_CHI,
     }

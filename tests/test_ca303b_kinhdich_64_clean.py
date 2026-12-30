@@ -26,7 +26,10 @@ _LEAK_RE = re.compile(
     r"privacy\s+incident|audit\s+privacy|blame-free\s+postmortem|PR\s+approved|"
     r"ticket\s+linked|hot\s+feature|pre-prod\s+check|double-test|layout-aware\s+OCR|"
     r"retry-loop|fix\s+root\s+cause|LLM\s+output|Trị\s+bug|Engine\s+debug|"
-    r"engine\s+architecture|Trình\s+Di\s+nguyên\s+tắc|—\s+nguyên\s+tắc\s+(?:giao thoa|thiên hạ|CỐT))",
+    r"engine\s+architecture|Trình\s+Di\s+nguyên\s+tắc|—\s+nguyên\s+tắc\s+(?:giao thoa|thiên hạ|CỐT)|"
+    r"Áp\s+dụng\s+modern|newbie\s+engineer|co-founder|\bfounder\b|\bCEO\b|\bengine\b|"
+    r"bug\s+(?:recurring|nhỏ|fix\s+delay)|open\s+source|family-business|"
+    r"series\s+f|crisis\s+comms|vc\s+seed)",
     re.I,
 )
 
