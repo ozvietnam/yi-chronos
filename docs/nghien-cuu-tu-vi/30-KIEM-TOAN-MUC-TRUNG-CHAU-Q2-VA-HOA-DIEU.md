@@ -20,7 +20,7 @@ Mọi số liệu gốc lưu tại `docs/nghien-cuu-tu-vi/so-lieu-dot-56-muc-q2-
 
 ### Phát hiện quan trọng: `5` mục khuyết ở Chương 5 đều **có thật** trong bản phục dựng
 
-Do mục lục in/máy quét (`p0893–p0895`) nhảy số bỏ sót, `5` tiểu mục sau vắng mặt trong `muc_trung_chau_q2.json` nhưng nội dung thực tế **vẫn tồn tại đầy đủ** ở `data/restored_books/trung-chau-tu-vi-dau-so-2/pages/`:
+Do mục lục in/máy quét (`p0893–p0897`) nhảy số bỏ sót, `5` tiểu mục sau vắng mặt trong `muc_trung_chau_q2.json` nhưng nội dung thực tế **vẫn tồn tại đầy đủ** ở `data/restored_books/trung-chau-tu-vi-dau-so-2/pages/`:
 
 | Mục khuyết | Cung | Sao | Trang thật | Tiêu đề nguyên văn trong tệp trang | Ý đã duyệt bị chặn trước khử trùng (`wiki.sqlite3`, chỉ-đọc) |
 | --- | --- | --- | ---: | --- | ---: |
@@ -76,7 +76,7 @@ Vì phái `trung_chau` đặt `Thiên Phủ` Hóa Khoa ở cả `Canh` lẫn `Nh
 
 ## 3. Phát hiện chính tả chéo cần ghi nhận (chưa sửa trong đợt kiểm toán)
 
-- Hàm `engine/tu_vi/viet_names.py:13` trả `"Tả Phụ"`, trong khi `engine/tu_vi/tu_hoa_phai.py`, `an_sao.py:281`, `khop_la.py:91` dùng `"Tả Phù"`, còn `engine/tu_vi/phu_the/dieu_kien.py:22` và `soat_bai.py:283` ghi chú rõ `"Tả Phù"` là tên chuẩn tránh nhầm. Riêng `la_so_input_builder.py:17` đã ánh xạ cả hai dạng.
+- Hàm `engine/tu_vi/viet_names.py:13` và ghi chú nguồn `engine/tu_vi/tu_hoa_phai.py:45` (cùng docstring `an_sao.py:835,837,839`) viết `"Tả Phụ"`, trong khi bảng mã chạy thật `an_sao.py:281,977,1049`, `khop_la.py:91` dùng `"Tả Phù"`, còn `engine/tu_vi/phu_the/dieu_kien.py:22` và `soat_bai.py:283` ghi chú rõ `"Tả Phù"` là tên chuẩn tránh nhầm. Riêng `la_so_input_builder.py:17` đã ánh xạ cả hai dạng.
 
 ---
 
