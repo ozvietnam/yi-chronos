@@ -1,0 +1,208 @@
+<script setup>
+import { computed, reactive } from "vue";
+
+// Bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
+// Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
+const QUESTIONS = [
+  {
+    id: "sinh-dao",
+    prompt: "Đường Sinh đạo ngắn hoặc đứt quãng có dự báo giảm tuổi thọ không?",
+    answer: false,
+    sourceVi: "Galton (1892), Chương I",
+    explainVi:
+      "Không. Nếp gấp lòng bàn tay chỉ hình thành do khớp ngón cái và lòng bàn tay co duỗi thường xuyên, tuyệt đối không đo tuổi thọ hay bệnh tật.",
+  },
+  {
+    id: "hoa-tay",
+    prompt: "Số hoa tay (vân Xoáy) nhiều hay ít có quyết định tính cách và giàu nghèo không?",
+    answer: false,
+    sourceVi: "Galton (1892), Chương VIII (5.000 ngón)",
+    explainVi:
+      "Không. Tỷ lệ chuẩn trên 500 người là Núi 6,5%, Móc 67,5%, Xoáy 26,0% — không mang dấu hiệu tính khí, năng lực hay số phận.",
+  },
+  {
+    id: "selfie-30cm",
+    prompt: "Ảnh chụp cận cảnh cách mặt khoảng 30 cm có làm sống mũi trông rộng hơn bình thường không?",
+    answer: true,
+    sourceVi: "Ward và cộng sự (2018), JAMA Facial Plastic Surgery",
+    explainVi:
+      "Đúng. Biến dạng phối cảnh góc gần ở 30 cm khiến sống mũi cảm nhận rộng hơn khoảng 29–30% so với ảnh chuẩn 1,5 m ngang tầm mắt.",
+  },
+  {
+    id: "mot-anh-tinh",
+    prompt: "Một bức ảnh chụp lúc thiếu ngủ có đủ để đánh giá phong thái hay vận hạn dài hạn không?",
+    answer: false,
+    sourceVi: "Băng Giám ch.7 & Tuân Tử · Phi Tướng Thiên",
+    explainVi:
+      "Không. Cổ học xếp Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành; sắc mặt đổi liên tục theo ngày, tháng, mùa và giấc ngủ.",
+  },
+];
+
+const answers = reactive({});
+
+const answeredCount = computed(() => QUESTIONS.filter((q) => typeof answers[q.id] === "boolean").length);
+const correctCount = computed(() => QUESTIONS.filter((q) => answers[q.id] === q.answer).length);
+
+function choose(id, val) {
+  answers[id] = val;
+}
+
+function resetQuiz() {
+  for (const q of QUESTIONS) {
+    delete answers[q.id];
+  }
+}
+</script>
+
+<template>
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 4 hiểu lầm thường gặp về Nhân Tướng Học">
+    <div class="mq-head">
+      <div>
+        <strong class="mq-title">Tự kiểm nhanh: 4 hiểu lầm thường gặp (30 giây)</strong>
+        <p class="mq-sub">
+          Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
+          <template v-if="answeredCount > 0">
+            · Đúng <strong>{{ correctCount }}/{{ answeredCount }}</strong>
+          </template>
+        </p>
+      </div>
+      <button v-if="answeredCount > 0" type="button" class="mq-reset" @click="resetQuiz">Làm lại</button>
+    </div>
+
+    <div class="mq-list">
+      <div
+        v-for="(q, idx) in QUESTIONS"
+        :key="q.id"
+        :class="[
+          'mq-item',
+          {
+            'is-right': answers[q.id] === q.answer,
+            'is-wrong': typeof answers[q.id] === 'boolean' && answers[q.id] !== q.answer,
+          },
+        ]"
+      >
+        <p class="mq-prompt"><strong>{{ idx + 1 }}.</strong> {{ q.prompt }}</p>
+        <div class="mq-btns" role="group" :aria-label="`Chọn đáp án câu ${idx + 1}`">
+          <button
+            type="button"
+            :class="['mq-btn', { 'is-picked': answers[q.id] === true }]"
+            :aria-pressed="answers[q.id] === true"
+            @click="choose(q.id, true)"
+          >
+            Đúng
+          </button>
+          <button
+            type="button"
+            :class="['mq-btn', { 'is-picked': answers[q.id] === false }]"
+            :aria-pressed="answers[q.id] === false"
+            @click="choose(q.id, false)"
+          >
+            Không đúng
+          </button>
+        </div>
+        <p v-if="typeof answers[q.id] === 'boolean'" class="mq-feedback">
+          <strong>{{ answers[q.id] === q.answer ? "Chính xác." : "Chưa chính xác." }}</strong>
+          {{ q.explainVi }}
+          <span class="mq-source">({{ q.sourceVi }})</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.mq-wrap {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mq-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mq-title {
+  font-size: 0.84rem;
+  color: var(--read-han, #e8be5a);
+}
+.mq-sub {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--read-text-dim, #bfa98b);
+}
+.mq-reset {
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.mq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .mq-list {
+    grid-template-columns: 1fr;
+  }
+}
+.mq-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--read-surface, #1c1611);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mq-item.is-right {
+  border-color: var(--read-jade, #6fa388);
+}
+.mq-item.is-wrong {
+  border-color: var(--read-han, #e8be5a);
+}
+.mq-prompt {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--read-text, #f0e6d5);
+}
+.mq-btns {
+  display: flex;
+  gap: 6px;
+}
+.mq-btn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mq-btn.is-picked {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-heading, #f3e6c8);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+}
+.mq-feedback {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.mq-source {
+  color: var(--read-text-dim, #bfa98b);
+}
+</style>
