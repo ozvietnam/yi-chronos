@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Đợt 13: Đối chiếu thực chứng 101 dị bản Toàn Thư với Đạo Tạng (1445 CE) & Toàn Thư Việt (La Hồng Tiên)."""
+"""Đợt 13: Kiểm hợp lệ từ vựng / bác lỗi OCR cho 101 dị bản Toàn Thư trên Đạo Tạng (1445 CE) & Toàn Thư Việt.
+
+LƯU Ý PHƯƠNG PHÁP: phép đo này đối chiếu sự tồn tại cụm chữ Hán trên TOÀN KHO (lexical plausibility / OCR check),
+KHÔNG phải đối chiếu đồng vị trí từng câu (same-locus stemma collation).
+"""
 from __future__ import annotations
 
 import json
@@ -8,14 +12,7 @@ from math import comb
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
-DI_BAN_PATH = ROOT / "data/tu_vi/di_ban_toan_thu.json"
-DAO_TANG_PATH = ROOT / "data/restored_books/dao-tang-tu-vi-dau-so/content.md"
-TOAN_THU_VIET_PATH = ROOT / "data/restored_books/tu-vi-dau-so-toan-thu-viet/content.md"
-Q1_JSON_PATH = ROOT / "data/tu_vi/toan_thu_q1.json"
-Q2_JSON_PATH = ROOT / "data/tu_vi/toan_thu_q2.json"
-
-# Ánh xạ Phồn -> Giản tối thiểu cho biến thể tự dạng chắc chắn (TUYỆT ĐỐI không gộp 甲/申, 官/宫, 眼/限, 吉/凶, 福/祸, 金/全, 入/人, 动/劫!)
+# Ánh xạ Phồn -> Giản tối thiểu cho biến thể tự dạng chắc chắn (tuyệt đối không gộp 甲/申, 官/宫, 眼/限, 吉/凶, 福/祸, 金/全, 入/人, 动/劫!)
 T2S = str.maketrans({
     "殺":"杀","無":"无","祿":"禄","宮":"宫","陽":"阳","陰":"阴","數":"数","機":"机","極":"极","權":"权",
     "貴":"贵","賤":"贱","財":"财","運":"运","廟":"庙","輔":"辅","處":"处","見":"见","會":"会","為":"为",
@@ -38,14 +35,14 @@ T2S = str.maketrans({
     "聖":"圣","聞":"闻","職":"职","聽":"听","舉":"举","興":"兴","舊":"旧","覺":"觉","觀":"观","計":"计",
     "訂":"订","記":"记","設":"设","許":"许","診":"诊","評":"评","詞":"词","詢":"询","試":"试","詩":"诗",
     "詳":"详","語":"语","誠":"诚","誤":"误","誰":"谁","課":"课","調":"调","談":"谈","諧":"谐","諸":"诸",
-    "諾":"诺","謀":"谋","謝":"谢","謹":"谨","證":"证","識":"识","譜":"谱","警":"警","譯":"译","議":"议",
-    "譽":"誉","讀":"读","讓":"让","讚":"赞","貞":"贞","貨":"货","貪":"贪","貫":"贯","責":"责","貸":"贷",
-    "貿":"贸","賀":"贺","賞":"赏","賢":"贤","質":"质","贈":"赠","則":"则","別":"别","剛":"刚","創":"创",
-    "劉":"刘","單":"单","嚴":"严","營":"营","壓":"压","縣":"县","參":"参","類":"类","顯":"显","願":"愿",
-    "題":"题","額":"额","顏":"颜","飲":"饮","驅":"驱","騎":"骑","騙":"骗","黨":"党","亂":"乱","閣":"阁",
-    "閃":"闪","閉":"闭","閏":"闰","閒":"闲","間":"间","陸":"陆","陳":"陈","隊":"队","階":"阶","雜":"杂",
-    "雖":"虽","雞":"鸡","順":"顺","須":"须","預":"预","領":"领","頻":"频","顆":"颗","禍":"祸","蔭":"荫",
-    "憂":"忧","儘":"尽","盡":"尽","喪":"丧","並":"并","併":"并","屬":"属","於":"于","臺":"台",
+    "諾":"诺","謀":"谋","謝":"谢","謹":"谨","證":"证","識":"识","譜":"谱","譯":"译","議":"议","譽":"誉",
+    "讀":"读","讓":"让","讚":"赞","貞":"贞","貨":"货","貪":"贪","貫":"贯","責":"责","貸":"贷","貿":"贸",
+    "賀":"贺","賞":"赏","賢":"贤","質":"质","贈":"赠","則":"则","別":"别","剛":"刚","創":"创","劉":"刘",
+    "單":"单","嚴":"严","營":"营","壓":"压","縣":"县","參":"参","類":"类","顯":"显","願":"愿","題":"题",
+    "額":"额","顏":"颜","飲":"饮","驅":"驱","騎":"骑","騙":"骗","黨":"党","亂":"乱","閣":"阁","閃":"闪",
+    "閉":"闭","閏":"闰","閒":"闲","間":"间","陸":"陆","陳":"陈","隊":"队","階":"阶","雜":"杂","雖":"虽",
+    "雞":"鸡","順":"顺","須":"须","預":"预","領":"领","頻":"频","顆":"颗","禍":"祸","蔭":"荫","憂":"忧",
+    "儘":"尽","盡":"尽","喪":"丧","並":"并","併":"并","屬":"属","於":"于","臺":"台",
 })
 
 
@@ -60,77 +57,98 @@ def _two_sided_binomial_p(k: int, n: int) -> float:
     return min(1.0, 2.0 * sum(comb(n, i) for i in range(m, n + 1)) / (2 ** n))
 
 
-def run_stemma_audit(root: Path = ROOT) -> dict[str, Any]:
-    db = json.loads((root / "data/tu_vi/di_ban_toan_thu.json").read_text(encoding="utf-8"))
-    dt = norm_han((root / "data/restored_books/dao-tang-tu-vi-dau-so/content.md").read_text(encoding="utf-8"))
-    tv = norm_han((root / "data/restored_books/tu-vi-dau-so-toan-thu-viet/content.md").read_text(encoding="utf-8"))
-    q1n = norm_han((root / "data/tu_vi/toan_thu_q1.json").read_text(encoding="utf-8"))
-    q2n = norm_han((root / "data/tu_vi/toan_thu_q2.json").read_text(encoding="utf-8"))
+def run_lexical_audit(root: Path | None = None) -> dict[str, Any]:
+    base = root if root is not None else Path(__file__).resolve().parents[2]
+    db = json.loads((base / "data/tu_vi/di_ban_toan_thu.json").read_text(encoding="utf-8"))
+    dt = norm_han((base / "data/restored_books/dao-tang-tu-vi-dau-so/content.md").read_text(encoding="utf-8"))
+    tv = norm_han((base / "data/restored_books/tu-vi-dau-so-toan-thu-viet/content.md").read_text(encoding="utf-8"))
+    q1_han_len = len(norm_han((base / "data/tu_vi/toan_thu_q1.json").read_text(encoding="utf-8")))
+    q2_han_len = len(norm_han((base / "data/tu_vi/toan_thu_q2.json").read_text(encoding="utf-8")))
 
-    counts = Counter()
-    dt_exclusive_witnesses: list[dict[str, Any]] = []
+    dt_counts = Counter()
+    tv_counts = Counter()
+    skipped_same_han = 0
+    skipped_ellipsis = 0
     skipped_short = 0
-    json_leaks: list[dict[str, Any]] = []
+    dt_exclusive: list[dict[str, Any]] = []
 
-    for q, lst, q_corpus in (("Q1", db["quyen_1"], q1n), ("Q2", db["quyen_2"], q2n)):
+    for q, lst in (("Q1", db["quyen_1"]), ("Q2", db["quyen_2"])):
         for r in lst:
-            a, b = norm_han(r["ban_dang_dich"]), norm_han(r["ban_in_khac"])
-            counts[(q, "total")] += 1
-            counts[(q, f"can_cu_{r['can_cu']}")] += 1
-
-            # Kiểm rò chữ A trong toan_thu_q1/q2.json khi can_cu = ban_in_khac
-            if r["can_cu"] == "ban_in_khac" and a and b and a != b and (a in q_corpus) and (b not in q_corpus):
-                json_leaks.append({"q": q, "trang_in": r["trang_in"], "a": r["ban_dang_dich"], "b": r["ban_in_khac"]})
-
-            # Chỉ so khớp chuỗi con >= 2 chữ Hán để tránh dương tính giả 1 chữ (vd: 戌□ -> 戌)
+            raw_a, raw_b = r["ban_dang_dich"], r["ban_in_khac"]
+            if "…" in raw_a or "…" in raw_b:
+                skipped_ellipsis += 1
+                dt_counts["bo_qua_ellipsis"] += 1
+                tv_counts["bo_qua_ellipsis"] += 1
+                continue
+            a, b = norm_han(raw_a), norm_han(raw_b)
+            if a == b:
+                skipped_same_han += 1
+                dt_counts["bo_qua_trung_han"] += 1
+                tv_counts["bo_qua_trung_han"] += 1
+                continue
             if len(a) < 2 or len(b) < 2:
                 skipped_short += 1
-                counts[(q, "dao_tang_bo_qua_1_chu")] += 1
-                counts[(q, "toan_thu_viet_bo_qua_1_chu")] += 1
+                dt_counts["bo_qua_1_chu"] += 1
+                tv_counts["bo_qua_1_chu"] += 1
                 continue
 
-            ha_dt, hb_dt = (a in dt), (b in dt)
+            cnt_a_dt, cnt_b_dt = dt.count(a), dt.count(b)
+            tag_dt = (
+                "ca_hai" if (cnt_a_dt and cnt_b_dt)
+                else ("ban_dang_dich" if cnt_a_dt else ("ban_in_khac" if cnt_b_dt else "khong_thay"))
+            )
             ha_tv, hb_tv = (a in tv), (b in tv)
-            tag_dt = "ca_hai" if (ha_dt and hb_dt) else ("ban_dang_dich" if ha_dt else ("ban_in_khac" if hb_dt else "khong_thay"))
-            tag_tv = "ca_hai" if (ha_tv and hb_tv) else ("ban_dang_dich" if ha_tv else ("ban_in_khac" if hb_tv else "khong_thay"))
-            counts[(q, f"dt_{tag_dt}")] += 1
-            counts[(q, f"tv_{tag_tv}")] += 1
+            tag_tv = (
+                "ca_hai" if (ha_tv and hb_tv)
+                else ("ban_dang_dich" if ha_tv else ("ban_in_khac" if hb_tv else "khong_thay"))
+            )
+            dt_counts[tag_dt] += 1
+            tv_counts[tag_tv] += 1
             if tag_dt in ("ban_dang_dich", "ban_in_khac"):
-                dt_exclusive_witnesses.append({
+                dt_exclusive.append({
                     "q": q,
                     "trang_in": r["trang_in"],
                     "match": tag_dt,
-                    "ban_dang_dich": r["ban_dang_dich"],
-                    "ban_in_khac": r["ban_in_khac"],
+                    "ban_dang_dich": raw_a,
+                    "ban_in_khac": raw_b,
+                    "dt_count_a": cnt_a_dt,
+                    "dt_count_b": cnt_b_dt,
                     "can_cu": r["can_cu"],
                 })
 
-    dt_b = counts[("Q1", "dt_ban_in_khac")] + counts[("Q2", "dt_ban_in_khac")]
-    dt_a = counts[("Q1", "dt_ban_dang_dich")] + counts[("Q2", "dt_ban_dang_dich")]
-    tv_b = counts[("Q1", "tv_ban_in_khac")] + counts[("Q2", "tv_ban_in_khac")]
-    tv_a = counts[("Q1", "tv_ban_dang_dich")] + counts[("Q2", "tv_ban_dang_dich")]
-
+    dt_b, dt_a = dt_counts["ban_in_khac"], dt_counts["ban_dang_dich"]
     return {
+        "method": "whole_corpus_lexical_check_not_locus_stemma",
         "total_variants": len(db["quyen_1"]) + len(db["quyen_2"]),
         "q1_variants": len(db["quyen_1"]),
         "q2_variants": len(db["quyen_2"]),
-        "skipped_short_lt2_han": skipped_short,
+        "skipped": {
+            "short_lt2_han": skipped_short,
+            "same_han_after_strip": skipped_same_han,
+            "ellipsis": skipped_ellipsis,
+        },
+        "evaluable_variants": len(db["quyen_1"]) + len(db["quyen_2"]) - skipped_short - skipped_same_han - skipped_ellipsis,
         "dao_tang_1445": {
             "ban_in_khac_only": dt_b,
             "ban_dang_dich_only": dt_a,
-            "both": counts[("Q1", "dt_ca_hai")] + counts[("Q2", "dt_ca_hai")],
-            "p_two_sided_binomial": round(_two_sided_binomial_p(dt_b, dt_a + dt_b), 6),
-            "exclusive_witnesses": dt_exclusive_witnesses,
+            "both": dt_counts["ca_hai"],
+            "neither": dt_counts["khong_thay"],
+            "p_two_sided_binomial_lexical": round(_two_sided_binomial_p(dt_b, dt_a + dt_b), 6),
+            "exclusive_hits": dt_exclusive,
         },
         "toan_thu_viet": {
-            "ban_in_khac_only": tv_b,
-            "ban_dang_dich_only": tv_a,
-            "both": counts[("Q1", "tv_ca_hai")] + counts[("Q2", "tv_ca_hai")],
+            "ban_in_khac_only": tv_counts["ban_in_khac"],
+            "ban_dang_dich_only": tv_counts["ban_dang_dich"],
+            "both": tv_counts["ca_hai"],
+            "neither": tv_counts["khong_thay"],
         },
-        "json_leaks_count": len(json_leaks),
-        "json_leaks": json_leaks,
+        "toan_thu_q1_q2_han_audit": {
+            "status": "CHUA_KIEM_BANG_CHU_HAN",
+            "q1_json_han_chars": q1_han_len,
+            "q2_json_han_chars": q2_han_len,
+        },
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(run_stemma_audit(), ensure_ascii=False, indent=2))
+    print(json.dumps(run_lexical_audit(), ensure_ascii=False, indent=2))

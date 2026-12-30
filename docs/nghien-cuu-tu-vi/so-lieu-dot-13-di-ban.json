@@ -1,20 +1,29 @@
 {
+  "method": "whole_corpus_lexical_check_not_locus_stemma",
   "total_variants": 101,
   "q1_variants": 28,
   "q2_variants": 73,
-  "skipped_short_lt2_han": 1,
+  "skipped": {
+    "short_lt2_han": 1,
+    "same_han_after_strip": 4,
+    "ellipsis": 2
+  },
+  "evaluable_variants": 94,
   "dao_tang_1445": {
     "ban_in_khac_only": 10,
     "ban_dang_dich_only": 0,
     "both": 2,
-    "p_two_sided_binomial": 0.001953,
-    "exclusive_witnesses": [
+    "neither": 82,
+    "p_two_sided_binomial_lexical": 0.001953,
+    "exclusive_hits": [
       {
         "q": "Q1",
         "trang_in": 45,
         "match": "ban_in_khac",
         "ban_dang_dich": "地动",
         "ban_in_khac": "地劫",
+        "dt_count_a": 0,
+        "dt_count_b": 1,
         "can_cu": "ban_in_khac"
       },
       {
@@ -23,6 +32,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "甲子辰",
         "ban_in_khac": "申子辰",
+        "dt_count_a": 0,
+        "dt_count_b": 1,
         "can_cu": "ban_in_khac"
       },
       {
@@ -31,6 +42,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "无机",
         "ban_in_khac": "天机",
+        "dt_count_a": 0,
+        "dt_count_b": 2,
         "can_cu": "ban_in_khac"
       },
       {
@@ -39,6 +52,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "陷城",
         "ban_in_khac": "陷地",
+        "dt_count_a": 0,
+        "dt_count_b": 3,
         "can_cu": "ban_in_khac"
       },
       {
@@ -47,6 +62,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "通房",
         "ban_in_khac": "偏房",
+        "dt_count_a": 0,
+        "dt_count_b": 1,
         "can_cu": "ban_in_khac"
       },
       {
@@ -55,6 +72,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "三杀会",
         "ban_in_khac": "三方会",
+        "dt_count_a": 0,
+        "dt_count_b": 1,
         "can_cu": "ban_in_khac"
       },
       {
@@ -63,6 +82,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "未名",
         "ban_in_khac": "未免",
+        "dt_count_a": 0,
+        "dt_count_b": 2,
         "can_cu": "ban_in_khac"
       },
       {
@@ -71,6 +92,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "必主伤",
         "ban_in_khac": "必刑伤",
+        "dt_count_a": 0,
+        "dt_count_b": 1,
         "can_cu": "ban_in_khac"
       },
       {
@@ -79,6 +102,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "相后",
         "ban_in_khac": "相侵",
+        "dt_count_a": 0,
+        "dt_count_b": 2,
         "can_cu": "ban_in_khac"
       },
       {
@@ -87,6 +112,8 @@
         "match": "ban_in_khac",
         "ban_dang_dich": "此遇",
         "ban_in_khac": "若遇",
+        "dt_count_a": 0,
+        "dt_count_b": 7,
         "can_cu": "ban_in_khac"
       }
     ]
@@ -94,8 +121,12 @@
   "toan_thu_viet": {
     "ban_in_khac_only": 71,
     "ban_dang_dich_only": 0,
-    "both": 20
+    "both": 17,
+    "neither": 6
   },
-  "json_leaks_count": 0,
-  "json_leaks": []
+  "toan_thu_q1_q2_han_audit": {
+    "status": "CHUA_KIEM_BANG_CHU_HAN",
+    "q1_json_han_chars": 0,
+    "q2_json_han_chars": 0
+  }
 }
