@@ -4,7 +4,7 @@
 
 *Khâm Định Tứ Khố Toàn Thư · Trương Quả Tinh Tông* *(tương truyền Tiên sinh Trương Quả Lão đời Đường mở tông Thất Chính Tứ Dư)* là **bộ kinh điển nền tảng nhất của khoa tinh mệnh cổ truyền**, đứng trước và đặt móng trực tiếp cho *Tinh Học Đại Thành* và *Tử Vi Đẩu Số* đời sau. Khác với lối an sao trừu tượng theo Âm lịch thuần túy, *Tinh Tông* tính thẳng **trên vòng Hoàng Đạo 365 độ 1/4 thực tế**, phối hợp **12 Cung Thiên Văn**, **28 Tú Kinh Độ**, **Thất Chính (Nhật · Nguyệt · Ngũ Tinh)** và **Tứ Dư (Tử Khí · Nguyệt Bột · La Hầu · Kế Đô)**.
 
-## I. Hệ Tọa Độ 12 Cung Phân Dã & 28 Tú Quá Cung *(Quyển 1)*
+## I. Hệ Tọa Độ 12 Cung Phân Dã & 28 Tú Quá Cung (Quyển 1)
 
 > *Nguyên tắc dựng bàn đầu tiên:* Dùng **Tuyên Cơ Ngọc Hành** *(Hồn Thiên Nghi)* đo vị trí thực của Mặt Trời theo 24 Tiết Khí, lấy giờ sinh gia lên độ Mặt Trời để định **Mệnh Cung** và **An Mệnh Độ** *(Lấy Giờ sinh gia cung Thái Dương, đếm thuận tới Mão an Mệnh — ai cũng khởi từ Thái Dương!)*.
 
@@ -25,7 +25,7 @@
 
 * **Bảng Nhật Triền qua 24 Tiết Khí** *(mốc gốc quyển 1)*: **Lập Xuân** tại *Hư độ 1*, Vũ Thủy *Nguy 9*, Kinh Trập *Thất 6*, **Xuân Phân** *Bích 3*, Thanh Minh *Khuê 9*, Cốc Vũ *Lâu 6*, **Lập Hạ** *Vị 8*, Tiểu Mãn *Mão 8*, Mang Chủng *Tất 11*, **Hạ Chí** *Sâm 9*, Tiểu Thử *Tỉnh 13*, Đại Thử *Tỉnh 29*, **Lập Thu** *Liễu 10*, Xử Thử *Trương 5*, Bạch Lộ *Dực 2*, **Thu Phân** *Dực 17*, Hàn Lộ *Chẩn 13*, Sương Giáng *Giác 10*, **Lập Đông** *Đê 2*, Tiểu Tuyết *Phòng 2*, Đại Tuyết *Vĩ 6*, **Đông Chí** *Cơ 4*, Tiểu Hàn *Đẩu 10*, Đại Hàn *Ngưu 2*. *(Đủ trọn 24 Tiết Khí; do Tuế sai dịch chuyển hơn 70 năm 1 độ, Quyển 14 căn dặn người đọc phải tra theo lịch Khâm Thiên Giám đương thời!)*.
 
-## II. Bốn Mươi Bốn Chữ Vàng *Nhập Môn Khán Pháp*
+## II. Bốn Mươi Bốn Chữ Vàng Nhập Môn Khán Pháp
 
 * **Nền phân chia Thể – Dụng:** **Thể** là bàn sao tĩnh lúc mới lọt lòng *(Thất Chính Tứ Dư giữ Thân–Mệnh–Quan–Phúc–Điền–Tài–Thê–Tự)*; **Dụng** là vận hành lưu chuyển trên chu thiên *(Đại Tiểu Hạn 106 năm, 11 Diệu lưu niên, Thái Tuế luân cung sát)*.
 * **Nhóm Sinh Khắc Chế Hóa Đối Hợp:** **Sinh** *(ta ưa cha mẹ sinh ta)* · **Khắc** *(cấm hung tinh khắc Thân Mệnh Quan Phúc)* · **Chế** *(Kim khắc Mộc gặp Hỏa chế lại)* · **Hóa** *(Kim khắc Mộc gặp Thủy hóa giải chuyển hung vi cát)* · **Đối** *(6 cặp đối cung Tý–Ngọ)* · **Hợp** *(Tam hợp Thân–Tý–Thìn).*
@@ -54,7 +54,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 | **Nguyệt Bột** *(Dư Thủy)* | 9 ngày/độ · 9 năm 1 vòng *(Hung/Quyền)* | Sao chổi khí dư của Thủy: đi nhanh nhất trong Tứ Dư — **độc hành ở Sửu Hợi hay phùng Canh làm Thôi Quan là quý**, lẫn tạp sinh họa! |
 | **La Hầu & Kế Đô** *(Giao Sơ/Trung)* | 18 ngày/độ · 18 năm 1 vòng *(Thuận cung · Nghịch độ!)* | **Duy nhất đi ngược độ với 9 sao kia**: giữ vai trò cắt chia âm dương và gây Nhật/Nguyệt thực! |
 
-## II. Khẩu Quyết *Thập Can Biến Diệu* & Thập Thần 11 Sao *(Quyển 2)*
+## II. Khẩu Quyết Thập Can Biến Diệu & Thập Thần 11 Sao (Quyển 2)
 
 > *Khẩu quyết gốc:* **Giáp Hỏa, Ất Bột, Bính thuộc Mộc · Đinh thị Kim Tinh, Mậu thượng cầu (Thổ) · Kỷ nhân Thái Âm, Canh thị Thủy · Tân Khí, Nhâm Kế, Quý La Hầu.** · Đọc nối theo dãy mười chữ **Lộc · Ám · Phúc · Hao · Ấm · Quý · Hình · Ấn · Tù · Quyền** trên vòng **Hỏa · Bột · Mộc · Kim · Thổ · Nguyệt · Thủy · Khí · Kế · La**!
 
@@ -81,7 +81,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 
 Đây là phần kiến trúc toán học đặc sắc nhất phân biệt *Trương Quả Tinh Tông* với các sách xem số thông thường: **cùng một vị trí đứng của Mệnh lại có tới HAI tầng Chủ Tinh cai quản**, mà tầng dưới *(Độ Chủ)* còn thiết thân hơn tầng trên *(Cung Chủ)*!
 
-## I. Phân Biệt Rạch Ròi *Cung Chủ (Châu)* Và *Độ Chủ (Huyện)* *(Quyển 10)*
+## I. Phân Biệt Rạch Ròi Cung Chủ (Châu) Và Độ Chủ (Huyện) (Quyển 10)
 
 | Nguyên Tắc Đọc Hai Tầng Chủ | Tầng 1 · **Chính Viên** *(Cung Chủ)* | Tầng 2 · **Thiên Viên** *(Độ Chủ)* |
 | ---| ---| ---|
@@ -89,7 +89,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 | **Cách kết hợp** *(Ví dụ Mệnh an Tý độ Hư Nhật)* | Tý thuộc **Thổ** → Thổ là Cung Chủ *(ví như Quan Tri Châu, hay cái Nhà lớn)*. | Hư Nhật thuộc **Thái Dương** → Thái Dương là Độ Chủ *(ví như Quan Huyện Lệnh, hay Người Chủ Nhà thực sự)*. |
 | **Khẩu quyết chấm Mệnh Nguyên** *(Quyển 10)* | *Chư tinh giai khả luận Cung thần* — Quan, Phúc, Điền, Tài, Thê, Tự được phép xét theo Cung Chủ trước. | **Mệnh Nguyên thiết dĩ Độ vi chủ!** — Riêng Mệnh Chủ và Thân Độ Chủ (*độ của Mặt Trăng lúc sinh*) **bắt buộc lấy Độ Chủ làm trọng**, tốt nhất là **Cung và Độ cùng mạnh, không khắc chiến nhau**! |
 
-## II. Bảng Chuẩn *Nhập Viên · Thăng Điện · Nhập Miếu · Thừa Vượng · Hỉ Lạc* *(Quyển 15)*
+## II. Bảng Chuẩn Nhập Viên · Thăng Điện · Nhập Miếu · Thừa Vượng · Hỉ Lạc (Quyển 15)
 
 | Trạng Thái Vị Trí | Bảng Phân Bổ Chuẩn Cho 11 Diệu Trong *Trương Quả Tinh Tông* |
 | ---| ---|
@@ -99,7 +99,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 | **Thừa Vượng** *(Đang Độ Cực Thịnh)* | **Thủy Tý** · **Hỏa Sửu** · **Bột Dần** · **Thổ La Kế Mão** · **Thổ Thìn** · **Thủy Nhật Tỵ** · **Kim Ngọ** · **Mộc Mùi** · **Tử Khí Thân** · **Thái Âm Dậu** · **Thái Dương Tuất** · **Kim Mộc Hợi**. |
 | **Lạc Cung (An Lạc) & Hỉ Cung** | *Lạc Cung:* Thái Dương ở **Ngọ** · Thái Âm ở **Mùi** · Thổ Tý Sửu · Mộc Dần Hợi · Hỏa Mão Tuất · Kim Thìn Dậu · Thủy Tỵ Thân *(đều là cung cát lành an lạc, không phải Lạc Hãm)*. · *Hỉ:* Nhật Dần · Nguyệt Mão · Thủy Thìn · Kim Tỵ · Thổ Ngọ · Mộc Mùi · Hỏa Thân! |
 
-## III. Phép Phân *Quân Tử – Tiểu Nhân* & *Dư Nô Phạm Chủ* *(Quyển 4 & 16)*
+## III. Phép Phân Quân Tử – Tiểu Nhân & Dư Nô Phạm Chủ (Quyển 4 & 16)
 
 * **Tôn ti 11 Diệu:** Trương Quả Lão dạy Lý Bí rằng **Mộc · Khí · Kim · Thủy là Quân tử**, còn **Hỏa · La · Kế · Bột là Tiểu nhân** *(Dư khí hung)*: **Thủy dư sinh Bột · Mộc dư sinh Khí · Hỏa dư sinh La · Thổ dư sinh Kế** (riêng Kim chủ khí túc sát thu liễm nên Trời ức chế, **chỉ Kim không có Sao Dư**!).
 * **Luật Cầm Quyền:** Thà để **5 Chính tinh xâm chế Tứ Dư** *(Mộc chế Kế, Thổ chế Bột, Kim chế Khí, Thủy chế La)* chứ tuyệt đối **cấm Tứ Dư phạm ngược Chủ tinh** *(Kế đóng Tứ Thổ độ, Bột đóng Tứ Thủy độ, Khí đóng Tứ Mộc độ, La đóng Tứ Hỏa độ lúc Chủ tinh suy nhược)*. Ngược lại, **nếu Mệnh Chủ – Cung Độ cường vượng mà gặp Dư khí hóa Lộc/Quyền/Ấn** thì chính là **tiểu nhân phục vụ quân tử**, quyền bính lẫy lừng!
@@ -108,7 +108,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 
 <!-- page 4 -->
 
-# Trương Quả Tinh Tông · Phần 4: Bốn Thiên Tâm Pháp Đỉnh Cao Của Quyển 4 (*Tiên Thiên · Hậu Thiên · Chí Bảo · Phân Kim*)
+# Trương Quả Tinh Tông · Phần 4: Bốn Thiên Tâm Pháp Đỉnh Cao Của Quyển 4 (Tiên Thiên · Hậu Thiên · Chí Bảo · Phân Kim)
 
 *Quyển 4* ghi lại những cuộc đối đáp mật truyền giữa **Trương Quả Lão** và danh sĩ thời Đường **Lý Bí**, tổng kết toàn bộ tinh túy trước khi đi vào hàng trăm cách cục chi tiết.
 
@@ -125,7 +125,7 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 
 <!-- page 5 -->
 
-# Trương Quả Tinh Tông · Phần 5: Linh Đài Tinh Cách & 20 Đại Cách Cục Phú Quý Căn Bản (*Quyển 5*)
+# Trương Quả Tinh Tông · Phần 5: Linh Đài Tinh Cách & 20 Đại Cách Cục Phú Quý Căn Bản (Quyển 5)
 
 *Quyển 5* hệ thống hóa toàn bộ các **tổ hợp hình học trên bầu trời** *(Chính–Dư Hợp Cách & Linh Đài Tinh Cách)* mà về sau *Tinh Học Đại Thành* trích dẫn lại phần lớn.
 
@@ -147,11 +147,11 @@ Nếu *Thập Nhị Cung* là địa bàn, thì **11 Diệu** *(7 Chính tinh + 
 
 <!-- page 6 -->
 
-# Trương Quả Tinh Tông · Phần 6: Ngũ Tinh Kỵ Cách, Nữ Mệnh & 18 Mật Ngữ *Đàm Tinh Áo Luận*
+# Trương Quả Tinh Tông · Phần 6: Ngũ Tinh Kỵ Cách, Nữ Mệnh & 18 Mật Ngữ Đàm Tinh Áo Luận
 
 Song song với cát cách, Trương Quả Lão đặt ra **bộ lọc cảnh báo nghiêm ngặt** — đồng thời phần bình biên trong **Đàm Tinh Áo Luận** *(Quyển 9)* thẳng thắn ghi lại **những trường hợp sách cổ chép sai so với kiểm chứng thực tế suốt 20 năm**.
 
-## I. Hệ Thống Kỵ Cách Cốt Lõi & Xem Số Nữ Mệnh *(Quyển 5–6)*
+## I. Hệ Thống Kỵ Cách Cốt Lõi & Xem Số Nữ Mệnh (Quyển 5–6)
 
 | Nhóm Kỵ Cách *(Phá Cục & Bần Tiện)* | Cấu Trúc Sai Lệch Trên Thiên Bàn | Hậu Quả Thực Tế & Cách Giải |
 | ---| ---| ---|
@@ -160,7 +160,7 @@ Song song với cát cách, Trương Quả Lão đặt ra **bộ lọc cảnh b�
 | **Nữ Mệnh Pháp** *(Kim Tương Ca · Liêm Mạc Ca)* | Nữ trọng **Thái Âm** *(Thân Chủ)* & **Thất Cung** *(Phu Tinh)*; **ái Lộc bất ái Mã**, kỵ **Kim Bột đồng cung**, kỵ **Mã Hàm Hoa** | Thái Âm sáng tỏ không bị Thổ Kế kẹp *(dễ sinh khó)*, Phu Tinh vào Viên Hóa Quý đúng tiết thời là số quý phu nhân tài đức! |
 | **Kỵ Thần Sát Hội Tuần** | **Cô Thần Quả Tú** ở Mệnh/Thê/Tự · **Thiên Cẩu Hoa Cái** ở Tử Tức · **Kiếp Sát Vong Thần Dương Nhẫn** hội Hàm Trì – Phi Liêm – Kiếm Phong | **Tuyệt chiêu giải:** Mọi sát chỉ thực sự phát tác khi **Nhẫn và Sát cùng giáp đánh trực tiếp vào Mệnh Chủ hoặc Độ Chủ**; nếu chỉ nằm không đánh đúng Điểm Chủ thì chưa thể phán yểu! |
 
-## II. Tiếng Nói Thực Nghiệm Trong *Đàm Tinh Áo Luận* *(Quyển 9)*
+## II. Tiếng Nói Thực Nghiệm Trong Đàm Tinh Áo Luận (Quyển 9)
 
 > *Lời bình ở phần mở đầu Quyển 9 viết thẳng:* **Tôi đi khắp giang hồ hơn 20 năm, đối chiếu sách Quả Lão có nhiều điều tinh tường nhưng cũng có mấy mục đem nghiệm thử thấy không đúng — như Thiên Hùng gặp Quan tinh, cung Lộc và Nguyệt Bột đồng triền nhiều lần không hề nghiệm hung! Vậy nay chép riêng những điều đã kiểm chứng chắc chắn này phụ thêm phía sau!**
 
@@ -178,7 +178,7 @@ Song song với cát cách, Trương Quả Lão đặt ra **bộ lọc cảnh b�
 
 Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh · Nguyên Tủy Ca · Khu Yếu Ca)*, sách trình bày trọn vẹn **hệ thống tra cứu trực tiếp từng ngôi sao khi đóng vào 12 Cung và biến tính theo 4 Mùa Xuân · Hạ · Thu · Đông**.
 
-## I. Bảng Tổng Kết *Thất Chính · Tứ Dư* Theo Bản Tính & Hình Tượng
+## I. Bảng Tổng Kết Thất Chính · Tứ Dư Theo Bản Tính & Hình Tượng
 
 | Sao & Hành Chính | Tướng Mạo · Tính Cách Bản Khí *(Tướng Mạo Cung · Tính Tình Luận)* | Điều Hòa Theo Bốn Mùa *(Thất Chính Tứ Thời Luận — Quyển 10)* |
 | ---| ---| ---|
@@ -191,7 +191,7 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 | **Thủy Tinh** *(Thần Tinh)* | Đôi mày thanh tú lanh lợi mưu sâu; ưa biến động khó giữ yên một chỗ. | **Xuân Thủy:** băng tan cần Mộc Khí Hỏa La ấm lên · **Đông Thủy:** đóng băng gặp Ánh Dương làm tan băng thông tuệ! |
 | **Tử Khí · Nguyệt Bột · La Hầu · Kế Đô** | **Khí:** nhiều râu, hiền từ ít bệnh hay cô · **Bột:** giọng lớn mưu trí kiêu hùng, ở Hợi hóa thanh · **La/Kế:** đa mưu cứng cỏi cầm binh quyền hoặc hay mưu sự kín. | **Luật Vàng Tử Khí:** không kỵ hung sát bằng sao Thực nhưng kỵ nhất lạc đất Tù Hãm hoặc làm tổn thương Tôn Trưởng. |
 
-## II. Điểm Nhấn Quan Trọng Trên 12 Cung Trong *Lang Can Kinh*
+## II. Điểm Nhấn Quan Trọng Trên 12 Cung Trong Lang Can Kinh
 
 * **Mệnh · Phúc · Quan:** **Mộc · Nhật · Nguyệt · Tử Khí** nhập Viên Thăng Điện ở Mệnh–Quan–Phúc chủ khoa bảng công danh; **Ngũ Tinh Dư** không sợ Sát tinh bằng việc **chính Chủ Tinh rơi vào Nô Bộc · Tật Ách · Nhàn Cực (Huynh Đệ) mà thiếu cứu viện**!
 * **Điền · Tài · Thê · Tự:** **Thổ** cực thích đóng *Điền Trạch* *(vững chãi sung túc)* nhưng *Thủy* vào Tài Bạch lại hay vào nhanh ra nhanh *(chỉ hợp nghề thủ công/lưu thông)*; *Hỏa · La · Kế* ở cung Thê dễ bất hòa hoặc khắc phối nếu thiếu cát tinh giải cứu!
@@ -201,11 +201,11 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 
 <!-- page 8 -->
 
-# Trương Quả Tinh Tông · Phần 8: Thái Âm Cửu Đạo Luận *(Quyển 10)* & *Thái Âm Luận* Của Chu Nhược Thủy *(Quyển 11)*
+# Trương Quả Tinh Tông · Phần 8: Thái Âm Cửu Đạo Luận (Quyển 10) & Thái Âm Luận Của Chu Nhược Thủy (Quyển 11)
 
 *Quyển 10 và Quyển 11* đào sâu bậc nhất về **Thái Âm** *(Thân Chủ)* — lý do vì sao **hai người sinh cùng ngày giờ dương lịch chỉ lệch một hai giờ mà vận mệnh khác hẳn nhau**: **Thái Dương đi 1 độ mỗi ngày, còn Thái Âm đi tới 13–14 độ mỗi ngày**, liên tục đổi cung đổi tú qua chín con đường trên trời!
 
-## I. Nhật Hành Hoàng Đạo — Nguyệt Hành *Cửu Đạo* Theo Bốn Mùa *(Quyển 10)*
+## I. Nhật Hành Hoàng Đạo — Nguyệt Hành Cửu Đạo Theo Bốn Mùa (Quyển 10)
 
 | Đường Đi Của Thái Âm | Nguyên Lý An *Cửu Đạo* Theo Lịch Mùa Sinh | Ý Nghĩa Chiếm Nghiệm Tính Cách & Phúc Thọ |
 | ---| ---| ---|
@@ -215,7 +215,7 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 | **4. Xích Đạo** *(2 đường Nam)* | Thái Âm đóng vào độ Tú **khắc ngược Mùa Sinh** *(Khắc ngã)* *(Xuân vào Kim)*. | Lao tâm khổ trí, phải dùng thực lực tranh đấu mà lập nghiệp. |
 | **5. Hắc Đạo** *(2 đường Bắc)* | Thái Âm đóng vào độ Tú **bị Mùa Sinh khắc** *(Ngã khắc)* *(Xuân vào Thổ)*. | **Môi trường của Tứ Dư tung hoành**, dễ vất vả thị phi hoặc gặp hiểm nguy nếu thiếu cát tinh thông quan! |
 
-## II. Bốn Thuật Quyết Độc Quyền Của Thái Âm *(Quyển 10 Hối Sóc – Nhượng Điện & Quyển 11 Chu Nhược Thủy)*
+## II. Bốn Thuật Quyết Độc Quyền Của Thái Âm (Quyển 10 Hối Sóc – Nhượng Điện & Quyển 11 Chu Nhược Thủy)
 
 1. **Thượng Huyền Tiến Khí đối chiếu Hạ Huyền Thoái Khí:** Mùng 1–30 chia 4 kỳ (*Hối · Sóc · Thượng Huyền mùng 7–8 · Vọng 15–16 · Hạ Huyền 22–23*): từ Sóc tới Vọng trăng sáng dần là **Tiến Khí** *(hữu dư)* ưa sinh giờ Thân–Dậu–Tuất–Hợi; từ sau Vọng tới cuối tháng trăng khuyết dần là **Thoái Khí** *(bất túc)* nên cần Ánh Dương ban ngày hoặc Hỏa La ban đêm rọi phụ!
 2. **Dẫn Tòng · Giáp Củng Chuẩn Khoảng Cách:** Trong phạm vi **30 độ phía trước** Thái Âm có cát tinh là **Dẫn** *(ưa đi hơi xa phía trước)*; **30 độ phía sau** là **Tòng** *(ưa đi sát phía sau)*. Cát tinh trước sau cân đối không xung chiến thì quý hiển cực phẩm!
@@ -226,11 +226,11 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 
 <!-- page 9 -->
 
-# Trương Quả Tinh Tông · Phần 9: *Động Vi Bách Lục Hạn* (106 Năm) & Phép Xem *Đảo Hạn* Sống Còn
+# Trương Quả Tinh Tông · Phần 9: Động Vi Bách Lục Hạn (106 Năm) & Phép Xem Đảo Hạn Sống Còn
 
 *Quyển 16 & Quyển 17* chứa bí quyết tính đại hạn nổi tiếng nhất của *Tinh Tông*: **Hệ thống 106 năm** *(Động Vi Bách Lục Hạn)* bắt nguồn từ Hà Đồ *(45)* + Lạc Thư *(55)* + 6 khí lưu chuyển, phân chia năm tháng vào từng cung không đều nhau theo độ rộng cung trời!
 
-## I. Phân Bổ 106 Năm Qua 12 Cung & *Tam Quan*
+## I. Phân Bổ 106 Năm Qua 12 Cung & Tam Quan
 
 | Nhóm Cung Trên Bàn 12 Cung | Số Năm Trị Hạn Chuẩn *(Động Vi Bách Lục Hạn)* | Nguyên Tắc Cốt Lõi Khi Hành Hạn |
 | ---| ---| ---|
@@ -240,7 +240,7 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 | **Tài Bạch · Huynh Đệ** | **Mỗi cung 5 năm** *(2 cung = 10 năm)* | Quản trị tài chính lưu thông và bằng hữu cộng sự; chia thành **Tam Quan** *(Sơ Quan · Trung Quan · Mạt Quan)* để dè chừng lúc giao biên hai độ! |
 | **Điền Trạch · Tử Tức · Nô Bộc** | **Mỗi cung 4,5 năm** *(3 cung = 13,5 năm)* | Phối hợp **Định Hành Hạn Độ Pháp** *(Quyển 3: đổi năm thành độ–tháng–ngày)* và công thức **Ngũ Bách Lục Tương Thừa Số** *(1×5 · 3×5 · 7×5 · 9×5)*! |
 
-## II. Ngũ Đại Định Luật *Tiệp Kiến Hạn · Đảo Hạn Trực Chỉ Thiên* *(Quyển 16)*
+## II. Ngũ Đại Định Luật Tiệp Kiến Hạn · Đảo Hạn Trực Chỉ Thiên (Quyển 16)
 
 1. **Hạn Cung Chủ đối chiếu Hạn Độ Chủ:** Giống như Mệnh bàn, Hạn hành qua năm nào cũng xét hai tầng: **Cung + Độ cùng vượng → phát đạt**; **Cung + Độ cùng bị thương → cực nguy**; Cung thương Độ sống vẫn dễ qua nếu **KHÔNG có Nhẫn Sát trùng độ** (*Vô Nhẫn bất tử*); Độ thương mà gặp **Dương Nhẫn / Phi Nhẫn hợp độ → rất dễ Đảo Hạn!**
 2. **Sợ Khắc Nhưng Sợ Nhất Tiết Khí** *(Sinh Xuất)* *(Quyển 16)*: Sao đang đắc lệnh **không sợ bị khắc bằng bị Sinh Xuất** *(Tiết Khí)* — vì ta đi sinh kẻ khác là rút cạn nguyên khí của chính mình! *Ví dụ Mộc đang vượng hành sang Hỏa độ để Mộc sinh Hỏa còn hao mệt hơn gặp Kim có Thủy chế!*
@@ -259,7 +259,7 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 
 <!-- page 10 -->
 
-# Trương Quả Tinh Tông · Phần 10: Cầu Nối Khoa Học Giữa *Thất Chính Tứ Dư* Cổ & *Tử Vi Đẩu Số* Hiện Đại
+# Trương Quả Tinh Tông · Phần 10: Cầu Nối Khoa Học Giữa Thất Chính Tứ Dư Cổ & Tử Vi Đẩu Số Hiện Đại
 
 Đặt *Trương Quả Tinh Tông* ngay cạnh *Tinh Học Đại Thành* và *Tử Vi Đẩu Số Toàn Thư* trong kho tàng **kinhdich.online**, ta nhìn thấy **mạch tiến hóa lịch sử liên tục** của thiên văn – nhân mệnh Đông phương:
 
@@ -271,7 +271,7 @@ Từ *Quyển 12 đến Quyển 14* *(Tam Thần Thông Tải · Lang Can Kinh �
 | **4. Hệ Thống Vận Hạn** | **Động Vi Bách Lục Hạn (106 năm)** chia độ tỷ lệ + **Đảo Hạn theo Độ Tú** + *Thọ Nguyên Nạp Âm*. | **Đại Vận 10 năm đều nhau** qua 12 cung theo Cục + Tiểu Hạn theo Tam Hợp năm sinh. |
 | **5. Khả Năng Tích Hợp Máy Tính** | Dùng lịch thiên văn thực *(Ephemeris)* tính chính xác tới 0,01 độ kinh độ Hoàng Đạo — **cực hợp khoa học dữ liệu thiên văn hiện đại!** | Rất nhanh, nhất quán theo Âm lịch Việt–Trung nhưng thiếu độ phân giải trong cùng 1 canh giờ 2 tiếng. |
 
-## Năm Nguyên Tắc Vàng Khi Đọc & Đối Chiếu *Trương Quả Tinh Tông*
+## Năm Nguyên Tắc Vàng Khi Đọc & Đối Chiếu Trương Quả Tinh Tông
 
 1. **Tôn trọng Tuế Sai 70 năm 1 độ:** Tuyệt đối không dùng thẳng bảng *Lập Xuân Hư 1 độ* thời Đường cho người sinh thế kỷ XX–XXI — cần đổi sang vị trí **Thái Dương / Hành Tinh thực của ngày sinh** rồi mới đọc **Độ Chủ & Cung Chủ**!
 2. **Độ Chủ là nhà ở thực, Cung Chủ là khu phố lớn:** Không bao giờ bỏ qua Độ Chủ khi định Mệnh và tính Hạn!

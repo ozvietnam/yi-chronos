@@ -1,10 +1,10 @@
 <!-- page 1 -->
 
-# Lục Nhâm Đại Toàn · Quyển 5–6: Tổng Giám Định *Tứ Khố* & Hệ Thống Khóa Kinh Thực Hành
+# Lục Nhâm Đại Toàn · Quyển 5–6: Tổng Giám Định Tứ Khố & Hệ Thống Khóa Kinh Thực Hành
 
 Tiếp nối Quyển 1–4 *(Thần Tướng · Cửu Tông · Ngũ Hành)*, **Quyển 5 và Quyển 6** trong bộ *Khâm Định Tứ Khố Toàn Thư · Lục Nhâm Đại Toàn* *(Quách Tái Lai đời Minh hiệu đính)* mở ra toàn bộ **Kho Khóa Kinh Lục Nhâm** *(64 Khóa Thể)* — từ **Cửu Tông Phát Dụng** căn bản cho tới những đại cục cát tường *(Tam Quang, Tam Dương, Tam Kỳ, Thời Thái, Long Đức, Quan Tước, Phú Quý, Chú Ấn)* và những khóa biến ẩn phức tạp nhất *(Trảm Quan, Bế Khẩu, Du Tử, Tam Giao, Xung Phá, Dâm Dật)*.
 
-## I. Phán Xét Văn Bản Học Của *Kỷ Quân* Trong *Tứ Khố Đề Yếu*
+## I. Phán Xét Văn Bản Học Của Kỷ Quân Trong Tứ Khố Đề Yếu
 
 | Điểm Giám Định Trọng Yếu *(Kỷ Quân · Năm Càn Long 46)* | Giá Trị & Giới Hạn Cần Biết Khi Sử Dụng Bộ Sách |
 | ---| ---|
@@ -17,7 +17,7 @@ Tiếp nối Quyển 1–4 *(Thần Tướng · Cửu Tông · Ngũ Hành)*, **Q
 
 <!-- page 2 -->
 
-# Lục Nhâm · Phần 2 (Quyển 5 · Tầng 1): Năm Khóa Phát Dụng Đầu Trong *Cửu Tông Pháp* (*Nguyên Thủ → Dao Khắc*)
+# Lục Nhâm · Phần 2 (Quyển 5 · Tầng 1): Năm Khóa Phát Dụng Đầu Trong Cửu Tông Pháp (Nguyên Thủ → Dao Khắc)
 
 Năm phép phát dụng đầu tiên xử lý toàn bộ các bàn **có Thượng Khắc Hạ hoặc Hạ Tặc Thượng** hoặc **Dao Khắc** trên bốn Khóa:
 
@@ -33,7 +33,7 @@ Năm phép phát dụng đầu tiên xử lý toàn bộ các bàn **có Thượ
 
 <!-- page 3 -->
 
-# Lục Nhâm · Phần 3 (Quyển 5 · Tầng 2): Khóa Vô Khắc, Ngâm Vịnh & *Tỉnh Lan Xạ* (*Mão Tinh → Tỉnh Lan Xạ*)
+# Lục Nhâm · Phần 3 (Quyển 5 · Tầng 2): Khóa Vô Khắc, Ngâm Vịnh & Tỉnh Lan Xạ (Mão Tinh → Tỉnh Lan Xạ)
 
 Khi cả bốn khóa **tuyệt đối yên lặng không có lấy một đường Dao Khắc**, bàn Lục Nhâm chuyển sang 4 phép ẩn mật nhất cộng với hai đại cục *Phục Ngâm* và *Phản Ngâm*:
 
@@ -49,7 +49,7 @@ Khi cả bốn khóa **tuyệt đối yên lặng không có lấy một đườ
 
 <!-- page 4 -->
 
-# Lục Nhâm · Phần 4 (Quyển 5 · Cuối): Sáu Đại Cát Khóa Tinh Hoa & Hệ Thống 24 *Liên Như Tam Kỳ*
+# Lục Nhâm · Phần 4 (Quyển 5 · Cuối): Sáu Đại Cát Khóa Tinh Hoa & Hệ Thống 24 Liên Như Tam Kỳ
 
 Nửa sau *Quyển 5* tập hợp các **đại cát cách bậc nhất trong Lục Nhâm** — nhưng từng khóa đều kèm điều kiện khắt khe để phân biệt **sáng thật** và **sáng giả**:
 
@@ -61,7 +61,7 @@ Nửa sau *Quyển 5* tập hợp các **đại cát cách bậc nhất trong L�
 | **4. Lục Nghi Khóa** *(Quẻ Đoài)* | **Tuần Thủ** *(Tý, Tuất, Thân, Ngọ, Thìn, Dần)* hoặc **Chi Nghi** phát dụng/nhập truyền, đặc biệt làm **Liêm Mạc Quan**. | **Lễ nghi rạng rỡ, giải ách Khôi Cương:** Biến hung thành cát, thi cử cực đẹp; kỵ gặp Tuần Không phá mất lễ nghi. |
 | **5. Thời Thái & Long Đức Khóa** *(Quẻ Thái · Tụy)* | **Thời Thái:** Thái Tuế + Nguyệt Kiến + Thanh Long + Lục Hợp đới Tài Đức. **Long Đức:** Thái Tuế hoặc Nguyệt Tướng cưỡi **Quý Nhân** phát dụng! | **Trời Đất hòa sướng · Ân trạch Vua ban:** Cực đại lợi cầu công danh, gặp quý nhân cấp cao và mở rộng sự nghiệp; riêng *Long Đức* kỵ bề trên hỏi việc cầu cạnh kẻ dưới! |
 
-## Bảng Tổng Hợp 24 Biến Tượng *Thuận – Nghịch Liên Như Tam Kỳ* *(Quyển 5)*
+## Bảng Tổng Hợp 24 Biến Tượng Thuận – Nghịch Liên Như Tam Kỳ (Quyển 5)
 
 | Chuỗi **Thuận Liên Như** *(Đi Tới — Tiến Dần)* | Chuỗi **Nghịch Liên Như** *(Lùi Lại — Thu Về)* |
 | ---| ---|
@@ -72,7 +72,7 @@ Nửa sau *Quyển 5* tập hợp các **đại cát cách bậc nhất trong L�
 
 <!-- page 5 -->
 
-# Lục Nhâm · Phần 5 (Quyển 6 · Thượng): Sáu Khóa Công Danh — Quan Tước — Tài Bảo (*Quan Tước → Dẫn Tòng*)
+# Lục Nhâm · Phần 5 (Quyển 6 · Thượng): Sáu Khóa Công Danh — Quan Tước — Tài Bảo (Quan Tước → Dẫn Tòng)
 
 Bước sang **Quyển 6** *(Khóa Kinh Nhị)*, toàn bộ các khóa chuyên về **công danh, bổng lộc, tài sản, hôn nhân, truy tìm ẩn mật và phản trắc** được trình bày đầy đủ kèm ví dụ ngày giờ cụ thể:
 
@@ -89,7 +89,7 @@ Bước sang **Quyển 6** *(Khóa Kinh Nhị)*, toàn bộ các khóa chuyên v
 
 <!-- page 6 -->
 
-# Lục Nhâm · Phần 6 (Quyển 6 · Trung): Sáu Khóa Gia Đạo — Đức Hạnh — Giao Hảo (*Hanh Thông → Hòa Mỹ*)
+# Lục Nhâm · Phần 6 (Quyển 6 · Trung): Sáu Khóa Gia Đạo — Đức Hạnh — Giao Hảo (Hanh Thông → Hòa Mỹ)
 
 Sáu khóa tiếp theo trong *Quyển 6* chuyển trọng tâm sang **nguồn sinh tài tự nhiên, gia đạo con cái, đức thần giải ách và hợp đồng đối tác**:
 
@@ -108,18 +108,18 @@ Sáu khóa tiếp theo trong *Quyển 6* chuyển trọng tâm sang **nguồn si
 
 <!-- page 7 -->
 
-# Lục Nhâm · Phần 7 (Quyển 6 · Mật Truyền): *Trảm Quan*, *Bế Khẩu* & Phép Truy Tầm Theo *Hình Đức*
+# Lục Nhâm · Phần 7 (Quyển 6 · Mật Truyền): Trảm Quan, Bế Khẩu & Phép Truy Tầm Theo Hình Đức
 
 Đây là cụm khóa được giới thực hành coi là **bảo bối bắt trộm, tìm người đi lạc và phá thế bế tắc hiểm nghèo** — *Quan Nguyệt Kinh* khen **giá trị bằng trăm nén vàng**!
 
-## I. *Trảm Quan Khóa* & Hai Phép *Bế Khẩu* Che Giấu Bí Mật
+## I. Trảm Quan Khóa & Hai Phép Bế Khẩu Che Giấu Bí Mật
 
 | Khóa Bí Truyền | Cơ Chế Lập Khóa | Giải Pháp Chiến Thuật Trong *Tụ Trung Kim · Đính Ngoa* |
 | ---| ---| ---|
 | **Trảm Quan Khóa** *(Quẻ Độn — Báo Ẩn Nam Sơn)* | **Thìn** *(Thiên Cương)* hoặc **Tuất** *(Hà Khôi)* đóng trên **Nhật Can hoặc Nhật Chi** phát dụng! | **Phá cửa ải trùng vây để trốn thoát / đi xa:** Muốn chém mở cửa Thổ cần có **Dần (Thiên Lương) & Mão (Thiên Quan)** lấy Mộc khắc Thổ! Muốn tàng hình giữ mình dùng **Mùi (Ngọc Nữ) · Tý (Hoa Cái) · Thái Âm (Địa Hộ) · Lục Hợp (Tư Môn) · Thanh Long (Vạn Lý)**! Kỵ Quan Quỷ làm Trực Phù khiến **Cương lấp Quỷ Hộ (Dần), Khôi vượt Thiên Môn (Hợi)** hóa lưới trời địa võng! |
 | **Bế Khẩu Khóa** *(Quẻ Khiêm — Thượng Hạ Mông Lung)* | **Tuần Vĩ gia lên Tuần Thủ** *(vòng khép kín)*; hoặc **Tuần Thủ trên Thiên Bàn cưỡi Huyền Vũ**; hoặc **Thần trên vị trí Tuần Thủ Địa Bàn cưỡi Huyền Vũ** *(còn gọi Sát Gian Khóa khi ngày Âm)!* | **Ngậm miệng giấu kín không tiết lộ thật giả:** Thấy chứng cứ cũng làm ngơ; bệnh thì trúng gió á khẩu, nghẹn họng cấm khẩu; cầu quý nhân bị từ chối ngầm; **Nhật Lộc tác Bế Khẩu thêm Vô Lộc gặp bệnh cực nguy!** |
 
-## II. Bí Quyết Truy Người Trốn & Tìm Đồ Mất Trong *Bế Khẩu* & *Hình Đức Quái*
+## II. Bí Quyết Truy Người Trốn & Tìm Đồ Mất Trong Bế Khẩu & Hình Đức Quái
 
 1. **Phân Biệt Ngày Lục Giáp (Độ Tứ Thần) đối chiếu Ngày Thường (Âm–Dương Thần):**
 * **Ngày Lục Giáp:** Chỗ **Tuần Thủ** cưỡi Huyền Vũ trên Địa Bàn là **Huyền Vũ Dương Thần** *(tìm Nữ)*; từ vị trí Tuần Thủ **đếm nghịch 4 bước về Tuần Vĩ** là **Huyền Nữ Âm Thần** *(tìm Nam)*! *(Ví dụ Giáp Thìn tuần: Thìn là Tuần Thủ đóng Thân → tìm nữ hướng Tây Nam; đếm nghịch 4 vị về Sửu là Tuần Vĩ đóng Tỵ → tìm nam hướng Đông Nam!)*.
@@ -135,7 +135,7 @@ Sáu khóa tiếp theo trong *Quyển 6* chuyển trọng tâm sang **nguồn si
 
 <!-- page 8 -->
 
-# Lục Nhâm · Phần 8 (Quyển 6 · Hạ): Bốn Khóa Biến Động & Thị Phi (*Du Tử · Tam Giao · Xung Phá · Dâm Dật*)
+# Lục Nhâm · Phần 8 (Quyển 6 · Hạ): Bốn Khóa Biến Động & Thị Phi (Du Tử · Tam Giao · Xung Phá · Dâm Dật)
 
 Bốn khóa khép lại Quyển 6 phanh phui **những tình huống người đi không yên, nội bộ lộn xộn, xung đột đổ vỡ và tư tình bỏ trốn**:
 
@@ -150,7 +150,7 @@ Bốn khóa khép lại Quyển 6 phanh phui **những tình huống người đ
 
 <!-- page 9 -->
 
-# Lục Nhâm · Phần 9: Bảng Ánh Xạ *Dịch Tượng 64 Quẻ ↔ Khóa Thể Quyển 5–6* Cho Đọc Bàn Nhanh
+# Lục Nhâm · Phần 9: Bảng Ánh Xạ Dịch Tượng 64 Quẻ ↔ Khóa Thể Quyển 5–6 Cho Đọc Bàn Nhanh
 
 *Lục Nhâm Đại Toàn* gắn từng Khóa vào đúng **1 Quẻ Kinh Dịch** để giải thích bản chất đạo lý biến hóa bên cạnh Ngũ Hành Sinh Khắc:
 
@@ -167,7 +167,7 @@ Bốn khóa khép lại Quyển 6 phanh phui **những tình huống người đ
 
 <!-- page 10 -->
 
-# Lục Nhâm · Phần 10: Năm Kỷ Luật Của *Đính Ngoa* & *Tụ Trung Kim* Chống Phán Máy Móc
+# Lục Nhâm · Phần 10: Năm Kỷ Luật Của Đính Ngoa & Tụ Trung Kim Chống Phán Máy Móc
 
 Đọc trọn **Quyển 5 & Quyển 6** mới thấy cái tinh hoa lớn nhất của người soạn *Lục Nhâm Đại Toàn*: cứ sau mỗi lời ca cát tường rực rỡ lại đặt ngay phần **Đính Ngoa** *(chỉnh sai)* và **Tụ Trung Kim** *(mật quyết thực chiến)* để bẻ gãy thói bói vẹt theo tên Khóa!
 
