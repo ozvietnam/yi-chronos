@@ -19,8 +19,8 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
-      "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay (Cheirognomy) với đường chỉ tay (Cheiromancy: Tâm/Trí/Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay PII và KHÔNG dùng chỉ tay đoán tuổi thọ.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
+      "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay (Cheirognomy) với đường chỉ tay (Cheiromancy: Tâm/Trí/Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay cá nhân và KHÔNG dùng chỉ tay đoán tuổi thọ.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
       "author_context": {
         "era_vi": "Cuối thế kỷ XIX (1894 / 1900)",
         "authors_vi": "Cheiro (Count Louis Hamon, 1866–1936)",
@@ -49,7 +49,7 @@
           "modern_meaning_vi": "Dùng như ngôn ngữ tự phản tư biểu tượng; tuyệt đối không dự báo bệnh tật hay tuổi thọ."
         }
       ],
-      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện trường (t_now), không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và cấm lưu trữ dữ liệu sinh trắc PII.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện tại, không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu trữ dữ liệu sinh trắc cá nhân.",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-cheiro-language-of-hand-q",
@@ -87,13 +87,13 @@
           "from_claim_id": "clm-nt-cheiro-language-of-hand-e",
           "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-cheiro-language-of-hand-r",
           "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -152,8 +152,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "No indications of temperament, character, or ability are to be found in finger marks, so far as I have been able to discover.",
-      "summary_vi": "Tác phẩm nền móng sinh trắc học của Galton (1892, Project Gutenberg #36979) thiết lập 3 họ vân tay chuẩn: Arch (6,5%), Loop (67,5%), Whorl (26,0%) trên N=5.000 ngón — ĐỒNG THỜI bác bỏ rõ ràng mọi suy diễn khí chất/vận mệnh từ vân tay. Tuân thủ nghiêm Hình < Khí < Thần < Tâm và Zero-Storage (cấm lưu sinh trắc PII).",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên gutenberg.org/ebooks/36979 (ấn bản 1892, Macmillan). Bậc TIER_B_MEASURED_CORPUS cho số liệu phân bố 5.000 ngón.",
+      "summary_vi": "Tác phẩm nền móng sinh trắc học của Galton (1892, Project Gutenberg #36979) thiết lập 3 họ vân tay chuẩn: Arch (6,5%), Loop (67,5%), Whorl (26,0%) trên N=5.000 ngón — ĐỒNG THỜI bác bỏ rõ ràng mọi suy diễn khí chất/vận mệnh từ vân tay. Tuân thủ nghiêm Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên gutenberg.org/ebooks/36979 (ấn bản 1892, Macmillan). Bậc TIER_B_MEASURED_CORPUS cho số liệu phân bố 5.000 ngón.",
       "author_context": {
         "era_vi": "1892 (Anh quốc)",
         "authors_vi": "Sir Francis Galton",
@@ -188,7 +188,7 @@
           "modern_meaning_vi": "Chỉ phân loại hình thái học A/L/W và so với phân bố gốc Galton, tuyệt đối không phán số mệnh."
         }
       ],
-      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện trường (t_now), không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và cấm lưu trữ dữ liệu sinh trắc PII.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và tự quán sát hiện tại, không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu trữ dữ liệu sinh trắc cá nhân.",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-galton-finger-prints-1892-q",
@@ -217,7 +217,7 @@
           "claim_id": "clm-nt-galton-finger-prints-1892-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu PII.",
+          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],
@@ -226,13 +226,13 @@
           "from_claim_id": "clm-nt-galton-finger-prints-1892-e",
           "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-galton-finger-prints-1892-r",
           "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
