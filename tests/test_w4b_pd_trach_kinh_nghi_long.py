@@ -113,12 +113,18 @@ def test_w4b_5_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert r_pdf.content.startswith(b"%PDF-"), bid
         assert len(r_pdf.content) > 15_000, (bid, len(r_pdf.content))
 
-        fitz = pytest.importorskip("fitz")
-        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-        for pno, p in enumerate(doc):
-            ptxt = p.get_text()
-            assert "#### " not in ptxt, (bid, pno + 1)
-            for l in p.get_links():
-                assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
-            for f in p.get_fonts():
-                assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+        assert b"%%EOF" in r_pdf.content, bid
+
+        try:
+            import fitz  # type: ignore[import-not-found]
+        except ImportError:
+            fitz = None
+        if fitz is not None:
+            doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+            for pno, p in enumerate(doc):
+                ptxt = p.get_text()
+                assert "#### " not in ptxt, (bid, pno + 1)
+                for l in p.get_links():
+                    assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                for f in p.get_fonts():
+                    assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])

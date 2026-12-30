@@ -1,6 +1,6 @@
 <!-- page 1 -->
 
-# Thanh Nang Tự — Tăng Văn Xuyên (Khâm Định Tứ Khố Toàn Thư)
+# Thanh Nang Tự — Tăng Văn Dịch (Khâm Định Tứ Khố Toàn Thư)
 
 Dương Công dưỡng lão nhìn **Thư và Hùng**, các sách trong thiên hạ đối chiếu chẳng giống nhau. Trước phải xem **Kim Long** có động hay không, kế tiếp xét huyết mạch nhận rõ **Lai Long**. Long chia hai mảnh lấy theo **Âm và Dương**, thủy đối ba ngã (*Tam Xoa*) nhận kỹ tông nguồn. Rồng từ Giang Nam tới thì ngóng sang Giang Bắc; rồng từ Giang Tây đi thì hướng nhìn Giang Đông. Cho nên thánh nhân xưa bói đất Hà — Lạc, lấy hai dòng nước Triền — Giản giao nhau nơi Hoa — Tung.
 

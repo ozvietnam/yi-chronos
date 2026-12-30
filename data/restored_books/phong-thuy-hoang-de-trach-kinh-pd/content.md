@@ -18,7 +18,7 @@ Học giả gần đây phần nhiều chuyên chấp vào Ngũ Tính Bát Trạ
 
 ## Phân Định Nhị Thập Tứ Lộ và Ranh Giới Âm Dương
 
-Hai mươi bốn lộ là phép tùy ngôi nhà lớn nhỏ mà lấy sân giữa làm tâm, chia bốn mặt thành hai mươi bốn phương vị gồm mười Thiên Can, mười hai Địa Chi cùng bốn góc Càn, Cấn, Khôn, Tốn — cộng thành hai mươi bốn lộ.
+Hai mươi bốn lộ là phép tùy ngôi nhà lớn nhỏ mà lấy sân giữa làm tâm, chia bốn mặt thành hai mươi bốn phương vị 8 Thiên Can ngoài (trừ Mậu, Kỷ ở trung cung), 12 Địa Chi cùng 4 góc duy Càn, Cấn, Khôn, Tốn — cộng thành 24 lộ.
 
 * **Càn lĩnh tam nam (Chấn, Khảm, Cấn)** đều thuộc **vị Dương** *(tức tính từ góc Tây Bắc cung Càn thuận tới Chấn thì vị Dương đã rõ ràng)*.
 * **Khôn lĩnh tam nữ (Tốn, Ly, Đoài)** đều thuộc **vị Âm** *(tức tính từ góc Đông Nam cung Tốn thuận tới Tuất thì vị Âm đã rõ ràng)*.

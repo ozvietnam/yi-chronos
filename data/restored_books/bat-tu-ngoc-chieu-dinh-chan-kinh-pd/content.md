@@ -11,7 +11,7 @@ Dẫu vậy, sách rất hiếm bản truyền đời mà chỉ được các th
 ## II. Sinh Khí, Thiên Đức Hợp, Tứ Dương — Thuần Âm & Tôn Ty Trụ Mệnh
 
 **1. Quẻ gặp Sinh Khí & Thiên Đức Hợp: Đời đời trường thọ**
-* *Tam Hợp Sinh Phương* làm Sinh Khí: người năm Hợi-Mão-Mùi lấy Hợi, Thân-Tý-Thìn lấy Thân, Tỵ-Dậu-Sửu lấy Tỵ, Dần-Ngọ-Tuất lấy Dần (cần gặp tại Nhật — Thời trụ). Lại có *Trường Sinh của Can Âm*: Giáp Ất Mộc tại Hợi, Bính Đinh Hỏa tại Dần, Mậu Kỷ Thổ cùng Nhâm Quý Thủy tại Thân, Canh Tân Kim tại Tỵ. Nếu kiêm thêm **Thiên Nguyệt Đức Hợp** thì chủ thọ cao phúc dài mấy đời.
+* *Tam Hợp Sinh Phương* làm Sinh Khí: người năm Hợi-Mão-Mùi lấy Hợi, Thân-Tý-Thìn lấy Thân, Tỵ-Dậu-Sửu lấy Tỵ, Dần-Ngọ-Tuất lấy Dần (cần gặp tại Nhật — Thời trụ). Lại có *Phép Trường Sinh Ngũ Hành* *(thuận hành như Can Dương — nguyên chú bản Tứ Khố ghi tên cổ "Can Âm Sinh Khí")*: Giáp Ất Mộc tại Hợi, Bính Đinh Hỏa tại Dần, Mậu Kỷ Thổ cùng Nhâm Quý Thủy tại Thân, Canh Tân Kim tại Tỵ. Nếu kiêm thêm **Thiên Nguyệt Đức Hợp** thì chủ thọ cao phúc dài mấy đời.
 * *Bảng Thiên Đức theo 12 tháng:* Giêng Đinh, Hai Khôn (Thân), Ba Nhâm, Tư Tân, Năm Càn (Hợi), Sáu Giáp, Bảy Quý, Tám Cấn (Dần), Chín Bính, Mười Ất, Mười một Tốn (Tỵ), Chạp Canh. Ví như người Kỷ Hợi (Mộc) sinh tháng Sáu, ngày giờ Giáp Dần: tháng Sáu Thiên Đức ở Giáp, Giáp lại hợp với Kỷ của năm sinh nên đời đời trường thọ; hay người Đinh Mùi (Thủy) sinh tháng Ba, ngày Nhâm Ngọ giờ Tân Hợi: tháng Ba Thiên Đức ở Nhâm lại hợp với Đinh.
 
 **2. Thân mệnh gặp Hình khắc ngược lúc sinh tất yểu tiện**
@@ -105,13 +105,13 @@ Dẫu vậy, sách rất hiếm bản truyền đời mà chỉ được các th
 
 Trương Ngung chỉ dẫn cách đưa hệ **Bát Quái** phối với Địa Chi để xét thịnh suy dòng họ bên nữ (*Càn lão dương chủ cha chồng, Khôn lão âm chủ mẹ chồng, Chấn trưởng nam, Khảm trung nam, Cấn thiếu nam, Tốn trưởng nữ, Ly trung nữ, Đoài thiếu nữ*). Đối với nữ mệnh thời xưa, kỵ nhất hợp quá nhiều (*can hợp, chi hợp, tam hợp chồng chất*) hay Nhâm Quý quá vượng dễ gặp trắc trở gia đạo; tốt nhất phu tinh (*Giáp lấy Tân, Ất lấy Canh, Bính lấy Quý, Đinh lấy Nhâm, Mậu lấy Ất, Kỷ lấy Giáp, Canh lấy Đinh, Tân lấy Bính, Nhâm lấy Kỷ, Quý lấy Mậu*) đứng ở phương vượng tướng sạch sẽ không bị phá hình.
 
-Đối với nam mệnh xét thêm phép **Minh Lộ Cửu Cung**: quy số Thiên Can — Địa Chi của Giờ sinh cộng lại, chia cho 9 lấy số dư đối chiếu vào chín cung (*Khảm 1, Khôn 2, Chấn 3, Tốn 4, Trung 5, Càn 6, Đoài 7, Cấn 8, Ly 9*), rồi thuận (dương nam) hay nghịch (âm nữ) đếm theo chín bước vận hành: **1 Cát, 2 Nghi, 3 Sinh, 4 Sát, 5 Quỷ, 6 Hại, 7 Thương, 8 Nan, 9 Ách** để định mức độ thuận nghịch của thời vận.
+Đối với phép **Minh Lộ Cửu Cung** *(nguyên bản dùng chung cho cả mệnh nam lẫn mệnh nữ, đếm thuận với dương mệnh / dương nam và đếm nghịch với âm mệnh / âm nữ)*: quy số Thiên Can — Địa Chi của Giờ sinh cộng lại, chia cho 9 lấy số dư đối chiếu vào chín cung (*Khảm 1, Khôn 2, Chấn 3, Tốn 4, Trung 5, Càn 6, Đoài 7, Cấn 8, Ly 9*), rồi đếm thuận (dương mệnh) hay đếm nghịch (âm mệnh) theo chín bước vận hành: **1 Cát, 2 Nghi, 3 Sinh, 4 Sát, 5 Quỷ, 6 Hại, 7 Thương, 8 Nan, 9 Ách** để định mức độ thuận nghịch của thời vận.
 
 ## II. Kiến Phá, Tứ Thời & Truyền Thống Tiền Ngũ Thần (Trước 5 Ngôi)
 
 **1. Tuân giữ Tam Mệnh Phục Nguyên & Thập Nhị Kiến Phá**
 * Ngày giờ phạm **Nguyệt Kiến** lặp lại dễ hao tổn nhưng cũng khởi quyền; phạm **Nguyệt Phá** (đối xung với tháng, như tháng Ngọ gặp ngày giờ Tý) dễ phá cửa lìa nhà. Phép *Tam Mệnh Phục Nguyên* cốt ở sự điều hòa quân bình năm-tháng-ngày-giờ: thái quá ắt cần quan sát tiết chế, bất cập ắt cần ấn sinh bồi bổ; giữ vẹn **Bổn Khí** (*Giáp Ất Đông, Bính Đinh Nam, Mậu Kỷ Tứ Quý, Canh Tân Tây, Nhâm Quý Bắc*) đừng để suy kiệt.
-* **Lục Giáp trong Tuần:** Sinh vào chính sáu ngày đầu tuần (*Giáp Tý, Giáp Tuất, Giáp Thân, Giáp Ngọ, Giáp Thìn, Giáp Dần*) mà có khí lực thường hiển quý hoặc gần bậc tôn quý; trái lại sinh gặp **Thiên La / Thiên Cương** (cuối tuần nơi Lục Quý, như Nhâm Thân gặp Quý Tỵ) dễ gặp cảnh ly tán nhân khẩu nếu thiếu cứu giải.
+* **Lục Giáp trong Tuần:** Sinh vào chính sáu ngày đầu tuần (*Giáp Tý, Giáp Tuất, Giáp Thân, Giáp Ngọ, Giáp Thìn, Giáp Dần*) mà có khí lực thường hiển quý hoặc gần bậc tôn quý; trái lại sinh gặp **Thiên La / Thiên Cương** (cuối tuần nơi Lục Quý, như người tuổi Nhâm Thân gặp ngày giờ Quý Tỵ thuộc cuối tuần Giáp Thân, hay người tuần Giáp Tý gặp cuối tuần Quý Dậu) dễ gặp cảnh ly tán nhân khẩu nếu thiếu cứu giải.
 
 **2. Phép Suy Trước Năm Vị (Tiền Ngũ Vị)**
 Một phép đoán định gia truyền đặc trưng của *Ngọc Chiếu*: đếm lùi/tiến năm vị từ từng trụ để tra gốc rễ:
