@@ -86,6 +86,7 @@ tests/test_dot33_dong_y_clean_rest.py
 tests/test_dot38_clean_copy_guards.py
 tests/test_dot39_nguyen_luu_tuong_so.py
 tests/test_dot43_dynamic_health_strategy.py
+tests/test_dot47_ca301_suc_khoe_clean.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py
