@@ -140,7 +140,7 @@ def compute_cache_input_digest(
     from core.true_solar_time import province_longitude, province_mien
 
     bp_clean = (birth_province or "").strip()
-    eff_mien = (birth_mien or "").strip() or (province_mien(bp_clean) if bp_clean else "") or ""
+    eff_mien = ((birth_mien or "").strip().lower() or (province_mien(bp_clean) if bp_clean else "") or "").lower()
     eff_lon = (
         birth_longitude
         if birth_longitude is not None
@@ -169,7 +169,7 @@ def _cached_cards_by_school() -> dict[str, tuple[dict[str, Any], ...]]:
     return {k: tuple(v) for k, v in grouped.items()}
 
 
-_RAW_DEV_SHORTHAND_RE = re.compile(r"\bQ[1-4]\b")
+_RAW_DEV_SHORTHAND_RE = re.compile(r"\bQ[1-9]\b")
 _VOLATILE_FACT_PREFIXES = ("birth_tz_", "timezone", "birth_datetime", "as_of", "timestamp")
 
 

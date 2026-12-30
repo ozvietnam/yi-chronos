@@ -82,6 +82,9 @@ def _try_read_precomputed_cache(
         return None
     if (req.query_topic or "").strip() or req.facing_deg is not None or req.nhan_tuong_profile:
         return None
+    raw_birth = req.birth_datetime_local.strip().replace(" ", "T")
+    if raw_birth.endswith("Z") or ("+" in raw_birth[10:]) or ("-" in raw_birth[10:]):
+        return None
     pk = (req.person_key or "").strip()
     if not _SAFE_PK_RE.fullmatch(pk) or ".." in pk:
         return None
@@ -142,7 +145,7 @@ def _try_read_precomputed_cache(
             return None
         meta_path = (target_dir / "meta.json").resolve()
         data_path = (target_dir / "data.json").resolve()
-        if not meta_path.is_relative_to(pub_root_resolved) or not data_path.is_relative_to(pub_root_resolved):
+        if not meta_path.is_relative_to(target_dir) or not data_path.is_relative_to(target_dir):
             return None
         if not meta_path.is_file() or not data_path.is_file():
             return None
