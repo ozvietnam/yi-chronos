@@ -293,6 +293,8 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 
 # Nhân Luân Đại Thống Phú · Phần 9: Quyển Hạ — Phép Xem Tướng Nữ Nhân & Hỷ Tín Sinh Đẻ
 
+> **Lưu ý đọc phản biện (định kiến giới & sinh sản):** Các mục *"Cửu Xú"*, *"tổn chồng/khắc con"* hay *"hỷ tín sinh đẻ"* phản ánh lễ giáo phụ hệ và hiểu biết y học cổ thời Kim–Nguyên, **không có cơ sở khoa học hiện đại** và tuyệt đối không dùng để đánh giá phẩm hạnh, ngoại hình hay sức khỏe thai kỳ. Khi cần theo dõi thai sản, hãy thăm khám bác sĩ chuyên khoa.
+
 > **Lời tựa Quyển Hạ:** *Duy nữ phú chất dữ nam dị trinh* — Tố chất và chuẩn mực quý tướng của người nữ **khác hẳn** người nam: đàn ông lấy **Cương** làm quý, đàn bà lấy **Nhu** làm lành. Âm mà phản sang Dương ắt tổn chồng; Dương mà phản sang Âm ắt chuốc họa *(Trần Đồ Nam)*.
 
 ## I. Tám Bậc Phẩm Chất *(Chí Quý · Chí Phú · Chí Trinh · Chí Thọ · Tiện · Ác · Cô · Yểu)* & Cửu Xú Của Phụ Nữ (*Linh Đài Bí Quyết*)
@@ -318,6 +320,8 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 <!-- page 10 -->
 
 # Nhân Luân Đại Thống Phú · Phần 10: Khí Hình Đồ (24 Tướng Khí) & 5 Tạng Tuyệt Mệnh · Ngộ Nhận Cần Tránh
+
+> **Lưu ý đọc phản biện (ranh giới y khoa & dự báo):** Bảng *"24 Khí Hình"* và *"5 Tạng Tuyệt Mệnh"* là tư liệu ký ức biểu tượng cổ đại — **không dự báo số ngày xảy ra biến cố** (tai nạn, thăng chức, lao tù) và **không thay thế chẩn đoán y khoa**. Khi thấy da mặt, mắt hay hơi thở thay đổi bất thường kéo dài, cần đi khám y tế thay vì tự đối chiếu theo sắc tướng cổ.
 
 ## I. Hai Mươi Bốn Hình Tướng Khí Sắc Bất Chợt *(Khí Hình Đồ)*
 
