@@ -81,8 +81,9 @@ function fmtDateTime(iso) {
       một "tháng cá nhân" với chủ đề riêng. Dùng để lên kế hoạch ngắn hạn.
     </p>
 
+    <ActivePersonBar />
+
     <div class="lr-form">
-      <ActivePersonBar />
       <div class="lr-loc">
         <label><span>Vĩ độ</span><input v-model="inputLat" type="number" step="0.0001" /></label>
         <label><span>Kinh độ</span><input v-model="inputLon" type="number" step="0.0001" /></label>
@@ -140,13 +141,14 @@ function fmtDateTime(iso) {
   margin: 0; line-height: 1.5;
 }
 .lr-form {
-  display: grid; grid-template-columns: 1.6fr 1.2fr 0.6fr auto auto;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(84px, 0.55fr) auto auto;
   gap: 8px; align-items: end;
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .lr-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); }
+  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
 .lr-form input {
+  width: 100%; min-width: 0; box-sizing: border-box;
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
@@ -208,5 +210,12 @@ function fmtDateTime(iso) {
 .empty-hint {
   font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
+}
+@media (max-width: 640px) {
+  .lr-form { grid-template-columns: 1fr; align-items: stretch; }
+  .lr-loc { grid-template-columns: 1fr; gap: 8px; }
+  .lr-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .lr-presets { flex-wrap: wrap; }
+  .preset-btn, .apply-btn { min-height: 44px; }
 }
 </style>

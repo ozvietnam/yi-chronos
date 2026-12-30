@@ -573,9 +573,13 @@ onMounted(() => {
   gap: 4px;
   font-size: 0.78rem;
   color: var(--read-text-dim);
+  min-width: 0;
 }
 
 .sky-custom-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border);
   color: var(--read-heading);
@@ -900,6 +904,28 @@ onMounted(() => {
 
   .mode-btn {
     flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .sky-custom-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sky-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sky-custom-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .preset-btn,
+  .apply-btn {
+    min-height: 44px;
   }
 }
 

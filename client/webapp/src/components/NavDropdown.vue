@@ -13,6 +13,7 @@ const instanceId = `nav-dd-${Math.random().toString(36).slice(2, 9)}`;
 const open = ref(false);
 const root = ref(null);     // .nav-dd (chứa nút trigger, ở nguyên vị trí)
 const menuRef = ref(null);  // menu đã teleport ra <body>
+const isTwoCol = ref(false);
 const menuStyle = ref({});
 
 // tab đang active có nằm trong nhóm này không → hiện tên tab đó trên nút
@@ -25,7 +26,9 @@ function position() {
   const r = trg.getBoundingClientRect();
   const gap = 6, margin = 10;
   const isMobile = window.innerWidth <= 560;
-  const menuWidth = isMobile ? Math.min(window.innerWidth - 16, 320) : 228;
+  const twoCol = !isMobile && props.group.tabs.length >= 12;
+  isTwoCol.value = twoCol;
+  const menuWidth = isMobile ? Math.min(window.innerWidth - 16, 320) : twoCol ? 448 : 228;
   const spaceBelow = window.innerHeight - r.bottom - margin;
   const spaceAbove = r.top - margin;
   const left = isMobile
@@ -45,6 +48,7 @@ async function toggle() {
     return;
   }
   window.dispatchEvent(new CustomEvent("yi:popover-open", { detail: instanceId }));
+  isTwoCol.value = props.group.tabs.length >= 12 && window.innerWidth > 560;
   open.value = true;
   await nextTick();
   position();
@@ -119,6 +123,7 @@ onBeforeUnmount(() => {
         v-show="open"
         ref="menuRef"
         class="nav-dd-menu"
+        :class="{ 'is-two-col': isTwoCol }"
         :style="menuStyle"
         role="menu"
         :aria-label="group.label"
@@ -201,6 +206,20 @@ onBeforeUnmount(() => {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+.nav-dd-menu.is-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4px;
+  row-gap: 2px;
+}
+.nav-dd-menu.is-two-col .nav-dd-grouplabel {
+  grid-column: 1 / -1;
+}
+.nav-dd-menu.is-two-col .nav-dd-item {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+}
 .nav-dd-grouplabel {
   font-family: var(--font-display);
   font-size: 0.8125rem;
@@ -255,6 +274,10 @@ onBeforeUnmount(() => {
     min-width: 0;
     border-radius: 10px;
     -webkit-overflow-scrolling: touch;
+  }
+  .nav-dd-menu.is-two-col {
+    display: flex;
+    flex-direction: column;
   }
   .nav-dd-item {
     min-height: 44px;

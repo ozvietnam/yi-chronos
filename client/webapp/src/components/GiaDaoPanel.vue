@@ -254,7 +254,7 @@ async function runTen() {
 .gd2-form { display: flex; gap: 12px; flex-wrap: wrap; }
 .gd2-person { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 10px; }
 .gd2-person h4 { margin: 0 0 2px; color: var(--read-jade-soft); font-size: 0.95em; }
-.gd2-in { padding: 8px 10px; border: 1px solid var(--read-border); border-radius: 8px; font: inherit; font-size: 0.9em; background: var(--read-surface-elevated); color: var(--read-text); }
+.gd2-in { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--read-border); border-radius: 8px; font: inherit; font-size: 0.9em; background: var(--read-surface-elevated); color: var(--read-text); }
 .gd2-lbl { font-size: 0.78em; color: var(--read-text-dim); margin: 2px 0 -4px; }
 .gd2-box ul { margin: 0; padding-left: 18px; } .gd2-box li { margin: 6px 0; font-size: 0.9em; line-height: 1.55; color: var(--read-text); }
 .gd2-run { display: block; width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 22px; background: var(--read-btn-grad); color: var(--read-btn-fg); font: inherit; font-weight: 600; font-size: 1em; cursor: pointer; box-shadow: var(--read-btn-shadow); }
@@ -273,4 +273,15 @@ async function runTen() {
 .gd2-name { padding: 6px 14px; background: var(--read-surface-elevated); border: 1px solid var(--read-border-strong); border-radius: 16px; color: var(--read-han); font-size: 0.95em; }
 .gd2-viet { margin: 10px 0 4px; padding: 10px 12px; background: var(--read-cite-bg); border: 1px solid var(--read-border); border-radius: 8px; font-size: 0.86em; color: var(--read-text-soft); line-height: 1.55; }
 .gd2-nguon { margin-top: 4px; font-size: 0.82em; font-style: italic; color: var(--read-text-dim); }
+@media (max-width: 640px) {
+  .gd2-card { padding: 14px; }
+  .gd2-mode { flex-wrap: wrap; }
+  .gd2-mode button { flex: 1 1 calc(50% - 5px); max-width: none; min-height: 44px; }
+  .gd2-form { flex-direction: column; }
+  .gd2-person { width: 100%; min-width: 0; box-sizing: border-box; }
+  .gd2-in { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .gd2-person :deep(.pp) { width: 100%; min-width: 0; }
+  .gd2-person :deep(.pp-sel) { flex: 1; width: 100%; min-width: 120px; min-height: 44px; box-sizing: border-box; }
+  .gd2-run { min-height: 44px; }
+}
 </style>
