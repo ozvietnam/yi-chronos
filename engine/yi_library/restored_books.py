@@ -684,7 +684,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
         if cand_pub.is_relative_to(pub_root) and cand_pub.is_file():
             pub_bytes = cand_pub.read_bytes()
             if pub_bytes.startswith(b"%PDF-"):
-                return pub_bytes, cand_pub.name
+                return pub_bytes, filename
 
     title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
     author = str(manifest.get("author") or "Tư liệu công cộng")

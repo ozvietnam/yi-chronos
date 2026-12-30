@@ -377,6 +377,6 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         assert pub_path.is_file(), f"Thiếu ấn phẩm PDF đã xuất bản: {pub_path}"
         assert len(pdf_r.content) > 100_000, f"{pdf_name} quá nhỏ: {len(pdf_r.content)}"
         assert pdf_r.content == pub_path.read_bytes(), f"{slug} chưa phục vụ đúng PDF đã dàn trang"
-        assert pdf_name in pdf_r.headers.get("content-disposition", "")
+        assert f"yi-chronos-{slug}.pdf" in pdf_r.headers.get("content-disposition", "")
 
 
