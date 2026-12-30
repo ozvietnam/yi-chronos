@@ -1,0 +1,243 @@
+{
+  "wave": "dot-7",
+  "than_so_exact_9_pow_8": {
+    "total_combinations": 43046721,
+    "min_pct": 33,
+    "max_pct": 100,
+    "mean_pct": 71.1954,
+    "high_pct": 41.66,
+    "medium_pct": 46.86,
+    "low_pct": 11.49
+  },
+  "bat_tu_compat_1950_2009": {
+    "nam_nu_seed_2027": {
+      "seed": 2027,
+      "pool_size_per_side": 1500,
+      "n_pairs": 20000,
+      "min_score": -6,
+      "max_score": 11,
+      "mean_score": 1.925,
+      "labels_pct": {
+        "rất thuận": 26.27,
+        "thuận": 29.42,
+        "trung bình": 36.55,
+        "thử thách": 7.76
+      },
+      "labels_count": {
+        "rất thuận": 5254,
+        "thuận": 5883,
+        "trung bình": 7311,
+        "thử thách": 1552
+      }
+    },
+    "nam_nu_seed_42": {
+      "seed": 42,
+      "pool_size_per_side": 1500,
+      "n_pairs": 20000,
+      "min_score": -6,
+      "max_score": 11,
+      "mean_score": 1.9333,
+      "labels_pct": {
+        "rất thuận": 26.16,
+        "thuận": 29.48,
+        "trung bình": 36.57,
+        "thử thách": 7.78
+      },
+      "labels_count": {
+        "rất thuận": 5233,
+        "thuận": 5897,
+        "trung bình": 7314,
+        "thử thách": 1556
+      }
+    },
+    "cung_gioi_seed_2027": {
+      "seed": 2027,
+      "pool_size_per_side": 1500,
+      "n_pairs": 20000,
+      "min_score": -6,
+      "max_score": 9,
+      "mean_score": 1.5299,
+      "labels_pct": {
+        "rất thuận": 21.14,
+        "thuận": 29.33,
+        "trung bình": 39.23,
+        "thử thách": 10.29
+      },
+      "labels_count": {
+        "rất thuận": 4229,
+        "thuận": 5866,
+        "trung bình": 7847,
+        "thử thách": 2058
+      }
+    },
+    "cung_gioi_seed_42": {
+      "seed": 42,
+      "pool_size_per_side": 1500,
+      "n_pairs": 20000,
+      "min_score": -6,
+      "max_score": 9,
+      "mean_score": 1.5426,
+      "labels_pct": {
+        "rất thuận": 21.0,
+        "thuận": 29.52,
+        "trung bình": 39.51,
+        "thử thách": 9.97
+      },
+      "labels_count": {
+        "rất thuận": 4200,
+        "thuận": 5904,
+        "trung bình": 7902,
+        "thử thách": 1994
+      }
+    }
+  },
+  "tet_dinh_mui_2027_khai_truong_10_days": [
+    {
+      "date": "2027-02-06",
+      "lunar": "01/01",
+      "day_can_chi": "Bính Thìn",
+      "truc": "Mãn",
+      "hoang_hac": "Kim Quỹ",
+      "is_hoang_dao": true,
+      "label_vi": "Rất thuận (tham khảo)",
+      "flags_ky": [],
+      "hy_than": "Tây Nam",
+      "tai_than": "Chính Đông",
+      "hac_than": "Chính Đông",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-07",
+      "lunar": "02/01",
+      "day_can_chi": "Đinh Tỵ",
+      "truc": "Bình",
+      "hoang_hac": "Thiên Đức",
+      "is_hoang_dao": true,
+      "label_vi": "Thuận lợi (tham khảo)",
+      "flags_ky": [],
+      "hy_than": "Chính Nam",
+      "tai_than": "Chính Đông",
+      "hac_than": "Chính Đông",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-08",
+      "lunar": "03/01",
+      "day_can_chi": "Mậu Ngọ",
+      "truc": "Định",
+      "hoang_hac": "Bạch Hổ",
+      "is_hoang_dao": false,
+      "label_vi": "Nên cân nhắc / ưu tiên gọn nhẹ",
+      "flags_ky": [
+        "Tam Nương"
+      ],
+      "hy_than": "Đông Nam",
+      "tai_than": "Chính Bắc",
+      "hac_than": "Chính Đông",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-09",
+      "lunar": "04/01",
+      "day_can_chi": "Kỷ Mùi",
+      "truc": "Chấp",
+      "hoang_hac": "Ngọc Đường",
+      "is_hoang_dao": true,
+      "label_vi": "Thuận lợi (tham khảo)",
+      "flags_ky": [],
+      "hy_than": "Đông Bắc",
+      "tai_than": "Chính Nam",
+      "hac_than": "Chính Đông",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-10",
+      "lunar": "05/01",
+      "day_can_chi": "Canh Thân",
+      "truc": "Phá",
+      "hoang_hac": "Thiên Lao",
+      "is_hoang_dao": false,
+      "label_vi": "Nên cân nhắc / ưu tiên gọn nhẹ",
+      "flags_ky": [
+        "Nguyệt Phá",
+        "Nguyệt Kỵ"
+      ],
+      "hy_than": "Tây Bắc",
+      "tai_than": "Tây Nam",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-11",
+      "lunar": "06/01",
+      "day_can_chi": "Tân Dậu",
+      "truc": "Nguy",
+      "hoang_hac": "Huyền Vũ",
+      "is_hoang_dao": false,
+      "label_vi": "Bình hòa",
+      "flags_ky": [],
+      "hy_than": "Tây Nam",
+      "tai_than": "Tây Nam",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-12",
+      "lunar": "07/01",
+      "day_can_chi": "Nhâm Tuất",
+      "truc": "Thành",
+      "hoang_hac": "Tư Mệnh",
+      "is_hoang_dao": true,
+      "label_vi": "Nên cân nhắc / ưu tiên gọn nhẹ",
+      "flags_ky": [
+        "Tam Nương"
+      ],
+      "hy_than": "Chính Nam",
+      "tai_than": "Chính Tây",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-13",
+      "lunar": "08/01",
+      "day_can_chi": "Quý Hợi",
+      "truc": "Thu",
+      "hoang_hac": "Câu Trận",
+      "is_hoang_dao": false,
+      "label_vi": "Bình hòa",
+      "flags_ky": [],
+      "hy_than": "Đông Nam",
+      "tai_than": "Tây Bắc",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-14",
+      "lunar": "09/01",
+      "day_can_chi": "Giáp Tý",
+      "truc": "Khai",
+      "hoang_hac": "Thanh Long",
+      "is_hoang_dao": true,
+      "label_vi": "Rất thuận (tham khảo)",
+      "flags_ky": [],
+      "hy_than": "Đông Bắc",
+      "tai_than": "Đông Nam",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    },
+    {
+      "date": "2027-02-15",
+      "lunar": "10/01",
+      "day_can_chi": "Ất Sửu",
+      "truc": "Bế",
+      "hoang_hac": "Minh Đường",
+      "is_hoang_dao": true,
+      "label_vi": "Bình hòa",
+      "flags_ky": [],
+      "hy_than": "Tây Bắc",
+      "tai_than": "Đông Nam",
+      "hac_than": "Đông Nam",
+      "n_auspicious_hours": 6
+    }
+  ]
+}

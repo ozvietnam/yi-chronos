@@ -14,8 +14,12 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
+import { formatShareableReading } from "../utils/nhanTuongShare.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
 import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
+import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
+import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
+import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -25,35 +29,33 @@ const props = defineProps({
 const tietKhiTerms = ref([]);
 const tietKhiLoading = ref(false);
 const tietKhiError = ref("");
+const monographsList = ref([]);
+const monographsLoading = ref(false);
+const monographsError = ref("");
 const copyStatus = ref("");
 let copyResetTimer = null;
 
-function formatShareableReading(rep) {
-  const ps = rep?.portrait_synthesis || {};
-  const lines = ["YI-Chronos · Bản đọc Nhân Tướng 4 tầng (Tư liệu văn hóa tham khảo)"];
-  if (ps.headline_vi) lines.push("", ps.headline_vi);
-  if (Array.isArray(ps.four_layers) && ps.four_layers.length) {
-    lines.push("");
-    for (const item of ps.four_layers) {
-      lines.push(`• ${item.layer} (${item.subtitle_vi}): ${item.summary_vi}`);
+async function loadMonographs(ev) {
+  if (!ev?.target?.open || monographsList.value.length > 0 || monographsLoading.value) return;
+  monographsLoading.value = true;
+  monographsError.value = "";
+  try {
+    const res = await fetch(`${props.apiBase}/sach-12-tang?limit=19`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (Array.isArray(data?.monographs)) {
+      monographsList.value = data.monographs;
     }
+  } catch {
+    monographsError.value = "Chưa tải được danh mục 19 chuyên khảo cổ tịch lúc này.";
+  } finally {
+    monographsLoading.value = false;
   }
-  if (ps.active_tiet_khi_khi_sac?.summary_vi) {
-    lines.push("", `Nhịp tiết khí hiện hành: ${ps.active_tiet_khi_khi_sac.summary_vi}`);
-  }
-  if (Array.isArray(ps.seven_day_plan) && ps.seven_day_plan.length) {
-    lines.push("", "Lộ trình tự rèn 7 ngày (Tâm chuyển Tướng):");
-    for (const s of ps.seven_day_plan) {
-      lines.push(`- ${s.slot}: ${s.action_vi}`);
-    }
-  }
-  lines.push("", "Lưu ý: Không lưu ảnh hay dữ liệu sinh trắc; không thay thế chẩn đoán y khoa.");
-  return lines.join("\n");
 }
 
 async function copyPortraitSummary() {
   if (!report.value) return;
-  const text = formatShareableReading(report.value);
+  const text = formatShareableReading(report.value, voiceMetrics.value);
   try {
     if (navigator?.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -1062,9 +1064,9 @@ onBeforeUnmount(() => {
               <line x1="20" :y1="svgLineY.brow" x2="220" :y2="svgLineY.brow" class="svg-measure" />
               <line x1="20" :y1="svgLineY.nose" x2="220" :y2="svgLineY.nose" class="svg-measure" />
               <line x1="20" :y1="svgLineY.chin" x2="220" :y2="svgLineY.chin" class="svg-measure" />
-              <text x="2" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
-              <text x="2" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
-              <text x="2" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+              <text x="2" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
+              <text x="2" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
+              <text x="2" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
               <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
               <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
                 <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />
@@ -1185,6 +1187,10 @@ onBeforeUnmount(() => {
             <label class="nt-inline-check">
               <input v-model="form.palm.lo_au_chi_tay" type="checkbox" /> Tôi đang lo về đường chỉ tay ngắn hoặc đứt quãng
             </label>
+            <details class="nt-mini-details nt-cheiro-drawer">
+              <summary>Đối chiếu 7 dáng bàn tay Cheiro &amp; phản biện Galton (1892)</summary>
+              <CheiroPalmGuide v-model="form.palm.hand_type" />
+            </details>
           </div>
         </div>
       </div>
@@ -1271,6 +1277,10 @@ onBeforeUnmount(() => {
           <input v-model="form.fingerprint.doi_suy_dien_van_menh" type="checkbox" />
           Kiểm chứng lời đồn "hoa tay đoán tính cách / giàu nghèo"
         </label>
+        <details class="nt-mini-details nt-galton-drawer">
+          <summary>So sánh theo phân bố chuẩn Galton 1892 (5.000 ngón tay)</summary>
+          <GaltonFingerChart :fingers="form.fingerprint.fingers" />
+        </details>
       </div>
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
@@ -1624,6 +1634,12 @@ onBeforeUnmount(() => {
               <span class="nt-pdf-sub">13 chương vân tay tiếng Việt &amp; 3 kiểm định hiện đại</span>
             </a>
           </div>
+          <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
+            <summary>Tra cứu nhanh 19 chuyên khảo cổ tịch (trích dẫn &amp; nguồn gốc)</summary>
+            <p v-if="monographsLoading" class="nt-muted" style="margin: 6px 0 0;">Đang tải 19 chuyên khảo cổ tịch…</p>
+            <p v-else-if="monographsError" class="nt-muted" style="margin: 6px 0 0;">{{ monographsError }}</p>
+            <ClassicalMonographShelf v-else-if="monographsList.length" :monographs="monographsList" />
+          </details>
         </div>
       </details>
     </article>

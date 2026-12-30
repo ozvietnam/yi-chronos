@@ -666,7 +666,7 @@ watch(
     </div>
     <div class="clock-layout">
       <div class="clock-canvas-wrap">
-        <canvas ref="canvasRef" aria-label="Mô hình 3D Mai Hoa"></canvas>
+        <canvas ref="canvasRef" :aria-label="props.title"></canvas>
       </div>
       <aside class="clock-explain">
         <p>

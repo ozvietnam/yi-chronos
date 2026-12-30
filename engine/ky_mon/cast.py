@@ -164,13 +164,14 @@ def cast(
         "truong_sinh_van": raw.get("長生運", ""),
         "cach_cuc_detected": cach_cuc_detected,
         "da_thanh_ghi_chu": (
-            f"Đang lập theo phái '{method}'. Đối chiếu ADR-0002 trên 10.000 mốc lịch "
-            "(1900–2049): hai phái 'chabu' (Sách Bổ) và 'zhirun' (Đặt Nhuận) cho cục khác "
+            f"Đang lập theo phái { {'chabu': 'Sách Bổ', 'zhirun': 'Đặt Nhuận', 'minute': 'Khắc gia', 'gpan': 'Kim Hàm Ngọc Kính'}.get(method, method) }. "
+            "Đối chiếu thực nghiệm trên 10.000 mốc lịch "
+            "(1900–2049): hai phái Sách Bổ và Đặt Nhuận cho cục khác "
             "nhau ở 39,35% số bàn — cần ghi rõ phái đang dùng khi đọc."
         ),
         "paradigm_note": (
             "Bàn này là bản đồ năng lượng thời-không tại thời điểm hỏi, "
-            "phản chiếu cấu trúc vũ trụ — KHÔNG phải predict cát hung tuyệt đối. "
+            "phản chiếu cấu trúc vũ trụ — KHÔNG phải dự đoán cát hung tuyệt đối. "
             "Đọc đồng dạng: Khí (bàn) → Tính (bản chất khoảnh khắc) → Đối ứng tâm cảnh."
         ),
     }

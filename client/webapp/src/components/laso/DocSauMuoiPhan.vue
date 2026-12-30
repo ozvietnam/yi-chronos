@@ -76,7 +76,7 @@ async function copyPmsSection(key, content) {
 
     <template v-if="!isAuthenticated">
       <div class="pms-locked-msg">
-        <p>🔑 Anh cần <b>đăng nhập</b> để dùng luận giải sâu (trừ xu từ ví).</p>
+        <p>🔑 Bạn cần <b>đăng nhập</b> để dùng luận giải sâu (trừ xu từ ví).</p>
       </div>
     </template>
 

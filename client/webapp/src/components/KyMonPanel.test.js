@@ -16,7 +16,20 @@ beforeEach(() => {
     }
     if (String(url) === "/api/ky-mon/cast") return tra({ detail: "Ngày giờ không có thật" }, false, 422);
     if (String(url) === "/api/ky-mon/personal-reading") {
-      return tra({ ky_mon_state: { tu_tru_zh: "戊辰 戊午 壬辰 庚子", tiet_khi_vn: "Mang Chủng", bai_cuc: { duong_am: "Dương", cuc_so: 6, nguyen: "Thượng nguyên" } }, personal_insights: [] });
+      return tra({
+        ky_mon_state: {
+          tu_tru_zh: "戊辰年戊午月壬辰日庚子時",
+          tu_tru: {
+            year: { can: { vn: "Mậu" }, chi: { vn: "Thìn" } },
+            month: { can: { vn: "Mậu" }, chi: { vn: "Ngọ" } },
+            day: { can: { vn: "Nhâm" }, chi: { vn: "Thìn" } },
+            hour: { can: { vn: "Canh" }, chi: { vn: "Tý" } },
+          },
+          tiet_khi_vn: "Mang Chủng",
+          bai_cuc: { duong_am: "Dương", cuc_so: 6, nguyen: "Thượng nguyên" },
+        },
+        personal_insights: [],
+      });
     }
     return tra({});
   }));
@@ -54,6 +67,15 @@ it("ngày giờ ngoài 1943–1975 thì không hỏi gì; lỗi hiện bằng l�
   await lap();
   expect(goi.find(([u]) => u === "/api/ky-mon/cast")[1].timezone).toBe("Asia/Ho_Chi_Minh");
   expect(host.querySelector(".km-form .km-error").textContent).toContain("Ngày giờ không có thật");
+});
+
+it("hiển thị Tứ trụ bằng tiếng Việt kèm chữ Hán trong ngoặc khi đọc lá số theo Đàm Liên", async () => {
+  await dung();
+  host.querySelector(".km-personal-btn").click();
+  await cho();
+  expect(host.querySelector(".km-personal-meta")?.textContent).toContain(
+    "Mậu Thìn · Mậu Ngọ · Nhâm Thìn · Canh Tý (戊辰年戊午月壬辰日庚子時)",
+  );
 });
 
 it("cách theo khắc nói rõ là chưa có sách", async () => {

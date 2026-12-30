@@ -187,16 +187,16 @@ onUnmounted(() => {
 <template>
   <div class="kdg">
     <header class="kdg-head">
-      <h3>🕸️ Cross-ref Graph — 64 Quẻ + Mạng tâm pháp</h3>
+      <h3>🕸️ Đồ thị tham chiếu chéo — 64 Quẻ + Mạng tâm pháp</h3>
       <div class="legend">
         <label><input type="checkbox" v-model="showPair" /> <span style="color:var(--read-han)">●</span> Cặp đối ngẫu</label>
         <label><input type="checkbox" v-model="showThuan" /> <span style="color:var(--read-vermilion)">●</span> 8 Quẻ thuần</label>
-        <label><input type="checkbox" v-model="showCrossref" /> <span style="color:var(--read-jade)">●</span> Cross-ref</label>
+        <label><input type="checkbox" v-model="showCrossref" /> <span style="color:var(--read-jade)">●</span> Tham chiếu chéo</label>
         <label><input type="checkbox" v-model="showSequential" /> <span style="color:var(--read-text-dim)">●</span> Tuần tự 1→64</label>
       </div>
     </header>
 
-    <div v-if="loading" class="kdg-status">Đang tải graph...</div>
+    <div v-if="loading" class="kdg-status">Đang tải đồ thị...</div>
     <div v-if="error" class="kdg-error">{{ error }}</div>
 
     <div class="kdg-svg-wrap" :style="{ height: SVG_H + 'px' }">
@@ -246,7 +246,7 @@ onUnmounted(() => {
     </div>
 
     <p class="kdg-foot">
-      ⓘ Hover node → highlight neighbors. Click node → lock highlight. {{ data.nodes.length }} nodes / {{ relevantEdges().length }} edges visible.
+      ⓘ Rê chuột lên quẻ để làm sáng các quẻ liên quan. Bấm để cố định. Đang hiển thị {{ data.nodes.length }} quẻ / {{ relevantEdges().length }} liên kết.
     </p>
   </div>
 </template>

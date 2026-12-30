@@ -64,7 +64,7 @@ def build_context(year: int = 2026) -> str:
     if year >= 2024:
         parts.append(f"\nGhi chú thời đại: {current['ghi_chu']}")
 
-    parts.append("\n⚠ Paradigm thời đại, KHÔNG predict cát/hung cá nhân.")
+    parts.append("\n⚠ Quy chiếu thời đại, KHÔNG dự đoán cát/hung cá nhân.")
     return "\n".join(parts)
 
 

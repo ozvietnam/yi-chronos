@@ -46,12 +46,12 @@ def test_tn12_palace_combinatorial_topology_and_unsat_audit():
     assert sat["hoi_chieu_any_sat_rate"] > sat["dong_cung_any_sat_rate"] * 2.0
     assert len(sat["bo_phu_tinh_stats"]) == 14
 
-    # Kiểm toán 4.182 luật đang bật + 14 luật khong_the_co
+    # Kiểm toán 4.183 luật đang bật + 13 luật khong_the_co (PR #399 mở khóa ma 71185: 4.182→4.183, 14→13)
     audit = res["rule_satisfiability_audit"]
     assert audit["total_parse_errors"] == 0
-    assert audit["total_active_rules_checked"] == 4182
-    assert audit["trung_chau_known_unsat_checked"] == 14
-    assert audit["trung_chau_known_unsat_confirmed_zero"] == 14
+    assert audit["total_active_rules_checked"] == 4183
+    assert audit["trung_chau_known_unsat_checked"] == 13
+    assert audit["trung_chau_known_unsat_confirmed_zero"] == 13
     assert "active_zero_hit_candidates_stage1" in audit
     assert "active_confirmed_unsat_stage2" in audit
 

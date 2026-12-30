@@ -47,7 +47,7 @@ class HonNhanRequest(BaseModel):
 @router.post("/api/cross-paradigm/hon-nhan")
 def hon_nhan_self(req: HonNhanRequest,
                   caller: dict = Depends(require_caller)) -> dict:
-    """#55 — hợp nhất song phái (12 khía cạnh) cho lá của chính user. Trừ 30 xu."""
+    """Hợp nhất song phái (12 khía cạnh) cho lá số của chính người dùng. Phí: 30 xu."""
     from engine.cross_paradigm import service as cps
     uid = int(caller["user_id"])
     person = _person(uid, req.person_key)
@@ -67,7 +67,7 @@ class TinhDuyenRequest(BaseModel):
 @router.post("/api/cross-paradigm/tinh-duyen")
 def tinh_duyen_self(req: TinhDuyenRequest,
                     caller: dict = Depends(require_caller)) -> dict:
-    """Tình duyên nữ mệnh (engine làm giàu) cho lá của chính user. Trừ 30 xu (cache Iron #4)."""
+    """Phân tích tình duyên nữ mệnh cho lá số của chính người dùng. Phí: 30 xu (có lưu kết quả ngắn hạn)."""
     from engine.cross_paradigm import service as cps
     uid = int(caller["user_id"])
     person = _person(uid, req.person_key)
@@ -94,11 +94,10 @@ class PhacHoaRequest(BaseModel):
 @router.post("/api/cross-paradigm/tinh-duyen/phac-hoa")
 def tinh_duyen_phac_hoa(req: PhacHoaRequest,
                         caller: dict = Depends(require_caller)) -> dict:
-    """Phác hoạ CHÂN DUNG BIỂU TƯỢNG người phối ngẫu (đọc đồng dạng — Iron #4/#6/#8).
+    """Phác họa chân dung biểu tượng người phối ngẫu theo khí chất cung Phu Thê (tham khảo đồng dạng).
 
-    KHÔNG phải tiên đoán gương mặt người thật sẽ cưới — là hình tượng hoá KHÍ CHẤT
-    cung Phu Thê (KIỂU người cấu trúc của user vận hành hợp). Trừ 50 xu (gen ảnh tốn
-    tiền THẬT). Ảnh graceful: thiếu key → image_b64=null + note, KHÔNG sập. Cache Iron #4.
+    Không tiên đoán ngoại hình người thật, mà gợi mở nét tính cách phù hợp với cấu trúc lá số.
+    Phí: 50 xu; nếu chưa bật tạo ảnh thì vẫn trả mô tả đầy đủ không lỗi.
     """
     from engine.cross_paradigm import service as cps
     uid = int(caller["user_id"])
@@ -122,26 +121,22 @@ class GieoQueRequest(BaseModel):
 @router.post("/api/cross-paradigm/tinh-duyen/gieo-que")
 def tinh_duyen_gieo_que(req: GieoQueRequest,
                         caller: dict = Depends(require_caller)) -> dict:
-    """Gieo 1 quẻ Mai Hoa cho câu hỏi QUYẾT ĐỊNH tình duyên (đọc đồng dạng, Iron #4).
+    """Gieo một quẻ Mai Hoa cho câu hỏi quyết định tình duyên (tham khảo đồng dạng, tất định).
 
-    KHÔNG charge thêm xu — đã trả phí ở /tinh-duyen; gieo quẻ chỉ soi tâm cho câu
-    quyết-định, KHÔNG cát/hung, KHÔNG chốt nên/không cưới-chia. Engine deterministic.
+    Không thu thêm phí sau khi đã mở mục tình duyên; không phán nên hay không nên cưới/chia.
     """
     from engine.tinh_duyen.gieo_que_quyet_dinh import gieo_que_tinh_duyen
     cau_hoi = (req.cau_hoi or "").strip()
     if not cau_hoi:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            "thiếu câu hỏi quyết định — không nghi không bói (Iron #4)")
+                            "thiếu câu hỏi quyết định — cổ nhân dặn không nghi không bói.")
     return gieo_que_tinh_duyen(cau_hoi, req.seed_numbers)
 
 
 @router.post("/api/cross-paradigm/tinh-duyen/narrate")
 def tinh_duyen_narrate(req: TinhDuyenRequest,
                        caller: dict = Depends(require_caller)) -> dict:
-    """Diễn đạt (sage narrate) output tình duyên đã cached — KHÔNG charge thêm.
-
-    Đọc lại engine output qua run_tinh_duyen: nếu đã cached trong TTL (Iron #4) → trả
-    bản cũ với charged_xu=0; chỉ trừ xu nếu user CHƯA từng luận (miss cache)."""
+    """Diễn đạt mềm mại kết quả tình duyên đã tính sẵn — không thu thêm phí khi kết quả còn trong thời hạn lưu ngắn hạn."""
     from engine.cross_paradigm import service as cps
     from engine.cross_paradigm.narrate import narrate_tinh_duyen
     uid = int(caller["user_id"])
@@ -165,8 +160,7 @@ class CoupleSyncRequest(BaseModel):
 @router.post("/api/couple-sync")
 def couple_sync_self(req: CoupleSyncRequest,
                      caller: dict = Depends(require_caller)) -> dict:
-    """#56 — so đôi đích danh 2 lá. Người thứ 2: partner_person_key (đã lưu) hoặc
-    partner_birth (nhập trực tiếp, KHÔNG lưu — PDPL). Trừ 30 xu (cache Iron #4)."""
+    """Đối chiếu hai lá số đích danh: người thứ hai chọn từ hồ sơ đã lưu hoặc nhập tạm (không lưu trữ). Phí: 30 xu."""
     from engine.cross_paradigm import service as cps
     uid = int(caller["user_id"])
     person_a = _person(uid, req.person_key)
@@ -196,7 +190,7 @@ class HoiTuMotTrangRequest(BaseModel):
 @router.post("/api/cross-paradigm/hoi-tu-1-trang")
 def hoi_tu_mot_trang_self(req: HoiTuMotTrangRequest,
                           caller: dict = Depends(require_caller)) -> dict:
-    """Bản Đồ Hội Tụ 1 Trang (0-LLM, 0 xu, chỉ đọc hồ sơ của chính người đăng nhập)."""
+    """Bản đồ hội tụ một trang (miễn phí, chỉ đọc hồ sơ của chính người đăng nhập)."""
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     from datetime import datetime as _dt
     from core import doi_gio

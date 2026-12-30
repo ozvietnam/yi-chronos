@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import fs from "node:fs";
+import path from "node:path";
+import CheiroPalmGuide from "./CheiroPalmGuide.vue";
+
+describe("CheiroPalmGuide — 7 dáng tay Cheiro & phản biện Galton (1892)", () => {
+  it("hiển thị đủ 7 dáng tay, phát update:modelValue khi chọn và giữ rõ ranh giới đạo đức", async () => {
+    const emitted = [];
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(CheiroPalmGuide, {
+      modelValue: "square",
+      "onUpdate:modelValue": (v) => emitted.push(v),
+    });
+    app.mount(host);
+    await nextTick();
+
+    expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
+    const buttons = [...host.querySelectorAll("button.cg-chip")];
+    expect(buttons.length).toBe(7);
+    expect(host.textContent).toContain("Vuông vức (Square)");
+    expect(host.textContent).toContain("tính trật tự, kỷ luật");
+    expect(host.textContent).toContain("tuyệt đối không đo tuổi thọ");
+    expect(host.textContent).toContain("~46%");
+    expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN/);
+
+    const philo = buttons.find((b) => b.textContent.includes("Triết lý"));
+    philo.click();
+    await nextTick();
+    expect(emitted).toEqual(["philosophic"]);
+
+    const src = fs.readFileSync(path.resolve(__dirname, "CheiroPalmGuide.vue"), "utf-8");
+    expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+
+    app.unmount();
+    host.remove();
+  });
+});

@@ -181,13 +181,13 @@ def get_wiki_12_tang_adr0002_polyphonic(
     only_divergent: bool = False,
     limit: int = 50,
 ) -> dict[str, Any]:
-    """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo ADR-0002 (0-LLM)."""
+    """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo nguyên tắc đọc đồng dạng (0-LLM)."""
     return list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
 
 
 @router.get("/adr0002/tan-bien-guard")
 def get_wiki_12_tang_tan_bien_guard() -> dict[str, Any]:
-    """Cấu hình hiển thị mặc định an toàn ADR-0002 cho các luật `benh_nang` trong *Tân Biên*."""
+    """Cấu hình hiển thị mặc định an toàn theo nguyên tắc tôn trọng cổ tịch cho các luật `benh_nang` trong *Tân Biên*."""
     return get_tan_bien_benh_nang_guard()
 
 

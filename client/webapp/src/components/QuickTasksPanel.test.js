@@ -1,0 +1,82 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+
+vi.mock("../stores/userDataStore.js", async (orig) => {
+  const actual = await orig();
+  const { ref } = await import("vue");
+  return {
+    ...actual,
+    activePerson: ref({
+      person_key: "self",
+      name: "Người A",
+      gender: "nam",
+      birth_datetime_local: "1990-03-15T08:00",
+    }),
+    persons: ref([]),
+  };
+});
+
+let app, host;
+const flush = async () => {
+  for (let i = 0; i < 8; i += 1) {
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+};
+
+beforeEach(() => {
+  document.body.innerHTML = "";
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    if (String(url).includes("/api/bat-tu/compatibility")) {
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => ({
+          compatibility: {
+            overall: {
+              label: "thuận",
+              narrative: "Cấu hình thuận.",
+              base_rate_note: "Ngữ cảnh tỷ lệ nền: 20.000 cặp nam–nữ (26,2% rất thuận · 29,5% thuận).",
+            },
+            da_ty_dual_convention: {
+              note_vi: "Lưu ý giờ Dạ Tý (người A sinh 23:00–23:59): nên đọc song song cả hai cách.",
+            },
+            closing: "Đọc tham khảo.",
+            paradigm_guard: "Không phán định cứng.",
+          },
+        }),
+      };
+    }
+    return { ok: true, status: 200, json: async () => ({}) };
+  }));
+});
+
+afterEach(() => {
+  app?.unmount();
+  host?.remove();
+  vi.unstubAllGlobals();
+});
+
+it("hiện ghi chú tỷ lệ nền 20.000 cặp nam–nữ trực tiếp trên DOM khi bấm Xem hợp tuổi", async () => {
+  const { default: QuickTasksPanel } = await import("./QuickTasksPanel.vue");
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  app = createApp(QuickTasksPanel);
+  app.mount(host);
+  await flush();
+
+  host.querySelector(".qt-card.marriage").click();
+  await flush();
+
+  host.querySelector(".qt-modal .btn-primary").click();
+  await flush();
+
+  expect(globalThis.fetch).toHaveBeenCalledWith(
+    "/api/bat-tu/compatibility",
+    expect.objectContaining({ method: "POST" }),
+  );
+  expect(host.querySelector(".m-base-rate")?.textContent).toContain("20.000 cặp nam–nữ");
+  expect(host.querySelector(".m-base-rate")?.textContent).toContain("26,2% rất thuận");
+  expect(host.querySelector(".m-da-ty-note")?.textContent).toContain("23:00–23:59");
+});

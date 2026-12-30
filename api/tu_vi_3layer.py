@@ -61,7 +61,7 @@ class _CoPhai(BaseModel):
 
 
 class BirthInput(_CoPhai):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     timezone: str = Field("Asia/Ho_Chi_Minh")
     gender: str = Field("nam", description="nam | nữ (nhận cả 'nu', 'M', 'F')")
 
@@ -130,7 +130,7 @@ CUC_NAME_TO_CANON = {
 
 @router.post("/3-layer/from-birth", dependencies=[Depends(cast_throttle)])
 async def render_from_birth(birth: BirthInput) -> dict:
-    """Nhập ngày sinh → tự an sao (re-use /api/tu-vi/cast logic) → render 3-Layer."""
+    """Nhập ngày giờ sinh để tự an sao và trả về bản đọc 3 lớp."""
     # Re-use route handler có sẵn solar→lunar conversion (engine an_sao = source of truth)
     from api.tu_vi_routes import tu_vi_cast
     from api.schemas import TuViCastRequest
@@ -330,9 +330,9 @@ class NarrativeBirthInput(BirthInput):
 @router.post("/3-layer/narrative")
 async def narrative_from_birth(birth: NarrativeBirthInput, request: Request,
                                caller: dict = Depends(require_caller)) -> dict:
-    """Sinh narrative Lớp 1 'Chuyện về anh' bằng LLM (DeepSeek + cache theo lá số).
+    """Sinh đoạn mở đầu Lớp 1 'Chuyện về anh' bằng tổng hợp diễn giải (có lưu kết quả theo lá số).
 
-    Tách endpoint riêng vì LLM call 5-15s — frontend gọi sau khi đã render 3-layer.
+    Tách riêng để màn hình chính hiển thị ngay cấu trúc 3 lớp trước khi tải lời văn.
     """
     rate_limit_caller(caller, bucket=_LLM_BUCKET, limit=_LLM_LIMIT, window_sec=_LLM_WINDOW)
     from engine.atomization.narrative_gen import generate_narrative
@@ -396,9 +396,9 @@ class ChuDeBirthInput(BirthInput):
 @router.post("/3-layer/chu-de")
 async def chu_de_from_birth(birth: ChuDeBirthInput, request: Request,
                             caller: dict = Depends(require_caller)) -> dict:
-    """Luận MÓN CHÍNH theo 1 chủ đề đời sống (gom tam hợp cung liên quan + LLM).
+    """Luận theo một chủ đề đời sống (gom tam hợp các cung liên quan kèm lời diễn giải).
 
-    Lazy: frontend gọi khi user bấm thẻ chủ đề.
+    Chỉ gọi khi người dùng mở thẻ chủ đề tương ứng.
     """
     rate_limit_caller(caller, bucket=_LLM_BUCKET, limit=_LLM_LIMIT, window_sec=_LLM_WINDOW)
     from engine.tu_vi.chu_de import gom_chu_de
@@ -489,7 +489,7 @@ class FeedbackInput(BaseModel):
 
 @router.post("/3-layer/feedback")
 async def save_user_feedback(fb: FeedbackInput, request: Request) -> dict:
-    """Lưu phản hồi user (gated: tự lưu của mình). Vòng tự học — biết đúng/sai + khẩu vị."""
+    """Lưu phản hồi cá nhân của người dùng (yêu cầu đăng nhập) để cải thiện độ phù hợp gợi mở."""
     from api.auth import require_user
     from engine.tu_vi.feedback_store import save_feedback
     user = require_user(request)  # 401 nếu chưa đăng nhập
@@ -514,7 +514,7 @@ class _HaiNguoi(_CoPhai):
 
 
 class HopHonInput(_HaiNguoi):
-    birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1988-06-05T23:30)")
+    birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1990-05-15T10:30)")
     gender1: str = Field("nam", description="nam | nữ")
     ten1: str = Field("Người 1")
     birth2: str = Field(..., description="Ngày giờ sinh người 2")
@@ -524,10 +524,10 @@ class HopHonInput(_HaiNguoi):
 
 @router.post("/hop-hon", dependencies=[Depends(cast_throttle)])
 async def hop_hon(inp: HopHonInput) -> dict:
-    """Hợp Hôn Tam Hệ — chấm độ tương ứng 2 lá số (Tử Vi + Bát Tự + Kinh Dịch).
+    """Hợp Hôn Tam Hệ — đối chiếu độ tương ứng 2 lá số (Tử Vi + Bát Tự + Kinh Dịch).
 
-    User nhập lá số mình + 1 lá số khác → kết quả + gia quy + hướng dẫn đọc.
-    Paradigm: đọc đồng dạng, KHÔNG predict.
+    Người dùng nhập 2 lá số để xem kết quả, nguyên tắc và hướng dẫn đọc.
+    Đọc đồng dạng tham khảo, không phán định số phận.
     """
     from engine.bat_tu.tu_tru import extract_tu_tru
     from engine.ha_lac.cast import cast_ha_lac
@@ -591,7 +591,7 @@ class CungSauInput(BaseModel):
 
 @router.post("/cung-sau", dependencies=[Depends(cast_throttle)])
 async def cung_sau_endpoint(inp: CungSauInput) -> dict:
-    """Đọc sâu Phúc Đức + Nô Bộc (Toàn Thư + góc dân gian Việt có cờ nguồn). Anh duyệt Q2/Q3."""
+    """Đọc sâu cung Phúc Đức và Nô Bộc từ cổ tịch kèm góc nhìn dân gian Việt (có ghi rõ nguồn)."""
     from engine.tu_vi.cung_sau import doc_phuc_duc, doc_no_boc
     g = "nữ" if inp.gender in ("nữ", "nu", "F", "f") else "nam"
     try:
@@ -767,7 +767,7 @@ class SoSanhInput(_CoPhai):
 @router.post("/duyen-tho")
 async def duyen_tho(inp: DuyenInput,
                     caller: dict = Depends(require_caller)) -> dict:
-    """Lời văn ấm cho 'Duyên của tôi' (LLM) — gọi sau khi đã hiện kết quả cấu trúc."""
+    """Sinh lời văn gợi mở cho mục 'Duyên của tôi' sau khi đã hiện phần cấu trúc."""
     rate_limit_caller(caller, bucket=_LLM_BUCKET, limit=_LLM_LIMIT, window_sec=_LLM_WINDOW)
     from engine.atomization.narrative_gen import generate_duyen_narrative
     base = await duyen_ca_nhan_endpoint(inp)
@@ -833,7 +833,7 @@ async def so_sanh_duyen(inp: SoSanhInput,
 
 @router.get("/danh-muc-sach")
 def danh_muc_sach(request: Request) -> dict:
-    """Cuốn này dùng tới đâu: đã đọc, đã tách ý, đã vào bài luận. Đếm thẳng từ kho (ADR-0029). Chỉ chủ hệ thống xem."""
+    """Thống kê mức độ khai thác từng đầu sách: đã đọc, đã tách ý, đã đưa vào bài luận. Chỉ tài khoản quản trị xem."""
     from api.auth import require_owner
     require_owner(request)
     from engine.tu_vi.danh_muc import danh_muc

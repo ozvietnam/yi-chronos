@@ -328,21 +328,21 @@ watch(isAuthenticated, loadEntries);
           </div>
         </div>
 
-        <h5>Update outcome (sau khi việc xong)</h5>
+        <h5>Cập nhật kết quả thực tế (sau khi việc xong)</h5>
         <label>
-          <span>Outcome thực tế</span>
+          <span>Kết quả thực tế</span>
           <textarea v-model="outcomeForm._outcome" rows="3" placeholder="Việc đã xong, kết quả thế nào..."></textarea>
         </label>
         <label>
-          <span>Sentiment cuối</span>
+          <span>Cảm nhận cuối</span>
           <select v-model="outcomeForm._sentiment">
             <option v-for="o in SENTIMENT_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
           </select>
         </label>
         <div class="drawer-actions">
-          <button class="btn-save" @click="saveOutcome">💾 Lưu outcome</button>
+          <button class="btn-save" @click="saveOutcome">💾 Lưu kết quả</button>
           <button class="btn-llm" @click="callLLMReadback" :disabled="llmReadbackLoading">
-            {{ llmReadbackLoading ? '⏳ Đang đọc...' : '🤖 LLM đọc lại' }}
+            {{ llmReadbackLoading ? '⏳ Đang đọc...' : '🤖 Tổng hợp đọc lại' }}
           </button>
           <button class="btn-del" @click="deleteEntry(selectedEntry)">🗑 Xóa</button>
         </div>
@@ -350,7 +350,7 @@ watch(isAuthenticated, loadEntries);
         <!-- V5 — LLM readback result -->
         <div v-if="llmReadbackError" class="nky-error">{{ llmReadbackError }}</div>
         <div v-if="llmReadback" class="llm-readback">
-          <h5>📜 LLM phản chiếu việc × paradigm</h5>
+          <h5>📜 Phản chiếu sự việc theo lời quẻ</h5>
           <article v-html="renderMd(llmReadback)"></article>
         </div>
       </div>

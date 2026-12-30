@@ -264,7 +264,7 @@ function chon(u) {
 .tgs-cau { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--read-border); }
 .tgs-them { margin: 18px 0 4px; padding: 10px 14px; border-left: 2px solid var(--read-note-accent); background: var(--read-note-bg); font-size: 0.95rem; }
 .tgs-phu { font-size: 0.875rem; color: var(--read-text-dim); }
-.tgs-loi { color: var(--accent-red); }
+.tgs-loi { color: var(--read-vermilion-text); }
 .tgs-ghi, .tgs-gio { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); font-variant-numeric: tabular-nums; }
 .tgs-ghi { border-left: 2px solid var(--read-note-accent); background: var(--read-note-bg); }
 .tgs-uv, .tgs-gio ul, .tgs-phu-gio ul { margin: 0 0 10px; padding-left: 20px; }
@@ -277,7 +277,7 @@ function chon(u) {
 .tgs-nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .tgs button { min-height: 46px; padding: 10px 18px; border: 1px solid var(--read-border); border-radius: 8px; background: transparent;
   color: var(--read-text); font: inherit; cursor: pointer; }
-.tgs button.chinh { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--bg-app); font-weight: 700; }
+.tgs button.chinh { background: var(--read-han); border-color: var(--read-han); color: var(--read-bg); font-weight: 700; }
 .tgs button:disabled { opacity: 0.55; cursor: default; }
 .tgs button.link { min-height: 32px; padding: 0 4px; border-color: transparent; color: var(--read-link); text-decoration: underline; }
 @media (max-width: 560px) { .tgs-nut .chinh, .tgs-gio .chinh { flex: 1 1 100%; width: 100%; } }

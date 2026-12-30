@@ -576,6 +576,7 @@ describe("NhanTuongPanel", () => {
       const copied = writeText.mock.calls[0][0];
       expect(copied).toContain("Bản đọc Nhân Tướng 4 tầng");
       expect(copied).toContain("Tiết Đông Chí");
+      expect(copied).not.toContain("Đo nhịp giọng tức thời");
       expect(copied).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
     } finally {
       if (prevDesc) Object.defineProperty(navigator, "clipboard", prevDesc);
@@ -670,5 +671,70 @@ describe("NhanTuongPanel", () => {
     await flush();
     await flush();
     expect(drawer.textContent).toContain("Chưa tải được dữ liệu 24 tiết khí lúc này.");
+  });
+
+  it("nhúng biểu đồ phân bố chuẩn Galton 1892 theo từng ngón tay trong ngăn thu gọn", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => MOCK_REPORT })));
+    await mountPanel();
+    const drawer = host.querySelector(".nt-galton-drawer");
+    expect(drawer).not.toBeNull();
+    expect(drawer.open).toBe(false);
+    expect(drawer.textContent).toContain("Galton 1892");
+    expect(drawer.textContent).toContain("17%");
+    expect(drawer.textContent).toContain("86%");
+
+    // Ngăn đối chiếu 7 dáng tay Cheiro trong tab Chỉ tay đóng sẵn và cập nhật đồng bộ hand_type
+    const cheiroDrawer = host.querySelector(".nt-cheiro-drawer");
+    expect(cheiroDrawer).not.toBeNull();
+    expect(cheiroDrawer.open).toBe(false);
+    expect(cheiroDrawer.querySelectorAll("button.cg-chip").length).toBe(7);
+    expect(cheiroDrawer.textContent).toContain("tuyệt đối không đo tuổi thọ");
+  });
+
+  it("chỉ tải lười /sach-12-tang khi mở ngăn tra cứu 19 chuyên khảo cổ tịch", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/sach-12-tang")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            monographs: [
+              {
+                slug: "nhan-tuong-bg-c1-than-cot",
+                title_vi: "Băng Giám ch.1 (Thần Cốt)",
+                title_zh: "冰鑑・神骨章第一",
+                source_quote_zh: "一身精神，具乎兩目",
+                summary_vi: "Ánh mắt là điểm tựa đầu tiên.",
+                primary_source_url: "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+              },
+            ],
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => MOCK_REPORT };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(0);
+
+    const drawer = host.querySelector(".nt-monograph-drawer");
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(1);
+    expect(drawer.textContent).toContain("Băng Giám ch.1 (Thần Cốt)");
+    expect(drawer.textContent).toContain("一身精神，具乎兩目");
+
+    // Đóng rồi mở lại không gọi lặp
+    drawer.open = false;
+    drawer.dispatchEvent(new Event("toggle"));
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(1);
   });
 });

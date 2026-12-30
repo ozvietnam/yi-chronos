@@ -1,0 +1,443 @@
+{
+  "dot": 9,
+  "scope": "ky_mon_chabu_vs_zhirun_and_tet_2027_60_age_matrix",
+  "zero_pii": true,
+  "zero_llm": true,
+  "ky_mon_divergence": {
+    "random_2020_2029": {
+      "seed": 20261231,
+      "n": 1000,
+      "cuc_diff": 395,
+      "cuc_diff_pct": 39.5,
+      "tri_phu_diff": 395,
+      "tri_phu_diff_pct": 39.5,
+      "top_di_xa_diff": 331,
+      "top_di_xa_diff_pct": 33.1,
+      "top_khoi_nghiep_diff": 335,
+      "top_khoi_nghiep_diff_pct": 33.5
+    },
+    "tet_2027_mung_1_10": {
+      "n_hours_total": 120,
+      "cuc_diff": 32,
+      "cuc_diff_pct": 26.67,
+      "tri_phu_diff": 32,
+      "tri_phu_diff_pct": 26.67,
+      "top_di_xa_diff": 28,
+      "top_di_xa_diff_pct": 23.33,
+      "top_khoi_nghiep_diff": 28,
+      "top_khoi_nghiep_diff_pct": 23.33,
+      "days": [
+        {
+          "date": "2027-02-06",
+          "mung": "Mùng 1",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-07",
+          "mung": "Mùng 2",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-08",
+          "mung": "Mùng 3",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-09",
+          "mung": "Mùng 4",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-10",
+          "mung": "Mùng 5",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-11",
+          "mung": "Mùng 6",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-12",
+          "mung": "Mùng 7",
+          "n_hours": 12,
+          "cuc_diff_count": 0,
+          "top_di_xa_diff_count": 0,
+          "top_khoi_nghiep_diff_count": 0
+        },
+        {
+          "date": "2027-02-13",
+          "mung": "Mùng 8",
+          "n_hours": 12,
+          "cuc_diff_count": 8,
+          "top_di_xa_diff_count": 8,
+          "top_khoi_nghiep_diff_count": 5
+        },
+        {
+          "date": "2027-02-14",
+          "mung": "Mùng 9",
+          "n_hours": 12,
+          "cuc_diff_count": 12,
+          "top_di_xa_diff_count": 10,
+          "top_khoi_nghiep_diff_count": 11
+        },
+        {
+          "date": "2027-02-15",
+          "mung": "Mùng 10",
+          "n_hours": 12,
+          "cuc_diff_count": 12,
+          "top_di_xa_diff_count": 10,
+          "top_khoi_nghiep_diff_count": 12
+        }
+      ]
+    }
+  },
+  "tet_2027_60_age_matrix": {
+    "xuat_hanh": {
+      "n_years": 60,
+      "n_days": 10,
+      "n_evals": 600,
+      "owner_kind_counts": {
+        "binh_hoa": 550,
+        "luc_xung_chi": 30,
+        "thien_khac_dia_xung": 20
+      },
+      "tier_totals": {
+        "binh_hoa": 165,
+        "can_nhac": 215,
+        "rat_thuan": 110,
+        "thuan": 110
+      },
+      "years_with_at_least_1_clean_hd_no_clash": 60,
+      "years_with_at_least_1_clean_hd_no_clash_pct": 100.0,
+      "days": [
+        {
+          "date": "2027-02-06",
+          "mung": "Mùng 1",
+          "can_chi_day": "Bính Thìn",
+          "hoang_dao": true,
+          "hoang_hac_name": "Kim Quỹ",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "rat_thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-07",
+          "mung": "Mùng 2",
+          "can_chi_day": "Đinh Tỵ",
+          "hoang_dao": true,
+          "hoang_hac_name": "Thiên Đức",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-08",
+          "mung": "Mùng 3",
+          "can_chi_day": "Mậu Ngọ",
+          "hoang_dao": false,
+          "hoang_hac_name": "Bạch Hổ",
+          "flags_ky": [
+            "Tam Nương"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-09",
+          "mung": "Mùng 4",
+          "can_chi_day": "Kỷ Mùi",
+          "hoang_dao": true,
+          "hoang_hac_name": "Ngọc Đường",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-10",
+          "mung": "Mùng 5",
+          "can_chi_day": "Canh Thân",
+          "hoang_dao": false,
+          "hoang_hac_name": "Thiên Lao",
+          "flags_ky": [
+            "Nguyệt Phá",
+            "Nguyệt Kỵ"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-11",
+          "mung": "Mùng 6",
+          "can_chi_day": "Tân Dậu",
+          "hoang_dao": false,
+          "hoang_hac_name": "Huyền Vũ",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-12",
+          "mung": "Mùng 7",
+          "can_chi_day": "Nhâm Tuất",
+          "hoang_dao": true,
+          "hoang_hac_name": "Tư Mệnh",
+          "flags_ky": [
+            "Tam Nương"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-13",
+          "mung": "Mùng 8",
+          "can_chi_day": "Quý Hợi",
+          "hoang_dao": false,
+          "hoang_hac_name": "Câu Trận",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-14",
+          "mung": "Mùng 9",
+          "can_chi_day": "Giáp Tý",
+          "hoang_dao": true,
+          "hoang_hac_name": "Thanh Long",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "rat_thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-15",
+          "mung": "Mùng 10",
+          "can_chi_day": "Ất Sửu",
+          "hoang_dao": true,
+          "hoang_hac_name": "Minh Đường",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        }
+      ]
+    },
+    "khai_truong": {
+      "n_years": 60,
+      "n_days": 10,
+      "n_evals": 600,
+      "owner_kind_counts": {
+        "binh_hoa": 550,
+        "luc_xung_chi": 30,
+        "thien_khac_dia_xung": 20
+      },
+      "tier_totals": {
+        "binh_hoa": 165,
+        "can_nhac": 215,
+        "rat_thuan": 110,
+        "thuan": 110
+      },
+      "years_with_at_least_1_clean_hd_no_clash": 60,
+      "years_with_at_least_1_clean_hd_no_clash_pct": 100.0,
+      "days": [
+        {
+          "date": "2027-02-06",
+          "mung": "Mùng 1",
+          "can_chi_day": "Bính Thìn",
+          "hoang_dao": true,
+          "hoang_hac_name": "Kim Quỹ",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "rat_thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-07",
+          "mung": "Mùng 2",
+          "can_chi_day": "Đinh Tỵ",
+          "hoang_dao": true,
+          "hoang_hac_name": "Thiên Đức",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-08",
+          "mung": "Mùng 3",
+          "can_chi_day": "Mậu Ngọ",
+          "hoang_dao": false,
+          "hoang_hac_name": "Bạch Hổ",
+          "flags_ky": [
+            "Tam Nương"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-09",
+          "mung": "Mùng 4",
+          "can_chi_day": "Kỷ Mùi",
+          "hoang_dao": true,
+          "hoang_hac_name": "Ngọc Đường",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-10",
+          "mung": "Mùng 5",
+          "can_chi_day": "Canh Thân",
+          "hoang_dao": false,
+          "hoang_hac_name": "Thiên Lao",
+          "flags_ky": [
+            "Nguyệt Phá",
+            "Nguyệt Kỵ"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-11",
+          "mung": "Mùng 6",
+          "can_chi_day": "Tân Dậu",
+          "hoang_dao": false,
+          "hoang_hac_name": "Huyền Vũ",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-12",
+          "mung": "Mùng 7",
+          "can_chi_day": "Nhâm Tuất",
+          "hoang_dao": true,
+          "hoang_hac_name": "Tư Mệnh",
+          "flags_ky": [
+            "Tam Nương"
+          ],
+          "tiers": {
+            "can_nhac": 60
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-13",
+          "mung": "Mùng 8",
+          "can_chi_day": "Quý Hợi",
+          "hoang_dao": false,
+          "hoang_hac_name": "Câu Trận",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 0
+        },
+        {
+          "date": "2027-02-14",
+          "mung": "Mùng 9",
+          "can_chi_day": "Giáp Tý",
+          "hoang_dao": true,
+          "hoang_hac_name": "Thanh Long",
+          "flags_ky": [],
+          "tiers": {
+            "can_nhac": 5,
+            "rat_thuan": 55
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        },
+        {
+          "date": "2027-02-15",
+          "mung": "Mùng 10",
+          "can_chi_day": "Ất Sửu",
+          "hoang_dao": true,
+          "hoang_hac_name": "Minh Đường",
+          "flags_ky": [],
+          "tiers": {
+            "binh_hoa": 55,
+            "can_nhac": 5
+          },
+          "no_clash_years": 55,
+          "clean_hd_no_clash_years": 55
+        }
+      ]
+    }
+  }
+}

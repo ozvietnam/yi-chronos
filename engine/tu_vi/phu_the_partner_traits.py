@@ -857,10 +857,10 @@ def build_partner_traits(la_so: dict, gender: str = "nam") -> dict[str, Any]:
         "summary": (
             f"{len(traits)} đặc điểm {role} (cấu hình {tinh_he} tại cung {branch_name})"
             if traits
-            else f"Chưa có paradigm khớp cho cấu hình {tinh_he} tại {branch_name}"
+            else f"Chưa có mô tả khớp cho cấu hình {tinh_he} tại {branch_name}"
         ),
         "note": (
             f"Đặc điểm bạn đời ({role} của mệnh tạo) trích từ Trung Châu Tử Vi Đẩu Số Q2 "
-            f"(Vương Đình Chi) — §5.3 Cung Phu Thê. Paradigm 'đọc đồng dạng' không predict cứng."
+            f"(Vương Đình Chi) — mục 5.3 Cung Phu Thê. Lối đọc đồng dạng, không đoán định cứng."
         ),
     }

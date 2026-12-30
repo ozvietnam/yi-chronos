@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/thiet-ban", tags=["thiet-ban"])
 
 
 class LapSoRequest(BaseModel):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     gender: str = Field("nam", description="nam | nữ")
     timezone: str = "Asia/Ho_Chi_Minh"
     max_age: int = Field(80, ge=1, le=108)
@@ -37,7 +37,7 @@ def thiet_ban_lap_so(req: LapSoRequest) -> dict:
 
 
 class KaoKhacRequest(BaseModel):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     cha_chi: str | None = Field(None, description="ĐỊA CHI năm sinh CHA (vd 'Thìn'), tuỳ chọn")
     me_chi: str | None = Field(None, description="ĐỊA CHI năm sinh MẸ, tuỳ chọn")
     timezone: str = "Asia/Ho_Chi_Minh"
@@ -58,7 +58,7 @@ def thiet_ban_kao_khac(req: KaoKhacRequest) -> dict:
 
 
 class BirthOnlyRequest(BaseModel):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
@@ -86,7 +86,7 @@ def thiet_ban_dai_van(req: LapSoRequest) -> dict:
 
 
 class LuuNienSoRequest(BaseModel):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     from_age: int = Field(1, ge=1, le=120)
     to_age: int = Field(60, ge=1, le=120)
     timezone: str = "Asia/Ho_Chi_Minh"
@@ -116,14 +116,14 @@ class LuanDieuVanRequest(BaseModel):
 
 @router.post("/luan-dieu-van")
 def thiet_ban_luan_dieu_van(req: LuanDieuVanRequest, request: Request) -> dict:
-    """Sage `thiet_ban` DỊCH điều văn cổ văn Hán → Việt + LỜI BÌNH (Hermes quản lý sage).
+    """Dịch điều văn cổ văn Hán → Việt + lời bình theo lối đọc đồng dạng.
 
-    Điều văn cố định → CACHE theo số điều (dịch 1 lần, lần sau instant). Gate đăng-nhập
-    (chặn anon đốt LLM; bản dịch là tài nguyên CHUNG, cache xong mọi người hưởng).
-    Paradigm Iron #6/#8: dịch trung thực + bình đọc-đồng-dạng, KHÔNG predict cát/hung."""
+    Điều văn cố định → lưu sẵn theo số điều (dịch 1 lần, lần sau trả ngay). Cần đăng nhập
+    (bản dịch là tài nguyên dùng chung, lưu xong mọi người cùng đọc).
+    Nguyên tắc: dịch trung thực + bình đọc đồng dạng, không đoán cát/hung."""
     from api.auth import get_current_user
     if not get_current_user(request):
-        raise HTTPException(status_code=401, detail="Cần đăng nhập để sage dịch điều văn.")
+        raise HTTPException(status_code=401, detail="Cần đăng nhập để dịch điều văn.")
     from engine.thiet_ban.luan_dieu_van import luan_dieu_van
     items = [{"so": it.so, "zh": it.zh, "ngu_canh": it.ngu_canh} for it in req.items]
     try:
@@ -215,7 +215,7 @@ def thiet_ban_quai_trung(req: BirthOnlyRequest) -> dict:
 
 
 class NguyenHoiRequest(BaseModel):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     timezone: str = "Asia/Ho_Chi_Minh"
 
 

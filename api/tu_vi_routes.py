@@ -176,18 +176,17 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
 
 @router.get("/do-hinh-co")
 def tu_vi_do_hinh_co() -> dict[str, object]:
-    """4 đồ hình âm dương cổ (Thái cực · Tiên thiên · Hậu thiên · Hà Đồ) cho
-    đồ hình tương tác. Bồi từ vòng đọc sâu Lê Văn Sửu p21-40 (2026-06-13)."""
+    """Bốn đồ hình âm dương cổ (Thái cực, Tiên thiên, Hậu thiên, Hà Đồ) phục vụ minh họa tương tác."""
     from engine.tu_vi.do_hinh_co import do_hinh_payload
     return {"status": "ok", **do_hinh_payload()}
 
 
 @router.get("/star-profiles")
 def tu_vi_star_profiles() -> dict[str, object]:
-    """Hồ sơ sâu 14 chính tinh (+ Vô Chính Diệu) + kiến thức nền Âm Dương Ngũ Hành.
+    """Hồ sơ sâu 14 chính tinh (cùng thế Vô Chính Diệu) và kiến thức nền Âm Dương Ngũ Hành.
 
-    Gộp 3 tầng: (1) metadata cổ truyền Q2 (hành, âm dương, hóa khí, chủ về,
-    tích cực/tiêu cực); (2) profile Ngũ Uẩn 5 lớp trường phái Tử Vi Bôn Ba;
+    Gộp 3 tầng: (1) thuộc tính cổ truyền (hành, âm dương, hóa khí, chủ về,
+    tích cực/tiêu cực); (2) góc nhìn Ngũ Uẩn 5 lớp trường phái Tử Vi Bôn Ba;
     (3) bảng miếu-vượng-đắc-hãm tại 12 chi ("độ khó bài học" theo từng đất cung).
     """
     import json as _json
@@ -697,7 +696,7 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     # render thật Mệnh + Phúc Đức + Đại vận hiện tại + Thái Dương/Thái Âm miếu hãm
     birth_year = None
     try:
-        # person.birth_datetime_local thường dạng "1988-06-05 23:30"
+        # person.birth_datetime_local thường dạng "1990-05-15 10:30"
         birth_year = int(str(person.birth_datetime_local)[:4])
     except Exception:
         pass

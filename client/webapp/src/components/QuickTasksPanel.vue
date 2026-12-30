@@ -269,6 +269,7 @@ defineExpose({ openTask });
             <span class="m-overall-label">{{ mResult.overall?.label }}</span>
             <p class="m-summary">{{ mResult.overall?.narrative }}</p>
             <p v-if="mResult.overall?.base_rate_note" class="m-base-rate">{{ mResult.overall.base_rate_note }}</p>
+            <p v-if="mResult.da_ty_dual_convention?.note_vi" class="m-da-ty-note">{{ mResult.da_ty_dual_convention.note_vi }}</p>
           </div>
 
           <div class="m-layers">
@@ -542,9 +543,9 @@ defineExpose({ openTask });
   font-size: 0.9rem;
 }
 .btn-primary {
-  background: var(--accent-gold);
-  border: 1px solid var(--accent-gold);
-  color: var(--bg-app);
+  background: var(--read-btn-bg);
+  border: 1px solid var(--read-btn-bg);
+  color: var(--read-btn-fg);
 }
 .btn-primary:hover:not(:disabled) { opacity: 0.92; }
 .btn-secondary {
@@ -553,7 +554,7 @@ defineExpose({ openTask });
   color: var(--read-text);
 }
 
-.err { color: var(--accent-red); margin: 0.4rem 0 0; font-size: 0.875rem; }
+.err { color: var(--read-vermilion-text); margin: 0.4rem 0 0; font-size: 0.875rem; }
 
 /* Marriage result */
 .m-result { margin-top: 1rem; }
@@ -571,6 +572,16 @@ defineExpose({ openTask });
 .m-paradigm { font-size: 0.8125rem; color: var(--read-text-dim); line-height: 1.5; margin: 0.3rem 0 0; }
 .m-summary { font-size: 0.9rem; color: var(--read-text); padding: 0.3rem 0 0.2rem; line-height: 1.6; }
 .m-base-rate { font-size: 0.8125rem; color: var(--read-text-dim); margin: 0.25rem 0 0; line-height: 1.5; }
+.m-da-ty-note {
+  font-size: 0.8125rem;
+  color: var(--read-heading);
+  margin: 0.35rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  line-height: 1.5;
+}
 
 .m-layers { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.65rem 0; }
 .m-layer {
@@ -584,9 +595,9 @@ defineExpose({ openTask });
 
 .m-bless, .m-warn { padding: 0.55rem 0.8rem; border-radius: 4px; margin: 0.45rem 0; }
 .m-bless { background: var(--read-note-bg); border-left: 2px solid var(--read-note-accent); }
-.m-warn { background: var(--read-cite-bg); border-left: 2px solid var(--accent-red); }
+.m-warn { background: var(--read-cite-bg); border-left: 2px solid var(--read-vermilion-text); }
 .m-bless h5 { color: var(--read-note-accent); margin: 0 0 0.3rem; font-size: 0.875rem; }
-.m-warn h5 { color: var(--accent-red); margin: 0 0 0.3rem; font-size: 0.875rem; }
+.m-warn h5 { color: var(--read-vermilion-text); margin: 0 0 0.3rem; font-size: 0.875rem; }
 .m-bless ul, .m-warn ul { margin: 0; padding-left: 1.2rem; font-size: 0.875rem; line-height: 1.6; }
 
 @media (max-width: 640px) {

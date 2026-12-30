@@ -18,7 +18,7 @@
       "formula": "Rút gọn riêng Ngày, Tháng, Năm về 1 chữ số (giữ master), rồi cộng 3 kết quả và rút gọn lần cuối (giữ master). Đây là PHƯƠNG PHÁP CHUẨN của Decoz, tránh sai số so với cách cộng tràn tất cả chữ số.",
       "example": "23/11/1990 → Ngày 23→5; Tháng 11→11 (giữ); Năm 1990→19→10→1. Tổng 5+11+1=17→8. Life Path = 8.",
       "meaning_key": "con-duong-muc-dich-song",
-      "paradigm_note": "ĐỌC ĐỒNG DẠNG: khoảnh khắc sinh phản chiếu cấu trúc nào của vũ trụ — KHÔNG predict cát/hung."
+      "paradigm_note": "ĐỌC ĐỒNG DẠNG: khoảnh khắc sinh phản chiếu cấu trúc nào của vũ trụ — KHÔNG dự đoán cát/hung."
     },
     {
       "id": "expression",

@@ -109,7 +109,7 @@ TASK_PROFILES = {
         "favored_mon": ["死"],          # ĐẶC THÙ: Tử môn TỐT cho tang lễ
         "favored_cach_cuc": ["Vật Giả", "Quy Giả"],
         "avoid_cach_cuc": ["Thiên Độn", "Địa Độn", "Quỷ Độn", "Phong Độn", "Vân Độn", "Long Độn", "Hổ Độn"],  # Cửu Độn kỵ an táng
-        "note": "Tử môn ĐẶC THÙ TỐT cho tang lễ (ngoại lệ paradigm). Vật Giả/Quy Giả phù hợp. CỬU ĐỘN kỵ an táng.",
+        "note": "Tử môn đặc thù hợp cho tang lễ (ngoại lệ cổ điển). Vật Giả/Quy Giả phù hợp. Cửu Độn kỵ an táng.",
     },
     "Tu sửa mộ": {
         "label": "Tu sửa mộ",
@@ -122,7 +122,7 @@ TASK_PROFILES = {
         "label": "Săn bắn",
         "favored_cach_cuc": ["Long Độn", "Quy Giả"],
         "favored_mon": ["傷"],          # paradox: Thương = bắt tội phạm + săn
-        "note": "Long Độn = 'săn bắn, thủy chiến'. Thương môn PARADOX: hại với hành nhân thường, lợi cho thợ săn.",
+        "note": "Long Độn = 'săn bắn, thủy chiến'. Thương môn (ngoại lệ cổ điển): hại với hành nhân thường, lợi cho thợ săn.",
     },
     "Cầu mưa": {
         "label": "Cầu mưa / Thời tiết",
@@ -133,13 +133,13 @@ TASK_PROFILES = {
         "label": "Tìm đồ mất / Truy đuổi",
         "favored_mon": ["驚"],          # Kinh môn paradox: tốt cho truy đuổi
         "favored_cach_cuc": ["Nhân Giả"],
-        "note": "Kinh môn PARADOX: 'dễ tìm đồ đã mất, truy đuổi tội phạm'.",
+        "note": "Kinh môn (ngoại lệ cổ điển): 'dễ tìm đồ đã mất, truy đuổi tội phạm'.",
     },
     "Bắt tội phạm": {
         "label": "Bắt tội phạm / Điều tra",
         "favored_mon": ["傷", "驚"],
         "favored_cach_cuc": ["Nhân Giả", "Địa Giả"],
-        "note": "Nhân Giả = 'bắt bớ, tù đày'. Thương + Kinh môn PARADOX dùng được.",
+        "note": "Nhân Giả = 'bắt bớ, tù đày'. Thương + Kinh môn (ngoại lệ cổ điển) dùng được.",
     },
     "Quan-sát chung": {
         "label": "Quan sát chung (chưa chọn việc cụ thể)",

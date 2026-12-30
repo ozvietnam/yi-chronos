@@ -328,7 +328,7 @@ def chiem_phu_the(
         "canh_bao": canh_bao,
         "quy_tac_doan_chung": quy_tac_doan,
         "iron_rule_disclaimer": (
-            "Paradigm Bắc phái Trung Châu = đọc ĐỒNG DẠNG, KHÔNG predict tuyệt đối. "
+            "Cách đọc Bắc phái Trung Châu là đọc ĐỒNG DẠNG, KHÔNG dự đoán tuyệt đối. "
             "Cung Phu Thê chỉ phản chiếu KHUYNH HƯỚNG hôn nhân, không phải số phận cố định. "
             "Cần xem kèm: Mệnh, Phúc Đức, đại vận hiện tại, Thái Dương/Thái Âm miếu hãm."
         ),

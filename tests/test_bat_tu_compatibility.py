@@ -87,6 +87,8 @@ def test_spouse_check_none_for_same_gender():
     )
     r = analyze_compatibility(a, b, "partner")
     assert r["spouse_check"] is None
+    assert "20.000 cặp cùng giới" in r["overall"]["base_rate_note"]
+    assert "21,1% rất thuận" in r["overall"]["base_rate_note"]
 
 
 def test_cung_phoi_interactions(founder_state, partner_state):

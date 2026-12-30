@@ -432,6 +432,21 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
         verdict_label = "thử thách"
         verdict_narr = "Cấu hình thử thách — nhiều xung khắc, cần kiên nhẫn + hóa giải có ý thức."
 
+    if spouse is not None:
+        base_rate_note = (
+            "Ngữ cảnh tỷ lệ nền (đo 20.000 cặp nam–nữ ngẫu nhiên 1950–2009, 2 seed độc lập): "
+            "26,2% rất thuận · 29,5% thuận · 36,6% trung bình · 7,8% thử thách "
+            "(điểm từ -6 đến +11, trung bình +1,93). "
+            "Vì hơn một nửa cặp ngẫu nhiên đạt 'thuận'/'rất thuận', nhãn tích cực không phải dấu hiệu 'hợp hiếm'."
+        )
+    else:
+        base_rate_note = (
+            "Ngữ cảnh tỷ lệ nền (đo 20.000 cặp cùng giới ngẫu nhiên 1950–2009, 2 seed độc lập): "
+            "21,1% rất thuận · 29,4% thuận · 39,4% trung bình · 10,2% thử thách "
+            "(điểm từ -6 đến +9, trung bình +1,53). "
+            "Vì khoảng một nửa cặp ngẫu nhiên đạt 'thuận'/'rất thuận', nhãn tích cực không phải dấu hiệu 'hợp hiếm'."
+        )
+
     return {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
@@ -450,12 +465,7 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
             "score": score,
             "label": verdict_label,
             "narrative": verdict_narr,
-            "base_rate_note": (
-                "Ngữ cảnh tỷ lệ nền (đo 20.000 cặp nam–nữ ngẫu nhiên 1950–2009, 2 seed độc lập): "
-                "26,2% rất thuận · 29,5% thuận · 36,6% trung bình · 7,8% thử thách "
-                "(điểm từ -6 đến +11, trung bình +1,93). "
-                "Vì hơn một nửa cặp ngẫu nhiên đạt 'thuận'/'rất thuận', nhãn tích cực không phải dấu hiệu 'hợp hiếm'."
-            ),
+            "base_rate_note": base_rate_note,
         },
         "closing": (
             "2 lá số là 2 cấu trúc khí gặp nhau. Tương tác là dòng chảy động, "

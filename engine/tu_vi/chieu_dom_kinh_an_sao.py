@@ -247,15 +247,15 @@ def cast_chieu_dom_kinh(
 
 
 if __name__ == "__main__":
-    # Test với founder: 1988 Mậu Thìn, lunar tháng 4, giờ Tý
+    # Mẫu kiểm thử tổng hợp: năm Giáp Tý, tháng 4 âm lịch, giờ Ngọ
     result = cast_chieu_dom_kinh(
-        year_stem="Mậu",
-        year_branch="Thìn",
+        year_stem="Giáp",
+        year_branch="Tý",
         lunar_month=4,
-        hour_branch="Tý",
+        hour_branch="Ngọ",
         gender="nam",
     )
-    print("=== Chiếu Đởm Kinh chart — founder 1988-06-05 23:30 (lunar 4, Tý) ===")
+    print("=== Chiếu Đởm Kinh chart — mẫu kiểm thử (Giáp Tý, tháng 4, Ngọ) ===")
     print(f"\nMệnh CDK: {result['menh_branch']}")
     print(f"\n18 sao positions:")
     for star, branch in result["stars"].items():

@@ -30,6 +30,9 @@ MUC = {"co", "mot", "khong", "hoi", "hoimot", "khonghoi", "it2", "sang", "sangmo
        "tai", "than", "vcd", "cochinh", "don", "hai", "luon", "can", "chinam", "ky", "hoa"}
 
 
+_NO_ARG_MUC = {"than", "vcd", "cochinh", "don", "hai", "luon"}
+
+
 def doc_dieu_kien(chu: str) -> list[tuple[str, str, list[str]]]:
     """"co:a,b menh.mot:c" → [("", "co", ["a","b"]), ("menh", "mot", ["c"])]."""
     ra = []
@@ -38,7 +41,10 @@ def doc_dieu_kien(chu: str) -> list[tuple[str, str, list[str]]]:
         noi, _, muc = ten.rpartition(".")
         if muc not in MUC or noi not in ("", "menh", "than"):
             raise ValueError(f"điều kiện lạ: {x}")
-        ra.append((noi, muc, [g for g in gt.split(",") if g]))
+        ds = [g for g in gt.split(",") if g]
+        if muc not in _NO_ARG_MUC and not ds:
+            raise ValueError(f"điều kiện thiếu đối số: {x}")
+        ra.append((noi, muc, ds))
     return ra
 
 

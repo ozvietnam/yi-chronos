@@ -1418,7 +1418,7 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
     c_transient = sum(1 for c in combos if c[6] == 1 and c[1] == 0)  # 25% khí sắc tụt do thiếu ngủ tạm thời
     c_harmony = sum(1 for c in combos if (c[0] + c[1] + c[2]) >= 2)  # 50% hài hòa >=2/3 kênh hình-khí-thần
     c_strict_all = sum(1 for c in combos if c[0] == 1 and c[1] == 1 and c[2] == 1 and c[3] == 1)  # 6.25%
-    # Bộ vân tay Galton 1892 (PUBLIC-DOMAIN, Macmillan, N = 5000 mẫu ngón tay): Arch ~325 (6.5%), Whorl ~1500 (30%), Loop ~3175 (63.5%)
+    # Bộ vân tay Galton 1892 (PUBLIC-DOMAIN, Macmillan, Table I, N = 5000 ngón tay): Arch 325 (6.5%), Loop 3375 (67.5%), Whorl 1300 (26.0%)
     sp_galton = "SP_GALTON_1892_5000"
     sp512 = "SP_NHAN_TUONG_9FACT_512"
 
@@ -1434,7 +1434,7 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         "nhan-tuong-bg-c5-tu-mi": (sp512, c_hinh_low_than_high, n512, "Ngoại lệ phá cách: Hình chưa đẹp nhưng Thần sáng"),
         "nhan-tuong-bg-c6-thanh-am": (sp512, c_ngon_hollow, n512, "Lời nói thiếu gốc sự thật và hành vi chưa nhất quán"),
         "nhan-tuong-bg-c7-khi-sac-chu-ky": (sp512, c_confound, n512, "Biến động khí sắc bị nhiễu bởi điều kiện ánh sáng/nghỉ ngơi"),
-        "nhan-tuong-cheiro-language-of-hand": (sp_galton, 1500, 5000, "Tỷ lệ vân tay xoáy (Whorl) tham chiếu nền theo corpus công khai Galton 1892"),
+        "nhan-tuong-cheiro-language-of-hand": (sp_galton, 1300, 5000, "Tỷ lệ vân tay xoáy (Whorl 26,0%) tham chiếu nền theo Bảng I Galton 1892"),
         "nhan-tuong-galton-finger-prints-1892": (sp_galton, 325, 5000, "Tỷ lệ vân cung (Arch ~6,5%) theo Galton Finger Prints (1892, PUBLIC-DOMAIN)"),
         "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan": (sp512, c_than_and_tam, n512, "Đồng thuận song tầng Thần + Tâm làm chủ Hình"),
         "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du": (sp512, c_hinh_low_than_high, n512, "Hình bất túc nhưng Thần hữu dư"),
@@ -1469,8 +1469,8 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         },
         sp_galton: {
             "sample_size": 5000,
-            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, PUBLIC-DOMAIN): Arch 325, Whorl 1500, Loop 3175.",
-            "deterministic_method": "Thống kê xuất bản 1892 (PUBLIC-DOMAIN, không có dữ liệu người sống)",
+            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, Bảng I, phạm vi công cộng): Arch 325 (6,5%), Loop 3375 (67,5%), Whorl 1300 (26,0%).",
+            "deterministic_method": "Thống kê xuất bản 1892 (phạm vi công cộng, không có dữ liệu người sống)",
         },
     }
     return meta, metrics
@@ -1667,6 +1667,7 @@ def _build_wave2_co_tich_spaces(
 
     tn_n = 365
     tn_hd = tn_tdnd = tn_pha = tn_xung = tn_jq = tn_hop = 0
+    tn_tue_duc = tn_thien_y = tn_tieu_hao = tn_quan_phu = tn_khai_be = tn_kien_pha = 0
     d0_27 = date(2027, 1, 1)
     for off in range(tn_n):
         d = d0_27 + timedelta(days=off)
@@ -1676,7 +1677,8 @@ def _build_wave2_co_tich_spaces(
         mchi = int(mg.dz)
         dcan = _STEMS[int(dg.tg)]
         dchi = _BRANCHES[int(dg.dz)]
-        kt_name = kien_tru[(int(dg.dz) - mchi) % 12]
+        diff = (int(dg.dz) - mchi) % 12
+        kt_name = kien_tru[diff]
         if kt_name in hoang_dao_5:
             tn_hd += 1
         if kt_name == "Phá":
@@ -1691,6 +1693,18 @@ def _build_wave2_co_tich_spaces(
             tn_jq += 1
         if int(dg.dz) in (6, 7, 11, 3):  # Ngọ lục hợp + Hợi/Mão/Mùi tam hợp năm Mùi
             tn_hop += 1
+        if dcan in ("Nhâm", "Đinh"):
+            tn_tue_duc += 1
+        if diff == 8:  # Thiên Y / Thiên Hỷ tam hợp sau Nguyệt Kiến & trùng Thành nhật
+            tn_thien_y += 1
+        if diff == 5:  # Nguyệt Tiểu Hào (đối xung Bế nhật)
+            tn_tieu_hao += 1
+        if dchi in ("Hợi", "Mão"):  # Quan Phù & Bạch Hổ tam hợp hai cánh năm Mùi
+            tn_quan_phu += 1
+        if diff in (10, 11):  # Cặp Khai - Bế lưu thông & tàng ẩn
+            tn_khai_be += 1
+        if diff in (0, 6):  # Cặp cực trị Kiến - Phá
+            tn_kien_pha += 1
 
     # 2. Thần Số (SP_THAN_SO_365)
     ts_n = 365
@@ -1842,13 +1856,19 @@ def _build_wave2_co_tich_spaces(
         }
     }
     pred: dict[str, tuple[str, int, int, str]] = {
-        # Trạch Nhật (6)
+        # Trạch Nhật (12 = 6 cũ + 6 Hiệp Kỷ mở rộng)
         "trach-nhat-hoang-dao-kien-tru-5-truc-cat": (sp_tn, tn_hd, tn_n, "Ngày rơi vào 5 trực cát cơ bản (Trừ/Định/Chấp/Thành/Khai) trong 365 ngày 2027"),
         "trach-nhat-thien-duc-nguyet-duc-hop-nhat": (sp_tn, tn_tdnd, tn_n, "Ngày hội Thiên Đức hoặc Nguyệt Đức quý nhân theo Chi tháng"),
         "trach-nhat-nguyet-pha-xung-lenh-thang": (sp_tn, tn_pha, tn_n, "Ngày Trực Phá xung thẳng lệnh tháng (cấm đại sự phá thổ)"),
         "trach-nhat-tue-pha-xung-nam-dinh-mui": (sp_tn, tn_xung, tn_n, "Ngày Sửu lục xung trực tiếp Thái Tuế Mùi năm 2027"),
         "trach-nhat-tu-ly-tu-tuyet-24-tiet-khi": (sp_tn, tn_jq, tn_n, "24 ngày chuyển giao Tiết Khí thiên văn trong năm"),
         "trach-nhat-tam-hop-luc-hop-tue-chi": (sp_tn, tn_hop, tn_n, "Ngày thuộc Tam Hợp Hợi–Mão–Mùi hoặc Lục Hợp Ngọ năm 2027"),
+        "trach-nhat-tue-duc-va-tue-duc-hop": (sp_tn, tn_tue_duc, tn_n, "Ngày mang Can Nhâm hoặc Đinh hợp Tuế Đức năm Đinh Mùi 2027"),
+        "trach-nhat-thien-y-nguyet-thien-hy": (sp_tn, tn_thien_y, tn_n, "Ngày Thành (hậu nhị thần tam hợp tháng kiến) chủ Thiên Y và Thiên Hỷ"),
+        "trach-nhat-tieu-hao-nguyet-be-xung": (sp_tn, tn_tieu_hao, tn_n, "Ngày Chấp trước tháng 5 ngôi — Nguyệt Tiểu Hào đối xung Bế nhật"),
+        "trach-nhat-quan-phu-bach-ho-tam-hop": (sp_tn, tn_quan_phu, tn_n, "Hai chi Hợi và Mão tạo khung tam hợp Hợi–Mão–Mùi trợ Thái Tuế Mùi"),
+        "trach-nhat-khai-be-sinh-tang-doi-luu": (sp_tn, tn_khai_be, tn_n, "Cặp trực Khai và Bế đối lưu giữa khởi mở sinh khí và đóng kín tàng thu"),
+        "trach-nhat-kien-pha-cuc-tri-hai-chieu": (sp_tn, tn_kien_pha, tn_n, "Cặp trực cực trị Kiến (trùng tháng) và Phá (đối xung tháng) năm 2027"),
         # Thần Số (8)
         "than-so-ngay-sinh-trung-duong-doi": ("SP_THAN_SO_365", ts_bday_lp, ts_n, "Tỷ lệ ngày sinh trùng khớp số Đường đời (hiếm) trên 365 ngày"),
         "than-so-dinh-cao-thu-nhat-khoi-tao": ("SP_THAN_SO_365", ts_pin1, ts_n, "Tỷ lệ Đỉnh cao 1 mang tần số 1/9/11/22 trên 365 ngày"),

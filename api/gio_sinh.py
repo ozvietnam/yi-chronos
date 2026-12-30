@@ -39,7 +39,7 @@ def _han_muc_doi_gio(caller: dict = Depends(optional_caller)) -> None:
 
 @router.get("/api/gio-sinh/doi-gio", dependencies=[Depends(_han_muc_doi_gio)])
 def gio_sinh_doi_gio(luc: str = Query(max_length=25), timezone: str = Query("Asia/Ho_Chi_Minh", max_length=40)) -> dict:
-    """Giờ trên giấy của người sinh 1943–1975 lùi mấy tiếng thì ra giờ lập lá, và có phải hỏi nơi sinh không (ADR-0040)."""
+    """Giờ trên giấy của người sinh 1943–1975 lùi mấy tiếng thì ra giờ lập lá, và có phải hỏi nơi sinh không."""
     from core import doi_gio
     try:
         dong_ho = datetime.fromisoformat(luc).replace(tzinfo=None)
