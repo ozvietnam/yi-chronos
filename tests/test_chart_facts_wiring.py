@@ -285,3 +285,23 @@ def test_pack_bat_tu_has_no_truncated_20_char_roles():
             assert len(role) != 20, f"{mono['slug']} node[{idx}] nghi cắt cụt 20 ký tự: {role!r}"
             assert len(role) <= 26, f"{mono['slug']} node[{idx}] quá dài ({len(role)}): {role!r}"
             assert not _CJK_RE.search(role), f"{mono['slug']} node[{idx}] chứa CJK: {role!r}"
+
+
+def test_pack_w4_clean_customer_copy():
+    import re
+    data = json.loads(
+        (_PACKS_DIR / "pack_w4_rule_cards_full_12_schools.json").read_text(encoding="utf-8")
+    )
+    bad_re = re.compile(r"revid=|UTF-16|\b[a-z]+_[a-z0-9_]+\b|\(\s*,|Python|holdout|\bD_4\b")
+    for card in data.get("cards") or []:
+        cid = card.get("card_id", "")
+        fields = [
+            ("primary_statement_vi", card.get("primary_statement_vi") or ""),
+            ("reversed_statement_vi", card.get("reversed_statement_vi") or ""),
+            ("why_root_vi", card.get("why_root_vi") or ""),
+        ]
+        for idx, scen in enumerate(card.get("demo_scenarios") or []):
+            fields.append((f"demo_scenarios[{idx}].label_vi", scen.get("label_vi") or ""))
+        for fname, text in fields:
+            assert not bad_re.search(text), f"{cid}.{fname} lộ từ khóa nội bộ/lỗi chữ: {text!r}"
+            assert not _CJK_RE.search(text), f"{cid}.{fname} chứa CJK: {text!r}"
