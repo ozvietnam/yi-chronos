@@ -123,7 +123,7 @@ def test_w6_all_125_linh_ky_hexagrams_and_7_luoc_le_chapters() -> None:
         encoding="utf-8"
     )
     for required in (
-        "Hình Đào",
+        "Hình Thụ",
         "Minh Thoán",
         "Minh Hào Thông Biến",
         "Minh Quái Thích Biến Thông Hào",
