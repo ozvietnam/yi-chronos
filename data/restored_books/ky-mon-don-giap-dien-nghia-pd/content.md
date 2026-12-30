@@ -24,7 +24,7 @@
 
 # Độn Giáp Diễn Nghĩa · Phần 2: Trọn Bộ *Yên Ba Điếu Tẩu Phú* (Cương Lĩnh Thực Chiến Độn Giáp)
 
-> **Vị trí trung tâm của** *Yên Ba Điếu Tẩu Phú* *(bài ca gốc đời Tống, La Thông hiệu đính đời Minh)*: Chỉ gói gọn hơn trăm câu thất ngôn mà thâu tóm toàn bộ phép an Cửu Cung, siêu thần trí nhuận, Lục Nghi Tam Kỳ, Phản Ngâm – Phục Ngâm, Tam Thắng Cung – Ngũ Bất Kích và Vượng Tướng Cửu Tinh.
+> **Vị trí trung tâm của** *Yên Ba Điếu Tẩu Phú* *(bài phú gốc đời Tống, thu nạp trong Độn Giáp Diễn Nghĩa đời Minh)*: Chỉ gói gọn hơn trăm câu thất ngôn mà thâu tóm toàn bộ phép an Cửu Cung, siêu thần trí nhuận, Lục Nghi Tam Kỳ, Phản Ngâm – Phục Ngâm, Tam Thắng Cung – Ngũ Bất Kích và Vượng Tướng Cửu Tinh.
 
 1. **Khởi bàn & Vai trò Trực Phù – Trực Sử:**
 * **Trực Phù** *(sao đứng trên Tuần Thủ Lục Giáp)* luôn gia lên **Can Giờ**; **Trực Sử** *(cửa đứng trên Tuần Thủ)* dịch chuyển theo **Chi Giờ** *(Dương thuận, Âm nghịch; cứ 10 giờ đổi 1 Tuần Thủ)*.
@@ -60,12 +60,12 @@
 
 ## II. Luật Siêu Thần · Tiếp Khí · Trí Nhuận (Điểm Chốt Lịch Pháp Của Bộ Sách)
 
-Trình Đạo Sinh nhấn mạnh **Siêu Thần Tiếp Khí** là cái khóa sống còn khiến 18 cục khớp đúng với vận động thực tế của Mặt Trời (365 ngày 5 giờ 2 khắc mỗi năm = thừa 5 giờ 2 khắc mỗi tiết khí):
+Trình Đạo Sinh nhấn mạnh **Siêu Thần Tiếp Khí** là cái khóa sống còn khiến 18 cục khớp đúng với vận động thực tế của Mặt Trời (mỗi tháng tiết khí dài **30 ngày 5 giờ 2 khắc lẻ** — lấy 30 ngày chia 6 cục, thừa **5 giờ 2 khắc** để đặt nhuận):
 
 | Thuật ngữ Lịch Pháp Kỳ Môn | Định nghĩa & Công thức xác định *Phù Đầu (Giáp · Kỷ)* | Khi nào xảy ra & ví dụ lịch sử trong *Độn Giáp Diễn Nghĩa* |
 | ---| ---| ---|
 | **Chính Thụ Kỳ** | Ngày giao Tiết Khí trùng đúng ngày Phù Đầu *Giáp / Kỷ* thuộc Tứ Trọng (*Tý Ngọ Mão Dậu*) | *Năm Vạn Lịch 27 Kỷ Hợi (1599):* ngày 17/05 đúng ngày **Giáp Tý** giờ Tý giao tiết Tiểu Thử — trùng khớp **Chính Thụ Thượng Cục**! |
-| **Siêu Thần** *(Siêu trước)* | **Phù Đầu** *(Giáp/Kỷ)* **tới TRƯỚC ngày giao Tiết Khí** (1–9 ngày) → lấy Tiết tương lai áp lên Phù Đầu | *Năm Thuần Hựu Bính Ngọ:* Lập Hạ rơi ngày 13/04 Nhâm Thân, nhưng ngày 05/04 đã là Giáp Tý (trước 9 ngày) → dùng **Siêu Lập Hạ Thượng Cục** từ 05/04. |
+| **Siêu Thần** *(Siêu trước)* | **Phù Đầu** *(Giáp/Kỷ)* **tới TRƯỚC ngày giao Tiết Khí** (1–9 ngày) → lấy Tiết tương lai áp lên Phù Đầu | *Năm Thuần Hựu năm thứ 6 Bính Ngọ:* Lập Hạ rơi ngày 13/04 Nhâm Thân, nhưng ngày 05/04 đã là Giáp Tý (trước 9 ngày) → dùng **Siêu Lập Hạ Thượng Cục** từ 05/04. |
 | **Tiếp Khí** *(Nối sau)* | **Tiết Khí đã qua trước, ngày Phù Đầu tới SAU** → bổ sung phần thừa (Chiết Bổ) của tiết trước xong mới nối Tiết mới | *Năm Vạn Lịch 24 Bính Thân (1596):* 09/01 giờ Sửu giao Lập Xuân (giờ Mậu Tý trước đó còn là Đại Hàn Hạ Cục), từ Sửu ngày 09 tới hết Hợi ngày 11 *(Bính Tý–Đinh Sửu–Mậu Dần, 35 giờ cuối Tuần Giáp Tuất)* → **mượn Lập Xuân Hạ Cục Dương 2 (Tàn Cục)**, tới 12/01 Kỷ Mão mới lên Thượng Cục, rồi ngày 22–24 Kỷ Sửu bù thêm **28 giờ** (Bổ Cục) cho tròn 60 giờ! |
 | **Trí Nhuận** *(Nhuận Kỳ)* | Khi Siêu Thần **vượt quá 9–11 ngày** — **CHỈ ĐẶT NHUẬN tại cuối tiết** *Mang Chủng (trước Hạ Chí)* hoặc *Đại Tuyết (trước Đông Chí)* | Tuyệt đối không đặt Nhuận ở Tiểu Mãn hay Tiểu Tuyết; lập lại 1 vòng **3 nguyên 15 ngày (Trí Nhuận)** ngay sau kỳ siêu 9–11 ngày *(ví dụ Vạn Lịch 29 Tân Sửu vượt 10 ngày Mang Chủng → lặp lại Mang Chủng 15 ngày để đưa Dương/Âm trở về Chính Thụ đúng Hạ Chí/Đông Chí)*. |
 
@@ -133,7 +133,7 @@ Trình Đạo Sinh nhấn mạnh **Siêu Thần Tiếp Khí** là cái khóa s�
 | **6. Đại Cách · Tiểu Cách · Hình Cách** | **Canh + Quý** = *Đại Cách* · **Canh + Nhâm** = *Tiểu Cách* · **Canh + Kỷ** = *Hình Cách* *(Thân hình Dần/Tỵ)* | *Đại Cách:* đi xa gãy trục xe, cầu người chẳng gặp; *Tiểu Cách:* tắc nghẽn chậm trễ; *Hình Cách:* hao tài thất danh, nửa đường bỏ dở. |
 | **7. Bột Cách & Tuế – Nguyệt – Nhật – Thời Cách** | **Thiên Bính** gia **Can Giờ/Can Ngày/Trực Phù** = *Bột Loạn*; **Thiên Canh** gia **Can Năm/Tháng/Ngày/Giờ** = *Tứ Cách* | Cương kỷ rối ren *(Bột)*, người trên kẻ dưới chia lìa chặn đường *(Cách)* — kỵ phát động việc mới! |
 | **8. Phục Can · Phi Can · Phục Cung · Phi Cung** | *Phục Can:* **Canh + Can Ngày** · *Phi Can:* **Can Ngày + Canh** · *Phục Cung:* **Canh + Trực Phù** · *Phi Cung:* **Trực Phù + Canh** | Tránh giao phong đối đầu: chủ khách đều tổn, tướng cầm quân gặp kẹt khó xoay chuyển. |
-| **9. Tam Kỳ Nhập Mộ & Thời Can Nhập Mộ** | **Ất vào Khôn 2** *(hoặc Càn 6)* · **Bính vào Càn 6** *(Tuất mộ Hỏa)* · **Đinh vào Cấn 8** *(Sửu mộ Âm Hỏa)* · **6 Giờ Mộ:** *Bính Tuất, Nhâm Thìn, Đinh Sửu, Quý Mùi, Mậu Tuất, Kỷ Sửu* | Khí lực bị nhốt vào kho mộ, dẫu gặp cửa lành cũng thành tối mờ trệ lại chẳng phát huy nổi công dụng. |
+| **9. Tam Kỳ Nhập Mộ & Thời Can Nhập Mộ** | **Ất vào Khôn 2** · **Bính vào Càn 6** *(Tuất mộ Hỏa)* · **Đinh vào Cấn 8** *(Sửu mộ Âm Hỏa)* · **6 Giờ Mộ:** *Bính Tuất, Nhâm Thìn, Đinh Sửu, Quý Mùi, Mậu Tuất, Kỷ Sửu* | Khí lực bị nhốt vào kho mộ, dẫu gặp cửa lành cũng thành tối mờ trệ lại chẳng phát huy nổi công dụng. |
 | **10. Phục Ngâm & Phản Ngâm** *(Tinh & Môn)* | *Phục Ngâm:* Cửu Tinh & Bát Môn đứng yên bản cung (*Bồng gia Bồng*) · *Phản Ngâm:* Tinh & Môn đối xung (*Bồng gia Anh, Sinh gia Tử*) | *Phục Ngâm* ứ trệ tang phục chỉ hợp thu liễm tài vật cũ; *Phản Ngâm* xáo trộn lật úp bất thành (*chỉ hợp giải tán việc xấu cũ hoặc cứu tế kho bãi*). |
 | **11. Thiên Võng Tứ Trương & Lục Mậu–Canh–Tân Thời** | **Thiên Quý** lâm cung 1–4 *(lưới thấp còn lối thoát ở Mão/Mùi/Dậu)* trái ngược cung 6–9 *(lưới giăng cao phủ đầu cấm tiến)* | Gặp giờ Mậu thì khoáng đạt xuất hành vạn dặm; giờ Kỷ hợp việc kín; **giờ Canh** *(Thiên Ngục)* và **giờ Tân** kỵ khởi hành va chạm pháp luật. |
 

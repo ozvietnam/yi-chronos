@@ -1,7 +1,7 @@
 {
   "book_id": "ky-mon-don-giap-dien-nghia-pd",
   "title_vi": "Độn Giáp Diễn Nghĩa Toàn Tập — Trình Đạo Sinh (Khâm Định Tứ Khố Toàn Thư · Kỳ Môn Độn Giáp)",
-  "title_orig": "欽定四庫全書 · 遁甲演義 (卷一至卷四) & 煙波釣叟歌",
+  "title_orig": "欽定四庫全書 · 遁甲演義 (卷一至卷四) & 烟波釣叟賦",
   "author": "Trình Đạo Sinh soạn (Minh)",
   "subject_id": "ky_mon_thai_at",
   "public_domain": true,
@@ -14,7 +14,7 @@
     1,
     10
   ],
-  "bytes_utf8": 40513,
+  "bytes_utf8": 40594,
   "language": "vi",
   "notes_vi": "Bản phục dựng học thuật trọn 4 quyển Khâm Định Tứ Khố Toàn Thư Độn Giáp Diễn Nghĩa (kèm Yên Ba Điếu Tẩu Phú, Hoàng Đế Âm Phù Kinh, Thần Cơ Phú): nguồn gốc 4.320 về 18 cục, Niên-Nguyệt-Nhật-Thời Kỳ Môn, Siêu Thần Tiếp Khí Trí Nhuận, Tam Độn & Ngũ Giả, 11+ Hung Cách, 9 Tinh Khắc Ứng, Tam Kỳ Hỷ Nộ Bát Quái, Cô Hư Đồ & Đẩu Cương."
 }

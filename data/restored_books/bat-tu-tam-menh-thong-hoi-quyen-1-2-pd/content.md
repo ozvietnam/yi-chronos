@@ -132,7 +132,7 @@
 | **2. Ất Mộc** *(Âm — Mềm)* | **Cây Hoa Tươi Có Rễ** *(Hoạt Mộc)*: Sợ Canh Kim chặt phá; cực ưa đất ẩm **Kỷ Thổ** cùng sương mưa **Quý Thủy** nuôi cành lá, gặp mặt trời **Bính** nở rộ! | **Sinh tại Ngọ · Tử tại Hợi** (*Nước trôi rễ trơ*). Kinh nói: *Thủy phiếm mộc phù* *(nước tràn trôi bật rễ)*. |
 | **3. Bính Hỏa** *(Dương)* | **Mặt Trời Rực Rỡ:** Lửa lò đúc Cứng (*sinh từ Dần = gỗ khô phát hỏa*); rọi sáng sáu cõi, không ngại nước hồ tĩnh *nhưng sợ Mộc rậm ướt ám tối*. | **Sinh tại Dần · Tử tại Dậu** (*Mặt trời lặn phương Tây*). Kinh nói: *Hỏa vô Tây hướng*. |
 | **4. Đinh Hỏa** *(Âm)* | **Ánh Sao & Đèn Dầu:** Nhờ tim dầu **Ất Mộc** thắp sáng ban đêm, tinh luyện được cả **Canh Kim ngoan cố**; ban ngày mặt trời lên thì ánh đèn mờ tắt. | **Sinh tại Dậu · Tử tại Dần** (*Trời rạng sao lặn*). Kinh nói: *Hỏa minh tắc diệt*. |
-| **5. Mậu Thổ** *(Dương)* | **Núi Cao Tường Thành:** Dày nặng chịu lực nhờ **Bính Hỏa** nướng khô bền chắc; cần gốc rễ tứ quý giữ sông biển, tối kỵ Kim nhiều làm rỗng lở! | **Sinh tại Dần** *(hoặc Thân)* **· Tử tại Dậu** (*Kim hao khí đất*). Kinh nói: *Thổ hư tắc băng*. |
+| **5. Mậu Thổ** *(Dương)* | **Núi Cao Tường Thành:** Dày nặng chịu lực nhờ **Bính Hỏa** nướng khô bền chắc; cần gốc rễ tứ quý giữ sông biển, tối kỵ Kim nhiều làm rỗng lở! | **Sinh tại Dần · Tử tại Dậu** (*Kim hao khí đất*). Kinh nói: *Thổ hư tắc băng*. |
 | **6. Kỷ Thổ** *(Âm)* | **Đất Ruộng Vườn Phì Nhiêu:** Đóng vai trò **môi giới trung tâm** điều hòa cả Bốn Mùa; ưa ánh ấm **Đinh Hỏa** và cần *hình xung hữu dụng* để cày xới sinh mùa màng, sợ Hỏa cháy nứt! | **Sinh tại Dậu · Tử tại Dần** (*Hỏa nóng làm nứt đất*). Kinh nói: *Hỏa táo thổ liệt*. |
 | **7. Canh Kim** *(Dương)* | **Quặng Sắt & Binh Khí Cứng:** Nhờ đất **Mậu** nung trong lò **Tỵ** mới đúc thành chuông vạc; rơi xuống nước lạnh mùa Đông chẳng phát tiếng vang! | **Sinh tại Tỵ · Tử tại Tý** (*Vàng chìm đáy nước*). Kinh nói: *Kim trầm thủy để*. |
 | **8. Tân Kim** *(Âm)* | **Châu Ngọc & Sương Bạc:** Chất nhu nhuận ôn hòa, ưa **Tý Thủy** rửa sạch bùn cát cho ngọc sáng ngời; kỵ đất dày **Mậu** vùi lấp và lửa gắt làm hư hỏng! | **Sinh tại Tý · Tử tại Tỵ** (*Đất dày vùi lấp ngọc*). Kinh nói: *Thổ trọng kim mai*. |
@@ -177,7 +177,7 @@
 
 Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Giữa** *(Trường Sinh / Mộ Khố)* — **Khí Cuối** *(Bản Chủ chính)* trong 30 ngày của tháng. Vạn Dân Anh ghi song song hai bảng chuẩn *(360 ngày/năm = Giáp Bính Canh Nhâm mỗi Can 35 ngày, Ất Đinh Tân Quý mỗi Can 35 ngày, Mậu Kỷ cộng 50 ngày)* và lời bình sắc bén của **Túy Tỉnh Tử** *(phản bác việc cắt chia vụn nát mất 72 ngày/mùa, nhấn mạnh bản khí chính của Nguyệt Đề chiếm chủ lực, chỉ phân độ nông sâu sơ–trung–mạt!)*:
 
-| Tháng / Chi | Bảng Cổ Truyền *(Tam Mệnh — 30 ngày)* | Bảng *Ngọc Tỉnh Áo Kinh* *(30 ngày)* | Ghi chú thực chiến |
+| Tháng / Chi | Bảng Cổ Truyền *(Tam Mệnh — 30 ngày)* | Bảng *Ngọc Tỉnh Áo Kinh* *(ghi theo nguyên văn)* | Ghi chú thực chiến |
 | ---| ---| ---| ---|
 | **Giêng · Dần** | Mậu 5 · Bính 5 · Giáp 20 | **Kỷ** 7 · Bính 5 · Giáp 18 | Giữa lập xuân có Kỷ dư khí Sửu và trường sinh Bính–Mậu. |
 | **Hai · Mão** | Giáp 7 · Ất 23 | Ất 18 · Giáp 9 · **Quý 3** | Mão hoàn toàn thuần Mộc, cuối tháng hơi rướn dư khí Thủy/Mộc. |
@@ -189,7 +189,7 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 | **Tám · Dậu** | Canh 7 · Tân 23 | Tân 20 · Canh 7 · **Đinh 5** | Thuần Kim Thu phân rất sạch *(bảng Ngọc Tỉnh ghi Đinh 5 ngày, giữ đúng nguyên văn)*. |
 | **Chín · Tuất** | Tân 7 · **Bính** 5 · Mậu 18 | Mậu 18 · Tân 7 · Đinh 5 | Tân Kim dư khí Thu, Bính Hỏa mộ, Mậu Thổ thu tàng. |
 | **Mười · Hợi** | Mậu 5 · Giáp 5 · Nhâm 20 | Nhâm 18 · Giáp 5 · Mậu 7 | Giáp Mộc trường sinh nơi Hợi, Nhâm Thủy giữ lệnh Lập Đông. |
-| **Mười Một · Tý** | Nhâm 7 · Quý 23 | Quý 18 · Nhâm 5 · **Tân 7** | Đông Chí âm cực sinh một Dương, Thủy thanh triệt để. |
+| **Mười Một · Tý** | Nhâm 7 · Quý 23 | Quý 18 · Nhâm 5 · **Tân 3** | Đông Chí âm cực sinh một Dương, Thủy thanh triệt để *(nguyên văn ghi Tân 3 ngày)*. |
 | **Chạp · Sửu** | Quý 7 · Canh 5 · Kỷ 18 | Kỷ 18 · Quý 7 · Tân 5 | Dư khí Quý Thủy, Canh/Tân Kim khố, Kỷ Thổ dưỡng xuân! |
 
 ## II. Bí Mật Thiên Văn Của 100 Khắc & Vì Sao 4 Cục Tam Hợp Hợp Với Nhau
@@ -227,7 +227,7 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 * **Bốn Trụ Chia Quyền:** Năm là **Bản / Gốc** *(Tổ Phụ)*, Tháng là **Miêu / Đề Cương** *(Phụ Mẫu · Vận Nguyên)*, Ngày là **Hoa / Chủ** *(Thân · Vợ/Chồng)*, Giờ là **Quả / Phụ** *(Tử Tôn · Đế Tòa kết cục)*. Năm thắng Ngày nhiều âm đức tổ tiên; Ngày thắng Năm tự lập công danh; Giờ đưa vượng tụ về hay giải cứu cho tháng năm gọi là **Tứ Vị Tập Phúc Ư Đế Tòa**!
 3. **Thai Nguyên** *(Lý Thuyết 300 Ngày & Kiểm Chứng Thực Tế)* **& Cách An Mệnh Cung Chuẩn:**
 * **Thai Nguyên:** Thử lại thuyết *300 ngày (10 tháng cũ)* đối chiếu thực tế *(Vạn Dân Anh dẫn chuyện Đô Hiến Đỗ Chửng, Ngô Uyên Dĩnh tiên sinh và Tống Văn Hiến công [Tống Liêm] đều sinh 7 tháng!)* — cho nên Thai Nguyên là tham chiếu phụ, nếu bị hình xung phá nặng mới lo vất vả sớm.
-* **Phép An Mệnh Cung:** Đặt **Tháng Sinh** lên cung **Tý** đi **nghịch** tới đúng Tháng sinh dừng lại; tiếp lấy **Giờ Sinh** đặt ngay lên chỗ đó rồi đếm **thuận** tới chữ **Mão** — chính cung có chữ **Mão** là **Mệnh Cung** *(xem Ngũ Hổ Độn ghép Thiên Can Mệnh Cung thành 1 trụ bổ sung soi 3 phương cát hung!)*.
+* **Phép An Mệnh Cung:** Đặt **tháng Giêng** lên cung **Tý** đi **nghịch** tới đúng Tháng sinh dừng lại; tiếp lấy **Giờ Sinh** đặt ngay lên chỗ đó rồi đếm **thuận** tới chữ **Mão** — chính cung có chữ **Mão** là **Mệnh Cung** *(xem Ngũ Hổ Độn ghép Thiên Can Mệnh Cung thành 1 trụ bổ sung soi 3 phương cát hung!)*.
 
 ---
 
