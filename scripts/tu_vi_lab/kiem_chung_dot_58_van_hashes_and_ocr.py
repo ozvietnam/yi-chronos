@@ -24,7 +24,7 @@ from engine.tu_vi.cross_school import sua_chu_in_sai
 OUT_JSON = ROOT / "docs" / "nghien-cuu-tu-vi" / "so-lieu-dot-58-van-hash-ocr.json"
 
 
-def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
+def _audit_van_table(conn: sqlite3.Connection, rel_path: str, runtime_contract: str) -> dict:
     raw = json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
     yd: dict[str, dict] = raw["y"]
     ids = [int(k) for k in yd]
@@ -41,7 +41,8 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
             found[str(aid)] = (sq or "", fv, book, pg)
 
     missing = sorted(int(k) for k in yd if k not in found)
-    drifts = []
+    raw_drifts = []
+    post_drifts = []
     fv_counts: Counter[str] = Counter()
     fv_neg1_books: Counter[str] = Counter()
     fv_zero_books: Counter[str] = Counter()
@@ -59,29 +60,44 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
             fv_neg1_books[book] += 1
         elif fv == 0:
             fv_zero_books[book] += 1
+        stored = rec.get("van")
         live_van = van_tay(sq)
-        if live_van != rec.get("van"):
-            fixed_sq = sua_chu_in_sai({
-                "atom_id": int(k),
-                "book_corpus_id": book,
-                "source_quote": sq,
-            })["source_quote"]
-            fixed_van = van_tay(fixed_sq)
-            drifts.append({
+        fixed_sq = sua_chu_in_sai({
+            "atom_id": int(k),
+            "book_corpus_id": book,
+            "source_quote": sq,
+        })["source_quote"]
+        fixed_van = van_tay(fixed_sq)
+        if live_van != stored:
+            raw_drifts.append({
                 "atom_id": int(k),
                 "book": book,
                 "page": pg,
                 "founder_verified": fv,
                 "ve": rec.get("ve"),
-                "stored_van": rec.get("van"),
+                "stored_van": stored,
                 "raw_live_van": live_van,
                 "post_sua_chu_in_sai_van": fixed_van,
-                "matches_after_sua_chu_in_sai": (fixed_van == rec.get("van")),
+                "matches_after_sua_chu_in_sai": (fixed_van == stored),
                 "has_nhan_cung": ("nhân cung" in sq.lower()),
             })
+        if fixed_van != stored:
+            post_drifts.append({
+                "atom_id": int(k),
+                "book": book,
+                "page": pg,
+                "founder_verified": fv,
+                "ve": rec.get("ve"),
+                "stored_van": stored,
+                "raw_live_van": live_van,
+                "post_sua_chu_in_sai_van": fixed_van,
+                "matches_raw": (live_van == stored),
+            })
 
+    runtime_mismatch_count = len(post_drifts) if runtime_contract == "post_sua_chu_in_sai" else len(raw_drifts)
     return {
         "file": rel_path,
+        "runtime_contract": runtime_contract,
         "total_rows": len(yd),
         "found_in_wiki": len(found),
         "missing_ids": missing,
@@ -89,9 +105,11 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
         "founder_verified_counts": dict(sorted(fv_counts.items())),
         "fv_neg1_by_book": dict(fv_neg1_books.most_common()),
         "fv_zero_by_book": dict(fv_zero_books.most_common()),
-        "raw_van_mismatch_count": len(drifts),
-        "runtime_van_mismatch_count": sum(1 for d in drifts if not d["matches_after_sua_chu_in_sai"]),
-        "van_mismatches": drifts,
+        "raw_van_mismatch_count": len(raw_drifts),
+        "post_sua_chu_in_sai_mismatch_count": len(post_drifts),
+        "runtime_van_mismatch_count": runtime_mismatch_count,
+        "van_mismatches": raw_drifts,
+        "post_sua_chu_in_sai_mismatches": post_drifts,
     }
 
 
@@ -141,8 +159,11 @@ def main() -> int:
     if wdb.exists():
         conn = sqlite3.connect(f"file:{wdb}?mode=ro", uri=True)
         try:
-            for rel in ("data/tu_vi/nhan_cau_sach.json", "data/tu_vi/y_mo_cua.json"):
-                van_tables[rel] = _audit_van_table(conn, rel)
+            for rel, contract in (
+                ("data/tu_vi/nhan_cau_sach.json", "post_sua_chu_in_sai"),
+                ("data/tu_vi/y_mo_cua.json", "raw"),
+            ):
+                van_tables[rel] = _audit_van_table(conn, rel, contract)
         finally:
             conn.close()
     else:
@@ -158,7 +179,13 @@ def main() -> int:
     }
     OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for rel, info in van_tables.items():
-        print(f"{rel}: {info['found_in_wiki']}/{info['total_rows']} | raw_mismatch={info['raw_van_mismatch_count']} | runtime_mismatch={info['runtime_van_mismatch_count']} | fv={info['founder_verified_counts']}")
+        print(
+            f"{rel} [{info['runtime_contract']}]: {info['found_in_wiki']}/{info['total_rows']} "
+            f"| raw_mismatch={info['raw_van_mismatch_count']} "
+            f"| post_mismatch={info['post_sua_chu_in_sai_mismatch_count']} "
+            f"| runtime_mismatch={info['runtime_van_mismatch_count']} "
+            f"| fv={info['founder_verified_counts']}"
+        )
     ocr = report["ocr_cung_phu_the"]
     print(f"OCR cung Phụ Thê (re.I): {ocr['total_line_hits']} lines ({ocr['total_occurrences']} occ) across {len(ocr['files'])} files: {ocr['files']}")
     try:

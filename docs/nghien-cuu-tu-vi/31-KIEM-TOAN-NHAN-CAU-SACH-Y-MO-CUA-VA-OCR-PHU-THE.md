@@ -6,10 +6,10 @@ Nghiên cứu **Đợt 58** của **Viện Tử Vi Thực Chứng & Tự Điển
 
 ## 1. Tổng quan đối chiếu dấu vân (`van`) với `wiki.sqlite3` (chỉ-đọc)
 
-| Tệp dữ liệu | Số mục | Tìm thấy trong kho | Thiếu ID | Lệch thô (`raw`) | Lệch chạy thật *(sau `sua_chu_in_sai`)* | Phân bố `founder_verified` |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `data/tu_vi/y_mo_cua.json` *(nền `main`)* | `411` | **`411 / 411`** | `0` | **`0`** | **`0`** | `fv=1: 411` (`100%`) |
-| `data/tu_vi/nhan_cau_sach.json` | `3.047` | **`3.047 / 3.047`** | `0` | `9` | **`0`** | `fv=1: 2.379` (`78,08%`) · `fv=0: 617` (`20,25%`) · **`fv=-1: 51` (`1,67%`)** |
+| Tệp dữ liệu | Số mục | Tìm thấy | Hợp đồng băm chạy thật | Lệch thô (`raw`) | Lệch sau `sua_chu_in_sai` | Lệch chạy thật | Phân bố `founder_verified` |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| `data/tu_vi/y_mo_cua.json` *(nền `main`)* | `411` | **`411 / 411`** | `raw` *(`cung_sao_mapping.py:104`)* | **`0`** | `1` *(tham chiếu `1045654`)* | **`0`** | `fv=1: 411` (`100%`) |
+| `data/tu_vi/nhan_cau_sach.json` | `3.047` | **`3.047 / 3.047`** | `post_sua_chu_in_sai` *(`doc_cung.py:106`)* | `9` | **`3`** | **`3`** | `fv=1: 2.379` (`78,08%`) · `fv=0: 617` (`20,25%`) · **`fv=-1: 51` (`1,67%`)** |
 
 - **`nhan_cau_sach.json` phân bố nhãn `ve`:** `nguoi: 2.758`, `nghe: 163`, `phu: 126`.
 - **`51` mục `founder_verified = -1`** (đã đánh dấu loại) nằm trọn **`51 / 51`** trong cuốn `tu-vi-dau-so-toan-thu-zh` (bộ lọc đọc cung cần tiếp tục chặn theo `founder_verified = 1` trước khi gọi `nhan()`).
@@ -17,11 +17,9 @@ Nghiên cứu **Đợt 58** của **Viện Tử Vi Thực Chứng & Tự Điển
 
 ---
 
-## 2. Xác minh `9` dòng lệch thô trong `nhan_cau_sach.json`: **`9 / 9` khớp hoàn toàn khi chạy thật**
+## 2. Phân tách đầy đủ `9` lệch thô và `3` lệch chạy thật ở `nhan_cau_sach.json`
 
-Toàn bộ **`9`** dòng lệch `van` so với văn bản thô trong `wiki.sqlite3` (`3941–3946, 4055, 4062, 4064`) đều thuộc cuốn `tu-vi-dau-so-toan-thu-vu-tai-luc` (`p63–p64, p74–p75`), đều có `founder_verified = 1`, và **`9 / 9`** đều chứa `"nhân cung"` (bản chữ Hán in `闲宫`, tức *nhàn cung*).
-
-Khi đi qua đường chạy thật (`engine/tu_vi/cross_school.py:127` gọi `sua_chu_in_sai()` trước khi `engine/tinh_hoa/doc_cung.py:106` gọi `nhan()`), **`9 / 9` dòng đều khớp chính xác từng mã SHA-1 (`runtime_van_mismatch_count = 0`)**:
+Toàn bộ **`9`** dòng lệch `van` so với văn bản thô trong `wiki.sqlite3` (`3941–3946, 4055, 4062, 4064`) đều thuộc cuốn `tu-vi-dau-so-toan-thu-vu-tai-luc` (`p63–p64, p74–p75`), đều có `founder_verified = 1`, và **`9 / 9`** đều chứa `"nhân cung"` (bản chữ Hán in `闲宫`, tức *nhàn cung*). Khi đi qua đường chạy thật (`engine/tu_vi/cross_school.py:127` gọi `sua_chu_in_sai()` trước khi `engine/tinh_hoa/doc_cung.py:106` gọi `nhan()`), **`9 / 9` dòng này đều khớp chính xác từng mã SHA-1** — vì vậy **không được** ghi đè `9` mã `van` đó bằng băm thô.
 
 | `atom_id` | Trang | `ve` | `stored_van` | `raw_live_van` | `post_sua_chu_in_sai_van` | Khớp chạy thật? |
 | ---: | ---: | --- | --- | --- | --- | --- |
@@ -35,7 +33,15 @@ Khi đi qua đường chạy thật (`engine/tu_vi/cross_school.py:127` gọi `s
 | `4062` | `75` | `nguoi` | `8b053c069e` | `7ff585ae90` | `8b053c069e` | **Khớp** |
 | `4064` | `75` | `nguoi` | `c34a558202` | `8e55699ba2` | `c34a558202` | **Khớp** |
 
-**Kết luận bác bỏ báo động giả:** `nhan_cau_sach.json` **không bị lệch nhãn khi chạy thật** (`3.047 / 3.047 = 100,00%` khớp qua `sua_chu_in_sai()`), chỉ khác hợp đồng so với `y_mo_cua.json` *(tệp `y_mo_cua.json` băm văn bản thô trước `sua_chu_in_sai()`, còn `nhan_cau_sach.json` băm văn bản sau `sua_chu_in_sai()`)*. **Không được** ghi đè `9` mã `van` trong `nhan_cau_sach.json` bằng băm thô, vì làm vậy sẽ gây hỏng ngược đường chạy thật!
+Tuy nhiên, khi quét `sua_chu_in_sai()` trên toàn bộ **`3.047`** dòng, phát hiện **`3` dòng khớp thô nhưng lệch sau `sua_chu_in_sai()`** (`runtime_van_mismatch_count = 3`, tất cả thuộc `tu-vi-ham-so` do `sua_cung.py` sửa tên cung):
+
+| `atom_id` | Trang | `ve` | `stored_van` (= `raw_live_van`) | `post_sua_chu_in_sai_van` | Ghi chú |
+| ---: | ---: | --- | --- | --- | --- |
+| `5834` | `140` | `nguoi` | `7f859a0a73` | `f81aae0d21` | Lệch băm chạy thật; hiện `ve = "nguoi"` nên chưa làm rơi nhãn |
+| `5903` | `176` | `nguoi` | `935319186d` | `0cac6c9c3c` | Lệch băm chạy thật; hiện `ve = "nguoi"` nên chưa làm rơi nhãn |
+| `17760` | `211` | `nguoi` | `b312fa4fd5` | `8c2fd9774e` | Lệch băm chạy thật; hiện `ve = "nguoi"` nên chưa làm rơi nhãn |
+
+- *(Tham chiếu ở `y_mo_cua.json`: hợp đồng nạp thật của `cung_sao_mapping.py:104` băm văn bản thô nên `runtime_van_mismatch_count = 0`; chỉ có `1` dòng đổi băm nếu chạy thử `sua_chu_in_sai()` là `atom_id = 1045654`, tr. `669`, `stored = raw = 638b4bb2b7`, `post = 93865705f7`.)*
 
 ---
 

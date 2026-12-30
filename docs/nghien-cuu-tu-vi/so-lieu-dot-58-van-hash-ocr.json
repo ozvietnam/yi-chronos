@@ -3,6 +3,7 @@
   "van_tables": {
     "data/tu_vi/nhan_cau_sach.json": {
       "file": "data/tu_vi/nhan_cau_sach.json",
+      "runtime_contract": "post_sua_chu_in_sai",
       "total_rows": 3047,
       "found_in_wiki": 3047,
       "missing_ids": [],
@@ -29,7 +30,8 @@
         "tu-vi-huy-tuan-tiktok": 1
       },
       "raw_van_mismatch_count": 9,
-      "runtime_van_mismatch_count": 0,
+      "post_sua_chu_in_sai_mismatch_count": 3,
+      "runtime_van_mismatch_count": 3,
       "van_mismatches": [
         {
           "atom_id": 3941,
@@ -139,10 +141,46 @@
           "matches_after_sua_chu_in_sai": true,
           "has_nhan_cung": true
         }
+      ],
+      "post_sua_chu_in_sai_mismatches": [
+        {
+          "atom_id": 5834,
+          "book": "tu-vi-ham-so",
+          "page": 140,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "7f859a0a73",
+          "raw_live_van": "7f859a0a73",
+          "post_sua_chu_in_sai_van": "f81aae0d21",
+          "matches_raw": true
+        },
+        {
+          "atom_id": 5903,
+          "book": "tu-vi-ham-so",
+          "page": 176,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "935319186d",
+          "raw_live_van": "935319186d",
+          "post_sua_chu_in_sai_van": "0cac6c9c3c",
+          "matches_raw": true
+        },
+        {
+          "atom_id": 17760,
+          "book": "tu-vi-ham-so",
+          "page": 211,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "b312fa4fd5",
+          "raw_live_van": "b312fa4fd5",
+          "post_sua_chu_in_sai_van": "8c2fd9774e",
+          "matches_raw": true
+        }
       ]
     },
     "data/tu_vi/y_mo_cua.json": {
       "file": "data/tu_vi/y_mo_cua.json",
+      "runtime_contract": "raw",
       "total_rows": 411,
       "found_in_wiki": 411,
       "missing_ids": [],
@@ -153,8 +191,22 @@
       "fv_neg1_by_book": {},
       "fv_zero_by_book": {},
       "raw_van_mismatch_count": 0,
+      "post_sua_chu_in_sai_mismatch_count": 1,
       "runtime_van_mismatch_count": 0,
-      "van_mismatches": []
+      "van_mismatches": [],
+      "post_sua_chu_in_sai_mismatches": [
+        {
+          "atom_id": 1045654,
+          "book": "trung-chau-tu-vi-dau-so-2",
+          "page": 669,
+          "founder_verified": 1,
+          "ve": null,
+          "stored_van": "638b4bb2b7",
+          "raw_live_van": "638b4bb2b7",
+          "post_sua_chu_in_sai_van": "93865705f7",
+          "matches_raw": true
+        }
+      ]
     }
   },
   "ocr_cung_phu_the": {
