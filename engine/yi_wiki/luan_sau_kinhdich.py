@@ -394,27 +394,37 @@ _PUBLIC_DESCRIPTION_OVERRIDES: dict[int, str] = {
     36: 'Quẻ Minh Di 明夷 — ánh sáng bị che khuất. Khôn trên Ly dưới là mặt trời lặn vào đất: "lợi gian trinh", giữ chính đạo trong gian khó.',
 }
 
+_KEEP_CLASSICAL_HEADING_RE = re.compile(
+    r"^(?:Lời\s+(?:Kinh|Tượng|Thoán)|Trình\s+Di|Chu\s+Hy|Tóm\s+cốt|6\s+[Hh]ào|Hào\s+)",
+    re.I,
+)
 _DROP_SECTION_HEADING_RE = re.compile(
     r"(?:^|\b)(?:Cross-ref|Bookflow|YI-CHRONOS|Iron\s+Rule|Mai\s+Hoa\s+Sage\s+SOUL|"
-    r"User\s*\+\s*YI-CHRONOS|Engine\s+(?:vs|output|cảnh\s+báo|có\s+quyền|tech\s+debt|lesson))",
+    r"User\s*\+\s*YI-CHRONOS|Engine\s+(?:vs|output|cảnh\s+báo|có\s+quyền|tech\s+debt|lesson|debug))",
     re.I,
 )
 _INTERNAL_LINE_RE = re.compile(
     r"(?:Bookflow|YI-CHRONOS|Iron\s+Rule|Cross-ref|engine/[a-z0-9_./]+|"
-    r"\bEngine\s+(?:lesson|output|external_omen|phe_menh_sau|cảnh\s+báo|vs\s+Engine|tech\s+debt|có\s+quyền)|"
-    r"\bengine\s+(?:interpret\.py|sage|tu_vi|bat_tu|ha_lac|ky_mon|mai_hoa|luc_hao)\b|"
+    r"\bEngine\s+(?:lesson|output|external_omen|phe_menh_sau|cảnh\s+báo|vs\s+Engine|tech\s+debt|có\s+quyền|debug|architecture)|"
+    r"\bengine\s+(?:interpret\.py|sage|tu_vi|bat_tu|ha_lac|ky_mon|mai_hoa|luc_hao|LLM)\b|"
     r"Anh\s*\+\s*em|Anh\s+chọn|Q3\s+v\d|yi_lexicon|ho_warning|phe_menh_sau|"
     r"external_omen|interpret\.py|safety_check\.py|filler\s+rác|"
     r"\bMaster-Apprentice\b|\bPrivacy\s+paradigm\b|\brefactor\s+paradigm\b|"
-    r"\bSoul\s+refactor\b|\bSAGE\b|\brouting_key\b)",
+    r"\bSoul\s+refactor\b|\bSAGE\b|\brouting_key\b|"
+    r"privacy\s+incident|audit\s+privacy|Privacy:\s+thông\s+báo|blame-free\s+postmortem|"
+    r"PR\s+approved|ticket\s+linked|hot\s+feature|pre-prod\s+check|double-test|"
+    r"layout-aware\s+OCR|retry-loop|fix\s+root\s+cause|LLM\s+output|Trị\s+bug|"
+    r"Áp\s+dụng\s+debug|Áp\s+dụng\s+listener)",
     re.I,
 )
 
 
 def _clean_public_phrase(text: str) -> str:
     s = str(text or "")
+    s = re.sub(r"\s*[-—–]\s*gốc\s+Iron\s+Rule\s*#[0-9/#,\s]+", "", s, flags=re.I)
     s = re.sub(r"\s*\((?:gốc|theo)\s+Iron\s+Rule\s*#[0-9/#,\s]+\)", "", s, flags=re.I)
     s = re.sub(r"\bIron\s+Rule\s*#[0-9/#,\s]+", "nguyên tắc đọc đồng dạng", s, flags=re.I)
+    s = re.sub(r"([—–-]\s*(?:Trình Di|Chu Hy))\s+paradigm\b", r"\1", s, flags=re.I)
     s = re.sub(r"\bparadigm\b", "nguyên tắc", s, flags=re.I)
     s = re.sub(r"\brefactor\b", "chỉnh lý", s, flags=re.I)
     s = re.sub(r"\bMaster-Apprentice\b", "đạo thầy trò", s, flags=re.I)
@@ -471,11 +481,11 @@ def _clean_public_hexagram_markdown(body: str) -> str:
                 skip_level = 0
             if skip_level:
                 continue
-            if _DROP_SECTION_HEADING_RE.search(title):
+            if _DROP_SECTION_HEADING_RE.search(title) and not _KEEP_CLASSICAL_HEADING_RE.search(title):
                 skip_level = lvl
                 continue
-            clean_title = _clean_public_phrase(re.sub(r"\s*[-—–]\s*nguyên tắc\s+.*$", "", title, flags=re.I))
-            # Nếu tiêu đề giữ lại sạch (VD: "## Lời Thoán — paradigm giao thoa" -> "## Lời Thoán")
+            clean_title = _clean_public_phrase(title)
+            clean_title = re.sub(r"\s*[-—–]\s*nguyên tắc\s+.*$", "", clean_title, flags=re.I).strip()
             out.append(f"{m_hdr.group(1)} {clean_title or title}")
             continue
 
@@ -491,7 +501,16 @@ def _clean_public_hexagram_markdown(body: str) -> str:
 
         if _INTERNAL_LINE_RE.search(raw_line):
             # Giữ câu sạch cùng dòng nếu là câu bình có dính chú thích ngắn cuối dòng
-            parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", raw_line.strip()) if p.strip()]
+            raw_s = raw_line.strip()
+            if re.search(r"[-—–]\s*như\s+privacy\s+incident.*$", raw_s, flags=re.I):
+                cleaned_s = re.sub(r"\s*[-—–]\s*như\s+privacy\s+incident[^.]*\.?", ".", raw_s, flags=re.I)
+                parts_c = [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned_s) if p.strip()]
+                kept_c = [_clean_public_phrase(p) for p in parts_c if not _INTERNAL_LINE_RE.search(p)]
+                if kept_c:
+                    prefix = raw_line[: len(raw_line) - len(raw_line.lstrip())]
+                    out.append(prefix + " ".join(kept_c))
+                continue
+            parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", raw_s) if p.strip()]
             kept = [_clean_public_phrase(p) for p in parts if not _INTERNAL_LINE_RE.search(p)]
             if kept and not raw_line.lstrip().startswith(("- **Gốc", "* **Gốc", "> **")):
                 prefix = raw_line[: len(raw_line) - len(raw_line.lstrip())]

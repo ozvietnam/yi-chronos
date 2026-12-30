@@ -22,7 +22,11 @@ _LEAK_RE = re.compile(
     r"\bEngine\s+(?:lesson|output|external_omen|phe_menh_sau|cảnh\s+báo|vs\s+Engine|tech\s+debt|có\s+quyền)|"
     r"\bengine\s+(?:interpret\.py|sage)\b|Anh\s*\+\s*em|Anh\s+chọn|Q3\s+v\d|"
     r"yi_lexicon|ho_warning|phe_menh_sau|external_omen|interpret\.py|safety_check\.py|"
-    r"filler\s+rác|Master-Apprentice|Privacy\s+paradigm|mot-viec-bom-mot-lan)",
+    r"filler\s+rác|Master-Apprentice|Privacy\s+paradigm|mot-viec-bom-mot-lan|"
+    r"privacy\s+incident|audit\s+privacy|blame-free\s+postmortem|PR\s+approved|"
+    r"ticket\s+linked|hot\s+feature|pre-prod\s+check|double-test|layout-aware\s+OCR|"
+    r"retry-loop|fix\s+root\s+cause|LLM\s+output|Trị\s+bug|Engine\s+debug|"
+    r"engine\s+architecture|Trình\s+Di\s+nguyên\s+tắc|—\s+nguyên\s+tắc\s+(?:giao thoa|thiên hạ|CỐT))",
     re.I,
 )
 
@@ -68,6 +72,11 @@ def test_graph_preserves_crossref_edges_and_vue_clean() -> None:
     g = build_hexagram_graph()
     assert len(g["nodes"]) == 64
     assert len(g["edges"]) >= 120
+
+    # Đảm bảo không cắt mất Kinh văn cổ điển (Quẻ 38 Khuê phải giữ Lời Tượng)
+    khue = get_hexagram("38")
+    assert khue is not None
+    assert "象曰" in khue["body_markdown"] and "đồng mà khác" in khue["body_markdown"]
 
     browser = (_ROOT / "client/webapp/src/components/wiki/KinhDichBrowser.vue").read_text(encoding="utf-8")
     assert "Khóa định tuyến" not in browser
