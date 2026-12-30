@@ -133,3 +133,50 @@ def test_search_passages_hybrid_rrf_path_cleans_and_skips_empty() -> None:
     assert out[0]["passage_id"] == 12
     assert "paradigm" not in out[0]["raw_text"].lower()
     assert "— Chu Hy" in out[0]["raw_text"]
+
+
+def test_filter_public_concepts_cleans_9190_and_ocr_tags() -> None:
+    from engine.yi_wiki.store import filter_public_concepts
+
+    items = [
+        {
+            "concept_id": 9190,
+            "canonical_vi": "Phương Đồ Quẻ-Vận (key đọc bảng)",
+            "vi": "Phương Đồ Quẻ-Vận (key đọc bảng)",
+            "short_note": (
+                "Bảng phối 64 quẻ. "
+                "Bảng đầy đủ là HÌNH — trích cho engine v2 phải render qwen-VL. "
+                "Công thức sinh số: ×12,×30 luân phiên (tr.235)."
+            ),
+            "thuan_viet_giai": (
+                "Bảng vuông xếp 64 quẻ. "
+                "Bảng đầy đủ là HÌNH — engine v2 phải render bằng qwen-VL mới đọc trọn."
+            ),
+            "first_seen_corpus": "hoang-cuc-kinh-the-thuong",
+        },
+        {
+            "concept_id": 5747,
+            "canonical_vi": "Ngang Kim thư",
+            "short_note": "Loại thư tịch cổ bàn về ngũ hành.",
+            "tags_json": '["tu_vi", "ngũ-hành", "ocr-nghi"]',
+            "first_seen_corpus": "tuvidauso-zh-q1q3q4",
+        },
+        {
+            "concept_id": 8003,
+            "canonical_vi": "Tang",
+            "short_note": "Không rõ, có thể là sai chính tả?",
+            "thuan_viet_giai": "Mục bị mờ nghĩa, nhiều khả năng do lỗi nhập liệu/OCR. Chưa đủ căn cứ.",
+            "first_seen_corpus": "mai-hoa-dich-so-q1q2",
+        },
+    ]
+    out = filter_public_concepts(items)
+    assert len(out) == 3
+    c9190, c5747, c8003 = out
+    assert "(key đọc bảng)" not in c9190["canonical_vi"]
+    assert "(key đọc bảng)" not in c9190["vi"]
+    assert "engine v2" not in c9190["short_note"].lower()
+    assert "qwen-vl" not in c9190["short_note"].lower()
+    assert "×12,×30" in c9190["short_note"]
+    assert "engine v2" not in c9190["thuan_viet_giai"].lower()
+    assert "ocr-nghi" not in c5747["tags_json"]
+    assert "nhập liệu/ocr" not in c8003["thuan_viet_giai"].lower()

@@ -226,12 +226,19 @@ _STRICT_DEV_TRIGGERS = (
     "commit message",
     "founder_",
     "engine/",
+    "engine v1",
+    "engine v2",
+    "engine v3",
+    "qwen-vl",
+    "ocr-nghi",
+    "nhập liệu/ocr",
     "yi-chronos",
     "chủ đề catalog",
     "project lexicon",
     "paradigm",
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
@@ -390,6 +397,9 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         if not is_public_wiki_concept(item):
             continue
         copy = dict(item)
+        for title_field in ("canonical_vi", "vi"):
+            if title_field in copy and isinstance(copy[title_field], str):
+                copy[title_field] = _PAREN_KEY_DOC_BANG_RE.sub("", copy[title_field]).strip()
         had_primary = False
         cleaned_empty = False
         for field in ("short_note", "note"):
