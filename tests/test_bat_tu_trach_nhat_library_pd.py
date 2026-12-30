@@ -1,13 +1,41 @@
 # -*- coding: utf-8 -*-
-"""Verify Bat Tu & Trach Nhat Tet 2027 PD editions are live on web Library with export-pdf."""
+"""Verify Bat Tu & Trach Nhat Tet 2027 PD editions are live on web Library with clean content & PDF export."""
 from __future__ import annotations
 
-import pytest
+import re
+from pathlib import Path
 
+import pytest
+from fastapi.testclient import TestClient
+
+from api.main import app
 from engine.yi_library import restored_books
 
+_ROOT = Path(__file__).resolve().parents[1]
+_DEV_LEAK_RE = re.compile(
+    r"```|agy/|origin/main|PR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
+    r"|ADR-\d+|Zero-PII|0-LLM|TIER_C|Iron Rule|EXIT=0|Kính gửi|Ý nghĩa cho CEO|Đợt 11 — Hạng Mục"
+)
 
-def test_bat_tu_and_trach_nhat_live_on_library_with_pdf_export() -> None:
+
+def _check_markdown_tables(text: str, bid: str) -> None:
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines) - 1:
+        if lines[i].lstrip().startswith("|") and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
+            expected_cols = lines[i].strip().strip("|").count("|") + 1
+            j = i + 2
+            while j < len(lines) and lines[j].lstrip().startswith("|"):
+                cols = lines[j].strip().strip("|").count("|") + 1
+                assert cols == expected_cols, (bid, j + 1, expected_cols, cols, lines[j])
+                j += 1
+            i = j
+        else:
+            i += 1
+
+
+def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
+    client = TestClient(app)
     books = {b["book_id"]: b for b in restored_books.list_books()}
     expected = {
         "bat-tu-thuc-chung-tong-hop": "bat_tu",
@@ -21,19 +49,28 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_pdf_export() -> None:
         assert b["source_license_spdx"] == "PUBLIC-DOMAIN"
         assert b["maturity_rung"] == "NAC_4_XUAT_BAN"
 
-        rendered = restored_books.render_restored_book_pdf(bid)
-        assert rendered is not None, bid
-        pdf_bytes, filename = rendered
-        assert pdf_bytes.startswith(b"%PDF-"), bid
-        assert len(pdf_bytes) > 20_000, (bid, len(pdf_bytes))
-        assert filename == f"yi-chronos-{bid}.pdf"
+        md_text = (_ROOT / "data/restored_books" / bid / "content.md").read_text(encoding="utf-8")
+        leak = _DEV_LEAK_RE.search(md_text)
+        assert leak is None, (bid, leak.group(0))
+        _check_markdown_tables(md_text, bid)
+
+        r_content = client.get(f"/api/library/restored-books/{bid}/content")
+        assert r_content.status_code == 200, bid
+        r_pdf = client.get(f"/api/library/restored-books/{bid}/export-pdf")
+        assert r_pdf.status_code == 200, bid
+        assert r_pdf.content.startswith(b"%PDF-"), bid
+        assert len(r_pdf.content) > 20_000, (bid, len(r_pdf.content))
 
         fitz = pytest.importorskip("fitz")
-        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
         file_uris = [
             l.get("uri")
             for p in doc
             for l in p.get_links()
             if str(l.get("uri") or "").startswith("file://")
         ]
+        last_resort = [
+            f[3] for p in doc for f in p.get_fonts() if "LastResort" in str(f[3])
+        ]
         assert file_uris == [], (bid, file_uris[:5])
+        assert last_resort == [], (bid, last_resort[:5])
