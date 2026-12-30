@@ -115,7 +115,8 @@ COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
-COPY data/published/nhan-tuong-*.pdf data/published/balliett-philosophy-of-numbers-v2.0.pdf data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf ./embedded_data/published/
+COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/
+COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf ./embedded_data/published/
 
 # Copy Vue dist from stage 1
 COPY --from=webapp-builder /build/dist ./client/webapp/dist
