@@ -34,7 +34,7 @@ beforeEach(() => {
     if (String(url).startsWith("/api/phong-thuy/trach-nhat")) {
       return okJson({
         days: 14, hoang_dao_rate: 0.5, flagged_ky_rate: 0.357,
-        epistemic_note: "Hiệp Kỷ Biện Phương Thư PUBLIC-DOMAIN.",
+        epistemic_note: "Hiệp Kỷ Biện Phương Thư phạm vi công cộng.",
         items: [{
           date: "2026-12-29", lunar: { label: "21/11" },
           can_chi: { day: "Canh Thìn" }, tiet_khi: { latest: "Đông Chí" },
@@ -42,6 +42,46 @@ beforeEach(() => {
           nhi_thap_bat_tu: { ten_day_du: "Giác Mộc Giao" },
           flags_ky: [], summary_label: "Thuận lợi (tham khảo)",
         }],
+      });
+    }
+    if (String(url).startsWith("/api/phong-thuy/tet-xuat-hanh")) {
+      return okJson({
+        date: "2027-02-06", lunar: { label: "01/01" },
+        can_chi: { day: "Bính Thìn", year: "Đinh Mùi" },
+        purpose_label_vi: "Xuất hành đầu xuân", label_vi: "Thuận lợi",
+        purpose_note_vi: "Giữ nhịp gọn gàng.",
+        truc: { ten: "Mãn", hop: "Khai trương nhỏ" },
+        hoang_hac: { ten: "Kim Quỹ", is_hoang_dao: true },
+        flags_ky: [],
+        owner_compatibility: { ghi_chu: "Không xung chi năm sinh 1988 (Mậu Thìn)." },
+        directions: {
+          hy_than: "Tây Nam", tai_than: "Chính Đông",
+          hac_than: { in_heaven: false, direction_vi: "Chính Đông", gua_vi: "Chấn" },
+          hac_than_overlap_note_vi: "Hạc Thần đóng cùng phương Chính Đông với Tài Thần.",
+        },
+        auspicious_hours: [
+          { branch: "Thìn", time_range: "07:00–08:59", than: "Thanh Long" },
+        ],
+        base_rate_note: "Giờ Hoàng Đạo luôn 6/12 = 50%.",
+      });
+    }
+    if (String(url).startsWith("/api/phong-thuy/xong-dat")) {
+      return okJson({
+        target_year: 2027, target_can_chi: "Đinh Mùi", host_year: 1988,
+        host: { can_chi: "Mậu Thìn", nap_am: "Đại Lâm Mộc" },
+        clean_no_clash_count: 46, total_evaluated: 56,
+        base_rate_3600: {
+          total_pairs: 3600,
+          no_clash: { pct: 84.03 },
+          bands: { uu_tien_cao: { pct: 15.22 } },
+        },
+        top_guests: [{
+          guest_year: 1983,
+          guest: { can_chi: "Quý Hợi", nap_am: "Đại Hải Thủy" },
+          total_score: 7, band: "uu_tien_cao",
+          reasons: ["Thiên can hợp chủ nhà (Quý–Mậu)"],
+        }],
+        disclaimer_vi: "Gợi ý văn hóa dân gian tham khảo.",
       });
     }
     return okJson({});
@@ -84,4 +124,35 @@ it("chuyển tab Trạch Nhật Hiệp Kỷ hiển thị bảng ngày và tỷ l
   expect(host.textContent).toContain("50,0%");
   expect(host.textContent).toContain("Thanh Long");
   expect(host.textContent).toContain("Giác Mộc Giao");
+});
+
+it("chuyển tab Xuất Hành Tết 2027 hiển thị Hỷ/Tài/Hạc Thần và giờ Hoàng Đạo", async () => {
+  await mountPanel();
+  host.querySelectorAll(".pt-tab")[2].click();
+  await flush();
+  expect(host.querySelectorAll('[role="tab"]')[2].getAttribute("aria-selected")).toBe("true");
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  expect(calls[0][0]).toContain("/api/phong-thuy/tet-xuat-hanh");
+  expect(calls[0][0]).toContain("target_date=2027-02-06");
+  expect(host.textContent).toContain("Bính Thìn");
+  expect(host.textContent).toContain("Tây Nam");
+  expect(host.textContent).toContain("Hạc Thần");
+  expect(host.textContent).toContain("07:00–08:59");
+});
+
+it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ lệ nền 3.600 cặp", async () => {
+  await mountPanel();
+  host.querySelectorAll(".pt-tab")[3].click();
+  await flush();
+  expect(host.querySelectorAll('[role="tab"]')[3].getAttribute("aria-selected")).toBe("true");
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  expect(calls[0][0]).toContain("/api/phong-thuy/xong-dat");
+  expect(calls[0][0]).toContain("include_base_rate=true");
+  expect(host.querySelectorAll(".pt-xd-row").length).toBe(1);
+  expect(host.textContent).toContain("1983");
+  expect(host.textContent).toContain("Đại Hải Thủy");
+  expect(host.textContent).toContain("84,03%");
+  expect(host.textContent).toContain("15,22%");
 });

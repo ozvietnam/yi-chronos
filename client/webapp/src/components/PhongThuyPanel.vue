@@ -25,10 +25,33 @@ const tnForm = ref({
   birth_year: 1988,
 });
 
+const tetForm = ref({
+  target_date: "2027-02-06",
+  purpose: "xuat_hanh",
+  birth_year: 1988,
+});
+
+const xdForm = ref({
+  host_year: 1988,
+  target_year: 2027,
+  min_guest_year: 1955,
+  max_guest_year: 2010,
+  top_k: 8,
+});
+
 const dtResult = ref(null);
 const tnResult = ref(null);
+const tetResult = ref(null);
+const xdResult = ref(null);
 const loading = ref(false);
 const error = ref("");
+
+const bandLabelVi = (band) => ({
+  uu_tien_cao: "Ưu tiên cao",
+  kha_hoa: "Khá hòa hợp",
+  trung_binh_hoac_luu_y: "Trung bình / lưu ý",
+  nen_tranh_xung: "Nên tránh xung",
+}[band] || band);
 
 const compassAngleStyle = computed(() => ({
   transform: `rotate(${Number(form.value.facing_deg) || 0}deg)`,
@@ -88,6 +111,53 @@ async function runTrachNhat() {
     loading.value = false;
   }
 }
+
+async function runTetXuatHanh() {
+  loading.value = true;
+  error.value = "";
+  try {
+    const qs = new URLSearchParams({
+      target_date: tetForm.value.target_date,
+      purpose: tetForm.value.purpose,
+    });
+    if (tetForm.value.birth_year) qs.set("birth_year", String(tetForm.value.birth_year));
+    const r = await fetch(`/api/phong-thuy/tet-xuat-hanh?${qs.toString()}`);
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      throw new Error(loiDeHieu(r.status, body.detail));
+    }
+    tetResult.value = await r.json();
+  } catch (e) {
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function runXongDat() {
+  loading.value = true;
+  error.value = "";
+  try {
+    const qs = new URLSearchParams({
+      host_year: String(xdForm.value.host_year),
+      target_year: String(xdForm.value.target_year),
+      min_guest_year: String(xdForm.value.min_guest_year),
+      max_guest_year: String(xdForm.value.max_guest_year),
+      top_k: String(xdForm.value.top_k),
+      include_base_rate: "true",
+    });
+    const r = await fetch(`/api/phong-thuy/xong-dat?${qs.toString()}`);
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      throw new Error(loiDeHieu(r.status, body.detail));
+    }
+    xdResult.value = await r.json();
+  } catch (e) {
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    loading.value = false;
+  }
+}
 </script>
 
 <template>
@@ -118,6 +188,26 @@ async function runTrachNhat() {
           @click="activeTab = 'trach_nhat'"
         >
           Trạch Nhật Hiệp Kỷ
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === 'tet_xuat_hanh'"
+          class="pt-tab"
+          :class="{ active: activeTab === 'tet_xuat_hanh' }"
+          @click="activeTab = 'tet_xuat_hanh'"
+        >
+          Xuất Hành Tết 2027
+        </button>
+        <button
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === 'xong_dat'"
+          class="pt-tab"
+          :class="{ active: activeTab === 'xong_dat' }"
+          @click="activeTab = 'xong_dat'"
+        >
+          Xông Đất Tết 2027
         </button>
       </div>
     </header>
@@ -238,7 +328,7 @@ async function runTrachNhat() {
     </div>
 
     <!-- TAB 2: TRẠCH NHẬT -->
-    <div v-else class="pt-body">
+    <div v-else-if="activeTab === 'trach_nhat'" class="pt-body">
       <div class="pt-form-grid">
         <label>
           Ngày bắt đầu
@@ -294,6 +384,140 @@ async function runTrachNhat() {
         <p class="pt-muted">{{ tnResult.epistemic_note }}</p>
       </div>
     </div>
+
+    <!-- TAB 3: XUẤT HÀNH / KHAI TRƯƠNG / MỞ HÀNG TẾT 2027 -->
+    <div v-else-if="activeTab === 'tet_xuat_hanh'" class="pt-body">
+      <div class="pt-form-grid">
+        <label>
+          Ngày cần xem (mặc định Mùng 1 Tết 2027)
+          <input v-model="tetForm.target_date" type="date" />
+        </label>
+        <label>
+          Mục đích đầu xuân
+          <select v-model="tetForm.purpose">
+            <option value="xuat_hanh">Xuất hành đầu xuân</option>
+            <option value="khai_truong">Khai trương</option>
+            <option value="mo_hang">Mở hàng</option>
+          </select>
+        </label>
+        <label>
+          Năm sinh đối chiếu (tuỳ chọn)
+          <input v-model.number="tetForm.birth_year" type="number" min="1900" max="2100" />
+        </label>
+      </div>
+      <div class="pt-actions">
+        <button type="button" class="pt-btn-primary" :disabled="loading" @click="runTetXuatHanh">
+          {{ loading ? "Đang tính..." : "Xem ngày Xuất Hành / Khai Trương" }}
+        </button>
+      </div>
+
+      <div v-if="tetResult" class="pt-results">
+        <p class="pt-reconcile">
+          <strong>{{ tetResult.date }}</strong> (Âm {{ tetResult.lunar.label }} ·
+          {{ tetResult.can_chi.day }}, năm {{ tetResult.can_chi.year }}) —
+          {{ tetResult.purpose_label_vi }}: <strong>{{ tetResult.label_vi }}</strong>.
+          <span v-if="tetResult.owner_compatibility?.ghi_chu"> {{ tetResult.owner_compatibility.ghi_chu }}</span>
+        </p>
+        <div class="pt-grid-3">
+          <article class="pt-card">
+            <h3>Trực &amp; Hoàng / Hắc Đạo</h3>
+            <p>Trực <strong>{{ tetResult.truc.ten }}</strong> · <span :class="tetResult.hoang_hac.is_hoang_dao ? 'pt-good' : 'pt-muted'">{{ tetResult.hoang_hac.ten }}</span></p>
+            <p class="pt-muted">Hợp: {{ tetResult.truc.hop }}</p>
+            <p v-if="tetResult.flags_ky?.length" class="pt-cell-flags">Lưu ý: {{ tetResult.flags_ky.join(", ") }}</p>
+            <p v-else class="pt-muted">{{ tetResult.purpose_note_vi }}</p>
+          </article>
+          <article class="pt-card">
+            <h3>Phương hướng đầu xuân</h3>
+            <ul>
+              <li>Hỷ Thần: <strong>{{ tetResult.directions.hy_than }}</strong></li>
+              <li>Tài Thần: <strong>{{ tetResult.directions.tai_than }}</strong></li>
+              <li v-if="tetResult.directions.hac_than">
+                Hạc Thần: <strong>{{ tetResult.directions.hac_than.in_heaven ? "Trên trời (bình hòa)" : `${tetResult.directions.hac_than.direction_vi} (${tetResult.directions.hac_than.gua_vi})` }}</strong>
+              </li>
+            </ul>
+            <p v-if="tetResult.directions.hac_than_overlap_note_vi" class="pt-muted">{{ tetResult.directions.hac_than_overlap_note_vi }}</p>
+          </article>
+          <article class="pt-card">
+            <h3>Giờ Hoàng Đạo ({{ tetResult.auspicious_hours?.length || 0 }} khung)</h3>
+            <ul>
+              <li v-for="hr in tetResult.auspicious_hours" :key="hr.branch">
+                Giờ <strong>{{ hr.branch }}</strong> ({{ hr.time_range }}) — {{ hr.than }}
+              </li>
+            </ul>
+          </article>
+        </div>
+        <p class="pt-muted">{{ tetResult.base_rate_note }}</p>
+      </div>
+    </div>
+
+    <!-- TAB 4: XÔNG ĐẤT TẾT 2027 -->
+    <div v-else class="pt-body">
+      <div class="pt-form-grid">
+        <label>
+          Năm sinh gia chủ
+          <input v-model.number="xdForm.host_year" type="number" min="1900" max="2100" />
+        </label>
+        <label>
+          Năm Tết cần xem
+          <input v-model.number="xdForm.target_year" type="number" min="1900" max="2100" />
+        </label>
+        <label>
+          Từ năm sinh khách
+          <input v-model.number="xdForm.min_guest_year" type="number" min="1900" max="2100" />
+        </label>
+        <label>
+          Đến năm sinh khách
+          <input v-model.number="xdForm.max_guest_year" type="number" min="1900" max="2100" />
+        </label>
+        <label>
+          Số tuổi gợi ý (top K)
+          <input v-model.number="xdForm.top_k" type="number" min="1" max="30" />
+        </label>
+      </div>
+      <div class="pt-actions">
+        <button type="button" class="pt-btn-primary" :disabled="loading" @click="runXongDat">
+          {{ loading ? "Đang tính..." : "Gợi ý tuổi Xông Đất" }}
+        </button>
+      </div>
+
+      <div v-if="xdResult" class="pt-results">
+        <p class="pt-reconcile">
+          Gia chủ <strong>{{ xdResult.host_year }} ({{ xdResult.host.can_chi }} · {{ xdResult.host.nap_am }})</strong>
+          xem Tết <strong>{{ xdResult.target_year }} ({{ xdResult.target_can_chi }})</strong>:
+          có <strong>{{ xdResult.clean_no_clash_count }} / {{ xdResult.total_evaluated }}</strong> năm khách không lục xung.
+          <template v-if="xdResult.base_rate_3600">
+            Tỷ lệ nền toàn bộ {{ xdResult.base_rate_3600.total_pairs }} cặp Hoa Giáp:
+            không xung {{ fmtNum(xdResult.base_rate_3600.no_clash.pct, 2) }}% ·
+            ưu tiên cao {{ fmtNum(xdResult.base_rate_3600.bands.uu_tien_cao.pct, 2) }}%.
+          </template>
+        </p>
+        <div class="pt-table-wrap">
+          <table class="pt-table">
+            <thead>
+              <tr>
+                <th>Năm khách</th>
+                <th>Can Chi</th>
+                <th>Nạp Âm</th>
+                <th>Điểm</th>
+                <th>Phân nhóm</th>
+                <th>Cơ sở đối chiếu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="g in xdResult.top_guests" :key="g.guest_year" class="pt-xd-row">
+                <td><strong>{{ g.guest_year }}</strong></td>
+                <td>{{ g.guest.can_chi }}</td>
+                <td>{{ g.guest.nap_am }}</td>
+                <td class="pt-good">{{ g.total_score }}</td>
+                <td>{{ bandLabelVi(g.band) }}</td>
+                <td>{{ (g.reasons || []).join("; ") }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pt-muted">{{ xdResult.disclaimer_vi || "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ để tham khảo chọn người vui vẻ, hòa hợp đầu năm — không phải phán định tốt/xấu tuyệt đối." }}</p>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -316,6 +540,7 @@ async function runTrachNhat() {
 }
 .pt-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
 }
