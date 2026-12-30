@@ -19,7 +19,7 @@ Trong một quẻ Lục Nhâm: **Nhật Can (Ngày)** chủ về **Ta, Bề Trê
 | **Thần Vượng trên Nhật & Thần** | *Tĩnh tắc vi Lộc, động tao võng* | Gặp Vượng Thần yên tĩnh là hưởng lộc; nhưng nếu động mạnh hóa tham lam dễ vướng lưới pháp luật. |
 | **Loạn Thủ Cách** *(Thần dưới khắc trên / Thần xâm Nhật)* | *Nhật vãng lâm Thần tao hạ khắc; Thần lai lâm Nhật hựu khắc Nhật* | Cha con anh em bất hòa, dưới phạm trên, đối phương đem chuyện tới cửa quấy nhiễu. |
 | **Chuế Tế Cách** *(Khế hợp đổi ngôi)* | *Nhật lâm Thần thượng khứ thụ sinh; Thần lâm Nhật thượng lai sinh Nhật* | Trên hạ nhường nhau, được đối phương bao dung giúp đỡ; nếu Nhật khắc Thần thì tốn công nhưng **đoạt được tài**, còn Thần lâm Nhật bị Nhật khắc → bề trên được tài, bề dưới lo. |
-| **Lộc Mã, Đức Thần, Lục Hợp & Khắc Mộ** | *Quý nhân thừa Lộc Mã; Lục Hợp kỵ giải tán* | Lộc Mã trên Nhật chủ thăng quan, trên Thần chủ dời nhà; gặp Mộ trên Nhật Thần như mây mù u ám *(nhất là Ám Quỷ Mộ)*; Tuần Không hóa hư ảo không thật; Mão Dậu chủ cách trở; Khôi Cương Tỵ–Hổ báo tổn thương gãy đổ. |
+| **Lộc Mã, Đức Thần, Lục Hợp & Khắc Mộ** | *Quý nhân thừa Lộc Mã; Lục Hợp kỵ giải tán* | Lộc Mã trên Nhật chủ thăng quan, trên Thần chủ dời nhà; gặp Mộ trên Nhật Thần như mây mù u ám *(nhất là Ám Quỷ Mộ)*; Tuần Không hóa hư ảo không thật; Mão Dậu chủ cách trở; Khôi Cương Xà–Hổ báo tổn thương gãy đổ. |
 
 ## II. Phát Dụng (Sơ Truyền) & Chân Tam Quang — Chân Ngũ Tinh
 
@@ -66,7 +66,7 @@ Toàn bộ diễn biến của một quẻ Lục Nhâm xoay quanh **12 Thiên T�
 > *Bói việc trăm điều chẳng dời quá một khắc: Tam Truyền (3), Nhật & Thần (2), Hành Niên & Bản Mệnh (2), Thái Tuế, Lai Phương, Chính Thời — đủ **10 chỗ**, nhưng cốt lõi nhất là **6 chỗ**: Nhật Thượng, Tam Truyền, Bản Mệnh, Hành Niên.*
 
 1. **Dần – Hợi hội hợp:** Nổi gió sinh bệnh tật *(nhất là hợp Bạch Hổ vượng khắc Nhật không cứu)*.
-2. **Dần – Thần (Dần + Mộ / Câu Trần – Chu Tước):** Dễ vướng lao tù công văn kiện tụng.
+2. **Dần – Thìn (Dần + Mộ / Câu Trần – Chu Tước):** Dễ vướng lao tù công văn kiện tụng.
 3. **Tý – Mão giao hình** *(cùng Huyền Vũ)*: Trộm cắp mất tài sản.
 4. **Dịch Mã gặp Hợi – Tỵ:** Lên đường xuất ngoại bôn ba ngã ba đường; *Huyền Vũ + Mã + Đinh Thần:* lấy tài phương xa.
 5. **Sửu – Ngọ tương hại:** Nguyền rủa khẩu thiệt thị phi *(thêm Chu Tước càng ứng)*.
@@ -140,10 +140,9 @@ Bộ **Chiếu Đảm Bí Quyết Tập** gom những cặp thơ lục – thấ
 | **Mẫu Truyền Tử & Dụng Không Phục Hồi** | *Mẹ truyền cho Con* như ngày Mộc dùng Ngọ làm Đứa Con chế Kim Quỷ → biến lo thành an. Khóa Tuần Không nhưng Trung Mạt quay trở lại gốc Nhật Thần → việc bỏ dở cũ bất ngờ khởi lại! |
 | **Thiên Khuynh Tây Bắc – Địa Hãm Đông Nam** | *Tây Bắc (Hợi) Trời nghiêng, Đông Nam (Tỵ) Đất lở* — đến Trời Đất còn chẳng tròn đầy nơi Tỵ Hợi, huống chi con người! Gặp Tỵ–Hợi làm dụng thì **cầu 3 chỉ được 2** (*trọng cầu khinh đắc*). |
 | **Quý Nhân – Văn Thư – Kiện Tụng** | Truyền gồm cả Quý Nhân Ngày–Đêm + Thiên Đức lợi cầu kiến quan quý; Chu Tước lâm Tiểu Cát (*Phi Vọng*) có tin bay tới; Câu Trần vào Thiên Địa Ngục (*Ngục + La Võng*) tất bị giam cầm; Hổ đứt chân / Long gãy cành hao tài tổn sức. |
-| **Đoạt Tài – Ẩn Ám – Giao Duyên** | Huyền Vũ cùng Đạo Thần mất cắp; Thái Hậu + Lục Hợp vào **Tư Môn (Mão Dậu)** dễ lộ chuyện tư tình; **Đạo nhập Thanh Long** trong tin vui có kẻ rình trộm; **Tử Thần trên Đức Thần** sửa mộ phần, **Sinh Khí trên Mộ** mua sửa nhà đất. |
+| **Đoạt Tài – Ẩn Ám – Giao Duyên** | Huyền Vũ cùng Đạo Thần mất cắp; Thiên Hậu + Lục Hợp vào **Tư Môn (Mão Dậu)** dễ lộ chuyện tư tình; **Đạo nhập Thanh Long** trong tin vui có kẻ rình trộm; **Tử Thần trên Đức Thần** sửa mộ phần, **Sinh Khí trên Mộ** mua sửa nhà đất. |
 
-* **Hai câu kết về Độ Sâu Chiếu Đảm:**
-* *Vong thần bất tích dữ nhật đồng; nhật thượng âm dương phi thuộc kỷ:* Âm dương trên Nhật không chỉ nói riêng bản thân ta mà còn là môi trường đối ngoại của ta; Âm dương trên Thần chẳng chỉ nói đối tác mà còn chỉ toàn bộ gia trạch nội bộ.
+* **Khép phần** *Chiếu Đảm Bí Quyết*: *Quan Lược cầm hình tác quỷ thừa Hổ Câu Chu chủ tù câu tụng* — bốn lớp Dụng–Thần–Tướng–Cục đã nắm rõ thì một quẻ định xong việc thật chẳng sai.
 
 ---
 
@@ -162,7 +161,7 @@ Bộ **Chiếu Đảm Bí Quyết Tập** gom những cặp thơ lục – thấ
 2. **Thuận Đạo và Thất Lễ:**
 * Sơ Truyền sinh Trung – Mạt *(như Mộc sinh Hỏa)* là **Mẹ truyền Con (Thuận Đạo)**— việc êm thấm trôi chảy. Sơ Truyền là Con mà Mạt Truyền lại là Mẹ *(như Thủy khởi đầu, Kim kết thúc)* là **Thất Lễ** — trái tự nhiên, phải làm vòng vèo trì trệ.
 3. **Thất Thần Chuyên Cứu Mọi Quẻ Hung** *(Thất Thần Sung Cứu)*:
-* **Nhật Đức · Chi Đức · Sinh Khí · Kỳ Thần · Thiên Đức · Giải Thần · Lục Nghi** — hễ một trong bảy thần này đóng ở **Nhật, Hành Niên hay Mạt Truyền** thì quẻ dữ dần đứng lại, quẻ lành thêm phúc!
+* **Nhật Đức · Chi Đức · Sinh Khí · Kỳ Thần · Thiên Đức · Giải Thần · Lục Nghi** — hễ một trong bảy thần này đóng ở **Nhật, Hành Niên hay Mạt Truyền** thì *Hung quẻ ngộ chi hung tiệm chỉ, cát quẻ ngộ chi cát khánh đa; Nhật thượng âm dương phi thuộc kỷ, Thần thượng âm dương phỉ vị tha* *(quẻ dữ dần đứng lại, quẻ lành thêm phúc; Âm Dương trên Nhật chẳng chỉ riêng mình, Âm Dương trên Thần chẳng chỉ riêng người)*!
 4. **Cương Nhật — Nhu Nhật & Phối Âm Dương:**
 * **Ngày Dương** *(Cương Nhật)*: Hạ tặc thượng chỉ lo nội bộ nữ giới; Thượng khắc hạ chỉ lo bên ngoài nam giới. **Ngày Âm** *(Nhu Nhật)*: luận đảo ngược lại!
 * **Thiên Bàn / Địa Bàn:** Nhật khắc Thần hoặc Thần khắc Tướng → cát hung phát ra từ **trong nhà (Nội)**; Tướng khắc Thần hoặc Thần khắc Nhật → cát hung kéo từ **bên ngoài (Ngoại)** tới.
@@ -212,7 +211,7 @@ Bài ca **Ngọc Thành Ca** *(Thánh pháp chớ truyền vội)* tóm trọn t
 | **Phi Họa Sát** | Xuân Thân · Hạ Dần · Thu Tỵ · Đông Hợi | Kỵ động thổ, nhập khẩu người, mưu việc mới; giữ nếp cũ mới lành. |
 | **Kim Thần** *(Phá Toái)*&**Tứ Sát** | *Kim Thần:* Mạnh = Dậu, Trọng = Tỵ, Quý = Sửu · *Tứ Sát:* Hợi Mão Mùi ở Tuất, Tỵ Dậu Sửu ở Thìn, Thân Tý Thìn ở Mùi, Dần Ngọ Tuất ở Sửu | Gặp Hung Tướng lâm Niên Mệnh – Dụng dễ gãy đổ vỡ hỏng việc cực nhanh. |
 | **Huyết Chi & Huyết Kỵ** | *Huyết Chi:* Giêng Sửu thuận 12 Chi · *Huyết Kỵ:* Giêng Sửu, Hai Mùi, Ba Dần, Tư Thân, Năm Mão, Sáu Dậu, Bảy Thìn, Tám Tuất, Chín Tỵ, Mười Hợi, Mười Một Ngọ, Chạp Tý | Phối Bạch Hổ tam hình lâm Nhật Mệnh phòng tai nạn đổ máu phẫu thuật. |
-| **Hình Vong Sát & Mê Hoặc** | *Mê Hoặc:* Giêng Sửu nghịch tứ quý; *Hình Vong:* Giêng Tuất thuận tới Tỵ Mão | Mê hoặc thì đầu biết đuôi quên; Hình Vong gặp Câu Hổ dễ án pháp. |
+| **Hình Vong Sát & Mê Hoặc** | *Mê Hoặc:* Giêng Sửu nghịch tứ quý; *Hình Vong:* Giêng–Tư Tuất Hợi Tý Sửu, Năm–Sáu Thân Dậu, Bảy–Mười Thìn Tỵ Ngọ Mùi, Mười Một–Chạp Dần Mão | Mê hoặc thì đầu biết đuôi quên; Hình Vong gặp Câu Hổ dễ án pháp. |
 | **Phi Hồn & Tang Phách** | *Phi Hồn:* Giêng Hợi thuận 12 Chi · *Tang Phách:* Giêng Mùi nghịch tứ quý | Phối Hung Tướng lâm Nhật Mệnh phát dụng rất kỵ bệnh nặng suy kiệt. |
 
 ---
@@ -228,7 +227,7 @@ Bài **Tâm Ấn Phú** đi sâu từng lớp từ *Nguyệt Tướng*, *Thái T
 * **Nguyệt Tướng:** Là **Phúc Đức Thần duy nhất**, trừ tà giải ách, biến hung thành bình, hỷ sự tất thành — Bản Mệnh gặp được càng chân xác. *Tiến 1 cung thì mừng, lùi 1 cung giữ thân không tai.*
 * **Thái Tuế & Tuế Phá:** Tuế lâm Bản Mệnh bậc quân tử thăng quan, thường dân e cửa công; *Tuế tiền ngũ thần là Tuế Trạch Quân, Tuế hậu ngũ thần là Tuế Mộ Thần*. Tuế Phá chồng Nguyệt Phá mọi tài vật dễ trống rỗng trừ khi được Cát Tướng cứu.
 * **Nhật & Mệnh** *(Nhật Khắc Mệnh và Mệnh Khắc Nhật)*: Nhật thượng thần khắc Mệnh thượng thần trái ngược hẳn với thường lệ — lại là **tin mừng cầu Tài** *(Nhật thắng Mệnh thì Ta đắc tài)*; còn Mệnh thượng thần khắc ngược Nhật là bất lợi không thuận!
-* **Cao Vị & Cứu Giải:** Canh ngày Đinh sợ Dụng Tý *(Hao Thỉ)*, nhưng hễ **trên Đinh có Thiên Cương (Thìn)** đứng che thì hóa vui không lo.
+* **Diêu Khắc & Cứu Giải:** Ngày Đinh sợ Dụng Tý *(Hao Thỉ)*, nhưng hễ **trên Đinh có Thiên Cương (Thìn)** đứng che thì hóa vui không lo.
 
 ## II. Biến Hóa Của Các Địa Chi Trong *Tâm Ấn Phú* *(11 Mục Chi Nguyên Bản Tứ Khố)*
 
@@ -282,7 +281,7 @@ Bài **Tâm Ấn Phú** đi sâu từng lớp từ *Nguyệt Tướng*, *Thái T
 
 # Khâm Định Lục Nhâm Đại Toàn · Phần 10 (Quyển 4): Quát Nang Phú, Vân Tiêu Phú & Tam Tài Phú
 
-Quyển 4 là đỉnh cao văn học thực hành Lục Nhâm với ba bài đại phú lưu truyền ngàn đời: **Quát Nang Phú** *(tóm gọn mọi bí quyết vào trong túi)*, **Vân Tiêu Phú** *(chiêm biến hóa trên mây)* và **Tam Tài Phú** *(Tam Tài Bốn Vị hợp xem)*.
+Bước sang Quyển 4, *Lục Nhâm Đại Toàn* hội tụ đỉnh cao văn học thực hành với ba bài đại phú lưu truyền ngàn đời: **Quát Nang Phú** *(tóm gọn mọi bí quyết vào trong túi)*, **Vân Tiêu Phú** *(chiêm biến hóa trên mây)* và **Tam Tài Phú** *(Tam Tài Bốn Vị hợp xem)*.
 
 ## I. Quát Nang Phú *(Sáu Cương Lĩnh Đỉnh Cao Quyển 4)*
 
@@ -290,7 +289,7 @@ Quyển 4 là đỉnh cao văn học thực hành Lục Nhâm với ba bài đ�
 2. **Bát Yêu** *(8 Yếu Thần Tối Quái Trong Nhà)*: Trực Phù, Phi Liêm, Thiên Mục, Hỏa Quang, Thiên Quái, Thiên Quỷ, Du Hồn, Nguyệt Tú — gặp Quý Nhân lâm đất Hình hoặc Thần gia Mạnh thì sinh điều quái dị *(Dần Thân Mão Dậu = vật 4 chân; Tỵ Ngọ = bếp lò; Thìn Tuất = sẩy/quỷ; Mùi = giếng; Sửu = trâu ngựa; Tý = chuột; Hợi = Trạch Thần)*.
 3. **Tân Chủ & Khách:** Vượng Tướng Tỷ Hòa xem về **Người**; Hưu Tù Khí Phế xem về **Vật**; truyền từ Sau Thiên Ất tới Trước Thiên Ất là *trước mờ sau sáng*; từ Trước về Sau là *trước sáng sau mờ*.
 4. **Nhận diện nhanh 64 Khóa Thể:** Quý lâm Khôi Cương dễ đổi công văn; Động Tĩnh Phản Ngâm sự việc quay đi trở lại; Mão Tinh Dương ngày xuất hành gặp hiểm, Âm ngày sợ quy kỵ; Khóa Tam Kỳ Lục Nghi trùng điệp hỷ khánh; Tứ Sát Ngũ Mộ tương xung chẳng lâu bền.
-5. **Tứ Mật Tam Điệp:** Cự Tuyệt Tự lo cha mẹ, Vô Lộc ít con; Phách Hóa nằm liệt chiếu, Phi Hồn tinh thần hoảng hốt; **Đàn Xạ** *(Nhật khắc Hao Thỉ & Thần lấn)* thấy người đi xa tới nhưng việc cầu chưa thành!
+5. **Cửu Xú, Nhị Phiền, Tứ Thể & Đàn Xạ — Hao Thỉ:** Gặp *Cửu Xú – Nhị Phiền* tất sinh họa; được *Tuyệt Tự* lo cha mẹ, gặp *Vô Lộc* ít con; *Phách Hóa* bệnh nặng liệt giường, *Phi Hồn* tinh thần hoảng hốt; **Đàn Xạ** *(Nhật khắc Thần)* và **Hao Thỉ** *(Thần lấn Nhật)* trông người đi xa thì tới nhưng việc cầu xin chưa thành!
 6. **Châm ngôn đạo đức cuối** *Quát Nang Phú*: *Vô hằng đức hề bất vi bốc; hữu chính kỷ giả nãi khả vi chiêm* — **Người không giữ hằng đức chẳng được bói; người giữ thân ngay chính mới cảm thông nổi quẻ!**
 
 ## II. Vân Tiêu Phú & Tam Tài Phú

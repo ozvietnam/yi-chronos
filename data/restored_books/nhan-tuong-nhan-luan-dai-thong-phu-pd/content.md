@@ -31,14 +31,14 @@
 | ---| ---|
 | **Đỉnh – Ót** *(21 loại Ngọc Chẩm)* | Phía trên dưới hai tai là Bách Hội, trước sau là Trán và Não, sau não là **Ngọc Chẩm**: *Xa Trục Chẩm* (sơ nhân trung vinh lão nhược), *Ngưỡng Nguyệt* (tính cương quý), *Phúc Nguyệt* (hòa nhu thận trọng), *Nhất Tự / Sơn Tự* (thành tín cương nghị), *Hồi Hoàn Chẩm* (cha ông con cháu ba đời quý), *Tam Quan* (một nhà nhiều người hiển đạt), *Kê Tử* (tính nóng hay tự phụ), *Phẩm Tự* (văn tú tài tuấn), *Tửu Tôn* (cận quý có lộc), *Thượng Tự* (chí cao gan lớn). Kinh nói: ai có xương Ngọc Chẩm hơi nhô lên đều hưởng lộc thọ; trơ phẳng hoàn toàn khó cầu phúc lộc. |
 | **Đầu sơ hạn** *(13 Quý Cốt)* | *Hoa Cái Cốt* (cốt thanh kính lễ), *Phượng Trì* (văn chương ôn nhuận), *Tốc Phong* (quý), *Hành Sơn* (cận quý thanh nhàn), *Thấu Đính* (quý bất định), *Tả Toàn Giác* (hiển văn), *Hữu Toàn Giác* (nổi danh võ), *Lưỡng Bách Hội* (hưởng tài bốn phương), *Lưỡng Hổ Nhĩ* (dũng liệt), *Lưỡng Ngọc Đường* (thọ, kỵ lõm). |
-| **Vùng trán** *(32 Cốt)* | *Nhật Giác* (cận quý bên nội), *Nguyệt Giác* (cận quý bên ngoại), *Phục Tê* (đại quý), *Thành Công Lăng* (tổ tiên có thế lực), *Thanh Lăng* (thanh cao), *Phòng Tâm* (ưa văn chương), *Nội Phủ* (tài lộc quý hiển), *Khuyết Môn* (quyết đoán cương liệt), *Lưỡng Long Giác / Long Cung* (cận quý có quý tử), *Trung Chính / Tư Không / Thiên Trung / Thiên Đình / Ấn Đường* (đầy đặn kỵ khuyết hãm). |
+| **Vùng trán** *(32 Cốt)* | *Nhật Giác* (cận quý bên nội), *Nguyệt Giác* (cận quý bên ngoại), *Phục Tê* (đại quý), *Phụ Trủng* (chủ sơn lăng vượng, cha ông có thế lực), *Thanh Lăng* (thanh cao), *Phòng Tâm* (ưa văn chương), *Nội Phủ* (tài lộc quý hiển), *Khuyết Môn* (quyết đoán cương liệt), *Lưỡng Long Giác / Long Cung* (cận quý có quý tử), *Trung Chính / Tư Không / Thiên Trung / Thiên Đình / Ấn Đường* (đầy đặn kỵ khuyết hãm). |
 | **Trung & Hậu Hạn** | Trung hạn gồm **Sơn Căn** *(hôn nhân tài bạch)*, **Lưỡng Quyền** *(chức quyền — tương liên nhập tai thành Ngọc Lương Cốt chủ thọ)*, **Mệnh Môn** *(trước tai sau tóc, bình khoát sáng nhuận là cát)*, **Lưỡng Kiên** *(xuất nhập sinh tài)*. Mạt hạn gồm **Địa Các** *(điền trạch)*, **Lưỡng Hổ Nhĩ Cốt** *(dưới hai tai nổi cao chủ dũng thọ)*. |
 
 ---
 
 <!-- page 2 -->
 
-# Nhân Luân Đại Thống Phú · Phần 2: Khí Sắc Ngũ Hành & Thập Sắc Thiên La · Động Tác
+# Nhân Luân Đại Thống Phú · Phần 2: Khí Sắc Ngũ Hành & Cửu Sắc Thiên La · Động Tác
 
 ## I. Ưu Hỷ Hiện Ư Hình Dung (Khí Sắc Bẩm Tín Nơi Gương Mặt)
 
@@ -58,7 +58,7 @@
 * *Mùa Thu (Kim):* Trắng **vượng**, Đen **tướng**, Vàng **sinh/hưu**, Xanh **tù**, Đỏ **tử**.
 * *Mùa Đông (Thủy):* Đen **vượng**, Xanh **tướng**, Trắng **sinh/hưu**, Đỏ **tù**, Vàng **tử**.
 * *Tốc độ phát ứng:* Khí phát đột ngột ứng nhanh, hiện dần rồi mới lớn ứng chậm; thấm sâu ứng nặng, nổi cạn ứng nhẹ; tụ tán nhanh thì nghe tin nhưng không thành. Ác khí tựa vết bẩn ám nơi Chuẩn Đầu — Nhân Trung — Thiên Đình — Ấn Đường: chỉ trong **5 ngày** ắt thấy tai họa.
-* **Thập Sắc Thiên La** *(Ngọc Quản Chiếu Thần)*: Đầy mặt khí đen bốn phía bốc lên là *Tử khí Thiên La*; trắng là tang khóc; xanh là âu trệ; vàng là tật bệnh; bóng như bôi mỡ là ăn uống; mê muội như say ngủ là lao ngục; mắt liếc vội là gian dâm; khô cháy như lửa là phá bại; cười nói thất tiết là tà khí che ám.
+* **Cửu Sắc Thiên La** *(Ngọc Quản Chiếu Thần)*: Đầy mặt khí đen bốn phía bốc lên là *Tử khí Thiên La*; trắng là tang khóc; xanh là âu trệ; vàng là tật bệnh; bóng như bôi mỡ là ăn uống; mê muội như say ngủ là lao ngục; mắt liếc vội là gian dâm; khô cháy như lửa là phá bại; cười nói thất tiết là tà khí che ám.
 
 ## II. Hối Lận Sinh Ư Động Tác & Thân Pháp
 
@@ -144,7 +144,7 @@ Trong phép xem **Thần** nơi đôi mắt *(Tam Phụ Tân Thư)*, cổ nhân 
 | ---| ---| ---|
 | **Tứ Độc** *(4 dòng sông)* | Tai = Giang · Miệng = Hà · Mắt = Hoài · Mũi = Tế | Sâu rộng có bờ bến rõ ràng như lòng sông chảy xuôi; kỵ nông cạn vỡ khuyết. Miệng rộng chứa được nắm tay làm tướng; lỗ tai rộng sáng thọ. |
 | **Ngũ Nhạc** *(5 ngọn núi)* | Trán = Nam Nhạc (Hành) · Mũi = Trung Nhạc (Tung) · Cằm = Bắc Nhạc (Hằng) · Lưỡng Quyền trái = Đông Nhạc (Thái) · Phải = Tây Nhạc (Hoa) | Đều đặn dựng cao vững chãi hướng tâm như năm ngọn núi chầu về; Nam Nhạc tròn như trăng rằm, Thái như trứng gà, Hoa như thỏi bạc vuông, Tung cao vút, Hằng vểnh ôm lên. Khuyết hãm nghiêng sập là bất cập. |
-| **Ngũ Quan** *(5 cơ quan)* | Mồm *(Xuất Nạp Quan)* · Mũi *(Thẩm Biện Quan)* · Tai *(Thái Thính Quan)* · Mắt *(Giám Sát Quan)* · Nhân Trung *(Bảo Thọ Quan)* | Rõ ràng đoan chính không lệch xiên; thành một Quan hưởng **10 năm** phú quý: Tai tính **15 năm** đầu *(trái 8 năm, phải 7 năm)*, Mày – Trán **10 năm**, Mắt **10 năm**, Mũi **15 năm**, Nhân Trung – Địa Các **25 năm**. |
+| **Ngũ Quan** *(5 cơ quan)* | Mồm *(Xuất Nạp Quan)* · Mũi *(Khứu Xú Quan)* · Tai *(Thẩm Thính Quan)* · Mắt *(Giám Sát Quan)* · Nhân Trung *(Bảo Thọ Quan)* | Rõ ràng đoan chính không lệch xiên; thành một Quan hưởng **10 năm** phú quý: Tai tính **15 năm** đầu *(trái 8 năm, phải 7 năm)*, Mày – Trán **10 năm**, Mắt **10 năm**, Mũi **15 năm**, Nhân Trung – Địa Các **25 năm**. |
 | **Lục Phủ** *(6 kho chứa)* | Thượng 2 Phủ *(Phụ Giác tới Thiên Thương)* · Trung 2 Phủ *(Mệnh Môn tới Hổ Nhĩ)* · Hạ 2 Phủ *(Kiên Cốt tới Địa Các)* | Sung thực nâng đỡ nhau không đứt đoạn trơ vơ; *Thiên Thương* cao đầy nhiều tài lộc, *Địa Các* vuông dày vạn khoảnh điền trang; hễ khuyết sẹo hay hãm lộ đều hao tán. |
 
 * **Hai nhân vật lịch sử đối chứng ngay trong** *Phú*:
@@ -183,7 +183,7 @@ Trong phép xem **Thần** nơi đôi mắt *(Tam Phụ Tân Thư)*, cổ nhân 
 | **Phúc Đường** *(trên mày)* & **Dịch Mã** *(sau đuôi mày)* | Phúc Đường ám xám tro: thiếu niên lận đận; Dịch Mã sắc vàng hồng sáng đẹp: trung niên đắc lộc trọng dụng. |
 | **Đường Văn Ngưỡng Nguyệt / Khúc Thủy Mạn Lãng** | Trán chuộng nhuận trạch, văn ít mà thanh thoát (**Ngưỡng Nguyệt** vầng trăng ngửa = Hầu Bá; **Đỉnh Túc Tam Trĩ** xương Nhật Nguyệt + Phục Tê cùng nổi = Tam Công; **Ngưu Giác Bát Phương** đủ 8 quý cốt trán = thông đạt tám cõi). Ngược lại văn rối chằng chịt đứt gãy (**Khúc Thủy Mạn Lãng**) là bần bạc cô độc. |
 
-* **Luận Khí Sắc Theo Giờ Tức Thời** *(Tam Phụ Tân Thư)*: Ấn Đường đỏ vàng báo cả năm cát tường; hai cung Dịch Mã ánh tím xuyên Thiên Thương báo thăng chức chuyển vị; Sát bên mắt bỗng trắng như phấn phấn dễ có tang khóc; quanh miệng đen ám như khói mù phải giữ gìn Ngũ Quan phòng tai họa.
+* **Luận Khí Sắc Theo Giờ Tức Thời** *(Tam Phụ Tân Thư)*: Ấn Đường đỏ vàng báo cả năm cát tường; hai cung Dịch Mã ánh tím xuyên Thiên Thương báo thăng chức chuyển vị; Sát bên mắt bỗng trắng như phấn dễ có tang khóc; quanh miệng đen ám như khói mù phải giữ gìn Ngũ Quan phòng tai họa.
 
 ---
 
@@ -220,7 +220,7 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 * *Điển tích Xuân Thu & Chiến Quốc:* Thúc Hướng nhìn Đan Tử **nhìn xuống thấp, nói chậm yếu** bèn biết sắp lìa đời; Hy Từ nhìn Hoàn Tử và Khang Tử **nhìn thẳng mà bước gấp** bèn biết hai người sắp phản Trí Bá!
 2. **Thần Mắt Bệnh — Hung & Mắt Cát Hiển Vinh:**
 * *Mắt Hãm:* đoản thọ · *Tròng Lồi (Phong Mục):* cực hình (như Hoàng Sào, Vương Mãng mắt cú diều lộ bốn tròng) · *Nhìn Xiên*: độc hại binh tử · *Nhìn Ngây Dại*: tự khắc phá phúc mình.
-* *Thụy Nhãn *(như buồn ngủ)**·** *Kinh Nhãn * **(sợ hãi)** · *Bệnh Nhãn *(uể oải như bệnh chưa khỏi)**·** *Túy Nhãn * **(lờ đờ như say)**: đều chủ khí kiệt đoản thọ hoặc tai nạn bất ngờ.
+* **Thụy Nhãn** *(như buồn ngủ)* · **Kinh Nhãn** *(sợ hãi)* · **Bệnh Nhãn** *(uể oải như bệnh chưa khỏi)* · **Túy Nhãn** *(lờ đờ như say)*: đều chủ khí kiệt đoản thọ hoặc tai nạn bất ngờ.
 * *Hoát Như Thị Nhi Hữu Uy*: mở sáng uy nghiêm lẫm liệt như chim ưng lìa tổ, hổ giận xuất lâm — danh chấn bốn biển.
 * *Quýnh Nhiên Kinh Nhi Bất Thuấn (gặp kinh biến bất ngờ mà mắt vẫn bình thản không chớp):* thần định bên trong đạt cảnh **Tam Thanh**, như Tống Chu Biện đi sứ bị giam dẫu bị dùi đâm gần mắt cũng không chớp tròng nên thoát nạn!
 3. **Biệt Tướng Hình Khóe — Đuôi Mắt & Tạp Nhãn:**
@@ -241,7 +241,7 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 | ---| ---|
 | **Lỗ mũi nhỏ rúm và Chuẩn Đầu cúi thấp** | Lỗ mũi hẹp khép: tính keo kiệt bủn xỉn; hếch lộ lỗ mũi từ chính diện: hao tán gia sản không giữ nổi gạo qua đêm. Chuẩn Đầu cúi quặp như mỏ chim ưng: tâm địa nham hiểm. |
 | **Vẹo như ngó sen cắt ngang** *(Tân Ngẫu)* và **Tròn mập như túi mật treo** *(Huyền Đởm)* | Mũi gồ lệch hất: nghèo túng cạn bình đựng gạo. Chuẩn Đầu tròn trịa đầy thịt, Sơn Căn không đứt gãy thông thẳng ấn đường gọi là *Huyền Đởm Tỵ*: ăn lộc đỉnh vạc bậc Công Hầu, trọng tín nghĩa. |
-| **Sống khuyết** *(Trụ Khuyết)* & **Gãy ngang tuổi 30** *(Lương Đoạn)* | Đời khó tiến thân *(khó tiến cử như chim Ngạc)*; Sơn Căn đứt gãy ngang giữa năm 30 tuổi cần cảnh giác họa lớn yểu mệnh *(như Giả Nghị làm phú Chim Cú năm 33 tuổi)*; đại mũi trệ hình dễ làm thương nhân bôn ba, mũi quá nhỏ hẹp làm người hầu hạ. |
+| **Sống khuyết** *(Trụ Khuyết)* & **Gãy ngang tuổi 30** *(Lương Đoạn)* | Đời khó tiến thân *(khó tiến cử như chim Ngạc)*; Sơn Căn đứt gãy ngang giữa năm 30 tuổi cần cảnh giác họa lớn yểu mệnh *(như Giả Nghị thấy chim cú năm 30 tuổi làm Phú Điểu Phục xong chẳng lâu thì mất)*; đại mũi trệ hình dễ làm thương nhân bôn ba, mũi quá nhỏ hẹp làm người hầu hạ. |
 | **Lan Đài — Đình Úy** *(hai cánh mũi)* **& Tỉnh Táo** | *Lan Đài* (trái = Tiên Thương), *Đình Úy* (phải = Tiên Khố) là kho chứa tài bạch: đầy sáng kín đáo ắt nhà chứa ngàn hộc; lộ khuyết rách nát là bếp không hạt gạo *(Trù vô túc)*. Sống mũi có xương nổi ngang: kỵ kết thân giao du; văn rối đâm ngang: khó đồng tâm dù là cha con. |
 | **Pháp Lệnh** *(hai đường rãnh quanh mũi miệng)* | Rõ dài sâu rộng cân đối như hình chuông: giữ kỷ cương nghiêm minh, thọ lâu giàu có. Đứt đoạn hoặc đâm thẳng vào mép *(Đằng Xà nhập khẩu)* là hung. |
 
@@ -278,7 +278,7 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 
 1. **Tâm là Chúa Tể Của Ngũ Tạng** *(Thống Ngũ Tạng chi Thần)*:
 * Gương mặt mới động sắc thì Tâm đã phân rạch phải trái; **làm ác ắt họa kết, làm thiện ắt phúc tụ** *(Tác thiện giáng chi bách tường, tác bất thiện giáng chi bách ương)*.
-* Ngực *(Hung)* chuộng **khoan bình bác hậu** (rộng phẳng dày dặn → sớm dự hàng quân tử tôn quý); kỵ ngực nhô nhọn ức gà (tính táo bạo ít bạn), kỵ ngực hẹp lõm lép (ngu ám hạ tiện). Trên ngực có 1 cọng hoặc >3 cọng lông thưa sạch cũng chủ tài, còn ngực mọc rậm lông dày lại dễ nóng nảy cương liệt.
+* Ngực *(Hung)* chuộng **khoan bình bác hậu** (rộng phẳng dày dặn → sớm dự hàng quân tử tôn quý); kỵ ngực nhô nhọn ức gà (tính táo bạo ít bạn), kỵ ngực hẹp lõm lép (ngu ám hạ tiện). Trên vùng ngực mọc lông dài thô dễ nóng nảy cương liệt; riêng **trên nhũ hoa có từ trên 3 đến dưới 10 sợi lông** lại chủ sung túc tài lộc.
 2. **Bụng — Biển Thủy Cốc & Rốn — Cội Nguồn Của Gân Mạch:**
 * Bụng tròn dày thòng xuống như túi vải (*thùy nang*), da trơn dày: sức chứa lớn, uy vọng vang bốn phương, thọ dài ăn lộc vô biên; bụng hẹp mỏng vếch ngược lên ăn không đầy bát: bần hàn.
 * Rốn (**Tề**)**sâu, rộng, hướng xuống** *(dung được quả mận — Thâm năng dung lý)*: trí sâu phúc dày danh thơm ngàn dặm; rốn lồi nông hếch lên trên là hạ tướng.
@@ -348,7 +348,7 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 | **23. Tằm Hành** *(con tằm bò)* | 63 ngày · Tiến tài tăng lộc | 54 ngày · Hao tán tiền tài |
 | **24. Kiếm Đao Hình** *(hình gươm đao)* | 27 ngày · Lập công nghiệp võ bị | 18 ngày · Tai nạn dao binh |
 
-* **Khí Sắc Ứng Hậu Theo Tiết Khí:** Khí **Vàng – Đỏ – Tím** thường khởi phát quanh Thanh Minh (+3 ngày), Cốc Vũ (+5), Tiểu Thử (+3), Đại Thử (+9), Hàn Lộ (+4), Sương Giáng (+8), Tiểu Hàn (+8), Đại Hàn (+10). Khí **Xanh** quanh Lập Xuân..Xuân Phân (+1..4 ngày); **Đỏ** quanh Lập Hạ..Hạ Chí (+2..9 ngày); **Trắng** quanh Lập Thu..Thu Phân (+4..7 ngày); **Đen** quanh Lập Đông..Đông Chí (+3..8 ngày).
+* **Khí Sắc Ứng Hậu Theo Tiết Khí:** Khí **Vàng – Đỏ – Tím** thường khởi phát quanh Thanh Minh (+3 ngày), Cốc Vũ (+5), Tiểu Thử (+3), Đại Thử (+9), Hàn Lộ (+4), Sương Giáng (+8), Tiểu Hàn (+8), Đại Hàn (+10). Khí **Xanh** quanh Lập Xuân tới Xuân Phân (+1–4 ngày); **Đỏ** quanh Lập Hạ tới Hạ Chí (+2–9 ngày); **Trắng** quanh Lập Thu tới Thu Phân (+4–7 ngày); **Đen** quanh Lập Đông tới Đông Chí (+3–8 ngày).
 
 ## II. Phép Tạp Luận Ứng Bộ Vị & Khí Tuyệt 5 Tạng
 
