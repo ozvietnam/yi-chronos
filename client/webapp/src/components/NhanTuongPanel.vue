@@ -17,6 +17,7 @@ import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
 import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
+import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1186,6 +1187,10 @@ onBeforeUnmount(() => {
             <label class="nt-inline-check">
               <input v-model="form.palm.lo_au_chi_tay" type="checkbox" /> Tôi đang lo về đường chỉ tay ngắn hoặc đứt quãng
             </label>
+            <details class="nt-mini-details nt-cheiro-drawer">
+              <summary>Đối chiếu 7 dáng bàn tay Cheiro &amp; phản biện Galton (1892)</summary>
+              <CheiroPalmGuide v-model="form.palm.hand_type" />
+            </details>
           </div>
         </div>
       </div>
