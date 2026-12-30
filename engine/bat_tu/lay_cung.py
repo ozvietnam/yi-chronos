@@ -107,7 +107,7 @@ BAN_IN_CM_XUNG = LOI_CM_XUNG[0].replace("tương xung", "tưogn xung")
 TY_LE_PHAN_TRAM = {"tn_sinh_menh": 21.8, "tn_khac_menh": 19.3, "tn_quy_nhan": 29.8, "cm_xung": 31.3}
 
 CAU_DE_LAI = (
-    {"cau": "Thai nguyên gặp đế vượng tất sẽ thọ lâu.", "trang": 291, "ly_do": "Đoán thọ yểu (Iron Rule #9)."},
+    {"cau": "Thai nguyên gặp đế vượng tất sẽ thọ lâu.", "trang": 291, "ly_do": "Không đoán thọ yểu."},
     {"cau": "Trong thai nguyên có lộc là sinh vào nhà giàu sang, còn nếu gặp tuần không, vong là rơi vào nhà đói khổ",
      "trang": 291, "ly_do": "Sách không nói lộc tính theo can nào; câu lại đoán nhà sinh ra giàu hay nghèo."},
     {"cau": "Thai nguyên bị hình, xung, khắc, hại là cuộc đời gian khổ.", "trang": 291,

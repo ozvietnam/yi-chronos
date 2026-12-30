@@ -77,7 +77,7 @@ class PhuUcResult:
 
 PATH_NHUOC_TAI_KHAC_AN = {
     "path_id": "NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC",
-    "condition": "Day Master nhược + Tài tinh trùng điệp + Ấn bị khắc",
+    "condition": "Nhật chủ nhược + Tài tinh trùng điệp + Ấn bị khắc",
     "dung_than": ["Tỷ Kiên", "Kiếp Tài"],
     "ky_than": ["Tài"],
     "ly_do_sach": (
@@ -113,7 +113,7 @@ PATH_NHUOC_TAI_KHAC_AN = {
 
 PATH_NHUOC_QUAN_VUONG = {
     "path_id": "NHƯỢC_QUAN_SÁT_VƯỢNG",
-    "condition": "Day Master nhược + Quan Sát thừa vượng",
+    "condition": "Nhật chủ nhược + Quan Sát thừa vượng",
     "dung_than": ["Chính Ấn", "Thiên Ấn"],
     "ky_than": ["Quan Sát"],
     "ly_do_sach": (
@@ -147,7 +147,7 @@ PATH_NHUOC_QUAN_VUONG = {
     ],
     "hanh_dong": [
         "Học vấn — đọc kinh điển, dưỡng nội lực (Chính Ấn ưu tiên hơn Kiêu Thần)",
-        "Tìm thầy / cố vấn có Ấn dưỡng (người sinh hành Ấn của Day Master)",
+        "Tìm thầy / cố vấn có Ấn dưỡng (người sinh hành Ấn của Nhật chủ)",
         "Tránh nhận trách nhiệm vượt năng lực (Quan Sát thêm)",
         "Tránh đối đầu trực diện với người quyền lực",
     ],
@@ -155,7 +155,7 @@ PATH_NHUOC_QUAN_VUONG = {
 
 PATH_NHUOC_THUC_THUONG_TIET = {
     "path_id": "NHƯỢC_THỰC_THƯƠNG_TIẾT_NHIỀU",
-    "condition": "Day Master nhược + Thực Thương tiết khí nhiều",
+    "condition": "Nhật chủ nhược + Thực Thương tiết khí nhiều",
     "dung_than": ["Chính Ấn"],
     "ky_than": ["Thực Thương"],
     "ly_do_sach": (
@@ -181,7 +181,7 @@ PATH_NHUOC_THUC_THUONG_TIET = {
 
 PATH_NHUOC_TAI_NHIEU_AN_MANH = {
     "path_id": "NHƯỢC_TÀI_NHIỀU_NHƯNG_ẤN_CÒN_GỐC",
-    "condition": "Day Master nhược + Tài nhiều + Ấn vẫn có gốc (không bị khắc tuyệt)",
+    "condition": "Nhật chủ nhược + Tài nhiều + Ấn vẫn có gốc (không bị khắc tuyệt)",
     "dung_than": ["Tỷ Kiên", "Kiếp Tài"],
     "ky_than": ["Tài"],
     "ly_do_sach": (
@@ -207,7 +207,7 @@ PATH_NHUOC_TAI_NHIEU_AN_MANH = {
 
 PATH_VUONG_TAI_QUAN_LO = {
     "path_id": "VƯỢNG_GẶP_TÀI_QUAN_LỘ",
-    "condition": "Day Master vượng + Tài Quan có khí",
+    "condition": "Nhật chủ vượng + Tài Quan có khí",
     "dung_than": ["Chính Tài", "Chính Quan"],
     "ky_than": ["Tỷ Kiếp", "Ấn"],
     "ly_do_sach": (
@@ -235,7 +235,7 @@ PATH_VUONG_TAI_QUAN_LO = {
 
 PATH_VUONG_TY_KIEP_NHIEU = {
     "path_id": "VƯỢNG_TỶ_KIẾP_TRÙNG_ĐIỆP",
-    "condition": "Day Master vượng + Tỷ Kiếp trùng điệp + không có Tài",
+    "condition": "Nhật chủ vượng + Tỷ Kiếp trùng điệp + không có Tài",
     "dung_than": ["Thực Thần", "Thương Quan"],
     "ky_than": ["Tài (vì sẽ bị Tỷ Kiếp đoạt)", "Quan Sát (vô lực)"],
     "ly_do_sach": (
@@ -261,7 +261,7 @@ PATH_VUONG_TY_KIEP_NHIEU = {
 
 PATH_VUONG_AN_DANG_TIET = {
     "path_id": "VƯỢNG_ẤN_QUÁ_NHIỀU",
-    "condition": "Day Master vượng + Ấn trùng điệp (Mộc nhiều Thủy)",
+    "condition": "Nhật chủ vượng + Ấn trùng điệp (Mộc nhiều Thủy)",
     "dung_than": ["Chính Tài"],
     "ky_than": ["Ấn"],
     "ly_do_sach": (
@@ -286,7 +286,7 @@ PATH_VUONG_AN_DANG_TIET = {
 
 PATH_TRUNG_HOA = {
     "path_id": "TRUNG_HÒA_LƯU_THÔNG",
-    "condition": "Day Master cân bằng + ngũ hành lưu thông",
+    "condition": "Nhật chủ cân bằng + ngũ hành lưu thông",
     "dung_than": ["thần nào lưu thông khí thế"],
     "ky_than": ["thần nào nghẹt mạch"],
     "ly_do_sach": (
@@ -495,9 +495,9 @@ def render_phu_uc_markdown(result: PhuUcResult) -> str:
     """Render PhuUcResult → markdown đầy đủ ánh sáng."""
     lines = [
         f"## 🔆 Phù-Ức Route — {result.path_id}\n",
-        f"**Day Master**: {result.day_master_stem} ({result.day_master_element.title()})  ",
+        f"**Nhật chủ**: {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Cường độ**: **{result.strength_tag.upper()}**  ",
-        f"**Áp lực dominant**: {result.pressure_dominant}\n",
+        f"**Áp lực trội**: {result.pressure_dominant}\n",
         f"### ✅ Dụng Thần (Hỉ — cần dùng)",
         f"- **{' + '.join(result.dung_than)}** (hành: {' + '.join(result.dung_than_elements)})\n",
         f"### ❌ Kỵ Thần (tránh)",
@@ -511,13 +511,13 @@ def render_phu_uc_markdown(result: PhuUcResult) -> str:
         lines.append(f"\n> _{td['noi_dung']}_  ")
         lines.append(f"> — **{td['sach']}**{dong_str}")
 
-    lines.append("\n### 🎯 Hành động cụ thể (KHÔNG predict — paradigm đồng-dạng)")
+    lines.append("\n### 🎯 Hành động cụ thể (không dự đoán cứng — đọc đồng dạng)")
     for hd in result.hanh_dong:
         lines.append(f"- {hd}")
 
-    lines.append("\n### 🪷 Iron Rule #4+6")
+    lines.append("\n### 🪷 Lưu ý đọc tham khảo")
     lines.append(
-        "Engine ra Hỉ-Kỵ thần dựa trên paradigm cổ — KHÔNG dự đoán \"sẽ thành/bại\". "
-        "Lá số = phản chiếu cấu trúc khí; hành động là của anh."
+        "Kết quả đưa ra Hỉ–Kỵ thần theo phép cổ — không dự đoán \"sẽ thành/bại\". "
+        "Lá số chỉ phản chiếu cấu trúc khí; hành động thực tế là của bạn."
     )
     return "\n".join(lines)
