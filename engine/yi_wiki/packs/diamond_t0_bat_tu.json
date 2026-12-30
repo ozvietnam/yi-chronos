@@ -166,7 +166,7 @@
       "when_ast": { "op": "HAS_KEY", "field": "school_active" },
       "unless_reversal_ast": { "op": "GTE", "field": "self_party_pct", "value": 80 },
       "primary_statement_vi": "Lá thường lấy cân bằng Trung Hòa quanh Nhật Chủ làm thước đo: khí lực thái quá hay bất cập lệch hẳn đều sinh điểm nghẽn.",
-      "reversed_statement_vi": "Phe mình đạt từ 80% trở lên (cực biên): theo lẽ thuận thế của Nhậm Thiết Tiều có thể xét nương dòng thay vì ghìm cứng. Trình bày song song hai nhà, KHÔNG tự ý đổi dụng thần đã tính (ADR-0042).",
+      "reversed_statement_vi": "Phe mình đạt từ 80% trở lên (cực biên): theo lẽ thuận thế của Nhậm Thiết Tiều có thể xét nương dòng thay vì ghìm cứng. Trình bày song song hai nhà, KHÔNG tự ý đổi dụng thần đã tính.",
       "why_root_vi": "Hệ 5 pha Ngũ hành sinh–khắc đạt ổn định quanh cân bằng động; khi một pha áp đảo cực biên, lực ghìm nhỏ có nguy cơ phản khắc.",
       "replaces_legacy_atom_ids": [
         "legacy-battu-cuong-nhuoc-01"

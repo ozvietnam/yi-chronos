@@ -33,7 +33,7 @@
         "value": 80
       },
       "primary_statement_vi": "Chu kỳ 12 tháng/cung vận hành nối tiếp không đứt đoạn: mốc đổi trụ năm Bát Tự luôn bám giờ giao tiết Lập Xuân (2027-02-04 08:46 +07:00, tức 01:46 UTC / 09:46 +08:00 theo sxtwl jq=3 và đối chiếu DE440s 314,99979°→315,00049°), sớm hơn Mùng 1 Tết âm lịch Đinh Mùi (2027-02-06); xét cân bằng phải dùng đúng Nguyệt lệnh tiết khí.",
-      "reversed_statement_vi": "Khi tỷ lệ phe mình đạt cực biên (>= 80%) quanh mốc chuyển tiết: giữ cảnh báo ADR-0042 — KHÔNG tự ý đổi dụng thần đã tính của máy chủ chỉ dựa trên điểm số một chiều; phải nêu song song hai cách đọc.",
+      "reversed_statement_vi": "Khi tỷ lệ phe mình đạt cực biên (>= 80%) quanh mốc chuyển tiết: giữ cảnh báo thận trọng — KHÔNG tự ý đổi dụng thần đã tính của máy chủ chỉ dựa trên điểm số một chiều; phải nêu song song hai cách đọc.",
       "why_root_vi": "Bám chu kỳ thiên văn tuần hoàn 12 cung / tiết khí (ROOT_CYCLE, DONG_DANG) và giữ ranh giới ADR-0042.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -80,7 +80,7 @@
         "value": true
       },
       "primary_statement_vi": "Trong bối cảnh chuyển sang năm Đinh Mùi (2027), cặp địa chi Lục Xung (như Mùi–Sửu) chỉ phản ánh tín hiệu điều chỉnh nhịp kế hoạch và đổi pha vận động, không phải nhãn xấu tuyệt đối.",
-      "reversed_statement_vi": "Theo Tam Mệnh Thông Hội, hai trụ Thổ đồng thiên can giữ chính vị (Mậu Thìn–Mậu Tuất) không luận là phá gốc; trong mọi trường hợp KHÔNG tự ý đổi dụng thần khi chưa rà toàn cục (ADR-0042).",
+      "reversed_statement_vi": "Theo Tam Mệnh Thông Hội, hai trụ Thổ đồng thiên can giữ chính vị (Mậu Thìn–Mậu Tuất) không luận là phá gốc; trong mọi trường hợp KHÔNG tự ý đổi dụng thần khi chưa rà toàn cục.",
       "why_root_vi": "Kiểm chứng nền gốc trước khi luận xung trong ngữ cảnh năm mới (ROOT_FIVE_PHASES, KHAC_TA).",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
