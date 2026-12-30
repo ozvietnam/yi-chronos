@@ -8,6 +8,7 @@ tests/test_auth_hardening.py
 tests/test_auth_persona_gate.py
 tests/test_autosync_guard.py
 tests/test_bai_luu_tu_vi.py
+tests/test_balliett_cheiro_pd_pdf.py
 tests/test_bao_cao_bat_tu.py
 tests/test_bat_tu.py
 tests/test_bat_tu_ai_chat.py
@@ -147,16 +148,19 @@ tests/test_menh_profile.py
 tests/test_metadata_extraction.py
 tests/test_migrate_helpers.py
 tests/test_minimax_provider.py
+tests/test_nap_am_60_parity.py
 tests/test_narrate_fallback.py
 tests/test_natal_universe.py
 tests/test_nhan_tuong_api.py
 tests/test_nhan_tuong_engine.py
 tests/test_nhan_tuong_pack_12tang.py
+tests/test_peer_critique_0050_bat_tu.py
 tests/test_per_cung.py
 tests/test_personal_quai.py
 tests/test_persons_and_relationships.py
 tests/test_phac_hoa.py
 tests/test_phong_thuy.py
+tests/test_phong_thuy_tet_api.py
 tests/test_phu_the_signals.py
 tests/test_precompute_and_critique_users.py
 tests/test_privacy_founder_isolation.py
