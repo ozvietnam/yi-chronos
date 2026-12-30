@@ -440,4 +440,25 @@ def test_phan_tich_nhan_tuong_no_raw_jargon_in_customer_text():
     assert "Không tìm thấy dấu hiệu tính khí" in fp_note
 
 
+def test_summarize_profile_for_convergence_handles_all_signals():
+    from engine.nhan_tuong.cross_ref import summarize_profile_for_convergence
+
+    out = summarize_profile_for_convergence(
+        {
+            "capture_distance_cm": 25,
+            "voice_rhythm": "hut_hoi",
+            "hand_type": "square",
+            "doi_suy_dien_van_menh": True,
+        },
+        [{"card_id": "c1"}],
+    )
+    assert "~25 cm" in out
+    assert "4–4–6" in out
+    assert "vuông vức" in out
+    assert "Núi / Móc / Xoáy" in out
+    for bad in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W"):
+        assert bad not in out
+
+
+
 

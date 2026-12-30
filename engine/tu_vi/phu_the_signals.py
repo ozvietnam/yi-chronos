@@ -20,6 +20,12 @@ from __future__ import annotations
 
 # Đào-hồng phụ tinh (Thiên Diêu = thien_rieu là sao đào hoa CHÍNH)
 DAO_HONG_PHU = {"thien_rieu", "dai_hao_nien", "hong_loan", "hoa_cai"}
+_DAO_HONG_PHU_VI = {
+    "thien_rieu": "Thiên Diêu",
+    "dai_hao_nien": "Đại Hao",
+    "hong_loan": "Hồng Loan",
+    "hoa_cai": "Hoa Cái",
+}
 DAO_HONG_TANG = {"ta_phu", "huu_bat", "dia_khong", "dia_kiep", "dieu_khach"}
 # Nhóm chính tinh khuynh hướng đào hoa (theo kênh #3, trừ Thái Dương trọng danh dự)
 DAO_HOA_CHINH = {"liem_trinh", "tham_lang", "thien_dong", "thien_phu"}
@@ -68,9 +74,10 @@ def read_phu_the_signals(lsi: dict) -> dict:
     dao_hoa = None
     if dh_phu and (dh_chinh or len(dh_phu) >= 2):
         muc = "mạnh" if (dh_tang or len(dh_phu) >= 2) else "vừa"
+        dh_phu_vi = ", ".join(sorted(_DAO_HONG_PHU_VI.get(s, s) for s in dh_phu))
         dao_hoa = {
             "muc": muc,
-            "mo_ta": ("Cung Phu Thê tụ sao đào-hồng (" + ", ".join(sorted(dh_phu)) +
+            "mo_ta": ("Cung Phu Thê tụ sao đào-hồng (" + dh_phu_vi +
                       ") → trường năng lượng quan hệ phong phú, hai phía đều có sức hút. "
                       "Đây là chất liệu sống động, KHÔNG phải dấu hiệu phản bội."),
             "hanh_dong": ("Ý thức ranh giới rõ ràng, giao tiếp cởi mở-trung thực và chủ động vun đắp "

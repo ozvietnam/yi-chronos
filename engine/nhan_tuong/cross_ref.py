@@ -386,9 +386,11 @@ def summarize_profile_for_convergence(
 
     if voice == "deu_am":
         parts.append("giọng đều âm, rõ chữ")
+    elif voice == "hut_hoi":
+        parts.append("nhịp hơi cuối câu hơi ngắn, nên tập thở chậm 4–4–6 để dư âm vững hơn")
 
     if isinstance(dist_cm, (int, float)) and not isinstance(dist_cm, bool) and dist_cm <= 40:
-        parts.append("khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi")
+        parts.append(f"khoảng cách chụp gần (~{int(round(dist_cm))} cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi")
 
     if lighting in {"nguoc_sang", "thieu_sang", "toi", "chay_sang"}:
         lighting_vi = {
@@ -399,10 +401,22 @@ def summarize_profile_for_convergence(
         }[lighting]
         parts.append(f"khung hình {lighting_vi}, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da")
 
+    hand_type_notes = {
+        "elementary": "dáng tay thực tiễn, quen thao tác trực tiếp",
+        "square": "dáng tay vuông vức, gợi nếp trật tự và bền bỉ",
+        "spatulate": "dáng tay mái chèo, giàu năng lượng khám phá",
+        "philosophic": "dáng bàn tay thiên về phân tích tỉ mỉ",
+        "conic": "dáng tay thon mềm, nhạy cảm với thẩm mỹ",
+        "psychic": "dáng tay mảnh thanh, thiên về chiêm nghiệm tinh thần",
+        "mixed": "dáng tay hỗn hợp, linh hoạt theo hoàn cảnh",
+    }
     if palm_concern:
         parts.append("đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định")
-    elif hand_type == "philosophic":
-        parts.append("dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính")
+    elif hand_type in hand_type_notes:
+        parts.append(f"{hand_type_notes[hand_type]} nhưng hành vi thực tế vẫn quyết định chính")
+
+    if bool(profile.get("doi_suy_dien_van_menh")):
+        parts.append("hoa tay chỉ mô tả hình thái Núi / Móc / Xoáy, không dự báo tính cách hay vận mệnh")
 
     if not parts:
         return (

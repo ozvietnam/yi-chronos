@@ -59,7 +59,7 @@ if [ -n "$DUPLICATES" ]; then
   exit 1
 fi
 if [ "${#FILES[@]}" -ne "$EXPECTED_FILES" ]; then
-  echo "::error::$LIST có ${#FILES[@]} tệp nhưng scripts/ci/gate.sh ghi EXPECTED_FILES=303$EXPECTED_FILES — danh sách bị cắt nhầm? Nếu thêm/bớt tệp có chủ đích thì sửa EXPECTED_FILES trong cùng commit."
+  echo "::error::$LIST có ${#FILES[@]} tệp nhưng scripts/ci/gate.sh ghi EXPECTED_FILES=$EXPECTED_FILES — danh sách bị cắt nhầm? Nếu thêm/bớt tệp có chủ đích thì sửa EXPECTED_FILES trong cùng commit."
   exit 1
 fi
 echo "${#FILES[@]} tệp test"
