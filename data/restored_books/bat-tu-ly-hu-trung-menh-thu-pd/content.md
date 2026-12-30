@@ -2,7 +2,7 @@
 
 # Lý Hư Trung Mệnh Thư Toàn Tập (Khâm Định Tứ Khố Toàn Thư) · Phần 1: 60 Hoa Giáp Nạp Âm (Giáp Tý – Quý Mùi · Trụ 1–20)
 
-**Bối cảnh tác phẩm:** Tương truyền **Quỷ Cốc Tử** soạn kinh văn và **Lý Hư Trung** *(đời Đường, ông tổ môn Tam Mệnh xem Bát Tự từ gốc Năm–Tháng–Ngày–Giờ)* chú giải, gồm 3 quyển Thượng – Trung – Hạ trong *Khâm Định Tứ Khố Toàn Thư*. Khác với các sách chỉ bàn Dụng Thần theo Can Ngày, *Lý Hư Trung Mệnh Thư* luận sâu bản chất **Lục Thập Hoa Giáp Nạp Âm** làm "Thân", Thiên Can làm "Lộc", Địa Chi làm "Mệnh", lấy **Khinh – Trọng, Thanh – Trọc, Thai–Nguyệt–Nhật–Thời** phối làm gốc đoán vận.
+**Bối cảnh tác phẩm:** Tương truyền **Quỷ Cốc Tử** soạn kinh văn và **Lý Hư Trung** *(đời Đường, ông tổ môn Tam Mệnh; theo khảo chứng Tứ Khố Đề Yếu, bản gốc trọng 3 trụ Năm–Tháng–Ngày và phần Giờ được đời Tống bổ sung)* chú giải, gồm 3 quyển Thượng – Trung – Hạ trong *Khâm Định Tứ Khố Toàn Thư*. Khác với các sách chỉ bàn Dụng Thần theo Can Ngày, *Lý Hư Trung Mệnh Thư* luận sâu bản chất **Lục Thập Hoa Giáp Nạp Âm** làm "Thân", Thiên Can làm "Lộc", Địa Chi làm "Mệnh", lấy **Khinh – Trọng, Thanh – Trọc, Thai–Nguyệt–Nhật–Thời** phối làm gốc đoán vận.
 
 ## Luận 20 Hoa Giáp Nạp Âm Đầu Tiên (Giáp Tý đến Quý Mùi)
 
@@ -92,7 +92,7 @@
 ## I. Bản Gia Quý Nhân & Bảng Quý Thần Theo Từng Thiên Can
 
 **Quy tắc Bản Gia & Thiên Ất Quý Nhân:**
-* *Giáp, Mậu, Canh* lấy **Sửu – Mùi** làm Quý nhân (chia tinh tế: Giáp Dương Mộc thích Mùi là Mộc khố, Canh Dương Kim thích Sửu là đất Kim an tĩnh; Mậu Tý/Dần/Ngọ ưa Sửu, Mậu Thìn/Thân/Tuất ưa Mùi); riêng **Giáp đắc Đinh Sửu · Tân Mùi** (do Ngũ Hổ/Ngũ Thử Độn ở tuổi Giáp trên Sửu có Đinh, trên Mùi có Tân) thuộc bậc đại quý!
+* *Giáp, Mậu, Canh* lấy **Sửu – Mùi** làm Quý nhân (chia tinh tế: Giáp Dương Mộc thích Mùi là Mộc khố, Canh Dương Kim thích Sửu là đất Thổ an tĩnh; Mậu Tý/Dần/Ngọ ưa Sửu, Mậu Thìn/Thân/Tuất ưa Mùi); riêng **Giáp đắc Đinh Sửu · Tân Mùi** (do Ngũ Hổ/Ngũ Thử Độn ở tuổi Giáp trên Sửu có Đinh, trên Mùi có Tân) thuộc bậc đại quý!
 * Một mạch quý nhân trọng phúc khác: **Giáp Mậu Canh** gặp Ất Sửu Quý Mùi; **Ất** gặp Canh Tý Mậu Thân; **Kỷ** gặp Bính Tý Giáp Thân; **Bính Đinh** gặp Đinh Dậu Ất Hợi; **Nhâm Quý** gặp Ất Mão Quý Tỵ; **Lục Tân** gặp Bính Dần Mậu Ngọ.
 * **Âm Can & Bốn Hành:** Ất Âm Mộc ưa Khỉ *(Thân — Tuyệt địa Mộc lại hóa quý)*; Kỷ Âm Thổ ưa Chuột *(Tý — chính vị Khôn Tý)*; Bính Đinh Hỏa mộ ở Tuất, Nhâm Quý Thủy mộ ở Thìn — vì Thìn Tuất là đất Khôi Cương Quý Nhân chẳng lâm nên Hỏa gửi quý tại Dậu Hợi, Thủy gửi quý tại Mão Tỵ; Lục Tân Âm Kim ưa đất sinh vượng của Dương Hỏa là Ngọ – Dần. Cốt yếu phải lấy **Nạp Âm hoán đổi tìm hòa hợp** mới thành phúc; ví như *Bính Dần Hỏa gặp Dậu* chỉ là Hỏa tới Tử địa há đủ thành quý!
 
@@ -170,7 +170,7 @@ Lý Hư Trung khẳng định rõ *Đây là luận bản tính Ngũ Hành tự 
 3. **Thủy gặp nhiều Mộc:** Chảy trôi chẳng dừng, ý chí dễ mềm yếu, xử sự phóng khoáng tản mạn, tiêu dùng hoặc quá tay hoặc quá dè sẻn chẳng giữ mức giữa *(vì Mộc tiết Thủy phá Thổ)*.
 4. **Thủy gặp nhiều Kim:** Đầu cuối thường yên ổn, lắm người trợ giúp, chuộng nghĩa nhưng đôi khi thiếu kiên định; trí tuệ vượt trội dễ thiên đa tình, nếu Trí thắng Nghĩa thì tâm linh sắc sảo.
 5. **Thủy gặp nhiều Thổ:** Trầm lặng cố chấp, bên trong lanh lợi bên ngoài chậm chạp, giỏi nhẫn nhịn nhưng dễ ôm hờn ghét, giữ chữ Tín-Nghĩa thiếu quả đoán dứt khoát.
-6. **Hỏa gặp nhiều Hỏa:** Trọng lễ nghĩa liêm khiết nhưng bề ngoài dễ nóng tối bên trong tự trọng thanh đạm; bốc vượng quá nhanh tất dễ tàn sớm, không nên ham tiến cấp tốc.
+6. **Hỏa gặp nhiều Hỏa:** Trọng lễ nghĩa liêm khiết nhưng bề ngoài sáng rõ nóng nảy, bên trong mờ tối nhưng tự trọng thanh đạm *(minh ngoại hôn nội)*; bốc vượng quá nhanh tất dễ tàn sớm, không nên ham tiến cấp tốc.
 7. **Hỏa gặp nhiều Mộc:** Tự tin vào uy phúc, thông minh nhưng chí hay rụt rè dựa dẫm lúc hành động, lúc tĩnh lại sáng suốt thích biện luận đúng sai.
 8. **Hỏa gặp nhiều Kim:** Chí chẳng tự thắng nổi mình, ưa tranh luận gay gắt, giữ lễ nghĩa thái quá hóa cố chấp, nói thẳng dễ chuốc gièm pha.
 9. **Hỏa gặp nhiều Thổ:** Lập dụng trầm kín, dám làm việc lợi hại, lời nói thanh tao mà hành vi đục đẽo, cố chấp khó biến thông.
