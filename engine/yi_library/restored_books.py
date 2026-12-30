@@ -218,6 +218,9 @@ BOOK_TITLES = {
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Hệ phái Hi Di)",
     "nhan-tuong-ma-y-toan-bien-thai-thanh": "Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám & Thủy Kính Tập",
+    # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 6 Chuyên Khảo (v1.0)",
+    "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
 }
 
 # Categories — for grouping in UI
@@ -276,6 +279,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Học",
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Nhân Tướng Học",
     "nhan-tuong-ma-y-toan-bien-thai-thanh": "Nhân Tướng Học",
+    "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
+    "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
 
 _CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (

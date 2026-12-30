@@ -104,6 +104,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
     "trich-thien-tuy-binh-chu-nham-thiet-tieu": "bat_tu",
     "thien-nhan-hoc-co-dai-trich-thien-tuy": "bat_tu",
     "can-chi-thong-luan": "bat_tu",
+    "bat-tu-thuc-chung-tong-hop": "bat_tu",
     # Mai Hoa & Lục Hào (3)
     "khong-minh-than-toan-384-que": "mai_hoa_luc_hao",
     "tang-san-boc-dich": "mai_hoa_luc_hao",
@@ -127,6 +128,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
     "chon-viec-theo-lich-am": "lich_phong_thuy",
     "lac-thu-cuu-tinh-phong-thuy-nha-o": "lich_phong_thuy",
     "phong-thuy-tam-quai-trach": "lich_phong_thuy",
+    "trach-nhat-xong-dat-tet-2027": "lich_phong_thuy",
     # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan_tuong",
     "nhan-tuong-tay-phuong-cheiro-galton": "nhan_tuong",
