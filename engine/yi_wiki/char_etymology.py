@@ -389,13 +389,17 @@ def load_char_etymology_pack(pack_path: Path | None = None) -> dict[str, Any]:
 
 
 def lookup_character_etymology(char: str, pack_path: Path | None = None) -> dict[str, Any] | None:
-    """Tra cứu một chữ Hán đơn theo Phồn thể hoặc Giản thể (`simplifiedChar`)."""
+    """Tra cứu một chữ Hán đơn: ưu tiên khớp Phồn thể gốc (`char`), sau đó mới khớp Giản thể."""
     q = str(char or "").strip()
     if len(q) != 1:
         return None
     pack = load_char_etymology_pack(pack_path)
-    for entry in pack.get("characters") or ():
-        if entry.get("char") == q or entry.get("simplifiedChar") == q:
+    entries = pack.get("characters") or ()
+    for entry in entries:
+        if entry.get("char") == q:
+            return entry
+    for entry in entries:
+        if entry.get("simplifiedChar") == q:
             return entry
     return None
 
