@@ -119,7 +119,7 @@ def build_mapping() -> dict:
     global _MAPPING_CACHE
     if _MAPPING_CACHE is not None:
         return _MAPPING_CACHE
-    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    conn = sqlite3.connect(f"{Path(DB_PATH).resolve().as_uri()}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
 
     rows = conn.execute("""

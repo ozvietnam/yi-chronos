@@ -522,9 +522,9 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 4 liên kết tải PDF công cộng song ngữ trong phần tài liệu, có mô tả ngắn sạch mã máy
+    // Đủ 5 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(4);
+    expect(pdfLinks.length).toBe(5);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
