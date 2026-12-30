@@ -332,8 +332,8 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
         <b>Bản mệnh + lưu niên từng tuổi</b> — tính TẤT ĐỊNH theo <b>giờ SINH</b> (không giờ hỏi).
         <span class="hc-tb-dao">Đọc cái ĐÃ ĐỊNH (THỂ) để hiểu cái nền — mệnh là dịch, người là cái biến.</span>
       </p>
+      <ActivePersonBar />
       <div class="hc-form">
-        <ActivePersonBar />
         <label>Xem tới tuổi <input type="number" v-model.number="tbMaxAge" min="1" max="108" /></label>
         <button @click="lapSo" :disabled="tbLapLoading">{{ tbLapLoading ? "Đang lập…" : "Lập số" }}</button>
       </div>
@@ -621,7 +621,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-hint { font-size: .85rem; color: var(--read-text-dim); margin: 4px 0 10px; }
 .hc-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .hc-form label { display: flex; flex-direction: column; font-size: .8rem; gap: 4px; color: var(--read-text-soft); }
-.hc-form input { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); min-width: 110px; }
+.hc-form input { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); min-width: 110px; box-sizing: border-box; }
 .hc-grow { flex: 1; min-width: 200px; }
 .hc-grow input { width: 100%; }
 .hc-form button { padding: 8px 16px; border-radius: 8px; border: none; background: var(--read-btn-grad); color: var(--read-btn-fg); font-weight: 600; cursor: pointer; }
@@ -640,7 +640,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-atom blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 3px solid var(--read-han); font-size: .85rem; color: var(--read-text-soft); }
 .hc-me { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); font-size: .92rem; }
 .hc-me-note { display: block; font-size: .78rem; color: var(--read-text-dim); margin-top: 2px; font-style: italic; }
-.hc-sel { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); }
+.hc-sel { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); box-sizing: border-box; }
 .hc-sel option { background: var(--read-surface); color: var(--read-text); }
 .hc-lapso { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .hc-bm-head { font-size: .9rem; padding: 8px 12px; border-radius: 10px; background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); line-height: 1.7; }
@@ -679,4 +679,10 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-verse-row { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .hc-verse-row:hover { border-color: var(--read-han); background: var(--read-overlay-hover); }
 .hc-search-results { margin-top: 10px; }
+@media (max-width: 640px) {
+  .hc-form { flex-direction: column; align-items: stretch; }
+  .hc-form label, .hc-grow { width: 100%; min-width: 0; }
+  .hc-form input, .hc-sel { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .hc-form button { width: 100%; min-height: 44px; }
+}
 </style>

@@ -202,15 +202,16 @@ function toggleExpand(age) {
 
 .sr-form {
   display: grid;
-  grid-template-columns: 1.6fr 1.4fr 0.5fr auto auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(84px, 0.55fr) auto auto;
   gap: 8px; align-items: end;
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 
 .sr-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); }
+  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
 
 .sr-form input {
+  width: 100%; min-width: 0; box-sizing: border-box;
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
@@ -298,5 +299,12 @@ function toggleExpand(age) {
 .empty-hint {
   font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
+}
+@media (max-width: 640px) {
+  .sr-form { grid-template-columns: 1fr; align-items: stretch; }
+  .sr-loc { grid-template-columns: 1fr; gap: 8px; }
+  .sr-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .sr-presets { flex-wrap: wrap; }
+  .preset-btn, .apply-btn { min-height: 44px; }
 }
 </style>

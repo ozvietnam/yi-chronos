@@ -87,3 +87,75 @@ describe("NavDropdown — độc quyền 1 menu mở", () => {
     expect(visibleMenus()).toHaveLength(0);
   });
 });
+
+describe("NavDropdown — lưới 2 cột cho menu dài trên máy tính bàn", () => {
+  let app;
+  let host;
+  const origInnerWidth = window.innerWidth;
+
+  const makeGroup = (label, count) => ({
+    label,
+    tabs: Array.from({ length: count }, (_, i) => ({
+      id: `tab-${i}`,
+      icon: "tu-vi",
+      label: `Mục ${i + 1}`,
+    })),
+  });
+
+  const mountTwo = (width) => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: width });
+    document.body.innerHTML = "";
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    app = createApp({
+      render: () =>
+        h("nav", [
+          h(NavDropdown, { key: "long", group: makeGroup("Khám phá thêm", 14), active: "" }),
+          h(NavDropdown, { key: "short", group: makeGroup("Tài khoản", 5), active: "" }),
+        ]),
+    });
+    app.mount(host);
+  };
+
+  afterEach(() => {
+    app?.unmount();
+    host?.remove();
+    document.body.innerHTML = "";
+    Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: origInnerWidth });
+  });
+
+  it(">= 12 mục trên desktop → is-two-col, rộng 448px; <= 5 mục → 1 cột 228px; khi đóng display === 'none'", async () => {
+    mountTwo(1440);
+    const triggers = [...host.querySelectorAll(".nav-dd-trigger")];
+    const menus = [...document.body.querySelectorAll(".nav-dd-menu")];
+    expect(menus[0].style.display).toBe("none");
+    expect(menus[1].style.display).toBe("none");
+
+    triggers[0].getBoundingClientRect = () => ({ left: 1300, right: 1420, top: 20, bottom: 56, width: 120, height: 36 });
+    triggers[0].click();
+    await nextTick();
+    await nextTick();
+    expect(menus[0].style.display).not.toBe("none");
+    expect(menus[0].classList.contains("is-two-col")).toBe(true);
+    expect(menus[0].style.width).toBe("448px");
+    expect(menus[0].style.left).toBe("984px");
+
+    triggers[1].click();
+    await nextTick();
+    await nextTick();
+    expect(menus[0].style.display).toBe("none");
+    expect(menus[1].classList.contains("is-two-col")).toBe(false);
+    expect(menus[1].style.width).toBe("228px");
+  });
+
+  it(">= 12 mục trên mobile <= 560px → vẫn 1 cột không bật is-two-col", async () => {
+    mountTwo(390);
+    const triggers = [...host.querySelectorAll(".nav-dd-trigger")];
+    const menus = [...document.body.querySelectorAll(".nav-dd-menu")];
+    triggers[0].click();
+    await nextTick();
+    await nextTick();
+    expect(menus[0].classList.contains("is-two-col")).toBe(false);
+    expect(menus[0].style.width).toBe("320px");
+  });
+});

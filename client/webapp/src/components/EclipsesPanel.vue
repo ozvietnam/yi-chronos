@@ -168,13 +168,14 @@ function fmtAge(age) {
   margin: 0; line-height: 1.5;
 }
 .ec-form {
-  display: grid; grid-template-columns: 1.6fr 1.2fr 0.5fr auto auto;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(84px, 0.55fr) auto auto;
   gap: 8px; align-items: end;
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
 }
 .ec-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.74rem; color: var(--read-text-dim); }
+  font-size: 0.74rem; color: var(--read-text-dim); min-width: 0; }
 .ec-form input {
+  width: 100%; min-width: 0; box-sizing: border-box;
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 5px 7px; font-size: 0.82rem;
 }
@@ -238,5 +239,12 @@ function fmtAge(age) {
 .empty-hint {
   font-size: 0.85rem; color: var(--read-text-dim);
   text-align: center; padding: 24px 0; margin: 0;
+}
+@media (max-width: 640px) {
+  .ec-form { grid-template-columns: 1fr; align-items: stretch; }
+  .ec-loc { grid-template-columns: 1fr; gap: 8px; }
+  .ec-form input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .ec-presets { flex-wrap: wrap; }
+  .preset-btn, .apply-btn { min-height: 44px; }
 }
 </style>

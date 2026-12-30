@@ -693,8 +693,9 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   box-shadow: none;
 }
 .hp-year-input {
-  width: 84px; padding: 8px 10px; border: 1px solid var(--read-border);
+  width: 96px; padding: 8px 10px; border: 1px solid var(--read-border);
   background: var(--read-bg-soft); color: var(--read-text); border-radius: 4px; font-size: 14px;
+  box-sizing: border-box;
 }
 .hp-month-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -729,7 +730,16 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 
 /* Cầu nối hai mắt */
 .hp-two-eyes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 640px) { .hp-two-eyes { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .hp-two-eyes { grid-template-columns: 1fr; }
+  .hp-row { flex-direction: column; }
+  .hp-row label, .hp-ct-label { width: 100%; min-width: 0; }
+  .hp-row input, .hp-row select, .hp-form textarea, .hp-year-input {
+    width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box;
+  }
+  .hp-btn-group { flex-direction: column; align-items: stretch; }
+  .hp-btn { width: 100%; min-height: 44px; }
+}
 .hp-badge { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
 .hp-badge.ok {
   background: var(--read-note-bg); color: var(--read-jade-soft);

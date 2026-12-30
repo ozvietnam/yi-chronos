@@ -351,6 +351,9 @@ async function runTrachNhat() {
 }
 .pt-form-grid input,
 .pt-form-grid select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
@@ -433,4 +436,13 @@ async function runTrachNhat() {
 .pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
 .pt-table th { color: var(--read-han, #e8be5a); }
 .pt-good { color: var(--read-green, #9ecbb3); font-weight: 600; }
+@media (max-width: 640px) {
+  .pt-tabs { flex-wrap: wrap; }
+  .pt-tab, .pt-btn-primary { min-height: 44px; }
+  .pt-form-grid { grid-template-columns: 1fr; }
+  .pt-form-grid label { width: 100%; min-width: 0; }
+  .pt-form-grid input,
+  .pt-form-grid select { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
+  .pt-inline { flex-direction: column; }
+}
 </style>
