@@ -60,26 +60,26 @@ VONG_PARADIGM = {
     "khoi_sinh": {
         "ten": "Quẻ Khởi Sinh",
         "doi_moi_khi": "Không bao giờ (cố định cả đời)",
-        "phan_anh": "Tượng khoảnh khắc Anh sinh ra — cấu trúc gốc",
-        "paradigm": "KHÔNG dùng để predict đời. Chỉ là tham chiếu cấu trúc.",
+        "phan_anh": "Tượng khoảnh khắc bạn sinh ra — cấu trúc gốc",
+        "paradigm": "Không dùng để đoán định đời người, chỉ làm tham chiếu cấu trúc.",
     },
     "luu_nien": {
         "ten": "Lưu Niên",
         "doi_moi_khi": "Đầu năm âm",
-        "phan_anh": "Tượng năm hiện tại Anh đi qua",
-        "paradigm": "Năm này Anh đi qua paradigm gì — không phải 'năm tốt/xấu'.",
+        "phan_anh": "Tượng năm hiện tại bạn đi qua",
+        "paradigm": "Năm này phản chiếu chủ đề gì — không phải 'năm tốt/xấu'.",
     },
     "luu_nguyet": {
         "ten": "Lưu Nguyệt",
         "doi_moi_khi": "Đầu tháng âm",
         "phan_anh": "Tượng tháng — chu kỳ ngắn hơn năm",
-        "paradigm": "Tháng này Anh đi qua paradigm gì.",
+        "paradigm": "Tháng này phản chiếu chủ đề ngắn hạn gì.",
     },
     "luu_nhat": {
         "ten": "Lưu Nhật",
         "doi_moi_khi": "23:00 (giờ Tý) — ngày Mai Hoa bắt đầu giờ Tý",
-        "phan_anh": "Tượng ngày — paradigm 24 tiếng",
-        "paradigm": "Ngày này Anh đi qua paradigm gì.",
+        "phan_anh": "Tượng ngày — chu kỳ 24 tiếng",
+        "paradigm": "Ngày này phản chiếu chủ đề gì.",
     },
     "luu_thoi": {
         "ten": "Lưu Thời",
@@ -324,7 +324,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
         if len(vks) >= 2:
             ten_quẻ = vongs[vks[0]]["chinh"].get("name_vi", que)
             number = vongs[vks[0]]["chinh"].get("number", 0)
-            tom_cot_raw = vongs[vks[0]].get("luan_giai", {}).get("tom_cot", "")
+            tom_cot_raw = str(vongs[vks[0]].get("luan_giai", {}).get("tom_cot") or "")
             tom_cot_clean = re.sub(r"[*_`]+", "", tom_cot_raw).strip()
             paradigm_short = tom_cot_clean.split(".")[0][:120]
             severity = "high" if len(vks) >= 3 else "medium"
@@ -447,7 +447,7 @@ def _build_tong_doc_narrative(vongs: dict, *casts) -> dict:
         c = vong["chinh"]
         lg = vong["luan_giai"]
         ten_quẻ = f"#{c['number']} {c['name_vi']}" if c.get("number") else c["name"]
-        tom = lg.get("tom_cot", "").split(".")[0].strip()[:120] if lg.get("tom_cot") else ""
+        tom = re.sub(r"[*_`]+", "", str(lg.get("tom_cot") or "")).split(".")[0].strip()[:120]
         return f"**{vong['paradigm_meta']['ten']}** = {ten_quẻ} ({c['name']}). {tom}"
 
     def _hao_line(v_key: str) -> str:
@@ -466,12 +466,12 @@ def _build_tong_doc_narrative(vongs: dict, *casts) -> dict:
 
 Hào động {v1.moving_line}: {_hao_line('vong_1_khoi_sinh')}
 
-→ Đây là **TƯỢNG SINH** của anh — KHÔNG predict đời, chỉ là cấu trúc tham chiếu.
+→ Đây là **TƯỢNG SINH** của bạn — không đoán định đời người, chỉ là cấu trúc tham chiếu.
 """
 
     # Đoạn 2: Vận năm
     gt_khoi_nien = giao_thoa_2_quẻ(v1.chinh_quai, v2.chinh_quai)
-    section_2 = f"""## 2. Lưu Niên — năm anh đi qua
+    section_2 = f"""## 2. Lưu Niên — năm bạn đi qua
 
 {_q_intro('vong_2_luu_nien')}
 
@@ -481,12 +481,12 @@ Hào động {v2.moving_line}: {_hao_line('vong_2_luu_nien')}
 - Thể vs Thể: {gt_khoi_nien['the_vs_the']['label_vi']}
 - Dụng vs Dụng: {gt_khoi_nien['dung_vs_dung']['label_vi']}
 
-→ {gt_khoi_nien['the_vs_the']['paradigm_note']} Năm này phản chiếu paradigm này cho anh.
+→ {gt_khoi_nien['the_vs_the']['paradigm_note']} Năm này phản chiếu chủ đề này cho bạn.
 """
 
     # Đoạn 3: Vận tháng + ngày
     gt_nien_nguyet = giao_thoa_2_quẻ(v2.chinh_quai, v3.chinh_quai)
-    section_3 = f"""## 3. Lưu Nguyệt + Lưu Nhật — paradigm ngắn hạn
+    section_3 = f"""## 3. Lưu Nguyệt + Lưu Nhật — chu kỳ ngắn hạn
 
 **Tháng**: {_q_intro('vong_3_luu_nguyet')}
 
@@ -511,7 +511,7 @@ Hào động ngày {v4.moving_line}: {_hao_line('vong_4_luu_nhat')}
 - Thể: {gt_khoi_vu_tru['the_vs_the']['label_vi']}
 - {gt_khoi_vu_tru['the_vs_the']['paradigm_note']}
 
-→ Khoảnh khắc này vũ trụ ở paradigm **{vongs['vong_6_vu_tru']['chinh']['name_vi']}** — anh phản chiếu qua quẻ Cộng hưởng **{vongs['vong_7_cong_huong']['chinh']['name_vi']}**.
+→ Khoảnh khắc này mang chủ đề quẻ **{vongs['vong_6_vu_tru']['chinh']['name_vi']}** — bạn phản chiếu qua quẻ Cộng hưởng **{vongs['vong_7_cong_huong']['chinh']['name_vi']}**.
 """
 
     # Cảnh báo paradigm cuối
@@ -588,7 +588,7 @@ def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
             "formula_trace": c.formula_trace,
             # CỐT: luận giải cụ thể cho UI
             "luan_giai": {
-                "tom_cot": brief.get("tom_cot", ""),
+                "tom_cot": re.sub(r"[*_`]+", "", str(brief.get("tom_cot") or "")).strip(),
                 "loi_kinh": brief.get("loi_kinh", ""),
                 "loi_kinh_dich": brief.get("loi_kinh_dich", ""),
                 "hao_brief": brief.get("hao_brief", ""),

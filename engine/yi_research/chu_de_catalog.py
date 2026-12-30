@@ -223,9 +223,9 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="phan_loai_nhan_hoc",
-        ten="Paradigm 'Phân loại nhân học cổ' (Hoàng Tuấn)",
+        ten="Góc nhìn 'Phân loại nhân học cổ' (Hoàng Tuấn)",
         truong_phai="ha-lac",
-        mo_ta="Hà Lạc + Tử Vi = MÔN PHÂN LOẠI NHÂN HỌC CỔ. Answer 'tại sao hàng triệu người cùng lá số?'",
+        mo_ta="Hà Lạc và Tử Vi như môn phân loại nhân học cổ — giải đáp câu hỏi vì sao hàng triệu người cùng lá số.",
         refs=(
             SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (5, 25), priority=1),
             SachRef("kinh-dich-va-he-nhi-phan", "Kinh Dịch và Hệ Nhị Phân", "Hoàng Tuấn", priority=2),
@@ -237,7 +237,7 @@ CATALOG: tuple[ChuDe, ...] = (
         truong_phai="ha-lac",
         mo_ta="Niên Mệnh (nạp âm 60 Giáp Tý) × Quẻ Tiên Thiên (sinh nhập/xuất). Đắc Thể = Niên Mệnh × Quẻ cung Thiên Can.",
         refs=(
-            SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (65, 72), priority=1, note="⭐ Paradigm độc đắc Hoàng Tuấn"),
+            SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (65, 72), priority=1, note="⭐ Góc nhìn đặc sắc Hoàng Tuấn"),
             SachRef("bat-tu-ha-lac-va-quy-dao-doi-nguoi", "Hà Lạc Xuân Cang", "Xuân Cang", priority=2),
         ),
         related_concepts=("niên mệnh", "đắc thể", "nạp âm", "sinh nhập"),
@@ -359,7 +359,7 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="vi_nhan_nghich_so",
-        ten="Paradigm vĩ nhân nghịch số",
+        ten="Các vĩ nhân nghịch số",
         truong_phai="cross",
         mo_ta="Hemingway, Van Gogh, Beethoven, Lobachevsky đều nghịch số mà lỗi lạc. Nghịch số chưa chắc xấu.",
         refs=(
