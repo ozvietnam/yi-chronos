@@ -209,7 +209,7 @@ def main() -> int:
         rules.append({
             "idx": idx, "ma": r["ma"], "cung": r["cung"], "sao": r["sao"],
             "sao_bit": star_bit[r["sao"]], "khi": r["khi"], "trang": r["trang"], "dk": dk,
-            "uses_hoa": uses_hoa, "has_gioi": any(mu == "gioi" for _, mu, _ in dk),
+            "uses_hoa": uses_hoa,
             "is_tuan_triet": r["sao"] in ("tuan_khong", "triet_khong"),
         })
 

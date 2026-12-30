@@ -13,7 +13,7 @@ Mọi con số trích trực tiếp từ [`so-lieu-dot-70-tan-bien-lvh-518k.json
 ## 1. Bức tranh tổng thể `tan_bien_cung.json` (`767` luật)
 
 - **Luật chết `tuan_khong` / `triet_khong`:** đúng **`26 / 767`** luật (`0 / 518.400` do lệch mã `tuan_khong`/`triet_khong` so với `tuan`/`triet` của `nguyet_do.py`; giữ nguyên chờ phê duyệt).
-- **Luật chết ngoài nhóm Tuần/Triệt:** **`0 / 741`** (`dead_non_tuan_triet_mas = []`).
+- **Luật chết ngoài nhóm Tuần/Triệt:** **`0 / 741`** (`dead_non_tuan_triet_mas = []`; phép quét tính an trực tiếp `muon=False`, không mượn chính tinh cung đối cho cung vô chính diệu).
 - **Bước nhảy ngược số trang (`trang`):** **`0`** (sắp đơn điệu sạch theo trang).
 - **Độ lệch theo `3` bảng Tứ Hóa:** **`18 / 31` (`58,06%`)** luật đổi số lá kích hoạt; đáng chú ý nhất là:
   - `#20107` (`phu_mau`, `hoa_ky`, `co:thai_duong co:thai_am chi:suu,mui`): `mac_dinh`/`trung_chau` **`1.548`** → `toan_thu_gian_the` **`2.412`** (`+864`, **`+55,81%`**).
@@ -33,7 +33,7 @@ Quét toàn bộ `data/tu_vi/*.json` cho mọi toán tử đòi đối số (`co
 - Tác động thực tế trên `518.400` lá:
   - Hành vi cũ (`khi: "toi"`): bật trên **`43.200`** lá (mọi lá có `Thái Âm` tại `Tật Ách`).
   - Đúng ý định (`khi: "toi:thai_am"` theo bảng `tan_bien`): chỉ **`16.992`** lá.
-  - **Bắn nhầm dương tính giả** khi `Thái Âm` sáng hoặc trung tính: **`26.208 / 43.200` (`60,67%`)**.
+  - **Bắn nhầm dương tính giả** khi `Thái Âm` sáng (`7` chi `sang`, không có nhánh trung tính trong bảng *Tân Biên*): **`26.208 / 43.200` (`60,67%`)**.
 *(Sẽ sửa dứt điểm `#20489` tách riêng khỏi `26` luật Tuần/Triệt và bổ sung cổng chặn rỗng đối số trong `doc_dieu_kien()` ở Đợt 71.)*
 
 ---
@@ -43,5 +43,5 @@ Quét toàn bộ `data/tu_vi/*.json` cho mọi toán tử đòi đối số (`co
 - **Hợp lệ cú pháp:** **`0`** điều kiện lỗi (`invalid_dk = []`).
 - **Phân bố tầng:** `dai_van = 25`, `luu_nien = 44` (một số luật dùng chung cả hai tầng).
 - **Phân bố cung:** `menh: 17`, `huynh_de: 11`, `dien_trach: 6`, `phu_the: 6`, `tai_bach: 6`, `tat_ach: 4`, `phu_mau: 2`, `quan_loc: 2`, `phuc_duc: 1`, `@thien_ma: 1`.
-- **Dùng nhóm sao (`macro`):** `$VSAT: 9`, `$SAT: 7`, `$CAT: 4`, `$PHUTA: 1`.
+- **Dùng nhóm sao (`macro`, trên trường `khi`):** `$VSAT: 9`, `$SAT: 7`, `$CAT: 4`, `$PHUTA: 1`. *(Riêng trường `goc` có thêm `14` luật dùng macro; toàn bộ vẫn nạp sạch qua `luat_van._bang()`.)*
 - **Bước nhảy ngược số trang:** **`1`** (`50054` trang `880` → `50055` trang `146`).
