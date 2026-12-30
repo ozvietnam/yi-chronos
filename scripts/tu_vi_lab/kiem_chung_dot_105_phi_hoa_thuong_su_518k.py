@@ -184,7 +184,7 @@ def _sweep_tu_hoa_518k() -> dict:
         by_stem_star: dict[str, dict[str, list[str]]] = {}
         for st in STEMS:
             pcan = pcan_by_stem[st]
-            # Wait: map palace can bi -> stars hóa by that can
+            # Lập chỉ mục sao -> danh sách (branch_index, hoa) theo can cung của năm sinh
             tmp: dict[str, list[tuple[int, str]]] = {}
             for bi in range(12):
                 for hoa, star in bang[pcan[bi]].items():
