@@ -115,7 +115,7 @@ Trương Ngung chỉ dẫn cách đưa hệ **Bát Quái** phối với Địa C
 
 **2. Phép Suy Trước Năm Vị (Tiền Ngũ Vị)**
 Một phép đoán định gia truyền đặc trưng của *Ngọc Chiếu*: đếm lùi/tiến năm vị từ từng trụ để tra gốc rễ:
-* Đếm trước **Năm** 5 vị để đoán tổ tiên (*từng biến đổi do bản SKQS khuyết chữ "Niên", căn cứ cặp đôi Niên-Nguyệt-Nhật-Thời phục nguyên chuẩn xác là Trụ Năm*);
+* Đếm trước **Năm** 5 vị để đoán tổ tiên (*từng biến đổi do bản Tứ Khố Toàn Thư khuyết chữ "Niên", căn cứ cặp đôi Niên-Nguyệt-Nhật-Thời phục nguyên chuẩn xác là Trụ Năm*);
 * Đếm trước **Tháng** 5 vị để xét cha mẹ và môn hộ;
 * Đếm trước **Ngày** 5 vị để xét bản thân, anh em và thê tử;
 * Đếm trước **Giờ** 5 vị để xét con cháu hậu duệ (lọt vào Tuần Không dễ tuyệt tự hoặc muộn đường con cái).

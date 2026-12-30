@@ -5,6 +5,7 @@
   "subject_id": "lich_phong_thuy",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
   "source_url": "https://zh.wikisource.org/wiki/%E7%96%91%E9%BE%8D%E7%B6%93",
   "pages": 4,
   "total_pages": 4,

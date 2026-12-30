@@ -177,11 +177,11 @@ Nơi chân khí tụ hợp là **Minh Đường**. Phẩm chất đầu tiên c�
 
 # Hám Long Kinh · Phần 08: Phá Quân Tinh (Hành Kim) — Tẩu Kỳ Khô Đạo & Đại Cục Sơn Xuyên Trung Thổ
 
-## I. Xuất Xứ Tam Đài Lục Phủ & 9 Thể Biến Của Phá Quân
+## I. Xuất Xứ Tam Đài Lục Phủ & 7 Thể Biến Tiêu Biểu Của Phá Quân
 
 Ngôi sao **Phá Quân** (hành Kim) có dáng như lá cờ bay trong gió (*tẩu kỳ*): phần đầu dựng cao chót vót, phần đuôi kéo dài thoai thoải xuống thấp, hai bên sườn dễ bị mất thế sạt hố vách dựng gãy nứt. Ít ai hay Phá Quân vốn từ sáu ngôi sao **Lục Phủ** biến ra, bên trên lấy **Tam Đài** (*Thượng Đài, Trung Đài, Hạ Đài*) làm tổ tông xa xôi, rồi mới hóa sinh cả sáu sao bên dưới. Thực tế, hai chữ *Tam Cát* không phải lúc nào cũng hiện nguyên hình hoàn mỹ mà có đến hơn nửa đại địa lấy thân Phá Quân làm bộ khung dẫn mạch, tới lúc sắp kết mới lột vỏ hiện ra hình tôn quý (*tôn tinh chiêm liễu tử long cốt, hoán liễu Phá Quân Liêm Lộc Văn*).
 
-Theo biến hóa Cửu Tinh, Phá Quân chia thành chín dáng điển hình:
+Trong biến hóa Cửu Tinh (*Phá Quân giai thụ Cửu Tinh biến*), nguyên văn liệt kê rõ bảy dáng điển hình ứng theo bảy ngôi sao (Tham Lang, Cự Môn, Lộc Tồn, Vũ Khúc, Liêm Trinh, Tả Phụ, Hữu Bật — không tách riêng mục cho Văn Khúc hay Phá Quân bản thể):
 1. **Tham Lang Phá Quân:** Từng tầng từng bậc như thang lên trời, đỉnh nhọn nhô tới trước có hang đá như gà cất tiếng gáy, mạch kéo mảnh như tơ nhện qua bãi bằng (gọi là *Cát Phá Địa*), qua nước qua đồng đều có ao hồ hai bên kẹp đi trước khi đổi sang Cự Môn dựng thành đại viên cục.
 2. **Cự Môn Phá Quân:** Nứt hình chữ thập trên đỉnh hơi tròn nghiêng ngả tựa chim gõ kiến mổ cành cao trên vách đá lộ mỏm, tạo chân vạc móng rồng cựa gà — loại này qua năm sáu lần bác hoán ắt phát vương hầu tể phụ.
 3. **Lộc Tồn Phá Quân:** Trên đỉnh bằng hai sườn lượn như xương sườn rắn lộ ra, phía trước như cây đại thụ đổ rạp sinh cành non vươn xuống đồng bằng; nếu thiếu hộ tống thì chỉ kết đền miếu.

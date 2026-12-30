@@ -244,7 +244,9 @@ Kinh nói: **Thanh Long cao tráng thì phú quý hùng hào.**
 
 # Quyển Hạ (Phần III) — Bảng Đối Chiếu Toàn Bộ 24 Sơn Âm Trạch & Dương Trạch
 
-| Sơn Vị (Thuận Từ Càn) | Ngũ Hành · Tượng Cung | Trong **Âm Trạch** (Đầu ở Tỵ · Đuôi ở Hợi) | Trong **Dương Trạch** (Đầu ở Hợi · Đuôi ở Tỵ) | Nhịp Tu Tạo Theo Cổ Pháp |
+> *Ghi chú đối chiếu Quyển Thượng & Quyển Hạ:* Quyển Thượng đặt mốc khởi tu **Đầu Rồng** ở Tỵ (Âm trạch) / Hợi (Dương trạch); sang Quyển Hạ, phần đồ giải đặt vị trí **Chu Tước · Đầu Rồng** tại Hợi (Âm trạch) / Tỵ (Dương trạch) theo góc nhìn tọa hướng tương ứng.
+
+| Sơn Vị (Thuận Từ Càn) | Ngũ Hành · Tượng Cung | Trong **Âm Trạch** (Đồ giải Quyển Hạ: Chu Tước ở Hợi) | Trong **Dương Trạch** (Đồ giải Quyển Hạ: Chu Tước ở Tỵ) | Nhịp Tu Tạo Theo Cổ Pháp |
 | --- | --- | --- | --- | --- |
 | Càn | Tứ Duy Tây Bắc | Thiên Môn · Dương Thủ (nên bằng chắc) | Thiên Môn · Âm Cực Dương Thủ (nên cao tráng) | Tháng 5 Đinh Nhâm (Bắc kỵ Nhâm Tý, Quý/Đinh Tỵ) |
 | Hợi | Thủy Địa Chi | Chu Tước · Đầu Rồng · Mệnh Cha | Thiên Phúc · Đuôi Rồng · Chuồng Lợn (cát) | Tháng 3 Đinh Nhâm (hoặc Cung Vũ tháng 7) |
@@ -266,7 +268,7 @@ Kinh nói: **Thanh Long cao tráng thì phú quý hùng hào.**
 | Mùi | Thổ Địa Chi | Thiên Phủ · Lầu Cao Gia Súc (cát) | Quan Ngục · Vợ Con Út (kỵ phạm) | Theo phép cung Đinh |
 | Khôn | Tứ Duy Tây Nam | Nhân Môn · Ruột Rồng · Phúc Nang (cát) | Nhân Môn · Mệnh Phụ Nữ (ưa thấp thưa) | Tháng 2 Ất Canh |
 | Thân | Kim Địa Chi | Cứu Đường · Ngọc Đường (cát) | Thiên Hình · Lưng Rồng · Trưởng Nữ | Tháng Chạp Ất Canh (họ Thương dùng tháng 4) |
-| Canh | Dương Kim Can | Trạch Đức · Cổng Nhà Xe (cát) | Trạch Hình · Thứ Nữ Thứ Phụ (kỵ cổng) | Âm theo Thân; Dương theo phép Hình Giáp |
+| Canh | Dương Kim Can | Trạch Đức · Cổng Nhà Xe (cát) | Trạch Hình · Thứ Phụ & Cháu Trai Lớn (kỵ cổng) | Âm theo Thân; Dương theo phép Hình Giáp |
 | Dậu | Kim Địa Chi | Đại Đức · Nhà Khách (cát) | Hình Ngục · Sườn Phải Rồng (kỵ phạm) | Theo phép cung Thân |
 | Tân | Âm Kim Can | Kim Y Thiên Tỉnh · Lầu Cửa (cát) | Đằng Xà Tụng Ngục · Khách Ngụ | Tháng 4 Ất Canh (từ Dậu về Tuất) |
 | Tuất | Thổ Địa Chi | *(Bản Tứ Khố ghi liền sang Ngoại Tốn)* | Bạch Hổ · Ngục Tụng · Nô Lục Súc | Theo phép cung Tân (đủ 24 lộ) |

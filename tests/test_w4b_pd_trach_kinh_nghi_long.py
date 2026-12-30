@@ -71,6 +71,7 @@ def test_w4b_5_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert manifest["pages"] == expected_pages
         assert manifest["total_pages"] == expected_pages
         assert manifest["page_range"] == [1, expected_pages]
+        assert manifest.get("extractor") == "lop_chu", bid
 
         md_text = md_path.read_text(encoding="utf-8")
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
