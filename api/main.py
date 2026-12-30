@@ -4184,7 +4184,6 @@ def yi_library_restored_books_list(response: Response) -> dict:
     total_chars = sum(b["chars"] for b in books)
     total_pages = sum(b["total_pages"] for b in books)
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
-    response.headers["Vary"] = "Accept-Encoding"
     return {
         "status": "ok",
         "total_books": len(books),
