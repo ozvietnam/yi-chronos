@@ -1,0 +1,175 @@
+{
+  "interpretation": {
+    "total_charts": 518400,
+    "verdict_counts": {
+      "favorable_ge_5": {
+        "count": 442368,
+        "pct": 85.3333
+      },
+      "mixed_m4_to_4": {
+        "count": 76032,
+        "pct": 14.6667
+      }
+    },
+    "total_score_min": -3,
+    "total_score_max": 49,
+    "total_score_mean": 23.3933,
+    "mvh_168_asymmetry": {
+      "level_counts": {
+        "vượng": 37,
+        "hãm": 50,
+        "miếu": 40,
+        "đắc": 34,
+        "bình": 7
+      },
+      "sum_168": 246,
+      "mean_per_cell": 1.4643,
+      "expected_14_stars_uniform": 20.5,
+      "hoa_mean_delta_on_chinh_tinh": 2.0
+    },
+    "total_score_dist": {
+      "-3": 15552,
+      "-2": 33408,
+      "-1": 16992,
+      "0": 7488,
+      "1": 2592,
+      "13": 33120,
+      "14": 55008,
+      "15": 11232,
+      "16": 11232,
+      "22": 16416,
+      "23": 27936,
+      "24": 19008,
+      "25": 27936,
+      "26": 20160,
+      "27": 30528,
+      "28": 4896,
+      "29": 5184,
+      "32": 15552,
+      "33": 25920,
+      "34": 5184,
+      "35": 5184,
+      "37": 27072,
+      "38": 44640,
+      "39": 9216,
+      "40": 8928,
+      "46": 11520,
+      "47": 18720,
+      "48": 4032,
+      "49": 3744
+    },
+    "palace_tag_counts": {
+      "challenging": {
+        "count": 1238112,
+        "pct": 19.9028
+      },
+      "empty": {
+        "count": 1029888,
+        "pct": 16.5556
+      },
+      "favorable": {
+        "count": 3334176,
+        "pct": 53.5972
+      },
+      "mixed": {
+        "count": 618624,
+        "pct": 9.9444
+      }
+    },
+    "dropped_tu_hoa_by_stem": {
+      "Bính": [
+        {
+          "hoa": "Khoa",
+          "star": "Văn Xương"
+        }
+      ],
+      "Mậu": [
+        {
+          "hoa": "Khoa",
+          "star": "Hữu Bật"
+        }
+      ],
+      "Kỷ": [
+        {
+          "hoa": "Kỵ",
+          "star": "Văn Khúc"
+        }
+      ],
+      "Tân": [
+        {
+          "hoa": "Khoa",
+          "star": "Văn Khúc"
+        },
+        {
+          "hoa": "Kỵ",
+          "star": "Văn Xương"
+        }
+      ],
+      "Nhâm": [
+        {
+          "hoa": "Khoa",
+          "star": "Tả Phù"
+        }
+      ]
+    },
+    "dropped_tu_hoa_stem_summary": {
+      "total_stems": 10,
+      "stems_with_dropped_hoa": 5,
+      "stems_with_dropped_hoa_khoa": 4,
+      "stems_with_dropped_hoa_ky": 2
+    },
+    "dropped_tu_hoa_charts": {
+      "any_hoa_dropped": {
+        "count": 259200,
+        "pct": 50.0
+      },
+      "hoa_khoa_dropped": {
+        "count": 207360,
+        "pct": 40.0
+      },
+      "hoa_ky_dropped": {
+        "count": 103680,
+        "pct": 20.0
+      }
+    },
+    "mieu_vuong_ham_source_check": {
+      "interpretation_note_says_tan_bien": true,
+      "mvh_docstring_mentions_toan_thu": true,
+      "mvh_docstring_mentions_tan_bien": true,
+      "note": "Đối chiếu bảng dữ liệu thực sự nạp trong engine/tu_vi/mieu_vuong_ham.py."
+    },
+    "sample_cross_check_score": 47
+  },
+  "cung_reading_q3": {
+    "available": true,
+    "total_q3_lines": 23,
+    "lines_with_chinh_tinh": 7,
+    "than_substring_hits": 2,
+    "than_probable_false_positive_hits": 2,
+    "than_false_positive_pct": 100.0,
+    "than_fp_examples": [
+      {
+        "page": 160,
+        "lid": "r011-r011-l002",
+        "snippet": "Không, Kiếp, tâm thân bất đắc ninh tĩnh"
+      },
+      {
+        "page": 160,
+        "lid": "r013-r013-l002",
+        "snippet": "thân tâm bất an. Thân tâm "
+      }
+    ],
+    "ty_case_sensitive_hits": 0,
+    "menh_case_sensitive_hits": 0,
+    "co_nguyet_dong_luong_lines": 0,
+    "co_nguyet_dong_luong_detected_all_4": 0
+  },
+  "deep_cung_filters": {
+    "uses_cau_sach_NANG": true,
+    "uses_bien_tap_NANG_LOI": true,
+    "uses_cross_school_BENH_NANG_RE": false,
+    "uses_mode_ro_directly": false,
+    "xu_cost": 10,
+    "refund_on_short_or_error": true
+  }
+}

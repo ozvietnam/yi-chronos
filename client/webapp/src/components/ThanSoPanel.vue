@@ -81,8 +81,9 @@ const lifePathPlain = computed(() => {
 });
 const karmicDebts = computed(() => result.value?.reading?.karmic_debts || []);
 function reduceKeepMaster(n) {
-  let x = Math.trunc(Number(n));
-  if (!Number.isFinite(x) || x <= 0) return null;
+  const num = Number(n);
+  if (!Number.isInteger(num) || num <= 0) return null;
+  let x = num;
   while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
     x = String(x).split("").reduce((acc, ch) => acc + Number(ch), 0);
   }
@@ -432,6 +433,9 @@ const ARC = {
           Không phải án kiếp trước. Khi cộng ra 13 / 14 / 16 / 19 rồi mới rút về 4 / 5 / 7 / 1,
           hệ ghi nhận thêm một thói quen cần luyện.
         </p>
+        <p class="ts-meta" data-test="karmic-base-rate">
+          Tỷ lệ nền thực tế (1900–2050, 55.152 ngày): khoảng 1/4 ngày sinh (25,20%) mang bài học kèm ở Đường Đời theo chuẩn Decoz cách A (13: 6,50% · 14: 6,44% · 16: 6,66% · 19: 5,60%) — không phải nhãn «hiếm».
+        </p>
         <article v-for="kd in karmicDebts" :key="'kd'+kd.number" class="ts-karmic-card">
           <header class="ts-karmic-head">
             <span class="ts-karmic-num">{{ kd.number }}→{{ kd.reduces_to }}</span>
@@ -549,6 +553,9 @@ const ARC = {
             </tbody>
           </table>
         </div>
+        <p class="ts-meta" data-test="challenge-base-rate">
+          Tỷ lệ nền Thử thách chính (1900–2050, 55.152 ngày): số 1 phổ biến nhất (25,95%), nhóm 0/1/2 chiếm tới 61,42% dân số; số 8 hiếm nhất (0,62%).
+        </p>
         <div v-if="result.deep_reading?.cycles?.pinnacles?.length" class="ts-pin-deep">
           <article v-for="(p, i) in result.deep_reading.cycles.pinnacles" :key="'pd'+i" class="ts-deep-card">
             <p>{{ p.read }}</p>
@@ -801,6 +808,9 @@ const ARC = {
           </p>
           <p v-if="result.method_audit.diverged || result.method_audit.karmic_hidden_by_shortcut" class="ts-audit-warn">
             Cách tính tắt bị lệch hoặc che bài học kèm — YI giữ cách A chuẩn Decoz.
+          </p>
+          <p class="ts-meta" data-test="method-audit-base-rate">
+            Đối chiếu 1900–2050 (55.152 ngày): 3 cách cộng lệch số đơn 0% (0/55.152); toàn bộ 20,90% ca khác biệt giữa chuẩn Decoz và cách tính tắt đều do số chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại, gấp 15,5 lần).
           </p>
           <template v-if="result.method_audit.expression">
             <p>{{ result.method_audit.expression.note }}</p>
@@ -1293,7 +1303,7 @@ const ARC = {
   border: 1px solid var(--read-border-strong, var(--read-border));
   background: var(--read-cite-bg, var(--read-surface));
   color: var(--ts-teal);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.3;
 }

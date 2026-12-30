@@ -1,0 +1,367 @@
+{
+  "case_matcher": {
+    "total_charts": 518400,
+    "any_match_count": 133632,
+    "any_match_pct": 25.7778,
+    "multi_match_distribution": {
+      "0": 384768,
+      "1": 126144,
+      "2": 7488
+    },
+    "pattern_meta": {
+      "tu_phu_dan": {
+        "supporting_stars_any": [
+          "Tả Phù",
+          "Hữu Bật",
+          "Văn Xương",
+          "Văn Khúc"
+        ],
+        "supporting_present_in_chinh_phu": [
+          "Tả Phù",
+          "Hữu Bật",
+          "Văn Xương",
+          "Văn Khúc"
+        ],
+        "supporting_missing_from_chinh_phu": [],
+        "supporting_in_vong_bac_si": [],
+        "tam_hop_check": {
+          "required": "Dần-Ngọ-Tuất",
+          "sorted_result": "Dần-Ngọ-Tuất",
+          "matches_sorted": true
+        },
+        "polarity": "cát",
+        "figures_count": 6
+      },
+      "tu_pha_thin_tuat": {
+        "supporting_stars_any": [],
+        "supporting_present_in_chinh_phu": [],
+        "supporting_missing_from_chinh_phu": [],
+        "supporting_in_vong_bac_si": [],
+        "tam_hop_check": null,
+        "polarity": "ambiguous_warning",
+        "figures_count": 2
+      },
+      "khong_tu_thien_di": {
+        "supporting_stars_any": [
+          "Thái Dương",
+          "Thái Âm",
+          "Văn Xương",
+          "Văn Khúc"
+        ],
+        "supporting_present_in_chinh_phu": [
+          "Thái Dương",
+          "Thái Âm",
+          "Văn Xương",
+          "Văn Khúc"
+        ],
+        "supporting_missing_from_chinh_phu": [],
+        "supporting_in_vong_bac_si": [],
+        "tam_hop_check": null,
+        "polarity": "cát_chí_thánh",
+        "figures_count": 1
+      },
+      "tu_lo_dung_manh": {
+        "supporting_stars_any": [
+          "Tướng Quân"
+        ],
+        "supporting_present_in_chinh_phu": [],
+        "supporting_missing_from_chinh_phu": [
+          "Tướng Quân"
+        ],
+        "supporting_in_vong_bac_si": [
+          "Tướng Quân"
+        ],
+        "tam_hop_check": null,
+        "polarity": "cát_dũng_mãnh",
+        "figures_count": 1
+      }
+    },
+    "pattern_match_counts": {
+      "tu_phu_dan": {
+        "count": 4320,
+        "pct": 0.8333,
+        "score_distribution": {
+          "18": 2160,
+          "22": 1440,
+          "26": 720
+        }
+      },
+      "tu_pha_thin_tuat": {
+        "count": 7200,
+        "pct": 1.3889,
+        "score_distribution": {
+          "15": 7200
+        }
+      },
+      "khong_tu_thien_di": {
+        "count": 86400,
+        "pct": 16.6667,
+        "score_distribution": {
+          "5": 21600,
+          "7": 28800,
+          "9": 24000,
+          "11": 9600,
+          "13": 2400
+        }
+      },
+      "tu_lo_dung_manh": {
+        "count": 43200,
+        "pct": 8.3333,
+        "score_distribution": {
+          "5": 28800,
+          "7": 14400
+        }
+      }
+    },
+    "tu_lo_exact_audit": {
+      "total": 518400,
+      "liem_tai_menh": 43200,
+      "liem_mieu_vuong_tai_menh": 21600,
+      "liem_tai_menh_hoi_tq": 14400,
+      "liem_mv_hoi_tq": 7056
+    },
+    "tuong_quan_slot_check": {
+      "total_slots": 518400,
+      "tq_tam_hop_hoac_dong_xung_menh": 172800,
+      "tq_dong_cung_menh": 43200
+    },
+    "notes": {
+      "all_stars_checked_in_case_matcher": "origin/main đã kiểm Tam Phương Tứ Chính qua _all_placed_stars(la_so) (bao gồm bac_si_belt)",
+      "sample_phu_tinh_keys_count": 6,
+      "sample_vong_bac_si_keys": [
+        "Bác Sĩ",
+        "Bệnh Phù",
+        "Hỷ Thần",
+        "Lực Sĩ",
+        "Phi Liêm",
+        "Phục Binh",
+        "Quan Phù",
+        "Thanh Long",
+        "Tiểu Hao",
+        "Tướng Quân",
+        "Tấu Thư",
+        "Đại Hao"
+      ],
+      "tuong_quan_locations_in_la_so": {
+        "bac_si_belt": [
+          "Bác Sĩ",
+          "Bệnh Phù",
+          "Hỷ Thần",
+          "Lực Sĩ",
+          "Phi Liêm",
+          "Phục Binh",
+          "Quan Phù",
+          "Thanh Long",
+          "Tiểu Hao",
+          "Tướng Quân",
+          "Tấu Thư",
+          "Đại Hao"
+        ]
+      },
+      "tam_hop_bug_note": "sorted(['Thân','Tý','Thìn']) = 'Thân-Thìn-Tý' != 'Thân-Tý-Thìn'; chỉ riêng Dần-Ngọ-Tuất tình cờ khớp Unicode và thừa vì đã khóa menh_branch='Dần'.",
+      "tu_lo_note": "Tử Lộ ghi 'Liêm Trinh nhập miếu hội Tướng Quân' nhưng JSON/code chỉ bắt buộc Liêm Trinh thủ Mệnh (8,3333%) — không bắt buộc miếu/vượng hay hội Tướng Quân."
+    }
+  },
+  "highlights": {
+    "total_charts": 518400,
+    "gender_invariant_verified": true,
+    "day_dependent_phu_tinh": [],
+    "cat_tinh_reachable_in_input": [
+      "an_quang",
+      "bat_toa",
+      "hoa_khoa",
+      "hoa_loc",
+      "hoa_quyen",
+      "huu_bat",
+      "loc_ton",
+      "long_tri",
+      "phuong_cac",
+      "ta_phu",
+      "tam_thai",
+      "thien_khoi",
+      "thien_ma",
+      "thien_viet",
+      "van_khuc",
+      "van_xuong"
+    ],
+    "cat_tinh_unreachable_in_input": [
+      "thien_quy"
+    ],
+    "sat_tinh_reachable_in_input": [
+      "da_la",
+      "dia_khong",
+      "dia_kiep",
+      "hoa_ky",
+      "hoa_tinh",
+      "kinh_duong",
+      "linh_tinh",
+      "thien_hinh"
+    ],
+    "sat_tinh_unreachable_in_input": [],
+    "tu_hoa_in_sang_toi_scan": [
+      "hoa_khoa",
+      "hoa_ky",
+      "hoa_loc",
+      "hoa_quyen"
+    ],
+    "sample_cung_sang_toi": {
+      "sang": [
+        4,
+        "Quan Lộc"
+      ],
+      "toi": [
+        3,
+        "Nô Bộc"
+      ]
+    },
+    "rates": {
+      "bat_ky_di_cach_menh": {
+        "count": 308040,
+        "pct": 59.4213
+      },
+      "cung_nang_ge_2": {
+        "count": 484194,
+        "pct": 93.4016
+      },
+      "cung_ruc_ge_2": {
+        "count": 518400,
+        "pct": 100.0
+      },
+      "hoa_ky_4_cung_chinh": {
+        "count": 172368,
+        "pct": 33.25
+      },
+      "khong_hoac_kiep_tai_menh": {
+        "count": 79200,
+        "pct": 15.2778
+      },
+      "loc_quyen_khoa_tai_menh": {
+        "count": 122556,
+        "pct": 23.6412
+      },
+      "menh_than_dong_cung": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "triet_tai_menh": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "tuan_hoac_triet_tai_menh": {
+        "count": 158400,
+        "pct": 30.5556
+      },
+      "tuan_tai_menh": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "tuan_va_triet_cung_menh": {
+        "count": 14400,
+        "pct": 2.7778
+      },
+      "vo_chinh_dieu": {
+        "count": 85824,
+        "pct": 16.5556
+      }
+    },
+    "max_cat_per_palace_dist": {
+      "2": 30300,
+      "3": 265744,
+      "4": 167032,
+      "5": 44400,
+      "6": 8898,
+      "7": 1638,
+      "8": 364,
+      "9": 18,
+      "10": 6
+    },
+    "max_sat_per_palace_dist": {
+      "1": 34206,
+      "2": 373860,
+      "3": 102672,
+      "4": 7470,
+      "5": 192
+    }
+  },
+  "cung_sao_mapping": {
+    "available": true,
+    "readonly_bug_in_engine": "engine/tu_vi/cung_sao_mapping.py:122 dùng sqlite3.connect(DB_PATH) không có ?mode=ro",
+    "total_candidate_rows": 6470,
+    "tagged_atoms": 3385,
+    "untagged_atoms": 3085,
+    "strong_atoms": 2853,
+    "weak_atoms": 532,
+    "strong_pct": 84.28,
+    "verified_1": 2662,
+    "verified_0": 723,
+    "filtered_cu_thien_luong": 34,
+    "unique_star_palace_pairs": 1005,
+    "unique_strong_pairs": 644,
+    "total_pair_edges": 6926,
+    "grid_168_coverage_all": 168,
+    "grid_168_coverage_strong": 168,
+    "y_mo_cua_entries": 414,
+    "by_school": {
+      "trung-chau-tu-vi-dau-so-2": 2047,
+      "tu-vi-dau-so-toan-thu-vu-tai-luc": 598,
+      "tu-vi-ham-so": 299,
+      "tu-vi-nghiem-ly-toan-thu-thien-luong": 149,
+      "tuvi-bon-ba-tiktok": 146,
+      "tu-vi-dau-so-toan-thu-zh": 86,
+      "nguyet-do-so-menh-tiktok": 31,
+      "tu-vi-huy-tuan-tiktok": 29
+    },
+    "top_10_pairs": [
+      {
+        "star": "tu_vi",
+        "palace": "menh",
+        "atoms": 132
+      },
+      {
+        "star": "thai_duong",
+        "palace": "menh",
+        "atoms": 74
+      },
+      {
+        "star": "vu_khuc",
+        "palace": "menh",
+        "atoms": 71
+      },
+      {
+        "star": "that_sat",
+        "palace": "menh",
+        "atoms": 63
+      },
+      {
+        "star": "thai_am",
+        "palace": "menh",
+        "atoms": 63
+      },
+      {
+        "star": "tu_vi",
+        "palace": "quan_loc",
+        "atoms": 58
+      },
+      {
+        "star": "pha_quan",
+        "palace": "menh",
+        "atoms": 57
+      },
+      {
+        "star": "vu_khuc",
+        "palace": "tai_bach",
+        "atoms": 55
+      },
+      {
+        "star": "thien_tuong",
+        "palace": "menh",
+        "atoms": 53
+      },
+      {
+        "star": "cu_mon",
+        "palace": "menh",
+        "atoms": 49
+      }
+    ]
+  }
+}

@@ -408,5 +408,38 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(host.querySelector('[data-test="py-master-hint-hero"]')).toBeNull();
     expect(host.querySelector('[data-test="py-master-hint-pill"]')).toBeNull();
     expect(host.querySelector('[data-test="py-master-hint-note"]')).toBeNull();
+    expect(host.querySelector('[data-test="challenge-base-rate"]')?.textContent).toContain("25,95%");
+    expect(host.querySelector('[data-test="method-audit-base-rate"]')?.textContent).toContain("20,90%");
+    expect(host.querySelector('[data-test="method-audit-base-rate"]')?.textContent).toContain("0/55.152");
+  });
+
+  it("hiện tỷ lệ nền 25,20% ở khung Bài học kèm khi người dùng có bài học kèm", async () => {
+    if (app) { app.unmount(); app = null; }
+    if (host) { host.remove(); host = null; }
+    vi.resetModules();
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("/api/than-so/glossary")) return tra({ numbers: {} });
+      if (String(url).includes("/api/than-so/cast")) {
+        return tra({
+          ...MOCK_CAST,
+          reading: {
+            ...MOCK_CAST.reading,
+            karmic_debts: [{ number: 14, reduces_to: 5, source: "Đường Đời", where_vi: "tổng gốc 14", theme_vi: "Điều độ", plain_vi: "Giữ nhịp." }],
+          },
+        });
+      }
+      return tra({});
+    }));
+    await dung();
+    const nameInput = host.querySelector('.ts-form input[type="text"]');
+    const dateInput = host.querySelector('.ts-form input[type="date"]');
+    nameInput.value = "Nguyễn Văn An";
+    nameInput.dispatchEvent(new Event("input"));
+    dateInput.value = "1990-05-15";
+    dateInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    expect(host.querySelector('[data-test="karmic-base-rate"]')?.textContent).toContain("25,20%");
   });
 });

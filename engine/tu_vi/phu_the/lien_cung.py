@@ -200,9 +200,8 @@ def _Q13_dia_khong_at_phuc_or_phu_or_tu(la_so: dict) -> dict[str, Any]:
 _PHUC_DUC_COMBO_WARN = {
     frozenset({"Liêm Trinh", "Thất Sát"}): (
         "⚠ Phúc Đức = Liêm-Thất + Phu Thê tổ hợp Tử-Tham/Vũ-Tham → "
-        "sách Trung Châu §5.3.6: 'mệnh xướng kĩ' (cổ, cảnh báo). "
-        "HIỆN ĐẠI: tâm lý dễ thiên ham muốn vật chất + tình dục lẫn lộn, "
-        "cần kỷ luật bản thân trong hôn nhân"
+        "sách cổ *Trung Châu Q2 §5.3.6* có cách diễn đạt khắt khe về thời xưa; "
+        "trong bối cảnh hiện đại chỉ đọc là lời nhắc cân bằng cảm xúc và vật chất, giữ kỷ luật cá nhân"
     ),
     frozenset({"Tử Vi", "Phá Quân"}): (
         "⚠ Phúc Đức = Tử-Phá → tâm bất an, dễ thay đổi quyết định hôn nhân, "

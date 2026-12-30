@@ -28,8 +28,8 @@ function nuDuongRa(nu) {
     <h4 class="section-h">
       Luận giải 12 cung
       <small class="interp-summary"
-        :data-tag="interpretation.chart_summary.total_polarity_score >= 5 ? 'fav' :
-                   interpretation.chart_summary.total_polarity_score <= -5 ? 'cha' : 'mid'">
+        :data-tag="interpretation.chart_summary.total_polarity_score >= 35 ? 'fav' :
+                   interpretation.chart_summary.total_polarity_score <= 13 ? 'cha' : 'mid'">
         · {{ interpretation.chart_summary.verdict }}
       </small>
     </h4>
