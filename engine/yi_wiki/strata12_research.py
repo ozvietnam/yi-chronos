@@ -1312,10 +1312,32 @@ def _pdf_cache_dir() -> Path:
     return Path(tempfile.gettempdir()) / "yi_wiki12_pdf_cache"
 
 
-def _pdf_cache_filename(slug: str, packs_sig: tuple[tuple[str, int, int], ...]) -> str:
+def _pdf_cache_filename(slug: str, packs_sig: tuple[tuple[str, ...], ...]) -> str:
     key_payload = f"{_PDF_TEMPLATE_VERSION}:{packs_sig}".encode("utf-8")
     sig_hash = hashlib.sha256(key_payload).hexdigest()[:16]
     return f"{slug}-{sig_hash}.pdf"
+
+
+@lru_cache(maxsize=8)
+def _packs_content_sig_cached(
+    packs_dir_str: str,
+    stat_sig: tuple[tuple[str, int, int], ...],
+) -> tuple[tuple[str, int | str, ...], ...]:
+    """Đổi dấu vân tay `mtime_ns` sang băm nội dung SHA-256 để cache PDF sống xuyên Docker deploy."""
+    packs_dir = Path(packs_dir_str)
+    rows: list[tuple[str, int | str, ...]] = []
+    for name, mtime_ns, size in stat_sig:
+        path = packs_dir / name
+        if not path.is_file():
+            rows.append((name, mtime_ns, size))
+            continue
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        except OSError:
+            rows.append((name, mtime_ns, size))
+            continue
+        rows.append((name, digest))
+    return tuple(rows)
 
 
 def _is_owned_by_current_user(st: os.stat_result) -> bool:
@@ -1622,7 +1644,8 @@ def render_monograph_pdf(slug: str) -> tuple[bytes, str] | None:
     if not _is_public_domain(mono.get("source_license_spdx")):
         raise PermissionError("Chỉ cho phép xuất PDF đối với chuyên khảo PUBLIC-DOMAIN.")
     packs_dir = DEFAULT_PACKS_DIR.resolve()
+    packs_sig = _packs_content_sig_cached(str(packs_dir), _dir_sig(packs_dir, "*.json"))
     try:
-        return _cached_render_pdf(slug, _dir_sig(packs_dir, "*.json"))
+        return _cached_render_pdf(slug, packs_sig)
     except FileNotFoundError:
         return None
