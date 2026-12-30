@@ -3,11 +3,12 @@
 (`data/restored_books/balliett-philosophy-of-numbers/content.md`) & xuất bản PDF v2.0 A4.
 
 Gồm 2 phần sạch chuẩn độc giả:
-- Phần I (Tiếng Việt): hệ thống nguyên lý B0–B3, phương pháp Birth Digit, bảng 11 rung động
+- Phần I (Tiếng Việt): hệ thống nguyên lý, phương pháp Birth Digit, bảng 11 rung động
   (1–9 & 11, 22) kèm đối chiếu xung đột màu Cheiro, mẫu nguyên âm Ch.XX, ranh giới chống Barnum.
-- Phần II (Nguyên tác tiếng Anh PD 1908/1917): làm sạch lỗi OCR Abbyy (gộp dòng vỡ, nối gạch
-  nối cuối dòng, bỏ tiêu đề chạy trang/số trang, dùng tên chương sạch từ Index pp. vi–vii;
-  giữ ghi chú trung thực khi OCR thiếu CHAPTER XVI và biểu đồ Life Song p.102).
+- Phần II (Nguyên tác tiếng Anh PD 1908/1917): đủ 36/36 chương (Preface + Chapters I–XXXVI,
+  đã nhận diện cả `GHAPTER XVI` lỗi OCR), giữ chính xác câu mở đầu từng chương, cắt bỏ rác
+  tem khử axit 2004 cuối bản quét, lọc tiêu đề chạy trang (`OP`/`TH£`/`UF£`/số trang), và
+  ghi chú trung thực biểu đồ Life Song tr.102 bị mất trong OCR gốc.
 
 Chạy:
     .venv/bin/python3 scripts/build_balliett_full_edition.py
@@ -29,7 +30,6 @@ OUT_MANIFEST = BOOK_DIR / "manifest.json"
 OUT_PDF = ROOT / "data/published/balliett-philosophy-of-numbers-v2.0.pdf"
 EDITION_DATE = "12/2026"
 
-# Tên chương sạch theo Index pp. vi–vii (bản in 1917 Fifth Edition, LoC 08001111)
 _CHAPTER_TITLES: dict[str, str] = {
     "CHAPTER I": "Your First Birth",
     "CHAPTER II": "Eventful Births",
@@ -46,6 +46,7 @@ _CHAPTER_TITLES: dict[str, str] = {
     "CHAPTER XIII": "What Have I Been Doing in the Past?",
     "CHAPTER XIV": "The Music of the Trees",
     "CHAPTER XV": "Of What Practical Use Are Colors and Notes?",
+    "CHAPTER XVI": "The Spiritual Birthday",
     "CHAPTER XVII": "Colors and Their Individual Meaning",
     "CHAPTER XVIII": "To Find the Controlling Color in Your Number",
     "CHAPTER XIX": "How to Find Your Life Song",
@@ -68,10 +69,41 @@ _CHAPTER_TITLES: dict[str, str] = {
     "CHAPTER XXXVI": "To Find the Character of Different Parts of Cities or States",
 }
 
+# Bỏ đúng các dòng thuộc khối tiêu đề chương ở bản OCR (không cắt câu mở đầu thật)
+_BODY_START_ANCHORS: dict[str, str] = {
+    "CHAPTER V": "PYTHAGORAS",
+    "CHAPTER VII": "No. 4.",
+    "CHAPTER VIII": "No. 8.",
+    "CHAPTER XII": "No. 8",
+    "CHAPTER XVII": "No. i",
+    "CHAPTER XXI": "M",
+    "CHAPTER XXIV": "PYTHAGORAS",
+    "CHAPTER XXV": "IDAHO",
+    "CHAPTER XXVIII": "ALABAMA",
+    "CHAPTER XXX": "Delaware",
+    "CHAPTER XXXI": "THIS group",
+    "CHAPTER XXXIV": "THIS group",
+    "CHAPTER XXXV": "PORTO RICO",
+    "CHAPTER XXXVI": "PHILADELPHIA",
+}
+
 _RUNNING_HEADER_RE = re.compile(
-    r"^(?:\d{1,3}|[ivxlc]+|io|ll|i\d|\d{1,3}\s+the[:;]?\s+philosophy\s+of\s+numbers|the[:;]?\s+philosophy\s+of\s+numbers\s+\d{1,3}|"
-    r"\(\s*\d{1,3}\s*\)|index\s*.*|philosophy\s+of\s+numbers)$",
+    r"^(?:\d{1,3}|[ivxlc]{1,5}|io|ll|i\d|qd\s+ii|\(\s*\d{1,3}\s*\)|index\s*.*"
+    r"|.*philosophy\s+o[fp]\s+numbers.*"
+    r"|.*(?:how\s+to\s+find\s+your\s+u[f^][e£]\s+song|individual\s+colors|the\s+music\s+of\s+the\s+trees"
+    r"|practical\s+use\s+of\s+color\s+and\s+notes|the\s+spiritual\s+birthday|philadelphia)\s*\d{0,3}"
+    r"|\.:.*■.*)$",
     re.IGNORECASE,
+)
+_CAPS_RUNNING_HEADER_RE = re.compile(
+    r"^(?:\d{1,3}\s+[A-Z][A-Z\s£^,'’.:;-]{4,48}|[A-Z][A-Z\s£^,'’.:;-]{4,48}\s+\d{1,3})$"
+)
+
+_VI_MUST_NOT: tuple[str, ...] = (
+    "Không kê đơn màu sắc 'may mắn' để mua sắm hay mặc nhằm cầu tài vận.",
+    "Không chẩn đoán bệnh tật từ danh sách bộ phận cơ thể gắn với con số.",
+    "Không khuyến nghị mua đá quý như biện pháp chữa lành bắt buộc.",
+    "Không tiên đoán sự kiện hay ra quyết định lớn dựa vào ngày Spiritual Birthday.",
 )
 
 
@@ -82,8 +114,26 @@ def _strip_ocr_line_refs(ref: str) -> str:
     return "; ".join(c for c in cleaned if c)
 
 
+def _clean_part1_text(s: str) -> str:
+    return (
+        s.replace("khớp letter_maps.json engine", "khớp bảng quy đổi chữ cái Pytago")
+        .replace("present BOTH, không ghi đè", "trình bày song song hai hệ, không ghi đè")
+        .replace("Optional deep layer B2+.", "Lớp tham chiếu mở rộng.")
+        .strip()
+    )
+
+
+def _is_ocr_noise_line(s: str) -> bool:
+    if _RUNNING_HEADER_RE.match(s):
+        return True
+    if _CAPS_RUNNING_HEADER_RE.match(s):
+        return True
+    if "■" in s or ("^" in s and len(s) < 35):
+        return True
+    return False
+
+
 def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
-    """Gộp các dòng bị ngắt cột thành đoạn văn sạch, nối gạch nối cuối dòng, bỏ tiêu đề chạy trang."""
     paras: list[str] = []
     cur: list[str] = []
 
@@ -99,24 +149,16 @@ def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
             else:
                 joined += " " + part
         joined = re.sub(r"\s+", " ", joined).strip()
-        if joined and not _RUNNING_HEADER_RE.match(joined):
+        if joined and not _is_ocr_noise_line(joined):
             paras.append(joined)
         cur.clear()
 
     for ln in raw_lines:
         s = re.sub(r"\s+", " ", ln).strip()
-        if not s:
+        if not s or _is_ocr_noise_line(s):
             _flush()
             continue
-        if _RUNNING_HEADER_RE.match(s):
-            _flush()
-            continue
-        # Bỏ dòng tiêu đề chạy kiểu "24 the philosophy of numbers" / "philosophy of numbers 45"
-        if "philosophy of numbers" in s.lower() and len(s) <= 45:
-            _flush()
-            continue
-        # Chống markdown nhầm '#' / '|' / '```' / '####' từ nhiễu OCR
-        s = s.replace("```", "").replace("####", "")
+        s = s.replace("```", "").replace("####", "").replace("^", "")
         if s.startswith(("#", ">")):
             s = s.lstrip("#> ").strip()
         if s:
@@ -125,56 +167,67 @@ def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
     return "\n\n".join(paras)
 
 
+def _trim_title_block(label: str, body_lines: list[str]) -> list[str]:
+    """Loại bỏ đúng khối tiêu đề chương ở bản OCR, giữ nguyên 100% câu mở đầu thật."""
+    anchor = _BODY_START_ANCHORS.get(label)
+    if anchor:
+        for i, ln in enumerate(body_lines):
+            s = re.sub(r"\s+", " ", ln).strip()
+            if s.startswith(anchor):
+                # Riêng Ch.XXI có chữ cái đầu rơi (drop-cap "M" + "ONEY...")
+                if label == "CHAPTER XXI" and s == "M":
+                    rest = body_lines[i + 1 :]
+                    for j, rln in enumerate(rest):
+                        rs = re.sub(r"\s+", " ", rln).strip()
+                        if rs.startswith("ONEY"):
+                            return ["MONEY" + rs[4:]] + rest[j + 1 :]
+                return body_lines[i:]
+    # Mặc định: bỏ các dòng trống đầu + đúng 1 khối tiêu đề trước dòng trống kế tiếp
+    i = 0
+    while i < len(body_lines) and not body_lines[i].strip():
+        i += 1
+    while i < len(body_lines) and body_lines[i].strip():
+        i += 1
+    while i < len(body_lines) and not body_lines[i].strip():
+        i += 1
+    return body_lines[i:]
+
+
 def _parse_ocr_chapters(ocr_text: str) -> tuple[str, list[tuple[str, str]]]:
     lines = ocr_text.splitlines()
-    # Tìm ranh PREFACE và từng CHAPTER
+    # Cắt sạch đuôi tem khử axit Bookkeeper 2004 / mã vạch Library of Congress sau Ch.XXXVI
+    end_limit = len(lines)
+    for i, ln in enumerate(lines):
+        if "Deacidified" in ln or "LIBRARY OF CONGRESS" in ln or re.match(r"^\s*W\s+132\s+8\?", ln):
+            end_limit = i
+            break
+    lines = lines[:end_limit]
+
     marks: list[tuple[int, str]] = []
     for i, ln in enumerate(lines):
         s = re.sub(r"\s+", " ", ln).strip()
         if s == "PREFACE":
             marks.append((i, "PREFACE"))
-        elif re.fullmatch(r"CHAPTER [IVXLC]+", s):
-            marks.append((i, s))
+        elif m := re.fullmatch(r"[CG]HAPTER\s+([IVXLC]+)", s):
+            marks.append((i, f"CHAPTER {m.group(1)}"))
 
     preface = ""
     chapters: list[tuple[str, str]] = []
     for idx, (pos, label) in enumerate(marks):
         end = marks[idx + 1][0] if idx + 1 < len(marks) else len(lines)
         body_lines = lines[pos + 1 : end]
-        # Bỏ 1–3 dòng tiêu đề chương thô ngay sau CHAPTER N (đã thay bằng _CHAPTER_TITLES sạch)
         if label.startswith("CHAPTER"):
-            skipped = 0
-            start_body = 0
-            while start_body < len(body_lines) and skipped < 4:
-                s = re.sub(r"\s+", " ", body_lines[start_body]).strip()
-                if not s:
-                    start_body += 1
-                    continue
-                # Chỉ bỏ dòng tiêu đề ngắn trước đoạn văn thật đầu tiên
-                if len(s) <= 68 and skipped < 2 and not s.endswith("."):
-                    skipped += 1
-                    start_body += 1
-                    continue
-                break
-            body_lines = body_lines[start_body:]
+            trimmed = _trim_title_block(label, body_lines)
             clean_title = f"{label} — {_CHAPTER_TITLES.get(label, '').strip()}"
-            if label == "CHAPTER XVII":
-                # Ghi chú trung thực giữa XV và XVII
-                chapters.append((
-                    "Ghi chú đối soát: CHAPTER XVI",
-                    "*Bản quét OCR Internet Archive (`philosophyofnum00ball`) bỏ khuyết tiêu đề CHAPTER XVI "
-                    "giữa Chương XV và Chương XVII; ấn bản giữ nguyên văn gốc và không tự bịa nội dung thiếu.*",
-                ))
             if label == "CHAPTER XIX":
                 body_text = (
                     "> *Ghi chú biểu đồ:* Biểu đồ *Complete Life Song With Esoteric Key-note* (tr. 102 bản in) "
                     "bị mất trong lớp OCR gốc — không tự dựng lại.\n\n"
-                    + _reflow_ocr_paragraphs(body_lines)
+                    + _reflow_ocr_paragraphs(trimmed)
                 )
             else:
-                body_text = _reflow_ocr_paragraphs(body_lines)
-            if body_text:
-                chapters.append((clean_title, body_text))
+                body_text = _reflow_ocr_paragraphs(trimmed)
+            chapters.append((clean_title, body_text))
         elif label == "PREFACE":
             preface = _reflow_ocr_paragraphs(body_lines)
     return preface, chapters
@@ -184,6 +237,7 @@ def _build_full_markdown() -> str:
     data = json.loads(SRC_JSON.read_text(encoding="utf-8"))
     ocr_text = SRC_OCR.read_text(encoding="utf-8", errors="replace")
     preface, chapters = _parse_ocr_chapters(ocr_text)
+    assert len(chapters) == 36, f"Kỳ vọng đủ 36 chương, thực tế {len(chapters)}"
 
     parts: list[str] = [
         "# Triết Lý Của Những Con Số — Âm & Sắc (Trọn Bộ)",
@@ -208,7 +262,7 @@ def _build_full_markdown() -> str:
     for p in data.get("name_vibration_principles", []):
         ch_ref = _strip_ocr_line_refs(str(p.get("ocr_ref") or ""))
         suffix = f" ({ch_ref})" if ch_ref else ""
-        parts.append(f"- **{p['id']}**{suffix}: {p['text_vi']}")
+        parts.append(f"- **{p['id']}**{suffix}: {_clean_part1_text(str(p['text_vi']))}")
 
     bd = data.get("birth_digit_method", {})
     if bd:
@@ -238,14 +292,14 @@ def _build_full_markdown() -> str:
         tones = ", ".join(item.get("tones") or [])
         colors = ", ".join(item.get("colors_vi") or [])
         kw = ", ".join((item.get("keywords_vi") or [])[:4])
-        conflict = str(item.get("cheiro_color_conflict") or "Xem đối chiếu trong nguyên tác").replace("|", "/")
+        conflict = _clean_part1_text(str(item.get("cheiro_color_conflict") or "Xem đối chiếu trong nguyên tác")).replace("|", "/")
         parts.append(f"| **{k}** | {tones} | {colors} | {kw} | {conflict} |")
 
     parts.extend(["", "### Mẫu Nguyên Âm Trong Tên Số (Chương XX)", ""])
     ev = data.get("esoteric_vowel_patterns", {})
     if ev.get("patterns"):
         parts.extend([
-            ev.get("doc_vi", ""),
+            _clean_part1_text(str(ev.get("doc_vi", ""))),
             "",
             "| Số | Nguyên âm | Tổng nội hàm | Ghi chú |",
             "|---|---|---|---|",
@@ -272,18 +326,18 @@ def _build_full_markdown() -> str:
             f"- **Spiritual Birthday:** {sb.get('method', '')} — Ví dụ: {sb.get('example', '')} (*{sb.get('yi', '')}*)."
         )
     parts.append("")
-    for item in (data.get("practical_use_yi") or {}).get("yi_must_not", []):
+    for item in _VI_MUST_NOT:
         parts.append(f"- **Không dùng để:** {item}")
 
     parts.extend([
         "",
-        "## Phần II — Nguyên Tác Tiếng Anh Đầy Đủ (Public Domain, 1908/1917)",
+        "## Phần II — Nguyên Tác Tiếng Anh Đầy Đủ (Public Domain, 1908/1917 — 36 Chương)",
         "",
-        "> *Lưu ý văn bản gốc:* Phần dưới giữ trọn bản số hóa Internet Archive (`philosophyofnum00ball`) "
-        "sau khi gộp dòng, nối gạch nối cuối dòng và loại bỏ số trang/tiêu đề lặp. Một vài lỗi nhận dạng ký tự "
-        "từ bản in cổ 1917 vẫn được giữ cẩn trọng để không làm sai lệch nguyên tác lịch sử. Riêng nội dung về "
-        "cơ thể, tài chính hay đá quý trong sách gốc chỉ mang giá trị văn hóa – lịch sử đầu thế kỷ XX, "
-        "không phải chỉ dẫn y khoa hay đầu tư.",
+        "> *Lưu ý văn bản gốc:* Phần dưới giữ trọn **36/36 chương** từ bản số hóa Internet Archive "
+        "(`philosophyofnum00ball`) sau khi gộp dòng, nối gạch nối cuối dòng, loại bỏ số trang/tiêu đề chạy "
+        "và tem khử axit thư viện (2004). Một vài lỗi nhận dạng ký tự lẻ trong bản in cổ 1917 vẫn được giữ "
+        "thận trọng để bảo toàn nguyên tác. Các đoạn nhắc đến cơ thể, tiền tệ hay đá quý chỉ mang giá trị "
+        "văn hóa – lịch sử đầu thế kỷ XX, không phải chỉ dẫn y khoa hay tài chính.",
         "",
     ])
     if preface:
@@ -299,12 +353,13 @@ CSS = """
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: Georgia, "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
+body { font-family: "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
   color:#2b2b2b; line-height:1.5; font-size:9.3pt; text-align:left; }
 h1 { color:#ba4d00; font-size:16.5pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.22em; margin:1.2em 0 .5em; break-after: avoid; }
 h2 { color:#ba4d00; font-size:13.5pt; border-bottom:1.5px solid #ba4d00;
-  padding-bottom:.15em; margin:1.2em 0 .45em; page-break-before: always; break-after: avoid; }
+  padding-bottom:.15em; margin:1.1em 0 .45em; break-after: avoid; }
+h2.part-two { page-break-before: always; }
 h3 { color:#806000; font-size:10.6pt; margin:.9em 0 .32em; break-after: avoid; }
 blockquote { border-left:3.5px solid #d9a449; background:#fff9e3;
   padding:.5em .8em; margin:.7em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
@@ -317,7 +372,7 @@ em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
 code { background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:8pt; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { page-break-before: avoid; }
-#TOC ul { list-style:none; padding-left:1em; line-height:1.4; }
+#TOC ul { list-style:none; padding-left:1em; line-height:1.38; font-size:8.6pt; }
 #TOC > ul { padding-left:0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 """
@@ -334,7 +389,7 @@ def _build_pdf(content_md: str) -> None:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     cover = (
         "---\n"
-        'title: "TRIẾT LÝ CỦA NHỮNG CON SỐ — ÂM & SẮC (TRỌN BỘ)"\n'
+        'title: "TRIẾT LÝ CỦA NHỮNG CON SỐ — ÂM & SẮC (TRỌN BỘ 36 CHƯƠNG)"\n'
         'subtitle: "The Philosophy of Numbers: Their Tone and Colors (L. Dow Balliett, 1908/1917 · Public Domain)"\n'
         'author: "L. Dow Balliett · YI-CHRONOS — Ấn bản song ngữ dẫn giải & nguyên tác"\n'
         f'date: "{EDITION_DATE}"\n'
@@ -342,12 +397,8 @@ def _build_pdf(content_md: str) -> None:
         'toc-title: "Mục lục"\n'
         "---\n\n"
     )
-    # Bỏ H1 đầu của content_md vì cover YAML đã hiển thị tiêu đề
     body_lines = content_md.splitlines()
-    if body_lines and body_lines[0].startswith("# "):
-        body_md = "\n".join(body_lines[1:]).lstrip()
-    else:
-        body_md = content_md
+    body_md = "\n".join(body_lines[1:]).lstrip() if body_lines and body_lines[0].startswith("# ") else content_md
 
     with tempfile.TemporaryDirectory() as td:
         md_path = Path(td) / "balliett_full.md"
@@ -364,6 +415,7 @@ def _build_pdf(content_md: str) -> None:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
+        html_text = re.sub(r'(<h2[^>]*)(>Phần II —)', r'\1 class="part-two"\2', html_text)
         html_path.write_text(html_text, encoding="utf-8")
         from weasyprint import HTML
 
@@ -381,8 +433,8 @@ def main() -> int:
     manifest["extractor"] = "lop_chu"
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (trọn bộ Phần I dẫn giải VN + Phần II nguyên tác EN 1908/1917 trên kệ web + PDF v2.0 A4; "
-        "OCR thiếu CHAPTER XVI & biểu đồ Life Song tr.102 nên không tự bịa)"
+        "6/6 (trọn bộ Phần I dẫn giải VN + Phần II nguyên tác EN 1908/1917 đủ 36/36 chương trên kệ web + PDF v2.0 A4; "
+        "biểu đồ Life Song tr.102 mất trong OCR gốc nên không tự bịa)"
     )
     manifest["published_pdf"] = "data/published/balliett-philosophy-of-numbers-v2.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

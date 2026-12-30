@@ -20,7 +20,7 @@
 - **name_change_consciousness** (Ch.II; Ch.IX): Đổi tên chỉ xảy ra khi đã earned vibration mới — đổi ý thức thì đổi tên; không hack số.
 - **first_trinity_expression** (Ch.II; Ch.VI): 1-2-3 = ấn tượng → tái ấn tượng → biểu đạt; số 3 phải hòa C (1) và D (2) mới trọn.
 - **life_song_keynote** (Ch.V; Ch.XIX): Tháng·ngày·năm sinh cho colors + key-note của incarnation; tên giữ motif quá khứ — hát/strike notes để mở kênh, không bói.
-- **letter_map_pythagorean** (Ch.II): Bảng chữ A=1…I=9, J=1…R=9, S=1…Z=8 (Pythagorean) — khớp letter_maps.json engine.
+- **letter_map_pythagorean** (Ch.II): Bảng chữ A=1…I=9, J=1…R=9, S=1…Z=8 (Pythagorean) — khớp bảng quy đổi chữ cái Pytago.
 
 ### Phương pháp tính Số Ngày Sinh (Balliett khác Decoz và Cheiro)
 
@@ -32,7 +32,7 @@ Balliett birth vibration: digit(tháng) + digit(ngày) + digit(năm) → rút g�
 
 | Số | Âm (Nốt nhạc) | Sắc (Balliett) | Từ khóa đồng dạng | Đối chiếu hệ Cheiro |
 |---|---|---|---|---|
-| **1** | C | ngọn lửa, ánh lửa | unity, nguyên lý, mystic, light-bearer | Cheiro 1 = gold/yellow — present BOTH, không ghi đè |
+| **1** | C | ngọn lửa, ánh lửa | unity, nguyên lý, mystic, light-bearer | Cheiro 1 = gold/yellow — trình bày song song hai hệ, không ghi đè |
 | **2** | D | vàng gold | spirit-matter, harmony, partnership, lines | CONFLICT: Cheiro 2 = greens/cream/white |
 | **3** | E, C, D | không màu riêng — biểu đạt gold flame từ 1+2 | expression, trinity, peacemaker, Christ love | CONFLICT: Cheiro 3 = mauve/violet Jupiter |
 | **4** | F | xanh dương, xanh lá | intellect, earth-sky, builder, land | Partial: Cheiro 4 = electric blues/greys |
@@ -46,7 +46,7 @@ Balliett birth vibration: digit(tháng) + digit(ngày) + digit(năm) → rút g�
 
 ### Mẫu Nguyên Âm Trong Tên Số (Chương XX)
 
-Ch.XX — pattern nguyên âm trong TỪ số (ONE, TWO…), không thay Soul Urge sum. Optional deep layer B2+.
+Ch.XX — pattern nguyên âm trong TỪ số (ONE, TWO…), không thay Soul Urge sum. Lớp tham chiếu mở rộng.
 
 | Số | Nguyên âm | Tổng nội hàm | Ghi chú |
 |---|---|---|---|
@@ -68,18 +68,16 @@ Ch.XX — pattern nguyên âm trong TỪ số (ONE, TWO…), không thay Soul Ur
 - **Nguyên lý:** Key-note = tone của Balliett birth digit; name = motif quá khứ. Sing/strike để mở kênh — không may.
 - **Spiritual Birthday:** days in each month sharing birth day-digit — Ví dụ: Born day 1 → 1,10,19,28 (*ngày luyện, không ngày may*).
 
-- **Không dùng để:** Prescribe lucky colors to buy/wear for fortune
-- **Không dùng để:** Diagnose illness from number-body part lists
-- **Không dùng để:** Recommend gems as mandatory purchases
-- **Không dùng để:** Predict events from Spiritual Birthday days
+- **Không dùng để:** Không kê đơn màu sắc 'may mắn' để mua sắm hay mặc nhằm cầu tài vận.
+- **Không dùng để:** Không chẩn đoán bệnh tật từ danh sách bộ phận cơ thể gắn với con số.
+- **Không dùng để:** Không khuyến nghị mua đá quý như biện pháp chữa lành bắt buộc.
+- **Không dùng để:** Không tiên đoán sự kiện hay ra quyết định lớn dựa vào ngày Spiritual Birthday.
 
-## Phần II — Nguyên Tác Tiếng Anh Đầy Đủ (Public Domain, 1908/1917)
+## Phần II — Nguyên Tác Tiếng Anh Đầy Đủ (Public Domain, 1908/1917 — 36 Chương)
 
-> *Lưu ý văn bản gốc:* Phần dưới giữ trọn bản số hóa Internet Archive (`philosophyofnum00ball`) sau khi gộp dòng, nối gạch nối cuối dòng và loại bỏ số trang/tiêu đề lặp. Một vài lỗi nhận dạng ký tự từ bản in cổ 1917 vẫn được giữ cẩn trọng để không làm sai lệch nguyên tác lịch sử. Riêng nội dung về cơ thể, tài chính hay đá quý trong sách gốc chỉ mang giá trị văn hóa – lịch sử đầu thế kỷ XX, không phải chỉ dẫn y khoa hay đầu tư.
+> *Lưu ý văn bản gốc:* Phần dưới giữ trọn **36/36 chương** từ bản số hóa Internet Archive (`philosophyofnum00ball`) sau khi gộp dòng, nối gạch nối cuối dòng, loại bỏ số trang/tiêu đề chạy và tem khử axit thư viện (2004). Một vài lỗi nhận dạng ký tự lẻ trong bản in cổ 1917 vẫn được giữ thận trọng để bảo toàn nguyên tác. Các đoạn nhắc đến cơ thể, tiền tệ hay đá quý chỉ mang giá trị văn hóa – lịch sử đầu thế kỷ XX, không phải chỉ dẫn y khoa hay tài chính.
 
 ### Preface (Lời Tựa Nguyên Bản)
-
-This book has been written in response to the requests of those who are interested in the study of Number Vibration. They came from all parts of the world asking for more of the simplified knowledge founded upon the one principle of Unity — that all things have but one source — and express in different forms the unity of the whole. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. From this source many unwritten laws can be made plain.
 
 With greetings,
 
@@ -87,7 +85,7 @@ THE AUTHOR.
 
 ### CHAPTER I — Your First Birth
 
-part of this great universe, moved from cradle to grave by seen and unseen forces, no doubt has pondered upon at least two vital questions,— Why am I here? Why must I fill a place in life which appears so crowded with mistakes?
+WHOEVER realizes himself as an individual part of this great universe, moved from cradle to grave by seen and unseen forces, no doubt has pondered upon at least two vital questions,— Why am I here? Why must I fill a place in life which appears so crowded with mistakes?
 
 You know there must be a first cause for the individuality you are expressing. You know you are a soul in a body walking the earth and holding communication with like beings of limited memories.
 
@@ -113,8 +111,6 @@ When the conscious soul decides upon an earth life, with the eye of the Spirit i
 
 When a soul decides again to enter upon another work day of life in which to amend some weakness of character, it takes upon itself a mystical substance called the tody with which to struggle with earth's vibrations. If in any incarnation the individual refuses to let the soul guide him, he makes but little progress, and like the child who did not do his errand well, he returns to his home having gained but little of that which he came to seek; not having made strong vibrations nor gained strength of character.
 
-12 THE PHILOSOPHY OP NUMBERS
-
 Unlike the body the soul will not masquerade and will express only the truth, so that when coming to this world it will be known by its own vibration which represents the moral strength it has earned in the past. It seeks parents and is born under natural law, holding positions in life from which it wishes to learn some needed lesson. Upon some one point the parent and child must vibrate together. This must be true or there would be no point of attraction between them. The child's soul seeks the soul love of the parent, the soul of the parent seeks the soul love of the child. There may be an antagonism upon the physical plane, but the higher self has called them together.
 
 The most important point for the child is the time it comes to earth. As it comes of its own accord it chooses the place it needs either to gratify its ambition or to work in a limited sphere.
@@ -131,15 +127,13 @@ Not until the Trinity of Body, Soul and Spirit are attuned to earth life can the
 
 When a name is to be given to a child it must vibrate to the exact soul growth attained. The soul will not masquerade. The intellect may desire to advance itself, but not until a growth is gained will the soul allow the statement to be made. Thousands of names bear almost the same vibration as a whole, yet have different forms such as John and Sarah, both of which vibrate to 2, yet one denotes a man and the other a woman, and the vowels are different. So a child's soul arises at the approach of baptism and silently influences its parents and guardians to a name expressing the vibration of the growth of its higher self. This accounts for the many changes of name even at the altar rail. The name shows the past
 
-14 TH£ PHILOSOPHY OP NUMBERS
-
 growth of the individual and by carefully studying the number vibration you can catch glimpses of the struggles and victories of the past ages. By studying the birth number vibration of present life you can see what the individual wishes to gain in this incarnation. When he succeeds either consciously or unconsciously he will change his name in some way to show the strength of character gained in this life. Some have come to work to win ; others to repair weak points, to do over work improperly done in the past.
 
 If we believed the soul had its beginning in this present body we would have to believe in its end. We are one with the Divine, have lived always and will live forever. This theory explains many things otherwise inexplicable. One man rides in a rubber-tired coach with footmen sitting behind with folded arms, showing submission to his fellow man; another with black skin bears the burden of his race, while beside him walks one with the bearing and power of a king. All these are but souls seeking growth in every phase of life, through every aspect of experience.
 
 ### CHAPTER II — Eventful Births
 
-the limited vibrations — those under 8 — and has entered the free vibrations (8, 9, 22, 11), his journeys through the events of earth are nearing an end. After this he usually comes as a helper to those who are bearing strong numbers. These people are far stronger than they appear. They are probably using only a part of their force, that part which i« missionary. When we go to the South we take with ur only light clothing. So men generally, as they walk rl:e earth, appear very different from what they really ar^. Bodies are prone to masquerade, so we must look deep!; into the soul to find of what the individual is capable and what he can overcome. By our own intellectual power we understand things in this world as great or small, but in the Spirit world there is no great neither is there small. So when men see great souls doing trifling work they sigh in pity and say, "A wasted life." The pity is that they cannot understand. These great souls may be doing the necessary work to perfect the harmony of their vibra-
+WHEN the individual has successfully passed the limited vibrations — those under 8 — and has entered the free vibrations (8, 9, 22, 11), his journeys through the events of earth are nearing an end. After this he usually comes as a helper to those who are bearing strong numbers. These people are far stronger than they appear. They are probably using only a part of their force, that part which i« missionary. When we go to the South we take with ur only light clothing. So men generally, as they walk rl:e earth, appear very different from what they really ar. Bodies are prone to masquerade, so we must look deep!; into the soul to find of what the individual is capable and what he can overcome. By our own intellectual power we understand things in this world as great or small, but in the Spirit world there is no great neither is there small. So when men see great souls doing trifling work they sigh in pity and say, "A wasted life." The pity is that they cannot understand. These great souls may be doing the necessary work to perfect the harmony of their vibra-
 
 tion. You will find many advanced souls working in a limited vibration shown in their birth number ; some make many mistakes, but try again and again to do that which is needed.
 
@@ -157,17 +151,9 @@ To find your own numbers divide the alphabet into nine parts, thus : —
 
 123456789 abed e fghi j k 1 m n o p q r s tuvwxyz
 
-l8 THE PHILOSOPHY OP NUMBERS
-
 Take for example the name of Henry Elder. H is found to vibrate to 8
 
 -rt (t it (< a it -
-
-■vr tt tt tt tt tt ^
-
-■p tt tt tt tt tt f>.
-
-■\r it a it te tt ^
 
 Add these numbers to find the digit of Henry, 3
 
@@ -221,8 +207,6 @@ sacred cycle of creation, assimilation and expression.
 
 They also denote the action of the mind found in im-
 
-20 the: philosophy op numbers
-
 pression, re-impression and expression. When this trinity of numbers is found in digit or single name or birth vibration it shows the power of harmonious expression.
 
 The cube is formed of the numbers 4, 5, 6, 7. These are the vibrations that seem limited in action, and yet each contains enough success for the happiness of any one bearing it if he seeks the highest of his vibrations.
@@ -247,15 +231,11 @@ A fruit may be greatly appreciated one season and the following year we may be i
 
 To get a scientific cause for these expressions of life, to understand what has been taught us by Pythagoras, Plato, Aristotle and Socrates, we must realize that these philosophers were mystics. A mystic at that time, as at the present, believed in the Oneness of All; that everything came from one source; that
 
-22 THE) PHILOSOPHY OP NUMBERS
-
 every separate thing was entirely dependent upon every other separate thing, and yet all the separate things were joined in the Great Universal Chain of Infinite Lives.
 
 We have had many beautiful theories of colors and of the auros which surround us, called also astral colors which are controlled by our birth, but no one has yet been able to tell us how these months came by their colors. I have explained my theory before many scientific men and women and asked them to correct any statement I made which was not true. I now ask you to do the same, as I am ready to accept a better theory should one offer.
 
 This is the way in which I believe we receive our colors. Mineralogists teach that storms are caused by different planets which approach each other in high heaven. Some are classed as friendly, others as malevolent, and still others as neutral. Each planet is loaded with its own kind of minerals and is revolving at its own rate of vibration. Nature in all parts shows a three-fold motion — the trinity of three parts made one is expressed in every seed, in every bud and in man. So each mineral in a planet has its coarse, fine and finer part. For instance take copper. Its finer part is verdigris, which forms upon the surface when exposed to the air. This makes the astral color of the mineral copper and is called the mystical part. But it is not mystical, it is real.
-
-INDIVIDUAL COLORS 23
 
 Iron throws out the red found in iron rust. In coal we find the irridescent colors of the prism. These colors belong to these especial minerals, each mineral having its own color. When a planet approaches another the mineral that predominates in that world is sending out its colors filling full the surrounding atmosphere with its tint.
 
@@ -273,7 +253,7 @@ A man can run an engine when it is properly adjusted, with fire and coal and wat
 
 ### CHAPTER IV — The Use of Birth Vibrations
 
-color or colors of the birth vibration is the most important as it colors all the environment through which you must make the journey of life. When the journey shall be finished all the victories won will be tinged with this color and when the soul comes back for other wTork the victories gained in the last life will be stored as character and will then be expressed in a name number which vibrates to this color or colors. Individual bodies have certain predominating minerals. A No. 2 has lived or is living in the gold color, as 2 vibrates to gold. An 1 1 and the other free numbers attract all the colors of the other free numbers. An 8 may not have gained all the vibrations belonging to 9, 11, 22, but it may return to repair weak points of character or as a messenger;
+AS colors have different rates of vibration the color or colors of the birth vibration is the most important as it colors all the environment through which you must make the journey of life. When the journey shall be finished all the victories won will be tinged with this color and when the soul comes back for other wTork the victories gained in the last life will be stored as character and will then be expressed in a name number which vibrates to this color or colors. Individual bodies have certain predominating minerals. A No. 2 has lived or is living in the gold color, as 2 vibrates to gold. An 1 1 and the other free numbers attract all the colors of the other free numbers. An 8 may not have gained all the vibrations belonging to 9, 11, 22, but it may return to repair weak points of character or as a messenger;
 
 When persons meet as individuals they often clash, as do planets, from the inharmony of their colors. These things are no more than expressions of harmony or inharmony on the physical plane. De-
 
@@ -292,8 +272,6 @@ who overcame death, the cross and the turmoil will dissolve in peace. The aura o
 The color of the birth vibration must ever be kept before the mind and eye, as these colors grow dull and impure when the thoughts are impure, but down to their deepest shades become bright and radiant as the result of true thinking.
 
 ### CHAPTER V — The Meaning of Colors as Disclosed Through Vibration of Numbers (as Taught by Pythagoras)
-
-by Pythagoras
 
 PYTHAGORAS taught that the world and the Heavens and all therein vibrate to the digits, which means any number from i to 9.
 
@@ -441,8 +419,6 @@ This table is more fully found in Balliett's "Success through strength of vibrat
 
 IF your name number or birth digit as a whole is I, place one foot directly in front of the other at a distance of 12 inches — raise right arm perfectly straight in front of ear, the first finger pointing upward, left arm straight at side with finger pointing downward. Think of yourself as a line of strength and truth made by the creator when the world was formed. This line stands to-day as the principle of life and expresses the Unity of all things. You should be able to help those who wish to understand this unity. If you do not understand this principle and break or disrupt it in your own mind your weakness lies right here. Your force is broken. To understand it, stand as this line shows, with one hand pointing to the highest, the other in the earth vibrations. Breathe slowly as though bringing the force from the depths of earth, bringing it through feet, legs, and up through the body following the line through bowels, stomach and vocal organs through the face to the top of the head. Expel slowly, sending the current down back
 
-EXERCISES TO DEVELOP YOUR OWN VIBRATION 33
-
 of head, through back of neck, pausing at back of neck, and solar plexus, down through the vertebrae using each section as a step until the base is reached. Now pause and realize it at this point as well as in the solar plexus lying back of the stomach and at the base of the brain that the reservoirs lie, in which magnetism is stored. Send the current to earth the same as when inhaling. Repeat five times. Do this daily, changing position of feet and hands from right to left. Breathe without allowing a break in the current at any place in the body. It is unity you wish to express and if the vibration breaks, stop and try again until you succeed. Then stop for that time. If the current is sent from head to foot unbroken, it is life-giving. But if this law is broken, inharmony upon all planes is the result. Hum the note of C.
 
 No. 2.
@@ -452,8 +428,6 @@ If you are a No. 2 you will find yourself benefitted by this exercise : —
 Stand with arms outstretched directly in front of ear, with the shoulders, hands and fingers in a straight line.
 
 Stand on the balls of both feet, placed parallel. Draw slowly a breath from the depths of earth as a vehicle for the force. Bring it slowly through the body up to the head and let is pass out through your arms and fingers in straight lines, also sending out a
-
-34 the philosophy op numbers
 
 vibration from the top of the head, withdraw the lines, making them return with an incoming breath from fingertips and top of head, sending it slowly down through your body to the earth. Do this and you will see the lines come and go outside of your body. They are your own vibrations controlled by concentration and have in them the magnetic force that opens doors you long to open in the spiritual and material world. 2 in Geometry is lines. You stand for it, one line Spirit, the other Matter. When Spirit rules it governs matter; when Matter is allowed to rule, the man weakens in spiritual strength.
 
@@ -467,8 +441,6 @@ The 2 character is a combination of 1 and its own. You are to express them both.
 
 Remember always that you are emotional and impressionable, and unless you keep your own high
 
-EXERCISES TO DEVELOP YOUR OWN VIBRATION 35
-
 ideals always present, you are liable to be swayed by your surroundings and to express anything offered to you for expression. You must be so firmly rooted and grounded in truth that it will be impossible for anything below your ideals to find a channel of expression through you.
 
 Your vibration is the Christ number for the uplifting of the race — it is through the 3, 6, and 9 that expression is given. If this principle were kept clearly in mind, music, literature and all the arts would be uplifted and the education of the race would make rapid progress. You are the 3 principle, the Trinity, which is found in all nature — in Father, Son and Holy Spirit, in Body, Soul and Spirit, in Father, Mother, Child. In nature Unity in Diversity Makes Harmony. Your note is E ; hum and sing it and use the 1 and 2 exercises, but with them use your own especial note.
@@ -476,8 +448,6 @@ Your vibration is the Christ number for the uplifting of the race — it is thro
 The first three numbers, 1, 2, 3, compose the first Trinity. 1, of course, is C, 2 vibrates D and 3 vibrates E. Now 3 may join with the C of 1 and make a perfect harmony, or it may make an incomplete harmony by expressing only the D of the 2. Virtually C, D, E all belong to 3, and it rests with each individual 3 to say what notes or harmony it will express.
 
 Your success depends upon always keeping yourself intact, expressing the trinity of Father, Son and Spirit. Every joy and pleasure ever expressed in the world is contained in this trinity of 3. If there is a
-
-36 THE PHILOSOPHY OP NUMBERS
 
 sting beneath a pleasure that pleasure is not in the right vibration for you; look a little higher and you will find its counterpart there with a lasting joy the other did not know. When you do this the higher seems to weary the lower and finally drives it out of your environment.
 
@@ -511,8 +481,6 @@ No. 7.
 
 If your name digit or birth vibration is J, stand or sit with body passive; if sitting, with hands lying
 
-40 THE PHILOSOPHY OP NUMBERS
-
 in lap and hold the thought of the source of all life flowing into the innermost recesses of your being, where is stored the knowledge of Spirit and Matter. In this reservoir is stored the force ready and waiting to aid both you and every other soul incarnate. You cannot advance alone. Your gifts gained by selfishness will drop from you, for they have never been bathed in the pure waters of life.
 
 Every day, sitting, standing, or lying, hold to the strength at the centre, call it diaphragm or solar plexus, it matters net, and breathe a deep breath as coming through all parts of your body to this one centre. Then holding firmly to this one point send out streams of love until there is not an atom in your body that does not vibrate to this good thought. Send it afar to every one who needs it. It holds in latency just the thing suffering souls need and you clear their atmosphere and make it possible for them to get what they need for their highest good. Send this vibration to those whom you do not love as well as to those whom you do love. You will soon find yourself freed from the bondage of resentment.
@@ -537,7 +505,7 @@ your brain realize it. You should stand ready to help every other soul sing his 
 
 You have reached the foreground of expression and all notes are in your soul only waiting there for you to give them expression in the world they desire to bring into harmony.
 
-Your greatest power lies in the sound of C. Strike it clearly in all its ranges and hum it sending its vibration to every part of your body and brain. Sing also the combination of your birth, the digit notes of month, day and year, finishing with the digit of the whole, striking it with precision. Also use the exercises of I, 2, 4, 6, using your own life sounds. ■
+Your greatest power lies in the sound of C. Strike it clearly in all its ranges and hum it sending its vibration to every part of your body and brain. Sing also the combination of your birth, the digit notes of month, day and year, finishing with the digit of the whole, striking it with precision. Also use the
 
 EXERCISES (CONTINUED) — FREE NUMBERS 43
 
@@ -548,8 +516,6 @@ If 9 is the digit of your name or birth vibration, the almost whole gamut of sou
 You should realize by this time that all souls are as one soul and that your soul and the Great Soul know no difference between them. They are in constant communion and only the cloak of flesh holds them apart. To stand apart, separating yourself by discordant vibrations is a false position for you as a 9 to hold. You no longer are the expression of a separate soul, but represent the great free body of universal Brotherhood and yet you may be expressing the exact opposite and acting as a discordant in the choir of the music of the Spheres.
 
 You should help every brother who is striving to make the vibration you now hold. He may outrun you in the race for the perfect life we are still striving for, the life showing in the vibrations of 8, 9, 1 1, 22, when they are not won as a whole. The master is trying to use you for the betterment of the race. The note for your individual development is D. Sing it as your chief helper if it is your birth vibration and use any or all of the exercises of 1, 3, 5 and 7. Using
-
-44 TH£ PHILOSOPHY OP NUMBERS
 
 their vibration or Spirit note may recall their memories, and if you hold to their highest, you will find in them latent aid. Remember, you are your brother's keeper and without outward demonstration or desire for worldly gain pick up their notes when they falter, and your own song will be enriched as you help others.
 
@@ -575,7 +541,7 @@ All the exercises and breaths in the" whole gamut of vibrations are yours. You h
 
 ### CHAPTER IX — Your Name — Its Color and Sound
 
-dent— that which my parents just happened to give me." This is never true. You will admit the soul is older than your present lifetime. It takes the value from life to think that God or Nature has supreme favorites, to some of whom He gives all good things while others go destitute. In this there would be no justice. If man's soul has not always lived it must have an end, because that which has a beginning must logically come to an end. The body dies and is cast aside like a worn-out garment, but the soul lives on getting experience of all kinds with the single end in view of becoming a perfect character. The ideal must have been implanted in the ray before it left the Godhead. The ideal man is Jesus, who came to show us what a man should be. The man who in any station in life is doing his best, is making strong vibrations which will show as free numbers. Every act done with a lofty aim opens a vibration of the soul, which lets in the natural sun, and the Son of God is born again. Because a man is not holding a high
+YOU will often hear it said, "My name is an accident— that which my parents just happened to give me." This is never true. You will admit the soul is older than your present lifetime. It takes the value from life to think that God or Nature has supreme favorites, to some of whom He gives all good things while others go destitute. In this there would be no justice. If man's soul has not always lived it must have an end, because that which has a beginning must logically come to an end. The body dies and is cast aside like a worn-out garment, but the soul lives on getting experience of all kinds with the single end in view of becoming a perfect character. The ideal must have been implanted in the ray before it left the Godhead. The ideal man is Jesus, who came to show us what a man should be. The man who in any station in life is doing his best, is making strong vibrations which will show as free numbers. Every act done with a lofty aim opens a vibration of the soul, which lets in the natural sun, and the Son of God is born again. Because a man is not holding a high
 
 YOUR NAME — ITS COLOR AND SOUND 47
 
@@ -625,8 +591,6 @@ It can express a boundless Christ love and, when occasion demands, show to the w
 
 As beauty abounds so freely in this world, so we
 
-52 THE PHILOSOPHY OP NUMBERS
-
 find the 3 a joyous and happy nature. Whenever you find this vibration in a name, it always wishes to express the vibration before or after it. When it is found in the birth number, it means you came to reexpress the vibrations found in the name number.
 
 It has no colors of its own, it must express the color of No. 1 vibration, a gold flame.
@@ -636,8 +600,6 @@ This number closes the Trinity and is considered as vibrating at a high commerci
 Suppose your name is Mary Jones. Mary vibrates 3, Jones 9. The meaning is that Mary has ex* pressed the high free soul nature in the past and now she may have come with a No. 4 or No. 6 birth path. She holds latent within her soul these beautiful high vibrations and may not be wholly conscious of them and be living now in a lower birth vibration to gain mastery of a weak point in her soul's growth. It always means expression.
 
 3 closes the first Trinity of Body, Mind and Spirit. 3 expresses this Trinity. The mind works first by impression. You see the words I have written? This is 1. If you let them sink into your mind and then put them together in words, that is re-impression or No. 2. No. 3 is expression. Not to express yourself in some way weakens the individual. The stronger the impression, the clearer the re-impression, the better will be the expression, and it will express either
-
-READING INDIVIDUAL NAME VIBRATIONS 53
 
 negative or positive conditions. E as well as C and D have much to tell you. Always sing the air or chords that lie under your hand, as it is the mission of 3 to express. If 3 is your name number, you have already expressed it, then express your birth number.
 
@@ -653,8 +615,6 @@ Your past incarnations have been rich in music, as you show familiarity with Sch
 
 Your trees speak of a southern clime in mahogany and red-wood. Your fruits are grapes and the lime.
 
-54 the; philosophy op numbers
-
 The instrument you have played on is the trombone.
 
 You vibrate to all angels. Mary is your patron saint, and the wreath, which is endless, is the emblem you have expressed.
@@ -665,8 +625,6 @@ If your birth vibration is 3, all these things you must seek, buy, or in some wa
 
 3 is a principle running through all numbers, and when found in a name shows the owner knows what mental unity means and has attained some time in past lives glimpses of Cosmic Consciousness 8, 9, 11, 22 possesses. The Cosmic Consciousness, which may be illustrated by this story told of a youth who wanted to go into the temple to administer the rites of the order, but the priest thought he had not made the connecting link of consciousness between the human and the divine. So he told the lad to go out into the world and bring back one thousand horses for his God. The lad was without money, but he went out into the streets and began crying "My God wants one thousand horses, my God wants one thousand horses." He went about for days and nights repeating this cry until at last the people wearied of hearing it and finally were touched with compassion and one and another began bringing in a horse. The cry went on and the horses
 
-READING INDIVIDUAL NAME VIBRATIONS 55
-
 increased in number until men volunteered to care for them. By this time the boy was crying nothing but "God — horses," and finally, utterly unmindful of the result of his words, the boy merely whispered "God." He took the horses to the priest as a gift from God and man. The unity had been made by a thousand persons and the priest took the lad into the temple as one who had gained Universal Consciousness.
 
 So persons vibrating to the high numbers, 8, 9, 11, 22 have in some past life done something that opened to them cosmic intelligence. Persons who have not a strong number may make one in this life by holding fast to one high unselfish principle until it sinks into the body vibration.
@@ -675,13 +633,11 @@ It is a grave mistake to think a word cannot be made to reach far out and far in
 
 ### CHAPTER XI — Reading Individual Name Numbers — 4, 5, 6, 7
 
-the F note and know the secrets of that musical
+IF your name digit is 4, you have passed in safety the F note and know the secrets of that musical
 
 vibration. What you now desire to do lies in the note of your birth path. If 4 is your birth number, find all there is in 4 or F. Of all the numbers this is the most personal; it deals with the intellect and judges everything both in the seen and unseen world from an intellectual standpoint. If you live in the highest part of your vibration, you will build, by your own energy, landmarks along life's pathway on which your name will be carved; if you drop to the vibration of self, ignoring your fellow workers, your monuments will crumble and another builder, working with higher motives, will take your place. It is your patriotic duty to protect your family and country. It is in your vibration to do it, and if you have not sufficient bodily vigor to do it, you are not living in your own vibration. No. 4 means physical and mental strength.
 
 Green and blue vibrations have surrounded you from your first breath. These are the colors of the
-
-READING INDIVIDUAL NAMK NUMBERS 57
 
 earth and sky, a green earth to live upon and a blue sky that tells you that just above the intellect there is a plane of spirit that will open to you when intellect can go no further and your highest self claims the wisdom that lies there ready when you shall have grown into a knowledge of its presence. This is the work found in the blue vibration. The green shows you the green foliage of earth and the banks of commerce. To own land and to appropriate it for self and family is the desire of a person working in the 4 vibration. If you have passed the 4, as shown by having it in your name, do not let your past propensities govern you. The birth vibration is the one in which to gain the things you came to seek.
 
@@ -717,8 +673,6 @@ A person working in the 4 vibration (birth number), comes to work and gains inte
 
 If the necessary environment to progress were
 
-READING INDIVIDUAL NAME NUMBERS 59
-
 not selected by the Spirit, the soul when blinded by earth dust might waste precious time.
 
 No. 5.
@@ -726,8 +680,6 @@ No. 5.
 If your name digit is 5, you have passed that vibration and have stored up knowledge as material to draw upon. If your birth vibration is 5, you are seeking the knowledge contained in it. If you have passed, you have stored away knowledge of the G note and are ready to begin upon the gamut of sound just above the lower octave. Your note is bold, daring, so is your life filled with bold events of short duration. Your wheel of life turns so rapidly in its cycle, you are often forced to wonder what the next event will be. The reason for this is, you have passed the intellectual plane of 4 and stand upon the threshhold of the realm of spirit. The tense grip upon material things has been relaxed, and glimpses of the pink light, which is your color, flash upon you, while like a happy child you look out upon the new scene of life.
 
 Your mind wanders in many directions, gathering from every source that which entertains and instructs. The glimpse of the unseen, just beyond, fills you with longings. Sometimes you become so determined to enter this realm, that you force your entrance by will power and become involved in all the horrors of Black Magic.
-
-60 THE PHILOSOPHY OP NUMBERS
 
 If you live at your highest, you will generally know the thoughts of others, but do not try to enter the Holy of Holies of another soul. Of all vibrations yours is the most charming and fascinating. It is so adaptable. When an unpleasantness arises, No. 5 seldom injures or hates, but simply turns its thoughts in other directions. Many marriages are liable to happen. Money comes and goes. As the fast revolving wheel turns in its course, the pink light may be obscured and another experience will offer. If you are living in your vibration you will accept experience. If you are living alone and are having a monotonous life, you are losing the lessons of this span of life.
 
@@ -764,8 +716,6 @@ In the orange vibration you find power, strength and adaptation to earth life. T
 You should never labor as does one who is working in the 4 vibration. You represent the Saturday of the world's days when the work is almost finished. You should fit everything in its place and do so joyously. When you fail to find joy in your work, it would be better to stop working, until in the silence you have once more found your soul's self, in whom all joy abounds. If you are living in the 6th vibration, any work you may do, in any vocation of life, will be a failure unless it is done with cheerfulness. Those living in the 4 vibration may make the air blue with discord and succeed after a fashion, but it is not so with you.
 
 You should always be dressed with care and precision; be fond of dainty effects and colors, lifting your especial colors of orange, scarlet and heliotrope
-
-READING INDIVIDUAL NAME NUMBERS 63
 
 into their lighter shades, yet always keeping their true tones.
 
@@ -807,8 +757,6 @@ When you wish, you can pour out treasures more lavishly than any other vibration
 
 You will always be able to do any kind of work set before you and to do it in a finished manner.
 
-READING INDIVIDUAL NAME NUMBERS 65
-
 You possess a Sunday air, and should always be dressed daintily, as one is when going to the little chapel with stained glass windows, which keep out the bright sunlight from the altar.
 
 You are refined and bear always an air of elegance, if you are living in your own vibration.
@@ -820,8 +768,6 @@ You can do the best work for yourself and others in an individual way, as it is 
 You are a finisher of all kinds and in this will succeed. Finish everything that presents itself to your own satisfaction and it will be well done as you are critical and possess the inner quietness of the Sabbath day.
 
 When you live for self and disregard a Higher Self, the opposite of all this will occur. A work day of unrest will take possession of you and you will be inclined to babble constantly of trifling things, which condition will destroy both health and happiness. Correct this by throwing all the force of your soul to the aid of your higher self instead of to the physical self.
-
-66 the; philosophy op numbers
 
 Sometimes you may have to work at hard and servile work and only a 7 knows the humiliation of this; but when this condition is graciously accepted; this vibration is usually finished and a higher one takes its place.
 
@@ -853,8 +799,6 @@ One of your symbols is a heart.
 
 If your name digit is 7, you should be strong
 
-READING INDIVIDUAL NAME NUMBERS 67
-
 enough to draw these objects to you as gifts; if your birth digit is 7, buy them and surround yourself with them.
 
 Your musical note is B. Be able to strike it with your voice at any time and use it to expel a full breath. Listen for the return vibration and catch its meaning.
@@ -865,25 +809,23 @@ The free number vibrations of 8, 9, 22 and 1 1 are master numbers. If found in y
 
 ### CHAPTER XII — Free Numbers — 8, 9, 11, 22
 
+No. 8
+
 THIS number is the beginning of a broader and stronger vibration. The pendulum of life swings with broad, clear sweeps from opposite sides of what men call good and evil. So broad and aggressive is its action that those bearing it are generally strongly felt in a community.
 
 8 stands for body, 9 for soul, and 11 for spirit, making the Divine Trinity. They are called strong numbers because they show characters stored with knowledge who are capable of possessing the Cosmic Consciousness. They are the ones who can look out from the strength within themselves and realize the unity of life. They can feel the spiritual kinship of all things from the mineral up through each link in life's chain until they claim the character of the Nazarine.
 
 If the digit of your name is 8, you have received as a reward for faithfulness in the past the power to open the vibration of Cosmic Consciousness. This means freedom ; it means that you can have glimpses, in an emegency, of the things needed for yourself
 
-FR££ NUMBERS 69
-
 and others. It is a slight turning away of the mist which makes you see through a glass darkly, and behind it lies the wealth of the Universe.
 
-You can always have this power when your de^ sire is unselfish, for an 8 is his brother's keeper, and to succeed you must know how to live in this vibration so as to seek for others all the blessings you seek for yourself.
+You can always have this power when your de sire is unselfish, for an 8 is his brother's keeper, and to succeed you must know how to live in this vibration so as to seek for others all the blessings you seek for yourself.
 
 When you realize that this has already been gained in the past and that you can again bring it into activity, a great victory will have been gained. It is like drawing a check on your bank of freedom. When you do not live in this way your bondage is pitiable. Your higher self will rack and disturb you until all your surroundings fail to give you pleasure, and the fear of poverty never leaves you. You were intended for an investor, to gain money for. others as well as for yourself; to build houses for others under your personal care ; to clothe people in such a tactful manner that even the helped forget the clothes came from your bounty.
 
 Look for no return. Work for the race and not for the individual.
 
 It is not easy for those living in limited vibrations to understand this, but you can, if you will look to the higher self, which always longs to aid you and will help you to understand the joy of right living which lies stored in your freed character.
-
-70 THE PHILOSOPHY OP NUMBERS
 
 You would be a good corporation lawyer, also a good physician. You should build hospitals and sanitariums and help the inmates to enjoy life.
 
@@ -909,8 +851,6 @@ No. 9.
 
 If your name vibration is 9, you have made much the same realization of the Cosmic Consciousness related of the 8; but the action is slightly different, as the odd numbers differ somewhat from the even — the odd numbers, as 3, 5, 7, 9, deal more with the realm of mind. The even numbers, 2, 4, 6 and 8, can be divided to form material partnerships and deal more with the bodies of men and with their homes.
 
-72 THE PHILOSOPHY OP NUMBERS
-
 A 3 always expresses the condition about him; when his environment does not please him he removes himself to a different environment. You as a 9 have latent three times the strength of the 3, and are a power to express good or evil. What appears evil to the world may not appear as evil to you, as you have the wisdom of the cosmic knowing. You hold to what seems to you good, let the world clamor as it will. A 9 makes his own law, as 9 vibrates law.
 
 It would be well for every 9 to go daily to the source of all good and ask help to express only the good.
@@ -918,8 +858,6 @@ It would be well for every 9 to go daily to the source of all good and ask help 
 You are in the vibration of mind; the world is weary of toil and desires pleasure. You are conscious of this desire, and in your strong power you clear the lower vibration and in so doing temptations of all kinds come to you. They do not originate with you, but belong to the world, and if you allow them to enter your vibration you are liable to catch the spirit of debauch — this is the weakness of your 9th vibration. The strength you came to gain lies in this overcoming. You feel the world is crying for more love ; you feel its heart break and can express what it desires. People soon come to feel your sympathy and give you love unstinted. You can hold so much love in your environment that no ill either of the body or spirit can enter there.
 
 A person in a lower vibration may perhaps have
-
-FREE NUMBERS 73
 
 the same influence through love that you have, but they gain it by an effort while to you love comes as unconsciously as breath.
 
@@ -934,8 +872,6 @@ You would make a just and humane judge.
 Your views are rather broad for an orthodox clergyman, but your congregation would love you and follow your teaching and the dogmas of the church doctors would be forgotten in the broad faith of God's love.
 
 You would make a dearly loved physician, magnetic and skillful.
-
-74 THE PHILOSOPHY OP NUMBERS
 
 You would also make a successful author of occult works.
 
@@ -967,8 +903,6 @@ stored the memory of all these truths, and yet to-day, you may be cursing the Go
 
 The reason these high vibrations who have made or almost made the entire round sometimes appear as such high-handed sinners, is that when the pendulum of life swings to the extreme of spiritual truth, its return journey is strongest at the opposition of what we call good and evil. These souls may have allowed ambition or spiritual pride to rule them and so have failed to make an 8 or 9 vibration. They may have partly made it, as parts of their name show. These souls will return and return to make the perfect round of life, 8, 9, 11. They appear illy adjusted to life and perplexed by its eternalities. When the journey to the nth vibration has been made in a harmonious manner, its beauty shows in every act of life. If you have made the nth and are serving in a lower vibra-
 
-FREE NUMBERS 77
-
 tion and are enjoying life, then be sure your past journeys have been profitable in God's sight. It is the ultimate desire of every soul to develop into a perfect Trinity of Body, Soul and Spirit, which growth is shown by an 8, 9, 11, or 22. When these vibrations have been made, God will use you for the interest of the race. An 11 is more spiritual than a 22.
 
 Your musical numbers are the octave of C — all the harmonies found in this octave upon any instrument.
@@ -991,7 +925,7 @@ You who have 8, 9, 22, or 11 in name vibration have stored within your system an
 
 ### CHAPTER XIII — What Have I Been Doing in the Past?
 
-of the past, set to music the vibration of your name, find the harmonies and play them upon every instrument you can use. Hum the tune when alone ; it has strange power and may open the door to past vibrations and make your body comprehend your soul's work. Also memorize and sing your birth number. Do not change the notes, but the time is not limited. Do not change the position of the notes, as their order was chosen for your life teaching in this incarnation by your higher self. Repeat the motif in all possible ways.
+TO find what you have been doing in the dim ages of the past, set to music the vibration of your name, find the harmonies and play them upon every instrument you can use. Hum the tune when alone ; it has strange power and may open the door to past vibrations and make your body comprehend your soul's work. Also memorize and sing your birth number. Do not change the notes, but the time is not limited. Do not change the position of the notes, as their order was chosen for your life teaching in this incarnation by your higher self. Repeat the motif in all possible ways.
 
 We can see that musical instruments vibrate to certain numbers; judging with earth-bound eyes, we conclude that a person bearing the same vibration as an instrument has at some time in the past conquered the technique of that instrument or in some way been related to it. By means of the birth digit we know the place in the great choir the soul is now occupying.
 
@@ -1019,15 +953,13 @@ The question is often asked, "How does the Balliett System of Numbers adjust its
 
 ### CHAPTER XIV — The Music of the Trees
 
-says: "Every flower writes music in the air," and every tree that grows has a note sounding within its heart. Do you doubt it? Try the willow and the oak, the elm and the poplar, and see if each has not its own peculiar sound waiting only for the master's hand to evoke sweet music. One of the most remarkable instruments ever invented gives proof of this.
+MRS. CHILDS, in letters from New York, says: "Every flower writes music in the air," and every tree that grows has a note sounding within its heart. Do you doubt it? Try the willow and the oak, the elm and the poplar, and see if each has not its own peculiar sound waiting only for the master's hand to evoke sweet music. One of the most remarkable instruments ever invented gives proof of this.
 
 M. Guzikaw was a Polish Jew, a shepherd in the service of a nobleman. From earliest boyhood music seemed to pervade his being.
 
 As he tended his flocks in the lonely fields he was ever fashioning reeds and flutes from trees that grew around him. He soon discovered that the tones of his flutes varied according to the wood used. By degrees he came to know every tree by its sound, and the forests around him became to him an unawakened orchestra.
 
 His skill in playing upon his rustic flutes attracted attention. The nobility invited him to their houses.
-
-THE MUSIC OF THE TREES 83
 
 and he became a favorite of fortune as men never wearied of hearing him.
 
@@ -1045,9 +977,7 @@ gradually the wonderful instrument arose above all other sounds, clear, swelling
 
 ### CHAPTER XV — Of What Practical Use Are Colors and Notes?
 
-point, the material plane of the individual The force that produces the colors that environ a person is the force of activity called the soul, which is the eternal part and consequently the subjective or esoteric part. In order to unfold, the soul is largely dependent upon the body. The body, in turn, is dependent upon the strength or spiritual activity of the soul, which when properly attuned to body can reach into the unseen world close to the presence of the Creator, where is neither yesterday nor to-morrow, nothing but the eternal Now. The nearness of a soul to its creator depends entirely upon its growth, as it advances only as far as it needs to go. When it has assimilated the highest spiritual meaning of an environment it has power to advance higher into the spiritual world. To this added strength the body must be attuned, like a good instrument, in order to be able to give true expression in the objective world. The body must harmonize all vibrations, called by men high and low, but in the upper realm, where
-
-86 the: philosophy op numbers
+ANYTHING to' be of use must touch, at some point, the material plane of the individual The force that produces the colors that environ a person is the force of activity called the soul, which is the eternal part and consequently the subjective or esoteric part. In order to unfold, the soul is largely dependent upon the body. The body, in turn, is dependent upon the strength or spiritual activity of the soul, which when properly attuned to body can reach into the unseen world close to the presence of the Creator, where is neither yesterday nor to-morrow, nothing but the eternal Now. The nearness of a soul to its creator depends entirely upon its growth, as it advances only as far as it needs to go. When it has assimilated the highest spiritual meaning of an environment it has power to advance higher into the spiritual world. To this added strength the body must be attuned, like a good instrument, in order to be able to give true expression in the objective world. The body must harmonize all vibrations, called by men high and low, but in the upper realm, where
 
 the soul functions, there is neither high nor low, but every deed performed, when guided by the highest of which the individual is capable, is rewarded.
 
@@ -1056,8 +986,6 @@ Every power the boundless soul contains must be met and harmonized before the pe
 When a pleasant event happens to you, remember that by good thoughts or deeds, sometime in the past, you have opened the channel for its reception. If the event is unpleasant, it is a friend come to show you some past weakness. Clear the earth plane of that vibration by making just recompense, then ascend to the soul plane with your account of money, pride or injustice and ask the God within you if the debt is fully paid. Do not refuse the lash. After this is done, ask the All-Good to take it from your environment and it will go and never return. The sunshine of good will ever after use that channel to bring you peace and goodwill. This vibration will then ring out its note of joy and its color will be pure and bright.
 
 To find the character of any event, great or small, get its vibration. For instance, suppose you have committed the sin of lying:
-
-PRACTICAL USE OF COLOR AND NOTES 87
 
 1 vibrates to 3 i vibrates to 9 e vibrates to 5
 
@@ -1077,29 +1005,19 @@ When this is done, find your life song. Sing, whistle and play it until you have
 
 When the obstacle has been met and you have forgiven yourself and forgotten it, then its sting will be removed from the minds of others. So long as you keep it in mind and talk about it, its lesson has not been learned and it may return in another form. When you have made honest reparation to God and man, then forgive yourself.
 
-GHAPTER XVI
-
-The Spiritual Birthday
+### CHAPTER XVI — The Spiritual Birthday
 
 IS it not well to think about the planes of Body, Soul and Spirit and their governing law ? When in harmony, these planes act as one. Then the law of Spirit is present and grants the desires of the body and of the Soul. When separated by inaction or false statements, the door of nature closes — and Man is under the task-master of his own will ; this will is largely governing civilization to-day and from its use few if any real masters are found. True, the last century was rich in scientific discoveries with its telegraphs and telephones, but the race of men weie not Spiritually uplifted. Commerce was benefitted; Souls were not advanced. The growth should begin in the Body, in the Soul and in the Spirit of man. When buildings are erected to teach the laws Jesus tried to teach His disciples to understand what art now the mysteries of Water, Fire, Air and Earth, and to manifest His dominion with them, then the race will advance; commerce will aid but not govern the human. Such laws can be taught scientifically when Body and Soul stand in equality.
 
-90 THE PHILOSOPHY OP NUMBERS
-
 The physical plane has demonstrated its mathematical laws so sure and accurate, the stars that arise a century hence are looked forward to with the same assurance as the morning sun. Man trifles with nature, but not nature with man. We in ignorance diverge, nature never. Man must go to nature for its aid. Nature does not come to man and yet in the visible world it is man's strongest friend. Electricity has always been present since creation's dawn, the same as when men made it a body so it could help him do his daily tasks. When he made instruments it could use, as head, hands and feet in the visible world, it willingly did the work of man. This was done upon the physical plane, where actions alone is the keynote. Nature will drown a man as quickly as it will cleanse him. It seems to have no motive; it simply acts when pockets are made for it to carry our goods in, it carries them. Disputes of any kind cannot be settled definitely upon this plane. As it is devoid of motive, it has only action, motives are found on the plane of soul. One must go there to find a regard for what caused the action. Here it is "an eye for an eye," a dollar for a dollar. When life seems unbearable, know you are functioning upon the physical plane, that of greatest harmonies. Select from the things and persons about you such parts as are good, and you love, then practically move to the soul plane, where understandings are made. Leave the
 
-THE SPIRITUAL BIRTHDAY 91
-
 parts you cannot settle to the intelligence of the universe. You cannot move anything to this higher plane but what is rightfully your own and those things that will not injure any man can go with you. When you have done your part for the whole, and not self alone, go above and trust the Universal Spirit of God. It will lead you to the soul plane, where happiness is born, and there see in action upon the physical plane what you have set in motion, or your plans are not sane and are worthless. Those persons who will not move must fight it out below, and it should not trouble you, only when they ask for your help should you give it to them? All strength comes from above, so must soul and body meet, when these two planes mingle. Spirit recognizes their harmony and grants their requests, but only in truth can they meet and blend. Nature cannot be ruled by will or coercion, only by thought through action. Such as the Messiah gave to it. How foolish seems the western world to close the door that leads to such a friend. When we go to Nature we are inclined to go for our bodies' sake rather than true communion with its mysteries. Since Nature's forces have been made useful man has become less spiritual. He should first train his own body and through its perfection the soul can act and show man greater things than he now dreams of. When the world awakes to the possibility of teaching spiritual truths upon all planes, as Jesus taught, we
-
-92 THE PHILOSOPHY OP NUMBERS
 
 will have a race of masters proving the physical worth of Jesus, teaching outside of His vicarious atonement. Through sane development humanity can be lifted to a higher vibration. To do this, as a beginning we all can approach nature upon the simple plane of action, go to her and show her we recognize her presence by putting somewhere upon our bodies the color of the day; through this little act we can approach the Cosmos and justly expect its harmonious recognition.
 
 Another way to begin is to recognize our Spiritual Birthday. In youth one's yearly birthday was an epoch of interest. If each birthday brought with it the same force as the one that was present the day of our birth, we would at no age forget its arrival; but it requires several years for the same force to return. There is held within the system of every month almost always three days that bear the same force as the one present that brought you into the world. A child that was born March I, 1883, will find his Spiritual Birthday in the Spirit force of the day, month and year he was born in. Month vibrates 3 Day digit vibrates 1 Year digit vibrates 2
 
 To find the Spiritual Birthday of this child, or any one else, is in the combination of month, day and year, her digit is 6. On that day the colors of scarlet
-
-THE SPIRITUAL BIRTHDAY 93
 
 heliotrope and orange are in the atmosphere and are the vehicle for the note A. When the earth dust is made finer in our bodies we will see these colors with the outer eye on this day of all days that greets us with our own birth force. This child was born March I, 1883, the same force will return on the ioth day, as it will be month 3, digit of day 1, digit of year 2. Add these, which result in 6. Also it returns on the 19th and 28th. This makes three days of importance in one month. These days are your days of training, the days to find just what your plan of life will reveal, for the same law is present in every month, day and year ; find your own force in the same way.
 
@@ -1109,13 +1027,9 @@ into them the cycle returns to you. You will soon know what to expect upon this 
 
 What is valuable to man is to cultivate his own being into that which is everlasting and dwells in the Soul, and which is gained through action upon the physical plane, where all success of the hands depends upon borrowing nature's forces. We must realize they are only the helpers to aid the true growth of being. A Soul cannot, throughout the great eternities, lose its Spiritual growth; it may at times be so enshrouded by unyielding flesh as to be rendered inactive, but it will again arise. We recognize the achievements of scientists in bringing animal and vegetable life into great perfection by putting the right combinations of species together and knowing how to borrow Nature's forces to perfect the work, but without constant action upon the plane of sight the animals and plants will return to their primitive condition. While Being rises as the result of its growth, Nature returns to its original state.
 
-### Ghi chú đối soát: CHAPTER XVI
-
-*Bản quét OCR Internet Archive (`philosophyofnum00ball`) bỏ khuyết tiêu đề CHAPTER XVI giữa Chương XV và Chương XVII; ấn bản giữ nguyên văn gốc và không tự bịa nội dung thiếu.*
-
 ### CHAPTER XVII — Colors and Their Individual Meaning
 
-and also at times acts as a consuming fire.
+No. i — Seeks to be a flame — a light in dark places and also at times acts as a consuming fire.
 
 No. 2 — Gold seeks to express rest.
 
@@ -1139,9 +1053,7 @@ No. 22 — Cream, seeks to touch all things.
 
 ### CHAPTER XVIII — To Find the Controlling Color in Your Number
 
-one nearest the fountain of spirit found within the fit temple called the bod)''. The soul, which is one with both the spirit and the body, is the builder of the body and through it sends out its vibrations and reveals them as colors to those whose eyes are attuned to the vibration of the finer forces. Others feel their presence, especially when there is a conflict of colors caused by the inharmony of the individual. When this occurs, and a weaving of dullness hangs over you like a mantle, take the control color of your vibration and realize it as the centre of your physical being and as the link which connects you with the great chain of love force which surrounds all things in God's embrace. Grasp the color firmly and reverently, ana breathe from that point of your body just back of the stomach, known as the solar plexus, pushing out your color with will. Think of it as the offer of a friendly hand. Those who are vibrating the same color and force, will feel it when it reaches their environment. Then take the next color and the next, pushing
-
-THE CONTROLLING COLOR IN YOUR NAME 97
+THE strongest color of any one's vibration is the one nearest the fountain of spirit found within the fit temple called the bod)''. The soul, which is one with both the spirit and the body, is the builder of the body and through it sends out its vibrations and reveals them as colors to those whose eyes are attuned to the vibration of the finer forces. Others feel their presence, especially when there is a conflict of colors caused by the inharmony of the individual. When this occurs, and a weaving of dullness hangs over you like a mantle, take the control color of your vibration and realize it as the centre of your physical being and as the link which connects you with the great chain of love force which surrounds all things in God's embrace. Grasp the color firmly and reverently, ana breathe from that point of your body just back of the stomach, known as the solar plexus, pushing out your color with will. Think of it as the offer of a friendly hand. Those who are vibrating the same color and force, will feel it when it reaches their environment. Then take the next color and the next, pushing
 
 them out to the circumference of your wheel of life, never losing the presence of the stronger, until you bring their strength to the color of your birth vibration, which you should recognize as the color in which you are to find new strength. Keep your colors free from confusion — the higher the vibration the more strength it contains, and the more useful it is for all purposes of life. When its force is felt as peace, your vibration is at its highest and the, desires of your soul are being met, and life on all planes of existence is being adjusted; not only for yourself, for when your desires shall be completely realized, the Universal Brotherhood of Man will be known, and you are now helping along the race by vibrating from within.
 
@@ -1173,7 +1085,7 @@ A color scheme can be developed from one's own vibrations to be used in furnishi
 
 > *Ghi chú biểu đồ:* Biểu đồ *Complete Life Song With Esoteric Key-note* (tr. 102 bản in) bị mất trong lớp OCR gốc — không tự dựng lại.
 
-brating, then each thing must have its own rate
+IF life is a state of activity and all things are vibrating, then each thing must have its own rate
 
 of motion and its own keynote, or else chaos and not law would result. Each individual incarnation may have a different keynote or birth vibration in which lies the unrealized desires the soul wishes to gain.
 
@@ -1182,8 +1094,6 @@ By complying with Nature's Laws you can vibrate to any musical key.
 The strength of the key to which you are now vibrating was made somewhere in the past and the memories of its victories is stored in the soul and revealed to men by the letters used in the name. By individual letters of the name we catch glimpses of cycles made and strength stored.
 
 Some brave souls boldly step out into the birthpaths of whole octaves of sounds — found in 1 1 and 22, which are vibrating to the octaves of C and D. When these are found in the birth-path and not in the name, always regard the bearer as an explorer in an unknown country to which he must adjust and harmonize himself or he will pass through life without his
-
-HOW TO FIND YOUR UF£ SONG 101
 
 soul's approval and express an inharmonious environment.
 
@@ -1197,15 +1107,9 @@ So when you strike the chords of harmony, or those which are not complete, know 
 
 Strike your own notes and let them vibrate through and through you, until closed brain cells are opened and memories of the past help you to reach higher planes in the present. Sing your birth song over and over until it becomes a well known path leading to your ideals.
 
-THE PHILOSOPHY OP NUMBERS
-
-qd II
-
-HOW TO FIND YOUR U^E SONG
-
 ### CHAPTER XX — The Esoteric Value of Numbers
 
-strongest of all forces.
+One contains the vowels o, e, which equal n — the strongest of all forces.
 
 Two contains the vowel o, which shows the maternal quality lying within; it contains a wealth of earth's highest colors.
 
@@ -1221,8 +1125,6 @@ Seven contains the vowels e, e, making 1. The sacred numbers 1, 3, and 7 are hid
 
 Bight contains the vowels e, i, making 5 ; nine also contains this same esoteric vibration of 5. As
 
-THE ESOTERIC VALUE OF NUMBERS 105
-
 eight and nine are free numbers, so the Christ body is present within the 8 and 9 lying unexpressed.
 
 Eleven contains the vowels e, e, e, making 6. This number is made of two 3s, giving it the power to express on the objective plane the spiritual truths for which 11 stands.
@@ -1233,13 +1135,13 @@ k
 
 ### CHAPTER XXI — Money — Its Vibration
 
-free expression of good or evil. 9 represents the soul-plane lying between matter and spirit ready to bring either into expression. Its vowels, which show the spiritual structure, are o, e, — their numerical value is 11. This is the highest of all vibrations. Every coin carries within its form hidden from mortal eyes this 11 — the vibration of a righteous high priest. The inscription "In God we trust" was not an accidental embellishment but the voice of the esoteric priest waiting to be brought forth. 9, which is the objective vibration of money, speaks more plainly for the brotherhood of man than any other vibration, and he who vibrates with it from a spiritual standpoint will have no needs.
+MONEY vibrates to 9 — the vibration of the full, free expression of good or evil. 9 represents the soul-plane lying between matter and spirit ready to bring either into expression. Its vowels, which show the spiritual structure, are o, e, — their numerical value is 11. This is the highest of all vibrations. Every coin carries within its form hidden from mortal eyes this 11 — the vibration of a righteous high priest. The inscription "In God we trust" was not an accidental embellishment but the voice of the esoteric priest waiting to be brought forth. 9, which is the objective vibration of money, speaks more plainly for the brotherhood of man than any other vibration, and he who vibrates with it from a spiritual standpoint will have no needs.
 
 Money, the great spiritual messenger, vibrates objectively to all shades of red and brown. Concealed within its form is violet, yellow, white and black. When its use is debased it lingers in the black corners of the world's vibration.
 
 ### CHAPTER XXII — The Esoteric Value of Gems
 
-by the vowels.
+THE spiritual strength of anything can be found by the vowels.
 
 Many things, like individuals, seem unable to express the hidden strength of their true self. Others who are spiritually weak, are physically strong. The following will show the objective and the esoteric value of a few gems :
 
@@ -1263,11 +1165,9 @@ No. 4 vibrates to Emerald. The esoteric value is found in e, e, a, a double pink
 
 No. 6 vibrates to Diamond. Its esoteric value lies in i, a, o, making the 7th vibration, the number of a complete earth. It is a flame of free red fire together with orange, heliotrope and scarlet. This jewel holds within its flame the spiritual secrets of the earth.
 
-No. 7 vibrates to Agate. Its spiritual structure is shown in a, a, e, of 7 value. It vibrates the same upon the seen and unseen sides of life. It is a double pink flame and holds the possibilities of earth within its vibration. ■
+No. 7 vibrates to Agate. Its spiritual structure is shown in a, a, e, of 7 value. It vibrates the same upon the seen and unseen sides of life. It is a double pink flame and holds the possibilities of earth within
 
 No. 8 vibrates objectively to Opal. Its esoteric strength is found in o, a, 7, the limited, complete earth vibration.
-
-THE ESOTERIC VALUE OF GEMS 109
 
 It expresses itself higher upon the seen than upon the unseen side of life, which may be a reason why it is sometimes considered a stone of ill omen. It lacks the hidden spiritual strength of some other jewels. Yet it is a flame of canary, heliotrope and scarlet and speaks upon the objective plane for a free body. It is mutely teaching Unity as it holds within itself these beautiful colors and sends them forth freely to the world seeking no return.
 
@@ -1279,7 +1179,7 @@ No. 22 vibrates to Coral, but its esoteric value is only 7. It holds a hidden fl
 
 ### CHAPTER XXIII — Furnishing Rooms in Their Own Colors
 
-of flame color. Select the many shades of harmonious color found in a flame of fire or light and blend them in the furnishing of this room. Remember that in a blue flame there are touches of silver.
+ROOM No. i should be furnished in all shades of flame color. Select the many shades of harmonious color found in a flame of fire or light and blend them in the furnishing of this room. Remember that in a blue flame there are touches of silver.
 
 Room No. 2 should be furnished in all shades of gold, from the lightest yellow to dark tuscan gold. Let paper and furnishing be of mingled shades. The mystics say this is a color that evil can not penetrate.
 
@@ -1309,8 +1209,6 @@ You may expect strong events of all kinds in rooms 8, 9, 11, 22, as they possess
 
 You will feel a peculiar harmony and fitness in
 
-112 THE PHILOSOPHY OP NUMBERS
-
 rooms furnished in your own colors and fewer accidents will occur in such rooms.
 
 If you can have two rooms for your own, furnish one for your name and the other for your birth digit, and if you can have but one, use your birth digit.
@@ -1320,8 +1218,6 @@ If your name is n and your birth 8, choose a 9 vibrating room, as these vibratio
 In furnishing public buildings or hotels, use the colors the rooms vibrate to.
 
 ### CHAPTER XXIV — The Colors and Possibilities of the States and the Character of the People They Attract
-
-They Attract
 
 PYTHAGORAS said, "Show me the alphabet of a nation, and I will tell you the character of its people." So we can know the strength of all things by their vibration, which shows forth as color.
 
@@ -1348,8 +1244,6 @@ Its vowels are a, i, a, = I, 9, 1, — 11. This shows the same high vibration of
 Its possibilities are great, and when its degradation is removed by the next swing of the pendulum, the people will once more, as they did centuries ago, represent a burning fire of richest red, purple and brown. The country has yellow, violet, black and white covering it like a luminous cloud.
 
 ### CHAPTER XXV — States That Vibrate 1 — Idaho, Michigan, Rhode Island, Connecticut, D.C., North Dakota
-
-North Dakota, Indian Territory
 
 IDAHO as a state vibrates I. Its vowels are i, a, o, = 7. Original ideas will be developed in these
 
@@ -1380,8 +1274,6 @@ RHODE ISLAND
 Rhode Island vibrates 1. Its vowels o, e. i, a, vibrate 3.
 
 It attracts forcibly those whose name digit is 1 and birth digit 3. These people will find they can concentrate in this state and bring out the latent
-
-THE STATES THAT VIBRATE I 117
 
 possibilities of their intellect. 3 is the power of expressing mind and bringing forth hidden treasures. Its people vibrate to a flame of gold.
 
@@ -1421,7 +1313,7 @@ It is covered with a flame of red, heliotrope and orange.
 
 ### CHAPTER XXVI — The State That Vibrates 2 — Nevada
 
-ing to the golden-tinted second vibration. Its vowels are e, a, a, = 7. It calls and attracts those who are journeying through life in the 7 path with a name of 2.
+NEVADA is the only state in the Union vibrating to the golden-tinted second vibration. Its vowels are e, a, a, = 7. It calls and attracts those who are journeying through life in the 7 path with a name of 2.
 
 The state vibrates to matter and spirit and the vowels more spirit than matter.
 
@@ -1457,8 +1349,6 @@ Its people as a whole vibrate to 8, the number of intellect rather than mind, an
 
 These people vibrate to red, purple, brown, scarlet, orange and heliotrope ; but as a whole they vibrate to the exclusive color of canary, which is their most successful vibration.
 
-122 the: philosophy op numbers
-
 we)st virginia
 
 West Virginia also vibrates to 3. Its vowels are e, i, i, i, a, = 6. It attracts those persons who vibrate to pink, red, brown and flame and they as a whole show the vibration of 6. This is the rapid vibration of the higher workers, who are moneymakers as a whole and inspirational, and yet will not succeed as well as those having more concentrated vibrations.
@@ -1485,14 +1375,6 @@ Arkansas also vibrates 3 and sends out its call to men and women using the 3 for
 
 ### CHAPTER XXVIII — States That Vibrate 4 — Alabama, Mississippi, New Hampshire, North Carolina, Washington, Oklahoma
 
-ington, Oklahoma
-
-THESE states vibrate to the turbulent number 4. Their state colors are blue and green.
-
-These states send out strong physical vibrations of possibilities to those who are able to bear them and all intellectual projects should be successful in a certain limited way.
-
-It is possible for them to express the direct opposite qualities.
-
 ALABAMA
 
 Alabama as a state vibrates to 4. Its vowels also show the same vibration, a, a, a, a, = 4. It sends out only one strong flame of force which is subjective, and by its excess it attracts the opposite to those whose birth or name is the struggling 4 nature.
@@ -1517,8 +1399,6 @@ New Hampshire also vibrates to the active, vigorous, intellectual number 4. Its 
 
 These people vibrate higher than the state and are by nature not as rugged as the state calls for, as the mineral predominating in the bodies of the 2*s is gold, a material unfitted for rough labor. It calls those who are philosophical as well as inspirational by the varied vibrations of its vowels e, a, i, e, as a
 
-THE PHILOSOPHY OP NUMBERS
-
 whole resolving themselves into the 2 vibration of gleaners, and gatherers of philosophical and inspirational truths.
 
 NORTH CAROLINA
@@ -1537,7 +1417,7 @@ Oklahoma will advance very slowly on account of this inharmony. The fact that th
 
 ### CHAPTER XXIX — The 5 Vibration — Utah
 
-color, which mutely asks for love without passion.
+UTAH is the only state that vibrates 5, of pink color, which mutely asks for love without passion.
 
 The explanation lies in the Law of Opposites, as all countries vibrating 5, in some way, deal with the sex question, the Law of Opposites being Masculine and Feminine.
 
@@ -1579,8 +1459,6 @@ TEXAS
 
 Texas also vibrates 6 and calls to people of the 6th vibration. These people as a whole realize to their fullness the colors of orange, heliotrope and
 
-130 the; philosophy op numbers
-
 scarlet. They are searchers in the limited vibration of 6. Activity and cheerfulness should be the keynote of Texas; and as the state and people both vibrate to the note of Unity, A, they should make the state a happy, home-like garden, where only moderate labor is required to succeed.
 
 MAINE
@@ -1593,8 +1471,6 @@ The people of Maine are distinctly one with the state, as state and people vibra
 
 ### CHAPTER XXXI — States That Vibrate 7 — California, Dakota, Maryland, New Jersey, Tennessee, Wyoming
 
-Wyoming
-
 THIS group of states vibrates to the vibration of the earth, 7. It is called the finished vibration of the limited cycle. It is the Sunday of weeks and ending of the. cycles below it.
 
 These states find a completion in themselves for what is missing of individual comfort. The inhabitants of the group differ, but they must be like the state in some point, or they would not have been attracted within its boundaries. This is true of all the states.
@@ -1606,8 +1482,6 @@ CALIFORNIA
 California attracts by her vowels, a, i, o, i, a, those who vibrate the free canary vibration of 8. These people are of the highest intellectual type, proud of everything pertaining to their state or family.
 
 They have varied beliefs, as shown by the flame
-
-132 THE PHILOSOPHY OP NUMBERS
 
 of brown, purple and the different shades of red. and yet as a whole they will make their beliefs conform to the balanced objective and subjective 8. If they err at all, it will be on the side of the material, as their state is an earth bound one.
 
@@ -1646,8 +1520,6 @@ This paucity of vowels shows them to be clannish and conservative. They lie betw
 new JERSEY
 
 New Jersey's vibration is 7, showing that it vibrates to all below the limited 7. It, too, will al-
-
-134 THE PHILOSOPHY OP NUMBERS
 
 ways find everything its inhabitants need. These inhabitants are of the merry, social 6 nature, who in1 the limited cycle are the highest class of workers. The state vibrates higher than the people it esoterically attracts. It has the maternal quality of 6 and welcomes all guests who come to its shores. Its vowels are only e, e, e,- showing inhabitants of one mind, the fascinating but uncertain 5 type. The colors of the people are pink, orange, heliotrope and scarlet.
 
@@ -1697,8 +1569,6 @@ Pennsylvania also vibrates 8, the canary color., and attracts people of the 7 vi
 
 These people, however, have the advantage over the Nebraskans, as the vowels are stronger and more varied, e, a, i, a, making 7, but containing the free 9 of inspiration, which calls individual giants to its borders. It has great hidden strength and will continue to burn as a flame, always going ahead under the lead of the giants who continually urge their
 
-138 THE PHILOSOPHY OP NUMBERS
-
 fellow countrymen to leave their exclusiveness and come out of the Sunday life.
 
 The 8 vibration, mingling with the 7 of Nebraska and Pennsylvania, make them places for the development of religious sects.
@@ -1729,7 +1599,7 @@ In organization and mining interests, the state as a whole will lead its people.
 
 ### CHAPTER XXXIII — States That Vibrate 9 — Alaska, Illinois
 
-vibration of 9 — the vibration that holds the rich colors of red and brown. These individual states hold great wealth, both of a material and spiritual kind and are to be felt as powers.
+ALASKA and Illinois vibrate to the strong, free vibration of 9 — the vibration that holds the rich colors of red and brown. These individual states hold great wealth, both of a material and spiritual kind and are to be felt as powers.
 
 ALASKA
 
@@ -1747,10 +1617,6 @@ The state vibrates to red, and with it the people being orange, which calls for 
 
 ### CHAPTER XXXIV — States That Vibrate 11 — Florida, Kansas, Kentucky, Louisiana, Minnesota, Ohio, Oregon, Colorado
 
-tucky, Louisiana, Minnesota, Ohio. Oregon, Colorado
-
-.:.■■'■■ ' , . *
-
 THIS group of states vibrates to the highest of human vibration, 1 1 — the one number no man .can define, as its possibilities are unlimited in all directions. It is the number of the greatest and the smallest, having very little middle ground. These states vibrate to black, white, yellow and violet. Everything for the good of the body, soul and spirit should be found in the n vibration. These states differ, as do individuals, in personal characteristics, but in strength all of them are powers.
 
 FLORIDA
@@ -1759,13 +1625,11 @@ Florida vibrates to n and calls to people of the o, i, a, the 7th vibration or t
 
 Its spiritual structure, represented by the inhabitants, stays the hand of the unlimited, as the conser-
 
-STATES THAT VIBRATE II 143
-
 vative fs fear the ban o,f lawless thought and hold the state to the finished vibration of 7. The people as a whole vibrate to brick and steel, but there are people there who vibrate to o and also to i, showing that the creative flame of red, scarlet, orange and heliotrope is felt in the atmosphere.
 
 KANSAS
 
-Kansas, too, vibrates 11, but attracts a different class of people. The vowels are a, a, double flame of creative light, expressing a people of hidden spiritual principles, who show very little of the physical. The state vibrates to the highest spiritual vibration. If it had more of the objective element, its ideals would be more easily realized. As it is its colors are too fine to move the earth currents as they would if it ha^d something beside "a" in its structure.
+Kansas, too, vibrates 11, but attracts a different class of people. The vowels are a, a, double flame of creative light, expressing a people of hidden spiritual principles, who show very little of the physical. The state vibrates to the highest spiritual vibration. If it had more of the objective element, its ideals would be more easily realized. As it is its colors are too fine to move the earth currents as they would if it had something beside "a" in its structure.
 
 To succeed, Kansas must ever hold fast to its ideals ; otherwise, like Africa, it will swing to the dark side of its vibration and the blackness of gloom will pervade it It is a free lamp of spirit, burning for the Creator.
 
@@ -1785,8 +1649,6 @@ Louisiana vibrates to 1 1 and has the blessings or the darkness of this high vib
 
 It looks as if it might have begun as a moneymaking state, o, then gone into an inspirational period, i, i ; later on it will go into a subjective condition, and as a shows ideals of the highest or the lowest and the state and people vibrate n, the people will appear in parts as lamps of shining light, sitting in the high place of the temple. The vibrations of this state are varied, but over all its the unborn freedom of the 1 1, which any of its inhabitants can use, or they may sink into the gloom of unrealized desires.
 
-STATES THAT VIBRATE II 145
-
 MINNESOTA
 
 Minnesota vibrates 1 1 and calls to people through black, white, yellow, and violet, and its call is answered by a varied people, as shown in the vowels i, e, o, u, ending in the vibration of 3. This 3 mentally asks the people to vibrate with the state in the high II. This state calls to many different kinds of minds and offers freedom to all those who live at their highest.
@@ -1801,8 +1663,6 @@ OREGON
 
 Oregon vibrates 11 and its spiritual structure is shown in o, e, o, = 8. As the vowels are all those
 
-146 THE PHILOSOPHY OP NUMBERS
-
 of limited vibration, it attracts those who are individually less strong than those of Ohio, but as a whole they form into the strong free number of canary, the 8. This strong free number, together with the spirit of freedom given by the state, will cause the people to develop higher vibrations. The state has bright prospects, providing it does not turn into the darkness.
 
 COLORADO
@@ -1816,8 +1676,6 @@ Colorado must succeed, as her people will uphold the unity of the state as shown
 THE UNITED STATES
 
 Officially the title of our country is The United States of America, which vibrates to the pivotal number of the soul, the free vibration of 9 in the trinity of Body, Soul and Spirit.
-
-STATES THAT VIBRATE II 147
 
 This is the plane where free expression in its highest form should come forth into objective life.
 
@@ -1837,13 +1695,13 @@ Like Greece of old, the country sends out a triple call to the eager e's.
 
 The United States calls all classes except the ar-
 
-THE PHILOSOPHY OP NUMBERS
-
 tistic workers, the 6's. This may be why we have so far fallen a little short in original artistic work; but as these people also are called in the official title, which is in a manner held dormant, even their work can be brought out into objective life.
 
 The United States and the people who represent it stand for unity. All of these eager searching e's are ready to sink their own individuality in the one paramount idea of unity. That is the one great idea for which the United States stands, — a unity that will bind her people of all nations together as one people, and which will express itself individually as a perfect union of Body, Soul, and Spirit.
 
 ### CHAPTER XXXV — Our Island Possessions
+
+PORTO RICO
 
 PORTO RICO expresses herself by 3, 9, making a digit of 3.
 
@@ -1852,8 +1710,6 @@ The vowels are o, o, i, o, of the numerical value of 9. This calls strong, free,
 It was formerly known as Puerto Rico of the 5 vibration. Its vowels then were u, e, o, i, o, making 11. This change was not accidental. When the United States first took possession, Congress decreed that the name should be known as Puerto Rico — 5, esoteric value 11. But in a few months, without any explanation being given, it was changed to Porto Rico, 3 esoteric value 9.
 
 The free 9 being present in Rico, as Puerto Rico it probably gave too free expression to the sex element (5) and thereby caused confusion, which the inhabitants were unable to meet, as the inclination would be to linger in the dark side of the 11, when they were not able to reach its height. Whatever the
-
-THE PHILOSOPHY OP NUMBERS
 
 cause, the name was changed to Porto Rico, when in Spanish is absolutely meaningless ; but with this name the country has many possibilities. Its great danger lies in the people giving themselves too freely to the pleasure loving vibration of the 9; this vibration also possesses the tendency to develop feuds, which will be given free expression.
 
@@ -1869,8 +1725,6 @@ HAWAII
 
 Hawaii vibrates 6, the number of the highest workers, and its inhabitants have the numerical value
 
-OUR ISLAND POSSESSIONS 151
-
 2. It calls a, a, i, i, to the inspirational free c/s and to the subject of 2's.
 
 There will be a great deal of work done in Hawaii, but the danger will be that island and people will not rise above the material. In this case the inhabitants will not be comfortable and will probably leave the island in disgust without being able to give a good reason for their dissatisfaction.
@@ -1878,8 +1732,6 @@ There will be a great deal of work done in Hawaii, but the danger will be that i
 Hawaii lacks the joyous atmosphere of Porto Rico, although its colors are scarlet, heliotrope, orange and gold.
 
 ### CHAPTER XXXVI — To Find the Character of Different Parts of Cities or States
-
-PHILADELPHIA
 
 AS countries differ in topography and climate, so do they differ in vibration, and different cities and different parts of the same city attract residents of similar tastes.. This is brought about by the natural law of vibration. North, South, East and West vibrate to different expressions of that law.
 
@@ -1903,8 +1755,6 @@ Philadelphia vibrates to 11. Its vowels are i, a, e, i, a, = 7.
 
 Pennsylvania vibrates to 8. Its vowels e, a, i, a, make 7.
 
-PHILADELPHIA 153
-
 Philadelphia, Pennsylvania, vibrates to n, 8, and will ever possess a freedom and standing not comprehended by the people it attracts. The spiritual structure of both Philadelphia and of Pennsylvania is 7, the vibration of a complete planet in limited vibration. Philadelphia will ever remain in the refined Sunday atmosphere of life, the inhabitants complete in themselves, like the vibration which calls them.
 
 This is true as a whole, but different sections call those with similar tastes to different parts, as North Philadelphia, South Philadelphia, West Philadelphia, and the eastern part.
@@ -1913,70 +1763,16 @@ North Philadelphia vibrates 3, 11. They will reexpress the city as it is, only i
 
 They are a gay, happy people, who will make homes which they will enjoy for themselves. The 7 of Philadelphia added to their own 6 makes them the energetic 4. These people will build and make homes for posterity.
 
-SOUTH PHILADELPHIA
-
 South Philadelphia calls another class of people by its vowels, o, u, those of the free 9 vibration. The city vibrates to 11 and South to 2, making 2, 11. This is inexpressive unless combined with 3, 6, or 9. The 2 vibration draws and holds its own treasure. The 9
 
 of their vowels is the free vibration of mind. These people should be heeded in matters concerning the city, because they have the unlimited mental vision which can see beyond the present. When disagreeing with North Philadelphia, they feel the fetter of the limited 6, making often their own 9 fall to the lower number. The people have glimpses of ideal life, which South Philadelphia should bring into objective life.
-
-WEST PHILADELPHIA
 
 West Philadelphia vibrates to the energetic, limited number 4. Its vowel is e, of the numerical value of 5. The people are distinctly divided from the plane of their section; 4 desires to build, to win, to save, and believes nothing that it can not see with the outward eye ; and the subjective 5 is in direct conflict.
 
 This part of Philadelphia will be the section where occult science will take root — as it vibrates to the limited realm of mind. Its people vibrate to pink and the section to green and blue.
 
-EAST PHILADELPHIA
-
 East Philadelphia vibrates to the free 9, 11. This is the part of the city which has had free expression and calls all humanity to its ports. It should be, and is the business part of the city. The vowels are e, a, — 6. The people are those with initiative who will put
-
-PHILADELPHIA 155
 
 their ideas into force, being the highest class of workers.
 
 The variety of forces is shown in the varied colors, scarlet, orange and heliotrope. Their esoteric value added to their 7 of the whole makes them the energetic 4 people, — most of the workers are probably in North and East Philadelphia.
-
-W 132 8?
-
-vr *
-
-I*
-
-- <*-♦♦ .'£■
-
-O^**^, - 'S - Deacidified using the Bookkeeper process,
-
-^ ^ *„^ Neutralizing agent: Magnesium Oxide
-
-^ +4 Treatment Date: Nov. 2004
-
-& /^W#^ PreservationTechnologies
-
-**T\ ft ° /X\S iSSslHk • *^ A WORLD LEADER IN PAPER PRESERVATION
-
-^
-
-♦ -►.'
-
-1 1 1 Thomson Park Drive Cranberry Township, PA 16066 (724) 779-21 1 1
-
-4,* •^L*« ^ ft* .*'•* "*e> 4> d«. ^ ••* ^
-
-Cv ♦«
-
-n*
-
-ft
-
-N. MANCHESTER, ^^ IN DIANA 46962
-
-B^^^WRT
-
-*0^ V
-
-.*t°* ..
-
-LIBRARY OF CONGRESS
-
-0 013 502 782 0
-
-H
