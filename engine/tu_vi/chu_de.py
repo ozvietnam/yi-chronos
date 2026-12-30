@@ -254,7 +254,7 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
                     if aid in seen:
                         continue
                     vt = a.get("viet_thuan") or a.get("source_quote")
-                    if not vt:
+                    if not vt or co_benh_nang(vt):
                         continue
                     seen.add(aid)
                     _, pmeta = code_to_corpus.get(code, (None, {}))
