@@ -1,0 +1,20 @@
+{
+  "book_id": "chu-dich-tieu-thi-dich-lam-pd",
+  "title_vi": "Tiêu Thị Dịch Lâm Toàn Tập — Hán Tiêu Diên Thọ (Khâm Định Tứ Khố Toàn Thư · 4 Quyển)",
+  "title_orig": "欽定四庫全書 · 焦氏易林 (卷一至卷四)",
+  "author": "Tiêu Diên Thọ [Tiêu Cống] soạn (Hán)",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%84%A6%E6%B0%8F%E6%98%93%E6%9E%97_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 50459,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn bộ 4 quyển Khâm Định Tứ Khố Toàn Thư Tiêu Thị Dịch Lâm (Tiêu Diên Thọ, Hán): Tứ Khố Đề Yếu (Kỷ Quân), ba phép đọc Bản Quái – Chi Quái – Trực Nhật, các ca thực chứng Lưu Phụ (Chấn chi Kiển) và Vương Bí (Quan chi Bí), đủ trọn 64 bản quái từ Càn (1) đến Vị Tế (64), bảng tra 6 chủ đề đời sống và 5 nguyên tắc giải mã văn học Hán cổ."
+}

@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-tam-menh-thong-hoi-quyen-7-9-pd",
+  "title_vi": "Tam Mệnh Thông Hội — Quyển 7–9 (Khâm Định Tứ Khố Toàn Thư · Vạn Dân Anh)",
+  "title_orig": "欽定四庫全書 · 三命通會 (卷七至卷九)",
+  "author": "Vạn Dân Anh soạn (Dục Ngô Sơn Nhân, đời Minh)",
+  "subject_id": "bat_tu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 52261,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn ba quyển nhân sự & thực hành Quyển 7–9 bộ Khâm Định Tứ Khố Toàn Thư Tam Mệnh Thông Hội của Vạn Dân Anh: Tử Bình Thuyết Biện (cái cân Ngũ Vật & phả hệ), Ngũ Hành Tính Tình – Tướng Mạo, Phủ Tạng Tật Bệnh, Thọ Yểu Tam Tầng, Nữ Mệnh Bát Pháp – Bát Cách, Tiểu Nhi Quan Sát Hà Lạc, Lục Thân Âm Dương và toàn tập 120 tổ hợp Lục Giáp đến Lục Quý Nhật Thời Đoán."
+}
