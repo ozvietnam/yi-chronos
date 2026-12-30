@@ -8,10 +8,12 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi import bien_tap
 from engine.tu_vi.cdk_cung_analyzer import BRANCHES_ORDER, TEN_DU
 
-_TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "chieu_dom_kinh_18_phi_tinh.json"
+_TEP = resolve_tu_vi_data("chieu_dom_kinh_18_phi_tinh.json")
 
 # Chất của từng Phi Tinh, rút từ lời quyết trong «Nhập Cốt Tiên Kinh» (`data/tu_vi/nhap_cot_tien_kinh_tong_doan.json`, có số trang) và tên
 # chữ Hán của sao. Đây là cách hiểu của YI để soi mình, không phải nguyên văn; lời sách về tai họa, chết yểu không đưa vào bài này.

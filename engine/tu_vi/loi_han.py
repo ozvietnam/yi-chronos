@@ -12,11 +12,13 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.khop_la import _CHINH
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import _mo_dau
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "ham_so_han.json"
+TEP = resolve_tu_vi_data("ham_so_han.json")
 CORPUS, PHAI = "tu-vi-ham-so", "ham_so"
 PHAI_TOAN_THU = "toan_thu_han"
 TANG = ("dai_van", "luu_nien")          # sách nói về đại hạn và tiểu hạn; tháng, ngày thì sách không nói

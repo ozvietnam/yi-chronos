@@ -12,7 +12,9 @@ import json
 import sqlite3
 from pathlib import Path
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "thu_vien.json"
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
+TEP = resolve_tu_vi_data("thu_vien.json")
 BUOC = ["chưa đọc", "đã đọc thành chữ", "đã tách ý", "đã vào bài luận"]
 
 

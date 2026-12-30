@@ -16,6 +16,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
 
@@ -76,7 +78,7 @@ def nhac_sao_thien_luong(chu: str | None) -> bool:
     return "Lương" in _TEN_CU.sub("", unicodedata.normalize("NFC", chu or ""))
 
 
-Y_MO_CUA = PROJECT_ROOT / "data" / "tu_vi" / "y_mo_cua.json"
+Y_MO_CUA = resolve_tu_vi_data("y_mo_cua.json")
 
 
 def y_mo_cua() -> dict[int, dict]:

@@ -13,10 +13,12 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.cross_school import co_benh_nang
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q2.json"
+TEP = resolve_tu_vi_data("toan_thu_q2.json")
 PHAI = "toan_thu_han"
 CORPUS = "tu-vi-toan-thu-han"
 _SONG_CHET = re.compile(r"suối vàng|Nam Kha|cõi âm|mất mạng|mạng phải dứt|chết dữ|không được chết lành|thọ (?:lại )?(?:chẳng|không) dài|tìm đường chết", re.I)

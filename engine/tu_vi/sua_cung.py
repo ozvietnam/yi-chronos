@@ -5,7 +5,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "sua_cung_ham_so.json"
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
+TEP = resolve_tu_vi_data("sua_cung_ham_so.json")
 NGUON = "tu-vi-ham-so"
 
 

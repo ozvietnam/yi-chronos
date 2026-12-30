@@ -15,12 +15,14 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q2 import CORPUS, vi_nam
 from engine.tu_vi.viet_names import vi_chi, vi_star
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "toan_thu_q3.json"
+TEP = resolve_tu_vi_data("toan_thu_q3.json")
 THAY_CAU_CHUNG = {"huynh_de", "tu_tuc", "phu_mau"}
 _SO_NGUOI = re.compile(r"(?:có |chỉ |cũng )?(?:một|hai|ba|bốn|năm|sáu)(?: |,)")
 TEN_HOA = {"loc": "Lộc", "quyen": "Quyền", "khoa": "Khoa", "ky": "Kỵ"}

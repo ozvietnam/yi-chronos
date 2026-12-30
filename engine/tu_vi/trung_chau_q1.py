@@ -9,11 +9,13 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.hoa_dieu import CORPUS, PHAI  # noqa: F401  (cùng một cuốn, cùng một phái)
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import doc_bang
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "trung_chau_q1.json"
+TEP = resolve_tu_vi_data("trung_chau_q1.json")
 
 
 @lru_cache(maxsize=1)

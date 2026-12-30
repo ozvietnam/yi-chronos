@@ -9,10 +9,12 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import doc_bang
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "tan_bien_cung.json"
+TEP = resolve_tu_vi_data("tan_bien_cung.json")
 CORPUS = "tu-vi-dau-so-tan-bien"
 PHAI = "tan_bien"
 

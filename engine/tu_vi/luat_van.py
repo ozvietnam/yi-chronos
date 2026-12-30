@@ -17,6 +17,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 from engine.tu_vi.an_sao import BRANCHES_TVI, luu_tinh_5_sao
 from engine.tu_vi.khop_la import _CHINH
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
@@ -24,7 +26,7 @@ from engine.tu_vi.sao_q3 import thien_ma
 from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
 from engine.tu_vi.viet_names import vi_palace, vi_star
 
-TEP = Path(__file__).resolve().parents[2] / "data" / "tu_vi" / "luat_van_han.json"
+TEP = resolve_tu_vi_data("luat_van_han.json")
 PHAI, TEN_SACH = "trung_chau", "Trung Châu, quyển 2"
 TANG = {"dai_van": "đại vận", "luu_nien": "lưu niên"}
 THU_TU = ("menh", "huynh_de", "phu_the", "tu_tuc", "tai_bach", "tat_ach", "thien_di", "no_boc", "quan_loc", "dien_trach", "phuc_duc", "phu_mau")

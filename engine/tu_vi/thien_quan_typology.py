@@ -14,8 +14,10 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
+
 ROOT = Path(__file__).resolve().parents[2]
-DATA_PATH = ROOT / "data/tu_vi/thien_quan_36_archetypes.json"
+DATA_PATH = resolve_tu_vi_data("thien_quan_36_archetypes.json")
 
 KHAC_LEVELS = ["thượng", "trung", "hạ"]
 HOUR_BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]

@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+
+from engine.tu_vi._data_path import resolve_tu_vi_data
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 Q3_TRANSL_ROOT = ROOT / "data/yi_publishing/translations/tuvidauso-zh"
-CHINH_TINH_SCHEMA = ROOT / "data/tu_vi/chinh_tinh.json"
+CHINH_TINH_SCHEMA = resolve_tu_vi_data("chinh_tinh.json")
 
 CHINH_TINH_NAMES = [
     "Tử Vi", "Thiên Cơ", "Thái Dương", "Vũ Khúc", "Thiên Đồng", "Liêm Trinh",
