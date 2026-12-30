@@ -1280,9 +1280,10 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
 
 @app.post("/api/compare-basic")
 def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
-    local_dt = _parse_required_local_datetime(request.birth_datetime_local, request.timezone)
+    birth_str = (request.birth_datetime_local or "").strip()
+    local_dt = _parse_required_local_datetime(birth_str, request.timezone)
     utc_dt = local_dt.astimezone(timezone.utc)
-    chronos = calculate_chronos_state(request.birth_datetime_local, request.timezone)
+    chronos = calculate_chronos_state(birth_str, request.timezone)
     planets = get_planet_positions(utc_dt)
 
     earth = next((planet for planet in planets.get("planets", []) if planet.get("name_vi") == "Trái Đất"), None)
@@ -2079,10 +2080,13 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     """
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai
 
+    birth_str = (request.birth_datetime_local or "").strip()
+    _parse_required_local_datetime(birth_str, request.timezone)
+    gender = _chuan_hoa_gioi_tinh_ha_lac(request.gender)
     state = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
+        birth_datetime_local=birth_str,
         timezone=request.timezone,
-        gender=_chuan_hoa_gioi_tinh_ha_lac(request.gender),
+        gender=gender,
     )
     age = request.current_age
     if age is None:
@@ -2257,12 +2261,15 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.ha_lac.tat_ach import analyze_ha_lac_tat_ach, render_ha_lac_tat_ach_markdown
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.constants import STEM_ELEMENT as SE
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    birth_str = (request.birth_datetime_local or "").strip()
+    _parse_required_local_datetime(birth_str, request.timezone)
+    gender = _chuan_hoa_gioi_tinh_ha_lac(request.gender)
+    base = extract_tu_tru(birth_str, request.timezone)
     dm_el = SE.get(base["pillars"]["day"]["stem"], "")
     ha_lac = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
+        birth_datetime_local=birth_str,
         timezone=request.timezone,
-        gender=_chuan_hoa_gioi_tinh_ha_lac(request.gender),
+        gender=gender,
     )
     result = analyze_ha_lac_tat_ach(ha_lac, day_master_element=dm_el)
     return {

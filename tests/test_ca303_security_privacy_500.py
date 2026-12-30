@@ -41,6 +41,20 @@ def test_compare_basic_empty_returns_422_not_500() -> None:
     assert r.status_code == 422, (r.status_code, r.text)
 
 
+def test_compare_basic_whitespace_padded_returns_200() -> None:
+    r = _CLIENT.post(
+        "/api/compare-basic",
+        json={"birth_datetime_local": " 1990-05-15T08:30 ", "timezone": "Asia/Ho_Chi_Minh", "location_ref": "HN"},
+    )
+    assert r.status_code == 200, (r.status_code, r.text)
+
+
+def test_ha_lac_empty_birth_returns_422_not_500() -> None:
+    payload = {"birth_datetime_local": "", "timezone": "Asia/Ho_Chi_Minh", "gender": "unknown"}
+    assert _CLIENT.post("/api/ha-lac/luan-giai", json=payload).status_code == 422
+    assert _CLIENT.post("/api/dong-y/ha-lac-tat-ach", json={**payload, "year": 2026}).status_code == 422
+
+
 def test_ha_lac_accepts_nu_without_500() -> None:
     payload = {
         "birth_datetime_local": "1990-05-15T08:30",
