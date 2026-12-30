@@ -540,6 +540,7 @@ describe("NhanTuongPanel", () => {
       ...MOCK_REPORT,
       portrait_synthesis: {
         ...MOCK_REPORT.portrait_synthesis,
+        headline_vi: "Nội lực vững vàng: giữ nhịp nghỉ đều mùa đông.",
         active_tiet_khi_khi_sac: {
           term_vi: "Đông Chí",
           season: "Đông",
@@ -557,5 +558,16 @@ describe("NhanTuongPanel", () => {
     expect(line).not.toBeNull();
     expect(line.textContent).toContain("Tiết Đông Chí");
     expect(line.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
+
+    // Kiểm nút sao chép bản đọc 4 tầng sạch mã máy
+    const writeText = vi.fn(async () => {});
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    host.querySelector(".nt-copy-reading-btn").click();
+    await flush();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const copied = writeText.mock.calls[0][0];
+    expect(copied).toContain("Bản đọc Nhân Tướng 4 tầng");
+    expect(copied).toContain("Tiết Đông Chí");
+    expect(copied).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
   });
 });
