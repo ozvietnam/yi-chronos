@@ -473,7 +473,7 @@ def run_tn16a_classic_and_bg(rng: np.random.Generator) -> dict:
         "svh_vs_bg_suc_dung_than_mw_p": round(float(mw_svh.pvalue), 5) if mw_svh else None,
         "hardcoded_false_bug_confirmed": bool(
             bg_benh_co.get("Quan Sát vượng + Ấn vô lực", 0) == 0
-            and bg_benh_co.get("Hư Phù (DM không có gốc)", 0) == 0
+            and bg_benh_co.get("Hư Phù (Nhật chủ không có gốc)", 0) == 0
             and bg_benh_co.get("Nguyên Lưu tắc mạch", 0) == 0
         ),
     }

@@ -6,6 +6,11 @@
 - **Nguồn gốc:** https://www.gutenberg.org/ebooks/36979
 
 ### Chapter I · Introduction (Đặt vấn đề sinh trắc vân tay 1892)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Galton mở đầu bằng một phân biệt cốt lõi cực kỳ tỉnh táo: trên lòng bàn tay có hai hệ đường khác hẳn nhau. Hệ thứ nhất là **đường chỉ gấp da** (*creases / folds*) — thứ giới xem chỉ tay chú ý nhưng theo Galton chúng chỉ xuất hiện nơi da gập nhiều nhất, giống nếp gấp trên áo cũ. Hệ thứ hai mới là đối tượng khoa học thực sự: **đường vân da đầu ngón** (*papillary ridges*) — nhỏ nhưng tạo hoa văn bền vững suốt đời.
+
+**Điểm rút ra cho người đọc hiện đại:** Tách bạch rõ ràng sinh học thực chứng (nhận dạng qua vân tay) khỏi lối suy đoán vận mệnh qua nếp gấp bàn tay.
+
 > INTRODUCTION
 
 > The palms of the hands and the soles of the feet are covered with two totally distinct classes of marks. The most conspicuous are the creases or folds of the skin which interest the followers of palmistry, but which are no more significant to others than the creases in old clothes; they show the lines of most frequent flexure, and nothing more. The least conspicuous marks, but the most numerous by far, are the so-called papillary ridges; they form the subject of the present book. If they had been only twice as large as they are, they would have attracted general attention and been commented on from the earliest times. Had Dean Swift known and thought of them, when writing about the Brobdingnags, whom he constructs on a scale twelve times as great as our own, he would certainly have made Gulliver express horror at the ribbed fingers of the giants who handled him. The ridges on their palms would have been as broad as the thongs of our coach-whips.
@@ -17,6 +22,11 @@
 **Bình giải tiếng Việt:** Galton mở đầu công trình đặt nền móng cho khoa học vân tay hiện đại: nghiên cứu sự bền vững hình thái của các đường vân da như dấu hiệu nhận diện hình thái chứ không phải bói vận.
 
 ### Chapter II · Previous Use of Finger Prints (Lịch sử sử dụng dấu vân tay)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Galton điểm lại lịch sử in dấu tay và dấu ngón tay làm chữ ký trên nhiều nền văn hóa (như dấu tay son trên công văn cổ ở Nhật Bản). Ông phân tích rằng phần lớn dấu tay cổ chỉ là vết bôi nhòe mang tính nghi lễ hoặc định danh sơ khai, chưa hề đạt tới mức ghi nhận rõ các đường vân mịn.
+
+**Điểm rút ra cho người đọc hiện đại:** Trước thế kỷ XIX, chưa có công cụ in và phân loại khoa học đủ tinh để biến dấu vân tay thành bằng chứng nhận diện chuẩn.
+
 > PREVIOUS USE OF FINGER PRINTS
 
 > The employment of impressions of the hand or fingers to serve as sign-manuals will probably be found in every nation of importance, but the significance attached to them differs. It ranges from a mere superstition that personal contact is important, up to the conviction of which this book will furnish assurance, that when they are properly made, they are incomparably the most sure and unchanging of all forms of signature. The existence of the superstitious basis is easily noted in children and the uneducated; it occupies a prominent place in the witchcrafts of barbarians. The modern witness who swears on the Bible, is made to hold it and afterwards to kiss it; he who signs a document, touches a seal or wafer, and declares that "this is my act and deed." Students of the primitive customs of mankind find abundant instances of the belief, that personal contact communicates some mysterious essence from the thing touched to the person who touches it, and _vice versa_; but it is unnecessary here to enter further into these elementary human reasonings, which are fully described and discussed by various well-known writers.
@@ -26,6 +36,11 @@
 **Bình giải tiếng Việt:** Tổng hợp lịch sử dùng dấu vân tay cổ điển trong văn bản và hành chính ở châu Á và châu Âu trước thế kỷ XIX.
 
 ### Chapter III · Methods of Printing (Phương pháp lấy dấu vân tay)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Chương này hướng dẫn chi tiết cách tạo dấu vân rõ nét — từ phép thử nhanh trên kính/thép bóng dưới nguồn sáng nhỏ đến đối chiếu hai nguyên lý in nổi (phủ mực lên gờ vân) và in lõm (điền mực vào rãnh). Chất lượng ánh sáng và bề mặt phẳng quyết định hoàn toàn độ rõ của đường vân.
+
+**Điểm rút ra cho người đọc hiện đại:** Ảnh mờ, rung tay hay phản sáng đều làm mất chi tiết — mọi đánh giá từ ảnh chụp thiếu sáng hoặc sai cự ly đều không đáng tin.
+
 > METHODS OF PRINTING
 
 > It will be the aim of this chapter to show how to make really good and permanent impressions of the fingers. It is very easy to do so when the principles of the art are understood and practised, but difficult otherwise.
@@ -39,6 +54,11 @@
 **Bình giải tiếng Việt:** Các kỹ thuật lăn mực và quan sát thủ công thế kỷ XIX, minh chứng việc thu thập vân tay đòi hỏi độ rõ nét cao và điều kiện đo chuẩn.
 
 ### Chapter IV · The Ridges and Their Uses (Đường vân da và chức năng sinh học)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Mô tả giải phẫu bề mặt bàn tay (có cả ở người và khỉ), định nghĩa các **điểm đặc trưng nhỏ** (*minutiae*): chỗ chia nhánh, nối lại, đảo nhỏ khép kín, điểm mở/kết thúc. Galton còn chia lòng bàn tay thành ba hệ vân lớn (`Th`, `AB`, `BC`) chạy giữa các nếp gập cơ học.
+
+**Điểm rút ra cho người đọc hiện đại:** Cấu trúc vân tay là kết quả phát triển giải phẫu nhằm tăng ma sát cầm nắm, không phải bản đồ tính cách bí ẩn.
+
 > THE RIDGES AND THEIR USES
 
 > The palmar surface of the hands and the soles of the feet, both in men and monkeys, are covered with minute ridges that bear a superficial resemblance to those made on sand by wind or flowing water. They form systems which run in bold sweeps, though the courses of the individual ridges are less regular. Each ridge (Plate 3, Fig. 5) is characterised by numerous minute peculiarities, called _Minutiae_ in this book, here dividing into two, and there uniting with another (_a_, _b_), or it may divide and almost immediately reunite, enclosing a small circular or elliptical space (_c_); at other times its beginning or end is markedly independent (_d_, _e_); lastly, the ridge may be so short as to form a small island (_f_).
@@ -54,6 +74,11 @@
 **Bình giải tiếng Việt:** Giải thích cấu trúc giải phẫu đường vân đầu ngón tay và vai trò tăng ma sát cầm nắm — hoàn toàn mang tính sinh học cơ học.
 
 ### Chapter V · Patterns: Their Outlines and Cores (Ba họ vân tay Núi – Móc – Xoáy)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Nhắc lại công trình tiên phong của Purkinje (1823) và kể lại thực nghiệm gian nan của chính Galton trên **504 cặp dấu vân ngón cái** (tổng 1.008 bản chụp phóng to 2,5 lần). Thử chia theo 60 nhóm nhỏ đều thất bại vì người phân loại tự mâu thuẫn sau vài ngày — bài học kinh điển về thiên kiến chủ quan của mắt người!
+
+**Điểm rút ra cho người đọc hiện đại:** Phân loại càng rườm rà thì sai số con người càng lớn; do đó ba họ gọn **Núi – Móc – Xoáy** (*Arch – Loop – Whorl*) bền vững hơn nhiều.
+
 > PATTERNS: THEIR OUTLINES AND CORES
 
 > The patterns on the thumb and fingers were first discussed at length by Purkenje in 1823, in a University Thesis or _Commentatio_. I have translated the part that chiefly concerns us, and appended it to this chapter together with his corresponding illustrations. Subsequent writers have adopted his standard types, diminishing or adding to their number as the case may be, and guided as he had been, by the superficial appearance of the lineations.
@@ -65,6 +90,11 @@
 **Bình giải tiếng Việt:** Hệ thống phân loại ba họ chính Arch (6,5%), Loop (67,5%) và Whorl (26,0%) trên mẫu 5.000 ngón tay.
 
 ### Chapter VI · Persistence (Tính bền vững theo thời gian)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Bằng chứng về độ bền suốt đời dựa trên mẫu đối chiếu nhiều năm cách nhau (khoảng 15 người, 20–30 đầu ngón), nhờ bộ sưu tập của Sir William Herschel tại Ấn Độ và mẫu sáp đóng năm 1874. Trung bình mỗi đầu ngón tay chứa khoảng **35 điểm mốc đặc trưng** phân bố đều trên bề mặt.
+
+**Điểm rút ra cho người đọc hiện đại:** Vân tay bền vững nên là **dữ liệu định danh nhạy cảm** — tuyệt đối không lưu ảnh vân tay thô của người dùng lên máy chủ.
+
 > PERSISTENCE
 
 > The evidence that the minutiae persist throughout life is derived from the scrutiny and comparison of various duplicate impressions, one of each pair having been made many years ago, the other recently. Those which I have studied more or less exhaustively are derived from the digits of fifteen different persons. In some cases repeated impressions of one finger only were available; in most cases of two fingers; in some of an entire hand. Altogether the whole or part of repeated impressions of between twenty and thirty different digits have been studied. I am indebted to Sir W. J. Herschel for almost all these valuable data, without which it would have been impossible to carry on the inquiry. The only other prints are those of Sir W. G----, who, from curiosity, took impressions of his own fingers in sealing-wax in 1874, and fortunately happened to preserve them. He was good enough to make others for me last year, from which photographic prints were made. The following table gives an analysis of the above data. It would be well worth while to hunt up and take the present finger prints of such of the Hindoos as may now be alive, whose impressions were taken in India by Sir W. J. Herschel, and are still preserved. Many years must elapse before my own large collection of finger prints will be available for the purpose of testing persistence during long periods.
@@ -74,6 +104,11 @@
 **Bình giải tiếng Việt:** Galton chứng minh cấu trúc cơ bản của đường vân ổn định suốt đời nhưng không suy diễn thành tính cách hay năng khiếu cố định.
 
 ### Chapter VII · Evidential Value (Giá trị chứng cứ nhận dạng)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Đặt câu hỏi xác suất: nếu hai dấu vân giống nhau, khả năng đến từ hai người khác nhau là bao nhiêu? Galton chỉ ra rằng **chỉ nhìn nhóm lớn (Núi/Móc/Xoáy)** thì độ phân biệt rất yếu (vì tới hai phần ba là vân Móc — chỉ chênh khoảng 1/20), nhưng nếu hai dấu *khác hẳn nhóm* thì chắc chắn không cùng một ngón.
+
+**Điểm rút ra cho người đọc hiện đại:** Độ giống đại thể không đủ kết luận; khoa học đòi hỏi so khớp nhiều điểm đặc trưng độc lập chứ không dựa vào cảm giác na ná.
+
 > EVIDENTIAL VALUE
 
 > The object of this chapter is to give an approximate numerical idea of the value of finger prints as a means of Personal Identification. Though the estimates that will be made are professedly and obviously far below the truth, they are amply sufficient to prove that the evidence afforded by finger prints may be trusted in a most remarkable degree.
@@ -87,6 +122,11 @@
 **Bình giải tiếng Việt:** Đánh giá xác suất trùng khớp ngẫu nhiên để dùng dấu vân tay trong nhận dạng cá nhân — tách biệt hoàn toàn khỏi suy đoán tâm lý.
 
 ### Chapter VIII · Peculiarities of the Digits (Đặc trưng từng ngón tay)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Công bố bảng thống kê kinh điển trên **5.000 ngón tay của 500 người**: **Núi (Arch) 6,5% · Móc (Loop) 67,5% · Xoáy (Whorl) 26,0%**. Quan trọng hơn, từng ngón có tỷ lệ rất khác nhau (Núi dao động 1–17%, Móc 53–90%, Xoáy 13–45%) — ví dụ ngón trỏ có tỷ lệ Núi cao nhất (17%), ngón út gần như toàn Móc (86–90%).
+
+**Điểm rút ra cho người đọc hiện đại:** Vì tỷ lệ thay đổi mạnh theo từng ngón, cấm lấy một nhãn chung áp bừa lên tính cách một người.
+
 > PECULIARITIES OF THE DIGITS
 
 > The data used in this chapter are the prints of 5000 different digits, namely, the ten digits of 500 different persons; each digit can thus be treated, both separately and in combination, in 500 cases. Five hundred cannot be called a large number, but it suffices for approximate results; the percentages that it yields may, for instance, be expected to be trustworthy, more often than not, within two units.
@@ -114,6 +154,11 @@
 **Bình giải tiếng Việt:** Thống kê phân bố tương quan giữa các ngón trên cùng bàn tay, nhấn mạnh quy luật thống kê quần thể thay vì đọc riêng một ngón.
 
 ### Chapter IX · Methods of Indexing (Phương pháp lập chỉ mục phân loại)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Giới thiệu cách mã hóa 10 đầu ngón tay bằng chuỗi 10 chữ cái (`a` Núi, `l` Móc chia trong/ngoài `i/o`, `w` Xoáy) để tra cứu nhanh trong kho hồ sơ lớn — nguyên tắc là *dựa vào vài khác biệt rõ ràng trên nhiều ngón* thay vì *soi quá sâu một ngón đơn lẻ*.
+
+**Điểm rút ra cho người đọc hiện đại:** Tư duy hệ thống tốt ưu tiên tín hiệu rõ, ổn định và dễ kiểm chứng chéo.
+
 > METHODS OF INDEXING
 
 > In this chapter the system of classification by Arches, Loops, and Whorls described in Chapter V. will be used for indexing two, three, six or ten digits, as the case may be.
@@ -135,6 +180,11 @@
 **Bình giải tiếng Việt:** Cách sắp xếp kho hồ sơ dấu vân tay quy mô lớn theo ba họ vân cơ bản để tra cứu nhanh.
 
 ### Chapter X · Personal Identification (Nhận dạng cá nhân thực tiễn)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Bàn về khả năng ứng dụng dấu vân tay trong xác minh giấy tờ và pháp y thế kỷ XIX, thời mà kỹ thuật chụp ảnh và in ấn mới phổ cập. Galton tách hai giai đoạn độc lập: (1) tìm kiếm ứng viên trong chỉ mục và (2) so khớp tỉ mỉ trực tiếp.
+
+**Điểm rút ra cho người đọc hiện đại:** Trong sản phẩm văn hóa – tự quán sát, nhận diện vân tay sinh trắc **phải đặt tách rời** khỏi lưu trữ dữ liệu cá nhân.
+
 > PERSONAL IDENTIFICATION
 
 > We shall speak in this chapter of the aid that finger prints can give to personal identification, supposing throughout that facilities exist for taking them well and cheaply, and that more or less practice in reading them has been acquired by many persons. A few introductory words will show this supposition to be reasonable. At the present moment any printer, and there are many printers in every town, would, at a small charge, blacken a slab and take the prints effectively, after being warned to use very little ink, as described in Chapter III. The occupation of finger printing would, however, fall more naturally into the hands of photographers, who, in addition to being found everywhere, are peculiarly well suited to it, for, taken as a class, they are naturally gifted with manual dexterity and mechanical ingenuity. Having secured good impressions, they could multiply them when necessary, and enlarge when desired, while the ticketing and preservation of the negatives would fall into their usual business routine. As they already occupy themselves with one means of identification, a second means of obtaining the same result is allied to their present work.
@@ -148,6 +198,11 @@
 **Bình giải tiếng Việt:** Ứng dụng dấu vân tay trong xác minh danh tính — kèm yêu cầu bảo mật chặt chẽ đối với dữ liệu sinh trắc.
 
 ### Chapter XI · Heredity (Di truyền hình thái học)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Khảo sát câu hỏi liệu mẫu vân tay có di truyền trong gia đình hay không. Galton nhấn mạnh khái niệm di truyền gồm cả tương đồng **anh chị em ruột** (đặc biệt cặp song sinh) bên cạnh cha mẹ – con cái, và đòi hỏi kiểm định thống kê thay vì kể chuyện rời rạc.
+
+**Điểm rút ra cho người đọc hiện đại:** Tương đồng hình thái trong gia đình là hiện tượng sinh học thống kê, không phải bằng chứng di truyền vận mệnh hay tài năng.
+
 > HEREDITY
 
 > Some of those who have written on finger marks affirm that they are transmissible by descent, others assert the direct contrary, but no inquiry hitherto appears to justify a definite conclusion.
@@ -163,6 +218,11 @@
 **Bình giải tiếng Việt:** Khảo sát mức tương đồng thống kê giữa các thế hệ trong gia đình; không chứng minh được khả năng truyền thừa tính cách hay số phận.
 
 ### Chapter XII · Races and Classes (Phản biện định kiến chủng tộc và giai cấp)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Đây là chương rất đáng kính trọng về tinh thần trung thực khoa học. Galton thẳng thắn thừa nhận lúc đầu ông *tưởng* sẽ tìm thấy kiểu vân riêng của từng sắc tộc (Anh, Wales, Do Thái, Tây Phi, Basque), nhưng khi dữ liệu lớn lên, **thực chứng bác bỏ giả thuyết đó**: *“Không có bất kỳ mẫu vân tay đặc thù nào giúp suy ra quốc tịch, chủng tộc hay phẩm chất của một cá nhân.”*
+
+**Điểm rút ra cho người đọc hiện đại:** Khi dữ liệu phản bác định kiến, người làm khoa học phải từ bỏ định kiến — bài học quý giá nhất chống lại kỳ thị ngoại hình.
+
 > RACES AND CLASSES
 
 > The races whose finger prints I have studied in considerable numbers are English, pure Welsh, Hebrew, and Negro; also some Basques from Cambo in the French Pyrenees, twenty miles south-east of Bayonne. For the Welsh prints I am primarily indebted to the very obliging help of Mr. R. W. Atkinson, of Cardiff, who interested the masters of schools in purely Welsh-speaking mountainous districts on my behalf; for the Hebrew prints to Mr. Isidore Spielman, who introduced me to the great Hebrew schools in London, whose head-masters gave cordial assistance; and for the Negro prints to Sir George Taubman Goldie, Dep. Governor of the Royal Niger Co., who interested Dr Crosse on my behalf, from whom valuable sets of prints were received, together with particulars of the races of the men from whom they were made. As to the Basques, they were printed by myself.
@@ -176,6 +236,11 @@
 **Bình giải tiếng Việt:** Đọc phê phán trong bối cảnh thế kỷ XIX: ngay chính Galton ghi nhận KHÔNG có mẫu vân tay đặc thù nào giúp suy ra nguồn gốc dân tộc hay phẩm chất của một cá nhân.
 
 ### Chapter XIII · Genera (Phân nhóm thống kê theo phân bố chuẩn)
+
+**Dẫn đọc & Tóm lược tiếng Việt:** Khép lại cuốn sách bằng câu hỏi triết học – toán học: mẫu *điển hình* có tồn tại thật không? Galton dùng phép ví von bia bắn và **quy luật phân bố sai số Gauss** để chứng minh các biến thể số lượng đường vân quy tụ quanh trung tâm và thưa dần hai phía theo đơn vị sai số khả dĩ (*Probable Error — P.E.*).
+
+**Điểm rút ra cho người đọc hiện đại:** Mọi cá nhân đều nằm trên dải phân bố liên tục — không có khuôn mẫu người “chuẩn” hay “lệch” để phán xét sang hèn.
+
 > GENERA
 
 > The same familiar patterns recur in every large collection of finger prints, and the eye soon selects what appear to be typical forms; but are they truly "typical" or not? By a type I understand an ideal form around which the actual forms are grouped, very closely in its immediate neighbourhood, and becoming more rare with increasing rapidity at an increasing distance from it, just as is the case with shot marks to the right or left of a line drawn vertically through the bull's eye of a target. The analogy is exact; in both cases there is a well-defined point of departure; in both cases the departure of individual instances from that point is due to a multitude of independently variable causes. In short, both are realisations of the now well-known theoretical law of Frequency of Error. The problem then is this:--take some one of the well-marked patterns, such as it appears on a particular digit,--say a loop on the right thumb; find the average number of ridges that cross a specified portion of it; then this average value will determine an ideal centre from which individual departures may be measured; next, tabulate the frequency of the departures that attain to each of many successive specified distances from that ideal centre; then see whether their diminishing frequency as the distances increase, is or is not in accordance with the law of frequency of error. If it is, then the central form has the attributes of a true type, and such will be shown to be the case with the loops of either thumb. I shall only give the data and the results, not the precise way in which they are worked out, because an account of the method employed in similar cases will be found in _Natural Inheritance_, and again in the Memoir on Finger Prints in the _Phil. Trans._; it is too technical to be appropriate here, and would occupy too much space. The only point which need be briefly explained and of which non-mathematical readers might be ignorant, is how a single numerical table derived from abstract calculations can be made to apply to such minute objects as finger prints, as well as to the shot marks on a huge target; what is the common unit by which departures on such different scales are measured? The answer is that it is a self-contained unit appropriate to _each series severally_, and technically called the Probable Error, or more briefly, P.E., in the headings to the following tables.
@@ -188,6 +253,12 @@
 | Arch (6.5%) | Plain & tented arches | Vân Núi | Đường vân cong như sườn đồi, không có tâm xoáy khép kín. |
 | Loop (67.5%) | Ulnar & radial loops | Vân Móc | Nhóm vân phổ biến nhất, uốn vòng mở về một bên ngón tay. |
 | Whorl (26.0%) | Concentric & spiral | Vân Xoáy | Đường vân tạo vòng tròn hoặc xoắn ốc khép kín. |
+| Papillary ridges | Dermal friction lines | Vân da đầu ngón | Hệ đường gờ tăng ma sát, bền vững suốt đời. |
+| Flexure creases | Palm fold lines | Nếp gấp lòng tay | Đường chỉ tay hình thành tại nơi da gập nhiều nhất. |
+| Minutiae | Ridge forks & ends | Điểm mốc vân | Khoảng 35 chi tiết rẽ nhánh/ngắt đoạn trên mỗi ngón tay. |
+| Probable Error (P.E.) | Gauss spread unit | Sai số khả dĩ | Đơn vị đo độ phân tán quanh giá trị trung tâm thống kê. |
+| Cheirognomy | Seven hand types | Hình thái bàn tay | Khung mô tả văn hóa về 7 dáng tay lao động và thẩm mỹ. |
+| Cheiromancy | Major palm creases | Đọc chỉ tay | Lối ẩn dụ tự phản tư qua ba đường Tâm – Trí – Sinh đạo. |
 
 ## Phần II · Cheiro — Language of the Hand (1894/1900, Internet Archive)
 - **Nguồn gốc:** https://archive.org/details/cheiroslanguageo00hamo
@@ -197,9 +268,34 @@ Tác phẩm cổ điển của Cheiro (bản quét mở năm 1900 trên Internet
 - **Cheirognomy (Hình thái bàn tay):** phân loại 7 dáng tay (*Elementary, Square, Spatulate, Philosophic, Conic, Psychic, Mixed*) như một ngôn ngữ mô tả phong cách lao động và sở thích văn hóa.
 - **Cheiromancy (Ba đường chính Tâm – Trí – Sinh đạo):** đường Tâm đạo phản ánh nhịp cảm xúc, đường Trí đạo phản ánh phong cách suy nghĩ, đường Sinh đạo tượng trưng cho sinh lực và nhịp sống. **Khẳng định đạo đức bắt buộc:** độ dài đường Sinh đạo tuyệt đối không đo tuổi thọ hay dự báo tai họa.
 
+**Bảy dáng bàn tay theo truyền thống Cheiro (đọc như ẩn dụ phong cách):**
+
+- **Sơ đẳng (*Elementary*):** Bàn tay dày, ngón ngắn — gắn với phong cách thực tế, ưu tiên sự giản dị.
+- **Vuông (*Square*):** Lòng tay và đầu ngón cân vuông — tượng trưng cho tính kỷ luật, trật tự, rõ ràng.
+- **Xẻng (*Spatulate*):** Đầu ngón loe nhẹ — gợi hình năng lượng hành động, thích dịch chuyển, khám phá.
+- **Triết gia (*Philosophic*):** Ngón dài, khớp rõ — gắn với thói quen suy ngẫm, cẩn trọng chi tiết.
+- **Chóp nón (*Conic*):** Ngón thon dần — gợi nét cảm xúc nhạy bén, yêu cái đẹp và nhịp hài hòa.
+- **Tâm linh (*Psychic*):** Bàn tay mảnh, mềm — hình tượng giàu trí tưởng tượng, chú trọng tinh thần.
+- **Hỗn hợp (*Mixed*):** Pha trộn nhiều đặc điểm — nhắc rằng phần lớn con người linh hoạt, khó đóng khung một nhãn.
+
+**Đối chiếu trung thực với Galton (1892, Chương I):** Khi đọc *Cheiro*, người đọc luôn nhớ hai hệ đường khác nhau — hình thái bàn tay và chỉ tay chỉ đóng vai trò **ngôn ngữ ẩn dụ để tự suy ngẫm**, không phải quy luật sinh học định sẵn nghề nghiệp hay tuổi thọ.
+
+
 ## Phần III · Ba kiểm định khoa học hiện đại (Đối chứng chéo)
-1. **Ward, Ward, Fried & Paskhover (2018), *JAMA Facial Plastic Surgery*:** Ảnh chụp selfie cự ly gần ~30 cm tạo biến dạng phối cảnh khiến chiều rộng mũi trông lớn hơn khoảng ~29–30% so với ảnh chân dung chuẩn 1,5 m. Do đó mọi nhận định hình học khuôn mặt từ ảnh selfie cận đều bị khóa tự động.
-2. **Ekman & Friesen (1978), *Facial Action Coding System (FACS)*:** Cơ mặt mã hóa chuyển động cảm xúc nhất thời (ví dụ cau mày khi tập trung hoặc mệt mỏi), hoàn toàn không mã hóa đạo đức hay định mệnh dài hạn.
-3. **Hönekopp & Watson (2010), *American Journal of Human Biology*:** Tỷ số độ dài ngón trỏ/áp út (`2D:4D`) có độ tin cậy tự đo chỉ khoảng ~46% khi không có thước chuẩn, nên không dùng để suy đoán năng lực cá nhân.
+
+### Kiểm định 1 · Hiệu ứng biến dạng ảnh selfie cận cảnh
+**Nguồn:** Ward, Ward, Fried & Paskhover (2018), *JAMA Facial Plastic Surgery*.
+
+Ảnh chụp selfie ở cự ly gần khoảng **30 cm** tạo biến dạng phối cảnh làm chiều rộng mũi trông lớn hơn khoảng **29–30%** so với ảnh chân dung chuẩn ở cự ly **1,5 m**. Vì thế, mọi nhận định hình học khuôn mặt dựa trên ảnh selfie cận đều bị khóa tự động khi có dữ liệu cự ly hoặc góc máy đi kèm.
+
+### Kiểm định 2 · Cơ mặt phản ánh cảm xúc thoáng qua, không phản ánh đạo đức
+**Nguồn:** Ekman & Friesen (1978), *Facial Action Coding System (FACS)*.
+
+Hệ mã hóa chuyển động cơ mặt chứng minh cái cau mày, ánh mắt nheo hay khóe miệng trùng chỉ mã hóa **cảm xúc, sự tập trung hoặc mệt mỏi tại một khoảnh khắc**, hoàn toàn không mã hóa thiện – ác hay vận mệnh dài hạn của con người.
+
+### Kiểm định 3 · Độ tin cậy thấp của phép tự đo tỷ số ngón tay
+**Nguồn:** Hönekopp & Watson (2010), *American Journal of Human Biology*.
+
+Tỷ số chiều dài ngón trỏ trên ngón áp út (`2D:4D`) khi người dùng tự đo không có thước chuẩn chỉ đạt độ tin cậy lặp lại khoảng **~46%** — quá thấp để dùng làm căn cứ suy đoán năng lực, khí chất hay tính cách cá nhân.
 
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.

@@ -638,7 +638,7 @@ def _render_book_pdf(title: str, subtitle: str, author: str, md_text: str, svg_p
         if re.match(r"^\d+\.\s+", line):
             items = []
             while i < len(lines) and re.match(r"^\d+\.\s+", lines[i]):
-                items.append(f"<li>{_inline_md(re.sub(r'^\\d+\\.\\s+', '', lines[i]).strip())}</li>")
+                items.append(f"<li>{_inline_md(re.sub(r'^\d+\.\s+', '', lines[i]).strip())}</li>")
                 i += 1
             body_blocks.append("<ol>" + "".join(items) + "</ol>")
             continue

@@ -699,7 +699,7 @@ def tim_tuong_so(chan_thuong: str) -> TuongSoResult:
         primary_formula=primary,
         huong_dan_doc=huong_dan,
         iron_rule_warning=(
-            "⚠️ **Phương pháp cổ — không thay thế y học hiện đại.** "
+            "⚠️ Phương pháp cổ — không thay thế y học hiện đại. "
             "Liệu pháp tượng số là công cụ tập trung hơi thở và tinh thần theo hệ Bát Quái cổ truyền. "
             "Vẫn cần đi khám bác sĩ, tuân theo phác đồ điều trị; "
             "không tự ý bỏ thuốc Tây y hoặc Đông y chính thống."
