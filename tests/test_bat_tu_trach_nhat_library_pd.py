@@ -84,3 +84,8 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
         assert file_uris == [], (bid, file_uris[:5])
         assert last_resort == [], (bid, last_resort[:5])
         assert raw_h4 == [], (bid, raw_h4[:5])
+
+    # Đợt 78: Cẩm nang Tết 2027 phải có Phần 6 (Kỳ Môn hai phái + Giờ Dạ Tý)
+    tet_md = (_ROOT / "data/restored_books/trach-nhat-xong-dat-tet-2027/content.md").read_text(encoding="utf-8")
+    for token in ("## Phần 6", "32/120", "28/120", "Mùng 1–7 đồng thuận 100%", "Dạ Tý"):
+        assert token in tet_md, f"Thiếu nội dung Phần 6 trong cẩm nang Tết 2027: {token!r}"
