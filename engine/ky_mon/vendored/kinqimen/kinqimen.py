@@ -316,7 +316,7 @@ class Qimen:
     def crane_god(self):
         d = list("巽離坤兌乾坎天艮震")
         dd = [6,5,6,5,6,5,16,6,5]
-        newc_list = list(map(lambda i:[d[i][:5]]*dd[i],list(range(0,8))))
+        newc_list = [d[i] for i in range(len(d)) for _ in range(dd[i])]
         return dict(zip(config.new_list(config.jiazi(), "庚申"), newc_list))
 
     def gpan_html(self):
