@@ -172,37 +172,29 @@ def compose_plain_summary(core: dict, cycles: dict | None = None) -> dict:
                 "shadow_vi": desc.get("shadow") or "",
             }
         )
-        if plain:
+        if key == "life_path" and plain:
             bullets.append(f"{role_name} = {value} ({arch}): {plain}")
-        else:
+        elif key == "life_path":
             strengths = (desc.get("strengths") or "").rstrip(".")
             shadow = (desc.get("shadow") or "").rstrip(".")
             bullets.append(
                 f"{role_name} = {value} ({arch}): {role_hint}. "
                 f"Khi thuận: {strengths}. Dễ lệch khi: {shadow}."
             )
+        else:
+            bullets.append(f"{role_name} = {value} ({arch}).")
         if master_note:
             bullets.append(f"→ Lưu ý số chủ {value}: {master_note}")
         if key in debt_by_key:
             d = debt_by_key[key]
-            bullets.append(f"→ Bài học kèm {d['number']} trên {role_name}: {d['plain_vi']}")
+            bullets.append(f"→ Bài học kèm {d['number']} trên {role_name}: {d['where_vi']}")
 
     py = (cycles or {}).get("personal_year") or {}
     if py.get("value") is not None:
         py_desc = describe_number(py["value"])
-        py_plain = (py_desc.get("plain_vi") or "").strip()
-        if py_plain:
-            bullets.append(
-                f"Năm cá nhân {py.get('target_year')} = {py['value']} "
-                f"({py_desc.get('archetype_vi', '')}): khí năm nay để quan-sát — "
-                f"{py_plain} (không phải lời đoán được/mất)."
-            )
-        else:
-            bullets.append(
-                f"Năm cá nhân {py.get('target_year')} = {py['value']} "
-                f"({py_desc.get('archetype_vi', '')}): khí năm nay để quan-sát — "
-                f"không phải lời đoán được/mất."
-            )
+        bullets.append(
+            f"Năm cá nhân {py.get('target_year')} = {py['value']} ({py_desc.get('archetype_vi', '')})."
+        )
 
     practice = None
     if debts:
@@ -223,22 +215,13 @@ def compose_plain_summary(core: dict, cycles: dict | None = None) -> dict:
 
     return {
         "title_vi": "Tóm tắt dễ hiểu",
-        "intro_vi": (
-            "Đọc số như đọc bản đồ cấu trúc — không phải lời tiên tri. "
-            "Mỗi số nói 'bạn vận hành tốt khi…' và 'dễ lệch khi…'."
-        ),
+        "intro_vi": "Đọc số như bản đồ cấu trúc, không phải tiên tri.",
         "bullets": bullets,
         "core_cards": core_cards,
         "one_practice_vi": practice,
-        "how_to_use_vi": (
-            "Cách dùng: lấy Đường Đời làm trục chính; "
-            "Sứ Mệnh / Linh Hồn / Nhân Cách / Ngày Sinh là góc nhìn bổ sung. "
-            "Nếu có «bài học kèm», đó là chỗ cần luyện thêm — không phải lời nguyền. "
-            "Phần «Việc nhỏ tuần này» là cách xử lý tính (mệnh là động từ)."
-        ),
+        "how_to_use_vi": "Lấy Đường Đời làm trục chính; các số còn lại bổ sung góc nhìn.",
         "karmic_intro_vi": (
-            "«Bài học kèm» không phải án kiếp trước. "
-            "Nghĩa là: bạn vẫn mang khí số đã rút, nhưng cần luyện thêm một thói quen cụ thể."
+            "«Bài học kèm» không phải án kiếp trước — chỉ là thói quen cần luyện thêm."
             if debts
             else None
         ),
@@ -252,8 +235,35 @@ PARADIGM_NOTE = (
 )
 
 
-def compose_reading(core: dict, cycles: dict | None = None, extended: dict | None = None) -> dict:
+def describe_compact(value: int) -> dict:
+    """Bản rút gọn cho các mục phụ (karmic_lessons, hidden_passion, bridges) để tránh lặp văn mẫu."""
+    m = _meaning(value)
+    if not m:
+        return {"value": value, "archetype_vi": f"Số {value}", "keywords": [], "is_master": False}
+    return {
+        "value": value,
+        "archetype_vi": m.get("archetype_vi", ""),
+        "keywords": m.get("keywords", [])[:3],
+        "is_master": bool(m.get("is_master", False)),
+    }
+
+
+SYSTEM_LABEL_VI = {
+    "pythagorean": "Hệ Pythagorean (công thức Decoz; tư liệu nền Balliett ~1908 hết hạn bản quyền)",
+    "chaldean": "Hệ Chaldean cho số tên (Cheiro 1926 PD); Đường Đời & Chu kỳ giữ Pythagorean",
+}
+
+
+def compose_reading(
+    core: dict,
+    cycles: dict | None = None,
+    extended: dict | None = None,
+    *,
+    system: str = "pythagorean",
+) -> dict:
     reading: dict = {
+        "system": system if system in SYSTEM_LABEL_VI else "pythagorean",
+        "system_label_vi": SYSTEM_LABEL_VI.get(system, SYSTEM_LABEL_VI["pythagorean"]),
         "paradigm_note": PARADIGM_NOTE,
         "core": interpret_core(core),
         "karmic_debts": collect_karmic(core),
@@ -266,22 +276,22 @@ def compose_reading(core: dict, cycles: dict | None = None, extended: dict | Non
         lessons = extended.get("karmic_lessons") or {}
         if lessons.get("values"):
             reading["karmic_lessons"] = [
-                {"number": n, **describe_number(n)} for n in lessons["values"]
+                {"number": n, **describe_compact(n)} for n in lessons["values"]
             ]
         passion = extended.get("hidden_passion") or {}
         if passion.get("values"):
             reading["hidden_passion"] = [
-                {"number": n, **describe_number(n)} for n in passion["values"]
+                {"number": n, **describe_compact(n)} for n in passion["values"]
             ]
         bridges = extended.get("bridges") or {}
         reading["bridges"] = {
-            k: {"value": v["value"], "name_vi": v["name_vi"], **describe_number(v["value"])}
+            k: {"value": v["value"], "name_vi": v["name_vi"], **describe_compact(v["value"])}
             for k, v in bridges.items()
         }
     if cycles:
         reading["cycles_hint"] = (
             "Chu kỳ (Đỉnh Vận / Thử Thách / Năm–Tháng–Ngày Cá Nhân) "
-            "là khí giai đoạn để quan-sát — không predict được-mất."
+            "là khí giai đoạn để quan-sát — không đoán được-mất."
         )
         py = cycles.get("personal_year")
         if py:

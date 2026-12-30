@@ -39,6 +39,31 @@ def test_than_so_barnum_artifact_matches_live_computation():
     assert 0.0 <= jac["mean"] <= 1.0
     assert 0.0 <= jac["string_values_only"]["mean"] <= 1.0
     assert 0.0 <= jac["varied_names_string_values_only"]["mean"] <= 1.0
+    assert jac["single_number_1_to_9_jaccard"]["mean"] < 0.45
+    assert jac["single_number_all_12_jaccard"]["mean"] < 0.45
+    assert jac["role_matched_varied_names"]["mean_across_roles"] < 0.45
+    assert "bridges" in jac["role_matched_varied_names"]["by_role"]
+    assert jac["warning_gt_0_65"] is True
+    assert jac["role_matched_warning_gt_0_65"] is False
+    assert jac["system_label_present"] is True
+
+
+def test_describe_compact_and_system_labels():
+    from engine.than_so.cast import cast_than_so
+    from engine.than_so.interpretation import compose_reading, describe_compact
+
+    c0 = describe_compact(0)
+    assert c0["value"] == 0 and c0["keywords"] == [] and c0["is_master"] is False
+    c11 = describe_compact(11)
+    assert c11["value"] == 11 and c11["is_master"] is True and "plain_vi" not in c11
+
+    py = cast_than_so("AN THANH LE", "1990-01-08", system="pythagorean", target_year=2027, as_of="2027-02-06")["reading"]
+    assert py["system"] == "pythagorean" and "Balliett" in py["system_label_vi"]
+    assert "predict" not in py["cycles_hint"].lower()
+    ch = cast_than_so("AN THANH LE", "1990-01-08", system="chaldean", include_chaldean=False, target_year=2027, as_of="2027-02-06")["reading"]
+    assert ch["system"] == "chaldean" and "1926" in ch["system_label_vi"] and "Pythagorean" in ch["system_label_vi"]
+    fb = compose_reading(py_core := cast_than_so("AN THANH LE", "1990-01-08", system="pythagorean", target_year=2027, as_of="2027-02-06")["core"], system="unknown")
+    assert fb["system"] == "pythagorean" and py_core["life_path"]["value"] >= 1
 
 
 def test_run_audit_small_1_year_fast():
