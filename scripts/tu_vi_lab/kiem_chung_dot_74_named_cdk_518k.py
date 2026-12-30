@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Đợt 74 — Quét vét cạn `518.400` lá số cho `20` cách cục đặt tên trực tiếp (`cach_cuc_named.json`) & `6` cách cục *Chiếu Đởm Kinh* (`chieu_dom_kinh_cach_cuc.json`).
+"""Đợt 74 — Quét vét cạn `518.400` lá số cho `20` cách cục đặt tên (`cach_cuc_named.json` + `THEO_KHOP_LA`) & `6` cách cục *Chiếu Đởm Kinh*.
 
-Đo chính xác:
-1. Toàn bộ `6` cách cục *Chiếu Đởm Kinh* qua đủ `17.280` bộ `(can chi × tháng × giờ × giới)` × `30` ngày = `518.400` lá (gọi trực tiếp `cast_chieu_dom_kinh` + `evaluate_cdk_cach_cuc`).
-2. Toàn bộ `20` cách cục `cach_cuc_named.json` ngoài `THEO_SACH` (`17` đã đếm theo sách ở PR `#347`) và ngoài `3` mục `null`, trên đủ `518.400` lá × `3` bảng Tứ Hóa (`mac_dinh`, `trung_chau`, `toan_thu_gian_the`).
-3. Đối chứng chéo `300` lá ngẫu nhiên cố định hạt giống `20261231` với `_eval_condition()` thật (`0` sai lệch).
+Đo chính xác (bản sửa sau kiểm toán Đợt 74):
+1. Toàn bộ `6` cách cục *Chiếu Đởm Kinh* qua đủ `17.280` bộ `(can chi × tháng × giờ × giới)` × `30` ngày = `518.400` lá (gọi trực tiếp `cast_chieu_dom_kinh` + `evaluate_cdk_cach_cuc`), kèm thống kê nhánh khớp của `menh_toa_phu_mon`.
+2. Toàn bộ `20` cách cục ngoài `THEO_SACH` (`17` đã đếm theo sách ở PR `#347`) và ngoài `3` mục `null`, trên đủ `518.400` lá × đủ **`5` bảng Tứ Hóa** trong `tu_hoa_phai.PHAI` (`mac_dinh`, `toan_thu_gian_the`, `toan_thu_ban_dich`, `trung_chau`, `thien_luong`).
+   - Với `2` cách thuộc `THEO_KHOP_LA` (`tai_am_giap_an`, `hinh_ky_giap_an`), báo **đúng số chạy thật** theo `khop_la.giap_an()` VÀ đo song song số của `match_rule` (`giap_2_ben`) bị bỏ qua trong JSON để ghi nhận độ lệch thật (`both`, `live_only`, `rule_only`).
+3. Đối chứng chéo `300` lá ngẫu nhiên cố định hạt giống `20261231` thẳng với `match_named_cach_cucs(inp, sach=[])` (`0` sai lệch).
 
 Không dùng mô hình ngôn ngữ, không đường dẫn cá nhân, không dữ liệu đời tư.
 """
@@ -21,19 +22,24 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.tu_vi import an_sao as an
-from engine.tu_vi.cach_cuc_named import CHI_RING, THEO_SACH, _eval_condition, load_named_cach_cucs
+from engine.tu_vi.cach_cuc_named import (
+    THEO_KHOP_LA,
+    THEO_SACH,
+    load_named_cach_cucs,
+    match_named_cach_cucs,
+)
 from engine.tu_vi.cdk_cach_cuc_matcher import evaluate_cdk_cach_cuc
 from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
 from engine.tu_vi.cross_school import _mieu_ham_level
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
 from engine.tu_vi.la_so_input_builder import build_la_so_input
-from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
+from engine.tu_vi.tu_hoa_phai import PHAI, bang_tu_hoa
 from engine.tu_vi.viet_names import vi_star
 
 OUT_JSON = ROOT / "docs" / "nghien-cuu-tu-vi" / "so-lieu-dot-74-named-cdk-518k.json"
 STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
 BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
-PHAI_LIST = ("mac_dinh", "trung_chau", "toan_thu_gian_the")
+PHAI_LIST = tuple(PHAI.keys())
 HOA_TO_CODE = {
     "loc": "hoa_loc", "quyen": "hoa_quyen", "khoa": "hoa_khoa", "ky": "hoa_ky",
     "hoa_loc": "hoa_loc", "hoa_quyen": "hoa_quyen", "hoa_khoa": "hoa_khoa", "hoa_ky": "hoa_ky",
@@ -41,12 +47,14 @@ HOA_TO_CODE = {
 }
 HOA_STARS = {"hoa_loc", "hoa_quyen", "hoa_khoa", "hoa_ky"}
 
-# Extract star list required by the 20 direct named patterns
+
 def _stars_in_cond(cond: dict, out: set[str]) -> None:
     t = cond["type"]
-    if t in ("star_at_chi", "same_palace_any", "menh_or_than_has", "star_tu_chinh_has_all",
-             "star_giap_lacks_all", "menh_has", "star_level", "star_tu_chinh_has_any",
-             "star_tu_chinh_lacks_all", "giap_2_ben"):
+    if t in (
+        "star_at_chi", "same_palace_any", "menh_or_than_has", "star_tu_chinh_has_all",
+        "star_giap_lacks_all", "menh_has", "star_level", "star_tu_chinh_has_any",
+        "star_tu_chinh_lacks_all", "giap_2_ben",
+    ):
         out.add(cond["star"])
     for k in ("stars", "any_of", "all_of", "ben_a", "ben_b"):
         for s in cond.get(k) or ():
@@ -79,6 +87,8 @@ def _sweep_cdk() -> dict:
     ids = [c["id"] for c in raw["cach_cuc"]]
     counts = {cid: 0 for cid in ids}
     names = {c["id"]: c.get("name_vi", c["id"]) for c in raw["cach_cuc"]}
+    phu_mon_combos: list[dict] = []
+    seen_pm: set[tuple[str, int, str, str]] = set()
     total_unique = 0
     for cc in range(60):
         st, yb = STEMS[cc % 10], BRANCHES[cc % 12]
@@ -89,11 +99,24 @@ def _sweep_cdk() -> dict:
                     chart = cast_chieu_dom_kinh(year_stem=st, year_branch=yb, lunar_month=m_num, hour_branch=hb, gender=g_vi)
                     res = evaluate_cdk_cach_cuc(chart, hb)
                     for item in res["matched"]:
-                        counts[item["id"]] += 30
+                        cid = item["id"]
+                        counts[cid] += 30
+                        if cid == "menh_toa_phu_mon":
+                            which = "Hư" if chart["stars"].get("Hư") == "Mão" else "Không"
+                            key = (yb, m_num, hb, which)
+                            if key not in seen_pm:
+                                seen_pm.add(key)
+                                phu_mon_combos.append({
+                                    "year_branch": yb,
+                                    "lunar_month": m_num,
+                                    "hour_branch": hb,
+                                    "star_matched": which,
+                                })
     total_charts = total_unique * 30
     return {
         "unique_cdk_charts": total_unique,
         "total_charts": total_charts,
+        "menh_toa_phu_mon_combos": sorted(phu_mon_combos, key=lambda x: (x["year_branch"], x["lunar_month"], x["hour_branch"])),
         "patterns": [
             {
                 "id": cid, "name_vi": names[cid],
@@ -112,9 +135,22 @@ def main() -> int:
     all_named = load_named_cach_cucs()
     direct_rules = [x for x in all_named if x["slug"] not in THEO_SACH and x.get("match_rule") is not None]
     null_slugs = [x["slug"] for x in all_named if x["slug"] not in THEO_SACH and x.get("match_rule") is None]
+    khop_la_slugs = [x["slug"] for x in direct_rules if x["slug"] in THEO_KHOP_LA]
+    assert sorted(khop_la_slugs) == sorted(THEO_KHOP_LA.keys()), f"Unexpected THEO_KHOP_LA: {khop_la_slugs}"
 
-    # Collect required stars
-    star_set = set(_CHINH) | HOA_STARS | {"ta_phu", "huu_bat", "van_xuong", "van_khuc", "tuan", "triet"}
+    # Verify invariant: Hoa Loc is 100% identical across all 5 Tu Hoa schools
+    loc_by_school = {
+        p: {st: bang_tu_hoa(p)[st]["Lộc"] for st in STEMS}
+        for p in PHAI_LIST
+    }
+    loc_identical_all_5 = len({tuple(sorted(v.items())) for v in loc_by_school.values()}) == 1
+
+    # Collect required stars (including stars used by khop_la.giap_an)
+    star_set = (
+        set(_CHINH)
+        | HOA_STARS
+        | {"ta_phu", "huu_bat", "van_xuong", "van_khuc", "tuan", "triet", "kinh_duong", "da_la", "hoa_tinh", "linh_tinh"}
+    )
     for r in direct_rules:
         for cond in r["match_rule"]:
             _stars_in_cond(cond, star_set)
@@ -126,16 +162,24 @@ def main() -> int:
 
     # Precompute star_level bitmasks (default mieu_vuong_ham.level_at via _mieu_ham_level)
     level_cache: dict[tuple[str, int], str | None] = {}
-    for s in _CHINH:
-        for ci in range(12):
-            level_cache[(s, ci)] = _mieu_ham_level(s, IDX_TO_CHI[ci])
+    for s in all_stars:
+        if s in _CHINH:
+            for ci in range(12):
+                level_cache[(s, ci)] = _mieu_ham_level(s, IDX_TO_CHI[ci])
 
-    # Classify minor star dependencies for direct_rules (exact tables via build_la_so_input)
-    # Stars needed beyond 14 main + ta_phu/huu_bat/van_xuong/van_khuc/hoa_*:
-    cc_stars = ("bach_ho", "dieu_khach", "hoa_cai", "kinh_duong", "da_la", "loc_ton", "long_tri", "luu_ha", "pha_toai", "phuong_cac", "thien_khoc", "thien_khong", "thien_ma", "triet", "tuan")
+    cc_stars = (
+        "bach_ho", "dieu_khach", "hoa_cai", "kinh_duong", "da_la", "loc_ton", "long_tri",
+        "luu_ha", "pha_toai", "phuong_cac", "thien_khoc", "thien_khong", "thien_ma", "triet", "tuan",
+    )
     month_stars = ("thien_hinh",)
-    # Also dynamic: hoa_tinh, linh_tinh (bi, hi); tam_thai, bat_toa (m, d); ts_tuyet (cuc, is_thuan)
-    missing_from_known = set(all_stars) - set(_CHINH) - HOA_STARS - {"ta_phu", "huu_bat", "van_xuong", "van_khuc", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh", "tam_thai", "bat_toa", "ts_tuyet"} - set(cc_stars) - set(month_stars)
+    missing_from_known = (
+        set(all_stars)
+        - set(_CHINH)
+        - HOA_STARS
+        - {"ta_phu", "huu_bat", "van_xuong", "van_khuc", "dia_khong", "dia_kiep", "hoa_tinh", "linh_tinh", "tam_thai", "bat_toa", "ts_tuyet"}
+        - set(cc_stars)
+        - set(month_stars)
+    )
     assert not missing_from_known, f"Unhandled stars: {sorted(missing_from_known)}"
 
     tv_14_pos = [{vi2code[s]: ci for s, ci in an.place_14_chinh_tinh(tv).items()} for tv in range(12)]
@@ -169,8 +213,10 @@ def main() -> int:
 
     hl_static = {(bi, hi): an.hoa_linh_tinh(BRANCHES[bi], hi + 1) for bi in range(12) for hi in range(12)}
     dm_static = {(m_num, d_num): ((an.ta_phu(m_num) + d_num - 1) % 12, (an.huu_bat(m_num) - d_num + 1) % 12) for m_num in range(1, 13) for d_num in range(1, 31)}
+    has_tam_thai = "tam_thai" in star_bit
+    has_ts_tuyet = "ts_tuyet" in star_bit
     ts_tuyet_static: dict[tuple[int, bool], int] = {}
-    if "ts_tuyet" in star_bit:
+    if has_ts_tuyet:
         for cc in range(60):
             st, yb = STEMS[cc % 10], BRANCHES[cc % 12]
             for g_vi in ("nam", "nữ"):
@@ -189,7 +235,26 @@ def main() -> int:
         for p in PHAI_LIST
     }
 
-    # Fast exact evaluator matching cach_cuc_named._eval_condition verbatim
+    sb_tuong = star_bit["thien_tuong"]
+    sb_kinh = star_bit["kinh_duong"]
+    sb_da = star_bit["da_la"]
+    sb_hoa = star_bit["hoa_tinh"]
+    sb_linh = star_bit["linh_tinh"]
+
+    # Matches engine/tu_vi/khop_la.py:giap_an verbatim
+    def eval_giap_an(pm: list[int], an_i: int, hoa_chi: dict[str, int]) -> tuple[bool, bool]:
+        lf = (an_i - 1) % 12
+        rt = (an_i + 1) % 12
+        m_lf, m_rt = pm[lf], pm[rt]
+        loc_ci = hoa_chi["hoa_loc"]
+        ky_ci = hoa_chi["hoa_ky"]
+        tai_am = (loc_ci == lf) or (loc_ci == rt)
+        kep_kd = bool((m_lf & sb_kinh and m_rt & sb_da) or (m_rt & sb_kinh and m_lf & sb_da))
+        kep_hl = bool((m_lf & sb_hoa and m_rt & sb_linh) or (m_rt & sb_hoa and m_lf & sb_linh))
+        hinh_ky = (ky_ci == lf) or (ky_ci == rt) or kep_kd or kep_hl
+        return tai_am, hinh_ky
+
+    # Matches cach_cuc_named._eval_condition verbatim
     def eval_cond(cond: dict, pm: list[int], menh_i: int, than_i: int, hoa_chi: dict[str, int]) -> bool:
         t = cond["type"]
         if t == "star_at_chi":
@@ -267,6 +332,7 @@ def main() -> int:
         if t == "giap_2_ben":
             sb = star_bit[cond["star"]]
             ky_ci = hoa_chi["hoa_ky"]
+
             def side_ok(ci_s: int, grp: list[str]) -> bool:
                 for g in grp:
                     if g == "__hoa_ky__":
@@ -275,6 +341,7 @@ def main() -> int:
                     elif pm[ci_s] & star_bit[g]:
                         return True
                 return False
+
             for i in range(12):
                 if pm[i] & sb:
                     lf, rt = (i - 1) % 12, (i + 1) % 12
@@ -288,7 +355,14 @@ def main() -> int:
             return min(chis[2] - chis[0], 12 - chis[2] + chis[1], 12 - chis[1] + chis[0]) == 2
         raise ValueError(f"Unsupported cond type: {t}")
 
-    # 1. Cross-check 300 random deterministic charts against live _eval_condition!
+    def eval_live_slug(slug: str, rule: list[dict], pm: list[int], menh_i: int, than_i: int, hoa_chi: dict[str, int], an_i: int) -> bool:
+        if slug == "tai_am_giap_an":
+            return eval_giap_an(pm, an_i, hoa_chi)[0]
+        if slug == "hinh_ky_giap_an":
+            return eval_giap_an(pm, an_i, hoa_chi)[1]
+        return all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in rule)
+
+    # 1. Cross-check 300 random deterministic charts straight against live match_named_cach_cucs(inp, sach=[])!
     rng = random.Random(20261231)
     checks = mismatches = 0
     for _ in range(300):
@@ -302,18 +376,9 @@ def main() -> int:
         ls = an.cast_la_so(lunar_month=m_num, lunar_day=d_num, hour_branch=BRANCHES[hi], year_stem=st, year_branch=yb, gender=g_vi)
         ls["tu_hoa"] = bang_tu_hoa(phai)[st]
         inp = build_la_so_input(ls, g_vi, 1990, 36)
-        all_s_dict: dict[str, list[str]] = {}
-        for src in ("chinh_tinh_per_palace", "phu_tinh_per_palace", "vong_sao_per_palace"):
-            for k, ds in (inp.get(src) or {}).items():
-                if k in CHI_RING:
-                    all_s_dict.setdefault(k, []).extend(ds)
-        ctx = {
-            "all_stars": all_s_dict, "chinh_tinh": inp.get("chinh_tinh_per_palace") or {},
-            "menh_chi": (inp.get("fn_to_chi") or {}).get("menh"), "than_chi": inp.get("than_palace"),
-            "tu_hoa": inp.get("tu_hoa") or [], "tuan_chi": inp.get("tuan_chi") or [], "triet_chi": inp.get("triet_chi") or [],
-        }
+        real_slugs = {x["slug"] for x in match_named_cach_cucs(inp, sach=[])}
 
-        menh_i = an.cung_menh_index(m_num, hi + 1)
+        menh_i = IDX_TO_CHI.index(inp["menh_palace"])
         than_i = (2 + m_num - 1 + hi) % 12
         cuc = an.cuc_so(st, BRANCHES[menh_i])
         is_thuan = (si % 2 == 0) == (g_code == "M")
@@ -333,28 +398,36 @@ def main() -> int:
         pm[dkp_i] |= star_bit["dia_kiep"]
         pm[ht_i] |= star_bit["hoa_tinh"]
         pm[lt_i] |= star_bit["linh_tinh"]
-        if "tam_thai" in star_bit:
+        if has_tam_thai:
             tt_i, bt_i = dm_static[(m_num, d_num)]
             pm[tt_i] |= star_bit["tam_thai"]
             pm[bt_i] |= star_bit["bat_toa"]
-        if "ts_tuyet" in star_bit:
+        if has_ts_tuyet:
             pm[ts_tuyet_static[(cuc, is_thuan)]] |= star_bit["ts_tuyet"]
         hoa_chi = {}
         for h_star, t_star in stem_hoa[phai][si]:
             t_ci = t14[t_star] if t_star in t14 else aux[t_star]
             pm[t_ci] |= star_bit[h_star]
             hoa_chi[h_star] = t_ci
+        an_i = t14["thien_tuong"]
+        assert pm[an_i] & sb_tuong
         for r in direct_rules:
-            real_ok = all(_eval_condition(c, ctx) for c in r["match_rule"])
-            fast_ok = all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in r["match_rule"])
+            real_ok = r["slug"] in real_slugs
+            fast_ok = eval_live_slug(r["slug"], r["match_rule"], pm, menh_i, than_i, hoa_chi, an_i)
             checks += 1
             if real_ok != fast_ok:
                 mismatches += 1
                 print(f"MISMATCH {r['slug']} real={real_ok} fast={fast_ok}")
     assert mismatches == 0, f"Cross-check failed: {mismatches}/{checks}"
 
-    # 2. Exhaustive 518,400 sweep for all 20 direct named patterns x 3 Tu Hoa schools
-    cnt = {p: [0] * len(direct_rules) for p in PHAI_LIST}
+    # 2. Exhaustive 518,400 sweep for all 20 patterns (live truth) x all 5 Tu Hoa schools
+    #    + parallel bypassed match_rule vs live khop_la.giap_an divergence for THEO_KHOP_LA
+    cnt_live = {p: [0] * len(direct_rules) for p in PHAI_LIST}
+    rule_by_slug = {r["slug"]: r["match_rule"] for r in direct_rules}
+    bypass_cmp = {
+        s: {p: {"live": 0, "bypassed_rule": 0, "both": 0, "live_only": 0, "rule_only": 0} for p in PHAI_LIST}
+        for s in THEO_KHOP_LA
+    }
     total_charts = 0
     for cc in range(60):
         si, bi = cc % 10, cc % 12
@@ -384,17 +457,18 @@ def main() -> int:
                 for d_num in range(1, 31):
                     tv_i = an.tu_vi_position(cuc, d_num)
                     t14 = tv_14_pos[tv_i]
+                    an_i = t14["thien_tuong"]
                     tm = tv_14_masks[tv_i]
-                    tt_i, bt_i = dm_static[(m_num, d_num)]
                     pb_day = [base[ci] | tm[ci] for ci in range(12)]
-                    if "tam_thai" in star_bit:
+                    if has_tam_thai:
+                        tt_i, bt_i = dm_static[(m_num, d_num)]
                         pb_day[tt_i] |= star_bit["tam_thai"]
                         pb_day[bt_i] |= star_bit["bat_toa"]
                     for g_code in ("M", "F"):
                         total_charts += 1
                         is_thuan = (is_yang == (g_code == "M"))
                         pb = pb_day[:]
-                        if "ts_tuyet" in star_bit:
+                        if has_ts_tuyet:
                             pb[ts_tuyet_static[(cuc, is_thuan)]] |= star_bit["ts_tuyet"]
                         for phai in PHAI_LIST:
                             pm = pb[:]
@@ -403,16 +477,52 @@ def main() -> int:
                                 t_ci = t14[t_star] if t_star in t14 else aux[t_star]
                                 pm[t_ci] |= star_bit[h_star]
                                 hoa_chi[h_star] = t_ci
-                            arr = cnt[phai]
+                            live_ta, live_hk = eval_giap_an(pm, an_i, hoa_chi)
+                            arr = cnt_live[phai]
                             for ri, r in enumerate(direct_rules):
-                                if all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in r["match_rule"]):
-                                    arr[ri] += 1
+                                sl = r["slug"]
+                                if sl == "tai_am_giap_an":
+                                    if live_ta:
+                                        arr[ri] += 1
+                                    rk = all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in rule_by_slug[sl])
+                                    st_b = bypass_cmp[sl][phai]
+                                    if live_ta:
+                                        st_b["live"] += 1
+                                    if rk:
+                                        st_b["bypassed_rule"] += 1
+                                    if live_ta and rk:
+                                        st_b["both"] += 1
+                                    elif live_ta:
+                                        st_b["live_only"] += 1
+                                    elif rk:
+                                        st_b["rule_only"] += 1
+                                elif sl == "hinh_ky_giap_an":
+                                    if live_hk:
+                                        arr[ri] += 1
+                                    rk = all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in rule_by_slug[sl])
+                                    st_b = bypass_cmp[sl][phai]
+                                    if live_hk:
+                                        st_b["live"] += 1
+                                    if rk:
+                                        st_b["bypassed_rule"] += 1
+                                    if live_hk and rk:
+                                        st_b["both"] += 1
+                                    elif live_hk:
+                                        st_b["live_only"] += 1
+                                    elif rk:
+                                        st_b["rule_only"] += 1
+                                else:
+                                    if all(eval_cond(c, pm, menh_i, than_i, hoa_chi) for c in r["match_rule"]):
+                                        arr[ri] += 1
 
     named_items = []
     for ri, r in enumerate(direct_rules):
-        vals = {p: cnt[p][ri] for p in PHAI_LIST}
+        vals = {p: cnt_live[p][ri] for p in PHAI_LIST}
         named_items.append({
-            "slug": r["slug"], "ten": r["ten"], "loai": r["loai"],
+            "slug": r["slug"],
+            "ten": r["ten"],
+            "loai": r["loai"],
+            "engine_source": "THEO_KHOP_LA" if r["slug"] in THEO_KHOP_LA else "match_rule",
             "counts": vals,
             "pct_mac_dinh": round(vals["mac_dinh"] * 100.0 / total_charts, 4),
             "tu_hoa_varies": len(set(vals.values())) > 1,
@@ -422,27 +532,49 @@ def main() -> int:
     report = {
         "dot": 74,
         "total_charts": total_charts,
-        "cross_check": {"random_charts": 300, "rule_checks": checks, "mismatches": mismatches},
+        "schools_swept": list(PHAI_LIST),
+        "hoa_loc_identical_all_5_schools": loc_identical_all_5,
+        "cross_check": {
+            "target": "match_named_cach_cucs(inp, sach=[])",
+            "random_charts": 300,
+            "rule_checks": checks,
+            "mismatches": mismatches,
+        },
         "named_cach_cuc": {
             "total_in_file": len(all_named),
             "theo_sach_count": len(THEO_SACH),
+            "theo_khop_la_slugs": sorted(THEO_KHOP_LA.keys()),
             "null_rules": null_slugs,
             "direct_swept_count": len(direct_rules),
             "dead_mac_dinh": [x["slug"] for x in named_items if x["counts"]["mac_dinh"] == 0],
             "tu_hoa_varies_count": sum(1 for x in named_items if x["tu_hoa_varies"]),
             "patterns": named_items,
+            "theo_khop_la_vs_bypassed_match_rule": bypass_cmp,
         },
         "cdk_cach_cuc": cdk_report,
         "elapsed_sec": round(time.time() - t0, 2),
     }
     OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"DONE in {report['elapsed_sec']}s | charts={total_charts} | xcheck={mismatches}/{checks}")
+    print(f"DONE in {report['elapsed_sec']}s | charts={total_charts} | schools={len(PHAI_LIST)} | xcheck={mismatches}/{checks}")
+    print("  hoa_loc_identical_all_5:", loc_identical_all_5)
     print("  named dead_md:", report["named_cach_cuc"]["dead_mac_dinh"], "varies:", report["named_cach_cuc"]["tu_hoa_varies_count"])
     for x in named_items:
-        print(f"    {x['slug']:24s}: md={x['counts']['mac_dinh']:6d} ({x['pct_mac_dinh']:7.4f}%) tc={x['counts']['trung_chau']:6d} tt={x['counts']['toan_thu_gian_the']:6d}")
+        c = x["counts"]
+        print(
+            f"    {x['slug']:24s} [{x['engine_source']:12s}]: "
+            f"md={c['mac_dinh']:6d} ({x['pct_mac_dinh']:7.4f}%) "
+            f"ttg={c['toan_thu_gian_the']:6d} ttb={c['toan_thu_ban_dich']:6d} "
+            f"tc={c['trung_chau']:6d} tl={c['thien_luong']:6d}"
+        )
+    print("  THEO_KHOP_LA vs bypassed match_rule (mac_dinh / toan_thu_gian_the):")
+    for sl, d in bypass_cmp.items():
+        for p in ("mac_dinh", "toan_thu_gian_the"):
+            s = d[p]
+            print(f"    {sl:18s} {p:18s}: live={s['live']} rule={s['bypassed_rule']} both={s['both']} live_only={s['live_only']} rule_only={s['rule_only']} diff={s['live_only']+s['rule_only']}")
     print("  cdk:")
     for x in cdk_report["patterns"]:
         print(f"    {x['id']:24s}: {x['so_la']:6d} ({x['pct']:7.4f}%)")
+    print("  menh_toa_phu_mon_combos:", cdk_report["menh_toa_phu_mon_combos"])
     return 0
 
 
