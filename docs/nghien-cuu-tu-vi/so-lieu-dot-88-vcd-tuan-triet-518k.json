@@ -1,0 +1,386 @@
+{
+  "total_charts": 518400,
+  "elapsed_sec": 0.28,
+  "cross_check": {
+    "charts": 120,
+    "mismatches": 0
+  },
+  "vcd_count_per_chart": {
+    "0": {
+      "count": 89856,
+      "pct": 17.3333
+    },
+    "2": {
+      "count": 342144,
+      "pct": 66.0
+    },
+    "4": {
+      "count": 86400,
+      "pct": 16.6667
+    }
+  },
+  "vcd_by_tu_vi_pos": {
+    "Tý": {
+      "count": 2,
+      "palaces": [
+        "Sửu",
+        "Mão"
+      ]
+    },
+    "Sửu": {
+      "count": 2,
+      "palaces": [
+        "Dần",
+        "Hợi"
+      ]
+    },
+    "Dần": {
+      "count": 0,
+      "palaces": []
+    },
+    "Mão": {
+      "count": 2,
+      "palaces": [
+        "Thân",
+        "Dậu"
+      ]
+    },
+    "Thìn": {
+      "count": 2,
+      "palaces": [
+        "Mùi",
+        "Dậu"
+      ]
+    },
+    "Tỵ": {
+      "count": 4,
+      "palaces": [
+        "Ngọ",
+        "Mùi",
+        "Thân",
+        "Tuất"
+      ]
+    },
+    "Ngọ": {
+      "count": 2,
+      "palaces": [
+        "Mùi",
+        "Dậu"
+      ]
+    },
+    "Mùi": {
+      "count": 2,
+      "palaces": [
+        "Tỵ",
+        "Thân"
+      ]
+    },
+    "Thân": {
+      "count": 0,
+      "palaces": []
+    },
+    "Dậu": {
+      "count": 2,
+      "palaces": [
+        "Dần",
+        "Mão"
+      ]
+    },
+    "Tuất": {
+      "count": 2,
+      "palaces": [
+        "Sửu",
+        "Mão"
+      ]
+    },
+    "Hợi": {
+      "count": 4,
+      "palaces": [
+        "Tý",
+        "Sửu",
+        "Dần",
+        "Thìn"
+      ]
+    }
+  },
+  "key_palace_vcd": {
+    "menh": {
+      "count": 85824,
+      "pct": 16.5556
+    },
+    "phu_the": {
+      "count": 85824,
+      "pct": 16.5556
+    },
+    "tai_bach": {
+      "count": 85824,
+      "pct": 16.5556
+    },
+    "quan_loc": {
+      "count": 85824,
+      "pct": 16.5556
+    }
+  },
+  "than_vcd": {
+    "count": 85824,
+    "pct": 16.5556
+  },
+  "menh_than_both_vcd": {
+    "count": 26208,
+    "pct": 5.0556
+  },
+  "menh_vcd_borrowed_pairs": [
+    {
+      "pair": "Thái Dương + Thái Âm",
+      "count": 7488,
+      "pct_of_all": 1.4444,
+      "pct_of_menh_vcd": 8.7248
+    },
+    {
+      "pair": "Cự Môn + Thiên Cơ",
+      "count": 7488,
+      "pct_of_all": 1.4444,
+      "pct_of_menh_vcd": 8.7248
+    },
+    {
+      "pair": "Thiên Cơ + Thái Âm",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Cự Môn + Thái Dương",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Thiên Lương + Thiên Đồng",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Tham Lang + Vũ Khúc",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Thiên Đồng + Thái Âm",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Liêm Trinh + Tham Lang",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Thiên Cơ + Thiên Lương",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Tham Lang + Tử Vi",
+      "count": 7200,
+      "pct_of_all": 1.3889,
+      "pct_of_menh_vcd": 8.3893
+    },
+    {
+      "pair": "Cự Môn + Thiên Đồng",
+      "count": 6624,
+      "pct_of_all": 1.2778,
+      "pct_of_menh_vcd": 7.7181
+    },
+    {
+      "pair": "Thiên Lương + Thái Dương",
+      "count": 6624,
+      "pct_of_all": 1.2778,
+      "pct_of_menh_vcd": 7.7181
+    }
+  ],
+  "menh_vcd_borrowed_brightness": {
+    "toan_thu_zh": {
+      "all_bright": {
+        "count": 54432,
+        "pct_of_menh_vcd": 63.4228
+      },
+      "any_dim": {
+        "count": 29376,
+        "pct_of_menh_vcd": 34.2282
+      },
+      "mixed_or_binh": {
+        "count": 2016,
+        "pct_of_menh_vcd": 2.349
+      }
+    },
+    "tan_bien": {
+      "all_bright": {
+        "count": 52704,
+        "pct_of_menh_vcd": 61.4094
+      },
+      "any_dim": {
+        "count": 33120,
+        "pct_of_menh_vcd": 38.5906
+      }
+    },
+    "trung_chau": {
+      "all_bright": {
+        "count": 35136,
+        "pct_of_menh_vcd": 40.9396
+      },
+      "any_dim": {
+        "count": 38016,
+        "pct_of_menh_vcd": 44.2953
+      },
+      "mixed_or_binh": {
+        "count": 12672,
+        "pct_of_menh_vcd": 14.7651
+      }
+    }
+  },
+  "tuan_triet": {
+    "overlap_len_over_60_years": {
+      "0": 50,
+      "2": 10
+    },
+    "tuan_by_pair_over_60_years": {
+      "Dần-Mão": 10,
+      "Ngọ-Mùi": 10,
+      "Thân-Dậu": 10,
+      "Thìn-Tỵ": 10,
+      "Tuất-Hợi": 10,
+      "Tý-Sửu": 10
+    },
+    "triet_by_pair_over_60_years": {
+      "Dần-Mão": 12,
+      "Ngọ-Mùi": 12,
+      "Thân-Dậu": 12,
+      "Thìn-Tỵ": 12,
+      "Tý-Sửu": 12
+    },
+    "tuat_hoi_ever_triet": false,
+    "tuan_triet_same_years": [
+      "Giáp Tuất (Thân-Dậu)",
+      "Kỷ Mão (Thân-Dậu)",
+      "Ất Dậu (Ngọ-Mùi)",
+      "Canh Dần (Ngọ-Mùi)",
+      "Bính Thân (Thìn-Tỵ)",
+      "Tân Sửu (Thìn-Tỵ)",
+      "Đinh Mùi (Dần-Mão)",
+      "Nhâm Tý (Dần-Mão)",
+      "Mậu Ngọ (Tý-Sửu)",
+      "Quý Hợi (Tý-Sửu)"
+    ],
+    "menh_tuan": {
+      "count": 86400,
+      "pct": 16.6667
+    },
+    "menh_triet": {
+      "count": 86400,
+      "pct": 16.6667
+    },
+    "menh_tuan_and_triet": {
+      "count": 14400,
+      "pct": 2.7778
+    },
+    "menh_tuan_or_triet": {
+      "count": 158400,
+      "pct": 30.5556
+    }
+  },
+  "menh_vcd_khong_combinations": {
+    "menh_vcd_tuan": {
+      "count": 14304,
+      "pct_of_all": 2.7593,
+      "pct_of_menh_vcd": 16.6667
+    },
+    "menh_vcd_triet": {
+      "count": 14688,
+      "pct_of_all": 2.8333,
+      "pct_of_menh_vcd": 17.1141
+    },
+    "menh_vcd_tuan_and_triet": {
+      "count": 2448,
+      "pct_of_all": 0.4722
+    },
+    "menh_vcd_tuan_or_triet": {
+      "count": 26544,
+      "pct_of_all": 5.1204,
+      "pct_of_menh_vcd": 30.9284
+    },
+    "menh_vcd_dia_khong": {
+      "count": 7152,
+      "pct_of_all": 1.3796
+    },
+    "menh_vcd_thien_khong": {
+      "count": 7152,
+      "pct_of_all": 1.3796
+    },
+    "menh_vcd_tam_khong_tuan_triet_dia_khong": {
+      "count": 204,
+      "pct_of_all": 0.0394
+    },
+    "menh_vcd_tam_khong_tuan_triet_thien_khong": {
+      "count": 48,
+      "pct_of_all": 0.0093
+    },
+    "menh_vcd_tu_khong": {
+      "count": 4,
+      "pct_of_all": 0.0008
+    }
+  },
+  "sao_q3_invariants": {
+    "loc_ton_palaces_over_60_years": {
+      "Dần": 6,
+      "Dậu": 6,
+      "Hợi": 6,
+      "Mão": 6,
+      "Ngọ": 12,
+      "Thân": 6,
+      "Tý": 6,
+      "Tỵ": 12
+    },
+    "loc_ton_forbidden_palaces": [
+      "Sửu",
+      "Thìn",
+      "Mùi",
+      "Tuất"
+    ],
+    "giai_than_eq_phuong_cac_years": 60,
+    "thien_duc_minus_nguyet_duc_eq_4_years": 60,
+    "unmapped_sao_le_in_la_so_input_builder": [
+      "Thiên La",
+      "Văn Tinh",
+      "Đẩu Quân",
+      "Địa Giải",
+      "Địa Võng"
+    ],
+    "unmapped_sao_le_rule_audit": {
+      "Thiên La": {
+        "files_mentioning": 5,
+        "files_in_match_rule": 0
+      },
+      "Địa Võng": {
+        "files_mentioning": 5,
+        "files_in_match_rule": 0
+      },
+      "Đẩu Quân": {
+        "files_mentioning": 2,
+        "files_in_match_rule": 0
+      },
+      "Địa Giải": {
+        "files_mentioning": 1,
+        "files_in_match_rule": 0
+      },
+      "Văn Tinh": {
+        "files_mentioning": 4,
+        "files_in_match_rule": 0
+      }
+    }
+  }
+}
