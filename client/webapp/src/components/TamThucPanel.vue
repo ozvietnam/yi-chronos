@@ -86,7 +86,7 @@ async function runThaiAt() {
     </header>
 
     <div class="tt-note">
-      Phép đếm vòng quay lịch pháp cổ điển (mod 12 / 60 / 72 / 360) phục vụ nghiên cứu cấu trúc;
+      Phép đếm vòng quay lịch pháp cổ điển (chia vòng dư 12 / 60 / 72 / 360) phục vụ nghiên cứu cấu trúc;
       tuyệt đối không phán đoán vận mệnh quốc gia hay cá nhân.
     </div>
 

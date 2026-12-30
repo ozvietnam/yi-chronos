@@ -438,7 +438,7 @@ def luan_su(spread: dict) -> LuanSu:
     ]
 
     # Composed summary — 2-3 sentences.
-    gender_phrase = "TA Nam" if spread.get("gender") == "nam" else "TA Nữ"
+    gender_phrase = "Nam" if spread.get("gender") == "nam" else "Nữ"
     summary_parts = [
         f"{gender_phrase}, quẻ Tiên đề {tien_de['chanh']['name_vi']} dạng {chanh_dang}, "
         f"Mệnh cung TA có {LUC_THAN_NAMES.get(menh_lt, menh_lt)} cư.",

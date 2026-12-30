@@ -86,7 +86,7 @@ def test_composed_synthesis_has_3_paragraphs(spread_test):
 def test_composed_synthesis_mentions_gender_and_quai(spread_test):
     domains = spread_test["luan_su"]["domain_readings"]
     syn = composed_synthesis(spread_test, domains)
-    assert "TA Nam" in syn
+    assert "Nam" in syn
     # Tiên đề quẻ name (Bĩ for P=1, T=8 → 1+8=9 mod 6 = 3 hào động)
     assert "Bĩ" in syn or "đợt" in syn
 

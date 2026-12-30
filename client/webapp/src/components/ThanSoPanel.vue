@@ -249,7 +249,7 @@ const ARC = {
       <p class="ts-brand">Pytago</p>
       <h2>Thần Số Học · Pythagoras</h2>
       <p class="ts-sub">
-        Lá số Decoz — đọc cấu trúc tâm–thân qua số, không bói cát/hung.
+        Lá số theo hệ Pytago kiểu Decoz — đọc cấu trúc tâm–thân qua số, không bói cát/hung.
       </p>
     </header>
 

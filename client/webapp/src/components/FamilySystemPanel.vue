@@ -121,7 +121,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
     </div>
 
     <p class="fs-note">
-      Một người không phải hòn đảo. Khi anh có vợ + con, năng lượng cộng hưởng.
+      Một người không phải hòn đảo. Khi bạn có vợ/chồng và con, năng lượng cộng hưởng.
       Hệ thống tính: <b>(1)</b> Quẻ Gia Đạo từ ngày cưới · <b>(2)</b> Thái Tuế Nhập Quái —
       chi sinh từng người ánh vào lá số · <b>(3)</b> Số học Mai Hoa hợp nhất ·
       <b>(4)</b> Nhịp ngũ hành trung gian — phát hiện ai làm cầu nối thông quan.

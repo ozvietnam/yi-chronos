@@ -1031,8 +1031,8 @@ onBeforeUnmount(() => {
       <div v-show="activeChannel === 'face'" class="nt-panel">
         <div class="nt-split-guide">
           <figure class="nt-svg-card">
-            <svg class="nt-guide-svg" viewBox="0 0 240 280" role="img" aria-label="Sơ đồ khuôn mặt chia 3 phần Tam Đình và 5 điểm Ngũ Nhạc">
-              <rect x="4" y="4" width="232" height="272" rx="14" class="svg-paper" />
+            <svg class="nt-guide-svg" viewBox="-8 0 252 280" role="img" aria-label="Sơ đồ khuôn mặt chia 3 phần Tam Đình và 5 điểm Ngũ Nhạc">
+              <rect x="-4" y="4" width="244" height="272" rx="14" class="svg-paper" />
               <!-- Dáng mặt & Ngũ quan -->
               <ellipse cx="120" cy="140" rx="68" ry="96" class="svg-face" />
               <ellipse cx="48" cy="138" rx="8" ry="22" class="svg-face" />
@@ -1050,9 +1050,9 @@ onBeforeUnmount(() => {
               <line x1="20" :y1="svgLineY.brow" x2="220" :y2="svgLineY.brow" class="svg-measure" />
               <line x1="20" :y1="svgLineY.nose" x2="220" :y2="svgLineY.nose" class="svg-measure" />
               <line x1="20" :y1="svgLineY.chin" x2="220" :y2="svgLineY.chin" class="svg-measure" />
-              <text x="10" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
-              <text x="10" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
-              <text x="10" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+              <text x="2" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
+              <text x="2" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
+              <text x="2" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
               <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
               <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
                 <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />

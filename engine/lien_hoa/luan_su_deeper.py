@@ -268,7 +268,7 @@ def interpret_career(spread: dict) -> DomainReading:
 
 def composed_synthesis(spread: dict, domain_readings: list[dict]) -> str:
     """Compose a 3-paragraph synthesis of the entire reading."""
-    gender_phrase = "TA Nam" if spread.get("gender") == "nam" else "TA Nữ"
+    gender_phrase = "Nam" if spread.get("gender") == "nam" else "Nữ"
     tien_de = spread["khong_thoi"][0]
     dot = spread["dot_count"]
 

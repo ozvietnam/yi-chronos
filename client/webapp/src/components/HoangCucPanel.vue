@@ -181,7 +181,7 @@ async function kaoKhac() {
       })),
     });
     const d = await r.json();
-    if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi 考刻");
+    if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi khảo khắc");
     tbKaoKhac.value = d;
   } catch (e) { tbLapErr.value = String(e.message || e); }
   finally { tbMultiLoading.value = false; }
@@ -189,7 +189,7 @@ async function kaoKhac() {
 
 // ── 大运 / 流年 取数 ──────────────────────────────────────────────────────
 const tbVanNien = ref(null);
-const tbDich = ref({});            // {so: {dich, binh}} — bản dịch + lời bình sage Thiết Bản
+const tbDich = ref({});            // {so: {dich, binh}} — bản dịch + lời bình cổ văn Thiết Bản
 const tbDichLoading = ref(false);
 const tbDichErr = ref("");
 const tbLuuNienAge = ref(30);
@@ -359,7 +359,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             </div>
           </template>
         </div>
-        <p v-else class="hc-pending">Bản mệnh điều văn: 秘数 cho 辟卦 này chưa khôi phục đủ — không bịa số.</p>
+        <p v-else class="hc-pending">Bản mệnh điều văn: bí số cho quẻ Tịch này (秘数 · 辟卦) chưa khôi phục đủ — không tự thêm số.</p>
 
         <div v-if="tbLap.luu_nien && tbLap.luu_nien.luu_nien" class="hc-dv-block">
           <h4>🗓️ Lưu niên từng tuổi <span class="hc-pending">(tất định theo giờ sinh)</span></h4>
@@ -381,11 +381,11 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
     <!-- B0b. Đa phép Thiết Bản (卦中取数 / 元会运世) -->
     <div class="hc-card" v-if="tbBirth || tbMulti">
       <h3>🧮 Đa phép Thiết Bản (cùng giờ sinh)</h3>
-      <p class="hc-hint">Mỗi phép soi một góc cái ĐÃ ĐỊNH — 卦中取数 (年月·日时) + 元会运世 (khung Thiệu Ung).</p>
+      <p class="hc-hint">Mỗi phép soi một góc phần đã định — Quái Trung Thủ Số (năm/tháng · ngày/giờ) và Nguyên Hội Vận Thế (khung Thiệu Ung).</p>
       <button @click="daPhep" :disabled="tbMultiLoading">{{ tbMultiLoading ? "Đang tính…" : "Chạy đa phép" }}</button>
       <div v-if="tbMulti" class="hc-lapso">
         <div v-if="tbMulti.quai_trung && tbMulti.quai_trung.dieu_van" class="hc-dv-block">
-          <h4>📜 卦中取数法 <span class="hc-pending">(4 điều, cặp kiểm 4/4)</span></h4>
+          <h4>📜 Quái Trung Thủ Số <small class="hc-pending">(卦中取数法 · 4 điều, cặp kiểm 4/4)</small></h4>
           <div v-for="(m,i) in tbMulti.quai_trung.dieu_van" :key="'qt'+i" class="hc-dv-row">
             <span class="hc-dv-muc">{{ m.que }} · {{ m.nhan }}</span>
             <span class="hc-dv-zh">
@@ -396,7 +396,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.gia_tac && tbMulti.gia_tac.quai" class="hc-dv-block">
-          <h4>➕ 八卦加则法 <span class="hc-pending">(4 quẻ năm/tháng/ngày/giờ)</span></h4>
+          <h4>➕ Bát Quái Gia Tắc <small class="hc-pending">(八卦加则法 · 4 quẻ năm/tháng/ngày/giờ)</small></h4>
           <div v-for="(m,i) in tbMulti.gia_tac.quai" :key="'gt'+i" class="hc-dv-row">
             <span class="hc-dv-muc">{{ m.tru }} · {{ m.que }}</span>
             <span class="hc-dv-zh">
@@ -407,7 +407,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.nguyen_hoi" class="hc-dv-block">
-          <h4>🌌 元会运世法 <span class="hc-pending">元{{ tbMulti.nguyen_hoi.nguyen_so }} 会{{ tbMulti.nguyen_hoi.hoi_so }} 运{{ tbMulti.nguyen_hoi.van_so }} 世{{ tbMulti.nguyen_hoi.the_so }}</span></h4>
+          <h4>🌌 Nguyên Hội Vận Thế <small class="hc-pending">(元会运世法 · Nguyên {{ tbMulti.nguyen_hoi.nguyen_so }} · Hội {{ tbMulti.nguyen_hoi.hoi_so }} · Vận {{ tbMulti.nguyen_hoi.van_so }} · Thế {{ tbMulti.nguyen_hoi.the_so }})</small></h4>
           <div v-for="(m,i) in [...tbMulti.nguyen_hoi.dieu_van_nguyen_hoi, ...tbMulti.nguyen_hoi.dieu_van_van_the]" :key="'nh'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -417,7 +417,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.truoc_sau && tbMulti.truoc_sau.dieu_van_truoc" class="hc-dv-block">
-          <h4>🀄 前后卦取数法 <span class="hc-pending">前 {{ tbMulti.truoc_sau.truoc_que }} · 后 {{ tbMulti.truoc_sau.sau_que }}</span></h4>
+          <h4>🀄 Tiền Hậu Quái Thủ Số <small class="hc-pending">(前后卦取数法 · Trước {{ tbMulti.truoc_sau.truoc_que }} · Sau {{ tbMulti.truoc_sau.sau_que }})</small></h4>
           <div v-for="(m,i) in [...tbMulti.truoc_sau.dieu_van_truoc, ...tbMulti.truoc_sau.dieu_van_sau]" :key="'ts'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -427,7 +427,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.tien_hau && tbMulti.tien_hau.dieu_van_tien_thien" class="hc-dv-block">
-          <h4>☯ 先后天卦八卦加则 <span class="hc-pending">先天 {{ tbMulti.tien_hau.tien_thien_que }} · 后天 {{ tbMulti.tien_hau.hau_thien_que }}</span></h4>
+          <h4>☯ Tiên Hậu Thiên Gia Tắc <small class="hc-pending">(先后天卦八卦加则 · Tiên thiên {{ tbMulti.tien_hau.tien_thien_que }} · Hậu thiên {{ tbMulti.tien_hau.hau_thien_que }})</small></h4>
           <div v-for="(m,i) in [...tbMulti.tien_hau.dieu_van_tien_thien, ...tbMulti.tien_hau.dieu_van_hau_thien]" :key="'tht'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -437,7 +437,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.nhat_chu && tbMulti.nhat_chu.dieu_van" class="hc-dv-block">
-          <h4>🌅 日主化卦 <span class="hc-pending">{{ tbMulti.nhat_chu.que }}</span></h4>
+          <h4>🌅 Nhật Chủ Hóa Quái <small class="hc-pending">(日主化卦 · {{ tbMulti.nhat_chu.que }})</small></h4>
           <div v-for="(m,i) in tbMulti.nhat_chu.dieu_van" :key="'nc'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -447,7 +447,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.thap_nhi && tbMulti.thap_nhi.so" class="hc-dv-block">
-          <h4>🌙 十二辟卦化卦 <span class="hc-pending">月 {{ tbMulti.thap_nhi.nguyet_chi }} → {{ tbMulti.thap_nhi.tich_que }}</span></h4>
+          <h4>🌙 Thập Nhị Tích Quái <small class="hc-pending">(十二辟卦化卦 · Tháng {{ tbMulti.thap_nhi.nguyet_chi }} → {{ tbMulti.thap_nhi.tich_que }})</small></h4>
           <div class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="tbMulti.thap_nhi.vi" class="hc-dv-vi">{{ tbMulti.thap_nhi.vi }}</span>
@@ -457,7 +457,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.tien_hau_so && tbMulti.tien_hau_so.dieu_van_tien_thien" class="hc-dv-block">
-          <h4>🔯 先后天卦取数 (互卦) <span class="hc-pending">先 {{ tbMulti.tien_hau_so.tien_thien_que }} · 后 {{ tbMulti.tien_hau_so.hau_thien_que }}</span></h4>
+          <h4>🔯 Tiên Hậu Thiên Thủ Số · Quẻ Hỗ <small class="hc-pending">(先后天卦取数 · Tiên {{ tbMulti.tien_hau_so.tien_thien_que }} · Hậu {{ tbMulti.tien_hau_so.hau_thien_que }})</small></h4>
           <div v-for="(m,i) in [...tbMulti.tien_hau_so.dieu_van_tien_thien, ...tbMulti.tien_hau_so.dieu_van_hau_thien]" :key="'ths'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -467,7 +467,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </div>
         </div>
         <div v-if="tbMulti.luc_hao && tbMulti.luc_hao.dieu_van" class="hc-dv-block">
-          <h4>⚊ 六爻干支和数 <span class="hc-pending">先天 {{ tbMulti.luc_hao.tien_thien_que }} · base {{ tbMulti.luc_hao.base }}</span></h4>
+          <h4>⚊ Lục Hào Can Chi Hòa Số <small class="hc-pending">(六爻干支和数 · Tiên thiên {{ tbMulti.luc_hao.tien_thien_que }} · gốc {{ tbMulti.luc_hao.base }})</small></h4>
           <div v-for="(m,i) in tbMulti.luc_hao.dieu_van" :key="'lh'+i" class="hc-dv-row">
             <span class="hc-dv-zh">
               <span v-if="m.vi" class="hc-dv-vi">{{ m.vi }}</span>
@@ -479,19 +479,19 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       </div>
     </div>
 
-    <!-- B0c. 考刻 lục thân -->
+    <!-- B0c. Khảo khắc lục thân -->
     <div class="hc-card" v-if="tbBirth || tbKaoKhac">
-      <h3>🔍 考刻 — neo khắc bằng lục thân</h3>
-      <p class="hc-tb-dao">乾坤流度数法: 年柱 → 父母爻 → sinh tiêu cha/mẹ. Đỉnh cao chính xác Thiết Bản — cấp sinh tiêu cha/mẹ để xác nhận khắc sinh (考刻).</p>
+      <h3>🔍 Khảo khắc (考刻) — đối chiếu giờ sinh bằng lục thân</h3>
+      <p class="hc-tb-dao">Phép Càn Khôn Lưu Độ (乾坤流度数法): từ trụ năm → hào Phụ Mẫu → suy con giáp cha/mẹ. Nhập tuổi cha/mẹ để kiểm tra độ khớp với khắc sinh.</p>
       <div class="hc-form">
         <label>Cha tuổi <select v-model="tbChaChi" class="hc-sel"><option value="">—</option><option v-for="c in CHI12" :key="c" :value="c">{{ c }}</option></select></label>
         <label>Mẹ tuổi <select v-model="tbMeChi" class="hc-sel"><option value="">—</option><option v-for="c in CHI12" :key="c" :value="c">{{ c }}</option></select></label>
-        <button @click="kaoKhac" :disabled="tbMultiLoading">考刻</button>
+        <button @click="kaoKhac" :disabled="tbMultiLoading">Khảo khắc</button>
       </div>
       <div v-if="tbKaoKhac" class="hc-lapso">
-        <div class="hc-bm-head">年柱 <b>{{ tbKaoKhac.nam_tru }}</b> → quẻ <b>{{ tbKaoKhac.que }}</b> · 父母爻 <b>{{ tbKaoKhac.phu_mau_chi }}</b> → dự đoán cha/mẹ tuổi <b>{{ tbKaoKhac.sinh_tieu_du_doan }}</b></div>
+        <div class="hc-bm-head">Trụ năm <b>{{ tbKaoKhac.nam_tru }}</b> → quẻ <b>{{ tbKaoKhac.que }}</b> · Hào Phụ Mẫu <b>{{ tbKaoKhac.phu_mau_chi }}</b> → dự kiến tuổi cha/mẹ <b>{{ tbKaoKhac.sinh_tieu_du_doan }}</b></div>
         <div class="hc-dv-row">
-          <span class="hc-dv-muc">CHA (乾宫)</span>
+          <span class="hc-dv-muc">CHA (Càn cung)</span>
           <span class="hc-dv-zh">
             <span v-if="tbKaoKhac.cha && tbKaoKhac.cha.vi" class="hc-dv-vi">{{ tbKaoKhac.cha.vi }}</span>
             <span v-if="tbKaoKhac.cha && tbKaoKhac.cha.dieu_van_chuan" :class="tbKaoKhac.cha.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.cha.dieu_van_chuan }}</span>
@@ -499,7 +499,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <span class="hc-conf">#{{ tbKaoKhac.cha && tbKaoKhac.cha.mat_so }}</span>
         </div>
         <div class="hc-dv-row">
-          <span class="hc-dv-muc">MẸ (坤宫)</span>
+          <span class="hc-dv-muc">MẸ (Khôn cung)</span>
           <span class="hc-dv-zh">
             <span v-if="tbKaoKhac.me && tbKaoKhac.me.vi" class="hc-dv-vi">{{ tbKaoKhac.me.vi }}</span>
             <span v-if="tbKaoKhac.me && tbKaoKhac.me.dieu_van_chuan" :class="tbKaoKhac.me.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.me.dieu_van_chuan }}</span>
@@ -507,7 +507,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <span class="hc-conf">#{{ tbKaoKhac.me && tbKaoKhac.me.mat_so }}</span>
         </div>
         <div v-if="tbKaoKhac.phu_mau_hoa_que" class="hc-dv-row">
-          <span class="hc-dv-muc">父母生肖化卦</span>
+          <span class="hc-dv-muc">Tuổi cha/mẹ hóa quẻ</span>
           <span class="hc-dv-zh">
             <span v-if="tbKaoKhac.phu_mau_hoa_que.vi" class="hc-dv-vi">{{ tbKaoKhac.phu_mau_hoa_que.vi }}</span>
             <span :class="tbKaoKhac.phu_mau_hoa_que.vi ? 'hc-dv-orig' : ''">{{ tbKaoKhac.phu_mau_hoa_que.dieu_van || (tbKaoKhac.phu_mau_hoa_que.vi ? "" : "—") }}</span>
@@ -518,10 +518,10 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       </div>
     </div>
 
-    <!-- B0d. 大运 / 流年 取数 -->
+    <!-- B0d. Đại vận / Lưu niên -->
     <div class="hc-card" v-if="tbBirth || tbVanNien">
-      <h3>📅 大运 / 流年 取数</h3>
-      <p class="hc-hint">Khung VẬN (đại vận 10 năm) + NIÊN (lưu niên từng năm) — đọc cái ĐÃ ĐỊNH theo thời, không phán.</p>
+      <h3>📅 Đại vận &amp; Lưu niên <small class="hc-pending">(大运 / 流年)</small></h3>
+      <p class="hc-hint">Khung VẬN (đại vận 10 năm) + NIÊN (lưu niên từng năm) — đọc cấu trúc theo thời, không phán đoán.</p>
       <div class="hc-form">
         <label>Lưu niên từ tuổi <input type="number" v-model.number="tbLuuNienAge" min="1" max="110" /></label>
         <button @click="vanNien" :disabled="tbMultiLoading">{{ tbMultiLoading ? "Đang tính…" : "Tính vận/niên" }}</button>
@@ -529,13 +529,13 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <div v-if="tbVanNien" class="hc-lapso">
         <div class="hc-dich-bar">
           <button class="hc-dich-btn" :disabled="tbDichLoading" @click="dichDieuVan">
-            {{ tbDichLoading ? "Sage đang dịch…" : "🔩 Dịch + lời bình (sage Thiết Bản)" }}
+            {{ tbDichLoading ? "Đang dịch…" : "Dịch &amp; lời bình cổ văn" }}
           </button>
           <span class="hc-pending">Dịch điều văn cổ văn → tiếng Việt + lời bình (đọc đồng dạng, không tiên tri). Dịch 1 lần lưu lại.</span>
           <span v-if="tbDichErr" class="hc-dich-err">⚠ {{ tbDichErr }}</span>
         </div>
         <div v-if="tbVanNien.dai_van && tbVanNien.dai_van.dai_van" class="hc-dv-block">
-          <h4>🔟 大运 (8 đại vận) <span class="hc-pending">基本数 {{ tbVanNien.dai_van.basic_so }}</span></h4>
+          <h4>🔟 Đại vận (8 chặng) <small class="hc-pending">Số gốc {{ tbVanNien.dai_van.basic_so }}</small></h4>
           <template v-for="(v,i) in tbVanNien.dai_van.dai_van" :key="'dv'+i">
             <div v-for="(m,j) in v.dieu_van" :key="'dv'+i+'_'+j" class="hc-dv-row">
               <span class="hc-dv-muc">{{ v.van }} · {{ v.tuoi }}t</span>
@@ -552,7 +552,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           </template>
         </div>
         <div v-if="tbVanNien.luu_nien && tbVanNien.luu_nien.luu_nien" class="hc-dv-block">
-          <h4>📆 流年 (10 năm)</h4>
+          <h4>📆 Lưu niên (10 năm)</h4>
           <template v-for="(x,i) in tbVanNien.luu_nien.luu_nien" :key="'ln'+i">
             <div v-for="(m,j) in x.dieu_van" :key="'ln'+i+'_'+j" class="hc-dv-row">
               <span class="hc-dv-muc">{{ x.tuoi }}t · {{ x.nam }} {{ x.can_chi }}</span>
@@ -646,7 +646,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-bm-head { font-size: .9rem; padding: 8px 12px; border-radius: 10px; background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); line-height: 1.7; }
 .hc-dv-block h4 { margin: 4px 0 6px; font-size: .92rem; color: var(--read-heading); }
 .hc-dv-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--read-border); font-size: .9rem; }
-/* Dịch + lời bình sage Thiết Bản (xuống dòng riêng dưới điều văn zh) */
+/* Dịch + lời bình cổ văn Thiết Bản (xuống dòng riêng dưới điều văn zh) */
 .hc-dich-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 12px; }
 .hc-dich-btn { padding: 7px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;
   background: var(--read-btn-grad); color: var(--read-btn-fg); box-shadow: var(--read-btn-shadow); }
