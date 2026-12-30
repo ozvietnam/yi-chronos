@@ -1,29 +1,178 @@
 {
   "schema": "nt-dot8-eval-n12-v1",
+  "synthetic": true,
   "zero_pii": true,
   "summary": {
     "n_personas": 12,
     "n_pairs": 66,
     "barnum_jaccard_mean": 0.2829,
     "barnum_jaccard_max": 0.8333,
+    "barnum_jaccard_pairs_gt_045_count": 8,
     "barnum_target_lt": 0.45,
     "barnum_pass": true,
-    "latency_p50_ms": 49.74,
-    "latency_p95_ms": 52.4,
-    "latency_max_ms": 828.14,
+    "latency_cold_start_p01_ms": 284.54,
+    "latency_warm_max_ms": 45.65,
+    "latency_p50_ms": 43.91,
+    "latency_p95_ms": 45.65,
+    "latency_max_ms": 284.54,
     "latency_target_lt_ms": 500.0,
     "latency_pass": true,
     "nt_jargon_leaks": 0,
+    "jargon_scan_scope": "full_payload",
+    "full_payload_total_hits": 420,
+    "full_payload_user_facing_hits": 36,
+    "full_payload_technical_enum_hits": 384,
     "peer_jargon_flagged_cases": {
       "tu_vi": 0,
       "bat_tu": 0
     }
   },
+  "full_payload_audit": {
+    "scan_scope": "full_payload",
+    "forbidden_regex": "t_now|t_0|Iron Rule|Zero-Storage|\\bPII\\b|ADR-|card-nt-|TIER_|PUBLIC-DOMAIN",
+    "legacy_regex": "t_now|Iron Rule|Zero-Storage|\\bPII\\b|ADR-|card-nt-|TIER_",
+    "total_hits": 420,
+    "user_facing_hits": 36,
+    "technical_enum_hits": 384,
+    "hits_per_case_min": 35,
+    "hits_per_case_max": 35,
+    "legacy_regex_hits_per_case_min": 19,
+    "legacy_regex_hits_per_case_max": 19,
+    "user_facing_breakdown": [
+      {
+        "field": "auspicious_windows[*].base_rate_note",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      }
+    ],
+    "technical_enum_breakdown": [
+      {
+        "field": "domains.su_nghiep.citations[*].epistemic_tier",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.su_nghiep.citations[*].source_license_spdx",
+        "tokens": [
+          "PUBLIC-DOMAIN"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.suc_khoe.citations[*].epistemic_tier",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.suc_khoe.citations[*].source_license_spdx",
+        "tokens": [
+          "PUBLIC-DOMAIN"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.tai_chinh.citations[*].epistemic_tier",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.tai_chinh.citations[*].source_license_spdx",
+        "tokens": [
+          "PUBLIC-DOMAIN"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.thoi_diem_phuong_vi.citations[*].epistemic_tier",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.thoi_diem_phuong_vi.citations[*].source_license_spdx",
+        "tokens": [
+          "PUBLIC-DOMAIN"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.tinh_cam_gia_dao.citations[*].epistemic_tier",
+        "tokens": [
+          "TIER_"
+        ],
+        "count": 36
+      },
+      {
+        "field": "domains.tinh_cam_gia_dao.citations[*].source_license_spdx",
+        "tokens": [
+          "PUBLIC-DOMAIN"
+        ],
+        "count": 36
+      },
+      {
+        "field": "overview.axes_active[*]",
+        "tokens": [
+          "t_0"
+        ],
+        "count": 12
+      },
+      {
+        "field": "overview.axes_active[*]",
+        "tokens": [
+          "t_now"
+        ],
+        "count": 12
+      }
+    ]
+  },
+  "barnum_jaccard_pairs_gt_045": [
+    {
+      "pair": "P02-P09",
+      "jaccard": 0.8333
+    },
+    {
+      "pair": "P04-P12",
+      "jaccard": 0.7955
+    },
+    {
+      "pair": "P06-P09",
+      "jaccard": 0.625
+    },
+    {
+      "pair": "P08-P11",
+      "jaccard": 0.5441
+    },
+    {
+      "pair": "P03-P04",
+      "jaccard": 0.5208
+    },
+    {
+      "pair": "P06-P07",
+      "jaccard": 0.5111
+    },
+    {
+      "pair": "P04-P10",
+      "jaccard": 0.5
+    },
+    {
+      "pair": "P02-P06",
+      "jaccard": 0.4694
+    }
+  ],
   "jargon_leaks_detail": [],
   "cases": [
     {
       "id": "P01",
-      "latency_ms": 828.14,
+      "latency_ms": 284.54,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; ánh mắt giữ được độ định tĩnh; tư thế ngay ngắn giúp tổng thể đĩnh đạc; giọng đều âm, rõ chữ. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -40,11 +189,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P02",
-      "latency_ms": 50.64,
+      "latency_ms": 44.97,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Đang thiếu ngủ hoặc mỏi mệt nên chưa dùng sắc diện tạm thời để xét xu hướng dài; khung hình tối, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -61,11 +212,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P03",
-      "latency_ms": 49.97,
+      "latency_ms": 45.07,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -82,11 +235,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P04",
-      "latency_ms": 51.77,
+      "latency_ms": 44.88,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -103,11 +258,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P05",
-      "latency_ms": 52.4,
+      "latency_ms": 45.65,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Ánh mắt giữ được độ định tĩnh; dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -124,11 +281,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P06",
-      "latency_ms": 50.72,
+      "latency_ms": 44.46,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Ánh nhìn hơi phân tán, nên nghỉ mắt ngắn; khung hình ngược sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -145,11 +304,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P07",
-      "latency_ms": 46.99,
+      "latency_ms": 40.73,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Tư thế ngay ngắn giúp tổng thể đĩnh đạc; giọng đều âm, rõ chữ; khung hình cháy sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -166,11 +327,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P08",
-      "latency_ms": 49.51,
+      "latency_ms": 42.23,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi; dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -187,11 +350,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P09",
-      "latency_ms": 48.12,
+      "latency_ms": 39.83,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Đang thiếu ngủ hoặc mỏi mệt nên chưa dùng sắc diện tạm thời để xét xu hướng dài; ánh nhìn hơi phân tán, nên nghỉ mắt ngắn; khung hình thiếu sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -208,11 +373,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P10",
-      "latency_ms": 48.52,
+      "latency_ms": 43.37,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Giọng đều âm, rõ chữ; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -229,11 +396,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P11",
-      "latency_ms": 47.62,
+      "latency_ms": 41.88,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này; khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi; khung hình ngược sáng, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -250,11 +419,13 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     },
     {
       "id": "P12",
-      "latency_ms": 47.41,
+      "latency_ms": 41.13,
       "nt_cards_matched": 20,
       "nt_summary_vi": "Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu; tư thế ngay ngắn giúp tổng thể đĩnh đạc; đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định. (Đối chiếu 20 điển tịch theo Hình < Khí < Thần < Tâm.)",
       "schools_present": [
@@ -271,7 +442,9 @@
         "than_so",
         "thiet_ban",
         "tu_vi"
-      ]
+      ],
+      "full_payload_user_hits": 3,
+      "full_payload_tech_hits": 32
     }
   ]
 }
