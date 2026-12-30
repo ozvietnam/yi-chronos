@@ -1,0 +1,124 @@
+{
+  "batch": "dot_136",
+  "monograph": "60-DAI-SO-SONG-LA-DA-TY-VA-GIO-MAT-TROI-6-TINH-VN.md",
+  "da_ty_combinatorics": {
+    "within_month_pairs": 3480,
+    "within_month_same_14_stars": 336,
+    "within_month_same_pct": 9.6552,
+    "by_cuc": {
+      "2": {
+        "same": 336,
+        "total": 696,
+        "pct": 48.2759
+      },
+      "3": {
+        "same": 0,
+        "total": 696,
+        "pct": 0.0
+      },
+      "4": {
+        "same": 0,
+        "total": 696,
+        "pct": 0.0
+      },
+      "5": {
+        "same": 0,
+        "total": 696,
+        "pct": 0.0
+      },
+      "6": {
+        "same": 0,
+        "total": 696,
+        "pct": 0.0
+      }
+    },
+    "month_boundary_pairs": 110,
+    "month_boundary_same_cuc": 60,
+    "month_boundary_same_cuc_pct": 54.5455,
+    "month_boundary_same_menh": 0
+  },
+  "vietnam_23h_true_solar_2026": [
+    {
+      "city": "Điện Biên",
+      "longitude_e": 103.0,
+      "total_minutes": 21900,
+      "flip_hoi": 3333,
+      "flip_hoi_pct": 15.22,
+      "stay_23h": 18158,
+      "stay_23h_pct": 82.91,
+      "flip_next_day": 409,
+      "flip_next_day_pct": 1.87,
+      "leave_23h_pct": 17.09
+    },
+    {
+      "city": "Phú Quốc",
+      "longitude_e": 103.96,
+      "total_minutes": 21900,
+      "flip_hoi": 2258,
+      "flip_hoi_pct": 10.31,
+      "stay_23h": 18905,
+      "stay_23h_pct": 86.32,
+      "flip_next_day": 737,
+      "flip_next_day_pct": 3.37,
+      "leave_23h_pct": 13.68
+    },
+    {
+      "city": "Hà Nội",
+      "longitude_e": 105.85,
+      "total_minutes": 21900,
+      "flip_hoi": 755,
+      "flip_hoi_pct": 3.45,
+      "stay_23h": 19153,
+      "stay_23h_pct": 87.46,
+      "flip_next_day": 1992,
+      "flip_next_day_pct": 9.1,
+      "leave_23h_pct": 12.54
+    },
+    {
+      "city": "TP.HCM",
+      "longitude_e": 106.7,
+      "total_minutes": 21900,
+      "flip_hoi": 377,
+      "flip_hoi_pct": 1.72,
+      "stay_23h": 18667,
+      "stay_23h_pct": 85.24,
+      "flip_next_day": 2856,
+      "flip_next_day_pct": 13.04,
+      "leave_23h_pct": 14.76
+    },
+    {
+      "city": "Móng Cái",
+      "longitude_e": 107.97,
+      "total_minutes": 21900,
+      "flip_hoi": 77,
+      "flip_hoi_pct": 0.35,
+      "stay_23h": 17411,
+      "stay_23h_pct": 79.5,
+      "flip_next_day": 4412,
+      "flip_next_day_pct": 20.15,
+      "leave_23h_pct": 20.5
+    },
+    {
+      "city": "Đà Nẵng",
+      "longitude_e": 108.2,
+      "total_minutes": 21900,
+      "flip_hoi": 42,
+      "flip_hoi_pct": 0.19,
+      "stay_23h": 17147,
+      "stay_23h_pct": 78.3,
+      "flip_next_day": 4711,
+      "flip_next_day_pct": 21.51,
+      "leave_23h_pct": 21.7
+    }
+  ],
+  "song_la_api_2026": {
+    "year": 2026,
+    "clock_time": "23:30:00",
+    "total_days": 365,
+    "khong_can_phan_biet_days": 28,
+    "khong_can_phan_biet_pct": 7.67,
+    "cuc2_total_days": 59,
+    "cuc2_khong_can_days": 28,
+    "empty_questions_when_needed": 0
+  }
+}

@@ -156,7 +156,7 @@ def test_w11_dichlam_and_tammenh_q7_9_markers() -> None:
         encoding="utf-8"
     )
     for req in (
-        "Kinh Vô Cực",
+        "Mệnh Kinh",
         "Lạc Lục Tử",
         "Lý Hư Trung",
         "Tử Bình",

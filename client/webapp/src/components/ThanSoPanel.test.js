@@ -364,4 +364,49 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     }
     expect(host.querySelector(".ts-base-rate")?.textContent).toContain("71,2/100");
   });
+
+  it("hiện gợi ý giữ số chủ 11/2 và 22/4 khi tổng gốc năm cá nhân là 29 hoặc 22, ẩn khi không có số chủ", async () => {
+    const runCase = async (raw, value, targetYear = 2027) => {
+      if (app) { app.unmount(); app = null; }
+      if (host) { host.remove(); host = null; }
+      vi.resetModules();
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        if (String(url).includes("/api/than-so/glossary")) return tra({ numbers: {} });
+        if (String(url).includes("/api/than-so/cast")) {
+          return tra({
+            ...MOCK_CAST,
+            cycles: {
+              ...MOCK_CAST.cycles,
+              personal_year: { value, raw, target_year: targetYear },
+            },
+          });
+        }
+        return tra({});
+      }));
+      await dung();
+      const nameInput = host.querySelector('.ts-form input[type="text"]');
+      const dateInput = host.querySelector('.ts-form input[type="date"]');
+      nameInput.value = "Nguyễn Văn An";
+      nameInput.dispatchEvent(new Event("input"));
+      dateInput.value = "1990-05-15";
+      dateInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await cho();
+    };
+
+    await runCase(29, 2, 2027);
+    expect(host.querySelector('[data-test="py-master-hint-hero"]')?.textContent).toContain("Giữ số chủ: 11/2");
+    expect(host.querySelector('[data-test="py-master-hint-pill"]')?.textContent).toContain("Giữ số chủ: 11/2");
+    expect(host.querySelector('[data-test="py-master-hint-note"]')?.textContent).toContain("gốc 29");
+
+    await runCase(22, 4, 2027);
+    expect(host.querySelector('[data-test="py-master-hint-hero"]')?.textContent).toContain("Giữ số chủ: 22/4");
+    expect(host.querySelector('[data-test="py-master-hint-note"]')?.textContent).toContain("tổng gốc 22");
+
+    await runCase(13, 4, 2027);
+    expect(host.querySelector('[data-test="py-master-hint-hero"]')).toBeNull();
+    expect(host.querySelector('[data-test="py-master-hint-pill"]')).toBeNull();
+    expect(host.querySelector('[data-test="py-master-hint-note"]')).toBeNull();
+  });
 });
