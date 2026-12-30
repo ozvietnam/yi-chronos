@@ -33,7 +33,7 @@ Tỷ lệ nền tháng Giêng (`n = 30`, Wilson 95%): **19/30 = 63,33%** `[45,51
 
 ## Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027
 
-### 1. Đợt 9 — Xông Đất / Mở Hàng: Tỷ Lệ Nền Trên Toàn Bộ `60 × 60 = 3.600` Cặp Hoa Giáp (`2027 Đinh Mùi`)
+### 1. Xông Đất / Mở Hàng: Tỷ Lệ Nền Trên Toàn Bộ `60 × 60 = 3.600` Cặp Hoa Giáp (`2027 Đinh Mùi`)
 
 Quét trọn `60` tuổi chủ nhà × `60` tuổi khách (`1964–2023`, mỗi trụ xuất hiện đúng 1 lần):
 
@@ -45,7 +45,7 @@ Quét trọn `60` tuổi chủ nhà × `60` tuổi khách (`1964–2023`, mỗi 
 | Trung bình / lưu ý (`<= 0`, không xung) | `1.060 / 3.600` | **`29,44%`** `[27,98% – 30,95%]` | Gần 1/3 cặp |
 | Nên tránh Lục Xung (`nen_tranh_xung`) | `575 / 3.600` | **`15,97%`** `[14,81% – 17,21%]` | Chủ yếu tuổi Sửu xung Thái Tuế Mùi + xung chủ nhà |
 
-### 2. Đợt 10 — Top Ngày Đẹp Trọn Tháng Giêng Đinh Mùi 2027 (`days = 30`, `2027-02-06 → 2027-03-07`)
+### 2. Top Ngày Đẹp Trọn Tháng Giêng Đinh Mùi 2027 (`days = 30`, `2027-02-06 → 2027-03-07`)
 
 Nền chung tháng Giêng (`2027-02-06` → `2027-03-07`, `n = 30`): sạch cờ kỵ **`19/30 = 63,33%`** `[45,51% – 78,13%]`, Hoàng Đạo **`16/30 = 53,33%`** `[36,14% – 69,77%]`.
 
@@ -71,14 +71,14 @@ Nền chung tháng Giêng (`2027-02-06` → `2027-03-07`, `n = 30`): sạch cờ
 | Shortcut che mất Karmic Debt trung gian | `791 / 3.652` | **`21,66%`** `[20,35% – 23,02%]` | Cần hiển thị vết tính `steps` minh bạch |
 | **Bất đồng Pythagorean vs Chaldean (Expression)** | `108 / 120` | **`90,00%`** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi nhãn trường phái |
 | Lệch Decoz tách họ–đệm–tên vs cộng phẳng | `13 / 120` | **`10,83%`** `[6,44% – 17,66%]` | Giữ chuẩn Decoz tách phần |
-| Trùng lặp token `reading` JSON (tên cố định, 9 ngày đủ `LP 1..9`) | `36` cặp | **`mean = 0,8645` (`max = 1,0`)** | Sau Đợt 7: `0,9574 → 0,8645`; `string_values_only`: `0,9538 → 0,8525` (`warning_gt_0_65 = true`); `varied_names`: `0,7955 → 0,6630` |
+| Trùng lặp token `reading` JSON (tên cố định, 9 ngày đủ `LP 1..9`) | `36` cặp | **`mean = 0,8645` (`max = 1,0`)** | Sau Đợt 7: `0,9574 → 0,8645`; tập chuỗi nội dung: `0,9538 → 0,8525` (ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật); `varied_names`: `0,7955 → 0,6630` |
 | **Độ phân biệt 9 nguyên mẫu `1..9` (`single_number_1_to_9_jaccard`)** | `36` cặp | **`mean = 0,1357` (`max = 0,1848`)** | **`< 0,45` ĐẠT**; cả 12 số (`1..9, 11, 22, 33`): **`0,1280` (`max = 0,2083`)** |
 | **Trung bình `role_matched` 9 hồ sơ khác nhau (`13` vai trò)** | `36` cặp/vai | **`mean = 0,2768`** | **`< 0,45` ĐẠT** (`role_matched_warning_gt_0_65 = false`); có gắn `system_label_vi` |
 
 ### 2. Giải Thích Trung Thực Độ Trùng `Jaccard` & Giới Hạn Còn Lại
-- Đợt 7 rút gọn `describe_compact` cho `karmic_lessons`, `hidden_passion`, `bridges`; lược lặp văn bản thừa ở `plain_summary` (vẫn giữ `master_note` trên `bullets` và xoá từ `"predict"` ở `cycles_hint`); và gắn `system` + `system_label_vi` (`Pythagorean` ghi rõ công thức Decoz riêng với nền `Balliett ~1908`; `Chaldean` ghi rõ `Cheiro 1926 PD` chỉ áp cho số tên, Đường Đời & Chu kỳ giữ Pythagorean).
+- Đợt 7 rút gọn bản rút gọn đối chiếu cho `karmic_lessons`, `hidden_passion`, `bridges`; lược lặp văn bản thừa ở tóm tắt lời thường (vẫn giữ `master_note` trên `bullets` và xoá từ `"predict"` ở `cycles_hint`); và gắn `system` + `system_label_vi` (`Pythagorean` ghi rõ công thức Decoz riêng với nền `Balliett ~1908`; `Chaldean` ghi rõ `Cheiro 1926 PD` chỉ áp cho số tên, Đường Đời & Chu kỳ giữ Pythagorean).
 - **Lý do đáy trùng tập giá trị (`sample_core_value_set_jaccard`):** 6 số cốt lõi rút **CÓ hoàn lại** từ `{1..9}` (có thể dính `11/22/33`); trên 9 hồ sơ mẫu (`kích thước tập = [6, 5, 5, 5, 5, 5, 5, 3, 4]`), Jaccard thuần tập giá trị đã là **`0,3345` (`max = 0,6667`)**.
-- **Chi tiết `13` vai trò trên 9 hồ sơ khác nhau (`varied_names`):** `attitude 0,1343 (max 0,1719)` · `personal_year 0,1343 (max 0,1719)` · `core.birthday 0,1401 (max 0,1846)` · `core.life_path 0,1487 (max 0,1846)` · `hidden_passion 0,1963 (max 1,0)` · `core.expression 0,2120 (max 1,0)` · `core.maturity 0,2122 (max 1,0)` · `core.soul_urge 0,2172 (max 1,0)` · `core.personality 0,2340 (max 1,0)` · `karmic_debts 0,2710 (max 0,9512)` · `karmic_lessons 0,3625 (max 0,7778)` · `plain_summary 0,5764 (max 0,7801)` · **`bridges 0,7593 (max 1,0)`** *(6 vai trò có `max = 1,0` khi 2 hồ sơ trùng đúng cùng 1 số; riêng `bridges` trên tên cố định tăng `0,5934 → 0,6603` vì `describe_compact` cắt bớt từ đặc trưng nhưng giữ nguyên `name_vi` lặp)*.
+- **Chi tiết `13` vai trò trên 9 hồ sơ khác nhau (`varied_names`):** `attitude 0,1343 (max 0,1719)` · `personal_year 0,1343 (max 0,1719)` · `core.birthday 0,1401 (max 0,1846)` · `core.life_path 0,1487 (max 0,1846)` · `hidden_passion 0,1963 (max 1,0)` · `core.expression 0,2120 (max 1,0)` · `core.maturity 0,2122 (max 1,0)` · `core.soul_urge 0,2172 (max 1,0)` · `core.personality 0,2340 (max 1,0)` · `karmic_debts 0,2710 (max 0,9512)` · `karmic_lessons 0,3625 (max 0,7778)` · `plain_summary 0,5764 (max 0,7801)` · **`bridges 0,7593 (max 1,0)`** *(6 vai trò có `max = 1,0` khi 2 hồ sơ trùng đúng cùng 1 số; riêng `bridges` trên tên cố định tăng `0,5934 → 0,6603` vì bản rút gọn đối chiếu cắt bớt từ đặc trưng nhưng giữ nguyên `name_vi` lặp)*.
 
 > *Bản quyền:* Tư liệu nền phạm vi công cộng (*Balliett ~1908* & *Cheiro 1926*); công thức Decoz hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, `0` LLM trả phí.
 
@@ -88,42 +88,42 @@ Dữ liệu tính tất định trên lịch thiên văn `sxtwl` (giờ Việt N
 
 | Dương lịch | Âm lịch | Can Chi | Trực | Hoàng/Hắc | Hỷ / Tài Thần | Hạc Thần | Cờ kỵ | Giờ Hoàng Đạo đầu | Điểm |
 |---|---|---|---|---|---|---|---|---|---|
-| 2027-02-06 | 01/01 | Bính Thìn | Mãn | Hoàng đạo (Kim Quỹ) | Tây Nam / Chính Đông | Chính Đông (Chấn) * | Sạch | Dần (03:00–04:59) | 3 |
-| 2027-02-07 | 02/01 | Đinh Tỵ | Bình | Hoàng đạo (Thiên Đức) | Chính Nam / Chính Đông | Chính Đông (Chấn) * | Sạch | Sửu (01:00–02:59) | 2 |
+| 2027-02-06 | 01/01 | Bính Thìn | Mãn | Hoàng đạo (Kim Quỹ) | Tây Nam / Chính Đông | Chính Đông (Chấn) * | Sạch | Dần (03:00–04:59) | 3 |
+| 2027-02-07 | 02/01 | Đinh Tỵ | Bình | Hoàng đạo (Thiên Đức) | Chính Nam / Chính Đông | Chính Đông (Chấn) * | Sạch | Sửu (01:00–02:59) | 2 |
 | 2027-02-08 | 03/01 | Mậu Ngọ | Định | Hắc đạo (Bạch Hổ) | Đông Nam / Chính Bắc | Chính Đông (Chấn) | Tam Nương | Tý (23:00–00:59) | 0 |
 | 2027-02-09 | 04/01 | Kỷ Mùi | Chấp | Hoàng đạo (Ngọc Đường) | Đông Bắc / Chính Nam | Chính Đông (Chấn) | Sạch | Dần (03:00–04:59) | 2 |
 | 2027-02-10 | 05/01 | Canh Thân | Phá | Hắc đạo (Thiên Lao) | Tây Bắc / Tây Nam | Đông Nam (Tốn) | Nguyệt Phá, Nguyệt Kỵ | Tý (23:00–00:59) | -5 |
 | 2027-02-11 | 06/01 | Tân Dậu | Nguy | Hắc đạo (Huyền Vũ) | Tây Nam / Tây Nam | Đông Nam (Tốn) | Sạch | Tý (23:00–00:59) | -3 |
 | 2027-02-12 | 07/01 | Nhâm Tuất | Thành | Hoàng đạo (Tư Mệnh) | Chính Nam / Chính Tây | Đông Nam (Tốn) | Tam Nương | Dần (03:00–04:59) | 2 |
-| 2027-02-13 | 08/01 | Quý Hợi | Thu | Hắc đạo (Câu Trận) | Đông Nam / Tây Bắc | Đông Nam (Tốn) * | Sạch | Sửu (01:00–02:59) | -1 |
-| 2027-02-14 | 09/01 | Giáp Tý | Khai | Hoàng đạo (Thanh Long) | Đông Bắc / Đông Nam | Đông Nam (Tốn) * | Sạch | Tý (23:00–00:59) | 3 |
-| 2027-02-15 | 10/01 | Ất Sửu | Bế | Hoàng đạo (Minh Đường) | Tây Bắc / Đông Nam | Đông Nam (Tốn) * | Sạch | Dần (03:00–04:59) | -3 |
+| 2027-02-13 | 08/01 | Quý Hợi | Thu | Hắc đạo (Câu Trận) | Đông Nam / Tây Bắc | Đông Nam (Tốn) * | Sạch | Sửu (01:00–02:59) | -1 |
+| 2027-02-14 | 09/01 | Giáp Tý | Khai | Hoàng đạo (Thanh Long) | Đông Bắc / Đông Nam | Đông Nam (Tốn) * | Sạch | Tý (23:00–00:59) | 3 |
+| 2027-02-15 | 10/01 | Ất Sửu | Bế | Hoàng đạo (Minh Đường) | Tây Bắc / Đông Nam | Đông Nam (Tốn) * | Sạch | Dần (03:00–04:59) | -3 |
 | 2027-02-16 | 11/01 | Bính Dần | Kiến | Hắc đạo (Thiên Hình) | Tây Nam / Chính Đông | Chính Nam (Ly) | Sạch | Tý (23:00–00:59) | 2 |
-| 2027-02-17 | 12/01 | Đinh Mão | Trừ | Hắc đạo (Chu Tước) | Chính Nam / Chính Đông | Chính Nam (Ly) * | Sạch | Tý (23:00–00:59) | 3 |
+| 2027-02-17 | 12/01 | Đinh Mão | Trừ | Hắc đạo (Chu Tước) | Chính Nam / Chính Đông | Chính Nam (Ly) * | Sạch | Tý (23:00–00:59) | 3 |
 | 2027-02-18 | 13/01 | Mậu Thìn | Mãn | Hoàng đạo (Kim Quỹ) | Đông Nam / Chính Bắc | Chính Nam (Ly) | Tam Nương, Dương Công Kỵ Nhật | Dần (03:00–04:59) | 1 |
-| 2027-02-19 | 14/01 | Kỷ Tỵ | Bình | Hoàng đạo (Thiên Đức) | Đông Bắc / Chính Nam | Chính Nam (Ly) * | Nguyệt Kỵ | Sửu (01:00–02:59) | 1 |
+| 2027-02-19 | 14/01 | Kỷ Tỵ | Bình | Hoàng đạo (Thiên Đức) | Đông Bắc / Chính Nam | Chính Nam (Ly) * | Nguyệt Kỵ | Sửu (01:00–02:59) | 1 |
 | 2027-02-20 | 15/01 | Canh Ngọ | Định | Hắc đạo (Bạch Hổ) | Tây Bắc / Tây Nam | Chính Nam (Ly) | Sạch | Tý (23:00–00:59) | 3 |
-| 2027-02-21 | 16/01 | Tân Mùi | Chấp | Hoàng đạo (Ngọc Đường) | Tây Nam / Tây Nam | Tây Nam (Khôn) * | Sạch | Dần (03:00–04:59) | 0 |
+| 2027-02-21 | 16/01 | Tân Mùi | Chấp | Hoàng đạo (Ngọc Đường) | Tây Nam / Tây Nam | Tây Nam (Khôn) * | Sạch | Dần (03:00–04:59) | 0 |
 | 2027-02-22 | 17/01 | Nhâm Thân | Phá | Hắc đạo (Thiên Lao) | Chính Nam / Chính Tây | Tây Nam (Khôn) | Nguyệt Phá | Tý (23:00–00:59) | -4 |
 | 2027-02-23 | 18/01 | Quý Dậu | Nguy | Hắc đạo (Huyền Vũ) | Đông Nam / Tây Bắc | Tây Nam (Khôn) | Tam Nương | Tý (23:00–00:59) | -6 |
 | 2027-02-24 | 19/01 | Giáp Tuất | Thành | Hoàng đạo (Tư Mệnh) | Đông Bắc / Đông Nam | Tây Nam (Khôn) | Sạch | Dần (03:00–04:59) | 5 |
 | 2027-02-25 | 20/01 | Ất Hợi | Thu | Hắc đạo (Câu Trận) | Tây Bắc / Đông Nam | Tây Nam (Khôn) | Sạch | Sửu (01:00–02:59) | 1 |
-| 2027-02-26 | 21/01 | Bính Tý | Khai | Hoàng đạo (Thanh Long) | Tây Nam / Chính Đông | Tây Nam (Khôn) * | Sạch | Tý (23:00–00:59) | 3 |
+| 2027-02-26 | 21/01 | Bính Tý | Khai | Hoàng đạo (Thanh Long) | Tây Nam / Chính Đông | Tây Nam (Khôn) * | Sạch | Tý (23:00–00:59) | 3 |
 | 2027-02-27 | 22/01 | Đinh Sửu | Bế | Hoàng đạo (Minh Đường) | Chính Nam / Chính Đông | Chính Tây (Đoài) | Tam Nương | Dần (03:00–04:59) | -4 |
 | 2027-02-28 | 23/01 | Mậu Dần | Kiến | Hắc đạo (Thiên Hình) | Đông Nam / Chính Bắc | Chính Tây (Đoài) | Nguyệt Kỵ | Tý (23:00–00:59) | -1 |
 | 2027-03-01 | 24/01 | Kỷ Mão | Trừ | Hắc đạo (Chu Tước) | Đông Bắc / Chính Nam | Chính Tây (Đoài) | Sạch | Tý (23:00–00:59) | 3 |
 | 2027-03-02 | 25/01 | Canh Thìn | Mãn | Hoàng đạo (Kim Quỹ) | Tây Bắc / Tây Nam | Chính Tây (Đoài) | Sạch | Dần (03:00–04:59) | 3 |
 | 2027-03-03 | 26/01 | Tân Tỵ | Bình | Hoàng đạo (Thiên Đức) | Tây Nam / Tây Nam | Chính Tây (Đoài) | Sạch | Sửu (01:00–02:59) | 2 |
 | 2027-03-04 | 27/01 | Nhâm Ngọ | Định | Hắc đạo (Bạch Hổ) | Chính Nam / Chính Tây | Tây Bắc (Càn) | Tam Nương | Tý (23:00–00:59) | 2 |
-| 2027-03-05 | 28/01 | Quý Mùi | Chấp | Hoàng đạo (Ngọc Đường) | Đông Nam / Tây Bắc | Tây Bắc (Càn) * | Sạch | Dần (03:00–04:59) | 0 |
+| 2027-03-05 | 28/01 | Quý Mùi | Chấp | Hoàng đạo (Ngọc Đường) | Đông Nam / Tây Bắc | Tây Bắc (Càn) * | Sạch | Dần (03:00–04:59) | 0 |
 | 2027-03-06 | 29/01 | Giáp Thân | Chấp | Hắc đạo (Bạch Hổ) | Đông Bắc / Đông Nam | Tây Bắc (Càn) | Sạch | Tý (23:00–00:59) | -2 |
-| 2027-03-07 | 30/01 | Ất Dậu | Phá | Hoàng đạo (Ngọc Đường) | Tây Bắc / Đông Nam | Tây Bắc (Càn) * | Nguyệt Phá | Tý (23:00–00:59) | -2 |
+| 2027-03-07 | 30/01 | Ất Dậu | Phá | Hoàng đạo (Ngọc Đường) | Tây Bắc / Đông Nam | Tây Bắc (Càn) * | Nguyệt Phá | Tý (23:00–00:59) | -2 |
 
 > *Ghi chú dấu `*`:* Ngày có Hạc Thần đóng trùng phương Hỷ Thần hoặc Tài Thần — trình bày song song để người đọc tự cân nhắc.
 
 ## Phần 4 — Bảng Tra Cứu Xông Đất Đầy Đủ 60/60 Tuổi Gia Chủ (Năm Đinh Mùi 2027)
 
-Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **84.03%** (3025/3.600) không Lục Xung, **15.22%** (548/3.600) đạt ưu tiên cao (điểm `>= 5`). Bảng dưới neo đủ 60 năm liên tiếp `1964–2023` (mỗi Can–Chi lặp đúng 60 năm một lần):
+Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **84,03%** (3.025/3.600) không Lục Xung, **15,22%** (548/3.600) đạt ưu tiên cao (điểm `>= 5`). Bảng dưới neo đủ 60 năm liên tiếp `1964–2023` (mỗi Can–Chi lặp đúng 60 năm một lần):
 
 | Năm mẫu | Tuổi gia chủ | Nạp Âm | Top 5 tuổi khách hợp nhất (không Lục Xung) | Tuổi cần tránh Lục Xung |
 |---|---|---|---|---|

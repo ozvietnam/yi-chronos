@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Biên dịch Cẩm Nang Thực Chứng Tết Đinh Mùi 2027 (Đợt 19) lên kệ web 6/6 & xuất bản PDF v1.0 A4.
 
-Tự động tổng hợp hoàn toàn từ engine lịch thiên văn `sxtwl` + bảng cổ thư `PUBLIC-DOMAIN`:
-1. Bản dẫn giải thực chứng sạch từ `docs/nghien-cuu-tet-2027/{01,04,02}*.md`.
-2. Bảng ĐẦY ĐỦ 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06 -> 2027-03-07`):
-   Can–Chi ngày, Trực, Hoàng/Hắc đạo, Cờ kỵ, Hỷ–Tài Thần, Hạc Thần 60 Hoa Giáp & khung giờ đẹp.
-3. Bảng Tra Cứu Xông Đất ĐẦY ĐỦ 60/60 tuổi gia chủ (`1964–2023`):
-   Top 5 tuổi khách hợp nhất (không Lục Xung) & tuổi cần tránh Lục Xung năm Đinh Mùi 2027.
-4. Bảng Định Hướng Đầu Xuân 8 Cung Phi Bát Trạch & Cửu Cung Phi Tinh 2027.
+Đọc phần dẫn giải sạch sẵn có từ `data/restored_books/trach-nhat-xong-dat-tet-2027/content.md`
+(làm giàu idempotent, tách riêng `Phụ lục` xuống cuối sách) rồi nối thêm 3 bảng dữ liệu thật
+tính tất định từ engine lịch thiên văn `sxtwl` + bảng cổ thư `PUBLIC-DOMAIN`:
+- Phần 3: Lịch Trạch Nhật đầy đủ 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06 -> 2027-03-07`).
+- Phần 4: Bảng tra cứu Xông Đất đầy đủ 60/60 tuổi gia chủ (`1964–2023`).
+- Phần 5: Định hướng đầu xuân 8 Cung Phi Bát Trạch & Cửu Cung Phi Tinh 2027.
 
 Chạy:
     PYTHONPATH=. .venv/bin/python3 scripts/build_tet_2027_handbook.py
@@ -41,6 +40,14 @@ EDITION_DATE = "12/2026"
 _REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
 
 
+def _vn_pct(v: float) -> str:
+    return f"{v:.2f}%".replace(".", ",")
+
+
+def _vn_int(v: int) -> str:
+    return f"{v:,}".replace(",", ".")
+
+
 def _build_30_day_table() -> list[str]:
     lines = [
         "## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày Tháng Giêng Đinh Mùi 2027",
@@ -50,7 +57,7 @@ def _build_30_day_table() -> list[str]:
         "| Dương lịch | Âm lịch | Can Chi | Trực | Hoàng/Hắc | Hỷ / Tài Thần | Hạc Thần | Cờ kỵ | Giờ Hoàng Đạo đầu | Điểm |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
-    start = date(2027, 2, 6)  # Mùng 1 Tết Đinh Mùi 2027
+    start = date(2027, 2, 6)
     for off in range(30):
         d = start + timedelta(days=off)
         ev = evaluate_tet_day(d, purpose="xuat_hanh")
@@ -58,7 +65,7 @@ def _build_30_day_table() -> list[str]:
         ht = dirs["hac_than"]
         ht_label = "Tại thiên" if ht["in_heaven"] else f"{ht['direction_vi']} ({ht['gua_vi']})"
         if dirs.get("hac_than_overlap_note_vi"):
-            ht_label += " *"
+            ht_label += "\u00a0*"
         flags = ", ".join(ev["flags_ky"]) if ev["flags_ky"] else "Sạch"
         good_h = (
             f"{ev['auspicious_hours'][0]['branch']} ({ev['auspicious_hours'][0]['time_range']})"
@@ -84,8 +91,10 @@ def _build_60_hoa_giap_xong_dat_table() -> list[str]:
     lines = [
         "## Phần 4 — Bảng Tra Cứu Xông Đất Đầy Đủ 60/60 Tuổi Gia Chủ (Năm Đinh Mùi 2027)",
         "",
-        f"Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **{br['no_clash']['pct']:.2f}%** ({br['no_clash']['hit_count']}/3.600) không Lục Xung, "
-        f"**{br['bands']['uu_tien_cao']['pct']:.2f}%** ({br['bands']['uu_tien_cao']['hit_count']}/3.600) đạt ưu tiên cao (điểm `>= 5`). "
+        f"Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **{_vn_pct(br['no_clash']['pct'])}** "
+        f"({_vn_int(br['no_clash']['hit_count'])}/3.600) không Lục Xung, "
+        f"**{_vn_pct(br['bands']['uu_tien_cao']['pct'])}** "
+        f"({_vn_int(br['bands']['uu_tien_cao']['hit_count'])}/3.600) đạt ưu tiên cao (điểm `>= 5`). "
         "Bảng dưới neo đủ 60 năm liên tiếp `1964–2023` (mỗi Can–Chi lặp đúng 60 năm một lần):",
         "",
         "| Năm mẫu | Tuổi gia chủ | Nạp Âm | Top 5 tuổi khách hợp nhất (không Lục Xung) | Tuổi cần tránh Lục Xung |",
@@ -139,36 +148,58 @@ def _build_bat_trach_phi_tinh_table() -> list[str]:
     return lines
 
 
-def _load_clean_base_md() -> str:
-    # Giữ lại phần dẫn giải sạch đã qua kiểm toán vòng 3 ở bản hiện hữu (trước khi nối Phần 3, 4, 5)
+def _split_base_and_appendix() -> tuple[str, str]:
     existing = OUT_MD.read_text(encoding="utf-8")
-    # Loại bỏ nếu chạy lại nhiều lần (idempotent)
-    marker = "## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày"
-    if marker in existing:
-        existing = existing.split(marker, 1)[0].rstrip()
-    return _REL_LINK_RE.sub(r"\1", existing).strip()
+    # Loại bỏ Phần 3–5 cũ nếu chạy lại (idempotent)
+    m3 = "## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày"
+    m_app = "## Phụ lục —"
+    if m3 in existing:
+        before_3, after_3 = existing.split(m3, 1)
+        appendix = (m_app + after_3.split(m_app, 1)[1]) if m_app in after_3 else ""
+        base = before_3.rstrip()
+    elif m_app in existing:
+        base, app_body = existing.split(m_app, 1)
+        base = base.rstrip()
+        appendix = m_app + app_body
+    else:
+        base = existing.rstrip()
+        appendix = ""
+
+    def _polish(txt: str) -> str:
+        txt = _REL_LINK_RE.sub(r"\1", txt)
+        txt = re.sub(r"Đợt\s+(?:7|9|10)\s*—\s*", "", txt)
+        txt = txt.replace("0 LLM trả phí", "không dùng mô hình ngôn ngữ trả phí")
+        txt = txt.replace("`describe_compact`", "bản rút gọn đối chiếu")
+        txt = txt.replace("`string_values_only`", "tập chuỗi nội dung")
+        txt = txt.replace("`warning_gt_0_65 = true`", "ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật")
+        txt = txt.replace("`plain_summary`", "tóm tắt lời thường")
+        return txt.strip()
+
+    return _polish(base), _polish(appendix)
 
 
 CSS = """
-@page { size: A4; margin: 1.4cm 1.1cm 1.6cm 1.1cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
+@page { size: A4; margin: 1.3cm 1.0cm 1.4cm 1.0cm;
+  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.2pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: Georgia, "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.45; font-size:8.9pt; text-align:left; }
+body { font-family: "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
+  color:#2b2b2b; line-height:1.42; font-size:8.8pt; text-align:left; }
 h1 { color:#ba4d00; font-size:16pt; border-bottom:2px solid #ba4d00; padding-bottom:.2em; break-after: avoid; }
-h2 { color:#ba4d00; font-size:12.5pt; border-bottom:1.5px solid #e6b843; padding-bottom:.12em;
-  margin:1.1em 0 .45em; page-break-before: always; break-after: avoid; }
-h3 { color:#806000; font-size:10.2pt; margin:.8em 0 .3em; break-after: avoid; }
-blockquote { border-left:3.5px solid #d9a449; background:#fff9e3; padding:.45em .75em;
-  margin:.6em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
-table { border-collapse:collapse; width:100%; margin:.65em 0; font-size:7.1pt; table-layout:auto; }
+h2 { color:#ba4d00; font-size:12pt; border-bottom:1.5px solid #e6b843; padding-bottom:.1em;
+  margin:.95em 0 .35em; page-break-before: always; break-after: avoid; }
+h2.first-section { page-break-before: avoid; }
+h3 { color:#806000; font-size:9.8pt; margin:.65em 0 .25em; break-after: avoid; }
+blockquote { border-left:3.5px solid #d9a449; background:#fff9e3; padding:.4em .7em;
+  margin:.5em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
+table { display: table !important; border-collapse:collapse; width:100% !important; margin:.45em 0;
+  font-size:6.4pt; table-layout:auto; overflow: visible !important; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
-th,td { border:1px solid #d8d0c0; padding:.24em .28em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
+th,td { border:1px solid #d8d0c0; padding:.15em .22em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; }
 em { color:#446690; } strong { color:#ba4d00; }
-code { background:#f4efe6; padding:.03em .18em; border-radius:2px; font-size:7pt; }
+code { background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { page-break-before: avoid; }
 #TOC ul { list-style:none; padding-left:1em; } #TOC > ul { padding-left:0; }
@@ -212,6 +243,8 @@ def _build_pdf(content_md: str) -> None:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
+        # Giữ Phần 1 ngay dưới blockquote mở đầu (không đẻ trang 3 trắng)
+        html_text = re.sub(r'(<h2[^>]*)(>Phần 1 —)', r'\1 class="first-section"\2', html_text, count=1)
         html_path.write_text(html_text, encoding="utf-8")
         from weasyprint import HTML
 
@@ -219,11 +252,13 @@ def _build_pdf(content_md: str) -> None:
 
 
 def main() -> int:
-    base = _load_clean_base_md()
+    base, appendix = _split_base_and_appendix()
     full_parts = [base, ""]
     full_parts.extend(_build_30_day_table())
     full_parts.extend(_build_60_hoa_giap_xong_dat_table())
     full_parts.extend(_build_bat_trach_phi_tinh_table())
+    if appendix:
+        full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
     OUT_MD.write_text(content, encoding="utf-8")
     byte_size = len(content.encode("utf-8"))
