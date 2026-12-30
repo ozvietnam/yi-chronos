@@ -126,8 +126,8 @@ def build_health_synthesis(
 
     # 7. Synthesis paradigm tổng
     paradigm = (
-        f"Day Master **{dm_stem} ({dm_el})** — {phu_uc.strength_tag}. "
-        f"Hà Lạc: Tiên Thiên **{ha_lac_ta.tien_thien_quai}** + Hậu Thiên **{ha_lac_ta.hau_thien_quai}**. "
+        f"Nhật chủ {dm_stem} ({dm_el}) — {phu_uc.strength_tag}. "
+        f"Hà Lạc: Tiên Thiên {ha_lac_ta.tien_thien_quai} + Hậu Thiên {ha_lac_ta.hau_thien_quai}. "
         f"Vận khí năm {current_year}: Trung Vận {van_khi.trung_van_hanh}, Khí trời {van_khi.luc_khi_name}."
     )
 
@@ -185,7 +185,7 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         "_(Bát Tự + Hà Lạc + Đông Y + Vận Khí)_\n",
         "---\n",
         "## 1. Snapshot\n",
-        f"- **Day Master:** {result.day_master} ({result.day_master_element})",
+        f"- **Nhật chủ:** {result.day_master} ({result.day_master_element})",
         f"- **Hà Lạc Tiên Thiên:** {result.tien_thien_quai}",
         f"- **Hà Lạc Hậu Thiên:** {result.hau_thien_quai}",
         f"- **Năm vận khí:** {result.van_khi_year}",
@@ -238,6 +238,6 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         f"### Chiến lược 3 tháng tới\n{result.chien_luoc_3_thang}\n",
         f"### Chiến lược cả năm {result.van_khi_year}\n{result.chien_luoc_1_nam}\n",
         f"### Tâm Đức\n{result.tam_duc_loi_khuyen}\n",
-        "\n---\n🪷 _Iron Rule #4+6: 4 paradigm đồng-dạng — KHÔNG predict, KHÔNG thay y học._",
+        "\n---\n🪷 _Nguyên tắc đọc đồng dạng: 4 trường phái tham chiếu song song — không dự đoán, không thay thế y học._",
     ])
     return "\n".join(lines)

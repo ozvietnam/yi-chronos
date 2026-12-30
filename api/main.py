@@ -2383,9 +2383,9 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
             "markdown": render_tuong_so_markdown(tuong_so),
         },
         "iron_rule_note": (
-            "🪷 Iron Rule #4+6: 4 module đọc cấu trúc thân thể theo paradigm "
+            "🪷 Nguyên tắc đọc đồng dạng: 4 phần đọc cấu trúc thân thể theo góc nhìn "
             "Bát Quái + Hoàng Đế Nội Kinh + 'Chữa bệnh theo Chu Dịch'. "
-            "KHÔNG predict, KHÔNG thay y học hiện đại. Đức năng thắng số."
+            "Không dự đoán, không thay thế y học hiện đại."
         ),
         "sources": [
             "Chữa bệnh theo Chu Dịch (Lý Ngọc Sơn + Lý Kiện Dân)",

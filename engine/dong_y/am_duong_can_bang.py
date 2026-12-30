@@ -154,8 +154,8 @@ def evaluate_am_duong_can_bang(tu_tru: dict, chan_thuong: str = "") -> AmDuongRe
         advice_van_dong=advice_vd,
         advice_giac_ngu=advice_ngu,
         iron_rule_note=(
-            "🪷 Iron Rule #4+6: Đánh giá Âm-Dương theo cấu trúc khí. "
-            "KHÔNG predict bệnh — chỉ điều chỉnh sinh hoạt theo paradigm Hoàng Đế Nội Kinh."
+            "🪷 Nguyên tắc đọc đồng dạng: Đánh giá Âm-Dương theo cấu trúc khí. "
+            "Không dự đoán bệnh — chỉ điều chỉnh sinh hoạt theo góc nhìn Hoàng Đế Nội Kinh."
         ),
     )
 

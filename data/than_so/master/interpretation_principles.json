@@ -44,8 +44,8 @@
     {
       "id": "cheiro_decoz_dual_lens",
       "name_vi": "Dual lens Cheiro ↔ Decoz (conflict 3/4/9)",
-      "sources": ["vong-C1", "vong-C2", "Iron Rule #3"],
-      "axiom_vi": "Birth Day Cheiro 3=Jupiter, 4=Uranus, 9=Mars lệch archetype Decoz Birthday thường dùng. KHÔNG ghi đè number_meanings.json — present BOTH.",
+      "sources": ["vong-C1", "vong-C2", "nguyên tắc đa phái"],
+      "axiom_vi": "Birth Day Cheiro 3=Jupiter, 4=Uranus, 9=Mars lệch hình mẫu ngày sinh Decoz thường dùng. KHÔNG ghi đè bảng nghĩa gốc — trình bày song song cả hai hệ.",
       "for_user_vi": "Khi Birth Day = 3, 4 hoặc 9: nghe cả Cheiro (hành tinh) lẫn Decoz — hỏi anh đang sống theo khí nào hơn.",
       "conflict_digits": [3, 4, 9],
       "iron_rule": 3
@@ -110,7 +110,7 @@
     {
       "id": "medical_boundary",
       "name_vi": "Biên giới y tế (Ch.XXVIII)",
-      "sources": ["cheiro-book-of-numbers Ch.XXVIII", "vong-C7", "Iron Rule #9"],
+      "sources": ["cheiro-book-of-numbers Ch.XXVIII", "vong-C7", "nguyên tắc an toàn y tế"],
       "axiom_vi": "Cheiro liệt kê khuynh hướng bệnh theo số — YI CẤM chẩn đoán / kê thảo mộc / 'năm nguy'. Chỉ giữ cultural reference + lời khuyên lối sống chung nếu nhắc.",
       "for_user_vi": "Số không thay bác sĩ. Nếu căng (vd. 5 thần kinh): ngủ đủ, giảm overload — không bệnh danh.",
       "forbid": ["chẩn bệnh theo số", "kê thảo mộc như thuốc", "tháng kiêng / năm nguy như y lệnh"]
@@ -118,7 +118,7 @@
     {
       "id": "betting_refusal",
       "name_vi": "Từ chối tuyệt đối cá cược / xổ số (Ch.XXX)",
-      "sources": ["cheiro-book-of-numbers Ch.XXX", "vong-C8", "Iron Rule #9"],
+      "sources": ["cheiro-book-of-numbers Ch.XXX", "vong-C8", "nguyên tắc từ chối cá cược"],
       "axiom_vi": "A little knowledge is a dangerous thing. Cheiro horse-racing = biên giới cứng. YI không SKU chọn ngựa/số đề/xổ số — kể cả 'giải trí theo Cheiro'.",
       "for_user_vi": "Thành công buổi đọc = bớt dính mắc, không đoán cửa thắng.",
       "forbid": ["chọn số đề", "đua ngựa theo số", "xổ số / lottery tip", "cá cược theo Birth Day"]
@@ -161,7 +161,7 @@
     {
       "id": "menh_is_verb",
       "name_vi": "Mệnh là động từ (kết Cheiro → YI)",
-      "sources": ["cheiro-book-of-numbers Ch.XXXIII", "vong-C7", "Iron Rule #8"],
+      "sources": ["cheiro-book-of-numbers Ch.XXXIII", "vong-C7", "nguyên tắc chủ động hành động"],
       "axiom_vi": "Cheiro 'practical occultism / make the best of themselves' = procedural grimoire: số cho TÍNH; mệnh = việc xử lý tính.",
       "for_user_vi": "Hỏi 'cấu trúc này vận hành tốt nhất khi anh làm gì?' — không 'số anh là gì đã định'."
     }
