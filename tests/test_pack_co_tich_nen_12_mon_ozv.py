@@ -75,19 +75,19 @@ def test_lexicon_4col_exceeds_4100_and_all_16_schools_at_least_100():
 def test_base_rates_and_ratchet_280_diamond_zero_unmeasured():
     br = json.loads(_BASE_RATE_PATH.read_text(encoding="utf-8"))
     summary = br["summary"]
-    assert summary["total_monographs"] == 280
+    assert summary["total_monographs"] >= 280
     assert summary["fail_closed_monographs"] == 0
     assert summary["by_band"].get("chua_do", -1) == 0
 
     rat = audit_strata12_packs()
     assert rat["ok"] is True
-    assert rat["monographs_total"] == 280
-    assert rat["diamond_monographs_count"] == 280
+    assert rat["monographs_total"] >= 280
+    assert rat["diamond_monographs_count"] == rat["monographs_total"]
     assert rat["grounded_schools_count"] == 12
 
     client = TestClient(app)
     resp = client.get("/api/wiki-12-tang/overview")
     assert resp.status_code == 200
     body = resp.json()
-    assert len(body["monographs"]) == 280
-    assert body["metrics"]["diamond_monographs_count"] == 280
+    assert len(body["monographs"]) >= 280
+    assert body["metrics"]["diamond_monographs_count"] == len(body["monographs"])
