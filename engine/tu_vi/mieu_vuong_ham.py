@@ -78,8 +78,12 @@ def chart_strength(la_so: dict) -> dict:
     import json as _json
     BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
-    # Load palace weights from Q4 p0276
-    palace_weights_path = ROOT / "data/tu_vi/palace_weights.json"
+    # Load palace weights from Q4 p0276 (prefer embedded_data/ over mounted data/)
+    _pw_candidates = (
+        ROOT / "embedded_data/tu_vi/palace_weights.json",
+        ROOT / "data/tu_vi/palace_weights.json",
+    )
+    palace_weights_path = next((p for p in _pw_candidates if p.exists()), _pw_candidates[-1])
     palace_tier_map = {}  # palace_name → (tier_name, weight)
     if palace_weights_path.exists():
         pw = _json.loads(palace_weights_path.read_text())
