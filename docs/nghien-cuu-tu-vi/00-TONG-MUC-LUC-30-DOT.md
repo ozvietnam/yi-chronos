@@ -121,4 +121,40 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
   - `#552` (Đợt 127): `tu_tuc_reader.py` nhận mã chuẩn `ham_tri` (`+960 / 17.280` lá, đổi `xu_huong` `624` lá) & Việt hóa `GIAM_CON` (`6.872 → 0` rò `snake_case`).
 - **Bảo mật, quyền riêng tư, mục lục & đóng `Ca 303`:**
   - `#503` (Đợt 104), `#508` (Đợt 101 — tổng mục lục mốc `100` PR & `47` chuyên khảo), `#512` (Đợt 108 — gỡ `10` ghi chú riêng), `#520` (Đợt 113), `#523` (Đợt 110), `#527` (Đợt 114 — sửa offset *Phu Thê* `−2`), `#530` (Đợt 116), `#543` (Đợt 122 — đóng trọn `2` P1 của `Ca 303`), `#545` (Đợt 123 — làm sạch `4` tệp JSON công khai Q4).
-  - Các PR nối tiếp sau mốc này (`#554` P2 `#545`, cùng `#556` và `#557` xử lý phần `Ca 303b` của Tử Vi; riêng `#549` thuộc phần Kinh Dịch/hằng ngày đã gộp trước đó) sẽ được cập nhật ở mốc kế tiếp.
+  - Các PR nối tiếp sau mốc `125` (`#554..#594`) đã được tổng hợp đầy đủ tại **Mục 6** bên dưới.
+
+---
+
+## 6. Mốc `145` PR & `63` Chuyên Khảo Đã Gộp (bổ sung `#554..#594`, đúng `+20` PR sau mốc `125`)
+
+> **Quy ước kiểm đếm:** `125` (trước `#554`) `+ 20` PR đã gộp (`#554, #556, #557, #559, #561, #562, #565, #569, #570, #571, #572, #575, #576, #578, #582, #586, #590, #591, #593, #594`) `= 145` PR chuỗi chuyên đề đã gộp; **`63`** chuyên khảo (`01..63`). Các PR đang mở sau mốc này (`#596` chuyên khảo `64`, `#599`, `#603`, `#604`) sẽ được ghi ở đợt cập nhật kế tiếp.
+
+### 6.1. `6` chuyên khảo mới đã gộp (`58..63`)
+
+| STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
+| ---: | --- | --- | --- |
+| 58 | `58-KIEM-DINH-17-DINH-LY-DANG-SON-VA-4-DO-HINH-CO.md` | Kiểm định `161` ô *Toàn Thư Hán* (`N = 20.000`, `Bonferroni α₁₂ = 0,004167`: chỉ *Ngũ Hành sao × cung* `r = 0,2555`, `p = 0,00305` đạt) & `4` đồ hình cổ (*Lạc Thư* duy nhất mod `D₄`) | `#561` |
+| 59 | `59-DINH-LY-TACH-CHAN-LE-TOAN-KHONG-VA-SO-DO-3-MO-DUN-GIA-DINH.md` | Định lý tách chẵn–lẻ `Z₁₂ → Z₂` trên `dang_son_truc.py` (`both_month = 0`, `both_hour = 0`, `tro + hoai <= 4`) & tỷ lệ nền `17.280` lá của `3` mô-đun gia đình | `#569` |
+| 60 | `60-DAI-SO-SONG-LA-DA-TY-VA-GIO-MAT-TROI-6-TINH-VN.md` | Song lá Dạ Tý `d ↔ d+1`: chỉ `Cục 2` giữ nguyên `14` chính tinh (`336/696 = 48,2759%` cặp chẵn→lẻ); giờ Mặt Trời thật đẩy `12,54%–21,70%` giờ `23h` ra khỏi khung `23h` tại `6` tỉnh VN | `#571` |
+| 61 | `61-KIEM-TOAN-BO-LOC-AN-TOAN-CAU-SACH-VA-CROSS-SCHOOL-7-CO-THU.md` | Kiểm toán `2` bộ lọc an toàn trên `4.029` mục `7` cổ thư (`co_benh_nang = 52/220`, `_NANG = 98/220`), phát hiện điểm mù `ma=71145` (*"tự hại"*) | `#575` |
+| 62 | `62-KIEM-TOAN-HOP-NHAT-4-BO-LOC-AN-TOAN-VA-TOAN-THU-Q2-DONG.md` | Hợp nhất `3` bộ lọc (`union = 177`), `99/220 (45%)` khớp regex so với `121/220 (55%)` chỉ gắn thẻ tĩnh; kiểm kê `toan_thu_q2._nang()` động (`{benh_nang: 36, loi_che: 17, none: 411}`) | `#582` |
+| 63 | `63-KIEM-TOAN-CASE-MATCHER-HIGHLIGHTS-VA-CUNG-SAO-MAPPING.md` | Đo vét cạn `518.400` lá: `case_matcher` khớp `133.632` (`25,7778%`), `tu_lo_dung_manh` phóng đại `6,12×` (`43.200` vs `7.056`); `highlights` `cung_ruc_ge_2 = 100,0%` & lỗi thiếu `thien_quy` từ `sao_nho`; `cung_sao_mapping` phủ `168/168` lưới chính tinh | `#593` |
+
+### 6.2. Các bản vá an toàn, bảo mật, kỹ thuật & mục lục đã gộp (`14` PR)
+
+- **An toàn tâm lý & đóng các ca kiểm định `303b`, `303d`, `303e`:**
+  - `#556` (Đợt 129, `2d6ddbaf`): đóng `P1 #1` của `Ca 303b` — làm sạch `310+` vết lộ nội bộ trên `/api/tu-vi/star-profiles` & `ChinhTinhLibraryPanel`.
+  - `#557` (Đợt 130, `f2611362`): đóng `P1 #2` của `Ca 303b` — khôi phục dấu tiếng Việt cho `54/99` thẻ Oracle Tử Vi.
+  - `#565` (Đợt 132, `ae7adb24`): gỡ đường dẫn máy cá nhân khỏi `source_image` & `source_project` trong `2` tệp `cards.json` Oracle.
+  - `#572` (Đợt 137, `74369533`, `P0`): gỡ cụm từ tự sát / chết ở xứ người / định mệnh cứng ở `phu_the_partner_traits.py`.
+  - `#576` (Đợt 140, `93d2709d`): bịt điểm mù `ma=71145` (*"tự hại"*) & `14` từ nặng trong `cross_school._BENH_NANG_RE` + `cau_sach._NANG`, làm mềm `cung_lien_quan.py`.
+  - `#578` (Đợt 138, `b531a053`): dọn trọn `11` lỗi `P1` còn sót + `9` dòng bổ sung ở `phu_the_partner_traits.py` (`37/37` khóa).
+  - `#586` (Đợt 144, `93d3fd98`): đóng `Ca 303d` (`P0/P1`) — lọc sạch từ ngữ tự sát/tự hủy/gieo mình & vết nội bộ trên trọn `91/91` sao sống của `GET /api/tu-vi/vong-sao` (bảo toàn `Tự tử = con nuôi` & Markdown `\n\n`).
+  - `#590` (Đợt 141, `5a53eeca`): chặn nốt `ma=71144` (*"chán sống"* — hoàn tất `2/2` thẻ `tu_hai`), làm mềm `cung_lien_quan.py` & `lien_cung.py`.
+  - `#591` (Đợt 145, `e0a89855`): đóng `Ca 303e` (`P2`) — trả `HTTP 422` tiếng Việt cho `8` cổng Tử Vi lỗi datetime (gồm cả khoảng trắng hai đầu) & lọc allowlist công khai trên `POST /api/tu-vi/safety-check`.
+- **Sửa lỗi chức năng, Việt hóa & cập nhật mục lục:**
+  - `#554` (Đợt 128, `7c9099a3`): dọn `P2` của `#545` và `10_buoc_luan.json`.
+  - `#559` (Đợt 107, `af4d974c`): cập nhật Tổng Mục Lục mốc `125` PR & `57` chuyên khảo.
+  - `#562` (Đợt 133, `5d58687b`): Việt hóa chi trong `tu_tuc_reader.py` & dọn `10_buoc_luan` / `thien_quan_36` / `chieu_dom_kinh`.
+  - `#570` (Đợt 135, `c543788f`): Việt hóa nhãn sao `dao_hoa_field.mo_ta` (`1.882 → 0` rò `snake_case`).
+  - `#594` (Đợt 147, `93bcded0`): vá `3` phát hiện từ Chuyên khảo `63` — `highlights._cung_sang_toi()` dùng `bo_phu_tinh.build_all_stars()` đếm đủ `thien_quy` từ `sao_nho`, `cung_sao_mapping.py` mở SQLite `?mode=ro`, và trung tính hóa đại từ `case_matcher.py`.

@@ -548,8 +548,8 @@ def compose_bao_menh_html(
         '</div>',
     ]
     body = "\n".join(body_parts)
-    title = f'{birth_datetime_local}'
-    return HTML_TEMPLATE.replace("{{TITLE}}", title).replace("{{BODY}}", body)
+    title = _safe_text(f'{birth_datetime_local}')
+    return re.sub(r"\{\{(TITLE|BODY)\}\}", lambda m: title if m.group(1) == "TITLE" else body, HTML_TEMPLATE)
 
 
 def generate_bao_menh_pdf(

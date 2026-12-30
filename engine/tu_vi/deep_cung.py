@@ -81,7 +81,7 @@ def _cau_dung_duoc(cung: dict, tu_hoa: dict[str, str]) -> list[dict]:
             if x["la_loi_sach"] and not x["chua_chac"] and not x["benh_nang"] and len(v := x["nguyen_van"] or "") >= 40
             and C._gon(v)[0] != "…" and not C._lac_de(v, cung["sao"])
             and not C._trai_do_sang(v, x["sao"], cung["chi"]) and not C._hoa_khong_co(v, tu_hoa)
-            and not any(r.search(v) for r in (C._NANG, C._KE_RIENG, bien_tap.NANG_LOI)) and not C._loi_quet(v)]
+            and not C.co_nang(v) and not any(r.search(v) for r in (C._KE_RIENG, bien_tap.NANG_LOI)) and not C._loi_quet(v)]
 
 
 def _bo_sung(birth: str, gender: str, cung_vi: str, la: dict, o: int, da_co: set[str]) -> list[str]:
