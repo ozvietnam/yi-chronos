@@ -66,7 +66,7 @@ Ch.XX — pattern nguyên âm trong TỪ số (ONE, TWO…), không thay Soul Ur
 
 - **Biểu đồ Life Song trang 102:** OCR gốc bị mất — tuyệt đối không tự bịa lại.
 - **Nguyên lý:** Key-note = tone của Balliett birth digit; name = motif quá khứ. Sing/strike để mở kênh — không may.
-- **Spiritual Birthday:** days in each month sharing birth day-digit — Ví dụ: Born day 1 → 1,10,19,28 (*ngày luyện, không ngày may*).
+- **Spiritual Birthday:** các ngày trong tháng cùng chữ số rút gọn với ngày sinh — Ví dụ: Born day 1 → 1,10,19,28 (*ngày luyện, không ngày may*).
 
 - **Không dùng để:** Không kê đơn màu sắc 'may mắn' để mua sắm hay mặc nhằm cầu tài vận.
 - **Không dùng để:** Không chẩn đoán bệnh tật từ danh sách bộ phận cơ thể gắn với con số.
@@ -103,8 +103,6 @@ Some souls are laggards and are slow in doing the work their higher part chose f
 
 When the individual, after coming to earth, yields to the lower earth currents and is not living at his highest, a constant and pervading feeling of unrest is ever present with him, until at last turning within, he ' finds in his higher self the true source of peace and
 
-YOUR FIRST BIRTH 1 1
-
 happiness. When the higher £e'f is recognized all the harmonies emerge. This self holds all the secrets of the past, the present and the future. When we live as we will some time live, when we know the physical and the spiritual law as one, then will we cease to grope blindly, for our path will be illumined from the light within.
 
 When the conscious soul decides upon an earth life, with the eye of the Spirit it chooses that vibration in which to cross the span of life which holds the experiences it wishes to meet and overcome. The Divine stores the strength of its victories in its soul forces, and these we term strength of character or soul growth. Only those acts which have in some way benefitted humanity will find a place in the vibration of the soul, for it will accept only the good and true. Thus a human life may appear to be a failure and yet the soul will crown it for the growth it has made.
@@ -118,8 +116,6 @@ The most important point for the child is the time it comes to earth. As it come
 Your soul or higher self chose the position in life you are filling or should fill, and there is no vibration or number a soul can choose that is not sufficient for true happiness. Each vibration must be filled acceptably or you will return until you have successfully done your errand.
 
 You selected your time of birth when certain constellations or planets were sending forth their own colors, so you selected your own colors through which to make the journey of life and were born in month, day and year in which the color you desired was in
-
-YOUR FIRST BIRTH 1 3
 
 the atmosphere. The first objective breath you drew was filled with your own color and their force, and this color should surround you through life. When all its secrets have been revealed to you it will express itself in vibration of name, thus telling of a journey made in the past — a cycle earned. The child holds within its soul the knowledge of its past experiences and when a babe it has almost the same strength of soul as a grown man.
 
@@ -141,8 +137,6 @@ People who come to work and win usually have higher vibration of birth number th
 
 In incarnating, a soul may seek a vibration that will draw to itself wealth ; if this vibration is successfully met, in another life he may seek poverty, for in this way the soul learns its lessons. If in that environment of wealth it found the treasure it sought in a life of luxury, the memory of wealth clings to the soul ; but if it was blinded by earth currents and was not a good guardian, it will always feel the pangs of poverty until it is strong enough to win that in which it failed in the past. After it has once succeeded, the fear of poverty is evermore removed; money and its rewards come in unexpected ways. Every victory won is stored up as character and shows in a strong vibration that is expressed to the world as a name When a man shows a lack of strength, it does not mean the bearer cannot win. This present life may be the starting point for a great victory. One may live at the highest of a weak vibration and win all it
 
-EVKNTFUL BIRTHS 1 7
-
 holds, and will contain enough to satisfy any one who does his best. Before this life is finished, his acts will make strong vibrations that will show in a changed name. No one will change or rearrange his name who has not earned a higher new vibration. He will have no desire to do so. The soul is honest and will not deceive. The intellect may spasmodically try to do so, but the world will not recognize it, and the individual self will not hold it. But when it is once earned it will be recognized by the world and the individual holds to it as his own. We sometimes wonder why a man in bank and elsewhere signs his name John W. Smith when formerly he was known as J. Walker Smith. This man had outgrown his old environment and his higher self caused some circumstance to so affect him that he showed the strength of character he had gained by a changed name.
 
 Pythagoras said the Heavens and Earth vibrate to the single numbers or digits of numbers. Each single number from I to 9 are digits.
@@ -154,6 +148,8 @@ To find your own numbers divide the alphabet into nine parts, thus : —
 Take for example the name of Henry Elder. H is found to vibrate to 8
 
 -rt (t it (< a it -
+
+p tt tt tt tt tt f>.
 
 Add these numbers to find the digit of Henry, 3
 
@@ -176,8 +172,6 @@ of Elder, which is 8.
 The digit of Henry is 7 The digit of Elder is 8
 
 Add to find the digit of full name 1 + 5 = 6.
-
-EVENTFUL BIRTHS 1 9
 
 6 is the name vibration of Henry Elder. 'He was born January 17, 1872.
 
@@ -381,8 +375,6 @@ N " "5
 
 A " "1
 
-THE MEANING OF COLORS 5 1
-
 R vibrates to 9
 
 Y " "7
@@ -505,9 +497,7 @@ your brain realize it. You should stand ready to help every other soul sing his 
 
 You have reached the foreground of expression and all notes are in your soul only waiting there for you to give them expression in the world they desire to bring into harmony.
 
-Your greatest power lies in the sound of C. Strike it clearly in all its ranges and hum it sending its vibration to every part of your body and brain. Sing also the combination of your birth, the digit notes of month, day and year, finishing with the digit of the whole, striking it with precision. Also use the
-
-EXERCISES (CONTINUED) — FREE NUMBERS 43
+Your greatest power lies in the sound of C. Strike it clearly in all its ranges and hum it sending its vibration to every part of your body and brain. Sing also the combination of your birth, the digit notes of month, day and year, finishing with the digit of the whole, striking it with precision. Also use the exercises of I, 2, 4, 6, using your own life sounds.
 
 No. 9.
 
@@ -527,8 +517,6 @@ You must sing with others or your own song will be weakened and enemies instead 
 
 Your own especial notes are found in the octave of D struck together — the highest an J the lowest. Never look for others to aid you. The Father leads you, and yours is not the path of poverty. You have stored wealth in the past. You have had it and been a good steward or you would not be a 22. Vex not yourself as to your path in life — it is God's life and God's path. Simply trust and do your best and you cannot be overthrown or feel the pangs of poverty.
 
-EXERCISES (CONTINUED) — FREE NUMBERS 45
-
 You are the accepted child of the Spirit. All the exercises and breaths in the whole gamut of vibration are yours.
 
 No. 11.
@@ -542,8 +530,6 @@ All the exercises and breaths in the" whole gamut of vibrations are yours. You h
 ### CHAPTER IX — Your Name — Its Color and Sound
 
 YOU will often hear it said, "My name is an accident— that which my parents just happened to give me." This is never true. You will admit the soul is older than your present lifetime. It takes the value from life to think that God or Nature has supreme favorites, to some of whom He gives all good things while others go destitute. In this there would be no justice. If man's soul has not always lived it must have an end, because that which has a beginning must logically come to an end. The body dies and is cast aside like a worn-out garment, but the soul lives on getting experience of all kinds with the single end in view of becoming a perfect character. The ideal must have been implanted in the ray before it left the Godhead. The ideal man is Jesus, who came to show us what a man should be. The man who in any station in life is doing his best, is making strong vibrations which will show as free numbers. Every act done with a lofty aim opens a vibration of the soul, which lets in the natural sun, and the Son of God is born again. Because a man is not holding a high
-
-YOUR NAME — ITS COLOR AND SOUND 47
 
 place in the world does not show he is not able to do so. In some past life he may have had honors, wealth and education. When again coming to earth, when his spiritual sight was undimmed, he chose his own time of birth, to secure the vibration he is now filling. He knew to be born of such parents and to live amid such environment was what he needed to enable him to grow into greater manhood.
 
@@ -572,8 +558,6 @@ No. 2.
 The color of No. 2 is gold and this mineral predominates in the body when a No. 2 is living at his highest. This number has no middle ground; it is either vibrating to 1, spirit or its opposite, matter. When holding to 1 it is musical and brings together the harmonies in earth currents to express music — it is then able to draw from all sources to adjust all currents to harmony. When living in the earth currents, the spiritual vibrations move in a closed body, which expresses weakness and disease. They are attuned to the pipe organ and golden instruments should be used, as this mineral belongs to 2.
 
 No. 2 has either very strong muscles or weak ones — there is no middle ground. If the digit of your name is 2, Gold is your color. No especial flower has 2. This does not mean you do not love them, but they have little part in your composition.
-
-READING INDIVIDUAL NAME VIBRATIONS 5 1
 
 Your body vibrates to all kinds of supersensitive odors. As your bird is a bird of paradise, it is probable you have lived in past incarnations where you have become familiar with them. All things vibrating i, 2, 3 belong to each other and to you.
 
@@ -696,8 +680,6 @@ Your birds are the cuckoo and flamingo. Study their character and the study will
 Your composer is Liszt.
 
 Your fruits are cherry, lemon, cranberry and apple.
-
-READING INDIVIDUAL NAME NUMBERS 6 1
 
 Your instruments are the trumpet and the viola. Your patron saint is St. Gregory. One of your symbols is the triangle.
 
@@ -837,8 +819,6 @@ Your musical note is C; from it others build their own melody.
 
 If your name does not vibrate to an 8, 9, 11 or 22 and you have a birthpath of 8, you will know what the struggle for a life of liberty means. You are a brave soul to work in a stronger vibration than has ever been made in the past, and even if your life should seem strewn with failures, they may not be really failures, but only friends in gloomy dress helping you to make the 8th vibration. This when made (supposing your birth vibration is 8 and you have not a name with a strong number) will so change your character that you will no longer be able to exist under a false vibration and in some way you will change your name.
 
-FR££ NUMBERS 7 1
-
 Until this is accomplished you cannot make yourself what you are not. When the world accepts the name with a higher vibration you have earned it. Before you have it, you will not try to change your name, from a lack of inclination.
 
 Should 8 be your name vibration or one part of your name vibration, the opal is associated with you to that extent and should be recognized. If your birth digit is 8, the gem should be bought and worn; it is a fellow traveler in your journey through life. Should your name digit be 8 or one part of your name, you have somewhere in the past been associated with this gem.
@@ -943,11 +923,9 @@ Let this prayer ever rule your mind, "Teach me,
 
 When one is out of harmony it is well to remember he stands somewhat in the same relation to the lower world that the head of a great corporation bears its employees. They may serve each other because it is fulfilling the law of equity, but they may lack the beauty of true art — the giving of that which has no price attached except that of love. All creatures look to you as you look up to God. Do not fail to
 
-WHAT HAVE I BEEN DOING IN THE PAST 8l
-
 give all things upon all planes a caress; it is their due and should be your pleasure. Also use the full gamut of sound when speaking; it is a message in tones to all creation.
 
-How Does the Baixiet System oe Numbers Adjust Itself to Other Languages?
+How Does the Balliett System of Numbers Adjust Itself to Other Languages?
 
 The question is often asked, "How does the Balliett System of Numbers adjust itself to the use of foreign languages ?" Long ago the use was shown. When a few months after the first edition of Success Through Strength of Vibration was sent out, a president of a Cuban college inquired how to adjust the name of the Spanish mother of Jesus, who's vibration was 4, while the Engiislivirgin's Mother vibrated 3? The answer was — the Spanish race implores their Virgin's mental and physical aid in their needs of life. The Anglo-Saxons say, "Blest Mother of the Jesus" and drop a rose at her feet. One is the mission of a 4. The other that of a 3. This has been proved a truth. Travellers take with them the books to see how different nation's comprehend the same thing.
 
@@ -1165,7 +1143,7 @@ No. 4 vibrates to Emerald. The esoteric value is found in e, e, a, a double pink
 
 No. 6 vibrates to Diamond. Its esoteric value lies in i, a, o, making the 7th vibration, the number of a complete earth. It is a flame of free red fire together with orange, heliotrope and scarlet. This jewel holds within its flame the spiritual secrets of the earth.
 
-No. 7 vibrates to Agate. Its spiritual structure is shown in a, a, e, of 7 value. It vibrates the same upon the seen and unseen sides of life. It is a double pink flame and holds the possibilities of earth within
+No. 7 vibrates to Agate. Its spiritual structure is shown in a, a, e, of 7 value. It vibrates the same upon the seen and unseen sides of life. It is a double pink flame and holds the possibilities of earth within its vibration.
 
 No. 8 vibrates objectively to Opal. Its esoteric strength is found in o, a, 7, the limited, complete earth vibration.
 
@@ -1188,8 +1166,6 @@ No. 3 should express the colors best loved, or the colors of i and 2. No. 3 has 
 Room No. 4 should be furnished in either blue or green or a harmony of both. The metallic colors also vibrate to this number.
 
 Room No. 5 should be furnished in pink. It would be better to use the yellow pink shade, borrowing the orange from the vibration above, unless No. 4 is stronger in your environment, in which case use the blue pinks.
-
-FURNISHING ROOMS IN THEIR OWN COLORS 1 1 1
 
 Room No. 6 should be furnished in scarlet, orange and heliotrope, all of them, or the one loved best.
 
@@ -1335,8 +1311,6 @@ NEW YORK
 
 New York vibrates 3; its vowels are e, o, = 1 1. This state well shows the broad surface the
 
-STATES THAT VIBRATE 3 121
-
 vibration of 3 expresses. It should be a happy meeting place for all kinds of people.
 
 The state of New York calls by its vowels e, o, = 11, for men and women who are vibrating to the highest human vibration, that of the 11. Its people may seek the white light containing all the colors in the gamut of colors, or they may make contact with the darkness and find, like Africa, the abject degradation of a strong vibration. The o shows the objective fascination of all things the e, limited mental aspiration, together developing the strong atmosphere of 11, 3.
@@ -1363,8 +1337,6 @@ Arizona vibrates to 3. Its vowels are a, i, o, a, = 8.
 
 The spiritual structure of Arizona attracts men who vibrate the free numbers, as its esoteric vibration is higher than the state vibration. All the hidden possibilities of Arizona will be developed by the people it attracts. People of all classes will go to this
 
-STATES THAT VIBRATE 3 123
-
 state and find homes there, yet life will always be dignified and active.
 
 Organized capital will flourish in this state of yellow flame. Its inhabitants cover it with the fine force of yellow and green, making the canary of 8
@@ -1382,8 +1354,6 @@ Alabama as a state vibrates to 4. Its vowels also show the same vibration, a, a,
 The four people will work to build or sow as no other vibration will, and they will know how every dollar was earned.
 
 The state lacks the material principle. It deals with individual parenthood instead of brotherhood,
-
-STATES THAT VIBRATE 4 125
 
 and yet its people should be of a high vibration, whose strength lies above the physical and intellectual. But in some way they have dropped into the green current and the blue beaming above is apt to be unnoticed.
 
@@ -1438,8 +1408,6 @@ Massachusetts vibrates to the material vibration of 6. Its vowels are a, a, u, e
 MISSOURI
 
 Missouri vibrates to 6 and its people are represented by the vowels, i, o, u, i, = 9, a high inspirational people.
-
-STATUS THAT VIBRATE 6 129
 
 There will often be a conflict between state and people, as the people seek the utmost freedom of speech and action and the state will hold them back. Its people will try to express that which is not found and many times when failing to reach the high spiritual law of Universal Brotherhood, they are liable to express the opposite.
 
@@ -1499,8 +1467,6 @@ As Dakota people vibrate a, o, a, = 8, higher than the state, they will bring ou
 
 Its people vibrate to scarlet, heliotrope, and orange with a flame of canary. This state encourages the
 
-STATES THAT VIBRATE 7 1 33
-
 making of permanent homes and business more strongly than does California.
 
 INDIANA
@@ -1533,8 +1499,6 @@ WYOMING
 
 Wyoming vibrates 7 and the people to the same
 
-STATES THAT VIBRATE 7 135
-
 digit as New Jersey, 6, but they are a totally different kind of people.
 
 New Jersey's force is in a manner lost in the state, as it contains nothing but three e's. Wyoming's vowels are o, i, and its esoteric strength lies in the o, which pushes out for expression and seeks to bring forth every possibility the state holds.
@@ -1552,8 +1516,6 @@ In this group of states, if men will remember their brother's rights, unlimited 
 GEORGIA
 
 Georgia vibrates 8 and yields the composite colors composing canary. It is a flame of yellow, green and white which composes this color. The vowels are e, o, i, a, making the vibration of 3. This number expresses what it comes in contact with. In this case it must represent canary, pink, scarlet, orange,
-
-STATES THAT VIBRATE 8 1 37
 
 heliotrope and red, and the a makes a binding flame, which should make for strength.
 
@@ -1585,8 +1547,6 @@ Virginia also vibrates 8, the canary color. It attracts as its inhabitants i, i,
 
 Mingled with the 8 the people show pride in land.
 
-STATES THAT VIBRATE 8 139
-
 The brown lends depth to the inspiration of the reds.
 
 The people will ever lead the state of Virginia.
@@ -1608,8 +1568,6 @@ Alaska's esoteric value lies in the creative force of the three a's, a, a, a, ma
 ILLINOIS
 
 Illinois vibrates to the free 9 and its spiritual structure is of such a nature it reproduces its own atmosphere in its people, as shown by its vowels, i, i,
-
-STATES THAT VIBRATE 9 141
 
 o, i, making the 6th vibration. As this vibration expresses the maternal quality, it fosters the growth of all important thought and the three i's, which have physical strength, give it material expression.
 
@@ -1733,6 +1691,8 @@ Hawaii lacks the joyous atmosphere of Porto Rico, although its colors are scarle
 
 ### CHAPTER XXXVI — To Find the Character of Different Parts of Cities or States
 
+PHILADELPHIA
+
 AS countries differ in topography and climate, so do they differ in vibration, and different cities and different parts of the same city attract residents of similar tastes.. This is brought about by the natural law of vibration. North, South, East and West vibrate to different expressions of that law.
 
 North vibrates 3,
@@ -1763,13 +1723,19 @@ North Philadelphia vibrates 3, 11. They will reexpress the city as it is, only i
 
 They are a gay, happy people, who will make homes which they will enjoy for themselves. The 7 of Philadelphia added to their own 6 makes them the energetic 4. These people will build and make homes for posterity.
 
+SOUTH PHILADELPHIA
+
 South Philadelphia calls another class of people by its vowels, o, u, those of the free 9 vibration. The city vibrates to 11 and South to 2, making 2, 11. This is inexpressive unless combined with 3, 6, or 9. The 2 vibration draws and holds its own treasure. The 9
 
 of their vowels is the free vibration of mind. These people should be heeded in matters concerning the city, because they have the unlimited mental vision which can see beyond the present. When disagreeing with North Philadelphia, they feel the fetter of the limited 6, making often their own 9 fall to the lower number. The people have glimpses of ideal life, which South Philadelphia should bring into objective life.
 
+WEST PHILADELPHIA
+
 West Philadelphia vibrates to the energetic, limited number 4. Its vowel is e, of the numerical value of 5. The people are distinctly divided from the plane of their section; 4 desires to build, to win, to save, and believes nothing that it can not see with the outward eye ; and the subjective 5 is in direct conflict.
 
 This part of Philadelphia will be the section where occult science will take root — as it vibrates to the limited realm of mind. Its people vibrate to pink and the section to green and blue.
+
+EAST PHILADELPHIA
 
 East Philadelphia vibrates to the free 9, 11. This is the part of the city which has had free expression and calls all humanity to its ports. It should be, and is the business part of the city. The vowels are e, a, — 6. The people are those with initiative who will put
 

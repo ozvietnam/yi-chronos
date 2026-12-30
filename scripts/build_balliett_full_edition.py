@@ -91,12 +91,14 @@ _RUNNING_HEADER_RE = re.compile(
     r"^(?:\d{1,3}|[ivxlc]{1,5}|io|ll|i\d|qd\s+ii|\(\s*\d{1,3}\s*\)|index\s*.*"
     r"|.*philosophy\s+o[fp]\s+numbers.*"
     r"|.*(?:how\s+to\s+find\s+your\s+u[f^][e£]\s+song|individual\s+colors|the\s+music\s+of\s+the\s+trees"
-    r"|practical\s+use\s+of\s+color\s+and\s+notes|the\s+spiritual\s+birthday|philadelphia)\s*\d{0,3}"
+    r"|practical\s+use\s+of\s+color\s+and\s+notes|the\s+spiritual\s+birthday)\s*\d{0,3}$"
+    r"|.*philadelphia\s+(?:\d\s*){1,3}$"
     r"|\.:.*■.*)$",
     re.IGNORECASE,
 )
 _CAPS_RUNNING_HEADER_RE = re.compile(
-    r"^(?:\d{1,3}\s+[A-Z][A-Z\s£^,'’.:;-]{4,48}|[A-Z][A-Z\s£^,'’.:;-]{4,48}\s+\d{1,3})$"
+    r"^(?:(?:\d\s*){1,3}\s+[A-Z][A-Z0-9\s£^,'’.:;\-—–()]{3,58}"
+    r"|[A-Z][A-Z0-9\s£^,'’.:;\-—–()]{3,58}\s+(?:(?:\d\s*){1,3}|\d[lI]))$"
 )
 
 _VI_MUST_NOT: tuple[str, ...] = (
@@ -119,6 +121,7 @@ def _clean_part1_text(s: str) -> str:
         s.replace("khớp letter_maps.json engine", "khớp bảng quy đổi chữ cái Pytago")
         .replace("present BOTH, không ghi đè", "trình bày song song hai hệ, không ghi đè")
         .replace("Optional deep layer B2+.", "Lớp tham chiếu mở rộng.")
+        .replace("days in each month sharing birth day-digit", "các ngày trong tháng cùng chữ số rút gọn với ngày sinh")
         .strip()
     )
 
@@ -128,7 +131,9 @@ def _is_ocr_noise_line(s: str) -> bool:
         return True
     if _CAPS_RUNNING_HEADER_RE.match(s):
         return True
-    if "■" in s or ("^" in s and len(s) < 35):
+    if "■" in s and len(re.sub(r"[^A-Za-z0-9]", "", s)) < 3:
+        return True
+    if "^" in s and len(s) < 35:
         return True
     return False
 
@@ -158,7 +163,8 @@ def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
         if not s or _is_ocr_noise_line(s):
             _flush()
             continue
-        s = s.replace("```", "").replace("####", "").replace("^", "")
+        s = s.replace("```", "").replace("####", "").replace("^", "").replace("■", "")
+        s = s.replace("Baixiet System oe Numbers", "Balliett System of Numbers").strip()
         if s.startswith(("#", ">")):
             s = s.lstrip("#> ").strip()
         if s:
@@ -323,7 +329,7 @@ def _build_full_markdown() -> str:
     ])
     if sb:
         parts.append(
-            f"- **Spiritual Birthday:** {sb.get('method', '')} — Ví dụ: {sb.get('example', '')} (*{sb.get('yi', '')}*)."
+            f"- **Spiritual Birthday:** {_clean_part1_text(sb.get('method', ''))} — Ví dụ: {sb.get('example', '')} (*{sb.get('yi', '')}*)."
         )
     parts.append("")
     for item in _VI_MUST_NOT:
