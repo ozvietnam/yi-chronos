@@ -198,10 +198,12 @@ it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn �
   await mountPanel();
   host.querySelectorAll(".pt-tab")[2].click();
   await flush();
+  const requestedDates = [];
   vi.stubGlobal("fetch", vi.fn((url) => {
     const u = String(url);
     const m = u.match(/target_date=(\d{4}-\d{2}-\d{2})/);
     const dt = m ? m[1] : "2027-02-06";
+    requestedDates.push(dt);
     const dayNum = Number(dt.slice(-2)) - 5;
     return okJson({
       date: dt,
@@ -220,6 +222,9 @@ it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn �
   }));
   host.querySelector(".pt-btn-scan10").click();
   await flush();
+  expect(requestedDates).toEqual(
+    Array.from({ length: 10 }, (_, idx) => `2027-02-${String(6 + idx).padStart(2, "0")}`),
+  );
   const rows = host.querySelectorAll(".pt-scan10-row");
   expect(rows.length).toBe(10);
   expect(rows[0].textContent).toContain("2027-02-06");
@@ -227,4 +232,12 @@ it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn �
   rows[8].querySelector("button").click();
   await flush();
   expect(host.querySelector(".pt-reconcile")?.textContent).toContain("2027-02-14");
+
+  // Đổi mục đích hoặc năm sinh -> xóa bảng quét và kết quả cũ để không gây nhầm
+  const purposeSelect = host.querySelector("select");
+  purposeSelect.value = "khai_truong";
+  purposeSelect.dispatchEvent(new Event("change"));
+  await flush();
+  expect(host.querySelectorAll(".pt-scan10-row").length).toBe(0);
+  expect(host.querySelector(".pt-reconcile")).toBeNull();
 });
