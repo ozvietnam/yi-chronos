@@ -1,7 +1,7 @@
 {
  "schema_version": "chieu_dom_12cung_x_18sao_v1",
  "source": "Q4 p0279-p0286 (Phase A Batch 5 thâm nhuần 2026-05-20)",
- "paradigm_note": "Chiếu Đởm Kinh 10 cung detailed (Mệnh + Tài Bạch ngắn ở p0279 start). Mỗi rule là 1 dòng với hv + lg + page+line_id.",
+ "paradigm_note": "Chiếu Đởm Kinh — tổng hợp 10 cung chi tiết (Mệnh và đầu mục Tài Bạch ở Quyển 4, tr. 279). Mỗi mục gồm phiên âm Hán–Việt, lời giải và số trang tham chiếu.",
  "cung_rules": {
   "Huynh Đệ": {
    "rules": [

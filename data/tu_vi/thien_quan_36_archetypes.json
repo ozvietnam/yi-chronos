@@ -3,8 +3,8 @@
   "source": "Q4 p0268-p0271 (Phase A Batch 3-4 thâm nhuần 2026-05-20)",
   "source_quote_hv": "Mệnh tinh thời khắc độ số tổng luận",
   "source_quote_zh": "命星时刻度数总论",
-  "paradigm_note": "36 archetypes = 12 giờ × 3 khắc (thượng/trung/hạ tứ khắc). Mỗi archetype có cung tên + lục thân profile + sự nghiệp + tổ nghiệp. ĐOÁN PERSONALITY chỉ qua giờ sinh + khắc, KHÔNG cần lá số đầy đủ. Phù hợp users không nhớ chính xác lá số nhưng biết giờ sinh.",
-  "iron_rule": "Đây là gợi mở archetype, KHÔNG predict. 'Bất khả chấp nhất' (Q4 p0299 r018). User tự soi xét.",
+  "paradigm_note": "36 hình mẫu ứng với 12 giờ × 3 khắc (thượng/trung/hạ), gợi ý nét tính cách, lục thân, sự nghiệp và tổ nghiệp chỉ qua giờ sinh + khắc — hữu ích khi người đọc chưa nhớ đủ thông tin lập lá số đầy đủ.",
+  "iron_rule": "Đây là hình mẫu gợi mở tham khảo theo tinh thần 'bất khả chấp nhất' (Quyển 4, tr. 299) — không dự đoán cứng, người đọc tự soi xét.",
   "khac_levels": {
     "thượng_tứ_khắc": "Đầu giờ (khắc 1-4)",
     "trung_tứ_khắc": "Giữa giờ (khắc 5-8)",
@@ -345,12 +345,12 @@
     }
   ],
   "engine_notes": {
-    "usage": "Input: birth_hour (Tý/Sửu/.../Hợi) + khac_level (thượng/trung/hạ). Output: archetype dict với cung name + lục thân + sự nghiệp + tổ nghiệp profile.",
+    "usage": "Đầu vào: giờ sinh (Tý–Hợi) và mức khắc (thượng/trung/hạ). Đầu ra: hình mẫu kèm tên cung, lục thân, sự nghiệp và tổ nghiệp.",
     "ui_presentation": [
-      "Quick personality preview KHÔNG cần cast full chart",
-      "Highlight cảnh báo (tiên khắc phụ/mẫu) nhẹ nhàng",
-      "Dùng làm 1 layer trong birth_hour_quiz v3 — match user behavior vs 36 archetypes"
+      "Xem nhanh nét tính cách khi chưa cần lập lá số đầy đủ",
+      "Trình bày nhẹ nhàng các điểm cần lưu ý về gia đình",
+      "Dùng như một lớp tham khảo trong bước đối chiếu giờ sinh"
     ],
-    "iron_rule_wrap": "Mỗi output PHẢI kèm note: 'Đây là archetype CHUNG theo giờ-khắc — không thay thế lá số Tử Vi đầy đủ. Anh có thể không match 100%.' (Iron Rule #6 + paradigm 'bất khả chấp nhất')"
+    "iron_rule_wrap": "Mỗi kết quả kèm nhắc: 'Đây là hình mẫu tham chiếu chung theo giờ-khắc, không thay thế lá số Tử Vi đầy đủ. Bạn đọc có thể không trùng khớp hoàn toàn.'"
   }
 }
