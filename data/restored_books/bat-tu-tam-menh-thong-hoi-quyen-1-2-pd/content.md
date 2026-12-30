@@ -8,9 +8,9 @@
 
 1. **Lẽ Nhất Khí phân thành Hình và Lý:**
 * Thuở chưa chia trời đất là **Thái Cực** *(hợp cả Lý – Khí – Tượng – Số)*; một động một tĩnh sinh Lưỡng Nghi *(Dương động làm Trời, Âm tĩnh làm Đất)*; khí Dương hóa Hỏa nhẹ trong, khí Âm hóa Thủy nặng đục. Ngũ Hành chất cụ ở đất *(Thủy · Hỏa · Mộc · Kim · Thổ)* nhưng khí vận lưu hành suốt bốn mùa.
-* **Mệnh bẩm từ khí giờ sinh, nhưng Đức tích bởi con người:** Vạn Dân Anh khẳng định hai người đồng Bát Tự mà sang hèn khác nhau là do: *(1) Khí cha mẹ lúc giao cảm thanh hay trọc*; *(2) Phong thủy – thời thế sinh hoạt khác nhau*; *(3) Quan trọng nhất là "Tu kỳ sở tích" — người giữ tâm thiện tích đức khiến khí lệch hóa hòa, kẻ cậy sang làm ác ắt tổn phúc đoản lộc*.
+* **Mệnh bẩm từ khí giờ sinh, nhưng Đức tích bởi con người:** Vạn Dân Anh khẳng định hai người đồng Bát Tự mà sang hèn khác nhau là do: *(1) Khí cha mẹ lúc giao cảm thanh hay trọc*; *(2) Phong thủy – thời thế sinh hoạt khác nhau*; *(3) Quan trọng nhất là Tu kỳ sở tích — người giữ tâm thiện tích đức khiến khí lệch hóa hòa, kẻ cậy sang làm ác ắt tổn phúc đoản lộc*.
 2. **Vạn Dân Anh phản biện Vương Tuấn Xuyên** *(Luận Lý — Số Hợp Nhất)*:
-* Tuấn Xuyên cho rằng chỉ mùa Xuân có Mộc sao Mùa Đông–Thu không hết Mộc? Vạn Dân Anh đáp rõ: *Vượng – Tướng – Hưu – Tù – Tử* chỉ nói hành nào đang **cầm lệnh (đương quyền)** ở tháng ấy chứ không phải hành khác bị tiêu diệt! Một ngày sớm trưa chiều tối đủ cả ấm–nóng–mát–lạnh *(4 khí – 5 hành)*; thuật Mệnh dùng 10 Can 12 Chi xoay vòng 60 Hoa Giáp chính là ghi lại nhịp sinh hóa tự nhiên của Trời–Người hợp nhất.
+* Tuấn Xuyên hỏi vì sao chỉ mùa Xuân có Mộc mà mùa Thu Đông không hết hẳn Mộc; Vạn Dân Anh đáp rõ: *Vượng – Tướng – Hưu – Tù – Tử* chỉ nói hành nào đang **cầm lệnh (đương quyền)** ở tháng ấy chứ không phải hành khác bị tiêu diệt! Một ngày sớm trưa chiều tối đủ cả ấm–nóng–mát–lạnh *(4 khí – 5 hành)*; thuật Mệnh dùng 10 Can 12 Chi xoay vòng 60 Hoa Giáp chính là ghi lại nhịp sinh hóa tự nhiên của Trời–Người hợp nhất.
 
 ## II. Thứ Tự Sinh Thành *(1–10)* & Cơ Chế Tương Sinh — Phản Khắc Ngũ Hành
 
@@ -42,7 +42,7 @@
 
 ## II. Luật Mười Can Vay Mượn Làm Tượng Vật *(Nạp Âm Chuyển Hóa 5 Hành)*
 
-* **Vì sao** *Giáp Ất* **có thể hóa thành** *Kim* **còn** *Nhâm Quý* **hóa thành** *Mộc*?
+* **Vì sao** *Giáp Ất* **có thể hóa thành** *Kim* **còn** *Nhâm Quý* **hóa thành** *Mộc* **theo thuyết Nạp Âm:**
 * **Hóa Kim** *(Giáp Ất · Canh Tân · Nhâm Quý)*: Thủy ngưng kết sáng như ngọc *(Nhâm Quý)* và gỗ hóa đá cứng *(Giáp Ất)* có tính bền chắc như *Canh Tân*, còn Bính Đinh khô nóng và Mậu Kỷ mềm rời không hóa Kim.
 * **Hóa Mộc** *(Mậu Kỷ · Canh Tân · Nhâm Quý)*: Mộc là hành duy nhất *thoát thể hóa thần* (cháy thành Hỏa, mục thành Thổ, ngập thành Thủy); ngược lại **Canh Tân** *(độ cứng giống gỗ tùng)*, **Nhâm Quý** *(nhựa sống cây cối)* và **Mậu Kỷ** *(đất dưỡng rễ)* đại diện cho thể mộc.
 * **Hóa Thủy** *(Bính Đinh · Giáp Ất · Nhâm Quý)*: Dựa trên Thủy gốc *(Nhâm Quý)*, hóa hợp *(Bính Tân hóa Thủy)* và nhựa cây nuôi dưỡng *(Giáp Ất)*.
@@ -70,7 +70,7 @@
 * **Nhâm Tý – Quý Sửu** *(Tang Đố Mộc)*: Gỗ trồng tằm — ưa *Sa Trung Thổ* bám rễ, **Thìn Tỵ (đất tằm ăn rỗi)** và **Thiên Hà Thủy** tưới tằm ăn lá.
 * **Canh Dần – Tân Mão** *(Tùng Bách Mộc)*: Gỗ chịu tuyết — ưa **Thổ (bộ rễ núi)** và **Kiếm Phong Kim** tỉa cành thành cột trụ (*Thương Tùng Đông Tú cách*).
 * **Mậu Thìn – Kỷ Tỵ** *(Đại Lâm Mộc)* · **Nhâm Ngọ – Quý Mùi** *(Dương Liễu)* · **Canh Thân – Tân Dậu** *(Thạch Lựu)* · **Mậu Tuất – Kỷ Hợi** *(Bình Địa Mộc)*: Lựu *Canh Thân–Tân Dậu* chuộng *Lộ Bàng / Thành Đầu Thổ* như chậu kiểng *(lựu nở tháng 5 cực quý)*; Bình Địa Mộc làm rường cột *cần Lộ Bàng / Đại Lâm (tương phụ)* và tránh Kiếm Phong Kim khi còn non.
-* **Bính Thân – Đinh Dậu** *(Sơn Hạ Hỏa)* & **Giáp Tuất – Ất Hợi** *(Sơn Đầu Hỏa)*: Hai đôi Hỏa cuối của 6 đôi Hỏa — *Sơn Hạ Hỏa* *(ánh lửa chân núi lúc chiều)* quý ở **Thủy Giản Hạ / Tỉnh Tuyền** thanh nhã và **Mộc Bình Địa** tư trợ *(tránh gió mạnh & Tích Lịch)*; *Sơn Đầu Hỏa* *(lửa đốt đồng cuối thu)* ưa **Mộc Đại Lâm / Tang Đố / Tùng Bách** cùng sơn cước **Ất Sửu / Quý Sửu** mới phát sáng rực rỡ.
+* **Bính Thân – Đinh Dậu** *(Sơn Hạ Hỏa)* & **Giáp Tuất – Ất Hợi** *(Sơn Đầu Hỏa)*: Hai đôi Hỏa cuối của 6 đôi Hỏa — *Sơn Hạ Hỏa* *(ánh lửa chân núi lúc chiều)* quý ở **Thủy Giản Hạ / Tỉnh Tuyền** thanh nhã và **Mộc Bình Địa** tư trợ *(nhất là Quý Sửu hay Ất Sửu làm sơn mộc, tránh gió mạnh & Tích Lịch)*; *Sơn Đầu Hỏa* *(lửa đốt đồng cuối thu)* ưa **Mộc Đại Lâm / Tang Đố / Tùng Bách** cùng **Quý Sửu** *(Sơn Thượng Mộc)* mới phát sáng rực rỡ.
 3. **Sáu Đôi Thổ & Sáu Đôi Thủy:**
 * **Canh Tý – Tân Sửu** *(Bích Thượng)* **· Mậu Dần – Kỷ Mão** *(Thành Đầu)* **· Bính Thìn – Đinh Tỵ** *(Sa Trung)* **· Canh Ngọ – Tân Mùi** *(Lộ Bàng)* **· Mậu Thân – Kỷ Dậu** *(Đại Dịch)* **· Bính Tuất – Đinh Hợi** *(Ốc Thượng Thổ)*: Thành Đầu – Ốc Thượng – Bích Thượng chuộng **Bình Địa Mộc** làm khung kèo, kỵ Tùng Bách làm sập tường và kỵ **Đại Hải** cuốn trôi! Lộ Bàng Thổ nuôi ngũ cốc cực ưa **Thiên Hà Thủy** rưới mát.
 * **Bính Tý – Đinh Sửu** *(Giản Hạ)* **· Giáp Dần – Ất Mão** *(Đại Khê)* **· Nhâm Thìn – Quý Tỵ** *(Trường Lưu)* **· Bính Ngọ – Đinh Mùi** *(Thiên Hà)* **· Giáp Thân – Ất Dậu** *(Tỉnh Tuyền)* **· Nhâm Tuất – Quý Hợi** *(Đại Hải Thủy)*: Đại Hải Thủy ưa núi *Thành Đầu / Lộ Bàng Thổ* giữ bờ và **Linh Tra Nhập Thiên Hà** *(Mộc trôi về Hải/Ngân Hà)*; Tỉnh Tuyền phải có Mộc làm gầu múc mới chảy ra nuôi muôn dân.
@@ -79,7 +79,7 @@
 
 | Hành *(Và Tính)* | Ngũ Sắc Chính *(Vượng)* | Tử Tuyệt *(Theo Mẹ)* | Thành Hình/Quan Đới *(Theo Vợ)* | Bệnh Bại *(Theo Quỷ)* | Mộ *(Theo Con)* |
 | ---| ---| ---| ---| ---| ---|
-| **Thủy** *(Trí)* | **Đen** | **Đen** *(hoặc Trắng)* | **Đỏ** *(vợ Hỏa)* | **Vàng** *(quỷ Thổ)* | **Xanh** *(con Mộc)* |
+| **Thủy** *(Trí)* | **Đen** | **Trắng** *(mẹ Kim)* | **Đỏ** *(vợ Hỏa)* | **Vàng** *(quỷ Thổ)* | **Xanh** *(con Mộc)* |
 | **Hỏa** *(Lễ)* | **Đỏ** | **Xanh** *(mẹ Mộc)* | **Trắng** *(vợ Kim)* | **Đen** *(quỷ Thủy)* | **Vàng** *(con Thổ)* |
 | **Mộc** *(Nhân)* | **Xanh** | **Đen** *(mẹ Thủy)* | **Vàng** *(vợ Thổ)* | **Trắng** *(quỷ Kim)* | **Đỏ** *(con Hỏa)* |
 | **Kim** *(Nghĩa)* | **Trắng** | **Vàng** *(mẹ Thổ)* | **Xanh** *(vợ Mộc)* | **Đỏ** *(quỷ Hỏa)* | **Đen** *(con Thủy)* |
@@ -93,9 +93,9 @@
 
 > **Khẩu quyết Hồng Phạm Đại Ngũ Hành** *(Sửa Sai Lệch Của Người Chỉ Biết Ngũ Hành Thường)*: *Ất–Bính–Ly–Nhâm làm Viêm Hỏa · Càn–Hợi–Đoài–Đinh hương Tòng Cách · Quý–Sửu–Khôn–Canh–Mùi Giá Sắc · Chấn–Cấn bốn vị Khúc Trực trang · Giáp–Tý–Dần–Thân–Tốn–Tân địa, Thìn–Tuất đồng quy Nhuận Hạ hành.*
 
-## I. Vì Sao Tám Thiên Can Biến Tính Theo Bát Quái Hà Đồ?
+## I. Cơ Chế Tám Thiên Can Biến Tính Theo Bát Quái Hà Đồ
 
-1. **Quy luật Nạp Quái giao hào** *(Thiên Địa Định Vị · Sơn Trạch Thông Khí · Lôi Phong Tương Bạc · Thủy Hỏa Bất Tương Xạ)*:
+1. **Cơ chế Quái – Hào chuyển hóa từng Thiên Can trong Bát Quái Hà Đồ:**
 * **Giáp** *(gốc Mộc)* nạp vào **Càn** → Càn giao trên–dưới với Khôn thành quẻ **Khảm (Thủy)** → **Giáp biến Thủy**!
 * **Ất** *(gốc Mộc)* nạp **Khôn** → Khôn đổi hào giữa với Càn thành **Ly (Hỏa)** → **Ất biến Hỏa**!
 * **Bính** *(gốc Hỏa)* nạp **Cấn** → đổi hào dưới Đoài thành **Ly (Hỏa)** → **Bính vẫn Hỏa**.
@@ -114,7 +114,7 @@
 | ---| ---| ---|
 | **Viêm Hỏa** *(Hỏa)* | **Ất · Bính · Ly (Ngọ) · Nhâm** | Khi gặp Giáp–Ất–Đinh–Canh–Tân tại **Càn – Cấn – Tốn – Khôn**, phải **so sánh song song Ngũ Hành Chính + Hồng Phạm + Hóa Khí + 60 Nạp Âm** chứ không máy móc chỉ dùng 1 bảng. |
 | **Tòng Cách** *(Kim)* | **Càn · Hợi · Đoài (Dậu) · Đinh** | Đinh – Càn – Hợi đồng thanh khí Kim khi xét tọa độ không gian – phong thủy nhập mệnh. |
-| **Giá Sắc** *(Thổ)* | **Quý · Sửu · Khôn · Canh · Mùi** | Thổ của Quỷ–Sửu–Mùi thuộc thể tĩnh nặng hậu đức. |
+| **Giá Sắc** *(Thổ)* | **Quý · Sửu · Khôn · Canh · Mùi** | Thổ của **Quý–Sửu–Mùi** thuộc thể tĩnh nặng hậu đức. |
 | **Khúc Trực** *(Mộc)* | **Chấn (Mão) · Cấn · Tỵ** | Hai cung Đông Bắc – Đông Nam nương nhau thành thế cây vươn dài. |
 | **Nhuận Hạ** *(Thủy)* | **Giáp · Tý · Dần · Thân · Tốn · Tân · Thìn · Tuất** | Thấy rõ vì sao Giáp–Tý, Tốn–Thìn cùng nạp về Thủy mạch trong nhiều cách cục cổ điển. |
 
@@ -161,11 +161,11 @@
 
 ## II. Thiên Văn 10 Can · Địa Lý 12 Chi & Phẩm Chất Thiếu Khuyết Của 12 Con Giáp
 
-1. **Thập Can Phân Phối Thiên Văn** *(Đoạn Túy Tỉnh Tử — Dễ Tưởng Nhầm Nhưng Đầy Tượng Hình Sắc Sảo)*:
+1. **Thập Can Phân Phối Thiên Văn** *(Vạn Dân Anh bàn sâu phép tượng hình 10 Can trước đoạn Túy Tỉnh Tử)*:
 * **Giáp = Sấm** *(nảy từ lòng đất, vang Xuân tắt Thân)* · **Ất = Gió** *(nảy Ngọ rụng Hợi, Tốn phong)* · **Bính = Mặt Trời** · **Đinh = Ngôi Sao** *(rạng đêm, hợp Tháng Thu/Đêm tối, chầu Bắc Cực Hợi)* · **Mậu = Ráng Mây** *(nương ánh mặt trời Bính, hợp Quý mưa thành Ráng–Mưa Văn Minh)* · **Kỷ = Mây Đùn** *(từ núi chằm Dậu bay lên, hợp Giáp làm mưa)* · **Canh = Mặt Trăng** *(trắng sáng mùa Thu, trầm dưới Tý)* · **Tân = Sương Giá** *(làm cây rụng lá Dậu, sợ gặp Bính mặt trời tan thành nước!)* · **Nhâm = Sương Thu** *(nghe Thân nảy mầm, hợp Đinh tinh hà)* · **Quý = Mưa Xuân** *(nhuận Thìn – Mão mở sấm)*.
 2. **Thập Nhị Chi Phân Phối Địa Lý & 12 Thuộc Tướng Thiếu Khuyết:**
 * **Tý** (*Mặc Trì — ao mực, gặp Quý Hợi thành Song Ngư Du Mặc văn tài*); **Ngọ** (*Phong Hậu — đồn lửa, gặp Thìn thành Mã Hóa Long Câu*); **Mão** (*Quỳnh Lâm — rừng ngọc, gặp Kỷ Mùi thành Thố Nhập Nguyệt Cung*); **Dậu** (*Tự Chung — chuông chùa Tây, gặp Dần thành Chung Minh Cốc Ứng*); **Dần** (*Quảng Cốc*, gặp Mậu Thìn = Hổ Khiếu Cốc Phong); **Thân** (*Danh Đô*, gặp Hợi = Địa Thiên Giao Thái); **Tỵ** (*Đại Dịch*, gặp Thìn = Thiên Lý Long Câu); **Hợi** (*Huyền Hà*, gặp Dần Thìn = Thủy Củng Lôi Môn); **Thìn** (*Thảo Trạch*); **Tuất** (*Thiêu Nguyên*, gặp Mão = Xuân Nhập Thiêu Ngân); **Sửu** (*Liễu Ngạn*, gặp Kỷ Mùi = Nguyệt Chiếu Liễu Sao); **Mùi** (*Hoa Viên*).
-* **Quy luật 12 Con Giáp** *(Luật Độc Khuyết — Chú trọng Tiện Toàn nơi Con Người)*: Cả Trời nghiêng Tây Bắc, Đất hụt Đông Nam nên 12 con vật tượng cho 12 Chi đều khuyết 1 bộ phận: *Chuột kém ánh, Trâu thiếu răng hàm trên, Hổ không cổ quay cả thân, Thỏ sứt môi, Rồng điếc tai, Rắn không chân (thuần Âm ở tháng thuần Dương Tỵ nên không chân!), Ngựa thiếu túi mật, Dê đứng không nhắm mắt/dễ rợn đồng tử, Khỉ thiếu tỳ (ưa quả), Gà không thận, Chó không vị (ưa đồ hôi), Lợn thiếu gân* — duy chỉ **Con Người** tụ trọn Ngũ Khí! *(Lại kèm phản biện Vương Sung *Luận Hành*: chớ giải thô thiển kiểu Chuột thắng Ngựa hay Chó ghét Hầu, mà do khí chất gân cốt tự chế lẫn nhau).*
+* **Quy luật 12 Con Giáp** *(Luật Độc Khuyết — Chú trọng Tiện Toàn nơi Con Người)*: Cả Trời nghiêng Tây Bắc, Đất hụt Đông Nam nên 12 con vật tượng cho 12 Chi đều khuyết 1 bộ phận: *Chuột kém ánh, Trâu thiếu răng hàm trên, Hổ không cổ quay cả thân, Thỏ sứt môi, Rồng điếc tai, Rắn không chân (thuần Âm ở tháng thuần Dương Tỵ nên không chân!), Ngựa thiếu túi mật, Dê đứng không nhắm mắt/dễ rợn đồng tử, Khỉ thiếu tỳ (ưa quả), Gà không thận, Chó không vị (ưa đồ hôi), Lợn thiếu gân* — duy chỉ **Con Người** tụ trọn Ngũ Khí! — kèm phản biện của Vương Sung trong *Luận Hành*: chớ giải thô thiển kiểu Chuột thắng Ngựa hay Chó ghét Hầu, mà do khí chất gân cốt tự chế lẫn nhau.
 
 ---
 
@@ -181,20 +181,20 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 | ---| ---| ---| ---|
 | **Giêng · Dần** | Mậu 5 · Bính 5 · Giáp 20 | **Kỷ** 7 · Bính 5 · Giáp 18 | Giữa lập xuân có Kỷ dư khí Sửu và trường sinh Bính–Mậu. |
 | **Hai · Mão** | Giáp 7 · Ất 23 | Ất 18 · Giáp 9 · **Quý 3** | Mão hoàn toàn thuần Mộc, cuối tháng hơi rướn dư khí Thủy/Mộc. |
-| **Ba · Thìn** | Ất 7 · Quý 5 · Mậu 18 | Mậu 18 · Ất 9 · **Quý 3** | Thanh Minh giữ dư khí Ất Mộc; Cốc Vũ dọn kho Quý Thủy vào Mậu Thổ. |
+| **Ba · Thìn** | Ất 7 · **Nhâm** 5 · Mậu 18 | Mậu 18 · Ất 9 · **Quý 3** | Thanh Minh giữ dư khí Ất Mộc; Cốc Vũ dọn kho Nhâm Thủy vào Mậu Thổ. |
 | **Tư · Tỵ** | Mậu 7 · Canh 5 · Bính 18 | Bính 18 · Mậu 7 · Canh 5 | Mậu Thổ trước, Canh trường sinh giữa, Bính Hỏa cầm quyền chính. |
 | **Năm · Ngọ** | Bính 7 · Đinh 23 | Đinh 18 · Bính 9 · **Ất 3** | Đế vượng Hỏa, giữa Hạ Chí có Đinh + Kỷ Thổ âm dương giao tiếp. |
-| **Sáu · Mùi** | Đinh 7 · Ất 5 · Kỷ 18 | Kỷ 18 · Ất 5 · Đinh 7 | Dư nhiệt Đinh Hỏa, Ất Mộc khố, Kỷ Thổ vượng Tứ Quý. |
+| **Sáu · Mùi** | Đinh 7 · **Giáp** 5 · Kỷ 18 | Kỷ 18 · Ất 5 · Đinh 7 | Dư nhiệt Đinh Hỏa, Giáp Mộc khố, Kỷ Thổ vượng Tứ Quý. |
 | **Bảy · Thân** | Mậu 5 · Nhâm 5 · Canh 20 | Canh 17 · **Kỷ 7** · Mậu 3 · Nhâm 3 | Kỷ/Mậu Thổ dưỡng Kim trường sinh Nhâm, rồi Canh cầm lệnh Thu. |
-| **Tám · Dậu** | Canh 7 · Tân 23 | Tân 20 · Canh 7 · **Đinh 3** | Thuần Kim Thu phân rất sạch *(lập Thu xong Kim thành hình cứng)*. |
-| **Chín · Tuất** | Tân 7 · Đinh 5 · Mậu 18 | Mậu 18 · Tân 7 · Đinh 5 | Tân Kim dư khí Thu, Đinh Hỏa mộ, Mậu Hỏa Thổ thu tàng. |
+| **Tám · Dậu** | Canh 7 · Tân 23 | Tân 20 · Canh 7 · **Đinh 5** | Thuần Kim Thu phân rất sạch *(bảng Ngọc Tỉnh ghi Đinh 5 ngày, giữ đúng nguyên văn)*. |
+| **Chín · Tuất** | Tân 7 · **Bính** 5 · Mậu 18 | Mậu 18 · Tân 7 · Đinh 5 | Tân Kim dư khí Thu, Bính Hỏa mộ, Mậu Thổ thu tàng. |
 | **Mười · Hợi** | Mậu 5 · Giáp 5 · Nhâm 20 | Nhâm 18 · Giáp 5 · Mậu 7 | Giáp Mộc trường sinh nơi Hợi, Nhâm Thủy giữ lệnh Lập Đông. |
 | **Mười Một · Tý** | Nhâm 7 · Quý 23 | Quý 18 · Nhâm 5 · **Tân 7** | Đông Chí âm cực sinh một Dương, Thủy thanh triệt để. |
 | **Chạp · Sửu** | Quý 7 · Canh 5 · Kỷ 18 | Kỷ 18 · Quý 7 · Tân 5 | Dư khí Quý Thủy, Canh/Tân Kim khố, Kỷ Thổ dưỡng xuân! |
 
 ## II. Bí Mật Thiên Văn Của 100 Khắc & Vì Sao 4 Cục Tam Hợp Hợp Với Nhau
 
-> **Vì sao** *Thân – Tý – Thìn* **lại Tam Hợp mà không phải ba Chi bất kỳ?** Không phải chỉ vì sinh–vượng–mộ trừu tượng — mà vì **bốn cặp Tam Hợp đều khởi giao Khí Đúng Tại Cùng Một Khắc Trên Đồng Hồ Lậu Thủy!**
+> **Cơ sở thiên văn giải thích vì sao** *Thân – Tý – Thìn* **Tam Hợp mà không phải ba Chi bất kỳ:** Không phải chỉ vì sinh–vượng–mộ trừu tượng — mà vì **bốn cặp Tam Hợp đều khởi giao Khí Đúng Tại Cùng Một Khắc Trên Đồng Hồ Lậu Thủy!**
 
 1. **Một ngày chia 100 khắc · Một năm 365,25 ngày:**
 * Mỗi **Khí** *(mỗi khí trong Lục Khí dài 60 ngày 87,5 khắc; 6 khí hợp thành đúng 365 ngày 25 khắc = 1 năm)*: cứ 4 năm dư ra 1 tiểu chu thiên (60 ngày × 6 = 360 + 5,25 ngày), 15 tiểu chu = 1 đại chu **60 năm (1 Hoa Giáp)**!
@@ -215,8 +215,8 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 ## I. Độ Số Mặt Trời 24 Tiết Khí (*Thụ Thời Lịch*) & Chuyển Động 9 Đường Mặt Trăng
 
 * **Độ dài ngày đêm & điểm Mặt Trời Quá Cung** *(lấy Nguyệt Tướng chuẩn)*:
-* **Đông Chí** *(Cơ 3 độ, Mọc Thìn Sơ 1 khắc – Lặn Thân Chính 4 khắc — ngày 40 khắc, đêm 60 khắc)* → **Đại Hàn** *(sau 4 ngày qua Huyền Hiêu Tý)* → **Vũ Thủy** *(sau 4 ngày qua Tư Tý Hợi)* → **Xuân Phân** *(sau 6 ngày qua Hàng Lâu Tuất, ngày 51 – đêm 49)* → **Hạ Chí** *(Tỉnh 1 độ / Chủy 11 độ, ngày 59 – đêm 41)* → **Thu Phân** *(Dực 10 độ, ngày 50 – đêm 50)* → **Tiểu Tuyết** *(sau 11 ngày qua Tích Mộc Dần)*.
-* **Chín đường đi của Mặt Trăng** *(Nguyệt Cửu Hành)* **sinh Thiên Nguyệt Nhị Đức:** Mặt Trăng tự mình không có sáng mà **mượn ánh Mặt Trời chiếu lên vầng trăng** *(Sóc – Huyền – Vọng – Phách – Hối)*. Hễ tam hợp bốn mùa giao hội: *Thìn tháng 3 (Thân Tý Thìn = **Nhâm**)* · *Mùi tháng 6 (Hợi Mão Mùi = **Giáp**)* · *Tuất tháng 9 (Dần Ngọ Tuất = **Bính**)* · *Sửu tháng 12 (Tỵ Dậu Sửu = **Canh**)* làm nguồn của **Thiên Đức – Nguyệt Đức Quý Nhân**! Vạn Dân Anh còn **phê bình nhẹ phép Nạp Giáp Khảm Ly gán Mậu Kỷ ở Tam Đồng Khế là hơi khiên cưỡng** nếu tách khỏi phép phản chiếu thực của trăng.
+* **Đông Chí** *(Cơ 3 độ, Mọc Thìn Sơ 1 khắc – Lặn Thân Chính 4 khắc — ngày 40 khắc, đêm 60 khắc)* → **Đại Hàn** *(sau 4 ngày qua Huyền Hiêu Tý)* → **Vũ Thủy** *(sau 4 ngày qua Tưu Tư Hợi)* → **Xuân Phân** *(sau 6 ngày qua Hàng Lâu Tuất, ngày 51 – đêm 49)* → **Hạ Chí** *(Tỉnh 1 độ / Chủy 11 độ, ngày 59 – đêm 41)* → **Thu Phân** *(Dực 10 độ, ngày 50 – đêm 50)* → **Tiểu Tuyết** *(sau 11 ngày qua Tích Mộc Dần)*.
+* **Chín đường đi của Mặt Trăng** *(Nguyệt Cửu Hành)* **sinh Thiên Nguyệt Nhị Đức:** Mặt Trăng tự mình không có sáng mà **mượn ánh Mặt Trời chiếu lên vầng trăng** *(Sóc – Huyền – Vọng – Phách – Hối)*. Hễ tam hợp bốn mùa giao hội: *Thìn tháng 3 (Thân Tý Thìn = **Nhâm**)* · *Mùi tháng 6 (Hợi Mão Mùi = **Giáp**)* · *Tuất tháng 9 (Dần Ngọ Tuất = **Bính**)* · *Sửu tháng 12 (Tỵ Dậu Sửu = **Canh**)* làm nguồn của **Thiên Đức – Nguyệt Đức Quý Nhân**! Vạn Dân Anh còn **phê bình nhẹ phép Nạp Giáp Khảm Ly gán Mậu Kỷ ở Tham Đồng Khế là hơi khiên cưỡng** nếu tách khỏi phép phản chiếu thực của trăng.
 
 ## II. Vòng 12 Trường Sinh, Độn Nguyệt–Thời, Tứ Trụ Tam Chủ, Thai Nguyên & Mệnh Cung
 
@@ -245,7 +245,7 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 * **Thái Tuế Quân Vua & Luật Bốn Hạng Hợp — Xung:**
 * **Tuế Thương Nhật** *(Thái Tuế khắc Can Ngày — Vua trị Tôi)*: Họa nhẹ, có Ấn/Thực hóa giải vẫn cát. **Nhật Phạm Tuế Quân** *(Can Ngày khắc Can Năm — Tôi nghịch Vua)*: Họa rất nặng nếu trong 4 Trụ & Vận không có chữ *Cứu Thần / Hợp Can* hóa giải!
 * **Tuế Vận Tịnh Lâm:** Đáng sợ nhất khi cùng gặp **Dương Nhẫn / Thất Sát nặng**, còn nếu là Tài Quan Ấn thanh thuần có thể hóa *Quân Thần Khánh Hội*.
-* **Hối Khí & Tiến – Giao – Thoái – Phục Thần** *(Diêm Đông Tẩu)*: Chia 12 Can Chi thành 4 tuần 15 ngày: 12 ngày **Tiến Thần** *(Giáp Tý, Kỷ Mão, Giáp Ngọ, Kỷ Dậu)* hanh thông nhanh; các ngày tiếp giáp là **Giao – Thoái – Phục Thần** dễ trễ nải giáng chức.
+* **Hối Khí & Tiến – Giao – Thoái – Phục Thần** *(Diêm Đông Tẩu)*: Chia **10 Thiên Can** thành 4 hậu 15 ngày: mỗi hậu gồm 12 ngày **Tiến Thần** *(khởi từ bốn mốc Giáp Tý, Kỷ Mão, Giáp Ngọ, Kỷ Dậu)* hanh thông nhanh; ba ngày tiếp giáp còn lại là **Giao – Thoái – Phục Thần** dễ trễ nải giáng chức.
 
 ## II. Thập Can Ngũ Hợp *(Trung Chính → Vô Tình)* & 5 Cục Hóa Khí Chuẩn Xác
 
@@ -254,10 +254,10 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 | **Giáp – Kỷ** *(Hóa Thổ)* | **Trung Chính Chi Hợp** — Tôn trọng, khoan hậu, chữ Tín đứng đầu | Sinh tháng **Thìn Tuất Sửu Mùi** *(hoặc Ngọ)*, tối kỵ Ất chen ngang *(Đố Hợp)*; Giờ **Mậu Thìn** quý! |
 | **Ất – Canh** *(Hóa Kim)* | **Nhân Nghĩa Chi Hợp** — Cương nhu tương tế, giữ nghĩa quả quyết | Sinh tháng **Tỵ Dậu Sửu** *(hoặc Thân)*, tối kỵ Giáp chen ngang; Giờ **Canh Thìn** thượng cách! |
 | **Bính – Tân** *(Hóa Thủy)* | **Uy Chế Chi Hợp** — Uy nghiêm sắc sảo *(kỵ Hàm Trì/Đại Hao)* | Sinh tháng **Thân Tý Thìn** *(hoặc Hợi)*, kỵ Đinh chen ngang; Giờ **Nhâm Thìn** thành tượng! |
-| **Đinh – Nhâm** *(Hóa Mộc)* | **Dâm Thắc** *(Nghiêm Sắc Đa Tình)* **Chi Hợp** — Nhạy cảm, nặng tình | Sinh tháng **Hợi Mão Mùi** *(hoặc Dần)*, kỵ Bính chen ngang; Giờ **Giáp Thìn** đại quý! |
+| **Đinh – Nhâm** *(Hóa Mộc)* | **Dâm Thắc** *(Đa Tình Phóng Túng)* **Chi Hợp** — Nhạy cảm, nặng tình | Sinh tháng **Hợi Mão Mùi** *(hoặc Dần)*, kỵ Bính chen ngang; Giờ **Giáp Thìn** đại quý! |
 | **Mậu – Quý** *(Hóa Hỏa)* | **Vô Tình Chi Hợp** — Già dương phối trẻ âm *(lệch tuổi tác)* | Sinh tháng **Dần Ngọ Tuất** *(hoặc Tỵ)*, kỵ Kỷ chen ngang; Giờ **Bính Thìn** rực sáng! |
 
-* **Vì sao 10 Can luôn cách 6 ngôi mới Hợp?** Theo số Sinh–Thành Hà Đồ kết hợp Nạp Giáp *(Thiên 1 sinh Nhâm, Địa 2 sinh Đinh, Thiên 3 sinh Giáp, Địa 4 sinh Tân, Thiên 5 sinh Mậu; Địa 6 thành Quý, Thiên 7 thành Bính, Địa 8 thành Ất, Thiên 9 thành Canh, Địa 10 thành Kỷ)*: lấy 5 ngôi Sinh cộng thêm 5 ngôi sang Thành thành khoảng cách 6 bậc trên vòng 10 Can *(như Giáp đứng 1 gặp Kỷ đứng 6, Ất đứng 2 gặp Canh đứng 7, Bính đứng 3 gặp Tân đứng 8)* nên hễ đếm đủ 6 vị trí thì thành một cặp Ngũ Hợp!
+* **Lý do 10 Can luôn cách 6 ngôi mới Hợp:** Theo số Sinh–Thành Hà Đồ kết hợp Nạp Giáp *(Thiên 1 sinh Nhâm, Địa 2 sinh Đinh, Thiên 3 sinh Giáp, Địa 4 sinh Tân, Thiên 5 sinh Mậu; Địa 6 thành Quý, Thiên 7 thành Bính, Địa 8 thành Ất, Thiên 9 thành Canh, Địa 10 thành Kỷ)*: lấy 5 ngôi Sinh cộng thêm 5 ngôi sang Thành thành khoảng cách 6 bậc trên vòng 10 Can *(như Giáp đứng 1 gặp Kỷ đứng 6, Ất đứng 2 gặp Canh đứng 7, Bính đứng 3 gặp Tân đứng 8)* nên hễ đếm đủ 6 vị trí thì thành một cặp Ngũ Hợp!
 * **Giờ Hóa Khí Tốt** *(Tự Hóa · Chuyển Giác Tiến Hóa)*: Các trụ sinh tự hợp ngay dưới Địa Chi như **Nhâm Ngọ, Đinh Hợi, Mậu Tý, Tân Tỵ, Quý Tỵ, Giáp Ngọ** là *Tọa Hạ Tự Hóa*; 2 cặp góc Chi nối tiếp thuận *(như Giáp Thìn + Kỷ Tỵ)* là *Chuyển Giác Tiến Hóa*, nối nghịch *(như Giáp Ngọ + Kỷ Tỵ)* là *Thoái Hóa*!
 
 ---
@@ -268,7 +268,7 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 
 ## I. Bản Chất Không Gian Của Lục Hợp *(Gắn Với Nhật Nguyệt Nhị Chí – Luật Lã)* & Tam Hợp
 
-* **Lục Hợp không phải ghép ngẫu nhiên:** Hằng tháng Mặt Trời chuyển cung tương ứng với 12 Nhánh Chuẩn (Tháng Chạp Nguyệt Kiến Sửu khi Thái Dương vào Huyền Hiêu Tý → **Tý–Sửu hợp**; Tháng Giêng Dần + Tư Tý Hợi → **Dần–Hợi hợp**; cứ thế **Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi** khớp chính xác 6 Luật 6 Lã trong *Chu Lễ*!).
+* **Lục Hợp không phải ghép ngẫu nhiên:** Hằng tháng Mặt Trời chuyển cung tương ứng với 12 Nhánh Chuẩn (Tháng Chạp Nguyệt Kiến Sửu khi Thái Dương vào Huyền Hiêu Tý → **Tý–Sửu hợp**; Tháng Giêng Dần + Tưu Tư Hợi → **Dần–Hợi hợp**; cứ thế **Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi** khớp chính xác 6 Luật 6 Lã trong *Chu Lễ*!).
 * **Tướng Tinh & Hoa Cái** *(Sinh Từ Cuối Vòng Tam Hợp)*: Ngôi Đế Vượng giữa cục Tam Hợp (*Tý, Ngọ, Mão, Dậu*) làm **Tướng Tinh** *(như Tướng giữ Trung Quân)*; ngôi Mộ Khố (*Thìn, Tuất, Sửu, Mùi*) làm **Hoa Cái** *(lọng quý che xe — hợp văn học thuật số thanh cao nhưng dễ cô độc gia đạo nếu thiếu Phúc Thần đi kèm)*.
 * **Hàm Trì** *(Đào Hoa Bại Thần)*: Là vị trí **Mộc Dục** của vòng Tam Hợp (*Dần Ngọ Tuất tại Mão · Tỵ Dậu Sửu tại Ngọ · Thân Tý Thìn tại Dậu · Hợi Mão Mùi tại Tý*) — **phải phối đúng Nạp Âm đồng loại** chứ không tùy tiện hễ thấy Mão Dậu là đoán Đào Hoa!
 
@@ -277,7 +277,7 @@ Mỗi Địa Chi chia làm **Khí Đầu** *(Bản Khí/Dư Khí)* — **Khí Gi
 | Quan hệ Chi | Cấu trúc & Lý do Hình – Hại – Xung | Cách giải mã Thực Chiến theo Vạn Dân Anh |
 | ---| ---| ---|
 | **Lục Hại** *(6 Cặp Đố Kỵ Phá Hợp)* | **Tý–Mùi** *(Thổ lấn Thủy)* · **Sửu–Ngọ** *(Hỏa nung Kim)* · **Dần–Tỵ** *(cùng Lâm Quan tranh quyền)* · **Mão–Thìn** *(Mộc trẻ lấn đất già)* · **Thân–Hợi** *(cùng Lâm Quan ganh công)* · **Dậu–Tuất** *(Hỏa tàn ghét Kim vượng)* | *Không phải tự ghét nhau:* vì **Mùi đi hợp Ngọ** làm Tý mất đối tác hợp → Tý hại Mùi; **Ngọ hợp Mùi** hại Sửu → đều sinh từ **ghen tuông phá Hợp**, chủ lục thân sứt mẻ nhất là tại Ngày/Giờ! |
-| **Tam Hình** *(Tội Của Sự Thỏa Mãn Quá Mức)* | **1. Vô Ân:** *Dần – Tỵ – Thân* *(tự hình lẫn cha mẹ sinh mình)* · **2. Thị Thế:** *Sửu – Tuất – Mùi* *(cậy thế ỷ mạnh bức yếu)* · **3. Vô Lễ:** *Tý – Mão* *(mẹ Thủy con Mộc đối đầu ngang hàng)* · **4. Tự Hình:** *Thìn – Ngọ – Dậu – Hợi* *(4 ngôi thái quá tự hại mình!)* | *"Quân tử bất hình bất phát, tiểu nhân phùng hình tất tai"* — nếu **Quan Ấn cưỡi Hình** (*như Giáp Tý thấy Kỷ Mão*) hoặc dùng **"Lấy Sát Trị Sát"** *(hình Thái Tuế nhưng có chi chế lại)* thì lại nắm đại quyền binh hình! |
+| **Tam Hình** *(Tội Của Sự Thỏa Mãn Quá Mức)* | **1. Vô Ân:** *Dần – Tỵ – Thân* *(tự hình lẫn cha mẹ sinh mình)* · **2. Thị Thế:** *Sửu – Tuất – Mùi* *(cậy thế ỷ mạnh bức yếu)* · **3. Vô Lễ:** *Tý – Mão* *(mẹ Thủy con Mộc đối đầu ngang hàng)* · **4. Tự Hình:** *Thìn – Ngọ – Dậu – Hợi* *(4 ngôi thái quá tự hại mình!)* | *Quân tử bất hình bất phát, tiểu nhân phùng hình tất tai* — nếu **Quan Ấn cưỡi Hình** (*như Giáp Tý thấy Kỷ Mão*) hoặc dùng **Lấy Sát Trị Sát** *(hình Thái Tuế nhưng có chi chế lại)* thì lại nắm đại quyền binh hình! |
 | **Lục Xung** *(Thất Sát 1–7)* | Tý↔Ngọ · Sửu↔Mùi · Dần↔Thân · Mão↔Dậu · Thìn↔Tuất · Tỵ↔Hợi *(tính từ 1 tới 7 là cực số Địch)* | **Chẳng hẳn lúc nào cũng hung:** Kho Tứ Mộ *Thìn Tuất Sửu Mùi* chuộng Xung mở kho; *Xung Nơi Hung* hóa phúc *(Phá Họa Thành Phúc)*; *Xung Ở Nơi Tương Sinh* *(như Tân Tỵ ↔ Quý Hợi)* lại vang danh anh kiệt — cốt xem **Dụng Thần là Ta muốn giữ hay cái hung cần đánh tan**! |
 
 *(Hết trọn hai quyển Khâm Định Tứ Khố Toàn Thư Tam Mệnh Thông Hội Quyển 1 và Quyển 2 — Vạn Dân Anh soạn).*

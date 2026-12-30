@@ -7,12 +7,12 @@
 ## I. Tiến Trình Rút Gọn 4.320 → 1.080 → 72 → 18 Cục & 4 Tầng Thời Gian
 
 1. **Từ 4.320 giờ xuống 18 cục linh hoạt:**
-* Một năm có 8 tiết lập chia 24 khí, 72 hậu *(mỗi hậu 5 ngày)* = 360 ngày × 12 giờ = **4.320 thì** *(4.320 cục cứng)* — trong đó 60 giờ lập thành 1 vòng quay nên thực chất lặp theo **4 vòng 1.080 cục** của Phong Hậu: **Đông Chí** khởi Dương Độn qua 4 quẻ *Khảm · Cấn · Chấn · Tốn* (12 khí = 36 hậu = **540** giờ/cục); **Hạ Chí** khởi Âm Độn qua 4 quẻ *Ly · Khôn · Đoài · Càn* (12 khí = 36 hậu = **540** giờ/cục).
+* Một năm có 8 tiết lập chia 24 khí, 72 hậu *(mỗi hậu 5 ngày)* = 360 ngày × 12 giờ = **4.320 thì** *(4.320 cục cứng)* — trong đó 60 giờ lập thành 1 vòng quay nên thực chất lặp theo **4 vòng 1.080 cục** của Phong Hậu: **Đông Chí** khởi Dương Độn qua 4 quẻ *Khảm · Cấn · Chấn · Tốn* (12 khí = 36 hậu = **540 cục Dương Độn**); **Hạ Chí** khởi Âm Độn qua 4 quẻ *Ly · Khôn · Đoài · Càn* (12 khí = 36 hậu = **540 cục Âm Độn**, gộp thành **1.080 định cục**).
 * Chu Thái Công gom 60 giờ thành **72 hoạt cục** theo 72 hậu; Trương Tử Phòng đời Hán tiếp tục gộp 4 hậu đồng dạng thành **Dương Độn 9 cục & Âm Độn 9 cục (18 hoạt cục)** mà vẫn bao phủ trọn đủ 4.320 biến hóa khi xoay hai bàn!
 2. **Niên Gia Kỳ Môn** *(mỗi cung 10 năm — xoay trọn 180 năm Tam Nguyên)*:
 * Thượng Nguyên 60 năm khởi Giáp Tý tại Cung 1 *(Âm Độn 1 cục)*, Trung Nguyên khởi Cung 4 *(Âm Độn 4 cục)*, Hạ Nguyên khởi Cung 7 *(Âm Độn 7 cục)*; đều **nghịch phi Lục Nghi, thuận bố Tam Kỳ**, lấy **Trực Sử theo Chi năm đi nghịch** *(ví dụ năm Gia Tĩnh thứ 43 Giáp Tý khởi Đỗ Môn, cứ 10 năm dời 1 cung tới Vạn Lịch Giáp Ngọ sang Hưu Môn)*.
 3. **Nguyệt Gia Kỳ Môn** *(mỗi nguyên quản 5 năm — Ngũ Hổ Độn)*:
-* Tháng Tứ Mạnh (*Giáp–Kỷ gặp Dần Thân Tỵ Hợi*) là Thượng Nguyên khởi Cung 1; Tứ Trọng (*Tý Ngọ Mão Dậu*) là Trung Nguyên khởi Cung 7; Tứ Quý (*Thìn Tuất Sửu Mùi*) là Hạ Nguyên khởi Cung 4; mỗi 3 tháng dời 1 cung tìm Tam Kỳ Bát Môn.
+* **Năm** Giáp–Kỷ gặp **Tứ Mạnh** *(năm Dần Thân Tỵ Hợi)* là Thượng Nguyên khởi Cung 1; gặp **Tứ Trọng** *(Tý Ngọ Mão Dậu)* là Trung Nguyên khởi Cung 7; gặp **Tứ Quý** *(Thìn Tuất Sửu Mùi)* là Hạ Nguyên khởi Cung 4 *(mỗi nguyên quản 5 năm)*; mỗi 3 tháng dời 1 cung tìm Tam Kỳ Bát Môn.
 4. **Nhật Gia Kỳ Môn** *(3 ngày đổi 1 cục, xoay thuận vòng ngoài bỏ Trung 5)*:
 * Khởi từ Khảm (Đông Chí) thuận 8 phương qua Khôn → Chấn → Tốn → Càn → Đoài → Cấn → Ly mỗi 3 ngày *(Giáp Tý–Ất Sửu–Bính Dần tại Khảm; Đinh Mão–Mậu Thìn–Kỷ Tỵ tại Khôn; Canh Ngọ–Tân Mùi–Nhâm Thân tại Chấn)*, lấy ngày Tam Cát Môn *(Hưu · Khai · Sinh)* hợp với Thời Gia càng đại cát.
 5. **Thời Gia Kỳ Môn** *(10 giờ đổi 1 Tuần Thủ — Dương nghi thuận kỳ nghịch; Âm kỳ thuận nghi nghịch)*:
@@ -30,9 +30,9 @@
 * **Trực Phù** *(sao đứng trên Tuần Thủ Lục Giáp)* luôn gia lên **Can Giờ**; **Trực Sử** *(cửa đứng trên Tuần Thủ)* dịch chuyển theo **Chi Giờ** *(Dương thuận, Âm nghịch; cứ 10 giờ đổi 1 Tuần Thủ)*.
 * **Sáu Tuần Giáp ẩn dưới Lục Nghi:** Giáp Tý = **Mậu**, Giáp Tuất = **Kỷ**, Giáp Thân = **Canh**, Giáp Ngọ = **Tân**, Giáp Thìn = **Nhâm**, Giáp Dần = **Quý**. Ba Kỳ là **Ất** *(Nhật Kỳ)*, **Bính** *(Nguyệt Kỳ)*, **Đinh** *(Tinh Kỳ)*.
 2. **Bảy Chốt Cốt Tử Trong** *Yên Ba Điếu Tẩu Phú*:
-* **Tam Kỳ Đắc Sử:** *Ất phùng khuyển mã *(Tuất Ngọ)*, Bính thử hầu *(Tý Thân)*, Lục Đinh ngọc nữ cưỡi long hổ *(Thìn Dần)*.* Tuy vậy phải kiểm thêm: nếu Ất gia Giáp Ngọ Tân thành *Thanh Long Đào Tẩu*, Bính gia Giáp Thân Canh thành *Huỳnh Nhập Thái Bạch*, Đinh gia Giáp Dần Quý thành *Chu Tước Đầu Giang* thì vẫn có vết gợn nhỏ, chỉ khi có **Trực Phù bản tuần cùng lâm** mới dùng cát!
+* **Tam Kỳ Đắc Sử:** *Ất phùng khuyển mã* *(Tuất Ngọ)*, *Bính thử hầu* *(Tý Thân)*, *Lục Đinh ngọc nữ cưỡi long hổ* *(Thìn Dần)*. Tuy vậy phải kiểm thêm: nếu Ất gia Giáp Ngọ Tân thành *Thanh Long Đào Tẩu*, Bính gia Giáp Thân Canh thành *Huỳnh Nhập Thái Bạch*, Đinh gia Giáp Dần Quý thành *Chu Tước Đầu Giang* thì vẫn có vết gợn nhỏ, chỉ khi có **Trực Phù bản tuần cùng lâm** mới dùng cát!
 * **Ngọc Nữ Thủ Môn:** Trực Sử gặp **Địa Đinh** (*Giáp Tý dụng Canh Ngọ, Giáp Tuất dụng Kỷ Mão, Giáp Thân dụng Mậu Tý, Giáp Ngọ dụng Đinh Dậu, Giáp Thìn dụng Bính Ngọ, Giáp Dần dụng Ất Mão*) chuyên lợi việc hòa hợp bí mật.
-* **Thiên Tam Môn · Địa Tứ Hộ · Địa Tư Môn & Thái Xung Thiên Mã:** Xem chi tiết thuật toán Nguyệt Tướng ở Quyển 2 bên dưới; nhớ nguyên tắc vàng **"Du Tam Tị Ngũ"** *(lấy 3 phương Sinh Khí, tránh cung 5 Tử Mộ)*.
+* **Thiên Tam Môn · Địa Tứ Hộ · Địa Tư Môn & Thái Xung Thiên Mã:** Xem chi tiết thuật toán Nguyệt Tướng ở Quyển 2 bên dưới; nhớ nguyên tắc vàng **Du Tam Tị Ngũ** *(lấy 3 phương Sinh Khí, tránh cung 5 Tử Mộ)*.
 * **Lục Nghi Kích Hình** *(6 giờ tự hình cực hung)*: Giáp Tý *(Mậu)* tại Chấn 3 *(Tý hình Mão)*; Giáp Tuất *(Kỷ)* tại Khôn 2 *(Tuất hình Mùi)*; Giáp Thân *(Canh)* tại Cấn 8 *(Thân hình Dần)*; Giáp Dần *(Quý)* tại Tốn 4 *(Dần hình Tỵ)*; Giáp Thìn *(Nhâm)* tại Tốn 4 *(Thìn tự hình)*; Giáp Ngọ *(Tân)* tại Ly 9 *(Ngọ tự hình)*.
 * **Ngũ Bất Ngộ Thời** *(Can Giờ khắc trực diện Dương với Dương / Âm với Âm vào Can Ngày)*: Giáp gặp giờ Canh Ngọ, Ất giờ Tân Tỵ, Bính giờ Nhâm Thìn, Đinh giờ Quý Mão, Mậu giờ Giáp Dần, Kỷ giờ Ất Sửu, Canh giờ Bính Tý, Tân giờ Đinh Dậu, Nhâm giờ Mậu Thân, Quý giờ Kỷ Mùi — dẫu được Tam Kỳ Cát Môn vẫn giảm phần lớn cát lực!
 * **Cấp Tòng Thần, Hoãn Tòng Môn:** Việc khẩn cấp không kịp đợi Cửa Tốt thì theo hướng **Thiên Ất Trực Phù / Tam Thắng / Thiên Mã**; việc từ tốn rộng ngày thì chọn **Khai – Hưu – Sinh** hợp Tam Kỳ.
@@ -56,7 +56,7 @@
 | **Tại Trực Phù** | **Trực Phù** *(Thiên Ất)* | **Trực Phù** *(Thiên Ất)* | Tôn quý tối cao; lâm cấp bách chọn hướng Trực Phù mà tiến. |
 | **Sau Trực Phù** *(hướng lùi 1–3 cung)* | **Sau 1: Cửu Thiên** · **Sau 2: Cửu Địa** | **Sau 2: Thái Âm** · **Sau 3: Lục Hợp** | Dương đi **Sau 1–2** gặp *Cửu Thiên – Cửu Địa* *(dương binh / tiềm tàng)*; Âm dùng **Thái Âm – Lục Hợp**. |
 | **Trước Trực Phù** *(hướng tiến 1–3 cung)* | **Trước 2: Thái Âm** · **Trước 3: Lục Hợp** | **Trước 1: Cửu Thiên** · **Trước 2: Cửu Địa** | **Thái Âm** ẩn núp điều phối; **Lục Hợp** hòa hợp ẩn thân; Âm tiến 1–2 gặp **Cửu Thiên – Cửu Địa**. |
-| **Trình Đạo Sinh đính chính sơ đồ Âm/Dương Độn** | **Dương đi tả** *(về trái)*: *Phù → Xà → Âm → Hợp → Trận *(Bạch Hổ)* → Vũ → Địa → Thiên* | **Âm đi hữu** *(về phải)*: *Phù → Thiên → Địa → Vũ → Hổ → Hợp → Âm → Xà* | Giữ trọn quy tắc: Cửu Thiên trước 1 ở Âm, sau 1 ở Dương; Thái Âm ở vị thứ 2; Lục Hợp bảo vệ thoát thân. |
+| **Trình Đạo Sinh đính chính sơ đồ Âm/Dương Độn** | **Dương đi thuận** *(xuôi vòng)*: *Phù → Đằng Xà → Thái Âm → Lục Hợp → Bạch Hổ → Huyền Vũ → Cửu Địa → Cửu Thiên* | **Âm đi nghịch** *(giữ nguyên dãy 8 Thần, đặt lùi nghịch chiều cung)*: *Phù → Đằng Xà → Thái Âm → Lục Hợp → Bạch Hổ → Huyền Vũ → Cửu Địa → Cửu Thiên* | Giữ trọn quy tắc: Cửu Thiên trước 1 ở Âm, sau 1 ở Dương; Thái Âm ở vị thứ 2; Lục Hợp bảo vệ thoát thân. |
 
 ## II. Luật Siêu Thần · Tiếp Khí · Trí Nhuận (Điểm Chốt Lịch Pháp Của Bộ Sách)
 
@@ -89,7 +89,7 @@ Trình Đạo Sinh nhấn mạnh **Siêu Thần Tiếp Khí** là cái khóa s�
 | **8. Long Độn & Hổ Độn** | *Long Độn:* **Ất + Hưu + Khảm 1 / Quý** · *Hổ Độn:* **Ất + Hưu/Sinh + Tân** tại **Cấn 8** | Long Độn lợi thủy vận, đào giếng sửa đê chống lũ; Hổ Độn lợi bố trí đồn ải núi rừng, phòng thủ nơi hiểm trở. |
 
 * **Kiểm tra chéo 2 ví dụ thực hành trong Quyển 2:**
-* *Phi Điểu Điệt Huyệt:* Năm Đại Hàn Trung Nguyên **Dương 9**, ngày Giáp/Kỷ **giờ Tân Mùi**: *Tuần Giáp Tý (Mậu)* ở Càn 9, *Tân* ở Tốn 4 → Trực Phù *Thiên Anh* gia *Tân* tại Chấn 3, kéo *Bính (ở cung 7)* giáng thẳng lên *Giáp/Mậu ở Ly 9*!
+* *Phi Điểu Điệt Huyệt:* Tiết Đại Hàn Trung Nguyên **Dương 9**, ngày Giáp/Kỷ **giờ Tân Mùi**: *Tuần Giáp Tý (Mậu)* ở **Ly 9**, *Tân* ở **Chấn 3** → Trực Phù *Thiên Anh* gia *Tân* tại **Chấn 3**, kéo *Bính* *(ở cung 7)* giáng thẳng lên *Giáp/Mậu ở Ly 9*!
 * *Ngọc Nữ Thủ Môn:* Dương 1 ngày Giáp/Kỷ **giờ Canh Ngọ** → *Đinh Kỳ* ở Đoài 7 gặp *Hưu Môn* Trực Sử tới đúng Đoài 7: đủ cặp *Giáp Tý dụng Canh Ngọ, Giáp Tuất Kỷ Mão, Giáp Thân Mậu Tý, Giáp Ngọ Đinh Dậu, Giáp Thìn Bính Ngọ, Giáp Dần Ất Mão*.
 
 ---
@@ -184,12 +184,12 @@ Trình Đạo Sinh nhấn mạnh **Siêu Thần Tiếp Khí** là cái khóa s�
 
 ## II. Hai Bài Toán Khởi Cục Mẫu Nguyên Văn Vạn Lịch 25 *(Dương Độn & Âm Độn)*
 
-1. **Ví dụ Dương Độn** *(12/04 năm Nhâm Thân · giờ Bính Ngọ — Tiểu Mãn Trung Cục Dương 2)*:
-* Ngày 04 là Giáp Tý Phù Đầu đã tới trước tiết Tiểu Mãn (ngày 07 Đinh Mão giờ Tuất) → **Siêu Thần**. Từ Mậu Dần tới Nhâm Thân rơi vào Trung Nguyên Tiểu Mãn = **Dương Độn 2 cục**.
+1. **Ví dụ Dương Độn** *(năm Vạn Lịch 25 Đinh Dậu · ngày 12/04 Nhâm Thân · giờ Bính Ngọ — Tiểu Mãn Trung Cục Dương 2)*:
+* Ngày 04 là Giáp Tý Phù Đầu đã tới trước tiết Tiểu Mãn (ngày 07 Đinh Mão giờ Tuất) → **Siêu Thần**. Từ ngày **Kỷ Tỵ tới Quý Dậu** rơi vào Trung Nguyên Tiểu Mãn = **Dương Độn 2 cục** *(nên ngày Nhâm Thân dùng Dương Độn 2 cục; còn Giáp Tuất–Mậu Dần là Hạ Nguyên kế tiếp)*.
 * Bố Địa Bàn từ **Khôn 2** đi thuận Lục Nghi: *Mậu ở 2, Kỷ ở 3, Canh ở 4, Tân ở 5 (ký 2), Nhâm ở 6, Quý ở 7*; đi nghịch Tam Kỳ: *Đinh ở 8, Bính ở 9, Ất ở 1*.
 * Giờ **Bính Ngọ** thuộc **Tuần Giáp Thìn** *(Nhâm — cung Càn 6)* → **Trực Phù = Thiên Tâm (Càn 6)**, **Trực Sử = Khai Môn (Càn 6)**.
 * Can giờ *Bính* đang đậu tại **Ly 9** → đặt Thiên Bàn *Thiên Tâm (Nhâm)* lên Ly 9 → *Thiên Bồng (Ất)* tới Khôn 2, *Thiên Nhậm (Đinh)* tới Đoài 7, *Thiên Anh (Bính)* tới Cấn 8. Đếm thuận từ Càn 6 tới giờ Bính Ngọ rơi **Cấn 8**: **Khai Môn gia Cấn 8 cùng Bính Kỳ** *(tuy nhiên Môn Kim/Thổ xét sinh hợp theo bảng cục)*.
-2. **Ví dụ Âm Độn** *(11/05 năm Tân Sửu · giờ Bính Thân — Hạ Chí Trung Cục Âm 3)*:
+2. **Ví dụ Âm Độn** *(năm Vạn Lịch 25 Đinh Dậu · ngày 11/05 Tân Sửu · giờ Bính Thân — Hạ Chí Trung Cục Âm 3)*:
 * **Âm Độn 3 cục (Chấn 3):** đi **nghịch Lục Nghi** (*Mậu ở 3, Kỷ ở 2, Canh ở 1, Tân ở 9, Nhâm ở 8, Quý ở 7*) và đi **thuận Tam Kỳ** (*Ất ở 4, Bính ở 5, Đinh ở 6*).
 * Giờ **Bính Thân** thuộc **Tuần Giáp Ngọ** *(Tân — cung Ly 9)* → **Trực Phù = Thiên Anh (Ly 9)**, **Trực Sử = Cảnh Môn (Ly 9)**.
 * Can giờ *Bính* ở Trung 5 ký Khôn 2 → đặt *Thiên Anh* lên Khôn 2; đếm nghịch Cảnh Môn từ Ly 9 tới giờ Bính Thân rơi **Đoài 7**: lúc này được **Phượng Chiết hay Tam Kỳ thiếu Môn hợp**, cần theo nguyên tắc *Cấp Tòng Thần, Hoãn Tòng Môn* để chọn phương Thiên Môn – Địa Hộ!
