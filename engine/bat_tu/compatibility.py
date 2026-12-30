@@ -73,7 +73,7 @@ NAP_AM_MAP: dict[tuple[str, str], str] = {
     ("Bính", "Tuất"): "thổ", ("Đinh", "Hợi"): "thổ",
     # 25-26: Tích Lịch Hỏa (Hỏa sét lửa)
     ("Mậu", "Tý"): "hỏa", ("Kỷ", "Sửu"): "hỏa",
-    # 27-28: Tùng Bá Mộc (Mộc cây thông bá)
+    # 27-28: Tùng Bách Mộc (松柏木 — cây thông, cây bách)
     ("Canh", "Dần"): "mộc", ("Tân", "Mão"): "mộc",
     # 29-30: Trường Lưu Thủy (Thủy dòng dài)
     ("Nhâm", "Thìn"): "thủy", ("Quý", "Tỵ"): "thủy",
@@ -87,11 +87,11 @@ NAP_AM_MAP: dict[tuple[str, str], str] = {
     ("Canh", "Tý"): "thổ", ("Tân", "Sửu"): "thổ",
     # 39-40: Kim Bạch Kim (Kim trắng bạch)
     ("Nhâm", "Dần"): "kim", ("Quý", "Mão"): "kim",
-    # 41-42: Phú Đăng Hỏa (Hỏa đèn dầu)
+    # 41-42: Phúc Đăng Hỏa (覆燈火 — lửa chụp đèn)
     ("Giáp", "Thìn"): "hỏa", ("Ất", "Tỵ"): "hỏa",
     # 43-44: Thiên Hà Thủy (Thủy sông trời)
     ("Bính", "Ngọ"): "thủy", ("Đinh", "Mùi"): "thủy",
-    # 45-46: Đại Trạch Thổ (Thổ đầm lớn)
+    # 45-46: Đại Dịch Thổ (大驛土 — đất trạm dịch lớn; một số sách Việt in Đại Trạch Thổ)
     ("Mậu", "Thân"): "thổ", ("Kỷ", "Dậu"): "thổ",
     # 47-48: Thoa Xuyến Kim (Kim đồ trang sức)
     ("Canh", "Tuất"): "kim", ("Tân", "Hợi"): "kim",
@@ -124,16 +124,16 @@ NAP_AM_NAMES: dict[tuple[str, str], str] = {
     ("Giáp", "Thân"): "Tuyền Trung Thủy", ("Ất", "Dậu"): "Tuyền Trung Thủy",
     ("Bính", "Tuất"): "Ốc Thượng Thổ",   ("Đinh", "Hợi"): "Ốc Thượng Thổ",
     ("Mậu", "Tý"): "Tích Lịch Hỏa",     ("Kỷ", "Sửu"): "Tích Lịch Hỏa",
-    ("Canh", "Dần"): "Tùng Bá Mộc",     ("Tân", "Mão"): "Tùng Bá Mộc",
+    ("Canh", "Dần"): "Tùng Bách Mộc",   ("Tân", "Mão"): "Tùng Bách Mộc",
     ("Nhâm", "Thìn"): "Trường Lưu Thủy", ("Quý", "Tỵ"): "Trường Lưu Thủy",
     ("Giáp", "Ngọ"): "Sa Trung Kim",     ("Ất", "Mùi"): "Sa Trung Kim",
     ("Bính", "Thân"): "Sơn Hạ Hỏa",     ("Đinh", "Dậu"): "Sơn Hạ Hỏa",
     ("Mậu", "Tuất"): "Bình Địa Mộc",    ("Kỷ", "Hợi"): "Bình Địa Mộc",
     ("Canh", "Tý"): "Bích Thượng Thổ",   ("Tân", "Sửu"): "Bích Thượng Thổ",
     ("Nhâm", "Dần"): "Kim Bạch Kim",    ("Quý", "Mão"): "Kim Bạch Kim",
-    ("Giáp", "Thìn"): "Phú Đăng Hỏa",   ("Ất", "Tỵ"): "Phú Đăng Hỏa",
+    ("Giáp", "Thìn"): "Phúc Đăng Hỏa",  ("Ất", "Tỵ"): "Phúc Đăng Hỏa",
     ("Bính", "Ngọ"): "Thiên Hà Thủy",   ("Đinh", "Mùi"): "Thiên Hà Thủy",
-    ("Mậu", "Thân"): "Đại Trạch Thổ",   ("Kỷ", "Dậu"): "Đại Trạch Thổ",
+    ("Mậu", "Thân"): "Đại Dịch Thổ",    ("Kỷ", "Dậu"): "Đại Dịch Thổ",
     ("Canh", "Tuất"): "Thoa Xuyến Kim", ("Tân", "Hợi"): "Thoa Xuyến Kim",
     ("Nhâm", "Tý"): "Tang Đố Mộc",     ("Quý", "Sửu"): "Tang Đố Mộc",
     ("Giáp", "Dần"): "Đại Khê Thủy",   ("Ất", "Mão"): "Đại Khê Thủy",

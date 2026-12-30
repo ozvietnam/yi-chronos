@@ -36,7 +36,7 @@ NAP_AM = {
     ("Mậu","Tuất"): ("Bình Địa Mộc", "Mộc"),  ("Kỷ","Hợi"): ("Bình Địa Mộc", "Mộc"),
     ("Canh","Tý"): ("Bích Thượng Thổ", "Thổ"), ("Tân","Sửu"): ("Bích Thượng Thổ", "Thổ"),
     ("Nhâm","Dần"): ("Kim Bạch Kim", "Kim"),  ("Quý","Mão"): ("Kim Bạch Kim", "Kim"),
-    ("Giáp","Thìn"): ("Phú Đăng Hoả", "Hoả"), ("Ất","Tỵ"): ("Phú Đăng Hoả", "Hoả"),
+    ("Giáp","Thìn"): ("Phúc Đăng Hoả", "Hoả"), ("Ất","Tỵ"): ("Phúc Đăng Hoả", "Hoả"),
     ("Bính","Ngọ"): ("Thiên Hà Thuỷ", "Thuỷ"), ("Đinh","Mùi"): ("Thiên Hà Thuỷ", "Thuỷ"),
     ("Mậu","Thân"): ("Đại Dịch Thổ", "Thổ"),   ("Kỷ","Dậu"): ("Đại Dịch Thổ", "Thổ"),
     ("Canh","Tuất"): ("Thoa Xuyến Kim", "Kim"), ("Tân","Hợi"): ("Thoa Xuyến Kim", "Kim"),
