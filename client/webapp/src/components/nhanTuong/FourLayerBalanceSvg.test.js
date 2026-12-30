@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import FourLayerBalanceSvg from "./FourLayerBalanceSvg.vue";
+import fs from "node:fs";
+import path from "node:path";
+
+describe("FourLayerBalanceSvg", () => {
+  it("hiển thị rõ 4 tầng Tâm–Thần–Khí–Hình và làm dịu tầng bị khóa khi selfie/thiếu sáng/thiếu ngủ", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(FourLayerBalanceSvg, {
+      selfieBlocked: true,
+      lowLight: true,
+      sleepDeprived: true,
+      calmSteady: false,
+    });
+    app.mount(host);
+    await nextTick();
+
+    const text = host.textContent;
+    expect(text).toContain("4. Tâm & Nếp sống");
+    expect(text).toContain("Cần hồi phục giấc ngủ");
+    expect(text).toContain("Tạm gác do ánh sáng");
+    expect(text).toContain("Tạm khóa do góc gần");
+    expect(text).toContain("không phải điểm chấm đẹp xấu");
+    expect(text).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
+
+    const src = fs.readFileSync(path.resolve(__dirname, "FourLayerBalanceSvg.vue"), "utf-8");
+    expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).not.toContain("--read-line");
+
+    app.unmount();
+    host.remove();
+  });
+});
