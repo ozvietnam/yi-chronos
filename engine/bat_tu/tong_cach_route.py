@@ -360,7 +360,7 @@ def render_tong_markdown(result: TongResult) -> str:
 
     lines = [
         f"## 🌀 Tòng Cách — {result.ten_viet}\n",
-        f"**Path:** `{result.path_id}`  ",
+        f"**Lộ trình:** `{result.path_id}`  ",
         f"**Nhật chủ:** {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Điều kiện:** {result.condition}\n",
         f"### ✅ Dụng Thần (tòng theo)",
@@ -388,7 +388,7 @@ def render_tong_markdown(result: TongResult) -> str:
         "Bạn vẫn có quyền chọn — chỉ là chọn theo dòng sẽ ít kháng cự hơn."
     )
     lines.append(
-        "\n_TTT chương 17 dòng 2505: 'Vượng cực không thể tốn, "
-        "suy cực không thể sinh' — đảo logic._"
+        "\n_Trích Thiên Tủy chương 17 dòng 2505: 'Vượng cực không thể tốn, "
+        "suy cực không thể sinh' — đảo chiều vận lý._"
     )
     return "\n".join(lines)

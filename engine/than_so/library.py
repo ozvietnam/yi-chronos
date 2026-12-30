@@ -103,7 +103,7 @@ def resolve_compound(n: int | None) -> dict | None:
                     "Sắc thái cấu trúc cần quan sát — không phán may/xui cố định "
                     "(theo cách đọc đồng dạng từ bản gốc Cheiro)."
                 ),
-                "source": "cheiro-book-of-numbers Ch.XIII (OCR thư viện)",
+                "source": "cheiro-book-of-numbers chương XIII (bản số hóa thư viện)",
             }
         cur = int(alias)
     return None
@@ -267,12 +267,12 @@ def balliett_spiritual_birthday_days(day: int) -> dict:
         "day_digit": day_digit,
         "days_in_month": days,
         "method": "same_day_digit_each_month",
-        "source": "balliett-philosophy-of-numbers Ch.XVI (Spiritual Birthday)",
+        "source": "balliett-philosophy-of-numbers chương XVI (Ngày Sinh Tinh Thần)",
         "yi_reframe": (
             "Ngày luyện / quan sát nhịp ngày sinh — ghi nhật ký cảm nhận; "
             "KHÔNG phải ngày may để quyết định lớn."
         ),
-        "example_ocr": "Sinh 1/3/1883 → day digit 1 → Spiritual Birthday 1, 10, 19, 28",
+        "example_ocr": "Sinh 1/3/1883 → chữ số ngày sinh 1 → Ngày Sinh Tinh Thần: 1, 10, 19, 28",
     }
 
 
@@ -302,12 +302,12 @@ def balliett_life_song(month: int, day: int, year: int, expression_value: int | 
         else None,
         "chart_status": "missing_ocr",
         "chart_note_vi": (
-            "Bảng Life Song đầy đủ trong sách (p.102) mất trong OCR Abbyy — "
-            "chỉ giữ nguyên lý key-note; không bịa chart."
+            "Bảng Life Song đầy đủ trong sách (tr. 102) bị khuyết khi số hóa — "
+            "chỉ giữ nguyên lý âm chủ đạo; không tự suy diễn biểu đồ."
         ),
         "practice_vi": (
-            "Strike/sing key-note birth (hoặc nghe âm cùng độ) như bài tập mở kênh — "
-            "không playlist may mắn."
+            "Gõ hoặc ngâm âm chủ đạo ngày sinh (hoặc nghe âm cùng cao độ) như bài tập mở kênh — "
+            "không phải danh sách nhạc cầu may."
         ),
         "source": "balliett-philosophy-of-numbers Ch.V + Ch.XIX",
         "spiritual_birthday": balliett_spiritual_birthday_days(day),

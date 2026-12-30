@@ -494,7 +494,7 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
 def render_phu_uc_markdown(result: PhuUcResult) -> str:
     """Render PhuUcResult → markdown đầy đủ ánh sáng."""
     lines = [
-        f"## 🔆 Phù-Ức Route — {result.path_id}\n",
+        f"## 🔆 Lộ trình Phù–Ức — {result.path_id}\n",
         f"**Nhật chủ**: {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Cường độ**: **{result.strength_tag.upper()}**  ",
         f"**Áp lực trội**: {result.pressure_dominant}\n",
