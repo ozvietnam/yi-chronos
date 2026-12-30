@@ -58,10 +58,8 @@ def list_all_archetypes() -> list[dict]:
 
 
 if __name__ == "__main__":
-    # Test với anh — giờ Tý (anh sinh 23:30 giờ Tý)
-    # 23:00-23:14 = thượng; 23:15-23:44 = trung; 23:45-00:59 = hạ? (heuristic)
-    # 23:30 → trung tứ khắc
-    print("=== Test founder: giờ Tý trung ===")
+    # Mẫu kiểm thử tổng hợp — giờ Tý (khắc trung)
+    print("=== Test mẫu: giờ Tý trung ===")
     a = get_archetype("Tý", "trung")
     if a:
         print(f"Cung: {a.get('cung_name')}")

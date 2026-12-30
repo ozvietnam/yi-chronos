@@ -32,7 +32,7 @@
         "field": "self_party_pct",
         "value": 80
       },
-      "primary_statement_vi": "Chu kỳ 12 tháng/cung vận hành nối tiếp không đứt đoạn: mốc đổi trụ năm Bát Tự luôn bám giờ giao tiết Lập Xuân (2027-02-04 08:46 +07:00, tức 01:46 UTC / 09:46 +08:00 theo sxtwl jq=3 và đối chiếu DE440s 314,99979°→315,00049°), sớm hơn Mùng 1 Tết âm lịch Đinh Mùi (2027-02-06); xét cân bằng phải dùng đúng Nguyệt lệnh tiết khí.",
+      "primary_statement_vi": "Chu kỳ 12 tháng/cung vận hành nối tiếp không đứt đoạn: mốc đổi trụ năm Bát Tự luôn bám giờ giao tiết Lập Xuân (2027-02-04 08:46 +07:00, tức 01:46 UTC / 09:46 +08:00 theo lịch tiết khí và đối chiếu thiên văn DE440s 314,99979°→315,00049°), sớm hơn Mùng 1 Tết âm lịch Đinh Mùi (2027-02-06); xét cân bằng phải dùng đúng Nguyệt lệnh tiết khí.",
       "reversed_statement_vi": "Khi tỷ lệ phe mình đạt cực biên (>= 80%) quanh mốc chuyển tiết: giữ cảnh báo thận trọng — KHÔNG tự ý đổi dụng thần đã tính của máy chủ chỉ dựa trên điểm số một chiều; phải nêu song song hai cách đọc.",
       "why_root_vi": "Bám chu kỳ thiên văn tuần hoàn 12 cung / tiết khí (ROOT_CYCLE, DONG_DANG) và giữ ranh giới ADR-0042.",
       "replaces_legacy_atom_ids": [],

@@ -1064,9 +1064,9 @@ onBeforeUnmount(() => {
               <line x1="20" :y1="svgLineY.brow" x2="220" :y2="svgLineY.brow" class="svg-measure" />
               <line x1="20" :y1="svgLineY.nose" x2="220" :y2="svgLineY.nose" class="svg-measure" />
               <line x1="20" :y1="svgLineY.chin" x2="220" :y2="svgLineY.chin" class="svg-measure" />
-              <text x="2" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
-              <text x="2" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
-              <text x="2" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+              <text x="2" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
+              <text x="2" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
+              <text x="2" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" paint-order="stroke" stroke="var(--read-bg-soft, #16110d)" stroke-width="3" stroke-linejoin="round" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
               <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
               <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
                 <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />
