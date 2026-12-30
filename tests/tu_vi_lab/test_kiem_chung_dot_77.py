@@ -34,8 +34,15 @@ def test_dot77_json_invariants() -> None:
     wt = cs["weighted_tan_bien"]
     assert wt["min"] == -11.76 and wt["max"] == 53.38 and wt["mean"] == 23.4757
     assert wt["negative_count"] == 59328
+    assert wt["negative_pct"] == 11.4444
     assert wt["tat_ach_thien_di_mieu_charts"] == 217728
     assert wt["tat_ach_thien_di_mieu_pct"] == 42.0
+    assert wt["tat_ach_thien_di_mieu_star_hits"] == 294912
+
+    tv = cs["by_tv_index"]
+    assert tv["0"]["tan_bien"] == -3 and tv["0"]["toan_thu"] == 23 and tv["0"]["charts"] == 24192
+    assert tv["3"]["tan_bien"] == -4 and tv["3"]["toan_thu"] == 17 and tv["3"]["trung_chau"] == 25 and tv["3"]["charts"] == 51840
+    assert tv["8"]["tan_bien"] == 45 and tv["8"]["toan_thu"] == 39 and tv["8"]["toan_thu_scored"] == 12 and tv["8"]["charts"] == 38016
 
     q4 = d["q4_phu_thi_audit"]
     assert q4["total_lines"] == 786

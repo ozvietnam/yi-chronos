@@ -18,6 +18,8 @@ Thang điểm mặc định của `mieu_vuong_ham.json`: `miếu = +4`, `vượn
 | **`Trung Châu`** *(cùng thang)* | **`13`** | `39` | **`26,3667`** | `148.608` (`28,67%`) | **`304.128` (`58,67%`)** | `65.664` (`12,67%`) | **`0` (`0,0%`)** | **`0` (`0,0%`)** |
 | **`Toàn Thư`** *(cùng thang)* | **`16`** | `39` | **`26,6000`** | `152.064` (`29,33%`) | **`366.336` (`70,67%`)** | **`0` (`0,0%`)** | **`0` (`0,0%`)** | **`0` (`0,0%`)** |
 
+*(Tỉ lệ phần trăm trong bảng làm tròn `2` chữ số thập phân từ giá trị `4` chữ số trong JSON, nên tổng hàng `Trung Châu` là `100,01%` do làm tròn.)*
+
 ### Hệ quả cốt lõi
 1. **Lệch dương hệ thống (hiệu ứng "trên trung bình toàn phần"):**
    - Với bảng mặc định *Tân Biên*, **`64,0000%` (`331.776 / 518.400`)** lá nhận nhãn **`vượng` hoặc `rất vượng`**, trung bình **`+21,3933`** (cao hơn cả trung bình đều `12` cung `Tử Vi` là **`+20,50`** do phân phối phép chia Cục dồn về các vị trí điểm cao!). Nhãn `rất yếu` (`< −15`) **bất khả (`0 / 518.400`)**.
