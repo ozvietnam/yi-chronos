@@ -533,4 +533,28 @@ describe("NhanTuongPanel", () => {
     expect(proof.textContent).toContain("16/16");
     expect(proof.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
   });
+
+  it("hiển thị nhịp tiết khí Khí Sắc hiện hành trong Lộ trình tự rèn 7 ngày", async () => {
+    const mockWithTk = {
+      ...MOCK_REPORT,
+      portrait_synthesis: {
+        ...MOCK_REPORT.portrait_synthesis,
+        active_tiet_khi_khi_sac: {
+          term_vi: "Đông Chí",
+          season: "Đông",
+          dominant_element: "Thủy",
+          summary_vi: "Tiết Đông Chí (Đông, hành Thủy): sắc diện thuận mùa theo cổ thư là hắc tàng sinh sáng mới. Lắng tâm tĩnh tại.",
+        },
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => mockWithTk })));
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+    const line = host.querySelector(".nt-tiet-khi-line");
+    expect(line).not.toBeNull();
+    expect(line.textContent).toContain("Tiết Đông Chí");
+    expect(line.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
+  });
 });

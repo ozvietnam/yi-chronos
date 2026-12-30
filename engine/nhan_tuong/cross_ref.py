@@ -328,9 +328,20 @@ def build_portrait_synthesis(
             "Khai Xuân Dưỡng Thần (Băng Giám ch.1 & ch.7): đầu năm giữ lưng thẳng, giọng rõ chữ và chọn một thói quen tốt làm đều 7 ngày."
         )
 
+    from engine.nhan_tuong.tiet_khi_khi_sac import get_active_tiet_khi_khi_sac
+
+    active_tiet_khi = get_active_tiet_khi_khi_sac()
+
     return {
         "headline_vi": headline,
         "new_year_focus_vi": new_year_focus_vi,
+        "active_tiet_khi_khi_sac": {
+            "term_vi": active_tiet_khi["term_vi"],
+            "season": active_tiet_khi["season"],
+            "dominant_element": active_tiet_khi["dominant_element"],
+            "summary_vi": active_tiet_khi["summary_vi"],
+            "caution_vi": active_tiet_khi["caution_vi"],
+        },
         "four_layers": [
             {"layer": "Tâm", "subtitle_vi": "Nếp sống & kỷ luật", "summary_vi": tam_txt},
             {"layer": "Thần", "subtitle_vi": "Ánh mắt & độ định tĩnh", "summary_vi": than_txt},

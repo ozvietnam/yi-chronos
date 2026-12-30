@@ -413,3 +413,15 @@ def test_convergence_summary_distinguishes_profiles_below_barnum_threshold():
         jaccard = len(ta & tb) / len(ta | tb)
         assert jaccard < 0.45, f"Jaccard={jaccard:.3f} quá cao: {a!r} vs {b!r}"
 
+
+def test_portrait_synthesis_includes_active_tiet_khi_khi_sac():
+    rep = phan_tich_nhan_tuong(NhanTuongRequest())
+    tk = rep.portrait_synthesis.get("active_tiet_khi_khi_sac")
+    assert isinstance(tk, dict)
+    assert tk.get("term_vi") and tk.get("season") and tk.get("dominant_element")
+    summary = str(tk.get("summary_vi") or "")
+    assert tk["term_vi"] in summary
+    for bad in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "card-nt-"):
+        assert bad not in summary
+
+
