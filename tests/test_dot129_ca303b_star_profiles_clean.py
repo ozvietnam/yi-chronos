@@ -11,7 +11,7 @@ from engine.tu_vi.ngu_uan import sanitize_public_obj, sanitize_public_text
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
-    r"founder|source_quote|cross-ref|Iron\s*(?:Rule|#|\d{4}|chốt)|\bparadigm\b|\bengine\b|engine/|engine\.|data/|docs/|scratchpad/|CLAUDE\.md|GOAL-THU-THU|task whu\S+|wiki\.sqlite3|tuvibonba_ngu_uan\.json|kinh_duong\.json|CONFLICT MAPPING|conflict đa-nguồn|first_page|occurrences|\batoms?\b|atom_id|\bpredict\b|field mieu_ham|phải em suy diễn|suy đoán của em|suy diễn(?:\s+nhất quán)?\s+của em|em nêu\s+(?:cả hai|đúng)|Anh giao|WHERE sao_vi=|\blop=|đã grep|\bBash\b|\bverbatim\b|\bclaim\b|\bpassages\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
+    r"founder|source_quote|cross-ref|Iron\s*(?:Rule|#|\d{4}|chốt)|\bparadigm\b|\bengine\b|engine/|engine\.|data/|docs/|scratchpad/|CLAUDE\.md|GOAL-THU-THU|task\s+[a-z0-9]{6,}\b|result\.[a-z0-9_]+|wiki\.sqlite3|tuvibonba_ngu_uan\.json|kinh_duong\.json|CONFLICT MAPPING|conflict đa-nguồn|first_page|occurrences|\batoms?\b|atom_id|\bpredict\b|field mieu_ham|phải em suy diễn|suy đoán của em|suy diễn(?:\s+nhất quán)?\s+của em|em nêu\s+(?:cả hai|đúng)|Anh giao|WHERE sao_vi=|\blop=|đã grep|\bBash\b|\bverbatim\b|\bclaim\b|\bpassages\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
     re.I,
 )
 
@@ -40,6 +40,7 @@ def test_sanitize_public_text_strips_real_leak_templates() -> None:
         "Không phải em suy diễn — xem cross-ref engine ngu_hanh_nen và atomic_questions.",
         "sao_noi_dung_synth",
         "Xem wiki.sqlite3, tuvibonba_ngu_uan.json, docs/design/lo-trinh-nghien-cuu-tu-vi-ngu-uan.md dòng 43, founder_verified>=0, source_quote, atom_id=12, WHERE sao_vi='Tử Vi', lop=def, đã grep, không phải suy đoán của em, em nêu cả hai, Anh giao.",
+        "Lấy (task wxb3uwgct, result.portraits[0]), (task whu50klyl, result.tuvi), ([[GOAL-THU-THU]]), (GOAL-THU-THU), CLAUDE.md, (mẫu chuẩn scratchpad/phu_tinh_ngu_uan/kinh_duong.json), kinh_duong.json, đã founder duyệt, KHÔNG claim trích verbatim, passages có Thiên Phủ, conflict đa-nguồn hợp lệ.",
     ]
     for raw in samples:
         cleaned = sanitize_public_text(raw)

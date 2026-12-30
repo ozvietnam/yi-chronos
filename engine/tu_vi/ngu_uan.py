@@ -78,7 +78,7 @@ _PUBLIC_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     # Thẻ mục tiêu, mã tác vụ, tệp luật & nháp nội bộ
     (re.compile(r"\s*\(\s*(?:\[\[)?GOAL-[A-Z0-9-]+(?:\]\])?\s*\)", re.I), ""),
     (re.compile(r"(?:\[\[)?GOAL-[A-Z0-9-]+(?:\]\])?", re.I), ""),
-    (re.compile(r"\s*\(\s*task\s+[a-z0-9_]+(?:,\s*result\.[a-z0-9_]+)?\s*\)", re.I), ""),
+    (re.compile(r"\s*\(\s*task\s+[a-z0-9_]+(?:,\s*result(?:\.[a-z0-9_]+|\[\d+\])+)?\s*\)", re.I), ""),
     (re.compile(r"\bCLAUDE\.md\b", re.I), "quy ước biên soạn"),
     (re.compile(r"\s*\(\s*mẫu chuẩn\s+scratchpad/[^)]*\)", re.I), ""),
     (re.compile(r"(?<![/:a-zA-Z0-9_])scratchpad/[a-zA-Z0-9_/\.\-]+", re.I), "tư liệu sao liên quan"),
