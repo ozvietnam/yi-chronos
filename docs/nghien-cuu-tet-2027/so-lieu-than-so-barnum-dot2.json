@@ -1,0 +1,155 @@
+{
+  "campaign": "TET_2027_DOT_2_THAN_SO_BARNUM",
+  "license_scope": "PUBLIC-DOMAIN (Balliett & Cheiro 1897; chỉ dùng tư liệu hết hạn bản quyền trước 2026)",
+  "date_range": [
+    "1970-01-01",
+    "1979-12-31"
+  ],
+  "total_dates": 3652,
+  "life_path_distribution": {
+    "1": 406,
+    "2": 176,
+    "3": 406,
+    "4": 290,
+    "5": 406,
+    "6": 369,
+    "7": 404,
+    "8": 405,
+    "9": 405,
+    "11": 231,
+    "22": 117,
+    "33": 37
+  },
+  "master_number_11_22_33": {
+    "ok": true,
+    "hit_count": 385,
+    "sample_size": 3652,
+    "pct": 10.54,
+    "low": 9.59,
+    "high": 11.58
+  },
+  "karmic_debt_13_14_16_19": {
+    "ok": true,
+    "hit_count": 870,
+    "sample_size": 3652,
+    "pct": 23.82,
+    "low": 22.47,
+    "high": 25.23
+  },
+  "decoz_vs_shortcut_value_diverged": {
+    "ok": true,
+    "hit_count": 902,
+    "sample_size": 3652,
+    "pct": 24.7,
+    "low": 23.33,
+    "high": 26.12
+  },
+  "karmic_hidden_by_shortcut": {
+    "ok": true,
+    "hit_count": 791,
+    "sample_size": 3652,
+    "pct": 21.66,
+    "low": 20.35,
+    "high": 23.02
+  },
+  "synthetic_names_n": 120,
+  "pythagorean_vs_chaldean_expression_diverged": {
+    "ok": true,
+    "hit_count": 108,
+    "sample_size": 120,
+    "pct": 90.0,
+    "low": 83.33,
+    "high": 94.19
+  },
+  "decoz_per_part_vs_flat_name_diverged": {
+    "ok": true,
+    "hit_count": 13,
+    "sample_size": 120,
+    "pct": 10.83,
+    "low": 6.44,
+    "high": 17.66
+  },
+  "personal_year_2027_uniform_check": {
+    "1": 390,
+    "2": 400,
+    "3": 390,
+    "4": 410,
+    "5": 420,
+    "6": 412,
+    "7": 420,
+    "8": 400,
+    "9": 410
+  },
+  "reading_jaccard_barnum_9_dates": {
+    "sample_dates": [
+      "1990-01-08",
+      "1990-08-11",
+      "1990-01-01",
+      "1990-01-02",
+      "1990-01-03",
+      "1990-01-04",
+      "1990-01-05",
+      "1990-01-06",
+      "1990-01-07"
+    ],
+    "sample_life_paths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pairs": 36,
+    "mean": 0.9574,
+    "max": 1.0,
+    "string_values_only": {
+      "pairs": 36,
+      "mean": 0.9538,
+      "max": 1.0
+    },
+    "varied_names_string_values_only": {
+      "pairs": 36,
+      "mean": 0.7955,
+      "max": 0.9365
+    },
+    "per_key_string_values": {
+      "attitude": {
+        "pairs": 36,
+        "mean": 0.1343,
+        "max": 0.1719
+      },
+      "personal_year": {
+        "pairs": 36,
+        "mean": 0.1343,
+        "max": 0.1719
+      },
+      "bridges": {
+        "pairs": 36,
+        "mean": 0.5934,
+        "max": 1.0
+      },
+      "core": {
+        "pairs": 36,
+        "mean": 0.6543,
+        "max": 0.9123
+      },
+      "plain_summary": {
+        "pairs": 36,
+        "mean": 0.8289,
+        "max": 0.9299
+      },
+      "karmic_debts": {
+        "pairs": 36,
+        "mean": 1.0,
+        "max": 1.0
+      }
+    },
+    "warning_gt_0_65": true,
+    "root_cause_note_vi": "Khoá JSON không phải nguyên nhân chính (full JSON và string-values-only gần nhau). Độ trùng cao chủ yếu do: (1) tên cố định 'HO SO MAU' giữ nguyên karmic_lessons/hidden_passion/tên, (2) khối tĩnh paradigm_note/cycles_hint/karmic_debts, và (3) bag-of-words set Jaccard sụp khi các vai trò (life_path, attitude, personal_year, bridges) hoán vị cùng tập văn bản nguyên mẫu."
+  },
+  "epistemic_note_vi": "Đo thực nghiệm thuần toán (0-LLM, Zero-PII) kiểm tra tuyên bố hiếm gặp của Thần Số Học và độ bất đồng giữa công thức Decoz/shortcut cũng như hệ Pythagorean/Chaldean (TIER_A/TIER_C)."
+}

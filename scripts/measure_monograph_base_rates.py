@@ -1506,10 +1506,10 @@ def _build_tam_thuc_and_than_so_spaces() -> tuple[dict[str, Any], dict[str, tupl
     sp_ts = "SP_THAN_SO_365"
     metrics: dict[str, tuple[str, int, int, str]] = {
         "dln-thien-dia-ban-va-nguyet-tuong-gia-thoi": (sp_dln, dln_n // 12, dln_n, "Tỷ lệ 1 Nguyệt Tướng (60/720 khóa) trên toàn không gian"),
-        "dln-tu-khoa-va-quan-he-chu-khach": (sp_dln, int(tm.get("tặc_khắc", tm.get("tac_khac", 0)) or 0), dln_n, "Tỷ lệ khóa thuộc Tông Môn Tặc Khắc"),
+        "dln-tu-khoa-va-quan-he-chu-khach": (sp_dln, int(tm.get("Tặc Khắc (Trọng Thẩm)", 0) or 0) + int(tm.get("Tặc Khắc (Nguyên Thủ)", 0) or 0), dln_n, "Tỷ lệ khóa thuộc Tông Môn Tặc Khắc (Trọng Thẩm + Nguyên Thủ)"),
         "dln-tam-truyen-va-phat-dung": (sp_dln, dln_n - int(dln["phuc_ngam_count"]) - int(dln["phan_ngam_count"]), dln_n, "Tỷ lệ khóa vận động chuẩn (không Phục/Phản ngâm)"),
-        "dln-cuu-tong-mon-tac-ke-va-ti-dung": (sp_dln, int(tm.get("tỷ_dụng", tm.get("ty_dung", 0)) or 0) + int(tm.get("thiệp_hại", tm.get("thiep_hai", 0)) or 0), dln_n, "Tỷ lệ khóa rơi vào Tỷ Dụng hoặc Thiệp Hại"),
-        "dln-dao-khac-mao-tinh-va-biet-trach": (sp_dln, int(tm.get("dao_khắc", tm.get("dao_khac", 0)) or 0) + int(tm.get("mão_tinh", tm.get("mao_tinh", 0)) or 0) + int(tm.get("biệt_trách", tm.get("biet_trach", 0)) or 0), dln_n, "Tỷ lệ khóa Dao Khắc / Mão Tinh / Biệt Trách"),
+        "dln-cuu-tong-mon-tac-ke-va-ti-dung": (sp_dln, int(tm.get("Tỷ Dụng", 0) or 0) + int(tm.get("Thiệp Hại", 0) or 0), dln_n, "Tỷ lệ khóa rơi vào Tỷ Dụng hoặc Thiệp Hại"),
+        "dln-dao-khac-mao-tinh-va-biet-trach": (sp_dln, int(tm.get("Dao Khắc", 0) or 0) + int(tm.get("Mão Tinh", 0) or 0) + int(tm.get("Biệt Trách", 0) or 0), dln_n, "Tỷ lệ khóa Dao Khắc / Mão Tinh / Biệt Trách"),
         "dln-phuc-ngam-va-phan-ngam": (sp_dln, int(dln["phuc_ngam_count"]) + int(dln["phan_ngam_count"]), dln_n, "Tổng tỷ lệ Phục Ngâm và Phản Ngâm trên 720 khóa"),
         "dln-thap-nhi-thien-tuong-va-quy-nhan": (sp_dln, int(dln["phuc_ngam_count"]), dln_n, "Tỷ lệ khóa Phục Ngâm (12 chi trùng vị)"),
         "dln-luan-doan-ranh-gioi-va-ung-ky": (sp_dln, int(dln["phan_ngam_count"]), dln_n, "Tỷ lệ khóa Phản Ngâm (đối xung 180°)"),
