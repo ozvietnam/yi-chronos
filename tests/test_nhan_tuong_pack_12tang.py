@@ -45,6 +45,31 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
             for bad in ("t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-"):
                 assert bad not in val, f"{m['slug']}.{field} còn lọt {bad!r}"
 
+    # Quét đệ quy mọi trường văn bản hiển thị của cả gói (trừ khóa cấu trúc/URN/giấy phép SPDX)
+    skip_keys = {
+        "source_license_spdx", "primary_source_url", "cts_urn", "source_urn",
+        "slug", "card_id", "claim_id", "from_claim_id", "to_claim_id",
+        "monograph_slug", "pack_id", "work_package_id", "axis_id",
+        "root_principle_id", "root_relation", "school", "kind", "epistemic_tier",
+        "khi_vector", "relation", "operator", "rhetoric_operators", "schema_type",
+        "field", "op", "status", "id", "claim_type", "when_ast", "unless_reversal_ast",
+    }
+
+    def _walk_prose(obj, key=None, path="$"):
+        if key in skip_keys:
+            return
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                _walk_prose(v, k, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, x in enumerate(obj):
+                _walk_prose(x, key, f"{path}[{i}]")
+        elif isinstance(obj, str):
+            for bad in ("t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN"):
+                assert bad not in obj, f"{path} còn lọt {bad!r}: {obj[:80]!r}"
+
+    _walk_prose(data)
+
 
 def test_hai_bo_sach_phuc_dung_day_du():
     for folder in ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "nhan-tuong-tay-phuong-cheiro-galton"):

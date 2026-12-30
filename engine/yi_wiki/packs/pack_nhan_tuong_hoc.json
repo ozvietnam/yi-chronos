@@ -23,7 +23,7 @@
       ],
       "source_quote_zh": "脫穀為糠，其髓斯存，神之謂也。山騫不崩，惟石為鎮，骨之謂也。一身精神，具乎兩目；一身骨相，具乎面部。",
       "summary_vi": "Chương mở đầu Băng Giám dùng hình ảnh lõi hạt và đá núi để tách Thần (tinh thần qua đôi mắt) với Cốt (độ vững của khung). Luôn đọc theo thứ bậc Hình < Khí < Thần < Tâm và tuyệt đối không lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930, 冰鑑 — 簡熙堯校本; Wikisource ghi tác giả 羅祖真人, bản lưu hành thường quy về Tăng Quốc Phiên). Đọc tham chiếu, không gán sang hèn cố định.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930, 冰鑑 — 簡熙堯校本; Wikisource ghi tác giả 羅祖真人, bản lưu hành thường quy về Tăng Quốc Phiên). Đọc tham chiếu, không gán sang hèn cố định.",
       "author_context": {
         "era_vi": "Thời Thanh (bản hiệu đính Dân Quốc)",
         "authors_vi": "Băng Giám (khuyết danh/La Tổ Chân Nhân · thường quy về Tăng Quốc Phiên)",
@@ -90,13 +90,13 @@
           "from_claim_id": "clm-nt-bg-c1-than-cot-e",
           "to_claim_id": "clm-nt-bg-c1-than-cot-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c1-than-cot-r",
           "to_claim_id": "clm-nt-bg-c1-than-cot-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -136,7 +136,7 @@
         "structural_mappings": [
           {
             "ancient": "一身精神，具乎兩目",
-            "modern": "Đánh giá sự tập trung/tỉnh táo ở hiện trường t_now"
+            "modern": "Đánh giá sự tập trung/tỉnh táo ở hiện tại"
           }
         ]
       },
@@ -160,7 +160,7 @@
       ],
       "source_quote_zh": "既識神骨，當辨剛柔。剛柔即五行生剋之數，名曰先天種子。不足用補，有餘用洩，消息直與命通，此其皎然易見。",
       "summary_vi": "Chương 2 quy khí chất về cặp đối cực Cương–Nhu: thiếu thì bồi, dư thì tiết (đồng dạng với lý điều hòa trong Hình < Khí < Thần < Tâm). Không phán định mệnh cố định hay lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Chỉ dùng khung bổ–tiết khí chất để tự điều chỉnh thói quen, bỏ cách gán tuổi chết cổ văn.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Chỉ dùng khung bổ–tiết khí chất để tự điều chỉnh thói quen, bỏ cách gán tuổi chết cổ văn.",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
@@ -227,13 +227,13 @@
           "from_claim_id": "clm-nt-bg-c2-cuong-nhu-e",
           "to_claim_id": "clm-nt-bg-c2-cuong-nhu-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c2-cuong-nhu-r",
           "to_claim_id": "clm-nt-bg-c2-cuong-nhu-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -293,7 +293,7 @@
       ],
       "source_quote_zh": "容貴整，整非整齊之謂。短不豕蹲，長不茅立，肥不熊餐，瘦不鵲寒，所謂整也。",
       "summary_vi": "Chữ 'Chỉnh' (整) trong Băng Giám không đòi đẹp mẫu hay cân đối máy móc mà nhấn mạnh dáng dấp gọn gàng, tự trọng, phù hợp thể trạng — chống kỳ thị vóc dáng (Hình < Khí < Thần < Tâm, không lưu dữ liệu sinh trắc cá nhân).",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Đọc như bài học tác phong đĩnh đạc, không đánh giá giá trị con người qua cao thấp mập gầy.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Đọc như bài học tác phong đĩnh đạc, không đánh giá giá trị con người qua cao thấp mập gầy.",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
@@ -360,13 +360,13 @@
           "from_claim_id": "clm-nt-bg-c3-dung-mao-e",
           "to_claim_id": "clm-nt-bg-c3-dung-mao-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c3-dung-mao-r",
           "to_claim_id": "clm-nt-bg-c3-dung-mao-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -421,7 +421,7 @@
       ],
       "source_quote_zh": "弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器；反此，敗類也。",
       "summary_vi": "Băng Giám phân biệt 4 phong cách ứng xử (nhược, cuồng, sơ lãn, chu toàn) và khẳng định kiểu nào cũng tốt nếu giữ được sự chân thành, lành mạnh. Luôn giữ Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Phân biệt rõ hằng thái dài hạn và thời thái nhất thời (三者不必定人終身).",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Phân biệt rõ hằng thái dài hạn và thời thái nhất thời (三者不必定人終身).",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
@@ -439,7 +439,7 @@
           "han_co": "時態",
           "han_thuong": "一時情緒反應",
           "viet_han_viet": "Thời thái",
-          "viet_giai_nghia": "Phản ứng thoáng qua do bối cảnh hoặc mệt mỏi tại t_now."
+          "viet_giai_nghia": "Phản ứng thoáng qua do bối cảnh hoặc mệt mỏi ở hiện tại."
         }
       ],
       "rhetoric_unpacking": [
@@ -488,13 +488,13 @@
           "from_claim_id": "clm-nt-bg-c4-tinh-thai-e",
           "to_claim_id": "clm-nt-bg-c4-tinh-thai-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c4-tinh-thai-r",
           "to_claim_id": "clm-nt-bg-c4-tinh-thai-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -529,7 +529,7 @@
         "structural_mappings": [
           {
             "ancient": "恒態 vs 時態",
-            "modern": "Hành vi dài hạn vs biểu cảm nhất thời t_now"
+            "modern": "Hành vi dài hạn vs biểu cảm nhất thời hiện tại"
           }
         ]
       },
@@ -553,7 +553,7 @@
       ],
       "source_quote_zh": "然而，紫面無眉自貴，暴腮缺鬚亦榮。郭令公半部不全，霍剽姚一副寡臉。此等間逢。",
       "summary_vi": "Ngay trong chương bàn về mày và râu, Băng Giám tự dẫn ngoại lệ Quách Tử Nghi, Hoắc Khứ Bệnh để bác bỏ lối áp công thức cứng lên ngoại hình — khóa chặt Hình < Khí < Thần < Tâm và cấm lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Chỉ đọc như tư liệu lịch sử và bằng chứng tự phản biện của cổ nhân.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Chỉ đọc như tư liệu lịch sử và bằng chứng tự phản biện của cổ nhân.",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
@@ -620,13 +620,13 @@
           "from_claim_id": "clm-nt-bg-c5-tu-mi-e",
           "to_claim_id": "clm-nt-bg-c5-tu-mi-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c5-tu-mi-r",
           "to_claim_id": "clm-nt-bg-c5-tu-mi-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -686,11 +686,11 @@
       ],
       "source_quote_zh": "聲與音不同。聲主張，尋發處見；音主斂，尋歇處見。辨聲之法，必辨喜怒哀樂。",
       "summary_vi": "Kênh (d) Thanh âm trong Viện Nhân Tướng Thực Chứng dựa trên Băng Giám ch.6: phân biệt lực phát (Thanh) và độ lắng/dư âm (Âm), nghe trong cả 4 cảm xúc — giữ nguyên Hình < Khí < Thần < Tâm, không lưu bản ghi giọng nói cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Không thu thập hay nhận dạng sinh trắc giọng nói (voiceprint dữ liệu cá nhân).",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Không thu thập hay nhận dạng sinh trắc giọng nói (voiceprint dữ liệu cá nhân).",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
-        "foundational_axioms_vi": "Lời nói và nhịp hơi thở phản ánh trực tiếp trạng thái nội tâm tại hiện trường t_now.",
+        "foundational_axioms_vi": "Lời nói và nhịp hơi thở phản ánh trực tiếp trạng thái nội tâm tại hiện tại.",
         "polemical_target_vi": "Lối chỉ nghe âm lượng to mà lầm tưởng là khí lực vững vàng."
       },
       "lexicon_4col": [
@@ -753,13 +753,13 @@
           "from_claim_id": "clm-nt-bg-c6-thanh-am-e",
           "to_claim_id": "clm-nt-bg-c6-thanh-am-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c6-thanh-am-r",
           "to_claim_id": "clm-nt-bg-c6-thanh-am-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -795,7 +795,7 @@
         "structural_mappings": [
           {
             "ancient": "尋發處見 / 尋歇處見",
-            "modern": "Độ đều hơi thở & nhịp kết câu tại t_now"
+            "modern": "Độ đều hơi thở & nhịp kết câu ở hiện tại"
           }
         ]
       },
@@ -819,7 +819,7 @@
       ],
       "source_quote_zh": "有終身之氣色，少淡、長明、壯艷、老素是也。有一年之氣色，春青、夏紅、秋黃、冬白是也。有一月之氣色，朔後森發，望後隱躍是也。有一日之氣色，早透、晝滿、晚停、暮靜是也。",
       "summary_vi": "Băng Giám mô tả Khí Sắc như biến số động theo 4 nhịp (đời người, năm, tháng, ngày) — luôn loại trừ ánh sáng và giấc ngủ trước khi diễn giải. Khóa chặt Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2604930). Không dùng sắc mặt thay cho khám y khoa hay chẩn đoán bệnh.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2604930). Không dùng sắc mặt thay cho khám y khoa hay chẩn đoán bệnh.",
       "author_context": {
         "era_vi": "Thời Thanh",
         "authors_vi": "Băng Giám",
@@ -886,13 +886,13 @@
           "from_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-e",
           "to_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-r",
           "to_claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -913,7 +913,7 @@
             "role": "sóc→vọng"
           },
           {
-            "label_vi": "Ngày (t_now)",
+            "label_vi": "Ngày (hiện tại)",
             "role": "tảo→trú→vãn→mộ"
           }
         ],
@@ -927,7 +927,7 @@
         "structural_mappings": [
           {
             "ancient": "氣色如運",
-            "modern": "Kiểm soát ánh sáng, giấc ngủ và căng thẳng tại t_now"
+            "modern": "Kiểm soát ánh sáng, giấc ngủ và căng thẳng ở hiện tại"
           }
         ]
       },
@@ -951,7 +951,7 @@
       ],
       "source_quote_zh": "举止不失其常，非贵亦须大富，寿可知矣； 喜怒不形于色，成名还立大功，奸亦有之。",
       "summary_vi": "Tâm Tướng Thiên phân tách rất tỉnh táo: điềm tĩnh giữ nếp sống (bền vững) khác với giấu cảm xúc vụ lợi (có thể rơi vào gian xảo). Gắn chặt Hình < Khí < Thần < Tâm, không lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=207991, 心相篇). Bản kết thúc bằng câu nhắc cải thiện qua hành vi: 知其善而守之 / 知其恶而弗为.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=207991, 心相篇). Bản kết thúc bằng câu nhắc cải thiện qua hành vi: 知其善而守之 / 知其恶而弗为.",
       "author_context": {
         "era_vi": "Tương truyền Bắc Tống",
         "authors_vi": "Tương truyền Trần Đoàn (Hy Di tiên sinh)",
@@ -1018,13 +1018,13 @@
           "from_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-e",
           "to_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-r",
           "to_claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -1084,7 +1084,7 @@
       ],
       "source_quote_zh": "故長短、小大、善惡、形相，非吉凶也。古之人無有也，學者不道也。",
       "summary_vi": "Tuân Tử dẫn đối chứng Kiệt–Trụ đẹp mã mà mất nước, còn nhiều bậc hiền triết ngoại hình khác biệt để dứt khoát bác bỏ phân biệt ngoại hình — nền tảng đạo đức Hình < Khí < Thần < Tâm (không lưu dữ liệu sinh trắc cá nhân).",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=382201, 荀子/非相篇第五). Dùng làm rào chắn chống kỳ thị vóc dáng bẩm sinh.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=382201, 荀子/非相篇第五). Dùng làm rào chắn chống kỳ thị vóc dáng bẩm sinh.",
       "author_context": {
         "era_vi": "Chiến Quốc",
         "authors_vi": "Tuân Huống (Tuân Tử)",
@@ -1151,13 +1151,13 @@
           "from_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-e",
           "to_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-r",
           "to_claim_id": "clm-nt-xunzi-co-thanh-hinh-di-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -1208,7 +1208,7 @@
       ],
       "source_quote_zh": "指節欲其纖直，腕頭欲其圓勁。厚而密者，謀必有得；薄而疏者，心多不稱。",
       "summary_vi": "Quyển Hạ Nhân Luân Đại Thống Phú ghi nhận cách cổ nhân quan sát khớp ngón tay, độ ấm mềm và sự tương phối thanh âm–thân hình; trong Viện Nhân Tướng Thực Chứng luôn xếp sau Hình < Khí < Thần < Tâm, không gán sang hèn cố định và cấm lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org (rev=2514842, 人倫大統賦/卷下, 張行簡 biên, 薛延年 chú). Đối chiếu với cảnh báo thực chứng Galton 1892.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên zh.wikisource.org (rev=2514842, 人倫大統賦/卷下, 張行簡 biên, 薛延年 chú). Đối chiếu với cảnh báo thực chứng Galton 1892.",
       "author_context": {
         "era_vi": "Thời Kim – Nguyên",
         "authors_vi": "Trương Hành Giản (tác) · Tiết Diên Niên (chú)",
@@ -1275,13 +1275,13 @@
           "from_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-e",
           "to_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-r",
           "to_claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -1341,7 +1341,7 @@
       ],
       "source_quote_zh": "the twin sciences of cheirognomy and cheiromancy. The first deals with the shape of the hand and fingers, and relates to the hereditary influence of character and disposition ; and the second to the lines and markings of the palm, to the events of past, present, and future.",
       "summary_vi": "Tác phẩm kinh điển phương Tây của Cheiro (bản đầu 1894; bản quét không hạn chế 1900 trên Internet Archive) tách rõ nghiên cứu dáng tay (Cheirognomy) với đường chỉ tay (Cheiromancy: Tâm/Trí/Sinh đạo). Viện Nhân Tướng Thực Chứng khóa thứ bậc Hình < Khí < Thần < Tâm, không lưu ảnh bàn tay cá nhân và KHÔNG dùng chỉ tay đoán tuổi thọ.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên archive.org (cheiroslanguageo00hamo, ấn bản 1900, access-restricted=None). Đọc đối chiếu trực tiếp với cảnh báo Galton 1892 và Hönekopp & Watson 2010.",
       "author_context": {
         "era_vi": "Cuối thế kỷ XIX (1894 / 1900)",
         "authors_vi": "Cheiro (Count Louis Hamon, 1866–1936)",
@@ -1408,13 +1408,13 @@
           "from_claim_id": "clm-nt-cheiro-language-of-hand-e",
           "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-cheiro-language-of-hand-r",
           "to_claim_id": "clm-nt-cheiro-language-of-hand-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
@@ -1474,7 +1474,7 @@
       ],
       "source_quote_zh": "No indications of temperament, character, or ability are to be found in finger marks, so far as I have been able to discover.",
       "summary_vi": "Tác phẩm nền móng sinh trắc học của Galton (1892, Project Gutenberg #36979) thiết lập 3 họ vân tay chuẩn: Arch (6,5%), Loop (67,5%), Whorl (26,0%) trên N=5.000 ngón — ĐỒNG THỜI bác bỏ rõ ràng mọi suy diễn khí chất/vận mệnh từ vân tay. Tuân thủ nghiêm Hình < Khí < Thần < Tâm và không lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "HTTP 200 PUBLIC-DOMAIN trên gutenberg.org/ebooks/36979 (ấn bản 1892, Macmillan). Bậc TIER_B_MEASURED_CORPUS cho số liệu phân bố 5.000 ngón.",
+      "source_note_vi": "HTTP 200 tư liệu công cộng trên gutenberg.org/ebooks/36979 (ấn bản 1892, Macmillan). Bậc TIER_B_MEASURED_CORPUS cho số liệu phân bố 5.000 ngón.",
       "author_context": {
         "era_vi": "1892 (Anh quốc)",
         "authors_vi": "Sir Francis Galton",
@@ -1538,7 +1538,7 @@
           "claim_id": "clm-nt-galton-finger-prints-1892-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu PII.",
+          "statement_vi": "Khi dùng bảng chọn 10 ngón, hệ thống chỉ hiển thị phân bố A/L/W so với chuẩn Galton 6,5% / 67,5% / 26,0% và giữ cảnh báo không lưu dữ liệu cá nhân.",
           "epistemic_tier": "TIER_B_MEASURED_CORPUS"
         }
       ],
@@ -1547,13 +1547,13 @@
           "from_claim_id": "clm-nt-galton-finger-prints-1892-e",
           "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
           "relation": "SUPPORTS",
-          "rationale_vi": "Đối chiếu nguyên văn PUBLIC-DOMAIN đã kiểm HTTP 200."
+          "rationale_vi": "Đối chiếu nguyên văn tư liệu công cộng đã kiểm HTTP 200."
         },
         {
           "from_claim_id": "clm-nt-galton-finger-prints-1892-r",
           "to_claim_id": "clm-nt-galton-finger-prints-1892-c",
           "relation": "REVERSES_UNDER",
-          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện hiện trường t_now."
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện quan sát hiện tại."
         }
       ],
       "image_schema": {
