@@ -359,7 +359,7 @@
       "radical": "口",
       "etymologySource": "Thuyết Văn Giải Tự (口部 · quyển 02)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/02",
-      "ancientCoreSenseVi": "Lệnh/điều kiện khởi tạo ban đầu (t_0) đặt ra biên độ và ràng buộc nền.",
+      "ancientCoreSenseVi": "Lệnh/điều kiện khởi tạo lúc mở gốc đặt ra biên độ và ràng buộc nền.",
       "eraOrSchoolShifts": [
         "Bát Tự/Tử Vi: cấu trúc gốc lúc sinh",
         "Tiên Tần: thiên mệnh/sứ mệnh đạo đức"
@@ -3098,12 +3098,12 @@
       "radical": "心",
       "etymologySource": "Khang Hi Tự Điển (心部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Hướng đi bền vững do lòng đã chọn định; động lực giúp người vượt giới hạn t_0.",
+      "ancientCoreSenseVi": "Hướng đi bền vững do lòng đã chọn định; động lực giúp người vượt giới hạn ban đầu.",
       "eraOrSchoolShifts": [
         "Đông Y: ngũ chí",
         "Chu Dịch: lập chí"
       ],
-      "modernFalseFriendVi": "Chí là lựa chọn chủ động tại t_now, không có sẵn trên ảnh khuôn mặt.",
+      "modernFalseFriendVi": "Chí là lựa chọn chủ động ở hiện tại, không có sẵn trên ảnh khuôn mặt.",
       "schools": [
         "nhan_tuong_hoc",
         "dong_y_van_khi",
@@ -3183,7 +3183,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/10",
       "ancientCoreSenseVi": "Gốc vẽ hình con gấu khỏe, mượn âm chỉ năng lực gánh vác và khả năng làm được.",
       "eraOrSchoolShifts": [
-        "Mọi trường phái: thực năng tại t_now",
+        "Mọi trường phái: năng lực thực tế ở hiện tại",
         "Nhân Tướng: hành vi thực"
       ],
       "modernFalseFriendVi": "Không lẫn 'năng lực' với 'tướng mạo bề ngoài'; phải đo bằng việc làm thật.",
@@ -6182,7 +6182,7 @@
       "radical": "日",
       "etymologySource": "Thuyết Văn Giải Tự (日部 · quyển 07)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/07",
-      "ancientCoreSenseVi": "Nhịp mặt trời mọc lặn chia mùa; trục thời gian (t_0 / t_query / t_now).",
+      "ancientCoreSenseVi": "Nhịp mặt trời mọc lặn chia mùa; trục thời gian (lúc khởi gốc / khi đặt câu hỏi / hiện tại).",
       "eraOrSchoolShifts": [
         "Chu Dịch: thời trung",
         "Kỳ Môn: thời bàn"
@@ -6304,7 +6304,7 @@
       "radical": "卜",
       "etymologySource": "Thuyết Văn Giải Tự (卜部 · quyển 03)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/03",
-      "ancientCoreSenseVi": "Hình vết rạn dọc–chéo trên mai rùa cổ; biểu trưng câu hỏi tại t_query.",
+      "ancientCoreSenseVi": "Hình vết rạn dọc–chéo trên mai rùa cổ; biểu trưng câu hỏi khi gieo quẻ.",
       "eraOrSchoolShifts": [
         "Lục Hào: Tăng San Bốc Dịch"
       ],
@@ -6445,7 +6445,7 @@
       "radical": "女",
       "etymologySource": "Thuyết Văn Giải Tự (女部 · quyển 12)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/12",
-      "ancientCoreSenseVi": "Khởi điểm ban đầu mở ra cả chuỗi; gắn với mốc t_0 và quẻ Bản.",
+      "ancientCoreSenseVi": "Khởi điểm ban đầu mở ra cả chuỗi; gắn với mốc khởi gốc và quẻ Bản.",
       "eraOrSchoolShifts": [
         "Hoàng Cực: nguyên thủy",
         "Lục Hào: Sơ hào"
@@ -6739,7 +6739,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/08",
       "ancientCoreSenseVi": "Gốc vẽ bộ áo lông ấm, mượn âm chỉ sự tìm tòi hướng về mục tiêu (Giả tá).",
       "eraOrSchoolShifts": [
-        "Mọi trường phái: sở cầu tại t_query"
+        "Mọi trường phái: điều mong cầu khi hỏi việc"
       ],
       "modernFalseFriendVi": "Tránh chiết tự thô vào chữ Giả tá khi tra sách cổ.",
       "schools": [
@@ -12145,7 +12145,7 @@
       "eraOrSchoolShifts": [
         "Nhân Tướng: ngữ khí/tốc độ nói"
       ],
-      "modernFalseFriendVi": "Phản ánh tư duy lúc t_now.",
+      "modernFalseFriendVi": "Phản ánh tư duy ở hiện tại.",
       "schools": [
         "nhan_tuong_hoc"
       ],
@@ -12181,7 +12181,7 @@
       "eraOrSchoolShifts": [
         "Nhân Tướng: động thái tiếu"
       ],
-      "modernFalseFriendVi": "Đọc ở biểu cảm tự nhiên tại t_now.",
+      "modernFalseFriendVi": "Đọc ở biểu cảm tự nhiên ở hiện tại.",
       "schools": [
         "nhan_tuong_hoc"
       ],
@@ -12314,7 +12314,7 @@
         "Nhân Tướng: khí sắc",
         "Đông Y: ngũ sắc"
       ],
-      "modernFalseFriendVi": "Sắc đổi từng giờ/ngày (t_now), không cố định.",
+      "modernFalseFriendVi": "Sắc đổi từng giờ/ngày (ở hiện tại), không cố định.",
       "schools": [
         "nhan_tuong_hoc",
         "dong_y_van_khi"
@@ -18020,7 +18020,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Thời điểm đang diễn ra tại đây.",
       "eraOrSchoolShifts": [
-        "Hiện trường t_now: đối chiếu cổ–kim"
+        "Bối cảnh hiện tại: đối chiếu cổ–kim"
       ],
       "modernFalseFriendVi": "Khác chữ 金 (hành Kim).",
       "schools": [
@@ -18331,7 +18331,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Mở miệng đặt câu hỏi đúng.",
       "eraOrSchoolShifts": [
-        "Chiêm sự: hỏi việc (t_query)"
+        "Chiêm sự: hỏi việc (lúc chiêm)"
       ],
       "modernFalseFriendVi": "Câu hỏi rõ mới rút đúng Loại Thần.",
       "schools": [
@@ -23966,7 +23966,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Trao đổi buôn bán hai chiều.",
       "eraOrSchoolShifts": [
-        "Kinh tế XNK: mậu dịch quốc tế"
+        "Kinh tế thương mại: mậu dịch quốc tế"
       ],
       "modernFalseFriendVi": "Lợi ích bền vững từ giao thương minh bạch.",
       "schools": [
@@ -25524,7 +25524,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Vùng biển rộng lớn sâu thẳm.",
       "eraOrSchoolShifts": [
-        "Giao thương XNK: đại dương vận tải biển"
+        "Giao thương hàng hải: đại dương vận tải biển"
       ],
       "modernFalseFriendVi": "Khác chữ 陽 (mặt trời/dương) và 羊 (dê).",
       "schools": [
@@ -27579,7 +27579,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Khoản lúa đóng góp công ích xã hội.",
       "eraOrSchoolShifts": [
-        "Kinh tế XNK: quản trị thuế chính xác hợp pháp"
+        "Kinh tế tài chính: quản trị thuế chính xác hợp pháp"
       ],
       "modernFalseFriendVi": "Lĩnh vực cốt lõi thực tế.",
       "schools": [
