@@ -14,6 +14,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 1 · Thần Cốt (Ánh mắt & bản lĩnh)
 - **Nguyên đề:** `神骨章第一` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
+**Dẫn đọc & Dịch ý tiếng Việt:** *Băng Giám* mở đầu bằng ví von nổi tiếng: **đập bỏ vỏ trấu mới lộ hạt gạo (*Thần*); núi sụt mà đá vẫn trấn giữ (*Cốt*)**. Toàn thân tinh thần tụ ở đôi mắt; để phân biệt chính – tà phải xem **lúc tĩnh và lúc động** (*tĩnh như ngậm ngọc, động như nước tràn*), và xem kỹ chỗ **tiếp nối việc chưa xong** (*thoát lược* — sự phóng khoáng ở việc lớn) lẫn **đường kim mũi chỉ ở việc đã xong** (*châm tuyến* — sự chu đáo không làm ẩu). Cuối thiên mô tả 9 điểm nổi khung xương đầu – mặt (*cửu khởi*), đọc hiện đại chỉ xem như lịch sử mỹ thuật quan sát.
+
+**Lưu ý đọc phản biện cổ văn:** Câu gắn gò má với tử tức hay sống mũi với thọ yểu là quan niệm xưa; bản đọc giữ nguyên để tra cứu và không áp đặt lên bất kỳ ai.
+
 > 語云：脫穀為糠，其髓斯存，神之謂也。山騫不崩，惟石為鎮，骨之謂也。一身精神，具乎兩目；一身骨相，具乎面部。他家兼論形骸，文人先觀神骨，開門見山，此為第一。
 
 > 相家論神，有清濁之辨。清濁易辨，邪正難辨。欲辨邪正，先觀動靜。靜若含珠，動若水發；靜若無人，動若赴敵。此為澄清到底。靜若螢光，動若流水，尖巧喜淫；靜若半睡，動若鹿駭，別才而深思；一為敗器，一為隱流。均之。託跡二清，不可不辨。
@@ -37,6 +41,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 2 · Cương Nhu (Bổ thiếu, tiết dư)
 - **Nguyên đề:** `剛柔章第二` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
+**Dẫn đọc & Dịch ý tiếng Việt:** Sau *Thần Cốt* là cân bằng **Cương – Nhu**: cái thiếu cần chủ động bồi đắp (*bất túc dụng bổ*), cái thừa cần biết tiết chế (*hữu dư dụng tiết*). Điểm tinh tế nhất nằm ở đoạn *nội cương nhu*: quan sát ba cặp phản ứng tâm lý (**mừng – giận**, **ẩn – lộ**, **nông – sâu**). Tác giả nhắc rằng người chỉ bộc trực mà thiếu chu toàn dễ bỏ dở giữa chừng; người sắc sảo nếu giữ lòng rộng rãi mới đi được đường dài.
+
+**Lưu ý đọc phản biện cổ văn:** Câu *“hỏa hình đới kim thì ba mươi chết”* là lối nói tượng trưng cực đoan của cổ học ngũ hành, tuyệt đối không phải dự đoán tuổi thọ.
+
 > 既識神骨，當辨剛柔。剛柔即五行生剋之數，名曰先天種子。不足用補，有餘用洩，消息直與命通，此其皎然易見。五行有合法。木合火，水合木，此順而合。順者多富，即貴亦在浮沉之間。金與火仇，有時合火，推之水土皆然，此逆而合。逆者其貴非常。然所謂逆合者，金形帶火則然，火形帶金則三十死矣；水形帶土則然，土形帶水則孤寒老矣；木形帶金則然，金形帶木則刀劍隨身矣。此外牽合，俱是雜格，不入文人正論。
 
 > 五行為外剛柔，內剛柔則喜怒、伏跳、深淺者是。喜高怒重，過目輒忘，近粗。伏亦不伉，跳亦不揚，近蠢。初念甚淺，轉念甚深，近奸。內奸者，功名可期。粗蠢各半者，勝人以壽。純奸能豁達者，其人終成。純粗無周密者，半途必棄。觀人所忽，十得八九矣。
@@ -53,6 +61,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 
 ### Chương 3 · Dung Mạo (Chữ Chỉnh tự trọng)
 - **Nguyên đề:** `容貌章第三` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Thiên *Dung Mạo* đưa ra chuẩn thẩm mỹ rất nhân văn: **“Dung quý chỉnh” — cái quý nằm ở sự hài hòa, không nằm ở khuôn mẫu đồng loạt**. Nguyên văn viết rõ: *thấp mà không khom co, cao mà không gồng cứng, đậm mà không nặng nề, gầy mà không co ro*. Đó là thần thái tự trọng phù hợp với riêng từng tạng người.
+
+**Gợi ý tự quán sát thực tế:** Đứng thẳng tự nhiên, thả lỏng vai và giữ trang phục gọn gàng nâng hẳn phong thái giao tiếp bất kể chiều cao hay vóc dáng.
 
 > 容以七尺為期，貌合兩儀而論。背腹手足，實接五方；耳目口鼻，全通四氣。相顧相稱則福生，如肖如湊，則林林總總不足論也。
 
@@ -74,6 +86,8 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 4 · Tình Thái (Hằng thái & Thời thái)
 - **Nguyên đề:** `情態章第四` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
+**Dẫn đọc & Dịch ý tiếng Việt:** Thiên này đưa ra cặp khái niệm giá trị nhất cho thực chứng hiện đại: **Hằng thái** (nếp ứng xử bền vững lâu dài) đối lập **Thời thái** (phản ứng nhất thời do mệt mỏi hoặc hoàn cảnh). Cổ nhân phân 4 kiểu khí chất tự nhiên — *nhược* (mềm mỏng nhưng không nịnh bợ), *cuồng* (phóng khoáng nhưng không ồn ào), *sơ lãn* (ung dung nhưng chân thành), *chu toàn* (khéo léo nhưng thẳng thắn) — **kiểu nào giữ được sự chân thật đều đáng quý**. Ngược lại, những dấu hiệu nhất thời như phân tâm khi nói chuyện hay a dua theo đám đông không dùng để định đoạt cả đời người.
+
 > 容貌者，骨之餘，常佐骨之不足。情態者，神之餘，常佐神之不足。久注觀人精神，乍見觀人情態。大家舉止，羞澀亦佳；小兒行藏，跳叫愈失。大旨亦辨清濁，細處兼論取捨。
 
 > 人有弱態，有狂態，有疏懶態，有周旋態。飛鳥依人，情致婉轉，此弱態也。不衫不履，旁若無人，此狂態也。坐立自如，問答隨意，此疏懶態也。飾其中機，不苟言笑，察言觀色，趨吉避凶，此周旋態也。皆根其性，不由矯枉。弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器；反此，敗類也。大概亦得二三矣。
@@ -93,6 +107,8 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 5 · Tu Mi (Phá bỏ định kiến nét lẻ)
 - **Nguyên đề:** `鬚眉章第五` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
+**Dẫn đọc & Dịch ý tiếng Việt:** Ngay đầu thiên *Tu Mi*, chính tác giả tự đặt **ngoại lệ lịch sử** để bẻ gãy tư duy máy móc: *mặt tía không râu vẫn quý, má vuông ít râu vẫn vinh* (dẫn chuyện Quách Tử Nghi và Hoắc Khứ Bệnh). Nguyên tắc cốt lõi là xem nét **hài hòa toàn cục** thay vì bới móc một đặc điểm tóc, râu hay lông mày đơn lẻ.
+
 > 鬚眉男子。未有鬚眉不具，可稱男子者。少年兩道眉，臨老一林鬚。此言眉主早成，鬚主晚運也。然而，紫面無眉自貴，暴腮缺鬚亦榮。郭令公半部不全，霍剽姚一副寡臉。此等間逢。畢竟有鬚眉者十之九也。眉尚彩，彩者，杪處反光是也。貴人有三層彩，有一二層彩者，所謂文明氣象。宜疏爽不宜凝滯，一望有乘風翔舞之勢者，上也；如潑墨者，最下。倒豎者，上也；下垂者，最下。長有起伏，短有神氣，濃忌浮光，淡忌枯索。如劍者掌兵權，如帚者赴法場。箇中亦有微茫，不可不辨。他如壓眼不利，散亂多憂，細而帶媚，粗而無文，最是下乘。
 
 > 鬚有多寡，取其與眉相稱。多者宜清、宜疏、宜縮、宜參差不齊；少者宜健、宜光、宜圓、宜有情照顧。捲如螺紋，聰明豁達；長如解索，風流榮顯；勁如張戟，位高權重；亮若銀條，早登廊廟。皆官途大器。紫鬚劍眉，聲音洪壯；蓬然虯亂，嘗見耳後；配以神骨清奇，不千里封侯，亦十年拜相。他如輔鬚先長終不利，人中不見一世窮，鼻毛接鬚多晦滯，短髭遮口餓終身，此其顯可見矣。
@@ -108,6 +124,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 
 ### Chương 6 · Thanh Âm (Lực phát & Dư âm)
 - **Nguyên đề:** `聲音章第六` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Một trong những thiên đặc sắc nhất về **thanh tướng**: tác giả tách bạch **Thanh** (*lực mở ra ở chỗ phát âm*) và **Âm** (*độ lắng thu lại ở dư âm khi dừng câu*). Bốn trạng thái cảm xúc qua giọng nói được ví von rất giàu hình ảnh: *mừng như trúc gặp gió, giận như sấm ngầm, buồn như đá chạm băng mỏng, vui như tuyết múa*. Giọng nói sáng gọn, có dư âm điềm đạm — không gào gắt, không vội vàng cắt lời — tạo cảm giác tin cậy tự nhiên.
+
+**Gợi ý tự quán sát thực tế:** Khi trình bày việc quan trọng, chủ ý ngắt nghỉ ở cuối mỗi câu để nghe lại độ lắng và nhịp thở của chính mình.
 
 > 人之聲音，猶天地之氣，輕清上浮，重濁下墜。始於丹田，發於喉，轉於舌，辨於齒，出於唇，實與五音相配。取其自成一家，不必一一合調。聞聲相思，其人斯在，寧必一見決雌雄哉。
 
@@ -126,6 +146,8 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 
 ### Chương 7 · Khí Sắc (Bốn chu kỳ biến động)
 - **Nguyên đề:** `氣色章第七` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
+
+**Dẫn đọc & Dịch ý tiếng Việt:** *Khí Sắc* khẳng định **sắc diện biến đổi liên tục theo 4 nhịp thời gian**: cả đời (*thiếu nhạt, trưởng sáng, tráng đậm, lão giản*), một năm (*xuân xanh, hạ hồng, thu vàng, đông trắng* — bản Băng Giám), một tháng (*đầu tháng sáng rõ, sau rằm lắng lại*), và **một ngày** (*sáng thanh, trưa đầy, chiều dịu, tối tĩnh*). Chính vì biến đổi từng giờ nên không bao giờ được lấy một bức ảnh duy nhất để kết luận vận hạn hay sức khỏe.
 
 > 面部如命，氣色如運。大命固宜整齊，小運亦當亨泰。是故光焰不發，珠玉與瓦礫同觀；藻繪未揚，繒帛與布葛齊價。大者主一生禍福，小者亦三月吉凶。
 
@@ -149,6 +171,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 
 ## Phần II · Tâm Tướng Thiên (Trọn văn bản gốc)
 - **Nguồn:** https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Mở đầu bằng hai câu bất hủ: **“Tâm giả mạo chi căn, thẩm tâm nhi thiện ác tự kiến; Hành giả tâm chi phát, quan hành nhi họa phúc khả tri”** (*Tâm là gốc của diện mạo; hành vi là biểu hiện của tâm*). Toàn bài gồm các cặp đối xứng ngắn gọn xoay quanh đạo làm người: công bằng và dối trá, giữ lời và lật lọng, khiêm nhường và tự mãn, biết tự phản tỉnh (*tự phản*) và đổ lỗi cho người khác. Câu chốt đầy tinh thần tự chủ: **“Biết điều thiện thì giữ vững; biết điều chưa tốt mà sửa đi thì họa chuyển thành phúc.”**
+
+**Lưu ý đọc phản biện cổ văn:** Đoạn gần cuối (*“Nhược luận phụ nhân, tiên tu tĩnh mặc...”*) phản ánh định kiến giới thời Bắc Tống – Minh – Thanh (đặt phụ nữ dưới khuôn mẫu im lặng, cấm tài năng, gắn chuyện gia đạo vào số phận). Những dòng này được giữ nguyên chỉ để kiểm chứng văn bản học và **bị bác bỏ hoàn toàn** dưới đạo đức bình đẳng hiện đại. Các câu gắn *đoản thọ / bạo bệnh* cũng chỉ là lời khuyên dưỡng sinh – tu tâm xưa, không phải chẩn đoán y khoa.
 
 > 心相篇
 
@@ -399,6 +425,8 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ## Phần III · Tuân Tử — Phi Tướng Thiên (Phản biện ngoại hình bẩm sinh)
 - **Nguồn:** https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87
 
+**Dẫn đọc & Dịch ý tiếng Việt:** Hơn 2.200 năm trước, Tuân Tử đã viết bài phản biện logic sắc bén nhất chống lại thuật xem tướng định mệnh bằng mệnh đề kinh điển: **“Tướng hình bất như luận tâm, luận tâm bất như trạch thuật; hình bất thắng tâm, tâm bất thắng thuật”** (*Xem dáng không bằng xét lòng; xét lòng không bằng chọn phương pháp rèn luyện đúng*). Ông liệt kê hàng loạt danh nhân cổ có ngoại hình hoàn toàn trái ngược nhau (Nghiêu cao, Thuấn thấp; Chu Công thấp, Khổng Tử cao; Tôn Thúc Ngao gù/hói; Công Tôn Lữ mặt dài quá cỡ) nhưng đều lập công lớn nhờ trí tuệ và lễ nghĩa — ngược lại Kiệt, Trụ khôi ngô vạm vỡ mà mất nước. Phần sau bàn sâu về **nghệ thuật ngôn từ và tự rèn mình**: tự đo mình bằng thước thẳng (*dĩ thằng*), đối đãi rộng lượng với người khác (*dụng duật*).
+
 > 相人，古之人無有也，學者不道也。古者有姑布子卿，今之世，梁有唐舉，相人之形狀顏色而知其吉凶妖祥，世俗稱之。古之人無有也，學者不道也。故相形不如論心，論心不如擇術。形不勝心，心不勝術。術正而心順之，則形相雖惡而心術善，無害爲君子也；形相雖善而心術惡，無害爲小人也。君子之謂吉，小人之謂凶。故長短、小大、善惡、形相，非吉凶也。古之人無有也，學者不道也。葢帝堯長，帝舜短，文王長，周公短，仲尼長，子弓短。昔者衞靈公有臣曰公孫呂，身長七尺，面長三尺，焉廣三寸，鼻目耳具，而名動天下。楚之孫叔敖，期思之鄙人也，突禿長左，軒較之下，而以楚霸。葉公子高，微小短瘠，行若將不勝其衣。然白公之亂也，令尹子西、司馬子期皆死焉；葉公子高入據楚，誅白公，定楚國，如反手爾，仁義功名善於後世。故事不揣長，不揳大，不權輕重，亦將志乎爾。長短、大小、美惡形相，豈論也哉！且徐偃王之狀，目可瞻馬；仲尼之狀，面如蒙倛；周公之狀，身如斷菑；皋陶之狀，色如削瓜；閎夭之狀，面無見膚；傅說之狀，身如植鰭；伊尹之狀，面無須麋；禹跳，湯偏，堯、舜參牟子。從者將論志意，比類文學邪？直將差長短，辨美惡，而相欺傲邪？古者桀、紂長巨姣美，天下之傑也，筋力越勁，百人之敵也。然而身死國亡，爲天下大僇，後世言惡則必稽焉。是非容貌之患也，聞見之不衆，議論之卑爾。今世俗之亂君，鄉曲之儇子，莫不美麗姚冶，奇衣婦飾，血氣態度擬於女子；婦人莫不願得以爲夫，處女莫不願得以爲士，弃其親家而欲奔之者，比肩竝起。然而中君羞以爲臣，中父羞以爲子，中兄羞以爲弟，中人羞以爲友，俄則束乎有司而戮乎大市，莫不呼天啼哭，苦傷其今而後悔其始。是非容貌之患也，聞見之不衆，議論之卑爾。然則從者將孰可也？
 
 > 人有三不祥：幼而不肯事長，賤而不肯事貴，不肖而不肯事賢，是人之三不祥也。人有三必窮：爲上則不能愛下，爲下則好非其上，是人之一必窮也。鄉則不若，偝則謾之，是人之二必窮也。知行淺薄，曲直有以相縣矣，然而仁人不能推，知士不能明，是人之三必窮也。人有此三數行者，以爲上則必危，爲下則必滅。《詩》曰：「雨雪瀌瀌，宴然聿消。莫肯下隧，式居屢驕。」此之謂也。人之所以爲人者，何已也？曰：以其有辨也。飢而欲食，寒而欲煖，勞而欲息，好利而惡害，是人之所生而有也，是無待而然者也，是禹、桀之所同也。然則人之所以爲人者，非特以二足而無毛也，以其有辨也。今夫狌狌形笑，亦二足而無毛也，然而君子啜其羹，食其胾。故人之所以爲人者，非特以其二足而無毛也，以其有辨也。夫禽獸有父子而無父子之親，有牝牡而無男女之別，故人道莫不有辨。辨莫大於分，分莫大於禮，禮莫大於聖王。聖王有百，吾孰法焉？故曰：文久而滅，節族久而絶，守法數之有司極禮而褫。故曰：欲觀聖王之跡，則於其粲然者矣，後王是也。彼後王者，天下之君也，舍後王而道上古，譬之是猶舍己之君而事人之君也。故曰：欲觀千歲則數今日，欲知億萬則審一二，欲知上世則審周道，欲知周道則審其人所貴君子。故曰：以近知遠，以一知萬，以微知明。此之謂也。
@@ -425,6 +453,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 - **Nguồn:** https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8A & https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6/%E5%8D%B7%E4%B8%8B
 
 ### Quyển Thượng (Trích toàn phần mở đầu)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Bài phú đời Kim của Trương Hành Giản mở đầu bằng cặp câu tổng quát: **“Hối lận sinh ư động tác chi thủy, thành bại tại ư quyết đoán chi trung”** (*Tiếc nuối bắt đầu từ hành động vội; thành bại nằm ở bản lĩnh quyết đoán*). Sau đó tác giả lần lượt đi qua khung đầu, trán, lông mày và ánh mắt (*“tính đoan chính giả bình thị vô pha”* — người ngay thẳng ánh nhìn bình tĩnh, không liếc dáo dác).
+
+**Lưu ý đọc phản biện cổ văn:** Cách viết phú dùng đối ngẫu hoa mỹ (ví dụ *“một quan thành mười năm quý hiển”*, *“lệch trái hại cha, lệch phải hại mẹ”*) là phong cách văn học cường điệu cổ điển, không phải quy luật khoa học.
 > 貴賤定於骨法，憂喜見於形容。悔吝生於動作之始，成敗在於決斷之中。氣清體羸，雖才高而不久；神強骨壯，保遐算以無窮。顏如冠玉，聲若撞鐘。四瀆須宜深且闊，五嶽必要穹與隆。五官欲其明而正，六府欲其實而充。一官成十年貴顯，一府就十載富豐。房玄齡龍腦鳳睛，三台位列；班仲升燕頷虎頸，萬里侯封。英眸兮掣電，豪氣兮吐虹。若賦性粗惡禍必及，如修德惕厲祿永終。
 
 > 上長下短兮，萬里之霄漢騰異；下長上短兮，一生之蹤跡飄蓬。惟人稟陰陽之和，肖天地之狀。足方兮象地於下，頭圓兮似天為上。音聲比雷霆之遠震，眼目如日月之相望。鼻額若山岳之聳，血脈如江河之漾。毛髮兮草木其秀，骨節兮金石之壯。
@@ -436,6 +468,10 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 > 欲察神氣，先觀目睛。賢良澄澈，豪俊精英。性端正者平視無頗，情流蕩者轉盼不寧。黃潤定至於黃髮，白乾終至於白丁。顧下言徐，叔向知其必死；視端趨疾，魏主見乎得情。神陷短壽，睛凸極刑。斜盼者人遭其毒，痴視者自剋其形。淫眼神蕩，奸心內萌。睡眼神濁而如睡，驚眼神怯而如驚。病眼神困而如病未愈，醉眼神昏而如醉不醒。豁如視而有威，名揚四海；迥然驚而不瞬，神耀三清。眥圓者，其機深於城府；堂露者，厥子乃是螟蛉。犬羊鵝鴨何足算，雞鼠猴蛇奚可評。豕視心圓而無定，狼顧性狠而難名。後尾有如刀裁，文斯博雅；前眥似乎鉤曲，智足經營。
 
 ### Quyển Hạ (Thanh âm, bàn tay & tổng thể hành vi)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Quyển Hạ mở rộng từ tai, mũi, nhân trung, miệng, răng, lưỡi, cổ, lưng, bàn tay, bụng, bước chân cho tới **khí – thần – thanh âm** ở đoạn kết rất đáng giá: **“Đoản tiểu tinh hãn giả, hình bất túc nhi thần hữu dư; trường đại sàm nhược giả, hình hữu dư nhi thần bất túc”** (*Người nhỏ nhắn nhưng lanh lợi là hình tuy nhỏ mà thần dư dả; người cao lớn mà yếu ớt là hình thừa mà thần thiếu*). Và ví von âm thanh: *tiếng vang sáng như khánh đá, rộng rãi như gọi giữa thung lũng* — trở về đúng nguyên tắc **Khí – Thần – Tâm đứng trên Hình**.
+
+**Lưu ý đọc phản biện cổ văn:** Mở đầu Quyển Hạ chứa định kiến giới nặng nề (*“duy nữ phú chất... phu tất tang”*) và nhiều câu gán bệnh tật/đói nghèo/chết dữ vào nốt ruồi hay dáng răng. Độc giả chỉ xem như tư liệu văn bản học lịch sử, tuyệt đối không áp dụng trong đời sống hay y tế.
 > 惟女賦質，與男異禎。和媚有常者貴重，圓凸不秀者賤輕。瞼薄赤而少節，睛瑩澈而多貞。眼下氣青夫必喪，尾後色白男必憎。三角多嗔，為妨夫之霜刃；四白帶殺，作害子之青萍。
 
 > 惟耳者主聲音之聽聞，為心腎之司牧。觀其形狀顏色，見乎休咎榮辱。垂珠朝海，必延算而餘財；偃月貫輪，終朝王而執玉。圓而成者和惠，偏而缺者慘酷。其薄如紙兮貧早死，其堅如木兮老不哭。白或過面，主聲聞之飛騰；瑩且如輪，主信行之敦篤。似豬者不聰而貪婪，如鼠者好疑而積蓄。輪靨雖明，假學則貴；孔毛能長，善持不覆。性譎詐而難測，蓋為如猴；糧匱乏而糜充，率有似鹿。薄而向前，賣盡田園；反而倒後，居無室屋。昏暗難議乎登第，焦枯屢嘆其空軸。壽越眉兮貴噀血，聰明潤兮富貼肉。輪靨生乎黑子，智足經邦；門輔起乎匿犀，功當剖竹。
@@ -471,3 +507,13 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 > 辨四時之氣，如春蠶吐絲之微微；察五方之色，若浮雲覆日之旭旭。地閣明而饒田宅，天獄暗而罹桎梏。粟黃繒紫多豪貴，玉白瓜青合賢淑。若相者精究其術，而妙悟於神，安逃禍福。
 
 **Bình giải hiện đại:** *Nhân Luân Đại Thống Phú* (Trương Hành Giản) hệ thống hóa các quan sát cổ về tổng thể dáng điệu, bàn tay và thanh âm. Bản đọc này đặt toàn bộ các câu phú trong lăng kính văn hóa – lịch sử, bác bỏ việc gắn nhãn giàu nghèo hay tuổi thọ.
+
+### Từ điển 4 cột
+| Thuật ngữ gốc | Bình giải cổ | Hán Việt / Thuật ngữ | Giải nghĩa hiện đại |
+|---|---|---|---|
+| 形不足而神有餘 | 體小而精神足 | Hình bất túc, thần hữu dư | Năng lượng và độ tỉnh táo quan trọng hơn vóc dáng to nhỏ. |
+| 度己以繩 | 嚴於律己 | Dĩ thằng (tự kiểm) | Tự giữ kỷ luật với bản thân nhưng rộng lượng khi tiếp người. |
+| 動靜清濁 | 動靜觀人本色 | Động tĩnh thanh trọc | So sánh thái độ khi yên ổn và khi gặp tình huống gấp. |
+| 脫略 / 針線 | 處事寬細之度 | Thoát lược / Châm tuyến | Sự hài hòa giữa tầm nhìn bao quát và độ chỉn chu chi tiết. |
+
+**Gợi ý tự quán sát thực tế:** Kết hợp cả 4 tác phẩm cổ điển này thành một nguyên tắc sống duy nhất: **luyện hơi thở – giọng nói – ánh mắt bình tĩnh mỗi ngày (Thần & Khí) và giữ lời hứa – tính công bằng (Tâm & Hành)**, thay vì bận lòng về những nét mặt bẩm sinh không thể thay đổi.
