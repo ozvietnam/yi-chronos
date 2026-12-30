@@ -6,8 +6,9 @@
 - 6/10 can đồng thuận tuyệt đối (`Giáp, Ất, Bính, Đinh, Kỷ, Quý`).
 - 4/10 can phân hóa (`Mậu: 2`, `Canh: 3`, `Tân: 4`, `Nhâm: 2`), phân định rõ vị trí *Toàn Thư*,
   *Tân Biên* và mặc định của `engine/tu_vi/an_sao.tu_hoa_assignments`.
-- Liệt kê cụ thể các sách ở từng nhánh biến thể và tách phần lỗi in (`Tân` chỉ 1 sách lẻ)
-  khỏi phân hóa trường phái thực chất (`Nhâm` 11 vs 10; `Canh` 13 vs 7 vs 1).
+- Liệt kê cụ thể các mã tệp sách ở từng nhánh biến thể kèm cờ nguồn (`tuvidauso-zh`,
+  `tuvidausotoanthu-ban-full-dich`, `tu-vi-dau-so-tan-bien-phan-1`) để người đọc tự đối chiếu;
+  không tự suy diễn phân loại lỗi in hay trường phái.
 
 Chỉ đọc dữ liệu có sẵn trong kho, tái lập 100%, xuất JSON sang
 `docs/nghien-cuu-tu-vi/so-lieu-dot-37-tu-hoa-26-sach.json`.
@@ -72,7 +73,6 @@ def build_report() -> dict:
             "variants": variants,
         }
 
-    # Ghi nhận rõ cặp sách tách biệt ở 3 can tranh luận chính
     return {
         "batch": "dot_37_tu_hoa_26_sach",
         "total_books": n_books_total,

@@ -16,8 +16,8 @@ def test_dot37_reproducible_numbers() -> None:
     spec.loader.exec_module(mod)
 
     actual = mod.build_report()
-    committed = json.loads(OUT.read_text(encoding="utf-8"))
-    assert actual == committed
+    committed_text = OUT.read_text(encoding="utf-8")
+    assert json.dumps(actual, ensure_ascii=False, indent=2) + "\n" == committed_text
 
     assert actual["total_books"] == 26
     assert actual["full_table_books"] == 22
