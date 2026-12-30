@@ -2061,11 +2061,14 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     """
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai
 
-    state = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        state = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     age = request.current_age
     if age is None:
         from engine.ha_lac import tuoi_ha_lac
@@ -2241,11 +2244,14 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.bat_tu.constants import STEM_ELEMENT as SE
     base = extract_tu_tru(request.birth_datetime_local, request.timezone)
     dm_el = SE.get(base["pillars"]["day"]["stem"], "")
-    ha_lac = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        ha_lac = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     result = analyze_ha_lac_tat_ach(ha_lac, day_master_element=dm_el)
     return {
         "algorithm_version": ALGORITHM_VERSION,
