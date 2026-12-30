@@ -149,19 +149,14 @@
       "differs_from_thai_thu_lang_at": [
         "Canh",
         "Đinh"
-      ],
-      "mau_luu_ha": "Tỵ"
+      ]
     },
     "khoi_viet_school": {
       "n_stems": 10,
       "match_traditional": 10,
       "follows_dang_son_school": true,
       "canh_traditional_suu_mui": true,
-      "ky_traditional_than_ty": true,
-      "mau_khoi_viet": [
-        "Mùi",
-        "Sửu"
-      ]
+      "ky_traditional_than_ty": true
     },
     "dao_ma_cai_sat": {
       "n_branches": 12,
@@ -209,9 +204,7 @@
     "tuan_triet": {
       "triet_match": 10,
       "triet_follows_dang_son": true,
-      "thai_tue_never_in_tuan": true,
-      "menh_clear_of_both": true,
-      "thien_di_in_tuan": true
+      "thai_tue_never_in_tuan": true
     },
     "tu_hoa_balance": {
       "per_hoa": {
@@ -273,50 +266,50 @@
     },
     "toan_thu_zh": {
       "truong_sinh_free": {
-        "n_pairs": 162,
-        "r_obs": 0.1659,
-        "p_two_sided": 0.034048,
-        "p_one_sided_pos": 0.016899
+        "n_pairs": 161,
+        "r_obs": 0.1651,
+        "p_two_sided": 0.035448,
+        "p_one_sided_pos": 0.018149
       },
       "truong_sinh_within_star": {
-        "n_pairs": 162,
-        "r_obs": 0.1659,
-        "p_within_star_two_sided": 0.028449
+        "n_pairs": 161,
+        "r_obs": 0.1651,
+        "p_within_star_two_sided": 0.034598
       },
       "ngu_hanh_relation_free": {
-        "n_pairs": 162,
-        "r_obs": 0.2499,
-        "p_two_sided": 0.00205,
-        "p_one_sided_pos": 0.001
+        "n_pairs": 161,
+        "r_obs": 0.2555,
+        "p_two_sided": 0.0014,
+        "p_one_sided_pos": 0.0005
       },
       "ngu_hanh_relation_within_star": {
-        "n_pairs": 162,
-        "r_obs": 0.2499,
-        "p_within_star_two_sided": 0.0032
+        "n_pairs": 161,
+        "r_obs": 0.2555,
+        "p_within_star_two_sided": 0.00305
       }
     },
     "trung_chau": {
       "truong_sinh_free": {
         "n_pairs": 168,
         "r_obs": 0.1816,
-        "p_two_sided": 0.018799,
-        "p_one_sided_pos": 0.00945
+        "p_two_sided": 0.020049,
+        "p_one_sided_pos": 0.00965
       },
       "truong_sinh_within_star": {
         "n_pairs": 168,
         "r_obs": 0.1816,
-        "p_within_star_two_sided": 0.021749
+        "p_within_star_two_sided": 0.021849
       },
       "ngu_hanh_relation_free": {
         "n_pairs": 168,
         "r_obs": 0.2272,
-        "p_two_sided": 0.00345,
-        "p_one_sided_pos": 0.00185
+        "p_two_sided": 0.0033,
+        "p_one_sided_pos": 0.002
       },
       "ngu_hanh_relation_within_star": {
         "n_pairs": 168,
         "r_obs": 0.2272,
-        "p_within_star_two_sided": 0.0062
+        "p_within_star_two_sided": 0.0051
       }
     }
   },

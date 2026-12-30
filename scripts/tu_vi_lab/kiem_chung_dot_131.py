@@ -33,6 +33,7 @@ LEVEL_SCORE = {
     "lợi": 1.5,
     "bình": 1.0,
     "nhàn": 0.5,
+    "lạc": 0.5,
     "hãm": 0.0,
     "bất đắc": 0.0,
 }
@@ -93,13 +94,15 @@ def _load_book_levels(filename: str) -> dict[str, dict[str, str]]:
         ma_to_ten = {m["ma"]: m["ten"].lower().strip() for m in raw["muc"]}
         cvt = raw["chu_viet_tat"]
         main_14 = {s["display"] for s in dsv.STARS.values()}
+        # Khớp _bang_theo_hinh() trong engine/tu_vi/mieu_vuong_ham.py: bỏ ô bản in ghi hai lần (161 ô chuẩn)
+        bo = {(g["sao"], g["chi"]) for g in raw.get("ghi_chu_ban_in", [])}
         for ma, by_chi in raw["hinh"].items():
             ten = ma_to_ten[ma]
             for chi_a, chars in by_chi.items():
                 chi = _ASCII_TO_CHI[chi_a]
                 for ch in chars:
                     star = cvt.get(ch)
-                    if star in main_14:
+                    if star in main_14 and (star, chi_a) not in bo:
                         out.setdefault(star, {})[chi] = ten
         return out
     return out
@@ -151,19 +154,16 @@ def _perm_test_star_block_corr(
 
 
 def _verify_brightness_mc(rng: random.Random, n_perm: int = 20000) -> dict[str, Any]:
-    # Đọc 3 bảng chuẩn (Tân Biên = mieu_vuong_ham.json, Toàn Thư Hán, Trung Châu)
+    # Đọc 3 bảng chuẩn (Tân Biên = mieu_vuong_ham.json, Toàn Thư Hán 161 ô, Trung Châu)
     books = {
         "tan_bien": _load_book_levels("mieu_vuong_ham.json"),
         "toan_thu_zh": _load_book_levels("do_sang_toan_thu_zh.json"),
         "trung_chau": _load_book_levels("do_sang_trung_chau.json"),
     }
-    # Fallback nếu mieu_vuong_ham.json có dạng "table"
-    if not books["tan_bien"]:
-        mvh = json.loads(resolve_tu_vi_data("mieu_vuong_ham.json").read_text(encoding="utf-8"))
-        books["tan_bien"] = {
-            s: {c: v.lower().strip() for c, v in row.items() if c in dsv.CHI}
-            for s, row in mvh.get("levels", mvh.get("table", {})).items()
-        }
+    for bname, table in books.items():
+        for star, row in table.items():
+            for chi, lvl in row.items():
+                assert lvl in LEVEL_SCORE, f"Mức độ sáng lạ ở {bname} ({star}, {chi}): {lvl!r}"
 
     out: dict[str, Any] = {}
     for bname, table in books.items():
@@ -319,13 +319,15 @@ def main() -> None:
     dsv_rep = dsv.full_report()
     n_perm = 20000
 
-    # Gỡ mọi khóa 'founder_*' khỏi bản lưu công khai để giữ sạch ngôn ngữ
+    # Gỡ mọi khóa 'founder_*' và các cờ/ví dụ gắn lá số mẫu cá nhân khỏi bản lưu công khai
+    _PRIVATE_KEYS = {"menh_clear_of_both", "thien_di_in_tuan", "mau_luu_ha", "mau_khoi_viet"}
+
     def _scrub_keys(obj: Any) -> Any:
         if isinstance(obj, dict):
             return {
                 k: _scrub_keys(v)
                 for k, v in obj.items()
-                if not k.startswith("founder_")
+                if not k.startswith("founder_") and k not in _PRIVATE_KEYS
             }
         if isinstance(obj, list):
             return [_scrub_keys(x) for x in obj]

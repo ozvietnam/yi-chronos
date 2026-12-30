@@ -21,19 +21,21 @@ def test_dot131_frozen_metrics_and_doc_clean() -> None:
     assert data["bonferroni_alpha_12_brightness_tests"] == 0.004167
 
     raw_text = JSON_PATH.read_text(encoding="utf-8")
-    assert "founder_" not in raw_text
-    assert "/Users/" not in raw_text
+    for bad in ("founder_", "/Users/", "menh_clear_of_both", "thien_di_in_tuan", "mau_luu_ha", "mau_khoi_viet"):
+        assert bad not in raw_text, f"Sót khóa cá nhân {bad} trong JSON"
 
     mc = data["brightness_monte_carlo_3_books"]
     assert mc["tan_bien"]["truong_sinh_free"]["n_pairs"] == 168
     assert mc["tan_bien"]["truong_sinh_free"]["r_obs"] == 0.2239
     assert mc["tan_bien"]["truong_sinh_within_star"]["p_within_star_two_sided"] == 0.00425
     assert mc["tan_bien"]["ngu_hanh_relation_within_star"]["p_within_star_two_sided"] == 0.067647
-    assert mc["toan_thu_zh"]["truong_sinh_free"]["n_pairs"] == 162
-    assert mc["toan_thu_zh"]["ngu_hanh_relation_within_star"]["r_obs"] == 0.2499
-    assert mc["toan_thu_zh"]["ngu_hanh_relation_within_star"]["p_within_star_two_sided"] == 0.0032
-    assert mc["trung_chau"]["ngu_hanh_relation_free"]["p_two_sided"] == 0.00345
-    assert mc["trung_chau"]["ngu_hanh_relation_within_star"]["p_within_star_two_sided"] == 0.0062
+    assert mc["toan_thu_zh"]["truong_sinh_free"]["n_pairs"] == 161
+    assert mc["toan_thu_zh"]["truong_sinh_free"]["r_obs"] == 0.1651
+    assert mc["toan_thu_zh"]["truong_sinh_within_star"]["p_within_star_two_sided"] == 0.034598
+    assert mc["toan_thu_zh"]["ngu_hanh_relation_within_star"]["r_obs"] == 0.2555
+    assert mc["toan_thu_zh"]["ngu_hanh_relation_within_star"]["p_within_star_two_sided"] == 0.00305
+    assert mc["trung_chau"]["ngu_hanh_relation_free"]["p_two_sided"] == 0.0033
+    assert mc["trung_chau"]["ngu_hanh_relation_within_star"]["p_within_star_two_sided"] == 0.0051
 
     bc = data["binomial_checks"]
     assert bc["conservation_6_duong_8_am"]["p_two_sided_vs_half"] == 0.7905
@@ -53,8 +55,9 @@ def test_dot131_frozen_metrics_and_doc_clean() -> None:
         "0,004167",
         "0,2239",
         "0,00425",
-        "0,2499",
-        "0,0032",
+        "161",
+        "0,2555",
+        "0,00305",
         "0,067647",
         "0,7905",
         "0,1539",
