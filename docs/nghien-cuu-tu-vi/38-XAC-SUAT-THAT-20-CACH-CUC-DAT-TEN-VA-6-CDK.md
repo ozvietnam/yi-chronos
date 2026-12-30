@@ -52,7 +52,7 @@ Viết tắt cột phái: `MD` = `mac_dinh`, `TTG` = `toan_thu_gian_the`, `TTB` 
 
 Vì `match_named_cach_cucs()` chuyển hướng `tai_am_giap_an` và `hinh_ky_giap_an` sang `khop_la.giap_an()`, quy tắc `giap_2_ben` nằm trong `cach_cuc_named.json` **không hề chạy**, nhưng số lượng khác xa thực tế:
 
-| Cách cục | Phái | Chạy thật (`THEO_KHOP_LA`) | `match_rule` bị bỏ qua | Trùng cả hai | Chỉ thật | Chỉ JSON | Tổng lệch |
+| Cách cục | Phái | Chạy thật (`THEO_KHOP_LA`) | `match_rule` bị bỏ qua | Trùng cả hai | Chỉ thật | Chỉ JSON | Tổng lệch `(tỉ lệ thật/JSON)` |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `tai_am_giap_an` | Cả `5` phái | **`154.368`** | `109.152` | `80.928` | `73.440` | `28.224` | **`101.664`** |
 | `hinh_ky_giap_an` | `MD` / `TTB` / `TC` | **`157.596`** | `18.024` | `18.024` | `139.572` | **`0`** | **`139.572` (`8,74×`)** |
