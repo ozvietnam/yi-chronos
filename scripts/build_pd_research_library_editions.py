@@ -20,9 +20,9 @@ OUT_ROOT = ROOT / "data/restored_books"
 
 _REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
 _DEV_LINE_RE = re.compile(
-    r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp)"
+    r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp|Vá lỗi)"
     r"|>\s*\*\*(?:Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Nhánh):"
-    r"|.*PYTHONPATH=.*|.*pytest\s+tests/)"
+    r"|.*PYTHONPATH=.*|.*pytest\s+tests/|.*không chỉnh sửa\*\*\s*bất kỳ mã nguồn|.*dln-tu-khoa-va-quan-he-chu-khach)"
 )
 _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\|cos v1\|"), "abs(cos v1)"),
@@ -44,13 +44,17 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"`?PUBLIC-DOMAIN`?"), "phạm vi công cộng"),
     (re.compile(r"`?TIER_C_HERITAGE_CONSENSUS`?"), "quy ước cổ thư"),
     (re.compile(r"`?TIER_C`?"), "quy ước cổ thư"),
-    (re.compile(r"`?ADR-\d+`?\s*[·,/\s]*"), ""),
+    # Không ăn dấu backtick mở của cụm đa từ kiểu `ADR-0002 (chỉ đạo ...)`
+    (re.compile(r"`ADR-\d+`"), ""),
+    (re.compile(r"ADR-\d+\s*[·,/\s]*"), ""),
     (re.compile(r"\(`?Iron Rules?\s*#[0-9/#]+\s*`?\)"), ""),
     (re.compile(r"`?Iron Rules?\s*#[0-9/#]+`?"), "nguyên tắc đọc đồng dạng"),
     (re.compile(r"`?W\d+-\d+`?"), "bài kiểm định lịch sử"),
     (re.compile(r"\bPull Request\b"), "bản cập nhật"),
+    (re.compile(r"\bpytest\b"), "bộ kiểm thử"),
     (re.compile(r"Ý nghĩa cho CEO:"), "Ý nghĩa thực tiễn:"),
     (re.compile(r"\(Dành cho chủ dự án\)"), ""),
+    (re.compile(r"\bchủ dự án\b"), "ban biên tập"),
     (re.compile(r"\bcho CEO\b"), "cho độc giả"),
     (re.compile(r"\bCEO Anh Thắng\b"), "ban biên tập"),
     (re.compile(r"\bCEO\b"), "người đọc"),
@@ -58,8 +62,14 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b`?yi-chronos`?\b"), "YI-Chronos"),
     (re.compile(r"\b`?yi-bat-tu`?\b"), "Viện Bát Tự Thực Chứng"),
     (re.compile(r"\b`?yi-tu-vi`?\b"), "Viện Tử Vi Thực Chứng"),
+    (re.compile(r"\(\s*nhánh\s*\)"), ""),
+    (re.compile(r"\bnhánh\s*,"), ""),
+    (re.compile(r"hệ hệ thống đối soát"), "hệ thống đối soát"),
+    (re.compile(r"(?:hệ thống đối soát,\s*){2,}hệ thống đối soát"), "hệ thống đối soát"),
+    (re.compile(r"tham khảo\s*\(quy ước cổ thư\)"), "tham khảo cổ thư"),
     (re.compile(r"\(\s*[·,;/\s]*\)"), ""),
-    (re.compile(r" {2,}"), " "),
+    (re.compile(r"\s+\)"), ")"),
+    (re.compile(r"\(\s+"), "("),
     (re.compile(r"\s+([.,;:])"), r"\1"),
 )
 
@@ -70,6 +80,30 @@ def _strip_first_h1(md: str) -> str:
         if ln.startswith("# "):
             return "\n".join(lines[i + 1 :]).lstrip()
     return md
+
+
+def _collapse_inner_spaces(line: str) -> str:
+    m = re.match(r"^(\s*)(.*)$", line)
+    if not m:
+        return line
+    indent, body = m.group(1), m.group(2)
+    return indent + re.sub(r" {2,}", " ", body)
+
+
+def _balance_backticks(line: str) -> str:
+    # Nếu dòng có số dấu ` lẻ (do bỏ mã nội bộ trong cụm), gỡ cặp rỗng hoặc bỏ dấu ` thừa an toàn
+    cleaned = re.sub(r"`\s*`", " ", line)
+    cleaned = _collapse_inner_spaces(cleaned).rstrip()
+    if cleaned.count("`") % 2 != 0:
+        idx = cleaned.find("`")
+        if idx >= 0 and re.match(r"^`\s*\(", cleaned[idx:]):
+            cleaned = cleaned[:idx] + cleaned[idx + 1 :]
+        elif cleaned.count("`") == 1:
+            cleaned = cleaned.replace("`", "")
+        else:
+            last = cleaned.rfind("`")
+            cleaned = cleaned[:last] + cleaned[last + 1 :]
+    return cleaned
 
 
 def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()) -> str:
@@ -83,7 +117,6 @@ def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()
         if in_fence:
             continue
 
-        # Bỏ hẳn các mục lộ trình nội bộ (vd. Đợt 11 PR/merge) nhưng giữ lại ghi chú nhận thức cuối bài
         if re.match(r"^##\s+", raw_line):
             if any(raw_line.strip().startswith(pref) for pref in drop_section_prefixes):
                 skip_section = True
@@ -101,15 +134,14 @@ def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()
         line = _REL_LINK_RE.sub(r"\1", raw_line)
         for pat, repl in _INLINE_CLEAN_RULES:
             line = pat.sub(repl, line)
-        line = re.sub(r"`\s*`", "", line).rstrip()
+        line = _balance_backticks(line)
+        line = _collapse_inner_spaces(line).rstrip()
 
-        # Hạ bậc ## -> ###, ### -> #### để mục lục chiaChuongSach.js gom gọn dưới ## Chương
-        if re.match(r"^#{2,4}\s+", line):
-            line = "#" + line
-        elif re.match(r"^#\s+", line):
-            line = "##" + line
+        # Hạ bậc ## -> ### và chặn tối đa ở ### (bộ dựng PDF hiện hỗ trợ #, ##, ###)
+        if re.match(r"^#{1,6}\s+", line):
+            body = re.sub(r"^#{1,6}\s+", "", line)
+            line = f"### {body}"
 
-        # Tránh dòng blockquote rỗng sau khi bỏ header nội bộ
         if line.strip() == ">":
             continue
         out.append(line)

@@ -57,13 +57,11 @@ Nền chung tháng Giêng (`2027-02-06` → `2027-03-07`, `n = 30`): sạch cờ
 
 > *Phạm vi chưa xét ở bản đầu:* chưa chấm `Tam Hình` (`Sửu–Mùi–Tuất`), `Tự Hình`, hoặc trọng số riêng cho `Thiên Khắc Địa Xung`. *(Lưu ý: `2027-02-06` là ngày đẹp nhất trong 15 ngày đầu Tết; nếu mở rộng trọn tháng Giêng `30` ngày thì `2027-02-24` đứng #1 với điểm `5`.)*
 
-> *Lưu ý nhận thức:* Toàn bộ gợi ý ở đây là quy ước văn hóa tham khảo (quy ước cổ thư), không phán định tốt/xấu tuyệt đối.
+> *Lưu ý nhận thức:* Toàn bộ gợi ý ở đây là quy ước văn hóa tham khảo cổ thư, không phán định tốt/xấu tuyệt đối.
 
 ## Phụ lục — Kiểm Chứng Barnum Thần Số Học Pytago & Chaldean
 
-- *Đã sửa lỗi tra khoá Đại Lục Nhâm* trong hệ thống đối soát: `dln-tu-khoa-va-quan-he-chu-khach0 → 337/720 (46,81%, pho_bien_nen)`, `dln-cuu-tong-mon-tac-ke-va-ti-dung0 → 157/720 (21,81%, thuong_gap)`, `dln-dao-khac-mao-tinh-va-biet-trach0 → 97/720 (13,47%, thuong_gap)`.
-
-### 1. Số Đo Thực Nghiệm Thật (`3.652` ngày `1970–1979` · `120` tên tổ hợp )
+### 1. Số Đo Thực Nghiệm Thật (`3.652` ngày `1970–1979` · `120` tên tổ hợp)
 
 | Chỉ số kiểm định | Số đo | Wilson 95% | Đánh giá khoa học |
 |---|---|---|---|

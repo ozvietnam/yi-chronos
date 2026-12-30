@@ -15,6 +15,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|PR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|TIER_C|Iron Rule|EXIT=0|Kính gửi|Ý nghĩa cho CEO|Đợt 11 — Hạng Mục"
+    r"|hệ thống đối soát,\s*hệ thống đối soát|\(nhánh\s*\)|[a-z0-9-]+0\s*→|hệ hệ thống|chủ dự án|\bpytest\b"
 )
 
 
@@ -52,6 +53,9 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
         md_text = (_ROOT / "data/restored_books" / bid / "content.md").read_text(encoding="utf-8")
         leak = _DEV_LEAK_RE.search(md_text)
         assert leak is None, (bid, leak.group(0))
+        for lno, line in enumerate(md_text.splitlines(), 1):
+            assert line.count("`") % 2 == 0, (bid, lno, line)
+            assert not line.startswith("#### "), (bid, lno, line)
         _check_markdown_tables(md_text, bid)
 
         r_content = client.get(f"/api/library/restored-books/{bid}/content")
@@ -63,14 +67,18 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
 
         fitz = pytest.importorskip("fitz")
         doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-        file_uris = [
-            l.get("uri")
-            for p in doc
-            for l in p.get_links()
-            if str(l.get("uri") or "").startswith("file://")
-        ]
-        last_resort = [
-            f[3] for p in doc for f in p.get_fonts() if "LastResort" in str(f[3])
-        ]
+        file_uris: list[str] = []
+        last_resort: list[str] = []
+        raw_h4: list[int] = []
+        for pno, p in enumerate(doc):
+            if "#### " in p.get_text():
+                raw_h4.append(pno + 1)
+            for l in p.get_links():
+                if str(l.get("uri") or "").startswith("file://"):
+                    file_uris.append(f"p{pno + 1}:{l.get('uri')}")
+            for f in p.get_fonts():
+                if "LastResort" in str(f[3]):
+                    last_resort.append(f"p{pno + 1}:{f[3]}")
         assert file_uris == [], (bid, file_uris[:5])
         assert last_resort == [], (bid, last_resort[:5])
+        assert raw_h4 == [], (bid, raw_h4[:5])
