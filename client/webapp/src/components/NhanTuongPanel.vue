@@ -16,6 +16,7 @@ import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
 import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
+import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1271,6 +1272,10 @@ onBeforeUnmount(() => {
           <input v-model="form.fingerprint.doi_suy_dien_van_menh" type="checkbox" />
           Kiểm chứng lời đồn "hoa tay đoán tính cách / giàu nghèo"
         </label>
+        <details class="nt-mini-details nt-galton-drawer">
+          <summary>So sánh theo phân bố chuẩn Galton 1892 (5.000 ngón tay)</summary>
+          <GaltonFingerChart :fingers="form.fingerprint.fingers" />
+        </details>
       </div>
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
