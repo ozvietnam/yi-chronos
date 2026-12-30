@@ -66,8 +66,8 @@ def tu_vi_luu_nguyet(
 def tu_vi_cuc_list() -> dict[str, object]:
     """5 Cục (Thủy 2 · Mộc 3 · Kim 4 · Thổ 5 · Hỏa 6) cho Thư viện Tử Vi.
 
-    GROUNDED (quote-or-silence): hành nền + tính chất element (Lê Văn Sửu) + vai
-    trò cơ học dẫn-xuất-được. "Chất người từng cục" CHƯA có nguồn → chua_co_nguon.
+    Mọi mục đều bám nguồn trích dẫn: hành nền, tính chất ngũ hành (Lê Văn Sửu) và vai trò cơ học.
+    Phần chưa có sách xác thực sẽ để trống, không suy diễn.
     """
     from engine.tu_vi.than_cu import list_cuc
 
@@ -76,10 +76,10 @@ def tu_vi_cuc_list() -> dict[str, object]:
 
 @router.get("/than-menh")
 def tu_vi_than_menh() -> dict[str, object]:
-    """Quan hệ Thân↔Mệnh (đồng cung vs khác cung) cho Thư viện Tử Vi.
+    """Quan hệ Thân↔Mệnh (đồng cung so với khác cung) cho Thư viện Tử Vi.
 
-    ⚠️ "Mệnh" = QUAN HỆ Thân-Mệnh, KHÔNG phải tên 12 cung. GROUNDED: dùng atom ĐÃ
-    DUYỆT (đồng cung = nguyên tắc Vũ Tài Lục + luận Nghiệm Lý; khác cung = 6 Thân cư).
+    "Mệnh" ở đây là quan hệ Thân–Mệnh, không phải tên 12 cung; chỉ dùng nội dung
+    đã đối chiếu sách gốc (Vũ Tài Lục, Nghiệm Lý và 6 Thân cư).
     """
     from engine.tu_vi.than_cu import list_than_menh
 
@@ -88,10 +88,10 @@ def tu_vi_than_menh() -> dict[str, object]:
 
 @router.get("/vong-sao")
 def tu_vi_vong_sao() -> dict[str, object]:
-    """Vòng sao / phụ tinh (danh sách đầy đủ) cho Thư viện Tử Vi — B4.
+    """Vòng sao và phụ tinh (danh sách đầy đủ) cho Thư viện Tử Vi.
 
-    Nguồn = sao_noi_dung lớp 'def', CHỈ dòng đã DUYỆT ĐỐI KHÁNG (founder_verified=1):
-    nguyên văn có trong sách + dịch không bịa ý. Loại 14 chính tinh (đã có bảng riêng).
+    Chỉ lấy các dòng định nghĩa đã kiểm chứng nguyên văn trong sách gốc và dịch sát nghĩa,
+    loại trừ 14 chính tinh (đã có bảng riêng).
     """
     from engine.tu_vi.vong_sao import list_vong_sao
 
@@ -120,10 +120,10 @@ class TuViVanHanRequest(BaseModel):
 
 @router.post("/van-han")
 def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
-    """Luận vận hạn 1 tầng (Đại Vận/Lưu Niên/Lưu Nguyệt/Tuần) — GROUNDED.
+    """Luận vận hạn 1 tầng (Đại Vận, Lưu Niên, Lưu Nguyệt, Tuần) có nguồn đối chiếu.
 
-    Trả block tất định (Thể-Dụng + Tứ Hóa rọi cung + sao có nguồn) + narrative LLM
-    CHỈ biên tập từ nguồn (không bịa). Thiếu nguồn → luận rỗng, KHÔNG gieo rác.
+    Trả phần tính toán cố định (Thể–Dụng, Tứ Hóa rọi cung, sao có nguồn) kèm lời diễn giải
+    chỉ biên tập từ nguồn; thiếu nguồn thì để trống, không suy diễn.
     """
     from engine.tu_vi import van_han as vh
 
@@ -754,10 +754,10 @@ class _ChuDeRequest(_AnalyzeRequest):
 
 @router.post("/chu-de/doi-tam")
 def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
-    """ĐỌC THEO CHỦ ĐỀ (dời tâm) — lấy cung của chủ đề làm TÂM, đọc CHÒM THẬT của nó.
+    """Đọc theo chủ đề (dời tâm) — lấy cung của chủ đề làm tâm, đọc trọn tam phương tứ chính của cung đó.
 
     Cổ pháp Trung Châu đọc tam phương tứ chính theo điểm tham chiếu (không chỉ từ Mệnh).
-    0-LLM, tất định, nội dung sao/rule CHỈ lấy bản đã duyệt (quote-or-silence). Miễn phí.
+    Tính toán cố định theo công thức, không gọi mô hình ngôn ngữ; chỉ lấy lời sách đã đối chiếu. Miễn phí.
     """
     from engine.tu_vi.chu_de import CHU_DE, doc_doi_tam, doi_tam_source_text
     from engine.tu_vi.from_birth import cast_la_so_from_birth
@@ -1109,10 +1109,10 @@ def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/chart-strength")
 def yi_tuvi_chart_strength(req: _AnalyzeRequest, request: Request) -> dict:
-    """Tính sức mạnh tổng thể lá số dựa trên Miếu Vượng Hãm (bảng «Tử Vi Đẩu Số Tân Biên», ADR-0010).
+    """Tính sức mạnh tổng thể lá số dựa trên Miếu Vượng Hãm (bảng «Tử Vi Đẩu Số Tân Biên»).
 
-    Mỗi chính tinh tại cung tương ứng có 1 level (miếu/vượng/đắc/bình/lạc/hãm).
-    Tổng score = đánh giá tổng thể "khí thế" lá số.
+    Mỗi chính tinh tại cung tương ứng có 1 mức độ sáng (miếu, vượng, đắc, bình, lạc, hãm).
+    Tổng điểm phản ánh khái quát "khí thế" của lá số theo bảng độ sáng cổ.
     """
     from engine.tu_vi.mieu_vuong_ham import chart_strength
     from engine.tu_vi.analyzer import TuViAnalyzer
@@ -1193,10 +1193,10 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/case-studies/match")
 def yi_tuvi_case_studies_match(req: _AnalyzeRequest, request: Request) -> dict:
-    """Match lá số user với case studies lịch sử (Q3+Q4 Trần Đoàn + Khang Tiết).
+    """Đối chiếu lá số với các mẫu lá số lịch sử (quyển 3–4 Trần Đoàn và Khang Tiết).
 
-    Trả về top 3 historical figures có nét giống pattern lá số.
-    Anti-predict: dùng "mỗ" pattern, không phán "anh sẽ giống X".
+    Trả về tối đa 3 nhân vật lịch sử có nét tương đồng về bố cục sao.
+    Chỉ đọc đồng dạng tham khảo, không phán định số phận.
     """
     from engine.tu_vi.case_matcher import match_cases
     person = _resolve_person_from_request(req, request)

@@ -18,6 +18,7 @@ def test_vue_no_wiki_or_dead_telemetry_meta() -> None:
 
     lv = (ROOT / "client/webapp/src/components/wiki/LuuVanDashboard.vue").read_text(encoding="utf-8")
     assert "d.provider" not in lv
+    assert "d.model" not in lv
     assert "d.tokens_used" not in lv
     assert ".llm-meta b" not in lv
 
@@ -25,14 +26,24 @@ def test_vue_no_wiki_or_dead_telemetry_meta() -> None:
 def test_api_tu_vi_routes_docstrings_clean() -> None:
     src = (ROOT / "api/tu_vi_routes.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
-    bad = re.compile(r"\b(SAGE|Iron\s*#?\d*|per-cung|VIP|Paradigm|schema|owner)\b", re.I)
+    bad = re.compile(
+        r"\b(SAGE|Iron\s*#?\d*|per-cung|VIP|Paradigm|schema|owner|GROUNDED|founder_verified|0-LLM|Anti-predict|chua_co_nguon|ADR-?\d*)\b|PR\s*#\d+",
+        re.I,
+    )
     hits = []
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            is_route = any(
+                isinstance(dec, ast.Call)
+                and isinstance(dec.func, ast.Attribute)
+                and isinstance(dec.func.value, ast.Name)
+                and dec.func.value.id == "router"
+                for dec in node.decorator_list
+            )
+            if not is_route:
+                continue
             doc = ast.get_docstring(node) or ""
             m = bad.search(doc)
             if m:
-                # Skip internal `_founder` helper note if not a route? Check decorators!
-                if node.decorator_list:
-                    hits.append((node.name, m.group(0)))
+                hits.append((node.name, m.group(0)))
     assert not hits, f"Public OpenAPI docstrings leaked terms: {hits}"
