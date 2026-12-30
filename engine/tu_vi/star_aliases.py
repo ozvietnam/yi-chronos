@@ -11,6 +11,7 @@ Dùng ở 2 chỗ:
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -112,10 +113,23 @@ def palace_alias_patterns() -> dict[str, list[str]]:
 
 
 def detect_palaces(text: str) -> list[str]:
-    """Detect cung qua cụm viết tắt ('ở Tài', 'cung Phúc'...) — case-sensitive."""
+    """Detect cung qua cụm viết tắt ('ở Tài', 'cung Phúc'...) — case-sensitive.
+
+    Chặn dương tính giả `'cung Phụ '` khớp nhầm vào `'cung Phụ Thê'` (lỗi chính tả
+    phổ biến của `'cung Phu Thê'`).
+    """
     found: list[str] = []
     for canon, pats in palace_alias_patterns().items():
-        if any(p in text for p in pats) and canon not in found:
+        hit = False
+        for p in pats:
+            if p == "cung Phụ ":
+                if re.search(r"cung Phụ(?!\s+Thê\b)(?=\s|[,.;:!?]|$)", text):
+                    hit = True
+                    break
+            elif p in text:
+                hit = True
+                break
+        if hit and canon not in found:
             found.append(canon)
     return found
 
@@ -135,9 +149,13 @@ def expand_search_terms(query: str) -> list[str]:
     """Expand query search: 'Đế tinh' → ['Đế tinh', 'Tử Vi', 'Đế tọa', ...].
 
     Trả list term để search song song (OR) — ra hết kết quả mọi tên gọi.
+    Khử trùng không phân biệt hoa/thường để không phát lặp cả `'Khố tinh'`
+    lẫn `'khố tinh'` (hay `'Huyết tinh'` / `'huyết tinh'`), giữ nguyên dữ liệu
+    gốc có cả hai dạng cho `detect_stars` (so khớp có phân biệt hoa/thường).
     """
     table = alias_to_stars()
     terms = [query]
+    seen_lower = {query.lower()}
     # Query khớp alias nào → thêm mọi tên gọi khác của cùng (bộ) sao đó
     q_stars: set[str] = set()
     for alias, stars in table.items():
@@ -145,6 +163,8 @@ def expand_search_terms(query: str) -> list[str]:
             q_stars.update(stars)
     if q_stars:
         for alias, stars in table.items():
-            if set(stars) & q_stars and alias not in terms:
+            key = alias.lower()
+            if set(stars) & q_stars and key not in seen_lower:
                 terms.append(alias)
+                seen_lower.add(key)
     return terms
