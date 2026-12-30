@@ -83,6 +83,8 @@ tests/test_dot25_than_so_bridge_zero.py
 tests/test_dot29_century_invariants.py
 tests/test_dot31_ca301_v4_fixes.py
 tests/test_dot33_dong_y_clean_rest.py
+tests/test_dot38_clean_copy_guards.py
+tests/test_dot39_nguyen_luu_tuong_so.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py
@@ -178,6 +180,7 @@ tests/test_precompute_and_critique_users.py
 tests/test_privacy_founder_isolation.py
 tests/test_progressions.py
 tests/test_promo_codes.py
+tests/test_published_pdf_embedded.py
 tests/test_resend_client.py
 tests/test_restoration_plan.py
 tests/test_restored_books_list.py
