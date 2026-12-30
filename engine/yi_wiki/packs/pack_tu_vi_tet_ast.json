@@ -2517,7 +2517,7 @@
         "field": "lech_thu_tu_ab_ba",
         "value": true
       },
-      "primary_statement_vi": "Khi phép hợp tuổi cho kết quả hoàn toàn đối xứng f(a, b) == f(b, a), các nhãn cân bằng, tương trợ và cần giao tiếp khéo nhất quán tuyệt đối bất kể thứ tự hai người.",
+      "primary_statement_vi": "Khi phép hợp tuổi cho kết quả hoàn toàn đối xứng giá trị tương hợp (A, B) trùng khớp tuyệt đối với (B, A), các nhãn cân bằng, tương trợ và cần giao tiếp khéo nhất quán tuyệt đối bất kể thứ tự hai người.",
       "reversed_statement_vi": "Nếu phát hiện lệch thứ tự khi đổi chỗ hai người trong cặp tuổi, coi đó là lỗi bất biến thuật toán cần chặn ngay chứ không được diễn giải thành thiên vị vai vế.",
       "why_root_vi": "Tương tác giữa hai tọa độ ngang hàng thuộc quan hệ đối xứng trên tập tích S × S; lỗi không giao hoán phá vỡ tính nhất quán logic ngay từ đầu vào.",
       "replaces_legacy_atom_ids": [],
