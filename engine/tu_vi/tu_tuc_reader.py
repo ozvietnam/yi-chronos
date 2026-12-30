@@ -26,12 +26,20 @@ CHI_RING = ["ty", "suu", "dan", "mao", "thin", "ti",
 # chi DƯƠNG = index chẵn (Tý Dần Thìn Ngọ Thân Tuất) → hơi thiên trai; ÂM → hơi thiên gái
 
 KHOI_VIET = {"thien_khoi", "thien_viet"}                     # → hỗ trợ con trai
-DAO_HONG = {"hong_loan", "dao_hoa", "dai_hao_nien"}               # đào-hồng → hỗ trợ con gái
+DAO_HONG = {"hong_loan", "dao_hoa", "ham_tri", "dai_hao_nien"}    # đào-hồng → hỗ trợ con gái
 
 # Vòng Tràng Sinh thịnh → tăng số con; suy/tử → giảm
 TS_THINH = {"ts_trang_sinh", "ts_lam_quan", "ts_de_vuong", "ts_quan_doi"}
 TS_SUY = {"ts_suy", "ts_benh", "ts_tu", "ts_mo", "ts_tuyet"}
 GIAM_CON = {"co_than", "qua_tu", "loc_ton", "dia_khong", "dia_kiep", "kiep_sat"}
+_GIAM_CON_VI = {
+    "co_than": "Cô Thần",
+    "qua_tu": "Quả Tú",
+    "loc_ton": "Lộc Tồn",
+    "dia_khong": "Địa Không",
+    "dia_kiep": "Địa Kiếp",
+    "kiep_sat": "Kiếp Sát",
+}
 
 VI_NAME = {
     "tu_vi": "Tử Vi", "thien_co": "Thiên Cơ", "thai_duong": "Thái Dương",
@@ -98,7 +106,8 @@ def read_tu_tuc(la_so_input: dict) -> dict:
         score -= 0.5; yeu_to.append("vòng Tràng Sinh suy/bệnh → không nhiều")
     giam = stars & GIAM_CON
     if giam:
-        score -= 1; yeu_to.append(f"có {', '.join(sorted(giam))} → khuynh hướng ít/khó")
+        giam_vi = ", ".join(sorted(_GIAM_CON_VI.get(s, s) for s in giam))
+        score -= 1; yeu_to.append(f"có {giam_vi} → khuynh hướng ít/khó")
     muon = chi in (la_so_input.get("tuan_chi") or []) or chi in (la_so_input.get("triet_chi") or [])
     if muon:
         yeu_to.append("Tuần/Triệt án cung → con đến muộn (không phải vô sinh)")
