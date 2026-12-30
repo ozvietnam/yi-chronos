@@ -19,6 +19,7 @@ describe("CheiroPalmGuide — 7 dáng tay Cheiro & phản biện Galton (1892)",
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
     const buttons = [...host.querySelectorAll("button.cg-chip")];
     expect(buttons.length).toBe(7);
+    expect(host.textContent).toContain("Vuông vức (Square)");
     expect(host.textContent).toContain("tính trật tự, kỷ luật");
     expect(host.textContent).toContain("tuyệt đối không đo tuổi thọ");
     expect(host.textContent).toContain("~46%");
