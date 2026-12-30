@@ -65,8 +65,11 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
             for i, x in enumerate(obj):
                 _walk_prose(x, key, f"{path}[{i}]")
         elif isinstance(obj, str):
-            for bad in ("t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN"):
+            for bad in ("t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN", "TIER_"):
                 assert bad not in obj, f"{path} còn lọt {bad!r}: {obj[:80]!r}"
+            import re as _re
+            m_snake = _re.search(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b", obj)
+            assert not m_snake, f"{path} còn lọt snake_case {m_snake.group(0)!r}: {obj[:80]!r}"
 
     _walk_prose(data)
 
