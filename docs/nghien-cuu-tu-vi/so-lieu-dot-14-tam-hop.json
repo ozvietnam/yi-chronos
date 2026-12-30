@@ -1,0 +1,142 @@
+{
+  "n_main_stars": 14,
+  "element_counts_first": {
+    "hỏa": 2,
+    "kim": 2,
+    "mộc": 2,
+    "thổ": 3,
+    "thủy": 5
+  },
+  "dual_element_stars": {
+    "Tham Lang": [
+      "mộc",
+      "thủy"
+    ],
+    "Cự Môn": [
+      "thủy",
+      "thổ"
+    ],
+    "Thất Sát": [
+      "kim",
+      "hỏa"
+    ]
+  },
+  "groups": {
+    "tu_vu_liem": {
+      "stars": [
+        "Tử Vi",
+        "Vũ Khúc",
+        "Liêm Trinh"
+      ],
+      "raw_elements": {
+        "Tử Vi": "thổ",
+        "Vũ Khúc": "kim",
+        "Liêm Trinh": "hỏa"
+      },
+      "first_element_is_sinh_chain": true,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos": 1,
+      "valid_examples": [
+        [
+          "thổ",
+          "kim",
+          "hỏa"
+        ]
+      ]
+    },
+    "sat_pha_tham": {
+      "stars": [
+        "Thất Sát",
+        "Phá Quân",
+        "Tham Lang"
+      ],
+      "raw_elements": {
+        "Thất Sát": "kim / hỏa",
+        "Phá Quân": "thủy",
+        "Tham Lang": "mộc / thủy"
+      },
+      "first_element_is_sinh_chain": true,
+      "total_element_combos": 4,
+      "valid_sinh_chain_combos": 2,
+      "valid_examples": [
+        [
+          "kim",
+          "thủy",
+          "mộc"
+        ],
+        [
+          "hỏa",
+          "thủy",
+          "mộc"
+        ]
+      ]
+    },
+    "co_nguyet_dong_luong": {
+      "stars": [
+        "Thiên Cơ",
+        "Thái Âm",
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "raw_elements": {
+        "Thiên Cơ": "mộc",
+        "Thái Âm": "thủy",
+        "Thiên Đồng": "thủy",
+        "Thiên Lương": "thổ"
+      },
+      "first_element_is_sinh_chain": false,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos": 0,
+      "valid_examples": []
+    },
+    "phu_tuong": {
+      "stars": [
+        "Thiên Phủ",
+        "Thiên Tướng"
+      ],
+      "raw_elements": {
+        "Thiên Phủ": "thổ",
+        "Thiên Tướng": "thủy"
+      },
+      "first_element_is_sinh_chain": false,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos": 0,
+      "valid_examples": []
+    },
+    "cu_nhat": {
+      "stars": [
+        "Cự Môn",
+        "Thái Dương"
+      ],
+      "raw_elements": {
+        "Cự Môn": "thủy / thổ",
+        "Thái Dương": "hỏa"
+      },
+      "first_element_is_sinh_chain": false,
+      "total_element_combos": 2,
+      "valid_sinh_chain_combos": 1,
+      "valid_examples": [
+        [
+          "thổ",
+          "hỏa"
+        ]
+      ]
+    }
+  },
+  "monte_carlo": {
+    "iterations": 50000,
+    "seed": 20261230,
+    "p_both_triples_sinh_first_element": 0.0639,
+    "p_at_least_one_triple_sinh_first_element": 0.4501,
+    "p_both_triples_sinh_allowing_dual_elements": 0.1019,
+    "alpha": 0.05,
+    "reject_h0_at_005": false
+  },
+  "q4_phu_thi_polarity": {
+    "total_lines": 786,
+    "pos_keyword_lines": 294,
+    "neg_keyword_lines": 227,
+    "both_pos_and_neg_lines": 79,
+    "neutral_lines": 344
+  }
+}
