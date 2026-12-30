@@ -274,7 +274,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <p v-if="errViTri" class="hc-err">{{ errViTri }}</p>
 
       <div v-if="age !== null" class="hc-me">
-        👤 <strong>{{ personName || "Anh" }}</strong> · sinh {{ birthYear }} · <strong>{{ age }} tuổi</strong> (năm {{ nowYear }})
+        👤 <strong>{{ personName || "Bạn" }}</strong> · sinh {{ birthYear }} · <strong>{{ age }} tuổi</strong> (năm {{ nowYear }})
         <span class="hc-me-note">— lá số nói <b>LÀ AI</b>; Hoàng Cực nói đang ở <b>MÙA NÀO</b></span>
       </div>
 
@@ -290,9 +290,9 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <div class="hc-pos-line">☀ {{ viTri.hoi.label }} <em v-if="viTri.hoi.note">— {{ viTri.hoi.note }}</em></div>
           <div class="hc-pos-line">⟳ {{ viTri.van.label }} ({{ viTri.van.start }} → {{ viTri.van.end }})</div>
           <div class="hc-pos-line">◈ {{ viTri.the.label }} ({{ viTri.the.start }} → {{ viTri.the.end }}) — năm thứ {{ viTri.the.nam_trong_the }}/30</div>
-          <div class="hc-pos-line hc-namque" v-if="namQue">🎴 Năm-quẻ {{ year }}<span v-if="birthYear"> · Anh {{ year - birthYear }} tuổi</span>:
+          <div class="hc-pos-line hc-namque" v-if="namQue">🎴 Năm-quẻ {{ year }}<span v-if="birthYear"> · Bạn {{ year - birthYear }} tuổi</span>:
             <strong>{{ namQue.han }} {{ namQue.viet }}</strong>
-            <em>(phép 经世 · thế-quẻ {{ namQue.the_que }} · kiểm 10/10 chính văn 304-313)</em></div>
+            <em>(phép Kinh Thế · thế-quẻ {{ namQue.the_que }} · kiểm 10/10 chính văn 304-313)</em></div>
           <div class="hc-pos-line hc-pending" v-else>Năm-quẻ: chưa có trong nguồn (ngoài 304–313 &amp; 2020–2103) — không suy diễn</div>
         </div>
 
@@ -314,7 +314,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
         </div>
 
         <div v-if="atoms.length" class="hc-atoms">
-          <h4>📖 Sách nói (atoms trích từ 皇极经世书今说)</h4>
+          <h4>📖 Tư liệu sách trích <small class="hc-pending">(Hoàng Cực Kinh Thế Kim Thuyết · 皇极经世书今说)</small></h4>
           <div v-for="a in atoms" :key="a.atom_id" class="hc-atom">
             <div class="hc-atom-q">{{ a.question }}</div>
             <blockquote v-if="a.quote">{{ a.quote }} <cite>— tr.{{ a.page }}</cite></blockquote>
@@ -342,8 +342,8 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <div v-if="tbLap" class="hc-lapso">
         <div class="hc-bm-head">
           Bát tự: <b>{{ tbLap.ban_menh.bat_tu_sinh }}</b> · {{ tbLap.ban_menh.am_lich }} ·
-          先天 <b>{{ tbLap.ban_menh.tien_thien_menh_so }}</b> · 五音 {{ tbLap.ban_menh.ngu_am }} ·
-          本命数 <b>{{ tbLap.ban_menh.ban_menh_so }}</b> · 辟卦 <b>{{ tbLap.ban_menh.thap_nhi_tich_quai || "—" }}</b> · {{ tbLap.ban_menh.khao_khac }}
+          Tiên thiên <b>{{ tbLap.ban_menh.tien_thien_menh_so }}</b> · Ngũ âm {{ tbLap.ban_menh.ngu_am }} ·
+          Số bản mệnh <b>{{ tbLap.ban_menh.ban_menh_so }}</b> · Quẻ tịch <b>{{ tbLap.ban_menh.thap_nhi_tich_quai || "—" }}</b> · {{ tbLap.ban_menh.khao_khac }}
         </div>
 
         <div v-if="tbLap.ban_menh.ban_menh_dieu_van" class="hc-dv-block">
@@ -529,7 +529,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
       <div v-if="tbVanNien" class="hc-lapso">
         <div class="hc-dich-bar">
           <button class="hc-dich-btn" :disabled="tbDichLoading" @click="dichDieuVan">
-            {{ tbDichLoading ? "Đang dịch…" : "Dịch &amp; lời bình cổ văn" }}
+            {{ tbDichLoading ? "Đang dịch…" : "Dịch & lời bình cổ văn" }}
           </button>
           <span class="hc-pending">Dịch điều văn cổ văn → tiếng Việt + lời bình (đọc đồng dạng, không tiên tri). Dịch 1 lần lưu lại.</span>
           <span v-if="tbDichErr" class="hc-dich-err">⚠ {{ tbDichErr }}</span>

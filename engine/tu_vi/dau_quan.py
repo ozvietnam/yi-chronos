@@ -183,18 +183,18 @@ def interpret_dau_quan(palace_name: str, has_cat: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    # Founder test
-    print("=== Đẩu Quân test — founder 1988-06-05 23:30 (lunar tháng 4, giờ Tý) ===")
+    # Mẫu kiểm thử tổng hợp
+    print("=== Đẩu Quân test — mẫu kiểm thử (tháng 4 âm lịch, giờ Ngọ) ===")
     print("\nLưu niên 2026 (Bính Ngọ):")
-    r = compute_dau_quan("Ngọ", lunar_month=4, hour_branch="Tý")
+    r = compute_dau_quan("Ngọ", lunar_month=4, hour_branch="Ngọ")
     print(f"  {r['trace']}")
     print(f"  → Đẩu Quân tại {r['dau_quan_branch']}")
 
     print("\nLưu niên 2027 (Đinh Mùi):")
-    r = compute_dau_quan("Mùi", lunar_month=4, hour_branch="Tý")
+    r = compute_dau_quan("Mùi", lunar_month=4, hour_branch="Ngọ")
     print(f"  → Đẩu Quân tại {r['dau_quan_branch']}")
 
     print("\n12 tháng lưu nguyệt 2026 (Bính Ngọ):")
-    months = compute_dau_quan_for_months("Ngọ", 4, "Tý")
+    months = compute_dau_quan_for_months("Ngọ", 4, "Ngọ")
     for m in months:
         print(f"  Tháng {m['luu_nguyet_month']}: Đẩu Quân tại {m['dau_quan_branch']}")
