@@ -1,4 +1,4 @@
-# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 9 Đợt Nghiên Cứu (`TN1–TN23`)
+# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 10 Đợt Nghiên Cứu (`TN1–TN26`)
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Danh mục trọn bộ 9 Đợt (`TN1–TN23`, `36` tạo phẩm + mục lục này)
+## 2. Danh mục trọn bộ 10 Đợt (`TN1–TN26`, `40` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`pytest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -28,11 +28,12 @@
 | **Đợt 6** | `TN16–TN17`: Lực thống kê `N = 300` cân bằng thế kỷ sinh, `Bệnh–Thuốc`, kiểm toán `12` mô-đun & `19` lá cổ | [06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md](06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md) | [so-lieu-dot-6.json](so-lieu-dot-6.json) | [kiem_chung_bat_tu_dot_6.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_6.py) | [test_kiem_chung_bat_tu_dot_6.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_6.py) |
 | **Đợt 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 seed) & 10 ngày Tết 2027 | [07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md](07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md) | [so-lieu-dot-7.json](so-lieu-dot-7.json) | [kiem_chung_bat_tu_dot_7.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_7.py) | [test_kiem_chung_bat_tu_dot_7.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_7.py) |
 | **Đợt 8** | `TN20–TN21`: Độ nhạy giờ Dạ Tý `23:00–23:59` (`~60%` lật nhãn tương hợp, `~65%` đổi Dụng thần) & trọn `30` ngày tháng Giêng Đinh Mùi 2027 | [08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md](08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md) | [so-lieu-dot-8.json](so-lieu-dot-8.json) | [kiem_chung_bat_tu_dot_8.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_8.py) | [test_kiem_chung_bat_tu_dot_8.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_8.py) |
-| **Đợt 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 *(liên kết kích hoạt khi `#475` gộp)* | [09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md](09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md) | [so-lieu-dot-9.json](so-lieu-dot-9.json) | [kiem_chung_bat_tu_dot_9.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_9.py) | [test_kiem_chung_bat_tu_dot_9.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_9.py) |
+| **Đợt 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 | [09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md](09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md) | [so-lieu-dot-9.json](so-lieu-dot-9.json) | [kiem_chung_bat_tu_dot_9.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_9.py) | [test_kiem_chung_bat_tu_dot_9.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_9.py) |
+| **Đợt 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | [10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md](10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md) | [so-lieu-dot-10.json](so-lieu-dot-10.json) | [kiem_chung_bat_tu_dot_10.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_10.py) | [test_kiem_chung_bat_tu_dot_10.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_10.py) |
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN23` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN26` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |
@@ -45,6 +46,7 @@
 | **Sổ đính chính `19` lá sách cổ** (`11` *SVH* + `8` *TTT*), trong đó **`16/19`** có ứng viên sửa đúng `1` chữ (`Hamming = 1`) | — | **`gieo_duyen.py`:** lệch biên Lập Xuân (**`9.48%`** dân số sai Năm Can-Chi, `4.76%` sai Nạp Âm, `4.24%` sai Cung Phi); bất đối xứng Tây `55.83%` / Đông `44.17%`; `marriage_years` dương **`100.00%`**; `hn_nam_chi_ngay = 100.0%` |
 | **Phân bố nền chính xác chống `Barnum` (Đợt 7):** Thần Số **`9^8 = 43.046.721`** tổ hợp (`71,20/100`, `41,66% / 46,86% / 11,49%`); Bát Tự **`20.000` cặp × 2 seed** tách rõ `nam–nữ` (`26,2%` rất thuận, TB `1,93`) vs `cùng giới` (`21,1%` rất thuận, TB `1,53`) | — | **Độ nhạy giờ Dạ Tý `23:00–23:59` (Đợt 8):** đổi quy ước `23h` lật **`59,92%–60,78%`** nhãn tương hợp & **`64,70%–65,20%`** Dụng thần (đã gắn cảnh báo song song tại `#460` & `#463`) |
 | **Tết Đinh Mùi 2027 (Đợt 9):** Mùng 1–7 hai phái Kỳ Môn đồng thuận **`100%` (`0/84`)**, **`60/60`** tuổi có ngày Hoàng Đạo sạch cờ & không xung | — | **Hai phái Kỳ Môn (Đợt 9):** lệch cục **`39,5%`** (`395/1.000`) & lật hướng số 1 **`33,1%–33,5%`** (`Đi xa`/`Khởi nghiệp`) |
+| **Ma trận 2027 (Đợt 10):** `5/11` năm (`2020–2030`) Lập Xuân trước Tết (2027: `04/02 08:46` VN, sớm `+2` ngày); `30` ngày Giêng đối xứng `3` ngày/Thập Thần, độc lập với Hoàng Đạo (`χ² = 1,875`, `p = 0,7587`) | Chú thích Số Chủ `11/2`, `22/4`, `33/6` tùy chọn trên ô Năm Cá Nhân `2027` (`38/366 = 10,38%` bị ẩn về số đơn) | Tin rằng «sinh năm 2027 trước Mùng 1 Tết đều là Bính Ngọ trong Bát Tự» (sai ở `04–05/02/2027` sau `08:46` sáng VN) |
 
 ---
 
@@ -52,7 +54,7 @@
 
 ```bash
 PYTHONPATH=. .venv/bin/python3 -m pytest tests/bat_tu_lab/ -q
-# Kết quả chuẩn sau #475: 42 passed (EXIT=0)
+# Kết quả chuẩn sau Đợt 10: 44 passed (EXIT=0)
 ```
 
 > Lưu ý: Bộ tệp này thuần nghiên cứu thực chứng (nằm hoàn toàn trong `docs/nghien-cuu-bat-tu/`, `scripts/bat_tu_lab/`, `tests/bat_tu_lab/`), **không chỉnh sửa** bất kỳ mã nguồn chạy sản phẩm (`engine/`, `core/`, `api/`, `client/`) nào. Danh sách vá lỗi mã thật sẽ được tách thành Pull Request (yêu cầu gộp mã) kỹ thuật riêng.

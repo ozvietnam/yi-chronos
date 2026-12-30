@@ -1,0 +1,463 @@
+{
+  "dot": 10,
+  "scope": "Thần Số 2027 (Master 11/2), Lập Xuân vs Tết 2020–2030 & Ma trận 10 Nhật Chủ × 30 ngày Giêng 2027",
+  "zero_pii": true,
+  "zero_llm": true,
+  "than_so_2027": {
+    "target_year": 2027,
+    "universal_year_keep_master": 11,
+    "universal_year_single": 2,
+    "n_month_day_combos": 366,
+    "engine_single_digit_dist": {
+      "1": 39,
+      "2": 40,
+      "3": 39,
+      "4": 41,
+      "5": 42,
+      "6": 42,
+      "7": 42,
+      "8": 40,
+      "9": 41
+    },
+    "keep_master_dist": {
+      "1": 39,
+      "2": 31,
+      "3": 39,
+      "4": 14,
+      "5": 42,
+      "6": 40,
+      "7": 42,
+      "8": 40,
+      "9": 41,
+      "11": 9,
+      "22": 27,
+      "33": 2
+    },
+    "hidden_master_count_366": 38,
+    "hidden_master_pct_366": 10.38,
+    "hidden_master_breakdown_366": {
+      "11": 9,
+      "22": 27,
+      "33": 2
+    },
+    "century_1900_1999_n": 36524,
+    "century_1900_1999_hidden_master_count": 3800,
+    "century_1900_1999_hidden_master_pct": 10.4
+  },
+  "lap_xuan_vs_tet_2020_2030": {
+    "years": "2020-2030",
+    "n_years": 11,
+    "lap_xuan_before_tet_count": 5,
+    "year_2027": {
+      "year": 2027,
+      "lap_xuan_iso": "2027-02-04T09:45:59.933853+08:00",
+      "tet_date": "2027-02-06",
+      "tet_minus_lap_xuan_days": 2,
+      "lap_xuan_before_tet": true
+    },
+    "rows": [
+      {
+        "year": 2020,
+        "lap_xuan_iso": "2020-02-04T17:03:12.054749+08:00",
+        "tet_date": "2020-01-25",
+        "tet_minus_lap_xuan_days": -10,
+        "lap_xuan_before_tet": false
+      },
+      {
+        "year": 2021,
+        "lap_xuan_iso": "2021-02-03T22:58:39.209290+08:00",
+        "tet_date": "2021-02-12",
+        "tet_minus_lap_xuan_days": 9,
+        "lap_xuan_before_tet": true
+      },
+      {
+        "year": 2022,
+        "lap_xuan_iso": "2022-02-04T04:50:35.994415+08:00",
+        "tet_date": "2022-02-01",
+        "tet_minus_lap_xuan_days": -3,
+        "lap_xuan_before_tet": false
+      },
+      {
+        "year": 2023,
+        "lap_xuan_iso": "2023-02-04T10:42:20.856171+08:00",
+        "tet_date": "2023-01-22",
+        "tet_minus_lap_xuan_days": -13,
+        "lap_xuan_before_tet": false
+      },
+      {
+        "year": 2024,
+        "lap_xuan_iso": "2024-02-04T16:26:53.122559+08:00",
+        "tet_date": "2024-02-10",
+        "tet_minus_lap_xuan_days": 6,
+        "lap_xuan_before_tet": true
+      },
+      {
+        "year": 2025,
+        "lap_xuan_iso": "2025-02-03T22:10:13.057709+08:00",
+        "tet_date": "2025-01-29",
+        "tet_minus_lap_xuan_days": -5,
+        "lap_xuan_before_tet": false
+      },
+      {
+        "year": 2026,
+        "lap_xuan_iso": "2026-02-04T04:01:51.392784+08:00",
+        "tet_date": "2026-02-17",
+        "tet_minus_lap_xuan_days": 13,
+        "lap_xuan_before_tet": true
+      },
+      {
+        "year": 2027,
+        "lap_xuan_iso": "2027-02-04T09:45:59.933853+08:00",
+        "tet_date": "2027-02-06",
+        "tet_minus_lap_xuan_days": 2,
+        "lap_xuan_before_tet": true
+      },
+      {
+        "year": 2028,
+        "lap_xuan_iso": "2028-02-04T15:30:53.087997+08:00",
+        "tet_date": "2028-01-26",
+        "tet_minus_lap_xuan_days": -9,
+        "lap_xuan_before_tet": false
+      },
+      {
+        "year": 2029,
+        "lap_xuan_iso": "2029-02-03T21:20:25.195312+08:00",
+        "tet_date": "2029-02-13",
+        "tet_minus_lap_xuan_days": 10,
+        "lap_xuan_before_tet": true
+      },
+      {
+        "year": 2030,
+        "lap_xuan_iso": "2030-02-04T03:08:04.406948+08:00",
+        "tet_date": "2030-02-03",
+        "tet_minus_lap_xuan_days": -1,
+        "lap_xuan_before_tet": false
+      }
+    ]
+  },
+  "nhat_chu_thang_gieng_2027": {
+    "window": "2027-02-06..2027-03-07",
+    "n_days": 30,
+    "n_hoang_dao": 16,
+    "n_flagged_ky": 11,
+    "stem_counts": {
+      "Giáp": 3,
+      "Ất": 3,
+      "Bính": 3,
+      "Đinh": 3,
+      "Mậu": 3,
+      "Kỷ": 3,
+      "Canh": 3,
+      "Tân": 3,
+      "Nhâm": 3,
+      "Quý": 3
+    },
+    "exact_3_days_per_stem": true,
+    "element_hoang_dao_counts": {
+      "mộc": {
+        "total": 6,
+        "hoang_dao": 4
+      },
+      "hỏa": {
+        "total": 6,
+        "hoang_dao": 4
+      },
+      "thổ": {
+        "total": 6,
+        "hoang_dao": 3
+      },
+      "kim": {
+        "total": 6,
+        "hoang_dao": 3
+      },
+      "thủy": {
+        "total": 6,
+        "hoang_dao": 2
+      }
+    },
+    "element_vs_hoang_dao_chi2_df4": 1.875,
+    "element_vs_hoang_dao_p_approx": 0.7587,
+    "by_day_master": {
+      "Giáp": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 2,
+          "Chính Tài": 1,
+          "Chính Ấn": 1,
+          "Kiếp Tài": 1,
+          "Thương Quan": 1,
+          "Thất Sát": 1,
+          "Thực Thần": 2,
+          "Tỷ Kiên": 2
+        }
+      },
+      "Ất": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 1,
+          "Kiếp Tài": 2,
+          "Thiên Tài": 1,
+          "Thiên Ấn": 1,
+          "Thương Quan": 2,
+          "Thất Sát": 2,
+          "Thực Thần": 1,
+          "Tỷ Kiên": 1
+        }
+      },
+      "Bính": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 1,
+          "Chính Tài": 2,
+          "Chính Ấn": 1,
+          "Kiếp Tài": 1,
+          "Thiên Tài": 1,
+          "Thiên Ấn": 2,
+          "Thương Quan": 1,
+          "Tỷ Kiên": 2
+        }
+      },
+      "Đinh": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Tài": 1,
+          "Chính Ấn": 2,
+          "Kiếp Tài": 2,
+          "Thiên Tài": 2,
+          "Thiên Ấn": 1,
+          "Thất Sát": 1,
+          "Thực Thần": 1,
+          "Tỷ Kiên": 1
+        }
+      },
+      "Mậu": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 1,
+          "Chính Tài": 1,
+          "Chính Ấn": 1,
+          "Kiếp Tài": 1,
+          "Thiên Ấn": 2,
+          "Thương Quan": 2,
+          "Thất Sát": 2,
+          "Thực Thần": 1
+        }
+      },
+      "Kỷ": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 2,
+          "Chính Ấn": 2,
+          "Thiên Tài": 1,
+          "Thiên Ấn": 1,
+          "Thương Quan": 1,
+          "Thất Sát": 1,
+          "Thực Thần": 2,
+          "Tỷ Kiên": 1
+        }
+      },
+      "Canh": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 1,
+          "Chính Tài": 1,
+          "Chính Ấn": 1,
+          "Kiếp Tài": 2,
+          "Thiên Tài": 2,
+          "Thương Quan": 1,
+          "Thất Sát": 2,
+          "Tỷ Kiên": 1
+        }
+      },
+      "Tân": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 2,
+          "Chính Tài": 2,
+          "Kiếp Tài": 1,
+          "Thiên Tài": 1,
+          "Thiên Ấn": 1,
+          "Thất Sát": 1,
+          "Thực Thần": 1,
+          "Tỷ Kiên": 2
+        }
+      },
+      "Nhâm": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Quan": 1,
+          "Chính Tài": 1,
+          "Chính Ấn": 2,
+          "Kiếp Tài": 1,
+          "Thiên Tài": 2,
+          "Thiên Ấn": 1,
+          "Thương Quan": 1,
+          "Thực Thần": 2
+        }
+      },
+      "Quý": {
+        "total_days": 30,
+        "unique_thap_than_count": 10,
+        "per_thap_than_total": {
+          "Chính Quan": 3,
+          "Chính Tài": 3,
+          "Chính Ấn": 3,
+          "Kiếp Tài": 3,
+          "Thiên Tài": 3,
+          "Thiên Ấn": 3,
+          "Thương Quan": 3,
+          "Thất Sát": 3,
+          "Thực Thần": 3,
+          "Tỷ Kiên": 3
+        },
+        "hoang_dao_total": 16,
+        "clean_hoang_dao_total": 11,
+        "clean_hoang_dao_by_thap_than": {
+          "Chính Tài": 2,
+          "Chính Ấn": 1,
+          "Thiên Tài": 1,
+          "Thiên Ấn": 2,
+          "Thương Quan": 2,
+          "Thất Sát": 1,
+          "Thực Thần": 1,
+          "Tỷ Kiên": 1
+        }
+      }
+    }
+  }
+}
