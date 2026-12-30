@@ -710,8 +710,7 @@ def sync_chan_dung(req: ChanDungSyncRequest,
 @router.get("/tu-vi/per-cung")
 def sync_tu_vi_per_cung(firebase_uid: str, person_key: str = "self",
                         x_api_key: Optional[str] = Header(None, alias="X-API-Key")) -> dict:
-    """Luận TỪNG CUNG theo SAO (free) cho AppChat (yêu cầu #2 2026-06-24): mỗi cung kèm chính tinh
-    thực tế + nghĩa sao + câu luận-theo-sao. Biến lá số 'nông' → có chiều sâu. Đọc đồng dạng."""
+    """Luận từng cung theo sao (miễn phí): mỗi cung kèm chính tinh thực tế, nghĩa sao và lời luận tham khảo."""
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.hermes_service import _person_of
