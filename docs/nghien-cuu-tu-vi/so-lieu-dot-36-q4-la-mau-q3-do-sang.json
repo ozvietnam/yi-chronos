@@ -1,0 +1,952 @@
+{
+  "batch": "dot_36_q4_la_mau_va_q3_do_sang",
+  "table_150_tu_vi": {
+    "total_cells": 150,
+    "matched": 150,
+    "mismatches": []
+  },
+  "brightness_q2_vs_q3": {
+    "q3_chinh_tinh_cells": 130,
+    "q3_aux_star_cells": {
+      "Hỏa Tinh": 6,
+      "Linh Tinh": 11,
+      "Văn Khúc": 10,
+      "Văn Xương": 9,
+      "Đà La": 8
+    },
+    "q2_chinh_tinh_cells": 161,
+    "q2_missing_cells": [
+      "Cự Môn@Tỵ",
+      "Phá Quân@Mùi",
+      "Phá Quân@Thân",
+      "Thiên Cơ@Mùi",
+      "Thái Dương@Tỵ",
+      "Thất Sát@Tý",
+      "Thất Sát@Mùi"
+    ],
+    "q2_ambiguous_double_print": [
+      "Phá Quân@Mùi"
+    ],
+    "q2_missing_filled_by_q3": [
+      {
+        "star": "Cự Môn",
+        "branch": "Tỵ",
+        "q3": "binh",
+        "tan_bien": "ham",
+        "trung_chau": "binh"
+      },
+      {
+        "star": "Phá Quân",
+        "branch": "Mùi",
+        "q3": "vuong",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu"
+      },
+      {
+        "star": "Phá Quân",
+        "branch": "Thân",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham"
+      },
+      {
+        "star": "Thiên Cơ",
+        "branch": "Mùi",
+        "q3": "ham",
+        "tan_bien": "dac",
+        "trung_chau": "ham"
+      },
+      {
+        "star": "Thái Dương",
+        "branch": "Tỵ",
+        "q3": "vuong",
+        "tan_bien": "mieu",
+        "trung_chau": "vuong"
+      },
+      {
+        "star": "Thất Sát",
+        "branch": "Tý",
+        "q3": "vuong",
+        "tan_bien": "mieu",
+        "trung_chau": "vuong"
+      },
+      {
+        "star": "Thất Sát",
+        "branch": "Mùi",
+        "q3": "mieu",
+        "tan_bien": "dac",
+        "trung_chau": "vuong"
+      }
+    ],
+    "missing_in_both_q2_q3": [],
+    "q2_vs_q3_overlap": 123,
+    "q2_vs_q3_same": 105,
+    "q2_vs_q3_diffs": [
+      {
+        "star": "Cự Môn",
+        "branch": "Sửu",
+        "q2": "bat_dac",
+        "q3": "vuong",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Liêm Trinh",
+        "branch": "Dần",
+        "q2": "binh",
+        "q3": "mieu",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Phá Quân",
+        "branch": "Dần",
+        "q2": "dac",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Cơ",
+        "branch": "Dậu",
+        "q2": "mieu",
+        "q3": "vuong",
+        "tan_bien": "mieu",
+        "trung_chau": "vuong",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": true
+      },
+      {
+        "star": "Thiên Cơ",
+        "branch": "Thìn",
+        "q2": "loi",
+        "q3": "mieu",
+        "tan_bien": "mieu",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Cơ",
+        "branch": "Tuất",
+        "q2": "loi",
+        "q3": "mieu",
+        "tan_bien": "mieu",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Lương",
+        "branch": "Mão",
+        "q2": "mieu",
+        "q3": "dac",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": true,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Lương",
+        "branch": "Tuất",
+        "q2": "mieu",
+        "q3": "dac",
+        "tan_bien": "mieu",
+        "trung_chau": "vuong",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": true
+      },
+      {
+        "star": "Thiên Lương",
+        "branch": "Tỵ",
+        "q2": "binh",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Phủ",
+        "branch": "Thìn",
+        "q2": "mieu",
+        "q3": "vuong",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": true,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Phủ",
+        "branch": "Tuất",
+        "q2": "mieu",
+        "q3": "vuong",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": true,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Đồng",
+        "branch": "Dậu",
+        "q2": "binh",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "binh",
+        "q3_agrees_tc": false,
+        "q2_agrees_tc": true,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Đồng",
+        "branch": "Mùi",
+        "q2": "bat_dac",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thiên Đồng",
+        "branch": "Sửu",
+        "q2": "bat_dac",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thái Dương",
+        "branch": "Ngọ",
+        "q2": "vuong",
+        "q3": "mieu",
+        "tan_bien": "mieu",
+        "trung_chau": "mieu",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thái Dương",
+        "branch": "Sửu",
+        "q2": "bat_dac",
+        "q3": "ham",
+        "tan_bien": "dac",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": false,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thái Dương",
+        "branch": "Tuất",
+        "q2": "bat_dac",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      },
+      {
+        "star": "Thái Âm",
+        "branch": "Ngọ",
+        "q2": "bat_dac",
+        "q3": "ham",
+        "tan_bien": "ham",
+        "trung_chau": "ham",
+        "q3_agrees_tc": true,
+        "q2_agrees_tc": false,
+        "q3_agrees_tb": true,
+        "q2_agrees_tb": false
+      }
+    ],
+    "q2_vs_q3_diff_tally": {
+      "q3_eq_tc": 12,
+      "q2_eq_tc": 4,
+      "neither_tc": 2,
+      "q3_eq_tb": 12,
+      "q2_eq_tb": 2,
+      "neither_tb": 4
+    },
+    "q3_pairwise_agreement": {
+      "toan_thu_q2": {
+        "same": 105,
+        "overlap": 123,
+        "pct": 85.37
+      },
+      "tan_bien": {
+        "same": 61,
+        "overlap": 130,
+        "pct": 46.92
+      },
+      "trung_chau": {
+        "same": 103,
+        "overlap": 130,
+        "pct": 79.23
+      }
+    },
+    "toi_cells_q3": {
+      "Vũ Khúc": [],
+      "Thất Sát": [],
+      "Phá Quân": [
+        "Dần",
+        "Thân"
+      ],
+      "Thiên Cơ": [
+        "Mùi",
+        "Sửu"
+      ],
+      "Thiên Lương": [
+        "Hợi",
+        "Thân",
+        "Tỵ"
+      ],
+      "Thiên Đồng": [
+        "Dậu",
+        "Mùi",
+        "Ngọ",
+        "Sửu"
+      ],
+      "Thái Dương": [
+        "Hợi",
+        "Sửu",
+        "Tuất",
+        "Tý"
+      ],
+      "Thái Âm": [
+        "Dần",
+        "Mão",
+        "Ngọ",
+        "Thìn",
+        "Tỵ"
+      ]
+    },
+    "toi_cells_q2": {
+      "Vũ Khúc": [],
+      "Thất Sát": [],
+      "Phá Quân": [
+        "Dậu",
+        "Mão"
+      ],
+      "Thiên Cơ": [
+        "Sửu"
+      ],
+      "Thiên Lương": [
+        "Hợi",
+        "Thân"
+      ],
+      "Thiên Đồng": [
+        "Mùi",
+        "Ngọ",
+        "Sửu"
+      ],
+      "Thái Dương": [
+        "Hợi",
+        "Sửu",
+        "Tuất",
+        "Tý"
+      ],
+      "Thái Âm": [
+        "Dần",
+        "Mão",
+        "Ngọ",
+        "Thìn",
+        "Tỵ"
+      ]
+    }
+  },
+  "sample_charts_114_q4": {
+    "total_charts": 114,
+    "evaluated": 113,
+    "skipped": 1,
+    "phan_xu_counts": {
+      "chua_phan_xu": 3,
+      "dong_sinh_in_sai": 4,
+      "khong_ghi_loi": 101,
+      "nhan_cuc_in_lam": 4,
+      "nhan_cuc_in_sai": 2
+    },
+    "cuc_match": 100,
+    "cuc_diff": 13,
+    "menh_match": 107,
+    "menh_diff": 3,
+    "tu_vi_match": 97,
+    "tu_vi_diff": 9,
+    "cuc_discrepancies": [
+      {
+        "trang_in": 185,
+        "ten": "孔仲尼命",
+        "cuc_in": "土五局",
+        "cuc_may": 6,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_sai"
+      },
+      {
+        "trang_in": 185,
+        "ten": "子路之命",
+        "cuc_in": "木二局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_lam"
+      },
+      {
+        "trang_in": 192,
+        "ten": "陳平之命",
+        "cuc_in": "木三局",
+        "cuc_may": 6,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_sai"
+      },
+      {
+        "trang_in": 203,
+        "ten": "周勃之命",
+        "cuc_in": "水三局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_lam"
+      },
+      {
+        "trang_in": 207,
+        "ten": "王欽若命",
+        "cuc_in": "水二局",
+        "cuc_may": 4,
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      },
+      {
+        "trang_in": 213,
+        "ten": "李太白命",
+        "cuc_in": "水二局",
+        "cuc_may": 4,
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      },
+      {
+        "trang_in": 222,
+        "ten": "呂蒙正命",
+        "cuc_in": "水二局",
+        "cuc_may": 6,
+        "thang_nhuan": false,
+        "phan_xu": "chua_phan_xu"
+      },
+      {
+        "trang_in": 224,
+        "ten": "范丹貧命",
+        "cuc_in": "土五局",
+        "cuc_may": 2,
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      },
+      {
+        "trang_in": 224,
+        "ten": "車明貧命",
+        "cuc_in": "金四局",
+        "cuc_may": 6,
+        "thang_nhuan": false,
+        "phan_xu": "chua_phan_xu"
+      },
+      {
+        "trang_in": 232,
+        "ten": "常國公命",
+        "cuc_in": "火六局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "chua_phan_xu"
+      },
+      {
+        "trang_in": 232,
+        "ten": "暨太監命",
+        "cuc_in": "水三局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_lam"
+      },
+      {
+        "trang_in": 235,
+        "ten": "納粟之命",
+        "cuc_in": "水三局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "nhan_cuc_in_lam"
+      },
+      {
+        "trang_in": 241,
+        "ten": "齊味道命",
+        "cuc_in": "金四局",
+        "cuc_may": 3,
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      }
+    ],
+    "menh_discrepancies": [
+      {
+        "trang_in": 207,
+        "ten": "王欽若命",
+        "menh_ve": "Thìn",
+        "menh_may": "Ngọ",
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      },
+      {
+        "trang_in": 213,
+        "ten": "李太白命",
+        "menh_ve": "Tỵ",
+        "menh_may": "Ngọ",
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      },
+      {
+        "trang_in": 241,
+        "ten": "齊味道命",
+        "menh_ve": "Dần",
+        "menh_may": "Sửu",
+        "thang_nhuan": false,
+        "phan_xu": "dong_sinh_in_sai"
+      }
+    ],
+    "tv_discrepancies": [
+      {
+        "trang_in": 186,
+        "ten": "顏亞聖命",
+        "tu_vi_ve": "Hợi",
+        "tu_vi_may": "Mùi",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "未",
+          "ngay_hop": [
+            22,
+            30
+          ]
+        }
+      },
+      {
+        "trang_in": 187,
+        "ten": "端木賜命",
+        "tu_vi_ve": "Thân",
+        "tu_vi_may": "Sửu",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "丑",
+          "ngay_hop": [
+            11,
+            23
+          ]
+        }
+      },
+      {
+        "trang_in": 194,
+        "ten": "張子房命",
+        "tu_vi_ve": "Dần",
+        "tu_vi_may": "Sửu",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "丑",
+          "ngay_hop": [
+            6,
+            11,
+            21
+          ]
+        }
+      },
+      {
+        "trang_in": 207,
+        "ten": "王欽若命",
+        "tu_vi_ve": "Mão",
+        "tu_vi_may": "Tý",
+        "phan_xu": "dong_sinh_in_sai",
+        "lech_ngay": null
+      },
+      {
+        "trang_in": 221,
+        "ten": "殷倫之命",
+        "tu_vi_ve": "Mão",
+        "tu_vi_may": "Hợi",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "亥",
+          "ngay_hop": [
+            12,
+            17,
+            27
+          ]
+        }
+      },
+      {
+        "trang_in": 223,
+        "ten": "杭寬之命",
+        "tu_vi_ve": "Dần",
+        "tu_vi_may": "Thìn",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "辰",
+          "ngay_hop": [
+            2,
+            3,
+            26,
+            27
+          ]
+        }
+      },
+      {
+        "trang_in": 224,
+        "ten": "范丹貧命",
+        "tu_vi_ve": "Mão",
+        "tu_vi_may": "Ngọ",
+        "phan_xu": "dong_sinh_in_sai",
+        "lech_ngay": null
+      },
+      {
+        "trang_in": 233,
+        "ten": "胡總制命",
+        "tu_vi_ve": "Thìn",
+        "tu_vi_may": "Hợi",
+        "phan_xu": "khong_ghi_loi",
+        "lech_ngay": {
+          "theo_dong_in": "亥",
+          "ngay_hop": [
+            3,
+            15,
+            19,
+            27
+          ]
+        }
+      },
+      {
+        "trang_in": 241,
+        "ten": "齊味道命",
+        "tu_vi_ve": "Mùi",
+        "tu_vi_may": "Dậu",
+        "phan_xu": "dong_sinh_in_sai",
+        "lech_ngay": null
+      }
+    ],
+    "box12_charts_checked": 113,
+    "box12_charts_exact": 95,
+    "box12_star_matches": 1011,
+    "box12_star_total": 1149,
+    "box12_multi_ocr_skipped": 17,
+    "box12_discrepancies": [
+      {
+        "trang_in": 186,
+        "ten": "顏亞聖命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 11,
+        "diffs": [
+          "Cự Môn:Thân->Tý",
+          "Phá Quân:Mão->Mùi",
+          "Tham Lang:Mùi->Hợi",
+          "Thiên Phủ:Tỵ->Dậu",
+          "Thiên Tướng:Dậu->Sửu",
+          "Thiên Đồng:Ngọ->Dần",
+          "Thái Dương:Thân->Thìn",
+          "Thái Âm:Ngọ->Tuất",
+          "Thất Sát:Hợi->Mão",
+          "Tử Vi:Hợi->Mùi",
+          "Vũ Khúc:Mùi->Mão"
+        ]
+      },
+      {
+        "trang_in": 187,
+        "ten": "端木賜命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 8,
+        "diffs": [
+          "Cự Môn:Hợi->Ngọ",
+          "Liêm Trinh:Tý->Tỵ",
+          "Phá Quân:Ngọ->Sửu",
+          "Tham Lang:Tuất->Tỵ",
+          "Thiên Tướng:Tý->Mùi",
+          "Thiên Đồng:Mão->Thân",
+          "Thái Dương:Tỵ->Tuất",
+          "Vũ Khúc:Thìn->Dậu"
+        ]
+      },
+      {
+        "trang_in": 194,
+        "ten": "張子房命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 10,
+        "diffs": [
+          "Cự Môn:Tỵ->Ngọ",
+          "Liêm Trinh:Ngọ->Tỵ",
+          "Phá Quân:Tý->Sửu",
+          "Tham Lang:Thìn->Tỵ",
+          "Thiên Phủ:Dần->Mão",
+          "Thiên Đồng:Ngọ->Thân",
+          "Thái Dương:Hợi->Tuất",
+          "Thái Âm:Mão->Thìn",
+          "Tử Vi:Dần->Sửu",
+          "Vũ Khúc:Tuất->Dậu"
+        ]
+      },
+      {
+        "trang_in": 198,
+        "ten": "藺相如命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 10,
+        "diffs": [
+          "Thiên Cơ:Sửu->Ngọ"
+        ]
+      },
+      {
+        "trang_in": 204,
+        "ten": "趙奢之命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 8,
+        "diffs": [
+          "Thái Dương:Thìn->Tuất"
+        ]
+      },
+      {
+        "trang_in": 207,
+        "ten": "王欽若命",
+        "phan_xu": "dong_sinh_in_sai",
+        "n_stars_drawn": 13,
+        "diffs": [
+          "Cự Môn:Thìn->Mùi",
+          "Phá Quân:Hợi->Dần",
+          "Tham Lang:Mão->Ngọ",
+          "Thiên Cơ:Dần->Hợi",
+          "Thiên Lương:Ngọ->Dậu",
+          "Thiên Phủ:Sửu->Thìn",
+          "Thiên Tướng:Tỵ->Thân",
+          "Thiên Đồng:Tuất->Mùi",
+          "Thái Dương:Tý->Dậu",
+          "Thái Âm:Dần->Tỵ",
+          "Thất Sát:Mùi->Tuất",
+          "Tử Vi:Mão->Tý",
+          "Vũ Khúc:Hợi->Thân"
+        ]
+      },
+      {
+        "trang_in": 221,
+        "ten": "殷倫之命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 13,
+        "diffs": [
+          "Cự Môn:Thìn->Thân",
+          "Phá Quân:Thân->Mão",
+          "Tham Lang:Mão->Mùi",
+          "Thiên Cơ:Dần->Tuất",
+          "Thiên Lương:Ngọ->Tuất",
+          "Thiên Phủ:Sửu->Tỵ",
+          "Thiên Tướng:Tỵ->Dậu",
+          "Thiên Đồng:Tuất->Ngọ",
+          "Thái Dương:Tý->Thân",
+          "Thái Âm:Dần->Ngọ",
+          "Thất Sát:Mùi->Hợi",
+          "Tử Vi:Mão->Hợi",
+          "Vũ Khúc:Hợi->Mùi"
+        ]
+      },
+      {
+        "trang_in": 222,
+        "ten": "呂蒙正命",
+        "phan_xu": "chua_phan_xu",
+        "n_stars_drawn": 10,
+        "diffs": [
+          "Cự Môn:Ngọ->Dần",
+          "Liêm Trinh:Tỵ->Dậu",
+          "Phá Quân:Sửu->Dậu",
+          "Tham Lang:Tỵ->Sửu",
+          "Thiên Cơ:Tý->Thìn",
+          "Thiên Phủ:Mão->Hợi",
+          "Thiên Đồng:Thân->Tý",
+          "Thái Dương:Dậu->Dần",
+          "Thái Âm:Thìn->Tý",
+          "Vũ Khúc:Tuất->Sửu"
+        ]
+      },
+      {
+        "trang_in": 223,
+        "ten": "杭寬之命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 13,
+        "diffs": [
+          "Cự Môn:Tỵ->Mão",
+          "Liêm Trinh:Ngọ->Thân",
+          "Phá Quân:Tý->Tuất",
+          "Tham Lang:Thìn->Dần",
+          "Thiên Cơ:Sửu->Mão",
+          "Thiên Lương:Mùi->Tỵ",
+          "Thiên Phủ:Dần->Tý",
+          "Thiên Tướng:Ngọ->Thìn",
+          "Thiên Đồng:Dậu->Hợi",
+          "Thái Dương:Hợi->Sửu",
+          "Thái Âm:Mão->Sửu",
+          "Tử Vi:Dần->Thìn",
+          "Vũ Khúc:Tuất->Tý"
+        ]
+      },
+      {
+        "trang_in": 224,
+        "ten": "范丹貧命",
+        "phan_xu": "dong_sinh_in_sai",
+        "n_stars_drawn": 14,
+        "diffs": [
+          "Cự Môn:Thìn->Sửu",
+          "Liêm Trinh:Mùi->Tuất",
+          "Phá Quân:Hợi->Thân",
+          "Tham Lang:Mão->Tý",
+          "Thiên Cơ:Dần->Tỵ",
+          "Thiên Lương:Ngọ->Mão",
+          "Thiên Phủ:Sửu->Tuất",
+          "Thiên Tướng:Tỵ->Dần",
+          "Thiên Đồng:Tuất->Sửu",
+          "Thái Dương:Tý->Mão",
+          "Thái Âm:Dần->Hợi",
+          "Thất Sát:Mùi->Thìn",
+          "Tử Vi:Mão->Ngọ",
+          "Vũ Khúc:Hợi->Dần"
+        ]
+      },
+      {
+        "trang_in": 224,
+        "ten": "車明貧命",
+        "phan_xu": "chua_phan_xu",
+        "n_stars_drawn": 13,
+        "diffs": [
+          "Cự Môn:Tý->Dần",
+          "Liêm Trinh:Hợi->Dậu",
+          "Phá Quân:Mùi->Dậu",
+          "Tham Lang:Hợi->Sửu",
+          "Thiên Cơ:Ngọ->Thìn",
+          "Thiên Lương:Dần->Thìn",
+          "Thiên Phủ:Dậu->Hợi",
+          "Thiên Tướng:Sửu->Mão",
+          "Thiên Đồng:Dần->Tý",
+          "Thái Dương:Thìn->Dần",
+          "Thái Âm:Tuất->Tý",
+          "Tử Vi:Mùi->Tỵ",
+          "Vũ Khúc:Mão->Sửu"
+        ]
+      },
+      {
+        "trang_in": 228,
+        "ten": "萬兩溪命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 6,
+        "diffs": [
+          "Thiên Đồng:Thân->Mão",
+          "Thái Dương:Dậu->Tỵ"
+        ]
+      },
+      {
+        "trang_in": 232,
+        "ten": "暨太監命",
+        "phan_xu": "nhan_cuc_in_lam",
+        "n_stars_drawn": 12,
+        "diffs": [
+          "Thiên Tướng:Thìn->Tỵ"
+        ]
+      },
+      {
+        "trang_in": 233,
+        "ten": "胡總制命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 12,
+        "diffs": [
+          "Cự Môn:Mão->Thân",
+          "Liêm Trinh:Thân->Mão",
+          "Phá Quân:Tuất->Mão",
+          "Thiên Cơ:Mão->Tuất",
+          "Thiên Lương:Tỵ->Tuất",
+          "Thiên Phủ:Tý->Tỵ",
+          "Thiên Tướng:Thìn->Dậu",
+          "Thiên Đồng:Hợi->Ngọ",
+          "Thái Dương:Sửu->Thân",
+          "Thái Âm:Sửu->Ngọ",
+          "Thất Sát:Ngọ->Hợi",
+          "Tử Vi:Thìn->Hợi"
+        ]
+      },
+      {
+        "trang_in": 235,
+        "ten": "納粟之命",
+        "phan_xu": "nhan_cuc_in_lam",
+        "n_stars_drawn": 10,
+        "diffs": [
+          "Thất Sát:Dần->Mão"
+        ]
+      },
+      {
+        "trang_in": 239,
+        "ten": "呂太后命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 10,
+        "diffs": [
+          "Thiên Tướng:Dậu->Tuất"
+        ]
+      },
+      {
+        "trang_in": 240,
+        "ten": "林御史命",
+        "phan_xu": "khong_ghi_loi",
+        "n_stars_drawn": 11,
+        "diffs": [
+          "Thiên Cơ:Tỵ->Mùi"
+        ]
+      },
+      {
+        "trang_in": 241,
+        "ten": "齊味道命",
+        "phan_xu": "dong_sinh_in_sai",
+        "n_stars_drawn": 13,
+        "diffs": [
+          "Cự Môn:Tý->Tuất",
+          "Liêm Trinh:Hợi->Sửu",
+          "Phá Quân:Mùi->Tỵ",
+          "Tham Lang:Hợi->Dậu",
+          "Thiên Cơ:Ngọ->Thân",
+          "Thiên Lương:Dần->Tý",
+          "Thiên Phủ:Dậu->Mùi",
+          "Thiên Tướng:Sửu->Hợi",
+          "Thiên Đồng:Dần->Thìn",
+          "Thái Dương:Thìn->Ngọ",
+          "Thái Âm:Tuất->Thân",
+          "Tử Vi:Mùi->Dậu",
+          "Vũ Khúc:Mão->Tỵ"
+        ]
+      }
+    ]
+  }
+}
