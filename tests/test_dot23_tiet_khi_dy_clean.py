@@ -16,7 +16,8 @@ from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
 
 
 def test_dot23_no_t_now_dev_token_in_reader_pack_text() -> None:
-    raw = Path("engine/yi_wiki/packs/pack_hien_truong_tnow.json").read_text(encoding="utf-8")
+    repo_root = Path(__file__).resolve().parents[1]
+    raw = (repo_root / "engine/yi_wiki/packs/pack_hien_truong_tnow.json").read_text(encoding="utf-8")
     data = json.loads(raw)
     rule_cards = data.get("rule_cards", [])
     assert rule_cards, "pack_hien_truong_tnow.json phải có rule_cards"
