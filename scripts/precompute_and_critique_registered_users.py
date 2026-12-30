@@ -304,10 +304,26 @@ def _save_user_publication_and_casting(
     zi_conv = str(record.get("zi_convention") or "auto")
     resolved_zi = str(record.get("resolved_zi") or ("early" if _resolve_use_early_zi(zi_conv) else "late"))
     as_of_date = str(record.get("as_of_date") or "")
-    birth_place_hash = _short_hash(str(record["birth_place"]).strip()) if record.get("birth_place") else ""
-    input_digest = hashlib.sha256(
-        f"{uid}|{safe_pk}|{record['birth_datetime_local']}|{record['timezone']}|{birth_place_hash}|{record['gender']}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
-    ).hexdigest()[:16]
+    birth_place_raw = str(record.get("birth_place") or "").strip() or None
+    birth_place_hash = _short_hash(birth_place_raw) if birth_place_raw else ""
+    try:
+        from engine.cross_paradigm.trang_hoi_tu import compute_cache_input_digest
+
+        input_digest = compute_cache_input_digest(
+            user_id=uid,
+            person_key=safe_pk,
+            birth_datetime_local=str(record["birth_datetime_local"]),
+            timezone=str(record["timezone"]),
+            birth_province=birth_place_raw,
+            gender=str(record["gender"]),
+            zi_convention=zi_conv,
+            resolved_zi=resolved_zi,
+            as_of_date=as_of_date,
+        )
+    except ImportError:
+        input_digest = hashlib.sha256(
+            f"{uid}|{safe_pk}|{str(record['birth_datetime_local'])[:16]}|{record['timezone']}|{birth_place_hash}|{record['gender']}|{zi_conv}|{resolved_zi}|{as_of_date[:7]}".encode("utf-8")
+        ).hexdigest()[:16]
     data_text = json.dumps(record["payload"], ensure_ascii=False, indent=2)
     critique_text = json.dumps(critique, ensure_ascii=False, indent=2)
     md_text = _render_markdown(record["payload"], critique)

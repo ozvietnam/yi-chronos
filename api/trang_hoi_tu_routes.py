@@ -37,7 +37,16 @@ logger = logging.getLogger(__name__)
 _ensured_lock = threading.Lock()
 _ensured_engines: weakref.WeakSet = weakref.WeakSet()
 
-router = APIRouter(prefix="/api/cross-paradigm", tags=["trang-hoi-tu"])
+def _require_api_enabled() -> None:
+    if not _is_api_enabled():
+        raise HTTPException(status_code=503, detail=_GATE_OFF_DETAIL)
+
+
+router = APIRouter(
+    prefix="/api/cross-paradigm",
+    tags=["trang-hoi-tu"],
+    dependencies=[Depends(_require_api_enabled)],
+)
 
 _VALID_GENDERS: frozenset[str] = frozenset({"nam", "nữ", "nu", "male", "female", "m", "f"})
 _VALID_DOMAINS: frozenset[str] = frozenset({
@@ -61,11 +70,6 @@ def _is_api_enabled() -> bool:
     return os.environ.get("YI_TRANG_HOI_TU_API_ENABLED", "0").strip().lower() in _TRUTHY_FLAGS
 
 
-def _require_api_enabled() -> None:
-    if not _is_api_enabled():
-        raise HTTPException(status_code=503, detail=_GATE_OFF_DETAIL)
-
-
 def _try_read_precomputed_cache(
     *,
     uid: str,
@@ -73,12 +77,10 @@ def _try_read_precomputed_cache(
     gender_norm: str,
     tz_info: ZoneInfo,
 ) -> Optional[dict[str, Any]]:
-    """Trả ngay bản đã lưu sẵn đạt `4L_PASS` (<15ms) nếu đúng chủ sở hữu và khớp 9 trường `input_digest`."""
+    """Trả ngay bản đã lưu sẵn đạt `4L_PASS` (<15ms) nếu đúng chủ sở hữu và khớp `input_digest` thống nhất."""
     if not (uid.isascii() and uid.isdigit()):
         return None
     if (req.query_topic or "").strip() or req.facing_deg is not None or req.nhan_tuong_profile:
-        return None
-    if req.birth_longitude is not None or req.birth_mien:
         return None
     pk = (req.person_key or "").strip()
     if not _SAFE_PK_RE.fullmatch(pk) or ".." in pk:
@@ -86,6 +88,7 @@ def _try_read_precomputed_cache(
 
     from core.chronos import _default_early_zi
     from engine import publications as pub_mod
+    from engine.cross_paradigm.trang_hoi_tu import compute_cache_input_digest
 
     db_path = Path(pub_mod.AUTH_DB)
     pub_root = Path(pub_mod.PUB_ROOT)
@@ -93,11 +96,6 @@ def _try_read_precomputed_cache(
         return None
 
     uid_int = int(uid)
-    birth_norm = req.birth_datetime_local.strip().replace(" ", "T")
-    tz_norm = req.timezone.strip()
-    bp_raw = (req.birth_province or "").strip()
-    bp_hash = hashlib.sha256(bp_raw.encode("utf-8")).hexdigest()[:12] if bp_raw else ""
-    canon_gender = "nữ" if gender_norm in ("nữ", "nu", "female", "f") else "nam"
     zi_conv = req.zi_convention
     resolved_zi = ("early" if _default_early_zi() else "late") if zi_conv == "auto" else zi_conv
     as_of_raw = (req.as_of_datetime_local or "").strip()
@@ -112,9 +110,19 @@ def _try_read_precomputed_cache(
             as_of_date = as_of_norm[:10]
     else:
         as_of_date = datetime.now(tz_info).date().isoformat()
-    expected_digest = hashlib.sha256(
-        f"{uid_int}|{pk}|{birth_norm}|{tz_norm}|{bp_hash}|{canon_gender}|{zi_conv}|{resolved_zi}|{as_of_date}".encode("utf-8")
-    ).hexdigest()[:16]
+    expected_digest = compute_cache_input_digest(
+        user_id=uid_int,
+        person_key=pk,
+        birth_datetime_local=req.birth_datetime_local,
+        timezone=req.timezone,
+        birth_province=req.birth_province,
+        birth_mien=req.birth_mien,
+        birth_longitude=req.birth_longitude,
+        gender=gender_norm,
+        zi_convention=zi_conv,
+        resolved_zi=resolved_zi,
+        as_of_date=as_of_date,
+    )
 
     try:
         con = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)

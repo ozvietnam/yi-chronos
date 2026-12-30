@@ -391,17 +391,13 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     get_engine.cache_clear()
 
     client = TestClient(_make_app())
-    # 1. Mặc định OFF -> cả 3 endpoint trả 503
+    # 1. Mặc định OFF -> cả 3 endpoint trả 503 (kể cả ẩn danh, trước cả 401 — CA300-P2-02)
     assert client.post("/api/cross-paradigm/trang-hoi-tu", json={"birth_datetime_local": _NORMAL_ISO}).status_code == 503
     assert client.post(
         "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
-        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
         json={"outcome": "dung", "domain": "su_nghiep"},
     ).status_code == 503
-    assert client.get(
-        "/api/cross-paradigm/trang-hoi-tu/ung-nghiem",
-        headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
-    ).status_code == 503
+    assert client.get("/api/cross-paradigm/trang-hoi-tu/ung-nghiem").status_code == 503
 
     # 2. Bật cờ =1 -> đọc ngay bản lưu sẵn đạt 4L_PASS khớp 9 trường input_digest
     monkeypatch.setenv("YI_TRANG_HOI_TU_API_ENABLED", "1")
@@ -421,13 +417,22 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     con.commit()
     con.close()
 
+    from engine.cross_paradigm.trang_hoi_tu import compute_cache_input_digest
+
     uid, pk, birth_dt, tz, bp, gender, zi_c, res_zi, as_of_d = (
         7, "self", _NORMAL_ISO, "Asia/Ho_Chi_Minh", "Hà Nội", "nam", "early", "early", "2026-12-30",
     )
-    bp_hash = hashlib.sha256(bp.encode("utf-8")).hexdigest()[:12]
-    digest = hashlib.sha256(
-        f"{uid}|{pk}|{birth_dt}|{tz}|{bp_hash}|{gender}|{zi_c}|{res_zi}|{as_of_d}".encode("utf-8")
-    ).hexdigest()[:16]
+    digest = compute_cache_input_digest(
+        user_id=uid,
+        person_key=pk,
+        birth_datetime_local=birth_dt,
+        timezone=tz,
+        birth_province=bp,
+        gender=gender,
+        zi_convention=zi_c,
+        resolved_zi=res_zi,
+        as_of_date=as_of_d,
+    )
     target_dir = pub_root / "u7" / "self" / "trang_hoi_tu_v2"
     target_dir.mkdir(parents=True)
     cached_payload = {
@@ -451,18 +456,19 @@ def test_kill_switch_default_off_and_precomputed_cache_fast_path(tmp_path, monke
     )
     (target_dir / "data.json").write_text(json.dumps(cached_payload), encoding="utf-8")
 
-    # Đúng chủ sở hữu + khớp 9 trường (kể cả gender="male" -> chuẩn "nam") -> trả cache ngay (<15ms)
+    # Đúng chủ sở hữu + khớp khóa đệm thống nhất (kể cả gender="male", HH:mm, birth_mien/lon dẫn xuất & ngày khác cùng tháng)
     r_hit = client.post(
         "/api/cross-paradigm/trang-hoi-tu",
         headers={"X-API-Key": "test-sync-key-123", "X-User-Id": "7"},
         json={
             "person_key": "self",
-            "birth_datetime_local": birth_dt,
+            "birth_datetime_local": birth_dt[:16],
             "timezone": tz,
             "birth_province": bp,
+            "birth_mien": "bac",
             "gender": "male",
             "zi_convention": zi_c,
-            "as_of_datetime_local": _AS_OF_ISO,
+            "as_of_datetime_local": "2026-12-31T23:55:00",
         },
     )
     assert r_hit.status_code == 200
