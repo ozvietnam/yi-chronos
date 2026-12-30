@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -389,7 +390,12 @@ def summarize_profile_for_convergence(
     elif voice == "hut_hoi":
         parts.append("nhịp hơi cuối câu hơi ngắn, nên tập thở chậm 4–4–6 để dư âm vững hơn")
 
-    if isinstance(dist_cm, (int, float)) and not isinstance(dist_cm, bool) and dist_cm <= 40:
+    if (
+        isinstance(dist_cm, (int, float))
+        and not isinstance(dist_cm, bool)
+        and math.isfinite(dist_cm)
+        and 0 < dist_cm <= 40
+    ):
         parts.append(f"khoảng cách chụp gần (~{int(round(dist_cm))} cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi")
 
     if lighting in {"nguoc_sang", "thieu_sang", "toi", "chay_sang"}:
