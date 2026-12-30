@@ -4200,6 +4200,28 @@ def yi_library_restored_book_content(book_id: str, page: int | None = None) -> d
     return get_book_content(book_id, page=page)
 
 
+@app.get("/api/library/restored-books/{book_id}/export-pdf")
+def yi_library_restored_book_export_pdf(book_id: str):
+    """Xuất PDF A5 cho sách phục chế thuộc phạm vi công cộng (từ chối 403 sách chưa rõ bản quyền)."""
+    from fastapi.responses import Response
+    from engine.yi_library.restored_books import render_restored_book_pdf
+
+    try:
+        rendered = render_restored_book_pdf(book_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    if rendered is None:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy sách: {book_id}")
+    pdf_bytes, filename = rendered
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
 @app.get("/api/library/restored-books/search")
 def yi_library_restored_books_search(q: str, max_results: int = 30) -> dict:
     """Full-text search across all restored books. Returns snippets with context."""

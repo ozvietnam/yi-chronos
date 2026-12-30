@@ -201,3 +201,68 @@ it("mở sách hiển thị chia chương thật và ngăn kéo từ điển c�
   expect(drawer.textContent).toContain("不祿");
   expect(drawer.textContent).toContain("Thể Dụng (Bát Tự vs Mai Hoa)");
 });
+
+it("hiển thị kệ Nhân Tướng Học, bảng Markdown an toàn và nút tải PDF chỉ cho sách công cộng", async () => {
+  const pdBook = {
+    book_id: "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+    title: "Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp",
+    category: "Nhân Tướng Học",
+    subject_id: "nhan_tuong",
+    subject_label: "Nhân Tướng Học",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 8,
+    chars: 11000,
+    is_reference_stub: false,
+  };
+  const pdContent = {
+    ...pdBook,
+    status: "ok",
+    content_md:
+      "# Chương 1\n\n> Nguyên văn cổ điển.\n\n| Cổ văn | Giải nghĩa |\n|---|---|\n| 神骨 | <script>alert(1)</script> |",
+    lexicon_4cot: [],
+    homonym_warnings: [],
+  };
+
+  global.fetch = vi.fn(async (url) => {
+    const s = String(url);
+    if (s.includes("/api/library/restored-books/list")) {
+      return { ok: true, json: async () => ({ books: [...BOOKS, pdBook], total_books: 4, total_pages: 392, total_chars: 230000 }) };
+    }
+    if (s.includes("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/content")) {
+      return { ok: true, json: async () => pdContent };
+    }
+    return { ok: true, json: async () => BOOK_CONTENT };
+  });
+
+  const el = document.createElement("div");
+  document.body.appendChild(el);
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+
+  // Sách non-PD không có nút tải PDF
+  const nonPdItem = [...el.querySelectorAll(".rlib-cat li")].find((li) => li.textContent.includes("Trích Thiên Tủy"));
+  nonPdItem.click();
+  await flush();
+  await flush();
+  expect(el.querySelector(".pd-pdf-link")).toBeNull();
+
+  // Sách PD kệ Nhân Tướng Học có nhãn "Tư liệu công cộng", nút tải PDF và bảng được thoát HTML an toàn
+  const pdItem = [...el.querySelectorAll(".rlib-cat li")].find((li) => li.textContent.includes("Thiết Quan Đao"));
+  pdItem.click();
+  await flush();
+  await flush();
+  expect(el.querySelector(".pd-badge")?.textContent?.trim()).toBe("Tư liệu công cộng");
+  expect(el.querySelector(".pd-pdf-link")?.getAttribute("href")).toContain("/export-pdf");
+  expect(el.querySelector(".md-table")).toBeTruthy();
+  expect(el.querySelector(".reader-body blockquote")).toBeTruthy();
+  expect(el.querySelector(".reader-body")?.innerHTML).not.toContain("<script>");
+  expect(el.querySelector(".reader-body")?.textContent).toContain("<script>alert(1)</script>");
+});
+

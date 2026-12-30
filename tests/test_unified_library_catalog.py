@@ -1,4 +1,4 @@
-"""Kiểm thử Danh mục chủ 7 môn × 4 nấc trưởng thành, ưu tiên lớp chữ doc_gg và Từ điển 4 cột."""
+"""Kiểm thử Danh mục chủ 8 môn × 4 nấc trưởng thành, xuất PDF Public Domain, doc_gg và Từ điển 4 cột."""
 from __future__ import annotations
 
 import json
@@ -32,11 +32,24 @@ def _write_doc_gg_book(root: Path, slug: str, nguon: str, pages: list[dict]) -> 
     return d
 
 
-def test_real_catalog_maps_all_books_to_7_subjects_and_separates_3_en_stubs():
+def test_real_catalog_maps_all_books_to_8_subjects_and_separates_3_en_stubs():
     books = restored_books.list_books()
     assert books
     main_subjects = set(unified_catalog.SUBJECT_SHELVES.keys()) - {unified_catalog.REFERENCE_SUBJECT_ID}
-    assert len(main_subjects) == 7
+    assert len(main_subjects) == 8
+    assert "nhan_tuong" in main_subjects
+
+    nt_books = [b for b in books if b["subject_id"] == "nhan_tuong"]
+    nt_ids = {b["book_id"] for b in nt_books}
+    assert {
+        "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
+        "nhan-tuong-tay-phuong-cheiro-galton",
+        "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+    }.issubset(nt_ids)
+    for nb in nt_books:
+        assert nb["public_domain"] is True
+        assert nb["source_license_spdx"] == "PUBLIC-DOMAIN"
+        assert nb["maturity_rung"] == "NAC_4_XUAT_BAN"
 
     ref_books = [b for b in books if b["is_reference_stub"]]
     assert len(ref_books) == 3
@@ -287,3 +300,50 @@ def test_list_books_chars_matches_upgraded_doc_gg_content(tmp_path, monkeypatch)
     full = restored_books.get_book_content(slug)
     assert listed[0]["upgraded_from_doc_gg"] is True
     assert listed[0]["chars"] == full["chars"]
+
+
+def test_export_pdf_allows_public_domain_and_blocks_non_public_domain():
+    client = TestClient(app)
+
+    # Sách cổ PUBLIC-DOMAIN trong kệ Nhân Tướng Học phải xuất PDF thật
+    ok = client.get("/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf")
+    assert ok.status_code == 200, ok.text[:200]
+    assert ok.headers["content-type"].startswith("application/pdf")
+    assert ok.content.startswith(b"%PDF-")
+
+    # Sách hiện đại / chưa khai báo PUBLIC-DOMAIN bắt buộc trả 403 (decisions/0049)
+    blocked = client.get("/api/library/restored-books/ly-thuyet-tuong-so-hoang-tuan/export-pdf")
+    assert blocked.status_code == 403
+
+    # Chặn path traversal
+    missing = client.get("/api/library/restored-books/khong-ton-tai-xyz/export-pdf")
+    assert missing.status_code == 404
+
+
+def test_markdown_to_safe_pdf_html_escapes_script_and_renders_tables():
+    html_out = restored_books._markdown_to_safe_pdf_html(
+        "Test <Title>",
+        "Sub",
+        "> Trích dẫn cổ\n\n| A | B |\n|---|---|\n| 1 | <script>alert(1)</script> |",
+    )
+    assert "<script>" not in html_out
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_out
+    assert "<table>" in html_out
+    assert "<blockquote>" in html_out
+
+
+def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
+    import time
+
+    t0 = time.perf_counter()
+    res = restored_books._escape_inline_md("[a" * 40000)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.5, f"ReDoS regression: {elapsed:.3f}s"
+    assert res.startswith("[a[a")
+
+    linked = restored_books._escape_inline_md("[Xem](https://example.com/a**b**c)")
+    assert linked == '<a href="https://example.com/a**b**c">Xem</a>'
+
+    not_table = restored_books._markdown_to_safe_pdf_html("T", "S", "| col |\n--- not a table")
+    assert "<table>" not in not_table
+

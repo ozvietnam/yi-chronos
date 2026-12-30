@@ -207,25 +207,122 @@ function fmtChars(n) {
   return String(n);
 }
 
-// Dựng văn bản định dạng nhẹ, không kéo thêm thư viện ngoài
+// Dựng văn bản định dạng nhẹ, thoát HTML trước khi chuyển đổi (an toàn XSS, không kéo thêm thư viện ngoài)
+const MD_TABLE_SEP_RE = /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$/;
+
+function escapeInlineMd(line) {
+  const links = [];
+  let out = line.replace(
+    /\[([^\[\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+    (_, label, url) => {
+      const idx = links.length;
+      links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+      return `\u0000LINK${idx}\u0000`;
+    }
+  );
+  out = out.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  out = out.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<i>$1</i>");
+  out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  links.forEach((anchor, idx) => {
+    out = out.replace(`\u0000LINK${idx}\u0000`, () => anchor);
+  });
+  return out;
+}
+
 function renderMd(text) {
   if (!text) return "";
-  let html = text
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escaped = text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const lines = escaped.split(/\r?\n/);
+  const blocks = [];
+  let i = 0;
 
-  html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
-  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-  html = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  html = html.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<i>$1</i>");
-  html = html.replace(/^\* (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(<li>.*?<\/li>(\n<li>.*?<\/li>)+)/gs, "<ul>$1</ul>");
-  html = html.replace(/&lt;!-- page (\d+) --&gt;/g, '<div class="page-marker">— Trang $1 —</div>');
-  html = html.replace(/&lt;!-- trang trống --&gt;/g, '<div class="page-empty">(trang trống)</div>');
-  html = html.replace(/\n{2,}/g, "</p><p>");
-  html = `<p>${html}</p>`;
-  html = html.replace(/<p>\s*<\/p>/g, "");
-  return html;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+    const pageMatch = trimmed.match(/^&lt;!-- page (\d+) --&gt;$/);
+    if (pageMatch) {
+      blocks.push(`<div class="page-marker">— Trang ${pageMatch[1]} —</div>`);
+      i += 1;
+      continue;
+    }
+    if (trimmed === "&lt;!-- trang trống --&gt;") {
+      blocks.push('<div class="page-empty">(trang trống)</div>');
+      i += 1;
+      continue;
+    }
+    if (/^### (.+)$/.test(trimmed)) {
+      blocks.push(`<h3>${escapeInlineMd(trimmed.slice(4))}</h3>`);
+      i += 1;
+      continue;
+    }
+    if (/^## (.+)$/.test(trimmed)) {
+      blocks.push(`<h2>${escapeInlineMd(trimmed.slice(3))}</h2>`);
+      i += 1;
+      continue;
+    }
+    if (/^# (.+)$/.test(trimmed)) {
+      blocks.push(`<h1>${escapeInlineMd(trimmed.slice(2))}</h1>`);
+      i += 1;
+      continue;
+    }
+    if (/^&gt; ?/.test(trimmed)) {
+      const qLines = [];
+      while (i < lines.length && /^&gt; ?/.test(lines[i].trim())) {
+        qLines.push(lines[i].trim().replace(/^&gt; ?/, ""));
+        i += 1;
+      }
+      blocks.push(`<blockquote>${escapeInlineMd(qLines.join(" "))}</blockquote>`);
+      continue;
+    }
+    if (trimmed.startsWith("|") && i + 1 < lines.length && MD_TABLE_SEP_RE.test(lines[i + 1].trim())) {
+      const headers = trimmed.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        const cols = lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        rows.push(`<tr>${cols.map((c) => `<td>${escapeInlineMd(c)}</td>`).join("")}</tr>`);
+        i += 1;
+      }
+      blocks.push(
+        `<div class="md-table-wrap"><table class="md-table"><thead><tr>${headers.map((h) => `<th>${escapeInlineMd(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+      );
+      continue;
+    }
+    if (/^[-*] (.+)$/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^[-*] (.+)$/.test(lines[i].trim())) {
+        items.push(`<li>${escapeInlineMd(lines[i].trim().slice(2))}</li>`);
+        i += 1;
+      }
+      blocks.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+    const pLines = [trimmed];
+    i += 1;
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^(?:#{1,3} |&gt;|\||[-*] |&lt;!-- )/.test(lines[i].trim())
+    ) {
+      pLines.push(lines[i].trim());
+      i += 1;
+    }
+    blocks.push(`<p>${escapeInlineMd(pLines.join(" "))}</p>`);
+  }
+  return blocks.join("");
+}
+
+function isPublicDomainBook(b) {
+  return Boolean(b?.public_domain) && b?.source_license_spdx === "PUBLIC-DOMAIN";
+}
+
+function pdfDownloadUrl(bookId) {
+  return `/api/library/restored-books/${encodeURIComponent(bookId)}/export-pdf`;
 }
 
 function scrollReaderTop() {
@@ -281,7 +378,7 @@ watch(search, () => {
     </div>
 
     <div class="rlib-filters" aria-label="Bộ lọc thư viện">
-      <div class="rlib-filter-row" role="group" aria-label="Lọc theo 7 kệ môn">
+      <div class="rlib-filter-row" role="group" :aria-label="`Lọc theo ${availableSubjects.length} kệ môn`">
         <button
           type="button"
           class="filter-chip"
@@ -388,9 +485,21 @@ watch(search, () => {
                 <span class="src-badge" :class="sourceBadgeClass(bookContent)">
                   {{ sourceBadgeLabel(bookContent) }}
                 </span>
+                <span v-if="isPublicDomainBook(bookContent)" class="pd-badge">
+                  Tư liệu công cộng
+                </span>
                 <span v-if="bookContent.maturity_label" class="rung-badge">
                   {{ bookContent.maturity_label }}
                 </span>
+                <a
+                  v-if="isPublicDomainBook(bookContent)"
+                  class="pd-pdf-link"
+                  :href="pdfDownloadUrl(bookContent.book_id)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Tải PDF sách
+                </a>
               </div>
             </div>
             <div class="reader-controls" v-if="totalChunks > 1">
@@ -657,6 +766,17 @@ watch(search, () => {
   margin: 1rem 0; padding: 0.25rem; border-top: 1px dashed var(--read-border, rgba(201, 161, 74, 0.28));
 }
 .reader-body :deep(.page-empty) { color: var(--read-text-faint, rgba(233, 220, 198, 0.55)); font-style: italic; text-align: center; font-size: calc(0.78rem * var(--reading-scale)); margin: 0.4rem 0; }
+.reader-body :deep(blockquote) { margin: 0.7rem 0; padding: 0.55rem 0.85rem; border-left: 3px solid var(--read-border-strong, #c9a14a); background: var(--read-cite-bg, rgba(201, 161, 74, 0.08)); color: var(--read-text-soft, #e0d2bc); border-radius: 0 6px 6px 0; }
+.reader-body :deep(.md-table-wrap) { overflow-x: auto; margin: 0.75rem 0; }
+.reader-body :deep(.md-table) { width: 100%; border-collapse: collapse; font-size: calc(0.86rem * var(--reading-scale)); }
+.reader-body :deep(.md-table th),
+.reader-body :deep(.md-table td) { border: 1px solid var(--read-border, rgba(201, 161, 74, 0.25)); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.reader-body :deep(.md-table th) { background: var(--read-surface-elevated, rgba(25, 22, 18, 0.65)); color: var(--read-heading, #f3e6c8); font-weight: 600; }
+.reader-body :deep(code) { background: var(--read-surface-elevated, rgba(201, 161, 74, 0.12)); padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.88em; }
+.reader-body :deep(a) { color: var(--read-han, #e8be5a); text-decoration: underline; }
+.pd-badge { display: inline-flex; align-items: center; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--read-border-strong, rgba(201, 161, 74, 0.5)); color: var(--read-heading, #f3e6c8); background: var(--read-cite-bg, rgba(201, 161, 74, 0.14)); }
+.pd-pdf-link { display: inline-flex; align-items: center; padding: 0.2rem 0.55rem; border-radius: 4px; font-size: 0.76rem; font-weight: 600; border: 1px solid var(--read-border-strong, rgba(201, 161, 74, 0.55)); background: var(--read-btn-bg, #8f5c1a); color: var(--read-btn-fg, #fff8eb); text-decoration: none; }
+.pd-pdf-link:hover { opacity: 0.92; }
 
 .rlib-strata-callout {
   display: flex;

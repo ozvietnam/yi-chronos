@@ -5,6 +5,7 @@
   "author": "La Tổ Chân Nhân / Tăng Quốc Phiên (tương truyền) · Trần Đoàn (tương truyền) · Tuân Tử · Trương Hành Giản",
   "school": "nhan_tuong_hoc",
   "language_orig": "zh-Hant",
+  "extractor": "lop_chu",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
   "sources_http_200": [

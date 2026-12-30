@@ -388,3 +388,28 @@ def test_ma_tran_anh_sang_va_xoa_sach_ram_cho_nhan_tuong():
     assert rep_selfie.channels["face"]["tam_dinh"]["source"] == "image_ram_proxy_blocked_selfie"
     assert rep_selfie.zero_storage_receipt.bytes_zeroized is True
     assert rep_selfie.zero_storage_receipt.storage_persisted is False
+
+
+def test_convergence_summary_distinguishes_profiles_below_barnum_threshold():
+    import itertools
+    import re
+    from engine.nhan_tuong.cross_ref import evaluate_strata12_cards, summarize_profile_for_convergence
+    from typing import get_type_hints
+
+    assert "profile" in get_type_hints(summarize_profile_for_convergence)
+
+    profiles = [
+        {"self_reported_state": "on_dinh", "gaze_steadiness": "vung", "posture": "ngay_ngan", "voice_rhythm": "deu_am"},
+        {"self_reported_state": "thieu_ngu", "capture_distance_cm": 30, "lighting_quality": "nguoc_sang", "gaze_steadiness": "phan_tan"},
+        {"hand_type": "philosophic", "palm_concern": "chi_tay_ngan", "self_reported_state": "cang_thang", "lighting_quality": "thieu_sang"},
+    ]
+    summaries = [summarize_profile_for_convergence(p, evaluate_strata12_cards(p)) for p in profiles]
+    assert len(set(summaries)) == 3
+    for s in summaries:
+        assert "t_now" not in s and "ADR-" not in s and "card-nt-" not in s
+    for a, b in itertools.combinations(summaries, 2):
+        ta = set(re.findall(r"\w+", a.lower()))
+        tb = set(re.findall(r"\w+", b.lower()))
+        jaccard = len(ta & tb) / len(ta | tb)
+        assert jaccard < 0.45, f"Jaccard={jaccard:.3f} quá cao: {a!r} vs {b!r}"
+
