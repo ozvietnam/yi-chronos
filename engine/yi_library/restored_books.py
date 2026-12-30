@@ -702,14 +702,20 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
         if not pdf_bytes.startswith(b"%PDF-"):
             raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
+        tmp_path: Path | None = None
         try:
             cache_dir.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=cache_dir, prefix=f".{safe_slug}-", suffix=".tmp", delete=False) as tf:
                 tmp_path = Path(tf.name)
                 tf.write(pdf_bytes)
             _os.replace(tmp_path, cache_file)
+            tmp_path = None
         except OSError:
-            pass
+            if tmp_path is not None:
+                try:
+                    tmp_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
     return pdf_bytes, filename
 
 

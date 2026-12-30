@@ -1,6 +1,6 @@
 # Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Tuyển tập Đạo đức · Tư liệu Công cộng)
 
-> **Bản quyền nguồn:** Tư liệu công cộng (`PUBLIC-DOMAIN`, đã kiểm sống `HTTP 200` trên Chinese Wikisource) · **Chuẩn đọc:** `Hình < Khí < Thần < Tâm` · không lưu ảnh hay dữ liệu sinh trắc cá nhân.
+> **Bản quyền nguồn:** Tư liệu công cộng (đã kiểm sống `HTTP 200` trên Chinese Wikisource) · **Chuẩn đọc:** `Hình < Khí < Thần < Tâm` · không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 > **Ghi chú minh bạch lưu trữ về *Ma Y Thần Tướng* & *Thủy Kính Tập*:** Khi kiểm tra trực tiếp ngày 30/12/2026 trên nguồn mở quốc tế không có tường chắn (`zh.wikisource.org` và `archive.org`), bản toàn văn mang tựa chính xác *麻衣神相* / *水鏡集* hiện chưa mở công khai sạch bản quyền (Wikisource trả `404`, Archive.org chỉ có bản hạn chế truy cập). Vì tuân thủ nghiêm nguyên tắc không vượt tường chống bot và không xuất bản tư liệu thiếu bản quyền, Viện Nhân Tướng tuyển chọn hai tác phẩm cổ **cùng hệ phái Hi Di Tiên Sinh Trần Đoàn** có toàn văn `HTTP 200` sạch bản quyền là **Thần Tướng Thiết Quan Đao** (`rev=854527`) và **Hứa Phụ Tướng Pháp** (`夷門廣牘`), lọc bỏ toàn bộ chương mê tín y khoa hoặc định kiến giới tính thời cổ.
 

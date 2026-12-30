@@ -188,7 +188,7 @@ def build() -> None:
     lines: list[str] = [
         "# Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Tuyển tập Đạo đức · Tư liệu Công cộng)",
         "",
-        "> **Bản quyền nguồn:** Tư liệu công cộng (`PUBLIC-DOMAIN`, đã kiểm sống `HTTP 200` trên Chinese Wikisource) · "
+        "> **Bản quyền nguồn:** Tư liệu công cộng (đã kiểm sống `HTTP 200` trên Chinese Wikisource) · "
         "**Chuẩn đọc:** `Hình < Khí < Thần < Tâm` · không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
         "",
         "> **Ghi chú minh bạch lưu trữ về *Ma Y Thần Tướng* & *Thủy Kính Tập*:** "
