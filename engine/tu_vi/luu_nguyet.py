@@ -11,8 +11,8 @@ Phép dịch (thuần hàm của lá số + lịch can-chi):
   3. Can năm theo chu kỳ 60 (mốc 1984 = Giáp Tý).
   4. Can tháng = NGŨ HỔ ĐỘN (can năm → can tháng Giêng tại Dần), tháng thuận +1.
   5. Tứ Hóa tháng = TU_HOA_TABLE[can tháng] → mỗi hóa: sao → branch → cung.
-     Phụ tinh (Văn Xương/Văn Khúc/Tả Phù/Hữu Bật) không nằm trong 14 chính tinh
-     natal → branch=None, palace="(phụ tinh)".
+     Gồm đủ 14 chính tinh và 4 phụ tinh hóa được (Văn Xương/Văn Khúc/Tả Phù/Hữu Bật)
+     theo đúng `thang_an_sao` và `hour_index_from_branch` của lá số gốc.
 
 ⚠️ GIỚI HẠN tháng nhuận (Đằng Sơn Tập 1 Ch.2, đọc 2026-06-23): engine hiện chỉ 12
    tháng âm/năm. Năm nhuận có 13 tháng; tháng nhuận nằm TRỌN trong 1 cung (chung với
@@ -28,7 +28,14 @@ from engine.tu_vi.an_sao import (
     BRANCHES_TVI,
     TU_HOA_TABLE,
     arrange_palaces,
+    hour_index_from_branch,
+    huu_bat,
+    ta_phu,
+    van_khuc,
+    van_xuong,
 )
+from engine.tu_vi.from_birth import thang_an_sao
+from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
 # Thiên can theo chu kỳ 60: 1984 = Giáp Tý → 1984 ≡ Giáp.
 CAN: tuple[str, ...] = (
@@ -76,12 +83,41 @@ def month_can_chi(year_stem_: str, month: int) -> tuple[str, str]:
     return can, chi
 
 
-def _build_star_to_branch(chart: dict) -> dict[str, str]:
-    """Map {tên sao chính → địa chi cung nó đậu} từ dia_ban của build_natal."""
+def _build_star_to_branch(
+    chart: dict,
+    birth_local: datetime | None = None,
+) -> dict[str, str]:
+    """Map {tên sao → địa chi cung nó đậu} gồm 14 chính tinh + 4 phụ tinh có thể hóa."""
     star_to_branch: dict[str, str] = {}
     for cung in chart["dia_ban"]["cung"]:
         for star in cung["chinh_tinh"]:
             star_to_branch[star["name"]] = cung["chi"]
+
+    dia_ban = chart["dia_ban"]
+    hour_chi = dia_ban.get("hour_chi")
+    if hour_chi:
+        h_idx = hour_index_from_branch(hour_chi)
+        star_to_branch["Văn Xương"] = BRANCHES_TVI[van_xuong(h_idx)]
+        star_to_branch["Văn Khúc"] = BRANCHES_TVI[van_khuc(h_idx)]
+
+    lunar_month = dia_ban.get("lunar_month")
+    if birth_local is not None:
+        lun = solar_to_lunar(
+            SolarDateTime(
+                birth_local.year,
+                birth_local.month,
+                birth_local.day,
+                birth_local.hour,
+                birth_local.minute,
+            )
+        )
+        m_for_star = thang_an_sao(lun.lunar_month, lun.lunar_day, lun.is_leap_month)
+    else:
+        m_for_star = lunar_month
+    if m_for_star:
+        star_to_branch["Tả Phù"] = BRANCHES_TVI[ta_phu(m_for_star)]
+        star_to_branch["Hữu Bật"] = BRANCHES_TVI[huu_bat(m_for_star)]
+
     return star_to_branch
 
 
@@ -132,7 +168,7 @@ def luu_nguyet_rhythm(
     menh_chi = chart["dia_ban"]["menh_chi"]
     year_can_chi = chart["dia_ban"]["year_can_chi"]
 
-    star_to_branch = _build_star_to_branch(chart)
+    star_to_branch = _build_star_to_branch(chart, birth_local=birth_local)
 
     # 12 cung chức an từ Mệnh.
     menh_index = BRANCHES_TVI.index(menh_chi)

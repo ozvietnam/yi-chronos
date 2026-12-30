@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine.yi_wiki.luan_sau_kinhdich import list_hexagrams, get_hexagram
+from engine.yi_wiki.luan_sau_kinhdich import _get_hexagram_raw, list_hexagrams
 
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "yi_wiki" / "wiki.sqlite3"
 NGO_TAT_TO_AUTHOR_ID = 11
@@ -69,7 +69,7 @@ def _seed_passages(conn: sqlite3.Connection) -> dict:
     now = int(time.time())
     for h in items:
         # Get full body
-        detail = get_hexagram(str(h["number"]))
+        detail = _get_hexagram_raw(str(h["number"]))
         if not detail:
             continue
         # Check exists
@@ -148,7 +148,7 @@ def _seed_concepts(conn: sqlite3.Connection, work_id: int, pid_map: dict) -> Non
     skipped = 0
 
     for h in items:
-        detail = get_hexagram(str(h["number"]))
+        detail = _get_hexagram_raw(str(h["number"]))
         if not detail:
             continue
         passage_id = pid_map.get(h["number"])

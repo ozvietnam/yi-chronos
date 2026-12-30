@@ -6,7 +6,9 @@ const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 export function escapeIcsText(value) {
   return String(value ?? "")
     .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
+    // eslint-disable-next-line no-control-regex -- RFC 5545 §3.3.11 cấm ký tự điều khiển trong TEXT
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,");
 }
@@ -38,12 +40,16 @@ function parseHourRange(timeRange) {
   const sm = Number(m[2]);
   const eh = Number(m[3]);
   const em = Number(m[4]);
+  if (sh > 23 || eh > 23 || sm > 59 || em > 59) return null;
   return { sh, sm, eh, em };
 }
 
 export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:00Z")) {
   if (!tetResult?.date) throw new Error("Thiếu ngày để xuất lịch .ics");
-  const isoDate = tetResult.date;
+  const isoDate = String(tetResult.date).trim();
+  // Kiểm tra tính hợp lệ của ngày trước khi tạo sự kiện
+  vnLocalToUtc(isoDate, 0, 0);
+  const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
   const purpose = tetResult.purpose_label_vi || "Xuất hành đầu xuân";
   const lunar = tetResult.lunar?.label || "";
   const dayCc = tetResult.can_chi?.day || "";
@@ -56,7 +62,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
 
   const baseDescLines = [
     `${purpose} — Ngày ${isoDate}${lunar ? ` (Âm ${lunar})` : ""}${dayCc ? ` · ${dayCc}` : ""}`,
-    `Đánh giá: ${tetResult.label_vi || ""}`,
+    tetResult.label_vi ? `Đánh giá: ${tetResult.label_vi}` : "",
     hy ? `Hỷ Thần: ${hy}` : "",
     tai ? `Tài Thần: ${tai}` : "",
     hac ? `Hạc Thần: ${hac}` : "",
@@ -64,7 +70,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
     "Gợi ý tham khảo theo lịch truyền thống, không phải lời khẳng định tương lai.",
   ].filter(Boolean);
   const desc = escapeIcsText(baseDescLines.join("\n"));
-  const stamp = formatUtcStamp(nowDate);
+  const stamp = formatUtcStamp(stampDate);
   const hours = Array.isArray(tetResult.auspicious_hours) ? tetResult.auspicious_hours : [];
 
   const lines = [
@@ -101,7 +107,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
       if (endUtc <= startUtc) endUtc = new Date(endUtc.getTime() + 24 * 60 * 60 * 1000);
       lines.push(
         "BEGIN:VEVENT",
-        `UID:tet-${isoDate.replace(/-/g, "")}-${idx}-${escapeIcsText(hr.branch || idx)}@kinhdich.online`,
+        `UID:tet-${isoDate.replace(/-/g, "")}-${idx}@kinhdich.online`,
         `DTSTAMP:${stamp}`,
         `DTSTART:${formatUtcStamp(startUtc)}`,
         `DTEND:${formatUtcStamp(endUtc)}`,
@@ -118,7 +124,8 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
 
 export function downloadTetDayIcs(tetResult) {
   const ics = buildTetDayIcs(tetResult, new Date());
-  const filename = `xuat-hanh-tet-${tetResult.date}.ics`;
+  const safeDate = String(tetResult.date || "").replace(/[^0-9-]/g, "");
+  const filename = `xuat-hanh-tet-${safeDate || "2027"}.ics`;
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

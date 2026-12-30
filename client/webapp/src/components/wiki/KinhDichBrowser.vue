@@ -189,9 +189,6 @@ onMounted(loadList);
           <HexagramSvg :upper="selectedHex.upper" :lower="selectedHex.lower" :size="120" />
           <div class="meta-info">
             <p><b>Cấu trúc:</b> {{ selectedHex.upper }} trên + {{ selectedHex.lower }} dưới</p>
-            <p v-if="selectedHex.routing_keys?.length"><b>Khóa định tuyến:</b>
-              <code v-for="k in selectedHex.routing_keys" :key="k" class="rk">{{ k }}</code>
-            </p>
             <p v-if="!selectedHex.has_deep" class="depth-warn">⚠️ Quẻ này dùng bản chuẩn Trình Di (bản quét Ngô Tất Tố chưa đủ rõ)</p>
           </div>
         </div>
