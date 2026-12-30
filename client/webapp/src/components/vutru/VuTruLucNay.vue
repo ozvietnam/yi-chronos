@@ -449,42 +449,42 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   display: flex;
   flex-direction: column;
   gap: 22px;
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .dang-tai,
 .loi {
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   padding: 18px;
 }
 .loi {
-  color: var(--accent-red);
+  color: var(--read-vermilion-text);
 }
 
 /* Mở đầu */
 .mo-dau {
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--read-border-strong);
   border-radius: 16px;
   padding: 26px 28px 22px;
   background: radial-gradient(circle at 88% 0%, var(--read-cite-bg), transparent 52%),
     radial-gradient(circle at 0% 100%, var(--read-note-bg), transparent 46%),
-    var(--bg-card);
+    var(--read-surface);
 }
 .nhan-nho {
   margin: 0 0 6px;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.85rem;
 }
 .mo-dau h2 {
   margin: 0;
   font-size: clamp(1.5rem, 3.4vw, 2.25rem);
   line-height: 1.2;
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
   letter-spacing: -0.01em;
 }
 .cau-mo {
   margin: 10px 0 0;
   max-width: 62ch;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 1.04rem;
   line-height: 1.65;
 }
@@ -492,10 +492,10 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   margin: 10px 0 0;
   max-width: 70ch;
   padding: 9px 13px;
-  border-left: 3px solid var(--accent-teal);
+  border-left: 3px solid var(--read-jade);
   background: var(--read-note-bg);
   border-radius: 0 8px 8px 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.9rem;
   line-height: 1.55;
 }
@@ -506,7 +506,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   margin: 20px 0 0;
 }
 .hom-nay > div {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-left: 3px solid var(--mau);
   border-radius: 10px;
   padding: 11px 14px;
@@ -516,44 +516,44 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   font-size: 0.74rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
 }
 .hom-nay dd {
   margin: 3px 0 4px;
   font-size: 1.12rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .hom-nay small {
   display: block;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.82rem;
   line-height: 1.45;
 }
 
 /* Khối chung */
 .khoi {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 16px;
   padding: 24px 26px 26px;
-  background: var(--bg-card);
+  background: var(--read-surface);
 }
 .buoc {
   margin: 0 0 4px;
   font-size: 0.76rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--read-han);
 }
 .khoi h3 {
   margin: 0;
   font-size: 1.42rem;
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .dan {
   margin: 8px 0 18px;
   max-width: 70ch;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   line-height: 1.65;
 }
 
@@ -564,7 +564,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   gap: 16px;
 }
 .vong-the {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-top: 3px solid var(--mau);
   border-radius: 12px;
   padding: 14px 16px 16px;
@@ -592,12 +592,12 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 }
 .vong-the header p {
   margin: 1px 0 0;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.82rem;
 }
 .vong-the > p {
   margin: 6px 0 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.93rem;
   line-height: 1.6;
 }
@@ -612,7 +612,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   gap: 6px;
   margin-top: 12px !important;
   font-size: 0.82rem !important;
-  color: var(--text-muted) !important;
+  color: var(--read-text-dim) !important;
 }
 .lay-ra span {
   border: 1px solid var(--mau);
@@ -629,7 +629,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   gap: 14px;
 }
 .tru {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   padding: 16px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--mau) 11%, transparent), transparent 62%), var(--read-overlay-subtle);
@@ -640,13 +640,13 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
 }
 .tru-chu {
   margin: 4px 0 8px;
   font-size: 1.62rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--read-text);
   line-height: 1.15;
 }
 .tru-tu {
@@ -661,13 +661,13 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 .tru-cach,
 .tru-ghi {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.9rem;
   line-height: 1.55;
 }
 .tru-ghi {
   margin-top: 6px;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.84rem;
 }
 .can-cu {
@@ -691,7 +691,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 .can-cu cite,
 .que-loi cite {
   display: block;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.8rem;
   font-style: normal;
 }
@@ -699,9 +699,9 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   margin: 18px 0 0;
   padding: 14px 18px;
   border-radius: 12px;
-  border: 1px dashed var(--border-accent);
+  border: 1px dashed var(--read-border-strong);
   background: var(--read-cite-bg);
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
   font-size: 1.02rem;
   line-height: 1.6;
 }
@@ -755,26 +755,26 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 }
 .que-cot b {
   font-size: 0.86rem;
-  color: var(--text-primary);
+  color: var(--read-text);
   white-space: nowrap;
 }
 .que-cot small {
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   white-space: nowrap;
 }
 .que-cot.thang-nay {
-  color: var(--accent-gold);
+  color: var(--read-han);
 }
 .que-cot.thang-nay b {
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
 }
 .que-cot.dang-xem {
   background: var(--read-cite-bg);
-  box-shadow: inset 0 0 0 1px var(--border-accent);
+  box-shadow: inset 0 0 0 1px var(--read-border-strong);
 }
 .que-cot:focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--read-han);
   outline-offset: -2px;
 }
 .que-loi {
@@ -782,20 +782,20 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 }
 .que-loi-dau {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
 }
 .que-loi-dau b {
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
   font-size: 1.1rem;
 }
 .que-do {
   margin: 10px 0 0;
-  color: var(--accent-teal-dim);
+  color: var(--read-jade-soft);
   font-size: 0.93rem;
 }
 .que-nam figcaption {
   margin-top: 12px;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.82rem;
   line-height: 1.55;
 }
@@ -810,7 +810,7 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   display: flex;
   flex-direction: column;
   gap: 7px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   padding: 16px 18px;
   background: var(--read-overlay-subtle);
@@ -819,23 +819,23 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
 .mon h4 {
   margin: 0;
   font-size: 1.1rem;
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
 }
 .mon p {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.92rem;
   line-height: 1.6;
 }
 .mon .mon-dung {
-  color: var(--text-primary);
+  color: var(--read-text);
   font-weight: 600;
 }
 .mon .mon-so {
   padding: 8px 11px;
   border-radius: 8px;
   background: var(--read-note-bg);
-  color: var(--accent-teal-dim);
+  color: var(--read-jade-soft);
   font-size: 0.92rem;
 }
 .mh-buoc {
@@ -845,18 +845,18 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   display: grid;
   gap: 3px;
   font-size: 0.88rem;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-variant-numeric: tabular-nums;
 }
 .mh-buoc span {
-  color: var(--text-muted);
+  color: var(--read-text-dim);
 }
 .mh-buoc b {
-  color: var(--accent-teal-dim);
+  color: var(--read-jade-soft);
 }
 .mon .mh-dan {
   font-size: 0.86rem;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
 }
 .mon button,
 .nut-hang button,
@@ -866,23 +866,23 @@ const trangNay = computed(() => (luc.value ? duongTrang(luc.value.mat_trang.goc_
   gap: 6px;
   align-self: flex-start;
   margin-top: auto;
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--read-border-strong);
   border-radius: 999px;
   padding: 7px 14px;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--read-text);
   font: inherit;
   font-size: 0.88rem;
   cursor: pointer;
 }
 .mon button:hover,
 .nut-hang button:hover {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  border-color: var(--read-han);
+  color: var(--read-heading);
 }
 button.nut-chinh {
-  border-color: var(--accent-gold);
-  background: var(--accent-gold);
+  border-color: var(--read-han);
+  background: var(--read-han);
   color: var(--read-btn-fg);
   font-weight: 700;
 }
@@ -902,12 +902,12 @@ button.nut-chinh:hover {
 .chua-co p {
   flex: 1 1 320px;
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   line-height: 1.65;
 }
 .so-sanh {
   display: grid;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -921,23 +921,23 @@ button.nut-chinh:hover {
 }
 .ss-dau {
   background: var(--read-overlay-subtle);
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.76rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .ss-hang {
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--read-border);
   font-size: 0.94rem;
 }
 .ss-hang span:first-child {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
 }
 .ss-hang span.trung {
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
   font-weight: 700;
 }
 .trang-nho {
@@ -959,18 +959,18 @@ button.nut-chinh:hover {
   padding-left: 20px;
   display: grid;
   gap: 8px;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   line-height: 1.6;
 }
 .dieu-do b {
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .dieu-do li.trung {
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
 }
 .ghi-nho {
   margin: 14px 0 0;
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.86rem;
 }
 .nut-hang {
@@ -990,7 +990,7 @@ button.nut-chinh:hover {
   min-width: 0;
 }
 .hanh-tinh {
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   padding: 14px 16px;
   background: var(--read-overlay-subtle);
@@ -998,7 +998,7 @@ button.nut-chinh:hover {
 .hanh-tinh h4 {
   margin: 0 0 8px;
   font-size: 0.95rem;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
 }
 .hanh-tinh ul {
   margin: 0;
@@ -1013,31 +1013,31 @@ button.nut-chinh:hover {
   align-items: baseline;
   gap: 8px;
   padding: 7px 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--read-border);
   font-size: 0.92rem;
 }
 .hanh-tinh li span {
   flex: 1;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
 }
 .hanh-tinh li b {
-  color: var(--text-primary);
+  color: var(--read-text);
   font-weight: 600;
 }
 .hanh-tinh li small {
-  color: var(--accent-red);
+  color: var(--read-vermilion-text);
   font-size: 0.76rem;
 }
 .kp {
   margin: 12px 0 0;
   padding-top: 12px;
-  border-top: 1px solid var(--border-soft);
-  color: var(--text-secondary);
+  border-top: 1px solid var(--read-border);
+  color: var(--read-text-soft);
   font-size: 0.88rem;
   line-height: 1.6;
 }
 .kp b {
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .khong-gian {
   scroll-margin-top: 72px; /* thanh mục trên cùng dính lại khi cuộn */
@@ -1051,7 +1051,7 @@ button.nut-chinh:hover {
   padding: 8px 0;
 }
 .nguon {
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.8rem;
   line-height: 1.6;
   padding: 0 6px 6px;
