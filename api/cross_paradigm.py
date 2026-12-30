@@ -136,7 +136,7 @@ def tinh_duyen_gieo_que(req: GieoQueRequest,
 @router.post("/api/cross-paradigm/tinh-duyen/narrate")
 def tinh_duyen_narrate(req: TinhDuyenRequest,
                        caller: dict = Depends(require_caller)) -> dict:
-    """Diễn đạt mềm mại kết quả tình duyên đã tính sẵn — không thu thêm phí nếu đã mở trước đó."""
+    """Diễn đạt mềm mại kết quả tình duyên đã tính sẵn — không thu thêm phí khi kết quả còn trong thời hạn lưu ngắn hạn."""
     from engine.cross_paradigm import service as cps
     from engine.cross_paradigm.narrate import narrate_tinh_duyen
     uid = int(caller["user_id"])

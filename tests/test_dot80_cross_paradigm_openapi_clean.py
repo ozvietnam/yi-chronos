@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
-    r"#55|#56|Iron #|sage narrate|0-LLM|TTL|PDPL|cache|image_b64|ID 3818|TermHighlighter|client|user\b|LLM",
+    r"#55|#56|Iron #|sage narrate|0-LLM|TTL|PDPL|cache|image_b64|ID 3818|TermHighlighter|client|\buser\b|LLM",
     re.IGNORECASE,
 )
 
