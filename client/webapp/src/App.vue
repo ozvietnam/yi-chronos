@@ -1261,8 +1261,9 @@ onBeforeUnmount(() => {
 </style>
 
 <style>
-/* Độ ưu tiên cao hơn .workspace-editorial .main-tabs button (và html[data-reading="paper"]) trong main.css */
-html .workspace-editorial .main-tabs .tab-admin-entry {
+/* Độ ưu tiên cao hơn html[data-reading="paper"] .workspace-editorial .main-tabs button (0,3,2 / 0,4,2) trong main.css */
+html .workspace-editorial .main-tabs button.tab-admin-entry,
+html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
@@ -1278,13 +1279,16 @@ html .workspace-editorial .main-tabs .tab-admin-entry {
   white-space: nowrap;
   transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart);
 }
-html .workspace-editorial .main-tabs .tab-admin-entry:hover,
-html .workspace-editorial .main-tabs .tab-admin-entry.active {
+html .workspace-editorial .main-tabs button.tab-admin-entry:hover,
+html .workspace-editorial .main-tabs button.tab-admin-entry.active,
+html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:hover,
+html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry.active {
   background: #a83222;
   border-color: #a83222;
   color: #fffaf0;
 }
-html .workspace-editorial .main-tabs .tab-admin-entry:focus-visible {
+html .workspace-editorial .main-tabs button.tab-admin-entry:focus-visible,
+html[data-reading] .workspace-editorial .main-tabs button.tab-admin-entry:focus-visible {
   outline: 2px solid var(--read-han);
   outline-offset: 2px;
 }

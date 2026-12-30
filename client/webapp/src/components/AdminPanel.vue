@@ -141,7 +141,7 @@ async function submitCreateUser() {
     const emailCreated = newUserForm.value.email.trim();
     await registerUser({
       email: emailCreated,
-      display_name: newUserForm.value.display_name.trim(),
+      display_name: newUserForm.value.display_name.trim() || emailCreated,
       password: newUserForm.value.password,
       role: newUserForm.value.role,
     });
@@ -1608,6 +1608,7 @@ const actionIcon = {
   display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem;
 }
 .ap-btn-create {
+  min-height: 44px;
   padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--read-border-strong);
   background: var(--read-btn-bg); color: var(--read-btn-fg); font-weight: 700;
   font-size: 0.84rem; cursor: pointer; white-space: nowrap;
