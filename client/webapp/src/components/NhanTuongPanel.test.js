@@ -529,6 +529,7 @@ describe("NhanTuongPanel", () => {
     const proof = host.querySelector(".nt-science-proof");
     expect(proof).not.toBeNull();
     expect(proof.textContent).toContain("+29,7%");
+    expect(proof.textContent).toContain("khi có thông tin cự ly hoặc góc máy đi kèm");
     expect(proof.textContent).toContain("10/10");
     expect(proof.textContent).toContain("16/16");
     expect(proof.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
