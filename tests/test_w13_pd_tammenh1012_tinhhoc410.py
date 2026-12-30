@@ -130,8 +130,8 @@ def test_w13_pd_tammenh1012_and_tinhhoc410() -> None:
                     assert "#### " not in pt, (bid, pno + 1)
                     assert "*" not in pt, (bid, pno + 1)
                     assert not _CJK_RE.search(pt), (bid, pno + 1)
-                    for l in p.get_links():
-                        assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                    for lnk in p.get_links():
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:
@@ -159,6 +159,7 @@ def test_w13_tammenh1012_and_tinhhoc410_markers() -> None:
         "Minh Thông Phú",
         "Cốt Tủy Ca",
         "Sưu Tủy Ca",
+        "Nguyên trọc nhi lưu thanh",
         "Tiên thiên hà xứ",
         "Tài Lộc hỷ tương tùy",
         "Ngũ Ngôn Độc Bộ",
