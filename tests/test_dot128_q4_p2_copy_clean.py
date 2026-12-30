@@ -15,7 +15,7 @@ TARGETS = (
     "data/tu_vi/palace_weights.json",
 )
 FORBIDDEN = re.compile(
-    r"Sage Tử Vi|ad-hoc|Phase A|Phase B|ZH OCR|verbatim|variant 2|p0269 r006 header|cần đọc thêm|Query API|GET /api/|tự bịa|with rule khác",
+    r"Sage Tử Vi|ad-hoc|Phase A|Phase B|ZH OCR|verbatim|variant 2|p0269 r006 header|cần đọc thêm|Query API|GET /api/|tự bịa|với rule khác",
     re.I,
 )
 
