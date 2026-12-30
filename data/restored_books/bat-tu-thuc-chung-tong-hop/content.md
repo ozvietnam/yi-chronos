@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 9 Chuyên Khảo (v2.0)
+# Bát Tự Thực Chứng — Tổng Tập 11 Chuyên Khảo (v3.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, độ nhạy giờ Dạ Tý và Kỳ Môn Tết Đinh Mùi 2027.
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 11 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 2027, Lập Xuân vs Tết, Bát Trạch và Phi Tinh Đinh Mùi 2027.
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 9 Đợt (`TN1–TN23`, `36` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 11 Đợt (`TN1–TN29`, `44` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -32,10 +32,12 @@
 | **Đợt 7** | `TN18–TN19`: Đo nền chống `Barnum` tương hợp Thần Số (`9^8 = 43.046.721`), Bát Tự `nam–nữ` vs `cùng giới` (`20.000` cặp × 2 seed) & 10 ngày Tết 2027 | 07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_7.py | test_kiem_chung_bat_tu_dot_7.py |
 | **Đợt 8** | `TN20–TN21`: Độ nhạy giờ Dạ Tý `23:00–23:59` (`~60%` lật nhãn tương hợp, `~65%` đổi Dụng thần) & trọn `30` ngày tháng Giêng Đinh Mùi 2027 | 08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_8.py | test_kiem_chung_bat_tu_dot_8.py |
 | **Đợt 9** | `TN22–TN23`: Bất đồng hai phái Kỳ Môn (`chabu` vs `zhirun`, `39,5%` lệch cục / `33,1%–33,5%` lật hướng) & ma trận `60` tuổi × `10` ngày đầu Tết 2027 | 09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_9.py | test_kiem_chung_bat_tu_dot_9.py |
+| **Đợt 10** | `TN24–TN26`: Thần Số `2027` (`11/2`, `36.524` ngày), Lập Xuân vs Tết `2020–2030` & `10` Nhật Chủ × `30` ngày Giêng | 10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_10.py | test_kiem_chung_bat_tu_dot_10.py |
+| **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | 11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md | bộ số liệu thực chứng | kiem_chung_bat_tu_dot_11.py | test_kiem_chung_bat_tu_dot_11.py |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN23` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN29` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -48,6 +50,8 @@
 | **Sổ đính chính `19` lá sách cổ** (`11` *SVH* + `8` *TTT*), trong đó **`16/19`** có ứng viên sửa đúng `1` chữ (`Hamming = 1`) | — | **`gieo_duyen.py`:** lệch biên Lập Xuân (**`9.48%`** dân số sai Năm Can-Chi, `4.76%` sai Nạp Âm, `4.24%` sai Cung Phi); bất đối xứng Tây `55.83%` / Đông `44.17%`; `marriage_years` dương **`100.00%`**; `hn_nam_chi_ngay = 100.0%` |
 | **Phân bố nền chính xác chống `Barnum` (Đợt 7):** Thần Số **`9^8 = 43.046.721`** tổ hợp (`71,20/100`, `41,66% / 46,86% / 11,49%`); Bát Tự **`20.000` cặp × 2 seed** tách rõ `nam–nữ` (`26,2%` rất thuận, TB `1,93`) vs `cùng giới` (`21,1%` rất thuận, TB `1,53`) | — | **Độ nhạy giờ Dạ Tý `23:00–23:59` (Đợt 8):** đổi quy ước `23h` lật **`59,92%–60,78%`** nhãn tương hợp & **`64,70%–65,20%`** Dụng thần |
 | **Tết Đinh Mùi 2027 (Đợt 9):** Mùng 1–7 hai phái Kỳ Môn đồng thuận **`100%` (`0/84`)**, **`60/60`** tuổi có ngày Hoàng Đạo sạch cờ & không xung | — | **Hai phái Kỳ Môn (Đợt 9):** lệch cục **`39,5%`** (`395/1.000`) & lật hướng số 1 **`33,1%–33,5%`** (`Đi xa`/`Khởi nghiệp`) |
+| **Ma trận 2027 (Đợt 10):** `5/11` năm (`2020–2030`) Lập Xuân trước Tết (2027: `04/02 08:46` VN, sớm `+2` ngày); `30` ngày Giêng đối xứng `3` ngày/Thập Thần, độc lập với Hoàng Đạo (`χ² = 1,875`, `p = 0,7587`) | Chú thích Số Chủ `11/2`, `22/4`, `33/6` tùy chọn trên ô Năm Cá Nhân `2027` (`38/366 = 10,38%` bị ẩn về số đơn) | Tin rằng «sinh năm 2027 trước Mùng 1 Tết đều là Bính Ngọ trong Bát Tự» (sai ở `04–05/02/2027` sau `08:46` sáng VN) |
+| **Bát Trạch × Phi Tinh 2027 (Đợt 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
 
 ---
 
@@ -1028,3 +1032,168 @@ Quét trọn `60` năm sinh × `10` ngày (`Mùng 1` → `Mùng 10`) × `2` mụ
 ### 3. Gợi ý thực hành trung thực cho dịp Tết 2027
 - Nếu vừa muốn chọn **ngày Hoàng Đạo sạch cờ** vừa muốn **hai phái Kỳ Môn đồng thuận tuyệt đối**: **Mùng 1 (`2027-02-06`)**, **Mùng 2 (`2027-02-07`)** và **Mùng 4 (`2027-02-09`)** đều đạt cả hai tiêu chí (với `55/60` tuổi không xung từng ngày).
 - **Mùng 9 (`2027-02-14`)** rất thuận theo Trạch Nhật (`55/60` tuổi) nhưng hai phái Kỳ Môn **lệch `12/12` canh giờ** — ai tra kèm Kỳ Môn nên nói rõ đang dùng phái Sách Bổ hay Đặt Nhuận.
+
+## Chuyên khảo 10 — Năm 2027: Thần Số 11/2, Lập Xuân vs Tết & 10 Nhật Chủ
+
+- **Dữ liệu số:** bộ dữ liệu kiểm chứng (`12.146 B`, tất định khớp từng byte qua 2 lần chạy)
+- **Kiểm thử:** bộ dữ liệu kiểm chứng
+- **Phạm vi:** `0` dữ liệu người thật, `0` mô hình ngôn ngữ trả phí; gọi trực tiếp các mô-đun sống của kho (bộ dữ liệu kiểm chứng, bộ tính tiết khí, bộ dữ liệu kiểm chứng, mô-đun kiểm chứng Bát Tựthap_than.py).
+
+---
+
+### 1. Thần Số Học Năm Thế Giới `2027` (`11` vs `2`) — Độ ẩn Số Chủ trong Năm Cá Nhân
+
+Năm dương lịch **`2027`** có tổng chữ số **`2 + 0 + 2 + 7 = 11`**: đây là **Số Chủ (`Master Number`)** khi giữ nguyên (`reduce_number(2027, keep_master=True) == 11`), nhưng rút gọn về **`2`** theo chế độ số đơn (`keep_master=False`).
+
+Hàm `personal_year(day, month, 2027)` hiện tính `raw = reduce_number(month) + reduce_number(day) + reduce_number(2027)` (vẫn giữ `11` ở đầu vào) rồi ép kết quả hiển thị bằng `reduce_number(raw, keep_master=False)`.
+
+| Tập đo | Tổng mẫu | Số mẫu đạt `11/22/33` nếu giữ Số Chủ | Tỷ lệ bị ẩn về số đơn | Phân rã `11 / 22 / 33` |
+|---|---|---|---|---|
+| Toàn bộ `(tháng, ngày)` sinh (gồm `29/02`) | `366` | **`38`** | **`10,38%`** | `9` ngày `11` · **`27` ngày `22`** · `2` ngày `33` |
+| Một thế kỷ dương lịch `1900–1999` (`1900` không nhuận) | `36.524` | **`3.800`** | **`10,40%`** | Đồng nhất với tổ hợp `366` ngày |
+
+Phân bố `366` tổ hợp khi **rút về số đơn** (`1..9`) gần như đều tuyệt đối (`39–42` ngày mỗi số):
+`1: 39`, `2: 40`, `3: 39`, `4: 41`, `5: 42`, `6: 42`, `7: 42`, `8: 40`, `9: 41`.
+Khi **giữ Số Chủ** (`11, 22, 33`): số `4` tụt mạnh từ **`41 → 14`** (nhường `27` ngày cho `22`), số `2` tụt từ **`40 → 31`** (nhường `9` ngày cho `11`), số `6` tụt từ **`42 → 40`** (nhường `2` ngày cho `33`).
+
+> **Ý nghĩa cho người dùng:** Nếu có người hỏi vì sao ứng dụng hiện Năm Cá Nhân `2027` là số `4` (thay vì `22/4`), khác biệt nằm hoàn toàn ở quy ước hiển thị có giữ Số Chủ hay không — giá trị `raw` vẫn được bảo toàn.
+
+---
+
+### 2. Biên Lịch `Lập Xuân` vs `Mùng 1 Tết Âm Lịch` (`2020–2030`)
+
+Trên `11` năm liên tiếp **`2020–2030`**, có **`5/11` năm** (`2021`, `2024`, `2026`, `2027`, `2029`) tiết **Lập Xuân** (kinh độ Mặt Trời `315°`, quy đổi từ giờ Bắc Kinh `+08:00` trong bộ tính tiết khí về giờ Việt Nam `+07:00` bằng cách trừ 1 giờ) đến **trước** Mùng 1 Tết âm lịch:
+
+| Năm | Lập Xuân (giờ VN, `UTC+7`) | Mùng 1 Tết | Độ lệch (`Tết − Lập Xuân`) | Lập Xuân trước Tết? |
+|---|---|---|---|---|
+| 2020 | `2020-02-04 16:03:12` | `2020-01-25` | `-10` ngày | Không |
+| 2021 | `2021-02-03 21:58:39` | `2021-02-12` | `+9` ngày | Có |
+| 2022 | `2022-02-04 03:50:35` | `2022-02-01` | `-3` ngày | Không |
+| 2023 | `2023-02-04 09:42:20` | `2023-01-22` | `-13` ngày | Không |
+| 2024 | `2024-02-04 15:26:53` | `2024-02-10` | `+6` ngày | Có |
+| 2025 | `2025-02-03 21:10:13` | `2025-01-29` | `-5` ngày | Không |
+| 2026 | `2026-02-04 03:01:51` | `2026-02-17` | `+13` ngày | Có |
+| **2027** | **`2027-02-04 08:45:59`** | **`2027-02-06`** | **`+2` ngày** | **Có** |
+| 2028 | `2028-02-04 14:30:53` | `2028-01-26` | `-9` ngày | Không |
+| 2029 | `2029-02-03 20:20:25` | `2029-02-13` | `+10` ngày | Có |
+| 2030 | `2030-02-04 02:08:04` | `2030-02-03` | `-1` ngày | Không |
+
+> **Lưu ý thực tế cho Tết Đinh Mùi 2027:** Khoảng **`08:46` sáng ngày `04/02/2027` đến hết ngày `05/02/2027` (giờ VN)** là **2 ngày giao thời**: theo Lịch Âm vẫn là cuối năm **Bính Ngọ**, nhưng theo Bát Tự tiết khí đã sang năm **Đinh Mùi**! (Chi tiết `lap_xuan_iso` gốc `+08:00` lưu trong bộ số liệu thực chứng là `2027-02-04T09:45:59.933853+08:00`.)
+
+---
+
+### 3. Ma Trận `10` Nhật Chủ × `30` Ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06..2027-03-07`)
+
+- **Đối xứng chính xác:** `30` ngày liên tiếp phủ đúng `3` chu kỳ `10` Thiên Can, nên **mỗi trong `10` Nhật Chủ (`Giáp..Quý`) nhận đúng `3` ngày cho mỗi loại Thập Thần** (`10 × 3 = 30`).
+- **Phân bố Hoàng/Hắc Đạo & cờ kỵ:** **`16/30` (`53,33%`) ngày Hoàng Đạo**, **`11/30` (`36,67%`) ngày dính cờ kỵ**.
+- **Kiểm định chi-bình phương (`χ²`, `df = 4`) giữa Ngũ Hành Thiên Can ngày và trạng thái Hoàng Đạo:**
+
+| Ngũ hành Thiên Can ngày | Tổng số ngày | Số ngày Hoàng Đạo | Kỳ vọng theo độc lập |
+|---|---|---|---|
+| Mộc | `6` | `4` | `3,20` |
+| Hỏa | `6` | `4` | `3,20` |
+| Thổ | `6` | `3` | `3,20` |
+| Kim | `6` | `3` | `3,20` |
+| Thủy | `6` | `2` | `3,20` |
+
+Kết quả: **`χ² = 1,875`**, **`p = 0,7587`** (phép tính chính xác cho `df = 4`: `p = e^(-χ²/2) × (1 + χ²/2)`). **Không bác bỏ giả thuyết độc lập (`H0`)** — tức là lịch Hoàng/Hắc Đạo (phụ thuộc Địa Chi và tháng) vận hành độc lập với Thập Thần Thiên Can ngày. Người tra lịch không nên hiểu lầm rằng có một hành nào tự động «tốt hơn» trong Tháng Giêng 2027.
+
+---
+
+### 4. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở tiếp theo | Mê lầm / ngộ nhận cần tránh |
+|---|---|---|
+| Năm `2027` có `38/366` (`10,38%`) ngày sinh và `3.800/36.524` (`10,40%`) ngày thế kỷ `1900–1999` đạt Số Chủ `11/22/33` nếu không rút gọn | Bổ sung chú thích `22/4`, `11/2`, `33/6` tùy chọn trên thẻ Năm Cá Nhân `2027` khi `raw` khớp Số Chủ | Khẳng định «người sinh năm 2027 trước Mùng 1 Tết đều là tuổi Bính Ngọ trong Bát Tự» (sai ở `04–05/02/2027` sau `08:46` sáng VN) |
+| Giai đoạn `2020–2030` có `5/11` năm Lập Xuân đến trước Mùng 1 Tết (2027 lệch `+2` ngày) | Đánh dấu tự động ngày giao thời Lập Xuân–Tết trên biểu mẫu nhập ngày sinh | Tin rằng hành Mộc hay Hỏa tự động có tỷ lệ ngày Hoàng Đạo vượt trội trong Tháng Giêng 2027 (`χ² = 1,875`, `p = 0,7587`) |
+
+## Chuyên khảo 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng
+
+> **Số liệu gốc:** bộ số liệu thực chứng (`23.175 B`, SHA-256 `e475c1089bc14476431ae96fb023d5c4133e0745b905297c6259ef47440ecdea`)
+> **Kiểm thử tự động:** test_kiem_chung_bat_tu_dot_11.py (`2 passed`, thành công)
+> **Kỷ luật dữ liệu:** `100%` toán tổ hợp và quy tắc cổ điển phạm vi công cộng (*Bát Trạch Minh Cảnh*, ma phương *Lạc Thư*, *Huyền Không Phi Tinh*). Không chứa dữ liệu cá nhân (`zero_pii: true`), không gọi mô hình ngôn ngữ trả phí (`zero_llm: true`).
+
+---
+
+### 1. Tóm tắt điều hành (3 phát hiện chính)
+
+1. **`TN27` — Đối xứng toán học `Z₂³` hoàn hảo nhưng dân số lệch cố định `5/9` Tây Tứ vs `4/9` Đông Tứ:** Trong toàn bộ `9! = 362.880` hoán vị `1..9`, chỉ có đúng **`8`** ma phương `3×3` tổng `15` (định thức `det = 360`). Bảng `8×8 = 64` cặp *Du Niên* có **`0`** lỗi đối xứng (`4 Cát / 4 Hung = 50,00%` cho mọi cung). Tuy nhiên vì quy ước cổ ánh xạ Trung Cung `5 → Khôn` (nam) và `5 → Cấn` (nữ), **cả hai giới đều rơi vào Tây Tứ Mệnh với tỷ lệ nền đúng `5/9 = 55,56%`** (trên `1900–2050`: nam **`84/151 = 55,63%`**, nữ **`85/151 = 56,29%`**).
+2. **`TN28` — Nghịch lý phân hóa Đông–Tây năm Đinh Mùi `2027` (`Cửu Tử Hỏa` nhập Trung Cung, Vận `9`):** Đúng **`4/8 = 50,00%`** hướng ngoài bị gắn cờ truyền thống (`Bắc`: *Ngũ Hoàng năm*; `Tây`: *Tam Sát + Nhị Hắc năm*; `Tây Nam`: *Thái Tuế*; `Đông Bắc`: *Tuế Phá*). Do 3/4 hướng đó thuộc nhóm **Tây Tứ**, người thuộc **Tây Tứ Mệnh** chỉ còn **`4/16 = 25,00%`** cặp *Cát* sạch cờ (`1/4` hướng mỗi quái), trong khi **Đông Tứ Mệnh** còn **`12/16 = 75,00%`** (`3/4` hướng mỗi quái). Đồng thời **`4/8 = 50,00%`** hướng *Sinh Khí* đụng trực diện cờ năm `2027`, và có đúng **`3` lần `Nhị Ngũ giao gia`** (tháng tiết khí `3`, `9`, `12`).
+3. **`TN29` — Tỷ lệ nền sợ hãi (`Fear Base Rate`) qua trọn chu kỳ `lcm(9, 12) = 36` năm (`2020–2055`):** Không một năm nào có ít hơn **`3/8`** hướng bị gắn cờ truyền thống, cũng không năm nào vượt quá **`5/8`** hướng. Trung bình **`3,7778 / 8 = 47,22%`** phương hướng luôn mang ít nhất 1 cờ cảnh báo mỗi năm (`3` hướng: `15/36` năm; `4` hướng: `14/36` năm; `5` hướng: `7/36` năm). Điều này chứng tỏ lời khuyên «tránh tuyệt đối mọi hướng có sao xấu» là bất khả thi về mặt tổ hợp — chỉ nên dùng như gợi ý sắp xếp gọn gàng, sạch thoáng và giảm ồn.
+
+---
+
+### 2. Kết quả chi tiết `TN27` — Đối xứng `Z₂³` & phân bố Cung Phi `1900–2050`
+
+- **Chứng minh đại số:**
+  - Số ma phương bình thường `3×3` trong `9! = 362.880` hoán vị: **`8`** (nhóm đối xứng nhị diện $D_4$ của *Lạc Thư*).
+  - Định thức *Lạc Thư*: **`360`**, tổng mọi hàng/cột/đường chéo: **`15`**.
+  - Ma trận *Du Niên* (`8×8 = 64` cặp): **`0`** lỗi đối xứng (`all_quai_have_4_cat_4_hung = true`, tỷ lệ nền ngẫu nhiên **`50,00%`**).
+- **Chu kỳ đúng 9 năm (`2020–2028`):** cả nam và nữ đều lặp chính xác **`5` Tây / `4` Đông (`55,56%` / `44,44%`)**.
+- **Quét `1900–2050` (`151` năm, `17` năm Trung Cung mỗi giới):**
+
+| Giới tính | Tây Tứ Mệnh | Đông Tứ Mệnh | `χ²` so với `50/50` | `p`-value | Quái tăng gấp đôi do Trung Cung `5` |
+|:--- |:---: |:---: |:---: |:---: |:--- |
+| **Nam** | `84/151` (`55,63%`) | `67/151` (`44,37%`) | `1,9139` | `0,16653` | **Khôn: `33`** (các quái khác `16–17`) |
+| **Nữ** | `85/151` (`56,29%`) | `66/151` (`43,71%`) | `2,3907` | `0,122057` | **Cấn: `34`** (các quái khác `16–17`) |
+
+> **Lưu ý thống kê trung thực:** Ở cỡ mẫu `n = 151`, kiểm định `χ²` chưa xuống dưới `0,05` vì biên độ lệch chỉ `+5,56` điểm phần trăm (`5/9 - 1/2`), nhưng đây là **hệ quả đại số tất định** của ánh xạ Trung Cung `5` (`Khôn`/`Cấn`) chứ không phải biến động ngẫu nhiên.
+
+---
+
+### 3. Kết quả chi tiết `TN28` — Phi Tinh Đinh Mùi `2027` × `8` Cung Phi
+
+Trong năm `2027` (*Đinh Mùi*, **Vận `9`**, sao **Cửu Tử (`9`)** nhập Trung Cung):
+- **`4` hướng sạch cờ:** `Đông Nam` (sao `8`), `Nam` (sao `4`), `Đông` (sao `7`), `Tây Bắc` (sao `1`).
+- **`4` hướng có cờ truyền thống:** `Bắc` (sao `5` — *Ngũ Hoàng năm*), `Tây` (sao `2` — *Tam Sát*, *Nhị Hắc năm*), `Tây Nam` (sao `6` — *Thái Tuế*), `Đông Bắc` (sao `3` — *Tuế Phá*).
+- **Tổng hợp `32` cặp `(Cung Phi, hướng Cát)`:** **`16/32` (`50,00%`)** gặp cờ năm `2027`; **`4/8` (`50,00%`)** hướng *Sinh Khí* bị gắn cờ.
+
+| Cung Phi | Nhóm | Hướng *Sinh Khí* (sao `2027`) | Cờ trên *Sinh Khí* | Số hướng *Cát* sạch cờ / 4 |
+|:--- |:---: |:--- |:--- |:---: |
+| **Khảm** | Đông Tứ | Đông Nam (`8`) | — | **`3/4`** (`Đông`, `Đông Nam`, `Nam`) |
+| **Chấn** | Đông Tứ | Nam (`4`) | — | **`3/4`** (`Đông`, `Đông Nam`, `Nam`) |
+| **Ly** | Đông Tứ | Đông (`7`) | — | **`3/4`** (`Đông`, `Đông Nam`, `Nam`) |
+| **Tốn** | Đông Tứ | Bắc (`5`) | *Ngũ Hoàng năm* | **`3/4`** (`Đông`, `Đông Nam`, `Nam`) |
+| **Cấn** | Tây Tứ | Tây Nam (`6`) | *Thái Tuế* | **`1/4`** (`Tây Bắc`) |
+| **Khôn** | Tây Tứ | Đông Bắc (`3`) | *Tuế Phá* | **`1/4`** (`Tây Bắc`) |
+| **Đoài** | Tây Tứ | Tây Bắc (`1`) | — | **`1/4`** (`Tây Bắc`) |
+| **Càn** | Tây Tứ | Tây (`2`) | *Tam Sát*, *Nhị Hắc năm* | **`1/4`** (`Tây Bắc`) |
+
+- **`3` lần `Nhị Ngũ giao gia` trong `12` tháng tiết khí `2027`:**
+  1. Tháng tiết khí `3` — cung `7` (**Tây**): niên tinh `2` × nguyệt tinh `5`.
+  2. Tháng tiết khí `9` — cung `1` (**Bắc**): niên tinh `5` × nguyệt tinh `2`.
+  3. Tháng tiết khí `12` — cung `7` (**Tây**): niên tinh `2` × nguyệt tinh `5`.
+
+---
+
+### 4. Kết quả chi tiết `TN29` — Tỷ lệ nền cảnh báo `8` hướng chu kỳ `36` năm (`2020–2055`)
+
+Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* lặp lại đúng sau `36` năm:
+- **Thấp nhất:** **`3/8`** hướng bị gắn cờ (**`15/36` năm** = `41,67%`).
+- **Phổ biến thứ hai:** **`4/8`** hướng bị gắn cờ (**`14/36` năm** = `38,89%`).
+- **Cao nhất:** **`5/8`** hướng bị gắn cờ (**`7/36` năm** = `19,44%`).
+- **Trung bình dài hạn:** **`3,7778/8` (`47,22%`)** hướng luôn mang cờ; trung bình chỉ còn **`4,2222/8` (`52,78%`)** hướng sạch hoàn toàn.
+
+| Năm | Can/Chi | Sao Trung Cung | Hướng có cờ / 8 | Hướng sạch / 8 | Các hướng có cờ |
+|:---: |:---: |:---: |:---: |:---: |:--- |
+| `2020` | Tý | `7` | `3/8` | `5/8` | Bắc, Nam, Đông |
+| `2021` | Sửu | `6` | `5/8` | `3/8` | Bắc, Tây Nam, Đông, Đông Bắc, Đông Nam |
+| `2022` | Dần | `5` | `3/8` | `5/8` | Bắc, Tây Nam, Đông Bắc |
+| `2023` | Mão | `4` | `3/8` | `5/8` | Tây, Tây Bắc, Đông |
+| `2024` | Thìn | `3` | `4/8` | `4/8` | Nam, Tây, Tây Bắc, Đông Nam |
+| `2025` | Tỵ | `2` | `4/8` | `4/8` | Tây Bắc, Đông, Đông Bắc, Đông Nam |
+| `2026` | Ngọ | `1` | `3/8` | `5/8` | Bắc, Nam, Tây Bắc |
+| **`2027`** | **Mùi** | **`9`** | **`4/8`** | **`4/8`** | **Bắc, Tây, Tây Nam, Đông Bắc** |
+| `2028` | Thân | `8` | `3/8` | `5/8` | Nam, Tây Nam, Đông Bắc |
+| `2029` | Dậu | `7` | `3/8` | `5/8` | Nam, Tây, Đông |
+| `2030` | Tuất | `6` | `3/8` | `5/8` | Bắc, Tây Bắc, Đông Nam |
+| `2031` | Hợi | `5` | `4/8` | `4/8` | Tây, Tây Bắc, Tây Nam, Đông Nam |
+
+---
+
+### 5. Bảng phân loại 3 cột cho người đọc Tết Đinh Mùi `2027`
+
+| 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần lưu ý ứng dụng) | 🔴 3. Ngộ nhận / ảo giác tỷ lệ nền cần bỏ |
+|:--- |:--- |:--- |
+| Chỉ có **`8`** ma phương `3×3` tổng `15`; `Du Niên` lập nhóm đối xứng `Z₂³` (`0` lỗi trên `64` cặp, nền **`50%`** Cát) | Có thể hiển thị trực tiếp tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn mang cờ) cạnh bảng Phi Tinh trên web để tránh gây lo lắng quá mức | Tin rằng «hướng Tây Tứ / Đông Tứ chia đúng `50/50` dân số» (thực tế quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ) |
+| Năm `2027` (`Cửu Tử` nhập Trung Cung): Đông Tứ còn **`3/4`** hướng *Cát* sạch cờ (`12/16`), Tây Tứ chỉ còn **`1/4`** (`4/16`, duy nhất `Tây Bắc`) | Kiểm tra đối chiếu hướng nắng/gió/nhiệt thực tế (`vat_ly_kien_truc.py`) cho các phòng nằm hướng `Tây`, `Tây Nam`, `Đông Bắc`, `Bắc` | Hoang mang khi thấy hướng *Sinh Khí* của mình dính cờ năm (`4/8 = 50%` Cung Phi đều gặp cảnh này năm `2027`) hoặc tưởng có năm sạch hết `8/8` hướng |
