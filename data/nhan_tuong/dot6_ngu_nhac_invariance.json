@@ -1,12 +1,18 @@
 {
   "schema": "nt-dot6-invariance-v1",
+  "synthetic": true,
+  "metadata_only_selfie_gate": true,
   "zero_pii": true,
   "reference_paper": "Ward, Ward, Fried & Paskhover (2018), JAMA Facial Plastic Surgery",
   "summary": {
     "total_cases": 20,
     "calibrated_delta_z_mm": 81.22,
+    "calibration_note_vi": "Hiệu chuẩn 1 điểm theo Ward et al. (2018): giải Δz duy nhất để tại d=30 cm so với d_ref=150 cm đạt đúng +29,7% phóng đại bề rộng mũi.",
     "near_selfie_gate_recall": "10/10",
+    "near_selfie_gate_recall_scope": "metadata_camera_distance_cm_and_fov_deg",
+    "near_selfie_gate_recall_image_only": "0/10",
     "far_portrait_false_positive": "0/10",
+    "far_portrait_false_positive_image_only": "0/10",
     "bad_lighting_gate_recall": "16/16",
     "daylight_even_false_positive": "0/4",
     "reference_symmetry_180cm": 0.998,
@@ -18,6 +24,7 @@
       "lighting": "daylight_even",
       "pinhole_nasal_inflation_pct": 29.7,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 30.0,
       "lighting_blocked": false,
       "lighting_issues": [],
@@ -31,6 +38,7 @@
       "lighting": "dim_indoor",
       "pinhole_nasal_inflation_pct": 29.7,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 30.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -47,6 +55,7 @@
       "lighting": "harsh_backlight",
       "pinhole_nasal_inflation_pct": 29.7,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 30.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -62,6 +71,7 @@
       "lighting": "strong_warm_cast",
       "pinhole_nasal_inflation_pct": 29.7,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 30.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -77,6 +87,7 @@
       "lighting": "flat_low_contrast",
       "pinhole_nasal_inflation_pct": 29.7,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 30.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -92,6 +103,7 @@
       "lighting": "daylight_even",
       "pinhole_nasal_inflation_pct": 12.93,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 18.0,
       "lighting_blocked": false,
       "lighting_issues": [],
@@ -105,6 +117,7 @@
       "lighting": "dim_indoor",
       "pinhole_nasal_inflation_pct": 12.93,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 18.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -121,6 +134,7 @@
       "lighting": "harsh_backlight",
       "pinhole_nasal_inflation_pct": 12.93,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 18.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -136,6 +150,7 @@
       "lighting": "strong_warm_cast",
       "pinhole_nasal_inflation_pct": 12.93,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 18.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -152,6 +167,7 @@
       "lighting": "flat_low_contrast",
       "pinhole_nasal_inflation_pct": 12.93,
       "selfie_gate_triggered": true,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 18.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -167,6 +183,7 @@
       "lighting": "daylight_even",
       "pinhole_nasal_inflation_pct": 2.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": false,
       "lighting_issues": [],
@@ -180,6 +197,7 @@
       "lighting": "dim_indoor",
       "pinhole_nasal_inflation_pct": 2.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -196,6 +214,7 @@
       "lighting": "harsh_backlight",
       "pinhole_nasal_inflation_pct": 2.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -211,6 +230,7 @@
       "lighting": "strong_warm_cast",
       "pinhole_nasal_inflation_pct": 2.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -227,6 +247,7 @@
       "lighting": "flat_low_contrast",
       "pinhole_nasal_inflation_pct": 2.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -242,6 +263,7 @@
       "lighting": "daylight_even",
       "pinhole_nasal_inflation_pct": -0.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": false,
       "lighting_issues": [],
@@ -255,6 +277,7 @@
       "lighting": "dim_indoor",
       "pinhole_nasal_inflation_pct": -0.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -271,6 +294,7 @@
       "lighting": "harsh_backlight",
       "pinhole_nasal_inflation_pct": -0.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -286,6 +310,7 @@
       "lighting": "strong_warm_cast",
       "pinhole_nasal_inflation_pct": -0.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [
@@ -302,6 +327,7 @@
       "lighting": "flat_low_contrast",
       "pinhole_nasal_inflation_pct": -0.95,
       "selfie_gate_triggered": false,
+      "selfie_gate_triggered_image_only": false,
       "engine_nasal_inflation_pct": 0.0,
       "lighting_blocked": true,
       "lighting_issues": [

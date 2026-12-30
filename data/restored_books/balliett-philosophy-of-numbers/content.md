@@ -13,14 +13,14 @@
 
 ### Hệ thống nguyên lý cốt lõi
 
-- **unity_source** (Preface): Mọi số·màu·âm xuất phát từ một nguyên lý Unity — vạn vật biểu hiện khác nhau cùng một nguồn.
-- **name_past_birth_present** (Ch.I; Ch.IX): Số tên = thành quả/victory đã tích từ quá khứ; số sinh (birth digit) = bài học và khí cần xử lý trong kiếp này.
-- **vowels_hidden** (Preface; Ch.XVIII): Nguyên âm trong tên cho thấy sức mạnh ẩn (spiritual structure) — không hiện rõ ở mặt khách quan.
-- **birth_higher_than_name** (Ch.II; Henry Elder): Khi birth digit cao hơn name digit: linh hồn chọn 'đi làm và thắng' bài học cao hơn thành tích tên đang mang — thất bại bề ngoài có thể là tích lũy.
-- **name_change_consciousness** (Ch.II; Ch.IX): Đổi tên chỉ xảy ra khi đã earned vibration mới — đổi ý thức thì đổi tên; không hack số.
-- **first_trinity_expression** (Ch.II; Ch.VI): 1-2-3 = ấn tượng → tái ấn tượng → biểu đạt; số 3 phải hòa C (1) và D (2) mới trọn.
-- **life_song_keynote** (Ch.V; Ch.XIX): Tháng·ngày·năm sinh cho colors + key-note của incarnation; tên giữ motif quá khứ — hát/strike notes để mở kênh, không bói.
-- **letter_map_pythagorean** (Ch.II): Bảng chữ A=1…I=9, J=1…R=9, S=1…Z=8 (Pythagorean) — khớp bảng quy đổi chữ cái Pytago.
+- **Nguồn gốc hợp nhất** (Preface): Mọi số·màu·âm xuất phát từ một nguyên lý Unity — vạn vật biểu hiện khác nhau cùng một nguồn.
+- **Số tên (quá khứ) và Số ngày sinh (hiện tại)** (Ch.I; Ch.IX): Số tên = thành quả/victory đã tích từ quá khứ; số sinh (birth digit) = bài học và khí cần xử lý trong kiếp này.
+- **Nguyên âm biểu thị sức mạnh ẩn** (Preface; Ch.XVIII): Nguyên âm trong tên cho thấy sức mạnh ẩn (spiritual structure) — không hiện rõ ở mặt khách quan.
+- **Khi số ngày sinh cao hơn số tên** (Ch.II; Henry Elder): Khi birth digit cao hơn name digit: linh hồn chọn 'đi làm và thắng' bài học cao hơn thành tích tên đang mang — thất bại bề ngoài có thể là tích lũy.
+- **Đổi tên gắn với chuyển hóa ý thức** (Ch.II; Ch.IX): Đổi tên chỉ xảy ra khi đã earned vibration mới — đổi ý thức thì đổi tên; không hack số.
+- **Bộ ba đầu tiên (1–2–3) và sự biểu đạt** (Ch.II; Ch.VI): 1-2-3 = ấn tượng → tái ấn tượng → biểu đạt; số 3 phải hòa C (1) và D (2) mới trọn.
+- **Chủ âm bản nhạc cuộc đời (Life Song)** (Ch.V; Ch.XIX): Tháng·ngày·năm sinh cho colors + key-note của incarnation; tên giữ motif quá khứ — hát/strike notes để mở kênh, không bói.
+- **Bảng quy đổi chữ cái Pytago** (Ch.II): Bảng chữ A=1…I=9, J=1…R=9, S=1…Z=8 (Pythagorean) — khớp bảng quy đổi chữ cái Pytago.
 
 ### Phương pháp tính Số Ngày Sinh (Balliett khác Decoz và Cheiro)
 
@@ -32,17 +32,17 @@ Balliett birth vibration: digit(tháng) + digit(ngày) + digit(năm) → rút g�
 
 | Số | Âm (Nốt nhạc) | Sắc (Balliett) | Từ khóa đồng dạng | Đối chiếu hệ Cheiro |
 |---|---|---|---|---|
-| **1** | C | ngọn lửa, ánh lửa | unity, nguyên lý, mystic, light-bearer | Cheiro 1 = gold/yellow — trình bày song song hai hệ, không ghi đè |
-| **2** | D | vàng gold | spirit-matter, harmony, partnership, lines | CONFLICT: Cheiro 2 = greens/cream/white |
-| **3** | E, C, D | không màu riêng — biểu đạt gold flame từ 1+2 | expression, trinity, peacemaker, Christ love | CONFLICT: Cheiro 3 = mauve/violet Jupiter |
-| **4** | F | xanh dương, xanh lá | intellect, earth-sky, builder, land | Partial: Cheiro 4 = electric blues/greys |
-| **5** | G | hồng pink | threshold of spirit, adaptable, pink light, Christ principle | CONFLICT: Cheiro 5 = greys/white/silver |
-| **6** | A | cam, đỏ scarlet, heliotrope | rest in motion, parenthood, home, cheerfulness | CONFLICT: Cheiro 6 = blues/pinks Venus |
+| **1** | C | ngọn lửa, ánh lửa | unity, nguyên lý, mystic, light-bearer | Hệ Cheiro quy số 1 về vàng kim / vàng — trình bày song song hai hệ, không ghi đè |
+| **2** | D | vàng gold | spirit-matter, harmony, partnership, lines | Khác biệt với Cheiro: hệ Cheiro dùng xanh lá / kem / trắng |
+| **3** | E, C, D | không màu riêng — biểu đạt gold flame từ 1+2 | expression, trinity, peacemaker, Christ love | Khác biệt với Cheiro: hệ Cheiro dùng tím hoa cà / tím (sao Mộc) |
+| **4** | F | xanh dương, xanh lá | intellect, earth-sky, builder, land | Tương đồng một phần với Cheiro: hệ Cheiro dùng xanh dương sáng / xám |
+| **5** | G | hồng pink | threshold of spirit, adaptable, pink light, Christ principle | Khác biệt với Cheiro: hệ Cheiro dùng xám / trắng / bạc |
+| **6** | A | cam, đỏ scarlet, heliotrope | rest in motion, parenthood, home, cheerfulness | Khác biệt với Cheiro: hệ Cheiro dùng xanh dương / hồng (sao Kim) |
 | **7** | B | thép, tím, gạch, magenta | rest, reflection, music gamut, finisher | Xem đối chiếu trong nguyên tác |
-| **8** | C | vàng canary | free, cosmic consciousness, body, brother's keeper | CONFLICT: Cheiro 8 = dark greys/black/purple |
-| **9** | D | đỏ | soul, universal brotherhood, law, love | Partial: cùng red family; Cheiro 9 = Mars energy/conflict vs Balliett stillness/love |
-| **11** | full_octave_C | trắng, đen, vàng, tím violet | spirit, priesthood, master, leader | Xem đối chiếu trong nguyên tác |
-| **22** | full_octave_D | kem cream | burden bearer, builder of temple, consolidation, even path | Xem đối chiếu trong nguyên tác |
+| **8** | C | vàng canary | free, cosmic consciousness, body, brother's keeper | Khác biệt với Cheiro: hệ Cheiro dùng xám đậm / đen / tím |
+| **9** | D | đỏ | soul, universal brotherhood, law, love | Tương đồng một phần: cùng gam đỏ; Cheiro gắn năng lượng xung đột (sao Hỏa), còn Balliett thiên về tĩnh lặng và tình thương |
+| **11** | Trọn quãng tám Đô (C) | trắng, đen, vàng, tím violet | spirit, priesthood, master, leader | Xem đối chiếu trong nguyên tác |
+| **22** | Trọn quãng tám Rê (D) | kem cream | burden bearer, builder of temple, consolidation, even path | Xem đối chiếu trong nguyên tác |
 
 ### Mẫu Nguyên Âm Trong Tên Số (Chương XX)
 
@@ -78,6 +78,8 @@ Ch.XX — pattern nguyên âm trong TỪ số (ONE, TWO…), không thay Soul Ur
 > *Lưu ý văn bản gốc:* Phần dưới giữ trọn **36/36 chương** từ bản số hóa Internet Archive (`philosophyofnum00ball`) sau khi gộp dòng, nối gạch nối cuối dòng, loại bỏ số trang/tiêu đề chạy và tem khử axit thư viện (2004). Một vài lỗi nhận dạng ký tự lẻ trong bản in cổ 1917 vẫn được giữ thận trọng để bảo toàn nguyên tác. Các đoạn nhắc đến cơ thể, tiền tệ hay đá quý chỉ mang giá trị văn hóa – lịch sử đầu thế kỷ XX, không phải chỉ dẫn y khoa hay tài chính.
 
 ### Preface (Lời Tựa Nguyên Bản)
+
+This book has been written in response to the requests of those who are interested in the study of Number Vibration. They came from all parts of the world asking for more of the simplified knowledge founded upon the one principle of Unity — that all things have but one source — and express in different forms the unity of the whole. The hidden strength or weakness of names, states, etc., as shown by the vowels, have been evolved through the philosophy of numbers. From this source many unwritten laws can be made plain.
 
 With greetings,
 
@@ -271,7 +273,7 @@ PYTHAGORAS taught that the world and the Heavens and all therein vibrate to the 
 
 If we have colors we must have rates of vibration, and if we vibrate we must vibrate at our own rate and consequently each must also have its own sound. The law of Rhythm is founded upon Nature's scientific laws and all things are vibrating in rhythm. And so the month and its day, and the year of your birth give the colors and note, called the key-note you are expressing in life. The key-note of life allows the soul to make the body an open door for the Triune God to use. No vibration should be closed that leads to anything in Earth, Air, Fire and Water. We should eat and drink the same food our fellow men use — this is one way to comprehend Divine and Human fellowship leading to a knowledge of the Universal Brotherhood.
 
-Christ gave us a glimpse of what the body should 128)
+Christ gave us a glimpse of what the body should
 
 the: meaning of colors 29
 
@@ -304,8 +306,6 @@ E " "5
 N " "5
 
 31 =4 4 is the vibration of Green.
-
-SO
 
 P vibrates
 
@@ -1207,8 +1207,6 @@ In studying the different states and countries keep in mind the Law of Opposites
 
 Tears and laughter are closely related and both express strong emotion. In the extremes of life, the pendulum may swing past the balance plane to that
 
-113)
-
 of high or low vibration. In an instant the shadows may turn to light or the light to darkness, and these extremes create the cyclones of the earth plane, but always a clearing of the mental atmosphere will follow when in the silence the still, small voice is heard.
 
 So we find nations and people with high vibrations clinging to the opposite of what they should represent.
@@ -1346,6 +1344,12 @@ ARKANSAS
 Arkansas also vibrates 3 and sends out its call to men and women using the 3 force, as shown by its vowels a, a, a. These creative a, a, a, also resolves into a 3 force. This state and its people lack the gathering or collecting quality found in vibration 2. The inhabitants strike the fundamental principle of creation but its development is weak as shown by its expression.
 
 ### CHAPTER XXVIII — States That Vibrate 4 — Alabama, Mississippi, New Hampshire, North Carolina, Washington, Oklahoma
+
+THESE states vibrate to the turbulent number 4. Their state colors are blue and green.
+
+These states send out strong physical vibrations of possibilities to those who are able to bear them and all intellectual projects should be successful in a certain limited way.
+
+It is possible for them to express the direct opposite qualities.
 
 ALABAMA
 

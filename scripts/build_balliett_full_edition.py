@@ -79,7 +79,7 @@ _BODY_START_ANCHORS: dict[str, str] = {
     "CHAPTER XXI": "M",
     "CHAPTER XXIV": "PYTHAGORAS",
     "CHAPTER XXV": "IDAHO",
-    "CHAPTER XXVIII": "ALABAMA",
+    "CHAPTER XXVIII": "THESE states",
     "CHAPTER XXX": "Delaware",
     "CHAPTER XXXI": "THIS group",
     "CHAPTER XXXIV": "THIS group",
@@ -88,7 +88,7 @@ _BODY_START_ANCHORS: dict[str, str] = {
 }
 
 _RUNNING_HEADER_RE = re.compile(
-    r"^(?:\d{1,3}|[ivxlc]{1,5}|io|ll|i\d|qd\s+ii|\(\s*\d{1,3}\s*\)|index\s*.*"
+    r"^(?:\d{1,3}\)?|[ivxlc]{1,5}|io|ll|i\d|qd\s+ii|\(\s*\d{1,3}\s*\)|index\s*.*"
     r"|.*philosophy\s+o[fp]\s+numbers.*"
     r"|.*(?:how\s+to\s+find\s+your\s+u[f^][e£]\s+song|individual\s+colors|the\s+music\s+of\s+the\s+trees"
     r"|practical\s+use\s+of\s+color\s+and\s+notes|the\s+spiritual\s+birthday)\s*\d{0,3}$"
@@ -96,10 +96,39 @@ _RUNNING_HEADER_RE = re.compile(
     r"|\.:.*■.*)$",
     re.IGNORECASE,
 )
+_PAGE_ONLY_RE = re.compile(r"^(?:\d{1,3}\)?|[ivxlc]{1,5}|io|ll|i\d|qd\s+ii|\(\s*\d{1,3}\s*\))$", re.IGNORECASE)
 _CAPS_RUNNING_HEADER_RE = re.compile(
     r"^(?:(?:\d\s*){1,3}\s+[A-Z][A-Z0-9\s£^,'’.:;\-—–()]{3,58}"
     r"|[A-Z][A-Z0-9\s£^,'’.:;\-—–()]{3,58}\s+(?:(?:\d\s*){1,3}|\d[lI]))$"
 )
+
+# Nhãn tiếng Việt thay cho khóa snake_case / nhãn tiếng Anh thô ở Phần I
+_PRINCIPLE_LABELS_VI: dict[str, str] = {
+    "unity_source": "Nguồn gốc hợp nhất",
+    "name_past_birth_present": "Số tên (quá khứ) và Số ngày sinh (hiện tại)",
+    "vowels_hidden": "Nguyên âm biểu thị sức mạnh ẩn",
+    "birth_higher_than_name": "Khi số ngày sinh cao hơn số tên",
+    "name_change_consciousness": "Đổi tên gắn với chuyển hóa ý thức",
+    "first_trinity_expression": "Bộ ba đầu tiên (1–2–3) và sự biểu đạt",
+    "life_song_keynote": "Chủ âm bản nhạc cuộc đời (Life Song)",
+    "letter_map_pythagorean": "Bảng quy đổi chữ cái Pytago",
+}
+
+_TONE_LABELS_VI: dict[str, str] = {
+    "full_octave_C": "Trọn quãng tám Đô (C)",
+    "full_octave_D": "Trọn quãng tám Rê (D)",
+}
+
+_CHEIRO_CONFLICT_VI: dict[str, str] = {
+    "1": "Hệ Cheiro quy số 1 về vàng kim / vàng — trình bày song song hai hệ, không ghi đè",
+    "2": "Khác biệt với Cheiro: hệ Cheiro dùng xanh lá / kem / trắng",
+    "3": "Khác biệt với Cheiro: hệ Cheiro dùng tím hoa cà / tím (sao Mộc)",
+    "4": "Tương đồng một phần với Cheiro: hệ Cheiro dùng xanh dương sáng / xám",
+    "5": "Khác biệt với Cheiro: hệ Cheiro dùng xám / trắng / bạc",
+    "6": "Khác biệt với Cheiro: hệ Cheiro dùng xanh dương / hồng (sao Kim)",
+    "8": "Khác biệt với Cheiro: hệ Cheiro dùng xám đậm / đen / tím",
+    "9": "Tương đồng một phần: cùng gam đỏ; Cheiro gắn năng lượng xung đột (sao Hỏa), còn Balliett thiên về tĩnh lặng và tình thương",
+}
 
 _VI_MUST_NOT: tuple[str, ...] = (
     "Không kê đơn màu sắc 'may mắn' để mua sắm hay mặc nhằm cầu tài vận.",
@@ -127,9 +156,12 @@ def _clean_part1_text(s: str) -> str:
 
 
 def _is_ocr_noise_line(s: str) -> bool:
-    if _RUNNING_HEADER_RE.match(s):
+    # Chỉ lọc tiêu đề chạy / số trang ở mức dòng đơn ngắn; tuyệt đối không nuốt đoạn thân dài.
+    if _PAGE_ONLY_RE.fullmatch(s):
         return True
-    if _CAPS_RUNNING_HEADER_RE.match(s):
+    if len(s) <= 60 and _RUNNING_HEADER_RE.fullmatch(s):
+        return True
+    if len(s) <= 60 and _CAPS_RUNNING_HEADER_RE.fullmatch(s):
         return True
     if "■" in s and len(re.sub(r"[^A-Za-z0-9]", "", s)) < 3:
         return True
@@ -138,9 +170,22 @@ def _is_ocr_noise_line(s: str) -> bool:
     return False
 
 
+def _is_ocr_so_page_artifact(norm_lines: list[str], idx: int) -> bool:
+    """Lọc rác OCR `SO` (thực chất là số trang `30`) đứng lẻ ngay trước tiêu đề chạy Ch.V."""
+    if norm_lines[idx] != "SO":
+        return False
+    for j in range(idx + 1, min(idx + 4, len(norm_lines))):
+        nxt = norm_lines[j]
+        if not nxt:
+            continue
+        return _is_ocr_noise_line(nxt)
+    return False
+
+
 def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
     paras: list[str] = []
     cur: list[str] = []
+    norm_lines = [re.sub(r"\s+", " ", ln).strip() for ln in raw_lines]
 
     def _flush() -> None:
         if not cur:
@@ -154,21 +199,27 @@ def _reflow_ocr_paragraphs(raw_lines: list[str]) -> str:
             else:
                 joined += " " + part
         joined = re.sub(r"\s+", " ", joined).strip()
-        if joined and not _is_ocr_noise_line(joined):
+        if joined:
             paras.append(joined)
         cur.clear()
 
-    for ln in raw_lines:
-        s = re.sub(r"\s+", " ", ln).strip()
-        if not s or _is_ocr_noise_line(s):
+    for idx, s in enumerate(norm_lines):
+        if not s:
             _flush()
             continue
-        s = s.replace("```", "").replace("####", "").replace("^", "").replace("■", "")
-        s = s.replace("Baixiet System oe Numbers", "Balliett System of Numbers").strip()
-        if s.startswith(("#", ">")):
-            s = s.lstrip("#> ").strip()
-        if s:
-            cur.append(s)
+        s_unprefixed = s.replace("```", "").replace("####", "").replace("^", "").replace("■", "")
+        s_unprefixed = s_unprefixed.replace("Baixiet System oe Numbers", "Balliett System of Numbers").strip()
+        if s_unprefixed.startswith(("#", ">")):
+            s_unprefixed = s_unprefixed.lstrip("#> ").strip()
+        if (
+            not s_unprefixed
+            or _is_ocr_noise_line(s)
+            or _is_ocr_noise_line(s_unprefixed)
+            or _is_ocr_so_page_artifact(norm_lines, idx)
+        ):
+            _flush()
+            continue
+        cur.append(s_unprefixed)
     _flush()
     return "\n\n".join(paras)
 
@@ -268,7 +319,8 @@ def _build_full_markdown() -> str:
     for p in data.get("name_vibration_principles", []):
         ch_ref = _strip_ocr_line_refs(str(p.get("ocr_ref") or ""))
         suffix = f" ({ch_ref})" if ch_ref else ""
-        parts.append(f"- **{p['id']}**{suffix}: {_clean_part1_text(str(p['text_vi']))}")
+        label_vi = _PRINCIPLE_LABELS_VI.get(str(p["id"]), str(p["id"]).replace("_", " ").title())
+        parts.append(f"- **{label_vi}**{suffix}: {_clean_part1_text(str(p['text_vi']))}")
 
     bd = data.get("birth_digit_method", {})
     if bd:
@@ -295,10 +347,11 @@ def _build_full_markdown() -> str:
     ])
     for k in order:
         item = nums.get(k, {})
-        tones = ", ".join(item.get("tones") or [])
+        tones = ", ".join(_TONE_LABELS_VI.get(str(t), str(t)) for t in (item.get("tones") or []))
         colors = ", ".join(item.get("colors_vi") or [])
         kw = ", ".join((item.get("keywords_vi") or [])[:4])
-        conflict = _clean_part1_text(str(item.get("cheiro_color_conflict") or "Xem đối chiếu trong nguyên tác")).replace("|", "/")
+        conflict_raw = _CHEIRO_CONFLICT_VI.get(k) or str(item.get("cheiro_color_conflict") or "Xem đối chiếu trong nguyên tác")
+        conflict = _clean_part1_text(conflict_raw).replace("|", "/")
         parts.append(f"| **{k}** | {tones} | {colors} | {kw} | {conflict} |")
 
     parts.extend(["", "### Mẫu Nguyên Âm Trong Tên Số (Chương XX)", ""])
