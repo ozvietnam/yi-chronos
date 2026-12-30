@@ -30,7 +30,8 @@ _CHI_VI = {
 # chi DƯƠNG = index chẵn (Tý Dần Thìn Ngọ Thân Tuất) → hơi thiên trai; ÂM → hơi thiên gái
 
 KHOI_VIET = {"thien_khoi", "thien_viet"}                     # → hỗ trợ con trai
-DAO_HONG = {"hong_loan", "dao_hoa", "ham_tri", "dai_hao_nien"}    # đào-hồng → hỗ trợ con gái
+# "ham_tri" là mã chuẩn duy nhất của Hàm Trì/Đào Hoa do la_so_input_builder phát ra (bỏ khóa chết "dao_hoa").
+DAO_HONG = {"hong_loan", "ham_tri", "dai_hao_nien"}    # đào-hồng → hỗ trợ con gái
 
 # Vòng Tràng Sinh thịnh → tăng số con; suy/tử → giảm
 TS_THINH = {"ts_trang_sinh", "ts_lam_quan", "ts_de_vuong", "ts_quan_doi"}

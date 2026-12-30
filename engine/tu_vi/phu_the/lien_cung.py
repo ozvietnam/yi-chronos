@@ -593,7 +593,7 @@ def _Q22_sao_doi_cap_3_cung(la_so: dict) -> dict[str, Any]:
 
     summary_short = f"{total_pairs} cặp ĐÔI + {total_le} sao LẺ (Mệnh + Phúc Đức + Phu Thê)"
     # Sách Trung Châu p30: '1 cặp ĐÔI > 3-4 sao LẺ' → CÓ cặp là CÁT;
-    # NHƯNG le cũng có cảnh báo riêng (tái hôn / người thứ ba). Phân loại:
+    # NHƯNG le cũng có lưu ý riêng (biến động tình cảm / mối quan hệ phức tạp). Phân loại:
     #  - is_cat = True nếu có ít nhất 1 pair (giữ trọng tâm vào cát của cặp đôi)
     #  - Trong paradigm message vẫn liệt kê warning của sao LẺ để user thấy
     is_cat_overall = total_pairs > 0
@@ -1319,7 +1319,7 @@ def _Q101_thien_tuong_ty_hoi_menh(la_so: dict) -> dict[str, Any]:
     )
 
     parts = [
-        f"✅ **Thiên Tướng độc tọa Mệnh {menh_branch}** — sách Trung Châu Q2 "
+        f"✅ Thiên Tướng độc tọa Mệnh {menh_branch} — sách Trung Châu Q2 "
         f"p347: 'ỔN NHẤT trong 12 cung', có TÍNH KIÊN NHẪN + GIÀU SỨC KHAI "
         f"SÁNG."
     ]
@@ -1431,7 +1431,7 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
         is_neutral = True
 
     parts = [
-        f"🌐 **Phu Thê {phu_branch} = Tử Vi + Tham Lang** — sách Trung Châu "
+        f"🌐 Phu Thê {phu_branch} = Tử Vi + Tham Lang — sách Trung Châu "
         f"Q2 p336: TINH HỆ THUẦN DỤC VỌNG (Tử-Tham + Vũ-Phá Thiên Di + "
         f"Liêm-Thất Phúc Đức đều có sắc thái dục)."
     ]
@@ -1439,7 +1439,7 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
         parts.append(f"📊 Vật chất: {', '.join(vat_chat_factors)}")
     if duc_tinh_factors:
         parts.append(f"💃 Dục tình: {', '.join(duc_tinh_factors)}")
-    parts.append(f"→ Bản chất: **{nature}**")
+    parts.append(f"→ Bản chất: {nature}")
     parts.append(
         "Đặc tính bạn đời (Tử-Tham): CHỦ ĐỘNG, tích cực, có thể quyết liệt "
         "để đạt mục đích (sách: 'thậm chí vì mục đích mà không từ thủ đoạn')."
