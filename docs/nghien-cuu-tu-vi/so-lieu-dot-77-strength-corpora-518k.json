@@ -1,0 +1,329 @@
+{
+  "dot": 77,
+  "total_charts": 518400,
+  "chart_strength_518k": {
+    "tan_bien_default": {
+      "min": -4,
+      "max": 45,
+      "mean": 21.3933,
+      "verdict_counts": {
+        "rất_vượng": 179712,
+        "vượng": 152064,
+        "bình": 110592,
+        "yếu": 76032,
+        "rất_yếu": 0
+      },
+      "verdict_pcts": {
+        "rất_vượng": 34.6667,
+        "vượng": 29.3333,
+        "bình": 21.3333,
+        "yếu": 14.6667,
+        "rất_yếu": 0.0
+      }
+    },
+    "raw_score_mean_12_tv_uniform": 20.5,
+    "raw_level_counts_168": {
+      "bình": 7,
+      "hãm": 50,
+      "miếu": 40,
+      "vượng": 37,
+      "đắc": 34
+    },
+    "toan_thu_same_rubric_unweighted": {
+      "min": 16,
+      "max": 39,
+      "mean": 26.6,
+      "verdict_counts": {
+        "rất_vượng": 152064,
+        "vượng": 366336,
+        "bình": 0,
+        "yếu": 0,
+        "rất_yếu": 0
+      },
+      "verdict_pcts": {
+        "rất_vượng": 29.3333,
+        "vượng": 70.6667,
+        "bình": 0.0,
+        "yếu": 0.0,
+        "rất_yếu": 0.0
+      }
+    },
+    "trung_chau_same_rubric_unweighted": {
+      "min": 13,
+      "max": 39,
+      "mean": 26.3667,
+      "verdict_counts": {
+        "rất_vượng": 148608,
+        "vượng": 304128,
+        "bình": 65664,
+        "yếu": 0,
+        "rất_yếu": 0
+      },
+      "verdict_pcts": {
+        "rất_vượng": 28.6667,
+        "vượng": 58.6667,
+        "bình": 12.6667,
+        "yếu": 0.0,
+        "rất_yếu": 0.0
+      }
+    },
+    "by_tv_index": {
+      "0": {
+        "tan_bien": -3,
+        "toan_thu": 23,
+        "toan_thu_scored": 14,
+        "trung_chau": 14,
+        "trung_chau_scored": 14,
+        "charts": 24192
+      },
+      "1": {
+        "tan_bien": 12,
+        "toan_thu": 16,
+        "toan_thu_scored": 14,
+        "trung_chau": 13,
+        "trung_chau_scored": 14,
+        "charts": 41472
+      },
+      "2": {
+        "tan_bien": 25,
+        "toan_thu": 25,
+        "toan_thu_scored": 13,
+        "trung_chau": 27,
+        "trung_chau_scored": 14,
+        "charts": 51840
+      },
+      "3": {
+        "tan_bien": -4,
+        "toan_thu": 17,
+        "toan_thu_scored": 13,
+        "trung_chau": 25,
+        "trung_chau_scored": 14,
+        "charts": 51840
+      },
+      "4": {
+        "tan_bien": 36,
+        "toan_thu": 37,
+        "toan_thu_scored": 14,
+        "trung_chau": 33,
+        "trung_chau_scored": 14,
+        "charts": 58752
+      },
+      "5": {
+        "tan_bien": 31,
+        "toan_thu": 25,
+        "toan_thu_scored": 14,
+        "trung_chau": 33,
+        "trung_chau_scored": 14,
+        "charts": 51840
+      },
+      "6": {
+        "tan_bien": 21,
+        "toan_thu": 32,
+        "toan_thu_scored": 13,
+        "trung_chau": 28,
+        "trung_chau_scored": 14,
+        "charts": 55296
+      },
+      "7": {
+        "tan_bien": 23,
+        "toan_thu": 27,
+        "toan_thu_scored": 13,
+        "trung_chau": 22,
+        "trung_chau_scored": 14,
+        "charts": 44928
+      },
+      "8": {
+        "tan_bien": 45,
+        "toan_thu": 39,
+        "toan_thu_scored": 12,
+        "trung_chau": 39,
+        "trung_chau_scored": 14,
+        "charts": 38016
+      },
+      "9": {
+        "tan_bien": 12,
+        "toan_thu": 26,
+        "toan_thu_scored": 14,
+        "trung_chau": 24,
+        "trung_chau_scored": 14,
+        "charts": 34560
+      },
+      "10": {
+        "tan_bien": 36,
+        "toan_thu": 29,
+        "toan_thu_scored": 13,
+        "trung_chau": 28,
+        "trung_chau_scored": 14,
+        "charts": 31104
+      },
+      "11": {
+        "tan_bien": 12,
+        "toan_thu": 19,
+        "toan_thu_scored": 14,
+        "trung_chau": 21,
+        "trung_chau_scored": 14,
+        "charts": 34560
+      }
+    },
+    "weighted_tan_bien": {
+      "min": -11.76,
+      "max": 53.38,
+      "mean": 23.4757,
+      "negative_count": 59328,
+      "negative_pct": 11.4444,
+      "tat_ach_thien_di_mieu_charts": 217728,
+      "tat_ach_thien_di_mieu_pct": 42.0,
+      "tat_ach_thien_di_mieu_star_hits": 294912
+    }
+  },
+  "q4_phu_thi_audit": {
+    "total_lines": 786,
+    "page_min": 257,
+    "page_max": 300,
+    "dup_prefix_line_id_count": 786,
+    "dup_hv_count": 14,
+    "empty_hv": 0,
+    "empty_lg": 0,
+    "null_star_count": 545,
+    "null_star_pct": 69.34,
+    "distinct_non_null_stars": 15
+  },
+  "sua_cung_ham_so_audit": {
+    "hash_fn": "engine.tinh_hoa.loi_de.van_tay",
+    "dong_count": 7,
+    "y_count": 13,
+    "status_dist": {
+      "match_both": 2,
+      "match_raw_only_drift": 3,
+      "missing_nhan": 8
+    },
+    "entries": [
+      {
+        "atom_id": 5834,
+        "de": "Phủ, Tướng",
+        "cung_fix": [
+          "tu_tuc"
+        ],
+        "text_changed_by_sua": true,
+        "status": "match_raw_only_drift",
+        "ve": "nguoi"
+      },
+      {
+        "atom_id": 5903,
+        "de": "Ở DI",
+        "cung_fix": [
+          "thien_di"
+        ],
+        "text_changed_by_sua": true,
+        "status": "match_raw_only_drift",
+        "ve": "nguoi"
+      },
+      {
+        "atom_id": 5906,
+        "de": "Ở HẠN",
+        "cung_fix": [],
+        "text_changed_by_sua": false,
+        "status": "match_both",
+        "ve": "nguoi"
+      },
+      {
+        "atom_id": 6024,
+        "de": "Ở HẠN",
+        "cung_fix": [],
+        "text_changed_by_sua": false,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 6103,
+        "de": "Ở DI",
+        "cung_fix": [
+          "thien_di"
+        ],
+        "text_changed_by_sua": true,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17531,
+        "de": "Ở BÀO",
+        "cung_fix": [
+          "huynh_de"
+        ],
+        "text_changed_by_sua": true,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17731,
+        "de": "Ở HẠN",
+        "cung_fix": [],
+        "text_changed_by_sua": false,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17760,
+        "de": "Ở BÀO, PHU THÊ, TỬ",
+        "cung_fix": [
+          "huynh_de",
+          "phu_the",
+          "tu_tuc"
+        ],
+        "text_changed_by_sua": true,
+        "status": "match_raw_only_drift",
+        "ve": "nguoi"
+      },
+      {
+        "atom_id": 17789,
+        "de": "Mã ở Di",
+        "cung_fix": [
+          "menh",
+          "thien_di"
+        ],
+        "text_changed_by_sua": true,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17802,
+        "de": "Ở DI, QUAN",
+        "cung_fix": [
+          "thien_di",
+          "quan_loc"
+        ],
+        "text_changed_by_sua": true,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17804,
+        "de": "Ở HẠN",
+        "cung_fix": [],
+        "text_changed_by_sua": false,
+        "status": "missing_nhan",
+        "ve": null
+      },
+      {
+        "atom_id": 17814,
+        "de": "Ở HẠN",
+        "cung_fix": [],
+        "text_changed_by_sua": false,
+        "status": "match_both",
+        "ve": "nguoi"
+      },
+      {
+        "atom_id": 17825,
+        "de": "Ở TỬ, BÀO",
+        "cung_fix": [
+          "tu_tuc",
+          "huynh_de"
+        ],
+        "text_changed_by_sua": true,
+        "status": "missing_nhan",
+        "ve": null
+      }
+    ]
+  },
+  "elapsed_sec": 0.09
+}
