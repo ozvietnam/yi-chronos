@@ -1,0 +1,171 @@
+{
+  "batch": "dot_51_chieu_dom_nhap_cot_audit",
+  "phi_tinh_18": {
+    "duong_count": 9,
+    "am_count": 9,
+    "duong_palaces": [
+      "Tý",
+      "Dần",
+      "Thìn",
+      "Ngọ",
+      "Thân",
+      "Tuất"
+    ],
+    "am_palaces": [
+      "Sửu",
+      "Mão",
+      "Tỵ",
+      "Mùi",
+      "Dậu",
+      "Hợi"
+    ],
+    "duong_stars": [
+      "Tử",
+      "Văn",
+      "Phúc",
+      "Lộc",
+      "Ấn",
+      "Thọ",
+      "Trượng",
+      "Khố",
+      "Diêu"
+    ],
+    "am_stars": [
+      "Quý",
+      "Hồng",
+      "Dị",
+      "Mao",
+      "Hư",
+      "Quán",
+      "Hình",
+      "Nhận",
+      "Khốc"
+    ],
+    "reconciliation_keys": [
+      "Khong_is_19th",
+      "Loan_eq_Hong",
+      "canonical_18",
+      "method"
+    ]
+  },
+  "cung_10_rules": {
+    "palace_count": 10,
+    "missing_standard_palaces": [
+      "Mệnh",
+      "Tài Bạch"
+    ],
+    "renamed_palace_note": "Tướng Mạo",
+    "total_rules": 203,
+    "page_min": 279,
+    "page_max": 286,
+    "empty_hv": 0,
+    "empty_lg": 0,
+    "dup_page_line_count": 0,
+    "dup_page_lines": [],
+    "by_palace": {
+      "Huynh Đệ": {
+        "count": 34,
+        "page_min": 279,
+        "page_max": 280
+      },
+      "Điền Trạch": {
+        "count": 6,
+        "page_min": 280,
+        "page_max": 280
+      },
+      "Tử Tức": {
+        "count": 26,
+        "page_min": 280,
+        "page_max": 281
+      },
+      "Nô Bộc": {
+        "count": 9,
+        "page_min": 281,
+        "page_max": 282
+      },
+      "Phu Thê": {
+        "count": 22,
+        "page_min": 282,
+        "page_max": 283
+      },
+      "Tật Ách": {
+        "count": 16,
+        "page_min": 283,
+        "page_max": 283
+      },
+      "Thiên Di": {
+        "count": 19,
+        "page_min": 283,
+        "page_max": 284
+      },
+      "Quan Lộc": {
+        "count": 20,
+        "page_min": 284,
+        "page_max": 285
+      },
+      "Phúc Đức": {
+        "count": 13,
+        "page_min": 285,
+        "page_max": 285
+      },
+      "Tướng Mạo": {
+        "count": 38,
+        "page_min": 285,
+        "page_max": 286
+      }
+    }
+  },
+  "cach_cuc_6": {
+    "count": 6,
+    "polarity_counts": {
+      "cát": 1,
+      "hung": 3,
+      "kỳ_cách": 1,
+      "trung_tính": 1
+    },
+    "empty_fields": 0
+  },
+  "nhap_cot_18": {
+    "per_star_count": 18,
+    "combination_rules_count": 4,
+    "category_counts": {
+      "cát": 3,
+      "dương": 5,
+      "hung": 7,
+      "âm": 3
+    },
+    "empty_quote_count": 0,
+    "star_names": [
+      "Tử Vi",
+      "Thiên Hư",
+      "Thiên Quý",
+      "Thiên Ấn",
+      "Thiên Thọ",
+      "Hồng Loan",
+      "Khố Quán",
+      "Văn Xương",
+      "Phúc Lộc",
+      "Thiên Trượng",
+      "Mao Đầu",
+      "Thiên Dị",
+      "Thiên Nhận (Kình Dương)",
+      "Thiên Diêu",
+      "Thiên Hình",
+      "Thiên Khốc",
+      "Thiên Khố",
+      "Thiên Quán"
+    ],
+    "unmatched_cd18_tokens": [],
+    "ambiguous_cd18_tokens": {
+      "Khố": [
+        "Khố Quán",
+        "Thiên Khốc",
+        "Thiên Khố"
+      ],
+      "Quán": [
+        "Khố Quán",
+        "Thiên Quán"
+      ]
+    }
+  }
+}
