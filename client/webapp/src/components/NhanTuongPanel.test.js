@@ -21,7 +21,7 @@ const MOCK_REPORT = {
         detected: true,
         action_vi: "Đang bật cảnh báo méo góc selfie: khuyến nghị đứng cách ~1,5 m.",
       },
-      facs_observation: { note_vi: "FACS chỉ mô tả cơ mặt tại t_now." },
+      facs_observation: { note_vi: "Biểu cảm cơ mặt chỉ mô tả trạng thái hiện tại." },
     },
     palm: {
       hand_type: { ten: "Bàn tay Triết lý (Philosophic)" },
@@ -45,11 +45,15 @@ const MOCK_REPORT = {
   },
   cross_ref_t0_tnow: {
     provided: true,
-    bridges: ["Trục t_0 (Bát Tự): Nhật chủ hành Mộc ↔ Cương–Nhu."],
-    adr0042_guard: "Lưu ý ADR-0042: phe mình 85.0% (>= 80%).",
+    bridges: ["Lá số ngày sinh (Bát Tự): Nhật chủ hành Mộc ↔ Cương–Nhu."],
+    adr0042_guard: "Lưu ý lá số đặc biệt: phe mình 85.0% (>= 80%).",
   },
   strata12_cards_matched: [
-    { card_id: "card-nt-galton-alw-01", active_statement_vi: "Galton (1892): không suy diễn vận mệnh từ vân tay." },
+    {
+      card_id: "card-nt-galton-alw-01",
+      title_vi: "Francis Galton (1892) · Phân loại vân tay",
+      active_statement_vi: "Galton (1892): không suy diễn vận mệnh từ vân tay.",
+    },
   ],
   zero_storage_receipt: {
     ephemeral_mode: "NO_IMAGE_SENT_CLIENT_ONLY",
@@ -100,11 +104,11 @@ describe("NhanTuongPanel", () => {
     vi.unstubAllGlobals();
   });
 
-  it("chạy trọn chế độ SVG không cần ảnh và hiển thị biên nhận Zero-Storage", async () => {
+  it("chạy trọn chế độ SVG không cần ảnh và hiển thị cam kết bảo mật tiếng Việt sạch", async () => {
     await mountPanel({
       initialT0Profile: { source_school: "bat_tu", nhat_chu_hanh: "mộc", self_party_pct: 85 },
     });
-    expect(host.textContent).toContain("Khóa Zero-Storage");
+    expect(host.textContent).toContain("Không lưu ảnh cá nhân");
     expect(host.textContent).toContain("Hình < Khí < Thần < Tâm");
 
     btn("(c) Dấu vân tay").click();
@@ -122,9 +126,12 @@ describe("NhanTuongPanel", () => {
     const sent = JSON.parse(calls[0].opts.body);
     expect(sent.fingerprint.fingers).toEqual({ R1: "whorl" });
     expect(sent.t0_profile.self_party_pct).toBe(85);
-    expect(host.querySelector("[role=status]").textContent).toContain("bytes_zeroized=true");
-    expect(host.textContent).toContain("ADR-0042");
-    expect(host.textContent).toContain("card-nt-galton-alw-01");
+    expect(host.querySelector("[role=status]").textContent).toContain("Đã xóa sạch dữ liệu ảnh tạm");
+    expect(host.textContent).toContain("Lưu ý lá số đặc biệt");
+    expect(host.textContent).toContain("Francis Galton (1892) · Phân loại vân tay");
+    expect(host.textContent).not.toContain("card-nt-galton-alw-01");
+    expect(host.textContent).not.toContain("bytes_zeroized=");
+    expect(host.textContent).not.toContain("Zero-Storage");
     expect(host.textContent).toContain("Galton (1892): không suy diễn vận mệnh từ vân tay.");
     expect(host.textContent).toContain("Ngược sáng");
     expect(host.textContent).toContain("~46%");
@@ -429,7 +436,20 @@ describe("NhanTuongPanel", () => {
     const techDetails = host.querySelector("details.nt-tech-audit");
     expect(techDetails).not.toBeNull();
     expect(techDetails.hasAttribute("open")).toBe(false);
-    expect(techDetails.textContent).toContain("bytes_zeroized=true");
+    expect(techDetails.textContent).toContain("Cam kết bảo mật:");
+    expect(techDetails.textContent).toContain("Đã xóa sạch dữ liệu ảnh tạm");
+    expect(techDetails.textContent).toContain("Francis Galton (1892) · Phân loại vân tay");
+    for (const forbidden of [
+      "card-nt-",
+      "card-nhan-tuong-",
+      "bytes_zeroized=",
+      "storage_persisted=",
+      "t_now",
+      "Iron Rule",
+      "Zero-Storage",
+    ]) {
+      expect(host.textContent).not.toContain(forbidden);
+    }
 
     // 4 thẻ chi tiết kênh cũng được thu gọn mặc định cho gọn mắt
     const channelDetails = host.querySelector("details.nt-channel-details");

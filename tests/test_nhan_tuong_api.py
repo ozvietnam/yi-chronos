@@ -155,7 +155,11 @@ def test_doi_chieu_t0_endpoint():
     )
     assert r.status_code == 200
     assert "no-store" in r.headers.get("cache-control", "")
-    assert "ADR-0042" in r.json()["cross_ref_t0_tnow"]["adr0042_guard"]
+    guard = r.json()["cross_ref_t0_tnow"]["adr0042_guard"]
+    assert "phe mình 85.0%" in guard
+    assert "không tự ý đổi dụng thần" in guard
+    assert "ADR-0042" not in guard
+    assert "t_now" not in guard
 
 
 def test_phan_tich_json_chan_base64_va_landmark_tho():

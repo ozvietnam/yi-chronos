@@ -13,7 +13,7 @@ from PIL import Image
 from engine.nhan_tuong.schemas import FaceInput
 
 FACS_CATALOG: dict[str, dict[str, str]] = {
-    "AU1": {"ten": "Nâng đầu lông mày", "mo_ta": "Thường gặp khi băn khoăn, chú ý hoặc trăn trở tại t_now."},
+    "AU1": {"ten": "Nâng đầu lông mày", "mo_ta": "Thường gặp khi băn khoăn, chú ý hoặc trăn trở hiện tại."},
     "AU4": {"ten": "Cau mày / hạ mày", "mo_ta": "Dấu hiệu tập trung cao, căng mắt hoặc suy tư nhất thời."},
     "AU6": {"ten": "Nâng gò má (cười quanh mắt)", "mo_ta": "Vận động cơ vòng mắt thường đi kèm biểu cảm ấm áp, thư giãn."},
     "AU12": {"ten": "Kéo khóe miệng (cười)", "mo_ta": "Cử động khóe môi biểu đạt thiện chí hoặc giao tiếp xã hội."},

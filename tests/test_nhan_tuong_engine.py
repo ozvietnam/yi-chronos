@@ -273,7 +273,20 @@ def test_hop_nhat_4_kenh_va_doi_chieu_t0_adr0042():
     assert rep.hierarchy_order == "Hình < Khí < Thần < Tâm"
     assert rep.channels["demeanor"]["derived_flags"]["than_khi_on_dinh"] is True
     assert rep.cross_ref_t0_tnow["provided"] is True
-    assert "ADR-0042" in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "phe mình 84.5%" in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "không tự ý đổi dụng thần" in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "ADR-0042" not in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "t_now" not in rep.cross_ref_t0_tnow["adr0042_guard"]
+    assert "t_0" not in rep.cross_ref_t0_tnow["principle_vi"]
+    assert "Iron Rule" not in rep.cross_ref_t0_tnow["principle_vi"]
+    for el in rep.ethics_and_limits:
+        for bad in ("Iron Rule", "Zero-Storage", "t_now", "PII", "RAM"):
+            assert bad not in el, f"Rò từ kỹ thuật '{bad}' trong ethics: {el}"
+    for card in rep.strata12_cards_matched:
+        assert card.get("title_vi") and not card["title_vi"].startswith("card-")
+        assert "t_now" not in str(card.get("active_statement_vi") or "")
+        assert "Iron Rule" not in str(card.get("active_statement_vi") or "")
+        assert "PII" not in str(card.get("active_statement_vi") or "")
     assert rep.zero_storage_receipt.bytes_received > 0
     assert rep.zero_storage_receipt.bytes_zeroized is True
     assert rep.zero_storage_receipt.storage_persisted is False
@@ -323,3 +336,55 @@ def test_face_skin_roi_tu_dinh_vi_va_viet_hoa_facs():
         palm_image_bytes=_synthetic_palm_png(),
     )
     assert rep_palm.channels["palm"]["image_metrics"]["crease_summary_vi"]
+
+
+def test_ma_tran_anh_sang_va_xoa_sach_ram_cho_nhan_tuong():
+    # 1. Ảnh quá tối
+    rep_dark = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=150)),
+        face_image_bytes=_synthetic_face_png(bright=32, border_bright=32),
+    )
+    assert rep_dark.channels["face"]["image_metrics"]["lighting_quality_ok"] is False
+    assert any("quá tối" in msg for msg in rep_dark.channels["face"]["image_metrics"]["lighting_issues"])
+    assert rep_dark.zero_storage_receipt.bytes_zeroized is True
+
+    # 2. Ảnh cháy sáng (luminance Y > 225)
+    arr_over = np.full((240, 200, 3), [250, 246, 240], dtype=np.uint8)
+    arr_over[75:82, 55:88] = [180, 175, 170]
+    arr_over[75:82, 112:145] = [180, 175, 170]
+    rep_over = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=150)),
+        face_image_bytes=_encode_png(arr_over),
+    )
+    assert rep_over.channels["face"]["image_metrics"]["lighting_quality_ok"] is False
+    assert any("cháy sáng" in msg for msg in rep_over.channels["face"]["image_metrics"]["lighting_issues"])
+    assert rep_over.zero_storage_receipt.bytes_zeroized is True
+
+    # 3. Ảnh ngược sáng mạnh (nền sáng hơn mặt đáng kể)
+    rep_back = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=150)),
+        face_image_bytes=_synthetic_face_png(bright=110, border_bright=245),
+    )
+    assert any("Ngược sáng" in msg for msg in rep_back.channels["face"]["image_metrics"]["lighting_issues"])
+    assert rep_back.zero_storage_receipt.bytes_zeroized is True
+
+    # 4. Ảnh chiếu đèn lệch trái–phải
+    arr_asym = np.full((240, 200, 3), 150, dtype=np.uint8)
+    arr_asym[25:215, 35:100] = [225, 190, 165]
+    arr_asym[25:215, 100:165] = [125, 100, 88]
+    rep_asym = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=150)),
+        face_image_bytes=_encode_png(arr_asym),
+    )
+    assert any("chênh lệch mạnh" in msg for msg in rep_asym.channels["face"]["image_metrics"]["lighting_issues"])
+    assert rep_asym.zero_storage_receipt.bytes_zeroized is True
+
+    # 5. Ảnh selfie 30 cm bị khóa tỷ lệ tĩnh (Ward et al. 2018) nhưng vẫn xóa sạch RAM
+    rep_selfie = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=30)),
+        face_image_bytes=_synthetic_face_png(),
+    )
+    assert rep_selfie.channels["face"]["selfie_distortion_warning"]["detected"] is True
+    assert rep_selfie.channels["face"]["tam_dinh"]["source"] == "image_ram_proxy_blocked_selfie"
+    assert rep_selfie.zero_storage_receipt.bytes_zeroized is True
+    assert rep_selfie.zero_storage_receipt.storage_persisted is False
