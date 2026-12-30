@@ -45,6 +45,7 @@ def test_real_catalog_maps_all_books_to_8_subjects_and_separates_3_en_stubs():
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
         "nhan-tuong-tay-phuong-cheiro-galton",
         "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+        "nhan-tuong-ma-y-toan-bien-thai-thanh",
     }.issubset(nt_ids)
     for nb in nt_books:
         assert nb["public_domain"] is True
@@ -349,16 +350,20 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
 
 
 def test_all_three_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
-    forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-")
+    forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
     for slug in (
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
         "nhan-tuong-tay-phuong-cheiro-galton",
         "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+        "nhan-tuong-ma-y-toan-bien-thai-thanh",
     ):
         body = restored_books.get_book_content(slug)
         assert body["status"] == "ok"
         assert body["public_domain"] is True
         for tok in forbidden:
             assert tok not in body["content_md"], f"{slug} còn lọt {tok!r}"
+
+    pdf_r = TestClient(app).get("/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf")
+    assert pdf_r.status_code == 200 and pdf_r.content.startswith(b"%PDF-")
 
 

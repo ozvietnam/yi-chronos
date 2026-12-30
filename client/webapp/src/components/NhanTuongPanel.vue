@@ -1349,8 +1349,8 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thần Tướng Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
-            Xem đủ 29 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
+            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
+            Xem đủ 34 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
         </div>
       </details>
