@@ -278,3 +278,48 @@ def test_hop_nhat_4_kenh_va_doi_chieu_t0_adr0042():
     assert rep.zero_storage_receipt.bytes_zeroized is True
     assert rep.zero_storage_receipt.storage_persisted is False
     assert set(rep.zero_storage_receipt.channels_processed_in_ram) == {"face", "palm", "fingerprint"}
+    # Kiểm chứng tầng tổng hợp chân dung 4 tầng thương mại
+    synth = rep.portrait_synthesis
+    assert synth["headline_vi"]
+    assert [l["layer"] for l in synth["four_layers"]] == ["Tâm", "Thần", "Khí", "Hình"]
+    assert 1 <= len(synth["featured_classics"]) <= 4
+    for fc in synth["featured_classics"]:
+        assert not fc["title_vi"].startswith("card-")
+        assert "Iron Rule" not in fc["insight_vi"]
+    assert len(synth["seven_day_plan"]) == 3
+
+
+def test_adapters_thuc_thi_dung_hop_dong_va_khong_de_rong():
+    from engine.nhan_tuong.adapters import get_default_adapters
+
+    adapters = get_default_adapters()
+    assert set(adapters.keys()) == {"face", "palm", "fingerprint"}
+    face_img = Image.open(io.BytesIO(_synthetic_face_png())).convert("RGB")
+    palm_img = Image.open(io.BytesIO(_synthetic_palm_png())).convert("RGB")
+    fp_img = Image.open(io.BytesIO(_synthetic_fingerprint_png("whorl"))).convert("RGB")
+    f_out = adapters["face"].extract(face_img)
+    p_out = adapters["palm"].extract(palm_img)
+    fp_out = adapters["fingerprint"].extract(fp_img)
+    assert f_out["skin_roi_box"] is not None
+    assert p_out["crease_summary_vi"]
+    assert fp_out["pattern"] == "whorl"
+
+
+def test_face_skin_roi_tu_dinh_vi_va_viet_hoa_facs():
+    rep = phan_tich_nhan_tuong(
+        NhanTuongRequest(face=FaceInput(mode="image_ram", camera_distance_cm=150)),
+        face_image_bytes=_synthetic_face_png(),
+    )
+    face = rep.channels["face"]
+    assert face["tam_dinh"]["source"] == "image_ram_skin_roi"
+    assert face["tam_dinh"]["balance_note_vi"]
+    assert face["image_metrics"]["skin_roi_box"]["height_ratio"] > 0.5
+    # Không để chữ Hán không dịch trong ghi chú FACS người dùng
+    assert "喜怒不形于色" not in face["facs_observation"]["note_vi"]
+    assert "Vui giận không lộ ra sắc mặt" in face["facs_observation"]["note_vi"]
+    # Lòng bàn tay khi gửi ảnh phải có tóm tắt tiếng Việt dễ hiểu
+    rep_palm = phan_tich_nhan_tuong(
+        NhanTuongRequest(palm=PalmInput(mode="image_ram")),
+        palm_image_bytes=_synthetic_palm_png(),
+    )
+    assert rep_palm.channels["palm"]["image_metrics"]["crease_summary_vi"]

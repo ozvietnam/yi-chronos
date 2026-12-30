@@ -105,3 +105,4 @@ class NhanTuongReport(BaseModel):
     zero_storage_receipt: ZeroStorageReceipt
     ethics_and_limits: list[str]
     practice_suggestions_vi: list[str]
+    portrait_synthesis: dict[str, Any] = Field(default_factory=dict)

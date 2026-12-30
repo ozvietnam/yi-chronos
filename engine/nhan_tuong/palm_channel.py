@@ -58,7 +58,7 @@ def _extract_palm_creases_ram(img: Image.Image) -> dict[str, Any]:
     """Đo mật độ nếp gấp tối (dark-crease contrast) theo 3 dải Tâm/Trí/Sinh đạo bằng NumPy."""
     rgb = np.asarray(img, dtype=np.float32)
     gray = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
-    crease = gx = gy = None
+    crease = gx = gy = mask = None
     try:
         h, w = gray.shape
         # Vùng lòng bàn tay trung tâm
@@ -99,6 +99,21 @@ def _extract_palm_creases_ram(img: Image.Image) -> dict[str, Any]:
         b_tri = _band_stats(mask[int(ph * 0.28) : int(ph * 0.62), :], gx[int(ph * 0.28) : int(ph * 0.62), :], gy[int(ph * 0.28) : int(ph * 0.62), :])
         b_sinh = _band_stats(mask[int(ph * 0.38) :, : int(pw * 0.55)], gx[int(ph * 0.38) :, : int(pw * 0.55)], gy[int(ph * 0.38) :, : int(pw * 0.55)])
 
+        def _density_word(d: float) -> str:
+            if d >= 0.16:
+                return "nét rõ"
+            if d >= 0.09:
+                return "mức vừa"
+            return "mảnh/mờ"
+
+        crease_summary_vi = (
+            f"Ảnh lòng bàn tay đủ tương phản để đọc sơ bộ 3 vùng: "
+            f"Tâm đạo ({_density_word(b_tam['crease_density'])}), "
+            f"Trí đạo ({_density_word(b_tri['crease_density'])}), "
+            f"Sinh đạo ({_density_word(b_sinh['crease_density'])}). "
+            "Lưu ý đây chỉ là mật độ nếp gấp co duỗi da, không dự báo tuổi thọ."
+        )
+
         return {
             "quality": "dat_tham_chieu_thap",
             "contrast_std": round(std_val, 2),
@@ -107,12 +122,15 @@ def _extract_palm_creases_ram(img: Image.Image) -> dict[str, Any]:
                 "tri_dao_band": b_tri,
                 "sinh_dao_band": b_sinh,
             },
-            "note_vi": "Mật độ nếp tối chỉ đo sơ bộ trong RAM (không dùng Landmarker 21 điểm); nên đối chiếu thêm bảng chọn SVG.",
+            "crease_summary_vi": crease_summary_vi,
+            "note_vi": "Mật độ nếp tối đo sơ bộ trong bộ nhớ tạm; nên chọn kết hợp trên sơ đồ bàn tay để đối chiếu đầy đủ hơn.",
         }
     finally:
         for buf in (rgb, gray, crease, gx, gy):
             if buf is not None:
                 buf.fill(0.0)
+        if mask is not None:
+            mask.fill(False)
 
 
 def analyze_palm(palm_in: PalmInput, image: Image.Image | None = None) -> dict[str, Any]:

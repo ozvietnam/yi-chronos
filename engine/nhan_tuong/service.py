@@ -7,6 +7,7 @@ from typing import Any
 from engine.nhan_tuong.cross_ref import (
     ETHICS_AND_LIMITS,
     build_cross_ref_t0_tnow,
+    build_portrait_synthesis,
     build_practice_suggestions,
     evaluate_strata12_cards,
 )
@@ -94,6 +95,7 @@ def phan_tich_nhan_tuong(
     matched_cards = evaluate_strata12_cards(ast_facts)
     cross_ref = build_cross_ref_t0_tnow(req.t0_profile, demeanor_res, face_res)
     tips = build_practice_suggestions(face_res, palm_res, fp_res, demeanor_res)
+    synthesis = build_portrait_synthesis(face_res, palm_res, fp_res, demeanor_res, matched_cards)
 
     return NhanTuongReport(
         channels={
@@ -107,4 +109,5 @@ def phan_tich_nhan_tuong(
         zero_storage_receipt=ZeroStorageReceipt(**receipt_data),
         ethics_and_limits=list(ETHICS_AND_LIMITS),
         practice_suggestions_vi=tips,
+        portrait_synthesis=synthesis,
     )
