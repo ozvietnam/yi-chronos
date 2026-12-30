@@ -95,7 +95,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             benh_severity="nặng" if pressure["tài"] >= 4.0 else "vừa",
             benh_evidence=(
                 f"Tài áp lực {pressure['tài']:.1f} >= 3.0 + Ấn yếu {pressure.get('ấn', 0):.1f} < 1.5 "
-                f"+ Day Master thông căn {tc_score} < 2.0. Ấn không cứu được DM."
+                f"+ Nhật chủ thông căn {tc_score} < 2.0. Ấn không cứu được Nhật chủ."
             ),
             thuoc_thần="Tỷ Kiếp",
             thuoc_element=thuoc_el,
@@ -180,7 +180,7 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
             benh_severity="nặng",
             benh_evidence=(
                 f"Thông căn score = 0, Ấn+Tỷ tổng {support_total:.1f} < 2.0. "
-                "Day Master rỗng, gặp khắc dễ vỡ."
+                "Nhật chủ rỗng, gặp khắc dễ vỡ."
             ),
             thuoc_thần=f"Ấn ({thuoc_el_an}) + Tỷ Kiếp ({thuoc_el_ty})",
             thuoc_element=f"{thuoc_el_an} + {thuoc_el_ty}",
@@ -303,6 +303,6 @@ def render_benh_thuoc_markdown(result: BenhThuocResult) -> str:
         lines.append(f"\n> _{td['noi_dung']}_  ")
         lines.append(f"> — **{td['sach']}**{dong_str}")
     lines.append(
-        "\n🪷 _Iron Rule #4+6 + Đức năng thắng số: Bệnh có thuốc rồi — hành động vẫn của anh._"
+        "\n🪷 _Nguyên tắc đọc đồng dạng + Đức năng thắng số: Bệnh có thuốc rồi — hành động vẫn ở chính bạn._"
     )
     return "\n".join(lines)
