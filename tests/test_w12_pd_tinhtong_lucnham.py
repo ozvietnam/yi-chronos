@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Wave 12: Trương Quả Tinh Tông (Tứ Khố · Tử Vi / Thất Chính Tứ Dư) & Lục Nhâm Đại Toàn Quyển 5–6 (Tứ Khố · Lục Nhâm)."""
+"""Kiểm thử Wave 12: Trương Quả Tinh Tông (Thất Chính Tứ Dư · Cổ Tịch Mở Rộng) & Lục Nhâm Đại Toàn Quyển 5–6 (Tứ Khố · Lục Nhâm)."""
 from __future__ import annotations
 
 import json
@@ -128,8 +128,8 @@ def test_w12_pd_tinhtong_and_lucnham_q5_6() -> None:
                     assert "#### " not in pt, (bid, pno + 1)
                     assert "*" not in pt, (bid, pno + 1)
                     assert not _CJK_RE.search(pt), (bid, pno + 1)
-                    for l in p.get_links():
-                        assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                    for lnk in p.get_links():
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:
@@ -143,7 +143,7 @@ def test_w12_tinhtong_and_lucnham_markers() -> None:
     for req in (
         "Trương Quả Lão",
         "Thất Chính Tứ Dư",
-        "Tuyên Cơ Ngọc Hành",
+        "Tuyền Cơ Ngọc Hành",
         "Thập Can Biến Diệu",
         "Độ Chủ",
         "Đàm Tinh Áo Luận",

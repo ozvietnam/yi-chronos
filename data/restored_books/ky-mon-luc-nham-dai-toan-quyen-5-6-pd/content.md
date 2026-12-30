@@ -2,7 +2,7 @@
 
 # Lục Nhâm Đại Toàn · Quyển 5–6: Tổng Giám Định Tứ Khố & Hệ Thống Khóa Kinh Thực Hành
 
-Tiếp nối Quyển 1–4 *(Thần Tướng · Cửu Tông · Ngũ Hành)*, **Quyển 5 và Quyển 6** trong bộ *Khâm Định Tứ Khố Toàn Thư · Lục Nhâm Đại Toàn* *(Quách Tái Lai đời Minh hiệu đính)* mở ra toàn bộ **Kho Khóa Kinh Lục Nhâm** *(64 Khóa Thể)* — từ **Cửu Tông Phát Dụng** căn bản cho tới những đại cục cát tường *(Tam Quang, Tam Dương, Tam Kỳ, Thời Thái, Long Đức, Quan Tước, Phú Quý, Chú Ấn)* và những khóa biến ẩn phức tạp nhất *(Trảm Quan, Bế Khẩu, Du Tử, Tam Giao, Xung Phá, Dâm Dật)*.
+Tiếp nối Quyển 1–4 *(Thần Tướng · Cửu Tông · Ngũ Hành)*, **Quyển 5 và Quyển 6** trong bộ *Khâm Định Tứ Khố Toàn Thư · Lục Nhâm Đại Toàn* *(Quách Tái Lai đời Minh hiệu đính)* mở ra toàn bộ **Kho Khóa Kinh Lục Nhâm** *(34 Khóa Thể trọng tâm cùng 24 Liên Như Tam Kỳ)* — từ **Cửu Tông Phát Dụng** căn bản cho tới những đại cục cát tường *(Tam Quang, Tam Dương, Tam Kỳ, Thời Thái, Long Đức, Quan Tước, Phú Quý, Chú Ấn)* và những khóa biến ẩn phức tạp nhất *(Trảm Quan, Bế Khẩu, Du Tử, Tam Giao, Xung Phá, Dâm Dật)*.
 
 ## I. Phán Xét Văn Bản Học Của Kỷ Quân Trong Tứ Khố Đề Yếu
 
@@ -150,7 +150,7 @@ Bốn khóa khép lại Quyển 6 phanh phui **những tình huống người đ
 
 <!-- page 9 -->
 
-# Lục Nhâm · Phần 9: Bảng Ánh Xạ Dịch Tượng 64 Quẻ ↔ Khóa Thể Quyển 5–6 Cho Đọc Bàn Nhanh
+# Lục Nhâm · Phần 9: Bảng Ánh Xạ Dịch Tượng 34 Quẻ Kinh Dịch ↔ 34 Khóa Thể Quyển 5–6 Cho Đọc Bàn Nhanh
 
 *Lục Nhâm Đại Toàn* gắn từng Khóa vào đúng **1 Quẻ Kinh Dịch** để giải thích bản chất đạo lý biến hóa bên cạnh Ngũ Hành Sinh Khắc:
 
