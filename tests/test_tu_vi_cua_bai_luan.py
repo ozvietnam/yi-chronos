@@ -177,7 +177,7 @@ def test_du_lieu_mo_cua_dung_khuon():
 def test_muc_luc_trung_chau_du_60_the_sao_va_tang_dan():
     muc = json.loads((GOC / "data/tu_vi/muc_trung_chau_q2.json").read_text(encoding="utf-8"))["muc"]
     c4, c5 = [m for m in muc if "chi" in m], [m for m in muc if "cung" in m]
-    assert len(c4) == 60 and len(c5) == 163
+    assert len(c4) == 60 and len(c5) == 168
     assert [m["trang"] for m in muc] == sorted(m["trang"] for m in muc)
     assert {m["cung"] for m in c5} == set(mo.TEN_CUNG)
     assert all(len(m["chi"]) == 2 and (IDX_TO_CHI.index(m["chi"][0]) - IDX_TO_CHI.index(m["chi"][1])) % 12 == 6 for m in c4)
