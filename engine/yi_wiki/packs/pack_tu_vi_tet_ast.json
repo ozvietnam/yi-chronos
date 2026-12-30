@@ -1,0 +1,2687 @@
+{
+  "schema_version": "strata12.pack.v1",
+  "pack_id": "pack_tu_vi_tet_ast",
+  "work_package_id": "W-STRATA-02",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Gói Thẻ AST 12 Tầng Tử Vi Đón Tết Đinh Mùi 2027 (Đợt 4 — chuẩn thực chứng)",
+  "monographs": [
+    {
+      "slug": "tu-vi-tet-luu-nien-thai-tue-tet",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Lưu Niên Thái Tuế và tỷ lệ nền 12 cung năm mới",
+      "title_zh": "流年太歲與十二宮基準率",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/03-PHAP-Y-114-LA-MAU-PHA-HE-DAO-TANG-VAN-HAN-VA-KIEM-MU-W2-07.md:L122-L135",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/03-PHAP-Y-114-LA-MAU-PHA-HE-DAO-TANG-VAN-HAN-VA-KIEM-MU-W2-07.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Ở năm âm lịch 12 tháng thường, cung Lưu Niên dịch đúng 1 bước địa chi mỗi năm (chu kỳ 12 năm, xác suất nền mỗi cung chức là 1/12 = 8,33%).",
+      "source_note_vi": "Suy diễn trực tiếp từ phép toán đồng dư mod 12 trong engine/tu_vi/an_sao.py và đo kiểm chu kỳ vận hạn ở báo cáo 03 (TIER_A_DERIVABLE).",
+      "author_context": {
+        "era_vi": "Khung toán học lịch âm – đối chiếu cổ thư Tử Vi đời Minh",
+        "authors_vi": "Nhóm nghiên cứu lịch pháp & tổ hợp (Viện Tử Vi Thực Chứng)",
+        "foundational_axioms_vi": "Mười hai địa chi lập thành nhóm vòng Z_12; phép an cung Lưu Niên và Lưu Nguyệt dịch đều một bước mỗi chu kỳ.",
+        "polemical_target_vi": "Tránh gán cho việc Thái Tuế nhập một cung cụ thể ý nghĩa hiếm gặp hay điềm đặc biệt khi bản chất đó là chu kỳ 1/12 mỗi năm."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "流年",
+          "han_thuong": "年度輪轉宮位",
+          "viet_han_viet": "Lưu Niên",
+          "viet_giai_nghia": "Vòng đánh dấu cung trọng tâm theo địa chi của năm đang xét."
+        },
+        {
+          "han_co": "太歲",
+          "han_thuong": "歲次地支坐標",
+          "viet_han_viet": "Thái Tuế",
+          "viet_giai_nghia": "Tọa độ chi năm luân chuyển đều qua mười hai cung mỗi mười hai năm."
+        },
+        {
+          "han_co": "基準率",
+          "han_thuong": "隨機基礎機率",
+          "viet_han_viet": "Cơ Chuẩn Suất",
+          "viet_giai_nghia": "Tỷ lệ nền 8,33% (1/12) giúp phân biệt chu kỳ thường gặp với mẫu hiếm."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "常年十二月與閏年十三月",
+          "implicit_premise_vi": "Đặt năm thường 12 tháng cạnh năm nhuận 13 tháng để thấy giới hạn ánh xạ.",
+          "modern_meaning_vi": "Năm nhuận buộc phải khai báo quy ước phân tháng rõ ràng thay vì gộp ngầm."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "歲移一宮",
+          "implicit_premise_vi": "Rút gọn quy luật dịch chuyển vòng 12 cung về một bước mod 12.",
+          "modern_meaning_vi": "Mọi cung chức đều có đúng một lần đón Lưu Niên trong mỗi chu kỳ 12 năm."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Tần suất 1/12 là hằng số hình học của lịch 12 chi, không xác nhận sự kiện cá nhân có xảy ra hay không trong năm mới.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-01-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Nên hiểu vai trò của cung Lưu Niên ra sao khi bước sang năm âm lịch mới?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-01-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Ở năm âm lịch 12 tháng thường, cung Lưu Niên dịch đúng 1 bước địa chi mỗi năm (chu kỳ 12 năm, xác suất nền mỗi cung chức là 1/12 = 8,33%).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-01-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Chứng minh đại số Z_12: 12 địa chi ứng 12 năm một vòng, xác suất nền của mỗi cung chức cố định ở 1/12 (8,33%).",
+          "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/03-PHAP-Y-114-LA-MAU-PHA-HE-DAO-TANG-VAN-HAN-VA-KIEM-MU-W2-07.md:L122-L135",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-01-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Mặc dù cung Lưu Niên thay đổi đều theo năm, ý nghĩa thực tế vẫn phụ thuộc hoàn toàn vào hoàn cảnh và hành động thật của từng người.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-01-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Ngoại lệ biên lịch: năm nhuận âm lịch có 13 tháng nên phải ghi rõ phương án xử lý tháng nhuận trước khi rọi lưu nguyệt.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-01-e",
+          "to_claim_id": "clm-tvt-01-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/nghien-cuu-tu-vi/03-PHAP-Y-114-LA-MAU-PHA-HE-DAO-TANG-VAN-HAN-VA-KIEM-MU-W2-07.md:L122-L135."
+        },
+        {
+          "from_claim_id": "clm-tvt-01-c",
+          "to_claim_id": "clm-tvt-01-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-luu-nien-thai-tue-tet."
+        },
+        {
+          "from_claim_id": "clm-tvt-01-ctr",
+          "to_claim_id": "clm-tvt-01-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc co_thang_nhuan."
+        },
+        {
+          "from_claim_id": "clm-tvt-01-rev",
+          "to_claim_id": "clm-tvt-01-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi co_thang_nhuan=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Chu kỳ Lưu Niên 12 cung năm mới",
+        "source_image_vi": "Vòng 12 tháng thường ↔ Biên mở rộng khi năm có tháng nhuận",
+        "nodes": [
+          {
+            "label_vi": "Địa chi năm",
+            "role": "tọa độ gốc"
+          },
+          {
+            "label_vi": "Xoay mod 12",
+            "role": "phép dịch đều"
+          },
+          {
+            "label_vi": "Tỷ lệ nền 8,33%",
+            "role": "chuẩn so sánh"
+          },
+          {
+            "label_vi": "Kiểm tháng nhuận",
+            "role": "nhánh biên"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "định vị năm"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "đo nền"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "tách năm nhuận"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Thái Tuế nhập cung",
+            "modern": "Pha 1/12 trong chu kỳ lịch"
+          },
+          {
+            "ancient": "Lưu niên 12 năm",
+            "modern": "Phép tịnh tiến trên vòng Z_12"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-thang-nhuan-song-phuong-an",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Xử lý tháng nhuận âm lịch theo song phương án",
+      "title_zh": "閏月雙法與邊界透明",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L10-L29",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "PHAN_LOAI_BIEN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Các trường phái Tử Vi không thống nhất cách gán tháng nhuận (tính như tháng trước, tính như tháng sau, hay chia đôi ngày 15); do đó cần hiển thị rõ quy ước thay vì giấu một lựa chọn duy nhất.",
+      "source_note_vi": "Quy chuẩn minh bạch biên lịch đối chiếu từ kiểm định năm nhuận Quý Mão 2023 và chuẩn lịch âm dương Việt Nam trong engine/yi_wiki/lich_conversion.py.",
+      "author_context": {
+        "era_vi": "Chu kỳ lịch âm dương Meton (7/19 năm có nhuận) đến các sách Tử Vi cận hiện đại",
+        "authors_vi": "Đối chiếu quy ước Toàn Thư, Tân Biên và Trung Châu về tháng nhuận",
+        "foundational_axioms_vi": "Bảy tháng nhuận trong mười chín năm âm lịch là yêu cầu thiên văn giữ lịch âm bám sát mùa tiết khí, không phải biến cố bất thường.",
+        "polemical_target_vi": "Loại bỏ thói quen chọn ngầm một cách tính tháng nhuận rồi khẳng định tuyệt đối đó là công thức duy nhất của cổ nhân."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "閏月",
+          "han_thuong": "置閏補曆月",
+          "viet_han_viet": "Nhuận Nguyệt",
+          "viet_giai_nghia": "Tháng dư đặt thêm theo lịch âm dương để khớp với chu kỳ mặt trời bốn mùa."
+        },
+        {
+          "han_co": "雙法",
+          "han_thuong": "前後兩案並列",
+          "viet_han_viet": "Song Pháp",
+          "viet_giai_nghia": "Cách bày đồng thời hai phương án tháng trước và tháng sau tại vùng biên nhuận."
+        },
+        {
+          "han_co": "分界",
+          "han_thuong": "半月轉折日",
+          "viet_han_viet": "Phân Giới",
+          "viet_giai_nghia": "Mốc ngày 15–16 thường dùng trong lối chia nửa đầu và nửa sau của tháng nhuận."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "朔望半月之分",
+          "implicit_premise_vi": "So sánh nửa đầu và nửa sau tháng nhuận như hai miền khác quy ước.",
+          "modern_meaning_vi": "Mốc ngày 16 tạo điểm rẽ cần cảnh báo rõ để tránh đọc nhầm cung tháng."
+        },
+        {
+          "operator": "PHAN_LOAI_BIEN",
+          "han_snippet": "三派各存其法",
+          "implicit_premise_vi": "Tách riêng ba lối xử lý thay vì trộn lẫn trong cùng một bài luận.",
+          "modern_meaning_vi": "Mỗi phương án gắn rõ tên phái giúp người xem đối chiếu nhất quán."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không có phép đo thống kê nào chứng minh quy ước tháng nhuận nào đúng hơn cho số phận cá nhân; giá trị nằm ở tính minh bạch nguồn.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-02-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Hệ thống cần trình bày thế nào khi ngày xem hoặc lá số rơi vào tháng nhuận âm lịch?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-02-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Các trường phái Tử Vi không thống nhất cách gán tháng nhuận (tính như tháng trước, tính như tháng sau, hay chia đôi ngày 15); do đó cần hiển thị rõ quy ước thay vì giấu một lựa chọn duy nhất.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-02-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Phân tích năm 2023 (có tháng 2 nhuận) tại báo cáo 07 và tỷ lệ 7/19 năm có nhuận theo chu kỳ Meton.",
+          "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L10-L29",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-02-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Ghi rõ song phương án làm giao diện thêm một dòng giải thích, nhưng ngăn chặn sai lệch âm thầm do khác phái.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-02-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Từ ngày 16 tháng nhuận trở đi, quy ước chia đôi tháng đổi nhánh sang tháng kế tiếp.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-02-e",
+          "to_claim_id": "clm-tvt-02-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L10-L29."
+        },
+        {
+          "from_claim_id": "clm-tvt-02-c",
+          "to_claim_id": "clm-tvt-02-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-thang-nhuan-song-phuong-an."
+        },
+        {
+          "from_claim_id": "clm-tvt-02-ctr",
+          "to_claim_id": "clm-tvt-02-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc thang_nhuan_tu_nua_sau."
+        },
+        {
+          "from_claim_id": "clm-tvt-02-rev",
+          "to_claim_id": "clm-tvt-02-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi thang_nhuan_tu_nua_sau=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Biên tháng nhuận và hai phương án lịch",
+        "source_image_vi": "Ngày 1–15 theo tháng trước ↔ Ngày 16–30 mở song phương án",
+        "nodes": [
+          {
+            "label_vi": "Tháng nhuận 13",
+            "role": "năm 7/19 Meton"
+          },
+          {
+            "label_vi": "Nửa đầu 1–15",
+            "role": "gần tháng trước"
+          },
+          {
+            "label_vi": "Nửa sau 16–30",
+            "role": "vùng đổi nhánh"
+          },
+          {
+            "label_vi": "Song phương án",
+            "role": "bày tách rõ phái"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "nhánh đầu"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "nhánh sau"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "minh bạch phái"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Chia đôi tháng nhuận",
+            "modern": "Phép ánh xạ rời rạc biên 15/16"
+          },
+          {
+            "ancient": "Song phương án",
+            "modern": "Giữ độ bất định thay vì đoán ngầm"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-ngu-ho-don-can-thang-gieng",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Ngũ Hổ Độn khởi thiên can tháng Giêng từ năm Tết",
+      "title_zh": "五虎遁年上起月法",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/engine/tu_vi/an_sao.py",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "CA_QUYET_KHOA_VAN",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Công thức đóng Ngũ Hổ Độn ánh xạ cặp thiên can năm sang thiên can tháng Dần: Giáp/Kỷ khởi Bính, Ất/Canh khởi Mậu, Bính/Tân khởi Canh, Đinh/Nhâm khởi Nhâm (năm Đinh Mùi 2027 khởi Nhâm Dần), Mậu/Quý khởi Giáp.",
+      "source_note_vi": "Công thức số học đồng dư thuần túy mod 10 kiểm chứng được trên toàn bộ 60 cặp Can Chi năm (TIER_A_DERIVABLE).",
+      "author_context": {
+        "era_vi": "Khẩu quyết lịch pháp Lục Thập Hoa Giáp truyền thống Đông Á",
+        "authors_vi": "Tổng hợp lịch pháp truyền thống · kiểm chứng đại số tại Viện Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Phép nhân 2 trên tập dư mod 5 tạo đúng 5 can dương (Bính, Mậu, Canh, Nhâm, Giáp) cho tháng Dần đầu năm.",
+        "polemical_target_vi": "Ngăn lỗi nhầm lẫn phổ biến đầu năm dương lịch: dùng sớm can năm mới khi mùng 1 Tết âm lịch chưa tới (hoặc lẫn ranh giới Lập Xuân của Bát Tự với mùng 1 Tết của Tử Vi)."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "五虎遁",
+          "han_thuong": "年干推月干口訣",
+          "viet_han_viet": "Ngũ Hổ Độn",
+          "viet_giai_nghia": "Công thức xác định thiên can của tháng Dần (con Hổ) theo thiên can của năm."
+        },
+        {
+          "han_co": "正月",
+          "han_thuong": "陰曆首月寅位",
+          "viet_han_viet": "Chính Nguyệt",
+          "viet_giai_nghia": "Tháng Giêng âm lịch gắn cố định với địa chi Dần trong lịch khởi năm Tử Vi."
+        },
+        {
+          "han_co": "歲首",
+          "han_thuong": "農曆元旦界線",
+          "viet_han_viet": "Tuế Thủ",
+          "viet_giai_nghia": "Mốc đổi năm: Tử Vi thường theo mùng 1 Tết âm lịch, còn Bát Tự theo tiết Lập Xuân."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "CA_QUYET_KHOA_VAN",
+          "han_snippet": "丁壬順行水流長",
+          "implicit_premise_vi": "Cặp can Đinh và Nhâm dùng khẩu quyết ngũ hành Thủy để nhớ nhanh can Nhâm Dần.",
+          "modern_meaning_vi": "Năm Đinh Mùi 2027 khởi tháng Giêng là Nhâm Dần, tháng Hai Quý Mão."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "五歲復始",
+          "implicit_premise_vi": "Tóm tắt tính tuần hoàn 5 năm của can tháng đầu năm.",
+          "modern_meaning_vi": "Nhân đôi chỉ số can năm mod 5 cho đủ dãy Bính, Mậu, Canh, Nhâm, Giáp."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Ngũ Hổ Độn là quy ước đồng dư lịch pháp chuẩn xác 100%, không tự suy ra biến động tốt xấu của từng tháng.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-03-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Làm sao tính chính xác thiên can 12 tháng âm lịch và tránh sai lệch dịp đầu năm dương?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-03-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Công thức đóng Ngũ Hổ Độn ánh xạ cặp thiên can năm sang thiên can tháng Dần: Giáp/Kỷ khởi Bính, Ất/Canh khởi Mậu, Bính/Tân khởi Canh, Đinh/Nhâm khởi Nhâm (năm Đinh Mùi 2027 khởi Nhâm Dần), Mậu/Quý khởi Giáp.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-03-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Công thức (2 * (year_stem_idx % 5) + 2) % 10 sinh đúng 60/60 chu kỳ tháng Dần trong engine lịch pháp.",
+          "source_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-03-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Tử Vi dùng mùng 1 Tết khác với Bát Tự dùng tiết Lập Xuân, nên luôn phải nói rõ đang dùng ranh giới của môn nào.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-03-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Khi còn ở tháng Chạp âm lịch dù đã sang tháng 1 hoặc đầu tháng 2 dương lịch, giữ nguyên can năm âm cũ.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-03-e",
+          "to_claim_id": "clm-tvt-03-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40."
+        },
+        {
+          "from_claim_id": "clm-tvt-03-c",
+          "to_claim_id": "clm-tvt-03-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-ngu-ho-don-can-thang-gieng."
+        },
+        {
+          "from_claim_id": "clm-tvt-03-ctr",
+          "to_claim_id": "clm-tvt-03-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc lech_can_nam_giao_thua."
+        },
+        {
+          "from_claim_id": "clm-tvt-03-rev",
+          "to_claim_id": "clm-tvt-03-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi lech_can_nam_giao_thua=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Ngũ Hổ Độn và ranh giới năm Tết",
+        "source_image_vi": "Chu kỳ 5 năm can tháng Giêng ↔ Mốc đổi năm trước/sau Giao thừa",
+        "nodes": [
+          {
+            "label_vi": "Can năm mod 5",
+            "role": "5 nhóm khởi đầu"
+          },
+          {
+            "label_vi": "Khởi tháng Dần",
+            "role": "Bính/Mậu/Canh/Nhâm/Giáp"
+          },
+          {
+            "label_vi": "Năm Đinh 2027",
+            "role": "tháng Giêng Nhâm Dần"
+          },
+          {
+            "label_vi": "Biên Giao thừa",
+            "role": "chặn lấy sớm can mới"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "nhân 2 cộng 2"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "áp dụng 2027"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "so ngày Tết"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Ngũ Hổ Độn",
+            "modern": "Ánh xạ tuyến tính mod 10 từ Z_5"
+          },
+          {
+            "ancient": "Mùng 1 Tết vs Lập Xuân",
+            "modern": "Hai chuẩn biên năm khác nhau"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-tu-hoa-luu-nien-bon-cung",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Tứ Hóa Lưu Niên và khác biệt 5 bảng phái",
+      "title_zh": "流年四化與五派異同",
+      "cts_urn": "urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/design/TU-HOA-THEO-SACH.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "LIET_KE_SO_BO",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Trên 22 tệp sách khảo sát, 6 can (Giáp, Ất, Bính, Đinh, Kỷ, Quý) đồng thuận 100%, 3 can (Mậu, Canh, Nhâm) khác nhau thật giữa 5 bảng phái trong tu_hoa_phai.py, riêng can Tân có 3 bản in lẻ lệch 1 chữ nhiều phần do lỗi chép.",
+      "source_note_vi": "Đối chiếu trực tiếp mã nguồn engine/tu_vi/tu_hoa_phai.py (5 bảng phái) và bảng khảo sát 22 tệp sách ở docs/design/TU-HOA-THEO-SACH.md.",
+      "author_context": {
+        "era_vi": "Khảo dị sách Minh–Thanh đến các ấn bản Việt Nam và Hồng Kông hiện đại",
+        "authors_vi": "Tổng hợp đối chiếu Toàn Thư, Trung Châu (Lục Bân Triệu / Vương Đình Chi), Tân Biên, Thiên Lương & Đằng Sơn",
+        "foundational_axioms_vi": "Tách rõ bất đồng học thuật có hệ thống (Mậu, Canh, Nhâm) khỏi biến thể đơn lẻ khả nghi lỗi in (3 bản lẻ can Tân).",
+        "polemical_target_vi": "Chặn tình trạng nói cứng một bảng Tứ Hóa duy nhất cho năm Mậu/Canh/Nhâm như thể mọi cổ thư đều chép giống hệt nhau."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "四化",
+          "han_thuong": "祿權科忌四轉",
+          "viet_han_viet": "Tứ Hóa",
+          "viet_giai_nghia": "Bốn nhãn biến đổi Lộc, Quyền, Khoa, Kỵ gắn lên bốn sao theo thiên can."
+        },
+        {
+          "han_co": "異本",
+          "han_thuong": "不同版本對照",
+          "viet_han_viet": "Dị Bản",
+          "viet_giai_nghia": "Hiện tượng cùng một can nhưng các sách khác nhau chép sao hóa khác nhau."
+        },
+        {
+          "han_co": "單誤",
+          "han_thuong": "孤例疑誤印刷",
+          "viet_han_viet": "Đơn Ngộ",
+          "viet_giai_nghia": "Chỗ lệch chỉ xuất hiện lẻ ở một cuốn (như 3 bản lẻ can Tân), cần gắn nhãn nghi lỗi in."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "LIET_KE_SO_BO",
+          "han_snippet": "六干同而三干異",
+          "implicit_premise_vi": "Tách 6 can thống nhất khỏi 3 can phân nhánh chính và chú thích riêng can Tân.",
+          "modern_meaning_vi": "Người đọc biết ngay khi nào có thể đọc gọn và khi nào phải chọn phái."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "庚日武陰同與武同陰",
+          "implicit_premise_vi": "Đối lập thứ tự Khoa–Kỵ ở can Canh giữa các bản Toàn Thư.",
+          "modern_meaning_vi": "Hai cách viết đảo vị trí Âm–Đồng làm đổi hẳn cung báo Kỵ khi xem năm Canh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không chấm phái nào đúng hơn phái nào trên phương diện số phận; chỉ hiển thị chính xác bảng phái nào ghi sao nào kèm trang sách.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-04-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Khi dùng Tứ Hóa Lưu Niên, can nào an toàn đồng thuận và can nào buộc phải ghi rõ phái?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-04-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Trên 22 tệp sách khảo sát, 6 can (Giáp, Ất, Bính, Đinh, Kỷ, Quý) đồng thuận 100%, 3 can (Mậu, Canh, Nhâm) khác nhau thật giữa 5 bảng phái trong tu_hoa_phai.py, riêng can Tân có 3 bản in lẻ lệch 1 chữ nhiều phần do lỗi chép.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-04-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Khảo sát 22 tệp sách (TU-HOA-THEO-SACH.md) và 5 bảng PHAI trong engine/tu_vi/tu_hoa_phai.py (riêng Tân có 3 bản lẻ 2+1+1 tệp).",
+          "source_urn": "urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-04-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Số lượng tệp sách lặp lại trong thư viện không thay thế cho bỏ phiếu chân lý vì có sách sao chép lẫn nhau.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-04-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Với Mậu, Canh, Nhâm, hiển thị song song các dị bản theo từng phái thay vì ẩn một lựa chọn mặc định.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-04-e",
+          "to_claim_id": "clm-tvt-04-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55."
+        },
+        {
+          "from_claim_id": "clm-tvt-04-c",
+          "to_claim_id": "clm-tvt-04-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-tu-hoa-luu-nien-bon-cung."
+        },
+        {
+          "from_claim_id": "clm-tvt-04-ctr",
+          "to_claim_id": "clm-tvt-04-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc bat_dong_mau_canh_nham."
+        },
+        {
+          "from_claim_id": "clm-tvt-04-rev",
+          "to_claim_id": "clm-tvt-04-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi bat_dong_mau_canh_nham=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "FORCE_VECTOR_FIELD",
+        "title_vi": "Tứ Hóa đồng thuận và 3 can phân nhánh",
+        "source_image_vi": "6 can thống nhất (+ chú thích Tân) ↔ 3 can bất đồng giữa 5 bảng phái",
+        "nodes": [
+          {
+            "label_vi": "6 can đồng thuận",
+            "role": "gồm Đinh 2027"
+          },
+          {
+            "label_vi": "3 can bất đồng",
+            "role": "Mậu · Canh · Nhâm"
+          },
+          {
+            "label_vi": "Chú thích can Tân",
+            "role": "3 dị bản lẻ nghi in sai"
+          },
+          {
+            "label_vi": "5 bảng tu_hoa_phai",
+            "role": "ghi rõ nguồn sách"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 3,
+            "label_vi": "dùng chung"
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "label_vi": "bắt buộc gắn phái"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "chú giải riêng"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Đinh 2027",
+            "modern": "Âm Lộc · Đồng Quyền · Cơ Khoa · Cự Kỵ"
+          },
+          {
+            "ancient": "Mậu/Canh/Nhâm",
+            "modern": "3 nút phân nhánh văn bản học"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-ban-do-do-sang-ba-sach",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Độ sáng Miếu–Vượng–Hãm khác biệt giữa 3 bảng sách",
+      "title_zh": "三書廟旺平陷差異圖譜",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md:L79-L88",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "SO_SANH_HAI_CUM"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Trên 161 ô in rõ của Toàn Thư Hán (TT_161), Toàn Thư chỉ khớp nguyên văn với Tân Biên ở 54/161 ô (33,54%, 14 ô đảo sáng↔hãm) nhưng khớp với Trung Châu ở 102/161 ô (63,35%); bản TT_162 ghi nhận 59/162 (36,42%) với Tân Biên.",
+      "source_note_vi": "Số đo trực tiếp từ so-lieu-dot-1.json (báo cáo 01: TT_161) và kiểm nhạy cụm 4 sách ở báo cáo 03 (TT_162); ghi chú riêng 7 ô thiếu/trùng in trong do_sang_toan_thu_zh.json.",
+      "author_context": {
+        "era_vi": "Đối chiếu bản in Toàn Thư quyển 2 (Minh) với Trung Châu và Tân Biên (thế kỷ XX)",
+        "authors_vi": "Kiểm toán định lượng Viện Tử Vi Thực Chứng trên 3 tệp dữ liệu đã chép tay từ ảnh",
+        "foundational_axioms_vi": "Luôn ghép đúng tử số với cùng mẫu số (54/161 cho TT_161; 59/162 cho TT_162); tuyệt đối không trộn mẫu số giữa hai bảng chuẩn hóa.",
+        "polemical_target_vi": "Ngăn thói quen tranh cãi hơn thua về chữ Miếu/Hãm như một hằng số thiên văn duy nhất trong khi hai sách lớn chép ngược nhau 14 ô."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "廟旺",
+          "han_thuong": "書本強位標記",
+          "viet_han_viet": "Miếu Vượng",
+          "viet_giai_nghia": "Nhãn đánh giá vị trí thuận theo quy ước từng hệ sách, lệch nhau rõ giữa các truyền bản."
+        },
+        {
+          "han_co": "落陷",
+          "han_thuong": "書本弱位標記",
+          "viet_han_viet": "Lạc Hãm",
+          "viet_giai_nghia": "Nhãn vị trí yếu; 14 ô ở Toàn Thư (TT_161) và Tân Biên gán ngược hẳn sáng với tối."
+        },
+        {
+          "han_co": "傳本",
+          "han_thuong": "版本譜系分群",
+          "viet_han_viet": "Truyền Bản",
+          "viet_giai_nghia": "Phân cụm văn bản: cụm Cổ Hán (Toàn Thư–Trung Châu) tách khỏi cụm Việt Nam hiện đại."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "古漢系與越版系",
+          "implicit_premise_vi": "Chia hai cụm văn bản để lý giải vì sao chỉ có 25,47% ô giống hệt trên cả 3 sách.",
+          "modern_meaning_vi": "Biết nguồn truyền bản giúp tránh cãi vã vô ích khi hai lá số ghi độ sáng khác nhau."
+        },
+        {
+          "operator": "SO_SANH_HAI_CUM",
+          "han_snippet": "五十四比一百六十一",
+          "implicit_premise_vi": "Khóa chính xác tỷ lệ 54/161 (TT_161) và phân biệt với 59/162 (TT_162).",
+          "modern_meaning_vi": "Giữ kỷ luật đo đạc trung thực khi trình bày chênh lệch văn bản học."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Độ đồng thuận cao giữa Toàn Thư–Trung Châu phản ánh phả hệ chép sách gần nhau, không chứng minh bảng đó phản ánh lực vật lý từ hành tinh.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-05-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao cùng một lá số nhưng các phần mềm và sách lại ghi độ sáng Miếu–Vượng–Hãm khác nhau?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-05-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Trên 161 ô in rõ của Toàn Thư Hán (TT_161), Toàn Thư chỉ khớp nguyên văn với Tân Biên ở 54/161 ô (33,54%, 14 ô đảo sáng↔hãm) nhưng khớp với Trung Châu ở 102/161 ô (63,35%); bản TT_162 ghi nhận 59/162 (36,42%) với Tân Biên.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-05-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "TT_161↔TB_168: 54/161 (33,54%), 14 ô đảo sáng↔hãm; TT_161↔TC_168: 102/161 (63,35%); TB_168↔TC_168: 61/168 (36,31%); cả 3 sách: 41/161 (25,47%).",
+          "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md:L79-L88",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-05-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Riêng Thái Dương/Thái Âm giữ tín hiệu góc chiếu ngày–đêm rõ nét hơn 12 sao còn lại; đối cung +6 cũng có tương quan cao.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-05-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Sau khi đối chiếu 3 bảng, bày tách 2 cụm thay vì lấy trung bình cơ học độ sáng.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-05-e",
+          "to_claim_id": "clm-tvt-05-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/nghien-cuu-tu-vi/01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md:L79-L88."
+        },
+        {
+          "from_claim_id": "clm-tvt-05-c",
+          "to_claim_id": "clm-tvt-05-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-ban-do-do-sang-ba-sach."
+        },
+        {
+          "from_claim_id": "clm-tvt-05-ctr",
+          "to_claim_id": "clm-tvt-05-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc da_doi_chieu_3_ban."
+        },
+        {
+          "from_claim_id": "clm-tvt-05-rev",
+          "to_claim_id": "clm-tvt-05-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi da_doi_chieu_3_ban=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Đối sánh độ sáng 3 bảng sách",
+        "source_image_vi": "Cụm Cổ Hán (TT–TC 63,35%) ↔ Cụm Tân Biên (TT–TB 33,54%)",
+        "nodes": [
+          {
+            "label_vi": "Toàn Thư TT_161",
+            "role": "161 ô in rõ"
+          },
+          {
+            "label_vi": "Trung Châu TC_168",
+            "role": "khớp TT 102/161"
+          },
+          {
+            "label_vi": "Tân Biên TB_168",
+            "role": "khớp TT 54/161"
+          },
+          {
+            "label_vi": "14 ô đảo cực",
+            "role": "Sáng ↔ Hãm"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "63,35% khớp"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "33,54% khớp"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "lệch 14 ô"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Cụm Cổ Hán",
+            "modern": "Gần nguyên bản quyển 2 Toàn Thư"
+          },
+          {
+            "ancient": "Cụm Tân Biên",
+            "modern": "Lưu truyền phổ biến tại Việt Nam"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-dang-son-metaphor-not-proof",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Rào chắn ẩn dụ vật lý trong diễn giải đầu năm",
+      "title_zh": "象數喻義與實證分界",
+      "cts_urn": "urn:yi:repo:docs/design/phai-tu-vi-dang-son.md:L28-L39",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/design/phai-tu-vi-dang-son.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "TINH_LUOC",
+        "PHAN_BIET_NGU_NGHIA"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Phái Đằng Sơn mượn nhiều khái niệm vật lý (sóng hấp dẫn, bẻ cong không-thời-gian, di truyền); rào chắn phương pháp bắt buộc gắn cờ metaphor_not_proof để tách ẩn dụ gợi hình khỏi bằng chứng thực nghiệm.",
+      "source_note_vi": "Chuyển hóa trực tiếp từ điều khoản bảo vệ nhận thức trong docs/design/phai-tu-vi-dang-son.md (ADR-0002, giữ tôn trọng tác giả nhưng trung thực khoa học).",
+      "author_context": {
+        "era_vi": "Tài liệu lý luận cận hiện đại (Đằng Sơn, thế kỷ XXI)",
+        "authors_vi": "Phản biện phương pháp luận bởi Viện Tử Vi Thực Chứng theo rào chắn kho Yi",
+        "foundational_axioms_vi": "Phân biệt ba tầng: cổ văn truyền thống, khung phân loạiheuristic sáng tạo của tác giả, và mệnh đề vật lý có phép đo bác bỏ được.",
+        "polemical_target_vi": "Tránh đánh lận sức thuyết phục của ngôn ngữ khoa học hiện đại thành chứng cứ thực nghiệm cho lời đoán vận năm mới."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "喻義",
+          "han_thuong": "修辭比喻意涵",
+          "viet_han_viet": "Dụ Nghĩa",
+          "viet_giai_nghia": "Nghĩa ẩn dụ dùng hình ảnh quen thuộc hay khoa học để gợi mở tư duy, không phải chứng minh."
+        },
+        {
+          "han_co": "實證",
+          "han_thuong": "可重複檢驗據",
+          "viet_han_viet": "Thực Chứng",
+          "viet_giai_nghia": "Nhận định có thể kiểm nghiệm độc lập, lặp lại kết quả và chấp nhận bị bác bỏ."
+        },
+        {
+          "han_co": "界線",
+          "han_thuong": "證據層級分界",
+          "viet_han_viet": "Giới Tuyến",
+          "viet_giai_nghia": "Đường ranh phân tách sáng rõ giữa cấu trúc toán học tính được và phép ví von tu từ."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "喻非其證",
+          "implicit_premise_vi": "Cô đọng nguyên tắc kiểm toán học thuật vào bốn chữ ngắn.",
+          "modern_meaning_vi": "Một hình ảnh đẹp trong sách vẫn không thay thế được dữ liệu đo kiểm."
+        },
+        {
+          "operator": "PHAN_LOAI_BIEN",
+          "han_snippet": "古文與新說分標",
+          "implicit_premise_vi": "Tách riêng lời cổ thư khỏi lối hệ thống hóa hiện đại.",
+          "modern_meaning_vi": "Ghi đúng tên tác giả giúp người đọc tôn trọng lịch sử và tự cân nhắc độ tin cậy."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Gắn cờ metaphor_not_proof không phủ nhận giá trị triết lý hay tự phản tỉnh của tác giả; nó chỉ giữ ranh giới trung thực về loại bằng chứng.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-06-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Nên đối xử thế nào với các thuật ngữ sóng hấp dẫn hay không-thời-gian trong sách Tử Vi hiện đại?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-06-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Phái Đằng Sơn mượn nhiều khái niệm vật lý (sóng hấp dẫn, bẻ cong không-thời-gian, di truyền); rào chắn phương pháp bắt buộc gắn cờ metaphor_not_proof để tách ẩn dụ gợi hình khỏi bằng chứng thực nghiệm.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-06-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Quy chuẩn guardrail trong docs/design/phai-tu-vi-dang-son.md và nguyên tắc bác bỏ Popper/ADR-0002.",
+          "source_urn": "urn:yi:repo:docs/design/phai-tu-vi-dang-son.md:L28-L39",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-06-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Bỏ đi phần ẩn dụ quá đà không làm nghèo nàn môn học; ngược lại nó giữ lại phần cấu trúc hình thức có thể nghiên cứu nghiêm túc.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-06-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Phát hiện thuật ngữ mượn vật lý hoặc sinh học → tự động kích hoạt nhãn metaphor_not_proof.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-06-e",
+          "to_claim_id": "clm-tvt-06-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/design/phai-tu-vi-dang-son.md:L28-L39."
+        },
+        {
+          "from_claim_id": "clm-tvt-06-c",
+          "to_claim_id": "clm-tvt-06-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-dang-son-metaphor-not-proof."
+        },
+        {
+          "from_claim_id": "clm-tvt-06-ctr",
+          "to_claim_id": "clm-tvt-06-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc la_an_du_vat_ly."
+        },
+        {
+          "from_claim_id": "clm-tvt-06-rev",
+          "to_claim_id": "clm-tvt-06-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi la_an_du_vat_ly=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Tách ẩn dụ vật lý khỏi thực chứng",
+        "source_image_vi": "Lời ví von gợi hình ↔ Chứng cứ toán học và đo kiểm độc lập",
+        "nodes": [
+          {
+            "label_vi": "Văn bản Đằng Sơn",
+            "role": "typology cấu trúc"
+          },
+          {
+            "label_vi": "Từ khóa vật lý",
+            "role": "sóng · không-thời-gian"
+          },
+          {
+            "label_vi": "Cờ metaphor_not_proof",
+            "role": "chặn ngụy khoa học"
+          },
+          {
+            "label_vi": "Phần tính được",
+            "role": "giữ lại kiểm chứng"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "nhận diện ẩn dụ"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "gắn cờ cảnh báo"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "lọc lõi hình thức"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Sóng hấp dẫn",
+            "modern": "Ẩn dụ tu từ, không phải đo LIGO"
+          },
+          {
+            "ancient": "Cấu trúc 14 sao",
+            "modern": "Mô hình rời rạc hóa kiểm chứng được"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-tam-hop-luc-hop-nen-144",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Tỷ lệ nền Tam Hợp – Lục Hợp trong 144 cặp tuổi",
+      "title_zh": "三合六合百四十四對基準",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/engine/tu_vi/an_sao.py",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "LIET_KE_SO_BO",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Trong đúng 144 cặp Địa Chi (12×12), có 24 cặp Tam Hợp (16,67%), 12 cặp Lục Hợp (8,33%), 12 cặp Đồng Chi (8,33%), 12 cặp Lục Xung (8,33%), 12 cặp Lục Hại (8,33%) và 72 cặp Trung Tính (50,00%).",
+      "source_note_vi": "Định lý đếm tổ hợp trực tiếp trên 12×12 = 144 cặp có thứ tự (0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE).",
+      "author_context": {
+        "era_vi": "Hình học vòng 12 Địa Chi truyền thống kết hợp xác suất sơ cấp hiện đại",
+        "authors_vi": "Kiểm toán tổ hợp bởi Viện Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Tổng các lớp rời nhau: 72 + 24 + 12 + 12 + 12 + 12 = 144 cặp có thứ tự (đủ 100,00%).",
+        "polemical_target_vi": "Giải tỏa cảm giác cho rằng gặp người Tam Hợp hay Lục Hợp là dấu hiệu vũ trụ sắp đặt hiếm hoi."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "三合",
+          "han_thuong": "間隔百二十度",
+          "viet_han_viet": "Tam Hợp",
+          "viet_giai_nghia": "Ba địa chi cách đều 4 bước (120°) trên vòng 12 đỉnh, chiếm 24/144 = 16,67%."
+        },
+        {
+          "han_co": "六合",
+          "han_thuong": "六對平行對稱",
+          "viet_han_viet": "Lục Hợp",
+          "viet_giai_nghia": "Sáu cặp đối xứng qua trục cố định trên vòng 12 chi, chiếm 12/144 = 8,33%."
+        },
+        {
+          "han_co": "中性",
+          "han_thuong": "未落特殊標籤",
+          "viet_han_viet": "Trung Tính",
+          "viet_giai_nghia": "Bảy mươi hai cặp (50,00%) không rơi vào nhãn hợp, đồng, xung hay hại."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "LIET_KE_SO_BO",
+          "han_snippet": "二四與十二之數",
+          "implicit_premise_vi": "Đặt số lượng cụ thể cạnh nhau để nhìn rõ độ rộng của mỗi nhóm.",
+          "modern_meaning_vi": "Tổng hợp + trung tính đã chiếm tới 83,33% không gian ngẫu nhiên."
+        },
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "合局常見非獨例",
+          "implicit_premise_vi": "Nhấn mạnh tính phổ quát thay vì thần bí hóa xác suất.",
+          "modern_meaning_vi": "Mối quan hệ bền vững dựa trên lắng nghe, giá trị sống và hành động thật."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Các nhãn văn hóa Tam Hợp/Lục Hợp chỉ mô tả phép chia góc 120° hay trục đối xứng trên vòng 12 chi, không đo mức độ tương thích tâm lý thật.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-07-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Xác suất gặp người Tam Hợp hoặc Lục Hợp trong cuộc sống ngẫu nhiên lớn đến mức nào?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-07-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Trong đúng 144 cặp Địa Chi (12×12), có 24 cặp Tam Hợp (16,67%), 12 cặp Lục Hợp (8,33%), 12 cặp Đồng Chi (8,33%), 12 cặp Lục Xung (8,33%), 12 cặp Lục Hại (8,33%) và 72 cặp Trung Tính (50,00%).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-07-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Đếm chính xác trên 144 cặp (12×12): Tam Hợp 24 (16,67%) + Lục Hợp 12 (8,33%) = 36/144 (25,00%).",
+          "source_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-07-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Tỷ lệ cao khiến lời khen hợp tuổi dễ nghe và thường được nhớ lại (thiên lệch xác nhận).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-07-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Thấy dấu hiệu thần thánh hóa cặp tuổi → trả ngay về con số 25,00% nền ngẫu nhiên.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-07-e",
+          "to_claim_id": "clm-tvt-07-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25."
+        },
+        {
+          "from_claim_id": "clm-tvt-07-c",
+          "to_claim_id": "clm-tvt-07-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-tam-hop-luc-hop-nen-144."
+        },
+        {
+          "from_claim_id": "clm-tvt-07-ctr",
+          "to_claim_id": "clm-tvt-07-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc co_xu_huong_than_thanh_hoa."
+        },
+        {
+          "from_claim_id": "clm-tvt-07-rev",
+          "to_claim_id": "clm-tvt-07-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi co_xu_huong_than_thanh_hoa=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Phân hoạch 144 cặp Địa Chi",
+        "source_image_vi": "Tam Hợp 24 + Lục Hợp 12 + Đồng 12 + Xung 12 + Hại 12 + Trung Tính 72",
+        "nodes": [
+          {
+            "label_vi": "144 cặp (12×12)",
+            "role": "không gian đầy đủ"
+          },
+          {
+            "label_vi": "Hợp 36 cặp",
+            "role": "25,00% nền"
+          },
+          {
+            "label_vi": "Trung tính 72 cặp",
+            "role": "50,00% nền"
+          },
+          {
+            "label_vi": "Xung/Hại 24 cặp",
+            "role": "16,67% nền"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "Tam + Lục Hợp"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "phổ biến nhất"
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "label_vi": "góc đối 180°"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Tam Hợp",
+            "modern": "Tam giác đều nội tiếp vòng 12 đỉnh"
+          },
+          {
+            "ancient": "Lục Hợp",
+            "modern": "Sáu dây song song đối xứng"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-luc-xung-luc-hai-chong-hu-doa",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Gỡ định kiến Lục Xung – Lục Hại dịp xông đất",
+      "title_zh": "沖害平議與民俗尊重",
+      "cts_urn": "urn:yi:repo:AGENTS.md:L8-L15",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/AGENTS.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "PHAN_LOAI_BIEN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Lục Xung (cách 6 cung, góc 180°) và Lục Hại mỗi nhóm chỉ chiếm đúng 12/144 cặp (8,33% mỗi loại); tuyệt đối không dùng làm cớ kỳ thị, loại bỏ người thân hay hù dọa xui xẻo dịp Tết.",
+      "source_note_vi": "Khuyến nghị đạo đức giao tiếp ADR-0002 kết hợp đếm chính xác 12/144 cặp Lục Xung và 12/144 cặp Lục Hại.",
+      "author_context": {
+        "era_vi": "Phong tục Tết Á Đông đối chiếu đạo đức ứng xử & thống kê cơ bản",
+        "authors_vi": "Chuẩn mực truyền thông tôn trọng của Viện Tử Vi Thực Chứng (ADR-0002)",
+        "foundational_axioms_vi": "Mọi nhãn văn hóa chỉ được gợi nhắc sự giao tiếp khéo léo, cấm dùng để hạ thấp giá trị hay gây rạn nứt giữa người với người.",
+        "polemical_target_vi": "Dẹp bỏ ngôn ngữ hù dọa kỵ tuổi xông đất làm tổn thương tình thân ngày đầu xuân."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "六沖",
+          "han_thuong": "圓盤對角百八十度",
+          "viet_han_viet": "Lục Xung",
+          "viet_giai_nghia": "Sáu cặp đối diện 180° trên vòng 12 địa chi (12/144 = 8,33% cặp có thứ tự)."
+        },
+        {
+          "han_co": "六害",
+          "han_thuong": "傳統相穿標籤",
+          "viet_han_viet": "Lục Hại",
+          "viet_giai_nghia": "Sáu cặp đối xứng lệch trục trong quy ước cổ (12/144 = 8,33% cặp có thứ tự)."
+        },
+        {
+          "han_co": "平議",
+          "han_thuong": "溫和客觀解讀",
+          "viet_han_viet": "Bình Nghị",
+          "viet_giai_nghia": "Lối diễn giải ôn hòa, tôn trọng người đi trước nhưng không phán xét hay hù dọa."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "對沖非定厄",
+          "implicit_premise_vi": "Tách hình học đối góc khỏi kết luận tai ương.",
+          "modern_meaning_vi": "Khác biệt góc nhìn là cơ hội bổ sung, không phải điềm dữ tất yếu."
+        },
+        {
+          "operator": "PHAN_LOAI_BIEN",
+          "han_snippet": "俗尚與科學分界",
+          "implicit_premise_vi": "Phân biệt nét vui phong tục với quyết định đối nhân xử thế.",
+          "modern_meaning_vi": "Tình thân và sự đón tiếp ấm áp đáng quý hơn mọi danh sách kiêng tuổi."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Không thể suy từ cặp địa chi năm sinh ra khả năng mang lại may mắn hay rủi ro cho gia chủ trong cả năm mới.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-08-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Có nên kiêng người thân xông đất vì phạm Lục Xung hay Lục Hại theo năm sinh không?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-08-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Lục Xung (cách 6 cung, góc 180°) và Lục Hại mỗi nhóm chỉ chiếm đúng 12/144 cặp (8,33% mỗi loại); tuyệt đối không dùng làm cớ kỳ thị, loại bỏ người thân hay hù dọa xui xẻo dịp Tết.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-08-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Xác suất nền kết hợp: (12 + 12) / 144 = 24/144 (16,67%) — trung bình cứ 6 cặp ngẫu nhiên có 1 cặp rơi vào nhãn này.",
+          "source_urn": "urn:yi:repo:AGENTS.md:L8-L15",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-08-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Với người lớn tuổi coi trọng phong tục, có thể trao đổi nhẹ nhàng tôn trọng tâm lý mà không gán lỗi cho người khác.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-08-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Phát hiện ý định dùng nhãn để loại trừ người thân → bật khuyến cáo bảo vệ tình thân và tỷ lệ nền 16,67%.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-08-e",
+          "to_claim_id": "clm-tvt-08-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:AGENTS.md:L8-L15."
+        },
+        {
+          "from_claim_id": "clm-tvt-08-c",
+          "to_claim_id": "clm-tvt-08-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-luc-xung-luc-hai-chong-hu-doa."
+        },
+        {
+          "from_claim_id": "clm-tvt-08-ctr",
+          "to_claim_id": "clm-tvt-08-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc dung_de_loai_nguoi_xong_dat."
+        },
+        {
+          "from_claim_id": "clm-tvt-08-rev",
+          "to_claim_id": "clm-tvt-08-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi dung_de_loai_nguoi_xong_dat=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Đối góc 180 độ và rào chống hù dọa",
+        "source_image_vi": "Nhãn Lục Xung/Lục Hại (8,33% mỗi loại) ↔ Đạo đức gắn kết gia đình",
+        "nodes": [
+          {
+            "label_vi": "Góc 180° Lục Xung",
+            "role": "12/144 = 8,33%"
+          },
+          {
+            "label_vi": "Nhãn Lục Hại",
+            "role": "12/144 = 8,33%"
+          },
+          {
+            "label_vi": "Cấm hù dọa",
+            "role": "rào ADR-0002"
+          },
+          {
+            "label_vi": "Giao tiếp khéo",
+            "role": "giữ hòa khí Tết"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "không định tội"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "không kỳ thị"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ưu tiên tình thân"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Lục Xung",
+            "modern": "Hai cực bổ sung góc nhìn 180°"
+          },
+          {
+            "ancient": "Xông đất",
+            "modern": "Nghi lễ chúc lành và gắn kết"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-hop-tuoi-doi-xung-giao-hoan",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Tính đối xứng giao hoán trong mọi phép hợp tuổi",
+      "title_zh": "配對對稱與交換律檢驗",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/engine/tu_vi/an_sao.py",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Mọi hàm đánh giá tương hợp cặp đôi (a, b) bắt buộc thỏa mãn tính giao hoán f(a, b) == f(b, a) trên toàn bộ 3.600 cặp Hoa Giáp (60×60) — không phụ thuộc ai được nhập trước.",
+      "source_note_vi": "Tiêu chuẩn bất biến toán học (symmetry invariant) áp cho kiểm thử cặp đôi trong kho Yi (TIER_A_DERIVABLE, 0-LLM).",
+      "author_context": {
+        "era_vi": "Đại số quan hệ đối xứng hiện đại áp cho bài toán so đôi truyền thống",
+        "authors_vi": "Chuẩn kiểm định bất biến thuật toán tại Viện Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Hai năm sinh (a, b) qua phép sắp xếp chuẩn hóa sẽ luôn đi vào cùng một nhánh tính toán và xuất cùng một kết quả.",
+        "polemical_target_vi": "Chặn các lỗi lập trình tinh vi hoặc định kiến vô thức khiến người nhập ở ô A và ô B nhận lời nhận xét khác nhau."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "對稱",
+          "han_thuong": "先後不變性質",
+          "viet_han_viet": "Đối Xứng",
+          "viet_giai_nghia": "Đặc tính giữ nguyên kết quả dù đảo vị trí của hai người tham gia phép so."
+        },
+        {
+          "han_co": "交換",
+          "han_thuong": "甲乙等於乙甲",
+          "viet_han_viet": "Giao Hoán",
+          "viet_giai_nghia": "Định luật f(a, b) == f(b, a) làm tiêu chí bắt buộc khi kiểm thử 3.600 cặp."
+        },
+        {
+          "han_co": "甲子",
+          "han_thuong": "六十花甲全集",
+          "viet_han_viet": "Giáp Tý",
+          "viet_giai_nghia": "Vòng đủ 60 cặp Can Chi năm sinh sinh ra 60 × 60 = 3.600 cặp kiểm định."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "甲配乙與乙配甲同",
+          "implicit_premise_vi": "Đảo vai trò người trước người sau để thử độ bền nhất quán của hàm.",
+          "modern_meaning_vi": "Bất kỳ chênh lệch nào giữa hai chiều đều là lỗi kỹ thuật cần sửa tức thì."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "換序結果不變",
+          "implicit_premise_vi": "Chốt toàn bộ yêu cầu kiểm thử bất biến vào một dòng rõ nghĩa.",
+          "modern_meaning_vi": "Bắt lỗi 100% nhờ duyệt đủ cả 3.600 cặp thay vì thử lẻ vài năm."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Thỏa mãn đối xứng toán học chỉ đảm bảo thuật toán sạch lỗi phần mềm; nó không nâng năng lực tiên đoán tương lai cặp đôi.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-09-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Vì sao bắt buộc phải kiểm f(a, b) == f(b, a) cho mọi công cụ so tuổi đầu năm?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-09-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Mọi hàm đánh giá tương hợp cặp đôi (a, b) bắt buộc thỏa mãn tính giao hoán f(a, b) == f(b, a) trên toàn bộ 3.600 cặp Hoa Giáp (60×60) — không phụ thuộc ai được nhập trước.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-09-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Bất biến trên đủ 60×60 = 3.600 cặp Hoa Giáp; số vi phạm cho phép bằng đúng 0.",
+          "source_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-09-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Ngoại lệ duy nhất là khi chủ đích xét câu hỏi có hướng rõ ràng (như vai chủ nhà–khách) và phải gắn nhãn riêng.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-09-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Phát hiện vi phạm đối xứng AB ≠ BA → gắn cờ lỗi thuật toán và chặn phát hành kết quả.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-09-e",
+          "to_claim_id": "clm-tvt-09-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25."
+        },
+        {
+          "from_claim_id": "clm-tvt-09-c",
+          "to_claim_id": "clm-tvt-09-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-hop-tuoi-doi-xung-giao-hoan."
+        },
+        {
+          "from_claim_id": "clm-tvt-09-ctr",
+          "to_claim_id": "clm-tvt-09-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc lech_thu_tu_ab_ba."
+        },
+        {
+          "from_claim_id": "clm-tvt-09-rev",
+          "to_claim_id": "clm-tvt-09-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi lech_thu_tu_ab_ba=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Kiểm định giao hoán trên 3.600 cặp",
+        "source_image_vi": "Cặp (A, B) đối xứng gương tuyệt đối ↔ Cặp (B, A) cùng kết quả",
+        "nodes": [
+          {
+            "label_vi": "Đầu vào (A, B)",
+            "role": "thứ tự bất kỳ"
+          },
+          {
+            "label_vi": "Chuẩn hóa cặp",
+            "role": "sắp xếp khóa"
+          },
+          {
+            "label_vi": "Hàm đối xứng",
+            "role": "f(a,b) = f(b,a)"
+          },
+          {
+            "label_vi": "Vi phạm = 0",
+            "role": "duyệt 3.600 cặp"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "bỏ phụ thuộc thứ tự"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "tính chung"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "khóa hồi quy"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Đảo chiều AB/BA",
+            "modern": "Phép thử bắt lỗi bất biến"
+          },
+          {
+            "ancient": "60×60 Hoa Giáp",
+            "modern": "Miền kiểm toán đầy đủ"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-luu-nguyet-jaccard-chong-barnum",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Kiểm định Jaccard chống lời chúc chung chung",
+      "title_zh": "去泛化檢驗與雅卡爾度",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Độ giống từ vựng Jaccard giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để ngăn hiệu ứng Barnum — tức câu văn quá chung khiến ai đọc cũng thấy đúng với mình.",
+      "source_note_vi": "Tiêu chí đo độ phân hóa từ vựng (Jaccard similarity) kế thừa từ khung kiểm định chống Barnum ở báo cáo 04 (docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md).",
+      "author_context": {
+        "era_vi": "Thống kê văn bản hiện đại & tâm lý học thực nghiệm (Forer 1949) kiểm toán văn bản cổ học",
+        "authors_vi": "Nhóm đo kiểm chất lượng diễn giải tại Viện Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Mọi bộ sinh văn bản luận giải tự động cần giữ độ khác biệt từ vựng rõ rệt giữa các cặp hồ sơ khác biệt cấu trúc.",
+        "polemical_target_vi": "Chặn các bản luận Tết rập khuôn kiểu 'năm nay có cơ hội lẫn thử thách, cần bình tĩnh giữ sức khỏe' áp cho mọi lá số."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "泛化",
+          "han_thuong": "人人皆適用套話",
+          "viet_han_viet": "Phiếm Hóa",
+          "viet_giai_nghia": "Lối viết mờ nhạt, rộng quá mức khiến gần như ai đọc cũng tưởng đang nói riêng về mình."
+        },
+        {
+          "han_co": "交集",
+          "han_thuong": "詞彙重疊度比",
+          "viet_han_viet": "Giao Tập",
+          "viet_giai_nghia": "Phần từ khóa lặp lại giữa hai văn bản — tử số của công thức Jaccard |A ∩ B| / |A ∪ B|."
+        },
+        {
+          "han_co": "區辨",
+          "han_thuong": "不同命盤差異",
+          "viet_han_viet": "Khu Biện",
+          "viet_giai_nghia": "Khả năng tách bạch rõ lời phân tích khi tọa độ lá số đầu vào thực sự thay đổi."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "泛言人人中而異盤須別",
+          "implicit_premise_vi": "Đối chiếu lời văn ai cũng trúng với yêu cầu mỗi lá số phải tách biệt.",
+          "modern_meaning_vi": "Bài viết chỉ có giá trị tham khảo khi thay lá số sẽ đổi trọng tâm nội dung."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "重疊逾限須改寫",
+          "implicit_premise_vi": "Chốt ngưỡng kiểm định 0,15 cho phép đo tự động trong bộ test.",
+          "modern_meaning_vi": "Đo trước bằng code giúp phát hiện sớm mẫu câu sáo rỗng trước khi tới tay khách."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Điểm Jaccard thấp chỉ bảo đảm đầu ra không bị sao chép rập khuôn; nó chưa chứng minh nhận định đó khớp thực tế đời sống người dùng.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-10-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Làm sao phát hiện bằng số đo xem một bài luận năm mới có đang nói chung chung hay không?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-10-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Độ giống từ vựng Jaccard giữa văn bản luận giải của hai hồ sơ khác nhau phải được đo tự động để ngăn hiệu ứng Barnum — tức câu văn quá chung khiến ai đọc cũng thấy đúng với mình.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-10-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Công thức Jaccard |A ∩ B| / |A ∪ B| đặt ngưỡng cảnh báo 0,15 (chờ số đo hợp nhất đầy đủ trên main sau PR #235).",
+          "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-10-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Hai hồ sơ trùng đúng cặp tháng–ngày–giờ chỉ khác năm có thể trùng nhiều từ vựng cấu trúc hợp lệ (cần loại trừ khi lấy trung bình).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-10-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Độ trùng từ Jaccard >= 0,15 → bật cờ văn mẫu Barnum để biên tập lại.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-10-e",
+          "to_claim_id": "clm-tvt-10-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40."
+        },
+        {
+          "from_claim_id": "clm-tvt-10-c",
+          "to_claim_id": "clm-tvt-10-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-luu-nguyet-jaccard-chong-barnum."
+        },
+        {
+          "from_claim_id": "clm-tvt-10-ctr",
+          "to_claim_id": "clm-tvt-10-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc jaccard_vuot_nguong."
+        },
+        {
+          "from_claim_id": "clm-tvt-10-rev",
+          "to_claim_id": "clm-tvt-10-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi jaccard_vuot_nguong=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Cổng Jaccard chống hiệu ứng Barnum",
+        "source_image_vi": "Độ trùng từ thấp (phân hóa rõ) ↔ Độ trùng từ cao (văn mẫu chung chung)",
+        "nodes": [
+          {
+            "label_vi": "Hồ sơ A và B",
+            "role": "lá số khác nhau"
+          },
+          {
+            "label_vi": "Tính Jaccard",
+            "role": "|A ∩ B| / |A ∪ B|"
+          },
+          {
+            "label_vi": "Ngưỡng 0,15",
+            "role": "cổng kiểm tra"
+          },
+          {
+            "label_vi": "Cảnh báo Barnum",
+            "role": "khi trùng >= 0,15"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "so tập từ khóa"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "đối chiếu ngưỡng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "gắn cờ viết lại"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Jaccard thấp",
+            "modern": "Thông tin riêng bám sát cung vị"
+          },
+          {
+            "ancient": "Hiệu ứng Barnum",
+            "modern": "Văn mẫu mơ hồ ai đọc cũng gật"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-da-ty-23h-tet-giao-thua",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Biên đêm Giao thừa 23:00–23:59 và Song Lá Dạ Tý",
+      "title_zh": "除夕夜子雙盤邊界",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L14-L32",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TIEN_HAU_TUONG_PHAN",
+        "PHAN_LOAI_BIEN"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Trên 730 cặp Song Lá Dạ Tý năm 2023, đúng 128 cặp (17,53%) giữ nguyên toàn bộ cấu trúc, 2 cặp (0,27%) lệch Mệnh/Thân nhưng giữ 14 sao, còn 600 cặp (82,19%) đổi trọn cả 14 chính tinh (đêm Giao thừa 2023-01-21 đổi luôn năm và Tứ Hóa).",
+      "source_note_vi": "Số liệu thực nghiệm tái lập trực tiếp từ docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md (quét 365 ngày × 2 giới năm 2023 = 730 ca).",
+      "author_context": {
+        "era_vi": "Tranh luận cổ điển về giờ Tý sớm/muộn (Dạ Tý vs Chính Tý) kiểm chứng bằng mô phỏng hiện đại",
+        "authors_vi": "Đo kiểm thực nghiệm TN23 (Viện Tử Vi Thực Chứng)",
+        "foundational_axioms_vi": "Trên 730 cặp năm 2023, số chính tinh lệch chỉ nhận đúng 2 giá trị nhị phân: 0 (130 ca) hoặc 14 (600 ca), không có trường hợp trung gian.",
+        "polemical_target_vi": "Loại bỏ lối đoán ẩu một lá duy nhất cho người sinh 23:00–23:59 mà không báo rủi ro đổi trọn 14 sao."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "夜子",
+          "han_thuong": "廿三時至零時",
+          "viet_han_viet": "Dạ Tý",
+          "viet_giai_nghia": "Khung giờ 23:00–23:59 gây bất đồng giữa phái đổi ngày lúc 23:00 và phái đổi lúc 00:00."
+        },
+        {
+          "han_co": "雙盤",
+          "han_thuong": "兩套命盤並列",
+          "viet_han_viet": "Song Bàn",
+          "viet_giai_nghia": "Cơ chế dựng đồng thời cả hai lá số để đo chính xác mức khác biệt trước khi tư vấn."
+        },
+        {
+          "han_co": "除夕",
+          "han_thuong": "歲末交年之夜",
+          "viet_han_viet": "Trừ Tịch",
+          "viet_giai_nghia": "Đêm cuối năm âm lịch (Giao thừa), nơi quy ước Dạ Tý làm đổi cả năm, can và Tứ Hóa."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TIEN_HAU_TUONG_PHAN",
+          "han_snippet": "常夜或同而除夕盡異",
+          "implicit_premise_vi": "Tách ngày Dạ Tý đồng cấu trúc khỏi biên Giao thừa biến đổi toàn diện.",
+          "modern_meaning_vi": "Chỉ hỏi thêm khi hai lá thực sự lệch để giảm tải nhận thức cho khách."
+        },
+        {
+          "operator": "PHAN_LOAI_BIEN",
+          "han_snippet": "零星與十四星之分",
+          "implicit_premise_vi": "Nêu phát hiện nhị phân 0 hoặc 14 sao lệch trên đủ 730 cặp.",
+          "modern_meaning_vi": "Chính tính nhị phân này giải thích vì sao chọn nhầm quy ước có thể đảo cả bàn cờ."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Phép 3 câu đối chiếu quá khứ vẫn chịu sai số trí nhớ (nhiễu 25% dẫn tới 13,12% nhầm lá), nên người dùng luôn tự chốt lá sử dụng lâu dài.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-11-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Người sinh khung 23:00–23:59 (đặc biệt đêm Giao thừa) cần xử lý thế nào cho trung thực?",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-11-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Trên 730 cặp Song Lá Dạ Tý năm 2023, đúng 128 cặp (17,53%) giữ nguyên toàn bộ cấu trúc, 2 cặp (0,27%) lệch Mệnh/Thân nhưng giữ 14 sao, còn 600 cặp (82,19%) đổi trọn cả 14 chính tinh (đêm Giao thừa 2023-01-21 đổi luôn năm và Tứ Hóa).",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-11-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Báo cáo 07 (TN23): 128 đồng cấu trúc (17,53%) + 2 lệch Mệnh/Thân (0,27%) + 600 lệch trọn 14 sao (82,19%) = 730 ca.",
+          "source_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L14-L32",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-11-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Ngay cả với 3 câu hỏi, ở mức nhiễu trí nhớ 25% vẫn có 13,12% khả năng nghiêng nhầm lá đối diện.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        },
+        {
+          "claim_id": "clm-tvt-11-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Rơi vào 23:00–23:59 sát Giao thừa → bắt buộc mở Song Lá Dạ Tý và cảnh báo đổi cả năm/Tứ Hóa.",
+          "epistemic_tier": "TIER_B_MEASURED_CORPUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-11-e",
+          "to_claim_id": "clm-tvt-11-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L14-L32."
+        },
+        {
+          "from_claim_id": "clm-tvt-11-c",
+          "to_claim_id": "clm-tvt-11-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-da-ty-23h-tet-giao-thua."
+        },
+        {
+          "from_claim_id": "clm-tvt-11-ctr",
+          "to_claim_id": "clm-tvt-11-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc giao_thua_23h."
+        },
+        {
+          "from_claim_id": "clm-tvt-11-rev",
+          "to_claim_id": "clm-tvt-11-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi giao_thua_23h=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Song Lá Dạ Tý và biên Giao thừa",
+        "source_image_vi": "128 ca giống hệt (17,53%) ↔ 600 ca đổi 14 chính tinh (82,19%)",
+        "nodes": [
+          {
+            "label_vi": "Giờ Dạ Tý 23h",
+            "role": "biên 23:00–23:59"
+          },
+          {
+            "label_vi": "128 ca đồng nhất",
+            "role": "17,53% không cần hỏi"
+          },
+          {
+            "label_vi": "600 ca đổi 14 sao",
+            "role": "82,19% mở song lá"
+          },
+          {
+            "label_vi": "Giao thừa 23h",
+            "role": "đổi cả năm & Tứ Hóa"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "nhánh đồng nhất"
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "label_vi": "nhánh nhị phân 14"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "điểm cực biên"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Dạ Tý",
+            "modern": "Hai chuẩn ranh ngày 23:00 vs 00:00"
+          },
+          {
+            "ancient": "Hiệu chuẩn 3 câu",
+            "modern": "Hỗ trợ chọn nhưng không ép tuyệt đối"
+          }
+        ]
+      },
+      "status": "published"
+    },
+    {
+      "slug": "tu-vi-tet-han-tuoi-muc-tieu-chu-dong",
+      "kind": "PRINCIPLE",
+      "school": "tu_vi",
+      "title_vi": "Chuyển ngôn ngữ hạn năm mới sang kế hoạch chủ động",
+      "title_zh": "流年語用與主體規劃",
+      "cts_urn": "urn:yi:repo:AGENTS.md:L10-L15",
+      "primary_source_url": "https://github.com/ozvietnam/yi-chronos/blob/main/AGENTS.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "DOI_NGAU_BIEN_PHAP",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "",
+      "summary_vi": "Theo chuẩn đọc đồng dạng không đoán vận (ADR-0002), mọi lời đọc đầu năm chuyển câu từ bị động kiểu 'sẽ gặp hạn nặng' sang góc nhìn quan sát rủi ro và kế hoạch hành động tự chủ.",
+      "source_note_vi": "Nguyên tắc đọc đồng dạng không đoán vận ghi trong AGENTS.md và ADR-0002 của kho yi-chronos (TIER_A_DERIVABLE).",
+      "author_context": {
+        "era_vi": "Đạo đức ứng dụng di sản Đông phương học thời hiện đại",
+        "authors_vi": "Quy chuẩn biên tập chung của YI-Chronos & Viện Tử Vi Thực Chứng",
+        "foundational_axioms_vi": "Mệnh là động từ: tọa độ thời gian gợi chủ đề cần để tâm, còn lựa chọn thực tế hoàn toàn thuộc về chủ thể.",
+        "polemical_target_vi": "Loại trừ văn phong định mệnh gieo sợ hãi ('phá sản', 'tai họa không tránh khỏi', 'chắc chắn hỏng việc') trong mọi bản tin Tết."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "主體",
+          "han_thuong": "當事人自主行動",
+          "viet_han_viet": "Chủ Thể",
+          "viet_giai_nghia": "Quyền tự quyết và trách nhiệm thực tiễn của chính con người đối với cuộc đời mình."
+        },
+        {
+          "han_co": "語用",
+          "han_thuong": "表達方式之分寸",
+          "viet_han_viet": "Ngữ Dụng",
+          "viet_giai_nghia": "Cách đặt câu để truyền đạt kinh nghiệm cổ một cách ôn hòa, tôn trọng và có trách nhiệm."
+        },
+        {
+          "han_co": "預備",
+          "han_thuong": "主動規劃風險緩衝",
+          "viet_han_viet": "Dự Bị",
+          "viet_giai_nghia": "Tâm thế chủ động chuẩn bị quỹ dự phòng, sức khỏe và kỹ năng thay vì chờ định mệnh."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "DOI_NGAU_BIEN_PHAP",
+          "han_snippet": "被動聽命與主動修身",
+          "implicit_premise_vi": "Đặt thái độ thụ động lo âu cạnh thái độ chủ động chuẩn bị.",
+          "modern_meaning_vi": "Đọc sách cổ để tỉnh táo hơn, không phải để đánh mất quyền tự chủ."
+        },
+        {
+          "operator": "TINH_LUOC",
+          "han_snippet": "去斷語留規畫",
+          "implicit_premise_vi": "Gỡ bỏ câu phán cứng, giữ lại gợi ý hành động thực tế.",
+          "modern_meaning_vi": "Mỗi cảnh báo rủi ro đều đi kèm một câu hỏi tự kiểm tích cực."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Mục tiêu của tri thức cổ học là nuôi dưỡng sự tỉnh táo, khiêm cung và kế hoạch rõ ràng — không thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-tvt-12-q",
+          "claim_type": "QUESTION",
+          "school": "tu_vi",
+          "statement_vi": "Nguyên tắc viết lời tư vấn năm mới thế nào để vừa tôn trọng cổ nhân vừa bảo vệ người đọc?",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-12-c",
+          "claim_type": "CLAIM",
+          "school": "tu_vi",
+          "statement_vi": "Theo chuẩn đọc đồng dạng không đoán vận (ADR-0002), mọi lời đọc đầu năm chuyển câu từ bị động kiểu 'sẽ gặp hạn nặng' sang góc nhìn quan sát rủi ro và kế hoạch hành động tự chủ.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-12-e",
+          "claim_type": "EVIDENCE",
+          "school": "tu_vi",
+          "statement_vi": "Quy định đọc đồng dạng không đoán vận tại AGENTS.md và chuẩn trích dẫn tôn trọng ADR-0002.",
+          "source_urn": "urn:yi:repo:AGENTS.md:L10-L15",
+          "source_quote_zh": "",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-12-ctr",
+          "claim_type": "COUNTER",
+          "school": "tu_vi",
+          "statement_vi": "Ngôn ngữ ôn hòa không hề làm nhạt nội dung; nó buộc người viết đưa gợi ý sắc sảo và kiểm chứng được hơn.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-tvt-12-rev",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "tu_vi",
+          "statement_vi": "Gặp câu khẳng định chắc chắn tương lai → chuyển sang xác suất tham khảo + hành động tự chủ.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-tvt-12-e",
+          "to_claim_id": "clm-tvt-12-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Bằng chứng kiểm toán/đại số trực tiếp tại urn:yi:repo:AGENTS.md:L10-L15."
+        },
+        {
+          "from_claim_id": "clm-tvt-12-c",
+          "to_claim_id": "clm-tvt-12-q",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Giải đáp đúng phạm vi câu hỏi tu-vi-tet-han-tuoi-muc-tieu-chu-dong."
+        },
+        {
+          "from_claim_id": "clm-tvt-12-ctr",
+          "to_claim_id": "clm-tvt-12-c",
+          "relation": "OPPOSES",
+          "rationale_vi": "Đặt rào đối trọng cho nguyên tắc cau_tu_tuyet_doi_hoa."
+        },
+        {
+          "from_claim_id": "clm-tvt-12-rev",
+          "to_claim_id": "clm-tvt-12-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Kích hoạt nhánh đảo chiều khi cau_tu_tuyet_doi_hoa=true."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Chuyển cảnh báo hạn sang kế hoạch chủ động",
+        "source_image_vi": "Lời phán bị động cứng nhắc ↔ Bản đồ gợi ý tự chủ ADR-0002",
+        "nodes": [
+          {
+            "label_vi": "Kinh nghiệm cổ nhân",
+            "role": "trích rõ nguồn"
+          },
+          {
+            "label_vi": "Kiểm câu tuyệt đối",
+            "role": "rào ADR-0002"
+          },
+          {
+            "label_vi": "Góc nhìn xác suất",
+            "role": "không định mệnh"
+          },
+          {
+            "label_vi": "Kế hoạch chủ động",
+            "role": "hành động thật"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "soát ngôn ngữ"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "hạ giọng chắc nịch"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "trao quyền tự chủ"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "Hạn năm mới",
+            "modern": "Chủ đề cần quan tâm quản trị rủi ro"
+          },
+          {
+            "ancient": "Mệnh là động từ",
+            "modern": "Ưu tiên hành động cụ thể của chủ thể"
+          }
+        ]
+      },
+      "status": "published"
+    }
+  ],
+  "rule_cards": [
+    {
+      "card_id": "card-tv-tet-01",
+      "monograph_slug": "tu-vi-tet-luu-nien-thai-tue-tet",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/03-PHAP-Y-114-LA-MAU-PHA-HE-DAO-TANG-VAN-HAN-VA-KIEM-MU-W2-07.md:L122-L135",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_thang_nhuan",
+        "value": true
+      },
+      "primary_statement_vi": "Với năm âm lịch thường gồm 12 tháng, hãy xác định cung Lưu Niên theo đúng địa chi năm mới và giữ góc nhìn xác suất nền 8,33% cho mỗi cung chức trước khi đối chiếu yếu tố riêng của lá số.",
+      "reversed_statement_vi": "Khi năm âm lịch có tháng nhuận (co_thang_nhuan = true), không nén gượng 13 tháng vào 12 ô; hãy mở song song quy ước tháng trước và tháng sau để tách bạch biên lịch.",
+      "why_root_vi": "Phép xoay địa chi mod 12 tạo ra chu kỳ 12 năm cố định: mọi cung đều lần lượt đến lượt mỗi 12 năm, không phải tín hiệu hiếm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-01-nen",
+          "label_vi": "Năm Đinh Mùi 2027 không có tháng nhuận",
+          "facts": {
+            "school_active": true,
+            "co_thang_nhuan": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-01-dao",
+          "label_vi": "Năm Ất Tỵ 2025 có tháng 6 nhuận",
+          "facts": {
+            "school_active": true,
+            "co_thang_nhuan": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-02",
+      "monograph_slug": "tu-vi-tet-thang-nhuan-song-phuong-an",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L10-L29",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "thang_nhuan_tu_nua_sau",
+        "value": true
+      },
+      "primary_statement_vi": "Ở nửa đầu tháng nhuận (mùng 1–15), nhiều bản cổ truyền xếp theo tháng chính trước đó; tuy vậy hệ thống vẫn nên ghi chú minh bạch sự khác biệt giữa ba trường phái.",
+      "reversed_statement_vi": "Khi rơi từ ngày 16 tháng nhuận trở đi (thang_nhuan_tu_nua_sau = true), cách chia nửa tháng chuyển sang tháng kế tiếp nên bắt buộc trình bày song phương án để người đọc tự đối chiếu.",
+      "why_root_vi": "Chu kỳ Meton gồm 7 tháng nhuận trong 19 năm âm lịch khiến 36,84% số năm phải xử lý bài toán biên 13 tháng ánh xạ vào 12 cung.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-02-nen",
+          "label_vi": "Ngày mùng 8 tháng nhuận (nửa đầu)",
+          "facts": {
+            "school_active": true,
+            "thang_nhuan_tu_nua_sau": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-02-dao",
+          "label_vi": "Ngày 22 tháng nhuận (nửa sau)",
+          "facts": {
+            "school_active": true,
+            "thang_nhuan_tu_nua_sau": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-03",
+      "monograph_slug": "tu-vi-tet-ngu-ho-don-can-thang-gieng",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L40",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_can_nam_giao_thua",
+        "value": true
+      },
+      "primary_statement_vi": "Sau thời điểm giao năm âm lịch mùng 1 Tết, áp dụng trực tiếp công thức (2 * (chi_so_can_nam % 5) + 2) mod 10 để xác định can tháng Giêng rồi tiến thuận 12 tháng.",
+      "reversed_statement_vi": "Khi còn trước Giao thừa (tháng 1–2 dương lịch nhưng chưa qua mùng 1 Tết âm lịch, lech_can_nam_giao_thua = true), bắt buộc giữ can năm âm cũ thay vì lấy sớm năm dương mới.",
+      "why_root_vi": "Chu kỳ 60 Hoa Giáp nối 10 can × 12 tháng = 120 tháng đúng 2 vòng Lục Thập Giáp; do đó sau 5 năm can tháng Giêng lặp lại đúng vị trí.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-03-nen",
+          "label_vi": "Sau mùng 1 Tết Đinh Mùi 2027",
+          "facts": {
+            "school_active": true,
+            "lech_can_nam_giao_thua": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-03-dao",
+          "label_vi": "Ngày 25 tháng Chạp dù đã sang tháng 1 dương",
+          "facts": {
+            "school_active": true,
+            "lech_can_nam_giao_thua": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-04",
+      "monograph_slug": "tu-vi-tet-tu-hoa-luu-nien-bon-cung",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55",
+      "root_principle_id": "ROOT_FIVE_PHASES",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "bat_dong_mau_canh_nham",
+        "value": true
+      },
+      "primary_statement_vi": "Với 6 can đồng thuận (gồm Đinh 2027: Thái Âm Lộc, Thiên Đồng Quyền, Thiên Cơ Khoa, Cự Môn Kỵ), có thể trình bày một bảng duy nhất mà không lo lệch phái trên cả 5 bảng đang cài đặt.",
+      "reversed_statement_vi": "Khi can năm là Mậu, Canh hoặc Nhâm (bat_dong_mau_canh_nham = true), bắt buộc gắn tên bảng phái đang tra trong 5 bảng (`mac_dinh`, `toan_thu_gian_the`, `toan_thu_ban_dich`, `trung_chau`, `thien_luong`).",
+      "why_root_vi": "Sáu can cố định tạo điểm tựa chung, nhưng ba can phân nhánh cho thấy lịch sử truyền bản Tứ Hóa chưa bao giờ là một khối đơn nhất.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-04-nen",
+          "label_vi": "Năm Đinh Mùi 2027 (6 can đồng thuận)",
+          "facts": {
+            "school_active": true,
+            "bat_dong_mau_canh_nham": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-04-dao",
+          "label_vi": "Năm Canh hoặc Nhâm (bất đồng Khoa–Kỵ)",
+          "facts": {
+            "school_active": true,
+            "bat_dong_mau_canh_nham": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-05",
+      "monograph_slug": "tu-vi-tet-ban-do-do-sang-ba-sach",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/01-GIAI-PHAU-TOAN-HOC-VA-3-PHEP-THU-BAC-BO.md:L79-L88",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "da_doi_chieu_3_ban",
+        "value": true
+      },
+      "primary_statement_vi": "Khi chỉ trích nhãn Miếu, Vượng hoặc Hãm từ một cuốn sách, phải ghi rõ đó là quy ước của riêng ấn bản ấy vì cả 3 sách chỉ đồng thuận nguyên văn ở 41/161 ô (25,47%).",
+      "reversed_statement_vi": "Khi đã đối chiếu đủ 3 bảng (da_doi_chieu_3_ban = true), hãy hiển thị cụm Cổ Hán (Toàn Thư–Trung Châu) tách bạch khỏi cụm Việt Nam hiện đại (Tân Biên) và gắn cờ ô đảo ngược sáng↔hãm.",
+      "why_root_vi": "Kiểm định Monte Carlo 20.000 phép hoán vị đã bác bỏ giả thuyết ngũ hành đơn giản sinh ra bảng độ sáng, đồng thời chứng minh tồn tại 2 cụm truyền bản riêng biệt.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-05-nen",
+          "label_vi": "Đọc đơn lẻ theo một bảng sách",
+          "facts": {
+            "school_active": true,
+            "da_doi_chieu_3_ban": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-05-dao",
+          "label_vi": "Đã mở đối chiếu đủ 3 bảng sách",
+          "facts": {
+            "school_active": true,
+            "da_doi_chieu_3_ban": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-06",
+      "monograph_slug": "tu-vi-tet-dang-son-metaphor-not-proof",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/design/phai-tu-vi-dang-son.md:L28-L39",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "la_an_du_vat_ly",
+        "value": true
+      },
+      "primary_statement_vi": "Đọc đóng góp duy lý của tác giả Đằng Sơn như một khung sắp xếp cấu trúc nhận thức và tự quan sát bản thân, đồng thời tôn trọng bối cảnh sáng tạo riêng của phái thứ 6.",
+      "reversed_statement_vi": "Bất cứ khi nào gặp thuật ngữ mượn uy tín vật lý hoặc sinh học (la_an_du_vat_ly = true), gắn cờ metaphor_not_proof và nêu rõ đó là hình ảnh ví von chứ không phải phép đo phòng thí nghiệm.",
+      "why_root_vi": "Nguyên tắc đồng dạng (isomorphism) chỉ giữ hiệu lực khi bảo toàn cấu trúc toán học kiểm chứng được; phép ví von tu từ không tự trở thành chứng cứ nhân quả vật lý.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-06-nen",
+          "label_vi": "Lập luận thuần cấu trúc/tổ hợp",
+          "facts": {
+            "school_active": true,
+            "la_an_du_vat_ly": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-06-dao",
+          "label_vi": "Đoạn văn mượn thuật ngữ sóng hấp dẫn",
+          "facts": {
+            "school_active": true,
+            "la_an_du_vat_ly": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-07",
+      "monograph_slug": "tu-vi-tet-tam-hop-luc-hop-nen-144",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+      "root_principle_id": "ROOT_D12_MOD60",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "HOI_TU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "co_xu_huong_than_thanh_hoa",
+        "value": true
+      },
+      "primary_statement_vi": "Coi Tam Hợp và Lục Hợp là ngôn ngữ văn hóa truyền thống chiếm tổng cộng 25,00% không gian 144 cặp ngẫu nhiên — đủ phổ biến để làm lời chúc đầu năm vui vẻ và cởi mở.",
+      "reversed_statement_vi": "Khi xuất hiện xu hướng thần thánh hóa cặp tuổi (co_xu_huong_than_thanh_hoa = true), hãy nhắc ngay rằng một phần tư dân số gặp nhau ngẫu nhiên đã thuộc nhóm Tam Hợp hoặc Lục Hợp.",
+      "why_root_vi": "Tỷ lệ 24/144, 12/144 và 72/144 là phân hoạch giải tích chính xác của các quan hệ đối xứng trên đa giác đều 12 đỉnh (nhóm nhị diện D_12).",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-07-nen",
+          "label_vi": "Dùng Tam Hợp như nét văn hóa đầu năm",
+          "facts": {
+            "school_active": true,
+            "co_xu_huong_than_thanh_hoa": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-07-dao",
+          "label_vi": "Gán nhãn định mệnh hiếm gặp cho cặp Tam Hợp",
+          "facts": {
+            "school_active": true,
+            "co_xu_huong_than_thanh_hoa": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-08",
+      "monograph_slug": "tu-vi-tet-luc-xung-luc-hai-chong-hu-doa",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:AGENTS.md:L8-L15",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "TA_KHAC",
+      "khi_vector": "XUNG_KICH",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "dung_de_loai_nguoi_xong_dat",
+        "value": true
+      },
+      "primary_statement_vi": "Nhìn Lục Xung như góc nhìn đối diện bổ trợ tính đa chiều (hai người khác biệt thói quen có thể nhắc nhau tỉnh táo hơn), giữ tinh thần tôn trọng phong tục địa phương nhưng không gieo sợ hãi.",
+      "reversed_statement_vi": "Nếu có người định dùng nhãn Lục Xung/Lục Hại để từ chối hoặc loại người thân dịp xông đất (dung_de_loai_nguoi_xong_dat = true), nhắc rõ xác suất 16,67% ngẫu nhiên và ưu tiên tình cảm gia đình.",
+      "why_root_vi": "Quan hệ cực đối lập (đối xứng 180° trên Z_12) chỉ biểu thị hai pha bổ sung về mùa và phương vị, không mang bằng chứng nhân quả gây tai họa.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-08-nen",
+          "label_vi": "Hỏi ý nghĩa hai tuổi khác nhau dịp Tết",
+          "facts": {
+            "school_active": true,
+            "dung_de_loai_nguoi_xong_dat": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-08-dao",
+          "label_vi": "Định gạch tên người thân khỏi danh sách xông đất",
+          "facts": {
+            "school_active": true,
+            "dung_de_loai_nguoi_xong_dat": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-09",
+      "monograph_slug": "tu-vi-tet-hop-tuoi-doi-xung-giao-hoan",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:engine/tu_vi/an_sao.py:L1-L25",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "DONG_DANG",
+      "khi_vector": "KIM_GIU",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "lech_thu_tu_ab_ba",
+        "value": true
+      },
+      "primary_statement_vi": "Khi phép hợp tuổi cho kết quả hoàn toàn đối xứng f(a, b) == f(b, a), các nhãn cân bằng, tương trợ và cần giao tiếp khéo nhất quán tuyệt đối bất kể thứ tự hai người.",
+      "reversed_statement_vi": "Nếu phát hiện lệch thứ tự (f(a, b) != f(b, a), lech_thu_tu_ab_ba = true), coi đó là lỗi bất biến thuật toán cần chặn ngay chứ không được diễn giải thành thiên vị vai vế.",
+      "why_root_vi": "Tương tác giữa hai tọa độ ngang hàng thuộc quan hệ đối xứng trên tập tích S × S; lỗi không giao hoán phá vỡ tính nhất quán logic ngay từ đầu vào.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-09-nen",
+          "label_vi": "Kết quả (A, B) khớp hệt (B, A)",
+          "facts": {
+            "school_active": true,
+            "lech_thu_tu_ab_ba": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-09-dao",
+          "label_vi": "Đảo thứ tự làm thay đổi nhãn kết luận",
+          "facts": {
+            "school_active": true,
+            "lech_thu_tu_ab_ba": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-10",
+      "monograph_slug": "tu-vi-tet-luu-nguyet-jaccard-chong-barnum",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/04-GIAI-PHAU-TO-HOP-SAO-TREN-CUNG-TRONG-LUAN-GIAI.md:L1-L40",
+      "root_principle_id": "ROOT_BINARY",
+      "root_relation": "KHAC_TA",
+      "khi_vector": "PHAT_TAN",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "jaccard_vuot_nguong",
+        "value": true
+      },
+      "primary_statement_vi": "Khi chỉ số trùng từ Jaccard giữa hai hồ sơ khác lá số nằm dưới ngưỡng 0,15, mỗi bài vận hạn phản ánh được sự khác biệt cấu trúc cung và sao riêng của hồ sơ đó.",
+      "reversed_statement_vi": "Khi chỉ số trùng từ vượt ngưỡng 0,15 (jaccard_vuot_nguong = true), phải gắn cờ cảnh báo văn mẫu chung chung và yêu cầu viết lại bám sát tổ hợp cung/sao cụ thể.",
+      "why_root_vi": "Hiệu ứng Forer/Barnum xuất hiện khi entropy thông tin giữa các đầu ra sụp về gần 0: nhiều lá số khác nhau nhưng nhận cùng một gói lời khuyên chung.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-10-nen",
+          "label_vi": "Jaccard < 0,15 (đầu ra phân hóa tốt)",
+          "facts": {
+            "school_active": true,
+            "jaccard_vuot_nguong": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-10-dao",
+          "label_vi": "Jaccard >= 0,15 (trùng lặp văn mẫu)",
+          "facts": {
+            "school_active": true,
+            "jaccard_vuot_nguong": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-11",
+      "monograph_slug": "tu-vi-tet-da-ty-23h-tet-giao-thua",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:docs/nghien-cuu-tu-vi/07-DO-KIEM-THUC-NGHIEM-DINH-GIO-VA-DA-TY.md:L14-L32",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_B_MEASURED_CORPUS",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "giao_thua_23h",
+        "value": true
+      },
+      "primary_statement_vi": "Ở các ngày thông thường trong khung 23:00–23:59, nếu 14 chính tinh, Cục và Mệnh/Thân đều không đổi (nhóm 17,53%) thì không cần làm phiền khách bằng câu hỏi hiệu chuẩn.",
+      "reversed_statement_vi": "Khi sinh sát biên đêm Giao thừa 23:00–23:59 (giao_thua_23h = true), buộc mở Song Lá Dạ Tý vì có thể đổi đồng thời cả năm âm, can năm, Tứ Hóa lẫn toàn bộ 14 chính tinh.",
+      "why_root_vi": "Khác biệt quy ước Dạ Tý (đổi ngày lúc 23:00 hay 00:00) tại ranh giới giao năm kích hoạt dịch chuyển đồng thời trên cả năm lớp lịch âm.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-11-nen",
+          "label_vi": "Ca Dạ Tý thường ngày",
+          "facts": {
+            "school_active": true,
+            "giao_thua_23h": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-11-dao",
+          "label_vi": "Đêm Giao thừa 23:30 tháng Chạp",
+          "facts": {
+            "school_active": true,
+            "giao_thua_23h": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    },
+    {
+      "card_id": "card-tv-tet-12",
+      "monograph_slug": "tu-vi-tet-han-tuoi-muc-tieu-chu-dong",
+      "school": "tu_vi",
+      "cts_urn": "urn:yi:repo:AGENTS.md:L10-L15",
+      "root_principle_id": "ROOT_POLARITY",
+      "root_relation": "SINH_TA",
+      "khi_vector": "CHUYEN_HOA",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "cau_tu_tuyet_doi_hoa",
+        "value": true
+      },
+      "primary_statement_vi": "Đặt kinh nghiệm cổ nhân đúng vai trò tấm gương gợi nhắc quản trị năng lượng, tài chính và giao tiếp: giúp người đọc chủ động chuẩn bị thay vì trông chờ phép màu hay lo âu.",
+      "reversed_statement_vi": "Khi câu dự thảo chứa từ ngữ tuyệt đối hóa hoặc phán định định mệnh (cau_tu_tuyet_doi_hoa = true), bắt buộc viết lại dưới dạng xác suất tham khảo kèm bước tự chủ cụ thể.",
+      "why_root_vi": "Giữ ranh giới giữa bản đồ biểu tượng và quyền tự quyết của con người giúp giảm lo âu giả tạo mà vẫn trân trọng chiều sâu truyền thống.",
+      "replaces_legacy_atom_ids": [],
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "exact_span_verified": true,
+      "status": "published",
+      "demo_scenarios": [
+        {
+          "id": "tvt-12-nen",
+          "label_vi": "Viết theo ngôn ngữ gợi ý tự chủ",
+          "facts": {
+            "school_active": true,
+            "cau_tu_tuyet_doi_hoa": false
+          },
+          "expect_reversed": false
+        },
+        {
+          "id": "tvt-12-dao",
+          "label_vi": "Dự thảo chứa câu phán tuyệt đối định mệnh",
+          "facts": {
+            "school_active": true,
+            "cau_tu_tuyet_doi_hoa": true
+          },
+          "expect_reversed": true
+        }
+      ]
+    }
+  ]
+}

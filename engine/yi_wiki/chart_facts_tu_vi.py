@@ -101,6 +101,38 @@ TU_VI_AST_FIELDS: tuple[str, ...] = (
     "ky_vong_du_bao_cung",
 )
 
+# 12 trường đảo chiều cho gói Đợt 4 Tết (`pack_tu_vi_tet_ast.json`), tách riêng để giữ nguyên
+# hợp đồng 34 trường của `pack_tu_vi.json`.
+TU_VI_TET_AST_FIELDS: tuple[str, ...] = (
+    "co_thang_nhuan",
+    "thang_nhuan_tu_nua_sau",
+    "lech_can_nam_giao_thua",
+    "bat_dong_mau_canh_nham",
+    "da_doi_chieu_3_ban",
+    "la_an_du_vat_ly",
+    "co_xu_huong_than_thanh_hoa",
+    "dung_de_loai_nguoi_xong_dat",
+    "lech_thu_tu_ab_ba",
+    "jaccard_vuot_nguong",
+    "giao_thua_23h",
+    "cau_tu_tuyet_doi_hoa",
+)
+
+TU_VI_TET_FIELD_SOURCE: dict[str, str] = {
+    "co_thang_nhuan": "input.is_leap_month (bool)",
+    "thang_nhuan_tu_nua_sau": "input.is_leap_month and lunar_day >= 16",
+    "lech_can_nam_giao_thua": "input.solar_month/lunar_month quanh Giao thừa hoặc bool tường minh",
+    "bat_dong_mau_canh_nham": "cast_la_so.year_stem in ('Mậu','Canh','Nhâm') hoặc bool tường minh",
+    "da_doi_chieu_3_ban": "user_context (bool tường minh)",
+    "la_an_du_vat_ly": "user_context (bool tường minh — cờ metaphor_not_proof)",
+    "co_xu_huong_than_thanh_hoa": "user_context (bool tường minh)",
+    "dung_de_loai_nguoi_xong_dat": "user_context (bool tường minh)",
+    "lech_thu_tu_ab_ba": "audit_context (bool tường minh — kiểm giao hoán)",
+    "jaccard_vuot_nguong": "input.jaccard_score >= 0.15 hoặc bool tường minh",
+    "giao_thua_23h": "input.hour_branch=='Tý' quanh 29/30/1 tháng Chạp–Giêng hoặc bool tường minh",
+    "cau_tu_tuyet_doi_hoa": "editorial_context (bool tường minh — ADR-0002)",
+}
+
 # Chỉ truyền qua khi caller cung cấp `bool` tường minh (không suy từ lá số sinh).
 USER_CONTEXT_ONLY_FIELDS: frozenset[str] = frozenset(
     {
@@ -497,6 +529,10 @@ def extract_tu_vi_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]:
         else:
             facts["sat_ky_chong_lan"] = has_menh_sat_ky
 
+    # Tích hợp 12 trường đảo chiều cho gói Đợt 4 Tết (`pack_tu_vi_tet_ast.json`): chỉ phát khi
+    # suy ra được từ đầu vào thật hoặc caller truyền `bool` tường minh (bảo toàn tương thích ngược).
+    _apply_tet_fields(facts, tv, chart_data)
+
     # Cho phép caller ghi đè bằng `bool` tường minh (bao gồm trường hợp chỉ truyền `hoa_ky_xung`
     # như hợp đồng cũ của `strata12_grounding.py`, và 3 trường ý chí con người).
     _apply_explicit_bool_overrides(facts, (tv,))
@@ -505,3 +541,64 @@ def extract_tu_vi_facts(chart_data: Mapping[str, Any] | None) -> dict[str, Any]:
             facts[ufield] = chart_data[ufield]
 
     return facts
+
+
+def _apply_tet_fields(
+    facts: dict[str, Any],
+    tv: Mapping[str, Any],
+    chart_data: Mapping[str, Any],
+) -> None:
+    """Rút các cờ thật cho `pack_tu_vi_tet_ast.json` mà không làm nhiễu input rỗng/tối giản."""
+    def _pick(*keys: str) -> Any:
+        for src in (tv, chart_data):
+            for k in keys:
+                if k in src and src[k] is not None:
+                    return src[k]
+        return None
+
+    is_leap = _pick("is_leap_month")
+    lunar_day = _pick("lunar_day")
+    if isinstance(is_leap, bool):
+        facts["co_thang_nhuan"] = is_leap
+        if isinstance(lunar_day, int) and not isinstance(lunar_day, bool):
+            facts["thang_nhuan_tu_nua_sau"] = is_leap and lunar_day >= 16
+
+    year_stem = _pick("year_stem")
+    if isinstance(year_stem, str) and year_stem.strip():
+        facts["bat_dong_mau_canh_nham"] = year_stem.strip() in ("Mậu", "Canh", "Nhâm")
+
+    solar_month = _pick("solar_month")
+    lunar_month = _pick("lunar_month")
+    if (
+        isinstance(solar_month, int)
+        and not isinstance(solar_month, bool)
+        and isinstance(lunar_month, int)
+        and not isinstance(lunar_month, bool)
+    ):
+        facts["lech_can_nam_giao_thua"] = (solar_month == 1 and lunar_month == 12) or (
+            solar_month == 2 and lunar_month == 12
+        )
+
+    hour_branch = _pick("hour_branch")
+    if (
+        isinstance(hour_branch, str)
+        and isinstance(lunar_month, int)
+        and not isinstance(lunar_month, bool)
+        and isinstance(lunar_day, int)
+        and not isinstance(lunar_day, bool)
+    ):
+        facts["giao_thua_23h"] = hour_branch.strip() == "Tý" and (
+            (lunar_month == 12 and lunar_day in (29, 30))
+            or (lunar_month == 1 and lunar_day == 1)
+        )
+
+    jaccard = _pick("jaccard_score")
+    if isinstance(jaccard, (int, float)) and not isinstance(jaccard, bool):
+        facts["jaccard_vuot_nguong"] = float(jaccard) >= 0.15
+
+    for field in TU_VI_TET_AST_FIELDS:
+        for src in (tv, chart_data):
+            val = src.get(field)
+            if isinstance(val, bool):
+                facts[field] = val
+                break
