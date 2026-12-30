@@ -15,6 +15,7 @@ from pathlib import Path
 
 from engine.tu_vi import concept_dict, doc_tien_trinh, luu_tru, tu_hoa_phai
 from engine.tu_vi.an_sao import BRANCHES_TVI, cast_la_so, loc_ton, tu_hoa_assignments
+from engine.tu_vi.sua_cung import ma_dong
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_JSON = ROOT / "docs/nghien-cuu-tu-vi/so-lieu-dot-155-luu-tru-doc-tien-trinh.json"
@@ -202,12 +203,21 @@ def audit_doc_tien_trinh() -> dict:
                 "WHERE lop='def' AND founder_verified=1 AND dich_thuan_viet IS NOT NULL AND dich_thuan_viet!=''"
             ).fetchall()
         }
-        fv1_cung_pairs = {
+        excluded_sql = ma_dong()
+        fv1_cung_pairs_raw = {
             (r[0], r[1]) for r in cur.execute(
                 "SELECT DISTINCT sao_vi, cung FROM sao_noi_dung "
                 "WHERE lop='cung' AND founder_verified=1 AND dich_thuan_viet IS NOT NULL AND dich_thuan_viet!=''"
             ).fetchall()
         }
+        fv1_cung_pairs = {
+            (r[0], r[1]) for r in cur.execute(
+                "SELECT DISTINCT sao_vi, cung FROM sao_noi_dung "
+                f"WHERE lop='cung' AND founder_verified=1 AND id NOT IN ({excluded_sql}) "
+                "AND dich_thuan_viet IS NOT NULL AND dich_thuan_viet!=''"
+            ).fetchall()
+        }
+        ma_dong_dropped_pairs = sorted(f"{s}@{p}" for s, p in (fv1_cung_pairs_raw - fv1_cung_pairs))
         # Exact coverage across 120 sample charts (10 stems x 12 months, fixed day=15, hour=Ngọ, gender=nam)
         total_stars_4 = 0
         def_hit_4 = 0
@@ -264,6 +274,7 @@ def audit_doc_tien_trinh() -> dict:
             "sample_charts_count": total_charts,
             "stars_per_chart_avg": round(total_stars_12 / total_charts, 2),
             "charts_with_duplicate_star_names": dup_star_names,
+            "ma_dong_dropped_pairs": ma_dong_dropped_pairs,
             "coverage_4_tien_trinh_palaces": {
                 "total_star_slots": total_stars_4,
                 "def_hit": def_hit_4,

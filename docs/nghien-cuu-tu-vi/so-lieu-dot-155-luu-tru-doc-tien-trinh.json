@@ -274,21 +274,27 @@
     "sample_charts_count": 120,
     "stars_per_chart_avg": 103.0,
     "charts_with_duplicate_star_names": 0,
+    "ma_dong_dropped_pairs": [
+      "Hóa Quyền@Tật Ách",
+      "Hóa Quyền@Điền Trạch",
+      "Quan Phù@Tật Ách",
+      "Thiên Mã@Điền Trạch"
+    ],
     "coverage_4_tien_trinh_palaces": {
       "total_star_slots": 4016,
       "def_hit": 3896,
       "def_hit_pct": 97.01,
-      "cung_hit": 1614,
-      "cung_hit_pct": 40.19,
-      "avg_gaps_per_chart": 21.02
+      "cung_hit": 1604,
+      "cung_hit_pct": 39.94,
+      "avg_gaps_per_chart": 21.1
     },
     "coverage_12_palaces": {
       "total_star_slots": 12360,
       "def_hit": 12000,
       "def_hit_pct": 97.09,
-      "cung_hit": 4938,
-      "cung_hit_pct": 39.95,
-      "avg_gaps_per_chart": 64.85
+      "cung_hit": 4918,
+      "cung_hit_pct": 39.79,
+      "avg_gaps_per_chart": 65.02
     },
     "chinh_tinh_168_cung_coverage_fv1": 165,
     "missing_168_cells": [

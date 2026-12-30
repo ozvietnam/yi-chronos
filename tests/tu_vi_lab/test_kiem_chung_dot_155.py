@@ -72,4 +72,27 @@ def test_dot155_json_snapshot_invariants() -> None:
     assert pcr["concept_dict_hits"] == 14
     assert pcr["omitted_total"] == 76
     assert pcr["truncated_gt_170_count"] == 0
+
+    dtt = d["doc_tien_trinh"]
+    assert dtt["db_available"] is True
+    assert dtt["sao_noi_dung_fv_counts"] == {
+        "cung:fv=-1": 51,
+        "cung:fv=0": 102,
+        "cung:fv=1": 916,
+        "def:fv=-1": 33,
+        "def:fv=0": 166,
+        "def:fv=1": 478,
+        "ket_hop:fv=-1": 81,
+        "ket_hop:fv=0": 140,
+        "ket_hop:fv=1": 644,
+    }
+    assert len(dtt["ma_dong_dropped_pairs"]) == 4
+    assert dtt["coverage_12_palaces"]["def_hit_pct"] == 97.09
+    assert dtt["coverage_12_palaces"]["cung_hit"] == 4918
+    assert dtt["coverage_12_palaces"]["cung_hit_pct"] == 39.79
+    assert dtt["coverage_12_palaces"]["avg_gaps_per_chart"] == 65.02
+    assert dtt["coverage_4_tien_trinh_palaces"]["cung_hit"] == 1604
+    assert dtt["coverage_4_tien_trinh_palaces"]["cung_hit_pct"] == 39.94
+    assert dtt["coverage_4_tien_trinh_palaces"]["avg_gaps_per_chart"] == 21.1
+    assert dtt["chinh_tinh_168_cung_coverage_fv1"] == 165
     assert BRANCHES_TVI[0] == "Tý"

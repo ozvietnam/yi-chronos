@@ -16,13 +16,13 @@
    - `missing_tu_hoa_targets_in_luu_tru_star_pos = {}` (**0/200 ô** bị rơi sao mục tiêu trong 5 phái × 10 Can × 4 Hóa).
 3. **`engine/tu_vi/per_cung_reading.py` bỏ sót `76` sao phụ/vòng**:
    - Đủ `14/14` định nghĩa chính tinh trong `concept_dict` (độ dài `31–67` ký tự, **`0` trường hợp bị cắt ở ngưỡng `[:170]`**).
-   - Tuy nhiên hàm chỉ ghép `phu_tinh` (`6` sao) + `sat_tinh` (`7` sao) = `13` sao, bỏ qua **`76` sao khác** (`sao_q2: 13`, `sao_le: 27`, `thai_tue_belt: 12`, `bac_si_belt: 12`, `tuong_tinh_belt: 12`; `sao_q3: 0`).
-4. **Độ phủ thực chứng `sao_noi_dung` trong `engine/tu_vi/doc_tien_trinh.py`** (mẫu `120` lá = `10` Can × `12` tháng, trung bình **`103,0` sao/lá**, `0` lá trùng tên sao):
-   - Bộ lọc `đã duyệt đối kháng = 1` đang chặn sạch **`165` dòng bịa (`fv = -1`: `51 cung + 33 def + 81 ket_hop`)** và `408` dòng chờ duyệt (`fv = 0`), chỉ giữ **`2.038` dòng đã duyệt** (`916 cung + 478 def + 644 ket_hop`).
+   - Tuy nhiên hàm chỉ ghép `phu_tinh` (`6` sao) + `sat_tinh` (`7` sao) = `13` sao, bỏ qua **`76` sao khác** (`sao_q2: 13`, `sao_le: 27`, `thai_tue_belt: 12`, `bac_si_belt: 12`, `tuong_tinh_belt: 12`; `sao_q3: 0`). *(Lưu ý: vòng `trang_sinh` 12 sao không nằm trong cả `per_cung_reading.py` lẫn `doc_tien_trinh._stars_per_cung`.)*
+4. **Độ phủ thực chứng `sao_noi_dung` trong `engine/tu_vi/doc_tien_trinh.py`** (mẫu `120` lá = `10` Can × `12` tháng, trung bình **`103,0` sao/lá**, `0` lá trùng tên sao; áp đầy đủ bộ lọc runtime `đã duyệt đối kháng = 1` **và** loại `sua_cung.ma_dong()`):
+   - Bộ lọc `đã duyệt đối kháng = 1` đang chặn sạch **`165` dòng bịa (`fv = -1`: `51 cung + 33 def + 81 ket_hop`)** và `408` dòng chờ duyệt (`fv = 0`), chỉ giữ **`2.038` dòng đã duyệt** (`916 cung + 478 def + 644 ket_hop`); ngoài ra `sua_cung.ma_dong()` loại thêm **4 cặp `(sao, cung)`** khỏi tra cứu runtime (`Hóa Quyền@Tật Ách`, `Hóa Quyền@Điền Trạch`, `Quan Phù@Tật Ách`, `Thiên Mã@Điền Trạch`).
    - Độ phủ **`def`** (tính chất từng sao): **`97,09%`** trên 12 cung (`12.000/12.360`), **`97,01%`** trên 4 cung tiến trình (`3.896/4.016`); chỉ `3` sao mẫu thiếu định nghĩa đã duyệt (`Hỷ Thần`, `Quốc Ấn`, `Đại Hao đào hoa`).
-   - Độ phủ **`cung`** (sao đóng tại từng cung): **`39,95%`** trên 12 cung (`4.938/12.360`, trung bình **`64,85` ô trống/lá**), **`40,19%`** trên 4 cung tiến trình (`1.614/4.016`, trung bình **`21,02` ô trống/lá**).
-   - Riêng **`168` ô chính tinh × 12 cung**, đã phủ **`165 / 168`**; cả `3` ô khuyết đều ở cung **`Nô Bộc`**: `Thiên Tướng @ Nô Bộc` (`0` dòng), `Tử Vi @ Nô Bộc` (`0` dòng), và `Vũ Khúc @ Nô Bộc` (`1` dòng `fv = -1` đã bị chặn đúng quy tắc im-lặng-khi-thiếu-nguồn).
-   - Ghi nhận kỹ thuật nhỏ: `doc_tien_trinh.py:158,216` mở `sqlite3.connect(...)` chưa gắn `?mode=ro`.
+   - Độ phủ **`cung`** (sao đóng tại từng cung, đúng runtime `_pull()`): **`39,79%`** trên 12 cung (`4.918/12.360`, trung bình **`65,02` mục `gaps` (`def + cung`)/lá**), **`39,94%`** trên 4 cung tiến trình (`1.604/4.016`, trung bình **`21,10` mục `gaps` (`def + cung`)/lá**). *(Do 360 lượt thiếu `def` đồng thời thiếu `cung`, một sao thiếu cả hai sẽ ghi 2 mục vào danh sách `gaps`.)*
+   - Riêng **`168` ô chính tinh × 12 cung**, đã phủ **`165 / 168`** (không bị ảnh hưởng bởi `ma_dong()`); cả `3` ô khuyết đều ở cung **`Nô Bộc`**: `Thiên Tướng @ Nô Bộc` (`0` dòng), `Tử Vi @ Nô Bộc` (`0` dòng), và `Vũ Khúc @ Nô Bộc` (`1` dòng `fv = -1` đã bị chặn đúng quy tắc im-lặng-khi-thiếu-nguồn).
+   - Ghi nhận kỹ thuật nhỏ: `doc_tien_trinh.py:165,226` (trên nền trước bản vá) mở `sqlite3.connect(...)` chưa gắn `?mode=ro`. *(Chuyên khảo 65 được nộp ở PR song song để giữ mạch đánh số 64 → 65 → 66.)*
 
 ## 2. Bảng song ánh 10 Thiên Can (`Lộc Tồn ↔ Lưu Văn Xương ↔ Lưu Văn Khúc`)
 
@@ -55,7 +55,7 @@
 
 ## 4. Khuyến nghị kỹ thuật kế tiếp (ngoài phạm vi PR tài liệu này)
 
-- Cân nhắc gắn `?mode=ro` cho `sqlite3.connect` trong `engine/tu_vi/doc_tien_trinh.py:158,216`.
+- Cân nhắc gắn `?mode=ro` cho `sqlite3.connect` trong `engine/tu_vi/doc_tien_trinh.py:165,226`.
 - Nếu muốn mở rộng `per_cung_reading.py`, bổ sung rõ nhãn nhóm `sao_q2`/`sao_le`/3 vòng thay vì im lặng bỏ qua `76` sao.
 - Ghi chú ngắn khi hiển thị `xuong_khuc_hoi` cùng `song_loc_lt` để người dùng không nhầm hai cờ đồng biến là bằng chứng độc lập.
 - Tra cứu thêm cổ thư để bù 3 ô `Nô Bộc` đang trống nguồn đã duyệt (`Thiên Tướng`, `Tử Vi`, `Vũ Khúc`).
