@@ -164,13 +164,13 @@ def build_weekly_plan(
             bai_sang = "640 (bổ Can dưỡng gân)"
             bai_toi = "650.070 (dưỡng Thận, máu lưu thông)"
         elif level == "🟡":
-            bai_sang = "260.50.30.80 (đau nửa đầu trái dễ bùng — phòng)"
+            bai_sang = "260.50.30.80 (thư giãn vùng đầu, tránh căng thẳng)"
             bai_toi = "640.30.80 (an thần)"
         elif level == "🟠":
             bai_sang = "650.30.820 (KHÍ NGŨ TẠNG — cân bằng)"
             bai_toi = "640 (dưỡng Can)"
         elif level == "🔴":
-            bai_sang = "80.20 (phòng cổ vai gáy) + 260.50.30.80 (phòng đau đầu trái)"
+            bai_sang = "80.20 (thư giãn cổ vai gáy) + 260.50.30.80 (dịu vùng đầu)"
             bai_toi = "640 (dưỡng Can trước ngủ)"
         else:
             bai_sang = "640"
@@ -209,7 +209,7 @@ def build_weekly_plan(
         elif chi == "Sửu" or chi == "Tý":
             reminder = "🌙 Giờ Tý-Sửu = giờ dưỡng Can. PHẢI ngủ trước 23h tối nay."
         elif chi_el == "hỏa":
-            reminder = "🔥 Hỏa vượng — tránh suy nghĩ căng buổi tối (đốt khí Can → đau nửa đầu trái)."
+            reminder = "🔥 Hỏa vượng — tránh suy nghĩ căng buổi tối để giữ êm khí Can."
 
         days.append(DayPlan(
             date_str=d.strftime("%Y-%m-%d"),
