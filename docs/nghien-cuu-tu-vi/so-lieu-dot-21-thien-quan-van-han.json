@@ -1,0 +1,358 @@
+{
+  "thien_quan_36": {
+    "n_archetypes": 36,
+    "unnamed_cung_count": 24,
+    "raw_khac_phu_mau_dist": {
+      "tiên_khắc_mẫu": 11,
+      "vô_khắc_phá": 11,
+      "tiên_khắc_phụ": 11,
+      "None": 1,
+      "tiên_khắc_vô (= mẹ?)": 1,
+      "(không rõ — bất đắc lực)": 1
+    },
+    "full_3_outcome_permutation_hours": 10,
+    "full_3_outcome_permutation_hour_list": [
+      "Tý",
+      "Sửu",
+      "Dần",
+      "Mão",
+      "Ngọ",
+      "Mùi",
+      "Thân",
+      "Dậu",
+      "Tuất",
+      "Hợi"
+    ],
+    "total_non_missing_hours": 10,
+    "p_all_non_missing_hours_are_full_perm_under_iid_uniform": 2.9368033185714584e-07,
+    "sensitivity_34_cells_incl_mother_q": {
+      "clean_cells": 34,
+      "dist": {
+        "khac_mau": 12,
+        "vo_khac": 11,
+        "khac_phu": 11,
+        "khuyet_mo_ho": 2
+      },
+      "entropy_bits": 1.58373,
+      "max_entropy_bits": 1.58496,
+      "entropy_ratio_to_uniform": 0.99922,
+      "khac_by_outcome_matrix": {
+        "thượng": {
+          "khac_mau": 2,
+          "vo_khac": 6,
+          "khac_phu": 3,
+          "khuyet_mo_ho": 1
+        },
+        "trung": {
+          "vo_khac": 4,
+          "khac_phu": 6,
+          "khac_mau": 2
+        },
+        "hạ": {
+          "khac_phu": 2,
+          "khac_mau": 8,
+          "khuyet_mo_ho": 1,
+          "vo_khac": 1
+        }
+      },
+      "chi2_df4": 11.9031,
+      "chi2_p_value_if_iid": 0.01809
+    },
+    "sensitivity_33_cells_strict_excl_mother_q": {
+      "clean_cells": 33,
+      "dist": {
+        "khac_mau": 11,
+        "vo_khac": 11,
+        "khac_phu": 11,
+        "khuyet_mo_ho": 3
+      },
+      "entropy_bits": 1.58496,
+      "max_entropy_bits": 1.58496,
+      "entropy_ratio_to_uniform": 1.0,
+      "khac_by_outcome_matrix": {
+        "thượng": {
+          "khac_mau": 2,
+          "vo_khac": 6,
+          "khac_phu": 3,
+          "khuyet_mo_ho": 1
+        },
+        "trung": {
+          "vo_khac": 4,
+          "khac_phu": 6,
+          "khuyet_mo_ho": 1,
+          "khac_mau": 1
+        },
+        "hạ": {
+          "khac_phu": 2,
+          "khac_mau": 8,
+          "khuyet_mo_ho": 1,
+          "vo_khac": 1
+        }
+      },
+      "chi2_df4": 13.6364,
+      "chi2_p_value_if_iid": 0.00855
+    }
+  },
+  "luat_van_han_54": {
+    "total_rules": 54,
+    "charts_stage1": 60,
+    "van_evaluations_total": 1347,
+    "rules_fired_stage1": 29,
+    "rules_zero_stage1": [
+      50002,
+      50013,
+      50014,
+      50015,
+      50018,
+      50019,
+      50020,
+      50022,
+      50023,
+      50024,
+      50026,
+      50027,
+      50028,
+      50029,
+      50030,
+      50032,
+      50033,
+      50034,
+      50037,
+      50038,
+      50039,
+      50042,
+      50043,
+      50050,
+      50055
+    ],
+    "rules_fired_final": 54,
+    "rules_zero_final": [],
+    "verified_via_real_cho_khoi": true,
+    "rare_witnesses_verified": {
+      "50002": {
+        "birth": "Nhâm Tý, m=10, d=15, h=Mão, nam",
+        "tang": "luu_nien",
+        "van": "1988 Mậu Thìn"
+      },
+      "50005": {
+        "birth": "Bính Dần, m=1, d=1, h=Thân, nam",
+        "tang": "dai_van",
+        "van": "DV3 Bính Thân"
+      },
+      "50006": {
+        "birth": "Bính Dần, m=1, d=1, h=Thân, nam",
+        "tang": "dai_van",
+        "van": "DV3 Bính Thân"
+      },
+      "50013": {
+        "birth": "Canh Ngọ, m=11, d=2, h=Tỵ, nam",
+        "tang": "luu_nien",
+        "van": "1985 Ất Sửu"
+      },
+      "50014": {
+        "birth": "Kỷ Tỵ, m=9, d=12, h=Mão, nữ",
+        "tang": "luu_nien",
+        "van": "1985 Ất Sửu"
+      },
+      "50015": {
+        "birth": "Mậu Dần, m=9, d=15, h=Mão, nam",
+        "tang": "luu_nien",
+        "van": "1997 Đinh Sửu"
+      },
+      "50018": {
+        "birth": "Mậu Thân, m=6, d=24, h=Tuất, nam",
+        "tang": "luu_nien",
+        "van": "1990 Canh Ngọ"
+      },
+      "50019": {
+        "birth": "Đinh Mão, m=3, d=15, h=Mão, nam",
+        "tang": "dai_van",
+        "van": "DV11 Quý Mão"
+      },
+      "50020": {
+        "birth": "Nhâm Thìn, m=3, d=14, h=Hợi, nữ",
+        "tang": "dai_van",
+        "van": "DV10 Mậu Thân"
+      },
+      "50022": {
+        "birth": "Bính Dần, m=1, d=6, h=Tuất, nam",
+        "tang": "luu_nien",
+        "van": "1987 Đinh Mão"
+      },
+      "50023": {
+        "birth": "Bính Dần, m=2, d=10, h=Ngọ, nam",
+        "tang": "luu_nien",
+        "van": "1986 Bính Dần"
+      },
+      "50024": {
+        "birth": "Nhâm Thân, m=3, d=1, h=Sửu, nam",
+        "tang": "luu_nien",
+        "van": "1992 Nhâm Thân"
+      },
+      "50026": {
+        "birth": "Tân Mùi, m=2, d=5, h=Tý, nữ",
+        "tang": "luu_nien",
+        "van": "1985 Ất Sửu"
+      },
+      "50027": {
+        "birth": "Canh Thìn, m=5, d=15, h=Dậu, nam",
+        "tang": "luu_nien",
+        "van": "1984 Giáp Tý"
+      },
+      "50028": {
+        "birth": "Canh Thân, m=2, d=15, h=Mùi, nam",
+        "tang": "luu_nien",
+        "van": "1984 Giáp Tý"
+      },
+      "50029": {
+        "birth": "Giáp Tý, m=1, d=14, h=Dậu, nam",
+        "tang": "dai_van",
+        "van": "DV4 Nhâm Thân"
+      },
+      "50030": {
+        "birth": "Ất Sửu, m=9, d=16, h=Tỵ, nữ",
+        "tang": "dai_van",
+        "van": "DV4 Giáp Thân"
+      },
+      "50032": {
+        "birth": "Giáp Tý, m=1, d=10, h=Dậu, nam",
+        "tang": "dai_van",
+        "van": "DV3 Tân Mùi"
+      },
+      "50033": {
+        "birth": "Giáp Tý, m=1, d=25, h=Mão, nam",
+        "tang": "dai_van",
+        "van": "DV3 Đinh Sửu"
+      },
+      "50034": {
+        "birth": "Bính Dần, m=1, d=26, h=Tý, nam",
+        "tang": "luu_nien",
+        "van": "1984 Giáp Tý"
+      },
+      "50037": {
+        "birth": "Giáp Tý, m=3, d=11, h=Dậu, nữ",
+        "tang": "dai_van",
+        "van": "DV9 Ất Hợi"
+      },
+      "50038": {
+        "birth": "Canh Ngọ, m=4, d=24, h=Ngọ, nam",
+        "tang": "dai_van",
+        "van": "DV2 Mậu Tý"
+      },
+      "50039": {
+        "birth": "Kỷ Tỵ, m=11, d=5, h=Mão, nam",
+        "tang": "dai_van",
+        "van": "DV5 Kỷ Tỵ"
+      },
+      "50042": {
+        "birth": "Kỷ Sửu, m=2, d=6, h=Thân, nữ",
+        "tang": "dai_van",
+        "van": "DV3 Quý Dậu"
+      },
+      "50043": {
+        "birth": "Kỷ Mùi, m=2, d=14, h=Tuất, nữ",
+        "tang": "luu_nien",
+        "van": "1984 Giáp Tý"
+      },
+      "50050": {
+        "birth": "Giáp Tý, m=1, d=15, h=Mão, nam",
+        "tang": "luu_nien",
+        "van": "2010 Canh Dần"
+      },
+      "50055": {
+        "birth": "Canh Thân, m=4, d=29, h=Dậu, nữ",
+        "tang": "luu_nien",
+        "van": "1988 Mậu Thìn"
+      }
+    },
+    "nang_dist": {
+      "": 52,
+      "tang": 2
+    },
+    "rules_with_tru_suppression": 4,
+    "top_10_most_frequent": [
+      {
+        "ma": 50012,
+        "hits": 403
+      },
+      {
+        "ma": 50045,
+        "hits": 360
+      },
+      {
+        "ma": 50008,
+        "hits": 200
+      },
+      {
+        "ma": 50001,
+        "hits": 144
+      },
+      {
+        "ma": 50040,
+        "hits": 112
+      },
+      {
+        "ma": 50056,
+        "hits": 100
+      },
+      {
+        "ma": 50044,
+        "hits": 100
+      },
+      {
+        "ma": 50009,
+        "hits": 50
+      },
+      {
+        "ma": 50007,
+        "hits": 36
+      },
+      {
+        "ma": 50047,
+        "hits": 24
+      }
+    ],
+    "bottom_10_rarest_fired": [
+      {
+        "ma": 50032,
+        "hits": 1
+      },
+      {
+        "ma": 50033,
+        "hits": 1
+      },
+      {
+        "ma": 50034,
+        "hits": 1
+      },
+      {
+        "ma": 50037,
+        "hits": 1
+      },
+      {
+        "ma": 50038,
+        "hits": 1
+      },
+      {
+        "ma": 50039,
+        "hits": 1
+      },
+      {
+        "ma": 50042,
+        "hits": 1
+      },
+      {
+        "ma": 50043,
+        "hits": 1
+      },
+      {
+        "ma": 50050,
+        "hits": 1
+      },
+      {
+        "ma": 50055,
+        "hits": 1
+      }
+    ]
+  }
+}
