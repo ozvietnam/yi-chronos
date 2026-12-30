@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 6 ấn phẩm PDF công cộng (4 Nhân Tướng + Balliett v2.0 + Tết 2027) vào Docker."""
+"""Khóa nhúng đủ 9 ấn phẩm PDF công cộng (4 Nhân Tướng + Balliett v2.0 + Tết 2027 + Bát Tự Tổng Tập + Toàn Thư Việt + Đạo Tạng) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -16,19 +16,24 @@ _EXPECTED_PDFS = (
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "balliett-philosophy-of-numbers-v2.0.pdf",
     "trach-nhat-xong-dat-tet-2027-v1.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v1.0.pdf",
+    "tu-vi-dau-so-toan-thu-viet-v1.0.pdf",
+    "dao-tang-tu-vi-dau-so-v1.0.pdf",
 )
 
 
-def test_six_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_nine_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
     for name in _EXPECTED_PDFS:
-        assert (_ROOT / "data/published" / name).is_file(), name
-    assert "!data/published/balliett-philosophy-of-numbers-v2.0.pdf" in dockerignore
-    assert "!data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf" in dockerignore
-    assert "balliett-philosophy-of-numbers-v2.0.pdf" in dockerfile
-    assert "trach-nhat-xong-dat-tet-2027-v1.0.pdf" in dockerfile
+        pdf_path = _ROOT / "data/published" / name
+        assert pdf_path.is_file(), name
+        assert pdf_path.read_bytes()[:5] == b"%PDF-", name
+    for name in _EXPECTED_PDFS[4:]:
+        assert f"!data/published/{name}" in dockerignore, name
+        assert name in dockerfile, name
+    assert "COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/" in dockerfile
     assert "- 'data/published/**'" not in deploy_yml
 
 
