@@ -97,7 +97,7 @@ const moTa = computed(
   stroke-width: 1.5;
 }
 .o.hien-tai {
-  fill: rgba(91, 229, 211, 0.3);
+  fill: rgba(31, 122, 109, 0.28);
 }
 .chi {
   fill: var(--text-secondary);
@@ -138,7 +138,7 @@ const moTa = computed(
   font-size: 12.5px;
 }
 .kim {
-  stroke: rgba(91, 229, 211, 0.55);
+  stroke: rgba(31, 122, 109, 0.72);
   stroke-width: 1.4;
   stroke-dasharray: 2 4;
 }

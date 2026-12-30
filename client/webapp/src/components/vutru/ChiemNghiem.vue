@@ -176,7 +176,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
         </g>
         <circle class="mt" :cx="matTroi.x" :cy="matTroi.y" r="7" />
         <text x="0" y="-4" class="tam">Trong ô: giờ sinh</text>
-        <text x="0" y="12" class="tam chi">Chữ tím: cung Mệnh</text>
+        <text x="0" y="12" class="tam chi">Chữ đỏ son: cung Mệnh</text>
       </svg>
       <p><strong>Đo được.</strong> Mặt trời (chấm vàng) mỗi ngày chỉ nhích gần 1°, nên hai người sinh cùng một ngày gần như luôn ở cùng một ô trên bảy vành kia. Riêng ô Mệnh của Tử Vi cứ hai tiếng lại sang cung khác. Mỗi giờ sinh trong hình dẫn tới một cung Mệnh, tính cho tháng âm lịch này: đang là giờ {{ menhNay.gio }}, Mệnh ở {{ menhNay.chi }}.</p>
       <p class="hieu"><strong>Cách hiểu.</strong> Mặt trời cho phần chung của cả một lứa người. Vòng Trái đất tự quay cho biết mỗi người đang quay mặt về đâu. Bát Tự, Hà Lạc và Mai Hoa cũng dùng giờ sinh, chỉ là vành của họ ở đây mới vẽ phần theo năm.</p>
@@ -208,7 +208,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   padding: 18px 18px 20px;
   border: 1px solid var(--read-border);
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--read-surface);
 }
 .dieu h4 {
   margin: 0 0 10px;
@@ -230,7 +230,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   margin: 14px 0 16px;
   padding: 10px 14px;
   border-left: 3px solid var(--read-jade);
-  background: rgba(91, 229, 211, 0.07);
+  background: var(--read-note-bg);
   border-radius: 0 8px 8px 0;
   color: var(--read-text);
 }
@@ -328,12 +328,12 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   stroke: var(--read-text-dim);
 }
 .cung path {
-  fill: rgba(183, 156, 242, 0.08);
-  stroke: rgba(183, 156, 242, 0.4);
+  fill: rgba(166, 93, 62, 0.10);
+  stroke: rgba(166, 93, 62, 0.45);
 }
 .cung.dang path {
-  fill: rgba(183, 156, 242, 0.42);
-  stroke: #b79cf2;
+  fill: rgba(166, 93, 62, 0.35);
+  stroke: #9b4f34;
 }
 .cung.dang text {
   fill: var(--read-text);
@@ -341,7 +341,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 }
 .cung .chi,
 .hinh .tam.chi {
-  fill: #b79cf2;
+  fill: #9b4f34;
 }
 .hinh .tam {
   font-size: 9.5px;
