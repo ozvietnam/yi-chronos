@@ -18,15 +18,27 @@ const selectedIndex = ref(null);
 
 watch(
   () => [props.terms, props.activeTermVi],
-  () => {
-    if (selectedIndex.value !== null || !props.terms.length) return;
-    const match = props.terms.find(
-      (t) => t.term_vi && t.term_vi.toLowerCase() === props.activeTermVi.toLowerCase()
+  ([terms, active], oldVal) => {
+    if (!terms.length) return;
+    const activeChanged = !oldVal || active !== oldVal[1];
+    if (selectedIndex.value !== null && !activeChanged) return;
+    const match = terms.find(
+      (t) => t.term_vi && t.term_vi.toLowerCase() === String(active || "").toLowerCase()
     );
-    selectedIndex.value = match ? match.index : props.terms[0].index;
+    selectedIndex.value = match ? match.index : terms[0].index;
   },
   { immediate: true }
 );
+
+function stepTerm(delta) {
+  if (!props.terms.length) return;
+  const curPos = Math.max(
+    0,
+    props.terms.findIndex((t) => t.index === selectedIndex.value)
+  );
+  const nextPos = (curPos + delta + props.terms.length) % props.terms.length;
+  selectedIndex.value = props.terms[nextPos].index;
+}
 
 function polar(cx, cy, r, deg) {
   const rad = ((deg - 90) * Math.PI) / 180;
@@ -75,7 +87,7 @@ const current = computed(
     <svg
       class="tk-wheel"
       viewBox="0 0 240 240"
-      role="img"
+      role="group"
       aria-label="La bàn 24 tiết khí và sắc diện thuận mùa"
     >
       <circle cx="120" cy="120" r="110" class="tk-ring" />
@@ -104,6 +116,15 @@ const current = computed(
     </svg>
 
     <div v-if="current" class="tk-detail">
+      <div class="tk-controls" role="group" aria-label="Chọn tiết khí">
+        <button type="button" class="tk-step-btn" aria-label="Tiết trước" @click="stepTerm(-1)">‹</button>
+        <select v-model.number="selectedIndex" class="tk-select" aria-label="Chọn nhanh 1 trong 24 tiết khí">
+          <option v-for="t in terms" :key="t.index" :value="t.index">
+            {{ t.index }}. {{ t.term_vi }} ({{ t.season }} · {{ t.dominant_element }})
+          </option>
+        </select>
+        <button type="button" class="tk-step-btn" aria-label="Tiết sau" @click="stepTerm(1)">›</button>
+      </div>
       <div class="tk-head">
         <strong>{{ current.term_vi }} ({{ current.term_zh }})</strong>
         <span class="tk-badge">{{ current.season }} · Hành {{ current.dominant_element }} · Tháng {{ current.bat_tu_month_branch }}</span>
@@ -203,5 +224,39 @@ const current = computed(
 .tk-note {
   font-size: 0.82rem;
   color: var(--read-text-dim, #5b4d3c);
+}
+.tk-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tk-step-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
+  background: var(--read-surface, #fbf6ec);
+  color: var(--read-text, #1f1b16);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.tk-step-btn:hover,
+.tk-step-btn:focus-visible,
+.tk-select:focus-visible {
+  border-color: var(--read-border-strong, rgba(133, 70, 18, 0.55));
+  outline: 2px solid var(--read-border-strong, rgba(133, 70, 18, 0.4));
+  outline-offset: 1px;
+}
+.tk-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
+  background: var(--read-surface, #fbf6ec);
+  color: var(--read-text, #1f1b16);
+  font-size: 0.88rem;
 }
 </style>
