@@ -459,6 +459,11 @@ def test_summarize_profile_for_convergence_handles_all_signals():
     for bad in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W"):
         assert bad not in out
 
+    for invalid_dist in (0, -5, float("nan"), float("inf")):
+        safe = summarize_profile_for_convergence({"capture_distance_cm": invalid_dist}, [])
+        assert "khoảng cách chụp gần" not in safe
+
+
 
 
 
