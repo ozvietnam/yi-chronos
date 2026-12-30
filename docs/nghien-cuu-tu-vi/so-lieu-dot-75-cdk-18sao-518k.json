@@ -1,0 +1,463 @@
+{
+  "dot": 75,
+  "total_charts": 518400,
+  "unique_cdk_charts": 17280,
+  "cross_check": {
+    "random_charts": 300,
+    "mismatches": 0
+  },
+  "star_inventory": {
+    "engine_star_count": 19,
+    "canonical_phi_tinh_count": 18,
+    "extra_in_engine": [
+      "Không"
+    ],
+    "missing_in_engine": [],
+    "loan_equals_hong_reconciled": true,
+    "duong_count": 9,
+    "am_count": 9,
+    "stars_missing_mieu_list": [
+      "tu"
+    ]
+  },
+  "uniformity": {
+    "non_uniform_stars": [],
+    "menh_uniform_43200_each": true
+  },
+  "algebraic_locks_mod12": {
+    "pair_diffs": {
+      "Hư-Tử": [
+        11
+      ],
+      "Quý-Hư": [
+        11
+      ],
+      "Ấn-Quý": [
+        11
+      ],
+      "Thọ-Ấn": [
+        11
+      ],
+      "Không-Thọ": [
+        11
+      ],
+      "Loan-Không": [
+        11
+      ],
+      "Khố-Loan": [
+        11
+      ],
+      "Quán-Khố": [
+        11
+      ],
+      "Văn-Quán": [
+        11
+      ],
+      "Phúc-Văn": [
+        11
+      ],
+      "Lộc-Phúc": [
+        11
+      ],
+      "Dị-Trượng": [
+        11
+      ],
+      "Mao-Dị": [
+        11
+      ],
+      "Nhận-Mao": [
+        11
+      ],
+      "Diêu-Hình": [
+        4
+      ]
+    },
+    "sum_hinh_plus_truong_mod12": [
+      9
+    ],
+    "khoc_equals_tu_count": 86400,
+    "khoc_equals_tu_pct": 16.6667,
+    "khoc_equals_menh_count": 43200,
+    "khoc_equals_menh_pct": 8.3333,
+    "dai_han_direction_flipped_vs_mainstream_count": 518400,
+    "dai_han_direction_flipped_vs_mainstream_pct": 100.0,
+    "dai_han_start_palace_note": "an_dai_han_cdk luôn khởi từ menh_branch; bản gốc r010 ghi âm nam/dương nữ khởi từ cung Thân (chưa an Thân riêng)."
+  },
+  "polarity_analysis": {
+    "mean_matched_out_of_18": 9.0,
+    "hist_total_out_of_18": {
+      "6": 129600,
+      "8": 129600,
+      "10": 129600,
+      "12": 129600
+    },
+    "hist_group_a_no_khong_out_of_11": {
+      "4": 259200,
+      "7": 259200
+    },
+    "hist_group_b_out_of_4": {
+      "1": 259200,
+      "3": 259200
+    },
+    "hist_duong_9": {
+      "4": 259200,
+      "5": 259200
+    },
+    "hist_am_9": {
+      "2": 129600,
+      "4": 129600,
+      "5": 129600,
+      "7": 129600
+    },
+    "per_star": [
+      {
+        "engine_key": "Diêu",
+        "id": "dieu",
+        "name_vi": "Diêu",
+        "polarity": "dương",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Dị",
+        "id": "di",
+        "name_vi": "Dị",
+        "polarity": "âm",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Hình",
+        "id": "hinh",
+        "name_vi": "Hình",
+        "polarity": "âm",
+        "ngu_hanh": "hỏa",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 388800,
+        "match_or_mieu_pct": 75.0
+      },
+      {
+        "engine_key": "Hư",
+        "id": "hu",
+        "name_vi": "Hư",
+        "polarity": "âm",
+        "ngu_hanh": "thủy",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 302400,
+        "match_or_mieu_pct": 58.3333
+      },
+      {
+        "engine_key": "Khố",
+        "id": "kho",
+        "name_vi": "Khố",
+        "polarity": "dương",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 388800,
+        "match_or_mieu_pct": 75.0
+      },
+      {
+        "engine_key": "Khốc",
+        "id": "khoc",
+        "name_vi": "Khốc",
+        "polarity": "âm",
+        "ngu_hanh": "kim",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Loan",
+        "id": "hong",
+        "name_vi": "Hồng",
+        "polarity": "âm",
+        "ngu_hanh": "kim",
+        "has_mieu_list": true,
+        "mieu_palace_count": 3,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 129600,
+        "mieu_hit_pct": 25.0,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Lộc",
+        "id": "loc",
+        "name_vi": "Lộc",
+        "polarity": "dương",
+        "ngu_hanh": "mộc",
+        "has_mieu_list": true,
+        "mieu_palace_count": 2,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 86400,
+        "mieu_hit_pct": 16.6667,
+        "match_or_mieu_count": 302400,
+        "match_or_mieu_pct": 58.3333
+      },
+      {
+        "engine_key": "Mao",
+        "id": "mao",
+        "name_vi": "Mao",
+        "polarity": "âm",
+        "ngu_hanh": "thủy",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 388800,
+        "match_or_mieu_pct": 75.0
+      },
+      {
+        "engine_key": "Nhận",
+        "id": "nhan",
+        "name_vi": "Nhận",
+        "polarity": "âm",
+        "ngu_hanh": "kim",
+        "has_mieu_list": true,
+        "mieu_palace_count": 5,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 216000,
+        "mieu_hit_pct": 41.6667,
+        "match_or_mieu_count": 388800,
+        "match_or_mieu_pct": 75.0
+      },
+      {
+        "engine_key": "Phúc",
+        "id": "phuc",
+        "name_vi": "Phúc",
+        "polarity": "dương",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 2,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 86400,
+        "mieu_hit_pct": 16.6667,
+        "match_or_mieu_count": 302400,
+        "match_or_mieu_pct": 58.3333
+      },
+      {
+        "engine_key": "Quán",
+        "id": "quan",
+        "name_vi": "Quán",
+        "polarity": "âm",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 5,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 216000,
+        "mieu_hit_pct": 41.6667,
+        "match_or_mieu_count": 302400,
+        "match_or_mieu_pct": 58.3333
+      },
+      {
+        "engine_key": "Quý",
+        "id": "quy",
+        "name_vi": "Quý",
+        "polarity": "âm",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 5,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 216000,
+        "mieu_hit_pct": 41.6667,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Thọ",
+        "id": "tho",
+        "name_vi": "Thọ",
+        "polarity": "dương",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 3,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 129600,
+        "mieu_hit_pct": 25.0,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Trượng",
+        "id": "truong",
+        "name_vi": "Trượng",
+        "polarity": "dương",
+        "ngu_hanh": "mộc",
+        "has_mieu_list": true,
+        "mieu_palace_count": 4,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 172800,
+        "mieu_hit_pct": 33.3333,
+        "match_or_mieu_count": 345600,
+        "match_or_mieu_pct": 66.6667
+      },
+      {
+        "engine_key": "Tử",
+        "id": "tu",
+        "name_vi": "Tử",
+        "polarity": "dương",
+        "ngu_hanh": "mộc",
+        "has_mieu_list": false,
+        "mieu_palace_count": 0,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 0,
+        "mieu_hit_pct": 0.0,
+        "match_or_mieu_count": 259200,
+        "match_or_mieu_pct": 50.0
+      },
+      {
+        "engine_key": "Văn",
+        "id": "van",
+        "name_vi": "Văn",
+        "polarity": "dương",
+        "ngu_hanh": "mộc",
+        "has_mieu_list": true,
+        "mieu_palace_count": 3,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 129600,
+        "mieu_hit_pct": 25.0,
+        "match_or_mieu_count": 259200,
+        "match_or_mieu_pct": 50.0
+      },
+      {
+        "engine_key": "Ấn",
+        "id": "an",
+        "name_vi": "Ấn",
+        "polarity": "dương",
+        "ngu_hanh": "thổ",
+        "has_mieu_list": true,
+        "mieu_palace_count": 3,
+        "polarity_match_count": 259200,
+        "polarity_match_pct": 50.0,
+        "mieu_hit_count": 129600,
+        "mieu_hit_pct": 25.0,
+        "match_or_mieu_count": 302400,
+        "match_or_mieu_pct": 58.3333
+      }
+    ]
+  },
+  "cung_rules_audit": {
+    "palace_count": 10,
+    "total_rules": 203,
+    "per_palace_counts": {
+      "Huynh Đệ": 34,
+      "Điền Trạch": 6,
+      "Tử Tức": 26,
+      "Nô Bộc": 9,
+      "Phu Thê": 22,
+      "Tật Ách": 16,
+      "Thiên Di": 19,
+      "Quan Lộc": 20,
+      "Phúc Đức": 13,
+      "Tướng Mạo": 38
+    },
+    "missing_standard_palaces": [
+      "Mệnh",
+      "Tài Bạch",
+      "Phụ Mẫu"
+    ],
+    "extra_non_standard_palaces": [
+      "Tướng Mạo"
+    ],
+    "page_min": 279,
+    "page_max": 286,
+    "dup_prefix_line_id_count": 203,
+    "dup_prefix_examples": [
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r004-r004-l001"
+      },
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r005-r005-l001"
+      },
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r005-r005-l002"
+      },
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r006-r006-l001"
+      },
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r007-r007-l001"
+      }
+    ],
+    "dup_full_key_count": 0,
+    "per_palace_dup_line_ids": {
+      "Huynh Đệ": 10,
+      "Tướng Mạo": 7
+    },
+    "dup_hv_count": 8,
+    "empty_hv": 0,
+    "empty_lg": 0
+  },
+  "thien_quan_36_audit": {
+    "total_archetypes": 36,
+    "unique_hour_khac_pairs": 36,
+    "page_min": 268,
+    "page_max": 271,
+    "khac_phu_mau_dist": {
+      "": 1,
+      "(không rõ — bất đắc lực)": 1,
+      "tiên_khắc_mẫu": 11,
+      "tiên_khắc_phụ": 11,
+      "tiên_khắc_vô (= mẹ?)": 1,
+      "vô_khắc_phá": 11
+    },
+    "empty_summary_vi": 0
+  },
+  "elapsed_sec": 0.18
+}
