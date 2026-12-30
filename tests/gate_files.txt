@@ -77,8 +77,12 @@ tests/test_doc_sau_nen.py
 tests/test_doi_chieu_dieu_van.py
 tests/test_dot20_dong_y_and_gate_dir.py
 tests/test_dot21_hoi_tu_clash_and_dedup.py
+tests/test_dot23_tiet_khi_dy_clean.py
 tests/test_dot24_clean_pack_dev_tokens.py
 tests/test_dot25_than_so_bridge_zero.py
+tests/test_dot29_century_invariants.py
+tests/test_dot31_ca301_v4_fixes.py
+tests/test_dot33_dong_y_clean_rest.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py

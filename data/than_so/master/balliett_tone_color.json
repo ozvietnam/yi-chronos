@@ -160,7 +160,7 @@
       "archetype_vi": "Hai đường Spirit–Matter; gold khi sống đúng khí — không middle ground",
       "ocr_confidence": "high",
       "notes": "Mineral gold trong cơ thể khi sống highest (~L4390-4391). Không fruit riêng.",
-      "cheiro_color_conflict": "CONFLICT: Cheiro 2 = greens/cream/white"
+      "cheiro_color_conflict": "Khác biệt: Cheiro 2 (xanh lá / kem / trắng)"
     },
     "3": {
       "colors": [],
@@ -187,7 +187,7 @@
       "archetype_vi": "Xe biểu đạt — phải hòa 1 và 2; sacred, gắn 7 và 11",
       "ocr_confidence": "high",
       "notes": "Has no colors of its own (~L4456-4457). Medical OCR mentions liver — KHÔNG đưa vào user output.",
-      "cheiro_color_conflict": "CONFLICT: Cheiro 3 = mauve/violet Jupiter"
+      "cheiro_color_conflict": "Khác biệt: Cheiro 3 (tím nhạt / tím sẫm, sao Mộc)"
     },
     "4": {
       "colors": [
@@ -233,7 +233,7 @@
       "archetype_vi": "Ngưỡng tinh thần — pink = white light chạm flesh; Christ = 5",
       "ocr_confidence": "high",
       "notes": "Black magic warning if force entry (~L4730-4733). OCR body parts — forbid clinical use.",
-      "cheiro_color_conflict": "CONFLICT: Cheiro 5 = greys/white/silver"
+      "cheiro_color_conflict": "Khác biệt: Cheiro 5 (xám / trắng / bạc)"
     },
     "6": {
       "colors": [
@@ -259,7 +259,7 @@
       "archetype_vi": "Nghỉ trong chuyển động — heliotrope = parenthood thuần khiết",
       "ocr_confidence": "high",
       "notes": "Saturday of world (~L4827-4828). Dress with care in these tones (~L4840-4848).",
-      "cheiro_color_conflict": "CONFLICT: Cheiro 6 = blues/pinks Venus"
+      "cheiro_color_conflict": "Khác biệt: Cheiro 6 (xanh dương / hồng, sao Kim)"
     },
     "7": {
       "colors": [
@@ -308,7 +308,7 @@
       "archetype_vi": "Free number — thân/body; mở Cosmic Consciousness khi unselfish",
       "ocr_confidence": "high",
       "notes": "Gem opal (~L5156-5160). Poverty = wrong thinking per Balliett — YI forbid financial prescription.",
-      "cheiro_color_conflict": "CONFLICT: Cheiro 8 = dark greys/black/purple"
+      "cheiro_color_conflict": "Khác biệt: Cheiro 8 (xám đậm / đen / tím)"
     },
     "9": {
       "colors": [

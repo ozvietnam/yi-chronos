@@ -171,6 +171,7 @@ _EXTRA_SCHOOL_LABELS_VI: dict[str, str] = {
     "dai_luc_nham": "Đại Lục Nhâm",
     "thai_at": "Thái Ất",
     "than_so": "Thần Số Học",
+    "trach_nhat": "Trạch Nhật",
 }
 
 
