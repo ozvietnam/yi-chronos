@@ -330,6 +330,14 @@ def test_api_lexicon_and_research_require_owner_guest_and_user(monkeypatch):
         ("GET", "/api/yi-research/jobs", None),
         ("GET", "/api/yi-research/reports/j1", None),
         ("POST", "/api/yi-research/jobs/j1/catalog-apply", None),
+        ("GET", "/api/yi-lexicon/corpora", None),
+        ("GET", "/api/yi-lexicon/distill-queue", None),
+        ("GET", "/api/yi-lexicon/conflicts", None),
+        ("GET", "/api/yi-lexicon/library", None),
+        ("GET", "/api/yi-lexicon/library/books/1", None),
+        ("GET", "/api/yi-lexicon/library/scan", None),
+        ("GET", "/api/yi-lexicon/restore/nightly/queue", None),
+        ("GET", "/api/yi-lexicon/restored/1/plan", None),
     ]
 
     # 1) Khách chưa đăng nhập -> 401

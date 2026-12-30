@@ -4074,7 +4074,9 @@ def yi_lexicon_register_corpus(req: LexiconCorpusRegisterRequest, request: Reque
 
 
 @app.get("/api/yi-lexicon/corpora")
-def yi_lexicon_list_corpora() -> dict:
+def yi_lexicon_list_corpora(request: Request) -> dict:
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import list_corpora
     return {"status": "ok", "corpora": [c.to_dict() for c in list_corpora()]}
 
@@ -4100,7 +4102,9 @@ def yi_lexicon_distill(req: LexiconDistillRequest, request: Request) -> dict:
 
 
 @app.get("/api/yi-lexicon/distill-queue")
-def yi_lexicon_distill_queue(status: str | None = None, limit: int = 100) -> dict:
+def yi_lexicon_distill_queue(request: Request, status: str | None = None, limit: int = 100) -> dict:
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import get_distill_queue
     items = get_distill_queue(status=status, limit=limit)
     return {"status": "ok", "items": [i.to_dict() for i in items]}
@@ -4121,8 +4125,10 @@ def yi_lexicon_resolve_distill(item_id: int, req: LexiconResolveItemRequest, req
 
 
 @app.get("/api/yi-lexicon/conflicts")
-def yi_lexicon_list_conflicts(status: str = "open", limit: int = 50) -> dict:
+def yi_lexicon_list_conflicts(request: Request, status: str = "open", limit: int = 50) -> dict:
     """List conflict groups — mappings that disagree on (concept, dim_type, school)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import list_conflicts
     return {"status": "ok", "conflicts": list_conflicts(status=status, limit=limit)}
 
@@ -4205,11 +4211,14 @@ def yi_library_restored_books_search(q: str, max_results: int = 30) -> dict:
 
 @app.get("/api/yi-lexicon/library")
 def yi_lexicon_library_list(
+    request: Request,
     tier: str | None = None,
     status: str | None = None,
     school: str | None = None,
 ) -> dict:
     """List books in library. Optional filters: tier / status / school."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.store import (
         library_stats,
         list_corpora,
@@ -4239,8 +4248,10 @@ def yi_lexicon_library_stats(
 
 
 @app.get("/api/yi-lexicon/library/books/{corpus_id}")
-def yi_lexicon_library_book(corpus_id: int) -> dict:
+def yi_lexicon_library_book(corpus_id: int, request: Request) -> dict:
     """Single book detail."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.store import get_corpus
     c = get_corpus(corpus_id=corpus_id)
     if not c:
@@ -4360,8 +4371,10 @@ def yi_lexicon_library_sync(request: Request, skip_llm: bool = True) -> dict:
 
 
 @app.get("/api/yi-lexicon/library/scan")
-def yi_lexicon_library_scan(skip_llm: bool = True, limit: int | None = None) -> dict:
+def yi_lexicon_library_scan(request: Request, skip_llm: bool = True, limit: int | None = None) -> dict:
     """Dry-run discovery: walk thư viện/ and return proposals WITHOUT persisting."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import scan_library_dir
     proposals = scan_library_dir(skip_llm=skip_llm, limit=limit)
     return {"status": "ok", "count": len(proposals), "proposals": proposals}
@@ -4806,8 +4819,10 @@ def yi_lexicon_restored_download(corpus_id: int, fmt: str = "md"):
 
 
 @app.get("/api/yi-lexicon/restore/nightly/queue")
-def yi_lexicon_nightly_queue(tier: str | None = None) -> dict:
+def yi_lexicon_nightly_queue(request: Request, tier: str | None = None) -> dict:
     """Preview the queue cho nightly batch — sách nào sẽ được phục chế theo thứ tự."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.nightly import select_queue
     tiers = [tier] if tier else None
     queue = select_queue(tiers=tiers)
@@ -4831,8 +4846,10 @@ def yi_lexicon_nightly_queue(tier: str | None = None) -> dict:
 
 
 @app.get("/api/yi-lexicon/restored/{corpus_id}/plan")
-def yi_lexicon_get_plan(corpus_id: int) -> dict:
+def yi_lexicon_get_plan(corpus_id: int, request: Request) -> dict:
     """Get the restoration plan for a book. Returns markdown + JSON state."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.plan import load_plan, _plan_path
     from engine.yi_lexicon.restoration.manifest import make_book_slug
     from engine.yi_lexicon.store import get_corpus
