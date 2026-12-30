@@ -585,12 +585,16 @@ describe("NhanTuongPanel", () => {
 
   it("chỉ tải lười /meta khi mở La bàn 24 tiết khí và lưu cache cho lần mở sau", async () => {
     const terms24 = Array.from({ length: 24 }, (_, i) => ({
-      index: i,
+      index: i + 1,
       term_vi: i === 21 ? "Đông Chí" : `Tiết ${i + 1}`,
+      term_zh: i === 21 ? "冬至" : `節${i + 1}`,
+      solar_longitude_deg: (315 + i * 15) % 360,
       season: "Đông",
       dominant_element: "Thủy",
-      favorable_color_vi: "hắc tàng",
-      summary_vi: `Gợi ý nghỉ ngơi tiết ${i + 1}.`,
+      bat_tu_month_branch: "Tý",
+      classical_tint_vi: "Hắc tàng nhuận dịu",
+      seasonal_habit_vi: `Gợi ý nghỉ ngơi tiết ${i + 1}.`,
+      caution_vi: "Chỉ là khung tham chiếu thích nghi theo mùa.",
     }));
     const fetchMock = vi.fn(async (url) => {
       if (String(url).endsWith("/meta")) {
@@ -601,7 +605,11 @@ describe("NhanTuongPanel", () => {
         status: 200,
         json: async () => ({
           ...MOCK_REPORT,
-          portrait_synthesis: { ...MOCK_REPORT.portrait_synthesis, headline_vi: "Bản đọc thử" },
+          portrait_synthesis: {
+            ...MOCK_REPORT.portrait_synthesis,
+            headline_vi: "Bản đọc thử",
+            active_tiet_khi_khi_sac: { term_vi: "Đông Chí" },
+          },
         }),
       };
     });
@@ -621,6 +629,7 @@ describe("NhanTuongPanel", () => {
     await flush();
     expect(fetchMock.mock.calls.filter(([u]) => String(u).endsWith("/meta")).length).toBe(1);
     expect(drawer.textContent).toContain("Đông Chí");
+    expect(drawer.textContent).toContain("Gợi ý nghỉ ngơi tiết 22.");
 
     // Đóng rồi mở lại không gọi lặp /meta
     drawer.open = false;
@@ -641,7 +650,11 @@ describe("NhanTuongPanel", () => {
         status: 200,
         json: async () => ({
           ...MOCK_REPORT,
-          portrait_synthesis: { ...MOCK_REPORT.portrait_synthesis, headline_vi: "Bản đọc thử" },
+          portrait_synthesis: {
+            ...MOCK_REPORT.portrait_synthesis,
+            headline_vi: "Bản đọc thử",
+            active_tiet_khi_khi_sac: { term_vi: "Đông Chí" },
+          },
         }),
       };
     });
