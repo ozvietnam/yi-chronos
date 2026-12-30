@@ -27,7 +27,7 @@ async function taiThienQuan() {
     <section class="safety-block">
       <header class="sb-head">
         <h4>💚 Lưu ý chăm sóc bản thân</h4>
-        <small>Iron Rule #6 — KHÔNG predict, chỉ là "dấu hiệu kích hoạt nhận thức"</small>
+        <small>Nguyên tắc đọc đồng dạng — không dự đoán định mệnh, chỉ là "dấu hiệu nhắc mình quan tâm bản thân"</small>
       </header>
       <div v-for="p in safetyCheck.patterns_triggered" :key="p.id" class="sb-pattern">
         <header class="sb-pattern-head">

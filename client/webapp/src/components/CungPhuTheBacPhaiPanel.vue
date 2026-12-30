@@ -791,7 +791,7 @@ function mieuHamLine(reading) {
 
       <!-- Cảnh báo -->
       <div v-if="canhBao.length" class="card warning-card">
-        <h3>⚠ Cảnh báo paradigm</h3>
+        <h3>⚠ Lưu ý cách đọc</h3>
         <ul>
           <li v-for="(cb, i) in canhBao" :key="i">{{ cb }}</li>
         </ul>
@@ -829,10 +829,10 @@ function mieuHamLine(reading) {
             </ul>
           </div>
 
-          <!-- ❌ UNMATCHED — paradigm chung, KHÔNG áp dụng -->
+          <!-- ❌ UNMATCHED — luận điểm chung, không áp dụng riêng -->
           <details v-if="(viTriParadigm[sao.ten].unmatched || []).length" class="unmatch-block">
             <summary>
-              <span class="badge badge-unmatch">○ Paradigm CHUNG — KHÔNG ứng với lá số</span>
+              <span class="badge badge-unmatch">○ Luận điểm CHUNG — KHÔNG ứng với lá số</span>
               <span class="match-count">{{ viTriParadigm[sao.ten].unmatched.length }} dòng (xem để hiểu sách nói gì)</span>
             </summary>
             <ul class="paradigm-list unmatched">
@@ -994,7 +994,7 @@ function mieuHamLine(reading) {
       <!-- Disclaimer (trí tuệ Iron Rule) -->
       <div class="card disclaimer-card">
         <p class="disclaimer">
-          📜 <em>Paradigm Bắc phái Trung Châu = đọc ĐỒNG DẠNG, KHÔNG predict tuyệt đối.
+          📜 <em>Bắc phái Trung Châu = đọc đồng dạng theo kinh nghiệm cổ nhân, không dự đoán tuyệt đối.
           Cung Phu Thê chỉ phản chiếu KHUYNH HƯỚNG hôn nhân, không phải số phận cố định.</em>
         </p>
         <div class="thay-credit">

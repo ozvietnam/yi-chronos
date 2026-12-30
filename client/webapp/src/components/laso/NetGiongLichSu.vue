@@ -24,12 +24,12 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
           <div class="cpc-title">
             <span class="cpc-badge" :class="'badge-' + m.polarity">
               {{ m.polarity === 'cát' ? '✦ Cát'
-                : m.polarity === 'ambiguous_warning' ? '⚠ Paradigm tension'
+                : m.polarity === 'ambiguous_warning' ? '⚠ Luận điểm còn khác biệt'
                 : m.polarity }}
             </span>
             <strong>{{ m.pattern_name }}</strong>
           </div>
-          <small class="cpc-score">match score {{ m.score }} · {{ m.pattern_name_zh }}</small>
+          <small class="cpc-score">độ khớp {{ m.score }} · {{ m.pattern_name_zh }}</small>
         </header>
         <div class="cpc-reasons">
           <span v-for="(r, ri) in m.reasons" :key="ri" class="cpc-reason">{{ r }}</span>

@@ -1,4 +1,4 @@
-"""Vòng sao / phụ tinh — roster đầy đủ cho Thư viện Tử Vi (B4, Anh chốt 2026-07-03).
+"""Vòng sao / phụ tinh — danh sách đầy đủ cho Thư viện Tử Vi (B4, Anh chốt 2026-07-03).
 
 Nguồn = kho `sao_noi_dung` lớp 'def', CHỈ dòng đã DUYỆT ĐỐI KHÁNG (founder_verified=1):
 quote gốc chứng minh có trong sách (provenance) + bản dịch không bịa ý (LLM đối kháng

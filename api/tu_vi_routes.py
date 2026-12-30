@@ -88,7 +88,7 @@ def tu_vi_than_menh() -> dict[str, object]:
 
 @router.get("/vong-sao")
 def tu_vi_vong_sao() -> dict[str, object]:
-    """Vòng sao / phụ tinh (roster đầy đủ) cho Thư viện Tử Vi — B4.
+    """Vòng sao / phụ tinh (danh sách đầy đủ) cho Thư viện Tử Vi — B4.
 
     Nguồn = sao_noi_dung lớp 'def', CHỈ dòng đã DUYỆT ĐỐI KHÁNG (founder_verified=1):
     quote có trong sách + dịch không bịa ý. Loại 14 chính tinh (đã có panel riêng).
@@ -916,7 +916,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     out = {
         "status": "ok", "luan": luan,
         "menh_branch": chart.get("menh_branch"),
-        "paradigm_note": "Sage Chiếu Đởm Kinh — đọc đồng dạng nội tâm, KHÔNG predict (Iron #4/#6/#8).",
+        "paradigm_note": "Góc nhìn Chiếu Đởm Kinh — đọc đồng dạng nội tâm, không dự đoán định mệnh.",
     }
     if luan:                               # LƯU để lần sau mở lại không mất + không trả tiền nữa
         try:
@@ -1101,7 +1101,7 @@ def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
         "status": "ok",
         "year_stem": year_stem,
         "patterns_triggered": patterns,
-        "note": "Đây là 'dấu hiệu kích hoạt nhận thức' theo Iron Rule #6, KHÔNG phải predict tự vẫn. Cổ nhân dùng để gợi mở chăm sóc bản thân, không phải hù dọa.",
+        "note": "Đây là 'dấu hiệu nhắc mình quan tâm bản thân' theo nguyên tắc đọc đồng dạng, không phải dự đoán định mệnh hay nguy cơ. Cổ nhân dùng để gợi mở tự chăm sóc, không phải hù dọa.",
         "hotlines": {
             "vi": "Đường Dây Cứu Sống 1800-1567 · Tâm Lý Xanh (online)",
             "vn_psychological_emergency": "Bệnh viện Tâm thần TW · cấp cứu 115",

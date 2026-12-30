@@ -1124,8 +1124,8 @@ function cdkPriceLabel(kind) {
     <header class="cdk-head">
       <h2>📜 Chiếu Đởm Kinh — Phái khác Tử Vi Đẩu Số</h2>
       <p class="cdk-sub">
-        Kinh phái khác trong Q4 (p0269-p0300) — <b>18 Phi Tinh</b> (KHÁC 14 chính tinh chính thống) +
-        convention âm-dương ĐẢO + an sao formula riêng.
+        Kinh phái khác trong Quyển 4 — <b>18 Phi Tinh</b> (KHÁC 14 chính tinh chính thống) +
+        quy ước âm-dương đảo chiều + phép an sao riêng.
       </p>
     </header>
 
@@ -1827,7 +1827,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
           </p>
           <p class="cdk-lesson">📖 <span v-html="renderWithTooltips(c.lesson_short)"></span></p>
           <details>
-            <summary>Câu kinh điển + paradigm note</summary>
+            <summary>Câu kinh điển &amp; ghi chú phương pháp</summary>
             <em>« {{ c.source_quote_hv }} »</em>
             <p v-if="c.paradigm_note" class="cdk-paradigm">💡 {{ c.paradigm_note }}</p>
             <small>Nguồn: {{ c.source_ref }}</small>
@@ -1927,7 +1927,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
 
       <!-- Ending paradigm -->
       <section v-if="nhapCot?.ending_paradigm" class="cdk-ending">
-        <h4>🔚 Paradigm kết quyển</h4>
+        <h4>🔚 Lời kết phương pháp luận</h4>
         <blockquote>{{ nhapCot.ending_paradigm.source_quote_hv }}</blockquote>
         <p>{{ nhapCot.ending_paradigm.meaning }}</p>
         <p class="cdk-iron-rule">⚠ {{ nhapCot.ending_paradigm.iron_rule_note }}</p>
