@@ -159,7 +159,7 @@
     }
    },
    "verdict": "Đạt 5/10 — Phú Quý (3-4 đã quý, 5-7 phú quý)",
-   "paradigm_guard": "⚠️ Mệnh Hợp Cách = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG phải predict tĩnh đời người. Iron Rule #4+6."
+   "paradigm_guard": "⚠️ Mệnh Hợp Cách = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG dự đoán cố định đời người."
   },
   "thoi_que": {
    "tien_thien_thoi": {
@@ -175,12 +175,12 @@
      "paradigm_keyword": "tieu_qua_chim_bay_thap",
      "nguyet_lenh_thang": 2,
      "tuong": "Trên Núi có Sấm, bị núi nghẹt. Chim bay nên xuống thấp, không nên bay cao.",
-     "key_paradigm_QUA_NHO_KHONG_QUA_LON": "**Lời Thoán Tiểu Quá**: 'Quá trong việc nhỏ hậu quả không tai hại. Quá trong việc lớn một ly đi một dặm — hậu quả nặng (chiến tranh, sụp đổ kinh tế).' Tả truyện: 'Quân tử hay KIÊNG SỢ ở việc nhỏ, mới không hoạn nạn lớn.' → Cross-link Iron Rule #7 (Git Safety): chú ý việc NHỎ (.gitignore, file cụ thể) — không để incident lớn.",
+     "key_paradigm_QUA_NHO_KHONG_QUA_LON": "**Lời Thoán Tiểu Quá**: 'Quá trong việc nhỏ hậu quả không tai hại. Quá trong việc lớn một ly đi một dặm — hậu quả nặng (chiến tranh, sụp đổ kinh tế).' Tả truyện: 'Quân tử hay KIÊNG SỢ ở việc nhỏ, mới không hoạn nạn lớn.' → Bài học ứng dụng: cẩn trọng từ những chi tiết nhỏ để ngăn rủi ro lớn về sau.",
      "key_rule_CHIM_BAY_THAP": "**Lời quẻ**: 'Đừng bay cao mà BAY THẤP, tốt lắm.' Ở thời âm thịnh hơn dương, tiểu nhân đắc thế hơn quân tử — phe quân tử chỉ nên THOÁI xuống thấp, không nên TIẾN lên cao. Hào 3 dương ở vị dương ham lên → mắc xấu. Hào 4 dương ở vị âm xuống thấp → tốt."
     },
     "narrative": "**THỜI ỨNG DỤNG (Hậu Thiên = DỤNG)**: Thời NHỎ QUÁ — Sấm (Chấn) trên + Núi (Cấn) dưới, sấm trên núi bị nghẹt thu hẹp"
    },
-   "paradigm_guard": "⚠️ THỜI = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG predict tĩnh đời người. Iron Rule #4+6 — anh sống thế nào, THỜI có thể chuyển.",
+   "paradigm_guard": "⚠️ THỜI = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG dự đoán cố định đời người. Cách sống và lựa chọn thực tế có thể làm chuyển biến hướng đi.",
    "source": "Xuân Cang p.65 — '64 quẻ Dịch là 64 Thời, 384 hào là 384 hoàn cảnh'"
   },
   "nien_menh_vs_que_TT": {

@@ -223,7 +223,7 @@ def analyze_ha_lac_tat_ach(ha_lac_result: dict, day_master_element: str = "") ->
             if count_kham >= 2:
                 cross += (
                     f"⚠️ NHƯNG có {count_kham} quẻ Khảm — Thủy QUÁ VƯỢNG có thể NGẬP Mộc "
-                    "(paradigm TTT chương 17 'vượng cực không thể tốn'). "
+                    "(theo Trích Thiên Tủy, chương 17: 'vượng cực không thể tốn'). "
                     "Cần điều hòa: Thủy vừa đủ nuôi Mộc, không quá đà → tránh ngồi ngâm chân nước lâu, "
                     "không uống quá nhiều nước lạnh."
                 )
@@ -286,7 +286,7 @@ def render_ha_lac_tat_ach_markdown(result: HaLacTatAchResult) -> str:
         lines.append(f"- **Lời khuyên:** {h['loi_khuyen']}")
 
     if result.cross_chan_thuong:
-        lines.append(f"\n### 🎯 Cross với chân dung sức khỏe\n{result.cross_chan_thuong}")
+        lines.append(f"\n### 🎯 Đối chiếu với chân dung sức khỏe\n{result.cross_chan_thuong}")
 
-    lines.append("\n🪷 _Iron Rule #4+6: Hà Lạc đọc cấu trúc khí — KHÔNG predict bệnh._")
+    lines.append("\n🪷 _Hà Lạc đọc cấu trúc khí để tham khảo dưỡng sinh — KHÔNG chẩn đoán hay dự đoán bệnh lý._")
     return "\n".join(lines)

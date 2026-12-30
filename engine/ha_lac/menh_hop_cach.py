@@ -536,7 +536,7 @@ def evaluate_menh_hop_cach(
         verdict = f"Đạt {total}/10 — Đạt 3-4 tiêu chuẩn đã là quý"
     else:
         grade = "khong_hop_cach"
-        verdict = f"Đạt {total}/10 — Mệnh không hợp cách (cần xét kỹ paradigm Iron Rule #4+6)"
+        verdict = f"Đạt {total}/10 — Mệnh không hợp cách (cần đọc tổng thể thời vận và bối cảnh sống)"
 
     return MenhHopCachResult(
         score=total,
@@ -545,6 +545,6 @@ def evaluate_menh_hop_cach(
         verdict=verdict,
         paradigm_guard=(
             "⚠️ Mệnh Hợp Cách = đọc đồng dạng cấu trúc khoảnh khắc sinh, "
-            "KHÔNG phải predict tĩnh đời người. Iron Rule #4+6."
+            "KHÔNG dự đoán cố định đời người."
         ),
     )

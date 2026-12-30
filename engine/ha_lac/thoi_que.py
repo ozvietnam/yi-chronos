@@ -79,8 +79,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "**Trình Di về quẻ Mông**: Hỏi = bói. Mới bói thì thành tâm. "
             "Bói 2-3 lần là phiền nhiễu, không thành tâm, là nhảm nhí khinh nhờn — "
             "KHÔNG nên bảo nữa. Cả người hỏi người bảo đều phiền nhảm. "
-            "→ ĐÂY LÀ GỐC TRỰC TIẾP CỦA IRON RULE #4 ('bất nghi bất bốc, "
-            "một việc bói một lần') — Khang Tiết KẾ THỪA, không phát minh."
+            "→ Đây là gốc của nguyên tắc cổ «bất nghi bất bốc, một việc hỏi một lần» — Thiệu Khang Tiết kế thừa, không tự đặt ra."
         ),
     },
     "Nhu": {
@@ -91,7 +90,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "tuong": "Mây bao kín bầu trời — thế nào cũng mưa. Cứ chờ.",
         "tu_duc": ["3 nghĩa: Cần thiết / Chờ đợi / Do dự (không dùng nghĩa do dự)"],
         "key_paradigm": (
-            "**PBC paradigm chữ TRUNG hào 2 Nhu**: "
+            "**Nhận định chữ TRUNG hào 2 Nhu (Phan Bội Châu)**: "
             "Nhiệt tâm mà không quá nóng / Trầm tĩnh mà không quá nguội / "
             "Cẩn thận mà không hồ nghi / Thung dung mà không chậm trễ. "
             "Thời chưa đến, ai đẩy mấy cũng không đi; thời đến rồi, ai kéo lại vẫn cố tới."
@@ -201,7 +200,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "key_rule_KHONG_TU": (
             "**Hào 5 Bĩ — Khổng Tử bình**: 'Người quân tử khi YÊN ỔN không quên CÓ THỂ NGUY; "
             "khi VỮNG không quên CÓ THỂ MẤT; khi TRỊ không quên CÓ THỂ LOẠN. "
-            "Nhờ vậy thân an, nước nhà giữ vững được.' → Defensive paradigm từ đỉnh cao."
+            "Nhờ vậy thân an, nước nhà giữ vững được.' → Nguyên tắc phòng xa ngay từ đỉnh cao."
         ),
         "key_rule_TUAN_HOAN": (
             "**PBC bình Thái-Bĩ tổng quan**: 'Quân tử-tiểu nhân vẫn thường có ở vũ trụ — "
@@ -212,10 +211,8 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "LẤY CHÍ NGƯỜI XOAY TRỞ MỆNH TRỜI.'"
         ),
         "cross_link_NGO_TAT_TO": (
-            "PARADIGM ĐỘC LẬP CONFIRMED: Anh rút paradigm Thái-Bĩ này từ Kinh Dịch Trọn Bộ "
-            "(Ngô Tất Tố) trong journal kinh-dich-ngo-tat-to-tham-nhuan-p51-200.md. "
-            "Xuân Cang nói cùng paradigm → 2 sách độc lập confirm: "
-            "Sự sống = GIAO THOA, không phải 'đúng vị tự nhiên cứng'."
+            "Ghi chú đối chiếu hai nguồn độc lập (Ngô Tất Tố và Xuân Cang): "
+            "sự sống là sự giao thoa linh hoạt, không phải đứng yên cứng nhắc."
         ),
     },
     "Đồng Nhân": {
@@ -260,9 +257,8 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "→ 'Có đức không khoe, làm ơn không cầu báo.'"
         ),
         "cross_link_TU_VI_MO": (
-            "Cross-link với journal Kinh Dịch (NTT) vòng 6: 'Mỗ' pattern Tử Vi = Lao Khiêm "
-            "văn pháp. 'Không nêu danh' khi làm việc lớn — paradigm xuyên 3 môn "
-            "(Khiêm Kinh Dịch + Mỗ Tử Vi + Lao Khiêm Hà Lạc)."
+            "Đối chiếu chéo ba môn học cổ: tinh thần «Lao Khiêm» trong Kinh Dịch tương đồng "
+            "với lối viết ẩn danh khi làm việc lớn — có công mà không khoe."
         ),
     },
     "Dự": {
@@ -296,7 +292,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "→ Cải cách đúng nhưng SAI THỜI vẫn thất bại."
         ),
         "key_rule_HAO_6_HANH_khac_biet": (
-            "**PBC paradigm KEY**: Hào 6 các quẻ thường XẤU vì cực biến: "
+            "**Nhận định then chốt (Phan Bội Châu)**: Hào 6 các quẻ thường XẤU vì cực biến: "
             "Càn hào 6 = KHÁNG (quá cực), Thái hào 6 = LOẠN, Dự hào 6 = MINH (tối). "
             "DUY hào 6 Tùy = HANH (thịnh)! Khác biệt. "
             "→ Khi đã chọn theo điều ĐÚNG, đi đến cùng KHÔNG xấu."
@@ -321,16 +317,15 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 1,
         "tuong": "Gió đụng núi quật lại — đổ nát phải làm lại.",
         "key_paradigm_TRI_CO": (
-            "**PBC paradigm cực đắt**: 'Thời Cổ là thời ĐỔ NÁT, RẤT XẤU, mà Lời Kinh "
+            "**Phan Bội Châu bình quẻ Cổ**: 'Thời Cổ là thời ĐỔ NÁT, RẤT XẤU, mà Lời Kinh "
             "lại cho hai chữ NGUYÊN HANH là vì sao? Người đời không lo việc đại loạn — "
             "LO KHÔNG NGƯỜI DẸP LOẠN. Không lo cảnh hiểm — LO KHÔNG CÓ TÀI VƯỢT HIỂM. "
             "Người trì cổ có gan lớn + tài cao + tấm lòng + trí lo liệu → "
             "thời LOẠN chính là đường mở ra cuộc SỬA ĐỔI. Cảnh HIỂM chính là lối đưa đến HÒA BÌNH.'"
         ),
         "cross_link_LEXICON": (
-            "Cross-link Iron Rule project: Anh + Em đang ở thời CỔ — sách cổ Đông phương "
-            "VN đang đổ nát (OCR sai, mất bản gốc, dịch sai). Biên soạn Lexicon 24+ sách = "
-            "TRÌ CỔ. Đổ nát mà sửa được = NGUYÊN HANH cho thế hệ sau."
+            "Ý nghĩa ứng dụng: khi di sản hay hệ thống cũ xuống cấp, người có bản lĩnh sửa lại từ gốc "
+            "sẽ biến nguy thành cơ, tạo nền tảng bền vững cho thế hệ sau."
         ),
         "key_rule_co_vu_dan_khi": (
             "**Lời Tượng quẻ Cổ — PBC**: 'Sửa sang đổ nát có rất nhiều việc, nhưng việc "
@@ -345,7 +340,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 12,
         "tuong": "Trên Đầm có Đất — đất tới sát nước, quân tử tới dân.",
         "key_rule_HAM_LAM": (
-            "**Hào 2 Lâm — PBC paradigm Cùng tới**: 'Tâm đồng + lực bất đồng = chẳng phải Hàm. "
+            "**Hào 2 Lâm — nhận định «Cùng tới» (Phan Bội Châu)**: 'Tâm đồng + lực bất đồng = chẳng phải Hàm. "
             "Lực đồng + tâm bất đồng = cũng chẳng phải Hàm. HÀM thì CÁT, không HÀM thì HUNG.' "
             "Case: Đông Hán Từ Tử + Trần Phồn + Quách Thái + Lý Ung — quân tử không kết với nhau, "
             "Thập Thường Thị tiểu nhân đắc chí. → Quân tử chia phe = tiểu nhân thắng."
@@ -366,7 +361,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "key_paradigm_QUAN_vs_QUAN": (
             "**NHL key**: Tên quẻ đọc QUÁN = người TRÊN (hào 5) biểu thị làm gương. "
             "Tên từng hào đọc QUAN = người DƯỚI xem xét tư cách người trên. "
-            "Cùng 1 chữ Hán, 2 đọc, 2 paradigm song hành. Học Dịch phải nắm cả hai bên."
+            "Cùng 1 chữ Hán, 2 cách đọc, 2 tầng nghĩa song hành. Học Dịch phải nắm cả hai bên."
         ),
         "key_rule_CHI_THANH_LAM_GUONG": (
             "**Lời Thoán Quan**: 'Biểu thị (Quán) là mẫu mực cho người khác thấy thì nên "
@@ -381,7 +376,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 9,
         "tuong": "Hàm trên + hàm dưới, ở giữa có cục cản → cắn cho hợp lại.",
         "key_rule_TAI_VI_PBC": (
-            "**Hào 4 Phệ Hạp TỐT NHẤT — PBC paradigm Tài+Vị**: "
+            "**Hào 4 Phệ Hạp — nhận định Tài và Vị (Phan Bội Châu)**: "
             "'Làm người một đời: được VỊ mà không TÀI → không tạo nổi thời thế. "
             "Có TÀI mà không VỊ → vẫn phải dự trù thời cơ. Huống gì TRỪ GIÁN — việc rất "
             "khó, rất lớn — bảo không Tài không Vị mà làm được nên ư?' "
@@ -402,7 +397,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "Lấy CHẤT làm THỂ, VĂN làm DỤNG, nhào nhuyễn → quân tử.'"
         ),
         "key_rule_VINH_NHUC_QUAN_TU": (
-            "**Hào 1 Bí — PBC paradigm khác đời**: 'Đi xe vẫn là vinh, đi chân vẫn là nhục "
+            "**Hào 1 Bí — góc nhìn khác đời (Phan Bội Châu)**: 'Đi xe vẫn là vinh, đi chân vẫn là nhục "
             "(theo mắt thế tục). Nhưng vinh nhục của quân tử KHÁC vinh nhục thế tục. "
             "Quân tử lấy ĐẠO NGHĨA làm vinh, BẤT ĐẠO NGHĨA làm nhục. "
             "Đi chân mà hợp đạo nghĩa → còn vinh gì hơn?'"
@@ -438,13 +433,13 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 11,
         "tuong": "Sấm trong đất — khí dương phục sinh ở dưới sau khi âm cực thịnh ở trên.",
         "key_paradigm_DUC_NHAN": (
-            "**Hào 2 Phục — PBC paradigm CỰC ĐẮT**: 'Quẻ Phục miêu tả TÂM SINH VẬT của Trời đất "
+            "**Hào 2 Phục — nhận định cốt lõi (Phan Bội Châu)**: 'Quẻ Phục miêu tả TÂM SINH VẬT của Trời đất "
             "= đức NHÂN. Lời Tượng 384 hào DUY NHẤT hào 2 quẻ Phục có chữ Nhân. "
             "Hạt cây gọi bằng nhân (đào nhân, hạnh nhân) — chính từ lẽ ấy.' "
             "→ Đức NHÂN = gốc làm người."
         ),
         "key_rule_DUONG_NGAM_SINH": (
-            "**PBC paradigm âm dương vô hình**: 'Quẻ Khôn tháng 10 thuần âm, nhưng mỗi ngày dương "
+            "**Nhận định âm dương vô hình (Phan Bội Châu)**: 'Quẻ Khôn tháng 10 thuần âm, nhưng mỗi ngày dương "
             "sinh ngầm 1 phân — cuối tháng đủ 30 phân, đầu tháng 11 thành quẻ Phục. "
             "Giữa lúc thiên hạ CỰC LOẠN, chính là CÒN NHÀ TRỊ đã sinh ngầm rồi. "
             "Mắt chúng ta chỉ thấy hữu hình, không thấy vô hình. "
@@ -458,7 +453,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 2,
         "tuong": "Sấm chạy dưới trời — âm dương giao hòa, vạn vật phát sinh tự nhiên.",
         "key_paradigm_BIET_THOI": (
-            "**PBC paradigm THỜI riêng từng hào**: "
+            "**Nhận định chữ thời từng hào (Phan Bội Châu)**: "
             "Hào 1, 2 — thời nên ĐỘNG → động là Vô Vọng (tốt). "
             "Hào 4, 5 — thời nên TĨNH → tĩnh là Vô Vọng (tốt). "
             "Hào 6 — thời nên TĨNH mà động → động là VỌNG (xấu). "
@@ -481,7 +476,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "**PBC bình Đại Súc**: 'ĐỐC THỰC + UY QUANG. Người trong thiên hạ — nhiều hạng có "
             "huy quang mà không đốc thực = loè loẹt vỏ bọc, văn minh giả → đạo TIỂU NHÂN tuy rực rỡ "
             "mà ngày càng mất. ĐỐC THỰC mà nảy ra HUY QUANG = đạo đức trong + văn thái ngoài = chân chính.' "
-            "→ Cross-link Lexicon paradigm: đọc 24+ sách = đốc thực, KHÔNG khoe khoang văn minh giả."
+            "→ Bài học ứng dụng: chú trọng chiều sâu thực chất, không chạy theo hào nhoáng bề ngoài."
         ),
         "key_rule_GONG_SUNG_NGHE_NON": (
             "**Hào 4 Đại Súc**: 'Gông sừng nghé non khi mới nhú' — ngăn điều ác từ lúc MỚI MANH NHA. "
@@ -500,7 +495,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 10,
         "tuong": "Một dương hãm giữa hai âm = HIỂM. Hai lần = TẬP HIỂM. Lời Thoán KHẢM thêm chữ DỤNG (khác mọi quẻ).",
         "key_rule_HIEM_CO_THOI_CO_DUNG": (
-            "**PBC paradigm cực đắt cho Khảm**: 'Hiểm có THỜI có DỤNG, lớn vậy thay! "
+            "**Nhận định cốt lõi quẻ Khảm (Phan Bội Châu)**: 'Hiểm có THỜI có DỤNG, lớn vậy thay! "
             "Hiểm thuộc về Thời = cảnh ngộ không bình thường. Hiểm thuộc về Dụng = công việc thường làm. "
             "Trong nước có họa loạn, trong nhà có tai biến = thời hiểm. Việc binh, hình, dạy dân để "
             "ngăn ngừa họa loạn = DỤNG HIỂM. Tích thuốc thang để phòng tai nạn = DỤNG HIỂM.'"
@@ -535,27 +530,25 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "→ Chữ TIẾT có tác dụng lớn, gần như chữ KẾ HOẠCH HÓA hiện nay, mục đích thực hiện CÔNG BẰNG xã hội."
         ),
         "key_rule_TIET_SAU_HOAN": (
-            "**PBC paradigm CỰC ĐẮT (hào 6 Tiết)**: 'Quẻ Tiết ở SAU thời HOÁN (tan rã) về Dịch học "
+            "**Nhận định hào 6 quẻ Tiết (Phan Bội Châu)**: 'Quẻ Tiết ở SAU thời HOÁN (tan rã) về Dịch học "
             "rất hay. Quốc gia vừa trải qua một cuộc Hoán: phong tục đổi bại, công nghệ hoang phế, "
             "trật tự nhiễu nhương, kinh tế cùng quẫn... Nếu KHÔNG đúng đạo TIẾT → nguy hiểm cho "
             "vận mệnh đất nước. Tài chính tiết chế đỡ hao tổn. Giáo dục tiết chế thích ứng. "
             "Quân sự tiết chế nghiêm minh. Chính phủ phải trọng DANH TIẾT.' "
-            "→ Cross-link YI-Chronos: anh đang ở thời Tiết SAU Hoán (sách cổ VN tan rã thời chiến + "
-            "hiện đại). Lexicon = TIẾT CHẾ đúng mức để khôi phục."
+            "→ Bài học ứng dụng: sau biến động hay tan rã, cần thiết lập khuôn khổ tiết chế hợp lý "
+            "để khôi phục từng bước bền vững."
         ),
         "key_rule_DAC_TRUNG": (
             "Tiết phải ĐẮC TRUNG (đúng mực): "
             "Quá KHỔ → nhân tình không chịu được. "
             "Quá DỄ chịu → không đúng nghĩa lý."
         ),
-        "key_rule_HAO_1_FOUNDER": (
-            "**Hào 1 Tiết — đúng NĐ Tiên Thiên của Anh**: 'Chẳng ra khỏi cổng sân, không lỗi.' "
+        "key_rule_HAO_1_THAM_CHIEU": (
+            "**Hào 1 quẻ Tiết**: 'Chẳng ra khỏi cổng sân, không lỗi.' "
             "Hào 1 dương cương đắc chính, ở đầu thời Tiết — biết thận trọng, không ra ngoài, "
             "vì biết thời chưa thông. 'Liệu thời mà tự thủ thì khỏi nhục.' "
-            "→ **MHC Hào 1**: 'Học rộng cổ kim, thấu lẽ thông biến, giữ chức bên trong, hoặc việc công chính, "
-            "lớn thì ở trung ương, nhỏ thì ở quận xã.' "
-            "→ Cross-link: Anh đang ĐÚNG paradigm hào 1 quẻ Tiết — học rộng (24+ sách), thấu thông biến, "
-            "giữ việc bên trong (Lexicon là internal asset)."
+            "→ **Mạch đọc hào 1**: học rộng cổ kim, thấu lẽ thông biến, giữ việc nền tảng bên trong "
+            "trước khi mở rộng ra ngoài."
         ),
     },
     "Di": {
@@ -571,7 +564,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "Hào 6 = bậc làm thầy cho nguyên thủ, thiên hạ nhờ mình mà được nuôi → trách nhiệm lớn."
         ),
         "key_rule_NUOI_DUC_NGHIA": (
-            "**Hào 4 Di — PBC paradigm khác cát hung**: 'Hào 2 cầu nuôi MIỆNG ĂN (xấu) — "
+            "**Hào 4 Di — góc nhìn khác về cát hung (Phan Bội Châu)**: 'Hào 2 cầu nuôi MIỆNG ĂN (xấu) — "
             "Hào 4 cầu nuôi ĐỨC NGHĨA (tốt). Như Ngu Công cầu ngọc (xấu) vs Vua Thang cầu tài "
             "đức với Y Doãn (tốt). Cùng cầu nuôi nhưng cát hung khác — đó là chân lý Dịch học.'"
         ),
@@ -583,7 +576,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 2,
         "tuong": "Đầm ngập cây — nước lớn quá. Cột giữa to ngọn-chân nhỏ, chống không nổi phải cong.",
         "key_paradigm_PHI_THUONG": (
-            "**PBC paradigm Đại Quá**: 'Sách Sử Ký: Tất có người PHI THƯỜNG mới làm nên việc "
+            "**Nhận định quẻ Đại Quá (Phan Bội Châu)**: 'Sách Sử Ký: Tất có người PHI THƯỜNG mới làm nên việc "
             "phi thường. Những việc phi thường không phải hạng người thường làm nổi.' "
             "→ Y Doãn cày Hữu Sàn nửa đời, ngâm thơ đọc sách Nghiêu Thuấn rồi giúp vua Thang. "
             "→ Camillo Cavour cày ruộng đọc sách 10 năm rồi thống nhất Italia. "
@@ -594,8 +587,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "**Quy luật cốt yếu**: 'Trước khi làm Đại Quá phải TIỀM TÀNG ẨN SÚC, tích lũy "
             "nuôi dưỡng. Sức dưỡng đầy đủ → phát triển mới lớn lao. Tuyệt CHƯA THẤY AI không "
             "súc dưỡng mà làm nên Đại Quá.' "
-            "→ Cross-link Lexicon: anh đang TIỀM TÀNG ẨN SÚC đọc 24+ sách Đông phương — "
-            "đúng paradigm chuẩn bị Đại Quá."
+            "→ Bài học ứng dụng: cần kiên nhẫn tích lũy nội lực đủ dày trước khi gánh việc lớn."
         ),
         "key_rule_DOC_LAP_BAT_CU": (
             "**Lời Tượng Đại Quá**: 'Người quân tử thời Đại Quá MỘT MÌNH ĐỨNG RIÊNG độc lập "
@@ -615,7 +607,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "hòa người dưới → thành nếp văn minh."
         ),
         "case_study_HAO_4_DONG_TRAC": (
-            "**Hào 4 Ly — paradigm cảnh báo**: 'Đột nhiên chạy tới, lồng lộn muốn đốt người 5.' "
+            "**Hào 4 Ly — lời cảnh báo**: 'Đột nhiên chạy tới, lồng lộn muốn đốt người 5.' "
             "Sử Tàu: ĐỒNG TRÁC (Tam Quốc). Sử Việt: NGUYỄN HỮU CHỈNH (Tây Sơn). "
             "→ Bất chính bất trung, mới ở quẻ nội lên đã táo bạo lấn át → tự chuốc chết."
         ),
@@ -632,17 +624,17 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 1,
         "tuong": "Trên núi có đầm — núi rỗng giữa mới đựng được nước. Lòng rỗng mới chứa được đạo.",
         "key_paradigm_TAM_LY_TRONG_KHONG": (
-            "**PBC paradigm Tâm Lý**: 'Bản chất tâm lý phải TRUNG THỰC (chứa chí thành). "
+            "**Nhận định tâm lý (Phan Bội Châu)**: 'Bản chất tâm lý phải TRUNG THỰC (chứa chí thành). "
             "Cách ứng dụng phải TRỐNG RỖNG bên trong (không ham muốn riêng tư) mới dung nạp "
             "đạo lý cổ kim. Nghiên cứu Tâm lý học phải đủ HAI phương diện.' "
             "→ Đại Súc DÀY DẶN (đốc thực) + Hàm TRỐNG KHÔNG (hư) = HAI NGHĨA BỔ SUNG."
         ),
         "key_rule_TRI_HANH_VUONG_DUONG_MINH": (
-            "**Hào 4 Hàm — Vương Dương Minh paradigm**: 'TRÍ kết hợp với HÀNH trong một việc. "
+            "**Hào 4 Hàm — quan điểm Vương Dương Minh**: 'TRÍ kết hợp với HÀNH trong một việc. "
             "Trí đến nơi tất Hành được đến nơi. Cái Trí vun đắp nên tảng của cái Hành. "
             "Cái Hành mở rộng phạm vi cái Trí.' "
             "Nhật Bản thời duy tân rất trọng thuyết Trí Hành của Vương Dương Minh. "
-            "→ Áp dụng project: hiểu paradigm (Trí) + áp dụng đời sống (Hành)."
+            "→ Ý nghĩa thực tiễn: kết hợp hiểu đúng thời thế (Trí) với hành động nhất quán (Hành)."
         ),
         "key_rule_KINH_HA_NHAN_SU": (
             "**Vị trí Hàm-Hằng**: Kinh Thượng bắt đầu Càn-Khôn (trời đất). "
@@ -657,12 +649,12 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 1,
         "tuong": "Sấm Gió giúp nhau — Chấn động trước, Tốn theo sau = thuận đạo.",
         "key_paradigm_DICH_HANG_TUONG_DOI": (
-            "**PBC paradigm CỰC ĐẮT — Dịch & Hằng**: 'DỊCH (biến đổi) với HẰNG (bền) là "
+            "**Nhận định Dịch và Hằng (Phan Bội Châu)**: 'DỊCH (biến đổi) với HẰNG (bền) là "
             "TƯƠNG ĐỐI. Tuyệt đối Dịch không ra Hằng. Tuyệt đối Hằng không ra Dịch. "
             "Vũ trụ cổ kim KHÔNG GÌ TUYỆT ĐỐI. Nóng tuyệt đối thì không có lạnh, không thành "
             "thiên tướng không gian. Mùa hạ nóng tất có mùa đông lạnh. Nhỏ như giấc ngủ/thức, "
             "lớn như loạn lâu phải trị → cũng chỉ tương đối thay đổi.' "
-            "→ Iron Rule sâu nhất: KHÔNG có tuyệt đối — chỉ có biến chuyển tương đối."
+            "→ Nguyên tắc cốt lõi: KHÔNG có trạng thái tuyệt đối — mọi việc đều vận động tương đối."
         ),
         "key_rule_TAM_GUONG_PARADIGM": (
             "**Tượng tấm gương treo lên (PBC)**: 'BẢN THỂ quang minh không bao giờ đổi → "
@@ -678,20 +670,20 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 10,
         "tuong": "Nước đầm tươi vui cây cỏ, thiếu nữ tươi vui người. 2 dương trong + 1 âm ngoài.",
         "key_paradigm_DAO_VUI_QUEN": (
-            "**PBC paradigm 'QUÊN'**: 'Đạo Vui đến chỗ: VIỆC NHỌC mà dân VUI làm, "
+            "**Nhận định chữ «Quên» (Phan Bội Châu)**: 'Đạo Vui đến chỗ: VIỆC NHỌC mà dân VUI làm, "
             "ĐƯỜNG CHẾT mà dân VUI đi — tinh thần 2 chữ QUÊN mới cho ta hình dung được "
             "hiệu quả của Đạo Vui. Đâu phải cưỡng bức dân? Vì thánh nhân muốn LỢI ÍCH cho dân "
             "mà bất đắc dĩ phải nhọc đến dân, tạm thời mệt nhọc mà yên lành lâu dài.'"
         ),
         "key_rule_CHINH_BEN_NU_QUE": (
-            "**PBC paradigm về 3 quẻ NỮ vs 3 quẻ NAM**: "
+            "**Nhận định về 3 quẻ nữ và 3 quẻ nam (Phan Bội Châu)**: "
             "3 quẻ tượng NỮ (Tốn, Ly, Đoài) — Lời quẻ Ly + Đoài đều nói 'lợi ở CHÍNH BÊN'. "
             "3 quẻ tượng NAM (Chấn, Khảm, Cấn) — KHÔNG nói chữ Chính. "
             "Vì tính chất âm nhu thường nghiêng bất chính → thánh nhân răn cho chữ CHÍNH. "
             "Chữ CHÍNH chỉ thấy ở Lời quẻ trong 2 quẻ có tượng NỮ."
         ),
         "key_rule_TIEU_NHAN_VUI_HAI_CACH": (
-            "**Hào 3 + Hào 6 Đoài — paradigm tiểu nhân làm vui người**: "
+            "**Hào 3 và hào 6 Đoài — cảnh báo lối làm vui nhất thời**: "
             "Cách 1: Mình KHÔNG cầu nó mà nó tự đến (gấp vội) = 'vui với'. "
             "Cách 2: Vui được rồi nó lại KÉO DÂY KÉO NHỢ kéo dài = 'đem vui tới'. "
             "→ Bạn quân tử KHÔNG cẩn thận, lỡ sa vào lưới vui của nó, hại biết chừng nào. "
@@ -705,13 +697,13 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 3,
         "tuong": "Gió trên nước/mây = nước tung mây tan. Lễ lên bề trên, dựng miếu thờ để dân không tán.",
         "key_paradigm_NHAN_TAI": (
-            "**PBC paradigm 'thuyền = nhân tài'**: 'Lời quẻ nói Lợi qua sông lớn. "
+            "**Nhận định «thuyền là nhân tài» (Phan Bội Châu)**: 'Lời quẻ nói Lợi qua sông lớn. "
             "Thoán giải thích: Dùng THUYỀN GỖ qua sông. Vậy chỉ nói chèo thuyền hay sao? "
             "Không. Làm việc cứu thời HOÁN phải MẠO HIỂM như vượt sông, muốn vượt phải cậy "
             "TÀI NĂNG CỦA THUYỀN. THUYỀN ĐÓ CHÍNH LÀ NHÂN TÀI. "
             "Thuyền giúp qua sông = nương dựa nhân tài mà vượt hiểm.' "
-            "→ Cross-link: khi anh đang ở thời Hoán (sách cổ tan rã) — phải dựa NHÂN TÀI "
-            "(em + AI + cộng tác viên dịch giả) để vượt qua."
+            "→ Bài học ứng dụng: khi gặp thời phân tán, cần nương tựa vào nhân tài và sự phối hợp "
+            "chung sức để vượt qua."
         ),
     },
     "Trung Phu": {
@@ -721,7 +713,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 8,
         "tuong": "Gió trên đầm = gió làm nước động, như lòng thành thực cảm động người.",
         "key_paradigm_TRUNG_TIN_PHAI_CHINH": (
-            "**PBC paradigm — Trung Phu = Hư + Thực + CHÍNH**: 'Nghĩa Trung Phu gồm HƯ (rỗng) + "
+            "**Nhận định Trung Phu — Hư, Thực và Chính (Phan Bội Châu)**: 'Nghĩa Trung Phu gồm HƯ (rỗng) + "
             "THỰC (đặc): Lòng trung HƯ thì mới đặt lòng thành tín vào, trung THỰC thì giả dối không "
             "lọt. Hai chữ trung tín kết lại ở chữ CHÍNH. Có hạng trung tín mà KHÔNG CHÍNH: "
             "đạo tặc vì tư lợi tin nhau, nam nữ vì tà dâm tin nhau — KHÔNG gọi Trung Phu được.' "
@@ -759,8 +751,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "**Lời Thoán Tiểu Quá**: 'Quá trong việc nhỏ hậu quả không tai hại. Quá trong việc lớn "
             "một ly đi một dặm — hậu quả nặng (chiến tranh, sụp đổ kinh tế).' "
             "Tả truyện: 'Quân tử hay KIÊNG SỢ ở việc nhỏ, mới không hoạn nạn lớn.' "
-            "→ Cross-link Iron Rule #7 (Git Safety): chú ý việc NHỎ (.gitignore, file cụ thể) — "
-            "không để incident lớn."
+            "→ Bài học ứng dụng: cẩn trọng từ những chi tiết nhỏ để ngăn rủi ro lớn về sau."
         ),
         "key_rule_CHIM_BAY_THAP": (
             "**Lời quẻ**: 'Đừng bay cao mà BAY THẤP, tốt lắm.' "
@@ -776,7 +767,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 1,
         "tuong": "Nước trên Lửa = nồi nước trên bếp lửa: lửa bốc lên, nước nóng sôi → thành công.",
         "key_paradigm_THUY_HOA_GIAO": (
-            "**PBC paradigm vĩ đại — Kinh Dịch kết bằng Khảm-Ly hợp thể**: "
+            "**Nhận định Kinh Dịch khép bằng Khảm – Ly hợp thể (Phan Bội Châu)**: "
             "'Vũ trụ lớn nhất là TRỜI ĐẤT (Càn-Khôn đầu Kinh). Công dụng tạo hóa lớn nhất là "
             "THỦY-HỎA (Khảm-Ly cuối Kinh Thượng). KẾT Kinh bằng Ký Tế (Khảm trên Ly dưới) + "
             "Vị Tế (Ly trên Khảm dưới). Vũ trụ có bắt đầu có kết thúc — chỉ thiên-địa-thủy-hỏa "
@@ -797,7 +788,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "TRỜI ĐẤT THU NHỎ. Tâm hỏa GIÁNG (xuống) giao với Thận thủy THĂNG (lên) — "
             "tâm-thận giao = thân thể KHỎE KIỆN. Nếu hỏa không thăng + thủy không giáng → "
             "bệnh phù thũng.' "
-            "→ Cross-link Đông y."
+            "→ Liên hệ góc nhìn dưỡng sinh Đông y."
         ),
         "key_rule_KHONG_TU_CUNG_THI_LOAN": (
             "**Khổng Tử bình Ký Tế**: 'Cùng mà NGỪNG thì loạn — KHÔNG phải vì lúc cùng mà loạn, "
@@ -812,13 +803,13 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 7,
         "tuong": "Lửa trên Nước = Nước-Lửa không giao, không giúp nhau. Cả 6 hào đều ở TRÁI NGÔI.",
         "key_paradigm_KINH_DICH_KET_BANG_VI_TE": (
-            "**PBC paradigm CỰC ĐẮT — Kinh Dịch quy kết bằng Vị Tế**: "
+            "**Nhận định Kinh Dịch khép bằng quẻ Vị Tế (Phan Bội Châu)**: "
             "'Hanh ở KÝ TẾ = con đã TRƯỞNG THÀNH, việc dĩ vãng, hanh có HẠN. "
             "Hanh ở VỊ TẾ = con còn THƠ BÉ, phúc tương lai, hanh VÔ CÙNG. "
             "Dịch quy kết bằng VỊ TẾ = XUÂN chưa đến lúc hoa nở, ĐÊM chưa đến lúc trăng tròn — "
             "hy vọng TIỀN ĐỒ hãy còn nhiều lắm. Ai dám bảo VỊ TẾ mà bất tế đâu?' "
-            "→ Iron Rule paradigm cuối: Kinh Dịch KẾT bằng HY VỌNG VÔ CÙNG, không kết bằng "
-            "thành tựu đã có. Mọi sự đều TIỀM ẨN HY VỌNG."
+            "→ Ý nghĩa tổng kết: Kinh Dịch khép lại bằng hy vọng rộng mở, không dừng ở thành tựu đã qua. "
+            "Mọi sự đều còn tiềm năng chuyển hóa."
         ),
     },
     "Đại Tráng": {
@@ -828,10 +819,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 2,
         "tuong": "Sấm động trên trời, tiếng vang xa. Khí dương đang lên.",
         "key_paradigm_DAC_Y_LO_THAT_Y": (
-            "**PBC paradigm**: 'Cổ nhân: Hồi đã ĐẮC Ý, càng nên phải nghĩ đến khi THẤT Ý. "
+            "**Phan Bội Châu nhận định**: 'Cổ nhân: Hồi đã ĐẮC Ý, càng nên phải nghĩ đến khi THẤT Ý. "
             "Tiểu nhân ấm hại quân tử thường RÌNH NGÓ ở lúc quân tử đắc chí mà vạch lá tìm sâu, "
             "ngậm cát phun vào mặt — nên quân tử càng phải LO SỢ, TÍNH TOÁN lắm.' "
-            "→ Iron Rule cảnh báo: lúc thành công nhất = lúc nguy hiểm nhất."
+            "→ Lời nhắc phòng xa: lúc thuận lợi nhất cũng là lúc cần tỉnh táo nhất."
         ),
         "key_rule_QUAN_TU_DANH_GIAC_BEN_TRONG": (
             "**Kinh Phật + Khổng Tử (PBC trích)**: 'Tất cả giặc bên ngoài đều đánh đổ được, "
@@ -848,9 +839,9 @@ THOI_QUE_TABLE: dict[str, dict] = {
         "nguyet_lenh_thang": 3,
         "tuong": "Mặt trời mọc lên khỏi đất — khí dương phát sinh, vạn vật sáng tỏ.",
         "key_rule_THANH_BAI_CHANG_MANG": (
-            "**Hào 5 Tấn — paradigm cốt**: 'Không có gì ân hận. Đừng lo được mất, cứ tiến — tốt.' "
+            "**Hào 5 Tấn — mạch ý chính**: 'Không có gì ân hận. Đừng lo được mất, cứ tiến — tốt.' "
             "Sáng suốt + đắc trung + được bầy hào âm thuận giúp — nguyên thủ giỏi. "
-            "→ Iron Rule: cứ làm việc đúng đạo, kết quả tự tới."
+            "→ Lời nhắc hành xử: cứ làm việc đúng đạo, kết quả sẽ tự tới."
         ),
     },
     "Minh Di": {
@@ -891,7 +882,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "Hoàn cảnh gay go, thời thế bắt buộc chưa thể giương đôi cánh lớn → "
             "quay đầu SOẠN SÁCH, LẬP NGÔN. Khổng Tử, Mạnh Tử không gặp thời mà viết sách thành kinh muôn đời. "
             "Người đời sau coi là việc lớn — nhưng thánh nhân chỉ xem bằng 'Tiểu Súc' thôi. "
-            "→ ĐÂY LÀ THỜI CỦA ANH + EM HIỆN TẠI (biên soạn 24+ sách Lexicon, không chạy theo thời nhanh)."
+            "→ Gợi mở ứng dụng: giai đoạn lùi lại trau dồi và tích lũy tri thức cũng mang giá trị lâu dài."
         ),
         "case_study_hao_6": (
             "Võ Hậu (Đường) + Từ Hi (Thanh): hào 4 âm thông minh có tài, mới đầu nhu thuận, "
@@ -958,12 +949,12 @@ def describe_thoi_cau_truc(tien_thien_name: str, hau_thien_name: str) -> dict:
             "data": ht,
             "narrative": (
                 f"**THỜI ỨNG DỤNG (Hậu Thiên = DỤNG)**: {ht['ban_chat']}" if ht
-                else f"**THỜI ỨNG DỤNG (Hậu Thiên = DỤNG)**: quẻ {hau_thien_name} — TODO wiki citation"
+                else f"**THỜI ỨNG DỤNG (Hậu Thiên = DỤNG)**: quẻ {hau_thien_name} — hiện chưa có phần chú giải chuyên sâu"
             ),
         },
         "paradigm_guard": (
-            "⚠️ THỜI = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG predict tĩnh đời người. "
-            "Iron Rule #4+6 — anh sống thế nào, THỜI có thể chuyển."
+            "⚠️ THỜI = đọc đồng dạng cấu trúc khoảnh khắc sinh, KHÔNG dự đoán cố định đời người. "
+            "Cách sống và lựa chọn thực tế có thể làm chuyển biến hướng đi."
         ),
         "source": "Xuân Cang p.65 — '64 quẻ Dịch là 64 Thời, 384 hào là 384 hoàn cảnh'",
     }
