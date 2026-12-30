@@ -190,7 +190,7 @@ def build_all_stars(la_so_input: dict) -> dict[str, list[str]]:
                     if star not in bucket:
                         bucket.append(star)
     for star, idx in (la_so_input.get("sao_nho") or {}).items():
-        if isinstance(idx, int):
+        if isinstance(idx, int) and not isinstance(idx, bool):
             bucket = all_stars.setdefault(CHI_RING[idx % 12], [])
             if star not in bucket:
                 bucket.append(star)
