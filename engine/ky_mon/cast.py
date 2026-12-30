@@ -164,7 +164,7 @@ def cast(
         "truong_sinh_van": raw.get("長生運", ""),
         "cach_cuc_detected": cach_cuc_detected,
         "da_thanh_ghi_chu": (
-            f"Đang lập theo phái { {'chabu': 'Sách Bổ', 'zhirun': 'Đặt Nhuận'}.get(method, method) }. "
+            f"Đang lập theo phái { {'chabu': 'Sách Bổ', 'zhirun': 'Đặt Nhuận', 'minute': 'Khắc gia', 'gpan': 'Kim Hàm Ngọc Kính'}.get(method, method) }. "
             "Đối chiếu thực nghiệm trên 10.000 mốc lịch "
             "(1900–2049): hai phái Sách Bổ và Đặt Nhuận cho cục khác "
             "nhau ở 39,35% số bàn — cần ghi rõ phái đang dùng khi đọc."
