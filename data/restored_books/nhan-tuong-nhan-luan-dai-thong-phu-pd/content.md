@@ -215,9 +215,9 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 > *Thần của Trời nằm ở Mặt Trời; Thần của Con Người nằm ở Đôi Mắt: đêm thần ngủ yên trong Tâm, ngày thần dạo chơi nơi Mắt.*
 
 1. **Tâm Chính Mắt Ngay** *(Mạnh Tử & Ngũ Lưu / Lục Lưu Thần)*:
-* Tính đoan chính thì **nhìn thẳng không nghiêng lệch** *(bạch bất dục đa, hắc bất dục thiểu, thế bất dục thụ, thị bất dục khốn, miện bất dục phản, quang bất dục lưu, tình bất dục lộ, lũ bất dục xích)*.
+* Tính đoan chính thì **nhìn thẳng không nghiêng lệch** *(tinh bất dục nộ, lũ bất dục xích, bạch bất dục đa, hắc bất dục thiểu, thế bất dục kiên, thị bất dục thiên, thần bất dục khốn, huyễn bất dục hữu, quang bất dục lưu)*.
 * Tính phóng đãng trăng hoa thì **tròng mắt liếc đưa không yên**. Tròng mắt vàng nhuận sống tới tuổi bạc đầu tiên ông (*Hoàng Phát Tiên*); tròng mắt trắng khô không ánh dễ suốt đời làm tiểu lại hèn hạ (*Bạch Đinh*).
-* *Điển tích Xuân Thu & Chiến Quốc:* Thúc Hướng nhìn Đan Tử **nhìn xuống thấp, nói chậm yếu** bèn biết sắp lìa đời; Hy Từ nhìn Hoàn Tử và Khang Tử **nhìn thẳng mà bước gấp** bèn biết hai người sắp phản Trí Bá!
+* *Điển tích Xuân Thu & Chiến Quốc:* Thúc Hướng nhìn Đan Tử **nhìn xuống thấp, nói chậm yếu** bèn biết sắp lìa đời; Si Tỳ nhìn Hoàn Tử và Khang Tử **nhìn thẳng mà bước gấp** bèn biết hai người sắp phản Trí Bá!
 2. **Thần Mắt Bệnh — Hung & Mắt Cát Hiển Vinh:**
 * *Mắt Hãm:* đoản thọ · *Tròng Lồi (Phong Mục):* cực hình (như Hoàng Sào, Vương Mãng mắt cú diều lộ bốn tròng) · *Nhìn Xiên*: độc hại binh tử · *Nhìn Ngây Dại*: tự khắc phá phúc mình.
 * **Thụy Nhãn** *(như buồn ngủ)* · **Kinh Nhãn** *(sợ hãi)* · **Bệnh Nhãn** *(uể oải như bệnh chưa khỏi)* · **Túy Nhãn** *(lờ đờ như say)*: đều chủ khí kiệt đoản thọ hoặc tai nạn bất ngờ.
@@ -360,6 +360,6 @@ Lông mày giữ vị trí **Hoa Cái** trên mặt, thuộc hành Kim, ứng sa
 
 ## III. Ba Nguyên Tắc Cốt Lõi Để Đọc *Nhân Luân Đại Thống Phú* Đúng Khoa Học Cổ Điển
 
-1. **Chữ cốt lõi của toàn bộ Phú là "Tu Tâm — Dưỡng Khí":** Ngay từ phần thượng đã răn *Như tu đức dịch lệ, lộc vĩnh chung* *(Nếu biết tu đức kính sợ giữ mình thì phúc lộc giữ bền tới trọn đời)* — tướng tốt mà hành ác ắt mất phúc, hình khiếm khuyết mà giữ tâm nhân hậu ắt chuyển họa thành lành (*Tâm sinh tướng*).
+1. **Chữ cốt lõi của toàn bộ Phú là "Tu Tâm — Dưỡng Khí":** Ngay từ phần thượng đã răn *Như tu đức tích lệ, lộc vĩnh chung* *(Nếu biết tu đức kính sợ giữ mình thì phúc lộc giữ bền tới trọn đời)* — tướng tốt mà hành ác ắt mất phúc, hình khiếm khuyết mà giữ tâm nhân hậu ắt chuyển họa thành lành (*Tâm sinh tướng*).
 2. **Thượng tướng ở Tâm & Tiếng, Hạ tướng mới ở Xương:** Không bao giờ dùng một nốt ruồi hay một nếp nhăn rời rạc để phán cả đời người; phải hội đủ cả **Thần — Khí — Thanh — Hình — Động Tác** và bối cảnh cuộc sống.
 3. **Ngũ Tạng – Khí Sắc thực chất là Quan Sát Sinh Lý & Nội Tiết Cổ Đại:** Sự đổi màu trên mặt qua *Lục Phủ – Ngũ Quan* gắn chặt với tuần hoàn máu, gan, thận, phổi và giấc ngủ — là lời nhắc kiểm tra sức khỏe kịp thời hơn là mê tín số mệnh cố định.

@@ -30,7 +30,7 @@ Trong một quẻ Lục Nhâm: **Nhật Can (Ngày)** chủ về **Ta, Bề Trê
 * **Tam Truyền Khắc Chiếu:** Khắc Nhật → lo thân, bề trên kiện; Khắc Thần → nhà bất an; Khắc Thì → lòng rung động giật mình; Khắc Mạt → có đầu không đuôi; Khắc Mệnh → được tài (*khắc Mệnh thượng thần chủ đắc tài*); Khắc Niên → trái ý. *Thiên Tướng nhập miếu mừng càng thêm mừng; Hung Tướng về nhà cũng chẳng cần lo.*
 2. **Chân Tam Quang** *(Nhật – Nguyệt – Tinh)* **& Chân Ngũ Tinh Ngũ Hành:**
 * Kinh gọi Nhật là Thiên Phiền *(Thái Dương)*, Nguyệt là Địa Phiền *(Thái Âm)*, còn Tinh lấy Ngũ Tinh theo Can ngày *(Can Giáp–Ất xem Mộc Tinh, Bính–Đinh xem Hỏa Tinh, hoặc phối Thủy Tinh và Mộc Tinh tùy Lục Thân)*. Hội đủ cả Nhật–Nguyệt–Tinh trong Khóa Truyền gọi là **Chân Tam Quang** — cát hay hung đều tăng lực gấp bội.
-* **Chân Ngũ Tinh** *(phối độ Nhị Thập Bát Tú)*: Dùng Thiên Bàn gia Địa Bàn xét tinh tú lưu hành *(ví dụ mùa Đông ngày Can Bính giờ Dần có Thái Dương tại Vĩ 3 độ, sao Lưu Kim gia lên Vĩ Hỏa hoặc Thất Hỏa là Kim bị Hỏa khắc → bất lợi thê tài; ngược lại gia lên Đê Thổ hoặc Vị Thổ là được Thổ sinh Kim → cầu tài cưới hỏi đều đắc lợi)*.
+* **Chân Ngũ Tinh** *(phối độ Nhị Thập Bát Tú)*: Dùng Thiên Bàn gia Địa Bàn xét tinh tú lưu hành *(ví dụ mùa Đông ngày Can Bính giờ Dần có Thái Dương tại Vĩ 3 độ, sao Lưu Kim gia lên Vĩ Hỏa hoặc Thất Hỏa là Kim bị Hỏa khắc → nếu hỏi cầu tài vẫn tất đắc, riêng hỏi việc vợ thì bệnh nguy; ngược lại gia lên Đê Thổ hoặc Vị Thổ là được Thổ sinh Kim → cầu tài cưới hỏi đều đắc lợi)*.
 
 ---
 
@@ -112,7 +112,7 @@ Khi Sơ Truyền phạm **Trùng Thần** *(tức Thiên Bàn và Địa Bàn đ
 | **Thiên Hậu tại Tý và Thái Thường tại Tiểu Cát** *(Mùi)* | Thiên Hậu tại Tý chỉ gốc Thận nam giới; Thái Thường tại Mùi vượng gây nôn nghẹn, suy gây gầy mòn. |
 
 * **Luật Cứu Sống Khi Trọng Bệnh:**
-* Sơ Truyền Trùng Thần sợ nhất **Khắc Khí** *(khắc Thần ở đất Trường Sinh của Nhật Can)* và **Bạch Hổ khắc Nhật**. Nếu Nhật Thượng hoặc Hành Niên chế phục được Bạch Hổ đúng thời thì hung hóa cát không chết; trái lại **Trùng Ngũ Hành + Nhật Thời đều Nhập Mộ + Tang Xa – Thù Quắc** *(Tỵ – Thân – Dậu)* + Tử Thần tụ cùng thì khó cứu.
+* Sơ Truyền Trùng Thần sợ nhất **Khắc Khí** *(khắc Thần ở đất Trường Sinh của Nhật Can)* và **Bạch Hổ khắc Nhật**. Nếu Nhật Thượng hoặc Hành Niên chế phục được Bạch Hổ đúng thời thì hung hóa cát không chết; trái lại **Trùng Ngũ Hành + Nhật Thời đều Nhập Mộ + Tang Xa – Tiêu Quắc** *(Tỵ – Thân – Dậu; xẻng – cuốc đào huyệt)* + Tử Thần tụ cùng thì khó cứu.
 
 ## II. Phép Tìm Thầy Thuốc & Chọn Cách Trị (*Cầu Y Phương Hướng Chương*)
 
@@ -142,7 +142,7 @@ Bộ **Chiếu Đảm Bí Quyết Tập** gom những cặp thơ lục – thấ
 | **Quý Nhân – Văn Thư – Kiện Tụng** | Truyền gồm cả Quý Nhân Ngày–Đêm + Thiên Đức lợi cầu kiến quan quý; Chu Tước lâm Tiểu Cát (*Phi Vọng*) có tin bay tới; Câu Trần vào Thiên Địa Ngục (*Ngục + La Võng*) tất bị giam cầm; Hổ đứt chân / Long gãy cành hao tài tổn sức. |
 | **Đoạt Tài – Ẩn Ám – Giao Duyên** | Huyền Vũ cùng Đạo Thần mất cắp; Thiên Hậu + Lục Hợp vào **Tư Môn (Mão Dậu)** dễ lộ chuyện tư tình; **Đạo nhập Thanh Long** trong tin vui có kẻ rình trộm; **Tử Thần trên Đức Thần** sửa mộ phần, **Sinh Khí trên Mộ** mua sửa nhà đất. |
 
-* **Khép phần** *Chiếu Đảm Bí Quyết*: *Quan Lược cầm hình tác quỷ thừa Hổ Câu Chu chủ tù câu tụng* — bốn lớp Dụng–Thần–Tướng–Cục đã nắm rõ thì một quẻ định xong việc thật chẳng sai.
+* **Khép phần** *Chiếu Đảm Bí Quyết*: *Quan Thược cầm hình tác quỷ thừa Hổ Câu Chu chủ tù câu tụng* — bốn lớp Dụng–Thần–Tướng–Cục đã nắm rõ thì một quẻ định xong việc thật chẳng sai.
 
 ---
 
@@ -300,4 +300,4 @@ Bước sang Quyển 4, *Lục Nhâm Đại Toàn* hội tụ đỉnh cao văn h
 * Gồm 4 tầng từ trên xuống: **Can** *(Khách)*→**Thần** *(Giữa)*→**Tướng** *(Nội)*→**Vị** *(Chủ/Đất)*!
 * *Can khắc Thần* người ngoài hại ta; *Thần khắc Can* ta tiến chức; *Vị khắc Can & Thần khắc Vị* bệnh tật quan tai; *Vị sinh Thần & Tướng sinh Can* cầu tài hỷ khánh; *Can khắc Thần Vị* đề phòng trộm cắp tài tán nhân ly; *Tướng khắc Can Phương* tổn vợ mất trâu ngựa!
 * **Tam Nguyên Suy Diễn Ngũ Hành Bốn Vị:** Thuần Kim đường sá chia ly; Thuần Mộc quan sự quấn thân; Thủy nhiều phá tán con nhỏ bệnh trĩ; Hỏa vượng giật mình hại phụ nữ; Thổ cô lập bất lợi bề trên.
-* *Gặp Tam Hình Lục Xung lại mang Đại Họa – Diệt Môn:* Hễ tháng Dương lấy 3 thần trước làm Đại Họa, 3 thần sau làm Diệt Môn; tháng Âm lấy 2 thần trước làm Diệt Môn, 2 thần sau làm Đại Họa *(tức Trực Bình – Thu trong Kiến Trừ)* — bốn vị cốt yếu **tương sinh làm cát, tránh hình chiến nhau là bí quyết vô song của Tam Tài Phú**.
+* *Gặp Tam Hình Lục Xung lại mang Đại Họa – Diệt Môn:* Hễ tháng Dương lấy 3 thần trước làm Đại Họa, 3 thần sau làm Diệt Môn; tháng Âm nguyên văn ghi lấy 2 thần trước làm Diệt Môn, 3 thần sau làm Đại Họa *(dị bản Trực Bình – Thu trong Kiến Trừ)* — bốn vị cốt yếu **tương sinh làm cát, tránh hình chiến nhau là bí quyết vô song của Tam Tài Phú**.
