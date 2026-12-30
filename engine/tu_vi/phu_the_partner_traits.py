@@ -457,7 +457,7 @@ LIEM_TRINH_TRAITS = {
         },
         {
             "category": "quan_hệ",
-            "warning": "Liêm Trinh Hóa Kỵ tại Phu Thê → CỰC KỲ BẤT LỢI (tình cảm tổn thương, có thể liên quan máu)",
+            "warning": "Liêm Trinh Hóa Kỵ tại Phu Thê — sách Trung Châu lưu ý dễ tổn thương tình cảm, cần giữ gìn sức khỏe và cách cư xử",
             "source": "Trung Châu Q2 §5.1.6 p521",
         },
     ],
