@@ -44,3 +44,23 @@ def test_dung_dieu_kien_sach_noi():
     assert ten(_la(xuong=0), "Giáp") == []
     assert ten(_la(cu=1, hoa=5), "Giáp") == ["cu_mon_hoa_kinh_da"]  # Cự Môn Sửu, Hỏa Tỵ (tam hợp), Kình Dậu (tam hợp)
     assert ten(_la(cu=1, hoa=2), "Giáp") == []
+
+
+def test_khong_lo_truong_noi_bo_hay_cau_tho_bao():
+    forbidden_keys = {"source_quote_hv", "source_quote_zh", "paradigm_alert", "raw_concern", "ceo_directive_2026_05_20", "trigger"}
+    forbidden_tokens = ("Iron Rule", "ENGINE KHÔNG SURFACE", "CEO duyệt", "tự vẫn", "nhi tử", "paradigm", "predict")
+    la_all = {
+        "menh_index": 0,
+        "palaces": [{"name": "Mệnh", "branch_index": 0}],
+        "chinh_tinh": {"Cự Môn": 1},
+        "phu_tinh": {"Văn Xương": 0, "Văn Khúc": 5, "Thiên Khốc": 0, "Thiên Hư": 0},
+        "sat_tinh": {"Hỏa Tinh": 5, "Kình Dương": 9, "Đà La": 7},
+        "dai_van": [{"branch_index": 4, "cycle_index": 3, "start_age": 25, "end_age": 34}],
+    }
+    ra = detect_safety_patterns(la_all, "Kỷ")
+    assert {p["id"] for p in ra} == {"dinh_tu_sinh_q4", "xuong_khuc_thin_tuat", "cu_mon_hoa_kinh_da"}
+    for item in ra:
+        assert not (forbidden_keys & set(item.keys())), item.keys()
+        blob = str(item)
+        for tok in forbidden_tokens:
+            assert tok not in blob, (item["id"], tok)

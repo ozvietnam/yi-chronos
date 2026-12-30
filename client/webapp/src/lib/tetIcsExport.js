@@ -2,6 +2,28 @@
 // Thuần trình duyệt (0 gọi máy chủ, 0 lưu dữ liệu cá nhân), quy đổi giờ Việt Nam UTC+07:00 chuẩn.
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const UTF8_ENCODER = new TextEncoder();
+
+export function foldIcsLine(line, maxOctets = 75) {
+  const s = String(line ?? "");
+  if (!s) return [""];
+  const out = [];
+  let current = "";
+  let currentBytes = 0;
+  for (const ch of s) {
+    const chBytes = UTF8_ENCODER.encode(ch).length;
+    if (current.length > 0 && currentBytes + chBytes > maxOctets) {
+      out.push(current);
+      current = ` ${ch}`;
+      currentBytes = 1 + chBytes;
+    } else {
+      current += ch;
+      currentBytes += chBytes;
+    }
+  }
+  out.push(current);
+  return out;
+}
 
 export function escapeIcsText(value) {
   return String(value ?? "")
@@ -118,8 +140,9 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
     });
   }
 
-  lines.push("END:VCALENDAR", "");
-  return lines.join("\r\n");
+  lines.push("END:VCALENDAR");
+  const folded = lines.flatMap((line) => foldIcsLine(line, 75));
+  return `${folded.join("\r\n")}\r\n`;
 }
 
 export function downloadTetDayIcs(tetResult) {

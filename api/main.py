@@ -2063,26 +2063,39 @@ class BatTuBaoMenhPDFRequest(BaseModel):
 @app.post("/api/bat-tu/bao-menh-pdf")
 def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
     """Báo Mệnh PDF — compose all luận giải vào 1 PDF artifact (Bookflow v2.0)."""
-    import traceback
-    from fastapi.responses import JSONResponse, Response
+    import logging
+    import re
+    from zoneinfo import ZoneInfoNotFoundError
+    from fastapi.responses import Response
+
+    from engine.bat_tu.bao_menh_pdf import generate_bao_menh_pdf
+
     try:
-        from engine.bat_tu.bao_menh_pdf import generate_bao_menh_pdf
         pdf_bytes = generate_bao_menh_pdf(
             birth_datetime_local=request.birth_datetime_local,
             timezone=request.timezone,
             gender=request.gender,
             current_age=request.current_age,
         )
-    except Exception as e:
-        return JSONResponse(
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Ngày giờ sinh hoặc tham số không hợp lệ.",
+        ) from exc
+    except Exception as exc:
+        logging.getLogger(__name__).exception("Lỗi tạo Báo Mệnh PDF")
+        raise HTTPException(
             status_code=500,
-            content={
-                "error": str(e),
-                "type": type(e).__name__,
-                "traceback": traceback.format_exc(limit=20),
-            },
-        )
-    safe_birth = request.birth_datetime_local.replace(":", "-").replace("T", "_")
+            detail="Không thể tạo báo cáo PDF lúc này.",
+        ) from exc
+    safe_birth = (
+        re.sub(
+            r"[^A-Za-z0-9._-]+",
+            "_",
+            request.birth_datetime_local.replace(":", "-").replace("T", "_"),
+        ).strip("._-")[:48]
+        or "la-so"
+    )
     filename = f"BaoMenh_{safe_birth}.pdf"
     return Response(
         content=pdf_bytes,
