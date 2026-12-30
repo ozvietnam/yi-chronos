@@ -39,12 +39,13 @@ Khi đi qua đường chạy thật (`engine/tu_vi/cross_school.py:127` gọi `s
 
 ---
 
-## 3. Quét toàn kho `data/restored_books/` cho lỗi OCR `"cung Phụ Thê"`
+## 3. Quét toàn kho `data/restored_books/` cho lỗi OCR `"cung Phụ Thê"` (không phân biệt hoa/thường)
 
-- Quét biểu thức `cung Phụ [Tt]hê` trên toàn bộ tệp `.md` trong `data/restored_books/` ghi nhận đúng **`6` lượt** ở **duy nhất `1` trang sách** thuộc `trung-chau-tu-vi-dau-so-2`:
-  - `data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md`: dòng `3`, `5`, `7` (`3` lượt)
-  - `data/restored_books/trung-chau-tu-vi-dau-so-2/content.md`: dòng `10130`, `10132`, `10134` (`3` lượt bản gộp tương ứng)
-- Không phát hiện thêm sách phục dựng nào khác mắc lỗi này; bản vá `engine/tu_vi/star_aliases.py` (PR `#391`) đã chặn nhận nhầm `phu_mau` ở tầng mã nguồn.
+- Quét biểu thức `cung\s+phụ\s+thê` (`re.I`) trên toàn bộ tệp `.md` trong `data/restored_books/` ghi nhận đúng **`10` dòng khớp (`12` lượt chuỗi)** ở **`3` đầu sách (`6` tệp = `3` trang rời + `3` bản gộp)**:
+  - `data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md`: dòng `3` (`2` lượt), `5`, `7` (`4` lượt) · `content.md`: dòng `10130` (`2` lượt), `10132`, `10134` (`4` lượt)
+  - `data/restored_books/tu-vi-ham-so/pages/p0042.md`: dòng `44` (`1` lượt) · `content.md`: dòng `1581` (`1` lượt)
+  - `data/restored_books/kinh-dich-va-he-nhi-phan/pages/p0637.md`: dòng `9` (`1` lượt) · `content.md`: dòng `19056` (`1` lượt)
+- Bản vá `engine/tu_vi/star_aliases.py` (PR `#391`) đã chặn nhận nhầm `phu_mau` ở tầng mã nguồn đối với `"cung Phụ Thê"`.
 
 ---
 

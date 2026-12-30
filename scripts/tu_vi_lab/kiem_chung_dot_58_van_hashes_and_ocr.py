@@ -96,24 +96,39 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
 
 
 def _scan_phu_the_ocr() -> dict:
-    pat = re.compile(r"cung Phụ [Tt]hê")
+    pat = re.compile(r"cung\s+phụ\s+thê", re.I)
     rb = ROOT / "data" / "restored_books"
     hits = []
+    total_occ = 0
+    page_occ = 0
+    content_occ = 0
     for fp in sorted(rb.rglob("*.md")):
+        rel = fp.relative_to(ROOT).as_posix()
         txt = fp.read_text(encoding="utf-8", errors="replace")
         for lineno, line in enumerate(txt.splitlines(), 1):
-            if pat.search(line):
+            found = pat.findall(line)
+            if found:
+                n = len(found)
+                total_occ += n
+                if "/pages/" in rel:
+                    page_occ += n
+                elif rel.endswith("/content.md"):
+                    content_occ += n
                 hits.append({
-                    "path": str(fp.relative_to(ROOT)),
+                    "path": rel,
                     "line": lineno,
+                    "occurrences": n,
                 })
     page_hits = [h for h in hits if "/pages/" in h["path"]]
     content_hits = [h for h in hits if h["path"].endswith("/content.md")]
     return {
-        "pattern": r"cung Phụ [Tt]hê",
+        "pattern": r"cung\s+phụ\s+thê (re.I)",
         "total_line_hits": len(hits),
-        "page_file_hits": len(page_hits),
-        "content_file_hits": len(content_hits),
+        "total_occurrences": total_occ,
+        "page_file_line_hits": len(page_hits),
+        "page_file_occurrences": page_occ,
+        "content_file_line_hits": len(content_hits),
+        "content_file_occurrences": content_occ,
         "files": sorted({h["path"] for h in hits}),
         "hits": hits,
     }
@@ -122,7 +137,7 @@ def _scan_phu_the_ocr() -> dict:
 def main() -> int:
     wdb_env = os.environ.get("YI_WIKI_DB")
     wdb = Path(wdb_env) if wdb_env else (ROOT / "data" / "yi_wiki" / "wiki.sqlite3")
-    van_tables = {}
+    van_tables: dict[str, dict] = {}
     if wdb.exists():
         conn = sqlite3.connect(f"file:{wdb}?mode=ro", uri=True)
         try:
@@ -131,7 +146,10 @@ def main() -> int:
         finally:
             conn.close()
     else:
-        print(f"SKIP wiki.sqlite3 check (not found: {wdb})", file=sys.stderr)
+        print(f"SKIP wiki.sqlite3 check (not found: {wdb}); preserving existing van_tables", file=sys.stderr)
+        if OUT_JSON.exists():
+            prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            van_tables = prev.get("van_tables", {})
 
     report = {
         "dot": 58,
@@ -142,8 +160,12 @@ def main() -> int:
     for rel, info in van_tables.items():
         print(f"{rel}: {info['found_in_wiki']}/{info['total_rows']} | raw_mismatch={info['raw_van_mismatch_count']} | runtime_mismatch={info['runtime_van_mismatch_count']} | fv={info['founder_verified_counts']}")
     ocr = report["ocr_cung_phu_the"]
-    print(f"OCR cung Phụ Thê: {ocr['total_line_hits']} hits across {ocr['files']}")
-    print(f"Wrote {OUT_JSON.relative_to(ROOT)}")
+    print(f"OCR cung Phụ Thê (re.I): {ocr['total_line_hits']} lines ({ocr['total_occurrences']} occ) across {len(ocr['files'])} files: {ocr['files']}")
+    try:
+        disp = OUT_JSON.relative_to(ROOT)
+    except ValueError:
+        disp = OUT_JSON
+    print(f"Wrote {disp}")
     return 0
 
 
