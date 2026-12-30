@@ -223,6 +223,7 @@ BOOK_TITLES = {
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 8 Chuyên Khảo (v1.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
+    "toan-thu-q4-phu-thi": "Tử Vi Đẩu Số Toàn Thư — Hợp Tuyển Phú Thi Quyển 4 (v1.0)",
 }
 
 # Categories — for grouping in UI
@@ -270,6 +271,7 @@ BOOK_CATEGORIES = {
     "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Đẩu Số",
     "chieu-dom-nhap-cot-q4": "Tử Vi Đẩu Số",
+    "toan-thu-q4-phu-thi": "Tử Vi Đẩu Số",
     "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Đẩu Số",
     "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Đẩu Số",
     "kinh-dich-tron-bo-ngo-tat-to": "Chu Dịch — Dự Đoán",
