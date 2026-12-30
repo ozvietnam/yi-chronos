@@ -332,3 +332,58 @@ it("tải phương vị đầu năm 2027 & gieo quẻ đầu xuân Mai Hoa, xóa
   await flush();
   expect(host.querySelector(".pt-tet-que")).toBeNull();
 });
+
+it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdown thô ở ghi chú phương vị", async () => {
+  await mountPanel();
+  const tabs = [...host.querySelectorAll("button.pt-tab")];
+  tabs.find((b) => b.textContent.includes("Tết 2027")).click();
+  await flush();
+
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    if (String(url).includes("/api/phong-thuy/tet-xuat-hanh")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          date: "2027-02-06",
+          lunar: { label: "01/01" },
+          can_chi: { day: "Mậu Thân", year: "Đinh Mùi" },
+          purpose_label_vi: "Xuất hành đầu xuân",
+          label_vi: "Rất tốt",
+          purpose_note_vi: "Ghi chú.",
+          truc: { ten: "Khai", hop: "Xuất hành" },
+          hoang_hac: { ten: "Thanh Long", is_hoang_dao: true },
+          flags_ky: [],
+          directions: { hy_than: "Tây Nam", tai_than: "Chính Đông" },
+          auspicious_hours: [{ branch: "Thìn", time_range: "07:00–08:59", than: "Thanh Long" }],
+          base_rate_note: "Giờ Hoàng Đạo 6/12 = 50%.",
+        }),
+      };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        status: "ok",
+        survey_year: 2027,
+        birth_year: 1990,
+        cung_phi: { label: "Khảm (Đông Tứ Mệnh)" },
+        cat_directions: ["Bắc"],
+        hung_directions: ["Tây"],
+        tet_day_date: "2027-02-06",
+        tet_day_directions: { hy_than: "Tây Nam", tai_than: "Chính Đông" },
+        direction_variant_note_vi: "Theo *Hiệp Kỷ Biện Phương Thư* và *Ngọc Hạp Ký*.",
+        phi_tinh: { van: 9, year_center_star: 9, thai_tue_palace: 2, tue_pha_palace: 8, tam_sat_palace: 7 },
+        epistemic_note: "Ghi chú.",
+      }),
+    };
+  }));
+
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  expect(host.querySelector(".pt-btn-tet-ics")?.textContent).toContain("Thêm vào lịch (.ics)");
+
+  host.querySelector(".pt-btn-tet-pv").click();
+  await flush();
+  expect(host.querySelector(".pt-tet-phongvi")?.textContent).not.toContain("*Hiệp Kỷ");
+  expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Hiệp Kỷ Biện Phương Thư");
+});

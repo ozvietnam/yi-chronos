@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "script": "scripts/tu_vi_lab/kiem_chung_dot_118.py",
+    "seed": 118,
+    "n_perm": 50000,
+    "bonferroni": {
+      "alpha_180_5": 0.01,
+      "alpha_k2_60": 0.000833,
+      "alpha_ap_150": 0.000333,
+      "alpha_repl_6": 0.008333
+    },
+    "runtime_sec": 10.34
+  },
+  "five_tables": {
+    "TT_Q2": {
+      "n_stars": 14,
+      "n_non_lum_stars": 12,
+      "n_cells": 161,
+      "exact_180": {
+        "match": 46,
+        "total": 66,
+        "pct": 69.7,
+        "p_free_rate": 2e-05,
+        "survives_bonf5": true
+      },
+      "k2_suu_mui": {
+        "match": 18,
+        "total": 57,
+        "pct": 31.58,
+        "p_cond_180_raw": 0.157177,
+        "p_cond_180_rate": 0.156917,
+        "survives_bonf60_rate": false
+      },
+      "k8_thin_tuat": {
+        "match": 15,
+        "total": 54,
+        "pct": 27.78,
+        "p_cond_180_rate": 0.392272,
+        "survives_bonf60_rate": false
+      },
+      "k2_excl_thin_tuat": {
+        "match": 8,
+        "total": 45,
+        "pct": 17.78,
+        "p_cond_180_5axes_rate": 0.293774,
+        "survives_bonf60_rate": false
+      },
+      "tu_mo_pair": {
+        "same": {
+          "match": 10,
+          "total": 21,
+          "pct": 47.62,
+          "p_cond_180_raw": 0.00144,
+          "p_cond_180_rate": 0.00058,
+          "survives_bonf150_rate": false
+        },
+        "flip": {
+          "match": 10,
+          "total": 21,
+          "pct": 47.62,
+          "p_cond_180_raw": 0.00132,
+          "p_cond_180_rate": 0.00052,
+          "survives_bonf150_rate": false
+        }
+      },
+      "liem_trinh_k2": "2/5"
+    },
+    "TT_Q3": {
+      "n_stars": 14,
+      "n_non_lum_stars": 12,
+      "n_cells": 130,
+      "exact_180": {
+        "match": 40,
+        "total": 52,
+        "pct": 76.92,
+        "p_free_rate": 2e-05,
+        "survives_bonf5": true
+      },
+      "k2_suu_mui": {
+        "match": 12,
+        "total": 33,
+        "pct": 36.36,
+        "p_cond_180_raw": 0.650007,
+        "p_cond_180_rate": 0.388672,
+        "survives_bonf60_rate": false,
+        "survives_repl6_rate": false
+      },
+      "k8_thin_tuat": {
+        "match": 16,
+        "total": 37,
+        "pct": 43.24,
+        "p_cond_180_rate": 0.135757,
+        "survives_bonf60_rate": false
+      },
+      "k2_excl_thin_tuat": {
+        "match": 6,
+        "total": 26,
+        "pct": 23.08,
+        "p_cond_180_5axes_rate": 0.293094,
+        "survives_bonf60_rate": false
+      },
+      "tu_mo_pair": {
+        "same": {
+          "match": 8,
+          "total": 15,
+          "pct": 53.33,
+          "p_cond_180_raw": 0.01026,
+          "p_cond_180_rate": 0.00974,
+          "survives_bonf150_rate": false,
+          "survives_repl6_rate": false
+        },
+        "flip": {
+          "match": 8,
+          "total": 15,
+          "pct": 53.33,
+          "p_cond_180_raw": 0.01024,
+          "p_cond_180_rate": 0.00964,
+          "survives_bonf150_rate": false,
+          "survives_repl6_rate": false
+        }
+      },
+      "liem_trinh_k2": "1/1"
+    },
+    "TC": {
+      "n_stars": 14,
+      "n_non_lum_stars": 12,
+      "n_cells": 168,
+      "exact_180": {
+        "match": 44,
+        "total": 72,
+        "pct": 61.11,
+        "p_free_rate": 2e-05,
+        "survives_bonf5": true
+      },
+      "k2_suu_mui": {
+        "match": 14,
+        "total": 60,
+        "pct": 23.33,
+        "p_cond_180_raw": 0.676266,
+        "p_cond_180_rate": 0.676266,
+        "survives_bonf60_rate": false
+      },
+      "k8_thin_tuat": {
+        "match": 15,
+        "total": 60,
+        "pct": 25.0,
+        "p_cond_180_rate": 0.554169,
+        "survives_bonf60_rate": false
+      },
+      "k2_excl_thin_tuat": {
+        "match": 6,
+        "total": 48,
+        "pct": 12.5,
+        "p_cond_180_5axes_rate": 0.735745,
+        "survives_bonf60_rate": false
+      },
+      "tu_mo_pair": {
+        "same": {
+          "match": 12,
+          "total": 24,
+          "pct": 50.0,
+          "p_cond_180_raw": 0.00026,
+          "p_cond_180_rate": 0.00026,
+          "survives_bonf150_rate": true
+        },
+        "flip": {
+          "match": 13,
+          "total": 24,
+          "pct": 54.17,
+          "p_cond_180_raw": 0.0001,
+          "p_cond_180_rate": 0.0001,
+          "survives_bonf150_rate": true
+        }
+      },
+      "liem_trinh_k2": "1/5"
+    },
+    "TB": {
+      "n_stars": 14,
+      "n_non_lum_stars": 12,
+      "n_cells": 168,
+      "exact_180": {
+        "match": 61,
+        "total": 72,
+        "pct": 84.72,
+        "p_free_rate": 2e-05,
+        "survives_bonf5": true
+      },
+      "k2_suu_mui": {
+        "match": 32,
+        "total": 60,
+        "pct": 53.33,
+        "p_cond_180_raw": 0.00028,
+        "p_cond_180_rate": 0.00028,
+        "survives_bonf60_rate": true
+      },
+      "k8_thin_tuat": {
+        "match": 31,
+        "total": 60,
+        "pct": 51.67,
+        "p_cond_180_rate": 0.00068,
+        "survives_bonf60_rate": true
+      },
+      "k2_excl_thin_tuat": {
+        "match": 20,
+        "total": 48,
+        "pct": 41.67,
+        "p_cond_180_5axes_rate": 0.00052,
+        "survives_bonf60_rate": true
+      },
+      "tu_mo_pair": {
+        "same": {
+          "match": 6,
+          "total": 24,
+          "pct": 25.0,
+          "p_cond_180_raw": 0.244835,
+          "p_cond_180_rate": 0.244835,
+          "survives_bonf150_rate": false
+        },
+        "flip": {
+          "match": 6,
+          "total": 24,
+          "pct": 25.0,
+          "p_cond_180_raw": 0.245095,
+          "p_cond_180_rate": 0.245095,
+          "survives_bonf150_rate": false
+        }
+      },
+      "liem_trinh_k2": "5/5"
+    },
+    "LGCT": {
+      "n_stars": 13,
+      "n_non_lum_stars": 11,
+      "n_cells": 147,
+      "exact_180": {
+        "match": 55,
+        "total": 66,
+        "pct": 83.33,
+        "p_free_rate": 2e-05,
+        "survives_bonf5": true
+      },
+      "k2_suu_mui": {
+        "match": 29,
+        "total": 55,
+        "pct": 52.73,
+        "p_cond_180_raw": 0.00034,
+        "p_cond_180_rate": 0.00034,
+        "survives_bonf60_rate": true,
+        "survives_repl6_rate": true
+      },
+      "k8_thin_tuat": {
+        "match": 28,
+        "total": 55,
+        "pct": 50.91,
+        "p_cond_180_rate": 0.00096,
+        "survives_bonf60_rate": false
+      },
+      "k2_excl_thin_tuat": {
+        "match": 18,
+        "total": 44,
+        "pct": 40.91,
+        "p_cond_180_5axes_rate": 0.0016,
+        "survives_bonf60_rate": false
+      },
+      "tu_mo_pair": {
+        "same": {
+          "match": 4,
+          "total": 22,
+          "pct": 18.18,
+          "p_cond_180_raw": 0.49803,
+          "p_cond_180_rate": 0.49803,
+          "survives_bonf150_rate": false,
+          "survives_repl6_rate": false
+        },
+        "flip": {
+          "match": 4,
+          "total": 22,
+          "pct": 18.18,
+          "p_cond_180_raw": 0.49943,
+          "p_cond_180_rate": 0.49943,
+          "survives_bonf150_rate": false,
+          "survives_repl6_rate": false
+        }
+      },
+      "liem_trinh_k2": "5/5"
+    }
+  },
+  "aux_tan_bien_46": {
+    "n_aux_stars": 11,
+    "total_cells": 46,
+    "sym_180_stars": 8,
+    "sym_180_cells": 36,
+    "sym_180_cell_pct": 78.26,
+    "stars": {
+      "Bạch Hổ": {
+        "count": 4,
+        "branches": [
+          "Dần",
+          "Thân",
+          "Mão",
+          "Dậu"
+        ],
+        "sym_180": true,
+        "pattern": "Đông–Tây (Dần/Mão–Thân/Dậu)"
+      },
+      "Hóa Kỵ": {
+        "count": 4,
+        "branches": [
+          "Thìn",
+          "Tuất",
+          "Sửu",
+          "Mùi"
+        ],
+        "sym_180": true,
+        "pattern": "Tứ Mộ (4 cung Thổ)"
+      },
+      "Hỏa Tinh": {
+        "count": 5,
+        "branches": [
+          "Dần",
+          "Mão",
+          "Thìn",
+          "Tỵ",
+          "Ngọ"
+        ],
+        "sym_180": false,
+        "pattern": "Bất đối xứng 180°"
+      },
+      "Thiên Hình": {
+        "count": 4,
+        "branches": [
+          "Dần",
+          "Thân",
+          "Mão",
+          "Dậu"
+        ],
+        "sym_180": true,
+        "pattern": "Đông–Tây (Dần/Mão–Thân/Dậu)"
+      },
+      "Thiên Khốc": {
+        "count": 6,
+        "branches": [
+          "Tý",
+          "Ngọ",
+          "Mão",
+          "Dậu",
+          "Sửu",
+          "Mùi"
+        ],
+        "sym_180": true,
+        "pattern": "Đối xứng 6 cung (Tý–Ngọ/Mão–Dậu/Sửu–Mùi)"
+      },
+      "Thiên Mã": {
+        "count": 2,
+        "branches": [
+          "Tỵ",
+          "Dần"
+        ],
+        "sym_180": false,
+        "pattern": "Bất đối xứng 180°"
+      },
+      "Thiên Riêu": {
+        "count": 3,
+        "branches": [
+          "Dần",
+          "Mão",
+          "Tuất"
+        ],
+        "sym_180": false,
+        "pattern": "Bất đối xứng 180°"
+      },
+      "Văn Khúc": {
+        "count": 6,
+        "branches": [
+          "Thìn",
+          "Tuất",
+          "Sửu",
+          "Mùi",
+          "Tỵ",
+          "Hợi"
+        ],
+        "sym_180": true,
+        "pattern": "Tứ Mộ + Tỵ/Hợi"
+      },
+      "Đà La": {
+        "count": 4,
+        "branches": [
+          "Thìn",
+          "Tuất",
+          "Sửu",
+          "Mùi"
+        ],
+        "sym_180": true,
+        "pattern": "Tứ Mộ (4 cung Thổ)"
+      },
+      "Đại Hao": {
+        "count": 4,
+        "branches": [
+          "Dần",
+          "Thân",
+          "Mão",
+          "Dậu"
+        ],
+        "sym_180": true,
+        "pattern": "Đông–Tây (Dần/Mão–Thân/Dậu)"
+      },
+      "Địa Kiếp": {
+        "count": 4,
+        "branches": [
+          "Dần",
+          "Thân",
+          "Tỵ",
+          "Hợi"
+        ],
+        "sym_180": true,
+        "pattern": "Tứ Sinh"
+      }
+    }
+  }
+}

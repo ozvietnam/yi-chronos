@@ -270,7 +270,7 @@ WIKI = {
 
     # Note Đàm Liên về Cửu tinh
     "cuu_tinh_note_dam_lien": {
-        "warning": "Đàm Liên thẳng thắn: 'Các sách bói toán có những cách nói KHÔNG ĐỒNG NHẤT với nhau về ý nghĩa lành dữ của 9 sao, cũng như xuất hiện nhiều mâu thuẫn.' (page 42)",
+        "warning": "Đàm Liên thẳng thắn: 'Các sách bói toán có những cách nói KHÔNG ĐỒNG NHẤT với nhau về ý nghĩa lành dữ của 9 sao, cũng như xuất hiện nhiều mâu thuẫn.' (trang 42)",
         "stance": "Bản đọc giữ trung thành theo sách Đàm Liên đã chọn làm nguồn gốc. Các trường phái khác có thể ghi khác cho Thiên Anh / Thiên Trụ.",
     },
 
@@ -551,21 +551,21 @@ WIKI = {
 
     # ─── Trí Nhuận (Đàm Liên pages 59-60) — explain method 'zhirun' trong kinqimen ───
     "tri_nhuan_chabu": {
-        "overview": "Khi Phù Đầu cách tiết khí > 9 ngày → cần 'Trí Nhuận' để chỉnh. Đây là 2 methods chính trong kinqimen.",
+        "overview": "Khi Phù Đầu cách tiết khí > 9 ngày thì cần 'Trí Nhuận' để chỉnh. Đây là hai phép lập cục chính trong Kỳ Môn Độn Giáp.",
         "chabu_拆補": {
-            "name_vn": "Chabu — Tách bổ",
-            "rule": "Mặc định. Mỗi 5 ngày 1 nguyên, không insert ngày bổ sung. Phù hợp khi Phù Đầu cách tiết khí < 9 ngày.",
+            "name_vn": "Tách Bổ (拆補)",
+            "rule": "Mặc định. Mỗi 5 ngày 1 nguyên, không chèn ngày bổ sung. Phù hợp khi Phù Đầu cách tiết khí < 9 ngày.",
             "library_value": "method='chabu' trong kinqimen (default)",
         },
         "zhirun_置閏": {
-            "name_vn": "Zhirun — Trí Nhuận (Đặt nhuận)",
-            "rule": "Khi Phù Đầu cách tiết khí > 9 ngày, insert 15 ngày trùng lặp (lặp Thượng/Trung/Hạ Nguyên). Siêu Thần → Tiếp Khí.",
+            "name_vn": "Trí Nhuận (置閏 — Đặt nhuận)",
+            "rule": "Khi Phù Đầu cách tiết khí > 9 ngày, lặp lại 15 ngày (lặp Thượng/Trung/Hạ Nguyên). Siêu Thần → Tiếp Khí.",
             "library_value": "method='zhirun' trong kinqimen",
         },
-        "implication": "User chọn 'Zhirun 置閏' trong dropdown UI khi muốn theo phương pháp lịch nhuận (cận đại hơn). Mặc định 'Chabu' cho đơn giản.",
+        "implication": "Người đọc chọn 'Trí Nhuận (Đặt nhuận)' trong danh sách chọn khi muốn theo phép lịch nhuận (cận đại hơn). Mặc định 'Tách Bổ' cho gọn.",
     },
 
-    # ─── Sách reference em đọc trong YI-CHRONOS ───
+    # ─── Sách tham khảo chính trong YI-Chronos ───
     "source_book": {
         "title": "Kỳ Môn Độn Giáp",
         "subtitle": "Tìm hiểu văn hóa phương Đông",
@@ -573,8 +573,8 @@ WIKI = {
         "publisher": "Nhà xuất bản Thời Đại",
         "pages": 367,
         "language": "Việt văn (biên soạn từ cổ thư Trung Hoa)",
-        "year": "~2010 (PDF scan 2011)",
-        "restoration_status": "Sample OCR 20 pages (cover + lời nói đầu + Chương I)",
+        "year": "~2010",
+        "restoration_status": "Đối chiếu 20 trang mẫu (bìa, lời nói đầu và Chương I)",
         "restoration_path": "data/yi_restored/ky-mon-don-giap-dam-lien/",
         "key_quote_1": "KMĐG là sự kết hợp dung hoà sâu sắc giữa đa tư duy, cái lập thể và sự vận động, giữa thời gian, không gian và những con số.",
         "key_quote_2": "Các phương vị trong KMĐG không phải là tuyệt đối mà chỉ là tương đối.",

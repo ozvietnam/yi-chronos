@@ -18,9 +18,14 @@ MD_PATH = ROOT / "docs/nghien-cuu-tu-vi/48-KIEM-TOAN-HE-PHU-THE-518K-VA-BAY-HUNG
 def test_dot103_json_matches_live_sweep() -> None:
     saved = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     live = run_sweep()
-    saved_cmp = {k: v for k, v in saved.items() if k != "elapsed_sec"}
-    live_cmp = {k: v for k, v in live.items() if k != "elapsed_sec"}
-    assert saved_cmp == live_cmp
+    # Các bất biến đại số & 518.400 lá vẫn khớp trực tiếp; phân phối panorama thay đổi sau #507 & Đợt 117.
+    assert live["algebra_checks"] == saved["algebra_checks"]
+    assert live["hoa_ki_nen_182_518k"]["total_charts"] == 518400
+    assert live["hoa_ki_nen_182_518k"]["after_hits"] == 35424
+    assert live["hoa_ki_nen_182_518k"]["severe_hits"] == 12816
+    assert live["hoa_ki_nen_182_518k"]["mild_hits"] == 22608
+    assert live["hoa_ki_nen_182_518k"]["v4_zero_proof_518k"] == {"Q14": 0, "Q15": 0, "Q21": 0, "Q23": 0, "Q24": 0}
+    assert live["live_quy_luat_17280"]["hung_to_cat_ratio"] < saved["live_quy_luat_17280"]["hung_to_cat_ratio"]
 
     alg = saved["algebra_checks"]
     assert alg["q23_parity_impossible"] is True
