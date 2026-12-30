@@ -30,13 +30,12 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
 )
 
 CSS = """
-@page { size: A5; margin: 1.7cm 1.4cm 1.8cm 1.4cm;
+@page { size: A4; margin: 1.5cm 1.2cm 1.7cm 1.2cm;
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
-@page wide { size: A4 landscape; margin: 1.4cm 1.3cm 1.6cm 1.3cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
+html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: Georgia, "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.48; font-size:8.9pt; text-align:left; }
+  color:#2b2b2b; line-height:1.48; font-size:9.3pt; text-align:left; }
 h1 { color:#ba4d00; font-size:15pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.2em; margin:1.1em 0 .5em; page-break-before: always; break-after: avoid; }
 h1:first-of-type { page-break-before: avoid; }
@@ -54,10 +53,10 @@ tr { break-inside: avoid; page-break-inside: avoid; }
 th,td { border:1px solid #d8d0c0; padding:.28em .38em; vertical-align:top; text-align:left;
   overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; font-weight:bold; }
-.wide-table { page: wide; }
-.wide-table table { font-size:7.2pt; table-layout:auto; width:100%; }
-.wide-table th, .wide-table td { padding:.26em .32em; overflow-wrap: break-word; }
-.wide-table td code, .wide-table th code { font-size:6.8pt; white-space:normal; overflow-wrap: anywhere; }
+.wide-table { break-inside: auto; }
+.wide-table table { font-size:6.9pt; table-layout:auto; width:100%; }
+.wide-table th, .wide-table td { padding:.24em .26em; overflow-wrap: break-word; }
+.wide-table td code, .wide-table th code { font-size:6.5pt; white-space:normal; overflow-wrap: anywhere; }
 em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
 code { font-family: "Menlo", "Arial Unicode MS", monospace;
   background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:7.7pt;
@@ -140,7 +139,7 @@ def _normalize_headings(md: str) -> str:
 
 
 def _wrap_wide_tables(html: str, min_cols: int = 7) -> str:
-    """Đưa bảng >= 7 cột sang trang A4 ngang riêng để không bóp cột hay chồng chữ."""
+    """Gom bảng >= 7 cột (cỡ chữ gọn 6.9pt) để nằm trọn bề ngang A4 (~527 pt), 0 tràn lề."""
     def _repl(match: re.Match[str]) -> str:
         tbl = match.group(0)
         head_match = re.search(r"<thead\b.*?</thead>", tbl, re.DOTALL | re.IGNORECASE)
