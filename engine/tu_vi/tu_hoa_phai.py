@@ -1,7 +1,8 @@
 """Bảng Tứ Hóa theo phái.
 
 Sáu can Giáp, Ất, Bính, Đinh, Kỷ, Quý: mọi sách trong thư viện chép như nhau. Ba can Mậu, Canh, Nhâm thì các
-phái chép khác nhau thật («Trung Châu Tử Vi Đẩu Số» quyển 1, trang in 70–71, nói rõ điều này). Tệp này chỉ ghi
+phái chép khác nhau thật («Trung Châu Tử Vi Đẩu Số» quyển 1, trang in 70–71, nói rõ điều này); riêng can Tân có
+3 cách chép lẻ nghi in sai trong 4/20 bản đối chiếu (5 phái trên máy đều giữ chung một dòng Tân). Tệp này chỉ ghi
 CHỖ KHÁC so với bảng mặc định `an_sao.TU_HOA_TABLE`; test buộc từng ô phải có trong sách nêu ở `nguon`
 (`data/tu_dien_co_nguon/tu_hoa_theo_sach.json`, bản đọc: docs/design/TU-HOA-THEO-SACH.md).
 

@@ -116,14 +116,14 @@ class LuanDieuVanRequest(BaseModel):
 
 @router.post("/luan-dieu-van")
 def thiet_ban_luan_dieu_van(req: LuanDieuVanRequest, request: Request) -> dict:
-    """Sage `thiet_ban` DỊCH điều văn cổ văn Hán → Việt + LỜI BÌNH (Hermes quản lý sage).
+    """Dịch điều văn cổ văn Hán → Việt + lời bình theo lối đọc đồng dạng.
 
-    Điều văn cố định → CACHE theo số điều (dịch 1 lần, lần sau instant). Gate đăng-nhập
-    (chặn anon đốt LLM; bản dịch là tài nguyên CHUNG, cache xong mọi người hưởng).
-    Paradigm Iron #6/#8: dịch trung thực + bình đọc-đồng-dạng, KHÔNG predict cát/hung."""
+    Điều văn cố định → lưu sẵn theo số điều (dịch 1 lần, lần sau trả ngay). Cần đăng nhập
+    (bản dịch là tài nguyên dùng chung, lưu xong mọi người cùng đọc).
+    Nguyên tắc: dịch trung thực + bình đọc đồng dạng, không đoán cát/hung."""
     from api.auth import get_current_user
     if not get_current_user(request):
-        raise HTTPException(status_code=401, detail="Cần đăng nhập để sage dịch điều văn.")
+        raise HTTPException(status_code=401, detail="Cần đăng nhập để dịch điều văn.")
     from engine.thiet_ban.luan_dieu_van import luan_dieu_van
     items = [{"so": it.so, "zh": it.zh, "ngu_canh": it.ngu_canh} for it in req.items]
     try:
