@@ -54384,6 +54384,240 @@
         "tu_vi"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "龔",
+      "simplifiedChar": "龚",
+      "hanViet": "cung",
+      "lucThu": "HINH_THANH",
+      "radical": "龍",
+      "etymologySource": "Khang Hi Tự Điển (龍部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Dâng hiến, kính cẩn (đọc cung); cũng là họ cổ thường gặp trong sử ký.",
+      "eraOrSchoolShifts": [
+        "Hán thư / cổ tịch Tử Vi: họ Cung (Cung Toại trong cặp điển cố Cung – Hoàng)."
+      ],
+      "modernFalseFriendVi": "Giản thể viết 龚; không nhầm với 宮 (cung điện) hay 弓 (cây cung).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "魯",
+      "simplifiedChar": "鲁",
+      "hanViet": "lỗ",
+      "lucThu": "HINH_THANH",
+      "radical": "魚",
+      "etymologySource": "Khang Hi Tự Điển (魚部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Lời lẽ chất phác hoặc chậm rãi (từ bộ 魚 kèm thanh 白); tên nước cổ Lỗ và họ Lỗ.",
+      "eraOrSchoolShifts": [
+        "Tử Vi điển cố: họ Lỗ trong nhân vật Lỗ Cung thời Đông Hán."
+      ],
+      "modernFalseFriendVi": "Giản thể viết 鲁; trong cổ văn không nhất thiết mang nghĩa thô lỗ nặng nề.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "霸",
+      "simplifiedChar": "霸",
+      "hanViet": "bá",
+      "lucThu": "HINH_THANH",
+      "radical": "雨",
+      "etymologySource": "Khang Hi Tự Điển (雨部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Gốc chỉ phần ánh trăng mới ló (phách), về sau mở rộng chỉ quyền uy bá chủ hoặc họ Bá.",
+      "eraOrSchoolShifts": [
+        "Cổ tịch Tử Vi: tên quan lại thời Hán Hoàng Bá (trong cặp Cung – Hoàng)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 霸; đừng chỉ hiểu theo nghĩa bá đạo ngày nay.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "鳴",
+      "simplifiedChar": "鸣",
+      "hanViet": "minh",
+      "lucThu": "HOI_Y",
+      "radical": "鳥",
+      "etymologySource": "Khang Hi Tự Điển (鳥部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Hợp 口 (miệng) và 鳥 (chim): chim hót, gà gáy, âm vang phát ra.",
+      "eraOrSchoolShifts": [
+        "Quyển 4 Tử Vi (Định thời khắc lệ): 'kê minh Sửu' — gà gáy là dấu giờ Sửu."
+      ],
+      "modernFalseFriendVi": "Giản thể viết 鸣; phân biệt với 明 (sáng sủa) cùng âm Hán Việt minh.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "仄",
+      "simplifiedChar": "仄",
+      "hanViet": "trắc",
+      "lucThu": "HOI_Y",
+      "radical": "人",
+      "etymologySource": "Khang Hi Tự Điển (人部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Hợp 厂 (vách núi) và 人 (người): nghiêng lệch, xế bóng, chật hẹp.",
+      "eraOrSchoolShifts": [
+        "Quyển 4 Tử Vi (Định thời khắc lệ): 'nhật trắc' — mặt trời xế về chiều (giờ Mùi)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 仄; trong thi luật chỉ thanh trắc, trong lịch pháp chỉ bóng nắng xế.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "着",
+      "simplifiedChar": "着",
+      "hanViet": "trước",
+      "lucThu": "HINH_THANH",
+      "radical": "目",
+      "etymologySource": "Khang Hi Tự Điển (目部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Biến thể thông dụng của 著: mặc áo, khoác vào, bám dính hoặc đạt tới.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q1: 'y phi trước tử' — khoác áo đỏ áo tía (dấu hiệu quan chức cổ)."
+      ],
+      "modernFalseFriendVi": "Tách riêng khỏi mục 著 (trứ, tác phẩm); khi đọc phú cổ cần xét đúng nghĩa mặc hoặc gặp.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "押",
+      "simplifiedChar": "押",
+      "hanViet": "áp",
+      "lucThu": "HINH_THANH",
+      "radical": "手",
+      "etymologySource": "Khang Hi Tự Điển (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Dùng tay (扌) giữ kèm thanh 甲: ấn giữ, áp giải, ký tên đóng dấu hoặc cầm cố.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q1: thành ngữ 'lộ thượng áp thi' — câu phú cổ cảnh báo hiểm họa đường xa."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 押; không nhầm với 壓 (áp lực, đè nén).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "拿",
+      "simplifiedChar": "拿",
+      "hanViet": "nã",
+      "lucThu": "HOI_Y",
+      "radical": "手",
+      "etymologySource": "Khang Hi Tự Điển (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Hợp 合 (khép lại) và 手 (tay): chắp tay nắm lấy, bắt giữ.",
+      "eraOrSchoolShifts": [
+        "Dị bản Toàn Thư: 'dĩ thân nã suy chi' thường là lỗi in/chép nhầm của 'dĩ thân mệnh suy chi' (以身命推之)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 拿; gặp trong sách cổ Tử Vi nên đối chiếu với chữ 命 (mệnh).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "杳",
+      "simplifiedChar": "杳",
+      "hanViet": "yểu",
+      "lucThu": "HOI_Y",
+      "radical": "木",
+      "etymologySource": "Khang Hi Tự Điển (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Mặt trời (日) lặn khuất dưới cây (木): tối mờ, sâu thẳm, xa xăm khó thấy.",
+      "eraOrSchoolShifts": [
+        "Quyển 4 Tử Vi (Định thời khắc lệ): 'mùi nhật trắc yểu' — bóng chiều xế mờ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 杳; đừng nhầm với 查 (tra xét — 木 trên, 且 dưới, còn 杳 là 木 trên, 日 dưới).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "隅",
+      "simplifiedChar": "隅",
+      "hanViet": "ngung",
+      "lucThu": "HINH_THANH",
+      "radical": "阜",
+      "etymologySource": "Khang Hi Tự Điển (阜部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Gò đất/núi (阝) kèm thanh 禺: góc núi, góc khuất hoặc khoảng giữa hai hướng.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp cổ & Quyển 4 Tử Vi: 'ngung trung' — khoảng trước giữa trưa (giờ Tỵ)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 隅; không dịch máy thành góc phòng trong thuật ngữ thời khắc.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "昳",
+      "simplifiedChar": "昳",
+      "hanViet": "điệt",
+      "lucThu": "HINH_THANH",
+      "radical": "日",
+      "etymologySource": "Khang Hi Tự Điển (日部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Mặt trời (日) nghiêng lệch kèm thanh 失: nắng xế về phía tây sau chính ngọ.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp cổ & Quyển 4 Tử Vi: 'nhật điệt' — chỉ giờ Mùi (13:00–15:00)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 昳; ít gặp ngoài văn bản thời khắc cổ đại.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "講",
+      "simplifiedChar": "讲",
+      "hanViet": "giảng",
+      "lucThu": "HINH_THANH",
+      "radical": "言",
+      "etymologySource": "Khang Hi Tự Điển (言部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Lời nói (言) kèm thanh 冓: bàn bạc rõ ràng, giảng giải nghĩa lý, hòa giải.",
+      "eraOrSchoolShifts": [
+        "Thư mục Tử Vi: dùng trong nhan đề 'Trung Châu phái thâm tạo giảng nghĩa'."
+      ],
+      "modernFalseFriendVi": "Giản thể viết 讲; trong cổ văn không chỉ có nghĩa giảng bài trên lớp.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "躬",
+      "simplifiedChar": "躬",
+      "hanViet": "cung",
+      "lucThu": "HINH_THANH",
+      "radical": "身",
+      "etymologySource": "Khang Hi Tự Điển (身部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Thân thể (身) kèm thanh 呂 (về sau viết 身 và 弓): tự thân, chính mình, cúi mình.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'định vô cung' — câu phú cổ diễn tả sự vất vả, khó giữ thân an nhàn."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 躬; tránh nhầm với 宮 (cung vị) hay 龔 (họ Cung).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     }
   ]
 }
