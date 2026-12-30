@@ -28,8 +28,14 @@ FORBIDDEN_SHINJITAI_ONLY = frozenset({
 })
 JARGON_RE = re.compile(r"\b(AST|JSON|API|PR\s*#|ADR-\d+|strata12|pack_|card-|pytest|git|commit|merge|deploy)\b", re.I)
 GLUED_CJK_RE = re.compile(r"[a-zA-ZÀ-ỹ][\u4e00-\u9fff]|[\u4e00-\u9fff][a-zA-ZÀ-ỹ]")
-# 7 cặp Phồn thể hợp nhất 2-vào-1 khi giản thể hóa (không có mục chữ đơn giản thể riêng)
-KNOWN_SIMP_MANY_TO_ONE = frozenset({"并", "汇", "湿", "阁", "冲", "历", "复"})
+# 18 cặp Phồn thể hợp nhất 2-vào-1 khi giản thể hóa (không có mục chữ đơn giản thể riêng):
+# 7 cặp ban đầu (Đợt 12) + 11 cặp bổ sung Đợt 24 (4 đồng âm: 須/鬚→须, 發/髮→发, 獲/穫→获, 術/朮→术;
+# 7 dị thể khắc gỗ: 儘/盡→尽, 缽/鉢→钵, 饑/飢→饥, 襍/雜→杂, 衆/眾→众, 綉/繡→绣, 鷄/雞→鸡)
+KNOWN_SIMP_MANY_TO_ONE = frozenset({
+    "并", "汇", "湿", "阁", "冲", "历", "复",
+    "须", "发", "获", "术",
+    "尽", "钵", "饥", "杂", "众", "绣", "鸡",
+})
 V01_SHUOWEN_RADS = frozenset({"一", "丄", "示", "王", "玉", "氣", "艸"})
 POST_HAN_OR_KH = frozenset({"鋅", "鋁", "鉑", "崗", "璃", "瑪", "瑙", "琵", "琶", "琉", "珀", "瑚", "壬", "午", "亥", "卯"})
 
