@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from engine.bat_tu.compatibility import NAP_AM_MAP  # noqa: E402
 from engine.tu_vi.an_sao import (  # noqa: E402
     TU_HOA_TABLE,
     cuc_so,
@@ -66,14 +67,14 @@ def _load_3_brightness_tables() -> dict[str, dict[tuple[str, int], str]]:
     return tables
 
 
-def _classify_hoa_ky_goc(star: str, branch_idx: int, cuc: int, table: dict[tuple[str, int], str]) -> str:
+def _classify_hoa_ky_goc(star: str, branch_idx: int, nap_am_hanh: str, table: dict[tuple[str, int], str]) -> str:
     br = BRANCHES[branch_idx]
     if br in CHO_SANG.get(star, ()):
         return "nhe_cho_sang"
     lvl = table.get((star, branch_idx))
     if star in CHO_SANG and lvl in ("hãm", "ham"):
         return "nang_ham"
-    if star == "Liêm Trinh" and br == "Hợi" and CUC_TO_HANH[cuc] == "Thủy":
+    if star == "Liêm Trinh" and br == "Hợi" and nap_am_hanh == "Thủy":
         return "nhe_liem_hoi_thuy"
     return "none"
 
@@ -140,6 +141,10 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
     goc_flip_tb_vs_tt = 0
     goc_flip_tb_vs_tc = 0
     goc_flip_details_tb_vs_tt: Counter[str] = Counter()
+    cuc_eq_nap_am = 0
+    liem_hoi_nap_am_thuy = 0
+    liem_hoi_cuc_thuy = 0
+    liem_hoi_both_thuy = 0
 
     # o_van_han: 518.400 charts × 10 year stems (mỗi lá số gặp 10 can lưu niên)
     van_mieu_by_table: dict[str, int] = {t: 0 for t in tables}
@@ -151,18 +156,23 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
         if len(set(vals.values())) > 1:
             ky_diff_across_schools[st] = vals
 
-    # Cross-check live hoa_ky.o_la_goc and o_van_han on 60 Hoa Giáp × 2 = 120 samples
+    # Cross-check live hoa_ky.o_la_goc and o_van_han (96 chính tinh + 24 Kỷ/Tân phụ tinh trả None)
     cross_mismatches = 0
     cross_total = 0
+    cross_chinh = 0
+    cross_phu_none = 0
 
     for ys, _yb in hoa_giap:
         ky_star = TU_HOA_TABLE[ys]["Kỵ"]
+        nap_am_hanh = NAP_AM_MAP[(ys, _yb)].capitalize()
         cuc_by_menh = [cuc_so(ys, BRANCHES[mi]) for mi in range(12)]
         tv_by_menh_day = [[tu_vi_position(cuc_by_menh[mi], d) for d in range(1, 31)] for mi in range(12)]
 
         for _, _, menh_i, than_i in mh_pairs:
             than_pal_name = THAN_CU_NAMES[(than_i - menh_i) % 12]
             cuc = cuc_by_menh[menh_i]
+            if CUC_TO_HANH[cuc] == nap_am_hanh:
+                cuc_eq_nap_am += 60  # 30 days × 2 genders
             tv_list = tv_by_menh_day[menh_i]
             w = 2  # nam + nữ
             for d_i, tv in enumerate(tv_list, 1):
@@ -174,9 +184,16 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
 
                 if ky_star in chinh:
                     bi = chinh[ky_star]
-                    r_tb = _classify_hoa_ky_goc(ky_star, bi, cuc, tables["tan_bien"])
-                    r_tt = _classify_hoa_ky_goc(ky_star, bi, cuc, tables["toan_thu_zh"])
-                    r_tc = _classify_hoa_ky_goc(ky_star, bi, cuc, tables["trung_chau"])
+                    if ky_star == "Liêm Trinh" and BRANCHES[bi] == "Hợi":
+                        if nap_am_hanh == "Thủy":
+                            liem_hoi_nap_am_thuy += w
+                        if CUC_TO_HANH[cuc] == "Thủy":
+                            liem_hoi_cuc_thuy += w
+                        if nap_am_hanh == "Thủy" and CUC_TO_HANH[cuc] == "Thủy":
+                            liem_hoi_both_thuy += w
+                    r_tb = _classify_hoa_ky_goc(ky_star, bi, nap_am_hanh, tables["tan_bien"])
+                    r_tt = _classify_hoa_ky_goc(ky_star, bi, nap_am_hanh, tables["toan_thu_zh"])
+                    r_tc = _classify_hoa_ky_goc(ky_star, bi, nap_am_hanh, tables["trung_chau"])
                     goc_by_table["tan_bien"][r_tb] += w
                     goc_by_table["toan_thu_zh"][r_tt] += w
                     goc_by_table["trung_chau"][r_tc] += w
@@ -200,12 +217,12 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
                             if _hoa_ky_van_mieu(v_ky, vbi, tmap):
                                 van_mieu_by_table[tname] += w
 
-                # Live cross-check once per Hoa Giáp (day=1, first mh pair -> 60 charts)
+                # Live cross-check (day=1, menh=than=Dần -> 2 pairs × 60 Hoa Giáp = 120 samples)
                 if d_i == 1 and menh_i == cung_menh_index(1, 1) and than_i == cung_than_index(1, 1):
                     if ky_star in chinh:
                         bi = chinh[ky_star]
-                        live_g = o_la_goc(ky_star, BRANCHES[bi], CUC_TO_HANH[cuc])
-                        fast_g = _classify_hoa_ky_goc(ky_star, bi, cuc, tables["tan_bien"])
+                        live_g = o_la_goc(ky_star, BRANCHES[bi], nap_am_hanh)
+                        fast_g = _classify_hoa_ky_goc(ky_star, bi, nap_am_hanh, tables["tan_bien"])
                         expected_nhe = True if fast_g.startswith("nhe") else (False if fast_g == "nang_ham" else None)
                         actual_nhe = live_g["nhe"] if live_g else None
                         if actual_nhe != expected_nhe:
@@ -213,9 +230,14 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
                         live_v = o_van_han(ky_star, BRANCHES[bi]) is not None
                         if live_v != _hoa_ky_van_mieu(ky_star, bi, tables["tan_bien"]):
                             cross_mismatches += 1
+                        cross_chinh += 1
+                    else:
+                        if o_la_goc(ky_star, "Tý", nap_am_hanh) is not None or o_van_han(ky_star, "Tý") is not None:
+                            cross_mismatches += 1
+                        cross_phu_none += 1
                     cross_total += 1
 
-    # Part 3: vong_doi.tin_hieu_nam_xem exact cycle (birth_year 1980..2015 = 36 years × target_year 2027..2062 = 36 years)
+    # Part 3: vong_doi.tin_hieu_nam_xem exact cycle (birth_year 1960..1995 = 36 years × target_year 2027..2062 = 36 years)
     # Exact joint period of (chi_sinh mod 12, chi_xem mod 12, tuoi_mu mod 9) = lcm(12, 9) = 36!
     vd_stats: dict[str, dict] = {}
     for g_label, g_code in (("nam", "M"), ("nu", "F")):
@@ -255,8 +277,19 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
         "total_charts": total_charts,
         "elapsed_sec": elapsed,
         "mvh_vs_tan_bien_diff": mvh_vs_tb_diff,
-        "cross_check": {"charts": cross_total, "mismatches": cross_mismatches},
+        "cross_check": {
+            "charts": cross_total,
+            "chinh_tinh": cross_chinh,
+            "phu_tinh_none": cross_phu_none,
+            "mismatches": cross_mismatches,
+        },
+        "cuc_eq_nap_am": {"count": cuc_eq_nap_am, "pct": pct(cuc_eq_nap_am)},
         "hoa_ky": {
+            "liem_trinh_hoi_thuy_comparison": {
+                "nap_am_thuy": {"count": liem_hoi_nap_am_thuy, "pct": pct(liem_hoi_nap_am_thuy)},
+                "cuc_thuy": {"count": liem_hoi_cuc_thuy, "pct": pct(liem_hoi_cuc_thuy)},
+                "both_thuy": {"count": liem_hoi_both_thuy, "pct": pct(liem_hoi_both_thuy)},
+            },
             "o_la_goc_by_table": {
                 tname: {
                     k: {"count": cnt.get(k, 0), "pct": pct(cnt.get(k, 0))}
@@ -281,7 +314,7 @@ def run_sweep(wiki_db: Path | None = None) -> dict:
                 },
             },
             "ky_diff_across_5_schools": ky_diff_across_schools,
-            "dinh_tan_ky_in_20_books": _audit_dinh_tan_ky_in_20_books(),
+            "dinh_tan_ky_in_books": _audit_dinh_tan_ky_in_20_books(),
         },
         "than_cu": {
             "counts": {k: {"count": v, "pct": pct(v)} for k, v in sorted(than_cu_counts.items())},

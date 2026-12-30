@@ -1,12 +1,32 @@
 {
   "total_charts": 518400,
-  "elapsed_sec": 0.99,
+  "elapsed_sec": 1.0,
   "mvh_vs_tan_bien_diff": 0,
   "cross_check": {
     "charts": 120,
+    "chinh_tinh": 96,
+    "phu_tinh_none": 24,
     "mismatches": 0
   },
+  "cuc_eq_nap_am": {
+    "count": 103680,
+    "pct": 20.0
+  },
   "hoa_ky": {
+    "liem_trinh_hoi_thuy_comparison": {
+      "nap_am_thuy": {
+        "count": 1536,
+        "pct": 0.2963
+      },
+      "cuc_thuy": {
+        "count": 576,
+        "pct": 0.1111
+      },
+      "both_thuy": {
+        "count": 192,
+        "pct": 0.037
+      }
+    },
     "o_la_goc_by_table": {
       "toan_thu_zh": {
         "nhe_cho_sang": {
@@ -18,12 +38,12 @@
           "pct": 5.2222
         },
         "nhe_liem_hoi_thuy": {
-          "count": 576,
-          "pct": 0.1111
+          "count": 1536,
+          "pct": 0.2963
         },
         "none": {
-          "count": 449280,
-          "pct": 86.6667
+          "count": 448320,
+          "pct": 86.4815
         }
       },
       "tan_bien": {
@@ -36,12 +56,12 @@
           "pct": 7.8889
         },
         "nhe_liem_hoi_thuy": {
-          "count": 576,
-          "pct": 0.1111
+          "count": 1536,
+          "pct": 0.2963
         },
         "none": {
-          "count": 435456,
-          "pct": 84.0
+          "count": 434496,
+          "pct": 83.8148
         }
       },
       "trung_chau": {
@@ -54,12 +74,12 @@
           "pct": 6.0556
         },
         "nhe_liem_hoi_thuy": {
-          "count": 576,
-          "pct": 0.1111
+          "count": 1536,
+          "pct": 0.2963
         },
         "none": {
-          "count": 444960,
-          "pct": 85.8333
+          "count": 444000,
+          "pct": 85.6481
         }
       }
     },
@@ -103,7 +123,7 @@
         "thien_luong": "Thái Âm"
       }
     },
-    "dinh_tan_ky_in_20_books": {
+    "dinh_tan_ky_in_books": {
       "dinh_books": 21,
       "tan_books": 20,
       "dinh_thien_dong_ky": 0,

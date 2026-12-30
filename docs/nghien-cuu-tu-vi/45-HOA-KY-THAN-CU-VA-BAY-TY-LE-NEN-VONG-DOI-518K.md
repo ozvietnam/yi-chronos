@@ -1,7 +1,7 @@
 # Chuyên khảo 45 — Kiểm toán `Hóa Kỵ` (`hoa_ky.py × 3` bảng độ sáng), `Thân cư` và bẫy tỷ lệ nền vòng đời (`vong_doi.py`)
 
-> **Thời gian chạy:** **`0,99 s`** trên toàn bộ **`518.400`** lá số (`60` Hoa Giáp × `12` tháng × `30` ngày × `12` giờ × `2` giới), **`5.184.000`** lượt `lá × can lưu niên`, và chu kỳ chính xác **`36 × 36 = 1.296`** cặp `(năm sinh, năm xem)` của `vong_doi.py`.
-> **Đối chứng trực tiếp:** `mieu_vuong_ham.level_at()` khớp `do_sang_tan_bien.json` `0` sai lệch; `120` lá đối chứng `hoa_ky.o_la_goc()` / `o_van_han()` đạt **`0` sai lệch** (`cross_check: {charts: 120, mismatches: 0}`).
+> **Thời gian chạy:** **`1,00 s`** trên toàn bộ **`518.400`** lá số (`60` Hoa Giáp × `12` tháng × `30` ngày × `12` giờ × `2` giới), **`5.184.000`** lượt `lá × can lưu niên`, và chu kỳ chính xác **`36 × 36 = 1.296`** cặp `(năm sinh, năm xem)` của `vong_doi.py`.
+> **Đối chứng trực tiếp:** `mieu_vuong_ham.level_at()` khớp `do_sang_tan_bien.json` `0` sai lệch; `120` lá đối chứng `hoa_ky.o_la_goc()` / `o_van_han()` (**`96` chính tinh + `24` phụ tinh `Kỷ/Tân` trả `None`**) đạt **`0` sai lệch** (`cross_check: {charts: 120, chinh_tinh: 96, phu_tinh_none: 24, mismatches: 0}`).
 > **Số liệu gốc:** [`so-lieu-dot-89-hoaky-thancu-vongdoi-518k.json`](so-lieu-dot-89-hoaky-thancu-vongdoi-518k.json) · **Kịch bản:** [`kiem_chung_dot_89_hoaky_thancu_vongdoi_518k.py`](../../scripts/tu_vi_lab/kiem_chung_dot_89_hoaky_thancu_vongdoi_518k.py).
 > **Tinh thần đọc cổ tịch:** *Mọi tỷ lệ là tần suất nền (`base rate`) để hiểu bối cảnh xác suất và độ lệch giữa các sách, không dùng để phán định số phận.*
 
@@ -10,7 +10,7 @@
 ## 1. Kiểm toán `engine/tu_vi/hoa_ky.py` — nhánh mã chết, lệch bảng độ sáng và câu `Đinh/Tân`
 
 ### 1.1. Hai nơi gọi trực tiếp đều không truyền `hanh_menh` (`0 / 518.400` chạy thật)
-- Hàm `o_la_goc(sao, chi, hanh_menh=None)` định nghĩa nhánh `Liêm Trinh` hóa `Kỵ` tại `Hợi` + mệnh `Thủy` (**`576 / 518.400 = 0,1111%`** trên lý thuyết nếu truyền `Cục` Thủy làm hành mệnh).
+- Hàm `o_la_goc(sao, chi, hanh_menh=None)` định nghĩa nhánh `Liêm Trinh` hóa `Kỵ` tại `Hợi` + mệnh `Thủy` (**`1.536 / 518.400 = 0,2963%`** theo đúng Ngũ hành bản mệnh `Nạp Âm` từ `NAP_AM_MAP`: `Bính Tý` *Giản Hạ Thủy* + `Bính Ngọ` *Thiên Hà Thủy*). Lưu ý `Cục` **không phải** `Nạp Âm`: trên `518.400` lá, `Cục == Nạp Âm` chỉ trùng **`103.680 / 518.400 = 20,00%`** (đúng tỷ lệ ngẫu nhiên `1/5`); nếu lấy nhầm `Cục == Thủy` sẽ chỉ ra **`576` lá (`0,1111%`)**, và phần giao nhau cả hai đều Thủy chỉ có **`192` lá (`0,0370%`)**.
 - Tuy nhiên cả hai nơi gọi sống — `engine/tu_vi/highlights.py:74` và `engine/tu_vi/duyen.py:131` — **đều bỏ trống `hanh_menh`**, nên nhánh này không bao giờ kích hoạt trên đường chạy khách (`0 / 518.400`).
 
 ### 1.2. Dùng bảng `Tân Biên` để chấm câu trích từ `«Toàn Thư» quyển 2, tr. 124`
@@ -19,8 +19,8 @@
 | :--- | :---: | :---: | :---: |
 | `nhe_cho_sang` (`Thái Dương` Dần–Ngọ, `Thái Âm` Dậu–Tý) | `41.472` (`8,0000%`) | `41.472` (`8,0000%`) | `41.472` (`8,0000%`) |
 | **`nang_ham`** (`sao ∈ CHO_SANG` và độ sáng = `hãm`) | **`27.072` (`5,2222%`)** | **`40.896` (`7,8889%`)** | **`31.392` (`6,0556%`)** |
-| `nhe_liem_hoi_thuy` *(lý thuyết khi truyền `hanh_menh`)* | `576` (`0,1111%`) | `576` (`0,1111%`) | `576` (`0,1111%`) |
-| `none` (không nêu đích danh) | `449.280` (`86,6667%`) | `435.456` (`84,0000%`) | `444.960` (`85,8333%`) |
+| `nhe_liem_hoi_thuy` *(lý thuyết với `Nạp Âm` Thủy)* | `1.536` (`0,2963%`) | `1.536` (`0,2963%`) | `1.536` (`0,2963%`) |
+| `none` (không nêu đích danh) | `448.320` (`86,4815%`) | `434.496` (`83,8148%`) | `444.000` (`85,6481%`) |
 
 - **Lệch `Tân Biên` vs `Toàn Thư Hán`:** **`13.824 / 518.400 = 2,6667%`** — toàn bộ đều là `TB = nang_ham` còn `TT = none`: `Thái Dương@Tuất` (`4.320`), `Thái Dương@Thân` (`3.456`), `Thái Âm@Ngọ` (`3.456`), `Thái Dương@Dậu` (`2.592`).
 - **Lệch `Tân Biên` vs `Trung Châu`:** **`21.024 / 518.400 = 4,0556%`**.
@@ -39,7 +39,7 @@ Trên toàn bộ `518.400` lá số, `Thân cư` chia **đều tuyệt đối** 
 
 Độ phủ mục đã duyệt (`founder_verified = 1`, mở chỉ-đọc `?mode=ro`) theo đúng bộ lọc `question_text LIKE '%<key>%'`:
 - `Quan Lộc`: **`7`** · `Phúc Đức`: **`6`** · `Thiên Di`: **`6`** · `Phu Thê`: **`5`** · **`Mệnh`: `1`** · **`Tài Bạch`: `1`**.
-- *Nhận xét sản phẩm:* hai cung hay được người đọc quan tâm nhất (`Thân cư Mệnh`, `Thân cư Tài Bạch`) hiện chỉ có `1` mục nguồn đã duyệt — đáng ưu tiên bổ sung trích dẫn cổ tịch ở đợt dữ liệu sau.
+- *Nhận xét sản phẩm:* hai cung hay được người đọc quan tâm nhất (`Thân cư Mệnh`, `Thân cư Tài Bạch`) hiện chỉ có `1` mục nguồn đã duyệt — đáng ưu tiên bổ sung trích dẫn cổ tịch ở đợt dữ liệu sau. Lưu ý thêm: nếu áp thêm bộ lọc đầy đủ của `than_cu._retrieve()` (từ khóa chủ đề + `length(source_quote) > 60`), số ứng viên trước lọc meta/khử trùng chỉ còn `Mệnh: 1, Phúc Đức: 2, Quan Lộc: 1, Thiên Di: 1, Tài Bạch: 1, Phu Thê: 3`.
 
 ---
 
@@ -59,12 +59,13 @@ Chu kỳ đầy đủ của `(chi năm sinh, chi năm xem, tuổi mụ mod 9)` l
 | `nam_tuoi` (`1/12`) / `xung_thai_tue` (`1/12`) | `108` / `108` (`8,3333%`) | `108` / `108` (`8,3333%`) |
 | **Vừa `hop_thai_tue` (tích cực) vừa `tam_tai` (lưu ý)** | **`72` (`5,5556%`)** | **`72` (`5,5556%`)** |
 
-- **Lưu ý bẫy tâm lý:** Xác suất một phụ nữ ngẫu nhiên trong một năm ngẫu nhiên bị bật ít nhất `1` cảnh báo `"luu_y"` đã là **`65,7407%`** (gần `2` trên `3` năm — thấp nhẹ hơn phép nhân độc lập `67,59%` do ràng buộc `mod 3`). Vì vậy lời nhắc cần giữ giọng tham khảo trung lập, kèm tỷ lệ nền, tránh tạo cảm giác *"sao năm nào cũng xấu"*.
+- **Lưu ý bẫy tâm lý:** Xác suất một phụ nữ ngẫu nhiên trong một năm ngẫu nhiên bị bật ít nhất `1` cảnh báo `"luu_y"` đã là **`65,7407%`** (gần `2` trên `3` năm) — **cao hơn** phép nhân độc lập giữa nhánh chi (`468/1.296 = 13/36 = 36,1111%`) và `kim_lau` (`4/9 = 44,4444%`), vốn chỉ cho `1 - (23/36)×(5/9) = 64,5062%` (`+1,2346` điểm phần trăm do tương quan âm `mod 3`), và cũng cao hơn tích 3 biên thô `1 - (10/12)×(9/12)×(5/9) = 65,2778%` (`+0,4630` điểm phần trăm). Vì vậy lời nhắc cần giữ giọng tham khảo trung lập, kèm tỷ lệ nền, tránh tạo cảm giác *"sao năm nào cũng xấu"*.
 - **Va chạm tín hiệu:** `72 / 1.296` (**`5,5556%`**, xảy ra đúng ở các năm tứ mộ `Thìn, Tuất, Sửu, Mùi`) đồng thời trả cả `hop_thai_tue` (`tich_cuc`) lẫn `tam_tai` (`luu_y`).
 
 ---
 
 ## 4. Giới hạn phép kiểm
 
-- Kết quả `hoa_ky.py` dùng `Cục` (song ánh Ngũ hành bản mệnh `Nạp Âm` theo công thức lịch) làm `hanh_menh` lý thuyết để đo `576` ca `Liêm Trinh@Hợi`; không sửa `highlights.py`/`duyen.py` trong đợt nghiên cứu này.
+- Kết quả `hoa_ky.py` dùng đúng Ngũ hành bản mệnh **`Nạp Âm`** (`engine.bat_tu.compatibility.NAP_AM_MAP`) làm `hanh_menh` lý thuyết để đo **`1.536`** ca `Liêm Trinh@Hợi` (so với `576` nếu dùng nhầm `Cục`); không sửa `highlights.py`/`duyen.py` trong đợt nghiên cứu này.
+- Hàm `_load_3_brightness_tables()` không lọc `ghi_chu_ban_in` đối với `Phá Quân@Mùi` (`0` ảnh hưởng tới `Hóa Kỵ` vì `Phá Quân` không bao giờ hóa Kỵ).
 - Độ phủ `wiki.sqlite3` là ảnh chụp thời điểm chạy (`?mode=ro`); khi CI không có `wiki.sqlite3`, bài kiểm chỉ so sánh phần tất định trên `518.400` lá số.
