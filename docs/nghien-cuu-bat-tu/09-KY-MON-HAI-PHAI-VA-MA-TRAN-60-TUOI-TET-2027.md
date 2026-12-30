@@ -40,7 +40,7 @@ Quét trọn `60` năm sinh × `10` ngày (`Mùng 1` → `Mùng 10`) × `2` mụ
 - **`60/60` tuổi (`100%`)** đều có ít nhất `1` ngày vừa Hoàng Đạo, vừa sạch cờ kỵ, vừa không xung tuổi.
 - Tỷ lệ tương hợp tuổi chủ trên `600` lượt mỗi mục đích: **`550`** bình hòa (`55/60` tuổi mỗi ngày), **`30`** Lục Xung chi (`5,0%`), **`20`** Thiên Khắc Địa Xung (`3,33%`).
 - Tổng phân tầng (`600` lượt): `rat_thuan = 110`, `thuan = 110`, `binh_hoa = 165`, `can_nhac = 215`.
-- **Phát hiện cần minh bạch:** Hiện tại điểm số và phân tầng giữa `xuat_hanh` và `khai_truong` trong `evaluate_tet_day` **giống hệt nhau từng ngày** (chỉ khác nhãn và lời khuyên văn bản). Nếu người dùng muốn phân biệt sâu hơn giữa «xuất hành» và «khai trương», có thể tách trọng số Trực (Khai/Thành vs Mãn/Định) trong đợt nâng cấp sau kèm đối chiếu nguyên văn *Hiệp Kỷ Biện Phương Thư*.
+- **Phát hiện cần minh bạch:** Trong khung **Mùng 1–10**, điểm số và phân tầng giữa `xuat_hanh` và `khai_truong` trong `evaluate_tet_day` **trùng khớp từng ngày** (do trực `Kiến`/`Trừ` rơi vào Mùng 11–12; `priority_dir` đã tách riêng giữa `hy_than` và `tai_than`, nên từ Mùng 11 `2027-02-16` trở đi hai mục đích cho điểm khác nhau: M11 `2/thuan` vs `0/binh_hoa`, M12 `3/rat_thuan` vs `1/thuan`). Nếu muốn phân biệt rõ hơn ngay trong Mùng 1–10 giữa «xuất hành» và «khai trương», có thể tinh chỉnh trọng số Trực (Khai/Thành vs Mãn/Định) kèm đối chiếu nguyên văn *Hiệp Kỷ Biện Phương Thư*.
 
 | Mùng | Ngày dương | Can Chi | Sao Hoàng/Hắc | Cờ kỵ | Không xung (`/60`) | Hoàng Đạo sạch cờ & không xung (`/60`) | Phân tầng chủ đạo |
 |---|---:|---|---|---|---:|---:|---|
