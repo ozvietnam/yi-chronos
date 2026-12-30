@@ -127,7 +127,7 @@ def _name_birth_harmony(birth_day_value: int, expression_value: int) -> dict:
         read = (
             f"Ngày sinh ({birth_day_value}→{bd}) và Sứ Mệnh từ tên ({expression_value}→{ex}) "
             "không cùng pha: bên trong (ngày sinh) và cách bạn hiện diện ra ngoài (tên) "
-            "đang kéo theo hai hướng. Đây là chỗ để quan-sát — "
+            "đang kéo theo hai hướng. Đây là chỗ để quan sát — "
             "KHÔNG phải lý do đổi tên cầu may."
         )
         gap = (
@@ -182,7 +182,7 @@ def _inclusion_deep(inclusion: dict) -> dict:
             (
                 f"Thiếu {missing}: chọn 1 số, luyện 1 thói quen thuộc khí đó trong 14 ngày. "
                 if missing
-                else "Không thiếu 1–9: quan-sát cân bằng thay vì tìm 'lỗ hổng'."
+                else "Không thiếu 1–9: quan sát cân bằng thay vì tìm 'lỗ hổng'."
             )
             + (
                 f"Trội {dominant}: cho một kênh biểu đạt chính đáng, tránh để ám ảnh chiếm lịch."
@@ -283,7 +283,7 @@ def _deep_one(role_key: str, value: int, name_vi: str) -> dict:
         {
             "lens": "một mặt cấu trúc số",
             "gap_q": "Mặt này đang lệch chỗ nào trong đời sống?",
-            "improve": "Quan-sát 7 ngày rồi chọn 1 điều chỉnh nhỏ.",
+            "improve": "Quan sát 7 ngày rồi chọn 1 điều chỉnh nhỏ.",
             "source": "",
         },
     )
@@ -478,7 +478,7 @@ def compose_deep_reading(
                 + (f" ({', '.join(ex_colors)})" if ex_colors else "")
                 + ". Ngày sinh tinh thần (cùng chữ số ngày): "
                 f"{song.get('spiritual_birthday', {}).get('days_in_month', [])}. "
-                "Số·màu·âm = quan-sát khí — không mua màu may."
+                "Số·màu·âm = quan sát khí — không mua màu may."
             ),
             "gap": (
                 "Bạn đang dùng môi trường (màu/âm) để mở hay đóng kênh khí số ngày sinh? "
@@ -541,13 +541,13 @@ def compose_deep_reading(
             cycle_guidance["essence"] = {
                 "value": essence["value"],
                 "read": f"Essence tuổi hiện tại = {essence['value']} (từ Transit tên).",
-                "improve": f"Quan-sát chủ đề số {essence['value']} trong các quyết định lớn năm nay.",
+                "improve": f"Quan sát chủ đề số {essence['value']} trong các quyết định lớn năm nay.",
             }
         timeline = cycles.get("transit_timeline") or []
         if timeline:
             cycle_guidance["transit_timeline_hint"] = (
                 f"Timeline Transit/Essence {len(timeline)} tuổi tới — "
-                "quan-sát chữ cái đổi và Essence đổi, không đoán cát/hung."
+                "quan sát chữ cái đổi và Essence đổi, không đoán cát/hung."
             )
         pinnacles = cycles.get("pinnacles") or []
         if pinnacles:
@@ -621,7 +621,7 @@ def _year_actions(n: int) -> list[str]:
         8: ["Chốt thành quả vật chất có đạo đức", "Nhìn lại quyền lực đang dùng", "Công bằng với người cộng tác"],
         9: ["Hoàn tất & buông", "Tha thứ / kết thúc chu kỳ", "Dọn chỗ cho năm 1 sắp tới"],
     }
-    return table.get(n, ["Quan-sát khí năm", "Chọn 1 việc đúng khí", "Bỏ 1 việc lệch khí"])
+    return table.get(n, ["Quan sát khí năm", "Chọn 1 việc đúng khí", "Bỏ 1 việc lệch khí"])
 
 
 def _month_actions(n: int) -> list[str]:
