@@ -1039,7 +1039,7 @@ def _compute_year_fast_flags(
     chi_slug = IDX_TO_CHI[year_branch_idx]
     canon_at_ln = la_obj.cho[year_branch_idx]
     for r in nam_rules_by_chi.get(chi_slug, ()):
-        if "can" in r and la_obj.can not in r["can"]:
+        if r.get("can") and la_obj.can not in r["can"]:
             continue
         if any(s in canon_at_ln for s in r["sao"]):
             if r.get("nang"):
