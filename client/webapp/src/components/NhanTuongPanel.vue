@@ -66,7 +66,79 @@ const JPEG_QUALITY = 0.88;
 
 const inputMode = ref("svg"); // "svg" | "photo"
 const activeChannel = ref("face"); // "face" | "palm" | "fingerprint" | "demeanor"
+const showNguNhac = ref(true);
+const activeDemoId = ref("");
 const loading = ref(false);
+
+const DEMO_PERSONAS = [
+  {
+    id: "xuan-than-vung",
+    label: "Sáng xuân · Thần khí vững",
+    desc: "Ánh sáng đều, ngủ đủ, giọng trong vang",
+    patch: {
+      face: { camera_distance_cm: 150, thuong_dinh_ratio: 0.33, trung_dinh_ratio: 0.34, ha_dinh_ratio: 0.33, anh_sang_kem: false, thieu_ngu: false, tu_the_vung: true, facs_aus: [] },
+      palm: { hand_type: "square", tam_dao: "dai_ro", tri_dao: "dai_ro", sinh_dao: "dai_ro", lo_au_chi_tay: false },
+      fingerprint: { pattern: "loop" },
+      demeanor: { thanh_am: "trong_vang", am_du_am: "thu_gon_deu", tinh_thai: "chu_toan_vung", than_mat: "dinh_tinh_sang", tu_the: "ngay_ngan_tu_nhien", gio_ngu_dem_qua: 8, muc_cang_thang_1_5: 1, van_dong_tuan_nay: "deu", co_ky_luat_chu_mat: true, hanh_vi_nhat_quan: true },
+      marks: { hairline: 12, brow: 38, nose: 69, chin: 96 },
+    },
+  },
+  {
+    id: "cuoi-nam-thieu-ngu",
+    label: "Thiếu ngủ · Selfie 30 cm",
+    desc: "Thử cảnh báo méo góc & sắc tạm",
+    patch: {
+      face: { camera_distance_cm: 30, thuong_dinh_ratio: 0.31, trung_dinh_ratio: 0.39, ha_dinh_ratio: 0.30, anh_sang_kem: true, thieu_ngu: true, tu_the_vung: false, facs_aus: ["AU4"] },
+      palm: { hand_type: "mixed", tam_dao: "trung_binh", tri_dao: "trung_binh", sinh_dao: "trung_binh", lo_au_chi_tay: false },
+      fingerprint: { pattern: "unknown" },
+      demeanor: { thanh_am: "khan_tam_thoi", am_du_am: "hut_hoi", tinh_thai: "thoi_thai_cang", than_mat: "met_moi_tam", tu_the: "khom_met", gio_ngu_dem_qua: 4, muc_cang_thang_1_5: 4, van_dong_tuan_nay: "it", co_ky_luat_chu_mat: false, hanh_vi_nhat_quan: false },
+      marks: { hairline: 12, brow: 36, nose: 71, chin: 96 },
+    },
+  },
+  {
+    id: "chi-tay-ngan",
+    label: "Băn khoăn chỉ tay ngắn",
+    desc: "Thử rào bác bỏ đoán tuổi thọ",
+    patch: {
+      face: { camera_distance_cm: 150, thuong_dinh_ratio: 0.34, trung_dinh_ratio: 0.33, ha_dinh_ratio: 0.33, anh_sang_kem: false, thieu_ngu: false, tu_the_vung: true, facs_aus: [] },
+      palm: { hand_type: "conic", tam_dao: "trung_binh", tri_dao: "dai_ro", sinh_dao: "ngan", lo_au_chi_tay: true },
+      fingerprint: { pattern: "arch" },
+      demeanor: { thanh_am: "nho_nhe", am_du_am: "thu_gon_deu", tinh_thai: "nhuoc_chan_thanh", than_mat: "binh_thuong", tu_the: "ngay_ngan_tu_nhien", gio_ngu_dem_qua: 6, muc_cang_thang_1_5: 3, van_dong_tuan_nay: "deu", co_ky_luat_chu_mat: false, hanh_vi_nhat_quan: true },
+      marks: { hairline: 11, brow: 39, nose: 68, chin: 96 },
+    },
+  },
+  {
+    id: "tay-phan-tich-giong-tram",
+    label: "Tay phân tích · Giọng trầm",
+    desc: "Dáng tay dài, vân xoáy, trầm ấm",
+    patch: {
+      face: { camera_distance_cm: 150, thuong_dinh_ratio: 0.36, trung_dinh_ratio: 0.33, ha_dinh_ratio: 0.31, anh_sang_kem: false, thieu_ngu: false, tu_the_vung: true, facs_aus: [] },
+      palm: { hand_type: "philosophic", tam_dao: "dai_ro", tri_dao: "dai_ro", sinh_dao: "trung_binh", lo_au_chi_tay: false },
+      fingerprint: { pattern: "whorl" },
+      demeanor: { thanh_am: "tram_am", am_du_am: "thu_gon_deu", tinh_thai: "cuong_boc_truc", than_mat: "dinh_tinh_sang", tu_the: "ngay_ngan_tu_nhien", gio_ngu_dem_qua: 7, muc_cang_thang_1_5: 2, van_dong_tuan_nay: "deu", co_ky_luat_chu_mat: true, hanh_vi_nhat_quan: true },
+      marks: { hairline: 10, brow: 41, nose: 69, chin: 96 },
+    },
+  },
+];
+
+async function applyDemoPersona(persona) {
+  activeDemoId.value = persona.id;
+  inputMode.value = "svg";
+  stopCamera();
+  clearAllFiles();
+  Object.assign(form.face, persona.patch.face);
+  Object.assign(form.palm, persona.patch.palm);
+  Object.assign(form.demeanor, persona.patch.demeanor);
+  Object.assign(tamDinhMarks, persona.patch.marks);
+  tamDinhTouched.value = true;
+  resetFingerprints();
+  if (persona.patch.fingerprint.pattern !== "unknown") {
+    for (const k of ["L1", "L2", "R1", "R2"]) {
+      form.fingerprint.fingers[k] = persona.patch.fingerprint.pattern;
+    }
+  }
+  await submitAnalysis();
+}
 const errorMsg = ref("");
 const report = ref(null);
 const tamDinhTouched = ref(false);
@@ -733,6 +805,26 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
+    <div class="nt-demo-bar" role="region" aria-label="Hồ sơ mẫu 1 chạm đón Tết">
+      <div class="nt-demo-head">
+        <strong>Thử ngay 1 chạm</strong>
+        <span>Không cần tải ảnh thật — chọn 1 tình huống mẫu để xem ngay bản đọc 4 tầng.</span>
+      </div>
+      <div class="nt-demo-grid">
+        <button
+          v-for="p in DEMO_PERSONAS"
+          :key="p.id"
+          type="button"
+          :class="['nt-demo-chip', { 'is-active': activeDemoId === p.id }]"
+          :disabled="loading"
+          @click="applyDemoPersona(p)"
+        >
+          <span class="nt-demo-label">{{ p.label }}</span>
+          <span class="nt-demo-desc">{{ p.desc }}</span>
+        </button>
+      </div>
+    </div>
+
     <div class="nt-mode-bar" role="tablist" aria-label="Chọn cách bắt đầu">
       <button
         type="button"
@@ -869,7 +961,7 @@ onBeforeUnmount(() => {
       <div v-show="activeChannel === 'face'" class="nt-panel">
         <div class="nt-split-guide">
           <figure class="nt-svg-card">
-            <svg class="nt-guide-svg" viewBox="0 0 240 280" role="img" aria-label="Sơ đồ khuôn mặt chia 3 phần Tam Đình">
+            <svg class="nt-guide-svg" viewBox="0 0 240 280" role="img" aria-label="Sơ đồ khuôn mặt chia 3 phần Tam Đình và 5 điểm Ngũ Nhạc">
               <rect x="4" y="4" width="232" height="272" rx="14" class="svg-paper" />
               <!-- Dáng mặt & Ngũ quan -->
               <ellipse cx="120" cy="140" rx="68" ry="96" class="svg-face" />
@@ -891,8 +983,27 @@ onBeforeUnmount(() => {
               <text x="16" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
               <text x="16" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
               <text x="16" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+              <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
+              <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
+                <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />
+                <text x="120" y="68" text-anchor="middle" class="svg-nhac-lbl">Nam Nhạc</text>
+                <circle cx="120" cy="158" r="4.5" class="svg-nhac-dot" />
+                <text x="120" y="150" text-anchor="middle" class="svg-nhac-lbl">Trung</text>
+                <circle cx="76" cy="154" r="3.5" class="svg-nhac-dot" />
+                <text x="74" y="169" text-anchor="end" class="svg-nhac-lbl">Đông</text>
+                <circle cx="164" cy="154" r="3.5" class="svg-nhac-dot" />
+                <text x="166" y="169" text-anchor="start" class="svg-nhac-lbl">Tây</text>
+                <circle cx="120" cy="224" r="4" class="svg-nhac-dot" />
+                <text x="120" y="250" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
+              </g>
             </svg>
-            <figcaption class="nt-hint">Kéo 4 thanh bên cạnh để xem ba phần khuôn mặt cân bằng ra sao.</figcaption>
+            <figcaption class="nt-hint">
+              Kéo 4 thanh bên cạnh để xem ba phần khuôn mặt cân bằng ra sao.
+              <label class="nt-inline-toggle">
+                <input v-model="showNguNhac" type="checkbox" aria-label="Hiện 5 điểm Ngũ Nhạc" />
+                Hiện 5 điểm Ngũ Nhạc
+              </label>
+            </figcaption>
           </figure>
 
           <div class="nt-guide-controls">
@@ -1352,6 +1463,12 @@ onBeforeUnmount(() => {
             (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 4 ấn phẩm PDF cổ điển">
+            <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Băng Giám &amp; Tâm Tướng</a>
+            <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Ma Y · Toàn Biên · Thái Thanh</a>
+            <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Thiết Quan Đao &amp; Hứa Phụ</a>
+            <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Cheiro &amp; Galton</a>
+          </div>
         </div>
       </details>
     </article>
@@ -1444,6 +1561,51 @@ onBeforeUnmount(() => {
 }
 .nt-video { width: 100%; max-height: 220px; object-fit: cover; }
 .nt-frame-controls, .nt-preset-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.nt-demo-bar {
+  background: var(--read-surface-elevated, #221b14);
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.36));
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nt-demo-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 0.85rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-demo-head strong { color: var(--read-han, #e8be5a); }
+.nt-demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+.nt-demo-chip {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nt-demo-chip:hover { border-color: var(--read-han, #e8be5a); }
+.nt-demo-chip.is-active {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.14));
+}
+.nt-demo-label { font-size: 0.84rem; font-weight: 600; color: var(--read-heading, #f3e6c8); }
+.nt-demo-desc { font-size: 0.76rem; color: var(--read-text-dim, #bfa98b); }
+.nt-inline-toggle { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); cursor: pointer; }
+.svg-nhac-dot { fill: var(--read-vermilion, #b8321f); stroke: var(--read-surface, #1c1611); stroke-width: 1; }
+.svg-nhac-lbl { font-size: 8.5px; font-weight: 600; fill: var(--read-han, #e8be5a); }
+.nt-pdf-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.nt-pdf-quicklinks a {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.45));
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  color: var(--read-heading, #f3e6c8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
 .nt-dist-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
 .nt-dist-label input { width: 68px; }
 .nt-upload-grid { display: flex; flex-direction: column; gap: 8px; }
