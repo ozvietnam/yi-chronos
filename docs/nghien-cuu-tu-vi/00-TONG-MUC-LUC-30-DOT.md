@@ -8,9 +8,9 @@ Bản đồ tra cứu nhanh toàn bộ công trình của **Viện Tử Vi Thự
 
 | Mảng | Kết quả đo được |
 | --- | --- |
-| **Tự điển Lục Thư chữ Hán** | `342 → 2.721` chữ phồn thể chuẩn; độ phủ *Đạo Tạng 1445 CE* đạt **`99,95%`** (`26.559 / 26.572`), *Toàn Thư Việt* **`99,60%`**, `tuvidauso-zh` HTML **`100,00%`** (`2.660 / 2.660`). |
-| **Tủ sách PDF `PUBLIC-DOMAIN` (6/6 PDF sống)** | 5 ấn phẩm mới + 1 tổng tập: `tu-vi-thuc-chung-tong-hop` (`18 KB`), `chieu-dom-nhap-cot-q4` (`31` tr.), `toan-thu-q4-phu-thi` (`48` tr.), `so-tay-phep-an-tu-vi` (`30` tr.), `cach-cuc-toan-thu-q1` (`46` tr., đang hoàn tất gộp qua PR `#335`). |
-| **Lỗi thật đã vá trên nhánh chính** | Vá `POST /api/tu-vi/case-studies/match` (`bac_si_belt` Tướng Quân `0 → 1.212 nam / 1.188 nữ`, Tam Phương Tứ Chính, `Tả Phù`, `Mộc tam cục`, `Sửu/Mùi`); hồi sinh luật chết duy nhất `51047` (`0 → 408 / 3.600`); xóa `16` từ nội bộ rò trong Lục Thư. |
+| **Tự điển Lục Thư chữ Hán** | `148 → 342 → 2.721` chữ phồn thể chuẩn; độ phủ *Đạo Tạng 1445 CE* đạt **`99,95%`** (`26.559 / 26.572`), *Toàn Thư Việt* **`99,60%`**, `tuvidauso-zh` HTML **`100,00%`** (`2.660 / 2.660`). |
+| **Tủ sách PDF `PUBLIC-DOMAIN` (nấc 6/6 xuất bản)** | `1` tổng tập + `4` ấn phẩm mới = `5` đầu sách: `tu-vi-thuc-chung-tong-hop` (`18,1 KB`, `11` tr.), `chieu-dom-nhap-cot-q4` (`31` tr.), `toan-thu-q4-phu-thi` (`48` tr.), `so-tay-phep-an-tu-vi` (`30` tr.), `cach-cuc-toan-thu-q1` (`46` tr., đang hoàn tất gộp qua PR `#335`). |
+| **Lỗi thật đã vá trên nhánh chính** | Vá `POST /api/tu-vi/case-studies/match` (`bac_si_belt` Tướng Quân `0 → 1.212 nam / 1.188 nữ`, Tam Phương Tứ Chính, `Tả Phù`, `Mộc tam cục`, `Sửu/Mùi`); hồi sinh luật chết duy nhất `51047` (`0 → 408 / 3.600`); xóa `16` trường rò từ nội bộ (`t_0/t_now/t_query/XNK`) trong Lục Thư. |
 | **Bằng chứng toán học mới** | Khóa `6/6` bất khả thi `khong_the_co` ở Q1; chứng minh `4` ngoại lệ `0 / 518.400` ở Q2/Q3 (`#175, #270, #10228, #10229`, đang gộp `#331`); `6` mâu thuẫn độ sáng nội tại Q2↔Q3 (`#10018, #10341, #10453, #10700, #10793, #10921`, đang gộp `#332`); chứng minh lệch dương `chart_strength` (`[-4, +45]`, `rất yếu = 0,00%`, `vượng + rất vượng = 64,00%`). |
 | **Điểm giữ chờ quyết định** | Giữ nguyên `26` luật Tuần/Triệt `tan_bien_cung.json` chờ phê duyệt; giữ khóa *Florence Campbell 1931* đến `2027-01-01`. |
 
@@ -45,7 +45,7 @@ Bản đồ tra cứu nhanh toàn bộ công trình của **Viện Tử Vi Thự
 
 ## 3. Tủ sách Tử Vi `PUBLIC-DOMAIN` trực tuyến (API `export-pdf`)
 
-1. **`tu-vi-thuc-chung-tong-hop`** — Tổng tập 8 chuyên khảo đầu (`18 KB`)
+1. **`tu-vi-thuc-chung-tong-hop`** — Tổng tập 8 chuyên khảo đầu (`18,1 KB`, `11` trang PDF)
 2. **`chieu-dom-nhap-cot-q4`** — *Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh* Q4 (`63,6 KB`, `31` trang PDF)
 3. **`toan-thu-q4-phu-thi`** — *Hợp Tuyển Phú Thi Quyển 4* (`111,9 KB`, `48` trang PDF)
 4. **`so-tay-phep-an-tu-vi`** — *Sổ Tay Đối Chiếu 86 Quy Tắc An Sao & 23 Điểm Khác Biệt* (`45,2 KB`, `30` trang PDF)
