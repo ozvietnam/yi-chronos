@@ -24,7 +24,7 @@ const XEM_TRUOC = {
     nhan: "Xem trước cấu trúc mẫu · Bát Tự Tứ Trụ & Hà Lạc",
     chuDe: "Mỗi hồ sơ hiển thị minh bạch bốn trụ quy đổi theo giờ mặt trời thật và giữ song song các góc nhìn cổ thư:",
     the: [
-      { tieu: "Tứ Trụ (Năm · Tháng · Ngày · Giờ)", nd: "Tính theo tiết khí chính xác và hiệu chỉnh giờ đồng hồ miền Nam 1943–1975 (ADR-0040)." },
+      { tieu: "Tứ Trụ (Năm · Tháng · Ngày · Giờ)", nd: "Tính theo tiết khí chính xác và hiệu chỉnh giờ đồng hồ Việt Nam giai đoạn 1943–1975." },
       { tieu: "Ngũ hành & Phù ức ↔ Điều hầu", nd: "Khi tỷ trọng phe mình rơi vùng cực biên (< 40% hoặc ≥ 80%), giữ nguyên cả hai cách đọc để tự kiểm chứng." },
       { tieu: "Hai quẻ Hà Lạc", nd: "Tiên Thiên & Hậu Thiên kèm từng lời hào đối chiếu gốc Kinh Dịch, không đoán vận cố định." },
     ],
@@ -84,7 +84,7 @@ const banMau = computed(() => XEM_TRUOC[props.muc] || null);
 .mdk-co-mau {
   max-width: 820px;
 }
-.mdk-nhan {
+.mdk .mdk-nhan {
   display: inline-block;
   margin: 0 0 10px;
   padding: 3px 10px;
@@ -114,7 +114,7 @@ const banMau = computed(() => XEM_TRUOC[props.muc] || null);
   border: 1px solid var(--read-border);
   background: var(--read-bg-soft);
 }
-.mdk-chu-de {
+.mdk .mdk-chu-de {
   margin: 0 0 12px;
   font-size: 0.9rem;
   color: var(--read-text);
@@ -142,7 +142,7 @@ const banMau = computed(() => XEM_TRUOC[props.muc] || null);
   line-height: 1.5;
   color: var(--read-text-soft);
 }
-.mdk-ghi-chu {
+.mdk .mdk-ghi-chu {
   margin: 12px 0 0;
   font-size: 0.8rem;
   color: var(--read-text-dim);
@@ -172,6 +172,10 @@ const banMau = computed(() => XEM_TRUOC[props.muc] || null);
 }
 .mdk button:hover {
   color: var(--read-heading);
+}
+.mdk button:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
 }
 .mdk .chinh {
   padding: 10px 22px;
