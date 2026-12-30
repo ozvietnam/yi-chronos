@@ -63,9 +63,9 @@ def chart_to_html(chart: dict) -> str:
             continue
         deep_blocks.append(
             f"<h3>{_e(b.get('name_vi'))} = {_e(b.get('value'))}</h3>"
-            f"<p><strong>READ:</strong> {_e(b.get('read'))}</p>"
-            f"<p><strong>GAP:</strong> {_e(b.get('gap'))}</p>"
-            f"<p><strong>IMPROVE:</strong> {_e(b.get('improve'))}</p>"
+            f"<p><strong>Đọc:</strong> {_e(b.get('read'))}</p>"
+            f"<p><strong>Chỗ lệch:</strong> {_e(b.get('gap'))}</p>"
+            f"<p><strong>Việc nhỏ:</strong> {_e(b.get('improve'))}</p>"
         )
 
     year_rows = "".join(
@@ -111,13 +111,13 @@ def chart_to_html(chart: dict) -> str:
        {_e((cy.get('personal_year') or {}).get('value'))} ·
        Tháng {_e((cy.get('personal_month') or {}).get('value'))} ·
        Ngày {_e((cy.get('personal_day') or {}).get('value'))}</p>
-    <h2>IV. Luận READ → GAP → IMPROVE</h2>
+    <h2>IV. Luận giải: Đọc → Chỗ lệch → Việc nhỏ</h2>
     {''.join(deep_blocks)}
     <h2>V. 9 năm cá nhân</h2>
     <table><thead><tr><th>Năm</th><th>Năm CN</th></tr></thead><tbody>{year_rows}</tbody></table>
     <h2>VI. 21 ngày cá nhân</h2>
-    <table><thead><tr><th>Ngày</th><th>PY/PM/PD</th></tr></thead><tbody>{day_rows}</tbody></table>
-    <h2>VII. Kiểm chứng Life Path</h2>
+    <table><thead><tr><th>Ngày</th><th>Năm/Tháng/Ngày CN</th></tr></thead><tbody>{day_rows}</tbody></table>
+    <h2>VII. Kiểm chứng Đường Đời</h2>
     <p class="disc">{_e(audit.get('note'))}</p>
     <p>Decoz A: <strong>{_e((audit.get('decoz_method_a') or {}).get('value'))}</strong></p>
     {expr_html}

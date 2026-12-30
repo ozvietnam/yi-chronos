@@ -219,7 +219,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
         _p(pdf, f"Thử thách {c['index']}: {c['value']}{tag}", size=9)
 
     pdf.add_page()
-    _p(pdf, "IV. Luận READ → GAP → IMPROVE", size=13, bold=True)
+    _p(pdf, "IV. Luận giải: Đọc → Chỗ lệch → Việc nhỏ", size=13, bold=True)
     for key in ("life_path", "expression", "soul_urge", "personality", "birthday", "maturity"):
         block = (deep.get("core") or {}).get(key)
         if not block:
@@ -231,9 +231,9 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
             size=11,
             bold=True,
         )
-        _p(pdf, f"READ: {block['read']}", size=9)
-        _p(pdf, f"GAP: {block['gap']}", size=9)
-        _p(pdf, f"IMPROVE: {block['improve']}", size=9)
+        _p(pdf, f"Đọc: {block['read']}", size=9)
+        _p(pdf, f"Chỗ lệch: {block['gap']}", size=9)
+        _p(pdf, f"Việc nhỏ: {block['improve']}", size=9)
 
     yg = (deep.get("cycles") or {}).get("personal_year")
     if yg:
@@ -244,7 +244,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
             _p(pdf, f"• {act}", size=9)
 
     pdf.ln(3)
-    _p(pdf, "VI. Lịch Personal Month (12 tháng)", size=12, bold=True)
+    _p(pdf, "VI. Lịch Tháng cá nhân (12 tháng)", size=12, bold=True)
     for row in (cy.get("personal_calendar") or [])[:12]:
         _p(
             pdf,
@@ -263,7 +263,7 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
         _p(
             pdf,
             f"D+{row['offset']} {row['date']}: "
-            f"PY/PM/PD {row['personal_year']}/{row['personal_month']}/{row['personal_day']}",
+            f"Năm/Tháng/Ngày CN {row['personal_year']}/{row['personal_month']}/{row['personal_day']}",
             size=8,
         )
 
@@ -296,12 +296,12 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     audit = chart.get("method_audit") or {}
     if audit:
         pdf.ln(3)
-        _p(pdf, "VIII. Kiểm chứng Life Path", size=12, bold=True)
+        _p(pdf, "VIII. Kiểm chứng Đường Đời", size=12, bold=True)
         _p(pdf, audit.get("note", ""), size=8)
         da = audit.get("decoz_method_a") or {}
         _p(
             pdf,
-            f"Decoz A: {da.get('value')} · Shortcut: "
+            f"Decoz A: {da.get('value')} · Rút gọn: "
             f"{(audit.get('shortcut_digit_string') or {}).get('value')} / "
             f"{(audit.get('shortcut_unit_sum') or {}).get('value')}",
             size=9,
