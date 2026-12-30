@@ -125,8 +125,8 @@ def test_w11_pd_dichlam_and_tammenh_q7_9() -> None:
             try:
                 for pno, p in enumerate(doc):
                     assert "#### " not in p.get_text(), (bid, pno + 1)
-                    for l in p.get_links():
-                        assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                    for lnk in p.get_links():
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:

@@ -9,7 +9,7 @@
 1. **Nghĩa chữ Tử Bình — Cái Cân Giữ Thăng Bằng** *(Mệnh Kinh)* **:**
 * Vạn Dân Anh giải thích **hai lớp nghĩa**: *(1)* Thiên khai ư Tý — lấy đất **Tý (Thủy)** gặp chỗ phẳng (*Bình*) thì đọng nuôi vạn vật, gặp chỗ nghiêng dốc (*Khảm*) thì chảy trôi; *(2)* Đời người ví như **chiếc cân**: **Năm là Móc cân**, **Giờ là Quả cân**, **Tháng là Đòn cân (Đề Cương)**, còn **Ngày là Vật cân (Chủ mệnh)**!
 * *Quy tắc cân bằng Tiên Thiên – Hậu Thiên:* Nếu Nhật Chủ bẩm khí **quá vượng** mà Tài Quan có sức, dùng vận suy tiết giữ thăng bằng; ngược lại Nhật Chủ **quá yếu** trước Tài Quan nặng thì bắt buộc đi vận Ấn Tỷ nâng đỡ như phép **bổ–tả của Y gia** — không cân nào nghiêng đổ mà chẳng sinh họa!
-* **Phả hệ truyền thừa chính sử:** Từ **Lạc Lục Tử** thời Chiến Quốc *(lấy Năm làm gốc)* → Quý Cốc, Đổng Trọng Thư, Quản Lộ, Quách Phác, Viên Thiên Cang, Nhất Hành → **Lý Hư Trung** thời Đường *(đổi sang lấy Ngày)* → **Ma Y, Trần Hy Di & Từ Cư Dịch** *(tự Tử Bình, người Đông Hải ẩn tại núi Tây Đường Hoa Sơn)* lược bỏ Nạp Âm để chuyên dùng Ngũ Hành Nhật Chủ → Tăng Đạo Hồng thời Nam Tống → **Từ Đại Thăng** viết *Tam Mệnh Uyên Nguyên, Định Chân Luận, Kế Thiện Thiên*.
+* **Phả hệ truyền thừa chính sử:** Từ **Lạc Lục Tử** thời Chiến Quốc *(lấy Năm làm gốc)* → Quý Cốc, Đổng Trọng Thư, Quản Lộ, Quách Phác, Viên Thiên Cang, Nhất Hành → **Lý Hư Trung** thời Đường *(đổi sang lấy Ngày)* → **Ma Y, Trần Hy Di & Từ Cư Dịch** *(tự Tử Bình, người Đông Hải ẩn tại động Tây Đường, núi Thái Hoa)* lược bỏ Nạp Âm để chuyên dùng Ngũ Hành Nhật Chủ → Tăng Đạo Hồng thời Nam Tống → **Từ Đại Thăng** viết *Tam Mệnh Uyên Nguyên, Định Chân Luận, Kế Thiện Thiên*.
 
 ## II. Tính Tình & Hình Dáng Ngũ Hành Theo Trạng Thái *Vượng · Quá · Bất Cập · Tử Tuyệt*
 
@@ -34,7 +34,7 @@
 
 | Hành Bị Khắc Quá Độ | Điểm Yếu Tạng Phủ & Triệu Chứng Cổ Truyền | Phương Pháp Điều Hòa *(Theo Nội Kinh)* |
 | ---| ---| ---|
-| **Mộc bị Kim khắc** *(Giáp Ất gặp quá nhiều Canh–Tân và Thân–Dậu)* | **Can Đởm** *(Mắt · Gân · Tay Chân · Đầu Mặt)* : tê nhức gân cốt, chóng mặt, lệch miệng mắt, sảy thai hoặc ho khan không có Thủy hòa. | **Tả Đông (Mộc/Hỏa) – Bổ Thủy** dưỡng can sinh mộc; kỵ dùng đao châm thô bạo khi Hỏa/Kim tranh chiến! |
+| **Mộc bị Kim khắc** *(Giáp Ất gặp quá nhiều Canh–Tân và Thân–Dậu)* | **Can Đởm** *(Mắt · Gân · Tay Chân · Đầu Mặt)* : tê nhức gân cốt, chóng mặt, lệch miệng mắt, sảy thai hoặc ho khan không có Thủy hòa. | **Tả Nam (Hỏa) – Bổ Bắc (Thủy)** dưỡng can sinh mộc; kỵ dùng đao châm thô bạo khi Hỏa/Kim tranh chiến! |
 | **Hỏa bị Thủy khắc** *(Bính Đinh gặp quá nhiều Nhâm Quý Hợi Tý)* | **Tâm & Tiểu Trường** *(Mắt · Lưỡi · Khí Huyết)* : đau tức tim, phát sốt, nói khó, mắt mờ nhược thị, kinh nguyệt hay rôm sảy nóng trong. | Dùng **Mộc thông quan Thủy → Hỏa**; chú ý *Bính kỵ thượng viêm, Đinh ngại hạ thấp* dễ hao huyết. |
 | **Thổ bị Mộc khắc** *(Mậu Kỷ gặp quá nhiều Giáp–Ất và Dần–Mão)* | **Tỳ Vị & Da Thịt** *(Tiêu Hóa)* : đầy bụng biếng ăn, vàng da, nặng chi bên phải, rối loạn ẩm thấp đường ruột. | Cân bằng bằng **Hỏa ấm (sinh Thổ)** hoặc ít Kim tỉa Mộc; tránh ăn uống tích trệ lạnh bụng. |
 | **Kim bị Hỏa khắc** *(Canh Tân gặp quá nhiều Bính Đinh Tỵ Ngọ)* | **Phế & Đại Trường** *(Hô Hấp · Da · Lông Tóc)* : nghẹt mũi ho suyễn, trĩ lở nhiệt, da khô nẻ, hao tổn khí lực, bệnh phần ruột già. | **Thổ tiết Hỏa sinh Kim** hoặc **Thủy nhuận Kim**; Hỏa quỷ cần thuốc sắc nước, Kim quỷ kỵ châm cứu bừa. |
@@ -109,7 +109,7 @@ Vạn Dân Anh cực lực **phê phán thói quen sai lầm** lấy *năm Can D
 | Vai Trò Lục Thân | Quy Tắc Chuẩn Âm Dương *(Ví Dụ Thí Điểm Giáp & Ất)* | Ý Nghĩa Luận Đoán Trong *Tử Bình* *(Cần Xét Trụ & Cung)* |
 | ---| ---| ---|
 | **Mẹ** *(Ấn Thụ)* & **Cha** *(Thiên Tài)* | **Mẹ** = Âm sinh Ngã *(Giáp & Ất đều lấy Quý Thủy làm Mẹ)*. **Cha** = Can hợp với Mẹ *(Mậu hợp Quý → Giáp & Ất đều lấy Mậu Thổ làm Cha)*. | Chính Ấn vượng sinh Mẹ trường thọ hiền hậu; Thiên Tài quy lộc Cha giàu sang; kỵ *Tài nhiều hoại Ấn (tổn Mẹ)* hay *Tỷ Kiếp trùng điệp (tổn Cha)*. |
-| **Vợ / Chồng** *(Tài · Quan)* | **Nam** lấy **Tài** *(Chính Tài = Vợ, Thiên Tài = Tình phụ)* — cùng ví dụ Giáp & Ất lấy **Kỷ Thổ** làm chính thất! **Nữ** lấy **Quan** *(Nam Can Dương Canh Kim làm Phu tinh chuẩn)*. | Thê tinh ngồi Trường Sinh Lộc Mã Quý Nhân = vợ hiền tài đức; kỵ Tài vào Khố/Tử Tuyệt hay Tỷ Kiếp đoạt Tài *(hoặc Nhật–Thời Tương Xung như Thân–Thìn, Mùi–Hợi, Dần–Tuất gọi Tỉnh Lan Xung gây bất hòa)*. |
+| **Vợ / Chồng** *(Tài · Quan)* | **Nam** lấy **Tài** *(Chính Tài = Vợ, Thiên Tài = thiếp/vợ lẽ)* — cùng ví dụ Giáp & Ất lấy **Kỷ Thổ** làm chính thất! **Nữ** lấy **Quan** *(Canh Kim (dương kim) làm Phu tinh chuẩn cho cả Giáp lẫn Ất)*. | Thê tinh ngồi Trường Sinh Lộc Mã Quý Nhân = vợ hiền tài đức; kỵ Tài vào Khố/Tử Tuyệt hay Tỷ Kiếp đoạt Tài *(hoặc Nhật–Thời Tương Xung như Thân–Thìn, Mùi–Hợi, Dần–Tuất gọi Tỉnh Lan Xung gây bất hòa)*. |
 | **Anh Em** *(Tỷ Kiếp)* | **Khỏe hơn là Anh, yếu hơn là Em** *(không phân biệt máy móc Can sinh trước hay sau)* — Tỷ Kiên là đồng khí, Kiếp Tài dễ tranh đoạt. | Đóng tại **Tháng (Miêu)** đắc lệnh sinh vượng thì anh em đông đúc trợ lực; gặp Quan Sát vượng hình xung tại Tháng thì anh em dễ xa cách khó nhờ. |
 | **Con Cái** *(Quan Sát · Thực Thương)* | **Nam** lấy Quan Sát *(Dương Can là Con Trai, Âm Can là Con Gái — Giáp/Ất đều lấy Canh làm Trai, Tân làm Gái)*; **Nữ** lấy Thực Thương *(Ta sinh)*. | Con đóng tại **Giờ (Quả)** tại chỗ Trường Sinh – Lâm Quan – Đế Vượng không bị Không Vong/Xung Phá thì con cái thành đạt hiếu thảo; quá bị Thực/Ấn khắc lại muộn con. |
 * **Luật Cửu Tộc theo Bốn Trụ:** Năm (Tổ phụ / Cha) · Thai Nguyên (Mẹ) · Tháng (Cha Mẹ & Anh Em / Đồng liêu) · Ngày (Thân mình & Vợ/Chồng) · Giờ (Con cái & Hậu vận). Đặc biệt nhấn mạnh: **phải xem Tứ Trụ có Cứu Ứng và Nguyệt Lệnh hay không**, chớ thấy chữ Không Vong hay Cô Quả mà vội kết luận vô duyên!
@@ -126,7 +126,7 @@ Vạn Dân Anh cực lực **phê phán thói quen sai lầm** lấy *năm Can D
 
 | Giờ Sinh | Cách Cục & Cốt Lõi Lý Số *(Lục Giáp Nhật)* | Điều Kiện Thành Công & Điểm Cần Tránh |
 | ---| ---| ---|
-| **Giáp Tý** | *Ẩn Thủy sinh Ấn* *(Giáp Tý gặp Giáp Tý là Tử Diêu Tỵ Lộc)* | Cần tháng thông Mộc/Kim khí, kỵ Kỷ phá Ấn; riêng Giáp Tý nhật kỵ Sửu trói, Ngọ xung. |
+| **Giáp Tý** | *Ẩn Thủy sinh Ấn* *(Giáp Tý gặp Giáp Tý là Tý Dao Tỵ Cách)* | Cần tháng thông Mộc/Kim khí, kỵ Kỷ phá Ấn; riêng Giáp Tý nhật kỵ Sửu trói, Ngọ xung. |
 | **Ất Sửu** | *Kim Thần Dương Nhẫn Kiếp Tài* *(tàng Tài Quan dưới Kiếp)* | Cần **Hỏa cục chế Kim Thần** mới thuần hòa đại quý; gặp Thủy vượng thành hung bạo! |
 | **Bính Dần** | *Nhật Lộc Quy Thời (Thanh Vân Đắc Lộ)* + Thực Thần Thọ Tinh | Quý nhất **không thấy Quan Sát và Thân xung Lộc**; hợp tháng Hỏa Mộc. |
 | **Đinh Mão** | *Thương Quan Dương Nhẫn* *(thương Khắc Chính Quan Tân)* | Lộ Tân thành họa lớn; cần **Thất Sát hợp Nhẫn** hoặc tháng Thìn Tuất Sửu Mùi chế. |
@@ -304,7 +304,7 @@ Vạn Dân Anh cực lực **phê phán thói quen sai lầm** lấy *năm Can D
 | Giờ Sinh | Cách Cục & Cốt Lõi Lý Số *(Lục Quý Nhật)* | Điều Kiện Thành Công & Điểm Cần Tránh |
 | ---| ---| ---|
 | **Nhâm Tý** | *Thanh Vân Đắc Lộ (Nhật Lộc tại Tý)* | **Tránh Mậu–Kỷ và Ngọ–Mùi xung phá**; hợp tháng Mộc/Thủy tú lệ văn quý *(có Mậu cần Giáp hợp!)*. |
-| **Quý Sửu** | *Chi Trung Ẩn Quỷ / Sửu Diêu Tỵ Lộc* | Nếu trùng nhiều Sửu – Dần *(không lộ Mậu Kỷ)* **hình hợp xuất Bính Mậu ở Tỵ** đại quý! |
+| **Quý Sửu** | *Chi Trung Ẩn Quỷ / Sửu Tỵ Dao Hợp* | Nếu trùng nhiều Sửu – Dần *(không lộ Mậu Kỷ)* **hình hợp xuất Bính Mậu ở Tỵ** đại quý! |
 | **Giáp Dần** | *Hình Hợp Tài Quan* *(Dần hình Tỵ lấy Bính Mậu)* | **Kỵ Canh Thân xung Dần & lộ Mậu Kỷ điền thực** *(bản Quyển 9 Tứ Khố ghi thiếu danh sách ví dụ mục này)*. |
 | **Ất Mão** | *Thực Thần Cán Vượng* *(Ất Học Đường + Trường Sinh Quý)* | Tránh **Kỷ – Tân – Ngọ – Dậu** phá Thực Lộc; Xuân sinh hành vận Bắc công danh hiển đạt! |
 | **Bính Thìn** | *Thân Tọa Quan Khố* *(Mậu Kỷ khố tại Thìn)* | Thủy cục che hết Mộc làm **không có Giáp phá Quan khố** = thanh cao phúc lộc! |
@@ -319,7 +319,7 @@ Vạn Dân Anh cực lực **phê phán thói quen sai lầm** lấy *năm Can D
 ## III. Bốn Nguyên Tắc Bất Biến Để Dùng Quyển 8–9 Cho Đúng Lý Thuyết *Tam Mệnh*
 
 1. **Giờ chỉ là chốt cuối** *(Quả)*, **Tháng mới là Chủ soái** *(Đề Cương)*: Mọi câu quyết như *Nhật Lộc Quy Thời* hay *Lục Âm Triều Dương* đều bắt buộc cộng thêm **Thông Nguyệt Khí** hoặc **Hữu Ỷ Thác**. Thấy giờ tốt mà tháng suy bội phản tuyệt đối chớ khen bừa!
-2. **Đính chính lỗi khắc ván chữ nhỏ trong bản cổ Tứ Khố:** Ở Quyển 9, tiêu đề mục lớn đã ghi đúng ngày *Kỷ giờ Giáp Tý* nhưng dòng chi tiết mở đầu lại khắc nhầm thành *Kỷ Tỵ nhật Canh Tý thời*, *Canh nhật Canh Dần* ruột viết *Mậu Dần*, *Quý nhật Quý Mùi* ruột viết *Kỷ Mùi*; còn Quyển 8 mục *Lục Mậu ngày giờ Nhâm Tuất* bị khắc nhầm tiêu đề thành *Mậu Tuất* — người học hiện đại phải kiểm lại bằng **Ngũ Thử Độn** trước khi áp dụng.
+2. **Đính chính lỗi khắc ván chữ nhỏ trong bản cổ Tứ Khố:** Ở Quyển 9, tiêu đề mục lớn đã ghi đúng ngày *Kỷ giờ Giáp Tý* nhưng mục ngày thứ ba (*Kỷ Tỵ nhật*) lại khắc nhầm thành *Kỷ Tỵ nhật Canh Tý thời*, *Canh nhật Canh Dần* ruột viết *Mậu Dần*, *Quý nhật Quý Mùi* ruột viết *Kỷ Mùi*; còn Quyển 8 mục *Lục Mậu ngày giờ Nhâm Tuất* bị khắc nhầm tiêu đề thành *Mậu Tuất* — người học hiện đại phải kiểm lại bằng **Ngũ Thử Độn** trước khi áp dụng.
 3. **Không đếm máy móc danh sách ví dụ quan chức thời Minh:** Chính Vạn Dân Anh đã chú rõ ở đầu Quyển 8 *(lịch triều trước có khi chép sai giờ hoặc lấy theo tiền sử)* — ví dụ chỉ giúp minh họa cấu trúc *Thân – Nguyệt – Vận* hợp nhau như thế nào.
 4. **Hợp nhất Quyển 1–2 (Tiên thiên Khí Hóa) + Quyển 3–6 (Cách Cục) + Quyển 7–9 (Nhân sự & 120 Nhật Thời):** Đọc đủ trọn bộ chín quyển mới thành hệ thống Tử Bình lập thể vừa vững thiên văn lịch pháp vừa sát thực tiễn cuộc sống!
 
