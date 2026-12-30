@@ -1,6 +1,6 @@
 {
   "schema_version": "thien_quan_36_archetypes_v1",
-  "source": "Q4 p0268-p0271 (Phase A Batch 3-4 thâm nhuần 2026-05-20)",
+  "source": "Tử Vi Đẩu Số Toàn Thư Q4, tr. 268–271",
   "source_quote_hv": "Mệnh tinh thời khắc độ số tổng luận",
   "source_quote_zh": "命星时刻度数总论",
   "paradigm_note": "36 hình mẫu ứng với 12 giờ × 3 khắc (thượng/trung/hạ), gợi ý nét tính cách, lục thân, sự nghiệp và tổ nghiệp chỉ qua giờ sinh + khắc — hữu ích khi người đọc chưa nhớ đủ thông tin lập lá số đầy đủ.",
@@ -125,7 +125,7 @@
     {
       "hour": "Thìn", "khac": "thượng", "cung_name": "Thiên Ấn cung",
       "source_ref": "Q4 p0269 r006-r007",
-      "summary_vi": "(p0269 r006 header — chi tiết ở r007+, cần đọc thêm)"
+      "summary_vi": "Chưa trích đủ nội dung chi tiết ở Quyển 4, tr. 269 — xem bản gốc."
     },
     {
       "hour": "Thìn", "khac": "trung", "cung_name": "(unnamed)",
@@ -322,7 +322,7 @@
       "luc_than": "thiểu kháo, huynh đệ vô tình",
       "su_nghiep": "trung mạt tắc cát, tự thành gia",
       "summary_vi": "Mẹ mất sớm, làm việc hơi có năng, anh em vô tình, cuối đời thành gia",
-      "variant_note": "Q4 p0271 r006-r007 có 'Hựu Thiên Quán Phân Cung' (variant 2) với rule khác — KHÔNG cô lập + xuất tổ thành gia + con muộn + cuối đời cát"
+      "variant_note": "Quyển 4, tr. 271 có dị bản 'Hựu Thiên Quán Phân Cung' với lời giải khác: không cô lập, xuất tổ thành gia, con muộn và cuối đời cát."
     },
     {
       "hour": "Hợi", "khac": "trung", "cung_name": "(unnamed)",
