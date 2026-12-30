@@ -725,13 +725,17 @@ def build_trang_hoi_tu(
 
     if isinstance(nhan_tuong_profile, Mapping) and nhan_tuong_profile:
         def _run_nhan_tuong() -> dict[str, Any]:
-            from engine.nhan_tuong.cross_ref import evaluate_strata12_cards
+            from engine.nhan_tuong.cross_ref import (
+                evaluate_strata12_cards,
+                summarize_profile_for_convergence,
+            )
 
-            nt_cards = evaluate_strata12_cards(dict(nhan_tuong_profile))
-            citations_by_school["nhan_tuong_hoc"] = _pull_citations("nhan_tuong_hoc", dict(nhan_tuong_profile), limit=1)
+            nt_profile = dict(nhan_tuong_profile)
+            nt_cards = evaluate_strata12_cards(nt_profile)
+            citations_by_school["nhan_tuong_hoc"] = _pull_citations("nhan_tuong_hoc", nt_profile, limit=1)
             return {
                 "cards_matched": len(nt_cards),
-                "summary_vi": f"Đã đối chiếu hồ sơ Nhân Tướng ({len(nt_cards)} thẻ gợi ý theo nguyên lý cổ thư).",
+                "summary_vi": summarize_profile_for_convergence(nt_profile, nt_cards),
             }
 
         nt_sum = _run_school("nhan_tuong_hoc", _run_nhan_tuong, errors)

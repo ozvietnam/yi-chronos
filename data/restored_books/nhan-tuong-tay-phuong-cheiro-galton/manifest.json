@@ -5,6 +5,7 @@
   "author": "Cheiro (Count Louis Hamon) & Sir Francis Galton",
   "school": "nhan_tuong_hoc",
   "language_orig": "en",
+  "extractor": "lop_chu",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
   "sources_http_200": [

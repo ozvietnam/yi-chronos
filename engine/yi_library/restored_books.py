@@ -213,6 +213,10 @@ BOOK_TITLES = {
     "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
     "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
     "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
+    # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
+    "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Cổ Điển — Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân",
+    "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
+    "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Hệ phái Hi Di)",
 }
 
 # Categories — for grouping in UI
@@ -267,9 +271,13 @@ BOOK_CATEGORIES = {
     "balliett-philosophy-of-numbers": "Tham khảo ngoài môn",
     "campbell-your-days-are-numbered": "Tham khảo ngoài môn",
     "cheiro-book-of-numbers": "Tham khảo ngoài môn",
+    "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Học",
+    "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Học",
+    "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Nhân Tướng Học",
 }
 
 _CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Nhân Tướng Học", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu")),
     ("Tử Vi Đẩu Số", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
     ("Tứ Trụ — Bát Tự", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi", "ha-lac")),
     ("Bốc Phệ", ("boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
@@ -360,7 +368,9 @@ def list_books() -> list[dict[str, Any]]:
                     pages = dg_pages if _is_count(dg_pages) else len(dg_rows)
 
         subj = resolve_subject(bid)
-        maturity_rung, maturity_label = resolve_maturity(quality_rank)
+        is_pd = bool(manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN")
+        license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
+        maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
         is_ref_stub = subj["subject_id"] == REFERENCE_SUBJECT_ID
 
         books.append({
@@ -375,6 +385,8 @@ def list_books() -> list[dict[str, Any]]:
             "extractor": extractor,
             "source_quality_rank": quality_rank,
             "upgraded_from_doc_gg": upgraded,
+            "public_domain": is_pd,
+            "source_license_spdx": license_spdx,
             "model": manifest.get("model", ""),
             "total_pages": pages,
             "chars": chars,
@@ -438,7 +450,9 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
                     res["page"] = page
                 return res
 
-    maturity_rung, maturity_label = resolve_maturity(quality_rank)
+    is_pd = bool(manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN")
+    license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
+    maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
 
     if page:
         # Try per-page file
@@ -459,6 +473,8 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
                 "extractor": extractor,
                 "source_quality_rank": quality_rank,
                 "upgraded_from_doc_gg": upgraded,
+                "public_domain": is_pd,
+                "source_license_spdx": license_spdx,
                 "page": page,
                 "content_md": md,
                 "chars": len(md),
@@ -481,11 +497,192 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
         "extractor": extractor,
         "source_quality_rank": quality_rank,
         "upgraded_from_doc_gg": upgraded,
+        "public_domain": is_pd,
+        "source_license_spdx": license_spdx,
         "content_md": content,
         "chars": len(content),
         "lexicon_4cot": lex["terms"],
         "homonym_warnings": lex["homonym_warnings"],
     }
+
+
+def _blocked_pdf_url_fetcher(url: str) -> dict[str, Any]:
+    raise ValueError(f"Blocked external resource during PDF render: {url}")
+
+
+def _escape_inline_md(raw: str) -> str:
+    import html as _html
+    import re as _re
+
+    esc = _html.escape(raw, quote=True)
+    esc = _re.sub(
+        r"\[([^\]]+)\]\((https://[^)\s]+)\)",
+        lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
+        esc,
+    )
+    esc = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc)
+    esc = _re.sub(r"`([^`]+)`", r"<code>\1</code>", esc)
+    return esc
+
+
+def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
+    import html as _html
+
+    blocks: list[str] = []
+    lines = md_text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        if not line.strip():
+            i += 1
+            continue
+        if line.startswith("# "):
+            blocks.append(f"<h1>{_escape_inline_md(line[2:].strip())}</h1>")
+            i += 1
+            continue
+        if line.startswith("## "):
+            blocks.append(f"<h2>{_escape_inline_md(line[3:].strip())}</h2>")
+            i += 1
+            continue
+        if line.startswith("### "):
+            blocks.append(f"<h3>{_escape_inline_md(line[4:].strip())}</h3>")
+            i += 1
+            continue
+        if line.startswith("> "):
+            quote_lines: list[str] = []
+            while i < len(lines) and lines[i].startswith(">"):
+                quote_lines.append(lines[i].lstrip(">").strip())
+                i += 1
+            blocks.append(f"<blockquote>{_escape_inline_md(' '.join(quote_lines))}</blockquote>")
+            continue
+        if line.startswith("|") and i + 1 < len(lines) and "---" in lines[i + 1]:
+            headers = [c.strip() for c in line.strip("|").split("|")]
+            i += 2
+            rows_html: list[str] = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                cols = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                tds = "".join(f"<td>{_escape_inline_md(c)}</td>" for c in cols)
+                rows_html.append(f"<tr>{tds}</tr>")
+                i += 1
+            ths = "".join(f"<th>{_escape_inline_md(h)}</th>" for h in headers)
+            blocks.append(f"<table><thead><tr>{ths}</tr></thead><tbody>{''.join(rows_html)}</tbody></table>")
+            continue
+        if line.startswith("- ") or line.startswith("* "):
+            items: list[str] = []
+            while i < len(lines) and (lines[i].startswith("- ") or lines[i].startswith("* ")):
+                items.append(f"<li>{_escape_inline_md(lines[i][2:].strip())}</li>")
+                i += 1
+            blocks.append(f"<ul>{''.join(items)}</ul>")
+            continue
+        para_lines = [line.strip()]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", ">", "|", "- ", "* ")):
+            para_lines.append(lines[i].strip())
+            i += 1
+        blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")
+
+    safe_title = _html.escape(title)
+    safe_sub = _html.escape(subtitle)
+    return f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>{safe_title}</title>
+<style>
+@page {{ size: A5; margin: 1.8cm 1.5cm 2cm 1.5cm;
+  @bottom-center {{ content: counter(page); color: #8a6d3b; font-size: 8.5pt; }} }}
+@page :first {{ @bottom-center {{ content: ""; }} }}
+body {{ font-family: Georgia, "Noto Serif", "Times New Roman", serif; color: #2b241c; line-height: 1.6; font-size: 10pt; background: #fffdf8; }}
+.cover {{ border-bottom: 2px solid #b83227; padding-bottom: 10pt; margin-bottom: 14pt; }}
+.cover-eyebrow {{ font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6d3b; }}
+.cover-title {{ font-size: 16pt; color: #b83227; margin: 4pt 0; }}
+.cover-sub {{ font-size: 9pt; color: #5b4d3c; }}
+h1 {{ font-size: 14pt; color: #b83227; border-bottom: 1.5px solid #b83227; padding-bottom: 3pt; margin-top: 14pt; }}
+h2 {{ font-size: 11.5pt; color: #7a581c; border-bottom: 0.8px solid #d9c08a; padding-bottom: 2pt; margin-top: 12pt; page-break-after: avoid; }}
+h3 {{ font-size: 10pt; color: #5a4319; margin: 8pt 0 4pt; page-break-after: avoid; }}
+blockquote {{ border-left: 3px solid #c9a14a; background: #fbf4e4; padding: 6pt 9pt; margin: 6pt 0; color: #3c3022; }}
+table {{ border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.5pt; }}
+th, td {{ border: 0.6px solid #d8caa8; padding: 4pt 5pt; text-align: left; vertical-align: top; }}
+th {{ background: #f3e8cf; color: #634614; }}
+ul {{ padding-left: 16pt; margin: 4pt 0; }}
+li {{ margin: 2pt 0; }}
+code {{ background: #f3ece0; padding: 0.5pt 2pt; font-size: 8.5pt; }}
+a {{ color: #7a581c; text-decoration: none; }}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-eyebrow">YI-CHRONOS · Thư viện Cổ tịch Công cộng</div>
+  <div class="cover-title">{safe_title}</div>
+  <div class="cover-sub">{safe_sub}</div>
+</div>
+{''.join(blocks)}
+</body>
+</html>"""
+
+
+def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
+    """Xuất PDF A5 cho sách phục chế THUỘC PHẠM VI CÔNG CỘNG (`decisions/0049`).
+
+    - Trả `None` nếu không tìm thấy `book_id` (hoặc tên tệp không hợp lệ).
+    - Ném `PermissionError` nếu sách không khai báo rõ `public_domain: true` và
+      `source_license_spdx: "PUBLIC-DOMAIN"` (khóa cứng sách hiện đại/chưa rõ bản quyền).
+    - Ném `RuntimeError` nếu máy chủ thiếu thư viện WeasyPrint.
+    """
+    import hashlib
+    import re as _re
+    import tempfile
+    import threading
+
+    root = _resolve_library_root()
+    book_dir = _safe_child_dir(root, book_id)
+    if book_dir is None or not book_dir.is_dir():
+        return None
+    content_path = book_dir / "content.md"
+    if not content_path.is_file():
+        return None
+
+    manifest = _read_manifest(book_dir)
+    if not (manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN"):
+        raise PermissionError("Chỉ cho phép xuất PDF đối với sách thuộc phạm vi công cộng (Public Domain).")
+
+    md_text = content_path.read_text(encoding="utf-8")
+    digest = hashlib.sha256(md_text.encode("utf-8")).hexdigest()[:16]
+    safe_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", book_id).strip("-") or "sach-co"
+    filename = f"yi-chronos-{safe_slug}.pdf"
+
+    cache_dir = Path(tempfile.gettempdir()) / "yi_restored_pdf_cache"
+    cache_file = cache_dir / f"{safe_slug}-{digest}.pdf"
+    if cache_file.is_file():
+        cached = cache_file.read_bytes()
+        if cached.startswith(b"%PDF-"):
+            return cached, filename
+
+    title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
+    author = str(manifest.get("author") or "Tư liệu công cộng")
+    subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
+    html_doc = _markdown_to_safe_pdf_html(title, subtitle, md_text)
+
+    try:
+        import weasyprint
+    except (ImportError, OSError) as exc:
+        raise RuntimeError(f"Thiếu thư viện dựng PDF WeasyPrint trên máy chủ: {exc}") from exc
+
+    lock = globals().setdefault("_RESTORED_PDF_LOCK", threading.Lock())
+    with lock:
+        try:
+            pdf_bytes = bytes(weasyprint.HTML(string=html_doc, url_fetcher=_blocked_pdf_url_fetcher).write_pdf())
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
+
+    if not pdf_bytes.startswith(b"%PDF-"):
+        raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_file.write_bytes(pdf_bytes)
+    except OSError:
+        pass
+    return pdf_bytes, filename
 
 
 def search_books(query: str, max_results: int = 50) -> list[dict[str, Any]]:

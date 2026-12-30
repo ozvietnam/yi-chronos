@@ -332,3 +332,64 @@ def build_portrait_synthesis(
         "featured_classics": featured_classics,
         "seven_day_plan": seven_day_plan,
     }
+
+
+def summarize_profile_for_convergence(
+    profile: Mapping[str, Any],
+    cards: list[dict[str, Any]],
+) -> str:
+    """Tạo tóm tắt riêng theo hồ sơ thật cho Trang Hội Tụ (tránh lặp văn mẫu, không lộ mã máy)."""
+    raw_state = str(profile.get("self_reported_state") or "").strip().lower()
+    lighting = str(profile.get("lighting_quality") or "").strip().lower()
+    gaze = str(profile.get("gaze_steadiness") or "").strip().lower()
+    posture = str(profile.get("posture") or "").strip().lower()
+    voice = str(profile.get("voice_rhythm") or "").strip().lower()
+    palm_concern = str(profile.get("palm_concern") or "").strip().lower()
+    hand_type = str(profile.get("hand_type") or "").strip().lower()
+    dist_cm = profile.get("capture_distance_cm")
+
+    parts: list[str] = []
+    if raw_state in {"thieu_ngu", "met_moi", "tired", "sleep_deprived"}:
+        parts.append("Đang thiếu ngủ hoặc mỏi mệt nên chưa dùng sắc diện tạm thời để xét xu hướng dài")
+    elif raw_state in {"cang_thang", "lo_au", "stressed"}:
+        parts.append("Tâm trạng đang căng nên ưu tiên thở chậm và thả lỏng nét mặt trước khi đối chiếu")
+    elif raw_state in {"on_dinh", "tinh_tao", "calm", "steady"}:
+        parts.append("Trạng thái nghỉ ngơi ổn định, thuận lợi để đọc thần thái và khí sắc lúc này")
+
+    if gaze == "vung":
+        parts.append("ánh mắt giữ được độ định tĩnh")
+    elif gaze == "phan_tan":
+        parts.append("ánh nhìn hơi phân tán, nên nghỉ mắt ngắn")
+
+    if posture == "ngay_ngan":
+        parts.append("tư thế ngay ngắn giúp tổng thể đĩnh đạc")
+
+    if voice == "deu_am":
+        parts.append("giọng đều âm, rõ chữ")
+
+    if isinstance(dist_cm, (int, float)) and not isinstance(dist_cm, bool) and dist_cm <= 40:
+        parts.append("khoảng cách chụp gần (~30 cm) dễ làm biến dạng nhẹ tỷ lệ sống mũi")
+
+    if lighting in {"nguoc_sang", "thieu_sang", "toi", "chay_sang"}:
+        lighting_vi = {
+            "nguoc_sang": "ngược sáng",
+            "thieu_sang": "thiếu sáng",
+            "toi": "tối",
+            "chay_sang": "cháy sáng",
+        }[lighting]
+        parts.append(f"khung hình {lighting_vi}, cần cân chỉnh ánh sáng tự nhiên trước khi xem màu da")
+
+    if palm_concern:
+        parts.append("đường chỉ tay không định đoạt tuổi thọ hay biến cố cố định")
+    elif hand_type == "philosophic":
+        parts.append("dáng bàn tay thiên về phân tích tỉ mỉ nhưng hành vi thực tế vẫn quyết định chính")
+
+    if not parts:
+        return (
+            f"Đã tham chiếu {len(cards)} điểm đọc theo thứ bậc Hình < Khí < Thần < Tâm "
+            "cùng nếp sinh hoạt hiện tại."
+        )
+
+    lead = "; ".join(parts)
+    return f"{lead[0].upper()}{lead[1:]}. (Đối chiếu {len(cards)} điển tịch theo Hình < Khí < Thần < Tâm.)"
+

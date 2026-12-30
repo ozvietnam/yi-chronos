@@ -1,7 +1,7 @@
-"""Danh mục chủ 7 môn × 4 nấc trưởng thành và Từ điển cổ thư 4 cột PUBLIC-DOMAIN.
+"""Danh mục chủ 8 môn × 4 nấc trưởng thành và Từ điển cổ thư 4 cột PUBLIC-DOMAIN.
 
 Module này cung cấp lớp phân loại thống nhất cho thư viện sách phục chế (`restored_books.py`):
-- 7 kệ môn chính + 1 nhóm tách riêng `tham_khao_ngoai_mon` (3 bản tóm tắt tiếng Anh)
+- 8 kệ môn chính + 1 nhóm tách riêng `tham_khao_ngoai_mon` (3 bản tóm tắt tiếng Anh)
 - 4 nấc trưởng thành từ chữ thô đến bản dịch/chú chuẩn
 - Xếp hạng chất lượng nguồn: `lop_chu (3) > markitdown (2) > ocr+gemma (1)`
 - Bộ nạp Từ điển cổ thư 4 cột (`NGUYEN_VAN` & `PUBLIC-DOMAIN`), khử trùng `w01SourceId`
@@ -43,6 +43,7 @@ SUBJECT_SHELVES: dict[str, str] = {
     "ky_mon_thai_at": "Kỳ Môn & Độn Toán",
     "ha_lac_hoang_cuc": "Hà Lạc, Hoàng Cực & Thiết Bản",
     "lich_phong_thuy": "Lịch Pháp & Phong Thủy",
+    "nhan_tuong": "Nhân Tướng Học",
     REFERENCE_SUBJECT_ID: "Tham khảo ngoài môn (EN)",
 }
 
@@ -68,6 +69,7 @@ SUBJECT_SCHOOL_TAGS: dict[str, tuple[str, ...]] = {
     "ky_mon_thai_at": ("ky_mon",),
     "ha_lac_hoang_cuc": ("ha_lac", "dich_hoc"),
     "lich_phong_thuy": (),
+    "nhan_tuong": ("nhan_tuong_hoc",),
     REFERENCE_SUBJECT_ID: (),
 }
 
@@ -125,6 +127,10 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
     "chon-viec-theo-lich-am": "lich_phong_thuy",
     "lac-thu-cuu-tinh-phong-thuy-nha-o": "lich_phong_thuy",
     "phong-thuy-tam-quai-trach": "lich_phong_thuy",
+    # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
+    "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan_tuong",
+    "nhan-tuong-tay-phuong-cheiro-galton": "nhan_tuong",
+    "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "nhan_tuong",
     # Tham khảo ngoài môn EN (3)
     "balliett-philosophy-of-numbers": REFERENCE_SUBJECT_ID,
     "campbell-your-days-are-numbered": REFERENCE_SUBJECT_ID,
@@ -132,6 +138,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
 }
 
 _SUBJECT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("nhan_tuong", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu")),
     ("tu_vi", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
     ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do")),
     ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),

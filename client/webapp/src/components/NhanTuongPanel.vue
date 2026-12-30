@@ -1347,6 +1347,11 @@ onBeforeUnmount(() => {
           <ul v-if="report.ethics_and_limits?.length" class="nt-card-list nt-muted">
             <li v-for="(el, i) in report.ethics_and_limits" :key="i">{{ el }}</li>
           </ul>
+          <p class="nt-muted" style="margin: 8px 0 0;">
+            Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
+            (Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thần Tướng Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
+            Xem đủ 29 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
+          </p>
         </div>
       </details>
     </article>
