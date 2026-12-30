@@ -671,4 +671,15 @@ describe("NhanTuongPanel", () => {
     await flush();
     expect(drawer.textContent).toContain("Chưa tải được dữ liệu 24 tiết khí lúc này.");
   });
+
+  it("nhúng biểu đồ phân bố chuẩn Galton 1892 theo từng ngón tay trong ngăn thu gọn", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => MOCK_REPORT })));
+    await mountPanel();
+    const drawer = host.querySelector(".nt-galton-drawer");
+    expect(drawer).not.toBeNull();
+    expect(drawer.open).toBe(false);
+    expect(drawer.textContent).toContain("Galton 1892");
+    expect(drawer.textContent).toContain("17%");
+    expect(drawer.textContent).toContain("86%");
+  });
 });
