@@ -211,7 +211,8 @@ def tu_vi_star_profiles() -> dict[str, object]:
         if not p.exists():
             return None
         try:
-            return _json.loads(p.read_text(encoding="utf-8"))
+            raw_deep = _json.loads(p.read_text(encoding="utf-8"))
+            return ngu_uan_mod.sanitize_public_obj(raw_deep)
         except (OSError, _json.JSONDecodeError):
             return None
 
@@ -268,7 +269,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
     return {
         "status": "ok",
         "nen_tang": vong_sinh_khac(),
-        "profiles": profiles,
+        "profiles": ngu_uan_mod.sanitize_public_obj(profiles),
         "paradigm_note": (
             "Sao không tốt không xấu — mỗi sao là một dạng lực sống; "
             "miếu hay hãm là độ khó của bài học tại từng đất cung, không phải lời khen chê."

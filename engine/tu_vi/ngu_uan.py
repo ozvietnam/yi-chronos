@@ -20,9 +20,11 @@ Nguồn dữ liệu: ``data/yi_wiki/tuvibonba_ngu_uan.json`` (build bởi
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 # Volume mount /opt/yi-chronos/data shadows data/ trong Docker — embedded first
@@ -62,12 +64,84 @@ def _canon(s: str) -> str:
     return _strip_accents(s).lower().strip().replace(" ", "_").replace("-", "_")
 
 
+_PUBLIC_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Khóa bộ nhớ nội bộ & ghi chú đối chiếu nội bộ
+    (re.compile(r"\s*\(\s*cross-ref\s+[^)]*\)", re.I), ""),
+    (re.compile(r"\bcross-ref\s+memory\s+founder_\S+", re.I), ""),
+    (re.compile(r"\bcross-ref\b[^,;.)\n]*", re.I), ""),
+    (re.compile(r"\bfounder_mo_hinh\S*", re.I), "quan điểm đọc đồng dạng"),
+    # Ghi chú kiểm tra qua công cụ dòng lệnh (Bash)
+    (re.compile(r"\s*\([^()]*\bBash\b[^()]*\)", re.I), ""),
+    (re.compile(r"\b(?:đã kiểm chứng|kiểm|xác nhận|tra trực tiếp)\s+(?:qua|bằng)\s+Bash[^,.;)\n]*", re.I), ""),
+    (re.compile(r"\bBash\b", re.I), "hệ thống"),
+    # Đường dẫn tệp & tên hàm Python nội bộ
+    (re.compile(r"engine/yi_lexicon/dang_son_toolkit\.md", re.I), "nguyên lý Đằng Sơn"),
+    (re.compile(r"engine\.tu_vi\.mieu_vuong_ham\.level_at(?:\([^)]*\))?", re.I), "bảng độ sáng"),
+    (re.compile(r"engine/tu_vi/mieu_vuong_ham\.py(?:\s*[—–-]\s*(?:data/tu_vi/mieu_vuong_ham(?:\.json)?|kiểm bằng level_at trên cả 12 địa chi|level_at(?:\([^)]*\))?))?", re.I), "bảng độ sáng"),
+    (re.compile(r"data/tu_vi/mieu_vuong_ham(?:\.json)?", re.I), "bảng độ sáng"),
+    (re.compile(r"engine\.mieu_vuong_ham", re.I), "bảng độ sáng"),
+    (re.compile(r"engine\.tu_vi\.concept_dict\.lookup\([^)]*\)", re.I), "từ điển khái niệm"),
+    (re.compile(r"engine\.tu_vi\.concept_dict", re.I), "từ điển khái niệm"),
+    (re.compile(r"engine\.tu_vi\.ngu_uan\.get_star_v3", re.I), "hồ sơ sao"),
+    (re.compile(r"data/yi_wiki/tuvibonba_ngu_uan\.json(?:\s*,\s*field\s+mieu_ham)?", re.I), "tư liệu tổng hợp"),
+    (re.compile(r"data/yi_wiki/wiki\.sqlite3", re.I), "kho tư liệu"),
+    (re.compile(r"engine/[a-zA-Z0-9_/\.\-]+|data/[a-zA-Z0-9_/\.\-]+", re.I), "tư liệu nội bộ"),
+    (re.compile(r"\bfield\s+mieu_ham\b", re.I), "mục độ sáng"),
+    (re.compile(r"\bconcept_dict\b", re.I), "từ điển khái niệm"),
+    (re.compile(r"\bsao_noi_dung_synth\b", re.I), "kho nội dung sao"),
+    (re.compile(r"\bsao_noi_dung\b(?:\s+id\s*=?\s*\d+(?:-\d+)?)?", re.I), "tư liệu gốc"),
+    (re.compile(r"\batomic_questions\b", re.I), "bộ câu hỏi gốc"),
+    (re.compile(r"\bengine\b", re.I), "hệ thống"),
+    # Siêu dữ liệu build (dạng thường, dict repr, dấu =)
+    (re.compile(r",?\s*['\"]?first_page['\"]?\s*[:=]?\s*\d+(?:\s*,\s*['\"]?occurrences['\"]?\s*[:=]?\s*\d+)?", re.I), ""),
+    (re.compile(r",?\s*['\"]?occurrences['\"]?\s*[:=]?\s*\d+", re.I), ""),
+    # Nhãn quy tắc nội bộ (ngoặc trước, ngoài ngoặc sau)
+    (re.compile(r"\s*\([^()]*\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})[^()]*\)", re.I), ""),
+    (re.compile(r"\bnhư\s+Iron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})\s+vẫn nhắc", re.I), "như nguyên tắc đọc tham chiếu vẫn nhắc"),
+    (re.compile(r"\b(?:đúng tinh thần|theo|như)\s+Iron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})", re.I), "theo nguyên tắc đọc tham chiếu"),
+    (re.compile(r"\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})?\s*[:—–-]?\s*", re.I), ""),
+    # Từ khóa kỹ thuật tiếng Anh & xưng hô người soạn
+    (re.compile(r"\bCONFLICT MAPPING\b", re.I), "khác biệt ánh xạ"),
+    (re.compile(r"\bparadigm\b", re.I), "góc nhìn"),
+    (re.compile(r"\bpredict\b", re.I), "dự đoán cứng"),
+    (re.compile(r"\batoms\b", re.I), "mục tư liệu"),
+    (re.compile(r"\batom\b", re.I), "mục tư liệu"),
+    (re.compile(r"\bRecord\b"), "Tài liệu"),
+    (re.compile(r"\brecord\b"), "tài liệu"),
+    (re.compile(r"không phải em suy diễn", re.I), "không phải suy diễn chủ quan"),
+    (re.compile(r"phải em suy diễn", re.I), "suy diễn chủ quan"),
+)
+
+
+def sanitize_public_text(text: str) -> str:
+    """Lọc sạch khóa bộ nhớ nội bộ, đường dẫn mã, và nhãn quy tắc trước khi trả ra API/UI."""
+    out = text
+    for pat, repl in _PUBLIC_REPLACEMENTS:
+        out = pat.sub(repl, out)
+    out = re.sub(r"\s+([,.;:?!])", r"\1", out)
+    out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return out.strip()
+
+
+def sanitize_public_obj(obj: Any) -> Any:
+    """Đệ quy làm sạch mọi giá trị chuỗi (giữ nguyên khóa dict và số/bool/None)."""
+    if isinstance(obj, str):
+        return sanitize_public_text(obj)
+    if isinstance(obj, dict):
+        return {k: sanitize_public_obj(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize_public_obj(item) for item in obj]
+    return obj
+
+
 @lru_cache(maxsize=1)
 def _load_dataset() -> dict | None:
     for p in _CANDIDATES:
         if p.exists():
             try:
-                return json.loads(p.read_text(encoding="utf-8"))
+                raw = json.loads(p.read_text(encoding="utf-8"))
+                return sanitize_public_obj(raw)
             except (json.JSONDecodeError, OSError):
                 return None
     return None
@@ -215,7 +289,7 @@ def get_star_v3(star_vi: str, mieu_ham_level: str | None = None) -> dict | None:
         "l1_am_duong_ngu_hanh": rec.get("am_duong_ngu_hanh"),
         "l2_goc_tham": rec.get("goc_tham"),
         "l3_ngu_uan": ngu_uan_v3,
-        "l3_atoms_nguon": get_atoms_for_uan(star_vi),
+        "l3_atoms_nguon": sanitize_public_obj(get_atoms_for_uan(star_vi)),
         "l4_khi_vuong_suy": _resolve_khi_vuong_suy(
             rec.get("khi_vuong_suy"), mieu_ham_level
         ),
