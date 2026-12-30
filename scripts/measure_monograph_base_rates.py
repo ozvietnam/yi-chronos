@@ -1418,7 +1418,7 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
     c_transient = sum(1 for c in combos if c[6] == 1 and c[1] == 0)  # 25% khí sắc tụt do thiếu ngủ tạm thời
     c_harmony = sum(1 for c in combos if (c[0] + c[1] + c[2]) >= 2)  # 50% hài hòa >=2/3 kênh hình-khí-thần
     c_strict_all = sum(1 for c in combos if c[0] == 1 and c[1] == 1 and c[2] == 1 and c[3] == 1)  # 6.25%
-    # Bộ vân tay Galton 1892 (PUBLIC-DOMAIN, Macmillan, N = 5000 mẫu ngón tay): Arch ~325 (6.5%), Whorl ~1500 (30%), Loop ~3175 (63.5%)
+    # Bộ vân tay Galton 1892 (PUBLIC-DOMAIN, Macmillan, Table I, N = 5000 ngón tay): Arch 325 (6.5%), Loop 3375 (67.5%), Whorl 1300 (26.0%)
     sp_galton = "SP_GALTON_1892_5000"
     sp512 = "SP_NHAN_TUONG_9FACT_512"
 
@@ -1434,7 +1434,7 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         "nhan-tuong-bg-c5-tu-mi": (sp512, c_hinh_low_than_high, n512, "Ngoại lệ phá cách: Hình chưa đẹp nhưng Thần sáng"),
         "nhan-tuong-bg-c6-thanh-am": (sp512, c_ngon_hollow, n512, "Lời nói thiếu gốc sự thật và hành vi chưa nhất quán"),
         "nhan-tuong-bg-c7-khi-sac-chu-ky": (sp512, c_confound, n512, "Biến động khí sắc bị nhiễu bởi điều kiện ánh sáng/nghỉ ngơi"),
-        "nhan-tuong-cheiro-language-of-hand": (sp_galton, 1500, 5000, "Tỷ lệ vân tay xoáy (Whorl) tham chiếu nền theo corpus công khai Galton 1892"),
+        "nhan-tuong-cheiro-language-of-hand": (sp_galton, 1300, 5000, "Tỷ lệ vân tay xoáy (Whorl 26,0%) tham chiếu nền theo Table I Galton 1892"),
         "nhan-tuong-galton-finger-prints-1892": (sp_galton, 325, 5000, "Tỷ lệ vân cung (Arch ~6,5%) theo Galton Finger Prints (1892, PUBLIC-DOMAIN)"),
         "nhan-tuong-nhan-luan-nguyen-tu-tam-vi-than-quan": (sp512, c_than_and_tam, n512, "Đồng thuận song tầng Thần + Tâm làm chủ Hình"),
         "nhan-tuong-nhan-luan-quyen-ha-hinh-bat-tuc-than-huu-du": (sp512, c_hinh_low_than_high, n512, "Hình bất túc nhưng Thần hữu dư"),
@@ -1469,7 +1469,7 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         },
         sp_galton: {
             "sample_size": 5000,
-            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, PUBLIC-DOMAIN): Arch 325, Whorl 1500, Loop 3175.",
+            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, Table I, PUBLIC-DOMAIN): Arch 325 (6,5%), Loop 3375 (67,5%), Whorl 1300 (26,0%).",
             "deterministic_method": "Thống kê xuất bản 1892 (PUBLIC-DOMAIN, không có dữ liệu người sống)",
         },
     }
