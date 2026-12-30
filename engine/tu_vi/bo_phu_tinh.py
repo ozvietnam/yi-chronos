@@ -180,10 +180,18 @@ def atoms_for_bo(sao_a: str, sao_b: str, limit_per_school: int = 1, la: dict | N
 
 
 def build_all_stars(la_so_input: dict) -> dict[str, list[str]]:
-    """Gom chính tinh + phụ tinh + vòng sao theo chi (chỉ key 12 chi)."""
+    """Gom chính tinh + phụ tinh + vòng sao + sao nhỏ (`sao_nho`, vd `thien_quy`) theo chi (chỉ key 12 chi)."""
     all_stars: dict[str, list[str]] = {}
     for src in ("chinh_tinh_per_palace", "phu_tinh_per_palace", "vong_sao_per_palace"):
         for chi, stars in (la_so_input.get(src) or {}).items():
             if chi in CHI_RING:
-                all_stars.setdefault(chi, []).extend(stars)
+                bucket = all_stars.setdefault(chi, [])
+                for star in stars:
+                    if star not in bucket:
+                        bucket.append(star)
+    for star, idx in (la_so_input.get("sao_nho") or {}).items():
+        if isinstance(idx, int) and not isinstance(idx, bool):
+            bucket = all_stars.setdefault(CHI_RING[idx % 12], [])
+            if star not in bucket:
+                bucket.append(star)
     return all_stars
