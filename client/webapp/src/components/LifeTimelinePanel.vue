@@ -169,7 +169,7 @@ function fmtAge(age) {
         <input v-model.number="inputSpan" type="number" min="20" max="100" step="10" />
       </label>
       <button class="apply-btn" @click="loadTimeline" :disabled="loading">
-        {{ loading ? "Đang tính..." : "Vẽ timeline" }}
+        {{ loading ? "Đang tính..." : "Vẽ dòng thời gian" }}
       </button>
     </div>
 
@@ -276,7 +276,7 @@ function fmtAge(age) {
     </template>
 
     <p v-else class="empty-hint">
-      Chưa có timeline. Nhập ngày giờ sinh và bấm "Vẽ timeline".
+      Chưa có dòng thời gian. Nhập ngày giờ sinh và bấm "Vẽ dòng thời gian".
     </p>
   </section>
 </template>

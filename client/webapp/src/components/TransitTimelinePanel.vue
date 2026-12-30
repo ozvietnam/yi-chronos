@@ -196,7 +196,7 @@ function rowY(natalPoint) {
 
     <p class="t-note">
       Mỗi điểm = một thời khắc khi Mộc/Thổ/Thiên Vương/Hải Vương/Diêm Vương tạo
-      góc lớn với một điểm trong lá số sinh của anh. Đây là "thời tiết cuộc đời".
+      góc lớn với một điểm trong lá số sinh của bạn. Đây là "thời tiết cuộc đời".
     </p>
 
     <ActivePersonBar />
