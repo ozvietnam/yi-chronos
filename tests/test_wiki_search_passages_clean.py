@@ -75,23 +75,41 @@ def test_search_passages_hybrid_fts_fallback_cleans_iron_rule_and_paradigm() -> 
     assert "Tiết, hanh." in out[1]["raw_text"]
     assert out[2]["raw_text"] == "Càn: nguyên hanh lợi trinh."
 
+    with patch.object(store, "search_passages", return_value=fake_hits):
+        assert store.search_passages_hybrid("Iron", limit=0) == []
+        assert store.search_passages_hybrid("Iron", limit=-1) == []
+
+    # Làm sạch cả cột topic nếu lỡ chứa vết nội bộ
+    dirty_topic = [
+        {
+            "passage_id": 99,
+            "corpus_id": "c",
+            "topic": "Master-Apprentice paradigm",
+            "raw_text": "Nội dung sạch.",
+        }
+    ]
+    with (
+        patch.object(store, "search_passages", return_value=dirty_topic),
+        patch("engine.yi_wiki.embeddings.embed_one", return_value=None),
+    ):
+        cleaned = store.search_passages_hybrid("paradigm", limit=2)
+    assert len(cleaned) == 1
+    assert "paradigm" not in cleaned[0]["topic"].lower()
+
 
 def test_search_passages_hybrid_rrf_path_cleans_and_skips_empty() -> None:
     conn = sqlite3.connect(":memory:")
     conn.row_factory = sqlite3.Row
     conn.execute("CREATE TABLE passages (passage_id INTEGER PRIMARY KEY, corpus_id TEXT, topic TEXT, raw_text TEXT)")
     conn.execute("INSERT INTO passages VALUES (10, 'c', 'Dev', 'Iron Rule #4 only note.')")
-    conn.execute("INSERT INTO passages VALUES (11, 'c', 'Chu', 'Chu Hy nói rất rõ — Chu Hy paradigm')")
+    conn.execute("INSERT INTO passages VALUES (11, 'c', 'Dev2', 'Master-Apprentice paradigm.')")
+    conn.execute("INSERT INTO passages VALUES (12, 'c', 'Chu', 'Chu Hy nói rất rõ — Chu Hy paradigm')")
 
     store = WikiStore.__new__(WikiStore)
 
-    @contextmanager
-    def _fake_conn():
-        yield conn
-
     class _FakeCursor:
         def fetchall(self):
-            return [{"passage_id": 10}, {"passage_id": 11}]
+            return [{"passage_id": 10}, {"passage_id": 11}, {"passage_id": 12}]
 
     class _ConnProxy:
         def execute(self, sql, params=()):
@@ -112,6 +130,6 @@ def test_search_passages_hybrid_rrf_path_cleans_and_skips_empty() -> None:
         out = store.search_passages_hybrid("Iron", limit=1)
     conn.close()
     assert len(out) == 1
-    assert out[0]["passage_id"] == 11
+    assert out[0]["passage_id"] == 12
     assert "paradigm" not in out[0]["raw_text"].lower()
     assert "— Chu Hy" in out[0]["raw_text"]

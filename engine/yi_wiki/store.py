@@ -233,7 +233,7 @@ _STRICT_DEV_TRIGGERS = (
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
-    r"([—–-]\s*(?:Trình Di|Chu Hy))\s+paradigm\b",
+    r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
 )
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
@@ -358,13 +358,26 @@ def clean_public_passage_text(text: str | None) -> str:
 
 
 def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
+    if limit <= 0:
+        return []
     out: list[dict] = []
+    seen_ids: set[object] = set()
     for raw_row in rows:
+        pid = raw_row.get("passage_id")
+        if pid is not None:
+            if pid in seen_ids:
+                continue
+            seen_ids.add(pid)
         row = dict(raw_row)
-        if isinstance(row.get("raw_text"), str):
-            row["raw_text"] = clean_public_passage_text(row["raw_text"])
+        raw_text = row.get("raw_text")
+        if raw_text is None:
+            continue
+        if isinstance(raw_text, str):
+            row["raw_text"] = clean_public_passage_text(raw_text)
             if not row["raw_text"].strip():
                 continue
+        if isinstance(row.get("topic"), str) and _has_dev_trigger(row["topic"]):
+            row["topic"] = clean_public_passage_text(row["topic"])
         out.append(row)
         if len(out) >= limit:
             break
@@ -754,6 +767,8 @@ class WikiStore:
         """Hybrid retrieval: FTS5 (bm25) + vector KNN fused with Reciprocal Rank
         Fusion. Falls back to FTS5-only when no embedder / no sqlite-vec / no
         vectors (e.g. on the prod VPS)."""
+        if limit <= 0:
+            return []
         fts_hits = self.search_passages(query, limit=limit * 2, corpus_id=corpus_id)
         # Vector leg — only if embedder + sqlite-vec + vectors are all present.
         vec_ids: list[int] = []
@@ -782,7 +797,7 @@ class WikiStore:
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
         for rank, pid in enumerate(vec_ids):
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
-        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)[: limit * 2]
+        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)
         by_id = {h["passage_id"]: h for h in fts_hits}
         missing = [pid for pid in top_ids if pid not in by_id]
         if missing:
