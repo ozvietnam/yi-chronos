@@ -1,0 +1,15 @@
+{
+  "book_id": "phong-thuy-ham-long-kinh-duong-quan-tung-pd",
+  "title_vi": "Hám Long Kinh Toàn Tập — Dương Quân Tùng (Khâm Định Tứ Khố Toàn Thư)",
+  "author": "Dương Quân Tùng (Đời Đường)",
+  "subject_id": "lich_phong_thuy",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%92%BC%E9%BE%8D%E7%B6%93",
+  "pages": 11,
+  "total_pages": 11,
+  "page_range": [1, 11],
+  "language": "vi",
+  "notes_vi": "Bản phục dựng học thuật toàn văn 11 phần Hám Long Kinh: Phàm lệ Cửu Tinh Bắc Đẩu, Luận chi tiết 9 Tinh (Tham Lang, Cự Môn, Lộc Tồn, Văn Khúc, Liêm Trinh, Vũ Khúc, Phá Quân, Tả Phụ, Hữu Bật), 36 Quỷ Hình, Phép Điểm Huyệt và Thất Tinh Ca Quyết."
+}

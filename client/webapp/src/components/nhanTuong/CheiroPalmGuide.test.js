@@ -11,6 +11,7 @@ describe("CheiroPalmGuide — 7 dáng tay Cheiro & phản biện Galton (1892)",
     document.body.appendChild(host);
     const app = createApp(CheiroPalmGuide, {
       modelValue: "square",
+      sinhDao: "ngan",
       "onUpdate:modelValue": (v) => emitted.push(v),
     });
     app.mount(host);
@@ -23,6 +24,13 @@ describe("CheiroPalmGuide — 7 dáng tay Cheiro & phản biện Galton (1892)",
     expect(host.textContent).toContain("tính trật tự, kỷ luật");
     expect(host.textContent).toContain("tuyệt đối không đo tuổi thọ");
     expect(host.textContent).toContain("~46%");
+    // 3 thẻ so sánh Tâm đạo / Trí đạo / Sinh đạo kèm trấn an khi ngắn/đứt
+    expect(host.querySelectorAll(".cg-line-card").length).toBe(3);
+    expect(host.textContent).toContain("Tâm đạo (Line of Heart)");
+    expect(host.textContent).toContain("Trí đạo (Line of Head)");
+    expect(host.textContent).toContain("Sinh đạo (Line of Life)");
+    expect(host.textContent).toContain("Ngắn");
+    expect(host.textContent).toContain("không báo hiệu rủi ro");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN/);
 
     const philo = buttons.find((b) => b.textContent.includes("Triết lý"));

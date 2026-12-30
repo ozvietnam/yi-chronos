@@ -1,0 +1,298 @@
+{
+  "elapsed_sec": 9.55,
+  "seed": 20261231,
+  "n_perm": 20000,
+  "dual_element_3_stars": {
+    "per_star_36_cells": {
+      "Thất Sát": {
+        "hanh_chinh": "kim",
+        "hanh_phu": "hỏa",
+        "books": {
+          "toan_thu": {
+            "chinh_match": "6/8",
+            "chinh_pct": 75.0,
+            "phu_match": "3/8",
+            "phu_pct": 37.5
+          },
+          "trung_chau": {
+            "chinh_match": "5/7",
+            "chinh_pct": 71.43,
+            "phu_match": "2/8",
+            "phu_pct": 25.0
+          },
+          "tan_bien": {
+            "chinh_match": "3/10",
+            "chinh_pct": 30.0,
+            "phu_match": "5/10",
+            "phu_pct": 50.0
+          }
+        }
+      },
+      "Cự Môn": {
+        "hanh_chinh": "thủy",
+        "hanh_phu": "thổ",
+        "books": {
+          "toan_thu": {
+            "chinh_match": "5/7",
+            "chinh_pct": 71.43,
+            "phu_match": "2/7",
+            "phu_pct": 28.57
+          },
+          "trung_chau": {
+            "chinh_match": "7/9",
+            "chinh_pct": 77.78,
+            "phu_match": "1/8",
+            "phu_pct": 12.5
+          },
+          "tan_bien": {
+            "chinh_match": "8/10",
+            "chinh_pct": 80.0,
+            "phu_match": "1/10",
+            "phu_pct": 10.0
+          }
+        }
+      },
+      "Tham Lang": {
+        "hanh_chinh": "mộc",
+        "hanh_phu": "thủy",
+        "books": {
+          "toan_thu": {
+            "chinh_match": "3/5",
+            "chinh_pct": 60.0,
+            "phu_match": "1/6",
+            "phu_pct": 16.67
+          },
+          "trung_chau": {
+            "chinh_match": "2/4",
+            "chinh_pct": 50.0,
+            "phu_match": "1/6",
+            "phu_pct": 16.67
+          },
+          "tan_bien": {
+            "chinh_match": "4/8",
+            "chinh_pct": 50.0,
+            "phu_match": "2/10",
+            "phu_pct": 20.0
+          }
+        }
+      }
+    },
+    "permutation_sensitivity_14_stars": {
+      "toan_thu": {
+        "hanh_chinh": {
+          "thuan_vs_nghich_pp": 22.27,
+          "thuan_vs_nghich_p_within_star": 0.0074,
+          "dong_hanh_pp": 20.43,
+          "dong_hanh_p_within_star": 0.00555
+        },
+        "doi_3_sao_sang_hanh_phu": {
+          "thuan_vs_nghich_pp": 13.0,
+          "thuan_vs_nghich_p_within_star": 0.111894,
+          "dong_hanh_pp": 11.22,
+          "dong_hanh_p_within_star": 0.182741
+        }
+      },
+      "trung_chau": {
+        "hanh_chinh": {
+          "thuan_vs_nghich_pp": 21.07,
+          "thuan_vs_nghich_p_within_star": 0.020799,
+          "dong_hanh_pp": 24.87,
+          "dong_hanh_p_within_star": 0.0053
+        },
+        "doi_3_sao_sang_hanh_phu": {
+          "thuan_vs_nghich_pp": 2.0,
+          "thuan_vs_nghich_p_within_star": 0.524374,
+          "dong_hanh_pp": 7.67,
+          "dong_hanh_p_within_star": 0.301935
+        }
+      },
+      "tan_bien": {
+        "hanh_chinh": {
+          "thuan_vs_nghich_pp": 11.75,
+          "thuan_vs_nghich_p_within_star": 0.154592,
+          "dong_hanh_pp": 20.0,
+          "dong_hanh_p_within_star": 0.030348
+        },
+        "doi_3_sao_sang_hanh_phu": {
+          "thuan_vs_nghich_pp": 0.18,
+          "thuan_vs_nghich_p_within_star": 0.672816,
+          "dong_hanh_pp": 6.83,
+          "dong_hanh_p_within_star": 0.335883
+        }
+      }
+    }
+  },
+  "q27_decomposition_17280": {
+    "sample_size": 17280,
+    "q22_sao_doi_le_hung_count": 13640,
+    "q22_sao_doi_le_hung_pct": 78.9352,
+    "q128_am_tinh_hung_count": 1440,
+    "q128_am_tinh_hung_pct": 8.3333,
+    "counterfactuals": {
+      "baseline": {
+        "HUNG_THANG": {
+          "count": 8686,
+          "pct": 50.2662
+        },
+        "TRUNG_HOA": {
+          "count": 7526,
+          "pct": 43.5532
+        },
+        "CAT_THANG": {
+          "count": 1068,
+          "pct": 6.1806
+        },
+        "hung_to_cat_ratio": 8.13
+      },
+      "bo_q128_am_tinh": {
+        "HUNG_THANG": {
+          "count": 8457,
+          "pct": 48.941
+        },
+        "TRUNG_HOA": {
+          "count": 7631,
+          "pct": 44.1609
+        },
+        "CAT_THANG": {
+          "count": 1192,
+          "pct": 6.8981
+        },
+        "hung_to_cat_ratio": 7.09
+      },
+      "bo_q22_sao_doi_le": {
+        "HUNG_THANG": {
+          "count": 5658,
+          "pct": 32.7431
+        },
+        "TRUNG_HOA": {
+          "count": 9805,
+          "pct": 56.7419
+        },
+        "CAT_THANG": {
+          "count": 1817,
+          "pct": 10.515
+        },
+        "hung_to_cat_ratio": 3.11
+      },
+      "bo_ca_q22_va_q128": {
+        "HUNG_THANG": {
+          "count": 5455,
+          "pct": 31.5683
+        },
+        "TRUNG_HOA": {
+          "count": 9839,
+          "pct": 56.9387
+        },
+        "CAT_THANG": {
+          "count": 1986,
+          "pct": 11.4931
+        },
+        "hung_to_cat_ratio": 2.75
+      }
+    },
+    "top_10_v3_hung": [
+      {
+        "rule": "v3.22_sao_doi_cap_3_cung",
+        "count": 13640,
+        "pct": 78.94
+      },
+      {
+        "rule": "v3.57_da_la_cung_luc_than",
+        "count": 7200,
+        "pct": 41.67
+      },
+      {
+        "rule": "v3.71_pha_toai_tai_tinh",
+        "count": 6620,
+        "pct": 38.31
+      },
+      {
+        "rule": "v3.13_dia_khong_cross_tam_phuc",
+        "count": 4200,
+        "pct": 24.31
+      },
+      {
+        "rule": "v3.29_tham_lang_chi_nam_tam_hop",
+        "count": 4144,
+        "pct": 23.98
+      },
+      {
+        "rule": "v3.20_thai_duong_ham_sinh_dem",
+        "count": 3480,
+        "pct": 20.14
+      },
+      {
+        "rule": "v3.16_khoi_viet_phuc_duc",
+        "count": 2880,
+        "pct": 16.67
+      },
+      {
+        "rule": "v3.23_vu_pha_ty_hoi_nong_nay",
+        "count": 2876,
+        "pct": 16.64
+      },
+      {
+        "rule": "v3.15_ta_huu_phuc_duc",
+        "count": 2400,
+        "pct": 13.89
+      },
+      {
+        "rule": "v3.128_thien_luong_phu_mau_am_tinh",
+        "count": 1440,
+        "pct": 8.33
+      }
+    ],
+    "top_10_v3_cat": [
+      {
+        "rule": "v3.72_phuong_cac_menh",
+        "count": 10320,
+        "pct": 59.72
+      },
+      {
+        "rule": "v3.17_cat_hoa_phuc_duc",
+        "count": 3800,
+        "pct": 21.99
+      },
+      {
+        "rule": "v3.22_sao_doi_cap_3_cung",
+        "count": 3022,
+        "pct": 17.49
+      },
+      {
+        "rule": "v3.40_phung_phu_khan_tuong",
+        "count": 1638,
+        "pct": 9.48
+      },
+      {
+        "rule": "v3.127_thien_tuong_tham_moi_truong",
+        "count": 1440,
+        "pct": 8.33
+      },
+      {
+        "rule": "v3.29_tham_lang_chi_nam_tam_hop",
+        "count": 1396,
+        "pct": 8.08
+      },
+      {
+        "rule": "v3.35_thien_tuong_menh_giap_cuc",
+        "count": 1364,
+        "pct": 7.89
+      },
+      {
+        "rule": "v3.12_xuong_khuc_chia_re_cat",
+        "count": 960,
+        "pct": 5.56
+      },
+      {
+        "rule": "v3.135_nam_tu_vi_phu_the_vo_su_nghiep",
+        "count": 732,
+        "pct": 4.24
+      },
+      {
+        "rule": "v3.19_tu_vi_phu_the_tai_da_co_quan",
+        "count": 632,
+        "pct": 3.66
+      }
+    ]
+  }
+}

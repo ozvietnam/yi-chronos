@@ -215,7 +215,7 @@ def analyze_ha_lac_tat_ach(ha_lac_result: dict, day_master_element: str = "") ->
         has_chan_ton = any(t in [tien_upper, tien_lower, hau_upper, hau_lower] for t in ["Chấn", "Tốn"])
         if has_kham:
             cross += (
-                "✨ Có quẻ KHẢM (Thủy/Thận) trong Hà Lạc — bẩm sinh có Thủy nuôi Mộc cho Anh. "
+                "✨ Có quẻ KHẢM (Thủy/Thận) trong Hà Lạc — bẩm sinh có Thủy nuôi Mộc cho bạn. "
                 "Đây là cơ chế tự dưỡng Can-Thận của lá số. "
             )
             # Nếu 2 quẻ Khảm
