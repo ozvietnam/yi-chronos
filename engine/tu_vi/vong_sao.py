@@ -113,7 +113,7 @@ _VONG_SAO_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bCross-ref\s+trực tiếp với bản Hán\s+passage\s+\d+\.?", re.I), ""),
     (re.compile(r"\bpassage\s+\d+\.?", re.I), ""),
     (re.compile(r"\bengine gọi tắt\b", re.I), "tên gọi tắt"),
-    # Dọn các ghi chú biên tập nội bộ (restored / gap / OCR) mà vẫn giữ nguyên ý học thuật
+    # Dọn các ghi chú biên tập nội bộ (restored / gap / OCR) mà vẫn giữ nguyên ý học thuật (không dùng \s* đầu regex)
     (re.compile(r"\.\.\.\s*\[nguyên văn restored bị cắt ở đây\s*[—–-]\s*xem gap_note\]\.", re.I),
      "... (bản gốc còn lược đoạn tiếp theo)."),
     (re.compile(r"chênh lệch nguồn về mốc đếm\s*[—–-]\s*quote cả hai,\s*KHÔNG tự sửa\.", re.I),
@@ -124,25 +124,24 @@ _VONG_SAO_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
      "(Con số cung của Đường Phù trong bản in gốc bị mờ nên chưa thể trích dẫn chắc chắn.)"),
     (re.compile(r"\(Chữ 'Lãng' trước 'Đường Phù' nhiều khả năng là lỗi OCR/dư ký tự,\s*trích nguyên văn để giữ trung thực;\s*ghi gap\.\)", re.I),
      "(Chữ 'Lãng' trước 'Đường Phù' nhiều khả năng là lỗi in dư ký tự; giữ nguyên văn để đối chiếu.)"),
-    (re.compile(r"\s*\['Hỏa Tĩnh' là lỗi OCR của Hỏa Tinh\.\]", re.I), ""),
-    (re.compile(r"\s*\('Thệ' = lỗi OCR của 'Thê'\.\)", re.I), ""),
-    (re.compile(r"\s*\('Bạo' = lỗi OCR của 'Bào'\.\)", re.I), ""),
+    (re.compile(r"\['Hỏa Tĩnh' là lỗi OCR của Hỏa Tinh\.\]", re.I), ""),
+    (re.compile(r"\('Thệ' = lỗi OCR của 'Thê'\.\)", re.I), ""),
+    (re.compile(r"\('Bạo' = lỗi OCR của 'Bào'\.\)", re.I), ""),
     (re.compile(r"bản OCR ghi 'quan tài',\s*nhiều khả năng là 'quan tước/quan tài lộc'\s*[—–-]\s*cần đối chiếu thêm;", re.I),
      "một bản in cũ ghi 'quan tài', nhiều khả năng là 'quan tước/quan tài lộc';"),
     (re.compile(r"\(sách in 'qui'\s*[—–-]\s*gần như chắc là lỗi OCR của chữ 'quý'\)", re.I),
      "(bản in cũ ghi 'qui', tức chữ 'quý')"),
-    (re.compile(r"\s*\(Bản gốc OCR ghi 'thiếu bên bị' = thiếu bền bỉ\.\)", re.I), ""),
-    (re.compile(r"\(Bản dịch Việt của chính câu phú Toàn Thư trên\s*[—–-]\s*'chú cò' là OCR sai của 'chủ cô'\)\s*", re.I), ""),
+    (re.compile(r"\(Bản gốc OCR ghi 'thiếu bên bị' = thiếu bền bỉ\.\)", re.I), ""),
+    (re.compile(r"\(Bản dịch Việt của chính câu phú Toàn Thư trên\s*[—–-]\s*'chú cò' là OCR sai của 'chủ cô'\)", re.I), ""),
     (re.compile(r"\(Lưu ý có nguồn khác xếp Mộc\s*[—–-]\s*xem gaps về xung đột ngũ hành\.\)", re.I),
      "(Lưu ý: một số nguồn khác xếp hành Mộc.)"),
-    (re.compile(r"\s*\(Lưu ý: 'hồng việc phía tây' là lỗi OCR của 'hỏng việc phía tây'\.\)", re.I), ""),
+    (re.compile(r"\(Lưu ý: 'hồng việc phía tây' là lỗi OCR của 'hỏng việc phía tây'\.\)", re.I), ""),
     (re.compile(r"do ngắt trang OCR\)", re.I), "do ngắt trang ở bản in cũ)"),
-    (re.compile(r"\s*[—–-]\s*xem gaps\.", re.I), "."),
-    (re.compile(r"\s*\('mỗi ngày khôi' là lỗi OCR của 天魁 Thiên Khôi\.\)", re.I), ""),
-    (re.compile(r"\s*\(Lưu ý OCR: 'đứng đừng' có thể là 'đứng ngồi'\.\)", re.I), ""),
-    (re.compile(r"\s*\('ngỡ nghịch' = ngỗ nghịch, lỗi OCR\.\)", re.I), ""),
+    (re.compile(r"[;—–-]\s*xem(?:\s+mục)?\s+gaps?\.", re.I), "."),
+    (re.compile(r"\('mỗi ngày khôi' là lỗi OCR của 天魁 Thiên Khôi\.\)", re.I), ""),
+    (re.compile(r"\(Lưu ý OCR: 'đứng đừng' có thể là 'đứng ngồi'\.\)", re.I), ""),
+    (re.compile(r"\('ngỡ nghịch' = ngỗ nghịch, lỗi OCR\.\)", re.I), ""),
 )
-
 
 def _clean_vong_sao_text(text: str) -> str:
     out = text or ""
@@ -152,6 +151,7 @@ def _clean_vong_sao_text(text: str) -> str:
     # Làm sạch dấu câu sau khi cắt 'Iron Rule #...' hoặc 'Cross-ref...'
     out = re.sub(r"\(\s*[—–-]\s*theo\s*\.\s*\)", "", out)
     out = re.sub(r"[—–-]\s*\.\s*$", ".", out)
+    out = re.sub(r" +([.,;:])", r"\1", out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()

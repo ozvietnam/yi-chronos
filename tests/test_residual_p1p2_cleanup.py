@@ -18,7 +18,7 @@ from engine.tu_vi.vong_sao import _clean_vong_sao_text
 ROOT = Path(__file__).resolve().parents[1]
 
 DEV_NOTE_RE = re.compile(
-    r"restored|gap_note|xem gap|quote cả hai|xem gaps|\bOCR\b|ghi gap",
+    r"restored|gap_note|quote cả hai|\bOCR\b|\bgaps?\b",
     re.I,
 )
 
@@ -41,6 +41,7 @@ def test_clean_vong_sao_removes_editorial_and_ocr_notes_idempotently() -> None:
         "tâm sự cay đắng. (Lưu ý: 'hồng việc phía tây' là lỗi OCR của 'hỏng việc phía tây'.)",
         "(câu trong sách bị cắt ở chữ 'chủ về...' do ngắt trang OCR).",
         "(Đây là điểm KHÁC với Vũ Tài Lục — xem gaps.)",
+        "Lưu ý đây là điểm KHÁC với Trung Châu (ghi 'âm thổ'); xem mục gaps.",
         "chủ về tiền tài. ('mỗi ngày khôi' là lỗi OCR của 天魁 Thiên Khôi.)",
         "(Lưu ý OCR: 'đứng đừng' có thể là 'đứng ngồi'.)",
         "hay phá của. ('ngỡ nghịch' = ngỗ nghịch, lỗi OCR.)",
@@ -86,6 +87,26 @@ def test_bao_menh_pdf_escapes_title_html() -> None:
         html = bao_menh_pdf.compose_bao_menh_html("<script>alert(1)</script>")
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
     assert "<script>alert(1)</script>" not in html
+    # Single-pass replacement must not expand {{BODY}} inside title
+    with (
+        patch.object(bt, "cast_bat_tu", return_value=fake_state),
+        patch.object(bt, "compose_luan_giai", return_value={}),
+        patch.object(bt, "analyze_luu_nien", return_value={}),
+        patch.object(bt, "analyze_hon_nhan", return_value={}),
+        patch.object(bt, "analyze_su_nghiep", return_value={}),
+        patch.object(bt, "analyze_tai_van", return_value={}),
+        patch.object(bt, "analyze_suc_khoe", return_value={}),
+        patch.object(hl, "cast_ha_lac", return_value={}),
+        patch.object(hl, "tuoi_ha_lac", return_value=30),
+        patch.object(hl, "compose_ha_lac_luan_giai", return_value={}),
+        patch.object(bao_menh_pdf, "_compose_cover", return_value="BODY_SENTINEL"),
+        patch.object(bao_menh_pdf, "_compose_luan_giai_section", return_value=""),
+        patch.object(bao_menh_pdf, "_compose_luu_nien_section", return_value=""),
+        patch.object(bao_menh_pdf, "_compose_life_domain_section", return_value=""),
+        patch.object(bao_menh_pdf, "_compose_ha_lac_section", return_value=""),
+    ):
+        html2 = bao_menh_pdf.compose_bao_menh_html("{{BODY}}")
+    assert html2.count("BODY_SENTINEL") == 1
 
 
 def test_psychological_safety_cli_has_no_raw_concern_lookup() -> None:

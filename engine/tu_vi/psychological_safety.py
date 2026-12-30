@@ -110,7 +110,7 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
 
     Returns:
         List of triggered patterns (có thể empty). Mỗi pattern có:
-        - id, title, source, raw_concern, gentle_message, self_care_tips
+        - id, title, source, gentle_message, self_care_tips
         - which_dai_van: list các Đại Vận có thể kích hoạt
     """
     triggered: list[dict] = []
