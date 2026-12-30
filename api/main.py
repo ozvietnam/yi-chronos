@@ -2111,11 +2111,14 @@ def ha_lac_cast(request: HaLacCastRequest, caller: dict = Depends(require_caller
     """
     from engine.ha_lac import cast_ha_lac
 
-    result = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        result = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": result,
@@ -2623,11 +2626,14 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
     from engine.ha_lac import cast_ha_lac
     from engine.ha_lac.luan_giai_sau import render_full_luan_giai
 
-    cast_result = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        cast_result = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     luan = render_full_luan_giai(cast_result)
     return {
         "algorithm_version": ALGORITHM_VERSION,
