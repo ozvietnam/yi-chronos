@@ -581,10 +581,9 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.get("/analyze/{person_key}/{kind}")
 def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
-    """GET version: load cached analysis result without running new one.
+    """Đọc kết quả luận giải đã lưu cho từng tài khoản (không chạy tính toán mới).
 
-    Scoped per-user: each logged-in user only sees cache from their own namespace.
-    `_founder` cache (special prefix) is owner-only.
+    Mỗi tài khoản chỉ đọc được dữ liệu thuộc phạm vi của chính mình.
     """
     from engine.tu_vi.analyzer import _cache_load, _chu_ky
     from api.auth import AUTH_DB, get_current_user
@@ -627,7 +626,7 @@ def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
 
 @router.get("/q4/chieu-dom-kinh-phi-tinh")
 def yi_tuvi_chieu_dom_phi_tinh() -> dict:
-    """18 Phi Tinh schema (Chiếu Đởm Kinh — paradigm khác chính thống)."""
+    """Cấu trúc 18 Phi Tinh (Chiếu Đởm Kinh — góc nhìn khác dòng chính thống)."""
     import json
     from pathlib import Path
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_18_phi_tinh.json"
@@ -669,11 +668,11 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
 def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dict:
     """Luận cung Phu Thê theo BẮC PHÁI Trung Châu.
 
-    Paradigm: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi, section 5.3).
+    Cơ sở tham chiếu: Trung Châu Tử Vi Đẩu Số 2 (Vương Đình Chi, mục 5.3).
     14 chính tinh × 12 cung Địa Chi + 24 tổ hợp đôi.
 
-    Output: structured paradigm + markdown summary.
-    Public access — không gate VIP (paradigm = lookup từ seed JSON).
+    Đầu ra: dữ liệu có cấu trúc và bản tóm tắt.
+    Mở công khai — tra cứu từ dữ liệu gốc có sẵn.
     """
     from engine.tu_vi.phu_the import chiem_phu_the, cung_lien_quan, quy_luat_phu_the, tom_tat
     from engine.tu_vi.analyzer import TuViAnalyzer
@@ -862,11 +861,11 @@ def yi_tuvi_cdk_luan_cung(req: _LuanCungRequest, request: Request) -> dict:
 
 @router.post("/q4/cdk/luan-noi-tam")
 def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
-    """Luận NỘI TÂM tổng thể bằng SAGE Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh).
+    """Luận NỘI TÂM tổng thể theo Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh).
 
-    Khác luận-cung (per-cung thực dụng): đây là giọng Chiếu Đởm Kinh — trầm-sâu-từ-bi,
-    soi cốt cách tâm hồn, chỗ khắc khoải + sức mạnh ngầm (đọc đồng dạng,
-    không dự đoán định mệnh). Trừ XU (10 xu), owner miễn, có lưu tạm.
+    Khác luận từng cung (tập trung tình huống thực tế): đây là giọng Chiếu Đởm Kinh — trầm-sâu-từ-bi,
+    soi cốt cách tâm hồn, chỗ khắc khoải và sức mạnh ngầm (đọc đồng dạng,
+    không dự đoán định mệnh). Trừ 10 xu, tài khoản quản trị miễn phí, có lưu tạm.
     """
     import json as _json
     from engine.ai.don_bai import bo_muc_noi_bo
@@ -930,7 +929,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
 def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
     """Eval 6 cách cục Chiếu Đởm Kinh cho lá số cụ thể.
 
-    Free endpoint — không cần VIP. Engine deterministic, no LLM call.
+    Miễn phí — tính toán cố định theo công thức, không gọi mô hình ngôn ngữ.
     """
     from engine.tu_vi.cdk_cach_cuc_matcher import evaluate_cdk_cach_cuc
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
@@ -954,7 +953,7 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/q4/cdk/luan-luu-nien")
 def yi_tuvi_cdk_luan_luu_nien(req: _AnalyzeRequest, request: Request) -> dict:
-    """Luận Lưu Niên 10 năm tới — 30 xu (owner miễn; đã luận rồi → xem lại miễn phí)."""
+    """Luận Lưu Niên 10 năm tới — 30 xu (tài khoản quản trị miễn phí; đã luận rồi thì xem lại miễn phí)."""
     from engine.tu_vi.cdk_cung_analyzer import luan_luu_nien_10_nam
     from api.auth import get_current_user
 
@@ -973,7 +972,7 @@ def yi_tuvi_cdk_luan_luu_nien(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/q4/cdk/luan-dai-han")
 def yi_tuvi_cdk_luan_dai_han(req: _AnalyzeRequest, request: Request) -> dict:
-    """Luận chi tiết 8 vòng Đại Hạn CDK (80 năm) — 30 xu (owner miễn; đã luận → xem lại miễn phí)."""
+    """Luận chi tiết 8 vòng Đại Hạn CDK (80 năm) — 30 xu (tài khoản quản trị miễn phí; đã luận rồi thì xem lại miễn phí)."""
     from engine.tu_vi.cdk_cung_analyzer import luan_dai_han_8_vong
     from api.auth import get_current_user
 
@@ -992,10 +991,10 @@ def yi_tuvi_cdk_luan_dai_han(req: _AnalyzeRequest, request: Request) -> dict:
 
 @router.post("/q4/cdk/luan-toan-bo")
 def yi_tuvi_cdk_luan_toan_bo(req: _AnalyzeRequest, request: Request) -> dict:
-    """Luận TOÀN BỘ 12 cung CDK trong 1 phiên (2 batches × 6 cung song song).
+    """Luận TOÀN BỘ 12 cung CDK trong 1 phiên (2 đợt × 6 cung song song).
 
-    Faster than 12 per-cung calls. Persist cache per-cung for instant future lookup.
-    Trừ XU 1 lần (99 xu, không phải ×12); owner miễn; đã luận đủ 12 cung → xem lại miễn phí.
+    Nhanh hơn 12 lượt gọi rời; tự động lưu lại từng cung để xem lại tức thì.
+    Trừ 1 lần (99 xu, không nhân 12); tài khoản quản trị miễn phí; đã luận đủ 12 cung thì xem lại miễn phí.
     """
     from engine.tu_vi.cdk_cung_analyzer import luan_toan_bo_cung, BRANCHES_ORDER
     from api.auth import get_current_user
@@ -1055,9 +1054,9 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Opt
 
 @router.post("/phe-menh-sau")
 def yi_tuvi_phe_menh_sau(req: _AnalyzeRequest, request: Request) -> dict:
-    """Bài đọc sâu 10 phần, 99 xu, viết ở nền (ADR-0024): trả lời ngay "processing"; hỏi tiếp ở /phe-menh-sau/tinh-trang.
+    """Bài đọc sâu 10 phần, 99 xu, xử lý nền: trả lời ngay trạng thái đang xử lý; hỏi tiếp ở /phe-menh-sau/tinh-trang.
 
-    Owner miễn. Đã có bài thì xem lại miễn phí. Xu chỉ trừ khi bài viết xong và đủ mười phần.
+    Tài khoản quản trị miễn phí. Đã có bài thì xem lại miễn phí. Xu chỉ trừ khi bài viết xong đủ mười phần.
     """
     from engine import xu_wallet
     from engine.tu_vi import doc_sau_nen

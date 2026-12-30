@@ -1461,7 +1461,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
                     Đang luận 12 cung song song… (~3–5 phút)
                   </span>
                   <span v-else>
-                    🚀 Luận TOÀN BỘ 12 cung CDK ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự lưu wiki)
+                    🚀 Luận TOÀN BỘ 12 cung CDK ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự động lưu lại)
                   </span>
                 </button>
                 <p v-if="cdkBulkError" class="cdk-deep-error" style="margin-top: 8px;">
@@ -1603,7 +1603,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               Đang luận 8 vòng đại hạn... (~4-5 phút)
             </span>
             <span v-else>
-              🌟 Luận sâu 8 vòng Đại Hạn ({{ cdkPriceLabel('dai_han') }} · ~5 phút · tự lưu wiki)
+              🌟 Luận sâu 8 vòng Đại Hạn ({{ cdkPriceLabel('dai_han') }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
           <p v-if="cdkDaiHanError" class="cdk-deep-error" style="margin-top: 8px;">
@@ -1698,7 +1698,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               Đang luận 10 năm... (~5 phút)
             </span>
             <span v-else>
-              📅 Luận sâu 10 năm Lưu Niên ({{ cdkPriceLabel('luu_nien') }} · ~5 phút · tự lưu wiki)
+              📅 Luận sâu 10 năm Lưu Niên ({{ cdkPriceLabel('luu_nien') }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
           <p v-if="cdkLuuNienError" class="cdk-deep-error" style="margin-top: 8px;">
