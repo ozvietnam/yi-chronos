@@ -210,8 +210,8 @@ def phi_tinh_chart(year: int, solar_month_index: int = 1) -> dict[str, Any]:
         "tue_pha_palace": tue_pha_palace,
         "tam_sat_palace": tam_sat_palace,
         "epistemic_note": (
-            "Ma phương Lạc Thư tổng 15 là bất biến toán học (TIER_A); "
-            "phép phối Cửu Tinh lưu niên/lưu nguyệt là quy ước truyền thống Huyền Không (TIER_C) "
+            "Ma phương Lạc Thư tổng 15 là bất biến toán học; "
+            "phép phối Cửu Tinh lưu niên/lưu nguyệt là quy ước truyền thống Huyền Không "
             "dùng để gợi ý sắp xếp gọn gàng/ánh sáng/yên tĩnh — không mang nghĩa dự báo tai họa."
         ),
     }

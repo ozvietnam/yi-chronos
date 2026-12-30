@@ -264,7 +264,7 @@ def analyze_trach_nhat_day(
         "summary_label": summary,
         "base_rate_note": (
             "Riêng Tam Nương (6 ngày) + Nguyệt Kỵ (3 ngày) đã chiếm 9/30 ≈ 30% mọi tháng âm; "
-            "lịch Hoàng Đạo / Hắc Đạo luôn đúng 50/50. Chỉ dùng để tham khảo nhịp công việc (TIER_C)."
+            "lịch Hoàng Đạo / Hắc Đạo luôn đúng 50/50. Chỉ dùng để tham khảo nhịp công việc theo truyền thống."
         ),
     }
 
@@ -292,7 +292,7 @@ def scan_trach_nhat_range(
         "flagged_ky_rate": round(ky_count / n, 4),
         "items": items,
         "epistemic_note": (
-            "Nguồn PUBLIC-DOMAIN: Hiệp Kỷ Biện Phương Thư & Ngọc Hạp Ký trên nền lịch thiên văn sxtwl (core.tiet_khi). "
-            "Không dùng để phán định tốt/xấu tuyệt đối hay thay thế quyết định thực tế (Iron Rule #4/#6/#8)."
+            "Nguồn cổ thư phạm vi công cộng: Hiệp Kỷ Biện Phương Thư & Ngọc Hạp Ký trên nền lịch thiên văn. "
+            "Không dùng để phán định tốt/xấu tuyệt đối hay thay thế quyết định thực tế."
         ),
     }

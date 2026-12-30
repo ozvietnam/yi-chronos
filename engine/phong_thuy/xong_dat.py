@@ -158,7 +158,7 @@ def recommend_xong_dat_for_host(
         "top_guests": clean[:top_k],
         "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
         "disclaimer_vi": (
-            "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ (TIER_C) để tham khảo chọn người vui vẻ, "
+            "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ để tham khảo chọn người vui vẻ, "
             "hòa hợp đầu năm — KHÔNG phải phán định tốt/xấu tuyệt đối. "
             f"Tỷ lệ nền 3.600 cặp (60×60) năm {target_cc} {target_year}: "
             f"{nc_pct}% không Lục Xung, {hi_pct}% đạt ưu tiên cao."
