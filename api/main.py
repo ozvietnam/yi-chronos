@@ -656,13 +656,26 @@ def _parse_birth_utc(birth_at: str) -> datetime:
         raise HTTPException(status_code=422, detail="Thời điểm birth_at không được để trống.")
     try:
         dt = datetime.fromisoformat(cleaned)
-    except ValueError as exc:
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt = dt.astimezone(timezone.utc)
+    except (ValueError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Thời điểm birth_at không hợp lệ (định dạng ISO 8601).") from exc
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    else:
-        dt = dt.astimezone(timezone.utc)
     return dt
+
+
+def _call_astro(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thời điểm hoặc phạm vi tính thiên văn không hợp lệ.") from exc
+
+
+def _require_span_years(span_years: int) -> int:
+    if not 1 <= span_years <= 120:
+        raise HTTPException(status_code=422, detail="Tham số span_years phải trong khoảng 1–120.")
+    return span_years
 
 
 @app.get("/api/transit-hits")
@@ -680,7 +693,8 @@ def transit_hits(
     - span_years: 1..120, defaults 90.
     """
     birth_dt = _parse_birth_utc(birth_at)
-    hits = compute_transit_hits(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    hits = _call_astro(compute_transit_hits, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -698,8 +712,12 @@ def progressed_chart(
     lon: float | None = None,
 ) -> dict[str, object]:
     """Secondary progression chart at given age (1 day = 1 year)."""
+    import math as _math
+
     birth_dt = _parse_birth_utc(birth_at)
-    chart = compute_progressed_chart(birth_dt, at_age_years=at_age, lat=lat, lon=lon)
+    if not _math.isfinite(at_age) or not 0 <= at_age <= 120:
+        raise HTTPException(status_code=422, detail="Tham số at_age phải trong khoảng 0–120.")
+    chart = _call_astro(compute_progressed_chart, birth_dt, at_age_years=at_age, lat=lat, lon=lon)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "at_age": at_age,
@@ -715,7 +733,8 @@ def progressed_moon_timeline(
 ) -> dict[str, object]:
     """Progressed Moon's sign across a lifespan."""
     birth_dt = _parse_birth_utc(birth_at)
-    phases = compute_progressed_moon_timeline(birth_dt, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    phases = _call_astro(compute_progressed_moon_timeline, birth_dt, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -735,7 +754,9 @@ def lunar_returns(
     """Next `count` lunar returns starting at or after `from_at` (default now)."""
     birth_dt = _parse_birth_utc(birth_at)
     from_dt = _parse_birth_utc(from_at) if from_at else None
-    rs = compute_lunar_returns(birth_dt, from_dt=from_dt, count=count, lat=lat, lon=lon)
+    if not 1 <= count <= 60:
+        raise HTTPException(status_code=422, detail="Tham số count phải trong khoảng 1–60.")
+    rs = _call_astro(compute_lunar_returns, birth_dt, from_dt=from_dt, count=count, lat=lat, lon=lon)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "from_utc": from_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z") if from_dt else None,
@@ -754,7 +775,8 @@ def solar_arc_hits(
 ) -> dict[str, object]:
     """Solar arc directions: arc'd planet aspects to natal points."""
     birth_dt = _parse_birth_utc(birth_at)
-    hits = compute_solar_arc_hits(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    hits = _call_astro(compute_solar_arc_hits, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -774,7 +796,8 @@ def eclipses_api(
 ) -> dict[str, object]:
     """Solar/lunar eclipses + activation against natal points."""
     birth_dt = _parse_birth_utc(birth_at)
-    es = compute_eclipses(birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
+    span_years = _require_span_years(span_years)
+    es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -793,7 +816,8 @@ def solar_returns(
 ) -> dict[str, object]:
     """Compute exact Solar Return moments + chart for each year of life."""
     birth_dt = _parse_birth_utc(birth_at)
-    rs = compute_solar_returns(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    rs = _call_astro(compute_solar_returns, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -815,7 +839,8 @@ def life_timeline(
     - span_years: how far ahead to scan (default 90).
     """
     birth_dt = _parse_birth_utc(birth_at)
-    milestones = compute_life_timeline(birth_dt, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    milestones = _call_astro(compute_life_timeline, birth_dt, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -838,9 +863,16 @@ def gps_day(
 ) -> dict[str, object]:
     """Compute GPS recommendations for a specific date (preview, no persistence)."""
     from datetime import date as _date
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+
+    tz = _normalize_timezone(timezone)
+    if not 0 <= min_score <= 100:
+        raise HTTPException(status_code=422, detail="min_score phải trong khoảng 0–100.")
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), tz)
+        target = _date.fromisoformat(str(target_date).strip())
+        gps = compute_gps_day(natal, target, tz, min_score_for_trigger=min_score)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, ngày đích hoặc múi giờ không hợp lệ.") from exc
     return gps.to_dict()
 
 
@@ -851,16 +883,19 @@ def gps_pre_register(payload: dict) -> dict[str, object]:
     payload: { birth_datetime_local, target_date, timezone, min_score }
     """
     from datetime import date as _date
+
     birth_datetime_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 70))
+    timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_datetime_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local and target_date required"}
-
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+    min_score = _strict_int_in_range(payload.get("min_score"), 70, 0, 100, "min_score")
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), timezone)
+        target = _date.fromisoformat(str(target_date).strip())
+        gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+    except (TypeError, ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, ngày đích hoặc múi giờ không hợp lệ.") from exc
     try:
         receipts = register_predictions(gps)
     except GpsDisabledError as e:
@@ -1658,7 +1693,7 @@ def than_so_report_pdf(request: ThanSoPdfRequest):
         )
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
-    filename = safe_filename(request.name, request.birth_date)
+    filename = safe_filename(request.name, birth_date)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
@@ -1682,16 +1717,21 @@ def than_so_compatibility(request: ThanSoCompatRequest) -> dict[str, object]:
     """So sánh tương hợp Pythagoras (multi-aspect) — đọc đồng dạng, không predict."""
     from engine.than_so.compatibility import analyze_compatibility
 
-    return analyze_compatibility(
-        name_a=request.name_a,
-        birth_date_a=request.birth_date_a,
-        name_b=request.name_b,
-        birth_date_b=request.birth_date_b,
-        name_order_a=request.name_order_a,
-        name_order_b=request.name_order_b,
-        relationship_type=request.relationship_type,
-        target_year=request.target_year,
-    )
+    birth_date_a = _require_iso_date(request.birth_date_a, "Ngày sinh người A")
+    birth_date_b = _require_iso_date(request.birth_date_b, "Ngày sinh người B")
+    try:
+        return analyze_compatibility(
+            name_a=request.name_a,
+            birth_date_a=birth_date_a,
+            name_b=request.name_b,
+            birth_date_b=birth_date_b,
+            name_order_a=request.name_order_a,
+            name_order_b=request.name_order_b,
+            relationship_type=request.relationship_type,
+            target_year=request.target_year,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
 
 
 @app.post("/api/than-so/compatibility-pdf")
@@ -1715,9 +1755,9 @@ def than_so_compatibility_pdf(request: ThanSoCompatRequest):
             relationship_type=request.relationship_type,
             target_year=request.target_year,
         )
+        pdf_bytes = generate_compatibility_pdf(report)
     except (ValueError, KeyError) as exc:
-        raise HTTPException(status_code=422, detail="Thông tin ngày sinh không hợp lệ.") from exc
-    pdf_bytes = generate_compatibility_pdf(report)
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
     filename = safe_compat_filename(request.name_a, request.name_b)
     return Response(
         content=pdf_bytes,
@@ -2292,7 +2332,10 @@ def bat_tu_luan_giai_soi_nhieu_sach(request: HaLacCastRequest) -> dict[str, obje
         render_full_markdown,
     )
 
-    tu_tru = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        tu_tru = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     luan = luan_giai_tu_tru_soi_nhieu_sach(tu_tru)
     return {
         "algorithm_version": ALGORITHM_VERSION,
