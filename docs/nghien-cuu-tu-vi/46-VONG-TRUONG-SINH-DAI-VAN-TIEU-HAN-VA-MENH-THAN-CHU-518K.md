@@ -49,7 +49,7 @@ Cả hai bảng đều lấy đúng **`7` sao** và **không giao nhau** (`Mện
 | **`Mệnh Chủ`** *(theo chi cung `Mệnh`)* | `Lộc Tồn`, `Cự Môn`, `Văn Khúc`, `Liêm Trinh`, `Vũ Khúc` | `Tham Lang`, `Phá Quân` |
 | **`Thân Chủ`** *(theo chi `năm sinh`)* | `Thiên Tướng`, `Thiên Lương`, `Thiên Đồng`, `Văn Xương`, `Thiên Cơ` | `Linh Tinh`, `Hỏa Tinh` |
 
-- **`Mệnh Chủ` đồng cung với cung `Mệnh`:** **`39.744 / 518.400 = 7,6667%`**, thấp hơn kỳ vọng ngẫu nhiên `1/12 = 8,3333%` (`43.200`) đúng **`-3.456` lá số**. Phân rã chính xác: riêng cung **`Tuất`** (`Mệnh Chủ = Lộc Tồn`) hụt **`-2.880` lá** (`83,33%` độ lệch, vì `Lộc Tồn` không bao giờ rơi vào tứ mộ `Sửu/Thìn/Mùi/Tuất` — Chuyên khảo `44`); `5` chính tinh còn lại hụt **`-576` lá**; `Văn Khúc` đúng bằng kỳ vọng (`7.200`).
+- **`Mệnh Chủ` đồng cung với cung `Mệnh`:** **`39.744 / 518.400 = 7,6667%`**, thấp hơn kỳ vọng ngẫu nhiên `1/12 = 8,3333%` (`43.200`) đúng **`-3.456` lá số**. Phân rã chính xác: cặp cung **`Dần + Tuất`** (`Mệnh Chủ = Lộc Tồn`) hụt **`-2.880` lá** (`83,33%` độ lệch: riêng cung **`Tuất`** hụt `-3.600` lá vì `Lộc Tồn` không bao giờ rơi vào tứ mộ `Sửu/Thìn/Mùi/Tuất` — Chuyên khảo `44`, còn cung **`Dần`** dư `+720` lá); `5` chính tinh còn lại hụt **`-576` lá**; `Văn Khúc` đúng bằng kỳ vọng (`7.200`).
 - *Ghi chú phạm vi:* `5` chính tinh (`Tử Vi`, `Thiên Phủ`, `Thái Dương`, `Thái Âm`, `Thất Sát`) **không bao giờ** xuất hiện trong bảng `Mệnh Chủ` lẫn `Thân Chủ` đang cài trong `engine/tu_vi/an_sao.py:611-651`.
 
 ---
