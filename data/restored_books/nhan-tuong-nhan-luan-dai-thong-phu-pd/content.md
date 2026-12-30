@@ -4,6 +4,8 @@
 
 **Bối cảnh tác phẩm:** Bộ **Nhân Luân Đại Thống Phú** do **Trương Hành Giản** *(học giả đời Kim)* soạn phú biền ngẫu và **Tiết Diên Niên** *(danh sĩ đời Nguyên)* tập hợp tinh hoa hơn hai mươi cổ thư tướng học *(Ngọc Quản Chiếu Thần Cục, Quy Giám, Linh Đài Bí Quyết, Nguyệt Ba Đỗng Trung Ký, Thần Giải, Tam Phụ Tân Thư, Thanh Giám, Đỗng Vi Ngọc Giám)* để chú giải chi tiết từng câu, được thu lục nguyên bản trong *Khâm Định Tứ Khố Toàn Thư — Tử Bộ 7, Mệnh Thư Tướng Thư chi thuộc*.
 
+> **Lưu ý đọc phản biện cổ văn:** Các cách gọi lịch sử như *"quý/tiện"*, *"thọ yểu"*, *"bần hàn"* hay *"mười tướng tiện"* phản ánh quan niệm văn chương thời Kim–Nguyên, không phải kết luận khoa học hay y khoa hiện đại. Khi đọc và ứng dụng, luôn giữ thứ bậc **Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành**, không kỳ thị ngoại hình bẩm sinh và không dùng đặc điểm xương/da để dự báo tuổi thọ hay số phận.
+
 **Lời tựa gốc về lẽ Hình — Khí — Thần:**
 * Cách nhìn người gồm ba lớp từ dễ đến khó: **Cốt Pháp dễ minh** *(bộ khung xương bốn thể đã định hình từ trong thai, một đời không đổi nên thiện ác thọ yểu hiện rành mạch)*; **Khí Sắc khó biện** *(thông qua năm tạng; tâm là vua của thân, chí là soái của khí; tâm động thì khí theo, khí động thì thần biết, thần biết thì sắc lộ ra ngoài mặt mỏng manh như tơ tằm nhả, như bọt ong đùn)*.
 

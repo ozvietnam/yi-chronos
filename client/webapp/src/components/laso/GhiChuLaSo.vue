@@ -47,10 +47,10 @@ async function taiThienQuan() {
             <li v-for="(t, ti) in p.self_care_tips" :key="ti">{{ t }}</li>
           </ul>
         </div>
-        <details class="sb-source">
+        <details v-if="p.key_phrase_hv || p.key_phrase_zh" class="sb-source">
           <summary>Câu sách gốc</summary>
-          <em>« {{ p.key_phrase_hv }} »</em>
-          <small>{{ p.key_phrase_zh }}</small>
+          <em v-if="p.key_phrase_hv">« {{ p.key_phrase_hv }} »</em>
+          <small v-if="p.key_phrase_zh">{{ p.key_phrase_zh }}</small>
         </details>
       </div>
       <p class="sb-paradigm">💡 {{ safetyCheck.note }}</p>
