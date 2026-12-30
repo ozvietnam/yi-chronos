@@ -236,6 +236,8 @@ onMounted(loadList);
 }
 .kdb-cell:hover { background: var(--read-bg-soft); }
 .kdb-cell.active { background: var(--read-rule); }
+.kdb-cell.active .cell-num,
+.kdb-cell.active .cell-name { color: var(--read-btn-fg); }
 .cell-inner { padding: .3rem .15rem; display: flex; flex-direction: column; gap: .1rem; align-items: center; }
 .cell-num { font-size: calc(11.5px * var(--reading-scale)); color: var(--read-text-dim); font-weight: bold; }
 .cell-name { font-size: calc(12px * var(--reading-scale)); color: var(--read-heading); line-height: 1.15; }

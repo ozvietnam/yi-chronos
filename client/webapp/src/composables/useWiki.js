@@ -41,7 +41,7 @@ export const TIER_COLOR = {
   0: "#fbbf24",  // gold — Master
   1: "#f87171",  // red — Teacher
   2: "#60a5fa",  // blue — Direct disciple
-  3: "#a78bfa",  // purple — Contemporary
+  3: "#d99562",  // copper — Contemporary
   4: "#34d399",  // green — Minh-Thanh
   5: "#94a3b8",  // gray — Modern
 };

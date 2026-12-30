@@ -945,15 +945,15 @@ async function runSoSanh() {
 function shareCard(title, line1, line2, score) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="315" viewBox="0 0 600 315">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff6f0"/><stop offset="1" stop-color="#fbe6ef"/></linearGradient></defs>
+      <stop offset="0" stop-color="#fbf6eb"/><stop offset="1" stop-color="#f3ead6"/></linearGradient></defs>
     <rect width="600" height="315" fill="url(#g)"/>
-    <rect x="12" y="12" width="576" height="291" rx="18" fill="none" stroke="#d9a7b8" stroke-width="2"/>
-    <text x="300" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#9c3a5a">💞 Gieo Duyên</text>
-    <text x="300" y="108" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7d4357">${_esc(title)}</text>
-    ${score != null ? `<text x="300" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="bold" fill="#9c3a5a">${score}<tspan font-size="22" fill="#c98aa0">/100</tspan></text>` : ""}
-    <text x="300" y="${score != null ? 230 : 175}" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#5d4450">${_esc(line1)}</text>
-    <text x="300" y="${score != null ? 256 : 205}" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#8a7079">${_esc(line2)}</text>
-    <text x="300" y="292" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#b89aa3">kinhdich.online · đọc đồng dạng, không bói toán</text>
+    <rect x="12" y="12" width="576" height="291" rx="18" fill="none" stroke="#c5a882" stroke-width="2"/>
+    <text x="300" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#9e3a26">💞 Gieo Duyên</text>
+    <text x="300" y="108" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7c2b1c">${_esc(title)}</text>
+    ${score != null ? `<text x="300" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="64" font-weight="bold" fill="#9e3a26">${score}<tspan font-size="22" fill="#765010">/100</tspan></text>` : ""}
+    <text x="300" y="${score != null ? 230 : 175}" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#433221">${_esc(line1)}</text>
+    <text x="300" y="${score != null ? 256 : 205}" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5e4650">${_esc(line2)}</text>
+    <text x="300" y="292" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6f573d">kinhdich.online · đọc đồng dạng, không bói toán</text>
   </svg>`;
   const img = new Image();
   const blob = new Blob([svg], { type: "image/svg+xml" });
@@ -1133,52 +1133,52 @@ const rendered = computed(() => renderMarkdown(manuscript));
    component mới PHẢI dùng --read-* tokens, cấm hardcode màu). Light = brand hồng/xanh/hổ-phách;
    dark = retone qua --read-* surface để không vỡ contrast. */
 .gieo-duyen {
-  --gd-accent: #9c3a5a;          /* hồng thương hiệu (chữ nhấn, nút) */
-  --gd-accent-deep: #7d2c47;     /* hồng đậm (hover, heading phụ) */
-  --gd-accent-soft: #c98aa0;     /* hồng nhạt (viền mềm) */
-  --gd-on-accent: #fff;          /* chữ trên nền accent */
-  --gd-surface: var(--read-surface, #fdf6f8);   /* nền card hồng nhạt */
-  --gd-surface-2: var(--read-surface, #fbeef2); /* nền hover */
-  --gd-border: #ecd7df;          /* viền card */
-  --gd-ok: #2e7d32;              /* xanh thuận */
-  --gd-ok-bg: #eef9f0;
-  --gd-ok-border: #b6dfc0;
-  --gd-warn: #b06a28;            /* hổ phách lưu ý */
-  --gd-warn-bg: #fdf3ec;
-  --gd-warn-border: #ecd3bf;
-  --gd-input-bg: var(--read-surface, #fff);
-  --gd-input-text: var(--read-text, #333);
-  --gd-text: #5d4450; --gd-text-soft: #8a7079;
-  --gd-hero-bg: linear-gradient(160deg,#fff6f0,#fdeef5); --gd-hero-border: #e8cdd6;
-  --gd-card-bg: var(--read-surface, #fff);
+  --gd-accent: #9e3a26;          /* chu sa / son trầm (chữ nhấn, nút) */
+  --gd-accent-deep: #7c2b1c;     /* son đậm (hover, heading phụ) */
+  --gd-accent-soft: #b87c6a;     /* viền mềm ấm */
+  --gd-on-accent: #fffaf0;       /* chữ trên nền accent */
+  --gd-surface: var(--read-surface, #fbf6eb);
+  --gd-surface-2: var(--read-bg-soft, #e9dec5);
+  --gd-border: var(--read-border, rgba(114, 74, 28, 0.24));
+  --gd-ok: #225a37;              /* xanh thuận */
+  --gd-ok-bg: #eef7f1;
+  --gd-ok-border: #a6cdb5;
+  --gd-warn: #8a4b10;            /* hổ phách lưu ý */
+  --gd-warn-bg: #f7efe2;
+  --gd-warn-border: #dec6a0;
+  --gd-input-bg: var(--read-surface, #fbf6eb);
+  --gd-input-text: var(--read-text, #2c2015);
+  --gd-text: var(--read-text-soft, #433221); --gd-text-soft: var(--read-text-dim, #614b33);
+  --gd-hero-bg: linear-gradient(160deg, var(--read-surface, #fbf6eb), var(--read-bg-soft, #e9dec5)); --gd-hero-border: var(--read-border-strong, rgba(133, 70, 18, 0.46));
+  --gd-card-bg: var(--read-surface, #fbf6eb);
   --gd-han: var(--read-han, #854612); --gd-han-bg: var(--read-cite-bg, rgba(150, 96, 30, 0.10)); --gd-han-border: var(--read-border-strong, rgba(133, 70, 18, 0.34));
-  --gd-amber: #8a6d1a; --gd-blue-bg: #e6eef7; --gd-blue-text: #2c5a7d; --gd-err: #c0392b;
+  --gd-amber: #765010; --gd-blue-bg: #e7eef2; --gd-blue-text: #235778; --gd-err: var(--read-vermilion-text, #942314);
 }
 /* App bật theme qua [data-reading] trên <html> (KHÔNG theo prefers-color-scheme):
    default/:root + "dark" = nền TỐI, chỉ "paper" = nền SÁNG. Nên brand-token TỐI áp
    cho MỌI theme TRỪ paper (sửa 2026-06-26: trước dùng @media hệ thống → sai, dark app
    nhưng máy light thì panel giữ màu sáng → đọc không nổi). */
 :root:not([data-reading="paper"]) .gieo-duyen {
-    --gd-accent: #e79ab4;
-    --gd-accent-deep: #f0b6cb;
-    --gd-accent-soft: #b06a82;
-    --gd-on-accent: #2a1018;
-    --gd-surface: var(--read-surface, #2a2228);
-    --gd-surface-2: var(--read-surface, #332830);
-    --gd-border: #4a3b42;
-    --gd-ok: #7fd089;
-    --gd-ok-bg: rgba(46,125,50,0.16);
-    --gd-ok-border: #3c5e40;
-    --gd-warn: #e0a45e;
-    --gd-warn-bg: rgba(176,106,40,0.16);
-    --gd-warn-border: #6a532f;
-    --gd-input-bg: var(--read-surface, #2a2228);
-    --gd-input-text: var(--read-text, #eee);
-    --gd-text: #e3d3d9; --gd-text-soft: #b09aa3;
-    --gd-hero-bg: linear-gradient(160deg,#2f2530,#241b22); --gd-hero-border: #4a3b42;
-    --gd-card-bg: var(--read-surface, #2a2228);
+    --gd-accent: #e2957e;
+    --gd-accent-deep: #f0b39e;
+    --gd-accent-soft: rgba(226, 149, 126, 0.56);
+    --gd-on-accent: #1c0d09;
+    --gd-surface: var(--read-surface, #1c1611);
+    --gd-surface-2: var(--read-surface-elevated, #251d16);
+    --gd-border: var(--read-border, rgba(232, 190, 90, 0.21));
+    --gd-ok: var(--read-green, #9ecbb3);
+    --gd-ok-bg: var(--read-note-bg, rgba(111, 163, 136, 0.12));
+    --gd-ok-border: rgba(158, 203, 179, 0.34);
+    --gd-warn: #e5b262;
+    --gd-warn-bg: rgba(229, 178, 98, 0.12);
+    --gd-warn-border: rgba(229, 178, 98, 0.36);
+    --gd-input-bg: var(--read-surface, #1c1611);
+    --gd-input-text: var(--read-text, #f0e6d5);
+    --gd-text: var(--read-text-soft, #e0d2bc); --gd-text-soft: var(--read-text-dim, #bfa98b);
+    --gd-hero-bg: linear-gradient(160deg, var(--read-surface-elevated, #251d16), var(--read-surface, #1c1611)); --gd-hero-border: var(--read-border-strong, rgba(232, 190, 90, 0.44));
+    --gd-card-bg: var(--read-surface, #1c1611);
     --gd-han: var(--read-han, #e8be5a); --gd-han-bg: var(--read-cite-bg, rgba(232, 190, 90, 0.10)); --gd-han-border: var(--read-border-strong, rgba(232, 190, 90, 0.38));
-    --gd-amber: #dcb466; --gd-blue-bg: rgba(44,90,125,0.25); --gd-blue-text: #9cc3e0; --gd-err: #f0928a;
+    --gd-amber: #e2b859; --gd-blue-bg: rgba(111, 161, 184, 0.16); --gd-blue-text: #9bc5d9; --gd-err: var(--read-vermilion-text, #f27e68);
 }
 .gieo-duyen { max-width: 760px; margin: 0 auto; padding: 16px; }
 .gd-hero { text-align: center; padding: 28px 16px 22px; background: var(--gd-hero-bg); border: 1px solid var(--gd-hero-border); border-radius: 16px; margin-bottom: 22px; }
@@ -1367,7 +1367,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-ph-run { margin: 0; }
 .gd-ph-res { margin-top: 10px; }
 .gd-ph-img-wrap { display: flex; justify-content: center; margin: 10px 0; }
-.gd-ph-img { max-width: 320px; width: 100%; border-radius: 14px; border: 1px solid var(--gd-border); box-shadow: 0 2px 14px rgba(156,58,90,0.12); }
+.gd-ph-img { max-width: 320px; width: 100%; border-radius: 14px; border: 1px solid var(--gd-border); box-shadow: 0 2px 14px rgba(158, 58, 38, 0.12); }
 .gd-ph-noimg { text-align: center; padding: 22px 14px; border: 1.5px dashed var(--gd-accent-soft); border-radius: 14px; background: var(--gd-surface); width: 100%; }
 .gd-ph-noimg-icon { font-size: 2em; display: block; margin-bottom: 6px; opacity: 0.7; }
 .gd-ph-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9em; }
@@ -1376,12 +1376,12 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-ph-table tr:last-child th, .gd-ph-table tr:last-child td { border-bottom: none; }
 
 /* ⭐ KHỐI CHẨN ĐOÁN CẤP ĐỘ (KILLER) */
-.gd-cd { background: linear-gradient(165deg, var(--read-surface, #fffaf7), var(--gd-surface-2)); border: 1.5px solid var(--gd-accent-soft); box-shadow: 0 2px 14px rgba(156,58,90,0.08); }
+.gd-cd { background: linear-gradient(165deg, var(--read-surface, #fffaf7), var(--gd-surface-2)); border: 1.5px solid var(--gd-accent-soft); box-shadow: 0 2px 14px rgba(158, 58, 38, 0.08); }
 .gd-cd-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .gd-cd-badge { display: inline-block; padding: 6px 14px; border-radius: 18px; background: var(--gd-accent); color: var(--gd-on-accent); font-size: 0.92em; font-weight: 600; }
 .gd-cd-badge b { font-weight: 700; }
-.gd-cd-badge.lv-1 { background: var(--gd-ok); } .gd-cd-badge.lv-2 { background: #5d9e3a; }
-.gd-cd-badge.lv-3 { background: #b8862a; } .gd-cd-badge.lv-4 { background: #c06a28; }
+.gd-cd-badge.lv-1 { background: var(--gd-ok); } .gd-cd-badge.lv-2 { background: #3f7322; color: #fffaf0; }
+.gd-cd-badge.lv-3 { background: #855f16; color: #fffaf0; } .gd-cd-badge.lv-4 { background: #9c4e18; color: #fffaf0; }
 .gd-cd-badge.lv-5 { background: var(--gd-accent); }
 .gd-cd-dots { display: flex; gap: 5px; }
 .gd-cd-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gd-surface-2); border: 1px solid var(--gd-border); }
@@ -1472,7 +1472,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-cc > summary:hover { color: var(--gd-accent); }
 .gd-cc-body { padding: 4px 0 2px; }
 .gd-cc-line { margin: 8px 0; padding-left: 8px; border-left: 2px solid var(--gd-border); }
-.gd-cc-line b { color: var(--read-text-faint, #8a7079); font-size: 0.88em; }
+.gd-cc-line b { color: var(--read-text-dim, #5e4650); font-size: 0.88em; }
 .gd-cc-meta { margin: 3px 0 0; font-size: 0.8em; color: var(--read-text-faint, #999); font-style: italic; }
 
 /* mac_dinh_an: CẢ section là CĂN CỨ — gập đóng sẵn, tiêu đề chìm + '(căn cứ)'. */
@@ -1487,7 +1487,7 @@ const rendered = computed(() => renderMarkdown(manuscript));
 .gd-sec-an[open] > summary::before { content: '▾'; }
 .gd-sec-an > summary:hover { color: var(--gd-accent); background: var(--gd-surface-2); }
 .gd-sec-an-t { font-weight: 600; }
-.gd-sec-an-tag { font-size: 0.78em; font-style: italic; color: var(--gd-accent-soft); }
+.gd-sec-an-tag { font-size: 0.78em; font-style: italic; color: var(--read-text-dim); }
 .gd-sec-an-body { padding: 0 16px 14px; }
 .gd-sec-an[open] > summary { border-bottom: 1px solid var(--gd-border); margin-bottom: 10px; }
 

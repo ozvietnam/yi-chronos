@@ -621,11 +621,12 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,0.5);
 }
 .ldr-head {
-  padding: 0.6rem 0.9rem; background: #422006; color: white;
+  padding: 0.6rem 0.9rem; background: var(--read-surface-elevated); color: var(--read-heading);
+  border-bottom: 1px solid var(--read-border);
   display: flex; gap: 0.7rem; align-items: center; flex-shrink: 0;
 }
 .ldr-close {
-  background: var(--read-overlay-hover); border: none; color: white;
+  background: var(--read-overlay-hover); border: 1px solid var(--read-border); color: var(--read-heading);
   padding: 0.25rem 0.6rem; border-radius: 4px; cursor: pointer; font-weight: bold;
 }
 .ldr-close:hover { background: var(--read-surface-elevated); }

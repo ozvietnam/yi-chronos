@@ -5,7 +5,7 @@ export const MAU = {
   matTroi: "#e8c95a",
   matTrang: "#b9cdf0",
   traiDat: "#5be5d3",
-  dem: "#c7b8ea",
+  dem: "#8fa8c8",
 };
 
 export const TEN_THIEN_THE = {

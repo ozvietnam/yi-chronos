@@ -65,7 +65,7 @@ export async function testResendEmail() {
 export const PLAN_TYPE_LABEL = {
   coding_plan: {
     label: "🎟️ Coding Plan",
-    color: "#a78bfa",
+    color: "#c99a6b",
     desc: "Subscription bao gồm code/API (Claude Code Pro, Cursor, ...)"
   },
   api_pay_per_token: {
