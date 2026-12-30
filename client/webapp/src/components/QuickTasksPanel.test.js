@@ -39,6 +39,9 @@ beforeEach(() => {
               narrative: "Cấu hình thuận.",
               base_rate_note: "Ngữ cảnh tỷ lệ nền: 20.000 cặp nam–nữ (26,2% rất thuận · 29,5% thuận).",
             },
+            da_ty_dual_convention: {
+              note_vi: "Lưu ý giờ Dạ Tý (người A sinh 23:00–23:59): nên đọc song song cả hai cách.",
+            },
             closing: "Đọc tham khảo.",
             paradigm_guard: "Không phán định cứng.",
           },
@@ -75,4 +78,5 @@ it("hiện ghi chú tỷ lệ nền 20.000 cặp nam–nữ trực tiếp trên 
   );
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("20.000 cặp nam–nữ");
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("26,2% rất thuận");
+  expect(host.querySelector(".m-da-ty-note")?.textContent).toContain("23:00–23:59");
 });
