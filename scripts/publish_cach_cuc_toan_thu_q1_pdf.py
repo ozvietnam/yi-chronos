@@ -35,6 +35,14 @@ def _vn_pct(p: float) -> str:
 
 def _clean(txt: str) -> str:
     s = str(txt or "").strip()
+    replacements = [
+        ("máy ghi là Địa Không", "tức sao Địa Không trong phép an hiện hành"),
+        ("không đủ rõ để máy kiểm", "chưa đủ tường minh để chuẩn hóa và kiểm chứng tự động"),
+        ("Tr.61 của chính sách này", "Trang bản quét 77 (trang in 61) của chính cuốn sách này"),
+        ("Riêng người sinh năm Tân thì xem cách kế.", "Riêng người sinh năm Tân thì xem mục 3 (Cự Môn Thìn, Tuất, người năm Tân)."),
+    ]
+    for old, new in replacements:
+        s = s.replace(old, new)
     s = s.replace("«", '"').replace("»", '"')
     s = s.replace("*", "")
     s = s.replace("|", "/")
@@ -70,7 +78,7 @@ def build_content() -> str:
         "",
         f"Khi tìm hiểu Tử Vi cổ điển, câu hỏi tự nhiên nhất luôn là: trong **{_vn_int(UNIVERSE)} lá số** hợp lệ (`12` tháng × `30` ngày × `12` giờ × `60` năm Hoa Giáp × `2` giới tính), một cách cục nổi tiếng trong \"Tử Vi Đẩu Số Toàn Thư\" thực chất hiếm đến đâu? Có cách cục nào được truyền miệng rộng rãi nhưng lại **không thể xảy ra về mặt toán học** theo phép an sao chuẩn hay không?",
         "",
-        f"Ấn phẩm này tập hợp nguyên văn **{len(cach)} cách cục** rút từ bản khắc Hán văn \"Tử Vi Đẩu Số Toàn Thư\" quyển 1 (thời Minh, phạm vi công cộng; trang tệp 17–80, tức trang in 1–64): gồm **{len(cats)} cách cát**, **{len(trungs)} cách trung tính**, **{len(hungs)} cách hung/cảnh báo**, kèm **{len(khong_the)} phép chứng minh bất khả thi** và **{len(chua_dung)} mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ tỷ lệ phần trăm đều đo trực tiếp trên không gian {_vn_int(UNIVERSE)} lá số theo điều kiện sách gốc.",
+        f"Ấn phẩm này tập hợp nguyên văn **{len(cach)} cách cục** rút từ bản khắc Hán văn \"Tử Vi Đẩu Số Toàn Thư\" quyển 1 (thời Minh, phạm vi công cộng; trang bản quét 17–80, tức trang in 1–64; số trang dẫn tại mỗi mục là trang bản quét): gồm **{len(cats)} cách cát**, **{len(trungs)} cách trung tính**, **{len(hungs)} cách hung/cảnh báo**, kèm **{len(khong_the)} phép chứng minh bất khả thi** và **{len(chua_dung)} mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ tỷ lệ phần trăm đo trên không gian {_vn_int(UNIVERSE)} lá số (nguồn lưu 4 chữ số có nghĩa, nên quy đổi số lá kèm dấu `~`).",
         "",
         "> Nguyên tắc đọc: Tần suất xuất hiện là sự thật toán học có thể kiểm chứng 100%. Ý nghĩa cát/hung ghi lại trong sách cổ là di sản kinh nghiệm văn hóa của tiền nhân để tham khảo và tự quán chiếu — tuyệt đối không phải bản án định mệnh cố định cho bất kỳ ai.",
         "",
@@ -80,27 +88,27 @@ def build_content() -> str:
         "",
         "### 1.1. 15 cách cục hiếm nhất",
         "",
-        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |",
+        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     loai_vi = {"cat": "Cát", "trung": "Trung tính", "hung": "Cảnh báo"}
     for idx, c in enumerate(rarest_15, 1):
         ts = float(c["tan_suat"])
         parts.append(
-            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | {_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
+            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | ~{_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
         )
 
     parts += [
         "",
         "### 1.2. 10 cách cục phổ biến nhất",
         "",
-        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |",
+        "| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for idx, c in enumerate(common_10, 1):
         ts = float(c["tan_suat"])
         parts.append(
-            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | {_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
+            f"| {idx} | **{_clean(c['ten'])}** | {loai_vi.get(c['loai'], c['loai'])} | {_vn_pct(ts)} | {_one_in(ts)} | ~{_vn_int(round(ts * UNIVERSE))} | {c['trang']} |"
         )
 
     parts += [
@@ -142,7 +150,7 @@ def build_content() -> str:
         ),
         (
             f"3.3. Nhóm cách cục Cảnh báo / Khó khăn ({len(hungs)} cách)",
-            "Những tổ hợp được cổ nhân lưu ý cần thận trọng hơn (mang tính tham chiếu lịch sử, không phải lời phán định số phận).",
+            "Những tổ hợp được cổ nhân lưu ý cần thận trọng hơn (di sản văn hóa mang tính tham chiếu lịch sử; các hình ảnh cực đoan như \"gieo mình\", \"thắt cổ\", \"giảm thọ\" trong bản dịch giữ nguyên văn để khảo cứu cổ tịch, tuyệt đối không phải dự báo thực tế hay lời phán định số phận).",
             hungs,
         ),
     ):

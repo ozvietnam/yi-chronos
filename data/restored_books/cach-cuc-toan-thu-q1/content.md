@@ -4,7 +4,7 @@
 
 Khi tìm hiểu Tử Vi cổ điển, câu hỏi tự nhiên nhất luôn là: trong **518.400 lá số** hợp lệ (`12` tháng × `30` ngày × `12` giờ × `60` năm Hoa Giáp × `2` giới tính), một cách cục nổi tiếng trong "Tử Vi Đẩu Số Toàn Thư" thực chất hiếm đến đâu? Có cách cục nào được truyền miệng rộng rãi nhưng lại **không thể xảy ra về mặt toán học** theo phép an sao chuẩn hay không?
 
-Ấn phẩm này tập hợp nguyên văn **134 cách cục** rút từ bản khắc Hán văn "Tử Vi Đẩu Số Toàn Thư" quyển 1 (thời Minh, phạm vi công cộng; trang tệp 17–80, tức trang in 1–64): gồm **89 cách cát**, **36 cách trung tính**, **9 cách hung/cảnh báo**, kèm **6 phép chứng minh bất khả thi** và **10 mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ tỷ lệ phần trăm đều đo trực tiếp trên không gian 518.400 lá số theo điều kiện sách gốc.
+Ấn phẩm này tập hợp nguyên văn **134 cách cục** rút từ bản khắc Hán văn "Tử Vi Đẩu Số Toàn Thư" quyển 1 (thời Minh, phạm vi công cộng; trang bản quét 17–80, tức trang in 1–64; số trang dẫn tại mỗi mục là trang bản quét): gồm **89 cách cát**, **36 cách trung tính**, **9 cách hung/cảnh báo**, kèm **6 phép chứng minh bất khả thi** và **10 mục chưa lượng hóa ở thế sao lúc sinh**. Toàn bộ tỷ lệ phần trăm đo trên không gian 518.400 lá số (nguồn lưu 4 chữ số có nghĩa, nên quy đổi số lá kèm dấu `~`).
 
 > Nguyên tắc đọc: Tần suất xuất hiện là sự thật toán học có thể kiểm chứng 100%. Ý nghĩa cát/hung ghi lại trong sách cổ là di sản kinh nghiệm văn hóa của tiền nhân để tham khảo và tự quán chiếu — tuyệt đối không phải bản án định mệnh cố định cho bất kỳ ai.
 
@@ -14,38 +14,38 @@ Nhiều cách cục được nhắc như "rất hiếm" thực tế lại gặp 
 
 ### 1.1. 15 cách cục hiếm nhất
 
-| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |
+| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | **Văn Xương, Tham Lang ở Tỵ, Hợi** | Cảnh báo | 0,0243% | 1 / 4.114 | 126 | 55 |
-| 2 | **Liêm Trinh hãm ở Tỵ, Hợi** | Cảnh báo | 0,0324% | 1 / 3.085 | 168 | 47 |
-| 3 | **Liêm Trinh gặp Tướng Quân** | Trung tính | 0,0417% | 1 / 2.400 | 216 | 52 |
-| 4 | **Hai tầng Lộc và Thiên Mã** | Cát | 0,0556% | 1 / 1.800 | 288 | 54 |
-| 5 | **Thiên Đồng phản bối, người năm Đinh** | Cát | 0,0694% | 1 / 1.440 | 360 | 57 |
-| 6 | **Linh Xương Đà Vũ** | Cảnh báo | 0,0741% | 1 / 1.350 | 384 | 55 |
-| 7 | **Lưỡng trùng hoa cái** | Trung tính | 0,0856% | 1 / 1.168 | 444 | 79 |
-| 8 | **Cự Môn Thìn, Tuất, người năm Tân** | Cát | 0,0926% | 1 / 1.080 | 480 | 57 |
-| 9 | **Tả Phù, Thiên Phủ đồng cung** | Cát | 0,106% | 1 / 939 | 552 | 54 |
-| 10 | **Cự, Hỏa, Kình cùng thủ** | Cảnh báo | 0,117% | 1 / 855 | 606 | 55 |
-| 11 | **Phong lưu thái trượng** | Trung tính | 0,190% | 1 / 527 | 984 | 65 |
-| 12 | **Tham Hỏa tương phùng** | Cát | 0,193% | 1 / 517 | 1.002 | 49 |
-| 13 | **Mã đầu đới tiễn** | Cát | 0,194% | 1 / 514 | 1.008 | 63 |
-| 14 | **Văn Khúc gặp Thiên Lương** | Cát | 0,199% | 1 / 502 | 1.032 | 52 |
-| 15 | **Tài Lộc giáp Mã** | Cát | 0,208% | 1 / 480 | 1.080 | 76 |
+| 1 | **Văn Xương, Tham Lang ở Tỵ, Hợi** | Cảnh báo | 0,0243% | 1 / 4.114 | ~126 | 55 |
+| 2 | **Liêm Trinh hãm ở Tỵ, Hợi** | Cảnh báo | 0,0324% | 1 / 3.085 | ~168 | 47 |
+| 3 | **Liêm Trinh gặp Tướng Quân** | Trung tính | 0,0417% | 1 / 2.400 | ~216 | 52 |
+| 4 | **Hai tầng Lộc và Thiên Mã** | Cát | 0,0556% | 1 / 1.800 | ~288 | 54 |
+| 5 | **Thiên Đồng phản bối, người năm Đinh** | Cát | 0,0694% | 1 / 1.440 | ~360 | 57 |
+| 6 | **Linh Xương Đà Vũ** | Cảnh báo | 0,0741% | 1 / 1.350 | ~384 | 55 |
+| 7 | **Lưỡng trùng hoa cái** | Trung tính | 0,0856% | 1 / 1.168 | ~444 | 79 |
+| 8 | **Cự Môn Thìn, Tuất, người năm Tân** | Cát | 0,0926% | 1 / 1.080 | ~480 | 57 |
+| 9 | **Tả Phù, Thiên Phủ đồng cung** | Cát | 0,106% | 1 / 939 | ~552 | 54 |
+| 10 | **Cự, Hỏa, Kình cùng thủ** | Cảnh báo | 0,117% | 1 / 855 | ~606 | 55 |
+| 11 | **Phong lưu thái trượng** | Trung tính | 0,190% | 1 / 527 | ~984 | 65 |
+| 12 | **Tham Hỏa tương phùng** | Cát | 0,193% | 1 / 517 | ~1.002 | 49 |
+| 13 | **Mã đầu đới tiễn** | Cát | 0,194% | 1 / 514 | ~1.008 | 63 |
+| 14 | **Văn Khúc gặp Thiên Lương** | Cát | 0,199% | 1 / 502 | ~1.032 | 52 |
+| 15 | **Tài Lộc giáp Mã** | Cát | 0,208% | 1 / 480 | ~1.080 | 76 |
 
 ### 1.2. 10 cách cục phổ biến nhất
 
-| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | Số lá / 518.400 | Trang |
+| Hạng | Cách cục | Phân loại | Tỷ lệ | Xấp xỉ | ~Số lá / 518.400 | Trang |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | **Lộc Tồn giữ Điền, Tài** | Cát | 16,67% | 1 / 6 | 86.417 | 65 |
-| 2 | **Lộc cư Nô Bộc** | Trung tính | 15,83% | 1 / 6 | 82.063 | 65 |
-| 3 | **Tả Hữu triều viên** | Cát | 12,50% | 1 / 8 | 64.800 | 67 |
-| 4 | **Mệnh có Địa Kiếp** | Trung tính | 8,33% | 1 / 12 | 43.198 | 54 |
-| 5 | **Mệnh có Địa Không** | Trung tính | 8,33% | 1 / 12 | 43.198 | 53 |
-| 6 | **Cung mộ gặp Tả Hữu** | Cát | 8,33% | 1 / 12 | 43.198 | 51 |
-| 7 | **Tọa quý hướng quý** | Cát | 8,33% | 1 / 12 | 43.198 | 49 |
-| 8 | **Cơ Nguyệt Đồng Lương** | Trung tính | 7,69% | 1 / 13 | 39.886 | 50 |
-| 9 | **Thái Âm từ Mùi đến Tý** | Cát | 7,54% | 1 / 13 | 39.072 | 47 |
-| 10 | **Khôi, Việt giáp Mệnh** | Cát | 6,11% | 1 / 16 | 31.679 | 46 |
+| 1 | **Lộc Tồn giữ Điền, Tài** | Cát | 16,67% | 1 / 6 | ~86.417 | 65 |
+| 2 | **Lộc cư Nô Bộc** | Trung tính | 15,83% | 1 / 6 | ~82.063 | 65 |
+| 3 | **Tả Hữu triều viên** | Cát | 12,50% | 1 / 8 | ~64.800 | 67 |
+| 4 | **Mệnh có Địa Kiếp** | Trung tính | 8,33% | 1 / 12 | ~43.198 | 54 |
+| 5 | **Mệnh có Địa Không** | Trung tính | 8,33% | 1 / 12 | ~43.198 | 53 |
+| 6 | **Cung mộ gặp Tả Hữu** | Cát | 8,33% | 1 / 12 | ~43.198 | 51 |
+| 7 | **Tọa quý hướng quý** | Cát | 8,33% | 1 / 12 | ~43.198 | 49 |
+| 8 | **Cơ Nguyệt Đồng Lương** | Trung tính | 7,69% | 1 / 13 | ~39.886 | 50 |
+| 9 | **Thái Âm từ Mùi đến Tý** | Cát | 7,54% | 1 / 13 | ~39.072 | 47 |
+| 10 | **Khôi, Việt giáp Mệnh** | Cát | 6,11% | 1 / 16 | ~31.679 | 46 |
 
 ## Chương 2. 6 cách cục bất khả thi về mặt toán học (0,0000%)
 
@@ -55,7 +55,7 @@ Khi đối chiếu câu định nghĩa theo đúng hình học vòng 14 chính t
 
 - **Câu Hán gốc:** 刑囚夹印,刑杖惟司
 - **Tạm dịch:** Hình, Tù kẹp Ấn, chỉ chuyện hình trượng.
-- **Điều kiện trích dẫn:** Mệnh có Thiên Tướng, bị Kình Dương và Liêm Trinh kẹp. Tr.61 của chính sách này lại định nghĩa khác: Thiên Hình, Liêm Trinh cùng ở Thân, Mệnh, chủ về người võ dũng.
+- **Điều kiện trích dẫn:** Mệnh có Thiên Tướng, bị Kình Dương và Liêm Trinh kẹp. Trang bản quét 77 (trang in 61) của chính cuốn sách này lại định nghĩa khác: Thiên Hình, Liêm Trinh cùng ở Thân, Mệnh, chủ về người võ dũng.
 - **Chứng minh bất khả thi:** Liêm Trinh và Thiên Tướng luôn cách nhau một số cung chẵn, nên không bao giờ nằm sát cạnh nhau.
 
 ### 2.2. Tài Ấm giáp ấn (trang 76)
@@ -842,7 +842,7 @@ Những tổ hợp mang tính hai mặt hoặc thiên về sắc thái nghề ng
 
 - **Nguyên văn Hán (tr. 52):** 辰、戌应嫌陷巨门
 - **Bản dịch:** Thìn, Tuất nên ngại Cự Môn hãm.
-- **Điều kiện lập cách:** Mệnh ở Thìn hoặc Tuất có Cự Môn: làm việc hay đảo lộn, dễ vướng lời qua tiếng lại. Riêng người sinh năm Tân thì xem cách kế.
+- **Điều kiện lập cách:** Mệnh ở Thìn hoặc Tuất có Cự Môn: làm việc hay đảo lộn, dễ vướng lời qua tiếng lại. Riêng người sinh năm Tân thì xem mục 3 (Cự Môn Thìn, Tuất, người năm Tân).
 - **Mức độ hiếm:** ~6.190 / 518.400 lá số (1,19%).
 
 #### 104. Hóa Lộc đi cùng Không, Kiếp — 1,35% (1 / 74)
@@ -988,7 +988,7 @@ Những tổ hợp mang tính hai mặt hoặc thiên về sắc thái nghề ng
 
 - **Nguyên văn Hán (tr. 53):** 生逢天空,犹如半天折翅
 - **Bản dịch:** Sinh gặp Thiên Không, như chim gãy cánh giữa trời.
-- **Điều kiện lập cách:** Cung Mệnh có Thiên Không (sao an theo giờ sinh, máy ghi là Địa Không): đang lên dễ hụt, nhất là quãng giữa đời.
+- **Điều kiện lập cách:** Cung Mệnh có Thiên Không (sao an theo giờ sinh, tức sao Địa Không trong phép an hiện hành): đang lên dễ hụt, nhất là quãng giữa đời.
 - **Mức độ hiếm:** ~43.198 / 518.400 lá số (8,33%).
 
 #### 124. Mệnh có Địa Kiếp — 8,33% (1 / 12)
@@ -1007,7 +1007,7 @@ Những tổ hợp mang tính hai mặt hoặc thiên về sắc thái nghề ng
 
 ### 3.3. Nhóm cách cục Cảnh báo / Khó khăn (9 cách)
 
-Những tổ hợp được cổ nhân lưu ý cần thận trọng hơn (mang tính tham chiếu lịch sử, không phải lời phán định số phận).
+Những tổ hợp được cổ nhân lưu ý cần thận trọng hơn (di sản văn hóa mang tính tham chiếu lịch sử; các hình ảnh cực đoan như "gieo mình", "thắt cổ", "giảm thọ" trong bản dịch giữ nguyên văn để khảo cứu cổ tịch, tuyệt đối không phải dự báo thực tế hay lời phán định số phận).
 
 #### 126. Văn Xương, Tham Lang ở Tỵ, Hợi — 0,0243% (1 / 4.114)
 
@@ -1089,7 +1089,7 @@ Các tên gọi sau có mặt ở quyển 1 nhưng **chưa thể gán tần su�
 | 7 | **Cát hung tương bạn** | 吉凶相伴 | 80 | nói về vận hạn |
 | 8 | **Khô mộc phùng xuân** | 枯木逢春 | 80 | nói về vận hạn |
 | 9 | **Nhất sinh cô bần** | 一生孤贫 | 79 | "居陷地": phải chọn bảng độ sáng theo phái, sách không ghi rõ các cung |
-| 10 | **Quân tử tại dã** | 君子在野 | 79 | "贪刑交会,而吉临陷地": câu định nghĩa không đủ rõ để máy kiểm |
+| 10 | **Quân tử tại dã** | 君子在野 | 79 | "贪刑交会,而吉临陷地": câu định nghĩa chưa đủ tường minh để chuẩn hóa và kiểm chứng tự động |
 
 ## Lời kết học thuật
 

@@ -19,6 +19,7 @@ BOOK_DIR = ROOT / "data" / "restored_books" / BOOK_ID
 
 _DEV_LEAK_RE = re.compile(
     r"(?:\b(?:ADR-\d+|PR\s*#|pytest|json|data/tu_vi|scripts/|engine/|api/|Iron Rule|OZ Việt Nam|Anh Thắng|/goal|t_0|t_now|t_query|Campbell|1931|em ngờ)\b"
+    r"|máy ghi là|để máy kiểm|trang tệp|chính sách này|xem cách kế"
     r"|<br\s*/?>|\$\$|\\bmod)",
     re.I,
 )
@@ -52,6 +53,8 @@ def test_cach_cuc_toan_thu_q1_manifest_and_content() -> None:
         "Kim dư phù giá",
         "Thiên Mã gặp Kình Dương",
         "Ấm Ấn củng Thân",
+        "~Số lá / 518.400",
+        "mục 3 (Cự Môn Thìn, Tuất, người năm Tân)",
         "#### 134. ",
     ):
         assert marker in md, f"Missing marker: {marker}"
