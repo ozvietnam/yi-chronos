@@ -208,15 +208,24 @@ function fmtChars(n) {
 }
 
 // Dựng văn bản định dạng nhẹ, thoát HTML trước khi chuyển đổi (an toàn XSS, không kéo thêm thư viện ngoài)
+const MD_TABLE_SEP_RE = /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$/;
+
 function escapeInlineMd(line) {
-  let out = line;
-  out = out.replace(
-    /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+  const links = [];
+  let out = line.replace(
+    /\[([^\[\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+    (_, label, url) => {
+      const idx = links.length;
+      links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+      return `\u0000LINK${idx}\u0000`;
+    }
   );
   out = out.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   out = out.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, "<i>$1</i>");
   out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  links.forEach((anchor, idx) => {
+    out = out.replace(`\u0000LINK${idx}\u0000`, () => anchor);
+  });
   return out;
 }
 
@@ -270,7 +279,7 @@ function renderMd(text) {
       blocks.push(`<blockquote>${escapeInlineMd(qLines.join(" "))}</blockquote>`);
       continue;
     }
-    if (trimmed.startsWith("|") && i + 1 < lines.length && /---/.test(lines[i + 1])) {
+    if (trimmed.startsWith("|") && i + 1 < lines.length && MD_TABLE_SEP_RE.test(lines[i + 1].trim())) {
       const headers = trimmed.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
       i += 2;
       const rows = [];

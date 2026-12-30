@@ -394,6 +394,9 @@ def test_convergence_summary_distinguishes_profiles_below_barnum_threshold():
     import itertools
     import re
     from engine.nhan_tuong.cross_ref import evaluate_strata12_cards, summarize_profile_for_convergence
+    from typing import get_type_hints
+
+    assert "profile" in get_type_hints(summarize_profile_for_convergence)
 
     profiles = [
         {"self_reported_state": "on_dinh", "gaze_steadiness": "vung", "posture": "ngay_ngan", "voice_rhythm": "deu_am"},

@@ -510,19 +510,36 @@ def _blocked_pdf_url_fetcher(url: str) -> dict[str, Any]:
     raise ValueError(f"Blocked external resource during PDF render: {url}")
 
 
+_TABLE_SEP_RE = r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$"
+
+
 def _escape_inline_md(raw: str) -> str:
     import html as _html
     import re as _re
 
     esc = _html.escape(raw, quote=True)
+    links: list[str] = []
+
+    def _stash_link(m: _re.Match[str]) -> str:
+        idx = len(links)
+        links.append(f'<a href="{m.group(2)}">{m.group(1)}</a>')
+        return f"\x00LINK{idx}\x00"
+
     esc = _re.sub(
-        r"\[([^\]]+)\]\((https://[^)\s]+)\)",
-        lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
+        r"\[([^\[\]]+)\]\((https://[^)\s]+)\)",
+        _stash_link,
         esc,
     )
     esc = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc)
     esc = _re.sub(r"`([^`]+)`", r"<code>\1</code>", esc)
+    for idx, anchor in enumerate(links):
+        esc = esc.replace(f"\x00LINK{idx}\x00", anchor)
     return esc
+
+
+def _is_md_table_sep(line: str) -> bool:
+    import re as _re
+    return bool(_re.fullmatch(_TABLE_SEP_RE, line.strip()))
 
 
 def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
@@ -555,7 +572,7 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
                 i += 1
             blocks.append(f"<blockquote>{_escape_inline_md(' '.join(quote_lines))}</blockquote>")
             continue
-        if line.startswith("|") and i + 1 < len(lines) and "---" in lines[i + 1]:
+        if line.startswith("|") and i + 1 < len(lines) and _is_md_table_sep(lines[i + 1]):
             headers = [c.strip() for c in line.strip("|").split("|")]
             i += 2
             rows_html: list[str] = []
@@ -630,6 +647,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     - Ném `RuntimeError` nếu máy chủ thiếu thư viện WeasyPrint.
     """
     import hashlib
+    import os as _os
     import re as _re
     import tempfile
     import threading
@@ -646,8 +664,14 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     if not (manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN"):
         raise PermissionError("Chỉ cho phép xuất PDF đối với sách thuộc phạm vi công cộng (Public Domain).")
 
+    title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
+    author = str(manifest.get("author") or "Tư liệu công cộng")
+    subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
+
     md_text = content_path.read_text(encoding="utf-8")
-    digest = hashlib.sha256(md_text.encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha256(
+        f"v2|{title}|{author}|{md_text}".encode("utf-8")
+    ).hexdigest()[:16]
     safe_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", book_id).strip("-") or "sach-co"
     filename = f"yi-chronos-{safe_slug}.pdf"
 
@@ -658,9 +682,6 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
         if cached.startswith(b"%PDF-"):
             return cached, filename
 
-    title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
-    author = str(manifest.get("author") or "Tư liệu công cộng")
-    subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
     html_doc = _markdown_to_safe_pdf_html(title, subtitle, md_text)
 
     try:
@@ -670,18 +691,25 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
     lock = globals().setdefault("_RESTORED_PDF_LOCK", threading.Lock())
     with lock:
+        if cache_file.is_file():
+            cached = cache_file.read_bytes()
+            if cached.startswith(b"%PDF-"):
+                return cached, filename
         try:
             pdf_bytes = bytes(weasyprint.HTML(string=html_doc, url_fetcher=_blocked_pdf_url_fetcher).write_pdf())
         except (OSError, RuntimeError, ValueError) as exc:
             raise RuntimeError(f"Không thể kết xuất PDF bằng WeasyPrint: {exc}") from exc
 
-    if not pdf_bytes.startswith(b"%PDF-"):
-        raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
-    try:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        cache_file.write_bytes(pdf_bytes)
-    except OSError:
-        pass
+        if not pdf_bytes.startswith(b"%PDF-"):
+            raise RuntimeError("Kết quả xuất PDF không hợp lệ.")
+        try:
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=cache_dir, prefix=f".{safe_slug}-", suffix=".tmp", delete=False) as tf:
+                tmp_path = Path(tf.name)
+                tf.write(pdf_bytes)
+            _os.replace(tmp_path, cache_file)
+        except OSError:
+            pass
     return pdf_bytes, filename
 
 

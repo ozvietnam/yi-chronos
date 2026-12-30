@@ -331,3 +331,19 @@ def test_markdown_to_safe_pdf_html_escapes_script_and_renders_tables():
     assert "<table>" in html_out
     assert "<blockquote>" in html_out
 
+
+def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
+    import time
+
+    t0 = time.perf_counter()
+    res = restored_books._escape_inline_md("[a" * 40000)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.5, f"ReDoS regression: {elapsed:.3f}s"
+    assert res.startswith("[a[a")
+
+    linked = restored_books._escape_inline_md("[Xem](https://example.com/a**b**c)")
+    assert linked == '<a href="https://example.com/a**b**c">Xem</a>'
+
+    not_table = restored_books._markdown_to_safe_pdf_html("T", "S", "| col |\n--- not a table")
+    assert "<table>" not in not_table
+
