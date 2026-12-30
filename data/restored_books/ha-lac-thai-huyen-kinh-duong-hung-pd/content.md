@@ -214,7 +214,7 @@ Hư không.
 Đo lường nói: Đóng kín cửa mà hư không.
 Kết thúc không thể trở nên thực tại.
 
-### Thái Huyền Kinh · Đoạn 3 (1)
+### Thủ 7: Thiểu (Nhỏ Bé) & Khiêm Nhường
 
 Hàng đầu: Tối tăm tự nhiên nhỏ bé.
 Nhìn thấy sự khiêm tốn.
@@ -246,43 +246,43 @@ Sự mời gọi của sự giàu có.
 Hàng tám: Nghèo khó không còn nghèo khó.
 
 Người đời không ai nâng đỡ.
-Duy đoán rằng: Nghèo hay giàu cũng chẳng quan trọng.
+Trắc viết (Lời đoán): Nghèo hay giàu cũng chẳng quan trọng.
 Còn gì đáng kính trọng nữa.
 Hào trên chín.
 Mưa dày như màn, thấm ướt khắp nơi.
 Làm cho những dòng suối khô cạn được ẩm ướt.
 Ba ngày sau sẽ bắn trúng thung lũng.
-Duy đoán rằng: Mưa dày bắn vào thung lũng.
+Trắc viết (Lời đoán): Mưa dày bắn vào thung lũng.
 Là biểu hiện của sự khiêm cung và lòng tôn kính.
 Hào một: Không gian đã bị tà khí xâm nhập.
 Trong lòng có sự nghiêng lệch.
-Duy đoán rằng: Tâm hư, tà khí hoành hành, khiến tâm tư không ngay thẳng.
+Trắc viết (Lời đoán): Tâm hư, tà khí hoành hành, khiến tâm tư không ngay thẳng.
 Hào hai: Chỉnh lại phần bụng.
 Kéo phần lưng về phía trước.
 Đầu tiên giữ vững đạo chính.
-Duy đoán rằng: Chỉnh lại phần bụng.
+Trắc viết (Lời đoán): Chỉnh lại phần bụng.
 Là để tâm trung trở nên kiên định.
 Hào ba: Cong vẹo phần bụng.
 Chỉnh lại phần lưng.
-Duy đoán rằng: Cong bụng, chỉnh lưng.
+Trắc viết (Lời đoán): Cong bụng, chỉnh lưng.
 Là sự tranh chấp giữa bên trong và bên ngoài.
 Hào bốn: Vợ chồng đảo ngược con đường thường tình.
 Đó chính là bảo mệnh của gia đạo.
-Duy đoán rằng: Vợ chồng đảo ngược con đường, mỗi người đều có phần giữ gìn riêng.
+Trắc viết (Lời đoán): Vợ chồng đảo ngược con đường, mỗi người đều có phần giữ gìn riêng.
 Hào năm: Hướng đông nam bắn vào hươu nai.
 Mũi tên hướng về phía tây bắc.
-Duy đoán rằng: Hướng đông nam bắn vào hươu nai.
+Trắc viết (Lời đoán): Hướng đông nam bắn vào hươu nai.
 Không thể trúng đầu nó.
 Hào sáu: Dùng thước kẻ và quy củ để đo đạc.
 Cách thức thi hành không giống nhau.
-Duy đoán rằng: Thước kẻ, quy củ.
+Trắc viết (Lời đoán): Thước kẻ, quy củ.
 Là đi chệch khỏi đạo lý đúng đắn.
 
 ---
 
 <!-- page 2 -->
 
-### Phần dịch: Thái Huyền Kinh – Đoạn 2 (1)
+### Thái Huyền Kinh · Diễn Giải – Đoạn 2 (1)
 
 Tiếp theo là bảy: Người nữ không có dáng vẻ của người nữ.
 Trái tim họ cho đi.
@@ -420,7 +420,7 @@ Tiếp theo bốn: Cháy trong tiệc rượu và thức ăn.
 Béo mập nhưng không có danh tiếng.
 Đo lường rằng: Cháy trong tiệc rượu và thức ăn.
 
-### Phần dịch: Thái Huyền Kinh - Đoạn 2 (1)
+### Thái Huyền Kinh · Diễn Giải - Đoạn 2 (1)
 
 Quan chức không có phương hướng cố định.
 Hạng năm: Ngựa có chân.
@@ -535,7 +535,7 @@ Gặp tôi mông muội u tối.
 Đo lường nói: Đổng đổng không tỉnh ngộ.
 Sợ cuối cùng sẽ tối tăm.
 
-### Phần dịch thuật ngữ Thái Huyền Kinh
+### Thuật Ngữ & Nguyên Lý Thái Huyền
 
 Thứ hai: Sai lầm trong việc dùng quẻ linh sớ.
 Rực rỡ nhờ con rùa, vốn xuất hiện từ bùn mà nhập vào mỡ.
@@ -720,7 +720,7 @@ Trước thì vong, sau lại nhờ cậy.
 Dự đoán rằng: Thông đạt đến sự cắt xẻ bằng đá nhọn.
 Cuối cùng cũng không bị bỏ rơi.
 
-### Phần dịch: Thái Huyền Kinh – Đoạn 3 (1)
+### Thái Huyền Kinh · Diễn Giải – Đoạn 3 (1)
 
 Tiếp theo là tám: Mù mắt đạt bụng.
 Dùng toán đoán nói: Mù mắt đạt bụng.
@@ -805,7 +805,7 @@ Dùng toán đoán nói: Co lại sừng, thẳng chân.
 Không dùng mưu mẹo đâm thọc.
 Tiếp theo là năm: Đại quý chim tập trung ở cung điện.
 
-### Thái Huyền Kinh · Đoạn 3 (1)
+### Thủ 23: Hề (Chờ Đợi — Tiếp) & Lời Đoán
 
 Người nhỏ thấp hèn, nhìn vào hư không.
 Dự đoán rằng: Chức tước của kẻ trung dung.
@@ -851,7 +851,7 @@ Tự nhiên chứng minh vậy.
 
 <!-- page 4 -->
 
-# ĐẠI HUYỀN KINH – PHẦN IV (1)
+# Thái Huyền Kinh — Phần IV
 
 **Lần tư:** Tiếng kêu không ẩn giấu. Có người nữ thừa nhận dòng máu của nó, rồi mất đi. Đoán rằng: Tiếng kêu mà mất đi, há đáng làm bạn đâu.
 **Lần năm:** Theo nước mà xét. Đầy tràn. Đoán rằng: Theo nước mà xét, tự mình không vượt qua được.
@@ -1007,9 +1007,7 @@ Lần sáu: Vào nước thì chở xe.
 Rời nước thì chở thuyền.
 Phù hợp với sự thay đổi của nó.
 
-Đoạn văn bản dưới đây là phần dịch thuật học thuật của đoạn trích từ *Thái Huyền Kinh*, được diễn giải theo phong cách cổ học Đông phương, đảm bảo tính chính xác về mặt thuật ngữ và mạch lạc trong văn phong.
-
-### Phần 1: Đoán biết sự thay đổi và quyết đoán (Đoạn tương ứng với ký hiệu )
+### Thủ 35: Canh (Đổi thay) — Tiếp & Thủ 36: Đoạn (Quyết đoán)
 
 Đoán rằng: Xe cộ ra vào con đường của nó là biểu hiện của sự thay đổi.
 Thứ bảy: Có đổi hay không đổi?
@@ -1072,7 +1070,7 @@ Lợi cho người thợ thủ công giữ vững đạo đức chính trực.
 Đoán rằng: Cái rìu răng cưa.
 Lợi dụng để dẹp loạn.
 
-### Phần 2: Sự kiên quyết và khí phách (Đoạn tương ứng với ký hiệu )
+### Thủ 37: Nghị (Cương nghị)
 
 **Kiên.**
 Khí dương đang ở thời kỳ tốt đẹp.
@@ -1115,7 +1113,7 @@ Phát động để căng cung tên.
 Đoán rằng: Con heo nhỏ kiên quyết cắn răng.
 Là việc quan lại đi săn bắt.
 
-### Phần 3: Sự trang bị và ẩn mình (Đoạn tương ứng với ký hiệu )
+### Thủ 38: Trang (Trang bị)
 
 **Trang bị.**
 Khí dương tuy đang nắm quyền hành sự.
@@ -1133,7 +1131,7 @@ Mang nỗi ưu tư mà không có niềm vui.
 Thứ ba: Đi theo chí hướng của nó.
 Hoặc tiếp nhận niềm vui.
 
-### Giải thích và Dịch thuật Thái Huyền Kinh - Đoạn 5 (Phần 1)
+### Luận Giải Thủ 35–38 (Đoạn 5)
 
 Thái Huyền Kinh nói rằng: Đi theo ý chí của nó. Đó là gặp được điều mình mong muốn.
 
@@ -1296,92 +1294,92 @@ Dự đoán rằng: Kẻ quân tử rất sâu sắc.
 Đoạn bảy: Căng thẳng dây leo cao vút.
 Thấp hèn trong công việc.
 
-### Thái Huyền Kinh · Đoạn 6 (1)
+### Thủ 40: Pháp (Khuôn Phép — Phần cuối)
 
-Đoạn văn bản ghi chép rằng: Vị trí cao nhưng sự vụ lại thấp kém, đức hạnh không thể gánh vác được.
+Trắc viết (Lời đoán): Vị trí cao nhưng sự vụ lại thấp kém, đức hạnh không thể gánh vác được.
 
 Tiếp theo là bát: Phổi dính liền vào thân cây khô héo. Thân cây đó vốn đã tốt lành. Người quân tử nên thận trọng.
-Đoạn văn bản ghi chép rằng: Hành động của phổi dính liền. Không phù hợp với tài năng của ta.
+Trắc viết (Lời đoán): Hành động của phổi dính liền. Không phù hợp với tài năng của ta.
 
 Cửu trên: Trẻ con không giữ được sự chính trực.
-Đoạn văn bản ghi chép rằng: Trẻ con không giữ được sự chính trực, là do quay trở lại gốc rễ ban đầu mà thôi.
+Trắc viết (Lời đoán): Trẻ con không giữ được sự chính trực, là do quay trở lại gốc rễ ban đầu mà thôi.
 
-### Lục Nhâm Đại Toàn
+### Thủ 41: Liễm (Thu liễm)
 
 Hơi dương lớn đầy tràn ở bên ngoài, hơi âm nhỏ thu liễm ở bên trong.
 
 Khởi nhất: Thu liễm nhỏ nhưng không có của cải. Có lợi cho việc an dân và chính quốc.
-Đoạn văn bản ghi chép rằng: Thu liễm nhỏ mà không có của cải, đạo đó là sự giàu có.
+Trắc viết (Lời đoán): Thu liễm nhỏ mà không có của cải, đạo đó là sự giàu có.
 
 Tiếp hai: Màu đen thu liễm, vẻ ngoài hỗn loạn. Ta không giữ được sự chính trực.
-Đoạn văn bản ghi chép rằng: Màu đen thu liễm với vẻ ngoài hỗn loạn, đây không phải là cách để đạt đến sự vô vi.
+Trắc viết (Lời đoán): Màu đen thu liễm với vẻ ngoài hỗn loạn, đây không phải là cách giữ lấy đạo vô tư vậy.
 
 Tiếp ba: Thấy điều nhỏ mà không nên dùng. Hãy dựa vào sự phát triển của ta.
-Đoạn văn bản ghi chép rằng: Thấy điều nhỏ mà không nên dùng, hãy chờ đợi khi ta lớn lên.
+Trắc viết (Lời đoán): Thấy điều nhỏ mà không nên dùng, hãy chờ đợi khi ta lớn lên.
 
 Tiếp bốn: Thu liễm lợi ích và hình phạt nhỏ. Tiến nhỏ nhưng lùi lớn.
-Đoạn văn bản ghi chép rằng: Thu liễm lợi ích và hình phạt nhỏ, chính sách đang lui sụt.
+Trắc viết (Lời đoán): Thu liễm lợi ích và hình phạt nhỏ, chính sách đang lui sụt.
 
 Tiếp năm: Tích trữ đầy đặn và tràn lan. Con tằm thuần khiết trong ruộng đồng.
-Đoạn văn bản ghi chép rằng: Tích trữ đầy đặn và con tằm thuần khiết, không cướp đoạt thời tiết.
+Trắc viết (Lời đoán): Tích trữ đầy đặn và con tằm thuần khiết, không cướp đoạt thời tiết.
 
 Tiếp sáu: Than thở và kéo dài mãi. Làm nên đại nguyên khí. Kẻ tiểu nhân không cảnh giác.
-Đoạn văn bản ghi chép rằng: Cảnh báo về sự than thở và kéo dài, là do không nhận ra điều vi tế.
+Trắc viết (Lời đoán): Cảnh báo về sự than thở và kéo dài, là do không nhận ra điều vi tế.
 
-Tiếp bảy: Chồng bị xe kéo đi, vợ trở thành kẻ bóc lột khổ cực. Có lợi cho vương mẫu, không có lợi cho công gia. Bệnh tật.
-Đoạn văn bản ghi chép rằng: Bị xe kéo và bóc lột khổ cực, là nguồn vốn để thu liễm.
+Tiếp bảy: Chồng bị xe kéo đi, vợ trở thành kẻ bóc lột khổ cực. Có lợi cho bà nội (vương cô), không có lợi cho việc công. Bệnh tật.
+Trắc viết (Lời đoán): Bị xe kéo và bóc lột khổ cực, là nguồn vốn để thu liễm.
 
 Tiếp tám: Thu liễm lớn dẫn đến đại điên đảo.
-Đoạn văn bản ghi chép rằng: Sự điên đảo của việc thu liễm lớn, là do những gì đã thu liễm không phải là đúng đắn.
+Trắc viết (Lời đoán): Sự điên đảo của việc thu liễm lớn, là do những gì đã thu liễm không phải là đúng đắn.
 
 Cửu trên: Thu liễm đúng thời cơ. Có lợi cho việc ngăn chặn tai ương cực độ.
-Đoạn văn bản ghi chép rằng: Thu liễm đúng thời cơ, làm sao có thể lường trước được.
+Trắc viết (Lời đoán): Thu liễm đúng thời cơ, làm sao có thể lường trước được.
 
-### Lục Nhâm Đại Toàn (Tiếp)
+### Thủ 42: Cường (Cường thịnh)
 
 Hơi dương thuần khiết và cương kiện mạnh mẽ. Vạn vật không ai không cường tráng.
 
 Khởi nhất: Trong lòng cường thịnh nhưng chưa chính trực. Không có chỗ dùng.
-Đoạn văn bản ghi chép rằng: Trong lòng cường thịnh nhưng chưa chính trực, không thể cùng mưu đồ.
+Trắc viết (Lời đoán): Trong lòng cường thịnh nhưng chưa chính trực, không thể cùng mưu đồ.
 
 Tiếp hai: Phượng hoàng bay lên, sửa chữa lông cánh. Người quân tử vào lúc giờ tốt. Cuối cùng không ai ngăn cản.
-Đoạn văn bản ghi chép rằng: Phượng hoàng bay lên, người quân tử được thời cơ.
+Trắc viết (Lời đoán): Phượng hoàng bay lên, người quân tử được thời cơ.
 
 Tiếp ba: Cột không đứng giữa. Dầm không cao lớn. Đại Hạ vi tế.
-Đoạn văn bản ghi chép rằng: Cột không đứng giữa, không thể chính xác nền móng.
+Trắc viết (Lời đoán): Cột không đứng giữa, không thể chính xác nền móng.
 
 Tiếp bốn: Vừa thông minh vừa sáng suốt. Bên trái và bên phải đều hân hoan.
-Đoạn văn bản ghi chép rằng: Vừa thông minh vừa sáng suốt, các bậc sĩ phu phương xa đang đến.
+Trắc viết (Lời đoán): Vừa thông minh vừa sáng suốt, các bậc sĩ phu phương xa đang đến.
 
 Tiếp năm: Người quân tử cường thịnh nhờ đức hạnh. Kẻ tiểu nhân cường thịnh nhờ sức lực.
-Đoạn văn bản ghi chép rằng: Kẻ tiểu nhân cường thịnh, đắc vị càng thêm lo âu.
+Trắc viết (Lời đoán): Kẻ tiểu nhân cường thịnh, đắc vị càng thêm lo âu.
 
 Tiếp sáu: Chế ngự được ta cường thịnh. Ở trời không có biên giới.
-Đoạn văn bản ghi chép rằng: Chế ngự được sự cường thịnh của ta, đại mỹ nhưng không có nền móng.
+Trắc viết (Lời đoán): Chế ngự được sự cường thịnh của ta, đại mỹ nhưng không có nền móng.
 
 Tiếp bảy: Kim cương cứng, thịt mềm nhũn. Máu chảy tràn ruộng đồng.
-Đoạn văn bản ghi chép rằng: Kim cương cứng và thịt mềm, pháp luật quá mức tàn hại.
+Trắc viết (Lời đoán): Kim cương cứng và thịt mềm, pháp luật quá mức tàn hại.
 
 Tiếp tám: Củng cố sự suy yếu. Khuyên bảo sự yếu ớt.
-Đoạn văn bản ghi chép rằng: Củng cố sự suy yếu, là khuyên bảo về sự cường thịnh.
+Trắc viết (Lời đoán): Củng cố sự suy yếu, là khuyên bảo về sự cường thịnh.
 
 Cửu trên: Núi Thái Sơn bị lật đổ. Dầm và cột gãy nát. Người đó điên đảo và ngã gục.
-Đoạn văn bản ghi chép rằng: Núi lật đổ, dầm cột gãy, cuối cùng bởi vì sự hung bạo.
+Trắc viết (Lời đoán): Núi lật đổ, dầm cột gãy, cuối cùng bởi vì sự hung bạo.
 
-### Lục Nhâm Đại Toàn (Tiếp)
+### Thủ 43: Túy (Thuần túy)
 
 Hơi dương thuần khiết và sáng suốt rõ ràng. Vạn vật đều trọng ánh sáng. Bảo vệ dương khí sáng láng.
 
 Khởi nhất: Sáng suốt ở bên trong. Trong sạch không có ô uế.
-Đoạn văn bản ghi chép rằng: Sáng suốt ở bên trong, trong sạch không có ô uế.
+Trắc viết (Lời đoán): Sáng suốt ở bên trong, trong sạch không có ô uế.
 
-Tiếp hai: Tối tăm và Bát Tạp che lấp sự sáng suốt. Nấu nướng ở bên trong.
-Đoạn văn bản ghi chép rằng: Tối tăm và Bát Tạp che lấp sự sáng suốt, bên trong tự ứng hợp.
+Tiếp hai: Tối tăm hỗn tạp mà mạo nhận sự thuần túy, chín muồi ở bên trong.
+Trắc viết (Lời đoán): Tối tăm hỗn tạp mà mạo nhận sự thuần túy, ấy là bên trong tự ứng hợp vậy.
 
 Tiếp ba: Mắt nhìn lên trời, tai lắng xuống vực sâu. Cung kính.
-Đoạn văn bản ghi chép rằng: Mắt nhìn lên, tai lắng xuống, sự thông minh và quan sát đạt đến cực điểm.
+Trắc viết (Lời đoán): Mắt nhìn lên, tai lắng xuống, sự thông minh và quan sát đạt đến cực điểm.
 
-### Thái Huyền Kinh · Đoạn 6 (1)
+### Thủ 43: Túy (Thuần Túy — Tiếp)
 
 Thứ tư: Kẻ tiểu nhân hâm mộ vẻ đẹp của sự thuần hậu.
 Mất lộc và giữ được chân chính.
@@ -1431,7 +1429,7 @@ Phù hợp với đức thâm huyền.
 
 <!-- page 7 -->
 
-# ĐẠI HUYỀN KINH – ĐOẠN THỨ 7 (1)
+# Thái Huyền Kinh — Phần VII
 
 **PHẦN MỘT: LẦN BA**
 Lần ba: Tâm chứa lợi lộc đầy ngực. Không thuận cho đại công. Đo lường nói: Tâm chứa lợi lộc đầy ngực. Là cửa ngõ mưu cầu lợi.
@@ -1610,7 +1608,7 @@ Bước lên chân bàn. Sau đó là tổ tiên của áo choàng. Đoạn lu�
 ### Thoát
 Âm cầu xin dương mạnh mẽ, khí dương âm thầm lui lại. Vạn vật sắp chết. Khởi đầu: Thoát khỏi nước của người bình dân, xóa bỏ vết tích. Đoạn luận nói rằng: "Thoát khỏi nước của người bình dân," vết tích không bị tổn thương. Lần thứ hai: Tâm lo lắng, chân mang giày vàng, không mưu cầu trong rãnh suối. Đoạn luận nói rằng: "Tâm lo lắng," nghĩa lý không thể tiếp tục. Lần thứ ba: Căng thẳng đùi, quất ngựa, kẻ địch trông đợi cửa nhà, tìm kiếm lợi ích. Đoạn luận nói rằng: "Căng thẳng đùi và quất ngựa," gần đây đã thấy rõ. Lần thứ tư: Cây cao lớn như cột, chim bay qua đó, hoặc dừng lại và hạ xuống. Đoạn luận nói rằng: "Chim trên cây cao," muốn dừng thì sẽ hạ xuống. Lần thứ năm: Thấy gà mái và hải ly trong rừng, hải ly vào sâu nước. Chiến tranh. Đoạn luận nói rằng: "Thấy gà mái và hải ly," ẩn cư để tránh hung hiểm. Lần thứ sáu: Nhiều ruộng nhưng không có kho, phí công sức của ta. Đoạn luận nói rằng: "Nhiều ruộng nhưng không có kho," tốn công mà mất kết quả. Lần thứ bảy: Bị vướng vào lưới, sau đó mới bay được. Đoạn luận nói rằng: "Bị vướng vào lưới."
 
-### Dịch nghĩa Thái Huyền Kinh - Đoạn 8 (Phần 1)
+### Diễn Giải Tiếp Theo — Đoạn 8
 
 Số lượng chưa đủ để gọi là cao.
 Thứ tám: Cổ họng thêm vào dây cung.
@@ -1654,62 +1652,37 @@ Không có chỗ dung thân cho tư lợi.
 
 <!-- page 9 -->
 
-# ĐẠI HUYỀN KINH – PHẦN THỨ NHIN (1)
+### Thủ 53: Đường (Khoáng đạt — Tiếp) & Thủ 54: Thường (Hằng thường) & Thủ 55: Độ (Chừng mực)
 
-**Nguyên văn:**
-Thứ nhất: Cục Mộc Hợi-Mao-Vị hỗn hợp với Dần-Thìn thì quá mạnh; vận hành về phương Nam hoặc Bắc đều có thuần tạp, không thể cùng lúc lợi ích.
-Hạng tám: Đường Thu Lộc thu nhận quỷ thần, chúng ngừng khóc hoặc được hưởng sự tắm gội; lời giải đoán là Đường Thu Lộc đã chết và lại tái sinh.
-Thứ bảy: Viên ngọc minh châu bắn vào thịt bay, cái được không thể trở lại; đo lường cho thấy việc bắn ngọc vào thịt là phí phạm không tương xứng.
+* **Hào bảy (Thủ Đường):** Bắn ba con chim đang bay; rõ ràng lên đường chinh phạt, suốt ngày chẳng quay về. Trắc viết: Bắn ba con chim đang bay, vì đi mãi không biết chốn theo về vậy.
+* **Hào tám:** Thất thế mà thu lại bổng lộc; thần xã tắc ngừng khóc, hoặc được ban ơn tắm gội. Trắc viết: Thu lại bổng lộc mà cuối cùng vẫn mất vậy.
+* **Hào chín:** Dùng minh châu bắn vào thịt chim đang bay, cái được chẳng bù nổi cái mất. Trắc viết: Dùng ngọc châu bắn thịt chim, ấy là phí tổn chẳng tương xứng vậy.
 
-**Dịch nghĩa:**
-Lần thứ bảy: Săn bắt ba con chim bay. Rõ ràng trong việc chinh phạt. Cả ngày không trở về. Đo lường nói: Săn bắt ba con chim bay. Đúng là không biết đi đâu.
-Lần thứ tám: Mất bổng lộc. Thần đất quỷ thần ngừng khóc. Hoặc có thể được hưởng sự tắm gội (sự ban phước). Đo lường nói: Mất bổng lộc. Lại bị tiêu vong.
-Lần thứ chín: Dùng hạt châu quý giá bắn vào thịt chim đang bay. Có bắt được nhưng không giữ lại được. Đo lường nói: Dùng châu báu bắn thịt chim. Chi phí không tương xứng.
+### Thủ 54: Thường (Hằng thường)
+Khí Âm dùng để biết đạo bề tôi, khí Dương dùng để biết đạo bậc quân vương; ấy là đạo vua tôi, muôn đời không đổi.
 
----
+* **Sơ nhất:** Đội mực thước thần linh, bước theo khuôn phép lành; lấy một sánh với muôn, rốt cuộc không gặt hái. Trắc viết: Đội mực thước thần linh, là thể hiện cái dáng vẻ thuần nhất vậy.
+* **Thứ hai:** Trong lòng thường ẩn nữ nhân, giữ chính thì nguy. Trắc viết: Trong lòng thường ẩn nữ nhân, là chẳng ngay thẳng vậy.
+* **Thứ ba:** Hằng ngày giữ vững đức mình, ba năm chẳng màng ăn uống. Trắc viết: Hằng ngày giữ vững đức mình, ấy là đạo làm vua vậy.
+* **Thứ tư:** Mặt trăng không giữ độ thường, hoặc lệch đường đi. Trắc viết: Mặt trăng không giữ độ thường, là bề tôi mất phép tắc hành xử vậy.
+* **Thứ năm:** Tung hoành ngang dọc đều giữ phép thường của trời đất. Trắc viết: Tung hoành giữ phép, ấy là lẽ thường của vua tôi vậy.
+* **Thứ sáu:** Đạt bảy mà đến chín, mềm yếu uốn cong cái cương cường, chẳng thắng nổi lẽ thường. Trắc viết: Đạt bảy mà đến chín, ấy là bỏ lúc thịnh mà cưỡi lên lúc suy vậy.
+* **Thứ bảy:** Dào dạt qua lại, giữ lẽ thường dù có vẻ suy giảm, vẫn gánh vác được đạo chính. Trắc viết: Dào dạt qua lại, là lấy lẽ chính để nối tiếp chỗ sai vậy.
+* **Thứ tám:** Bệnh thường mà coi như không bệnh, lỗi thành chẳng ai truy xét. Trắc viết: Bệnh thường mà chẳng lo chữa, là chẳng thể tự trị vậy.
+* **Thượng cửu:** Biết bệnh của mình mà lo chữa trị, thầy cúng và thầy thuốc đều không lầm lỗi. Trắc viết: Lo chữa cái bệnh của mình, ấy là có thể tự trị vậy.
 
-**Nguyên văn:**
-Thường dùng âm khí để biết về thần (chân), dùng dương khí để biết về đế (quyền); đạo giữa thần và đế là nguyên tắc quân thần, vạn thế bất di.
-Thứ ba: Được bảy thì chín nhu nhược, uốn cong cái cương không thể giữ được lẽ thường; đo lường cho thấy việc được bảy rồi bỏ chín là thịnh mà cưỡi vào lúc suy.
-Lần hai: Nội thường vi nữ, trinh lệ. Đo lường nói rằng: Nội thường vi nữ là không chính đáng.
-Thứ ba: Hằng ngày nhận được ba tuổi không ăn, đo lường rằng hằng ngày là đức của thiên hạ, đạo của quân chủ.
-Thứ tư: Mặt trăng không thường xuyên hoặc đi sai đường, đo lường rằng mặt trăng không thường là quan thần mất hành đạo.
-Thứ năm: Con số của nó và đường ngang là hằng số của trời đất, gọi là con số của nó và đường ngang là thường đạo của quân thần.
-Thứ hai: Câu 'Đi bắt ba bay' rõ ràng là đi chinh chiến cả ngày mà không trở về; đo lường cho thấy việc đi bắt ba bay ấy rốt cuộc cũng vô hướng.
-Thứ tư: Người đầu đội thần mực, chân đi trên lương thức, lấy một cặp với vạn cuối cùng không có mùa màng; đo lường cho thấy người đội thần mực ấy chỉ là hình thể của số một.
-Hạng tám: Bệnh thường hay không bệnh, tội lỗi thành tựu hay không truy xét; lời giải đoán là bệnh thường hay không bệnh đều do không thể tự điều trị được.
-Thứ chín: Bệnh tật thì bệnh, thầy phù thủy và y sĩ không thể sai sót, đo lường rằng bệnh tật là bệnh mà bản thân có thể tự chữa được.
+### Thủ 55: Độ (Chừng mực)
+Khí Âm mỗi ngày một rộn ràng, khí Dương mỗi ngày một nghỉ ngơi; rộn ràng hay nghỉ ngơi thảy đều đạt đúng độ mức của mình.
 
-**Dịch nghĩa:**
- Thường. Âm dùng để biết kẻ thần, Dương dùng để biết người chủ. Đạo vua tôi. Vạn đời không đổi.
-Lần thứ nhất: Mang mực thần linh. Bước theo mẫu tốt. Lấy một mà phối vạn. Cuối cùng không thành tựu. Đo lường nói: Mang mực thần linh. Thể hiện hình thể của sự thống nhất.
-Lần thứ hai: Trong lòng thường có nữ nhân vi tế. Chính đáng nhưng hung hiểm. Đo lường nói: Trong lòng thường có nữ nhân vi tế. Không chính trực.
-Lần thứ ba: Thường giữ được điều mình đạt được. Ba năm không ăn uống. Đo lường nói: Thường giữ được đức của mình. Đó là đạo vua.
-Lần thứ tư: Mặt trăng không thường. Hoặc mất đi đường đi. Đo lường nói: Mặt trăng không thường. Thần tôi mất đường đi.
-Lần thứ năm: Nó theo nó ngang. Thường của trời đất. Đo lường nói: Nó theo nó ngang. Thường của vua tôi.
-Lần thứ sáu: Đạt bảy mà đến chín. Nhẫn nhục làm mềm cái cương cường. Không khắc phục được điều thường. Đo lường nói: Đạt bảy mà đến chín. Thả bỏ sự thịnh để thừa hưởng sự suy.
-Lần thứ bảy: Lôi thôi đi lại. Có sự thịnh suy như vậy. Khắc phục và tiếp nhận điều chính đáng. Đo lường nói: Lôi thôi đi lại. Dùng cái đúng để tiếp nhận cái sai.
-Lần thứ tám: Thường bệnh hay không bệnh. Ái tạo thành mà không truy xét. Đo lường nói: Thường bệnh hay không bệnh. Không thể tự trị.
-Lần thứ chín: Bệnh thì chữa bệnh. Y sĩ và thầy cúng không lầm lẫn. Đo lường nói: Bệnh thì chữa bệnh. Có thể tự chữa lành.
-
----
-
-**Nguyên văn:**
-Đo lường khí âm ngày càng giục dục, khí dương ngày càng nghỉ ngơi; sự giục dục và nghỉ ngơi ấy, mỗi thứ đều đạt được độ của mình.
-Ban đầu một lần: Độ độc thất. Đo lường nói rằng: Độ bị mất riêng lẻ thì không thể thành tựu được gì.
-Thứ hai: Nước không bỏ qua ranh giới tối tăm để đo lường, gọi là nước không bỏ qua mới có thể chính đáng.
-Hạng ba: Đo lường nhỏ chênh lệch, chênh lệch lớn dẫn đến sụp đổ; lời giải đoán là đo lường nhỏ thì chênh lệch, đo lường lớn thì nghiêng đổ.
-Lần bốn: Can chành lợi ư thành. Đo lường nói rằng: Lợi ích của can chành là thuận lợi cho việc kinh doanh xây dựng.
-Thứ năm: Trụ cột không chạm vào vật cản trong doanh trại, đo lường rằng trụ cột không chạm vào thì không có sự bình yên.
-Thứ sáu: Người lớn có độ lượng, kiểm tra cẩn thận dưới trời, hiển hiện tượng vũ trụ và treo lên khuôn mẫu; đo lường cho thấy độ lượng lớn ấy là treo tượng mà giữ chính đạo.
-Thứ bảy là quỷ không tuân theo quy tắc, tên gọi của nó là "Tắc". Người ta nói rằng: "Không tuân theo quy tắc" chính là sự minh sát (nhìn xét thấu đáo) mà người đời cười nhạo.
-Hạng tám: Đá đỏ không bị cướp đoạt, kẻ sĩ nhất định giữ vững khí tiết; lời giải đoán là đá đỏ không bị cướp đoạt thì có thể giao kết với người trọng nghĩa.
-Thứ chín: Tích sai của khoản vay mười năm không thể đo lường nữa, gọi là tích sai của khoản vay không thể lập được.
-
-**Dịch nghĩa:**
- Độ. Khí âm mỗi ngày càng Táo động. Khí dương mỗi ngày càng nghỉ ngơi. Sự Táo động và sự nghỉ ngơi đều đạt được độ của mình.
-Lần thứ nhất: Độ trung bị mất riêng lẻ. Đo lường nói: Độ bị mất riêng lẻ. Không thể thành tựu.
-Lần thứ hai: Chảy không dừng lại.
+* **Sơ nhất:** Giữa chừng mất độ mức riêng lẻ. Trắc viết: Giữa chừng mất độ, chẳng thể nên việc vậy.
+* **Thứ hai:** Rót tràn không dứt, giữ được chừng mực trong chỗ u tối. Trắc viết: Rót tràn không dứt, thế mới giữ được lẽ ngay thẳng vậy.
+* **Thứ ba:** Độ nhỏ chênh lệch, ấy là thềm bậc của sự nghiêng đổ lớn. Trắc viết: Độ nhỏ chênh lệch, thì độ lớn ắt nghiêng vậy.
+* **Thứ tư:** Cột trụ rường cột có lợi cho thành lũy. Trắc viết: Cái lợi của rường cột, ấy là thuận lợi cho việc dựng xây kinh doanh vậy.
+* **Thứ năm:** Cột trụ chẳng ngay, nghiêng đổ nơi doanh trại. Trắc viết: Cột trụ chẳng ngay, chẳng thể yên ổn vậy.
+* **Thứ sáu:** Bậc đại nhân giữ độ lớn, kiểm xét phép tắc, bày tượng nơi trời, rủ xuống khuôn mẫu. Trắc viết: Bậc đại nhân giữ độ, bày tượng giữ chính vậy.
+* **Thứ bảy:** Không giữ chừng mực phép tắc, quỷ thần liền chê cười. Trắc viết: Không giữ phép tắc, bị bậc minh sát chê cười vậy.
+* **Thứ tám:** Đá son không thể cướp sắc đỏ, ấy là cái tất yếu của kẻ sĩ giữ tiết tháo. Trắc viết: Đá son không bị cướp sắc, có thể cùng giao ước tin cậy vậy.
+* **Thượng cửu:** Sai lệch tích lũy, đến khi mượn mười năm cũng khó phục hồi. Trắc viết: Sai lệch tích lũy như nợ vay, chẳng thể tự tạo lập được nữa vậy.
 
 ---
 
@@ -1838,7 +1811,7 @@ Cổng của đám quỷ.
 Quỷ thần chờ đợi sự tôn kính.
 
 Lần thứ tư: Dẫn con dê ra trình bày trước tổ chức Tùng Xã.
-Giữ ngọc Quỳ để tin tưởng vào đùi trái.
+Giữ ngọc Khuê để tin tưởng vào đùi trái.
 Trong hoang dã.
 Đoán rằng: Dẫn con dê ra trước Tùng Xã.
 Không đủ để vinh hiển.
@@ -1865,11 +1838,11 @@ Lần thứ tám: Chim cú và chim bồ câu ở trong rừng.
 ### Thái Huyền Kinh · Đoạn 10 (1)
 
 Đất đai vang tiếng sủa của đám chim chóc.
-Duy đoán rằng: Chim cú và chim bồ câu đang ở trong rừng.
+Trắc viết (Lời đoán): Chim cú và chim bồ câu đang ở trong rừng.
 Là tiếng sủa của chúng cả đàn.
 Hạng thứ chín: Nước mắt tuôn rơi, mũi sưng lên.
 Tập hợp của những gia đình.
-Duy đoán rằng: Nước mắt tuôn rơi, mũi sưng lên.
+Trắc viết (Lời đoán): Nước mắt tuôn rơi, mũi sưng lên.
 Đã đến lúc mệnh vận chấm dứt.
 
  Tích lũy.
@@ -1879,41 +1852,41 @@ Sơn hà, đầm lầy.
 Là nơi vạn vật quy tụ.
 Hạng thứ nhất: Âm u tích lũy, sự bế tắc.
 Xây dựng nền tảng của ánh sáng.
-Duy đoán rằng: Âm u tích lũy, sự bế tắc.
+Trắc viết (Lời đoán): Âm u tích lũy, sự bế tắc.
 Bắt đầu từ điều ác.
 Hạng thứ hai: Tích lũy nhưng không dùng đến.
 Cho đến khi được dùng lớn lao.
 Người quân tử giữ tâm giới hạn.
-Duy đoán rằng: Tích lũy nhưng không dùng đến.
+Trắc viết (Lời đoán): Tích lũy nhưng không dùng đến.
 Không thể quy hoạch đo lường.
 Hạng thứ ba: Tích đá mà không ăn.
 Phí tổn công sức.
-Duy đoán rằng: Tích đá mà không ăn.
+Trắc viết (Lời đoán): Tích đá mà không ăn.
 Không có gì thu hoạch được.
 Hạng thứ tư: Người quân tử tích thiện.
 Cho đến khi sinh sôi nảy nở.
-Duy đoán rằng: Người quân tử tích thiện.
+Trắc viết (Lời đoán): Người quân tử tích thiện.
 Đến lúc phát triển thịnh vượng.
 Hạng thứ năm: Kho chứa chưa đầy.
 Trộm cướp không thể mang đi hết.
-Duy đoán rằng: Kho chứa đầy, trộm cướp có thể mang đi.
+Trắc viết (Lời đoán): Kho chứa đầy, trộm cướp có thể mang đi.
 Là tự làm tổn hại mình.
 Hạng thứ sáu: Đầy đủ lớn lao, ban phát rộng rãi.
 Được người khác đến mà không kiêu ngạo.
-Duy đoán rằng: Đầy đủ lớn lao, ban phát rộng rãi.
+Trắc viết (Lời đoán): Đầy đủ lớn lao, ban phát rộng rãi.
 Là do mọi người đến với mình.
 Hạng thứ bảy: Đầu to mặt đỏ.
 Ngọc lụa phân phát khắp nơi.
 Quyết định sẽ chiêu mộ kẻ cướp.
-Duy đoán rằng: Đầu to mặt đỏ.
+Trắc viết (Lời đoán): Đầu to mặt đỏ.
 Là sự chiêu mộ của trộm cướp.
 Hạng thứ tám: Tích thiện nhưng gặp vận tai.
 Là tội lỗi của người trước.
-Duy đoán rằng: Tích thiện nhưng gặp vận tai.
+Trắc viết (Lời đoán): Tích thiện nhưng gặp vận tai.
 Không phải là lỗi của mình.
 Hạng thứ chín: Kẻ tiểu nhân tích điều phi lý.
 Cho đến khi đến con cháu.
-Duy đoán rằng: Kẻ tiểu nhân tích điều phi lý.
+Trắc viết (Lời đoán): Kẻ tiểu nhân tích điều phi lý.
 Tai họa bị uốn cong biến dạng.
 
  Trang trí.
@@ -1922,42 +1895,42 @@ Phân chia chức vụ của mình.
 Ra vào đều có trang phục.
 Hạng thứ nhất: Nói hay không nói.
 Không dùng lời nói.
-Duy đoán rằng: Nói hay không nói.
+Trắc viết (Lời đoán): Nói hay không nói.
 Im lặng mà được tin cậy.
 Hạng thứ hai: Không có chất liệu trang trí.
 Trước văn hóa sau mất đi lễ phục.
-Duy đoán rằng: Không có vốn liếng trước là văn hóa.
+Trắc viết (Lời đoán): Không có vốn liếng trước là văn hóa.
 Mất đi sự chính trực.
 Hạng thứ ba: Thở ra lưỡi vàng, cầm bút vàng.
 Lợi ích gặp người tri thức.
-Duy đoán rằng: Lợi ích của lưỡi và bút.
+Trắc viết (Lời đoán): Lợi ích của lưỡi và bút.
 Lợi ích khi gặp người biết chuyện.
 Hạng thứ tư: Lưỡi lợi nói ồ ạt.
 Sự thật của đứa trẻ thương nhân.
-Duy đoán rằng: Sự thật của tiếng ồ ạt.
+Trắc viết (Lời đoán): Sự thật của tiếng ồ ạt.
 Lợi cho việc buôn bán.
 Hạng thứ năm: Lời nói thấp hèn như nước.
 Đầy đặn bởi cửa mẹ trời.
-Duy đoán rằng: Lời nói thấp hèn như nước.
+Trắc viết (Lời đoán): Lời nói thấp hèn như nước.
 Có thể tự làm rỗng mình.
 Hạng thứ sáu: Lời nói không truy cầu như vậy.
 Kìm nén cũng bay lên như thế.
 Đại nhân rung động gió.
-Duy đoán rằng: Lời nói không truy cầu như vậy.
+Trắc viết (Lời đoán): Lời nói không truy cầu như vậy.
 Cũng là sự tung bay.
 Hạng thứ bảy: Không đúng lúc để nói.
 Vi tế trong lời từ.
 Gặp người trên nghi ngờ.
-Duy đoán rằng: Không đúng lúc để nói.
+Trắc viết (Lời đoán): Không đúng lúc để nói.
 Làm sao có thể rõ ràng.
 Hạng thứ tám: Con nhện kêu ầm ĩ.
 Máu chảy ra khỏi miệng.
-Duy đoán rằng: Con nhện kêu ầm ĩ.
+Trắc viết (Lời đoán): Con nhện kêu ầm ĩ.
 Miệng tự làm tổn thương mình.
 Hạng thứ chín: Lưỡi trắng nói rì rào.
 Gãy ở gốc rễ.
 Người quân tử không tin.
-Duy đoán rằng: Lưỡi trắng nói rì rào.
+Trắc viết (Lời đoán): Lưỡi trắng nói rì rào.
 Sự thành thực có thể trường tồn.
 
  Nghi hoặc.
@@ -1966,19 +1939,19 @@ Vạn vật đều điêu tàn chia ly.
 Đúng hay sai.
 Hạng thứ nhất: Nghi hoặc nghi ngờ.
 Mất đi sự chính trực và mũi tên.
-Duy đoán rằng: Nghi hoặc không chính đáng.
+Trắc viết (Lời đoán): Nghi hoặc không chính đáng.
 Làm sao có thể xác định.
 Hạng thứ hai: Nghi hoặc tự phản tỉnh.
 Tin tưởng không xa vời.
-Duy đoán rằng: Nghi hoặc tự phản tỉnh.
+Trắc viết (Lời đoán): Nghi hoặc tự phản tỉnh.
 Quay về thanh tĩnh.
 Hạng thứ ba: Nghi hoặc mạnh mẽ rõ ràng, chịu đựng nỗi đau khổ.
 Trong tâm hồn tổ tiên của mình.
-Duy đoán rằng: Nghi hoặc mạnh mẽ rõ ràng.
+Trắc viết (Lời đoán): Nghi hoặc mạnh mẽ rõ ràng.
 Tâm trung âm u.
 Hạng thứ tư: Nghi hoặc khảo cứu cũ.
 Gặp được sự chính trực và tin tưởng.
-Duy đoán rằng: Nghi hoặc khảo cứu cũ.
+Trắc viết (Lời đoán): Nghi hoặc khảo cứu cũ.
 Trước hết là hỏi.
 Hạng thứ năm: Vàng đỏ nghi ngờ vàng ở giữa.
 
@@ -2201,7 +2174,7 @@ Con người phản bội.
 Thứ sáu: Sự chia ly trong trạng thái mê muội.
 Không nên lộng lẫy và Nguy Mị (nghiêng ngợm).
 
-### Dịch nghĩa Thái Huyền Kinh - Đoạn 11 (Phần 1)
+### Diễn Giải Tiếp Theo — Đoạn 11
 
 Đoạn luận nói rằng: Trong sự mờ mịt của sự chia ly.
 Trung tâm không bị mê hoặc.
@@ -2261,10 +2234,10 @@ Cổ đeo vật nặng.
 Đoán rằng: Cổ đeo vật nặng.
 Vẫn chưa đủ để sinh tồn.
 
-Thứ chín: Phá vỡ ngọc bội, hủy hoại ngọc Quỳ.
+Thứ chín: Phá vỡ ngọc bội, hủy hoại ngọc Khuê.
 Nói lò bếp sinh ra ếch nhái.
 Thiên tai giáng họa từ nơi khác.
-Đoán rằng: Phá vỡ ngọc bội, hủy hoại ngọc Quỳ.
+Đoán rằng: Phá vỡ ngọc bội, hủy hoại ngọc Khuê.
 Gặp phải vận bất hạnh.
 
 Cắt đứt.
@@ -2444,17 +2417,17 @@ Lần tám: Phụ kiện bị gãy, chỗ trống bị khuyết. Người đó s
 Đoạn luận nói rằng: Phụ kiện gãy, chỗ trống khuyết, vẫn còn có thể làm điều thiện.
 Lần chín: Âm dương mở ra khe nứt, biến đổi thành màu đỏ và trắng.
 
-### Dịch nghĩa Thái Huyền Kinh - Đoạn 12 (Phần 1)
+### Diễn Giải Tiếp Theo — Đoạn 12
 
 Thái Huyền Kinh nói rằng: Âm dương khởi động, vạn vật sinh sôi. Đỉnh điểm rồi lại quay về đối lập. Sự mất mát là do thiếu sót. Âm thịnh lớn lên như kẻ trộm. Dương không thể chiếm lĩnh được. Vật chất rơi vào bẫy mà không thể lường trước.
 
-Ngày thứ nhất: Chích hư diệt chiều dao. Thái Huyền nói rằng: Chích hư diệt chiều dao, đó là sự sâu sắc từ những manh mối nhỏ bé.
-Ngày thứ hai: Miêu đức linh vi, thất. Thái Huyền nói rằng: Đó là sự mất mát của đức tính miếu mị, không biết sợ hãi trước điều vi tế.
-Ngày thứ ba: Túc nhi tầm nhi. Hy nhi dũng nhi. Tại kỳ tâm tổ. Thái Huyền nói rằng: Túc nhi tầm nhi, có thể tự sửa đổi bản thân.
-Ngày thứ tư: Tín quá bất thực, chí ư trắc nặc. Thái Huyền nói rằng: Tín quá bất thực, đó là sự chính trực của mũi tên và lộc.
-Ngày thứ năm: Hoàng nhi dĩ trung phồn. Quân tử dĩ chi tẩy ư kiền. Thái Huyền nói rằng: Hoàng nhi dĩ trung, vượt qua để rửa sạch lỗi lầm.
-Ngày thứ sáu: Mãn kỳ thương. Vưu kỳ điền. Thực kỳ bảo. Bất dưỡng kỳ căn. Thái Huyền nói rằng: Mãn thực vưu điền, không thể tu sửa gốc rễ.
-Ngày thứ bảy:Tật (bệnh) Trắc dược. Vu thì trược. Thái Huyền nói rằng: Bệnh thì dùng thuốc, phù thủy thì dùng rượu Trước (rượu, đo lường). Tai họa có thể chuyển hóa được.
+* **Sơ nhất (Thủ Thất):** Đâm vào khoảng hư không mà gãy lưỡi dao. Trắc viết: Đâm vào khoảng không, tự dò xét điều sâu kín nơi vi tế vậy.
+* **Thứ hai:** Coi thường đức hạnh linh diệu nơi vi tế nên thất lạc. Trắc viết: Coi thường đức hạnh nên mất, vì chẳng biết sợ điều nhỏ nhặt vậy.
+* **Thứ ba:** Bỗng nhiên bước theo, lo lắng mà kinh sợ trong gốc rễ lòng mình. Trắc viết: Bỗng nhiên biết theo, ấy là có thể tự sửa đổi mình vậy.
+* **Thứ tư:** Tin quá hóa không ăn, đến mức trăng khuyết cuối tháng (trắc nặc). Trắc viết: Tin quá mà mất thực, mất đi bổng lộc chính đáng vậy.
+* **Thứ năm:** Nhi đồng áo vàng giữ trung đạo mà thịnh, người quân tử lấy đó tẩy rửa lỗi lầm. Trắc viết: Nhi đồng giữ trung đạo, dùng để tẩy rửa lầm lỗi vậy.
+* **Thứ sáu:** Đầy ắp kho tàng mà bỏ hoang đồng ruộng, ăn mất quả báu mà chẳng nuôi dưỡng gốc rễ. Trắc viết: Đầy kho hoang ruộng, chẳng biết tu sửa gốc rễ vậy.
+* **Thứ bảy:** Có bệnh thì dùng thuốc, việc vu đồng thì dùng rượu tế. Trắc viết: Có bệnh dùng thuốc, vu dùng rượu tế, tai họa có thể chuyển hóa được vậy.
 
 ---
 
@@ -2463,12 +2436,12 @@ Ngày thứ bảy:Tật (bệnh) Trắc dược. Vu thì trược. Thái Huyền
 ### Phần 13 – Thái Huyền Kinh
 
 Thứ tám: Con chim mái kêu vào giờ Thìn.
-Cổn giác, cá, mộc.
-Dị đoán rằng: Con chim mái kêu vào giờ Thìn.
+Giống cái mọc sừng, cá lại leo cây.
+Trắc viết (Lời đoán): Con chim mái kêu vào giờ Thìn.
 Điều đó là sự đảo ngược của lẽ thường.
 Thứ chín: Mặt trời và mặt trăng trôi qua.
 Thay đổi tại thi thể.
-Dị đoán rằng: Thay đổi tại thi thể.
+Trắc viết (Lời đoán): Thay đổi tại thi thể.
 Chưa bao xa đâu.
 Cực kỳ dữ dội.
 Âm khí cùng cực, lớn tiếng khóc than với dương khí.
@@ -2476,41 +2449,41 @@ Không có bạn bè đồng minh.
 Rời bỏ sự dữ dội.
 Ban đầu nhất: Xương đè lên thịt.
 Bên trong tối tăm.
-Dị đoán rằng: Xương đè lên thịt.
+Trắc viết (Lời đoán): Xương đè lên thịt.
 Là hành vi của kẻ trộm bên trong.
 Thứ hai: Máu chảy ra bị ăn mòn.
 Hung hăng, chính trực.
-Dị đoán rằng: Máu chảy ra bị ăn mòn.
+Trắc viết (Lời đoán): Máu chảy ra bị ăn mòn.
 Kẻ quân tử bị tổn thương bên trong.
 Thứ ba: Rượu làm mất đức.
 Quỷ ló mắt nhìn vào nhà cửa.
-Dị đoán rằng: Rượu làm mất đức.
+Trắc viết (Lời đoán): Rượu làm mất đức.
 Không thể gánh vác được nữa.
 Thứ tư: Ăn uống trong cảnh dữ dội.
 Cha mẹ nhặt mồi ăn.
 Nếu vậy.
-Dị đoán rằng: Ăn uống trong cảnh dữ dội mà vẫn an toàn.
+Trắc viết (Lời đoán): Ăn uống trong cảnh dữ dội mà vẫn an toàn.
 Là thuận theo vận lộc.
 Thứ năm: Ra ngoài đồng hoang thấy chỗ trống.
 Có hổ chăn lợn.
 Cởi quần và mặc áo ấm.
-Dị đoán rằng: Ra ngoài đồng hoang thấy chỗ trống.
+Trắc viết (Lời đoán): Ra ngoài đồng hoang thấy chỗ trống.
 Không có nơi nào để đặt chân.
 Thứ sáu: Bốn nước đầy khắp đó đây.
 Nhà cửa.
-Dị đoán rằng: Bốn nước đầy khắp đó đây.
+Trắc viết (Lời đoán): Bốn nước đầy khắp đó đây.
 Tìm nhà ở an toàn.
 Thứ bảy: Mọc lên và phồng lên.
 Đội lấy tai họa trên mặt.
-Dị đoán rằng: Mọc lên và phồng lên.
+Trắc viết (Lời đoán): Mọc lên và phồng lên.
 Đội lấy tai họa so sánh.
 Thứ tám: Chai bị dây thừng quấn chặt.
 Chính trực thì khốn cùng.
-Dị đoán rằng: Bị chai quấn chặt.
+Trắc viết (Lời đoán): Bị chai quấn chặt.
 Nhiệm vụ của nó đã đến lúc bức bách.
 Thứ chín: Biển cả, đàn chim bay lượn.
 Hỏng hóc do cột trời.
-Dị đoán rằng: Biển cả, đàn chim bay lượn.
+Trắc viết (Lời đoán): Biển cả, đàn chim bay lượn.
 Cuối cùng cũng không thể nói được nữa.
 Cực kỳ thuần thục.
 Âm khí lớn lao thuận theo lẽ tự nhiên.
@@ -2518,65 +2491,65 @@ Vẩn đục không có đầu đuôi.
 Không thấy gốc rễ của nó.
 Ban đầu nhất: Hoàng linh tối tăm chính trực.
 Thuần thục.
-Dị đoán rằng: Hoàng linh tối tăm chính trực.
+Trắc viết (Lời đoán): Hoàng linh tối tăm chính trực.
 Thuận theo để sửa đổi cho đúng.
 Thứ hai: Cắt lấy mỡ của nó.
 Nỗi khổ của người con gái.
 Không tĩnh lặng thì mất mạng.
-Dị đoán rằng: Mất đi mỡ của nó.
+Trắc viết (Lời đoán): Mất đi mỡ của nó.
 Không thể giữ được sự thanh tịnh.
 Thứ ba: Con chim mái chính trực thường hay nhân từ.
 Bảo vệ gốc rễ của mình.
-Dị đoán rằng: Con chim mái chính trực thường hay nhân từ.
+Trắc viết (Lời đoán): Con chim mái chính trực thường hay nhân từ.
 Không quên cội nguồn.
 Thứ tư: Theo đuổi công lao của nó.
 Chưa bằng cái hào của thứ năm.
-Dị đoán rằng: Theo đuổi công lao của nó.
+Trắc viết (Lời đoán): Theo đuổi công lao của nó.
 Là đánh giá tốt.
 Thứ năm: Túi linh lớn bao trùm tất cả.
 Đức của nó quý như màu vàng.
-Dị đoán rằng: Túi linh lớn bao trùm tất cả.
+Trắc viết (Lời đoán): Túi linh lớn bao trùm tất cả.
 Không dám tự coi mình là đầy đủ.
 Thứ sáu: Túi mất nắp đậy.
 Rò rỉ đồ vật quý giá.
-Dị đoán rằng: Túi mất nắp đậy.
-Là miệng của tôi thần chết.
+Trắc viết (Lời đoán): Túi mất nắp đậy.
+Trắc viết: Túi mất dây buộc, ví như miệng bề tôi lỡ lời đáng thẹn vậy.
 Thứ bảy: Phương pháp kiên quyết phạm vào lẽ thuận.
 Có lợi cho kẻ bề dưới chính trực.
-Dị đoán rằng: Phương pháp kiên quyết phạm vào lẽ thuận.
+Trắc viết (Lời đoán): Phương pháp kiên quyết phạm vào lẽ thuận.
 Giữ gìn chính đạo và tiết độ.
 Thứ tám: Thuần thục nhưng không phải là điều chính đáng.
 Không thể bảo vệ được mệnh mình.
-Dị đoán rằng: Thuần thục nhưng không phải là điều chính đáng.
+Trắc viết (Lời đoán): Thuần thục nhưng không phải là điều chính đáng.
 Không có gì để thống nhất cả.
 Thứ chín: Thuần thục theo nghĩa lý mà quên đi sự sống.
 Phụ thuộc vào chính trực của trời.
-Dị đoán rằng: Thuần thục theo nghĩa lý mà quên đi sự sống.
+Trắc viết (Lời đoán): Thuần thục theo nghĩa lý mà quên đi sự sống.
 Chấp nhận mệnh lệnh là tất yếu.
 Cực kỳ gánh vác.
 Âm khí giúp đỡ vạn vật ở trên.
 Dương khí tin tưởng sẽ quay trở lại bắt đầu từ dưới.
 Ban đầu nhất: Gánh vác tạo ra tà ác.
 Nguyên thủy hung dữ.
-Dị đoán rằng: Gánh vác tạo ra tà ác.
+Trắc viết (Lời đoán): Gánh vác tạo ra tà ác.
 Nguy hiểm khi làm chủ.
 Thứ hai: Gánh vác không có vết nhơ.
 Nguyên thủy sáng sủa.
-Dị đoán rằng: Gánh vác không có vết nhơ.
+Trắc viết (Lời đoán): Gánh vác không có vết nhơ.
 Dễ dàng trở thành người sau.
-Thứ ba: Lò nung bị tắc nghẽn.
+Thứ ba: Lò nung và bàn xoay gốm bất hòa, lợi cho việc dừng lại.
 Có lợi cho việc dừng lại.
-Dị đoán rằng: Lò nung bị tắc nghẽn.
+Trắc viết (Lời đoán): Lò nung và bàn xoay gốm bất hòa, lợi cho việc dừng lại.
 Biến hóa gây tổn thương bên trong.
 Thứ tư: Gánh vác bay lên và có cánh.
 Có lợi để lên trời.
-Dị đoán rằng: Gánh vác bay lên và có cánh.
+Trắc viết (Lời đoán): Gánh vác bay lên và có cánh.
 Sự trợ giúp của nó rất mạnh mẽ.
 Thứ năm: Con chim lớn mang danh hiệu gánh vác sẽ bay lên.
 Bứt bỏ lông cánh của nó.
 Mặc dù có nhiều lông cánh.
 Nhưng không thể thích nghi được.
-Dị đoán rằng: Con chim lớn bị bứt lông cánh.
+Trắc viết (Lời đoán): Con chim lớn bị bứt lông cánh.
 Không đáng tin cậy.
 
 ### Phần 13 - Thái Huyền Kinh
@@ -2720,7 +2693,7 @@ Trung tâm bị thất bại.
 Canh ba: Phân bón để làm cho đồi núi phì nhiêu.
 Nuôi dưỡng rễ cây và thân thảo.
 
-### Dịch nghĩa Thái Huyền Kinh - Đoạn 13 (Phần 1)
+### Diễn Giải Tiếp Theo — Đoạn 13
 
 Đoạn luận giải nói rằng: Phân bón để làm cho gò đất phì nhiêu.
 Ánh sáng giữa trời rực rỡ và to lớn.
@@ -2761,7 +2734,7 @@ Chân vịn vào một bên, giá lạnh leo lên trời đỏ, bình yên nhậ
 
 <!-- page 14 -->
 
-### Phần dịch thuật ngữ kinh điển (Thái Huyền Kinh - Đoạn 14)
+### Luận Thuật Ngữ Kinh Điển (Đoạn 14)
 
 Linh và Tạng, một hư một thực, sinh ra từ sự lệch lạc của số lẻ.
 Dự đoán rằng: Hư và Tạng, Linh và Lệch, là những biến chuyển liên miên không ngừng nghỉ.
@@ -2819,11 +2792,11 @@ Căn cứ vào "Trung" thì dương bắt đầu khởi phát, căn cứ vào "�
 "Nhạc" là phóng khoáng xa cách, "Cần" là lo lắng vội vã.
 "Đạt" là tư duy thông suốt, "Cùng" là suy nghĩ tìm tòi.
 
-### Phần dịch: Thái Huyền Kinh – Đoạn 14 (2/3)
+### Thái Huyền Kinh · Diễn Giải – Đoạn 14 (2/3)
 
-Trong sách "Y" thì ở chốn triều đình, còn trong sách "Nội" thì ở trên chiếu. Trong sách "Chênh" là tự ghét mình, trong sách "Áo" là tự khen mình. Trong sách "Cát" là không dung nạp, còn trong sách "Khôn" là khoan dung rộng rãi. Trong sách "Tăng" là ngày càng thêm, còn trong sách "Giảm" là ngày càng bớt. Trong sách "Thuần" là tuân lệnh, còn trong sách "Lệ" là trái ngược. Trong sách "Thích" là mềm mỏng, còn trong sách "Kiên" là cứng rắn. Trong sách "Dị" là bình dị, còn trong sách "Nan" là khinh kiêu ngạo. Trong sách "Đoạn" là nhiều quyết đoán, còn trong sách "Y" là do dự. Trong sách "Thoát" là có chỗ tránh né, còn trong sách "Chung" là có chỗ tranh đua. Trong sách "Tiến" là muốn đi, còn trong sách "Dừng" là muốn dừng lại. Trong sách "Khác" là không phương vị cố định, còn trong sách "Vụ" là không Hữu nhị tâm. Trong sách "Ứng" là ở hiện tại, còn trong sách "Độ" là ở quá khứ. Trong sách "Ngênh" là biết trước, còn trong sách "Vĩnh" là thấy sau. Trong sách "Tùng" là bị kéo theo, còn trong sách "Thủ" là kiên cố giữ gìn. Trong sách "Lạc" là nhổ bỏ khó khăn, còn trong sách "Cục" là không tha thứ. Trong sách "Đường" là mênh mông, còn trong sách "Hàn" là chôn vùi tắc nghẽn. Trong sách "Dinh" là tạo mới, còn trong sách "Thường" là dựa vào cũ. Trong sách "Thất" là mất lớn, còn trong sách "Liễn" là thu nhỏ lại mà được. Trong sách "Táo" là thích lợi ích, còn trong sách "Pháp" là ghét sự khắc nghiệt. Trong sách "Lễ" là ở nơi đông đúc, còn trong sách "Cư" là ở trong nhà. Trong sách "Tụ" là việc làm suông, còn trong sách "Chung" là việc thực tế. Trong sách "Hoạt" là đều hợp hai mà trong sách "Mật" là thành tựu bằng một. Trong sách "Thượng" là chí cao, còn trong sách "Trầm" là chí thấp. Trong sách "Giao" là nhiều bạn bè, còn trong sách "Khâm" là ít giao du. Trong sách "Nhị" là sắc bén, còn trong sách "Mông" là mờ mịt lảo đảo. Trong sách "Thân" là gắn bó, còn trong sách "Cát" là phạm vào máu me. Trong sách "Gặp" là gặp khó khăn, còn trong sách "Trang" là chờ thời cơ. Trong sách "Sự" là tự mình kiệt sức, còn trong sách "Dưỡng" là tự nuôi dưỡng. Trong sách "Cát" là trái ngược, còn trong sách "Khôn" là cùng một ý. Trong sách "Tăng" là có lợi ích, còn trong sách "Giảm" là có tổn hại. Người thành công là công việc đã hoàn thành không thể thay đổi được.
+Quẻ *Can* ở nơi triều đình, còn quẻ *Nội* ở chốn khuê phòng. Quẻ *Sai* thì tự ghét mình, quẻ *Sức* thì tự tô điểm mình. Trong sách "Cát" là không dung nạp, còn trong sách "Khôn" là khoan dung rộng rãi. Trong sách "Tăng" là ngày càng thêm, còn trong sách "Giảm" là ngày càng bớt. Trong sách "Thuần" là tuân lệnh, còn trong sách "Lệ" là trái ngược. Trong sách "Thích" là mềm mỏng, còn trong sách "Kiên" là cứng rắn. Trong sách "Dị" là bình dị, còn trong sách "Nan" là khinh kiêu ngạo. Trong sách "Đoạn" là nhiều quyết đoán, còn trong sách "Y" là do dự. Trong sách "Thoát" là có chỗ tránh né, còn trong sách "Chung" là có chỗ tranh đua. Trong sách "Tiến" là muốn đi, còn trong sách "Dừng" là muốn dừng lại. Trong sách "Khác" là không phương vị cố định, còn trong sách "Vụ" là không có hai lòng. Trong sách "Ứng" là ở hiện tại, còn trong sách "Độ" là ở quá khứ. Trong sách "Ngênh" là biết trước, còn trong sách "Vĩnh" là thấy sau. Trong sách "Tùng" là bị kéo theo, còn trong sách "Thủ" là kiên cố giữ gìn. Trong sách "Lạc" là nhổ bỏ khó khăn, còn trong sách "Cục" là không tha thứ. Trong sách "Đường" là mênh mông, còn trong sách "Hàn" là chôn vùi tắc nghẽn. Trong sách "Dinh" là tạo mới, còn trong sách "Thường" là dựa vào cũ. Trong sách "Thất" là mất lớn, còn trong sách "Liễn" là thu nhỏ lại mà được. Trong sách "Táo" là thích lợi ích, còn trong sách "Pháp" là ghét sự khắc nghiệt. Trong sách "Lễ" là ở nơi đông đúc, còn trong sách "Cư" là ở trong nhà. Trong sách "Tụ" là việc làm suông, còn trong sách "Chung" là việc thực tế. Trong sách "Hoạt" là đều hợp hai mà trong sách "Mật" là thành tựu bằng một. Trong sách "Thượng" là chí cao, còn trong sách "Trầm" là chí thấp. Trong sách "Giao" là nhiều bạn bè, còn trong sách "Khâm" là ít giao du. Trong sách "Nhị" là sắc bén, còn trong sách "Mông" là mờ mịt lảo đảo. Trong sách "Thân" là gắn bó, còn trong sách "Cát" là phạm vào máu me. Trong sách "Gặp" là gặp khó khăn, còn trong sách "Trang" là chờ thời cơ. Trong sách "Sự" là tự mình kiệt sức, còn trong sách "Dưỡng" là tự nuôi dưỡng. Trong sách "Cát" là trái ngược, còn trong sách "Khôn" là cùng một ý. Trong sách "Tăng" là có lợi ích, còn trong sách "Giảm" là có tổn hại. Người thành công là công việc đã hoàn thành không thể thay đổi được.
 
-Thái Huyền là cái huyền bí bao trùm vạn loại mà không hiện hình tướng. Lấy hư vô làm vốn để tạo ra quy tắc, dùng thần minh để định khuôn mẫu, thông suốt quá khứ hiện tại để mở rộng các loại, vận dụng âm dương để phát sinh khí. Một chia một hợp, thì trời đất đã hoàn bị. Mặt trời quay vòng, cương nhu tiếp nối nhau trở lại chỗ cũ, đầu đuôi đã xác định rõ ràng. Sinh tử tương liên kết, vạn vật mới quấn quýt vào nhau. Vậy nên Thái Huyền là cái Bính thúy sự hòa hợp của thiên hạ mà liên kết chúng lại. Dệt nối chúng bằng loại của chúng, chiêm nghiệm chúng bằng hình dáng của chúng, làm sáng tỏ những điều tối tăm của thiên hạ, làm trong sáng những điều mờ mịt của thiên hạ, chỉ có Thái Huyền mà thôi.
+Thái Huyền là cái huyền bí bao trùm vạn loại mà không hiện hình tướng. Lấy hư vô làm vốn để tạo ra quy tắc, dùng thần minh để định khuôn mẫu, thông suốt quá khứ hiện tại để mở rộng các loại, vận dụng âm dương để phát sinh khí. Một chia một hợp, thì trời đất đã hoàn bị. Mặt trời quay vòng, cương nhu tiếp nối nhau trở lại chỗ cũ, đầu đuôi đã xác định rõ ràng. Sinh tử tương liên kết, vạn vật mới quấn quýt vào nhau. Vậy nên Thái Huyền là cái cầm chuôi điều hòa sự hợp nhất của thiên hạ mà liên kết chúng lại. Dệt nối chúng bằng loại của chúng, chiêm nghiệm chúng bằng hình dáng của chúng, làm sáng tỏ những điều tối tăm của thiên hạ, làm trong sáng những điều mờ mịt của thiên hạ, chỉ có Thái Huyền mà thôi.
 
 ### Thái Huyền Kinh · Đoạn 14 (1)
 
@@ -2871,54 +2844,30 @@ Dương biết Dương mà không biết Âm, Âm biết Âm mà không biết D
 
 <!-- page 15 -->
 
-### Phần dịch: Thái Huyền Kinh · Đoạn 15
+### Thái Huyền Kinh · Diễn Giải · Đoạn 15
 
 Việc treo lên là quyền lực, việc cân bằng là thước đo. Làm cho chỗ đục trở nên trong, làm cho chỗ hiểm trở nên bình an. Người xa rời chân tình ắt sẽ lộ ra sự giả dối; người xa rời sự giả dối ắt sẽ bộc lộ chân tình. Khi chân tình và giả dối va chạm nhau, đạo lý phân biệt giữa bậc quân tử và tiểu nhân liền hiện rõ ràng. Thái Huyền chính là công cụ để cân nhắc đo lường. Người cao thì hạ xuống, người thấp thì nâng lên; nơi dư thừa thì thu lấy, nơi cạn kiệt thì ban phát; chỗ sáng tỏ thì định đoạt, chỗ nghi ngờ thì khai thông. Việc quy định là tư duy, việc thiết lập là hành động, việc thuyết phục là biện luận, việc hoàn thành là tín nghĩa. Trời bao la đã hiển thị thần linh cho nhân gian, đất rộng lớn đã bày tỏ sự minh triết. Khi trời đất đặt vị thế, thần linh giao cảm khí tức, có nhất, có nhị, có tam. Mỗi vị thế đều khác biệt về đẳng cấp, vận hành xoay chuyển trong chín khu vực, đầu cuối liên kết nhau, trên dưới không có góc cạnh. Quan sát văn mạch Long Hổ, xem xét đạo lý của chim và rùa, vận dụng vào việc cai trị chính sự, gắn liền với khởi nguyên cực điểm, để thông suốt hệ thống thiên văn, chỉnh sửa sự cân bằng của Ngọc Bình. Sự nghiên cứu giữa hình tròn và hình vuông, sự tương tác giữa tính cương và tính nhu; thịnh thì người suy, hết hạn thì lại sinh ra mới; có thực có hư, dòng chảy và dừng nghỉ không thường xuyên. Vì trời đất được thiết lập nên thứ bậc quý Tiện phân minh. Vì bốn mùa vận hành nên cha con nối tiếp nhau. Vì âm luật và lịch pháp được sắp xếp nên quan hệ quân thần được điều trị. Vì hằng thường và biến hóa xen kẽ nên trăm sự việc được phân tích rõ ràng. Vì chất liệu và văn hoa hiện hình nên có và không trở nên sáng tỏ. Vì điềm lành và điềm dữ hiện ra nên thiện và ác trở nên nổi bật. Vì hư thực va chạm nhau nên vạn vật quấn quýt lẫn nhau. Dương không đạt đến cực điểm thì Âm không nảy mầm; Âm không đạt đến cực điểm thì Dương không đâm chồi. Cực lạnh sinh ra nhiệt, cực nhiệt sinh ra lạnh. Đường đi của tín dẫn đến chỗ khuất, đường đi của khuất dẫn đến chỗ tín. Khi nó vận động, mỗi ngày tạo nên những điều chưa có và yêu thích những cái mới mẻ; khi nó tĩnh tại, mỗi ngày giảm bớt những gì đã sở hữu và tổn hại những gì đã thành tựu. Vì vậy, dùng khắc để suy luận, dùng bóng mặt trời để tham chiếu; đảo ngược thứ tự của nó, xoay chuyển con đường của nó. Để thấy hình dạng của những điều không thể thấy, rút ra đầu mối của những điều chưa được rút ra, kết nối với vạn loài. Trên thì treo lên bầu trời, dưới thì chìm vào vực sâu; nhỏ hẹp thì thâm nhập vào chỗ bẩn thỉu, rộng lớn thì bao trùm cả ranh giới. Đạo của nó du ngoạn trong hư vô mà hứng lấy sự đầy đủ, tồn tại cùng tồn tại và tiêu vong cùng tiêu vong, vi tế mà rõ ràng, khởi đầu mà kết thúc. Người đến gần Thái Huyền thì Thái Huyền cũng đến gần người; người xa Thái Huyền thì Thái Huyền cũng xa người. Ví như bầu trời xanh thẳm hiện diện ở phía đông, phía nam, phía tây, phía bắc, ngẩng lên nhìn thì không chỗ nào không có mặt của nó, nhưng cúi xuống nhìn thì lại không thấy. Trời há chẳng rời bỏ con người sao? Chính là con người tự mình rời bỏ trời mà thôi. Từ tiết Đông Chí đến nửa đêm sau đó, là tượng trưng cho việc đến gần Thái Huyền. Tiến bước chưa đạt cực điểm, đi mà chưa tới đích, hư mà chưa đầy, nên gọi là đến gần Thái Huyền. Từ tiết Hạ Chí đến giữa trưa sau đó, là tượng trưng cho việc xa Thái Huyền. Tiến đến cực điểm rồi lui lại, đi đến chỗ cùng đường rồi quay về, đã đầy mà bị tổn hại, nên gọi là xa Thái Huyền. Mặt trời mỗi khi chuyển về phía nam thì vạn vật chết, mặt trời mỗi khi chuyển về phía bắc thì vạn vật sinh; Đẩu mỗi khi chuyển về phía bắc thì vạn vật hư, Đẩu mỗi khi chuyển về phía nam thì vạn vật đầy. Mặt trời chuyển về phía nam thì đi theo hướng phải rồi quay lại theo hướng trái; Đẩu chuyển về phía nam thì đi theo hướng trái rồi quay lại theo hướng phải. Hoặc trái hoặc phải, hoặc chết hoặc sinh, thần linh cùng nhau mưu đồ, trời đất liền hợp nhất, thiên thần và địa linh hòa quyện. Trời đất khai mở, vũ trụ trở nên rộng rãi và bằng phẳng.
 
-### Thái Huyền Kinh · Đoạn 15
+### Huyền Oánh (Soi Sáng Đạo Huyền)
 
-Thiên nguyên đo bước nhỏ, nhật nguyệt ghi số.
-Vòng quanh lịch sử Hoàn, vạn vật phân phẩm.
-Hoặc hợp hoặc ly, hoặc thừa hoặc thiếu.
-Vì vậy nói: Giả dối trời đất, miệng ăn hàm chứa khai hóa, chẳng có gì rộng rãi hơn Huyền.
-Cuối đầu âm dương, biểu tấu thần linh.
-Đại dương cưỡi lên đại âm, vạn vật bao gồm cả hai.
-Vòng lưu chín hư, mà họa phúc mắc lưới.
-Thường mười hai khởi đầu, vạn vật rút sợi dây, vì vậy có một, hai, ba, để mắc để lưới, thuật Huyền làm sáng tỏ nó.
-Hồng bản ngũ hành, chín vị thi trọng, trên dưới tương nhân, xấu nằm trong đó, thuật Huyền làm sáng tỏ nó.
-Trời tròn đất vuông, cực trụ trung ương, động theo lịch tĩnh, thời cưỡi mười hai, để lập bảy chính, thuật Huyền làm sáng tỏ nó.
-Sao Bắc Đẩu rung trời mà tiến, mặt trời trái trời mà lui;
-Hoặc rung hoặc trái, để lập năm kỷ, thuật Huyền làm sáng tỏ nó.
-Trụ biểu thi cảnh, cây dương lậu suất khắc, tối sáng khảo trung, tác giả để Giới, thuật Huyền làm sáng tỏ nó.
-Lạnh trúc làm ống, phòng tro làm hiệu, để đo trăm độ;
-Trăm độ đã thiết, cứu dân không sai, thuật Huyền làm sáng tỏ nó.
-Đông tây làm vĩ, nam bắc làm kinh;
-Kinh vĩ giao Xáo trộn, tà chính để phân, cát hung để hình, thuật Huyền làm sáng tỏ nó.
-Đào giếng đạm thủy, khoan hỏa thiêu mộc, lưu kim đồ thổ, để hòa ngũ mỹ;
-Ngũ mỹ chi tư, để tư bách thể, thuật Huyền làm sáng tỏ nó.
-Kỳ để số dương, Ngẫu để số âm, kỳ Ngẫu suy diễn, để tính thiên hạ, thuật Huyền làm sáng tỏ nó.
-Lục khởi làm luật, lục gian làm Lỗ, luật Lỗ đã hiệp, mười hai để điều, nhật thìn để số, thuật Huyền làm sáng tỏ nó.
-Phương châu bộ gia, tám mươi một chỗ, vẽ dưới trung thượng, để biểu tứ hải, thuật Huyền làm sáng tỏ nó.
-Một bích, tam công, cửu khanh,Nhị thập thất đại phu, tám mươi một nguyên sĩ, ít thì chế nhiều, vô thì trị hữu, thuật Huyền làm sáng tỏ nó.
-Cổ giả bất Hồng bất dục, mạn tư lý, phi thi phi bốc, cát hung giao độc;
-Vị vậy thánh nhân mới tác sất quy, khoan tinh y thần, kiềm tri hưu giâu, thuật Huyền làm sáng tỏ nó.
-Vì vậy muốn biết không thể biết, thì Dư chi dĩ hồ Quái Triệu;
-Đo sâu mô viễn, thì Tỏa (dây thừng) chi dĩ hồ tư lý.
-Hai thứ kỳ dĩ tinh lập hồ? Phu tinh dĩ bốc thi, thần động kỳ biến;
-Tinh dĩ tư lý, mưu hợp kỳ thích;
-Tinh dĩ lập chính, mạc chi năng Phó;
-Tinh dĩ hữu thủ, mạc chi năng đoạt.
-Vì vậy phu rút thiên hạ chi mạn mạn, tán thiên hạ chi hỗn hỗn giả, phi tinh kỳ độc năng chi?
-Phu tác giả, quý kỳ hữu tuần nhi thể tự nhiên.
-Kỳ sở tuần dã đại, tắc kỳ thể dã tráng;
-Kỳ sở tuần dã tiểu, tắc kỳ thể dã tật.
-Kỳ sở tuần dã trực, tắc kỳ thể dã Hoàn;
-Kỳ sở tuần dã khúc, tắc kỳ thể dã tán.
-Vì vậy bất Duy sở hữu, bất cường sở vô.
-Bí chư thân, tăng tắc làm rể nhi cắt tắc khuất.
-Vì vậy chất Càn tại hồ tự nhiên, hoaảo tại hồ nhân sự nhân sự dã.
+* **Nguyên lý Trời Đất & Khí Số:** Trời đất mở mang, vũ trụ thênh thang. Thiên nguyên đo từng bước tấc, nhật nguyệt ghi chép số độ. Xoay vần lịch kỷ cho muôn loài phẩm vật, hoặc hợp hoặc ly, hoặc dư hoặc khuyết. Cho nên nói: lớn thay trời đất, ngậm chứa khai hóa, chẳng gì rộng rãi bằng Huyền; thấu suốt thủy chung u minh, tán trợ thần linh; Thái Dương cưỡi Thái Âm, bao gồm muôn vật, chu lưu chín cõi hư không mà giăng lưới họa phúc.
+* **Mười Hai Chức Năng Của Thuật Huyền:**
+  1. Phàm mười hai khởi đầu, muôn loài rút thành đầu mối, nên có Một, Hai, Ba để giăng mắc sắp đặt — thuật Huyền làm sáng tỏ điều ấy.
+  2. Gốc lớn Ngũ Hành, chín ngôi chồng chất, trên dưới nương nhau, xấu tốt đều nằm ở trong — thuật Huyền làm sáng tỏ điều ấy.
+  3. Trời tròn đất vuông, cực Bắc cắm ở trung tâm, lấy động làm lịch tĩnh, theo thời mười hai tháng để lập Thất Chính — thuật Huyền làm sáng tỏ điều ấy.
+  4. Sao Đẩu chuyển động thuận trời mà tiến, mặt trời trái chiều trời mà lùi; hoặc tiến hoặc lùi để lập Ngũ Kỷ — thuật Huyền làm sáng tỏ điều ấy.
+  5. Dựng cột đo bóng nắng, dùng đồng hồ nước chia khắc, sáng tối xét giữa để răn người làm việc — thuật Huyền làm sáng tỏ điều ấy.
+  6. Cắt ống trúc vùng Linh Luân, đốt tro lấp trong phòng kín để đo trăm độ khí hậu; trăm độ đã lập thì giúp dân chẳng sai — thuật Huyền làm sáng tỏ điều ấy.
+  7. Đông Tây làm vĩ tuyến, Nam Bắc làm kinh tuyến; kinh vĩ đan xen để phân biệt tà chính, hiện hình cát hung — thuật Huyền làm sáng tỏ điều ấy.
+  8. Đào giếng lấy nước ngọt, khoan cây lấy lửa nấu chín, đúc kim nung đất để điều hòa năm vị mỹ; nhờ nguồn năm vị ấy mà nuôi dưỡng trăm thể — thuật Huyền làm sáng tỏ điều ấy.
+  9. Số lẻ để đếm Dương, số chẵn để đếm Âm; suy diễn chẵn lẻ để tính toán việc thiên hạ — thuật Huyền làm sáng tỏ điều ấy.
+  10. Sáu ống dương làm Luật, sáu ống âm xen giữa làm Lữ; luật lữ hài hòa để điều chỉnh mười hai tháng và tính đếm ngày giờ — thuật Huyền làm sáng tỏ điều ấy.
+  11. Phương, Châu, Bộ, Gia chia tám mươi mốt sở, vạch ba bậc Hạ, Trung, Thượng để biểu trưng cho bốn biển — thuật Huyền làm sáng tỏ điều ấy.
+  12. Một vua, Ba Công, Chín Khanh, Hai mươi bảy Đại Phu, Tám mươi mốt Nguyên Sĩ; lấy ít chế ngự nhiều, lấy vô hình trị hữu hình — thuật Huyền làm sáng tỏ điều ấy.
+* **Ý Nghĩa Bói Toán Của Bậc Thánh Hiền:** Người xưa không mưu tính không lo nghĩ, khinh suất tư duy, không bói cỏ thi cũng chẳng bói mai rùa nên cát hung lẫn lộn. Bởi thế thánh nhân mới chế ra phép cỏ thi và mai rùa, đào sâu tinh thần, nương tựa thần minh để biết trước tốt xấu — thuật Huyền làm sáng tỏ điều ấy. Muốn biết điều chẳng thể biết thì ví qua quẻ tượng và điềm báo; muốn đo chiều sâu mô phỏng cõi xa thì tìm tòi qua suy nghĩ sâu sắc. Cả hai chẳng phải đều lập nên từ sự tinh thuần sao? Tinh thuần để bói cỏ thi thì thần làm động sự biến hóa; tinh thuần để suy nghĩ thì mưu tính hợp với chỗ thích đáng; tinh thuần để lập chính đạo thì chẳng ai xô ngã được; tinh thuần để giữ vững thì chẳng ai cướp đoạt được. Rút ra mối tơ vò dài dằng dặc của thiên hạ, tháo gỡ nỗi hỗn mang rối rắm của thiên hạ, ngoài sự tinh thuần ra thì ai làm nổi?
+* **Chất Cốt Tự Nhiên Và Hoa Mỹ Nhân Sự:** Người sáng tác quý ở chỗ có phép tắc mà thể hiện lẽ tự nhiên. Điều mình noi theo mà lớn thì thể cách mạnh mẽ; noi theo điều nhỏ thì thể cách gầy yếu; noi theo đường thẳng thì thể cách trọn vẹn; noi theo đường cong thì thể cách tản mác. Cho nên chẳng đoạt lấy cái đã có, chẳng gượng ép cái không có; ví như thân thể người, thêm vào thành thừa thãi mà cắt đi thành khuyết hụt. Bởi vậy chất cốt tự nhiên là gốc, còn văn hoa tô điểm nằm ở công phu việc người; há có thể tùy tiện thêm bớt sao?
 
-### Giải nghĩa đoạn văn Thái Huyền Kinh (Đoạn 15)
+### Luận Giải Đạo Thái Huyền (Đoạn 15)
 
 Có thể nói là đủ để làm điều bổn và trừ bỏ chăng? Số một dùng để mô phỏng khởi đầu mà đo lường sự sâu xa; số ba dùng để hoàn tất kết thúc mà đạt đến đỉnh cao; số hai dùng để tham dự việc sự mà giữ lấy trung đạo.
 
@@ -3118,9 +3067,9 @@ Người quân tử ẩn mình trong vực sâu đủ để lễ bái thần lin
 
 Người quân tử có thể làm được năm điều này, nên gọi là Vương, Trực, Mông, Câu, Minh.
 
-Có người hỏi: "Khuôn Lỗ bao la mênh mông, đó là trạng thái Tối (Minh)". Tại sao lại như vậy?
+Có người hỏi: "Côn Luân bao la mênh mông, đó là trạng thái Tối (Minh)". Tại sao lại như vậy?
 Đáp: Người hiền ở giữa đất trời, suy nghĩ và bao trùm vạn loài.
-Khuôn Lỗ nằm ở trung tâm chưa hình thành bên ngoài, cô độc mà vui vẻ, suy tư một mình mà lo lắng, niềm vui không thể chịu nổi, nỗi buồn không thể thắng nổi, nên gọi là "Minh".
+Côn Luân nằm ở trung tâm chưa hình thành bên ngoài, cô độc mà vui vẻ, suy tư một mình mà lo lắng, niềm vui không thể chịu nổi, nỗi buồn không thể thắng nổi, nên gọi là "Minh".
 
 "Thần chiến đấu trong Huyền", ý nghĩa là gì?
 Đáp: Tâm địa của kẻ tiểu nhân tạp nhạp, sắp biểu hiện ra bên ngoài, bày ra âm dương để tranh đoạt vận mệnh tốt xấu.
@@ -3138,7 +3087,7 @@ Người hiền xuất hiện, thì vạn loài cùng hòa đồng.
 Người quân tử tu dưỡng đức hạnh để chờ đợi thời cơ, không khởi động trước thời hạn, cũng không thu rút sau thời hạn.
 Sự vận động và dừng lại đều có dấu hiệu vi tế rõ ràng, không sai lệch pháp tắc, đó chính là người quân tử chăng? Cho nên nói: "Đầu đuôi đều có thể dùng cho việc thường".
 
-"Thấp hư vô nhân, đại thụ tính mệnh, phủ." (Thấp hư không do, lớn tiếp nhận tính mệnh, phủ).
+"Thấp kém hư không không chỗ nương, nhận lớn tính mệnh là phủ nhận."
 Điều này nghĩa là gì? Người ta đáp: Kẻ tiểu nhân không thể ôm giữ sự hư tĩnh để ở vị trí thấp, chỗ thấp thì không thể cai trị, chỗ hư thì không thể đầy đủ, vô vật mà lại có thể sinh ra, dựa vào mà lại có thể tạo tác.
 Cho nên "lớn tiếp nhận tính mệnh" mà không cần lời trách phạt, cho nên là "phủ".
 
@@ -3146,25 +3095,25 @@ Cho nên "lớn tiếp nhận tính mệnh" mà không cần lời trách phạt
 Điều này nghĩa là gì? Người ta đáp: Người quân tử cưỡi lên địa vị, làm xe và ngựa, bánh xe tròn, lông ngựa mượt, có thể tuần hoàn khắp thiên hạ.
 Cho nên "lợi ích khi làm chủ".
 
-"Nguyệt khuyết kỳ bác, bất như khai minh tại tây." (Mặt trăng khuyết ở phần rộng, không bằng mở sáng về phía Tây).
+"Trăng khuyết chỗ đầy đặn, không bằng mở sáng ở phương Tây."
 Điều này nghĩa là gì? Người ta đáp: Kẻ tiểu nhân đang đầy đặn.
 Những kẻ tự hư hoại là: Nước cạn trong vực sâu, cây tiêu trong rừng, núi trở nên gầy mòn, đầm hồ tăng thêm mỡ màng.
 Người hiền nhìn thấy mà đám đông không ai biết.
 
-"Thâu thâu chi bao", điều này nghĩa là gì? Người ta đáp: Nhân tâm Tật (bệnh) ghét bất nhân, nghĩa lý ghét bất nghĩa.
+"Bậc tù trưởng thâu tóm bao dung", điều này nghĩa là gì? Người ta đáp: Bậc nhân đức ghét kẻ bất nhân, nghĩa lý ghét bất nghĩa.
 Người quân tử khoan dung rộng rãi đủ để lãnh đạo quần chúng, hòa thuận nhu mì đủ để an ổn vạn vật.
 Trời đất không nơi nào không chứa đựng được.
 Những kẻ trời đất không thể chứa đựng, đó chính là những kẻ bất nhân bất nghĩa! Cho nên "nước bao giữ sự chính".
 
-"Hoàng bất hoàng", điều này nghĩa là gì? Người ta đáp: Kẻ tiểu nhân mất đi trung tâm của hình phạt.
+"Sắc vàng mà chẳng giữ được sắc vàng", điều này nghĩa là gì? Người ta đáp: Kẻ tiểu nhân mất đi trung tâm của hình phạt.
 Tập trung vào một thì là đầu, tập trung vào ba thì là cuối, hai bên đều đạt được cái giữa.
 Người quân tử ở trong huyền thì chính, ở trong phúc thì hòa, ở trong họa thì phản lại.
 Kẻ tiểu nhân ở trong huyền thì tà, ở trong phúc thì kiêu ngạo, ở trong họa thì cùng đường.
 Cho nên người quân tử đắc vị thì hưng thịnh, mất vị thì lương thiện.
 Kẻ tiểu nhân đắc vị thì ngang ngược, mất vị thì mất mát.
-Tám điều dù đã đắc vị, nhưng vẫn còn "phủ thu thường".
+Hào Tám tuy đắc vị mà vẫn e "lật đổ lẽ thường mùa thu".
 
-"Điên linh, khí hình phản."
+"Đỉnh cao linh thần lộn ngược, khí và hình đều phản nghịch."
 Điều này nghĩa là gì? Người ta đáp: Cắt đứt và đạt đến cực điểm ở trên.
 Đạt cực điểm ở trên thì vận động, cắt đứt ở dưới thì lật đổ, linh hồn đã bị lật rồi, khí chất và hình thể làm sao có thể tồn tại mà không phải phản lại? Người quân tử tuổi cao mà đạt đến thời cực chăng?
 Dương đạt cực ở trên, âm đạt cực ở dưới, khí chất và hình thể trái ngược, quỷ thần cản trở.
@@ -3176,19 +3125,19 @@ Người hiền sợ hãi, kẻ tiểu nhân dựa vào.
 "Thấp hư chi phủ", là không công bằng.
 "Mặt trời chính giữa trời", là ánh sáng thông suốt.
 "Nguyệt khuyết kỳ bác", là tổn hao và thịnh vượng.
-"Thâu thâu chi bao", là pháp tắc của lẽ phải.
-"Hoàng bất hoàng", là mất kinh điển trung tâm.
-"Điên linh chi phản", là cùng tận tình cảm trời đất.
+"Bậc tù trưởng thâu tóm bao dung", là pháp tắc của lẽ phải.
+"Sắc vàng mà chẳng giữ được sắc vàng", là mất kinh điển trung tâm.
+Khí hình và tình cảm trời đất hễ đạt tới cùng tận ắt xoay chuyển ngược lại.
 "Võng trực mông thâu", là tán trợ quần chúng tối tăm.
-"Khuynh luân bàng bạc", là tư cách ôm ấp không phương vị.
+"Côn Luân bàng bạc" là ôm ấp bao trùm chẳng hạn phương vị.
 "Thần chiến tại huyền", là tà và chính đều hành động.
 "Long xuất ư trung", là pháp độ văn minh.
 "Thấp hư chi phủ", là đạo thần không thích hợp.
 "Mặt trời chính giữa trời", là cưỡi vào sự cương nghị của Thiên.
 "Nguyệt khuyết kỳ bác", là để quan sát tin tức.
-"Thâu thâu chi bao", là mài giũa dựa vào hình và đức.
-"Hoàng bất hoàng", là không thể cùng nhau tiếp cận.
-"Điên linh chi phản", là thời tiết đều có cực điểm.
+"Bậc tù trưởng thâu tóm bao dung", là mài giũa dựa vào hình và đức.
+"Sắc vàng mà chẳng giữ được sắc vàng", là không thể cùng nhau tiếp cận.
+Âm dương cực thịnh ắt xoay chuyển ngược lại theo tiết trời đất.
 "Võng trực mông thâu", là rốt cuộc ở trong thần vực.
 
 ---
@@ -3246,7 +3195,7 @@ Thông báo là con đường họ đi đến.
 *Ngã xuống không theo mệnh lệnh, phải dùng năm hình phạt.
 Đây là mô phỏng về họa.
 
-*Nâng ngọc Quỳ đội ngọc bội, dâng lên trước mặt các bậc quân chủ.
+*Nâng ngọc Khuê đội ngọc bội, dâng lên trước mặt các bậc quân chủ.
 Đây là mô phỏng ở tám mươi một đầu chương.
 
 *Dùng cây gai làm khung dệt, dùng gỗ Huyết làm cối giã; khi khung và cối đã được sử dụng, dân chúng mới có thể ấm no.
@@ -3258,7 +3207,7 @@ Thông báo là con đường họ đi đến.
 *Âm dương sai khác, nam nữ không giao tiếp tùy tiện; người người vật vật, mỗi loài đều theo đúng dòng họ của mình.
 Đây là mô phỏng về hư vinh.
 
-### Phần dịch thuật ngữ kinh điển và giải nghĩa văn bản Thái Huyền Kinh (Đoạn 18)
+### Thuật Ngữ Kinh Điển & Luận Giải Đạo Huyền (Đoạn 18)
 
 Mặt trời và mặt trăng chiếu rọi tương hỗ, các tinh tú không bao giờ va chạm; âm luật có sự chênh lệch phân loại, số lẻ và số chẵn mang những khí vận khác biệt; cha con khác nhau về diện mạo, anh em không sinh đôi, còn đế vương thì không thể giống hệt nhau. Những điều này được so sánh với năm đại.
 
@@ -3276,17 +3225,17 @@ Vì vậy, lấy nước để so sánh với sông suối, nước sẽ trở n
 
 Do đó, xưa kia các bậc thánh nhân khi làm việc thì trên bắt chước trời, dưới bắt chước đất, giữa bắt chước con người. Trời đất tạo thành vỏ bọc, mặt trời mặt trăng cố định ánh sáng, ngũ hành bao trùm vạn vật, năm đỉnh núi là tông chủ của sơn mạch, bốn dòng sông lớn là thủ lĩnh của các con suối, năm kinh sách là thước đo bao quát mọi sự.
 
-Trời vi phạm, đất vi phạm, người vi phạm thì những việc lớn của thiên hạ sẽ đi ngược lại lẽ phải. Một đại huyền phủ trùm ba phương, mỗi phương đều giống như chín châu, cành nhánh gánh vác nhiều bộ tộc, phân định chính đạo cho các gia đình, mọi sự đều ở trong quỹ đạo trung dung.
+Trời vi phạm, đất vi phạm, người vi phạm thì những việc lớn của thiên hạ sẽ đi ngược lại lẽ phải. Một cõi Thái Huyền bao trùm ba phương, mỗi phương đều giống như chín châu, cành nhánh gánh vác nhiều bộ tộc, phân định chính đạo cho các gia đình, mọi sự đều ở trong quỹ đạo trung dung.
 
-Dương chất hóa thành Bắc Đẩu, mặt trời và mặt trăng chia nhau vận hành, âm dương chìm đắm giao hòa, bốn mùa ẩn náu nơi chốn, ngũ hành Lập tiềm hành động. Lục hợp đã hỗn độn, thất tú chuyển động theo xe Chẩn, từ sự thuần thục của cái tối mà suy ra lịch sử, sáu giáp nội tại được thuần hóa.
+Dương chất hóa thành Bắc Đẩu, mặt trời và mặt trăng chia nhau vận hành, âm dương chìm đắm giao hòa, bốn mùa ẩn náu nơi chốn, ngũ hành âm thầm hành động. Lục hợp đã hỗn độn, thất tú chuyển động theo vòng xoay, từ sự thuần thục của cái tối mà suy ra lịch sử, sáu giáp nội tại được thuần hóa.
 
 Cửu cửu thực sự tồn tại, âm luật sâu kín, lịch số ẩn giấu kỷ nguyên, hình tượng mang dáng vẻ huyền bí, ca ngợi và ghi chép thành công.
 
-Bắt đầu từ "Trung Án Từ": trăm loài hoa cỏ khởi nguồn, mới nhận biết cảm ứng với trời. Sấm sét như cái búa, vận động vạn vật bên cạnh rung chuyển. Dần khen ngợi sự nhu hòa vi tế, nhổ rễ từ nguyên thủy. Phương Đông động lên Long Thanh sắc, ánh sáng ly khai từ vực sâu. Phá hủy vạn vật trên cao, trời đất lại được chở theo sự mới mẻ.
+Bắt đầu từ ba thủ Trung, Tiện, Tòng: trăm loài hoa cỏ khởi nguồn, mới nhận biết cảm ứng với trời. Sấm sét như cái búa, vận động vạn vật bên cạnh rung chuyển. Dần khen ngợi sự nhu hòa vi tế, nhổ rễ từ nguyên thủy. Phương Đông động lên Thanh Long, ánh sáng ly khai từ vực sâu. Phá hủy vạn vật trên cao, trời đất lại được chở theo sự mới mẻ.
 
-Giữa là "Giang Tụy Khác": tượng trưng cho trời hai lần sáng sủa, sấm sét và gió thổi rực rỡ, cùng với vạn vật vận hành theo thời tiết. Âm khí ở phương Tây Bắc, dương khí tôn thờ phương Đông Nam. Bên trong tuy có ứng nghiệm, bên ngoài chống đối sự kiên trung. Long vươn lên trời, giống loài dài không có biên giới. Chinh phạt về phía Nam không lợi, gặp phải ánh sáng sụp đổ.
+Khoảng giữa là ba thủ Canh, Túy, Khuếch: tượng trưng cho trời hai lần sáng sủa, sấm sét và gió thổi rực rỡ, cùng với vạn vật vận hành theo thời tiết. Âm khí ở phương Tây Bắc, dương khí tôn thờ phương Đông Nam. Bên trong tuy có ứng nghiệm, bên ngoài chống đối sự kiên trung. Long vươn lên trời, giống loài dài không có biên giới. Chinh phạt về phía Nam không lợi, gặp phải ánh sáng sụp đổ.
 
-Kết thúc là "Giảm Thâm Thành": gốc trời quay trở lại hướng cũ, khí thành thu gom tinh hoa. Nhìn vào vạn vật, đều khởi đầu từ sự gian nan kêu gọi. Sâu sắc hợp nhất với vàng thuần khiết, rộng lớn chứa đựng muôn loài. Cầm quyền thái bình như mây trôi, thời giám sát đất đai vận hành. Ám mưu tà vạy bị hút lên cao, mới thuần hóa được thần linh. Bao trùm cả đầu và cuối, công lao của trời đất người đều đạt đến sự chính trực.
+Kết thúc là ba thủ Giảm, Trầm, Thành: gốc trời quay trở lại hướng cũ, khí thành thu gom tinh hoa. Nhìn vào vạn vật, đều khởi đầu từ sự gian nan kêu gọi. Sâu sắc hợp nhất với vàng thuần khiết, rộng lớn chứa đựng muôn loài. Cầm quyền thái bình như mây trôi, thời giám sát đất đai vận hành. Ám mưu tà vạy bị hút lên cao, mới thuần hóa được thần linh. Bao trùm cả đầu và cuối, công lao của trời đất người đều đạt đến sự chính trực.
 
 Trời mở đường đạo, đất dệt nên sợi dây, âm dương xen kẽ, có nam có nữ. Đạo trời thành quy tắc tròn, đạo đất thành thước vuông.
 

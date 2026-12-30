@@ -23,8 +23,14 @@ _DEV_LEAK_RE = re.compile(
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
 _QUALITY_RE = re.compile(
     r"\b(?:idleness|suddenly|narra|snake|dương ren|kham dinh|hiep ky|kan yu|chủ nhật|th\s+chu\s+tước)\b"
-    r"|Địch Thiên Tủy|ĐẤU THIÊN TỬ|ĐIÊN THIÊU|Tiết Thiên Tủy|TẠI HUYỀN KINH"
-    r"|Quỷ\s+(?:Tỵ|Tị|Sửu|Hợi)|Nhinh\s+(?:Tử|Tuất|Dâm)"
+    r"|Địch Thiên Tủy|ĐẤU THIÊN TỬ|ĐIÊN THIÊU|ĐÍCH THIÊN TỬ|Tiết Thiên Tủy|TẠI HUYỀN KINH"
+    r"|Giọt Nước Trời Tủy|KỶ NƯƠNG|GIẢI QUỶA|LÂM ĐƯỜNG TỨ HẠNH"
+    r"|Quỷ\s+(?:Tỵ|Tị|Sửu|Hợi)|Nhinh\s+(?:Tử|Tuất|Dâm)|Hoàng Tộc|Thái Tộc|Tân Ngọ Tuất"
+    r"|Nguyên văn Hán|Dịch nghĩa|Dịch văn|Tóm lược ý nghĩa|Tóm tắt ý nghĩa|Đoạn văn này|Đoạn trích"
+    r"|Lý Thuần Phong.*Tử Bình|Dương Cơ|Cả Đắc|Vị Đắc"
+    r"|Cổnhất|Diênthượng|Đôn Phỉ|Tùng Hóa|Ám Dâu|Dật Canh|Hôn chưng|tề cương|bùa toán|ngũ tang|Điên linh"
+    r"|Tỷ Kiền|Tỷ Kiêm|Ấn Quải|Ấn Khôi|Bỉ Thân|Bỉ Kiếp|Truệ Ngôn|Kỳ Áp|an Triệt|Tuất Tài|Ái Quốc|Hưng, Lợi, Chánh"
+    r"|Hữu giả đề cương|Mệnh chi chân giả|Dương Minh dùng sự|Bố cục trung sở hỷ|Tử Vi Đẩu Số và Mệnh Lý"
     r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]",
     re.IGNORECASE,
 )
@@ -100,13 +106,31 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
         qm = _QUALITY_RE.search(md_text)
         assert qm is None, (bid, qm.group(0))
 
+        assert "..." not in md_text, f"{bid} còn dấu ba chấm lửng (...)"
+        if bid == "bat-tu-trich-thien-tuy-nguyen-ban-pd":
+            assert "Thiên Ất nhập ngục" not in md_text, bid
+        if bid == "ha-lac-thai-huyen-kinh-duong-hung-pd":
+            assert "Cục Mộc" not in md_text, bid
+
         markers = [int(m) for m in re.findall(r"<!-- page (\d+) -->", md_text)]
         assert markers == list(range(1, expected_pages + 1)), (bid, markers)
+
+        seen_hdrs: dict[str, int] = {}
+        for ln in md_text.splitlines():
+            s = ln.strip()
+            if s.startswith("#"):
+                seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
+        dup_hdrs = {h: c for h, c in seen_hdrs.items() if c > 1}
+        assert dup_hdrs == {}, (bid, dup_hdrs)
 
         for seg in md_text.split("<!-- page ")[1:]:
             pno = int(seg.split(" -->", 1)[0])
             body = seg.split(" -->", 1)[1].rsplit("\n---", 1)[0].strip()
+            paras = [x.strip() for x in re.split(r"\n{2,}", body) if len(x.strip()) > 80 and not x.strip().startswith("#") and not x.strip().startswith("|")]
+            dup_paras = [p[:60] for p in set(paras) if paras.count(p) > 1]
+            assert dup_paras == [], (bid, pno, dup_paras)
             last_ln = body.splitlines()[-1].strip() if body else ""
+            assert not last_ln.startswith("#"), (bid, pno, last_ln)
             assert not _BAD_PAGE_END_RE.search(last_ln), (bid, pno, last_ln)
             if last_ln and not last_ln.startswith("|"):
                 assert last_ln[-1] in ".!?:;\"')»*”’", (bid, pno, last_ln[-40:])

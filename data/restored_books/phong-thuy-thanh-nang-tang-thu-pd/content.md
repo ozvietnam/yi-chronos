@@ -14,43 +14,42 @@ _Tác giả: Hoàng Thạch Công · Quách Phác (Đông Tấn) (Bản dịch h
 Kinh chép rằng:
 Trời cao đất thấp, dương là số lẻ, âm là số chẵn.
 Một và sáu cùng một tông phái, hai và bảy đồng đường, ba và tám kết bạn, bốn và chín làm bạn, năm và mười cùng một con đường.
-Mở đóng số lẻ số chẵn, ngũ trạch sinh thành, vận hành đầu cuối;
+Mở đóng số lẻ số chẵn, ngũ triệu sinh thành, vận hành đầu cuối;
 Bát thể quảng bố, tử mẫu phân phối.
-Trời đất định vị, sơn thông khí với Đức Trạch, sấm gió tương tiếp cận, thủy hỏa không tương khắc.
+Trời đất định vị, sơn trạch thông khí, sấm gió tương bạc (giao kích), thủy hỏa không tương xạ (khắc hại).
 Ngũ ở giữa lập cực, chế ngự bốn phương, sau lưng là một mặt trước là chín, ba và bảy ở bên cạnh, hai tám bốn sáu, dọc ngang kỷ cương.
 Dương để tương trợ âm, âm để chứa đựng dương, dương sinh từ âm, nhu sinh từ cương.
 Âm đức rộng lớn cứu giúp, dương đức thuận theo hưng thịnh; nên gốc của dương là âm, âm nuôi dưỡng dương, trời dựa vào hình, đất gắn với khí, điều này gọi là hóa khởi.
 
-**Phần thứ hai: Trung quyển - Hóa cơ**
+**Phần thứ hai: Trung quyển — Hóa cơ**
 
 Kinh nói rằng:
-Trời có ngũ tinh, đất có ngũ hành; trời phân chia các sao, đất liệt kê sông núi; khí vận hành trên đất, hình dung hiển hiện trên trời; do hình mà sáng suốt khí, để lập nhân kỷ.
-Tử vi thiên cực, Đại nhất ngự trị, quân lâm bốn chính, mặt nam mà trị, Thiên thị đông cung, Thiếu vi tây yế, Thái vi nam oanh, chiếu sáng bốn cực bên cạnh.
-Bảy và bốn làm kinh, ngũ đức làm vĩ, vận hành trục Khôn Dư,Truy quang thiên kỷ, thất chính trục cơ, lưu thông đầu cuối.
-Đất đức trên tải, trời quang dưới lâm, âm dụng dương triều, dương dụng âm ứng; âm dương gặp nhau, phúc lộc vĩnh trinh, âm dương tương thừa, họa Kiếu Chủng môn.
-Trời Chi Sở lâm, đất Chi Sở cảm, hình dừng khí tích, vạn vật hóa sinh, khí cảm mà ứng, quỷ phúc cập nhân.
-Nên trời có tượng, đất có hình, trên dưới tương nhu, mà thành một thể.
+Trời có ngũ tinh, đất có ngũ hành; trời phân chia các sao, đất liệt kê sông núi; khí vận hành trên đất, hình dung hiển hiện trên trời; do hình mà sáng tỏ khí, để lập nhân kỷ.
+Tử Vi thiên cực, Thái Nhất ngự trị, quân lâm bốn chính, mặt nam mà trị; Thiên Thị đông cung, Thiếu Vi tây dịch, Thái Vi nam hoành, chiếu sáng bốn cực bên cạnh.
+Bảy và bốn làm kinh, ngũ đức làm vĩ, vận hành trục Khôn Dư, rủ ánh sáng theo thiên kỷ; thất chính làm trục cơ, lưu thông đầu cuối.
+Đức của đất chở nâng ở dưới, ánh sáng trời chiếu rọi xuống trên; âm dùng dương triều bái, dương dùng âm ứng hợp; âm dương gặp nhau, phúc lộc vĩnh trinh; âm dương xung khắc, họa kiếp xâm vào cửa nhà.
+Nơi trời chiếu lâm, nơi đất cảm ứng; hình dừng khí tích, vạn vật hóa sinh; khí cảm mà ứng, quỷ thần ban phúc tới con người.
+Nên trời có tượng, đất có hình, trên dưới nương tựa nhau mà thành một thể.
 Điều này gọi là hóa cơ.
 
-**Phần thứ ba: Hạ quyển - Hóa thành**
+**Phần thứ ba: Hạ quyển — Hóa thành**
 
 Kinh nói rằng:
-Vô cực tức là Đại cực, lý ngụ trong khí, khí Dụ trong hình;
-Nhật nguyệt tinh tú, cương khí thượng thăng.
-Sơn thủy thảo mộc, nhu khí hạ ngưng.
-Tư dương để hưng, dụng âm để thành;
-Dương đức hữu tượng, âm đức hữu vị.
-Đất có bốn thế, khí từ bát phương, ngoại khí hành hình, nội khí Chỉ sinh, thừa phong thì tán, giới thủy thì Chỉ.
-Nên thuận ngũ trạch, dụng bát quái, bài lục giáp, bố bát môn, suy ngũ vận, định lục khí, minh địa đức, lập nhân đạo, do biến bắc, nguyên đầu cuối, điều này gọi là hóa thành.
+Vô cực tức là Thái Cực; lý ngụ trong khí, khí ngụ trong hình;
+Nhật nguyệt tinh tú, cương khí bay lên trên.
+Sơn thủy thảo mộc, nhu khí ngưng tụ xuống dưới.
+Nhờ dương để hưng thịnh, dùng âm để thành tựu;
+Dương đức có hình tượng, âm đức có phương vị.
+Đất có bốn thế, khí từ tám phương, ngoại khí hành hình, nội khí chỉ sinh (dừng lại để sinh dưỡng); cưỡi gió thì tán, gặp nước thì dừng.
+Nên thuận ngũ triệu, dùng bát quái, bày lục giáp, bố bát môn, suy ngũ vận, định lục khí, làm sáng đức đất, lập đạo làm người, nương theo biến hóa, truy nguyên đầu cuối — điều này gọi là hóa thành.
 
-**Thanh Nang Kinh.**
-**Giáng Đại Hồng chú giải**
-**Thượng quyển**
+**Thanh Nang Kinh**
+**Tưởng Đại Hồng chú giải — Thượng quyển**
 
-Trời cao đất thấp, dương là số lẻ âm là số chẵn, một và sáu cùng một tông phái, hai và bảy đồng đường, ba và tám kết bạn, bốn và chín làm bạn, năm và mười cùng một con đường, mở đóng số lẻ số chẵn, ngũ trạch sinh thành, vận hành đầu cuối.
-Bát thể quảng bố, tử mẫu phân phối, trời đất định vị, sơn thông khí với Đức Trạch, sấm gió tương tiếp cận, thủy hỏa không tương khắc, ngũ ở giữa lập cực, chế ngự bốn phương, sau lưng là một mặt trước là chín, ba và bảy ở bên cạnh, hai tám bốn sáu, dọc ngang kỷ cương.
+Trời cao đất thấp, dương là số lẻ âm là số chẵn, một và sáu cùng tông, hai và bảy đồng đạo, ba và tám kết bạn, bốn và chín cùng bầy, năm và mười chung lối; mở đóng lẻ chẵn, ngũ triệu sinh thành, vận hành đầu cuối.
+Bát thể rộng bày, con mẹ chia thi thố; trời đất định vị, sơn trạch thông khí, sấm gió giao kích, thủy hỏa chẳng hại nhau; trung ngũ lập cực, chế ngự bốn phương, tựa một ngoảnh chín, ba bảy kề bên, hai tám bốn sáu, dọc ngang kỷ cương.
 
-### Dịch nghĩa Thanh Nang Kinh
+### Thanh Nang Kinh — Thượng Quyển (Diễn Giải)
 
 Dương dùng để tương trợ Âm, Âm dùng để chứa đựng Dương; Dương sinh ra từ Âm, sự mềm mại khởi đầu cho cái cứng cỏi, đức của Âm bao trùm và cứu độ, đức của Dương thuận theo mà hưng thịnh.
 
@@ -60,7 +59,7 @@ Bài viết này lấy khí vô hình làm khởi điểm của trời đất, �
 
 Trời cao mà tôn quý, đất thấp mà khiêm cung; tuy nhiên kẻ tôn quý có đức độ cứu giúp kẻ thấp hèn, kẻ thấp hèn có nghĩa lý tiến lên với kẻ cao quý. Một Âm một Dương, một số lẻ một số chẵn, con số của chúng tham chiếu lẫn nhau để đạt đến sự cân bằng, nhờ đó mà vạn vật được quy nhất về một lẽ; hình tướng của chúng đối đãi với nhau, nhờ đó mà vận động qua lại. Khung cảnh bao la của trời đất được hình thành từ đây, sự luân chuyển của bốn mùa được vận hành từ đây, và quá trình hóa sinh của vạn vật được thai nghén từ đây.
 
-Đạo lý về Âm Dương, số lẻ và số chẵn này, cứ lấy bất kỳ một vật gì mà xét, không nơi nào lại thiếu vắng nó. Trời đất vô tâm, bậc thánh nhân vô ý, mọi sự tự nhiên Lưu Lộ (dòng chảy) ra ngoài, rồi hiện tượng ấy được biểu lộ trong Hà Đồ, từ đó xuất hiện hình tượng: "Một và Sáu cùng chung tông phái", "Hai và Bảy đồng đường", "Ba và Tám kết bạn", "Bốn và Cửu làm bạn hữu", "Năm và Mười cùng một con đường".
+Đạo lý về Âm Dương, số lẻ và số chẵn này, cứ lấy bất kỳ một vật gì mà xét, không nơi nào lại thiếu vắng nó. Trời đất vô tâm, bậc thánh nhân vô ý, mọi sự tự nhiên biểu lộ ra ngoài, rồi hiện tượng ấy được biểu lộ trong Hà Đồ, từ đó xuất hiện hình tượng: "Một và Sáu cùng chung tông phái", "Hai và Bảy đồng đường", "Ba và Tám kết bạn", "Bốn và Cửu làm bạn hữu", "Năm và Mười cùng một con đường".
 
 Bậc thánh nhân dựa vào những hình tượng ấy mà tìm kiếm ý nghĩa, lấy số lẻ thuộc về Dương, đặt tên là: Trời Một, Trời Ba, Trời Năm, Trời Bảy, Trời Chín; lấy số chẵn thuộc về Âm, đặt tên là: Đất Hai, Đất Bốn, Đất Sáu, Đất Tám, Đất Mười.
 
@@ -76,33 +75,31 @@ Kinh Dịch nói: "Năm vị tương đắc, mỗi vị đều có sự hợp nh
 
 Trời Một sinh ra Thủy, còn Đất Sáu hoàn tất nó.
 
-### Dịch nghĩa Thanh Nang Kinh
+### Thanh Nang Kinh — Hà Đồ & Tượng Số Sinh Thành
 
-Địa nhị sinh hỏa, mà thiên thất thành chi; Thiên tam sinh mộc, mà địa bát thành chi; Địa tứ sinh kim, mà thiên cửu thành chi; Thiên ngũ sinh thổ, mà địa thập thành chi. Nhất sinh nhất thành, giai âm dương giao cấu chi diệu; Nhị khí tương giao, nhi ngũ hành triệu ư nhiên.
+Đất Hai sinh Hỏa, mà Trời Bảy thành tựu; Trời Ba sinh Mộc, mà Đất Tám thành tựu; Đất Bốn sinh Kim, mà Trời Chín thành tựu; Trời Năm sinh Thổ, mà Đất Mười thành tựu. Một sinh một thành, đều là phép màu giao hòa của Âm và Dương; hai khí tương giao mà Ngũ Hành tự nhiên hiển lộ.
 
-Giáng ư cửu thiên chi thượng, thăng ư cửu địa chi hạ, tuần lưu lục hư, vô hữu nghỉ tức. Khởi nhi chung, chung nhi phất khởi, vô nhất tức lưu hành, tắc vô nhất tức bất giao cấu. Đương kỳ vô nhi thể hỗn nhiên đã thành, đương kỳ hữu nhi thể trật nhiên hữu tượng.
+Khí ấy giáng xuống từ chín tầng trời, thăng lên từ chín tầng đất, chu lưu khắp sáu cõi hư không, chẳng một phút nghỉ ngơi; hết rồi lại khởi, khởi rồi lại tuần hoàn, không một hơi thở nào dừng lưu hành thì không một khắc nào ngừng giao cảm. Khi ở trạng thái vô hình thì bản thể hỗn nhiên đã trọn vẹn; khi bước sang hữu hình thì thể chất chỉnh tề có tượng rõ ràng.
 
-Thánh nhân do Hà Đồ chi tượng số, nhi quẻ thể lập ư nhiên. Phu Hà Đồ chỉ hữu tứ tượng, nhi quẻ thượng thành bát thể thập hà dã? Cáp nhất họa thành diêu, diêu giả giao dã. Thái thủy chi khí, chỉ hữu nhất dương, thị danh thái dương. Thái dương nhất giao, nhi thành thái âm, thị viết lưỡng nghi. Thái dương thái âm tái giao, nhi thành thiểu âm thiểu dương, tịnh thái dương thái âm, thị viết tứ tượng. Cáp thị Hà Đồ chi hiển tượng dã.
+Thánh nhân nhân tượng số của Hà Đồ mà dựng lập thể quẻ. Ôi Hà Đồ vốn chỉ có Tứ Tượng, cớ sao quẻ lại thành tám thể như vậy? Bởi một nét vạch thành hào, "hào" nghĩa là sự giao hợp. Khí Thái Thủy ban sơ chỉ có một Dương gọi là Thái Dương; Thái Dương một lần giao biến thành Thái Âm, gọi là Lưỡng Nghi; Thái Dương và Thái Âm lại giao biến nữa sinh ra Thiếu Âm và Thiếu Dương, hợp cùng Thái Dương, Thái Âm thành Tứ Tượng. Đó là tượng hiển lộ của Hà Đồ.
 
-Cáp tức Hà Đồ mỗi phương nhị số, tích chi tắc hữu bát, cáp thị Hà Đồ chi tượng ẩn nhi hiển dã. Cố quẻ chi bát, do ư tứ tượng; diêu chi tam, do ư tam giao. Khôn Quyên nhị quẻ vi mẫu, lục quẻ vi tử, cáp thị bát quái chi tử mẫu dã. Các quách tự vi mẫu, tam diêu vi tử, cáp thị nhất quẻ chi tử mẫu dã.
+Lại xét mỗi phương trong Hà Đồ đều có hai số, tách phân ra thì thành tám, ấy là tượng ẩn mà lại hiện của Hà Đồ. Cho nên tám quẻ sinh từ Tứ Tượng, ba hào thành từ ba lần giao hợp: hai quẻ Càn Khôn làm cha mẹ, sáu quẻ khác làm con, ấy là quan hệ mẹ con của Bát Quái; từng quẻ tự làm thể mẹ, ba hào làm con, ấy là quan hệ mẹ con trong một quẻ.
 
-Dĩ thử phân thi tạo hóa, bố mãn vũ trụ chi gian. Do ư cửu dương chi Khôn vi thiên, đối ư âm chi Quyên vi địa, vị chi thiên địa định vị; Thiên phủ ư thượng, tắc địa tải ư hạ dã. Cáp âm dương chi nhất giao, nhi thành thiên địa dã.
+Từ đó phân rải tạo hóa, trải khắp chốn vũ trụ: nhấc hào dương của Càn làm Trời, đối với hào âm của Khôn làm Đất, gọi là *Thiên địa định vị* (Trời che ở trên, Đất chở ở dưới), ấy là lần giao đầu của Âm Dương thành nên Trời Đất.
 
-Giữ dương chi Cấn vi sơn, đối ư âm chi Đoài vi trạch, vị chi sơn trạch thông khí; Sơn tải ư hạ, tắc trạch thụ ư thượng dã. Giữ dương chi Chấn vi lôi, đối ư âm ư Tốn vi phong, vị chi lôi phong tương bạc; Lôi phát ư hạ, tắc phong động ư thượng dã. Giữ dương của Khảm vi thủy, đối ư âm chi Ly vi hỏa, vị chi thủy hỏa bất tương xạ; Thủy hỏa bình hành, hình thường cách biệt, nhi tình thường Tương thân dã. Cáp tam âm tam dương chi tự tại giao, nhi sinh vạn vật dã.
+Nhấc hào dương của Cấn làm Núi, đối với hào âm của Đoài làm Đầm, gọi là *Sơn trạch thông khí* (Núi nâng đỡ ở dưới, Đầm tiếp nhận ở trên). Nhấc hào dương của Chấn làm Sấm, đối với hào âm của Tốn làm Gió, gọi là *Lôi phong tương bạc* (Sấm phát từ dưới, Gió động ở trên). Nhấc hào dương của Khảm làm Nước, đối với hào âm của Ly làm Lửa, gọi là *Thủy hỏa bất tương xạ* (Nước và Lửa song hành, hình chất tuy cách biệt mà tình ý thường tương thân). Ấy là ba Âm ba Dương tự giao cảm với nhau mà sinh hóa muôn vật.
 
-Tiên hiền dĩ thử vi tiên thiên chi quẻ, Phục Hy sở định, bản ư long mã phụ đồ nhi tác, thực tắc hỗn độn sơ phân, thiên địa khai bác chi tượng dã. Tứ tượng hư trung, nhi thành ngũ vị; Cáp trung ngũ giả, tức tứ tượng chi giao vị. Khôn chi chân dương, Quyên chi chân âm, giai vô hình nhi vi thổ chi hình. Cáp thổ chi hạ vi hoàng tiền, giai Quyên địa tích âm chi khí; Cáp thổ chi thượng vi thanh hư, giai Khôn thiên tích dương chi khí.
+Bậc tiên hiền coi đó là Bát Quái Tiên Thiên do Phục Hy định lập, gốc ở điềm Long Mã phụ Hà Đồ mà sáng tác, thực là tượng hỗn độn mới tách, trời đất mở mang. Tứ Tượng bỏ trống ở giữa để thành Ngũ Vị; số Năm ở chính giữa chính là nơi giao hội của Tứ Tượng. Chân Dương của Càn và Chân Âm của Khôn đều không có hình tướng cố định mà mượn hình thể của Thổ: dưới lớp Thổ ấy là Hoàng Tuyền — toàn khí tích âm của đất Khôn; trên lớp Thổ ấy là Thanh Hư — toàn khí tích dương của trời Càn. Khoảng mặt đất trải phẳng như lòng bàn tay chính là nơi Chí Âm và Chí Dương của Càn Khôn giao hội; mọi cơ chế hóa sinh của Thủy, Hỏa, Lôi, Phong, Sơn, Trạch trong trời đất đều hiển lộ tại đây. Vì thế trung tâm số Năm là chỗ Bát Quái nương thể trữ tinh, thành hình phát dụng vậy.
 
-Nhi thổ phác chi tế, bình phô như chưởng,Nãi Đới âm chí dương, Khôn Quyên giao cấu chi xứ; Thủy hỏa lôi phong sơn trạch, các vân thiên địa chi hóa cơ, giai lộ ư thử. Cố trung ngũ giả, bát quái tá thể trữ tinh, thành hình hiển dụng chi sở dã.
+Do đó, đạo Hà Đồ và Lạc Thư vốn nhất quán với nhau.
 
-Cố Hà Đồ Lạc Thư...
+### Thanh Nang Kinh — Bát Quái Tiên Thiên & Hậu Thiên
 
-### Tiêu đề phần: Thanh Nang Kinh (1)
+Cùng với số năm ở giữa để thiết lập cực trung, Hà Đồ tuy có bốn tượng, nhưng trong đạo tiên thiên, dương thăng âm giáng, trên dưới mới phân chia sơ khởi, chưa thể gọi là bốn phương. Phải đến khi số năm ở giữa thiết lập cực trung, bốn cực mới rõ ràng phân định, mỗi phương đều chính vị của mình. Có được bốn phương chính vị, thì bốn góc nằm xen kẽ giữa chúng, như vậy tám phương mới được thiết lập. Thống nhất ngũ hoàng cực ở giữa mà thành chín, chia ra bố trí: số một đặt chính Bắc, số hai ở Tây Nam, số ba ở chính Đông, số bốn ở Đông Nam, số năm lại quay về giữ trung tâm, số sáu ở Tây Bắc, số bảy ở chính Tây, số tám ở Đông Bắc, số chín ở chính Nam; gọi là Cửu Trù. Điều này tuy xuất phát từ Lạc Thư, nhưng thực chất phù hợp với số của Hà Đồ, đạo lý trời đất tự nhiên hiển hiện, không khác nhau.
 
-Cùng với ngũ số ở giữa để thiết lập cực trung, bản đồ Hà tuy có bốn tượng, nhưng trong đạo tiên thiên, dương thăng âm hạ, trên dưới mới phân chia sơ khởi, chưa thể gọi là bốn phương. Phải đến khi ngũ số ở giữa thiết lập cực trung, thì bốn cực mới rõ ràng phân định, mỗi phương đều chính vị của mình. Có được bốn phương chính vị, thì bốn chiều nằm xen kẽ giữa chúng, như vậy tám phương mới được thiết lập. Thống nhất ngũ hoàng cực ở giữa mà thành chín, chia ra bố trí: số một đặt chính Bắc, số hai ở Tây Nam, số ba ở chính Đông, số bốn ở Đông Nam, số năm lại quay về giữ trung tâm, số sáu ở Tây Bắc, số bảy ở chính Tây, số tám ở Đông Bắc, số chín ở chính Nam; gọi là Cửu Châu. Điều này tuy xuất phát từ Lạc Thư, nhưng thực chất phù hợp với số của Hà Đồ, đạo lý trời đất tự nhiên hiển hiện, không khác nhau.
+Bố trí các vị thế ấy gọi là: "Đội chín đi một, trái ba phải bảy, hai bốn làm vai, sáu tám làm chân". Vị trí của tám phương ấy vừa vặn tương ứng đều đặn với số của tám phương. Thánh nhân liền dùng Bát Quái để quy thuộc vào đó, thứ tự là: Khảm nhất, Khôn nhị, Chấn tam, Tốn tứ, ngũ ở giữa, Càn lục, Đoài thất, Cấn bát, Ly cửu. Đây chính là bốn phương chính và bốn góc, những vị trí bất di bất dịch. Số tuy khởi từ một, nhưng dụng thực sự bắt đầu từ Chấn. Vì sau khi thành lập vị thế, Thiếu Dương mới hành sự; Tiên Thiên chủ về Cha, Hậu Thiên chủ về Con (Trưởng nam nối nghiệp cha để trị vì). Kinh Dịch nói: "Đế xuất hiện ở Chấn, tề chỉnh ở Tốn, tương kiến ở Ly, phục dịch ở Khôn, vui nói ở Đoài, chiến đấu ở Càn, lao khổ ở Khảm, thành tựu ở Cấn". Số một hai ba bốn năm sáu bảy tám chín là sự chuyển dịch qua lại từ cổ chí kim, tuần hoàn rồi khởi đầu lại. Chấn, Tốn, Ly, Khôn, Đoài, Càn, Khảm, Cấn là sự mọc lặn của mặt trời mặt trăng, khí cơ bốn mùa vận hành biến đổi, vòng tròn không có đầu đuôi. Tiên hiền lấy đó làm Bát Quái Hậu Thiên. Ngày xưa Đại Vũ trị thủy, thần rùa xuất hiện ở sông Lạc, Văn Vương dựa vào đó mà diễn Bát Quái Hậu Thiên. Chẳng phải lúc Phục Hy vạch quẻ thì chưa có Lạc Thư, và khi Đại Vũ diễn Cửu Trù thì chưa có vị trí Bát Quái Hậu Thiên sao? Thực chất Hà Đồ và Lạc Thư tất xuất hiện cùng một nguồn, vị trí Tiên Thiên và Hậu Thiên cũng đồng thời hàm chứa trong nhau: Phục Hy chỉ có tượng quẻ và hào, Văn Vương mới nối thêm lời văn; Tiên Thiên nói về sự đối đãi của âm dương, tuy phân hai bên nhưng chưa định phương vị hậu thiên; Hậu Thiên nói về sự lưu hành của âm dương nên mới phân rõ phương vị. Còn mục đích tạo quẻ cốt yếu vẫn nằm ở cội rễ âm dương vốn chỉ là một. Đạo Kinh Dịch trọng dương mà thuận âm, lẽ dương làm chủ còn âm làm phụ; nhưng chỗ huyền diệu của dương lại gửi gắm trong âm — dương ở trong âm mới là chân dương. Vì thế âm cảm động thì dương đến ứng đáp, thoạt nhìn như âm làm quân chủ mà dương làm tể tướng, ấy là ý nghĩa thần minh trong kinh này. Vậy lý do dương đến ứng đáp với âm là gì?
 
-Bố trí các vị thế ấy gọi là: "Đội chín đi một, trái ba phải bảy, hai bốn làm vai, sáu tám làm chân". Vị trí của tám phương ấy vừa vặn tương ứng đều đặn với số của tám phương. Thánh nhân liền dùng Bát Quái để quy thuộc vào đó, và thứ tự của chúng là: Khảm nhất, Khôn nhị, Chấn tam, Tốn tứ, ngũ ở giữa, Càn lục, Đoài thất, Đam bát, Ly cửu. Đây chính là bốn phương chính và bốn chiều, những vị trí bất di bất dịch. Số tuy khởi từ một, nhưng dụng thực sự bắt đầu từ Chấn. Vì sau khi thành lập vị thế, Thiếu Dương mới làm việc; tiên thiên chủ về trời,Hậu nhi hậu thiên chủ về mặt trời, nguyên tử kế thừa thân phận thay cha để trị vì. Kinh Dịch nói: "Vua xuất hiện ở Chấn, chỉnh Tề (đồng đều, chỉnh tề) ở Tốn, gặp nhau ở Ly, sai phái đến Khôn, vui vẻ nói ở Đoài, chiến đấu ở Càn, lao khổ ở Khảm, thành tựu nói ở Đam". Số một hai ba bốn năm sáu bảy tám chín là sự chuyển dịch của các triều đại qua lại từ cổ kim, tuần hoàn mà khởi đầu lại. Chấn, Tốn, Ly, Khôn, Đoài, Càn, Khảm, Đam là sự xuất hiện và lặn của mặt trời mặt trăng, khí cơ của bốn mùa vận hành biến đổi, vòng tròn không có đầu đuôi. Tiên hiền lấy đó làm Bát Quái hậu thiên. Ngày xưa Đại Vũ trị thủy, thần rùa xuất hiện ở Lạc Thủy, Văn Vương dựa vào đó mà tạo ra Bát Quái hậu thiên. Chẳng phải lúc Phù Di vẽ quẻ thì chưa có Lạc Thư, và khi Đại Vũ diễn giải Cửu Châu thì chưa có vị trí Bát Quái hậu thiên sao? Tôi mạo muội cho rằng sách và đồ nhất định xuất hiện cùng một thời điểm, còn vị trí Bát Quái tiên thiên và hậu thiên cũng được xác định trong cùng một ngày.Phù Di chỉ có quẻ và hào, còn Văn Vương mới bắt đầu hệ thống lời văn. Hà Đồ và Lạc Thư không phải là hai bộ số khác nhau, tiên thiên và hậu thiên cũng không phải là hai nghĩa lý khác biệt. Chỉ là Bát Quái tiên thiên nói về sự đối đãi của âm dương, có phân biệt Bỉ Tả nhưng không có phương vị; còn Bát Quái hậu thiên nói về sự lưu hành của âm dương, thì mới có phương vị. Đến mục đích tạo quẻ, cốt yếu vẫn nằm ở cội rễ âm dương vốn chỉ là một. Đạo của Kinh Dịch quý trọng dương mà khinh Tiện âm, vậy dương đương nhiên phải làm chủ, còn âm phải làm phụ. Vậy tại sao lại nói dương dùng để tương ứng với âm? Vì chỗ huyền diệu của dương không nằm ở bản thân dương, mà nằm ở âm; dương trong âm mới là chân dương. Do đó, âm bị cảm động thì dương mới đến đáp trả, dường như âm lại thành quân chủ, còn dương lại thành tể tướng. Đây chính là ý chỉ về thần minh trong kinh này. Tuy nhiên, lý do dương đến đáp trả với âm là gì?
-
-### Bản Dịch Học Thuật Đoạn 5 - Thanh Nang Kinh
+### Bản Dịch Thanh Nang Kinh (Tiếp)
 
 Tất cả những điều vốn đã tồn tại trong bản thể của âm, đều nương theo nhau mà tương ứng; chẳng lẽ đó không phải là âm chứa đựng dương sao? Âm chứa đựng dương thì có thể sinh ra dương. Mọi khí vận phát sinh đều do dương chủ trì, tức là tất cả đều xuất phát từ âm. Khái niệm cương nhu chính là âm dương; nếu xét về khí vận thì gọi là âm dương, còn nếu xét về chất địa thì gọi là cương nhu. Kinh Dịch nói: "Càn là cương,Khôn là nhu", lại nói: "Cương nhu tương ma, bát quái tương phóng đãng". Trong tám quái đều có âm dương, tức là đều có cương nhu. Nếu lấy dương làm cương và lấy âm làm nhu, thì lẽ đương nhiên là cương sinh ra từ nhu; vậy mà sao lại nói nhu sinh ra từ cương? Khí vô hình thì dương cương mà âm nhu, còn chất hữu hình thì âm cương mà dương nhu. Từ chất hữu hình của cái cương lại sinh ra khí vô hình của cái nhu; chất sinh khí, khí quay lại sinh chất, nên mới nói rằng nhu sinh ra từ cương. Mọi điều khiến chúng có thể tương trợ lẫn nhau, có thể bao hàm và sinh sản không ngừng nghỉ, như vậy là do âm và dương vốn đã tự mang trong mình đức tính riêng của mình. Chỉ có đức tính của âm mới có thể mở rộng để giúp đỡ dương, nhằm cứu vãn sự ban phát của dương; còn đức tính của dương thì có thể thân cận và thuận theo âm, nhằm làm hưng thịnh hóa Dục của âm. Đây chính là điều huyền diệu của âm dương, được quan sát qua cảm ứng khí vận, hiện rõ trong hình tượng các quái của Hà Đồ và Lạc Thư, trước sau thiên địa như vậy. Từ đó mà có thể biết được đạo của trời đất: Đạo của trời đất, dương thường lấy âm làm gốc, còn âm thường được nuôi dưỡng bởi dương. Vậy nên, trời không phải là một khoảng trống mênh mông vô hình; khí của nó thường nương vào những vật hữu hình và không lúc nào không xuống cứu giúp. Đất cũng không phải là khối đá bất động; hình thể của nó thường gắn liền với nguyên khí và không lúc nào không lên thăng. Như vậy, khí của trời luôn tồn tại dưới đất, còn khí của đất đều là khí của trời. Âm dương tuy nói là hai loại khí, nhưng thực chất chỉ là một khí duy nhất. Chính khí này sinh ra trời đất, cũng chính khí này sinh ra vạn vật; nên gọi đó là khởi nguyên của sự biến hóa.
 
@@ -128,37 +125,27 @@ Tuy nhiên, Thánh nhân không tự mình sáng tác Kinh Dịch; bốn tượn
 
 Có hình tướng này thì ngự giữ khí vận đó; vạn vật biến hóa một cách tự nhiên, ban đầu chưa liên quan đến nhân sự, nhưng Thánh nhân ngước nhìn lên trời và cúi xuống xem xét, trật tự nhân gian từ đó được thiết lập.
 
-Gỗ là sao Tuổi (Sui Tinh), phương vị của nó là Đông, lệnh của nó là mùa Hạ cuối cùng, đức của nó là Tín; Kim là sao Thái Bạch, phương vị của nó là Tây, lệnh của nó là mùa Thu, đức của nó là Nghĩa; Thủy là sao Thìn Tinh, phương vị của nó là Bắc, lệnh của nó là mùa Đông, đức của nó là Trí.
+Gỗ là Tuế Tinh (sao Mộc), phương vị của nó là Đông, đức là Nhân; Hỏa là Huỳnh Hoặc, phương vị là Nam, đức là Lễ; Thổ là Trấn Tinh, phương vị là Trung ương, lệnh là cuối Hạ (Quý Hạ), đức là Tín; Kim là Thái Bạch, phương vị là Tây, lệnh là Thu, đức là Nghĩa; Thủy là Thần Tinh, phương vị là Bắc, lệnh là Đông, đức là Trí. Đứng đầu trị thế và coi quản muôn vật là một đạo chung của Trời Đất.
 
-Đại thống trị thế gian và Tả (chức quan quản lý) quản vạn vật, đây chính là con đường thống nhất trời đất. Khi nói đầy đủ về thể trời, có bảy chính tinh để điều phối nguyên khí hóa sinh, tức là Mặt Trời, Mặt Trăng và năm tinh tú; có bốn thành để trấn giữ bốn phương, tức là Tử Vi, Thiên Thị, Thái Vi và Thiếu Vi; có hai mươi tám chòm sao để phân bố khắp vòng trời:
+Khi nói đầy đủ về thể Trời, có Thất Chính để điều phối nguyên khí hóa sinh (tức Mặt Trời, Mặt Trăng và Ngũ Tinh); có Tứ Viên để trấn giữ bốn phương (tức Tử Vi, Thiên Thị, Thái Vi và Thiếu Vi); có Nhị Thập Bát Tú phân bố khắp bầu trời:
 
-- Bảy chòm sao Long Xanh (Thanh Long): Giác, Kháng, Đệ, Phòng, Tâm, Bĩ, Cơ.
-- Bảy chòm sao Chu Tước: Tỉnh, Quỷ, Liễu, Tinh, Trương, Diết, Trành.
-- Bảy chòm sao Hổ Trắng (Bạch Hổ): Khuê, Lâu, Vị, Oánh, Tịch, Tỉ, Tham.
-- Bảy chòm sao Rùa Đen (Huyền Vũ): Đấu, Ngưu, Nữ, Hư, Nguy, Thất, Bích.
+- Bảy sao Thanh Long: Giác, Kháng, Đê, Phòng, Tâm, Vĩ, Cơ.
+- Bảy sao Chu Tước: Tỉnh, Quỷ, Liễu, Tinh, Trương, Dực, Chẩn.
+- Bảy sao Bạch Hổ: Khuê, Lâu, Vị, Mão, Tất, Chủy, Sâm.
+- Bảy sao Huyền Vũ: Đấu, Ngưu, Nữ, Hư, Nguy, Thất, Bích.
 
-Bốn thành chính là bốn tượng; bảy chính tinh chính là gốc rễ của Âm Dương và ngũ hành; cơ trục nằm ở Bắc Đẩu. Chia ra bốn phương thì tạo thành hai mươi tám chòm sao. Do đó:
-- Phòng và Hư cùng Oánh Tinh ứng với Mặt Trời.
-- Tâm, Nguy, Tịch và Trương ứng với Mặt Trăng.
-- Giác, Đấu, Khuê và Tỉnh ứng với sao Tuổi (Sui Tinh).
-- Bĩ, Thất, Tỉ và Diết ứng với sao Hỏa (Hoàng Ốc/Thiên Cơ).
-- Kháng, Lâu, Quỷ ứng với sao Kim (Thái Bạch).
+Tứ Viên ứng với Tứ Tượng; Thất Chính là gốc rễ của Âm Dương Ngũ Tinh, cơ trục nằm ở Bắc Đẩu. Chia ra bốn phương thì thành hai mươi tám sao tú:
+- Phòng, Hư, Mão, Tinh ứng với Mặt Trời.
+- Tâm, Nguy, Tất, Trương ứng với Mặt Trăng.
+- Giác, Đấu, Khuê, Tỉnh ứng với Tuế Tinh (sao Mộc).
+- Vĩ, Thất, Chủy, Dực ứng với Huỳnh Hoặc (sao Hỏa).
+- Kháng, Đê, Lâu, Quỷ ứng với Thái Bạch (sao Kim).
+- Cơ, Bích, Sâm, Chẩn ứng với Thần Tinh (sao Thủy).
+- Thị (Nữ), Vị, Liễu (cùng Ngưu/Nữ) ứng với Trấn Tinh (sao Thổ).
 
-### Phần II: Thuyết Khí Vận và Hình Thái của Thiên Địa (Tiếp theo)
+### Thanh Nang Kinh — Thuyết Khí Vận và Hình Thể Thiên Địa (Tiếp)
 
-Giáp, Bích, Tham, Xích ứng với các tinh tú thuộc cung Thìn;
-Thị nữ, Vị, Liễu ứng với các tinh tú thuộc cung Trấn;
-Khi chế ngự phương vị ấy,
-mỗi nơi đều quy tụ một trong bảy chính tinh.
-Trời Hoàn (Hồn Thiên) bao la tuy chia làm bốn phương,
-nhưng đã đủ đầy tượng số của Bát Quái và hai mươi bốn hào Diêu rồi.
-Không có Kinh thì không thể lập cực,
-không có Vĩ thì không thể biến hóa,
-Một Kinh một Vĩ chính là sự giao thoa giữa Chân Âm và Chân Dương.
-Sự giao thoa ấy được liên kết,
-mới tạo nên bản thể của Hậu Thiên;
-Bản thể trời bao quanh mà vững chắc ở bên ngoài,
-bản thể đất thu gọn mà an ổn ở giữa lòng.
+Mỗi phương đều có một hành tinh trong Thất Chính chế ngự. Vòng trời Hồn Thiên tuy chia bốn phương nhưng đã đủ đầy tượng của Bát Quái và hai mươi bốn hào. Không có Kinh thì không thể lập cực, không có Vĩ thì không thể biến hóa; một Kinh một Vĩ chính là giao đạo giữa Chân Âm và Chân Dương. Nhờ đường giao kết nối ấy mà thể trời bao quanh vững chắc bên ngoài, thể đất thu gọn an ổn bên trong.
 Đây chính là sự lưu hành của Nguyên Khí,
 tự nhiên mà thành tựu vạn vật.
 Đầu tiên không có khởi nguyên,
@@ -239,7 +226,7 @@ vừa bao bọc và mang thai nhau.
 tích lũy dần thành khối,
 hợp nhất với vạn vật làm một.
 
-### Dịch nghĩa Kinh Thanh Nang (Phần 2) - Đoạn kết
+### Thanh Nang Kinh — Hạ Quyển (Kết Luận)
 
 Thế mới là sự sinh khởi đột ngột,
 Đạo của địa lý phong thủy,
@@ -264,7 +251,7 @@ Dừng lại không có phương tiện,
 Cho dù các vì sao trên trời chiếu sáng rực rỡ giữa bầu trời,
 Mà ta không được hưởng ánh sáng của chúng;
 Cho dù đất đai ấm áp tràn ngập khắp tám phương,
-Mà ta không được thấm nhuần ân Đức Trạch (sự ban phát) của chúng.
+Mà ta không được thấm nhuần ân trạch của chúng.
 Trời là khung cảnh bao la,
 Đất là nền tảng khô cằn,
 Xương cốt nhanh chóng mục nát,
@@ -274,19 +261,20 @@ Phải cẩn thận chứ,
 Phải cẩn thận chứ.
 
 Hết quyển dưới.
-Không cực mà có Thái Cực, đạo lý ẩn chứa trong khí, khí bị giới hạn bởi đất đai; mặt trời, mặt trăng và các vì sao là khí dương bay lên, núi sông cây cỏ là khí âm ngưng tụ xuống, lấy dương để phát triển thịnh vượng, dùng âm để hoàn thành sự nghiệp.
-Đức dương có hình tượng, đức âm có vị trí; đất có bốn thế cục, khí đến từ tám phương; khí bên ngoài vận hành theo hình thế, khí bên trong dừng lại để sinh dưỡng;Theo theo gió thì khí tán loạn, gặp nước thì khí dừng lại.
-Bởi vậy mà thuận theo năm điềm tốt, dùng bát quái, sắp xếp lục Giáp, bố trí bát môn, suy luận ngũ vận, xác định lục khí, làm sáng tỏ đức của đất, thiết lập đạo của người, dựa vào biến hóa, truy nguyên đầu cuối, điều này gọi là "biến hóa thành công".
+
+Vô cực mà có Thái Cực, đạo lý ẩn chứa trong khí, khí kết tụ trong hình; mặt trời, mặt trăng và các vì sao là khí dương bay lên, núi sông cây cỏ là khí âm ngưng tụ xuống, lấy dương để phát triển thịnh vượng, dùng âm để hoàn thành sự nghiệp.
+Đức dương có hình tượng, đức âm có phương vị; đất có bốn thế cục, khí đến từ tám phương; khí bên ngoài vận hành theo hình thế, khí bên trong dừng lại để sinh dưỡng; nương gió thì khí tán loạn, gặp nước thì khí dừng lại.
+Bởi vậy mà thuận theo năm điềm triệu, dùng bát quái, sắp xếp lục giáp, bố trí bát môn, suy luận ngũ vận, xác định lục khí, làm sáng tỏ đức của đất, thiết lập đạo của người, dựa vào biến hóa, truy nguyên đầu cuối, điều này gọi là "hóa thành".
 
 ---
 
 <!-- page 3 -->
 
-### Phần 3: Kinh Thanh Nang
+### Thanh Nang Kinh — Luận Về Thuyết Vô Cực & Thái Cực (Hạ Quyển Chú Giải)
 
 Bài này tuyên bố rằng hình dáng và khí vận tuy có khác biệt, nhưng đạo lý thì đồng nhất; nó chỉ cho người học cách dựa vào hình để cầu khí, làm chuẩn mực để ứng dụng trong địa lý. Kinh Dịch nói: "Dịch có Thái Cực, từ đó sinh ra hai Nghi". Thái Cực chính là cái gọi là "hình tượng của Đế trước tiên", sinh ra trước cả trời đất, là tổ cội năng sinh ra vạn vật của trời đất. Ban đầu vốn không có vật, không hình tướng, không số lượng, không phương vị góc cạnh, nhưng lại vô xứ nào mà không tồn tại. Nói đến Thái Cực thì cái Vô Cực cũng tự biết rõ. Các bậc hậu hiền lập thuyết, lo sợ người học hiểu lầm Thái Cực là một vật hữu hình, nên tuyên bố rõ ràng rằng: "Vô Cực mà có Thái Cực". Lớn như trời đất, nhỏ như vạn vật, không gì lại không có riêng một Thái Cực của mình; mỗi vật đều có một Thái Cực, và mỗi vật đều trọn vẹn chứa đựng đạo lý của cả một trời đất. Người ta biết được Thái Cực hiện hữu trong từng vật, thì đã nắm được hơn nửa con đường địa lý rồi. Đạo lý ẩn chứa trong khí, khí chính là một Thái Cực; khí bị giới hạn bởi hình, hình cũng chính là một Thái Cực. Cho đến chỗ trung tâm có Thái Cực, nên mới có thể ngưng tụ xuống dưới, lấy dương để hưng thịnh, việc lấy dương mà làm điều đó chính là dựa vào Thái Cực; lấy âm để hoàn thành, việc lấy âm mà làm điều đó cũng chính là dùng Thái Cực. Nơi Thái Cực biểu lộ được gọi là "tượng", còn nơi Thái Cực tuyên bố ra được gọi là "vị". Đất không có bốn thế, nhưng nhờ Thái Cực cưỡi lên mà người ta đặt tên cho nó là "bốn thế"; khí không có tám phương, nhưng nhờ Thái Cực điều khiển mà người ta đặt tên cho nó là "tám phương". Thế và phương chính là hình tượng và khí vận của chúng; còn cái được gọi là "thế" và "phương" chính là cái cực. Cực ư đâu có định? Vậy thì thế và phương cũng ư đâu có định? Trong bốn thế, mỗi thế đều tự có hình tượng riêng; vậy thì trong tám phương, mỗi phương cũng tự có khí vận riêng. Tuy nhiên, khí của các phương này đều là khí đang lưu hành, do phương mà thành hình, chỉ được gọi là "ngoại khí". Nếu cứ để nó lưu hành mà không dừng tích tụ, thì khí từ tám phương đến sẽ lại đi về tám phương; ngàn núi vạn sông chỉ cung cấp cho đôi mắt và tai nhìn ngắm, giống như trạm nghỉ chân, giống như khách qua đường, tổng cộng không đủ để khơi dậy linh cơ, nuôi dưỡng mầm mống của nguyên hóa. Nhất định phải có cái gọi là "nội khí". Cái gọi là nội khí, không phải là khí vốn có bên trong, mà chính là khí từ bên ngoài lưu hành đến, dừng lại tại đây. Có một chỗ dừng này, thì hình dáng vận hành của tám phương đều sẽ thu hút và hội tụ về nơi này; đó là một chỗ dừng mà không có chỗ nào khác không dừng. Nói đến Thái Cực tại đây mới thực sự là Thái Cực. Không có chỗ nào không dừng, thì dương không có chỗ nào không được nuôi dưỡng, âm không có chỗ nào không được sử dụng, và con đường sinh sôi không ngừng đã nằm trong đó. Thái Cực sinh ra hai Nghi, hai Nghi sinh ra bốn Tượng, bốn Tượng sinh ra Bát Quái; vạn sự vạn vật đều phôi thai từ nơi này. Bài trước nói về "hình dừng khí tích, vạn vật hóa sinh", chính là ám chỉ điều này. Tuy nhiên, nếu chỉ nói đến "dừng" mà không giải thích rõ nghĩa của việc tại sao phải dừng, e rằng những người chuyên xem xét khí vận trên đời sẽ bối rối không biết tay chân đặt vào đâu. Vì vậy, ta lấy khí lớn nhất và lưu hành không gián đoạn là gió và nước để bàn. Gió có khí nhưng không có hình, tiếp nhận từ dương; nước có hình nhưng đồng thời cũng có khí. Cả hai đều là vật thể của khí vận. Khí thuộc dương thì đi theo gió, còn khí thuộc âm thì đi theo nước.
 
-### Bản Dịch Học Thuật Đoạn Cuối Kinh Thanh Nang
+### Thanh Nang Kinh — Phép Ứng Dụng Địa Lý (Hạ Quyển Kết Luận)
 
 Và những gì vận hành theo khí dương, lại có thể làm tán phát khí dương, bởi lẽ trong bản chất của dương đã tiềm ẩn âm; còn những gì vận hành theo khí âm, lại có thể làm dừng trệ khí dương, bởi lẽ trong bản chất của âm đã tiềm ẩn dương. Giữa đại địa bao la, nơi nào chẳng có gió, nơi nào chẳng có nước; bản thân gió vốn không thể tự tán phát khí, mà điều khiến nó thổi ra để làm tán khí chính là do bệnh nằm ở chỗ "nhân cơ" (sự thừa vận); bản thân nước vốn không thể tự dừng khí, mà điều khiến nó hút vào để làm dừng khí chính là do diệu dụng nằm ở chỗ "giới hạn". Nếu có thể thấu hiểu rõ nghĩa lý của hai chữ "nhân cơ" và "giới hạn", thì khi xem xét khí vận để suy luận phương pháp của Thái Cực, tất cả đều có thể biết được. Đoạn văn trên đã nhiều lần lặp lại và phân tích tường tận, đều là nói chung về đạo lý hình khí; đến đây mới thực sự chỉ rõ công dụng của địa lý, từ đó tổng kết trọn vẹn toàn bộ chân lý.
 
@@ -300,7 +288,7 @@ Việc tang táng (chôn cất thân phụ mẫu) chính là việc cẩn trọn
 
 <!-- page 4 -->
 
-### Phần I: Nội Phiên nhất
+### Táng Thư · Nội Thiên (Phần 1)
 
 Phần nội quyển thứ nhất.
 Việc táng chôn là để thừa hưởng khí sinh mệnh.
@@ -311,7 +299,7 @@ Bởi vậy, khi núi đồng ở phía Tây sập đổ, chuông linh ở phía
 Hoa cây nở vào mùa xuân, mầm hạt dẻ nảy ra trong nhà.
 Đại khái là: Sinh mệnh là sự tụ tập của khí, những gì ngưng kết lại thì thành xương cốt; sau khi chết mà vẫn còn lưu giữ riêng biệt, nên việc táng chôn là phương pháp quay khí trở về nuôi dưỡng xương cốt để che chở cho người đã sinh ra.
 
-### Phần II: Nội Phiên nhị
+### Táng Thư · Nội Thiên (Phần 2)
 
 Xương của đồi gò, chi nhánh của núi cao, chính là nơi khí đi theo.
 Kinh có nói: "Khí khi gặp gió thì tản mát, khi gặp nước thì dừng lại."
@@ -327,7 +315,7 @@ Khí âm dương, thở ra thì thành gió, thăng lên thì thành mây, gián
 Đất là thể của khí, có đất ắt có khí; khí là mẹ của nước, có khí ắt có nước.
 Kinh có nói: "Hình dạng của đất và hình dạng của khí, vạn vật nhờ đó mà sinh thành."
 
-### Phần III: Nội Phiên tam
+### Táng Thư · Nội Thiên (Phần 3)
 
 Khí vận hành trong lòng đất, sự vận hành của nó thuận theo thế cục của đất đai, sự tụ tập của nó cũng do thế cục dừng lại.
 Người táng chôn phải truy nguyên khởi điểm của nó, và thừa hưởng chỗ dừng lại của nó.
@@ -343,7 +331,7 @@ Tích tụ và dừng lại, xung kích dương khí và hòa hợp âm khí.
 Quý như ngàn xe ngựa, giàu như vạn vàng bạc.
 Kinh có nói: "Hình thái dừng lại, khí được tích trữ, biến hóa sinh thành vạn vật, là đất bậc thượng thừa."
 
-### Phần IV: Nội Phiên tứ
+### Táng Thư · Nội Thiên (Phần 4)
 
 Đất quý ở chỗ bằng phẳng, đất quý ở chỗ có chi mạch.
 Chi mạch và gò đất quý ở chỗ bằng phẳng rộng rãi, đó là nắm bắt được thể chính của chi mạch.
@@ -355,9 +343,9 @@ Dương khí vốn yếu, bản thân nên tụ vào, nhưng vì tính cách qu�
 Chỗ chi mạch khởi đầu, khí đi theo và bắt đầu;
 Chỗ chi mạch kết thúc, khí đi theo và tụ tập lại.
 
-### Đoạn 2/3 - Phần Nội Luận về Sách Tàng (Chôn Mộ)
+### Táng Thư · Nội Thiên (Luận Về Chi Lũng Và Thế Đất Bằng)
 
-Đoạn văn này bàn về thể thế và quy trình vận hành của thế đất bằng phẳng. Khởi đầu, khí tượng sẽ theo đó mà lưu chuyển; khi đến điểm dừng nghỉ, mạch khí sẽ vì thế mà tụ kết. Quan sát thế cục và khảo sát mạch lộ, thì có thể biết được nơi khí huyết đã hòa hợp và kết tụ.
+Luận về thể thế và quy trình vận hành của thế đất bằng phẳng: khởi đầu, khí tượng theo đó mà lưu chuyển; khi đến điểm dừng nghỉ, mạch khí vì thế mà tụ kết. Quan sát thế cục và khảo sát mạch lộ, có thể biết nơi khí huyết đã hòa hợp và kết tụ.
 
 Phương pháp quan sát các nhánh dòng (thế đất bằng) là: hình dáng ẩn hiện lờ mờ nhưng lại hùng tráng sừng sững, vi diệu huyền bí thông suốt, mà điều cát tường chính nằm trong đó.
 
@@ -375,7 +363,7 @@ Khi đến điểm dừng nghỉ thì lại giống hình trạng tổ chim xoay
 
 Nước cao chỉ một tấc cũng có thể gọi là núi; đất thấp chỉ một tấc cũng có thể gọi là nước. Đây chính là nơi khí của nhánh dòng dừng nghỉ, cùng với nước kết bạn tụ họp để làm thể dụng cho nhau.
 
-Thế cục thuận lợi và hình dáng vận động nghĩa là thế long thuận theo mà ẩn nấp không phản nghịch, cục diện hình thế hoạt bát và nhiều chỗ quay vòng, cát sa và nước sông móc kẹp, vòng quanh lặp lại, đầu đuôi không bị che khuất, từ đầu đến cuối đều có tình cảm, nếu tuân theo pháp tắc thì tự nhiên có thể tìm được điểm khai Huyệt (lỗ, hang) (khai huyệt).
+Thế cục thuận lợi và hình dáng vận động nghĩa là thế long thuận theo mà ẩn nấp không phản nghịch, cục diện hình thế hoạt bát và nhiều chỗ quay vòng, cát sa và nước sông móc kẹp, vòng quanh lặp lại, đầu đuôi không bị che khuất, từ đầu đến cuối đều có tình cảm, nếu tuân theo pháp tắc thì tự nhiên có thể tìm được điểm khai huyệt.
 
 "Núi" là thế hiểm trở nhưng có thực tại, pháp tắc chôn cất ở nơi hội tụ của nó. "Núi" nói về gò đất; thế tuy hiểm trở nhưng trong đó lại còn có chỗ không hiểm trở để làm huyệt, chỉ cần tìm nơi dừng nghỉ, tụ tập và hòa hợp mà chôn cất thì là tốt rồi.
 
@@ -387,7 +375,7 @@ Kinh Thiên Bảo nói: "Phàm là nhận diện tình cảm của mạch và xe
 
 Sau lưng cần có kim khí để cưỡi, phía trước cần hợp nước để hội tụ. Nếu đào xuyên não bộ và khoét ngực, lại thêm gấp gáp sẽ làm thương tổn long mạch chứ không phải là nơi hòa hợp kết tụ. Đây chính là mật ngữ định huyệt, nên khi ấy phải tìm nơi cát sa và nước hội tụ, tựa gối lên dòng nước mà chôn cất.
 
-### Phần 1: Bản dịch đoạn văn "Cái Thư - Nội (1)"
+### Táng Thư · Nội Thiên (Pháp Định Huyệt & Bồi Đắp)
 
 Âm khí là chỗ mạnh mẽ, vốn dĩ phải thu liễm xuống thấp; nhưng vì tính chất của nó lại chậm chạp, nên cần phải cắm sâu thêm bảy hay tám tấc. Việc vội vàng thúc giục tính chất chậm trễ ấy được gọi là "tấn giao đấu sát". Ông Lưu từng nói rằng: "bãi hoãn" chính là việc cắm vào mà chạm đến da thịt, đúng như vậy.
 
@@ -421,7 +409,7 @@ Chọn lấy những chỗ có sự tương trợ.
 Điều này được hiểu là chọn lựa những địa thế hỗ trợ cho bản thân mình.
 Phương pháp đúng đắn là quan sát hai vai dưới chữ Bát tự nhỏ, xem xét vai cao hay vai thấp để phân định tác dụng của âm dương; tiếp theo quan sát ba phần và ba hợp, xem xét sự gấp gáp hay bình thản để phân biệt thuận nghịch cùng nhanh chậm.
 
-Quan sát kỹ lưỡng những cát tinh dạng Trầm (con ve) (diệp) ở hai bên, những thủy tinh dạng tôm (hải) để xác định ranh giới của miệng mộ, tất cả đều thuộc về việc chọn lựa thế đất tương trợ ở phía tả hữu.
+Quan sát kỹ lưỡng cát sa dạng cánh ve sầu (thiền dực) ở hai bên, những dòng nước dạng râu tôm (hà tu) để xác định ranh giới của miệng huyệt, đại khái là nói về việc chọn lựa thế đất tương trợ ở tả hữu.
 Nếu lỡ mất con đường đúng đắn, sẽ dẫn đến tai họa như: sườn núi bị phá vỡ, huyệt đạo bị lật đổ; làm tổn thương long mạch và huyệt vị; hoặc chôn nông giả làm chôn sâu, gây ra những hậu quả nghiêm trọng. Do đó, không thể không phải xem xét và lựa chọn một cách tỉ mỉ.
 
 Phần dưới sẽ bàn về việc quan sát cát tinh dạng nổi trên mặt nước và cây gỗ, ý nghĩa cũng tương tự như vậy.
@@ -437,7 +425,7 @@ Long mạch đến nơi có một bên dày một bên mỏng, thì lấy phần
 Trường hợp hai mạch, một dài một ngắn, thì lấy ngắn làm khí sinh, còn dài lại là khí chết.
 Một to một nhỏ, thì lấy nhỏ làm khí sinh, còn to lại là khí chết.
 
-Những gì biểu hiện tươi tắn, thanh tú, non tơ, ánh sáng trong trẻo, tròn đầy, dày dặn và có sự Dộng dũng (dòng chảy) là khí sinh; những gì khô héo, già nua, phình to, sưng phù, vỡ nát, thẳng đứng và cứng nhắc là khí chết.
+Những gì biểu hiện tươi tắn, thanh tú, non tơ, ánh sáng trong trẻo, tròn đầy, dày dặn và có nét sống động dồi dào là khí sinh; những gì khô héo, già nua, phình to, sưng phù, vỡ nát, thẳng đứng và cứng nhắc là khí chết.
 Ngoài ra, giữa cát tinh và thủy tinh còn có những chỗ lõm ngược, bay xiên, đâm thẳng hoặc bắn ra đều thuộc về hung sát hình thế.
 Những ngọn núi ngang qua như mũi tên hay đầu dao sắc bén, nếu thuận theo dòng nước mà có thể thu thập để sử dụng thì dùng nó; nếu có thể tránh né thì phải tránh đi. Đây là những gì bàn luận dựa trên những gì thấy được trước mắt.
 
@@ -457,7 +445,7 @@ Long mạch thuộc dương rơi vào huyệt, khi đặt quan tài phải cho n
 
 ### Phần I: Nguyên tắc điều hòa khí và năm loại núi không thể an táng
 
-Nếu không thông Hiểu phương pháp cắt xén, sắp xếp, nâng lên hạ xuống để điều hòa khí, thì khi cần phải thở ra lại phải hít vào, khi cần hít vào lại phải thở ra; khi thuận lý lại phải nghịch hành, khi nghịch hành lại phải thuận theo. Nếu đến lúc biết rõ cách phun hơi bên trái hay bên phải, độ sâu hay nông mà không nắm được bí quyết, thì không thể tránh khỏi sát khí để đón lấy sinh khí. Khi đó, sinh khí sẽ biến thành sát khí. Cho dù địa thế cao thấp không sai lệch, hướng trái phải vừa vặn, độ sâu nông hợp lý, vẫn chưa thể thoát khỏi tai họa, huống chi là những nơi chưa đúng với đạo lý!
+nếu không thông hiểu phương pháp cắt xén, sắp xếp, nâng lên hạ xuống để điều hòa khí, thì khi cần phải thở ra lại phải hít vào, khi cần hít vào lại phải thở ra; khi thuận lý lại phải nghịch hành, khi nghịch hành lại phải thuận theo. Nếu đến lúc biết rõ cách phun hơi bên trái hay bên phải, độ sâu hay nông mà không nắm được bí quyết, thì không thể tránh khỏi sát khí để đón lấy sinh khí. Khi đó, sinh khí sẽ biến thành sát khí. Cho dù địa thế cao thấp không sai lệch, hướng trái phải vừa vặn, độ sâu nông hợp lý, vẫn chưa thể thoát khỏi tai họa, huống chi là những nơi chưa đúng với đạo lý!
 
 Ca dao xưa có nói: "Nếu chỉ sai lệch một ngón tay, cũng như cách biệt vạn tầng núi non."
 
@@ -469,7 +457,7 @@ Màu đất sáng bóng ẩm nhuận, cây cối tươi tốt, đó là vẻ đ�
 
 Bây giờ, những ngọn núi trọc thì thô cứng, mạch đất khô héo, không có khí sinh phát hòa hợp, nên không thể an táng.
 
-Tuy nhiên, lại có một loại đá núi, đường vân ướt Nhậm, sáng bóng như vỏ trứng, cây cối không thể cắm rễ, tự nhiên không sản sinh gì; nếu đào giếng mà tìm được đất ngũ sắc ở trong huyệt, thì đó cũng là trường hợp không thể bỏ qua chỉ vì nó là núi trọc.
+Tuy nhiên, lại có một loại đá núi, gồ ghề, đường vân ẩm nhuận, sáng bóng như vỏ trứng, cây cối không thể cắm rễ, tự nhiên không sản sinh gì; nếu đào giếng mà tìm được đất ngũ sắc ở trong huyệt, thì đó cũng là trường hợp không thể bỏ qua chỉ vì nó là núi trọc.
 
 Khí đến theo hình thế, nên những ngọn núi bị cắt đứt là không thể an táng.
 
@@ -487,9 +475,9 @@ Khí vận hành theo đất, nên những ngọn núi toàn đá là không th�
 
 Tại vùng cao gồ ghề, đâu chẳng phải là đá? Những gì gọi là gân cốt nguyên thủy của thế núi, thì cốt tủy chính là đá. Việc đá núi di chuyển và độ thế có gì là không được chứ? Chỉ là tại chỗ kết tụ hòa hợp thì không nên có đá mà thôi.
 
-Đá ở vị trí quan trọng (đương 14) thì khô cứng và thô ráp, thô vụng và khô cằn, hoặc là không chịu được việc cuốc xới, lửa bốc lên tung tóe, khí thanh trừng sát phạt, mang theo khói đen, đó là hung tướng.
+Đá ở vị trí trọng yếu thì khô cứng và thô ráp, thô vụng và khô cằn, hoặc là không chịu được việc cuốc xới, lửa bốc lên tung tóe, khí thanh trừng sát phạt, mang theo khói đen, đó là hung tướng.
 
-Còn lại, dù có đá, chỉ cần chất đất giòn Nhẫn, đường vân ướt Nhậm, màu sắc tươi sáng, thì đều là cát tường.
+Còn lại, dù có đá, chỉ cần chất đất giòn dẻo, đường vân ẩm nhuận, màu sắc tươi sáng, thì đều là cát tường.
 
 Lại có những huyệt hình dáng kỳ lạ ẩn giấu trong lòng núi đá, bốn phía đều là đá, giữa có huyệt đất; phải đào hết đất mới đủ chỗ đặt quan tài.
 
@@ -511,7 +499,7 @@ Ngược lại, những ngọn núi đơn độc và long mạch cô lập thì 
 
 ### Phần 3/3: Luận về Phong Thủy và Hành Long Chi Thể (Thể đoạn của Long mạch)
 
-Lại có một hạng long mạch chi nhánh không sinh ra chân tay, đi theo thế lên xuống nhấp nhô, chảy qua vùng kim thủy, dừng lại giữa đồng bằng phẳng mênh mông, hai bên mượn núi ngoại làm vệ hộ để nuôi dưỡng che chở. Khi đến điểm dừng, âm dương giao hòa, đại giang vòng cung hướng về hoặc ngang chắn phía trước, mặt trời chiếu rọi từ xa tiếp nối, tất cả đều nằm trong sự liên kết tinh vi của những dải lụa thêu dệt.Túng sử có cát âm, chỉ cao hơn một bước cũng không thể bỏ qua vì lý do long mạch bị cô lập lộ liễu.
+Lại có một hạng long mạch chi nhánh không sinh ra chân tay, đi theo thế lên xuống nhấp nhô, chảy qua vùng kim thủy, dừng lại giữa đồng bằng phẳng mênh mông, hai bên mượn núi ngoại làm vệ hộ để nuôi dưỡng che chở. Khi đến điểm dừng, âm dương giao hòa, đại giang vòng cung hướng về hoặc ngang chắn phía trước, mặt trời chiếu rọi từ xa tiếp nối, tất cả đều nằm trong sự liên kết tinh vi của những dải lụa thêu dệt. Dù chỉ có gò đất âm, chỉ cao hơn một tấc cũng không thể bỏ qua vì lý do long mạch bị cô lập lộ liễu.
 
 Tại sao lại nói như vậy? Bởi lẽ lấy nước làm yếu tố hàng đầu, phong cách thứ hai, chính là nguyên nhân tạo nên sự quý hiển.
 
@@ -521,19 +509,19 @@ Kinh sách có chép: "Núi non trẻ trung đứt gãy, đá vôi trôi nổi �
 
 Núi của đất bậc trên, nếu nằm Phục (nấp) hay liên tiếp, nguồn gốc của nó bắt đầu từ trời.
 
-Đây là lời nói về thể đoạn hành trình của long mạch bậc thượng phẩm: lớn đột ngột rồi nhỏ nấp xuống, như Lục Liên (củ sen) đứt nhưng dây vẫn còn nối liền, gọi là "thoát Nhược" (giải phóng/hoàn lưu).
+Đây là lời nói về thể đoạn hành trình của long mạch bậc thượng phẩm: lớn đột ngột rồi nhỏ nấp xuống, như ngó sen đứt mà tơ vẫn nối, gọi là "thoát tá" (thoát mạch truyền dẫn).
 
 Đại địa trải rộng hàng trăm dặm, hành long làm sao có thể tìm đến tận cùng? Vì vậy, từ xa nhìn lại dường như nó trôi tới từ trời.
 
 Nếu như sóng nước.
 
-Đây là lời nói về việc ẩn nấp và nằm Phục giữa đồng bằng mênh mông bát ngát, một cái nhìn thì không thấy Biên tích nào, tầng tầng lớp lớp, tựa như dòng sông mà nước nhẹ nhàng, gió thổi qua thì có những gợn sóng nhỏ li ti, gọi là "nước hành địa".
+Đây là lời nói về việc ẩn nấp và nằm Phục giữa đồng bằng mênh mông bát ngát, một cái nhìn thì không thấy dấu vết nào, tầng tầng lớp lớp, tựa như dòng sông mà nước nhẹ nhàng, gió thổi qua thì có những gợn sóng nhỏ li ti, gọi là "nước hành địa".
 
 Vi diệu huyền thông, điềm lành nằm trong đó.
 
 Nếu như ngựa đang chạy.
 
-Xét về khởi đầu, nó giống như ngựa đang Bằng Đồn (chạy phi); sắp muốn dừng lại, tựa như ngựa đã tới chuồng.
+Xét về khởi đầu, nó giống như ngựa đang phi nước đại; sắp muốn dừng lại, tựa như ngựa đã tới chuồng.
 
 Sự đến của nó như một cuộc chạy đua.
 
@@ -547,7 +535,7 @@ Khi dừng lại, nó giống như thi thể nằm yên không cử động, kh�
 
 <!-- page 6 -->
 
-# Táng Thư - Nội (3): Hình Thế và Khí Vận trong Phong Thủy
+# Táng Thư · Nội Thiên (Tiếp): Hình Thế và Khí Vận trong Phong Thủy
 
 **1. Cảnh tượng tụ hội của sơn thủy**
 Khi muôn núi nghiêng mình chào đón, vạn dòng nước quy tụ lại, cảnh tượng ấy tựa như bậc quý nhân đang nghỉ ngơi an lạc, giàu có sánh ngang vạn kim, dường như đã nắm giữ trong tay. Nếu chấp nhận mọi điều thiện và giữ cho tâm hồn thanh khiết trang nghiêm.
@@ -568,7 +556,7 @@ Thế đến giống hổ từ rừng sâu bước ra: từ chỗ âm u dần d�
 Không phát ra ánh sáng mới mẻ. Mắt nhìn bao quát, khí tượng thanh tú tươi sáng, tinh thần vui vẻ; toàn bộ tinh thần đều thu nhiếp lại và nạp vào trong lòng rộng lớn. Tuy nhiên chân lý vi tế khó mà dò xét được, cần phải dùng mắt để thấy đạo tồn tại, bằng tâm để lĩnh hội ý nghĩa, không thể truyền đạt qua văn tự hay nói năng bằng lời. Kinh *Trung Dung* có nói: "Người ta không ai ăn uống mà lại ít người biết trước".
 
 **7. Vạn nước triều về, vạn tinh quy cực**
-Tựa như vạn dòng nước đều hướng về biển cả, vạn vì sao cùng quy tụ quanh Bắc Đẩu; cành hoa bảo vệ nụ hoa, hành lang phụ trợ cho đại sảnh. Không phải có ai khiến chúng làm vậy, mà là do một khí Cảm Triệu (Gọi đáp) (cảm ứng) tạo nên sự hòa hợp ấy. Kinh *Đoài* nói: "Nước chảy về chỗ ướt, lửa bén vào chỗ khô, mây theo rồng, gió theo hổ; bậc thánh nhân xuất hiện thì vạn vật đều thấy". Chính điều này có phải là ý nghĩa của câu nói trên không?
+Tựa như vạn dòng nước đều hướng về biển cả, vạn vì sao cùng quy tụ quanh Bắc Đẩu; cành hoa bảo vệ nụ hoa, hành lang phụ trợ cho đại sảnh. Không phải có ai khiến chúng làm vậy, mà là do một khí Cảm Triệu (Gọi đáp) (cảm ứng) tạo nên sự hòa hợp ấy. Kinh *Dịch* nói: "Nước chảy về chỗ ướt, lửa bén vào chỗ khô, mây theo rồng, gió theo hổ; bậc thánh nhân xuất hiện thì vạn vật đều thấy". Chính điều này có phải là ý nghĩa của câu nói trên không?
 
 **8. Long Hổ ôm vệ, chủ khách tương tiếp**
 Tại nơi chân long thật sự rơi xuống: bên trái quay trở lại, bên phải ôm lấy, phía trước chào đón, phía sau che chở, như vậy mới thành nên hình thế cục diện. Chưa từng có huyệt địa tốt mà không có khí tốt. Lưu ý: Nếu Long Hổ ôm vệ nhưng chủ khách không tương ứng thì chắc chắn là giả mạo.
@@ -580,15 +568,15 @@ Tại nơi chân long thật sự rơi xuống: bên trái quay trở lại, bê
 Câu này chỉ nói về đất bậc thượng phẩm. Nếu trong mười điều mà thiếu một, người đời cho rằng không có đất nào hoàn hảo, nhưng đây không phải là luận điểm chung cho mọi loại đất.
 
 **11. Giải thích về "Hình" và "Thế"**
-Bài viết nói: Hai chữ "Hình thế" trong văn bản đã rõ ràng ý nghĩa; có thể thấy "Thế" nằm ở con Long, còn "Hình" nằm ở cục diện, không phải là việc phàm tục gọi là "hát hình". Làm sao những lời lẽ thấp hèn lại dễ làm mê hoặc tâm trí người ta? Phải đến mức che mắt bịt tai, dùng lời nói sai lệch để lừa dối, vô ích mà lại gây hại, không gì bằng điều này. Tóm lại, đạo lý vốn dĩ bao la tinh vi; các bậc thánh nhân xưa nay đều nhằm vào việc khảo cứu vạn vật, mở mang tri thức, tìm tòi lẽ trời và hoàn thiện bản tính - một học vấn lớn lao. Nay người đời chỉ nghĩ đến lợi lộc hời hợt, nên không thể không hành động theo thuật số. Không chỉ kỹ thuật của người đời nay kém hơn bậc cổ nhân, mà tâm cơ của họ trước hết đã không bằng tâm cơ của bậc xưa rồi, thật đáng tiếc!
+Hai chữ "Hình thế" trong văn bản đã rõ ràng ý nghĩa: "Thế" nằm ở đường đi của Long, còn "Hình" nằm ở cục diện tụ huyệt, không phải kiểu gán ghép thô thiển mà thế tục hay gọi là "hát hình" (gọi tên ví von bề ngoài). Làm sao những lời lẽ thấp hèn lại dễ mê hoặc tâm trí người ta như thế? Đến mức che mắt bịt tai, dùng lời sai lệch để lừa dối, vô ích mà lại gây hại, không gì bằng điều này! Đạo lý vốn bao la tinh vi; bậc thánh nhân xưa nay đều nhằm khảo cứu vạn vật, mở mang tri thức, tìm tòi lẽ trời và hoàn thiện bản tính — đó mới là học vấn lớn lao. Nay người đời chỉ nghĩ tới lợi lộc hời hợt, nên sa vào thuật số nông cạn. Chẳng chỉ kỹ thuật người đời nay kém cổ nhân, mà tâm cơ của họ trước hết đã chẳng bằng tâm cơ bậc xưa rồi, thật đáng tiếc!
 
 ---
 
 <!-- page 7 -->
 
-Trong sách Thanh Nang Kinh & Táng Thư, phần ngoại thiên thứ nhất có đoạn văn như sau:
+### Táng Thư · Ngoại Thiên (Phần 1)
 
-Người ta nói rằng khi gặp những dãy núi trùng điệp, nhiều thành trì và các nhánh đất, cần phải chọn lấy cái đặc biệt. Cách ứng xử của bậc thánh nhân đối với dân chúng cũng giống như cách con linh dương đối với loài thú chạy nhảy, hay con phượng hoàng đối với loài chim bay lượn; đó đều là những điều tương tự nhau. Khi có nhiều núi cao cùng xuất hiện và nhiều gò đất chen chúc đầu vào, cần phải chọn lấy cái có bộ lông xương thanh tú, thần khí tuấn nhã mà khác biệt giữa đám đông để làm chính. Cái lớn thì lấy cái nhỏ, cái nhỏ thì lấy cái lớn. Nếu tất cả các ngọn núi đều nhỏ, hãy chọn lấy cái lớn; nếu tất cả các ngọn núi đều lớn, hãy chọn lấy cái nhỏ. Những hình thế tham tạp, chủ khách đồng tình, là nơi không thể chôn cất được. "Tham hình tạp thế" có nghĩa là chân chính và việc làm không phân biệt rõ ràng; "chủ khách đồng tình" có nghĩa là không thể phân biệt giữa ta và ngươi. Nhánh đất muốn ẩn nấp trong lòng đất, gò đất muốn đứng vững trên mặt đất. Cái "ẩn" là ẩn nấp, cái "đứng" là cao vút. Đây là nói về sự khác biệt trong hình dáng và độ dài của nhánh đất và thành trì khi dừng lại. Nơi nhánh đất và thành trì dừng lại, bề mặt phẳng bằng như lòng bàn tay. Dù pháp tắc chôn cất nhánh đất và thành trì có khác nhau chăng nữa, nhưng nơi chúng dừng lại đều phẳng lặng như lòng bàn tay. Khẩu quyết về việc đặt trượng nói rằng: "Đoạn tục đoạn tục, khí nhận ở chỗ bằng; phất phục phất khởi, khí nhận ở chỗ bằng". Lý Thôn Phong nói: "Lại không đến, hãy cắt lấy ở chỗ bằng; dừng không dừng, hãy lấy ở chỗ bằng". Cũng có người nói: "Lại lại lại, đống đống đống, chầm chậm mà lấy, phẳng bằng mà cắt", tất cả đều mang ý nghĩa như lòng bàn tay. Vì vậy, chôn cất tại đỉnh của nhánh đất, chôn cất tại chân của thành trì. Chôn cất tại chỗ nghiêng của nhánh đất là làm cho chỗ nhanh trở nên chậm; chôn cất tại chân của gò đất là làm cho chỗ chậm trở nên nhanh. Câu nói của Kim Nâu rằng: "Chỗ chậm thì sao ngại đặt ngay đỉnh cao, lúc gấp thì không sợ chôn sâu vào bùn". Dự đoán về nhánh đất giống như đầu, nhìn gò đất giống như gật đầu. Cái gọi là "như đầu như chân", cũng chính là ý nghĩa của đỉnh và chân núi, tức là muốn tìm kiếm sự giống như cái chân. Hình dáng và khí vận không theo lẽ thường, khí thoát ra như bị đuổi chạy. Việc chôn cất nhánh đất và thành trì tùy theo hình thế, mỗi loại đều có độ đo nhất định; nếu không theo lẽ thường thì sẽ không hợp với độ đo ấy. Hoặc là chôn thành trì tại chỗ nghiêng của đầu núi, chôn nhánh đất tại chân của gò đất, thì khí sinh sẽ thoát tán, giống như đang chạy đuổi nhau. Việc chôn cất con người vốn đã khó rồi. Phân biệt giữa nhánh đất và gò đất khiến mắt hoa lên, tâm bị mê hoặc, sự khác biệt giữa họa phúc chỉ trong khoảnh khắc ngắn ngủi. Nhánh đất và thành trì vốn cũng dễ phân biệt, nhưng lại có những cái giống nhánh đất mà thực ra là thành trì, hay giống thành trì mà thực ra là nhánh đất. Có trường hợp nhánh đất đến mà gò đất dừng, hoặc gò đất đến mà nhánh đất dừng; hoặc gò đất biến thành nhánh đất rồi lại trở thành gò đất, nhánh đất biến thành gò đất rồi lại trở thành nhánh đất. Hoặc lấy nhánh đất làm bậc thềm và chôn cất trên đó là gò đất; lấy gò đất làm bậc thềm và chôn cất trên đó là nhánh đất. Lại có trường hợp bên trong là gò đất mà bên ngoài là nhánh đất, hoặc bên trong là nhánh đất mà bên ngoài là gò đất. Lại có nhánh đất mạnh gò đất yếu, nhánh đất gấp gò đất chậm, nhánh đất chậm gò đất bằng phẳng, nhánh đất cao vút gò đất ẩn nấp, nhánh đất đá gò đất đất, nhánh đất già gò đất non, nhánh đất lệch gò đất chính, nhánh đất toàn bộ gò đất một nửa, và cả những thứ không phải là nhánh đất cũng không phải là gò đất mà khó lòng phân biệt được nữa.
+Người ta nói rằng khi gặp những dãy núi trùng điệp, nhiều thành trì và các nhánh đất, cần phải chọn lấy cái đặc biệt. Cách ứng xử của bậc thánh nhân đối với dân chúng cũng giống như cách con linh dương đối với loài thú chạy nhảy, hay con phượng hoàng đối với loài chim bay lượn; đó đều là những điều tương tự nhau. Khi có nhiều núi cao cùng xuất hiện và nhiều gò đất chen chúc đầu vào, cần phải chọn lấy cái có bộ lông xương thanh tú, thần khí tuấn nhã mà khác biệt giữa đám đông để làm chính. Cái lớn thì lấy cái nhỏ, cái nhỏ thì lấy cái lớn. Nếu tất cả các ngọn núi đều nhỏ, hãy chọn lấy cái lớn; nếu tất cả các ngọn núi đều lớn, hãy chọn lấy cái nhỏ. Những hình thế tham tạp, chủ khách đồng tình, là nơi không thể chôn cất được. "Tham hình tạp thế" có nghĩa là chân chính và việc làm không phân biệt rõ ràng; "chủ khách đồng tình" có nghĩa là không thể phân biệt giữa ta và ngươi. Nhánh đất muốn ẩn nấp trong lòng đất, gò đất muốn đứng vững trên mặt đất. Cái "ẩn" là ẩn nấp, cái "đứng" là cao vút. Đây là nói về sự khác biệt trong hình dáng và độ dài của nhánh đất và thành trì khi dừng lại. Nơi nhánh đất và thành trì dừng lại, bề mặt phẳng bằng như lòng bàn tay. Dù pháp tắc chôn cất nhánh đất và thành trì có khác nhau chăng nữa, nhưng nơi chúng dừng lại đều phẳng lặng như lòng bàn tay. Khẩu quyết về việc đặt trượng nói rằng: "Đoạn tục đoạn tục, khí nhận ở chỗ bằng; phất phục phất khởi, khí nhận ở chỗ bằng". Lý Thuần Phong nói: "Đến mà chưa thực dừng, hãy cắt lấy ở chỗ bằng; dừng mà chưa thực tụ, hãy lấy ở chỗ bằng". Cũng có người nói: "Đến mà nối tiếp, đọng lại từng lớp, chầm chậm mà lấy, phẳng bằng mà cắt", tất cả đều mang ý nghĩa phẳng lặng như lòng bàn tay. Vì vậy, chôn cất tại đỉnh của chi (nhánh đất bằng), chôn cất tại chân của lũng (gò núi dựng). Chôn ở phần thoải của chi là để làm chậm khí thế gấp; chôn ở chân của lũng là để dẫn thúc khí thế chậm. Câu nói trong *Cẩm Nang* rằng: "Chỗ chậm thì ngại gì đặt ngay đỉnh cao, lúc gấp thì không sợ chôn sâu vào bùn". Nhìn chi giống như chân bước, nhìn lũng giống như đầu rủ xuống. Cái gọi là "như đầu như chân", cũng chính là ý nghĩa đỉnh và chân núi, tức là muốn tìm sự ứng hợp hài hòa giữa đỉnh và chân. Hình dáng và khí vận không theo lẽ thường, khí thoát ra như bị đuổi chạy. Việc chôn cất nhánh đất và thành trì tùy theo hình thế, mỗi loại đều có độ đo nhất định; nếu không theo lẽ thường thì sẽ không hợp với độ đo ấy. Hoặc là chôn thành trì tại chỗ nghiêng của đầu núi, chôn nhánh đất tại chân của gò đất, thì khí sinh sẽ thoát tán, giống như đang chạy đuổi nhau. Việc chôn cất con người vốn đã khó rồi. Phân biệt giữa nhánh đất và gò đất khiến mắt hoa lên, tâm bị mê hoặc, sự khác biệt giữa họa phúc chỉ trong khoảnh khắc ngắn ngủi. Nhánh đất và thành trì vốn cũng dễ phân biệt, nhưng lại có những cái giống nhánh đất mà thực ra là thành trì, hay giống thành trì mà thực ra là nhánh đất. Có trường hợp nhánh đất đến mà gò đất dừng, hoặc gò đất đến mà nhánh đất dừng; hoặc gò đất biến thành nhánh đất rồi lại trở thành gò đất, nhánh đất biến thành gò đất rồi lại trở thành nhánh đất. Hoặc lấy nhánh đất làm bậc thềm và chôn cất trên đó là gò đất; lấy gò đất làm bậc thềm và chôn cất trên đó là nhánh đất. Lại có trường hợp bên trong là gò đất mà bên ngoài là nhánh đất, hoặc bên trong là nhánh đất mà bên ngoài là gò đất. Lại có nhánh đất mạnh gò đất yếu, nhánh đất gấp gò đất chậm, nhánh đất chậm gò đất bằng phẳng, nhánh đất cao vút gò đất ẩn nấp, nhánh đất đá gò đất đất, nhánh đất già gò đất non, nhánh đất lệch gò đất chính, nhánh đất toàn bộ gò đất một nửa, và cả những thứ không phải là nhánh đất cũng không phải là gò đất mà khó lòng phân biệt được nữa.
 
 Trong đó có những điều thuộc về lẽ thường và những điều thuộc về quyền biến; nếu không phải nhờ bậc minh sư chỉ bảo tận tình, thì mắt sẽ bị làm cho rối loạn, tâm trí sẽ bị mê hoặc, ai cũng không thể phân biệt được. Nếu dùng lẫn lộn các thế chân thành với thế đầu đuôi, hay áp dụng sai lệch nguyên tắc, tai họa sẽ lập tức ập đến. Nay những người đi chôn cất mộ phần lại không thể phân biệt rõ ràng giữa chân thành và đầu đuôi, làm sao có thể tránh khỏi sai lầm!
 
@@ -608,14 +596,14 @@ Sức khéo léo của đôi mắt có thể tìm ra chỗ toàn hảo và trán
 
 Ngoại khí là yếu tố giúp tụ tập nội khí, còn dòng nước vượt qua chính là cách để dừng lại long mạch. Ngoại khí tức là những dòng nước ngang qua; nội khí chính là khí của long mạch đến nơi. Đây chính là ý nghĩa của việc ngoại khí hiện hình ngang và nội khí dừng sinh. Khí thế ngàn thước, uốn lượn rồi dừng nghỉ, nếu bên ngoài không có gì để tụ tập bên trong, thì khí sẽ tản mát ra trong lòng đất. Kinh sách nói: "Huyệt không chứa được khí là nơi chôn cất làm thối rữa xương cốt". Nghìn thước nói về khí thế xa xôi; "uốn lượn" nghĩa là chuyển động quanh co mà thuận hòa; "dừng nghỉ" nghĩa là dừng lại, gãy khúc rồi kết tụ. Nếu âm dương không giao cảm, ranh giới hợp nhất không rõ ràng, phía sau không có dòng nước ngang để chặn đứng, thì sinh khí trong lòng đất sẽ tản mát và ấm áp nhưng không thể thu gom được, việc chôn cất lúc này chỉ đủ làm thối rữa xương cốt mà thôi. Hơi thở của trời đất nếu phát tán ra sẽ trở thành gió, gió chính là thứ dễ nhất làm bay tán sinh khí; do đó, nhất định phải nhờ vào sự che chở từ trước sau trái phải để bảo vệ khu vực huyệt mộ, như vậy mới có thể kết tụ được. Nếu cảnh quan tiền đường tuy đã có những Bố (núi nhỏ) uốn lượn nhập đầu, nhưng lại vì bên trái trống rỗng, bên phải thiếu hụt, phía trước rộng rãi và phía sau lõm xuống, thì sự kết tụ của đất sẽ bị gió cuốn trôi hết cả; lúc đó sinh khí không thể tích tụ, khí nhẹ nổi lên bay vút trên cao, khí nặng chìm xuống hội tụ ở dưới thấp. Việc chôn cất như vậy chẳng có lợi ích gì cho việc tồn vong, chỉ đủ làm thối rữa quan tài và gậy gộc mà thôi. Đất muốn mịn màng nhưng phải chắc chắn, ẩm ướt nhưng không được bóng loáng; cần cắt mỡ để lấy chất béo, chặt ngọc để lấy vẻ đẹp, chuẩn bị đầy đủ năm màu sắc. Đối với huyệt ở núi đá, đất cần có chất giống đá nhưng không hẳn là đá, mịn màng phong phú, chắc chắn và ẩm ướt (ẩm nhuận), vân văn như đã cắt mỡ. Đối với huyệt ở núi đất, đá cần có chất giống đất nhưng không hẳn là đất, giòn nhẹ tươi sáng, ánh sáng trong trẻo tinh khiết, thể chất như đã chặt ngọc. Năm ngũ khí lưu hành trong lòng đất: khí kim ngưng tụ thì màu trắng, khí mộc ngưng tụ thì màu xanh, khí hỏa ngưng tụ thì màu đỏ, khí thổ ngưng tụ thì màu vàng, đều là cát tường. Chỉ có nước đen thì hung hiểm. Ngũ hành lấy màu vàng làm màu của đất, nên cũng lấy màu thuần khiết là tốt. Lại cả đỏ và vàng xen lẫn nhau, tươi sáng thì càng đẹp; pha chút trắng cũng được; xanh thì không nên xuất hiện nhiều vì gần với màu đen. Nhánh cây bao bọc biến hóa ngàn vạn hình dạng, cao thấp sâu cạn khác biệt, mỗi nơi kết tụ đều có điểm riêng; huyệt sinh khí ngưng tụ, nuôi dưỡng tinh hoa mà trở thành năm màu sắc ấy, thì không có cái nào là hung hiểm cả. Nói đến năm màu sắc chỉ là nêu lên đại cương mà thôi.
 
-Đất núi, hang đá cũng có những loại quý giá như vàng, như ngọc; hoặc giống ngà voi, long não, san hô, hổ phách, mã não, xe khu, son sa, hoa tím phấn, thạch cao mịn, pha lê, mica, dư của vua Vũ, lương thực trong đá, trung hoàng, thạch anh tím... Và cả những loại đá có vân khóa, vân điều, điểm chấm lác đác đủ năm màu sắc, đều giòn mềm ấm Nhậm, tựa đá mà không hẳn là đá.
-Núi đá, hang đất cũng có những tên gọi như gan rồng, tủy phong, huyết hươu đỏ, mỡ cua, ngọc tán, giọt vàng, cắt sợi, lụa xanh, vàng liễu, nâu trà thu... Và cả những loại có vân lạ tầng hương như hoa văn, hoặc màu sắc khác biệt tươi sáng như thêu thùa, đều chắc chắn ánh sáng ẩm nhuận, tựa đất mà không hẳn là đất, đó chính là đã đắc được khí sinh.
+Đất núi, hang đá cũng có những loại quý giá như vàng, như ngọc; hoặc giống ngà voi, long não, san hô, hổ phách, mã não, xa cừ, chu sa, hoa tím phấn, thạch cao mịn, pha lê, vân mẫu, vũ dư lương, lương thực trong đá, trung hoàng, thạch anh tím và nhiều khoáng vật quý khác. Và cả những loại đá có vân khóa, vân điều, điểm chấm lác đác đủ năm màu sắc, đều giòn mềm ẩm nhuận, tựa đá mà không hẳn là đá.
+Núi đá, hang đất cũng có những tên gọi như gan rồng, tủy phong, huyết hươu đỏ, mỡ cua, ngọc tán, giọt vàng, cắt sợi, lụa xanh, vàng liễu, nâu trà thu cùng nhiều sắc vân kỳ lạ. Và cả những loại có vân lạ tầng hương như hoa văn, hoặc màu sắc khác biệt tươi sáng như thêu thùa, đều chắc chắn ánh sáng ẩm nhuận, tựa đất mà không hẳn là đất, đó chính là đã đắc được khí sinh.
 Nếu không thì không phải là chân Huyệt (lỗ, hang).
 Đến như các vật sống động thần kỳ dị thường, vốn đã từng nghe nói đến, nhưng cũng có những nơi có thể làm rò rỉ khí long, quả thực không thích hợp cho địa cát tường, người minh cao nên dùng mắt để soi xét.
-Cái thân cây khô tựa như hạt lúa tụ lại.
+Cái thân cây khô (khô như tụ túc):
 Đất không có mạch khí, trên chặt dưới rỗng.
-Đất cháy trắng, cát đen tía, khô ráo rời rạc, cào lên thì hạt lúa tụ lại.
-Ấm tựa thịt Quái.
+Đất cháy trắng, cát đen tía, khô ráo rời rạc, cào lên như hạt kê hạt lúa tụ lại.
+Ẩm nát tựa thịt thối:
 Trũng ấm mềm nhũn, cào lên như thịt thối, không chịu được dao.
 Nước suối sỏi đá.
 Khí đất hư phồng, da thịt không kín như rổ tre lọc, như túi tro, bên trong chứa nước khí ẩm, bên ngoài thấm nước mưa trời.
@@ -623,17 +611,17 @@ Khí đất hư phồng, da thịt không kín như rổ tre lọc, như túi tr
 Trên đây đều là hung, chôn ở đó thì sống chết không ích lợi, chỉ đủ làm thối xương hỏng quan tài mà thôi.
 Chôn cất lấy bên trái làm Thanh Long, bên phải làm Bạch Hổ, phía trước làm Chu Tước, phía sau làm Huyền Vũ.
 Đây nói về bốn thú tiền hậu tả hữu, đều là nói từ chỗ Huyệt (lỗ, hang).
-Huyền Vũ Truy đầu.
-"Chiều đầu" nói từ đỉnh chính phong dần trang bị binh giáp mà xuống, như muốn tiếp nhận việc chôn cất của người khác.
+Huyền Vũ thùy đầu (rủ đầu xuống).
+"Thùy đầu" nói từ đỉnh chính phong dần buông thế xuống êm ả, như muốn tiếp nhận việc an táng.
 Chỗ đặt Huyệt (lỗ, hang), nước đổ thành dòng thì gọi là lưu, đặt ngồi có thể an ổn, mới hợp với thế "chiều đầu". Nếu nước đổ ngay lập tức nghiêng đổ, chân đứng không vững, chính là đất dốc xả.
-Kinh *Thinh Hoa Tủy* nói: Người nằm trên núi rồng phương ở, nước đổ vào lòng đường Huyệt (lỗ, hang) tự an.
+Kinh *Thanh Hoa Tủy* nói: Người nằm trên núi rồng phương ở, nước đổ vào lòng đường huyệt tự an.
 Cũng là ý nghĩa của nó.
-Chu Tước Hương (bay lượn) vũ.
-Núi phía trước sừng sững đặc biệt, hoạt động Tuệ lệ, chào đón và có tình cảm.
-Thanh Long uốn lượn.
-Núi bên trái mềm mại sạch sẽ, trải bàn tay mà tình cảm Uyển ấm thuận. Nếu chống đối Cự cường, đột ngột không cứng nhắc, thì không gọi là "uốn lượn".
+Chu Tước tường vũ (bay lượn múa).
+Núi phía trước sừng sững đặc biệt, hoạt động tú lệ, chào đón và có tình cảm.
+Thanh Long uyển chuyển.
+Núi bên trái mềm mại sạch sẽ, trải bàn tay mà tình cảm uyển chuyển êm thuận. Nếu chống đối cự tuyệt, đột ngột cứng nhắc, thì không gọi là "uyển chuyển".
 Bạch Hổ thuần phục cúi đầu.
-"Thuần" nghĩa là tốt, như người ta nuôi chó, thuần phục mà không gây họa cắn chủ. "Cúi" nghĩa là cúi đầu Phục phục, nói về sự mềm thuận mà không có hung của ngồi xổm.
+"Thuần" nghĩa là hiền lành, như người ta nuôi chó, thuần phục mà không gây họa cắn chủ. "Phủ" nghĩa là cúi đầu phủ phục, nói về sự mềm thuận mà không có hung tướng ngồi xổm gầm gừ.
 
 Kinh Minh Đường có chép: "Rồng cuộn mình nằm mà không bị kinh động, đó là hình thái cát tường. Hổ giận dữ ngồi xổm nhìn xuống, ngẩng đầu không bằng phẳng, cơ hội tai họa đã ẩn chứa bên trong. Lại còn nói: 'Hổ cong vút, ánh sáng sạch sẽ như núi ngọc, góc nhọn vững chãi tựa như nằm yên, tròn trịa giống như vòng đeo tay; hổ sở hữu hình dáng này thì mới đạt được chân chính. Một nửa thấp một nửa hung, đầu cao đuôi ẩn, có khuyết hổng và lõm sâu, gãy eo đứt cầu, nếu hổ mang hình dạng này thì tai họa, thảm họa sẽ ập đến. Hình thế trái ngược với điều này, pháp luật của nó là phá vỡ cái chết. Bốn con thú đều có bản thể tự nhiên riêng biệt, trái với điều này thì không cát tường. Vì vậy, hổ ngồi xổm được gọi là 'ngậm xác'. Núi bên phải ngồi xổm, ngẩng đầu nhìn vào huyệt mộ, tựa như muốn ngậm và cắn nuốt xác trong nấm mồ. Rồng ngự được gọi là 'ghét sinh'. Hình núi bên trái ngồi xổm, không chịu quy phục, quay đầu nhìn xiên, tựa như mang tâm tình ghen ghét. Dân gian thường nói 'Rồng ngẩng cao, Hổ nằm thấp', đó cũng là sai lầm do truyền thống học tập. 'Ngẩng' nên sửa thành 'hạ xuống'; đại khái cả Rồng lẫn Hổ đều lấy sự thuần phục, cúi đầu nằm rạp làm cát tường. Huyền Vũ không buông thõng thì từ chối xác chủ. Núi chủ cao ngất, đầu không cúi phục, tựa như không chịu nhận việc chôn cất mà từ chối nó. Chu Tước không nhảy múa thì bay đi. Núi phía trước quay lưng vô tình, trên thẳng dưới xiên, nước thuận dòng chảy lượn vòng, không muốn quẩn quanh hướng về huyệt mộ, tựa như muốn bay vút và rời đi. Lấy chi làm Rồng Hổ, đến dừng dấu vết ở gò đồi, cần phải tựa như khuỷu tay cánh tay, gọi là vòng ôm. Điều này nói về vùng đất bằng phẳng rộng lớn, bên trái bên phải không có núi để làm Rồng Hổ, chỉ có ruộng cao uốn lượn kẹp lại, vì vậy cần tìm kiếm sự đến của gò đồi, theo dấu vết đất trong những chỗ âm ỉ và rầm rộ, điều quan trọng nhất là phải rộng rãi, tựa như khuỷu tay cánh tay của người, thịt ở cổ tay mang tình cảm, Minh Đường phẳng trù tự thành ranh giới bao quanh, một con Rồng một con Hổ, nhìn qua thì tròn đầy. Nói hình dáng của nó giống như bước chân, xoay chuyển tự nhiên, tụ tập vòng ôm và mềm mại. Lấy nước làm Chu Tước, sự suy thịnh liên hệ đến hình thế ứng nghiệm, kỵ dòng chảy mạnh mẽ xối xả, gọi là 'thở than khóc'. Nước ở Minh Đường, vì vị trí của nó ở phía trước, nên cũng được gọi là Chu Tước; nếu là ao hồ vực sâu thì lấy sự trong trẻo tinh khiết làm điều đáng mừng, sông ngòi suối khe thì lấy sự uốn lượn huyền ảo làm mang tình cảm. Nếu là nước sắc bén cắt ngang, dòng chảy mạnh mẽ khiến người thở than khóc, thì đó là hung hiểm. Từ đó mà xem xét, tuy việc sử dụng nước khác nhau, nhưng mối quan hệ đến cái đẹp xấu của hình thế thì vẫn như một. Có hình dạng này thì có ứng nghiệm này, vì vậy sự suy thịnh của con cháu cũng theo lý lẽ tương cảm mà biến đổi. Lại còn một loại âm thanh ầm ĩ như tiếng trống đánh, nếu được thì lại là cát tường, và không phải so sánh với dòng chảy mạnh mẽ khiến người thở than khóc."
 
@@ -641,33 +629,33 @@ Kinh Minh Đường có chép: "Rồng cuộn mình nằm mà không bị kinh �
 
 <!-- page 9 -->
 
-# Cúng Thư Ngoại (3): Khí Sinh, Thủy Vận và Pháp Lý Phong Thủy
+# Táng Thư · Ngoại Thiên (Phần 3): Khí Sinh, Thủy Vận và Pháp Lý Địa Lý
 
 **Khí sinh khởi nguồn từ khí sống.** Khí là mẹ của nước; có khí thì mới có nước. Truy nguyên khởi thủy, sự lưu chuyển của dòng nước thực chất chính là tác dụng của khí sống. Khí sống thăng lên hóa thành mây, giáng xuống hóa thành mưa; thần diệu của núi sông vận hành biến hóa, thế cục tuần hoàn như vòng tròn, không bao giờ dứt. Vì vậy, núi và nước phải tương hỗ thể dụng, không thể tách rời dù chỉ một chút.
 
-**Phân phái khi chưa thịnh, tụ hội khi đại vượng.** "Phân" là sự chia tách của dòng nước; "Tụ" là sự hợp lưu của dòng nước. Dòng nước chảy ban đầu phân ra thành giọt treo, khởi đầu từ một đường nét vi tế, đó là lúc nước chưa thịnh. Khi dòng nhỏ hợp vào dòng lớn, dần dần đi xa và ngày càng nhiều, cho đến khi hội tụ thành tổng lưu, đó là lúc nước đại vượng. Đại khái, sự hội tụ của nước bắt nguồn từ nơi núi dừng; khởi điểm của núi chính là khởi nguồn của nước. Biết được chỗ nước đại hội thì biết được chỗ núi đại tận. Suy luận khởi thủy, truy cứu kết thúc, tách rời chỗ phân, hợp nhất chỗ tụ, đặt trong tâm nhãn và nội tạng, tổng hợp mà suy nghĩ, thì lớn nhỏ đều không thể thoát khỏi, địa lý có thể xuyên suốt và thấu hiểu hết thảy. Nếu như sách *Thượng Thư - Ký Châu* chép về chín châu, đại yếu của nó nằm ở bốn chữ "theo núi khơi sông", ví dụ như dẫn nước, dẫn Hà, dẫn Dương... đều là lúc nước chưa thịnh; còn như "vào Giang", "vào Hà", "vào biển" thì đều là lúc nước đại vượng. Xét theo đại thế, núi sông khởi từ phương Tây Bắc, từ một mà sinh ra vạn; nước tụ ở phương Đông Nam, hợp vạn mà quy về nhất. *Ký Châu* nêu lên những điều lớn lao của thiên hạ, bắt đầu từ gần mà kết thúc ở xa, từ một dặm đến mười dặm, từ mười dặm đến nơi chân người có thể bước tới; suy luận đầu cuối của sách, truy cứu sự phân hợp của nước, đó là thành ra một bản *Ký Châu* nhỏ.
+**Phân phái khi chưa thịnh, tụ hội khi đại vượng.** "Phân" là sự chia tách của dòng nước; "Tụ" là sự hợp lưu của dòng nước. Dòng nước chảy ban đầu phân ra thành giọt treo, khởi đầu từ một đường nét vi tế, đó là lúc nước chưa thịnh. Khi dòng nhỏ hợp vào dòng lớn, dần dần đi xa và ngày càng nhiều, cho đến khi hội tụ thành tổng lưu, đó là lúc nước đại vượng. Đại khái, sự hội tụ của nước bắt nguồn từ nơi núi dừng; khởi điểm của núi chính là khởi nguồn của nước. Biết được chỗ nước đại hội thì biết được chỗ núi đại tận. Suy luận khởi thủy, truy cứu kết thúc, tách rời chỗ phân, hợp nhất chỗ tụ, đặt trong tâm nhãn và nội tạng, tổng hợp mà suy nghĩ, thì lớn nhỏ đều không thể thoát khỏi, địa lý có thể xuyên suốt và thấu hiểu hết thảy. Nếu như sách *Thượng Thư - Ký Châu* chép về chín châu, đại yếu của nó nằm ở bốn chữ "theo núi khơi sông", ví dụ như dẫn nước, dẫn Hà, dẫn Dương đều là lúc nước chưa thịnh; còn như "vào Giang", "vào Hà", "vào biển" thì đều là lúc nước đại vượng. Xét theo đại thế, núi sông khởi từ phương Tây Bắc, từ một mà sinh ra vạn; nước tụ ở phương Đông Nam, hợp vạn mà quy về nhất. *Ký Châu* nêu lên những điều lớn lao của thiên hạ, bắt đầu từ gần mà kết thúc ở xa, từ một dặm đến mười dặm, từ mười dặm đến nơi chân người có thể bước tới; suy luận đầu cuối của sách, truy cứu sự phân hợp của nước, đó là thành ra một bản *Ký Châu* nhỏ.
 
-**Hồ Đức Trạch tương suy, lưu chuyển theo quy luật sinh diệt.** "Hồ" gọi là nơi nước đọng lại. Chú giải bài *Thi Kinh - Bì Trạch Chi Bê* nói: "Nơi nước tích tụ". Nước đã cảng chứa, sâu thẳm và dừng lại thì thế lực đã dừng, nên gọi là suy. "Lưu chuyển theo quy luật sinh diệt" nghĩa là nước đầy chỗ rồi mới tiến lên, thì nơi nó dừng lại đã lâu; tràn ra thành dư ba, nên gọi là Tiết (sinh rồi tiêu dần).
+**Hồ Trạch tương suy, lưu chuyển theo quy luật sinh diệt.** "Hồ" gọi là nơi nước đọng lại. Chú giải bài *Thi Kinh - Bỉ Trạch Chi Bì* nói: "Nơi nước tích tụ". Nước đã chứa giữ, sâu thẳm và dừng lại thì thế lực đã lắng, nên gọi là suy. "Lưu chuyển theo quy luật sinh diệt" nghĩa là nước đầy chỗ rồi mới tiến lên, thì nơi nó dừng lại đã lâu; tràn ra thành dư ba, nên gọi là tiết.
 
-**Hoàn lưu không dứt.** Khí vận của núi đi theo nước mà hành động. Mọi lúc gặp hình thế cát hung, dù xa hay gần đều không gì không cảm ứng tương tức. Tuy nhiên, dòng nước chảy không muốn bay xiên hay thẳng tắp vô tình, cũng không phản lưng vô tình; phải được nhiều cát (núi nhỏ)Tiết Tiết (cành nhánh nối tiếp nhau) chặn lại theo huyền cơ, uốn khúc có tình, để thành nên vận hóa không dứt.
+**Hoàn lưu không dứt.** Khí vận của núi đi theo nước mà hành động. Mọi lúc gặp hình thế cát hung, dù xa hay gần đều không gì không cảm ứng tương tức. Tuy nhiên, dòng nước chảy không muốn bay xiên hay thẳng tắp vô tình, cũng không phản lưng vô tình; phải được nhiều gò cát từng lớp chặn lại theo huyền cơ, uốn khúc có tình, để thành nên vận hóa không dứt.
 
-**Pháp luật mỗi khi gấp khúc thì ứ đọng rồi mới hội tụ.** Câu này nói về thế lực nước đi, mỗi chỗ gấp khúc đều phải có nơi ứ đọng, nhưng cũng không nhất thiết phải ngay trước huyệt; chỉ cần có một dòng nước thì cũng có thể gọi là du ngoạn. Người giỏi trong việc tác dụng, trước huyệt phương vị nguyên thần thẳng dài, pháp luật lấy nước ở đầu rãnh huyệt mà luận về chỗ ứ đọng hội tụ; mỗi chỗ gấp khúc làm thành cái đấu (ống dẫn), vừa ứ đọng rồi mới đi, có thể cứu vãn tai họa ban đầu không có, đây cũng là thần công đoạt được của diệu pháp.
+**Pháp luật mỗi khi gấp khúc thì ứ đọng rồi mới hội tụ.** Câu này nói về thế lực nước đi, mỗi chỗ gấp khúc đều phải có nơi ứ đọng, nhưng cũng không nhất thiết phải ngay trước huyệt; chỉ cần có một dòng nước thì cũng có thể gọi là du ngoạn. Người giỏi trong việc tác dụng, trước huyệt phương vị nguyên thần thẳng dài, phép xem lấy nước ở đầu rãnh huyệt mà luận về chỗ ứ đọng hội tụ; mỗi chỗ gấp khúc làm thành cái đấu (ống dẫn), vừa ứ đọng rồi mới đi, có thể cứu vãn tai họa ban đầu không có, đây cũng là thần công đoạt được của diệu pháp.
 
 **Dòng nước mênh mông du dương, quay nhìn tôi muốn lưu lại.** Câu này nói về thế lực nước đi, du dương quyến luyến, có tình cảm không nỡ rời bỏ, quay nhìn tôi mà muốn ở lại.
 
 **Nó đến không thấy nguồn, nó đi không thấy dòng.** Nguồn sâu thì dòng dài, không biết nơi nó đến; cát chặn cục diện dày đặc, không thấy nơi nó đi.
 
-Kinh nói: "Núi đến nước hồi, quý thọ và tài." Núi đến là nhiều núi Tán (gộp lại) tập; nước hồi là quần lưu Hoàn hội. Đây là huyệt của phú quý thọ khảo.
+Kinh nói: "Núi đến nước hồi, quý thọ và tài." Núi đến là nhiều núi tán tập; nước hồi là quần lưu hoàn hội. Đây là huyệt của phú quý thọ khảo.
 
-"Núi tù nước chảy, bắt vua diệt họ." Núi tù nghĩa là minh đường bị bức bách không rộng rãi; nước chảy nghĩa là phương vị nguyên thần thẳng tắp không thu thập được sợi nhỏ. Sinh vượng liên hệ với hình ứng; pháp lý địa lý không ngoài việc núi nước hướng lưng là Yếu Kính (quan trọng, cốt yếu) (quan trọng), hướng thì cát, lưng thì hung. Vì vậy, phương vị ngồi có pháp luật, phải lấy nơi ứng chiếu mà tìm; đường thủy có pháp luật, phải cầu nơi gấp khúc; những điều khác đều không hưng khởi gì cả.
+"Núi tù nước chảy, bắt vua diệt họ." Núi tù nghĩa là minh đường bị bức bách không rộng rãi; nước chảy nghĩa là phương vị nguyên thần thẳng tắp không thu thập được sợi nhỏ. Sinh vượng liên hệ với hình ứng; pháp lý địa lý không ngoài việc núi nước yếu lĩnh cốt lõi; hướng thì cát, lưng thì hung. Vì vậy, phương vị ngồi có pháp luật, phải lấy nơi ứng chiếu mà tìm; đường thủy có pháp luật, phải cầu nơi gấp khúc; những điều khác đều không hưng khởi gì cả.
 
 ---
 
 <!-- page 10 -->
 
-### Phương Pháp Đoán Núi (Trích Khâm Định Hiệp Kỷ Biện Phương Thư)
+# Táng Thư · Tạp Thiên: Phép Đoán Sơn Thế & Hình Cục
 
-Phương pháp đoán núi lấy thế làm khó nhất, hình đứng thứ hai, phương lại đứng thứ ba. Một ngàn thước gọi là thế, một trăm thước gọi là hình; thế nói đến sự rộng lớn xa xôi, hình nói đến sự thấp gần. Tuy nhiên, nếu có đại sơn đại thế, đại tự đại hình thì phải quy mô to lớn, nâng cao tầm mắt để quan sát, sau đó mới có thể tìm kiếm được. Thế có ẩn hữu hiện, hoặc đi theo thế núi từ phía đông mà kết thành hình ở phía tây, hoặc từ bên trái đến huyệt, từ bên phải ra thế. Lại còn có huyệt giả dối, cũng có những chỗ hoa giả, đây chính là lý do khiến nó trở nên khó nhất. Thứ đến không bằng hình. Có những nơi rộng vài dặm tạo thành một hình, đó là loại hình lớn; cũng có những nơi chỉ kết cục trong phạm vi bản đồ thành dạng ong nhả mật, ếch nhái, tôm cua... đó là loại hình nhỏ. Ngỗng và phượng giống nhau, sư tử và hổ tương tự; nếu hình không chân thực thì huyệt còn dựa vào cái gì? Do vậy, hình cũng là điều khó. Thứ đến không bằng phương. Phương là nói về phương vị, tức là nói núi nào đến hợp với tọa hướng nào, v.v., như thế này. Thế như vạn ngựa từ trời mà xuống, việc chôn cất ấy sẽ ra vua. Đoạn dưới đây nói về đại lược của long khách giáng thế, có thể tổng Quát (bao gồm) được độ thành của tất cả các ngọn núi trên thiên hạ; nếu muốn liệt kê từng loại một thì ngược lại sẽ không bao quát hết. Việc chôn cất ra vua là nói đến sự quý hiển, không nên gò bó vào đó. Thế như sóng lớn cuồn cuộn, trùng điệp nhiều dãy núi làm thành phòng tuyến, việc chôn cất ấy sẽ ra ngàn xe ngựa. Các đỉnh núi và thung lũng tầng tầng lớp lớp, tựa như hồng ba đại lãng Bôn Dộng mà đến, ắt sẽ xuất hiện quý hiển của ngàn xe ngựa. Thế như long giáng, nước vòng mây theo, chức tước lộc bổng tam công. Tinh vân trụ đỡ thiên hà, bước xuống miệng ngậm, tựa như long đang giáng lâm. Đến nơi nghỉ ngơi, núi tựa như mây ôm ấp, nước tựa như dải lụa bay phất, làm sao không thể quý hiển! Thế như nhà nhiều tầng, cỏ tươi cây lớn, mở phủ lập quốc. Long chân khí thế hùng hồn, tầng tầng lớp lớp, tựa như nhà người ta nhiều tầng nhiều lớp chồng lên nhau, bởi vậy mới gọi là quý. Thế như rắn giật mình, uốn lượn chậm rãi nghiêng ngả, dẫn đến diệt vong gia tộc nước nhà. Chạy ngang chui dọc, đường đi thu co không thông thoáng, cứng nhắc không biết uốn éo, nên người chôn cất ấy sẽ khiến gia đình tiêu vong, quốc gia bị diệt. Thế như mâu giáo, tử vong binh lính do hình thế gây ra. Mũi nhọn sắc bén như lá mâu, thẳng cứng như cán súng, nên con cháu thường chết vì hung hãn bất đắc kỳ tử. Thế như dòng nước chảy, người sống đều thành quỷ. Chảy xuôi tuôn thẳng, không có tình cảm ngăn cấm, đây là long du vãng; người chôn cất ấy chủ nhân ít tuổi chết sớm, khách chết nhiều. Hình tựa lưng tựa, có thành trong lòng núi, pháp tắc chôn tại chỗ dừng lại, vương hầu trỗi dậy. Nơi sắp kết huyệt, âm ở sau dương ở trước, phía trước gần gũi phía sau dựa vào, đây là đại tình tổng quát của việc lập huyệt. Hình tựa Ngự bình, vách đứng dốc Cấp (khẩn cấp), không thể chọn huyệt, pháp tắc phải ở trên mặt bằng, cần long quý triều chân thì mới có thể nói không gọi là hình lưng tựa, nhưng cũng đã đạt đến mức quý hiển như vậy. Hình tựa tổ chim yến, pháp tắc chôn tại chỗ cong, được ban đất chia cỏ. Tổ chim yến nhiều ở giữa sườn núi, long hổ bao bọc, tự nhiên thành cục diện, vào huyệt không thấy đơn độc lộ liễu, bởi vậy mới gọi là quý. Hình tựa lũy nghiêng, hậu giang từ xa đến, tiền ứng uốn cong quay lại, chín gai ba hòe.
+Phương pháp đoán núi lấy thế làm khó nhất, hình đứng thứ hai, phương lại đứng thứ ba. Một ngàn thước gọi là thế, một trăm thước gọi là hình; thế nói đến sự rộng lớn xa xôi, hình nói đến sự thấp gần. Tuy nhiên, nếu có đại sơn đại thế, đại tự đại hình thì phải quy mô to lớn, nâng cao tầm mắt để quan sát, sau đó mới có thể tìm kiếm được. Thế có ẩn có hiện, hoặc đi theo thế núi từ phía đông mà kết thành hình ở phía tây, hoặc từ bên trái đến huyệt, từ bên phải ra thế. Lại còn có huyệt giả dối, cũng có những chỗ hoa giả, đây chính là lý do khiến nó trở nên khó nhất. Thứ đến không bằng hình. Có những nơi rộng vài dặm tạo thành một hình, đó là loại hình lớn; cũng có những nơi chỉ kết cục trong phạm vi bản đồ thành dạng ong nhả mật, ếch nhái, tôm cua, v.v.; đó là loại hình nhỏ. Ngỗng và phượng giống nhau, sư tử và hổ tương tự; nếu hình không chân thực thì huyệt còn dựa vào cái gì? Do vậy, hình cũng là điều khó. Thứ đến không bằng phương. Phương là nói về phương vị, tức là nói núi nào đến hợp với tọa hướng nào, v.v. Thế như vạn ngựa từ trời mà xuống, việc chôn cất ấy sẽ ra vua. Đoạn dưới đây nói về đại lược của long khách giáng thế, có thể tổng quát được độ thành của tất cả các ngọn núi trên thiên hạ; nếu muốn liệt kê từng loại một thì ngược lại sẽ không bao quát hết. Việc chôn cất ra vua là nói đến sự quý hiển, không nên gò bó vào đó. Thế như sóng lớn cuồn cuộn, trùng điệp nhiều dãy núi làm thành phòng tuyến, việc chôn cất ấy sẽ ra ngàn xe ngựa. Các đỉnh núi và thung lũng tầng tầng lớp lớp, tựa như hồng ba đại lãng bôn động mà đến, ắt sẽ xuất hiện quý hiển của ngàn xe ngựa. Thế như long giáng, nước vòng mây theo, chức tước lộc bổng tam công. Tinh vân trụ đỡ thiên hà, bước xuống miệng ngậm, tựa như long đang giáng lâm. Đến nơi nghỉ ngơi, núi tựa như mây ôm ấp, nước tựa như dải lụa bay phất, làm sao không thể quý hiển! Thế như nhà nhiều tầng, cỏ tươi cây lớn, mở phủ lập quốc. Long chân khí thế hùng hồn, tầng tầng lớp lớp, tựa như nhà người ta nhiều tầng nhiều lớp chồng lên nhau, bởi vậy mới gọi là quý. Thế như rắn giật mình, uốn lượn chậm rãi nghiêng ngả, dẫn đến diệt vong gia tộc nước nhà. Chạy ngang chui dọc, đường đi thu co không thông thoáng, cứng nhắc không biết uốn éo, nên người chôn cất ấy sẽ khiến gia đình tiêu vong, quốc gia bị diệt. Thế như mâu giáo, tử vong binh lính do hình thế gây ra. Mũi nhọn sắc bén như lá mâu, thẳng cứng như cán súng, nên con cháu thường chết vì hung hãn bất đắc kỳ tử. Thế như dòng nước chảy, người sống đều thành quỷ. Chảy xuôi tuôn thẳng, không có tình cảm ngăn cấm, đây là long du vãng; người chôn cất ấy chủ nhân ít tuổi chết sớm, khách chết nhiều. Hình tựa lưng tựa, có thành trong lòng núi, pháp tắc chôn tại chỗ dừng lại, vương hầu trỗi dậy. Nơi sắp kết huyệt, âm ở sau dương ở trước, phía trước gần gũi phía sau dựa vào, đây là đại tình tổng quát của việc lập huyệt. Hình tựa Ngự bình, vách đứng dốc gắt, không thể chọn huyệt, pháp tắc phải ở trên mặt bằng, cần long quý triều chân thì mới có thể nói tuy không ở ngay hình bình phong mà vẫn đạt đến mức quý hiển như vậy. Hình tựa tổ chim yến, pháp tắc chôn tại chỗ cong, được ban đất chia cỏ. Tổ chim yến nhiều ở giữa sườn núi, long hổ bao bọc, tự nhiên thành cục diện, vào huyệt không thấy đơn độc lộ liễu, bởi vậy mới gọi là quý. Hình tựa lũy nghiêng, hậu giang từ xa đến, tiền ứng uốn cong quay lại, chín gai ba hòe.
 
 ### Phần 1: Hình thế mộ phần và ứng dụng phong thủy
 
@@ -762,19 +750,19 @@ nếu thế xấu mà hình tốt, thì họa tai không đợi đến cuối ng
 Đây là nói rõ sự ứng nghiệm diễn ra rất nhanh chóng.
 
 Kinh chép: "Đất có bốn thế, khí từ tám phương."
-Tý, Thân, Tỵ, Hợi là bốn thế;
-Chấn, Ly, Càn, Đoài, Khôn, Càn, Đam, Tốn là tám phương.
-Nếu chỉ nói đất có bốn thế thì chỉ có Chu Tước, Huyền Vũ, Long Xích, Bạch Hổ mà thôi; khí từ tám phương thì chỉ có Tứ Chính và Tứ Nguyệt mà thôi.
-Hai câu trên được chứng minh bằng thuyết về Tý, Thân, Tỵ, Hợi, Chấn, Ly, Càn, Đoài, Khôn, Càn, Đam, Tốn, thì phải giải thích theo phương vị.
-Bốn thế là bốn trường sinh, ví như hỏa sinh tại Dần, thủy sinh tại Thân, kim mộc sinh tại Tỵ và Hợi chính là vậy; tám phương là tám thế, phía Đông là Chấn và Đam, phía Nam là Tốn và Ly, phía Tây là Khôn và Đoài, phía Bắc là Càn và Càn.
+Dần, Thân, Tỵ, Hợi là bốn thế;
+Chấn, Ly, Khảm, Đoài, Càn, Khôn, Cấn, Tốn là tám phương.
+Nếu chỉ nói đất có bốn thế thì chỉ có Chu Tước, Huyền Vũ, Thanh Long, Bạch Hổ mà thôi; khí từ tám phương thì chỉ có Tứ Chính và Tứ Ngung mà thôi.
+Hai câu trên được chứng minh bằng thuyết về Dần, Thân, Tỵ, Hợi cùng Chấn, Ly, Khảm, Đoài, Càn, Khôn, Cấn, Tốn thì phải giải thích theo phương vị.
+Bốn thế là bốn Trường Sinh (như Hỏa sinh tại Dần, Thủy sinh tại Thân, Kim Mộc sinh tại Tỵ và Hợi); tám phương là tám thế (phía Đông là Chấn và Cấn, phía Nam là Tốn và Ly, phía Tây là Khôn và Đoài, phía Bắc là Càn và Khảm).
 Còn có thuyết về Lục Tú Lục Quý, phân kim ba mươi long cát và mười sáu long quý, tất cả đều bắt nguồn từ đây, chính là chỗ khởi nguyên của tinh thế.
 
 ---
 
 <!-- page 11 -->
 
-Vì vậy, những ngọn núi có bốn thế cục sẽ sinh ra long mạch ở tám phương; long mạch của bốn thế đi lại, khí sinh của tám phương lan tỏa, chỉ cần tìm được một chỗ an táng hợp lý thì sẽ mang đến phước lành, vinh quang và quý hiển. Bốn thế là những vùng đất chứa đựng khí sinh theo ngũ hành mà Cẩn Thạch Bích đã đề cập; tám phương chính là tám thế cục khác nhau. Tám long mạch không thể tự sinh ra được, mà cần phải dựa vào những vùng đất có khí sinh của ngũ hành tại các giờ Tý, Thân, Tỵ, Hợi mới có thể phát triển và lan tỏa. Ý nghĩa lớn nhất bắt đầu từ vị trí Hợi, đó chính là vùng đất có khí sinh; hoặc đi qua trên vị trí Hợi cũng được, phần còn lại có thể suy luận tương tự. Tuy nhiên, khái niệm về khí sinh ở đây khác với những gì được nói trong các bài Nội và Ngoại. Dùng thước đất để đo đạc phương vị, dùng thước ngọc để đo lường khoảng cách xa gần. Thước đất nhằm phân định phương chính và vị trí đúng đắn, chế độ của nó xuất hiện trong *Lễ Ký Chu*; thước ngọc nhằm đo lường dấu vết xa gần, con số của nó bắt nguồn từ âm thanh của ống nhạc Hoàng Chung. Hiện nay, các quan lại thường dùng chế độ này để đo bóng mặt trời nhằm xác định thời gian. Những người an táng theo phương Càn thì thế cục phải muốn có sự nhấp nhô dài rộng, hình dáng phải rộng dày và vuông vức; những người an táng theo phương Khôn thì thế cục phải muốn nối liền với các sao tốt mà không bị nghiêng ngả, hình dáng phải rộng dày và dài phẳng; những người an táng theo phương Đam thì thế cục phải muốn uốn lượn thuận hòa, hình dáng phải cao đứng và hùng vĩ; những người an táng theo phương Tốn thì thế cục phải muốn hiểm trở và thanh tú, hình dáng phải nhọn và hùng mạnh; những người an táng theo phương Chấn thì thế cục phải muốn chậm rãi và vươn lên, hình dáng phải sừng sững và cao lớn; những người an táng theo phương Ly thì thế cục phải muốn phóng khoáng và tận cùng, hình dáng phải vươn lên và tôn nghiêm; những người an táng theo phương Đoài thì thế cục phải muốn như từ trời giáng xuống và dốc thoải, hình dáng phải vuông rộng và bằng phẳng; những người an táng theo phương Khảm thì thế cục phải muốn khúc khuỷu và dài, hình dáng phải thanh tú thẳng đứng và ngẩng cao. Đoạn văn này nói về các ngọn núi ở tám phân vị, tất cả đều phải phù hợp với những thế cục và hình dạng như vậy thì mới là cát tường. Thế nhưng, dòng chảy của sông núi trên khắp thiên hạ biến hóa khôn lường, làm sao có thể có một lý lẽ cố định? Sao lại không muốn nhấp nhô dài rộng, rộng dày vuông vức, chỉ riêng ngọn núi Càn cũng phải như thế ư? Đoạn này chỉ nói đến ý nghĩa tổng quát mà thôi. Vì vậy, thế cục và hình dáng là yếu tố hàng đầu, còn phương vị đứng thứ hai. Nếu nhất thiết phải như vậy thì khác gì với việc khắc dấu trên thuyền để tìm kiếm gươm mất! Lưu giữ lại để chờ đợi tham khảo. Về phần mộ có ba điều cát tường, chôn cất thẳng là sáu điều hung hắc; ánh sáng trời chiếu xuống, đức đất gánh lên phía trước. Ánh sáng trời và đức đất hiện ra ở phía trước. Thần tàng hợp với ngày sóc, thần đón quỷ tránh, đó là một điều cát tường. Thần là thần tốt; quỷ là hung sát. Sóc chỉ cho ngày mùng một của tháng hoặc năm. Câu này nói về việc thần tàng phải phù hợp với các ngày sóc tốt. Thần đón quỷ tránh tức là chọn được năm tháng tốt lành. Âm dương xung hợp, ngũ thổ tứ bị, đó là hai điều cát tường. Sự khéo léo của đôi mắt và công cụ của thợ, tìm chỗ toàn vẹn tránh chỗ khuyết thiếu, nâng cao đất thấp và hạ thấp đất cao, đó là ba điều cát tường. Giải thích chi tiết đã thấy ở phần trước. Âm dương sai lệch là một hung họa, sự không hòa hợp giữa năm tháng là hai hung họa. Câu này nói về việc ngày chôn cất không được thông lợi theo phương hướng và năm tháng. Lực nhỏ mà mưu đồ lớn là ba hung họa.
+Vì vậy, những ngọn núi có bốn thế cục sẽ sinh ra long mạch ở tám phương; long mạch của bốn thế đi lại, khí sinh của tám phương lan tỏa, chỉ cần tìm được một chỗ an táng hợp lý thì sẽ mang đến phước lành, vinh quang và quý hiển. Bốn thế là những vùng đất chứa đựng khí sinh theo Ngũ Hành mà Trần Thạch Bích đã đề cập; tám phương chính là tám thế cục khác nhau. Tám long mạch không thể tự sinh ra được, mà cần phải dựa vào những vùng đất có khí sinh của Ngũ Hành tại các phương Dần, Thân, Tỵ, Hợi mới có thể phát triển và lan tỏa. Ý nghĩa lớn nhất bắt đầu từ vị trí Hợi, đó chính là vùng đất có khí sinh; hoặc đi qua trên vị trí Hợi cũng được, phần còn lại có thể suy luận tương tự. Tuy nhiên, khái niệm về khí sinh ở đây khác với những gì được nói trong các bài Nội Thiên và Ngoại Thiên. Dùng thước Thổ Khuê để đo đạc phương vị, dùng thước Ngọc Xích để đo lường khoảng cách xa gần. Thước Thổ Khuê nhằm phân định phương chính và vị trí đúng đắn, chế độ của nó xuất hiện trong *Chu Lễ*; thước Ngọc Xích nhằm đo lường dấu vết xa gần, con số của nó bắt nguồn từ âm luật Hoàng Chung. Hiện nay, các quan lại thường dùng chế độ này để đo bóng mặt trời nhằm xác định thời tiết. Những người an táng theo phương Càn thì thế cục muốn có sự nhấp nhô dài rộng, hình dáng phải rộng dày và vuông vức; theo phương Khôn thì thế cục muốn nối liền các sao tốt mà không nghiêng ngả, hình dáng rộng dày dài phẳng; theo phương Cấn thì thế cục muốn uốn lượn thuận hòa, hình dáng cao vút và hùng vĩ; theo phương Tốn thì thế cục muốn hiểm trở thanh tú, hình dáng nhọn và hùng mạnh; theo phương Chấn thì thế cục muốn chậm rãi vươn lên, hình dáng sừng sững cao lớn; theo phương Ly thì thế cục muốn rong ruổi tới tận cùng, hình dáng vươn lên tôn nghiêm; theo phương Đoài thì thế cục muốn như từ trời giáng xuống dốc thoải, hình dáng vuông rộng bằng phẳng; theo phương Khảm thì thế cục muốn khúc khuỷu dài rộng, hình dáng thanh tú thẳng đứng và ngẩng cao. Phần luận này nói về các ngọn núi ở tám phương vị, tất cả đều phải phù hợp với những thế cục và hình dạng như vậy thì mới là cát tường. Thế nhưng, dòng chảy của sông núi trên khắp thiên hạ biến hóa khôn lường, làm sao có thể có một lý lẽ cố định? Sao lại không muốn nhấp nhô dài rộng, rộng dày vuông vức, chỉ riêng ngọn núi Càn cũng phải như thế ư? Đoạn này chỉ nói đến ý nghĩa tổng quát mà thôi. Vì vậy, thế cục và hình dáng là yếu tố hàng đầu, còn phương vị đứng thứ hai. Nếu nhất thiết phải như vậy thì khác gì với việc khắc dấu trên thuyền để tìm kiếm gươm mất! Lưu giữ lại để chờ đợi tham khảo. Về phần mộ có ba điều cát tường, chôn cất thật có sáu điều hung hại; ánh sáng trời chiếu xuống, đức đất gánh lên phía trước. Ánh sáng trời và đức đất hiện ra ở phía trước. Thần tàng hợp với ngày sóc, thần đón quỷ tránh, đó là một điều cát tường. Thần là cát thần; quỷ là hung sát. Sóc chỉ năm tháng ngày giờ tốt; câu này nói về việc tàng thần hợp với ngày sóc cát lành, thần đón quỷ tránh tức là chọn được năm tháng tốt lành. Âm dương xung hợp, ngũ thổ tứ bị, đó là hai điều cát tường. Sự khéo léo của đôi mắt và công cụ của thợ, tìm chỗ toàn vẹn tránh chỗ khuyết thiếu, nâng cao đất thấp và hạ thấp đất cao, đó là ba điều cát tường. Giải thích chi tiết đã thấy ở phần trước. Âm dương sai lệch là một hung họa, sự không hòa hợp giữa năm tháng là hai hung họa. Câu này nói về việc ngày chôn cất không được thông lợi theo phương hướng và năm tháng. Lực nhỏ mà mưu đồ lớn là ba hung họa.
 
-Người sống phúc lực mỏng manh mà lại muốn mưu cầu đất của vua chúa, đó là không đo lường sức lực và đức độ. Tuy nhiên, điều này cũng không nên cứng nhắc chấp thủ. Dựa vào phúc phận hiện có mà cậy thế lực làm bốn hung tinh; dựa vào phúc lộc đang thấy và thế cục đương thời, những gia đình giàu sang tự cho rằng sẽ mãi như hôm nay, mà không suy xét sâu xa về việc cha mẹ qua đời, không nghĩ ra hết sức tìm đất thích hợp để an nghỉ, chỉ lười biếng chờ đợi biến đổi của vận mệnh, đúng như lời Trình Tử nói: "Chỉ muốn che mắt mình đi không thấy", lại cho rằng đạo lý âm dương là vô Túc giá trị, há có thể kể xiết được sao! Sử ký nhà Ngụy chép: Quản Lặc gặp mộ của Chinh Đông Tướng quân Mâu Khâu Kiệm, thở dài nói: "Sơn tùng tuy tươi tốt nhưng không có hình thế nào để văn minh; bia thông tuy đẹp nhưng không có hậu nhân để giữ gìn; Huyền Vũ cúi đầu, Long Khổng không chân, Bạch Hổ cắn xác, Chu Tước than khóc, bốn hung hiểm đã đầy đủ, theo pháp luật phải bị diệt tộc." Quả nhiên sau đó sự việc xảy ra đúng như lời nói của ông. Lại sách Tả Thị Xuân Thu, năm thứ mười ba đời Công hầu Lỗ: Châu Văn công bói hỏi việc di chuyển đến Diệt, sử quan nói: "Có lợi cho dân chúng, nhưng không có lợi cho quân chủ." Công hầu nói: "Nếu có lợi cho dân chúng, thì đó cũng là lợi của ta." Những người bên cạnh nói: "Số mệnh có thể kéo dài, sao quân chủ lại không làm vậy?" Công hầu nói: "Số mệnh nằm ở việc nuôi dưỡng dân chúng; nếu dân chúng được lợi, thì việc di chuyển là điều tốt đẹp nhất." Thế là đã di chuyển. Tháng năm, công hầu quả nhiên qua đời. Tuy nhiên vốn đã có số phận định sẵn, và đạo lý âm dương cũng đã có quy định riêng. Làm trái với trên mà hãm hại dưới gọi là năm hung tinh. Làm trái với trên khiến cho mồ mả của người dân thường không được phép theo chế độ của quan lớn; nhà nghèo tang lễ không được bắt chước gia đình giàu sang để phô trương, và không được làm những thứ vô ích xa hoa lộng lẫy; người đã chết thì vô ích, người còn sống lại gặp họa. Ép buộc người dưới phải tiết kiệm đến mức không đúng với lễ nghi, gây ra sự kỳ quái, keo kiệt, thô Bỉ và khó hiểu; cha mẹ mồ mả không chịu thực hiện ngay pháp tắc hoàn tất công việc, mà cứ theo thói quen lười biếng, dẫn đến sinh ra biến cố hung hiểm. "Hoàn tất công việc" tức là những việc như làm Minh Đường, thông đường nước, cắt bỏ phần thừa thãi và tăng cao chỗ thấp, ngăn nước che gió v.v., đều thuộc loại này. Biến đổi ứng nghiệm kỳ quái gọi là sáu hung tinh. Đoạn trên đã nói thời tiết và sự việc con người vốn có thể hoàn toàn mỹ mãn. Hoặc có đất tốt huyệt tốt nhưng chủ nhân lại trì trệ không chôn cất; hoặc do tranh cãi gây họa mà không thành công; hoặc nghèo bệnh cùng lúc mà không thể cử hành tang lễ. Hoặc thầy giỏi qua đời không trở lại, hoặc để tang lâu ngày mà binh lửa không lường trước được; hoặc con cháu chênh lệch mà sự việc không đồng đều; hoặc vướng vào quan phủ ngục tù mà không thể làm tiếp; hoặc ngày càng lười biếng quên lãng rốt cuộc thành bỏ rơi; hoặc cả nhà tuyệt diệt cùng nhau về nơi trần trụi, tất cả đều là do chôn cất không kịp thời nên biến cố hiện ra nhiều dạng. Ôi thôi! Người làm người há chẳng phải nghiêm trang mà biết cảnh giác sao! Kinh nói: "Huyệt tốt nhưng chôn hung, cũng giống như vứt xác." Có nghĩa là hình thế tuy tốt, nhưng chôn không đúng huyệt; hoặc đã chôn đúng huyệt mà không biết độ sâu nông thích hợp, tất cả đều khác gì với việc bỏ rơi và vứt đi! Sách *Cẩm Nang* của chúng ta, đại khái chuyên lấy khí sinh làm chủ, tức là Thái Cực làm thể; thứ hai phân thành chi thành, tức là âm dương làm dụng; lại thứ ba gọi là phong thủy, gọi là dừng tụ, gọi là hình thế, gọi là cốt mạch; lại thứ bốn thì kiểm tra văn lý kỳ dị, sáng tỏ lợi ích và thích hợp của công việc. Người học nên đọc kỹ và nghiền ngẫm, thì sẽ biết được tâm pháp của Cảnh thuần rồi.
+Người sống phúc lực mỏng manh mà lại muốn mưu cầu đất của vua chúa, đó là không đo lường sức lực và đức độ. Tuy nhiên, điều này cũng không nên cứng nhắc chấp thủ. Dựa vào phúc phận hiện có mà cậy thế lực là điều hung thứ tư (Tứ hung); dựa vào phúc lộc đang thấy và thế cục đương thời, những gia đình giàu sang tự cho rằng sẽ mãi như hôm nay, mà không suy xét sâu xa về việc cha mẹ qua đời, không chịu hết sức tìm đất thích hợp để an nghỉ, chỉ cẩu thả qua loa chờ biến, đúng như lời Trình Tử nói: "Chỉ muốn che mắt mình đi không thấy", lại cho rằng đạo lý âm dương chẳng đáng kể, há có thể kể xiết được sao! *Ngụy Chí* chép: Quản Lộ đi qua mộ của Chinh Đông Tướng quân Vô Khâu Kiệm, thở dài nói: "Tùng bách tuy tươi tốt nhưng không có hình thế hợp văn lý; bia đá tuy đẹp nhưng không có hậu nhân giữ gìn; Huyền Vũ rủ đầu, Thanh Long không chân, Bạch Hổ ngậm xác, Chu Tước khóc than — bốn mối nguy đã đủ cả, theo pháp ắt bị diệt tộc." Quả nhiên sau đó ứng nghiệm đúng như lời ông. Lại sách *Tả Thị Xuân Thu*, năm thứ mười ba đời Lỗ Văn Công: Chu Văn Công bói hỏi việc dời đô sang đất Dịch, sử quan nói: "Có lợi cho dân chúng, nhưng bất lợi cho nhà vua." Công hầu nói: "Nếu có lợi cho dân chúng, thì đó cũng là lợi của quả nhân." Bề tôi nói: "Số mệnh có thể kéo dài, sao quân chủ lại không làm vậy?" Công hầu nói: "Số mệnh nằm ở việc nuôi dưỡng dân chúng; nếu dân chúng được lợi, thì việc dời đi là cát nhất." Thế là dời đô; tới tháng Năm, công hầu quả nhiên qua đời. Tuy nhiên vốn có số phận định sẵn, và đạo lý âm dương cũng có quy định riêng. Làm trái bậc trên mà bức bách kẻ dưới gọi là điều hung thứ năm (Ngũ hung). Làm trái trên khiến mồ mả người dân thường không được phép vượt chế độ quan lớn; nhà nghèo tang lễ không được bắt chước gia đình giàu sang phô trương, không được làm những thứ vô ích xa hoa lộng lẫy; người đã khuất thì vô ích, người sống lại rước họa. Bức bách người dưới là tiết kiệm đến mức trái lễ nghi, keo kiệt thô bỉ, mồ mả cha mẹ không chịu làm ngay pháp tắc bồi đắp cần thiết, cứ lần lữa cẩu thả dẫn đến sinh biến cố hung hiểm. "Tạo tác thi công" tức là làm Minh Đường, thông đường nước, gạt chỗ thừa đắp chỗ khuyết, ngăn nước che gió v.v., đều thuộc loại này. Biến cố quái dị hiện ra gọi là điều hung thứ sáu (Lục hung). Trên đây đã nói thời tiết và sự việc con người vốn có thể hoàn toàn mỹ mãn. Hoặc có đất tốt huyệt tốt nhưng chủ nhân lại trì trệ không chôn cất; hoặc do tranh cãi gây họa mà không thành công; hoặc nghèo bệnh cùng lúc mà không thể cử hành tang lễ. Hoặc thầy giỏi qua đời không trở lại, hoặc để tang lâu ngày mà binh lửa không lường trước được; hoặc con cháu chênh lệch mà sự việc không đồng đều; hoặc vướng vào quan phủ ngục tù mà không thể làm tiếp; hoặc ngày càng lười biếng quên lãng rốt cuộc thành bỏ rơi; hoặc cả nhà tuyệt diệt cùng nhau phơi thây giữa trời, tất cả đều là do chôn cất không kịp thời nên biến cố hiện ra nhiều dạng. Ôi thôi! Người làm người há chẳng phải nghiêm trang mà biết cảnh giác sao! Kinh nói: "Huyệt tốt nhưng chôn hung, cũng giống như vứt xác." Có nghĩa là hình thế tuy tốt, nhưng chôn không đúng huyệt; hoặc đã chôn đúng huyệt mà không biết độ sâu nông thích hợp, khác gì bỏ rơi và vứt đi! Sách *Cẩm Nang* này đại khái chuyên lấy sinh khí làm chủ, tức Thái Cực làm thể; thứ hai phân thành chi lũng, tức Âm Dương làm dụng; thứ ba gọi là phong thủy, dừng tụ, hình thế, cốt mạch; thứ bốn kiểm tra văn lý tú dị, làm sáng tỏ lợi ích thích hợp của việc thi công. Người học nên đọc kỹ nghiền ngẫm, ắt biết được tâm pháp của Quách Phác (Cảnh Thuần) vậy.
 
 ---
