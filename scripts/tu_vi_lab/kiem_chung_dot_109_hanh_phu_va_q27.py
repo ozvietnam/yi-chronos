@@ -179,7 +179,7 @@ def _q27_counterfactual_17280() -> dict:
                     cf_dists["bo_q22_sao_doi_le"][_overall_from_scores(sc, sh - int(is_q22_h))] += 1
                     cf_dists["bo_ca_q22_va_q128"][_overall_from_scores(sc, sh - int(is_q22_h) - int(is_q128_h))] += 1
 
-                    # Attribute top hung/cat buckets by rule key prefix from v3 + v4 + v2
+                    # Attribute top hung/cat buckets by rule key prefix from v3
                     for k, rule in v3.items():
                         if not isinstance(rule, dict) or not rule.get("detected"):
                             continue

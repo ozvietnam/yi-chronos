@@ -16,7 +16,7 @@ Ba chính tinh mang hai hành (`Thất Sát: kim / hỏa`, `Cự Môn: thủy / 
 | **`Cự Môn`** (`thủy / thổ`) | `5/7` (**`71,43%`**) vs `2/7` (`28,57%`) | `7/9` (**`77,78%`**) vs `1/8` (`12,5%`) | `8/10` (**`80,0%`**) vs `1/10` (`10,0%`) |
 | **`Tham Lang`** (`mộc / thủy`) | `3/5` (**`60,0%`**) vs `1/6` (`16,67%`) | `2/4` (**`50,0%`**) vs `1/6` (`16,67%`) | `4/8` (**`50,0%`**) vs `2/10` (`20,0%`) |
 
-**Kiểm tra độ nhạy `14` sao (`20.000` phép hoán vị phân tầng theo sao):** hoán đổi riêng `3` sao này từ `hanh_chinh` sang `hanh_phu` **phá hủy hoàn toàn** ý nghĩa thống kê trên cả `3` sách:
+**Kiểm tra độ nhạy `14` sao (`20.000` phép hoán vị phân tầng theo sao):** mẫu số `chinh_match`/`phu_match` ở bảng trên chỉ xét các ô phân cực rõ thuộc `thuận ∪ nghịch` (loại `a_khac_b` và ô trung tính). Hoán đổi riêng `3` sao này từ `hanh_chinh` sang `hanh_phu` làm **mất hẳn tín hiệu ở *Toàn Thư* và *Trung Châu*** (còn *Tân Biên* vốn đã không vượt ngưỡng `Bonferroni` `0,008333` ở cả `2` chỉ số):
 
 | Bảng độ sáng | `đồng hành` (hành chính) | `đồng hành` (đổi `3` sao sang hành phụ) | `thuận vs nghịch` (chính → phụ) |
 | :--- | :---: | :---: | :---: |
@@ -30,7 +30,7 @@ Ba chính tinh mang hai hành (`Thất Sát: kim / hỏa`, `Cự Môn: thủy / 
 
 ## 2. Phân rã nhân quả độ lệch `HUNG THẮNG` `8,13×` trong `panorama_hon_nhan` (`17.280` lá)
 
-Trong `engine/tu_vi/phu_the/lien_cung.py:2051-2056`, mọi quy luật không có `is_cat = True` đều bị đẩy vào `canh_bao_cross` (`score_hung`):
+Trong `engine/tu_vi/phu_the/lien_cung.py:2051-2058`, mọi quy luật không có `is_cat = True` đều bị đẩy vào `canh_bao_cross` (`score_hung`):
 - **`v3.22_sao_doi_cap_3_cung` (`total_pairs == 0`):** **`13.640 / 17.280` lá (`78,9352%`)** bị tính `+1` điểm `HUNG` (chỉ `3.022` lá = `17,49%` được tính `CÁT`).
 - **`v3.128_thien_luong_phu_mau_am_tinh` (`is_cat = False`):** **`1.440 / 17.280` lá (`8,3333%`)** bị tính `+1` điểm `HUNG`.
 
