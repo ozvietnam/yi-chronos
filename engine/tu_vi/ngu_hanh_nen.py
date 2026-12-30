@@ -514,7 +514,7 @@ def vong_sinh_khac() -> dict:
                        "~2h sáng (giờ Sửu = Can/gan); chu kỳ tạng phủ trùng 12 địa chi; màu sắc "
                        "tác động tim mạch trùng tương ứng ngũ hành. Nơi thí nghiệm cách xa hàng "
                        "ngàn dặm + hàng ngàn năm vẫn cho tương ứng như nhau.",
-            "nguon": "Lê Văn Sửu p136-137 (Dương Kế Châu, Châm cứu đại thành 1601) — điểm nối engine dong_y",
+            "nguon": "Lê Văn Sửu p136-137 (Dương Kế Châu, Châm cứu đại thành 1601) — liên kết phần Đông y",
         },
         "hanh_chi": HANH_CHI,
     }

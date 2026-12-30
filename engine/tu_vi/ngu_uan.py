@@ -70,11 +70,18 @@ _PUBLIC_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bcross-ref\s+memory\s+founder_\S+", re.I), ""),
     (re.compile(r"\bcross-ref\b[^,;.)\n]*", re.I), ""),
     (re.compile(r"\bfounder_mo_hinh\S*", re.I), "quan điểm đọc đồng dạng"),
-    # Ghi chú kiểm tra qua công cụ dòng lệnh (Bash)
+    (re.compile(r"\bfounder_verified\s*(?:>=|>|<=|<|==|=)\s*\d+", re.I), "đã đối chiếu"),
+    (re.compile(r"\bfounder_verified\b", re.I), "đã đối chiếu"),
+    (re.compile(r"\bsource_quote\b", re.I), "trích dẫn gốc"),
+    # Ghi chú kiểm tra qua công cụ dòng lệnh / SQL / grep
     (re.compile(r"\s*\([^()]*\bBash\b[^()]*\)", re.I), ""),
     (re.compile(r"\b(?:đã kiểm chứng|kiểm|xác nhận|tra trực tiếp)\s+(?:qua|bằng)\s+Bash[^,.;)\n]*", re.I), ""),
     (re.compile(r"\bBash\b", re.I), "hệ thống"),
-    # Đường dẫn tệp & tên hàm Python nội bộ
+    (re.compile(r"\bWHERE\s+sao_vi\s*=\s*'[^']*'", re.I), ""),
+    (re.compile(r"\bđã\s+grep\b", re.I), "đã tra cứu"),
+    (re.compile(r",?\s*\blop=['\"]?[a-z_]+['\"]?", re.I), ""),
+    # Đường dẫn tệp (không chạm URL) & tên tệp/hàm Python nội bộ
+    (re.compile(r"concept_dict\s*(?:[—–-]\s*)?engine\.tu_vi\.concept_dict\.lookup\([^)]*\)", re.I), "từ điển khái niệm"),
     (re.compile(r"engine/yi_lexicon/dang_son_toolkit\.md", re.I), "nguyên lý Đằng Sơn"),
     (re.compile(r"engine\.tu_vi\.mieu_vuong_ham\.level_at(?:\([^)]*\))?", re.I), "bảng độ sáng"),
     (re.compile(r"engine/tu_vi/mieu_vuong_ham\.py(?:\s*[—–-]\s*(?:data/tu_vi/mieu_vuong_ham(?:\.json)?|kiểm bằng level_at trên cả 12 địa chi|level_at(?:\([^)]*\))?))?", re.I), "bảng độ sáng"),
@@ -85,31 +92,45 @@ _PUBLIC_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"engine\.tu_vi\.ngu_uan\.get_star_v3", re.I), "hồ sơ sao"),
     (re.compile(r"data/yi_wiki/tuvibonba_ngu_uan\.json(?:\s*,\s*field\s+mieu_ham)?", re.I), "tư liệu tổng hợp"),
     (re.compile(r"data/yi_wiki/wiki\.sqlite3", re.I), "kho tư liệu"),
-    (re.compile(r"engine/[a-zA-Z0-9_/\.\-]+|data/[a-zA-Z0-9_/\.\-]+", re.I), "tư liệu nội bộ"),
+    (re.compile(r"\bwiki\.sqlite3\b", re.I), "kho tư liệu"),
+    (re.compile(r"\btuvibonba_ngu_uan\.json\b", re.I), "tư liệu tổng hợp"),
+    (re.compile(r"(?<![/:a-zA-Z0-9_])docs/[a-zA-Z0-9_/\.\-]+(?:\s+dòng\s+\d+)?", re.I), "tài liệu nghiên cứu"),
+    (re.compile(r"(?<![/:a-zA-Z0-9_])(?:engine|data)/[a-zA-Z0-9_/\.\-]+", re.I), "tư liệu nội bộ"),
     (re.compile(r"\bfield\s+mieu_ham\b", re.I), "mục độ sáng"),
     (re.compile(r"\bconcept_dict\b", re.I), "từ điển khái niệm"),
     (re.compile(r"\bsao_noi_dung_synth\b", re.I), "kho nội dung sao"),
     (re.compile(r"\bsao_noi_dung\b(?:\s+id\s*=?\s*\d+(?:-\d+)?)?", re.I), "tư liệu gốc"),
     (re.compile(r"\batomic_questions\b", re.I), "bộ câu hỏi gốc"),
+    (re.compile(r"\batom_id\b\s*[:=]?\s*\d*", re.I), "mã mục"),
     (re.compile(r"\bengine\b", re.I), "hệ thống"),
     # Siêu dữ liệu build (dạng thường, dict repr, dấu =)
     (re.compile(r",?\s*['\"]?first_page['\"]?\s*[:=]?\s*\d+(?:\s*,\s*['\"]?occurrences['\"]?\s*[:=]?\s*\d+)?", re.I), ""),
     (re.compile(r",?\s*['\"]?occurrences['\"]?\s*[:=]?\s*\d+", re.I), ""),
-    # Nhãn quy tắc nội bộ (ngoặc trước, ngoài ngoặc sau)
-    (re.compile(r"\s*\([^()]*\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})[^()]*\)", re.I), ""),
+    # Nhãn quy tắc nội bộ (siết hậu tố để không nuốt danh từ tiếng Anh 'iron')
+    (re.compile(r"\s*\([^()]*\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4}|chốt\s+\d{4}-\d{2}-\d{2})[^()]*\)", re.I), ""),
     (re.compile(r"\bnhư\s+Iron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})\s+vẫn nhắc", re.I), "như nguyên tắc đọc tham chiếu vẫn nhắc"),
     (re.compile(r"\b(?:đúng tinh thần|theo|như)\s+Iron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})", re.I), "theo nguyên tắc đọc tham chiếu"),
-    (re.compile(r"\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4})?\s*[:—–-]?\s*", re.I), ""),
+    (re.compile(r"\bIron(?:\s+Rule)?\s*(?:#\d+(?:/#?\d+)*|\d{4}|chốt\s+\d{4}-\d{2}-\d{2})\s*[:—–-]?\s*", re.I), ""),
+    (re.compile(r"\bIron\s+Rule\b\s*[:—–-]?\s*", re.I), ""),
     # Từ khóa kỹ thuật tiếng Anh & xưng hô người soạn
     (re.compile(r"\bCONFLICT MAPPING\b", re.I), "khác biệt ánh xạ"),
     (re.compile(r"\bparadigm\b", re.I), "góc nhìn"),
     (re.compile(r"\bpredict\b", re.I), "dự đoán cứng"),
-    (re.compile(r"\batoms\b", re.I), "mục tư liệu"),
-    (re.compile(r"\batom\b", re.I), "mục tư liệu"),
+    (re.compile(r"\bAtoms\b"), "Mục tư liệu"),
+    (re.compile(r"\batoms\b"), "mục tư liệu"),
+    (re.compile(r"\bAtom\b"), "Mục tư liệu"),
+    (re.compile(r"\batom\b"), "mục tư liệu"),
     (re.compile(r"\bRecord\b"), "Tài liệu"),
     (re.compile(r"\brecord\b"), "tài liệu"),
     (re.compile(r"không phải em suy diễn", re.I), "không phải suy diễn chủ quan"),
     (re.compile(r"phải em suy diễn", re.I), "suy diễn chủ quan"),
+    (re.compile(r"không phải suy đoán của em", re.I), "không phải suy đoán chủ quan"),
+    (re.compile(r"(suy diễn(?:\s+nhất quán)?)\s+của em", re.I), r"\1 từ tư liệu"),
+    (re.compile(r"\bem nêu\s+(?:cả hai|đúng)\b", re.I), "trình bày rõ"),
+    (re.compile(r"\bAnh giao\b"), "quy ước đặt ra"),
+    # Gộp lặp cụm từ sau thay thế
+    (re.compile(r"(từ điển khái niệm)(?:\s*[—–,-]\s*|\s+)\1", re.I), r"\1"),
+    (re.compile(r"(bảng độ sáng)(?:\s*[,;—–-]\s*|\s+)\1", re.I), r"\1"),
 )
 
 
@@ -118,8 +139,8 @@ def sanitize_public_text(text: str) -> str:
     out = text
     for pat, repl in _PUBLIC_REPLACEMENTS:
         out = pat.sub(repl, out)
-    out = re.sub(r"\s+([,.;:?!])", r"\1", out)
     out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"\s+([,;?!]|\.(?!\.\.))", r"\1", out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     return out.strip()
 

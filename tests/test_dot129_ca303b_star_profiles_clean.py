@@ -11,7 +11,7 @@ from engine.tu_vi.ngu_uan import sanitize_public_obj, sanitize_public_text
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
-    r"founder_mo_hinh|cross-ref|Iron\s*Rule|Iron\s*#|Iron\s*2026|\bparadigm\b|engine/|engine\.|data/|CONFLICT MAPPING|first_page|occurrences|\batoms?\b|\bpredict\b|field mieu_ham|phải em suy diễn|\bBash\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
+    r"founder_mo_hinh|founder_verified|source_quote|cross-ref|Iron\s*(?:Rule|#|\d{4}|chốt)|\bparadigm\b|\bengine\b|engine/|engine\.|data/|docs/|wiki\.sqlite3|tuvibonba_ngu_uan\.json|CONFLICT MAPPING|first_page|occurrences|\batoms?\b|atom_id|\bpredict\b|field mieu_ham|phải em suy diễn|suy đoán của em|suy diễn(?:\s+nhất quán)?\s+của em|em nêu\s+(?:cả hai|đúng)|Anh giao|WHERE sao_vi=|\blop=|đã grep|\bBash\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
     re.I,
 )
 
@@ -39,10 +39,21 @@ def test_sanitize_public_text_strips_real_leak_templates() -> None:
         "Tổng hợp từ 50 atoms từ data/yi_wiki/wiki.sqlite3 bảng sao_noi_dung, 'first_page': 17, 'occurrences': 15.",
         "Không phải em suy diễn — xem cross-ref engine ngu_hanh_nen và atomic_questions.",
         "sao_noi_dung_synth",
+        "Xem wiki.sqlite3, tuvibonba_ngu_uan.json, docs/design/lo-trinh-nghien-cuu-tu-vi-ngu-uan.md dòng 43, founder_verified>=0, source_quote, atom_id=12, WHERE sao_vi='Tử Vi', lop=def, đã grep, không phải suy đoán của em, em nêu cả hai, Anh giao.",
     ]
     for raw in samples:
         cleaned = sanitize_public_text(raw)
         assert not FORBIDDEN.search(cleaned), f"Vẫn còn rò: {raw!r} -> {cleaned!r}"
+        assert sanitize_public_text(cleaned) == cleaned, f"Không idempotent: {cleaned!r}"
+    # Bảo toàn URL, danh từ tiếng Anh 'iron', chữ hoa đầu câu, không lặp cụm từ
+    assert sanitize_public_text("https://example.com/data/tu-vi/guide.html") == "https://example.com/data/tu-vi/guide.html"
+    assert "iron" in sanitize_public_text("giàu iron để khỏe")
+    assert sanitize_public_text("Atoms luận từ sách").startswith("Mục tư liệu luận")
+    dup_cd = sanitize_public_text("concept_dict — engine.tu_vi.concept_dict.lookup('Tử Vi')")
+    assert dup_cd == "từ điển khái niệm"
+    dup_ds = sanitize_public_text("(engine.tu_vi.mieu_vuong_ham.level_at, data/tu_vi/mieu_vuong_ham.json)")
+    assert dup_ds == "(bảng độ sáng)"
+    assert sanitize_public_text("A / ... B") == "A / ... B"
     # Giữ nguyên số/bool/khóa dict
     obj = {"built_from_atoms": 50, "text": "Iron Rule #3 — 50 atoms"}
     res = sanitize_public_obj(obj)

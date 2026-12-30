@@ -256,7 +256,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
         profiles.append({
             "co_ban": {"ten_vi": ten, "ten_zh": None,
                        "ngu_hanh": None, "am_duong": None,
-                       "hoa_khi": cd.get("definition"),
+                       "hoa_khi": ngu_uan_mod.sanitize_public_text(cd["definition"]) if isinstance(cd.get("definition"), str) else cd.get("definition"),
                        "keywords": raw.get("tom_gon") or [],
                        "tich_cuc": None, "tieu_cuc": None, "chu_ve": [],
                        "is_phu_tinh": True},
@@ -269,7 +269,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
     return {
         "status": "ok",
         "nen_tang": vong_sinh_khac(),
-        "profiles": ngu_uan_mod.sanitize_public_obj(profiles),
+        "profiles": profiles,
         "paradigm_note": (
             "Sao không tốt không xấu — mỗi sao là một dạng lực sống; "
             "miếu hay hãm là độ khó của bài học tại từng đất cung, không phải lời khen chê."
