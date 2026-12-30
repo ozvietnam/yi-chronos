@@ -341,6 +341,7 @@ class TuViAnalyzer:
             return cached
 
         from engine.tu_vi import cach_cuc_sach as S
+        from engine.tu_vi.ngu_uan import sanitize_public_text
 
         data = {
             "person_key": self.person.person_key,
@@ -355,7 +356,7 @@ class TuViAnalyzer:
                 "y_nghia": S.loi_doc(k),
                 "nguon": S.SACH,
                 "source_pages": [k["trang_in"]],
-                "cau_han": k["cau"], "loi_sach": k["vi"], "o_cung": k["o_cung"], "la_nay": k["la_nay"], "bi_pha": k["bi_pha"],
+                "cau_han": k["cau"], "loi_sach": sanitize_public_text(str(k["vi"])), "o_cung": k["o_cung"], "la_nay": k["la_nay"], "bi_pha": k["bi_pha"],
                 "nang": k["nang"], "do_hiem": S.do_hiem(k["tan_suat"]), "ghi_chu": k["ghi_chu"] or "",
             } for k in S.ghep(self.la_so)],
         }
