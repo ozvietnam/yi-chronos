@@ -189,6 +189,9 @@ def luu_nien_phu_the_markers(
             triggers.append("Lưu Văn Xương đồng cung Mệnh/Phu Thê")
         if khuc_i in (menh_idx, phu_the_idx):
             triggers.append("Lưu Văn Khúc đồng cung Mệnh/Phu Thê")
+        # Lưu ý toán học (Chuyên khảo 68): trên các năm đã kích hoạt Hồng Loan/Thiên Hỷ,
+        # Niên Giải = (Hồng Loan + 7) mod 12 luôn khác tính chẵn/lẻ với Mệnh và Phu Thê (= Mệnh - 2),
+        # nên nhánh đồng cung dưới đây là bất biến 0/240 (giữ nguyên hợp đồng trả về cho tới khi thiết kế lại).
         if ng_i in (menh_idx, phu_the_idx):
             triggers.append("Niên Giải đồng cung Mệnh/Phu Thê")
 

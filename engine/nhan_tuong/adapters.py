@@ -82,6 +82,6 @@ ADAPTER_REGISTRY_META: dict[str, dict[str, str]] = {
     "fingerprint": {
         "default": "numpy-pillow-poincare-v1",
         "optional_future": "gabor-poincare-ridge-classifier",
-        "note": "Phân loại A/L/W bằng tensor cấu trúc Sobel + chỉ số Poincaré modulo pi.",
+        "note": "Phân loại Núi / Móc / Xoáy bằng tensor cấu trúc Sobel + chỉ số Poincaré modulo pi.",
     },
 }

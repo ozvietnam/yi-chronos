@@ -226,12 +226,23 @@ _STRICT_DEV_TRIGGERS = (
     "commit message",
     "founder_",
     "engine/",
+    "engine v1",
+    "engine v2",
+    "engine v3",
+    "qwen-vl",
+    "ocr-nghi",
+    "nhập liệu/ocr",
     "yi-chronos",
     "chủ đề catalog",
     "project lexicon",
     "paradigm",
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
+_COMMENTATOR_PARADIGM_RE = re.compile(
+    r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
+    re.IGNORECASE,
+)
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
 _TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
@@ -345,12 +356,50 @@ def clean_public_concept_note(note: str | None) -> str:
     return out.strip()
 
 
+def clean_public_passage_text(text: str | None) -> str:
+    """Làm sạch vết nội bộ trong đoạn trích sách trước khi trả ra đường công khai."""
+    if not text:
+        return ""
+    s = _COMMENTATOR_PARADIGM_RE.sub(r"\1", str(text))
+    return clean_public_concept_note(s)
+
+
+def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
+    if limit <= 0:
+        return []
+    out: list[dict] = []
+    seen_ids: set[object] = set()
+    for raw_row in rows:
+        pid = raw_row.get("passage_id")
+        if pid is not None:
+            if pid in seen_ids:
+                continue
+            seen_ids.add(pid)
+        row = dict(raw_row)
+        raw_text = row.get("raw_text")
+        if raw_text is None:
+            continue
+        if isinstance(raw_text, str):
+            row["raw_text"] = clean_public_passage_text(raw_text)
+            if not row["raw_text"].strip():
+                continue
+        if isinstance(row.get("topic"), str) and _has_dev_trigger(row["topic"]):
+            row["topic"] = clean_public_passage_text(row["topic"])
+        out.append(row)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def filter_public_concepts(items: list[dict]) -> list[dict]:
     out: list[dict] = []
     for item in items:
         if not is_public_wiki_concept(item):
             continue
         copy = dict(item)
+        for title_field in ("canonical_vi", "vi"):
+            if title_field in copy and isinstance(copy[title_field], str):
+                copy[title_field] = _PAREN_KEY_DOC_BANG_RE.sub("", copy[title_field]).strip()
         had_primary = False
         cleaned_empty = False
         for field in ("short_note", "note"):
@@ -728,6 +777,8 @@ class WikiStore:
         """Hybrid retrieval: FTS5 (bm25) + vector KNN fused with Reciprocal Rank
         Fusion. Falls back to FTS5-only when no embedder / no sqlite-vec / no
         vectors (e.g. on the prod VPS)."""
+        if limit <= 0:
+            return []
         fts_hits = self.search_passages(query, limit=limit * 2, corpus_id=corpus_id)
         # Vector leg — only if embedder + sqlite-vec + vectors are all present.
         vec_ids: list[int] = []
@@ -748,7 +799,7 @@ class WikiStore:
         except Exception:
             vec_ids = []
         if not vec_ids:
-            return fts_hits[:limit]
+            return _clean_public_passage_rows(fts_hits, limit)
         # RRF fuse: score = Σ 1/(k + rank) across both rankings.
         scores: dict[int, float] = {}
         fts_ids = [h["passage_id"] for h in fts_hits]
@@ -756,7 +807,7 @@ class WikiStore:
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
         for rank, pid in enumerate(vec_ids):
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
-        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)[:limit]
+        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)
         by_id = {h["passage_id"]: h for h in fts_hits}
         missing = [pid for pid in top_ids if pid not in by_id]
         if missing:
@@ -766,7 +817,9 @@ class WikiStore:
                     f"SELECT * FROM passages WHERE passage_id IN ({qs})", tuple(missing)
                 ).fetchall():
                     by_id[r["passage_id"]] = dict(r)
-        return [by_id[pid] for pid in top_ids if pid in by_id]
+        return _clean_public_passage_rows(
+            [by_id[pid] for pid in top_ids if pid in by_id], limit
+        )
 
     # ─── Concept index ─────────────────────────────────────────────────────
     def upsert_concept(self, c: ConceptIndex) -> int:
