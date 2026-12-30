@@ -20,34 +20,59 @@ OUT_ROOT = ROOT / "data/restored_books"
 
 _REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
 _DEV_LINE_RE = re.compile(
-    r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp|Vá lỗi)"
-    r"|>\s*\*\*(?:Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Nhánh):"
+    r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp|Vá lỗi|Dữ liệu gốc tái lập|Dữ liệu số gốc|Mã tái lập|Bộ kiểm chứng chéo|Kiểm thử khóa nhất quán|Ngày thực hiện|Nguyên tắc)\b"
+    r"|>\s*\*\*(?:Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Nhánh|Kịch bản tái lập|Dữ liệu nguồn):"
     r"|##\s+4\.\s*Tái lập & Kiểm thử tự động\s*$"
     r"|.*PYTHONPATH=.*|.*pytest\s+tests/|.*không chỉnh sửa\*\*\s*bất kỳ mã nguồn|.*dln-tu-khoa-va-quan-he-chu-khach)"
 )
 _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\|cos v1\|"), "abs(cos v1)"),
+    (re.compile(r"\*\(liên kết kích hoạt khi\s*`?#\d+`?\s*gộp\)\*"), ""),
+    (re.compile(r"\(đã gắn cảnh báo song song tại\s*`?#\d+`?\s*&\s*`?#\d+`?\)"), ""),
+    (re.compile(r"\(đã gộp `PR\s*#\d+`\)"), ""),
+    (re.compile(r"PR\s*`?#\d+`?"), ""),
+    (re.compile(r"sau\s*`?#\d+`?\s*:\s*"), ""),
     (re.compile(r"`?agy/[a-zA-Z0-9._/-]+`?"), ""),
     (re.compile(r"\(nền `origin/main\s*@\s*[a-f0-9]+`\)"), ""),
     (re.compile(r"`?origin/main\s*@\s*[a-f0-9]+`?"), ""),
-    (re.compile(r"\(đã gộp `PR\s*#\d+`\)"), ""),
-    (re.compile(r"PR\s*`?#\d+`?"), ""),
-    (re.compile(r"`(?:engine|scripts|tests|docs|data|core|api|client)/[^`]*`"), "hệ thống đối soát"),
-    (re.compile(r"\b(?:engine|scripts|tests|docs|data|core|api|client)/[a-zA-Z0-9_./:-]+"), "hệ thống đối soát"),
+    # Thay thế theo ngữ cảnh trước khi quét đường dẫn tổng quát
+    (re.compile(r"`?core/tiet_khi\.py`?"), "bộ tính tiết khí"),
+    (re.compile(r"\s*\(`?data/ephemeris/de440s\.bsp`?\)"), ""),
+    (re.compile(r"`?data/ephemeris/de440s\.bsp`?"), "tệp lịch thiên văn JPL DE440s"),
+    (re.compile(r"`?data/restored_books/?`?"), "kho sách phục dựng"),
+    (re.compile(r"`?data/seeds/danh_si_ha_lac\.json`?"), "bộ hồ sơ danh sĩ cổ"),
+    (re.compile(r"`?data/than_so/master/compatibility_matrix\.json`?"), "ma trận tương hợp Thần Số"),
+    (re.compile(r"`?engine/sky\.py`?"), "bộ tính thiên văn"),
+    (re.compile(r"`?engine/gio_sinh/tim_gio\.py`?"), "bộ đối chiếu giờ sinh"),
+    (re.compile(r"`?engine/ha_lac/tim_gio\.py`?"), "bộ đối chiếu giờ sinh"),
+    (re.compile(r"`?engine/than_so/compatibility\.py`?(?:,\s*`?report_html\.py`?,\s*`?report_pdf\.py`?)?"), "bộ tính và xuất báo cáo tương hợp Thần Số"),
+    (re.compile(r"`?engine/bat_tu/compatibility\.py`?"), "bộ tính tương hợp Bát Tự"),
+    (re.compile(r"`?engine/bat_tu/?`?"), "mô-đun kiểm chứng Bát Tự"),
+    (re.compile(r"tách rõ 2 thông điệp\s*`?overall\.base_rate_note`?,\s*hiển thị trực tiếp tại\s*`?QuickTasksPanel\.vue`?"), "hiển thị rõ tỷ lệ nền trực tiếp trên giao diện luận giải"),
+    (re.compile(r"hiển thị trực tiếp trên\s*`?ThanSoPanel\.vue`?"), "hiển thị trực tiếp trên màn hình Thần Số học"),
+    (re.compile(r"`?report_html\.py`?,\s*`?report_pdf\.py`?"), "báo cáo web và PDF"),
+    (re.compile(r"`?report_html\.py`?|`?report_pdf\.py`?"), "báo cáo"),
+    (re.compile(r"`?ThanSoPanel\.vue`?"), "màn hình Thần Số học"),
+    (re.compile(r"`?QuickTasksPanel\.vue`?"), "màn hình tác vụ nhanh"),
+    (re.compile(r"`?overall\.base_rate_note`?"), "ghi chú tỷ lệ nền"),
+    (re.compile(r"`?scripts/bat_tu_lab/[^`]*`?\s*(?:→|->)\s*`?docs/nghien-cuu-bat-tu/[^`]*`?"), "bộ số liệu thực chứng tự chủ"),
+    (re.compile(r"`?(?:engine|scripts|tests|docs|data|core|api|client)/[^`\s),;]+`?"), "bộ dữ liệu kiểm chứng"),
+    (re.compile(r"\b(?:engine|scripts|tests|docs|data|core|api|client)/[a-zA-Z0-9_./:-]+"), "bộ dữ liệu kiểm chứng"),
     (re.compile(r"`?so-lieu-[a-zA-Z0-9_.-]+\.json`?"), "bộ số liệu thực chứng"),
     (re.compile(r"`?danh_si_ha_lac\.json`?"), "bộ hồ sơ danh sĩ cổ"),
     (re.compile(r"`?base_rate_empirical\.json`?"), "bảng tỷ lệ nền thực nghiệm"),
     (re.compile(r"`?measure_monograph_base_rates\.py(?::\d+(?:-\d+)?)?`?"), "bộ đo tỷ lệ nền"),
     (re.compile(r"`?trach_nhat\.py`?"), "mô-đun lịch pháp"),
+    (re.compile(r"`?tim_gio\.py`?"), "bộ đối chiếu giờ sinh"),
     (re.compile(r"`?EXIT=0`?"), "thành công"),
-    (re.compile(r"`?0-LLM`?\s*[·,/\s]*"), ""),
-    (re.compile(r"`?Zero-PII`?\s*[·,/\s]*"), ""),
+    (re.compile(r"\(\s*`?(?:0[\s-]?LLM|Zero-PII)`?\s*\)"), ""),
+    (re.compile(r"`?(?:0[\s-]?LLM|Zero-PII)`?\s*[·,/\s]*"), ""),
     (re.compile(r"`?PUBLIC-DOMAIN`?"), "phạm vi công cộng"),
     (re.compile(r"`?TIER_C_HERITAGE_CONSENSUS`?"), "quy ước cổ thư"),
     (re.compile(r"`?TIER_C`?"), "quy ước cổ thư"),
     # Không ăn dấu backtick mở của cụm đa từ kiểu `ADR-0002 (chỉ đạo ...)`
-    (re.compile(r"`ADR-\d+`"), ""),
-    (re.compile(r"ADR-\d+\s*[·,/\s]*"), ""),
+    (re.compile(r"`ADR-\d+[^`]*`"), "chuẩn học thuật trích dẫn minh bạch"),
+    (re.compile(r"`?ADR-\d+`?\s*[·,/\s]*"), ""),
     (re.compile(r"\(`?Iron Rules?\s*#[0-9/#]+\s*`?\)"), ""),
     (re.compile(r"`?Iron Rules?\s*#[0-9/#]+`?"), "nguyên tắc đọc đồng dạng"),
     (re.compile(r"`?W\d+-\d+`?"), "bài kiểm định lịch sử"),
@@ -65,8 +90,10 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b`?yi-tu-vi`?\b"), "Viện Tử Vi Thực Chứng"),
     (re.compile(r"\(\s*nhánh\s*\)"), ""),
     (re.compile(r"\bnhánh\s*,"), ""),
-    (re.compile(r"hệ hệ thống đối soát"), "hệ thống đối soát"),
-    (re.compile(r"(?:hệ thống đối soát,\s*){2,}hệ thống đối soát"), "hệ thống đối soát"),
+    (re.compile(r"hệ\s+mô-đun kiểm chứng Bát Tự"), "mô-đun kiểm chứng Bát Tự"),
+    (re.compile(r"bộ dữ liệu kiểm chứng\s*(?:→|->)\s*bộ dữ liệu kiểm chứng"), "bộ số liệu thực chứng"),
+    (re.compile(r"hệ hệ thống đối soát"), "bộ kiểm chứng"),
+    (re.compile(r"(?:bộ dữ liệu kiểm chứng,\s*){2,}bộ dữ liệu kiểm chứng"), "bộ dữ liệu kiểm chứng"),
     (re.compile(r"tham khảo\s*\(quy ước cổ thư\)"), "tham khảo cổ thư"),
     (re.compile(r"\(\s*[·,;/\s]*\)"), ""),
     (re.compile(r"\s+\)"), ")"),
@@ -107,7 +134,12 @@ def _balance_backticks(line: str) -> str:
     return cleaned
 
 
-def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()) -> str:
+def _clean_md_for_reader(
+    md: str,
+    *,
+    drop_section_prefixes: tuple[str, ...] = (),
+    flatten_headings: bool = True,
+) -> str:
     out: list[str] = []
     in_fence = False
     skip_section = False
@@ -138,8 +170,8 @@ def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()
         line = _balance_backticks(line)
         line = _collapse_inner_spaces(line).rstrip()
 
-        # Hạ bậc ## -> ### và chặn tối đa ở ### (bộ dựng PDF hiện hỗ trợ #, ##, ###)
-        if re.match(r"^#{1,6}\s+", line):
+        # Hạ bậc ## -> ### và chặn tối đa ở ### khi biên dịch sang content.md web reader
+        if flatten_headings and re.match(r"^#{1,6}\s+", line):
             body = re.sub(r"^#{1,6}\s+", "", line)
             line = f"### {body}"
 
@@ -204,39 +236,41 @@ def _build_edition(
     print(f"OK {book_id}: {len(content.encode('utf-8'))} B")
 
 
-def main() -> int:
-    _build_edition(
-        book_id="bat-tu-thuc-chung-tong-hop",
-        title_vi="Bát Tự Thực Chứng — Tổng Tập 9 Chuyên Khảo (v2.0)",
-        author="Viện Bát Tự Thực Chứng · YI-Chronos",
-        school="bat_tu",
-        description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, độ nhạy giờ Dạ Tý và Kỳ Môn Tết Đinh Mùi 2027.",
-        sources=[
-            ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
-            ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
-            ("docs/nghien-cuu-bat-tu/02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md", "Chuyên khảo 2 — Barnum Thời Gian & Kiểm Mù Lịch Sử"),
-            ("docs/nghien-cuu-bat-tu/03-PHAP-Y-VAN-BAN-THAC-THONG-TIN-VA-TONG-KET-SU-MENH-11-THI-NGHIEM.md", "Chuyên khảo 3 — Pháp Y Văn Bản & Tổng Kết 11 Thí Nghiệm"),
-            ("docs/nghien-cuu-bat-tu/04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md", "Chuyên khảo 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh"),
-            ("docs/nghien-cuu-bat-tu/05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md", "Chuyên khảo 5 — Bát Tự Hà Lạc & Quỹ Đạo 384 Hào"),
-            ("docs/nghien-cuu-bat-tu/06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md", "Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun"),
-            ("docs/nghien-cuu-bat-tu/07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md", "Chuyên khảo 7 — Phân Bố Nền Tương Hợp Bát Tự, Thần Số & Tết 2027"),
-            ("docs/nghien-cuu-bat-tu/08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md", "Chuyên khảo 8 — Độ Nhạy Giờ Dạ Tý 23h & Tháng Giêng 2027"),
-            ("docs/nghien-cuu-bat-tu/09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md", "Chuyên khảo 9 — Kỳ Môn Hai Phái & Ma Trận 60 Hoa Giáp Tết 2027"),
-        ],
-    )
-    _build_edition(
-        book_id="trach-nhat-xong-dat-tet-2027",
-        title_vi="Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
-        author="Viện Bát Tự Thực Chứng · YI-Chronos",
-        school="lich_phong_thuy",
-        description="Quy chiếu Hiệp Kỷ Biện Phương Thư (phạm vi công cộng), Hạc Thần 60 Hoa Giáp và tỷ lệ nền 3.600 cặp Hoa Giáp.",
-        sources=[
-            ("docs/nghien-cuu-tet-2027/01-TET-DINH-MUI-2027-XUAT-HANH-KHAI-TRUONG.md", "Phần 1 — Xuất Hành, Khai Trương & Mở Hàng Tết Đinh Mùi 2027"),
-            ("docs/nghien-cuu-tet-2027/04-XONG-DAT-KHAI-TRUONG-VA-TY-LE-NEN-60-TUOI-2027.md", "Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027"),
-            ("docs/nghien-cuu-tet-2027/02-KIEM-CHUNG-THAN-SO-PYTAGO-CHALDEAN-BARNUM.md", "Phụ lục — Kiểm Chứng Barnum Thần Số Học Pytago & Chaldean"),
-        ],
-        drop_section_prefixes=("## 3. Đợt 11",),
-    )
+def main(*, only_book_ids: set[str] | None = None) -> int:
+    if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
+        _build_edition(
+            book_id="bat-tu-thuc-chung-tong-hop",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 9 Chuyên Khảo (v2.0)",
+            author="Viện Bát Tự Thực Chứng · YI-Chronos",
+            school="bat_tu",
+            description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, độ nhạy giờ Dạ Tý và Kỳ Môn Tết Đinh Mùi 2027.",
+            sources=[
+                ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
+                ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
+                ("docs/nghien-cuu-bat-tu/02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md", "Chuyên khảo 2 — Barnum Thời Gian & Kiểm Mù Lịch Sử"),
+                ("docs/nghien-cuu-bat-tu/03-PHAP-Y-VAN-BAN-THAC-THONG-TIN-VA-TONG-KET-SU-MENH-11-THI-NGHIEM.md", "Chuyên khảo 3 — Pháp Y Văn Bản & Tổng Kết 11 Thí Nghiệm"),
+                ("docs/nghien-cuu-bat-tu/04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md", "Chuyên khảo 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh"),
+                ("docs/nghien-cuu-bat-tu/05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md", "Chuyên khảo 5 — Bát Tự Hà Lạc & Quỹ Đạo 384 Hào"),
+                ("docs/nghien-cuu-bat-tu/06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md", "Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun"),
+                ("docs/nghien-cuu-bat-tu/07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md", "Chuyên khảo 7 — Phân Bố Nền Tương Hợp Bát Tự, Thần Số & Tết 2027"),
+                ("docs/nghien-cuu-bat-tu/08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md", "Chuyên khảo 8 — Độ Nhạy Giờ Dạ Tý 23h & Tháng Giêng 2027"),
+                ("docs/nghien-cuu-bat-tu/09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md", "Chuyên khảo 9 — Kỳ Môn Hai Phái & Ma Trận 60 Hoa Giáp Tết 2027"),
+            ],
+        )
+    if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:
+        _build_edition(
+            book_id="trach-nhat-xong-dat-tet-2027",
+            title_vi="Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
+            author="Viện Bát Tự Thực Chứng · YI-Chronos",
+            school="lich_phong_thuy",
+            description="Quy chiếu Hiệp Kỷ Biện Phương Thư (phạm vi công cộng), Hạc Thần 60 Hoa Giáp và tỷ lệ nền 3.600 cặp Hoa Giáp.",
+            sources=[
+                ("docs/nghien-cuu-tet-2027/01-TET-DINH-MUI-2027-XUAT-HANH-KHAI-TRUONG.md", "Phần 1 — Xuất Hành, Khai Trương & Mở Hàng Tết Đinh Mùi 2027"),
+                ("docs/nghien-cuu-tet-2027/04-XONG-DAT-KHAI-TRUONG-VA-TY-LE-NEN-60-TUOI-2027.md", "Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027"),
+                ("docs/nghien-cuu-tet-2027/02-KIEM-CHUNG-THAN-SO-PYTAGO-CHALDEAN-BARNUM.md", "Phụ lục — Kiểm Chứng Barnum Thần Số Học Pytago & Chaldean"),
+            ],
+            drop_section_prefixes=("## 3. Đợt 11",),
+        )
     return 0
 
 

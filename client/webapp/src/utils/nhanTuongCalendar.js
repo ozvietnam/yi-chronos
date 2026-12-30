@@ -24,7 +24,9 @@ function formatFloatingLocal(date) {
 function escapeIcsText(raw) {
   return String(raw || "")
     .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
+    // eslint-disable-next-line no-control-regex -- RFC 5545 §3.3.11 cấm ký tự điều khiển trong TEXT
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,");
 }
@@ -37,11 +39,13 @@ function escapeIcsText(raw) {
  */
 export function buildSevenDayPlanIcs(sevenDayPlan, baseDate = new Date()) {
   if (!Array.isArray(sevenDayPlan) || sevenDayPlan.length === 0) return "";
-  const validSteps = sevenDayPlan.filter((s) => s && typeof s.action_vi === "string" && s.action_vi.trim());
+  const validSteps = sevenDayPlan
+    .filter((s) => s && typeof s.action_vi === "string" && s.action_vi.trim())
+    .slice(0, 3);
   if (validSteps.length === 0) return "";
 
+  if (!(baseDate instanceof Date) || Number.isNaN(baseDate.getTime())) return "";
   const base = new Date(baseDate.getTime());
-  if (Number.isNaN(base.getTime())) return "";
 
   const stamp =
     `${base.getUTCFullYear()}${pad2(base.getUTCMonth() + 1)}${pad2(base.getUTCDate())}` +
