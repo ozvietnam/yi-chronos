@@ -45,7 +45,9 @@ _SAO_VI = {"tu_vi": "Tử Vi", "thien_co": "Thiên Cơ", "thai_duong": "Thái D�
            "thien_dong": "Thiên Đồng", "liem_trinh": "Liêm Trinh", "thien_phu": "Thiên Phủ",
            "thai_am": "Thái Âm", "tham_lang": "Tham Lang", "cu_mon": "Cự Môn", "thien_tuong": "Thiên Tướng",
            "thien_luong": "Thiên Lương", "that_sat": "Thất Sát", "pha_quan": "Phá Quân"}
-DAO_HOA_TINH = {"hong_loan", "thien_hy", "ham_tri", "thien_rieu", "dao_hoa", "dai_hao_nien"}
+# "ham_tri" là mã chuẩn duy nhất của Hàm Trì/Đào Hoa do la_so_input_builder phát ra (không dùng khóa chết "dao_hoa").
+# Tỷ lệ nền trên toàn không gian 518.400 lá hợp lệ: có >= 1 sao nhóm này là 272.400/518.400 (52,55%).
+DAO_HOA_TINH = {"hong_loan", "thien_hy", "ham_tri", "thien_rieu", "dai_hao_nien"}
 CO_QUA = {"co_than", "qua_tu"}
 
 
@@ -132,13 +134,13 @@ def duyen_ca_nhan(ls: dict, tuoi_mu: int | None = None, gender: str = "M") -> di
         tin_hieu.append(("vuong", "Có Hóa Kỵ ở Phu Thê. " + (rieng["loi"] if rieng else "")
                          + ("" if rieng and rieng["nhe"] else " Chuyện tình dễ vướng mắc, trăn trở; "
                             "cần học buông cái 'phải hoàn hảo' và giao tiếp thẳng.")))
-    # tổng kết sớm/muộn
+    # tổng kết sớm/muộn (tỷ lệ nền trên 518.400 lá hợp lệ: 307.368 lá = 59,29% rơi vào "muộn / kén chọn")
     muon = bool(cq) or any(s in ("tu_vi", "that_sat", "pha_quan") for s in sao) or not sao
     return {
         "phu_the_chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "diem_dao_hoa": diem_dao_hoa,
         "xu_huong": "muộn / kén chọn" if muon else "thuận / dễ có duyên",
-        "tin_hieu": [{"loai": l, "noi_dung": n} for l, n in tin_hieu],
+        "tin_hieu": [{"loai": loai, "noi_dung": n} for loai, n in tin_hieu],
         "cach_van_hanh": [
             "Mệnh là động từ: lá số nói thiên hướng, còn 'có duyên hay không' do bạn vận hành.",
             "Nếu thiên muộn/kén: bớt cầu toàn, mở rộng môi trường gặp gỡ, cho người ta cơ hội hiểu mình.",
@@ -179,8 +181,9 @@ def dao_hoa_van(ls: dict, birth_year: int, nam_xem: int, n_nam: int = 12) -> dic
     return {
         "tu_nam": nam_xem, "den_nam": nam_xem + n_nam - 1,
         "nam_co_duyen": nam_cat,
-        "ghi_chu": "Năm sao hỉ (Hồng Loan/Thiên Hỷ) chiếu Mệnh hoặc Phu Thê = cửa sổ duyên dễ khởi. "
-                   "Đây là XU HƯỚNG thuận, không phải lời hứa — vẫn cần bạn chủ động bước ra.",
+        "ghi_chu": "Năm sao hỉ (Hồng Loan/Thiên Hỷ) chiếu Mệnh hoặc Phu Thê = cửa sổ duyên dễ khởi "
+                   "(trong chu kỳ 12 năm, mọi lá số đều có cố định 4/12 năm lặp lại theo vòng chi). "
+                   "Đây là XU HƯỚNG tham khảo theo kinh nghiệm cổ nhân, không phải lời hứa — vẫn cần bạn chủ động bước ra.",
     }
 
 

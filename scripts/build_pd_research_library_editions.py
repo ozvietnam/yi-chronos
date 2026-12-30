@@ -68,6 +68,16 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"`?trach_nhat\.py`?"), "mô-đun lịch pháp"),
     (re.compile(r"`?tim_gio\.py`?"), "bộ đối chiếu giờ sinh"),
     (re.compile(r"`?vat_ly_kien_truc\.py`?"), "mô hình vật lý kiến trúc"),
+    (re.compile(r"`?menh_hop_cach\.py`?"), "bộ xét hợp cách Hà Lạc"),
+    (re.compile(r"`?benh_thuoc_detector\.py`?"), "bộ nhận diện bệnh–thuốc"),
+    (re.compile(r"`?gieo_duyen\.py`?"), "bộ gieo duyên hợp tuổi"),
+    (re.compile(r"`?compatibility\.py`?"), "bộ tính tương hợp"),
+    (re.compile(r"`?hoa_cong\.py`?"), "bộ tính hóa công"),
+    (re.compile(r"`?suc_khoe\.py`?"), "bộ luận sức khỏe"),
+    (re.compile(r"`?hoa_giai\.py`?"), "bộ gợi ý điều hòa"),
+    (re.compile(r"`?di_biet_sach\.py`?"), "bảng dị biệt sách cổ"),
+    (re.compile(r"`?so_doi_song_ty_le\.py`?"), "bảng tỷ lệ sổ đời sống"),
+    (re.compile(r"`?\bcast\.py`?"), "bộ lập lá số"),
     (re.compile(r"`?test_kiem_chung_bat_tu_dot_\d+\.py`?\s*\([^)]*\)"), "đã qua kiểm thử tự động"),
     (re.compile(r"`?test_kiem_chung_bat_tu_dot_\d+\.py`?"), "bộ kiểm thử tự động"),
     (re.compile(r"`?kiem_chung_bat_tu_dot_\d+\.py`?"), "kịch bản đo thực chứng"),
@@ -270,11 +280,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 11 Chuyên Khảo (v3.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 12 Chuyên Khảo (v4.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 11 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 2027, Lập Xuân vs Tết, Bát Trạch và Phi Tinh Đinh Mùi 2027.",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v3.0.pdf",
+            description="Tổng hợp 12 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Lập Xuân vs Tết, Bát Trạch và Phi Tinh Đinh Mùi 2027.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v4.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -288,6 +298,7 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md", "Chuyên khảo 9 — Kỳ Môn Hai Phái & Ma Trận 60 Hoa Giáp Tết 2027"),
                 ("docs/nghien-cuu-bat-tu/10-NAM-2027-THAN-SO-11-LAP-XUAN-VA-10-NHAT-CHU.md", "Chuyên khảo 10 — Năm 2027: Thần Số 11/2, Lập Xuân vs Tết & 10 Nhật Chủ"),
                 ("docs/nghien-cuu-bat-tu/11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md", "Chuyên khảo 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng"),
+                ("docs/nghien-cuu-bat-tu/12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md", "Chuyên khảo 12 — Thần Số Học 1900–2050: 3 Công Thức & Phân Bố Nền"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:

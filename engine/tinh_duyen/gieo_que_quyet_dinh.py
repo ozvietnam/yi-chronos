@@ -288,7 +288,7 @@ def gieo_que_tinh_duyen(
                 "Lúc Anh/Em nghĩ về việc này, quanh mình có hiện tượng gì bất thường "
                 "không? (tiếng động, vật rơi, người/vật xuất hiện, con vật, lời ai vừa nói…)"
             ),
-            "ly_do": "Ngoại ứng là một trong 4 bước; engine KHÔNG tự bịa — phải lấy từ user.",
+            "ly_do": "Ngoại ứng là một trong 4 bước; hệ thống không tự bịa — phải lấy từ người hỏi.",
         },
         "buoc_4_tu_the": {
             "ten": "Tư thế thân thể lúc hỏi — BẮT BUỘC HỎI user",
@@ -322,13 +322,13 @@ def gieo_que_tinh_duyen(
             "mot_cau_mot_que": "Một câu hỏi → một phép → một quẻ.",
         },
         "_paradigm": (
-            "Mai Hoa = QUAN-VẬT-TRACE-TÍNH, KHÔNG predict (Iron Rule #4). Quẻ phản chiếu "
+            "Mai Hoa = quan sát để hiểu tính chất thời điểm, KHÔNG predict. Quẻ phản chiếu "
             "khoảnh khắc Em hỏi đang ở vị trí nào trong tổng thể — KHÔNG phán cát/hung, "
             "KHÔNG chốt nên/không cưới/chia tay. Quyết định là của Em; quẻ chỉ soi tâm."
         ),
         "source_ref": SOURCE_REF,
         "_disclaimer": (
-            "Engine chỉ LẬP quẻ + dựng khung 4 bước (đọc đồng dạng). Bước 3 (ngoại ứng) "
+            "Hệ thống chỉ LẬP quẻ + dựng khung 4 bước (đọc đồng dạng). Bước 3 (ngoại ứng) "
             "và bước 4 (tư thế thân) BẮT BUỘC lấy từ user — chưa có thì luận chưa trọn. "
             "Không bói thay quyết định: quẻ soi tâm, người tự chọn."
         ),

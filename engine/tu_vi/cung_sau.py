@@ -21,29 +21,29 @@ PHUC = {
     "liem_trinh": "đắc địa cứu bĩ lúc bí lại thông; cùng Thiên Đồng vừa phúc vừa thọ",
     "thien_phu": "an tĩnh hưởng phúc; cùng Tử Vi an dật",
     "thai_am": "miếu hưởng phúc êm; hãm thêm sát thì lao phiền",
-    "tham_lang": "lao tâm khổ tứ; cùng Tử Vi mãn niên nhàn tản; cùng Liêm Trinh phận mỏng",
+    "tham_lang": "lao tâm khổ tứ; cùng Tử Vi mãn niên nhàn tản; cùng Liêm Trinh cổ văn ví là dễ vất vả, cần giữ tâm sức",
     "cu_mon": "lao lực bất an; cùng Thiên Đồng hưởng phúc; cùng Thái Dương vui buồn thất thường",
     "thien_tuong": "an dật hưởng phúc hữu thọ; cùng Tử Vi khoái lạc; cùng Thái Dương phúc thọ song toàn",
     "thien_luong": "thanh nhàn hưởng phúc, có thọ",
     "that_sat": "nhập miếu hưởng phúc, hãm + sát lao tâm phí lực (cổ văn có cách nói khắt khe cho nữ mệnh xưa, hiện nay không áp dụng — chỉ hiểu là nhắc giữ cân bằng tâm sức)",
     "pha_quan": "lao tâm phí lực; cùng Tử Vi an lạc; thêm sát thì nhiễu buồn lo",
 }
-# Nô Bộc per chính tinh (Toàn Thư tr.88-89, nguyên nghĩa)
+# Nô Bộc per chính tinh (Toàn Thư tr.88-89, diễn đạt tôn trọng cổ văn & người đọc hiện đại)
 NO = {
-    "tu_vi": "đắc lực, người dưới hỗ trợ sinh tài; gặp sát dễ gặp cộng sự thiếu trung thực hoặc bất hòa",
-    "thien_co": "miếu vượng chủ, hãm cung oán chủ; gặp sát gặp loại phản phúc khó chơi",
-    "thai_duong": "nhập miếu vượng chủ (nhiều người theo); gặp Cự Môn dễ bị oán; sát → luôn bị phản",
-    "vu_khuc": "miếu địa 'hô một tiếng trăm người thưa'; cùng Thất Sát bội chủ",
-    "thien_dong": "đắc lực; cùng Thái Âm càng hay; gặp sát phản chủ",
-    "liem_trinh": "đắc địa nhất hô bách ứng; hãm gia nhân hay phản; cùng Thất Sát bội chủ",
+    "tu_vi": "đắc lực, cộng sự hỗ trợ sinh tài; gặp sát dễ gặp người thiếu trung thực hoặc bất hòa",
+    "thien_co": "miếu thì trợ lực, hãm dễ nảy sinh oán trách; gặp sát cổ văn nhắc đề phòng cộng sự thiếu nhất quán",
+    "thai_duong": "nhập miếu nhiều người ủng hộ; gặp Cự Môn dễ hiểu lầm, bất mãn; gặp sát cổ văn nhắc dễ gặp người quay lưng",
+    "vu_khuc": "miếu địa 'hô một tiếng trăm người thưa'; cùng Thất Sát cổ văn nhắc khó đồng lòng lâu dài",
+    "thien_dong": "đắc lực; cùng Thái Âm càng hay; gặp sát cổ văn nhắc dễ nảy sinh bất hòa, thiếu gắn bó",
+    "liem_trinh": "đắc địa nhất hô bách ứng; hãm cổ văn nhắc người cộng tác dễ bất mãn; cùng Thất Sát cần minh bạch cam kết",
     "thien_phu": "nhất hô bách nặc; cùng Tử Vi giúp chủ",
-    "thai_am": "miếu nhiều kẻ hầu người hạ; cùng Thái Dương càng hay",
-    "tham_lang": "cùng Vũ Khúc chẳng giúp ích việc gì",
-    "cu_mon": "thường khẩu thiệt với kẻ dưới",
+    "thai_am": "miếu nhiều người hỗ trợ quanh mình; cùng Thái Dương càng hay",
+    "tham_lang": "cùng Vũ Khúc cổ văn nhận xét khó hỗ trợ nhiều về công việc",
+    "cu_mon": "thường dễ lời qua tiếng lại với cộng sự hoặc người dưới quyền",
     "thien_tuong": "có người giúp việc đắc lực",
-    "thien_luong": "nhiều gia nhân; cùng Thiên Đồng thuộc hạ biết bảo vệ chủ",
+    "thien_luong": "nhiều người trợ giúp; cùng Thiên Đồng cộng sự biết bảo vệ, giữ uy tín chung",
     "that_sat": "cổ văn cảnh báo dễ gặp cộng sự hoặc người dưới thiếu trung tín; cùng Vũ Khúc cần giữ ranh giới và giám sát rõ",
-    "pha_quan": "nhập miếu gia nhân đắc lực, hãm chiêu oán bội chủ; gặp sát nguy hiểm",
+    "pha_quan": "nhập miếu người hỗ trợ đắc lực; hãm cổ văn nhắc dễ nảy sinh oán trách, thiếu trung tín; gặp sát nên giữ ranh giới cẩn trọng",
 }
 
 

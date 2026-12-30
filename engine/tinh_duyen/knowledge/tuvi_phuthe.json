@@ -2,7 +2,7 @@
   "_meta": {
     "ten": "Tri thức Tình Duyên / Hôn Nhân cho NỮ MỆNH — Tử Vi Đẩu Số",
     "phai": "Trung Châu phái / Tứ Hóa (中州派) — Vương Đình Chi 王亭之",
-    "paradigm": "ĐỌC ĐỒNG DẠNG, KHÔNG BÓI (Iron Rule #4/#6/#8). Mệnh là ĐỘNG TỪ — lá số cho biết TÍNH (cấu trúc bẩm phú), engine đọc cách VẬN HÀNH cái tính đó cho hợp thời, KHÔNG phán 'số cô quả / sát chồng / hôn nhân tan vỡ'. Theo Vương Đình Chi: 不可贸贸然推断 (đừng đoán ẩu), 不可断为定数 (không kết án thành số định). Mọi 'cát/hung' cổ văn được GIỮ NGUYÊN (tiếc dê tiếc lễ) nhưng PHẢI kèm biện-chính hiện đại.",
+    "paradigm": "ĐỌC ĐỒNG DẠNG, KHÔNG BÓI. Mệnh là ĐỘNG TỪ — lá số cho biết TÍNH (cấu trúc bẩm phú), engine đọc cách VẬN HÀNH cái tính đó cho hợp thời, KHÔNG phán 'số cô quả / sát chồng / hôn nhân tan vỡ'. Theo Vương Đình Chi: 不可贸贸然推断 (đừng đoán ẩu), 不可断为定数 (không kết án thành số định). Mọi 'cát/hung' cổ văn được GIỮ NGUYÊN (tiếc dê tiếc lễ) nhưng PHẢI kèm biện-chính hiện đại.",
     "doi_tuong": "NỮ MỆNH (女命) — xem tình duyên + hôn nhân trong tính năng gieo duyên",
     "nguon_chinh": [
       "中州派紫微斗数深造讲义 — 王亭之 (Vương Đình Chi), file /tmp/tc7.txt",
@@ -289,7 +289,7 @@
     ],
 
     "bien_chinh_hien_dai": {
-      "_ghi_chu": "Bắt buộc kèm khi output định thời/cát-hung — đúng paradigm hệ (Iron Rule #4/#6/#8).",
+      "_ghi_chu": "Bắt buộc kèm khi output định thời/cát-hung.",
       "diem_vang": [
         "不可贸贸然推断 — đừng đoán ẩu; sát tinh phải xét cùng chính diệu Mệnh cung.",
         "以今日社会言, 女命反易奋发 — thời nay, sao 'cô khắc' (Vũ Khúc/Thất Sát/Phá Quân/Hỏa Linh) lại GIÚP nữ tự lập, thành đạt.",
