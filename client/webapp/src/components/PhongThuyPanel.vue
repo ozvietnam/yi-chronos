@@ -42,9 +42,15 @@ const xdForm = ref({
 const dtResult = ref(null);
 const tnResult = ref(null);
 const tetResult = ref(null);
+const tetScanItems = ref([]);
 const xdResult = ref(null);
 const loading = ref(false);
 const error = ref("");
+
+const TET_2027_DATES = Array.from({ length: 10 }, (_, idx) => {
+  const d = 6 + idx;
+  return `2027-02-${String(d).padStart(2, "0")}`;
+});
 
 const bandLabelVi = (band) => ({
   uu_tien_cao: "Ưu tiên cao",
@@ -137,6 +143,40 @@ async function runTetXuatHanh() {
   } finally {
     loading.value = false;
   }
+}
+
+async function runTetScan10Days() {
+  loading.value = true;
+  error.value = "";
+  tetScanItems.value = [];
+  try {
+    const results = await Promise.all(
+      TET_2027_DATES.map(async (targetDate) => {
+        const qs = new URLSearchParams({
+          target_date: targetDate,
+          purpose: tetForm.value.purpose,
+        });
+        if (tetForm.value.birth_year) qs.set("birth_year", String(tetForm.value.birth_year));
+        const r = await fetch(`/api/phong-thuy/tet-xuat-hanh?${qs.toString()}`);
+        if (!r.ok) {
+          const body = await r.json().catch(() => ({}));
+          throw new Error(loiDeHieu(r.status, body.detail));
+        }
+        return r.json();
+      }),
+    );
+    tetScanItems.value = results;
+    if (results.length) tetResult.value = results[0];
+  } catch (e) {
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+function selectScannedTetDay(item) {
+  tetForm.value.target_date = item.date;
+  tetResult.value = item;
 }
 
 async function runXongDat() {
@@ -414,6 +454,53 @@ async function runXongDat() {
         <button type="button" class="pt-btn-primary" :disabled="loading" @click="runTetXuatHanh">
           {{ loading ? "Đang tính..." : "Xem ngày Xuất Hành / Khai Trương" }}
         </button>
+        <button type="button" class="pt-tab pt-btn-scan10" :disabled="loading" @click="runTetScan10Days">
+          Quét Mùng 1 → Mùng 10 Tết 2027
+        </button>
+      </div>
+
+      <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
+        <div class="pt-table-wrap">
+          <table class="pt-table">
+            <thead>
+              <tr>
+                <th>Dương / Âm</th>
+                <th>Can Chi</th>
+                <th>Trực · Hoàng/Hắc</th>
+                <th>Đánh giá</th>
+                <th>Hỷ / Tài / Hạc</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="it in tetScanItems"
+                :key="it.date"
+                class="pt-scan10-row"
+                :class="{ 'pt-scan10-active': tetResult?.date === it.date }"
+              >
+                <td><strong>{{ it.date }}</strong><br /><span class="pt-muted">Âm {{ it.lunar.label }}</span></td>
+                <td>{{ it.can_chi.day }}</td>
+                <td>
+                  {{ it.truc.ten }} ·
+                  <span :class="it.hoang_hac.is_hoang_dao ? 'pt-good' : 'pt-muted'">{{ it.hoang_hac.ten }}</span>
+                </td>
+                <td>
+                  {{ it.label_vi }}
+                  <span v-if="it.flags_ky?.length" class="pt-cell-flags"><br />Lưu ý: {{ it.flags_ky.join(", ") }}</span>
+                </td>
+                <td class="pt-muted">
+                  Hỷ: {{ it.directions?.hy_than }}<br />
+                  Tài: {{ it.directions?.tai_than }}<template v-if="it.directions?.hac_than"><br />
+                  Hạc: {{ it.directions.hac_than.in_heaven ? "Trên trời" : it.directions.hac_than.direction_vi }}</template>
+                </td>
+                <td>
+                  <button type="button" class="pt-tab" @click="selectScannedTetDay(it)">Xem giờ</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div v-if="tetResult" class="pt-results">
@@ -680,6 +767,8 @@ async function runXongDat() {
 .pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
 .pt-table th { color: var(--read-han, #e8be5a); }
 .pt-good { color: var(--read-green, #9ecbb3); font-weight: 600; }
+.pt-btn-scan10 { margin-left: 8px; }
+.pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }
 .pt-pdf-box {
   margin-top: 14px;
   padding: 10px 12px;

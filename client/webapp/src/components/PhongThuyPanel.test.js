@@ -193,3 +193,38 @@ it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông 
   await flush();
   expect(host.querySelector(".pt-xd-empty")?.textContent).toContain("Chưa có tuổi khách phù hợp");
 });
+
+it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn được dòng xem chi tiết", async () => {
+  await mountPanel();
+  host.querySelectorAll(".pt-tab")[2].click();
+  await flush();
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    const u = String(url);
+    const m = u.match(/target_date=(\d{4}-\d{2}-\d{2})/);
+    const dt = m ? m[1] : "2027-02-06";
+    const dayNum = Number(dt.slice(-2)) - 5;
+    return okJson({
+      date: dt,
+      lunar: { label: `${String(dayNum).padStart(2, "0")}/01` },
+      can_chi: { day: dayNum === 9 ? "Giáp Tý" : "Bính Thìn", year: "Đinh Mùi" },
+      purpose_label_vi: "Xuất hành đầu xuân",
+      label_vi: dayNum === 9 ? "Rất thuận (tham khảo)" : "Thuận lợi (tham khảo)",
+      purpose_note_vi: "Ghi chú.",
+      truc: { ten: dayNum === 9 ? "Khai" : "Mãn", hop: "Khai trương" },
+      hoang_hac: { ten: "Thanh Long", is_hoang_dao: true },
+      flags_ky: [],
+      directions: { hy_than: "Đông Bắc", tai_than: "Đông Nam" },
+      auspicious_hours: [{ branch: "Tý", time_range: "23:00–00:59", than: "Thanh Long" }],
+      base_rate_note: "Giờ Hoàng Đạo 6/12 = 50%.",
+    });
+  }));
+  host.querySelector(".pt-btn-scan10").click();
+  await flush();
+  const rows = host.querySelectorAll(".pt-scan10-row");
+  expect(rows.length).toBe(10);
+  expect(rows[0].textContent).toContain("2027-02-06");
+  expect(rows[8].textContent).toContain("Giáp Tý");
+  rows[8].querySelector("button").click();
+  await flush();
+  expect(host.querySelector(".pt-reconcile")?.textContent).toContain("2027-02-14");
+});
