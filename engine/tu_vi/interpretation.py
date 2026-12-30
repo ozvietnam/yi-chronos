@@ -187,7 +187,7 @@ def interpret_palace(
     # Hóa attachments where the hóa'd star (chính tinh hoặc phụ tinh) sits in THIS palace.
     star_to_hoa = {star: hoa for hoa, star in tu_hoa.items()}
     hoa_attachments = []
-    for s in (*chinh_at_palace, *(phu_at_palace or ())):
+    for s in dict.fromkeys((*chinh_at_palace, *(phu_at_palace or ()))):
         if s in star_to_hoa:
             hoa_attachments.append({
                 "star": s,

@@ -44,3 +44,22 @@ def test_interpret_la_so_verdict_thresholds_all_reachable() -> None:
                 assert "vùng trung vị" in v
                 seen.add("mid")
     assert seen == {"lo", "mid", "hi"}, f"Thiếu nhánh verdict: {seen}"
+
+
+def test_interpret_palace_vcd_keeps_phu_hoa_and_dedups() -> None:
+    from engine.tu_vi.interpretation import interpret_palace
+
+    # Vô Chính Diệu có phụ tinh mang hóa: giữ hoa_attachments, giữ polarity_tag='empty'
+    r_vcd = interpret_palace("Quan Lộc", "Mùi", [], {"Khoa": "Văn Khúc", "Kỵ": "Văn Xương"}, phu_at_palace=["Văn Khúc", "Văn Xương"])
+    assert r_vcd.polarity_tag == "empty"
+    assert {(a["hoa"], a["star"]) for a in r_vcd.hoa_attachments} == {("Khoa", "Văn Khúc"), ("Kỵ", "Văn Xương")}
+
+    # Không đếm đúp khi caller truyền trùng sao giữa chính tinh và phụ tinh
+    r_dup = interpret_palace("Mệnh", "Tý", ["Tử Vi"], {"Lộc": "Tử Vi"}, phu_at_palace=["Tử Vi"])
+    assert len(r_dup.hoa_attachments) == 1
+
+    # Tương thích ngược khi bỏ key phu_tinh trong la_so
+    la = cast_la_so(lunar_month=5, lunar_day=15, hour_branch="Ngọ", year_stem="Giáp", year_branch="Tý", gender="nam")
+    la_no_phu = {k: v for k, v in la.items() if k != "phu_tinh"}
+    res = interpret_la_so(la_no_phu)
+    assert len(res["palace_readings"]) == 12
