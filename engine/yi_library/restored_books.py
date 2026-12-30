@@ -673,6 +673,19 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     if not (manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN"):
         raise PermissionError("Chỉ cho phép xuất PDF đối với sách thuộc phạm vi công cộng (Public Domain).")
 
+    safe_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", book_id).strip("-") or "sach-co"
+    filename = f"yi-chronos-{safe_slug}.pdf"
+
+    # Ưu tiên ấn bản PDF đã dàn trang sẵn trong `data/published/` (< 5 ms), vẫn giữ an toàn đường dẫn
+    rel_pub = manifest.get("published_pdf")
+    if isinstance(rel_pub, str) and rel_pub.strip().startswith("data/published/") and rel_pub.strip().endswith(".pdf"):
+        pub_root = (_PROJECT_ROOT / "data" / "published").resolve()
+        cand_pub = (_PROJECT_ROOT / rel_pub.strip()).resolve()
+        if cand_pub.is_relative_to(pub_root) and cand_pub.is_file():
+            pub_bytes = cand_pub.read_bytes()
+            if pub_bytes.startswith(b"%PDF-"):
+                return pub_bytes, cand_pub.name
+
     title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
     author = str(manifest.get("author") or "Tư liệu công cộng")
     subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
@@ -681,8 +694,6 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     digest = hashlib.sha256(
         f"v2|{title}|{author}|{md_text}".encode("utf-8")
     ).hexdigest()[:16]
-    safe_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", book_id).strip("-") or "sach-co"
-    filename = f"yi-chronos-{safe_slug}.pdf"
 
     cache_dir = Path(tempfile.gettempdir()) / "yi_restored_pdf_cache"
     cache_file = cache_dir / f"{safe_slug}-{digest}.pdf"

@@ -363,7 +363,20 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         for tok in forbidden:
             assert tok not in body["content_md"], f"{slug} còn lọt {tok!r}"
 
-    pdf_r = TestClient(app).get("/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf")
-    assert pdf_r.status_code == 200 and pdf_r.content.startswith(b"%PDF-")
+    client = TestClient(app)
+    expected_pdfs = {
+        "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
+        "nhan-tuong-ma-y-toan-bien-thai-thanh": "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
+        "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
+        "nhan-tuong-tay-phuong-cheiro-galton": "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
+    }
+    for slug, pdf_name in expected_pdfs.items():
+        pdf_r = client.get(f"/api/library/restored-books/{slug}/export-pdf")
+        assert pdf_r.status_code == 200 and pdf_r.content.startswith(b"%PDF-")
+        pub_path = Path(__file__).resolve().parents[1] / "data" / "published" / pdf_name
+        if pub_path.is_file():
+            assert len(pdf_r.content) > 100_000, f"{pdf_name} quá nhỏ: {len(pdf_r.content)}"
+            assert pdf_r.content == pub_path.read_bytes(), f"{slug} chưa phục vụ đúng PDF đã dàn trang"
+            assert pdf_name in pdf_r.headers.get("content-disposition", "")
 
 

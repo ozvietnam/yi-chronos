@@ -8,6 +8,7 @@
   "extractor": "lop_chu",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
   "sources_http_200": [
     "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
     "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
@@ -17,7 +18,7 @@
     "https://commons.wikimedia.org/wiki/File:NLC416-13jh000627-43059_%E7%A5%9E%E7%9B%B8%E6%B0%B4%E9%8F%A1%E9%9B%86_%E7%AC%AC1%E5%8D%B7.pdf",
     "https://commons.wikimedia.org/wiki/File:GGZBCK424_%E6%96%B0%E5%88%8A%E6%A0%A1%E6%AD%A3%E5%A2%9E%E9%87%8B%E5%90%88%E4%BD%B5%E9%BA%BB%E8%A1%A3%E5%85%88%E7%94%9F%E4%BA%BA%E7%9B%B8%E7%B7%A8_%E7%A5%9E%E7%9B%B8%E6%B0%B4%E9%8F%A1%E9%9B%86_%E5%A4%AA%E6%A5%B5%E6%95%B8_%E5%A4%AA%E6%A5%B5%E6%95%B8.pdf"
   ],
-  "editorial_filter_note": "Chỉ trích nguyên văn cổ bản trước năm 1912; loại bỏ bài tựa/diễn giải hiện đại (Lý Kiến Quân, mục giải thích mạng), câu phán tuổi thọ/bệnh tật và định kiến giới tính.",
-  "total_pages": 8,
-  "chars": 11824
+  "total_pages": 69,
+  "chars": 27887,
+  "pdf_bytes": 1271955
 }

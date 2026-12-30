@@ -127,8 +127,9 @@ async function applyDemoPersona(persona) {
   stopCamera();
   clearAllFiles();
   Object.assign(form.face, persona.patch.face);
-  Object.assign(form.palm, persona.patch.palm);
-  Object.assign(form.demeanor, persona.patch.demeanor);
+  Object.assign(form.palm, { digit_2d_length: "", digit_4d_length: "", self_measured_2d4d: true }, persona.patch.palm);
+  Object.assign(form.demeanor, { chi_la_thoi_thai: false }, persona.patch.demeanor);
+  form.fingerprint.doi_suy_dien_van_menh = false;
   Object.assign(tamDinhMarks, persona.patch.marks);
   tamDinhTouched.value = true;
   resetFingerprints();
@@ -990,9 +991,9 @@ onBeforeUnmount(() => {
                 <circle cx="120" cy="158" r="4.5" class="svg-nhac-dot" />
                 <text x="120" y="150" text-anchor="middle" class="svg-nhac-lbl">Trung</text>
                 <circle cx="76" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="74" y="169" text-anchor="end" class="svg-nhac-lbl">Đông</text>
+                <text x="76" y="172" text-anchor="middle" class="svg-nhac-lbl">Đông</text>
                 <circle cx="164" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="166" y="169" text-anchor="start" class="svg-nhac-lbl">Tây</text>
+                <text x="164" y="172" text-anchor="middle" class="svg-nhac-lbl">Tây</text>
                 <circle cx="120" cy="224" r="4" class="svg-nhac-dot" />
                 <text x="120" y="250" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
               </g>
