@@ -292,11 +292,18 @@ def test_pack_w4_clean_customer_copy():
     data = json.loads(
         (_PACKS_DIR / "pack_w4_rule_cards_full_12_schools.json").read_text(encoding="utf-8")
     )
-    bad_re = re.compile(r"revid=|UTF-16|\b[a-z]+_[a-z0-9_]+\b|\(\s*,|Python|holdout|\bD_4\b")
+    bad_re = re.compile(
+        r"revid=|UTF-16|\b[a-z]+_[a-z0-9_]+\b|\(\s*,|Python|holdout|\bD_4\b"
+        r"|giao diện|mô-đun|trạng thái chưa xác minh|thông báo thẳng cho người dùng"
+        r"|dữ liệu giữ ngoài|hàm băm|toán tử logic|bộ sinh quái|hàm bước nhảy",
+        re.IGNORECASE,
+    )
     cards = data.get("rule_cards") or []
     assert len(cards) >= 48, f"Số thẻ W4 quá ít: {len(cards)}"
     for card in cards:
         cid = card.get("card_id", "")
+        ps = str(card.get("primary_statement_vi") or "").strip()
+        assert ps.endswith((".", "!", "?", "”")), f"{cid}.primary_statement_vi thiếu dấu chấm cuối câu: {ps!r}"
         fields = [
             ("primary_statement_vi", card.get("primary_statement_vi") or ""),
             ("reversed_statement_vi", card.get("reversed_statement_vi") or ""),
