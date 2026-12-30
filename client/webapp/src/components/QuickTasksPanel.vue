@@ -18,6 +18,10 @@ const AuspiciousDayPanel = lazyPanel(() => import("./wiki/AuspiciousDayPanel.vue
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { kemMui } from "../lib/dongHo.js";
 
+const props = defineProps({
+  collapsed: { type: Boolean, default: false },
+});
+
 const activeTask = ref(null);  // null | 'auspicious' | 'quiz' | 'marriage' | 'life'
 const quizSan = ref({});       // ngày sinh, giới tính đã gõ dở ở trang đầu: khỏi bắt gõ lại
 
@@ -108,6 +112,44 @@ defineExpose({ openTask });
 
 <template>
   <div class="quick-tasks">
+    <details v-if="collapsed" class="qt-collapsed">
+      <summary>Công cụ tra cứu nhanh khác (Xem ngày tốt · Tìm giờ sinh · Hợp tuổi · Báo cáo Bát Tự)</summary>
+      <div class="qt-grid qt-grid-in-details">
+        <div class="qt-card yi-corners auspicious" role="button" tabindex="0" @click="openTask('auspicious')" @keydown.enter="openTask('auspicious')">
+          <div class="qt-icon"><CalendarCheck :size="20" :stroke-width="1.7" /></div>
+          <div class="qt-body">
+            <h4>Xem ngày giờ tốt xấu</h4>
+            <p>Chọn ngày cho việc lớn: chuyển nhà, khai trương, cưới hỏi, khởi công.</p>
+            <span class="qt-cta">Bắt đầu →</span>
+          </div>
+        </div>
+        <div class="qt-card yi-corners quiz" role="button" tabindex="0" @click="openTask('quiz')" @keydown.enter="openTask('quiz')">
+          <div class="qt-icon"><Clock :size="20" :stroke-width="1.7" /></div>
+          <div class="qt-body">
+            <h4>Tìm lại giờ sinh</h4>
+            <p>Không chắc giờ sinh? Máy lập lá số cho từng giờ còn phân vân, rồi hỏi vài câu sách Tử Vi dùng để phân biệt.</p>
+            <span class="qt-cta">Bắt đầu →</span>
+          </div>
+        </div>
+        <div class="qt-card yi-corners marriage" role="button" tabindex="0" @click="openTask('marriage')" @keydown.enter="openTask('marriage')">
+          <div class="qt-icon"><HeartHandshake :size="20" :stroke-width="1.7" /></div>
+          <div class="qt-body">
+            <h4>Hợp tuổi hôn nhân</h4>
+            <p>Hai người bù nhau ở đâu, dễ va nhau ở đâu. Cần tài khoản và hồ sơ của cả hai.</p>
+            <span class="qt-cta">Bắt đầu →</span>
+          </div>
+        </div>
+        <div class="qt-card yi-corners lifeoverview" role="button" tabindex="0" @click="openTask('life')" @keydown.enter="openTask('life')">
+          <div class="qt-icon"><ScrollText :size="20" :stroke-width="1.7" /></div>
+          <div class="qt-body">
+            <h4>Báo cáo Bát Tự 10 mục</h4>
+            <p>Tính cách, công việc, hôn nhân, sức khoẻ theo Bát Tự và Hà Lạc. Miễn phí, <b>in ra giấy hoặc lưu PDF được.</b></p>
+            <span class="qt-cta">Lập báo cáo →</span>
+          </div>
+        </div>
+      </div>
+    </details>
+    <template v-else>
     <div class="qt-header">
       <h3 class="qt-h3">Bạn đang cần việc gì?</h3>
       <p class="qt-hint">Bốn công cụ tra cứu nhanh, đối chiếu thẳng từ nguyên văn sách cổ.</p>
@@ -154,6 +196,7 @@ defineExpose({ openTask });
         </div>
       </div>
     </div>
+    </template>
 
     <div v-if="activeTask === 'auspicious'" class="qt-modal" @click.self="closeTask">
       <div class="qt-modal-content qt-modal-wide">
@@ -262,8 +305,24 @@ defineExpose({ openTask });
 
 <style scoped>
 .quick-tasks {
-  margin: 1rem 0 1.5rem;
-  padding-top: 0.5rem;
+  margin: 0.75rem 0 1rem;
+  padding-top: 0.25rem;
+}
+.qt-collapsed {
+  border: 1px solid var(--read-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--read-surface);
+}
+.qt-collapsed > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--read-heading);
+  user-select: none;
+}
+.qt-grid-in-details {
+  margin-top: 12px;
 }
 
 .qt-header { margin-bottom: 1rem; }

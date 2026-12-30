@@ -12,6 +12,7 @@ import { activePerson, personLabel } from "../stores/userDataStore.js";
 
 const props = defineProps({
   activeTab: { type: String, default: "" },
+  inline: { type: Boolean, default: false },
 });
 const emit = defineEmits(["navigate"]);
 
@@ -152,10 +153,11 @@ function intentBadge(intent) {
 </script>
 
 <template>
-  <!-- Floating button -->
+  <!-- Nút mở Trợ lý (nội tuyến gọn trên đầu trang khi inline=true, không đè chữ/nút mua) -->
   <button
-    v-if="!isOpen"
+    v-if="!isOpen && !(inline && (activeTab === 'hoi-hermes' || activeTab === 'admin-center'))"
     class="hermes-fab"
+    :class="{ 'hermes-inline': inline }"
     type="button"
     @click="openChat"
     title="Trợ lý lá số"
@@ -565,5 +567,30 @@ export default { methods: { renderMarkdown } };
   .hermes-input-row {
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+.hermes-fab.hermes-inline {
+  position: static;
+  bottom: auto;
+  right: auto;
+  z-index: auto;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  box-shadow: none;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .hermes-fab.hermes-inline {
+    width: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hermes-fab.hermes-inline .fab-text { display: none; }
 }
 </style>

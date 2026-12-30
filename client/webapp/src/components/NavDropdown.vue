@@ -143,6 +143,11 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .nav-dd { position: relative; display: inline-flex; }
+.nav-dd-text {
+  max-width: 148px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .nav-dd-trigger {
   display: inline-flex;

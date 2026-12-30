@@ -6,6 +6,10 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useReadingPrefs } from "../composables/useReadingPrefs.js";
 
+const props = defineProps({
+  inline: { type: Boolean, default: false },
+});
+
 const {
   theme, setTheme, incScale, decScale, resetScale, scalePct,
   leading, setLeading, LEADINGS, leadingLabel,
@@ -57,7 +61,7 @@ const LEADING_OPTS = [
 </script>
 
 <template>
-  <div class="rc-root" ref="rootRef">
+  <div class="rc-root" :class="{ 'rc-inline': inline }" ref="rootRef">
     <button
       class="rc-fab"
       :class="{ active: open || focus }"
@@ -283,7 +287,47 @@ const LEADING_OPTS = [
 
 /* Điện thoại: nút nổi che mất chữ và nút bấm, nên đặt ở góc trên của đầu trang. */
 @media (max-width: 720px) {
-  .rc-root { position: absolute; left: auto; right: 26px; top: 24px; bottom: auto; }
-  .rc-panel { left: auto; right: 0; top: 54px; bottom: auto; }
+  .rc-root:not(.rc-inline) { position: absolute; left: auto; right: 26px; top: 24px; bottom: auto; }
+  .rc-root:not(.rc-inline) .rc-panel { left: auto; right: 0; top: 54px; bottom: auto; }
+}
+
+/* Chế độ nội tuyến trên thanh đầu trang — không che khuất chữ hay nút bấm. */
+.rc-root.rc-inline {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+}
+.rc-root.rc-inline .rc-fab {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border-strong);
+  background: var(--read-surface);
+  box-shadow: none;
+}
+.rc-root.rc-inline .rc-fab-a { font-size: 15px; }
+.rc-root.rc-inline .rc-fab-a::after { font-size: 9px; }
+.rc-root.rc-inline .rc-panel {
+  left: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  width: min(268px, calc(100vw - 24px));
+  z-index: 1400;
+}
+@media (max-width: 640px) {
+  .rc-root.rc-inline .rc-panel {
+    position: fixed;
+    top: 62px;
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    width: min(268px, calc(100vw - 24px));
+  }
 }
 </style>

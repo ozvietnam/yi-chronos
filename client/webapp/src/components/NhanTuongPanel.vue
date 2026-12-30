@@ -825,6 +825,7 @@ onBeforeUnmount(stopCamera);
     </div>
 
     <form class="nt-form" @submit.prevent="submitAnalysis">
+      <template v-if="inputMode === 'svg'">
       <nav class="nt-channel-tabs" aria-label="4 phần quan sát">
         <button type="button" :class="{ 'is-active': activeChannel === 'face' }" @click="activeChannel = 'face'">(a) Khuôn mặt &amp; Khí sắc</button>
         <button type="button" :class="{ 'is-active': activeChannel === 'palm' }" @click="activeChannel = 'palm'">(b) Bàn tay &amp; Chỉ tay</button>
@@ -1112,8 +1113,58 @@ onBeforeUnmount(stopCamera);
           <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự" /></label>
         </div>
       </div>
+      </template>
 
       <p v-if="errorMsg" class="nt-alert-vermilion" role="alert">{{ errorMsg }}</p>
+
+      <!-- Chế độ ảnh: giấu phần chỉnh tay vào <details> để trang gọn gấp đôi -->
+      <details v-if="inputMode === 'photo'" class="nt-optional-manual">
+        <summary>Bổ sung giọng nói, giấc ngủ hoặc đối chiếu ngày sinh (tùy chọn)</summary>
+        <div class="nt-optional-body">
+          <div class="nt-t0-box">
+            <label class="nt-inline-check">
+              <input v-model="form.enableT0" type="checkbox" />
+              Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
+              <span v-if="currentProfileName" class="nt-muted">({{ currentProfileName }})</span>
+            </label>
+            <div v-if="form.enableT0" class="nt-grid-3 nt-t0-fields">
+              <label>
+                Hành Nhật Chủ (Bát Tự)
+                <select v-model="form.t0.nhat_chu_hanh" aria-label="Hành Nhật Chủ (chế độ ảnh)">
+                  <option value="">Không nhập</option>
+                  <option value="mộc">Mộc</option>
+                  <option value="hỏa">Hỏa</option>
+                  <option value="thổ">Thổ</option>
+                  <option value="kim">Kim</option>
+                  <option value="thủy">Thủy</option>
+                </select>
+              </label>
+              <label>Chính tinh cung Mệnh <input v-model="form.t0.menh_chinh_tinh_text" type="text" placeholder="vd: Tử Vi, Thiên Phủ" aria-label="Chính tinh cung Mệnh (chế độ ảnh)" /></label>
+              <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự (chế độ ảnh)" /></label>
+            </div>
+          </div>
+          <div class="nt-grid-3">
+            <label>
+              Giọng nói hiện tại
+              <select v-model="form.demeanor.thanh_am" aria-label="Thanh âm (chế độ ảnh)">
+                <option value="chua_ro">Chưa chọn</option>
+                <option value="trong_vang">Trong vang, rõ chữ</option>
+                <option value="tram_am">Trầm ấm, chậm rãi</option>
+                <option value="nhanh_gap">Nhanh, gấp</option>
+                <option value="nho_nhe">Nhỏ, nhẹ</option>
+                <option value="khan_tam_thoi">Đang khan tiếng tạm thời</option>
+              </select>
+            </label>
+            <label>Giờ ngủ đêm qua <input v-model.number="form.demeanor.gio_ngu_dem_qua" type="number" step="0.5" min="0" max="24" aria-label="Giờ ngủ đêm qua (chế độ ảnh)" /></label>
+            <label>Mức căng thẳng (1–5) <input v-model.number="form.demeanor.muc_cang_thang_1_5" type="number" min="1" max="5" aria-label="Mức căng thẳng (chế độ ảnh)" /></label>
+          </div>
+          <div class="nt-check-row">
+            <label><input v-model="form.face.anh_sang_kem" type="checkbox" /> Ánh sáng yếu / ngược sáng</label>
+            <label><input v-model="form.face.thieu_ngu" type="checkbox" /> Đang thiếu ngủ / mệt</label>
+            <label><input v-model="form.demeanor.co_ky_luat_chu_mat" type="checkbox" /> Giữ nếp kỷ luật đều đặn</label>
+          </div>
+        </div>
+      </details>
 
       <div class="nt-submit-row">
         <button type="submit" class="nt-btn-primary" :disabled="loading">
@@ -1148,47 +1199,53 @@ onBeforeUnmount(stopCamera);
         </section>
       </div>
 
-      <!-- Chi tiết số đo 2x2 gọn gàng -->
-      <div class="nt-result-grid">
-        <section class="nt-card">
-          <h3>(a) Khuôn mặt &amp; Sắc mặt</h3>
-          <p v-if="report.channels.face.tam_dinh?.balance_note_vi">{{ report.channels.face.tam_dinh.balance_note_vi }}</p>
-          <ul v-if="report.channels.face.image_metrics?.lighting_issues?.length" class="nt-warn-list">
-            <li v-for="(li, i) in report.channels.face.image_metrics.lighting_issues" :key="i">{{ li }}</li>
-          </ul>
-          <p class="nt-muted">{{ report.channels.face.facs_observation.note_vi }}</p>
-        </section>
-        <section class="nt-card">
-          <h3>(b) Bàn tay &amp; Chỉ tay</h3>
-          <p>{{ report.channels.palm.hand_type.ten }}</p>
-          <p v-if="report.channels.palm.image_metrics?.crease_summary_vi">{{ report.channels.palm.image_metrics.crease_summary_vi }}</p>
-          <p v-if="report.channels.palm.ratio_2d4d?.available">
-            Tỷ lệ ngón trỏ / áp út = <strong>{{ report.channels.palm.ratio_2d4d.ratio }}</strong> — {{ report.channels.palm.ratio_2d4d.band_note_vi }}
-          </p>
-          <ul v-if="report.channels.palm.ratio_2d4d?.warnings?.length" class="nt-warn-list">
-            <li v-for="(w, i) in report.channels.palm.ratio_2d4d.warnings" :key="i">{{ w }}</li>
-          </ul>
-          <p class="nt-muted">{{ report.channels.palm.empirical_disclaimer_vi }}</p>
-        </section>
-        <section class="nt-card">
-          <h3>(c) Dấu vân tay (Galton 1892)</h3>
-          <p>
-            Núi: {{ report.channels.fingerprint.distribution_pct.arch }}% (chuẩn 6,5%) ·
-            Móc: {{ report.channels.fingerprint.distribution_pct.loop }}% (chuẩn 67,5%) ·
-            Xoáy: {{ report.channels.fingerprint.distribution_pct.whorl }}% (chuẩn 26,0%)
-          </p>
-          <p v-if="report.channels.fingerprint.image_classification" class="nt-muted">
-            Ảnh cận cảnh: <strong>{{ report.channels.fingerprint.image_classification.label_vi }}</strong>
-            <span v-if="report.channels.fingerprint.image_classification.reason_vi"> — {{ report.channels.fingerprint.image_classification.reason_vi }}</span>
-          </p>
-          <p class="nt-muted">{{ report.channels.fingerprint.empirical_disclaimer_vi }}</p>
-        </section>
-        <section class="nt-card">
-          <h3>(d) Thanh âm &amp; Thần thái</h3>
-          <p>{{ report.channels.demeanor.thanh_am.note_vi }}</p>
-          <p>{{ report.channels.demeanor.tinh_thai.note_vi }}</p>
-        </section>
-      </div>
+      <!-- Thông số chi tiết từng kênh gom gọn mặc định -->
+      <details class="nt-channel-details">
+        <summary>Xem thông số chi tiết từng kênh &amp; gợi ý bổ sung</summary>
+        <div class="nt-result-grid nt-details-grid">
+          <section class="nt-card">
+            <h3>(a) Khuôn mặt &amp; Sắc mặt</h3>
+            <p v-if="report.channels.face.tam_dinh?.balance_note_vi">{{ report.channels.face.tam_dinh.balance_note_vi }}</p>
+            <ul v-if="report.channels.face.image_metrics?.lighting_issues?.length" class="nt-warn-list">
+              <li v-for="(li, i) in report.channels.face.image_metrics.lighting_issues" :key="i">{{ li }}</li>
+            </ul>
+            <p class="nt-muted">{{ report.channels.face.facs_observation.note_vi }}</p>
+          </section>
+          <section class="nt-card">
+            <h3>(b) Bàn tay &amp; Chỉ tay</h3>
+            <p>{{ report.channels.palm.hand_type.ten }}</p>
+            <p v-if="report.channels.palm.image_metrics?.crease_summary_vi">{{ report.channels.palm.image_metrics.crease_summary_vi }}</p>
+            <p v-if="report.channels.palm.ratio_2d4d?.available">
+              Tỷ lệ ngón trỏ / áp út = <strong>{{ report.channels.palm.ratio_2d4d.ratio }}</strong> — {{ report.channels.palm.ratio_2d4d.band_note_vi }}
+            </p>
+            <ul v-if="report.channels.palm.ratio_2d4d?.warnings?.length" class="nt-warn-list">
+              <li v-for="(w, i) in report.channels.palm.ratio_2d4d.warnings" :key="i">{{ w }}</li>
+            </ul>
+            <p class="nt-muted">{{ report.channels.palm.empirical_disclaimer_vi }}</p>
+          </section>
+          <section class="nt-card">
+            <h3>(c) Dấu vân tay (Galton 1892)</h3>
+            <p>
+              Núi: {{ report.channels.fingerprint.distribution_pct.arch }}% (chuẩn 6,5%) ·
+              Móc: {{ report.channels.fingerprint.distribution_pct.loop }}% (chuẩn 67,5%) ·
+              Xoáy: {{ report.channels.fingerprint.distribution_pct.whorl }}% (chuẩn 26,0%)
+            </p>
+            <p v-if="report.channels.fingerprint.image_classification" class="nt-muted">
+              Ảnh cận cảnh: <strong>{{ report.channels.fingerprint.image_classification.label_vi }}</strong>
+              <span v-if="report.channels.fingerprint.image_classification.reason_vi"> — {{ report.channels.fingerprint.image_classification.reason_vi }}</span>
+            </p>
+            <p class="nt-muted">{{ report.channels.fingerprint.empirical_disclaimer_vi }}</p>
+          </section>
+          <section class="nt-card">
+            <h3>(d) Thanh âm &amp; Thần thái</h3>
+            <p>{{ report.channels.demeanor.thanh_am.note_vi }}</p>
+            <p>{{ report.channels.demeanor.tinh_thai.note_vi }}</p>
+          </section>
+        </div>
+        <ul v-if="report.practice_suggestions_vi?.length" class="nt-card-list nt-plan-extra">
+          <li v-for="(tip, idx) in report.practice_suggestions_vi" :key="idx">{{ tip }}</li>
+        </ul>
+      </details>
 
       <section v-if="report.cross_ref_t0_tnow.provided" class="nt-card nt-card-accent">
         <h3>Đối chiếu cùng lá số ngày sinh</h3>
@@ -1218,9 +1275,6 @@ onBeforeUnmount(stopCamera);
             <p>{{ step.action_vi }}</p>
           </div>
         </div>
-        <ul v-if="report.practice_suggestions_vi?.length" class="nt-card-list nt-plan-extra">
-          <li v-for="(tip, idx) in report.practice_suggestions_vi" :key="idx">{{ tip }}</li>
-        </ul>
       </section>
 
       <!-- Hồ sơ kỹ thuật & kiểm toán thu gọn mặc định (không làm rối mắt khách) -->
@@ -1254,7 +1308,7 @@ onBeforeUnmount(stopCamera);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 14px;
-  padding: 20px 20px 84px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1443,8 +1497,23 @@ onBeforeUnmount(stopCamera);
   font-size: 0.85rem;
 }
 .nt-warn-text { color: var(--read-han, #e8be5a); font-size: 0.84rem; margin: 6px 0 0; }
-.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; padding-right: 112px; }
-@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; padding-right: 0; } .nt-submit-row .nt-btn-primary { width: 100%; } }
+.nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
+@media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
+.nt-optional-manual, .nt-channel-details {
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--read-bg-soft, #16110d);
+  font-size: 0.85rem;
+}
+.nt-optional-manual > summary, .nt-channel-details > summary {
+  cursor: pointer;
+  color: var(--read-text-soft, #e0d2bc);
+  font-weight: 600;
+  user-select: none;
+}
+.nt-optional-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.nt-details-grid { margin-top: 10px; }
 .nt-btn-primary {
   background: var(--read-btn-bg, #e5b74c);
   color: var(--read-btn-fg, #140f0a);

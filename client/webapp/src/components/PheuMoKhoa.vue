@@ -183,14 +183,14 @@ function onNapXong() {
       </div>
     </div>
 
-    <div class="pmk-tiers">
-      <article class="pmk-tier">
+    <div class="pmk-tiers" :class="{ 'pmk-tiers-2': isAuthenticated }">
+      <article v-if="!isAuthenticated" class="pmk-tier">
         <div class="pmk-price"><span>Miễn phí</span><strong>0đ</strong></div>
         <h4>Lưu lá số và hỏi thử</h4>
         <p>Lưu hồ sơ lâu dài, nhận <b>10 lượt hỏi nhanh/ngày</b> và quà điểm danh chào mừng.</p>
         <button type="button" class="pmk-btn-outline" @click="hoiChuyenGia">
           <MessageCircle :size="16" />
-          {{ isAuthenticated ? "Hỏi một câu ngay" : "Đăng ký miễn phí" }}
+          Đăng ký miễn phí
         </button>
       </article>
 
@@ -205,7 +205,6 @@ function onNapXong() {
       </article>
 
       <article class="pmk-tier pmk-tier-hot yi-corners">
-        <span class="pmk-hot-seal">Trọn bộ</span>
         <div class="pmk-price"><span>Trọn bộ 10 chương</span><strong>99 xu</strong></div>
         <h4>Sổ tay đời người và PDF</h4>
         <p>Phân tích sâu trọn lá số: bốn trụ, các thế sao, 8 chặng đại vận, 5 năm tới và tải <b>sách PDF</b> mang tên bạn.</p>
@@ -215,6 +214,7 @@ function onNapXong() {
         </button>
       </article>
     </div>
+    <p class="pmk-rate-note">Quy đổi: 1 xu = 1.000đ · Mở một lần, lưu lâu dài trong tài khoản.</p>
 
     <p v-if="loiVan" class="pmk-err" role="alert">{{ loiVan }}</p>
 
@@ -430,6 +430,15 @@ function onNapXong() {
   .pmk-tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .pmk-tiers.pmk-tiers-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pmk-rate-note {
+  margin: -8px 0 0;
+  font-size: 0.82rem;
+  color: var(--read-text-dim);
+  text-align: center;
 }
 .pmk-tier {
   position: relative;
@@ -455,18 +464,6 @@ function onNapXong() {
     radial-gradient(ellipse 80% 60% at 50% 0%, var(--read-vermilion-soft), transparent 68%),
     linear-gradient(168deg, var(--read-surface-elevated) 0%, var(--read-surface) 100%);
   box-shadow: var(--read-shadow-card);
-}
-.pmk-hot-seal {
-  align-self: flex-start;
-  padding: 2px 9px;
-  margin-bottom: -4px;
-  border-radius: 3px;
-  border: 1px solid var(--read-vermilion);
-  background: var(--read-vermilion-soft);
-  color: var(--read-vermilion-text);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
 .pmk-price {
   display: flex;
