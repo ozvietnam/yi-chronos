@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30",
+  "sourceKitRepo": "ozvietnam/oz-deep-research",
+  "sourceKitCommit": "c3dd7eb",
+  "sourceKitPath": "src/core/yi-character-etymology-and-dialectic-drill-kit.mjs",
+  "YI_LUC_THU_CATEGORIES": [
+    "TUONG_HINH",
+    "CHI_SU",
+    "HOI_Y",
+    "HINH_THANH",
+    "CHUYEN_CHU",
+    "GIA_TA"
+  ],
+  "YI_CHARACTER_ETYMOLOGY_PD_SOURCES": [
+    {
+      "id": "thuyet-van-giai-tu",
+      "titleVi": "Thuyết Văn Giải Tự (Đông Hán · Hứa Thận, 15 quyển /01../15)",
+      "titleZh": "說文解字",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "indexUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97",
+      "httpStatus": 200,
+      "rawCharsSample": 79858,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Template:PD-old (trang con hợp lệ: /01../15, cấm dùng /卷一 hay /卷01)",
+      "role": "Gốc chiết tự Lục Thư và nghĩa sơ khai của 9.353 chữ Hán cổ"
+    },
+    {
+      "id": "kinh-truyen-thich-tu",
+      "titleVi": "Kinh Truyện Thích Từ (Thanh · Vương Dẫn Chi, 1798, 10 quyển nguyên khối)",
+      "titleZh": "經傳釋詞",
+      "url": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%82%B3%E9%87%8B%E8%A9%9E",
+      "httpStatus": 200,
+      "rawCharsSample": 130496,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Tác giả mất 1834 (>190 năm, nguyên khối 130.496 ký tự)",
+      "role": "Giải nghĩa 160 hư từ cổ văn (凡/苟/雖/惟/蓋/則...) chống đọc đảo chiều mệnh đề"
+    },
+    {
+      "id": "khang-hi-tu-dien",
+      "titleVi": "Khang Hi Tự Điển (Thanh · 1716, tra theo bộ thủ & nét)",
+      "titleZh": "康熙字典",
+      "url": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "httpStatus": 200,
+      "rawCharsSample": 3909,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Template:PD-old (trang con theo bộ: 康熙字典/<bộ>/<nét>)",
+      "role": "Đối chiếu dị thể, âm đọc cổ và nghĩa mở rộng qua các triều đại"
+    }
+  ],
+  "YI_CHARACTER_TRAP_URLS": [
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/%E5%8D%B7%E4%B8%80",
+      "reasonCode": "HTTP_404_WRONG_SUBPAGE_FORMAT",
+      "detail": "Định dạng /卷一 trả HTTP 404; phải dùng /01../15."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/%E5%8D%B701",
+      "reasonCode": "HTTP_404_WRONG_SUBPAGE_FORMAT",
+      "detail": "Định dạng /卷01 trả HTTP 404; phải dùng /01../15."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%82%B3%E9%87%8B%E8%A9%9E/%E5%8D%B7%E4%B8%80",
+      "reasonCode": "HTTP_404_NO_CHAPTER_SPLIT",
+      "detail": "Kinh Truyện Thích Từ nằm nguyên khối tại trang gốc (130.496 ký tự), không tách /卷一."
+    },
+    {
+      "url": "https://zh.wikisource.org/wiki/%E5%8A%A9%E5%AD%97%E8%BE%A8%E7%95%A5",
+      "reasonCode": "HTTP_404_MISSING_PAGE",
+      "detail": "Trợ Tự Biện Lược trả HTTP 404 trên zh.wikisource.org."
+    },
+    {
+      "url": "https://github.com/cjkvi/cjkvi-ids",
+      "reasonCode": "STALE_NO_LICENSE",
+      "detail": "Ngưng cập nhật 1.405 ngày và spdxLicense=NONE."
+    },
+    {
+      "url": "https://github.com/skishore/makemeahanzi",
+      "reasonCode": "MIXED_NOASSERTION_LICENSE",
+      "detail": "spdxLicense=NOASSERTION (trộn dữ liệu LGPL/Arphic)."
+    }
+  ],
+  "YI_CLASSICAL_PARTICLE_AST_GRAMMAR": [
+    {
+      "token": "凡",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "phàm",
+      "glossVi": "phàm hễ / mọi trường hợp"
+    },
+    {
+      "token": "皆",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "giai",
+      "glossVi": "đều / toàn bộ"
+    },
+    {
+      "token": "悉",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "tất",
+      "glossVi": "tất thảy / hết thảy"
+    },
+    {
+      "token": "俱",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "câu",
+      "glossVi": "cùng / đều cả"
+    },
+    {
+      "token": "咸",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "hàm",
+      "glossVi": "đều / khắp cả"
+    },
+    {
+      "token": "盡",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "tận",
+      "glossVi": "hết / trọn vẹn"
+    },
+    {
+      "token": "苟",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "cẩu",
+      "glossVi": "nếu quả thực / giả như"
+    },
+    {
+      "token": "若",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "nhược",
+      "glossVi": "nếu như / ví bằng"
+    },
+    {
+      "token": "如",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "như",
+      "glossVi": "giả sử / khi"
+    },
+    {
+      "token": "設",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "thiết",
+      "glossVi": "giả thiết rằng"
+    },
+    {
+      "token": "倘",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "thảng",
+      "glossVi": "nhược bằng / giả dụ"
+    },
+    {
+      "token": "使",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "sử",
+      "glossVi": "giả khiến / nếu để"
+    },
+    {
+      "token": "惟",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "duy",
+      "glossVi": "chỉ riêng / trừ khi"
+    },
+    {
+      "token": "唯",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "duy",
+      "glossVi": "chỉ duy nhất / ngoại lệ"
+    },
+    {
+      "token": "獨",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "độc",
+      "glossVi": "riêng chỉ / duy một"
+    },
+    {
+      "token": "但",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đãn",
+      "glossVi": "chỉ / miễn là"
+    },
+    {
+      "token": "特",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đặc",
+      "glossVi": "chỉ riêng / đặc biệt"
+    },
+    {
+      "token": "第",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đệ",
+      "glossVi": "chỉ cần / duy chỉ"
+    },
+    {
+      "token": "雖",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tuy",
+      "glossVi": "tuy rằng / dẫu cho"
+    },
+    {
+      "token": "縱",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "túng",
+      "glossVi": "dẫu rằng / dù cho"
+    },
+    {
+      "token": "即",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tức",
+      "glossVi": "dù / ngay cả khi"
+    },
+    {
+      "token": "借使",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tá sử",
+      "glossVi": "ví dẫu có"
+    },
+    {
+      "token": "假令",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "giả lệnh",
+      "glossVi": "giả dù / dẫu khiến"
+    },
+    {
+      "token": "饒",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "nhiêu",
+      "glossVi": "dẫu có / tha hồ dù"
+    },
+    {
+      "token": "無論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "vô luận",
+      "glossVi": "bất kể / không xét đến"
+    },
+    {
+      "token": "不論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "bất luận",
+      "glossVi": "không luận / bất kể"
+    },
+    {
+      "token": "不問",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "bất vấn",
+      "glossVi": "không hỏi / bất kể"
+    },
+    {
+      "token": "莫論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "mạc luận",
+      "glossVi": "chớ luận / bất kể"
+    },
+    {
+      "token": "勿論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "vật luận",
+      "glossVi": "không xét / bỏ qua điều kiện"
+    },
+    {
+      "token": "靡論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "mỹ luận",
+      "glossVi": "không kể đến"
+    },
+    {
+      "token": "蓋",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "cái",
+      "glossVi": "bởi vì / sở dĩ là"
+    },
+    {
+      "token": "夫",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "phù",
+      "glossVi": "xét rằng / mở đầu lập luận"
+    },
+    {
+      "token": "故",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "cố",
+      "glossVi": "cho nên / do đó"
+    },
+    {
+      "token": "是以",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "thị dĩ",
+      "glossVi": "bởi thế nên"
+    },
+    {
+      "token": "乃",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "nãi",
+      "glossVi": "bèn / mới là"
+    },
+    {
+      "token": "則",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "tắc",
+      "glossVi": "thì / ắt dẫn tới"
+    }
+  ],
+  "YI_DIAMOND_SEED_CHARACTERS": [
+    {
+      "char": "氣",
+      "hanViet": "khí",
+      "lucThu": "TUONG_HINH",
+      "etymologySource": "Thuyết Văn Giải Tự (氣部)",
+      "ancientCoreSenseVi": "Hơi mây bốc lên; trong dịch học chỉ trạng thái lưu thông năng lực và mật độ sinh lực.",
+      "eraOrSchoolShifts": [
+        "Đông Y: chính khí/tà khí",
+        "Phong Thủy: sinh khí/sát khí",
+        "Bát Tự: hàn/ấm/vượng/suy"
+      ],
+      "modernFalseFriendVi": "Hiện đại hay dịch máy thành 'không khí' hoặc 'tính khí', làm mất nghĩa động lực trường.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "神",
+      "hanViet": "thần",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (示部)",
+      "ancientCoreSenseVi": "Cơ chế vận hành tinh vi khó thấy; biểu hiện sáng tỏ và nhất quán của tâm ý.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: ánh mắt & thần thái",
+        "Tử Vi/Bát Tự: dụng thần/kỵ thần",
+        "Đại Lục Nhâm: thập nhị thiên tướng"
+      ],
+      "modernFalseFriendVi": "Không đồng nhất với 'thần linh siêu nhiên' khi sách dùng theo nghĩa 'tinh thần điều phối'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "體",
+      "hanViet": "thể",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (骨部)",
+      "ancientCoreSenseVi": "Cấu trúc khung gốc bất biến (bản thể) làm điểm tựa trước khi xét biến động bên ngoài.",
+      "eraOrSchoolShifts": [
+        "Mai Hoa: quái Thể (chủ)",
+        "Đông Y: hình thể/tạng phủ",
+        "Lục Hào: bản quái"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu đơn thuần là 'cơ thể'; cổ văn chỉ 'chủ thể chịu tác động'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "用",
+      "hanViet": "dụng",
+      "lucThu": "TUONG_HINH",
+      "etymologySource": "Thuyết Văn Giải Tự (用部)",
+      "ancientCoreSenseVi": "Phần phát động, công năng và biến số tương tác với Thể trong từng thời điểm.",
+      "eraOrSchoolShifts": [
+        "Mai Hoa: quái Dụng (khách/biến)",
+        "Bát Tự: Dụng thần điều phối",
+        "Lục Hào: Dụng thần sự việc"
+      ],
+      "modernFalseFriendVi": "Không phải 'sử dụng đồ vật'; cổ văn đặt Thể–Dụng làm cặp đối ngẫu chức năng.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "命",
+      "hanViet": "mệnh",
+      "lucThu": "HOI_Y",
+      "etymologySource": "Thuyết Văn Giải Tự (口部)",
+      "ancientCoreSenseVi": "Lệnh/điều kiện khởi tạo ban đầu (t_0) đặt ra biên độ và ràng buộc nền.",
+      "eraOrSchoolShifts": [
+        "Bát Tự/Tử Vi: cấu trúc gốc lúc sinh",
+        "Tiên Tần: thiên mệnh/sứ mệnh đạo đức"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'định mệnh bất biến không thể điều chỉnh'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "運",
+      "hanViet": "vận",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (辵部)",
+      "ancientCoreSenseVi": "Sự xoay chuyển theo chu kỳ thời gian đi qua từng vùng điều kiện khác nhau.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: đại vận 10 năm",
+        "Đông Y: ngũ vận lưu chuyển",
+        "Hoàng Cực: vận 360 năm"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu gọn là 'vận may'; cổ văn chỉ 'chu kỳ vận hành có quy luật'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "象",
+      "hanViet": "tượng",
+      "lucThu": "TUONG_HINH",
+      "etymologySource": "Thuyết Văn Giải Tự (象部)",
+      "ancientCoreSenseVi": "Hình thái biểu trưng cho một cấu trúc quan hệ có thể ánh xạ sang nhiều hiện tượng đồng dạng.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quái tượng/hào tượng",
+        "Mai Hoa: ngoại ứng tượng",
+        "Nhân Tướng: hình tượng"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'con voi' hay 'hình vẽ bề mặt' mà là 'mô hình đồng cấu'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "數",
+      "hanViet": "số",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (攴部)",
+      "ancientCoreSenseVi": "Phép đếm, tỷ lệ và quy luật lượng hóa chu kỳ của sự vật.",
+      "eraOrSchoolShifts": [
+        "Hoàng Cực: nguyên-hội-vận-thế số",
+        "Thiết Bản: điều văn mật số",
+        "Thần Số: số lý tên gọi"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu 'số phận' mê tín; cổ văn nhấn mạnh 'tỷ lệ/trình tự định lượng'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "理",
+      "hanViet": "lý",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (玉部)",
+      "ancientCoreSenseVi": "Vân thớ tự nhiên trong ngọc; chỉ trật tự, cấu trúc logic nội tại ẩn sau hiện tượng.",
+      "eraOrSchoolShifts": [
+        "Tống Nho: thiên lý/nguyên lý",
+        "Phong Thủy: lý khí",
+        "Tử Vi: mệnh lý"
+      ],
+      "modernFalseFriendVi": "Không phải 'lý thuyết suông' mà là 'quy luật vận hành có cấu trúc'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "勢",
+      "hanViet": "thế",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Khang Hi Tự Điển (力部)",
+      "ancientCoreSenseVi": "Lực đẩy và độ nghiêng hoàn cảnh ở thời điểm hiện tại khiến sự việc dễ nghiêng về một hướng.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: tòng thế/khí thế",
+        "Phong Thủy: hình thế long mạch",
+        "Kỳ Môn: cục thế"
+      ],
+      "modernFalseFriendVi": "Khác với 'thế lực tiền bạc'; chỉ 'cục diện tương quan lực lượng'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "德",
+      "hanViet": "đức",
+      "lucThu": "HOI_Y",
+      "etymologySource": "Thuyết Văn Giải Tự (彳部)",
+      "ancientCoreSenseVi": "Đi thẳng với tâm ngay; trong lịch pháp là vị trí sinh trợ điều hòa trung tính.",
+      "eraOrSchoolShifts": [
+        "Trạch Nhật/Hiệp Kỷ: Tuế Đức/Nguyệt Đức",
+        "Nhân Tướng: Tâm đức chuyển tướng"
+      ],
+      "modernFalseFriendVi": "Trong lịch pháp (Hiệp Kỷ), 'Đức' là tọa độ khí hòa hợp chứ không phải nhãn đạo đức cá nhân.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "煞",
+      "hanViet": "sát",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Khang Hi Tự Điển (灬部)",
+      "ancientCoreSenseVi": "Dòng lực gắt, xung ngược hoặc biến số bất lợi tập trung cần đề phòng và hóa giải.",
+      "eraOrSchoolShifts": [
+        "Hiệp Kỷ/Phong Thủy: thần sát/hình sát",
+        "Bát Tự: thất sát/thần sát",
+        "Tử Vi: lục sát tinh"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'chết chóc/tai họa chắc chắn' mà là 'tín hiệu lực gắt có xác suất'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "空",
+      "hanViet": "không",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (穴部)",
+      "ancientCoreSenseVi": "Khoang trống chưa có vật lấp; chỉ vị trí bị rỗng, chưa thực hiện hoặc tạm hoãn hiệu lực.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Tuần Không (xuất không/điền thực)",
+        "Tử Vi: Địa Không/Tuần Triệt"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'hư vô vô nghĩa'; trong Lục Hào, xuất không vẫn ứng nghiệm.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "亡",
+      "hanViet": "vong",
+      "lucThu": "CHI_SU",
+      "etymologySource": "Thuyết Văn Giải Tự (亡部)",
+      "ancientCoreSenseVi": "Tránh đi, khuyết mặt hoặc ra khỏi phạm vi đang xét.",
+      "eraOrSchoolShifts": [
+        "Lục Hào/Kỳ Môn: Không Vong (chưa tới phiên)",
+        "Cổ văn: thất thoát/lánh mặt"
+      ],
+      "modernFalseFriendVi": "Hiện đại hay hiểu thẳng là 'tử vong'; trong cổ lịch chỉ 'vắng mặt khỏi chu kỳ 10 ngày'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "墓",
+      "hanViet": "mộ",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "ancientCoreSenseVi": "Chỗ thu tàng, khép lại để cất giữ chờ xung mở.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Tứ Mộ Khố (Thìn/Tuất/Sửu/Mùi)",
+        "Lục Hào: nhập mộ (tạm ẩn lực)"
+      ],
+      "modernFalseFriendVi": "Cấm dịch thô thành 'mồ mả/chết chóc'; trong Bát Tự 'Mộ Khố' là kho cất trữ.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "絕",
+      "hanViet": "tuyệt",
+      "lucThu": "HOI_Y",
+      "etymologySource": "Thuyết Văn Giải Tự (糸部)",
+      "ancientCoreSenseVi": "Sợi tơ bị đứt đoạn, pha năng lượng xuống đáy trước khi chuyển sang mầm Thai mới.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Tuyệt địa (chuyển pha)",
+        "Lục Hào: hóa tuyệt"
+      ],
+      "modernFalseFriendVi": "Không phải 'tuyệt vọng/hủy diệt hoàn toàn'; là điểm cực tiểu của chu kỳ 12 pha.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "生",
+      "hanViet": "sinh",
+      "lucThu": "CHI_SU",
+      "etymologySource": "Thuyết Văn Giải Tự (生部)",
+      "ancientCoreSenseVi": "Cây cỏ nhú lên khỏi mặt đất; chỉ tác động tiếp năng lượng và tạo điều kiện nảy nở.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: tương sinh (SINH_TA/TA_SINH)",
+        "Đông Y: sinh phát"
+      ],
+      "modernFalseFriendVi": "Không luôn luôn 'tốt tuyệt đối' (sinh thái quá cũng gây úng/ứ).",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "克",
+      "hanViet": "khắc",
+      "lucThu": "TUONG_HINH",
+      "etymologySource": "Thuyết Văn Giải Tự (克部)",
+      "ancientCoreSenseVi": "Sức gánh vác và kiềm chế định hình; giữ cho hệ không bung tràn vượt biên.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: tương khắc (chế ước)",
+        "Lục Hào: hóa khắc/hồi đầu khắc"
+      ],
+      "modernFalseFriendVi": "Tránh hiểu hẹp là 'xung khắc thù địch'; ở mức vừa phải, khắc là kỷ luật tạo thành tựu.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "制",
+      "hanViet": "chế",
+      "lucThu": "HINH_THANH",
+      "etymologySource": "Thuyết Văn Giải Tự (刀部)",
+      "ancientCoreSenseVi": "Cắt gọt thành khuôn mẫu; dùng lực ngược có chọn lọc để thuần hóa biến số quá mức.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thực Thần chế Sát",
+        "Nhân Tướng: Thần chế Hình"
+      ],
+      "modernFalseFriendVi": "Không phải 'chế tạo công nghiệp' hay 'áp chế độc đoán' mà là 'cơ chế điều tiết'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "化",
+      "hanViet": "hóa",
+      "lucThu": "HOI_Y",
+      "etymologySource": "Thuyết Văn Giải Tự (匕部)",
+      "ancientCoreSenseVi": "Đổi dạng và chuyển tính chất bên trong sang một pha hay vai trò mới.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Tứ Hóa (Lộc/Quyền/Khoa/Kỵ)",
+        "Bát Tự: hợp hóa",
+        "Lục Hào: động biến hóa"
+      ],
+      "modernFalseFriendVi": "Khác với 'hóa học'; trong cổ thư là 'chuyển hóa trạng thái chức năng'.",
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    }
+  ],
+  "YI_4_AXIS_DRILL_CAMPAIGN": {
+    "campaignId": "YI-MOC9-11-FOUR-AXIS-DRILL-2026-12-30",
+    "waves": [
+      {
+        "wave": 1,
+        "dueAtVn": "2026-12-30T23:30+07:00",
+        "labelVi": "Đợt 1 (Đêm nay 30/12)",
+        "deliverables": [
+          "Bật sống Trang Hội Tụ 12 môn × 3 trục (Ca 300) & mở xem thử không cần đăng nhập (P1-04)",
+          "Xóa sạch 0/158 -> 158/158 bài có tỷ lệ nền thực nghiệm (base_rate_pct)",
+          "Lô đầu Tự điển chữ đơn Lục Thư (120 chữ) & 36 hư từ bẻ câu cổ văn"
+        ]
+      },
+      {
+        "wave": 2,
+        "dueAtVn": "2026-12-31T21:00+07:00",
+        "labelVi": "Đợt 2 (Tối mai 31/12)",
+        "deliverables": [
+          "Lấp 4 mảng Từ điển thiếu/mỏng (Đại Lục Nhâm, Thái Ất, Thiết Bản, Thần Số: 609 -> >=780 mục)",
+          "Khoan dày 5 môn Chiêm/Số (Thiết Bản 3->12, Kỳ Môn 4->12, Mai Hoa 4->12, Lục Hào 5->12, Chu Dịch 7->14; 158 -> >=205 bài)"
+        ]
+      },
+      {
+        "wave": 3,
+        "dueAtVn": "2027-01-01T12:00+07:00",
+        "labelVi": "Đợt 3 (Trưa 01/01/2027)",
+        "deliverables": [
+          "Mở khóa hợp pháp Florence Campbell 1931 đúng hạn 2027-01-01",
+          "Nâng Tự điển chữ đơn cốt lõi lên >= 300 chữ Lục Thư & nối sách dịch GPU 0đ qua kiểm nguyên văn"
+        ]
+      }
+    ],
+    "lanes": [
+      {
+        "laneId": "MUI_1_TU_DIEN_LUC_THU",
+        "owner": "yi-nhan-tuong",
+        "ownedFiles": [
+          "engine/yi_wiki/packs/pack_tu_dien_luc_thu_hu_tu.json",
+          "engine/yi_wiki/char_etymology.py",
+          "tests/test_char_etymology_luc_thu.py"
+        ]
+      },
+      {
+        "laneId": "MUI_2_BIEN_CHUNG_CHIEM_SU",
+        "owner": "yi-bat-tu",
+        "ownedFiles": [
+          "engine/yi_wiki/packs/pack_bien_chung_chiem_su_mo_rong.json",
+          "scripts/measure_monograph_base_rates.py",
+          "engine/yi_wiki/base_rate_empirical.json",
+          "tests/test_base_rate_and_chiem_su_packs.py"
+        ]
+      },
+      {
+        "laneId": "MUI_3_TAM_THUC_THIET_BAN_THAN_SO",
+        "owner": "yi-tu-vi",
+        "ownedFiles": [
+          "engine/yi_wiki/packs/pack_tam_thuc_thiet_ban_than_so.json",
+          "tests/test_tam_thuc_thiet_ban_pack.py"
+        ]
+      },
+      {
+        "laneId": "MUI_4_INTEGRATION_LIVE_3_WAVES",
+        "owner": "yi-chronos",
+        "ownedFiles": [
+          "engine/yi_wiki/adr0002_polyphonic.py",
+          "engine/yi_wiki/strata12_research.py",
+          "client/webapp/src/components/WikiText.vue",
+          "client/webapp/src/components/wiki/WikiChuyenKhao12Phai.vue"
+        ]
+      }
+    ]
+  }
+}
