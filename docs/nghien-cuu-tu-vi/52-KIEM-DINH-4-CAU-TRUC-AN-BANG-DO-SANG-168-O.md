@@ -20,7 +20,7 @@
 ## 2. Phát hiện lớn: hai trục cấu trúc thật chi phối `168` ô độ sáng cổ điển
 
 Đặt cạnh nhau kết quả của **Chuyên khảo `50`, `51` và `52`**:
-1. **Lõi 1 — Ngũ Hành `hanh_chinh` *đồng hành*** (*Chuyên khảo `50`–`51`*): vượt `Bonferroni` ở *Toàn Thư* (`29/30 = 96,7%`, `p = 0,0061`) và *Trung Châu* (`24/25 = 96,0%`, `p = 0,00605`), mờ dần ở *Tân Biên* (`p = 0,0291`). Hành phụ (`hanh_phu`) bị **bác bỏ hoàn toàn**.
+1. **Lõi 1 — Ngũ Hành `hanh_chinh` *đồng hành*** (*Chuyên khảo `50`–`51`*): vượt `Bonferroni` ở *Toàn Thư* (`29/30 = 96,7%`, `p = 0,0061`) và *Trung Châu* (`24/25 = 96,0%`, `p = 0,00605`), mờ dần ở *Tân Biên* (`p = 0,029099`). Hành phụ (`hanh_phu`) bị **bác bỏ hoàn toàn**.
 2. **Lõi 2 — Đối xứng `6` trục đối cung (`Tý–Ngọ / Sửu–Mùi / Dần–Thân / Mão–Dậu / Thìn–Tuất / Tỵ–Hợi`)** (*Chuyên khảo `52`*): **ngay cả khi bản *Tân Biên* làm mờ tín hiệu Ngũ Hành, nó lại giữ chặt tính đối xứng trục đối cung nhất (`63/79 = 79,75%`, `p = 0,00005` — mức sàn `1/20.001`!)**, tương đồng với *Trung Châu* (`42/52 = 80,77%`, `p = 0,0013`) và *Toàn Thư* (`50/60 = 83,33%`, `p = 0,011749`, số cặp cực hóa ít hơn nên công suất thấp hơn).
 3. **Bốn giả thuyết đã bác bỏ dứt khoát:** `hanh_phu`, cùng Âm/Dương (`S2`, cả `3` sách đều âm nhẹ!), `Tứ Mộ` (`S3`), và Ngũ Hành Tam Hợp Cục (`S4`).
 
@@ -38,5 +38,5 @@
 
 ## 4. Giới hạn phép kiểm
 
-- Phép kiểm `S1` trong `toan_thu` chỉ có `60` cặp cực hóa (so với `79` ở *Tân Biên*), và phép hoán vị `within-star` cũng tự động khóa tỷ lệ sáng vốn đã cao (`78%–81%`) nên xác suất nền trùng cực của hai ô ngẫu nhiên vốn đã khá cao — đó là lý do `83,33%` trên `60` cặp chỉ cho `p = 0,011749`, trong khi `79,75%` trên `79` cặp cho `p = 0,00005`.
+- Phép kiểm `S1` trong `toan_thu` chỉ có `60` cặp cực hóa (so với `79` ở *Tân Biên*), và phép hoán vị `within-star` cũng tự động khóa tỷ lệ sáng nền (`68,9%–80,9%` trên các ô cực hóa: *Tân Biên* `68,94%`, *Trung Châu* `76,23%`, *Toàn Thư* `80,92%`) nên xác suất nền trùng cực của hai ô ngẫu nhiên vốn đã khá cao (`58,11%` / `62,65%` / `72,52%`) — đó là lý do `83,33%` trên `60` cặp chỉ cho `p = 0,011749`, trong khi `79,75%` trên `79` cặp cho `p = 0,00005`. *(Xem thêm **Chuyên khảo `53`** tách riêng `Thái Dương` + `Thái Âm` để thấy `12` chính tinh còn lại đạt `91,04%–96,0%`, `p ≤ 0,00015` trên cả `3` sách.)*
 - Nghiên cứu này không sửa mã `engine/` hay `data/`.
