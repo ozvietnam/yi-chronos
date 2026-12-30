@@ -231,7 +231,7 @@ def analyze_ha_lac_tat_ach(ha_lac_result: dict, day_master_element: str = "") ->
             cross += (
                 "\n⚠️ KHÔNG có quẻ Chấn (Can) hay Tốn (Đởm) trong Hà Lạc → "
                 "Can-Đởm KHÔNG có hỗ trợ trực tiếp từ Hà Lạc — phụ thuộc vận khí và đại vận. "
-                "Đây có thể là gốc của 3 triệu chứng: gân yếu + đau nửa đầu trái + cổ vai gáy."
+                "Nên chú ý giữ ấm, thư giãn cơ gân và nghỉ ngơi điều độ để bảo dưỡng Can–Đởm."
             )
 
     return HaLacTatAchResult(

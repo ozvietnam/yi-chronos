@@ -868,7 +868,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "quần chúng — khoan dung hòa nhã, bỏ ngó cái thấp kém. Rất sáng suốt mà như cách "
             "HỒ ĐỒ, khiến người không kiêng sợ đức sáng của mình → bao nhiêu sự tình lộ cho "
             "mình biết hết. Nhìn thoáng qua như tối mờ — kỳ thực rất sáng.' "
-            "→ Áp dụng project: KHÔNG show off engine sâu để người ngạc nhiên ngược."
+            "→ Bài học ứng dụng: giữ sự kín đáo, khiêm nhường và sâu sắc thay vì phô trương ra ngoài."
         ),
     },
     "Tiểu Súc": {
@@ -941,7 +941,7 @@ def describe_thoi_cau_truc(tien_thien_name: str, hau_thien_name: str) -> dict:
             "data": tt,
             "narrative": (
                 f"**THỜI TỔNG (Tiên Thiên = THỂ)**: {tt['ban_chat']}" if tt
-                else f"**THỜI TỔNG (Tiên Thiên = THỂ)**: quẻ {tien_thien_name} — TODO wiki citation"
+                else f"**THỜI TỔNG (Tiên Thiên = THỂ)**: quẻ {tien_thien_name} — hiện chưa có phần chú giải chuyên sâu"
             ),
         },
         "hau_thien_thoi": {

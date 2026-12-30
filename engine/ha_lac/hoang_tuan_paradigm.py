@@ -266,8 +266,7 @@ SO_CO_BAN_PARADIGM: str = (
     "Người sinh ra mang số CỦA TẠO HÓA. Khi tính quẻ Hà Lạc — phải trừ 25/30 (như TRẢ NỢ Tạo Hóa) "
     "→ số còn lại là 'Số Gốc của mình'.\n\n"
     "**Exception**: nếu Dương ≤ 25 hoặc Âm ≤ 30 → KHÔNG trừ (Tạo Hóa chưa ban đủ thì không phải trả).\n\n"
-    "→ Đây là quy tắc số học cốt yếu Xuân Cang + Hoàng Tuấn ĐỒNG nói. Engine `number_pools.py` "
-    "của em đã wire đúng."
+    "→ Đây là quy tắc số học cốt yếu được cả Xuân Cang và Hoàng Tuấn thống nhất."
 )
 
 
