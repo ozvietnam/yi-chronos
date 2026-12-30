@@ -29,6 +29,7 @@ _QUALITY_RE = re.compile(
     r"|Nguyên văn Hán|Dịch nghĩa|Dịch văn|Tóm lược ý nghĩa|Tóm tắt ý nghĩa|Đoạn văn này|Đoạn trích"
     r"|Lý Thuần Phong.*Tử Bình|Dương Cơ|Cả Đắc|Vị Đắc"
     r"|Cổnhất|Diênthượng|Đôn Phỉ|Tùng Hóa|Ám Dâu|Dật Canh|Hôn chưng|tề cương|bùa toán|ngũ tang|Điên linh"
+    r"|tại Tử\b|ở Tử\b|Nhâm Tử\b|Âm xây|dương vận xây|âm vận xây|\(Lập, Trừ, Mãn|Chết Phù|tháng Đẩu đang xây dựng"
     r"|Tỷ Kiền|Tỷ Kiêm|Ấn Quải|Ấn Khôi|Bỉ Thân|Bỉ Kiếp|Truệ Ngôn|Kỳ Áp|an Triệt|Tuất Tài|Ái Quốc|Hưng, Lợi, Chánh"
     r"|Hữu giả đề cương|Mệnh chi chân giả|Dương Minh dùng sự|Bố cục trung sở hỷ|Tử Vi Đẩu Số và Mệnh Lý"
     r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]",
