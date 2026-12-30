@@ -1,0 +1,126 @@
+{
+  "dot": 79,
+  "total_charts": 518400,
+  "dau_quan": {
+    "sum_dq_plus_menh_minus_ln_mod12": [
+      2
+    ],
+    "yang_year_palaces": [
+      "Mệnh",
+      "Phu Thê",
+      "Phúc Đức",
+      "Quan Lộc",
+      "Thiên Di",
+      "Tài Bạch"
+    ],
+    "yin_year_palaces": [
+      "Huynh Đệ",
+      "Nô Bộc",
+      "Phụ Mẫu",
+      "Tật Ách",
+      "Tử Tức",
+      "Điền Trạch"
+    ],
+    "tu_tuc_hits_in_ngo_year": 0
+  },
+  "hoa_linh_3_schools": {
+    "unique_combos": 1440,
+    "agreements": {
+      "tc_tt_both": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "tc_tt_hoa": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "tc_tt_linh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "tc_vn_both": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "tc_vn_hoa": {
+        "count": 302400,
+        "pct": 58.3333
+      },
+      "tc_vn_linh": {
+        "count": 302400,
+        "pct": 58.3333
+      },
+      "tt_vn_both": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "tt_vn_hoa": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "tt_vn_linh": {
+        "count": 43200,
+        "pct": 8.3333
+      }
+    },
+    "tc_tt_both_hours": [
+      "Tý"
+    ],
+    "tc_vn_both_hours": [
+      "Ngọ",
+      "Tý"
+    ],
+    "collisions": {
+      "Trung Châu": 0,
+      "Toàn Thư": 0,
+      "Phần lớn sách Việt": 43200,
+      "sach_viet_pct": 8.3333
+    }
+  },
+  "thien_luong": {
+    "bac_tuoi_counts": {
+      "1": 103680,
+      "2": 103680,
+      "3": 103680,
+      "4": 103680,
+      "5": 103680
+    },
+    "bac_tuoi_years_out_of_60": {
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 12
+    },
+    "am_duong_thuan_ly_true": 259200,
+    "am_duong_thuan_ly_false": 259200,
+    "pair_vong_distinct": 8,
+    "pair_vong_counts": {
+      "Thiếu Dương -> Thiếu Dương": 64800,
+      "Thiếu Dương -> Thiếu Âm": 64800,
+      "Thiếu Âm -> Thiếu Dương": 64800,
+      "Thiếu Âm -> Thiếu Âm": 64800,
+      "Thái Tuế -> Thái Tuế": 64800,
+      "Thái Tuế -> Tuế Phá": 64800,
+      "Tuế Phá -> Thái Tuế": 64800,
+      "Tuế Phá -> Tuế Phá": 64800
+    },
+    "impossible_pairs": [
+      "Thái Tuế -> Thiếu Dương",
+      "Thái Tuế -> Thiếu Âm",
+      "Thiếu Dương -> Thái Tuế",
+      "Thiếu Dương -> Tuế Phá",
+      "Tuế Phá -> Thiếu Dương",
+      "Tuế Phá -> Thiếu Âm",
+      "Thiếu Âm -> Thái Tuế",
+      "Thiếu Âm -> Tuế Phá"
+    ],
+    "dong_luc_doi_nguoi_total": 129600,
+    "dong_luc_doi_nguoi_pct": 25.0,
+    "dong_luc_detail": {
+      "Thái Tuế -> Tuế Phá": 64800,
+      "Tuế Phá -> Thái Tuế": 64800
+    }
+  },
+  "elapsed_sec": 0.13
+}
