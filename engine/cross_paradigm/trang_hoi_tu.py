@@ -38,23 +38,23 @@ PARADIGM_GUARD = (
     "KHÔNG thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn."
 )
 
-_LUC_SAT_NAMES: frozenset[str] = frozenset({
-    "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp",
-})
-
-
-def _palace_summary_vi(la: Mapping[str, Any], palace_name: str, *, include_opposite_if_vcd: bool = True) -> Optional[str]:
+def _palace_summary_vi(la: Any, palace_name: str, *, include_opposite_if_vcd: bool = True) -> Optional[str]:
     """Tóm tắt ngắn gọn một cung Tử Vi cụ thể (`Quan Lộc`, `Tài Bạch`, `Phu Thê`...) bằng dữ liệu lá thật."""
-    palaces = la.get("palaces") or []
+    if not isinstance(la, Mapping):
+        return None
+    raw_palaces = la.get("palaces")
+    palaces = raw_palaces if isinstance(raw_palaces, (list, tuple)) else ()
     target = next((pl for pl in palaces if isinstance(pl, Mapping) and pl.get("name") == palace_name), None)
     if not target:
         return None
     idx = target.get("branch_index")
     branch = target.get("branch") or "?"
-    if not isinstance(idx, int):
+    if not isinstance(idx, int) or isinstance(idx, bool):
         return None
-    chinh_tinh = la.get("chinh_tinh") or {}
-    tu_hoa = la.get("tu_hoa") or {}
+    raw_ct = la.get("chinh_tinh")
+    chinh_tinh = raw_ct if isinstance(raw_ct, Mapping) else {}
+    raw_th = la.get("tu_hoa")
+    tu_hoa = raw_th if isinstance(raw_th, Mapping) else {}
     hoa_by_star: dict[str, str] = {
         star: f"Hóa {kind}" for kind, star in tu_hoa.items() if isinstance(star, str) and isinstance(kind, str)
     }
@@ -72,14 +72,17 @@ def _palace_summary_vi(la: Mapping[str, Any], palace_name: str, *, include_oppos
                 opp_fmt = ", ".join(f"{s} ({hoa_by_star[s]})" if s in hoa_by_star else s for s in opp_stars)
                 star_txt += f" (xung chiếu {opp_fmt} ở {opp_branch})"
     notes: list[str] = []
-    sat_map = la.get("sat_tinh") or {}
+    raw_sat = la.get("sat_tinh")
+    sat_map = raw_sat if isinstance(raw_sat, Mapping) else {}
     if sat_map.get("Lộc Tồn") == idx:
         notes.append("có Lộc Tồn")
-    sat_here = sorted(s for s, pos in sat_map.items() if pos == idx and s in _LUC_SAT_NAMES)
+    sat_here = sorted(s for s, pos in sat_map.items() if pos == idx and s in _LUC_SAT)
     if sat_here:
         notes.append(f"gặp {', '.join(sat_here)}")
-    tuan_pos = la.get("tuan") or []
-    triet_pos = la.get("triet") or []
+    raw_tuan = la.get("tuan")
+    raw_triet = la.get("triet")
+    tuan_pos = raw_tuan if isinstance(raw_tuan, (list, tuple, set, frozenset)) else ()
+    triet_pos = raw_triet if isinstance(raw_triet, (list, tuple, set, frozenset)) else ()
     if idx in tuan_pos and idx in triet_pos:
         notes.append("đồng Tuần–Triệt")
     elif idx in tuan_pos:
@@ -1056,7 +1059,7 @@ def build_trang_hoi_tu(
                     (ts_sum or {}).get("summary_vi"),
                 ) if p
             ) or "Chưa đủ dữ liệu đầu vào.",
-            "citations": _gather(("bat_tu", "tu_vi", "hoang_cuc", "ky_mon")),
+            "citations": _gather(("bat_tu", "hoang_cuc", "ky_mon", "tu_vi")),
         },
         "tai_chinh": {
             "title_vi": DOMAIN_TABS["tai_chinh"][0],
