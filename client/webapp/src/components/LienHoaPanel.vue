@@ -128,7 +128,7 @@ const summaryByLucThan = computed(() => {
   <section class="panel lh-panel">
     <div class="panel-title">
       <span>Liên Hoa Độn Pháp — gieo quẻ bằng 2 số tâm ý</span>
-      <small>{{ data?.method_id || "lien_hoa_don_v1" }}</small>
+      <small>{{ data?.khong_thoi_count ? `${data.khong_thoi_count} không thời sự` : "Gieo 2 số tâm ý" }}</small>
     </div>
 
     <p class="lh-note">
@@ -136,7 +136,7 @@ const summaryByLucThan = computed(() => {
       Hệ thống tự sinh <b>Bản Quái Kiện</b> với 5, 9 hoặc 13 <b>Không thời sự</b> liên hoàn —
       mỗi không thời chứa Chánh + Hổ + Biến quái + 6 lục thân tag.
       <br />
-      Khác Mai Hoa Niên-Nguyệt-Nhật-Thời (tự động theo giờ), Liên Hoa cần anh chủ động đưa số tâm ý.
+      Khác Mai Hoa Niên-Nguyệt-Nhật-Thời (tự động theo giờ), Liên Hoa cần bạn chủ động đưa số tâm ý.
     </p>
 
     <LienHoaOnboardingDrawer />
@@ -153,8 +153,8 @@ const summaryByLucThan = computed(() => {
       <label>
         <span>Giới tính người cầu sự</span>
         <select v-model="inputGender">
-          <option value="nam">TA Nam</option>
-          <option value="nữ">TA Nữ</option>
+          <option value="nam">Nam</option>
+          <option value="nữ">Nữ</option>
         </select>
       </label>
       <label class="full">

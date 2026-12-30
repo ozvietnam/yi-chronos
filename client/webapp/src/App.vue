@@ -817,6 +817,7 @@ onBeforeUnmount(() => {
         <MaiHoaClock3D
           :now="now"
           :selected-time-zone="selectedTimeZone"
+          title="Đồng hồ gieo quẻ Lục Hào (3D)"
           @cast-result="handleLucHaoCastResult"
           @open-result-page="activeMainTab = 'luc-hao-result'"
         />

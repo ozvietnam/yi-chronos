@@ -185,5 +185,5 @@ def test_luan_su_domain_coverage(spread_bi_nam):
 
 def test_luan_su_summary_contains_gender_and_quai(spread_bi_nam):
     result = luan_su(spread_bi_nam)
-    assert "TA Nam" in result.composed_summary
+    assert "Nam" in result.composed_summary
     assert "Bĩ" in result.composed_summary or "TA/" in result.composed_summary

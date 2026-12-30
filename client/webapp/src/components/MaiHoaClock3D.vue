@@ -28,7 +28,17 @@ const props = defineProps({
   selectedTimeZone: {
     type: String,
     default: "Asia/Ho_Chi_Minh"
+  },
+  title: {
+    type: String,
+    default: "Đồng hồ Mai Hoa Dịch Số (3D)"
   }
+});
+const timeZoneLabel = computed(() => {
+  const tz = props.selectedTimeZone || "Asia/Ho_Chi_Minh";
+  if (tz === "Asia/Ho_Chi_Minh") return "Việt Nam (GMT+7)";
+  if (tz === "UTC") return "Giờ quốc tế (UTC)";
+  return tz.replaceAll("_", " ");
 });
 const emit = defineEmits(["cast-result", "open-result-page"]);
 
@@ -647,11 +657,11 @@ watch(
 </script>
 
 <template>
-  <section class="maihoa-clock-card panel" aria-label="Đồng hồ Mai Hoa Dịch Số">
+  <section class="maihoa-clock-card panel" :aria-label="props.title">
     <div class="panel-title">
       <div>
-        <h3>Đồng hồ Mai Hoa Dịch Số (3D)</h3>
-        <small>Chạy theo múi giờ: {{ selectedTimeZone }}</small>
+        <h3>{{ props.title }}</h3>
+        <small>Chạy theo múi giờ: {{ timeZoneLabel }}</small>
       </div>
     </div>
     <div class="clock-layout">
@@ -679,7 +689,7 @@ watch(
           </button>
         </div>
         <div class="focus-guide">
-          <h4>Gợi ý gieo quẻ (Focus Mode)</h4>
+          <h4>Gợi ý gieo quẻ (Chế độ tập trung)</h4>
           <ol>
             <li>Nhắm mắt, nghĩ rõ việc muốn hỏi.</li>
             <li>Giữ tay / chuột trong vùng cảm ứng bên dưới.</li>
