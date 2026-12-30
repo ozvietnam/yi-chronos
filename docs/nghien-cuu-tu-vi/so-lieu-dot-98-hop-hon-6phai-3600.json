@@ -1,0 +1,138 @@
+{
+  "elapsed_sec": 0.14,
+  "hop_tuoi_3600_pairs": {
+    "total_pairs": 3600,
+    "asymmetric_pairs": 0,
+    "mean_symmetry_index": 0.5417,
+    "can_ngu_hop": {
+      "count": 360,
+      "pct": 10.0
+    },
+    "chi_rel": {
+      "dong_chi": {
+        "count": 300,
+        "pct": 8.3333
+      },
+      "luc_hai": {
+        "count": 300,
+        "pct": 8.3333
+      },
+      "luc_hop": {
+        "count": 300,
+        "pct": 8.3333
+      },
+      "luc_xung": {
+        "count": 300,
+        "pct": 8.3333
+      },
+      "tam_hop": {
+        "count": 600,
+        "pct": 16.6667
+      },
+      "trung_tinh": {
+        "count": 1800,
+        "pct": 50.0
+      }
+    },
+    "band": {
+      "can_bang_trung_tinh": {
+        "count": 1950,
+        "pct": 54.1667
+      },
+      "can_giao_tiep_kheo": {
+        "count": 490,
+        "pct": 13.6111
+      },
+      "tuong_tro_cao": {
+        "count": 1160,
+        "pct": 32.2222
+      }
+    },
+    "symmetry_index_hist": {
+      "-4": {
+        "count": 80,
+        "pct": 2.2222
+      },
+      "-3": {
+        "count": 100,
+        "pct": 2.7778
+      },
+      "-2": {
+        "count": 310,
+        "pct": 8.6111
+      },
+      "-1": {
+        "count": 460,
+        "pct": 12.7778
+      },
+      "0": {
+        "count": 820,
+        "pct": 22.7778
+      },
+      "1": {
+        "count": 670,
+        "pct": 18.6111
+      },
+      "2": {
+        "count": 730,
+        "pct": 20.2778
+      },
+      "3": {
+        "count": 200,
+        "pct": 5.5556
+      },
+      "4": {
+        "count": 230,
+        "pct": 6.3889
+      }
+    }
+  },
+  "hop_hon_cuc_25_pairs": {
+    "cung": {
+      "count": 5,
+      "pct": 20.0
+    },
+    "khac": {
+      "count": 10,
+      "pct": 40.0
+    },
+    "sinh": {
+      "count": 10,
+      "pct": 40.0
+    }
+  },
+  "cuong_nhu_518k": {
+    "total_charts": 518400,
+    "sao_cuong_count": 8,
+    "sao_nhu_count": 6,
+    "menh_classification": {
+      "cuong": {
+        "count": 202176,
+        "pct": 39.0
+      },
+      "hon_hop": {
+        "count": 71424,
+        "pct": 13.7778
+      },
+      "nhu": {
+        "count": 158976,
+        "pct": 30.6667
+      },
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      }
+    },
+    "phu_the_hoa_loc": {
+      "count": 43056,
+      "pct": 8.3056
+    }
+  },
+  "build_la_so_input_cuc_gap_demo": {
+    "build_la_so_input_has_cuc_key": false,
+    "build_la_so_input_has_cuc_name_key": true,
+    "score_without_cuc_key": 56,
+    "score_with_cuc_key": 60,
+    "cuc_delta_missed": 4
+  }
+}
