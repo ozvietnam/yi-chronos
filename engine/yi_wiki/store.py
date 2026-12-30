@@ -220,43 +220,110 @@ def _dec(s, default=None):
         return default
 
 
-_INTERNAL_CONCEPT_TITLE_RE = re.compile(
-    r"Iron\s+Rule|Chủ\s+đề\s+catalog|FOUNDER_|cross-link|commit\s+message|project\s+Lexicon",
+_STRICT_DEV_TRIGGERS = (
+    "iron rule",
+    "cross-link",
+    "commit message",
+    "founder_",
+    "engine/",
+    "yi-chronos",
+    "chủ đề catalog",
+    "project lexicon",
+    "paradigm",
+)
+_PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
+_TRAILING_DANGLING_RE = re.compile(
+    r"(?:[\s,:;—–-]+(?:theo|của|cho|với|tại|như|và|hoặc|\())+\s*$",
     re.IGNORECASE,
 )
-_INTERNAL_NOTE_CLAUSE_RE = re.compile(
-    r"(?:Cross-link[^.\n]*\.?|"
-    r"Là\s+source\s+chính\s+cho\s+engine\s+\S+\s+trong\s+YI-CHRONOS[^.\n]*\.?|"
-    r"[^.\n]*commit\s+message[^.\n]*\.?|"
-    r"\(\s*Iron\s+Rule[^)]*\)|"
-    r"Iron\s+Rule\s*#?\d*[^.\n]*\.?|"
-    r"\bengine/[a-zA-Z0-9_/\-.]+|"
-    r"FOUNDER_[A-Za-z0-9_]+|"
-    r"\bYI-CHRONOS\b|"
-    r"\bparadigm\b[^.\n]*\.?)",
-    re.IGNORECASE,
-)
+
+
+def _has_dev_trigger(text: str) -> bool:
+    low = text.lower()
+    return any(tok in low for tok in _STRICT_DEV_TRIGGERS)
+
+
+def _clean_json_str_list(raw: object) -> object:
+    if raw is None:
+        return raw
+    if isinstance(raw, list):
+        return [x for x in raw if not (isinstance(x, str) and _has_dev_trigger(x))]
+    if isinstance(raw, str) and raw.startswith("["):
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return raw
+        if isinstance(parsed, list):
+            kept = [x for x in parsed if not (isinstance(x, str) and _has_dev_trigger(x))]
+            return json.dumps(kept, ensure_ascii=False)
+    return raw
 
 
 def is_public_wiki_concept(item: dict) -> bool:
     """Loại bỏ các mục ghi chú nội bộ/dev khỏi API công khai (giữ nguyên dữ liệu gốc trong DB)."""
     title = str(item.get("canonical_vi") or item.get("vi") or "")
     corpus = str(item.get("first_seen_corpus") or "")
-    if _INTERNAL_CONCEPT_TITLE_RE.search(title):
+    if _has_dev_trigger(title):
         return False
     if corpus.startswith("catalog-"):
         return False
     return True
 
 
+def _clean_mutated_line(line: str) -> str:
+    # Gỡ ghi chú ngoặc đơn (Iron Rule ...) theo thời gian tuyến tính trước khi tách câu
+    s = _PAREN_IRON_RULE_RE.sub("", line)
+    if _has_dev_trigger(s):
+        kept_sents: list[str] = []
+        for sent in _SENTENCE_SPLIT_RE.split(s):
+            if not _has_dev_trigger(sent):
+                kept_sents.append(sent)
+                continue
+            if ";" in sent:
+                kept_parts = [p for p in _SEMICOLON_SPLIT_RE.split(sent) if p.strip() and not _has_dev_trigger(p)]
+                if kept_parts:
+                    joined = "; ".join(kept_parts)
+                    if not joined.endswith((".", "!", "?")):
+                        joined += "."
+                    kept_sents.append(joined)
+        s = " ".join(kept_sents).strip()
+    if not s:
+        return ""
+    s = _TRAILING_DANGLING_RE.sub("", s).strip(" -–—;,")
+    # Cân bằng markdown ** nếu bị cắt dở
+    if s.count("**") % 2 == 1:
+        s = s.replace("**", "")
+    # Cân bằng ngoặc đơn nếu còn dư '(' cuối câu hoặc ')' mồ côi
+    if s.count("(") > s.count(")"):
+        diff = s.count("(") - s.count(")")
+        for _ in range(diff):
+            idx = s.rfind("(")
+            if idx != -1:
+                s = (s[:idx] + s[idx + 1 :]).strip()
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s.strip()
+
+
 def clean_public_concept_note(note: str | None) -> str:
+    """Làm sạch ghi chú khái niệm theo thời gian tuyến tính O(n); giữ nguyên tuyệt đối các mục sạch."""
     if not note:
         return ""
-    cleaned = _INTERNAL_NOTE_CLAUSE_RE.sub("", str(note))
-    cleaned = re.sub(r"\(\s*\)", "", cleaned)
-    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
-    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
-    return cleaned.strip(" -–—;,")
+    raw = str(note)
+    if not _has_dev_trigger(raw):
+        return raw
+    kept_lines: list[str] = []
+    for line in raw.splitlines():
+        if not _has_dev_trigger(line):
+            kept_lines.append(line)
+            continue
+        cleaned = _clean_mutated_line(line)
+        if cleaned:
+            kept_lines.append(cleaned)
+    out = "\n".join(kept_lines)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
 
 
 def filter_public_concepts(items: list[dict]) -> list[dict]:
@@ -265,9 +332,25 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         if not is_public_wiki_concept(item):
             continue
         copy = dict(item)
-        for field in ("short_note", "note", "thuan_viet_giai", "han_viet_giai"):
+        had_primary = False
+        cleaned_empty = False
+        for field in ("short_note", "note"):
+            if field in copy and isinstance(copy[field], str) and copy[field].strip():
+                had_primary = True
+                copy[field] = clean_public_concept_note(copy[field])
+                if not copy[field].strip():
+                    cleaned_empty = True
+        if had_primary and cleaned_empty:
+            continue
+        for field in ("thuan_viet_giai", "han_viet_giai"):
             if field in copy and isinstance(copy[field], str):
                 copy[field] = clean_public_concept_note(copy[field])
+        if "paradigm" in str(copy.get("category") or "").lower():
+            copy["category"] = "nguyên lý"
+        if "tags_json" in copy:
+            copy["tags_json"] = _clean_json_str_list(copy["tags_json"])
+        if "aliases" in copy:
+            copy["aliases"] = _clean_json_str_list(copy["aliases"])
         out.append(copy)
     return out
 

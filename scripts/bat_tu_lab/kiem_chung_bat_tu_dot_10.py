@@ -11,10 +11,10 @@ from __future__ import annotations
 import json
 import math
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from core.tiet_khi import tiet_khi_trong_nam
+from core.tiet_khi import LAP_XUAN, tiet_khi_trong_nam
 from engine.bat_tu.constants import STEM_ELEMENT
 from engine.bat_tu.thap_than import thap_than_of
 from engine.phong_thuy.tet_xuat_hanh import _find_lunar_new_year_date, evaluate_tet_day
@@ -26,7 +26,7 @@ OUT_JSON = ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-10.json"
 
 
 def _measure_than_so_2027() -> dict:
-    """Đo toàn bộ 366 ngày sinh (năm nhuận 2024) và đối chiếu 1900..1999 (36.525 ngày) cho target_year=2027."""
+    """Đo toàn bộ 366 ngày sinh (năm nhuận 2024) và đối chiếu 1900..1999 (36.524 ngày) cho target_year=2027."""
     # Quét đủ 366 tổ hợp (month, day)
     days_366: list[tuple[int, int]] = []
     d = date(2024, 1, 1)
@@ -83,16 +83,17 @@ def _measure_lap_xuan_vs_tet_2020_2030() -> dict:
     lap_xuan_before = 0
     for yr in range(2020, 2031):
         terms = dict(tiet_khi_trong_nam(yr))
-        # Chỉ số 2 = Lập Xuân (theo core/tiet_khi.py: 0=Xuân Phân hay 0=Tiểu Hàn? Kiểm bằng tháng 2!)
-        lx_dt: datetime | None = None
-        for idx, dt in terms.items():
-            if dt.month == 2 and 1 <= dt.day <= 7:
-                lx_dt = dt
-                break
+        # Chỉ số LAP_XUAN (= 3) trong core/tiet_khi.py; xác nhận thêm bằng tháng 2 (1..7)
+        lx_dt: datetime | None = terms.get(LAP_XUAN)
+        if lx_dt is None or lx_dt.month != 2:
+            for idx, dt in terms.items():
+                if dt.month == 2 and 1 <= dt.day <= 7:
+                    lx_dt = dt
+                    break
         assert lx_dt is not None, f"Không thấy Lập Xuân năm {yr}"
         tet_iso = _find_lunar_new_year_date(yr)
         tet_d = date.fromisoformat(tet_iso)
-        gap_days = (tet_d - lx_dt.date()).days
+        gap_days = (tet_d - lx_dt.astimezone(timezone(timedelta(hours=7))).date()).days
         if gap_days > 0:
             lap_xuan_before += 1
         rows.append({

@@ -932,7 +932,6 @@ onMounted(loadOverview);
 .ck12-sim-out { margin-top: 10px; padding: 12px; border-radius: 8px; background: var(--read-vermilion-soft, rgba(217, 72, 50, 0.16)); }
 .ck12-sim-tier { margin: 0 0 6px; font-size: 0.9rem; }
 .ck12-retired { margin: 6px 0 0; font-size: 0.82rem; color: var(--read-text-dim, #baa78b); }
-.ck12-wp-file { display: block; color: var(--read-text-dim, #baa78b); font-size: 0.76rem; }
 .ck12-particles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .ck12-pt-chip {
   display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: baseline;
