@@ -133,7 +133,9 @@
         "hoa_ky_same_pairs_100": 10,
         "song_loc_bool_pairs_100": 38,
         "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
-        "song_loc_equals_xuong_khuc_hoi_100": true
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 30,
+        "luu_nguyet_aux_slots_240": 36
       },
       "thien_luong": {
         "hoa_loc_distinct_stars": 10,
@@ -148,7 +150,9 @@
         "hoa_ky_same_pairs_100": 12,
         "song_loc_bool_pairs_100": 38,
         "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
-        "song_loc_equals_xuong_khuc_hoi_100": true
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 30,
+        "luu_nguyet_aux_slots_240": 36
       },
       "toan_thu_ban_dich": {
         "hoa_loc_distinct_stars": 10,
@@ -158,7 +162,9 @@
         "hoa_ky_same_pairs_100": 10,
         "song_loc_bool_pairs_100": 38,
         "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
-        "song_loc_equals_xuong_khuc_hoi_100": true
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 24,
+        "luu_nguyet_aux_slots_240": 30
       },
       "toan_thu_gian_the": {
         "hoa_loc_distinct_stars": 10,
@@ -173,7 +179,9 @@
         "hoa_ky_same_pairs_100": 12,
         "song_loc_bool_pairs_100": 38,
         "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
-        "song_loc_equals_xuong_khuc_hoi_100": true
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 24,
+        "luu_nguyet_aux_slots_240": 30
       },
       "trung_chau": {
         "hoa_loc_distinct_stars": 10,
@@ -183,7 +191,9 @@
         "hoa_ky_same_pairs_100": 10,
         "song_loc_bool_pairs_100": 38,
         "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
-        "song_loc_equals_xuong_khuc_hoi_100": true
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 18,
+        "luu_nguyet_aux_slots_240": 24
       }
     },
     "ngu_ho_don_dv_stem_counts_120": {
@@ -223,7 +233,96 @@
     ],
     "marker_rate_pct": 33.3333,
     "live_markers_sample_2024_2035_count": 4,
-    "dai_van_phu_the_audit_1440_charts": {
+    "dai_van_phu_the_invariance_checked": true,
+    "dai_van_phu_the_audit_full_3600_distinct_mac_dinh": {
+      "total_dv_palaces": 43200,
+      "dv_with_any_warning": 5350,
+      "dv_with_any_warning_pct": 12.3843,
+      "warn_natal_hoa_ky": 2880,
+      "warn_natal_hoa_ky_pct": 6.6667,
+      "warn_natal_hoa_ky_double_fired": 1080,
+      "warn_natal_hoa_ky_double_pct_of_natal_ky": 37.5,
+      "warn_dv_hoa_ky": 2868,
+      "warn_dv_hoa_ky_pct": 6.6389,
+      "warn_both_natal_and_dv_ky": 398,
+      "dv_hoa_ky_by_star": {
+        "Cự Môn": {
+          "hits": 352,
+          "total": 4320,
+          "pct": 8.1481
+        },
+        "Liêm Trinh": {
+          "hits": 356,
+          "total": 4320,
+          "pct": 8.2407
+        },
+        "Tham Lang": {
+          "hits": 360,
+          "total": 4320,
+          "pct": 8.3333
+        },
+        "Thiên Cơ": {
+          "hits": 360,
+          "total": 4320,
+          "pct": 8.3333
+        },
+        "Thiên Đồng": {
+          "hits": 356,
+          "total": 4320,
+          "pct": 8.2407
+        },
+        "Thái Dương": {
+          "hits": 372,
+          "total": 4320,
+          "pct": 8.6111
+        },
+        "Thái Âm": {
+          "hits": 348,
+          "total": 4320,
+          "pct": 8.0556
+        },
+        "Văn Khúc": {
+          "hits": 0,
+          "total": 4320,
+          "pct": 0.0
+        },
+        "Văn Xương": {
+          "hits": 0,
+          "total": 4320,
+          "pct": 0.0
+        },
+        "Vũ Khúc": {
+          "hits": 364,
+          "total": 4320,
+          "pct": 8.4259
+        }
+      },
+      "dv_hoa_ky_by_menh_pct": {
+        "Tý": 6.4444,
+        "Sửu": 6.4444,
+        "Dần": 6.5,
+        "Mão": 6.5,
+        "Thìn": 6.7778,
+        "Tỵ": 6.7778,
+        "Ngọ": 6.9444,
+        "Mùi": 6.9444,
+        "Thân": 6.6667,
+        "Dậu": 6.6667,
+        "Tuất": 6.5,
+        "Hợi": 6.5
+      }
+    },
+    "dai_van_phu_the_audit_full_3600_distinct_thien_luong": {
+      "total_dv_palaces": 43200,
+      "dv_with_any_warning": 5294,
+      "dv_with_any_warning_pct": 12.2546,
+      "warn_natal_hoa_ky": 2880,
+      "warn_natal_hoa_ky_double_fired": 1080,
+      "warn_dv_hoa_ky": 2872,
+      "warn_dv_hoa_ky_pct": 6.6481,
+      "warn_both_natal_and_dv_ky": 458
+    },
+    "dai_van_phu_the_audit_d15_120_distinct": {
       "total_dv_palaces": 17280,
       "dv_with_any_warning": 2136,
       "dv_with_any_warning_pct": 12.3611,
@@ -238,68 +337,6 @@
       },
       "warn_dv_hoa_ky": 1104,
       "warn_dv_hoa_ky_pct": 6.3889
-    },
-    "dai_van_phu_the_audit_30_days_1800_charts": {
-      "total_dv_palaces": 21600,
-      "dv_with_any_warning": 2646,
-      "dv_with_any_warning_pct": 12.25,
-      "warn_natal_hoa_ky": 1440,
-      "warn_natal_hoa_ky_pct": 6.6667,
-      "warn_natal_hoa_ky_double_fired": 540,
-      "warn_dv_hoa_ky": 1404,
-      "warn_dv_hoa_ky_pct": 6.5,
-      "dv_hoa_ky_by_star": {
-        "Cự Môn": {
-          "hits": 156,
-          "total": 2160,
-          "pct": 7.2222
-        },
-        "Liêm Trinh": {
-          "hits": 168,
-          "total": 2160,
-          "pct": 7.7778
-        },
-        "Tham Lang": {
-          "hits": 180,
-          "total": 2160,
-          "pct": 8.3333
-        },
-        "Thiên Cơ": {
-          "hits": 180,
-          "total": 2160,
-          "pct": 8.3333
-        },
-        "Thiên Đồng": {
-          "hits": 168,
-          "total": 2160,
-          "pct": 7.7778
-        },
-        "Thái Dương": {
-          "hits": 216,
-          "total": 2160,
-          "pct": 10.0
-        },
-        "Thái Âm": {
-          "hits": 144,
-          "total": 2160,
-          "pct": 6.6667
-        },
-        "Văn Khúc": {
-          "hits": 0,
-          "total": 2160,
-          "pct": 0.0
-        },
-        "Văn Xương": {
-          "hits": 0,
-          "total": 2160,
-          "pct": 0.0
-        },
-        "Vũ Khúc": {
-          "hits": 192,
-          "total": 2160,
-          "pct": 8.8889
-        }
-      }
     }
   }
 }

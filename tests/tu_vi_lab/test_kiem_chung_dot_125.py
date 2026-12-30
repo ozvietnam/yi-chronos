@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from engine.tu_vi.an_sao import hong_loan, loc_ton, thien_hi, tu_hoa_assignments
+from engine.tu_vi.an_sao import cast_la_so, hong_loan, loc_ton, thien_hi, tu_hoa_assignments
+from engine.tu_vi.dai_van_luu_nien_phu_the import cung_phu_the_dai_van, luu_nien_phu_the_markers
 from engine.tu_vi.luu_nguyet import month_can_chi, year_stem
 from engine.tu_vi.luu_tru import (
     _BRANCHES,
@@ -54,12 +55,21 @@ def test_dot125_frozen_metrics_and_doc_clean() -> None:
 
     pt = data["phu_the_dai_van_and_markers"]
     assert pt["marker_hits_per_12_years_all_menh"] == [4]
-    assert pt["dai_van_phu_the_audit_1440_charts"]["warn_natal_hoa_ky_double_fired"] == 432
-    assert pt["dai_van_phu_the_audit_30_days_1800_charts"]["warn_dv_hoa_ky"] == 1404
+    assert pt["dai_van_phu_the_invariance_checked"] is True
+    full_md = pt["dai_van_phu_the_audit_full_3600_distinct_mac_dinh"]
+    assert full_md["total_dv_palaces"] == 43200
+    assert full_md["dv_with_any_warning"] == 5350
+    assert full_md["warn_natal_hoa_ky"] == 2880
+    assert full_md["warn_natal_hoa_ky_double_fired"] == 1080
+    assert full_md["warn_dv_hoa_ky"] == 2868
+    assert full_md["warn_both_natal_and_dv_ky"] == 398
+    assert full_md["dv_hoa_ky_by_star"]["Thái Dương"]["hits"] == 372
+    assert pt["dai_van_phu_the_audit_full_3600_distinct_thien_luong"]["warn_both_natal_and_dv_ky"] == 458
+    assert pt["dai_van_phu_the_audit_d15_120_distinct"]["warn_natal_hoa_ky_double_fired"] == 432
 
     doc = DOC_PATH.read_text(encoding="utf-8")
     assert "/Users/" not in doc
-    for tok in ("30/60", "36/240", "17,3333%", "432", "1.404"):
+    for tok in ("30/60", "36/240", "17,3333%", "5.350", "2.868", "8,6111%", "458", "432"):
         assert tok in doc, f"Thiếu số liệu {tok} trong chuyên khảo 57"
 
 
@@ -85,10 +95,21 @@ def test_dot125_live_algebraic_identities() -> None:
             c_x = _chieu(luu_van_xuong(s1), luu_van_xuong(s2))
             c_k = _chieu(luu_van_khuc(s1), luu_van_khuc(s2))
             assert c_x == c_k == c_lt
-            for phai in [None] + list(PHAI.keys()):
+            for phai in sorted(PHAI.keys()):
                 hl_same = tu_hoa_assignments(s1, phai)["Lộc"] == tu_hoa_assignments(s2, phai)["Lộc"]
                 assert (c_lt or hl_same) == c_lt
 
     for i, b1 in enumerate(_BRANCHES):
         for j, b2 in enumerate(_BRANCHES):
             assert _chieu(nien_giai(b1), nien_giai(b2)) == _chieu(i, j)
+
+    # Kiểm sống tối thiểu cho cung_phu_the_dai_van & luu_nien_phu_the_markers (dữ liệu tổng hợp)
+    sample = cast_la_so(lunar_month=1, lunar_day=15, hour_branch="Tý", year_stem="Giáp", year_branch="Tý", gender="nam")
+    assert len(luu_nien_phu_the_markers(sample, year_range=(2024, 2035), birth_year=1984)) == 4
+    rows = cung_phu_the_dai_van(sample)
+    assert len(rows) == 12
+    assert any(
+        any("tại cung Phu Thê đại vận — cảnh báo" in c for c in r["canh_bao"])
+        and any("nhiều trở lực" in c for c in r["canh_bao"])
+        for r in rows
+    )

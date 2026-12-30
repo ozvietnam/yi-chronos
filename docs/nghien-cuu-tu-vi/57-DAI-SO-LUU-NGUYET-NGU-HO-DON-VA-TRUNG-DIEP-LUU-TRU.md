@@ -19,7 +19,7 @@
    - `Niên Giải(chi) = (10 − chi) mod 12` bảo toàn hoàn toàn quan hệ *Tam Phương Tứ Chính* (`TPTC` — độ lệch ∈ `{0, 4, 6, 8}`) trên **`144/144`** cặp địa chi (**`48/144 = 33,3333%`**).
 3. **Tính dư thừa đại số giữa các cờ trùng điệp:** Trên toàn bộ **`100/100`** cặp `(can ĐV, can LN)` và trên cả **`5/5`** bảng phái Tứ Hóa đang khai (`mac_dinh`, `thien_luong`, `toan_thu_ban_dich`, `toan_thu_gian_the`, `trung_chau`), **ba cờ boolean `bool(song_loc)`, `bool(xuong_khuc_hoi)`, và `loc_ton_tptc` hoàn toàn trùng nhau (`38/100 = 38,00%`)**. Riêng cờ `song_ky` ở `thien_luong` và `toan_thu_gian_the` tăng từ **`10/100` (`10,00%`)** lên **`12/100` (`12,00%`)** do va chạm `Hóa Kỵ = Thái Âm` giữa `Ất` và `Canh`.
 4. **Hiệu ứng ghép cặp chẵn–lẻ (*parity coupling*):** Khi ghép đồng thời `song_loc` và `nien_giai_dong_chieu` trên **`3.600`** cặp hoa giáp (`60 × 60`) và **`7.200`** năm–Đại Vận thực tế, tỷ lệ cùng bật là **`624/3.600 = 1.248/7.200 = 17,3333%`** — cao hơn **`+4,6667` điểm phần trăm** so với kỳ vọng độc lập ngây thơ (`38,00% × 33,3333% = 12,6667%`).
-5. **Tỷ lệ kích hoạt nền ở `dai_van_luu_nien_phu_the.py`:** Cặp `Hồng Loan / Thiên Hỉ` luôn đối xung `180°`, nên `luu_nien_phu_the_markers` chắc chắn bật đúng **`4/12` năm (`33,3333%`)** với mọi cung Mệnh. Ở `cung_phu_the_dai_van`, cảnh báo Hóa Kỵ gốc xuất hiện **`6,6667%`** (`1.152/17.280` ở `d=15`; `1.440/21.600` ở đủ `30` ngày) và **`37,50%` (`3/8`)** trong số đó phát **hai dòng cảnh báo cùng lúc** cho đúng một sao (`Thái Dương`, `Liêm Trinh`, `Vũ Khúc`).
+5. **Tỷ lệ kích hoạt nền ở `dai_van_luu_nien_phu_the.py`:** Cặp `Hồng Loan / Thiên Hỉ` luôn đối xung `180°`, nên `luu_nien_phu_the_markers` chắc chắn bật đúng **`4/12` năm (`33,3333%`)** với mọi cung Mệnh. Ở `cung_phu_the_dai_van` trên lưới vét cạn không lặp **`3.600` lá số phân biệt (`10 can × 12 Mệnh × 30 ngày` = `43.200` cung Đại Vận)**, cảnh báo Hóa Kỵ gốc xuất hiện **`6,6667%` (`2.880/43.200`)** với **`37,50%` (`1.080/2.880` = `3/8`)** phát **hai dòng cảnh báo cùng lúc** (`Thái Dương, Liêm Trinh, Vũ Khúc`); cảnh báo Hóa Kỵ Đại Vận đạt **`6,6389%` (`2.868/43.200`)** ở `mac_dinh` (`6,6481%` ở `thien_luong`).
 
 ---
 
@@ -45,7 +45,7 @@ Phân rã mất cung đích theo từng loại Hóa trong chu kỳ `60` tháng:
 | `Khoa` | `24 / 60` | **`40,00%`** |
 | `Kỵ` | `12 / 60` | **`20,00%`** |
 
-Chi tiết `5` thiên can kích hoạt điểm mù: `Bính` (`Khoa: Văn Xương`), `Mậu` (`Khoa: Hữu Bật`), `Kỷ` (`Kỵ: Văn Khúc`), `Tân` (`Khoa: Văn Khúc, Kỵ: Văn Xương`), `Nhâm` (`Khoa: Tả Phù`).
+Chi tiết `5` thiên can kích hoạt điểm mù trên `TU_HOA_TABLE` mặc định (mà `luu_nguyet.py` đang neo cứng): `Bính` (`Khoa: Văn Xương`), `Mậu` (`Khoa: Hữu Bật`), `Kỷ` (`Kỵ: Văn Khúc`), `Tân` (`Khoa: Văn Khúc, Kỵ: Văn Xương`), `Nhâm` (`Khoa: Tả Phù`). Lưu ý thêm giới hạn đã ghi trong mã nguồn (`luu_nguyet.py`): chu kỳ mô hình hóa `12` tháng âm/năm, chưa tách riêng tháng nhuận (`13` tháng). Nếu sau này nối `tu_hoa_phai`, số tháng/ô bị mất sẽ còn `24/60` (`40,00%`, `30/240` ô = `12,50%`) ở `toan_thu_ban_dich` / `toan_thu_gian_the` và `18/60` (`30,00%`, `24/240` ô = `10,00%`) ở `trung_chau`; riêng `Kỵ` luôn mất `12/60` (`20,00%`) trên cả `5/5` phái.
 
 ---
 
@@ -92,7 +92,7 @@ Vì `Ngũ Hổ Độn` luôn khởi `can Dần` ở nhóm can dương chẵn (`B
 - `song_loc` = `2.736 / 7.200` (**`38,0000%`**)
 - `xuong_khuc_hoi` = `2.736 / 7.200` (**`38,0000%`**)
 - `nien_giai_dong_chieu` = `2.400 / 7.200` (**`33,3333%`**)
-- `song_ky` = `720 / 7.200` (**`10,0000%`**)
+- `song_ky` = `720 / 7.200` (**`10,0000%`**) trên `mac_dinh` / `trung_chau` / `toan_thu_ban_dich` (tăng lên **`864 / 7.200 = 12,0000%`** ở `thien_luong` / `toan_thu_gian_the` do va chạm `Hóa Kỵ = Thái Âm` giữa `Ất` và `Canh`).
 - `loc_and_nien_giai` = **`1.248 / 7.200` (`17,3333%`)** — chênh **`+4,6667` điểm phần trăm** (`1,37×`) so với phép nhân độc lập ngây thơ (`12,6667%`).
 
 Đây là bài học phương pháp luận quan trọng: người đọc lá số dễ nhầm việc "vừa gặp Song Lộc vừa gặp Niên Giải đồng chiếu" là trùng hợp hiếm `1/8` (`12,67%`), trong khi thực tế do cấu trúc chẵn–lẻ của Lục Thập Hoa Giáp, nó xảy ra gần **`1/6` năm (`17,33%`)** — và **chỉ xảy ra trong các năm cùng chẵn–lẻ với cung Đại Vận**.
@@ -108,18 +108,19 @@ Vì `Ngũ Hổ Độn` luôn khởi `can Dần` ở nhóm can dương chẵn (`B
 
 ### 3.2. Cảnh báo kép tại `cung_phu_the_dai_van`
 
-Đo trên hai lưới độc lập — **(A)** `1.440` lá số (`60` hoa giáp × `12` giờ × `2` giới, `m=1, d=15`) = `17.280` cung Đại Vận; **(B)** `1.800` lá số (`60` hoa giáp × trọn `30` ngày âm, `m=1, h=Tý, nam`) = `21.600` cung Đại Vận:
+Do `cung_phu_the_dai_van` **bất biến** theo giới tính (`nam/nữ`) và theo địa chi năm sinh cùng tính chẵn–lẻ (`dai_van_phu_the_invariance_checked: true`), kiểm chứng thực sự vét cạn không lặp là lưới **`3.600` lá số phân biệt (`10 can × 12 Mệnh × 30 ngày` = `43.200` cung Đại Vận, `4.320` ĐV/sao)** — đối chiếu thêm lát cắt `d=15` (`120` lá phân biệt lặp `12×` thành `17.280` ĐV):
 
-| Chỉ số | Lưới A (`17.280` ĐV, `d=15`) | Lưới B (`21.600` ĐV, `d=1..30`) |
-| --- | --- | --- |
-| Cung Đại Vận có ≥ 1 cảnh báo | `2.136` (**`12,3611%`**) | `2.646` (**`12,2500%`**) |
-| Cảnh báo Hóa Kỵ gốc (`warn_natal_hoa_ky`) | `1.152` (**`6,6667%`**) | `1.440` (**`6,6667%`**) |
-| Trong đó **phát kép 2 dòng cho 1 sao** | **`432`** (`37,50%` = `3/8`) | **`540`** (`37,50%` = `3/8`) |
-| Cảnh báo Hóa Kỵ Đại Vận (`warn_dv_hoa_ky`) | `1.104` (**`6,3889%`**) | `1.404` (**`6,5000%`**) |
+| Chỉ số | Toàn lưới `mac_dinh` (`43.200` ĐV) | Toàn lưới `thien_luong` (`43.200` ĐV) | Lát cắt `d=15` (`17.280` ĐV) |
+| --- | --- | --- | --- |
+| Cung Đại Vận có ≥ 1 cảnh báo | `5.350` (**`12,3843%`**) | `5.294` (**`12,2546%`**) | `2.136` (**`12,3611%`**) |
+| Cảnh báo Hóa Kỵ gốc (`warn_natal_hoa_ky`) | `2.880` (**`6,6667%`**) | `2.880` (**`6,6667%`**) | `1.152` (**`6,6667%`**) |
+| Trong đó **phát kép 2 dòng cho 1 sao** | **`1.080`** (`37,50%` = `3/8`) | **`1.080`** (`37,50%` = `3/8`) | **`432`** (`37,50%` = `3/8`) |
+| Cảnh báo Hóa Kỵ Đại Vận (`warn_dv_hoa_ky`) | `2.868` (**`6,6389%`**) | `2.872` (**`6,6481%`**) | `1.104` (**`6,3889%`**) |
+| Trùng cả Hóa Kỵ gốc lẫn ĐV | `398` | `458` | — |
 
-Giải thích con số **`6,6667%`** và **`37,50%`**: Có `8/10` can năm cho Hóa Kỵ rơi vào chính tinh (`Kỷ = Văn Khúc`, `Tân = Văn Xương` bị bỏ qua vì chỉ đối chiếu `chinh_tinh`), nên tỷ lệ chính xác là $\frac{8}{10} \times \frac{1}{12} = \frac{1}{15} = 6,6667\%$. Đúng `3/8` sao trong nhóm đó (`Thái Dương, Liêm Trinh, Vũ Khúc`, mỗi sao `144` lần ở lưới A) kích hoạt thêm một dòng cảnh báo thứ hai trong `dai_van_luu_nien_phu_the.py`.
+Giải thích con số **`6,6667%`** và **`37,50%`**: Có `8/10` can năm cho Hóa Kỵ rơi vào chính tinh (`Kỷ = Văn Khúc`, `Tân = Văn Xương` bị bỏ qua vì chỉ đối chiếu `chinh_tinh`), nên tỷ lệ chính xác là $\frac{8}{10} \times \frac{1}{12} = \frac{1}{15} = 6,6667\%$. Đúng `3/8` sao trong nhóm đó (`Thái Dương, Liêm Trinh, Vũ Khúc`, mỗi sao `144` lần trên lát cắt `d=15`) kích hoạt thêm một dòng cảnh báo thứ hai trong `dai_van_luu_nien_phu_the.py`.
 
-Riêng `warn_dv_hoa_ky` lệch nhẹ khỏi `6,6667%` (`6,5000%` ở trọn `30` ngày) vì `can ĐV` phụ thuộc `chi ĐV` qua *Ngũ Hổ Độn* trong khi `phu_the_dv = chi ĐV − 2` không độc lập với vị trí `Tử Vi`: trên lưới B (`2.160` ĐV mỗi sao), `Thái Dương` đạt **`216/2.160` (`10,0000%`)**, `Vũ Khúc` đạt **`192/2.160` (`8,8889%`)**, `Thái Âm` đạt **`144/2.160` (`6,6667%`)**, còn `Văn Khúc`/`Văn Xương` là **`0/2.160` (`0,0000%`)**.
+Riêng `warn_dv_hoa_ky` trên toàn lưới `mac_dinh` đạt **`6,6389%`** (chênh rất nhẹ `-0,0278` điểm % so với `6,6667%`, dao động theo từng cặp cung Mệnh lục hợp từ **`6,4444%`** ở `Tý/Sửu` lên **`6,9444%`** ở `Ngọ/Mùi`; `Dần/Mão/Tuất/Hợi = 6,5000%`, `Thìn/Tỵ = 6,7778%`, `Thân/Dậu = 6,6667%`) do `can ĐV` phụ thuộc `chi ĐV` qua *Ngũ Hổ Độn*. Phân rã theo từng sao trên `4.320` ĐV/sao (`mac_dinh`): `Thái Dương` **`372` (`8,6111%`)**, `Vũ Khúc` **`364` (`8,4259%`)**, `Tham Lang` & `Thiên Cơ` **`360` (`8,3333%`)**, `Liêm Trinh` & `Thiên Đồng` **`356` (`8,2407%`)**, `Cự Môn` **`352` (`8,1481%`)**, `Thái Âm` **`348` (`8,0556%`)**, còn `Văn Xương` / `Văn Khúc` là **`0` (`0,0000%`)**. Ở `thien_luong` (tương tự `toan_thu_gian_the`), va chạm `Hóa Kỵ = Thái Âm` giữa `Ất` và `Canh` làm số cung trùng cả gốc lẫn ĐV tăng **`398 → 458`**, nên tổng cung có ≥ 1 cảnh báo giảm nhẹ **`5.350 → 5.294` (`12,2546%`)**.
 
 ---
 
@@ -128,5 +129,5 @@ Riêng `warn_dv_hoa_ky` lệch nhẹ khỏi `6,6667%` (`6,5000%` ở trọn `30`
 - **Kinh nghiệm cổ nhân và xác suất nền:** Các quy tắc lưu trú (`Song Lộc`, `Xương–Khúc hội`, `Niên Giải đồng chiếu`, `Hồng Loan/Thiên Hỉ` lưu niên) là những cách tổ chức chu kỳ thời gian giàu tính đối xứng của cổ nhân; khi trình bày cho người đọc nên gắn kèm **tỷ lệ nền** (`38%`, `33%`, `17,33%`) để tránh tạo ấn tượng hiếm giả.
 - **Ba cơ hội cải tiến kỹ thuật rõ ràng (chưa tự đổi hợp đồng API ở PR nghiên cứu này):**
   1. Nếu muốn `luu_nguyet.py` hết mất `40%` `Khoa` và `20%` `Kỵ` tháng, cần đưa `4` phụ tinh (`Văn Xương, Văn Khúc, Tả Phù, Hữu Bật`) vào bản đồ sao cung của `luu_nguyet_rhythm`.
-  2. Trong giao diện đọc trùng điệp `luu_tru.py`, nên giải thích rõ `xuong_khuc_hoi` và `song_loc` là **hai cách gọi cùng một điều kiện vị trí** trên `100/100` cặp can (nhưng giữ nguyên trường API cũ để tránh phá tương thích ngược).
+  2. Trong giao diện đọc trùng điệp `luu_tru.py`, nên giải thích rõ `xuong_khuc_hoi` và `song_loc` **tương đương logic ở mức cờ boolean** trên `100/100` cặp can (dù vị trí sao khác nhau và danh sách thô `trung_diep["song_loc"]` có thêm phần tử `Hóa Lộc trùng sao` trên `10/100` cặp `can ĐV == can LN`; vẫn giữ nguyên trường API cũ để tránh phá tương thích ngược).
   3. Tại `dai_van_luu_nien_phu_the.py`, cân nhắc gộp hai dòng cảnh báo cùng sao cho `Vũ Khúc / Thái Dương / Liêm Trinh` thành một dòng rõ ràng hơn nếu triển khai đợt chỉnh lý nội dung tiếp theo.

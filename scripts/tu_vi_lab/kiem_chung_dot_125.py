@@ -62,6 +62,13 @@ def _chieu_br(b1: str, b2: str) -> bool:
     return _chieu_idx(_BRANCHES.index(b1), _BRANCHES.index(b2))
 
 
+def _rev_map(keys: tuple[str, ...], values: list[str]) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for k, v in zip(keys, values, strict=True):
+        out.setdefault(v, []).append(k)
+    return out
+
+
 def analyze_luu_nguyet() -> dict[str, Any]:
     period_5_ok = all(
         month_can_chi(year_stem(y), m) == month_can_chi(year_stem(y + 5), m)
@@ -147,7 +154,7 @@ def analyze_luu_tru_algebra() -> dict[str, Any]:
     xuong_avoids_tu_mo = not (set(_LUU_VAN_XUONG.values()) & tu_mo)
     khuc_avoids_tu_mo = not (set(_LUU_VAN_KHUC.values()) & tu_mo)
 
-    # Phân rã lớp đồng dư mod 4 của Lộc Tồn (2 nhóm: {Dần, Tỵ, Thân, Hợi} và {Mão, Ngọ, Dậu, Tý})
+    # Phân rã lớp đồng dư mod 3 của Lộc Tồn (2 nhóm: {Dần, Tỵ, Thân, Hợi} và {Mão, Ngọ, Dậu, Tý})
     lt_class_counts: Counter[int] = Counter(loc_ton(s) % 3 for s in _STEMS)
     lt_branch_counts: Counter[str] = Counter(_BRANCHES[loc_ton(s)] for s in _STEMS)
 
@@ -182,13 +189,13 @@ def analyze_luu_tru_algebra() -> dict[str, Any]:
             if c_ng != c_raw:
                 ng_diff_raw += 1
 
-    # Kiểm qua các phái Tứ Hóa đang khai trong engine/tu_vi/tu_hoa_phai.py
+    # Kiểm qua các phái Tứ Hóa đang khai trong engine/tu_vi/tu_hoa_phai.py (không lặp mac_dinh)
     from engine.tu_vi.tu_hoa_phai import PHAI
 
-    phai_list = [None] + sorted(PHAI.keys())
+    phai_list = sorted(PHAI.keys())
     phai_stats: dict[str, Any] = {}
     for phai in phai_list:
-        label = phai or "mac_dinh"
+        label = phai
         locs = [tu_hoa_assignments(s, phai)["Lộc"] for s in _STEMS]
         kys = [tu_hoa_assignments(s, phai)["Kỵ"] for s in _STEMS]
         hl_same = sum(1 for a in locs for b in locs if a == b)
@@ -200,19 +207,30 @@ def analyze_luu_tru_algebra() -> dict[str, Any]:
             if _chieu_idx(loc_ton(s1), loc_ton(s2)) or locs[i] == locs[j]
         )
         sl_extra_from_hoa_loc = sl_bool - lt_tptc
-        rev_ky: dict[str, list[str]] = {}
-        for s_item, k_star in zip(_STEMS, kys, strict=True):
-            rev_ky.setdefault(k_star, []).append(s_item)
-        ky_collisions = {k: v for k, v in rev_ky.items() if len(v) > 1}
+        aux_months_phai = sum(
+            1
+            for y in range(2024, 2029)
+            for m in range(1, 13)
+            if any(s in _PHU_TINH for s in tu_hoa_assignments(month_can_chi(year_stem(y), m)[0], phai).values())
+        )
+        aux_slots_phai = sum(
+            1
+            for y in range(2024, 2029)
+            for m in range(1, 13)
+            for s in tu_hoa_assignments(month_can_chi(year_stem(y), m)[0], phai).values()
+            if s in _PHU_TINH
+        )
         phai_stats[label] = {
             "hoa_loc_distinct_stars": len(set(locs)),
             "hoa_ky_distinct_stars": len(set(kys)),
-            "hoa_ky_collisions": ky_collisions,
+            "hoa_ky_collisions": {k: v for k, v in _rev_map(_STEMS, kys).items() if len(v) > 1},
             "hoa_loc_same_pairs_100": hl_same,
             "hoa_ky_same_pairs_100": hk_same,
             "song_loc_bool_pairs_100": sl_bool,
             "song_loc_extra_from_hoa_loc_beyond_loc_ton": sl_extra_from_hoa_loc,
             "song_loc_equals_xuong_khuc_hoi_100": sl_bool == xk_tptc and sl_extra_from_hoa_loc == 0,
+            "luu_nguyet_aux_months_60": aux_months_phai,
+            "luu_nguyet_aux_slots_240": aux_slots_phai,
         }
 
     # Kiểm công thức đại số 38/100: với 10 can tách thành 2 chi (2,5,8,11) có đếm (1,2,1,1) và (0,3,6,9) có đếm (1,1,2,1):
@@ -419,47 +437,113 @@ def analyze_phu_the_dai_van_and_markers() -> dict[str, Any]:
                         if has_dvk:
                             warn_dv_ky += 1
 
-    # 3. Kiểm bổ sung trọn 30 ngày âm lịch (60 năm × 30 ngày × tháng 1 giờ Tý nam = 1.800 lá × 12 ĐV = 21.600 ĐV)
-    dv_30_tot = 0
-    dv_30_any = 0
-    dv_30_nat = 0
-    dv_30_dbl = 0
-    dv_30_dvk = 0
-    dv_30_by_star_tot: Counter[str] = Counter()
-    dv_30_by_star_hit: Counter[str] = Counter()
-    for st_i, ys in enumerate(_STEMS):
-        for br_i in range(st_i % 2, 12, 2):
-            yb = _BRANCHES[br_i]
-            for d in range(1, 31):
-                ls = cast_la_so(
-                    lunar_month=1,
-                    lunar_day=d,
-                    hour_branch="Tý",
-                    year_stem=ys,
-                    year_branch=yb,
-                    gender="nam",
-                )
-                for row in cung_phu_the_dai_van(ls):
-                    dv_30_tot += 1
-                    k = row["dai_van_tu_hoa"]["Kỵ"]
-                    dv_30_by_star_tot[k] += 1
-                    cbs = row.get("canh_bao", [])
-                    if cbs:
-                        dv_30_any += 1
-                    if any("tại cung Phu Thê đại vận — cảnh báo" in c for c in cbs):
-                        dv_30_nat += 1
-                    if any("nhiều trở lực" in c for c in cbs):
-                        dv_30_dbl += 1
-                    if any("Đại vận Hóa Kỵ" in c for c in cbs):
-                        dv_30_dvk += 1
-                        dv_30_by_star_hit[k] += 1
+    # 3. Lưới vét cạn THỰC SỰ không lặp: 10 can × 12 cung Mệnh (m=1..12, h=Tý) × 30 ngày = 3.600 lá số phân biệt = 43.200 ĐV.
+    # (Kiểm bất biến: cung_phu_the_dai_van không đổi theo gender hay year_branch cùng tính chẵn–lẻ.)
+    def _audit_full_3600(phai: str | None) -> dict[str, Any]:
+        tot_dv = 0
+        any_w = 0
+        nat_w = 0
+        dbl_w = 0
+        dvk_w = 0
+        both_nat_dv = 0
+        by_star_tot: Counter[str] = Counter()
+        by_star_hit: Counter[str] = Counter()
+        by_menh: dict[str, list[int]] = {br: [0, 0] for br in _BRANCHES}
+        for st_i, ys in enumerate(_STEMS):
+            yb = _BRANCHES[st_i % 2]  # đại diện cùng chẵn–lẻ
+            for m in range(1, 13):
+                for d in range(1, 31):
+                    ls = cast_la_so(
+                        lunar_month=m,
+                        lunar_day=d,
+                        hour_branch="Tý",
+                        year_stem=ys,
+                        year_branch=yb,
+                        gender="nam",
+                        tu_hoa_phai=phai,
+                    )
+                    m_br = ls["menh_branch"]
+                    for row in cung_phu_the_dai_van(ls):
+                        tot_dv += 1
+                        by_menh[m_br][1] += 1
+                        k = row["dai_van_tu_hoa"]["Kỵ"]
+                        by_star_tot[k] += 1
+                        cbs = row.get("canh_bao", [])
+                        if cbs:
+                            any_w += 1
+                        hn = any("tại cung Phu Thê đại vận — cảnh báo" in c for c in cbs)
+                        hd = any("nhiều trở lực" in c for c in cbs)
+                        hk = any("Đại vận Hóa Kỵ" in c for c in cbs)
+                        if hn:
+                            nat_w += 1
+                        if hd:
+                            dbl_w += 1
+                        if hk:
+                            dvk_w += 1
+                            by_star_hit[k] += 1
+                            by_menh[m_br][0] += 1
+                        if hn and hk:
+                            both_nat_dv += 1
+        return {
+            "total_dv_palaces": tot_dv,
+            "dv_with_any_warning": any_w,
+            "dv_with_any_warning_pct": round(any_w / tot_dv * 100, 4),
+            "warn_natal_hoa_ky": nat_w,
+            "warn_natal_hoa_ky_pct": round(nat_w / tot_dv * 100, 4),
+            "warn_natal_hoa_ky_double_fired": dbl_w,
+            "warn_natal_hoa_ky_double_pct_of_natal_ky": round(dbl_w / nat_w * 100, 4),
+            "warn_dv_hoa_ky": dvk_w,
+            "warn_dv_hoa_ky_pct": round(dvk_w / tot_dv * 100, 4),
+            "warn_both_natal_and_dv_ky": both_nat_dv,
+            "dv_hoa_ky_by_star": {
+                k: {
+                    "hits": by_star_hit[k],
+                    "total": by_star_tot[k],
+                    "pct": round(by_star_hit[k] / by_star_tot[k] * 100, 4),
+                }
+                for k in sorted(by_star_tot)
+            },
+            "dv_hoa_ky_by_menh_pct": {
+                br: round(h / t * 100, 4) for br, (h, t) in by_menh.items()
+            },
+        }
+
+    # Kiểm bất biến: đổi gender & đổi year_branch cùng chẵn–lẻ trả kết quả giống hệt nhau
+    def _sig(yb: str, gender: str) -> tuple[int, int, int, int, int]:
+        tot = any_w = nat_w = dbl_w = dvk_w = 0
+        for d in (1, 10, 15, 25):
+            ls = cast_la_so(lunar_month=1, lunar_day=d, hour_branch="Tý", year_stem="Giáp", year_branch=yb, gender=gender)
+            for row in cung_phu_the_dai_van(ls):
+                tot += 1
+                cbs = row.get("canh_bao", [])
+                any_w += int(bool(cbs))
+                nat_w += int(any("tại cung Phu Thê đại vận — cảnh báo" in c for c in cbs))
+                dbl_w += int(any("nhiều trở lực" in c for c in cbs))
+                dvk_w += int(any("Đại vận Hóa Kỵ" in c for c in cbs))
+        return (tot, any_w, nat_w, dbl_w, dvk_w)
+
+    invariance_ok = (_sig("Tý", "nam") == _sig("Tý", "nữ") == _sig("Dần", "nam") == _sig("Ngọ", "nữ"))
+    full_mac_dinh = _audit_full_3600("mac_dinh")
+    full_thien_luong = _audit_full_3600("thien_luong")
 
     return {
         "hong_loan_thien_hi_always_opposite": hl_th_always_opposite,
         "marker_hits_per_12_years_all_menh": sorted(set(marker_hits_per_12)),
         "marker_rate_pct": round(marker_hits_per_12[0] / 12 * 100, 4),
         "live_markers_sample_2024_2035_count": len(live_markers),
-        "dai_van_phu_the_audit_1440_charts": {
+        "dai_van_phu_the_invariance_checked": invariance_ok,
+        "dai_van_phu_the_audit_full_3600_distinct_mac_dinh": full_mac_dinh,
+        "dai_van_phu_the_audit_full_3600_distinct_thien_luong": {
+            "total_dv_palaces": full_thien_luong["total_dv_palaces"],
+            "dv_with_any_warning": full_thien_luong["dv_with_any_warning"],
+            "dv_with_any_warning_pct": full_thien_luong["dv_with_any_warning_pct"],
+            "warn_natal_hoa_ky": full_thien_luong["warn_natal_hoa_ky"],
+            "warn_natal_hoa_ky_double_fired": full_thien_luong["warn_natal_hoa_ky_double_fired"],
+            "warn_dv_hoa_ky": full_thien_luong["warn_dv_hoa_ky"],
+            "warn_dv_hoa_ky_pct": full_thien_luong["warn_dv_hoa_ky_pct"],
+            "warn_both_natal_and_dv_ky": full_thien_luong["warn_both_natal_and_dv_ky"],
+        },
+        "dai_van_phu_the_audit_d15_120_distinct": {
             "total_dv_palaces": dv_checked,
             "dv_with_any_warning": dv_with_any_warn,
             "dv_with_any_warning_pct": round(dv_with_any_warn / dv_checked * 100, 4),
@@ -472,24 +556,6 @@ def analyze_phu_the_dai_van_and_markers() -> dict[str, Any]:
             "double_fired_by_star": dict(double_star_counts),
             "warn_dv_hoa_ky": warn_dv_ky,
             "warn_dv_hoa_ky_pct": round(warn_dv_ky / dv_checked * 100, 4),
-        },
-        "dai_van_phu_the_audit_30_days_1800_charts": {
-            "total_dv_palaces": dv_30_tot,
-            "dv_with_any_warning": dv_30_any,
-            "dv_with_any_warning_pct": round(dv_30_any / dv_30_tot * 100, 4),
-            "warn_natal_hoa_ky": dv_30_nat,
-            "warn_natal_hoa_ky_pct": round(dv_30_nat / dv_30_tot * 100, 4),
-            "warn_natal_hoa_ky_double_fired": dv_30_dbl,
-            "warn_dv_hoa_ky": dv_30_dvk,
-            "warn_dv_hoa_ky_pct": round(dv_30_dvk / dv_30_tot * 100, 4),
-            "dv_hoa_ky_by_star": {
-                k: {
-                    "hits": dv_30_by_star_hit[k],
-                    "total": dv_30_by_star_tot[k],
-                    "pct": round(dv_30_by_star_hit[k] / dv_30_by_star_tot[k] * 100, 4),
-                }
-                for k in sorted(dv_30_by_star_tot)
-            },
         },
     }
 
