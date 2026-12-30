@@ -68,3 +68,48 @@ def test_xong_dat_endpoint_and_dynamic_base_rate_3600() -> None:
         {"host_year": 1984, "top_k": 31},
     ):
         assert _client.get("/api/phong-thuy/xong-dat", params=bad_params).status_code == 422
+
+
+def test_tet_que_dau_xuan_endpoint() -> None:
+    r = _client.get(
+        "/api/phong-thuy/tet-que-dau-xuan",
+        params={"target_date": "2027-02-06", "hour_branch": "Thìn", "topic_vi": "Khai xuân"},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["method"] == "mai_hoa_thoi_khoi"
+    for key in ("chinh_quai", "ho_quai", "bien_quai", "moving_line", "the_dung_summary_vi", "adr0002_note_vi"):
+        assert body.get(key)
+    assert "tiên tri chắc chắn" in body["adr0002_note_vi"]
+
+    for bad_params in (
+        {"target_date": "2027-02-06", "hour_branch": "Sai"},
+        {"target_date": "2027-02-30", "hour_branch": "Thìn"},
+        {"target_date": "2027-02-06", "timezone": "Mars/Olympus"},
+    ):
+        assert _client.get("/api/phong-thuy/tet-que-dau-xuan", params=bad_params).status_code == 422
+
+
+def test_tet_phuong_vi_2027_endpoint() -> None:
+    r = _client.get(
+        "/api/phong-thuy/tet-phuong-vi-2027",
+        params={"birth_year": 1990, "gender": "nam", "survey_year": 2027, "solar_month_index": 1},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["survey_year"] == 2027
+    assert body["tet_day_date"] == "2027-02-06"
+    assert body["cung_phi"]["quai"]
+    assert body["cat_directions"] and body["hung_directions"]
+    for key in ("thai_tue_palace", "tue_pha_palace", "tam_sat_palace", "year_center_star"):
+        assert body["phi_tinh"].get(key)
+
+    for bad_params in (
+        {"birth_year": 1899, "gender": "nam"},
+        {"birth_year": 1990, "gender": "khac"},
+        {"birth_year": 1990, "survey_year": 2027, "solar_month_index": 13},
+        {"birth_year": 1990, "timezone": "Mars/Olympus"},
+    ):
+        assert _client.get("/api/phong-thuy/tet-phuong-vi-2027", params=bad_params).status_code == 422
