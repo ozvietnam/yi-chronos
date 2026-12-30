@@ -1163,7 +1163,7 @@ function cdkPriceLabel(kind) {
       <div class="cdk-chart-guide">
         <div>
           <b>1. An sao</b>
-          <span>Engine đặt từng Phi Tinh vào một địa chi: ví dụ “Tử → Hợi” nghĩa là sao Tử đang đóng cung Hợi.</span>
+          <span>Phép an đặt từng Phi Tinh vào một địa chi: ví dụ “Tử → Hợi” nghĩa là sao Tử đang đóng cung Hợi.</span>
         </div>
         <div>
           <b>2. Ảnh sao</b>
