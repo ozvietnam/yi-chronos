@@ -9,9 +9,11 @@
   "system": "pythagorean",
   "language_orig": "en",
   "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
   "source_of_record": "https://archive.org/details/philosophyofnum00ball · Library of Congress 08001111",
   "acquisition": "Public domain. OCR Abbyy từ IA 2026-07-22 → source/balliett-philosophy-of-numbers-ocr.txt. PDF scan gitignored.",
-  "bookflow_stage": "4–5/6 method+OCR thâm nhuần B0–B3. Chart Life Song p.102 OCR mất.",
+  "bookflow_stage": "6/6 (PDF v1.0 xuất bản WeasyPrint từ nguồn PD 1908/1917 + mở API export-pdf; biểu đồ Life Song tr.102 OCR thiếu nên không bịa).",
+  "published_pdf": "data/published/balliett-philosophy-of-numbers-v1.0.pdf",
   "paradigm": "Đọc đồng dạng. Số ↔ màu ↔ âm — quan-sát khí, không predict.",
   "deep_read": ["B0", "B1", "B2", "B3"],
   "ts": 1780617600
