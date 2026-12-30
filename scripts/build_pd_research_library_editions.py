@@ -90,6 +90,10 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b`?yi-tu-vi`?\b"), "Viện Tử Vi Thực Chứng"),
     (re.compile(r"\(\s*nhánh\s*\)"), ""),
     (re.compile(r"\bnhánh\s*,"), ""),
+    (re.compile(r"Ma trận\s+ma trận tương hợp Thần Số"), "Ma trận tương hợp Thần Số"),
+    (re.compile(r"chuẩn\s+chuẩn học thuật trích dẫn minh bạch"), "chuẩn học thuật trích dẫn minh bạch"),
+    (re.compile(r"Viện Bát Tự Thực Chứng\s*·\s*Viện Bát Tự Thực Chứng"), "Viện Bát Tự Thực Chứng"),
+    (re.compile(r"(\*\*|\|\s*)bộ đối chiếu giờ sinh\b"), r"\1Bộ đối chiếu giờ sinh"),
     (re.compile(r"hệ\s+mô-đun kiểm chứng Bát Tự"), "mô-đun kiểm chứng Bát Tự"),
     (re.compile(r"bộ dữ liệu kiểm chứng\s*(?:→|->)\s*bộ dữ liệu kiểm chứng"), "bộ số liệu thực chứng"),
     (re.compile(r"hệ hệ thống đối soát"), "bộ kiểm chứng"),
@@ -193,6 +197,7 @@ def _build_edition(
     description: str,
     sources: list[tuple[str, str]],
     drop_section_prefixes: tuple[str, ...] = (),
+    published_pdf: str | None = None,
 ) -> None:
     book_dir = OUT_ROOT / book_id
     book_dir.mkdir(parents=True, exist_ok=True)
@@ -215,7 +220,18 @@ def _build_edition(
     content = "\n".join(parts).strip() + "\n"
     (book_dir / "content.md").write_text(content, encoding="utf-8")
 
+    manifest_path = book_dir / "manifest.json"
+    existing_manifest: dict[str, object] = {}
+    if manifest_path.is_file():
+        try:
+            loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                existing_manifest = loaded
+        except json.JSONDecodeError:
+            existing_manifest = {}
+
     manifest = {
+        **existing_manifest,
         "book_id": book_id,
         "title_vi": title_vi,
         "author": author,
@@ -225,11 +241,13 @@ def _build_edition(
         "public_domain": True,
         "source_license_spdx": "PUBLIC-DOMAIN",
         "extractor": "lop_chu",
-        "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+        "bookflow_stage": str(existing_manifest.get("bookflow_stage") or "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)"),
         "paradigm": "Thực chứng thiên văn JPL DE440s, tỷ lệ nền Wilson 95% & kiểm định bác bỏ — không tiên tri cứng.",
         "bytes_utf8": len(content.encode("utf-8")),
     }
-    (book_dir / "manifest.json").write_text(
+    if published_pdf:
+        manifest["published_pdf"] = published_pdf
+    manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -244,6 +262,7 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
             description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, độ nhạy giờ Dạ Tý và Kỳ Môn Tết Đinh Mùi 2027.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -264,6 +283,7 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="lich_phong_thuy",
             description="Quy chiếu Hiệp Kỷ Biện Phương Thư (phạm vi công cộng), Hạc Thần 60 Hoa Giáp và tỷ lệ nền 3.600 cặp Hoa Giáp.",
+            published_pdf="data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf",
             sources=[
                 ("docs/nghien-cuu-tet-2027/01-TET-DINH-MUI-2027-XUAT-HANH-KHAI-TRUONG.md", "Phần 1 — Xuất Hành, Khai Trương & Mở Hàng Tết Đinh Mùi 2027"),
                 ("docs/nghien-cuu-tet-2027/04-XONG-DAT-KHAI-TRUONG-VA-TY-LE-NEN-60-TUOI-2027.md", "Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027"),

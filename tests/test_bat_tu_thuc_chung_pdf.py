@@ -2,6 +2,7 @@
 """Verify compiled Bát Tự Thực Chứng compendium PDF v2.0 layout, fonts, links & hygiene."""
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -16,15 +17,21 @@ _DEV_LEAK_RE = re.compile(
     r"(?:#(?:460|463|475)\b|Zero-PII|0[\s-]LLM|ADR-\d+|Iron Rules?\s*#|\bCEO\b|"
     r"agy/|report_html\.py|report_pdf\.py|ThanSoPanel\.vue|QuickTasksPanel\.vue|"
     r"overall\.base_rate_note|hệ thống đối soát\s*→\s*hệ thống đối soát|"
-    r"bộ dữ liệu kiểm chứng\s*→\s*bộ dữ liệu kiểm chứng)"
+    r"bộ dữ liệu kiểm chứng\s*→\s*bộ dữ liệu kiểm chứng|"
+    r"Ma trận\s+ma trận tương hợp|chuẩn\s+chuẩn học thuật trích dẫn|"
+    r"Viện Bát Tự Thực Chứng\s*·\s*Viện Bát Tự Thực Chứng)"
 )
 
 
 def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf"
     content_md = _ROOT / "data/restored_books/bat-tu-thuc-chung-tong-hop/content.md"
+    manifest_path = _ROOT / "data/restored_books/bat-tu-thuc-chung-tong-hop/manifest.json"
     assert pdf_path.is_file(), pdf_path
     assert content_md.is_file(), content_md
+    assert manifest_path.is_file(), manifest_path
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest.get("published_pdf") == "data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf"
 
     raw = pdf_path.read_bytes()
     assert raw.startswith(b"%PDF-")

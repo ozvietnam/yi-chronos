@@ -44,7 +44,7 @@
 | Công thức đóng **`60/60` Nạp Âm** song ánh với `5` Cục Tử Vi; *Thai Nguyên* & *Cung Mệnh* mang **`0.0 bit`** thông tin mới khi đã biết 4 trụ | — | Mặc định **`12:00 Ngọ`** khi thiếu giờ sinh gây sai **`50.06%`** Dụng thần, **`35.85%`** Bệnh–Thuốc, **`89.80%`** Hà Lạc Tiên Thiên, **`90.67%`** Hậu Thiên |
 | **Lõi Bất Biến 12 Canh Giờ** (`00:30–22:00`): `day_nap_am 99.83%`, `year_nap_am 99.73%`, `day_pillar 99.70%`, `year_pillar 99.50%`, `dieu_hau 98.83%`, `month_pillar 96.70%`, `3/39` sao Thần sát, `32/249` câu *Sổ Đời Sống* | — | **Ghép Bát Tự/Hà Lạc vào bộ đối chiếu giờ sinh** làm tụt `MRR` (`0.3103 → 0.2615 / 0.2804`) và tăng sai số `Log-Loss` |
 | **Định lý bất khả thi chẵn-lẻ Hà Lạc:** quái Địa không bao giờ ra `{5, 7, 9}` → **`4/64` quẻ mất vĩnh viễn** (`Cách`, `Khuê`, `Ly`, `Đoài`), `24/384` trạng thái trống, **`max/min = 14.62×`**, `Gini = 0.3582` | — | **`5` lỗi `menh_hop_cach.py`:** `TC7 = 0%` (*Thiếu nạp âm*), `TC9 = 0%` (*TODO*), `TC3 = 12/384`, `TC10` sai chú thích, `HAO_DANG_VI 17/21` → `Khanh Tướng = 0.00%`, `Không hợp cách = 66.37%` |
-| **bộ đối chiếu giờ sinh thuần Tử Vi** tối ưu hơn ghép đa trường phái (`MRR = 0.3103`) | — | **`benh_thuoc_detector.py`:** `3/5` bệnh gán cứng `thuoc_present = False` (`Nguyên Lưu tắc mạch 38.67%`) → `"quý" = 0.00%` (`SVH`/`TTT`), `0.08%` (nền) |
+| **Bộ đối chiếu giờ sinh thuần Tử Vi** tối ưu hơn ghép đa trường phái (`MRR = 0.3103`) | — | **`benh_thuoc_detector.py`:** `3/5` bệnh gán cứng `thuoc_present = False` (`Nguyên Lưu tắc mạch 38.67%`) → `"quý" = 0.00%` (`SVH`/`TTT`), `0.08%` (nền) |
 | **Sổ đính chính `19` lá sách cổ** (`11` *SVH* + `8` *TTT*), trong đó **`16/19`** có ứng viên sửa đúng `1` chữ (`Hamming = 1`) | — | **`gieo_duyen.py`:** lệch biên Lập Xuân (**`9.48%`** dân số sai Năm Can-Chi, `4.76%` sai Nạp Âm, `4.24%` sai Cung Phi); bất đối xứng Tây `55.83%` / Đông `44.17%`; `marriage_years` dương **`100.00%`**; `hn_nam_chi_ngay = 100.0%` |
 | **Phân bố nền chính xác chống `Barnum` (Đợt 7):** Thần Số **`9^8 = 43.046.721`** tổ hợp (`71,20/100`, `41,66% / 46,86% / 11,49%`); Bát Tự **`20.000` cặp × 2 seed** tách rõ `nam–nữ` (`26,2%` rất thuận, TB `1,93`) vs `cùng giới` (`21,1%` rất thuận, TB `1,53`) | — | **Độ nhạy giờ Dạ Tý `23:00–23:59` (Đợt 8):** đổi quy ước `23h` lật **`59,92%–60,78%`** nhãn tương hợp & **`64,70%–65,20%`** Dụng thần |
 | **Tết Đinh Mùi 2027 (Đợt 9):** Mùng 1–7 hai phái Kỳ Môn đồng thuận **`100%` (`0/84`)**, **`60/60`** tuổi có ngày Hoàng Đạo sạch cờ & không xung | — | **Hai phái Kỳ Môn (Đợt 9):** lệch cục **`39,5%`** (`395/1.000`) & lật hướng số 1 **`33,1%–33,5%`** (`Đi xa`/`Khởi nghiệp`) |
@@ -573,11 +573,11 @@ Mở rộng nguyên vẹn **`40` danh nhân Đợt 2** (giữ nguyên byte-for-b
 
 ---
 
-*Báo cáo khép lại trọn vẹn sứ mệnh 11 thí nghiệm (`TN1–TN11`) của `🔥 Viện Bát Tự Thực Chứng · Viện Bát Tự Thực Chứng`.*
+*Báo cáo khép lại trọn vẹn sứ mệnh 11 thí nghiệm (`TN1–TN11`) của `🔥 Viện Bát Tự Thực Chứng`.*
 
 ## Chuyên khảo 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh
 
-> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng · Viện Bát Tự Thực Chứng`
+> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng`
 > **Khung học thuật:** chuẩn học thuật trích dẫn minh bạch (*"kinh nghiệm cổ nhân có xác suất, trích dẫn đầy đủ và tôn trọng tác giả"*) & nguyên tắc đọc đồng dạng (không phán sinh tử cá nhân; `100%` nhân vật lịch sử đã mất `<= 2015`).
 
 ---
@@ -686,7 +686,7 @@ Trong `3.000` ngày lấy mẫu phân tầng trên `150` năm lịch thiên văn
 
 ## Chuyên khảo 5 — Bát Tự Hà Lạc & Quỹ Đạo 384 Hào
 
-> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng · Viện Bát Tự Thực Chứng`
+> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng`
 > **Khung đạo đức:** Chỉ đối chiếu `100` danh nhân đã mất (`<= 2015`) cùng `3` danh sĩ Việt Nam đã mất trong bộ hồ sơ danh sĩ cổ (`tan_da` 1939, `nguyen_hien_le` 1984, `to_hoai` 2014). Tuyệt đối không đưa dữ liệu người đang sống.
 
 ---
@@ -772,7 +772,7 @@ Kiểm định `Monte Carlo = 20_000` hoán vị, hiệu chỉnh **`Bonferroni M
 
 ## Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun
 
-> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng · Viện Bát Tự Thực Chứng`
+> **Viện nghiên cứu:** `🔥 Viện Bát Tự Thực Chứng`
 > **Khung đạo đức:** `100%` (`300/300`) danh nhân lịch sử đã mất `<= 2015`, không trùng `id`, cân bằng tầng thế kỷ sinh (`Mann-Whitney p = 0.9363`).
 
 ---
@@ -813,7 +813,7 @@ Kiểm định `Monte Carlo = 20_000` hoán vị, hiệu chỉnh **`Bonferroni M
   - Phân tầng: `<1750` (`16` vs `23`), `1750–1799` (`18` vs `18`), `1800–1849` (`45` vs `35`), `1850–1889` (`42` vs `43`), `1890–1930` (`29` vs `31`).
 - **Lực thống kê (`Bonferroni M = 7`, `α_per_test = 0.001429`, hai phía):**
   - `N = 100` cũ: `SE0 = 0.05802`, `MDE AUROC (80% power) = 0.7339`.
-  - **`N = 300` mới:** **`SE0 = 0.03339`**, **`MDE AUROC (80% power) = 0.6346`** — đủ lực phát hiện khuynh hướng xác suất vừa (`0.60–0.65`) theo đúng chuẩn chuẩn học thuật trích dẫn minh bạch!
+  - **`N = 300` mới:** **`SE0 = 0.03339`**, **`MDE AUROC (80% power) = 0.6346`** — đủ lực phát hiện khuynh hướng xác suất vừa (`0.60–0.65`) theo đúng chuẩn học thuật trích dẫn minh bạch!
 
 ### 2.2 Kết quả đồng loạt `7` mô hình (`MC = 20_000`)
 
@@ -850,13 +850,13 @@ Kiểm định `Monte Carlo = 20_000` hoán vị, hiệu chỉnh **`Bonferroni M
 
 ---
 
-### Bảng tổng kết 3 cột toàn chuỗi Đợt 4–6 (`TN12–TN17`, chuẩn chuẩn học thuật trích dẫn minh bạch)
+### Bảng tổng kết 3 cột toàn chuỗi Đợt 4–6 (`TN12–TN17`, chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn (giữ & nâng cấp sản phẩm) | 🟡 2. Giả thuyết mở (cần mẫu hộ tịch lớn hơn) | 🔴 3. Lỗi mã / Cần lưu ý tỷ lệ nền / Lệch chuẩn cần sửa ngay |
 |:--- |:--- |:--- |
 | Lõi Bất Biến 12 Canh Giờ (`day_nap_am 99.83%`, `dieu_hau 98.83%`, `3/39` sao, `32/249` câu) | Tín hiệu bộ đối chiếu giờ sinh chế độ `luc` (`50.00%` vs `32.64%`, `p = 0.02185` trên `N = 36`) | Mặc định `12:00 Ngọ` khi thiếu giờ (sai `50.06%` Dụng thần, `89.80%` Hà Lạc Tiên Thiên) |
 | Định lý `4` quẻ Hà Lạc bất khả thi (`Cách`, `Khuê`, `Ly`, `Đoài` = `0%`) & méo `14.62×` | Kiểm chứng đa nguồn với dữ liệu người sinh có giờ hộ tịch `N >= 150` cho bộ đối chiếu giờ sinh | Ghép Bát Tự/Hà Lạc vào bộ đối chiếu giờ sinh (tụt `MRR` từ `0.3103` xuống `0.2615–0.2825`) |
-| bộ đối chiếu giờ sinh thuần Tử Vi tối ưu hơn ghép đa trường phái | — | `menh_hop_cach.py` (`TC7 = 0%`, `TC9 = 0%`, `TC3 = 12/384`, `TC10` sai docstring, `HAO_DANG_VI 17/21`) |
+| Bộ đối chiếu giờ sinh thuần Tử Vi tối ưu hơn ghép đa trường phái | — | `menh_hop_cach.py` (`TC7 = 0%`, `TC9 = 0%`, `TC3 = 12/384`, `TC10` sai docstring, `HAO_DANG_VI 17/21`) |
 | Sổ đính chính `19` lá cổ (`16/19` sửa được bằng `1` chữ) | — | `benh_thuoc_detector.py` (3/5 bệnh gán cứng `thuoc_present = False` → `"quý" = 0.08%`) |
 | Khung xác suất chuẩn học thuật trích dẫn minh bạch: không thấy hiệu ứng dự báo `>= 0.6346` trên `N = 300` cân bằng thế kỷ | — | `gieo_duyen.py` lệch Lập Xuân (`9.48%` sai Can-Chi), bất đối xứng `55.83%`/`44.17%`, dương `100%` |
 
@@ -866,7 +866,7 @@ Kiểm định `Monte Carlo = 20_000` hoán vị, hiệu chỉnh **`Bonferroni M
 
 ### 1. Tương hợp Thần Số Học — Tích chập giải tích toàn bộ `9^8 = 43.046.721` tổ hợp đều
 
-Ma trận ma trận tương hợp Thần Số dùng 4 trọng số `[0,40; 0,25; 0,20; 0,15]` (tổng `1,0`) trên 81 cặp chữ số gốc `1..9` (`18` cặp 1 điểm, `34` cặp 2 điểm, `29` cặp 3 điểm).
+Ma trận tương hợp Thần Số dùng 4 trọng số `[0,40; 0,25; 0,20; 0,15]` (tổng `1,0`) trên 81 cặp chữ số gốc `1..9` (`18` cặp 1 điểm, `34` cặp 2 điểm, `29` cặp 3 điểm).
 
 - **Bẫy lấy mẫu tên nhỏ:** thử nghiệm ban đầu trên tập 12 họ tên tiếng Việt cố định từng cho `69,3/100` và `15,6%` nhóm thấp — lệch **`> 5,5σ`** so với phân bố thật.
 - **Kết quả giải tích chính xác (`43.046.721` tổ hợp đều):**
