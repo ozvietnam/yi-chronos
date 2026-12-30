@@ -75,11 +75,15 @@ describe("MaiHoaCastPanel", () => {
     expect(sau.luc).toBe(MAU.interpret.cast.inputs.luc);
   });
 
-  it("bấm «Đọc liền» thì bài hiện ra là chữ, không phải mã HTML; khách chưa có tài khoản được báo rõ", async () => {
+  it("bấm «Đọc liền» thì bài hiện ra là chữ, không phải mã HTML; bỏ dấu ** thô; khách chưa có tài khoản được báo rõ", async () => {
     nut("Gieo quẻ").click(); await cho();
     nut("Đọc liền").click(); await cho();
     expect(goi.at(-1)[0]).toContain("luan-sau-kinhdich");
     expect(host.querySelector(".mh-bai").textContent).toBe("<b>Bài</b> luận");
+    traLoi = { status: 200, body: { status: "ok", narrative: "Đoạn mở có **điểm nhấn** và **hai từ**." } };
+    nut("Đọc liền").click(); await cho();
+    expect(host.querySelector(".mh-bai").textContent).toBe("Đoạn mở có điểm nhấn và hai từ.");
+    expect(host.querySelector(".mh-bai").textContent).not.toContain("**");
     traLoi.status = 401;
     nut("Đọc liền").click(); await cho();
     expect(host.textContent).toContain("Phần này cần tài khoản");

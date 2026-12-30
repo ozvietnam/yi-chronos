@@ -1,13 +1,93 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, watch } from "vue";
+import { activePerson, activeBirthDatetime } from "../stores/userDataStore.js";
+import ActivePersonBar from "./ActivePersonBar.vue";
 import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import GioDongHo from "./GioDongHo.vue";
 
 const now = new Date();
 const hai = (n) => String(n ?? "").padStart(2, "0");
-const birthInput = ref(`${now.getFullYear()}-${hai(now.getMonth() + 1)}-${hai(now.getDate())}T08:30`);
+const defaultBirth = `${now.getFullYear()}-${hai(now.getMonth() + 1)}-${hai(now.getDate())}T08:30`;
+const birthInput = ref(activeBirthDatetime.value ? activeBirthDatetime.value.slice(0, 16) : defaultBirth);
 const gender = ref("nam");
+let userEditedBirth = false;
+function normalizeGender(raw) {
+  const g = String(raw || "").trim().toLowerCase();
+  if (g === "nữ" || g === "nu" || g === "female" || g === "f") return "nữ";
+  if (g === "nam" || g === "male" || g === "m") return "nam";
+  return "";
+}
+function onBirthInput() {
+  userEditedBirth = true;
+}
+watch(
+  activeBirthDatetime,
+  (val) => {
+    if (val && !userEditedBirth) birthInput.value = val.slice(0, 16);
+  },
+  { immediate: true },
+);
+watch(
+  () => activePerson.value?.person_key,
+  (newKey, oldKey) => {
+    if (newKey && newKey !== oldKey) {
+      userEditedBirth = false;
+      if (activeBirthDatetime.value) birthInput.value = activeBirthDatetime.value.slice(0, 16);
+    }
+    const g = normalizeGender(activePerson.value?.gender);
+    if (g) gender.value = g;
+  },
+);
+watch(
+  () => activePerson.value?.gender,
+  (raw) => {
+    const g = normalizeGender(raw);
+    if (g) gender.value = g;
+  },
+  { immediate: true },
+);
+
+const NGU_AM_VI = {
+  "宫": "Cung",
+  "宮": "Cung",
+  "商": "Thương",
+  "角": "Giác",
+  "徵": "Chủy",
+  "羽": "Vũ",
+};
+const TICH_QUAI_VI = {
+  "复": "Phục", "復": "Phục",
+  "临": "Lâm", "臨": "Lâm",
+  "泰": "Thái",
+  "大壮": "Đại Tráng", "大壯": "Đại Tráng",
+  "夬": "Quải",
+  "乾": "Càn",
+  "姤": "Cấu",
+  "遁": "Độn", "遯": "Độn",
+  "否": "Bĩ",
+  "观": "Quan", "觀": "Quan",
+  "剥": "Bác", "剝": "Bác",
+  "坤": "Khôn",
+};
+const KHAO_KHAC_VI = {
+  "初刻": "Sơ khắc",
+  "正刻": "Chính khắc",
+  "一刻": "Nhất khắc",
+  "二刻": "Nhị khắc",
+  "三刻": "Tam khắc",
+  "四刻": "Tứ khắc",
+  "五刻": "Ngũ khắc",
+  "六刻": "Lục khắc",
+  "七刻": "Thất khắc",
+  "八刻": "Bát khắc",
+};
+function formatHanGloss(val, map) {
+  const s = String(val ?? "").trim();
+  if (!s) return "";
+  const vi = map[s];
+  return vi ? `${vi} (${s})` : s;
+}
 const chaChi = ref("");
 const meChi = ref("");
 const searchQuery = ref("");
@@ -153,7 +233,7 @@ async function runSearch() {
           Khung <strong>Khảo Khắc</strong> (96 sơ khắc 8×12 / 120 tiểu khắc 10×12).
         </p>
       </div>
-      <div class="tb-badge">PUBLIC-DOMAIN · Đọc cấu trúc</div>
+      <div class="tb-badge">Cổ thư phạm vi công cộng · Đọc cấu trúc</div>
     </header>
 
     <div class="tb-note">
@@ -176,6 +256,8 @@ async function runSearch() {
       </div>
     </div>
 
+    <ActivePersonBar />
+
     <nav class="tb-tabs" role="tablist">
       <button type="button" :class="{ active: activeTab === 'lap-so' }" @click="activeTab = 'lap-so'">Lập Số Bản Mệnh</button>
       <button type="button" :class="{ active: activeTab === 'kao-khac' }" @click="activeTab = 'kao-khac'">Khảo Khắc 120</button>
@@ -187,7 +269,7 @@ async function runSearch() {
       <div class="tb-grid">
         <label class="tb-field">
           <span>Ngày giờ sinh (dương lịch)</span>
-          <input v-model="birthInput" type="datetime-local" class="tb-input-birth" />
+          <input v-model="birthInput" type="datetime-local" class="tb-input-birth" @input="onBirthInput" />
         </label>
         <label class="tb-field" v-if="activeTab === 'lap-so'">
           <span>Giới tính</span>
@@ -255,16 +337,16 @@ async function runSearch() {
           Tiên thiên: <strong>{{ lapSo.ban_menh.tien_thien_menh_so }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.ngu_am" class="tb-chip">
-          Ngũ âm: <strong>{{ lapSo.ban_menh.ngu_am }}</strong>
+          Ngũ âm: <strong>{{ formatHanGloss(lapSo.ban_menh.ngu_am, NGU_AM_VI) }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.ban_menh_so != null" class="tb-chip">
           Bản mệnh số: <strong>{{ lapSo.ban_menh.ban_menh_so }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.thap_nhi_tich_quai" class="tb-chip">
-          Tích quái: <strong>{{ lapSo.ban_menh.thap_nhi_tich_quai }}</strong>
+          Tích quái: <strong>{{ formatHanGloss(lapSo.ban_menh.thap_nhi_tich_quai, TICH_QUAI_VI) }}</strong>
         </span>
         <span v-if="lapSo.ban_menh.khao_khac" class="tb-chip">
-          Khảo khắc: <strong>{{ lapSo.ban_menh.khao_khac }}</strong>
+          Khảo khắc: <strong>{{ formatHanGloss(lapSo.ban_menh.khao_khac, KHAO_KHAC_VI) }}</strong>
         </span>
       </div>
       <div v-if="lapSo.ban_menh?.ban_menh_dieu_van?.muc?.length" class="tb-dv-list">

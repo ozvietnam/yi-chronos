@@ -186,3 +186,63 @@ it("xử lý sạch ban_menh_dieu_van=null, thẻ Cha/Mẹ Khảo Khắc và Bá
   expect(host.textContent).toContain("Điều gia tắc.");
   expect(host.querySelector(".tb-raw-toggle")?.hasAttribute("open")).toBe(false);
 });
+
+it("đồng bộ ngày giờ sinh từ activeBirthDatetime, Việt hóa huy hiệu và chú âm Hán-Việt đủ bảng Thiết Bản", async () => {
+  const { ref } = await import("vue");
+  const mockBirth = ref("1988-06-05T23:30:00");
+  const mockPerson = ref({ person_key: "p1", name: "Hồ sơ mẫu", gender: "nữ", birth_datetime_local: "1988-06-05T23:30:00" });
+  vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+    const actual = await importOriginal();
+    return {
+      ...actual,
+      activeBirthDatetime: mockBirth,
+      activePerson: mockPerson,
+    };
+  });
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1988-06-05T23:30" });
+    }
+    if (String(url) === "/api/thiet-ban/stats") return tra({ total: 12009 });
+    if (String(url) === "/api/thiet-ban/lap-so") {
+      return tra({
+        ban_menh: {
+          tien_thien_menh_so: 6,
+          ngu_am: "徵",
+          ban_menh_so: 2472,
+          thap_nhi_tich_quai: "姤",
+          khao_khac: "初刻",
+        },
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  expect(host.querySelector(".tb-badge")?.textContent?.trim()).toBe("Cổ thư phạm vi công cộng · Đọc cấu trúc");
+  expect(host.textContent).not.toContain("PUBLIC-DOMAIN");
+  expect(host.textContent).not.toMatch(/MinerU|qwen2\.5-VL/i);
+  expect(host.querySelector(".tb-input-birth")?.value).toBe("1988-06-05T23:30");
+  expect(host.querySelector(".tb-select-gender")?.value).toBe("nữ");
+
+  host.querySelector(".tb-run-btn").click();
+  await cho();
+  const metaText = host.querySelector(".tb-bm-meta")?.textContent || "";
+  expect(metaText).toContain("Chủy (徵)");
+  expect(metaText).toContain("Cấu (姤)");
+  expect(metaText).toContain("Sơ khắc (初刻)");
+
+  // Đổi sang hồ sơ khác → tự cập nhật ô ngày sinh và giới tính
+  mockBirth.value = "1992-11-12T06:15";
+  mockPerson.value = { person_key: "p2", name: "Hồ sơ hai", gender: "nam", birth_datetime_local: "1992-11-12T06:15" };
+  await cho();
+  expect(host.querySelector(".tb-input-birth")?.value).toBe("1992-11-12T06:15");
+  expect(host.querySelector(".tb-select-gender")?.value).toBe("nam");
+
+  // Kiểm phủ đủ bảng 5 Ngũ âm, 12 Tích quái và 2 Khảo khắc chính trong mã nguồn
+  const src = fs.readFileSync(path.resolve(__dirname, "ThietBanPanel.vue"), "utf8");
+  for (const ch of ["宫", "商", "角", "徵", "羽", "复", "临", "泰", "大壮", "夬", "乾", "姤", "遁", "否", "观", "剥", "坤", "初刻", "正刻"]) {
+    expect(src).toContain(`"${ch}"`);
+  }
+  vi.doUnmock("../stores/userDataStore.js");
+});
