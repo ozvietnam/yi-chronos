@@ -60,11 +60,10 @@
           "phan_loai": "Phải phân biệt: 'ham muốn vật chất' VS 'dục tình'",
           "ham_muon_vat_chat": "Bạn đời có chí tiến thủ",
           "duc_tinh": "Trước hôn nhân sóng gió + sau kết hôn dễ ngoại tình",
-          "voi_xuong_khuc": "Phần nhiều thành hôn không có lễ chính thức, nhưng tránh sinh ly tử biệt",
+          "voi_xuong_khuc": "Phần nhiều thành hôn giản dị, ít nghi lễ cầu kỳ nhưng giữ được sự gắn bó bền lâu",
           "voi_liem_trinh_hoa_loc": "Bạn đời không lo cho gia đình",
           "voi_liem_trinh_hoa_ki": "Bạn đời thông minh nhưng dễ thất chí, ưa tìm cảm giác kích thích",
-          "cat_voi_cat_tinh": "Không coi là 'đào hoa phạm chủ' → vợ chồng cùng sáng lập sự nghiệp",
-          "case_founder": "ÁP DỤNG: Founder Mệnh Thiên Tướng tại Tỵ + Phu Thê = Tử Vi-Tham Lang tại Mão"
+          "cat_voi_cat_tinh": "Không coi là 'đào hoa phạm chủ' → vợ chồng cùng sáng lập sự nghiệp"
         },
         "thin_tuat": {
           "to_hop": "Tử Vi + Thiên Tướng",
@@ -135,12 +134,12 @@
     "thai_duong": {
       "ten": "Thái Dương",
       "co_ban": "Phải xem MIẾU HÃM + ngày/đêm sinh",
-      "ki_hoa_ki": "Cực kỳ ngại — chủ về sinh ly tử biệt với nguyên phối (cả nam và nữ)",
+      "ki_hoa_ki": "Sách Trung Châu lưu ý nhiều trở lực, dễ xa cách hoặc trắc trở trong đời sống hôn nhân (cần xem kèm đại vận)",
       "vi_tri": {
         "ty": {
           "co_ban": "Bạn đời tính soi bói, bới móc; thêm Hỏa/Linh càng nặng",
           "voi_khong_kiep": "Kết hôn muộn / hôn ước khó kết hợp",
-          "thai_duong_hoa_ki": "Nữ làm quả phụ sớm (sinh ban đêm càng nặng)",
+          "thai_duong_hoa_ki": "Sách cổ lưu ý hôn nhân dễ nhiều trắc trở hoặc phải tự lập sớm (nếu sinh ban đêm cần lưu tâm hơn)",
           "ban_dem_sinh_nu_menh_hoa_ki": "Hôn nhân bất lợi, sinh ly hoặc rắc rối tình cảm",
           "nam_30+": "Dễ thay lòng đổi dạ (sinh ban đêm càng nặng)"
         },
@@ -170,14 +169,14 @@
           "to_hop": "Thái Dương + Thiên Lương",
           "mao_uu_dau": "Mão tốt hơn Dậu",
           "voi_cat": "Vợ chồng tuổi chênh lệch (vợ lớn hơn chồng)",
-          "voi_sat_ki": "Sinh ly tử biệt, bạn đời vì sự nghiệp đi xa",
+          "voi_sat_ki": "Sách cổ lưu ý dễ có khoảng cách, bạn đời vì sự nghiệp đi xa",
           "khuyen": "Kết hôn muộn",
           "voi_xuong_khuc": "Hai lần kết hôn"
         },
         "thin_tuat": {
           "doi_cung": "Thái Âm",
           "co_ban": "Trước hôn nhân sóng gió, bạn cũ gặp lại rồi lấy nhau",
-          "thin_voi_cu_mon_hoa_ki": "Sinh ly tử biệt",
+          "thin_voi_cu_mon_hoa_ki": "Sách cổ lưu ý dễ phát sinh xa cách, cần khéo léo giữ gìn giao tiếp",
           "tuat_voi_cu_mon_hoa_ki": "Bất lợi nghiêm trọng",
           "voi_hoa_loc_thin": "Có thể kết hôn người nước ngoài"
         },
@@ -189,12 +188,12 @@
           "nghe_nghiep_giai_quyet": "Bạn đời 'dùng tài ăn nói kiếm tiền' (giáo viên, sales) hoặc 'từ thị phi kiếm tiền' (luật sư, công an) → tốt hơn"
         }
       },
-      "tong_quat": "Hễ Thái Dương ở Phu Thê + Hóa Kỵ → bất kể nam nữ đều sinh ly tử biệt với NGUYÊN PHỐI. Hỏa/Linh → lúc đầu sâu đậm, lâu thành nước với lửa."
+      "tong_quat": "Sách Trung Châu lưu ý Thái Dương tại Phu Thê gặp Hóa Kỵ dễ gặp nhiều trở lực với mối tình đầu hoặc hôn nhân sớm; gặp Hỏa/Linh thường lúc đầu sâu đậm, về sau dễ va chạm nếu thiếu nhường nhịn."
     },
 
     "vu_khuc": {
       "ten": "Vũ Khúc",
-      "ban_chat": "Tài tinh nhưng cô độc + hình khắc — cực kỳ kỵ ở Phu Thê",
+      "ban_chat": "Tài tinh nhưng thiên về lý trí, độc lập — sách Trung Châu lưu ý dễ tạo cảm giác xa cách nếu thiếu mềm mỏng ở Phu Thê",
       "vi_tri": {
         "ty_ngo": {
           "to_hop": "Vũ Khúc + Thiên Phủ",
@@ -230,7 +229,7 @@
           "doc_toa": true,
           "khuyen": "Kết hôn MUỘN; có Hỏa/Linh → thành hôn vội vàng",
           "voi_cat_hoa": "Bạn đời tinh tế, sắc xảo, có năng lực",
-          "voi_sat_ki_hinh": "Vợ chồng sinh ly tử biệt"
+          "voi_sat_ki_hinh": "Sách cổ lưu ý vợ chồng dễ gặp nhiều va chạm, cần dung hòa lâu dài"
         },
         "ty_hoi": {
           "to_hop": "Vũ Khúc + Phá Quân",
@@ -288,8 +287,8 @@
 
     "liem_trinh": {
       "ten": "Liêm Trinh",
-      "co_ban": "Không phải sao lành, nhưng sinh ly nhiều hơn tử biệt; vợ chồng bất hòa nhưng có thể sống đến bạc đầu",
-      "ki_nhat": "Liêm Trinh Hóa Kỵ + trùng điệp với Hóa Kỵ khác → sinh ly tử biệt",
+      "co_ban": "Sách cổ lưu ý dễ có bất hòa hoặc khoảng cách nhưng thường vẫn giữ được sự gắn bó lâu dài nếu biết nhường nhịn",
+      "ki_nhat": "Liêm Trinh Hóa Kỵ trùng điệp với Hóa Kỵ khác — sách cổ lưu ý nhiều thử thách tình cảm, nên giữ bình tĩnh và giao tiếp rõ ràng",
       "khuyen_tuoi": "Nam lấy vợ nhỏ tuổi, nữ lấy chồng lớn tuổi (chênh trên 12 tuổi cũng được)",
       "vi_tri": {
         "ty_ngo": {
@@ -336,7 +335,7 @@
 
     "thien_phu": {
       "ten": "Thiên Phủ",
-      "co_ban": "Sao thiện — gặp sao ác cũng chủ về sinh ly nhiều hơn tử biệt; thường 'ngó đứt tơ chưa lìa'",
+      "co_ban": "Sao thiện — dù gặp sao sát, sách cổ lưu ý thiên về gián đoạn tạm thời hơn là đứt gãy hẳn; thường 'ngó đứt tơ chưa lìa'",
       "kho_lo_kho_trong": "BẤT LỢI — nam sủng ái thiếp bỏ chính thất; nữ làm nhị phòng/kế thất",
       "khuyen": "Nam lấy vợ nhỏ tuổi, nữ lấy chồng lớn tuổi (xu cát tị hung)",
       "vi_tri": {
@@ -396,7 +395,7 @@
 
     "tham_lang": {
       "ten": "Tham Lang",
-      "co_ban": "Đào hoa + dục tình — gặp sát → hình khắc, ly hôn, hoặc tử vong bạn đời",
+      "co_ban": "Sao giao tế mạnh — sách cổ lưu ý nếu hội nhiều sát tinh dễ phát sinh va chạm, bất đồng hoặc gián đoạn hôn nhân",
       "khuyen": "Kết hôn MUỘN hoặc trước hôn nhân đã có sóng gió → mới tránh đổ vỡ",
       "hoa_tham_linh_tham": "Tình đầu nồng cháy, sau kết hôn nguội lạnh nhanh",
       "vi_tri": {
@@ -426,11 +425,11 @@
 
     "cu_mon": {
       "ten": "Cự Môn",
-      "co_ban": "Cổ nhân không ưa Cự Môn ở Phu Thê — chủ về ngăn cách, sinh ly tử biệt, ô danh thất tiết",
+      "co_ban": "Cổ nhân thường thận trọng với Cự Môn ở Phu Thê vì dễ phát sinh thị phi, hiểu lầm và khoảng cách nếu thiếu giao tiếp",
       "kem_voi_thien_luong_menh": "Phải xem Thiên Lương ở Mệnh phúc đức đầy không",
       "trong_diem": "Thái Dương phải MIẾU VƯỢNG để hóa giải 'cô độc hình khắc' của Thiên Lương + 'hình kỵ' của Cự Môn",
       "ki_nhat": "Đà La / Linh Tinh đồng cung → tự tìm phiền, chuyện bé xé to",
-      "voi_kinh_+_thien_hinh_HOAC_hoa_kinh": "SINH LY; lại Hóa Kỵ + đại hạn → TỬ BIỆT",
+      "voi_kinh_+_thien_hinh_HOAC_hoa_kinh": "Sách cổ lưu ý dễ nảy sinh bất hòa, xa cách; thêm Hóa Kỵ tại đại hạn càng cần nhường nhịn và giữ gìn",
       "vi_tri": {
         "ty_ngo": {
           "ta_huu_xuong_khuc_chia_ra_2_cung": "SINH LY (mỗi sao một cung Mệnh/Phu Thê)",
@@ -515,11 +514,11 @@
       "voi_hoa_linh_HOAC_kinh_da": "Kết hôn sớm bất lợi, yêu đương sóng gió, thành hôn 'đại cho xong'",
       "voi_loc_ton_thien_ma_+_cat": "Bạn đời phát tài ở xa",
       "voi_tham_lang_hoa_ki_+_hoa_linh_khong_kiep": "Bị người ta đoạt người yêu",
-      "voi_am_sat_+_sat": "Bạn đời bệnh thần kinh",
+      "voi_am_sat_+_sat": "Sách cổ lưu ý bạn đời dễ căng thẳng tinh thần, nên quan tâm chăm sóc sức khỏe và nghỉ ngơi",
       "voi_kinh_+_thien_hinh_thien_nguyet_benh_phu_thien_hu_+_lien_trinh_hoa_ki": "Bạn đời tai nạn, bệnh tật",
       "voi_pha_quan_hoa_loc_+_sao_le": "2 lần hôn nhân",
       "doi_cung_thien_phu_kho_lo_kho_trong": "Sau kết hôn nghèo khó",
-      "lien_that_HOAC_vu_that": "Cực kỳ kỵ — với Hóa Kỵ + sát hình → bạn đời bất trắc, nguy cơ tử vong",
+      "lien_that_HOAC_vu_that": "Sách Trung Châu lưu ý khi hội Hóa Kỵ cùng sát hình cần đặc biệt giữ gìn sức khỏe, an toàn và cách cư xử",
       "vi_tri": {
         "ty_ngo": {
           "phu_ta_dong_do_+_vu_phu_doi_cung_co_phu_ta": "Có tình yêu với người đã kết hôn",
@@ -534,7 +533,7 @@
         "thin_tuat": {
           "voi_sat_HOAC_sao_le": "Có tình mà không duyên hoặc duyên mà không tình",
           "lien_trinh_hoa_loc_doi": "Vợ chồng hạnh phúc",
-          "lien_trinh_hoa_ki_doi": "Sinh ly tử biệt",
+          "lien_trinh_hoa_ki_doi": "Sách cổ lưu ý dễ có khoảng cách hoặc thử thách tình cảm, cần kiên nhẫn vun đắp",
           "voi_xuong_khuc_+_dao_hoa_+_lien_trinh_hoa_ki": "Đau khổ vì tình, nữ thị phi"
         }
       }
@@ -606,8 +605,8 @@
   },
 
   "quy_tac_doan_chung": [
-    "Cát hóa (Lộc Quyền Khoa) hoặc sao Lộc → hôn nhân ngon hơn",
-    "Hóa Kỵ (đặc biệt Vũ Khúc, Thái Dương, Liêm Trinh) → CỰC KỲ BẤT LỢI",
+    "Cát hóa (Lộc Quyền Khoa) hoặc sao Lộc → hôn nhân hài hòa hơn",
+    "Hóa Kỵ (đặc biệt Vũ Khúc, Thái Dương, Liêm Trinh) → sách Trung Châu lưu ý nhiều trở lực, cần xem kèm đại vận",
     "Sao đôi phụ tá (Tả-Hữu, Xương-Khúc, Khôi-Việt đôi) đầy → cát; sao LẺ → tái hôn / người thứ ba",
     "Tứ sát (Hỏa-Linh-Kình-Đà) đồng độ → hình khắc; giáp cung → áp lực",
     "Hôn nhân ứng nghiệm tại đại vận/lưu niên cung Phu Thê có chính tinh tương ứng",
