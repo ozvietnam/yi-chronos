@@ -57,7 +57,7 @@ _PHUC_X_PHU_THE = {
             "⚖ Phúc Đức = Liêm-Thất + Tử-Tham Phu Thê (NAM MỆNH, Trung Châu Q2 V17 p358): "
             "phấn biệt 'PHẤN CHẤN' (Xương-Khúc + Lộc, không sát) vs 'CƯƠNG BẠO'. "
             "Tinh thần đa chiều — lý tưởng tinh thần + thực tế kiếm tiền song song. "
-            "KHÔNG phải 'xướng kĩ' (paradigm đó chỉ nữ cổ)"
+            "KHÔNG phải 'xướng kĩ' (cách luận đó chỉ ghi cho nữ mệnh cổ)"
         ),
     },
     ("Tử Vi", "Phá Quân"): "Phúc Đức Tử-Phá → tâm bất an, dễ thay đổi quyết định hôn nhân",
@@ -85,7 +85,7 @@ def _td_ta_paradigm(level: str, star: str, role: str) -> str:
         if role == "spouse":
             if level and level.lower() in ("miếu", "vượng", "đắc"):
                 return f"Thái Âm {label} → VỢ có nét đẹp + tâm hồn phong phú, được trợ lực"
-            return f"Thái Âm {label} → vợ có thể ẩn ức tình cảm, cần Anh chủ động lắng nghe"
+            return f"Thái Âm {label} → vợ có thể ẩn ức tình cảm, cần bạn chủ động lắng nghe"
     if star == "Thái Dương":
         if role == "spouse":
             if level and level.lower() in ("miếu", "vượng", "đắc"):
@@ -93,8 +93,8 @@ def _td_ta_paradigm(level: str, star: str, role: str) -> str:
             return f"Thái Dương {label} → chồng vất vả + ít danh, cần kiên nhẫn"
         else:
             if level and level.lower() in ("miếu", "vượng", "đắc"):
-                return f"Thái Dương {label} → Anh có khí dương đầy đủ → vợ chồng cân bằng"
-            return f"Thái Dương {label} → khí dương của Anh yếu → cần vợ chủ động hỗ trợ"
+                return f"Thái Dương {label} → bạn có khí dương đầy đủ → vợ chồng cân bằng"
+            return f"Thái Dương {label} → khí dương của bạn yếu → cần vợ chủ động hỗ trợ"
     return f"{star} {label}"
 
 
@@ -165,8 +165,8 @@ def build_cross_reference(
             "hoa_in_palace": hoa_in_menh,
             "paradigms": paradigms,
             "note": (
-                f"Cung Mệnh = bản thân Anh. Tâm tính + cách xử của Anh ảnh hưởng "
-                f"trực tiếp đến cung Phu Thê (tam hợp +4)."
+                "Cung Mệnh = bản thân bạn. Tâm tính + cách xử của bạn ảnh hưởng "
+                "trực tiếp đến cung Phu Thê (cung thứ 3 kể nghịch từ Mệnh, lệch −2 địa chi)."
             ),
         }
 
@@ -258,7 +258,7 @@ def build_cross_reference(
             "all_dai_van": dv_list,
             "note": (
                 f"Đại vận đại Phu Thê = cung Phu Thê DI ĐỘNG theo từng 10 năm. "
-                f"Đại vận hiện tại của Anh (tuổi {current_age}) cho biết Phu Thê "
+                f"Đại vận hiện tại của bạn (tuổi {current_age}) cho biết Phu Thê "
                 f"đang chịu ảnh hưởng tinh hệ ở đâu — quyết định 'thời điểm' "
                 f"ứng nghiệm cát/hung của cung Phu Thê gốc."
             ),
@@ -299,7 +299,7 @@ def build_cross_reference(
         "note": (
             f"Sách Trung Châu §5.3: 'vợ chồng cần khí Dương-Âm hài hòa'. "
             f"{'Nam mệnh: Thái Âm chỉ vợ (xem miếu hãm Thái Âm)' if gender=='nam' else 'Nữ mệnh: Thái Dương chỉ chồng (xem miếu hãm Thái Dương)'}. "
-            f"Sao kia đại diện khí cân bằng âm-dương của bản thân Anh."
+            f"Sao kia đại diện khí cân bằng âm-dương của bản thân bạn."
         ),
     }
 
