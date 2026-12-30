@@ -174,7 +174,7 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
         "all_relations": relations,
         "source": "Trích Thiên Tủy bình chú — Nhậm Thiết Tiều, Chương 28 Tuế Vận",
         "paradigm_guard": (
-            "⚠️ Đây là DỘNG LỰC KHÍ giữa Đại Vận và Lưu Niên — KHÔNG predict tĩnh. "
-            "Cát/hung phụ thuộc Hỉ Thần Tứ Trụ + thông căn + đảng phái chi."
+            "⚠️ Đây là ĐỘNG LỰC KHÍ giữa Đại Vận và Lưu Niên — không khẳng định kết quả cố định. "
+            "Cát/hung phụ thuộc Hỉ Thần Tứ Trụ, thông căn và đảng phái chi."
         ),
     }

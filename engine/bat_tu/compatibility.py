@@ -282,17 +282,17 @@ def _spouse_check(chart_a: dict, chart_b: dict) -> dict | None:
     narrative = []
     if vo_match:
         narrative.append(
-            f"Nữ DM {nu_dm_el.title()} TRÙNG element Tài tinh trong lá số Nam "
-            f"({vo_in_nam_el.title()}) → vợ trong lá số chồng đúng."
+            f"Nhật chủ Nữ hành {nu_dm_el.title()} trùng hành Tài tinh trong lá số Nam "
+            f"({vo_in_nam_el.title()}) → tương ứng vị trí vợ theo cách đọc cổ điển."
         )
     if chong_match:
         narrative.append(
-            f"Nam DM {nam_dm_el.title()} TRÙNG element Quan tinh trong lá số Nữ "
-            f"({chong_in_nu_el.title()}) → chồng trong lá số vợ đúng."
+            f"Nhật chủ Nam hành {nam_dm_el.title()} trùng hành Quan tinh trong lá số Nữ "
+            f"({chong_in_nu_el.title()}) → tương ứng vị trí chồng theo cách đọc cổ điển."
         )
     if not narrative:
         narrative.append(
-            "Day Master 2 bên không trùng với Tài/Quan tinh tương ứng — "
+            "Nhật chủ 2 bên không trùng với Tài/Quan tinh tương ứng — "
             "không có gắn kết Tài-Quan trực tiếp."
         )
     return {
@@ -363,7 +363,7 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
             "hoa_element": hoa_el,
             "polarity": "lành — rất hợp",
             "narrative": (
-                f"Day Master 2 bên = {a_dm} + {b_dm} → 5 HỢP CAN, "
+                f"Nhật chủ 2 bên = {a_dm} + {b_dm} → Ngũ hợp Can, "
                 f"hợp thành khí {hoa_el.title()}. Cấu hình tâm hợp ý."
             ),
         }

@@ -128,3 +128,20 @@ def test_hop_can_detected():
     valid_types = {"hợp can", "tỷ hòa", "A sinh B", "B sinh A",
                    "A khắc B", "B khắc A", "không tương quan"}
     assert r["day_master_compat"]["type"] in valid_types
+
+
+def test_clean_vietnamese_compat_and_tue_van():
+    """Khóa Việt hóa sạch trên compatibility và sửa lỗi chính tả ở tue_van_paradigm."""
+    from engine.bat_tu.tue_van_paradigm import classify_van_tue
+
+    a = cast_bat_tu(birth_datetime_local="1988-06-05T23:30", timezone="Asia/Ho_Chi_Minh", gender="nam")
+    b = cast_bat_tu(birth_datetime_local="1990-03-15T10:00", timezone="Asia/Ho_Chi_Minh", gender="nữ")
+    r = analyze_compatibility(a, b, "spouse")
+    for txt in (r["day_master_compat"]["narrative"], r["spouse_check"]["narrative"]):
+        for bad in ("Day Master", " DM ", "element"):
+            assert bad not in txt, (bad, txt)
+
+    tv = classify_van_tue("Giáp", "Tý", "Canh", "Ngọ")
+    assert "DỘNG LỰC KHÍ" not in tv["paradigm_guard"]
+    assert "ĐỘNG LỰC KHÍ" in tv["paradigm_guard"]
+    assert "predict" not in tv["paradigm_guard"].lower()

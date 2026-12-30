@@ -35,6 +35,16 @@ watch(() => activePerson.value?.person_key, () => { syncBirthFromActive(true); r
 
 const coHoSo = computed(() => Boolean(activePerson.value?.birth_datetime_local));
 
+function xemThangTet2027() {
+  form.value.target_year = 2027;
+  form.value.target_month = 2;
+  if (form.value.birth_date) {
+    compute();
+  } else {
+    error.value = "Bạn nhập ngày sinh trước đã để xem lịch tháng Tết Đinh Mùi (02/2027).";
+  }
+}
+
 async function compute() {
   if (!form.value.birth_date) { error.value = "Bạn nhập ngày sinh trước đã."; return; }
   loading.value = true;
@@ -92,6 +102,7 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
         </select>
       </label>
       <button class="ln-nut" :disabled="loading" @click="compute">{{ loading ? "Đang lập…" : "Xem lịch tháng" }}</button>
+      <button type="button" class="ln-nut ln-nut-phu" :disabled="loading" @click="xemThangTet2027">Tháng Tết 2027 (02/2027)</button>
     </section>
 
     <p v-if="error" class="ln-loi">{{ error }}</p>
@@ -164,6 +175,8 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 .ln-ho-so { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
 .ln-nut { min-height: 40px; padding: 0.5rem 1.2rem; border-radius: 6px; border: 1px solid var(--read-btn-bg); background: var(--read-btn-bg); color: var(--read-btn-fg); font-weight: 700; cursor: pointer; }
 .ln-nut:disabled { opacity: 0.6; cursor: wait; }
+.ln-nut-phu { background: var(--read-cite-bg); color: var(--read-heading); border-color: var(--read-border-strong, var(--read-border)); }
+.ln-nut-phu:hover:not(:disabled) { background: var(--read-surface); }
 .ln-loi { color: var(--read-vermilion-text); font-size: 0.9rem; }
 .ln-khoi { margin-bottom: 1.15rem; }
 .ln-khoi h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--read-heading); }
