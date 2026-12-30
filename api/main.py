@@ -361,8 +361,8 @@ class _SecurityHeaders:
         await self.app(scope, receive, send_with_headers)
 
 
-app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
 app.add_middleware(_SecurityHeaders)
+app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
 
 # Multi-user auth (tính năng tích hợp của YI):
 # - Founder (anh) đăng nhập 1 lần, mọi panel dùng profile anh
