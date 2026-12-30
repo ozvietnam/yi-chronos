@@ -27,6 +27,7 @@ describe("TietKhiCompass", () => {
 
     const wedges = host.querySelectorAll(".tk-wedge");
     expect(wedges.length).toBe(24);
+    expect(host.querySelector("svg.tk-wheel").getAttribute("role")).toBe("group");
     expect(host.querySelectorAll(".tk-active-dot").length).toBe(1);
     expect(host.querySelector(".tk-detail").textContent).toContain("Đông Chí");
 
@@ -38,6 +39,21 @@ describe("TietKhiCompass", () => {
     wedges[5].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await nextTick();
     expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 6");
+
+    wedges[2].dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    await nextTick();
+    expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 3");
+
+    host.querySelector('button[aria-label="Tiết sau"]').dispatchEvent(new Event("click"));
+    await nextTick();
+    expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 4");
+
+    const sel = host.querySelector("select.tk-select");
+    expect(sel.options.length).toBe(24);
+    sel.value = "1";
+    sel.dispatchEvent(new Event("change"));
+    await nextTick();
+    expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 1");
 
     // Sạch màu tím AI và mã máy
     const src = fs.readFileSync(path.resolve(__dirname, "TietKhiCompass.vue"), "utf-8");
