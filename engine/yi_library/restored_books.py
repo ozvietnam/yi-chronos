@@ -686,15 +686,20 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     safe_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", book_id).strip("-") or "sach-co"
     filename = f"yi-chronos-{safe_slug}.pdf"
 
-    # Ưu tiên ấn bản PDF đã dàn trang sẵn trong `data/published/` (< 5 ms), vẫn giữ an toàn đường dẫn
+    # Ưu tiên ấn bản PDF đã dàn trang sẵn (embedded_data/ trong image Docker, fallback data/published/ khi dev)
     rel_pub = manifest.get("published_pdf")
     if isinstance(rel_pub, str) and rel_pub.strip().startswith("data/published/") and rel_pub.strip().endswith(".pdf"):
+        rel_clean = rel_pub.strip()
         pub_root = (_PROJECT_ROOT / "data" / "published").resolve()
-        cand_pub = (_PROJECT_ROOT / rel_pub.strip()).resolve()
-        if cand_pub.is_relative_to(pub_root) and cand_pub.is_file():
-            pub_bytes = cand_pub.read_bytes()
-            if pub_bytes.startswith(b"%PDF-"):
-                return pub_bytes, filename
+        cand_pub = (_PROJECT_ROOT / rel_clean).resolve()
+        if cand_pub.is_relative_to(pub_root):
+            emb_pub_root = (_PROJECT_ROOT / "embedded_data" / "published").resolve()
+            emb_cand = (emb_pub_root / cand_pub.name).resolve()
+            for root_dir, cand in ((emb_pub_root, emb_cand), (pub_root, cand_pub)):
+                if cand.is_relative_to(root_dir) and cand.is_file():
+                    pub_bytes = cand.read_bytes()
+                    if pub_bytes.startswith(b"%PDF-"):
+                        return pub_bytes, filename
 
     title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
     author = str(manifest.get("author") or "Tư liệu công cộng")

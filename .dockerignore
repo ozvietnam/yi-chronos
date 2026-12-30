@@ -58,6 +58,10 @@ data/tu_vi/oracle_cards/
 !data/than_so/master/
 !data/than_so/master/*.json
 
+# Viện Nhân Tướng Thực Chứng — ma trận 24 tiết khí Khí Sắc & kiểm định Đợt 6–8 (44 KB)
+!data/nhan_tuong/
+!data/nhan_tuong/*.json
+
 # Docs (not needed in runtime image) — except citation markdown:
 # .md files trong skills/kinh-dich/ phải vào image cho RAG luận sâu
 
@@ -113,6 +117,10 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
+# 4 ấn phẩm PDF A5 Nhân Tướng công cộng (4,0 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+!data/published/
+data/published/*
+!data/published/nhan-tuong-*.pdf
 
 # Backup / temp
 *.bak

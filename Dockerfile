@@ -111,6 +111,11 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
+# Ma trận 24 tiết khí Khí Sắc & 4 ấn phẩm PDF A5 Nhân Tướng công cộng (tránh ổ gắn ngoài data/ che mất)
+RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/published
+COPY data/nhan_tuong/ ./embedded_data/nhan_tuong/
+COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/
+
 # Copy Vue dist from stage 1
 COPY --from=webapp-builder /build/dist ./client/webapp/dist
 
