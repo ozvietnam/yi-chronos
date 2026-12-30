@@ -1,0 +1,958 @@
+{
+  "book_id": "nhan-tuong-ma-y-toan-bien-thai-thanh",
+  "schema": "strata12-v1",
+  "monographs": [
+    {
+      "slug": "nhan-tuong-mayi-tuong-thuyet-thap-quan",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Ma Y Thần Tướng — Tương Thuyết & Thập Quan: Uy nghi và sự tĩnh tại",
+      "title_zh": "麻衣神相・相說與十觀",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "大凡观人之相貌，先观骨格，次看五行。 量三停之长短，察面部之盈亏， 观眉目之清秀，看神气之荣枯",
+      "summary_vi": "Thiên mở đầu Ma Y Thần Tướng yêu cầu quan sát tổng thể khung cốt, sự cân đối ba phần khuôn mặt (Tam Đình) và độ tươi tỉnh của thần khí trước khi xét từng chi tiết nhỏ. Bản tuyển chọn này giữ tinh thần quán sát toàn cục, lược bỏ các câu phán yểu thọ hay sang hèn cổ đại.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "三停",
+          "han_thuong": "上中下三部均衡",
+          "viet_han_viet": "Tam đình",
+          "viet_giai_nghia": "Ba tầng khuôn mặt (trán, vùng mũi gò má, cằm) dùng để xem độ hài hòa tổng thể."
+        },
+        {
+          "han_co": "神氣",
+          "han_thuong": "精神與氣色",
+          "viet_han_viet": "Thần khí",
+          "viet_giai_nghia": "Độ tỉnh táo, sức sống biểu hiện qua ánh mắt và sắc diện lúc nghỉ ngơi."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "大凡观人之相貌，先观骨格，次看五行。 量三停之长短，察面部之盈亏， 观眉目之清秀",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 麻衣神相・相說與十觀 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Thiên mở đầu Ma Y Thần Tướng yêu cầu quan sát tổng thể khung cốt, sự cân đối ba phần khuôn mặt (Tam Đình) và độ tươi tỉnh của thần khí trước khi xét từng chi tiết nhỏ. Bản tuyển chọn này giữ tinh thần quán sát toàn cục, lược bỏ các câu phán yểu thọ hay sang hèn cổ đại.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 麻衣神相・相說與十觀 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:ma-yi-than-tuong:tuong-thuyet-thap-quan",
+          "source_quote_zh": "大凡观人之相貌，先观骨格，次看五行。 量三停之长短，察面部之盈亏， 观眉目之清秀，看神气之荣枯",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-e",
+          "to_claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-r",
+          "to_claim_id": "clm-nt-mayi-tuong-thuyet-thap-quan-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Ma Y Thần Tướng — Tương Thuyết & Thập Quan: Uy nghi và sự tĩ",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "大凡观人之相貌，先观骨格，次看五行。 量三停之长短，察面部之",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-mayi-tinh-than-vung",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Ma Y Thần Tướng — Thập Quan (Uy Nghi & Tinh Thần): Vững vàng giữa biến động",
+      "title_zh": "麻衣神相・十觀・威儀與精神",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "身如万斟之舟，驾于巨浪之中，摇而不动，引之不来， 坐卧起居，神气清灵。",
+      "summary_vi": "Ma Y ví người có tinh thần vững như con thuyền lớn đi qua sóng dữ mà không chao đảo, trong ăn ở đi lại hàng ngày đều giữ được sự thanh tỉnh. Điều đó đặt thái độ ứng xử và nhịp sinh hoạt lên cao hơn mọi đường nét tĩnh trên khuôn mặt.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "威儀",
+          "han_thuong": "端莊沉穩之態",
+          "viet_han_viet": "Uy nghi",
+          "viet_giai_nghia": "Phong thái đĩnh đạc, bình tĩnh, không cần gồng gắt mà vẫn tạo sự tin cậy."
+        },
+        {
+          "han_co": "清靈",
+          "han_thuong": "清醒靈動",
+          "viet_han_viet": "Thanh linh",
+          "viet_giai_nghia": "Tâm trí sáng suốt, linh hoạt và phản ứng điềm đạm trước tình huống mới."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "身如万斟之舟，驾于巨浪之中，摇而不动，引之不来， 坐卧起居，神气清灵。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-mayi-tinh-than-vung-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 麻衣神相・十觀・威儀與精神 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tinh-than-vung-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ma Y ví người có tinh thần vững như con thuyền lớn đi qua sóng dữ mà không chao đảo, trong ăn ở đi lại hàng ngày đều giữ được sự thanh tỉnh. Điều đó đặt thái độ ứng xử và nhịp sinh hoạt lên cao hơn mọi đường nét tĩnh trên khuôn mặt.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tinh-than-vung-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 麻衣神相・十觀・威儀與精神 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:ma-yi-than-tuong:thap-quan-tinh-than",
+          "source_quote_zh": "身如万斟之舟，驾于巨浪之中，摇而不动，引之不来， 坐卧起居，神气清灵。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-tinh-than-vung-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-mayi-tinh-than-vung-e",
+          "to_claim_id": "clm-nt-mayi-tinh-than-vung-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-mayi-tinh-than-vung-r",
+          "to_claim_id": "clm-nt-mayi-tinh-than-vung-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Ma Y Thần Tướng — Thập Quan (Uy Nghi & Tinh Thần): Vững vàng",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "身如万斟之舟，驾于巨浪之中，摇而不动，引之不来， 坐卧起居，",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-mayi-ngu-phap-thanh-am",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Ma Y Thần Tướng — Ngũ Pháp: Trọng Thần và Thanh Âm",
+      "title_zh": "麻衣神相・五法",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:ngu-phap",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/000%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。",
+      "summary_vi": "Thiên Ngũ Pháp thẳng thắn phê bình lối xem tướng vụn vặt chỉ soi từng nét miệng, tai, tay, chân. Trọng tâm cổ thư dồn vào ánh mắt (Thần) và giọng nói rõ ràng, sáng chữ (Thanh âm) — khớp hoàn toàn với cách đo nhịp giọng ngắn và đọc thần thái hiện đại.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "五法",
+          "han_thuong": "相法五大綱領",
+          "viet_han_viet": "Ngũ pháp",
+          "viet_giai_nghia": "Năm tiêu điểm quan sát cốt lõi thay cho việc bới móc chi tiết rời rạc."
+        },
+        {
+          "han_co": "聲亮",
+          "han_thuong": "聲音清亮穩定",
+          "viet_han_viet": "Thanh lượng",
+          "viet_giai_nghia": "Giọng nói sáng, rõ chữ, đều hơi khi giao tiếp tự nhiên."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-mayi-ngu-phap-thanh-am-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 麻衣神相・五法 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-ngu-phap-thanh-am-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Thiên Ngũ Pháp thẳng thắn phê bình lối xem tướng vụn vặt chỉ soi từng nét miệng, tai, tay, chân. Trọng tâm cổ thư dồn vào ánh mắt (Thần) và giọng nói rõ ràng, sáng chữ (Thanh âm) — khớp hoàn toàn với cách đo nhịp giọng ngắn và đọc thần thái hiện đại.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-ngu-phap-thanh-am-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 麻衣神相・五法 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:ma-yi-than-tuong:ngu-phap",
+          "source_quote_zh": "上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-ngu-phap-thanh-am-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-mayi-ngu-phap-thanh-am-e",
+          "to_claim_id": "clm-nt-mayi-ngu-phap-thanh-am-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-mayi-ngu-phap-thanh-am-r",
+          "to_claim_id": "clm-nt-mayi-ngu-phap-thanh-am-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Ma Y Thần Tướng — Ngũ Pháp: Trọng Thần và Thanh Âm",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "上相不出此五法，拘於口耳眉额手足背腹之间者， 乃庸相士也。",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-sxqb-tam-o-truoc-hinh",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thần Tướng Toàn Biên — Trần Đồ Nam: Tâm ở trước Hình",
+      "title_zh": "神相全編・卷一・相逐心生",
+      "cts_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96/002%E3%80%8A%E7%A5%9E%E7%9B%B8%E5%85%A8%E7%BC%96%E3%80%8B%E5%8D%B7%E4%B8%80.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "陈图南云：有心无相，相逐心生。 有相无心，相逐心灭。",
+      "summary_vi": "Tuyên ngôn đạo đức nổi tiếng nhất của tướng học Á Đông trong Thần Tướng Toàn Biên: nếu tâm thiện lương và kỷ luật bền bỉ thì phong thái dần chuyển biến tốt lên; nếu chỉ có vẻ ngoài mà thiếu tu dưỡng thì khí sắc cũng phai nhạt. Đây là trụ cột của nguyên tắc rèn thói quen để chuyển hóa diện mạo.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "相逐心生",
+          "han_thuong": "氣質隨心轉化",
+          "viet_han_viet": "Tướng trục tâm sinh",
+          "viet_giai_nghia": "Nét mặt và phong thái dần đổi theo tâm niệm, thói quen và hành động lâu dài."
+        },
+        {
+          "han_co": "心在形先",
+          "han_thuong": "內心居於外貌前",
+          "viet_han_viet": "Tâm tại hình tiên",
+          "viet_giai_nghia": "Nội tâm và nếp sống luôn đứng trước hình thức bên ngoài."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "陈图南云：有心无相，相逐心生。 有相无心，相逐心灭。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 神相全編・卷一・相逐心生 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Tuyên ngôn đạo đức nổi tiếng nhất của tướng học Á Đông trong Thần Tướng Toàn Biên: nếu tâm thiện lương và kỷ luật bền bỉ thì phong thái dần chuyển biến tốt lên; nếu chỉ có vẻ ngoài mà thiếu tu dưỡng thì khí sắc cũng phai nhạt. Đây là trụ cột của nguyên tắc rèn thói quen để chuyển hóa diện mạo.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 神相全編・卷一・相逐心生 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:shenxiang-quanbian:j1-tam-truc-hinh",
+          "source_quote_zh": "陈图南云：有心无相，相逐心生。 有相无心，相逐心灭。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-e",
+          "to_claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-r",
+          "to_claim_id": "clm-nt-sxqb-tam-o-truoc-hinh-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Thần Tướng Toàn Biên — Trần Đồ Nam: Tâm ở trước Hình",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "陈图南云：有心无相，相逐心生。 有相无心，相逐心灭。",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-tqsj-thuy-kinh-hinh-than",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thái Thanh Thần Giám & Thư mục Thủy Kính Tập: Từ Hình xét Tính đến Tâm",
+      "title_zh": "太清神鑑・序 & 神相水鏡集",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:preface",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/001%E5%BA%8F.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "此其形则知其性。 知其性，则尽知其心；尽知其心，则知其道。",
+      "summary_vi": "Bài tựa Thái Thanh Thần Giám (đời Tống) đặt mục tiêu cuối cùng của việc quan sát không phải để đoán mò sự kiện mà để hiểu rõ tính tình và tâm trí. Đồng thời, bản khắc cổ *Thần Tướng Thủy Kính Tập* và *Hợp biên Ma Y Nhân Tướng Biên* hiện được lưu trữ công khai tại Thư viện Quốc gia Trung Quốc và Wikimedia Commons (phạm vi công cộng).",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "知性知心",
+          "han_thuong": "由表察內自省",
+          "viet_han_viet": "Tri tính tri tâm",
+          "viet_giai_nghia": "Mượn quan sát bên ngoài như tấm gương để soi lại tính khí và nội tâm."
+        },
+        {
+          "han_co": "水鏡集",
+          "han_thuong": "宋明相學古本",
+          "viet_han_viet": "Thủy Kính Tập",
+          "viet_giai_nghia": "Bản khắc cổ hợp biên Ma Y, hiện lưu trữ bản quét công cộng trên Wikimedia Commons."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "此其形则知其性。 知其性，则尽知其心；尽知其心，则知其道。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 太清神鑑・序 & 神相水鏡集 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Bài tựa Thái Thanh Thần Giám (đời Tống) đặt mục tiêu cuối cùng của việc quan sát không phải để đoán mò sự kiện mà để hiểu rõ tính tình và tâm trí. Đồng thời, bản khắc cổ *Thần Tướng Thủy Kính Tập* và *Hợp biên Ma Y Nhân Tướng Biên* hiện được lưu trữ công khai tại Thư viện Quốc gia Trung Quốc và Wikimedia Commons (phạm vi công cộng).",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 太清神鑑・序 & 神相水鏡集 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:taiqing-shenjian:preface",
+          "source_quote_zh": "此其形则知其性。 知其性，则尽知其心；尽知其心，则知其道。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-e",
+          "to_claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-r",
+          "to_claim_id": "clm-nt-tqsj-thuy-kinh-hinh-than-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Thái Thanh Thần Giám & Thư mục Thủy Kính Tập: Từ Hình xét Tí",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "此其形则知其性。 知其性，则尽知其心；尽知其心，则知其道。",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-mayi-khi-sac-24-tiet",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Ma Y Thần Tướng — Luận Khí Sắc theo 24 tiết khí",
+      "title_zh": "麻衣神相・論氣色",
+      "cts_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E9%BA%BB%E8%A1%A3%E7%A5%9E%E7%9B%B8/001%E4%BA%94%E6%B3%95.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "气色半月一换，交一节气，子时既变矣。",
+      "summary_vi": "Ma Y nhắc khí sắc luôn đổi theo nhịp 24 tiết khí nửa tháng một lần chứ không đứng yên cả đời. Đây là điểm nối trực tiếp giữa quan sát hiện tại với lịch tiết khí trong Bát Tự và Đông Y vận khí, khẳng định không thể lấy một tấm ảnh cũ để đoán xu hướng dài hạn.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "節氣",
+          "han_thuong": "四時氣候節點",
+          "viet_han_viet": "Tiết khí",
+          "viet_giai_nghia": "24 mốc chuyển mùa trong năm âm dương lịch Đông Á."
+        },
+        {
+          "han_co": "真氣色",
+          "han_thuong": "安靜潤澤之色",
+          "viet_han_viet": "Chân khí sắc",
+          "viet_giai_nghia": "Vẻ tươi tỉnh tự nhiên khi nghỉ ngơi đủ, phân biệt với sắc tạm do ánh đèn."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "气色半月一换，交一节气，子时既变矣。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-mayi-khi-sac-24-tiet-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 麻衣神相・論氣色 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-khi-sac-24-tiet-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Ma Y nhắc khí sắc luôn đổi theo nhịp 24 tiết khí nửa tháng một lần chứ không đứng yên cả đời. Đây là điểm nối trực tiếp giữa quan sát hiện tại với lịch tiết khí trong Bát Tự và Đông Y vận khí, khẳng định không thể lấy một tấm ảnh cũ để đoán xu hướng dài hạn.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-khi-sac-24-tiet-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 麻衣神相・論氣色 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:ma-yi-than-tuong:luan-khi-sac-24-tiet",
+          "source_quote_zh": "气色半月一换，交一节气，子时既变矣。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-mayi-khi-sac-24-tiet-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-mayi-khi-sac-24-tiet-e",
+          "to_claim_id": "clm-nt-mayi-khi-sac-24-tiet-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-mayi-khi-sac-24-tiet-r",
+          "to_claim_id": "clm-nt-mayi-khi-sac-24-tiet-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Ma Y Thần Tướng — Luận Khí Sắc theo 24 tiết khí",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "气色半月一换，交一节气，子时既变矣。",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nhan-tuong-tqsj-khi-hoa-than-dinh",
+      "kind": "PRINCIPLE",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thái Thanh Thần Giám — Khí hòa thần định & tầng ẩn của Thần",
+      "title_zh": "太清神鑑・卷一・氣和神定",
+      "cts_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh",
+      "primary_source_url": "https://github.com/youngzs/xuanxue/blob/main/docs/%E5%A4%AA%E6%B8%85%E7%A5%9E%E9%89%B4/002%E5%8D%B7%E4%B8%80.md",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
+      "root_principle_id": "AXIOM_ISOMORPHISM",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "DOI_NGAU_BIEN_PHAP"
+      ],
+      "source_quote_zh": "肉隐骨中骨隐体，色隐神中神隐眸。",
+      "summary_vi": "Câu thơ cổ khái quát trọn vẹn trật tự sâu dần từ ngoài vào trong: sắc da ẩn trong thần thái, thần thái lắng sâu trong ánh mắt. Người giữ được khí hòa, thần định bền bỉ thì phong thái ổn định đáng tin hơn vẻ ngoài chớp nhoáng.",
+      "source_note_vi": "Cổ bản trước năm 1912 thuộc phạm vi công cộng; đã lọc bỏ phần mê tín y khoa, định kiến giới tính và các đoạn bình chú hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Tống – Minh (cổ bản công cộng)",
+        "authors_vi": "Dòng sách Ma Y · Trần Đồ Nam · Thái Thanh Thần Giám · Thủy Kính Tập",
+        "foundational_axioms_vi": "Lấy Tâm và Thần làm gốc, không lấy nét tĩnh rời rạc phán định mệnh.",
+        "polemical_target_vi": "Lối bói từng chi tiết mặt/tay tách rời khỏi nếp sống và hoàn cảnh."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "氣和神定",
+          "han_thuong": "氣息平和神態穩",
+          "viet_han_viet": "Khí hòa thần định",
+          "viet_giai_nghia": "Hơi thở điều hòa và tâm trí vững vàng tạo sự tin cậy lâu dài."
+        },
+        {
+          "han_co": "神隱眸",
+          "han_thuong": "精神蘊含於眼",
+          "viet_han_viet": "Thần ẩn mâu",
+          "viet_giai_nghia": "Nội lực tĩnh tại thể hiện tự nhiên trong ánh mắt điềm đạm."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "肉隐骨中骨隐体，色隐神中神隐眸。",
+          "implicit_premise_vi": "Dùng hình ảnh trực quan cổ điển để nhắc người đọc giữ cân bằng giữa trong và ngoài.",
+          "modern_meaning_vi": "Hành vi ổn định, nghỉ ngơi đủ và giao tiếp rành mạch quan trọng hơn đường nét bẩm sinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-q",
+          "claim_type": "QUESTION",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Cổ bản 太清神鑑・卷一・氣和神定 đặt yếu tố nào lên hàng đầu khi quan sát con người?",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-c",
+          "claim_type": "CLAIM",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Câu thơ cổ khái quát trọn vẹn trật tự sâu dần từ ngoài vào trong: sắc da ẩn trong thần thái, thần thái lắng sâu trong ánh mắt. Người giữ được khí hòa, thần định bền bỉ thì phong thái ổn định đáng tin hơn vẻ ngoài chớp nhoáng.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-e",
+          "claim_type": "EVIDENCE",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Trích nguyên văn cổ bản 太清神鑑・卷一・氣和神定 đã đối chiếu ký tự.",
+          "source_urn": "urn:yi:classic:taiqing-shenjian:j1-khi-hoa-than-dinh",
+          "source_quote_zh": "肉隐骨中骨隐体，色隐神中神隐眸。",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        },
+        {
+          "claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-r",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "nhan_tuong_hoc",
+          "statement_vi": "Khi ánh sáng kém hoặc đang thiếu ngủ, tạm hoãn nhận xét sắc diện và ưu tiên nghỉ ngơi.",
+          "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-e",
+          "to_claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-c",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Đối chiếu nguyên văn cổ bản công cộng."
+        },
+        {
+          "from_claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-r",
+          "to_claim_id": "clm-nt-tqsj-khi-hoa-than-dinh-c",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Ranh giới chuyển hóa khi đổi điều kiện nghỉ ngơi hoặc ánh sáng."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "OBSERVER_MIRROR",
+        "title_vi": "Thái Thanh Thần Giám — Khí hòa thần định & tầng ẩn của Thần",
+        "source_image_vi": "Tâm làm gốc · Thần dẫn khí · Hình làm gương tham chiếu",
+        "nodes": [
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc nền"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "biến động"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "chủ đạo"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "quyết định cuối"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần giữ khí"
+          }
+        ],
+        "structural_mappings": [
+          {
+            "ancient": "肉隐骨中骨隐体，色隐神中神隐眸。",
+            "modern": "Tự quan sát thói quen và thần thái ở hiện tại"
+          }
+        ]
+      }
+    }
+  ]
+}

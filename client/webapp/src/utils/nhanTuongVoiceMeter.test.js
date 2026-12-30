@@ -120,4 +120,60 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
       Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
     }
   });
+
+  it("tự gọi ctx.resume() khi AudioContext ở trạng thái suspended trên iOS Safari", async () => {
+    const origNav = globalThis.navigator;
+    const origWin = globalThis.window;
+    let resumed = 0;
+    let stopped = 0;
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        mediaDevices: {
+          getUserMedia: async () => ({
+            getTracks: () => [{ stop: () => { stopped += 1; } }],
+          }),
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class SuspendedCtx {
+          constructor() {
+            this.state = "suspended";
+            this.sampleRate = 16000;
+          }
+          async resume() {
+            resumed += 1;
+            this.state = "running";
+          }
+          createMediaStreamSource() {
+            return { connect() {}, disconnect() {} };
+          }
+          createScriptProcessor() {
+            return {
+              onaudioprocess: null,
+              connect() {},
+              disconnect() {},
+            };
+          }
+          createGain() {
+            return { gain: { value: 1 }, connect() {}, disconnect() {} };
+          }
+          async close() {}
+        },
+      },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      const res = await measureMicrophone5s({ durationMs: 120 });
+      expect(resumed).toBe(1);
+      expect(stopped).toBe(1);
+      expect(res.suggestedCode).toBeTruthy();
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+  });
 });
