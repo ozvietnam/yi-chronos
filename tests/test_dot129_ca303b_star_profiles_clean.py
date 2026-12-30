@@ -11,7 +11,7 @@ from engine.tu_vi.ngu_uan import sanitize_public_obj, sanitize_public_text
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(
-    r"founder_mo_hinh|founder_verified|source_quote|cross-ref|Iron\s*(?:Rule|#|\d{4}|chốt)|\bparadigm\b|\bengine\b|engine/|engine\.|data/|docs/|wiki\.sqlite3|tuvibonba_ngu_uan\.json|CONFLICT MAPPING|first_page|occurrences|\batoms?\b|atom_id|\bpredict\b|field mieu_ham|phải em suy diễn|suy đoán của em|suy diễn(?:\s+nhất quán)?\s+của em|em nêu\s+(?:cả hai|đúng)|Anh giao|WHERE sao_vi=|\blop=|đã grep|\bBash\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
+    r"founder|source_quote|cross-ref|Iron\s*(?:Rule|#|\d{4}|chốt)|\bparadigm\b|\bengine\b|engine/|engine\.|data/|docs/|scratchpad/|CLAUDE\.md|GOAL-THU-THU|task whu\S+|wiki\.sqlite3|tuvibonba_ngu_uan\.json|kinh_duong\.json|CONFLICT MAPPING|conflict đa-nguồn|first_page|occurrences|\batoms?\b|atom_id|\bpredict\b|field mieu_ham|phải em suy diễn|suy đoán của em|suy diễn(?:\s+nhất quán)?\s+của em|em nêu\s+(?:cả hai|đúng)|Anh giao|WHERE sao_vi=|\blop=|đã grep|\bBash\b|\bverbatim\b|\bclaim\b|\bpassages\b|NAP_AM_MAP|ATTRIBUTION|\bposition\b|sao_noi_dung|atomic_questions|concept_dict",
     re.I,
 )
 
