@@ -52,6 +52,10 @@ def test_bat_trach_8x8_symmetric_bijection() -> None:
             assert s12 == s21, (q1, q2, s12, s21)
             seen.append(s12)
         assert len(set(seen)) == 8, (q1, seen)
+        assert du_nien_star(q1, q1)["ten"] == "Phục Vị", q1
+    assert du_nien_star("Càn", "Khôn")["ten"] == "Diên Niên"
+    assert du_nien_star("Càn", "Đoài")["ten"] == "Sinh Khí"
+    assert du_nien_star("Khảm", "Ly")["ten"] == "Diên Niên"
 
 
 def test_tet_mung1_2024_2032_sxtwl_exact() -> None:
@@ -62,7 +66,7 @@ def test_tet_mung1_2024_2032_sxtwl_exact() -> None:
         2027: "2027-02-06",
         2028: "2028-01-26",
         2029: "2029-02-13",
-        2030: "2030-02-03",
+        2030: "2030-02-03",  # sxtwl UTC+8 (Trung Quốc); lịch VN UTC+7 là 2030-02-02 (Sóc 16:07 UTC ngày 02/02)
         2031: "2031-01-23",
         2032: "2032-02-11",
     }
