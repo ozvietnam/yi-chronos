@@ -286,7 +286,7 @@ def render_nguyen_luu_markdown(result: NguyenLuuResult) -> str:
         result.narrative,
         f"\n### 🎯 Ý nghĩa\n",
         result.y_nghia,
-        f"\n### 📖 Trích Trích Thiên Tủy",
+        f"\n### 📖 Trích dẫn — Trích Thiên Tủy",
     ]
     for td in result.trich_dan:
         dong_str = f" (dòng {td['dong']})" if td.get("dong") else ""
