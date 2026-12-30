@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Đợt 58 — Kiểm toán dấu vân (`van`) trên `nhan_cau_sach.json` & `y_mo_cua.json` + quét lỗi OCR `"cung Phụ Thê"`.
+
+Chỉ đọc `wiki.sqlite3` qua chế độ `?mode=ro` (truyền qua `YI_WIKI_DB` hoặc mặc định `data/yi_wiki/wiki.sqlite3`).
+Không chứa đường dẫn máy cá nhân, không dữ liệu đời tư, không mô hình ngôn ngữ.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sqlite3
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.tinh_hoa.loi_de import van_tay
+
+OUT_JSON = ROOT / "docs" / "nghien-cuu-tu-vi" / "so-lieu-dot-58-van-hash-ocr.json"
+
+
+def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
+    raw = json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+    yd: dict[str, dict] = raw["y"]
+    ids = [int(k) for k in yd]
+    found: dict[str, tuple[str, int | None, str, int | None]] = {}
+    for i in range(0, len(ids), 500):
+        chunk = ids[i : i + 500]
+        q = ",".join("?" for _ in chunk)
+        sql = (
+            "SELECT a.atom_id, a.source_quote, a.founder_verified, c.book_corpus_id, c.page_start "
+            "FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id = a.chunk_id "
+            f"WHERE a.atom_id IN ({q})"
+        )
+        for aid, sq, fv, book, pg in conn.execute(sql, chunk):
+            found[str(aid)] = (sq or "", fv, book, pg)
+
+    missing = sorted(int(k) for k in yd if k not in found)
+    drifts = []
+    fv_counts: Counter[str] = Counter()
+    fv_neg1_books: Counter[str] = Counter()
+    fv_zero_books: Counter[str] = Counter()
+    ve_counts: Counter[str] = Counter()
+
+    for k, rec in sorted(yd.items(), key=lambda kv: int(kv[0])):
+        if "ve" in rec:
+            ve_counts[str(rec["ve"])] += 1
+        if k not in found:
+            continue
+        sq, fv, book, pg = found[k]
+        fv_key = "null" if fv is None else str(fv)
+        fv_counts[fv_key] += 1
+        if fv == -1:
+            fv_neg1_books[book] += 1
+        elif fv == 0:
+            fv_zero_books[book] += 1
+        live_van = van_tay(sq)
+        if live_van != rec.get("van"):
+            drifts.append({
+                "atom_id": int(k),
+                "book": book,
+                "page": pg,
+                "founder_verified": fv,
+                "ve": rec.get("ve"),
+                "stored_van": rec.get("van"),
+                "live_van": live_van,
+                "has_nhan_cung": ("nhân cung" in sq.lower()),
+                "affected_fallback_to_nguoi": rec.get("ve") not in (None, "nguoi"),
+            })
+
+    return {
+        "file": rel_path,
+        "total_rows": len(yd),
+        "found_in_wiki": len(found),
+        "missing_ids": missing,
+        "ve_counts": dict(ve_counts.most_common()) if ve_counts else None,
+        "founder_verified_counts": dict(sorted(fv_counts.items())),
+        "fv_neg1_by_book": dict(fv_neg1_books.most_common()),
+        "fv_zero_by_book": dict(fv_zero_books.most_common()),
+        "van_mismatch_count": len(drifts),
+        "van_mismatches": drifts,
+    }
+
+
+def _scan_phu_the_ocr() -> dict:
+    pat = re.compile(r"cung Phụ [Tt]hê")
+    rb = ROOT / "data" / "restored_books"
+    hits = []
+    for fp in sorted(rb.rglob("*.md")):
+        txt = fp.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            if pat.search(line):
+                hits.append({
+                    "path": str(fp.relative_to(ROOT)),
+                    "line": lineno,
+                })
+    page_hits = [h for h in hits if "/pages/" in h["path"]]
+    content_hits = [h for h in hits if h["path"].endswith("/content.md")]
+    return {
+        "pattern": r"cung Phụ [Tt]hê",
+        "total_line_hits": len(hits),
+        "page_file_hits": len(page_hits),
+        "content_file_hits": len(content_hits),
+        "files": sorted({h["path"] for h in hits}),
+        "hits": hits,
+    }
+
+
+def main() -> int:
+    wdb_env = os.environ.get("YI_WIKI_DB")
+    wdb = Path(wdb_env) if wdb_env else (ROOT / "data" / "yi_wiki" / "wiki.sqlite3")
+    van_tables = {}
+    if wdb.exists():
+        conn = sqlite3.connect(f"file:{wdb}?mode=ro", uri=True)
+        try:
+            for rel in ("data/tu_vi/nhan_cau_sach.json", "data/tu_vi/y_mo_cua.json"):
+                van_tables[rel] = _audit_van_table(conn, rel)
+        finally:
+            conn.close()
+    else:
+        print(f"SKIP wiki.sqlite3 check (not found: {wdb})", file=sys.stderr)
+
+    report = {
+        "dot": 58,
+        "van_tables": van_tables,
+        "ocr_cung_phu_the": _scan_phu_the_ocr(),
+    }
+    OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for rel, info in van_tables.items():
+        print(f"{rel}: {info['found_in_wiki']}/{info['total_rows']} | mismatch={info['van_mismatch_count']} | fv={info['founder_verified_counts']}")
+    ocr = report["ocr_cung_phu_the"]
+    print(f"OCR cung Phụ Thê: {ocr['total_line_hits']} hits across {ocr['files']}")
+    print(f"Wrote {OUT_JSON.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
