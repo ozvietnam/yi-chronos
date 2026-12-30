@@ -1101,19 +1101,28 @@ button.nut-chinh:hover {
   }
 }
 
-/* Trên cảnh Giấy dó (nền sáng), làm trầm sắc --mau của từng vành để đạt tương phản >= 5:1 */
-:global(html[data-reading="paper"]) .vong-the b,
-:global(html[data-reading="paper"]) .lay-ra span,
-:global(html[data-reading="paper"]) .tru-tu {
-  color: color-mix(in srgb, var(--mau) 34%, #1c1209);
+/* Trên cảnh Giấy dó (nền sáng), làm trầm sắc --mau của từng vành để đạt tương phản >= 5:1.
+   Không bọc :global(...) ở tiền tố vì @vue/compiler-sfc cắt mất selector đứng sau. */
+html[data-reading="paper"] .hom-nay b,
+html[data-reading="paper"] .vong-the b,
+html[data-reading="paper"] .lay-ra span,
+html[data-reading="paper"] .tru-tu,
+html[data-reading="paper"] .bau-troi b {
+  color: color-mix(in srgb, var(--mau, var(--read-text)) 34%, #1c1209);
 }
-:global(html[data-reading="paper"]) .lay-ra span {
+html[data-reading="paper"] .lay-ra span {
   border-color: color-mix(in srgb, var(--mau) 42%, #1c1209);
 }
-:global(html[data-reading="paper"]) .hom-nay > div {
+html[data-reading="paper"] .hom-nay > div {
   border-left-color: color-mix(in srgb, var(--mau) 45%, #1c1209);
 }
-:global(html[data-reading="paper"]) .vong-the {
+html[data-reading="paper"] .vong-the {
   border-top-color: color-mix(in srgb, var(--mau) 45%, #1c1209);
+}
+html[data-reading="paper"] .vong-the header i,
+html[data-reading="paper"] .tru-tu i,
+html[data-reading="paper"] .ss-hang i {
+  background: color-mix(in srgb, var(--mau) 45%, #1c1209);
+  box-shadow: none;
 }
 </style>

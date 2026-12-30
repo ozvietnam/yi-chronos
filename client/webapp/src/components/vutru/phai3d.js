@@ -12,7 +12,7 @@ export const KIEU_VANH = {
   bat_tu: { rong: 0.56, mau: "#f2c14e" },
   tu_vi: { rong: 0.86, mau: "#5ca4a9" },
   kinh_dich: { rong: 1.0, mau: "#e3ebf0" },
-  mai_hoa: { rong: 0.54, mau: "#f29cb7" },
+  mai_hoa: { rong: 0.54, mau: "#c47451" },
   ha_lac: { rong: 0.54, mau: "#7fb4ff" },
   ky_mon: { rong: 0.5, mau: "#f0925a" },
   hoang_cuc: { rong: 1.05, mau: "#a5dc74" }

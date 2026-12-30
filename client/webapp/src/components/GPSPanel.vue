@@ -333,16 +333,17 @@ function isPast(forDate) {
 }
 
 .g-form {
-  display: grid; grid-template-columns: 1.3fr 1fr 0.7fr auto auto;
+  display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(130px, 1fr) auto auto;
   gap: 8px; align-items: end;
   background: var(--read-surface); border: 1px solid var(--read-border);
   padding: 12px; border-radius: 10px;
 }
 .g-form label { display: flex; flex-direction: column; gap: 4px;
-  font-size: 0.82rem; color: var(--read-text-dim); }
+  font-size: 0.82rem; color: var(--read-text-dim); min-width: 0; }
 .g-form input {
   background: var(--read-bg); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 6px; padding: 7px 9px; font-size: 0.875rem;
+  width: 100%; min-width: 120px; box-sizing: border-box;
 }
 .apply-btn, .register-btn {
   min-height: 38px;
@@ -479,4 +480,20 @@ summary {
 .fam-tag.pos { background: var(--read-note-bg); color: var(--read-jade-soft); }
 .fam-tag.neg { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 .fam-shift { color: var(--read-text-dim); font-style: italic; margin-left: 2px; }
+
+@media (max-width: 720px) {
+  .g-form {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .g-form input,
+  .g-form select,
+  .apply-btn,
+  .register-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
 </style>

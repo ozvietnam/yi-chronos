@@ -12,7 +12,11 @@ const SIGN_ELEMENT = {
   "Tốn": "mộc", "Khảm": "thủy", "Cấn": "thổ", "Khôn": "thổ"
 };
 const ELEMENT_COLOR = {
-  kim: "#c0a878", hỏa: "#d65a4a", mộc: "#5ab07a", thủy: "#3a6cb0", thổ: "#9a7b4a"
+  kim: "var(--hanh-kim)",
+  hỏa: "var(--read-vermilion-text)",
+  mộc: "var(--hanh-moc)",
+  thủy: "var(--hanh-thuy)",
+  thổ: "var(--hanh-tho)",
 };
 
 const data = ref(null);
@@ -168,10 +172,11 @@ watch(() => diepCount.value, () => load());
   background: var(--read-overlay-subtle); padding: 10px; border-radius: 8px;
   font-size: 0.8rem;
 }
-.checkbox { display: flex; align-items: center; gap: 6px; color: var(--read-text-soft); }
+.checkbox { display: flex; align-items: center; gap: 6px; color: var(--read-text-soft); min-width: 124px; white-space: nowrap; }
 .d-form input[type="datetime-local"] {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 5px 8px; font-size: 0.82rem;
+  min-width: 180px; box-sizing: border-box;
 }
 .diep-select {
   display: flex; align-items: center; gap: 4px; color: var(--read-text-soft);
@@ -179,6 +184,7 @@ watch(() => diepCount.value, () => load());
 .diep-select select {
   background: var(--read-overlay-subtle); border: 1px solid var(--read-border);
   color: var(--read-heading); border-radius: 5px; padding: 4px 6px; font-size: 0.82rem;
+  min-width: 124px; box-sizing: border-box;
 }
 .apply-btn {
   background: var(--read-cite-bg); border: 1px solid var(--read-border-strong);
@@ -219,6 +225,28 @@ watch(() => diepCount.value, () => load());
 .d-quai { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .d-quai small { color: var(--read-text-dim); margin-left: 3px; font-weight: 400; }
 .d-line { color: var(--read-text-dim); font-size: 0.74rem; white-space: nowrap; }
+@media (max-width: 640px) {
+  .d-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .checkbox {
+    min-width: 0;
+    min-height: 44px;
+  }
+  .diep-select {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .d-form input[type="datetime-local"],
+  .diep-select select,
+  .apply-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
 @media (max-width: 520px) {
   .diep-head { display: flex; flex-wrap: wrap; gap: 4px 10px; }
   .d-quai { flex-basis: 100%; order: 2; }

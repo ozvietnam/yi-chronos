@@ -303,8 +303,8 @@ const LEADING_OPTS = [
   align-items: center;
 }
 .rc-root.rc-inline .rc-fab {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid var(--read-border-strong);
   background: var(--read-surface);

@@ -621,7 +621,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-hint { font-size: .85rem; color: var(--read-text-dim); margin: 4px 0 10px; }
 .hc-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
 .hc-form label { display: flex; flex-direction: column; font-size: .8rem; gap: 4px; color: var(--read-text-soft); }
-.hc-form input { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); min-width: 110px; box-sizing: border-box; }
+.hc-form input { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); min-width: 124px; box-sizing: border-box; }
 .hc-grow { flex: 1; min-width: 200px; }
 .hc-grow input { width: 100%; }
 .hc-form button { padding: 8px 16px; border-radius: 8px; border: none; background: var(--read-btn-grad); color: var(--read-btn-fg); font-weight: 600; cursor: pointer; }
