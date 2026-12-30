@@ -1,7 +1,7 @@
 """Đợt 71 — Sửa lỗi rỗng đối số duy nhất toàn kho: `#20489` (`tan_bien_cung.json`, `khi: "toi"` → `"toi:thai_am"`).
 
 Trước khi sửa: `doc_dieu_kien("toi")` tạo `ds = []` khiến `len(thay) == len(ds)` luôn đúng (`0 == 0`),
-làm `#20489` ("Đau phổi.") bật nhầm trên `26.208 / 43.200` (`60,67%`) lá có `Thái Âm` sáng/trung tính ở `Tật Ách`.
+làm `#20489` ("Đau phổi.") bật nhầm trên `26.208 / 43.200` (`60,67%`) lá có `Thái Âm` sáng (`0` nhánh trung tính trong bảng `tan_bien`) ở `Tật Ách`.
 Đồng thời khóa cổng `doc_dieu_kien()` ném `ValueError` khi toán tử đòi đối số bị bỏ trống.
 """
 from __future__ import annotations
@@ -58,6 +58,4 @@ def test_20489_only_fires_when_thai_am_is_dark_in_tat_ach() -> None:
             else:
                 assert fired is False
                 seen_bright_blocked = True
-            if seen_bright_blocked and seen_dark_fired:
-                return
     assert seen_bright_blocked and seen_dark_fired
