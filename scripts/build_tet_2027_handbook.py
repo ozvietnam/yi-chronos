@@ -150,20 +150,22 @@ def _build_bat_trach_phi_tinh_table() -> list[str]:
 
 def _split_base_and_appendix() -> tuple[str, str]:
     existing = OUT_MD.read_text(encoding="utf-8")
-    # Loại bỏ Phần 3–5 cũ nếu chạy lại (idempotent)
+    # Loại bỏ Phần 3–5 cũ và luôn đặt Phụ lục sau Phần 5 (idempotent)
     m3 = "## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày"
     m_app = "## Phụ lục —"
-    if m3 in existing:
-        before_3, after_3 = existing.split(m3, 1)
-        appendix = (m_app + after_3.split(m_app, 1)[1]) if m_app in after_3 else ""
-        base = before_3.rstrip()
-    elif m_app in existing:
-        base, app_body = existing.split(m_app, 1)
-        base = base.rstrip()
-        appendix = m_app + app_body
+    if m_app in existing:
+        before_app, after_app = existing.split(m_app, 1)
+        if m3 in after_app:
+            app_body, _ = after_app.split(m3, 1)
+            appendix = m_app + app_body
+            base = before_app
+        else:
+            appendix = m_app + after_app
+            base = before_app.split(m3, 1)[0]
     else:
-        base = existing.rstrip()
         appendix = ""
+        base = existing.split(m3, 1)[0]
+    base = base.rstrip()
 
     def _polish(txt: str) -> str:
         txt = _REL_LINK_RE.sub(r"\1", txt)
