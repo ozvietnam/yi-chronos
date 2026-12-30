@@ -1,0 +1,905 @@
+{
+  "dot": 56,
+  "muc_trung_chau_q2": {
+    "sach": "trung-chau-tu-vi-dau-so-2",
+    "het": 886,
+    "total_entries": 223,
+    "ch4_entries": 60,
+    "ch5_entries": 163,
+    "non_monotonic_pages": 0,
+    "dup_muc": [],
+    "page_star_mismatches": 0,
+    "ch4_star_chi_covered": 168,
+    "ch4_star_chi_total": 168,
+    "ch4_dup_star_chi": 0,
+    "ch4_single_star_entries": 36,
+    "ch4_dual_star_entries": 24,
+    "ch4_invalid_dual_combos": [],
+    "ch5_cung_sao_covered": 163,
+    "ch5_cung_sao_total": 168,
+    "ch5_dup_cung_sao": [],
+    "ch5_missing_cung_sao": [
+      [
+        "huynh_de",
+        "thai_am"
+      ],
+      [
+        "tu_tuc",
+        "tham_lang"
+      ],
+      [
+        "tat_ach",
+        "thien_tuong"
+      ],
+      [
+        "phuc_duc",
+        "thien_luong"
+      ],
+      [
+        "phuc_duc",
+        "that_sat"
+      ]
+    ],
+    "ch5_missing_verified_in_book": [
+      {
+        "muc": "5.2.8",
+        "cung": "huynh_de",
+        "sao": "thai_am",
+        "found_page": 562,
+        "found_heading": "## 5.2.8. Thái Âm ở cung huynh đệ"
+      },
+      {
+        "muc": "5.4.9",
+        "cung": "tu_tuc",
+        "sao": "tham_lang",
+        "found_page": 635,
+        "found_heading": "### 5.4.9. Tham Lang ở cung Tử Nữ"
+      },
+      {
+        "muc": "5.6.11",
+        "cung": "tat_ach",
+        "sao": "thien_tuong",
+        "found_page": 712,
+        "found_heading": "### 5.6.11. Thiên Tướng ở cung Tật Ách"
+      },
+      {
+        "muc": "5.11.12",
+        "cung": "phuc_duc",
+        "sao": "thien_luong",
+        "found_page": 864,
+        "found_heading": "### 11.12. Thiên Lương ở cung Phúc Đức"
+      },
+      {
+        "muc": "5.11.13",
+        "cung": "phuc_duc",
+        "sao": "that_sat",
+        "found_page": 865,
+        "found_heading": "### Thất Sát ở cung Phúc Đức"
+      }
+    ],
+    "ch5_wiki_blocked_pre_dedup": {
+      "total_pre_dedup_unlocked": 44,
+      "by_muc": {
+        "5.11.12": 4,
+        "5.11.13": 8,
+        "5.2.8": 7,
+        "5.4.9": 23,
+        "5.6.11": 2
+      }
+    }
+  },
+  "trung_chau_hoa_dieu": {
+    "total_rules": 65,
+    "unique_pairs": 37,
+    "ma_min": 40001,
+    "ma_max": 40065,
+    "dup_ma": [],
+    "conditional_rules": 24,
+    "unconditional_rules": 41,
+    "khi_ops": {
+      "hoimot": 6,
+      "gioi": 6,
+      "mot": 5,
+      "toi": 2,
+      "chi": 2,
+      "sang": 2,
+      "co": 1
+    },
+    "cung_counts": {
+      "menh": 38,
+      "*": 22,
+      "dien_trach": 2,
+      "phuc_duc": 1,
+      "phu_the": 1,
+      "tat_ach": 1
+    },
+    "hoa_counts": {
+      "loc": 21,
+      "quyen": 17,
+      "ky": 15,
+      "khoa": 12
+    },
+    "page_jumps": [
+      {
+        "from_ma": 40049,
+        "from_trang": 825,
+        "from_pair": "thai_am@khoa",
+        "to_ma": 40050,
+        "to_trang": 817,
+        "to_pair": "thien_luong@khoa"
+      }
+    ],
+    "school_coverage": {
+      "mac_dinh": {
+        "unique_pairs": 39,
+        "covered": 36,
+        "missing_in_hd": [
+          [
+            "huu_bat",
+            "khoa"
+          ],
+          [
+            "ta_phu",
+            "khoa"
+          ],
+          [
+            "van_xuong",
+            "ky"
+          ]
+        ],
+        "extra_in_hd": [
+          [
+            "thien_phu",
+            "khoa"
+          ]
+        ]
+      },
+      "toan_thu_gian_the": {
+        "unique_pairs": 39,
+        "covered": 36,
+        "missing_in_hd": [
+          [
+            "huu_bat",
+            "khoa"
+          ],
+          [
+            "thien_dong",
+            "khoa"
+          ],
+          [
+            "van_xuong",
+            "ky"
+          ]
+        ],
+        "extra_in_hd": [
+          [
+            "thien_dong",
+            "ky"
+          ]
+        ]
+      },
+      "toan_thu_ban_dich": {
+        "unique_pairs": 39,
+        "covered": 37,
+        "missing_in_hd": [
+          [
+            "huu_bat",
+            "khoa"
+          ],
+          [
+            "van_xuong",
+            "ky"
+          ]
+        ],
+        "extra_in_hd": []
+      },
+      "trung_chau": {
+        "unique_pairs": 39,
+        "covered": 37,
+        "missing_in_hd": [
+          [
+            "thai_duong",
+            "khoa"
+          ],
+          [
+            "van_xuong",
+            "ky"
+          ]
+        ],
+        "extra_in_hd": []
+      },
+      "thien_luong": {
+        "unique_pairs": 39,
+        "covered": 35,
+        "missing_in_hd": [
+          [
+            "huu_bat",
+            "khoa"
+          ],
+          [
+            "ta_phu",
+            "khoa"
+          ],
+          [
+            "thien_dong",
+            "khoa"
+          ],
+          [
+            "van_xuong",
+            "ky"
+          ]
+        ],
+        "extra_in_hd": [
+          [
+            "thien_dong",
+            "ky"
+          ],
+          [
+            "thien_phu",
+            "khoa"
+          ]
+        ]
+      }
+    },
+    "total_charts_scanned": 518400,
+    "crosscheck_charts": 200,
+    "crosscheck_mismatches": 0,
+    "zero_hits_mac_dinh": [
+      40045
+    ],
+    "zero_hits_trung_chau": [],
+    "elapsed_sec": 0.74,
+    "per_rule": [
+      {
+        "ma": 40001,
+        "sao": "liem_trinh",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 731,
+        "hits_mac_dinh": 4320,
+        "hits_trung_chau": 4320
+      },
+      {
+        "ma": 40002,
+        "sao": "liem_trinh",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "trang": 731,
+        "hits_mac_dinh": 3690,
+        "hits_trung_chau": 3690
+      },
+      {
+        "ma": 40003,
+        "sao": "thien_co",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 736,
+        "hits_mac_dinh": 4896,
+        "hits_trung_chau": 4896
+      },
+      {
+        "ma": 40004,
+        "sao": "thien_co",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 736,
+        "hits_mac_dinh": 4896,
+        "hits_trung_chau": 4896
+      },
+      {
+        "ma": 40005,
+        "sao": "thien_dong",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 742,
+        "hits_mac_dinh": 4464,
+        "hits_trung_chau": 4464
+      },
+      {
+        "ma": 40006,
+        "sao": "thien_dong",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "hoimot:van_xuong,van_khuc",
+        "trang": 742,
+        "hits_mac_dinh": 1980,
+        "hits_trung_chau": 1980
+      },
+      {
+        "ma": 40007,
+        "sao": "thien_dong",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "trang": 742,
+        "hits_mac_dinh": 3666,
+        "hits_trung_chau": 3666
+      },
+      {
+        "ma": 40008,
+        "sao": "thai_am",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "",
+        "trang": 748,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40009,
+        "sao": "tham_lang",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 753,
+        "hits_mac_dinh": 4896,
+        "hits_trung_chau": 4896
+      },
+      {
+        "ma": 40010,
+        "sao": "tham_lang",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "hoimot:kinh_duong,da_la",
+        "trang": 753,
+        "hits_mac_dinh": 2448,
+        "hits_trung_chau": 2448
+      },
+      {
+        "ma": 40011,
+        "sao": "tham_lang",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "mot:kinh_duong,da_la,dia_khong,dia_kiep",
+        "trang": 753,
+        "hits_mac_dinh": 1368,
+        "hits_trung_chau": 1368
+      },
+      {
+        "ma": 40012,
+        "sao": "tham_lang",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "mot:hoa_tinh,linh_tinh",
+        "trang": 753,
+        "hits_mac_dinh": 816,
+        "hits_trung_chau": 816
+      },
+      {
+        "ma": 40013,
+        "sao": "vu_khuc",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "",
+        "trang": 755,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40014,
+        "sao": "vu_khuc",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "trang": 755,
+        "hits_mac_dinh": 1740,
+        "hits_trung_chau": 1740
+      },
+      {
+        "ma": 40015,
+        "sao": "vu_khuc",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "gioi:F",
+        "trang": 755,
+        "hits_mac_dinh": 2016,
+        "hits_trung_chau": 2016
+      },
+      {
+        "ma": 40016,
+        "sao": "thai_duong",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "",
+        "trang": 759,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40017,
+        "sao": "thai_duong",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "toi:thai_duong",
+        "trang": 759,
+        "hits_mac_dinh": 20448,
+        "hits_trung_chau": 20448
+      },
+      {
+        "ma": 40018,
+        "sao": "cu_mon",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "",
+        "trang": 762,
+        "hits_mac_dinh": 4896,
+        "hits_trung_chau": 4896
+      },
+      {
+        "ma": 40019,
+        "sao": "cu_mon",
+        "hoa": "loc",
+        "cung": "menh",
+        "khi": "mot:hoa_tinh,linh_tinh",
+        "trang": 762,
+        "hits_mac_dinh": 816,
+        "hits_trung_chau": 816
+      },
+      {
+        "ma": 40020,
+        "sao": "thien_luong",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "",
+        "trang": 765,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40021,
+        "sao": "pha_quan",
+        "hoa": "loc",
+        "cung": "*",
+        "khi": "",
+        "trang": 768,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40022,
+        "sao": "pha_quan",
+        "hoa": "quyen",
+        "cung": "*",
+        "khi": "",
+        "trang": 770,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40023,
+        "sao": "thien_luong",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 774,
+        "hits_mac_dinh": 4464,
+        "hits_trung_chau": 4464
+      },
+      {
+        "ma": 40024,
+        "sao": "thien_co",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 778,
+        "hits_mac_dinh": 3744,
+        "hits_trung_chau": 3744
+      },
+      {
+        "ma": 40025,
+        "sao": "thien_dong",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 781,
+        "hits_mac_dinh": 4464,
+        "hits_trung_chau": 4464
+      },
+      {
+        "ma": 40026,
+        "sao": "thai_am",
+        "hoa": "quyen",
+        "cung": "*",
+        "khi": "",
+        "trang": 784,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40027,
+        "sao": "thai_am",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "gioi:F",
+        "trang": 785,
+        "hits_mac_dinh": 2376,
+        "hits_trung_chau": 2376
+      },
+      {
+        "ma": 40028,
+        "sao": "thai_am",
+        "hoa": "quyen",
+        "cung": "phuc_duc",
+        "khi": "gioi:F",
+        "trang": 785,
+        "hits_mac_dinh": 2088,
+        "hits_trung_chau": 2088
+      },
+      {
+        "ma": 40029,
+        "sao": "tham_lang",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 788,
+        "hits_mac_dinh": 3312,
+        "hits_trung_chau": 3312
+      },
+      {
+        "ma": 40030,
+        "sao": "tham_lang",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "mot:hoa_tinh,linh_tinh",
+        "trang": 788,
+        "hits_mac_dinh": 552,
+        "hits_trung_chau": 552
+      },
+      {
+        "ma": 40031,
+        "sao": "vu_khuc",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 791,
+        "hits_mac_dinh": 4608,
+        "hits_trung_chau": 4608
+      },
+      {
+        "ma": 40032,
+        "sao": "vu_khuc",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "gioi:F",
+        "trang": 791,
+        "hits_mac_dinh": 2304,
+        "hits_trung_chau": 2304
+      },
+      {
+        "ma": 40033,
+        "sao": "thai_duong",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 794,
+        "hits_mac_dinh": 3888,
+        "hits_trung_chau": 3888
+      },
+      {
+        "ma": 40034,
+        "sao": "thai_duong",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "toi:thai_duong",
+        "trang": 794,
+        "hits_mac_dinh": 1584,
+        "hits_trung_chau": 1584
+      },
+      {
+        "ma": 40035,
+        "sao": "tu_vi",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 798,
+        "hits_mac_dinh": 3744,
+        "hits_trung_chau": 3744
+      },
+      {
+        "ma": 40036,
+        "sao": "tu_vi",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 798,
+        "hits_mac_dinh": 3744,
+        "hits_trung_chau": 3744
+      },
+      {
+        "ma": 40037,
+        "sao": "cu_mon",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "",
+        "trang": 802,
+        "hits_mac_dinh": 4608,
+        "hits_trung_chau": 4608
+      },
+      {
+        "ma": 40038,
+        "sao": "cu_mon",
+        "hoa": "quyen",
+        "cung": "menh",
+        "khi": "gioi:F",
+        "trang": 802,
+        "hits_mac_dinh": 2304,
+        "hits_trung_chau": 2304
+      },
+      {
+        "ma": 40039,
+        "sao": "vu_khuc",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "",
+        "trang": 805,
+        "hits_mac_dinh": 4032,
+        "hits_trung_chau": 4032
+      },
+      {
+        "ma": 40040,
+        "sao": "tu_vi",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "",
+        "trang": 807,
+        "hits_mac_dinh": 4608,
+        "hits_trung_chau": 4608
+      },
+      {
+        "ma": 40041,
+        "sao": "van_xuong",
+        "hoa": "khoa",
+        "cung": "*",
+        "khi": "",
+        "trang": 811,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40042,
+        "sao": "van_xuong",
+        "hoa": "khoa",
+        "cung": "*",
+        "khi": "chi:dan,ngo,tuat",
+        "trang": 811,
+        "hits_mac_dinh": 12960,
+        "hits_trung_chau": 12960
+      },
+      {
+        "ma": 40043,
+        "sao": "thien_co",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "",
+        "trang": 811,
+        "hits_mac_dinh": 3888,
+        "hits_trung_chau": 3888
+      },
+      {
+        "ma": 40044,
+        "sao": "thien_co",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "hoimot:van_xuong,van_khuc,thien_khoi,thien_viet",
+        "trang": 811,
+        "hits_mac_dinh": 2880,
+        "hits_trung_chau": 2880
+      },
+      {
+        "ma": 40045,
+        "sao": "thien_phu",
+        "hoa": "khoa",
+        "cung": "*",
+        "khi": "",
+        "trang": 819,
+        "hits_mac_dinh": 0,
+        "hits_trung_chau": 103680
+      },
+      {
+        "ma": 40046,
+        "sao": "van_khuc",
+        "hoa": "khoa",
+        "cung": "*",
+        "khi": "",
+        "trang": 822,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40047,
+        "sao": "thai_am",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "",
+        "trang": 825,
+        "hits_mac_dinh": 9216,
+        "hits_trung_chau": 4752
+      },
+      {
+        "ma": 40048,
+        "sao": "thai_am",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "sang:thai_am",
+        "trang": 825,
+        "hits_mac_dinh": 4320,
+        "hits_trung_chau": 2160
+      },
+      {
+        "ma": 40049,
+        "sao": "thai_am",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "gioi:F",
+        "trang": 825,
+        "hits_mac_dinh": 4608,
+        "hits_trung_chau": 2376
+      },
+      {
+        "ma": 40050,
+        "sao": "thien_luong",
+        "hoa": "khoa",
+        "cung": "menh",
+        "khi": "chi:ty,ngo",
+        "trang": 817,
+        "hits_mac_dinh": 720,
+        "hits_trung_chau": 720
+      },
+      {
+        "ma": 40051,
+        "sao": "thai_duong",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 828,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40052,
+        "sao": "thai_duong",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "sang:thai_duong",
+        "trang": 828,
+        "hits_mac_dinh": 22176,
+        "hits_trung_chau": 22176
+      },
+      {
+        "ma": 40053,
+        "sao": "thai_am",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 831,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40054,
+        "sao": "liem_trinh",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 834,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40055,
+        "sao": "liem_trinh",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "hoimot:van_xuong,van_khuc",
+        "trang": 834,
+        "hits_mac_dinh": 23040,
+        "hits_trung_chau": 23040
+      },
+      {
+        "ma": 40056,
+        "sao": "cu_mon",
+        "hoa": "ky",
+        "cung": "menh",
+        "khi": "",
+        "trang": 837,
+        "hits_mac_dinh": 4464,
+        "hits_trung_chau": 4464
+      },
+      {
+        "ma": 40057,
+        "sao": "cu_mon",
+        "hoa": "ky",
+        "cung": "phu_the",
+        "khi": "",
+        "trang": 837,
+        "hits_mac_dinh": 4752,
+        "hits_trung_chau": 4752
+      },
+      {
+        "ma": 40058,
+        "sao": "thien_co",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 840,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40059,
+        "sao": "thien_co",
+        "hoa": "ky",
+        "cung": "tat_ach",
+        "khi": "",
+        "trang": 840,
+        "hits_mac_dinh": 3744,
+        "hits_trung_chau": 3744
+      },
+      {
+        "ma": 40060,
+        "sao": "van_khuc",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 842,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40061,
+        "sao": "thien_dong",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 843,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40062,
+        "sao": "vu_khuc",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 847,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40063,
+        "sao": "vu_khuc",
+        "hoa": "ky",
+        "cung": "dien_trach",
+        "khi": "co:tham_lang",
+        "trang": 847,
+        "hits_mac_dinh": 864,
+        "hits_trung_chau": 864
+      },
+      {
+        "ma": 40064,
+        "sao": "tham_lang",
+        "hoa": "ky",
+        "cung": "*",
+        "khi": "",
+        "trang": 850,
+        "hits_mac_dinh": 51840,
+        "hits_trung_chau": 51840
+      },
+      {
+        "ma": 40065,
+        "sao": "tham_lang",
+        "hoa": "ky",
+        "cung": "dien_trach",
+        "khi": "",
+        "trang": 850,
+        "hits_mac_dinh": 4176,
+        "hits_trung_chau": 4176
+      }
+    ]
+  }
+}
