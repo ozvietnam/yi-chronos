@@ -1,0 +1,6270 @@
+{
+  "dot": 66,
+  "total_charts": 518400,
+  "total_rules": 1807,
+  "cross_check": {
+    "random_charts": 300,
+    "rule_checks": 542100,
+    "mismatches": 0
+  },
+  "q1_khong_the_co_proof": {
+    "checked": 4,
+    "all_verified": true,
+    "items": [
+      {
+        "pair": [
+          "thien_phu",
+          "thai_duong"
+        ],
+        "claim": "parity_odd",
+        "distances_mod12": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "claim_holds_all_12_tu_vi": true,
+        "ever_in_same_or_tam_phuong_tu_chinh": false
+      },
+      {
+        "pair": [
+          "cu_mon",
+          "tu_vi"
+        ],
+        "claim": "parity_odd",
+        "distances_mod12": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "claim_holds_all_12_tu_vi": true,
+        "ever_in_same_or_tam_phuong_tu_chinh": false
+      },
+      {
+        "pair": [
+          "thien_luong",
+          "cu_mon"
+        ],
+        "claim": "fixed_dist_2",
+        "distances_mod12": [
+          2
+        ],
+        "claim_holds_all_12_tu_vi": true,
+        "ever_in_same_or_tam_phuong_tu_chinh": false
+      },
+      {
+        "pair": [
+          "pha_quan",
+          "thien_luong"
+        ],
+        "claim": "parity_odd",
+        "distances_mod12": [
+          5
+        ],
+        "claim_holds_all_12_tu_vi": true,
+        "ever_in_same_or_tam_phuong_tu_chinh": false
+      }
+    ]
+  },
+  "new_findings": {
+    "q3_10081_10082_invariants": {
+      "dk_minus_vx_mod12": [
+        1
+      ],
+      "dkp_plus_vx_mod12": [
+        9
+      ],
+      "dk_plus_vk_mod12": [
+        3
+      ],
+      "vk_minus_dkp_mod12": [
+        5
+      ],
+      "vx_meets_dk_or_dkp_hours": [],
+      "vk_meets_dk_or_dkp_hours": []
+    },
+    "q3_10102_hoa_linh_same_palace": {
+      "matching_pairs_of_144": 0,
+      "pairs": []
+    },
+    "q2_han_272_tautology": {
+      "tv_anchors_missing_sat_pha_tham": []
+    },
+    "q1_60260_toi_wildcard_bug": {
+      "palaces_with_2plus_dark_stars": [
+        {
+          "tv_chi": "Sửu",
+          "palace_chi": "Tỵ",
+          "stars": [
+            "Liêm Trinh",
+            "Tham Lang"
+          ]
+        },
+        {
+          "tv_chi": "Ngọ",
+          "palace_chi": "Sửu",
+          "stars": [
+            "Cự Môn",
+            "Thiên Đồng"
+          ]
+        },
+        {
+          "tv_chi": "Mùi",
+          "palace_chi": "Hợi",
+          "stars": [
+            "Liêm Trinh",
+            "Tham Lang"
+          ]
+        },
+        {
+          "tv_chi": "Hợi",
+          "palace_chi": "Ngọ",
+          "stars": [
+            "Thiên Đồng",
+            "Thái Âm"
+          ]
+        }
+      ],
+      "live_buggy_eq1_charts": 5088,
+      "silently_dropped_ge2_charts": 1224,
+      "intended_ge1_charts": 6312,
+      "dropped_pct_of_intended": 19.39
+    }
+  },
+  "summary": {
+    "q1": {
+      "total_rules": 289,
+      "dead_count": 0,
+      "dead_mas": [],
+      "rarest_10": [
+        {
+          "ma": 60289,
+          "cung": "menh",
+          "sao": "vu_khuc",
+          "khi": "chi:ti,hoi co:van_xuong can:giap",
+          "trang": 59,
+          "so_la": 72,
+          "pct": 0.0139
+        },
+        {
+          "ma": 60288,
+          "cung": "menh",
+          "sao": "cu_mon",
+          "khi": "chi:mao hoi:ta_phu,huu_bat can:at",
+          "trang": 59,
+          "so_la": 144,
+          "pct": 0.0278
+        },
+        {
+          "ma": 60285,
+          "cung": "menh",
+          "sao": "thai_am",
+          "khi": "chi:mao co:kinh_duong",
+          "trang": 58,
+          "so_la": 432,
+          "pct": 0.0833
+        },
+        {
+          "ma": 60067,
+          "cung": "menh",
+          "sao": "thien_dong",
+          "khi": "can:canh chi:dau",
+          "trang": 12,
+          "so_la": 576,
+          "pct": 0.1111
+        },
+        {
+          "ma": 60283,
+          "cung": "menh",
+          "sao": "thai_am",
+          "khi": "chi:dau can:tan,at",
+          "trang": 57,
+          "so_la": 576,
+          "pct": 0.1111
+        },
+        {
+          "ma": 60183,
+          "cung": "menh",
+          "sao": "van_khuc",
+          "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep khonghoi:ta_phu,huu_bat,thien_khoi,thien_viet",
+          "trang": 20,
+          "so_la": 720,
+          "pct": 0.1389
+        },
+        {
+          "ma": 60268,
+          "cung": "menh",
+          "sao": "that_sat",
+          "khi": "chi:ty can:canh,tan,at,quy",
+          "trang": 56,
+          "so_la": 864,
+          "pct": 0.1667
+        },
+        {
+          "ma": 60272,
+          "cung": "menh",
+          "sao": "vu_khuc",
+          "khi": "chi:mao can:tan,at",
+          "trang": 56,
+          "so_la": 864,
+          "pct": 0.1667
+        },
+        {
+          "ma": 60282,
+          "cung": "menh",
+          "sao": "cu_mon",
+          "khi": "chi:than can:giap,canh,quy",
+          "trang": 57,
+          "so_la": 864,
+          "pct": 0.1667
+        },
+        {
+          "ma": 60270,
+          "cung": "menh",
+          "sao": "cu_mon",
+          "khi": "chi:mao can:tan,at",
+          "trang": 56,
+          "so_la": 1008,
+          "pct": 0.1944
+        }
+      ],
+      "widest_10": [
+        {
+          "ma": 60223,
+          "cung": "menh",
+          "sao": "hoa_ky",
+          "khi": "",
+          "trang": 24,
+          "so_la": 44928,
+          "pct": 8.6667
+        },
+        {
+          "ma": 60001,
+          "cung": "menh",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 9,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60008,
+          "cung": "no_boc",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 8,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60009,
+          "cung": "huynh_de",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 8,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60019,
+          "cung": "thien_di",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 8,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60022,
+          "cung": "menh",
+          "sao": "thien_co",
+          "khi": "",
+          "trang": 9,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60028,
+          "cung": "huynh_de",
+          "sao": "thien_co",
+          "khi": "",
+          "trang": 9,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60029,
+          "cung": "menh",
+          "sao": "thai_duong",
+          "khi": "",
+          "trang": 11,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60041,
+          "cung": "quan_loc",
+          "sao": "thai_duong",
+          "khi": "",
+          "trang": 10,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 60048,
+          "cung": "dien_trach",
+          "sao": "thai_duong",
+          "khi": "",
+          "trang": 10,
+          "so_la": 43200,
+          "pct": 8.3333
+        }
+      ],
+      "zero_when_empty_khi": 103,
+      "uses_hoa_count": 28,
+      "uses_sang_count": 18
+    },
+    "q2_menh": {
+      "total_rules": 393,
+      "dead_count": 2,
+      "dead_mas": [
+        175,
+        270
+      ],
+      "rarest_10": [
+        {
+          "ma": 359,
+          "cung": "menh",
+          "sao": "van_khuc",
+          "khi": "chi:ti,dau,suu can:tan co:tu_vi",
+          "trang": 111,
+          "so_la": 72,
+          "pct": 0.0139
+        },
+        {
+          "ma": 52,
+          "cung": "menh",
+          "sao": "thien_dong",
+          "khi": "chi:ngo can:dinh",
+          "trang": 94,
+          "so_la": 288,
+          "pct": 0.0556
+        },
+        {
+          "ma": 76,
+          "cung": "menh",
+          "sao": "liem_trinh",
+          "khi": "gioi:F co:hoa_loc chi:than",
+          "trang": 95,
+          "so_la": 288,
+          "pct": 0.0556
+        },
+        {
+          "ma": 372,
+          "cung": "menh",
+          "sao": "tu_vi",
+          "khi": "chi:ty can:nham,quy",
+          "trang": 88,
+          "so_la": 288,
+          "pct": 0.0556
+        },
+        {
+          "ma": 157,
+          "cung": "menh",
+          "sao": "thien_luong",
+          "khi": "gioi:M chi:than hoi:hoa_tinh hoimot:da_la,kinh_duong",
+          "trang": 105,
+          "so_la": 312,
+          "pct": 0.0602
+        },
+        {
+          "ma": 20,
+          "cung": "menh",
+          "sao": "thien_co",
+          "khi": "gioi:M co:hoa_ky chi:suu,mui",
+          "trang": 90,
+          "so_la": 426,
+          "pct": 0.0822
+        },
+        {
+          "ma": 25,
+          "cung": "menh",
+          "sao": "thai_duong",
+          "khi": "can:nham chi:hoi",
+          "trang": 91,
+          "so_la": 432,
+          "pct": 0.0833
+        },
+        {
+          "ma": 129,
+          "cung": "menh",
+          "sao": "cu_mon",
+          "khi": "can:giap chi:mao",
+          "trang": 102,
+          "so_la": 432,
+          "pct": 0.0833
+        },
+        {
+          "ma": 409,
+          "cung": "menh",
+          "sao": "liem_trinh",
+          "khi": "chi:than can:binh",
+          "trang": 96,
+          "so_la": 432,
+          "pct": 0.0833
+        },
+        {
+          "ma": 34,
+          "cung": "menh",
+          "sao": "thai_duong",
+          "khi": "gioi:M chi:suu,mui khonghoi:hoa_loc,hoa_quyen,hoa_khoa",
+          "trang": 91,
+          "so_la": 528,
+          "pct": 0.1019
+        }
+      ],
+      "widest_10": [
+        {
+          "ma": 1,
+          "cung": "menh",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 88,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 15,
+          "cung": "menh",
+          "sao": "thien_co",
+          "khi": "",
+          "trang": 89,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 39,
+          "cung": "menh",
+          "sao": "vu_khuc",
+          "khi": "",
+          "trang": 92,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 50,
+          "cung": "menh",
+          "sao": "thien_dong",
+          "khi": "",
+          "trang": 94,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 63,
+          "cung": "menh",
+          "sao": "liem_trinh",
+          "khi": "",
+          "trang": 95,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 83,
+          "cung": "menh",
+          "sao": "thien_phu",
+          "khi": "",
+          "trang": 97,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 96,
+          "cung": "menh",
+          "sao": "thai_am",
+          "khi": "",
+          "trang": 98,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 112,
+          "cung": "menh",
+          "sao": "tham_lang",
+          "khi": "",
+          "trang": 100,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 138,
+          "cung": "menh",
+          "sao": "thien_tuong",
+          "khi": "",
+          "trang": 103,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 147,
+          "cung": "menh",
+          "sao": "thien_luong",
+          "khi": "",
+          "trang": 105,
+          "so_la": 43200,
+          "pct": 8.3333
+        }
+      ],
+      "zero_when_empty_khi": 23,
+      "uses_hoa_count": 86,
+      "uses_sang_count": 0
+    },
+    "q2_han": {
+      "total_rules": 71,
+      "dead_count": 0,
+      "dead_mas": [],
+      "rarest_10": [
+        {
+          "ma": 293,
+          "cung": "han",
+          "sao": "tham_lang",
+          "khi": "gioi:F khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+          "trang": 101,
+          "so_la": 9402,
+          "pct": 1.8137
+        },
+        {
+          "ma": 331,
+          "cung": "han",
+          "sao": "linh_tinh",
+          "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+          "trang": 119,
+          "so_la": 9480,
+          "pct": 1.8287
+        },
+        {
+          "ma": 327,
+          "cung": "han",
+          "sao": "da_la",
+          "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+          "trang": 117,
+          "so_la": 20064,
+          "pct": 3.8704
+        },
+        {
+          "ma": 313,
+          "cung": "han",
+          "sao": "van_khuc",
+          "khi": "chi:dan,ngo,tuat hoi:liem_trinh hoimot:da_la,kinh_duong",
+          "trang": 111,
+          "so_la": 22320,
+          "pct": 4.3056
+        },
+        {
+          "ma": 299,
+          "cung": "han",
+          "sao": "thien_tuong",
+          "khi": "co:kinh_duong hoimot:hoa_tinh,linh_tinh",
+          "trang": 104,
+          "so_la": 25212,
+          "pct": 4.8634
+        },
+        {
+          "ma": 354,
+          "cung": "han",
+          "sao": "hoa_ky",
+          "khi": "ky:tot",
+          "trang": 125,
+          "so_la": 41472,
+          "pct": 8.0
+        },
+        {
+          "ma": 305,
+          "cung": "han",
+          "sao": "pha_quan",
+          "khi": "chi:ty,ngo hoimot:van_xuong,thien_khoi,thien_viet",
+          "trang": 109,
+          "so_la": 47808,
+          "pct": 9.2222
+        },
+        {
+          "ma": 291,
+          "cung": "han",
+          "sao": "tham_lang",
+          "khi": "chi:thin,tuat,suu,mui hoimot:hoa_tinh",
+          "trang": 101,
+          "so_la": 58752,
+          "pct": 11.3333
+        },
+        {
+          "ma": 279,
+          "cung": "han",
+          "sao": "vu_khuc",
+          "khi": "co:hoa_quyen",
+          "trang": 93,
+          "so_la": 69120,
+          "pct": 13.3333
+        },
+        {
+          "ma": 289,
+          "cung": "han",
+          "sao": "thai_am",
+          "khi": "chi:mao,thin,ti,ngo hoimot:kinh_duong,da_la",
+          "trang": 100,
+          "so_la": 76320,
+          "pct": 14.7222
+        }
+      ],
+      "widest_10": [
+        {
+          "ma": 272,
+          "cung": "han",
+          "sao": "tu_vi",
+          "khi": "hoimot:that_sat,pha_quan,tham_lang",
+          "trang": 89,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 274,
+          "cung": "han",
+          "sao": "thien_co",
+          "khi": "",
+          "trang": 90,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 285,
+          "cung": "han",
+          "sao": "thien_phu",
+          "khi": "",
+          "trang": 98,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 297,
+          "cung": "han",
+          "sao": "thien_tuong",
+          "khi": "",
+          "trang": 104,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 301,
+          "cung": "han",
+          "sao": "thien_luong",
+          "khi": "",
+          "trang": 106,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 303,
+          "cung": "han",
+          "sao": "that_sat",
+          "khi": "",
+          "trang": 107,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 311,
+          "cung": "han",
+          "sao": "van_khuc",
+          "khi": "",
+          "trang": 111,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 314,
+          "cung": "han",
+          "sao": "ta_phu",
+          "khi": "",
+          "trang": 112,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 316,
+          "cung": "han",
+          "sao": "huu_bat",
+          "khi": "",
+          "trang": 113,
+          "so_la": 518400,
+          "pct": 100.0
+        },
+        {
+          "ma": 318,
+          "cung": "han",
+          "sao": "loc_ton",
+          "khi": "",
+          "trang": 114,
+          "so_la": 518400,
+          "pct": 100.0
+        }
+      ],
+      "zero_when_empty_khi": 17,
+      "uses_hoa_count": 27,
+      "uses_sang_count": 0
+    },
+    "q3": {
+      "total_rules": 1054,
+      "dead_count": 11,
+      "dead_mas": [
+        10018,
+        10081,
+        10082,
+        10102,
+        10228,
+        10229,
+        10341,
+        10453,
+        10700,
+        10793,
+        10921
+      ],
+      "rarest_10": [
+        {
+          "ma": 10378,
+          "cung": "tai_bach",
+          "sao": "thai_am",
+          "khi": "co:loc_ton mot:ta_phu,huu_bat",
+          "trang": 134,
+          "so_la": 552,
+          "pct": 0.1065
+        },
+        {
+          "ma": 10371,
+          "cung": "tai_bach",
+          "sao": "thien_phu",
+          "khi": "co:liem_trinh mot:hoa_quyen,hoa_loc",
+          "trang": 133,
+          "so_la": 576,
+          "pct": 0.1111
+        },
+        {
+          "ma": 10364,
+          "cung": "tai_bach",
+          "sao": "liem_trinh",
+          "khi": "co:tham_lang mot:kinh_duong,hoa_tinh",
+          "trang": 133,
+          "so_la": 600,
+          "pct": 0.1157
+        },
+        {
+          "ma": 10753,
+          "cung": "quan_loc",
+          "sao": "van_xuong",
+          "khi": "co:thien_phu,van_khuc",
+          "trang": 141,
+          "so_la": 600,
+          "pct": 0.1157
+        },
+        {
+          "ma": 10345,
+          "cung": "tai_bach",
+          "sao": "thai_duong",
+          "khi": "co:thai_am mot:ta_phu,huu_bat",
+          "trang": 133,
+          "so_la": 624,
+          "pct": 0.1204
+        },
+        {
+          "ma": 10116,
+          "cung": "phu_the",
+          "sao": "thai_duong",
+          "khi": "co:thien_luong mot:ta_phu,huu_bat",
+          "trang": 129,
+          "so_la": 1104,
+          "pct": 0.213
+        },
+        {
+          "ma": 10225,
+          "cung": "tu_tuc",
+          "sao": "tu_vi",
+          "khi": "don mot:dia_khong,dia_kiep",
+          "trang": 131,
+          "so_la": 1104,
+          "pct": 0.213
+        },
+        {
+          "ma": 10467,
+          "cung": "tat_ach",
+          "sao": "thien_phu",
+          "khi": "co:liem_trinh mot:dia_khong,dia_kiep",
+          "trang": 135,
+          "so_la": 1104,
+          "pct": 0.213
+        },
+        {
+          "ma": 10486,
+          "cung": "tat_ach",
+          "sao": "that_sat",
+          "khi": "co:liem_trinh mot:kinh_duong",
+          "trang": 136,
+          "so_la": 1152,
+          "pct": 0.2222
+        },
+        {
+          "ma": 10473,
+          "cung": "tat_ach",
+          "sao": "thai_am",
+          "khi": "co:thien_dong mot:hoa_tinh,linh_tinh",
+          "trang": 135,
+          "so_la": 1200,
+          "pct": 0.2315
+        }
+      ],
+      "widest_10": [
+        {
+          "ma": 10001,
+          "cung": "huynh_de",
+          "sao": "tu_vi",
+          "khi": "",
+          "trang": 127,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10036,
+          "cung": "huynh_de",
+          "sao": "thien_phu",
+          "khi": "",
+          "trang": 127,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10056,
+          "cung": "huynh_de",
+          "sao": "thien_tuong",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10066,
+          "cung": "huynh_de",
+          "sao": "that_sat",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10075,
+          "cung": "huynh_de",
+          "sao": "van_xuong",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10076,
+          "cung": "huynh_de",
+          "sao": "van_khuc",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10083,
+          "cung": "huynh_de",
+          "sao": "ta_phu",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10088,
+          "cung": "huynh_de",
+          "sao": "loc_ton",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10090,
+          "cung": "huynh_de",
+          "sao": "kinh_duong",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        },
+        {
+          "ma": 10091,
+          "cung": "huynh_de",
+          "sao": "da_la",
+          "khi": "",
+          "trang": 128,
+          "so_la": 43200,
+          "pct": 8.3333
+        }
+      ],
+      "zero_when_empty_khi": 154,
+      "uses_hoa_count": 108,
+      "uses_sang_count": 120
+    }
+  },
+  "tu_hoa_school_diffs_count": 156,
+  "tu_hoa_school_diffs": [
+    {
+      "q": "q1",
+      "ma": 60025,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khong:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "trang": 9,
+      "mode": "cung_fixed",
+      "mac_dinh": 12156,
+      "trung_chau": 12057,
+      "toan_thu_gian_the": 12156,
+      "delta_tc_vs_md": -99,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q1",
+      "ma": 60045,
+      "cung": "phu_the",
+      "sao": "thai_duong",
+      "khi": "gioi:M hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 10,
+      "mode": "cung_fixed",
+      "mac_dinh": 19980,
+      "trung_chau": 20412,
+      "toan_thu_gian_the": 19980,
+      "delta_tc_vs_md": 432,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q1",
+      "ma": 60121,
+      "cung": "tat_ach",
+      "sao": "cu_mon",
+      "khi": "mot:thien_hinh,hoa_ky",
+      "trang": 16,
+      "mode": "cung_fixed",
+      "mac_dinh": 9588,
+      "trung_chau": 9588,
+      "toan_thu_gian_the": 8928,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -660
+    },
+    {
+      "q": "q1",
+      "ma": 60192,
+      "cung": "menh",
+      "sao": "ta_phu",
+      "khi": "mot:hoa_tinh,hoa_ky",
+      "trang": 21,
+      "mode": "cung_fixed",
+      "mac_dinh": 7068,
+      "trung_chau": 7068,
+      "toan_thu_gian_the": 7080,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 12
+    },
+    {
+      "q": "q1",
+      "ma": 60201,
+      "cung": "menh",
+      "sao": "loc_ton",
+      "khi": "khonghoi:hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 23,
+      "mode": "cung_fixed",
+      "mac_dinh": 12144,
+      "trung_chau": 12144,
+      "toan_thu_gian_the": 12000,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -144
+    },
+    {
+      "q": "q1",
+      "ma": 60220,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "",
+      "trang": 24,
+      "mode": "cung_fixed",
+      "mac_dinh": 43056,
+      "trung_chau": 43200,
+      "toan_thu_gian_the": 43056,
+      "delta_tc_vs_md": 144,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q1",
+      "ma": 60222,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "trang": 24,
+      "mode": "cung_fixed",
+      "mac_dinh": 16302,
+      "trung_chau": 16902,
+      "toan_thu_gian_the": 16506,
+      "delta_tc_vs_md": 600,
+      "delta_tt_vs_md": 204
+    },
+    {
+      "q": "q1",
+      "ma": 60223,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "",
+      "trang": 24,
+      "mode": "cung_fixed",
+      "mac_dinh": 44928,
+      "trung_chau": 44928,
+      "toan_thu_gian_the": 45072,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 144
+    },
+    {
+      "q": "q1",
+      "ma": 60224,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "trang": 25,
+      "mode": "cung_fixed",
+      "mac_dinh": 17226,
+      "trung_chau": 17226,
+      "toan_thu_gian_the": 17274,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 48
+    },
+    {
+      "q": "q1",
+      "ma": 60228,
+      "cung": "menh",
+      "sao": "kinh_duong",
+      "khi": "mot:dia_khong,dia_kiep,hoa_ky,hoa_tinh",
+      "trang": 25,
+      "mode": "cung_fixed",
+      "mac_dinh": 12660,
+      "trung_chau": 12660,
+      "toan_thu_gian_the": 12444,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -216
+    },
+    {
+      "q": "q1",
+      "ma": 60240,
+      "cung": "menh",
+      "sao": "dia_khong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 28,
+      "mode": "cung_fixed",
+      "mac_dinh": 38916,
+      "trung_chau": 39288,
+      "toan_thu_gian_the": 39036,
+      "delta_tc_vs_md": 372,
+      "delta_tt_vs_md": 120
+    },
+    {
+      "q": "q1",
+      "ma": 60265,
+      "cung": "phu_the",
+      "sao": "thien_ma",
+      "khi": "menh.chi:thin,tuat,suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khong:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "trang": 121,
+      "mode": "cung_fixed",
+      "mac_dinh": 24072,
+      "trung_chau": 24240,
+      "toan_thu_gian_the": 24072,
+      "delta_tc_vs_md": 168,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q1",
+      "ma": 60266,
+      "cung": "quan_loc",
+      "sao": "hoa_loc",
+      "khi": "hoimot:hoa_quyen,hoa_khoa",
+      "trang": 122,
+      "mode": "cung_fixed",
+      "mac_dinh": 26544,
+      "trung_chau": 21168,
+      "toan_thu_gian_the": 22560,
+      "delta_tc_vs_md": -5376,
+      "delta_tt_vs_md": -3984
+    },
+    {
+      "q": "q2",
+      "ma": 7,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 88,
+      "mode": "cung_fixed",
+      "mac_dinh": 27888,
+      "trung_chau": 28896,
+      "toan_thu_gian_the": 28752,
+      "delta_tc_vs_md": 1008,
+      "delta_tt_vs_md": 864
+    },
+    {
+      "q": "q2",
+      "ma": 21,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 90,
+      "mode": "cung_fixed",
+      "mac_dinh": 21204,
+      "trung_chau": 21024,
+      "toan_thu_gian_the": 21204,
+      "delta_tc_vs_md": -180,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 30,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "co:hoa_ky",
+      "trang": 91,
+      "mode": "cung_fixed",
+      "mac_dinh": 6888,
+      "trung_chau": 6888,
+      "toan_thu_gian_the": 7752,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 864
+    },
+    {
+      "q": "q2",
+      "ma": 32,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F chi:ty,suu,tuat,hoi hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky,dia_kiep",
+      "trang": 91,
+      "mode": "cung_fixed",
+      "mac_dinh": 7692,
+      "trung_chau": 7692,
+      "toan_thu_gian_the": 7746,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 54
+    },
+    {
+      "q": "q2",
+      "ma": 35,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:M chi:ty,suu,tuat,hoi hoimot:hoa_ky",
+      "trang": 92,
+      "mode": "cung_fixed",
+      "mac_dinh": 2592,
+      "trung_chau": 2592,
+      "toan_thu_gian_the": 3168,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 576
+    },
+    {
+      "q": "q2",
+      "ma": 36,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 92,
+      "mode": "cung_fixed",
+      "mac_dinh": 20052,
+      "trung_chau": 20376,
+      "toan_thu_gian_the": 20052,
+      "delta_tc_vs_md": 324,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 37,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F chi:ty,suu,tuat,hoi it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 92,
+      "mode": "cung_fixed",
+      "mac_dinh": 4707,
+      "trung_chau": 4707,
+      "toan_thu_gian_the": 4860,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 153
+    },
+    {
+      "q": "q2",
+      "ma": 54,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 94,
+      "mode": "cung_fixed",
+      "mac_dinh": 22980,
+      "trung_chau": 22980,
+      "toan_thu_gian_the": 22512,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -468
+    },
+    {
+      "q": "q2",
+      "ma": 55,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 94,
+      "mode": "cung_fixed",
+      "mac_dinh": 21288,
+      "trung_chau": 21108,
+      "toan_thu_gian_the": 21288,
+      "delta_tc_vs_md": -180,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 58,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "gioi:M mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 94,
+      "mode": "cung_fixed",
+      "mac_dinh": 14220,
+      "trung_chau": 13962,
+      "toan_thu_gian_the": 15120,
+      "delta_tc_vs_md": -258,
+      "delta_tt_vs_md": 900
+    },
+    {
+      "q": "q2",
+      "ma": 65,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "hoimot:thien_phu,thien_tuong hoimot:ta_phu,huu_bat mot:hoa_khoa,hoa_quyen,loc_ton",
+      "trang": 95,
+      "mode": "cung_fixed",
+      "mac_dinh": 2676,
+      "trung_chau": 2844,
+      "toan_thu_gian_the": 2748,
+      "delta_tc_vs_md": 168,
+      "delta_tt_vs_md": 72
+    },
+    {
+      "q": "q2",
+      "ma": 75,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:F it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 95,
+      "mode": "cung_fixed",
+      "mac_dinh": 17670,
+      "trung_chau": 18534,
+      "toan_thu_gian_the": 18318,
+      "delta_tc_vs_md": 864,
+      "delta_tt_vs_md": 648
+    },
+    {
+      "q": "q2",
+      "ma": 97,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "chi:mao,thin,ti,ngo mot:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 98,
+      "mode": "cung_fixed",
+      "mac_dinh": 5784,
+      "trung_chau": 4512,
+      "toan_thu_gian_the": 4800,
+      "delta_tc_vs_md": -1272,
+      "delta_tt_vs_md": -984
+    },
+    {
+      "q": "q2",
+      "ma": 98,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "chi:mao,thin,ti,ngo khong:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 98,
+      "mode": "cung_fixed",
+      "mac_dinh": 6888,
+      "trung_chau": 8160,
+      "toan_thu_gian_the": 7872,
+      "delta_tc_vs_md": 1272,
+      "delta_tt_vs_md": 984
+    },
+    {
+      "q": "q2",
+      "ma": 109,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "gioi:F chi:mao,thin,ti,ngo it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 99,
+      "mode": "cung_fixed",
+      "mac_dinh": 3450,
+      "trung_chau": 3450,
+      "toan_thu_gian_the": 3489,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 39
+    },
+    {
+      "q": "q2",
+      "ma": 130,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "chi:ty,ngo hoimot:hoa_loc,hoa_khoa,hoa_quyen",
+      "trang": 102,
+      "mode": "cung_fixed",
+      "mac_dinh": 4896,
+      "trung_chau": 5184,
+      "toan_thu_gian_the": 4608,
+      "delta_tc_vs_md": 288,
+      "delta_tt_vs_md": -288
+    },
+    {
+      "q": "q2",
+      "ma": 133,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "gioi:M chi:ty,ngo hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 102,
+      "mode": "cung_fixed",
+      "mac_dinh": 2448,
+      "trung_chau": 2592,
+      "toan_thu_gian_the": 2304,
+      "delta_tc_vs_md": 144,
+      "delta_tt_vs_md": -144
+    },
+    {
+      "q": "q2",
+      "ma": 134,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "gioi:M hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky chi:ty,suu,dan,mao,thin,ti,ngo,than,dau,tuat,hoi",
+      "trang": 102,
+      "mode": "cung_fixed",
+      "mac_dinh": 18066,
+      "trung_chau": 18066,
+      "toan_thu_gian_the": 17871,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -195
+    },
+    {
+      "q": "q2",
+      "ma": 169,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "gioi:M chi:dan,than,ty,ngo it2:thien_khoi,thien_viet,ta_phu,huu_bat,van_xuong,hoa_khoa,hoa_loc",
+      "trang": 107,
+      "mode": "cung_fixed",
+      "mac_dinh": 4236,
+      "trung_chau": 4380,
+      "toan_thu_gian_the": 4290,
+      "delta_tc_vs_md": 144,
+      "delta_tt_vs_md": 54
+    },
+    {
+      "q": "q2",
+      "ma": 184,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "gioi:M mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 108,
+      "mode": "cung_fixed",
+      "mac_dinh": 6780,
+      "trung_chau": 6456,
+      "toan_thu_gian_the": 6630,
+      "delta_tc_vs_md": -324,
+      "delta_tt_vs_md": -150
+    },
+    {
+      "q": "q2",
+      "ma": 195,
+      "cung": "menh",
+      "sao": "van_khuc",
+      "khi": "don it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 110,
+      "mode": "cung_fixed",
+      "mac_dinh": 13920,
+      "trung_chau": 13920,
+      "toan_thu_gian_the": 13914,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -6
+    },
+    {
+      "q": "q2",
+      "ma": 199,
+      "cung": "menh",
+      "sao": "van_khuc",
+      "khi": "gioi:M hoimot:hoa_tinh,hoa_ky",
+      "trang": 111,
+      "mode": "cung_fixed",
+      "mac_dinh": 9306,
+      "trung_chau": 9306,
+      "toan_thu_gian_the": 9324,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 18
+    },
+    {
+      "q": "q2",
+      "ma": 202,
+      "cung": "menh",
+      "sao": "ta_phu",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,hoa_ky",
+      "trang": 112,
+      "mode": "cung_fixed",
+      "mac_dinh": 17526,
+      "trung_chau": 17526,
+      "toan_thu_gian_the": 17556,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 30
+    },
+    {
+      "q": "q2",
+      "ma": 208,
+      "cung": "menh",
+      "sao": "huu_bat",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,hoa_ky",
+      "trang": 113,
+      "mode": "cung_fixed",
+      "mac_dinh": 18246,
+      "trung_chau": 18246,
+      "toan_thu_gian_the": 18258,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 12
+    },
+    {
+      "q": "q2",
+      "ma": 209,
+      "cung": "menh",
+      "sao": "huu_bat",
+      "khi": "khonghoi:hoa_tinh,hoa_ky,kinh_duong,da_la hoimot:van_xuong,van_khuc,thien_khoi,thien_viet,ta_phu,loc_ton",
+      "trang": 113,
+      "mode": "cung_fixed",
+      "mac_dinh": 9426,
+      "trung_chau": 9426,
+      "toan_thu_gian_the": 9402,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -24
+    },
+    {
+      "q": "q2",
+      "ma": 219,
+      "cung": "menh",
+      "sao": "thien_khoi",
+      "khi": "hoimot:hoa_ky,dia_khong,dia_kiep",
+      "trang": 115,
+      "mode": "cung_fixed",
+      "mac_dinh": 27900,
+      "trung_chau": 27900,
+      "toan_thu_gian_the": 27816,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -84
+    },
+    {
+      "q": "q2",
+      "ma": 222,
+      "cung": "menh",
+      "sao": "thien_viet",
+      "khi": "hoimot:hoa_ky,dia_khong,dia_kiep",
+      "trang": 115,
+      "mode": "cung_fixed",
+      "mac_dinh": 28584,
+      "trung_chau": 28584,
+      "toan_thu_gian_the": 28668,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q2",
+      "ma": 236,
+      "cung": "menh",
+      "sao": "kinh_duong",
+      "khi": "gioi:F hoimot:hoa_tinh,thien_co,cu_mon,hoa_ky",
+      "trang": 116,
+      "mode": "cung_fixed",
+      "mac_dinh": 16104,
+      "trung_chau": 16104,
+      "toan_thu_gian_the": 16200,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 96
+    },
+    {
+      "q": "q2",
+      "ma": 239,
+      "cung": "menh",
+      "sao": "da_la",
+      "khi": "gioi:M hoi:thai_duong,thai_am hoimot:hoa_ky",
+      "trang": 117,
+      "mode": "cung_fixed",
+      "mac_dinh": 1968,
+      "trung_chau": 1968,
+      "toan_thu_gian_the": 2328,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 360
+    },
+    {
+      "q": "q2",
+      "ma": 240,
+      "cung": "menh",
+      "sao": "da_la",
+      "khi": "gioi:F hoi:thai_duong,thai_am hoimot:hoa_ky",
+      "trang": 117,
+      "mode": "cung_fixed",
+      "mac_dinh": 1968,
+      "trung_chau": 1968,
+      "toan_thu_gian_the": 2328,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 360
+    },
+    {
+      "q": "q2",
+      "ma": 265,
+      "cung": "menh",
+      "sao": "dia_khong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 120,
+      "mode": "cung_fixed",
+      "mac_dinh": 38916,
+      "trung_chau": 39288,
+      "toan_thu_gian_the": 39036,
+      "delta_tc_vs_md": 372,
+      "delta_tt_vs_md": 120
+    },
+    {
+      "q": "q2",
+      "ma": 267,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "hoimot:hoa_khoa,hoa_quyen",
+      "trang": 122,
+      "mode": "cung_fixed",
+      "mac_dinh": 29184,
+      "trung_chau": 22800,
+      "toan_thu_gian_the": 24432,
+      "delta_tc_vs_md": -6384,
+      "delta_tt_vs_md": -4752
+    },
+    {
+      "q": "q2",
+      "ma": 268,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "gioi:F it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_quyen,hoa_khoa",
+      "trang": 122,
+      "mode": "cung_fixed",
+      "mac_dinh": 18792,
+      "trung_chau": 18552,
+      "toan_thu_gian_the": 18552,
+      "delta_tc_vs_md": -240,
+      "delta_tt_vs_md": -240
+    },
+    {
+      "q": "q2",
+      "ma": 273,
+      "cung": "han",
+      "sao": "thien_co",
+      "khi": "hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 90,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 396768,
+      "trung_chau": 351072,
+      "toan_thu_gian_the": 408960,
+      "delta_tc_vs_md": -45696,
+      "delta_tt_vs_md": 12192
+    },
+    {
+      "q": "q2",
+      "ma": 277,
+      "cung": "han",
+      "sao": "thai_duong",
+      "khi": "chi:ty,suu,tuat,hoi hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 91,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 174348,
+      "trung_chau": 174348,
+      "toan_thu_gian_the": 176532,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 2184
+    },
+    {
+      "q": "q2",
+      "ma": 286,
+      "cung": "han",
+      "sao": "thien_phu",
+      "khi": "hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 98,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 239232,
+      "trung_chau": 250560,
+      "toan_thu_gian_the": 250560,
+      "delta_tc_vs_md": 11328,
+      "delta_tt_vs_md": 11328
+    },
+    {
+      "q": "q2",
+      "ma": 300,
+      "cung": "han",
+      "sao": "thien_luong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 106,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 514944,
+      "trung_chau": 514080,
+      "toan_thu_gian_the": 514944,
+      "delta_tc_vs_md": -864,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 317,
+      "cung": "han",
+      "sao": "huu_bat",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 113,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 272526,
+      "trung_chau": 272526,
+      "toan_thu_gian_the": 272550,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 24
+    },
+    {
+      "q": "q2",
+      "ma": 319,
+      "cung": "han",
+      "sao": "loc_ton",
+      "khi": "hoimot:hoa_khoa,hoa_quyen hoimot:ta_phu,huu_bat",
+      "trang": 114,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 147156,
+      "trung_chau": 123540,
+      "toan_thu_gian_the": 138828,
+      "delta_tc_vs_md": -23616,
+      "delta_tt_vs_md": -8328
+    },
+    {
+      "q": "q2",
+      "ma": 325,
+      "cung": "han",
+      "sao": "kinh_duong",
+      "khi": "chi:ty,ngo,mao,dau hoimot:da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 116,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 205308,
+      "trung_chau": 205308,
+      "toan_thu_gian_the": 205212,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -96
+    },
+    {
+      "q": "q2",
+      "ma": 327,
+      "cung": "han",
+      "sao": "da_la",
+      "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 117,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 20064,
+      "trung_chau": 17256,
+      "toan_thu_gian_the": 19488,
+      "delta_tc_vs_md": -2808,
+      "delta_tt_vs_md": -576
+    },
+    {
+      "q": "q2",
+      "ma": 331,
+      "cung": "han",
+      "sao": "linh_tinh",
+      "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 119,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 9480,
+      "trung_chau": 8346,
+      "toan_thu_gian_the": 9126,
+      "delta_tc_vs_md": -1134,
+      "delta_tt_vs_md": -354
+    },
+    {
+      "q": "q2",
+      "ma": 337,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "hoimot:hoa_khoa,hoa_loc",
+      "trang": 122,
+      "mode": "cung_fixed",
+      "mac_dinh": 23472,
+      "trung_chau": 29280,
+      "toan_thu_gian_the": 24672,
+      "delta_tc_vs_md": 5808,
+      "delta_tt_vs_md": 1200
+    },
+    {
+      "q": "q2",
+      "ma": 341,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:hoa_quyen,hoa_loc",
+      "trang": 123,
+      "mode": "cung_fixed",
+      "mac_dinh": 20532,
+      "trung_chau": 20760,
+      "toan_thu_gian_the": 17724,
+      "delta_tc_vs_md": 228,
+      "delta_tt_vs_md": -2808
+    },
+    {
+      "q": "q2",
+      "ma": 342,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:thien_khoi,thien_viet",
+      "trang": 123,
+      "mode": "cung_fixed",
+      "mac_dinh": 20520,
+      "trung_chau": 20376,
+      "toan_thu_gian_the": 20376,
+      "delta_tc_vs_md": -144,
+      "delta_tt_vs_md": -144
+    },
+    {
+      "q": "q2",
+      "ma": 343,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "trang": 123,
+      "mode": "cung_fixed",
+      "mac_dinh": 37074,
+      "trung_chau": 35472,
+      "toan_thu_gian_the": 37014,
+      "delta_tc_vs_md": -1602,
+      "delta_tt_vs_md": -60
+    },
+    {
+      "q": "q2",
+      "ma": 344,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:M",
+      "trang": 123,
+      "mode": "cung_fixed",
+      "mac_dinh": 21528,
+      "trung_chau": 21600,
+      "toan_thu_gian_the": 21528,
+      "delta_tc_vs_md": 72,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 345,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:F",
+      "trang": 124,
+      "mode": "cung_fixed",
+      "mac_dinh": 21528,
+      "trung_chau": 21600,
+      "toan_thu_gian_the": 21528,
+      "delta_tc_vs_md": 72,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q2",
+      "ma": 346,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:F hoimot:hoa_quyen,hoa_loc",
+      "trang": 124,
+      "mode": "cung_fixed",
+      "mac_dinh": 10266,
+      "trung_chau": 10380,
+      "toan_thu_gian_the": 8862,
+      "delta_tc_vs_md": 114,
+      "delta_tt_vs_md": -1404
+    },
+    {
+      "q": "q2",
+      "ma": 347,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "ky:xau",
+      "trang": 124,
+      "mode": "cung_fixed",
+      "mac_dinh": 41184,
+      "trung_chau": 41184,
+      "toan_thu_gian_the": 39600,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -1584
+    },
+    {
+      "q": "q2",
+      "ma": 348,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "ky:tot",
+      "trang": 124,
+      "mode": "cung_fixed",
+      "mac_dinh": 3744,
+      "trung_chau": 3744,
+      "toan_thu_gian_the": 5472,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 1728
+    },
+    {
+      "q": "q2",
+      "ma": 349,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "gioi:M ky:xau hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "trang": 125,
+      "mode": "cung_fixed",
+      "mac_dinh": 17628,
+      "trung_chau": 17628,
+      "toan_thu_gian_the": 16962,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -666
+    },
+    {
+      "q": "q2",
+      "ma": 350,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "gioi:F ky:xau hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 125,
+      "mode": "cung_fixed",
+      "mac_dinh": 19800,
+      "trung_chau": 19620,
+      "toan_thu_gian_the": 19008,
+      "delta_tc_vs_md": -180,
+      "delta_tt_vs_md": -792
+    },
+    {
+      "q": "q2",
+      "ma": 354,
+      "cung": "han",
+      "sao": "hoa_ky",
+      "khi": "ky:tot",
+      "trang": 125,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 41472,
+      "trung_chau": 41472,
+      "toan_thu_gian_the": 60768,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 19296
+    },
+    {
+      "q": "q2",
+      "ma": 355,
+      "cung": "han",
+      "sao": "hoa_ky",
+      "khi": "ky:xau",
+      "trang": 125,
+      "mode": "han_any_12_palaces",
+      "mac_dinh": 476928,
+      "trung_chau": 476928,
+      "toan_thu_gian_the": 457632,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -19296
+    },
+    {
+      "q": "q2",
+      "ma": 364,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "chi:thin,tuat hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 106,
+      "mode": "cung_fixed",
+      "mac_dinh": 5616,
+      "trung_chau": 5976,
+      "toan_thu_gian_the": 5904,
+      "delta_tc_vs_md": 360,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10029,
+      "cung": "huynh_de",
+      "sao": "thien_dong",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 127,
+      "mode": "cung_fixed",
+      "mac_dinh": 21900,
+      "trung_chau": 21900,
+      "toan_thu_gian_the": 19692,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -2208
+    },
+    {
+      "q": "q3",
+      "ma": 10043,
+      "cung": "huynh_de",
+      "sao": "thai_am",
+      "khi": "mot:hoa_khoa,hoa_quyen",
+      "trang": 128,
+      "mode": "cung_fixed",
+      "mac_dinh": 17880,
+      "trung_chau": 13188,
+      "toan_thu_gian_the": 13908,
+      "delta_tc_vs_md": -4692,
+      "delta_tt_vs_md": -3972
+    },
+    {
+      "q": "q3",
+      "ma": 10094,
+      "cung": "huynh_de",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 128,
+      "mode": "cung_fixed",
+      "mac_dinh": 17172,
+      "trung_chau": 17760,
+      "toan_thu_gian_the": 17568,
+      "delta_tc_vs_md": 588,
+      "delta_tt_vs_md": 396
+    },
+    {
+      "q": "q3",
+      "ma": 10095,
+      "cung": "huynh_de",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 128,
+      "mode": "cung_fixed",
+      "mac_dinh": 24024,
+      "trung_chau": 24696,
+      "toan_thu_gian_the": 24408,
+      "delta_tc_vs_md": 672,
+      "delta_tt_vs_md": 384
+    },
+    {
+      "q": "q3",
+      "ma": 10098,
+      "cung": "huynh_de",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 128,
+      "mode": "cung_fixed",
+      "mac_dinh": 5460,
+      "trung_chau": 5544,
+      "toan_thu_gian_the": 5496,
+      "delta_tc_vs_md": 84,
+      "delta_tt_vs_md": 36
+    },
+    {
+      "q": "q3",
+      "ma": 10121,
+      "cung": "phu_the",
+      "sao": "vu_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 129,
+      "mode": "cung_fixed",
+      "mac_dinh": 26928,
+      "trung_chau": 27504,
+      "toan_thu_gian_the": 27504,
+      "delta_tc_vs_md": 576,
+      "delta_tt_vs_md": 576
+    },
+    {
+      "q": "q3",
+      "ma": 10140,
+      "cung": "phu_the",
+      "sao": "thai_am",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 129,
+      "mode": "cung_fixed",
+      "mac_dinh": 22134,
+      "trung_chau": 22134,
+      "toan_thu_gian_the": 24126,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 1992
+    },
+    {
+      "q": "q3",
+      "ma": 10178,
+      "cung": "phu_the",
+      "sao": "van_khuc",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 130,
+      "mode": "cung_fixed",
+      "mac_dinh": 13968,
+      "trung_chau": 13968,
+      "toan_thu_gian_the": 13932,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -36
+    },
+    {
+      "q": "q3",
+      "ma": 10190,
+      "cung": "phu_the",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 130,
+      "mode": "cung_fixed",
+      "mac_dinh": 14496,
+      "trung_chau": 14976,
+      "toan_thu_gian_the": 14784,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10209,
+      "cung": "phu_the",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 130,
+      "mode": "cung_fixed",
+      "mac_dinh": 5208,
+      "trung_chau": 5292,
+      "toan_thu_gian_the": 5238,
+      "delta_tc_vs_md": 84,
+      "delta_tt_vs_md": 30
+    },
+    {
+      "q": "q3",
+      "ma": 10210,
+      "cung": "phu_the",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 130,
+      "mode": "cung_fixed",
+      "mac_dinh": 7176,
+      "trung_chau": 7260,
+      "toan_thu_gian_the": 7206,
+      "delta_tc_vs_md": 84,
+      "delta_tt_vs_md": 30
+    },
+    {
+      "q": "q3",
+      "ma": 10216,
+      "cung": "phu_the",
+      "sao": "thien_ma",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 130,
+      "mode": "cung_fixed",
+      "mac_dinh": 24702,
+      "trung_chau": 24960,
+      "toan_thu_gian_the": 24702,
+      "delta_tc_vs_md": 258,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q3",
+      "ma": 10223,
+      "cung": "tu_tuc",
+      "sao": "tu_vi",
+      "khi": "co:thien_phu mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 131,
+      "mode": "cung_fixed",
+      "mac_dinh": 4416,
+      "trung_chau": 4704,
+      "toan_thu_gian_the": 4416,
+      "delta_tc_vs_md": 288,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q3",
+      "ma": 10249,
+      "cung": "tu_tuc",
+      "sao": "thien_dong",
+      "khi": "co:thien_luong chi:dan mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 131,
+      "mode": "cung_fixed",
+      "mac_dinh": 2880,
+      "trung_chau": 2880,
+      "toan_thu_gian_the": 3168,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10308,
+      "cung": "tu_tuc",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 25860,
+      "trung_chau": 23772,
+      "toan_thu_gian_the": 26064,
+      "delta_tc_vs_md": -2088,
+      "delta_tt_vs_md": 204
+    },
+    {
+      "q": "q3",
+      "ma": 10311,
+      "cung": "tu_tuc",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 27132,
+      "trung_chau": 27432,
+      "toan_thu_gian_the": 27324,
+      "delta_tc_vs_md": 300,
+      "delta_tt_vs_md": 192
+    },
+    {
+      "q": "q3",
+      "ma": 10317,
+      "cung": "tu_tuc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 18384,
+      "trung_chau": 19152,
+      "toan_thu_gian_the": 18864,
+      "delta_tc_vs_md": 768,
+      "delta_tt_vs_md": 480
+    },
+    {
+      "q": "q3",
+      "ma": 10322,
+      "cung": "tu_tuc",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 14496,
+      "trung_chau": 14976,
+      "toan_thu_gian_the": 14784,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10323,
+      "cung": "tu_tuc",
+      "sao": "kinh_duong",
+      "khi": "mot:hoa_ky",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 4032,
+      "trung_chau": 4032,
+      "toan_thu_gian_the": 3888,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -144
+    },
+    {
+      "q": "q3",
+      "ma": 10325,
+      "cung": "tu_tuc",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 132,
+      "mode": "cung_fixed",
+      "mac_dinh": 24468,
+      "trung_chau": 24810,
+      "toan_thu_gian_the": 24666,
+      "delta_tc_vs_md": 342,
+      "delta_tt_vs_md": 198
+    },
+    {
+      "q": "q3",
+      "ma": 10328,
+      "cung": "tu_tuc",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 133,
+      "mode": "cung_fixed",
+      "mac_dinh": 6600,
+      "trung_chau": 6660,
+      "toan_thu_gian_the": 6612,
+      "delta_tc_vs_md": 60,
+      "delta_tt_vs_md": 12
+    },
+    {
+      "q": "q3",
+      "ma": 10349,
+      "cung": "tai_bach",
+      "sao": "vu_khuc",
+      "khi": "mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 133,
+      "mode": "cung_fixed",
+      "mac_dinh": 16584,
+      "trung_chau": 16512,
+      "toan_thu_gian_the": 16848,
+      "delta_tc_vs_md": -72,
+      "delta_tt_vs_md": 264
+    },
+    {
+      "q": "q3",
+      "ma": 10350,
+      "cung": "tai_bach",
+      "sao": "vu_khuc",
+      "khi": "khong:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 133,
+      "mode": "cung_fixed",
+      "mac_dinh": 16056,
+      "trung_chau": 15636,
+      "toan_thu_gian_the": 15636,
+      "delta_tc_vs_md": -420,
+      "delta_tt_vs_md": -420
+    },
+    {
+      "q": "q3",
+      "ma": 10407,
+      "cung": "tai_bach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 28728,
+      "trung_chau": 28944,
+      "toan_thu_gian_the": 28848,
+      "delta_tc_vs_md": 216,
+      "delta_tt_vs_md": 120
+    },
+    {
+      "q": "q3",
+      "ma": 10411,
+      "cung": "tai_bach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 32196,
+      "trung_chau": 32364,
+      "toan_thu_gian_the": 32280,
+      "delta_tc_vs_md": 168,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q3",
+      "ma": 10412,
+      "cung": "tai_bach",
+      "sao": "van_khuc",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 13824,
+      "trung_chau": 13824,
+      "toan_thu_gian_the": 13800,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -24
+    },
+    {
+      "q": "q3",
+      "ma": 10415,
+      "cung": "tai_bach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 28728,
+      "trung_chau": 27456,
+      "toan_thu_gian_the": 27360,
+      "delta_tc_vs_md": -1272,
+      "delta_tt_vs_md": -1368
+    },
+    {
+      "q": "q3",
+      "ma": 10416,
+      "cung": "tai_bach",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 32856,
+      "trung_chau": 31500,
+      "toan_thu_gian_the": 32940,
+      "delta_tc_vs_md": -1356,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q3",
+      "ma": 10417,
+      "cung": "tai_bach",
+      "sao": "ta_phu",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 18324,
+      "trung_chau": 18324,
+      "toan_thu_gian_the": 18300,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -24
+    },
+    {
+      "q": "q3",
+      "ma": 10418,
+      "cung": "tai_bach",
+      "sao": "huu_bat",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 22266,
+      "trung_chau": 22266,
+      "toan_thu_gian_the": 22254,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -12
+    },
+    {
+      "q": "q3",
+      "ma": 10420,
+      "cung": "tai_bach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 19044,
+      "trung_chau": 19716,
+      "toan_thu_gian_the": 19536,
+      "delta_tc_vs_md": 672,
+      "delta_tt_vs_md": 492
+    },
+    {
+      "q": "q3",
+      "ma": 10421,
+      "cung": "tai_bach",
+      "sao": "loc_ton",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 16356,
+      "trung_chau": 16356,
+      "toan_thu_gian_the": 16260,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -96
+    },
+    {
+      "q": "q3",
+      "ma": 10429,
+      "cung": "tai_bach",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 134,
+      "mode": "cung_fixed",
+      "mac_dinh": 21564,
+      "trung_chau": 21888,
+      "toan_thu_gian_the": 21744,
+      "delta_tc_vs_md": 324,
+      "delta_tt_vs_md": 180
+    },
+    {
+      "q": "q3",
+      "ma": 10446,
+      "cung": "tat_ach",
+      "sao": "thai_duong",
+      "khi": "co:thai_am mot:hoa_ky,kinh_duong,da_la",
+      "trang": 135,
+      "mode": "cung_fixed",
+      "mac_dinh": 3132,
+      "trung_chau": 3132,
+      "toan_thu_gian_the": 3564,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 432
+    },
+    {
+      "q": "q3",
+      "ma": 10478,
+      "cung": "tat_ach",
+      "sao": "cu_mon",
+      "khi": "mot:hoa_ky",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 6540,
+      "trung_chau": 6540,
+      "toan_thu_gian_the": 5820,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -720
+    },
+    {
+      "q": "q3",
+      "ma": 10493,
+      "cung": "tat_ach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 27384,
+      "trung_chau": 27672,
+      "toan_thu_gian_the": 27468,
+      "delta_tc_vs_md": 288,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q3",
+      "ma": 10495,
+      "cung": "tat_ach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 25692,
+      "trung_chau": 25992,
+      "toan_thu_gian_the": 25776,
+      "delta_tc_vs_md": 300,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q3",
+      "ma": 10498,
+      "cung": "tat_ach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 27048,
+      "trung_chau": 25560,
+      "toan_thu_gian_the": 25356,
+      "delta_tc_vs_md": -1488,
+      "delta_tt_vs_md": -1692
+    },
+    {
+      "q": "q3",
+      "ma": 10503,
+      "cung": "tat_ach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 19044,
+      "trung_chau": 19548,
+      "toan_thu_gian_the": 19428,
+      "delta_tc_vs_md": 504,
+      "delta_tt_vs_md": 384
+    },
+    {
+      "q": "q3",
+      "ma": 10507,
+      "cung": "tat_ach",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 136,
+      "mode": "cung_fixed",
+      "mac_dinh": 17448,
+      "trung_chau": 18048,
+      "toan_thu_gian_the": 17856,
+      "delta_tc_vs_md": 600,
+      "delta_tt_vs_md": 408
+    },
+    {
+      "q": "q3",
+      "ma": 10573,
+      "cung": "thien_di",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 138,
+      "mode": "cung_fixed",
+      "mac_dinh": 25452,
+      "trung_chau": 25788,
+      "toan_thu_gian_the": 25572,
+      "delta_tc_vs_md": 336,
+      "delta_tt_vs_md": 120
+    },
+    {
+      "q": "q3",
+      "ma": 10582,
+      "cung": "thien_di",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 138,
+      "mode": "cung_fixed",
+      "mac_dinh": 17520,
+      "trung_chau": 18012,
+      "toan_thu_gian_the": 17904,
+      "delta_tc_vs_md": 492,
+      "delta_tt_vs_md": 384
+    },
+    {
+      "q": "q3",
+      "ma": 10584,
+      "cung": "thien_di",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 138,
+      "mode": "cung_fixed",
+      "mac_dinh": 24480,
+      "trung_chau": 24960,
+      "toan_thu_gian_the": 24768,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10587,
+      "cung": "thien_di",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 138,
+      "mode": "cung_fixed",
+      "mac_dinh": 22608,
+      "trung_chau": 23016,
+      "toan_thu_gian_the": 22776,
+      "delta_tc_vs_md": 408,
+      "delta_tt_vs_md": 168
+    },
+    {
+      "q": "q3",
+      "ma": 10589,
+      "cung": "thien_di",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 138,
+      "mode": "cung_fixed",
+      "mac_dinh": 24666,
+      "trung_chau": 24996,
+      "toan_thu_gian_the": 24852,
+      "delta_tc_vs_md": 330,
+      "delta_tt_vs_md": 186
+    },
+    {
+      "q": "q3",
+      "ma": 10667,
+      "cung": "no_boc",
+      "sao": "ta_phu",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 139,
+      "mode": "cung_fixed",
+      "mac_dinh": 21504,
+      "trung_chau": 21504,
+      "toan_thu_gian_the": 21522,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 18
+    },
+    {
+      "q": "q3",
+      "ma": 10669,
+      "cung": "no_boc",
+      "sao": "huu_bat",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 139,
+      "mode": "cung_fixed",
+      "mac_dinh": 21108,
+      "trung_chau": 21108,
+      "toan_thu_gian_the": 21138,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 30
+    },
+    {
+      "q": "q3",
+      "ma": 10671,
+      "cung": "no_boc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 139,
+      "mode": "cung_fixed",
+      "mac_dinh": 19524,
+      "trung_chau": 19932,
+      "toan_thu_gian_the": 19740,
+      "delta_tc_vs_md": 408,
+      "delta_tt_vs_md": 216
+    },
+    {
+      "q": "q3",
+      "ma": 10676,
+      "cung": "no_boc",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 139,
+      "mode": "cung_fixed",
+      "mac_dinh": 14592,
+      "trung_chau": 15072,
+      "toan_thu_gian_the": 14880,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10678,
+      "cung": "no_boc",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 6762,
+      "trung_chau": 6816,
+      "toan_thu_gian_the": 6768,
+      "delta_tc_vs_md": 54,
+      "delta_tt_vs_md": 6
+    },
+    {
+      "q": "q3",
+      "ma": 10680,
+      "cung": "no_boc",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 6600,
+      "trung_chau": 6684,
+      "toan_thu_gian_the": 6612,
+      "delta_tc_vs_md": 84,
+      "delta_tt_vs_md": 12
+    },
+    {
+      "q": "q3",
+      "ma": 10681,
+      "cung": "no_boc",
+      "sao": "linh_tinh",
+      "khi": "mot:dia_khong,dia_kiep,hoa_ky",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 5196,
+      "trung_chau": 5196,
+      "toan_thu_gian_the": 5226,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 30
+    },
+    {
+      "q": "q3",
+      "ma": 10694,
+      "cung": "quan_loc",
+      "sao": "thai_duong",
+      "khi": "co:thai_am mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 1812,
+      "trung_chau": 1752,
+      "toan_thu_gian_the": 1752,
+      "delta_tc_vs_md": -60,
+      "delta_tt_vs_md": -60
+    },
+    {
+      "q": "q3",
+      "ma": 10696,
+      "cung": "quan_loc",
+      "sao": "vu_khuc",
+      "khi": "mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 15132,
+      "trung_chau": 15168,
+      "toan_thu_gian_the": 15420,
+      "delta_tc_vs_md": 36,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10704,
+      "cung": "quan_loc",
+      "sao": "thien_dong",
+      "khi": "mot:van_xuong,van_khuc,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 140,
+      "mode": "cung_fixed",
+      "mac_dinh": 19920,
+      "trung_chau": 18864,
+      "toan_thu_gian_the": 22284,
+      "delta_tc_vs_md": -1056,
+      "delta_tt_vs_md": 2364
+    },
+    {
+      "q": "q3",
+      "ma": 10752,
+      "cung": "quan_loc",
+      "sao": "van_xuong",
+      "khi": "co:thai_duong mot:hoa_khoa,hoa_quyen,hoa_loc",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 1560,
+      "trung_chau": 1776,
+      "toan_thu_gian_the": 1536,
+      "delta_tc_vs_md": 216,
+      "delta_tt_vs_md": -24
+    },
+    {
+      "q": "q3",
+      "ma": 10760,
+      "cung": "quan_loc",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 27132,
+      "trung_chau": 25872,
+      "toan_thu_gian_the": 25692,
+      "delta_tc_vs_md": -1260,
+      "delta_tt_vs_md": -1440
+    },
+    {
+      "q": "q3",
+      "ma": 10765,
+      "cung": "quan_loc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 18504,
+      "trung_chau": 18996,
+      "toan_thu_gian_the": 18804,
+      "delta_tc_vs_md": 492,
+      "delta_tt_vs_md": 300
+    },
+    {
+      "q": "q3",
+      "ma": 10767,
+      "cung": "quan_loc",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 15936,
+      "trung_chau": 16656,
+      "toan_thu_gian_the": 16416,
+      "delta_tc_vs_md": 720,
+      "delta_tt_vs_md": 480
+    },
+    {
+      "q": "q3",
+      "ma": 10770,
+      "cung": "quan_loc",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 24432,
+      "trung_chau": 24912,
+      "toan_thu_gian_the": 24624,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 192
+    },
+    {
+      "q": "q3",
+      "ma": 10776,
+      "cung": "quan_loc",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 141,
+      "mode": "cung_fixed",
+      "mac_dinh": 23400,
+      "trung_chau": 23676,
+      "toan_thu_gian_the": 23514,
+      "delta_tc_vs_md": 276,
+      "delta_tt_vs_md": 114
+    },
+    {
+      "q": "q3",
+      "ma": 10805,
+      "cung": "dien_trach",
+      "sao": "thien_dong",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,hoa_ky",
+      "trang": 143,
+      "mode": "cung_fixed",
+      "mac_dinh": 19134,
+      "trung_chau": 19134,
+      "toan_thu_gian_the": 17058,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": -2076
+    },
+    {
+      "q": "q3",
+      "ma": 10817,
+      "cung": "dien_trach",
+      "sao": "thai_am",
+      "khi": "toi:thai_am mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 143,
+      "mode": "cung_fixed",
+      "mac_dinh": 8874,
+      "trung_chau": 8874,
+      "toan_thu_gian_the": 9846,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 972
+    },
+    {
+      "q": "q3",
+      "ma": 10842,
+      "cung": "dien_trach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 143,
+      "mode": "cung_fixed",
+      "mac_dinh": 27420,
+      "trung_chau": 27696,
+      "toan_thu_gian_the": 27492,
+      "delta_tc_vs_md": 276,
+      "delta_tt_vs_md": 72
+    },
+    {
+      "q": "q3",
+      "ma": 10845,
+      "cung": "dien_trach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 143,
+      "mode": "cung_fixed",
+      "mac_dinh": 25092,
+      "trung_chau": 25416,
+      "toan_thu_gian_the": 25176,
+      "delta_tc_vs_md": 324,
+      "delta_tt_vs_md": 84
+    },
+    {
+      "q": "q3",
+      "ma": 10849,
+      "cung": "dien_trach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 143,
+      "mode": "cung_fixed",
+      "mac_dinh": 27132,
+      "trung_chau": 25620,
+      "toan_thu_gian_the": 25416,
+      "delta_tc_vs_md": -1512,
+      "delta_tt_vs_md": -1716
+    },
+    {
+      "q": "q3",
+      "ma": 10851,
+      "cung": "dien_trach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 18264,
+      "trung_chau": 18888,
+      "toan_thu_gian_the": 18648,
+      "delta_tc_vs_md": 624,
+      "delta_tt_vs_md": 384
+    },
+    {
+      "q": "q3",
+      "ma": 10856,
+      "cung": "dien_trach",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 23568,
+      "trung_chau": 24048,
+      "toan_thu_gian_the": 23760,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 192
+    },
+    {
+      "q": "q3",
+      "ma": 10859,
+      "cung": "dien_trach",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 24480,
+      "trung_chau": 24810,
+      "toan_thu_gian_the": 24600,
+      "delta_tc_vs_md": 330,
+      "delta_tt_vs_md": 120
+    },
+    {
+      "q": "q3",
+      "ma": 10862,
+      "cung": "dien_trach",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 7932,
+      "trung_chau": 7950,
+      "toan_thu_gian_the": 7938,
+      "delta_tc_vs_md": 18,
+      "delta_tt_vs_md": 6
+    },
+    {
+      "q": "q3",
+      "ma": 10878,
+      "cung": "phuc_duc",
+      "sao": "thai_duong",
+      "khi": "gioi:F mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 13260,
+      "trung_chau": 14496,
+      "toan_thu_gian_the": 13260,
+      "delta_tc_vs_md": 1236,
+      "delta_tt_vs_md": 0
+    },
+    {
+      "q": "q3",
+      "ma": 10879,
+      "cung": "phuc_duc",
+      "sao": "thai_duong",
+      "khi": "gioi:F mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "trang": 144,
+      "mode": "cung_fixed",
+      "mac_dinh": 10833,
+      "trung_chau": 10833,
+      "toan_thu_gian_the": 11037,
+      "delta_tc_vs_md": 0,
+      "delta_tt_vs_md": 204
+    },
+    {
+      "q": "q3",
+      "ma": 10931,
+      "cung": "phuc_duc",
+      "sao": "van_xuong",
+      "khi": "chi:ti,dau,suu,hoi,mao,mui mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 14256,
+      "trung_chau": 14388,
+      "toan_thu_gian_the": 14268,
+      "delta_tc_vs_md": 132,
+      "delta_tt_vs_md": 12
+    },
+    {
+      "q": "q3",
+      "ma": 10933,
+      "cung": "phuc_duc",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 28716,
+      "trung_chau": 27468,
+      "toan_thu_gian_the": 27252,
+      "delta_tc_vs_md": -1248,
+      "delta_tt_vs_md": -1464
+    },
+    {
+      "q": "q3",
+      "ma": 10937,
+      "cung": "phuc_duc",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 32940,
+      "trung_chau": 31644,
+      "toan_thu_gian_the": 33000,
+      "delta_tc_vs_md": -1296,
+      "delta_tt_vs_md": 60
+    },
+    {
+      "q": "q3",
+      "ma": 10940,
+      "cung": "phuc_duc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 18792,
+      "trung_chau": 19272,
+      "toan_thu_gian_the": 18984,
+      "delta_tc_vs_md": 480,
+      "delta_tt_vs_md": 192
+    },
+    {
+      "q": "q3",
+      "ma": 10946,
+      "cung": "phuc_duc",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 15588,
+      "trung_chau": 16188,
+      "toan_thu_gian_the": 15876,
+      "delta_tc_vs_md": 600,
+      "delta_tt_vs_md": 288
+    },
+    {
+      "q": "q3",
+      "ma": 10951,
+      "cung": "phuc_duc",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 22728,
+      "trung_chau": 23448,
+      "toan_thu_gian_the": 23208,
+      "delta_tc_vs_md": 720,
+      "delta_tt_vs_md": 480
+    },
+    {
+      "q": "q3",
+      "ma": 10953,
+      "cung": "phuc_duc",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 145,
+      "mode": "cung_fixed",
+      "mac_dinh": 21636,
+      "trung_chau": 21966,
+      "toan_thu_gian_the": 21798,
+      "delta_tc_vs_md": 330,
+      "delta_tt_vs_md": 162
+    },
+    {
+      "q": "q3",
+      "ma": 10955,
+      "cung": "phuc_duc",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 146,
+      "mode": "cung_fixed",
+      "mac_dinh": 25128,
+      "trung_chau": 25458,
+      "toan_thu_gian_the": 25284,
+      "delta_tc_vs_md": 330,
+      "delta_tt_vs_md": 156
+    },
+    {
+      "q": "q3",
+      "ma": 11027,
+      "cung": "phu_mau",
+      "sao": "van_xuong",
+      "khi": "chi:ti,dau,suu,hoi,mao,mui mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 147,
+      "mode": "cung_fixed",
+      "mac_dinh": 17916,
+      "trung_chau": 17976,
+      "toan_thu_gian_the": 17976,
+      "delta_tc_vs_md": 60,
+      "delta_tt_vs_md": 60
+    },
+    {
+      "q": "q3",
+      "ma": 11036,
+      "cung": "phu_mau",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 147,
+      "mode": "cung_fixed",
+      "mac_dinh": 25956,
+      "trung_chau": 23916,
+      "toan_thu_gian_the": 26160,
+      "delta_tc_vs_md": -2040,
+      "delta_tt_vs_md": 204
+    },
+    {
+      "q": "q3",
+      "ma": 11043,
+      "cung": "phu_mau",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 147,
+      "mode": "cung_fixed",
+      "mac_dinh": 17208,
+      "trung_chau": 17784,
+      "toan_thu_gian_the": 17784,
+      "delta_tc_vs_md": 576,
+      "delta_tt_vs_md": 576
+    },
+    {
+      "q": "q3",
+      "ma": 11047,
+      "cung": "phu_mau",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 147,
+      "mode": "cung_fixed",
+      "mac_dinh": 24600,
+      "trung_chau": 25176,
+      "toan_thu_gian_the": 24984,
+      "delta_tc_vs_md": 576,
+      "delta_tt_vs_md": 384
+    },
+    {
+      "q": "q3",
+      "ma": 11049,
+      "cung": "phu_mau",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 148,
+      "mode": "cung_fixed",
+      "mac_dinh": 22044,
+      "trung_chau": 22338,
+      "toan_thu_gian_the": 22182,
+      "delta_tc_vs_md": 294,
+      "delta_tt_vs_md": 138
+    },
+    {
+      "q": "q3",
+      "ma": 11053,
+      "cung": "phu_mau",
+      "sao": "thien_khoi",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 148,
+      "mode": "cung_fixed",
+      "mac_dinh": 17652,
+      "trung_chau": 18252,
+      "toan_thu_gian_the": 18252,
+      "delta_tc_vs_md": 600,
+      "delta_tt_vs_md": 600
+    },
+    {
+      "q": "q3",
+      "ma": 11054,
+      "cung": "phu_mau",
+      "sao": "thien_viet",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 148,
+      "mode": "cung_fixed",
+      "mac_dinh": 17928,
+      "trung_chau": 18480,
+      "toan_thu_gian_the": 18240,
+      "delta_tc_vs_md": 552,
+      "delta_tt_vs_md": 312
+    }
+  ],
+  "tu_hoa_all_uses_hoa_rules": [
+    {
+      "q": "q1",
+      "ma": 60016,
+      "cung": "tu_tuc",
+      "sao": "tu_vi",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 42780,
+      "trung_chau": 42780,
+      "toan_thu_gian_the": 42780
+    },
+    {
+      "q": "q1",
+      "ma": 60018,
+      "cung": "phu_the",
+      "sao": "tu_vi",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khong:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 23616,
+      "trung_chau": 23616,
+      "toan_thu_gian_the": 23616
+    },
+    {
+      "q": "q1",
+      "ma": 60025,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khong:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 12156,
+      "trung_chau": 12057,
+      "toan_thu_gian_the": 12156
+    },
+    {
+      "q": "q1",
+      "ma": 60045,
+      "cung": "phu_the",
+      "sao": "thai_duong",
+      "khi": "gioi:M hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19980,
+      "trung_chau": 20412,
+      "toan_thu_gian_the": 19980
+    },
+    {
+      "q": "q1",
+      "ma": 60047,
+      "cung": "tu_tuc",
+      "sao": "thai_duong",
+      "khi": "sang:thai_duong hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24192,
+      "trung_chau": 24192,
+      "toan_thu_gian_the": 24192
+    },
+    {
+      "q": "q1",
+      "ma": 60087,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "sang:thai_am hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 23184,
+      "trung_chau": 23184,
+      "toan_thu_gian_the": 23184
+    },
+    {
+      "q": "q1",
+      "ma": 60114,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "mot:loc_ton,hoa_loc",
+      "mac_dinh": 10080,
+      "trung_chau": 10080,
+      "toan_thu_gian_the": 10080
+    },
+    {
+      "q": "q1",
+      "ma": 60121,
+      "cung": "tat_ach",
+      "sao": "cu_mon",
+      "khi": "mot:thien_hinh,hoa_ky",
+      "mac_dinh": 9588,
+      "trung_chau": 9588,
+      "toan_thu_gian_the": 8928
+    },
+    {
+      "q": "q1",
+      "ma": 60163,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "mot:loc_ton,hoa_loc",
+      "mac_dinh": 8784,
+      "trung_chau": 8784,
+      "toan_thu_gian_the": 8784
+    },
+    {
+      "q": "q1",
+      "ma": 60188,
+      "cung": "menh",
+      "sao": "van_khuc",
+      "khi": "mot:loc_ton,hoa_loc",
+      "mac_dinh": 7164,
+      "trung_chau": 7164,
+      "toan_thu_gian_the": 7164
+    },
+    {
+      "q": "q1",
+      "ma": 60192,
+      "cung": "menh",
+      "sao": "ta_phu",
+      "khi": "mot:hoa_tinh,hoa_ky",
+      "mac_dinh": 7068,
+      "trung_chau": 7068,
+      "toan_thu_gian_the": 7080
+    },
+    {
+      "q": "q1",
+      "ma": 60201,
+      "cung": "menh",
+      "sao": "loc_ton",
+      "khi": "khonghoi:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 12144,
+      "trung_chau": 12144,
+      "toan_thu_gian_the": 12000
+    },
+    {
+      "q": "q1",
+      "ma": 60214,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "hoi:hoa_quyen,hoa_khoa",
+      "mac_dinh": 7824,
+      "trung_chau": 7824,
+      "toan_thu_gian_the": 7824
+    },
+    {
+      "q": "q1",
+      "ma": 60215,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh",
+      "mac_dinh": 19122,
+      "trung_chau": 19122,
+      "toan_thu_gian_the": 19122
+    },
+    {
+      "q": "q1",
+      "ma": 60216,
+      "cung": "quan_loc",
+      "sao": "hoa_loc",
+      "khi": "hoi:hoa_quyen,hoa_khoa",
+      "mac_dinh": 7296,
+      "trung_chau": 7296,
+      "toan_thu_gian_the": 7296
+    },
+    {
+      "q": "q1",
+      "ma": 60217,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "",
+      "mac_dinh": 42768,
+      "trung_chau": 42768,
+      "toan_thu_gian_the": 42768
+    },
+    {
+      "q": "q1",
+      "ma": 60218,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "mot:kinh_duong,da_la,dia_khong,dia_kiep",
+      "mac_dinh": 12180,
+      "trung_chau": 12180,
+      "toan_thu_gian_the": 12180
+    },
+    {
+      "q": "q1",
+      "ma": 60219,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "gioi:F",
+      "mac_dinh": 21384,
+      "trung_chau": 21384,
+      "toan_thu_gian_the": 21384
+    },
+    {
+      "q": "q1",
+      "ma": 60220,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "",
+      "mac_dinh": 43056,
+      "trung_chau": 43200,
+      "toan_thu_gian_the": 43056
+    },
+    {
+      "q": "q1",
+      "ma": 60221,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoi:hoa_quyen,hoa_loc",
+      "mac_dinh": 7236,
+      "trung_chau": 7236,
+      "toan_thu_gian_the": 7236
+    },
+    {
+      "q": "q1",
+      "ma": 60222,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 16302,
+      "trung_chau": 16902,
+      "toan_thu_gian_the": 16506
+    },
+    {
+      "q": "q1",
+      "ma": 60223,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "",
+      "mac_dinh": 44928,
+      "trung_chau": 44928,
+      "toan_thu_gian_the": 45072
+    },
+    {
+      "q": "q1",
+      "ma": 60224,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 17226,
+      "trung_chau": 17226,
+      "toan_thu_gian_the": 17274
+    },
+    {
+      "q": "q1",
+      "ma": 60228,
+      "cung": "menh",
+      "sao": "kinh_duong",
+      "khi": "mot:dia_khong,dia_kiep,hoa_ky,hoa_tinh",
+      "mac_dinh": 12660,
+      "trung_chau": 12660,
+      "toan_thu_gian_the": 12444
+    },
+    {
+      "q": "q1",
+      "ma": 60240,
+      "cung": "menh",
+      "sao": "dia_khong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 38916,
+      "trung_chau": 39288,
+      "toan_thu_gian_the": 39036
+    },
+    {
+      "q": "q1",
+      "ma": 60250,
+      "cung": "tat_ach",
+      "sao": "hoa_ky",
+      "khi": "",
+      "mac_dinh": 41328,
+      "trung_chau": 41328,
+      "toan_thu_gian_the": 41328
+    },
+    {
+      "q": "q1",
+      "ma": 60265,
+      "cung": "phu_the",
+      "sao": "thien_ma",
+      "khi": "menh.chi:thin,tuat,suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khong:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 24072,
+      "trung_chau": 24240,
+      "toan_thu_gian_the": 24072
+    },
+    {
+      "q": "q1",
+      "ma": 60266,
+      "cung": "quan_loc",
+      "sao": "hoa_loc",
+      "khi": "hoimot:hoa_quyen,hoa_khoa",
+      "mac_dinh": 26544,
+      "trung_chau": 21168,
+      "toan_thu_gian_the": 22560
+    },
+    {
+      "q": "q2",
+      "ma": 3,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "it2:thien_phu,ta_phu,huu_bat,van_xuong,van_khuc,thai_duong,thai_am,loc_ton,hoa_loc,thien_ma",
+      "mac_dinh": 35856,
+      "trung_chau": 35856,
+      "toan_thu_gian_the": 35856
+    },
+    {
+      "q": "q2",
+      "ma": 7,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27888,
+      "trung_chau": 28896,
+      "toan_thu_gian_the": 28752
+    },
+    {
+      "q": "q2",
+      "ma": 8,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 20064,
+      "trung_chau": 20064,
+      "toan_thu_gian_the": 20064
+    },
+    {
+      "q": "q2",
+      "ma": 10,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "gioi:M it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 10758,
+      "trung_chau": 10758,
+      "toan_thu_gian_the": 10758
+    },
+    {
+      "q": "q2",
+      "ma": 13,
+      "cung": "menh",
+      "sao": "tu_vi",
+      "khi": "gioi:M co:that_sat it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 1755,
+      "trung_chau": 1755,
+      "toan_thu_gian_the": 1755
+    },
+    {
+      "q": "q2",
+      "ma": 17,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "hoimot:cu_mon,kinh_duong,hoa_tinh,da_la,hoa_ky chi:ti,suu,hoi",
+      "mac_dinh": 10944,
+      "trung_chau": 10944,
+      "toan_thu_gian_the": 10944
+    },
+    {
+      "q": "q2",
+      "ma": 20,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "gioi:M co:hoa_ky chi:suu,mui",
+      "mac_dinh": 426,
+      "trung_chau": 426,
+      "toan_thu_gian_the": 426
+    },
+    {
+      "q": "q2",
+      "ma": 21,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21204,
+      "trung_chau": 21024,
+      "toan_thu_gian_the": 21204
+    },
+    {
+      "q": "q2",
+      "ma": 27,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "chi:ty,suu,tuat,hoi mot:hoa_loc,hoa_quyen",
+      "mac_dinh": 4176,
+      "trung_chau": 4176,
+      "toan_thu_gian_the": 4176
+    },
+    {
+      "q": "q2",
+      "ma": 28,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "chi:ty,suu,tuat,hoi khong:hoa_loc,hoa_quyen",
+      "mac_dinh": 12816,
+      "trung_chau": 12816,
+      "toan_thu_gian_the": 12816
+    },
+    {
+      "q": "q2",
+      "ma": 30,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "co:hoa_ky",
+      "mac_dinh": 6888,
+      "trung_chau": 6888,
+      "toan_thu_gian_the": 7752
+    },
+    {
+      "q": "q2",
+      "ma": 32,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F chi:ty,suu,tuat,hoi hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky,dia_kiep",
+      "mac_dinh": 7692,
+      "trung_chau": 7692,
+      "toan_thu_gian_the": 7746
+    },
+    {
+      "q": "q2",
+      "ma": 33,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:M hoimot:hoa_quyen,hoa_loc hoimot:thien_khoi,van_xuong,ta_phu,huu_bat",
+      "mac_dinh": 8880,
+      "trung_chau": 8880,
+      "toan_thu_gian_the": 8880
+    },
+    {
+      "q": "q2",
+      "ma": 34,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:M chi:suu,mui khonghoi:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 528,
+      "trung_chau": 528,
+      "toan_thu_gian_the": 528
+    },
+    {
+      "q": "q2",
+      "ma": 35,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:M chi:ty,suu,tuat,hoi hoimot:hoa_ky",
+      "mac_dinh": 2592,
+      "trung_chau": 2592,
+      "toan_thu_gian_the": 3168
+    },
+    {
+      "q": "q2",
+      "ma": 36,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 20052,
+      "trung_chau": 20376,
+      "toan_thu_gian_the": 20052
+    },
+    {
+      "q": "q2",
+      "ma": 37,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "gioi:F chi:ty,suu,tuat,hoi it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 4707,
+      "trung_chau": 4707,
+      "toan_thu_gian_the": 4860
+    },
+    {
+      "q": "q2",
+      "ma": 44,
+      "cung": "menh",
+      "sao": "vu_khuc",
+      "khi": "hoimot:liem_trinh,pha_quan it2:kinh_duong,hoa_ky,dia_khong,dia_kiep",
+      "mac_dinh": 17136,
+      "trung_chau": 17136,
+      "toan_thu_gian_the": 17136
+    },
+    {
+      "q": "q2",
+      "ma": 46,
+      "cung": "menh",
+      "sao": "vu_khuc",
+      "khi": "gioi:M co:hoa_quyen hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 3024,
+      "trung_chau": 3024,
+      "toan_thu_gian_the": 3024
+    },
+    {
+      "q": "q2",
+      "ma": 47,
+      "cung": "menh",
+      "sao": "vu_khuc",
+      "khi": "gioi:M hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 20376,
+      "trung_chau": 20376,
+      "toan_thu_gian_the": 20376
+    },
+    {
+      "q": "q2",
+      "ma": 54,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 22980,
+      "trung_chau": 22980,
+      "toan_thu_gian_the": 22512
+    },
+    {
+      "q": "q2",
+      "ma": 55,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21288,
+      "trung_chau": 21108,
+      "toan_thu_gian_the": 21288
+    },
+    {
+      "q": "q2",
+      "ma": 58,
+      "cung": "menh",
+      "sao": "thien_dong",
+      "khi": "gioi:M mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 14220,
+      "trung_chau": 13962,
+      "toan_thu_gian_the": 15120
+    },
+    {
+      "q": "q2",
+      "ma": 65,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "hoimot:thien_phu,thien_tuong hoimot:ta_phu,huu_bat mot:hoa_khoa,hoa_quyen,loc_ton",
+      "mac_dinh": 2676,
+      "trung_chau": 2844,
+      "toan_thu_gian_the": 2748
+    },
+    {
+      "q": "q2",
+      "ma": 74,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 22710,
+      "trung_chau": 22710,
+      "toan_thu_gian_the": 22710
+    },
+    {
+      "q": "q2",
+      "ma": 75,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:F it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17670,
+      "trung_chau": 18534,
+      "toan_thu_gian_the": 18318
+    },
+    {
+      "q": "q2",
+      "ma": 76,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:F co:hoa_loc chi:than",
+      "mac_dinh": 288,
+      "trung_chau": 288,
+      "toan_thu_gian_the": 288
+    },
+    {
+      "q": "q2",
+      "ma": 79,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:M chi:ti,hoi hoimot:tham_lang,pha_quan,kinh_duong,hoa_tinh,hoa_ky",
+      "mac_dinh": 3600,
+      "trung_chau": 3600,
+      "toan_thu_gian_the": 3600
+    },
+    {
+      "q": "q2",
+      "ma": 80,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:M chi:ti,hoi it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 1737,
+      "trung_chau": 1737,
+      "toan_thu_gian_the": 1737
+    },
+    {
+      "q": "q2",
+      "ma": 81,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa khonghoi:that_sat,pha_quan,kinh_duong,da_la,hoa_tinh,linh_tinh",
+      "mac_dinh": 702,
+      "trung_chau": 702,
+      "toan_thu_gian_the": 702
+    },
+    {
+      "q": "q2",
+      "ma": 84,
+      "cung": "menh",
+      "sao": "thien_phu",
+      "khi": "hoimot:tu_vi,van_xuong,van_khuc,ta_phu,huu_bat,loc_ton,thien_khoi,thien_viet,hoa_quyen,hoa_loc",
+      "mac_dinh": 42720,
+      "trung_chau": 42720,
+      "toan_thu_gian_the": 42720
+    },
+    {
+      "q": "q2",
+      "ma": 90,
+      "cung": "menh",
+      "sao": "thien_phu",
+      "khi": "gioi:M hoimot:hoa_quyen,hoa_loc hoimot:thien_khoi,van_xuong,ta_phu,huu_bat",
+      "mac_dinh": 3744,
+      "trung_chau": 3744,
+      "toan_thu_gian_the": 3744
+    },
+    {
+      "q": "q2",
+      "ma": 97,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "chi:mao,thin,ti,ngo mot:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 5784,
+      "trung_chau": 4512,
+      "toan_thu_gian_the": 4800
+    },
+    {
+      "q": "q2",
+      "ma": 98,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "chi:mao,thin,ti,ngo khong:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 6888,
+      "trung_chau": 8160,
+      "toan_thu_gian_the": 7872
+    },
+    {
+      "q": "q2",
+      "ma": 105,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "gioi:M co:hoa_quyen chi:ty,suu,dan,dau,tuat,hoi",
+      "mac_dinh": 2016,
+      "trung_chau": 2016,
+      "toan_thu_gian_the": 2016
+    },
+    {
+      "q": "q2",
+      "ma": 109,
+      "cung": "menh",
+      "sao": "thai_am",
+      "khi": "gioi:F chi:mao,thin,ti,ngo it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 3450,
+      "trung_chau": 3450,
+      "toan_thu_gian_the": 3489
+    },
+    {
+      "q": "q2",
+      "ma": 113,
+      "cung": "menh",
+      "sao": "tham_lang",
+      "khi": "chi:ti,hoi hoimot:kinh_duong,da_la,hoa_ky",
+      "mac_dinh": 5328,
+      "trung_chau": 5328,
+      "toan_thu_gian_the": 5328
+    },
+    {
+      "q": "q2",
+      "ma": 130,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "chi:ty,ngo hoimot:hoa_loc,hoa_khoa,hoa_quyen",
+      "mac_dinh": 4896,
+      "trung_chau": 5184,
+      "toan_thu_gian_the": 4608
+    },
+    {
+      "q": "q2",
+      "ma": 131,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "chi:ty,ngo it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 4038,
+      "trung_chau": 4038,
+      "toan_thu_gian_the": 4038
+    },
+    {
+      "q": "q2",
+      "ma": 133,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "gioi:M chi:ty,ngo hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 2448,
+      "trung_chau": 2592,
+      "toan_thu_gian_the": 2304
+    },
+    {
+      "q": "q2",
+      "ma": 134,
+      "cung": "menh",
+      "sao": "cu_mon",
+      "khi": "gioi:M hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky chi:ty,suu,dan,mao,thin,ti,ngo,than,dau,tuat,hoi",
+      "mac_dinh": 18066,
+      "trung_chau": 18066,
+      "toan_thu_gian_the": 17871
+    },
+    {
+      "q": "q2",
+      "ma": 153,
+      "cung": "menh",
+      "sao": "thien_luong",
+      "khi": "gioi:F chi:than hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 1530,
+      "trung_chau": 1530,
+      "toan_thu_gian_the": 1530
+    },
+    {
+      "q": "q2",
+      "ma": 167,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "gioi:F hoimot:hoa_quyen,hoa_loc chi:ty,suu,dan,mao,thin,ti,ngo,mui,than,dau,tuat",
+      "mac_dinh": 10440,
+      "trung_chau": 10440,
+      "toan_thu_gian_the": 10440
+    },
+    {
+      "q": "q2",
+      "ma": 169,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "gioi:M chi:dan,than,ty,ngo it2:thien_khoi,thien_viet,ta_phu,huu_bat,van_xuong,hoa_khoa,hoa_loc",
+      "mac_dinh": 4236,
+      "trung_chau": 4380,
+      "toan_thu_gian_the": 4290
+    },
+    {
+      "q": "q2",
+      "ma": 181,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "gioi:F chi:mao,dau it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 1989,
+      "trung_chau": 1989,
+      "toan_thu_gian_the": 1989
+    },
+    {
+      "q": "q2",
+      "ma": 184,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "gioi:M mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6780,
+      "trung_chau": 6456,
+      "toan_thu_gian_the": 6630
+    },
+    {
+      "q": "q2",
+      "ma": 185,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "gioi:M chi:mao,dau it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 1989,
+      "trung_chau": 1989,
+      "toan_thu_gian_the": 1989
+    },
+    {
+      "q": "q2",
+      "ma": 193,
+      "cung": "menh",
+      "sao": "van_xuong",
+      "khi": "gioi:F co:liem_trinh hoimot:kinh_duong,hoa_tinh,hoa_ky",
+      "mac_dinh": 1233,
+      "trung_chau": 1233,
+      "toan_thu_gian_the": 1233
+    },
+    {
+      "q": "q2",
+      "ma": 195,
+      "cung": "menh",
+      "sao": "van_khuc",
+      "khi": "don it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 13920,
+      "trung_chau": 13920,
+      "toan_thu_gian_the": 13914
+    },
+    {
+      "q": "q2",
+      "ma": 199,
+      "cung": "menh",
+      "sao": "van_khuc",
+      "khi": "gioi:M hoimot:hoa_tinh,hoa_ky",
+      "mac_dinh": 9306,
+      "trung_chau": 9306,
+      "toan_thu_gian_the": 9324
+    },
+    {
+      "q": "q2",
+      "ma": 202,
+      "cung": "menh",
+      "sao": "ta_phu",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,hoa_ky",
+      "mac_dinh": 17526,
+      "trung_chau": 17526,
+      "toan_thu_gian_the": 17556
+    },
+    {
+      "q": "q2",
+      "ma": 208,
+      "cung": "menh",
+      "sao": "huu_bat",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,hoa_ky",
+      "mac_dinh": 18246,
+      "trung_chau": 18246,
+      "toan_thu_gian_the": 18258
+    },
+    {
+      "q": "q2",
+      "ma": 209,
+      "cung": "menh",
+      "sao": "huu_bat",
+      "khi": "khonghoi:hoa_tinh,hoa_ky,kinh_duong,da_la hoimot:van_xuong,van_khuc,thien_khoi,thien_viet,ta_phu,loc_ton",
+      "mac_dinh": 9426,
+      "trung_chau": 9426,
+      "toan_thu_gian_the": 9402
+    },
+    {
+      "q": "q2",
+      "ma": 218,
+      "cung": "menh",
+      "sao": "thien_khoi",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 43200,
+      "trung_chau": 43200,
+      "toan_thu_gian_the": 43200
+    },
+    {
+      "q": "q2",
+      "ma": 219,
+      "cung": "menh",
+      "sao": "thien_khoi",
+      "khi": "hoimot:hoa_ky,dia_khong,dia_kiep",
+      "mac_dinh": 27900,
+      "trung_chau": 27900,
+      "toan_thu_gian_the": 27816
+    },
+    {
+      "q": "q2",
+      "ma": 221,
+      "cung": "menh",
+      "sao": "thien_viet",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 43200,
+      "trung_chau": 43200,
+      "toan_thu_gian_the": 43200
+    },
+    {
+      "q": "q2",
+      "ma": 222,
+      "cung": "menh",
+      "sao": "thien_viet",
+      "khi": "hoimot:hoa_ky,dia_khong,dia_kiep",
+      "mac_dinh": 28584,
+      "trung_chau": 28584,
+      "toan_thu_gian_the": 28668
+    },
+    {
+      "q": "q2",
+      "ma": 236,
+      "cung": "menh",
+      "sao": "kinh_duong",
+      "khi": "gioi:F hoimot:hoa_tinh,thien_co,cu_mon,hoa_ky",
+      "mac_dinh": 16104,
+      "trung_chau": 16104,
+      "toan_thu_gian_the": 16200
+    },
+    {
+      "q": "q2",
+      "ma": 239,
+      "cung": "menh",
+      "sao": "da_la",
+      "khi": "gioi:M hoi:thai_duong,thai_am hoimot:hoa_ky",
+      "mac_dinh": 1968,
+      "trung_chau": 1968,
+      "toan_thu_gian_the": 2328
+    },
+    {
+      "q": "q2",
+      "ma": 240,
+      "cung": "menh",
+      "sao": "da_la",
+      "khi": "gioi:F hoi:thai_duong,thai_am hoimot:hoa_ky",
+      "mac_dinh": 1968,
+      "trung_chau": 1968,
+      "toan_thu_gian_the": 2328
+    },
+    {
+      "q": "q2",
+      "ma": 265,
+      "cung": "menh",
+      "sao": "dia_khong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 38916,
+      "trung_chau": 39288,
+      "toan_thu_gian_the": 39036
+    },
+    {
+      "q": "q2",
+      "ma": 267,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "hoimot:hoa_khoa,hoa_quyen",
+      "mac_dinh": 29184,
+      "trung_chau": 22800,
+      "toan_thu_gian_the": 24432
+    },
+    {
+      "q": "q2",
+      "ma": 268,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "gioi:F it2:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_quyen,hoa_khoa",
+      "mac_dinh": 18792,
+      "trung_chau": 18552,
+      "toan_thu_gian_the": 18552
+    },
+    {
+      "q": "q2",
+      "ma": 269,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "gioi:M",
+      "mac_dinh": 22896,
+      "trung_chau": 22896,
+      "toan_thu_gian_the": 22896
+    },
+    {
+      "q": "q2",
+      "ma": 270,
+      "cung": "menh",
+      "sao": "hoa_loc",
+      "khi": "co:thien_dong hoi:thai_duong",
+      "mac_dinh": 0,
+      "trung_chau": 0,
+      "toan_thu_gian_the": 0
+    },
+    {
+      "q": "q2",
+      "ma": 271,
+      "cung": "han",
+      "sao": "tu_vi",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 498888,
+      "trung_chau": 498888,
+      "toan_thu_gian_the": 498888
+    },
+    {
+      "q": "q2",
+      "ma": 273,
+      "cung": "han",
+      "sao": "thien_co",
+      "khi": "hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 396768,
+      "trung_chau": 351072,
+      "toan_thu_gian_the": 408960
+    },
+    {
+      "q": "q2",
+      "ma": 277,
+      "cung": "han",
+      "sao": "thai_duong",
+      "khi": "chi:ty,suu,tuat,hoi hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 174348,
+      "trung_chau": 174348,
+      "toan_thu_gian_the": 176532
+    },
+    {
+      "q": "q2",
+      "ma": 279,
+      "cung": "han",
+      "sao": "vu_khuc",
+      "khi": "co:hoa_quyen",
+      "mac_dinh": 69120,
+      "trung_chau": 69120,
+      "toan_thu_gian_the": 69120
+    },
+    {
+      "q": "q2",
+      "ma": 280,
+      "cung": "han",
+      "sao": "vu_khuc",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 444792,
+      "trung_chau": 444792,
+      "toan_thu_gian_the": 444792
+    },
+    {
+      "q": "q2",
+      "ma": 282,
+      "cung": "han",
+      "sao": "thien_dong",
+      "khi": "chi:ngo,suu,mui hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 96732,
+      "trung_chau": 96732,
+      "toan_thu_gian_the": 96732
+    },
+    {
+      "q": "q2",
+      "ma": 283,
+      "cung": "han",
+      "sao": "liem_trinh",
+      "khi": "chi:ty,suu,dan,mao,thin,ti,ngo,mui,than,dau,tuat hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 455844,
+      "trung_chau": 455844,
+      "toan_thu_gian_the": 455844
+    },
+    {
+      "q": "q2",
+      "ma": 284,
+      "cung": "han",
+      "sao": "liem_trinh",
+      "khi": "hoi:thien_hinh hoimot:hoa_ky,kinh_duong",
+      "mac_dinh": 93636,
+      "trung_chau": 93636,
+      "toan_thu_gian_the": 93636
+    },
+    {
+      "q": "q2",
+      "ma": 286,
+      "cung": "han",
+      "sao": "thien_phu",
+      "khi": "hoimot:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 239232,
+      "trung_chau": 250560,
+      "toan_thu_gian_the": 250560
+    },
+    {
+      "q": "q2",
+      "ma": 293,
+      "cung": "han",
+      "sao": "tham_lang",
+      "khi": "gioi:F khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 9402,
+      "trung_chau": 9402,
+      "toan_thu_gian_the": 9402
+    },
+    {
+      "q": "q2",
+      "ma": 294,
+      "cung": "han",
+      "sao": "cu_mon",
+      "khi": "co:hoa_quyen",
+      "mac_dinh": 77760,
+      "trung_chau": 77760,
+      "toan_thu_gian_the": 77760
+    },
+    {
+      "q": "q2",
+      "ma": 300,
+      "cung": "han",
+      "sao": "thien_luong",
+      "khi": "hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 514944,
+      "trung_chau": 514080,
+      "toan_thu_gian_the": 514944
+    },
+    {
+      "q": "q2",
+      "ma": 304,
+      "cung": "han",
+      "sao": "that_sat",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 450360,
+      "trung_chau": 450360,
+      "toan_thu_gian_the": 450360
+    },
+    {
+      "q": "q2",
+      "ma": 307,
+      "cung": "han",
+      "sao": "pha_quan",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 267552,
+      "trung_chau": 267552,
+      "toan_thu_gian_the": 267552
+    },
+    {
+      "q": "q2",
+      "ma": 308,
+      "cung": "han",
+      "sao": "pha_quan",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 450360,
+      "trung_chau": 450360,
+      "toan_thu_gian_the": 450360
+    },
+    {
+      "q": "q2",
+      "ma": 310,
+      "cung": "han",
+      "sao": "van_xuong",
+      "khi": "chi:dan,ngo,tuat it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 81960,
+      "trung_chau": 81960,
+      "toan_thu_gian_the": 81960
+    },
+    {
+      "q": "q2",
+      "ma": 317,
+      "cung": "han",
+      "sao": "huu_bat",
+      "khi": "it2:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 272526,
+      "trung_chau": 272526,
+      "toan_thu_gian_the": 272550
+    },
+    {
+      "q": "q2",
+      "ma": 319,
+      "cung": "han",
+      "sao": "loc_ton",
+      "khi": "hoimot:hoa_khoa,hoa_quyen hoimot:ta_phu,huu_bat",
+      "mac_dinh": 147156,
+      "trung_chau": 123540,
+      "toan_thu_gian_the": 138828
+    },
+    {
+      "q": "q2",
+      "ma": 325,
+      "cung": "han",
+      "sao": "kinh_duong",
+      "khi": "chi:ty,ngo,mao,dau hoimot:da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 205308,
+      "trung_chau": 205308,
+      "toan_thu_gian_the": 205212
+    },
+    {
+      "q": "q2",
+      "ma": 327,
+      "cung": "han",
+      "sao": "da_la",
+      "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 20064,
+      "trung_chau": 17256,
+      "toan_thu_gian_the": 19488
+    },
+    {
+      "q": "q2",
+      "ma": 331,
+      "cung": "han",
+      "sao": "linh_tinh",
+      "khi": "khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 9480,
+      "trung_chau": 8346,
+      "toan_thu_gian_the": 9126
+    },
+    {
+      "q": "q2",
+      "ma": 336,
+      "cung": "han",
+      "sao": "hoa_loc",
+      "khi": "",
+      "mac_dinh": 518400,
+      "trung_chau": 518400,
+      "toan_thu_gian_the": 518400
+    },
+    {
+      "q": "q2",
+      "ma": 337,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "hoimot:hoa_khoa,hoa_loc",
+      "mac_dinh": 23472,
+      "trung_chau": 29280,
+      "toan_thu_gian_the": 24672
+    },
+    {
+      "q": "q2",
+      "ma": 338,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "hoimot:cu_mon,vu_khuc",
+      "mac_dinh": 26784,
+      "trung_chau": 26784,
+      "toan_thu_gian_the": 26784
+    },
+    {
+      "q": "q2",
+      "ma": 339,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "gioi:M hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21384,
+      "trung_chau": 21384,
+      "toan_thu_gian_the": 21384
+    },
+    {
+      "q": "q2",
+      "ma": 340,
+      "cung": "menh",
+      "sao": "hoa_quyen",
+      "khi": "gioi:F hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21384,
+      "trung_chau": 21384,
+      "toan_thu_gian_the": 21384
+    },
+    {
+      "q": "q2",
+      "ma": 341,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:hoa_quyen,hoa_loc",
+      "mac_dinh": 20532,
+      "trung_chau": 20760,
+      "toan_thu_gian_the": 17724
+    },
+    {
+      "q": "q2",
+      "ma": 342,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:thien_khoi,thien_viet",
+      "mac_dinh": 20520,
+      "trung_chau": 20376,
+      "toan_thu_gian_the": 20376
+    },
+    {
+      "q": "q2",
+      "ma": 343,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 37074,
+      "trung_chau": 35472,
+      "toan_thu_gian_the": 37014
+    },
+    {
+      "q": "q2",
+      "ma": 344,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:M",
+      "mac_dinh": 21528,
+      "trung_chau": 21600,
+      "toan_thu_gian_the": 21528
+    },
+    {
+      "q": "q2",
+      "ma": 345,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:F",
+      "mac_dinh": 21528,
+      "trung_chau": 21600,
+      "toan_thu_gian_the": 21528
+    },
+    {
+      "q": "q2",
+      "ma": 346,
+      "cung": "menh",
+      "sao": "hoa_khoa",
+      "khi": "gioi:F hoimot:hoa_quyen,hoa_loc",
+      "mac_dinh": 10266,
+      "trung_chau": 10380,
+      "toan_thu_gian_the": 8862
+    },
+    {
+      "q": "q2",
+      "ma": 347,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "ky:xau",
+      "mac_dinh": 41184,
+      "trung_chau": 41184,
+      "toan_thu_gian_the": 39600
+    },
+    {
+      "q": "q2",
+      "ma": 348,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "ky:tot",
+      "mac_dinh": 3744,
+      "trung_chau": 3744,
+      "toan_thu_gian_the": 5472
+    },
+    {
+      "q": "q2",
+      "ma": 349,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "gioi:M ky:xau hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+      "mac_dinh": 17628,
+      "trung_chau": 17628,
+      "toan_thu_gian_the": 16962
+    },
+    {
+      "q": "q2",
+      "ma": 350,
+      "cung": "menh",
+      "sao": "hoa_ky",
+      "khi": "gioi:F ky:xau hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19800,
+      "trung_chau": 19620,
+      "toan_thu_gian_the": 19008
+    },
+    {
+      "q": "q2",
+      "ma": 351,
+      "cung": "han",
+      "sao": "hoa_quyen",
+      "khi": "",
+      "mac_dinh": 518400,
+      "trung_chau": 518400,
+      "toan_thu_gian_the": 518400
+    },
+    {
+      "q": "q2",
+      "ma": 352,
+      "cung": "han",
+      "sao": "hoa_quyen",
+      "khi": "hoimot:vu_khuc,tham_lang",
+      "mac_dinh": 207360,
+      "trung_chau": 207360,
+      "toan_thu_gian_the": 207360
+    },
+    {
+      "q": "q2",
+      "ma": 353,
+      "cung": "han",
+      "sao": "hoa_khoa",
+      "khi": "hoimot:van_xuong",
+      "mac_dinh": 224640,
+      "trung_chau": 224640,
+      "toan_thu_gian_the": 224640
+    },
+    {
+      "q": "q2",
+      "ma": 354,
+      "cung": "han",
+      "sao": "hoa_ky",
+      "khi": "ky:tot",
+      "mac_dinh": 41472,
+      "trung_chau": 41472,
+      "toan_thu_gian_the": 60768
+    },
+    {
+      "q": "q2",
+      "ma": 355,
+      "cung": "han",
+      "sao": "hoa_ky",
+      "khi": "ky:xau",
+      "mac_dinh": 476928,
+      "trung_chau": 476928,
+      "toan_thu_gian_the": 457632
+    },
+    {
+      "q": "q2",
+      "ma": 360,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "chi:suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 7056,
+      "trung_chau": 7056,
+      "toan_thu_gian_the": 7056
+    },
+    {
+      "q": "q2",
+      "ma": 361,
+      "cung": "menh",
+      "sao": "thien_phu",
+      "khi": "chi:suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6720,
+      "trung_chau": 6720,
+      "toan_thu_gian_the": 6720
+    },
+    {
+      "q": "q2",
+      "ma": 363,
+      "cung": "menh",
+      "sao": "thien_tuong",
+      "khi": "chi:suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6912,
+      "trung_chau": 6912,
+      "toan_thu_gian_the": 6912
+    },
+    {
+      "q": "q2",
+      "ma": 364,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "chi:thin,tuat hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5616,
+      "trung_chau": 5976,
+      "toan_thu_gian_the": 5904
+    },
+    {
+      "q": "q2",
+      "ma": 365,
+      "cung": "menh",
+      "sao": "that_sat",
+      "khi": "chi:suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 7056,
+      "trung_chau": 7056,
+      "toan_thu_gian_the": 7056
+    },
+    {
+      "q": "q2",
+      "ma": 367,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "chi:hoi hoimot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 3570,
+      "trung_chau": 3570,
+      "toan_thu_gian_the": 3570
+    },
+    {
+      "q": "q2",
+      "ma": 368,
+      "cung": "menh",
+      "sao": "thai_duong",
+      "khi": "chi:suu,mui hoimot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 7488,
+      "trung_chau": 7488,
+      "toan_thu_gian_the": 7488
+    },
+    {
+      "q": "q3",
+      "ma": 10029,
+      "cung": "huynh_de",
+      "sao": "thien_dong",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 21900,
+      "trung_chau": 21900,
+      "toan_thu_gian_the": 19692
+    },
+    {
+      "q": "q3",
+      "ma": 10043,
+      "cung": "huynh_de",
+      "sao": "thai_am",
+      "khi": "mot:hoa_khoa,hoa_quyen",
+      "mac_dinh": 17880,
+      "trung_chau": 13188,
+      "toan_thu_gian_the": 13908
+    },
+    {
+      "q": "q3",
+      "ma": 10094,
+      "cung": "huynh_de",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17172,
+      "trung_chau": 17760,
+      "toan_thu_gian_the": 17568
+    },
+    {
+      "q": "q3",
+      "ma": 10095,
+      "cung": "huynh_de",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24024,
+      "trung_chau": 24696,
+      "toan_thu_gian_the": 24408
+    },
+    {
+      "q": "q3",
+      "ma": 10098,
+      "cung": "huynh_de",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5460,
+      "trung_chau": 5544,
+      "toan_thu_gian_the": 5496
+    },
+    {
+      "q": "q3",
+      "ma": 10110,
+      "cung": "phu_the",
+      "sao": "tu_vi",
+      "khi": "co:tham_lang mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5088,
+      "trung_chau": 5088,
+      "toan_thu_gian_the": 5088
+    },
+    {
+      "q": "q3",
+      "ma": 10121,
+      "cung": "phu_the",
+      "sao": "vu_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 26928,
+      "trung_chau": 27504,
+      "toan_thu_gian_the": 27504
+    },
+    {
+      "q": "q3",
+      "ma": 10140,
+      "cung": "phu_the",
+      "sao": "thai_am",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 22134,
+      "trung_chau": 22134,
+      "toan_thu_gian_the": 24126
+    },
+    {
+      "q": "q3",
+      "ma": 10178,
+      "cung": "phu_the",
+      "sao": "van_khuc",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 13968,
+      "trung_chau": 13968,
+      "toan_thu_gian_the": 13932
+    },
+    {
+      "q": "q3",
+      "ma": 10189,
+      "cung": "phu_the",
+      "sao": "kinh_duong",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 8040,
+      "trung_chau": 8040,
+      "toan_thu_gian_the": 8040
+    },
+    {
+      "q": "q3",
+      "ma": 10190,
+      "cung": "phu_the",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 14496,
+      "trung_chau": 14976,
+      "toan_thu_gian_the": 14784
+    },
+    {
+      "q": "q3",
+      "ma": 10209,
+      "cung": "phu_the",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5208,
+      "trung_chau": 5292,
+      "toan_thu_gian_the": 5238
+    },
+    {
+      "q": "q3",
+      "ma": 10210,
+      "cung": "phu_the",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 7176,
+      "trung_chau": 7260,
+      "toan_thu_gian_the": 7206
+    },
+    {
+      "q": "q3",
+      "ma": 10216,
+      "cung": "phu_the",
+      "sao": "thien_ma",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24702,
+      "trung_chau": 24960,
+      "toan_thu_gian_the": 24702
+    },
+    {
+      "q": "q3",
+      "ma": 10223,
+      "cung": "tu_tuc",
+      "sao": "tu_vi",
+      "khi": "co:thien_phu mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4416,
+      "trung_chau": 4704,
+      "toan_thu_gian_the": 4416
+    },
+    {
+      "q": "q3",
+      "ma": 10249,
+      "cung": "tu_tuc",
+      "sao": "thien_dong",
+      "khi": "co:thien_luong chi:dan mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 2880,
+      "trung_chau": 2880,
+      "toan_thu_gian_the": 3168
+    },
+    {
+      "q": "q3",
+      "ma": 10277,
+      "cung": "tu_tuc",
+      "sao": "tham_lang",
+      "khi": "co:liem_trinh mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4824,
+      "trung_chau": 4824,
+      "toan_thu_gian_the": 4824
+    },
+    {
+      "q": "q3",
+      "ma": 10283,
+      "cung": "tu_tuc",
+      "sao": "cu_mon",
+      "khi": "co:thien_co mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5016,
+      "trung_chau": 5016,
+      "toan_thu_gian_the": 5016
+    },
+    {
+      "q": "q3",
+      "ma": 10296,
+      "cung": "tu_tuc",
+      "sao": "that_sat",
+      "khi": "co:tu_vi mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4224,
+      "trung_chau": 4224,
+      "toan_thu_gian_the": 4224
+    },
+    {
+      "q": "q3",
+      "ma": 10308,
+      "cung": "tu_tuc",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25860,
+      "trung_chau": 23772,
+      "toan_thu_gian_the": 26064
+    },
+    {
+      "q": "q3",
+      "ma": 10311,
+      "cung": "tu_tuc",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27132,
+      "trung_chau": 27432,
+      "toan_thu_gian_the": 27324
+    },
+    {
+      "q": "q3",
+      "ma": 10317,
+      "cung": "tu_tuc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 18384,
+      "trung_chau": 19152,
+      "toan_thu_gian_the": 18864
+    },
+    {
+      "q": "q3",
+      "ma": 10321,
+      "cung": "tu_tuc",
+      "sao": "kinh_duong",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 8280,
+      "trung_chau": 8280,
+      "toan_thu_gian_the": 8280
+    },
+    {
+      "q": "q3",
+      "ma": 10322,
+      "cung": "tu_tuc",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 14496,
+      "trung_chau": 14976,
+      "toan_thu_gian_the": 14784
+    },
+    {
+      "q": "q3",
+      "ma": 10323,
+      "cung": "tu_tuc",
+      "sao": "kinh_duong",
+      "khi": "mot:hoa_ky",
+      "mac_dinh": 4032,
+      "trung_chau": 4032,
+      "toan_thu_gian_the": 3888
+    },
+    {
+      "q": "q3",
+      "ma": 10324,
+      "cung": "tu_tuc",
+      "sao": "da_la",
+      "khi": "mot:hoa_ky",
+      "mac_dinh": 3312,
+      "trung_chau": 3312,
+      "toan_thu_gian_the": 3312
+    },
+    {
+      "q": "q3",
+      "ma": 10325,
+      "cung": "tu_tuc",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24468,
+      "trung_chau": 24810,
+      "toan_thu_gian_the": 24666
+    },
+    {
+      "q": "q3",
+      "ma": 10328,
+      "cung": "tu_tuc",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6600,
+      "trung_chau": 6660,
+      "toan_thu_gian_the": 6612
+    },
+    {
+      "q": "q3",
+      "ma": 10337,
+      "cung": "tai_bach",
+      "sao": "tu_vi",
+      "khi": "co:that_sat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4512,
+      "trung_chau": 4512,
+      "toan_thu_gian_the": 4512
+    },
+    {
+      "q": "q3",
+      "ma": 10349,
+      "cung": "tai_bach",
+      "sao": "vu_khuc",
+      "khi": "mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 16584,
+      "trung_chau": 16512,
+      "toan_thu_gian_the": 16848
+    },
+    {
+      "q": "q3",
+      "ma": 10350,
+      "cung": "tai_bach",
+      "sao": "vu_khuc",
+      "khi": "khong:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 16056,
+      "trung_chau": 15636,
+      "toan_thu_gian_the": 15636
+    },
+    {
+      "q": "q3",
+      "ma": 10371,
+      "cung": "tai_bach",
+      "sao": "thien_phu",
+      "khi": "co:liem_trinh mot:hoa_quyen,hoa_loc",
+      "mac_dinh": 576,
+      "trung_chau": 576,
+      "toan_thu_gian_the": 576
+    },
+    {
+      "q": "q3",
+      "ma": 10372,
+      "cung": "tai_bach",
+      "sao": "thien_phu",
+      "khi": "co:vu_khuc mot:hoa_quyen,hoa_loc",
+      "mac_dinh": 1440,
+      "trung_chau": 1440,
+      "toan_thu_gian_the": 1440
+    },
+    {
+      "q": "q3",
+      "ma": 10398,
+      "cung": "tai_bach",
+      "sao": "thien_tuong",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 19458,
+      "trung_chau": 19458,
+      "toan_thu_gian_the": 19458
+    },
+    {
+      "q": "q3",
+      "ma": 10407,
+      "cung": "tai_bach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 28728,
+      "trung_chau": 28944,
+      "toan_thu_gian_the": 28848
+    },
+    {
+      "q": "q3",
+      "ma": 10411,
+      "cung": "tai_bach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 32196,
+      "trung_chau": 32364,
+      "toan_thu_gian_the": 32280
+    },
+    {
+      "q": "q3",
+      "ma": 10412,
+      "cung": "tai_bach",
+      "sao": "van_khuc",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 13824,
+      "trung_chau": 13824,
+      "toan_thu_gian_the": 13800
+    },
+    {
+      "q": "q3",
+      "ma": 10415,
+      "cung": "tai_bach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 28728,
+      "trung_chau": 27456,
+      "toan_thu_gian_the": 27360
+    },
+    {
+      "q": "q3",
+      "ma": 10416,
+      "cung": "tai_bach",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 32856,
+      "trung_chau": 31500,
+      "toan_thu_gian_the": 32940
+    },
+    {
+      "q": "q3",
+      "ma": 10417,
+      "cung": "tai_bach",
+      "sao": "ta_phu",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 18324,
+      "trung_chau": 18324,
+      "toan_thu_gian_the": 18300
+    },
+    {
+      "q": "q3",
+      "ma": 10418,
+      "cung": "tai_bach",
+      "sao": "huu_bat",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 22266,
+      "trung_chau": 22266,
+      "toan_thu_gian_the": 22254
+    },
+    {
+      "q": "q3",
+      "ma": 10420,
+      "cung": "tai_bach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19044,
+      "trung_chau": 19716,
+      "toan_thu_gian_the": 19536
+    },
+    {
+      "q": "q3",
+      "ma": 10421,
+      "cung": "tai_bach",
+      "sao": "loc_ton",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 16356,
+      "trung_chau": 16356,
+      "toan_thu_gian_the": 16260
+    },
+    {
+      "q": "q3",
+      "ma": 10429,
+      "cung": "tai_bach",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21564,
+      "trung_chau": 21888,
+      "toan_thu_gian_the": 21744
+    },
+    {
+      "q": "q3",
+      "ma": 10446,
+      "cung": "tat_ach",
+      "sao": "thai_duong",
+      "khi": "co:thai_am mot:hoa_ky,kinh_duong,da_la",
+      "mac_dinh": 3132,
+      "trung_chau": 3132,
+      "toan_thu_gian_the": 3564
+    },
+    {
+      "q": "q3",
+      "ma": 10459,
+      "cung": "tat_ach",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 2784,
+      "trung_chau": 2784,
+      "toan_thu_gian_the": 2784
+    },
+    {
+      "q": "q3",
+      "ma": 10470,
+      "cung": "tat_ach",
+      "sao": "thai_am",
+      "khi": "co:thai_duong mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4848,
+      "trung_chau": 4848,
+      "toan_thu_gian_the": 4848
+    },
+    {
+      "q": "q3",
+      "ma": 10478,
+      "cung": "tat_ach",
+      "sao": "cu_mon",
+      "khi": "mot:hoa_ky",
+      "mac_dinh": 6540,
+      "trung_chau": 6540,
+      "toan_thu_gian_the": 5820
+    },
+    {
+      "q": "q3",
+      "ma": 10493,
+      "cung": "tat_ach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27384,
+      "trung_chau": 27672,
+      "toan_thu_gian_the": 27468
+    },
+    {
+      "q": "q3",
+      "ma": 10495,
+      "cung": "tat_ach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25692,
+      "trung_chau": 25992,
+      "toan_thu_gian_the": 25776
+    },
+    {
+      "q": "q3",
+      "ma": 10498,
+      "cung": "tat_ach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27048,
+      "trung_chau": 25560,
+      "toan_thu_gian_the": 25356
+    },
+    {
+      "q": "q3",
+      "ma": 10503,
+      "cung": "tat_ach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19044,
+      "trung_chau": 19548,
+      "toan_thu_gian_the": 19428
+    },
+    {
+      "q": "q3",
+      "ma": 10507,
+      "cung": "tat_ach",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17448,
+      "trung_chau": 18048,
+      "toan_thu_gian_the": 17856
+    },
+    {
+      "q": "q3",
+      "ma": 10573,
+      "cung": "thien_di",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25452,
+      "trung_chau": 25788,
+      "toan_thu_gian_the": 25572
+    },
+    {
+      "q": "q3",
+      "ma": 10582,
+      "cung": "thien_di",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17520,
+      "trung_chau": 18012,
+      "toan_thu_gian_the": 17904
+    },
+    {
+      "q": "q3",
+      "ma": 10584,
+      "cung": "thien_di",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24480,
+      "trung_chau": 24960,
+      "toan_thu_gian_the": 24768
+    },
+    {
+      "q": "q3",
+      "ma": 10587,
+      "cung": "thien_di",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 22608,
+      "trung_chau": 23016,
+      "toan_thu_gian_the": 22776
+    },
+    {
+      "q": "q3",
+      "ma": 10589,
+      "cung": "thien_di",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24666,
+      "trung_chau": 24996,
+      "toan_thu_gian_the": 24852
+    },
+    {
+      "q": "q3",
+      "ma": 10600,
+      "cung": "no_boc",
+      "sao": "thien_co",
+      "khi": "co:cu_mon mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 5124,
+      "trung_chau": 5124,
+      "toan_thu_gian_the": 5124
+    },
+    {
+      "q": "q3",
+      "ma": 10667,
+      "cung": "no_boc",
+      "sao": "ta_phu",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 21504,
+      "trung_chau": 21504,
+      "toan_thu_gian_the": 21522
+    },
+    {
+      "q": "q3",
+      "ma": 10669,
+      "cung": "no_boc",
+      "sao": "huu_bat",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 21108,
+      "trung_chau": 21108,
+      "toan_thu_gian_the": 21138
+    },
+    {
+      "q": "q3",
+      "ma": 10671,
+      "cung": "no_boc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19524,
+      "trung_chau": 19932,
+      "toan_thu_gian_the": 19740
+    },
+    {
+      "q": "q3",
+      "ma": 10672,
+      "cung": "no_boc",
+      "sao": "loc_ton",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,hoa_ky",
+      "mac_dinh": 10800,
+      "trung_chau": 10800,
+      "toan_thu_gian_the": 10800
+    },
+    {
+      "q": "q3",
+      "ma": 10676,
+      "cung": "no_boc",
+      "sao": "da_la",
+      "khi": "chi:thin,tuat,suu,mui mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 14592,
+      "trung_chau": 15072,
+      "toan_thu_gian_the": 14880
+    },
+    {
+      "q": "q3",
+      "ma": 10678,
+      "cung": "no_boc",
+      "sao": "hoa_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6762,
+      "trung_chau": 6816,
+      "toan_thu_gian_the": 6768
+    },
+    {
+      "q": "q3",
+      "ma": 10680,
+      "cung": "no_boc",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 6600,
+      "trung_chau": 6684,
+      "toan_thu_gian_the": 6612
+    },
+    {
+      "q": "q3",
+      "ma": 10681,
+      "cung": "no_boc",
+      "sao": "linh_tinh",
+      "khi": "mot:dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 5196,
+      "trung_chau": 5196,
+      "toan_thu_gian_the": 5226
+    },
+    {
+      "q": "q3",
+      "ma": 10694,
+      "cung": "quan_loc",
+      "sao": "thai_duong",
+      "khi": "co:thai_am mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 1812,
+      "trung_chau": 1752,
+      "toan_thu_gian_the": 1752
+    },
+    {
+      "q": "q3",
+      "ma": 10696,
+      "cung": "quan_loc",
+      "sao": "vu_khuc",
+      "khi": "mot:hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 15132,
+      "trung_chau": 15168,
+      "toan_thu_gian_the": 15420
+    },
+    {
+      "q": "q3",
+      "ma": 10701,
+      "cung": "quan_loc",
+      "sao": "vu_khuc",
+      "khi": "mot:da_la,linh_tinh,dia_kiep,hoa_ky",
+      "mac_dinh": 15636,
+      "trung_chau": 15636,
+      "toan_thu_gian_the": 15636
+    },
+    {
+      "q": "q3",
+      "ma": 10704,
+      "cung": "quan_loc",
+      "sao": "thien_dong",
+      "khi": "mot:van_xuong,van_khuc,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 19920,
+      "trung_chau": 18864,
+      "toan_thu_gian_the": 22284
+    },
+    {
+      "q": "q3",
+      "ma": 10748,
+      "cung": "quan_loc",
+      "sao": "pha_quan",
+      "khi": "co:vu_khuc mot:hoa_quyen,hoa_loc,van_xuong,van_khuc",
+      "mac_dinh": 3360,
+      "trung_chau": 3360,
+      "toan_thu_gian_the": 3360
+    },
+    {
+      "q": "q3",
+      "ma": 10752,
+      "cung": "quan_loc",
+      "sao": "van_xuong",
+      "khi": "co:thai_duong mot:hoa_khoa,hoa_quyen,hoa_loc",
+      "mac_dinh": 1560,
+      "trung_chau": 1776,
+      "toan_thu_gian_the": 1536
+    },
+    {
+      "q": "q3",
+      "ma": 10760,
+      "cung": "quan_loc",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27132,
+      "trung_chau": 25872,
+      "toan_thu_gian_the": 25692
+    },
+    {
+      "q": "q3",
+      "ma": 10765,
+      "cung": "quan_loc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 18504,
+      "trung_chau": 18996,
+      "toan_thu_gian_the": 18804
+    },
+    {
+      "q": "q3",
+      "ma": 10767,
+      "cung": "quan_loc",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 15936,
+      "trung_chau": 16656,
+      "toan_thu_gian_the": 16416
+    },
+    {
+      "q": "q3",
+      "ma": 10770,
+      "cung": "quan_loc",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24432,
+      "trung_chau": 24912,
+      "toan_thu_gian_the": 24624
+    },
+    {
+      "q": "q3",
+      "ma": 10776,
+      "cung": "quan_loc",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 23400,
+      "trung_chau": 23676,
+      "toan_thu_gian_the": 23514
+    },
+    {
+      "q": "q3",
+      "ma": 10788,
+      "cung": "dien_trach",
+      "sao": "thai_duong",
+      "khi": "co:thai_am mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4848,
+      "trung_chau": 4848,
+      "toan_thu_gian_the": 4848
+    },
+    {
+      "q": "q3",
+      "ma": 10805,
+      "cung": "dien_trach",
+      "sao": "thien_dong",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,hoa_ky",
+      "mac_dinh": 19134,
+      "trung_chau": 19134,
+      "toan_thu_gian_the": 17058
+    },
+    {
+      "q": "q3",
+      "ma": 10817,
+      "cung": "dien_trach",
+      "sao": "thai_am",
+      "khi": "toi:thai_am mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 8874,
+      "trung_chau": 8874,
+      "toan_thu_gian_the": 9846
+    },
+    {
+      "q": "q3",
+      "ma": 10820,
+      "cung": "dien_trach",
+      "sao": "thai_am",
+      "khi": "mot:ta_phu,huu_bat,hoa_quyen,hoa_loc,loc_ton",
+      "mac_dinh": 18816,
+      "trung_chau": 18816,
+      "toan_thu_gian_the": 18816
+    },
+    {
+      "q": "q3",
+      "ma": 10842,
+      "cung": "dien_trach",
+      "sao": "van_xuong",
+      "khi": "mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27420,
+      "trung_chau": 27696,
+      "toan_thu_gian_the": 27492
+    },
+    {
+      "q": "q3",
+      "ma": 10845,
+      "cung": "dien_trach",
+      "sao": "van_khuc",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25092,
+      "trung_chau": 25416,
+      "toan_thu_gian_the": 25176
+    },
+    {
+      "q": "q3",
+      "ma": 10849,
+      "cung": "dien_trach",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 27132,
+      "trung_chau": 25620,
+      "toan_thu_gian_the": 25416
+    },
+    {
+      "q": "q3",
+      "ma": 10851,
+      "cung": "dien_trach",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 18264,
+      "trung_chau": 18888,
+      "toan_thu_gian_the": 18648
+    },
+    {
+      "q": "q3",
+      "ma": 10856,
+      "cung": "dien_trach",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 23568,
+      "trung_chau": 24048,
+      "toan_thu_gian_the": 23760
+    },
+    {
+      "q": "q3",
+      "ma": 10859,
+      "cung": "dien_trach",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24480,
+      "trung_chau": 24810,
+      "toan_thu_gian_the": 24600
+    },
+    {
+      "q": "q3",
+      "ma": 10862,
+      "cung": "dien_trach",
+      "sao": "linh_tinh",
+      "khi": "chi:dan,ngo,tuat mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 7932,
+      "trung_chau": 7950,
+      "toan_thu_gian_the": 7938
+    },
+    {
+      "q": "q3",
+      "ma": 10878,
+      "cung": "phuc_duc",
+      "sao": "thai_duong",
+      "khi": "gioi:F mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 13260,
+      "trung_chau": 14496,
+      "toan_thu_gian_the": 13260
+    },
+    {
+      "q": "q3",
+      "ma": 10879,
+      "cung": "phuc_duc",
+      "sao": "thai_duong",
+      "khi": "gioi:F mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 10833,
+      "trung_chau": 10833,
+      "toan_thu_gian_the": 11037
+    },
+    {
+      "q": "q3",
+      "ma": 10901,
+      "cung": "phuc_duc",
+      "sao": "thien_phu",
+      "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep,hoa_ky",
+      "mac_dinh": 19266,
+      "trung_chau": 19266,
+      "toan_thu_gian_the": 19266
+    },
+    {
+      "q": "q3",
+      "ma": 10931,
+      "cung": "phuc_duc",
+      "sao": "van_xuong",
+      "khi": "chi:ti,dau,suu,hoi,mao,mui mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 14256,
+      "trung_chau": 14388,
+      "toan_thu_gian_the": 14268
+    },
+    {
+      "q": "q3",
+      "ma": 10933,
+      "cung": "phuc_duc",
+      "sao": "ta_phu",
+      "khi": "mot:huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 28716,
+      "trung_chau": 27468,
+      "toan_thu_gian_the": 27252
+    },
+    {
+      "q": "q3",
+      "ma": 10937,
+      "cung": "phuc_duc",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 32940,
+      "trung_chau": 31644,
+      "toan_thu_gian_the": 33000
+    },
+    {
+      "q": "q3",
+      "ma": 10940,
+      "cung": "phuc_duc",
+      "sao": "loc_ton",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 18792,
+      "trung_chau": 19272,
+      "toan_thu_gian_the": 18984
+    },
+    {
+      "q": "q3",
+      "ma": 10946,
+      "cung": "phuc_duc",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 15588,
+      "trung_chau": 16188,
+      "toan_thu_gian_the": 15876
+    },
+    {
+      "q": "q3",
+      "ma": 10951,
+      "cung": "phuc_duc",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 22728,
+      "trung_chau": 23448,
+      "toan_thu_gian_the": 23208
+    },
+    {
+      "q": "q3",
+      "ma": 10953,
+      "cung": "phuc_duc",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 21636,
+      "trung_chau": 21966,
+      "toan_thu_gian_the": 21798
+    },
+    {
+      "q": "q3",
+      "ma": 10955,
+      "cung": "phuc_duc",
+      "sao": "linh_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25128,
+      "trung_chau": 25458,
+      "toan_thu_gian_the": 25284
+    },
+    {
+      "q": "q3",
+      "ma": 11021,
+      "cung": "phu_mau",
+      "sao": "that_sat",
+      "khi": "co:tu_vi mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 4464,
+      "trung_chau": 4464,
+      "toan_thu_gian_the": 4464
+    },
+    {
+      "q": "q3",
+      "ma": 11027,
+      "cung": "phu_mau",
+      "sao": "van_xuong",
+      "khi": "chi:ti,dau,suu,hoi,mao,mui mot:ta_phu,huu_bat,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17916,
+      "trung_chau": 17976,
+      "toan_thu_gian_the": 17976
+    },
+    {
+      "q": "q3",
+      "ma": 11036,
+      "cung": "phu_mau",
+      "sao": "huu_bat",
+      "khi": "mot:ta_phu,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 25956,
+      "trung_chau": 23916,
+      "toan_thu_gian_the": 26160
+    },
+    {
+      "q": "q3",
+      "ma": 11043,
+      "cung": "phu_mau",
+      "sao": "kinh_duong",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17208,
+      "trung_chau": 17784,
+      "toan_thu_gian_the": 17784
+    },
+    {
+      "q": "q3",
+      "ma": 11047,
+      "cung": "phu_mau",
+      "sao": "da_la",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 24600,
+      "trung_chau": 25176,
+      "toan_thu_gian_the": 24984
+    },
+    {
+      "q": "q3",
+      "ma": 11049,
+      "cung": "phu_mau",
+      "sao": "hoa_tinh",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 22044,
+      "trung_chau": 22338,
+      "toan_thu_gian_the": 22182
+    },
+    {
+      "q": "q3",
+      "ma": 11053,
+      "cung": "phu_mau",
+      "sao": "thien_khoi",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17652,
+      "trung_chau": 18252,
+      "toan_thu_gian_the": 18252
+    },
+    {
+      "q": "q3",
+      "ma": 11054,
+      "cung": "phu_mau",
+      "sao": "thien_viet",
+      "khi": "mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "mac_dinh": 17928,
+      "trung_chau": 18480,
+      "toan_thu_gian_the": 18240
+    }
+  ],
+  "sang_school_tested_count": 138,
+  "sang_school_diffs_count": 122,
+  "sang_60260_in_diffs": true,
+  "sang_60260_counts_toi_any": {
+    "toan_thu": 6312,
+    "": 11352,
+    "trung_chau": 6936,
+    "tan_bien": 11352
+  },
+  "sang_school_diffs_top20": [
+    {
+      "q": "q3",
+      "ma": 10030,
+      "cung": "huynh_de",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh",
+      "trang": 127,
+      "counts": {
+        "toan_thu": 4896,
+        "": 28800,
+        "trung_chau": 21312,
+        "tan_bien": 28800
+      },
+      "delta_md_vs_tt": 23904,
+      "delta_tc_vs_tt": 16416,
+      "delta_tb_vs_tt": 23904
+    },
+    {
+      "q": "q3",
+      "ma": 10620,
+      "cung": "no_boc",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh",
+      "trang": 139,
+      "counts": {
+        "toan_thu": 4896,
+        "": 28800,
+        "trung_chau": 21312,
+        "tan_bien": 28800
+      },
+      "delta_md_vs_tt": 23904,
+      "delta_tc_vs_tt": 16416,
+      "delta_tb_vs_tt": 23904
+    },
+    {
+      "q": "q3",
+      "ma": 10707,
+      "cung": "quan_loc",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh",
+      "trang": 140,
+      "counts": {
+        "toan_thu": 4896,
+        "": 28800,
+        "trung_chau": 21312,
+        "tan_bien": 28800
+      },
+      "delta_md_vs_tt": 23904,
+      "delta_tc_vs_tt": 16416,
+      "delta_tb_vs_tt": 23904
+    },
+    {
+      "q": "q3",
+      "ma": 10713,
+      "cung": "quan_loc",
+      "sao": "thien_phu",
+      "khi": "sang:thien_phu",
+      "trang": 140,
+      "counts": {
+        "toan_thu": 43200,
+        "": 31680,
+        "trung_chau": 29952,
+        "tan_bien": 31680
+      },
+      "delta_md_vs_tt": -11520,
+      "delta_tc_vs_tt": -13248,
+      "delta_tb_vs_tt": -11520
+    },
+    {
+      "q": "q3",
+      "ma": 10219,
+      "cung": "tu_tuc",
+      "sao": "tu_vi",
+      "khi": "sang:tu_vi",
+      "trang": 131,
+      "counts": {
+        "toan_thu": 41184,
+        "": 31104,
+        "trung_chau": 30816,
+        "tan_bien": 31104
+      },
+      "delta_md_vs_tt": -10080,
+      "delta_tc_vs_tt": -10368,
+      "delta_tb_vs_tt": -10080
+    },
+    {
+      "q": "q3",
+      "ma": 10006,
+      "cung": "huynh_de",
+      "sao": "thien_co",
+      "khi": "sang:thien_co",
+      "trang": 127,
+      "counts": {
+        "toan_thu": 21888,
+        "": 36864,
+        "trung_chau": 26208,
+        "tan_bien": 36864
+      },
+      "delta_md_vs_tt": 14976,
+      "delta_tc_vs_tt": 4320,
+      "delta_tb_vs_tt": 14976
+    },
+    {
+      "q": "q3",
+      "ma": 10226,
+      "cung": "tu_tuc",
+      "sao": "thien_co",
+      "khi": "sang:thien_co",
+      "trang": 131,
+      "counts": {
+        "toan_thu": 21888,
+        "": 36864,
+        "trung_chau": 26208,
+        "tan_bien": 36864
+      },
+      "delta_md_vs_tt": 14976,
+      "delta_tc_vs_tt": 4320,
+      "delta_tb_vs_tt": 14976
+    },
+    {
+      "q": "q3",
+      "ma": 10596,
+      "cung": "no_boc",
+      "sao": "thien_co",
+      "khi": "sang:thien_co",
+      "trang": 138,
+      "counts": {
+        "toan_thu": 21888,
+        "": 36864,
+        "trung_chau": 26208,
+        "tan_bien": 36864
+      },
+      "delta_md_vs_tt": 14976,
+      "delta_tc_vs_tt": 4320,
+      "delta_tb_vs_tt": 14976
+    },
+    {
+      "q": "q3",
+      "ma": 10687,
+      "cung": "quan_loc",
+      "sao": "thien_co",
+      "khi": "sang:thien_co",
+      "trang": 140,
+      "counts": {
+        "toan_thu": 21888,
+        "": 36864,
+        "trung_chau": 26208,
+        "tan_bien": 36864
+      },
+      "delta_md_vs_tt": 14976,
+      "delta_tc_vs_tt": 4320,
+      "delta_tb_vs_tt": 14976
+    },
+    {
+      "q": "q3",
+      "ma": 10962,
+      "cung": "phu_mau",
+      "sao": "thien_co",
+      "khi": "sang:thien_co",
+      "trang": 146,
+      "counts": {
+        "toan_thu": 21888,
+        "": 36864,
+        "trung_chau": 26208,
+        "tan_bien": 36864
+      },
+      "delta_md_vs_tt": 14976,
+      "delta_tc_vs_tt": 4320,
+      "delta_tb_vs_tt": 14976
+    },
+    {
+      "q": "q3",
+      "ma": 10051,
+      "cung": "huynh_de",
+      "sao": "cu_mon",
+      "khi": "toi:cu_mon",
+      "trang": 128,
+      "counts": {
+        "toan_thu": 4608,
+        "": 18144,
+        "trung_chau": 9504,
+        "tan_bien": 18144
+      },
+      "delta_md_vs_tt": 13536,
+      "delta_tc_vs_tt": 4896,
+      "delta_tb_vs_tt": 13536
+    },
+    {
+      "q": "q3",
+      "ma": 10731,
+      "cung": "quan_loc",
+      "sao": "cu_mon",
+      "khi": "toi:cu_mon",
+      "trang": 141,
+      "counts": {
+        "toan_thu": 4608,
+        "": 18144,
+        "trung_chau": 9504,
+        "tan_bien": 18144
+      },
+      "delta_md_vs_tt": 13536,
+      "delta_tc_vs_tt": 4896,
+      "delta_tb_vs_tt": 13536
+    },
+    {
+      "q": "q3",
+      "ma": 10828,
+      "cung": "dien_trach",
+      "sao": "cu_mon",
+      "khi": "toi:cu_mon",
+      "trang": 143,
+      "counts": {
+        "toan_thu": 4608,
+        "": 18144,
+        "trung_chau": 9504,
+        "tan_bien": 18144
+      },
+      "delta_md_vs_tt": 13536,
+      "delta_tc_vs_tt": 4896,
+      "delta_tb_vs_tt": 13536
+    },
+    {
+      "q": "q3",
+      "ma": 11002,
+      "cung": "phu_mau",
+      "sao": "cu_mon",
+      "khi": "toi:cu_mon",
+      "trang": 147,
+      "counts": {
+        "toan_thu": 4608,
+        "": 18144,
+        "trung_chau": 9504,
+        "tan_bien": 18144
+      },
+      "delta_md_vs_tt": 13536,
+      "delta_tc_vs_tt": 4896,
+      "delta_tb_vs_tt": 13536
+    },
+    {
+      "q": "q3",
+      "ma": 10459,
+      "cung": "tat_ach",
+      "sao": "liem_trinh",
+      "khi": "sang:liem_trinh mot:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet,loc_ton,hoa_loc,hoa_quyen,hoa_khoa",
+      "trang": 135,
+      "counts": {
+        "toan_thu": 2784,
+        "": 14184,
+        "trung_chau": 9672,
+        "tan_bien": 14184
+      },
+      "delta_md_vs_tt": 11400,
+      "delta_tc_vs_tt": 6888,
+      "delta_tb_vs_tt": 11400
+    },
+    {
+      "q": "q1",
+      "ma": 60160,
+      "cung": "menh",
+      "sao": "pha_quan",
+      "khi": "toi:pha_quan",
+      "trang": 19,
+      "counts": {
+        "toan_thu": 7200,
+        "": 21024,
+        "trung_chau": 10944,
+        "tan_bien": 21024
+      },
+      "delta_md_vs_tt": 13824,
+      "delta_tc_vs_tt": 3744,
+      "delta_tb_vs_tt": 13824
+    },
+    {
+      "q": "q1",
+      "ma": 60176,
+      "cung": "dien_trach",
+      "sao": "pha_quan",
+      "khi": "toi:pha_quan",
+      "trang": 19,
+      "counts": {
+        "toan_thu": 7200,
+        "": 21024,
+        "trung_chau": 10944,
+        "tan_bien": 21024
+      },
+      "delta_md_vs_tt": 13824,
+      "delta_tc_vs_tt": 3744,
+      "delta_tb_vs_tt": 13824
+    },
+    {
+      "q": "q3",
+      "ma": 10401,
+      "cung": "tai_bach",
+      "sao": "pha_quan",
+      "khi": "toi:pha_quan",
+      "trang": 134,
+      "counts": {
+        "toan_thu": 7200,
+        "": 21024,
+        "trung_chau": 10944,
+        "tan_bien": 21024
+      },
+      "delta_md_vs_tt": 13824,
+      "delta_tc_vs_tt": 3744,
+      "delta_tb_vs_tt": 13824
+    },
+    {
+      "q": "q3",
+      "ma": 10656,
+      "cung": "no_boc",
+      "sao": "pha_quan",
+      "khi": "toi:pha_quan",
+      "trang": 139,
+      "counts": {
+        "toan_thu": 7200,
+        "": 21024,
+        "trung_chau": 10944,
+        "tan_bien": 21024
+      },
+      "delta_md_vs_tt": 13824,
+      "delta_tc_vs_tt": 3744,
+      "delta_tb_vs_tt": 13824
+    },
+    {
+      "q": "q1",
+      "ma": 60152,
+      "cung": "quan_loc",
+      "sao": "that_sat",
+      "khi": "sang:that_sat",
+      "trang": 18,
+      "counts": {
+        "toan_thu": 36000,
+        "": 29376,
+        "trung_chau": 28800,
+        "tan_bien": 29376
+      },
+      "delta_md_vs_tt": -6624,
+      "delta_tc_vs_tt": -7200,
+      "delta_tb_vs_tt": -6624
+    }
+  ],
+  "toi_wildcard_note": "toi:* được biên dịch thành toi_any (>=1 sao chính tối) — khớp ý nghĩa Đợt 67; trên seed=20261231 (300 lá), câu #60260 không gặp thế >=2 sao tối nên kiểm chứng lệch hành vi cũ ==1 được tách riêng ở new_findings.q1_60260_toi_wildcard_bug.",
+  "hoa_and_sang_overlap": [
+    60047,
+    60087,
+    10459,
+    10817
+  ],
+  "hygiene": {
+    "q1_page_jumps": [
+      {
+        "from_ma": 60001,
+        "from_trang": 9,
+        "to_ma": 60002,
+        "to_trang": 8
+      },
+      {
+        "from_ma": 60024,
+        "from_trang": 10,
+        "to_ma": 60025,
+        "to_trang": 9
+      },
+      {
+        "from_ma": 60027,
+        "from_trang": 10,
+        "to_ma": 60028,
+        "to_trang": 9
+      },
+      {
+        "from_ma": 60040,
+        "from_trang": 11,
+        "to_ma": 60041,
+        "to_trang": 10
+      },
+      {
+        "from_ma": 60043,
+        "from_trang": 11,
+        "to_ma": 60044,
+        "to_trang": 10
+      },
+      {
+        "from_ma": 60058,
+        "from_trang": 51,
+        "to_ma": 60059,
+        "to_trang": 12
+      },
+      {
+        "from_ma": 60081,
+        "from_trang": 14,
+        "to_ma": 60082,
+        "to_trang": 13
+      },
+      {
+        "from_ma": 60103,
+        "from_trang": 25,
+        "to_ma": 60104,
+        "to_trang": 15
+      },
+      {
+        "from_ma": 60135,
+        "from_trang": 18,
+        "to_ma": 60136,
+        "to_trang": 17
+      },
+      {
+        "from_ma": 60138,
+        "from_trang": 20,
+        "to_ma": 60139,
+        "to_trang": 17
+      },
+      {
+        "from_ma": 60144,
+        "from_trang": 19,
+        "to_ma": 60145,
+        "to_trang": 18
+      },
+      {
+        "from_ma": 60150,
+        "from_trang": 19,
+        "to_ma": 60151,
+        "to_trang": 18
+      },
+      {
+        "from_ma": 60174,
+        "from_trang": 19,
+        "to_ma": 60175,
+        "to_trang": 5
+      },
+      {
+        "from_ma": 60182,
+        "from_trang": 21,
+        "to_ma": 60183,
+        "to_trang": 20
+      },
+      {
+        "from_ma": 60243,
+        "from_trang": 28,
+        "to_ma": 60244,
+        "to_trang": 5
+      },
+      {
+        "from_ma": 60253,
+        "from_trang": 29,
+        "to_ma": 60254,
+        "to_trang": 28
+      },
+      {
+        "from_ma": 60266,
+        "from_trang": 122,
+        "to_ma": 60267,
+        "to_trang": 56
+      },
+      {
+        "from_ma": 60273,
+        "from_trang": 59,
+        "to_ma": 60274,
+        "to_trang": 56
+      }
+    ],
+    "q2_page_jumps": [
+      {
+        "from_ma": 255,
+        "from_trang": 119,
+        "to_ma": 256,
+        "to_trang": 118
+      },
+      {
+        "from_ma": 270,
+        "from_trang": 122,
+        "to_ma": 271,
+        "to_trang": 89
+      },
+      {
+        "from_ma": 328,
+        "from_trang": 119,
+        "to_ma": 329,
+        "to_trang": 118
+      },
+      {
+        "from_ma": 350,
+        "from_trang": 125,
+        "to_ma": 351,
+        "to_trang": 123
+      },
+      {
+        "from_ma": 355,
+        "from_trang": 125,
+        "to_ma": 356,
+        "to_trang": 102
+      },
+      {
+        "from_ma": 357,
+        "from_trang": 102,
+        "to_ma": 358,
+        "to_trang": 96
+      },
+      {
+        "from_ma": 359,
+        "from_trang": 111,
+        "to_ma": 360,
+        "to_trang": 96
+      },
+      {
+        "from_ma": 365,
+        "from_trang": 106,
+        "to_ma": 366,
+        "to_trang": 93
+      },
+      {
+        "from_ma": 370,
+        "from_trang": 93,
+        "to_ma": 371,
+        "to_trang": 88
+      },
+      {
+        "from_ma": 392,
+        "from_trang": 93,
+        "to_ma": 393,
+        "to_trang": 92
+      }
+    ],
+    "q3_page_jumps": [],
+    "q1_dups": [
+      {
+        "cung": "menh",
+        "sao": "tham_lang",
+        "khi": "",
+        "mas": [
+          60094,
+          60104
+        ]
+      },
+      {
+        "cung": "menh",
+        "sao": "cu_mon",
+        "khi": "",
+        "mas": [
+          60113,
+          60116
+        ]
+      },
+      {
+        "cung": "menh",
+        "sao": "that_sat",
+        "khi": "",
+        "mas": [
+          60144,
+          60145,
+          60151
+        ]
+      },
+      {
+        "cung": "menh",
+        "sao": "van_xuong",
+        "khi": "",
+        "mas": [
+          60179,
+          60180
+        ]
+      },
+      {
+        "cung": "tat_ach",
+        "sao": "da_la",
+        "khi": "",
+        "mas": [
+          60233,
+          60249
+        ]
+      },
+      {
+        "cung": "menh",
+        "sao": "thien_rieu",
+        "khi": "",
+        "mas": [
+          60255,
+          60258
+        ]
+      }
+    ],
+    "q2_dups": [
+      {
+        "loai": "menh",
+        "sao": "thien_phu",
+        "khi": "gioi:F",
+        "mas": [
+          88,
+          93
+        ]
+      },
+      {
+        "loai": "menh",
+        "sao": "tham_lang",
+        "khi": "chi:thin,tuat,suu,mui",
+        "mas": [
+          110,
+          114
+        ]
+      },
+      {
+        "loai": "menh",
+        "sao": "tham_lang",
+        "khi": "gioi:F chi:ti,hoi",
+        "mas": [
+          117,
+          122
+        ]
+      }
+    ],
+    "q3_dups": [
+      {
+        "cung": "phu_the",
+        "sao": "vu_khuc",
+        "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "mas": [
+          10122,
+          10125
+        ]
+      },
+      {
+        "cung": "tu_tuc",
+        "sao": "thai_am",
+        "khi": "sang:thai_am",
+        "mas": [
+          10266,
+          10271
+        ]
+      },
+      {
+        "cung": "tu_tuc",
+        "sao": "thai_am",
+        "khi": "toi:thai_am",
+        "mas": [
+          10267,
+          10272
+        ]
+      },
+      {
+        "cung": "tu_tuc",
+        "sao": "thien_tuong",
+        "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "mas": [
+          10286,
+          10289
+        ]
+      },
+      {
+        "cung": "tu_tuc",
+        "sao": "thien_luong",
+        "khi": "mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+        "mas": [
+          10291,
+          10294
+        ]
+      }
+    ]
+  },
+  "elapsed_sec": 39.03
+}
