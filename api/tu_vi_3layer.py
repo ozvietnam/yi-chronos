@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
@@ -132,15 +132,26 @@ CUC_NAME_TO_CANON = {
 async def render_from_birth(birth: BirthInput) -> dict:
     """Nhập ngày giờ sinh để tự an sao và trả về bản đọc 3 lớp."""
     # Re-use route handler có sẵn solar→lunar conversion (engine an_sao = source of truth)
-    from api.tu_vi_routes import tu_vi_cast
+    from api.tu_vi_routes import _validate_iso_datetime, tu_vi_cast
     from api.schemas import TuViCastRequest
 
+    birth_dt = (birth.birth_datetime_local or "").strip()
+    _validate_iso_datetime(birth_dt)
+    tz_name = (birth.timezone or "").strip()
+    try:
+        from zoneinfo import ZoneInfo
+
+        ZoneInfo(tz_name)
+    except Exception:
+        raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}.")
     cast = tu_vi_cast(TuViCastRequest(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone,
+        birth_datetime_local=birth_dt,
+        timezone=tz_name,
         gender=birth.gender,
         tu_hoa_phai=birth.tu_hoa_phai,
     ))
+    if not isinstance(cast, dict) or "la_so" not in cast:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc tham số không hợp lệ.")
     ls = cast["la_so"]
 
     # Map chi index → cung CHỨC NĂNG (Mệnh/Tài Bạch/...) từ la_so palaces
