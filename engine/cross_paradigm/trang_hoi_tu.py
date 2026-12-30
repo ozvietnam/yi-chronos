@@ -429,10 +429,10 @@ def build_trang_hoi_tu(
             "adr0042_extreme": adr0042_active,
             "adr0042_weak_zone": adr0042_weak_zone,
             "summary_vi": (
-                f"Trụ ngày {short['day_pillar']}, giờ {short['hour_pillar']}, phe mình "
+                f"Trụ ngày {short['day_pillar']}, giờ {short['hour_pillar']}, tỷ lệ lực nâng đỡ bản mệnh "
                 f"{pct if pct is not None else '?'}%"
                 + (f", hành điều tiết gợi ý: {dt_el}" if dt_el else "")
-                + (" (lưu ý ADR-0042 >= 80%)" if adr0042_active else (" (vùng yếu < 40%, đối chiếu song song theo ADR-0042)" if adr0042_weak_zone else ""))
+                + (" (lưu ý biên cực vượng >= 80%, giữ đối chiếu song song)" if adr0042_active else (" (vùng yếu < 40%, đối chiếu song song)" if adr0042_weak_zone else ""))
             ),
         }
 
@@ -620,7 +620,7 @@ def build_trang_hoi_tu(
             "nam_que_vi": nq.get("viet"),
             "nam_que_han": nq.get("han"),
             "nam_trong_the": nq.get("nam_trong_the"),
-            "summary_vi": f"Quẻ năm {as_of_dt.year}: {nq.get('viet') or '?'} ({nq.get('han') or '?'}), năm thứ {nq.get('nam_trong_the') or '?'} trong thế.",
+            "summary_vi": f"Quẻ năm {as_of_dt.year}: {nq.get('viet') or '?'}, năm thứ {nq.get('nam_trong_the') or '?'} trong thế.",
         }
 
     hc_sum = _run_school("hoang_cuc", _run_hoang_cuc, errors)
@@ -707,14 +707,34 @@ def build_trang_hoi_tu(
                 "climate_score": round(pt_phys_score, 1),
                 "bat_trach_group": pt_bt_group,
             }
-        citations_by_school["phong_thuy"] = _pull_citations("phong_thuy", {}, limit=1)
+        from engine.bat_tu.gieo_duyen import cung_phi as _cung_phi
+        from engine.phong_thuy.bat_trach import BITS_TO_QUAI, QUAI_BITS, du_nien_star
+
+        cp = _cung_phi(chuan_birth, gender_norm)
+        menh_quai = str(cp.get("cung") or cp.get("quai") or "")
+        cat_dirs: list[str] = []
+        if menh_quai in QUAI_BITS:
+            for d_quai in BITS_TO_QUAI.values():
+                dn = du_nien_star(menh_quai, d_quai)
+                if dn.get("ten") in ("Sinh Khí", "Thiên Y"):
+                    cat_dirs.append(f"{dn['ten']} {dn['phuong_vi']}")
+        pt_facts: dict[str, Any] = {}
+        if menh_quai:
+            pt_facts["cung_phi"] = menh_quai
+            pt_facts["east_west_group"] = "dong_tu" if menh_quai in ("Khảm", "Ly", "Chấn", "Tốn") else "tay_tu"
+        if bt_sum and bt_sum.get("dm_element"):
+            pt_facts["dm_element"] = bt_sum["dm_element"]
+        citations_by_school["phong_thuy"] = _pull_citations("phong_thuy", pt_facts, limit=1)
         top_dates = ", ".join(w["date"] for w in auspicious_windows if w.get("date"))
         return {
             "auspicious_count": len(auspicious_windows),
             "hoang_dao_rate": tn.get("hoang_dao_rate"),
             "duong_trach": dt_info,
+            "cung_phi": menh_quai or None,
+            "cat_directions": cat_dirs,
             "summary_vi": (
-                f"3 ngày thuận nhất trong 14 ngày tới: {top_dates or 'chưa đủ dữ liệu'}."
+                (f"Cung {menh_quai} ({', '.join(cat_dirs)}). " if menh_quai and cat_dirs else "")
+                + f"3 ngày thuận gần nhất: {top_dates or 'chưa đủ dữ liệu'}."
                 + (f" Dương Trạch khí hậu {pt_phys_score:.1f}/100 ({pt_bt_group or '?'})." if dt_info else "")
             ),
         }

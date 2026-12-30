@@ -255,15 +255,15 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
     if dm_low in _sinh and khi_hanh:
         if dm_low == "mộc":
             if luc_khi_tc == "phong":
-                cross = "Khí Phong (gió) năm nay đồng với Mộc Day Master — KHÍ THÔNG, dễ chịu. Nhưng cẩn trọng: PHONG cũng dễ thổi vào cổ vai gáy."
+                cross = "Khí Phong (gió) năm nay đồng hành với Nhật chủ Mộc — thuận nhịp vận động, vẫn nên giữ ấm vùng cổ vai gáy khi đổi gió."
             elif luc_khi_tc in ("hỏa", "thử"):
-                cross = "Khí Hỏa năm nay TIẾT khí Mộc của Anh — cần giảm suy nghĩ căng (đau nửa đầu trái) + tránh tranh luận."
+                cross = "Khí Hỏa năm nay tiết khí Nhật chủ Mộc — nên ưu tiên ngủ đủ, giảm căng thẳng trí óc và điều tiết nhịp trao đổi."
             elif luc_khi_tc == "thấp":
-                cross = "Khí Thấp năm nay làm Mộc Anh khắc Thổ NẶNG HƠN — Tỳ Vị dễ kém, đau khớp nặng nề."
+                cross = "Khí Thấp năm nay dễ làm nhịp Mộc–Thổ chênh lệch — nên ưu tiên ăn uống thanh nhẹ, giữ ấm bụng và vận động đều khớp."
             elif luc_khi_tc == "táo":
-                cross = "Khí Táo (Kim) năm nay KHẮC Mộc — cẩn trọng cổ vai gáy + nửa đầu trái + đau khớp gối tăng."
+                cross = "Khí Táo (Kim) năm nay thiên khắc hành Mộc — nên chú ý nghỉ ngơi vùng cổ vai gáy, giữ ẩm và giãn cơ nhẹ nhàng."
             elif luc_khi_tc == "hàn":
-                cross = "Khí Hàn năm nay sinh Mộc (Thủy → Mộc) — TỐT cho Anh. Nhưng máu chảy chậm có thể tăng nếu giữ ấm không kỹ."
+                cross = "Khí Hàn (Thủy) năm nay tương sinh cho Nhật chủ Mộc — nâng đỡ thể lực nền, vẫn nên giữ ấm đều tay chân."
         elif khi_hanh == dm_low:
             cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) đồng hành với Nhật chủ {dm_low.title()} — thuận dòng nhưng tránh quá vượng làm lệch cân bằng."
         elif _sinh[khi_hanh] == dm_low:

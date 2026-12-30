@@ -4479,7 +4479,7 @@
         "value": true
       },
       "primary_statement_vi": "Mười hai cung ký sinh là mô hình vòng lặp sinh trưởng khép kín từ khởi phát, đạt đỉnh đến thu liễm rồi tái sinh (không đoán thọ yểu hay y tế).",
-      "reversed_statement_vi": "Khi rơi vào pha tên gọi nhạy cảm (suy/bệnh/tuyệt), phải chuyển sang khung bảo dưỡng–tích lũy và ghi rõ khác biệt chiều thuận/nghịch can âm (đảo dấu 18,99% mọi lá ở TN8c); KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
+      "reversed_statement_vi": "Khi rơi vào pha tên gọi nhạy cảm (suy/bệnh/tuyệt), phải chuyển sang khung bảo dưỡng–tích lũy và ghi rõ khác biệt chiều thuận/nghịch can âm (đảo dấu trên 18,99% số lá); KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Chu kỳ quay thiên văn tuần hoàn không có điểm chấm dứt tuyệt đối, mỗi đáy sóng là đầu pha kế.",
       "replaces_legacy_atom_ids": [
         "legacy-rule-bt-02"
@@ -4637,7 +4637,7 @@
         "field": "internal_leak_detected",
         "value": true
       },
-      "primary_statement_vi": "Phép phân biệt Kiếp (từ ngoài tới) và Vong (từ trong mất) giúp định vị nguồn rủi ro rõ ràng; lưu ý đây là nhãn khái niệm, phải kèm tỷ lệ nền Thần sát (17/39 nhãn có mặt >= 30% lá ở TN1).",
+      "primary_statement_vi": "Phép phân biệt Kiếp (từ ngoài tới) và Vong (từ trong mất) giúp định vị nguồn rủi ro rõ ràng; lưu ý đây là nhãn khái niệm, phải kèm tỷ lệ nền Thần sát (17/39 nhãn có mặt >= 30% lá).",
       "reversed_statement_vi": "Nếu có dấu hiệu rò rỉ nội bộ thì việc đổ lỗi cho môi trường ngoài không giải quyết được gốc vấn đề; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Phân định ranh giới hệ thống (trong/ngoài) là điều kiện tiên quyết trước khi chọn giải pháp phản hồi.",
       "replaces_legacy_atom_ids": [
@@ -4796,7 +4796,7 @@
         "field": "tam_hinh_unbalanced_no_mediator",
         "value": true
       },
-      "primary_statement_vi": "Ma sát hình khắc khi cân đối lực và có điều tiết có thể tạo kỷ luật sắc bén; lưu ý *Trích Thiên Tủy* bỏ qua Hình/Hại (ảnh hưởng 72,87% lá ở TN8c) nên cần nêu rõ trường phái.",
+      "primary_statement_vi": "Ma sát hình khắc khi cân đối lực và có điều tiết có thể tạo kỷ luật sắc bén; lưu ý *Trích Thiên Tủy* bỏ qua Hình/Hại (ảnh hưởng 72,87% lá) nên cần nêu rõ trường phái.",
       "reversed_statement_vi": "Khi lực chênh lệch quá lớn và thiếu điểm tựa trung gian thì ma sát dễ biến thành đổ vỡ nội bộ; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Ba vector lực đối chéo chỉ tự khóa ổn định khi độ lớn tương đồng; lệch biên độ tạo mô-men phá vỡ.",
       "replaces_legacy_atom_ids": [
@@ -4849,7 +4849,7 @@
         "field": "dai_van_used_as_fatalism",
         "value": true
       },
-      "primary_statement_vi": "Đại vận chỉ là bối cảnh từng chặng giống trạm dừng chân, không phải bản án định danh cố định (lưu ý TN4c: hai cách đếm tuổi khởi vận chênh 1 năm trên 30,92% lá thật).",
+      "primary_statement_vi": "Đại vận chỉ là bối cảnh từng chặng giống trạm dừng chân, không phải bản án định danh cố định (lưu ý: hai cách đếm tuổi khởi vận chênh 1 năm trên 30,92% lá thật).",
       "reversed_statement_vi": "Tuyệt đối không dùng nhãn chu kỳ xấu để buông xuôi hay chu kỳ đẹp để bỏ qua dự phòng; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Các tham số thời gian biến thiên liên tục, nên đồng nhất bản thể với một lát cắt pha là sai phạm trù.",
       "replaces_legacy_atom_ids": [
@@ -5008,7 +5008,7 @@
         "field": "foundation_neglected",
         "value": true
       },
-      "primary_statement_vi": "Sách cổ coi khâu ủ mầm là gốc rễ trước khi vận hành; lưu ý kỹ thuật TN8a: `Thai Nguyên` chỉ là phép dịch cố định từ trụ tháng (0,0 bit thông tin mới, tỷ lệ `tn_quy_nhan` nền 29,82%).",
+      "primary_statement_vi": "Sách cổ coi khâu ủ mầm là gốc rễ trước khi vận hành; lưu ý: Thai Nguyên chỉ là phép dịch cố định từ trụ tháng (không bổ sung thông tin mới, tỷ lệ gặp quý nhân nền 29,82%).",
       "reversed_statement_vi": "Chỉ chăm ngày ra mắt mà bỏ quên chuẩn bị nền dễ gặp sự cố ngay khi chạy thật; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Chuỗi nhân quả theo thời gian truyền độ vững từ pha chuẩn bị sang pha triển khai.",
       "replaces_legacy_atom_ids": [
@@ -5221,8 +5221,8 @@
         "field": "birth_tz_1943_1975_south_or_shift_2h",
         "value": true
       },
-      "primary_statement_vi": "Hiển thị tỷ lệ nền cạnh mọi nhãn Bát Tự/Hà Lạc/ghép đôi (17/39 Thần sát >=30%, 28,96% cm_xung, 93,067% Hà Lạc có >=1 nhãn khen, 55,93% cặp ghép đôi thuận). Xem đây là kinh nghiệm cổ nhân có xác suất (ADR-0002, tôn trọng tác giả; TN11 N=100 bác bỏ tiên tri cứng AUROC >= 0,7313).",
-      "reversed_statement_vi": "Hồ sơ thuộc giai đoạn 1943–1975 miền Nam (UTC+8) hoặc nghi lệch giờ sinh >=2 tiếng (lật 49,0% Dụng thần, 17,7% nhãn ghép đôi): bắt buộc ép chuẩn múi giờ lịch sử và gắn nhãn độ bất định cao; KHÔNG tự ý đổi dụng thần đã tính của máy chủ (ADR-0042).",
+      "primary_statement_vi": "Hiển thị tỷ lệ nền cạnh mọi nhãn Bát Tự/Hà Lạc/ghép đôi (17/39 Thần sát >=30%, 28,96% cặp chi xung, 93,067% Hà Lạc có >=1 nhãn khen, 55,93% cặp ghép đôi thuận). Xem đây là kinh nghiệm cổ nhân mang tính xác suất, không phải lời tiên tri cứng.",
+      "reversed_statement_vi": "Hồ sơ thuộc giai đoạn 1943–1975 miền Nam (UTC+8) hoặc nghi lệch giờ sinh >=2 tiếng (lật 49,0% Dụng thần, 17,7% nhãn ghép đôi): bắt buộc ép chuẩn múi giờ lịch sử và gắn nhãn độ bất định cao; KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Độ chính xác đầu vào lịch pháp và tỷ lệ nền xác suất là điều kiện bắt buộc trước khi đọc đồng dạng phi tiên tri.",
       "replaces_legacy_atom_ids": [
         "legacy-battu-no-baserate-warning"
@@ -5275,7 +5275,7 @@
         "value": 80
       },
       "primary_statement_vi": "Lấy Nhật can làm bản thể (Năm là gốc, Tháng là đề cương khí lệnh, Ngày là hoa, Giờ là quả phụ tá) và đo độ cân bằng ngũ hành quanh trục Trung Hòa: khí lực hài hòa thì vận hành thông suốt, thái quá hay bất cập lệch hẳn về một phía đều sinh điểm nghẽn và ma sát.",
-      "reversed_statement_vi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách. Khi chạm biên cực vượng (>=80%), nêu song song hai nhà và KHÔNG tự ý đổi dụng thần đã tính của máy chủ (ADR-0042).",
+      "reversed_statement_vi": "Dù Nguyệt lệnh nắm đề cương nhưng không được xét máy móc một góc mà phải phối hợp toàn cục bốn trụ và đại vận; trong trường hợp khí thế thiên lệch cực độ hoàn toàn vô căn có thể xét sang các cách cục đặc biệt như Tòng cách. Khi chạm biên cực vượng (>=80%), nêu song song hai nhà và KHÔNG tự ý đổi dụng thần đã tính của máy chủ.",
       "why_root_vi": "Trong hệ 5 pha bảo toàn quanh Nhật Chủ, cả thái quá và bất cập đều làm tăng độ lệch pha; chỉ khi cực đoan hẳn mới xét đổi mô hình.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
