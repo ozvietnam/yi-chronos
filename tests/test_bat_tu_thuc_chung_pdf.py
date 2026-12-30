@@ -1,0 +1,51 @@
+# -*- coding: utf-8 -*-
+"""Verify compiled Bát Tự Thực Chứng compendium PDF v1.0 layout, fonts, links & hygiene."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_bat_tu_thuc_chung_pdf_v1_quality_and_hygiene() -> None:
+    fitz = pytest.importorskip("fitz")
+    pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf"
+    assert pdf_path.is_file(), pdf_path
+    raw = pdf_path.read_bytes()
+    assert raw.startswith(b"%PDF-")
+    assert len(raw) > 50_000
+
+    doc = fitz.open(str(pdf_path))
+    assert len(doc) >= 25, len(doc)
+
+    file_uris: list[str] = []
+    last_resort_fonts: list[str] = []
+    overflows: list[tuple[int, float, float]] = []
+    min_chars = min((len(p.get_text().strip()), i + 1) for i, p in enumerate(doc))
+    max_tbl_w = 0.0
+
+    for pno, page in enumerate(doc):
+        for link in page.get_links():
+            uri = str(link.get("uri") or "")
+            if uri.startswith("file://"):
+                file_uris.append(f"p{pno + 1}:{uri}")
+        for font in page.get_fonts():
+            if "LastResort" in str(font[3]):
+                last_resort_fonts.append(f"p{pno + 1}:{font[3]}")
+        max_x1 = max((b[2] for b in page.get_text("blocks")), default=0.0)
+        if max_x1 > page.rect.width - 28.0:
+            overflows.append((pno + 1, round(max_x1, 1), round(page.rect.width, 1)))
+        for d in page.get_drawings():
+            if d["rect"].height < 40 and d["rect"].width > max_tbl_w:
+                max_tbl_w = d["rect"].width
+
+    assert file_uris == [], file_uris[:5]
+    assert last_resort_fonts == [], last_resort_fonts[:5]
+    assert overflows == [], overflows[:5]
+    # Full A4 printable width (Pandoc's 36em cap must stay overridden)
+    assert max_tbl_w >= 500.0, round(max_tbl_w, 1)
+    assert min_chars[0] >= 150, min_chars
+    assert len(doc.get_toc()) >= 35, len(doc.get_toc())
+    assert len(doc[-1].get_text().strip()) > 120
