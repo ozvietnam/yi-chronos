@@ -53,10 +53,30 @@ def test_3layer_from_birth_valid_date_still_200() -> None:
     from unittest.mock import patch
 
     client = TestClient(app, raise_server_exceptions=False)
-    with patch("api.tu_vi_3layer.render_3_layer", return_value={"lop_1_chuyen_ve_anh": "ok"}):
+    for dt_str, tz_str, exp_year in (
+        ("1990-05-15T08:30:00", "Asia/Ho_Chi_Minh", 1990),
+        (" 1945-06-15T00:30:00 ", "Asia/Ho_Chi_Minh", 1945),
+        ("1966-01-20T23:30:00", " Etc/GMT-8 ", 1966),
+        ("1850-01-01T00:00:00", "Asia/Ho_Chi_Minh", 1850),
+        ("2149-12-31T23:59:00", "Asia/Ho_Chi_Minh", 2149),
+    ):
+        with patch("api.tu_vi_3layer.render_3_layer", return_value={"lop_1_chuyen_ve_anh": "ok"}) as m_render:
+            r = client.post(
+                "/api/tu-vi/3-layer/from-birth",
+                json={"birth_datetime_local": dt_str, "timezone": tz_str, "gender": "nam"},
+            )
+        assert r.status_code == 200, (dt_str, tz_str, r.status_code, r.text)
+        assert r.json()["lop_1_chuyen_ve_anh"] == "ok"
+        assert m_render.call_args[0][0]["birth_year"] == exp_year
+
+
+def test_3layer_from_birth_missing_la_so_returns_422() -> None:
+    from unittest.mock import patch
+
+    client = TestClient(app, raise_server_exceptions=False)
+    with patch("api.tu_vi_routes.tu_vi_cast", return_value={"status": "error"}):
         r = client.post(
             "/api/tu-vi/3-layer/from-birth",
             json={"birth_datetime_local": "1990-05-15T08:30:00", "timezone": "Asia/Ho_Chi_Minh", "gender": "nam"},
         )
-    assert r.status_code == 200, (r.status_code, r.text)
-    assert r.json()["lop_1_chuyen_ve_anh"] == "ok"
+    assert r.status_code == 422, (r.status_code, r.text)

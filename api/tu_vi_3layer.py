@@ -136,13 +136,13 @@ async def render_from_birth(birth: BirthInput) -> dict:
     from api.schemas import TuViCastRequest
 
     birth_dt = (birth.birth_datetime_local or "").strip()
-    _validate_iso_datetime(birth_dt)
+    validated_dt = _validate_iso_datetime(birth_dt)
     tz_name = (birth.timezone or "").strip()
     try:
-        from zoneinfo import ZoneInfo
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
         ZoneInfo(tz_name)
-    except Exception:
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}.")
     cast = tu_vi_cast(TuViCastRequest(
         birth_datetime_local=birth_dt,
@@ -245,8 +245,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
 
     # Việc 3 — đại vận hiện tại (BIẾN): tuổi mụ → cycle đang đi, cung vận = "Mệnh 10 năm"
     from engine.tu_vi.from_birth import tuoi_mu as _tuoi_mu
-    birth_year = int(birth.birth_datetime_local[:4])
-    age_mu = _tuoi_mu(birth.birth_datetime_local, timezone=birth.timezone)  # theo năm ÂM LỊCH, không theo năm dương
+    birth_year = validated_dt.year
+    age_mu = _tuoi_mu(birth_dt, timezone=tz_name)  # theo năm ÂM LỊCH, không theo năm dương
     dai_van_hien_tai = None
     cur = next((dv for dv in (ls.get("dai_van") or [])
                 if dv["start_age"] <= age_mu <= dv["end_age"]), None)
