@@ -154,7 +154,7 @@ def doc_nu_menh_co_van(la_so: dict, gender: str = "nữ") -> dict[str, Any]:
                 m["ghi_chu_ban_khac"] = e["ghi_chu_ban_khac"]
             # Câu HUNG cổ: PHIÊN ÂM xuất ra phải nằm trong KHUNG BIỆN-CHÍNH — chuỗi
             # trần kiểu "vi hạ tiện" là verdict kết án (guard _has_forbidden chặn
-            # đúng). Nguyên văn HÁN trong JSON giữ thuần (Iron #5); chỉ đóng khung
+            # đúng). Nguyên văn HÁN trong JSON giữ thuần (giữ nguyên chữ gốc); chỉ đóng khung
             # bản phiên âm ở tầng OUTPUT.
             if e.get("tone") == "hung_co":
                 khung = " — [nhãn cổ thư; biện chính kèm theo — không phải bản án]"
@@ -205,7 +205,7 @@ def doc_nu_menh_co_van(la_so: dict, gender: str = "nữ") -> dict[str, Any]:
         "wang_tingzhi": wang_matches,
         "nguyen_tac": nguyen_tac,
         "_nguon": kb.get("_nguon"),
-        "_paradigm_note": ("Cổ văn giữ NGUYÊN VĂN (Iron #5); mọi câu hung cổ đọc qua "
+        "_paradigm_note": ("Cổ văn giữ NGUYÊN VĂN (giữ nguyên chữ gốc); mọi câu hung cổ đọc qua "
                            "biện chính Vương Đình Chi — đọc đồng dạng, mệnh là động từ, "
                            "không phán bản án."),
     }

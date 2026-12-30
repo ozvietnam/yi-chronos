@@ -186,7 +186,7 @@ def _extract_factors(qt: dict, la_so: dict, bat_tu_state: dict) -> dict:
     tq_manh_hon_qs = bool(bt3.get("manh_hon_quan_sat"))
     co_che_hoa = bool(bt4.get("co_duong_che_hoa"))
 
-    # ── NGƯỠNG SỐ HỌC = QUY ƯỚC ENGINE (KHÔNG phải con số có thẩm quyền cổ văn) ──
+    # ── NGƯỠNG SỐ HỌC = QUY ƯỚC TÍNH TOÁN (KHÔNG phải con số có thẩm quyền cổ văn) ──
     # Issue V2 #2: _nguon chỉ ground KHÁI NIỆM (伤官见官, chế hóa, thân-Quan cân lệch);
     # còn các MỐC SỐ dưới đây (≥2.0 vượng, ≥3.0 cực vượng, <1.0 nhược, ≤0 cực nhược)
     # là heuristic NỘI BỘ engine — đơn vị = "điểm Thập Thần" (visible 1.0 + hidden 0.5,
@@ -241,7 +241,7 @@ def _extract_factors(qt: dict, la_so: dict, bat_tu_state: dict) -> dict:
             "thuong_quan_cuc_vuong": _TQ_CUC_VUONG,
             "quan_nhuoc_duoi": _QUAN_NHUOC,
             "_ghi_chu": (
-                "Mốc số là QUY ƯỚC ENGINE (đơn vị: điểm Thập Thần, visible 1.0 + "
+                "Mốc số là QUY ƯỚC TÍNH TOÁN (đơn vị: điểm Thập Thần, visible 1.0 + "
                 "hidden 0.5), KHÔNG phải con số có thẩm quyền cổ văn. Cổ văn chỉ nói "
                 "định tính (vượng/nhược); engine lượng-hoá để chấm cấp nhất quán."
             ),

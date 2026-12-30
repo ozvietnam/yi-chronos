@@ -1,11 +1,11 @@
 {
   "_meta": {
     "mo_ta": "Cách cục Tử Vi liên quan TÌNH DUYÊN / HÔN NHÂN / ĐÀO HOA / PHỐI NGẪU / lục thân vợ-chồng — lọc từ kho 545+ cách Phú Thái Vi (Q1 Toàn Thư).",
-    "paradigm": "KHÔNG BÓI — đọc đồng dạng, mệnh là động từ (Iron Rule #4/#6/#8). 王亭之: không phán ẩu, không kết án. Đọc TÍNH (cấu trúc) → cách VẬN HÀNH. Lời phán đạo-đức phong kiến (dâm/khắc/hạ tiện…) trong nguồn cổ phải đọc theo bối cảnh + cá-nhân-hóa, KHÔNG áp thẳng làm bản án.",
+    "paradigm": "KHÔNG BÓI, mệnh là động từ. 王亭之: không phán ẩu, không kết án. Đọc TÍNH (cấu trúc) → cách VẬN HÀNH. Lời phán đạo-đức phong kiến (dâm/khắc/hạ tiện…) trong nguồn cổ phải đọc theo bối cảnh + cá-nhân-hóa, KHÔNG áp thẳng làm bản án.",
     "ung_dung": "Nữ mệnh — xem cung Phu Thê + đào hoa + phối ngẫu trong gieo duyên.",
     "nguon_goc": "Tử Vi Đẩu Số Toàn Thư Quyển 1 (Phú Thái Vi) — Trần Đoàn / Hi Di tiên sinh.",
     "so_muc": 157,
-    "bien_chinh_note": "Field bien_chinh = bản đọc-đồng-dạng (Iron Rule #4/#6/#8) sẽ được SURFACE cho user. y_nghia_duyen + han_tu giữ nguyên CHỈ để truy vết nguồn cổ, KHÔNG surface. gioi_tinh: nam = phú góc nhìn nam (loại khỏi nữ mệnh), nu = riêng nữ mệnh, chung = áp dụng chung."
+    "bien_chinh_note": "Field bien_chinh = bản đọc-đồng-dạng sẽ được SURFACE cho user. y_nghia_duyen + han_tu giữ nguyên CHỈ để truy vết nguồn cổ, KHÔNG surface. gioi_tinh: nam = phú góc nhìn nam (loại khỏi nữ mệnh), nu = riêng nữ mệnh, chung = áp dụng chung."
   },
   "cach_cuc": [
     {

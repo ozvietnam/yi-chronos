@@ -12,7 +12,7 @@
         "Cùng cấu trúc → outcome khác nhau tùy MÔI TRƯỜNG + LỰA CHỌN (tr.107-108, 2 nam Kình Dương: chém mướn vs thăng tướng).",
         "Mọi cảnh báo cấu hình diễn đạt theo nghĩa: 'cấu trúc này VẬN HÀNH tốt nhất khi...', KHÔNG diễn đạt 'sẽ ly hôn / chồng chết'."
       ],
-      "_nguon": "docs/design/bat-tu-thieu-vi-hoa-tham-nhuan.md (paradigm guardrail tr.7, Iron Rule #4/#6/#8 CLAUDE.md); memory honnhan_numenh_sources (王亭之 biện chính định kiến)"
+      "_nguon": "Phương pháp đọc đồng dạng (Vương Đình Chi biện chính định kiến)"
     }
   },
   "phu_tinh": {
@@ -43,7 +43,7 @@
       "nhuoc": {
         "y_nghia": "官杀 nhược (không gốc, bị khắc, bị hợp đi): hình ảnh người chồng mờ nhạt trong cấu trúc khí, hoặc vai trò chồng không nổi bật.",
         "van_hanh": "KHÔNG đọc là 'không có chồng'. Đọc là: TÍNH của nữ mệnh này không lấy quan hệ chồng làm trục chính → có thể tự lập, sự nghiệp/con cái nổi hơn. 王亭之: cấu trúc này nay 'phản dị phấn phát' (dễ tự vươn lên).",
-        "_nguon": "memory honnhan_numenh_sources (王亭之 'nữ mệnh phản dị phấn phát'); paradigm mệnh-là-động-từ Iron Rule #8"
+        "_nguon": "Vương Đình Chi ('nữ mệnh phản dị phấn phát'); đọc đồng dạng, mệnh là động từ"
       },
       "vo_quan": {
         "han": "无官 (官杀 không xuất hiện / quá ẩn)",
@@ -136,7 +136,7 @@
       "than_vuong": "Nhật Chủ VƯỢNG ở nữ mệnh: khí bản thân mạnh, tự chủ cao → quan hệ vận hành tốt khi 官杀 (chồng) cũng đủ lực để 'tương xứng'; nếu Quan quá yếu thì nữ mạnh lấn, cần chọn bạn đời có nội lực hoặc nhường khí. Thân vượng dùng Quan Sát / Tài / Thực Thương làm dụng.",
       "than_nhuoc": "Nhật Chủ NHƯỢC + 官杀 nhiều = sức ép từ phía chồng/đàn ông lớn → dễ cảm thấy bị áp. Cách vận hành: BỔ thân bằng Ấn (官杀 sinh Ấn, Ấn sinh thân = 'hóa Sát sinh thân' — biến áp lực thành nuôi dưỡng) hoặc Tỉ Kiếp trợ thân.",
       "can_xung": "Lý tưởng = THÂN và 官杀 CÂN XỨNG (thân vượng quan vượng, hoặc cả hai trung hòa) → vợ chồng nâng đỡ nhau. Mất cân = một bên lấn → cần BỔ qua dụng thần + môi trường + lựa chọn (mệnh là động từ).",
-      "_nguon": "5 quy tắc Vượng Thân tr.70; Dụng Thần nhược + Quan Sát nhiều → Ấn (hóa Sát) + Tỉ Kiếp tr.101-104; Iron Rule #8 (mệnh là động từ, BỔ qua hành động)"
+      "_nguon": "5 quy tắc Vượng Thân tr.70; Dụng Thần nhược + Quan Sát nhiều → Ấn (hóa Sát) + Tỉ Kiếp tr.101-104; mệnh là động từ (bổ trợ qua hành động)"
     },
     "quan_an_tuong_sinh": {
       "han": "官印相生 (Quan Ấn tương sinh)",
@@ -195,7 +195,7 @@
   },
   "dinh_thoi": {
     "_mo_ta": "ĐỊNH THỜI điểm động duyên / kết hôn qua 大运 (Đại Vận) + 流年 (Lưu Niên). KHÔNG predict 'năm X chắc chắn cưới'; chỉ chỉ ra giai đoạn khí duyên/khí chồng được KÍCH HOẠT → khả năng động duyên cao. Người nữ chủ động trong cửa sổ đó (mệnh là động từ).",
-    "_nguon_goc": "Chương 6 Đại Vận + Lưu Niên tr.120-140; engine hon_nhan.py bước 6 'Thời điểm khả thi (suggestion, không predict)'; Iron Rule #6 (CƠ + BIẾN); tr.123 (Đại Vận = trụ 5, Lưu Niên = trụ 6).",
+    "_nguon_goc": "Chương 6 Đại Vận + Lưu Niên tr.120-140; mục 'Thời điểm khả thi' (chỉ gợi ý, không tiên đoán); nguyên tắc đọc đồng dạng #6 (CƠ + BIẾN); tr.123 (Đại Vận = trụ 5, Lưu Niên = trụ 6).",
     "nguyen_tac": "Đại Vận quyết định tốt/xấu TỔNG của 10 năm; Lưu Niên quyết định CỤ THỂ từng năm. Đại Vận + Lưu Niên = trụ thứ 5 và 6, tham gia thực vào cân bằng Tứ Trụ (can-chi KHÔNG tách, cùng tác động 10 năm trọn).",
     "tin_hieu_dong_duyen": {
       "quan_tinh_den": {
@@ -230,6 +230,6 @@
       }
     },
     "luu_y_paradigm": "Mọi tín hiệu định thời chỉ là CỬA SỔ khí được kích hoạt — biểu hiện thực còn tùy môi trường + nghiệp + LỰA CHỌN của người nữ (cùng Tứ Trụ ≠ cùng số phận, tr.235-240). Engine xuất 'giai đoạn khí thuận/động', người nữ tự quyết hành động.",
-    "_nguon": "tr.235-240 (đồng bộ + khác biệt); Iron Rule #8 (mệnh là động từ); Iron Rule #4 (đọc đồng dạng, không predict)"
+    "_nguon": "tr.235-240 (đồng bộ + khác biệt); mệnh là động từ (mệnh là động từ); đọc đồng dạng, không tiên đoán"
   }
 }

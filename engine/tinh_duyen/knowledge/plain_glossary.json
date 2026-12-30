@@ -7,7 +7,7 @@
       "Value = chuỗi rỗng '' → từ này CHỈ là sắc thái kỹ thuật, ẩn hẳn khỏi tom_tat (vd 'hãm', 'miếu', 'Hồng Loan').",
       "Value = câu thuần → thay tại chỗ trong tom_tat (vd 'đại vận' → 'giai đoạn (khoảng 10 năm)').",
       "Tên sao + thập thần: liệt kê trong is_jargon để display NHẬN DIỆN và đẩy xuống can_cu. Nghĩa thuần của CHÍNH TINH nằm ở tuvi_phuthe.json field nghia_thuan (ưu tiên), glossary chỉ fallback.",
-      "Giữ paradigm Iron Rule #4/#6/#8: KHÔNG predict, mệnh là động từ; giữ gender chồng/vợ ở tầng display."
+      "Giữ paradigm KHÔNG predict, mệnh là động từ; giữ gender chồng/vợ ở tầng display."
     ],
     "cach_dung_display": [
       "Bước 1 (ưu tiên): nếu entry knowledge có field nghia_thuan → dùng nguyên cho tom_tat.",
