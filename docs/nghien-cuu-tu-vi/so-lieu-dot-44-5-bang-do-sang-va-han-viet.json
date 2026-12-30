@@ -1,0 +1,282 @@
+{
+  "batch": "dot_44_5_bang_do_sang_va_han_viet",
+  "table_sizes": {
+    "TT_Q2": 161,
+    "TT_Q3": 130,
+    "TB": 168,
+    "TC": 168,
+    "LGCT": 147
+  },
+  "pairwise_10": [
+    {
+      "a": "TT_Q2",
+      "b": "TT_Q3",
+      "overlap": 123,
+      "exact_same": 105,
+      "exact_pct": 85.37,
+      "polarity_same": 118,
+      "polarity_pct": 95.93
+    },
+    {
+      "a": "TT_Q2",
+      "b": "TB",
+      "overlap": 161,
+      "exact_same": 54,
+      "exact_pct": 33.54,
+      "polarity_same": 116,
+      "polarity_pct": 72.05
+    },
+    {
+      "a": "TT_Q2",
+      "b": "TC",
+      "overlap": 161,
+      "exact_same": 102,
+      "exact_pct": 63.35,
+      "polarity_same": 127,
+      "polarity_pct": 78.88
+    },
+    {
+      "a": "TT_Q2",
+      "b": "LGCT",
+      "overlap": 140,
+      "exact_same": 43,
+      "exact_pct": 30.71,
+      "polarity_same": 96,
+      "polarity_pct": 68.57
+    },
+    {
+      "a": "TT_Q3",
+      "b": "TB",
+      "overlap": 130,
+      "exact_same": 61,
+      "exact_pct": 46.92,
+      "polarity_same": 107,
+      "polarity_pct": 82.31
+    },
+    {
+      "a": "TT_Q3",
+      "b": "TC",
+      "overlap": 130,
+      "exact_same": 103,
+      "exact_pct": 79.23,
+      "polarity_same": 115,
+      "polarity_pct": 88.46
+    },
+    {
+      "a": "TT_Q3",
+      "b": "LGCT",
+      "overlap": 116,
+      "exact_same": 51,
+      "exact_pct": 43.97,
+      "polarity_same": 94,
+      "polarity_pct": 81.03
+    },
+    {
+      "a": "TB",
+      "b": "TC",
+      "overlap": 168,
+      "exact_same": 61,
+      "exact_pct": 36.31,
+      "polarity_same": 112,
+      "polarity_pct": 66.67
+    },
+    {
+      "a": "TB",
+      "b": "LGCT",
+      "overlap": 147,
+      "exact_same": 146,
+      "exact_pct": 99.32,
+      "polarity_same": 146,
+      "polarity_pct": 99.32
+    },
+    {
+      "a": "TC",
+      "b": "LGCT",
+      "overlap": 147,
+      "exact_same": 52,
+      "exact_pct": 35.37,
+      "polarity_same": 99,
+      "polarity_pct": 67.35
+    }
+  ],
+  "all_5_present_cells": 109,
+  "unanimous_exact_cells": 32,
+  "unanimous_polarity_cells": 80,
+  "polarity_loi_binh_sensitivity": {
+    "unanimous_polarity_cells": 74,
+    "changed_pairs": {
+      "TT_Q2__TT_Q3": {
+        "polarity_same": 116,
+        "overlap": 123,
+        "polarity_pct": 94.31
+      },
+      "TT_Q2__TB": {
+        "polarity_same": 105,
+        "overlap": 161,
+        "polarity_pct": 65.22
+      },
+      "TT_Q2__TC": {
+        "polarity_same": 122,
+        "overlap": 161,
+        "polarity_pct": 75.78
+      },
+      "TT_Q2__LGCT": {
+        "polarity_same": 88,
+        "overlap": 140,
+        "polarity_pct": 62.86
+      },
+      "TT_Q3__TB": {
+        "polarity_same": 103,
+        "overlap": 130,
+        "polarity_pct": 79.23
+      },
+      "TT_Q3__TC": {
+        "polarity_same": 111,
+        "overlap": 130,
+        "polarity_pct": 85.38
+      },
+      "TT_Q3__LGCT": {
+        "polarity_same": 90,
+        "overlap": 116,
+        "polarity_pct": 77.59
+      }
+    }
+  },
+  "lgct_missing_by_star": {
+    "Thái Âm": 9,
+    "Vũ Khúc": 12
+  },
+  "thai_am_dan_dau_tuat_hoi": {
+    "Dần": {
+      "TT_Q2": "ham",
+      "TT_Q3": "ham",
+      "TB": "ham",
+      "TC": "nhàn",
+      "LGCT": "mieu"
+    },
+    "Dậu": {
+      "TT_Q2": "vuong",
+      "TT_Q3": "vuong",
+      "TB": "mieu",
+      "TC": "vuong",
+      "LGCT": null
+    },
+    "Tuất": {
+      "TT_Q2": "vuong",
+      "TT_Q3": "vuong",
+      "TB": "mieu",
+      "TC": "vuong",
+      "LGCT": "mieu"
+    },
+    "Hợi": {
+      "TT_Q2": "mieu",
+      "TT_Q3": "mieu",
+      "TB": "mieu",
+      "TC": "mieu",
+      "LGCT": "mieu"
+    }
+  },
+  "thai_am_lgct_quote_dan": {
+    "muc": "miếu",
+    "trang_tep": 20,
+    "cau": "Miếu địa: Dần, Tuất, Hợi"
+  },
+  "tt_q2_lech_hinh_thai_am_dan": [
+    {
+      "sao": "Thái Âm",
+      "chi": "dan",
+      "loi": "miếu",
+      "trang_in": 98
+    }
+  ],
+  "han_viet_vs_luc_thu": {
+    "total_chars_in_han_viet": 109,
+    "matched_in_luc_thu": 101,
+    "overlap": 109,
+    "agreement_pct": 92.66,
+    "missing_in_luc_thu": [],
+    "han_viet_cap_summary": {
+      "total_cap": 386,
+      "tu_kiem": {
+        "am_khop": 259,
+        "it_doi_chung": 68,
+        "am_lech": 59
+      },
+      "so_tu_chac": 128
+    },
+    "diffs": [
+      {
+        "char": "为",
+        "han_viet_stat": "là",
+        "luc_thu": "vi",
+        "so_cap": 9,
+        "phieu": {
+          "là": 64
+        }
+      },
+      {
+        "char": "之",
+        "han_viet_stat": "tính",
+        "luc_thu": "chi",
+        "so_cap": 1,
+        "phieu": {
+          "tính": 14
+        }
+      },
+      {
+        "char": "凤",
+        "han_viet_stat": "phượng",
+        "luc_thu": "phụng",
+        "so_cap": 2,
+        "phieu": {
+          "phượng": 20
+        }
+      },
+      {
+        "char": "台",
+        "han_viet_stat": "thai",
+        "luc_thu": "đài",
+        "so_cap": 2,
+        "phieu": {
+          "thai": 22
+        }
+      },
+      {
+        "char": "喜",
+        "han_viet_stat": "hỉ",
+        "luc_thu": "hỷ",
+        "so_cap": 2,
+        "phieu": {
+          "hỉ": 36
+        }
+      },
+      {
+        "char": "宿",
+        "han_viet_stat": "tú",
+        "luc_thu": "túc",
+        "so_cap": 2,
+        "phieu": {
+          "tú": 24
+        }
+      },
+      {
+        "char": "性",
+        "han_viet_stat": "chất",
+        "luc_thu": "tính",
+        "so_cap": 1,
+        "phieu": {
+          "chất": 14
+        }
+      },
+      {
+        "char": "辰",
+        "han_viet_stat": "thần",
+        "luc_thu": "thìn",
+        "so_cap": 2,
+        "phieu": {
+          "thần": 24
+        }
+      }
+    ]
+  }
+}
