@@ -1810,6 +1810,24 @@ function formatSolarDateTime(iso) {
       </RefBlock>
     </template>
 
+    <div class="bt-pdf-box" aria-label="Ấn phẩm PDF Bát Tự và Trạch Nhật">
+      <p class="bt-pdf-note">
+        Ấn phẩm PDF phạm vi công cộng (tải trực tiếp từ Thư viện phục chế):
+      </p>
+      <div class="bt-pdf-quicklinks">
+        <a
+          href="/api/library/restored-books/bat-tu-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Bát Tự Thực Chứng — Tổng Tập</a>
+        <a
+          href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Trạch Nhật &amp; Xông Đất Tết 2027</a>
+      </div>
+    </div>
+
     <!-- 📅 Chọn ngày tốt — Bát Tự + Mai Hoa + Hoàng Đạo -->
     <div class="bt-auspicious-section">
       <hr class="bt-divider" />
@@ -4093,4 +4111,34 @@ function formatSolarDateTime(iso) {
   color: var(--read-text-dim);
 }
 .bt-modal-close:hover { color: var(--read-heading); }
+.bt-pdf-box {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
+.bt-pdf-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--read-text-dim);
+}
+.bt-pdf-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bt-pdf-quicklinks a {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.bt-pdf-quicklinks a:hover {
+  background: var(--read-surface);
+}
 </style>

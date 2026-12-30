@@ -368,4 +368,25 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(JSON.parse(req.body).birth_date).toBe("1990-03-15");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện liên kết tải nhanh 2 ấn phẩm PDF phạm vi công cộng Bát Tự và Trạch Nhật Tết 2027", () => {
+    const links = [...host.querySelectorAll(".bt-pdf-quicklinks a")].map((a) => ({
+      href: a.getAttribute("href"),
+      target: a.getAttribute("target"),
+      rel: a.getAttribute("rel"),
+    }));
+    expect(links).toEqual([
+      {
+        href: "/api/library/restored-books/bat-tu-thuc-chung-tong-hop/export-pdf",
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+      {
+        href: "/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf",
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+    ]);
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
