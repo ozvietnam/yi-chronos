@@ -43,7 +43,9 @@ _QUALITY_RE = re.compile(
     r"|(?<!can\s)\b(?:chi|cung|tại|xung)\s+Kỷ\b(?!\s+(?:Mão|Tỵ|Dậu|Sửu|Mùi|Hợi))|Dần,\s*Kỷ,\s*Thân|\bKỷ,\s*Ngọ|\bKỷ\s+(?:Ngọ|Dần|Thân|Thìn|Tý|Tuất)"
     r"|\bMão\s+Tử\b|\bHợi\s+Tử\b|Thần Hậu Tử|\bTử và Ngọ\b|\bTử giờ\b|Khổng Tử nói:\s*\x22Đi qua biển"
     r"|Cốt và Dụng|Thức Thần|\(Thái Thần\)|Cấng Bắc|cung hộ Tử|trung cung Ất|trăng sao sao|\x22Cửng\x22"
-    r"|đất \[\.\]|Kỷ Hợi,\s*Dần Thân|Xà cộng với can Kỷ|Ngọ Thận|Tân Hợi,\s*Đinh",
+    r"|đất \[\.\]|Kỷ Hợi,\s*Dần Thân|Xà cộng với can Kỷ|Ngọ Thận|Tân Hợi,\s*Đinh"
+    r"|những hành tinh|Thổ lại sinh ra Mộc|Kim lại sinh ra Hỏa|Thủy lại sinh ra Thổ|Mộc lại sinh ra Kim|Hỏa lại sinh ra Thủy"
+    r"|suy ra tự hình|Kỷ thêm vào Dần|Canh Tý Ngọ Tuất|Kỷ Tỵ Mùi",
     re.IGNORECASE,
 )
 _STRICT_FOREIGN_WORD_RE = re.compile(

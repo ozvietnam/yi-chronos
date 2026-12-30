@@ -56,7 +56,7 @@ Mậu là đất của núi đồi, không phải là tường thành; so với 
 
 ### Phần II: Trích Thiên Tủy (Tiếp theo)
 
-Kỷ thổ là đất của đồng ruộng, bản tính thấp trũng và ẩm ướt; nó là nơi phát triển cành lá của Mậu thổ, cũng chủ về chính giữa và ngay thẳng, có khả năng chứa đựng vạn vật. Thổ mềm mại có thể sinh ra Mộc, không phải là Mộc có thể khắc chế được, nên không cần lo lắng khi Mộc quá vượng; Thổ sâu có thể dung nạp Thủy, không phải là Thủy có thể làm tan chảy, nên không sợ Thủy thịnh. Lửa không có căn cội không thể sinh ra đất ẩm ướt, nên lửa ít thì ánh sáng bị u tối; đất ẩm ướt có thể làm mát Kim, nên nhiều Kim thì vẻ đẹp lấp lánh của Kim lại càng tinh xảo và đáng xem. Đây chính là diệu dụng của việc vô vi mà hữu vi. Nếu muốn khiến vạn vật được đầy đủ, thịnh vượng và trường tồn, thì cách tốt nhất là cần sự trợ giúp.
+Kỷ thổ là đất của đồng ruộng, bản tính thấp trũng và ẩm ướt; nó là nơi phát triển cành lá của Mậu thổ, cũng chủ về chính giữa và ngay thẳng, có khả năng chứa đựng vạn vật. Thổ mềm ẩm có thể bồi đắp nuôi rễ Mộc, không phải là Mộc thường dễ dàng khắc chế được, nên không cần lo lắng khi Mộc quá vượng; Thổ sâu có thể dung nạp Thủy, không phải là Thủy có thể làm tan chảy, nên không sợ Thủy thịnh. Lửa không có căn cội không thể sinh ra đất ẩm ướt, nên lửa ít thì ánh sáng bị u tối; đất ẩm ướt có thể làm mát Kim, nên nhiều Kim thì vẻ đẹp lấp lánh của Kim lại càng tinh xảo và đáng xem. Đây chính là diệu dụng của việc vô vi mà hữu vi. Nếu muốn khiến vạn vật được đầy đủ, thịnh vượng và trường tồn, thì cách tốt nhất là cần sự trợ giúp.
 
 Canh Kim
 Canh là dương kim, là tinh hoa của Thái Bạch, mang sát khí nhưng rất cương cường; nếu được Thủy thì khí lưu chuyển trong sạch, nếu được Hỏa thì khí thuần khiết và tinh túy. Thổ có Thủy có thể hoàn toàn nuôi dưỡng sinh mệnh của nó; Thổ có Hỏa có thể khiến nó trở nên giòn dễ vỡ. Mộc Giáp tuy mạnh, nhưng đủ sức để đốn chặt nó; Mộc Ất tuy mềm yếu, nhưng khi hợp lại sẽ nhường nhịn cho nó.
@@ -395,7 +395,7 @@ Lý do là bởi vì trên đời này, số lượng của Tài và Quan (tài 
 
 ### Nguyên lý cân bằng âm dương trong mệnh cục
 
-Sự hài hòa giữa cương và nhu vốn không cần phải bàn cãi; tuy nhiên, nếu dùng chất nhu để điều tiết cho chất cương mà không thấu hiểu bản tính của nó, thì ngược lại sẽ làm gia tăng thêm phần hung bạo. Lấy ví dụ như người võ tướng thu nạp binh sĩ, nếu chỉ biết dùng sức mạnh sẽ dẫn đến hành động tàn sát; tương tự, khi can Canh (Kim) và can Tân sinh vào tháng bảy, gặp hỏa Đinh thì uy lực bị kích thích thêm, gặp mộc Ất (Mộc) thì bạo khí càng tăng, gặp thổ Kỷ (Thổ) thì ý chí được hoàn thành, gặp thủy Quý (Thủy) thì sự sắc bén lại thêm phần lợi hại; điều này không bằng việc dùng chất nhu để hòa hoãn bớt phần cương. Thủy Nhâm chính là đại diện cho chất nhu ấy, bởi lẽ nó vốn có bản tính chính trực, có khả năng dẫn dắt và thông suốt tình cảm của can Canh (Kim). Nếu dùng chất cương để kích động nó thì tai họa sẽ không thể nào kể xiết! Ngược lại, nếu dùng chất cương để điều tiết cho chất nhu mà không thấu hiểu bản tính của nó, thì ngược lại sẽ làm mất đi phần nhu hòa. Lấy ví dụ như người phụ nữ gặp phải sự kết hợp giữa ân và uy, nếu chỉ biết dựa vào đó sẽ dẫn đến hành vi dâm dục và thấp hèn; tương tự, khi can Ất (Mộc) sinh vào tháng tám, gặp hỏa Đinh, mộc Giáp hoặc thủy Nhâm thì tâm tình được thư thái mở mang, nhưng gặp Mậu, Dần, Canh mà kinh sợ thì thất thế mất thân phận; chi bằng lấy cái nhu ẩn chứa chất cương mà điều tiết cho hợp lẽ. Hỏa Đinh chính là chất cương trong nhu ấy, bởi bản tính chính trực có khả năng định đoạt và ổn định khí chất của Mộc Ất. Nếu lại lấy cái cực nhu mà hợp với cái nhu thì tệ hại biết nhường nào? Những trường hợp còn lại đều phỏng theo nguyên tắc này.
+Sự hài hòa giữa cương và nhu vốn không cần phải bàn cãi; tuy nhiên, nếu dùng chất nhu để điều tiết cho chất cương mà không thấu hiểu bản tính của nó, thì ngược lại sẽ làm gia tăng thêm phần hung bạo. Lấy ví dụ như người võ tướng thu nạp binh sĩ, nếu chỉ biết dùng sức mạnh sẽ dẫn đến hành động tàn sát; tương tự, khi can Canh và can Tân sinh vào tháng bảy, gặp hỏa Đinh thì uy lực bị kích thích thêm, gặp mộc Ất thì bạo khí càng tăng, gặp thổ Kỷ thì ý chí được hoàn thành, gặp thủy Quý thì sự sắc bén lại thêm phần lợi hại; điều này không bằng việc dùng chất nhu để hòa hoãn bớt phần cương. Thủy Nhâm chính là đại diện cho chất nhu ấy, bởi lẽ nó vốn có bản tính chính trực, có khả năng dẫn dắt và thông suốt tình cảm của can Canh. Nếu dùng chất cương để kích động nó thì tai họa sẽ không thể nào kể xiết! Ngược lại, nếu dùng chất cương để điều tiết cho chất nhu mà không thấu hiểu bản tính của nó, thì ngược lại sẽ làm mất đi phần nhu hòa. Lấy ví dụ như người phụ nữ gặp phải sự kết hợp giữa ân và uy, nếu chỉ biết dựa vào đó sẽ dẫn đến hành vi dâm dục và thấp hèn; tương tự, khi can Ất (Mộc) sinh vào tháng tám, gặp hỏa Đinh, mộc Giáp hoặc thủy Nhâm thì tâm tình được thư thái mở mang, nhưng gặp Mậu, Dần, Canh mà kinh sợ thì thất thế mất thân phận; chi bằng lấy cái nhu ẩn chứa chất cương mà điều tiết cho hợp lẽ. Hỏa Đinh chính là chất cương trong nhu ấy, bởi bản tính chính trực có khả năng định đoạt và ổn định khí chất của Mộc Ất. Nếu lại lấy cái cực nhu mà hợp với cái nhu thì tệ hại biết nhường nào? Những trường hợp còn lại đều phỏng theo nguyên tắc này.
 
 ---
 
@@ -487,7 +487,7 @@ Khí Âm và Dương vốn mong muốn hòa hợp để sinh sản lẫn nhau: M
 * **"Khí âm dương muốn hòa hợp sinh thành"**: Khí Âm và Dương trong vũ trụ luôn vận động theo quy luật âm dương hóa sinh. Mục đích tối thượng là sự hòa hợp để tạo ra sự sinh sản liên tục giữa các yếu tố ngũ hành.
 * **Mối quan hệ bù trừ giữa Mộc, Thổ, Hỏa, Kim:** Chương văn liệt kê quy luật "sinh khắc" đặc biệt trong Tử Bình học, nơi mà sự tương tác giữa hai hành không thể thiếu một hành thứ ba để điều hòa:
  * **Mộc và Thổ**: Mộc khắc Thổ, nhưng nếu có **Hỏa** đứng giữa thì Hỏa sinh Thổ (làm cho Thổ vượng) và Hỏa tiêu hao Mộc (giúp cân bằng), hoặc hiểu theo nghĩa khác là Hỏa làm cầu nối để giải tỏa mâu thuẫn trực tiếp. Tuy nhiên, trong ngữ cảnh cổ văn này, ý nghĩa sâu xa thường được hiểu là: Khi có sự xung khắc (như Mộc khắc Thổ), cần một hành trung gian (Hỏa) để chuyển hóa năng lượng tiêu cực thành dương khí sinh sôi.
- * **Hỏa và Kim**: Hỏa khắc Kim, nhưng nếu có **Thổ** đứng giữa thì Thổ làm cầu nối (vì Hỏa sinh Thổ, Thổ lại khắc Kim), tạo thành chuỗi sinh khắc liên hoàn thay vì xung đột trực tiếp.
+ * **Hỏa và Kim**: Hỏa khắc Kim, nhưng nếu có **Thổ** đứng giữa thì Thổ làm cầu nối (vì Hỏa sinh Thổ, Thổ lại sinh Kim), tạo thành chuỗi sinh khắc liên hoàn thay vì xung đột trực tiếp.
  * **Thổ và Thủy**: Thủy khắc Thổ, cần **Kim** đứng giữa (Thổ sinh Kim, Kim sinh Thủy) để biến sự khắc chế thành dòng chảy sinh sản.
  * **Kim và Mộc**: Mộc khắc Kim, cần **Thủy** đứng giữa (Kim sinh Thủy, Thủy sinh Mộc).
  * **Thủy và Hỏa**: Hỏa khắc Thủy, cần **Mộc** đứng giữa (Thủy sinh Mộc, Mộc sinh Hỏa).
@@ -543,13 +543,13 @@ Trong mệnh lý, Thần Chân là tinh thần đắc lệnh, Thần Giả là t
 
 1. **Thần Chân (Chân Thần):** Chỉ những tinh thần (ngũ hành) đắc lệnh theo mùa tháng sinh. Ví dụ: Sinh tháng Dần thì Mộc là Thần Chân vì Mộc vượng vào tháng này.
 2. **Thần Giả (Giả thần):** Chỉ những tinh thần không đắc lệnh nhưng lại có nhiều trợ giúp từ các chi khác trong lá số, tạo thành thế cục mạnh mẽ.
-3. **Đắc lệnh (Đắc Lệnh (Có lệnh)):** Là thuật ngữ chỉ ngũ hành đó đang ở vào thời điểm vượng nhất theo quy luật mùa tiết của tháng sinh.
+3. **Đắc lệnh:** Là thuật ngữ chỉ ngũ hành đó đang ở vào thời điểm vượng nhất theo quy luật mùa tiết của tháng sinh.
 4. **Thần Kỵ (Kỵ Thần):** Những tinh thần bất lợi cho mệnh chủ, thường là những ngũ hành khắc chế hoặc làm suy yếu Thần Dụng.
 5. **Phát Quý:** Chỉ việc thăng quan tiến chức, đạt được địa vị xã hội cao sang.
 6. **kẻ dung tục tầm thường:** Chỉ những người tầm thường, không có thành tựu gì đặc biệt trong cuộc đời.
 7. **Truân Bĩ:** "Truân" là tượng buổi đầu gian nan chông gai; "Bĩ" là tượng bế tắc bất thông. Hai chữ ghép lại chỉ cảnh đời nhiều trắc trở.
 8. **Đề cương không chiếu (Đề cương bất chiếu):** Chỉ việc vi phạm nguyên tắc cơ bản nhất của lá số (ví dụ: sinh tháng Mộc mà dùng Kim Thủy khắc chế), khiến toàn cục mất cân bằng.
-9. **Tỵ Sửu ám yêu (mời ngầm):** Tỵ và Sửu là hai chi tương hợp (Hỏa và Thổ), khi xuất hiện cùng nhau trong lá số có thể tạo ra thế cục hỗ trợ ngầm cho Hỏa hoặc Thổ, dù không trực tiếp lộ diện mạnh mẽ.
+9. **Tỵ Sửu ám yêu (mời ngầm):** Tỵ và Sửu là hai chi tương hợp (bán hợp Kim cục Tỵ–Dậu–Sửu, ám mời cung Dậu ở giữa), khi xuất hiện cùng nhau trong lá số có thể tạo ra thế cục hỗ trợ ngầm cho hành Kim, dù Dậu không trực tiếp lộ diện.
 10. **Ất Canh ám hóa:** Trong lý thuyết "Ngũ Hành Tương Sinh Tương Khắc" và "Thiên Can Hóa Giải", khi Ất (Mộc) gặp Canh (Kim) trong một số thế cục đặc biệt có thể xảy ra hiện tượng hóa giải hoặc chuyển hóa ngũ hành, làm thay đổi khí vận.
 11. **Tòng hóa:** Thuật ngữ chỉ trường hợp Nhật chủ cực nhược phải thuận theo khí thế của hành cực vượng (như Tòng Kim, Tòng Thủy, Tòng Hỏa.) hoặc hợp hóa thành cục khác.
 12. **Tinh thần, Hình tượng:** Chỉ bản chất nội tại và ngoại hình biểu hiện ra của lá số mệnh.
@@ -585,10 +585,10 @@ Khi thế lực mạnh mà đối phương yếu ớt, thì vận thế nằm �
 
 ### **Chú giải chuyên sâu:**
 
-Chương này thuộc bộ *Trích Thiên Tủy*, một trong những kinh điển tối thượng của môn Tử Bình tại Trung Hoa cổ đại, tương truyền do Kinh Đô Lý Thị soạn, Lưu Bá Ôn chú giải và Nhậm Thiết Tiều hiệu đính. Chương sách này bàn về nguyên tắc "Thế" (Thế) – tức là xu thế vận động của Âm Dương và Ngũ Hành trong cục diện sinh mệnh hoặc sự nghiệp.
+Chương này thuộc bộ *Trích Thiên Tủy*, một trong những kinh điển tối thượng của môn Tử Bình tại Trung Hoa cổ đại, tương truyền do Kinh Đồ soạn, Lưu Bá Ôn chú giải và Nhậm Thiết Tiều hiệu đính. Chương sách này bàn về nguyên tắc "Thế" (*xu thế khí vận*) – tức là xu thế vận động của Âm Dương và Ngũ Hành trong cục diện sinh mệnh hoặc sự nghiệp.
 
 **1. Luận về "Cường Đả Nhược" (Mạnh đánh yếu):**
-* *"Khi bên mạnh đông mà đối phương ít thì thế cục nằm ở việc loại bỏ phe ít."*: Khi bên mình có nhiều người, sức mạnh to lớn (cường) mà đối phương lại ít ỏi, yếu ớt (nhược), thì xu thế tất nhiên là phải loại bỏ, tiêu trừ đi phần yếu đó. Đây là nguyên tắc "Thất Sát" hay "Thiên Tướng" trong phong thủy và tử bình: khi có thế áp đảo, cần tận dụng để dẹp yên hung tinh hoặc đối thủ.
+* *"Khi bên mạnh đông mà đối phương ít thì thế cục nằm ở việc loại bỏ phe ít."*: Khi bên mình có nhiều người, sức mạnh to lớn (cường) mà đối phương lại ít ỏi, yếu ớt (nhược), thì xu thế tất nhiên là phải loại bỏ, tiêu trừ đi phần yếu đó. Đây là nguyên tắc "Thất Sát" hay "Thiên Tướng" trong mệnh học Tử Bình: khi có thế áp đảo, cần tận dụng để dẹp yên hung tinh hoặc đối thủ.
 
 **2. Luận về "Nhược Đả Cường" (Yếu đánh mạnh):**
 * *"Khi bên mình ít mà đối phương đông thì thế cục nằm ở việc thành tựu của phe đông."*: Ngược lại, nếu bên mình ít ỏi, yếu ớt mà đối phương hùng hậu, đông đảo, thì không thể dùng sức mạnh trực diện để đối đầu. Xu thế lúc này là phải "Thành" – tức là kết hợp, liên minh, hòa nhập vào đại chúng (những người có thế lực) để tạo thành một khối lượng đủ lớn, từ đó mới có thể xoay chuyển cục diện.
@@ -625,7 +625,7 @@ Còn đối với những vị thần đáng ghét, cách xa chúng là điều 
 * **Thần Hỷ hợp Thần Hỷ:** Khi hai yếu tố tốt gặp nhau và hỗ trợ lẫn nhau, chúng tạo thành một mối liên kết bền chặt, dù có khoảng cách địa lý hay thời gian cũng không làm phai nhạt tình cảm hòa thuận.
 * **Thần Dụng và Thần Hóa:** Đây là cơ chế tương sinh hóa trong mệnh lý học. Khi các yếu tố này tham gia vào quá trình biến hóa, chúng đóng vai trò như người mai mối, kết nối những phần tử xa cách lại với nhau.
 * **Thần Kỵ:** Là yếu tố xấu, nếu can thiệp vào mối quan hệ tốt đẹp giữa các yếu tố khác, sẽ phá vỡ sự hòa thuận, biến ơn thành oán. Do đó, cần tránh xa Thần Kỵ để bảo vệ sự cân bằng của mệnh cục.
-* **Cách xa và ở gần:** Nguyên tắc "xa cái đáng ghét, gần cái đáng yêu" là một phương châm sống và ứng xử trong phong thủy cũng như tử bình. Những yếu tố mang lại lợi ích nên được giữ lại và phát huy tác dụng; những yếu tố gây hại thì cần loại bỏ hoặc cách ly.
+* **Cách xa và ở gần:** Nguyên tắc "xa cái đáng ghét, gần cái đáng yêu" là một phương châm sống và ứng xử trong mệnh học Tử Bình. Những yếu tố mang lại lợi ích nên được giữ lại và phát huy tác dụng; những yếu tố gây hại thì cần loại bỏ hoặc cách ly.
 * **Gặp gỡ ngẫu nhiên:** Đôi khi, những yếu tố tốt xuất hiện một cách bất ngờ, mang lại niềm vui lớn lao cho chủ nhân. Ngược lại, những mối liên kết không lành mạnh do tình riêng tư kéo buộc lại cũng cần được cắt đứt để tránh họa.
 
 ---
@@ -644,24 +644,24 @@ Câu thơ: *"Chúa dựa vào tôi mới có sự sống, con cái sinh cho mẹ
 
 Giải thích chi tiết:
 - **Nhật chủ** (ngày sinh) là vị quân chủ.
-- Những hành tinh bị bản mệnh khắc chế là tôi tớ.
-- Cả hai trường hợp đều thuộc về việc "quân dựa vào tôi để sinh thành".
+- Ngũ hành bị bản mệnh khắc chế là tôi tớ (*thần*, tức Tài tinh).
+- Cả hai trường hợp đều thuộc về nguyên lý "quân nhờ tôi tớ cứu trợ để sinh thành" (*Quân lại thần sinh*).
 
-Các ví dụ cụ thể về sự chuyển hóa tương sinh trong các thế cục:
-1. **Thủy lan tràn làm gỗ nổi:** Khi Thổ xuất hiện để ngăn chặn Thủy, thì Thổ lại sinh ra Mộc.
-2. **Mộc vượng khiến Hỏa tối:** Khi Kim xuất hiện để chặt Mộc, thì Kim lại sinh ra Hỏa.
-3. **Hỏa nóng rực làm đất khô cháy:** Khi Thủy xuất hiện để khắc chế Hỏa, thì Thủy lại sinh ra Thổ.
-4. **Thổ nặng chôn lấp Kim:** Khi Mộc xuất hiện để khắc chế Thổ, thì Mộc lại sinh ra Kim.
-5. **Kim vượng làm nước đục:** Khi Hỏa xuất hiện để khắc chế Kim, thì Hỏa lại sinh ra Thủy.
+Các ví dụ cụ thể về thế cục **Quân Lại Thần Sinh** *(dùng hành mà Ta khắc chế để kiềm bớt kẻ khắc hoặc nhấn chìm Ta, nhờ đó bản mệnh hồi sinh chứ không phải tương sinh trực tiếp trái quy luật)*:
+1. **Thủy tràn Mộc trôi (*Thủy phiếm Mộc phù*):** Dùng Thổ ngăn dòng nước lũ để giữ gốc, khiến Mộc yên vị mà sinh trưởng.
+2. **Mộc vượng Hỏa rực (*Mộc vượng Hỏa xí*):** Dùng Kim tỉa bớt Mộc rậm để điều hòa, khiến Hỏa giữ được ngọn lửa bền (*Kim phạt Mộc tắc sinh Hỏa*).
+3. **Hỏa vượng Thổ khô (*Hỏa vượng Thổ tiêu*):** Dùng Thủy chế bớt Hỏa gay gắt để hạ nhiệt, khiến Thổ giữ được khí ẩm sinh dưỡng.
+4. **Thổ dày Kim lấp (*Thổ trọng Kim mai*):** Dùng Mộc xới tơi Thổ đặc để khai thông, khiến Kim lộ sáng thành dụng.
+5. **Kim vượng Thủy đục (*Kim vượng Thủy trọc*):** Dùng Hỏa luyện bớt Kim thái quá, khiến Thủy thanh trong mà chảy thông.
 
-## III. Luận về "Con Sinh Mẹ" và Các Thế Cục Ngược Đảo
+## III. Luận về "Con Cứu Mẹ" (*Nhi Năng Cứu Mẫu*) và Các Thế Cục Ngược Đảo
 
-Khi nhật chủ đóng vai trò là mẹ, những hành tinh mà bản mệnh sinh ra là con cái. Tất cả đều thuộc về trường hợp "con sinh cho mẹ". Các ví dụ cụ thể:
-1. **Mộc bị Kim chặt:** Khi Hỏa xuất hiện để khắc chế Kim, thì Hỏa lại sinh ra Mộc.
-2. **Hỏa gặp Thủy dập tắt:** Khi Thổ xuất hiện để khắc chế Thủy, thì Thổ lại sinh ra Hỏa.
-3. **Thổ gặp Mộc hại:** Khi Kim xuất hiện để khắc chế Mộc, thì Kim lại sinh ra Thổ.
-4. **Kim gặp Hỏa nung chảy:** Khi Thủy xuất hiện để khắc chế Hỏa, thì Thủy lại sinh ra Kim.
-5. **Thủy bị Thổ chặn đứng:** Khi Mộc xuất hiện để khắc chế Thổ, thì Mộc lại sinh ra Thủy.
+Khi nhật chủ đóng vai trò là mẹ, ngũ hành được bản mệnh sinh ra là con cái (*nhi*, tức Thực Thương). Khi Mẹ bị sát tinh khắc thương, dùng chính hành Con do Mẹ sinh ra đi chế ngự sát tinh để cứu Mẹ (*Nhi năng sinh mẫu / cứu mẫu*):
+1. **Mộc bị Kim thương:** Dùng Hỏa (*con của Mộc*) khắc chế Kim hung, giúp Mộc toàn vẹn sinh cơ.
+2. **Hỏa bị Thủy dập:** Dùng Thổ (*con của Hỏa*) đắp đê chế Thủy, giúp Hỏa giữ được ánh sáng.
+3. **Thổ bị Mộc hại:** Dùng Kim (*con của Thổ*) đẽo tỉa Mộc quá vượng, giúp Thổ được bảo toàn.
+4. **Kim bị Hỏa luyện:** Dùng Thủy (*con của Kim*) chế ngự Hỏa quá gắt, giúp Kim thành khí chất cứng bền.
+5. **Thủy bị Thổ lấp:** Dùng Mộc (*con của Thủy*) xuyên phá Thổ tắc nghẽn, giúp Thủy khơi thông dòng chảy.
 
 ## IV. Luận về "Mẹ Thương Con" và "Chồng Sợ Vợ" trong Thế Cục
 
