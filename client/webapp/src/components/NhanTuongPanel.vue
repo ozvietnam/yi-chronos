@@ -9,7 +9,7 @@
  * - Khi xử lý cục bộ/RAM: giải phóng canvas & buffer ngay, không lưu ảnh vào localStorage/DB.
  * - Giữ nghiêm thứ bậc Hình < Khí < Thần < Tâm, không kỳ thị ngoại hình, không chẩn đoán y khoa.
  */
-import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -54,13 +54,29 @@ const loading = ref(false);
 const errorMsg = ref("");
 const report = ref(null);
 
+const MAX_RAW_FILE_BYTES = 25 * 1024 * 1024;
+const MAX_UPLOAD_BYTES_FALLBACK = 5 * 1024 * 1024;
+const RESIZE_TRIGGER_BYTES = 900 * 1024;
+const MAX_IMAGE_SIDE_PX = 1024;
+const JPEG_QUALITY = 0.88;
+
 const cameraOpen = ref(false);
 const cameraError = ref("");
+const cameraTarget = ref("face"); // "face" | "palm" | "fingerprint"
+const cameraFacing = ref("user"); // "user" | "environment"
+const countdownSec = ref(0);
 const videoEl = ref(null);
 let activeStream = null;
 let cameraSession = 0;
+let countdownTimer = null;
 
 const fileInputRefs = reactive({
+  face: null,
+  palm: null,
+  fingerprint: null,
+});
+
+const nativeCaptureRefs = reactive({
   face: null,
   palm: null,
   fingerprint: null,
@@ -75,6 +91,13 @@ const pendingNames = reactive({
   face: "",
   palm: "",
   fingerprint: "",
+});
+
+const tamDinhMarks = reactive({
+  hairline: 12,
+  brow: 38,
+  nose: 69,
+  chin: 96,
 });
 
 const form = reactive({
@@ -142,17 +165,133 @@ function toggleFacs(code) {
   else form.face.facs_aus.push(code);
 }
 
-function onSelectFile(channel, event) {
+function clampRatio(val) {
+  return Math.max(0.1, Math.min(0.7, Math.round(val * 100) / 100));
+}
+
+function updateTamDinhFromMarks() {
+  const sorted = [
+    Number(tamDinhMarks.hairline),
+    Number(tamDinhMarks.brow),
+    Number(tamDinhMarks.nose),
+    Number(tamDinhMarks.chin),
+  ]
+    .map((n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0))
+    .sort((a, b) => a - b);
+  const span = Math.max(1, sorted[3] - sorted[0]);
+  form.face.thuong_dinh_ratio = clampRatio((sorted[1] - sorted[0]) / span);
+  form.face.trung_dinh_ratio = clampRatio((sorted[2] - sorted[1]) / span);
+  form.face.ha_dinh_ratio = clampRatio((sorted[3] - sorted[2]) / span);
+}
+
+function zeroizeCanvas(canvas, ctx) {
+  if (!canvas) return;
+  try {
+    if (ctx && typeof ctx.clearRect === "function") {
+      ctx.clearRect(0, 0, canvas.width || 0, canvas.height || 0);
+    }
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+
+function canvasToJpegBlob(canvas, quality = JPEG_QUALITY) {
+  return new Promise((resolve, reject) => {
+    if (typeof canvas?.toBlob !== "function") {
+      reject(new Error("Canvas không hỗ trợ toBlob."));
+      return;
+    }
+    canvas.toBlob(
+      (blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("Không xuất được ảnh JPEG từ canvas."));
+      },
+      "image/jpeg",
+      quality,
+    );
+  });
+}
+
+function toJpgFileName(origName, fallbackPrefix = "image") {
+  const base = String(origName || fallbackPrefix).replace(/\.[^.]+$/, "").trim() || fallbackPrefix;
+  return `${base}.jpg`;
+}
+
+async function normalizeImageFileInRam(file, channel) {
+  const isHeic = /heic|heif/i.test(String(file.type || "")) || /\.(heic|heif)$/i.test(String(file.name || ""));
+  const shouldResize = file.size > RESIZE_TRIGGER_BYTES || isHeic;
+  if (!shouldResize || typeof createImageBitmap !== "function") {
+    if (isHeic) {
+      throw new Error("Trình duyệt không hỗ trợ giải mã HEIC.");
+    }
+    return file;
+  }
+  let bitmap = null;
+  let canvas = null;
+  let ctx = null;
+  try {
+    bitmap = await createImageBitmap(file);
+    const rawW = Number(bitmap?.width) || 0;
+    const rawH = Number(bitmap?.height) || 0;
+    if (rawW <= 0 || rawH <= 0) {
+      if (isHeic || file.size > MAX_UPLOAD_BYTES_FALLBACK) {
+        throw new Error("Kích thước ảnh không hợp lệ.");
+      }
+      return file;
+    }
+    const scale = Math.min(1, MAX_IMAGE_SIDE_PX / Math.max(rawW, rawH));
+    const targetW = Math.max(1, Math.round(rawW * scale));
+    const targetH = Math.max(1, Math.round(rawH * scale));
+    canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    ctx = canvas.getContext("2d");
+    if (!ctx) {
+      if (isHeic || file.size > MAX_UPLOAD_BYTES_FALLBACK) {
+        throw new Error("Không khởi tạo được canvas để chuyển đổi ảnh.");
+      }
+      return file;
+    }
+    ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+    const blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
+    return new File([blob], toJpgFileName(file.name, `upload-${channel}`), { type: "image/jpeg" });
+  } catch (err) {
+    if (file.size > MAX_UPLOAD_BYTES_FALLBACK || isHeic) {
+      throw err;
+    }
+    return file;
+  } finally {
+    if (bitmap && typeof bitmap.close === "function") {
+      try { bitmap.close(); } catch { /* noop */ }
+    }
+    zeroizeCanvas(canvas, ctx);
+  }
+}
+
+async function onSelectFile(channel, event) {
   const file = event?.target?.files?.[0] || null;
   if (!file) return;
-  if (file.size > 5 * 1024 * 1024) {
-    errorMsg.value = "Ảnh vượt quá giới hạn 5 MB. Hãy chọn ảnh gọn hơn hoặc dùng chế độ SVG.";
+  if (file.size > MAX_RAW_FILE_BYTES) {
+    errorMsg.value = "Ảnh vượt quá giới hạn 25 MB. Hãy chọn ảnh gọn hơn hoặc dùng nút Camera gốc điện thoại.";
     if (event?.target) event.target.value = "";
     return;
   }
   errorMsg.value = "";
-  pendingFiles[channel] = file;
-  pendingNames[channel] = `${file.name} (${Math.round(file.size / 1024)} KB — RAM tạm)`;
+  try {
+    const normalized = await normalizeImageFileInRam(file, channel);
+    if (normalized.size > MAX_UPLOAD_BYTES_FALLBACK) {
+      errorMsg.value = "Ảnh sau khi nén vẫn lớn hơn 5 MB. Hãy chụp lại qua Camera gốc điện thoại hoặc dùng chế độ SVG.";
+      if (event?.target) event.target.value = "";
+      return;
+    }
+    pendingFiles[channel] = normalized;
+    const tag = normalized !== file ? "đã thu gọn JPEG" : "RAM tạm";
+    pendingNames[channel] = `${normalized.name} (${Math.max(1, Math.round(normalized.size / 1024))} KB — ${tag})`;
+  } catch {
+    errorMsg.value = "Trình duyệt chưa giải mã được định dạng ảnh này (ví dụ HEIC lớn). Hãy bấm Camera gốc điện thoại để chụp ảnh JPEG gọn nhẹ.";
+    if (event?.target) event.target.value = "";
+  }
 }
 
 function toOptionalNumber(raw, { min = null, max = null } = {}) {
@@ -178,10 +317,20 @@ watch(
   },
 );
 
+watch(activeChannel, (ch) => {
+  if (ch === "face" || ch === "palm" || ch === "fingerprint") {
+    cameraTarget.value = ch;
+    if (!cameraOpen.value) {
+      cameraFacing.value = ch === "face" ? "user" : "environment";
+    }
+  }
+});
+
 function clearFile(channel) {
   pendingFiles[channel] = null;
   pendingNames[channel] = "";
   if (fileInputRefs[channel]) fileInputRefs[channel].value = "";
+  if (nativeCaptureRefs[channel]) nativeCaptureRefs[channel].value = "";
 }
 
 function clearAllFiles() {
@@ -190,37 +339,144 @@ function clearAllFiles() {
   clearFile("fingerprint");
 }
 
-function stopCamera() {
-  cameraSession += 1;
+function clearCountdown() {
+  if (countdownTimer !== null) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+  countdownSec.value = 0;
+}
+
+function releaseActiveTracks() {
   if (activeStream) {
     for (const track of activeStream.getTracks()) track.stop();
     activeStream = null;
   }
+}
+
+function stopCamera() {
+  clearCountdown();
+  cameraSession += 1;
+  releaseActiveTracks();
   if (videoEl.value) videoEl.value.srcObject = null;
   cameraOpen.value = false;
 }
 
-async function openCamera() {
+async function openCamera(facingOverride) {
   cameraError.value = "";
+  clearCountdown();
+  if (typeof facingOverride === "string" && (facingOverride === "user" || facingOverride === "environment")) {
+    cameraFacing.value = facingOverride;
+  }
   if (!navigator?.mediaDevices?.getUserMedia) {
-    cameraError.value = "Trình duyệt chưa hỗ trợ camera trực tiếp. Bạn có thể tải ảnh tạm hoặc chọn dấu hiệu SVG.";
+    cameraError.value = "Trình duyệt hiện tại không mở được camera trực tiếp (ví dụ trong ứng dụng chat). Hãy bấm nút Camera gốc điện thoại ở thẻ bên dưới để chụp ngay.";
     return;
   }
   const mySession = ++cameraSession;
+  releaseActiveTracks();
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: cameraFacing.value },
+          width: { ideal: 1280 },
+          height: { ideal: 960 },
+        },
+        audio: false,
+      });
+    } catch (firstErr) {
+      const errName = firstErr?.name || "";
+      if (errName === "OverconstrainedError" || errName === "ConstraintNotSatisfiedError") {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } else {
+        throw firstErr;
+      }
+    }
     if (mySession !== cameraSession || inputMode.value !== "photo") {
       for (const track of stream.getTracks()) track.stop();
       return;
     }
     activeStream = stream;
     cameraOpen.value = true;
-    if (videoEl.value) videoEl.value.srcObject = stream;
+    await nextTick();
+    if (mySession !== cameraSession) {
+      releaseActiveTracks();
+      return;
+    }
+    if (videoEl.value) {
+      videoEl.value.muted = true;
+      videoEl.value.playsInline = true;
+      videoEl.value.setAttribute("playsinline", "");
+      videoEl.value.setAttribute("webkit-playsinline", "true");
+      videoEl.value.srcObject = stream;
+      if (typeof videoEl.value.play === "function") {
+        await videoEl.value.play().catch(() => {});
+      }
+    }
   } catch {
     if (mySession === cameraSession) {
-      cameraError.value = "Không mở được camera (quyền bị từ chối hoặc thiếu thiết bị).";
+      if (videoEl.value) videoEl.value.srcObject = null;
+      cameraOpen.value = false;
+      cameraError.value = "Không mở được camera trực tiếp (quyền bị chặn bởi iOS/Zalo hoặc thiếu thiết bị). Hãy bấm nút Camera gốc điện thoại ở thẻ bên dưới để chụp ngay.";
     }
   }
+}
+
+async function flipCamera() {
+  const nextFacing = cameraFacing.value === "user" ? "environment" : "user";
+  await openCamera(nextFacing);
+}
+
+async function captureFromVideo() {
+  clearCountdown();
+  const video = videoEl.value;
+  if (!video || !cameraOpen.value) return;
+  const rawW = Number(video.videoWidth) || 0;
+  const rawH = Number(video.videoHeight) || 0;
+  if (rawW <= 0 || rawH <= 0) {
+    cameraError.value = "Camera chưa sẵn sàng khung hình đầu tiên, hãy thử bấm Chụp lại sau 1 giây.";
+    return;
+  }
+  const target = cameraTarget.value;
+  const scale = Math.min(1, MAX_IMAGE_SIDE_PX / Math.max(rawW, rawH));
+  const targetW = Math.max(1, Math.round(rawW * scale));
+  const targetH = Math.max(1, Math.round(rawH * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext("2d");
+  try {
+    if (!ctx) {
+      cameraError.value = "Không khởi tạo được bộ đệm chụp hình. Hãy dùng Camera gốc điện thoại.";
+      return;
+    }
+    ctx.drawImage(video, 0, 0, targetW, targetH);
+    const blob = await canvasToJpegBlob(canvas, JPEG_QUALITY);
+    const file = new File([blob], `camera-${target}.jpg`, { type: "image/jpeg" });
+    pendingFiles[target] = file;
+    pendingNames[target] = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB — vừa chụp, RAM tạm)`;
+    errorMsg.value = "";
+    cameraError.value = "";
+  } catch {
+    cameraError.value = "Chưa chụp được khung hình trực tiếp. Hãy bấm Camera gốc điện thoại bên dưới.";
+  } finally {
+    zeroizeCanvas(canvas, ctx);
+    stopCamera();
+  }
+}
+
+function startCountdownCapture() {
+  if (!cameraOpen.value) return;
+  clearCountdown();
+  countdownSec.value = 3;
+  countdownTimer = setInterval(() => {
+    countdownSec.value -= 1;
+    if (countdownSec.value <= 0) {
+      clearCountdown();
+      void captureFromVideo();
+    }
+  }, 1000);
 }
 
 function buildPayload() {
@@ -396,17 +652,31 @@ onBeforeUnmount(stopCamera);
       <div class="nt-frame-box" aria-label="Khung căn cự ly chuẩn 1,5 mét">
         <div class="nt-frame-oval">
           <span v-if="!cameraOpen">Khung căn chuẩn ~1,5 m<br />ngang tầm mắt · đủ sáng đều</span>
-          <video v-show="cameraOpen" ref="videoEl" autoplay playsinline muted class="nt-video" />
+          <video v-show="cameraOpen" ref="videoEl" autoplay playsinline webkit-playsinline="true" muted class="nt-video" />
+          <span v-if="countdownSec > 0" class="nt-countdown" aria-live="assertive">{{ countdownSec }}</span>
         </div>
         <div class="nt-frame-controls">
-          <button v-if="!cameraOpen" type="button" class="nt-btn-secondary" @click="openCamera">Mở camera căn khung</button>
-          <button v-else type="button" class="nt-btn-secondary" @click="stopCamera">Tắt camera</button>
+          <button v-if="!cameraOpen" type="button" class="nt-btn-secondary" @click="openCamera()">Mở camera căn khung</button>
+          <template v-else>
+            <button type="button" class="nt-btn-primary nt-btn-sm" @click="captureFromVideo">Chụp khung hình</button>
+            <button type="button" class="nt-btn-secondary" @click="startCountdownCapture">Hẹn 3s chụp</button>
+            <button type="button" class="nt-btn-secondary" @click="flipCamera">Đảo camera</button>
+            <button type="button" class="nt-btn-secondary" @click="stopCamera">Tắt camera</button>
+          </template>
+          <label class="nt-dist-label">
+            Kênh chụp
+            <select v-model="cameraTarget" aria-label="Chọn kênh đích chụp ảnh">
+              <option value="face">Khuôn mặt</option>
+              <option value="palm">Bàn tay</option>
+              <option value="fingerprint">Vân tay</option>
+            </select>
+          </label>
           <label class="nt-dist-label">
             Cự ly máy (cm)
             <input v-model.number="form.face.camera_distance_cm" type="number" min="5" max="500" aria-label="Cự ly máy ảnh tính bằng cm" />
           </label>
         </div>
-        <p v-if="cameraError" class="nt-warn-text">{{ cameraError }}</p>
+        <p v-if="cameraError" class="nt-warn-text" role="status">{{ cameraError }}</p>
         <p v-if="selfiePreviewWarning" class="nt-alert-vermilion" role="alert">
           Cảnh báo méo góc selfie (Ward et al., 2018): chụp ở ~30 cm làm mũi cảm nhận rộng hơn ~29–30%. Hệ thống sẽ không dùng tỷ lệ mũi tĩnh.
         </p>
@@ -414,37 +684,58 @@ onBeforeUnmount(stopCamera);
 
       <div class="nt-upload-grid">
         <div class="nt-upload-card">
-          <label>
-            <span>(a) Ảnh khuôn mặt (tùy chọn)</span>
-            <input :ref="(el) => (fileInputRefs.face = el)" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Tải ảnh khuôn mặt" @change="onSelectFile('face', $event)" />
-          </label>
+          <span class="nt-upload-title">(a) Ảnh khuôn mặt (tùy chọn)</span>
+          <div class="nt-upload-actions">
+            <label class="nt-btn-native">
+              Camera gốc điện thoại
+              <input :ref="(el) => (nativeCaptureRefs.face = el)" type="file" accept="image/*" capture="user" aria-label="Chụp khuôn mặt bằng Camera gốc" @change="onSelectFile('face', $event)" />
+            </label>
+            <label class="nt-file-pick">
+              Chọn từ thư viện
+              <input :ref="(el) => (fileInputRefs.face = el)" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" aria-label="Tải ảnh khuôn mặt" @change="onSelectFile('face', $event)" />
+            </label>
+          </div>
           <div v-if="pendingNames.face" class="nt-file-row">
             <small>{{ pendingNames.face }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('face')">Bỏ chọn</button>
           </div>
-          <small v-else>JPG/PNG/WebP ≤ 5 MB · hủy byte ngay sau khi trích hình học</small>
+          <small v-else>Tự thu nhỏ ảnh lớn (≤ 25 MB, HEIC) về JPEG ≤ 1024px trong RAM</small>
         </div>
         <div class="nt-upload-card">
-          <label>
-            <span>(b) Ảnh lòng bàn tay (tùy chọn)</span>
-            <input :ref="(el) => (fileInputRefs.palm = el)" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Tải ảnh bàn tay" @change="onSelectFile('palm', $event)" />
-          </label>
+          <span class="nt-upload-title">(b) Ảnh lòng bàn tay (tùy chọn)</span>
+          <div class="nt-upload-actions">
+            <label class="nt-btn-native">
+              Camera gốc điện thoại
+              <input :ref="(el) => (nativeCaptureRefs.palm = el)" type="file" accept="image/*" capture="environment" aria-label="Chụp bàn tay bằng Camera gốc" @change="onSelectFile('palm', $event)" />
+            </label>
+            <label class="nt-file-pick">
+              Chọn từ thư viện
+              <input :ref="(el) => (fileInputRefs.palm = el)" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" aria-label="Tải ảnh bàn tay" @change="onSelectFile('palm', $event)" />
+            </label>
+          </div>
           <div v-if="pendingNames.palm" class="nt-file-row">
             <small>{{ pendingNames.palm }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('palm')">Bỏ chọn</button>
           </div>
-          <small v-else>Mở phẳng đủ sáng · chỉ đo mật độ nếp gấp cơ học</small>
+          <small v-else>Ưu tiên camera sau, mở phẳng đủ sáng · chỉ đo mật độ nếp gấp cơ học</small>
         </div>
         <div class="nt-upload-card">
-          <label>
-            <span>(c) Ảnh cận cảnh 1 đầu vân tay (tùy chọn)</span>
-            <input :ref="(el) => (fileInputRefs.fingerprint = el)" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Tải ảnh vân tay" @change="onSelectFile('fingerprint', $event)" />
-          </label>
+          <span class="nt-upload-title">(c) Ảnh cận cảnh 1 đầu vân tay (tùy chọn)</span>
+          <div class="nt-upload-actions">
+            <label class="nt-btn-native">
+              Camera gốc điện thoại
+              <input :ref="(el) => (nativeCaptureRefs.fingerprint = el)" type="file" accept="image/*" capture="environment" aria-label="Chụp vân tay bằng Camera gốc" @change="onSelectFile('fingerprint', $event)" />
+            </label>
+            <label class="nt-file-pick">
+              Chọn từ thư viện
+              <input :ref="(el) => (fileInputRefs.fingerprint = el)" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" aria-label="Tải ảnh vân tay" @change="onSelectFile('fingerprint', $event)" />
+            </label>
+          </div>
           <div v-if="pendingNames.fingerprint" class="nt-file-row">
             <small>{{ pendingNames.fingerprint }}</small>
             <button type="button" class="nt-btn-link" @click="clearFile('fingerprint')">Bỏ chọn</button>
           </div>
-          <small v-else>Phân loại A/L/W bằng Poincaré · 0 lưu vector định danh</small>
+          <small v-else>Ưu tiên camera sau lấy nét gần · phân loại A/L/W bằng Poincaré</small>
         </div>
       </div>
     </div>
@@ -463,6 +754,15 @@ onBeforeUnmount(stopCamera);
           <label>Thượng Đình <input v-model.number="form.face.thuong_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Thượng Đình" /></label>
           <label>Trung Đình <input v-model.number="form.face.trung_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Trung Đình" /></label>
           <label>Hạ Đình <input v-model.number="form.face.ha_dinh_ratio" type="number" step="0.01" min="0.1" max="0.7" aria-label="Tỷ lệ Hạ Đình" /></label>
+        </div>
+        <div class="nt-ruler-box" aria-label="Thước căn 4 vạch Tam Đình cảm ứng">
+          <span class="nt-field-label">Thước căn nhanh 4 mốc Tam Đình trên điện thoại (kéo 4 thanh, tự tính tỷ lệ):</span>
+          <div class="nt-ruler-grid">
+            <label>Chân tóc ({{ tamDinhMarks.hairline }}%) <input v-model.number="tamDinhMarks.hairline" type="range" min="0" max="100" step="1" aria-label="Vạch chân tóc" @input="updateTamDinhFromMarks" /></label>
+            <label>Ấn đường ({{ tamDinhMarks.brow }}%) <input v-model.number="tamDinhMarks.brow" type="range" min="0" max="100" step="1" aria-label="Vạch ấn đường" @input="updateTamDinhFromMarks" /></label>
+            <label>Chân mũi ({{ tamDinhMarks.nose }}%) <input v-model.number="tamDinhMarks.nose" type="range" min="0" max="100" step="1" aria-label="Vạch chân mũi" @input="updateTamDinhFromMarks" /></label>
+            <label>Đỉnh cằm ({{ tamDinhMarks.chin }}%) <input v-model.number="tamDinhMarks.chin" type="range" min="0" max="100" step="1" aria-label="Vạch đỉnh cằm" @input="updateTamDinhFromMarks" /></label>
+          </div>
         </div>
         <div class="nt-chip-group">
           <span class="nt-field-label">Biểu cảm FACS tại t_now (mô tả cơ mặt, không đoán đạo đức):</span>
@@ -750,9 +1050,10 @@ onBeforeUnmount(stopCamera);
   padding: 12px;
 }
 .nt-frame-oval {
-  min-height: 120px;
+  position: relative;
+  min-height: 140px;
   border: 2px dashed var(--read-han, #e8be5a);
-  border-radius: 999px;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -762,11 +1063,70 @@ onBeforeUnmount(stopCamera);
   margin-bottom: 10px;
   overflow: hidden;
 }
-.nt-video { width: 100%; max-height: 200px; object-fit: cover; }
-.nt-frame-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.nt-dist-label input { width: 78px; margin-left: 6px; }
+.nt-countdown {
+  position: absolute;
+  inset: auto auto 10px 50%;
+  transform: translateX(-50%);
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-han, #e8be5a);
+  border: 1px solid var(--read-han, #e8be5a);
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.nt-video { width: 100%; max-height: 220px; object-fit: cover; }
+.nt-frame-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nt-dist-label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-dist-label input { width: 68px; }
 .nt-upload-grid { display: flex; flex-direction: column; gap: 8px; }
-.nt-upload-card { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+.nt-upload-card { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
+.nt-upload-title { font-weight: 600; color: var(--read-text, #f0e6d5); }
+.nt-upload-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nt-btn-native, .nt-file-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+.nt-btn-native {
+  background: var(--read-btn-bg, #e5b74c);
+  color: var(--read-btn-fg, #140f0a);
+  border: 1px solid var(--read-btn-bg, #e5b74c);
+}
+.nt-file-pick {
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+}
+.nt-btn-native input[type="file"], .nt-file-pick input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.nt-btn-sm { padding: 8px 12px; font-size: 0.85rem; }
+.nt-ruler-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--read-border-strong, rgba(232, 190, 90, 0.44));
+  background: var(--read-bg-soft, #16110d);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nt-ruler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.nt-ruler-grid label { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-ruler-grid input[type="range"] { width: 100%; accent-color: var(--read-han, #e8be5a); }
 .nt-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .nt-grid-3 label, .nt-finger-cell { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
 .nt-finger-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; }

@@ -197,4 +197,166 @@ describe("NhanTuongPanel", () => {
     expect(src).not.toContain("--read-ink");
     expect(src).toContain("--read-text");
   });
+
+  it("mở camera chuẩn iOS (play, webkit-playsinline), đảo cam trước/sau và chụp khung hình vào FormData", async () => {
+    const stopSpy = vi.fn();
+    const fakeStream = { getTracks: () => [{ stop: stopSpy }] };
+    const gumSpy = vi.fn(async () => fakeStream);
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: gumSpy },
+      configurable: true,
+    });
+    const origPlay = HTMLMediaElement.prototype.play;
+    const playSpy = vi.fn(async () => {});
+    HTMLMediaElement.prototype.play = playSpy;
+
+    const origCreateEl = document.createElement.bind(document);
+    let lastCanvas = null;
+    vi.spyOn(document, "createElement").mockImplementation((tag, ...args) => {
+      const el = origCreateEl(tag, ...args);
+      if (tag === "canvas") {
+        lastCanvas = el;
+        el.getContext = () => ({
+          drawImage: vi.fn(),
+          clearRect: vi.fn(),
+        });
+        el.toBlob = (cb) => cb(new Blob([new Uint8Array([255, 216, 255, 224])], { type: "image/jpeg" }));
+      }
+      return el;
+    });
+
+    try {
+      await mountPanel();
+      btn("Tải ảnh / Camera").click();
+      await flush();
+
+      btn("Mở camera căn khung").click();
+      await flush();
+
+      expect(gumSpy).toHaveBeenCalledTimes(1);
+      expect(gumSpy.mock.calls[0][0].video.facingMode).toEqual({ ideal: "user" });
+      const video = host.querySelector("video");
+      expect(video.getAttribute("webkit-playsinline")).toBe("true");
+      expect(video.srcObject).toBe(fakeStream);
+      expect(playSpy).toHaveBeenCalled();
+
+      // Đảo sang camera sau
+      btn("Đảo camera").click();
+      await flush();
+      expect(gumSpy).toHaveBeenCalledTimes(2);
+      expect(gumSpy.mock.calls[1][0].video.facingMode).toEqual({ ideal: "environment" });
+      expect(stopSpy).toHaveBeenCalled();
+
+      // Giả lập kích thước khung hình camera sẵn sàng
+      Object.defineProperty(video, "videoWidth", { value: 1280, configurable: true });
+      Object.defineProperty(video, "videoHeight", { value: 960, configurable: true });
+
+      btn("Chụp khung hình").click();
+      await flush();
+
+      expect(lastCanvas).not.toBeNull();
+      expect(lastCanvas.width).toBe(0);
+      expect(lastCanvas.height).toBe(0);
+      expect(host.textContent).toContain("camera-face");
+
+      host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await flush();
+      expect(calls[0].url).toBe("/api/nhan-tuong/phan-tich-anh");
+      expect(calls[0].opts.body).toBeInstanceOf(FormData);
+    } finally {
+      HTMLMediaElement.prototype.play = origPlay;
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("khi getUserMedia bị chặn (Zalo/iOS) hướng dẫn rõ và có nút mở Camera gốc điện thoại", async () => {
+    const err = Object.assign(new Error("Permission denied"), { name: "NotAllowedError" });
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: { getUserMedia: vi.fn(async () => { throw err; }) },
+      configurable: true,
+    });
+    await mountPanel();
+    btn("Tải ảnh / Camera").click();
+    await flush();
+
+    // Kiểm tra thuộc tính capture gốc OS cho cả 3 kênh
+    expect(host.querySelector('[aria-label="Chụp khuôn mặt bằng Camera gốc"]').getAttribute("capture")).toBe("user");
+    expect(host.querySelector('[aria-label="Chụp bàn tay bằng Camera gốc"]').getAttribute("capture")).toBe("environment");
+    expect(host.querySelector('[aria-label="Chụp vân tay bằng Camera gốc"]').getAttribute("capture")).toBe("environment");
+
+    btn("Mở camera căn khung").click();
+    await flush();
+    expect(host.textContent).toContain("Camera gốc điện thoại");
+  });
+
+  it("tự thu nhỏ ảnh lớn (> 5 MB, tới 25 MB) về JPEG <= 1024px trong RAM và xóa trắng canvas", async () => {
+    const closeSpy = vi.fn();
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn(async () => ({ width: 4032, height: 3024, close: closeSpy })),
+    );
+    const origCreateEl = document.createElement.bind(document);
+    let capturedW = null;
+    let capturedH = null;
+    let lastCanvas = null;
+    vi.spyOn(document, "createElement").mockImplementation((tag, ...args) => {
+      const el = origCreateEl(tag, ...args);
+      if (tag === "canvas") {
+        lastCanvas = el;
+        el.getContext = () => ({
+          drawImage: (_img, _x, _y, w, h) => {
+            capturedW = w;
+            capturedH = h;
+          },
+          clearRect: vi.fn(),
+        });
+        el.toBlob = (cb) => cb(new Blob([new Uint8Array([255, 216, 255, 224, 0, 16])], { type: "image/jpeg" }));
+      }
+      return el;
+    });
+
+    try {
+      await mountPanel();
+      btn("Tải ảnh / Camera").click();
+      await flush();
+
+      const bigBytes = new Uint8Array(6 * 1024 * 1024); // 6 MB > 5 MB
+      const bigFile = new File([bigBytes], "iphone-48mp.heic", { type: "image/heic" });
+      const fileInput = host.querySelector('[aria-label="Tải ảnh khuôn mặt"]');
+      Object.defineProperty(fileInput, "files", { value: [bigFile], configurable: true });
+      fileInput.dispatchEvent(new Event("change"));
+      await flush();
+
+      expect(capturedW).toBe(1024);
+      expect(capturedH).toBe(768);
+      expect(closeSpy).toHaveBeenCalled();
+      expect(lastCanvas.width).toBe(0);
+      expect(lastCanvas.height).toBe(0);
+      expect(host.textContent).toContain(".jpg");
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("thước căn 4 vạch Tam Đình cảm ứng tự tính lại 3 tỷ lệ mặt", async () => {
+    await mountPanel();
+    const hairline = host.querySelector('[aria-label="Vạch chân tóc"]');
+    const brow = host.querySelector('[aria-label="Vạch ấn đường"]');
+    const nose = host.querySelector('[aria-label="Vạch chân mũi"]');
+    const chin = host.querySelector('[aria-label="Vạch đỉnh cằm"]');
+
+    hairline.value = "10"; hairline.dispatchEvent(new Event("input"));
+    brow.value = "30"; brow.dispatchEvent(new Event("input"));
+    nose.value = "60"; nose.dispatchEvent(new Event("input"));
+    chin.value = "90"; chin.dispatchEvent(new Event("input"));
+    await flush();
+
+    // (30-10)=20, (60-30)=30, (90-60)=30 trên tổng 80 -> 0.25, 0.38, 0.38
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush();
+    const sent = JSON.parse(calls[0].opts.body);
+    expect(sent.face.thuong_dinh_ratio).toBeCloseTo(0.25, 2);
+    expect(sent.face.trung_dinh_ratio).toBeCloseTo(0.38, 1);
+    expect(sent.face.ha_dinh_ratio).toBeCloseTo(0.38, 1);
+  });
 });
