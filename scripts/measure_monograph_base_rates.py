@@ -1546,6 +1546,98 @@ def _build_tam_thuc_and_than_so_spaces() -> tuple[dict[str, Any], dict[str, tupl
     return meta, metrics
 
 
+def _build_tu_vi_tet_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, int, str]]]:
+    """Đo tỷ lệ nền thực nghiệm cho 12 chuyên khảo `pack_tu_vi_tet_ast.json` (PR #246)."""
+    import sxtwl
+    from engine.tu_vi import so_sanh_6_phai_hop_tuoi as s6
+    from engine.tu_vi.luu_nien_12_thang import PHAI, bang_tu_hoa
+
+    # 1) 100 năm âm lịch 1950–2049 có tháng nhuận (quét đủ từng ngày sxtwl, gom theo getLunarYear() để không lệch năm nhuận 2033)
+    leap_lunar_years: set[int] = set()
+    cur = date(1950, 1, 1)
+    end_d = date(2050, 3, 1)
+    while cur <= end_d:
+        lun = sxtwl.fromSolar(cur.year, cur.month, cur.day)
+        ly = int(lun.getLunarYear())
+        if 1950 <= ly <= 2049 and lun.isLunarLeap():
+            leap_lunar_years.add(ly)
+        cur += timedelta(days=1)
+    leap_years = len(leap_lunar_years)
+
+    # 2) Tứ Hóa 40 ô (10 can × 4 Hóa) bất đồng giữa 5 bảng phái
+    sample_th = bang_tu_hoa("mac_dinh")
+    th_div = 0
+    for st in sample_th.keys():
+        rows = [bang_tu_hoa(p)[st] for p in PHAI]
+        for hk in rows[0].keys():
+            if len({r.get(hk) for r in rows}) > 1:
+                th_div += 1
+
+    # 3) Độ sáng 14 chính tinh × 12 cung = 168 ô bất đồng giữa Tân Biên và Trung Châu
+    data_dir = PROJECT_ROOT / "data" / "tu_vi"
+    tb = json.loads((data_dir / "do_sang_tan_bien.json").read_text(encoding="utf-8"))["theo_sao"]
+    tc = json.loads((data_dir / "do_sang_trung_chau.json").read_text(encoding="utf-8"))["theo_sao"]
+    branches = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+
+    def _expand_b(star_map: dict[str, Any]) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for level, brs in star_map.items():
+            if isinstance(brs, list):
+                for br in brs:
+                    out[br] = level
+        return out
+
+    b_diff = 0
+    b_tot = 0
+    for star in sorted(tb):
+        if star not in tc:
+            continue
+        m1, m2 = _expand_b(tb[star]), _expand_b(tc[star])
+        for br in branches:
+            if br in m1 and br in m2:
+                b_tot += 1
+                if m1[br] != m2[br]:
+                    b_diff += 1
+
+    # 4) Không gian 144 cặp địa chi & 3.600 cặp Hoa Giáp từ module chuẩn
+    hop_stats = s6.quet_ty_le_nen_hop_tuoi()
+    c144 = hop_stats["chi_144_counts"]
+    c3600 = hop_stats["hoa_giap_3600_bands"]
+
+    sp_y100 = "SP_TU_VI_TET_YEARS_100"
+    sp_60 = "SP_TU_VI_TET_HOA_GIAP_60"
+    sp_40 = "SP_TU_VI_TET_TU_HOA_40"
+    sp_168 = "SP_TU_VI_TET_DO_SANG_168"
+    sp_144 = "SP_TU_VI_TET_CHI_144"
+    sp_3600 = "SP_TU_VI_TET_3600"
+    sp_720h = "SP_TU_VI_TET_HOURS_720"
+
+    meta = {
+        sp_y100: {"sample_size": 100, "description_vi": "100 năm âm lịch 1950–2049 qua sxtwl.", "deterministic_method": "sxtwl.isLunarLeap"},
+        sp_60: {"sample_size": 60, "description_vi": "60 năm Lục Thập Hoa Giáp (chu kỳ Ngũ Hổ Độn).", "deterministic_method": "exact_mod60"},
+        sp_40: {"sample_size": 40, "description_vi": "40 ô Tứ Hóa (10 Thiên Can × 4 Hóa) đối chiếu 5 bảng phái.", "deterministic_method": "engine.tu_vi.luu_nien_12_thang.bang_tu_hoa"},
+        sp_168: {"sample_size": b_tot, "description_vi": "168 ô độ sáng (14 chính tinh × 12 cung) Tân Biên vs Trung Châu.", "deterministic_method": "data/tu_vi/do_sang_{tan_bien,trung_chau}.json"},
+        sp_144: {"sample_size": 144, "description_vi": "144 cặp Địa Chi (12 × 12) hợp tuổi.", "deterministic_method": "engine.tu_vi.so_sanh_6_phai_hop_tuoi.quet_ty_le_nen_hop_tuoi"},
+        sp_3600: {"sample_size": 3600, "description_vi": "3.600 cặp Hoa Giáp (60 × 60) hợp tuổi đầu năm.", "deterministic_method": "engine.tu_vi.so_sanh_6_phai_hop_tuoi.quet_ty_le_nen_hop_tuoi"},
+        sp_720h: {"sample_size": 720, "description_vi": "720 giờ trong 1 tháng âm lịch 30 ngày (biên Dạ Tý 23:00–23:59).", "deterministic_method": "exact_hour_cycle"},
+    }
+    pred = {
+        "tu-vi-tet-luu-nien-thai-tue-tet": (sp_144, int(c144["dong_chi"]), 144, "Tỷ lệ Thái Tuế trùng chi 1 cung trong 144 cặp (12/144)"),
+        "tu-vi-tet-thang-nhuan-song-phuong-an": (sp_y100, leap_years, 100, "Tỷ lệ năm có tháng nhuận âm lịch trong 100 năm 1950–2049"),
+        "tu-vi-tet-ngu-ho-don-can-thang-gieng": (sp_60, 12, 60, "Tỷ lệ 2 Thiên Can cùng khởi 1 can tháng Giêng theo Ngũ Hổ Độn (12/60)"),
+        "tu-vi-tet-tu-hoa-luu-nien-bon-cung": (sp_40, th_div, 40, "Tỷ lệ ô Tứ Hóa bất đồng giữa 5 bảng phái Tử Vi"),
+        "tu-vi-tet-ban-do-do-sang-ba-sach": (sp_168, b_diff, b_tot, "Tỷ lệ ô độ sáng chính tinh bất đồng giữa Tân Biên và Trung Châu"),
+        "tu-vi-tet-dang-son-metaphor-not-proof": (sp_3600, int(c3600["tuong_tro_cao"]), 3600, "Tỷ lệ nền nhóm tương trợ cao trên 3.600 cặp Hoa Giáp"),
+        "tu-vi-tet-tam-hop-luc-hop-nen-144": (sp_144, int(c144["tam_hop"]) + int(c144["luc_hop"]), 144, "Tỷ lệ nền Tam Hợp + Lục Hợp trên 144 cặp chi"),
+        "tu-vi-tet-luc-xung-luc-hai-chong-hu-doa": (sp_144, int(c144["luc_xung"]) + int(c144["luc_hai"]), 144, "Tỷ lệ nền Lục Xung + Lục Hại trên 144 cặp chi"),
+        "tu-vi-tet-hop-tuoi-doi-xung-giao-hoan": (sp_144, int(c144["trung_tinh"]), 144, "Tỷ lệ nền cặp trung tính đối xứng trên 144 cặp chi"),
+        "tu-vi-tet-luu-nguyet-jaccard-chong-barnum": (sp_3600, int(c3600["can_bang_trung_tinh"]), 3600, "Tỷ lệ nền nhóm cân bằng/trung tính trên 3.600 cặp Hoa Giáp"),
+        "tu-vi-tet-da-ty-23h-tet-giao-thua": (sp_720h, 30, 720, "Tỷ lệ khung giờ biên Dạ Tý 23:00–23:59 trong 1 tháng 30 ngày"),
+        "tu-vi-tet-han-tuoi-muc-tieu-chu-dong": (sp_3600, int(c3600["can_giao_tiep_kheo"]), 3600, "Tỷ lệ nền nhóm cần giao tiếp khéo trên 3.600 cặp Hoa Giáp"),
+    }
+    return meta, pred
+
+
 def build_base_rate_report() -> dict[str, Any]:
     from engine.yi_wiki.strata12_packs import get_merged_monographs
 
@@ -1606,6 +1698,10 @@ def build_base_rate_report() -> dict[str, Any]:
         tt_meta, tt_map = _build_tam_thuc_and_than_so_spaces()
         sample_spaces.update(tt_meta)
         pred_map.update(tt_map)
+    if any(str(m.get("slug") or "").startswith("tu-vi-tet-") for m in monos):
+        tvt_meta, tvt_map = _build_tu_vi_tet_space()
+        sample_spaces.update(tvt_meta)
+        pred_map.update(tvt_map)
     monographs_out: dict[str, dict[str, Any]] = {}
     cards_out: dict[str, dict[str, Any]] = {}
     by_band = Counter()
