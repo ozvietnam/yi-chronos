@@ -79,8 +79,7 @@ function pickType(value) {
     </div>
 
     <div v-if="selectedInfo" class="cg-detail">
-      <strong>{{ selectedInfo.label }}</strong>
-      <span class="cg-orig">({{ selectedInfo.orig }})</span> — {{ selectedInfo.desc }}
+      <strong>{{ selectedInfo.label }}</strong>{{ " " }}<span class="cg-orig">({{ selectedInfo.orig }})</span> — {{ selectedInfo.desc }}
     </div>
     <p v-else class="cg-detail cg-muted">
       Chạm một dáng tay bên trên để chọn nhanh và xem ý nghĩa ẩn dụ theo truyền thống Cheiro (1894/1900).
