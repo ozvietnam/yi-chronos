@@ -1,0 +1,281 @@
+{
+  "dot": 58,
+  "van_tables": {
+    "data/tu_vi/nhan_cau_sach.json": {
+      "file": "data/tu_vi/nhan_cau_sach.json",
+      "runtime_contract": "post_sua_chu_in_sai",
+      "total_rows": 3047,
+      "found_in_wiki": 3047,
+      "missing_ids": [],
+      "ve_counts": {
+        "nguoi": 2758,
+        "nghe": 163,
+        "phu": 126
+      },
+      "founder_verified_counts": {
+        "-1": 51,
+        "0": 617,
+        "1": 2379
+      },
+      "fv_neg1_by_book": {
+        "tu-vi-dau-so-toan-thu-zh": 51
+      },
+      "fv_zero_by_book": {
+        "trung-chau-tu-vi-dau-so-2": 365,
+        "tuvi-bon-ba-tiktok": 116,
+        "tu-vi-dau-so-toan-thu-zh": 86,
+        "tu-vi-dau-so-toan-thu-vu-tai-luc": 18,
+        "tu-vi-ham-so": 16,
+        "tu-vi-nghiem-ly-toan-thu-thien-luong": 15,
+        "tu-vi-huy-tuan-tiktok": 1
+      },
+      "raw_van_mismatch_count": 9,
+      "post_sua_chu_in_sai_mismatch_count": 3,
+      "runtime_van_mismatch_count": 3,
+      "van_mismatches": [
+        {
+          "atom_id": 3941,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 63,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "a07c5ed274",
+          "raw_live_van": "6a0f1dbf2a",
+          "post_sua_chu_in_sai_van": "a07c5ed274",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 3942,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 63,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "028a2b5631",
+          "raw_live_van": "63ddcc377f",
+          "post_sua_chu_in_sai_van": "028a2b5631",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 3943,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 64,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "42f417066b",
+          "raw_live_van": "f1abd1962c",
+          "post_sua_chu_in_sai_van": "42f417066b",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 3944,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 64,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "83ab7df4d3",
+          "raw_live_van": "211ebd7f58",
+          "post_sua_chu_in_sai_van": "83ab7df4d3",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 3945,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 64,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "a5abd3ec30",
+          "raw_live_van": "12ed9f0b6e",
+          "post_sua_chu_in_sai_van": "a5abd3ec30",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 3946,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 64,
+          "founder_verified": 1,
+          "ve": "nghe",
+          "stored_van": "8cb2cef597",
+          "raw_live_van": "3b1c989a7e",
+          "post_sua_chu_in_sai_van": "8cb2cef597",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 4055,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 74,
+          "founder_verified": 1,
+          "ve": "phu",
+          "stored_van": "98b85f2ed6",
+          "raw_live_van": "f160cdf13c",
+          "post_sua_chu_in_sai_van": "98b85f2ed6",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 4062,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 75,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "8b053c069e",
+          "raw_live_van": "7ff585ae90",
+          "post_sua_chu_in_sai_van": "8b053c069e",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        },
+        {
+          "atom_id": 4064,
+          "book": "tu-vi-dau-so-toan-thu-vu-tai-luc",
+          "page": 75,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "c34a558202",
+          "raw_live_van": "8e55699ba2",
+          "post_sua_chu_in_sai_van": "c34a558202",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
+        }
+      ],
+      "post_sua_chu_in_sai_mismatches": [
+        {
+          "atom_id": 5834,
+          "book": "tu-vi-ham-so",
+          "page": 140,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "7f859a0a73",
+          "raw_live_van": "7f859a0a73",
+          "post_sua_chu_in_sai_van": "f81aae0d21",
+          "matches_raw": true
+        },
+        {
+          "atom_id": 5903,
+          "book": "tu-vi-ham-so",
+          "page": 176,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "935319186d",
+          "raw_live_van": "935319186d",
+          "post_sua_chu_in_sai_van": "0cac6c9c3c",
+          "matches_raw": true
+        },
+        {
+          "atom_id": 17760,
+          "book": "tu-vi-ham-so",
+          "page": 211,
+          "founder_verified": 1,
+          "ve": "nguoi",
+          "stored_van": "b312fa4fd5",
+          "raw_live_van": "b312fa4fd5",
+          "post_sua_chu_in_sai_van": "8c2fd9774e",
+          "matches_raw": true
+        }
+      ]
+    },
+    "data/tu_vi/y_mo_cua.json": {
+      "file": "data/tu_vi/y_mo_cua.json",
+      "runtime_contract": "raw",
+      "total_rows": 411,
+      "found_in_wiki": 411,
+      "missing_ids": [],
+      "ve_counts": null,
+      "founder_verified_counts": {
+        "1": 411
+      },
+      "fv_neg1_by_book": {},
+      "fv_zero_by_book": {},
+      "raw_van_mismatch_count": 0,
+      "post_sua_chu_in_sai_mismatch_count": 1,
+      "runtime_van_mismatch_count": 0,
+      "van_mismatches": [],
+      "post_sua_chu_in_sai_mismatches": [
+        {
+          "atom_id": 1045654,
+          "book": "trung-chau-tu-vi-dau-so-2",
+          "page": 669,
+          "founder_verified": 1,
+          "ve": null,
+          "stored_van": "638b4bb2b7",
+          "raw_live_van": "638b4bb2b7",
+          "post_sua_chu_in_sai_van": "93865705f7",
+          "matches_raw": true
+        }
+      ]
+    }
+  },
+  "ocr_cung_phu_the": {
+    "pattern": "cung\\s+phụ\\s+thê (re.I)",
+    "total_line_hits": 10,
+    "total_occurrences": 12,
+    "page_file_line_hits": 5,
+    "page_file_occurrences": 6,
+    "content_file_line_hits": 5,
+    "content_file_occurrences": 6,
+    "files": [
+      "data/restored_books/kinh-dich-va-he-nhi-phan/content.md",
+      "data/restored_books/kinh-dich-va-he-nhi-phan/pages/p0637.md",
+      "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
+      "data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md",
+      "data/restored_books/tu-vi-ham-so/content.md",
+      "data/restored_books/tu-vi-ham-so/pages/p0042.md"
+    ],
+    "hits": [
+      {
+        "path": "data/restored_books/kinh-dich-va-he-nhi-phan/content.md",
+        "line": 19056,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/kinh-dich-va-he-nhi-phan/pages/p0637.md",
+        "line": 9,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
+        "line": 10130,
+        "occurrences": 2
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
+        "line": 10132,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
+        "line": 10134,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md",
+        "line": 3,
+        "occurrences": 2
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md",
+        "line": 5,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/trung-chau-tu-vi-dau-so-2/pages/p0381.md",
+        "line": 7,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/tu-vi-ham-so/content.md",
+        "line": 1581,
+        "occurrences": 1
+      },
+      {
+        "path": "data/restored_books/tu-vi-ham-so/pages/p0042.md",
+        "line": 44,
+        "occurrences": 1
+      }
+    ]
+  }
+}
