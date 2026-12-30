@@ -230,7 +230,7 @@ def compose_plain_summary(core: dict, cycles: dict | None = None) -> dict:
 
 PARADIGM_NOTE = (
     "Thần Số ở đây đọc cấu trúc qua số — không bói tốt/xấu. "
-    "Câu hỏi đúng: 'cấu trúc này mời bạn quan-sát và luyện điều gì?', "
+    "Câu hỏi đúng: 'cấu trúc này mời bạn quan sát và luyện điều gì?', "
     "không phải 'tương lai sẽ ra sao'."
 )
 
@@ -291,7 +291,7 @@ def compose_reading(
     if cycles:
         reading["cycles_hint"] = (
             "Chu kỳ (Đỉnh Vận / Thử Thách / Năm–Tháng–Ngày Cá Nhân) "
-            "là khí giai đoạn để quan-sát — không đoán được-mất."
+            "là khí giai đoạn để quan sát — không đoán được-mất."
         )
         py = cycles.get("personal_year")
         if py:

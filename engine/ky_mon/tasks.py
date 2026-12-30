@@ -109,7 +109,7 @@ TASK_PROFILES = {
         "favored_mon": ["死"],          # ĐẶC THÙ: Tử môn TỐT cho tang lễ
         "favored_cach_cuc": ["Vật Giả", "Quy Giả"],
         "avoid_cach_cuc": ["Thiên Độn", "Địa Độn", "Quỷ Độn", "Phong Độn", "Vân Độn", "Long Độn", "Hổ Độn"],  # Cửu Độn kỵ an táng
-        "note": "Tử môn ĐẶC THÙ TỐT cho tang lễ (ngoại lệ paradigm). Vật Giả/Quy Giả phù hợp. CỬU ĐỘN kỵ an táng.",
+        "note": "Tử môn đặc thù hợp cho tang lễ (ngoại lệ cổ điển). Vật Giả/Quy Giả phù hợp. Cửu Độn kỵ an táng.",
     },
     "Tu sửa mộ": {
         "label": "Tu sửa mộ",
