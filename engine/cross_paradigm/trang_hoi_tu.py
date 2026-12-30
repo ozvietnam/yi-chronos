@@ -475,7 +475,7 @@ def build_trang_hoi_tu(
             else ("can_tiet_giam" if is_pct and pct > 55.0 else "can_boi_duong")
         )
         facts = extract_bat_tu_facts(bt_raw)
-        citations_by_school["bat_tu"] = _pull_citations("bat_tu", facts, limit=2)
+        citations_by_school["bat_tu"] = _pull_citations("bat_tu", facts, limit=4)
         if dt_el:
             elements_seen.append(dt_el)
         if dm_el:
@@ -539,7 +539,7 @@ def build_trang_hoi_tu(
         short = _summarize_tv_short(chosen_la)
         facts = extract_tu_vi_facts({"tu_vi": chosen_la})
         from engine.tu_vi.soat_bai import DuKien
-        citations_by_school["tu_vi"] = _pull_citations("tu_vi", facts, limit=2, soat_dk=DuKien(ls=dict(chosen_la)))
+        citations_by_school["tu_vi"] = _pull_citations("tu_vi", facts, limit=4, soat_dk=DuKien(ls=dict(chosen_la)))
         if short["cuc_element"]:
             elements_seen.append(short["cuc_element"])
         direction = "can_boi_duong" if short["sat_count_at_menh"] else "can_bang"
@@ -628,7 +628,7 @@ def build_trang_hoi_tu(
 
         hl = cast_ha_lac(birth_datetime_local=chuan_birth, timezone=tz_birth, gender=gender_norm)
         facts = extract_tq_tnow_facts("ha_lac", {"ha_lac": hl})
-        citations_by_school["ha_lac"] = _pull_citations("ha_lac", facts, limit=1)
+        citations_by_school["ha_lac"] = _pull_citations("ha_lac", facts, limit=2)
         tien = (hl.get("tien_thien_quai") or {}).get("name_vi", "?")
         hau = (hl.get("hau_thien_quai") or {}).get("name_vi", "?")
         return {
@@ -726,7 +726,26 @@ def build_trang_hoi_tu(
         tv_el = _canon_element(nv.trung_van_hanh)
         if tv_el:
             elements_seen.append(tv_el)
-        citations_by_school["dong_y_van_khi"] = _pull_citations("dong_y_van_khi", {}, limit=1)
+        dy_facts: dict[str, Any] = {
+            "xet_nam_van_khi": True,
+            "tham_chieu_van_khi_nam": True,
+        }
+        if dm_el:
+            dy_facts["dm_element"] = dm_el
+        if nv.trung_van_hanh:
+            dy_facts["trung_van"] = nv.trung_van_hanh
+        _m = as_of_dt.month
+        if _m in (2, 3, 4):
+            dy_facts["mua_xuan_sinh_khi"] = True
+        elif _m in (5, 6, 7):
+            dy_facts["mua_ha_nang_luong_cao"] = True
+        elif _m in (8, 9, 10):
+            dy_facts["mua_thu_chuyen_se"] = True
+        else:
+            dy_facts["mua_dong_sang_ngan"] = True
+        if "thái quá" in str(nv.thai_qua_bat_cap or "").lower():
+            dy_facts["yeu_to_thai_qua"] = True
+        citations_by_school["dong_y_van_khi"] = _pull_citations("dong_y_van_khi", dy_facts, limit=2)
         return {
             "year": as_of_dt.year,
             "trung_van": nv.trung_van_hanh,
@@ -755,10 +774,12 @@ def build_trang_hoi_tu(
             birth_year=lunar_birth_year,
         )
         items = list(tn.get("items") or [])
+        _owner_rank = {"binh_hoa": 0, "luc_xung_chi": -1, "thien_khac_dia_xung": -2}
         ranked = sorted(
             items,
             key=lambda it: (
                 -len(it.get("flags_ky") or []),
+                _owner_rank.get((it.get("owner_compatibility") or {}).get("loai"), 0),
                 int(it.get("summary_score") or 0),
                 1 if (it.get("hoang_hac") or {}).get("is_hoang_dao") else 0,
             ),
@@ -820,6 +841,16 @@ def build_trang_hoi_tu(
             pt_facts["east_west_group"] = menh_group
         citations_by_school["phong_thuy"] = _pull_citations("phong_thuy", pt_facts, limit=1)
         top_dates = ", ".join(w["date"] for w in auspicious_windows if w.get("date"))
+        first_w = auspicious_windows[0] if auspicious_windows else None
+        first_detail = ""
+        if first_w and first_w.get("date"):
+            cc_d = first_w.get("can_chi_day") or "?"
+            tr_d = first_w.get("truc") or "?"
+            own_note_low = (first_w.get("owner_note") or "").lower()
+            own_tag = "lục xung" if "lục xung" in own_note_low else ("khắc xung" if "khắc xung" in own_note_low else "bình hòa")
+            first_detail = f" Chọn {first_w['date']} ({cc_d}, Trực {tr_d}, {own_tag})."
+        _menh_group_vi = {"dong": "Đông Tứ Mệnh", "tay": "Tây Tứ Mệnh"}.get(menh_group, menh_group)
+        group_lbl = f"{_menh_group_vi}: " if _menh_group_vi else ""
         return {
             "auspicious_count": len(auspicious_windows),
             "hoang_dao_rate": tn.get("hoang_dao_rate"),
@@ -827,8 +858,9 @@ def build_trang_hoi_tu(
             "cung_phi": menh_quai or None,
             "primary_cat_directions": cat_dirs,
             "summary_vi": (
-                (f"Cung {menh_quai} ({', '.join(cat_dirs)}). " if menh_quai and cat_dirs else "")
+                (f"Cung {menh_quai} ({group_lbl}{', '.join(cat_dirs)}). " if menh_quai and cat_dirs else "")
                 + f"3 ngày thuận gần nhất: {top_dates or 'chưa đủ dữ liệu'}."
+                + first_detail
                 + (f" Dương Trạch khí hậu {pt_phys_score:.1f}/100 ({pt_bt_group or '?'})." if dt_info else "")
             ),
         }
@@ -1039,12 +1071,38 @@ def build_trang_hoi_tu(
             "cach_dung": "Ưu tiên giải pháp thông gió và che nắng thực đo trước khi bố trí phong thủy biểu trưng.",
         })
 
-    # ── 5 mặt đời sống (`domains`) kèm trích dẫn sách cổ thật từ strata12 ──
-    def _gather(schools: tuple[str, ...], limit: int = 3) -> list[dict[str, Any]]:
+    # ── 5 mặt đời sống (`domains`) kèm trích dẫn sách cổ thật từ strata12 (chia suất theo phái, tránh lặp card) ──
+    used_card_ids: set[str] = set()
+
+    def _gather_plan(plan: tuple[tuple[str, int], ...], limit: int = 3) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
-        for s in schools:
-            out.extend(citations_by_school.get(s, []))
-        return out[:limit]
+        fallback: list[dict[str, Any]] = []
+        seen_local: set[str] = set()
+        for school, quota in plan:
+            taken = 0
+            for c in citations_by_school.get(school, []):
+                cid = str(c.get("card_id") or "")
+                if cid and cid in seen_local:
+                    continue
+                if cid:
+                    seen_local.add(cid)
+                if cid and cid in used_card_ids:
+                    fallback.append(c)
+                    continue
+                out.append(c)
+                if cid:
+                    used_card_ids.add(cid)
+                taken += 1
+                if len(out) >= limit:
+                    return out
+                if taken >= quota:
+                    break
+        if len(out) < limit:
+            for c in fallback:
+                out.append(c)
+                if len(out) >= limit:
+                    break
+        return out
 
     domains: dict[str, dict[str, Any]] = {
         "su_nghiep": {
@@ -1055,11 +1113,10 @@ def build_trang_hoi_tu(
                 p for p in (
                     (bt_sum or {}).get("summary_vi"),
                     ((tv_sum or {}).get("domain_palaces") or {}).get("quan_loc"),
-                    (hc_sum or {}).get("summary_vi"),
                     (ts_sum or {}).get("summary_vi"),
                 ) if p
             ) or "Chưa đủ dữ liệu đầu vào.",
-            "citations": _gather(("bat_tu", "hoang_cuc", "ky_mon", "tu_vi")),
+            "citations": _gather_plan((("bat_tu", 2), ("hoang_cuc", 1), ("ky_mon", 1), ("tu_vi", 1))),
         },
         "tai_chinh": {
             "title_vi": DOMAIN_TABS["tai_chinh"][0],
@@ -1072,7 +1129,7 @@ def build_trang_hoi_tu(
                     (school_details.get("luc_hao") or {}).get("summary_vi"),
                 ) if p
             ) or "Chưa đủ dữ liệu đầu vào.",
-            "citations": _gather(("tu_vi", "ha_lac", "luc_hao")),
+            "citations": _gather_plan((("tu_vi", 2), ("ha_lac", 1), ("luc_hao", 1))),
         },
         "tinh_cam_gia_dao": {
             "title_vi": DOMAIN_TABS["tinh_cam_gia_dao"][0],
@@ -1085,7 +1142,7 @@ def build_trang_hoi_tu(
                     (school_details.get("nhan_tuong_hoc") or {}).get("summary_vi"),
                 ) if p
             ) or "Giữ nhịp giao tiếp minh bạch trong gia đình và đối chiếu thêm hồ sơ song phương khi cần.",
-            "citations": _gather(("tu_vi", "ha_lac", "thiet_ban", "mai_hoa", "nhan_tuong_hoc")),
+            "citations": _gather_plan((("tu_vi", 1), ("thiet_ban", 1), ("ha_lac", 1), ("mai_hoa", 1), ("nhan_tuong_hoc", 1))),
         },
         "suc_khoe": {
             "title_vi": DOMAIN_TABS["suc_khoe"][0],
@@ -1095,7 +1152,7 @@ def build_trang_hoi_tu(
                 (dy_sum or {}).get("summary_vi")
                 or "Theo dõi nhịp ngủ, ăn uống và vận động theo mùa; có triệu chứng thực tế cần khám bác sĩ."
             ),
-            "citations": _gather(("dong_y_van_khi", "bat_tu")),
+            "citations": _gather_plan((("dong_y_van_khi", 1), ("bat_tu", 2), ("nhan_tuong_hoc", 1))),
         },
         "thoi_diem_phuong_vi": {
             "title_vi": DOMAIN_TABS["thoi_diem_phuong_vi"][0],
@@ -1108,7 +1165,7 @@ def build_trang_hoi_tu(
                     (school_details.get("dai_luc_nham") or {}).get("summary_vi"),
                 ) if p
             ) or "Ưu tiên thông thoáng tự nhiên và chọn khung ngày thuận theo lịch làm việc thực tế.",
-            "citations": _gather(("phong_thuy", "ky_mon", "luc_hao")),
+            "citations": _gather_plan((("phong_thuy", 1), ("ky_mon", 1), ("luc_hao", 1))),
         },
     }
 
