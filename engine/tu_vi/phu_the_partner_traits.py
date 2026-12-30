@@ -129,7 +129,7 @@ TU_VI_TRAITS = {
         },
         {
             "category": "sức_khỏe",
-            "warning": "'Vô tình' + sát tinh xung khởi → đề phòng BẠN ĐỜI ĐỘT NHIÊN BỆNH",
+            "warning": "'Vô tình' + sát tinh xung khởi → sách cổ nhắc lưu tâm chăm sóc sức khỏe định kỳ cho bạn đời",
             "source": "Trung Châu Q2 p570",
         },
     ],
@@ -230,7 +230,7 @@ THAI_DUONG_TRAITS = {
         },
         {
             "category": "quan_hệ",
-            "warning": "Thái Dương Hóa Kỵ Tý + Địa Không/Kiếp → NỮ mệnh SỚM LÀM QUẢ PHỤ; nam SAU 30 tuổi dễ thay lòng",
+            "warning": "Thái Dương Hóa Kỵ Tý + Địa Không/Kiếp → sách cổ (*Trung Châu Q2*) ghi nhận đường tình cảm nhiều thử thách, cần chăm sóc sự gắn kết và chia sẻ sau tuổi 30",
             "gender_specific": True,
             "source": "Trung Châu Q2 p575-576",
         },
@@ -256,8 +256,8 @@ THAI_DUONG_TRAITS = {
     "Thái Dương+Thái Âm_1_7": [
         {
             "category": "quan_hệ",
-            "trait": "Nam mệnh cát + sinh đêm → VỢ HIẾP ĐÁP CHỒNG (đặc biệt cung Sửu)",
-            "warning": "Sát-kỵ-hình → VÌ VỢ PHÁ GIA (cung Sửu, sinh đêm nặng nhất)",
+            "trait": "Nam mệnh cát + sinh đêm → sách cổ (*Trung Châu Q2*) ghi nhận bạn đời có cá tính mạnh, dễ nắm thế chủ động trong gia đình (đặc biệt cung Sửu)",
+            "warning": "Sát-kỵ-hình → cần minh bạch tài chính chung và thống nhất vai trò để tránh hao tổn (cung Sửu, sinh đêm cần lưu ý hơn)",
             "gender": "nam",
             "source": "Trung Châu Q2 §5.3.3 p576",
         },
@@ -269,7 +269,7 @@ THAI_DUONG_TRAITS = {
         },
         {
             "category": "tính_cách",
-            "warning": "Nữ + Thái Dương Hóa Kỵ → CHỒNG NHIỀU NẠN TAI BỆNH TẬT, có sát → hình khắc / sinh ly",
+            "warning": "Nữ + Thái Dương Hóa Kỵ → sách cổ lưu ý giai đoạn nhiều áp lực sức khỏe hoặc đi lại cho bạn đời; nên cùng giữ nhịp nghỉ ngơi và giao tiếp mềm mỏng",
             "gender": "nữ",
             "source": "Trung Châu Q2 p577",
         },
@@ -307,7 +307,7 @@ THAI_DUONG_TRAITS = {
         },
         {
             "category": "quan_hệ",
-            "warning": "Rất kỵ Đà La / Hỏa Tinh đồng / Kình + Linh đồng → vợ chồng KHÔNG sống đến bạc đầu",
+            "warning": "Rất kỵ Đà La / Hỏa Tinh đồng / Kình + Linh đồng → sách cổ lưu ý hôn nhân dễ nhiều thử thách dài hạn, cần kiên nhẫn vun đắp",
             "source": "Trung Châu Q2 p513",
         },
         {
@@ -368,20 +368,20 @@ VU_KHUC_TRAITS = {
         },
         {
             "category": "tính_cách",
-            "warning": "Vũ Hóa Kỵ + nữ → HÔN NHÂN GIỮA CHỪNG ĐỨT ĐOẠN (chồng mắc bệnh hoặc thay lòng)",
+            "warning": "Vũ Hóa Kỵ + nữ → sách cổ (*Trung Châu Q2*) lưu ý giai đoạn biến động giữa chừng về sức khỏe hoặc sự tin cậy, cần chủ động lắng nghe nhau",
             "gender": "nữ",
             "source": "Trung Châu Q2 p580",
         },
         {
             "category": "lịch_sử",
-            "warning": "Sao lẻ phụ-tá → MẠNG TÁI HÔN. Đào hoa hội → sau kết hôn vẫn bị người đã có gia đình theo đuổi (nữ nặng hơn)",
+            "warning": "Sao lẻ phụ-tá → sách cổ ghi nhận đường duyên thường qua trải nghiệm dài mới ổn định. Đào hoa hội → cần giữ ranh giới quan hệ rõ ràng sau kết hôn",
             "source": "Trung Châu Q2 p580",
         },
     ],
     "Vũ Khúc+Tham Lang_1_7": [
         {
             "category": "tính_cách",
-            "trait": "Bạn đời KEO KIỆT, BỦN XỈN, xem nặng tiền bạc, kiểm soát tiền bạc của mệnh tạo",
+            "trait": "Bạn đời rất chặt chẽ về tài chính, xem nặng kế hoạch tiền bạc (cần thống nhất rõ cách quản lý chi tiêu chung)",
             "warning": "Lộc Tồn/Hóa Lộc hội → KHÔNG đúng — chồng giàu sung túc / vợ tự kinh doanh",
             "source": "Trung Châu Q2 §5.3.4 p580",
         },
@@ -486,7 +486,7 @@ LIEM_TRINH_TRAITS = {
         },
         {
             "category": "lịch_sử",
-            "warning": "Hỏa-Linh đồng → bạn đời SUY SỤP NHANH; sát nặng + Thiên Hình → có thể phẫu thuật",
+            "warning": "Hỏa-Linh đồng → sách cổ ghi nhận giai đoạn áp lực tâm lý căng thẳng; sát nặng + Thiên Hình → lưu ý chăm sóc sức khỏe và thăm khám định kỳ khi cần",
             "source": "Trung Châu Q2 p524",
         },
     ],
@@ -564,7 +564,7 @@ THAI_AM_TRAITS = {
         },
         {
             "category": "tâm_lý",
-            "warning": "Đà-Linh-Kỵ-Âm Sát-Không-Kiếp-Hình tụ → có thể TỰ KỶ, mặc cảm",
+            "warning": "Đà-Linh-Kỵ-Âm Sát-Không-Kiếp-Hình tụ → sách cổ ghi nhận xu hướng dễ thu mình, tự ti; nên đồng hành ấm áp và tìm hỗ trợ chuyên môn khi cần",
             "source": "Trung Châu Q2 p529",
         },
         {
@@ -680,7 +680,7 @@ THAT_SAT_TRAITS = {
     "Thất Sát_X_single": [
         {
             "category": "tính_cách",
-            "trait": "Bạn đời BẠO LIỆT, mạnh mẽ — có thời kỳ gian khổ trong đời. Khí cương cường",
+            "trait": "Bạn đời quyết liệt, mạnh mẽ — có thời kỳ gian khổ trong đời. Khí cương cường",
             "source": "Trung Châu Q2 §5.1.13 p543",
         },
         {
@@ -690,7 +690,7 @@ THAT_SAT_TRAITS = {
         },
         {
             "category": "sức_khỏe",
-            "warning": "Kình-Linh + Thiên Hình + Âm Sát-Hư-Đại Hao → có thể PHẠM PHÁP HÌNH SỰ",
+            "warning": "Kình-Linh + Thiên Hình + Âm Sát-Hư-Đại Hao → sách cổ cảnh báo rủi ro xung đột hoặc tranh chấp quy tắc/pháp lý; cần giữ kỷ luật và minh bạch giấy tờ",
             "source": "Trung Châu Q2 p544",
         },
     ],
@@ -706,7 +706,7 @@ PHA_QUAN_TRAITS = {
         },
         {
             "category": "lịch_sử",
-            "warning": "Phu Thê dễ TÁI HÔN — cần Hóa Lộc/Quyền hỗ trợ. Phá Quân ở Hợi/Tý/Sửu + Văn Khúc → 'tàn tật rời xa quê hương' (cách cổ)",
+            "warning": "Sách cổ (*Trung Châu Q2*) lưu ý đường duyên dễ trải biến động, cần Hóa Lộc/Quyền hỗ trợ. Phá Quân ở Hợi/Tý/Sửu + Văn Khúc → sách cổ diễn đạt hình ảnh vất vả, cần đi xa lập nghiệp và giữ an toàn sức khỏe",
             "source": "Trung Châu Q2 §5.1.14 p547",
         },
         {
