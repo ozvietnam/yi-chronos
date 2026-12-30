@@ -4007,7 +4007,9 @@ def yi_lexicon_stats() -> dict:
 
 
 @app.post("/api/yi-lexicon/concepts")
-def yi_lexicon_create_concept(req: LexiconConceptCreateRequest) -> dict:
+def yi_lexicon_create_concept(req: LexiconConceptCreateRequest, request: Request) -> dict:
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import add_concept
     c = add_concept(**req.model_dump())
     return {"status": "ok", "concept": c.to_dict()}
@@ -4036,7 +4038,9 @@ def yi_lexicon_get_concept(concept_id: int) -> dict:
 
 
 @app.post("/api/yi-lexicon/mappings")
-def yi_lexicon_add_mapping(req: LexiconMappingCreateRequest) -> dict:
+def yi_lexicon_add_mapping(req: LexiconMappingCreateRequest, request: Request) -> dict:
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import add_mapping
     m = add_mapping(**req.model_dump())
     return {"status": "ok", "mapping": m.to_dict()}
@@ -4051,15 +4055,19 @@ def yi_lexicon_reverse_lookup(dim_type: str, dim_value: str, limit: int = 50) ->
 
 
 @app.post("/api/yi-lexicon/interpret")
-def yi_lexicon_interpret(req: LexiconInterpretRequest) -> dict:
+def yi_lexicon_interpret(req: LexiconInterpretRequest, request: Request) -> dict:
     """Parse free-text observation → symbolic context (cho LLM prompt enrichment)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.parser import interpret_observation
     ctx = interpret_observation(req.text, schools=req.schools)
     return {"status": "ok", "context": ctx.to_dict()}
 
 
 @app.post("/api/yi-lexicon/corpora")
-def yi_lexicon_register_corpus(req: LexiconCorpusRegisterRequest) -> dict:
+def yi_lexicon_register_corpus(req: LexiconCorpusRegisterRequest, request: Request) -> dict:
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.ingestion import register_corpus
     cid = register_corpus(**req.model_dump())
     return {"status": "ok", "corpus_id": cid}
@@ -4072,16 +4080,20 @@ def yi_lexicon_list_corpora() -> dict:
 
 
 @app.post("/api/yi-lexicon/ingest")
-def yi_lexicon_ingest(req: LexiconIngestRequest) -> dict:
+def yi_lexicon_ingest(req: LexiconIngestRequest, request: Request) -> dict:
     """Read corpus + LLM extract concepts/mappings + YOLO auto-merge."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.ingestion import ingest_corpus
     result = ingest_corpus(req.corpus_id, max_chunks=req.max_chunks)
     return {"status": "ok", "result": result.__dict__}
 
 
 @app.post("/api/yi-lexicon/distill")
-def yi_lexicon_distill(req: LexiconDistillRequest) -> dict:
+def yi_lexicon_distill(req: LexiconDistillRequest, request: Request) -> dict:
     """Distill knowledge from a completed council session."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.distill import distill_from_council
     result = distill_from_council(req.root_id)
     return {"status": "ok", "result": result.__dict__}
@@ -4095,9 +4107,11 @@ def yi_lexicon_distill_queue(status: str | None = None, limit: int = 100) -> dic
 
 
 @app.post("/api/yi-lexicon/distill-queue/{item_id}/resolve")
-def yi_lexicon_resolve_distill(item_id: int, req: LexiconResolveItemRequest) -> dict:
+def yi_lexicon_resolve_distill(item_id: int, req: LexiconResolveItemRequest, request: Request) -> dict:
     """Duyệt distill item — vòng YOLO khép: approve → verify mappings,
     reject → rollback (gỡ mapping/concept đã auto-merge khỏi lexicon)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import review_distill_item
     result = review_distill_item(item_id, status=req.status, reviewer_note=req.reviewer_note)
     return {"status": "ok" if result["found"] else "not_found", "review": result}
@@ -4114,8 +4128,10 @@ def yi_lexicon_list_conflicts(status: str = "open", limit: int = 50) -> dict:
 
 
 @app.post("/api/yi-lexicon/conflicts/{conflict_group_id}/resolve")
-def yi_lexicon_resolve_conflict(conflict_group_id: int, req: LexiconResolveConflictRequest) -> dict:
+def yi_lexicon_resolve_conflict(conflict_group_id: int, req: LexiconResolveConflictRequest, request: Request) -> dict:
     """Anh chốt conflict — 'resolved' (chọn primary) | 'kept_all' | 'dismissed'."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon import resolve_conflict
     ok = resolve_conflict(
         conflict_group_id,
@@ -4244,8 +4260,10 @@ class LibraryUpdateRequest(BaseModel):
 
 
 @app.patch("/api/yi-lexicon/library/books/{corpus_id}")
-def yi_lexicon_library_update_book(corpus_id: int, req: LibraryUpdateRequest) -> dict:
+def yi_lexicon_library_update_book(corpus_id: int, req: LibraryUpdateRequest, request: Request) -> dict:
     """Anh edits book metadata (tier / status / schools / notes)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.store import update_corpus
     payload = req.model_dump(exclude_unset=True)
     # If anh manually decides tier, mark provenance
@@ -4265,7 +4283,7 @@ class LibrarianAnalyzeRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/library/analyze")
-def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest) -> dict:
+def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest, request: Request) -> dict:
     """Run Thủ thư analysis on a PDF.
 
     1. Page count + cover thumbnail
@@ -4273,6 +4291,8 @@ def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest) -> dict:
     3. If not in manifest: OCR 5-6 intro pages → LLM classify
     4. If `register=True`: insert into corpora table with status='queued'
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import analyze_book, register_proposal_as_corpus
     prop = analyze_book(req.file_path, ocr_pages=req.ocr_pages, skip_llm=req.skip_llm)
     out: dict = {"status": "ok", "proposal": prop.to_dict()}
@@ -4286,7 +4306,7 @@ def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest) -> dict:
 
 
 @app.post("/api/yi-lexicon/library/scan-text-layers")
-def yi_lexicon_scan_text_layers(only_unprobed: bool = False) -> dict:
+def yi_lexicon_scan_text_layers(request: Request, only_unprobed: bool = False) -> dict:
     """Probe text layer của tất cả PDFs trong thư viện. Phân loại:
     - text_layer (chars/page ≥ 200) → restore qua MarkItDown (1300x faster)
     - hybrid (50-200) → MarkItDown + OCR fallback
@@ -4295,6 +4315,8 @@ def yi_lexicon_scan_text_layers(only_unprobed: bool = False) -> dict:
     Lưu kết quả vào corpora.restore_method.
     `only_unprobed=true` để skip sách đã probe.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import scan_library_text_layers
     result = scan_library_text_layers(
         update_corpora=True, only_unprobed=only_unprobed,
@@ -4303,8 +4325,10 @@ def yi_lexicon_scan_text_layers(only_unprobed: bool = False) -> dict:
 
 
 @app.get("/api/yi-lexicon/library/classify/{corpus_id}")
-def yi_lexicon_classify_one(corpus_id: int) -> dict:
+def yi_lexicon_classify_one(corpus_id: int, request: Request) -> dict:
     """Probe + classify text layer cho 1 sách. Live (không cache)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import classify_text_layer
     from engine.yi_lexicon.store import get_corpus, update_corpus
     c = get_corpus(corpus_id=corpus_id)
@@ -4322,12 +4346,14 @@ def yi_lexicon_classify_one(corpus_id: int) -> dict:
 
 
 @app.post("/api/yi-lexicon/library/sync")
-def yi_lexicon_library_sync(skip_llm: bool = True) -> dict:
+def yi_lexicon_library_sync(request: Request, skip_llm: bool = True) -> dict:
     """Scan `thư viện sách/` and sync all PDFs into corpora table.
 
     `skip_llm=True` (default) uses only filename + manifest — fast bulk scan.
     Set `skip_llm=False` to run LLM classifier on every uncatalogued book (slow + costs API).
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import sync_library_to_corpora
     result = sync_library_to_corpora(skip_llm=skip_llm)
     return {"status": "ok", **result}
@@ -4355,8 +4381,10 @@ class AddSchoolRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/schools")
-def yi_lexicon_add_school(req: AddSchoolRequest) -> dict:
+def yi_lexicon_add_school(req: AddSchoolRequest, request: Request) -> dict:
     """Register a new school dynamically."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.librarian import add_school
     return {"status": "ok", "school": add_school(req.key, req.vi_label, req.color)}
 
@@ -4375,12 +4403,14 @@ class RestoreRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/restore")
-def yi_lexicon_restore(req: RestoreRequest) -> dict:
+def yi_lexicon_restore(req: RestoreRequest, request: Request) -> dict:
     """Trigger restoration pipeline for a book.
 
     Long-running — for production use a background task queue. For pilot,
     call blocking and stream progress via SSE later. Here we run synchronously.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration import restore_book, RestorationConfig
     cfg = RestorationConfig(
         ocr_backend=req.ocr_backend,
@@ -4605,8 +4635,10 @@ class FigureUpdateRequest(BaseModel):
 
 @app.patch("/api/yi-lexicon/restored/{corpus_id}/figures/{figure_id}")
 def yi_lexicon_update_figure(corpus_id: int, figure_id: str,
-                              req: FigureUpdateRequest) -> dict:
+                              req: FigureUpdateRequest, request: Request) -> dict:
     """Update figure status / paste SVG redraw."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.manifest import save_manifest
     from pathlib import Path as _P
     corpus, manifest = _load_book_manifest(corpus_id)
@@ -4821,12 +4853,14 @@ class CreatePlanRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/restored/plan")
-def yi_lexicon_create_plan(req: CreatePlanRequest) -> dict:
+def yi_lexicon_create_plan(req: CreatePlanRequest, request: Request) -> dict:
     """Lập (hoặc làm mới) kế hoạch phục chế cho 1 cuốn.
 
     Bao gồm: sample 5 trang qua Tesseract nhanh, chia batch Phase 1, ước tính ETA.
     KHÔNG trigger pipeline — chỉ ghi plan.md + plan.json để anh duyệt.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.plan import create_plan
     try:
         plan = create_plan(
@@ -4845,8 +4879,10 @@ class AdvancePhaseRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/restored/plan/advance")
-def yi_lexicon_advance_phase(req: AdvancePhaseRequest) -> dict:
+def yi_lexicon_advance_phase(req: AdvancePhaseRequest, request: Request) -> dict:
     """Move plan to next phase. Chỉ anh quyết định khi thực sự xong phase trước."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.plan import load_plan, advance_phase, save_plan
     plan = load_plan(req.corpus_id)
     if not plan:
@@ -4866,8 +4902,10 @@ class MarkBatchRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/restored/plan/batch")
-def yi_lexicon_mark_batch(req: MarkBatchRequest) -> dict:
+def yi_lexicon_mark_batch(req: MarkBatchRequest, request: Request) -> dict:
     """Update one Phase 1 batch's status (manual or after pipeline run)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.plan import (
         load_plan, mark_batch, save_plan, append_log
     )
@@ -4891,8 +4929,10 @@ class AppendNoteRequest(BaseModel):
 
 
 @app.post("/api/yi-lexicon/restored/plan/note")
-def yi_lexicon_append_plan_note(req: AppendNoteRequest) -> dict:
+def yi_lexicon_append_plan_note(req: AppendNoteRequest, request: Request) -> dict:
     """Append a note to the plan (overall or per-phase)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_lexicon.restoration.plan import load_plan, save_plan, append_log
     plan = load_plan(req.corpus_id)
     if not plan:
@@ -4909,8 +4949,10 @@ def yi_lexicon_append_plan_note(req: AppendNoteRequest) -> dict:
 
 
 @app.get("/api/yi-lexicon/restore/ollama-status")
-def yi_lexicon_ollama_status() -> dict:
+def yi_lexicon_ollama_status(request: Request) -> dict:
     """Check Ollama server + list installed models. UI hiển thị anh có cài chưa."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.ai.registry import get_registry
     p = get_registry().get("ollama")
     return {
@@ -4935,12 +4977,14 @@ class ResearchRunRequest(BaseModel):
 
 
 @app.post("/api/yi-research/run")
-def yi_research_run(req: ResearchRunRequest) -> dict:
+def yi_research_run(req: ResearchRunRequest, request: Request) -> dict:
     """Trigger autonomous research job. Returns job_id; poll /jobs/{id} for progress.
 
     Backend dùng GPT Researcher (Apache-2.0, 27k★) + provider của anh.
     Default: Ollama qwen3:32b free + DuckDuckGo search free.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_research.jobs import create_job, spawn_research_subprocess
     job = create_job(
         query=req.query,
@@ -4958,8 +5002,10 @@ def yi_research_run(req: ResearchRunRequest) -> dict:
 
 
 @app.get("/api/yi-research/jobs/{job_id}")
-def yi_research_job_status(job_id: str) -> dict:
+def yi_research_job_status(job_id: str, request: Request) -> dict:
     """Get current state of research job. Frontend polls this every 5s."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_research.jobs import load_job
     job = load_job(job_id)
     if not job:
@@ -4968,8 +5014,10 @@ def yi_research_job_status(job_id: str) -> dict:
 
 
 @app.get("/api/yi-research/jobs")
-def yi_research_list_jobs(limit: int = 30, status: str | None = None) -> dict:
+def yi_research_list_jobs(request: Request, limit: int = 30, status: str | None = None) -> dict:
     """List recent jobs. Newest first."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_research.jobs import list_jobs
     jobs = list_jobs(limit=limit, status=status)
     return {
@@ -4980,8 +5028,10 @@ def yi_research_list_jobs(limit: int = 30, status: str | None = None) -> dict:
 
 
 @app.get("/api/yi-research/reports/{job_id}")
-def yi_research_get_report(job_id: str) -> dict:
+def yi_research_get_report(job_id: str, request: Request) -> dict:
     """Get full markdown report for a finished job."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_research.jobs import load_job
     job = load_job(job_id)
     if not job:
@@ -5007,8 +5057,10 @@ def yi_research_get_report(job_id: str) -> dict:
 
 
 @app.post("/api/yi-research/jobs/{job_id}/catalog-apply")
-def yi_research_apply_catalog(job_id: str) -> dict:
+def yi_research_apply_catalog(job_id: str, request: Request) -> dict:
     """Apply catalog sync sau khi job done (nếu lúc đầu chỉ dry-run)."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_research.jobs import load_job
     from engine.yi_research.catalog_sync import sync_from_report
     from pathlib import Path as _P

@@ -241,7 +241,7 @@ def test_api_lexicon_stats():
     assert "concepts" in r.json()["stats"]
 
 
-def test_api_interpret_anh_example():
+def test_api_interpret_anh_example(as_owner):
     from fastapi.testclient import TestClient
     from api.main import app
 
@@ -259,7 +259,7 @@ def test_api_interpret_anh_example():
     assert ctx["mai_hoa_candidate"] is not None
 
 
-def test_api_concept_crud():
+def test_api_concept_crud(as_owner):
     from fastapi.testclient import TestClient
     from api.main import app
 
@@ -294,3 +294,57 @@ def test_api_reverse_lookup():
     assert r.status_code == 200
     results = r.json()["results"]
     assert len(results) > 0
+
+
+def test_api_lexicon_and_research_require_owner_guest_and_user(monkeypatch):
+    """Khóa hồi quy: mọi endpoint đột biến / nội bộ của lexicon & research từ chối khách (401) và user thường (403)."""
+    from fastapi.testclient import TestClient
+    import api.auth as auth
+    from api.main import app
+
+    client = TestClient(app)
+    guarded = [
+        ("POST", "/api/yi-lexicon/concepts", {"canonical_vi": "x", "concept_type": "object", "schools": ["common"]}),
+        ("POST", "/api/yi-lexicon/mappings", {"concept_id": 1, "dim_type": "ngu_hanh", "dim_value": "kim"}),
+        ("POST", "/api/yi-lexicon/interpret", {"text": "test"}),
+        ("POST", "/api/yi-lexicon/corpora", {"name": "c", "file_path": "/none", "school": "mai_hoa"}),
+        ("POST", "/api/yi-lexicon/ingest", {"corpus_id": 1}),
+        ("POST", "/api/yi-lexicon/distill", {"root_id": "r"}),
+        ("POST", "/api/yi-lexicon/distill-queue/1/resolve", {"status": "approved"}),
+        ("POST", "/api/yi-lexicon/conflicts/1/resolve", {"status": "dismissed"}),
+        ("PATCH", "/api/yi-lexicon/library/books/1", {"notes": "x"}),
+        ("POST", "/api/yi-lexicon/library/analyze", {"file_path": "/none"}),
+        ("POST", "/api/yi-lexicon/library/scan-text-layers", None),
+        ("GET", "/api/yi-lexicon/library/classify/1", None),
+        ("POST", "/api/yi-lexicon/library/sync", None),
+        ("POST", "/api/yi-lexicon/schools", {"key": "k", "vi_label": "K"}),
+        ("POST", "/api/yi-lexicon/restore", {"corpus_id": 1}),
+        ("PATCH", "/api/yi-lexicon/restored/1/figures/f1", {"description": "x"}),
+        ("POST", "/api/yi-lexicon/restored/plan", {"corpus_id": 1}),
+        ("POST", "/api/yi-lexicon/restored/plan/advance", {"corpus_id": 1, "to_phase": 2}),
+        ("POST", "/api/yi-lexicon/restored/plan/batch", {"corpus_id": 1, "batch_id": "b1", "status": "done"}),
+        ("POST", "/api/yi-lexicon/restored/plan/note", {"corpus_id": 1, "note": "n"}),
+        ("GET", "/api/yi-lexicon/restore/ollama-status", None),
+        ("POST", "/api/yi-research/run", {"query": "test"}),
+        ("GET", "/api/yi-research/jobs/j1", None),
+        ("GET", "/api/yi-research/jobs", None),
+        ("GET", "/api/yi-research/reports/j1", None),
+        ("POST", "/api/yi-research/jobs/j1/catalog-apply", None),
+    ]
+
+    # 1) Khách chưa đăng nhập -> 401
+    monkeypatch.setattr(auth, "get_current_user", lambda request: None, raising=True)
+    for method, path, payload in guarded:
+        resp = client.request(method, path, json=payload) if payload is not None else client.request(method, path)
+        assert resp.status_code == 401, f"guest {method} {path} got {resp.status_code}"
+
+    # 2) User thường (role='user') -> 403
+    monkeypatch.setattr(
+        auth,
+        "get_current_user",
+        lambda request: {"user_id": 99, "email": "u@example.com", "role": "user", "display_name": "U"},
+        raising=True,
+    )
+    for method, path, payload in guarded:
+        resp = client.request(method, path, json=payload) if payload is not None else client.request(method, path)
+        assert resp.status_code == 403, f"user {method} {path} got {resp.status_code}"

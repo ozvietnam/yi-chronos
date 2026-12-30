@@ -38,11 +38,9 @@
 
 ## 🔴 Chờ CEO (Đèn Đỏ)
 - [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.
-- [ ] Nhập khóa API máy viết riêng (Gemini / DeepSeek / MiniMax) ở Cài đặt.
 - [ ] Rà bản quyền `15 COPYRIGHTED_REVIEW` + `81 REVIEW_LICENSE` trong `115` `doc_gg` trước khi dịch thêm.
 - [ ] Chốt xử lý `26` luật `Tân Biên` (`benh_nang`; đang bật khung an toàn ADR-0002).
-- [ ] Gửi link cho ~10 người quen đọc báo cáo `0-PII` `/api/admin/buoc/report`.
-- [ ] Quyết định lộ trình Postgres/RLS (`#41`) và chọn sách kế tiếp (`#61`).
+- [x] **Đã khép (30/12, không nhắc lại):** VPS `ai_keys.json` đã đủ 4 khóa (`minimax`/`gemini`/`openrouter`/`deepseek`); `#41` Postgres/RLS hoãn tới `>= 5.000` user trả phí; `#61` tự dịch cuốn chiếu `19` sách `PUBLIC-DOMAIN` (`#204`) trên GPU `0đ`; bộ đếm bước `0-PII` tự chạy.
 
 ## ⏭️ Sắp tới — Hàng đợi QA Ca 299 (đợt kế tiếp sau live `v5`)
 1. **`P1-02`:** Kỳ Môn Đàm Liên đọc đúng giờ sinh `1988-06-05 23:30` thay vì giờ hiện tại `2026-12-29` và sửa chữ `"()"`.
