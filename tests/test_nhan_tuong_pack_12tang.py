@@ -166,7 +166,7 @@ def test_khong_lot_ten_tep_hay_co_snake_case_trong_tnow_nhan_tuong():
         "replaces_legacy_atom_ids",
     }
     leak_re = _re.compile(
-        r"diamond_tnow_nhan_tuong_hoc\.json|strata12_seeds\.py|\b[a-z][a-z0-9]*_[a-z0-9_]+\s*=\s*(?:true|false)"
+        r"[a-zA-Z0-9_-]+\.(?:json|py)\b|\b[a-z][a-z0-9]*_[a-z0-9_]+\s*=\s*(?:true|false)"
     )
 
     def _walk(obj, key=None, path="$"):
@@ -203,3 +203,27 @@ def test_khong_lot_ten_tep_hay_co_snake_case_trong_tnow_nhan_tuong():
                         assert not leak_re.search(st), f"pack_hien_truong_tnow.{sec}[{idx}].discourse_claims[{j}]: {st[:90]!r}"
             else:
                 _walk(item, path=f"pack_hien_truong_tnow.{sec}[{idx}]")
+
+
+def test_sach_ma_y_co_du_dan_doc_va_tu_dien_6_chuong():
+    """Đảm bảo ấn phẩm #2 (Ma Y / Toàn Biên / Thái Thanh) có đủ dẫn đọc tiếng Việt 6/6 chương."""
+    import re as _re
+
+    md_path = BOOKS_ROOT / "nhan-tuong-ma-y-toan-bien-thai-thanh" / "content.md"
+    txt = md_path.read_text(encoding="utf-8")
+    assert txt.count("### Dẫn đọc & Dịch ý tiếng Việt") == 6
+    assert txt.count("### Từ điển 4 cột") == 6
+    assert txt.count("**Gợi ý tự quán sát thực tế:**") == 6
+    assert txt.count("**Lưu ý đọc phản biện cổ văn") == 6
+    viet_chars = len(
+        _re.findall(
+            r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]",
+            txt.lower(),
+        )
+    )
+    assert viet_chars >= 3000, f"Bản Việt quá mỏng ({viet_chars} ký tự có dấu)"
+    for bad in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN"):
+        assert bad not in txt, f"content.md còn lọt mã cấm {bad!r}"
+    # Đảm bảo không dính dòng **Gợi ý... ngay sát hàng bảng Markdown hoặc danh sách ngay sát chữ đậm
+    assert _re.search(r"^\|\s*[^\n]+\n\*\*Gợi ý", txt, _re.M) is None
+    assert _re.search(r"^\*\*[^\n]+\n(?:[-*] |\d+\. )", txt, _re.M) is None
