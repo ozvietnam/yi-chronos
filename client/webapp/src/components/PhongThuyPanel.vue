@@ -475,7 +475,7 @@ async function runXongDat() {
           <input v-model.number="xdForm.max_guest_year" type="number" min="1900" max="2100" />
         </label>
         <label>
-          Số tuổi gợi ý (top K)
+          Số tuổi gợi ý (tối đa)
           <input v-model.number="xdForm.top_k" type="number" min="1" max="30" />
         </label>
       </div>

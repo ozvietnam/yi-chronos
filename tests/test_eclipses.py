@@ -66,3 +66,19 @@ def test_determinism():
     a = [e.to_dict() for e in compute_eclipses(birth, span_years=30, only_activated=False)]
     b = [e.to_dict() for e in compute_eclipses(birth, span_years=30, only_activated=False)]
     assert a == b
+
+
+def test_negative_span_returns_empty():
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    assert compute_eclipses(birth, span_years=-5) == []
+
+
+def test_span_90_years_fast():
+    import time
+
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    t0 = time.perf_counter()
+    res = compute_eclipses(birth, lat=21.0285, lon=105.8542, span_years=90, only_activated=True)
+    elapsed = time.perf_counter() - t0
+    assert len(res) >= 50
+    assert elapsed < 2.0
