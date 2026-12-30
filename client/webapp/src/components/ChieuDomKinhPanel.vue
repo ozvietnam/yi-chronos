@@ -503,7 +503,7 @@ async function loadNoiTam() {
 const DEEP_SECTION_LABELS = {
   ban_chat_cung: '1️⃣ Bản chất cung — năng lượng nền',
   sao_thu_cung: '2️⃣ Phi Tinh đóng tại đây',
-  quan_he_voi_menh: '3️⃣ Quan hệ với Mệnh CDK',
+  quan_he_voi_menh: '3️⃣ Quan hệ với Mệnh Chiếu Đởm Kinh',
   ap_dung_doi_song: '4️⃣ Áp dụng vào đời sống',
   loi_khuyen: '5️⃣ Lời khuyên cụ thể',
 };
@@ -617,26 +617,26 @@ function buildQuickInterpretation(branch, info, stars, relKey, menhTamHopCuc) {
   // Lớp 1: bản chất chi
   if (relKey === "menh") {
     out.push(
-      `**Mệnh CDK của Anh đóng tại ${branch} (${info.conGiap}, hành ${info.ngu_hanh}, ${info.am_duong}).** ` +
-      `Điều này nghĩa là phần "lõi bản mệnh" của Anh thuộc về vùng năng lượng ${info.ngu_hanh}-${info.am_duong}, ` +
+      `**Mệnh Chiếu Đởm Kinh của bạn đóng tại ${branch} (${info.conGiap}, hành ${info.ngu_hanh}, ${info.am_duong}).** ` +
+      `Điều này nghĩa là phần "lõi bản mệnh" của bạn thuộc về vùng năng lượng ${info.ngu_hanh}-${info.am_duong}, ` +
       `gắn với khoảnh khắc **${info.gio}** và phương **${info.phuongVi}**. ` +
-      `Bản chất Anh mang nét: _${info.y_nghia.toLowerCase()}_`
+      `Bản chất bạn mang nét: _${info.y_nghia.toLowerCase()}_`
     );
   } else if (relKey === "tam-hop") {
     out.push(
-      `Cung **${branch} (${info.conGiap})** **tam hợp ${menhTamHopCuc} cục** với Mệnh CDK. ` +
-      `Nghĩa là vùng năng lượng ở đây **đồng nhịp** với bản mệnh của Anh — ` +
+      `Cung **${branch} (${info.conGiap})** **tam hợp ${menhTamHopCuc} cục** với Mệnh Chiếu Đởm Kinh. ` +
+      `Nghĩa là vùng năng lượng ở đây **đồng nhịp** với bản mệnh của bạn — ` +
       `khi Đại Hạn hoặc Lưu Niên đi qua ${branch}, các sao ở đây sẽ **hỗ trợ tăng cường** cho Mệnh.`
     );
   } else if (relKey === "xung-chieu") {
     out.push(
-      `Cung **${branch} (${info.conGiap})** nằm **đối diện 180°** với Mệnh CDK — đây là cung **xung chiếu**. ` +
+      `Cung **${branch} (${info.conGiap})** nằm **đối diện 180°** với Mệnh Chiếu Đởm Kinh — đây là cung **xung chiếu**. ` +
       `Khi Đại Hạn/Lưu Niên chạm tới đây, các sao tại ${branch} sẽ tạo **lực kéo ngược, áp lực đối kháng** với bản mệnh — ` +
-      `Anh cần thận trọng những giai đoạn này.`
+      `bạn cần thận trọng những giai đoạn này.`
     );
   } else {
     out.push(
-      `Cung **${branch} (${info.conGiap})** là vùng **phụ trợ** đối với Mệnh CDK của Anh. ` +
+      `Cung **${branch} (${info.conGiap})** là vùng **phụ trợ** đối với Mệnh Chiếu Đởm Kinh của bạn. ` +
       `Năng lượng ${info.ngu_hanh}-${info.am_duong} ở đây chỉ kích hoạt mạnh khi Đại Hạn đi qua, ` +
       `bình thường nó "ngủ yên".`
     );
@@ -652,10 +652,10 @@ function buildQuickInterpretation(branch, info, stars, relKey, menhTamHopCuc) {
     let starsLine = `Có **${stars.length} Phi Tinh** đang đóng tại ${branch}: **${namedStars}**. `;
     if (relKey === "menh") {
       if (hyCount === stars.length) {
-        starsLine += `Tuyệt vời — TẤT CẢ đều ở **hỷ cung** → Mệnh CDK của Anh rất đắc địa, lực vượng.`;
+        starsLine += `Tuyệt vời — TẤT CẢ đều ở **hỷ cung** → Mệnh Chiếu Đởm Kinh của bạn rất đắc địa, lực vượng.`;
       } else if (hyCount === 0) {
         starsLine += `Đáng tiếc — KHÔNG sao nào ở hỷ cung của ${branch} (${stars.length}/${stars.length} thất vị). ` +
-                     `Đây là dấu hiệu Mệnh CDK của Anh **khắc nghiệt**, đòi hỏi tu thân + kỷ luật.`;
+                     `Đây là dấu hiệu Mệnh Chiếu Đởm Kinh của bạn **khắc nghiệt**, đòi hỏi tu thân + kỷ luật.`;
       } else {
         starsLine += `${hyCount}/${stars.length} sao đắc hỷ cung — Mệnh phân lực, vừa thuận vừa nghịch.`;
       }
@@ -674,20 +674,20 @@ function buildQuickInterpretation(branch, info, stars, relKey, menhTamHopCuc) {
   // Lớp 3: ý nghĩa thực tế — PARADIGM ĐÚNG (giờ sinh = khoảnh khắc ĐỒNG DẠNG với bản chất, không phải giờ đỉnh năng lượng)
   if (relKey === "menh") {
     const HOUR_FEEL = {
-      "Tý":   "Vào giờ này (nửa đêm), Anh thường tĩnh lặng, suy nghĩ sâu, có ý tưởng đột phá. Đây là lúc lý tưởng để Anh đọc, viết, hoặc thiền — KHÔNG phải lúc ép mình tỉnh táo làm việc nặng.",
-      "Sửu":  "Vào giờ này (gần sáng), Anh có thể vẫn tỉnh táo trong khi người khác đã ngủ. Khoảnh khắc nuôi dưỡng nội tâm, không vội vàng.",
-      "Dần":  "Vào giờ này (rạng đông), Anh thức dậy sớm với năng lượng mạnh, sẵn sàng bứt phá. Lúc tốt nhất để khởi động ngày, tập thể dục.",
-      "Mão":  "Vào giờ này (sáng sớm), Anh tỉnh táo, sáng tạo, thích hợp cho công việc đòi hỏi suy luận tinh tế.",
-      "Thìn": "Vào giờ này (đầu ngày), Anh tích tụ năng lượng để bùng nổ. Lúc lý tưởng cho họp hành, ra quyết định lớn.",
-      "Tỵ":   "Vào giờ này (giữa sáng), Anh sắc bén, thông minh, biến hóa. Tốt cho thương lượng, đàm phán.",
-      "Ngọ":  "Vào giờ này (chính ngọ), Anh ở đỉnh dương khí. Mạnh mẽ, quyết đoán nhưng cũng có thể nóng nảy nếu không kiềm chế.",
-      "Mùi":  "Vào giờ này (xế trưa), Anh thư thái, hài lòng. Lúc lý tưởng để nghỉ ngơi ngắn, nạp lại năng lượng.",
-      "Thân": "Vào giờ này (xế chiều), Anh linh hoạt, tinh ranh, biết tận dụng cơ hội. Tốt cho networking, kinh doanh.",
-      "Dậu":  "Vào giờ này (chiều tà), Anh thường **mệt mỏi, muốn thu mình** — đúng với bản chất gà về chuồng. Sau bữa tối Anh dễ buồn ngủ luôn, không nên ép mình làm việc nặng. Là lúc tốt để kết thúc công việc, dọn dẹp, chuẩn bị nghỉ ngơi.",
-      "Tuất": "Vào giờ này (chập tối), Anh cảnh giác, trung thành, muốn ở gần người thân. Lúc tốt cho gia đình.",
-      "Hợi":  "Vào giờ này (đêm khuya), Anh muốn nghỉ ngơi sâu, tích lũy. Tránh các quyết định lớn vào giờ này — hãy ngủ ngon.",
+      "Tý":   "Vào giờ này (nửa đêm), bạn thường tĩnh lặng, suy nghĩ sâu, có ý tưởng đột phá. Đây là lúc lý tưởng để bạn đọc, viết, hoặc thiền — KHÔNG phải lúc ép mình tỉnh táo làm việc nặng.",
+      "Sửu":  "Vào giờ này (gần sáng), bạn có thể vẫn tỉnh táo trong khi người khác đã ngủ. Khoảnh khắc nuôi dưỡng nội tâm, không vội vàng.",
+      "Dần":  "Vào giờ này (rạng đông), bạn thức dậy sớm với năng lượng mạnh, sẵn sàng bứt phá. Lúc tốt nhất để khởi động ngày, tập thể dục.",
+      "Mão":  "Vào giờ này (sáng sớm), bạn tỉnh táo, sáng tạo, thích hợp cho công việc đòi hỏi suy luận tinh tế.",
+      "Thìn": "Vào giờ này (đầu ngày), bạn tích tụ năng lượng để bùng nổ. Lúc lý tưởng cho họp hành, ra quyết định lớn.",
+      "Tỵ":   "Vào giờ này (giữa sáng), bạn sắc bén, thông minh, biến hóa. Tốt cho thương lượng, đàm phán.",
+      "Ngọ":  "Vào giờ này (chính ngọ), bạn ở đỉnh dương khí. Mạnh mẽ, quyết đoán nhưng cũng có thể nóng nảy nếu không kiềm chế.",
+      "Mùi":  "Vào giờ này (xế trưa), bạn thư thái, hài lòng. Lúc lý tưởng để nghỉ ngơi ngắn, nạp lại năng lượng.",
+      "Thân": "Vào giờ này (xế chiều), bạn linh hoạt, tinh ranh, biết tận dụng cơ hội. Tốt cho kết nối, giao thương, kinh doanh.",
+      "Dậu":  "Vào giờ này (chiều tà), bạn thường **mệt mỏi, muốn thu mình** — đúng với bản chất gà về chuồng. Sau bữa tối bạn dễ buồn ngủ luôn, không nên ép mình làm việc nặng. Là lúc tốt để kết thúc công việc, dọn dẹp, chuẩn bị nghỉ ngơi.",
+      "Tuất": "Vào giờ này (chập tối), bạn cảnh giác, trung thành, muốn ở gần người thân. Lúc tốt cho gia đình.",
+      "Hợi":  "Vào giờ này (đêm khuya), bạn muốn nghỉ ngơi sâu, tích lũy. Tránh các quyết định lớn vào giờ này — hãy ngủ ngon.",
     };
-    const feel = HOUR_FEEL[branch] || `Vào giờ ${info.gio}, Anh sẽ cảm nhận năng lượng đặc trưng của ${info.conGiap}.`;
+    const feel = HOUR_FEEL[branch] || `Vào giờ ${info.gio}, bạn sẽ cảm nhận năng lượng đặc trưng của ${info.conGiap}.`;
     out.push(
       `**Trong đời sống**: ${feel} ` +
       `Phương **${info.phuongVi}** là hướng hợp với bản mệnh — ưu tiên ngồi quay mặt về hướng này khi làm việc, ` +
@@ -708,7 +708,7 @@ const selectedBranchInfo = computed(() => {
   let relationship = "Bình thường (không tương tác trực tiếp với Mệnh)";
   let relKey = "normal";
   if (node.isMenh) {
-    relationship = "Đây chính là cung Mệnh CDK của Anh.";
+    relationship = "Đây chính là cung Mệnh Chiếu Đởm Kinh của bạn.";
     relKey = "menh";
   } else if (node.isTamHopWithMenh) {
     relationship = `Tam hợp ${cdkClockMap.value.menhTamHopCuc} cục với Mệnh — phối hợp tốt, hỗ trợ.`;
@@ -1134,9 +1134,9 @@ function cdkPriceLabel(kind) {
 
     <!-- Anh's chart CDK -->
     <section v-if="cdkChart" class="cdk-chart">
-      <h3>🌟 Lá số CDK của anh</h3>
+      <h3>🌟 Lá số Chiếu Đởm Kinh của bạn</h3>
       <div class="cdk-meta">
-        <span><b>Mệnh CDK:</b> {{ cdkChart.menh_branch }}</span>
+        <span><b>Mệnh Chiếu Đởm Kinh:</b> {{ cdkChart.menh_branch }}</span>
         <span><b>Năm:</b> {{ cdkChart.year_stem }} {{ cdkChart.year_branch }}</span>
         <span><b>Tháng âm:</b> {{ cdkChart.lunar_month }}</span>
         <span><b>Giờ:</b> {{ cdkChart.hour_branch }}</span>
@@ -1171,13 +1171,13 @@ function cdkPriceLabel(kind) {
         </div>
         <div>
           <b>3. Luận nghĩa</b>
-          <span>Đọc theo cặp “sao + cung đang đóng”, rồi đối chiếu Đại Hạn CDK bên dưới.</span>
+          <span>Đọc theo cặp “sao + cung đang đóng”, rồi đối chiếu Đại Hạn Chiếu Đởm Kinh bên dưới.</span>
         </div>
       </div>
 
       <div class="cdk-chart-core">
         <section class="cdk-menh-core">
-          <span class="cdk-core-label">Mệnh CDK</span>
+          <span class="cdk-core-label">Cung Mệnh</span>
           <strong>{{ cdkChart.menh_branch }}</strong>
           <small>Điểm tụ bản mệnh trong hệ Chiếu Đởm Kinh</small>
         </section>
@@ -1272,13 +1272,13 @@ function cdkPriceLabel(kind) {
                     text-anchor="middle">{{ st.star }}<title>{{ st.star }} ({{ st.meaning.lookupName }}) — {{ st.meaning.isHy ? '✓ HỶ CUNG (đắc địa)' : '✗ thất vị' }}
 Nhóm: {{ st.meaning.category }}
 Tổng đoán: {{ st.meaning.summary }}</title></text>
-              <title>{{ node.branch }} — {{ BRANCH_INFO[node.branch]?.conGiap }} · {{ BRANCH_INFO[node.branch]?.gio }}{{ node.isMenh ? ' · MỆNH CDK' : node.isTamHopWithMenh ? ' · tam hợp với Mệnh' : node.isXungChieu ? ' · xung chiếu Mệnh' : '' }}</title>
+              <title>{{ node.branch }} — {{ BRANCH_INFO[node.branch]?.conGiap }} · {{ BRANCH_INFO[node.branch]?.gio }}{{ node.isMenh ? ' · CUNG MỆNH' : node.isTamHopWithMenh ? ' · tam hợp với Mệnh' : node.isXungChieu ? ' · xung chiếu Mệnh' : '' }}</title>
             </g>
 
             <!-- Center: Mệnh info -->
             <g class="cdk-clock-center">
               <text :x="cdkClockMap.geometry.cx" :y="cdkClockMap.geometry.cy - 36"
-                    class="cdk-clock-core-label" text-anchor="middle">MỆNH CDK</text>
+                    class="cdk-clock-core-label" text-anchor="middle">CUNG MỆNH</text>
               <text :x="cdkClockMap.geometry.cx" :y="cdkClockMap.geometry.cy + 8"
                     class="cdk-clock-core-branch" text-anchor="middle">{{ cdkChart.menh_branch }}</text>
               <text :x="cdkClockMap.geometry.cx" :y="cdkClockMap.geometry.cy + 36"
@@ -1325,7 +1325,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
 
         <!-- Legend -->
         <div class="cdk-clock-legend">
-          <span class="leg-item tone-menh"><span class="dot"></span>Mệnh CDK</span>
+          <span class="leg-item tone-menh"><span class="dot"></span>Cung Mệnh</span>
           <span class="leg-item tone-tam-hop"><span class="dot"></span>Tam hợp với Mệnh</span>
           <span class="leg-item tone-xung-chieu"><span class="dot"></span>Xung chiếu (đối diện)</span>
           <span class="leg-item tone-cat"><span class="dot"></span>Cát</span>
@@ -1391,7 +1391,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
 
             <!-- Quick interpretation (instant, free) -->
             <section v-if="selectedBranchInfo.quickInterpretation?.length" class="cdk-drawer-interp">
-              <h5>📖 Nghĩa cung {{ selectedBranchInfo.branch }} cho Anh</h5>
+              <h5>📖 Nghĩa cung {{ selectedBranchInfo.branch }} cho bạn</h5>
               <p v-for="(para, i) in selectedBranchInfo.quickInterpretation" :key="i" v-html="renderMarkdownInline(para)"></p>
             </section>
 
@@ -1446,11 +1446,11 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               <!-- No data: show big bulk button -->
               <div v-else class="cdk-bulk-cta">
                 <p v-if="!cdkLoggedIn" class="cdk-login-note">
-                  🔑 Anh cần <b>đăng nhập</b> để luận (trừ xu từ ví trung tâm).
+                  🔑 Bạn cần <b>đăng nhập</b> để luận (trừ xu từ ví trung tâm).
                 </p>
                 <p class="cdk-bulk-explain">
-                  💡 Để tiết kiệm thời gian, anh nên <b>luận TOÀN BỘ 12 cung trong 1 lần</b> (~3-5 phút).
-                  Sau đó click chi nào cũng có sẵn luôn (bản lưu vĩnh viễn — <b>xem lại miễn phí</b>).
+                  💡 Để tiết kiệm thời gian, bạn nên <b>luận TOÀN BỘ 12 cung trong 1 lần</b> (~3-5 phút).
+                  Sau đó bấm chọn chi nào cũng có sẵn luôn (bản lưu vĩnh viễn — <b>xem lại miễn phí</b>).
                 </p>
                 <button type="button"
                         class="cdk-deep-btn cdk-bulk-btn"
@@ -1461,7 +1461,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
                     Đang luận 12 cung song song… (~3–5 phút)
                   </span>
                   <span v-else>
-                    🚀 Luận TOÀN BỘ 12 cung CDK ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự động lưu lại)
+                    🚀 Luận TOÀN BỘ 12 cung Chiếu Đởm Kinh ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự động lưu lại)
                   </span>
                 </button>
                 <p v-if="cdkBulkError" class="cdk-deep-error" style="margin-top: 8px;">
@@ -1540,7 +1540,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
           <span v-if="cdkDaiHan" class="cdk-vip-badge is-ok">✓ Đã luận sâu</span>
         </header>
         <p class="cdk-intro">
-          Mỗi <abbr class="hv-tooltip" title="Vận 10 năm — cung Mệnh CDK xoay theo tuổi, vận khí mỗi giai đoạn khác nhau">đại hạn</abbr>
+          Mỗi <abbr class="hv-tooltip" title="Vận 10 năm — cung Mệnh Chiếu Đởm Kinh xoay theo tuổi, vận khí mỗi giai đoạn khác nhau">đại hạn</abbr>
           dài 10 năm, đi qua 1 cung địa chi. Cung nào kích hoạt = các sao tại đó tác động vào vận khí giai đoạn ấy.
         </p>
 

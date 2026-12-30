@@ -58,7 +58,7 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
     <div class="ds-paradigm">
       Lá số là một <b>hàm tất định</b> của thời điểm sinh — an sao, ngũ hành, Tứ Hóa, độ sáng đều
       <i>tính được tuyệt đối</i>. Nhưng cái tính-được ấy là <b>cấu trúc bẩm phú (TÍNH)</b>, không phải
-      kết cục (MỆNH = động từ, việc anh vận hành). Đọc đồng dạng — <b>không bói</b>.
+      kết cục (MỆNH = động từ, việc bạn vận hành). Đọc đồng dạng — <b>không bói</b>.
     </div>
 
     <!-- Cấu trúc tính-được -->
