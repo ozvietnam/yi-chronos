@@ -83,3 +83,8 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     assert min_chars[0] >= 150, min_chars
     assert len(doc.get_toc()) >= 40, len(doc.get_toc())
     assert len(doc[-1].get_text().strip()) > 120
+
+    # Đảm bảo ấn bản PDF v2.0 đã lọc sạch thuật ngữ kỹ thuật nội bộ như content.md
+    full_text = "\n".join(page.get_text() for page in doc)
+    for bad in ("ADR-0002", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/"):
+        assert bad not in full_text, f"PDF v2.0 còn rò cụm kỹ thuật: {bad!r}"

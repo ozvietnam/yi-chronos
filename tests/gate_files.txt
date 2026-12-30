@@ -99,6 +99,7 @@ tests/test_dot65_seed_polish.py
 tests/test_dot69_polish.py
 tests/test_dot70_ha_lac_clean.py
 tests/test_dot71_dongy_privacy.py
+tests/test_dot76_qa303_hoang_cuc_gender.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py
