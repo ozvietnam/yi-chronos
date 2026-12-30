@@ -216,7 +216,6 @@ def nhan_tuong_sach_12_tang(
     """Đọc các chuyên khảo 12 tầng Nhân Tướng (`core` = 19, `all` = đủ 36 chuyên khảo đã lọc trường công khai)."""
     if not _PACK_PATH.is_file():
         raise HTTPException(status_code=404, detail="Chưa tìm thấy gói sách 12 tầng Nhân Tướng.")
-    data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
     if scope == "all":
         seen_slugs: set[str] = set()
         monos: list[dict[str, Any]] = []
@@ -231,10 +230,15 @@ def nhan_tuong_sach_12_tang(
                 if not slug or slug in seen_slugs:
                     continue
                 seen_slugs.add(slug)
-                monos.append({k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS})
+                projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
+                for text_key in ("title_vi", "summary_vi"):
+                    if isinstance(projected.get(text_key), str):
+                        projected[text_key] = projected[text_key].replace("A/L/W", "Núi / Móc / Xoáy")
+                monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
     else:
+        data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
         monos = list(data.get("monographs") or ())
         cards = list(data.get("rule_cards") or ())
         pack_id = data.get("pack_id")

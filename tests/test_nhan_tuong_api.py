@@ -220,7 +220,7 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     for m in ad["monographs"]:
         assert set(m.keys()) == allowed_keys
         blob = " ".join(str(m.get(k) or "") for k in allowed_keys)
-        for bad in ("ORD-", "sha256=", "t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-"):
+        for bad in ("ORD-", "sha256=", "t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W"):
             assert bad not in blob
 
     rk = client.get("/api/nhan-tuong/sach-12-tang?scope=all&keyword=Tu%C3%A2n%20T%E1%BB%AD&limit=40")
