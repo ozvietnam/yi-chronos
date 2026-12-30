@@ -60,16 +60,19 @@ def dem_song_song(buoc: int, tho: int) -> tuple[int, Counter, Counter, Counter]:
     return sum(r[0] for r in ra), *(sum((r[i] for r in ra), Counter()) for i in (1, 2, 3))
 
 
-def ghi(n: int, tron: Counter) -> None:
+def ghi(n: int, tron: Counter, pha: Counter) -> None:
     s = TEP.read_text(encoding="utf-8")
     for c in C.tai()["cach"]:
-        ts = float(f"{tron[c['ma']] / n:.4g}")
+        so = int(tron[c["ma"]])
+        so_pha = int(pha[c["ma"]])
+        ts = round(so / n, 10)
         dau = f'{{"ma": "{c["ma"]}", '
         i = s.index(dau)
         j = s.index("\n", i)
-        dong = re.sub(r', "tan_suat": [0-9.e-]+', "", s[i:j])
+        dong = re.sub(r', "(?:tan_suat|so_la|so_la_bi_pha)": [0-9.e-]+', "", s[i:j])
         ket = dong.rindex("}")
-        s = s[:i] + dong[:ket] + f', "tan_suat": {ts}' + dong[ket:] + s[j:]
+        them = f', "tan_suat": {ts}, "so_la": {so}, "so_la_bi_pha": {so_pha}'
+        s = s[:i] + dong[:ket] + them + dong[ket:] + s[j:]
     TEP.write_text(s, encoding="utf-8")
 
 
@@ -83,7 +86,7 @@ if __name__ == "__main__":
     n, tron, pha, moi = dem_song_song(a.buoc, max(1, min(8, (os.cpu_count() or 2) - 2)))
     print(f"{n} lá; mỗi lá trung bình {sum(k * v for k, v in moi.items()) / n:.1f} cách trọn; {moi[0] / n:.1%} lá không có cách nào; nhiều nhất {max(moi)}")
     for c in sorted(C.tai()["cach"], key=lambda c: -tron[c["ma"]]):
-        print(f"{tron[c['ma']] / n:8.4%}  bị phá {pha[c['ma']] / n:8.4%}  {c['ten']}")
+        print(f"{tron[c['ma']]:7d} ({tron[c['ma']] / n:8.4%})  bị phá {pha[c['ma']]:7d} ({pha[c['ma']] / n:8.4%})  {c['ten']}")
     if a.ghi:
-        ghi(n, tron)
+        ghi(n, tron, pha)
         print("đã ghi", TEP.relative_to(GOC))
