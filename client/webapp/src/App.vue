@@ -441,7 +441,7 @@ async function handleProfileSubmit(form) {
   }
 }
 
-/** Lần đầu mở app: tính cộng hưởng với hồ sơ mặc định (Lại Minh Thắng) để test luồng. */
+/** Lần đầu mở app: tính cộng hưởng với hồ sơ mặc định để kiểm luồng. */
 async function bootstrapPersonalProfile() {
   const p = profiles.value.find((x) => x.id === activeProfileId.value);
   if (!p) return;

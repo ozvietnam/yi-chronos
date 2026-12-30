@@ -534,27 +534,97 @@ def _blocked_pdf_url_fetcher(url: str) -> dict[str, Any]:
 _TABLE_SEP_RE = r"^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$"
 
 
+def _apply_emphasis_linear(text: str) -> str:
+    """Chuyển *nghiêng*, **đậm**, ***đậm nghiêng*** kiểu CommonMark tuyến tính O(n)."""
+    if "*" not in text:
+        return text
+    chunks: list[str] = []
+    # Token: None cho văn bản thường; hoặc [stars_left, can_open, can_close, open_tags, close_tags]
+    stars_meta: dict[int, list[Any]] = {}
+    open_stack: list[int] = []
+    n = len(text)
+    i = 0
+    while i < n:
+        j = text.find("*", i)
+        if j == -1:
+            chunks.append(text[i:])
+            break
+        if j > i:
+            chunks.append(text[i:j])
+        run_end = j
+        while run_end < n and text[run_end] == "*":
+            run_end += 1
+        run_len = run_end - j
+        can_open = run_end < n and not text[run_end].isspace()
+        can_close = j > 0 and not text[j - 1].isspace()
+        idx = len(chunks)
+        chunks.append("*" * run_len)
+        meta: list[Any] = [run_len, can_open, can_close, [], []]
+        stars_meta[idx] = meta
+        if can_close:
+            # Ghép từ đỉnh ngăn xếp để giữ đúng lồng nhau (*a *b* -> *a <em>b</em>)
+            while meta[0] > 0 and open_stack:
+                op_idx = open_stack[-1]
+                op_meta = stars_meta[op_idx]
+                use = 2 if (op_meta[0] >= 2 and meta[0] >= 2) else 1
+                tag = "strong" if use == 2 else "em"
+                op_meta[0] -= use
+                meta[0] -= use
+                # Thẻ mở đặt sát phía sau '*' dư của opener; thẻ đóng đặt sát phía trước '*' dư của closer
+                op_meta[3].append(f"<{tag}>")
+                meta[4].append(f"</{tag}>")
+                if op_meta[0] == 0:
+                    open_stack.pop()
+        if meta[0] > 0 and can_open:
+            open_stack.append(idx)
+        i = run_end
+
+    for idx, meta in stars_meta.items():
+        leftover = "*" * meta[0]
+        # open_tags bọc nội dung phía sau nên ở sau phần '*' chưa ghép; close_tags bọc nội dung phía trước
+        close_html = "".join(meta[4])
+        open_html = "".join(reversed(meta[3]))
+        chunks[idx] = f"{close_html}{leftover}{open_html}"
+    return "".join(chunks)
+
+
 def _escape_inline_md(raw: str) -> str:
     import html as _html
     import re as _re
 
     esc = _html.escape(raw, quote=True)
-    links: list[str] = []
+    # Chọn tiền tố đánh dấu không tồn tại trong văn bản để chống va chạm và phình đệ quy
+    sentinel = "\x00YI"
+    while sentinel in esc:
+        sentinel += "X"
+    stash: list[str] = []
+    raw_codes: dict[int, str] = {}
+    ph_pattern = _re.compile(rf"{_re.escape(sentinel)}(\d+)\x00")
+
+    def _stash_code(m: _re.Match[str]) -> str:
+        idx = len(stash)
+        stash.append(f"<code>{m.group(1)}</code>")
+        raw_codes[idx] = f"`{m.group(1)}`"
+        return f"{sentinel}{idx}\x00"
 
     def _stash_link(m: _re.Match[str]) -> str:
-        idx = len(links)
-        links.append(f'<a href="{m.group(2)}">{m.group(1)}</a>')
-        return f"\x00LINK{idx}\x00"
+        idx = len(stash)
+        # Bung mã nội tuyến đã đóng băng bên trong nhãn link (giữ nguyên dạng thô ở URL)
+        label = ph_pattern.sub(lambda cm: stash[int(cm.group(1))], m.group(1))
+        url = ph_pattern.sub(lambda cm: raw_codes[int(cm.group(1))], m.group(2))
+        stash.append(f'<a href="{url}">{label}</a>')
+        return f"{sentinel}{idx}\x00"
 
+    # Đóng băng `code` TRƯỚC link để `[x](https://...)` trong code không bị biến thành <a>
+    esc = _re.sub(r"`([^`]+)`", _stash_code, esc)
     esc = _re.sub(
         r"\[([^\[\]]+)\]\((https://[^)\s]+)\)",
         _stash_link,
         esc,
     )
-    esc = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc)
-    esc = _re.sub(r"`([^`]+)`", r"<code>\1</code>", esc)
-    for idx, anchor in enumerate(links):
-        esc = esc.replace(f"\x00LINK{idx}\x00", anchor)
+    esc = _apply_emphasis_linear(esc)
+    if stash:
+        esc = ph_pattern.sub(lambda m: stash[int(m.group(1))], esc)
     return esc
 
 
