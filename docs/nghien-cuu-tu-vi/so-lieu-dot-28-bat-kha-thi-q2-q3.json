@@ -1,0 +1,100 @@
+{
+  "batch": "dot_28",
+  "total_rows_scanned": 4117,
+  "total_impossibles": 4,
+  "modular_invariants": {
+    "thien_phu_minus_pha_quan_mod12": [
+      2
+    ],
+    "thien_luong_minus_pha_quan_mod12": [
+      7
+    ],
+    "thai_duong_minus_thien_dong_mod12": [
+      2
+    ],
+    "co_luong_co_palace_branches": [
+      "Thìn",
+      "Tuất"
+    ],
+    "dong_luong_co_palace_branches": [
+      "Dần",
+      "Thân"
+    ]
+  },
+  "tables": [
+    {
+      "file": "toan_thu_q1.json",
+      "total_rows": 289,
+      "impossible_count": 0,
+      "impossibles": []
+    },
+    {
+      "file": "toan_thu_q2.json",
+      "total_rows": 464,
+      "impossible_count": 2,
+      "impossibles": [
+        {
+          "id": 175,
+          "sao": "pha_quan",
+          "cung_or_loai": "menh",
+          "trang": 108,
+          "khi": "hoimot:thien_luong,thien_phu",
+          "han": "",
+          "text": "['Thiên Lương, Thiên Phủ chế được cái ác của nó']"
+        },
+        {
+          "id": 270,
+          "sao": "hoa_loc",
+          "cung_or_loai": "menh",
+          "trang": 122,
+          "khi": "co:thien_dong hoi:thai_duong",
+          "han": "",
+          "text": "['Lộc chủ, Thiên Đồng gặp Thái Dương, thường dân đại phú, ruộng vườn đầy đủ. Tiền của, sáu giống gia súc đều sinh sôi hư"
+        }
+      ]
+    },
+    {
+      "file": "toan_thu_q3.json",
+      "total_rows": 1054,
+      "impossible_count": 2,
+      "impossibles": [
+        {
+          "id": 10228,
+          "sao": "thien_co",
+          "cung_or_loai": "tu_tuc",
+          "trang": 131,
+          "khi": "co:thien_luong chi:dan",
+          "han": "天梁同,在寅宫,有二、三人",
+          "text": "hai, ba con"
+        },
+        {
+          "id": 10229,
+          "sao": "thien_co",
+          "cung_or_loai": "tu_tuc",
+          "trang": 131,
+          "khi": "co:thien_luong chi:than",
+          "han": "在申宫,女多男少,只可一子",
+          "text": "gái nhiều trai ít, chỉ một con trai"
+        }
+      ]
+    },
+    {
+      "file": "trung_chau_q1.json",
+      "total_rows": 1172,
+      "impossible_count": 0,
+      "impossibles": []
+    },
+    {
+      "file": "nguyet_do_dieu_kien.json",
+      "total_rows": 371,
+      "impossible_count": 0,
+      "impossibles": []
+    },
+    {
+      "file": "tan_bien_cung.json",
+      "total_rows": 767,
+      "impossible_count": 0,
+      "impossibles": []
+    }
+  ]
+}
