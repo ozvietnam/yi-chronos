@@ -23,7 +23,7 @@ from pathlib import Path
 from engine.tu_vi.la_so_input_builder import CAN_VI_TO_CANON, CHI_VI_TO_CANON, IDX_TO_CHI, STAR_VI_TO_CANON, build_la_so_input
 
 _GOC = Path(__file__).resolve().parents[2]
-_UNG_VIEN = [_GOC / d / "tu_vi" / "cach_cuc_toan_thu.json" for d in ("data", "embedded_data")]   # volume che data/ trên máy chủ
+_UNG_VIEN = [_GOC / d / "tu_vi" / "cach_cuc_toan_thu.json" for d in ("embedded_data", "data")]   # ưu tiên bản trong ảnh, tránh volume che bản mới
 LUC_HOP = {"ty": "suu", "suu": "ty", "dan": "hoi", "hoi": "dan", "mao": "tuat", "tuat": "mao",
            "thin": "dau", "dau": "thin", "ti": "than", "than": "ti", "ngo": "mui", "mui": "ngo"}
 GIO_NGAY = {"mao", "thin", "ti", "ngo", "mui", "than"}
