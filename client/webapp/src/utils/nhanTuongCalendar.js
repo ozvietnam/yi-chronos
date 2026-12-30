@@ -24,7 +24,7 @@ function formatFloatingLocal(date) {
 function escapeIcsText(raw) {
   return String(raw || "")
     .replace(/\\/g, "\\\\")
-    .replace(/\r?\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,");
 }
@@ -40,6 +40,7 @@ export function buildSevenDayPlanIcs(sevenDayPlan, baseDate = new Date()) {
   const validSteps = sevenDayPlan.filter((s) => s && typeof s.action_vi === "string" && s.action_vi.trim());
   if (validSteps.length === 0) return "";
 
+  if (!(baseDate instanceof Date)) return "";
   const base = new Date(baseDate.getTime());
   if (Number.isNaN(base.getTime())) return "";
 
