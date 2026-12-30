@@ -1,0 +1,155 @@
+{
+  "n_main_stars": 14,
+  "element_counts_first": {
+    "hỏa": 2,
+    "kim": 2,
+    "mộc": 2,
+    "thổ": 3,
+    "thủy": 5
+  },
+  "dual_element_stars": {
+    "Tham Lang": [
+      "mộc",
+      "thủy"
+    ],
+    "Cự Môn": [
+      "thủy",
+      "thổ"
+    ],
+    "Thất Sát": [
+      "kim",
+      "hỏa"
+    ]
+  },
+  "groups": {
+    "tu_vu_liem": {
+      "stars": [
+        "Tử Vi",
+        "Vũ Khúc",
+        "Liêm Trinh"
+      ],
+      "raw_elements": {
+        "Tử Vi": "thổ",
+        "Vũ Khúc": "kim",
+        "Liêm Trinh": "hỏa"
+      },
+      "first_element_is_sinh_chain_any_perm": true,
+      "first_element_is_sinh_chain_fixed_order": false,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos_any_perm": 1,
+      "valid_sinh_chain_combos_fixed_order": 0,
+      "valid_chain_orders": [
+        [
+          "hỏa",
+          "thổ",
+          "kim"
+        ]
+      ]
+    },
+    "sat_pha_tham": {
+      "stars": [
+        "Thất Sát",
+        "Phá Quân",
+        "Tham Lang"
+      ],
+      "raw_elements": {
+        "Thất Sát": "kim / hỏa",
+        "Phá Quân": "thủy",
+        "Tham Lang": "mộc / thủy"
+      },
+      "first_element_is_sinh_chain_any_perm": true,
+      "first_element_is_sinh_chain_fixed_order": true,
+      "total_element_combos": 4,
+      "valid_sinh_chain_combos_any_perm": 2,
+      "valid_sinh_chain_combos_fixed_order": 1,
+      "valid_chain_orders": [
+        [
+          "kim",
+          "thủy",
+          "mộc"
+        ],
+        [
+          "thủy",
+          "mộc",
+          "hỏa"
+        ]
+      ]
+    },
+    "co_nguyet_dong_luong": {
+      "stars": [
+        "Thiên Cơ",
+        "Thái Âm",
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
+      "raw_elements": {
+        "Thiên Cơ": "mộc",
+        "Thái Âm": "thủy",
+        "Thiên Đồng": "thủy",
+        "Thiên Lương": "thổ"
+      },
+      "first_element_is_sinh_chain_any_perm": false,
+      "first_element_is_sinh_chain_fixed_order": false,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos_any_perm": 0,
+      "valid_sinh_chain_combos_fixed_order": 0,
+      "valid_chain_orders": []
+    },
+    "phu_tuong": {
+      "stars": [
+        "Thiên Phủ",
+        "Thiên Tướng"
+      ],
+      "raw_elements": {
+        "Thiên Phủ": "thổ",
+        "Thiên Tướng": "thủy"
+      },
+      "first_element_is_sinh_chain_any_perm": false,
+      "first_element_is_sinh_chain_fixed_order": false,
+      "total_element_combos": 1,
+      "valid_sinh_chain_combos_any_perm": 0,
+      "valid_sinh_chain_combos_fixed_order": 0,
+      "valid_chain_orders": []
+    },
+    "cu_nhat": {
+      "stars": [
+        "Cự Môn",
+        "Thái Dương"
+      ],
+      "raw_elements": {
+        "Cự Môn": "thủy / thổ",
+        "Thái Dương": "hỏa"
+      },
+      "first_element_is_sinh_chain_any_perm": false,
+      "first_element_is_sinh_chain_fixed_order": false,
+      "total_element_combos": 2,
+      "valid_sinh_chain_combos_any_perm": 1,
+      "valid_sinh_chain_combos_fixed_order": 0,
+      "valid_chain_orders": [
+        [
+          "hỏa",
+          "thổ"
+        ]
+      ]
+    }
+  },
+  "exact_combinatorics": {
+    "total_ordered_disjoint_triple_pairs": 60060,
+    "both_first_count": 3864,
+    "p_both_triples_sinh_first_element": 0.064336,
+    "at_least_one_first_count": 27156,
+    "p_at_least_one_triple_sinh_first_element": 0.452148,
+    "both_dual_count": 6126,
+    "p_both_triples_sinh_allowing_dual_elements": 0.101998,
+    "alpha": 0.05,
+    "reject_h0_at_005": false
+  },
+  "q4_phu_thi_polarity_word_boundary": {
+    "total_lines": 786,
+    "pos_keyword_lines": 283,
+    "neg_keyword_lines": 204,
+    "both_pos_and_neg_lines": 67,
+    "neutral_lines": 366,
+    "star_null_lines": 545
+  }
+}
