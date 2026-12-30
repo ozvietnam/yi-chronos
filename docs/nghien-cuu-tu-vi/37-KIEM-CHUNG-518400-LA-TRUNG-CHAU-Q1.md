@@ -1,6 +1,6 @@
 # 37. Kiểm Chứng Vét Cạn `518.400` Lá Cho `1.173` Luật `trung_chau_q1.json` (Khép Kín `100%` Kho Luật)
 
-Chuyên khảo này quét vét cạn (`exhaustive sweep`) đủ **`518.400` lá số hợp lệ** (`60` can chi năm × `12` tháng × `30` ngày × `12` giờ × `2` giới) cho toàn bộ **`1.173` luật** trong `data/tu_vi/trung_chau_q1.json` (`+ 13` mục `khong_the_co` đã kiểm ở chuyên khảo `26` & Đợt 54). Với chuyên khảo này, **toàn bộ `10` bảng luật vận hành chính của hệ thống Tử Vi đều đã được quét kiểm toán xác định trên không gian `518.400` lá**.
+Chuyên khảo này quét vét cạn (`exhaustive sweep`) đủ **`518.400` lá số hợp lệ** (`60` can chi năm × `12` tháng × `30` ngày × `12` giờ × `2` giới) cho toàn bộ **`1.173` luật** trong `data/tu_vi/trung_chau_q1.json` (`+ 13` mục `khong_the_co` đã kiểm ở chuyên khảo `26` & Đợt 54). Với chuyên khảo này, **toàn bộ `10` bảng luật vận hành chính của hệ thống Tử Vi** (`toan_thu_q1`, `toan_thu_q2`, `toan_thu_q3`, `toan_thu_q3_sau`, `trung_chau_q1`, `trung_chau_hoa_dieu`, `nguyet_do_dieu_kien`, `ham_so_han`, `tan_bien_cung`, và kiểm toán tĩnh `luat_van_han`) đều đã được quét kiểm toán xác định trên không gian `518.400` lá *(chuyên khảo `35` & `36` ở các PR `#433`, `#430`)*.
 
 Mọi con số trích trực tiếp từ [`so-lieu-dot-72-trung-chau-q1-518k.json`](so-lieu-dot-72-trung-chau-q1-518k.json), tái lập `100%` bằng `scripts/tu_vi_lab/kiem_chung_dot_72_trung_chau_q1_518k.py` (**`34,72 s`**, theo dõi đồng bộ **`55` sao**, đối chứng chéo **`0 / 351.900` sai lệch** trên `300` lá ngẫu nhiên cố định hạt giống `20261231` với `La.dung()` thật; nền runtime mặc định của `trung_chau_q1.py` là `sang="trung_chau"`, phép đo sensitivity là kiểm một nhân tố `OAT`).
 
@@ -30,7 +30,7 @@ Mọi con số trích trực tiếp từ [`so-lieu-dot-72-trung-chau-q1-518k.jso
 | `70974` | `dien_trach` · `that_sat` · `toi:that_sat` | `3.744` | `13.824` | **`0`** |
 | `71009` | `phuc_duc` · `vu_khuc` · `toi:vu_khuc` | `3.744` | `7.200` | **`0`** |
 
-Biên độ lớn nhất trên bảng độ sáng vẫn là `sang:liem_trinh` (`#70173, #70504, #70848`: **`21.312`** ở *Trung Châu*, **`28.800`** ở *Tân Biên* / mặc định, **`4.896`** ở *Toàn Thư* — lệch **`5,88×`** giữa *Tân Biên* và *Toàn Thư*), theo sau là `sang:thien_co` (`#70377, #70726`: `26.208 / 36.864 / 21.888 / 36.864`) và `toi:tham_lang` (`#70191`: `7.200 / 21.024 / 7.200 / 21.024`).
+Biên độ lớn nhất trên bảng độ sáng vẫn là `sang:liem_trinh` (`#70173, #70504, #70848`: **`21.312`** ở *Trung Châu*, **`28.800`** ở *Tân Biên* / mặc định, **`4.896`** ở *Toàn Thư* — lệch **`5,88×`** giữa *Tân Biên* và *Toàn Thư*), theo sau là `sang:thien_co` (`#70377, #70726`: `26.208 / 36.864 / 21.888 / 36.864`, biên độ `14.976`), `toi:tham_lang` (`#70191`: `7.200 / 21.024 / 7.200 / 21.024`, biên độ `13.824`) cùng `toi:that_sat` (`#70696, #70974`, biên độ `13.824`).
 
 ---
 
