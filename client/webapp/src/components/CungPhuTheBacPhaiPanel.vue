@@ -184,6 +184,7 @@ function paradigmIcon(text, kind) {
 
 function ruleColor(rule) {
   if (!rule || !rule.detected) return "muted";
+  if (rule.is_neutral === true) return "neutral";
   if (rule.is_cat === true) return "success";
   if (rule.is_cat === false) return "warning";
   return "warning";
@@ -1378,6 +1379,7 @@ function mieuHamLine(reading) {
   color: var(--read-heading);
 }
 .rule .muted { color: var(--read-text-faint); font-style: italic; }
+.rule .neutral { color: var(--read-text-soft); }
 .rule .success { color: var(--read-jade-soft); }
 .rule .warning { color: var(--read-vermilion-text); font-weight: 600; }
 
