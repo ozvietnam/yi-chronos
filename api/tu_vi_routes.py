@@ -255,22 +255,29 @@ def tu_vi_star_profiles() -> dict[str, object]:
         except (OSError, _json.JSONDecodeError):
             return None
 
+    def _strip_internal_meta(obj: object) -> object:
+        if isinstance(obj, dict):
+            return {k: _strip_internal_meta(v) for k, v in obj.items() if k != "founder_verified"}
+        if isinstance(obj, list):
+            return [_strip_internal_meta(item) for item in obj]
+        return obj
+
     chi_12 = list(HANH_CHI.keys())
     profiles = []
     for s in list_chinh_tinh():
-        tvbb = ngu_uan_mod.get_star_profile(s.ten_vi)
+        tvbb = _strip_internal_meta(ngu_uan_mod.get_star_profile(s.ten_vi))
         profiles.append({
-            "co_ban": s.to_dict(),
+            "co_ban": ngu_uan_mod.sanitize_public_obj(s.to_dict()),
             "ngu_uan": tvbb,  # None nếu dataset chưa có sao này
             # Chân dung v3 8 lớp (l1..l8) — thư viện không có vị trí cụ thể nên
             # mieu_ham_level=None → l4 trả CẢ HAI nhánh đắc/hãm, active=None.
-            "v3": ngu_uan_mod.get_star_v3(s.ten_vi),  # None nếu record chưa có
+            "v3": _strip_internal_meta(ngu_uan_mod.get_star_v3(s.ten_vi)),  # None nếu record chưa có
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi(s.ten_vi),
             "mieu_ham_12_chi": {chi: level_at(s.ten_vi, chi) for chi in chi_12},
-            "luan_giai_sau": _deep_profile(s.ten_vi),  # None nếu chưa build
+            "luan_giai_sau": _strip_internal_meta(_deep_profile(s.ten_vi)),  # None nếu chưa build
         })
     # Vô Chính Diệu — "tính cách thứ 15" (chỉ có trong dataset hiện đại)
-    vcd = ngu_uan_mod.get_star_profile("Vô Chính Diệu")
+    vcd = _strip_internal_meta(ngu_uan_mod.get_star_profile("Vô Chính Diệu"))
     if vcd:
         profiles.append({
             "co_ban": {"ten_vi": "Vô Chính Diệu", "ten_zh": "無正曜",
@@ -278,7 +285,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
                        "keywords": vcd.get("tom_gon") or [],
                        "tich_cuc": None, "tieu_cuc": None, "chu_ve": []},
             "ngu_uan": vcd,
-            "v3": ngu_uan_mod.get_star_v3("Vô Chính Diệu"),
+            "v3": _strip_internal_meta(ngu_uan_mod.get_star_v3("Vô Chính Diệu")),
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi("Vô Chính Diệu"),
             "mieu_ham_12_chi": {},
         })
@@ -289,8 +296,8 @@ def tu_vi_star_profiles() -> dict[str, object]:
     # vượng/suy nằm trong v3.khi_vuong_suy (dẫn nguồn sách, xem doc ngu_uan.py).
     from engine.tu_vi.concept_dict import lookup as _concept_lookup
     for ten in ngu_uan_mod.list_phu_tinh_with_v3():
-        pv3 = ngu_uan_mod.get_star_v3(ten)
-        raw = ngu_uan_mod.get_star_profile(ten) or {}
+        pv3 = _strip_internal_meta(ngu_uan_mod.get_star_v3(ten))
+        raw = _strip_internal_meta(ngu_uan_mod.get_star_profile(ten) or {})
         cd = _concept_lookup(ten) or {}
         profiles.append({
             "co_ban": {"ten_vi": ten, "ten_zh": None,
