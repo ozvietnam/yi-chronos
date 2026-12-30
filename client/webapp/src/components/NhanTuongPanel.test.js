@@ -681,5 +681,12 @@ describe("NhanTuongPanel", () => {
     expect(drawer.textContent).toContain("Galton 1892");
     expect(drawer.textContent).toContain("17%");
     expect(drawer.textContent).toContain("86%");
+
+    // Ngăn đối chiếu 7 dáng tay Cheiro trong tab Chỉ tay đóng sẵn và cập nhật đồng bộ hand_type
+    const cheiroDrawer = host.querySelector(".nt-cheiro-drawer");
+    expect(cheiroDrawer).not.toBeNull();
+    expect(cheiroDrawer.open).toBe(false);
+    expect(cheiroDrawer.querySelectorAll("button.cg-chip").length).toBe(7);
+    expect(cheiroDrawer.textContent).toContain("tuyệt đối không đo tuổi thọ");
   });
 });
