@@ -65,6 +65,7 @@ def test_w10_pd_tinh_hoc_and_tam_menh_q3_6() -> None:
         assert _DEV_LEAK_RE.search(md_text) is None, bid
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
         assert "?" not in md_text, bid
+        assert '"' not in md_text, bid
         assert "..." not in md_text, bid
         assert ".." not in md_text, bid
 
@@ -83,6 +84,12 @@ def test_w10_pd_tinh_hoc_and_tam_menh_q3_6() -> None:
             assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
             assert not ln.startswith("#### "), (bid, lno, ln)
             assert not re.search(r"\*\([^)]*\*[^)]*\*[^)]*\)\*", ln), (bid, lno, ln)
+            s_md = re.sub(r"^[-*→]\s+", "", ln.strip())
+            s_md = re.sub(r"^#{1,6}\s+", "", s_md)
+            s_md = re.sub(r"^>\s?", "", s_md)
+            rendered = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s_md)
+            rendered = re.sub(r"(^|[^*])\*([^*\n]+)\*(?!\*)", r"\1<em>\2</em>", rendered)
+            assert "*" not in rendered, (bid, lno, rendered)
             rep_p = re.search(r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", ln, re.IGNORECASE)
             assert rep_p is None, (bid, lno, rep_p.group(0))
             s = ln.strip()
