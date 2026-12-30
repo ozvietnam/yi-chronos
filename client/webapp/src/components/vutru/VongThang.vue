@@ -111,8 +111,8 @@ const moTa = computed(
   font-size: 13.5px;
   font-weight: 600;
 }
-:global(html[data-reading="paper"]) .tam-nho,
-:global(html[data-reading="paper"]) .so.hom-nay {
+html[data-reading="paper"] .tam-nho,
+html[data-reading="paper"] .so.hom-nay {
   fill: #263f61;
 }
 </style>

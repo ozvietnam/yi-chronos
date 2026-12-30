@@ -361,8 +361,8 @@ async function runTrachNhat() {
   padding: 6px 8px;
   font-size: 0.9rem;
 }
-.pt-inline { display: flex; gap: 6px; }
-.pt-inline input { width: 100%; min-width: 0; }
+.pt-inline { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-inline input { flex: 1 1 120px; width: 100%; min-width: 120px; }
 .pt-btn-primary {
   background: var(--read-btn-bg, #e5b74c);
   color: var(--read-btn-fg, #140f0a);
