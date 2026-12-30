@@ -389,4 +389,48 @@ describe("BatTuPanel: năm mục đời sống", () => {
     ]);
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("chỉ hiện đối chiếu song song giờ Dạ Tý khi API trả da_ty_dual_convention", async () => {
+    expect(host.querySelector('[data-test="da-ty-dual-convention"]')).toBeNull();
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.endsWith("/api/bat-tu/cast")) {
+        const body = {
+          bat_tu_state: {
+            ...MAU.bat_tu_state,
+            da_ty_dual_convention: {
+              early_zi: { day_pillar: "Bính Tuất", day_master: "Bính", dung_than_element: "Thủy", strength_label: "Vượng" },
+              late_zi: { day_pillar: "Ất Dậu", day_master: "Ất", dung_than_element: "Hỏa", strength_label: "Nhược" },
+              dung_than_changed: true,
+              note_vi: "Giờ sinh 23:00–23:59 (giờ Dạ Tý): nên đọc song song cả hai cách.",
+            },
+          },
+        };
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => body, text: async () => JSON.stringify(body) };
+      }
+      const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+      const payload = duong ? DUONG[duong]() : {};
+      return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+               json: async () => payload, text: async () => JSON.stringify(payload) };
+    }));
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const host2 = document.createElement("div");
+    document.body.appendChild(host2);
+    const app2 = createApp(BatTuPanel);
+    app2.config.warnHandler = (msg) => canhBao.push(msg);
+    app2.config.errorHandler = (err) => canhBao.push(String(err));
+    app2.mount(host2);
+    await cho();
+    const box = host2.querySelector('[data-test="da-ty-dual-convention"]');
+    expect(box).not.toBeNull();
+    expect(box.textContent).toContain("23:00–23:59");
+    expect(box.textContent).toContain("Bính Tuất");
+    expect(box.textContent).toContain("Ất Dậu");
+    expect(box.textContent).toContain("Thủy");
+    expect(box.textContent).toContain("Hỏa");
+    app2.unmount();
+    host2.remove();
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
