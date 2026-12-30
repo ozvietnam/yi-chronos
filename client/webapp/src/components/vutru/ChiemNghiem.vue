@@ -333,7 +333,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 }
 .cung.dang path {
   fill: rgba(166, 93, 62, 0.35);
-  stroke: #9b4f34;
+  stroke: var(--read-vermilion-text);
 }
 .cung.dang text {
   fill: var(--read-text);
@@ -341,7 +341,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 }
 .cung .chi,
 .hinh .tam.chi {
-  fill: #9b4f34;
+  fill: var(--read-vermilion-text);
 }
 .hinh .tam {
   font-size: 9.5px;

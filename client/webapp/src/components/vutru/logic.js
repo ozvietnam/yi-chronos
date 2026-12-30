@@ -4,7 +4,7 @@
 export const MAU = {
   matTroi: "#e8c95a",
   matTrang: "#b9cdf0",
-  traiDat: "#1f7a6d",
+  traiDat: "var(--read-jade)",
   dem: "#8fa8c8",
 };
 
