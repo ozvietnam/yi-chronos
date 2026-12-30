@@ -1,0 +1,14 @@
+{
+  "book_id": "tu-vi-thuc-chung-tong-hop",
+  "title_vi": "Tử Vi Thực Chứng — Tổng Tập 8 Chuyên Khảo (v1.0)",
+  "author": "Viện Tử Vi Thực Chứng · YI-Chronos",
+  "year": 2026,
+  "school": "tu_vi",
+  "language_orig": "vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+  "paradigm": "Thực chứng toán học tổ hợp 518.400 lá số, thiên văn lịch pháp, đối chiếu văn bản học & kiểm định bác bỏ — không tiên tri cứng.",
+  "bytes_utf8": 18096
+}
