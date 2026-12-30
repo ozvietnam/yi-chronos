@@ -22,7 +22,7 @@ _DEV_LEAK_RE = re.compile(
     r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki"
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
-_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME)\b")
+_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs)\b")
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _EXPECTED_W6 = {
@@ -96,12 +96,15 @@ def test_w6_pd_linh_ky_and_chu_dich_luoc_le() -> None:
             fitz = None
         if fitz is not None:
             doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-            for pno, p in enumerate(doc):
-                assert "#### " not in p.get_text(), (bid, pno + 1)
-                for l in p.get_links():
-                    assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
-                for f in p.get_fonts():
-                    assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            try:
+                for pno, p in enumerate(doc):
+                    assert "#### " not in p.get_text(), (bid, pno + 1)
+                    for l in p.get_links():
+                        assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                    for f in p.get_fonts():
+                        assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            finally:
+                doc.close()
 
 
 def test_w6_all_125_linh_ky_hexagrams_and_7_luoc_le_chapters() -> None:
