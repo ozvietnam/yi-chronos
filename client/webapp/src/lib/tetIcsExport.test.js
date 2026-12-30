@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTetDayIcs, escapeIcsText, formatUtcStamp } from "./tetIcsExport.js";
+import { buildTetDayIcs, escapeIcsText, foldIcsLine, formatUtcStamp } from "./tetIcsExport.js";
 
 describe("tetIcsExport (RFC 5545)", () => {
   it("thoát ký tự đặc biệt theo chuẩn RFC 5545", () => {
@@ -52,15 +52,34 @@ describe("tetIcsExport (RFC 5545)", () => {
     expect(ics.includes("\r\n")).toBe(true);
     expect(ics).toContain("BEGIN:VCALENDAR");
     expect(ics).toContain("END:VCALENDAR\r\n");
+    // Kiểm tra chuẩn RFC 5545 §3.1: mỗi dòng <= 75 byte UTF-8 và gỡ gấp không mất chữ tiếng Việt
+    const physicalLines = ics.split("\r\n").slice(0, -1);
+    for (const line of physicalLines) {
+      expect(Buffer.byteLength(line, "utf8")).toBeLessThanOrEqual(75);
+    }
+    const unfolded = ics.replace(/\r\n[ \t]/g, "");
+    expect(unfolded).not.toContain("\uFFFD");
     // 23:00 +07 -> 16:00Z cùng ngày; 00:59 (+1p) +07 -> 18:00Z cùng ngày UTC
-    expect(ics).toContain("DTSTART:20270206T160000Z");
-    expect(ics).toContain("DTEND:20270206T180000Z");
+    expect(unfolded).toContain("DTSTART:20270206T160000Z");
+    expect(unfolded).toContain("DTEND:20270206T180000Z");
     // 07:00 +07 -> 00:00Z; 08:59 (+1p) +07 -> 02:00Z
-    expect(ics).toContain("DTSTART:20270206T000000Z");
-    expect(ics).toContain("DTEND:20270206T020000Z");
-    expect(ics).toContain("32/120");
-    expect(ics).toContain("28/120");
+    expect(unfolded).toContain("DTSTART:20270206T000000Z");
+    expect(unfolded).toContain("DTEND:20270206T020000Z");
+    expect(unfolded).toContain("32/120");
+    expect(unfolded).toContain("28/120");
+    expect(unfolded).toContain("Hạc Thần: Đông Bắc (Cấn)");
     expect(formatUtcStamp(new Date("2026-12-31T05:06:07Z"))).toBe("20261231T050607Z");
+  });
+
+  it("gấp dòng RFC 5545 đúng ranh giới byte UTF-8 cho chữ tiếng Việt nhiều byte", () => {
+    const sample = `DESCRIPTION:${"ệ".repeat(30)}${"ă".repeat(10)}`;
+    const folded = foldIcsLine(sample, 75);
+    expect(folded.length).toBeGreaterThan(1);
+    for (const [idx, line] of folded.entries()) {
+      expect(Buffer.byteLength(line, "utf8")).toBeLessThanOrEqual(75);
+      if (idx > 0) expect(line.startsWith(" ")).toBe(true);
+    }
+    expect(folded.join("\r\n").replace(/\r\n /g, "")).toBe(sample);
   });
 
   it("rơi về sự kiện cả ngày khi không có khung giờ Hoàng Đạo", () => {

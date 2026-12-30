@@ -386,4 +386,7 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   await flush();
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).not.toContain("*Hiệp Kỷ");
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Hiệp Kỷ Biện Phương Thư");
+  expect(host.querySelector('[data-test="cung-phi-base-rate"]')?.textContent).toContain("55,56%");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("47,22%");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("Tây Bắc");
 });
