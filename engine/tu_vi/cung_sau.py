@@ -1,8 +1,7 @@
 """Đọc sâu cung Phúc Đức + Nô Bộc (Anh duyệt Q2/Q3, 2026-06-17).
 
-Bám cổ văn Toàn Thư tr.84-89 (đã đọc vòng 5) + góc dân gian Việt đã ingest wiki
-(atom 19201 Phúc Đức↔mộ phần · 19202 Nô Bộc↔lứa đôi). Giữ NGUYÊN NGHĨA cổ, KHÔNG
-nhẹ hóa (Anh chốt); góc Việt gắn cờ nguồn rõ. Đọc đồng dạng, không predict.
+Bám cổ văn Toàn Thư tr.84-89 + góc dân gian Việt (Phúc Đức↔mộ phần · Nô Bộc↔lứa đôi) có gắn cờ nguồn rõ.
+Đọc đồng dạng, không phán định, tránh dùng cách nói khắt khe/hạ thấp cổ nhân với người đọc hiện đại.
 """
 from __future__ import annotations
 
