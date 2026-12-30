@@ -1209,9 +1209,27 @@ def calendar_leap_month(year: int) -> dict[str, int | None]:
     return {"year": year, "leap_month": leap_month_of_year(year)}
 
 
+def _parse_required_local_datetime(value: str | None, tz_name: str) -> datetime:
+    if value is None or not str(value).strip():
+        raise HTTPException(status_code=422, detail="Vui lòng nhập ngày giờ hợp lệ.")
+    try:
+        return parse_local_datetime(str(value).strip(), tz_name)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Định dạng ngày giờ hoặc múi giờ chưa hợp lệ.") from exc
+
+
+def _chuan_hoa_gioi_tinh_ha_lac(raw: str | None) -> str:
+    val = str(raw or "").strip().lower()
+    if val == "nam":
+        return "nam"
+    if val in ("nữ", "nu"):
+        return "nữ"
+    raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+
+
 @app.post("/api/calendar-convert")
 def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
-    local_dt = parse_local_datetime(request.datetime_local, request.timezone)
+    local_dt = _parse_required_local_datetime(request.datetime_local, request.timezone)
     zone = local_dt.tzinfo
     tz_offset_hours = local_dt.utcoffset().total_seconds() / 3600 if local_dt.utcoffset() else 7.0
 
@@ -1226,7 +1244,7 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             local_dt.second,
             tzinfo=zone,
         )
-        return {
+        res_payload: dict[str, object] = {
             "source_calendar": "solar",
             "target_calendar": "lunar",
             "source_datetime_local": local_dt.replace(microsecond=0).isoformat(),
@@ -1236,6 +1254,18 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             "ziwei_school": ZIWEI_SCHOOL,
             "ziwei_ruleset_id": ZIWEI_RULESET_ID,
         }
+        if local_dt.hour >= 23:
+            from datetime import timedelta as _td
+
+            nxt = local_dt.date() + _td(days=1)
+            lunar_zi = solar_to_lunar(nxt.day, nxt.month, nxt.year, tz_offset_hours)
+            civil_s = f"{lunar.day:02d}/{lunar.month:02d}{' nhuận' if lunar.is_leap else ''}/{lunar.year}"
+            zi_s = f"{lunar_zi.day:02d}/{lunar_zi.month:02d}{' nhuận' if lunar_zi.is_leap else ''}/{lunar_zi.year}"
+            res_payload["early_zi_lunar_date"] = zi_s
+            res_payload["early_zi_note"] = (
+                f"Âm lịch dân sự {civil_s} · theo phép Tý sớm (từ 23:00) khi lập lá số tính sang {zi_s}."
+            )
+        return res_payload
 
     try:
         day, month, year = lunar_to_solar(
@@ -1262,9 +1292,10 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
 
 @app.post("/api/compare-basic")
 def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
-    local_dt = parse_local_datetime(request.birth_datetime_local, request.timezone)
+    birth_str = (request.birth_datetime_local or "").strip()
+    local_dt = _parse_required_local_datetime(birth_str, request.timezone)
     utc_dt = local_dt.astimezone(timezone.utc)
-    chronos = calculate_chronos_state(request.birth_datetime_local, request.timezone)
+    chronos = calculate_chronos_state(birth_str, request.timezone)
     planets = get_planet_positions(utc_dt)
 
     earth = next((planet for planet in planets.get("planets", []) if planet.get("name_vi") == "Trái Đất"), None)
@@ -1334,10 +1365,11 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
     )
     score += 1
 
+    status_vi_map = {"matched": "Khớp", "mismatch": "Lệch", "unknown": "Chưa rõ"}
     confidence = round(score / max(len(checks), 1), 3)
     report_lines = [
         "# Báo cáo so sánh cơ bản",
-        f"- Ruleset: {ZIWEI_RULESET_ID} ({ZIWEI_RULESET_LABEL})",
+        f"- Hệ quy chiếu: {ZIWEI_RULESET_LABEL}",
         f"- Thời điểm sinh: {local_dt.replace(microsecond=0).isoformat()}",
         f"- Múi giờ: {request.timezone}",
         f"- Nguồn thiên văn: {planets.get('source', 'UNKNOWN')}",
@@ -1345,7 +1377,8 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
         "",
     ]
     for check in checks:
-        report_lines.append(f"- [{check['status']}] {check['label']}: {check['detail']}")
+        lbl = status_vi_map.get(str(check["status"]), str(check["status"]))
+        report_lines.append(f"- [{lbl}] {check['label']}: {check['detail']}")
 
     return {
         "birth_datetime_local": local_dt.replace(microsecond=0).isoformat(),
@@ -2061,11 +2094,14 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     """
     from engine.ha_lac import cast_ha_lac, compose_ha_lac_luan_giai
 
+    birth_str = (request.birth_datetime_local or "").strip()
+    _parse_required_local_datetime(birth_str, request.timezone)
+    gender = _chuan_hoa_gioi_tinh_ha_lac(request.gender)
     try:
         state = cast_ha_lac(
-            birth_datetime_local=request.birth_datetime_local,
+            birth_datetime_local=birth_str,
             timezone=request.timezone,
-            gender=request.gender,
+            gender=gender,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -2089,11 +2125,14 @@ def ha_lac_cast(request: HaLacCastRequest, caller: dict = Depends(require_caller
     """
     from engine.ha_lac import cast_ha_lac
 
-    result = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        result = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": result,
@@ -2242,13 +2281,16 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.ha_lac.tat_ach import analyze_ha_lac_tat_ach, render_ha_lac_tat_ach_markdown
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.constants import STEM_ELEMENT as SE
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    birth_str = (request.birth_datetime_local or "").strip()
+    _parse_required_local_datetime(birth_str, request.timezone)
+    gender = _chuan_hoa_gioi_tinh_ha_lac(request.gender)
+    base = extract_tu_tru(birth_str, request.timezone)
     dm_el = SE.get(base["pillars"]["day"]["stem"], "")
     try:
         ha_lac = cast_ha_lac(
-            birth_datetime_local=request.birth_datetime_local,
+            birth_datetime_local=birth_str,
             timezone=request.timezone,
-            gender=request.gender,
+            gender=gender,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -2598,11 +2640,14 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
     from engine.ha_lac import cast_ha_lac
     from engine.ha_lac.luan_giai_sau import render_full_luan_giai
 
-    cast_result = cast_ha_lac(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-    )
+    try:
+        cast_result = cast_ha_lac(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     luan = render_full_luan_giai(cast_result)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -3778,10 +3823,12 @@ def yi_hermes_memory_full(user_id: str, request: Request) -> dict:
 
 
 @app.get("/api/yi-hermes/context/manifest")
-def yi_hermes_get_manifest() -> dict:
-    """Get the YI-CHRONOS project manifest that Hermes reads on every chat."""
+def yi_hermes_get_manifest(request: Request) -> dict:
+    """Get the YI-CHRONOS project manifest (owner-only)."""
+    from api.auth import require_owner
     from engine.yi_hermes import get_manifest
 
+    require_owner(request)
     content = get_manifest()
     return {
         "status": "ok",
@@ -5874,8 +5921,8 @@ def yi_wiki_kinhdich_daily(date: str | None = None) -> dict:
     return {
         "status": "ok",
         "deprecation_warning": (
-            "Endpoint này paradigm SAI (Iron Rule #4 — KHÔNG predict cát/hung tĩnh). "
-            "Dùng /api/yi-wiki/luu-van/* thay thế."
+            "Tuyến này chỉ trả quẻ tham chiếu tĩnh theo ngày, không còn khuyến nghị dùng cho luận giải động. "
+            "Vui lòng dùng /api/yi-wiki/luu-van/* thay thế."
         ),
         **data,
     }

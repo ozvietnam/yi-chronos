@@ -1,8 +1,8 @@
 {
   "schema_version": "tu_vi_case_studies_v2",
   "source": "Tử Vi Đẩu Số Toàn Thư Q3 + Q4 (Trần Đoàn chính tổ + Khang Tiết bổ chú 4-5 chỗ)",
-  "paradigm_note": "Cases lịch sử Q3+Q4 không phải database 'predict ai sẽ giống ai' — mà là DẪN CHỨNG trong phê mệnh phú thi. Cùng 1 cách cục có thể có 2 paradigm (vd Tử Phá Thìn Tuất = phú quý theo Trần Đoàn, nhưng quân thần bất nghĩa theo Khang Tiết). UI match → gợi mở, không phán.",
-  "verification_note": "All figures verified via Phase B.3 (2026-05-20) — grep VI translations + ZH OCR. Cung Toại + Hoàng Bá từng nghi tự bịa nhưng thực ra CÓ THẬT trong p0258 (compound 'Cung Hoàng' = 龚-黄 = Cung Toại + Hoàng Bá classical). Đã rà soát lại thuật toán và cục số bằng kiểm toán thực chứng Đợt 23.",
+  "paradigm_note": "Các trường hợp lịch sử trong Toàn Thư Q3–Q4 không dùng để đoán ai sẽ giống ai, mà làm dẫn chứng minh họa cho phú thi cổ nhân. Cùng một cách cục có thể có hai góc nhìn khác nhau (ví dụ Tử Phá Thìn/Tuất: phú quý theo Trần Đoàn, nhưng rủi ro bất nghĩa theo Khang Tiết). Kết quả đối chiếu chỉ để gợi mở suy ngẫm, không phán định.",
+  "verification_note": "Các nhân vật lịch sử đã đối chiếu bản dịch tiếng Việt và văn bản Hán; cụm 'Cung Hoàng' ở Quyển 4, tr. 258 chỉ hai nhân vật Cung Toại và Hoàng Bá. Thuật toán và cục số đã được rà soát thực chứng.",
   "patterns": [
     {
       "id": "tu_phu_dan",
@@ -29,7 +29,7 @@
       "key_phrase_hv": "Tử Vi thủ mệnh tọa Dần phương, Thiên Phủ đồng cung tối diệu",
       "lesson_short": "Cách Thanh Quan — chính trực, hiển đạt, hậu vận từ quan về quê yên hưởng phúc.",
       "lesson_long": "Lá số có Tử Vi Thiên Phủ đồng cung tại Dần + Tả Hữu Xương Khúc + Thất Sát triêu củng → cách của các Thanh Quan đời Hán. Sự nghiệp hiển đạt nhưng KHÔNG dừng ở vinh hoa — đặc trưng là biết DỪNG, từ quan về quê an hưởng (Sơ Quảng + Sơ Thụ). Đức chính sánh Cung Toại + Hoàng Bá.",
-      "warning": "Cách cát này không miễn nhiễm. Nếu Đại Hạn về Thìn/Tuất gặp sát → vẫn cần thận trọng. Tổ sư dùng 'mỗ' pattern: 'mỗ năm mỗ tinh nghi thận'.",
+      "warning": "Cách cát này không miễn nhiễm. Nếu Đại Hạn về Thìn/Tuất gặp sát → vẫn cần thận trọng. Cổ nhân thường dùng lối viết linh hoạt ('mỗ năm mỗ tinh nghi thận') để tránh phán cứng.",
       "historical_figures": [
         {
           "name_vi": "Trác Mậu",
@@ -105,9 +105,9 @@
       "key_phrase_hv_tran": "Tử Phá mệnh lâm ư Thìn Tuất Sửu Mùi, tái gia cát diệu, phú quý kỳ",
       "key_phrase_zh_khang_tiet": "紫破辰戌 君臣不义",
       "key_phrase_hv_khang_tiet": "Tử Phá Thìn Tuất, quân thần bất nghĩa",
-      "lesson_short": "Cách phú quý kỳ vọng nhưng kèm rủi ro phản nghịch — 2 paradigm Trần Đoàn vs Khang Tiết.",
-      "lesson_long": "Trần Đoàn nói thêm cát diệu → phú quý có thể chờ đợi. NHƯNG Khang Tiết (Tổ Mai Hoa) bổ chú: cùng cách này dẫn đến quân thần bất nghĩa — phản chủ, lật vua. Cùng 1 cấu trúc sao + cung, 2 Tổ sư đọc 2 ngả. Đây là MẪU paradigm cốt lõi Iron Rule #6: cát hung không tuyệt đối, phụ thuộc TÂM + thời + người. KHÔNG dùng để predict — dùng để soi xét tâm anh có nguy cơ phản chủ không.",
-      "warning": "PARADIGM TENSION — KHÔNG phán cứng. Sage Tử Vi PHẢI present cả 2 voice (Trần Đoàn + Khang Tiết) khi user có pattern này. Hỏi user 'TÂM anh hướng về đâu?' thay vì 'anh sẽ X'.",
+      "lesson_short": "Cách phú quý kỳ vọng nhưng kèm rủi ro phản nghịch — hai góc nhìn Trần Đoàn và Khang Tiết.",
+      "lesson_long": "Trần Đoàn nói thêm cát diệu → phú quý có thể chờ đợi. Nhưng Khang Tiết (Tổ Mai Hoa) bổ chú: cùng cách này có thể dẫn đến quân thần bất nghĩa. Cùng một cấu trúc sao và cung, hai cổ nhân đọc hai ngả. Điều này nhắc nhở rằng cát hung không tuyệt đối mà còn tùy tâm thế, thời cuộc và lựa chọn của mỗi người — không dùng để phán cứng mà để tự soi xét.",
+      "warning": "Hai góc nhìn cổ nhân cùng tồn tại — không phán cứng. Hãy đối chiếu cả hai lời bàn (Trần Đoàn và Khang Tiết) và tự soi xét hướng lựa chọn của bản thân thay vì gán kết quả cố định.",
       "historical_figures": [
         {
           "name_vi": "An Lộc Sơn",
@@ -137,7 +137,7 @@
         "menh_chinh_tinh_required": [],
         "supporting_stars_any": ["Thái Dương", "Thái Âm", "Văn Xương", "Văn Khúc"],
         "additional_hints": [
-          "Thiên Di Tý/Ngọ là vị 'Phu Tử' (Khổng Tử) — Q3 p0195 verbatim",
+          "Thiên Di Tý/Ngọ là vị 'Phu Tử' (Khổng Tử) — dẫn nguyên văn Quyển 3, tr. 195",
           "Lưu ý tỷ lệ nền: riêng điều kiện Mệnh tại Tý hoặc Ngọ không lọc chính tinh khớp 1/6 (16,67%) lá số.",
           "Đối chiếu dữ liệu Q4 Canh Tuất 11/01 Tý nam: thuật toán an sao cho Hỏa lục cục (6), Mệnh Tý, Thân Tý, Thiên Di Ngọ — khác ghi chú Thổ ngũ cục ở bản chép cũ."
         ]
@@ -150,7 +150,7 @@
       "key_phrase_hv": "Thiên Di Tý Ngọ, Phu Tử có văn chương hơn đời",
       "key_phrase_zh": "天迁子午宫，孔子有文章过世",
       "lesson_short": "Mệnh quân tử thánh hiền — văn chương vượt đời, đức trị lưu vạn cổ.",
-      "lesson_long": "Khổng Tử (孔子, 孔仲尼, ~551-479 BC) — Tổ Nho gia. Bản chép Q4 ghi: 庚戌年十一月初一子时生, 阳男, 土五局 (lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý cho Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Q3 phú lệnh nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định 'anh sẽ giống Khổng Tử' — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
+      "lesson_long": "Khổng Tử (孔子, 孔仲尼, ~551-479 BC) — Tổ Nho gia. Bản chép Q4 ghi: 庚戌年十一月初一子时生, 阳男, 土五局 (lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý cho Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Q3 phú lệnh nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định bạn sẽ giống Khổng Tử — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
       "warning": "Cách chí thánh — KHÔNG dùng để tự tô vẽ. Khổng Tử suốt đời bôn ba, không được trọng dụng — chí thánh không bảo đảm phú quý trần thế.",
       "historical_figures": [
         {
@@ -172,7 +172,7 @@
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],
         "additional_hints": [
-          "Liêm Trinh nhập miếu (Toàn Thư/Trung Châu; vượng theo Tân Biên) + hội Tướng Quân — Q3 p0188 verbatim",
+          "Liêm Trinh nhập miếu (Toàn Thư/Trung Châu; vượng theo Tân Biên) + hội Tướng Quân — dẫn nguyên văn Quyển 3, tr. 188",
           "Hệ Ngũ Cục chỉ có Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6 (không tồn tại Mộc nhị cục)."
         ]
       },
@@ -185,7 +185,7 @@
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
       "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám chết vì nghĩa.",
       "lesson_long": "Tử Lộ (子路, Trọng Do, ~542-480 BC) — học trò Khổng Tử, nổi tiếng dũng mãnh + trung nghĩa. Bản chép Q4 ghi 癸丑年九月初九寅时生, 阴男; phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Q3 phú lệnh nói Liêm Trinh nhập miếu + hội Tướng Quân = cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể chết vì nghĩa.",
-      "warning": "Cách dũng mãnh có thể đẫm máu — Tử Lộ chết trong chiến trận. Engine lưu ý: KHÔNG predict tử trận, chỉ note cấu trúc võ dũng nên cẩn thận với hành động liều lĩnh.",
+      "warning": "Cách dũng mãnh dễ gặp hiểm nguy — sử sách chép Tử Lộ mất trong loạn Vệ. Không dự đoán tai nạn cố định; chỉ lưu ý cấu trúc cương dũng nên thận trọng trước hành động liều lĩnh.",
       "historical_figures": [
         {
           "name_vi": "Tử Lộ (Trọng Do)",
@@ -199,17 +199,17 @@
     }
   ],
   "engine_notes": {
-    "matching_strategy": "Tier 1 — Match menh_chinh_tinh_required + menh_branch (strict). Tier 2 — Match optional + supporting stars (loose).",
+    "matching_strategy": "Bậc 1 — khớp chính tinh thủ Mệnh kèm địa chi Mệnh. Bậc 2 — khớp sao bổ trợ và tùy chọn.",
     "ui_presentation": [
-      "Hiển thị TỐI ĐA 3 figures per match",
-      "Luôn show BOTH polarity nếu có (Tử Phủ Dần có cát + nhưng có thể bị challenged)",
-      "Dùng wording: 'Lá số anh có NÉT GIỐNG ai' (không phải 'anh sẽ giống ai')",
-      "Show lesson_short — không show lesson_long unless user click expand"
+      "Hiển thị tối đa 3 nhân vật cho mỗi cách cục khớp",
+      "Luôn trình bày đủ cả hai chiều luận giải nếu có",
+      "Dùng cách diễn đạt gợi mở: 'lá số của bạn có nét tương đồng' thay vì khẳng định số phận",
+      "Hiển thị tóm tắt trước, phần phân tích dài mở khi người đọc chọn xem thêm"
     ],
     "anti_predict_guards": [
-      "Không bao giờ nói 'anh sẽ thành ai'",
-      "Luôn kèm 'mỗ' pattern — 'mỗ năm mỗ tinh có thể cần thận trọng'",
-      "Cảnh báo: cách cùng phẩm tinh không quyết định đời người, TÂM + thời + lựa chọn quyết định"
+      "Không khẳng định 'bạn sẽ trở thành ai'",
+      "Giữ sắc thái tham khảo linh hoạt — tùy thời điểm và hoàn cảnh mà cần thận trọng",
+      "Cảnh báo: cấu trúc sao không quyết định đời người; tâm thế, hoàn cảnh và lựa chọn mới mang tính quyết định"
     ]
   }
 }

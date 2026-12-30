@@ -1421,12 +1421,15 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     if score_vat_chat > score_duc_tinh:
         nature = "nghiêng VẬT CHẤT"
         is_cat = True
+        is_neutral = False
     elif score_duc_tinh > score_vat_chat:
         nature = "nghiêng DỤC TÌNH"
         is_cat = False
+        is_neutral = False
     else:
         nature = "QUÂN BÌNH vật chất + dục tình"
-        is_cat = None
+        is_cat = False
+        is_neutral = True
 
     parts = [
         f"🌐 **Phu Thê {phu_branch} = Tử Vi + Tham Lang** — sách Trung Châu "
@@ -1446,6 +1449,7 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     return {
         "detected": True,
         "is_cat": is_cat,
+        "is_neutral": is_neutral,
         "phu_branch": phu_branch,
         "nature": nature,
         "vat_chat_factors": vat_chat_factors,

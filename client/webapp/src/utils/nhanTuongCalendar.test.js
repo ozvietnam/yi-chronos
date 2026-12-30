@@ -22,11 +22,27 @@ describe("buildSevenDayPlanIcs — tạo lịch nhắc 7 ngày RFC 5545 thuần 
     expect(ics).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
   });
 
+  it("thoát ký tự CR đơn lẻ, ký tự điều khiển cấm RFC 5545 và giới hạn tối đa 3 khung giờ", () => {
+    const hostile = [
+      { slot: "Sáng", action_vi: "Thở sâu\rEND:VEVENT\rBEGIN:VEVENT\u0000\u0007\u001B\u007F" },
+      { slot: "Trong ngày", action_vi: "Uống nước đều." },
+      { slot: "Tối", action_vi: "Ngủ sớm." },
+      { slot: "Khuya", action_vi: "Bước thứ tư phải bị cắt." },
+    ];
+    const ics = buildSevenDayPlanIcs(hostile, new Date("2026-12-30T10:00:00Z"));
+    expect((ics.match(/BEGIN:VEVENT\r\n/g) || []).length).toBe(21);
+    expect((ics.match(/END:VEVENT\r\n/g) || []).length).toBe(21);
+    expect(ics).toContain("Thở sâu\\nEND:VEVENT\\nBEGIN:VEVENT");
+    expect(ics).not.toMatch(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/); // eslint-disable-line no-control-regex
+    expect(ics).not.toContain("Bước thứ tư");
+  });
+
   it("trả chuỗi rỗng khi đầu vào rỗng hoặc ngày không hợp lệ", () => {
     expect(buildSevenDayPlanIcs([])).toBe("");
     expect(buildSevenDayPlanIcs(null)).toBe("");
     expect(buildSevenDayPlanIcs([{ slot: "Sáng", action_vi: "   " }])).toBe("");
     expect(buildSevenDayPlanIcs(SAMPLE_PLAN, new Date("invalid"))).toBe("");
+    expect(buildSevenDayPlanIcs(SAMPLE_PLAN, { getTime: () => 0 })).toBe("");
     expect(buildSevenDayPlanIcs(SAMPLE_PLAN, "2026-12-30")).toBe("");
     expect(buildSevenDayPlanIcs(SAMPLE_PLAN, null)).toBe("");
   });

@@ -2,7 +2,7 @@
   "schema_version": "chieu_dom_kinh_phi_tinh_v1",
   "source": "Q4 p0271 + p0275 + p0286-p0299 (Phase A Batch 4-6 thâm nhuần 2026-05-20)",
   "source_book": "Chiếu Đởm Kinh 照胆经 — kinh phái khác Tử Vi Đẩu Số chính thống, dạy 18 Phi Tinh (KHÔNG phải 14 chính tinh + 4 sát)",
-  "paradigm_note": "Hệ thống Chiếu Đởm Kinh là PARALLEL với Tử Vi Đẩu Số chính. Một số tên sao OVERLAP với chính tinh chính thống (Tử Vi, Văn Xương, Hồng Loan, Lộc Tồn) NHƯNG rule + ngũ hành có thể khác. Engine PHẢI tách namespace để tránh conflict.",
+  "paradigm_note": "Hệ thống Chiếu Đởm Kinh vận hành song song và độc lập với Tử Vi Đẩu Số chính thống. Một số tên sao trùng mặt chữ (như Tử Vi, Văn Xương, Hồng Loan, Lộc Tồn) nhưng quy tắc an và ngũ hành khác nhau nên được trình bày tách riêng để tránh nhầm lẫn.",
   "warning_convention": "Q4 p0273 r015: Chiếu Đởm Kinh dùng convention ÂM-DƯƠNG ĐẢO so với chính thống — Giáp Bính Mậu Canh Nhâm = ÂM (chính thống = DƯƠNG).",
   "polarity_rule": {
     "source_quote_hv_duong": "Tại Dương cung tắc phúc trọng nhi tai khinh, tại Âm cung tắc phúc khinh nhi tai trọng.",
@@ -280,8 +280,8 @@
     }
   ],
   "engine_notes": {
-    "usage": "Engine module chieu_dom_kinh_an_sao.py (D10) sẽ tính vị trí 18 Phi Tinh theo formula Q4 p0272-p0273. Engine khác parallel với engine.tu_vi.an_sao chính thống.",
-    "ui_implication": "Panel UI 'Chiếu Đởm Kinh' tách riêng — KHÔNG merge vào main TuViLaSoPanel (Iron Rule: tránh conflict 14 chính tinh × 18 Phi Tinh)"
+    "usage": "Tính vị trí 18 Phi Tinh theo công thức Chiếu Đởm Kinh (Quyển 4, tr. 272–273), độc lập với phép an 14 chính tinh truyền thống.",
+    "ui_implication": "Mục Chiếu Đởm Kinh hiển thị tách riêng khỏi bảng 14 chính tinh để tránh nhầm lẫn giữa hai hệ sao."
   },
   "star_name_reconciliation_2026_06_23": {
     "method": "Đối chiếu sách gốc Q4: p0272 r017 (Khởi Tử Vi lệ, an) vs p0275 r002+r004 (Cửu Dương/Cửu Âm tinh, polarity)",
