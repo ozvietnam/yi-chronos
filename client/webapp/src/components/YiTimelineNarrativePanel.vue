@@ -61,7 +61,7 @@ watch(() => useCustom.value, () => load());
 <template>
   <section class="panel narrative-panel">
     <div class="panel-title">
-      <span>Kịch bản 6 quẻ — Timeline narrative</span>
+      <span>Kịch bản 6 quẻ — Diễn biến theo thời gian</span>
       <small>{{ data?.method_id || "mai_hoa_nntt_v1" }}</small>
     </div>
 
