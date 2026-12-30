@@ -43,8 +43,10 @@ def test_phong_thuy_user_facing_notes_free_of_machine_codes() -> None:
 
     tet = scan_tet_season_2027("2027-02-06")
     _assert_clean("tet.epistemic_note", tet["epistemic_note"])
-    for item in tet["items"]:
-        _assert_clean("tet.dir_conflict_note", item.get("dir_conflict_note"))
+    overlap_notes = [item["directions"]["hac_than_overlap_note_vi"] for item in tet["items"]]
+    assert any(overlap_notes), "Cần ít nhất 1 ngày trùng phương Hạc Thần để kiểm câu overlap"
+    for note in overlap_notes:
+        _assert_clean("tet.directions.hac_than_overlap_note_vi", note)
 
     que = gieo_que_dau_xuan("2027-02-06", "Thìn")
     _assert_clean("que.adr0002_note_vi", que["adr0002_note_vi"])
@@ -78,7 +80,7 @@ def test_than_so_paths_prefers_embedded_data_over_stale_mount(tmp_path: Path, mo
 
 
 def test_than_so_reading_steps_are_clean_vietnamese() -> None:
-    p = Path(__file__).resolve().parents[1] / "data" / "than_so" / "master" / "interpretation_principles.json"
+    p = ts_paths.than_so_master_dir() / "interpretation_principles.json"
     steps = json.loads(p.read_text(encoding="utf-8"))["reading_steps"]
     joined = "\n".join(steps)
     for leaked in ("Birth Day Cheiro", "Life Path Decoz", "Inclusion:", "Personal Y/M/D", "IMPROVE"):
