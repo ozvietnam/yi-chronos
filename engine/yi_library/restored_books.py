@@ -229,6 +229,7 @@ BOOK_TITLES = {
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
     "toan-thu-q4-phu-thi": "Tử Vi Đẩu Số Toàn Thư — Hợp Tuyển Phú Thi Quyển 4 (v1.0)",
     "so-tay-phep-an-tu-vi": "Sổ Tay Đối Chiếu Phép An Sao Tử Vi — 86 Quy Tắc & 23 Điểm Khác Biệt (v1.0)",
+    "cach-cuc-toan-thu-q1": "Tử Vi Đẩu Số Toàn Thư — 134 Cách Cục Quyển 1 & 6 Phép Chứng Minh Bất Khả Thi (v1.0)",
 }
 
 # Categories — for grouping in UI
@@ -278,6 +279,7 @@ BOOK_CATEGORIES = {
     "chieu-dom-nhap-cot-q4": "Tử Vi Đẩu Số",
     "toan-thu-q4-phu-thi": "Tử Vi Đẩu Số",
     "so-tay-phep-an-tu-vi": "Tử Vi Đẩu Số",
+    "cach-cuc-toan-thu-q1": "Tử Vi Đẩu Số",
     "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Đẩu Số",
     "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Đẩu Số",
     "kinh-dich-tron-bo-ngo-tat-to": "Chu Dịch — Dự Đoán",
