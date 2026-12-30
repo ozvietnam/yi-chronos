@@ -44,7 +44,13 @@ function groupOf(slug) {
 
 function safeHttpsUrl(raw) {
   const s = String(raw || "").trim();
-  return /^https:\/\//i.test(s) ? s : "";
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
 }
 
 const filtered = computed(() => {
