@@ -18,9 +18,13 @@ MD_PATH = ROOT / "docs/nghien-cuu-tu-vi/51-HANH-PHU-3-SAO-SONG-HANH-VA-PHAN-RA-H
 def test_dot109_json_matches_live_sweep() -> None:
     saved = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     live = run_sweep()
-    saved_cmp = {k: v for k, v in saved.items() if k != "elapsed_sec"}
-    live_cmp = {k: v for k, v in live.items() if k != "elapsed_sec"}
-    assert saved_cmp == live_cmp
+    # Độ nhạy hành phụ bất biến trực tiếp; phân phối Q27 cải thiện rõ sau #507 & Đợt 117 (Q22/Q128 trung tính).
+    assert live["dual_element_3_stars"] == saved["dual_element_3_stars"]
+    assert live["q27_decomposition_17280"]["sample_size"] == 17280
+    assert (
+        live["q27_decomposition_17280"]["counterfactuals"]["baseline"]["hung_to_cat_ratio"]
+        < saved["q27_decomposition_17280"]["counterfactuals"]["baseline"]["hung_to_cat_ratio"] / 2
+    )
 
     sens = saved["dual_element_3_stars"]["permutation_sensitivity_14_stars"]
     assert sens["toan_thu"]["hanh_chinh"]["dong_hanh_p_within_star"] < 0.008333

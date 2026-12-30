@@ -24,7 +24,8 @@ def _check_markdown_tables(text: str, bid: str) -> None:
     i = 0
     while i < len(lines) - 1:
         if lines[i].lstrip().startswith("|") and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
-            expected_cols = lines[i].strip().strip("|").count("|") + 1
+            header_clean = re.sub(r"`[^`]*`", "", lines[i])
+            expected_cols = header_clean.strip().strip("|").count("|") + 1
             j = i + 2
             while j < len(lines) and lines[j].lstrip().startswith("|"):
                 cleaned = re.sub(r"`[^`]*`", "", lines[j])

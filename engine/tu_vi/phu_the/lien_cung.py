@@ -601,6 +601,7 @@ def _Q22_sao_doi_cap_3_cung(la_so: dict) -> dict[str, Any]:
     return {
         "detected": True,
         "is_cat": is_cat_overall,
+        "is_neutral": not is_cat_overall,
         "total_pairs": total_pairs,
         "total_le": total_le,
         "by_palace": results,
@@ -1727,7 +1728,8 @@ def _Q128_thien_luong_phu_mau_am_tinh(la_so: dict) -> dict[str, Any]:
 
     return {
         "detected": True,
-        "is_cat": False,  # bán cảnh báo - paradigm nói trải qua nạn trước
+        "is_cat": False,  # trung tính - sách nói che chở tinh thần qua thử thách trước
+        "is_neutral": True,
         "paradigm": (
             "💫 Thiên Lương Phụ Mẫu — sách Trung Châu Q2 tr.539 gọi là 'ấm tinh': "
             "sự che chở từ cha mẹ thiên về tinh thần hơn là vật chất, thường "
@@ -1978,6 +1980,8 @@ def luat_lien_cung(la_so: dict) -> dict[str, Any]:
             continue
         if rule.get("is_cat", False):
             diem_cat.append(rule["paradigm"])
+        elif rule.get("is_neutral", False):
+            continue
         else:
             # Q14 không có is_cat field (luôn warn nếu detected)
             canh_bao.append(rule["paradigm"])
