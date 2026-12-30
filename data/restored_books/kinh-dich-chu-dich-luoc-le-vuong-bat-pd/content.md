@@ -43,7 +43,7 @@ Thần từ thuở thiếu thời gõ hòm sách nơi học đường, săn tìm
 
 **Hai phép xác lập Quái Chủ trong một quẻ 6 hào:**
 
-1. **Quẻ có 5 Dương 1 Âm** -> chính **1 hào Âm** ấy làm chủ cả quẻ *(ví dụ quẻ Cấu, Tiểu Súc, Lý, Đồng Nhân, Đại Hữu)*. **Quẻ có 5 Âm 1 Dương** -> chính **1 hào Dương** ấy làm chủ cả quẻ *(ví dụ quẻ Sư, Tỷ, Khiêm, Dự, Bác, Phục)*. Vì sao? **Ít mới là thứ số đông tôn quý; lẻ loi mới là chỗ bầy đông quy tụ.** Dương cầu Âm, Âm cầu Dương: khi cả quẻ chỉ duy nhất một Dương *(hoặc một Âm)* thì năm hào kia chẳng thể không đồng lòng quy hướng về nó — dẫu hào Âm vốn ở vị thấp hèn vẫn làm chủ toàn quẻ bởi đứng ngay chỗ cực hiếm hoi *(tối thiểu chi địa)*.
+1. **Quẻ có 5 Dương 1 Âm** → chính **1 hào Âm** ấy làm chủ cả quẻ *(ví dụ quẻ Cấu, Tiểu Súc, Lý, Đồng Nhân, Đại Hữu)*. **Quẻ có 5 Âm 1 Dương** → chính **1 hào Dương** ấy làm chủ cả quẻ *(ví dụ quẻ Sư, Tỷ, Khiêm, Dự, Bác, Phục)*. Vì sao? **Ít mới là thứ số đông tôn quý; lẻ loi mới là chỗ bầy đông quy tụ.** Dương cầu Âm, Âm cầu Dương: khi cả quẻ chỉ duy nhất một Dương *(hoặc một Âm)* thì năm hào kia chẳng thể không đồng lòng quy hướng về nó — dẫu hào Âm vốn ở vị thấp hèn vẫn làm chủ toàn quẻ bởi đứng ngay chỗ cực hiếm hoi *(tối thiểu chi địa)*.
 2. **Quẻ không quy về một hào duy nhất thì xét theo Nhị Thể (Nội — Ngoại quái):** khi thể quẻ không do một hào dựng thành mà do hai đơn quái hợp khí tạo cục *(như quẻ Phong: Minh dĩ Động)* thì lấy toàn bộ ý nghĩa hai thể trên — dưới để làm *Thoán*.
 
 **Kết luận Thiên 1:** Ước gọn mà chứa được rộng lớn, giản dị mà tế độ được số đông — há chẳng phải duy chỉ lời *Thoán* hay sao! Loạn mà chẳng thể làm mê hoặc, biến mà chẳng thể đổi thay tôn chỉ, xem lời *Thoán* bằng con mắt ấy ắt thấy trọn đại nghĩa.
@@ -62,9 +62,9 @@ Cho nên **hợp — tan, co — duỗi (khuất — thân)** lắm khi trái ng
 
 **2. Luật Đồng Thanh Tương Ứng vượt khoảng cách Gần — Xa:**
 
-* **Gần chưa hẳn thân; xa chưa hẳn lìa *(Cận bất tất tỷ, viễn bất tất quai)*:** Hai hào kề cạnh nhau mà chí khác hướng thì chẳng hợp *(như Truân 6.2 giáp Sơ Cửu nhưng giữ trinh chẳng theo)*; cách xa nhau mấy tầng hào mà có chính ứng thì mười năm sau vẫn kết duyên *(9.5 của Truân)*.
+* **Gần chưa hẳn thân; xa chưa hẳn lìa** *(Cận bất tất tỷ, viễn bất tất quai)*: Hai hào kề cạnh nhau mà chí khác hướng thì chẳng hợp *(như Truân 6.2 giáp Sơ Cửu nhưng giữ trinh chẳng theo)*; cách xa nhau mấy tầng hào mà có chính ứng thì mười năm sau vẫn kết duyên *(9.5 của Truân)*.
 * **Đồng thanh tương ứng, cao thấp chẳng cần ngang bằng; đồng khí tương cầu, thể chất chẳng cần giống hệt:** Rồng gọi mây *(vật hữu tri cảm động khí vô tri)*, ống luật dương ứng ống lữ âm *(vật vô tri cảm vật hữu tri)*; hai người nữ trái chiều nhau nhưng cương nhu lại hợp thể; đứng trên thềm cao cất tiếng thở dài, khe núi xa tất vang vọng đáp lại *(hào 5 tôn quý với hào 2 thấp hèn)*.
-* **Bối cảnh quyết định lòng người:** Quăng giáo mác nơi đất chạy loạn thì sáu thân ruột thịt cũng chẳng giữ nổi nhau *(như Độn 9.4 ẩn tránh xa mà cát, Sơ Lục thân gần lại chẳng bảo toàn nổi)*; **cùng ngồi một con thuyền vượt sông *(đồng chu nhi tế)* thì dù dân nước Ngô và nước Việt vốn thù địch há lo gì chuyện khác lòng** *(như Tiệm 6.3 và 6.4 khác thể nhưng hợp tâm bảo vệ nhau)*!
+* **Bối cảnh quyết định lòng người:** Quăng giáo mác nơi đất chạy loạn thì sáu thân ruột thịt cũng chẳng giữ nổi nhau *(như Độn 9.4 ẩn tránh xa mà cát, Sơ Lục thân gần lại chẳng bảo toàn nổi)*; **cùng ngồi một con thuyền vượt sông** *(đồng chu nhi tế)* **thì dù dân nước Ngô và nước Việt vốn thù địch há lo gì chuyện khác lòng** *(như Tiệm 6.3 và 6.4 khác thể nhưng hợp tâm bảo vệ nhau)*!
 
 **3. Kết luận về phép xem Hào:** Biết được tình thật ắt chẳng lo xa cách; rõ được xu hướng ắt chẳng nhọc dùng sức mạnh thô bạo. Người hiểu hào khiến tâm người vui thỏa, khiến mưu lược thêm tinh tường: thấy chỗ lìa rẽ (*Khuê*) vẫn nhận ra đồng loại; thấy chỗ khác biệt vẫn thấy đường thông. Vì thế tu đức nơi gần mà người xa tự tìm tới (*Trung Phu* 9.2 hạc kêu nơi râm mát con tất hòa); gọi cung thì thương đáp; sửa mình nơi thấp mà bậc trên phải ban mệnh (*Bĩ* Sơ Lục gặp Cửu Tứ); trên ban dưới nhận ắt muôn dân phục đức (*Đại Hữu* 6.5). Đem tình thật tiến tới ắt thu thành công; cứ xông bừa thiếu xét tâm ý ắt chuốc trái ngang (*Truân* 6.4 đi cưới thì cát; 6.3 đuổi hươu không người dẫn đường lạc vào rừng). Ấy chính là **phạm vi Trời Đất mà chẳng vượt quá, uốn nắn muôn vật mà chẳng sót, thông suốt đạo ngày đêm không kẽ hở** — quẻ giữ **Thời**, hào bày **Biến** là vậy.
 
@@ -79,7 +79,7 @@ Cho nên **hợp — tan, co — duỗi (khuất — thân)** lắm khi trái ng
 > *Quái là **Thời**; Hào là cái **thích ứng với biến động của Thời**. Thời có lúc Bĩ lúc Thái, nên cách dùng có lúc hành động *(xuất)* lúc ẩn giấu *(tàng)*. Quái có nhỏ (Âm lớn) có lớn (Dương lớn), nên lời kinh có chỗ hiểm có chỗ bình.*
 
 * Chế độ hữu hiệu ở một thời điểm này, đảo ngược lại ở thời điểm khác vẫn dùng được *(như Đại Súc chế ước rồi đến hào Thiên Cù thông suốt)*. Cát lợi của một lúc này, đổi chiều lại thành hung hại của lúc khác *(như Phong thịnh quá rồi hóa Lữ lưu lạc)*.
-* Vì vậy hai quẻ **phản đối (lộn ngược)** mà từng hào cũng biến nghĩa theo *(Thái Sơ Cửu bạt mao đi thì cát; đảo ngược sang Bĩ Sơ Lục bạt mao chỉ nên giữ trinh)*. Đạo dùng chẳng có công thức cứng; động, tĩnh, co, duỗi **duy theo Biến mà ứng hợp *(duy biến sở thích)***.
+* Vì vậy hai quẻ **phản đối (lộn ngược)** mà từng hào cũng biến nghĩa theo *(Thái Sơ Cửu bạt mao đi thì cát; đảo ngược sang Bĩ Sơ Lục bạt mao chỉ nên giữ trinh)*. Đạo dùng chẳng có công thức cứng; động, tĩnh, co, duỗi **duy theo Biến mà ứng hợp** *(duy biến sở thích)*.
 * Nêu tên quẻ (*Khiêm, Bác, Kiển, Bĩ*) thì biết khuynh hướng cát hung; xét tên quẻ (*Cấn, Chấn*) thì biết thế tĩnh động.
 
 **Bảng 6 Trục Tham Chiếu Khi Đọc Một Hào Bất Kỳ:**
@@ -132,12 +132,12 @@ Thiên *Biện Vị* giải đáp triệt để một thắc mắc lớn khi đ�
 **Lập luận chặt chẽ của Vương Bật:**
 
 1. Kiểm chứng hai hào đầu — cuối trong *Kinh Văn*:
-   * Tại hào *Thượng Cửu* quẻ *Càn*, *Văn Ngôn* chép: **"Quý nhi vô vị"** *(Tôn quý mà không ở ngôi vị — dẫu Thượng là chẵn và Cửu là Dương cũng không tính đương/thất vị theo kiểu chức quan)*.
-   * Tại hào *Thượng Lục* quẻ *Nhu*, kinh chép: **"Tuy bất đương vị"** *(nếu hào Thượng vốn là vị Âm sẵn rồi thì Lục vốn Âm sao lại nói bất đương vị?)*
-   * Như vậy, bất kể Dương *(Cửu)* hay Âm *(Lục)* ngồi ở hào Thượng đều không xét theo chuẩn ngôi vị Âm Dương; tương tự ở hào Sơ cũng chưa từng khen "đương vị" hay chê "thất vị" bao giờ!
+* Tại hào *Thượng Cửu* quẻ *Càn*, *Văn Ngôn* chép: **"Quý nhi vô vị"** *(Tôn quý mà không ở ngôi vị — dẫu Thượng là chẵn và Cửu là Dương cũng không tính đương/thất vị theo kiểu chức quan)*.
+* Tại hào *Thượng Lục* quẻ *Nhu*, kinh chép: **"Tuy bất đương vị"** *(nếu hào Thượng vốn là vị Âm sẵn rồi thì Lục vốn Âm sao lại nói bất đương vị?)*
+* Như vậy, bất kể Dương *(Cửu)* hay Âm *(Lục)* ngồi ở hào Thượng đều không xét theo chuẩn ngôi vị Âm Dương; tương tự ở hào Sơ cũng chưa từng khen "đương vị" hay chê "thất vị" bao giờ!
 2. **Bản chất thực sự của 6 hào trong quẻ:**
-   * **Vị (Hào 2, 3, 4, 5):** là **đất phân chia sang — hèn và bến đợi để tài năng thi thố** (*Liệt quý tiện chi địa, đãi tài dụng chi trạch*). Bậc tôn quý ngồi ở vị Dương *(Tam và Ngũ đứng phía trên của Nội Quái và Ngoại Quái nên đều là vị Dương)*; bậc thấp nhún mình ngồi ở vị Âm *(Nhị và Tứ đứng phía dưới của hai quái nên đều là vị Âm)*.
-   * **Sơ và Thượng (Hào 1 và 6):** là **cửa khởi đầu và chốn kết thúc của một tiến trình sự việc (Thủy — Chung chi địa)**, không phải chức tước lộc vị cố định. Khởi đầu không có chỗ cố định, kết thúc không có chủ cố định; việc thì chẳng thể thiếu lúc bắt đầu và lúc kết thúc, quẻ thì chẳng thể thiếu sáu hào để trọn một vòng thời gian, nên tuy Sơ và Thượng không mang bản vị Âm Dương phân công hành chính, chúng vẫn hợp thành **"Lục vị thời thành"** *(Sáu ngôi kết thành theo Thời)*.
+* **Vị (Hào 2, 3, 4, 5):** là **đất phân chia sang — hèn và bến đợi để tài năng thi thố** (*Liệt quý tiện chi địa, đãi tài dụng chi trạch*). Bậc tôn quý ngồi ở vị Dương *(Tam và Ngũ đứng phía trên của Nội Quái và Ngoại Quái nên đều là vị Dương)*; bậc thấp nhún mình ngồi ở vị Âm *(Nhị và Tứ đứng phía dưới của hai quái nên đều là vị Âm)*.
+* **Sơ và Thượng (Hào 1 và 6):** là **cửa khởi đầu và chốn kết thúc của một tiến trình sự việc (Thủy — Chung chi địa)**, không phải chức tước lộc vị cố định. Khởi đầu không có chỗ cố định, kết thúc không có chủ cố định; việc thì chẳng thể thiếu lúc bắt đầu và lúc kết thúc, quẻ thì chẳng thể thiếu sáu hào để trọn một vòng thời gian, nên tuy Sơ và Thượng không mang bản vị Âm Dương phân công hành chính, chúng vẫn hợp thành **"Lục vị thời thành"** *(Sáu ngôi kết thành theo Thời)*.
 
 *(Đọc *Nhu* Thượng Lục, *Tụng* Thượng Cửu hay *Càn* Sơ Cửu, cần đọc theo trục **Khởi – Kết**, tuyệt đối không đem thước đo Đương Vị / Thất Vị của 4 hào giữa gán nhầm vào đầu – cuối).*
 
