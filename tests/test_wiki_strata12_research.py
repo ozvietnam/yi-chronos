@@ -650,3 +650,21 @@ def test_api_3_endpoints_moi_va_ma_loi(monkeypatch: pytest.MonkeyPatch):
     assert client.get("/api/wiki-12-tang/monographs/bat-tu-trung-hoa-va-dao-chieu-80/export-pdf").status_code == 403
     monkeypatch.setattr("api.wiki_strata12.build_debate_graph", _deny)
     assert client.get("/api/wiki-12-tang/monographs/bat-tu-trung-hoa-va-dao-chieu-80/debate-graph").status_code == 403
+
+
+def test_packs_content_sig_ignores_mtime_reset(tmp_path: Path):
+    """Mô phỏng Docker COPY làm đổi mtime_ns: cùng nội dung JSON phải giữ nguyên khóa PDF cache."""
+    pack = tmp_path / "pack_demo.json"
+    pack.write_text('{"monographs": []}', encoding="utf-8")
+    R._packs_content_sig_cached.cache_clear()
+
+    sig1 = R._packs_content_sig_cached(str(tmp_path), R._dir_sig(tmp_path, "*.json"))
+    os.utime(pack, (1700000000, 1700000000))
+    sig2 = R._packs_content_sig_cached(str(tmp_path), R._dir_sig(tmp_path, "*.json"))
+    assert sig1 == sig2
+    assert R._pdf_cache_filename("demo", sig1) == R._pdf_cache_filename("demo", sig2)
+
+    pack.write_text('{"monographs": [{"slug": "x"}]}', encoding="utf-8")
+    sig3 = R._packs_content_sig_cached(str(tmp_path), R._dir_sig(tmp_path, "*.json"))
+    assert sig3 != sig1
+    assert R._pdf_cache_filename("demo", sig3) != R._pdf_cache_filename("demo", sig1)
