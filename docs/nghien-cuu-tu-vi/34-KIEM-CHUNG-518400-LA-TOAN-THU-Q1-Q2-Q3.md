@@ -70,7 +70,7 @@ Hệ quả trên `518.400` lá:
 
 ---
 
-## 5. Độ nhạy theo phái Tứ Hóa (`156` luật) và bảng độ sáng (`118 / 138` luật)
+## 5. Độ nhạy theo phái Tứ Hóa (`156` luật) và bảng độ sáng (`122 / 138` luật)
 
 ### 5.1. Lệch theo `3` bảng Tứ Hóa (`mac_dinh`, `trung_chau`, `toan_thu_gian_the`)
 Dù không có toán tử `hoa:`, vẫn có **`249` luật** tham chiếu sao `hoa_loc/quyen/khoa/ky` hoặc `ky:tot/xau`, và **`156` luật** đổi số lá kích hoạt giữa các phái:

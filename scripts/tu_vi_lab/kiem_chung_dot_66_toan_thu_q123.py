@@ -512,7 +512,6 @@ def main() -> int:
             t_ci = t14[t_star] if t_star in t14 else (tp_i if t_star == "ta_phu" else hb_i if t_star == "huu_bat" else ba[t_star])
             pm[t_ci] |= STAR_BIT[h_star]
         ky_star = stem_ky_target[phai][si]
-        ky_ci = t14[ky_star] if ky_star in t14 else (tp_i if ky_star == "ta_phu" else hb_i if ky_star == "huu_bat" else ba[ky_star])
         can_canon = CAN_VI_TO_CANON[st]
         chi_nam_canon = IDX_TO_CHI[bi]
         # Verify exact bitmask equivalence on ALL 42 stars x 12 palaces!
@@ -632,7 +631,6 @@ def main() -> int:
                         t_ci = t14[t_star] if t_star in t14 else (tp_i if t_star == "ta_phu" else hb_i if t_star == "huu_bat" else ba[t_star])
                         pm_md[t_ci] |= STAR_BIT[h_star]
                     ky_s_md = stem_ky_target["mac_dinh"][si]
-                    ky_ci_md = t14[ky_s_md] if ky_s_md in t14 else (tp_i if ky_s_md == "ta_phu" else hb_i if ky_s_md == "huu_bat" else ba[ky_s_md])
 
                     # Non-hoa rules across Q1/Q2m/Q3 (sang="toan_thu")
                     for c_name, grp in non_hoa_cung_sao.items():

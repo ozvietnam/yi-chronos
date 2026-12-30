@@ -57,3 +57,5 @@ def test_dot66_monograph_matches_key_numbers() -> None:
         "60.768", "41.472", "44.928", "0 / 144", "11.352", "6.936",
     ):
         assert tok in md, f"Missing token {tok!r}"
+    assert "118 / 138" not in md
+    assert "85,51%" not in md
