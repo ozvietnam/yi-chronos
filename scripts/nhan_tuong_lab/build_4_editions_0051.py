@@ -471,10 +471,18 @@ def _build_book_4() -> tuple[str, dict]:
     gal = (SRC / "galton_1892.txt").read_text(encoding="utf-8")
     ch_specs = [
         ("I", "II", "Chapter I · Introduction (Đặt vấn đề sinh trắc vân tay 1892)", "Galton mở đầu công trình đặt nền móng cho khoa học vân tay hiện đại: nghiên cứu sự bền vững hình thái của các đường vân da như dấu hiệu nhận diện hình thái chứ không phải bói vận."),
-        ("IV", "V", "Chapter IV · Methods of Printing (Phương pháp lấy dấu vân tay)", "Các kỹ thuật lấy mực và quan sát thủ công thế kỷ XIX, minh chứng việc thu thập vân tay đòi hỏi độ rõ nét cao và điều kiện đo chuẩn."),
-        ("V", "VI", "Chapter V · Patterns (Ba họ vân tay Núi – Móc – Xoáy)", "Hệ thống phân loại ba họ chính Arch (6,5%), Loop (67,5%) và Whorl (26,0%) trên mẫu 5.000 ngón tay."),
+        ("II", "III", "Chapter II · Previous Use of Finger Prints (Lịch sử sử dụng dấu vân tay)", "Tổng hợp lịch sử dùng dấu vân tay cổ điển trong văn bản và hành chính ở châu Á và châu Âu trước thế kỷ XIX."),
+        ("III", "IV", "Chapter III · Methods of Printing (Phương pháp lấy dấu vân tay)", "Các kỹ thuật lăn mực và quan sát thủ công thế kỷ XIX, minh chứng việc thu thập vân tay đòi hỏi độ rõ nét cao và điều kiện đo chuẩn."),
+        ("IV", "V", "Chapter IV · The Ridges and Their Uses (Đường vân da và chức năng sinh học)", "Giải thích cấu trúc giải phẫu đường vân đầu ngón tay và vai trò tăng ma sát cầm nắm — hoàn toàn mang tính sinh học cơ học."),
+        ("V", "VI", "Chapter V · Patterns: Their Outlines and Cores (Ba họ vân tay Núi – Móc – Xoáy)", "Hệ thống phân loại ba họ chính Arch (6,5%), Loop (67,5%) và Whorl (26,0%) trên mẫu 5.000 ngón tay."),
         ("VI", "VII", "Chapter VI · Persistence (Tính bền vững theo thời gian)", "Galton chứng minh cấu trúc cơ bản của đường vân ổn định suốt đời nhưng không suy diễn thành tính cách hay năng khiếu cố định."),
-        ("XII", "XIII", "Chapter XII · Heredity & Character (Phản biện đoán tính cách từ vân tay)", "Kết luận thực chứng then chốt: không có bằng chứng khoa học liên kết mẫu vân tay với phẩm hạnh, trí tuệ hay số phận cá nhân."),
+        ("VII", "VIII", "Chapter VII · Evidential Value (Giá trị chứng cứ nhận dạng)", "Đánh giá xác suất trùng khớp ngẫu nhiên để dùng dấu vân tay trong nhận dạng cá nhân — tách biệt hoàn toàn khỏi suy đoán tâm lý."),
+        ("VIII", "IX", "Chapter VIII · Peculiarities of the Digits (Đặc trưng từng ngón tay)", "Thống kê phân bố tương quan giữa các ngón trên cùng bàn tay, nhấn mạnh quy luật thống kê quần thể thay vì đọc riêng một ngón."),
+        ("IX", "X", "Chapter IX · Methods of Indexing (Phương pháp lập chỉ mục phân loại)", "Cách sắp xếp kho hồ sơ dấu vân tay quy mô lớn theo ba họ vân cơ bản để tra cứu nhanh."),
+        ("X", "XI", "Chapter X · Personal Identification (Nhận dạng cá nhân thực tiễn)", "Ứng dụng dấu vân tay trong xác minh danh tính — kèm yêu cầu bảo mật chặt chẽ đối với dữ liệu sinh trắc."),
+        ("XI", "XII", "Chapter XI · Heredity (Di truyền hình thái học)", "Khảo sát mức tương đồng thống kê giữa các thế hệ trong gia đình; không chứng minh được khả năng truyền thừa tính cách hay số phận."),
+        ("XII", "XIII", "Chapter XII · Races and Classes (Phản biện định kiến chủng tộc và giai cấp)", "Đọc phê phán trong bối cảnh thế kỷ XIX: ngay chính Galton ghi nhận KHÔNG có mẫu vân tay đặc thù nào giúp suy ra nguồn gốc dân tộc hay phẩm chất của một cá nhân."),
+        ("XIII", None, "Chapter XIII · Genera (Phân nhóm thống kê theo phân bố chuẩn)", "Phân tích cách các biến thể đường vân quy tụ quanh trung tâm thống kê theo quy luật sai số Gauss."),
     ]
     parts = [
         "# Tổng tập Thực Chứng Phương Tây (Galton 1892 · Cheiro 1900 · Kiểm định Khoa học Hiện đại)",
@@ -486,7 +494,7 @@ def _build_book_4() -> tuple[str, dict]:
         "",
     ]
     for roman, nxt, title_vi, note_vi in ch_specs:
-        excerpt = _extract_galton_chapter(gal, roman, nxt, max_chars=3600)
+        excerpt = _extract_galton_chapter(gal, roman, nxt, max_chars=2600)
         parts.extend([
             f"### {title_vi}",
             excerpt,
