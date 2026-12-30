@@ -8,7 +8,7 @@
 
 ## 1. Lỗi thiếu khóa `"Kỵ"` ở `engine/tu_vi/phu_the/nen.py:182` (`0 → 35.424` lá!)
 
-Hàm `_detect_hoa_ki()` trong `nen.py:182` tra `tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")`, nhưng bảng `TU_HOA_TABLE` (`cast_la_so()` và `TuViAnalyzer.la_so`) dùng khóa **`"Kỵ"`**. Mọi mô-đun `phu_the/*.py` còn lại đều có dự phòng `"Kỵ"`, riêng hàm dùng chung cho cả **v1 (`nen.py`), v2 (`trong_cung.py`), và v3 (`toan_canh.py:535`)** lại bị thiếu:
+Hàm `_detect_hoa_ki()` trong `nen.py:182` tra `tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")`, nhưng bảng `TU_HOA_TABLE` (`cast_la_so()` và `TuViAnalyzer.la_so`) dùng khóa **`"Kỵ"`**. Cả `5` mô-đun `phu_the/*.py` còn lại (`trong_cung.py`, `lien_cung.py`, `toan_canh.py`, `dieu_kien.py`, `cung_lien_quan.py`) đều tra **`"Kỵ"` làm khóa chính** (dự phòng `"Hóa Kỵ"`), riêng hàm dùng chung cho **v1 (`nen.py`), v2 (`trong_cung.py:296`), v3 (`lien_cung.py:1957` kế thừa v2) và bộ tổng hợp v4 (`toan_canh.py:535`)** lại bị thiếu:
 
 | Chỉ số trên trọn `518.400` lá | Trước vá (`nen.py:182`) | Sau vá (bổ sung `"Kỵ"`) | Tỷ lệ |
 | :--- | :---: | :---: | :---: |
@@ -30,11 +30,11 @@ Hàm `_detect_hoa_ki()` trong `nen.py:182` tra `tu_hoa.get("Hóa Kỵ") or tu_ho
 | **`Q15_tham_lang_loc_cung_sang_lap`** | `Tham Lang` ở `Quan Lộc` (`+4`) **và** `Phu Thê` (`-2`) | Một sao chỉ đứng tại `1` cung tĩnh |
 | **`Q21_tham_lang_dao_hoa_tu_tuc`** | `Tham Lang` ở `Tử Tức` (`-3`) **và** `Phu Thê` (`-2`) | Một sao chỉ đứng tại `1` cung tĩnh |
 | **`Q23_lien_trinh_ki_hd_pha_phu`** | `Liêm Trinh` ở `Huynh Đệ` (`-1`) **và** `Phá Quân` ở `Phu Thê` (`-2`) | **Định lý chẵn–lẻ:** `(Liêm Trinh − Phá Quân) mod 12 ∈ {0, 2, 4, 6, 8, 10}` luôn chẵn, trong khi `(Huynh Đệ − Phu Thê) mod 12 = 1` luôn lẻ |
-| **`Q24_cu_mon_phu_mau_phu_the`** | `Cự Môn` ở `Phụ Mẫu` (`+1`) **và** `Phu Thê` (`-2`) | Docstring ghi **`HOẶC`** (`OR`), nhưng mã viết nhầm thành `and` |
+| **`Q24_cu_mon_phu_mau_phu_the`** | `Cự Môn` ở `Phụ Mẫu` (`+1`) **và** `Phu Thê` (`-2`) | Docstring hàm (`toan_canh.py:444`) ghi **`HOẶC`**, trong khi tiêu đề tệp (`:22`) và chuỗi hiển thị (`:457`) ghi `+` / `CẢ ... + ...` còn mã (`:451`) dùng `and` — cần chốt rõ ý đồ `OR`/`AND` |
 
-- **Lệch kho sao bổ sung (kiểm trên lá mẫu):**
-  - `Q26_sat_tat_ach_phu_the` tìm `"Bạch Hổ"` và `"Phi Xà"` trong `phu_tinh + sat_tinh + sao_q2`, nhưng **`"Bạch Hổ"` nằm ở `thai_tue_belt`** còn **`"Phi Xà"` không tồn tại** trong bất kỳ vòng sao nào của `cast_la_so()` (chỉ còn lại `Kình Dương`, `Đà La`, `Linh Tinh` nên `Q26` vẫn nổ `240/17.280 = 1,3889%`).
-  - **`"Hàm Trì"` nằm ở `tuong_tinh_belt`** và **`"Đại Hao"` nằm ở `bac_si_belt`**, trong khi `sao_q2` dùng tên **`"Đại Hao đào hoa"`**.
+- **Lệch kho sao bổ sung (kiểm trên `60` Hoa Giáp):**
+  - `Q26_sat_tat_ach` (hàm `_Q26_sat_tat_ach_phu_the`, `toan_canh.py:489,614`) tìm `"Bạch Hổ"` và `"Phi Xà"` trong `phu_tinh + sat_tinh + sao_q2`, nhưng **`"Bạch Hổ"` nằm ở `thai_tue_belt`** còn **`"Phi Xà"` không tồn tại** trong bất kỳ vòng sao Tử Vi nào (đây là tên *Lục Thần* bên Lục Hào ở `luc_than_luc_than_thieu_vi_hoa.json`), nên chỉ còn `Kình Dương`, `Đà La`, `Linh Tinh` giúp `Q26` nổ `240/17.280 = 1,3889%`.
+  - **`"Hàm Trì"` nằm ở `tuong_tinh_belt`** và **`"Đại Hao"` nằm ở `bac_si_belt`**, trong khi `sao_q2` dùng tên **`"Đại Hao đào hoa"`** — ảnh hưởng trực tiếp các tập sao đào hoa ở `_Q21_tham_lang_dao_hoa_tu_tuc` (`toan_canh.py:368-369`), `_detect_dao_hoa_pham_chu` (`trong_cung.py:27,88-93`) và `lien_cung.py:1412`.
 
 ---
 
@@ -48,7 +48,7 @@ Quét **`12` tháng × `12` giờ × `60` Hoa Giáp × `2` giới = `17.280` lá
 | **`TRUNG HÒA`** | **`7.526`** | **`43,5532%`** |
 | **`CÁT THẮNG`** | **`1.068`** | **`6,1806%`** |
 
-- **`HUNG THẮNG` gấp `8,13×` `CÁT THẮNG`!** Điểm trung bình: `score_cat = 1,9027`, `score_hung = 3,4109`, **`net = -1,5082`** — dù hiện tại `nen.py:182` đang bằng `0` và `v3_result.get("canh_bao", [])` ở `toan_canh.py:525` luôn rỗng (`luat_lien_cung()` không truyền khóa `"canh_bao"`).
+- **`HUNG THẮNG` gấp `8,13×` `CÁT THẮNG`!** Điểm trung bình: `score_cat = 1,9027`, `score_hung = 3,4109`, **`net = -1,5082`** — dù hiện tại `nen.py:182` đang bằng `0` và `v3_result.get("canh_bao", [])` ở `toan_canh.py:526` luôn rỗng (`luat_lien_cung()` không truyền khóa `"canh_bao"`).
 - **6 luật trên `50` luật boolean có tỷ lệ nền `≥ 30%` (nguy cơ hiệu ứng `Barnum` — lời phán chung đúng với quá nhiều người):**
   - `quy_luat_v3.22_sao_doi_cap_3_cung`: **`16.662 / 17.280` (`96,4236%`)**
   - `quy_luat_v3.72_phuong_cac_menh`: **`10.320 / 17.280` (`59,7222%`)**
@@ -61,5 +61,5 @@ Quét **`12` tháng × `12` giờ × `60` Hoa Giáp × `2` giới = `17.280` lá
 
 ## 4. Giới hạn phép kiểm
 
-- Phần B dùng mẫu phân tầng `17.280` lá (`1/30` không gian `518.400`), đủ để đo độ lệch lớn (`±0,75 pp` ở độ tin cậy `95%`), chưa quét trọn `518.400` cho `quy_luat_phu_the()`.
+- Phần B dùng mẫu phân tầng tất định `17.280` lá (`1/30` không gian `518.400`), đủ để đo độ lệch lớn (xấp xỉ `SRS` `±0,75 pp` ở độ tin cậy `95%` tại `p=0,5`; chưa quét trọn `518.400` cho `quy_luat_phu_the()`).
 - Nghiên cứu này không sửa mã `engine/`; đề xuất tách riêng PR Đợt 102 để vá `nen.py:182` và PR riêng cho `Q24`/`Q26`/giảm thiên lệch nhãn `overall`.
