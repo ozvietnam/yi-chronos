@@ -291,6 +291,7 @@ tests/test_vong_trang_sinh.py
 tests/test_vu_tru_luc.py
 tests/test_w10_pd_tammenh_tinhhoc.py
 tests/test_w3b_pd_masterworks_6books.py
+tests/test_w7_pd_lyhutrung_lacluctu.py
 tests/test_wiki_strata12_research.py
 tests/test_xong_dat.py
 tests/test_xu_wallet.py

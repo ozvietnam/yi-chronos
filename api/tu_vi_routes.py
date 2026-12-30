@@ -211,7 +211,8 @@ def tu_vi_star_profiles() -> dict[str, object]:
         if not p.exists():
             return None
         try:
-            return _json.loads(p.read_text(encoding="utf-8"))
+            raw_deep = _json.loads(p.read_text(encoding="utf-8"))
+            return ngu_uan_mod.sanitize_public_obj(raw_deep)
         except (OSError, _json.JSONDecodeError):
             return None
 
@@ -255,7 +256,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
         profiles.append({
             "co_ban": {"ten_vi": ten, "ten_zh": None,
                        "ngu_hanh": None, "am_duong": None,
-                       "hoa_khi": cd.get("definition"),
+                       "hoa_khi": ngu_uan_mod.sanitize_public_text(cd["definition"]) if isinstance(cd.get("definition"), str) else cd.get("definition"),
                        "keywords": raw.get("tom_gon") or [],
                        "tich_cuc": None, "tieu_cuc": None, "chu_ve": [],
                        "is_phu_tinh": True},

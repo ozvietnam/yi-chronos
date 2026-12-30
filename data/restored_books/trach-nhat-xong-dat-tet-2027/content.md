@@ -215,6 +215,38 @@ Năm **Đinh Mùi 2027** (Vận 9): sao năm trung cung **9**, Thái Tuế cung 
 
 > *Ghi chú phương pháp:* Công thức Bát Trạch chuẩn cổ điển tính theo đủ 4 chữ số năm Can–Chi (Nam: `11 − s`, Nữ: `s + 4`, quy về 1–9; cung 5 nhập Khôn cho Nam, Cấn cho Nữ), liên tục qua mốc năm 2000.
 
+## Phần 6 — Đối Chiếu Hai Phái Kỳ Môn (Mùng 1–10), Giờ Dạ Tý 23h & Phiếu Thực Hành Tết 2027
+
+### 6.1. Độ đồng thuận giữa hai phái Kỳ Môn (*Sách Bổ* và *Đặt Nhuận*)
+
+Trên 1.000 mốc giờ ngẫu nhiên giai đoạn 2020–2029, hai phái khác cục ở **39,50%** (395/1.000) số bàn và lật hướng ưu tiên số 1 ở **33,10%** (đi xa) – **33,50%** (khởi nghiệp). Riêng **10 ngày đầu Tết Đinh Mùi 2027** (120 canh giờ), tính chung lệch cục **26,67% (32/120)** và lật hướng số 1 **23,33% (28/120)** — toàn bộ phần phân kỳ tập trung ở **Mùng 8–10**, trong khi **Mùng 1–7 đồng thuận 100%**:
+
+| Ngày Tết | Dương lịch | Lệch cục (trên 12 canh) | Lật hướng Đi xa | Lật hướng Khởi nghiệp |
+|---|---|---|---|---|
+| Mùng 1 | 2027-02-06 | 0/12 | 0/12 | 0/12 |
+| Mùng 2 | 2027-02-07 | 0/12 | 0/12 | 0/12 |
+| Mùng 3 | 2027-02-08 | 0/12 | 0/12 | 0/12 |
+| Mùng 4 | 2027-02-09 | 0/12 | 0/12 | 0/12 |
+| Mùng 5 | 2027-02-10 | 0/12 | 0/12 | 0/12 |
+| Mùng 6 | 2027-02-11 | 0/12 | 0/12 | 0/12 |
+| Mùng 7 | 2027-02-12 | 0/12 | 0/12 | 0/12 |
+| Mùng 8 | 2027-02-13 | 8/12 | 8/12 | 5/12 |
+| Mùng 9 | 2027-02-14 | 12/12 | 10/12 | 11/12 |
+| Mùng 10 | 2027-02-15 | 12/12 | 10/12 | 12/12 |
+
+### 6.2. Ma trận 60 Hoa Giáp & Lưu ý giờ Dạ Tý (23:00–23:59)
+
+- **Phủ kín 60/60 tuổi (1960–2019) dịp Mùng 1–10:** **60/60** (100,00%) tuổi đều có ít nhất 1 ngày Hoàng Đạo sạch cờ kỵ và không xung tuổi. Tổng hợp 600 lượt xét: bình hòa 550, lục xung chi 30, thiên khắc địa xung 20.
+- **Độ nhạy giờ Dạ Tý (23:00–23:59):** Đổi quy ước tính trụ ngày ở khung 23h làm lật trụ ngày **100,00%**, đổi Dụng thần **64,70%** và đổi nhãn tương hợp **60,78%** (trên 10.000 cặp mô phỏng). Ai sinh trong khung 23:00–23:59 nên đối chiếu song song cả hai quy ước *Tý sớm* và *Tý muộn* trước khi kết luận.
+
+### 6.3. Phiếu thực hành 5 bước cho gia đình dịp Tết Đinh Mùi 2027
+
+1. Tra **Phần 3** chọn ngày Hoàng Đạo sạch cờ kỵ phù hợp mục đích (xuất hành, khai trương, mở hàng).
+2. Đối chiếu **Phần 4** để chọn khách xông đất không lục xung với tuổi gia chủ.
+3. Đối chiếu **Phần 5** xem hướng hợp Cung Phi và vị trí Thái Tuế, Tuế Phá, Tam Sát năm 2027.
+4. Nếu xem kèm Kỳ Môn từ **Mùng 8–10**, ghi rõ đang dùng phái *Sách Bổ* hay *Đặt Nhuận* (Mùng 1–7 hai phái hoàn toàn thống nhất).
+5. Giữ tinh thần chủ động: lịch pháp truyền thống là khung tham khảo nhịp sinh hoạt và an toàn, không thay thế quyết định thực tế.
+
 ## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
 
 *Lưu ý cho bạn đọc đón Tết:* phần phụ lục ngắn này chỉ ghi lại số liệu đối chứng nhằm minh bạch phương pháp chống lời giải thích chung chung "ai nghe cũng thấy đúng" — không bắt buộc đọc khi tra lịch xuất hành, xông đất hay chọn hướng.

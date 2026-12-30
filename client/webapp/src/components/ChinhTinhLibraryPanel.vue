@@ -571,7 +571,7 @@ function openOracle(card) {
           <!-- 📜 Luận giải sâu đa phái (build từ atoms 6 nguồn, có trích trang) -->
           <div v-if="selected.luan_giai_sau" class="ctl-deep">
             <h6 class="ctl-deep-title">📜 Luận giải sâu đa phái
-              <small>tổng hợp từ {{ selected.luan_giai_sau.built_from_atoms }} atoms · 6 nguồn</small>
+              <small>tổng hợp từ {{ selected.luan_giai_sau.built_from_atoms }} mục tư liệu · 6 nguồn</small>
             </h6>
             <p v-if="selected.luan_giai_sau.tong_quan?.hinh_tuong" class="ctl-deep-p">
               <b>Hình tượng:</b> {{ selected.luan_giai_sau.tong_quan.hinh_tuong }}</p>

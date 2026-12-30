@@ -414,13 +414,19 @@ _INTERNAL_LINE_RE = re.compile(
     r"privacy\s+incident|audit\s+privacy|Privacy:\s+thông\s+báo|blame-free\s+postmortem|"
     r"PR\s+approved|ticket\s+linked|hot\s+feature|pre-prod\s+check|double-test|"
     r"layout-aware\s+OCR|retry-loop|fix\s+root\s+cause|LLM\s+output|Trị\s+bug|"
-    r"Áp\s+dụng\s+debug|Áp\s+dụng\s+listener)",
+    r"Áp\s+dụng\s+debug|Áp\s+dụng\s+listener|"
+    r"Áp\s+dụng\s+modern|newbie\s+engineer|co-founder|\bfounder\b|\bCEO\b|"
+    r"bug\s+(?:recurring|nhỏ|fix\s+delay)|open\s+source|family-business|"
+    r"series\s+f|crisis\s+comms|vc\s+seed|\bengineer(?:ing)?\b|code\s+review|"
+    r"critic\s+agent|security\s+audit|on-call|\bC-level\b|\bSLA\b)",
     re.I,
 )
 
 
 def _clean_public_phrase(text: str) -> str:
     s = str(text or "")
+    s = re.sub(r"cho\s+engine\s*\+\s*", "cho ", s, flags=re.I)
+    s = re.sub(r"\s*\(engine,\s*advisor\)", " (cố vấn)", s, flags=re.I)
     s = re.sub(r"\s*[-—–]\s*gốc\s+Iron\s+Rule\s*#[0-9/#,\s]+", "", s, flags=re.I)
     s = re.sub(r"\s*\((?:gốc|theo)\s+Iron\s+Rule\s*#[0-9/#,\s]+\)", "", s, flags=re.I)
     s = re.sub(r"\bIron\s+Rule\s*#[0-9/#,\s]+", "nguyên tắc đọc đồng dạng", s, flags=re.I)
@@ -502,6 +508,8 @@ def _clean_public_hexagram_markdown(body: str) -> str:
         if _INTERNAL_LINE_RE.search(raw_line):
             # Giữ câu sạch cùng dòng nếu là câu bình có dính chú thích ngắn cuối dòng
             raw_s = raw_line.strip()
+            if re.match(r"^(?:→|->|[-*]\s*→?)\s*\*\*Áp\s+dụng\b", raw_s, flags=re.I) or re.match(r"^[-*]\s+(?:Engineer|Founder|CEO|Co-founder|Bug\s+|Engineering)", raw_s, flags=re.I):
+                continue
             if re.search(r"[-—–]\s*như\s+privacy\s+incident.*$", raw_s, flags=re.I):
                 cleaned_s = re.sub(r"\s*[-—–]\s*như\s+privacy\s+incident[^.]*\.?", ".", raw_s, flags=re.I)
                 parts_c = [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned_s) if p.strip()]

@@ -23,6 +23,10 @@ BAC_DAU = {"thai_am", "tham_lang", "cu_mon", "liem_trinh",
 
 CHI_RING = ["ty", "suu", "dan", "mao", "thin", "ti",
             "ngo", "mui", "than", "dau", "tuat", "hoi"]
+_CHI_VI = {
+    "ty": "Tý", "suu": "Sửu", "dan": "Dần", "mao": "Mão", "thin": "Thìn", "ti": "Tỵ",
+    "ngo": "Ngọ", "mui": "Mùi", "than": "Thân", "dau": "Dậu", "tuat": "Tuất", "hoi": "Hợi",
+}
 # chi DƯƠNG = index chẵn (Tý Dần Thìn Ngọ Thân Tuất) → hơi thiên trai; ÂM → hơi thiên gái
 
 KHOI_VIET = {"thien_khoi", "thien_viet"}                     # → hỗ trợ con trai
@@ -93,7 +97,7 @@ def read_tu_tuc(la_so_input: dict) -> dict:
     bac_names = [VI_NAME.get(s, s) for s in chinh if s in BAC_DAU]
     ly_do_gt = ly_do_vcd + (
         f"{'+'.join(nam_names) or '—'} (nam-đẩu→trai) vs {'+'.join(bac_names) or '—'} (bắc-đẩu→gái)"
-        f"; cung {chi or '?'} {'dương' if duong else 'âm'}"
+        f"; cung {_CHI_VI.get(chi, chi) if chi else '?'} {'dương' if duong else 'âm'}"
         + ("; có Khôi/Việt (→trai)" if stars & KHOI_VIET else "")
         + ("; có đào-hồng (→gái)" if stars & DAO_HONG else ""))
 
@@ -101,13 +105,16 @@ def read_tu_tuc(la_so_input: dict) -> dict:
     yeu_to = []
     score = 0
     if stars & TS_THINH:
-        score += 1; yeu_to.append("vòng Tràng Sinh thịnh (Trường Sinh/Lâm Quan/Đế Vượng) → nhỉnh hơn")
+        score += 1
+        yeu_to.append("vòng Tràng Sinh thịnh (Trường Sinh/Lâm Quan/Đế Vượng) → nhỉnh hơn")
     if stars & TS_SUY:
-        score -= 0.5; yeu_to.append("vòng Tràng Sinh suy/bệnh → không nhiều")
+        score -= 0.5
+        yeu_to.append("vòng Tràng Sinh suy/bệnh → không nhiều")
     giam = stars & GIAM_CON
     if giam:
         giam_vi = ", ".join(sorted(_GIAM_CON_VI.get(s, s) for s in giam))
-        score -= 1; yeu_to.append(f"có {giam_vi} → khuynh hướng ít/khó")
+        score -= 1
+        yeu_to.append(f"có {giam_vi} → khuynh hướng ít/khó")
     muon = chi in (la_so_input.get("tuan_chi") or []) or chi in (la_so_input.get("triet_chi") or [])
     if muon:
         yeu_to.append("Tuần/Triệt án cung → con đến muộn (không phải vô sinh)")
