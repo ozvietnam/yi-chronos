@@ -5,7 +5,7 @@ Nguồn duy nhất:
 - data/restored_books/balliett-philosophy-of-numbers/content.md
 - data/than_so/master/balliett_tone_color.json (đúc kết B0–B3, đối chiếu Cheiro/Decoz)
 - data/restored_books/balliett-philosophy-of-numbers/source/balliett-philosophy-of-numbers-ocr.txt
-  (phạm vi công cộng, Library of Congress 08001111, Internet Archive philosophyofnum00ball)
+  (tác giả mất 1929; nguyên tác 1908/1917 thuộc phạm vi công cộng US pre-1929)
 
 Chạy:
     .venv/bin/python3 scripts/publish_balliett_pdf.py
@@ -17,7 +17,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +25,8 @@ SRC_MD = BOOK_DIR / "content.md"
 SRC_OCR = BOOK_DIR / "source/balliett-philosophy-of-numbers-ocr.txt"
 SRC_JSON = ROOT / "data/than_so/master/balliett_tone_color.json"
 OUT_PDF = ROOT / "data/published/balliett-philosophy-of-numbers-v1.0.pdf"
+
+EDITION_DATE = "12/2026"
 
 CSS = """
 @page { size: A5; margin: 1.8cm 1.5cm 2cm 1.5cm;
@@ -61,8 +62,48 @@ lang: vi
 
 """
 
+# Mục lục chương rút gọn, làm sạch lỗi OCR từ trang Index (pp. vi–vii) bản 1917
+_INDEX_ENTRIES: tuple[tuple[str, str], ...] = (
+    ("9", "Your First Birth"),
+    ("15", "Eventful Births"),
+    ("21", "If We Have Individual Colors, When and How Did We First Receive Them?"),
+    ("25", "The Use of Birth Vibrations"),
+    ("28", "The Meaning of Colors as Disclosed Through Vibration of Numbers (as Taught by Pythagoras)"),
+    ("32", "Exercises to Develop Your Own Vibration or Birth Digit — The First Trinity"),
+    ("37", "Exercises — Continued"),
+    ("42", "Exercises — Continued — Free Numbers"),
+    ("46", "Your Name — Its Color and Sound"),
+    ("49", "Reading Individual Name Vibrations — The First Trinity (1, 2, 3)"),
+    ("56", "Reading Individual Name Numbers — 4, 5, 6, 7"),
+    ("68", "Free Numbers — 8, 9, 11, 22"),
+    ("79", "What Have I Been Doing in the Past?"),
+    ("81", "How Does the Balliett System of Numbers Adjust Itself to Other Languages?"),
+    ("82", "The Music of the Trees"),
+    ("85", "Of What Practical Use Are Colors and Notes?"),
+    ("89", "The Spiritual Birthday"),
+    ("95", "Colors and Their Individual Meaning"),
+    ("96", "To Find the Controlling Color in Your Number"),
+    ("99", "John Wanamaker's Color Scheme"),
+    ("100", "How to Find Your Life Song"),
+    ("102", "Complete Life Song With Esoteric Key-note *(biểu đồ gốc bị mất trong bản OCR)*"),
+    ("104", "The Esoteric Value of Numbers"),
+    ("106", "Money — Its Vibration *(chỉ xét nghĩa biểu trưng)*"),
+    ("107", "The Esoteric Value of Gems *(chỉ xét nghĩa biểu trưng)*"),
+    ("110", "Furnishing Rooms in Their Own Colors"),
+    ("113–148", "The Colors and Possibilities of the States (1, 2, 3, 4, 5, 6, 7, 8, 9, 11)"),
+    ("149", "Our Island Possessions"),
+    ("152", "To Find the Character of Different Parts of Cities or States"),
+)
 
-def _extract_preface_and_chapters(ocr_text: str) -> tuple[str, list[str]]:
+
+def _strip_ocr_line_refs(ref: str) -> str:
+    """Chỉ giữ nhãn chương (vd. Ch.II, Preface), loại bỏ số dòng ~L lệch tệp OCR."""
+    parts = [p.strip() for p in ref.split(";")]
+    cleaned = [re.sub(r"\s*~?\s*L\d+(?:-\d+)?", "", p).strip() for p in parts]
+    return "; ".join(c for c in cleaned if c)
+
+
+def _extract_preface(ocr_text: str) -> str:
     lines = ocr_text.splitlines()
     preface_lines: list[str] = []
     in_preface = False
@@ -78,39 +119,36 @@ def _extract_preface_and_chapters(ocr_text: str) -> tuple[str, list[str]]:
     preface = " ".join(preface_lines[:40]).strip()
     if len(preface) > 1600:
         preface = preface[:1600].rsplit(" ", 1)[0] + "…"
+    return preface
 
-    chapters: list[str] = []
-    for idx, line in enumerate(lines):
-        s = re.sub(r"\s+", " ", line).strip()
-        if re.fullmatch(r"CHAPTER [IVXLC]+", s):
-            nxt = ""
-            for j in range(idx + 1, min(idx + 4, len(lines))):
-                cand = re.sub(r"\s+", " ", lines[j]).strip()
-                if cand:
-                    nxt = cand
-                    break
-            chapters.append(f"- **{s}** — {nxt}" if nxt else f"- **{s}**")
-    return preface, chapters
+
+def _blocked_url_fetcher(url: str, *args, **kwargs):
+    if url.startswith("data:"):
+        import weasyprint
+        return weasyprint.default_url_fetcher(url, *args, **kwargs)
+    raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
 
 
 def _build_markdown() -> str:
     data = json.loads(SRC_JSON.read_text(encoding="utf-8"))
     base_md = SRC_MD.read_text(encoding="utf-8").strip()
     ocr_text = SRC_OCR.read_text(encoding="utf-8", errors="replace")
-    preface, chapters = _extract_preface_and_chapters(ocr_text)
+    preface = _extract_preface(ocr_text)
 
-    parts: list[str] = [COVER.format(date=datetime.now().strftime("%d/%m/%Y"))]
+    parts: list[str] = [COVER.format(date=EDITION_DATE)]
     parts.append(
         "> **Lưu ý bản quyền & phương pháp:** Nguyên tác *The Philosophy of Numbers: Their Tone and Colors* "
-        "(L. Dow Balliett, 1908; ấn bản thứ 5, 1917 — Library of Congress `08001111`, Internet Archive "
-        "`philosophyofnum00ball`) thuộc **phạm vi công cộng (`PUBLIC-DOMAIN`)**. "
+        "(L. Dow Balliett, 1847–1929; xuất bản 1908, tái bản thứ 5 năm 1917 — Library of Congress `08001111`, "
+        "Internet Archive `philosophyofnum00ball`) thuộc **phạm vi công cộng (`PUBLIC-DOMAIN`, US pre-1929)**. "
         f"{data.get('disclaimer_vi', '')}\n"
     )
     parts.append(base_md)
 
     parts.append("\n# V. Hệ Thống Nguyên Lý Cốt Lõi (Đúc Kết Vòng B0–B3)\n")
     for p in data.get("name_vibration_principles", []):
-        parts.append(f"- **{p['id']}** ({p.get('ocr_ref', '')}): {p['text_vi']}")
+        ch_ref = _strip_ocr_line_refs(str(p.get("ocr_ref") or ""))
+        suffix = f" ({ch_ref})" if ch_ref else ""
+        parts.append(f"- **{p['id']}**{suffix}: {p['text_vi']}")
 
     bd = data.get("birth_digit_method", {})
     if bd:
@@ -118,8 +156,10 @@ def _build_markdown() -> str:
         parts.append(bd.get("doc_vi", ""))
         ex = bd.get("example") or {}
         if ex:
+            bd_ref = _strip_ocr_line_refs(str(bd.get("ocr_ref") or ""))
+            ref_tag = f" ({bd_ref})" if bd_ref else ""
             parts.append(
-                f"\n> Ví dụ nguyên tác ({ex.get('ocr_ref', '')}): *{ex.get('name')}* ({ex.get('dob')}) "
+                f"\n> Ví dụ nguyên tác{ref_tag}: *{ex.get('name')}* ({ex.get('dob')}) "
                 f"→ tháng `{ex.get('month')}` + ngày rút gọn `{ex.get('day_digit')}` + năm rút gọn `{ex.get('year_digit')}` "
                 f"= **Birth Digit `{ex.get('birth_digit')}`** (tách biệt với Name Digit `{ex.get('name_digit')}`)."
             )
@@ -136,17 +176,19 @@ def _build_markdown() -> str:
         tones = ", ".join(item.get("tones") or [])
         colors = ", ".join(item.get("colors_vi") or [])
         kw = ", ".join((item.get("keywords_vi") or [])[:4])
-        conflict = str(item.get("cheiro_color_conflict") or "Không xung đột lớn / xem nguyên tác").replace("|", "/")
+        conflict = str(item.get("cheiro_color_conflict") or "Xem đối chiếu trong nguyên tác").replace("|", "/")
         parts.append(f"| **{k}** | {tones} | {colors} | {kw} | {conflict} |")
 
     parts.append("\n## Mô tả đồng dạng từng số\n")
     for k in order:
         item = nums.get(k, {})
+        tones = ", ".join(item.get("tones") or [])
+        colors = ", ".join(item.get("colors_vi") or [])
         parts.append(f"### Số {k}\n")
+        parts.append(f"- **Âm / Sắc:** {tones} · {colors}")
         parts.append(f"- **Hình mẫu:** {item.get('archetype_vi', '')}")
-        parts.append(f"- **Độ tin cậy OCR:** `{item.get('ocr_confidence', '')}`")
-        if item.get("notes"):
-            parts.append(f"- **Ghi chú biên khảo:** {item['notes']}")
+        if item.get("cheiro_color_conflict"):
+            parts.append(f"- **Khác biệt với hệ Cheiro:** {item['cheiro_color_conflict']}")
         parts.append("")
 
     ev = data.get("esoteric_vowel_patterns", {})
@@ -164,7 +206,7 @@ def _build_markdown() -> str:
 
     ls = data.get("life_song", {})
     parts.append("\n# VIII. Life Song & Ngày Luyện (Spiritual Birthday)\n")
-    parts.append(f"- **Tình trạng biểu đồ trang 102:** `{ls.get('chart_status', 'missing_ocr')}` (OCR mất biểu đồ gốc — tuyệt đối không tự bịa lại).")
+    parts.append(f"- **Tình trạng biểu đồ trang 102:** `{ls.get('chart_status', 'missing_ocr')}` (bản OCR gốc mất biểu đồ — tuyệt đối không tự bịa lại).")
     parts.append(f"- **Nguyên lý:** {ls.get('principle_vi', '')}")
     sb = ls.get("spiritual_birthday") or {}
     if sb:
@@ -178,8 +220,14 @@ def _build_markdown() -> str:
     if preface:
         parts.append("## Lời tựa nguyên bản (Preface)\n")
         parts.append(f"> {preface}\n")
-    parts.append("## Mục lục chương nhận diện từ OCR gốc\n")
-    parts.extend(chapters)
+    parts.append("## Mục lục nguyên bản (theo Index pp. vi–vii)\n")
+    parts.append(
+        "> *Ghi chú đối soát OCR:* Bản OCR Internet Archive (`philosophyofnum00ball`) thiếu tiêu đề `CHAPTER XVI` "
+        "và có một số từ bị lỗi nhận dạng chữ cổ (đã chuẩn hóa chính tả theo Index gốc; không tự bổ sung nội dung thiếu).\n"
+    )
+    parts.append("| Trang | Mục nội dung |\n|---|---|")
+    for page, title in _INDEX_ENTRIES:
+        parts.append(f"| {page} | {title} |")
     parts.append(
         "\n\n---\n*Bản quyền nguồn gốc: Public Domain (US pre-1929). Biên mục thực chứng tại YI-Chronos.*\n"
     )
@@ -213,7 +261,7 @@ def main() -> int:
         )
         from weasyprint import HTML
 
-        HTML(filename=str(html_path)).write_pdf(str(OUT_PDF))
+        HTML(filename=str(html_path), url_fetcher=_blocked_url_fetcher).write_pdf(str(OUT_PDF))
         size_kb = OUT_PDF.stat().st_size // 1024
         print(f"OK PDF: {OUT_PDF} ({size_kb} KB)")
     return 0

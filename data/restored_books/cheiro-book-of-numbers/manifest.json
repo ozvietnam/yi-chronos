@@ -8,7 +8,6 @@
   "system": "chaldean",
   "language_orig": "en",
   "public_domain": true,
-  "source_license_spdx": "PUBLIC-DOMAIN",
   "source_of_record": "https://archive.org/details/cheirosbookofnumbers",
   "acquisition": "PDF gốc + OCR attach 2026-07-02: archive.org item 'cheirosbookofnumbers' (mạng VN chặn archive.org → tải qua VPS Hostinger relay, scp về). source/: scan 10.6MB + textlayer 3.5MB (194 trang, pdfinfo verify) + OCR djvu.txt 311KB. 2 file PDF nguồn gitignored (**/*.pdf) — bản local; OCR txt tracked.",
   "bookflow_stage": "1 ✅ (PDF gốc attached) · 2-6 core v0.2: re-render WeasyPrint design pass chuẩn nhà (pandoc 3.9 → HTML5 → WeasyPrint 68.1, CSS sách + TOC + số trang). Restore ĐẦY ĐỦ 194 trang (số kép 33-52...) = việc mở rộng, nguồn OCR đã sẵn.",
