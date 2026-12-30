@@ -33,9 +33,12 @@ from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 from engine.yi_wiki.strata12_research import (
     build_debate_graph,
     extract_particles_safe,
+    get_shuowen_overview_safe,
+    list_kinh_truyen_160_safe,
     lookup_char_etymology_safe,
     render_monograph_pdf,
     search_lexicon_4col,
+    search_shuowen_safe,
 )
 
 logger = logging.getLogger(__name__)
@@ -239,6 +242,32 @@ def search_wiki_12_tang_lexicon(
     res = search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
     res["char_etymology_matches"] = lookup_char_etymology_safe(q, limit=6)
     res["classical_particles"] = extract_particles_safe(q)
+    return res
+
+
+@router.get("/kinh-truyen-160")
+def list_wiki_12_tang_kinh_truyen_160(
+    q: str = Query(default="", max_length=120),
+    volume: str = Query(default="", max_length=20),
+    operator: str = Query(default="", max_length=40),
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tra cứu trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (10 quyển, PUBLIC-DOMAIN, 0-LLM)."""
+    return list_kinh_truyen_160_safe(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
+
+
+@router.get("/thuyet-van-540")
+def search_wiki_12_tang_thuyet_van_540(
+    q: str = Query(default="", max_length=120),
+    volume: int | None = Query(default=None, ge=1, le=15),
+    radical: str = Query(default="", max_length=16),
+    limit: int = 40,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tra cứu trọn bộ 15 quyển, 540 bộ thủ & 9.823 mục chữ *Thuyết Văn Giải Tự* (PUBLIC-DOMAIN, 0-LLM)."""
+    res = search_shuowen_safe(q=q, volume=volume, radical=radical, limit=limit, offset=offset)
+    res["overview"] = get_shuowen_overview_safe()
     return res
 
 

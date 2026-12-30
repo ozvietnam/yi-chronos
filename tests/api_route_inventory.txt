@@ -365,12 +365,14 @@ POST /api/webhooks/sepay
 GET /api/wiki-12-tang/adr0002/polyphonic
 GET /api/wiki-12-tang/adr0002/tan-bien-guard
 GET /api/wiki-12-tang/cjk-search
+GET /api/wiki-12-tang/kinh-truyen-160
 GET /api/wiki-12-tang/lexicon/search
 GET /api/wiki-12-tang/monographs/{slug}
 GET /api/wiki-12-tang/monographs/{slug}/debate-graph
 GET /api/wiki-12-tang/monographs/{slug}/export-pdf
 GET /api/wiki-12-tang/overview
 POST /api/wiki-12-tang/simulate-route
+GET /api/wiki-12-tang/thuyet-van-540
 GET /api/yi-diep-sequence
 POST /api/yi-hermes/chat
 GET /api/yi-hermes/context/founder

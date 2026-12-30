@@ -1,0 +1,5554 @@
+{
+  "title_zh": "說文解字",
+  "title_vi": "Thuyết Văn Giải Tự (Đông Hán · Hứa Thận, trọn 15 quyển)",
+  "licenseSpdx": "PUBLIC-DOMAIN",
+  "volumes": [
+    {
+      "volume": 1,
+      "title_zh": "說文解字・卷01",
+      "title_vi": "Quyển 01",
+      "radicals_count": 14,
+      "entries_count": 695,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01"
+    },
+    {
+      "volume": 2,
+      "title_zh": "說文解字・卷02",
+      "title_vi": "Quyển 02",
+      "radicals_count": 30,
+      "entries_count": 727,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/02"
+    },
+    {
+      "volume": 3,
+      "title_zh": "說文解字・卷03",
+      "title_vi": "Quyển 03",
+      "radicals_count": 53,
+      "entries_count": 651,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/03"
+    },
+    {
+      "volume": 4,
+      "title_zh": "說文解字・卷04",
+      "title_vi": "Quyển 04",
+      "radicals_count": 44,
+      "entries_count": 731,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/04"
+    },
+    {
+      "volume": 5,
+      "title_zh": "說文解字・卷05",
+      "title_vi": "Quyển 05",
+      "radicals_count": 64,
+      "entries_count": 581,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/05"
+    },
+    {
+      "volume": 6,
+      "title_zh": "說文解字・卷06",
+      "title_vi": "Quyển 06",
+      "radicals_count": 25,
+      "entries_count": 774,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/06"
+    },
+    {
+      "volume": 7,
+      "title_zh": "說文解字・卷07",
+      "title_vi": "Quyển 07",
+      "radicals_count": 56,
+      "entries_count": 756,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/07"
+    },
+    {
+      "volume": 8,
+      "title_zh": "說文解字・卷08",
+      "title_vi": "Quyển 08",
+      "radicals_count": 38,
+      "entries_count": 739,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/08"
+    },
+    {
+      "volume": 9,
+      "title_zh": "說文解字・卷09",
+      "title_vi": "Quyển 09",
+      "radicals_count": 45,
+      "entries_count": 441,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/09"
+    },
+    {
+      "volume": 10,
+      "title_zh": "說文解字・卷10",
+      "title_vi": "Quyển 10",
+      "radicals_count": 40,
+      "entries_count": 842,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/10"
+    },
+    {
+      "volume": 11,
+      "title_zh": "說文解字・卷11",
+      "title_vi": "Quyển 11",
+      "radicals_count": 21,
+      "entries_count": 715,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/11"
+    },
+    {
+      "volume": 12,
+      "title_zh": "說文解字・卷12",
+      "title_vi": "Quyển 12",
+      "radicals_count": 36,
+      "entries_count": 810,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/12"
+    },
+    {
+      "volume": 13,
+      "title_zh": "說文解字・卷13",
+      "title_vi": "Quyển 13",
+      "radicals_count": 23,
+      "entries_count": 740,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/13"
+    },
+    {
+      "volume": 14,
+      "title_zh": "說文解字・卷14",
+      "title_vi": "Quyển 14",
+      "radicals_count": 51,
+      "entries_count": 621,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/14"
+    },
+    {
+      "volume": 15,
+      "title_zh": "說文解字・卷15（敘）",
+      "title_vi": "Quyển 15 — Hứa Thận tự bạt & Lục Thư",
+      "radicals_count": 0,
+      "entries_count": 0,
+      "source_url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/15"
+    }
+  ],
+  "radicals": [
+    {
+      "index": 1,
+      "volume": 1,
+      "radical": "一部",
+      "head_char": "一",
+      "head_shuowen_zh": "惟初太始，道立於一，造分天地，化成萬物。凡一之屬皆从一。",
+      "han_viet": "Nhất",
+      "nghia_viet": "Nguyên thủy thái sơ tạo lập trời đất, gốc của mọi số",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 2,
+      "volume": 1,
+      "radical": "丄部",
+      "head_char": "丄",
+      "head_shuowen_zh": "高也。此古文上，指事也。凡丄之屬皆从丄。",
+      "han_viet": "Thượng",
+      "nghia_viet": "Nghĩa là cao, đây là chữ cổ của 'thượng', thuộc loại chỉ sự vật.",
+      "nhom_bo": "Bộ Thượng"
+    },
+    {
+      "index": 3,
+      "volume": 1,
+      "radical": "示部",
+      "head_char": "示",
+      "head_shuowen_zh": "天垂象，見吉凶，所以示人也。从𠄞，",
+      "han_viet": "Thị",
+      "nghia_viet": "Trời giáng điềm báo hiện ra hung cát để chỉ thị cho người đời",
+      "nhom_bo": "Tín hiệu"
+    },
+    {
+      "index": 4,
+      "volume": 1,
+      "radical": "三部",
+      "head_char": "三",
+      "head_shuowen_zh": "天、地、人之道也。从三數。凡三之屬皆从三。",
+      "han_viet": "Tam",
+      "nghia_viet": "Đạo của trời, đất, người; dùng để đếm số ba",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 5,
+      "volume": 1,
+      "radical": "王部",
+      "head_char": "王",
+      "head_shuowen_zh": "天下所歸往也。董仲舒曰：「古之造文者，三畫而連其中謂之王。三者，天、地、人也，而參通之者，王也。」孔子曰：「一貫三爲王。」凡王之屬皆从王。",
+      "han_viet": "Vương",
+      "nghia_viet": "Vị thế được thiên hạ quy tụ về; thông suốt giữa trời, đất, người",
+      "nhom_bo": "Triết lý"
+    },
+    {
+      "index": 6,
+      "volume": 1,
+      "radical": "玉部",
+      "head_char": "玉",
+      "head_shuowen_zh": "石之美。有五德：潤澤以溫，仁之方也；䚡理自外，可以知中，義之方也；其聲舒揚，尃以遠聞，智之方也；不橈而折，勇之方也；銳廉而不技，絜之方也。象三玉之連，丨其貫也。凡玉之屬皆从玉。",
+      "han_viet": "Ngọc",
+      "nghia_viet": "Đá quý đẹp có năm đức tính: là nhân, là nghĩa, âm thanh vang xa là trí, gãy mà không cong là dũng, sắc bén nhưng không xảo quyệt là sạch",
+      "nhom_bo": "Thảo mộc"
+    },
+    {
+      "index": 7,
+      "volume": 1,
+      "radical": "𤤴部",
+      "head_char": "𤤴",
+      "head_shuowen_zh": "二玉相合爲一𤤴。凡𤤴之屬皆从𤤴。",
+      "han_viet": "Giác",
+      "nghia_viet": "Hai viên ngọc hợp lại thành một khối, tất cả các bộ thủ này đều bắt nguồn từ hình dạng đó.",
+      "nhom_bo": "Bộ Giác"
+    },
+    {
+      "index": 8,
+      "volume": 1,
+      "radical": "气部",
+      "head_char": "气",
+      "head_shuowen_zh": "雲气也。象形。凡气之屬皆从气。",
+      "han_viet": "Khí",
+      "nghia_viet": "Hơi nước mây khí trời; vẽ hình dáng tự nhiên của luồng khí",
+      "nhom_bo": "Thiên văn"
+    },
+    {
+      "index": 9,
+      "volume": 1,
+      "radical": "士部",
+      "head_char": "士",
+      "head_shuowen_zh": "事也。數始於一，終於十。从一从十。孔子曰：「推十合一爲士。」凡士之屬皆从士。",
+      "han_viet": "Sĩ",
+      "nghia_viet": "Chữ 'sĩ' có nghĩa là sự việc; số đếm bắt đầu từ một và kết thúc ở mười, được tạo thành từ chữ một và chữ mười.",
+      "nhom_bo": "Bộ Sĩ"
+    },
+    {
+      "index": 10,
+      "volume": 1,
+      "radical": "丨部",
+      "head_char": "丨",
+      "head_shuowen_zh": "上下通也。引而上行讀若囟，引而下行讀若𨓤。凡丨之屬皆从丨。",
+      "han_viet": "Cổn",
+      "nghia_viet": "Biểu thị sự thông suốt giữa trên và dưới, kéo lên đọc như 'tâm', kéo xuống đọc như 'đầu'.",
+      "nhom_bo": "Bộ Cổn"
+    },
+    {
+      "index": 11,
+      "volume": 1,
+      "radical": "屮部",
+      "head_char": "屮",
+      "head_shuowen_zh": "艸木初生也。象丨出形，有枝莖也。古文或以爲艸字。讀若徹。凡屮之屬皆从屮。尹彤說。",
+      "han_viet": "Triệt",
+      "nghia_viet": "Chỉ cây cỏ mới nhú lên, tượng hình cho thân cây mọc ra với cành lá.",
+      "nhom_bo": "Bộ Triệt"
+    },
+    {
+      "index": 12,
+      "volume": 1,
+      "radical": "艸部",
+      "head_char": "艸",
+      "head_shuowen_zh": "百芔也。从二屮。凡艸之屬皆从艸。",
+      "han_viet": "Thảo",
+      "nghia_viet": "Nghĩa là trăm loài thảo mộc, được cấu tạo từ hai chữ 'triệt' xếp chồng lên nhau.",
+      "nhom_bo": "Bộ Thảo"
+    },
+    {
+      "index": 13,
+      "volume": 1,
+      "radical": "蓐部",
+      "head_char": "蓐",
+      "head_shuowen_zh": "陳艸復生也。从艸辱聲。一曰蔟也。凡蓐之屬皆从蓐。",
+      "han_viet": "Nhục",
+      "nghia_viet": "Cỏ khô trải làm đệm hoặc chiếu. Bộ này biểu thị ý nghĩa cỏ mọc lại sau khi bị cắt.",
+      "nhom_bo": "Nhóm bộ Cỏ"
+    },
+    {
+      "index": 14,
+      "volume": 1,
+      "radical": "茻部",
+      "head_char": "茻",
+      "head_shuowen_zh": "眾艸也。从四屮。凡茻之屬皆从茻。讀與冈同。",
+      "han_viet": "Mãng",
+      "nghia_viet": "Nhiều cây cỏ mọc san sát nhau thành đám lớn. Bộ này tượng hình bốn cây cỏ xếp chồng lên nhau.",
+      "nhom_bo": "Nhóm bộ Cỏ"
+    },
+    {
+      "index": 15,
+      "volume": 2,
+      "radical": "小部",
+      "head_char": "小",
+      "head_shuowen_zh": "物之微也。从八，丨見而分之。凡小之屬皆从小。",
+      "han_viet": "Tiểu",
+      "nghia_viet": "Vật thể vi tế nhỏ bé, được hình thành từ việc chia tách một đường thẳng bằng hai nhánh, biểu thị sự phân ly và thu nhỏ quy mô",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 16,
+      "volume": 2,
+      "radical": "八部",
+      "head_char": "八",
+      "head_shuowen_zh": "別也。象分別相背之形。凡八之屬皆从八。",
+      "han_viet": "Bát",
+      "nghia_viet": "Sự phân biệt rõ ràng, hình ảnh tượng trưng cho các phần tách rời quay lưng lại với nhau, thể hiện nguyên lý của sự chia cắt và khác biệt",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 17,
+      "volume": 2,
+      "radical": "釆部",
+      "head_char": "釆",
+      "head_shuowen_zh": "辨別也。象獸指爪分別也。凡釆之屬皆从釆。讀若辨。",
+      "han_viet": "Biện",
+      "nghia_viet": "Phân biệt rõ ràng các sự vật hoặc màu sắc khác nhau. Bộ này mô phỏng móng vuốt của thú vật để chỉ sự tách biệt.",
+      "nhom_bo": "Nhóm bộ Phân biệt"
+    },
+    {
+      "index": 18,
+      "volume": 2,
+      "radical": "半部",
+      "head_char": "半",
+      "head_shuowen_zh": "物中分也。从八从牛。牛爲物大，可以分也。凡半之屬皆从半。",
+      "han_viet": "Bán",
+      "nghia_viet": "Vật thể bị chia đôi làm hai phần bằng nhau, lấy hình con bò lớn làm ví dụ vì nó đủ to để có thể cắt ra thành nửa",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 19,
+      "volume": 2,
+      "radical": "牛部",
+      "head_char": "牛",
+      "head_shuowen_zh": "大牲也。牛，件也；件，事理也。象角頭三、封㞑之形。凡牛之屬皆从牛。",
+      "han_viet": "Ngưu",
+      "nghia_viet": "Loài đại súc (trâu bò lớn) dùng làm tế lễ hoặc cày cấy. Hình tượng thể hiện đầu và sừng của con trâu.",
+      "nhom_bo": "Nhóm bộ Trâu"
+    },
+    {
+      "index": 20,
+      "volume": 2,
+      "radical": "犛部",
+      "head_char": "犛",
+      "head_shuowen_zh": "西南夷長髦牛也。从牛𠩺聲。凡犛之屬皆从犛。",
+      "han_viet": "Mao",
+      "nghia_viet": "Con trâu đen có tóc dài ở vùng Tây Nam hoặc loài bò Yak. Bộ này kết hợp hình con trâu với âm thanh phát ra.",
+      "nhom_bo": "Nhóm bộ Trâu"
+    },
+    {
+      "index": 21,
+      "volume": 2,
+      "radical": "告部",
+      "head_char": "告",
+      "head_shuowen_zh": "牛觸人，角箸橫木，所以告人也。从口从牛。易曰：“僮牛之告。”凡告之屬皆从告。",
+      "han_viet": "Cáo",
+      "nghia_viet": "Hành động thông báo hoặc tố cáo khi con trâu dùng sừng đâm vào người và có vật ngang chắn để cảnh báo. Bộ này gồm hình miệng và con trâu.",
+      "nhom_bo": "Nhóm bộ Cáo"
+    },
+    {
+      "index": 22,
+      "volume": 2,
+      "radical": "口部",
+      "head_char": "口",
+      "head_shuowen_zh": "人所以言食也。象形。凡口之屬皆从口。",
+      "han_viet": "Khẩu",
+      "nghia_viet": "Bộ Khẩu biểu thị hành động nói và ăn của con người, mang hình tượng miệng.",
+      "nhom_bo": "Khẩu"
+    },
+    {
+      "index": 23,
+      "volume": 2,
+      "radical": "凵部",
+      "head_char": "凵",
+      "head_shuowen_zh": "張口也。象形。凡凵之屬皆从凵。",
+      "han_viet": "Khảm",
+      "nghia_viet": "Bộ Khảm thể hiện hình dáng miệng há rộng ra, dùng để chỉ vật chứa hoặc dạng mở.",
+      "nhom_bo": "Khảm"
+    },
+    {
+      "index": 24,
+      "volume": 2,
+      "radical": "吅部",
+      "head_char": "吅",
+      "head_shuowen_zh": "驚嘑也。从二口。凡吅之屬皆从吅。讀若讙。",
+      "han_viet": "Huyên",
+      "nghia_viet": "Bộ Huyên biểu thị tiếng kêu bất ngờ hoặc kinh hãi, cấu tạo từ hai bộ Khẩu ghép lại.",
+      "nhom_bo": "Huyên"
+    },
+    {
+      "index": 25,
+      "volume": 2,
+      "radical": "哭部",
+      "head_char": "哭",
+      "head_shuowen_zh": "哀聲也。从吅，獄省聲。凡哭之屬皆从哭。",
+      "han_viet": "Khốc",
+      "nghia_viet": "Bộ Khốc mang âm thanh của sự đau buồn và khóc than, được tạo thành từ bộ Huyên và phần âm của chữ ngục.",
+      "nhom_bo": "Khốc"
+    },
+    {
+      "index": 26,
+      "volume": 2,
+      "radical": "走部",
+      "head_char": "走",
+      "head_shuowen_zh": "趨也。从夭、止。夭止者，屈也。凡走之屬皆从走。",
+      "han_viet": "Tẩu",
+      "nghia_viet": "Bộ Tẩu chỉ hành động đi nhanh hoặc chạy, cấu tạo từ hình tượng người cong lưng và bàn chân dừng lại.",
+      "nhom_bo": "Tẩu"
+    },
+    {
+      "index": 27,
+      "volume": 2,
+      "radical": "止部",
+      "head_char": "止",
+      "head_shuowen_zh": "下基也。象艸木出有址，故以止爲足。凡止之屬皆从止。",
+      "han_viet": "Chỉ",
+      "nghia_viet": "Bộ Chỉ biểu thị nền tảng thấp của cây cỏ mọc lên, dùng để chỉ chân hoặc sự dừng lại.",
+      "nhom_bo": "Chỉ"
+    },
+    {
+      "index": 28,
+      "volume": 2,
+      "radical": "癶部",
+      "head_char": "癶",
+      "head_shuowen_zh": "足剌癶也。从止、𣥂。凡癶之屬皆从癶。讀若撥。",
+      "han_viet": "Bát",
+      "nghia_viet": "Bát: Bộ chân bị thọc hoặc bước đi khập khiễng. Hình thành từ bộ 'chân' và hình tượng chỉ sự dừng lại.",
+      "nhom_bo": "Bát"
+    },
+    {
+      "index": 29,
+      "volume": 2,
+      "radical": "步部",
+      "head_char": "步",
+      "head_shuowen_zh": "行也。从止𣥂相背。凡步之屬皆从步。",
+      "han_viet": "Bộ",
+      "nghia_viet": "Đi bộ, hai bàn chân di chuyển ngược chiều nhau tạo thành bước đi, tượng trưng cho sự vận động của con người",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 30,
+      "volume": 2,
+      "radical": "此部",
+      "head_char": "此",
+      "head_shuowen_zh": "止也。从止从匕。匕，相比次也。凡此之屬皆从此。",
+      "han_viet": "Thử",
+      "nghia_viet": "Dừng lại và so sánh, hình ảnh bàn chân đứng yên bên cạnh vật khác để chỉ sự lần lượt hoặc sắp xếp thứ tự",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 31,
+      "volume": 2,
+      "radical": "正部",
+      "head_char": "正",
+      "head_shuowen_zh": "是也。从止，一以止。凡正之屬皆从正。",
+      "han_viet": "Chính",
+      "nghia_viet": "Chính: Có nghĩa là đúng đắn, chính xác. Cấu tạo gồm bộ 'dừng chân' và nét ngang biểu thị sự dừng lại ở vị trí chuẩn mực.",
+      "nhom_bo": "Chính"
+    },
+    {
+      "index": 32,
+      "volume": 2,
+      "radical": "是部",
+      "head_char": "是",
+      "head_shuowen_zh": "直也。从日、正。凡是之屬皆从是。",
+      "han_viet": "Thị",
+      "nghia_viet": "Thẳng thắn và chính xác, kết hợp ánh sáng mặt trời với sự dừng chân đúng đắn để chỉ sự minh bạch",
+      "nhom_bo": "Thiên văn · Địa lý"
+    },
+    {
+      "index": 33,
+      "volume": 2,
+      "radical": "辵部",
+      "head_char": "辵",
+      "head_shuowen_zh": "乍行乍止也。从彳从止。凡辵之屬皆从辵。讀若春秋公羊傳曰“辵階而走”。",
+      "han_viet": "Sước",
+      "nghia_viet": "Sước: Hành động vừa đi vừa dừng, bước đi không đều đặn. Bộ này kết hợp giữa bộ 'đi' và bộ 'dừng chân'.",
+      "nhom_bo": "Sước"
+    },
+    {
+      "index": 34,
+      "volume": 2,
+      "radical": "彳部",
+      "head_char": "彳",
+      "head_shuowen_zh": "小步也。象人脛三屬相連也。凡彳之屬皆从彳。",
+      "han_viet": "Xích",
+      "nghia_viet": "Xích: Bước nhỏ, tượng hình con người với ba khớp chân nối tiếp nhau khi di chuyển.",
+      "nhom_bo": "Xích"
+    },
+    {
+      "index": 35,
+      "volume": 2,
+      "radical": "廴部",
+      "head_char": "廴",
+      "head_shuowen_zh": "長行也。从彳引之。凡廴之屬皆从廴。",
+      "han_viet": "Dẫn",
+      "nghia_viet": "Đi đường dài, kéo dài nét chân từ bước nhỏ ra xa, biểu thị hành trình kéo dài hoặc mở rộng không gian",
+      "nhom_bo": "Thiên văn · Địa lý"
+    },
+    {
+      "index": 36,
+      "volume": 2,
+      "radical": "㢟部",
+      "head_char": "㢟",
+      "head_shuowen_zh": "安步㢟㢟也。从廴从止。凡㢟之屬皆从㢟。",
+      "han_viet": "Diên",
+      "nghia_viet": "Diên: Đi bộ thong thả, chậm rãi. Bộ này gồm phần 'đi' và bộ 'dừng chân' thể hiện sự từ tốn trong bước đi.",
+      "nhom_bo": "Diên"
+    },
+    {
+      "index": 37,
+      "volume": 2,
+      "radical": "行部",
+      "head_char": "行",
+      "head_shuowen_zh": "人之步趨也。从彳从亍。凡行之屬皆从行。",
+      "han_viet": "Hành",
+      "nghia_viet": "Bước đi của con người, hình tượng từ hai bộ và biểu thị sự di chuyển, mọi chữ thuộc nhóm hành động đi lại đều mang bộ này",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 38,
+      "volume": 2,
+      "radical": "齒部",
+      "head_char": "齒",
+      "head_shuowen_zh": "口齗骨也。象口齒之形，止聲。凡齒之屬皆从齒。",
+      "han_viet": "Xỉ",
+      "nghia_viet": "Xương hàm răng ở miệng, hình vẽ mô phỏng cấu trúc miệng với các chiếc răng, âm thanh đọc là chỉ, mọi chữ liên quan đến răng đều thuộc bộ này",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 39,
+      "volume": 2,
+      "radical": "牙部",
+      "head_char": "牙",
+      "head_shuowen_zh": "牡齒也。象上下相錯之形。凡牙之屬皆从牙。",
+      "han_viet": "Nha",
+      "nghia_viet": "Răng hàm trên và dưới cắn vào nhau.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 40,
+      "volume": 2,
+      "radical": "足部",
+      "head_char": "足",
+      "head_shuowen_zh": "人之足也。在下。从止、口。凡足之屬皆从足。",
+      "han_viet": "Túc",
+      "nghia_viet": "Chân của con người, vị trí nằm ở phần dưới cơ thể, cấu tạo từ bộ chỉ chân đi và bộ miệng, mọi chữ liên quan đến chân đều thuộc bộ này",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 41,
+      "volume": 2,
+      "radical": "疋部",
+      "head_char": "疋",
+      "head_shuowen_zh": "足也。上象腓腸，下从止。弟子職曰：“問疋何止。”古文以爲詩·大疋字。亦以爲足字。或曰胥字。一曰疋，記也。凡疋之屬皆从疋。",
+      "han_viet": "Sơ",
+      "nghia_viet": "Sơ: Chỉ bàn chân, hình trên tượng hình bắp chân, hình dưới là bộ dừng chân. Ngoài ra còn có nghĩa là ghi chép hoặc dùng làm đơn vị đo vải.",
+      "nhom_bo": "Sơ"
+    },
+    {
+      "index": 42,
+      "volume": 2,
+      "radical": "品部",
+      "head_char": "品",
+      "head_shuowen_zh": "眾庶也。从三口。凡品之屬皆从品。",
+      "han_viet": "Phẩm",
+      "nghia_viet": "Dân chúng đông đúc, cấu tạo từ ba cái miệng xếp chồng lên nhau biểu thị sự nhiều và tập hợp, mọi chữ thuộc nhóm phẩm loại đều mang bộ này",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 43,
+      "volume": 2,
+      "radical": "龠部",
+      "head_char": "龠",
+      "head_shuowen_zh": "樂之竹管，三孔，以和眾聲也。从品、侖。侖，理也。凡龠之屬皆从龠。",
+      "han_viet": "Dược",
+      "nghia_viet": "Là ống trúc dùng để chơi nhạc, có ba lỗ để hòa hợp với các âm thanh khác.",
+      "nhom_bo": "Bộ Dược"
+    },
+    {
+      "index": 44,
+      "volume": 2,
+      "radical": "冊部",
+      "head_char": "冊",
+      "head_shuowen_zh": "符命也。諸矦進受於王也。象其札一長一短，中有二編之形。凡冊之屬皆从冊。",
+      "han_viet": "Sách",
+      "nghia_viet": "Biểu lệnh hoặc mệnh lệnh, các chư hầu tiến lên tiếp nhận từ vua, hình vẽ tượng trưng cho những tấm thẻ dài ngắn khác nhau được buộc lại bằng hai sợi dây, mọi chữ thuộc nhóm văn bản đều mang bộ này",
+      "nhom_bo": "Ngôn ngữ"
+    },
+    {
+      "index": 45,
+      "volume": 3,
+      "radical": "㗊部",
+      "head_char": "㗊",
+      "head_shuowen_zh": "眾口也。从四口。凡㗊之屬皆从㗊。讀若戢。又讀若呶。",
+      "han_viet": "Tập",
+      "nghia_viet": "Chỉ sự đông đúc của nhiều cái miệng, biểu thị tiếng ồn ào hoặc dư luận công chúng.",
+      "nhom_bo": "Bộ Tập"
+    },
+    {
+      "index": 46,
+      "volume": 3,
+      "radical": "舌部",
+      "head_char": "舌",
+      "head_shuowen_zh": "在口，所以言也、別味也。从干从口，干亦聲。凡舌之屬皆从舌。",
+      "han_viet": "Thiệt",
+      "nghia_viet": "Là cơ quan nằm trong miệng dùng để phát ngôn và phân biệt các vị giác.",
+      "nhom_bo": "Bộ Thiệt"
+    },
+    {
+      "index": 47,
+      "volume": 3,
+      "radical": "干部",
+      "head_char": "干",
+      "head_shuowen_zh": "犯也。从反入，从一。凡干之屬皆从干。",
+      "head_char_actual": "干",
+      "han_viet": "Can",
+      "nghia_viet": "Có nghĩa là phạm vào, xâm nhập hoặc chống đối, xuất phát từ hình ảnh sự va chạm.",
+      "nhom_bo": "Bộ Can"
+    },
+    {
+      "index": 48,
+      "volume": 3,
+      "radical": "𧮫部",
+      "head_char": "𧮫",
+      "head_shuowen_zh": "口上阿也。从口，上象其理。凡𧮫之屬皆从𧮫。",
+      "han_viet": "Khước",
+      "nghia_viet": "Chỉ phần thịt mềm nằm trên miệng, tượng trưng cho cấu trúc của môi.",
+      "nhom_bo": "Bộ Khước"
+    },
+    {
+      "index": 49,
+      "volume": 3,
+      "radical": "只部",
+      "head_char": "只",
+      "head_shuowen_zh": "語巳詞也。从口，象气下引之形。凡只之屬皆从只。",
+      "han_viet": "Chỉ",
+      "nghia_viet": "Từ ngữ đã nói xong, hình tượng hơi khí đi xuống kéo dài.",
+      "nhom_bo": "Số lượng & Hành động"
+    },
+    {
+      "index": 50,
+      "volume": 3,
+      "radical": "㕯部",
+      "head_char": "㕯",
+      "head_shuowen_zh": "言之訥也。从口从内。凡㕯之屬皆从㕯。",
+      "han_viet": "Nột",
+      "nghia_viet": "Mô tả trạng thái nói lắp, chậm chạp trong việc phát ngôn hoặc tiếng hét chiến thắng.",
+      "nhom_bo": "Bộ Nột"
+    },
+    {
+      "index": 51,
+      "volume": 3,
+      "radical": "句部",
+      "head_char": "句",
+      "head_shuowen_zh": "曲也。从口丩聲。凡句之屬皆从句。",
+      "han_viet": "Câu",
+      "nghia_viet": "Đoạn cong, uốn lượn.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 52,
+      "volume": 3,
+      "radical": "丩部",
+      "head_char": "丩",
+      "head_shuowen_zh": "相糾繚也。一曰瓜瓠結丩起。象形。凡丩之屬皆从丩。",
+      "han_viet": "Cưu",
+      "nghia_viet": "Nghĩa gốc là sự quấn quýt, xoắn lại của dây leo; một nghĩa khác chỉ hình dạng quả bầu bí cuộn tròn.",
+      "nhom_bo": "Bộ Cưu"
+    },
+    {
+      "index": 53,
+      "volume": 3,
+      "radical": "古部",
+      "head_char": "古",
+      "head_shuowen_zh": "故也。从十、口。識前言者也。凡古之屬皆从古。",
+      "han_viet": "Cổ",
+      "nghia_viet": "Chỉ những điều cũ, xưa kia; cấu tạo từ chữ thập và miệng để biểu thị việc ghi nhớ lời nói trước đây.",
+      "nhom_bo": "Bộ Cổ"
+    },
+    {
+      "index": 54,
+      "volume": 3,
+      "radical": "十部",
+      "head_char": "十",
+      "head_shuowen_zh": "數之具也。一爲東西，丨爲南北，則四方中央備矣。凡十之屬皆从十。",
+      "han_viet": "Thập",
+      "nghia_viet": "Là con số mười, đại diện cho sự hoàn chỉnh khi kết hợp phương Đông, Tây, Nam, Bắc và Trung tâm.",
+      "nhom_bo": "Bộ Thập"
+    },
+    {
+      "index": 55,
+      "volume": 3,
+      "radical": "卅部",
+      "head_char": "卅",
+      "head_shuowen_zh": "三十并也。古文省。凡卅之屬皆从卅。",
+      "han_viet": "Tạp",
+      "nghia_viet": "Số ba mươi gộp chung lại, chữ cổ viết tắt.",
+      "nhom_bo": "Số lượng"
+    },
+    {
+      "index": 56,
+      "volume": 3,
+      "radical": "言部",
+      "head_char": "言",
+      "head_shuowen_zh": "直言曰言，論難曰語。从口䇂聲。凡言之屬皆从言。",
+      "han_viet": "Ngôn",
+      "nghia_viet": "Lời nói trực tiếp, phát âm ra từ miệng với ý nghĩa rõ ràng, đối lập với việc tranh luận hay chất vấn gọi là ngữ, bộ thủ này tượng hình miệng và thanh âm bên trong để chỉ hành động diễn đạt tư tưởng",
+      "nhom_bo": "Ngôn ngữ · Tín hiệu"
+    },
+    {
+      "index": 57,
+      "volume": 3,
+      "radical": "誩部",
+      "head_char": "誩",
+      "head_shuowen_zh": "競言也。从二言。凡誩之屬皆从誩。讀若競。",
+      "han_viet": "Cạnh",
+      "nghia_viet": "Nói nhiều lần liên tiếp, thể hiện sự tranh luận hoặc đối đáp qua lại giữa hai người, cấu tạo từ hai chữ ngôn đặt cạnh nhau để nhấn mạnh tính chất lặp lại của lời nói trong giao tiếp xã hội",
+      "nhom_bo": "Ngôn ngữ · Tín hiệu"
+    },
+    {
+      "index": 58,
+      "volume": 3,
+      "radical": "音部",
+      "head_char": "音",
+      "head_shuowen_zh": "聲也。生於心，有節於外，謂之音。宮商角徵羽，聲；絲竹金石匏土革木，音也。从言含一。凡音之屬皆从音。",
+      "han_viet": "Âm",
+      "nghia_viet": "Tiếng nhạc có tiết điệu, phát sinh từ tâm hồn và được điều chỉnh theo quy tắc bên ngoài, phân biệt với thanh thuần túy bằng năm cung ngũ âm và các loại nhạc cụ khác như dây, tre, kim, đá, bầu đất, da, gỗ",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 59,
+      "volume": 3,
+      "radical": "䇂部",
+      "head_char": "䇂",
+      "head_shuowen_zh": "辠也。从干、二。二，古文上字。凡䇂之屬皆从䇂。讀若愆。張林說。",
+      "han_viet": "Khiên",
+      "nghia_viet": "Chỉ lỗi lầm, tội ác; cấu tạo từ chữ khô và hai nét (biểu tượng của chữ thượng trong văn cổ).",
+      "nhom_bo": "Bộ Khiên"
+    },
+    {
+      "index": 60,
+      "volume": 3,
+      "radical": "丵部",
+      "head_char": "丵",
+      "head_shuowen_zh": "叢生艸也。象丵嶽相竝出也。凡丵之屬皆从丵。讀若浞。",
+      "han_viet": "Trạc",
+      "nghia_viet": "Mô tả loại cỏ mọc rậm rạp, chằng chịt như những ngọn núi nhỏ xếp cạnh nhau.",
+      "nhom_bo": "Bộ Trạc"
+    },
+    {
+      "index": 61,
+      "volume": 3,
+      "radical": "菐部",
+      "head_char": "菐",
+      "head_shuowen_zh": "瀆菐也。从丵从廾，廾亦聲。凡菐之屬皆从菐。",
+      "han_viet": "Bộc",
+      "nghia_viet": "Chỉ vùng đất thấp có nhiều nước chảy qua hoặc bụi rậm; cấu tạo từ bộ Trạc và bàn tay mở.",
+      "nhom_bo": "Bộ Bộc"
+    },
+    {
+      "index": 62,
+      "volume": 3,
+      "radical": "𠬞部",
+      "head_char": "𠬞",
+      "head_shuowen_zh": "竦手也。从𠂇从又。凡廾之屬皆从廾。今變隸作廾。",
+      "han_viet": "Củng",
+      "nghia_viet": "Đứng thẳng hai tay nâng lên, hình tượng bàn tay từ trên và dưới.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 63,
+      "volume": 3,
+      "radical": "𠬜部",
+      "head_char": "𠬜",
+      "head_shuowen_zh": "引也。从反廾。凡𠬜之屬皆从𠬜。今變隸作大。",
+      "han_viet": "Phan",
+      "nghia_viet": "Dòng ngược lại. Bộ này biểu thị hành động quay trở lại hoặc đối lập.",
+      "nhom_bo": "Bộ Phan"
+    },
+    {
+      "index": 64,
+      "volume": 3,
+      "radical": "共部",
+      "head_char": "共",
+      "head_shuowen_zh": "同也。从廿、廾。凡共之屬皆从共。",
+      "han_viet": "Cộng",
+      "nghia_viet": "Cùng nhau làm việc chung, chia sẻ gánh nặng. Bộ này biểu thị hành động hợp lực của nhiều người cùng thực hiện một công việc hoặc sự vật.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 65,
+      "volume": 3,
+      "radical": "異部",
+      "head_char": "異",
+      "head_shuowen_zh": "分也。从廾从畀。畀，予也。凡異之屬皆从異。",
+      "han_viet": "Dị",
+      "nghia_viet": "Phân chia, tách biệt. Bộ này tượng trưng cho việc trao đổi hoặc sự khác nhau giữa các phần.",
+      "nhom_bo": "Bộ Dị"
+    },
+    {
+      "index": 66,
+      "volume": 3,
+      "radical": "舁部",
+      "head_char": "舁",
+      "head_shuowen_zh": "共舉也。从𦥑从廾。凡舁之屬皆从舁。讀若余。",
+      "han_viet": "Dư",
+      "nghia_viet": "Cùng nhau nâng đỡ, gánh vác chung. Bộ này thể hiện nhiều bàn tay hợp lực để di chuyển vật nặng.",
+      "nhom_bo": "Bộ Dư"
+    },
+    {
+      "index": 67,
+      "volume": 3,
+      "radical": "𦥑部",
+      "head_char": "𦥑",
+      "head_shuowen_zh": "叉手也。从𠀉、彐。凡𦥑之屬皆从𦥑。",
+      "han_viet": "Cúc",
+      "nghia_viet": "Hai tay chụm lại, giao thoa. Bộ này biểu thị tư thế hai bàn tay nắm chặt hoặc chạm vào nhau.",
+      "nhom_bo": "Bộ Cúc"
+    },
+    {
+      "index": 68,
+      "volume": 3,
+      "radical": "䢅部",
+      "head_char": "䢅",
+      "head_shuowen_zh": "早昧爽也。从𦥑从辰。辰，時也。辰亦聲。𠃨夕爲𡖊，臼辰爲䢅，皆同意。凡䢅之屬皆从䢅。",
+      "han_viet": "Thần",
+      "nghia_viet": "Sáng sớm, lúc trời vừa hửng sáng. Bộ này kết hợp hình ảnh của bộ Dư và chữ Thời để chỉ khoảnh khắc ban mai.",
+      "nhom_bo": "Bộ Thần"
+    },
+    {
+      "index": 69,
+      "volume": 3,
+      "radical": "爨部",
+      "head_char": "爨",
+      "head_shuowen_zh": "齊謂之炊爨。𦥑象持甑，冂爲竈口，廾推林内火。凡爨之屬皆从爨。",
+      "han_viet": "Thoán",
+      "nghia_viet": "Nấu ăn, đun nấu trên bếp. Bộ này mô tả hình ảnh hai tay đẩy củi vào lò nướng hoặc bếp lửa.",
+      "nhom_bo": "Bộ Thoán"
+    },
+    {
+      "index": 70,
+      "volume": 3,
+      "radical": "革部",
+      "head_char": "革",
+      "head_shuowen_zh": "獸皮治去其毛，革更之。象古文革之形。凡革之屬皆从革。",
+      "han_viet": "Cách",
+      "nghia_viet": "Lấy da thú đã xử lý để loại bỏ lông, gọi là cách. Hình tượng mô phỏng dáng vẻ của chữ cách cổ đại khi biến đổi.",
+      "nhom_bo": "Bộ da"
+    },
+    {
+      "index": 71,
+      "volume": 3,
+      "radical": "鬲部",
+      "head_char": "鬲",
+      "head_shuowen_zh": "鼎屬。實五觳。斗二升曰觳。象腹交文，三足。凡鬲之屬皆从鬲。",
+      "han_viet": "Cách",
+      "nghia_viet": "Là một loại ấm thuộc nhóm đỉnh, có ba chân và lòng chứa năm hộc (đơn vị dung tích).",
+      "nhom_bo": "Bộ ấm"
+    },
+    {
+      "index": 72,
+      "volume": 3,
+      "radical": "䰜部",
+      "head_char": "䰜",
+      "head_shuowen_zh": "㽁也。古文亦鬲字。象孰飪五味气上出也。凡䰜之屬皆从𩰲。",
+      "han_viet": "Lịch",
+      "nghia_viet": "Chỉ loại ấm lớn dùng để nấu chín các món ăn, hơi nóng bốc lên từ miệng ấm.",
+      "nhom_bo": "Bộ ấm cổ"
+    },
+    {
+      "index": 73,
+      "volume": 3,
+      "radical": "爪部",
+      "head_char": "爪",
+      "head_shuowen_zh": "丮也。覆手曰爪。象形。凡爪之屬皆从爪。",
+      "han_viet": "Trảo",
+      "nghia_viet": "Là ngón tay hoặc móng vuốt của thú vật, hình tượng mô phỏng dáng vẻ khi lòng bàn tay úp xuống.",
+      "nhom_bo": "Bộ móng"
+    },
+    {
+      "index": 74,
+      "volume": 3,
+      "radical": "丮部",
+      "head_char": "丮",
+      "head_shuowen_zh": "持也。象手有所丮據也。凡丮之屬皆从丮。讀若𢧢。",
+      "han_viet": "Kích",
+      "nghia_viet": "Chỉ hành động nắm giữ hoặc dựa vào vật gì đó bằng tay, biểu thị hình ảnh bàn tay đang bám víu.",
+      "nhom_bo": "Bộ nắm"
+    },
+    {
+      "index": 75,
+      "volume": 3,
+      "radical": "鬥部",
+      "head_char": "鬥",
+      "head_shuowen_zh": "兩士相對，兵杖在後，象鬥之形。凡鬥之屬皆从鬥。",
+      "han_viet": "Đấu",
+      "nghia_viet": "Hai người đối đầu đánh nhau, hình dáng chiến đấu",
+      "nhom_bo": "Hành vi"
+    },
+    {
+      "index": 76,
+      "volume": 3,
+      "radical": "又部",
+      "head_char": "又",
+      "head_shuowen_zh": "手也。象形。三指者，手之𠛱多略不過三也。凡又之屬皆从又。",
+      "han_viet": "Hựu",
+      "nghia_viet": "Biểu tượng của bàn tay, thường dùng để chỉ ngón tay cái và các ngón khác trong cấu trúc chữ.",
+      "nhom_bo": "Bộ tay"
+    },
+    {
+      "index": 77,
+      "volume": 3,
+      "radical": "𠂇部",
+      "head_char": "𠂇",
+      "head_shuowen_zh": "𠂇手也。象形。凡𠂇之屬皆从𠂇。",
+      "han_viet": "Tả",
+      "nghia_viet": "Tả là bộ thủ tượng hình biểu thị bàn tay, dùng để chỉ các chữ thuộc nhóm này đều mang thành phần bàn tay.",
+      "nhom_bo": "Bàn tay"
+    },
+    {
+      "index": 78,
+      "volume": 3,
+      "radical": "史部",
+      "head_char": "史",
+      "head_shuowen_zh": "記事者也。从又持中。中，正也。凡史之屬皆从史。",
+      "han_viet": "Sử",
+      "nghia_viet": "Sử là người ghi chép sự việc, cấu tạo từ bàn tay nắm giữ cái trung (biểu tượng của sự chính xác), dùng để chỉ các chức năng liên quan đến việc ghi chép lịch sử.",
+      "nhom_bo": "Ghi chép"
+    },
+    {
+      "index": 79,
+      "volume": 3,
+      "radical": "支部",
+      "head_char": "支",
+      "head_shuowen_zh": "去竹之枝也。从手持半竹。凡支之屬皆从支。",
+      "han_viet": "Chi",
+      "nghia_viet": "Cành cây bị tách ra khỏi thân trúc, hình tượng bàn tay cầm nửa đoạn trúc.",
+      "nhom_bo": "Thiên nhiên"
+    },
+    {
+      "index": 80,
+      "volume": 3,
+      "radical": "𦘒部",
+      "head_char": "𦘒",
+      "head_shuowen_zh": "手之疌巧也。从又持巾。凡𦘒之屬皆从𦘒。",
+      "han_viet": "Niếp",
+      "nghia_viet": "Niếp là bàn tay khéo léo làm những việc tinh vi, cấu tạo từ bàn tay cầm khăn, dùng để chỉ các chữ thuộc nhóm này đều mang thành phần bàn tay cầm khăn.",
+      "nhom_bo": "Bàn tay khéo léo"
+    },
+    {
+      "index": 81,
+      "volume": 3,
+      "radical": "聿部",
+      "head_char": "聿",
+      "head_shuowen_zh": "所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。凡聿之屬皆从聿。",
+      "han_viet": "Duật",
+      "nghia_viet": "Duật là dụng cụ dùng để viết, tên gọi khác nhau ở các nước như Sở, Ngô, Yên, cấu tạo từ bàn tay cầm khăn và âm thanh của chữ tiếp, dùng để chỉ các chữ thuộc nhóm này đều mang thành phần duật.",
+      "nhom_bo": "Dụng cụ viết"
+    },
+    {
+      "index": 82,
+      "volume": 3,
+      "radical": "畫部",
+      "head_char": "畫",
+      "head_shuowen_zh": "界也。象田四界。聿，所以畫之。凡畫之屬皆从畫。",
+      "han_viet": "Họa",
+      "nghia_viet": "Họa là ranh giới, tượng hình bốn bên của cánh đồng, sử dụng dụng cụ viết để vẽ ra ranh giới đó, dùng để chỉ các chữ thuộc nhóm này đều mang thành phần họa.",
+      "nhom_bo": "Ranh giới"
+    },
+    {
+      "index": 83,
+      "volume": 3,
+      "radical": "隶部",
+      "head_char": "隶",
+      "head_shuowen_zh": "及也。从又，从㞑省。又，持㞑者，从後及之也。凡隶之屬皆从隶。",
+      "han_viet": "Đãi",
+      "nghia_viet": "Đãi nghĩa là đến, cấu tạo từ bàn tay và hình ảnh người bị bắt giữ (thiếu một nét), biểu thị hành động nắm lấy người từ phía sau để đưa họ đến, dùng để chỉ các chữ thuộc nhóm này đều mang thành phần đãi.",
+      "nhom_bo": "Đến"
+    },
+    {
+      "index": 84,
+      "volume": 3,
+      "radical": "臤部",
+      "head_char": "臤",
+      "head_shuowen_zh": "堅也。从又臣聲。凡臤之屬皆从臤。讀若鏗鏘之鏗。古文以爲賢字。",
+      "han_viet": "Kiên",
+      "nghia_viet": "Cứng chắc; cấu tạo từ bộ Hựu và thanh phù Thần, cổ văn dùng làm chữ Hiền.",
+      "nhom_bo": "Bộ lại và người hầu hạ."
+    },
+    {
+      "index": 85,
+      "volume": 3,
+      "radical": "臣部",
+      "head_char": "臣",
+      "head_shuowen_zh": "牽也。事君也。象屈服之形。凡臣之屬皆从臣。",
+      "han_viet": "Thần",
+      "nghia_viet": "Thần mang nghĩa là người bề tôi, kẻ hầu hạ hoặc quan lại phụng sự quân chủ. Hình tượng bộ này mô phỏng dáng vẻ của một người đang cúi đầu khuất phục.",
+      "nhom_bo": "Bộ Thần"
+    },
+    {
+      "index": 86,
+      "volume": 3,
+      "radical": "殳部",
+      "head_char": "殳",
+      "head_shuowen_zh": "以杸殊人也。《禮》：“殳以積竹，八觚，長丈二尺，建於兵車，車旅賁以先驅。”从又几聲。凡殳之屬皆从殳。",
+      "han_viet": "Thù",
+      "nghia_viet": "Cầm gậy dài đánh xa; Chu Lễ chép gậy thù làm từ tre ghép tám cạnh, dài một trượng hai thước đặt trên chiến xa đi tiên phong.",
+      "nhom_bo": "Chữ dùng vật nhọn để phân biệt người với người."
+    },
+    {
+      "index": 87,
+      "volume": 3,
+      "radical": "殺部",
+      "head_char": "殺",
+      "head_shuowen_zh": "戮也。从殳杀聲。凡殺之屬皆从殺。",
+      "han_viet": "Sát",
+      "nghia_viet": "Sát: Có nghĩa là giết hại hoặc trừng phạt bằng cách hành quyết. Chữ này cấu tạo từ bộ vũ khí 'thù' và âm thanh của chữ 'sát', dùng để chỉ các thuộc ngữ liên quan đến việc giết người.",
+      "nhom_bo": "Bộ Sát"
+    },
+    {
+      "index": 88,
+      "volume": 3,
+      "radical": "𠘧部",
+      "head_char": "𠘧",
+      "head_shuowen_zh": "鳥之短羽飛𠘧𠘧也。象形。凡𠘧之屬皆从𠘧。讀若殊。",
+      "han_viet": "Phù",
+      "nghia_viet": "Phù: Chỉ loài chim có cánh ngắn, bay lượn bằng cách vỗ cánh nhanh nhẹn. Đây là chữ tượng hình mô tả trực tiếp hình dáng của con chim nhỏ này.",
+      "nhom_bo": "Bộ Phù"
+    },
+    {
+      "index": 89,
+      "volume": 3,
+      "radical": "寸部",
+      "head_char": "寸",
+      "head_shuowen_zh": "十分也。人手卻一寸，動𧖴，謂之寸口。从又从一。凡寸之屬皆从寸。",
+      "han_viet": "Thốn",
+      "nghia_viet": "Thốn: Là đơn vị đo lường tương đương với một phần mười của thước. Bộ này được tạo từ hình bàn tay và số một, dùng để chỉ vị trí 'cổn khẩu' trên cổ tay nơi mạch đập.",
+      "nhom_bo": "Bộ Thốn"
+    },
+    {
+      "index": 90,
+      "volume": 3,
+      "radical": "皮部",
+      "head_char": "皮",
+      "head_shuowen_zh": "剥取獸革者謂之皮。从又，爲省聲。凡皮之屬皆从皮。",
+      "han_viet": "Bì",
+      "nghia_viet": "Lấy da thú vật gọi là bì. Bộ này gồm các chữ có liên quan đến lớp da ngoài của động vật.",
+      "nhom_bo": "Bộ da"
+    },
+    {
+      "index": 91,
+      "volume": 3,
+      "radical": "㼱部",
+      "head_char": "㼱",
+      "head_shuowen_zh": "柔韋也。从北，从皮省，从敻省。凡㼱之屬皆从㼱。讀若耎。一曰若雋。",
+      "han_viet": "Nhu",
+      "nghia_viet": "Chất mềm dẻo dùng để làm đồ da hoặc quần áo da. Bộ này biểu thị tính chất mềm mại và công việc xử lý da.",
+      "nhom_bo": "Bộ nhu"
+    },
+    {
+      "index": 92,
+      "volume": 3,
+      "radical": "攴部",
+      "head_char": "攴",
+      "head_shuowen_zh": "小擊也。从又卜聲。凡攴之屬皆从攴。",
+      "han_viet": "Phộc",
+      "nghia_viet": "Đánh nhẹ bằng tay. Bộ này tượng hình bàn tay thực hiện hành động gõ nhẹ hoặc đánh phạt.",
+      "nhom_bo": "Bộ phộc"
+    },
+    {
+      "index": 93,
+      "volume": 3,
+      "radical": "教部",
+      "head_char": "教",
+      "head_shuowen_zh": "上所施下所效也。从攴从孝。凡教之屬皆从教。",
+      "han_viet": "Giáo",
+      "nghia_viet": "Hành động người trên truyền thụ cho người dưới để họ noi theo; sự kết hợp giữa việc dạy dỗ và sự tuân phục",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 94,
+      "volume": 3,
+      "radical": "卜部",
+      "head_char": "卜",
+      "head_shuowen_zh": "灼剥龜也，象灸龜之形。一曰象龜兆之從橫也。凡卜之屬皆从卜。",
+      "han_viet": "Bốc",
+      "nghia_viet": "Đốt bỏ vỏ rùa, hình ảnh như việc đốt rùa. Một nghĩa khác là tượng trưng cho đường nét dọc ngang của điềm báo trên rùa.",
+      "nhom_bo": "Chữ đốt bỏ vỏ rùa, hình ảnh như việc đốt rùa."
+    },
+    {
+      "index": 95,
+      "volume": 3,
+      "radical": "用部",
+      "head_char": "用",
+      "head_shuowen_zh": "可施行也。从卜从中。衞宏說。凡用之屬皆从用。",
+      "han_viet": "Dụng",
+      "nghia_viet": "Có thể thực hiện được; dùng cho mục đích cụ thể; bộ này biểu thị công dụng hoặc khả năng hành động",
+      "nhom_bo": "Khí cụ"
+    },
+    {
+      "index": 96,
+      "volume": 3,
+      "radical": "爻部",
+      "head_char": "爻",
+      "head_shuowen_zh": "交也。象《易》六爻頭交也。凡爻之屬皆从爻。",
+      "han_viet": "Hào",
+      "nghia_viet": "Giao nhau. Tượng hình đầu sáu hào của sách Dịch giao nhau.",
+      "nhom_bo": "Chữ giao nhau."
+    },
+    {
+      "index": 97,
+      "volume": 3,
+      "radical": "㸚部",
+      "head_char": "㸚",
+      "head_shuowen_zh": "二爻也。凡㸚之屬皆从㸚。",
+      "han_viet": "Ly",
+      "nghia_viet": "Hai đường. Mọi chữ thuộc bộ này đều mang bộ hai đường.",
+      "nhom_bo": "Hai đường"
+    },
+    {
+      "index": 98,
+      "volume": 4,
+      "radical": "𡕥部",
+      "head_char": "𡕥",
+      "head_shuowen_zh": "舉目使人也。从攴从目。凡𡕥之屬皆从𡕥。讀若𩖶。",
+      "han_viet": "Mục",
+      "nghia_viet": "Động tác đưa mắt lên nhìn để chỉ thị hoặc quan sát. Bộ này dùng để biểu thị hành động liên quan đến việc sử dụng đôi mắt.",
+      "nhom_bo": "Mục"
+    },
+    {
+      "index": 99,
+      "volume": 4,
+      "radical": "目部",
+      "head_char": "目",
+      "head_shuowen_zh": "人眼。象形。重童子也。凡目之屬皆从目。",
+      "han_viet": "Mục",
+      "nghia_viet": "Con mắt của con người; hình ảnh tượng trưng cho đôi mắt, nơi tiếp nhận ánh sáng và thị giác",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 100,
+      "volume": 4,
+      "radical": "䀠部",
+      "head_char": "䀠",
+      "head_shuowen_zh": "左右視也。从二目。凡䀠之屬皆从䀠。讀若拘。又若良士瞿瞿。",
+      "han_viet": "Cù",
+      "nghia_viet": "Hành động liếc nhìn sang trái và phải. Bộ này tượng trưng cho hai con mắt đang quan sát xung quanh.",
+      "nhom_bo": "Cù"
+    },
+    {
+      "index": 101,
+      "volume": 4,
+      "radical": "眉部",
+      "head_char": "眉",
+      "head_shuowen_zh": "目上毛也。从目，象眉之形，上象頟理也。凡眉之屬皆从眉。",
+      "han_viet": "My",
+      "nghia_viet": "Lông mọc trên mắt, hình tượng dáng vẻ của lông mày và đường vân trán.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 102,
+      "volume": 4,
+      "radical": "盾部",
+      "head_char": "盾",
+      "head_shuowen_zh": "瞂也。所以扞身蔽目。象形。凡盾之屬皆从盾。",
+      "han_viet": "Thuẫn",
+      "nghia_viet": "Là vật dụng dùng để che chắn thân thể và bảo vệ đôi mắt khỏi các tác động bên ngoài. Hình dạng của bộ này mô phỏng trực tiếp hình dáng chiếc khiên cong vòm.",
+      "nhom_bo": "Thuẫn"
+    },
+    {
+      "index": 103,
+      "volume": 4,
+      "radical": "自部",
+      "head_char": "自",
+      "head_shuowen_zh": "鼻也。象鼻形。凡自之屬皆从自。",
+      "han_viet": "Tự",
+      "nghia_viet": "Bụi mũi, hình mũi",
+      "nhom_bo": "Nhân thể · Hành vi"
+    },
+    {
+      "index": 104,
+      "volume": 4,
+      "radical": "𪞶部",
+      "head_char": "𪞶",
+      "head_shuowen_zh": "此亦自字也。省自者，詞言之气，从鼻出，與口相助也。凡𪞶之屬皆从𪞶。",
+      "han_viet": "Tỷ",
+      "nghia_viet": "Đây chính là chữ 'tự' được viết tắt, biểu thị hơi thở hoặc khí từ mũi ra để hỗ trợ cho lời nói. Bộ này tượng trưng cho luồng khí thoát ra từ lỗ mũi.",
+      "nhom_bo": "Tỷ"
+    },
+    {
+      "index": 105,
+      "volume": 4,
+      "radical": "鼻部",
+      "head_char": "鼻",
+      "head_shuowen_zh": "引气自𢌿也。从自、𢌿。凡鼻之屬皆从鼻。",
+      "han_viet": "Tỵ",
+      "nghia_viet": "Là cơ quan hô hấp dùng để dẫn khí vào trong cơ thể qua đường mũi. Bộ này kết hợp hình ảnh chữ 'tự' (mũi) và phần dưới của mũi (𢌿) để chỉ rõ chức năng.",
+      "nhom_bo": "Tỵ"
+    },
+    {
+      "index": 106,
+      "volume": 4,
+      "radical": "皕部",
+      "head_char": "皕",
+      "head_shuowen_zh": "二百也。凡皕之屬皆从皕。讀若祕。",
+      "han_viet": "Bức",
+      "nghia_viet": "Chỉ con số hai trăm. Bộ này được dùng để biểu thị hoặc đếm đến lượng lớn là hai trăm đơn vị.",
+      "nhom_bo": "Bức"
+    },
+    {
+      "index": 107,
+      "volume": 4,
+      "radical": "習部",
+      "head_char": "習",
+      "head_shuowen_zh": "數飛也。从羽从𪞶。凡習之屬皆从習。",
+      "han_viet": "Tập",
+      "nghia_viet": "Tập: Hành động lặp lại nhiều lần để làm cho thuần thục, thường dùng trong việc luyện tập kỹ năng hoặc rèn luyện thói quen.",
+      "nhom_bo": "Tập"
+    },
+    {
+      "index": 108,
+      "volume": 4,
+      "radical": "羽部",
+      "head_char": "羽",
+      "head_shuowen_zh": "鳥長毛也。象形。凡羽之屬皆从羽。",
+      "han_viet": "Vũ",
+      "nghia_viet": "Vũ: Bộ chỉ lông chim dài, tượng hình cho hình dáng của cánh chim hoặc lông vũ trên thân thể loài chim.",
+      "nhom_bo": "Vũ"
+    },
+    {
+      "index": 109,
+      "volume": 4,
+      "radical": "隹部",
+      "head_char": "隹",
+      "head_shuowen_zh": "鳥之短尾緫名也。象形。凡隹之屬皆从隹。",
+      "han_viet": "Truy",
+      "nghia_viet": "Truy: Danh từ chung chỉ các loài chim có đuôi ngắn, dùng để phân loại đặc điểm hình thái của chim trong hệ thống chữ Hán cổ.",
+      "nhom_bo": "Truy"
+    },
+    {
+      "index": 110,
+      "volume": 4,
+      "radical": "奞部",
+      "head_char": "奞",
+      "head_shuowen_zh": "鳥張毛羽自奮也。从大从隹。凡奞之屬皆从奞。讀若睢。",
+      "han_viet": "Tuy",
+      "nghia_viet": "Tuy: Hành động chim xòe rộng lông cánh và tự hào hứng, biểu thị trạng thái sải cánh mạnh mẽ hoặc sự phấn khích của loài chim.",
+      "nhom_bo": "Tuy"
+    },
+    {
+      "index": 111,
+      "volume": 4,
+      "radical": "雈部",
+      "head_char": "雈",
+      "head_shuowen_zh": "鴟屬。从隹从𦫳，有毛角。所鳴，其民有旤。凡雈之屬皆从雈。讀若和。",
+      "han_viet": "Hoàn",
+      "nghia_viet": "Hoàn: Chỉ một loài thuộc họ cú (chim ăn thịt), có đặc điểm là có lông và sừng, tiếng kêu của nó mang điềm xấu cho dân chúng.",
+      "nhom_bo": "Hoàn"
+    },
+    {
+      "index": 112,
+      "volume": 4,
+      "radical": "𦫳部",
+      "head_char": "𦫳",
+      "head_shuowen_zh": "羊角也。象形。凡𦫳之屬皆从𦫳。讀若𦮃。",
+      "han_viet": "Quai",
+      "nghia_viet": "Quai: Bộ chỉ hình dáng sừng dê hoặc sừng cừu, tượng hình cho cấu trúc cong vút đặc trưng của các loài thú có sừng.",
+      "nhom_bo": "Quai"
+    },
+    {
+      "index": 113,
+      "volume": 4,
+      "radical": "𥄕部",
+      "head_char": "𥄕",
+      "head_shuowen_zh": "目不正也。从𦫳从目。凡𥄕之屬皆从𥄕。萈从此。讀若末。",
+      "han_viet": "Mạt",
+      "nghia_viet": "Mắt không thẳng hàng. Bộ này gồm các chữ có thành phần mắt và hình dáng nghiêng lệch.",
+      "nhom_bo": "Bộ Mạt"
+    },
+    {
+      "index": 114,
+      "volume": 4,
+      "radical": "羊部",
+      "head_char": "羊",
+      "head_shuowen_zh": "祥也。从𦫳，象頭角足尾之形。孔子曰：“牛羊之字以形舉也。”凡羊之屬皆从羊。",
+      "han_viet": "Dương",
+      "nghia_viet": "Tượng trưng cho điềm lành. Hình vẽ mô phỏng đầu, sừng, chân và đuôi của con vật.",
+      "nhom_bo": "Bộ Dương"
+    },
+    {
+      "index": 115,
+      "volume": 4,
+      "radical": "羴部",
+      "head_char": "羴",
+      "head_shuowen_zh": "羊臭也。从三羊。凡羴之屬皆从羴。",
+      "han_viet": "Thiên",
+      "nghia_viet": "Mùi thơm đặc biệt của đàn dê hoặc cừu. Bộ này được tạo thành từ ba hình con dê xếp chồng lên nhau.",
+      "nhom_bo": "Bộ Thiên"
+    },
+    {
+      "index": 116,
+      "volume": 4,
+      "radical": "瞿部",
+      "head_char": "瞿",
+      "head_shuowen_zh": "鷹隼之視也。从隹从䀠，䀠亦聲。凡瞿之屬皆从瞿。讀若章句之句。",
+      "han_viet": "Cù",
+      "nghia_viet": "Cái nhìn sắc bén như của chim ưng hay diều hâu. Chữ này kết hợp bộ chim và bộ mắt để diễn tả sự cảnh giác.",
+      "nhom_bo": "Bộ Cù"
+    },
+    {
+      "index": 117,
+      "volume": 4,
+      "radical": "雔部",
+      "head_char": "雔",
+      "head_shuowen_zh": "雙鳥也。从二隹。凡雔之屬皆从雔。讀若醻。",
+      "han_viet": "Thù",
+      "nghia_viet": "Hai con chim đứng cạnh nhau. Bộ này biểu thị ý nghĩa về cặp đôi hoặc sự đồng hành của loài chim.",
+      "nhom_bo": "Bộ Thù"
+    },
+    {
+      "index": 118,
+      "volume": 4,
+      "radical": "雥部",
+      "head_char": "雥",
+      "head_shuowen_zh": "羣鳥也。从三隹。凡雥之屬皆从雥。",
+      "han_viet": "Tập",
+      "nghia_viet": "Đàn chim tụ tập lại với nhau. Bộ này được cấu tạo từ ba hình con chim để chỉ nhóm đông đúc.",
+      "nhom_bo": "Bộ Tập"
+    },
+    {
+      "index": 119,
+      "volume": 4,
+      "radical": "鳥部",
+      "head_char": "鳥",
+      "head_shuowen_zh": "長尾禽緫名也。象形。鳥之足似匕，从匕。凡鳥之屬皆从鳥。",
+      "han_viet": "Điểu",
+      "nghia_viet": "Là tên gọi chung cho loài chim có đuôi dài, hình tượng hóa dáng vẻ của chim với chân giống hình chiếc thìa.",
+      "nhom_bo": "Bộ Điểu"
+    },
+    {
+      "index": 120,
+      "volume": 4,
+      "radical": "烏部",
+      "head_char": "烏",
+      "head_shuowen_zh": "孝鳥也。象形。孔子曰：“烏，𥃳呼也。”取其助气，故以爲烏呼。凡烏之屬皆从烏",
+      "han_viet": "Ô",
+      "nghia_viet": "Chim đen. Hình tượng. Khổng Tử nói: 'Ô là tiếng gọi'. Lấy ý nghĩa giúp đỡ hơi thở, nên dùng làm Ô hô. Tất cả các chữ thuộc nhóm chim đen đều có bộ Ô.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 121,
+      "volume": 4,
+      "radical": "𠦒部",
+      "head_char": "𠦒",
+      "head_shuowen_zh": "箕屬。所以推棄之器也。象形。凡𠦒之屬皆从𠦒。官溥說。",
+      "han_viet": "Hoa",
+      "nghia_viet": "Thuộc loại. Dụng cụ dùng để đẩy bỏ đồ vật. Hình tượng. Mọi chữ thuộc bộ này đều mang bộ. Quan Phổ giải thích.",
+      "nhom_bo": "Loại"
+    },
+    {
+      "index": 122,
+      "volume": 4,
+      "radical": "冓部",
+      "head_char": "冓",
+      "head_shuowen_zh": "交積材也。象對交之形。凡冓之屬皆从冓。",
+      "han_viet": "Cấu",
+      "nghia_viet": "Chỉ việc giao tiếp chồng chất các thanh gỗ lại với nhau, biểu thị hình dáng hai vật đối diện và chập vào nhau.",
+      "nhom_bo": "Bộ Cấu"
+    },
+    {
+      "index": 123,
+      "volume": 4,
+      "radical": "幺部",
+      "head_char": "幺",
+      "head_shuowen_zh": "小也。象子初生之形。凡幺之屬皆从幺。",
+      "han_viet": "Yêu",
+      "nghia_viet": "Có nghĩa là nhỏ bé, tượng trưng cho hình dạng của đứa trẻ vừa mới sinh ra.",
+      "nhom_bo": "Bộ Yêu"
+    },
+    {
+      "index": 124,
+      "volume": 4,
+      "radical": "𢆶部",
+      "head_char": "𢆶",
+      "head_shuowen_zh": "微也。从二幺。凡𢆶之屬皆从𢆶。",
+      "han_viet": "U",
+      "nghia_viet": "Biểu thị sự vi tế, cấu tạo từ hai phần 'yêu' (nhỏ) ghép lại với nhau.",
+      "nhom_bo": "Bộ U"
+    },
+    {
+      "index": 125,
+      "volume": 4,
+      "radical": "叀部",
+      "head_char": "叀",
+      "head_shuowen_zh": "專小謹也。从幺省；屮，財見也；屮亦聲。凡叀之屬皆从叀。",
+      "han_viet": "Chuyên",
+      "nghia_viet": "Chuyên nhỏ cẩn thận. Gồm bộ Nhỏ lược; bộ Chồi, nghĩa là hiện ra; bộ Chồi cũng làm thanh. Tất cả các chữ thuộc nhóm chuyên đều có bộ Chuyên.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 126,
+      "volume": 4,
+      "radical": "玄部",
+      "head_char": "玄",
+      "head_shuowen_zh": "幽遠也。黑而有赤色者爲玄。象幽而入覆之也。凡玄之屬皆从玄。",
+      "han_viet": "Huyền",
+      "nghia_viet": "Sâu xa. Đen mà có màu đỏ gọi là Huyền. Hình tượng thâm sâu và che phủ. Tất cả các chữ thuộc nhóm huyền đều có bộ Huyền.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 127,
+      "volume": 4,
+      "radical": "予部",
+      "head_char": "予",
+      "head_shuowen_zh": "推予也。象相予之形。凡予之屬皆从予。",
+      "han_viet": "Dư",
+      "nghia_viet": "Chỉ hành động đẩy đưa hoặc trao tặng vật cho người khác, hình tượng hóa dáng vẻ của sự tương trợ.",
+      "nhom_bo": "Bộ Dư"
+    },
+    {
+      "index": 128,
+      "volume": 4,
+      "radical": "放部",
+      "head_char": "放",
+      "head_shuowen_zh": "逐也。从攴方聲。凡放之屬皆从放。",
+      "han_viet": "Phóng",
+      "nghia_viet": "Đuổi bỏ, thả ra. Bộ này biểu thị hành động dùng sức mạnh để đẩy hoặc giải thoát.",
+      "nhom_bo": "Bộ Phóng"
+    },
+    {
+      "index": 129,
+      "volume": 4,
+      "radical": "𠬪部",
+      "head_char": "𠬪",
+      "head_shuowen_zh": "物落；上下相付也。从爪从又。凡𠬪之屬皆从𠬪。讀若《詩》“摽有梅”。",
+      "han_viet": "Phiếu",
+      "nghia_viet": "Vật rơi xuống; sự trao đổi giữa trên và dưới. Bộ này mô tả hình ảnh bàn tay nhận lấy vật từ nơi khác.",
+      "nhom_bo": "Bộ Phiếu"
+    },
+    {
+      "index": 130,
+      "volume": 4,
+      "radical": "𣦼部",
+      "head_char": "𣦼",
+      "head_shuowen_zh": "殘穿也。从又从歺。凡𣦼之屬皆从𣦼。讀若殘。",
+      "han_viet": "Tàn",
+      "nghia_viet": "Sự hư hỏng, thủng lỗ hoặc bị tổn hại. Bộ này kết hợp hình ảnh bàn tay với phần xương gãy để chỉ sự tàn phá.",
+      "nhom_bo": "Bộ Tàn"
+    },
+    {
+      "index": 131,
+      "volume": 4,
+      "radical": "歺部",
+      "head_char": "歺",
+      "head_shuowen_zh": "𠛱骨之殘也。从半冎。凡歺之屬皆从歺。讀若櫱岸之櫱。",
+      "han_viet": "Ngạt",
+      "nghia_viet": "Phần xương còn lại sau khi thịt đã bị gọt bỏ. Bộ này biểu thị trạng thái của xương không còn da thịt bao phủ.",
+      "nhom_bo": "Bộ Ngạt"
+    },
+    {
+      "index": 132,
+      "volume": 4,
+      "radical": "死部",
+      "head_char": "死",
+      "head_shuowen_zh": "澌也，人所離也。从歺从人。凡死之屬皆从死。",
+      "han_viet": "Tử",
+      "nghia_viet": "Tan chảy, rời bỏ. Từ hàm và người.",
+      "nhom_bo": "Hành vi"
+    },
+    {
+      "index": 133,
+      "volume": 4,
+      "radical": "冎部",
+      "head_char": "冎",
+      "head_shuowen_zh": "剔人肉置其骨也。象形。頭隆骨也。凡冎之屬皆从冎。",
+      "han_viet": "Qua",
+      "nghia_viet": "Hành động gọt sạch thịt để lộ ra bộ xương. Bộ này tượng hình cho việc đầu người bị trơ lại chỉ còn xương.",
+      "nhom_bo": "Bộ Qua"
+    },
+    {
+      "index": 134,
+      "volume": 4,
+      "radical": "骨部",
+      "head_char": "骨",
+      "head_shuowen_zh": "肉之覈也。从冎有肉。凡骨之屬皆从骨。",
+      "han_viet": "Cốt",
+      "nghia_viet": "Phần lõi bên trong thịt, hình tượng có thịt bao bọc lấy xương.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 135,
+      "volume": 4,
+      "radical": "肉部",
+      "head_char": "肉",
+      "head_shuowen_zh": "胾肉。象形。凡肉之屬皆从肉。",
+      "han_viet": "Nhục",
+      "nghia_viet": "Thịt miếng lớn, hình tượng dáng vẻ của khối thịt.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 136,
+      "volume": 4,
+      "radical": "筋部",
+      "head_char": "筋",
+      "head_shuowen_zh": "肉之力也。从力从肉从竹。竹，物之多筋者。凡筋之屬皆从筋。",
+      "han_viet": "Cân",
+      "nghia_viet": "Lực lượng của cơ thể nằm trong thịt. Bộ này kết hợp chữ lực, chữ thịt và hình ảnh trúc (vật nhiều gân) để chỉ gân cốt.",
+      "nhom_bo": "Bộ Cân"
+    },
+    {
+      "index": 137,
+      "volume": 4,
+      "radical": "刀部",
+      "head_char": "刀",
+      "head_shuowen_zh": "兵也。象形。凡刀之屬皆从刀。",
+      "han_viet": "Đao",
+      "nghia_viet": "Là vũ khí sắc bén dùng để chặt chém; hình tượng con dao.",
+      "nhom_bo": "Bộ Đao"
+    },
+    {
+      "index": 138,
+      "volume": 4,
+      "radical": "刃部",
+      "head_char": "刃",
+      "head_shuowen_zh": "刀堅也。象刀有刃之形。凡刃之屬皆从刃。",
+      "han_viet": "Nhận",
+      "nghia_viet": "Phần sắc bén ở đầu lưỡi dao, hình tượng lưỡi dao có phần nhọn.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 139,
+      "volume": 4,
+      "radical": "㓞部",
+      "head_char": "㓞",
+      "head_shuowen_zh": "巧㓞也。从刀丯聲。凡㓞之屬皆从㓞。",
+      "han_viet": "Khế",
+      "nghia_viet": "Cái dao khéo léo cắt đứt.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 140,
+      "volume": 4,
+      "radical": "丯部",
+      "head_char": "丯",
+      "head_shuowen_zh": "艸蔡也。象艸生之𢿱亂也。凡丯之屬皆从丯。讀若介。",
+      "han_viet": "Giới",
+      "nghia_viet": "Loài cỏ hoang dại mọc lộn xộn.",
+      "nhom_bo": "Thực vật"
+    },
+    {
+      "index": 141,
+      "volume": 4,
+      "radical": "耒部",
+      "head_char": "耒",
+      "head_shuowen_zh": "手耕曲木也。从木推丯。古者垂作耒㭒以振民也。凡耒之屬皆从耒。",
+      "han_viet": "Lỗi",
+      "nghia_viet": "Cái cuốc cong dùng để cày ruộng.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 142,
+      "volume": 5,
+      "radical": "角部",
+      "head_char": "角",
+      "head_shuowen_zh": "獸角也。象形，角與刀、魚相似。凡角之屬皆从角。",
+      "han_viet": "Giác",
+      "nghia_viet": "Vành sừng của loài thú.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 143,
+      "volume": 5,
+      "radical": "竹部",
+      "head_char": "竹",
+      "head_shuowen_zh": "冬生艸也。象形。下垂者，箁箬也。凡竹之屬皆从竹。",
+      "han_viet": "Trúc",
+      "nghia_viet": "Loài cây mọc vào mùa đông.",
+      "nhom_bo": "Thực vật"
+    },
+    {
+      "index": 144,
+      "volume": 5,
+      "radical": "箕部",
+      "head_char": "箕",
+      "head_shuowen_zh": "簸也。从竹；𠀠，象形；下其丌也。凡箕之屬皆从箕。",
+      "han_viet": "Cơ",
+      "nghia_viet": "Cái rổ dùng để sàng gạo.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 145,
+      "volume": 5,
+      "radical": "丌部",
+      "head_char": "丌",
+      "head_shuowen_zh": "下基也。薦物之丌。象形。凡丌之屬皆从丌。讀若箕同。",
+      "han_viet": "Kỳ",
+      "nghia_viet": "Vật kê chân đặt đồ vật lên trên.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 146,
+      "volume": 5,
+      "radical": "左部",
+      "head_char": "左",
+      "head_shuowen_zh": "手相左助也。从𠂇、工。凡左之屬皆从左。",
+      "han_viet": "Tả",
+      "nghia_viet": "Sự giúp đỡ từ bên trái.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 147,
+      "volume": 5,
+      "radical": "工部",
+      "head_char": "工",
+      "head_shuowen_zh": "巧飾也。象人有規榘也。與巫同意。凡工之屬皆从工。",
+      "han_viet": "Công",
+      "nghia_viet": "Sự khéo léo trong việc chế tác.",
+      "nhom_bo": "Đặc tính"
+    },
+    {
+      "index": 148,
+      "volume": 5,
+      "radical": "㠭部",
+      "head_char": "㠭",
+      "head_shuowen_zh": "極巧視之也。从四工。凡㠭之屬皆从㠭。",
+      "han_viet": "Triển",
+      "nghia_viet": "Cực kỳ khéo léo; nhìn xem sự tinh xảo (gồm bốn chữ Công hợp lại).",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 149,
+      "volume": 5,
+      "radical": "巫部",
+      "head_char": "巫",
+      "head_shuowen_zh": "祝也。女能事無形，以舞降神者也。象人兩褎舞形。與工同意。古者巫咸初作巫。凡巫之屬皆从巫。",
+      "han_viet": "Vu",
+      "nghia_viet": "Chúc cũng vậy. Nữ có thể thờ phụng vô hình, dùng vũ đạo để hạ thần. Tượng người hai tay múa hình. Đồng ý với công. Thời xưa ban đầu làm. Tất cả bộ Nhị đều từ Nhị.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 150,
+      "volume": 5,
+      "radical": "甘部",
+      "head_char": "甘",
+      "head_shuowen_zh": "美也。从口含一。一，道也。凡甘之屬皆从甘。",
+      "han_viet": "Cam",
+      "nghia_viet": "Đẹp cũng vậy. Từ miệng chứa một. Một, đạo cũng vậy. Tất cả bộ Tam đều từ Tam.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 151,
+      "volume": 5,
+      "radical": "曰部",
+      "head_char": "曰",
+      "head_shuowen_zh": "詞也。从口乙聲。亦象口气出也。凡曰之屬皆从曰。",
+      "han_viet": "Viết",
+      "nghia_viet": "Là từ ngữ dùng để nói ra; hình ảnh hơi thở thoát ra từ miệng.",
+      "nhom_bo": "Bộ Viết"
+    },
+    {
+      "index": 152,
+      "volume": 5,
+      "radical": "乃部",
+      "head_char": "乃",
+      "head_shuowen_zh": "曳詞之難也。象气之出難。凡𠄎之屬皆从𠄎。",
+      "han_viet": "Nãi",
+      "nghia_viet": "Biểu thị sự khó khăn khi kéo dài lời nói hoặc hơi thở; tượng trưng cho khí lực thoát ra vất vả.",
+      "nhom_bo": "Bộ Nãi"
+    },
+    {
+      "index": 153,
+      "volume": 5,
+      "radical": "丂部",
+      "head_char": "丂",
+      "head_shuowen_zh": "气欲舒出。𠃑上礙於一也。丂，古文以爲亏字，又以爲巧字。凡丂之屬皆从丂。",
+      "han_viet": "Khảo",
+      "nghia_viet": "Khí muốn nhưng bị chặn lại ở trên. là văn cổ dùng làm chữ, cũng dùng làm chữ. Mọi chữ thuộc bộ này đều mang bộ.",
+      "nhom_bo": "Khí bị chặn"
+    },
+    {
+      "index": 154,
+      "volume": 5,
+      "radical": "可部",
+      "head_char": "可",
+      "head_shuowen_zh": "𦘫也。从口丂，丂亦聲。凡可之屬皆从可。",
+      "han_viet": "Khả",
+      "nghia_viet": "Biểu thị sự đồng ý hoặc khả năng thực hiện được; cấu tạo từ miệng và phần khí thoát ra.",
+      "nhom_bo": "Bộ Khả"
+    },
+    {
+      "index": 155,
+      "volume": 5,
+      "radical": "兮部",
+      "head_char": "兮",
+      "head_shuowen_zh": "語所稽也。从丂，八象气越亏也。凡兮之屬皆从兮。",
+      "han_viet": "Hề",
+      "nghia_viet": "Là âm thanh dừng lại trong lời nói; hình tượng hơi thở bị đứt gãy hoặc thiếu hụt.",
+      "nhom_bo": "Bộ Hề"
+    },
+    {
+      "index": 156,
+      "volume": 5,
+      "radical": "号部",
+      "head_char": "号",
+      "head_shuowen_zh": "痛聲也。从口在丂上。凡号之屬皆从号。",
+      "han_viet": "Hiệu",
+      "nghia_viet": "Tiếng kêu đau đớn hoặc tiếng hét lớn. Bộ này được tạo từ hình ảnh miệng (miệng) nằm trên đường cong biểu thị sự vận động của âm thanh.",
+      "nhom_bo": "Bộ Hiệu"
+    },
+    {
+      "index": 157,
+      "volume": 5,
+      "radical": "亏部",
+      "head_char": "亏",
+      "head_shuowen_zh": "於也。象气之舒亏。从丂从一。一者，其气平之也。凡亏之屬皆从亏。今變隸作于。",
+      "han_viet": "Vu",
+      "nghia_viet": "Ý chỉ sự thiếu hụt, mất mát hoặc khí thế suy giảm. Hình tượng mô tả luồng khí đang giãn nở và hao tổn, với nét ngang biểu thị việc điều hòa lại trạng thái đó.",
+      "nhom_bo": "Bộ Vu"
+    },
+    {
+      "index": 158,
+      "volume": 5,
+      "radical": "旨部",
+      "head_char": "旨",
+      "head_shuowen_zh": "美也。从甘匕聲。凡旨之屬皆从旨。",
+      "han_viet": "Chỉ",
+      "nghia_viet": "Đẹp. Gồm bộ Khổn và thanh Bì.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 159,
+      "volume": 5,
+      "radical": "喜部",
+      "head_char": "喜",
+      "head_shuowen_zh": "樂也。从壴从口。凡喜之屬皆从喜。",
+      "han_viet": "Hỷ",
+      "nghia_viet": "Vui vẻ. Gồm bộ Địch và miệng.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 160,
+      "volume": 5,
+      "radical": "壴部",
+      "head_char": "壴",
+      "head_shuowen_zh": "陳樂立而上見也。从屮从豆。凡壴之屬皆从壴。",
+      "han_viet": "Trú",
+      "nghia_viet": "Trình bày nhạc cụ đứng lên và hiện ra. Mang bộ và bộ. Mọi chữ thuộc bộ này đều mang bộ.",
+      "nhom_bo": "Đứng trình bày nhạc"
+    },
+    {
+      "index": 161,
+      "volume": 5,
+      "radical": "鼓部",
+      "head_char": "鼓",
+      "head_shuowen_zh": "郭也。春分之音，萬物郭皮甲而出，故謂之鼓。从壴，支象其手擊之也。《周禮》六鼓：靁鼓八面，靈鼓六面，路鼓四面，鼖鼓、臯鼓、晉鼓皆兩面。凡鼓之屬皆从鼓。",
+      "han_viet": "Cổ",
+      "nghia_viet": "Vỏ bọc. Âm thanh của mùa xuân phân, vạn vật lột vỏ mà ra, nên gọi là Cổ. Gồm bộ Đức và chi tượng bàn tay đánh vào.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 162,
+      "volume": 5,
+      "radical": "豈部",
+      "head_char": "豈",
+      "head_shuowen_zh": "還師振旅樂也。一曰欲也，登也。从豆，微省聲。凡豈之屬皆从豈。",
+      "han_viet": "Khởi",
+      "nghia_viet": "Quân đội trở về, chỉnh đốn quân ngũ để vui mừng. Một nghĩa là muốn, lên cao. Gồm bộ Đậu và thanh Việt lược.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 163,
+      "volume": 5,
+      "radical": "豆部",
+      "head_char": "豆",
+      "head_shuowen_zh": "古食肉器也。从口，象形。凡豆之屬皆从豆。",
+      "han_viet": "Đậu",
+      "nghia_viet": "Đồ dùng ăn thịt thời xưa. Gồm miệng, tượng hình.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 164,
+      "volume": 5,
+      "radical": "豊部",
+      "head_char": "豊",
+      "head_shuowen_zh": "行禮之器也。从豆，象形。凡豊之屬皆从豊。讀與禮同。",
+      "han_viet": "Lễ",
+      "nghia_viet": "Đồ vật dùng để thực hiện nghi lễ hành chính hoặc tôn giáo. Hình dáng mô phỏng chiếc bình cao quý đặt trên chân đế, đồng âm với chữ Lễ.",
+      "nhom_bo": "Bộ Lễ"
+    },
+    {
+      "index": 165,
+      "volume": 5,
+      "radical": "豐部",
+      "head_char": "豐",
+      "head_shuowen_zh": "豆之豐滿者也。从豆，象形。一曰《鄉飲酒》有豐侯者。凡豐之屬皆从豐。",
+      "han_viet": "Phong",
+      "nghia_viet": "Chỉ sự đầy đặn, phong phú của chiếc bình đậu. Ngoài ra còn có nghĩa là tên một vị quan hoặc chức danh trong buổi tiệc rượu ở làng.",
+      "nhom_bo": "Bộ Phong"
+    },
+    {
+      "index": 166,
+      "volume": 5,
+      "radical": "䖒部",
+      "head_char": "䖒",
+      "head_shuowen_zh": "古陶器也。从豆虍聲。凡䖒之屬皆从䖒。",
+      "han_viet": "Hư",
+      "nghia_viet": "Loại đồ gốm cổ xưa. Cấu tạo từ hình ảnh cái bình và âm thanh của chữ Hổ, dùng để chỉ các vật dụng bằng đất nung thời tiền sử.",
+      "nhom_bo": "Bộ Hư"
+    },
+    {
+      "index": 167,
+      "volume": 5,
+      "radical": "虍部",
+      "head_char": "虍",
+      "head_shuowen_zh": "虎文也。象形。凡虍之屬皆从虍。",
+      "han_viet": "Hô",
+      "nghia_viet": "Hô là văn tự tượng hình của con hổ, dùng làm bộ thủ cho các chữ thuộc nhóm này.",
+      "nhom_bo": "Bộ Hổ"
+    },
+    {
+      "index": 168,
+      "volume": 5,
+      "radical": "虎部",
+      "head_char": "虎",
+      "head_shuowen_zh": "山獸之君。从虍，虎足象人足。象形。凡虎之屬皆从虎。",
+      "han_viet": "Hổ",
+      "nghia_viet": "Vua các loài thú trên núi. Hình con hổ có chân người.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 169,
+      "volume": 5,
+      "radical": "虤部",
+      "head_char": "虤",
+      "head_shuowen_zh": "虎怒也。从二虎。凡虤之屬皆从虤。",
+      "han_viet": "Ngân",
+      "nghia_viet": "Ngân nghĩa là hổ đang giận dữ, cấu tạo từ hai bộ hổ ghép lại để biểu thị sự hung hãn.",
+      "nhom_bo": "Bộ Ngâu"
+    },
+    {
+      "index": 170,
+      "volume": 5,
+      "radical": "皿部",
+      "head_char": "皿",
+      "head_shuowen_zh": "飯食之用器也。象形。與豆同意。凡皿之屬皆从皿。讀若猛。",
+      "han_viet": "Mãnh",
+      "nghia_viet": "Mãnh là dụng cụ dùng để đựng cơm ăn, có hình dáng tượng hình và đồng nghĩa với chữ 'đậu'.",
+      "nhom_bo": "Bộ Mễ"
+    },
+    {
+      "index": 171,
+      "volume": 5,
+      "radical": "𠙴部",
+      "head_char": "𠙴",
+      "head_shuowen_zh": "𠙴盧，飯器，以柳爲之。象形。凡𠙴之屬皆从𠙴。",
+      "han_viet": "Khư",
+      "nghia_viet": "Khư là loại đồ đựng cơm làm bằng liễu, thuộc nhóm các vật dụng chứa đựng.",
+      "nhom_bo": "Bộ Khư"
+    },
+    {
+      "index": 172,
+      "volume": 5,
+      "radical": "去部",
+      "head_char": "去",
+      "head_shuowen_zh": "人相違也。从大𠙴聲。凡去之屬皆从去。",
+      "han_viet": "Khứ",
+      "nghia_viet": "Khứ nghĩa là người đi xa hoặc chia lìa nhau, cấu tạo từ bộ 'đại' và âm thanh của chữ 'khư'.",
+      "nhom_bo": "Bộ Khứ"
+    },
+    {
+      "index": 173,
+      "volume": 5,
+      "radical": "血部",
+      "head_char": "血",
+      "head_shuowen_zh": "祭所薦牲血也。从皿，一象血形。凡血之屬皆从血。",
+      "han_viet": "Huyết",
+      "nghia_viet": "Huyết là máu của vật tế lễ được dâng lên, biểu thị bằng hình dạng giọt máu trên nền bình.",
+      "nhom_bo": "Bộ Huyết"
+    },
+    {
+      "index": 174,
+      "volume": 5,
+      "radical": "丶部",
+      "head_char": "丶",
+      "head_shuowen_zh": "有所絕止，丶而識之也。凡丶之屬皆从丶。",
+      "han_viet": "Chủ",
+      "nghia_viet": "Dấu chấm là dấu hiệu cho thấy sự dừng lại hoặc kết thúc của một hành động nào đó.",
+      "nhom_bo": "Bộ Dấu chấm"
+    },
+    {
+      "index": 175,
+      "volume": 5,
+      "radical": "丹部",
+      "head_char": "丹",
+      "head_shuowen_zh": "巴越之赤石也。象采丹井，一象丹形。凡丹之屬皆从丹。",
+      "han_viet": "Đan",
+      "nghia_viet": "Đan chỉ loại đá đỏ của người Ba Việt, hình tượng hóa từ miệng giếng chứa màu son và hình dáng viên đá.",
+      "nhom_bo": "Bộ Đạn"
+    },
+    {
+      "index": 176,
+      "volume": 5,
+      "radical": "青部",
+      "head_char": "青",
+      "head_shuowen_zh": "東方色也。木生火，从生、丹。丹青之信言象然。凡青之屬皆从青。",
+      "han_viet": "Thanh",
+      "nghia_viet": "Thanh là màu sắc thuộc phương Đông, sinh ra từ sự kết hợp giữa cây xanh và màu đỏ của son.",
+      "nhom_bo": "Bộ Xanh"
+    },
+    {
+      "index": 177,
+      "volume": 5,
+      "radical": "井部",
+      "head_char": "井",
+      "head_shuowen_zh": "八家一井，象構韓形。•，𦉥之象也。古者伯益初作井。凡井之屬皆从井。",
+      "han_viet": "Tỉnh",
+      "nghia_viet": "Tỉnh mô tả hình ảnh tám nhà chung quanh một giếng nước, tượng trưng cho cấu trúc khung giếng cổ xưa.",
+      "nhom_bo": "Bộ Tỉnh"
+    },
+    {
+      "index": 178,
+      "volume": 5,
+      "radical": "皀部",
+      "head_char": "皀",
+      "head_shuowen_zh": "穀之馨香也。象嘉穀在裹中之形。匕，所以扱之。或說皀，一粒也。凡皀之屬皆从皀。又讀若香。",
+      "han_viet": "Bức",
+      "nghia_viet": "Bức là mùi thơm của hạt ngũ cốc tốt, biểu thị hình dáng hạt lúa nằm trong vỏ và dụng cụ xúc lấy.",
+      "nhom_bo": "Bộ Bức"
+    },
+    {
+      "index": 179,
+      "volume": 5,
+      "radical": "鬯部",
+      "head_char": "鬯",
+      "head_shuowen_zh": "以秬釀𩰪艸，芬芳攸服，以降神也。从𠙴，𠙴，器也；中象米；匕，所以扱之。《易》曰：“不喪匕鬯。”凡鬯之屬皆从鬯。",
+      "han_viet": "Sướng",
+      "nghia_viet": "Sướng là loại rượu cúng thần linh được nấu từ gạo nếp và cỏ thơm, dùng để mời gọi thần linh xuống.",
+      "nhom_bo": "Bộ Sướng"
+    },
+    {
+      "index": 180,
+      "volume": 5,
+      "radical": "食部",
+      "head_char": "食",
+      "head_shuowen_zh": "一米也。从皀亼聲。或說亼皀也。凡食之屬皆从食。",
+      "han_viet": "Thực",
+      "nghia_viet": "Một hạt gạo. Từ Bát và âm của tập. Hoặc nói tập là bát. Tất cả các chữ thuộc bộ Thực đều từ Thực.",
+      "nhom_bo": "Thực phẩm · Ăn uống"
+    },
+    {
+      "index": 181,
+      "volume": 5,
+      "radical": "亼部",
+      "head_char": "亼",
+      "head_shuowen_zh": "三合也。从入、一，象三合之形。凡亼之屬皆从亼。讀若集。",
+      "han_viet": "Tập",
+      "nghia_viet": "Ba hợp lại. Từ nhập và một, tượng hình ba thứ hợp lại. Tất cả các chữ thuộc bộ Tập đều từ Tập. Đọc như tập.",
+      "nhom_bo": "Hành động · Hợp nhất"
+    },
+    {
+      "index": 182,
+      "volume": 5,
+      "radical": "會部",
+      "head_char": "會",
+      "head_shuowen_zh": "合也。从亼，从曾省。曾，益也。凡會之屬皆从會。",
+      "han_viet": "Hội",
+      "nghia_viet": "Hợp lại. Từ Tập và lược bỏ phần của Tăng. Tăng là thêm. Tất cả các chữ thuộc bộ Hội đều từ Hội.",
+      "nhom_bo": "Hành động · Hợp nhất"
+    },
+    {
+      "index": 183,
+      "volume": 5,
+      "radical": "倉部",
+      "head_char": "倉",
+      "head_shuowen_zh": "榖藏也。倉黃取而藏之，故謂之倉。从食省，口象倉形。凡倉之屬皆从倉。",
+      "han_viet": "Thương",
+      "nghia_viet": "Là nơi chứa đựng lương thực. Chữ này được tạo từ hình thức giản lược của bộ 'thực' (lương thực) và hình miệng tượng trưng cho hình dáng kho thóc.",
+      "nhom_bo": "Bộ Thương"
+    },
+    {
+      "index": 184,
+      "volume": 5,
+      "radical": "入部",
+      "head_char": "入",
+      "head_shuowen_zh": "内也。象从上俱下也。凡入之屬皆从入。",
+      "han_viet": "Nhập",
+      "nghia_viet": "Bên trong. Tượng hình mọi thứ cùng đi xuống từ trên. Tất cả các chữ thuộc bộ Nhập đều từ Nhập.",
+      "nhom_bo": "Hành động · Di chuyển"
+    },
+    {
+      "index": 185,
+      "volume": 5,
+      "radical": "缶部",
+      "head_char": "缶",
+      "head_shuowen_zh": "瓦器。所以盛酒𤖅。秦人鼓之以節謌。象形。凡缶之屬皆从缶。",
+      "han_viet": "Phẫu",
+      "nghia_viet": "Là đồ vật bằng đất nung dùng để đựng rượu hoặc nấu nước sôi. Người thời Tần đánh trống vào loại bình này để điều chỉnh nhịp điệu khi hát ca.",
+      "nhom_bo": "Bộ Phẫu"
+    },
+    {
+      "index": 186,
+      "volume": 5,
+      "radical": "矢部",
+      "head_char": "矢",
+      "head_shuowen_zh": "弓弩矢也。从入，象鏑栝羽之形。古者夷牟初作矢。凡矢之屬皆从矢。",
+      "han_viet": "Thỉ",
+      "nghia_viet": "Là mũi tên dùng cho cung và nỏ. Hình chữ tượng trưng cho đầu nhọn cắm vào và phần đuôi gắn lông chim.",
+      "nhom_bo": "Bộ Thỉ"
+    },
+    {
+      "index": 187,
+      "volume": 5,
+      "radical": "高部",
+      "head_char": "高",
+      "head_shuowen_zh": "崇也。象臺觀高之形。从冂、口。與倉、舍同意。凡高之屬皆从高。",
+      "han_viet": "Cao",
+      "nghia_viet": "Vật thể có độ cao lớn như đài quan.",
+      "nhom_bo": "Không gian"
+    },
+    {
+      "index": 188,
+      "volume": 5,
+      "radical": "冂部",
+      "head_char": "冂",
+      "head_shuowen_zh": "邑外謂之郊，郊外謂之野，野外謂之林，林外謂之冂。象遠界也。凡冂之屬皆从冂。",
+      "han_viet": "Quynh",
+      "nghia_viet": "Chỉ vùng đất nằm ngoài khu rừng, bao quanh bởi ranh giới xa xăm. Chữ này tượng hình cho đường viền giới hạn của thế giới bên ngoài.",
+      "nhom_bo": "Bộ Quynh"
+    },
+    {
+      "index": 189,
+      "volume": 5,
+      "radical": "𩫖部",
+      "head_char": "𩫖",
+      "head_shuowen_zh": "度也，民所度居也。从回，象城𩫖之重，兩亭相對也。或但从囗。凡𩫖之屬皆从𩫖。",
+      "han_viet": "Quách",
+      "nghia_viet": "Chỉ hành động đo đạc hoặc nơi dân cư trú được quy định. Hình chữ thể hiện sự chồng chất của các công trình thành trì đối diện nhau.",
+      "nhom_bo": "Bộ Quách"
+    },
+    {
+      "index": 190,
+      "volume": 5,
+      "radical": "京部",
+      "head_char": "京",
+      "head_shuowen_zh": "人所爲絕高丘也。从高省，丨象高形。凡京之屬皆从京。",
+      "han_viet": "Kinh",
+      "nghia_viet": "Núi cao tuyệt đối do con người tạo ra. Bộ này rút gọn từ bộ Cao, dấu gạch dọc tượng hình dáng cao vút. Tất cả các chữ thuộc bộ Kinh đều mang bộ Kinh.",
+      "nhom_bo": "Địa lý · Không gian"
+    },
+    {
+      "index": 191,
+      "volume": 5,
+      "radical": "亯部",
+      "head_char": "亯",
+      "head_shuowen_zh": "獻也。从高省，曰象進孰物形。《孝經》曰：“祭則鬼亯之。”凡亯之屬皆从亯。",
+      "han_viet": "Hưởng",
+      "nghia_viet": "Là hành động dâng cúng hoặc tiếp nhận. Chữ này lấy hình giản lược từ bộ 'cao' và tượng trưng cho vật phẩm đã được nấu chín tiến lên.",
+      "nhom_bo": "Bộ Hưởng"
+    },
+    {
+      "index": 192,
+      "volume": 5,
+      "radical": "㫗部",
+      "head_char": "㫗",
+      "head_shuowen_zh": "厚也。从反亯。凡𣆪之屬皆从𣆪。",
+      "han_viet": "Hậu",
+      "nghia_viet": "Dày, nhiều. Bộ này biểu thị sự dày đặc hoặc tình bạn sâu sắc, cũng như cách đối xử hào phóng và rộng lượng.",
+      "nhom_bo": "Hậu"
+    },
+    {
+      "index": 193,
+      "volume": 5,
+      "radical": "畗部",
+      "head_char": "畗",
+      "head_shuowen_zh": "滿也。从高省，象高厚之形。凡畗之屬皆从畗。讀若伏。",
+      "han_viet": "Phúc",
+      "nghia_viet": "Đầy đủ, trọn vẹn. Hình tượng thể hiện sự cao lớn và bề dày, mang ý nghĩa của sự viên mãn.",
+      "nhom_bo": "Phúc"
+    },
+    {
+      "index": 194,
+      "volume": 5,
+      "radical": "㐭部",
+      "head_char": "㐭",
+      "head_shuowen_zh": "穀所振入。宗廟粢盛，倉黃㐭而取之，故謂之㐭。从入，回象屋形，中有戶牖。凡㐭之屬皆从㐭。",
+      "han_viet": "Lẫm",
+      "nghia_viet": "Lẫm là nơi chứa đựng hạt thóc lúa được gặt về để cúng tế trong đình đám hoặc dự trữ. Bộ này tượng trưng cho kho thóc có cửa sổ và cửa ra vào.",
+      "nhom_bo": "Lẫm"
+    },
+    {
+      "index": 195,
+      "volume": 5,
+      "radical": "嗇部",
+      "head_char": "嗇",
+      "head_shuowen_zh": "愛瀒也。从來从㐭。來者，㐭而藏之。故田夫謂之嗇夫。凡嗇之屬皆从嗇。",
+      "han_viet": "Sắc",
+      "nghia_viet": "Yêu quý, tiết kiệm, cẩn trọng. Bộ này kết hợp ý nghĩa của sự thu lượm và cất giữ, thường dùng để chỉ người quản lý ruộng đồng hoặc tính cách keo kiệt.",
+      "nhom_bo": "Sắc"
+    },
+    {
+      "index": 196,
+      "volume": 5,
+      "radical": "來部",
+      "head_char": "來",
+      "head_shuowen_zh": "周所受瑞麥來麰。一來二縫，象芒朿之形。天所來也，故爲行來之來。《詩》曰：“詒我來麰。”凡來之屬皆从來。",
+      "han_viet": "Lai",
+      "nghia_viet": "Lúa mạch được trời ban tặng. Một cái một khe, tượng hình của cây lúa. Do trời ban xuống nên gọi là 'lai' trong hành động đi lại. Kinh Thi nói: 'Gửi tôi lúa mạch'. Tất cả các chữ thuộc bộ Lai đều mang bộ Lai.",
+      "nhom_bo": "Nông nghiệp · Thực phẩm"
+    },
+    {
+      "index": 197,
+      "volume": 5,
+      "radical": "麥部",
+      "head_char": "麥",
+      "head_shuowen_zh": "芒穀，秋穜厚薶，故謂之麥。麥，金也。金王而生，火王而死。从來，有穗者；从夊。凡麥之屬皆从麥。",
+      "han_viet": "Mạch",
+      "nghia_viet": "Lúa mì có, gieo vào mùa thu và chôn sâu nên gọi là Mạch. Mạch thuộc kim hành. Kim vượng thì sinh, hỏa vượng thì chết. Bộ này gồm bộ Lai (có bông) và bộ Tả. Tất cả các chữ thuộc bộ Mạch đều mang bộ Mạch.",
+      "nhom_bo": "Nông nghiệp · Thực phẩm"
+    },
+    {
+      "index": 198,
+      "volume": 5,
+      "radical": "夊部",
+      "head_char": "夊",
+      "head_shuowen_zh": "行遲曳夊夊，象人兩脛有所躧也。凡夊之屬皆从夊。",
+      "han_viet": "Tuy",
+      "nghia_viet": "Chậm chạp, đi bộ nặng nề. Hình ảnh mô tả con người bước đi chậm rãi với chân bị vướng víu hoặc kéo lê.",
+      "nhom_bo": "Tuy"
+    },
+    {
+      "index": 199,
+      "volume": 5,
+      "radical": "舛部",
+      "head_char": "舛",
+      "head_shuowen_zh": "對臥也。从夊𡕒相背。凡舛之屬皆从舛。",
+      "han_viet": "Suyễn",
+      "nghia_viet": "Đối diện, nằm ngửa ngược nhau. Bộ này biểu thị sự đối lập, sai lệch hoặc các bộ phận cơ thể quay lưng vào nhau.",
+      "nhom_bo": "Suyễn"
+    },
+    {
+      "index": 200,
+      "volume": 5,
+      "radical": "舜部",
+      "head_char": "舜",
+      "head_shuowen_zh": "艸也。楚謂之葍，秦謂之藑。蔓地連華。象形。从舛，舛亦聲。凡䑞之屬皆从䑞。今隸變作舜。",
+      "han_viet": "Thuấn",
+      "nghia_viet": "Cỏ cũng vậy. Người nước Sở gọi là phi, người nước Tần gọi là dương. Lan tràn trên đất, hoa nở nối tiếp nhau.",
+      "nhom_bo": "Bộ Cỏ"
+    },
+    {
+      "index": 201,
+      "volume": 5,
+      "radical": "韋部",
+      "head_char": "韋",
+      "head_shuowen_zh": "相背也。从舛囗聲。獸皮之韋，可以束枉戾相韋背，故借以爲皮韋。凡韋之屬皆从韋。",
+      "han_viet": "Vi",
+      "nghia_viet": "Quay lưng lại. Từ Thuyên và khẩu làm thanh. Da thú Vi có thể dùng để buộc cong vẹo quay lưng, nên mượn làm da Vi. Tất cả các bộ thuộc Vi đều từ Vi.",
+      "nhom_bo": "Vật liệu · Bộ thủ"
+    },
+    {
+      "index": 202,
+      "volume": 5,
+      "radical": "弟部",
+      "head_char": "弟",
+      "head_shuowen_zh": "韋束之次弟也。从古字之象。凡弟之屬皆从弟。",
+      "han_viet": "Đệ",
+      "nghia_viet": "Thứ tự khi buộc bằng dây Vi. Từ chữ cổ tượng hình. Tất cả các bộ thuộc Đệ đều từ Đệ.",
+      "nhom_bo": "Thứ tự · Bộ thủ"
+    },
+    {
+      "index": 203,
+      "volume": 5,
+      "radical": "夂部",
+      "head_char": "夂",
+      "head_shuowen_zh": "从後至也。象人兩脛後有致之者。凡夂之屬皆从夂。讀若黹。",
+      "han_viet": "Trĩ",
+      "nghia_viet": "Từ sau đến trước. Tượng hình con người hai chân đi về phía sau.",
+      "nhom_bo": "Bộ Đi"
+    },
+    {
+      "index": 204,
+      "volume": 5,
+      "radical": "久部",
+      "head_char": "久",
+      "head_shuowen_zh": "以後灸之，象人兩脛後有距也。《周禮》曰：“久諸牆以觀其橈。”凡久之屬皆从久。",
+      "han_viet": "Cửu",
+      "nghia_viet": "Sau khi châm cứu, tượng người hai đầu gối phía sau có điểm tựa. Kinh Lễ Chu nói: 'Dùng Cửu dựa vào tường để quan sát độ cong của nó'. Tất cả các bộ thuộc Cửu đều từ Cửu.",
+      "nhom_bo": "Thời gian · Bộ thủ"
+    },
+    {
+      "index": 205,
+      "volume": 5,
+      "radical": "桀部",
+      "head_char": "桀",
+      "head_shuowen_zh": "磔也。从舛在木上也。凡桀之屬皆从桀。",
+      "han_viet": "Kiệt",
+      "nghia_viet": "Cắt thịt làm nhiều mảnh. Từ chân ở trên cây.",
+      "nhom_bo": "Bộ Kiệt"
+    },
+    {
+      "index": 206,
+      "volume": 6,
+      "radical": "木部",
+      "head_char": "木",
+      "head_shuowen_zh": "冒也。冒地而生。東方之行。从屮，下象其根。凡木之屬皆从木。",
+      "han_viet": "Mộc",
+      "nghia_viet": "Bao phủ. Nổi lên từ mặt đất. Hành động của phương Đông. Từ Nhị, dưới tượng rễ cây. Tất cả các bộ thuộc Mộc đều từ Mộc.",
+      "nhom_bo": "Thực vật · Bộ thủ"
+    },
+    {
+      "index": 207,
+      "volume": 6,
+      "radical": "東部",
+      "head_char": "東",
+      "head_shuowen_zh": "動也。从木。官溥說：从日在木中。凡東之屬皆从東。",
+      "han_viet": "Đông",
+      "nghia_viet": "Chuyển động. Từ Mộc. Quan Phổ nói: từ Nhật ở giữa Mộc. Tất cả các bộ thuộc Đông đều từ Đông.",
+      "nhom_bo": "Phương vị · Bộ thủ"
+    },
+    {
+      "index": 208,
+      "volume": 6,
+      "radical": "林部",
+      "head_char": "林",
+      "head_shuowen_zh": "平土有叢木曰林。从二木。凡林之屬皆从林。",
+      "han_viet": "Lâm",
+      "nghia_viet": "Nơi đất bằng có nhiều cây cối gọi là rừng. Gồm hai chữ mộc. Mọi thứ thuộc nhóm Lâm đều viết từ Lâm.",
+      "nhom_bo": "Thực vật · Cây cối"
+    },
+    {
+      "index": 209,
+      "volume": 6,
+      "radical": "才部",
+      "head_char": "才",
+      "head_shuowen_zh": "艸木之初也。从丨上貫一，將生枝葉。一，地也。凡才之屬皆从才。",
+      "han_viet": "Tài",
+      "nghia_viet": "Đầu tiên của cỏ và cây. Gồm một nét dọc xuyên qua một nét ngang, biểu thị sự nảy mầm cành lá. Một nét ngang là mặt đất. Mọi thứ thuộc nhóm Tài đều viết từ Tài.",
+      "nhom_bo": "Thực vật · Cây cối"
+    },
+    {
+      "index": 210,
+      "volume": 6,
+      "radical": "叒部",
+      "head_char": "叒",
+      "head_shuowen_zh": "日初出東方湯谷，所登榑桑，叒木也。象形。凡叒之屬皆从叒。",
+      "han_viet": "Nhược",
+      "nghia_viet": "Mặt trời vừa ló dạng ở phương đông, vùng sông Dương Cốc, cây Phù Sang nơi nó mọc lên. Hình tượng. Mọi thứ thuộc nhóm Nhược đều viết từ Nhược.",
+      "nhom_bo": "Thực vật · Cây cối"
+    },
+    {
+      "index": 211,
+      "volume": 6,
+      "radical": "之部",
+      "head_char": "之",
+      "head_shuowen_zh": "出也。象艸過屮，枝莖益大，有所之。一者，地也。凡之之屬皆从之。",
+      "han_viet": "Chi",
+      "nghia_viet": "Ra đi. Hình tượng cỏ vượt qua mầm non, cành lá thêm lớn, có hướng đi. Một nét là mặt đất. Mọi thứ thuộc nhóm Chi đều viết từ Chi.",
+      "nhom_bo": "Chuyển động · Hướng"
+    },
+    {
+      "index": 212,
+      "volume": 6,
+      "radical": "帀部",
+      "head_char": "帀",
+      "head_shuowen_zh": "周也。从反之而帀也。凡帀之屬皆从帀。周盛說。",
+      "han_viet": "Táp",
+      "nghia_viet": "Vòng quanh. Từ ngược lại mà thành vòng tròn.",
+      "nhom_bo": "Bộ Táp"
+    },
+    {
+      "index": 213,
+      "volume": 6,
+      "radical": "出部",
+      "head_char": "出",
+      "head_shuowen_zh": "進也。象艸木益滋，上出達也。凡出之屬皆从出。",
+      "han_viet": "Xuất",
+      "nghia_viet": "Tiến lên. Hình tượng cỏ cây thêm tươi tốt, vươn lên đạt tới. Mọi thứ thuộc nhóm Xuất đều viết từ Xuất.",
+      "nhom_bo": "Chuyển động · Hướng"
+    },
+    {
+      "index": 214,
+      "volume": 6,
+      "radical": "𣎵部",
+      "head_char": "𣎵",
+      "head_shuowen_zh": "艸木盛𣎵𣎵然。象形，八聲。凡𣎵之屬皆从𣎵。讀若輩。",
+      "han_viet": "Bội",
+      "nghia_viet": "Cỏ cây tươi tốt. Hình tượng, âm thanh là 'bội'. Tất cả các bộ thuộc về bộ này đều mang bộ này. Đọc giống như chữ 'bội' (người).",
+      "nhom_bo": "Bộ Cỏ cây tươi tốt"
+    },
+    {
+      "index": 215,
+      "volume": 6,
+      "radical": "生部",
+      "head_char": "生",
+      "head_shuowen_zh": "進也。象艸木生出土上。凡生之屬皆从生。",
+      "han_viet": "Sinh",
+      "nghia_viet": "Tiến lên. Hình tượng cỏ cây mọc lên trên mặt đất. Mọi thứ thuộc nhóm Sinh đều viết từ Sinh.",
+      "nhom_bo": "Chuyển động · Sự sống"
+    },
+    {
+      "index": 216,
+      "volume": 6,
+      "radical": "乇部",
+      "head_char": "乇",
+      "head_shuowen_zh": "艸葉也。从垂穗，上貫一，下有根。象形。凡乇之屬皆从乇。",
+      "han_viet": "Thác",
+      "nghia_viet": "Lá cỏ. Hình tượng: từ hạt lúa trĩu nặng, trên xuyên qua một đường, dưới có rễ.",
+      "nhom_bo": "Bộ Lá lúa trĩu"
+    },
+    {
+      "index": 217,
+      "volume": 6,
+      "radical": "𠂹部",
+      "head_char": "𠂹",
+      "head_shuowen_zh": "艸木華葉𠂹。象形。凡𠂹之屬皆从𠂹。",
+      "han_viet": "Thùy",
+      "nghia_viet": "Hoa lá của cây cỏ và gỗ.",
+      "nhom_bo": "Bộ Thùy"
+    },
+    {
+      "index": 218,
+      "volume": 6,
+      "radical": "𠌶部",
+      "head_char": "𠌶",
+      "head_shuowen_zh": "艸木華也。从𠂹亏聲。凡𠌶之屬皆从𠌶。",
+      "han_viet": "Hoa",
+      "nghia_viet": "Hoa, đơm hoa. Bộ này gồm các chữ có nghĩa là hoa.",
+      "nhom_bo": "Thực vật · Hoa"
+    },
+    {
+      "index": 219,
+      "volume": 6,
+      "radical": "華部",
+      "head_char": "華",
+      "head_shuowen_zh": "榮也。从艸从𠌶。凡華之屬皆从華。",
+      "han_viet": "Hoa",
+      "nghia_viet": "Đơm hoa, nở hoa. Bộ này gồm các chữ có nghĩa là hoa.",
+      "nhom_bo": "Thực vật · Hoa"
+    },
+    {
+      "index": 220,
+      "volume": 6,
+      "radical": "𥝌部",
+      "head_char": "𥝌",
+      "head_shuowen_zh": "木之曲頭止不能上也。凡𥝌之屬皆从𥝌。",
+      "han_viet": "Kê",
+      "nghia_viet": "Đầu cành cong quắp khiến chim không thể đậu lên được.",
+      "nhom_bo": "Bộ Kê"
+    },
+    {
+      "index": 221,
+      "volume": 6,
+      "radical": "稽部",
+      "head_char": "稽",
+      "head_shuowen_zh": "畱止也。从𥝌从尤，旨聲。凡稽之屬皆从稽。",
+      "han_viet": "Kê",
+      "nghia_viet": "Dừng lại; từ ghép chỉ hành động kiểm tra hoặc trì hoãn.",
+      "nhom_bo": "Bộ Kê"
+    },
+    {
+      "index": 222,
+      "volume": 6,
+      "radical": "巢部",
+      "head_char": "巢",
+      "head_shuowen_zh": "鳥在木上曰巢，在穴曰窠。从木，象形。凡巢之屬皆从巢。",
+      "han_viet": "Sào",
+      "nghia_viet": "Chim đậu trên cành cây gọi là tổ chim, còn chim ở trong hang thì gọi là tổ sâu.",
+      "nhom_bo": "Bộ Sào"
+    },
+    {
+      "index": 223,
+      "volume": 6,
+      "radical": "桼部",
+      "head_char": "桼",
+      "head_shuowen_zh": "木汁。可以䰍物。象形。桼如水滴而下。凡桼之屬皆从桼。",
+      "han_viet": "Tất",
+      "nghia_viet": "Dầu nhựa của cây; dùng để quét lên đồ vật. Hình dáng giống giọt nước nhỏ xuống.",
+      "nhom_bo": "Bộ Tất"
+    },
+    {
+      "index": 224,
+      "volume": 6,
+      "radical": "束部",
+      "head_char": "束",
+      "head_shuowen_zh": "縛也。从囗、木。凡束之屬皆从束。",
+      "han_viet": "Thúc",
+      "nghia_viet": "Gói lại hoặc trói buộc; từ ghép chỉ hành động kiểm soát và kiềm chế.",
+      "nhom_bo": "Bộ Thúc"
+    },
+    {
+      "index": 225,
+      "volume": 6,
+      "radical": "㯻部",
+      "head_char": "㯻",
+      "head_shuowen_zh": "橐也。从束圂聲。凡㯻之屬皆从㯻。",
+      "han_viet": "Hỗn",
+      "nghia_viet": "Loài túi da lớn dùng để chứa khí hoặc vật thể.",
+      "nhom_bo": "Bộ Hỗn"
+    },
+    {
+      "index": 226,
+      "volume": 6,
+      "radical": "囗部",
+      "head_char": "囗",
+      "head_shuowen_zh": "回也。象回帀之形。凡囗之屬皆从囗。",
+      "han_viet": "Vi",
+      "nghia_viet": "Quay trở lại, vòng tròn. Bộ này gồm các chữ có nghĩa là quay.",
+      "nhom_bo": "Hình học · Vòng"
+    },
+    {
+      "index": 227,
+      "volume": 6,
+      "radical": "員部",
+      "head_char": "員",
+      "head_shuowen_zh": "物數也。从貝囗聲。凡員之屬皆从員。",
+      "han_viet": "Viên",
+      "nghia_viet": "Số lượng của các sự vật; thành viên trong một nhóm.",
+      "nhom_bo": "Bộ Viên"
+    },
+    {
+      "index": 228,
+      "volume": 6,
+      "radical": "貝部",
+      "head_char": "貝",
+      "head_shuowen_zh": "海介蟲也。居陸名猋，在水名蜬。象形。古者貨貝而寶龜，周而有泉，至秦廢貝行錢。凡貝之屬皆从貝。",
+      "han_viet": "Bối",
+      "nghia_viet": "Loài động vật có vỏ sống dưới biển; tiền tệ thời cổ đại.",
+      "nhom_bo": "Bộ Bối"
+    },
+    {
+      "index": 229,
+      "volume": 6,
+      "radical": "邑部",
+      "head_char": "邑",
+      "head_shuowen_zh": "國也。从囗；先王之制，尊卑有大小，从卪。凡邑之屬皆从邑。",
+      "han_viet": "Ấp",
+      "nghia_viet": "Quốc gia; thành trì; khu vực dân cư của người xưa.",
+      "nhom_bo": "Bộ Ấp"
+    },
+    {
+      "index": 230,
+      "volume": 6,
+      "radical": "𨛜部",
+      "head_char": "𨛜",
+      "head_shuowen_zh": "鄰道也。从邑从𨙨。凡𨛜之屬皆从𨛜。闕。今隷變作𨙵。",
+      "han_viet": "Hạng",
+      "nghia_viet": "Đường đi giữa các làng xóm; con đường liên kết.",
+      "nhom_bo": "Bộ Hạng"
+    },
+    {
+      "index": 231,
+      "volume": 7,
+      "radical": "日部",
+      "head_char": "日",
+      "head_shuowen_zh": "實也。太陽之精不虧。从囗一。象形。凡日之屬皆从日。",
+      "han_viet": "Nhật",
+      "nghia_viet": "Mặt trời, tinh hoa của dương quang không bị suy giảm",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 232,
+      "volume": 7,
+      "radical": "旦部",
+      "head_char": "旦",
+      "head_shuowen_zh": "明也。从日見一上。一，地也。凡旦之屬皆从旦。",
+      "han_viet": "Đán",
+      "nghia_viet": "Sáng, lúc mặt trời vừa mọc lên khỏi mặt đất",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 233,
+      "volume": 7,
+      "radical": "倝部",
+      "head_char": "倝",
+      "head_shuowen_zh": "日始出，光倝倝也。从旦㫃聲。凡倝之屬皆从倝。",
+      "han_viet": "Cán",
+      "nghia_viet": "Ánh sáng của mặt trời vừa mới ló dạng trên chân trời.",
+      "nhom_bo": "Bộ Cán"
+    },
+    {
+      "index": 234,
+      "volume": 7,
+      "radical": "㫃部",
+      "head_char": "㫃",
+      "head_shuowen_zh": "旌旗之游，㫃蹇之皃。从屮，曲而下，垂㫃相出入也。讀若偃。古人名㫃，字子游。凡㫃人之屬皆从㫃。",
+      "han_viet": "Yển",
+      "nghia_viet": "Là dải lụa dài phất phới trên cờ hoặc biểu tượng của sự uy nghi; cũng chỉ dáng vẻ cong vút, uyển chuyển.",
+      "nhom_bo": "Bộ Yển"
+    },
+    {
+      "index": 235,
+      "volume": 7,
+      "radical": "冥部",
+      "head_char": "冥",
+      "head_shuowen_zh": "幽也。从日从六，冖聲。日數十。十六日而月始虧幽也。凡冥之屬皆从冥。",
+      "han_viet": "Minh",
+      "nghia_viet": "Tối, bóng tối khi mặt trời lặn và mặt trăng bắt đầu khuyết",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 236,
+      "volume": 7,
+      "radical": "晶部",
+      "head_char": "晶",
+      "head_shuowen_zh": "精光也。从三日。凡晶之屬皆从晶。",
+      "han_viet": "Tinh",
+      "nghia_viet": "Ánh sáng lấp lánh của ba mặt trời",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 237,
+      "volume": 7,
+      "radical": "月部",
+      "head_char": "月",
+      "head_shuowen_zh": "闕也。大陰之精。象形。凡月之屬皆从月。",
+      "han_viet": "Nguyệt",
+      "nghia_viet": "Mặt trăng, tinh hoa của âm khí",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 238,
+      "volume": 7,
+      "radical": "有部",
+      "head_char": "有",
+      "head_shuowen_zh": "不宜有也。《春秋傳》曰：“日月有食之。”从月又聲。凡有之屬皆从有。",
+      "han_viet": "Hữu",
+      "nghia_viet": "Không nên có vậy. Sách Xuân Thu Truyện nói: 'Mặt trời mặt trăng bị ăn mất.' Từ chữ Nguyệt và thanh Âm. Tất cả các bộ Hữu đều từ Hữu.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 239,
+      "volume": 7,
+      "radical": "朙部",
+      "head_char": "朙",
+      "head_shuowen_zh": "照也。从月从囧。凡朙之屬皆从朙。",
+      "han_viet": "Minh",
+      "nghia_viet": "Chiếu sáng. Từ chữ Nguyệt và chữ Khổng. Tất cả các bộ Minh đều từ Minh.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 240,
+      "volume": 7,
+      "radical": "囧部",
+      "head_char": "囧",
+      "head_shuowen_zh": "窻牖麗廔闓明。象形。凡囧之屬皆从囧。讀若獷。賈侍中說：讀與明同。",
+      "han_viet": "Quýnh",
+      "nghia_viet": "Chỉ cửa sổ sáng sủa, thông thoáng ánh sáng; hình ảnh tượng trưng cho sự mở rộng và rõ ràng.",
+      "nhom_bo": "Bộ Quýnh"
+    },
+    {
+      "index": 241,
+      "volume": 7,
+      "radical": "夕部",
+      "head_char": "夕",
+      "head_shuowen_zh": "莫也。从月半見。凡夕之屬皆从夕。",
+      "han_viet": "Tịch",
+      "nghia_viet": "Mặt trời lặn. Từ chữ Nguyệt nửa hiện ra. Tất cả các bộ Tịch đều từ Tịch.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 242,
+      "volume": 7,
+      "radical": "多部",
+      "head_char": "多",
+      "head_shuowen_zh": "重也。从重夕。夕者，相繹也，故爲多。重夕爲多，重日爲曡。凡多之屬皆从多。",
+      "han_viet": "Đa",
+      "nghia_viet": "Nặng. Từ hai chữ Tịch. Chữ Tịch nghĩa là nhau nối tiếp nhau, nên gọi là Đa. Hai chữ Tịch chồng lên nhau thành Đa, hai chữ Nhật chồng lên nhau thành Át. Tất cả các bộ Đa đều từ Đa.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 243,
+      "volume": 7,
+      "radical": "毌部",
+      "head_char": "毌",
+      "head_shuowen_zh": "穿物持之也。从一橫貫，象寶貨之形。凡毌之屬皆从毌。讀若冠。",
+      "han_viet": "Quán",
+      "nghia_viet": "Động tác xuyên qua vật thể để giữ chặt hoặc liên kết; cũng chỉ hình dáng của những món đồ quý giá được xuyên suốt.",
+      "nhom_bo": "Bộ Quán"
+    },
+    {
+      "index": 244,
+      "volume": 7,
+      "radical": "𢎘部",
+      "head_char": "𢎘",
+      "head_shuowen_zh": "嘾也。艸木之華未發圅然。象形。凡𢎘之屬皆从𢎘。讀若含。",
+      "han_viet": "Hàm",
+      "nghia_viet": "Hoa của cây cỏ chưa nở, hình dáng tròn trịa. Hình tượng. Tất cả các bộ Hàm đều từ Hàm. Đọc như chữ Hàm.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 245,
+      "volume": 7,
+      "radical": "𣐺部",
+      "head_char": "𣐺",
+      "head_shuowen_zh": "木垂華實。从木、𢎘，𢎘亦聲。凡𣐺之屬皆从𣐺。",
+      "han_viet": "Thụy",
+      "nghia_viet": "Mô tả cành cây trĩu quả với hoa và trái rủ xuống thấp; biểu thị sự sung túc của mùa màng.",
+      "nhom_bo": "Bộ Thụy"
+    },
+    {
+      "index": 246,
+      "volume": 7,
+      "radical": "𠧪部",
+      "head_char": "𠧪",
+      "head_shuowen_zh": "艸木實垂𠧪𠧪然。象形。凡𠧪之屬皆从𠧪。讀若調。",
+      "han_viet": "Lục",
+      "nghia_viet": "Chỉ trạng thái quả thực treo lủng lẳng trên cây cỏ; hình ảnh tượng trưng cho sự nặng trĩu của hạt giống.",
+      "nhom_bo": "Bộ Lục"
+    },
+    {
+      "index": 247,
+      "volume": 7,
+      "radical": "齊部",
+      "head_char": "齊",
+      "head_shuowen_zh": "禾麥吐穗上平也。象形。凡亝之屬皆从亝。",
+      "han_viet": "Tề",
+      "nghia_viet": "Lúa mạch trổ bông ở trên cùng phẳng phiu. Hình tượng. Tất cả các bộ Tề đều từ Tề.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 248,
+      "volume": 7,
+      "radical": "朿部",
+      "head_char": "朿",
+      "head_shuowen_zh": "木芒也。象形。凡朿之屬皆从朿。讀若刺。",
+      "han_viet": "Thứ",
+      "nghia_viet": "Lá cây có gai nhọn hoặc cành cây sắc bén dùng để đâm xuyên; mang ý nghĩa cảnh báo sự nguy hiểm.",
+      "nhom_bo": "Bộ Thứ"
+    },
+    {
+      "index": 249,
+      "volume": 7,
+      "radical": "片部",
+      "head_char": "片",
+      "head_shuowen_zh": "判木也。从半木。凡片之屬皆从片。",
+      "han_viet": "Phiến",
+      "nghia_viet": "Mặt cắt của cây gỗ. Gồm nửa cây gỗ. Tất cả các chữ thuộc bộ Phiến đều có Phiến làm thành phần.",
+      "nhom_bo": "Thực vật"
+    },
+    {
+      "index": 250,
+      "volume": 7,
+      "radical": "鼎部",
+      "head_char": "鼎",
+      "head_shuowen_zh": "三足兩耳，和五味之寶器也。昔禹收九牧之金，鑄鼎荊山之下，入山林川澤，螭魅蝄蜽，莫能逢之，以協承天休。《易》卦：巽木於下者爲鼎，象析木以炊也。籒文以鼎爲貞字。凡鼎之屬皆从鼎。",
+      "han_viet": "Đỉnh",
+      "nghia_viet": "Đồ dùng quý giá ba chân hai tai để nấu chín năm vị. Trước đây vua Thuấn thu vàng từ chín châu, đúc đỉnh dưới núi Kinh Sơn, vào rừng sâu sông suối, các yêu quái không thể gặp phải, nhờ đó phù hợp với phước lành của trời. Quẻ Dịch: gỗ ở dưới là Đỉnh, tượng trưng cho việc tách gỗ để nấu ăn. Chữ cổ dùng hình Đỉnh làm chữ Trinh. Tất cả các chữ thuộc bộ Đỉnh đều có Đỉnh làm thành phần.",
+      "nhom_bo": "Đồ vật"
+    },
+    {
+      "index": 251,
+      "volume": 7,
+      "radical": "克部",
+      "head_char": "克",
+      "head_shuowen_zh": "肩也。象屋下刻木之形。凡克之屬皆从克。",
+      "han_viet": "Khắc",
+      "nghia_viet": "Vai. Hình tượng dưới nhà khắc gỗ. Tất cả các chữ thuộc bộ Khắc đều có Khắc làm thành phần.",
+      "nhom_bo": "Động tác"
+    },
+    {
+      "index": 252,
+      "volume": 7,
+      "radical": "彔部",
+      "head_char": "彔",
+      "head_shuowen_zh": "刻木彔彔也。象形。凡彔之屬皆从彔。",
+      "han_viet": "Lục",
+      "nghia_viet": "Khắc gỗ lục lục. Hình tượng. Tất cả các chữ thuộc bộ Lục đều có Lục làm thành phần.",
+      "nhom_bo": "Động tác"
+    },
+    {
+      "index": 253,
+      "volume": 7,
+      "radical": "禾部",
+      "head_char": "禾",
+      "head_shuowen_zh": "嘉穀也。二月始生，八月而孰，得時之中，故謂之禾。禾，木也。木王而生，金王而死。从木，从𠂹省。𠂹象其穗。凡禾之屬皆从禾。",
+      "han_viet": "Hòa",
+      "nghia_viet": "Lúa là loài cây lương thực tốt đẹp, sinh ra vào tháng hai và chín vào tháng tám, đúng thời vụ nên gọi là lúa. Bộ này tượng hình hạt lúa trên cây.",
+      "nhom_bo": "Bộ Lúa"
+    },
+    {
+      "index": 254,
+      "volume": 7,
+      "radical": "秝部",
+      "head_char": "秝",
+      "head_shuowen_zh": "稀疏適也。从二禾。凡秝之屬皆从秝。讀若歷。",
+      "han_viet": "Lịch",
+      "nghia_viet": "Lịch có nghĩa là thưa thớt vừa phải, được tạo thành từ hai bộ Lúa xếp cạnh nhau để biểu thị sự thưa thớt.",
+      "nhom_bo": "Bộ Thưa"
+    },
+    {
+      "index": 255,
+      "volume": 7,
+      "radical": "黍部",
+      "head_char": "黍",
+      "head_shuowen_zh": "禾屬而黏者也。以大暑而穜，故謂之黍。从禾，雨省聲。孔子曰：“黍可爲酒，禾入水也。”凡黍之屬皆从黍。",
+      "han_viet": "Thử",
+      "nghia_viet": "Thử là loại lúa thuộc họ lúa nhưng có chất dính. Tên gọi này xuất phát vì nó được gieo vào lúc trời nóng lớn (thời điểm mưa nhiều).",
+      "nhom_bo": "Bộ Lúa Nếp"
+    },
+    {
+      "index": 256,
+      "volume": 7,
+      "radical": "香部",
+      "head_char": "香",
+      "head_shuowen_zh": "芳也。从黍从甘。《春秋傳》曰：“黍稷馨香。”凡香之屬皆从香。",
+      "han_viet": "Hương",
+      "nghia_viet": "Thơm. Gồm chữ thổ và chữ ngọt. Xuân Thu Truyện nói: 'Thổ cốc tỏa hương thơm'. Tất cả các chữ thuộc bộ Hương đều có Hương làm thành phần.",
+      "nhom_bo": "Cảm giác"
+    },
+    {
+      "index": 257,
+      "volume": 7,
+      "radical": "米部",
+      "head_char": "米",
+      "head_shuowen_zh": "粟實也。象禾實之形。凡米之屬皆从米。",
+      "han_viet": "Mễ",
+      "nghia_viet": "Hạt lúa. Hình tượng hạt lúa. Tất cả các chữ thuộc bộ Gạo đều có Gạo làm thành phần.",
+      "nhom_bo": "Thực vật"
+    },
+    {
+      "index": 258,
+      "volume": 7,
+      "radical": "毇部",
+      "head_char": "毇",
+      "head_shuowen_zh": "米一斛舂爲八斗也。从䊆从殳。凡毇之屬皆从毇。",
+      "han_viet": "Hủy",
+      "nghia_viet": "Hủy nghĩa là một hộc gạo xay thành tám đấu, mô tả quy trình xay xát lúa gạo.",
+      "nhom_bo": "Bộ Xay Gạo"
+    },
+    {
+      "index": 259,
+      "volume": 7,
+      "radical": "臼部",
+      "head_char": "臼",
+      "head_shuowen_zh": "舂也。古者掘地爲臼，其後穿木石。象形。中，米也。凡臼之屬皆从臼。",
+      "han_viet": "Cữu",
+      "nghia_viet": "Xay lúa. Người xưa đào đất làm cối xay, sau đó đục gỗ hoặc đá. Hình tượng chữ cái. Giữa là hạt gạo. Tất cả các chữ thuộc bộ Cữu đều mang bộ Cữu.",
+      "nhom_bo": "Lúa · Công cụ"
+    },
+    {
+      "index": 260,
+      "volume": 7,
+      "radical": "凶部",
+      "head_char": "凶",
+      "head_shuowen_zh": "惡也。象地穿交陷其中也。凡凶之屬皆从凶。",
+      "han_viet": "Hung",
+      "nghia_viet": "Xấu. Hình tượng mặt đất bị xuyên thủng tạo thành hố sâu. Tất cả các chữ thuộc bộ Hung đều mang bộ Hung.",
+      "nhom_bo": "Cảm xúc · Tệ nạn"
+    },
+    {
+      "index": 261,
+      "volume": 7,
+      "radical": "朩部",
+      "head_char": "朩",
+      "head_shuowen_zh": "分枲莖皮也。从屮，八象枲之皮莖也。凡朩之屬皆从朩。讀若髕。",
+      "han_viet": "Phái",
+      "nghia_viet": "Phái là hành động tách lấy vỏ và thân của cây dâu tằm. Bộ này tượng hình những sợi vỏ và thân được tách ra.",
+      "nhom_bo": "Bộ Cây"
+    },
+    {
+      "index": 262,
+      "volume": 7,
+      "radical": "𣏟部",
+      "head_char": "𣏟",
+      "head_shuowen_zh": "葩之總名也。𣏟之爲言微也，微纖爲功。象形。凡𣏟之屬皆从𣏟。",
+      "han_viet": "Sách",
+      "nghia_viet": "Sách là tên gọi chung cho các loài hoa. Từ này mang nghĩa vi tế, chỉ sự tinh xảo trong công việc tạo hình.",
+      "nhom_bo": "Bộ Hoa"
+    },
+    {
+      "index": 263,
+      "volume": 7,
+      "radical": "麻部",
+      "head_char": "麻",
+      "head_shuowen_zh": "與𣏟同。人所治，在屋下。从广从𣏟。凡麻之屬皆从麻。",
+      "han_viet": "Ma",
+      "nghia_viet": "Giống như Hoa. Người ta xử lý nó dưới nhà. Gồm bộ nhà và bộ Hoa. Tất cả các chữ thuộc bộ Ma đều mang bộ Ma.",
+      "nhom_bo": "Thực vật · Hoa lá"
+    },
+    {
+      "index": 264,
+      "volume": 7,
+      "radical": "尗部",
+      "head_char": "尗",
+      "head_shuowen_zh": "豆也。象尗豆生之形也。凡尗之屬皆从尗。",
+      "han_viet": "Thúc",
+      "nghia_viet": "Bộ Thúc: Loài cây đậu nhỏ, tượng hình hạt đậu đang nảy mầm.",
+      "nhom_bo": "Thúc"
+    },
+    {
+      "index": 265,
+      "volume": 7,
+      "radical": "耑部",
+      "head_char": "耑",
+      "head_shuowen_zh": "物初生之題也。上象生形，下象其根也。凡耑之屬皆从耑。",
+      "han_viet": "Đoan",
+      "nghia_viet": "Đầu của vật khi mới sinh. Phần trên tượng hình sự sinh trưởng, phần dưới tượng rễ cây. Tất cả các chữ thuộc bộ Đoan đều mang bộ Đoan.",
+      "nhom_bo": "Thực vật · Sự sống"
+    },
+    {
+      "index": 266,
+      "volume": 7,
+      "radical": "韭部",
+      "head_char": "韭",
+      "head_shuowen_zh": "菜名。一穜而久者，故謂之韭。象形，在一之上。一，地也。此與耑同意。凡韭之屬皆从韭。",
+      "han_viet": "Cửu",
+      "nghia_viet": "Bộ Cửu: Tên một loại rau ăn lâu năm, gọi là vì trồng một lần nhưng sống lâu.",
+      "nhom_bo": "Cửu"
+    },
+    {
+      "index": 267,
+      "volume": 7,
+      "radical": "瓜部",
+      "head_char": "瓜",
+      "head_shuowen_zh": "㼌也。象形。凡瓜之屬皆从瓜。",
+      "han_viet": "Qua",
+      "nghia_viet": "Bộ Qua: Loài quả mọng hình bầu dục, tượng hình dáng quả.",
+      "nhom_bo": "Qua"
+    },
+    {
+      "index": 268,
+      "volume": 7,
+      "radical": "瓠部",
+      "head_char": "瓠",
+      "head_shuowen_zh": "匏也。从瓜夸聲。凡瓠之屬皆从瓠。",
+      "han_viet": "Hồ",
+      "nghia_viet": "Bộ Hồ: Loại quả bầu khô dùng làm bình chứa, ghép âm 'quá' vào bộ qua.",
+      "nhom_bo": "Hồ"
+    },
+    {
+      "index": 269,
+      "volume": 7,
+      "radical": "宀部",
+      "head_char": "宀",
+      "head_shuowen_zh": "交覆深屋也。象形。凡宀之屬皆从宀。",
+      "han_viet": "Miên",
+      "nghia_viet": "Hình ảnh mái nhà giao phủ sâu rộng, tượng hình kiến trúc nhà ở kiên cố.",
+      "nhom_bo": "Miên"
+    },
+    {
+      "index": 270,
+      "volume": 7,
+      "radical": "宮部",
+      "head_char": "宮",
+      "head_shuowen_zh": "室也。从宀，躳省聲。凡宮之屬皆从宮。",
+      "han_viet": "Cung",
+      "nghia_viet": "Bộ Cung: Căn phòng lớn hoặc cung điện, ghép âm 'dung' (rút gọn) vào bộ miên.",
+      "nhom_bo": "Cung"
+    },
+    {
+      "index": 271,
+      "volume": 7,
+      "radical": "呂部",
+      "head_char": "呂",
+      "head_shuowen_zh": "𦟝骨也。象形。昔太嶽爲禹心呂之臣，故封呂矦。凡呂之屬皆从呂。",
+      "han_viet": "Lữ",
+      "nghia_viet": "Xương sống chia làm hai phần",
+      "nhom_bo": "Cơ thể · Xương"
+    },
+    {
+      "index": 272,
+      "volume": 7,
+      "radical": "穴部",
+      "head_char": "穴",
+      "head_shuowen_zh": "土室也。从宀八聲。凡穴之屬皆从穴。",
+      "han_viet": "Huyệt",
+      "nghia_viet": "Huyệt là nơi đất đóng kín thành buồng, thường dùng để chỉ hang động hoặc chỗ trú ẩn dưới lòng đất.",
+      "nhom_bo": "Bộ Huyệt"
+    },
+    {
+      "index": 273,
+      "volume": 7,
+      "radical": "㝱部",
+      "head_char": "㝱",
+      "head_shuowen_zh": "寐而有覺也。从宀从疒，夢聲。《周禮》：“以日月星辰占六㝱之吉凶：一曰正㝱，二曰㖾㝱，三曰思㝱，四曰悟㝱，五曰喜㝱，六曰懼㝱。”凡㝱之屬皆从㝱。",
+      "han_viet": "Mộng",
+      "nghia_viet": "Trạng thái giữa ngủ và thức",
+      "nhom_bo": "Tâm lý · Giấc mơ"
+    },
+    {
+      "index": 274,
+      "volume": 7,
+      "radical": "疒部",
+      "head_char": "疒",
+      "head_shuowen_zh": "倚也。人有疾病，象倚箸之形。凡疒之屬皆从疒。",
+      "han_viet": "Nạch",
+      "nghia_viet": "Nạch biểu thị trạng thái người bị bệnh, hình tượng như chiếc đũa bị dựa nghiêng do sức khỏe yếu đuối.",
+      "nhom_bo": "Bộ Nạch"
+    },
+    {
+      "index": 275,
+      "volume": 7,
+      "radical": "冖部",
+      "head_char": "冖",
+      "head_shuowen_zh": "覆也。从一下垂也。凡冂之屬皆从冂。",
+      "han_viet": "Mịch",
+      "nghia_viet": "Mịch mang nghĩa là che phủ, chỉ hành động hoặc vật thể nằm ngang đè lên phía trên để ngăn cản nhìn thấy bên dưới.",
+      "nhom_bo": "Bộ Mịch"
+    },
+    {
+      "index": 276,
+      "volume": 7,
+      "radical": "𠔼部",
+      "head_char": "𠔼",
+      "head_shuowen_zh": "重覆也。从冂、一。凡𠔼之屬皆从𠔼。讀若艸苺之苺。",
+      "han_viet": "Mạo",
+      "nghia_viet": "Mạo trong bộ này biểu thị sự lặp lại, chồng chất, được cấu tạo từ nét một và nét hai xếp chồng lên nhau.",
+      "nhom_bo": "Bộ Mạo"
+    },
+    {
+      "index": 277,
+      "volume": 7,
+      "radical": "冃部",
+      "head_char": "冃",
+      "head_shuowen_zh": "小兒蠻夷頭衣也。从冂；二，其飾也。凡冃之屬皆从冃。",
+      "han_viet": "Mạo",
+      "nghia_viet": "Đồ che đầu của trẻ nhỏ hoặc người dân tộc thiểu số. Từ bộ 'ngăn'; hai nét là trang sức của nó.",
+      "nhom_bo": "Bộ Đồ che đầu"
+    },
+    {
+      "index": 278,
+      "volume": 7,
+      "radical": "㒳部",
+      "head_char": "㒳",
+      "head_shuowen_zh": "再也。从冂，闕。《易》曰：“參天㒳地。”凡㒳之屬皆从㒳。",
+      "han_viet": "Lưỡng",
+      "nghia_viet": "Lưỡng mang nghĩa là lại, thêm nữa, thể hiện sự lặp lại hành động hoặc trạng thái trong văn cổ.",
+      "nhom_bo": "Bộ Lưỡng"
+    },
+    {
+      "index": 279,
+      "volume": 7,
+      "radical": "网部",
+      "head_char": "网",
+      "head_shuowen_zh": "庖犧所結繩以漁。从冂，下象网交文。凡网之屬皆从网。今經典變隸作䍏。",
+      "head_char_actual": "网",
+      "han_viet": "Võng",
+      "nghia_viet": "Là dụng cụ dùng dây thừng buộc lại để đánh bắt cá hoặc lưới bắt thú.",
+      "nhom_bo": "Bộ Võng"
+    },
+    {
+      "index": 280,
+      "volume": 7,
+      "radical": "襾部",
+      "head_char": "襾",
+      "head_shuowen_zh": "覆也。从冂，上下覆之。凡襾之屬皆从襾。讀若𣇩。",
+      "han_viet": "Á",
+      "nghia_viet": "Chỉ hành động che phủ lên trên bề mặt vật thể.",
+      "nhom_bo": "Bộ Á"
+    },
+    {
+      "index": 281,
+      "volume": 7,
+      "radical": "巾部",
+      "head_char": "巾",
+      "head_shuowen_zh": "佩巾也。从冂，丨象糸也。凡巾之屬皆从巾。",
+      "han_viet": "Cân",
+      "nghia_viet": "Là khăn nhỏ đeo bên người hoặc dải vải quấn quanh cổ.",
+      "nhom_bo": "Bộ Cân"
+    },
+    {
+      "index": 282,
+      "volume": 7,
+      "radical": "巿部",
+      "head_char": "巿",
+      "head_shuowen_zh": "韠也。上古衣蔽前而已，巿以象之。天子朱巿，諸矦赤巿，大夫葱衡。从巾，象連帶之形。凡巿之屬皆从巿。",
+      "han_viet": "Phất",
+      "nghia_viet": "Là dải lụa dài dùng để buộc trước ngực hoặc làm trang phục nghi lễ của vua quan.",
+      "nhom_bo": "Bộ Phất"
+    },
+    {
+      "index": 283,
+      "volume": 7,
+      "radical": "帛部",
+      "head_char": "帛",
+      "head_shuowen_zh": "繒也。从巾白聲。凡帛之屬皆从帛。",
+      "han_viet": "Bạch",
+      "nghia_viet": "Chỉ loại vải trắng mịn được dệt từ tơ tằm.",
+      "nhom_bo": "Bộ Bạch"
+    },
+    {
+      "index": 284,
+      "volume": 7,
+      "radical": "白部",
+      "head_char": "白",
+      "head_shuowen_zh": "西方色也。陰用事，物色白。从入合二。二，陰數。凡白之屬皆从白。",
+      "han_viet": "Bạch",
+      "nghia_viet": "Là màu sắc của phương Tây, biểu thị cho sự thuần khiết và sáng trong.",
+      "nhom_bo": "Bộ Bạch"
+    },
+    {
+      "index": 285,
+      "volume": 7,
+      "radical": "㡀部",
+      "head_char": "㡀",
+      "head_shuowen_zh": "敗衣也。从巾，象衣敗之形。凡㡀之屬皆从㡀。",
+      "han_viet": "Tệ",
+      "nghia_viet": "Tệ là loại quần áo rách nát, hư hỏng. Bộ này tượng hình chiếc áo đã bị xé toạc.",
+      "nhom_bo": "Bộ Tệ"
+    },
+    {
+      "index": 286,
+      "volume": 7,
+      "radical": "黹部",
+      "head_char": "黹",
+      "head_shuowen_zh": "箴縷所紩衣。从㡀，丵省。凡黹之屬皆从黹。",
+      "han_viet": "Chỉ",
+      "nghia_viet": "Chỉ là việc thêu kim chỉ vào vải vóc để trang trí. Bộ này liên quan đến các hoạt động dệt thêu và may vá tinh xảo.",
+      "nhom_bo": "Bộ Chỉ"
+    },
+    {
+      "index": 287,
+      "volume": 8,
+      "radical": "人部",
+      "head_char": "人",
+      "head_shuowen_zh": "天地之性最貴者也。此籒文。象臂脛之形。凡人之屬皆从人。",
+      "han_viet": "Nhân",
+      "nghia_viet": "Nhân là loài sinh vật có tính cách cao quý nhất trong trời đất. Bộ này tượng hình cánh tay và chân người.",
+      "nhom_bo": "Bộ Nhân"
+    },
+    {
+      "index": 288,
+      "volume": 8,
+      "radical": "𠤎部",
+      "head_char": "𠤎",
+      "head_shuowen_zh": "變也。从到人。凡𠤎之屬皆从𠤎。",
+      "han_viet": "Hóa",
+      "nghia_viet": "Hóa nghĩa là sự biến đổi, thay đổi. Bộ này biểu thị ý nghĩa chuyển hóa từ trạng thái này sang trạng thái khác.",
+      "nhom_bo": "Bộ Hóa"
+    },
+    {
+      "index": 289,
+      "volume": 8,
+      "radical": "匕部",
+      "head_char": "匕",
+      "head_shuowen_zh": "相與比敘也。从反人。匕，亦所以用比取飯，一名柶。凡匕之屬皆从匕。",
+      "han_viet": "Chủy",
+      "nghia_viet": "So sánh với nhau để sắp xếp thứ tự. Từ hình người ngược lại. Chữ này cũng dùng để lấy cơm bằng cách xới, còn gọi là 'thực'.",
+      "nhom_bo": "Bộ So sánh"
+    },
+    {
+      "index": 290,
+      "volume": 8,
+      "radical": "从部",
+      "head_char": "从",
+      "head_shuowen_zh": "相聽也。从二人。凡从之屬皆从从。",
+      "han_viet": "Tòng",
+      "nghia_viet": "Tòng nghĩa là lắng nghe lẫn nhau, đi theo. Bộ này được tạo thành từ hai chữ Nhân đứng cạnh nhau biểu thị sự đồng hành hoặc tuân phục.",
+      "nhom_bo": "Bộ Tòng"
+    },
+    {
+      "index": 291,
+      "volume": 8,
+      "radical": "比部",
+      "head_char": "比",
+      "head_shuowen_zh": "密也。二人爲从，反从爲比。凡比之屬皆从比。",
+      "han_viet": "Tỷ",
+      "nghia_viet": "Nghĩa gốc là sự kín đáo, chặt chẽ. Bộ này biểu thị ý nghĩa hai người đứng cạnh nhau hoặc hướng về nhau để so sánh, đối chiếu.",
+      "nhom_bo": "Bộ Tỷ"
+    },
+    {
+      "index": 292,
+      "volume": 8,
+      "radical": "北部",
+      "head_char": "北",
+      "head_shuowen_zh": "𦮃也。从二人相背。凡北之屬皆从北。",
+      "han_viet": "Bắc",
+      "nghia_viet": "Quay lưng lại",
+      "nhom_bo": "Bộ Nhân"
+    },
+    {
+      "index": 293,
+      "volume": 8,
+      "radical": "丘部",
+      "head_char": "丘",
+      "head_shuowen_zh": "土之高也，非人所爲也。从北从一。一，地也，人居在丘南，故从北。中邦之居，在崐崘東南。一曰四方高，中央下爲丘。象形。凡丘之屬皆从丘。今隷變作丘。",
+      "han_viet": "Khâu",
+      "nghia_viet": "Núi nhỏ, gò đất",
+      "nhom_bo": "Bộ Địa"
+    },
+    {
+      "index": 294,
+      "volume": 8,
+      "radical": "㐺部",
+      "head_char": "㐺",
+      "head_shuowen_zh": "眾立也。从三人。凡乑之屬皆从乑。讀若欽崟。",
+      "han_viet": "Ngân",
+      "nghia_viet": "Chỉ trạng thái nhiều người cùng đứng sừng sững, tượng trưng cho sự đông đúc, toàn thể của một đám đông.",
+      "nhom_bo": "Bộ Ngân"
+    },
+    {
+      "index": 295,
+      "volume": 8,
+      "radical": "𡈼部",
+      "head_char": "𡈼",
+      "head_shuowen_zh": "善也。从人、士。士，事也。一曰象物出地挺生也。凡𡈼之屬皆从𡈼。",
+      "han_viet": "Đĩnh",
+      "nghia_viet": "Biểu thị điều tốt đẹp, xuất phát từ hình ảnh con người làm việc cần cù hoặc vật chất chồi lên mặt đất vươn thẳng.",
+      "nhom_bo": "Bộ Đĩnh"
+    },
+    {
+      "index": 296,
+      "volume": 8,
+      "radical": "重部",
+      "head_char": "重",
+      "head_shuowen_zh": "厚也。从壬東聲。凡重之屬皆从重。",
+      "han_viet": "Trọng",
+      "nghia_viet": "Đầy đặn, dày",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 297,
+      "volume": 8,
+      "radical": "臥部",
+      "head_char": "臥",
+      "head_shuowen_zh": "休也。从人、臣，取其伏也。凡臥之屬皆从臥。",
+      "han_viet": "Ngọa",
+      "nghia_viet": "Nghỉ ngơi. Bộ này lấy hình người nằm xuống, lấy ý nghĩa sự phục.",
+      "nhom_bo": "Bộ Ngọa"
+    },
+    {
+      "index": 298,
+      "volume": 8,
+      "radical": "身部",
+      "head_char": "身",
+      "head_shuowen_zh": "躳也。象人之身。从人𠂆聲。凡身之屬皆从身。",
+      "han_viet": "Thân",
+      "nghia_viet": "Người thân thể. Hình tượng người đứng. Bộ thủ Thân bao gồm các chữ thuộc về thân thể.",
+      "nhom_bo": "Con người · Thân thể"
+    },
+    {
+      "index": 299,
+      "volume": 8,
+      "radical": "㐆部",
+      "head_char": "㐆",
+      "head_shuowen_zh": "歸也。从反身。凡㐆之屬皆从㐆。",
+      "han_viet": "Ẩn",
+      "nghia_viet": "Chỉ hành động quay trở về, trở lại nơi cũ hoặc tin tưởng vào ai đó bằng cách đặt mình vào vị thế của đối phương.",
+      "nhom_bo": "Bộ Ẩn"
+    },
+    {
+      "index": 300,
+      "volume": 8,
+      "radical": "衣部",
+      "head_char": "衣",
+      "head_shuowen_zh": "依也。上曰衣，下曰裳。象覆二人之形。凡衣之屬皆从衣。",
+      "han_viet": "Y",
+      "nghia_viet": "Y phục. Phần trên gọi là y, phần dưới gọi là. Hình tượng che phủ hai người.",
+      "nhom_bo": "Quần áo · Y phục"
+    },
+    {
+      "index": 301,
+      "volume": 8,
+      "radical": "裘部",
+      "head_char": "裘",
+      "head_shuowen_zh": "皮衣也。从衣求聲。一曰象形，與衰同意。凡裘之屬皆从裘。",
+      "han_viet": "Cầu",
+      "nghia_viet": "Là loại áo da thú mặc bên ngoài. Bộ này kết hợp hình ảnh chiếc áo và âm thanh để chỉ trang phục làm từ lông thú.",
+      "nhom_bo": "Bộ Cầu"
+    },
+    {
+      "index": 302,
+      "volume": 8,
+      "radical": "老部",
+      "head_char": "老",
+      "head_shuowen_zh": "考也。七十曰老。从人、毛、匕。言須髮變白也。凡老之屬皆从老。",
+      "han_viet": "Lão",
+      "nghia_viet": "Người già. Người bảy mươi tuổi gọi là lão. Hình thành từ người, tóc và móng tay, nói về râu tóc bạc trắng.",
+      "nhom_bo": "Con người · Già cỗi"
+    },
+    {
+      "index": 303,
+      "volume": 8,
+      "radical": "毛部",
+      "head_char": "毛",
+      "head_shuowen_zh": "眉髮之屬及獸毛也。象形。凡毛之屬皆从毛。",
+      "han_viet": "Mao",
+      "nghia_viet": "Râu tóc và lông thú. Chữ tượng hình.",
+      "nhom_bo": "Con người · Lông tóc"
+    },
+    {
+      "index": 304,
+      "volume": 8,
+      "radical": "毳部",
+      "head_char": "毳",
+      "head_shuowen_zh": "獸細毛也。从三毛。凡毳之屬皆从毳。",
+      "han_viet": "Thuế",
+      "nghia_viet": "Lông thú mỏng manh.",
+      "nhom_bo": "Bộ Lông"
+    },
+    {
+      "index": 305,
+      "volume": 8,
+      "radical": "尸部",
+      "head_char": "尸",
+      "head_shuowen_zh": "陳也。象臥之形。凡尸之屬皆从尸。",
+      "head_char_actual": "尸",
+      "han_viet": "Thi",
+      "nghia_viet": "Đặt thây; người chết nằm yên.",
+      "nhom_bo": "Bộ Thi"
+    },
+    {
+      "index": 306,
+      "volume": 8,
+      "radical": "尺部",
+      "head_char": "尺",
+      "head_shuowen_zh": "十寸也。人手卻十分動脈爲寸口。十寸爲尺。尺，所以指尺䂓榘事也。从尸从乙。乙，所識也。周制，寸、尺、咫、尋、常、仞諸度量，皆以人之體爲法。凡尺之屬皆从尺。",
+      "han_viet": "Xích",
+      "nghia_viet": "Đơn vị đo chiều dài bằng mười tấc.",
+      "nhom_bo": "Bộ Xích"
+    },
+    {
+      "index": 307,
+      "volume": 8,
+      "radical": "尾部",
+      "head_char": "尾",
+      "head_shuowen_zh": "微也。从到毛在尸後。古人或飾系尾，西南夷亦然。凡尾之屬皆从尾。今隸變作尾。",
+      "han_viet": "Vĩ",
+      "nghia_viet": "Rất nhỏ. Hình tượng lông nằm sau xác. Người xưa hay trang trí buộc đuôi, dân tộc Tây Nam cũng vậy.",
+      "nhom_bo": "Con người · Đuôi"
+    },
+    {
+      "index": 308,
+      "volume": 8,
+      "radical": "履部",
+      "head_char": "履",
+      "head_shuowen_zh": "足所依也。从尸从彳从夊，舟象履形。一曰尸聲。凡履之屬皆从履。",
+      "han_viet": "Lý",
+      "nghia_viet": "Vật dùng để đi trên chân.",
+      "nhom_bo": "Bộ Lý"
+    },
+    {
+      "index": 309,
+      "volume": 8,
+      "radical": "舟部",
+      "head_char": "舟",
+      "head_shuowen_zh": "船也。古者，共鼓、貨狄，刳木爲舟，剡木爲楫，以濟不通。象形。凡舟之屬皆从舟。",
+      "han_viet": "Chu",
+      "nghia_viet": "Phương tiện vận tải bằng gỗ nổi trên mặt nước.",
+      "nhom_bo": "Bộ Chu"
+    },
+    {
+      "index": 310,
+      "volume": 8,
+      "radical": "方部",
+      "head_char": "方",
+      "head_shuowen_zh": "併船也。象兩舟省、緫頭形。凡方之屬皆从方。",
+      "han_viet": "Phương",
+      "nghia_viet": "Hai chiếc thuyền ghép lại. Hình hai đầu thuyền thu gọn.",
+      "nhom_bo": "Bộ Phương"
+    },
+    {
+      "index": 311,
+      "volume": 8,
+      "radical": "儿部",
+      "head_char": "儿",
+      "head_shuowen_zh": "仁人也。古文奇字人也。象形。孔子曰：“在人下，故詰屈。”凡儿之屬皆从儿。",
+      "han_viet": "Nhân",
+      "nghia_viet": "Người. Bộ thủ này tượng hình người đứng trong lòng bàn tay (hoặc dưới chân), biểu thị ý nghĩa con người.",
+      "nhom_bo": "Con người"
+    },
+    {
+      "index": 312,
+      "volume": 8,
+      "radical": "兄部",
+      "head_char": "兄",
+      "head_shuowen_zh": "長也。从儿从口。凡兄之屬皆从兄。",
+      "han_viet": "Huynh",
+      "nghia_viet": "Anh trai lớn hơn em.",
+      "nhom_bo": "Bộ Huynh"
+    },
+    {
+      "index": 313,
+      "volume": 8,
+      "radical": "兂部",
+      "head_char": "兂",
+      "head_shuowen_zh": "首笄也。从人，匕象簪形。凡兂之屬皆从兂。",
+      "han_viet": "Trâm",
+      "nghia_viet": "Trâm là vật dùng để cài lên đỉnh đầu, hình dáng giống như chiếc kẹp tóc hoặc kim cài.",
+      "nhom_bo": "Bộ Trâm"
+    },
+    {
+      "index": 314,
+      "volume": 8,
+      "radical": "皃部",
+      "head_char": "皃",
+      "head_shuowen_zh": "頌儀也。从人，白象人面形。凡皃之屬皆从皃。",
+      "han_viet": "Mạo",
+      "nghia_viet": "Mạo chỉ khuôn mặt, vẻ bề ngoài hoặc dung mạo của con người.",
+      "nhom_bo": "Bộ Mạo"
+    },
+    {
+      "index": 315,
+      "volume": 8,
+      "radical": "𠑹部",
+      "head_char": "𠑹",
+      "head_shuowen_zh": "廱蔽也。从人，象左右皆蔽形。凡𠑹之屬皆从𠑹。讀若瞽。",
+      "han_viet": "Đâu",
+      "nghia_viet": "Đâu là trạng thái bị che chắn kín mít ở hai bên, thường dùng để chỉ sự ẩn nấp hoặc bao bọc.",
+      "nhom_bo": "Bộ Đâu"
+    },
+    {
+      "index": 316,
+      "volume": 8,
+      "radical": "先部",
+      "head_char": "先",
+      "head_shuowen_zh": "前進也。从儿从之。凡先之屬皆从先。",
+      "han_viet": "Tiên",
+      "nghia_viet": "Tiên mang nghĩa là đi trước, đứng đầu hoặc thuộc về thời gian trước đó.",
+      "nhom_bo": "Bộ Tiên"
+    },
+    {
+      "index": 317,
+      "volume": 8,
+      "radical": "禿部",
+      "head_char": "禿",
+      "head_shuowen_zh": "無髮也。从人，上象禾粟之形，取其聲。凡秃之屬皆从秃。王育說：蒼頡出見秃人伏禾中，因以制字。未知其審。",
+      "han_viet": "Thốc",
+      "nghia_viet": "Thốc chỉ trạng thái không có tóc trên đầu, tức là hói hoặc trọc.",
+      "nhom_bo": "Bộ Thốc"
+    },
+    {
+      "index": 318,
+      "volume": 8,
+      "radical": "見部",
+      "head_char": "見",
+      "head_shuowen_zh": "視也。从儿从目。凡見之屬皆从見。",
+      "han_viet": "Kiến",
+      "nghia_viet": "Kiến nghĩa là nhìn thấy, quan sát bằng mắt hoặc nhận biết được điều gì đó.",
+      "nhom_bo": "Bộ Kiến"
+    },
+    {
+      "index": 319,
+      "volume": 8,
+      "radical": "覞部",
+      "head_char": "覞",
+      "head_shuowen_zh": "竝視也。从二見。凡覞之屬皆从覞。",
+      "han_viet": "Diệu",
+      "nghia_viet": "Nhìn hai bên cùng lúc; bộ này gồm các chữ có thành phần nhìn từ hai phía.",
+      "nhom_bo": "Bộ Diệu"
+    },
+    {
+      "index": 320,
+      "volume": 8,
+      "radical": "欠部",
+      "head_char": "欠",
+      "head_shuowen_zh": "張口气悟也。象气从人上出之形。凡欠之屬皆从欠。",
+      "han_viet": "Khiếm",
+      "nghia_viet": "Mở miệng thở mạnh hoặc biểu thị sự thiếu hụt, mong muốn; hình tượng hơi khí thoát ra từ người.",
+      "nhom_bo": "Bộ Khiếm"
+    },
+    {
+      "index": 321,
+      "volume": 8,
+      "radical": "㱃部",
+      "head_char": "㱃",
+      "head_shuowen_zh": "歠也。从欠酓聲。凡㱃之屬皆从㱃。",
+      "han_viet": "Ẩm",
+      "nghia_viet": "Hút chất lỏng vào miệng; bộ này dùng để chỉ hành động uống.",
+      "nhom_bo": "Bộ Ẩm"
+    },
+    {
+      "index": 322,
+      "volume": 8,
+      "radical": "㳄部",
+      "head_char": "㳄",
+      "head_shuowen_zh": "慕欲口液也。从欠从水。凡㳄之屬皆从㳄。",
+      "han_viet": "Duyên",
+      "nghia_viet": "Nước bọt chảy ra do khát hoặc thèm muốn; cấu tạo từ bộ nước và bộ hơi thở.",
+      "nhom_bo": "Bộ Duyên"
+    },
+    {
+      "index": 323,
+      "volume": 8,
+      "radical": "旡部",
+      "head_char": "旡",
+      "head_shuowen_zh": "㱃食气屰不得息曰㒫。从反欠。凡㒫之屬皆从㒫。今變隸作旡。",
+      "han_viet": "Ký",
+      "nghia_viet": "Hơi thở bị nghẹn, không thở được. Bộ thủ này biểu thị trạng thái khó thở.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 324,
+      "volume": 8,
+      "radical": "頁部",
+      "head_char": "頁",
+      "head_shuowen_zh": "頭也。从𦣻从儿。古文䭫首如此。凡頁之屬皆从頁。𦣻者，䭫首字也。",
+      "han_viet": "Hiệt",
+      "nghia_viet": "Đầu người; đây là bộ thủ biểu thị phần đầu trong chữ Hán cổ.",
+      "nhom_bo": "Bộ Hiệt"
+    },
+    {
+      "index": 325,
+      "volume": 9,
+      "radical": "𦣻部",
+      "head_char": "𦣻",
+      "head_shuowen_zh": "頭也。象形。凡𦣻之屬皆从𦣻。",
+      "han_viet": "Thủ",
+      "nghia_viet": "Đầu người; bộ này tượng hình cho hình dáng của cái đầu.",
+      "nhom_bo": "Bộ Thủ"
+    },
+    {
+      "index": 326,
+      "volume": 9,
+      "radical": "面部",
+      "head_char": "面",
+      "head_shuowen_zh": "顔前也。从𦣻，象人面形。凡面之屬皆从面。",
+      "han_viet": "Diện",
+      "nghia_viet": "Bộ mặt: Chỉ phần trước của khuôn mặt người, biểu tượng hình dạng gương mặt con người.",
+      "nhom_bo": "Diện"
+    },
+    {
+      "index": 327,
+      "volume": 9,
+      "radical": "丏部",
+      "head_char": "丏",
+      "head_shuowen_zh": "不見也。象壅蔽之形。凡丏之屬皆从丏。",
+      "han_viet": "Miễn",
+      "nghia_viet": "Bộ miễn: Biểu thị ý nghĩa không thấy được, hình ảnh tượng trưng cho sự che chắn hoặc ngăn trở tầm nhìn.",
+      "nhom_bo": "Miễn"
+    },
+    {
+      "index": 328,
+      "volume": 9,
+      "radical": "首部",
+      "head_char": "首",
+      "head_shuowen_zh": "𦣻同。古文𦣻也。巛象髪，謂之鬊，鬊卽巛也。凡𩠐之屬皆从𩠐。",
+      "han_viet": "Thủ",
+      "nghia_viet": "Bộ thủ: Chữ này đồng âm với chữ khác trong văn tự cổ, dùng để chỉ tóc và phần đầu của con người.",
+      "nhom_bo": "Thủ"
+    },
+    {
+      "index": 329,
+      "volume": 9,
+      "radical": "𥄉部",
+      "head_char": "𥄉",
+      "head_shuowen_zh": "到首也。賈侍中說：此斷首到縣𥄉字。凡𥄉之屬皆从𥄉。",
+      "han_viet": "Kiêu",
+      "nghia_viet": "Đầu bị cắt treo lên để răn đe, theo lời Thị trung Giả Quỳ luận giải.",
+      "nhom_bo": "Kiêu"
+    },
+    {
+      "index": 330,
+      "volume": 9,
+      "radical": "須部",
+      "head_char": "須",
+      "head_shuowen_zh": "面毛也。从頁从彡。凡須之屬皆从須。",
+      "han_viet": "Tu",
+      "nghia_viet": "Bộ râu: Chỉ lông mọc ở phần mặt, cấu tạo từ bộ phận liên quan đến đầu và hình ảnh sợi lông.",
+      "nhom_bo": "Tu"
+    },
+    {
+      "index": 331,
+      "volume": 9,
+      "radical": "彡部",
+      "head_char": "彡",
+      "head_shuowen_zh": "毛飾畫文也。象形。凡彡之屬皆从彡。",
+      "han_viet": "Sam",
+      "nghia_viet": "Bộ sam: Biểu thị việc trang trí bằng lông hoặc vẽ các hoa văn, mang ý nghĩa tượng trưng cho hình dáng.",
+      "nhom_bo": "Sam"
+    },
+    {
+      "index": 332,
+      "volume": 9,
+      "radical": "彣部",
+      "head_char": "彣",
+      "head_shuowen_zh": "㦽也。从彡从文。凡彣之屬皆从彣。",
+      "han_viet": "Văn",
+      "nghia_viet": "Văn hoa. Từ bộ lông và bộ văn. Tất cả bộ thuộc đều từ văn hoa.",
+      "nhom_bo": "Bộ Văn Hoa"
+    },
+    {
+      "index": 333,
+      "volume": 9,
+      "radical": "文部",
+      "head_char": "文",
+      "head_shuowen_zh": "錯畫也。象交文。凡文之屬皆从文。",
+      "han_viet": "Văn",
+      "nghia_viet": "Họa tiết xen kẽ. Tượng hình giao thoa văn. Tất cả bộ thuộc đều từ văn.",
+      "nhom_bo": "Bộ Văn"
+    },
+    {
+      "index": 334,
+      "volume": 9,
+      "radical": "髟部",
+      "head_char": "髟",
+      "head_shuowen_zh": "長髮猋猋也。从長从彡。凡髟之屬皆从髟。",
+      "han_viet": "Tiêu",
+      "nghia_viet": "Bộ Tiêu: Bộ này biểu thị tóc dài hoặc những thứ có lông dài. Trong Thuyết Văn, nó được giải thích là 'bộ của loài động vật chạy nhanh (biểu tượng cho sự di chuyển)', cấu tạo từ chữ 'dài' và ba nét lượn sóng.",
+      "nhom_bo": "Bộ Tiêu"
+    },
+    {
+      "index": 335,
+      "volume": 9,
+      "radical": "后部",
+      "head_char": "后",
+      "head_shuowen_zh": "繼體君也。象人之形。施令以告四方，故厂之。从一、口。發號者，君后也。凡后之屬皆从后。",
+      "han_viet": "Hậu",
+      "nghia_viet": "Bộ Hậu: Bộ này biểu thị vị trí phía sau hoặc người đứng đầu. Thuyết Văn định nghĩa là 'vị quân chủ tiếp nối thể thống', tượng hình con người ban lệnh cho bốn phương, cấu tạo từ nét ngang, miệng và phần mái nhà.",
+      "nhom_bo": "Bộ Hậu"
+    },
+    {
+      "index": 336,
+      "volume": 9,
+      "radical": "司部",
+      "head_char": "司",
+      "head_shuowen_zh": "臣司事於外者。从反后。凡司之屬皆从司。",
+      "han_viet": "Ti",
+      "nghia_viet": "Bộ Tư: Bộ này biểu thị chức vụ quản lý hoặc giám sát. Thuyết Văn giải thích là 'người làm việc bên ngoài dưới quyền bề trên', cấu tạo từ hình ảnh đảo ngược của bộ Hậu.",
+      "nhom_bo": "Bộ Tư"
+    },
+    {
+      "index": 337,
+      "volume": 9,
+      "radical": "卮部",
+      "head_char": "卮",
+      "head_shuowen_zh": "圜器也。一名觛。所以節飲食。象人，卪在其下也。《易》曰：“君子節飲食。”凡巵之屬皆从巵。",
+      "han_viet": "Chi",
+      "nghia_viet": "Bộ Chi: Bộ này biểu thị dụng cụ chứa đựng hoặc đo lường. Thuyết Văn mô tả là 'vật tròn dùng để điều tiết việc ăn uống', tượng hình người đứng trên một vật chứa.",
+      "nhom_bo": "Bộ Chi"
+    },
+    {
+      "index": 338,
+      "volume": 9,
+      "radical": "卩部",
+      "head_char": "卩",
+      "head_shuowen_zh": "瑞信也。守國者用玉卪，守都鄙者用角卪，使山邦者用虎卪，士邦者用人卪，澤邦者用龍卪，門關者用符卪，貨賄用璽卪，道路用旌卪。象相合之形。凡卪之屬皆从卪。",
+      "han_viet": "Tiết",
+      "nghia_viet": "Ấn tín hoặc phù tiết khớp làm đôi để chứng thực tin cậy; tượng hình hai nửa thẻ hợp khớp vào nhau.",
+      "nhom_bo": "Bộ Tiết"
+    },
+    {
+      "index": 339,
+      "volume": 9,
+      "radical": "印部",
+      "head_char": "印",
+      "head_shuowen_zh": "執政所持信也。从爪从卪。凡印之屬皆从印。",
+      "han_viet": "Ấn",
+      "nghia_viet": "Vật dùng để giữ chức vụ và tín nhiệm",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 340,
+      "volume": 9,
+      "radical": "色部",
+      "head_char": "色",
+      "head_shuowen_zh": "顔气也。从人从卪。凡色之屬皆从色。",
+      "han_viet": "Sắc",
+      "nghia_viet": "Khí sắc của mặt người",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 341,
+      "volume": 9,
+      "radical": "𠨍部",
+      "head_char": "𠨍",
+      "head_shuowen_zh": "事之制也。从卩、㔿。凡𠨍之屬皆从𠨍。闕。",
+      "han_viet": "Khanh",
+      "nghia_viet": "Bộ Khanh: Bộ này biểu thị sự chế ngự hoặc quy định trong công việc. Thuyết Văn giải thích là 'quy tắc của sự việc', cấu tạo từ bộ Tiết và một nét phụ, tuy nhiên nội dung gốc bị khuyết thiếu.",
+      "nhom_bo": "Bộ Khanh"
+    },
+    {
+      "index": 342,
+      "volume": 9,
+      "radical": "辟部",
+      "head_char": "辟",
+      "head_shuowen_zh": "法也。从卩从辛，節制其辠也；从口，用法者也。凡辟之屬皆从辟。",
+      "han_viet": "Tích",
+      "nghia_viet": "Luật pháp, sự trừng trị; từ chỉ việc dùng hình phạt để kiểm soát tội lỗi.",
+      "nhom_bo": "Bộ Tích"
+    },
+    {
+      "index": 343,
+      "volume": 9,
+      "radical": "勹部",
+      "head_char": "勹",
+      "head_shuowen_zh": "裹也。象人曲形，有所包裹。凡勹之屬皆从勹。",
+      "han_viet": "Bao",
+      "nghia_viet": "Gói, bọc. Hình ảnh con người cong mình để bao bọc vật gì đó.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 344,
+      "volume": 9,
+      "radical": "包部",
+      "head_char": "包",
+      "head_shuowen_zh": "象人褢妊，巳在中，象子未成形也。元气起於子。子，人所生也。男左行三十，女右行二十，俱立於巳，爲夫婦。褢妊於巳，巳爲子，十月而生。男起巳至寅，女起巳至申。故男秊始寅，女秊始申也。凡包之屬皆从包。",
+      "han_viet": "Bao",
+      "nghia_viet": "Mang thai. Hình ảnh con người đang mang bầu, đứa trẻ chưa thành hình trong bụng.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 345,
+      "volume": 9,
+      "radical": "茍部",
+      "head_char": "茍",
+      "head_shuowen_zh": "自急敕也。从羊省，从包省。从口，口猶愼言也。从羊，羊與義、善、美同意。凡茍之屬皆从茍。",
+      "han_viet": "Cức",
+      "nghia_viet": "Kiên quyết, khẩn trương. Bộ thủ này kết hợp ý nghĩa của cừu (lương thiện) và sự cẩn trọng trong lời nói.",
+      "nhom_bo": "Tính cách"
+    },
+    {
+      "index": 346,
+      "volume": 9,
+      "radical": "鬼部",
+      "head_char": "鬼",
+      "head_shuowen_zh": "人所歸爲鬼。从人，象鬼頭。鬼陰气賊害，从厶。凡鬼之屬皆从鬼。",
+      "han_viet": "Quỷ",
+      "nghia_viet": "Hồn người đã khuất. Bộ thủ này tượng hình đầu của quỷ, mang âm khí tà ác.",
+      "nhom_bo": "Tinh thần"
+    },
+    {
+      "index": 347,
+      "volume": 9,
+      "radical": "甶部",
+      "head_char": "甶",
+      "head_shuowen_zh": "鬼頭也。象形。凡甶之屬皆从甶。",
+      "han_viet": "Phất",
+      "nghia_viet": "Đầu của quỷ; bộ thủ tượng hình mô tả hình dáng đầu người chết hoặc ma quỷ.",
+      "nhom_bo": "Bộ Phất"
+    },
+    {
+      "index": 348,
+      "volume": 9,
+      "radical": "厶部",
+      "head_char": "厶",
+      "head_shuowen_zh": "姦衺也。韓非曰：“蒼頡作字，自營爲厶。”凡厶之屬皆从厶。",
+      "han_viet": "Tư",
+      "nghia_viet": "Gian dối gian tà. Hàn Phi nói: 'Cương Kiệt tạo chữ, tự mình làm tư.' Tất cả bộ Tư đều từ Tư.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 349,
+      "volume": 9,
+      "radical": "嵬部",
+      "head_char": "嵬",
+      "head_shuowen_zh": "高不平也。从山鬼聲。凡嵬之屬皆从嵬。",
+      "han_viet": "Ngôi",
+      "nghia_viet": "Cao nhưng không bằng phẳng; chỉ những ngọn núi cao gồ ghề, hiểm trở.",
+      "nhom_bo": "Bộ Ngôi"
+    },
+    {
+      "index": 350,
+      "volume": 9,
+      "radical": "山部",
+      "head_char": "山",
+      "head_shuowen_zh": "宣也。宣气𢿱，生萬物，有石而高。象形。凡山之屬皆从山。",
+      "han_viet": "Sơn",
+      "nghia_viet": "Thông khí, sinh vạn vật, có đá mà cao. Tượng hình. Tất cả bộ Sơn đều từ Sơn.",
+      "nhom_bo": "Địa hình · Cao"
+    },
+    {
+      "index": 351,
+      "volume": 9,
+      "radical": "屾部",
+      "head_char": "屾",
+      "head_shuowen_zh": "二山也。凡屾之屬皆从屾。",
+      "han_viet": "Sân",
+      "nghia_viet": "Hai ngọn núi đứng cạnh nhau; bộ thủ biểu thị sự có mặt của hai dãy núi.",
+      "nhom_bo": "Bộ Sân"
+    },
+    {
+      "index": 352,
+      "volume": 9,
+      "radical": "屵部",
+      "head_char": "屵",
+      "head_shuowen_zh": "岸高也。从山、厂，厂亦聲。凡屵之屬皆从屵。",
+      "han_viet": "Ngạn",
+      "nghia_viet": "Bờ sông hoặc vách đá cao; chỉ những nơi đất cao như bờ biển hay sườn núi dựng đứng.",
+      "nhom_bo": "Bộ Ngạn"
+    },
+    {
+      "index": 353,
+      "volume": 9,
+      "radical": "广部",
+      "head_char": "广",
+      "head_shuowen_zh": "因广爲屋，象對剌高屋之形。凡广之屬皆从广。讀若儼然之儼。",
+      "han_viet": "Nghiễm",
+      "nghia_viet": "Nhà rộng lớn; bộ thủ tượng hình mô tả mái nhà rộng và không gian thoáng đãng.",
+      "nhom_bo": "Bộ Nghiễm"
+    },
+    {
+      "index": 354,
+      "volume": 9,
+      "radical": "厂部",
+      "head_char": "厂",
+      "head_shuowen_zh": "山石之厓巖，人可居。象形。凡厂之屬皆从厂。",
+      "han_viet": "Hán",
+      "nghia_viet": "Đá núi lởm chởm, nơi con người có thể ở được. Hình tượng hóa. Mọi bộ phận thuộc nhóm này đều mang bộ Hán.",
+      "nhom_bo": "Bộ Hán"
+    },
+    {
+      "index": 355,
+      "volume": 9,
+      "radical": "丸部",
+      "head_char": "丸",
+      "head_shuowen_zh": "圜，傾側而轉者。从反仄。凡丸之屬皆从丸。",
+      "han_viet": "Hoàn",
+      "nghia_viet": "Tròn, nghiêng và quay tròn. Hình tượng hóa từ hình dạng ngược lại. Mọi bộ phận thuộc nhóm này đều mang bộ Hoàn.",
+      "nhom_bo": "Bộ Hoàn"
+    },
+    {
+      "index": 356,
+      "volume": 9,
+      "radical": "危部",
+      "head_char": "危",
+      "head_shuowen_zh": "在高而懼也。从厃，自卪止之。凡危之屬皆从危。",
+      "han_viet": "Nguy",
+      "nghia_viet": "Ở cao mà sợ. Từ Vế, tự Bật dừng lại. Tất cả bộ Nguy đều từ Nguy.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 357,
+      "volume": 9,
+      "radical": "石部",
+      "head_char": "石",
+      "head_shuowen_zh": "山石也。在厂之下；囗，象形。凡石之屬皆从石。",
+      "han_viet": "Thạch",
+      "nghia_viet": "Đá núi. Ở dưới Xưởng; Khôi, tượng hình. Tất cả bộ Thạch đều từ Thạch.",
+      "nhom_bo": "Địa hình · Cao"
+    },
+    {
+      "index": 358,
+      "volume": 9,
+      "radical": "長部",
+      "head_char": "長",
+      "head_shuowen_zh": "久遠也。从兀从匕。兀者，高遠意也。久則變化。亾聲。(nét cổ đối chữ 亡)者，倒亾也。凡長之屬皆从長。",
+      "han_viet": "Trường",
+      "nghia_viet": "Dài lâu, vĩnh cửu. Bộ thủ này biểu thị sự cao xa và biến đổi theo thời gian.",
+      "nhom_bo": "Số lượng & Hành động"
+    },
+    {
+      "index": 359,
+      "volume": 9,
+      "radical": "勿部",
+      "head_char": "勿",
+      "head_shuowen_zh": "州里所建旗。象其柄，有三游。雜帛，幅半異。所以趣民，故遽，稱勿勿。凡勿之屬皆从勿。",
+      "han_viet": "Vật",
+      "nghia_viet": "Cờ dựng ở châu xã. Tượng hình cán cờ, có ba đầu tua. Vải nhiều màu, nửa chiều rộng khác nhau. Dùng để thúc giục dân chúng, nên gọi là vật vật. Tất cả bộ thuộc của vật đều từ vật.",
+      "nhom_bo": "Bộ Vật"
+    },
+    {
+      "index": 360,
+      "volume": 9,
+      "radical": "冄部",
+      "head_char": "冄",
+      "head_shuowen_zh": "毛冄冄也。象形。凡冄之屬皆从冄。",
+      "han_viet": "Nhiễm",
+      "nghia_viet": "Lông mềm mại, uốn lượn. Hình tượng hóa. Mọi bộ phận thuộc nhóm này đều mang bộ Nhiễm.",
+      "nhom_bo": "Bộ Nhiễm"
+    },
+    {
+      "index": 361,
+      "volume": 9,
+      "radical": "而部",
+      "head_char": "而",
+      "head_shuowen_zh": "頰毛也。象毛之形。《周禮》曰：“作其鱗之而。”凡而之屬皆从而。",
+      "han_viet": "Nhi",
+      "nghia_viet": "Lông má. Tượng hình lông. Kinh Lễ Chu nói: 'Làm cho râu của nó.' Tất cả bộ thuộc của nhi đều từ nhi.",
+      "nhom_bo": "Bộ Nhi"
+    },
+    {
+      "index": 362,
+      "volume": 9,
+      "radical": "豕部",
+      "head_char": "豕",
+      "head_shuowen_zh": "彘也。竭其尾，故謂之豕。象毛足而後有尾。讀與豨同。凡豕之屬皆从豕。",
+      "han_viet": "Thỉ",
+      "nghia_viet": "Là loài lợn. Vì nó xòe đuôi ra nên gọi là thỉ. Hình tượng lông chân rồi mới có đuôi. Đọc giống như chữ hỉ. Tất cả các chữ thuộc bộ thỉ đều viết từ bộ này.",
+      "nhom_bo": "Loài lợn"
+    },
+    {
+      "index": 363,
+      "volume": 9,
+      "radical": "㣇部",
+      "head_char": "㣇",
+      "head_shuowen_zh": "脩豪獸。一曰河内名豕也。从彑，下象毛足。凡㣇之屬皆从㣇。讀若弟。",
+      "han_viet": "Dịch",
+      "nghia_viet": "Là loài thú lông dài. Một nghĩa là người Hà Nội gọi lợn là vậy. Hình thành từ bộ ký, phần dưới tượng hình chân và lông. Tất cả các chữ thuộc bộ dịch đều viết từ bộ này.",
+      "nhom_bo": "Loài thú"
+    },
+    {
+      "index": 364,
+      "volume": 9,
+      "radical": "彑部",
+      "head_char": "彑",
+      "head_shuowen_zh": "豕之頭。象其銳，而上見也。凡彑之屬皆从彑。讀若罽。",
+      "han_viet": "Ký",
+      "nghia_viet": "Là đầu của loài lợn. Tượng hình sự nhọn và phần trên lộ ra. Tất cả các chữ thuộc bộ ký đều viết từ bộ này.",
+      "nhom_bo": "Đầu lợn"
+    },
+    {
+      "index": 365,
+      "volume": 9,
+      "radical": "豚部",
+      "head_char": "豚",
+      "head_shuowen_zh": "小豕也。从彖省，象形。从又持肉，以給祠祀。凡豚之屬皆从豚。",
+      "han_viet": "Đồn",
+      "nghia_viet": "Đồn là loài lợn con nhỏ, được hình thành từ nét tượng hình của chú lợn đang cầm thịt để cúng tế.",
+      "nhom_bo": "Bộ Đồn"
+    },
+    {
+      "index": 366,
+      "volume": 9,
+      "radical": "豸部",
+      "head_char": "豸",
+      "head_shuowen_zh": "獸長𦟝，行豸豸然，欲有所司殺形。凡豸之屬皆从豸。",
+      "han_viet": "Trĩ",
+      "nghia_viet": "Trĩ chỉ những loài thú dài đuôi, dáng đi chầm chậm và có vẻ như muốn trừng phạt kẻ ác.",
+      "nhom_bo": "Bộ Trĩ"
+    },
+    {
+      "index": 367,
+      "volume": 9,
+      "radical": "𤉡部",
+      "head_char": "𤉡",
+      "head_shuowen_zh": "如野牛而青。象形。與禽、离頭同。凡𤉡之屬皆从𤉡。",
+      "han_viet": "Hủy",
+      "nghia_viet": "Hủy là giống vật trông như bò rừng nhưng thân màu xanh, được vẽ theo hình dáng thực tế của nó.",
+      "nhom_bo": "Bộ Hủy"
+    },
+    {
+      "index": 368,
+      "volume": 9,
+      "radical": "易部",
+      "head_char": "易",
+      "head_shuowen_zh": "蜥易，蝘蜓，守宮也。象形。《祕書》說：日月爲易，象陰陽也。一曰从勿。凡易之屬皆从易。",
+      "han_viet": "Dịch",
+      "nghia_viet": "Dịch là loài thằn lằn (còn gọi là ếch đất), nét chữ tượng hình con vật này; sách cổ còn giải thích ý nghĩa âm dương qua mặt trời và mặt trăng.",
+      "nhom_bo": "Bộ Dịch"
+    },
+    {
+      "index": 369,
+      "volume": 9,
+      "radical": "象部",
+      "head_char": "象",
+      "head_shuowen_zh": "長鼻牙，南越大獸，三秊一乳，象耳牙四足之形。凡象之屬皆从象。",
+      "han_viet": "Tượng",
+      "nghia_viet": "Con voi, động vật có vòi dài",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 370,
+      "volume": 10,
+      "radical": "馬部",
+      "head_char": "馬",
+      "head_shuowen_zh": "怒也。武也。象馬頭髦尾四足之形。凡馬之屬皆从馬。",
+      "han_viet": "Mã",
+      "nghia_viet": "Ngựa, con vật mạnh mẽ",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 371,
+      "volume": 10,
+      "radical": "𢊁部",
+      "head_char": "𢊁",
+      "head_shuowen_zh": "解𢊁，獸也，似山牛，一角。古者決訟，令觸不直。象形，从豸省。凡𢊁之屬皆从𢊁。",
+      "han_viet": "Trãi",
+      "nghia_viet": "Trãi là loài thú giống bò rừng nhưng chỉ có một sừng, xưa kia dùng để xử lý tranh chấp bằng cách bắt nó chạm vào người không đúng.",
+      "nhom_bo": "Bộ Trãi"
+    },
+    {
+      "index": 372,
+      "volume": 10,
+      "radical": "鹿部",
+      "head_char": "鹿",
+      "head_shuowen_zh": "獸也。象頭角四足之形。鳥鹿足相似，从匕。凡鹿之屬皆从鹿。",
+      "han_viet": "Lộc",
+      "nghia_viet": "Con hươu, động vật có đầu và bốn chân",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 373,
+      "volume": 10,
+      "radical": "麤部",
+      "head_char": "麤",
+      "head_shuowen_zh": "行超遠也。从三鹿。凡麤之屬皆从麤。",
+      "han_viet": "Thô",
+      "nghia_viet": "Chạy nhanh vượt xa, từ ba con hươu",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 374,
+      "volume": 10,
+      "radical": "㲋部",
+      "head_char": "㲋",
+      "head_shuowen_zh": "獸也。似兔，青色而大。象形。頭與兔同，足與鹿同。凡㲋之屬皆从㲋。",
+      "han_viet": "Xước",
+      "nghia_viet": "Xước là loài thú trông như thỏ nhưng thân hình to lớn và màu xanh, nét chữ vẽ đầu giống thỏ còn chân giống hươu.",
+      "nhom_bo": "Bộ Xước"
+    },
+    {
+      "index": 375,
+      "volume": 10,
+      "radical": "兔部",
+      "head_char": "兔",
+      "head_shuowen_zh": "獸名。象踞，後其尾形。兔頭與㲋頭同。凡兔之屬皆从兔。",
+      "han_viet": "Thỏ",
+      "nghia_viet": "Thỏ là loài động vật có vú thuộc bộ Gặm nhấm hoặc Thỏ hình, được mô tả trong Thuyết Văn như hình dáng con vật đang ngồi với đuôi cong về phía sau.",
+      "nhom_bo": "Bộ Thỏ"
+    },
+    {
+      "index": 376,
+      "volume": 10,
+      "radical": "萈部",
+      "head_char": "萈",
+      "head_shuowen_zh": "山羊細角者。从兔足，𥄕聲。凡萈之屬皆从萈。讀若丸。寬字从此。",
+      "han_viet": "Hoàn",
+      "nghia_viet": "Dáng vẻ của dê núi có sừng nhỏ. Bộ thủ này tượng hình chân thỏ và âm thanh phát ra.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 377,
+      "volume": 10,
+      "radical": "犬部",
+      "head_char": "犬",
+      "head_shuowen_zh": "狗之有縣蹏者也。象形。孔子曰：“視犬之字如畫狗也。”凡犬之屬皆从犬。",
+      "han_viet": "Khuyển",
+      "nghia_viet": "Con chó có móng vuốt treo, hình vẽ con chó",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 378,
+      "volume": 10,
+      "radical": "㹜部",
+      "head_char": "㹜",
+      "head_shuowen_zh": "兩犬相齧也。从二犬。凡㹜之屬皆从犾。",
+      "han_viet": "Ngân",
+      "nghia_viet": "Ngân biểu thị hành động hai con chó cắn nhau hoặc sủa đối đầu, đồng thời cũng mang nghĩa là lời nói thô tục, thường dùng để chỉ tiếng kêu gào của chó.",
+      "nhom_bo": "Bộ Ngân"
+    },
+    {
+      "index": 379,
+      "volume": 10,
+      "radical": "鼠部",
+      "head_char": "鼠",
+      "head_shuowen_zh": "穴蟲之緫名也。象形。凡鼠之屬皆从鼠。",
+      "han_viet": "Thử",
+      "nghia_viet": "Thử là tên gọi chung cho các loài động vật sống trong hang hốc như chuột, được mô tả bằng hình tượng con vật có đuôi dài và tai nhọn.",
+      "nhom_bo": "Bộ Thử"
+    },
+    {
+      "index": 380,
+      "volume": 10,
+      "radical": "能部",
+      "head_char": "能",
+      "head_shuowen_zh": "熊屬。足似鹿。从肉㠯聲。能獸堅中，故稱賢能；而彊壯，稱能傑也。凡能之屬皆从能。",
+      "han_viet": "Năng",
+      "nghia_viet": "Thuộc họ gấu. Chân giống hươu. Gồm chữ thịt và thanh âm. Con thú năng có thân chắc nịch nên gọi là hiền năng; còn mạnh mẽ thì gọi là năng kiệt. Tất cả các từ thuộc bộ này đều có thành phần.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 381,
+      "volume": 10,
+      "radical": "熊部",
+      "head_char": "熊",
+      "head_shuowen_zh": "獸似豕。山居，冬蟄。从能，炎省聲。凡熊之屬皆从熊。",
+      "han_viet": "Hùng",
+      "nghia_viet": "Hùng là loài thú lớn trông giống lợn, thường sinh sống ở vùng núi và ngủ đông vào mùa đông, có nguồn gốc từ chữ Nham kết hợp với âm tiết Viêm.",
+      "nhom_bo": "Bộ Hùng"
+    },
+    {
+      "index": 382,
+      "volume": 10,
+      "radical": "火部",
+      "head_char": "火",
+      "head_shuowen_zh": "燬也。南方之行，炎而上。象形。凡火之屬皆从火。",
+      "han_viet": "Hỏa",
+      "nghia_viet": "Đốt cháy. Hành động của phương Nam, nóng và bốc lên cao. Hình tượng ngọn lửa. Tất cả các từ thuộc bộ này đều có thành phần.",
+      "nhom_bo": "Tự nhiên"
+    },
+    {
+      "index": 383,
+      "volume": 10,
+      "radical": "炎部",
+      "head_char": "炎",
+      "head_shuowen_zh": "火光上也。从重火。凡炎之屬皆从炎。",
+      "han_viet": "Viêm",
+      "nghia_viet": "Viêm chỉ ngọn lửa cháy rực rỡ hoặc ánh sáng mạnh, được cấu tạo bởi hai chữ Hỏa xếp chồng lên nhau để biểu thị sự bùng cháy dữ dội.",
+      "nhom_bo": "Bộ Viêm"
+    },
+    {
+      "index": 384,
+      "volume": 10,
+      "radical": "黑部",
+      "head_char": "黑",
+      "head_shuowen_zh": "火所熏之色也。从炎，上出𡆧。𡆧，古窻字。凡黑之屬皆从黑。",
+      "han_viet": "Hắc",
+      "nghia_viet": "Màu sắc bị lửa hun khói. Gồm chữ diêm và phần trên là chữ𡆧 (chữ cổ của cửa sổ). Tất cả các từ thuộc bộ này đều có thành phần.",
+      "nhom_bo": "Màu sắc"
+    },
+    {
+      "index": 385,
+      "volume": 10,
+      "radical": "囪部",
+      "head_char": "囪",
+      "head_shuowen_zh": "在牆曰牖，在屋曰囪。象形。凡囪之屬皆从囪。",
+      "han_viet": "Thông",
+      "nghia_viet": "Thông là lỗ thông gió hoặc ống khói nằm trên tường gọi là cửa sổ, còn khi nằm trên mái nhà thì gọi là ống khói, được vẽ hình tượng một cái ống dẫn khí.",
+      "nhom_bo": "Bộ Thông"
+    },
+    {
+      "index": 386,
+      "volume": 10,
+      "radical": "焱部",
+      "head_char": "焱",
+      "head_shuowen_zh": "火華也。从三火。凡焱之屬皆从焱。",
+      "han_viet": "Diệm",
+      "nghia_viet": "Lửa cháy lan rộng, hình thành từ ba chữ lửa xếp chồng lên nhau.",
+      "nhom_bo": "Bộ Lửa"
+    },
+    {
+      "index": 387,
+      "volume": 10,
+      "radical": "炙部",
+      "head_char": "炙",
+      "head_shuowen_zh": "炮肉也。从肉在火上。凡炙之屬皆从炙。",
+      "han_viet": "Chích",
+      "nghia_viet": "Nướng thịt bằng cách đặt trên lửa, biểu thị hành động chế biến thực phẩm trực tiếp trên nhiệt độ cao.",
+      "nhom_bo": "Bộ Nướng"
+    },
+    {
+      "index": 388,
+      "volume": 10,
+      "radical": "赤部",
+      "head_char": "赤",
+      "head_shuowen_zh": "南方色也。从大从火。凡赤之屬皆从赤。",
+      "han_viet": "Xích",
+      "nghia_viet": "Màu phương Nam. Gồm bộ Đại và bộ Hỏa. Tất cả các chữ thuộc nhóm Xích đều lấy Xích làm bộ.",
+      "nhom_bo": "Triết lý · Màu sắc"
+    },
+    {
+      "index": 389,
+      "volume": 10,
+      "radical": "大部",
+      "head_char": "大",
+      "head_shuowen_zh": "天大，地大，人亦大。故大象人形。古文𠘲也。凡大之屬皆从大。",
+      "han_viet": "Đại",
+      "nghia_viet": "Trời lớn, đất lớn, người cũng lớn. Vì vậy hình tượng giống hình người. Chữ cổ văn là 𠘲. Tất cả các chữ thuộc nhóm Đại đều lấy Đại làm bộ.",
+      "nhom_bo": "Triết lý · Kích thước"
+    },
+    {
+      "index": 390,
+      "volume": 10,
+      "radical": "亦部",
+      "head_char": "亦",
+      "head_shuowen_zh": "人之臂亦也。从大，象兩亦之形。凡亦之屬皆从亦。",
+      "han_viet": "Diệc",
+      "nghia_viet": "Cánh tay người, hình tượng hóa từ chữ đại và nét vẽ mô tả hình dáng hai cánh tay.",
+      "nhom_bo": "Bộ Cánh Tay"
+    },
+    {
+      "index": 391,
+      "volume": 10,
+      "radical": "夨部",
+      "head_char": "夨",
+      "head_shuowen_zh": "傾頭也。从大，象形。凡夨之屬皆从夨。",
+      "han_viet": "Trắc",
+      "nghia_viet": "Đầu nghiêng sang một bên, biểu thị trạng thái đầu không thẳng hàng với thân mình.",
+      "nhom_bo": "Bộ Đầu Nghiêng"
+    },
+    {
+      "index": 392,
+      "volume": 10,
+      "radical": "夭部",
+      "head_char": "夭",
+      "head_shuowen_zh": "屈也。从大，象形。凡夭之屬皆从夭。",
+      "han_viet": "Yêu",
+      "nghia_viet": "Gãy. Gồm bộ Đại, tượng hình. Tất cả các chữ thuộc nhóm Yêu đều lấy Yêu làm bộ.",
+      "nhom_bo": "Triết lý · Sự vật"
+    },
+    {
+      "index": 393,
+      "volume": 10,
+      "radical": "交部",
+      "head_char": "交",
+      "head_shuowen_zh": "交脛也。从大，象交形。凡交之屬皆从交。",
+      "han_viet": "Giao",
+      "nghia_viet": "Chân giao nhau. Gồm bộ Đại, tượng hình sự giao nhau. Tất cả các chữ thuộc nhóm Giao đều lấy Giao làm bộ.",
+      "nhom_bo": "Triết lý · Hành động"
+    },
+    {
+      "index": 394,
+      "volume": 10,
+      "radical": "尣部",
+      "head_char": "尣",
+      "head_shuowen_zh": "𤿑，曲脛也。从大，象偏曲之形。凡𡯂之屬皆从𡯂。",
+      "han_viet": "Uông",
+      "nghia_viet": "Chân bị cong queo hoặc cụt, mô tả hình dáng lệch lạc của chi dưới.",
+      "nhom_bo": "Bộ Chân Cong"
+    },
+    {
+      "index": 395,
+      "volume": 10,
+      "radical": "壺部",
+      "head_char": "壺",
+      "head_shuowen_zh": "昆吾圜器也。象形。从大，象其蓋也。凡壷之屬皆从壷。",
+      "han_viet": "Hồ",
+      "nghia_viet": "Là đồ vật tròn của người nước Côn Ngô. Tượng hình. Hình thành từ bộ đại, tượng hình nắp của nó. Tất cả các chữ thuộc bộ hồ đều viết từ bộ này.",
+      "nhom_bo": "Chén"
+    },
+    {
+      "index": 396,
+      "volume": 10,
+      "radical": "壹部",
+      "head_char": "壹",
+      "head_shuowen_zh": "專壹也。从壺吉聲。凡壹之屬皆从壹。",
+      "han_viet": "Nhất",
+      "nghia_viet": "Chuyên nhất. Gồm bộ Hổ và thanh âm Cát. Tất cả các chữ thuộc nhóm Nhất đều lấy Nhất làm bộ.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 397,
+      "volume": 10,
+      "radical": "㚔部",
+      "head_char": "㚔",
+      "head_shuowen_zh": "所以驚人也。从大从𢆉。一曰大聲也。凡㚔之屬皆从㚔。一曰讀若瓠。一曰俗語以盜不止爲㚔，㚔讀若籋。",
+      "han_viet": "Niếp",
+      "nghia_viet": "Niếp: Dụng cụ tra tấn thời cổ dùng để gây kinh hãi người; cũng chỉ tiếng lớn hoặc kẻ ác. Một cách đọc khác là 'hú' (bầu dục) hoặc 'niếp' (thường gọi cho trộm cắp liên tục).",
+      "nhom_bo": "Bộ Niếp"
+    },
+    {
+      "index": 398,
+      "volume": 10,
+      "radical": "奢部",
+      "head_char": "奢",
+      "head_shuowen_zh": "張也。从大者聲。凡奢之屬皆从奢。",
+      "han_viet": "Xa",
+      "nghia_viet": "Xa: Hành động căng ra, mở rộng; mang nghĩa phô trương, hoang phí hoặc phóng đại.",
+      "nhom_bo": "Bộ Xa"
+    },
+    {
+      "index": 399,
+      "volume": 10,
+      "radical": "亢部",
+      "head_char": "亢",
+      "head_shuowen_zh": "人頸也。从大省，象頸脈形。凡亢之屬皆从亢。",
+      "han_viet": "Cang",
+      "nghia_viet": "Cang: Chỉ cổ người; hình tượng hóa mạch cổ. Cũng có thể hiểu là cao, kiêu ngạo, hung bạo hoặc tài năng.",
+      "nhom_bo": "Bộ Cang"
+    },
+    {
+      "index": 400,
+      "volume": 10,
+      "radical": "夲部",
+      "head_char": "夲",
+      "head_shuowen_zh": "進趣也。从大从十。大十，猶兼十人也。凡𠦍之屬皆从𠦍。讀若滔。",
+      "han_viet": "Thao",
+      "nghia_viet": "Thao: Hành động tiến lên nhanh chóng, chạy đi chạy lại. Biểu tượng của sự khởi nguồn, gốc rễ; cách đọc tương tự 'tào'.",
+      "nhom_bo": "Bộ Thao"
+    },
+    {
+      "index": 401,
+      "volume": 10,
+      "radical": "夰部",
+      "head_char": "夰",
+      "head_shuowen_zh": "放也。从大而八分也。凡夰之屬皆从夰。",
+      "han_viet": "Cảo",
+      "nghia_viet": "Cảo: Hành động buông thả, phóng túng; cấu tạo từ hình ảnh lớn chia thành tám phần.",
+      "nhom_bo": "Bộ Cảo"
+    },
+    {
+      "index": 402,
+      "volume": 10,
+      "radical": "亣部",
+      "head_char": "亣",
+      "head_shuowen_zh": "籒文大，改古文。亦象人形。凡大之屬皆从大。",
+      "han_viet": "Thái",
+      "nghia_viet": "Thái: Phiên bản văn cổ của chữ 'đại' (lớn); cũng tượng hình người. Tất cả các bộ thủ thuộc nhóm này đều liên quan đến ý nghĩa lớn.",
+      "nhom_bo": "Bộ Thái"
+    },
+    {
+      "index": 403,
+      "volume": 10,
+      "radical": "夫部",
+      "head_char": "夫",
+      "head_shuowen_zh": "丈夫也。从大，一以象簪也。周制以八寸爲尺，十尺爲丈。人長八尺，故曰丈夫。凡夫之屬皆从夫。",
+      "han_viet": "Phu",
+      "nghia_viet": "Người đàn ông trưởng thành",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 404,
+      "volume": 10,
+      "radical": "立部",
+      "head_char": "立",
+      "head_shuowen_zh": "住也。从大立一之上。凡立之屬皆从立。",
+      "han_viet": "Lập",
+      "nghia_viet": "Dừng lại, đứng vững. Hình ảnh con người đứng trên một mặt phẳng.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 405,
+      "volume": 10,
+      "radical": "竝部",
+      "head_char": "竝",
+      "head_shuowen_zh": "併也。从二立。凡竝之屬皆从竝。",
+      "han_viet": "Tịnh",
+      "nghia_viet": "Nghĩa là cùng nhau đứng hoặc hợp lại. Bộ này dùng để chỉ các từ mang ý nghĩa kết hợp, liên kết.",
+      "nhom_bo": "Bộ Tịnh"
+    },
+    {
+      "index": 406,
+      "volume": 10,
+      "radical": "囟部",
+      "head_char": "囟",
+      "head_shuowen_zh": "頭會，匘蓋也。象形。凡囟之屬皆从囟。",
+      "han_viet": "Tín",
+      "nghia_viet": "Chỉ phần đỉnh đầu nơi các đường sọ gặp nhau, hình ảnh tượng trưng cho cấu trúc hộp sọ.",
+      "nhom_bo": "Bộ Tín"
+    },
+    {
+      "index": 407,
+      "volume": 10,
+      "radical": "思部",
+      "head_char": "思",
+      "head_shuowen_zh": "容也。从心囟聲。凡思之屬皆从思。",
+      "han_viet": "Tư",
+      "nghia_viet": "Nghĩa là dung nạp, suy nghĩ. Bộ này được tạo từ tâm và âm tín, dùng để chỉ các hành động tư duy.",
+      "nhom_bo": "Bộ Tư"
+    },
+    {
+      "index": 408,
+      "volume": 10,
+      "radical": "心部",
+      "head_char": "心",
+      "head_shuowen_zh": "人心，土藏，在身之中。象形。博士說以爲火藏。凡心之屬皆从心。",
+      "han_viet": "Tâm",
+      "nghia_viet": "Trái tim con người, nơi đất ẩn chứa, nằm trong thân thể. Hình tượng. Các học giả cho rằng đây là nơi lửa ẩn chứa. Tất cả các chữ thuộc bộ Tâm đều bắt nguồn từ Tâm.",
+      "nhom_bo": "Bộ Tâm"
+    },
+    {
+      "index": 409,
+      "volume": 10,
+      "radical": "惢部",
+      "head_char": "惢",
+      "head_shuowen_zh": "心疑也。从三心。凡惢之屬皆从惢。讀若《易》“旅瑣瑣”。",
+      "han_viet": "Nhụy",
+      "nghia_viet": "Chỉ trạng thái lòng nghi ngờ, dao động. Bộ này gồm ba trái tim, biểu thị sự phân vân nhiều lần.",
+      "nhom_bo": "Bộ Nhụy"
+    },
+    {
+      "index": 410,
+      "volume": 11,
+      "radical": "水部",
+      "head_char": "水",
+      "head_shuowen_zh": "凖也。北方之行。象眾水並流，中有微陽之气也。凡水之屬皆从水。",
+      "han_viet": "Thủy",
+      "nghia_viet": "Nghĩa là mực thước, chuẩn mực. Đây là hành của phương Bắc, tượng trưng cho dòng nước chảy cùng nhau với hơi dương ở giữa.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 411,
+      "volume": 11,
+      "radical": "沝部",
+      "head_char": "沝",
+      "head_shuowen_zh": "二水也。闕。凡沝之屬皆从沝。",
+      "han_viet": "Chuẩn",
+      "nghia_viet": "Chỉ hai dòng nước hoặc vùng đất nhiều sông suối. Bộ này dùng để chỉ các từ liên quan đến nhiều nước.",
+      "nhom_bo": "Bộ Chuẩn"
+    },
+    {
+      "index": 412,
+      "volume": 11,
+      "radical": "瀕部",
+      "head_char": "瀕",
+      "head_shuowen_zh": "水厓。人所賓附，頻蹙不前而止。从頁从涉。凡頻之屬皆从頻。",
+      "han_viet": "Tần",
+      "nghia_viet": "Tần: Nước ở mép bờ. Người đến gần mà dừng lại không tiến thêm nữa.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 413,
+      "volume": 11,
+      "radical": "𡿨部",
+      "head_char": "𡿨",
+      "head_shuowen_zh": "水小流也。《周禮》：“匠人爲溝洫，㭒廣五寸，二㭒爲耦；一耦之伐，廣尺、深尺，謂之𡿨。”倍𡿨謂之遂；倍遂曰溝；倍溝曰洫；倍洫曰巜。凡𡿨之屬皆从𡿨。",
+      "han_viet": "Quái",
+      "nghia_viet": "Quái: Dòng nước nhỏ chảy ra. Theo sách Lễ Ký, con người làm rãnh mương rộng năm tấc, hai dòng như thế gọi là một cặp; việc đào một cặp đó rộng một thước, sâu một trượng gọi là Quái.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 414,
+      "volume": 11,
+      "radical": "巜部",
+      "head_char": "巜",
+      "head_shuowen_zh": "水流澮澮也。方百里爲巜，廣二尋，深二仞。凡巜之屬皆从巜。",
+      "han_viet": "Cối",
+      "nghia_viet": "Cối: Dòng nước chảy róc rách. Một vùng đất vuông trăm dặm có dòng nước lớn gọi là Cối, rộng hai tầm, sâu hai trượng.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 415,
+      "volume": 11,
+      "radical": "川部",
+      "head_char": "川",
+      "head_shuowen_zh": "貫穿通流水也。《虞書》曰：“濬𡿨巜，距川。”言深𡿨巜之水會爲川也。凡川之屬皆从川。",
+      "han_viet": "Xuyên",
+      "nghia_viet": "Xuyên: Dòng nước xuyên suốt chảy thông. Sách Thư Kinh nói: 'Đào sâu rãnh mương Cối để ngăn chặn dòng Xuyên', nghĩa là các dòng nước nhỏ hội tụ lại thành sông lớn.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 416,
+      "volume": 11,
+      "radical": "泉部",
+      "head_char": "泉",
+      "head_shuowen_zh": "水原也。象水流出成川形。凡泉之屬皆从泉。",
+      "han_viet": "Tuyền",
+      "nghia_viet": "Tuyền: Nguồn nước. Hình tượng dòng nước chảy ra tạo thành hình sông.",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 417,
+      "volume": 11,
+      "radical": "灥部",
+      "head_char": "灥",
+      "head_shuowen_zh": "三泉也。闕。凡灥之屬皆从灥。",
+      "han_viet": "Tuyên",
+      "nghia_viet": "Ba mạch nước ngầm gặp nhau. (Ghi chú: Phần giải thích còn thiếu trong bản gốc).",
+      "nhom_bo": "Thiên nhiên"
+    },
+    {
+      "index": 418,
+      "volume": 11,
+      "radical": "永部",
+      "head_char": "永",
+      "head_shuowen_zh": "長也。象水坙理之長。《詩》曰：“江之永矣。”凡永之屬皆从永。",
+      "han_viet": "Vĩnh",
+      "nghia_viet": "Dài. Tượng hình dòng nước dài thâu tóm lẽ trời đất. Kinh Thi nói: 'Dòng sông Vĩnh kia dài vô cùng.' Tất cả bộ thủ Vĩnh đều thuộc nhóm này.",
+      "nhom_bo": "Triết lý · Nước"
+    },
+    {
+      "index": 419,
+      "volume": 11,
+      "radical": "𠂢部",
+      "head_char": "𠂢",
+      "head_shuowen_zh": "水之衺流，別也。从反永。凡𠂢之屬皆从𠂢。讀若稗縣。",
+      "han_viet": "Phái",
+      "nghia_viet": "Phái: Dòng nước chảy xiết tách biệt. Chữ này viết ngược lại chữ Vĩnh (dòng nước dài).",
+      "nhom_bo": "Bộ Thủy"
+    },
+    {
+      "index": 420,
+      "volume": 11,
+      "radical": "谷部",
+      "head_char": "谷",
+      "head_shuowen_zh": "泉出通川爲谷。从水半見，出於口。凡谷之屬皆从谷。",
+      "han_viet": "Cốc",
+      "nghia_viet": "Nước phun ra thông suốt thành khe suối gọi là cốc. Bộ này tượng hình nước chảy một nửa lộ ra từ miệng núi.",
+      "nhom_bo": "Cốc"
+    },
+    {
+      "index": 421,
+      "volume": 11,
+      "radical": "仌部",
+      "head_char": "仌",
+      "head_shuowen_zh": "凍也。象水凝之形。凡仌之屬皆从仌。",
+      "han_viet": "Băng",
+      "nghia_viet": "Nghĩa là đóng băng, tượng hình giọt nước đông cứng lại.",
+      "nhom_bo": "Băng"
+    },
+    {
+      "index": 422,
+      "volume": 11,
+      "radical": "雨部",
+      "head_char": "雨",
+      "head_shuowen_zh": "水从雲下也。一象天，冂象雲，水霝其閒也。凡雨之屬皆从雨。",
+      "han_viet": "Vũ",
+      "nghia_viet": "Nước rơi xuống từ trên mây. Bộ này tượng trời ở trên, mây ở dưới và giọt nước rơi giữa hai tầng đó.",
+      "nhom_bo": "Vũ"
+    },
+    {
+      "index": 423,
+      "volume": 11,
+      "radical": "雲部",
+      "head_char": "雲",
+      "head_shuowen_zh": "山川气也。从雨，云象雲回轉形。凡雲之屬皆从雲。",
+      "han_viet": "Vân",
+      "nghia_viet": "Khí của núi sông gọi là vân. Bộ này lấy mưa làm đầu và hình chữ vân tượng trưng cho sự cuộn tròn của đám mây.",
+      "nhom_bo": "Vân"
+    },
+    {
+      "index": 424,
+      "volume": 11,
+      "radical": "魚部",
+      "head_char": "魚",
+      "head_shuowen_zh": "水蟲也。象形。魚尾與燕尾相似。凡魚之屬皆从魚。",
+      "han_viet": "Ngư",
+      "nghia_viet": "Là loài sinh vật sống dưới nước, bộ này tượng hình con cá với đuôi giống đuôi chim yến.",
+      "nhom_bo": "Ngư"
+    },
+    {
+      "index": 425,
+      "volume": 11,
+      "radical": "𩺰部",
+      "head_char": "𩺰",
+      "head_shuowen_zh": "二魚也。凡𩺰之屬皆从𩺰。",
+      "han_viet": "Ngư",
+      "nghia_viet": "Chỉ hai con cá xếp cạnh nhau. Bộ này dùng để chỉ các từ thuộc nhóm liên quan đến cá.",
+      "nhom_bo": "Ngư"
+    },
+    {
+      "index": 426,
+      "volume": 11,
+      "radical": "燕部",
+      "head_char": "燕",
+      "head_shuowen_zh": "玄鳥也。籋口，布翄，枝尾。象形。凡燕之屬皆从燕。",
+      "han_viet": "Yến",
+      "nghia_viet": "Là loài chim đen (chim én), có mỏ cong vút, cánh trải rộng và đuôi phân nhánh nhiều cành.",
+      "nhom_bo": "Bộ Yến"
+    },
+    {
+      "index": 427,
+      "volume": 11,
+      "radical": "龍部",
+      "head_char": "龍",
+      "head_shuowen_zh": "鱗蟲之長。能幽，能明，能細，能巨，能短，能長；春分而登天，秋分而潛淵。从肉，飛之形，童省聲。凡龍之屬皆从龍。",
+      "han_viet": "Long",
+      "nghia_viet": "Là loài thú có vảy đứng đầu, linh hoạt giữa tối sáng, nhỏ lớn, ngắn dài; mùa xuân chia đều thì lên trời, mùa thu chia đều thì lặn xuống vực sâu.",
+      "nhom_bo": "Bộ Long"
+    },
+    {
+      "index": 428,
+      "volume": 11,
+      "radical": "飛部",
+      "head_char": "飛",
+      "head_shuowen_zh": "鳥翥也。象形。凡飛之屬皆从飛。",
+      "han_viet": "Phi",
+      "nghia_viet": "Con chim cất cánh bay lên. Hình tượng con chim đang bay.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 429,
+      "volume": 11,
+      "radical": "非部",
+      "head_char": "非",
+      "head_shuowen_zh": "違也。从飛下翄，取其相背。凡非之屬皆从非。",
+      "han_viet": "Phi",
+      "nghia_viet": "Vi phạm, trái ngược. Bộ này lấy hình cánh chim (phi) ở dưới và đuôi (thùy) ở trên, biểu thị ý nghĩa hai bên quay lưng lại nhau.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 430,
+      "volume": 11,
+      "radical": "卂部",
+      "head_char": "卂",
+      "head_shuowen_zh": "疾飛也。从飛而羽不見。凡卂之屬皆从卂。",
+      "han_viet": "Tấn",
+      "nghia_viet": "Bay nhanh. Bộ này lấy hình cánh chim (phi) nhưng không thấy lông vũ.",
+      "nhom_bo": "Hành động"
+    },
+    {
+      "index": 431,
+      "volume": 12,
+      "radical": "𠃉部",
+      "head_char": "𠃉",
+      "head_shuowen_zh": "玄鳥也。齊魯謂之𠃉。取其鳴自呼。象形。凡𠃉之屬借从𠃉。",
+      "han_viet": "Ất",
+      "nghia_viet": "Con chim huyền. Người nước Tề và Lỗ gọi là Ất. Lấy ý nghĩa con chim kêu tự xưng tên của mình.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 432,
+      "volume": 12,
+      "radical": "不部",
+      "head_char": "不",
+      "head_shuowen_zh": "鳥飛上翔不下來也。从一，一猶天也。象形。凡不之屬皆从不。",
+      "han_viet": "Bất",
+      "nghia_viet": "Con chim bay lên cao và không xuống. Bộ này lấy hình một đường ngang tượng trưng cho trời.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 433,
+      "volume": 12,
+      "radical": "至部",
+      "head_char": "至",
+      "head_shuowen_zh": "鳥飛从高下至地也。从一，一猶地也。象形。不，上去；而至，下來也。凡至之屬皆从至。",
+      "han_viet": "Chí",
+      "nghia_viet": "Con chim bay từ cao xuống thấp đến mặt đất. Bộ này lấy hình một đường ngang tượng trưng cho đất.",
+      "nhom_bo": "Động vật"
+    },
+    {
+      "index": 434,
+      "volume": 12,
+      "radical": "西部",
+      "head_char": "西",
+      "head_shuowen_zh": "鳥在巢上。象形。日在西方而鳥棲，故因以爲東西之西。凡西之屬皆从西。",
+      "han_viet": "Tây",
+      "nghia_viet": "Con chim đậu trên tổ. Hình tượng con chim đang đậu. Vì mặt trời ở phương Tây và chim thường đậu vào lúc này nên dùng để chỉ phương Tây.",
+      "nhom_bo": "Thiên nhiên"
+    },
+    {
+      "index": 435,
+      "volume": 12,
+      "radical": "鹵部",
+      "head_char": "鹵",
+      "head_shuowen_zh": "西方鹹地也。从西省，象鹽形。安定有鹵縣。東方謂之㡿，西方謂之鹵。凡鹵之屬皆从鹵。",
+      "han_viet": "Lỗ",
+      "nghia_viet": "Đất mặn ở phương Tây. Bộ này lấy hình chữ Tây và tượng hình muối.",
+      "nhom_bo": "Thiên nhiên"
+    },
+    {
+      "index": 436,
+      "volume": 12,
+      "radical": "鹽部",
+      "head_char": "鹽",
+      "head_shuowen_zh": "鹹也。从鹵監聲。古者，宿沙初作煑海鹽。凡鹽之屬皆从鹽。",
+      "han_viet": "Diêm",
+      "nghia_viet": "Muối. Bộ này lấy bộ Lỗ làm ý, thanh là Giám. Thời xưa người nước Sở Sa đã chế biến muối từ biển. Tất cả các chữ thuộc nhóm muối đều lấy Diêm làm bộ.",
+      "nhom_bo": "Dụng cụ"
+    },
+    {
+      "index": 437,
+      "volume": 12,
+      "radical": "戶部",
+      "head_char": "戶",
+      "head_shuowen_zh": "護也。半門曰戶。象形。凡戶之屬皆从戶。",
+      "han_viet": "Hộ",
+      "nghia_viet": "Bảo vệ. Cửa nửa mở gọi là Hộ. Chữ này tượng hình. Tất cả các chữ thuộc nhóm cửa đều lấy Hộ làm bộ.",
+      "nhom_bo": "Cơ thể"
+    },
+    {
+      "index": 438,
+      "volume": 12,
+      "radical": "門部",
+      "head_char": "門",
+      "head_shuowen_zh": "聞也。从二戶。象形。凡門之屬皆从門。",
+      "han_viet": "Môn",
+      "nghia_viet": "Cửa. Nghĩa là nghe. Hình thành từ hai chữ hộ. Tượng hình. Tất cả các bộ thủ thuộc loại cửa đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 439,
+      "volume": 12,
+      "radical": "耳部",
+      "head_char": "耳",
+      "head_shuowen_zh": "主聽也。象形。凡耳之屬皆从耳。",
+      "han_viet": "Nhĩ",
+      "nghia_viet": "Tai. Chức năng chính là nghe. Tượng hình. Tất cả các bộ thủ thuộc loại tai đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 440,
+      "volume": 12,
+      "radical": "𦣞部",
+      "head_char": "𦣞",
+      "head_shuowen_zh": "𩔞也。象形。凡𦣞之屬皆从𦣞。",
+      "han_viet": "Di",
+      "nghia_viet": "Là bộ phận cằm, được vẽ theo hình dáng tự nhiên của nó.",
+      "nhom_bo": "Bộ Di"
+    },
+    {
+      "index": 441,
+      "volume": 12,
+      "radical": "手部",
+      "head_char": "手",
+      "head_shuowen_zh": "拳也。象形。凡手之屬皆从手。",
+      "han_viet": "Thủ",
+      "nghia_viet": "Tay nắm đấm. Tượng hình. Tất cả các bộ thủ thuộc loại tay đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 442,
+      "volume": 12,
+      "radical": "𠦬部",
+      "head_char": "𠦬",
+      "head_shuowen_zh": "背呂也。象脅肋也。凡𠦬之屬皆从𠦬。",
+      "han_viet": "Quai",
+      "nghia_viet": "Chỉ phần lưng và hai bên sườn, tượng hình cho cấu trúc xương sườn.",
+      "nhom_bo": "Bộ Quai"
+    },
+    {
+      "index": 443,
+      "volume": 12,
+      "radical": "女部",
+      "head_char": "女",
+      "head_shuowen_zh": "婦人也。象形。王育說。凡女之屬皆从女。",
+      "han_viet": "Nữ",
+      "nghia_viet": "Phụ nữ. Tượng hình. Theo lời của Vương Dục. Tất cả các bộ thủ thuộc loại nữ đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 444,
+      "volume": 12,
+      "radical": "毋部",
+      "head_char": "毋",
+      "head_shuowen_zh": "止之也。从女，有奸之者。凡毋之屬皆从毋。",
+      "han_viet": "Vô",
+      "nghia_viet": "Ngăn chặn. Bắt nguồn từ chữ nữ, biểu thị việc ngăn cản kẻ gian tà. Tất cả các bộ thủ thuộc loại vô đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 445,
+      "volume": 12,
+      "radical": "民部",
+      "head_char": "民",
+      "head_shuowen_zh": "眾萌也。从古文之象。凡民之屬皆从民。",
+      "han_viet": "Dân",
+      "nghia_viet": "Dân chúng non trẻ. Bắt nguồn từ hình tượng chữ cổ của chữ chi. Tất cả các bộ thủ thuộc loại dân đều bắt nguồn từ bộ này.",
+      "nhom_bo": "Bộ thủ"
+    },
+    {
+      "index": 446,
+      "volume": 12,
+      "radical": "丿部",
+      "head_char": "丿",
+      "head_shuowen_zh": "右戾也。象左引之形。凡丿之屬皆从丿。",
+      "han_viet": "Phiệt",
+      "nghia_viet": "Là nét cong hướng phải rồi gấp lại, tượng hình cho việc kéo dây hoặc vật thể bị uốn cong về phía trái.",
+      "nhom_bo": "Bộ Phiệt"
+    },
+    {
+      "index": 447,
+      "volume": 12,
+      "radical": "𠂆部",
+      "head_char": "𠂆",
+      "head_shuowen_zh": "抴也。明也。象抴引之形。凡𠂆之屬皆从𠂆。虒字从此。",
+      "han_viet": "Dệ",
+      "nghia_viet": "Chỉ hành động kéo, lôi hoặc làm sáng tỏ, được vẽ theo hình dáng của lực kéo.",
+      "nhom_bo": "Bộ Dệ"
+    },
+    {
+      "index": 448,
+      "volume": 12,
+      "radical": "乁部",
+      "head_char": "乁",
+      "head_shuowen_zh": "流也。从反𠂆。讀若移。凡乁之屬皆从乁。",
+      "han_viet": "Di",
+      "nghia_viet": "Chảy xuôi, chuyển dịch; dáng chữ viết đảo ngược của bộ Hán, âm đọc gần chữ Di.",
+      "nhom_bo": "Chuyển động"
+    },
+    {
+      "index": 449,
+      "volume": 12,
+      "radical": "氏部",
+      "head_char": "氏",
+      "head_shuowen_zh": "巴蜀山名岸脅之㫄箸欲落𡐦者曰氏，氏崩，聞數百里。象形，乁聲。凡氏之屬皆从氏。楊雄賦：響若氏隤。",
+      "han_viet": "Thị",
+      "nghia_viet": "Tên núi ở Ba Thục, bờ sườn núi sắp sập gọi là Thị, khi Thị sập nghe thấy cách vài trăm dặm. Hình tượng, âm Thị.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 450,
+      "volume": 12,
+      "radical": "氐部",
+      "head_char": "氐",
+      "head_shuowen_zh": "至也。从氏下箸一。一，地也。凡氐之屬皆从氐。",
+      "han_viet": "Đê",
+      "nghia_viet": "Tới tột cùng, chạm đáy; hình tượng vạch ngang dưới gốc bộ Thị chỉ mặt đất làm chuẩn.",
+      "nhom_bo": "Đặt xuống đất"
+    },
+    {
+      "index": 451,
+      "volume": 12,
+      "radical": "戈部",
+      "head_char": "戈",
+      "head_shuowen_zh": "平頭𢧢也。从弋，一橫之。象形。凡戈之屬皆从戈。",
+      "han_viet": "Qua",
+      "nghia_viet": "Vũ khí có đầu bằng phẳng.",
+      "nhom_bo": "Hình dạng ngang"
+    },
+    {
+      "index": 452,
+      "volume": 12,
+      "radical": "戉部",
+      "head_char": "戉",
+      "head_shuowen_zh": "斧也。从戈𠄌聲。《司馬法》曰：“夏執玄戉，殷執白戚，周左杖黃戉，右秉白髦。”凡戉之屬皆从戉。”",
+      "han_viet": "Việt",
+      "nghia_viet": "Cây rìu chiến lớn biểu trưng binh quyền; Tư Mã Pháp chép nhà Hạ cầm huyền việt, nhà Ân cầm bạch thích, nhà Chu dựng hoàng việt.",
+      "nhom_bo": "Công cụ chặt"
+    },
+    {
+      "index": 453,
+      "volume": 12,
+      "radical": "我部",
+      "head_char": "我",
+      "head_shuowen_zh": "施身自謂也。或說我，頃頓也。从戈从𠄒。𠄒，或說古垂字。一曰古殺字。凡我之屬皆从我。",
+      "han_viet": "Ngã",
+      "nghia_viet": "Dùng để chỉ bản thân. Hoặc nói Ngã là nghiêng đầu xuống. Từ Giang thêm bộ khác. Bộ khác hoặc nói là chữ xưa của (trôi) hoặc chữ xưa của (giết).",
+      "nhom_bo": "Vũ khí · Chiến tranh"
+    },
+    {
+      "index": 454,
+      "volume": 12,
+      "radical": "亅部",
+      "head_char": "亅",
+      "head_shuowen_zh": "鉤逆者謂之亅。象形。凡亅之屬皆从亅。讀若橜。",
+      "han_viet": "Quyết",
+      "nghia_viet": "Móc ngược lại gọi là quyết. Hình tượng. Tất cả các chữ thuộc bộ quyết đều mang bộ quyết. Đọc như chữ.",
+      "nhom_bo": "Bộ móc ngược"
+    },
+    {
+      "index": 455,
+      "volume": 12,
+      "radical": "珡部",
+      "head_char": "珡",
+      "head_shuowen_zh": "禁也。神農所作。洞越。練朱五弦，周加二弦。象形。凡珡之屬皆从珡。",
+      "han_viet": "Cầm",
+      "nghia_viet": "Đàn Cầm do Thần Nông chế tác để ngăn giữ tà niệm, khoét lỗ thông âm, căng năm dây tơ đỏ rồi đời Chu thêm hai dây.",
+      "nhom_bo": "Bộ cầm"
+    },
+    {
+      "index": 456,
+      "volume": 12,
+      "radical": "乚部",
+      "head_char": "乚",
+      "head_shuowen_zh": "匿也，象𨒅曲隱蔽形。凡乚之屬皆从乚。讀若隱。",
+      "han_viet": "Ẩn",
+      "nghia_viet": "Ẩn nấp, hình dáng cong ẩn khuất. Từ Ẩn thuộc bộ này đều từ Ẩn. Đọc như Ẩn.",
+      "nhom_bo": "Hình học · Đường nét"
+    },
+    {
+      "index": 457,
+      "volume": 12,
+      "radical": "亡部",
+      "head_char": "亡",
+      "head_shuowen_zh": "逃也。从人从乚。凡亡之屬皆从亡。",
+      "han_viet": "Vong",
+      "nghia_viet": "Chạy trốn. Từ người thêm bộ Ẩn. Từ Vong thuộc bộ này đều từ Vong.",
+      "nhom_bo": "Động từ · Hành động"
+    },
+    {
+      "index": 458,
+      "volume": 12,
+      "radical": "匸部",
+      "head_char": "匸",
+      "head_shuowen_zh": "衺徯，有所俠藏也。从乚，上有一覆之。凡匸之屬皆从匸。讀與傒同。",
+      "han_viet": "Hệ",
+      "nghia_viet": "Bộ Hệ: Dụng cụ để chứa hoặc che giấu vật gì đó, hình thành từ nét 'bẻ cong' và một phần phủ lên trên.",
+      "nhom_bo": "Hệ"
+    },
+    {
+      "index": 459,
+      "volume": 12,
+      "radical": "匚部",
+      "head_char": "匚",
+      "head_shuowen_zh": "受物之器。象形。凡匚之屬皆从匚。讀若方。",
+      "han_viet": "Phương",
+      "nghia_viet": "Bộ Phương: Dụng cụ dùng để đựng đồ vật, có hình dáng giống như chiếc hộp mở rộng.",
+      "nhom_bo": "Phương"
+    },
+    {
+      "index": 460,
+      "volume": 12,
+      "radical": "曲部",
+      "head_char": "曲",
+      "head_shuowen_zh": "象器曲受物之形。或說曲，蠶薄也。凡曲之屬皆从曲。",
+      "han_viet": "Khúc",
+      "nghia_viet": "Tượng hình đồ vật cong để chứa đồ vật. Có thuyết cho rằng Khúc là mỏng. Tất cả các chữ thuộc bộ Khúc đều lấy Khúc làm bộ.",
+      "nhom_bo": "Đồ vật · Hình dạng"
+    },
+    {
+      "index": 461,
+      "volume": 12,
+      "radical": "甾部",
+      "head_char": "甾",
+      "head_shuowen_zh": "東楚名缶曰甾。象形。凡甾之屬皆从甾。",
+      "han_viet": "Truy",
+      "nghia_viet": "Người Đông Chu gọi cái (vò) là Truy. Tượng hình. Tất cả các chữ thuộc bộ Truy đều lấy Truy làm bộ.",
+      "nhom_bo": "Đồ vật · Chứa đựng"
+    },
+    {
+      "index": 462,
+      "volume": 12,
+      "radical": "瓦部",
+      "head_char": "瓦",
+      "head_shuowen_zh": "土器已燒之總名。象形。凡瓦之屬皆从瓦。",
+      "han_viet": "Ngõa",
+      "nghia_viet": "Bộ Ngõa: Tên gọi chung cho các loại đồ gốm đã được nung chín từ đất sét.",
+      "nhom_bo": "Ngõa"
+    },
+    {
+      "index": 463,
+      "volume": 12,
+      "radical": "弓部",
+      "head_char": "弓",
+      "head_shuowen_zh": "以近窮遠。象形。古者揮作弓。《周禮》六弓：王弓、弧弓以射甲革甚質；夾弓、庾弓以射干矦鳥獸；唐弓、大弓以授學射者。凡弓之屬皆从弓。",
+      "han_viet": "Cung",
+      "nghia_viet": "Dùng để bắn xa tới gần. Tượng hình. Người xưa là Huy chế tạo cung. Trong 'Chu Lễ' có sáu loại cung: Vương cung, Hồ cung dùng để bắn giáp da rất chắc; Giáp cung, Dư cung dùng để bắn thú vật trên cạn; Đường cung, Đại cung dùng để dạy người học bắn cung. Tất cả các chữ thuộc bộ Cung đều lấy Cung làm bộ.",
+      "nhom_bo": "Vũ khí · Bắn"
+    },
+    {
+      "index": 464,
+      "volume": 12,
+      "radical": "弜部",
+      "head_char": "弜",
+      "head_shuowen_zh": "彊也。从二弓。凡弜之屬皆从弜。",
+      "han_viet": "Cường",
+      "nghia_viet": "Bộ Cường: Biểu thị sự mạnh mẽ, cứng rắn, cấu tạo bởi hai nét hình cung ghép lại.",
+      "nhom_bo": "Cường"
+    },
+    {
+      "index": 465,
+      "volume": 12,
+      "radical": "弦部",
+      "head_char": "弦",
+      "head_shuowen_zh": "弓弦也。从弓，象絲軫之形。凡弦之屬皆从弦。",
+      "han_viet": "Huyền",
+      "nghia_viet": "Dây cung. Lấy Cung và tượng hình dây thừng cuốn lại. Tất cả các chữ thuộc bộ Huyền đều lấy Huyền làm bộ.",
+      "nhom_bo": "Vũ khí · Phụ kiện"
+    },
+    {
+      "index": 466,
+      "volume": 12,
+      "radical": "系部",
+      "head_char": "系",
+      "head_shuowen_zh": "繋也。从糸丿聲。凡系之屬皆从系。",
+      "han_viet": "Hệ",
+      "nghia_viet": "Gắn kết. Lấy 'mái' và thanh 'thiết'. Tất cả các chữ thuộc bộ Hệ đều lấy Hệ làm bộ.",
+      "nhom_bo": "Dệt may · Gắn kết"
+    },
+    {
+      "index": 467,
+      "volume": 13,
+      "radical": "糸部",
+      "head_char": "糸",
+      "head_shuowen_zh": "細絲也。象束絲之形。凡糸之屬皆从糸。讀若覛。",
+      "han_viet": "Mịch",
+      "nghia_viet": "Bộ Mịch: Chỉ những sợi tơ rất mảnh, có hình dáng tượng trưng cho bó sợi được buộc lại.",
+      "nhom_bo": "Mịch"
+    },
+    {
+      "index": 468,
+      "volume": 13,
+      "radical": "素部",
+      "head_char": "素",
+      "head_shuowen_zh": "白緻繒也。从糸、𠂹，取其澤也。凡素之屬皆从素。",
+      "han_viet": "Tố",
+      "nghia_viet": "Vải trắng tinh khiết. Bộ chữ gồm sợi và nước, lấy ý nghĩa là sự (ánh sáng). Tất cả các từ thuộc bộ Tố đều viết theo bộ Tố.",
+      "nhom_bo": "Vải · Sợi"
+    },
+    {
+      "index": 469,
+      "volume": 13,
+      "radical": "絲部",
+      "head_char": "絲",
+      "head_shuowen_zh": "蠶所吐也。从二糸。凡絲之屬皆从絲。",
+      "han_viet": "Ti",
+      "nghia_viet": "Bộ Ti: Chỉ loại tơ do con tằm nhả ra, cấu tạo từ hai nét sợi tơ xếp song song.",
+      "nhom_bo": "Ti"
+    },
+    {
+      "index": 470,
+      "volume": 13,
+      "radical": "率部",
+      "head_char": "率",
+      "head_shuowen_zh": "捕鳥畢也。象絲罔，上下其竿柄也。凡率之屬皆从率。",
+      "han_viet": "Suất",
+      "nghia_viet": "Là dụng cụ săn bắt chim, hình ảnh tượng trưng cho lưới dây với cán tre được nâng lên hạ xuống.",
+      "nhom_bo": "Bộ Suất"
+    },
+    {
+      "index": 471,
+      "volume": 13,
+      "radical": "虫部",
+      "head_char": "虫",
+      "head_shuowen_zh": "一名蝮，博三寸，首大如擘指。象其臥形。物之微細，或行，或毛，或蠃，或介，或鱗，以虫爲象。凡虫之屬皆从虫。",
+      "han_viet": "Trùng",
+      "nghia_viet": "Tên gọi chung của loài vật vi mô có thể di chuyển, bao gồm cả loài có lông, vỏ mềm hoặc vảy.",
+      "nhom_bo": "Bộ Trùng"
+    },
+    {
+      "index": 472,
+      "volume": 13,
+      "radical": "䖵部",
+      "head_char": "䖵",
+      "head_shuowen_zh": "蟲之緫名也。从二虫。凡䖵之屬皆从䖵。讀若昆。",
+      "han_viet": "Côn",
+      "nghia_viet": "Là tên gọi tổng quát cho các loài côn trùng, được cấu tạo từ hai bộ Trùng ghép lại.",
+      "nhom_bo": "Bộ Côn"
+    },
+    {
+      "index": 473,
+      "volume": 13,
+      "radical": "蟲部",
+      "head_char": "蟲",
+      "head_shuowen_zh": "有足謂之蟲，無足謂之豸。从三虫。凡蟲之屬皆从蟲。",
+      "han_viet": "Trùng",
+      "nghia_viet": "Chỉ những loài vật có chân thuộc nhóm côn trùng, phân biệt với loài không chân gọi là 'chỉ'.",
+      "nhom_bo": "Bộ Trùng"
+    },
+    {
+      "index": 474,
+      "volume": 13,
+      "radical": "風部",
+      "head_char": "風",
+      "head_shuowen_zh": "八風也。東方曰明庶風，東南曰清明風，南方曰景風，西南曰涼風，西方曰閶闔風，西北曰不周風，北方曰廣莫風，東北曰融風。風動蟲生。故蟲八日而化。从虫凡聲。凡風之屬皆从風。",
+      "han_viet": "Phong",
+      "nghia_viet": "Tám loại gió. Phía đông gọi là Minh Thục phong, đông nam gọi là Thanh Minh phong, phía nam gọi là Cảnh phong, tây nam gọi là Lương phong, phía tây gọi là Cung Hạp phong, tây bắc gọi là Bất Châu phong, phía bắc gọi là Quảng Mạc phong, đông bắc gọi là Dung phong. Gió thổi thì côn trùng sinh ra. Vì vậy côn trùng tám ngày mà hóa. Bộ chữ gồm con dung và âm Phong. Tất cả các từ thuộc bộ Phong đều viết theo bộ Phong.",
+      "nhom_bo": "Thiên nhiên · Khí tượng"
+    },
+    {
+      "index": 475,
+      "volume": 13,
+      "radical": "它部",
+      "head_char": "它",
+      "head_shuowen_zh": "虫也。从虫而長，象冤曲垂尾形。上古艸居患它，故相問無它乎。凡它之屬皆从它。",
+      "han_viet": "Tha",
+      "nghia_viet": "Là một loài sâu bọ dài, hình dáng uốn cong như đuôi thòng, xưa kia người ta thường hỏi thăm xem có gặp điều nguy hiểm nào không.",
+      "nhom_bo": "Bộ Tha"
+    },
+    {
+      "index": 476,
+      "volume": 13,
+      "radical": "龜部",
+      "head_char": "龜",
+      "head_shuowen_zh": "舊也。外骨内肉者也。从它，龜頭與它頭同。天地之性，廣肩無雄；龜鼈之類，以它爲雄。象足甲尾之形。凡龜之屬皆从龜。",
+      "han_viet": "Quy",
+      "nghia_viet": "Loài rùa sống lâu, xương ngoài thịt trong; đầu giống loài rắn (Tha), vẽ rõ hình mai, bốn chân và đuôi.",
+      "nhom_bo": "Động vật · Côn trùng"
+    },
+    {
+      "index": 477,
+      "volume": 13,
+      "radical": "黽部",
+      "head_char": "黽",
+      "head_shuowen_zh": "鼃黽也。从它，象形。𪓑頭與它頭同。凡𪓑之屬皆从𪓑。",
+      "han_viet": "Mãnh",
+      "nghia_viet": "Chỉ loài cóc hoặc ếch, cấu tạo từ bộ Tha và mang hình tượng đặc trưng của đầu loài này.",
+      "nhom_bo": "Bộ Mãnh"
+    },
+    {
+      "index": 478,
+      "volume": 13,
+      "radical": "卵部",
+      "head_char": "卵",
+      "head_shuowen_zh": "凡物無乳者卵生。象形。凡卵之屬皆从卵。",
+      "han_viet": "Noãn",
+      "nghia_viet": "Vật không có vú đều sinh sản bằng trứng. Bộ này tượng hình quả trứng.",
+      "nhom_bo": "Bộ Noãn"
+    },
+    {
+      "index": 479,
+      "volume": 13,
+      "radical": "二部",
+      "head_char": "二",
+      "head_shuowen_zh": "地之數也。从偶一。凡二之屬皆从二。",
+      "han_viet": "Nhị",
+      "nghia_viet": "Số của đất. Bắt nguồn từ số chẵn một. Mọi thứ thuộc loại Nhị đều bắt nguồn từ bộ Nhị.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 480,
+      "volume": 13,
+      "radical": "土部",
+      "head_char": "土",
+      "head_shuowen_zh": "地之吐生物者也。二象地之下、地之中，物出形也。凡土之屬皆从土。",
+      "han_viet": "Thổ",
+      "nghia_viet": "Đất phun ra sinh vật. Hai nét tượng trưng cho dưới đất và giữa đất, hình dáng vật được sinh ra. Mọi thứ thuộc loại Thổ đều bắt nguồn từ bộ Thổ.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 481,
+      "volume": 13,
+      "radical": "垚部",
+      "head_char": "垚",
+      "head_shuowen_zh": "土高也。从三土。凡垚之屬皆从垚。",
+      "han_viet": "Nghiêu",
+      "nghia_viet": "Núi cao hoặc đất đắp lên thành ba lớp. Bộ này gồm ba chữ thổ xếp chồng.",
+      "nhom_bo": "Bộ Nghiêu"
+    },
+    {
+      "index": 482,
+      "volume": 13,
+      "radical": "堇部",
+      "head_char": "堇",
+      "head_shuowen_zh": "黏土也。从土，从黃省。凡堇之屬皆从堇。",
+      "han_viet": "Cận",
+      "nghia_viet": "Đất sét dính hoặc đất màu vàng. Bộ này ghép từ chữ thổ và hình ảnh thu gọn của chữ hoàng.",
+      "nhom_bo": "Bộ Cận"
+    },
+    {
+      "index": 483,
+      "volume": 13,
+      "radical": "里部",
+      "head_char": "里",
+      "head_shuowen_zh": "居也。从田从土。凡里之屬皆从里。",
+      "han_viet": "Lý",
+      "nghia_viet": "Nơi ở. Bắt nguồn từ ruộng và đất. Mọi thứ thuộc loại Lý đều bắt nguồn từ bộ Lý.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 484,
+      "volume": 13,
+      "radical": "田部",
+      "head_char": "田",
+      "head_shuowen_zh": "陳也。樹穀曰田。象四囗。十，阡陌之制也。凡田之屬皆从田。",
+      "han_viet": "Điền",
+      "nghia_viet": "Trồng cây. Gieo hạt gọi là điền. Hình tượng bốn cái miệng. Chữ thập biểu thị quy tắc của đường ranh giới ruộng. Mọi thứ thuộc loại Điền đều bắt nguồn từ bộ Điền.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 485,
+      "volume": 13,
+      "radical": "畕部",
+      "head_char": "畕",
+      "head_shuowen_zh": "比田也。从二田。凡畕之屬皆从畕。",
+      "han_viet": "Cương",
+      "nghia_viet": "Hai cánh đồng đặt cạnh nhau. Bộ này gồm hai chữ điền xếp song song.",
+      "nhom_bo": "Bộ Cương"
+    },
+    {
+      "index": 486,
+      "volume": 13,
+      "radical": "黃部",
+      "head_char": "黃",
+      "head_shuowen_zh": "地之色也。从田从炗，炗亦聲。炗，古文光。凡黃之屬皆从黃。",
+      "han_viet": "Hoàng",
+      "nghia_viet": "Màu của đất. Bắt nguồn từ ruộng và chữ Quang cổ văn, Quang cũng làm thanh. Mọi thứ thuộc loại Hoàng đều bắt nguồn từ bộ Hoàng.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 487,
+      "volume": 13,
+      "radical": "男部",
+      "head_char": "男",
+      "head_shuowen_zh": "丈夫也。从田从力。言男用力於田也。凡男之屬皆从男。",
+      "han_viet": "Nam",
+      "nghia_viet": "Người đàn ông. Bắt nguồn từ ruộng và sức lực. Nói người nam dùng sức lực ở ruộng. Mọi thứ thuộc loại Nam đều bắt nguồn từ bộ Nam.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 488,
+      "volume": 13,
+      "radical": "力部",
+      "head_char": "力",
+      "head_shuowen_zh": "筋也。象人筋之形。治功曰力，能圉大災。凡力之屬皆从力。",
+      "han_viet": "Lực",
+      "nghia_viet": "Cơ bắp. Hình tượng cơ bắp người. Công việc trị lý gọi là lực, có khả năng ngăn chặn đại tai. Tất cả các bộ thủ thuộc Lực đều từ Lực.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 489,
+      "volume": 13,
+      "radical": "劦部",
+      "head_char": "劦",
+      "head_shuowen_zh": "同力也。从三力。《山海經》曰：“惟號之山，其風若劦。”凡劦之屬皆从劦。",
+      "han_viet": "Hiệp",
+      "nghia_viet": "Cùng sức hoặc hợp lực làm việc. Bộ này gồm ba chữ lực biểu thị sự cộng hưởng.",
+      "nhom_bo": "Bộ Hiệp"
+    },
+    {
+      "index": 490,
+      "volume": 14,
+      "radical": "金部",
+      "head_char": "金",
+      "head_shuowen_zh": "五色金也。黃爲之長。久薶不生衣，百鍊不輕，从革不違。西方之行。生於土，从土；左右注，象金在土中形；今聲。凡金之屬皆从金。",
+      "han_viet": "Kim",
+      "nghia_viet": "Kim loại ngũ sắc, trong đó màu vàng là chủ đạo. Bộ này tượng hình kim loại nằm trong đất và phát ra âm thanh.",
+      "nhom_bo": "Bộ Kim"
+    },
+    {
+      "index": 491,
+      "volume": 14,
+      "radical": "幵部",
+      "head_char": "幵",
+      "head_shuowen_zh": "平也。象二干對構，上平也。凡幵之屬皆从幵。徐鉉曰：“幵但象物平，無音義也。”",
+      "han_viet": "Khiên",
+      "nghia_viet": "Biểu thị sự bằng phẳng, tượng hình hai thanh đối xứng tạo thành cấu trúc cân bằng.",
+      "nhom_bo": "Bộ Khiên"
+    },
+    {
+      "index": 492,
+      "volume": 14,
+      "radical": "勺部",
+      "head_char": "勺",
+      "head_shuowen_zh": "挹取也。象形，中有實，與包同意。凡勺之屬皆从勺。",
+      "han_viet": "Thược",
+      "nghia_viet": "Hành động múc lấy chất lỏng, hình ảnh chiếc thìa có chứa vật bên trong, đồng nghĩa với bộ Bao.",
+      "nhom_bo": "Bộ Thược"
+    },
+    {
+      "index": 493,
+      "volume": 14,
+      "radical": "几部",
+      "head_char": "几",
+      "head_shuowen_zh": "踞几也。象形。《周禮》五几：玉几、雕几、彤几、䰍几、素几。凡几之屬皆从几。",
+      "han_viet": "Kỷ",
+      "nghia_viet": "Ngồi lên giá. Hình tượng. Kinh Lễ Châu nói năm loại giá: ngọc giá, điêu khắc giá, đỏ giá, da thú giá, trắng giá. Tất cả các bộ thủ thuộc Kỷ đều từ Kỷ.",
+      "nhom_bo": "Đồ vật"
+    },
+    {
+      "index": 494,
+      "volume": 14,
+      "radical": "且部",
+      "head_char": "且",
+      "head_shuowen_zh": "薦也。从几，足有二橫，一其下地也。凡且之屬皆从且。",
+      "han_viet": "Thả",
+      "nghia_viet": "Ý chỉ hành vi trải đệm hoặc chiếu, cấu tạo từ chân bàn và hai nét ngang tượng trưng cho mặt đất.",
+      "nhom_bo": "Bộ Thả"
+    },
+    {
+      "index": 495,
+      "volume": 14,
+      "radical": "斤部",
+      "head_char": "斤",
+      "head_shuowen_zh": "斫木也。象形。凡斤之屬皆从斤。",
+      "han_viet": "Cân",
+      "nghia_viet": "Chặt gỗ. Hình tượng. Tất cả các bộ thủ thuộc Cân đều từ Cân.",
+      "nhom_bo": "Công cụ"
+    },
+    {
+      "index": 496,
+      "volume": 14,
+      "radical": "斗部",
+      "head_char": "斗",
+      "head_shuowen_zh": "十升也。象形，有柄。凡斗之屬皆从斗。",
+      "han_viet": "Đẩu",
+      "nghia_viet": "Mười thăng. Hình tượng, có cán. Tất cả các bộ thủ thuộc Đẩu đều từ Đẩu.",
+      "nhom_bo": "Đồ vật"
+    },
+    {
+      "index": 497,
+      "volume": 14,
+      "radical": "矛部",
+      "head_char": "矛",
+      "head_shuowen_zh": "酋矛也。建於兵車，長二丈。象形。凡矛之屬皆从矛。",
+      "han_viet": "Mâu",
+      "nghia_viet": "Là loại mâu dài hai trượng dựng trên xe chiến đấu, hình ảnh tượng trưng cho vũ khí này.",
+      "nhom_bo": "Bộ Mâu"
+    },
+    {
+      "index": 498,
+      "volume": 14,
+      "radical": "車部",
+      "head_char": "車",
+      "head_shuowen_zh": "輿輪之緫名。夏后時奚仲所造。象形。凡車之屬皆从車。",
+      "han_viet": "Xa",
+      "nghia_viet": "Tên gọi chung các loại xe và bánh xe, tương truyền do Hề Trọng thời nhà Hạ chế tác, vẽ dáng thùng và trục bánh xe.",
+      "nhom_bo": "Bộ xe"
+    },
+    {
+      "index": 499,
+      "volume": 14,
+      "radical": "𠂤部",
+      "head_char": "𠂤",
+      "head_shuowen_zh": "小𨸏也。象形。凡𠂤之屬皆从𠂤。",
+      "han_viet": "Đôi",
+      "nghia_viet": "Chỉ những vật nhỏ được xếp chồng lên nhau, hình ảnh tượng trưng cho việc tích lũy hoặc kho chứa.",
+      "nhom_bo": "Bộ Đôi"
+    },
+    {
+      "index": 500,
+      "volume": 14,
+      "radical": "𨸏部",
+      "head_char": "𨸏",
+      "head_shuowen_zh": "大陸，山無石者。象形。凡𨸏之屬皆从𨸏。",
+      "han_viet": "Phụ",
+      "nghia_viet": "Bộ Phụ: Đất liền, nơi núi không có đá. Hình tượng dạng đất phẳng.",
+      "nhom_bo": "Phụ"
+    },
+    {
+      "index": 501,
+      "volume": 14,
+      "radical": "𨺅部",
+      "head_char": "𨺅",
+      "head_shuowen_zh": "兩𨸏之閒也。从二𨸏。凡𨺅之屬皆从𨺅。",
+      "han_viet": "Phụ",
+      "nghia_viet": "Bộ Phụ (hai): Khoảng giữa hai bộ Phụ. Hình thành từ hai ký tự Phụ xếp cạnh nhau.",
+      "nhom_bo": "Phụ"
+    },
+    {
+      "index": 502,
+      "volume": 14,
+      "radical": "厽部",
+      "head_char": "厽",
+      "head_shuowen_zh": "絫坺土爲牆壁。象形。凡厽之屬皆从厽。",
+      "han_viet": "Lũy",
+      "nghia_viet": "Bộ Lũy: Nén đất làm thành tường hoặc vách ngăn. Hình tượng dạng bức tường bằng đất.",
+      "nhom_bo": "Lũy"
+    },
+    {
+      "index": 503,
+      "volume": 14,
+      "radical": "四部",
+      "head_char": "四",
+      "head_shuowen_zh": "陰數也。象四分之形。凡四之屬皆从四。",
+      "han_viet": "Tứ",
+      "nghia_viet": "Bộ Tứ: Số âm, biểu thị hình dáng chia làm bốn phần. Hình tượng dạng con số bốn.",
+      "nhom_bo": "Tứ"
+    },
+    {
+      "index": 504,
+      "volume": 14,
+      "radical": "宁部",
+      "head_char": "宁",
+      "head_shuowen_zh": "辨積物也。象形。凡宁之屬皆从宁。",
+      "han_viet": "Trữ",
+      "nghia_viet": "Bộ Trữ: Phân loại và tích trữ các vật phẩm. Hình tượng dạng kho chứa đồ.",
+      "nhom_bo": "Trữ"
+    },
+    {
+      "index": 505,
+      "volume": 14,
+      "radical": "叕部",
+      "head_char": "叕",
+      "head_shuowen_zh": "綴聯也。象形。凡叕之屬皆从叕。",
+      "han_viet": "Chuyết",
+      "nghia_viet": "Bộ Chuyết: Việc nối kết, liên lạc với nhau. Hình tượng dạng dây buộc hoặc chuỗi.",
+      "nhom_bo": "Chuyết"
+    },
+    {
+      "index": 506,
+      "volume": 14,
+      "radical": "亞部",
+      "head_char": "亞",
+      "head_shuowen_zh": "醜也。象人局背之形。賈侍中說：以爲次弟也。凡亞之屬皆从亞。",
+      "han_viet": "Á",
+      "nghia_viet": "Bộ Á: Chỉ sự xấu xí, tượng hình người lưng còng. Giả thị trung cho rằng nó biểu thị thứ tự sau cùng.",
+      "nhom_bo": "Á bộ"
+    },
+    {
+      "index": 507,
+      "volume": 14,
+      "radical": "五部",
+      "head_char": "五",
+      "head_shuowen_zh": "五行也。从二，陰陽在天地閒交午也。凡五之屬皆从五。",
+      "han_viet": "Ngũ",
+      "nghia_viet": "Bộ Ngũ: Đại diện cho năm hành, cấu tạo từ hai nét âm dương giao nhau trong trời đất.",
+      "nhom_bo": "Ngũ bộ"
+    },
+    {
+      "index": 508,
+      "volume": 14,
+      "radical": "六部",
+      "head_char": "六",
+      "head_shuowen_zh": "《易》之數，陰變於六，正於八。从入从八。凡六之屬皆从六。",
+      "han_viet": "Lục",
+      "nghia_viet": "Bộ Lục: Số lượng theo Kinh Dịch, âm biến thành sáu và dương chính là tám, hình thành từ nét nhập và bát.",
+      "nhom_bo": "Lục bộ"
+    },
+    {
+      "index": 509,
+      "volume": 14,
+      "radical": "七部",
+      "head_char": "七",
+      "head_shuowen_zh": "陽之正也。从一，微陰从中衺出也。凡七之屬皆从七。",
+      "han_viet": "Thất",
+      "nghia_viet": "Bộ Thất: Biểu thị sự đúng đắn của dương, cấu tạo từ một nét với âm vi tế xuất hiện từ giữa.",
+      "nhom_bo": "Thất bộ"
+    },
+    {
+      "index": 510,
+      "volume": 14,
+      "radical": "九部",
+      "head_char": "九",
+      "head_shuowen_zh": "陽之變也。象其屈曲究盡之形。凡九之屬皆从九。",
+      "han_viet": "Cửu",
+      "nghia_viet": "Bộ Cửu: Sự biến hóa của dương, tượng hình sự uốn cong và đi đến cùng cực.",
+      "nhom_bo": "Cửu bộ"
+    },
+    {
+      "index": 511,
+      "volume": 14,
+      "radical": "禸部",
+      "head_char": "禸",
+      "head_shuowen_zh": "獸足蹂地也。象形，九聲。《尔疋》曰：“狐貍貛貉醜，其足𨆌，其迹厹。”凡厹之屬皆从厹。",
+      "han_viet": "Nhựu",
+      "nghia_viet": "Bộ Nhựu: Chỉ chân thú dẫm lên đất, là chữ tượng hình có âm thanh là cửu.",
+      "nhom_bo": "Nhựu bộ"
+    },
+    {
+      "index": 512,
+      "volume": 14,
+      "radical": "嘼部",
+      "head_char": "嘼",
+      "head_shuowen_zh": "㹌也。象耳、頭、足厹地之形。古文嘼，下从厹。凡嘼之屬皆从嘼。",
+      "han_viet": "Súc",
+      "nghia_viet": "Bộ Súc biểu thị hình dáng tai, đầu và chân của loài vật lớn như trâu bò.",
+      "nhom_bo": "Súc"
+    },
+    {
+      "index": 513,
+      "volume": 14,
+      "radical": "甲部",
+      "head_char": "甲",
+      "head_shuowen_zh": "東方之孟，陽气萌動，从木戴孚甲之象。一曰人頭宐爲甲，甲象人頭。凡甲之屬皆从甲。",
+      "han_viet": "Giáp",
+      "nghia_viet": "Phía đông đầu mùa, khí dương nẩy mầm, hình vỏ trứng bao bọc",
+      "nhom_bo": "Mùa · Khí"
+    },
+    {
+      "index": 514,
+      "volume": 14,
+      "radical": "乙部",
+      "head_char": "乙",
+      "head_shuowen_zh": "象春艸木冤曲而出，陰气尚彊，其出乙乙也。與丨同意。乙承甲，象人頸。凡乙之屬皆从乙。",
+      "han_viet": "Ất",
+      "nghia_viet": "Cỏ cây uốn cong trồi lên khi âm khí còn mạnh, hình cổ người",
+      "nhom_bo": "Mùa · Khí"
+    },
+    {
+      "index": 515,
+      "volume": 14,
+      "radical": "丙部",
+      "head_char": "丙",
+      "head_shuowen_zh": "位南方，萬物成，炳然。陰气初起，陽气將虧。从一入冂。一者，陽也。丙承乙，象人肩。凡丙之屬皆从丙。",
+      "han_viet": "Bính",
+      "nghia_viet": "Phía nam, vạn vật thành tựu rực rỡ, âm khí mới khởi, dương khí sắp suy, hình vai người",
+      "nhom_bo": "Mùa · Khí"
+    },
+    {
+      "index": 516,
+      "volume": 14,
+      "radical": "丁部",
+      "head_char": "丁",
+      "head_shuowen_zh": "夏時萬物皆丁實。象形。丁承丙，象人心。凡丁之屬皆从丁。",
+      "han_viet": "Đinh",
+      "nghia_viet": "Mùa hạ vạn vật đều đầy đặn, hình tim người",
+      "nhom_bo": "Mùa · Khí"
+    },
+    {
+      "index": 517,
+      "volume": 14,
+      "radical": "戊部",
+      "head_char": "戊",
+      "head_shuowen_zh": "中宮也。象六甲五龍相拘絞也。戊承丁，象人脅。凡戊之屬皆从戊。",
+      "han_viet": "Mậu",
+      "nghia_viet": "Trung cung, sáu giáp năm rồng quấn quýt nhau, hình nách người",
+      "nhom_bo": "Mùa · Khí"
+    },
+    {
+      "index": 518,
+      "volume": 14,
+      "radical": "己部",
+      "head_char": "己",
+      "head_shuowen_zh": "中宮也。象萬物辟藏詘形也。己承戊，象人腹。凡己之屬皆从己。",
+      "han_viet": "Kỷ",
+      "nghia_viet": "Ngôi trung cung. Tượng hình vạn vật mở ra và co lại. Kỷ tiếp theo là Mậu, tượng bụng người. Tất cả các bộ thuộc Kỷ đều từ Kỷ.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 519,
+      "volume": 14,
+      "radical": "巴部",
+      "head_char": "巴",
+      "head_shuowen_zh": "蟲也。或曰食象蛇。象形。凡巴之屬皆从巴。",
+      "han_viet": "Ba",
+      "nghia_viet": "Con sâu. Hoặc nói là ăn hình con rắn. Tượng hình. Tất cả các bộ thuộc Ba đều từ Ba.",
+      "nhom_bo": "Động vật · Côn trùng"
+    },
+    {
+      "index": 520,
+      "volume": 14,
+      "radical": "庚部",
+      "head_char": "庚",
+      "head_shuowen_zh": "位西方，象秋時萬物庚庚有實也。庚承己，象人𪗇。凡庚之屬皆从庚。",
+      "han_viet": "Canh",
+      "nghia_viet": "Vị phương Tây, tượng mùa thu vạn vật chín có hạt. Canh tiếp theo là Kỷ, tượng người vươn lên. Tất cả các bộ thuộc Canh đều từ Canh.",
+      "nhom_bo": "Mùa · Thu"
+    },
+    {
+      "index": 521,
+      "volume": 14,
+      "radical": "辛部",
+      "head_char": "辛",
+      "head_shuowen_zh": "秋時萬物成而孰；金剛，味辛，辛痛即泣出。从一从䇂。䇂，辠也。辛承庚，象人股。凡辛之屬皆从辛。",
+      "han_viet": "Tân",
+      "nghia_viet": "Mùa thu vạn vật thành thục; kim cương, vị cay, cay đau thì nước mắt chảy ra. Từ một và từ bộ khác. Tân tiếp theo là Canh, tượng đùi người. Tất cả các bộ thuộc Tân đều từ Tân.",
+      "nhom_bo": "Kim loại · Sắt"
+    },
+    {
+      "index": 522,
+      "volume": 14,
+      "radical": "辡部",
+      "head_char": "辡",
+      "head_shuowen_zh": "辠人相與訟也。从二辛。凡辡之屬皆从辡。",
+      "han_viet": "Biện",
+      "nghia_viet": "Người với nhau tranh cãi. Từ hai chữ Tân. Tất cả các bộ thuộc Biện đều từ Biện.",
+      "nhom_bo": "Hành động · Tranh luận"
+    },
+    {
+      "index": 523,
+      "volume": 14,
+      "radical": "壬部",
+      "head_char": "壬",
+      "head_shuowen_zh": "位北方也。陰極陽生，故《易》曰：“龍戰于野。”戰者，接也。象人褢妊之形。承亥壬以子，生之敘也。與巫同意。壬承辛，象人脛。脛，任體也。凡壬之屬皆从壬。",
+      "han_viet": "Nhâm",
+      "nghia_viet": "Vị phương Bắc. Âm cực dương sinh, nên Kinh Dịch nói: 'Rồng chiến ở đồng'. Chiến là tiếp xúc. Tượng hình người mang thai. Tiếp theo Nhâm là Tử, sinh ra thứ tự. Đồng ý với bộ Vu. Nhâm tiếp theo Tân, tượng chân dưới đầu gối. Tất cả các bộ thuộc Nhâm đều từ Nhâm.",
+      "nhom_bo": "Triết lý · Số"
+    },
+    {
+      "index": 524,
+      "volume": 14,
+      "radical": "癸部",
+      "head_char": "癸",
+      "head_shuowen_zh": "冬時，水土平，可揆度也。象水從四方流入地中之形。癸承壬，象人足。凡癸之屬皆从癸。",
+      "han_viet": "Quý",
+      "nghia_viet": "Bộ Quý tượng trưng cho thời tiết mùa đông đất nước bằng phẳng, có thể đo đạc, hình ảnh nước chảy từ bốn phương vào lòng đất.",
+      "nhom_bo": "Quý"
+    },
+    {
+      "index": 525,
+      "volume": 14,
+      "radical": "子部",
+      "head_char": "子",
+      "head_shuowen_zh": "十一月，陽气動，萬物滋，人以爲偁。象形。凡子之屬皆从子。",
+      "han_viet": "Tử",
+      "nghia_viet": "Tháng mười một, dương khí động, vạn vật sinh sôi, người gọi là vậy. Tượng hình. Tất cả các bộ thuộc Tử đều từ Tử.",
+      "nhom_bo": "Thời gian · Tháng"
+    },
+    {
+      "index": 526,
+      "volume": 14,
+      "radical": "了部",
+      "head_char": "了",
+      "head_shuowen_zh": "尦也。从子無臂。象形。凡了之屬皆从了。",
+      "han_viet": "Liễu",
+      "nghia_viet": "Hết rồi. Từ Tử không có tay. Tượng hình. Tất cả các bộ thuộc Liễu đều từ Liễu.",
+      "nhom_bo": "Hết · Kết thúc"
+    },
+    {
+      "index": 527,
+      "volume": 14,
+      "radical": "孨部",
+      "head_char": "孨",
+      "head_shuowen_zh": "謹也。从三子。凡孨之屬皆从孨。讀若翦。",
+      "han_viet": "Soạn",
+      "nghia_viet": "Bộ Soạn mang nghĩa là cẩn trọng, được tạo thành từ ba chữ 'con trẻ' để nhấn mạnh sự nhỏ bé và cần thận trọng.",
+      "nhom_bo": "Soạn"
+    },
+    {
+      "index": 528,
+      "volume": 14,
+      "radical": "𠫓部",
+      "head_char": "𠫓",
+      "head_shuowen_zh": "不順忽出也。从到子。《易》曰：“突如其來如。”不孝子突出，不容於内也。凡𠫓之屬皆从𠫓。",
+      "han_viet": "Đột",
+      "nghia_viet": "Bộ Đột biểu thị hành động không tuân theo lẽ thường mà đột ngột xuất hiện, hình ảnh con cái bất hiếu bị đẩy ra ngoài.",
+      "nhom_bo": "Đột"
+    },
+    {
+      "index": 529,
+      "volume": 14,
+      "radical": "丑部",
+      "head_char": "丑",
+      "head_shuowen_zh": "紐也。十二月，萬物動，用事。象手之形。時加丑，亦舉手時也。凡丑之屬皆从丑。",
+      "han_viet": "Sửu",
+      "nghia_viet": "Bộ Sửu tượng trưng cho tháng thứ mười hai khi vạn vật bắt đầu vận động, hình dáng giống bàn tay đang giơ lên.",
+      "nhom_bo": "Sửu"
+    },
+    {
+      "index": 530,
+      "volume": 14,
+      "radical": "寅部",
+      "head_char": "寅",
+      "head_shuowen_zh": "髕也。正月，陽气動，去黃泉，欲上出，陰尚彊，象宀不達，髕寅於下也。凡寅之屬皆从寅。",
+      "han_viet": "Dần",
+      "nghia_viet": "Hậu. Tháng một, khí dương động, rời khỏi âm phủ, muốn lên trên, âm vẫn mạnh, tượng nhà không thông, hậu ở dưới. Tất cả các bộ thuộc Dần đều từ Dần.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 531,
+      "volume": 14,
+      "radical": "卯部",
+      "head_char": "卯",
+      "head_shuowen_zh": "冒也。二月，萬物冒地而出。象開門之形。故二月爲天門。凡卯之屬皆从卯。",
+      "han_viet": "Mão",
+      "nghia_viet": "Lấp. Tháng hai, vạn vật lợp đất mà ra. Tượng hình mở cửa. Vì vậy tháng hai là thiên môn. Tất cả các bộ thuộc Mão đều từ Mão.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 532,
+      "volume": 14,
+      "radical": "辰部",
+      "head_char": "辰",
+      "head_shuowen_zh": "震也。三月，陽气動，靁電振，民農時也。物皆生，从乙、匕，象芒達；厂，聲也。辰，房星，天時也。从二，二，古文上字。凡辰之屬皆从辰。",
+      "han_viet": "Thìn",
+      "nghia_viet": "Chấn. Tháng ba, khí dương động, sấm sét chấn động, dân cày cấy. Vạn vật đều sinh, từ 'bính' và 'bỉ', tượng mầm đâm; 'xưởng', thanh âm. Thìn là sao Phòng, thời tiết trời. Từ hai, hai, chữ cổ văn của chữ trên. Tất cả các bộ thuộc Thìn đều từ Thìn.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 533,
+      "volume": 14,
+      "radical": "巳部",
+      "head_char": "巳",
+      "head_shuowen_zh": "巳也。四月，陽气巳出，陰气巳藏，萬物見，成文章，故巳爲蛇，象形。凡巳之屬皆从巳。",
+      "han_viet": "Tỵ",
+      "nghia_viet": "Tỵ. Tháng tư, khí dương đã ra, khí âm đã ẩn, vạn vật hiện, thành văn chương, vì vậy Tỵ là rắn, tượng hình. Tất cả các bộ thuộc Tỵ đều từ Tỵ.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 534,
+      "volume": 14,
+      "radical": "午部",
+      "head_char": "午",
+      "head_shuowen_zh": "啎也。五月，陰气午逆陽。冒地而出。此予矢同意。凡午之屬皆从午。",
+      "han_viet": "Ngọ",
+      "nghia_viet": "Ngược. Tháng năm, khí âm ngược lại khí dương. Lấp đất mà ra. Đây là đồng ý với chữ 'tự'. Tất cả các bộ thuộc Ngọ đều từ Ngọ.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 535,
+      "volume": 14,
+      "radical": "未部",
+      "head_char": "未",
+      "head_shuowen_zh": "味也。六月，滋味也。五行，木老於未。象木重枝葉也。凡未之屬皆从未。",
+      "han_viet": "Mùi",
+      "nghia_viet": "Vị. Tháng sáu, vị ngon. Ngũ hành, mộc già ở Mùi. Tượng gỗ nặng cành lá. Tất cả các bộ thuộc Mùi đều từ Mùi.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 536,
+      "volume": 14,
+      "radical": "申部",
+      "head_char": "申",
+      "head_shuowen_zh": "神也。七月，陰气成，體自申束。从臼，自持也。吏臣餔時聽事，申旦政也。凡申之屬皆从申。",
+      "han_viet": "Thân",
+      "nghia_viet": "Thần. Tháng bảy, khí âm thành, thân tự thân thu lại. Từ 'cái', tự giữ. Quan lại nghe việc lúc ăn trưa, Thân sáng ban hành chính sự. Tất cả các bộ thuộc Thân đều từ Thân.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 537,
+      "volume": 14,
+      "radical": "酉部",
+      "head_char": "酉",
+      "head_shuowen_zh": "就也。八月黍成，可爲酎酒。象古文酉之形。凡酉之屬皆从酉。",
+      "han_viet": "Dậu",
+      "nghia_viet": "Đến. Tháng tám thâu thành, có thể làm rượu chầu. Tượng hình chữ cổ văn Dậu. Tất cả các bộ thuộc Dậu đều từ Dậu.",
+      "nhom_bo": "Triết lý · Tháng"
+    },
+    {
+      "index": 538,
+      "volume": 14,
+      "radical": "酋部",
+      "head_char": "酋",
+      "head_shuowen_zh": "繹酒也。从酉，水半見於上。《禮》有“大酋”，掌酒官也。凡酋之屬皆从酋。",
+      "han_viet": "Tù",
+      "nghia_viet": "Bộ Tù chỉ người quản lý rượu hoặc chức vụ cao trong lễ nghi, cấu tạo từ chữ 'rượu' với nước lộ ra một nửa ở trên.",
+      "nhom_bo": "Tù"
+    },
+    {
+      "index": 539,
+      "volume": 14,
+      "radical": "戌部",
+      "head_char": "戌",
+      "head_shuowen_zh": "滅也。九月，陽气微，萬物畢成，陽下入地也。五行，土生於戊，盛於戌。从戊含一。凡戌之屬皆从戌。",
+      "han_viet": "Tuất",
+      "nghia_viet": "Diệt tận để khép chu kỳ; tháng Chín dương khí suy rút xuống lòng đất, vạn vật thành thực, Ngũ hành Thổ sinh ở Mậu và vượng tại Tuất.",
+      "nhom_bo": "Bộ Tuất"
+    },
+    {
+      "index": 540,
+      "volume": 14,
+      "radical": "亥部",
+      "head_char": "亥",
+      "head_shuowen_zh": "荄也。十月，微陽起，接盛陰。从二，二，古文上字。一人男，一人女也。从乙，象褢子咳咳之形。《春秋傳》曰：“亥有二首六身。”凡亥之屬皆从亥。",
+      "han_viet": "Hợi",
+      "nghia_viet": "Cỏ non. Tháng mười, dương khí nhỏ bắt đầu nổi lên, tiếp giáp với âm thịnh. Từ hai, hai là chữ cổ của Thượng. Một người nam, một người nữ. Từ (dịch), tượng thai tử (khí khì) hình dáng. Xuân Thu Truyện nói: 'Hợi có hai đầu sáu thân'. Tất cả bộ Hợi đều từ Hợi.",
+      "nhom_bo": "Đất · Bộ Hợi"
+    }
+  ],
+  "luc_thu_postface": {
+    "volume": 15,
+    "title_zh": "說文解字敘",
+    "title_vi": "Tựa Thuyết Văn Giải Tự — Nguồn gốc chữ Hán & Lục Thư (Quyển 15)",
+    "postface_zh": [
+      "古者庖羲氏之王天下也，仰則觀象於天，俯則觀法於地，視鳥獸之文與地之宜，近取諸身，遠取諸物；於是始作《易》八卦，以垂憲象。及神農氏，結繩為治，而統其事。庶業其繁，飾偽萌生。黃帝史官倉頡，見鳥獸蹄迒之跡，知分理之可相別異也，初造書契。百工以乂，萬品以察，蓋取諸夬。“夬，揚於王庭”，言文者，宣教明化於王者朝庭，“君子所以施祿及下，居德則忌”也。",
+      "倉頡之初作書也，蓋依類象形，故謂之文。其後形聲相益，即謂之字。文者，物象之本；字者，言孳乳而寖多也。著於竹帛謂之書。書者，如也。以迄五帝三王之世，改易殊體，封於泰山者七十有二代，靡有同焉。",
+      "《周禮》：八歲入小學，保氏教國子，先以六書。一曰指事。指事者，視而可識，察而見意，“上、下”是也。二曰象形。象形者，畫成其物，隨體詰詘，“日、月”是也。三曰形聲。形聲者，以事為名，取譬相成，“江、河”是也。四曰會意。會意者，比類合誼，以見指撝，“武、信”是也。五曰轉注。轉注者，建類一首，同意相受，“考、老”是也。六曰假借。假借者，本無其事，依聲託事，“令、長”是也。",
+      "及宣王太史籀，著大篆十五篇，與古文或異。至孔子書六經，左丘明述春秋傳，皆以古文，厥意可得而說也。",
+      "其後諸侯力政，不統於王。惡禮樂之害己，而皆去其典籍。分為七國，田疇異畝，車涂異軌，律令異法，衣冠異制，言語異聲，文字異形。秦始皇帝初兼天下，丞相李斯乃奏同之，罷其不與秦文合者。斯作《倉頡篇》。中車府令趙高作《爰歷篇》。大史令胡毋敬作《博學篇》。皆取《史籀》大篆，或頗省改，所謂小篆也。",
+      "是時，秦燒滅經書，滌除舊典。大發吏卒，興戍役。官獄職務繁，初有隸書，以趣約易，而古文由此絕矣。自爾秦書有八體：一曰大篆，二曰小篆，三曰刻符，四曰蟲書，五曰摹印，六曰署書，七曰殳書，八曰隸書。",
+      "漢興有草書。尉律：學僮十七以上始試。諷籀書九千字，乃得為史。又以八體試之。郡移太史並課。最者，以為尚書史。書或不正，輒舉劾之。今雖有尉律，不課，小學不修，莫達其說久矣。",
+      "孝宣皇帝時，召通《倉頡》讀者，張敞從受之。涼州刺史杜業，沛人爰禮，講學大夫秦近，亦能言之。孝平皇帝時，徵禮等百餘人，令說文字未央廷中，以禮為小學元士。黃門侍郎揚雄，采以作《訓纂篇》。凡《倉頡》以下十四篇，凡五千三百四十字，群書所載，略存之矣。",
+      "及亡新居攝，使大司空甄豐等校文書之部。自以為應製作，頗改定古文。時有六書：一曰古文，孔子壁中書也。二曰奇字，即古文而異也。三曰篆書，即小篆。秦始皇帝使下杜人程邈所作也。四曰左書，即秦隸書。五曰繆篆，所以摹印也。六曰鳥蟲書，所以書幡信也。",
+      "壁中書者，魯恭王壞孔子宅，而得《禮記》、《尚書》、《春秋》、《論語》、《孝經》。又北平侯張蒼獻《春秋左氏傳》。郡國亦往往於山川得鼎彝，其銘即前代之古文，皆自相似。雖叵復見遠流，其詳可得略說也。",
+      "而世人大共非訾，以為好奇者也，故詭更正文，鄉壁虛造不可知之書，變亂常行，以耀於世。諸生競逐說字，解經誼，稱秦之隸書為倉頡時書，云：“父子相傳，何得改易！”乃猥曰：“馬頭人為長，人持十為斗，虫者，屈中也。”廷尉說律，至以字斷法：“苛人受錢，苛之字止句也。”若此者甚眾，皆不合孔氏古文，謬於《史籀》。俗儒鄙夫，翫其所習，蔽所希聞。不見通學，未嘗睹字例之條。怪舊埶而善野言，以其所知為秘妙，究洞聖人之微恉。又見《倉頡篇》中“幼子承詔”，因曰：“古帝之所作也，其辭有神僊之術焉。”其迷誤不諭，豈不悖哉！",
+      "《書》曰：“予欲觀古人之象。”言必遵修舊文而不穿鑿。孔子曰：“吾猶及史之闕文，今亡矣夫。”蓋非其不知而不問。人用己私，是非無正，巧說邪辭，使天下學者疑。",
+      "蓋文字者，經藝之本，王政之始。前人所以垂後，後人所以識古。故曰：“本立而道生。”知天下之至賾而不可亂也。今敘篆文，合以古籀；博采通人，至於小大；信而有證，稽譔其說。將以理群類，解謬誤，曉學者，達神恉。分別部居，不相雜廁也。萬物咸睹，靡不兼載。厥誼不昭，爰明以喻。其稱《易》孟氏、《書》孔氏、《詩》毛氏、《禮》周官、《春秋》左氏、《論語》、《孝經》，皆古文也。其於所不知，蓋闕如也。",
+      "敘曰：此十四篇五百四十部。九千三百五十三文，重文一千一百六十三，解說凡十三萬三千四百四十一字。其建首也，立一為耑。方以類聚，物以群分。同牽條屬，共理相貫。雜而不越，據形系聯。引而申之，以究萬原。畢終於亥，知化窮冥。粤在永元，困頓之年。于時大漢，聖德熙明。承天稽唐，敷崇殷中，遐邇被澤，渥衍沛滂。廣業甄微，學士知方，探嘖索隱，厥誼可傳。粵在永元，困頓之年，孟陬之月，朔日甲申。曾曾小子，祖自炎神。縉雲相黃，共承高辛，太岳佐夏。呂叔作藩，俾侯于許，世祚遺靈。自彼徂召，宅此汝瀕。竊卬景行，敢涉聖門。其弘如何？節彼南山。欲罷不能。既竭愚才，惜道之味，聞疑載疑。演贊其志，次列微辭。知此者稀，儻昭所尤，庶有達者，理而董之。"
+    ],
+    "postface_vi": "### Tự bạt Thuyết Văn Giải Tự (Quyển 15 — Hứa Thận)\n\n**1. Nguồn gốc văn tự từ Phục Hy tới Thương Hiệt**\nThuở xưa họ Bào Hy (Phục Hy) trị vì thiên hạ, ngẩng xem tượng trời, cúi xét phép đất, quan sát hoa văn chim thú và sự thích nghi của thổ nghi, gần lấy từ thân mình, xa lấy từ muôn vật, bèn vạch Bát Quái Kinh Dịch để nêu rõ khuôn mẫu tượng hình. Tới đời Thần Nông, dùng phép thắt nút dây (kết thừng) để cai quản công việc; nhưng khi trăm nghề ngày một phồn thịnh thì gian dối nảy sinh. Sử quan của Hoàng Đế là **Thương Hiệt** nhìn dấu chân chim thú nhận ra thớ lý có thể phân biệt rạch ròi, bèn khởi tạo văn tự sách khế để trăm công việc được chỉnh đốn, muôn vật được soi sáng — ứng với tượng quẻ **Quải** (*Dịch* chép: *'Quải, dương vu vương đình'*, nói việc văn tự tuyên dương giáo hóa nơi triều đình bậc vương giả).\n\n**2. Văn, Tự và Lục Thư (sáu phép tạo chữ)**\nBuổi đầu Thương Hiệt làm chữ dựa theo hình loại sự vật nên gọi là **Văn** (độc thể); về sau ghép hình và âm bồi đắp thêm mới gọi là **Tự** (chữ sinh sôi nảy nở dần nhiều lên). Viết lên thẻ tre lụa gọi là **Thư**. Theo *Chu Lễ*, trẻ tám tuổi vào bậc Tiểu học được dạy **Lục Thư**:\n- **Một là Chỉ sự** (指事): nhìn vào mà nhận biết, xét kỹ thấy ý, như *Thượng* (trên), *Hạ* (dưới).\n- **Hai là Tượng hình** (象形): vẽ nên hình dáng sự vật, uốn lượn theo thể chất, như *Nhật* (mặt trời), *Nguyệt* (trăng).\n- **Ba là Hình thanh** (形聲): lấy sự việc làm gốc, mượn âm gợi ý hợp thành, như *Giang* (sông), *Hà* (sông).\n- **Bốn là Hội ý** (會意): gộp các loại ký hiệu hòa hợp nghĩa để thấy điều chỉ trỏ, như *Vũ* (dừng giáo), *Tín* (người giữ lời).\n- **Năm là Chuyển chú** (轉注): dựng cùng một đầu bộ thủ, lấy nghĩa tương đồng soi chiếu cho nhau, như *Khảo* và *Lão*.\n- **Sáu là Giả tá** (假借): vốn không có chữ riêng cho sự việc ấy, nương âm đọc mà gửi nghĩa, như *Lệnh* và *Trưởng*.\n\n**3. Biến thiên từ Đại Triện, Tiểu Triện đến Bát Thể Tần Thư & Lục Thể nhà Hán**\nTới đời Chu Tuyên Vương, **Thái sử Trứu** soạn 15 thiên **Đại Triện** (Sử Trứu văn), đôi chỗ khác Cổ văn thời Khổng Tử chép Lục Kinh và Tả Khâu Minh thuật *Xuân Thu Truyện*. Sau Chiến Quốc chia bảy nước, tiếng nói và hình chữ mỗi nơi một khác. Khi Tần Thủy Hoàng thống nhất thiên hạ, Thừa tướng **Lý Tư** dâng sớ thống nhất văn tự (làm thiên *Thương Hiệt*), Trung xa phủ lệnh **Triệu Cao** soạn thiên *Viên Lịch*, Thái sử lệnh **Hồ Vô Kính** soạn thiên *Bác Học*, đều dựa trên Đại Triện của Sử Trứu nhưng lược bớt cải sửa — tức là chữ **Tiểu Triện**. Cùng lúc công việc ngục tụng quân dịch quá nhiều, chữ **Lệ Thư** ra đời để viết cho gọn nhanh, khiến Cổ văn dần mai một; nhà Tần định ra **Tần Thư Bát Thể** (Đại Triện, Tiểu Triện, Khắc phù, Trùng thư, Mô ấn, Thự thư, Thù thư, Lệ thư).\nSang đầu Hán lại có **Thảo Thư**; *Úy Luật* quy định học trò từ 17 tuổi trở lên thi đọc thông 9.000 chữ Triện mới được bổ làm Sử, chấm theo Bát Thể gửi lên Thái Sử. Tới đời Hán Tuyên Đế (với Trương Sưởng, Đỗ Nghiệp, Viên Lễ người đất Bái, Tần Cận) và Hán Bình Đế, **Dương Hùng** thu thập làm sách *Huấn Toản Thiên* gồm 5.340 chữ. Thời Tân Mãng (chấp chính Đại Tư Không Chân Phong) đặt lại sáu thể chữ: Cổ văn (kinh sách tìm thấy trong vách nhà Khổng Tử do Lỗ Cung Vương phát hiện và *Tả Thị Truyện* của Trương Thương dâng), Kỳ tự, Triện thư (Tiểu Triện), Tả thư (Tần Lệ), Mậu triện (khắc ấn) và Điểu trùng thư.\n\n**4. Phê phán thói tán chữ vô căn cứ và Quy mô 540 bộ thủ**\nHứa Thận phê phán gay gắt thói tục nho bịa đặt kiểu *'đầu ngựa ghép chữ nhân là chữ Trường (dài)'*, *'người cầm chữ thập là Đấu'*, hay quan đình úy cắt chữ định tội (*'chữ Hà là chỉ + câu'*), quên mất Cổ văn thời Khổng Tử và phép Lục Thư. Vì vậy ông đối chiếu Tiểu Triện với Cổ văn và Trứu văn, thu thập thấu đáo sách kinh bản Cổ văn (Dịch họ Mạnh, Thư họ Khổng, Thi họ Mao, Lễ Chu Quan, Xuân Thu Tả Thị...), những chỗ chưa biết thì để khuyết chứ không suy diễn bừa.\n\nToàn thư gồm **14 thiên (540 bộ thủ), 9.353 văn, 1.163 trùng văn, lời giải thích 133.441 chữ**. Dựng đầu sách bằng chữ **Nhất (一)** và kết thúc trọn vẹn ở chữ **Hợi (亥)**, *'phương dĩ loại tụ, vật dĩ quần phân'* — phân loại theo đúng hình thể để khảo cứu tận gốc muôn sự biến hóa, hoàn thành vào năm Vĩnh Nguyên (100 CN) đời Đông Hán."
+  }
+}

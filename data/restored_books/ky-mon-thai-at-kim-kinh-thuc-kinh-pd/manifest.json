@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-thai-at-kim-kinh-thuc-kinh-pd",
+  "title_vi": "Thái Ất Kim Kính Thức Kinh — Thiên Nhân Địa Tam Tài",
+  "title_orig": "太乙金鏡式經",
+  "author": "Vương Hi Minh (Đường, Khai Nguyên)",
+  "year": "Đường",
+  "school": "thai_at",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%A4%AA%E4%B9%99%E9%87%91%E9%8F%A1%E5%BC%8F%E7%B6%93",
+  "extractor": "lop_chu",
+  "pages": 11,
+  "total_pages": 11,
+  "total_chunks_source": 11,
+  "page_range": [
+    1,
+    11
+  ]
+}

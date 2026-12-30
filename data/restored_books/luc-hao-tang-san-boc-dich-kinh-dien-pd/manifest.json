@@ -1,0 +1,20 @@
+{
+  "book_id": "luc-hao-tang-san-boc-dich-kinh-dien-pd",
+  "title_vi": "Tăng San Bốc Dịch — Nhập Môn Nạp Giáp Lục Hào",
+  "title_orig": "增刪卜易",
+  "author": "Dã Hạc Lão Nhân · Lý Ngã Bình hiệu đính (Thanh, 1690)",
+  "year": "1690",
+  "school": "luc_hao",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+  "extractor": "lop_chu",
+  "pages": 18,
+  "total_pages": 18,
+  "total_chunks_source": 78,
+  "page_range": [
+    1,
+    18
+  ]
+}

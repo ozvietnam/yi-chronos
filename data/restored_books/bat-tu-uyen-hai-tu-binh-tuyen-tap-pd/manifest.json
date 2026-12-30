@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-uyen-hai-tu-binh-tuyen-tap-pd",
+  "title_vi": "Uyên Hải Tử Bình — Tuyển Tập Cốt Lõi Mệnh Lý",
+  "title_orig": "淵海子平",
+  "author": "Từ Tử Bình · Từ Đại Thăng (Tống–Minh)",
+  "year": "Tống–Minh",
+  "school": "bat_tu",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3",
+  "extractor": "lop_chu",
+  "pages": 18,
+  "total_pages": 18,
+  "total_chunks_source": 43,
+  "page_range": [
+    1,
+    18
+  ]
+}
