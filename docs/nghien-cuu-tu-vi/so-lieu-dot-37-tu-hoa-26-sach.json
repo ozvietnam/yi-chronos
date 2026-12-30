@@ -1,0 +1,634 @@
+{
+  "batch": "dot_37_tu_hoa_26_sach",
+  "total_books": 26,
+  "full_table_books": 22,
+  "partial_only_books": 4,
+  "nhac_le_dropped": 9,
+  "unanimous_stems": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Kỷ",
+    "Quý"
+  ],
+  "split_stems": [
+    "Mậu",
+    "Canh",
+    "Tân",
+    "Nhâm"
+  ],
+  "by_stem": {
+    "Giáp": {
+      "engine_default": [
+        "Liêm Trinh",
+        "Phá Quân",
+        "Vũ Khúc",
+        "Thái Dương"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 21,
+      "variants": [
+        {
+          "sao": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Vũ Khúc",
+            "Thái Dương"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 21,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Ất": {
+      "engine_default": [
+        "Thiên Cơ",
+        "Thiên Lương",
+        "Tử Vi",
+        "Thái Âm"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 19,
+      "variants": [
+        {
+          "sao": [
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Tử Vi",
+            "Thái Âm"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 19,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Bính": {
+      "engine_default": [
+        "Thiên Đồng",
+        "Thiên Cơ",
+        "Văn Xương",
+        "Liêm Trinh"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 20,
+      "variants": [
+        {
+          "sao": [
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Văn Xương",
+            "Liêm Trinh"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 20,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Đinh": {
+      "engine_default": [
+        "Thái Âm",
+        "Thiên Đồng",
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 21,
+      "variants": [
+        {
+          "sao": [
+            "Thái Âm",
+            "Thiên Đồng",
+            "Thiên Cơ",
+            "Cự Môn"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 21,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Mậu": {
+      "engine_default": [
+        "Tham Lang",
+        "Thái Âm",
+        "Hữu Bật",
+        "Thiên Cơ"
+      ],
+      "variant_count": 2,
+      "total_book_entries": 20,
+      "variants": [
+        {
+          "sao": [
+            "Tham Lang",
+            "Thái Âm",
+            "Hữu Bật",
+            "Thiên Cơ"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 19,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tap-chi-khhb-truoc-1975",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        },
+        {
+          "sao": [
+            "Tham Lang",
+            "Thái Âm",
+            "Thái Dương",
+            "Thiên Cơ"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Khoa:Hữu Bật->Thái Dương"
+          ],
+          "book_count": 1,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": false,
+          "books": [
+            "tam-hop-phai-quyen-1"
+          ]
+        }
+      ]
+    },
+    "Kỷ": {
+      "engine_default": [
+        "Vũ Khúc",
+        "Tham Lang",
+        "Thiên Lương",
+        "Văn Khúc"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 22,
+      "variants": [
+        {
+          "sao": [
+            "Vũ Khúc",
+            "Tham Lang",
+            "Thiên Lương",
+            "Văn Khúc"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 22,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Canh": {
+      "engine_default": [
+        "Thái Dương",
+        "Vũ Khúc",
+        "Thái Âm",
+        "Thiên Đồng"
+      ],
+      "variant_count": 3,
+      "total_book_entries": 21,
+      "variants": [
+        {
+          "sao": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thái Âm",
+            "Thiên Đồng"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 13,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tap-chi-khhb-truoc-1975",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-tru-me-tin",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        },
+        {
+          "sao": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thiên Đồng",
+            "Thái Âm"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Khoa:Thái Âm->Thiên Đồng",
+            "Kỵ:Thiên Đồng->Thái Âm"
+          ],
+          "book_count": 7,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": false,
+          "books": [
+            "thiet-ban-than-so-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh"
+          ]
+        },
+        {
+          "sao": [
+            "Thái Dương",
+            "Vũ Khúc",
+            "Thiên Phủ",
+            "Thiên Đồng"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Khoa:Thái Âm->Thiên Phủ"
+          ],
+          "book_count": 1,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": false,
+          "books": [
+            "tam-hop-phai-quyen-1"
+          ]
+        }
+      ]
+    },
+    "Tân": {
+      "engine_default": [
+        "Cự Môn",
+        "Thái Dương",
+        "Văn Khúc",
+        "Văn Xương"
+      ],
+      "variant_count": 4,
+      "total_book_entries": 20,
+      "variants": [
+        {
+          "sao": [
+            "Cự Môn",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 16,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": false,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "kham-thien-tu-hoa-so-cap-chien-nguyen",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        },
+        {
+          "sao": [
+            "Thiên Cơ",
+            "Thái Dương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Lộc:Cự Môn->Thiên Cơ"
+          ],
+          "book_count": 2,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": false,
+          "books": [
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong"
+          ]
+        },
+        {
+          "sao": [
+            "Cự Môn",
+            "Thái Dương",
+            "Vũ Khúc",
+            "Văn Xương"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Khoa:Văn Khúc->Vũ Khúc"
+          ],
+          "book_count": 1,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": false,
+          "books": [
+            "tu-vi-dau-so-quyen-thuong-menh-ly"
+          ]
+        },
+        {
+          "sao": [
+            "Cự Môn",
+            "Thiên Lương",
+            "Văn Khúc",
+            "Văn Xương"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Quyền:Thái Dương->Thiên Lương"
+          ],
+          "book_count": 1,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": true,
+          "books": [
+            "tu-vi-dau-so-tan-bien-phan-1"
+          ]
+        }
+      ]
+    },
+    "Nhâm": {
+      "engine_default": [
+        "Thiên Lương",
+        "Tử Vi",
+        "Tả Phù",
+        "Vũ Khúc"
+      ],
+      "variant_count": 2,
+      "total_book_entries": 21,
+      "variants": [
+        {
+          "sao": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Tả Phù",
+            "Vũ Khúc"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 11,
+          "includes_toan_thu_zh": false,
+          "includes_toan_thu_dich": false,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-tru-me-tin"
+          ]
+        },
+        {
+          "sao": [
+            "Thiên Lương",
+            "Tử Vi",
+            "Thiên Phủ",
+            "Vũ Khúc"
+          ],
+          "matches_engine": false,
+          "diff_vs_engine": [
+            "Khoa:Tả Phù->Thiên Phủ"
+          ],
+          "book_count": 10,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": false,
+          "books": [
+            "so-tu-vi-kinh-nghiem-thuong",
+            "so-tu-vi-nghiem-quyen-thuong",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "thiet-ban-than-so-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-thuc-hanh",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    },
+    "Quý": {
+      "engine_default": [
+        "Phá Quân",
+        "Cự Môn",
+        "Thái Âm",
+        "Tham Lang"
+      ],
+      "variant_count": 1,
+      "total_book_entries": 18,
+      "variants": [
+        {
+          "sao": [
+            "Phá Quân",
+            "Cự Môn",
+            "Thái Âm",
+            "Tham Lang"
+          ],
+          "matches_engine": true,
+          "diff_vs_engine": [],
+          "book_count": 18,
+          "includes_toan_thu_zh": true,
+          "includes_toan_thu_dich": true,
+          "includes_tan_bien": true,
+          "books": [
+            "10-v-f8688333",
+            "dau-so-tinh-thanh-phan-1-tap-1",
+            "tam-hop-phai-quyen-1",
+            "tap-chi-khhb-truoc-1975",
+            "tu-hoa-thuc-chien-so-cap-chien-nguyen-gg",
+            "tu-vi-ao-bi",
+            "tu-vi-dau-so-quyen-thuong-menh-ly",
+            "tu-vi-dau-so-tan-bien-phan-1",
+            "tu-vi-dau-so-tinh-hoa-tap-thanh",
+            "tu-vi-dau-so-toan-thu-2-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-1",
+            "tu-vi-hoan-toan-khoa-hoc-tap-2",
+            "tu-vi-nghiem-ly-cuthienluong",
+            "tu-vi-nghiem-ly-tinh-dien",
+            "tu-vi-thuc-hanh",
+            "tu-vi-tru-me-tin",
+            "tuvidauso-zh",
+            "tuvidausotoanthu-ban-full-dich"
+          ]
+        }
+      ]
+    }
+  },
+  "anh_verified_entries": 3
+}
