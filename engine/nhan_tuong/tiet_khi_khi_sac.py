@@ -16,13 +16,21 @@ from zoneinfo import ZoneInfo
 
 from core.tiet_khi import kinh_do_dau_tiet, tiet_khi_hien_tai
 
-_MATRIX_PATH = Path(__file__).resolve().parents[2] / "data" / "nhan_tuong" / "dot7_24_tiet_khi_khi_sac.json"
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+
+
+def _resolve_matrix_path() -> Path:
+    """Ưu tiên `embedded_data/nhan_tuong/` (trong image Docker không bị volume data/ che mất)."""
+    embedded = _PROJECT_ROOT / "embedded_data" / "nhan_tuong" / "dot7_24_tiet_khi_khi_sac.json"
+    if embedded.is_file():
+        return embedded
+    return _PROJECT_ROOT / "data" / "nhan_tuong" / "dot7_24_tiet_khi_khi_sac.json"
 
 
 @lru_cache(maxsize=1)
 def _load_terms_by_longitude() -> dict[int, dict[str, Any]]:
-    data = json.loads(_MATRIX_PATH.read_text(encoding="utf-8"))
+    data = json.loads(_resolve_matrix_path().read_text(encoding="utf-8"))
     by_lon: dict[int, dict[str, Any]] = {}
     for item in data.get("terms") or ():
         lon = int(item["solar_longitude_deg"]) % 360
