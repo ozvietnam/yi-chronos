@@ -1,7 +1,6 @@
 """Khóa Đợt 83: mở rộng Tự điển Lục Thư `2.891 -> 2.904` (+13 chữ), đạt `100,00%` độ phủ toàn bộ `data/tu_vi/*.json`."""
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
@@ -39,7 +38,7 @@ def test_dot83_luc_thu_2904_covers_100pct_data_tu_vi() -> None:
     known = {e["char"] for e in chars} | {e["simplifiedChar"] for e in chars}
     total_tok = 0
     missing: list[tuple[str, str]] = []
-    for p in sorted((ROOT / "data" / "tu_vi").glob("*.json")):
+    for p in sorted((ROOT / "data" / "tu_vi").rglob("*.json")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
         for ch in _HAN_RE.findall(txt):
             total_tok += 1

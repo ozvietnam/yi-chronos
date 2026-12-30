@@ -54393,7 +54393,7 @@
       "radical": "龍",
       "etymologySource": "Khang Hi Tự Điển (龍部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Dâng hiến, kính cẩn (đọc cung); cũng là họ cổ thường gặp trong sử ký.",
+      "ancientCoreSenseVi": "Từ 龍 kèm thanh 共: dâng hiến, kính cẩn; cũng là họ cổ thường gặp trong sử ký.",
       "eraOrSchoolShifts": [
         "Hán thư / cổ tịch Tử Vi: họ Cung (Cung Toại trong cặp điển cố Cung – Hoàng)."
       ],
@@ -54411,7 +54411,7 @@
       "radical": "魚",
       "etymologySource": "Khang Hi Tự Điển (魚部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Lời lẽ chất phác hoặc chậm rãi (từ bộ 魚 kèm thanh 白); tên nước cổ Lỗ và họ Lỗ.",
+      "ancientCoreSenseVi": "Lời lẽ chất phác hoặc chậm rãi (hình 白 vốn gợi lời lẽ, thanh 魚; Khang Hi xếp bộ 魚); tên nước cổ Lỗ và họ Lỗ.",
       "eraOrSchoolShifts": [
         "Tử Vi điển cố: họ Lỗ trong nhân vật Lỗ Cung thời Đông Hán."
       ],
@@ -54483,7 +54483,7 @@
       "radical": "目",
       "etymologySource": "Khang Hi Tự Điển (目部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Biến thể thông dụng của 著: mặc áo, khoác vào, bám dính hoặc đạt tới.",
+      "ancientCoreSenseVi": "Tục tự/dị thể phát sinh từ 著 (kế thừa nhãn hình thanh từ chữ gốc 著, bộ 目 chỉ là bộ thủ tra cứu): mặc áo, khoác vào, bám dính hoặc đạt tới.",
       "eraOrSchoolShifts": [
         "Toàn Thư Q1: 'y phi trước tử' — khoác áo đỏ áo tía (dấu hiệu quan chức cổ)."
       ],
@@ -54503,7 +54503,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Dùng tay (扌) giữ kèm thanh 甲: ấn giữ, áp giải, ký tên đóng dấu hoặc cầm cố.",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q1: thành ngữ 'lộ thượng áp thi' — câu phú cổ cảnh báo hiểm họa đường xa."
+        "Toàn Thư Q1 (bản chuẩn): 'lộ thượng mai thi' (路上埋尸); chữ '押尸' trong bản số hóa là lỗi OCR nhầm từ 埋 sang 押."
       ],
       "modernFalseFriendVi": "Giản thể và phồn thể đều là 押; không nhầm với 壓 (áp lực, đè nén).",
       "schools": [
@@ -54519,11 +54519,11 @@
       "radical": "手",
       "etymologySource": "Khang Hi Tự Điển (手部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Hợp 合 (khép lại) và 手 (tay): chắp tay nắm lấy, bắt giữ.",
+      "ancientCoreSenseVi": "Tục tự của 挐, hợp 合 (khép lại) và 手 (tay): chắp tay nắm lấy, bắt giữ.",
       "eraOrSchoolShifts": [
         "Dị bản Toàn Thư: 'dĩ thân nã suy chi' thường là lỗi in/chép nhầm của 'dĩ thân mệnh suy chi' (以身命推之)."
       ],
-      "modernFalseFriendVi": "Giản thể và phồn thể đều là 拿; gặp trong sách cổ Tử Vi nên đối chiếu với chữ 命 (mệnh).",
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 拿; riêng dị bản '以身拿推之' trong Toàn Thư mới là lỗi chép nhầm của 命 (mệnh).",
       "schools": [
         "tu_vi"
       ],
@@ -54539,7 +54539,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Mặt trời (日) lặn khuất dưới cây (木): tối mờ, sâu thẳm, xa xăm khó thấy.",
       "eraOrSchoolShifts": [
-        "Quyển 4 Tử Vi (Định thời khắc lệ): 'mùi nhật trắc yểu' — bóng chiều xế mờ."
+        "Quyển 4 Tử Vi (Định thời khắc lệ): 'vị nhật trắc yểu' (cũng đọc diểu) — bóng chiều xế mờ."
       ],
       "modernFalseFriendVi": "Giản thể và phồn thể đều là 杳; đừng nhầm với 查 (tra xét — 木 trên, 且 dưới, còn 杳 là 木 trên, 日 dưới).",
       "schools": [
@@ -54577,7 +54577,7 @@
       "eraOrSchoolShifts": [
         "Lịch pháp cổ & Quyển 4 Tử Vi: 'nhật điệt' — chỉ giờ Mùi (13:00–15:00)."
       ],
-      "modernFalseFriendVi": "Giản thể và phồn thể đều là 昳; ít gặp ngoài văn bản thời khắc cổ đại.",
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 昳; ngoài văn bản thời khắc cổ còn gặp trong từ 'điệt lệ' (昳麗, đọc dật).",
       "schools": [
         "tu_vi"
       ],
@@ -54609,9 +54609,9 @@
       "radical": "身",
       "etymologySource": "Khang Hi Tự Điển (身部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Thân thể (身) kèm thanh 呂 (về sau viết 身 và 弓): tự thân, chính mình, cúi mình.",
+      "ancientCoreSenseVi": "Dạng cổ 躳 hội ý (身 + xương sống 呂); dạng chuẩn 躬 là hình thanh từ thân thể (身) kèm thanh 弓: tự thân, chính mình, cúi mình.",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q3: 'định vô cung' — câu phú cổ diễn tả sự vất vả, khó giữ thân an nhàn."
+        "Toàn Thư Q3 (bản chuẩn): 'định vô cùng' (定無窮 — tài nghệ không cùng tận); chữ '定无躬' trong một bản số hóa là lỗi OCR nhầm từ 窮/穷 sang 躬."
       ],
       "modernFalseFriendVi": "Giản thể và phồn thể đều là 躬; tránh nhầm với 宮 (cung vị) hay 龔 (họ Cung).",
       "schools": [
