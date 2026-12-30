@@ -175,6 +175,54 @@ def phong_thuy_tet_xuat_hanh(
     return {"status": "ok", **res}
 
 
+@router.get("/tet-que-dau-xuan")
+def phong_thuy_tet_que_dau_xuan(
+    target_date: str = Query("2027-02-06", description="Ngày dương lịch YYYY-MM-DD"),
+    hour_branch: str = Query("Thìn", description="Chi giờ khởi quẻ (Tý..Hợi)"),
+    topic_vi: str = Query("", max_length=120, description="Chủ đề đầu xuân (tùy chọn)"),
+    timezone: str = Query("Asia/Ho_Chi_Minh"),
+    caller: dict = Depends(optional_caller),
+) -> dict[str, object]:
+    """Gieo quẻ đầu xuân tất định bằng Mai Hoa Niên–Nguyệt–Nhật–Thời (không gọi mô hình trả phí)."""
+    rate_limit_caller(caller, bucket="phong-thuy-tet-que", limit=60, window_sec=60)
+    from engine.phong_thuy.tet_xuat_hanh import gieo_que_dau_xuan
+
+    _validate_tz(timezone)
+    try:
+        res = gieo_que_dau_xuan(target_date, hour_branch, topic_vi=topic_vi, timezone=timezone)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+    return {"status": "ok", **res}
+
+
+@router.get("/tet-phuong-vi-2027")
+def phong_thuy_tet_phuong_vi_2027(
+    birth_year: int = Query(1990, ge=1900, le=2100, description="Năm sinh gia chủ"),
+    gender: str = Query("nam", description="nam | nữ"),
+    survey_year: int = Query(2027, ge=1900, le=2100, description="Năm Tết khảo sát"),
+    solar_month_index: int = Query(1, ge=1, le=12, description="Tháng tiết khí (1 = tháng Dần đầu xuân)"),
+    timezone: str = Query("Asia/Ho_Chi_Minh"),
+    caller: dict = Depends(optional_caller),
+) -> dict[str, object]:
+    """Tổng hợp phương vị Phong Thủy đầu năm (Bát Trạch cá nhân, Hỷ/Tài Mùng 1 và Phi Tinh năm)."""
+    rate_limit_caller(caller, bucket="phong-thuy-tet-phuong-vi", limit=60, window_sec=60)
+    from engine.phong_thuy.tet_xuat_hanh import analyze_tet_feng_shui_2027
+
+    norm_gender = _validate_gender(gender)
+    _validate_tz(timezone)
+    try:
+        res = analyze_tet_feng_shui_2027(
+            birth_year,
+            norm_gender,
+            survey_year=survey_year,
+            solar_month_index=solar_month_index,
+            timezone=timezone,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+    return {"status": "ok", **res}
+
+
 @router.get("/xong-dat")
 def phong_thuy_xong_dat(
     host_year: int = Query(..., ge=1900, le=2100, description="Năm sinh âm/dương đại diện gia chủ"),

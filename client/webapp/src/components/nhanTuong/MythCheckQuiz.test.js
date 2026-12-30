@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import fs from "node:fs";
+import path from "node:path";
+import MythCheckQuiz from "./MythCheckQuiz.vue";
+
+describe("MythCheckQuiz — tự kiểm nhanh 4 hiểu lầm Nhân Tướng Học", () => {
+  it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(MythCheckQuiz);
+    app.mount(host);
+    await nextTick();
+
+    expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
+    expect(host.querySelectorAll(".mq-item").length).toBe(4);
+    expect(host.textContent).toContain("0/4");
+
+    // Câu 1 chọn "Không đúng" (chính xác)
+    const items = host.querySelectorAll(".mq-item");
+    items[0].querySelectorAll("button.mq-btn")[1].click();
+    // Câu 3 chọn "Đúng" (chính xác: selfie 30 cm làm mũi rộng ~29–30%)
+    items[2].querySelectorAll("button.mq-btn")[0].click();
+    // Câu 2 chọn "Đúng" (chưa chính xác)
+    items[1].querySelectorAll("button.mq-btn")[0].click();
+    await nextTick();
+
+    expect(host.textContent).toContain("3/4");
+    expect(host.textContent).toContain("Đúng 2/3");
+    expect(host.textContent).toContain("Chính xác.");
+    expect(host.textContent).toContain("Chưa chính xác.");
+    expect(host.textContent).toContain("Núi 6,5%, Móc 67,5%, Xoáy 26,0%");
+    expect(host.textContent).toContain("Ward và cộng sự (2018)");
+    expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
+
+    // Đặt lại
+    host.querySelector("button.mq-reset").click();
+    await nextTick();
+    expect(host.textContent).toContain("0/4");
+
+    const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
+    expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+
+    app.unmount();
+    host.remove();
+  });
+});

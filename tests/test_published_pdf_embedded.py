@@ -16,7 +16,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "balliett-philosophy-of-numbers-v2.0.pdf",
     "trach-nhat-xong-dat-tet-2027-v1.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v1.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v2.0.pdf",
     "tu-vi-dau-so-toan-thu-viet-v1.0.pdf",
     "dao-tang-tu-vi-dau-so-v1.0.pdf",
 )

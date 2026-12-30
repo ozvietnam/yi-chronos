@@ -1,0 +1,19 @@
+{
+  "book_id": "ky-mon-luc-nham-dai-toan-quyen-1-2-pd",
+  "title_vi": "Khâm Định Lục Nhâm Đại Toàn — Cửu Tông Môn & Khẩu Quyết (Quyển 1–2)",
+  "title_orig": "欽定四庫全書 · 六壬大全 (卷一至卷二)",
+  "author": "Quách Tái Lai biên soạn (Minh–Thanh)",
+  "year": "Minh–Thanh",
+  "school": "dai_luc_nham",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%85%AD%E5%A3%AC%E5%A4%A7%E5%85%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 20,
+  "total_pages": 20,
+  "page_range": [
+    1,
+    20
+  ]
+}

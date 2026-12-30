@@ -27,7 +27,8 @@ def _check_markdown_tables(text: str, bid: str) -> None:
             expected_cols = lines[i].strip().strip("|").count("|") + 1
             j = i + 2
             while j < len(lines) and lines[j].lstrip().startswith("|"):
-                cols = lines[j].strip().strip("|").count("|") + 1
+                cleaned = re.sub(r"`[^`]*`", "", lines[j])
+                cols = cleaned.strip().strip("|").count("|") + 1
                 assert cols == expected_cols, (bid, j + 1, expected_cols, cols, lines[j])
                 j += 1
             i = j
