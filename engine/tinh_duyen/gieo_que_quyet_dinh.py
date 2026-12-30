@@ -322,7 +322,7 @@ def gieo_que_tinh_duyen(
             "mot_cau_mot_que": "Một câu hỏi → một phép → một quẻ.",
         },
         "_paradigm": (
-            "Mai Hoa = QUAN-VẬT-TRACE-TÍNH, KHÔNG predict (Iron Rule #4). Quẻ phản chiếu "
+            "Mai Hoa = quan sát để hiểu tính chất thời điểm, KHÔNG dự đoán cứng. Quẻ phản chiếu "
             "khoảnh khắc Em hỏi đang ở vị trí nào trong tổng thể — KHÔNG phán cát/hung, "
             "KHÔNG chốt nên/không cưới/chia tay. Quyết định là của Em; quẻ chỉ soi tâm."
         ),

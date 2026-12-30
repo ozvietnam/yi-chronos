@@ -440,7 +440,7 @@ def _reconcile_cheo(chosen: int, f: dict) -> tuple[int, Optional[dict]]:
             "ly_do": (
                 "Bát Tự cho cấu trúc Thương Quan/thân-Quan nặng (đẩy cấp cao) NHƯNG "
                 "Tử Vi cho cung Phu Thê đắc/miếu, ít sát, không Hóa Kỵ/Cô Thần (lành "
-                "rõ) → hai phái DỊ BIỆT. Theo kept_all (Iron Rule #3): điểm chung làm "
+                "rõ) → hai phái DỊ BIỆT. Khi giữ song song hai phái: điểm chung làm "
                 "chắc, điểm riêng làm điều kiện → HẠ 1 cấp (an toàn, không thổi phồng)."
             ),
         }
@@ -452,7 +452,7 @@ def _reconcile_cheo(chosen: int, f: dict) -> tuple[int, Optional[dict]]:
             "ly_do": (
                 "Tử Vi cho cung Phu Thê tụ sát/Khốc-Hư (đẩy cấp cao) NHƯNG Bát Tự cho "
                 "khí Thương Quan hài hoà + Quan còn nguồn (lành rõ) → hai phái DỊ BIỆT. "
-                "Theo kept_all (Iron Rule #3): HẠ 1 cấp (an toàn, không thổi phồng)."
+                "Khi giữ song song hai phái: HẠ 1 cấp (an toàn, không thổi phồng)."
             ),
         }
     return chosen, None
@@ -518,7 +518,7 @@ def cham_cap_do(
         doi_chieu_cheo["cap_sau_doi_chieu"] = chosen
         doi_chieu_cheo["_nguon"] = (
             "tuvi_batu_reconcile.json (HỘI TỤ→chắc, DỊ BIỆT→điểm chung làm chắc + "
-            "điểm riêng làm điều kiện); Iron Rule #3 (kept_all đa phái)"
+            "điểm riêng làm điều kiện); giữ song song đa phái"
         )
 
     # Cờ RANH GIỚI: chỉ gắn khi cấp cao hơn liền kề có tín hiệu CORE thực sự
