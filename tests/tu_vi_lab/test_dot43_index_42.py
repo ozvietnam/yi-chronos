@@ -17,5 +17,10 @@ def test_index_covers_all_22_merged_monographs() -> None:
     assert len(all_22) == 22
     for name in all_22:
         assert name in md, f"Missing {name} in index"
-    for tok in ("2.841", "69,0 KB", "47", "#347", "#348", "#349", "#350", "#353", "#355", "#356", "#359"):
+    for tok in (
+        "2.841", "2.891", "99,87%", "99,95%", "99,96%", "69,0 KB", "47", "323.196 B",
+        "#331", "#332", "#344", "#347", "#348", "#349", "#350", "#353", "#355", "#356",
+        "#359", "#360", "#366", "#368", "#370",
+    ):
         assert tok in md, f"Missing token {tok!r}"
+    assert "timeout" not in md.lower()
