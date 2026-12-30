@@ -154,6 +154,8 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
             active = true;
           } else if (active && val < thresh * 0.6) {
             active = false;
+            // Bỏ qua cụm âm ngắt sát mép cuối (< 150 ms) để không phạt oan vì thiếu khung quan sát
+            if (f + 6 >= frameCount) continue;
             // Kiểm tra độ lắng cuối cụm âm trong 6 khung tiếp theo (25–150 ms) — "Âm chủ liễm"
             offsetCount += 1;
             const prevPeak = f > 0 ? env[f - 1] : val;

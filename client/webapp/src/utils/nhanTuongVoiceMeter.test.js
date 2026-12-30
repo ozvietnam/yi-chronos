@@ -219,4 +219,24 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     expect(resSilent.amScore).toBe(0);
     expect(resSilent.suggestedAmDuAm).toBe("chua_ro");
   });
+
+  it("bỏ qua cụm âm ngắt sát mép cuối (< 150 ms) để không phạt oan độ lắng", () => {
+    const n = Math.floor(SR * 1.0);
+    const pcm = new Float32Array(n);
+    // 0.05..0.55s: cụm âm mượt có khoảng lặng phía sau; 0.70..0.96s: bị cắt ở sát mép cuối 1.0s
+    for (let i = Math.floor(0.05 * SR); i < Math.floor(0.55 * SR); i += 1) {
+      const t = (i - 0.05 * SR) / SR;
+      const gain = t > 0.35 ? Math.max(0, 1 - (t - 0.35) / 0.15) : 1.0;
+      pcm[i] = 0.28 * gain * Math.sin((2 * Math.PI * 190 * i) / SR);
+    }
+    for (let i = Math.floor(0.70 * SR); i < Math.floor(0.95 * SR); i += 1) {
+      const t = (i - 0.70 * SR) / SR;
+      const gain = t > 0.17 ? Math.max(0, 1 - (t - 0.17) / 0.08) : 1.0;
+      pcm[i] = 0.28 * gain * Math.sin((2 * Math.PI * 190 * i) / SR);
+    }
+    const res = analyzePcmVoiceBuffer(pcm, SR);
+    expect(res.amScore).toBeGreaterThanOrEqual(60);
+    expect(res.suggestedAmDuAm).toBe("thu_gon_deu");
+    expect(pcm.every((v) => v === 0)).toBe(true);
+  });
 });
