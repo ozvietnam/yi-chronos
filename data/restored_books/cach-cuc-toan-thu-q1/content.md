@@ -1097,4 +1097,4 @@ Các tên gọi sau có mặt ở quyển 1 nhưng **chưa thể gán tần su�
 2. **Hiểu tỷ lệ nền để không ngộ nhận:** Một cách cục chiếm 12,50%–16,67% dân số phản ánh phân phối xác suất tự nhiên của thuật toán an sao, không phải dấu hiệu "hiếm có khó tìm".
 3. **Nhìn thẳng giới hạn mô hình:** Sáu trường hợp bất khả thi ở Chương 2 là minh chứng rằng khi kiểm tra chặt bằng toán học, ta phân biệt được rất rõ điều gì thật sự tính được và điều gì là hệ quả chép lệch hoặc ước lệ văn chương.
 
-Phụ chú bản quyền: Nguyên văn Hán và cấu trúc 134 cách cục trích từ "Tử Vi Đẩu Số Toàn Thư" quyển 1 (thời Minh, phạm vi công cộng — PUBLIC-DOMAIN); số liệu tần suất tính toán độc lập bằng giải tích tổ hợp trên không gian 518.400 lá số.
+Phụ chú bản quyền: Nguyên văn Hán và cấu trúc 134 cách cục trích từ "Tử Vi Đẩu Số Toàn Thư" quyển 1 (thời Minh, phạm vi công cộng); số liệu tần suất tính toán độc lập bằng giải tích tổ hợp trên không gian 518.400 lá số.
