@@ -241,15 +241,15 @@ def build_ban_hoi_tu_1_trang(
             diem_dong_thuan.append({
                 "chu_de": "Không gian sống (Vật lý khí hậu ↔ Bát Trạch)",
                 "muc_do": CONCORD_DONG,
-                "phai": ["Phong Thủy (TIER_A)", "Bát Trạch (TIER_C)"],
+                "phai": ["Phong Thủy (khí hậu thực tế)", "Bát Trạch (truyền thống)"],
                 "noi_dung": pt["detail"],
             })
         else:
             khac_biet_va_ly_do.append({
                 "chu_de": "Không gian sống (Vật lý khí hậu ↔ Bát Trạch)",
                 "muc_do": CONCORD_DI,
-                "goc_nhin_a": f"Vật lý kiến trúc (TIER_A): {pt['climate_score']:.1f}/100",
-                "goc_nhin_b": f"Bát Trạch (TIER_C): {pt['bat_trach_group'] or '?'}",
+                "goc_nhin_a": f"Vật lý kiến trúc (đo thực tế): {pt['climate_score']:.1f}/100",
+                "goc_nhin_b": f"Bát Trạch (truyền thống): {pt['bat_trach_group'] or '?'}",
                 "ly_do": "Ưu tiên nắng, gió và thông thoáng đo được trước khi xét quy ước phương vị truyền thống.",
             })
 
