@@ -29,6 +29,37 @@ router = APIRouter(prefix="/api/tu-vi", tags=["tu-vi"])
 # trong các nhánh except của run-all / report-pdf). Ở module này gán tử tế.
 logger = logging.getLogger(__name__)
 
+_SAFETY_PUBLIC_TEXT_FIELDS = ("title", "source", "gentle_message")
+_SAFETY_PUBLIC_LIST_FIELDS = ("self_care_tips", "which_dai_van")
+_SAFETY_PUBLIC_RAW_FIELDS = ("key_phrase_hv", "key_phrase_zh")
+
+
+def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> datetime:
+    try:
+        return datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        raise HTTPException(
+            status_code=422,
+            detail=f"{field_name} không đúng định dạng ISO 8601 (ví dụ: 1990-05-15T10:30:00).",
+        )
+
+
+def _public_safety_pattern(pattern: dict) -> dict:
+    """Lọc danh sách trường công khai của lời nhắc tự chăm sóc (không lộ nguyên văn ám thị nặng / nhãn nội bộ)."""
+    from engine.tu_vi.ngu_uan import sanitize_public_text
+
+    out: dict[str, object] = {"id": pattern.get("id", "")}
+    for k in _SAFETY_PUBLIC_TEXT_FIELDS:
+        if k in pattern and isinstance(pattern[k], str):
+            out[k] = sanitize_public_text(pattern[k])
+    for k in _SAFETY_PUBLIC_LIST_FIELDS:
+        if k in pattern and isinstance(pattern[k], list):
+            out[k] = [sanitize_public_text(str(item)) for item in pattern[k]]
+    for k in _SAFETY_PUBLIC_RAW_FIELDS:
+        if k in pattern and isinstance(pattern[k], str):
+            out[k] = pattern[k]
+    return out
+
 
 @router.get("/luu-nguyet")
 def tu_vi_luu_nguyet(
@@ -53,10 +84,12 @@ def tu_vi_luu_nguyet(
     """
     from engine.tu_vi.luu_nguyet import luu_nguyet_rhythm
 
+    at = at.strip()
+    _validate_iso_datetime(at, "Thời điểm sinh (at)")
     if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
         from core.doi_gio import gio_chuan
         at = gio_chuan(at, mui)
-    dt = datetime.fromisoformat(at.replace("Z", "+00:00"))
+    dt = _validate_iso_datetime(at, "Thời điểm sinh (at)")
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
     return luu_nguyet_rhythm(dt, lat, lon, year_start, year_end)
@@ -309,16 +342,18 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         return {"status": "error", "reason": str(e)}
 
     # Resolve inputs.
+    birth_dt: Optional[str] = None
     if request.birth_datetime_local:
+        birth_dt = request.birth_datetime_local.strip()
+        _validate_iso_datetime(birth_dt)
         from core.true_solar_time import gio_mat_troi
         from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
         # Lùi giờ đồng hồ 1943–1975 (ADR-0040), rồi chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
-        _bdt = gio_mat_troi(request.birth_datetime_local, request.timezone,
+        _bdt = gio_mat_troi(birth_dt, request.timezone,
                             birth_longitude=request.birth_longitude, birth_province=request.birth_province)
 
-        from datetime import datetime as _dt
-        local_dt = _dt.fromisoformat(_bdt)
+        local_dt = _validate_iso_datetime(_bdt)
         # lich_conversion handles 早子時: hour≥23 → lunar day of next day (#13 fix)
         solar = SolarDateTime(
             year=local_dt.year, month=local_dt.month, day=local_dt.day,
@@ -391,12 +426,11 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         response["interpretation"] = interpret_la_so(result)
 
     # Lưu trú sao for target_year if provided.
-    if request.target_year is not None and request.birth_datetime_local:
-        from datetime import datetime as _dt
+    if request.target_year is not None and birth_dt:
         from engine.tu_vi import luu_tru_for_year
 
         # Tuổi trong luu_tru tính theo năm ÂM LỊCH (sinh tháng 1–2 dương trước Tết = năm trước)
-        birth_year = lunar_year or _dt.fromisoformat(request.birth_datetime_local).year
+        birth_year = lunar_year or _validate_iso_datetime(birth_dt).year
         response["luu_tru_year"] = luu_tru_for_year(
             la_so=result,
             target_year=request.target_year,
@@ -427,17 +461,17 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         pass
 
     # ── Song Lá Giờ Dạ Tý (23:00–00:00): đối chiếu Lá A sang ngày mới vs Lá B giữ ngày gốc ─
-    if request.birth_datetime_local:
+    if birth_dt:
         try:
             from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty, la_khung_da_ty
             if la_khung_da_ty(
-                request.birth_datetime_local,
+                birth_dt,
                 timezone=request.timezone,
                 birth_longitude=request.birth_longitude,
                 birth_province=request.birth_province,
             ):
                 response["song_la_da_ty"] = dung_song_la_da_ty(
-                    birth_datetime_local=request.birth_datetime_local,
+                    birth_datetime_local=birth_dt,
                     gender=request.gender,
                     timezone=request.timezone,
                     birth_longitude=request.birth_longitude,
@@ -485,14 +519,16 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     uid = user["user_id"] if user else None
 
     if req.birth_datetime_local and req.gender:
+        bdt = req.birth_datetime_local.strip()
+        _validate_iso_datetime(bdt)
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
-        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender, req.timezone)}" if uid is None else None
+        khach = f"khach_{_chu_ky(bdt, req.gender, req.timezone)}" if uid is None else None
         return Person(
             person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
-            birth_datetime_local=req.birth_datetime_local,
+            birth_datetime_local=bdt,
             gender=req.gender,
             timezone=req.timezone,
             user_id=uid,
@@ -1094,7 +1130,7 @@ def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
     year_stem = analyzer.la_so["year_stem"]  # can năm ÂM LỊCH, đúng với lá số đã lập
-    patterns = detect_safety_patterns(analyzer.la_so, year_stem)
+    patterns = [_public_safety_pattern(p) for p in detect_safety_patterns(analyzer.la_so, year_stem)]
     return {
         "status": "ok",
         "year_stem": year_stem,
