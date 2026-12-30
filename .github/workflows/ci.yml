@@ -2,8 +2,11 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches-ignore: [main]   # main is handled by deploy.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:

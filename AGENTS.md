@@ -31,6 +31,7 @@ lối **đọc đồng dạng, không đoán vận** (Iron Rules #4/#6/#8/#9). C
 1. `docs/roadmap.md`: tick việc xong, thêm việc mới, dời "mốc hiện tại".
 2. `docs/activeContext.md`: *"phiên này làm gì · dừng ở đâu · việc tiếp theo"*.
 3. Commit trên nhánh + Pull Request. **Sau khi gộp `main` và đợi dựng xong image GHCR (`ADR-0026`), BẮT BUỘC đưa thẳng lên máy chủ `kinhdich.online` + kiểm sống (API & trình duyệt) rồi mới báo cáo CEO** — CEO không review code hộ (luật 2026-12-29).
+4. **Quy chế Tàu Gộp Mode A (`ozvietnam/yi-chronos`):** `allow_auto_merge=true`, `delete_branch_on_merge=true`. Mọi PR đạt kiểm toán độc lập (`oz-pr-auditor` 0 P0/P1/P2) và CI xanh thì gộp ngay (`gh pr merge --squash` hoặc `--merge` khi xếp tầng); nếu repo chưa có required check khiến `--auto` không tự chờ, dùng timer kiểm CI xanh rồi gộp, cấm dừng ngồi đợi.
 
 ---
 
