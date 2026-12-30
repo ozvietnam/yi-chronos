@@ -12,21 +12,18 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def _resolve_skills_root() -> Path:
-    """Resolve kinh-dich skills folder. Prefer mounted data/, fallback embedded_data/.
+    """Resolve kinh-dich skills folder — prefer baked embedded_data/, fallback data/.
 
-    Local dev: data/hermes_yi/skills/kinh-dich/ (git-tracked, mounted)
-    Production VPS: volume mount /opt/yi-chronos/data shadows data/ in image,
-    nhưng /opt/yi-chronos/data có thể không có skills/. Fallback embedded_data/
-    (đã COPY vào Docker image — version-controlled knowledge).
+    Production VPS: ổ gắn ngoài `/opt/yi-chronos/data` che `data/` trong image.
+    Ưu tiên `embedded_data/` (bản theo đúng commit đã build); máy dev/CI không có
+    `embedded_data/` nên rơi về `data/hermes_yi/skills/kinh-dich/`.
     """
-    primary = _PROJECT_ROOT / "data" / "hermes_yi" / "skills" / "kinh-dich"
-    if (primary / "INDEX.md").exists():
-        return primary
     embedded = _PROJECT_ROOT / "embedded_data" / "hermes_yi" / "skills" / "kinh-dich"
     if (embedded / "INDEX.md").exists():
         return embedded
-    # Last resort: still return primary so caller sees consistent path in
-    # error messages (load returns empty body).
+    primary = _PROJECT_ROOT / "data" / "hermes_yi" / "skills" / "kinh-dich"
+    if (primary / "INDEX.md").exists():
+        return primary
     return primary
 
 

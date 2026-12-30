@@ -146,14 +146,18 @@ def _base_extractor(manifest: dict[str, Any]) -> str:
 
 
 def _resolve_library_root() -> Path:
-    """Resolve restored_books folder. Prefer mounted data/, fallback embedded_data/."""
-    primary = _PROJECT_ROOT / "data" / "restored_books"
-    # Heuristic: nếu có ít nhất 1 manifest.json hoặc 1 content.md
-    if primary.exists() and any(primary.glob("*/manifest.json")) or any(primary.glob("*/content.md")):
-        return primary
+    """Resolve restored_books folder — prefer baked embedded_data/, fallback data/.
+
+    Trên VPS, ổ gắn ngoài `/opt/yi-chronos/data` che `data/` trong image và từng làm
+    ẩn mất 6 sách mới (`bat-tu-thuc-chung-tong-hop`, `trach-nhat-xong-dat-tet-2027`,
+    `chieu-dom-nhap-cot-q4`, …). Máy dev / CI không có `embedded_data/` nên rơi về `data/`.
+    """
     embedded = _PROJECT_ROOT / "embedded_data" / "restored_books"
-    if embedded.exists():
+    if embedded.exists() and (any(embedded.glob("*/manifest.json")) or any(embedded.glob("*/content.md"))):
         return embedded
+    primary = _PROJECT_ROOT / "data" / "restored_books"
+    if primary.exists() and (any(primary.glob("*/manifest.json")) or any(primary.glob("*/content.md"))):
+        return primary
     return primary
 
 
