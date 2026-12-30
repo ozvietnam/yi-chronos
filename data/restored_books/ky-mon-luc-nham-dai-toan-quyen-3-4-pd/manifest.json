@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-luc-nham-dai-toan-quyen-3-4-pd",
+  "title_vi": "Khâm Định Lục Nhâm Đại Toàn — Nhật Thần, Thần Tướng, Ngọc Thành, Tâm Ấn & Quát Nang Phú (Quyển 3–4)",
+  "title_orig": "欽定四庫全書 · 六壬大全 (卷三至卷四)",
+  "author": "Quách Tái Lai biên soạn (Minh–Thanh)",
+  "subject_id": "ky_mon_thai_at",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%AD%E5%A3%AC%E5%A4%A7%E5%85%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 45383,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn vẹn Quyển 3 và Quyển 4 Khâm Định Tứ Khố Toàn Thư Lục Nhâm Đại Toàn (tiếp nối Quyển 1–2): Nhật Thần, Phát Dụng, Chân Tam Quang & Ngũ Tinh, Thích 12 Thiên Tướng, Nhị Tự Quyết, Thông Thần Tập, Ngũ Ác, Chẩn Bệnh – Cầu Y, Chiếu Đảm Bí Quyết, Trửu Hậu Kinh, Ngọc Thành Ca, Tâm Ấn Phú, Quát Nang Phú, Vân Tiêu Phú và Tam Tài Phú."
+}
