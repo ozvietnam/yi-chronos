@@ -1,0 +1,33 @@
+"""Kiểm thử Đợt 59: tách hai trục `polarity` & `auspiciousness` (không phá vỡ `category`) trong `nhap_cot_tien_kinh_tong_doan.json`."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_nhap_cot_dual_axes_and_legacy_category_preserved() -> None:
+    d = json.loads((ROOT / "data/tu_vi/nhap_cot_tien_kinh_tong_doan.json").read_text(encoding="utf-8"))
+    cd18 = json.loads((ROOT / "data/tu_vi/chieu_dom_kinh_18_phi_tinh.json").read_text(encoding="utf-8"))
+    duong = {x["name_vi"] for x in cd18["phi_tinh_9_duong"]}
+    am = {x["name_vi"] for x in cd18["phi_tinh_9_am"]}
+    assert len(duong) == 9 and len(am) == 9 and not (duong & am)
+
+    items = d["per_star_tong_doan"]
+    assert len(items) == 18
+    assert Counter(x["category"] for x in items) == {"hung": 7, "dương": 5, "cát": 3, "âm": 3}
+    assert Counter(x["polarity"] for x in items) == {"âm": 9, "dương": 8, "hỗn_hợp": 1}
+    assert Counter(x["auspiciousness"] for x in items) == {"cát": 10, "hung": 7, None: 1}
+
+    by_star = {x["star"]: x for x in items}
+    assert by_star["Khố Quán"]["polarity"] == "hỗn_hợp"
+    assert by_star["Khố Quán"]["auspiciousness"] == "cát"
+    assert by_star["Phúc Lộc"]["polarity"] == "dương"
+    assert by_star["Phúc Lộc"]["auspiciousness"] == "cát"
+    assert by_star["Thiên Hư"]["polarity"] == "âm"
+    assert by_star["Thiên Hư"]["auspiciousness"] is None
+    for x in items:
+        assert x["polarity"] in ("dương", "âm", "hỗn_hợp")
+        assert x["auspiciousness"] in ("cát", "hung", None)
