@@ -315,11 +315,53 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     ]);
     expect(host.innerHTML).not.toContain("cheiro-book-of-numbers/export-pdf");
     expect(host.innerHTML).not.toContain("campbell-your-days-are-numbered/export-pdf");
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const tsSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/ThanSoPanel.vue"), "utf8");
-    const qtSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/QuickTasksPanel.vue"), "utf8");
-    expect(tsSrc).toContain("compatResult.overall?.base_rate_note");
-    expect(qtSrc).toContain("mResult.overall?.base_rate_note");
+  });
+
+  it("hiển thị ghi chú tỷ lệ nền 9^8 trực tiếp trên DOM khi bấm So tương hợp", async () => {
+    const compatPayload = {
+      paradigm_note: "Đọc đồng dạng, không đoán định.",
+      disclaimer: "Tham khảo tự soi.",
+      overall: {
+        percent: 71,
+        label_vi: "Cần quan sát",
+        read: "Tổng hợp 71/100.",
+        gap: "Chỗ lệch thử.",
+        improve: "Việc nhỏ thử.",
+        base_rate_note: "Ngữ cảnh tỷ lệ nền: trung bình 71,2/100 trên 9^8 tổ hợp đều.",
+      },
+      aspects: [
+        { key: "life_path", name_vi: "Số Đường Đời", a: 3, b: 6, label_vi: "Thuận khí", read: "Đọc.", gap: "Lệch.", improve: "Làm." },
+      ],
+    };
+    const origFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url, opts) => {
+      if (String(url).includes("/api/than-so/compatibility")) {
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          json: async () => compatPayload,
+          text: async () => JSON.stringify(compatPayload),
+        };
+      }
+      return origFetch(url, opts);
+    }));
+    await dung();
+    const setVal = (sel, val) => {
+      const el = host.querySelector(sel);
+      el.value = val;
+      el.dispatchEvent(new Event("input"));
+    };
+    setVal('.ts-form input[type="text"]', "Nguyễn Văn An");
+    setVal('.ts-form input[type="date"]', "1990-05-15");
+    setVal('.ts-form-compat input[type="text"]', "Trần Thị Bình");
+    setVal('.ts-form-compat input[type="date"]', "1992-04-15");
+    await nextTick();
+    host.querySelector(".ts-form-compat").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    for (let i = 0; i < 8; i += 1) {
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+    }
+    expect(host.querySelector(".ts-base-rate")?.textContent).toContain("71,2/100");
   });
 });
