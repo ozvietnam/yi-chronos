@@ -356,3 +356,28 @@ def test_api_lexicon_and_research_require_owner_guest_and_user(monkeypatch):
     for method, path, payload in guarded:
         resp = client.request(method, path, json=payload) if payload is not None else client.request(method, path)
         assert resp.status_code == 403, f"user {method} {path} got {resp.status_code}"
+
+
+def test_api_lexicon_concepts_and_research_run_reject_401_before_422(monkeypatch):
+    """Khóa hồi quy Ca 301: body rỗng {} không token phải trả 401/403 trước Pydantic 422."""
+    from fastapi.testclient import TestClient
+    import api.auth as auth
+    from api.main import app
+
+    client = TestClient(app)
+    routes = ("/api/yi-lexicon/concepts", "/api/yi-research/run")
+
+    monkeypatch.setattr(auth, "get_current_user", lambda request: None, raising=True)
+    for path in routes:
+        resp = client.post(path, json={})
+        assert resp.status_code == 401, f"guest empty POST {path} got {resp.status_code}"
+
+    monkeypatch.setattr(
+        auth,
+        "get_current_user",
+        lambda request: {"user_id": 99, "email": "u@example.com", "role": "user", "display_name": "U"},
+        raising=True,
+    )
+    for path in routes:
+        resp = client.post(path, json={})
+        assert resp.status_code == 403, f"user empty POST {path} got {resp.status_code}"

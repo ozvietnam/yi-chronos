@@ -320,7 +320,7 @@ export const TIER_DESCRIPTION = {
 
 export const TIER_LABEL = {
   S: { label: "Tier S", color: "#7dd3fc", note: "Canonical — không tranh cãi" },
-  A: { label: "Tier A", color: "#a78bfa", note: "Kinh điển trường phái" },
+  A: { label: "Tier A", color: "#5fa395", note: "Kinh điển trường phái" },
   B: { label: "Tier B", color: "#fbbf24", note: "Modern/Vietnamese" },
   C: { label: "Tier C", color: "#94a3b8", note: "Đại chúng / cross-ref" }
 };

@@ -15,9 +15,9 @@ const props = defineProps({
   movingLine: { type: Number, default: -1 },
   size: { type: Number, default: 140 },
   showLabel: { type: Boolean, default: true },
-  color: { type: String, default: "#7c2d12" },
-  movingColor: { type: String, default: "#dc2626" },  // hào động đỏ
-  bgColor: { type: String, default: "#fef3c7" },
+  color: { type: String, default: "var(--read-text)" },
+  movingColor: { type: String, default: "var(--read-vermilion-text)" },  // hào động đỏ
+  bgColor: { type: String, default: "var(--read-bg-soft)" },
 });
 
 const TRIGRAM_BITS = {
@@ -64,7 +64,7 @@ function colorFor(idx) {
           :y1="TOP_PAD + 3 * LINE_H + 2.5 * GAP"
           :x2="cx + LINE_W/2"
           :y2="TOP_PAD + 3 * LINE_H + 2.5 * GAP"
-          stroke="#a16207"
+          stroke="var(--read-rule)"
           stroke-width="0.5"
           stroke-dasharray="2,3"
           opacity="0.5" />
@@ -101,7 +101,7 @@ function colorFor(idx) {
     </template>
 
     <text v-if="showLabel" :x="cx" :y="size + 20" text-anchor="middle"
-          fill="#7c2d12" font-size="12" font-weight="600">
+          fill="var(--read-heading)" font-size="12" font-weight="600">
       {{ upper }} / {{ lower }}
     </text>
   </svg>

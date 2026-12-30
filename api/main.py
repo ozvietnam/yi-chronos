@@ -4006,10 +4006,14 @@ def yi_lexicon_stats() -> dict:
     return {"status": "ok", "stats": stats()}
 
 
-@app.post("/api/yi-lexicon/concepts")
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+@app.post("/api/yi-lexicon/concepts", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_create_concept(req: LexiconConceptCreateRequest, request: Request) -> dict:
-    from api.auth import require_owner
-    require_owner(request)
     from engine.yi_lexicon import add_concept
     c = add_concept(**req.model_dump())
     return {"status": "ok", "concept": c.to_dict()}
@@ -4993,15 +4997,13 @@ class ResearchRunRequest(BaseModel):
     catalog_apply: bool = False
 
 
-@app.post("/api/yi-research/run")
+@app.post("/api/yi-research/run", dependencies=[Depends(_dep_require_owner)])
 def yi_research_run(req: ResearchRunRequest, request: Request) -> dict:
     """Trigger autonomous research job. Returns job_id; poll /jobs/{id} for progress.
 
     Backend dùng GPT Researcher (Apache-2.0, 27k★) + provider của anh.
     Default: Ollama qwen3:32b free + DuckDuckGo search free.
     """
-    from api.auth import require_owner
-    require_owner(request)
     from engine.yi_research.jobs import create_job, spawn_research_subprocess
     job = create_job(
         query=req.query,

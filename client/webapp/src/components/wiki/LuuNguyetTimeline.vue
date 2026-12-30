@@ -204,7 +204,7 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 .lnt-form label { display: flex; gap: 0.3rem; align-items: center; font-size: 0.82rem; color: var(--read-text-soft); flex-wrap: wrap; }
 .lnt-form input {
   background: var(--read-bg-soft); color: var(--read-text); border: 1px solid var(--read-border);
-  padding: 0.25rem 0.4rem; border-radius: 4px; font-size: 0.82rem; width: 110px;
+  padding: 0.25rem 0.4rem; border-radius: 4px; font-size: 0.82rem; min-width: 120px; width: 132px;
 }
 .lnt-form input[type=datetime-local] { width: 180px; }
 .btn-load {

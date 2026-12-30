@@ -14,8 +14,8 @@ const props = defineProps({
   que: { type: [String, Array], default: "Càn" },
   size: { type: Number, default: 120 },
   showLabel: { type: Boolean, default: true },
-  color: { type: String, default: "#7c2d12" },
-  bgColor: { type: String, default: "#fef3c7" },
+  color: { type: String, default: "var(--read-text)" },
+  bgColor: { type: String, default: "var(--read-bg-soft)" },
 });
 
 const TRIGRAM_BITS = {
@@ -106,8 +106,8 @@ const GAP_W = computed(() => LINE_W.value * 0.25);
 
     <!-- Label -->
     <g v-if="showLabel" :transform="`translate(${cx}, ${size + 20})`">
-      <text text-anchor="middle" fill="#7c2d12" font-size="14" font-weight="600">
-        {{ que }} <tspan fill="#a16207" font-size="11">{{ meta.zh }}</tspan>
+      <text text-anchor="middle" fill="var(--read-heading)" font-size="14" font-weight="600">
+        {{ que }} <tspan fill="var(--read-han)" font-size="11">{{ meta.zh }}</tspan>
       </text>
     </g>
   </svg>

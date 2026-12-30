@@ -158,7 +158,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         năm {{ amLich.nam_am_lich || amLich.year_chi }} âm lịch.</p>
       <div class="mh-ba">
         <figure v-for="b in baQue" :key="b.vai">
-          <HexagramSvg :upper="b.q.upper" :lower="b.q.lower" :moving-line="b.hao" :size="84" :show-label="false" color="var(--read-text)" moving-color="var(--read-rule)" bg-color="var(--read-bg-soft)" />
+          <HexagramSvg :upper="b.q.upper" :lower="b.q.lower" :moving-line="b.hao" :size="84" :show-label="false" color="var(--read-text)" moving-color="var(--read-vermilion-text)" bg-color="var(--read-bg-soft)" />
           <figcaption><b>{{ b.ten }}</b><br>{{ b.vai }}, {{ b.luc }}</figcaption>
         </figure>
       </div>
@@ -273,7 +273,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh h3 { margin: 0 0 8px; }
 .mh h4 { margin: 0 0 6px; font-size: calc(17px * var(--reading-scale)); }
 .mh .phu, .mh small, .mh figcaption, .mh cite { font-size: calc(14px * var(--reading-scale)); line-height: 1.6; color: var(--read-text-dim); }
-.mh .loi { color: var(--accent-red); }
+.mh .loi { color: var(--read-vermilion-text); }
 .mh-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
 .mh-form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: calc(14.5px * var(--reading-scale)); line-height: 1.5; color: var(--read-text-dim); }
 .mh-form .rong { grid-column: 1 / -1; }
@@ -282,7 +282,7 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh-nut { display: flex; flex-wrap: wrap; gap: 10px; }
 .mh button { min-height: 46px; padding: 10px 18px; font: inherit; line-height: 1.3; color: var(--read-text); background: transparent; border: 1px solid var(--read-border);
   border-radius: 8px; cursor: pointer; }
-.mh button.chinh { color: var(--bg-app); background: var(--accent-gold); border-color: var(--accent-gold); font-weight: 700; }
+.mh button.chinh { color: var(--read-btn-fg); background: var(--read-btn-bg); border-color: var(--read-btn-bg); font-weight: 700; }
 .mh button:disabled { opacity: 0.55; cursor: default; }
 .mh-kq { scroll-margin-top: 72px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--read-border); }
 .mh-kq section { margin: 22px 0; }
