@@ -4,8 +4,8 @@ Bổ sung cho engine Hà Lạc — 2 lớp đánh giá mà Xuân Cang chỉ nói
 
 1. **Niên Mệnh × Quẻ Tiên Thiên** (nạp âm vs hành quẻ chính):
    - Đồng hành = rất tốt
-   - Tương sinh (Niên Mệnh sinh quẻ TT) = SINH NHẬP = rất tốt
-   - Tương sinh (quẻ TT sinh Niên Mệnh) = SINH XUẤT = bất lợi (hao mệnh)
+   - Tương sinh (quẻ TT sinh Niên Mệnh) = SINH NHẬP = rất tốt
+   - Tương sinh (Niên Mệnh sinh quẻ TT) = SINH XUẤT = bất lợi (hao mệnh)
    - Tương khắc = bất lợi tiền vận
 
 2. **Đắc Thể** = Niên Mệnh × Quẻ Cung Thiên Can năm sinh:

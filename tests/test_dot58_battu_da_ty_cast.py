@@ -59,10 +59,10 @@ def test_cast_da_ty_respects_adr0040_saigon_clock_shift() -> None:
 
 def test_cast_da_ty_respects_true_solar_time() -> None:
     # 22:55 theo giờ hành chính chưa tới 23h -> không có Dạ Tý
-    civil = cast_bat_tu(birth_datetime_local="1988-06-05T22:55", gender="nam")
+    civil = cast_bat_tu(birth_datetime_local="1990-06-05T22:55", gender="nam")
     assert "da_ty_dual_convention" not in civil
     # Kinh độ 107.08°Đ đẩy giờ mặt trời thật qua 23:00 -> phải hiện đối chiếu Dạ Tý
-    solar = cast_bat_tu(birth_datetime_local="1988-06-05T22:55", gender="nam", birth_longitude=107.08)
+    solar = cast_bat_tu(birth_datetime_local="1990-06-05T22:55", gender="nam", birth_longitude=107.08)
     assert "da_ty_dual_convention" in solar
     assert (
         solar["da_ty_dual_convention"]["early_zi"]["day_pillar"]
