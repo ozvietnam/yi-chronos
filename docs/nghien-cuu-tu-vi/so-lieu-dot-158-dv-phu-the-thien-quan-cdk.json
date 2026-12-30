@@ -1,0 +1,111 @@
+{
+  "dai_van_phu_the": {
+    "branch_parity_invariance_ok": true,
+    "total_charts": 518400,
+    "total_dv_slots": 6220800,
+    "dv_warn_slots": 770400,
+    "dv_warn_slots_pct": 12.3843,
+    "dv_special_3star_slots": 155520,
+    "dv_special_3star_slots_pct": 2.5,
+    "dv_self_ky_slots": 412992,
+    "dv_self_ky_slots_pct": 6.6389,
+    "charts_with_any_warn": 470304,
+    "charts_with_any_warn_pct": 90.7222,
+    "charts_with_dv_self_ky": 299520,
+    "charts_with_dv_self_ky_pct": 57.7778,
+    "warn_dv_count_per_chart": {
+      "0": 48096,
+      "1": 230400,
+      "2": 183456,
+      "3": 52704,
+      "4": 3744
+    },
+    "luu_nien_markers_720_states": {
+      "total_states": 720,
+      "hl_th_hit_states": 240,
+      "hl_th_hit_pct": 33.3333,
+      "sub_triggers_within_hits": {
+        "luu_van_khuc": 32,
+        "luu_van_xuong": 32
+      },
+      "sub_triggers_pct_of_hits": {
+        "luu_van_khuc": 13.3333,
+        "luu_van_xuong": 13.3333
+      }
+    }
+  },
+  "thien_quan_typology": {
+    "total_archetypes": 36,
+    "distinct_cung_names": 15,
+    "unnamed_cung_count": 24,
+    "page_ref_leak_in_cung_name_count": 1,
+    "raw_khac_phu_mau_count": 36,
+    "khac_phu_mau_values": [
+      "(không rõ — bất đắc lực)",
+      "None",
+      "tiên_khắc_mẫu",
+      "tiên_khắc_phụ",
+      "tiên_khắc_vô (= mẹ?)",
+      "vô_khắc_phá"
+    ],
+    "returned_keys": [
+      "cung_name",
+      "hour",
+      "iron_rule_note",
+      "khac",
+      "khac_phu_mau",
+      "luc_than",
+      "paradigm_note",
+      "source_ref",
+      "su_nghiep",
+      "summary_vi",
+      "tai_san"
+    ],
+    "has_iron_rule_note_key": true,
+    "has_paradigm_note_key": true
+  },
+  "cdk_noi_tam": {
+    "chat_count": 19,
+    "cuc_count": 19,
+    "chat_minus_cuc": [
+      "Không"
+    ],
+    "cuc_minus_chat": [
+      "Hồng"
+    ],
+    "chart_stars_count": 19,
+    "chart_stars_minus_chat": [],
+    "chat_minus_chart_stars": [],
+    "chart_stars_minus_cuc": [
+      "Không"
+    ]
+  },
+  "six_schools": {
+    "school_count": 6,
+    "brightness_agreement": {
+      "tables_loaded": [
+        "tan_bien",
+        "toan_thu_zh",
+        "trung_chau"
+      ],
+      "pairwise_agreement": {
+        "tan_bien_vs_toan_thu_zh": {
+          "common_cells": 161,
+          "exact_match_cells": 54,
+          "exact_match_pct": 33.54
+        },
+        "tan_bien_vs_trung_chau": {
+          "common_cells": 168,
+          "exact_match_cells": 61,
+          "exact_match_pct": 36.31
+        },
+        "toan_thu_zh_vs_trung_chau": {
+          "common_cells": 161,
+          "exact_match_cells": 102,
+          "exact_match_pct": 63.35
+        }
+      }
+    },
+    "missing_tu_hoa_targets_in_3_groups": {}
+  }
+}

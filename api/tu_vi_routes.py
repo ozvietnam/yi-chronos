@@ -11,10 +11,12 @@ tránh chậm startup).
 from __future__ import annotations
 
 import logging
+import math
 import re
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
@@ -48,6 +50,30 @@ def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> 
             detail=f"{field_name} phải nằm trong khoảng năm 1850–2149.",
         )
     return dt
+
+
+def _validate_timezone(value: str | None) -> str:
+    from core import doi_gio
+
+    tz_name = (value or "").strip()
+    if not tz_name:
+        raise HTTPException(
+            status_code=422,
+            detail="Múi giờ không được để trống (ví dụ: Asia/Ho_Chi_Minh).",
+        )
+    if len(tz_name) > 100:
+        raise HTTPException(
+            status_code=422,
+            detail="Múi giờ không hợp lệ (quá dài).",
+        )
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ZoneInfoNotFoundError, ValueError, KeyError, OSError):
+        raise HTTPException(
+            status_code=422,
+            detail=f"Múi giờ không hợp lệ: '{tz_name}'.",
+        )
+    return tz_name
 
 
 def _public_safety_pattern(pattern: dict) -> dict:
@@ -91,6 +117,26 @@ def tu_vi_luu_nguyet(
     from engine.tu_vi.luu_nguyet import luu_nguyet_rhythm
 
     at = at.strip()
+    if not math.isfinite(tz_hours) or not (-12.0 <= tz_hours <= 14.0):
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số tz_hours phải nằm trong khoảng -12 đến 14.",
+        )
+    if not (1850 <= year_start <= 2149) or not (1850 <= year_end <= 2149):
+        raise HTTPException(
+            status_code=422,
+            detail="Khoảng năm (year_start, year_end) phải nằm trong 1850–2149.",
+        )
+    if year_end < year_start:
+        raise HTTPException(
+            status_code=422,
+            detail="Tham số year_end phải lớn hơn hoặc bằng year_start.",
+        )
+    if year_end - year_start > 30:
+        raise HTTPException(
+            status_code=422,
+            detail="Khoảng năm (year_end - year_start) không được vượt quá 30 năm.",
+        )
     _validate_iso_datetime(at, "Thời điểm sinh (at)")
     if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
         from core.doi_gio import gio_chuan
@@ -255,22 +301,29 @@ def tu_vi_star_profiles() -> dict[str, object]:
         except (OSError, _json.JSONDecodeError):
             return None
 
+    def _strip_internal_meta(obj: object) -> object:
+        if isinstance(obj, dict):
+            return {k: _strip_internal_meta(v) for k, v in obj.items() if k != "founder_verified"}
+        if isinstance(obj, list):
+            return [_strip_internal_meta(item) for item in obj]
+        return obj
+
     chi_12 = list(HANH_CHI.keys())
     profiles = []
     for s in list_chinh_tinh():
-        tvbb = ngu_uan_mod.get_star_profile(s.ten_vi)
+        tvbb = _strip_internal_meta(ngu_uan_mod.get_star_profile(s.ten_vi))
         profiles.append({
-            "co_ban": s.to_dict(),
+            "co_ban": ngu_uan_mod.sanitize_public_obj(s.to_dict()),
             "ngu_uan": tvbb,  # None nếu dataset chưa có sao này
             # Chân dung v3 8 lớp (l1..l8) — thư viện không có vị trí cụ thể nên
             # mieu_ham_level=None → l4 trả CẢ HAI nhánh đắc/hãm, active=None.
-            "v3": ngu_uan_mod.get_star_v3(s.ten_vi),  # None nếu record chưa có
+            "v3": _strip_internal_meta(ngu_uan_mod.get_star_v3(s.ten_vi)),  # None nếu record chưa có
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi(s.ten_vi),
             "mieu_ham_12_chi": {chi: level_at(s.ten_vi, chi) for chi in chi_12},
-            "luan_giai_sau": _deep_profile(s.ten_vi),  # None nếu chưa build
+            "luan_giai_sau": _strip_internal_meta(_deep_profile(s.ten_vi)),  # None nếu chưa build
         })
     # Vô Chính Diệu — "tính cách thứ 15" (chỉ có trong dataset hiện đại)
-    vcd = ngu_uan_mod.get_star_profile("Vô Chính Diệu")
+    vcd = _strip_internal_meta(ngu_uan_mod.get_star_profile("Vô Chính Diệu"))
     if vcd:
         profiles.append({
             "co_ban": {"ten_vi": "Vô Chính Diệu", "ten_zh": "無正曜",
@@ -278,7 +331,7 @@ def tu_vi_star_profiles() -> dict[str, object]:
                        "keywords": vcd.get("tom_gon") or [],
                        "tich_cuc": None, "tieu_cuc": None, "chu_ve": []},
             "ngu_uan": vcd,
-            "v3": ngu_uan_mod.get_star_v3("Vô Chính Diệu"),
+            "v3": _strip_internal_meta(ngu_uan_mod.get_star_v3("Vô Chính Diệu")),
             "sao_o_dau_thi": ngu_uan_mod.sao_o_dau_thi("Vô Chính Diệu"),
             "mieu_ham_12_chi": {},
         })
@@ -289,8 +342,8 @@ def tu_vi_star_profiles() -> dict[str, object]:
     # vượng/suy nằm trong v3.khi_vuong_suy (dẫn nguồn sách, xem doc ngu_uan.py).
     from engine.tu_vi.concept_dict import lookup as _concept_lookup
     for ten in ngu_uan_mod.list_phu_tinh_with_v3():
-        pv3 = ngu_uan_mod.get_star_v3(ten)
-        raw = ngu_uan_mod.get_star_profile(ten) or {}
+        pv3 = _strip_internal_meta(ngu_uan_mod.get_star_v3(ten))
+        raw = _strip_internal_meta(ngu_uan_mod.get_star_profile(ten) or {})
         cd = _concept_lookup(ten) or {}
         profiles.append({
             "co_ban": {"ten_vi": ten, "ten_zh": None,
@@ -527,16 +580,17 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     if req.birth_datetime_local and req.gender:
         bdt = req.birth_datetime_local.strip()
         _validate_iso_datetime(bdt)
+        tz_name = _validate_timezone(req.timezone)
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
-        khach = f"khach_{_chu_ky(bdt, req.gender, req.timezone)}" if uid is None else None
+        khach = f"khach_{_chu_ky(bdt, req.gender, tz_name)}" if uid is None else None
         return Person(
             person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
             birth_datetime_local=bdt,
             gender=req.gender,
-            timezone=req.timezone,
+            timezone=tz_name,
             user_id=uid,
         )
     if req.person_key:
@@ -561,11 +615,13 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         if not user:
             raise HTTPException(401, "Login required to use person_key")
         db = sqlite3.connect(AUTH_DB)
-        row = db.execute(
-            "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE user_id=? AND person_key=?",
-            (user["user_id"], req.person_key),
-        ).fetchone()
-        db.close()
+        try:
+            row = db.execute(
+                "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE user_id=? AND person_key=?",
+                (user["user_id"], req.person_key),
+            ).fetchone()
+        finally:
+            db.close()
         if not row:
             raise HTTPException(404, f"person_key '{req.person_key}' not found")
         return Person(
@@ -573,7 +629,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
             name=row[0],
             gender=row[1] or "nam",
             birth_datetime_local=row[2] or "",
-            timezone=row[3] or "Asia/Ho_Chi_Minh",
+            timezone=_validate_timezone(row[3] or "Asia/Ho_Chi_Minh"),
             user_id=uid,
         )
     raise HTTPException(400, "Must provide person_key OR birth_datetime_local+gender")
@@ -1179,6 +1235,14 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state, gio_lap_la
 
+    # Validate year before expensive chart computation
+    year = 2026 if req.luu_nguyet_year is None else req.luu_nguyet_year
+    if not (1850 <= year <= 2149):
+        raise HTTPException(
+            status_code=422,
+            detail="Năm lưu nguyệt phải nằm trong khoảng 1850–2149.",
+        )
+
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
     la_so = analyzer.la_so
@@ -1191,9 +1255,6 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
 
     hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
-
-    # Year — default current
-    year = req.luu_nguyet_year or 2026
 
     # Get year branch via Ganzhi
     from core.chronos import calculate_chronos_state as ccs

@@ -86,3 +86,29 @@ def test_suc_khoe_co_luu_y_khong_chan_doan():
 def test_chu_de_la_khong_ho_tro():
     b = doc_doi_tam(_founder(), "xo_so")
     assert b["available"] is False and b["reason"] == "chu_de_khong_ho_tro"
+
+
+def test_gom_gia_vi_filters_co_benh_nang():
+    """gom_gia_vi phải lọc bỏ câu mang ám thị bệnh nặng/sinh tử giống các tầng khác của chu_de.py."""
+    from unittest.mock import patch
+    from engine.tu_vi.chu_de import gom_gia_vi
+    from engine.tu_vi.provenance import GIA_VI
+
+    first_code = next(iter(GIA_VI))
+    fake_cv = {
+        "schools": {
+            first_code: [
+                {"atom_id": "bad-1", "viet_thuan": "Dễ gặp tai nạn chết yểu."},
+                {"atom_id": "ok-1", "viet_thuan": "Giữ nhịp sinh hoạt điều độ."},
+            ]
+        }
+    }
+    three_layer = {"lop_3_sach_co": {"per_palace": {"menh": {"stars": ["Tử Vi"]}}}}
+    la_so_input = {"fn_to_chi": {"menh": "Ngọ"}, "gender": "nam", "palaces": []}
+    with patch("engine.tu_vi.cross_school.luan_sao_cung", return_value=fake_cv) as mock_luan:
+        out = gom_gia_vi("su_nghiep", la_so_input, three_layer, max_cau=6)
+    assert mock_luan.call_count >= 1
+    ids = [item["atom_id"] for item in out]
+    assert "bad-1" not in ids
+    assert "ok-1" in ids
+    assert all("chết" not in item["goi_y_text"].lower() for item in out)
