@@ -109,7 +109,7 @@
   {"ma": 51044, "chi": "ti", "sao": ["tham_lang"], "can": ["giap", "mau"], "loi": "bình thường", "xau": false, "trang": 159},
   {"ma": 51045, "chi": "ti", "sao": ["tham_lang"], "can": ["quy", "binh"], "loi": "miệng tiếng, có chuyện phải hối tiếc", "xau": true, "trang": 159},
   {"ma": 51046, "chi": "ti", "sao": ["cu_mon"], "can": ["quy"], "loi": "miệng tiếng, có chuyện phải hối tiếc", "xau": true, "trang": 159},
-  {"ma": 51047, "chi": "ti", "sao": ["thai_am", "pha_quan"], "can": [], "loi": "nhiều chuyện phải hối tiếc", "xau": true, "trang": 159},
+  {"ma": 51047, "chi": "ti", "sao": ["thai_am", "pha_quan"], "loi": "nhiều chuyện phải hối tiếc", "xau": true, "trang": 159},
   {"ma": 51048, "chi": "ngo", "sao": ["tu_vi", "thien_phu", "thien_co", "thai_duong", "vu_khuc", "liem_trinh", "thien_tuong", "cu_mon", "thien_luong", "pha_quan", "loc_ton"], "loi": "người và của đều hưng vượng, có việc cưới hỏi, nhiều chuyện vui", "xau": false, "trang": 160},
   {"ma": 51049, "chi": "ngo", "sao": ["thai_am", "tham_lang", "thien_dong", "kinh_duong", "da_la", "hoa_ky"], "loi": "người và của hao tổn, việc quan, miệng tiếng, tang phục; tai ách của bản thân thì có thể miễn", "xau": true, "trang": 160, "nang": "benh_nang"},
   {"ma": 51050, "chi": "ngo", "sao": ["tu_vi", "thai_duong", "vu_khuc", "thien_dong", "thien_luong", "liem_trinh", "that_sat", "pha_quan"], "can": ["dinh", "ky", "giap", "quy"], "loi": "thêm tiền, vừa lòng", "xau": false, "trang": 160},

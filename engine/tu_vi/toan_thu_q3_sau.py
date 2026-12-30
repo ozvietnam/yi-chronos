@@ -41,11 +41,11 @@ def y_nam(la: La, i: int) -> list[tuple[str, dict]]:
     """[(sao, ý)] năm mang chi của cung thứ i đi tới, sách nói gặp những sao ấy thì sao. Lời theo năm sinh đứng trước."""
     i %= 12
     chi, ra = IDX_TO_CHI[i], []
-    for d in sorted((d for d in _tai()["nam"] if d["chi"] == chi), key=lambda d: "can" not in d):
+    for d in sorted((d for d in _tai()["nam"] if d["chi"] == chi), key=lambda d: not d.get("can")):
         co = [s for s in d["sao"] if s in la.cho[i]]
-        if not co or ("can" in d and la.can not in d["can"]):
+        if not co or (d.get("can") and la.can not in d["can"]):
             continue
-        nguoi = f"người sinh năm {_TEN_CAN[la.can]} " if "can" in d else ""
+        nguoi = f"người sinh năm {_TEN_CAN[la.can]} " if d.get("can") else ""
         cau = f"Năm {vi_chi(chi)}, {nguoi}gặp {_ke(co)}: {d['loi']}."
         ra.append((co[0], {"atom_id": -d["ma"], "book_corpus_id": CORPUS, "page_start": d["trang"], "cho_trong": f"quyển 3, trang in {d['trang']}",
                            "source_quote": cau, "nguyen_van": cau, "viet_thuan": "", "la_loi_sach": True, "vi_rieng": d.get("nang", "")}))
