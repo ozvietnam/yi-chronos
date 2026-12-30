@@ -1067,8 +1067,8 @@ def build_trang_hoi_tu(
     if pt_phys_score is not None and pt_bt_group and ((pt_phys_score >= 60.0) != (pt_bt_group == "cat")):
         divergences.append({
             "chu_de": "Không gian sống (Vật lý khí hậu ↔ Bát Trạch)",
-            "goc_nhin_a": f"Vật lý kiến trúc (TIER_A): {pt_phys_score:.1f}/100",
-            "goc_nhin_b": f"Bát Trạch (TIER_C): {pt_bt_group}",
+            "goc_nhin_a": f"Vật lý kiến trúc (đo thực tế): {pt_phys_score:.1f}/100",
+            "goc_nhin_b": f"Bát Trạch (quy ước truyền thống): {pt_bt_group}",
             "ly_do": "Ánh sáng/gió đo được khác với quy ước phương vị truyền thống.",
             "cach_dung": "Ưu tiên giải pháp thông gió và che nắng thực đo trước khi bố trí phong thủy biểu trưng.",
         })
