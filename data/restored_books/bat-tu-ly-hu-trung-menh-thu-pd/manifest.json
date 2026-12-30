@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-ly-hu-trung-menh-thu-pd",
+  "title_vi": "Lý Hư Trung Mệnh Thư Toàn Tập — Quỷ Cốc Tử · Lý Hư Trung (Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "李虛中命書 (卷上·卷中·卷下)",
+  "author": "Quỷ Cốc Tử (cổ văn) · Lý Hư Trung chú (Đời Đường)",
+  "subject_id": "bat_tu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%9D%8E%E8%99%9B%E4%B8%AD%E5%91%BD%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 53035,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng học thuật trọn 3 quyển Thượng-Trung-Hạ Lý Hư Trung Mệnh Thư (Khâm Định Tứ Khố Toàn Thư): đủ 60 Hoa Giáp Nạp Âm, Bản Gia & Thiên Ất Quý Nhân, phép Thái Huyền trừ Thiên Ngũ Địa Ngũ tính Nạp Âm, 25 tổ hợp tính tình Ngũ Hành đa quả, Tam Nguyên Cửu Hạn, 30 cặp Lục Hợp, 25 nhóm điều đỉnh Thần Đầu Lộc và bí quyết Thủy Thổ Danh Dụng."
+}
