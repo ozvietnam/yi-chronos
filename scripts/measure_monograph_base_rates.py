@@ -755,6 +755,7 @@ def _build_luc_hao_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, in
         "luc-hao-hoi-dau-sinh-khac": (sp, c_hdk, n, "Quẻ có hào động hóa Hồi đầu khắc (khớp chuyên khảo 卦變回頭剋, đối chiếu najia_per_yao)"),
         "luc-hao-nhap-mo-tam-mo": (sp, c_static_day_clash, n, "Quẻ có ít nhất 1 hào tĩnh chịu Nhật xung (Ám động / Nhật phá — khớp 暗動與日破)"),
         "luc-hao-the-ung-gian-hao": (sp, c_the_ung_sinh, n, "Hào Ứng sinh trợ hoặc Tỷ hòa hào Thế"),
+        "luc-hao-luc-tinh-bat-dong-toan-cuc": (sp, c_mv0, n, "Quẻ Lục Tĩnh (0 hào động) trên 300 quẻ Lục Hào thật"),
     }
     meta = {
         sp: {
@@ -1451,6 +1452,14 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         "nhan-tuong-tuan-tu-luan-luoc-va-luan-tuong": (sp512, c_both_conf, n512, "Sai lệch quan sát khi dữ kiện bị nhiễu kép"),
         "nhan-tuong-tuan-tu-ngon-nhi-nhan-chi-trung": (sp512, c_ngon_hollow, n512, "Lời nói rời gốc sự thật & thiếu hành vi kiểm chứng"),
         "nhan-tuong-xunzi-co-thanh-hinh-di": (sp512, c_hinh_low_than_high, n512, "Hình thể khác biệt nhưng Thần/hành vi vượt trội"),
+        # 7 chuyên khảo mở rộng PR #298
+        "nhan-tuong-mayi-khi-sac-24-tiet": (sp512, c_transient, n512, "Khí sắc biến đổi tạm thời theo nhịp 24 tiết khí & giấc ngủ"),
+        "nhan-tuong-mayi-ngu-phap-thanh-am": (sp512, c_stable_triad, n512, "Ngũ pháp trọng Thần, thanh âm & hành vi thực thay vì vụn vặt"),
+        "nhan-tuong-mayi-tinh-than-vung": (sp512, c_than_and_tam, n512, "Tinh thần vững vàng (Thần + Tâm đồng thuận) giữa biến động"),
+        "nhan-tuong-mayi-tuong-thuyet-thap-quan": (sp512, c_harmony, n512, "Quan sát tổng thể >= 2/3 kênh Hình–Khí–Thần trong Thập Quan"),
+        "nhan-tuong-sxqb-tam-o-truoc-hinh": (sp512, c_hanh_vi_override, n512, "Tâm thuật & kỷ luật thắng hạn chế vóc dáng bề ngoài"),
+        "nhan-tuong-tqsj-khi-hoa-than-dinh": (sp512, c_all_core, n512, "Khí hòa Thần định đạt đồng thuận 3 tầng lõi Khí–Thần–Tâm"),
+        "nhan-tuong-tqsj-thuy-kinh-hinh-than": (sp512, c_strict_all, n512, "Đồng thuận tuyệt đối Hình → Tính → Tâm (tỷ lệ tinh tuyển hiếm)"),
     }
     meta = {
         sp512: {
@@ -1638,6 +1647,258 @@ def _build_tu_vi_tet_space() -> tuple[dict[str, Any], dict[str, tuple[str, int, 
     return meta, pred
 
 
+def _build_wave2_co_tich_spaces(
+    births: list[dict[str, Any]],
+    existing_pred_map: Mapping[str, tuple[str, int, int, str]],
+) -> tuple[dict[str, Any], dict[str, tuple[str, int, int, str]]]:
+    """Đo tất định 44 chuyên khảo bổ sung (Wave 2: Trạch Nhật, Thần Số, Tam Thức, Dịch Số & Cổ văn)."""
+    import sxtwl
+    from engine.ha_lac.cast import cast_ha_lac
+    from engine.tam_thuc import audit_720_khoa, tinh_thai_at_nien_gia
+    from engine.than_so.cast import cast_than_so
+    from engine.thiet_ban.lap_so import lap_thiet_ban_so
+    from engine.thiet_ban.van_nien import luu_nien_thu_so
+
+    # 1. Trạch Nhật (SP_TRACH_NHAT_CALENDAR_365): quét đủ 365 ngày năm 2027 (Đinh Mùi)
+    kien_tru = ("Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế")
+    hoang_dao_5 = {"Trừ", "Định", "Chấp", "Thành", "Khai"}
+    thien_duc_names = {2: "Đinh", 3: "Thân", 4: "Nhâm", 5: "Tân", 6: "Hợi", 7: "Giáp", 8: "Quý", 9: "Dần", 10: "Bính", 11: "Ất", 0: "Tỵ", 1: "Canh"}
+    nguyet_duc_names = {2: "Bính", 6: "Bính", 10: "Bính", 8: "Nhâm", 0: "Nhâm", 4: "Nhâm", 11: "Giáp", 3: "Giáp", 7: "Giáp", 5: "Canh", 9: "Canh", 1: "Canh"}
+
+    tn_n = 365
+    tn_hd = tn_tdnd = tn_pha = tn_xung = tn_jq = tn_hop = 0
+    d0_27 = date(2027, 1, 1)
+    for off in range(tn_n):
+        d = d0_27 + timedelta(days=off)
+        lun = sxtwl.fromSolar(d.year, d.month, d.day)
+        dg = lun.getDayGZ()
+        mg = lun.getMonthGZ()
+        mchi = int(mg.dz)
+        dcan = _STEMS[int(dg.tg)]
+        dchi = _BRANCHES[int(dg.dz)]
+        kt_name = kien_tru[(int(dg.dz) - mchi) % 12]
+        if kt_name in hoang_dao_5:
+            tn_hd += 1
+        if kt_name == "Phá":
+            tn_pha += 1
+        if dchi == "Sửu":
+            tn_xung += 1
+        td = thien_duc_names.get(mchi, "")
+        nd = nguyet_duc_names.get(mchi, "")
+        if dcan == td or dchi == td or dcan == nd:
+            tn_tdnd += 1
+        if lun.hasJieQi():
+            tn_jq += 1
+        if int(dg.dz) in (6, 7, 11, 3):  # Ngọ lục hợp + Hợi/Mão/Mùi tam hợp năm Mùi
+            tn_hop += 1
+
+    # 2. Thần Số (SP_THAN_SO_365)
+    ts_n = 365
+    ts_bday_lp = ts_pin1 = ts_ch1 = ts_py = ts_mat = ts_master = ts_ess = ts_even = 0
+    d0_26 = date(2026, 1, 1)
+    for off in range(ts_n):
+        d_cur = d0_26 + timedelta(days=off)
+        bd = d_cur.isoformat()
+        res = cast_than_so(name="Ho So", birth_date=bd, target_year=2026, as_of=bd)
+        core, cyc = res.get("core") or {}, res.get("cycles") or {}
+        lp = (core.get("life_path") or {}).get("value") or 0
+        bdv = (core.get("birthday") or {}).get("value") or 0
+        mat = (core.get("maturity") or {}).get("value") or 0
+        p1 = (((cyc.get("pinnacles") or [{}])[0]) or {}).get("value") or 0
+        c1 = (((cyc.get("challenges") or [{}])[0]) or {}).get("value") or 0
+        py = (cyc.get("personal_year") or {}).get("value") or 0
+        ess = (cyc.get("essence") or {}).get("value") or 0
+        if bdv == lp:
+            ts_bday_lp += 1
+        if p1 in (1, 9, 11, 22):
+            ts_pin1 += 1
+        if c1 != 0:
+            ts_ch1 += 1
+        if py in (7, 8, 9):
+            ts_py += 1
+        if mat in (4, 8, 22):
+            ts_mat += 1
+        if d_cur.day in (11, 22, 29):
+            ts_master += 1
+        if ess != py:
+            ts_ess += 1
+        if lp % 2 == 0:
+            ts_even += 1
+
+    # 3. Đại Lục Nhâm (SP_DAI_LUC_NHAM_720) & Thái Ất (SP_THAI_AT_360)
+    dln = audit_720_khoa()
+    dln_n = int(dln["total_khoa"])
+    tm = dln.get("tong_mon_counts") or {}
+    so_counts = dln.get("so_truyen_branch_counts") or {}
+    dln_tu_manh = sum(int(so_counts.get(br, 0)) for br in ("Dần", "Thân", "Tỵ", "Hợi"))
+
+    ta_n = 360
+    ta_duong = ta_am = ta_chu_gt = ta_chu_eq = ta_vx_eq = ta_near = 0
+    for y in range(1864, 2224):
+        rt = tinh_thai_at_nien_gia(y)
+        cung = int(rt["thai_at"]["cung"])
+        vx_c = int(rt["van_xuong"]["cung"])
+        ct = int(rt["toan_so"]["chu_toan"])
+        kt = int(rt["toan_so"]["khach_toan"])
+        if cung in (1, 3, 4, 8):
+            ta_duong += 1
+        else:
+            ta_am += 1
+        if ct > kt:
+            ta_chu_gt += 1
+        elif ct == kt:
+            ta_chu_eq += 1
+        if abs(ct - kt) <= 2:
+            ta_near += 1
+        if vx_c == cung:
+            ta_vx_eq += 1
+
+    # 4. Mai Hoa 384 cấu hình bổ sung
+    mh_n = 384
+    mh_trung_quai = 0
+    mh_the_duong_cung = 0
+    mh_kep_ho_bien = 0
+    mh_tam_hoa = 0
+    for h in range(64):
+        low, up = h & 7, (h >> 3) & 7
+        bits = [(h >> i) & 1 for i in range(6)]
+        e_ho_low = _TRIGRAM_ELEMENT[bits[1] | (bits[2] << 1) | (bits[3] << 2)]
+        e_ho_up = _TRIGRAM_ELEMENT[bits[2] | (bits[3] << 1) | (bits[4] << 2)]
+        for pos in range(6):
+            h2 = h ^ (1 << pos)
+            if pos < 3:
+                g_the, e_the, e_dung, e_bien = up, _TRIGRAM_ELEMENT[up], _TRIGRAM_ELEMENT[low], _TRIGRAM_ELEMENT[h2 & 7]
+            else:
+                g_the, e_the, e_dung, e_bien = low, _TRIGRAM_ELEMENT[low], _TRIGRAM_ELEMENT[up], _TRIGRAM_ELEMENT[(h2 >> 3) & 7]
+            if low == up:
+                mh_trung_quai += 1
+            if g_the in (7, 1, 4, 2):  # Quái thuộc Dương (bits: Càn=7, Chấn=1, Khảm=2, Cấn=4)
+                mh_the_duong_cung += 1
+            r_td = _elem_relation(e_dung, e_the)
+            r_bt = _elem_relation(e_bien, e_the)
+            r_h1 = _elem_relation(e_ho_low, e_the)
+            r_h2 = _elem_relation(e_ho_up, e_the)
+            if (r_h1 == "a_khac_b" or r_h2 == "a_khac_b") and r_bt == "a_khac_b":
+                mh_kep_ho_bien += 1
+            if r_td in ("a_sinh_b", "ty_hoa") and r_bt in ("a_sinh_b", "ty_hoa"):
+                mh_tam_hoa += 1
+
+    # 5. Thiết Bản 120 lá số & Hà Lạc 720 lá số bổ sung
+    sel_tb = [b for b in births if b["month"] in (1, 7)][:120]
+    tb_odd = tb_ht_eq_na = tb_tt_eq_bms = tb_ln_overlap = 0
+    for b in sel_tb:
+        tbf = lap_thiet_ban_so(b["dt_iso"], b["gender"], timezone="Asia/Ho_Chi_Minh")
+        bms = tbf.get("ban_menh_so") or 0
+        if isinstance(bms, int) and bms % 2 == 1:
+            tb_odd += 1
+        if tbf.get("hau_thien_menh_so") == tbf.get("ngu_am_so"):
+            tb_ht_eq_na += 1
+        if isinstance(bms, int) and (bms % 10) >= 5:
+            tb_tt_eq_bms += 1
+        ln30 = luu_nien_thu_so(b["dt_iso"], from_age=30, to_age=31, timezone="Asia/Ho_Chi_Minh").get("luu_nien") or []
+        if len(ln30) >= 2:
+            s30 = {c.get("so") for c in (ln30[0].get("dieu_van") or ()) if c.get("so")}
+            s31 = {c.get("so") for c in (ln30[1].get("dieu_van") or ()) if c.get("so")}
+            if s30 & s31:
+                tb_ln_overlap += 1
+
+    hl_n = len(births)
+    hl_tien_gt_dia = hl_ho_diff = hl_odd_dom = hl_tri_upper_yang = 0
+    for b in births:
+        hl = cast_ha_lac(birth_datetime_local=b["dt_iso"], timezone="Asia/Ho_Chi_Minh", gender=b["gender"])
+        np = hl.get("number_pools") or {}
+        if (np.get("tien_raw") or 0) > (np.get("dia_raw") or 0):
+            hl_tien_gt_dia += 1
+        if (hl.get("ho_quai_tien") or {}).get("ho_name_vi") != (hl.get("ho_quai_hau") or {}).get("ho_name_vi"):
+            hl_ho_diff += 1
+        if len(np.get("odd_numbers") or ()) > len(np.get("even_numbers") or ()):
+            hl_odd_dom += 1
+        if (np.get("tien_reduced") or 0) in (1, 3, 4, 8):
+            hl_tri_upper_yang += 1
+
+    # 6. Lấy lại chính xác các thống kê Lục Hào 300 & Kỳ Môn 360 đã đo thật (fail-closed [] không fallback)
+    lh_sp, lh_ung_hits, lh_n, _ = existing_pred_map["luc-hao-the-ung-gian-hao"]
+    km_cat_sp, km_cat_hits, km_cat_n, _ = existing_pred_map["ky-mon-bat-mon-tam-cat-tu-kinh"]
+    km_than_sp, km_than_hits, km_than_n, _ = existing_pred_map["ky-mon-bat-than-truc-phu-cuu-dia-thien"]
+
+    # 7. Chu Dịch đối đãi Âm Dương (8/64 quẻ) & đo trực tiếp quy luật cổ văn chứa hư từ điều kiện/nhượng bộ
+    cd_doi_dai = sum(1 for h in range(64) if ((h & 7) ^ ((h >> 3) & 7)) == 7)
+    from engine.yi_lexicon.corpus_waves import load_wave_rules
+    from engine.yi_wiki.char_etymology import extract_classical_particle_operators
+    cw_rules = load_wave_rules(nguyen_van_only=True)
+    cd_cw_n = len(cw_rules)
+    cd_cw_hits = sum(
+        1
+        for r in cw_rules
+        if extract_classical_particle_operators(str(r.get("sourceQuote") or r.get("sourceQuoteZh") or r.get("quoteZh") or ""))
+    )
+
+    sp_tn = "SP_TRACH_NHAT_CALENDAR_365"
+    meta = {
+        sp_tn: {
+            "sample_size": tn_n,
+            "description_vi": "365 ngày liên tục năm 2027 (Đinh Mùi) tính trực tiếp Kiến Trừ, Thiên/Nguyệt Đức, Tiết Khí và Can Chi qua sxtwl.",
+            "deterministic_method": "sxtwl.fromSolar (Hiệp Kỷ Biện Phương Thư)",
+        }
+    }
+    pred: dict[str, tuple[str, int, int, str]] = {
+        # Trạch Nhật (6)
+        "trach-nhat-hoang-dao-kien-tru-5-truc-cat": (sp_tn, tn_hd, tn_n, "Ngày rơi vào 5 trực cát cơ bản (Trừ/Định/Chấp/Thành/Khai) trong 365 ngày 2027"),
+        "trach-nhat-thien-duc-nguyet-duc-hop-nhat": (sp_tn, tn_tdnd, tn_n, "Ngày hội Thiên Đức hoặc Nguyệt Đức quý nhân theo Chi tháng"),
+        "trach-nhat-nguyet-pha-xung-lenh-thang": (sp_tn, tn_pha, tn_n, "Ngày Trực Phá xung thẳng lệnh tháng (cấm đại sự phá thổ)"),
+        "trach-nhat-tue-pha-xung-nam-dinh-mui": (sp_tn, tn_xung, tn_n, "Ngày Sửu lục xung trực tiếp Thái Tuế Mùi năm 2027"),
+        "trach-nhat-tu-ly-tu-tuyet-24-tiet-khi": (sp_tn, tn_jq, tn_n, "24 ngày chuyển giao Tiết Khí thiên văn trong năm"),
+        "trach-nhat-tam-hop-luc-hop-tue-chi": (sp_tn, tn_hop, tn_n, "Ngày thuộc Tam Hợp Hợi–Mão–Mùi hoặc Lục Hợp Ngọ năm 2027"),
+        # Thần Số (8)
+        "than-so-ngay-sinh-trung-duong-doi": ("SP_THAN_SO_365", ts_bday_lp, ts_n, "Tỷ lệ ngày sinh trùng khớp số Đường đời (hiếm) trên 365 ngày"),
+        "than-so-dinh-cao-thu-nhat-khoi-tao": ("SP_THAN_SO_365", ts_pin1, ts_n, "Tỷ lệ Đỉnh cao 1 mang tần số 1/9/11/22 trên 365 ngày"),
+        "than-so-thu-thach-dau-doi-khac-khong": ("SP_THAN_SO_365", ts_ch1, ts_n, "Tỷ lệ Thử thách 1 khác 0 (luôn có bài học nền cần rèn)"),
+        "than-so-nam-ca-nhan-pha-chuyen-hoa": ("SP_THAN_SO_365", ts_py, ts_n, "Tỷ lệ ngày sinh bước vào năm cá nhân 7/8/9 năm 2026"),
+        "than-so-chi-so-truong-thanh-thuc-te": ("SP_THAN_SO_365", ts_mat, ts_n, "Tỷ lệ số Trưởng thành rơi vào trục thực thi 4/8/22"),
+        "than-so-ngay-sinh-master-va-nghiep-so": ("SP_THAN_SO_365", ts_master, ts_n, "Tỷ lệ ngày sinh rơi vào 11/22/29 trên lịch năm"),
+        "than-so-tinh-hoa-essence-khac-nam-ca-nhan": ("SP_THAN_SO_365", ts_ess, ts_n, "Tỷ lệ vận niên Essence lệch trục so với Năm cá nhân (cần đọc kép)"),
+        "than-so-can-bang-am-duong-duong-doi-chan": ("SP_THAN_SO_365", ts_even, ts_n, "Tỷ lệ số Đường đời chẵn (nền âm/hợp tác) trên 365 ngày"),
+        # Đại Lục Nhâm (6)
+        "dln-thiep-hai-quan-sat-sau-can-chi": ("SP_DAI_LUC_NHAM_720", int(tm.get("Thiệp Hại", 0) or 0), dln_n, "Tỷ lệ khóa thuộc Tông Môn Thiệp Hại trên 720 khóa"),
+        "dln-bat-chuyen-cu-trung-noi-tai": ("SP_DAI_LUC_NHAM_720", int(tm.get("Bát Chuyên", 0) or 0), dln_n, "Tỷ lệ khóa Bát Chuyên thuần tĩnh hiếm gặp (9/720)"),
+        "dln-ty-dung-song-khac-chon-loc": ("SP_DAI_LUC_NHAM_720", int(tm.get("Tỷ Dụng", 0) or 0), dln_n, "Tỷ lệ khóa Tỷ Dụng chọn theo đồng cực Âm/Dương (81/720)"),
+        "dln-dao-khac-hau-phu-xa-tuong": ("SP_DAI_LUC_NHAM_720", int(tm.get("Dao Khắc", 0) or 0), dln_n, "Tỷ lệ khóa Dao Khắc (tín hiệu ứng xa/muộn) trên 720 khóa"),
+        "dln-tu-manh-so-truyen-khoi-phat": ("SP_DAI_LUC_NHAM_720", dln_tu_manh, dln_n, "Tỷ lệ Sơ Truyền rơi vào Tứ Mạnh (Dần/Thân/Tỵ/Hợi)"),
+        "dln-tac-khac-trong-tham-va-nguyen-thu": ("SP_DAI_LUC_NHAM_720", int(tm.get("Tặc Khắc (Trọng Thẩm)", 0) or 0) + int(tm.get("Tặc Khắc (Nguyên Thủ)", 0) or 0), dln_n, "Tổng tỷ lệ khóa Trọng Thẩm & Nguyên Thủ"),
+        # Thái Ất (6)
+        "ta-duong-cung-tu-vi-1-3-4-8": ("SP_THAI_AT_360", ta_duong, ta_n, "Tỷ lệ năm Thái Ất đóng ở nhóm 4 cung Dương (1/3/4/8)"),
+        "ta-am-cung-tu-vi-2-6-7-9": ("SP_THAI_AT_360", ta_am, ta_n, "Tỷ lệ năm Thái Ất đóng ở nhóm 4 cung Âm (2/6/7/9)"),
+        "ta-chu-toan-thang-khach-toan-360": ("SP_THAI_AT_360", ta_chu_gt, ta_n, "Tỷ lệ năm Chủ Toán lớn hơn Khách Toán trên vòng 360 năm"),
+        "ta-chu-khach-binh-hoa-hien-tuong": ("SP_THAI_AT_360", ta_chu_eq, ta_n, "Tỷ lệ hiếm năm Chủ Toán bằng Khách Toán (hòa toán)"),
+        "ta-van-xuong-dong-cung-thai-at": ("SP_THAI_AT_360", ta_vx_eq, ta_n, "Tỷ lệ năm Văn Xương đồng cung Thái Ất trên 360 năm"),
+        "ta-can-bang-toan-so-bien-do-nho": ("SP_THAI_AT_360", ta_near, ta_n, "Tỷ lệ năm chênh lệch |Chủ Toán - Khách Toán| <= 2"),
+        # Mai Hoa (4)
+        "mai-hoa-trung-quai-bat-bien-tinh-the": ("SP_MAI_HOA_THE_DUNG_384", mh_trung_quai, mh_n, "8 Bát Thuần quái (Thượng=Hạ) động trên 384 cấu hình"),
+        "mai-hoa-the-thuoc-duong-cung-khoi-phat": ("SP_MAI_HOA_THE_DUNG_384", mh_the_duong_cung, mh_n, "Quái Thể thuộc tứ Dương quái (Càn/Khảm/Cấn/Chấn)"),
+        "mai-hoa-khac-the-kep-bi-ho-va-bien": ("SP_MAI_HOA_THE_DUNG_384", mh_kep_ho_bien, mh_n, "Cấu hình Hỗ và Biến đồng thời khắc Quái Thể"),
+        "mai-hoa-tam-hoa-dong-khi-tu-nhien": ("SP_MAI_HOA_THE_DUNG_384", mh_tam_hoa, mh_n, "Dụng và Biến đồng thời sinh trợ/tỷ hòa Quái Thể"),
+        # Thiết Bản (4)
+        "thiet-ban-ban-menh-so-le-duong": ("SP_THIET_BAN_CHARTS_120", tb_odd, len(sel_tb), "Bản mệnh số lẻ trên 120 lá số thật"),
+        "thiet-ban-hau-thien-bang-bang-ngu-am": ("SP_THIET_BAN_CHARTS_120", tb_ht_eq_na, len(sel_tb), "Tỷ lệ trùng khớp Hậu thiên mệnh số và Ngũ âm số"),
+        "thiet-ban-tam-phan-thuyet-khoa-tiet-khi": ("SP_THIET_BAN_CHARTS_120", tb_tt_eq_bms, len(sel_tb), "Bản mệnh số có chữ số cuối >= 5 phân nửa trên"),
+        "thiet-ban-dong-nhap-luu-nien-trung-lap": ("SP_THIET_BAN_CHARTS_120", tb_ln_overlap, len(sel_tb), "Tỷ lệ trùng mã điều văn giữa hai năm lưu niên 30–31 tuổi"),
+        # Hà Lạc (4)
+        "ha-lac-nguyen-duong-am-cuc-tu-tin": ("SP_HA_LAC_720", hl_tien_gt_dia, hl_n, "Tổng Thiên số raw vượt tổng Địa số raw trên 720 lá số"),
+        "ha-lac-ho-quai-bien-doi-tien-hau": ("SP_HA_LAC_720", hl_ho_diff, hl_n, "Hỗ quái Tiên thiên khác Hỗ quái Hậu thiên (chuyển trục)"),
+        "ha-lac-le-chan-luoc-so-da-so": ("SP_HA_LAC_720", hl_odd_dom, hl_n, "Tập số lẻ (Thiên số) nhiều phần tử hơn tập số chẵn"),
+        "ha-lac-tu-cung-tien-thien-so-quy": ("SP_HA_LAC_720", hl_tri_upper_yang, hl_n, "Chỉ số tiên thiên rút gọn thuộc nhóm 1/3/4/8"),
+        # Lục Hào (2 — `luc-hao-luc-tinh-bat-dong-toan-cuc` đã đo trực tiếp ở `_build_luc_hao_space`)
+        "luc-hao-duong-than-tuong-sinh-the-ung": (lh_sp, lh_ung_hits, lh_n, "Thế và Ứng tương sinh hoặc Tỷ hòa trên 300 quẻ thật"),
+        # Kỳ Môn (2)
+        "ky-mon-tam-cat-mon-truc-su-khoi-hanh": (km_cat_sp, km_cat_hits, km_cat_n, "Cửa Trực Sử rơi vào Tam Cát Môn (Hưu/Sinh/Khai)"),
+        "ky-mon-cuu-thien-cuu-dia-ban-than": (km_than_sp, km_than_hits, km_than_n, "Thần Cửu Thiên/Cửu Địa đồng cung cửa Trực Sử trên 360 bàn"),
+        # Chu Dịch Ngôn ngữ học (2)
+        "chu-dich-thuyet-van-luc-thu-chiet-tu-15-quyen": ("SP_CHU_DICH_HEX_64", cd_doi_dai, 64, "8 cặp Quái đối cực hoàn toàn Âm–Dương (64 quẻ)"),
+        "chu-dich-kinh-truyen-160-hu-tu-be-menh-de": ("SP_CORPUS_WAVES_180", cd_cw_hits, cd_cw_n, "Quy luật nguyên văn chứa hư từ bẻ mạch điều kiện/nhượng bộ (đo trực tiếp từ extract_classical_particles)"),
+    }
+    return meta, pred
+
+
 def build_base_rate_report() -> dict[str, Any]:
     from engine.yi_wiki.strata12_packs import get_merged_monographs
 
@@ -1702,6 +1963,10 @@ def build_base_rate_report() -> dict[str, Any]:
         tvt_meta, tvt_map = _build_tu_vi_tet_space()
         sample_spaces.update(tvt_meta)
         pred_map.update(tvt_map)
+    if any(str(m.get("pack_id") or "") == "pack_co_tich_nen_12_mon_ozv" for m in monos):
+        w2_meta, w2_map = _build_wave2_co_tich_spaces(births, pred_map)
+        sample_spaces.update(w2_meta)
+        pred_map.update(w2_map)
     monographs_out: dict[str, dict[str, Any]] = {}
     cards_out: dict[str, dict[str, Any]] = {}
     by_band = Counter()
