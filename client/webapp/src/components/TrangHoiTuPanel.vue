@@ -255,6 +255,7 @@ function printOnePage() {
 
 let reqSeq = 0;
 let feedbackRunSeq = 0;
+let feedbackEpoch = 0;
 const feedbackSeq = {};
 
 async function loadConvergence() {
@@ -287,6 +288,7 @@ async function loadConvergence() {
   const reqZi = ziConvention.value;
   const reqPersonKey = personKey.value;
   const payload = {
+    person_key: reqPersonKey,
     birth_datetime_local: birthDatetime.value,
     gender: gender.value,
     timezone: timezone.value,
@@ -361,6 +363,7 @@ async function sendFeedback(domainId, outcome) {
     snapshot_digest: report.value?.snapshot_digest || "",
   };
   const snapPerson = snap.person_key;
+  const epoch = feedbackEpoch;
   const runId = ++feedbackRunSeq;
   feedbackSeq[domainId] = runId;
   const prevOutcome = feedbackMap.value[domainId];
@@ -384,7 +387,7 @@ async function sendFeedback(domainId, outcome) {
         note: "",
       }),
     });
-    if (feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
     if (r.ok) {
       const d = await r.json().catch(() => ({}));
       if (d?.saved) savedList.value = [d.saved, ...savedList.value].slice(0, 12);
@@ -403,14 +406,14 @@ async function sendFeedback(domainId, outcome) {
       feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
     }
   } catch {
-    if (feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
+    if (epoch !== feedbackEpoch || feedbackSeq[domainId] !== runId || personKey.value !== snapPerson) return;
     const nextMap = { ...feedbackMap.value };
     if (prevOutcome) nextMap[domainId] = prevOutcome;
     else delete nextMap[domainId];
     feedbackMap.value = nextMap;
     feedbackStatus.value = { ...feedbackStatus.value, [domainId]: "error" };
   } finally {
-    if (feedbackSeq[domainId] === runId) {
+    if (epoch === feedbackEpoch && feedbackSeq[domainId] === runId) {
       feedbackSaving.value = { ...feedbackSaving.value, [domainId]: false };
     }
   }
@@ -443,6 +446,7 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
     feedbackMap.value = {};
     feedbackStatus.value = {};
     feedbackSaving.value = {};
+    feedbackEpoch += 1;
     feedbackRunSeq += 1;
     if (ziConvention.value !== "auto") {
       ziConvention.value = "auto";
@@ -453,6 +457,7 @@ watch([personKey, birthDatetime, gender, timezone, ziConvention], ([pk, bd, gd])
     feedbackMap.value = {};
     feedbackStatus.value = {};
     feedbackSaving.value = {};
+    feedbackEpoch += 1;
     feedbackRunSeq += 1;
   }
   if (hasBirth.value) loadConvergence();
@@ -472,6 +477,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   reqSeq += 1;
+  feedbackEpoch += 1;
   feedbackRunSeq += 1;
 });
 </script>

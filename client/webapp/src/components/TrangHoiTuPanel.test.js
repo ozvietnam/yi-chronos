@@ -199,6 +199,7 @@ it("chuyển Song Lá Dạ Tý (early <-> late), lọc mặt đời sống và g
   await flush();
   const lateCall = calls.filter(([u]) => u === "/api/cross-paradigm/trang-hoi-tu").at(-1);
   expect(lateCall?.[1]?.zi_convention).toBe("late");
+  expect(lateCall?.[1]?.person_key).toBe("self");
 
   const chips = host.querySelectorAll(".ht-facet-chip");
   chips[1].click();
