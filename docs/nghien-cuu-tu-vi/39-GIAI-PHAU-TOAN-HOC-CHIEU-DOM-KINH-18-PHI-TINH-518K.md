@@ -62,10 +62,10 @@ S(chi năm, tháng âm) = 6 + 4 · [chi năm ∈ {Tý, Dần, Thìn, Ngọ, Thâ
 
 ### 4.1. `chieu_dom_kinh_12cung_x_18sao.json` (`p279..p286`)
 - Có **`10` cung / `203` câu**, **`0` câu rỗng `hv`/`lg`**, **`0` trùng khóa đầy đủ `(cung, trang, line_id)`**.
-- Thiếu **`3`** cung chuẩn: **`Mệnh`**, **`Tài Bạch`**, **`Phụ Mẫu`**; có **`1`** tên ngoài chuẩn `12` cung: **`Tướng Mạo`** (`38` câu — nhiều nhất; ít nhất: `Điền Trạch` `6` câu).
+- Thiếu **`3`** cung chuẩn: **`Mệnh`**, **`Tài Bạch`**, **`Phụ Mẫu`**; có **`1`** tên ngoài chuẩn `12` cung: **`Tướng Mạo`** (`38` câu — nhiều nhất; bản dịch `p286 r001/r005` chú là *Cung Tướng Mạo (Phụ Mẫu)* nên thực chất thay tên `Phụ Mẫu`; ít nhất: `Điền Trạch` `6` câu).
 - **`203 / 203` (`100%`)** dòng mắc lỗi lặp tiền tố `line_id` dạng `r004-r004-l001`.
-- Có **`17`** `line_id` lặp trong cùng một cung (khác trang): `Huynh Đệ` (`10`), `Tướng Mạo` (`7`), và **`8`** câu `hv` trùng nhau.
+- Có **`17`** `line_id` lặp trong cùng một cung (khác trang): `Huynh Đệ` (`10`), `Tướng Mạo` (`7`), và **`8`** dòng `hv` dư (thuộc `5` tiêu đề/khẩu ngữ lặp như `'Ca viết:'`, `'Thi viết:'`, không phải `8` câu luận trùng nhau).
 
 ### 4.2. `thien_quan_36_archetypes.json` (`p268..p271`)
-- Đủ **`36 / 36`** cặp `(giờ × khắc)` (`12 × 3`), **`0`** mục trống `summary_vi`.
-- Phân bố `khac_phu_mau`: **`11`** `tiên_khắc_mẫu`, **`11`** `tiên_khắc_phụ`, **`11`** `vô_khắc_phá`, và **`3`** nhãn dị biệt cần soát lại khi đối chiếu ảnh gốc (`""`: `1`, `"(không rõ — bất đắc lực)"`: `1`, `"tiên_khắc_vô (= mẹ?)"`: `1`).
+- Đủ **`36 / 36`** cặp `(giờ × khắc)` (`12 × 3`), **`0`** mục trống `summary_vi` (lưu ý bản ghi `Thìn`/`thượng` là chuỗi giữ chỗ chờ đọc thêm `r007+`).
+- Phân bố `khac_phu_mau`: **`11`** `tiên_khắc_mẫu`, **`11`** `tiên_khắc_phụ`, **`11`** `vô_khắc_phá`, và **`3`** nhãn dị biệt cần soát lại khi đối chiếu ảnh gốc (`""`: `1` — thực tế thiếu hẳn khóa `khac_phu_mau` ở `Thìn`/`thượng`, `"(không rõ — bất đắc lực)"`: `1`, `"tiên_khắc_vô (= mẹ?)"`: `1`).

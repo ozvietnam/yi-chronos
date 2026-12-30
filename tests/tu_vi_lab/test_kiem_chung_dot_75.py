@@ -63,7 +63,10 @@ def test_dot75_live_khoc_tu_theorem_and_md_tokens() -> None:
     ]
     assert hits == ["Mão", "Dậu"]
 
-    # Check Van mieu_palaces are all Yang palaces (explaining 50% match_or_mieu)
+    # Check Van mieu_palaces are all Yang palaces directly from source JSON (explaining 50% match_or_mieu)
+    phi = json.loads((ROOT / "data" / "tu_vi" / "chieu_dom_kinh_18_phi_tinh.json").read_text(encoding="utf-8"))
+    van = next(x for x in phi["phi_tinh_9_duong"] if x["id"] == "van")
+    assert set(van["an_position_mieu"]) <= set(phi["duong_palaces"])
     d = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     by_id = {x["id"]: x for x in d["polarity_analysis"]["per_star"]}
     assert by_id["van"]["match_or_mieu_pct"] == 50.0

@@ -8,7 +8,7 @@
    - Các bất biến khóa cứng theo `mod 12` (cặp sao nhóm A, nhóm B, `Hình–Diêu`, `Hình–Trượng`, và đếm số lá va chạm `Khốc`).
    - Tỉ lệ khớp cực (`Dương/Dương` hoặc `Âm/Âm`), tỉ lệ rơi vào `an_position_mieu`, và phân bố số sao khớp cực (`0..18`) trên mỗi lá.
    - Tỉ lệ đảo chiều Đại Hạn (`STEM_POLARITY_CDK` so với chuẩn chính thống) = `100%`.
-3. Kiểm toán vệ sinh cấu trúc `chieu_dom_kinh_12cung_x_18sao.json` (`10` cung / `203` câu: thiếu `Mệnh` & `Tài Bạch`, `line_id` lặp tiền tố `rNNN-rNNN-`, trùng `line_id`, trùng `hv`, khoảng trang) và `thien_quan_36_archetypes.json` (`36 = 12 × 3`).
+3. Kiểm toán vệ sinh cấu trúc `chieu_dom_kinh_12cung_x_18sao.json` (`10` cung / `203` câu: thiếu `Mệnh`, `Tài Bạch`, `Phụ Mẫu`, `line_id` lặp tiền tố `rNNN-rNNN-`, trùng `line_id`, trùng `hv`, khoảng trang) và `thien_quan_36_archetypes.json` (`36 = 12 × 3`).
 4. Đối chứng chéo `300` lá ngẫu nhiên hạt giống `20261231` với bất biến `mod 12`.
 """
 from __future__ import annotations
