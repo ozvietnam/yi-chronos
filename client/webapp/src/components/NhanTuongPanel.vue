@@ -24,6 +24,50 @@ const props = defineProps({
 const tietKhiTerms = ref([]);
 const tietKhiLoading = ref(false);
 const tietKhiError = ref("");
+const copyStatus = ref("");
+let copyResetTimer = null;
+
+function formatShareableReading(rep) {
+  const ps = rep?.portrait_synthesis || {};
+  const lines = ["YI-Chronos · Bản đọc Nhân Tướng 4 tầng (Tư liệu văn hóa tham khảo)"];
+  if (ps.headline_vi) lines.push("", ps.headline_vi);
+  if (Array.isArray(ps.four_layers) && ps.four_layers.length) {
+    lines.push("");
+    for (const item of ps.four_layers) {
+      lines.push(`• ${item.layer} (${item.subtitle_vi}): ${item.summary_vi}`);
+    }
+  }
+  if (ps.active_tiet_khi_khi_sac?.summary_vi) {
+    lines.push("", `Nhịp tiết khí hiện hành: ${ps.active_tiet_khi_khi_sac.summary_vi}`);
+  }
+  if (Array.isArray(ps.seven_day_plan) && ps.seven_day_plan.length) {
+    lines.push("", "Lộ trình tự rèn 7 ngày (Tâm chuyển Tướng):");
+    for (const s of ps.seven_day_plan) {
+      lines.push(`- ${s.slot}: ${s.action_vi}`);
+    }
+  }
+  lines.push("", "Lưu ý: Không lưu ảnh hay dữ liệu sinh trắc; không thay thế chẩn đoán y khoa.");
+  return lines.join("\n");
+}
+
+async function copyPortraitSummary() {
+  if (!report.value) return;
+  const text = formatShareableReading(report.value);
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      throw new Error("clipboard_unavailable");
+    }
+    copyStatus.value = "Đã sao chép bản đọc sạch";
+  } catch {
+    copyStatus.value = "Trình duyệt chặn tự sao chép — vui lòng bôi đen bản đọc";
+  }
+  if (copyResetTimer) clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    copyStatus.value = "";
+  }, 3500);
+}
 
 async function loadTietKhiMeta(ev) {
   if (!ev?.target?.open || tietKhiTerms.value.length === 24 || tietKhiLoading.value) return;
@@ -809,6 +853,7 @@ const unenteredChannelsNote = computed(() => {
 });
 
 onBeforeUnmount(() => {
+  if (copyResetTimer) clearTimeout(copyResetTimer);
   voiceAbortController?.abort();
   stopCamera();
 });
@@ -1369,6 +1414,12 @@ onBeforeUnmount(() => {
         <span class="nt-hero-eyebrow">Bản đọc tổng hợp hiện tại</span>
         <h3 class="nt-hero-headline">{{ report.portrait_synthesis.headline_vi }}</h3>
         <p v-if="unenteredChannelsNote" class="nt-muted">{{ unenteredChannelsNote }}</p>
+        <div class="nt-hero-actions" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" class="nt-btn-secondary nt-copy-reading-btn" @click="copyPortraitSummary">
+            Sao chép bản đọc
+          </button>
+          <span v-if="copyStatus" class="nt-muted" aria-live="polite">{{ copyStatus }}</span>
+        </div>
       </div>
 
       <p v-if="report.channels.face.selfie_distortion_warning.detected" class="nt-alert-vermilion">
