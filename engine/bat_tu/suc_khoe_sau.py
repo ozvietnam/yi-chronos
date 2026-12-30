@@ -213,7 +213,7 @@ CHAN_THUONG_MAP: dict[str, dict] = {
         "element": "mộc",
         "y_nghia": (
             "Gân thuộc MỘC — Can chủ gân. Đứt gân / gân yếu = Mộc nhược "
-            "(Day Master Mộc thiếu gốc, hoặc Mộc bị Kim khắc quá mạnh)."
+            "(Nhật chủ Mộc thiếu gốc, hoặc Mộc bị Kim khắc quá mạnh)."
         ),
         "kem_theo": ["Thủy yếu (Thận không nuôi Mộc)", "Can khí uất"],
     },
@@ -352,7 +352,7 @@ def analyze_suc_khoe_sau(
             "tang": constitution_tang,
             "the": constitution_the,
             "element": dm_el,
-            "reason": f"Day Master {dm_el.title()} {constitution_strength} (thông căn score {tc_score})",
+            "reason": f"Nhật chủ {dm_el.title()} {constitution_strength} (điểm thông căn {tc_score})",
             "bieu_hien": health.get("khi_yeu_bieu_hien", [])[:4],
         })
 
@@ -364,7 +364,7 @@ def analyze_suc_khoe_sau(
             "tang": an_health.get("tang", ""),
             "the": an_health.get("the", ""),
             "element": an_el,
-            "reason": f"Ấn ({an_el.title()}) yếu — tạng sinh DM không nuôi đủ",
+            "reason": f"Ấn ({an_el.title()}) yếu — tạng sinh Nhật chủ không nuôi đủ",
             "bieu_hien": an_health.get("khi_yeu_bieu_hien", [])[:3],
         })
 
@@ -383,16 +383,16 @@ def analyze_suc_khoe_sau(
     except Exception:
         pass
 
-    # 4. Overall paradigm
+    # 4. Tổng quan hệ quy chiếu thân thể (văn bản thuần sạch, không dấu ** hay từ nội bộ)
     parts = [
-        f"Day Master **{dm_el.title()}** ({dm_stem}) cường độ **{constitution_strength}**.",
-        f"Tạng chủ bẩm sinh: **{constitution_tang}** — chủ về **{constitution_the}**.",
+        f"Nhật chủ {dm_el.title()} ({dm_stem}) cường độ {constitution_strength}.",
+        f"Tạng chủ bẩm sinh: {constitution_tang} — chủ về {constitution_the}.",
     ]
     if chan_thuong_analysis["matches"]:
-        parts.append("\n**Chấn thương Anh đang có khớp đúng paradigm lá số:**")
+        parts.append("\nTriệu chứng đang có khớp với hệ quy chiếu lá số:")
         for m in chan_thuong_analysis["matches"]:
-            parts.append(f"- _{m['keyword']}_ thuộc hành **{m['element']}** — {m['y_nghia']}")
-    parts.append(f"\n**Số tạng cần dưỡng:** {len(weakness_list)}")
+            parts.append(f"- {m['keyword']} thuộc hành {m['element']} — {m['y_nghia']}")
+    parts.append(f"\nSố tạng cần dưỡng: {len(weakness_list)}")
     overall_paradigm = "\n".join(parts)
 
     # 5. Dietary recommendations — ưu tiên element của chấn thương + tạng yếu
@@ -435,14 +435,14 @@ def analyze_suc_khoe_sau(
         if target_elements:
             primary_el = target_elements[0]
             dai_van_text = (
-                f"Anh hiện ở tuổi {current_age}. "
-                f"Cần check Đại Vận hiện tại — nếu vận có hành {primary_el.title()} "
-                f"thì hồi phục thuận. Nếu vận có hành Khắc {primary_el.title()} thì chậm hơn."
+                f"Bạn hiện ở tuổi {current_age}. "
+                f"Cần đối chiếu Đại Vận hiện tại — nếu vận có hành {primary_el.title()} "
+                f"thì hồi phục thuận hơn; nếu vận có hành khắc {primary_el.title()} thì nên dưỡng đều hơn."
             )
         else:
-            dai_van_text = f"Anh hiện ở tuổi {current_age}. Cần check Đại Vận để biết vận hồi phục."
+            dai_van_text = f"Bạn hiện ở tuổi {current_age}. Cần đối chiếu Đại Vận để tham khảo nhịp hồi phục."
     else:
-        dai_van_text = "Để biết vận hồi phục, cần input tuổi hiện tại."
+        dai_van_text = "Để tham khảo vận hồi phục, bạn vui lòng nhập tuổi hiện tại."
 
     return SucKhoeSauResult(
         day_master_element=dm_el,
@@ -458,9 +458,9 @@ def analyze_suc_khoe_sau(
         lifestyle=lifestyle[:12],
         dai_van_hoi_phuc=dai_van_text,
         iron_rule_note=(
-            "🪷 Iron Rule #4+6: Engine ra cấu trúc thân thể theo paradigm Đông y "
-            "+ Bát Tự. KHÔNG dự đoán 'sẽ hồi phục năm X'. Hành động vẫn của Anh: "
-            "ăn đúng + ngủ đúng giờ + vận động hợp. Đức năng thắng số."
+            "🪷 Nguyên tắc đọc đồng dạng: Phân tích cấu trúc thân thể theo hệ quy chiếu Đông y "
+            "và Bát Tự. Không dự đoán 'sẽ hồi phục năm X'. Hành động vẫn ở bạn: "
+            "ăn điều độ, ngủ đúng giờ và vận động phù hợp."
         ),
     )
 
@@ -470,20 +470,20 @@ def render_suc_khoe_sau_markdown(result: SucKhoeSauResult) -> str:
     lines = [
         "# 🌿 Sức Khỏe Sâu — Bát Tự × Đông Y\n",
         "## 1. Tạng phủ bẩm sinh\n",
-        f"- **Day Master:** {result.day_master_element.title()}",
+        f"- **Nhật chủ:** {result.day_master_element.title()}",
         f"- **Tạng chủ:** {result.constitution_tang}",
         f"- **Thể (chủ về):** {result.constitution_the}",
         f"- **Cường độ:** {result.constitution_strength.upper()}\n",
-        "## 2. Chấn thương hiện tại\n",
+        "## 2. Triệu chứng / chấn thương hiện tại\n",
     ]
     if result.chan_thuong_input:
-        lines.append(f"_Anh chia sẻ:_ **{result.chan_thuong_input}**\n")
+        lines.append(f"_Thông tin chia sẻ:_ **{result.chan_thuong_input}**\n")
         for m in result.chan_thuong_analysis.get("matches", []):
             lines.append(f"- **{m['keyword']}** (hành {m['element']}): {m['y_nghia']}")
         if not result.chan_thuong_analysis.get("matches"):
-            lines.append("_(Không match keyword nào trong bảng — engine chỉ phân tích cấu trúc tổng)_")
+            lines.append("_(Chưa khớp từ khóa nào trong bảng — hệ thống phân tích cấu trúc tổng)_")
     else:
-        lines.append("_(Anh chưa nhập chấn thương đang có — engine phân tích cấu trúc tổng)_")
+        lines.append("_(Bạn chưa nhập triệu chứng đang có — hệ thống phân tích cấu trúc tổng)_")
 
     lines.append("\n## 3. Tạng cần dưỡng\n")
     for i, w in enumerate(result.weakness_tang_list, 1):
