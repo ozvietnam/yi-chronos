@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Biên dịch 2 ấn bản thực chứng tự chủ lên kệ Thư viện web (`data/restored_books/` -> `6/6` PDF).
+
+100% nghiên cứu thực chứng tự chủ của YI-Chronos (tái lập từ `docs/nghien-cuu-bat-tu/` và
+`docs/nghien-cuu-tet-2027/`), tuyệt đối không chứa bản dịch tiếng Việt hiện đại có bản quyền.
+Bản xuất bản lọc sạch đường dẫn mã nguồn, nhánh git, PR, lộ trình nội bộ và thẻ kỹ thuật
+máy để an toàn cho độc giả mà không sửa đổi báo cáo nghiên cứu gốc.
+
+Chạy:
+    .venv/bin/python3 scripts/build_pd_research_library_editions.py
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_ROOT = ROOT / "data/restored_books"
+
+_REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
+_DEV_LINE_RE = re.compile(
+    r"^\s*(?:-\s+\*\*(?:Nhánh|Mô-đun|Mã nguồn|Kịch bản|Nguồn `PUBLIC-DOMAIN`|Mở rộng nền tỷ lệ|Nhánh gốc|Cách tái lập|Tệp|Vá lỗi)"
+    r"|>\s*\*\*(?:Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Nhánh):"
+    r"|.*PYTHONPATH=.*|.*pytest\s+tests/|.*không chỉnh sửa\*\*\s*bất kỳ mã nguồn|.*dln-tu-khoa-va-quan-he-chu-khach)"
+)
+_INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\|cos v1\|"), "abs(cos v1)"),
+    (re.compile(r"`?agy/[a-zA-Z0-9._/-]+`?"), ""),
+    (re.compile(r"\(nền `origin/main\s*@\s*[a-f0-9]+`\)"), ""),
+    (re.compile(r"`?origin/main\s*@\s*[a-f0-9]+`?"), ""),
+    (re.compile(r"\(đã gộp `PR\s*#\d+`\)"), ""),
+    (re.compile(r"PR\s*`?#\d+`?"), ""),
+    (re.compile(r"`(?:engine|scripts|tests|docs|data|core|api|client)/[^`]*`"), "hệ thống đối soát"),
+    (re.compile(r"\b(?:engine|scripts|tests|docs|data|core|api|client)/[a-zA-Z0-9_./:-]+"), "hệ thống đối soát"),
+    (re.compile(r"`?so-lieu-[a-zA-Z0-9_.-]+\.json`?"), "bộ số liệu thực chứng"),
+    (re.compile(r"`?danh_si_ha_lac\.json`?"), "bộ hồ sơ danh sĩ cổ"),
+    (re.compile(r"`?base_rate_empirical\.json`?"), "bảng tỷ lệ nền thực nghiệm"),
+    (re.compile(r"`?measure_monograph_base_rates\.py(?::\d+(?:-\d+)?)?`?"), "bộ đo tỷ lệ nền"),
+    (re.compile(r"`?trach_nhat\.py`?"), "mô-đun lịch pháp"),
+    (re.compile(r"`?EXIT=0`?"), "thành công"),
+    (re.compile(r"`?0-LLM`?\s*[·,/\s]*"), ""),
+    (re.compile(r"`?Zero-PII`?\s*[·,/\s]*"), ""),
+    (re.compile(r"`?PUBLIC-DOMAIN`?"), "phạm vi công cộng"),
+    (re.compile(r"`?TIER_C_HERITAGE_CONSENSUS`?"), "quy ước cổ thư"),
+    (re.compile(r"`?TIER_C`?"), "quy ước cổ thư"),
+    # Không ăn dấu backtick mở của cụm đa từ kiểu `ADR-0002 (chỉ đạo ...)`
+    (re.compile(r"`ADR-\d+`"), ""),
+    (re.compile(r"ADR-\d+\s*[·,/\s]*"), ""),
+    (re.compile(r"\(`?Iron Rules?\s*#[0-9/#]+\s*`?\)"), ""),
+    (re.compile(r"`?Iron Rules?\s*#[0-9/#]+`?"), "nguyên tắc đọc đồng dạng"),
+    (re.compile(r"`?W\d+-\d+`?"), "bài kiểm định lịch sử"),
+    (re.compile(r"\bPull Request\b"), "bản cập nhật"),
+    (re.compile(r"\bpytest\b"), "bộ kiểm thử"),
+    (re.compile(r"Ý nghĩa cho CEO:"), "Ý nghĩa thực tiễn:"),
+    (re.compile(r"\(Dành cho chủ dự án\)"), ""),
+    (re.compile(r"\bchủ dự án\b"), "ban biên tập"),
+    (re.compile(r"\bcho CEO\b"), "cho độc giả"),
+    (re.compile(r"\bCEO Anh Thắng\b"), "ban biên tập"),
+    (re.compile(r"\bCEO\b"), "người đọc"),
+    (re.compile(r"bởi\s*`?yi-bat-tu`?"), "bởi Viện Bát Tự Thực Chứng"),
+    (re.compile(r"\b`?yi-chronos`?\b"), "YI-Chronos"),
+    (re.compile(r"\b`?yi-bat-tu`?\b"), "Viện Bát Tự Thực Chứng"),
+    (re.compile(r"\b`?yi-tu-vi`?\b"), "Viện Tử Vi Thực Chứng"),
+    (re.compile(r"\(\s*nhánh\s*\)"), ""),
+    (re.compile(r"\bnhánh\s*,"), ""),
+    (re.compile(r"hệ hệ thống đối soát"), "hệ thống đối soát"),
+    (re.compile(r"(?:hệ thống đối soát,\s*){2,}hệ thống đối soát"), "hệ thống đối soát"),
+    (re.compile(r"tham khảo\s*\(quy ước cổ thư\)"), "tham khảo cổ thư"),
+    (re.compile(r"\(\s*[·,;/\s]*\)"), ""),
+    (re.compile(r"\s+\)"), ")"),
+    (re.compile(r"\(\s+"), "("),
+    (re.compile(r"\s+([.,;:])"), r"\1"),
+)
+
+
+def _strip_first_h1(md: str) -> str:
+    lines = md.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith("# "):
+            return "\n".join(lines[i + 1 :]).lstrip()
+    return md
+
+
+def _collapse_inner_spaces(line: str) -> str:
+    m = re.match(r"^(\s*)(.*)$", line)
+    if not m:
+        return line
+    indent, body = m.group(1), m.group(2)
+    return indent + re.sub(r" {2,}", " ", body)
+
+
+def _balance_backticks(line: str) -> str:
+    # Nếu dòng có số dấu ` lẻ (do bỏ mã nội bộ trong cụm), gỡ cặp rỗng hoặc bỏ dấu ` thừa an toàn
+    cleaned = re.sub(r"`\s*`", " ", line)
+    cleaned = _collapse_inner_spaces(cleaned).rstrip()
+    if cleaned.count("`") % 2 != 0:
+        idx = cleaned.find("`")
+        if idx >= 0 and re.match(r"^`\s*\(", cleaned[idx:]):
+            cleaned = cleaned[:idx] + cleaned[idx + 1 :]
+        elif cleaned.count("`") == 1:
+            cleaned = cleaned.replace("`", "")
+        else:
+            last = cleaned.rfind("`")
+            cleaned = cleaned[:last] + cleaned[last + 1 :]
+    return cleaned
+
+
+def _clean_md_for_reader(md: str, *, drop_section_prefixes: tuple[str, ...] = ()) -> str:
+    out: list[str] = []
+    in_fence = False
+    skip_section = False
+    for raw_line in md.splitlines():
+        if raw_line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+
+        if re.match(r"^##\s+", raw_line):
+            if any(raw_line.strip().startswith(pref) for pref in drop_section_prefixes):
+                skip_section = True
+                continue
+            skip_section = False
+        if skip_section:
+            if raw_line.strip().startswith("> *Lưu ý nhận thức:*"):
+                skip_section = False
+            else:
+                continue
+
+        if _DEV_LINE_RE.match(raw_line):
+            continue
+
+        line = _REL_LINK_RE.sub(r"\1", raw_line)
+        for pat, repl in _INLINE_CLEAN_RULES:
+            line = pat.sub(repl, line)
+        line = _balance_backticks(line)
+        line = _collapse_inner_spaces(line).rstrip()
+
+        # Hạ bậc ## -> ### và chặn tối đa ở ### (bộ dựng PDF hiện hỗ trợ #, ##, ###)
+        if re.match(r"^#{1,6}\s+", line):
+            body = re.sub(r"^#{1,6}\s+", "", line)
+            line = f"### {body}"
+
+        if line.strip() == ">":
+            continue
+        out.append(line)
+
+    text = "\n".join(out)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def _build_edition(
+    *,
+    book_id: str,
+    title_vi: str,
+    author: str,
+    school: str,
+    description: str,
+    sources: list[tuple[str, str]],
+    drop_section_prefixes: tuple[str, ...] = (),
+) -> None:
+    book_dir = OUT_ROOT / book_id
+    book_dir.mkdir(parents=True, exist_ok=True)
+    parts: list[str] = [
+        f"# {title_vi}",
+        "",
+        f"> **{author}** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). {description}",
+        "",
+    ]
+    for rel_path, heading in sources:
+        src = ROOT / rel_path
+        if not src.is_file():
+            raise FileNotFoundError(f"Thiếu nguồn: {src}")
+        cleaned = _clean_md_for_reader(
+            _strip_first_h1(src.read_text(encoding="utf-8")),
+            drop_section_prefixes=drop_section_prefixes,
+        )
+        parts.extend([f"## {heading}", "", cleaned, ""])
+
+    content = "\n".join(parts).strip() + "\n"
+    (book_dir / "content.md").write_text(content, encoding="utf-8")
+
+    manifest = {
+        "book_id": book_id,
+        "title_vi": title_vi,
+        "author": author,
+        "year": 2026,
+        "school": school,
+        "language_orig": "vi",
+        "public_domain": True,
+        "source_license_spdx": "PUBLIC-DOMAIN",
+        "extractor": "lop_chu",
+        "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+        "paradigm": "Thực chứng thiên văn JPL DE440s, tỷ lệ nền Wilson 95% & kiểm định bác bỏ — không tiên tri cứng.",
+        "bytes_utf8": len(content.encode("utf-8")),
+    }
+    (book_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"OK {book_id}: {len(content.encode('utf-8'))} B")
+
+
+def main() -> int:
+    _build_edition(
+        book_id="bat-tu-thuc-chung-tong-hop",
+        title_vi="Bát Tự Thực Chứng — Tổng Tập 6 Chuyên Khảo (v1.0)",
+        author="Viện Bát Tự Thực Chứng · YI-Chronos",
+        school="bat_tu",
+        description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh và Bát Tự Hà Lạc.",
+        sources=[
+            ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
+            ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
+            ("docs/nghien-cuu-bat-tu/02-DO-MONG-MANH-BARNUM-THOI-GIAN-VA-KIEM-MU-LICH-SU.md", "Chuyên khảo 2 — Barnum Thời Gian & Kiểm Mù Lịch Sử"),
+            ("docs/nghien-cuu-bat-tu/03-PHAP-Y-VAN-BAN-THAC-THONG-TIN-VA-TONG-KET-SU-MENH-11-THI-NGHIEM.md", "Chuyên khảo 3 — Pháp Y Văn Bản & Tổng Kết 11 Thí Nghiệm"),
+            ("docs/nghien-cuu-bat-tu/04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md", "Chuyên khảo 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh"),
+            ("docs/nghien-cuu-bat-tu/05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md", "Chuyên khảo 5 — Bát Tự Hà Lạc & Quỹ Đạo 384 Hào"),
+            ("docs/nghien-cuu-bat-tu/06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md", "Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun"),
+        ],
+    )
+    _build_edition(
+        book_id="trach-nhat-xong-dat-tet-2027",
+        title_vi="Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
+        author="Viện Bát Tự Thực Chứng · YI-Chronos",
+        school="lich_phong_thuy",
+        description="Quy chiếu Hiệp Kỷ Biện Phương Thư (phạm vi công cộng), Hạc Thần 60 Hoa Giáp và tỷ lệ nền 3.600 cặp Hoa Giáp.",
+        sources=[
+            ("docs/nghien-cuu-tet-2027/01-TET-DINH-MUI-2027-XUAT-HANH-KHAI-TRUONG.md", "Phần 1 — Xuất Hành, Khai Trương & Mở Hàng Tết Đinh Mùi 2027"),
+            ("docs/nghien-cuu-tet-2027/04-XONG-DAT-KHAI-TRUONG-VA-TY-LE-NEN-60-TUOI-2027.md", "Phần 2 — Xông Đất & Tỷ Lệ Nền 3.600 Cặp Hoa Giáp 2027"),
+            ("docs/nghien-cuu-tet-2027/02-KIEM-CHUNG-THAN-SO-PYTAGO-CHALDEAN-BARNUM.md", "Phụ lục — Kiểm Chứng Barnum Thần Số Học Pytago & Chaldean"),
+        ],
+        drop_section_prefixes=("## 3. Đợt 11",),
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
