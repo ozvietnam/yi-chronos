@@ -84,6 +84,7 @@ def tu_vi_luu_nguyet(
     """
     from engine.tu_vi.luu_nguyet import luu_nguyet_rhythm
 
+    at = at.strip()
     _validate_iso_datetime(at, "Thời điểm sinh (at)")
     if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
         from core.doi_gio import gio_chuan
@@ -341,13 +342,15 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         return {"status": "error", "reason": str(e)}
 
     # Resolve inputs.
+    birth_dt: Optional[str] = None
     if request.birth_datetime_local:
-        _validate_iso_datetime(request.birth_datetime_local)
+        birth_dt = request.birth_datetime_local.strip()
+        _validate_iso_datetime(birth_dt)
         from core.true_solar_time import gio_mat_troi
         from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
 
         # Lùi giờ đồng hồ 1943–1975 (ADR-0040), rồi chỉnh giờ mặt trời thật nếu biết nơi sinh (#35).
-        _bdt = gio_mat_troi(request.birth_datetime_local, request.timezone,
+        _bdt = gio_mat_troi(birth_dt, request.timezone,
                             birth_longitude=request.birth_longitude, birth_province=request.birth_province)
 
         local_dt = _validate_iso_datetime(_bdt)
@@ -423,12 +426,11 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         response["interpretation"] = interpret_la_so(result)
 
     # Lưu trú sao for target_year if provided.
-    if request.target_year is not None and request.birth_datetime_local:
-        from datetime import datetime as _dt
+    if request.target_year is not None and birth_dt:
         from engine.tu_vi import luu_tru_for_year
 
         # Tuổi trong luu_tru tính theo năm ÂM LỊCH (sinh tháng 1–2 dương trước Tết = năm trước)
-        birth_year = lunar_year or _dt.fromisoformat(request.birth_datetime_local).year
+        birth_year = lunar_year or _validate_iso_datetime(birth_dt).year
         response["luu_tru_year"] = luu_tru_for_year(
             la_so=result,
             target_year=request.target_year,
@@ -459,17 +461,17 @@ def tu_vi_cast(request: TuViCastRequest, caller: dict = Depends(require_caller))
         pass
 
     # ── Song Lá Giờ Dạ Tý (23:00–00:00): đối chiếu Lá A sang ngày mới vs Lá B giữ ngày gốc ─
-    if request.birth_datetime_local:
+    if birth_dt:
         try:
             from engine.tu_vi.song_la_gio_ty import dung_song_la_da_ty, la_khung_da_ty
             if la_khung_da_ty(
-                request.birth_datetime_local,
+                birth_dt,
                 timezone=request.timezone,
                 birth_longitude=request.birth_longitude,
                 birth_province=request.birth_province,
             ):
                 response["song_la_da_ty"] = dung_song_la_da_ty(
-                    birth_datetime_local=request.birth_datetime_local,
+                    birth_datetime_local=birth_dt,
                     gender=request.gender,
                     timezone=request.timezone,
                     birth_longitude=request.birth_longitude,
@@ -517,15 +519,16 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     uid = user["user_id"] if user else None
 
     if req.birth_datetime_local and req.gender:
-        _validate_iso_datetime(req.birth_datetime_local)
+        bdt = req.birth_datetime_local.strip()
+        _validate_iso_datetime(bdt)
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
-        khach = f"khach_{_chu_ky(req.birth_datetime_local, req.gender, req.timezone)}" if uid is None else None
+        khach = f"khach_{_chu_ky(bdt, req.gender, req.timezone)}" if uid is None else None
         return Person(
             person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
-            birth_datetime_local=req.birth_datetime_local,
+            birth_datetime_local=bdt,
             gender=req.gender,
             timezone=req.timezone,
             user_id=uid,

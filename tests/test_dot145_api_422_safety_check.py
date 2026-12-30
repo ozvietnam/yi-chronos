@@ -93,3 +93,35 @@ def test_safety_check_endpoint_filters_triggered_patterns(monkeypatch: pytest.Mo
         assert set(item.keys()) <= ALLOWED_KEYS
         assert not (set(item.keys()) & FORBIDDEN_KEYS)
         assert not FORBIDDEN_TEXT_RE.search(item.get("gentle_message", ""))
+    # Giữ nguyên key_phrase_hv / key_phrase_zh cho mẫu 2 (GhiChuLaSo.vue <details>)
+    assert body["patterns_triggered"][1]["key_phrase_hv"] == SAFETY_PATTERNS[1]["key_phrase_hv"]
+    assert body["patterns_triggered"][1]["key_phrase_zh"] == SAFETY_PATTERNS[1]["key_phrase_zh"]
+
+
+@pytest.mark.parametrize("padded_dt", [" 1990-05-15T10:30:00 ", " 1945-06-15T10:30:00 "])
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "/api/tu-vi/safety-check",
+        "/api/tu-vi/cung-phu-the/bac-phai",
+        "/api/tu-vi/q4/cdk/eval-cach-cuc",
+        "/api/tu-vi/chart-strength",
+        "/api/tu-vi/dau-quan",
+        "/api/tu-vi/case-studies/match",
+    ],
+)
+def test_padded_whitespace_datetime_does_not_500(endpoint: str, padded_dt: str) -> None:
+    client = TestClient(app, raise_server_exceptions=False)
+    resp = client.post(endpoint, json={"birth_datetime_local": padded_dt, "gender": "nam"})
+    assert resp.status_code == 200, f"{endpoint} {padded_dt!r} -> {resp.status_code}: {resp.text}"
+
+
+def test_tu_vi_cast_padded_da_ty_keeps_song_la_da_ty() -> None:
+    from api.schemas import TuViCastRequest
+    from api.tu_vi_routes import tu_vi_cast
+
+    out = tu_vi_cast(
+        TuViCastRequest(birth_datetime_local=" 1990-05-15T23:30:00 ", gender="nam"),
+        caller={"user_id": "test", "role": "owner"},
+    )
+    assert out.get("song_la_da_ty") is not None
