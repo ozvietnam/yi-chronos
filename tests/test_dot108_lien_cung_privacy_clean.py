@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LIEN_CUNG = ROOT / "engine/tu_vi/phu_the/lien_cung.py"
 
 FORBIDDEN_PAT = re.compile(
-    r"founder|confirm|2026-06|xa cha mẹ từ 10 tuổi|2 công ty|thuê nhà chung|"
-    r"ai cũng bận|đi xa thôi, không chắc|Q54|Q106|Q107|Refined paradigm|founder case|chân dung anh|lá số anh",
+    r"founder|confirm|\b20\d{2}-\d{2}(?:-\d{2})?\b|\bQ(?:54|106|107)\b|"
+    r"Refined paradigm|chân dung anh|lá số anh|\b\d+\s*công ty\b|thuê nhà|\btừ\s+\d+\s+tuổi\b",
     re.I,
 )
 
