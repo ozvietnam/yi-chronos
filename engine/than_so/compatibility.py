@@ -6,6 +6,7 @@ Ma trận: data/than_so/master/compatibility_matrix.json
 from __future__ import annotations
 
 import json
+from collections import Counter
 from functools import lru_cache
 
 from .cast import cast_than_so
@@ -23,12 +24,12 @@ ASPECT_KEYS = (
 )
 
 SCORE_POINTS = {"high": 3, "medium": 2, "low": 1}
-SCORE_LABEL_VI = {"high": "Thuận khí", "medium": "Cần quan-sát", "low": "Ma sát hữu ích"}
+SCORE_LABEL_VI = {"high": "Thuận khí", "medium": "Cần quan sát", "low": "Ma sát hữu ích"}
 
 PARADIGM = (
     "Tương hợp thần số = tấm gương cấu trúc đôi — "
     "KHÔNG phải phán ‘hợp thì cưới / khắc thì chia’. "
-    "Câu hỏi đúng: hai cấu trúc này mời quan-sát / điều chỉnh điều gì?"
+    "Câu hỏi đúng: hai cấu trúc này mời quan sát / điều chỉnh điều gì?"
 )
 
 DISCLAIMER = (
@@ -40,6 +41,51 @@ DISCLAIMER = (
 @lru_cache(maxsize=1)
 def _matrix() -> dict:
     return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _exact_base_rate_summary() -> dict:
+    """Tính tích chập chính xác toàn bộ 81^4 tổ hợp đều từ ma trận trọng số hiện hành."""
+    mtx = _matrix()
+    weights = mtx.get("aspect_weights") or {}
+    ws = [float(weights.get(k, 0.25)) for k, _ in ASPECT_KEYS]
+    wsum = sum(ws) or 1.0
+    pts_cnt = Counter(lookup_pair(a, b)["points"] for a in range(1, 10) for b in range(1, 10))
+    dist: dict[float, int] = {0.0: 1}
+    for w in ws:
+        nxt: Counter[float] = Counter()
+        for s, c in dist.items():
+            for p, pc in pts_cnt.items():
+                nxt[round(s + p * w, 8)] += c * pc
+        dist = nxt
+    total = sum(dist.values()) or 1
+    high = medium = low = 0
+    mean_pct = 0.0
+    min_pct, max_pct = 100, 0
+    for s, c in dist.items():
+        pct = round((s / wsum / 3.0) * 100)
+        min_pct = min(min_pct, pct)
+        max_pct = max(max_pct, pct)
+        mean_pct += pct * c
+        if pct >= 75:
+            high += c
+        elif pct >= 55:
+            medium += c
+        else:
+            low += c
+    return {
+        "total_combinations": total,
+        "min_pct": min_pct,
+        "max_pct": max_pct,
+        "mean_pct": mean_pct / total,
+        "high_pct": high / total * 100.0,
+        "medium_pct": medium / total * 100.0,
+        "low_pct": low / total * 100.0,
+    }
+
+
+def _fmt_vn_dec(val: float) -> str:
+    return f"{val:.1f}".replace(".", ",")
 
 
 def root_digit(value: int) -> int:
@@ -68,7 +114,7 @@ def lookup_pair(a: int, b: int) -> dict:
             "score": "medium",
             "points": 2,
             "label_vi": SCORE_LABEL_VI["medium"],
-            "dynamic_vi": f"Cặp {a}–{b}: chưa có mô tả chi tiết — quan-sát khác biệt nhịp sống.",
+            "dynamic_vi": f"Cặp {a}–{b}: chưa có mô tả chi tiết — quan sát khác biệt nhịp sống.",
             "gap_vi": "Hai người đang giả định mình cùng một nhịp?",
             "improve_vi": "Nói rõ nhu cầu nhịp / không gian trước khi giải quyết việc.",
             "values": [a, b],
@@ -186,12 +232,24 @@ def analyze_compatibility(
         year_pair = lookup_pair(py_a["value"], py_b["value"])
 
     rel_hint = {
-        "spouse": "Trong quan hệ đôi lâu dài: ưu tiên cải thiện Life Path + Soul Urge trước.",
-        "partner": "Trong quan hệ đối tác: ưu tiên Expression (cách làm việc/biểu đạt) + Life Path.",
-        "family": "Trong gia đình: ưu tiên Personality (cách hiện diện) + Soul Urge (nhu cầu sâu).",
-        "colleague": "Trong công việc: ưu tiên Expression + Personality; Life Path là nền dài hạn.",
-        "friend": "Trong bạn bè: ưu tiên Personality + Soul Urge; giữ khoảng tự do.",
-    }.get(relationship_type, "Quan-sát cả bốn lớp số; đừng chỉ nhìn một con số.")
+        "spouse": "Trong quan hệ đôi lâu dài: ưu tiên cải thiện Đường Đời và Linh Hồn trước.",
+        "partner": "Trong quan hệ đối tác: ưu tiên Sứ Mệnh (cách làm việc/biểu đạt) và Đường Đời.",
+        "family": "Trong gia đình: ưu tiên Nhân Cách (cách hiện diện) và Linh Hồn (nhu cầu sâu).",
+        "colleague": "Trong công việc: ưu tiên Sứ Mệnh và Nhân Cách; Đường Đời là nền dài hạn.",
+        "friend": "Trong bạn bè: ưu tiên Nhân Cách và Linh Hồn; giữ khoảng tự do.",
+    }.get(relationship_type, "Quan sát cả bốn lớp số; đừng chỉ nhìn một con số.")
+
+    br = _exact_base_rate_summary()
+    total_vi = f"{br['total_combinations']:,}".replace(",", ".")
+    base_rate_note = (
+        f"Ngữ cảnh tỷ lệ nền (tích chập chính xác toàn bộ 9^8 = {total_vi} "
+        f"tổ hợp đều theo trọng số hiện hành): thang điểm trải từ {br['min_pct']} đến {br['max_pct']} "
+        f"(trung bình {_fmt_vn_dec(br['mean_pct'])}/100; "
+        f"{_fmt_vn_dec(br['high_pct'])}% Thuận khí · "
+        f"{_fmt_vn_dec(br['medium_pct'])}% Cần quan sát · "
+        f"{_fmt_vn_dec(br['low_pct'])}% Ma sát hữu ích), "
+        "nên mức ~70–72 điểm là trung bình lý thuyết chứ không phải 'hợp hiếm'."
+    )
 
     return {
         "schema_version": "v2-compat",
@@ -212,7 +270,8 @@ def analyze_compatibility(
                 f"Tổng hợp {overall_pct}/100 ({SCORE_LABEL_VI[band]}): "
                 "điểm phản ánh mức thuận khí cấu trúc — không phải lời tiên tri về tương lai quan hệ."
             ),
-            "gap": "Anh/chị đang dùng điểm số để phán quan hệ thay vì quan-sát ma sát cụ thể?",
+            "base_rate_note": base_rate_note,
+            "gap": "Bạn đang dùng điểm số để phán quan hệ thay vì quan sát ma sát cụ thể?",
             "improve": rel_hint,
         },
         "composite_life_path": {
@@ -222,7 +281,7 @@ def analyze_compatibility(
             "archetype": describe_number(composite),
             "read": (
                 f"Số ghép Đường Đời (gốc {root_digit(lp_a)}+{root_digit(lp_b)}→{composite}): "
-                "khí của ‘đôi như một thực thể’ — để quan-sát, không để đoán vận."
+                "khí của ‘đôi như một thực thể’ — để quan sát, không để đoán vận."
             ),
         },
         "personal_year": {

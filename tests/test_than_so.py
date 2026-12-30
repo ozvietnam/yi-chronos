@@ -319,6 +319,13 @@ def test_analyze_compatibility_structure():
     assert "predict" not in report["paradigm_note"].lower()
     assert len(report["aspects"]) == 4
     assert 0 <= report["overall"]["percent"] <= 100
+    assert "quan-sát" not in report["overall"]["label_vi"].lower()
+    assert "quan-sát" not in report["paradigm_note"].lower()
+    assert "quan-sát" not in report["overall"]["gap"].lower()
+    assert "71,2/100" in report["overall"]["base_rate_note"]
+    assert "41,7% Thuận khí" in report["overall"]["base_rate_note"]
+    assert "46,9% Cần quan sát" in report["overall"]["base_rate_note"]
+    assert "11,5% Ma sát hữu ích" in report["overall"]["base_rate_note"]
     assert report["composite_life_path"]["value"]
     assert report["person_a"]["core"]["life_path"]["value"]
     assert report["person_b"]["core"]["life_path"]["value"]
