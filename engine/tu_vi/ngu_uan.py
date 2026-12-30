@@ -92,7 +92,7 @@ _SAFETY_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bđầu sông\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\bchán sống\b", re.I), "suy giảm động lực sống (cần chia sẻ kịp thời)"),
     (re.compile(r"\bsau cùng thắt cổ\b", re.I), "sách cổ cảnh báo áp lực tâm lý rất nặng (cần giữ an toàn tinh thần)"),
-    (re.compile(r"\bthắt cổ\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\bthắt cổ\b(?!\s+chai\b)", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\btreo cổ\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\btrầm mình\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\buống thuốc độc\b", re.I), "áp lực tâm lý rất nặng"),

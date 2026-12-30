@@ -67,3 +67,5 @@ def test_cach_theo_sach_and_analyzer_sanitize_loi_sach(monkeypatch) -> None:
     for row in out:
         assert not _SELF_HARM_RE.search(row["loi_sach"])
         assert not _SELF_HARM_RE.search(row["loi_doc"])
+    # Không chặn nhầm cụm 'thắt cổ chai'
+    assert sanitize_public_text("nút thắt cổ chai tiến độ") == "nút thắt cổ chai tiến độ"
