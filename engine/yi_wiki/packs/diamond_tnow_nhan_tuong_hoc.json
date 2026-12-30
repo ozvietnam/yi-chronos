@@ -22,12 +22,12 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "summary_vi": "Đọc tướng tại hiện trường (t_now) phải theo thứ bậc Hình < Khí < Thần < Tâm (tách rõ Tuân Tử: 形不勝心，心不勝術 và Băng Giám: 一身精神，具乎兩目). Cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
-      "source_note_vi": "Tất cả đều kiểm sống HTTP 200 PUBLIC-DOMAIN trên zh.wikisource.org: Tâm Tướng Thiên (心相篇), Băng Giám (冰鑑), Tuân Tử — Phi Tướng (荀子/非相篇). Hai URL trần 麻衣神相 và 神相全編 trả 404 nên không dùng.",
+      "summary_vi": "Đọc tướng tại hiện tại phải theo thứ bậc Hình < Khí < Thần < Tâm (tách rõ Tuân Tử: 形不勝心，心不勝術 và Băng Giám: 一身精神，具乎兩目). Cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "Tất cả đều kiểm sống HTTP 200 tư liệu công cộng trên zh.wikisource.org: Tâm Tướng Thiên (心相篇), Băng Giám (冰鑑), Tuân Tử — Phi Tướng (荀子/非相篇). Hai URL trần 麻衣神相 và 神相全編 trả 404 nên không dùng.",
       "author_context": {
         "era_vi": "Tiên Tần → Bắc Tống → Thanh (ghép kiểm chéo 3 tầng tư tưởng)",
         "authors_vi": "Tuân Tử (Phi Tướng Thiên) · tương truyền Trần Đoàn (Tâm Tướng Thiên) · Tăng Quốc Phiên (Băng Giám)",
-        "foundational_axioms_vi": "Tướng là biểu hiện động ở hiện trường t_now: Hình tướng tĩnh luôn xếp dưới Khí sắc, Thần thái và Tâm hành.",
+        "foundational_axioms_vi": "Tướng là biểu hiện động ở hiện tại: Hình tướng tĩnh luôn xếp dưới Khí sắc, Thần thái và Tâm hành.",
         "polemical_target_vi": "Phản biện lối nhìn nét mặt tĩnh rồi gán nhãn sang hèn hay thiện ác cố định — vi phạm cả tư tưởng cổ nhân lẫn đạo đức hiện đại."
       },
       "lexicon_4col": [
@@ -64,7 +64,7 @@
           "modern_meaning_vi": "Người có thần khí vững và phương pháp đúng có thể chuyển hóa hạn chế bên ngoài."
         }
       ],
-      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, cấm lưu dữ liệu sinh trắc khuôn mặt (PII).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, cấm lưu dữ liệu sinh trắc khuôn mặt (dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-q1",
@@ -77,7 +77,7 @@
           "claim_id": "clm-nt-c1",
           "claim_type": "CLAIM",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Không. Thứ bậc đọc hiện trường t_now luôn là Hình < Khí < Thần < Tâm.",
+          "statement_vi": "Không. Thứ bậc đọc hiện tại luôn là Hình < Khí < Thần < Tâm.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -113,21 +113,48 @@
       ],
       "image_schema": {
         "schema_type": "OBSERVER_MIRROR",
-        "title_vi": "Tháp 4 bậc quan sát hiện trường t_now",
+        "title_vi": "Tháp 4 bậc quan sát hiện tại",
         "source_image_vi": "Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành",
         "nodes": [
-          { "label_vi": "Hình tĩnh", "role": "bậc thấp nhất" },
-          { "label_vi": "Khí sắc", "role": "dao động sinh lực" },
-          { "label_vi": "Thần thái", "role": "độ định ánh mắt" },
-          { "label_vi": "Tâm & Hành", "role": "gốc quyết định" }
+          {
+            "label_vi": "Hình tĩnh",
+            "role": "bậc thấp nhất"
+          },
+          {
+            "label_vi": "Khí sắc",
+            "role": "dao động sinh lực"
+          },
+          {
+            "label_vi": "Thần thái",
+            "role": "độ định ánh mắt"
+          },
+          {
+            "label_vi": "Tâm & Hành",
+            "role": "gốc quyết định"
+          }
         ],
         "vectors": [
-          { "from": 3, "to": 2, "label_vi": "Tâm dưỡng Thần" },
-          { "from": 2, "to": 1, "label_vi": "Thần định Khí" },
-          { "from": 1, "to": 0, "label_vi": "Tâm chuyển Tướng" }
+          {
+            "from": 3,
+            "to": 2,
+            "label_vi": "Tâm dưỡng Thần"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "label_vi": "Thần định Khí"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label_vi": "Tâm chuyển Tướng"
+          }
         ],
         "structural_mappings": [
-          { "ancient": "Hình < Khí < Thần < Tâm", "modern": "Dữ liệu tĩnh < Sinh lực < Sự tự chủ < Hành vi thực tế" }
+          {
+            "ancient": "Hình < Khí < Thần < Tâm",
+            "modern": "Dữ liệu tĩnh < Sinh lực < Sự tự chủ < Hành vi thực tế"
+          }
         ]
       },
       "status": "published"
@@ -143,11 +170,18 @@
       "root_relation": "SINH_TA",
       "khi_vector": "CHUYEN_HOA",
       "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS",
-      "when_ast": { "op": "HAS_KEY", "field": "school_active" },
-      "unless_reversal_ast": { "op": "EQ", "field": "than_khi_on_dinh", "value": true },
-      "primary_statement_vi": "Đọc tướng hiện trường (t_now) theo thứ bậc Hình < Khí < Thần < Tâm: tâm là gốc của diện mạo, hành vi là biểu hiện của tâm. Không kỳ thị ngoại hình bẩm sinh và không phán định mệnh sang hèn từ nét mặt tĩnh.",
+      "when_ast": {
+        "op": "HAS_KEY",
+        "field": "school_active"
+      },
+      "unless_reversal_ast": {
+        "op": "EQ",
+        "field": "than_khi_on_dinh",
+        "value": true
+      },
+      "primary_statement_vi": "Đọc tướng hiện tại theo thứ bậc Hình < Khí < Thần < Tâm: tâm là gốc của diện mạo, hành vi là biểu hiện của tâm. Không kỳ thị ngoại hình bẩm sinh và không phán định mệnh sang hèn từ nét mặt tĩnh.",
       "reversed_statement_vi": "Thần khí ổn định và ngôn hành chính trực có thể chế hóa phần lệch của hình tướng bên ngoài (Thần chế Hình, Tâm chuyển Tướng). Luôn xét động thái sống hiện tại, tuyệt đối không gắn nhãn cứng.",
-      "why_root_vi": "Trục Hình là dữ liệu tĩnh bậc thấp nhất; Khí–Thần–Tâm phản ánh trạng thái điều tiết sống động ở hiện trường t_now (tương ứng cấu trúc, không phải định mệnh).",
+      "why_root_vi": "Trục Hình là dữ liệu tĩnh bậc thấp nhất; Khí–Thần–Tâm phản ánh trạng thái điều tiết sống động ở hiện tại (tương ứng cấu trúc, không phải định mệnh).",
       "replaces_legacy_atom_ids": [
         "legacy-nhantuong-net-tinh-01"
       ],
@@ -158,13 +192,19 @@
         {
           "id": "thu-bac-goc",
           "label_vi": "Quan sát nền (chưa xét độ định Thần khí)",
-          "facts": { "school_active": true, "than_khi_on_dinh": false },
+          "facts": {
+            "school_active": true,
+            "than_khi_on_dinh": false
+          },
           "expect_reversed": false
         },
         {
           "id": "than-che-hinh",
           "label_vi": "Thần khí ổn định, ngôn hành nhất quán",
-          "facts": { "school_active": true, "than_khi_on_dinh": true },
+          "facts": {
+            "school_active": true,
+            "than_khi_on_dinh": true
+          },
           "expect_reversed": true
         }
       ]

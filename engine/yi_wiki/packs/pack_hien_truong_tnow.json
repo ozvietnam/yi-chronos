@@ -916,13 +916,13 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "summary_vi": "Phân biệt rõ ba góc cổ tịch đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json: Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術), Tâm Tướng Thiên (心者貌之根) và Băng Giám (一身精神，具乎兩目). Khóa cứng thứ bậc Hình < Khí < Thần < Tâm theo ADR-0002 (kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng), cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
-      "source_note_vi": "Chỉ dùng câu trích và URL PUBLIC-DOMAIN đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json / strata12_seeds.py (Tâm Tướng Thiên — zh.wikisource.org, trích yếu Tuân Tử — Phi Tướng Thiên và Băng Giám). Không dùng hai URL trần trả 404 (麻衣神相, 神相全編), không lưu ảnh mặt hay sinh trắc PII.",
+      "summary_vi": "Phân biệt rõ ba góc cổ tịch đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json: Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術), Tâm Tướng Thiên (心者貌之根) và Băng Giám (一身精神，具乎兩目). Khóa cứng thứ bậc Hình < Khí < Thần < Tâm theo nguyên tắc đa thanh (kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng), cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "Chỉ dùng câu trích và URL tư liệu công cộng đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json / strata12_seeds.py (Tâm Tướng Thiên — zh.wikisource.org, trích yếu Tuân Tử — Phi Tướng Thiên và Băng Giám). Không dùng hai URL trần trả 404 (麻衣神相, 神相全編), không lưu ảnh mặt hay dữ liệu sinh trắc cá nhân.",
       "author_context": {
         "era_vi": "Tiên Tần → Bắc Tống → Thanh (đối chiếu phản biện giữa ba tầng tư tưởng)",
         "authors_vi": "Tuân Tử (Phi Tướng Thiên) · tương truyền Trần Đoàn (Tâm Tướng Thiên) · Tăng Quốc Phiên (Băng Giám)",
         "foundational_axioms_vi": "Đặt thứ bậc quan sát Hình < Khí < Thần < Tâm; tách biệt rõ phái phản đối tướng số tĩnh (Tuân Tử) với phái đọc tâm hành và thần khí (Tâm Tướng Thiên, Băng Giám).",
-        "polemical_target_vi": "Phản biện cả việc xem đường nét tĩnh như số phận cố định lẫn việc lạm dụng công nghệ để thu thập dữ liệu sinh trắc PII."
+        "polemical_target_vi": "Phản biện cả việc xem đường nét tĩnh như số phận cố định lẫn việc lạm dụng công nghệ để thu thập dữ liệu sinh trắc cá nhân."
       },
       "lexicon_4col": [
         {
@@ -955,16 +955,16 @@
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
           "implicit_premise_vi": "Tâm Tướng Thiên đặt quan sát động từ gốc (Tâm → Hành → Mạo), không suy diễn ngược từ ngoại hình.",
-          "modern_meaning_vi": "Kinh nghiệm quan sát cổ nhân (ADR-0002) chỉ có xác suất tham khảo qua ngôn hành lâu dài, cấm gắn nhãn sang hèn cố định."
+          "modern_meaning_vi": "Kinh nghiệm quan sát cổ nhân (nguyên tắc đa thanh) chỉ có xác suất tham khảo qua ngôn hành lâu dài, cấm gắn nhãn sang hèn cố định."
         }
       ],
-      "epistemic_stop_boundary_vi": "Khóa cứng thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, và cấm lưu dữ liệu sinh trắc khuôn mặt (PII) dưới mọi hình thức.",
+      "epistemic_stop_boundary_vi": "Khóa cứng thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (nguyên tắc đa thanh); cấm kỳ thị ngoại hình bẩm sinh, cấm phán định mệnh sang hèn từ nét mặt tĩnh, và cấm lưu dữ liệu sinh trắc khuôn mặt (dữ liệu cá nhân) dưới mọi hình thức.",
       "discourse_claims": [
         {
           "claim_id": "clm-w05-nt-q1",
           "claim_type": "QUESTION",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Lập trường của Tuân Tử — Phi Tướng Thiên khác gì với Tâm Tướng Thiên khi đọc hiện trường t_now?",
+          "statement_vi": "Lập trường của Tuân Tử — Phi Tướng Thiên khác gì với Tâm Tướng Thiên khi đọc hiện tại?",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -994,7 +994,7 @@
           "claim_id": "clm-w05-nt-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi có phương pháp rèn luyện nhất quán (co_phuong_phap_ren_luyen=true) và thần sắc điềm tĩnh, hành động thực đảo ngược mọi ấn tượng bề ngoài; cấm lưu sinh trắc PII.",
+          "statement_vi": "Khi có phương pháp rèn luyện nhất quán (co_phuong_phap_ren_luyen=true) và thần sắc điềm tĩnh, hành động thực đảo ngược mọi ấn tượng bề ngoài; cấm lưu dữ liệu sinh trắc cá nhân.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -1021,7 +1021,7 @@
       "image_schema": {
         "schema_type": "OBSERVER_MIRROR",
         "title_vi": "Đối chiếu Tuân Tử – Tâm Tướng – Băng Giám",
-        "source_image_vi": "Hình < Khí < Thần < Tâm (0 lưu sinh trắc PII)",
+        "source_image_vi": "Hình < Khí < Thần < Tâm (0 lưu dữ liệu sinh trắc cá nhân)",
         "nodes": [
           {
             "label_vi": "Hình tĩnh",
@@ -1064,7 +1064,7 @@
           },
           {
             "ancient": "Phi Tướng (Tuân Tử)",
-            "modern": "Chống gán nhãn cố định & cấm lưu PII"
+            "modern": "Chống gán nhãn cố định & cấm lưu dữ liệu cá nhân"
           }
         ]
       },
@@ -2244,7 +2244,7 @@
       ],
       "source_quote_zh": "術正而心順之，則形相雖惡而心術善，無害爲君子也",
       "summary_vi": "Đặt phương pháp hành động và tâm chí lên trên dung mạo (Hình < Tâm < Thuật). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[371, 394], exceptionCharRange=[1735, 1796]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[371, 394], exceptionCharRange=[1735, 1796]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
       "author_context": {
         "era_vi": "Cuối thời Chiến Quốc (khoảng 313–238 TCN)",
         "authors_vi": "Tuân Huống (Tuân Tử — thiên Phi Tướng)",
@@ -2339,7 +2339,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2396,7 +2396,7 @@
       ],
       "source_quote_zh": "言而仁之中也，則好言者上矣，不好言者下也。",
       "summary_vi": "Đối chiếu xem lời nói có dựa trên sự thật, lòng tử tế và đóng góp thực chất hay không. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[5474, 5495], exceptionCharRange=[5974, 6004]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[5474, 5495], exceptionCharRange=[5974, 6004]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
       "author_context": {
         "era_vi": "Cuối thời Chiến Quốc (khoảng 313–238 TCN)",
         "authors_vi": "Tuân Huống (Tuân Tử — thiên Phi Tướng)",
@@ -2485,7 +2485,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2542,7 +2542,7 @@
       ],
       "source_quote_zh": "故君子之度己則以繩，接人則用抴。",
       "summary_vi": "Giữ kỷ luật chặt với chính mình và kiên nhẫn, bao dung khi phối hợp với người khác (kiêm thuật). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[4862, 4878], exceptionCharRange=[4985, 5021]).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[4862, 4878], exceptionCharRange=[4985, 5021]).",
       "author_context": {
         "era_vi": "Cuối thời Chiến Quốc (khoảng 313–238 TCN)",
         "authors_vi": "Tuân Huống (Tuân Tử — thiên Phi Tướng)",
@@ -2625,7 +2625,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2682,7 +2682,7 @@
       ],
       "source_quote_zh": "傳者久則論略，近則論詳，略則舉大，詳則舉小。",
       "summary_vi": "Ưu tiên bám sát dữ kiện gần, cụ thể, kiểm chứng được hơn là truyền miệng xa xôi. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[4037, 4059], exceptionCharRange=[4079, 4099]).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[4037, 4059], exceptionCharRange=[4079, 4099]).",
       "author_context": {
         "era_vi": "Cuối thời Chiến Quốc (khoảng 313–238 TCN)",
         "authors_vi": "Tuân Huống (Tuân Tử — thiên Phi Tướng)",
@@ -2765,7 +2765,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2822,7 +2822,7 @@
       ],
       "source_quote_zh": "清濁易辨，邪正難辨。欲辨邪正，先觀動靜。",
       "summary_vi": "So sánh trạng thái lúc tĩnh định (khi không bị thúc ép) với lúc động (khi xử lý tình huống gấp). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[617, 637], exceptionCharRange=[664, 694]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[617, 637], exceptionCharRange=[664, 694]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "author_context": {
         "era_vi": "Bản chép tay thời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân; bản phổ thông hay gán Tăng Quốc Phiên 1811–1872)",
         "authors_vi": "Băng Giám (ghi chú trung thực dị bản tác giả trên zh.wikisource.org rev=2604930)",
@@ -2911,7 +2911,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -2968,7 +2968,7 @@
       ],
       "source_quote_zh": "小心者，從其做不了處看之，疏節闊目，若不經意，所謂脫略也。大膽者，從其做了處看之，慎重周密，無有苟且，所謂針線也。",
       "summary_vi": "Quan sát người cẩn trọng ở phần việc còn dở dang (có bị vụn vặt không) và người táo bạo ở việc đã hoàn thành (có chắc chắn chi tiết không). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[774, 831], exceptionCharRange=[831, 853]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[774, 831], exceptionCharRange=[831, 853]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "author_context": {
         "era_vi": "Bản chép tay thời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân; bản phổ thông hay gán Tăng Quốc Phiên 1811–1872)",
         "authors_vi": "Băng Giám (ghi chú trung thực dị bản tác giả trên zh.wikisource.org rev=2604930)",
@@ -3051,7 +3051,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3108,7 +3108,7 @@
       ],
       "source_quote_zh": "方與對談，神忽他往；眾方稱言，此獨冷笑；深險難近，不足與論情。言不必當，極口稱是；未交此人，故意詆毀；卑庸可恥，不足與論事。漫無可否，臨事遲回；不甚關情，亦為墮淚；愚昧之仁，不足與談心。",
       "summary_vi": "Ghi nhận thận trọng tín hiệu ứng xử ở thời điểm đó trước khi mở lòng bàn chuyện sâu. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[2151, 2244], exceptionCharRange=[2244, 2265]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[2151, 2244], exceptionCharRange=[2244, 2265]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "author_context": {
         "era_vi": "Bản chép tay thời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân; bản phổ thông hay gán Tăng Quốc Phiên 1811–1872)",
         "authors_vi": "Băng Giám (ghi chú trung thực dị bản tác giả trên zh.wikisource.org rev=2604930)",
@@ -3197,7 +3197,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3253,8 +3253,8 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "人以氣為主，於內為精神，於外為氣色。",
-      "summary_vi": "Đặt trạng thái hiện tại (t_now) trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[3181, 3199], exceptionCharRange=[3283, 3299]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "summary_vi": "Đặt trạng thái hiện tại hiện tại trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm (W05).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[3181, 3199], exceptionCharRange=[3283, 3299]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "author_context": {
         "era_vi": "Bản chép tay thời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân; bản phổ thông hay gán Tăng Quốc Phiên 1811–1872)",
         "authors_vi": "Băng Giám (ghi chú trung thực dị bản tác giả trên zh.wikisource.org rev=2604930)",
@@ -3266,7 +3266,7 @@
           "han_co": "氣色如運",
           "han_thuong": "内在精神精力与外在神气状态互为表里，会随作息、季节与心境动态变化。 易误读为“永久不变的肤色特征”，其实下文紧接一年、一月、一日的动态节律。",
           "viet_han_viet": "Khí sắc như vận",
-          "viet_giai_nghia": "Sắc thái năng lượng thay đổi động theo nhịp nghỉ–làm: Chương Khí Sắc nhấn mạnh trạng thái tinh lực biểu lộ bên ngoài luôn biến đổi theo ngày, tháng, mùa và mức độ nghỉ ngơi hay lo âu. (Tránh hiểu lệch: Tuyệt đối không dùng màu da hay sắc tố bẩm sinh để xếp hạng con người. Liên hệ hiện đại: Kết nối thẳng với cụm Đông Y: giấc ngủ, mức căng thẳng và lịch sinh hoạt tạo nên biến động năng lượng tức thời (t_now).)"
+          "viet_giai_nghia": "Sắc thái năng lượng thay đổi động theo nhịp nghỉ–làm: Chương Khí Sắc nhấn mạnh trạng thái tinh lực biểu lộ bên ngoài luôn biến đổi theo ngày, tháng, mùa và mức độ nghỉ ngơi hay lo âu. (Tránh hiểu lệch: Tuyệt đối không dùng màu da hay sắc tố bẩm sinh để xếp hạng con người. Liên hệ hiện đại: Kết nối thẳng với cụm Đông Y: giấc ngủ, mức căng thẳng và lịch sinh hoạt tạo nên biến động năng lượng tức thời hiện tại.)"
         },
         {
           "han_co": "聲主張，音主斂",
@@ -3280,7 +3280,7 @@
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "人以氣為主，於內為精神，於外為氣色。",
           "implicit_premise_vi": "Quan sát sự biến đổi năng lượng biểu lộ ra bên ngoài theo chu kỳ ngày, tháng và mùa",
-          "modern_meaning_vi": "Đặt trạng thái hiện tại (t_now) trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định"
+          "modern_meaning_vi": "Đặt trạng thái hiện tại hiện tại trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định"
         },
         {
           "operator": "TINH_LUOC",
@@ -3302,7 +3302,7 @@
           "claim_id": "clm-w05-nt-rule-08-c1",
           "claim_type": "CLAIM",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Đặt trạng thái hiện tại (t_now) trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định",
+          "statement_vi": "Đặt trạng thái hiện tại hiện tại trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -3343,7 +3343,7 @@
         "nodes": [
           {
             "label_vi": "Điều kiện",
-            "role": "bối cảnh t_now"
+            "role": "bối cảnh hiện tại"
           },
           {
             "label_vi": "Cơ chế chính",
@@ -3373,7 +3373,7 @@
           },
           {
             "ancient": "Ứng xử",
-            "modern": "Đặt trạng thái hiện tại (t_now) trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định"
+            "modern": "Đặt trạng thái hiện tại hiện tại trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định"
           },
           {
             "ancient": "Ngoại lệ",
@@ -5519,8 +5519,8 @@
         "TINH_LUOC"
       ],
       "source_quote_zh": "心爲身之君，志爲氣之帥。心志有動氣必從，氣從則神知，神知則色見",
-      "summary_vi": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Nguyên Tự (Trương Hành Giản, đời Kim), revid=2438616, sha256=63dd913679481682d909a8919e31d49dce579e479352f6e2ae09626fcd7714c8, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[192, 223], exceptionCharRange=[233, 262]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới phong kiến).",
+      "summary_vi": "Xem xét sự biến động năng lượng theo tâm thế và chí hướng bên trong vì tâm làm chủ thân, chí dẫn dắt khí. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Nguyên Tự (Trương Hành Giản, đời Kim), revid=2438616, sha256=63dd913679481682d909a8919e31d49dce579e479352f6e2ae09626fcd7714c8, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[192, 223], exceptionCharRange=[233, 262]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (tư liệu công cộng); đã lọc sạch định kiến giới phong kiến).",
       "author_context": {
         "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
         "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Nguyên Tự revid=2438616)",
@@ -5552,7 +5552,7 @@
           "modern_meaning_vi": "Ngoại lệ nhận thức: biểu hiện khí sắc ẩn hiện biến đổi không ngừng; muốn phân biệt suy thịnh phải có kinh nghiệm sâu, người thiếu từng trải khó đọc chuẩn."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-01-q1",
@@ -5665,8 +5665,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "如修德惕厲祿永終。",
-      "summary_vi": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Thượng (Trương Hành Giản, đời Kim), revid=2455912, sha256=a2151aa96906429a87c964697ae5814c1792b7f40dc05f852dc8f5755e2ab22b, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[257, 266], exceptionCharRange=[248, 256]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới phong kiến).",
+      "summary_vi": "Nếu chủ động tu dưỡng đức hạnh, giữ thái độ cẩn trọng tỉnh táo thì giữ được sự bền vững dài lâu. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Thượng (Trương Hành Giản, đời Kim), revid=2455912, sha256=a2151aa96906429a87c964697ae5814c1792b7f40dc05f852dc8f5755e2ab22b, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[257, 266], exceptionCharRange=[248, 256]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (tư liệu công cộng); đã lọc sạch định kiến giới phong kiến).",
       "author_context": {
         "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
         "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Thượng revid=2455912)",
@@ -5698,7 +5698,7 @@
           "modern_meaning_vi": "Ngoại lệ ngược chiều: nếu bản tính thô bạo, ác nghiệt thì tai họa tất tìm đến (lưu ý chỉ quy về tính cách–hành vi, không suy từ ngoại hình)."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-02-q1",
@@ -5811,8 +5811,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "短小精悍者，形不足而神有餘",
-      "summary_vi": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1765, 1778], exceptionCharRange=[1779, 1793]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
+      "summary_vi": "Ưu tiên nhìn nội lực tinh thần và sự vững vàng bên trong thay vì vóc dáng lớn nhỏ. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[1765, 1778], exceptionCharRange=[1779, 1793]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (tư liệu công cộng); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
       "author_context": {
         "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
         "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Hạ revid=2514842)",
@@ -5853,7 +5853,7 @@
           "modern_meaning_vi": "Ngoại lệ phản bác hình thức: người vóc dáng to lớn nhưng thiếu tinh thần và nội lực vẫn suy yếu trước áp lực."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-03-q1",
@@ -5966,8 +5966,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "神安則氣靜而覆。如是寵辱不足驚，喜怒不足觸。",
-      "summary_vi": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1867, 1889], exceptionCharRange=[1938, 1947]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (PUBLIC-DOMAIN); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
+      "summary_vi": "Tâm thần an ổn nuôi dưỡng nhịp khí trầm tĩnh, giúp giữ vững hành động trước áp lực. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Nhân Luân Đại Thống Phú — Quyển Hạ (Trương Hành Giản, đời Kim), revid=2514842, sha256=8c4d5b8d6f9219d8400a1ca2e02c5d81b223758d6b7f2dfa1d4f5ad851e35042, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[1867, 1889], exceptionCharRange=[1938, 1947]; mục lục gốc revid=2604929 mang nhãn Kim triều tác phẩm (tư liệu công cộng); đã lọc sạch định kiến giới và nhãn đẳng cấp phong kiến).",
       "author_context": {
         "era_vi": "Đời Kim (chú giải Tiết Diên Niên đời Nguyên 1313)",
         "authors_vi": "Trương Hành Giản — Nhân Luân Đại Thống Phú (mục lục revid=2604929 nhãn Kim triều tác phẩm; trang con Quyển Hạ revid=2514842)",
@@ -6008,7 +6008,7 @@
           "modern_meaning_vi": "Ngoại lệ khi mất nền nội tâm: nguyên văn gọi người hẹp hòi, nóng nảy là \"dịch tốt\" (ghi chú: loại bỏ nhãn đẳng cấp phong kiến, chỉ giữ cảnh báo tính hẹp hòi nóng nảy làm suy giảm bản lĩnh)."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-04-q1",
@@ -6121,8 +6121,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "功归人而过归己，尽堪救患扶灾。",
-      "summary_vi": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[851, 866], exceptionCharRange=[834, 849]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "summary_vi": "Ưu tiên hợp tác với người ghi nhận công lao cho người khác và nhận trách nhiệm sửa lỗi về mình. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[851, 866], exceptionCharRange=[834, 849]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng tư liệu công cộng; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
       "author_context": {
         "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
         "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
@@ -6163,7 +6163,7 @@
           "modern_meaning_vi": "Ngoại lệ cảnh báo: nếu ai luôn đổ lỗi nặng cho người khác nhưng nhẹ tay với sai sót của chính mình thì không nên cùng lập kế hoạch dài hạn."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-05-q1",
@@ -6276,8 +6276,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "饿死岂在纹描，抛衣撒饭；",
-      "summary_vi": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1072, 1084], exceptionCharRange=[1086, 1098]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "summary_vi": "Bác bỏ việc quy cái đói cho đường nét bề ngoài; cổ văn liên hệ trực tiếp với thói quen phung phí vật chất (quăng áo vãi cơm). (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[1072, 1084], exceptionCharRange=[1086, 1098]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng tư liệu công cộng; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
       "author_context": {
         "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
         "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
@@ -6318,7 +6318,7 @@
           "modern_meaning_vi": "Ngoại lệ phủ định vận số: câu kế tiếp cũng bác bỏ việc đổ dịch bệnh cho vận số mà gắn với thái độ oán trời trách đất (lưu ý ranh giới khoa học: chỉ giữ tinh thần phản bác mê tín định mệnh, không đổ lỗi dịch bệnh y khoa cho lời nói hay nhân quả siêu nhiên)."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-06-q1",
@@ -6431,8 +6431,8 @@
         "TIEN_HAU_TUONG_PHAN"
       ],
       "source_quote_zh": "知其善而守之，锦上添花；",
-      "summary_vi": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 PII sinh trắc (W06).)",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, PUBLIC-DOMAIN, charRangeUnit=utf16_code_unit_index, charRange=[1780, 1792], exceptionCharRange=[1794, 1806]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng PUBLIC-DOMAIN; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
+      "summary_vi": "Giữ gìn thói quen tốt đã có để bồi thêm giá trị bền vững theo thời gian. (Kinh nghiệm quan sát cổ nhân có xác suất đúng/gần đúng; Khóa đạo đức Hình < Khí < Thần < Tâm và 0 dữ liệu cá nhân sinh trắc (W06).)",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-29-YI-CORPUS-W06-MOC3, Tâm Tướng Thiên (truyền tụng gán Trần Hy Di, Bắc Tống), revid=207991, sha256=e07d7adf46ef8022b1c48a0154c4bf384ea62e3208560a0f175a7f05e8345a2c, HTTP 200, tư liệu công cộng, charRangeUnit=utf16_code_unit_index, charRange=[1780, 1792], exceptionCharRange=[1794, 1806]; templates=[] (truyền tụng gán Trần Hy Di, niên đại còn tranh luận hậu thế; bản chữ giản thể không kèm chú giải hiện đại có bản quyền; thuộc phạm vi công cộng tư liệu công cộng; đã loại bỏ triệt để định kiến giới và luận đoán bệnh tật/tai ương định mệnh)).",
       "author_context": {
         "era_vi": "Truyền tụng thời Bắc Tống (gán Trần Hy Di, niên đại còn tranh luận hậu thế)",
         "authors_vi": "Tâm Tướng Thiên (truyền tụng gán Trần Hy Di; bản chữ giản thể trên zh.wikisource.org revid=207991, niên đại còn tranh luận)",
@@ -6473,7 +6473,7 @@
           "modern_meaning_vi": "Ngoại lệ chuyển hóa tự do: nhận ra điều chưa tốt mà kiên quyết ngừng làm thì hoàn toàn có thể đảo ngược rủi ro thành cơ hội tốt — phủ định thuyết bất biến."
         }
       ],
-      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 PII).",
+      "epistemic_stop_boundary_vi": "Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ rút bài học tự rèn luyện và tính nhất quán ngôn–hành trong giao tiếp; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức hay định mệnh theo dung mạo, loại bỏ toàn bộ định kiến giới thời phong kiến và cấm thu thập ảnh hoặc sinh trắc học cá nhân (0 dữ liệu cá nhân).",
       "discourse_claims": [
         {
           "claim_id": "clm-nt-w06-rule-07-q1",
@@ -7328,7 +7328,7 @@
       "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "source_note_vi": "Đối chiếu Tâm Tướng Thiên và trích yếu Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Giọng ADR-0002; cấm lưu sinh trắc PII.",
+      "source_note_vi": "Đối chiếu Tâm Tướng Thiên và trích yếu Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Giọng nguyên tắc đa thanh; cấm lưu dữ liệu sinh trắc cá nhân.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "TA_KHAC",
       "khi_vector": "CHUYEN_HOA",
@@ -7342,9 +7342,9 @@
         "field": "co_phuong_phap_ren_luyen",
         "value": true
       },
-      "primary_statement_vi": "Phân biệt Tuân Tử — Phi Tướng Thiên (hình không thắng tâm, tâm không thắng phương pháp) với Tâm Tướng Thiên (tâm là gốc của diện mạo) trong thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
-      "reversed_statement_vi": "Khi một người có phương pháp rèn luyện đúng đắn và ngôn hành nhất quán lâu dài, thực tiễn hành động vượt lên mọi nhận xét bề ngoài tĩnh (giữ nguyên thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII).",
-      "why_root_vi": "Khóa ranh giới đạo đức để đọc nhân tướng tại hiện trường t_now dựa trên tâm và hành động thực tế thay vì định kiến hình dáng tĩnh.",
+      "primary_statement_vi": "Phân biệt Tuân Tử — Phi Tướng Thiên (hình không thắng tâm, tâm không thắng phương pháp) với Tâm Tướng Thiên (tâm là gốc của diện mạo) trong thứ bậc Hình < Khí < Thần < Tâm. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (nguyên tắc đa thanh); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi một người có phương pháp rèn luyện đúng đắn và ngôn hành nhất quán lâu dài, thực tiễn hành động vượt lên mọi nhận xét bề ngoài tĩnh (giữ nguyên thứ bậc Hình < Khí < Thần < Tâm; cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân).",
+      "why_root_vi": "Khóa ranh giới đạo đức để đọc nhân tướng tại hiện tại dựa trên tâm và hành động thực tế thay vì định kiến hình dáng tĩnh.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
       "exact_span_verified": true,
@@ -7377,7 +7377,7 @@
       "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "source_note_vi": "Phối chiếu Tâm Tướng Thiên và trích yếu Băng Giám (一身精神，具乎兩目) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Không dùng URL trần 404 (麻衣神相/神相全編); cấm lưu sinh trắc PII.",
+      "source_note_vi": "Phối chiếu Tâm Tướng Thiên và trích yếu Băng Giám (一身精神，具乎兩目) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Không dùng URL trần 404 (麻衣神相/神相全編); cấm lưu dữ liệu sinh trắc cá nhân.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "SINH_TA",
       "khi_vector": "HOI_TU",
@@ -7391,8 +7391,8 @@
         "field": "than_sac_tinh_tai_nhat_quan",
         "value": true
       },
-      "primary_statement_vi": "Theo Băng Giám đối chiếu Tâm Tướng Thiên, đọc hiện trường t_now theo thứ bậc Hình < Khí < Thần < Tâm ưu tiên sinh lực và độ tập trung của ánh mắt trong tương tác thực hơn nét mặt tĩnh. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (ADR-0002); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu sinh trắc PII.",
-      "reversed_statement_vi": "Khi thần sắc điềm tĩnh, tự chủ và nhất quán với hành vi thực tế qua nhiều tình huống, đánh giá phải bám theo phẩm chất sống động hiện tại — không gán nhãn định mệnh từ khoảnh khắc mệt mỏi tạm thời, cấm lưu sinh trắc PII.",
+      "primary_statement_vi": "Theo Băng Giám đối chiếu Tâm Tướng Thiên, đọc hiện tại theo thứ bậc Hình < Khí < Thần < Tâm ưu tiên sinh lực và độ tập trung của ánh mắt trong tương tác thực hơn nét mặt tĩnh. Đây là kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng (nguyên tắc đa thanh); cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
+      "reversed_statement_vi": "Khi thần sắc điềm tĩnh, tự chủ và nhất quán với hành vi thực tế qua nhiều tình huống, đánh giá phải bám theo phẩm chất sống động hiện tại — không gán nhãn định mệnh từ khoảnh khắc mệt mỏi tạm thời, cấm lưu dữ liệu sinh trắc cá nhân.",
       "why_root_vi": "Ánh mắt và khí sắc thay đổi theo sức khỏe, giấc ngủ và nội tâm từng lúc; xem như tín hiệu tham khảo có xác suất, không phải đặc điểm sinh trắc cố định.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -7827,7 +7827,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
       "source_rule_id": "nt-rule-01",
       "source_quote_zh": "術正而心順之，則形相雖惡而心術善，無害爲君子也",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[371, 394], exceptionCharRange=[1735, 1796]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[371, 394], exceptionCharRange=[1735, 1796]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "KHAC_TA",
       "khi_vector": "KIM_GIU",
@@ -7877,7 +7877,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
       "source_rule_id": "nt-rule-02",
       "source_quote_zh": "言而仁之中也，則好言者上矣，不好言者下也。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[5474, 5495], exceptionCharRange=[5974, 6004]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[5474, 5495], exceptionCharRange=[5974, 6004]). Giữ nguyên chú thích {{*|...}} của nguồn Tuân Tử để bảo toàn đối chiếu byte-exact.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "SINH_TA",
       "khi_vector": "HOI_TU",
@@ -7927,7 +7927,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
       "source_rule_id": "nt-rule-03",
       "source_quote_zh": "故君子之度己則以繩，接人則用抴。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[4862, 4878], exceptionCharRange=[4985, 5021]).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[4862, 4878], exceptionCharRange=[4985, 5021]).",
       "root_principle_id": "ROOT_POLARITY",
       "root_relation": "TA_KHAC",
       "khi_vector": "KIM_GIU",
@@ -7977,7 +7977,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87",
       "source_rule_id": "nt-rule-04",
       "source_quote_zh": "傳者久則論略，近則論詳，略則舉大，詳則舉小。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[4037, 4059], exceptionCharRange=[4079, 4099]).",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 荀子/非相篇, revid=382201, sha256=b14217fdfb279d268e2745851c1dae535e14abf16d56c981461d5b82a2905e0a, HTTP 200, tư liệu công cộng, utf16 charRange=[4037, 4059], exceptionCharRange=[4079, 4099]).",
       "root_principle_id": "ROOT_FRACTAL_SCALE",
       "root_relation": "DONG_DANG",
       "khi_vector": "HOI_TU",
@@ -8027,7 +8027,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
       "source_rule_id": "nt-rule-05",
       "source_quote_zh": "清濁易辨，邪正難辨。欲辨邪正，先觀動靜。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[617, 637], exceptionCharRange=[664, 694]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[617, 637], exceptionCharRange=[664, 694]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "root_principle_id": "ROOT_POLARITY",
       "root_relation": "DONG_DANG",
       "khi_vector": "CHUYEN_HOA",
@@ -8077,7 +8077,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
       "source_rule_id": "nt-rule-06",
       "source_quote_zh": "小心者，從其做不了處看之，疏節闊目，若不經意，所謂脫略也。大膽者，從其做了處看之，慎重周密，無有苟且，所謂針線也。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[774, 831], exceptionCharRange=[831, 853]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[774, 831], exceptionCharRange=[831, 853]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "TA_SINH",
       "khi_vector": "KIM_GIU",
@@ -8127,7 +8127,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
       "source_rule_id": "nt-rule-07",
       "source_quote_zh": "方與對談，神忽他往；眾方稱言，此獨冷笑；深險難近，不足與論情。言不必當，極口稱是；未交此人，故意詆毀；卑庸可恥，不足與論事。漫無可否，臨事遲回；不甚關情，亦為墮淚；愚昧之仁，不足與談心。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[2151, 2244], exceptionCharRange=[2244, 2265]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[2151, 2244], exceptionCharRange=[2244, 2265]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "TA_KHAC",
       "khi_vector": "CHUYEN_HOA",
@@ -8177,7 +8177,7 @@
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
       "source_rule_id": "nt-rule-08",
       "source_quote_zh": "人以氣為主，於內為精神，於外為氣色。",
-      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, PUBLIC-DOMAIN, utf16 charRange=[3181, 3199], exceptionCharRange=[3283, 3299]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
+      "source_note_vi": "Nguyên văn NGUYEN_VAN từ gói W05 (ORD-2026-12-28-YI-CORPUS-W05-TNOW, oz-notebooklm main@d187cde, 冰鑑, revid=2604930, sha256=7ab863f5c5506a5d1f3f82a3a135955735a27a079ce3530eb88dbefcaa439525, HTTP 200, tư liệu công cộng, utf16 charRange=[3181, 3199], exceptionCharRange=[3283, 3299]). Ghi chú học thuật: bản zh.wikisource.org (rev=2604930) là bản chép tay khuyết danh đời Thanh có lời bạt Ngô Vinh Quang (metadata ghi La Tổ Chân Nhân); bản in phổ thông hay gán Tăng Quốc Phiên.",
       "root_principle_id": "ROOT_CYCLE",
       "root_relation": "DONG_DANG",
       "khi_vector": "CHUYEN_HOA",
@@ -8191,7 +8191,7 @@
         "field": "gan_khoa_cu_phu_quy_cu",
         "value": true
       },
-      "primary_statement_vi": "Khi quan sát sự biến đổi năng lượng biểu lộ ra bên ngoài theo chu kỳ ngày, tháng và mùa. Đặt trạng thái hiện tại (t_now) trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định. (Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ tham chiếu tính nhất quán ngôn–hành, khí sắc sinh hoạt và chí hướng dài hạn; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức theo dung mạo hay thu thập ảnh/sinh trắc học cá nhân.)",
+      "primary_statement_vi": "Khi quan sát sự biến đổi năng lượng biểu lộ ra bên ngoài theo chu kỳ ngày, tháng và mùa. Đặt trạng thái hiện tại hiện tại trong ngữ cảnh nhịp nghỉ ngơi và mùa vụ thay vì suy đoán cố định. (Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ tham chiếu tính nhất quán ngôn–hành, khí sắc sinh hoạt và chí hướng dài hạn; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức theo dung mạo hay thu thập ảnh/sinh trắc học cá nhân.)",
       "reversed_statement_vi": "Lưu ý nguồn gốc: phần cuối chương Khí Sắc và các mục cũ có gán khoa cử/phú quý thời xưa cần loại bỏ hoàn toàn khi chuyển hóa sang thế kỷ 21. (Dừng nhận thức đạo đức (Hình < Khí < Thần < Tâm): chỉ tham chiếu tính nhất quán ngôn–hành, khí sắc sinh hoạt và chí hướng dài hạn; tuyệt đối cấm phân biệt ngoại hình, dán nhãn đạo đức theo dung mạo hay thu thập ảnh/sinh trắc học cá nhân.)",
       "why_root_vi": "Loại bỏ hoàn toàn diễn giải khoa cử/phú quý thời xưa khi áp dụng vào thế kỷ 21. Khóa đạo đức Hình < Khí < Thần < Tâm (W05).",
       "replaces_legacy_atom_ids": [],
