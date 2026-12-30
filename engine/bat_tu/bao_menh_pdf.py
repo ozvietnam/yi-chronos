@@ -548,7 +548,7 @@ def compose_bao_menh_html(
         '</div>',
     ]
     body = "\n".join(body_parts)
-    title = f'{birth_datetime_local}'
+    title = _safe_text(f'{birth_datetime_local}')
     return HTML_TEMPLATE.replace("{{TITLE}}", title).replace("{{BODY}}", body)
 
 
