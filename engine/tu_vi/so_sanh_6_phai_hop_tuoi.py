@@ -126,6 +126,11 @@ def _load_brightness_agreement() -> dict[str, Any]:
         elif "hinh" in raw and isinstance(raw["hinh"], dict) and isinstance(raw.get("chu_viet_tat"), dict):
             abbr = raw["chu_viet_tat"]
             chinh = set(raw.get("chinh_tinh") or ())
+            ambiguous: set[tuple[str, str]] = {
+                (note["sao"], _BR_ASCII_TO_VI.get(note["chi"], note["chi"]))
+                for note in (raw.get("ghi_chu_ban_in") or ())
+                if isinstance(note, dict) and note.get("loai") == "ghi_hai_lan" and note.get("sao") and note.get("chi")
+            }
             for lv_ascii, br_map in raw["hinh"].items():
                 lv_norm = _LV_ASCII_TO_VI.get(lv_ascii, lv_ascii)
                 if not isinstance(br_map, dict):
@@ -136,7 +141,7 @@ def _load_brightness_agreement() -> dict[str, Any]:
                         continue
                     for ch in glyph_str:
                         star = abbr.get(ch)
-                        if star and (not chinh or star in chinh):
+                        if star and (not chinh or star in chinh) and (star, br_vi) not in ambiguous:
                             flat.setdefault((star, br_vi), lv_norm)
         tables[key] = flat
 

@@ -7,9 +7,11 @@
 
 | Cặp sách đối chiếu | Số ô chung | Số ô khớp y hệt | Tỷ lệ khớp |
 |---|---:|---:|---:|
-| `tan_bien` ↔ `toan_thu_zh` | `162` | **`54`** | **`33,33%`** |
+| `tan_bien` ↔ `toan_thu_zh` | `161` | **`54`** | **`33,54%`** |
 | `tan_bien` ↔ `trung_chau` | `168` | **`61`** | **`36,31%`** |
-| `toan_thu_zh` ↔ `trung_chau` | `162` | **`103`** | **`63,58%`** |
+| `toan_thu_zh` ↔ `trung_chau` | `161` | **`102`** | **`63,35%`** |
+
+*(Ghi chú: ô `('Phá Quân', 'Mùi')` đánh dấu `ghi_hai_lan` trong `ghi_chu_ban_in` của `do_sang_toan_thu_zh.json` được loại ra thay vì đoán ngầm, khớp đúng `TT_161` của báo cáo 01.)*
 
 - Đối chiếu đủ **`6` trường phái** (`mac_dinh`, `toan_thu_gian_the`, `toan_thu_ban_dich`, `trung_chau`, `thien_luong`, `dang_son`), chỉ rõ bất đồng Tứ Hóa ở **3 can `Mậu, Canh, Nhâm`**; riêng ẩn dụ trường khí phái *Đằng Sơn* luôn gắn cờ **`metaphor_not_proof`**.
 
