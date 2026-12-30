@@ -212,7 +212,7 @@ if __name__ == "__main__":
     from engine.tu_vi.an_sao import cast_la_so
     from core.chronos import calculate_chronos_state
 
-    chronos = calculate_chronos_state("1988-06-05T23:30:00", "Asia/Ho_Chi_Minh")
+    chronos = calculate_chronos_state("1990-05-15T10:30:00", "Asia/Ho_Chi_Minh")
     d_str, m_str, _ = chronos.almanac.lunar_date.split("/")
     year_parts = chronos.ganzhi.year.split()
     la_so = cast_la_so(

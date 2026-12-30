@@ -358,7 +358,7 @@ import MuoiHaiCung from './MuoiHaiCung.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
 
 const props = defineProps({
-  // "1988-06-05T23:30"; bỏ trống thì báo chưa có ngày giờ sinh
+  // "1990-05-15T10:30"; bỏ trống thì báo chưa có ngày giờ sinh
   birthDatetimeLocal: { type: String, default: null },
   timezone: { type: String, default: 'Asia/Ho_Chi_Minh' },
   gender: { type: String, default: 'nam' },

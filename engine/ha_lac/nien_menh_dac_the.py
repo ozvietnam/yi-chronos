@@ -13,13 +13,10 @@ Bổ sung cho engine Hà Lạc — 2 lớp đánh giá mà Xuân Cang chỉ nói
    - Đồng hành / Sinh nhập = ĐẮC THỂ
    - Sinh xuất / Khắc = KHÔNG ĐẮC THỂ
 
-Trường hợp founder (1988-06-05, Mậu Thìn):
+Ví dụ minh họa (năm Mậu Thìn):
 - Niên Mệnh = Đại Lâm Mộc
 - Quẻ Tiên Thiên = Tiết (Khảm trên Đoài dưới — quẻ chính thuộc nhóm Khảm-Thủy)
-- THỦY SINH MỘC → Quẻ TT SINH Niên Mệnh = SINH XUẤT = bất lợi (hao mệnh)
-  Wait, kiểm tra: Niên Mệnh là Mộc, quẻ TT là Thủy. Thủy sinh Mộc.
-  → Quẻ TT (Thủy) sinh Niên Mệnh (Mộc) = "Thủy → Mộc" = Niên Mệnh được sinh
-  → THỰC TẾ: đây là "Niên Mệnh sinh nhập" (được sinh) = RẤT TỐT cho anh
+- Thủy sinh Mộc → Quẻ TT sinh Niên Mệnh = Niên Mệnh SINH NHẬP (được sinh) = RẤT TỐT
 
 Convention "sinh nhập / sinh xuất" theo góc nhìn NIÊN MỆNH:
 - Sinh nhập: Quẻ TT sinh Niên Mệnh (Niên Mệnh nhận) → TỐT
@@ -256,7 +253,7 @@ def evaluate_dac_the(can_nam: str, can_chi_nam: str) -> dict:
 
 
 def evaluate_founder() -> dict:
-    """Test cho founder 1988-06-05 23:30 (Mậu Thìn)."""
+    """Ví dụ minh họa cho năm Mậu Thìn (1988)."""
     return {
         "nien_menh_vs_TT_Tiet": evaluate_nien_menh_vs_que_tien_thien(
             can_chi_nam="Mậu Thìn",

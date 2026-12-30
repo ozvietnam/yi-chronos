@@ -59,7 +59,7 @@ PHU_LAYER3_PATH = (
 class Person:
     person_key: str
     name: str
-    birth_datetime_local: str       # "1988-06-05T23:30:00"
+    birth_datetime_local: str       # "1990-05-15T10:30:00"
     gender: str                     # "nam" | "nữ"
     timezone: str = "Asia/Ho_Chi_Minh"
     notes: str = ""
