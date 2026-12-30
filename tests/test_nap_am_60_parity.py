@@ -21,6 +21,7 @@ def _norm_tone(s: str) -> str:
 
 
 def test_nap_am_60_exact_parity_across_four_modules() -> None:
+    assert len(NAP_AM_MAP) == 60
     assert len(NAP_AM_NAMES) == 60
     assert len(NIEN_MENH_60) == 60
     assert len(NAP_AM) == 60

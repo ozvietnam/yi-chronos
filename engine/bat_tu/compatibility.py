@@ -85,7 +85,7 @@ NAP_AM_MAP: dict[tuple[str, str], str] = {
     ("Mậu", "Tuất"): "mộc", ("Kỷ", "Hợi"): "mộc",
     # 37-38: Bích Thượng Thổ (Thổ trên vách)
     ("Canh", "Tý"): "thổ", ("Tân", "Sửu"): "thổ",
-    # 39-40: Kim Bạch Kim (Kim trắng bạch)
+    # 39-40: Kim Bạc Kim (金箔金 — vàng lá dát mỏng; một số sách Việt in Kim Bạch Kim)
     ("Nhâm", "Dần"): "kim", ("Quý", "Mão"): "kim",
     # 41-42: Phúc Đăng Hỏa (覆燈火 — lửa chụp đèn)
     ("Giáp", "Thìn"): "hỏa", ("Ất", "Tỵ"): "hỏa",
@@ -130,7 +130,7 @@ NAP_AM_NAMES: dict[tuple[str, str], str] = {
     ("Bính", "Thân"): "Sơn Hạ Hỏa",     ("Đinh", "Dậu"): "Sơn Hạ Hỏa",
     ("Mậu", "Tuất"): "Bình Địa Mộc",    ("Kỷ", "Hợi"): "Bình Địa Mộc",
     ("Canh", "Tý"): "Bích Thượng Thổ",   ("Tân", "Sửu"): "Bích Thượng Thổ",
-    ("Nhâm", "Dần"): "Kim Bạch Kim",    ("Quý", "Mão"): "Kim Bạch Kim",
+    ("Nhâm", "Dần"): "Kim Bạc Kim",     ("Quý", "Mão"): "Kim Bạc Kim",
     ("Giáp", "Thìn"): "Phúc Đăng Hỏa",  ("Ất", "Tỵ"): "Phúc Đăng Hỏa",
     ("Bính", "Ngọ"): "Thiên Hà Thủy",   ("Đinh", "Mùi"): "Thiên Hà Thủy",
     ("Mậu", "Thân"): "Đại Dịch Thổ",    ("Kỷ", "Dậu"): "Đại Dịch Thổ",
