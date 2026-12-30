@@ -1,0 +1,112 @@
+{
+  "campaign": "dot-8-tong-hop-sau-tet",
+  "seed": 20270801,
+  "n_profiles": 120,
+  "llm_calls": 0,
+  "pii_records": 0,
+  "luu_nien_jaccard_2027_dinh_mui": {
+    "n_profiles": 120,
+    "n_pairs": 7140,
+    "mean_jaccard": 0.0691,
+    "max_jaccard": 1.0,
+    "min_jaccard": 0.0
+  },
+  "luu_nien_jaccard_2025_at_ty_nhuan_6": {
+    "n_profiles": 120,
+    "n_pairs": 7140,
+    "mean_jaccard": 0.0689,
+    "max_jaccard": 1.0,
+    "min_jaccard": 0.0
+  },
+  "meton_2014_2032": {
+    "range": [
+      2014,
+      2032
+    ],
+    "n_years": 19,
+    "n_leap_years": 7,
+    "leap_years": {
+      "2014": 9,
+      "2017": 6,
+      "2020": 4,
+      "2023": 2,
+      "2025": 6,
+      "2028": 5,
+      "2031": 3
+    },
+    "tet_dates": {
+      "2014": "2014-01-31",
+      "2015": "2015-02-19",
+      "2016": "2016-02-08",
+      "2017": "2017-01-28",
+      "2018": "2018-02-16",
+      "2019": "2019-02-05",
+      "2020": "2020-01-25",
+      "2021": "2021-02-12",
+      "2022": "2022-02-01",
+      "2023": "2023-01-22",
+      "2024": "2024-02-10",
+      "2025": "2025-01-29",
+      "2026": "2026-02-17",
+      "2027": "2027-02-06",
+      "2028": "2028-01-26",
+      "2029": "2029-02-13",
+      "2030": "2030-02-03",
+      "2031": "2031-01-23",
+      "2032": "2032-02-11"
+    }
+  },
+  "hop_tuoi_3600": {
+    "chi_144_counts": {
+      "dong_chi": 12,
+      "luc_hai": 12,
+      "luc_hop": 12,
+      "luc_xung": 12,
+      "tam_hop": 24,
+      "trung_tinh": 72
+    },
+    "chi_144_pct": {
+      "dong_chi": 8.33,
+      "luc_hai": 8.33,
+      "luc_hop": 8.33,
+      "luc_xung": 8.33,
+      "tam_hop": 16.67,
+      "trung_tinh": 50.0
+    },
+    "hoa_giap_3600_bands": {
+      "can_bang_trung_tinh": 1950,
+      "can_giao_tiep_kheo": 490,
+      "tuong_tro_cao": 1160
+    },
+    "hoa_giap_3600_pct": {
+      "can_bang_trung_tinh": 54.17,
+      "can_giao_tiep_kheo": 13.61,
+      "tuong_tro_cao": 32.22
+    },
+    "asymmetry_violations": 0
+  },
+  "brightness_agreement_tt161": {
+    "tables_loaded": [
+      "tan_bien",
+      "toan_thu_zh",
+      "trung_chau"
+    ],
+    "pairwise_agreement": {
+      "tan_bien_vs_toan_thu_zh": {
+        "common_cells": 161,
+        "exact_match_cells": 54,
+        "exact_match_pct": 33.54
+      },
+      "tan_bien_vs_trung_chau": {
+        "common_cells": 168,
+        "exact_match_cells": 61,
+        "exact_match_pct": 36.31
+      },
+      "toan_thu_zh_vs_trung_chau": {
+        "common_cells": 161,
+        "exact_match_cells": 102,
+        "exact_match_pct": 63.35
+      }
+    }
+  }
+}
