@@ -1,0 +1,330 @@
+{
+  "batch": "dot_23",
+  "case_studies": {
+    "schema_version": "tu_vi_case_studies_v2",
+    "pattern_count": 4,
+    "total_charts_swept": 43200,
+    "missing_star_keys": {
+      "tu_phu_dan": {
+        "missing_required_in_chinh_phu_sat": [],
+        "missing_supporting_in_chinh_phu_sat": [
+          "Tả Phụ"
+        ],
+        "in_bac_si_belt": []
+      },
+      "tu_lo_dung_manh": {
+        "missing_required_in_chinh_phu_sat": [],
+        "missing_supporting_in_chinh_phu_sat": [
+          "Tướng Quân"
+        ],
+        "in_bac_si_belt": [
+          "Tướng Quân"
+        ]
+      }
+    },
+    "tu_pha_co_palace_branches": {
+      "Mùi": 30,
+      "Sửu": 30
+    },
+    "tu_pha_sweep_menh_branches": {
+      "Mùi": 312,
+      "Sửu": 288
+    },
+    "tu_phu_co_palace_branches": {
+      "Dần": 36,
+      "Thân": 26
+    },
+    "pattern_rates": {
+      "tu_phu_dan": {
+        "hits": 360,
+        "rate_pct": 0.8333,
+        "support_hits": 360,
+        "support_hit_pct_of_matches": 100.0
+      },
+      "tu_pha_thin_tuat": {
+        "hits": 600,
+        "rate_pct": 1.3889,
+        "support_hits": 0,
+        "support_hit_pct_of_matches": 0.0
+      },
+      "khong_tu_thien_di": {
+        "hits": 7200,
+        "rate_pct": 16.6667,
+        "support_hits": 7200,
+        "support_hit_pct_of_matches": 100.0
+      },
+      "tu_lo_dung_manh": {
+        "hits": 3600,
+        "rate_pct": 8.3333,
+        "support_hits": 0,
+        "support_hit_pct_of_matches": 0.0
+      }
+    },
+    "first_person_notes_found": [
+      "em từng nghi",
+      "Em không claim"
+    ],
+    "classical_charts_check": {
+      "khong_tu_canh_tuat_11_01_ty_nam": {
+        "claimed_cuc": "Thổ ngũ cục (5)",
+        "engine_cuc": "Hỏa Lục Cục (6)",
+        "engine_menh": "Tý",
+        "engine_than": "Tý",
+        "engine_thien_di": "Ngọ",
+        "mismatch_cuc": true
+      },
+      "tu_lo_quy_suu_9_09_dan_nam": {
+        "claimed_cuc": "Mộc nhị cục (2 — bất khả thi trong Tử Vi)",
+        "engine_cuc": "Mộc Tam Cục (3)",
+        "engine_menh": "Thân",
+        "liem_trinh_branch": "Thân",
+        "liem_trinh_level": "vượng",
+        "tuong_quan_branch": "Thân",
+        "liem_trinh_and_tuong_quan_same_menh_palace": true
+      }
+    },
+    "mvh_and_palace_weights": {
+      "tu_vi_positions": {
+        "Tý": {
+          "raw_score": -3,
+          "ham_count": 9,
+          "ham_stars": [
+            "Cự Môn",
+            "Phá Quân",
+            "Tham Lang",
+            "Thiên Cơ",
+            "Thiên Lương",
+            "Thiên Đồng",
+            "Thái Dương",
+            "Thái Âm",
+            "Thất Sát"
+          ]
+        },
+        "Sửu": {
+          "raw_score": 12,
+          "ham_count": 5,
+          "ham_stars": [
+            "Liêm Trinh",
+            "Tham Lang",
+            "Thái Dương",
+            "Thái Âm",
+            "Thất Sát"
+          ]
+        },
+        "Dần": {
+          "raw_score": 25,
+          "ham_count": 4,
+          "ham_stars": [
+            "Cự Môn",
+            "Thiên Đồng",
+            "Thái Dương",
+            "Thái Âm"
+          ]
+        },
+        "Mão": {
+          "raw_score": -4,
+          "ham_count": 8,
+          "ham_stars": [
+            "Cự Môn",
+            "Phá Quân",
+            "Tham Lang",
+            "Thiên Cơ",
+            "Thiên Đồng",
+            "Thái Dương",
+            "Thái Âm",
+            "Vũ Khúc"
+          ]
+        },
+        "Thìn": {
+          "raw_score": 36,
+          "ham_count": 1,
+          "ham_stars": [
+            "Thiên Lương"
+          ]
+        },
+        "Tỵ": {
+          "raw_score": 31,
+          "ham_count": 3,
+          "ham_stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Thiên Tướng"
+          ]
+        },
+        "Ngọ": {
+          "raw_score": 21,
+          "ham_count": 5,
+          "ham_stars": [
+            "Cự Môn",
+            "Phá Quân",
+            "Tham Lang",
+            "Thiên Đồng",
+            "Thất Sát"
+          ]
+        },
+        "Mùi": {
+          "raw_score": 23,
+          "ham_count": 3,
+          "ham_stars": [
+            "Liêm Trinh",
+            "Tham Lang",
+            "Thất Sát"
+          ]
+        },
+        "Thân": {
+          "raw_score": 45,
+          "ham_count": 0,
+          "ham_stars": []
+        },
+        "Dậu": {
+          "raw_score": 12,
+          "ham_count": 5,
+          "ham_stars": [
+            "Cự Môn",
+            "Phá Quân",
+            "Tham Lang",
+            "Thiên Đồng",
+            "Vũ Khúc"
+          ]
+        },
+        "Tuất": {
+          "raw_score": 36,
+          "ham_count": 1,
+          "ham_stars": [
+            "Thiên Lương"
+          ]
+        },
+        "Hợi": {
+          "raw_score": 12,
+          "ham_count": 6,
+          "ham_stars": [
+            "Liêm Trinh",
+            "Phá Quân",
+            "Thiên Tướng",
+            "Thiên Đồng",
+            "Thái Dương",
+            "Thái Âm"
+          ]
+        }
+      },
+      "mean_raw_score_12_tu_vi": 20.5,
+      "mean_raw_score_weighted_density": 21.3933,
+      "mean_weighted_score_density": 23.4757,
+      "raw_score_range": [
+        -4,
+        45
+      ],
+      "weighted_score_range": [
+        -11.76,
+        53.38
+      ],
+      "verdict_counts": {
+        "rất yếu": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "yếu": {
+          "count": 6336,
+          "pct": 14.6667
+        },
+        "bình": {
+          "count": 9216,
+          "pct": 21.3333
+        },
+        "vượng": {
+          "count": 12672,
+          "pct": 29.3333
+        },
+        "rất vượng": {
+          "count": 14976,
+          "pct": 34.6667
+        }
+      },
+      "positive_skew_vuong_plus_rat_vuong_pct": 64.0,
+      "impossible_rat_yeu_threshold_lt_minus_15": true
+    }
+  },
+  "palace_weights_meta": {
+    "claimed_tier_count_in_note": 7,
+    "actual_tier_count": 6,
+    "palace_count_covered": 12,
+    "thu_ac_sat_base_weight": 0.7,
+    "thu_ac_sat_with_mieu_1_3x": 0.91,
+    "still_below_neutral_1_0": true,
+    "uses_tuong_mao_alias_note": true
+  },
+  "cdk_cach_cuc": {
+    "total_configs_swept": 8640,
+    "gender_changes_stars": false,
+    "gender_diffs_across_all_8640": 0,
+    "year_branch_changes_stars": true,
+    "has_separate_than_branch": false,
+    "cach_cuc_rates": {
+      "than_nich_giang_ho": {
+        "hits": 1030,
+        "rate_pct": 11.9213
+      },
+      "tu_dau_la_vong": {
+        "hits": 2880,
+        "rate_pct": 33.3333
+      },
+      "than_nhap_ban_dan": {
+        "hits": 720,
+        "rate_pct": 8.3333
+      },
+      "ma_chuc_vi_menh": {
+        "hits": 720,
+        "rate_pct": 8.3333
+      },
+      "menh_toa_phu_mon": {
+        "hits": 10,
+        "rate_pct": 0.1157
+      },
+      "xa_nhap_long_cung": {
+        "hits": 60,
+        "rate_pct": 0.6944
+      }
+    },
+    "xa_nhap_long_cung_month_hour_pairs": [
+      [
+        1,
+        "Mão"
+      ]
+    ],
+    "star_count_emitted": 19,
+    "unused_name_map_keys": [
+      "Hồng"
+    ],
+    "unmapped_cdk_keys": [],
+    "mapped_targets_missing_in_nhap_cot": []
+  },
+  "rectification_and_y_tra_lai": {
+    "rectification_method_1_hours": 12,
+    "rectification_method_1_bijection": true,
+    "rectification_method_2_hours_covered": 12,
+    "rectification_method_2_bijection": true,
+    "rectification_zh_mapping_notes": [
+      "Tỵ: câu Hán ghi 烛中巳 (lệch OCR với 隅中), bảng ánh xạ tự sửa thành 中巳/隅中.",
+      "Hợi: câu Hán ghi 睡烛亥, bảng ánh xạ ghi 睡时.",
+      "Thân: phiên âm ghi 'bộ thời' (bô thời 晡时)."
+    ],
+    "engine_api_file_references": {
+      "rectification_rules.json": [],
+      "10_buoc_luan.json": [],
+      "y_tra_lai_toan_thu.json": []
+    },
+    "y_tra_lai_toan_thu": {
+      "json_entry_count": 555,
+      "db_checked": true,
+      "db_rows_found": 555,
+      "sha1_10hex_matches": 555,
+      "filter_log_reasons": {
+        "chunk_rong_bia_100pct": 555
+      },
+      "template_volume_counts": {
+        "Q1": 7,
+        "Q3": 548
+      }
+    }
+  }
+}
