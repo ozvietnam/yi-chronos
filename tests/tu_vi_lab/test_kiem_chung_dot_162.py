@@ -17,7 +17,8 @@ JSON_PATH = ROOT / "docs/nghien-cuu-tu-vi/so-lieu-dot-162-soat-bai-ngu-hanh-bien
 
 def test_soat_bai_tam_hop_tho_case_sensitivity_live() -> None:
     assert any("tam hợp thổ" in e for e in soat_bai.loi_can_chi("Có tam hợp thổ."))
-    assert not any("tam hợp thổ" in e for e in soat_bai.loi_can_chi("Có Tam hợp Thổ."))
+    # Đã vá re.I ở Đợt 163 (trước Đợt 163 trả False như ghi trong JSON chụp nhanh).
+    assert any("tam hợp thổ" in e for e in soat_bai.loi_can_chi("Có Tam hợp Thổ."))
     assert len(soat_bai._SAO_KHONG_DAU) == 60
 
 
