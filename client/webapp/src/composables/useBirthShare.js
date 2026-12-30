@@ -54,26 +54,18 @@ function _normalizeGender(raw) {
  *   - Month 1..12, Day 1..31, Hour 0..23
  *   - Gender ∈ {nam, nữ, nu} (case-insensitive); "nu" normalizes to "nữ"
  */
-export function parseBirthSlug(raw, genderParam = undefined) {
+export function parseBirthSlug(raw, genderParam = null) {
   if (!raw || typeof raw !== "string") return null;
   const slug = raw.trim();
   if (!slug) return null;
 
-  // Format 3: ISO datetime fallback (accepts ?gender=nam|nữ|nu from query string).
+  // Format 3: ISO datetime fallback (accepts normalized gender passed by caller).
   if (slug.includes("T")) {
     const iso = slug.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
     if (iso) {
       const [, y, m, d, h, mi, s = "00"] = iso;
       if (_isValidDate(+y, +m, +d, +h, +mi, +s)) {
-        let gender = _normalizeGender(genderParam);
-        if (!gender && genderParam === undefined && typeof window !== "undefined") {
-          try {
-            const url = new URL(window.location.href);
-            gender = _normalizeGender(url.searchParams.get("gender"));
-          } catch {
-            // ignore invalid window.location.href
-          }
-        }
+        const gender = _normalizeGender(genderParam);
         return {
           birthDatetimeLocal: `${y}-${m}-${d}T${h}:${mi}:${s}`,
           gender,
@@ -211,8 +203,12 @@ export function applyBirthFromUrlOnMount() {
   const parsed = readBirthFromUrl();
   if (!parsed) return null;
 
-  // Don't override if user already has an active person.
-  if (activePerson.value && activePerson.value.birth_datetime_local) {
+  // Don't override a real saved active person (only refresh the ephemeral URL-driven person).
+  if (
+    activePerson.value &&
+    activePerson.value.birth_datetime_local &&
+    activePerson.value.name !== URL_DRIVEN_PERSON_NAME
+  ) {
     return parsed;
   }
 
@@ -224,7 +220,7 @@ export function applyBirthFromUrlOnMount() {
       p.birth_datetime_local === parsed.birthDatetimeLocal
   );
   if (existing) {
-    if (parsed.gender && !existing.gender) {
+    if (parsed.gender && existing.gender !== parsed.gender) {
       updatePerson(existing.id, { gender: parsed.gender });
     }
     activePersonId.value = existing.id;

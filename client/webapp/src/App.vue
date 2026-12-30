@@ -600,8 +600,8 @@ onBeforeUnmount(() => {
             Các mục đang xem theo ngày sinh này; muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.
           </template>
           <template v-else>
-            <b>Mở ngay không cần tài khoản:</b> Trang đầu, Mai Hoa, Lục Hào, Kỳ Môn, Phong Thủy, Thần số học, Tam Thức, Gia đạo.
-            <b>Cần đăng nhập để lưu hồ sơ &amp; xem sâu:</b> Tử Vi đầy đủ, Bát Tự &amp; Hà Lạc, Chân dung, Hỏi chuyên gia, Sổ tay chuyên sâu.
+            <b>Mở ngay không cần tài khoản:</b> Trang đầu, Mai Hoa, Kỳ Môn, Phong Thủy, Thần số học, Tam Thức, Gia đạo.
+            <b>Cần đăng nhập để lưu hồ sơ &amp; xem sâu:</b> Tử Vi đầy đủ, Bát Tự &amp; Hà Lạc, Lục Hào, Chân dung, Hỏi chuyên gia, Sổ tay chuyên sâu.
           </template>
         </p>
         <button class="url-birth-dismiss" type="button" @click="urlBirthBannerDismissed = true" aria-label="Đóng">×</button>
