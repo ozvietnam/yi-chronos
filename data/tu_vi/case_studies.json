@@ -2,7 +2,7 @@
   "schema_version": "tu_vi_case_studies_v2",
   "source": "Tử Vi Đẩu Số Toàn Thư Q3 + Q4 (Trần Đoàn chính tổ + Khang Tiết bổ chú 4-5 chỗ)",
   "paradigm_note": "Cases lịch sử Q3+Q4 không phải database 'predict ai sẽ giống ai' — mà là DẪN CHỨNG trong phê mệnh phú thi. Cùng 1 cách cục có thể có 2 paradigm (vd Tử Phá Thìn Tuất = phú quý theo Trần Đoàn, nhưng quân thần bất nghĩa theo Khang Tiết). UI match → gợi mở, không phán.",
-  "verification_note": "All figures verified via Phase B.3 (2026-05-20) — grep VI translations + ZH OCR. Cung Toại + Hoàng Bá em từng nghi tự bịa nhưng thực ra CÓ THẬT trong p0258 (compound 'Cung Hoàng' = 龚-黄 = Cung Toại + Hoàng Bá classical).",
+  "verification_note": "All figures verified via Phase B.3 (2026-05-20) — grep VI translations + ZH OCR. Cung Toại + Hoàng Bá từng nghi tự bịa nhưng thực ra CÓ THẬT trong p0258 (compound 'Cung Hoàng' = 龚-黄 = Cung Toại + Hoàng Bá classical). Đã rà soát lại thuật toán và cục số bằng kiểm toán thực chứng Đợt 23.",
   "patterns": [
     {
       "id": "tu_phu_dan",
@@ -13,7 +13,7 @@
         "menh_branch": "Dần",
         "menh_chinh_tinh_required": ["Tử Vi", "Thiên Phủ"],
         "menh_chinh_tinh_optional": [],
-        "supporting_stars_any": ["Tả Phụ", "Hữu Bật", "Văn Xương", "Văn Khúc"],
+        "supporting_stars_any": ["Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc"],
         "tam_hop_required": "Dần-Ngọ-Tuất",
         "additional_hints": [
           "Thất Sát triêu củng (tam hợp chiếu Mệnh)",
@@ -83,15 +83,16 @@
     },
     {
       "id": "tu_pha_thin_tuat",
-      "name_vi": "Tử Phá thủ Mệnh tại Thìn/Tuất/Sửu/Mùi — cách Quân Thần Bất Nghĩa",
+      "name_vi": "Tử Phá đồng cung thủ Mệnh tại Sửu/Mùi (đối chiếu phú Thìn/Tuất) — cách Quân Thần Bất Nghĩa",
       "name_zh": "紫破守命辰戌丑未",
       "polarity": "ambiguous_warning",
       "chart_pattern": {
-        "menh_branch_any": ["Thìn", "Tuất", "Sửu", "Mùi"],
+        "menh_branch_any": ["Sửu", "Mùi"],
         "menh_chinh_tinh_required": ["Tử Vi", "Phá Quân"],
         "menh_chinh_tinh_optional": [],
         "supporting_stars_any": [],
         "additional_hints": [
+          "Tử Vi và Phá Quân chỉ đồng cung tại Sửu/Mùi; tại Thìn/Tuất là Tử Vi + Thiên Tướng đối cung Phá Quân.",
           "Có cát diệu thêm → phú quý",
           "Có Tham Lang đồng → chí dâm"
         ]
@@ -137,7 +138,8 @@
         "supporting_stars_any": ["Thái Dương", "Thái Âm", "Văn Xương", "Văn Khúc"],
         "additional_hints": [
           "Thiên Di Tý/Ngọ là vị 'Phu Tử' (Khổng Tử) — Q3 p0195 verbatim",
-          "Mệnh Thân tại Mùi/Thân (theo Q4 chart visual inspect p0199-p0200)"
+          "Lưu ý tỷ lệ nền: riêng điều kiện Mệnh tại Tý hoặc Ngọ không lọc chính tinh khớp 1/6 (16,67%) lá số.",
+          "Đối chiếu dữ liệu Q4 Canh Tuất 11/01 Tý nam: thuật toán an sao cho Hỏa lục cục (6), Mệnh Tý, Thân Tý, Thiên Di Ngọ — khác ghi chú Thổ ngũ cục ở bản chép cũ."
         ]
       },
       "source_ref": {
@@ -148,7 +150,7 @@
       "key_phrase_hv": "Thiên Di Tý Ngọ, Phu Tử có văn chương hơn đời",
       "key_phrase_zh": "天迁子午宫，孔子有文章过世",
       "lesson_short": "Mệnh quân tử thánh hiền — văn chương vượt đời, đức trị lưu vạn cổ.",
-      "lesson_long": "Khổng Tử (孔子, 孔尼仲, ~551-479 BC) — Tổ Nho gia. Q4 ghi chart cụ thể: 庚戌年十一月初一子时生, 阳男, 土五局. Q3 phú lệnh nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Em không claim 'anh sẽ giống Khổng Tử' — chỉ noting cấu trúc văn chương + giáo hóa.",
+      "lesson_long": "Khổng Tử (孔子, 孔尼仲, ~551-479 BC) — Tổ Nho gia. Bản chép Q4 ghi: 庚戌年十一月初一子时生, 阳男, 土五局 (lưu ý phép tính chuẩn cho Canh Tuất 11/01 giờ Tý cho Hỏa lục cục (6), Mệnh/Thân tại Tý, Thiên Di tại Ngọ — cần kiểm lại ảnh khắc gốc). Q3 phú lệnh nói Thiên Di tại Tý/Ngọ là 'Phu Tử có văn chương hơn đời'. Đặc trưng: chí thánh, đức trị, văn chương vượt thời. Không khẳng định 'anh sẽ giống Khổng Tử' — chỉ ghi nhận cấu trúc văn chương và giáo hóa.",
       "warning": "Cách chí thánh — KHÔNG dùng để self-flatter. Khổng Tử suốt đời lang thang, không được dùng — chí thánh không đảm bảo phúc trần.",
       "historical_figures": [
         {
@@ -163,26 +165,26 @@
     },
     {
       "id": "tu_lo_dung_manh",
-      "name_vi": "Tử Lộ mệnh — Mộc nhị cục, Liêm Trinh nhập miếu hội tướng quân",
+      "name_vi": "Tử Lộ mệnh — Mộc tam cục, Liêm Trinh hội Tướng Quân",
       "name_zh": "子路之命",
       "polarity": "cát_dũng_mãnh",
       "chart_pattern": {
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],
         "additional_hints": [
-          "Liêm Trinh nhập miếu + hội Tướng Quân — Q3 p0188 verbatim",
-          "Mệnh Thân theo Mộc nhị cục (Q4 chart visual)"
+          "Liêm Trinh nhập miếu (Toàn Thư/Trung Châu; vượng theo Tân Biên) + hội Tướng Quân — Q3 p0188 verbatim",
+          "Hệ Ngũ Cục chỉ có Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6 (không tồn tại Mộc nhị cục)."
         ]
       },
       "source_ref": {
         "primary": "Q4 chart visual p0199-p0200 (image 7270a850...170a.jpg left)",
         "q3_reference": "Q3 p0188: 'Trọng Do (Tử Lộ) dũng mãnh, Liêm Trinh nhập miếu hội tướng quân'",
-        "verified_by": "Phase A Batch 1 (2026-05-20)"
+        "verified_by": "Phase A Batch 1 (2026-05-20) & Đợt 23 audit"
       },
       "key_phrase_hv": "Trọng Do dũng mãnh, Liêm Trinh nhập miếu hội tướng quân",
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
       "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám chết vì nghĩa.",
-      "lesson_long": "Tử Lộ (子路, Trọng Do, ~542-480 BC) — học trò Khổng Tử, nổi tiếng dũng mãnh + trung nghĩa. Q4 ghi chart: 癸丑年九月初九寅时生, 阴男, 木二局. Q3 phú lệnh nói Liêm Trinh nhập miếu + hội Tướng Quân = cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể chết vì nghĩa.",
+      "lesson_long": "Tử Lộ (子路, Trọng Do, ~542-480 BC) — học trò Khổng Tử, nổi tiếng dũng mãnh + trung nghĩa. Bản chép Q4 ghi 癸丑年九月初九寅时生, 阴男; phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Q3 phú lệnh nói Liêm Trinh nhập miếu + hội Tướng Quân = cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể chết vì nghĩa.",
       "warning": "Cách dũng mãnh có thể đẫm máu — Tử Lộ chết trong chiến trận. Engine lưu ý: KHÔNG predict tử trận, chỉ note cấu trúc võ dũng nên cẩn thận với hành động liều lĩnh.",
       "historical_figures": [
         {
@@ -190,7 +192,7 @@
           "name_zh": "子路 (仲由)",
           "era": "Xuân Thu Lỗ Quốc (~542-480 BC)",
           "title": "Học trò Khổng Tử · Đại phu Vệ",
-          "lesson": "Dũng cảm, trực ngôn, trung nghĩa. Chết trong loạn Vệ — đội mũ ngay ngắn rồi mới chịu chết ('quân tử tử nhi quan bất miễn'). Lá số Q4: 癸丑年九月初九寅时, Mộc nhị cục.",
+          "lesson": "Dũng cảm, trực ngôn, trung nghĩa. Chết trong loạn Vệ — đội mũ ngay ngắn rồi mới chịu chết ('quân tử tử nhi quan bất miễn'). Lá số Q4: 癸丑年九月初九寅时, Mộc tam cục (3).",
           "wiki_zh": "仲由"
         }
       ]
