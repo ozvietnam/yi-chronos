@@ -739,15 +739,25 @@ def main() -> int:
         bid = man["book_id"]
         for bad in FORBIDDEN_TERMS:
             assert bad not in md, f"{bid} content.md chứa chuỗi cấm {bad!r}"
+        for svg_fn, _ in plates:
+            svg_raw = (SVG_DIR / svg_fn).read_text(encoding="utf-8")
+            for bad in FORBIDDEN_TERMS:
+                assert bad not in svg_raw, f"{svg_fn} chứa chuỗi cấm {bad!r}"
         bdir = RB_ROOT / bid
         bdir.mkdir(parents=True, exist_ok=True)
         (bdir / "content.md").write_text(md, encoding="utf-8")
         out_pdf = PUB_DIR / PDF_FILENAMES[bid]
         pages, nbytes = _render_book_pdf(man["title_vi"], sub, man["author"], md, plates, out_pdf)
+        import fitz
+
+        with fitz.open(out_pdf) as pdf_doc:
+            pdf_text = "\n".join(pg.get_text("text") for pg in pdf_doc)
+        for bad in FORBIDDEN_TERMS:
+            assert bad not in pdf_text, f"{out_pdf.name} sau kết xuất vẫn chứa {bad!r}"
         man["total_pages"] = pages
         man["pdf_bytes"] = nbytes
         (bdir / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"OK {bid}: content={len(md)}B | pdf={out_pdf.name} ({pages} pages, {nbytes}B)")
+        print(f"OK {bid}: content={len(md)}B | pdf={out_pdf.name} ({pages} pages, {nbytes}B) | fitz_jargon=0")
 
     b3_idx_path = RB_ROOT / "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu" / "index_12_tang.json"
     b3_idx_text = json.dumps(b3_idx, ensure_ascii=False, indent=2) + "\n"

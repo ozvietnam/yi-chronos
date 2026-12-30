@@ -2,7 +2,7 @@
   <rect x="0" y="0" width="760" height="420" fill="#f5eee0" rx="12"/>
   <rect x="12" y="12" width="736" height="396" fill="none" stroke="#c9b896" stroke-width="1.5" rx="8"/>
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" font-weight="700" fill="#1f1b16">Tháp 4 bậc Hình &lt; Khí &lt; Thần &lt; Tâm</text>
-  <text x="380" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#574a3c">Tuân Tử: 形不勝心，心不勝術 · Tâm Tướng Thiên: 心者貌之根 · Zero-Storage (0 PII)</text>
+  <text x="380" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#574a3c">Tuân Tử: 形不勝心，心不勝術 · Tâm Tướng Thiên: 心者貌之根 · Không lưu ảnh hay dữ liệu cá nhân</text>
   <!-- Tháp 4 tầng Hình < Khí < Thần < Tâm -->
   <g transform="translate(56, 98)">
     <polygon points="180,18 290,82 70,82" fill="#c94633" stroke="#1f1b16" stroke-width="1.5"/>
@@ -12,16 +12,16 @@
     <text x="180" y="128" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="#fffaf0">3. THẦN THÁI (Ánh mắt · Định tĩnh)</text>
 
     <polygon points="40,160 320,160 344,222 16,222" fill="#b08942" stroke="#1f1b16" stroke-width="1.5"/>
-    <text x="180" y="198" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="#fffaf0">2. KHÍ SẮC (Thanh âm · Sinh lực t_now)</text>
+    <text x="180" y="198" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="#fffaf0">2. KHÍ SẮC (Thanh âm · Sinh lực hiện tại)</text>
 
     <polygon points="16,230 344,230 364,290 -4,290" fill="#efe4cc" stroke="#1f1b16" stroke-width="1.5"/>
     <text x="180" y="266" text-anchor="middle" font-family="serif" font-size="14" font-weight="700" fill="#1f1b16">1. HÌNH TĨNH (Khuôn mặt · Bàn tay · Vân tay)</text>
   </g>
 
-  <!-- Luồng 4 kênh + đối chiếu t_0 -->
+  <!-- Luồng 4 kênh + đối chiếu lá số ngày sinh -->
   <g transform="translate(454, 102)">
     <rect x="0" y="0" width="268" height="284" fill="#efe4cc" stroke="#c9b896" stroke-width="1.3" rx="10"/>
-    <text x="134" y="28" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#1f1b16">Hợp nhất 4 kênh (t_now ↔ t_0)</text>
+    <text x="134" y="28" text-anchor="middle" font-family="serif" font-size="14.5" font-weight="700" fill="#1f1b16">Hợp nhất 4 kênh (Hiện tại ↔ Ngày sinh)</text>
 
     <rect x="18" y="46" width="232" height="38" fill="#fbf6ec" stroke="#b08942" rx="6"/>
     <text x="134" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f1b16">(a) Mặt: Tam Đình · Ngũ Quan · FACS</text>
@@ -36,6 +36,6 @@
     <text x="134" y="214" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#2f6f68">(d) Thanh âm · Dáng điệu · Thần khí</text>
 
     <rect x="18" y="238" width="232" height="34" fill="#fbf0ec" stroke="#c94633" rx="6"/>
-    <text x="134" y="259" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#c94633">Đối chiếu tùy chọn: Tử Vi / Bát Tự (t_0)</text>
+    <text x="134" y="259" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#c94633">Đối chiếu tùy chọn: Tử Vi / Bát Tự (lá số sinh)</text>
   </g>
 </svg>

@@ -101,6 +101,8 @@ def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
         low = raw.lower()
         for bad in FORBIDDEN_PURPLE:
             assert bad not in low, f"{name} dính màu tím cấm {bad}"
+        for bad_tok in ("t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN"):
+            assert bad_tok not in raw, f"{name} còn lọt mã máy {bad_tok!r}"
 
 
 def test_strata12_ratchet_strict_dat_voi_goi_moi():
