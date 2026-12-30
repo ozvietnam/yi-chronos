@@ -27,6 +27,7 @@ describe("FourLayerBalanceSvg", () => {
     expect(host.querySelectorAll(".fl-row").length).toBe(4);
     expect(host.querySelectorAll("svg.fl-bar-svg").length).toBe(4);
     expect(host.querySelector("svg text")).toBeNull();
+    expect(host.querySelector("figure")?.getAttribute("role")).toBe("region");
 
     const src = fs.readFileSync(path.resolve(__dirname, "FourLayerBalanceSvg.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);

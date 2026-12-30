@@ -55,7 +55,7 @@ const rows = computed(() => [
 <template>
   <figure
     class="fl-wrap"
-    role="img"
+    role="region"
     aria-label="Sơ đồ tỷ trọng ưu tiên 4 tầng Hình nhỏ hơn Khí nhỏ hơn Thần nhỏ hơn Tâm"
   >
     <ul class="fl-list">
