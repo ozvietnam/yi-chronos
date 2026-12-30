@@ -234,6 +234,7 @@ async function runCompareBasic() {
         {{ calendarResult.source_calendar === 'solar' ? 'Dương lịch' : 'Âm lịch' }} →
         {{ calendarResult.target_calendar === 'solar' ? 'Dương lịch' : 'Âm lịch' }}:
         <strong>{{ calendarResult.converted_datetime_local }}</strong>
+        <span v-if="calendarResult.early_zi_note" class="early-zi-note"><br />{{ calendarResult.early_zi_note }}</span>
       </p>
     </div>
 
