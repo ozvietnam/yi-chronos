@@ -1209,9 +1209,27 @@ def calendar_leap_month(year: int) -> dict[str, int | None]:
     return {"year": year, "leap_month": leap_month_of_year(year)}
 
 
+def _parse_required_local_datetime(value: str | None, tz_name: str) -> datetime:
+    if value is None or not str(value).strip():
+        raise HTTPException(status_code=422, detail="Vui lòng nhập ngày giờ hợp lệ.")
+    try:
+        return parse_local_datetime(str(value).strip(), tz_name)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Định dạng ngày giờ hoặc múi giờ chưa hợp lệ.") from exc
+
+
+def _chuan_hoa_gioi_tinh_ha_lac(raw: str | None) -> str:
+    val = str(raw or "").strip().lower()
+    if val == "nam":
+        return "nam"
+    if val in ("nữ", "nu"):
+        return "nữ"
+    raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+
+
 @app.post("/api/calendar-convert")
 def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
-    local_dt = parse_local_datetime(request.datetime_local, request.timezone)
+    local_dt = _parse_required_local_datetime(request.datetime_local, request.timezone)
     zone = local_dt.tzinfo
     tz_offset_hours = local_dt.utcoffset().total_seconds() / 3600 if local_dt.utcoffset() else 7.0
 
@@ -1262,7 +1280,7 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
 
 @app.post("/api/compare-basic")
 def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
-    local_dt = parse_local_datetime(request.birth_datetime_local, request.timezone)
+    local_dt = _parse_required_local_datetime(request.birth_datetime_local, request.timezone)
     utc_dt = local_dt.astimezone(timezone.utc)
     chronos = calculate_chronos_state(request.birth_datetime_local, request.timezone)
     planets = get_planet_positions(utc_dt)
@@ -2064,7 +2082,7 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     state = cast_ha_lac(
         birth_datetime_local=request.birth_datetime_local,
         timezone=request.timezone,
-        gender=request.gender,
+        gender=_chuan_hoa_gioi_tinh_ha_lac(request.gender),
     )
     age = request.current_age
     if age is None:
@@ -2244,7 +2262,7 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
     ha_lac = cast_ha_lac(
         birth_datetime_local=request.birth_datetime_local,
         timezone=request.timezone,
-        gender=request.gender,
+        gender=_chuan_hoa_gioi_tinh_ha_lac(request.gender),
     )
     result = analyze_ha_lac_tat_ach(ha_lac, day_master_element=dm_el)
     return {
@@ -3772,10 +3790,12 @@ def yi_hermes_memory_full(user_id: str, request: Request) -> dict:
 
 
 @app.get("/api/yi-hermes/context/manifest")
-def yi_hermes_get_manifest() -> dict:
-    """Get the YI-CHRONOS project manifest that Hermes reads on every chat."""
+def yi_hermes_get_manifest(request: Request) -> dict:
+    """Get the YI-CHRONOS project manifest (owner-only)."""
+    from api.auth import require_owner
     from engine.yi_hermes import get_manifest
 
+    require_owner(request)
     content = get_manifest()
     return {
         "status": "ok",

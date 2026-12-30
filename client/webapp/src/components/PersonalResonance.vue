@@ -93,8 +93,19 @@ function submit() {
   emit("submit-profile", { ...form, timezone: muiDeLuu(form.birth_datetime_local, form.timezone) });
 }
 
+function statusLabel(status) {
+  if (status === "matched") return "Khớp";
+  if (status === "mismatch") return "Lệch";
+  if (status === "unknown") return "Chưa rõ";
+  return status || "Chưa rõ";
+}
+
 async function runCalendarConvert() {
   localError.value = "";
+  if (!calendarForm.datetime_local || !String(calendarForm.datetime_local).trim()) {
+    localError.value = "Vui lòng chọn ngày giờ cần chuyển đổi.";
+    return;
+  }
   try {
     calendarResult.value = await convertCalendar({ ...calendarForm });
   } catch (_error) {
@@ -104,6 +115,10 @@ async function runCalendarConvert() {
 
 async function runCompareBasic() {
   localError.value = "";
+  if (!form.birth_datetime_local || !String(form.birth_datetime_local).trim()) {
+    localError.value = "Vui lòng chọn ngày giờ sinh trước khi chạy so sánh cơ bản.";
+    return;
+  }
   try {
     compareResult.value = await compareBasic({
       birth_datetime_local: form.birth_datetime_local,
@@ -144,7 +159,7 @@ async function runCompareBasic() {
     <form class="profile-form" @submit.prevent="submit">
       <label v-if="!isAuthenticated">
         <span>Tên hiển thị</span>
-        <input v-model="form.profile_label" type="text" placeholder="Ví dụ: Lại Minh Thắng" />
+        <input v-model="form.profile_label" type="text" placeholder="Ví dụ: Nguyễn Minh An" />
       </label>
       <!-- Ngày sinh: đã đăng nhập → tự lấy từ hồ sơ (thanh trên), không nhập lại. -->
       <label v-if="!isAuthenticated">
@@ -232,7 +247,7 @@ async function runCompareBasic() {
         <p><strong>Mức khớp:</strong> {{ Math.round(compareResult.confidence * 100) }}%</p>
         <ul>
           <li v-for="row in compareResult.checks" :key="row.id">
-            [{{ row.status }}] {{ row.label }} - {{ row.detail }}
+            [{{ statusLabel(row.status) }}] {{ row.label }} - {{ row.detail }}
           </li>
         </ul>
         <textarea :value="compareResult.report_markdown" rows="7" readonly />

@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""Regression tests for QA Ca 303: 2 P0 (manifest auth + founder placeholder) + 2 P1 HTTP 500 + P2 copy."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+
+_ROOT = Path(__file__).resolve().parents[1]
+_CLIENT = TestClient(app)
+
+
+def test_get_manifest_requires_owner() -> None:
+    r = _CLIENT.get("/api/yi-hermes/context/manifest")
+    assert r.status_code in (401, 403), r.status_code
+
+
+def test_calendar_convert_empty_returns_422_not_500() -> None:
+    r = _CLIENT.post(
+        "/api/calendar-convert",
+        json={"datetime_local": "", "source_calendar": "solar", "timezone": "Asia/Ho_Chi_Minh"},
+    )
+    assert r.status_code == 422, (r.status_code, r.text)
+
+
+def test_calendar_convert_invalid_format_returns_422() -> None:
+    r = _CLIENT.post(
+        "/api/calendar-convert",
+        json={"datetime_local": "not-a-date", "source_calendar": "solar", "timezone": "Asia/Ho_Chi_Minh"},
+    )
+    assert r.status_code == 422, (r.status_code, r.text)
+
+
+def test_compare_basic_empty_returns_422_not_500() -> None:
+    r = _CLIENT.post(
+        "/api/compare-basic",
+        json={"birth_datetime_local": "", "timezone": "Asia/Ho_Chi_Minh", "location_ref": "HN"},
+    )
+    assert r.status_code == 422, (r.status_code, r.text)
+
+
+def test_ha_lac_accepts_nu_without_500() -> None:
+    payload = {
+        "birth_datetime_local": "1990-05-15T08:30",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "nu",
+    }
+    r1 = _CLIENT.post("/api/ha-lac/luan-giai", json=payload)
+    assert r1.status_code == 200, (r1.status_code, r1.text)
+    r2 = _CLIENT.post("/api/dong-y/ha-lac-tat-ach", json={**payload, "year": 2026})
+    assert r2.status_code == 200, (r2.status_code, r2.text)
+
+
+def test_ha_lac_invalid_gender_returns_422() -> None:
+    payload = {
+        "birth_datetime_local": "1990-05-15T08:30",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "gender": "unknown",
+    }
+    r1 = _CLIENT.post("/api/ha-lac/luan-giai", json=payload)
+    assert r1.status_code == 422, r1.status_code
+    r2 = _CLIENT.post("/api/dong-y/ha-lac-tat-ach", json={**payload, "year": 2026})
+    assert r2.status_code == 422, r2.status_code
+
+
+def test_privacy_and_gieo_duyen_copy_clean() -> None:
+    personal = (_ROOT / "client/webapp/src/components/PersonalResonance.vue").read_text(encoding="utf-8")
+    assert "Lại Minh Thắng" not in personal
+    assert "statusLabel(" in personal
+
+    store = (_ROOT / "client/webapp/src/stores/tuviPersonStore.js").read_text(encoding="utf-8")
+    assert "anh (Founder)" not in store
+
+    gd = (_ROOT / "client/webapp/src/content/gieo-duyen.md").read_text(encoding="utf-8")
+    assert "paradigm" not in gd.lower()
+    assert "YI-Chronos" not in gd

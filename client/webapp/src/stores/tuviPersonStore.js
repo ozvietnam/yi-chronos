@@ -22,7 +22,7 @@ export const tuviPersonKey = computed(() => {
 
 export const tuviPersonName = computed(() => {
   const p = tuviPerson.value;
-  if (!p) return "anh (Founder)";
+  if (!p) return "Người đang xem";
   return personLabel(p);           // coi 'self'/'_founder'/rỗng như chưa có tên → nhãn quan hệ
 });
 
