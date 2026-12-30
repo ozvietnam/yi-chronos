@@ -463,4 +463,31 @@ describe("NhanTuongPanel", () => {
     expect(optManual).not.toBeNull();
     expect(optManual.hasAttribute("open")).toBe(false);
   });
+
+  it("hiển thị Khai Xuân Dưỡng Thần, fallback cam kết bảo mật khi không có biên nhận ảnh, và nút đo giọng 5 giây", async () => {
+    const customReport = {
+      ...MOCK_REPORT,
+      zero_storage_receipt: {
+        ephemeral_mode: "NO_IMAGE_SENT_CLIENT_ONLY",
+        bytes_received: 0,
+        bytes_zeroized: false,
+        storage_persisted: false,
+      },
+      portrait_synthesis: {
+        headline_vi: "Nội lực ổn định",
+        new_year_focus_vi: "Khai Xuân Dưỡng Thần (Băng Giám ch.1): giữ độ định tĩnh của ánh mắt.",
+        four_layers: [],
+        featured_classics: [],
+        seven_day_plan: [],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => customReport })));
+    await mountPanel();
+    expect(host.textContent).toContain("Đo nhịp giọng 5 giây (không lưu ghi âm)");
+
+    host.querySelector("form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await flush();
+    expect(host.textContent).toContain("Khai Xuân Dưỡng Thần (Băng Giám ch.1)");
+    expect(host.querySelector(".nt-receipt").textContent).toContain("Chế độ xử lý tạm thời trên bộ nhớ");
+  });
 });

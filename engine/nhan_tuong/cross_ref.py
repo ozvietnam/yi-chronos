@@ -40,6 +40,7 @@ def _load_nhan_tuong_cards() -> list[dict[str, Any]]:
 def _clean_card_statement_vi(text: str) -> str:
     cleaned = str(text or "")
     for old, new in (
+        ("ở hiện trường t_now", "hiện tại"),
         ("KHÔNG lưu ảnh/vector PII", "không lưu ảnh hay dữ liệu sinh trắc cá nhân"),
         ("không lưu ảnh/vector PII", "không lưu ảnh hay dữ liệu sinh trắc cá nhân"),
         ("vector PII", "dữ liệu sinh trắc cá nhân"),
@@ -70,6 +71,8 @@ def evaluate_strata12_cards(facts: dict[str, Any]) -> list[dict[str, Any]]:
         item["title_vi"] = meta[0] if meta else "Cổ tịch đối chiếu"
         if "active_statement_vi" in item:
             item["active_statement_vi"] = _clean_card_statement_vi(item["active_statement_vi"])
+        if "why_root_vi" in item and item["why_root_vi"]:
+            item["why_root_vi"] = _clean_card_statement_vi(item["why_root_vi"])
         result.append(item)
     return result
 
@@ -304,8 +307,22 @@ def build_portrait_synthesis(
         },
     ]
 
+    if flags["thieu_ngu"]:
+        new_year_focus_vi = (
+            "Khai Xuân Dưỡng Thần (Băng Giám ch.7): đầu năm ưu tiên ngủ đủ giấc để khí sắc hồi sáng trước khi xét việc lớn."
+        )
+    elif flags["than_khi_on_dinh"]:
+        new_year_focus_vi = (
+            "Khai Xuân Dưỡng Thần (Băng Giám ch.1): giữ độ định tĩnh của ánh mắt và nhịp thở đều để chuyển nội lực thành uy tín bền."
+        )
+    else:
+        new_year_focus_vi = (
+            "Khai Xuân Dưỡng Thần (Băng Giám ch.1 & ch.7): đầu năm giữ lưng thẳng, giọng rõ chữ và chọn một thói quen tốt làm đều 7 ngày."
+        )
+
     return {
         "headline_vi": headline,
+        "new_year_focus_vi": new_year_focus_vi,
         "four_layers": [
             {"layer": "Tâm", "subtitle_vi": "Nếp sống & kỷ luật", "summary_vi": tam_txt},
             {"layer": "Thần", "subtitle_vi": "Ánh mắt & độ định tĩnh", "summary_vi": than_txt},
