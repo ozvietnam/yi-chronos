@@ -1,0 +1,91 @@
+{
+  "total_charts": 518400,
+  "duyen": {
+    "dao_hoa_tinh_unreachable": [
+      "dao_hoa"
+    ],
+    "dao_hoa_tinh_reachable": [
+      "dai_hao_nien",
+      "ham_tri",
+      "hong_loan",
+      "thien_hy",
+      "thien_rieu"
+    ],
+    "rates": {
+      "ban_doi_manh": {
+        "count": 172800,
+        "pct": 33.3333
+      },
+      "co_than_qua_tu": {
+        "count": 172800,
+        "pct": 33.3333
+      },
+      "dao_hoa_ge_1": {
+        "count": 272400,
+        "pct": 52.5463
+      },
+      "hoa_ky_phu_the": {
+        "count": 44064,
+        "pct": 8.5
+      },
+      "phu_the_vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "xu_huong_muon_ken_chon": {
+        "count": 307368,
+        "pct": 59.2917
+      },
+      "xu_huong_thuan_de_co_duyen": {
+        "count": 211032,
+        "pct": 40.7083
+      }
+    },
+    "dao_hoa_count_dist": {
+      "0": 246000,
+      "1": 151200,
+      "2": 86400,
+      "3": 31200,
+      "4": 3600
+    },
+    "dao_hoa_van_hits_per_12y_across_12_menh": {
+      "4": 12
+    }
+  },
+  "thai_do_so_phan": {
+    "total_weight_note": "Tổng trọng số tính theo từng sao (14 chính tinh × trọng số cung chứa sao); 12 cung chức năng không gồm khóa 'than'.",
+    "axes_mean": {
+      "dinh_bien": 0.1428,
+      "thu_tac": 0.1403,
+      "noi_ngoai": 0.2848
+    },
+    "axes_positive_pct": {
+      "dinh_bien": 98.6111,
+      "thu_tac": 91.6667,
+      "noi_ngoai": 100.0
+    },
+    "dominant_poles": {
+      "dinh_bien:+": {
+        "count": 49824,
+        "pct": 9.6111
+      },
+      "noi_ngoai:+": {
+        "count": 468576,
+        "pct": 90.3889
+      }
+    }
+  },
+  "luat_van_and_loi_han": {
+    "luat_van_han_total": 54,
+    "luat_van_han_nang_dist": {
+      "": 52,
+      "tang": 2
+    },
+    "ham_so_han_total": 122,
+    "ham_so_han_nang_dist": {
+      "": 77,
+      "benh_nang": 44,
+      "loi_che": 1
+    }
+  }
+}
