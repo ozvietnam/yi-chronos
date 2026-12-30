@@ -202,6 +202,10 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     md = rm.json()
     assert len(md["tiet_khi_24"]) == 24
     assert md["active_tiet_khi"]["term_vi"]
+    # Khóa sạch thuật ngữ máy và mã A/L/W trên toàn bộ payload /meta
+    meta_blob = json.dumps(md, ensure_ascii=False)
+    for bad in ("A/L/W", "FACS trung tính", "t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN", "ORD-", "sha256="):
+        assert bad not in meta_blob, f"/api/nhan-tuong/meta còn lọt {bad!r}"
 
     # scope=core mặc định vẫn trả đúng 19 chuyên khảo
     rc = client.get("/api/nhan-tuong/sach-12-tang?limit=40")
