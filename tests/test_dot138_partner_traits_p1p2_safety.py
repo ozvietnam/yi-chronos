@@ -7,10 +7,12 @@ import re
 from engine.tu_vi.phu_the_partner_traits import ALL_REGISTRIES
 
 FORBIDDEN_P0_P1 = re.compile(
-    r"tự sát|tự tử|chết ở xứ người|QUẢ PHỤ|TỰ KỶ|PHẠM PHÁP HÌNH SỰ|tàn tật rời xa quê hương|"
-    r"VỢ HIẾP ĐÁP CHỒNG|VÌ VỢ PHÁ GIA|BẠO LIỆT|BẠO NGƯỢC|NẠN TAI BỆNH TẬT|hình khắc / sinh ly|"
-    r"KHÔNG sống đến bạc đầu|GIỮA CHỪNG ĐỨT ĐOẠN|ĐỘT NHIÊN BỆNH|SUY SỤP NHANH|có thể phẫu thuật|"
-    r"MẠNG TÁI HÔN|KEO KIỆT, BỦN XỈN|dễ TÁI HÔN|không chế chồng",
+    r"tự sát|tự tử|chết ở xứ người|QUẢ PHỤ|TỰ KỶ|PHẠM PHÁP HÌNH SỰ|tàn tật|"
+    r"VỢ HIẾP ĐÁP CHỒNG|VÌ VỢ PHÁ GIA|VỢ ĐOẠT QUYỀN CHỒNG|BẠO LIỆT|BẠO NGƯỢC|"
+    r"NẠN TAI BỆNH TẬT|sinh ly|bạc đầu|GIỮA CHỪNG ĐỨT ĐOẠN|ĐỘT NHIÊN BỆNH|"
+    r"SUY SỤP NHANH|có thể phẫu thuật|TÁI HÔN|2 LẦN KẾT HÔN|"
+    r"DỄ YÊU NGƯỜI ĐÃ CÓ GIA ĐÌNH|THAY LÒNG ĐỔI DẠ|PHÁ TÀI|LẠC THÚ KHUÊ PHÒNG|"
+    r"KEO KIỆT, BỦN XỈN|không chế chồng|\*Trung Châu",
     re.I,
 )
 
