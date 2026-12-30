@@ -56,15 +56,15 @@ const rows = computed(() => [
   <figure class="fl-wrap">
     <svg
       class="fl-svg"
-      viewBox="0 0 590 156"
+      viewBox="0 0 606 156"
       role="img"
       aria-label="Sơ đồ tỷ trọng ưu tiên 4 tầng Hình nhỏ hơn Khí nhỏ hơn Thần nhỏ hơn Tâm"
     >
       <g v-for="(r, idx) in rows" :key="r.key" :transform="`translate(0, ${10 + idx * 36})`">
         <text x="6" y="18" class="fl-label">{{ r.label }}</text>
-        <rect x="172" y="6" width="244" height="16" rx="8" class="fl-track" />
+        <rect x="188" y="6" width="244" height="16" rx="8" class="fl-track" />
         <rect
-          x="172"
+          x="188"
           y="6"
           :width="r.width"
           height="16"
@@ -72,7 +72,7 @@ const rows = computed(() => [
           :fill="r.color"
           :opacity="r.muted ? 0.36 : 0.88"
         />
-        <text x="424" y="18" class="fl-status" :class="{ 'is-muted': r.muted }">
+        <text x="440" y="18" class="fl-status" :class="{ 'is-muted': r.muted }">
           {{ r.status }}
         </text>
       </g>
@@ -85,7 +85,7 @@ const rows = computed(() => [
 
 <style scoped>
 .fl-wrap {
-  margin: 0;
+  margin: 12px 0;
   padding: 12px 14px;
   border: 1px solid var(--read-border, rgba(176, 137, 66, 0.35));
   border-radius: 12px;

@@ -32,4 +32,22 @@ describe("FourLayerBalanceSvg", () => {
     app.unmount();
     host.remove();
   });
+
+  it("hiển thị nhánh ổn định calmSteady rõ ràng khi không bị khóa", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(FourLayerBalanceSvg, {
+      selfieBlocked: false,
+      lowLight: false,
+      sleepDeprived: false,
+      calmSteady: true,
+    });
+    app.mount(host);
+    await nextTick();
+    expect(host.textContent).toContain("Định tĩnh rõ rệt");
+    expect(host.textContent).toContain("Biến thiên theo mùa");
+    expect(host.textContent).toContain("Xếp sau Tâm–Thần–Khí");
+    app.unmount();
+    host.remove();
+  });
 });
