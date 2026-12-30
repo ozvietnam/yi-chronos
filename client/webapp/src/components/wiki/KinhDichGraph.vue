@@ -246,7 +246,7 @@ onUnmounted(() => {
     </div>
 
     <p class="kdg-foot">
-      ⓘ Hover node → highlight neighbors. Click node → lock highlight. {{ data.nodes.length }} nodes / {{ relevantEdges().length }} edges visible.
+      ⓘ Rê chuột lên quẻ để làm sáng các quẻ liên quan. Bấm để cố định. Đang hiển thị {{ data.nodes.length }} quẻ / {{ relevantEdges().length }} liên kết.
     </p>
   </div>
 </template>

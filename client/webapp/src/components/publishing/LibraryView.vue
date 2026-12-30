@@ -212,7 +212,7 @@ async function triggerOnboarding(book) {
     `2. Phân tích bố cục sách (số cột, mật độ, văn tự)\n` +
     `3. Quét thử 3 trang với 2 cấu hình để chọn phương án tốt nhất\n` +
     `4. Nhận diện mục lục và tạo kế hoạch dịch\n\n` +
-    `Anh có thể đóng thẻ này; hệ thống sẽ báo khi hoàn tất.`
+    `Bạn có thể đóng thẻ này; hệ thống sẽ báo khi hoàn tất.`
   )) return;
 
   try {

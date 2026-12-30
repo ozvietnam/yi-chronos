@@ -268,8 +268,8 @@ const stats = computed(() => ({
             <input type="datetime-local" step="60" :value="p.birth_datetime_local"
               @input="(e) => updatePerson(p.id, { birth_datetime_local: e.target.value })" />
             <button class="select-btn" :class="{ on: p.id === guestActivePersonId }" @click="setGuestActivePerson(p.id)"
-              :title="p.id === guestActivePersonId ? 'Đang là active person' : 'Đặt làm active person'">
-              {{ p.id === guestActivePersonId ? '★ ACTIVE' : 'Chọn' }}
+              :title="p.id === guestActivePersonId ? 'Đang là hồ sơ đang xem' : 'Đặt làm hồ sơ đang xem'">
+              {{ p.id === guestActivePersonId ? '★ ĐANG CHỌN' : 'Chọn' }}
             </button>
             <button class="del-btn" @click="removePerson(p.id)" title="Xoá">×</button>
             <GioDongHo class="dong-ho" :sinh="p.birth_datetime_local || ''" />
@@ -289,7 +289,7 @@ const stats = computed(() => ({
           <input v-model="newFamilyDraft.wedding_datetime_local" type="datetime-local" step="60" />
         </label>
         <div class="member-select">
-          <span>Chọn thành viên (từ Persons):</span>
+          <span>Chọn thành viên (từ danh sách Người):</span>
           <div class="checkbox-grid">
             <label v-for="p in guestPersons" :key="p.id" class="cb">
               <input type="checkbox"
@@ -321,11 +321,11 @@ const stats = computed(() => ({
 
     <!-- ====================== EVENTS ====================== -->
     <div v-if="activeSection === 'events'" class="section">
-      <h5>Ghi nhận sự kiện đã xảy ra (fact)</h5>
+      <h5>Ghi nhận sự kiện đã xảy ra (thực tế)</h5>
       <p class="pf-note">
-        Sự kiện đã xảy ra dùng để <b>đối chiếu</b> output của các trường phái.
-        Vd: "Năm 2022 tôi chuyển công ty" — sau này khi engine cho rằng năm 2022 anh
-        nên có biến động lớn → match. Càng nhiều fact, càng có dữ liệu validation.
+        Sự kiện đã xảy ra dùng để <b>đối chiếu</b> kết quả của các trường phái.
+        Vd: "Năm 2022 tôi chuyển công ty" — sau này khi máy cho rằng năm 2022 bạn
+        có chuyển dịch lớn → khớp. Càng nhiều sự kiện, càng có dữ liệu xác thực.
       </p>
       <div class="form-block">
         <input v-model="newEventDraft.title" type="text" placeholder="Tiêu đề sự kiện (vd: Chuyển công ty)" />
@@ -341,7 +341,7 @@ const stats = computed(() => ({
         </label>
         <label class="cb-inline">
           <input type="checkbox" v-model="newEventDraft.confirmed_fact" />
-          <span>Là fact đã xác nhận (mặc định)</span>
+          <span>Là sự kiện đã xác nhận (mặc định)</span>
         </label>
         <div class="member-select" v-if="guestPersons.length">
           <span>Người liên quan:</span>
@@ -375,7 +375,7 @@ const stats = computed(() => ({
           <div class="entity-head">
             <strong>{{ e.title }}</strong>
             <span class="badge">{{ outcomeLabel(e.outcome) }}</span>
-            <span v-if="e.confirmed_fact" class="fact-tag">FACT</span>
+            <span v-if="e.confirmed_fact" class="fact-tag">THỰC TẾ</span>
             <button class="del-btn" @click="removeEvent(e.id)">×</button>
           </div>
           <div class="entity-body">

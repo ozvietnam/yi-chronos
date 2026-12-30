@@ -340,9 +340,9 @@ watch(isAuthenticated, loadEntries);
           </select>
         </label>
         <div class="drawer-actions">
-          <button class="btn-save" @click="saveOutcome">💾 Lưu outcome</button>
+          <button class="btn-save" @click="saveOutcome">💾 Lưu kết quả</button>
           <button class="btn-llm" @click="callLLMReadback" :disabled="llmReadbackLoading">
-            {{ llmReadbackLoading ? '⏳ Đang đọc...' : '🤖 LLM đọc lại' }}
+            {{ llmReadbackLoading ? '⏳ Đang đọc...' : '🤖 Tổng hợp đọc lại' }}
           </button>
           <button class="btn-del" @click="deleteEntry(selectedEntry)">🗑 Xóa</button>
         </div>
@@ -350,7 +350,7 @@ watch(isAuthenticated, loadEntries);
         <!-- V5 — LLM readback result -->
         <div v-if="llmReadbackError" class="nky-error">{{ llmReadbackError }}</div>
         <div v-if="llmReadback" class="llm-readback">
-          <h5>📜 LLM phản chiếu việc × paradigm</h5>
+          <h5>📜 Phản chiếu sự việc theo lời quẻ</h5>
           <article v-html="renderMd(llmReadback)"></article>
         </div>
       </div>

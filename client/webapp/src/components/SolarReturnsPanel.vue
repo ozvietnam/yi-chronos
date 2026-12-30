@@ -183,7 +183,7 @@ function toggleExpand(age) {
       </div>
 
       <p v-if="todayAge !== null" class="today-hint">
-        Tuổi hiện tại: <b>{{ todayAge }}</b> · click vào ô tuổi đó để xem chủ đề năm đang sống.
+        Tuổi hiện tại: <b>{{ todayAge }}</b> · bấm vào ô tuổi đó để xem chủ đề năm đang sống.
       </p>
     </template>
 
