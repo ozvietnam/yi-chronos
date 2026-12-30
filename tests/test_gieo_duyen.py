@@ -29,8 +29,14 @@ def test_nap_am_for_year():
     (1984, "nam", "Đoài", "tay"),
     (1984, "nữ", "Cấn", "tay"),
     (1990, "nam", "Khảm", "dong"),
-    (2000, "nam", "Đoài", "tay"),
-    (2000, "nữ", "Cấn", "tay"),
+    (1999, "nam", "Khảm", "dong"),
+    (1999, "nữ", "Cấn", "tay"),
+    (2000, "nam", "Ly", "dong"),
+    (2000, "nữ", "Càn", "tay"),
+    (2009, "nam", "Ly", "dong"),
+    (2009, "nữ", "Càn", "tay"),
+    (2023, "nam", "Tốn", "dong"),
+    (2023, "nữ", "Khôn", "tay"),
 ])
 def test_cung_phi_bat_trach(year, gender, quai, group):
     from engine.bat_tu.gieo_duyen import cung_phi

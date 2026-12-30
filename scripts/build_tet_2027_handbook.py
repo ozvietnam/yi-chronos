@@ -3,10 +3,10 @@
 
 Đọc phần dẫn giải sạch sẵn có từ `data/restored_books/trach-nhat-xong-dat-tet-2027/content.md`
 (làm giàu idempotent, tách riêng `Phụ lục` xuống cuối sách) rồi nối thêm 3 bảng dữ liệu thật
-tính tất định từ engine lịch thiên văn `sxtwl` + bảng cổ thư `PUBLIC-DOMAIN`:
+tính tất định từ engine lịch thiên văn + bảng cổ thư `PUBLIC-DOMAIN`:
 - Phần 3: Lịch Trạch Nhật đầy đủ 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06 -> 2027-03-07`).
 - Phần 4: Bảng tra cứu Xông Đất đầy đủ 60/60 tuổi gia chủ (`1964–2023`).
-- Phần 5: Định hướng đầu xuân 8 Cung Phi Bát Trạch & Cửu Cung Phi Tinh 2027.
+- Phần 5: Định hướng đầu xuân 8 Cung Phi Bát Trạch, bảng tra nhanh năm sinh `1964–2023` & Phi Tinh 2027.
 
 Chạy:
     PYTHONPATH=. .venv/bin/python3 scripts/build_tet_2027_handbook.py
@@ -20,6 +20,7 @@ import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
+from engine.bat_tu.gieo_duyen import cung_phi
 from engine.phong_thuy.bat_trach import BITS_TO_QUAI, du_nien_star
 from engine.phong_thuy.lac_thu_phi_tinh import phi_tinh_chart
 from engine.phong_thuy.tet_xuat_hanh import evaluate_tet_day
@@ -52,7 +53,7 @@ def _build_30_day_table() -> list[str]:
     lines = [
         "## Phần 3 — Lịch Trạch Nhật Đầy Đủ 30 Ngày Tháng Giêng Đinh Mùi 2027",
         "",
-        "Dữ liệu tính tất định trên lịch thiên văn `sxtwl` (giờ Việt Nam `UTC+7`), đối chiếu *Hiệp Kỷ Biện Phương Thư* và *Hạc Thần 60 Hoa Giáp*:",
+        "Dữ liệu tính tất định trên lịch thiên văn chuẩn (múi giờ Việt Nam, UTC+7), đối chiếu *Hiệp Kỷ Biện Phương Thư* và *Hạc Thần 60 Hoa Giáp*:",
         "",
         "| Dương lịch | Âm lịch | Can Chi | Trực | Hoàng/Hắc | Hỷ / Tài Thần | Hạc Thần | Cờ kỵ | Giờ Hoàng Đạo đầu | Điểm |",
         "|---|---|---|---|---|---|---|---|---|---|",
@@ -94,8 +95,8 @@ def _build_60_hoa_giap_xong_dat_table() -> list[str]:
         f"Tỷ lệ nền toàn không gian `60 × 60 = 3.600` cặp: **{_vn_pct(br['no_clash']['pct'])}** "
         f"({_vn_int(br['no_clash']['hit_count'])}/3.600) không Lục Xung, "
         f"**{_vn_pct(br['bands']['uu_tien_cao']['pct'])}** "
-        f"({_vn_int(br['bands']['uu_tien_cao']['hit_count'])}/3.600) đạt ưu tiên cao (điểm `>= 5`). "
-        "Bảng dưới neo đủ 60 năm liên tiếp `1964–2023` (mỗi Can–Chi lặp đúng 60 năm một lần):",
+        f"({_vn_int(br['bands']['uu_tien_cao']['hit_count'])}/3.600) đạt ưu tiên cao (từ 5 điểm trở lên). "
+        "Bảng dưới neo đủ 60 năm liên tiếp 1964–2023 (mỗi Can–Chi lặp đúng 60 năm một lần):",
         "",
         "| Năm mẫu | Tuổi gia chủ | Nạp Âm | Top 5 tuổi khách hợp nhất (không Lục Xung) | Tuổi cần tránh Lục Xung |",
         "|---|---|---|---|---|",
@@ -121,13 +122,22 @@ def _build_60_hoa_giap_xong_dat_table() -> list[str]:
     return lines
 
 
+def _fmt_cung_cell(year: int, gender: str) -> str:
+    cp = cung_phi(year, gender, trung_cung_mode="classical")
+    grp_short = "Đông" if cp["menh_group"] == "dong" else "Tây"
+    return f"{cp['quai']} ({grp_short})"
+
+
 def _build_bat_trach_phi_tinh_table() -> list[str]:
     pt = phi_tinh_chart(2027, 1)
     lines = [
         "## Phần 5 — Định Hướng Đầu Xuân 8 Cung Phi Bát Trạch & Phi Tinh 2027",
         "",
-        f"Năm **Đinh Mùi 2027** (Vận `{pt['van']}`): sao năm trung cung **`{pt['year_center_star']}`**, "
-        f"Thái Tuế **`{pt['thai_tue_palace']}`**, Tuế Phá **`{pt['tue_pha_palace']}`**, Tam Sát **`{pt['tam_sat_palace']}`**.",
+        f"Năm **Đinh Mùi 2027** (Vận {pt['van']}): sao năm trung cung **{pt['year_center_star']}**, "
+        f"Thái Tuế cung **{pt['thai_tue_palace']}**, Tuế Phá cung **{pt['tue_pha_palace']}**, "
+        f"Tam Sát cung **{pt['tam_sat_palace']}**.",
+        "",
+        "### Bảng 1 — 4 Hướng Hợp Theo 8 Cung Phi (Bát Trạch Minh Cảnh)",
         "",
         "| Cung Phi | Nhóm | Sinh Khí | Thiên Y | Diên Niên | Phục Vị |",
         "|---|---|---|---|---|---|",
@@ -144,7 +154,32 @@ def _build_bat_trach_phi_tinh_table() -> list[str]:
             f"| {quai} | {grp} | {by_star.get('Sinh Khí', '—')} | {by_star.get('Thiên Y', '—')} "
             f"| {by_star.get('Diên Niên', '—')} | {by_star.get('Phục Vị', '—')} |"
         )
-    lines.append("")
+    lines.extend([
+        "",
+        "### Bảng 2 — Tra Nhanh Năm Sinh (1964–2023) & Giới Tính → Cung Phi",
+        "",
+        "*Cách tra 2 giây:* tìm năm sinh Can–Chi ở Bảng 2 để biết **Cung Phi** (Nam / Nữ), rồi đối chiếu đúng dòng Cung Phi đó ở **Bảng 1 ngay phía trên** để xem 4 hướng hợp (*Sinh Khí, Thiên Y, Diên Niên, Phục Vị*). "
+        "Người sinh trước tiết Lập Xuân (thường từ 01/01 đến 03–05/02 dương lịch) dùng năm âm lịch liền trước.",
+        "",
+        "| Năm sinh (1964–1983) | Nam | Nữ | Năm sinh (1984–2003) | Nam | Nữ | Năm sinh (2004–2023) | Nam | Nữ |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ])
+    for row in range(20):
+        cells: list[str] = []
+        for col_start in (1964, 1984, 2004):
+            y = col_start + row
+            cc = jiazi_info(year_to_jiazi_index(y))["can_chi"]
+            cells.extend([
+                f"**{y}** {cc}",
+                _fmt_cung_cell(y, "nam"),
+                _fmt_cung_cell(y, "nu"),
+            ])
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend([
+        "",
+        "> *Ghi chú phương pháp:* Công thức Bát Trạch chuẩn cổ điển tính theo đủ 4 chữ số năm Can–Chi (Nam: `11 − s`, Nữ: `s + 4`, quy về 1–9; cung 5 nhập Khôn cho Nam, Cấn cho Nữ), liên tục qua mốc năm 2000.",
+        "",
+    ])
     return lines
 
 
@@ -185,6 +220,13 @@ def _split_base_and_appendix() -> tuple[str, str]:
         txt = txt.replace("`master_note` trên `bullets`", "ghi chú số chủ trên từng ý")
         txt = txt.replace("`cycles_hint`", "gợi ý chu kỳ")
         txt = txt.replace("`system_label_vi`", "nhãn hệ quy chiếu tiếng Việt")
+        txt = txt.replace("`DUNG_SINH_THE`", "Dụng sinh Thể")
+        txt = txt.replace(" (`no_clash`)", "")
+        txt = txt.replace("`uu_tien_cao`, tổng `>= 5`", "tổng từ 5 điểm trở lên")
+        txt = txt.replace("`kha_hoa`, tổng `1..4`", "tổng 1–4 điểm")
+        txt = txt.replace("`<= 0`, không xung", "từ 0 điểm trở xuống, không xung")
+        txt = txt.replace(" (`nen_tranh_xung`)", "")
+        txt = txt.replace("`sxtwl`", "lịch thiên văn chuẩn")
         return txt.strip()
 
     return _polish(base), _polish(appendix)
@@ -278,7 +320,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang đầy đủ 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi + PDF v1.0 A4)"
+        "6/6 (Cẩm nang đầy đủ 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi & tra nhanh 1964–2023 + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

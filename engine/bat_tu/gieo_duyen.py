@@ -197,10 +197,13 @@ def cung_phi(
 ) -> dict:
     """Cung mệnh Bát Trạch từ năm sinh (hoặc ISO ngày sinh theo Lập Xuân) + giới tính.
 
-    Công thức cổ điển (Lạc thư), có nhánh thế kỷ:
-      - Nam: TK20 `11 - s` · TK21 `9 - s`  → cung 5 = Khôn(2) (55.56% Tây / 44.44% Đông)
-      - Nữ:  TK20 `s + 4`  · TK21 `s + 6`  → cung 5 = Cấn(8)
-    với `s` = digit-root của năm Can-Chi hiệu lực.
+    Công thức cổ điển (Lạc thư), thống nhất mọi thế kỷ theo tổng 4 chữ số năm:
+      - Nam: `11 - s`  → cung 5 = Khôn(2) (55.56% Tây / 44.44% Đông)
+      - Nữ:  `s + 4`   → cung 5 = Cấn(8)
+    với `s` = digit-root của đủ 4 chữ số năm Can-Chi hiệu lực (`year`).
+    (Tương đương toán học theo mod 9 với công thức rút gọn 2 chữ số cuối `r`:
+    TK20 Nam `10 - r` / Nữ `r + 5`; TK21 Nam `9 - r` / Nữ `r + 6`;
+    bản cũ nhầm `s` 4 chữ số với `r` 2 chữ số cuối nên lệch -2 từ năm 2000 trở đi.)
 
     Khi `trung_cung_mode="balanced"`, cung 5 (Trung Cung) chia đối xứng theo cực tính
     Can năm (năm Dương → Đông: Nam Chấn 3 / Nữ Ly 9; năm Âm → Tây: Nam Khôn 2 / Nữ Cấn 8),
@@ -209,10 +212,7 @@ def cung_phi(
     year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
     s = _digit_root(year)
     is_female = str(gender).strip().lower() in {"nữ", "nu", "female", "f"}
-    if year >= 2000:
-        raw_cung = (s + 6) if is_female else (9 - s)
-    else:
-        raw_cung = (s + 4) if is_female else (11 - s)
+    raw_cung = (s + 4) if is_female else (11 - s)
     raw_cung = _wrap_1_9(raw_cung)
     cung = raw_cung
     is_trung_cung = raw_cung == 5
