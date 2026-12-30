@@ -781,12 +781,11 @@ class VanHanSyncRequest(BaseModel):
 @router.post("/tu-vi/van-han")
 def sync_tu_vi_van_han(req: VanHanSyncRequest,
                        x_api_key: Optional[str] = Header(None, alias="X-API-Key")) -> dict:
-    """Vận hạn GROUNDED 1 tầng cho AppChat — mirror POST /api/tu-vi/van-han (web).
+    """Vận hạn 1 tầng có nguồn đối chiếu (đồng bộ với POST /api/tu-vi/van-han trên web).
 
-    Trả block tất định (Thể-Dụng + Tứ Hóa rọi cung + sao founder_verified, quote-or-
-    silence) + narrative LLM biên-tập-từ-nguồn khi want_llm=True (per-user 30/h như
-    web). Đọc đồng dạng, KHÔNG predict. Phục vụ lá số AppChat + nhắc Lưu Niên
-    (prvchat#46 C2: 'cung nào được kích hoạt kỳ này')."""
+    Trả phần tính toán cố định (Thể–Dụng, Tứ Hóa rọi cung, sao đã đối chiếu sách gốc) kèm lời diễn giải
+    biên tập từ nguồn khi người dùng yêu cầu; đọc đồng dạng tham khảo, không phán định số phận.
+    """
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.hermes_service import _person_of
