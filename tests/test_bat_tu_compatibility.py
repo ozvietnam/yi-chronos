@@ -105,6 +105,8 @@ def test_overall_score_and_label(founder_state, partner_state):
     assert isinstance(o["score"], int)
     assert o["label"] in {"rất thuận", "thuận", "trung bình", "thử thách"}
     assert o["narrative"]
+    assert "20.000 cặp nam–nữ" in o["base_rate_note"]
+    assert "26,2% rất thuận" in o["base_rate_note"]
 
 
 def test_invalid_chart_rejected():

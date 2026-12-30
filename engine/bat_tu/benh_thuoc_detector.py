@@ -236,10 +236,10 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
 
     if benh_count == 0:
         grade = "khó_đoán"  # vô bệnh vô thuốc — TTT chương 18: hoạ phúc khó đoán
-        grade_text = "Vô bệnh vô thuốc — hoạ phúc khó đoán (TTT chương 18)"
+        grade_text = "Vô bệnh vô thuốc — hoạ phúc khó đoán (Trích Thiên Tủy ch.18)"
     elif co_thuoc == benh_count:
         grade = "quý"
-        grade_text = "Hữu bệnh + đủ thuốc = QUÝ (đúng paradigm TTT chương 18)"
+        grade_text = "Hữu bệnh + đủ thuốc = QUÝ (theo nguyên tắc Trích Thiên Tủy ch.18)"
     elif co_thuoc > vo_thuoc:
         grade = "trung_bình"
         grade_text = f"Có {co_thuoc}/{benh_count} bệnh đã có thuốc, còn {vo_thuoc} cần vận bù"

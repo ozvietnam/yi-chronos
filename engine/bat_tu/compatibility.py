@@ -450,6 +450,12 @@ def analyze_compatibility(chart_a: dict, chart_b: dict,
             "score": score,
             "label": verdict_label,
             "narrative": verdict_narr,
+            "base_rate_note": (
+                "Ngữ cảnh tỷ lệ nền (đo 20.000 cặp nam–nữ ngẫu nhiên 1950–2009, 2 seed độc lập): "
+                "26,2% rất thuận · 29,5% thuận · 36,6% trung bình · 7,8% thử thách "
+                "(điểm từ -6 đến +11, trung bình +1,93). "
+                "Vì hơn một nửa cặp ngẫu nhiên đạt 'thuận'/'rất thuận', nhãn tích cực không phải dấu hiệu 'hợp hiếm'."
+            ),
         },
         "closing": (
             "2 lá số là 2 cấu trúc khí gặp nhau. Tương tác là dòng chảy động, "
