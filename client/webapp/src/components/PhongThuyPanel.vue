@@ -92,6 +92,13 @@ const compassAngleStyle = computed(() => ({
   transform: `rotate(${Number(form.value.facing_deg) || 0}deg)`,
 }));
 
+const stripMdStars = (text) => String(text || "").replace(/\*/g, "");
+
+const cungLabelVi = (num) => {
+  const names = { 1: "Khảm (Bắc)", 2: "Khôn (Tây Nam)", 3: "Chấn (Đông)", 4: "Tốn (Đông Nam)", 5: "Trung cung", 6: "Càn (Tây Bắc)", 7: "Đoài (Tây)", 8: "Cấn (Đông Bắc)", 9: "Ly (Nam)" };
+  return names[num] ? `Cung ${num} — ${names[num]}` : `Cung ${num}`;
+};
+
 const fmtNum = (val, digits = 1) =>
   Number(val ?? 0).toFixed(digits).replace(".", ",");
 
@@ -556,7 +563,7 @@ async function runXongDat() {
         </button>
       </div>
       <p class="pt-muted pt-tet-km-note">
-        Đối chiếu hai phái Kỳ Môn dịp Tết Đinh Mùi 2027 (Sách Bổ và Đặt Nhuận): Mùng 1–7 đồng thuận 100%; từ Mùng 8–10 phân kỳ cục 26,67% / hướng 23,33%.
+        Đối chiếu hai phái Kỳ Môn dịp Tết Đinh Mùi 2027 (Sách Bổ và Đặt Nhuận): Mùng 1–7 đồng thuận 100%; tính chung cả 10 ngày đầu Tết phân kỳ cục 26,67% (32/120) / hướng 23,33% (28/120), tập trung vào Mùng 8–10.
       </p>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
@@ -661,13 +668,13 @@ async function runXongDat() {
             <h3>Phi Tinh năm {{ tetPhongViResult.survey_year }} (Vận {{ tetPhongViResult.phi_tinh.van }})</h3>
             <ul>
               <li>Trung cung năm: sao <strong>{{ tetPhongViResult.phi_tinh.year_center_star }}</strong></li>
-              <li>Thái Tuế: <strong>{{ tetPhongViResult.phi_tinh.thai_tue_palace }}</strong></li>
-              <li>Tuế Phá: <strong>{{ tetPhongViResult.phi_tinh.tue_pha_palace }}</strong></li>
-              <li>Tam Sát: <strong>{{ tetPhongViResult.phi_tinh.tam_sat_palace }}</strong></li>
+              <li>Thái Tuế: <strong>{{ cungLabelVi(tetPhongViResult.phi_tinh.thai_tue_palace) }}</strong></li>
+              <li>Tuế Phá: <strong>{{ cungLabelVi(tetPhongViResult.phi_tinh.tue_pha_palace) }}</strong></li>
+              <li>Tam Sát: <strong>{{ cungLabelVi(tetPhongViResult.phi_tinh.tam_sat_palace) }}</strong></li>
             </ul>
           </article>
         </div>
-        <p class="pt-muted">{{ tetPhongViResult.epistemic_note }}</p>
+        <p class="pt-muted">{{ stripMdStars(tetPhongViResult.epistemic_note) }}</p>
       </div>
 
       <div v-if="tetQueResult" class="pt-results pt-tet-que">
@@ -691,7 +698,7 @@ async function runXongDat() {
             <p class="pt-muted">Biến quái: {{ tetQueResult.bien_summary_vi }}</p>
           </article>
         </div>
-        <p class="pt-muted">{{ tetQueResult.adr0002_note_vi }}</p>
+        <p class="pt-muted">{{ stripMdStars(tetQueResult.adr0002_note_vi) }}</p>
       </div>
     </div>
 

@@ -262,7 +262,8 @@ it("tải phương vị đầu năm 2027 & gieo quẻ đầu xuân Mai Hoa, xóa
   const tabs = [...host.querySelectorAll("button.pt-tab")];
   tabs.find((b) => b.textContent.includes("Tết 2027")).click();
   await flush();
-  expect(host.querySelector(".pt-tet-km-note")?.textContent).toContain("Mùng 1–7 đồng thuận 100%");
+  expect(host.querySelector(".pt-tet-km-note")?.textContent).toContain("32/120");
+  expect(host.querySelector(".pt-tet-km-note")?.textContent).toContain("tập trung vào Mùng 8–10");
 
   vi.stubGlobal("fetch", vi.fn(async (url) => {
     if (String(url).includes("/api/phong-thuy/tet-phuong-vi-2027")) {
