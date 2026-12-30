@@ -326,6 +326,42 @@ class _SelectiveGZip:
         await gzip_app(scope, receive, send_compressed)
 
 
+class _SecurityHeaders:
+    """Gắn các header bảo mật trình duyệt cơ bản cho mọi phản hồi HTTP."""
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        req_headers = {k.lower(): v for k, v in (scope.get("headers") or ())}
+        xfp_raw = req_headers.get(b"x-forwarded-proto", b"").decode("latin-1")
+        xfp_first = xfp_raw.split(",")[0].strip().lower()
+        is_https = scope.get("scheme") == "https" or xfp_first == "https"
+
+        async def send_with_headers(message) -> None:
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers") or ())
+                existing = {k.lower() for k, _ in headers}
+                defaults = [
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"x-frame-options", b"SAMEORIGIN"),
+                    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+                ]
+                if is_https:
+                    defaults.append((b"strict-transport-security", b"max-age=31536000; includeSubDomains"))
+                for k, v in defaults:
+                    if k not in existing:
+                        headers.append((k, v))
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+app.add_middleware(_SecurityHeaders)
 app.add_middleware(_SelectiveGZip, minimum_size=1024, compresslevel=6)
 
 # Multi-user auth (tính năng tích hợp của YI):
@@ -1346,21 +1382,27 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
     tz_offset_hours = local_dt.utcoffset().total_seconds() / 3600 if local_dt.utcoffset() else 7.0
 
     if request.source_calendar == "solar":
-        lunar = solar_to_lunar(local_dt.day, local_dt.month, local_dt.year, tz_offset_hours)
-        converted = datetime(
-            lunar.year,
-            lunar.month,
-            lunar.day,
-            local_dt.hour,
-            local_dt.minute,
-            local_dt.second,
-            tzinfo=zone,
+        if not (1850 <= local_dt.year <= 2149):
+            raise HTTPException(
+                status_code=422,
+                detail="Ngày dương lịch phải nằm trong khoảng năm 1850–2149.",
+            )
+        try:
+            lunar = solar_to_lunar(local_dt.day, local_dt.month, local_dt.year, tz_offset_hours)
+        except (ValueError, OverflowError, KeyError) as exc:
+            raise HTTPException(status_code=422, detail="Ngày dương lịch không hợp lệ.") from exc
+        if not (1 <= lunar.day <= 30 and 1 <= lunar.month <= 12):
+            raise HTTPException(status_code=422, detail="Ngày dương lịch ngoài biên quy đổi.")
+        tz_suffix = local_dt.replace(microsecond=0).isoformat()[19:]
+        converted_iso = (
+            f"{lunar.year:04d}-{lunar.month:02d}-{lunar.day:02d}"
+            f"T{local_dt.hour:02d}:{local_dt.minute:02d}:{local_dt.second:02d}{tz_suffix}"
         )
         res_payload: dict[str, object] = {
             "source_calendar": "solar",
             "target_calendar": "lunar",
             "source_datetime_local": local_dt.replace(microsecond=0).isoformat(),
-            "converted_datetime_local": converted.replace(microsecond=0).isoformat(),
+            "converted_datetime_local": converted_iso,
             "is_leap_month": lunar.is_leap,
             "timezone": request.timezone,
             "ziwei_school": ZIWEI_SCHOOL,
@@ -1369,8 +1411,11 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
         if local_dt.hour >= 23:
             from datetime import timedelta as _td
 
-            nxt = local_dt.date() + _td(days=1)
-            lunar_zi = solar_to_lunar(nxt.day, nxt.month, nxt.year, tz_offset_hours)
+            try:
+                nxt = local_dt.date() + _td(days=1)
+                lunar_zi = solar_to_lunar(nxt.day, nxt.month, nxt.year, tz_offset_hours)
+            except (ValueError, OverflowError, KeyError) as exc:
+                raise HTTPException(status_code=422, detail="Ngày dương lịch ngoài biên quy đổi.") from exc
             civil_s = f"{lunar.day:02d}/{lunar.month:02d}{' nhuận' if lunar.is_leap else ''}/{lunar.year}"
             zi_s = f"{lunar_zi.day:02d}/{lunar_zi.month:02d}{' nhuận' if lunar_zi.is_leap else ''}/{lunar_zi.year}"
             res_payload["early_zi_lunar_date"] = zi_s
@@ -2834,14 +2879,15 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
     from engine.ha_lac import cast_ha_lac
     from engine.ha_lac.luan_giai_sau import render_full_luan_giai
 
+    tz_norm = _normalize_timezone(request.timezone)
     try:
         cast_result = cast_ha_lac(
             birth_datetime_local=request.birth_datetime_local,
-            timezone=request.timezone,
+            timezone=tz_norm,
             gender=request.gender,
         )
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except (ValueError, OverflowError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     luan = render_full_luan_giai(cast_result)
     return {
         "algorithm_version": ALGORITHM_VERSION,
