@@ -758,4 +758,40 @@ describe("NhanTuongPanel", () => {
     await flush();
     expect(drawer.textContent).toContain("Chưa tải được danh mục 36 chuyên khảo cổ tịch lúc này.");
   });
+
+  it("tích hợp 4 chu kỳ động Khí Sắc, câu đố 4 hiểu lầm và nút tải lịch 7 ngày (.ics)", async () => {
+    const mockWithPlan = {
+      ...MOCK_REPORT,
+      portrait_synthesis: {
+        ...MOCK_REPORT.portrait_synthesis,
+        headline_vi: "Bản đọc đủ tích hợp",
+        seven_day_plan: [
+          { slot: "Sáng", action_vi: "Ngồi thẳng lưng 3 phút." },
+          { slot: "Trong ngày", action_vi: "Nói rõ chữ, chậm vừa." },
+          { slot: "Tối", action_vi: "Ngủ đủ 7–8 giờ." },
+        ],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => mockWithPlan })));
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+
+    // Nút tải lịch 7 ngày (.ics)
+    const icsBtn = host.querySelector(".nt-download-ics-btn");
+    expect(icsBtn).not.toBeNull();
+    expect(icsBtn.textContent).toContain(".ics");
+
+    // 4 chu kỳ động Băng Giám ch.7 nằm gọn trong ngăn tiết khí
+    const tkDrawer = host.querySelector(".nt-tiet-khi-drawer");
+    expect(tkDrawer.textContent).toContain("Bốn chu kỳ động của Khí Sắc");
+    expect(tkDrawer.textContent).toContain("早透、晝滿、晚停、暮靜");
+
+    // Ngăn câu đố 4 hiểu lầm mặc định đóng, đủ 4 câu
+    const quizDrawer = host.querySelector(".nt-quiz-drawer");
+    expect(quizDrawer).not.toBeNull();
+    expect(quizDrawer.open).toBe(false);
+    expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(4);
+  });
 });

@@ -3,7 +3,7 @@ import { buildSevenDayPlanIcs } from "./nhanTuongCalendar.js";
 
 const SAMPLE_PLAN = [
   { slot: "Sáng", action_vi: "Ngồi thẳng lưng, thở sâu 3 phút; mở vai." },
-  { slot: "Trong ngày", action_vi: "Nói chậm, rõ chữ\nHạ vai khi căng." },
+  { slot: "Trong ngày", action_vi: "Nói chậm, rõ chữ\r\nHạ vai khi căng.\rThở đều." },
   { slot: "Tối", action_vi: "Ngủ đủ 7–8 giờ, rời màn hình sớm." },
 ];
 
@@ -18,7 +18,7 @@ describe("buildSevenDayPlanIcs — tạo lịch nhắc 7 ngày RFC 5545 thuần 
     // Bắt đầu từ ngày kế tiếp (31/12/2026), thoát dấu phẩy, chấm phẩy và xuống dòng
     expect(ics).toContain("DTSTART:20261231T073000\r\n");
     expect(ics).toContain("thở sâu 3 phút\\; mở vai.");
-    expect(ics).toContain("Nói chậm\\, rõ chữ\\nHạ vai khi căng.");
+    expect(ics).toContain("Nói chậm\\, rõ chữ\\nHạ vai khi căng.\\nThở đều.");
     expect(ics).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
   });
 
@@ -27,5 +27,7 @@ describe("buildSevenDayPlanIcs — tạo lịch nhắc 7 ngày RFC 5545 thuần 
     expect(buildSevenDayPlanIcs(null)).toBe("");
     expect(buildSevenDayPlanIcs([{ slot: "Sáng", action_vi: "   " }])).toBe("");
     expect(buildSevenDayPlanIcs(SAMPLE_PLAN, new Date("invalid"))).toBe("");
+    expect(buildSevenDayPlanIcs(SAMPLE_PLAN, "2026-12-30")).toBe("");
+    expect(buildSevenDayPlanIcs(SAMPLE_PLAN, null)).toBe("");
   });
 });
