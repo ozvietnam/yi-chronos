@@ -197,6 +197,7 @@ GET /api/ky-mon/wiki
 GET /api/library/restored-books/list
 GET /api/library/restored-books/search
 GET /api/library/restored-books/{book_id}/content
+GET /api/library/restored-books/{book_id}/export-pdf
 POST /api/lien-hoa/cast
 GET /api/life-timeline
 POST /api/luc-hao/cast
@@ -216,7 +217,9 @@ POST /api/phong-thuy/duong-trach
 GET /api/phong-thuy/la-ban
 GET /api/phong-thuy/paradigm
 GET /api/phong-thuy/phi-tinh
+GET /api/phong-thuy/tet-xuat-hanh
 GET /api/phong-thuy/trach-nhat
+GET /api/phong-thuy/xong-dat
 GET /api/planet-positions
 GET /api/progressed-chart
 GET /api/progressed-moon-timeline

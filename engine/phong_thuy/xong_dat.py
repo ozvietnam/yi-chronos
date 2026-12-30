@@ -144,9 +144,13 @@ def recommend_xong_dat_for_host(
     ]
     clean = [c for c in candidates if not c["has_clash"]]
     clean.sort(key=lambda c: (-c["total_score"], -c["score_host"], -c["score_year"], c["guest_year"]))
+    br = audit_xong_dat_base_rates(target_year)
+    nc_pct = f"{br['no_clash']['pct']:.2f}".replace(".", ",")
+    hi_pct = f"{br['bands']['uu_tien_cao']['pct']:.2f}".replace(".", ",")
+    target_cc = jiazi_info(year_to_jiazi_index(target_year))["can_chi"]
     return {
         "target_year": target_year,
-        "target_can_chi": jiazi_info(year_to_jiazi_index(target_year))["can_chi"],
+        "target_can_chi": target_cc,
         "host_year": host_year,
         "host": jiazi_info(year_to_jiazi_index(host_year)),
         "total_evaluated": len(candidates),
@@ -156,7 +160,8 @@ def recommend_xong_dat_for_host(
         "disclaimer_vi": (
             "Gợi ý theo quy ước văn hóa dân gian & Hiệp Kỷ (TIER_C) để tham khảo chọn người vui vẻ, "
             "hòa hợp đầu năm — KHÔNG phải phán định tốt/xấu tuyệt đối. "
-            "Tỷ lệ nền 3.600 cặp (60×60): 84,03% không Lục Xung, 15,22% đạt ưu tiên cao."
+            f"Tỷ lệ nền 3.600 cặp (60×60) năm {target_cc} {target_year}: "
+            f"{nc_pct}% không Lục Xung, {hi_pct}% đạt ưu tiên cao."
         ),
         "license_scope": "PUBLIC-DOMAIN",
     }

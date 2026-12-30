@@ -24,14 +24,16 @@ def test_tet_xuat_hanh_endpoint_and_hac_than_overlap() -> None:
     assert r_sky.status_code == 200
     assert r_sky.json()["directions"]["hac_than_overlap_note_vi"] is None
 
-    r_bad_purpose = _client.get("/api/phong-thuy/tet-xuat-hanh", params={"target_date": "2027-02-06", "purpose": "invalid"})
-    assert r_bad_purpose.status_code == 422
+    for bad_params in (
+        {"target_date": "2027-02-06", "purpose": "invalid"},
+        {"target_date": "2027-02-06", "timezone": "Mars/Olympus"},
+        {"target_date": "2027-02-30", "purpose": "xuat_hanh"},
+        {"target_date": "2027-02-06", "birth_year": 1899},
+    ):
+        assert _client.get("/api/phong-thuy/tet-xuat-hanh", params=bad_params).status_code == 422
 
-    r_bad_tz = _client.get("/api/phong-thuy/tet-xuat-hanh", params={"target_date": "2027-02-06", "timezone": "Mars/Olympus"})
-    assert r_bad_tz.status_code == 422
 
-
-def test_xong_dat_endpoint_and_base_rate_3600() -> None:
+def test_xong_dat_endpoint_and_dynamic_base_rate_3600() -> None:
     r = _client.get(
         "/api/phong-thuy/xong-dat",
         params={"host_year": 1984, "target_year": 2027, "top_k": 5, "include_base_rate": True},
@@ -44,9 +46,25 @@ def test_xong_dat_endpoint_and_base_rate_3600() -> None:
     br = body["base_rate_3600"]
     assert br["total_pairs"] == 3600
     assert br["no_clash"]["hit_count"] == 3025
+    assert "15,22%" in body["disclaimer_vi"]
 
-    r_bad = _client.get(
+    # Dynamic disclaimer matches 2026 base rate (not hardcoded 2027's 15,22%)
+    r_2026 = _client.get(
         "/api/phong-thuy/xong-dat",
-        params={"host_year": 1984, "min_guest_year": 2010, "max_guest_year": 1990},
+        params={"host_year": 1984, "target_year": 2026, "top_k": 0, "include_base_rate": True},
     )
-    assert r_bad.status_code == 422
+    assert r_2026.status_code == 200
+    b26 = r_2026.json()
+    assert b26["top_guests"] == []
+    hi26 = f"{b26['base_rate_3600']['bands']['uu_tien_cao']['pct']:.2f}".replace(".", ",")
+    assert f"{hi26}%" in b26["disclaimer_vi"]
+
+    r_no_br = _client.get("/api/phong-thuy/xong-dat", params={"host_year": 1984, "include_base_rate": False})
+    assert r_no_br.status_code == 200
+    assert "base_rate_3600" not in r_no_br.json()
+
+    for bad_params in (
+        {"host_year": 1984, "min_guest_year": 2010, "max_guest_year": 1990},
+        {"host_year": 1984, "top_k": 31},
+    ):
+        assert _client.get("/api/phong-thuy/xong-dat", params=bad_params).status_code == 422
