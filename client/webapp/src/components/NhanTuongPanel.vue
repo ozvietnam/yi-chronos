@@ -14,6 +14,7 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
+import { formatShareableReading } from "../utils/nhanTuongShare.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
 import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
@@ -29,32 +30,6 @@ const tietKhiLoading = ref(false);
 const tietKhiError = ref("");
 const copyStatus = ref("");
 let copyResetTimer = null;
-
-function formatShareableReading(rep, vm = null) {
-  const ps = rep?.portrait_synthesis || {};
-  const lines = ["YI-Chronos · Bản đọc Nhân Tướng 4 tầng (Tư liệu văn hóa tham khảo)"];
-  if (ps.headline_vi) lines.push("", ps.headline_vi);
-  if (Array.isArray(ps.four_layers) && ps.four_layers.length) {
-    lines.push("");
-    for (const item of ps.four_layers) {
-      lines.push(`• ${item.layer} (${item.subtitle_vi}): ${item.summary_vi}`);
-    }
-  }
-  if (vm && (vm.thanhScore > 0 || vm.amScore > 0)) {
-    lines.push("", `Đo nhịp giọng tức thời (không lưu âm): Thanh (lực phát) ${vm.thanhScore}/100 · Âm (độ lắng) ${vm.amScore}/100.`);
-  }
-  if (ps.active_tiet_khi_khi_sac?.summary_vi) {
-    lines.push("", `Nhịp tiết khí hiện hành: ${ps.active_tiet_khi_khi_sac.summary_vi}`);
-  }
-  if (Array.isArray(ps.seven_day_plan) && ps.seven_day_plan.length) {
-    lines.push("", "Lộ trình tự rèn 7 ngày (Tâm chuyển Tướng):");
-    for (const s of ps.seven_day_plan) {
-      lines.push(`- ${s.slot}: ${s.action_vi}`);
-    }
-  }
-  lines.push("", "Lưu ý: Không lưu ảnh hay dữ liệu sinh trắc; không thay thế chẩn đoán y khoa.");
-  return lines.join("\n");
-}
 
 async function copyPortraitSummary() {
   if (!report.value) return;

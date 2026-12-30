@@ -60,7 +60,7 @@ const rows = computed(() =>
           :class="['gf-tab', { 'is-active': activeHand === 'right' }]"
           @click="activeHand = 'right'"
         >
-          Tay Phải (500 người)
+          Tay Phải
         </button>
         <button
           type="button"
@@ -69,7 +69,7 @@ const rows = computed(() =>
           :class="['gf-tab', { 'is-active': activeHand === 'left' }]"
           @click="activeHand = 'left'"
         >
-          Tay Trái (500 người)
+          Tay Trái
         </button>
       </div>
       <div class="gf-legend" aria-hidden="true">
@@ -95,7 +95,7 @@ const rows = computed(() =>
     </ul>
 
     <p class="gf-note">
-      Nguồn: <strong>Galton (1892), Chương VIII — Bảng I</strong> (toàn mẫu: Núi 6,5% · Móc 67,5% · Xoáy 26,0%).
+      Nguồn: <strong>Galton (1892), Chương VIII — Bảng I</strong> (500 người · 5.000 ngón; toàn mẫu: Núi 6,5% · Móc 67,5% · Xoáy 26,0%).
       Tỷ lệ đổi mạnh theo từng ngón (ngón trỏ có Núi 17%, ngón út có Móc 86–90%), nên không lấy một mẫu vân lẻ để gán tính cách hay số phận.
     </p>
   </section>
