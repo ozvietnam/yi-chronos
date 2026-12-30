@@ -678,6 +678,7 @@ function startCountdownCapture() {
 const voiceMeasuring = ref(false);
 const voiceMeterNote = ref("");
 const voiceMeterError = ref("");
+const voiceMetrics = ref(null);
 let voiceAbortController = null;
 
 async function runVoiceMeter5s() {
@@ -685,11 +686,22 @@ async function runVoiceMeter5s() {
   voiceMeasuring.value = true;
   voiceMeterNote.value = "";
   voiceMeterError.value = "";
+  voiceMetrics.value = null;
   voiceAbortController = new AbortController();
   try {
     const res = await measureMicrophone5s({ durationMs: 5000, signal: voiceAbortController.signal });
     if (res?.suggestedCode && res.suggestedCode !== "chua_ro") {
       form.demeanor.thanh_am = res.suggestedCode;
+    }
+    if (res?.suggestedAmDuAm && res.suggestedAmDuAm !== "chua_ro") {
+      form.demeanor.am_du_am = res.suggestedAmDuAm;
+    }
+    if (res && (res.thanhScore > 0 || res.amScore > 0)) {
+      voiceMetrics.value = {
+        thanhScore: res.thanhScore,
+        amScore: res.amScore,
+        classicalNoteVi: res.classicalNoteVi || "",
+      };
     }
     voiceMeterNote.value = res?.summaryVi || "Đã đo xong nhịp giọng (không lưu ghi âm).";
   } catch (err) {
@@ -1270,6 +1282,19 @@ onBeforeUnmount(() => {
           <span v-if="voiceMeterNote" class="nt-muted">{{ voiceMeterNote }}</span>
           <span v-if="voiceMeterError" class="nt-alert-vermilion">{{ voiceMeterError }}</span>
         </div>
+        <div v-if="voiceMetrics" class="nt-voice-metrics" aria-label="Chỉ số Thanh và Âm theo Băng Giám chương 6">
+          <div class="nt-vm-row">
+            <span class="nt-vm-label">Thanh (lực phát)</span>
+            <div class="nt-vm-track"><div class="nt-vm-fill nt-vm-thanh" :style="{ width: `${voiceMetrics.thanhScore}%` }" /></div>
+            <span class="nt-vm-val">{{ voiceMetrics.thanhScore }}</span>
+          </div>
+          <div class="nt-vm-row">
+            <span class="nt-vm-label">Âm (độ lắng)</span>
+            <div class="nt-vm-track"><div class="nt-vm-fill nt-vm-am" :style="{ width: `${voiceMetrics.amScore}%` }" /></div>
+            <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
+          </div>
+          <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
+        </div>
         <div class="nt-grid-3">
           <label>
             Giọng nói hiện tại
@@ -1378,6 +1403,19 @@ onBeforeUnmount(() => {
             </button>
             <span v-if="voiceMeterNote" class="nt-muted">{{ voiceMeterNote }}</span>
             <span v-if="voiceMeterError" class="nt-alert-vermilion">{{ voiceMeterError }}</span>
+          </div>
+          <div v-if="voiceMetrics" class="nt-voice-metrics" aria-label="Chỉ số Thanh và Âm theo Băng Giám chương 6">
+            <div class="nt-vm-row">
+              <span class="nt-vm-label">Thanh (lực phát)</span>
+              <div class="nt-vm-track"><div class="nt-vm-fill nt-vm-thanh" :style="{ width: `${voiceMetrics.thanhScore}%` }" /></div>
+              <span class="nt-vm-val">{{ voiceMetrics.thanhScore }}</span>
+            </div>
+            <div class="nt-vm-row">
+              <span class="nt-vm-label">Âm (độ lắng)</span>
+              <div class="nt-vm-track"><div class="nt-vm-fill nt-vm-am" :style="{ width: `${voiceMetrics.amScore}%` }" /></div>
+              <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
+            </div>
+            <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
           </div>
           <div class="nt-grid-3">
             <label>
@@ -1625,6 +1663,24 @@ onBeforeUnmount(() => {
 }
 .nt-mode-bar, .nt-channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 .nt-voice-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.nt-voice-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+}
+.nt-vm-row { display: grid; grid-template-columns: 112px 1fr 28px; align-items: center; gap: 8px; }
+.nt-vm-label { font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-vm-track { height: 7px; border-radius: 99px; background: var(--read-border, rgba(232, 190, 90, 0.21)); overflow: hidden; }
+.nt-vm-fill { height: 100%; border-radius: 99px; transition: width 220ms ease; }
+.nt-vm-thanh { background: var(--read-han, #e8be5a); }
+.nt-vm-am { background: var(--read-jade, #6fa388); }
+.nt-vm-val { font-size: 0.76rem; font-weight: 700; text-align: right; color: var(--read-heading, #f3e6c8); font-variant-numeric: tabular-nums; }
+.nt-vm-note { margin: 2px 0 0; font-size: 0.76rem; line-height: 1.4; color: var(--read-text-dim, #bfa98b); }
 .nt-tab, .nt-channel-tabs button, .nt-chip, .nt-btn-secondary {
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
