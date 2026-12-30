@@ -1,0 +1,281 @@
+{
+  "batch": "dot_29",
+  "table_anomalies": [
+    {
+      "star": "Tử Vi",
+      "table": "toan_thu",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Tử Vi",
+      "table": "tan_bien",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Tử Vi",
+      "table": "trung_chau",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Thiên Cơ",
+      "table": "toan_thu",
+      "toi_count": 2,
+      "missing_branches": [
+        "Mùi"
+      ]
+    },
+    {
+      "star": "Thái Dương",
+      "table": "toan_thu",
+      "toi_count": 4,
+      "missing_branches": [
+        "Tỵ"
+      ]
+    },
+    {
+      "star": "Vũ Khúc",
+      "table": "toan_thu",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Thiên Phủ",
+      "table": "toan_thu",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Thiên Phủ",
+      "table": "tan_bien",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Thiên Phủ",
+      "table": "trung_chau",
+      "toi_count": 0,
+      "missing_branches": []
+    },
+    {
+      "star": "Cự Môn",
+      "table": "toan_thu",
+      "toi_count": 1,
+      "missing_branches": [
+        "Tỵ"
+      ]
+    },
+    {
+      "star": "Thất Sát",
+      "table": "toan_thu",
+      "toi_count": 0,
+      "missing_branches": [
+        "Tý",
+        "Mùi"
+      ]
+    },
+    {
+      "star": "Phá Quân",
+      "table": "toan_thu",
+      "toi_count": 2,
+      "missing_branches": [
+        "Mùi",
+        "Thân"
+      ]
+    }
+  ],
+  "cross_matrix": [
+    {
+      "file": "toan_thu_q1.json",
+      "table": "toan_thu",
+      "checked_rules": 17,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q1.json",
+      "table": "tan_bien",
+      "checked_rules": 17,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q1.json",
+      "table": "trung_chau",
+      "checked_rules": 17,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q2.json",
+      "table": "toan_thu",
+      "checked_rules": 0,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q2.json",
+      "table": "tan_bien",
+      "checked_rules": 0,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q2.json",
+      "table": "trung_chau",
+      "checked_rules": 0,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q3.json",
+      "table": "toan_thu",
+      "checked_rules": 120,
+      "dead_count": 6,
+      "dead_rules": [
+        {
+          "id": 10018,
+          "cung_or_loai": "huynh_de",
+          "sao": "vu_khuc",
+          "trang": 127,
+          "khi": "toi:vu_khuc mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+          "text": "chỉ một người"
+        },
+        {
+          "id": 10341,
+          "cung_or_loai": "tai_bach",
+          "sao": "thien_co",
+          "trang": 133,
+          "khi": "co:thai_am toi:thien_co",
+          "text": "khi được khi mất"
+        },
+        {
+          "id": 10453,
+          "cung_or_loai": "tat_ach",
+          "sao": "vu_khuc",
+          "trang": 135,
+          "khi": "toi:vu_khuc mot:kinh_duong,da_la,hoa_tinh,linh_tinh",
+          "text": "bệnh ở mắt, tay chân, trĩ, lở ngứa"
+        },
+        {
+          "id": 10700,
+          "cung_or_loai": "quan_loc",
+          "sao": "vu_khuc",
+          "trang": 140,
+          "khi": "toi:vu_khuc",
+          "text": "ít duyên với công danh"
+        },
+        {
+          "id": 10793,
+          "cung_or_loai": "dien_trach",
+          "sao": "vu_khuc",
+          "trang": 142,
+          "khi": "toi:vu_khuc",
+          "text": "của cũ mất đi rồi mới gây dựng được"
+        },
+        {
+          "id": 10921,
+          "cung_or_loai": "phuc_duc",
+          "sao": "that_sat",
+          "trang": 145,
+          "khi": "toi:that_sat mot:kinh_duong,da_la,hoa_tinh,linh_tinh,dia_khong,dia_kiep",
+          "text": "nhọc lòng nhọc sức"
+        }
+      ]
+    },
+    {
+      "file": "toan_thu_q3.json",
+      "table": "tan_bien",
+      "checked_rules": 120,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "toan_thu_q3.json",
+      "table": "trung_chau",
+      "checked_rules": 120,
+      "dead_count": 1,
+      "dead_rules": [
+        {
+          "id": 10341,
+          "cung_or_loai": "tai_bach",
+          "sao": "thien_co",
+          "trang": 133,
+          "khi": "co:thai_am toi:thien_co",
+          "text": "khi được khi mất"
+        }
+      ]
+    },
+    {
+      "file": "trung_chau_q1.json",
+      "table": "toan_thu",
+      "checked_rules": 99,
+      "dead_count": 3,
+      "dead_rules": [
+        {
+          "id": 70696,
+          "cung_or_loai": "thien_di",
+          "sao": "that_sat",
+          "trang": 322,
+          "khi": "toi:that_sat",
+          "text": "nơi xa dễ bị liên lụy, bị ép"
+        },
+        {
+          "id": 70974,
+          "cung_or_loai": "dien_trach",
+          "sao": "that_sat",
+          "trang": 370,
+          "khi": "toi:that_sat",
+          "text": "của cha mẹ có mà cũng như không"
+        },
+        {
+          "id": 71009,
+          "cung_or_loai": "phuc_duc",
+          "sao": "vu_khuc",
+          "trang": 375,
+          "khi": "toi:vu_khuc",
+          "text": "hay lo về cơm áo"
+        }
+      ]
+    },
+    {
+      "file": "trung_chau_q1.json",
+      "table": "tan_bien",
+      "checked_rules": 99,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "trung_chau_q1.json",
+      "table": "trung_chau",
+      "checked_rules": 99,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "tan_bien_cung.json",
+      "table": "toan_thu",
+      "checked_rules": 1,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "tan_bien_cung.json",
+      "table": "tan_bien",
+      "checked_rules": 1,
+      "dead_count": 0,
+      "dead_rules": []
+    },
+    {
+      "file": "tan_bien_cung.json",
+      "table": "trung_chau",
+      "checked_rules": 1,
+      "dead_count": 0,
+      "dead_rules": []
+    }
+  ],
+  "total_dead_pairs": 10,
+  "missing_cells_toan_thu": 7
+}
