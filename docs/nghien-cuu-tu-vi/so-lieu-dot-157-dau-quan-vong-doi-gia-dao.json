@@ -1,0 +1,150 @@
+{
+  "dau_quan": {
+    "triples_tested": 1728,
+    "match_ln_plus_2_minus_menh": 1728,
+    "match_an_sao_dau_quan_using_birth_year_branch": 1728,
+    "an_sao_total": 1728
+  },
+  "vong_doi": {
+    "cycle_note": "Chu kỳ chính xác lcm(12, 9) = 36 tuổi mụ × 12 chi năm sinh = 432 trạng thái/giới.",
+    "by_gender": {
+      "nam": {
+        "total_states": 432,
+        "signal_counts": {
+          "hop_thai_tue": 72,
+          "nam_tuoi": 36,
+          "tam_tai": 108,
+          "xung_thai_tue": 36
+        },
+        "signal_pct": {
+          "hop_thai_tue": 16.6667,
+          "nam_tuoi": 8.3333,
+          "tam_tai": 25.0,
+          "xung_thai_tue": 8.3333
+        },
+        "tone_counts": {
+          "empty": 228,
+          "has_luu_y": 156,
+          "has_tich_cuc": 72,
+          "luu_y_without_tich_cuc": 132
+        },
+        "tone_pct": {
+          "empty": 52.7778,
+          "has_luu_y": 36.1111,
+          "has_tich_cuc": 16.6667,
+          "luu_y_without_tich_cuc": 30.5556
+        }
+      },
+      "nu": {
+        "total_states": 432,
+        "signal_counts": {
+          "hop_thai_tue": 72,
+          "kim_lau": 192,
+          "nam_tuoi": 36,
+          "tam_tai": 108,
+          "xung_thai_tue": 36
+        },
+        "signal_pct": {
+          "hop_thai_tue": 16.6667,
+          "kim_lau": 44.4444,
+          "nam_tuoi": 8.3333,
+          "tam_tai": 25.0,
+          "xung_thai_tue": 8.3333
+        },
+        "tone_counts": {
+          "empty": 124,
+          "has_luu_y": 284,
+          "has_tich_cuc": 72,
+          "luu_y_without_tich_cuc": 236
+        },
+        "tone_pct": {
+          "empty": 28.7037,
+          "has_luu_y": 65.7407,
+          "has_tich_cuc": 16.6667,
+          "luu_y_without_tich_cuc": 54.6296
+        }
+      }
+    },
+    "buoc_ngoat_dai_van_hits_out_of_10": 3,
+    "buoc_ngoat_dai_van_pct": 30.0,
+    "giai_doan_song_tuoi_201": {}
+  },
+  "gia_dao": {
+    "nam_sinh_con_hits_12y_across_12_menh": {
+      "4": 12
+    },
+    "nam_sinh_con_hits_10y_across_12_menh": {
+      "3": 8,
+      "4": 4
+    },
+    "gia_quy_total_charts": 518400,
+    "cuong_nhu_counts": {
+      "cân": 157248,
+      "cương": 202176,
+      "nhu": 158976
+    },
+    "cuong_nhu_pct": {
+      "cân": 30.3333,
+      "cương": 39.0,
+      "nhu": 30.6667
+    },
+    "pair_distribution_indep_pct": {
+      "cuong_nhu": 23.92,
+      "cung_cuong": 15.21,
+      "cung_nhu": 9.4044,
+      "co_it_nhat_1_can": 51.4656
+    }
+  },
+  "than_cu": {
+    "db_available": true,
+    "per_palace_limit_3": {
+      "Mệnh": {
+        "count": 1,
+        "chua_co_nguon": false,
+        "sources": [
+          "Tử Vi Bôn Ba"
+        ]
+      },
+      "Phúc Đức": {
+        "count": 2,
+        "chua_co_nguon": false,
+        "sources": [
+          "Huy Tuấn Tử Vi",
+          "Tử Vi Bôn Ba"
+        ]
+      },
+      "Quan Lộc": {
+        "count": 1,
+        "chua_co_nguon": false,
+        "sources": [
+          "Tử Vi Bôn Ba"
+        ]
+      },
+      "Thiên Di": {
+        "count": 1,
+        "chua_co_nguon": false,
+        "sources": [
+          "Tử Vi Bôn Ba"
+        ]
+      },
+      "Tài Bạch": {
+        "count": 1,
+        "chua_co_nguon": false,
+        "sources": [
+          "Tử Vi Bôn Ba"
+        ]
+      },
+      "Phu Thê": {
+        "count": 2,
+        "chua_co_nguon": false,
+        "sources": [
+          "Tử Vi Bôn Ba",
+          "Nguyệt Đồ Số Mệnh"
+        ]
+      }
+    },
+    "palaces_with_source": 6,
+    "menh_than_axis_present": true,
+    "menh_than_axis_source": "Nghiệm Lý Toàn Thư (Thiên Lương)"
+  }
+}
