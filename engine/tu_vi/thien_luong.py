@@ -134,5 +134,5 @@ def luan_thien_luong(can: str, chi: str, menh_chi: str, than_chi: str) -> dict:
         "tong_chi": "Phái Thiên Lương đọc TUỔI (Can-Chi, vòng Thái Tuế = chánh danh) TRƯỚC chính tinh. "
                     "Mệnh là dự thảo, Thân + Đức sửa chữa — 'đức năng thắng số', 'chữ Tâm bằng ba chữ Tài'. "
                     "Đây là GÓC NHÌN phái Thiên Lương, đặt cạnh Trần Đoàn/Trung Châu (đa phái, không thay thế).",
-        "paradigm": "Đọc đồng dạng, không predict. Tư cách/chánh danh là nền để VẬN HÀNH, không phải bản án.",
+        "paradigm": "Đọc đồng dạng, không đoán định. Tư cách/chánh danh là nền để vận hành, không phải bản án.",
     }
