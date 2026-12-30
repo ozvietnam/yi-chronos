@@ -28,6 +28,10 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
     my_cards = {c["card_id"] for c in cards}
     assert len(my_slugs) == 19 and len(my_cards) == 19
 
+    # Không để trùng câu đảo chiều giữa các thẻ điển tịch khi thiếu ngủ / sáng kém
+    revs = [c["reversed_statement_vi"] for c in cards if c.get("reversed_statement_vi")]
+    assert len(revs) == len(set(revs)), "Còn câu đảo chiều trùng lặp giữa các thẻ Nhân Tướng"
+
     for pack in load_diamond_packs():
         if pack["_source_file"] == PACK_PATH.name:
             continue
