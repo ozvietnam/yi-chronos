@@ -149,11 +149,11 @@ const copied = ref(false);
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--read-han) 22%, transparent) 0%, var(--read-surface) 100%);
-  border: 1px solid var(--border-accent, rgba(232, 201, 90, 0.4));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--read-han) 10%, var(--read-surface-elevated)) 0%, var(--read-surface) 100%);
+  border: 1px solid var(--read-border-strong);
   border-radius: 12px;
   padding: 24px 28px;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 }
 
@@ -163,15 +163,15 @@ const copied = ref(false);
   right: 14px;
   background: transparent;
   border: none;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
   padding: 4px 8px;
 }
-.close-btn:hover { color: var(--accent-gold, #e8c95a); }
+.close-btn:hover { color: var(--read-han); }
 
-.status { font-size: 13px; color: var(--text-muted, rgba(230, 238, 245, 0.6)); }
+.status { font-size: 13px; color: var(--read-text-dim); }
 .status.error { color: var(--read-vermilion-text); }
 
 .modal-head {
@@ -185,13 +185,13 @@ const copied = ref(false);
 .modal-head h3 {
   margin: 0;
   font-size: 22px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
 }
 
 .slug-row {
   margin: 6px 0 0 0;
   font-size: 12px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   display: flex;
   gap: 10px;
   align-items: center;
@@ -201,12 +201,12 @@ const copied = ref(false);
   background: var(--read-overlay-subtle);
   padding: 2px 8px;
   border-radius: 3px;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-note-accent);
 }
 .copy-btn {
   background: var(--read-note-bg);
   border: 1px solid color-mix(in srgb, var(--read-jade) 34%, transparent);
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-note-accent);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 11.5px;
@@ -218,7 +218,7 @@ const copied = ref(false);
 .kw-section h6 {
   margin: 0 0 6px 0;
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 700;
@@ -227,7 +227,7 @@ const copied = ref(false);
 .kw-chip {
   background: var(--read-cite-bg);
   border: 1px solid var(--read-border);
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 12px;
@@ -241,7 +241,7 @@ const copied = ref(false);
 }
 .reading-card {
   background: var(--read-overlay-subtle);
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   border-radius: 6px;
   padding: 12px 14px;
 }
@@ -253,7 +253,7 @@ const copied = ref(false);
 .reading-card h6 {
   margin: 0 0 6px 0;
   font-size: 11px;
-  color: var(--accent-teal, #5be5d3);
+  color: var(--read-note-accent);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 700;
@@ -262,13 +262,13 @@ const copied = ref(false);
   margin: 0;
   font-size: 13.5px;
   line-height: 1.6;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.82));
+  color: var(--read-text-soft);
 }
 
 .footer-note {
   margin: 16px 0 0 0;
   font-size: 11px;
-  color: var(--text-muted, rgba(230, 238, 245, 0.4));
+  color: var(--read-text-dim);
   font-style: italic;
   text-align: right;
 }

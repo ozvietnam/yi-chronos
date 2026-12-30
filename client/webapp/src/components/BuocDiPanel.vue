@@ -50,13 +50,13 @@ const phan = (n) => (dau.value ? Math.round((n / dau.value) * 100) : 0);
 </template>
 
 <style scoped>
-.bd { color: var(--text-primary); line-height: 1.6; }
-.bd-phu { color: var(--text-secondary); max-width: 70ch; }
-.bd select, .bd button { width: auto; min-height: 40px; margin-right: 10px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--bg-input); color: var(--text-primary); font: inherit; }
+.bd { color: var(--read-text); line-height: 1.6; }
+.bd-phu { color: var(--read-text-soft); max-width: 70ch; }
+.bd select, .bd button { width: auto; min-height: 40px; margin-right: 10px; padding: 6px 12px; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-bg-soft); color: var(--read-text); font: inherit; }
 .bd table { width: 100%; border-collapse: collapse; margin: 14px 0; }
-.bd th, .bd td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: left; font-weight: 400; font-variant-numeric: tabular-nums; }
-.bd thead th { color: var(--text-muted); }
-.bd-thanh { display: inline-block; width: 140px; max-width: 30vw; height: 10px; margin-right: 8px; border-radius: 4px; background: var(--bg-input); vertical-align: middle; }
-.bd-thanh i { display: block; height: 100%; border-radius: 4px; background: var(--accent-gold); }
+.bd th, .bd td { padding: 8px 10px; border-bottom: 1px solid var(--read-border); text-align: left; font-weight: 400; font-variant-numeric: tabular-nums; }
+.bd thead th { color: var(--read-text-dim); }
+.bd-thanh { display: inline-block; width: 140px; max-width: 30vw; height: 10px; margin-right: 8px; border-radius: 4px; background: var(--read-bg-soft); vertical-align: middle; }
+.bd-thanh i { display: block; height: 100%; border-radius: 4px; background: var(--read-han); }
 .bd li { margin-bottom: 8px; overflow-wrap: anywhere; }
 </style>

@@ -162,9 +162,9 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 .ln-form label { display: flex; flex-direction: column; font-size: 0.875rem; color: var(--read-text-dim); gap: 0.25rem; }
 .ln-form input, .ln-form select { min-height: 40px; padding: 0.4rem 0.6rem; background: var(--read-bg); border: 1px solid var(--read-border); color: var(--read-text); border-radius: 6px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .ln-ho-so { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--read-text-soft); }
-.ln-nut { min-height: 40px; padding: 0.5rem 1.2rem; border-radius: 6px; border: 1px solid var(--accent-gold); background: var(--accent-gold); color: var(--bg-app); font-weight: 700; cursor: pointer; }
+.ln-nut { min-height: 40px; padding: 0.5rem 1.2rem; border-radius: 6px; border: 1px solid var(--read-btn-bg); background: var(--read-btn-bg); color: var(--read-btn-fg); font-weight: 700; cursor: pointer; }
 .ln-nut:disabled { opacity: 0.6; cursor: wait; }
-.ln-loi { color: var(--accent-red); font-size: 0.9rem; }
+.ln-loi { color: var(--read-vermilion-text); font-size: 0.9rem; }
 .ln-khoi { margin-bottom: 1.15rem; }
 .ln-khoi h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--read-heading); }
 .ln-loc { display: flex; gap: 0.45rem; align-items: center; font-size: 0.9rem; margin-bottom: 0.55rem; color: var(--read-text-soft); }
@@ -176,7 +176,7 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 .ln-bang tbody tr:hover { background: var(--read-bg-soft); }
 .ln-bang tr.ln-hoang td:nth-child(4) { color: var(--read-heading); font-weight: 600; }
 .ln-bang tr.ln-ky td { background: var(--read-cite-bg); }
-.ln-nhan-ky { display: inline-block; margin-left: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--accent-red); }
+.ln-nhan-ky { display: inline-block; margin-left: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--read-vermilion-text); }
 .ln-chi-tiet td { background: var(--read-bg-soft); cursor: default; }
 .ln-chi-tiet p { margin: 0.2rem 0; font-size: 0.875rem; }
 .ln-nho { font-size: 0.84rem !important; color: var(--read-text-dim) !important; }
