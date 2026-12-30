@@ -70,4 +70,54 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     expect(res.burstRatePerSec).toBeGreaterThanOrEqual(4.2);
     expect(pcm.every((v) => v === 0)).toBe(true);
   });
+
+  it("không báo nhầm khan_tam_thoi khi người nói ngắt hơi ngay chính giữa đoạn thu", () => {
+    const n = Math.floor(SR * 1.0);
+    const pcm = new Float32Array(n);
+    // 0.0..0.38s nói rõ 220 Hz, 0.38..0.62s nghỉ lấy hơi (im lặng), 0.62..1.0s nói rõ 220 Hz
+    for (let i = 0; i < n; i += 1) {
+      const t = i / SR;
+      if (t < 0.38 || t > 0.62) {
+        pcm[i] = 0.26 * Math.sin(2 * Math.PI * 220 * t);
+      }
+    }
+    const res = analyzePcmVoiceBuffer(pcm, SR);
+    expect(res.suggestedCode).toBe("trong_vang");
+    expect(res.clarity).toBeGreaterThan(0.8);
+    expect(pcm.every((v) => v === 0)).toBe(true);
+  });
+
+  it("measureMicrophone5s vẫn dừng micro và đóng AudioContext khi khởi tạo lỗi hoặc bị hủy", async () => {
+    const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+    const stopSpy = { called: 0 };
+    const origNav = globalThis.navigator;
+    const origWin = globalThis.window;
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        mediaDevices: {
+          getUserMedia: async () => ({
+            getTracks: () => [{ stop: () => { stopSpy.called += 1; } }],
+          }),
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class BrokenCtx {
+          constructor() {
+            throw new Error("Không khởi tạo được âm thanh");
+          }
+        },
+      },
+    });
+    try {
+      await expect(measureMicrophone5s({ durationMs: 200 })).rejects.toThrow("Không khởi tạo được âm thanh");
+      expect(stopSpy.called).toBe(1);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+  });
 });

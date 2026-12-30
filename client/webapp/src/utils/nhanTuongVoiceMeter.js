@@ -4,16 +4,75 @@
  * Nguyên tắc bảo mật:
  * - Xử lý hoàn toàn trên RAM trình duyệt: KHÔNG tạo MediaRecorder, KHÔNG tạo Blob,
  *   KHÔNG tải tệp âm thanh lên máy chủ.
+ * - Thu mẫu liên tục vào 1 Float32Array kích thước cố định (không hở/chồng mẫu ở 16 kHz / 44.1 kHz / 48 kHz).
  * - Mọi mẫu PCM `Float32Array` được ghi đè `0` ngay trong khối `finally`.
  */
 
 const MIN_F0_HZ = 75;
 const MAX_F0_HZ = 360;
+const VOICED_RMS_MIN = 0.012;
+
+function median(values) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function estimateWindowPitchAndClarity(samples, start, winLen, sampleRate, scratchSeg) {
+  let mean = 0;
+  for (let i = 0; i < winLen; i += 1) mean += samples[start + i];
+  mean /= winLen;
+
+  let r0 = 0;
+  for (let i = 0; i < winLen; i += 1) {
+    const v = samples[start + i] - mean;
+    scratchSeg[i] = v;
+    r0 += v * v;
+  }
+  const winRms = Math.sqrt(r0 / winLen);
+  if (winRms < VOICED_RMS_MIN || r0 <= 1e-9) {
+    return null;
+  }
+
+  const minLag = Math.max(1, Math.floor(sampleRate / MAX_F0_HZ));
+  const maxLag = Math.min(winLen - 2, Math.floor(sampleRate / MIN_F0_HZ));
+  if (minLag >= maxLag) return null;
+
+  let bestLag = 0;
+  let bestCorr = -1;
+  for (let lag = minLag; lag <= maxLag; lag += 1) {
+    let sum = 0;
+    let e1 = 0;
+    let e2 = 0;
+    const limit = winLen - lag;
+    for (let i = 0; i < limit; i += 1) {
+      const a = scratchSeg[i];
+      const b = scratchSeg[i + lag];
+      sum += a * b;
+      e1 += a * a;
+      e2 += b * b;
+    }
+    const denom = Math.sqrt(e1 * e2);
+    if (denom > 1e-9) {
+      const corr = sum / denom;
+      if (corr > bestCorr) {
+        bestCorr = corr;
+        bestLag = lag;
+      }
+    }
+  }
+  const clarity = Math.max(0, Math.min(1, bestCorr));
+  const f0Hz = bestLag > 0 && clarity >= 0.38 ? sampleRate / bestLag : 0;
+  return { clarity, f0Hz };
+}
 
 /**
- * Phân tích tất định bộ mẫu PCM 1 kênh (tính RMS, F0 bằng autocorrelation,
- * độ rõ chu kỳ thanh quản `clarity` và nhịp bật âm `burstRatePerSec`).
- * Ghi đè toàn bộ `samples` về `0` ngay sau khi tính xong chỉ số vô hướng.
+ * Phân tích tất định bộ mẫu PCM 1 kênh liên tục:
+ * - RMS năng lượng toàn đoạn
+ * - Nhịp bật âm (syllable bursts / giây) theo khung 25 ms
+ * - Trung vị F0 và độ rõ chu kỳ `clarity` trên TẤT CẢ khung hữu thanh (tránh sai lệch khi ngắt hơi giữa bài)
+ * - Ghi đè toàn bộ `samples` về `0` ngay trong khối `finally`.
  *
  * @param {Float32Array} samples
  * @param {number} sampleRate
@@ -36,6 +95,7 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
   let f0Hz = 0;
   let clarity = 0;
   let burstRatePerSec = 0;
+  let voicedWindowCount = 0;
 
   try {
     const n = samples.length;
@@ -48,7 +108,7 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
     }
     rms = Math.sqrt(sumSq / n);
 
-    // 2. Đo nhịp bật âm (syllable burst rate) theo khung 25 ms
+    // 2. Đo nhịp bật âm theo khung 25 ms
     const frameLen = Math.max(64, Math.floor(sampleRate * 0.025));
     const frameCount = Math.floor(n / frameLen);
     if (frameCount >= 4) {
@@ -65,7 +125,7 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
         env[f] = val;
         if (val > maxEnv) maxEnv = val;
       }
-      const thresh = Math.max(0.012, maxEnv * 0.35);
+      const thresh = Math.max(VOICED_RMS_MIN, maxEnv * 0.35);
       let bursts = 0;
       let active = false;
       for (let f = 0; f < frameCount; f += 1) {
@@ -80,66 +140,42 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
       burstRatePerSec = bursts / durationSec;
     }
 
-    // 3. Tự tương quan trên cửa sổ giữa (lên tới 1024 mẫu) tìm F0 & clarity trong [75..360] Hz
-    if (rms >= 0.012) {
+    // 3. Quét F0 & clarity trên nhiều cửa sổ hữu thanh (64 ms), lấy trung vị
+    if (rms >= VOICED_RMS_MIN) {
       const winLen = Math.min(n, Math.max(1024, Math.floor(sampleRate * 0.064)));
-      const offset = Math.max(0, Math.floor((n - winLen) / 2));
-      const minLag = Math.max(1, Math.floor(sampleRate / MAX_F0_HZ));
-      const maxLag = Math.min(winLen - 2, Math.floor(sampleRate / MIN_F0_HZ));
-
-      // Chuẩn hóa bỏ DC trên lát cắt tạm
-      let mean = 0;
-      for (let i = 0; i < winLen; i += 1) mean += samples[offset + i];
-      mean /= winLen;
-
-      // Tìm lag cực đại tự tương quan trên đoạn 1..maxLag
-      let r0 = 0;
-      const seg = new Float32Array(winLen);
-      for (let i = 0; i < winLen; i += 1) {
-        const v = samples[offset + i] - mean;
-        seg[i] = v;
-        r0 += v * v;
-      }
-      if (r0 > 1e-9) {
-        let bestLag = 0;
-        let bestCorr = -1;
-        for (let lag = minLag; lag <= maxLag; lag += 1) {
-          let sum = 0;
-          let e1 = 0;
-          let e2 = 0;
-          const limit = winLen - lag;
-          for (let i = 0; i < limit; i += 1) {
-            const a = seg[i];
-            const b = seg[i + lag];
-            sum += a * b;
-            e1 += a * a;
-            e2 += b * b;
-          }
-          const denom = Math.sqrt(e1 * e2);
-          if (denom > 1e-9) {
-            const corr = sum / denom;
-            if (corr > bestCorr) {
-              bestCorr = corr;
-              bestLag = lag;
-            }
+      const maxWindows = 40;
+      const totalPossible = Math.max(1, Math.floor((n - winLen) / winLen) + 1);
+      const step = Math.max(winLen, Math.floor(n / Math.min(maxWindows, totalPossible)));
+      const scratchSeg = new Float32Array(winLen);
+      const clarities = [];
+      const pitches = [];
+      try {
+        for (let start = 0; start + winLen <= n; start += step) {
+          const est = estimateWindowPitchAndClarity(samples, start, winLen, sampleRate, scratchSeg);
+          if (est) {
+            clarities.push(est.clarity);
+            if (est.f0Hz > 0) pitches.push(est.f0Hz);
           }
         }
-        clarity = Math.max(0, Math.min(1, bestCorr));
-        if (bestLag > 0 && clarity >= 0.38) {
-          f0Hz = sampleRate / bestLag;
-        }
+      } finally {
+        scratchSeg.fill(0);
       }
-      seg.fill(0);
+      voicedWindowCount = clarities.length;
+      if (clarities.length > 0) {
+        clarity = median(clarities);
+      }
+      if (pitches.length > 0) {
+        f0Hz = median(pitches);
+      }
     }
   } finally {
-    // Ghi đè toàn bộ mẫu PCM về 0 ngay sau khi trích xong chỉ số vô hướng
     samples.fill(0);
   }
 
   let suggestedCode = "trong_vang";
   let summaryVi = "Phát âm rõ ràng, sáng tiếng (không lưu bản thu).";
 
-  if (rms < 0.012) {
+  if (rms < VOICED_RMS_MIN || voicedWindowCount === 0) {
     suggestedCode = "nho_nhe";
     summaryVi = "Âm lượng nhỏ, nhẹ — nói vừa đủ nghe trong không gian yên tĩnh.";
   } else if (clarity < 0.38) {
@@ -164,12 +200,16 @@ export function analyzePcmVoiceBuffer(samples, sampleRate = 16000) {
 }
 
 /**
- * Thu mẫu tạm qua micro trong trình duyệt (mặc định 5 giây) hoàn toàn trong RAM,
- * dừng micro & xóa sạch bộ đệm trước khi trả về 4 chỉ số mô tả.
+ * Thu mẫu PCM liên tục qua micro vào 1 Float32Array kích thước cố định trên RAM
+ * (mặc định 5 giây, không hở/chồng mẫu ở mọi tốc độ lấy mẫu), dừng micro và xóa sạch
+ * bộ đệm trong `finally` kể cả khi gặp lỗi hoặc bị hủy qua `signal`.
  *
- * @param {{ durationMs?: number }} [opts]
+ * @param {{ durationMs?: number, signal?: AbortSignal | null }} [opts]
  */
-export async function measureMicrophone5s({ durationMs = 5000 } = {}) {
+export async function measureMicrophone5s({ durationMs = 5000, signal = null } = {}) {
+  if (signal?.aborted) {
+    throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
+  }
   if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
     throw new Error("Trình duyệt hiện tại không hỗ trợ truy cập micro trực tiếp.");
   }
@@ -179,42 +219,78 @@ export async function measureMicrophone5s({ durationMs = 5000 } = {}) {
   }
 
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-  const ctx = new AudioCtx();
-  const sampleRate = ctx.sampleRate || 16000;
-  const source = ctx.createMediaStreamSource(stream);
-  const analyser = ctx.createAnalyser();
-  analyser.fftSize = 2048;
-  source.connect(analyser);
-
-  const chunk = new Float32Array(analyser.fftSize);
-  const chunks = [];
-  let totalLen = 0;
+  let ctx = null;
+  let source = null;
+  let processor = null;
+  let silentGain = null;
+  let captureBuf = null;
+  let onAbort = null;
+  let timer = null;
 
   try {
-    const start = Date.now();
-    while (Date.now() - start < durationMs) {
-      analyser.getFloatTimeDomainData(chunk);
-      const copy = new Float32Array(chunk);
-      chunks.push(copy);
-      totalLen += copy.length;
-      await new Promise((r) => setTimeout(r, 80));
+    if (signal?.aborted) {
+      throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
     }
+    ctx = new AudioCtx();
+    const sampleRate = ctx.sampleRate || 16000;
+    const targetLen = Math.max(1024, Math.ceil((sampleRate * durationMs) / 1000));
+    captureBuf = new Float32Array(targetLen);
+    let writePos = 0;
 
-    const merged = new Float32Array(totalLen);
-    let pos = 0;
-    for (const c of chunks) {
-      merged.set(c, pos);
-      pos += c.length;
-      c.fill(0);
-    }
-    return analyzePcmVoiceBuffer(merged, sampleRate);
+    source = ctx.createMediaStreamSource(stream);
+    processor = ctx.createScriptProcessor(4096, 1, 1);
+    silentGain = ctx.createGain();
+    silentGain.gain.value = 0;
+
+    await new Promise((resolve, reject) => {
+      let settled = false;
+      const finish = (err) => {
+        if (settled) return;
+        settled = true;
+        if (err) reject(err);
+        else resolve();
+      };
+      onAbort = () => finish(new DOMException("Đã hủy đo nhịp giọng.", "AbortError"));
+      if (signal) {
+        signal.addEventListener("abort", onAbort, { once: true });
+      }
+      processor.onaudioprocess = (ev) => {
+        if (settled || !captureBuf) return;
+        const input = ev.inputBuffer.getChannelData(0);
+        const remain = targetLen - writePos;
+        if (remain > 0) {
+          const count = Math.min(remain, input.length);
+          captureBuf.set(input.subarray(0, count), writePos);
+          writePos += count;
+        }
+        if (writePos >= targetLen) {
+          finish(null);
+        }
+      };
+      source.connect(processor);
+      processor.connect(silentGain);
+      silentGain.connect(ctx.destination);
+      timer = setTimeout(() => finish(null), durationMs + 400);
+    });
+
+    const activeSlice = writePos < targetLen ? captureBuf.subarray(0, Math.max(0, writePos)) : captureBuf;
+    const copyLen = activeSlice.length;
+    const contiguous = new Float32Array(copyLen);
+    contiguous.set(activeSlice);
+    return analyzePcmVoiceBuffer(contiguous, sampleRate);
   } finally {
-    chunk.fill(0);
-    for (const c of chunks) c.fill(0);
-    try { source.disconnect(); } catch { /* noop */ }
+    if (timer) clearTimeout(timer);
+    if (signal && onAbort) {
+      signal.removeEventListener("abort", onAbort);
+    }
+    if (captureBuf) captureBuf.fill(0);
+    try { if (processor) processor.onaudioprocess = null; } catch { /* noop */ }
+    try { processor?.disconnect(); } catch { /* noop */ }
+    try { silentGain?.disconnect(); } catch { /* noop */ }
+    try { source?.disconnect(); } catch { /* noop */ }
     for (const track of stream.getTracks()) {
       try { track.stop(); } catch { /* noop */ }
     }
-    try { await ctx.close(); } catch { /* noop */ }
+    try { if (ctx) await ctx.close(); } catch { /* noop */ }
   }
 }

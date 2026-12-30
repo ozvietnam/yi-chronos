@@ -537,23 +537,27 @@ function startCountdownCapture() {
 const voiceMeasuring = ref(false);
 const voiceMeterNote = ref("");
 const voiceMeterError = ref("");
+let voiceAbortController = null;
 
 async function runVoiceMeter5s() {
   if (voiceMeasuring.value) return;
   voiceMeasuring.value = true;
   voiceMeterNote.value = "";
   voiceMeterError.value = "";
+  voiceAbortController = new AbortController();
   try {
-    const res = await measureMicrophone5s({ durationMs: 5000 });
+    const res = await measureMicrophone5s({ durationMs: 5000, signal: voiceAbortController.signal });
     if (res?.suggestedCode && res.suggestedCode !== "chua_ro") {
       form.demeanor.thanh_am = res.suggestedCode;
     }
     voiceMeterNote.value = res?.summaryVi || "Đã đo xong nhịp giọng (không lưu ghi âm).";
   } catch (err) {
+    if (err?.name === "AbortError") return;
     voiceMeterError.value = err?.name === "NotAllowedError"
       ? "Chưa cấp quyền micro — bạn có thể tự chọn giọng nói ở danh sách bên cạnh."
       : (err?.message || "Chưa đo được micro trên thiết bị này — hãy tự chọn ở danh sách bên cạnh.");
   } finally {
+    voiceAbortController = null;
     voiceMeasuring.value = false;
   }
 }
@@ -708,7 +712,10 @@ const unenteredChannelsNote = computed(() => {
     : "";
 });
 
-onBeforeUnmount(stopCamera);
+onBeforeUnmount(() => {
+  voiceAbortController?.abort();
+  stopCamera();
+});
 </script>
 
 <template>
