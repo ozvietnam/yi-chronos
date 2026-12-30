@@ -304,7 +304,7 @@
     "linked_care": [
       "4-8"
     ],
-    "note": "Cheiro: cùng series → cảm thông nội bộ. Decoz pair scores là khung Pythagorean riêng — khi pair thuộc series Cheiro mà score Decoz = low, present BOTH (#3), không ghi đè score.",
+    "note": "Cheiro: cùng nhóm số → cảm thông nội bộ. Điểm cặp Decoz là khung Pythagorean riêng — khi cặp thuộc nhóm Cheiro mà điểm Decoz thấp, trình bày song song hai hệ, không ghi đè điểm.",
     "journal": "docs/design/than-so-master-tham-nhuan-M1-M3.md"
   }
 }

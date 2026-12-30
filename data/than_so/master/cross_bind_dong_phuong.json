@@ -2,7 +2,7 @@
   "schema_version": "v1",
   "curated_at": "2026-06-05",
   "doc": "ĐỐI CHIẾU số Thần Số Học (1-9) ↔ Ngũ Hành / Thiên Can Đông phương. 3 CẦU NỐI ĐỘC LẬP, trình bày song song — KHÔNG ép về một hệ.",
-  "paradigm_note": "IRON RULE #3 (đa phái độc lập): đây là ĐỐI CHIẾU, không phải hợp nhất. Khi 3 cầu nối ĐỒNG THUẬN → tương ứng mạnh; khi PHÂN KỲ → giữ cả hai, present cho Anh duyệt (kept_all hợp lệ). KHÔNG predict.",
+  "paradigm_note": "Đa phái độc lập: đây là ĐỐI CHIẾU, không phải hợp nhất. Khi 3 cầu nối đồng thuận thì tương ứng rõ; khi phân kỳ thì trình bày song song cả hai. KHÔNG predict.",
 
   "bridges": {
     "ha_do": {
@@ -43,7 +43,7 @@
   },
 
   "agreement_highlights": {
-    "doc": "Quan sát đồng thuận/phân kỳ giữa 3 cầu (minh họa Iron Rule #3).",
+    "doc": "Quan sát đồng thuận/phân kỳ giữa 3 cầu nối (đối chiếu đa phái).",
     "strong_consensus": {
       "3": "Cả 3 cầu = MỘC (Hà Đồ Đông, Lạc Thư Chấn, Cheiro Jupiter). Tương ứng mạnh nhất.",
       "1": "Hà Đồ + Lạc Thư = THỦY; Cheiro = Nhật (ngoài Ngũ Hành).",

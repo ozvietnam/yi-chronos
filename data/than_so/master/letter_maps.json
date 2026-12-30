@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "curated_at": "2026-06-05",
-  "doc": "Bảng quy đổi chữ cái → số cho 2 hệ Thần Số Học chính. Pythagoras là hệ DẪN ĐẦU dùng ở VN; Chaldean dùng đối chiếu chéo (Iron Rule #3 đa phái). Kèm quy tắc bản địa hóa tiếng Việt — phần dễ sai nhất.",
+  "doc": "Bảng quy đổi chữ cái → số cho 2 hệ Thần Số Học chính. Pythagoras là hệ dẫn đầu dùng ở VN; Chaldean dùng đối chiếu chéo đa phái. Kèm quy tắc bản địa hóa tiếng Việt — phần dễ sai nhất.",
   "sources": [
     "Hans Decoz & Tom Monte, 'Numerology: Key To Your Inner Self' (worldnumerology.com)",
     "Juno Jordan, 'Numerology: The Romance in Your Name' (1965)",
