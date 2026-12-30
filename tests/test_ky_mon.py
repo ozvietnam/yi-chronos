@@ -126,7 +126,9 @@ def test_source_book_dam_lien():
     assert sb["pages"] == 367
     assert "đa tư duy" in sb["key_quote_1"]
     assert "tương đối" in sb["key_quote_2"]
-    assert "Iron Rule" in sb["paradigm_alignment"]
+    assert "đọc đồng dạng" in sb["paradigm_alignment"]
+    assert "Iron Rule" not in sb["paradigm_alignment"]
+    assert "predict" not in sb["paradigm_alignment"]
 
 
 def test_he_kmdg_two_systems():

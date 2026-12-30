@@ -80,3 +80,15 @@ def test_saturn_conjunct_natal_sun_appears_at_some_point(hits):
     matches = [h for h in hits if h.transit_body == "saturn"
                and h.natal_point == "sun" and h.aspect_type == "conjunction"]
     assert len(matches) >= 1
+
+
+def test_transit_hits_90y_fast_and_edge_cases():
+    import time
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    assert compute_transit_hits(birth, span_years=-1) == []
+    assert compute_transit_hits(birth, span_years=10, step_days=0) == []
+    t0 = time.perf_counter()
+    res = compute_transit_hits(birth, lat=21.0285, lon=105.8542, span_years=90)
+    elapsed = time.perf_counter() - t0
+    assert len(res) > 500
+    assert elapsed < 3.0, f"transit_hits 90y took {elapsed:.2f}s"

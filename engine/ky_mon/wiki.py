@@ -579,7 +579,7 @@ WIKI = {
         "key_quote_1": "KMĐG là sự kết hợp dung hoà sâu sắc giữa đa tư duy, cái lập thể và sự vận động, giữa thời gian, không gian và những con số.",
         "key_quote_2": "Các phương vị trong KMĐG không phải là tuyệt đối mà chỉ là tương đối.",
         "key_quote_3": "Muốn cho việc nghiên cứu KMDG phát triển lành mạnh, cần xoá bỏ những suy nghĩ coi KMDG là hoang đường, mê tín, lừa gạt.",
-        "paradigm_alignment": "Đàm Liên BÁC BỎ 3 yếu tố mê tín: thần thoại hoá nguồn gốc + duy tâm về 'động ứng' + pháp thuật niệm chú. Trùng khớp Iron Rule #4/#6 của YI-CHRONOS (đọc đồng dạng, không predict).",
+        "paradigm_alignment": "Đàm Liên bác bỏ 3 yếu tố mê tín: thần thoại hóa nguồn gốc, duy tâm về 'động ứng' và pháp thuật niệm chú — đồng điệu với tinh thần đọc đồng dạng, không đoán định số phận.",
     },
 }
 
