@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from engine.tu_vi import trung_chau_q1 as T
 from engine.tu_vi.an_sao import cast_la_so
@@ -27,7 +26,7 @@ def _la_from_lunar(stem: str, branch: str, month: int, day: int, hour: str, gend
 
 
 def test_trung_chau_q1_rule_71185_moved_from_khong_the_co() -> None:
-    data = json.loads(Path("data/tu_vi/trung_chau_q1.json").read_text(encoding="utf-8"))
+    data = json.loads(T.TEP.read_text(encoding="utf-8"))
     assert len(data["khong_the_co"]) == 13
     assert all("thien_phu@khoa" not in k["khi"] for k in data["khong_the_co"])
     matches = [d for d in data["y"] if d["ma"] == 71185]
