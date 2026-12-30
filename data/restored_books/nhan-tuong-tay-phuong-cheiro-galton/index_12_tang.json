@@ -1,6 +1,7 @@
 {
   "book_id": "nhan-tuong-tay-phuong-cheiro-galton",
   "schema": "strata12-v1",
+  "monograph_count": 18,
   "monographs": [
     {
       "slug": "nhan-tuong-cheiro-language-of-hand",
@@ -78,7 +79,7 @@
           "claim_id": "clm-nt-cheiro-language-of-hand-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi khách lo lắng vì đường chỉ tay đứt/ngắn (lo_au_chi_tay=true), bắt buộc nêu rõ phản biện Galton 1892 về nếp gấp cơ học.",
+          "statement_vi": "Khi khách lo lắng vì đường chỉ tay đứt/ngắn (người đọc lo lắng về đường chỉ tay ngắn hoặc đứt), bắt buộc nêu rõ phản biện Galton 1892 về nếp gấp cơ học.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -268,6 +269,276 @@
         ]
       },
       "status": "published"
+    },
+    {
+      "slug": "galton-1892-ch-i",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter I · Introduction (Đặt vấn đề sinh trắc vân tay 1892)",
+      "title_zh": "Francis Galton (1892) · Chapter I",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "INTRODUCTION The palms of the hands and the soles of the feet are covered with two totally distinct classes of marks. The most conspicuous are the creases or folds of the skin which interest the followers of palmistry, but which are no more significant to others than the creases in old clothes; they show the lines of most frequent flexure, and nothing more. The least conspicuous marks, but the most numerous by far, are the so-called papillary ridges; they form the subject of the present book. If they had been only twice as large as they are, they would have attracted general attention and been commented on from the earliest times. Had Dean Swift known and thought of them, when writing about the Brobdingnags, whom he constructs on a scale twelve times as great as our own, he would certainly have made Gulliver express horror at the ribbed fingers of the giants who handled him. The ridges on their palms would have been as broad as the thongs of our coach-whips. Let no one despise the ridges on account of their smallness, for they are in some respects the most important of all anthropolo",
+      "summary_vi": "Galton mở đầu công trình đặt nền móng cho khoa học vân tay hiện đại: nghiên cứu sự bền vững hình thái của các đường vân da như dấu hiệu nhận diện hình thái chứ không phải bói vận.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-ii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter II · Previous Use of Finger Prints (Lịch sử sử dụng dấu vân tay)",
+      "title_zh": "Francis Galton (1892) · Chapter II",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "PREVIOUS USE OF FINGER PRINTS The employment of impressions of the hand or fingers to serve as sign-manuals will probably be found in every nation of importance, but the significance attached to them differs. It ranges from a mere superstition that personal contact is important, up to the conviction of which this book will furnish assurance, that when they are properly made, they are incomparably the most sure and unchanging of all forms of signature. The existence of the superstitious basis is easily noted in children and the uneducated; it occupies a prominent place in the witchcrafts of barbarians. The modern witness who swears on the Bible, is made to hold it and afterwards to kiss it; he who signs a document, touches a seal or wafer, and declares that \"this is my act and deed.\" Students of the primitive customs of mankind find abundant instances of the belief, that personal contact communicates some mysterious essence from the thing touched to the person who touches it, and _vice versa_; but it is unnecessary here to enter further into these elementary human reasonings, which ar",
+      "summary_vi": "Tổng hợp lịch sử dùng dấu vân tay cổ điển trong văn bản và hành chính ở châu Á và châu Âu trước thế kỷ XIX.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-iii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter III · Methods of Printing (Phương pháp lấy dấu vân tay)",
+      "title_zh": "Francis Galton (1892) · Chapter III",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "METHODS OF PRINTING It will be the aim of this chapter to show how to make really good and permanent impressions of the fingers. It is very easy to do so when the principles of the art are understood and practised, but difficult otherwise. One example of the ease of making good, but not permanent impressions, is found, and should be tried, by pressing the bulb of a finger against well-polished glass, or against the highly-polished blade of a razor. The finger must be _very slightly_ oiled, as by passing it through the hair; if it be moist, dry it with a handkerchief before the oiling. Then press the bulb of the finger on the glass or razor, as the case may be, and a beautiful impression will be left. The hardness of the glass or steel prevents its surface from rising into the furrows under the pressure of the ridges, while the layer of oil which covers the bottom of the furrows is too thin to reach down to the glass or steel; consequently the ridges alone are printed. There is no capillary or other action to spread the oil, so the impression remains distinct. A merely moist and not o",
+      "summary_vi": "Các kỹ thuật lăn mực và quan sát thủ công thế kỷ XIX, minh chứng việc thu thập vân tay đòi hỏi độ rõ nét cao và điều kiện đo chuẩn.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-iv",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter IV · The Ridges and Their Uses (Đường vân da và chức năng sinh học)",
+      "title_zh": "Francis Galton (1892) · Chapter IV",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "THE RIDGES AND THEIR USES The palmar surface of the hands and the soles of the feet, both in men and monkeys, are covered with minute ridges that bear a superficial resemblance to those made on sand by wind or flowing water. They form systems which run in bold sweeps, though the courses of the individual ridges are less regular. Each ridge (Plate 3, Fig. 5) is characterised by numerous minute peculiarities, called _Minutiae_ in this book, here dividing into two, and there uniting with another (_a_, _b_), or it may divide and almost immediately reunite, enclosing a small circular or elliptical space (_c_); at other times its beginning or end is markedly independent (_d_, _e_); lastly, the ridge may be so short as to form a small island (_f_). Whenever an interspace is left between the boundaries of different systems of ridges, it is filled by a small system of its own, which will have some characteristic shape, and be called a _pattern_ in this book. FIG. 5. Characteristic peculiarities in Ridges (about 8 times the natural size). FIG. 6. Systems of Ridges, and the Creases in the Palm.",
+      "summary_vi": "Giải thích cấu trúc giải phẫu đường vân đầu ngón tay và vai trò tăng ma sát cầm nắm — hoàn toàn mang tính sinh học cơ học.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-v",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter V · Patterns: Their Outlines and Cores (Ba họ vân tay Núi – Móc – Xoáy)",
+      "title_zh": "Francis Galton (1892) · Chapter V",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "PATTERNS: THEIR OUTLINES AND CORES The patterns on the thumb and fingers were first discussed at length by Purkenje in 1823, in a University Thesis or _Commentatio_. I have translated the part that chiefly concerns us, and appended it to this chapter together with his corresponding illustrations. Subsequent writers have adopted his standard types, diminishing or adding to their number as the case may be, and guided as he had been, by the superficial appearance of the lineations. In my earlier trials some three years ago, an attempt at classification was made upon that same principle, when the experience gained was instructive. It had seemed best to limit them to the prints of a single digit, and the thumb was selected. I collected enough specimens to fill fourteen sheets, containing in the aggregate 504 prints of right thumbs, arranged in six lines and six columns (6 x 6 x 14 = 504), and another set of fourteen sheets containing the corresponding left thumbs. Then, for the greater convenience of study these sheets were photographed, and enlargements upon paper to about two and a half",
+      "summary_vi": "Hệ thống phân loại ba họ chính Arch (6,5%), Loop (67,5%) và Whorl (26,0%) trên mẫu 5.000 ngón tay.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-vi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter VI · Persistence (Tính bền vững theo thời gian)",
+      "title_zh": "Francis Galton (1892) · Chapter VI",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "PERSISTENCE The evidence that the minutiae persist throughout life is derived from the scrutiny and comparison of various duplicate impressions, one of each pair having been made many years ago, the other recently. Those which I have studied more or less exhaustively are derived from the digits of fifteen different persons. In some cases repeated impressions of one finger only were available; in most cases of two fingers; in some of an entire hand. Altogether the whole or part of repeated impressions of between twenty and thirty different digits have been studied. I am indebted to Sir W. J. Herschel for almost all these valuable data, without which it would have been impossible to carry on the inquiry. The only other prints are those of Sir W. G----, who, from curiosity, took impressions of his own fingers in sealing-wax in 1874, and fortunately happened to preserve them. He was good enough to make others for me last year, from which photographic prints were made. The following table gives an analysis of the above data. It would be well worth while to hunt up and take the present fin",
+      "summary_vi": "Galton chứng minh cấu trúc cơ bản của đường vân ổn định suốt đời nhưng không suy diễn thành tính cách hay năng khiếu cố định.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-vii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter VII · Evidential Value (Giá trị chứng cứ nhận dạng)",
+      "title_zh": "Francis Galton (1892) · Chapter VII",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "EVIDENTIAL VALUE The object of this chapter is to give an approximate numerical idea of the value of finger prints as a means of Personal Identification. Though the estimates that will be made are professedly and obviously far below the truth, they are amply sufficient to prove that the evidence afforded by finger prints may be trusted in a most remarkable degree. Our problem is this: given two finger prints, which are alike in their minutiae, what is the chance that they were made by different persons? The first attempt at comparing two finger prints would be directed to a rough general examination of their respective patterns. If they do not agree in being arches, loops, or whorls, there can be no doubt that the prints are those of different fingers, neither can there be doubt when they are distinct forms of the same general class. But to agree thus far goes only a short way towards establishing identity, for the number of patterns that are promptly distinguishable from one another is not large. My earlier inquiries showed this, when endeavouring to sort the prints of 1000 thumbs i",
+      "summary_vi": "Đánh giá xác suất trùng khớp ngẫu nhiên để dùng dấu vân tay trong nhận dạng cá nhân — tách biệt hoàn toàn khỏi suy đoán tâm lý.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-viii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter VIII · Peculiarities of the Digits (Đặc trưng từng ngón tay)",
+      "title_zh": "Francis Galton (1892) · Chapter VIII",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "PECULIARITIES OF THE DIGITS The data used in this chapter are the prints of 5000 different digits, namely, the ten digits of 500 different persons; each digit can thus be treated, both separately and in combination, in 500 cases. Five hundred cannot be called a large number, but it suffices for approximate results; the percentages that it yields may, for instance, be expected to be trustworthy, more often than not, within two units. When preparing the tables for this chapter, I gave a more liberal interpretation to the word \"Arch\" than subsequently. At first, every pattern between a Forked-Arch and a Nascent-Loop (Plate 7) was rated as an Arch; afterwards they were rated as Loops. The relative frequency of the three several classes in the 5000 digits was as follows:-- Arches 6.5 per cent. Loops 67.5 \" Whorls 26.0 \" ------ Total 100.0 From this it appears, that on the average out of every 15 or 16 digits, one has an arch; out of every 3 digits, two have loops; out of every 4 digits, one has a whorl. This coarse statistical treatment leaves an inadequate impression, each digit and each",
+      "summary_vi": "Thống kê phân bố tương quan giữa các ngón trên cùng bàn tay, nhấn mạnh quy luật thống kê quần thể thay vì đọc riêng một ngón.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-ix",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter IX · Methods of Indexing (Phương pháp lập chỉ mục phân loại)",
+      "title_zh": "Francis Galton (1892) · Chapter IX",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "METHODS OF INDEXING In this chapter the system of classification by Arches, Loops, and Whorls described in Chapter V. will be used for indexing two, three, six or ten digits, as the case may be. An index to each set of finger marks made by the same person, is needful in almost every kind of inquiry, whether it be for descriptive purposes, for investigations into race and heredity, or into questions of symmetry and correlation. It is essential to possess an index to the finger marks of known criminals before the method of finger prints can be utilised as an organised means of detection. The ideal index might be conceived to consist of a considerable number of compartments, or their equivalents, each bearing a different index-heading, into which the sets of finger prints of different persons may be severally sorted, so that all similar sets shall lie in the same compartment. The principle of the proposed method of index-headings is, that they should depend upon a few conspicuous differences of pattern in many fingers, and not upon many minute differences in a few fingers. It is carried",
+      "summary_vi": "Cách sắp xếp kho hồ sơ dấu vân tay quy mô lớn theo ba họ vân cơ bản để tra cứu nhanh.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-x",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter X · Personal Identification (Nhận dạng cá nhân thực tiễn)",
+      "title_zh": "Francis Galton (1892) · Chapter X",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "PERSONAL IDENTIFICATION We shall speak in this chapter of the aid that finger prints can give to personal identification, supposing throughout that facilities exist for taking them well and cheaply, and that more or less practice in reading them has been acquired by many persons. A few introductory words will show this supposition to be reasonable. At the present moment any printer, and there are many printers in every town, would, at a small charge, blacken a slab and take the prints effectively, after being warned to use very little ink, as described in Chapter III. The occupation of finger printing would, however, fall more naturally into the hands of photographers, who, in addition to being found everywhere, are peculiarly well suited to it, for, taken as a class, they are naturally gifted with manual dexterity and mechanical ingenuity. Having secured good impressions, they could multiply them when necessary, and enlarge when desired, while the ticketing and preservation of the negatives would fall into their usual business routine. As they already occupy themselves with one mean",
+      "summary_vi": "Ứng dụng dấu vân tay trong xác minh danh tính — kèm yêu cầu bảo mật chặt chẽ đối với dữ liệu sinh trắc.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-xi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter XI · Heredity (Di truyền hình thái học)",
+      "title_zh": "Francis Galton (1892) · Chapter XI",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "HEREDITY Some of those who have written on finger marks affirm that they are transmissible by descent, others assert the direct contrary, but no inquiry hitherto appears to justify a definite conclusion. Chapter VIII. shows a close correlation to exist between the patterns on the several fingers of the same person. Hence we are justified in assuming that the patterns are partly dependent on constitutional causes, in which case it would indeed be strange if the general law of heredity failed in this particular case. After examining many prints, the frequency with which some peculiar pattern was found to characterise members of the same family convinced me of the reality of an hereditary tendency. The question was how to submit the belief to numerical tests; particular kinships had to be selected, and methods of discussion devised. It must here be borne in mind that \"Heredity\" implies more than its original meaning of a relationship between parent and child. It includes that which connects children of the same parents, and which I have shown (_Natural Inheritance_) to be just twice as ",
+      "summary_vi": "Khảo sát mức tương đồng thống kê giữa các thế hệ trong gia đình; không chứng minh được khả năng truyền thừa tính cách hay số phận.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-xii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter XII · Races and Classes (Phản biện định kiến chủng tộc và giai cấp)",
+      "title_zh": "Francis Galton (1892) · Chapter XII",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "RACES AND CLASSES The races whose finger prints I have studied in considerable numbers are English, pure Welsh, Hebrew, and Negro; also some Basques from Cambo in the French Pyrenees, twenty miles south-east of Bayonne. For the Welsh prints I am primarily indebted to the very obliging help of Mr. R. W. Atkinson, of Cardiff, who interested the masters of schools in purely Welsh-speaking mountainous districts on my behalf; for the Hebrew prints to Mr. Isidore Spielman, who introduced me to the great Hebrew schools in London, whose head-masters gave cordial assistance; and for the Negro prints to Sir George Taubman Goldie, Dep. Governor of the Royal Niger Co., who interested Dr Crosse on my behalf, from whom valuable sets of prints were received, together with particulars of the races of the men from whom they were made. As to the Basques, they were printed by myself. It requires considerable patience and caution to arrive at trustworthy conclusions, but it may emphatically be said that there is no _peculiar_ pattern which characterises persons of any of the above races. There is no par",
+      "summary_vi": "Đọc phê phán trong bối cảnh thế kỷ XIX: ngay chính Galton ghi nhận KHÔNG có mẫu vân tay đặc thù nào giúp suy ra nguồn gốc dân tộc hay phẩm chất của một cá nhân.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "galton-1892-ch-xiii",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chapter XIII · Genera (Phân nhóm thống kê theo phân bố chuẩn)",
+      "title_zh": "Francis Galton (1892) · Chapter XIII",
+      "primary_source_url": "https://www.gutenberg.org/ebooks/36979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "GENERA The same familiar patterns recur in every large collection of finger prints, and the eye soon selects what appear to be typical forms; but are they truly \"typical\" or not? By a type I understand an ideal form around which the actual forms are grouped, very closely in its immediate neighbourhood, and becoming more rare with increasing rapidity at an increasing distance from it, just as is the case with shot marks to the right or left of a line drawn vertically through the bull's eye of a target. The analogy is exact; in both cases there is a well-defined point of departure; in both cases the departure of individual instances from that point is due to a multitude of independently variable causes. In short, both are realisations of the now well-known theoretical law of Frequency of Error. The problem then is this:--take some one of the well-marked patterns, such as it appears on a particular digit,--say a loop on the right thumb; find the average number of ridges that cross a specified portion of it; then this average value will determine an ideal centre from which individual dep",
+      "summary_vi": "Phân tích cách các biến thể đường vân quy tụ quanh trung tâm thống kê theo quy luật sai số Gauss.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1892)",
+        "authors_vi": "Sir Francis Galton (1822–1911)",
+        "foundational_axioms_vi": "Phân loại hình thái đường vân tay bằng thống kê quần thể (Arch 6,5%, Loop 67,5%, Whorl 26,0%).",
+        "polemical_target_vi": "Mọi suy diễn bói tính cách, năng lực hay số phận từ dấu vân tay."
+      },
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "empirical-ward-2018-selfie",
+      "kind": "EMPIRICAL_CHECK",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Kiểm định hiện đại · Ward et al. (2018): Biến dạng góc chụp gần 30 cm",
+      "title_zh": "Kiểm định hiện đại · Ward et al. (2018): Biến dạng góc chụp gần 30 cm",
+      "citation_ref": "Ward, Ward, Fried & Paskhover (2018), JAMA Facial Plastic Surgery",
+      "source_license_spdx": "CITATION-ONLY",
+      "source_quote_zh": "",
+      "summary_vi": "Chụp selfie ở 30 cm khiến chiều rộng mũi biểu kiến tăng khoảng ~29–30% so với chuẩn chân dung 1,5 m.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "empirical-ekman-1978-facs",
+      "kind": "EMPIRICAL_CHECK",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt FACS",
+      "title_zh": "Kiểm định hiện đại · Ekman & Friesen (1978): Hệ mã chuyển động cơ mặt FACS",
+      "citation_ref": "Ekman & Friesen (1978), Facial Action Coding System (FACS)",
+      "source_license_spdx": "CITATION-ONLY",
+      "source_quote_zh": "",
+      "summary_vi": "Cơ mặt phản ánh cảm xúc và sự tập trung nhất thời (ví dụ cau mày khi nghĩ sâu hoặc mệt), tuyệt đối không mã hóa đạo đức hay vận mệnh dài hạn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
+    },
+    {
+      "slug": "empirical-honekopp-2010-2d4d",
+      "kind": "EMPIRICAL_CHECK",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Kiểm định hiện đại · Hönekopp & Watson (2010): Giới hạn tự đo tỷ số ngón 2D:4D",
+      "title_zh": "Kiểm định hiện đại · Hönekopp & Watson (2010): Giới hạn tự đo tỷ số ngón 2D:4D",
+      "citation_ref": "Hönekopp & Watson (2010), American Journal of Human Biology",
+      "source_license_spdx": "CITATION-ONLY",
+      "source_quote_zh": "",
+      "summary_vi": "Tỷ số độ dài ngón trỏ/áp út tự đo thủ công chỉ đạt độ tin cậy khoảng ~46% so với đo chuẩn, không dùng để suy đoán tính cách hay năng lực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm. Đây là khung đọc tham chiếu văn hóa và lịch sử khoa học thuộc phạm vi công cộng, phục vụ tự quán sát hiện tại; không thay thế chẩn đoán y khoa, không kỳ thị ngoại hình bẩm sinh và không lưu ảnh hay dữ liệu sinh trắc cá nhân."
     }
   ]
 }
