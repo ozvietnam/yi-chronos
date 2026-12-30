@@ -29,7 +29,12 @@ const tetForm = ref({
   target_date: "2027-02-06",
   purpose: "xuat_hanh",
   birth_year: 1988,
+  gender: "nam",
+  hour_branch: "Thìn",
+  topic_vi: "Khai xuân & hướng đi năm mới",
 });
+
+const CHI_HOURS = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
 const xdForm = ref({
   host_year: 1988,
@@ -43,6 +48,8 @@ const dtResult = ref(null);
 const tnResult = ref(null);
 const tetResult = ref(null);
 const tetScanItems = ref([]);
+const tetPhongViResult = ref(null);
+const tetQueResult = ref(null);
 const xdResult = ref(null);
 const loading = ref(false);
 const error = ref("");
@@ -57,6 +64,20 @@ watch(
   () => {
     tetScanItems.value = [];
     tetResult.value = null;
+  },
+);
+
+watch(
+  () => [tetForm.value.birth_year, tetForm.value.gender],
+  () => {
+    tetPhongViResult.value = null;
+  },
+);
+
+watch(
+  () => [tetForm.value.target_date, tetForm.value.hour_branch, tetForm.value.topic_vi],
+  () => {
+    tetQueResult.value = null;
   },
 );
 
@@ -185,6 +206,51 @@ async function runTetScan10Days() {
 function selectScannedTetDay(item) {
   tetForm.value.target_date = item.date;
   tetResult.value = item;
+}
+
+async function runTetPhongVi2027() {
+  loading.value = true;
+  error.value = "";
+  try {
+    const qs = new URLSearchParams({
+      birth_year: String(tetForm.value.birth_year || 1990),
+      gender: tetForm.value.gender || "nam",
+      survey_year: "2027",
+      solar_month_index: "1",
+    });
+    const r = await fetch(`/api/phong-thuy/tet-phuong-vi-2027?${qs.toString()}`);
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      throw new Error(loiDeHieu(r.status, body.detail));
+    }
+    tetPhongViResult.value = await r.json();
+  } catch (e) {
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function runTetQueDauXuan() {
+  loading.value = true;
+  error.value = "";
+  try {
+    const qs = new URLSearchParams({
+      target_date: tetForm.value.target_date,
+      hour_branch: tetForm.value.hour_branch || "Thìn",
+    });
+    if ((tetForm.value.topic_vi || "").trim()) qs.set("topic_vi", tetForm.value.topic_vi.trim());
+    const r = await fetch(`/api/phong-thuy/tet-que-dau-xuan?${qs.toString()}`);
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      throw new Error(loiDeHieu(r.status, body.detail));
+    }
+    tetQueResult.value = await r.json();
+  } catch (e) {
+    error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
+  } finally {
+    loading.value = false;
+  }
 }
 
 async function runXongDat() {
@@ -457,6 +523,23 @@ async function runXongDat() {
           Năm sinh đối chiếu (tuỳ chọn)
           <input v-model.number="tetForm.birth_year" type="number" min="1900" max="2100" />
         </label>
+        <label>
+          Giới tính (xem Cung Phi)
+          <select v-model="tetForm.gender" class="pt-tet-gender">
+            <option value="nam">Nam</option>
+            <option value="nữ">Nữ</option>
+          </select>
+        </label>
+        <label>
+          Giờ khởi quẻ đầu xuân
+          <select v-model="tetForm.hour_branch" class="pt-tet-hour">
+            <option v-for="chi in CHI_HOURS" :key="chi" :value="chi">Giờ {{ chi }}</option>
+          </select>
+        </label>
+        <label>
+          Chủ đề quẻ đầu xuân
+          <input v-model="tetForm.topic_vi" type="text" maxlength="120" placeholder="Khai xuân &amp; hướng đi năm mới" />
+        </label>
       </div>
       <div class="pt-actions">
         <button type="button" class="pt-btn-primary" :disabled="loading" @click="runTetXuatHanh">
@@ -465,7 +548,16 @@ async function runXongDat() {
         <button type="button" class="pt-tab pt-btn-scan10" :disabled="loading" @click="runTetScan10Days">
           Quét Mùng 1 → Mùng 10 Tết 2027
         </button>
+        <button type="button" class="pt-tab pt-btn-tet-pv" :disabled="loading" @click="runTetPhongVi2027">
+          Phương vị đầu năm 2027
+        </button>
+        <button type="button" class="pt-tab pt-btn-tet-que" :disabled="loading" @click="runTetQueDauXuan">
+          Gieo quẻ đầu xuân
+        </button>
       </div>
+      <p class="pt-muted pt-tet-km-note">
+        Đối chiếu hai phái Kỳ Môn dịp Tết Đinh Mùi 2027 (Sách Bổ và Đặt Nhuận): Mùng 1–7 đồng thuận 100%; từ Mùng 8–10 phân kỳ cục 26,67% / hướng 23,33%.
+      </p>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
         <div class="pt-table-wrap">
@@ -547,6 +639,59 @@ async function runXongDat() {
           </article>
         </div>
         <p class="pt-muted">{{ tetResult.base_rate_note }}</p>
+      </div>
+
+      <div v-if="tetPhongViResult" class="pt-results pt-tet-phongvi">
+        <div class="pt-grid-3">
+          <article class="pt-card">
+            <h3>Cung Phi cá nhân ({{ tetPhongViResult.birth_year }})</h3>
+            <p><strong>{{ tetPhongViResult.cung_phi.label }}</strong></p>
+            <p class="pt-good">Hướng hợp: {{ tetPhongViResult.cat_directions.join(", ") }}</p>
+            <p class="pt-muted">Hướng tránh: {{ tetPhongViResult.hung_directions.join(", ") }}</p>
+          </article>
+          <article class="pt-card">
+            <h3>Mùng 1 Tết ({{ tetPhongViResult.tet_day_date }})</h3>
+            <ul>
+              <li>Hỷ Thần: <strong>{{ tetPhongViResult.tet_day_directions.hy_than }}</strong></li>
+              <li>Tài Thần: <strong>{{ tetPhongViResult.tet_day_directions.tai_than }}</strong></li>
+            </ul>
+            <p class="pt-muted">{{ tetPhongViResult.direction_variant_note_vi }}</p>
+          </article>
+          <article class="pt-card">
+            <h3>Phi Tinh năm {{ tetPhongViResult.survey_year }} (Vận {{ tetPhongViResult.phi_tinh.van }})</h3>
+            <ul>
+              <li>Trung cung năm: sao <strong>{{ tetPhongViResult.phi_tinh.year_center_star }}</strong></li>
+              <li>Thái Tuế: <strong>{{ tetPhongViResult.phi_tinh.thai_tue_palace }}</strong></li>
+              <li>Tuế Phá: <strong>{{ tetPhongViResult.phi_tinh.tue_pha_palace }}</strong></li>
+              <li>Tam Sát: <strong>{{ tetPhongViResult.phi_tinh.tam_sat_palace }}</strong></li>
+            </ul>
+          </article>
+        </div>
+        <p class="pt-muted">{{ tetPhongViResult.epistemic_note }}</p>
+      </div>
+
+      <div v-if="tetQueResult" class="pt-results pt-tet-que">
+        <div class="pt-grid-3">
+          <article class="pt-card">
+            <h3>Quẻ đầu xuân (Mai Hoa)</h3>
+            <p>Ngày <strong>{{ tetQueResult.date }}</strong> (Âm {{ tetQueResult.lunar_label }}) · Giờ <strong>{{ tetQueResult.hour_branch }}</strong></p>
+            <p class="pt-muted">Chủ đề: {{ tetQueResult.topic_vi }}</p>
+          </article>
+          <article class="pt-card">
+            <h3>Chính · Hỗ · Biến (Hào động {{ tetQueResult.moving_line }})</h3>
+            <ul>
+              <li>Chính quái: <strong>{{ tetQueResult.chinh_quai }}</strong></li>
+              <li>Hỗ quái: <strong>{{ tetQueResult.ho_quai }}</strong></li>
+              <li>Biến quái: <strong>{{ tetQueResult.bien_quai }}</strong></li>
+            </ul>
+          </article>
+          <article class="pt-card">
+            <h3>Thể ({{ tetQueResult.the_trigram }}) &amp; Dụng ({{ tetQueResult.dung_trigram }})</h3>
+            <p><strong>{{ tetQueResult.the_dung_summary_vi }}</strong></p>
+            <p class="pt-muted">Biến quái: {{ tetQueResult.bien_summary_vi }}</p>
+          </article>
+        </div>
+        <p class="pt-muted">{{ tetQueResult.adr0002_note_vi }}</p>
       </div>
     </div>
 
@@ -775,7 +920,10 @@ async function runXongDat() {
 .pt-table th, .pt-table td { border-bottom: 1px solid var(--read-border, rgba(232, 190, 90, 0.21)); padding: 6px 8px; text-align: left; }
 .pt-table th { color: var(--read-han, #e8be5a); }
 .pt-good { color: var(--read-green, #9ecbb3); font-weight: 600; }
-.pt-btn-scan10 { margin-left: 8px; }
+.pt-btn-scan10,
+.pt-btn-tet-pv,
+.pt-btn-tet-que { margin-left: 8px; }
+.pt-tet-km-note { margin-top: 8px; }
 .pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }
 .pt-pdf-box {
   margin-top: 14px;
@@ -806,6 +954,8 @@ async function runXongDat() {
   .pt-form-grid input,
   .pt-form-grid select { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .pt-inline { flex-direction: column; }
-  .pt-btn-scan10 { margin-left: 0; margin-top: 8px; }
+  .pt-btn-scan10,
+  .pt-btn-tet-pv,
+  .pt-btn-tet-que { margin-left: 0; margin-top: 8px; }
 }
 </style>

@@ -256,3 +256,78 @@ it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn �
   expect(host.querySelectorAll(".pt-scan10-row").length).toBe(0);
   expect(host.querySelector(".pt-reconcile")).toBeNull();
 });
+
+it("tải phương vị đầu năm 2027 & gieo quẻ đầu xuân Mai Hoa, xóa kết quả cũ khi đổi tham số", async () => {
+  await mountPanel();
+  const tabs = [...host.querySelectorAll("button.pt-tab")];
+  tabs.find((b) => b.textContent.includes("Tết 2027")).click();
+  await flush();
+  expect(host.querySelector(".pt-tet-km-note")?.textContent).toContain("Mùng 1–7 đồng thuận 100%");
+
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    if (String(url).includes("/api/phong-thuy/tet-phuong-vi-2027")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          survey_year: 2027,
+          birth_year: 1990,
+          cung_phi: { label: "Khảm (Đông Tứ Mệnh)" },
+          cat_directions: ["Bắc", "Đông", "Đông Nam", "Nam"],
+          hung_directions: ["Đông Bắc", "Tây Nam", "Tây", "Tây Bắc"],
+          tet_day_date: "2027-02-06",
+          tet_day_directions: { hy_than: "Tây Nam", tai_than: "Chính Đông" },
+          direction_variant_note_vi: "Ghi chú phương hướng.",
+          phi_tinh: { van: 9, year_center_star: 9, thai_tue_palace: "Khôn", tue_pha_palace: "Cấn", tam_sat_palace: "Tây" },
+          epistemic_note: "Quy ước truyền thống.",
+        }),
+      };
+    }
+    if (String(url).includes("/api/phong-thuy/tet-que-dau-xuan")) {
+      return {
+        ok: true,
+        json: async () => ({
+          status: "ok",
+          date: "2027-02-06",
+          lunar_label: "01/01",
+          hour_branch: "Thìn",
+          topic_vi: "Khai xuân & hướng đi năm mới",
+          chinh_quai: "Đoài / Cấn",
+          ho_quai: "Càn / Tốn",
+          bien_quai: "Đoài / Khôn",
+          moving_line: 3,
+          the_trigram: "Đoài",
+          dung_trigram: "Cấn",
+          the_dung_summary_vi: "Dụng sinh Thể — thuận lực hỗ trợ từ bối cảnh ngoài.",
+          bien_summary_vi: "Dụng sinh Thể — thuận lực hỗ trợ từ bối cảnh ngoài.",
+          adr0002_note_vi: "Không phải lời tiên tri chắc chắn.",
+        }),
+      };
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  }));
+
+  host.querySelector(".pt-btn-tet-pv").click();
+  await flush();
+  expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Khảm (Đông Tứ Mệnh)");
+  expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Tây Nam");
+
+  host.querySelector(".pt-btn-tet-que").click();
+  await flush();
+  expect(host.querySelector(".pt-tet-que")?.textContent).toContain("Đoài / Cấn");
+  expect(host.querySelector(".pt-tet-que")?.textContent).toContain("Không phải lời tiên tri chắc chắn.");
+
+  // Đổi giới tính -> xóa phương vị cũ; đổi giờ khởi quẻ -> xóa quẻ cũ
+  const genderSelect = host.querySelector(".pt-tet-gender");
+  genderSelect.value = "nữ";
+  genderSelect.dispatchEvent(new Event("change"));
+  await flush();
+  expect(host.querySelector(".pt-tet-phongvi")).toBeNull();
+  expect(host.querySelector(".pt-tet-que")).not.toBeNull();
+
+  const hourSelect = host.querySelector(".pt-tet-hour");
+  hourSelect.value = "Ngọ";
+  hourSelect.dispatchEvent(new Event("change"));
+  await flush();
+  expect(host.querySelector(".pt-tet-que")).toBeNull();
+});
