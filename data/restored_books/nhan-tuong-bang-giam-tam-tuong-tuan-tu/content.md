@@ -14,9 +14,9 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 1 · Thần Cốt (Ánh mắt & bản lĩnh)
 - **Nguyên đề:** `神骨章第一` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
-**Dẫn đọc & Dịch ý tiếng Việt:** *Băng Giám* mở đầu bằng ví von nổi tiếng: **đập bỏ vỏ trấu mới lộ hạt gạo (*Thần*); núi sụt mà đá vẫn trấn giữ (*Cốt*)**. Toàn thân tinh thần tụ ở đôi mắt; để phân biệt chính – tà phải xem **lúc tĩnh và lúc động** (*tĩnh như ngậm ngọc, động như nước tràn*), và xem kỹ chỗ **tiếp nối việc chưa xong** (*thoát lược* — sự phóng khoáng ở việc lớn) lẫn **đường kim mũi chỉ ở việc đã xong** (*châm tuyến* — sự chu đáo không làm ẩu). Cuối thiên mô tả 9 điểm nổi khung xương đầu – mặt (*cửu khởi*), đọc hiện đại chỉ xem như lịch sử mỹ thuật quan sát.
+**Dẫn đọc & Dịch ý tiếng Việt:** *Băng Giám* mở đầu bằng ví von nổi tiếng: **đập bỏ vỏ trấu mới lộ hạt gạo (*Thần*); núi sụt mà đá vẫn trấn giữ (*Cốt*)**. Toàn thân tinh thần tụ ở đôi mắt; để phân biệt chính – tà phải xem **lúc tĩnh và lúc động** (*tĩnh như ngậm châu/ngọc trai, động như nước tràn*), và xem kỹ chỗ **tiếp nối việc chưa xong** (*thoát lược* — sự phóng khoáng ở việc lớn) lẫn **đường kim mũi chỉ ở việc đã xong** (*châm tuyến* — sự chu đáo không làm ẩu). Cuối thiên mô tả 9 điểm nổi khung xương đầu – mặt (*cửu khởi*), đọc hiện đại chỉ xem như lịch sử mỹ thuật quan sát.
 
-**Lưu ý đọc phản biện cổ văn:** Câu gắn gò má với tử tức hay sống mũi với thọ yểu là quan niệm xưa; bản đọc giữ nguyên để tra cứu và không áp đặt lên bất kỳ ai.
+**Lưu ý đọc phản biện cổ văn:** Câu gắn gò má với tử tức hay sống mũi phạm lông mày với tuổi thọ cha mẹ (*đường thượng bất thọ*) là quan niệm xưa; bản đọc giữ nguyên để tra cứu và không áp đặt lên bất kỳ ai.
 
 > 語云：脫穀為糠，其髓斯存，神之謂也。山騫不崩，惟石為鎮，骨之謂也。一身精神，具乎兩目；一身骨相，具乎面部。他家兼論形骸，文人先觀神骨，開門見山，此為第一。
 
@@ -107,7 +107,7 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ### Chương 5 · Tu Mi (Phá bỏ định kiến nét lẻ)
 - **Nguyên đề:** `鬚眉章第五` · **Nguồn:** https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Ngay đầu thiên *Tu Mi*, chính tác giả tự đặt **ngoại lệ lịch sử** để bẻ gãy tư duy máy móc: *mặt tía không râu vẫn quý, má vuông ít râu vẫn vinh* (dẫn chuyện Quách Tử Nghi và Hoắc Khứ Bệnh). Nguyên tắc cốt lõi là xem nét **hài hòa toàn cục** thay vì bới móc một đặc điểm tóc, râu hay lông mày đơn lẻ.
+**Dẫn đọc & Dịch ý tiếng Việt:** Ngay đầu thiên *Tu Mi*, chính tác giả tự đặt **ngoại lệ lịch sử** để bẻ gãy tư duy máy móc: *mặt tía không lông mày vẫn quý, má vuông ít râu vẫn vinh* (dẫn chuyện Quách Tử Nghi và Hoắc Khứ Bệnh). Nguyên tắc cốt lõi là xem nét **hài hòa toàn cục** thay vì bới móc một đặc điểm tóc, râu hay lông mày đơn lẻ.
 
 > 鬚眉男子。未有鬚眉不具，可稱男子者。少年兩道眉，臨老一林鬚。此言眉主早成，鬚主晚運也。然而，紫面無眉自貴，暴腮缺鬚亦榮。郭令公半部不全，霍剽姚一副寡臉。此等間逢。畢竟有鬚眉者十之九也。眉尚彩，彩者，杪處反光是也。貴人有三層彩，有一二層彩者，所謂文明氣象。宜疏爽不宜凝滯，一望有乘風翔舞之勢者，上也；如潑墨者，最下。倒豎者，上也；下垂者，最下。長有起伏，短有神氣，濃忌浮光，淡忌枯索。如劍者掌兵權，如帚者赴法場。箇中亦有微茫，不可不辨。他如壓眼不利，散亂多憂，細而帶媚，粗而無文，最是下乘。
 
@@ -425,7 +425,7 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 ## Phần III · Tuân Tử — Phi Tướng Thiên (Phản biện ngoại hình bẩm sinh)
 - **Nguồn:** https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E9%9D%9E%E7%9B%B8%E7%AF%87
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Hơn 2.200 năm trước, Tuân Tử đã viết bài phản biện logic sắc bén nhất chống lại thuật xem tướng định mệnh bằng mệnh đề kinh điển: **“Tướng hình bất như luận tâm, luận tâm bất như trạch thuật; hình bất thắng tâm, tâm bất thắng thuật”** (*Xem dáng không bằng xét lòng; xét lòng không bằng chọn phương pháp rèn luyện đúng*). Ông liệt kê hàng loạt danh nhân cổ có ngoại hình hoàn toàn trái ngược nhau (Nghiêu cao, Thuấn thấp; Chu Công thấp, Khổng Tử cao; Tôn Thúc Ngao gù/hói; Công Tôn Lữ mặt dài quá cỡ) nhưng đều lập công lớn nhờ trí tuệ và lễ nghĩa — ngược lại Kiệt, Trụ khôi ngô vạm vỡ mà mất nước. Phần sau bàn sâu về **nghệ thuật ngôn từ và tự rèn mình**: tự đo mình bằng thước thẳng (*dĩ thằng*), đối đãi rộng lượng với người khác (*dụng duật*).
+**Dẫn đọc & Dịch ý tiếng Việt:** Hơn 2.200 năm trước, Tuân Tử đã viết bài phản biện logic sắc bén nhất chống lại thuật xem tướng định mệnh bằng mệnh đề kinh điển: **“Tướng hình bất như luận tâm, luận tâm bất như trạch thuật; hình bất thắng tâm, tâm bất thắng thuật”** (*Xem dáng không bằng xét lòng; xét lòng không bằng chọn phương pháp rèn luyện đúng*). Ông liệt kê hàng loạt danh nhân cổ có ngoại hình hoàn toàn trái ngược nhau (Nghiêu cao, Thuấn thấp; Chu Công thấp, Khổng Tử cao; Tôn Thúc Ngao hói và chân trái dài hơn; Công Tôn Lữ mặt dài quá cỡ) nhưng đều lập công lớn nhờ trí tuệ và lễ nghĩa — ngược lại Kiệt, Trụ khôi ngô vạm vỡ mà mất nước. Phần sau bàn sâu về **nghệ thuật ngôn từ và tự rèn mình**: tự đo mình bằng thước thẳng (*dĩ thằng*), đối đãi mềm mỏng rộng lượng với người khác (*dụng duệ / diết*).
 
 > 相人，古之人無有也，學者不道也。古者有姑布子卿，今之世，梁有唐舉，相人之形狀顏色而知其吉凶妖祥，世俗稱之。古之人無有也，學者不道也。故相形不如論心，論心不如擇術。形不勝心，心不勝術。術正而心順之，則形相雖惡而心術善，無害爲君子也；形相雖善而心術惡，無害爲小人也。君子之謂吉，小人之謂凶。故長短、小大、善惡、形相，非吉凶也。古之人無有也，學者不道也。葢帝堯長，帝舜短，文王長，周公短，仲尼長，子弓短。昔者衞靈公有臣曰公孫呂，身長七尺，面長三尺，焉廣三寸，鼻目耳具，而名動天下。楚之孫叔敖，期思之鄙人也，突禿長左，軒較之下，而以楚霸。葉公子高，微小短瘠，行若將不勝其衣。然白公之亂也，令尹子西、司馬子期皆死焉；葉公子高入據楚，誅白公，定楚國，如反手爾，仁義功名善於後世。故事不揣長，不揳大，不權輕重，亦將志乎爾。長短、大小、美惡形相，豈論也哉！且徐偃王之狀，目可瞻馬；仲尼之狀，面如蒙倛；周公之狀，身如斷菑；皋陶之狀，色如削瓜；閎夭之狀，面無見膚；傅說之狀，身如植鰭；伊尹之狀，面無須麋；禹跳，湯偏，堯、舜參牟子。從者將論志意，比類文學邪？直將差長短，辨美惡，而相欺傲邪？古者桀、紂長巨姣美，天下之傑也，筋力越勁，百人之敵也。然而身死國亡，爲天下大僇，後世言惡則必稽焉。是非容貌之患也，聞見之不衆，議論之卑爾。今世俗之亂君，鄉曲之儇子，莫不美麗姚冶，奇衣婦飾，血氣態度擬於女子；婦人莫不願得以爲夫，處女莫不願得以爲士，弃其親家而欲奔之者，比肩竝起。然而中君羞以爲臣，中父羞以爲子，中兄羞以爲弟，中人羞以爲友，俄則束乎有司而戮乎大市，莫不呼天啼哭，苦傷其今而後悔其始。是非容貌之患也，聞見之不衆，議論之卑爾。然則從者將孰可也？
 
@@ -469,7 +469,7 @@ Lời tựa ghi nhận nguồn gốc truyền bản của *Băng Giám* qua các
 
 ### Quyển Hạ (Thanh âm, bàn tay & tổng thể hành vi)
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Quyển Hạ mở rộng từ tai, mũi, nhân trung, miệng, răng, lưỡi, cổ, lưng, bàn tay, bụng, bước chân cho tới **khí – thần – thanh âm** ở đoạn kết rất đáng giá: **“Đoản tiểu tinh hãn giả, hình bất túc nhi thần hữu dư; trường đại sàm nhược giả, hình hữu dư nhi thần bất túc”** (*Người nhỏ nhắn nhưng lanh lợi là hình tuy nhỏ mà thần dư dả; người cao lớn mà yếu ớt là hình thừa mà thần thiếu*). Và ví von âm thanh: *tiếng vang sáng như khánh đá, rộng rãi như gọi giữa thung lũng* — trở về đúng nguyên tắc **Khí – Thần – Tâm đứng trên Hình**.
+**Dẫn đọc & Dịch ý tiếng Việt:** Quyển Hạ mở rộng từ tai, mũi, nhân trung, miệng, răng, lưỡi, cổ, lưng, bàn tay, bụng, bước chân cho tới **khí – thần – thanh âm** ở đoạn kết rất đáng giá: **“Đoản tiểu tinh hãn giả, hình bất túc nhi thần hữu dư; trường đại sàn nhược giả, hình hữu dư nhi thần bất túc”** (*Người nhỏ nhắn nhưng lanh lợi là hình tuy nhỏ mà thần dư dả; người cao lớn mà yếu ớt là hình thừa mà thần thiếu*). Và ví von âm thanh: *tiếng vang sáng như khánh đá, rộng rãi như gọi giữa thung lũng* — trở về đúng nguyên tắc **Khí – Thần – Tâm đứng trên Hình**.
 
 **Lưu ý đọc phản biện cổ văn:** Mở đầu Quyển Hạ chứa định kiến giới nặng nề (*“duy nữ phú chất... phu tất tang”*) và nhiều câu gán bệnh tật/đói nghèo/chết dữ vào nốt ruồi hay dáng răng. Độc giả chỉ xem như tư liệu văn bản học lịch sử, tuyệt đối không áp dụng trong đời sống hay y tế.
 > 惟女賦質，與男異禎。和媚有常者貴重，圓凸不秀者賤輕。瞼薄赤而少節，睛瑩澈而多貞。眼下氣青夫必喪，尾後色白男必憎。三角多嗔，為妨夫之霜刃；四白帶殺，作害子之青萍。
