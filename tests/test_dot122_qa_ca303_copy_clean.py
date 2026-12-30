@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN_PAT = re.compile(
-    r"Iron Rule|PARALLEL|\bparadigm\b|\bEngine\b|mỗ'\s*pattern|\bpredict\b|namespace|render special",
+    r"Iron Rule|PARALLEL|\bparadigm\b|\bEngine\b|mỗ'\s*pattern|\bpredict\b|namespace|render special|\bkey\b|\bcondition\w*\b|\bpass\b|short verdict",
     re.I,
 )
 

@@ -544,7 +544,7 @@ def check_condition(
 
     # ─── fallback: nếu chứa "hoa_ki" → conditional; ngược lại always
     if "hoa_ki" in key:
-        return False, f"key chưa map — coi như conditional (chưa pass)"
+        return False, "Mục chứa Hóa Kỵ chưa có điều kiện lọc riêng — tạm xếp nhóm chưa khớp"
 
     # Fallback safe: nếu không match pattern → coi là paradigm chung
     return True, "Nhận định chung (mục chưa có điều kiện lọc riêng)"
