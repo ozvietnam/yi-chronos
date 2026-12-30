@@ -24,6 +24,14 @@ const BAND_CLASS = {
   chua_do: "band-chua",
 };
 const bandClass = computed(() => BAND_CLASS[baseRate.value?.band] || "band-chua");
+const hasWilsonCi = computed(() => {
+  const br = baseRate.value;
+  return (
+    br != null &&
+    Number.isFinite(br.wilson95_low_pct) &&
+    Number.isFinite(br.wilson95_high_pct)
+  );
+});
 </script>
 
 <template>
@@ -39,6 +47,14 @@ const bandClass = computed(() => BAND_CLASS[baseRate.value?.band] || "band-chua"
         <span v-else>{{ baseRate.range_label }}</span>
       </div>
     </header>
+
+    <p v-if="hasWilsonCi" class="adr-wilson" data-test="adr-wilson-ci">
+      Khoảng tin cậy Wilson 95%: <strong>{{ baseRate.wilson95_low_pct }}%–{{ baseRate.wilson95_high_pct }}%</strong>
+      <span v-if="typeof baseRate.hit_count === 'number' && typeof baseRate.sample_size === 'number'">
+        ({{ baseRate.hit_count }}/{{ baseRate.sample_size }} mẫu)
+      </span>
+      <span v-if="baseRate.sample_space_id" class="adr-space">· {{ baseRate.sample_space_id }}</span>
+    </p>
 
     <p v-if="baseRate?.guidance_vi" class="adr-guidance">{{ baseRate.guidance_vi }}</p>
 
@@ -129,6 +145,19 @@ const bandClass = computed(() => BAND_CLASS[baseRate.value?.band] || "band-chua"
 .adr-rate.band-chua {
   background: var(--read-bg-soft);
   color: var(--read-text-dim);
+}
+.adr-wilson {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  color: var(--read-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.adr-wilson strong {
+  color: var(--read-heading);
+}
+.adr-space {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
 }
 .adr-guidance {
   margin: 0.5rem 0 0;

@@ -623,4 +623,85 @@ describe("WikiChuyenKhao12Phai.vue", () => {
     expect(src).not.toMatch(/#(?:7b5ea7|8b5cf6|a855f7|9333ea|6366f1|4f46e5|3b82f6|60a5fa)/i);
     expect(src).not.toContain("transition: all");
   });
+
+  it("hiển thị khoảng tin cậy Wilson 95%, hộp Tự điển chữ đơn Lục Thư 5 mục & hư từ bẻ câu", async () => {
+    const detailM4 = {
+      ...MOCK_DETAIL,
+      adr0002_context: {
+        base_rate: {
+          base_rate_pct: 37.92,
+          band: "pho_bien_nen",
+          label_vi: "Phổ biến nền",
+          range_label: "> 35%",
+          wilson95_low_pct: 34.45,
+          wilson95_high_pct: 41.52,
+          hit_count: 273,
+          sample_size: 720,
+          sample_space_id: "SP_BAT_TU_STRATIFIED_720",
+          guidance_vi: "Kiểm tra tỷ lệ nền.",
+        },
+        has_divergence: false,
+        da_thanh_truong_phai: [],
+      },
+      char_etymology_chars: [
+        {
+          char: "煞",
+          hanViet: "sát",
+          lucThu: "HINH_THANH",
+          lucThuLabelVi: "Hình thanh",
+          etymologySource: "Khang Hi Tự Điển (灬部)",
+          ancientCoreSenseVi: "Dòng lực gắt cần đề phòng và hóa giải.",
+          eraOrSchoolShifts: ["Bát Tự: thất sát", "Tử Vi: lục sát tinh"],
+          modernFalseFriendVi: "Không đồng nghĩa tai họa chắc chắn.",
+        },
+      ],
+      classical_particles: [
+        { token: "凡", hanViet: "phàm", operator: "UNIVERSAL_SCOPE", glossVi: "mọi trường hợp" },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/overview")) return { ok: true, json: async () => MOCK_OVERVIEW };
+        if (u.includes("/debate-graph")) return { ok: true, json: async () => ({ claims: [], edges: [], citations: [] }) };
+        if (u.includes("/monographs/")) return { ok: true, json: async () => detailM4 };
+        if (u.endsWith("/simulate-route")) return { ok: true, json: async () => ({ tier: "TIER_1_12STRATA", tier1_cards: [], retired_atom_ids: [] }) };
+        return { ok: false, status: 404 };
+      }),
+    );
+
+    app = createApp(WikiChuyenKhao12Phai);
+    app.mount(host);
+    await flush();
+
+    const wilson = host.querySelector('[data-test="adr-wilson-ci"]');
+    expect(wilson).not.toBeNull();
+    expect(wilson.textContent).toContain("34.45%–41.52%");
+    expect(wilson.textContent).toContain("273/720 mẫu");
+    expect(wilson.textContent).toContain("SP_BAT_TU_STRATIFIED_720");
+
+    const panel = host.querySelector('[data-test="luc-thu-panel"]');
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain("Lục Thư");
+    expect(panel.textContent).toContain("Hình thanh");
+    expect(panel.textContent).toContain("Nguồn gốc");
+    expect(panel.textContent).toContain("Khang Hi Tự Điển");
+    expect(panel.textContent).toContain("Nghĩa gốc");
+    expect(panel.textContent).toContain("Biến nghĩa đa phái");
+    expect(panel.textContent).toContain("Bẫy dịch nhầm hiện đại");
+    expect(panel.textContent).toContain("Không đồng nghĩa tai họa chắc chắn.");
+
+    const pt = host.querySelector('[data-test="classical-particles"]');
+    expect(pt).not.toBeNull();
+    expect(pt.textContent).toContain("凡");
+    expect(pt.textContent).toContain("phàm");
+
+    for (const file of ["WikiChuyenKhao12Phai.vue", "../WikiPopup.vue", "../WikiText.vue", "Adr0002PolyphonicCard.vue"]) {
+      const src = readFileSync(join(HERE, file), "utf8");
+      const styleBlock = src.slice(Math.max(0, src.indexOf("<style")));
+      expect(src).not.toMatch(/#(?:7b5ea7|8b5cf6|a855f7|9333ea|6366f1|4f46e5|3b82f6|60a5fa)/i);
+      expect(styleBlock).not.toContain("transition: all");
+    }
+  });
 });

@@ -31,6 +31,8 @@ from engine.yi_wiki.strata12_packs import (
 from engine.yi_wiki.strata12_ratchet import audit_strata12_packs
 from engine.yi_wiki.strata12_research import (
     build_debate_graph,
+    extract_particles_safe,
+    lookup_char_etymology_safe,
     render_monograph_pdf,
     search_lexicon_4col,
 )
@@ -112,6 +114,9 @@ def get_wiki_12_tang_monograph(slug: str) -> dict[str, Any]:
         adr_ctx = None
     if adr_ctx is not None:
         detail["adr0002_context"] = adr_ctx
+    quote_src = str(detail.get("source_quote_zh") or "")
+    detail["char_etymology_chars"] = lookup_char_etymology_safe(quote_src or str(detail.get("title_zh") or ""), limit=10)
+    detail["classical_particles"] = extract_particles_safe(quote_src)
     return detail
 
 
@@ -178,8 +183,11 @@ def search_wiki_12_tang_lexicon(
     limit: int = 50,
     offset: int = 0,
 ) -> dict[str, Any]:
-    """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` (Hán cổ, Hán-Việt có/không dấu, nghĩa Việt)."""
-    return search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
+    """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` + tự điển Lục Thư & hư từ cổ văn."""
+    res = search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
+    res["char_etymology_matches"] = lookup_char_etymology_safe(q, limit=6)
+    res["classical_particles"] = extract_particles_safe(q)
+    return res
 
 
 @router.get("/monographs/{slug}/debate-graph")

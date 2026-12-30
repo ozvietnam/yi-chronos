@@ -591,6 +591,37 @@ onMounted(loadOverview);
           </div>
         </div>
 
+        <div
+          v-if="detail.char_etymology_chars?.length || detail.classical_particles?.length"
+          class="ck12-card"
+          data-test="luc-thu-panel"
+        >
+          <h4>Tự điển chữ đơn Lục Thư &amp; hư từ bẻ câu cổ văn</h4>
+          <div v-if="detail.classical_particles?.length" class="ck12-particles" data-test="classical-particles">
+            <span v-for="(pt, idx) in detail.classical_particles" :key="idx" class="ck12-pt-chip">
+              <strong lang="zh-Hant" class="ck12-han">{{ pt.token }}</strong>
+              <span>{{ pt.hanViet }}</span>
+              <span v-if="pt.glossVi" class="ck12-dim">— {{ pt.glossVi }}</span>
+            </span>
+          </div>
+          <div v-if="detail.char_etymology_chars?.length" class="ck12-etym-grid">
+            <article v-for="ch in detail.char_etymology_chars" :key="ch.char" class="ck12-etym-item">
+              <header class="ck12-etym-head">
+                <span lang="zh-Hant" class="ck12-etym-glyph">{{ ch.char }}</span>
+                <b>{{ ch.hanViet }}</b>
+                <span class="ck12-claim-tag">{{ ch.lucThuLabelVi || ch.lucThu }}</span>
+              </header>
+              <dl class="ck12-etym-dl">
+                <div v-if="ch.lucThuLabelVi || ch.lucThu"><dt>Lục Thư</dt><dd>{{ ch.lucThuLabelVi || ch.lucThu }}</dd></div>
+                <div v-if="ch.etymologySource"><dt>Nguồn gốc</dt><dd>{{ ch.etymologySource }}</dd></div>
+                <div v-if="ch.ancientCoreSenseVi"><dt>Nghĩa gốc</dt><dd>{{ ch.ancientCoreSenseVi }}</dd></div>
+                <div v-if="ch.eraOrSchoolShifts?.length"><dt>Biến nghĩa đa phái</dt><dd>{{ ch.eraOrSchoolShifts.join(" · ") }}</dd></div>
+                <div v-if="ch.modernFalseFriendVi"><dt>Bẫy dịch nhầm hiện đại</dt><dd class="ck12-trap">{{ ch.modernFalseFriendVi }}</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
         <!-- Phần 3: Sơ đồ lực SVG trực tiếp (không v-html) & Mạch lập luận -->
         <div v-if="schemaNodes.length" class="ck12-card">
           <h4>{{ detail.image_schema.title_vi }}</h4>
@@ -876,4 +907,23 @@ onMounted(loadOverview);
 .ck12-sim-tier { margin: 0 0 6px; font-size: 0.9rem; }
 .ck12-retired { margin: 6px 0 0; font-size: 0.82rem; color: var(--read-text-dim, #baa78b); }
 .ck12-wp-file { display: block; color: var(--read-text-dim, #baa78b); font-size: 0.76rem; }
+.ck12-particles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ck12-pt-chip {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: baseline;
+  padding: 3px 8px; border-radius: 6px; font-size: 0.8rem;
+  border: 1px solid var(--read-border-strong, rgba(243, 201, 91, 0.46));
+  background: var(--read-cite-bg, rgba(243, 201, 91, 0.11));
+}
+.ck12-etym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.ck12-etym-item {
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(243, 201, 91, 0.22));
+  background: var(--read-bg-soft, #15110d);
+}
+.ck12-etym-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ck12-etym-glyph { font-size: 1.35rem; color: var(--read-han, #f3c95b); font-family: "Songti TC", "Noto Serif CJK TC", serif; }
+.ck12-etym-dl { margin: 0; display: grid; gap: 4px; font-size: 0.82rem; }
+.ck12-etym-dl dt { font-weight: 700; color: var(--read-han, #f3c95b); font-size: 0.74rem; }
+.ck12-etym-dl dd { margin: 0; color: var(--read-text, #efe5d4); line-height: 1.45; }
+.ck12-trap { color: var(--read-vermilion-text, #f3a699); }
 </style>

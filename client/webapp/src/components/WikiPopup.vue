@@ -21,6 +21,18 @@ const aliasList = computed(() => {
     return typeof a === "string" ? a.split(",").map((s) => s.trim()).filter(Boolean) : [];
   }
 });
+
+const etymology = computed(() => {
+  const raw = c.value?.etymology;
+  if (!raw || typeof raw !== "object") return null;
+  return {
+    lucThu: raw.lucThuLabelVi || raw.lucThu || "",
+    source: raw.etymologySource || "",
+    ancientCore: raw.ancientCoreSenseVi || "",
+    shifts: Array.isArray(raw.eraOrSchoolShifts) ? raw.eraOrSchoolShifts.filter(Boolean) : [],
+    falseFriend: raw.modernFalseFriendVi || "",
+  };
+});
 </script>
 
 <template>
@@ -32,8 +44,15 @@ const aliasList = computed(() => {
         <h3 class="wp-vi">{{ c.vi }}</h3>
         <small class="wp-id">Wiki #{{ c.id }}</small>
       </header>
-      <p v-if="c.note" class="wp-note">{{ c.note }}</p>
-      <p v-else class="wp-empty">(chưa có giải nghĩa)</p>
+      <p v-if="c.note && (!etymology || c.note !== etymology.ancientCore)" class="wp-note">{{ c.note }}</p>
+      <p v-else-if="!etymology" class="wp-empty">(chưa có giải nghĩa)</p>
+      <dl v-if="etymology" class="wp-etym" data-test="wp-luc-thu-box">
+        <div v-if="etymology.lucThu"><dt>Lục Thư</dt><dd>{{ etymology.lucThu }}</dd></div>
+        <div v-if="etymology.source"><dt>Nguồn gốc</dt><dd>{{ etymology.source }}</dd></div>
+        <div v-if="etymology.ancientCore"><dt>Nghĩa gốc</dt><dd>{{ etymology.ancientCore }}</dd></div>
+        <div v-if="etymology.shifts.length"><dt>Biến nghĩa đa phái</dt><dd>{{ etymology.shifts.join(" · ") }}</dd></div>
+        <div v-if="etymology.falseFriend"><dt>Bẫy dịch nhầm hiện đại</dt><dd class="wp-trap">{{ etymology.falseFriend }}</dd></div>
+      </dl>
       <div v-if="aliasList.length" class="wp-aliases">
         <span class="wp-alias-label">Tên khác:</span>
         <span v-for="a in aliasList" :key="a" class="wp-alias">{{ a }}</span>
@@ -81,6 +100,31 @@ const aliasList = computed(() => {
   margin: 0; line-height: 1.7; font-size: 0.9375rem; color: var(--read-text);
 }
 .wp-empty { color: var(--read-text-faint); font-style: italic; font-size: 0.875rem; }
+.wp-etym {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-han);
+  border-radius: 6px;
+  background: var(--read-cite-bg);
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.wp-etym dt {
+  font-weight: 700;
+  color: var(--read-han);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+}
+.wp-etym dd {
+  margin: 0.08rem 0 0;
+  color: var(--read-text);
+  line-height: 1.5;
+}
+.wp-trap {
+  color: var(--read-vermilion-text);
+}
 
 .wp-aliases {
   margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--read-border);
