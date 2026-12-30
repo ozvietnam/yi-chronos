@@ -1,0 +1,1078 @@
+{
+  "schema_version": "strata12.pack.v1",
+  "pack_id": "pack_trach_nhat_hiep_ky_mo_rong",
+  "work_package_id": "W-STRATA-04",
+  "axis_id": "TRUC_1_MENH_LY_T0",
+  "title_vi": "Gói Mở Rộng Trạch Nhật Hiệp Kỷ Biện Phương Thư (6 -> 12 chuyên khảo Kim Cương)",
+  "monographs": [
+    {
+      "slug": "trach-nhat-tue-duc-va-tue-duc-hop",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Tuế Đức và Tuế Đức Hợp theo nguyên lý Can Dương tự đắc — Can Âm tòng hợp",
+      "title_zh": "協紀辨方書・歲德與歲德合",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_YIN_YANG",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+      "summary_vi": "Hiệp Kỷ Biện Phương Thư chia rõ Tuế Đức thuộc cương thần và Tuế Đức Hợp thuộc nhu thần: năm Đinh Mùi (2027) lấy ngày can Nhâm và Đinh làm điểm tụ đức (chiếm 73/365 ngày = 20,00%). Việc đối ngoại cần quyết đoán ưu tiên can Nhâm, còn việc đối nội an gia phù hợp can Đinh.",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・歲德與歲德合 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Năm Can Dương lấy chính mình làm đức; năm Can Âm thuận hợp với Can Dương của cặp Ngũ Hợp để tụ phúc khí.",
+        "polemical_target_vi": "Phê phán thói gộp cứng Tuế Đức và Tuế Đức Hợp làm một mà quên phép phân việc ngoại cương (dùng Tuế Đức) và nội nhu (dùng Tuế Đức Hợp)."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "歲德",
+          "han_thuong": "歲德 (Đức thần chủ của năm)",
+          "viet_han_viet": "Tuế Đức",
+          "viet_giai_nghia": "Thần đức hàng đầu trong năm: năm Dương tự giữ ngôi, năm Âm lấy Can Dương hợp."
+        },
+        {
+          "han_co": "剛辰柔辰",
+          "han_thuong": "剛日與柔日 (Ngày Dương cứng · ngày Âm mềm)",
+          "viet_han_viet": "Cương thần Nhu thần",
+          "viet_giai_nghia": "Phân biệt Thiên Can Dương chủ việc đối ngoại và Thiên Can Âm chủ việc nội sự."
+        },
+        {
+          "han_co": "五陽干",
+          "han_thuong": "甲丙戊庚壬 (Năm Thiên Can Dương)",
+          "viet_han_viet": "Ngũ Dương Can",
+          "viet_giai_nghia": "Nhóm Can khởi đầu mang khí dương tự lập: Giáp, Bính, Mậu, Canh, Nhâm."
+        },
+        {
+          "han_co": "五陰干",
+          "han_thuong": "乙丁己辛癸 (Năm Thiên Can Âm)",
+          "viet_han_viet": "Ngũ Âm Can",
+          "viet_giai_nghia": "Nhóm Can nhu thuận tòng hợp với Can Dương tương ứng: Ất, Đinh, Kỷ, Tân, Quý."
+        },
+        {
+          "han_co": "外事內事",
+          "han_thuong": "外事以剛，內事以柔 (Ngoại cương nội nhu)",
+          "viet_han_viet": "Ngoại sự · Nội sự",
+          "viet_giai_nghia": "Nguyên tắc chọn ngày cổ điển: ký kết mở rộng dùng ngày cương, tu nội trị dùng ngày nhu."
+        },
+        {
+          "han_co": "廣聖曆",
+          "han_thuong": "廣聖曆 (Bộ lịch thời Đường dẫn trong Khảo Nguyên)",
+          "viet_han_viet": "Quảng Thánh lịch",
+          "viet_giai_nghia": "Thư tịch lịch pháp cổ được Hiệp Kỷ trích dẫn đối chứng vị trí Tuế Đức."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而",
+          "implicit_premise_vi": "Năm Can Dương lấy chính mình làm đức; năm Can Âm thuận hợp với Can Dương của cặp Ngũ Hợp để tụ phúc khí.",
+          "modern_meaning_vi": "Hiệp Kỷ Biện Phương Thư chia rõ Tuế Đức thuộc cương thần và Tuế Đức Hợp thuộc nhu thần: năm Đinh Mùi (2027) lấy ngày can Nhâm và Đinh làm điểm tụ đức (chiếm 73/365 ngày = 20,00%). Việc đối ngoại cần quyết đoán ưu tiên can Nhâm, còn việc đối nội an gia phù hợp can Đinh."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Có ngày mang Can Tuế Đức nhưng nếu đụng Tuế Phá hoặc Nhật Xung vẫn phải xét đồng bộ Địa Chi và hoàn cảnh thực tế.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・歲德與歲德合, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tue-duc-va-tue-duc-hop",
+          "source_quote_zh": "考原曰：歲德則五陽干當位自得，五陰干則取其合。蓋陽以自得為德，而陰以從陽為德也。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Hiệp Kỷ Biện Phương Thư chia rõ Tuế Đức thuộc cương thần và Tuế Đức Hợp thuộc nhu thần: năm Đinh Mùi (2027) lấy ngày can Nhâm và Đinh làm điểm tụ đức (chiếm 73/365 ngày = 20,00%). Việc đối ngoại cần quyết đoán ưu tiên can Nhâm, còn việc đối nội an gia phù hợp can Đinh.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Năm Can Dương lấy chính mình làm đức; năm Can Âm thuận hợp với Can Dương của cặp Ngũ Hợp để tụ phúc khí.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Phê phán thói gộp cứng Tuế Đức và Tuế Đức Hợp làm một mà quên phép phân việc ngoại cương (dùng Tuế Đức) và nội nhu (dùng Tuế Đức Hợp).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Có ngày mang Can Tuế Đức nhưng nếu đụng Tuế Phá hoặc Nhật Xung vẫn phải xét đồng bộ Địa Chi và hoàn cảnh thực tế.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-e1",
+          "to_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-c1",
+          "to_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-ctr1",
+          "to_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-rev1",
+          "to_claim_id": "clm-trach-nhat-tue-duc-va-tue-duc-hop-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Tuế Đức và Tuế Đức Hợp theo nguyên lý Can Dương tự đắc — Can Âm tòng hợp",
+        "source_image_vi": "協紀辨方書・歲德與歲德合",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trach-nhat-thien-y-nguyet-thien-hy",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Thiên Y và Thiên Hỷ đồng vị Trực Thành từ sinh khí Tam Hợp Nguyệt Kiến",
+      "title_zh": "協紀辨方書・天醫與天喜同位成日",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_RESONANCE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+      "summary_vi": "Hiệp Kỷ chứng minh Thiên Y và Thiên Hỷ thực chất cùng rơi vào điểm hậu tam hợp của Nguyệt Kiến (cách chi tháng 8 vị trí tiến thuận, trùng Trực Thành; chiếm 31/365 ngày = 8,49% năm 2027). Ý nghĩa sâu xa là mạch khí sinh sôi hai lần giúp chữa lành và thành tựu sự việc.",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・天醫與天喜同位成日 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Tam hợp lùi bốn chi sau Nguyệt Kiến chính là sinh khí trùng sinh (Thiên Y) đồng thời trùng với Trực Thành (Thiên Hỷ).",
+        "polemical_target_vi": "Phê phán sự mâu thuẫn của sách thông thư dân gian vừa dùng Trực Thành làm Thiên Hỷ lại vừa tách riêng Xuân Tuất Hạ Sửu gây tự mâu thuẫn."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "月天喜",
+          "han_thuong": "月天喜 (Cát tinh đồng vị Trực Thành)",
+          "viet_han_viet": "Nguyệt Thiên Hỷ",
+          "viet_giai_nghia": "Ngày Địa Chi lập Tam Hợp hoàn thành với Nguyệt Kiến, chủ khánh thành và hỷ sự."
+        },
+        {
+          "han_co": "生氣再轉",
+          "han_thuong": "月建後二辰復後二辰 (Sinh khí lớp thứ hai)",
+          "viet_han_viet": "Sinh khí tái chuyển",
+          "viet_giai_nghia": "Cơ chế quy nạp trong Hiệp Kỷ giải thích vì sao vị trí Trực Thành cũng là Thiên Y."
+        },
+        {
+          "han_co": "選擇宗鏡",
+          "han_thuong": "選擇宗鏡 (Sách tuyển chọn lịch cổ điển)",
+          "viet_han_viet": "Tuyển Trạch Tông Kính",
+          "viet_giai_nghia": "Bộ sách trạch nhật được Hiệp Kỷ trích dẫn để thống nhất lệ Thiên Hỷ."
+        },
+        {
+          "han_co": "墓庫成氣",
+          "han_thuong": "木火金水墓地成日 (Khí quy kho thành tựu)",
+          "viet_han_viet": "Mộ khố thành khí",
+          "viet_giai_nghia": "Trạng thái ngũ hành mùa hội tụ đủ lực: Hỏa quy Tuất, Kim quy Sửu, Thủy quy Thìn."
+        },
+        {
+          "han_co": "四孟月令",
+          "han_thuong": "寅申巳亥四孟月 (Bốn tháng khởi đầu bốn mùa)",
+          "viet_han_viet": "Tứ Mạnh nguyệt lệnh",
+          "viet_giai_nghia": "Các tháng Giêng, Tư, Bảy, Mười mở đầu Xuân Hạ Thu Đông — nơi lệ cổ hội tụ chặt nhất."
+        },
+        {
+          "han_co": "通書異同",
+          "han_thuong": "駁通書立成矛盾之說 (Phê bình sách thông thư)",
+          "viet_han_viet": "Thông thư dị đồng",
+          "viet_giai_nghia": "Phương pháp học thuật của Hiệp Kỷ loại bỏ các bảng sao chép sai lệch lâu đời."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生",
+          "implicit_premise_vi": "Tam hợp lùi bốn chi sau Nguyệt Kiến chính là sinh khí trùng sinh (Thiên Y) đồng thời trùng với Trực Thành (Thiên Hỷ).",
+          "modern_meaning_vi": "Hiệp Kỷ chứng minh Thiên Y và Thiên Hỷ thực chất cùng rơi vào điểm hậu tam hợp của Nguyệt Kiến (cách chi tháng 8 vị trí tiến thuận, trùng Trực Thành; chiếm 31/365 ngày = 8,49% năm 2027). Ý nghĩa sâu xa là mạch khí sinh sôi hai lần giúp chữa lành và thành tựu sự việc."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Thiên Y chỉ hỗ trợ tâm thế và thời điểm thuận tiện khi khám chữa hoặc kết nối, không thay thế phác đồ y khoa hay pháp lý hiện đại.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・天醫與天喜同位成日, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-thien-y-nguyet-thien-hy",
+          "source_quote_zh": "選擇宗鏡曰：天喜者，乃日辰與月建三合，與成日同位。按月建後二辰生氣也，又後二辰即生氣之生氣也，故曰天醫。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Hiệp Kỷ chứng minh Thiên Y và Thiên Hỷ thực chất cùng rơi vào điểm hậu tam hợp của Nguyệt Kiến (cách chi tháng 8 vị trí tiến thuận, trùng Trực Thành; chiếm 31/365 ngày = 8,49% năm 2027). Ý nghĩa sâu xa là mạch khí sinh sôi hai lần giúp chữa lành và thành tựu sự việc.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Tam hợp lùi bốn chi sau Nguyệt Kiến chính là sinh khí trùng sinh (Thiên Y) đồng thời trùng với Trực Thành (Thiên Hỷ).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Phê phán sự mâu thuẫn của sách thông thư dân gian vừa dùng Trực Thành làm Thiên Hỷ lại vừa tách riêng Xuân Tuất Hạ Sửu gây tự mâu thuẫn.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Thiên Y chỉ hỗ trợ tâm thế và thời điểm thuận tiện khi khám chữa hoặc kết nối, không thay thế phác đồ y khoa hay pháp lý hiện đại.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-e1",
+          "to_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-c1",
+          "to_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-ctr1",
+          "to_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-rev1",
+          "to_claim_id": "clm-trach-nhat-thien-y-nguyet-thien-hy-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Thiên Y và Thiên Hỷ đồng vị Trực Thành từ sinh khí Tam Hợp Nguyệt Kiến",
+        "source_image_vi": "協紀辨方書・天醫與天喜同位成日",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trach-nhat-tieu-hao-nguyet-be-xung",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Nguyệt Tiểu Hào trước tháng năm ngôi và lý lẽ đối xung Bế Nhật",
+      "title_zh": "協紀辨方書・月小耗與閉日之衝",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_REVERSAL",
+      "root_relation": "KHAC_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+      "summary_vi": "Hiệp Kỷ giải mã Nguyệt Tiểu Hào nằm ở vị trí tiến thuận 5 chi so với Nguyệt Kiến (ứng Trực Chấp, đối xung thẳng với Trực Bế, chiếm 32/365 ngày = 8,77% năm 2027). Bản chất là sự xung mở vào lúc cần đóng kho bảo tồn, nhắc quản trị chặt dòng tiền và kiểm soát hao hụt nhỏ thay vì hoảng sợ kiêng kỵ cực đoan.",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・月小耗與閉日之衝 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Cái gì đang ở trạng thái Bế (đóng giữ thu tàng) mà bị lực đối diện xung mở đột ngột sẽ sinh rò rỉ nhỏ — gọi là Tiểu Hào.",
+        "polemical_target_vi": "Bác bỏ cách hiểu sai của lịch cũ gắn nhãn Tý Địa Chi Độc Nhất làm Chi Đức hàng tháng hay đánh đồng Tiểu Hào với đại hung."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "小耗神",
+          "han_thuong": "月小耗 (Thần hao tổn nhỏ trong tháng)",
+          "viet_han_viet": "Nguyệt Tiểu Hào",
+          "viet_giai_nghia": "Ngày xung đối trực tiếp với Trực Bế trong tháng, dễ rò rỉ chi phí phụ."
+        },
+        {
+          "han_co": "氣絕之辰",
+          "han_thuong": "月建前五辰氣絕處 (Điểm suy kiệt tạm thời)",
+          "viet_han_viet": "Khí tuyệt chi thần",
+          "viet_giai_nghia": "Vị trí đối lập với pha thu bế, cần thận trọng khi xuất kho hoặc đầu tư dàn trải."
+        },
+        {
+          "han_co": "閉衝成損",
+          "han_thuong": "應閉而衝故致小耗 (Đáng đóng lại xung gây hao)",
+          "viet_han_viet": "Bế xung thành tổn",
+          "viet_giai_nghia": "Quy luật cơ học lý giải tại sao xung phá ngày Bế sinh tiêu hao."
+        },
+        {
+          "han_co": "歲枝德辨",
+          "han_thuong": "辨歲枝德與月小耗之別 (Phân biệt Tuế Chi Đức)",
+          "viet_han_viet": "Tuế Chi Đức biện",
+          "viet_giai_nghia": "Khảo chứng của Hiệp Kỷ tách bạch Tuế Chi Đức của năm khỏi ngộ nhận theo tháng."
+        },
+        {
+          "han_co": "月幹合",
+          "han_thuong": "月干五合之日 (Ngày hợp với Thiên Can tháng)",
+          "viet_han_viet": "Nguyệt Can hợp",
+          "viet_giai_nghia": "Trạng thái hợp hóa theo Thiên Can tháng, khác bản chất với Tuế Đức Hợp năm."
+        },
+        {
+          "han_co": "納財節制",
+          "han_thuong": "忌無預算開市納財 (Kiểm soát thu chi mở kho)",
+          "viet_han_viet": "Nạp tài tiết chế",
+          "viet_giai_nghia": "Ứng dụng thực tế nhắc đối chiếu hóa đơn và dự phòng chi phí phát sinh."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之",
+          "implicit_premise_vi": "Cái gì đang ở trạng thái Bế (đóng giữ thu tàng) mà bị lực đối diện xung mở đột ngột sẽ sinh rò rỉ nhỏ — gọi là Tiểu Hào.",
+          "modern_meaning_vi": "Hiệp Kỷ giải mã Nguyệt Tiểu Hào nằm ở vị trí tiến thuận 5 chi so với Nguyệt Kiến (ứng Trực Chấp, đối xung thẳng với Trực Bế, chiếm 32/365 ngày = 8,77% năm 2027). Bản chất là sự xung mở vào lúc cần đóng kho bảo tồn, nhắc quản trị chặt dòng tiền và kiểm soát hao hụt nhỏ thay vì hoảng sợ kiêng kỵ cực đoan."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Tiểu Hào chỉ cảnh báo khâu thu chi dễ phát sinh rò rỉ lặt vặt; nếu hợp đồng đã rà soát kỹ điều khoản tài chính vẫn vận hành bình thường.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・月小耗與閉日之衝, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-tieu-hao-nguyet-be-xung",
+          "source_quote_zh": "按小耗者小損也，舊歲破為歲小耗，則舊月破為月小耗，又為本月閉日之衝，應閉而衝之，是小耗也。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Hiệp Kỷ giải mã Nguyệt Tiểu Hào nằm ở vị trí tiến thuận 5 chi so với Nguyệt Kiến (ứng Trực Chấp, đối xung thẳng với Trực Bế, chiếm 32/365 ngày = 8,77% năm 2027). Bản chất là sự xung mở vào lúc cần đóng kho bảo tồn, nhắc quản trị chặt dòng tiền và kiểm soát hao hụt nhỏ thay vì hoảng sợ kiêng kỵ cực đoan.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Cái gì đang ở trạng thái Bế (đóng giữ thu tàng) mà bị lực đối diện xung mở đột ngột sẽ sinh rò rỉ nhỏ — gọi là Tiểu Hào.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Bác bỏ cách hiểu sai của lịch cũ gắn nhãn Tý Địa Chi Độc Nhất làm Chi Đức hàng tháng hay đánh đồng Tiểu Hào với đại hung.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Tiểu Hào chỉ cảnh báo khâu thu chi dễ phát sinh rò rỉ lặt vặt; nếu hợp đồng đã rà soát kỹ điều khoản tài chính vẫn vận hành bình thường.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-e1",
+          "to_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-c1",
+          "to_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-ctr1",
+          "to_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-rev1",
+          "to_claim_id": "clm-trach-nhat-tieu-hao-nguyet-be-xung-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "BALANCE_FULCRUM",
+        "title_vi": "Nguyệt Tiểu Hào trước tháng năm ngôi và lý lẽ đối xung Bế Nhật",
+        "source_image_vi": "協紀辨方書・月小耗與閉日之衝",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trach-nhat-quan-phu-bach-ho-tam-hop",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Quan Phù và Bạch Hổ như hai cánh tả văn hữu võ trong Tam Hợp Thái Tuế",
+      "title_zh": "協紀辨方書・官符文權與白虎武職",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_TRIAD",
+      "root_relation": "SINH_TA",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+      "summary_vi": "Năm Đinh Mùi (2027), Tam Hợp cục Hợi–Mão–Mùi đặt Mão và Hợi làm hai cánh Quan Phù – Bạch Hổ kề Thái Tuế (60/365 ngày = 16,44%). Hiệp Kỷ giải thích: hiểu đúng kết cấu Tam Hợp giúp kiểm soát rủi ro pháp lý – giấy tờ khi động thổ thay vì mê tín sợ hãi tên gọi Hổ/Phù.",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・官符文權與白虎武職 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Mỗi Địa Chi Thái Tuế luôn có hai chi Tam Hợp kề hai bên: chi đi trước phụ trách văn thư hành chính (Quan Phù), chi theo sau giữ vũ quyền chấp pháp (Bạch Hổ).",
+        "polemical_target_vi": "Phản biện lỗi gộp nhầm Quan Phù hàng tháng thành hung thần chung chung mà bỏ quên Quan Phù – Bạch Hổ gốc thuộc cấu trúc ba phương Thái Tuế của năm."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "地官符",
+          "han_thuong": "地官符 (Chi hợp phía trước Thái Tuế)",
+          "viet_han_viet": "Địa Quan Phù",
+          "viet_giai_nghia": "Cánh tam hợp đi trước Thái Tuế, chủ nhắc rà soát thủ tục văn bản hành chính."
+        },
+        {
+          "han_co": "年白虎",
+          "han_thuong": "歲後四辰白虎 (Chi hợp phía sau Thái Tuế)",
+          "viet_han_viet": "Tuế Bạch Hổ",
+          "viet_giai_nghia": "Cánh tam hợp đi sau Thái Tuế, tượng trưng trật tự kỷ cương và an toàn thi công."
+        },
+        {
+          "han_co": "引從文武",
+          "han_thuong": "引為文官，從為武職 (Trước văn sau võ)",
+          "viet_han_viet": "Dẫn tòng văn võ",
+          "viet_giai_nghia": "Cấu trúc đối xứng tả hữu quanh Thái Tuế trong phép luận Tam Hợp."
+        },
+        {
+          "han_co": "天官符",
+          "han_thuong": "臨官之位天官符 (Lâm Quan phương vị năm)",
+          "viet_han_viet": "Thiên Quan Phù",
+          "viet_giai_nghia": "Phân biệt Quan Phù theo vòng Trường Sinh của Can năm với Địa Quan Phù theo Chi."
+        },
+        {
+          "han_co": "畜官神",
+          "han_thuong": "廄牧之神與官符同位 (Súc Quan đồng cung)",
+          "viet_han_viet": "Súc Quan",
+          "viet_giai_nghia": "Thần sát cổ gắn với chuồng trại vật nuôi cùng nằm tại vị trí tiền tam hợp."
+        },
+        {
+          "han_co": "三方弔照",
+          "han_thuong": "三合三方相顧忌 (Chiếu ba góc Tam Hợp)",
+          "viet_han_viet": "Tam phương điếu chiếu",
+          "viet_giai_nghia": "Nguyên lý trạch nhật xét đồng thời cả ba đỉnh tam hợp trước khi tu tạo sơn hướng."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；",
+          "implicit_premise_vi": "Mỗi Địa Chi Thái Tuế luôn có hai chi Tam Hợp kề hai bên: chi đi trước phụ trách văn thư hành chính (Quan Phù), chi theo sau giữ vũ quyền chấp pháp (Bạch Hổ).",
+          "modern_meaning_vi": "Năm Đinh Mùi (2027), Tam Hợp cục Hợi–Mão–Mùi đặt Mão và Hợi làm hai cánh Quan Phù – Bạch Hổ kề Thái Tuế (60/365 ngày = 16,44%). Hiệp Kỷ giải thích: hiểu đúng kết cấu Tam Hợp giúp kiểm soát rủi ro pháp lý – giấy tờ khi động thổ thay vì mê tín sợ hãi tên gọi Hổ/Phù."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Cách cục Quan Phù / Bạch Hổ chỉ là mô hình nhắc kiểm tra kỹ giấy phép xây dựng và hợp đồng, không dự báo kiện tụng cố định.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・官符文權與白虎武職, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-quan-phu-bach-ho-tam-hop",
+          "source_quote_zh": "按官符白虎，歲三合也，太歲之引從也。引為文曰官符，從為武曰白虎；陰陽家最重山向並論三方。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Năm Đinh Mùi (2027), Tam Hợp cục Hợi–Mão–Mùi đặt Mão và Hợi làm hai cánh Quan Phù – Bạch Hổ kề Thái Tuế (60/365 ngày = 16,44%). Hiệp Kỷ giải thích: hiểu đúng kết cấu Tam Hợp giúp kiểm soát rủi ro pháp lý – giấy tờ khi động thổ thay vì mê tín sợ hãi tên gọi Hổ/Phù.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Mỗi Địa Chi Thái Tuế luôn có hai chi Tam Hợp kề hai bên: chi đi trước phụ trách văn thư hành chính (Quan Phù), chi theo sau giữ vũ quyền chấp pháp (Bạch Hổ).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Phản biện lỗi gộp nhầm Quan Phù hàng tháng thành hung thần chung chung mà bỏ quên Quan Phù – Bạch Hổ gốc thuộc cấu trúc ba phương Thái Tuế của năm.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Cách cục Quan Phù / Bạch Hổ chỉ là mô hình nhắc kiểm tra kỹ giấy phép xây dựng và hợp đồng, không dự báo kiện tụng cố định.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-e1",
+          "to_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-c1",
+          "to_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-ctr1",
+          "to_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-rev1",
+          "to_claim_id": "clm-trach-nhat-quan-phu-bach-ho-tam-hop-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "ROOT_BRANCH_FLOW",
+        "title_vi": "Quan Phù và Bạch Hổ như hai cánh tả văn hữu võ trong Tam Hợp Thái Tuế",
+        "source_image_vi": "協紀辨方書・官符文權與白虎武職",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trach-nhat-khai-be-sinh-tang-doi-luu",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Cặp Trực Khai và Bế như cơ chế đóng mở sinh khí khép kín một chu kỳ",
+      "title_zh": "協紀辨方書・開為生氣與閉終復建",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_CYCLE",
+      "root_relation": "DONG_DANG",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+      "summary_vi": "Hiệp Kỷ đối chiếu Kinh Dịch để chỉ rõ hai trực cuối vòng là Khai (bước 10 tiến mở lối) và Bế (bước 11 thu giữ nguồn khí), chiếm tổng 62/365 ngày = 16,99% năm 2027. Không có Bế để bảo toàn thì mọi sự Khai đều phát tán non yếu — doanh nghiệp cần cả ngày mở thị trường (Khai) lẫn ngày khóa quy trình – bảo mật kho (Bế).",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・開為生氣與閉終復建 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Chu kỳ 12 Trực không thể chỉ có Khai mà bỏ Bế: mầm sống chỉ nảy thành nhịp Kiến mới nếu đã trải qua bước Bế tàng khí đủ độ.",
+        "polemical_target_vi": "Phê phán thói chỉ tôn Trực Khai và xem thường Trực Bế như ngày xấu vứt bỏ, quên quy luật tích lũy nội lực trước khi khởi sự."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "開氣生發",
+          "han_thuong": "十即一也開為生氣 (Mười quay về một khởi sinh)",
+          "viet_han_viet": "Khai khí sinh phát",
+          "viet_giai_nghia": "Trạng thái mở lối đưa dự án hay giao dịch ra ánh sáng vào cuối chu kỳ trước."
+        },
+        {
+          "han_co": "閉藏蓄銳",
+          "han_thuong": "不閉則物不能生 (Có bế tàng mới đủ lực sinh)",
+          "viet_han_viet": "Bế tàng súc nhuệ",
+          "viet_giai_nghia": "Chức năng tích lũy nội lực và khóa kín rủi ro ở bước khép vòng 12 Trực."
+        },
+        {
+          "han_co": "復建之機",
+          "han_thuong": "唯能閉故復能建 (Nhờ biết đóng mới dựng lại được)",
+          "viet_han_viet": "Phục Kiến chi cơ",
+          "viet_giai_nghia": "Mối liên kết liên hoàn từ Trực Bế chuyển sang Trực Kiến của tháng/chu kỳ mới."
+        },
+        {
+          "han_co": "發天地房",
+          "han_thuong": "禮記月令閉蟄發房 (Đóng hang ủ mầm qua đông)",
+          "viet_han_viet": "Phát thiên địa phòng",
+          "viet_giai_nghia": "Điển tích Lễ Ký được Hiệp Kỷ dùng để giảng nguyên tắc bảo tồn khí lực."
+        },
+        {
+          "han_co": "十極數歸",
+          "han_thuong": "自建至此而十為極數 (Số 10 cực độ chuyển vòng)",
+          "viet_han_viet": "Thập cực số quy",
+          "viet_giai_nghia": "Lý giải toán học cổ đại về sự quay vòng từ mười về một trong hệ đếm 12 chi."
+        },
+        {
+          "han_co": "修倉補垣",
+          "han_thuong": "閉日宜修庫築堤防漏 (Ngày Bế hợp sửa kho đắp đê)",
+          "viet_han_viet": "Tu thương bổ viên",
+          "viet_giai_nghia": "Ứng dụng thực tiễn của ngày Bế: bảo trì hệ thống, vá lỗi, chốt sổ."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物",
+          "implicit_premise_vi": "Chu kỳ 12 Trực không thể chỉ có Khai mà bỏ Bế: mầm sống chỉ nảy thành nhịp Kiến mới nếu đã trải qua bước Bế tàng khí đủ độ.",
+          "modern_meaning_vi": "Hiệp Kỷ đối chiếu Kinh Dịch để chỉ rõ hai trực cuối vòng là Khai (bước 10 tiến mở lối) và Bế (bước 11 thu giữ nguồn khí), chiếm tổng 62/365 ngày = 16,99% năm 2027. Không có Bế để bảo toàn thì mọi sự Khai đều phát tán non yếu — doanh nghiệp cần cả ngày mở thị trường (Khai) lẫn ngày khóa quy trình – bảo mật kho (Bế)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Phân định Khai hay Bế giúp chọn đúng loại việc phù hợp trạng thái tâm lý và vận hành, không dùng để trì hoãn cấp cứu hay xử lý khẩn cấp.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・開為生氣與閉終復建, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-khai-be-sinh-tang-doi-luu",
+          "source_quote_zh": "開之云者，十即一也，故開為生氣也；氣始萌芽不閉，則發天地之房而物不能以生，故受以閉終焉，唯其能閉故復能建。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Hiệp Kỷ đối chiếu Kinh Dịch để chỉ rõ hai trực cuối vòng là Khai (bước 10 tiến mở lối) và Bế (bước 11 thu giữ nguồn khí), chiếm tổng 62/365 ngày = 16,99% năm 2027. Không có Bế để bảo toàn thì mọi sự Khai đều phát tán non yếu — doanh nghiệp cần cả ngày mở thị trường (Khai) lẫn ngày khóa quy trình – bảo mật kho (Bế).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Chu kỳ 12 Trực không thể chỉ có Khai mà bỏ Bế: mầm sống chỉ nảy thành nhịp Kiến mới nếu đã trải qua bước Bế tàng khí đủ độ.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Phê phán thói chỉ tôn Trực Khai và xem thường Trực Bế như ngày xấu vứt bỏ, quên quy luật tích lũy nội lực trước khi khởi sự.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Phân định Khai hay Bế giúp chọn đúng loại việc phù hợp trạng thái tâm lý và vận hành, không dùng để trì hoãn cấp cứu hay xử lý khẩn cấp.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-e1",
+          "to_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-c1",
+          "to_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-ctr1",
+          "to_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-rev1",
+          "to_claim_id": "clm-trach-nhat-khai-be-sinh-tang-doi-luu-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "PHASE_WAVE_12",
+        "title_vi": "Cặp Trực Khai và Bế như cơ chế đóng mở sinh khí khép kín một chu kỳ",
+        "source_image_vi": "協紀辨方書・開為生氣與閉終復建",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "kind": "PRINCIPLE",
+      "school": "trach_nhat",
+      "title_vi": "Hai cực Kiến – Phá và phản biện lối xem ngày chỉ nhìn đơn lẻ một nhãn Trực",
+      "title_zh": "協紀辨方書・建除參錯陰陽辯",
+      "cts_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+      "primary_source_url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B704",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "epistemic_tier": "TIER_A_DERIVABLE",
+      "root_principle_id": "ROOT_YIN_YANG",
+      "root_relation": "TA_KHAC",
+      "rhetoric_operators": [
+        "TA_TUONG_NGON_LY",
+        "TINH_LUOC"
+      ],
+      "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+      "summary_vi": "Chính Khâm Định Hiệp Kỷ Biện Phương Thư tự khẳng định giới hạn của 12 Trực: cặp cực trị Trực Kiến (đồng chi tháng) và Trực Phá (xung chi tháng) chiếm đúng 60/365 ngày = 16,44% năm 2027, nhưng bản thân nhãn Kiến/Phá chưa định cát hung nếu không đặt vào việc cụ thể (như Phá hợp phá dỡ cũ, Kiến kỵ phá thổ quá tải).",
+      "source_note_vi": "Trích đối chứng từ 協紀辨方書・建除參錯陰陽辯 (tư liệu công khai, đo 365 ngày 2027 qua sxtwl).",
+      "author_context": {
+        "era_vi": "Thanh (Càn Long năm thứ 6, 1741)",
+        "authors_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư (Doãn Lộc · Mai Cốc Thành hiệu đính)",
+        "foundational_axioms_vi": "Chuỗi 12 Trực chỉ là bánh răng luân chuyển tự nhiên (60/365 ngày = 16,44% rơi vào hai cực Kiến hoặc Phá); cát hung thật chỉ phát sinh khi đối chiếu tính chất việc với Nhị Khí Ngũ Hành.",
+        "polemical_target_vi": "Phê phán trực diện lối mê tín tách rời 12 Trực khỏi thực tế công việc, biến công cụ lịch pháp thành giáo điều cứng nhắc."
+      },
+      "lexicon_4col": [
+        {
+          "han_co": "建破對極",
+          "han_thuong": "月建與月破對衝兩端 (Hai đầu đối xung trong tháng)",
+          "viet_han_viet": "Kiến Phá đối cực",
+          "viet_giai_nghia": "Ngày Kiến mang lực tập trung cực đại; ngày Phá nằm đối xứng giải tỏa hoặc tháo dỡ."
+        },
+        {
+          "han_co": "輪轉自然",
+          "han_thuong": "十二辰自然輪轉 (Nhịp xoay tự nhiên 12 chi)",
+          "viet_han_viet": "Luân chuyển tự nhiên",
+          "viet_giai_nghia": "Khẳng định vòng 12 Trực là chu kỳ cơ học của lịch, không mang quyền năng siêu nhiên."
+        },
+        {
+          "han_co": "參以萬事",
+          "han_thuong": "因事制宜擇日 (Đối chiếu đúng tính chất từng việc)",
+          "viet_han_viet": "Tham dĩ vạn sự",
+          "viet_giai_nghia": "Nguyên tắc vàng chọn ngày: cùng một ngày Phá nhưng xấu cho khai trương lại hợp cho giải phóng mặt bằng."
+        },
+        {
+          "han_co": "二氣錯行",
+          "han_thuong": "參錯陰陽二氣五行 (Phối hợp Âm Dương Ngũ Hành)",
+          "viet_han_viet": "Nhị khí thác hành",
+          "viet_giai_nghia": "Yêu cầu kết hợp Ngũ Hành bản mệnh/hướng sự việc thay vì đọc máy móc một nhãn ngày."
+        },
+        {
+          "han_co": "建前危後",
+          "han_thuong": "淮南子前三後五之說 (Trước Bình sau Nguy)",
+          "viet_han_viet": "Kiến tiền Nguy hậu",
+          "viet_giai_nghia": "Câu dẫn từ Hoài Nam Tử giải thích vị trí cân bằng của Trực Bình và cảnh giác của Trực Nguy."
+        },
+        {
+          "han_co": "除舊開新",
+          "han_thuong": "破除積弊以迎新局 (Phá cái cũ mở nhịp mới)",
+          "viet_han_viet": "Trừ cựu khai tân",
+          "viet_giai_nghia": "Góc nhìn biện chứng cho thấy ngay cả ngày Trực Phá vẫn có ích khi dứt bỏ trì trệ."
+        }
+      ],
+      "rhetoric_unpacking": [
+        {
+          "operator": "TA_TUONG_NGON_LY",
+          "han_snippet": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫",
+          "implicit_premise_vi": "Chuỗi 12 Trực chỉ là bánh răng luân chuyển tự nhiên (60/365 ngày = 16,44% rơi vào hai cực Kiến hoặc Phá); cát hung thật chỉ phát sinh khi đối chiếu tính chất việc với Nhị Khí Ngũ Hành.",
+          "modern_meaning_vi": "Chính Khâm Định Hiệp Kỷ Biện Phương Thư tự khẳng định giới hạn của 12 Trực: cặp cực trị Trực Kiến (đồng chi tháng) và Trực Phá (xung chi tháng) chiếm đúng 60/365 ngày = 16,44% năm 2027, nhưng bản thân nhãn Kiến/Phá chưa định cát hung nếu không đặt vào việc cụ thể (như Phá hợp phá dỡ cũ, Kiến kỵ phá thổ quá tải)."
+        }
+      ],
+      "epistemic_stop_boundary_vi": "Mọi nhãn Kiến/Phá chỉ là trục tham chiếu nhịp thời gian cổ điển; quyết định tiến độ công việc phải căn cứ nguồn lực nhân sự và thời tiết thực.",
+      "discourse_claims": [
+        {
+          "claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-e1",
+          "claim_type": "EVIDENCE",
+          "school": "trach_nhat",
+          "statement_vi": "Nguyên văn cổ tịch (協紀辨方書・建除參錯陰陽辯, tư liệu công khai).",
+          "source_urn": "urn:yi:wikisource:hiep-ky-bien-phuong-thu:trach-nhat-kien-pha-cuc-tri-hai-chieu",
+          "source_quote_zh": "止以建除論吉凶未甚彰顯著明也，此建則彼除，十二辰自然輪轉耳；迨夫參以萬事、錯以二氣五行，然後吉凶生焉。",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-c1",
+          "claim_type": "CLAIM",
+          "school": "trach_nhat",
+          "statement_vi": "Chính Khâm Định Hiệp Kỷ Biện Phương Thư tự khẳng định giới hạn của 12 Trực: cặp cực trị Trực Kiến (đồng chi tháng) và Trực Phá (xung chi tháng) chiếm đúng 60/365 ngày = 16,44% năm 2027, nhưng bản thân nhãn Kiến/Phá chưa định cát hung nếu không đặt vào việc cụ thể (như Phá hợp phá dỡ cũ, Kiến kỵ phá thổ quá tải).",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-q1",
+          "claim_type": "CONTEXT",
+          "school": "trach_nhat",
+          "statement_vi": "Chuỗi 12 Trực chỉ là bánh răng luân chuyển tự nhiên (60/365 ngày = 16,44% rơi vào hai cực Kiến hoặc Phá); cát hung thật chỉ phát sinh khi đối chiếu tính chất việc với Nhị Khí Ngũ Hành.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-ctr1",
+          "claim_type": "COUNTER",
+          "school": "trach_nhat",
+          "statement_vi": "Phê phán trực diện lối mê tín tách rời 12 Trực khỏi thực tế công việc, biến công cụ lịch pháp thành giáo điều cứng nhắc.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        },
+        {
+          "claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-rev1",
+          "claim_type": "REVERSAL_BOUNDARY",
+          "school": "trach_nhat",
+          "statement_vi": "Mọi nhãn Kiến/Phá chỉ là trục tham chiếu nhịp thời gian cổ điển; quyết định tiến độ công việc phải căn cứ nguồn lực nhân sự và thời tiết thực.",
+          "epistemic_tier": "TIER_A_DERIVABLE"
+        }
+      ],
+      "discourse_edges": [
+        {
+          "from_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-e1",
+          "to_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-c1",
+          "relation": "SUPPORTS",
+          "rationale_vi": "Dẫn nguyên văn Hiệp Kỷ Biện Phương Thư làm căn cứ."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-c1",
+          "to_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-q1",
+          "relation": "QUALIFIES",
+          "rationale_vi": "Nêu tiên đề điều kiện để tránh suy diễn sai bối cảnh."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-ctr1",
+          "to_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-c1",
+          "relation": "OPPOSES",
+          "rationale_vi": "Phản biện cách đọc máy móc và sách lịch sao chép sai."
+        },
+        {
+          "from_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-rev1",
+          "to_claim_id": "clm-trach-nhat-kien-pha-cuc-tri-hai-chieu-c1",
+          "relation": "REVERSES_UNDER",
+          "rationale_vi": "Xác định ranh giới dừng suy diễn thực tế."
+        }
+      ],
+      "image_schema": {
+        "schema_type": "CONTAINER_BOUNDARY",
+        "title_vi": "Hai cực Kiến – Phá và phản biện lối xem ngày chỉ nhìn đơn lẻ một nhãn Trực",
+        "source_image_vi": "協紀辨方書・建除參錯陰陽辯",
+        "nodes": [
+          {
+            "label_vi": "Nguyên văn Hiệp Kỷ",
+            "role": "căn cứ"
+          },
+          {
+            "label_vi": "Điều kiện Can Chi",
+            "role": "biên áp dụng"
+          },
+          {
+            "label_vi": "Đo lịch 365 ngày",
+            "role": "tỷ lệ nền"
+          },
+          {
+            "label_vi": "Chọn việc phù hợp",
+            "role": "kết luận"
+          }
+        ],
+        "vectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "label_vi": "xác lập"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label_vi": "kiểm chứng"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "label_vi": "ứng dụng"
+          }
+        ]
+      }
+    }
+  ],
+  "rule_cards": []
+}
