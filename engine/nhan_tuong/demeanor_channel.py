@@ -12,7 +12,7 @@ from typing import Any
 from engine.nhan_tuong.schemas import DemeanorInput
 
 _THANH_AM_MAP: dict[str, str] = {
-    "trong_vang": "Phát âm sáng, rõ ràng, không hụt — gợi trạng thái tinh thần khá tỉnh táo tại t_now.",
+    "trong_vang": "Phát âm sáng, rõ ràng, không hụt — gợi trạng thái tinh thần khá tỉnh táo hiện tại.",
     "tram_am": "Âm sắc trầm và chậm — thường gắn với nhịp thở sâu, ổn định.",
     "nhanh_gap": "Nhịp nói nhanh, gấp — có thể phản ánh hưng phấn hoặc áp lực thời gian ngắn hạn.",
     "nho_nhe": "Âm lượng nhỏ, nhẹ — tránh gán thành 'yếu đuối'; có thể do bối cảnh yên tĩnh hoặc thói quen.",
@@ -37,11 +37,11 @@ def analyze_demeanor(dm: DemeanorInput) -> dict[str, Any]:
     if dm.gio_ngu_dem_qua is not None:
         if dm.gio_ngu_dem_qua < 6.0:
             thieu_ngu = True
-            lifestyle_flags.append(f"Ngủ ít ({dm.gio_ngu_dem_qua:.1f} giờ): giải thích trực tiếp sắc thái mệt/mắt nặng tại t_now.")
+            lifestyle_flags.append(f"Ngủ ít ({dm.gio_ngu_dem_qua:.1f} giờ): giải thích trực tiếp sắc thái mệt, mắt nặng hiện tại.")
         elif dm.gio_ngu_dem_qua >= 7.0:
             lifestyle_flags.append(f"Giấc ngủ tốt ({dm.gio_ngu_dem_qua:.1f} giờ): thuận lợi cho sự tỉnh táo hiện trường.")
     if dm.muc_cang_thang_1_5 is not None and dm.muc_cang_thang_1_5 >= 4:
-        lifestyle_flags.append(f"Căng thẳng cao ({dm.muc_cang_thang_1_5}/5): dễ tạo thời thái gồng vai, cau mày (AU4).")
+        lifestyle_flags.append(f"Căng thẳng cao ({dm.muc_cang_thang_1_5}/5): dễ tạo thời thái gồng vai, cau mày.")
     if dm.van_dong_tuan_nay == "it":
         lifestyle_flags.append("Vận động ít trong tuần: có thể làm nhịp hơi thở nông hơn thường lệ.")
     elif dm.van_dong_tuan_nay == "deu":

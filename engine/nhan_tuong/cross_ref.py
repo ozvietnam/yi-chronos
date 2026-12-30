@@ -18,10 +18,10 @@ _DIAMOND_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "dia
 
 ETHICS_AND_LIMITS: tuple[str, ...] = (
     "Thứ bậc bắt buộc: Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành (Tuân Tử: hình tướng không thắng được tâm, tâm không thắng được phương pháp rèn).",
-    "KHÔNG kỳ thị ngoại hình bẩm sinh, KHÔNG chấm điểm đẹp–xấu hay gắn nhãn sang hèn/đạo đức từ ảnh tĩnh.",
-    "KHÔNG thay thế chẩn đoán y khoa, KHÔNG dự báo tuổi thọ, bệnh tật hay giàu nghèo (Iron Rule #9).",
-    "Khóa Zero-Storage: ảnh/đặc trưng chỉ xử lý tạm trong RAM rồi hủy ngay (0 lưu đĩa/DB, 0 vector sinh trắc PII).",
-    "Mệnh là động từ (Iron Rule #8): kết quả dùng để tự quán sát và điều tiết thói quen hiện tại tại t_now.",
+    "Không kỳ thị ngoại hình bẩm sinh, không chấm điểm đẹp–xấu hay gắn nhãn sang hèn, đạo đức từ ảnh tĩnh.",
+    "Không thay thế chẩn đoán y khoa; không dự báo tuổi thọ, bệnh tật hay giàu nghèo.",
+    "Bảo mật tuyệt đối: ảnh chỉ phân tích tạm thời trong bộ nhớ rồi xóa sạch ngay, không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+    "Mệnh là động từ: kết quả dùng để tự quan sát và điều chỉnh thói quen sống hiện tại.",
 )
 
 
@@ -37,6 +37,23 @@ def _load_nhan_tuong_cards() -> list[dict[str, Any]]:
     return cards
 
 
+def _clean_card_statement_vi(text: str) -> str:
+    cleaned = str(text or "")
+    for old, new in (
+        ("KHÔNG lưu ảnh/vector PII", "không lưu ảnh hay dữ liệu sinh trắc cá nhân"),
+        ("không lưu ảnh/vector PII", "không lưu ảnh hay dữ liệu sinh trắc cá nhân"),
+        ("vector PII", "dữ liệu sinh trắc cá nhân"),
+        ("tại hiện trường (t_now)", "hiện tại"),
+        ("hiện trường (t_now)", "hiện tại"),
+        ("tại t_now", "hiện tại"),
+        ("(t_now)", "hiện tại"),
+        ("t_now", "hiện tại"),
+        ("Iron Rule", "Nguyên tắc đạo đức"),
+    ):
+        cleaned = cleaned.replace(old, new)
+    return " ".join(cleaned.split())
+
+
 def evaluate_strata12_cards(facts: dict[str, Any]) -> list[dict[str, Any]]:
     """Chạy bộ định tuyến AST `route_progressive_reading` trên gói 12 tầng Nhân Tướng."""
     cards = _load_nhan_tuong_cards()
@@ -44,7 +61,17 @@ def evaluate_strata12_cards(facts: dict[str, Any]) -> list[dict[str, Any]]:
         return []
     full_facts = {"school_active": True, **facts}
     routed = route_progressive_reading("nhan_tuong_hoc", full_facts, cards, is_paid_reading=True)
-    return routed.get("tier1_cards") or []
+    raw_cards = routed.get("tier1_cards") or []
+    result: list[dict[str, Any]] = []
+    for raw in raw_cards:
+        item = dict(raw)
+        cid = str(item.get("card_id") or "")
+        meta = _CLASSIC_FRIENDLY_META.get(cid)
+        item["title_vi"] = meta[0] if meta else "Cổ tịch đối chiếu"
+        if "active_statement_vi" in item:
+            item["active_statement_vi"] = _clean_card_statement_vi(item["active_statement_vi"])
+        result.append(item)
+    return result
 
 
 def build_cross_ref_t0_tnow(
@@ -56,7 +83,7 @@ def build_cross_ref_t0_tnow(
     if t0 is None:
         return {
             "provided": False,
-            "note_vi": "Chưa đính kèm hồ sơ Tử Vi / Bát Tự (t_0). Hệ thống đang đọc độc lập trục hiện trường t_now.",
+            "note_vi": "Chưa đính kèm hồ sơ Tử Vi / Bát Tự. Hệ thống đang đọc độc lập trạng thái hiện tại.",
             "bridges": [],
             "adr0042_guard": None,
         }
@@ -66,22 +93,22 @@ def build_cross_ref_t0_tnow(
 
     if t0.nhat_chu_hanh:
         bridges.append(
-            f"Trục t_0 (Bát Tự): Nhật chủ hành {t0.nhat_chu_hanh.title()}"
+            f"Lá số ngày sinh (Bát Tự): Nhật chủ hành {t0.nhat_chu_hanh.title()}"
             + (f" ({t0.vuong_nhuoc})" if t0.vuong_nhuoc else "")
-            + " ↔ Trục t_now: xét theo cặp Cương–Nhu (*Băng Giám* ch.2: thiếu bồi, dư tiết) qua thói quen sống hiện tại."
+            + " ↔ Trạng thái hiện tại: xét theo cặp Cương–Nhu (Băng Giám ch.2: thiếu bồi, dư tiết) qua thói quen sống hằng ngày."
         )
     if t0.menh_chinh_tinh:
         stars = ", ".join(t0.menh_chinh_tinh)
         bridges.append(
-            f"Trục t_0 (Tử Vi): Cung Mệnh có {stars} ↔ Trục t_now: quan sát cách các xu hướng bẩm phú đang được vận hành qua Thần khí và hành vi thực tế (KHÔNG gán định mệnh tĩnh)."
+            f"Lá số ngày sinh (Tử Vi): Cung Mệnh có {stars} ↔ Trạng thái hiện tại: quan sát cách các xu hướng bẩm phú đang được vận hành qua Thần khí và hành vi thực tế (không gán định mệnh tĩnh)."
         )
     if flags["thieu_ngu"] or flags["chi_la_thoi_thai"]:
         bridges.append(
-            "Hiện trường t_now đang có nhiễu nghỉ ngơi/áp lực ngắn hạn: tách riêng mệt mỏi hôm nay khỏi cấu trúc dài hạn t_0 trước khi tự rút kết luận."
+            "Trạng thái hiện tại đang chịu ảnh hưởng nghỉ ngơi hoặc áp lực ngắn hạn: tách riêng mệt mỏi hôm nay khỏi lá số ngày sinh trước khi tự rút kết luận."
         )
     if face["selfie_distortion_warning"]["detected"]:
         bridges.append(
-            "Ảnh khuôn mặt dính cảnh báo méo góc selfie (Ward 2018): chỉ dùng kênh (d) Thần khí/sinh hoạt để đối chiếu với t_0."
+            "Ảnh khuôn mặt dính cảnh báo méo góc chụp gần (Ward 2018): chỉ dùng kênh Thần khí và sinh hoạt để đối chiếu với lá số ngày sinh."
         )
     if t0.van_hien_tai_ghi_chu:
         bridges.append(f"Bối cảnh vận hiện tại (tự ghi chú): {t0.van_hien_tai_ghi_chu}")
@@ -89,8 +116,8 @@ def build_cross_ref_t0_tnow(
     adr0042_guard = None
     if t0.self_party_pct is not None and t0.self_party_pct >= 80.0:
         adr0042_guard = (
-            f"Lưu ý ADR-0042: lá Bát Tự có phe mình {t0.self_party_pct:.1f}% (>= 80%). "
-            "Khi tham chiếu chéo t_0 ↔ t_now, nêu song song hai cách đọc và KHÔNG tự ý đổi dụng thần đã tính."
+            f"Lưu ý lá số đặc biệt: Bát Tự có phe mình {t0.self_party_pct:.1f}% (>= 80%). "
+            "Khi đối chiếu với trạng thái hiện tại, nên đọc song song hai góc nhìn và không tự ý đổi dụng thần đã tính."
         )
 
     return {
@@ -98,7 +125,7 @@ def build_cross_ref_t0_tnow(
         "source_school": t0.source_school,
         "bridges": bridges,
         "adr0042_guard": adr0042_guard,
-        "principle_vi": "Đa trường phái độc lập (Iron Rule #3): đối chiếu để mở góc nhìn đồng dạng, KHÔNG ép Tử Vi/Bát Tự thành kết luận sinh trắc.",
+        "principle_vi": "Đa trường phái độc lập: đối chiếu để mở góc nhìn đồng dạng, không ép Tử Vi hay Bát Tự thành kết luận sinh trắc.",
     }
 
 

@@ -697,7 +697,7 @@ onBeforeUnmount(stopCamera);
         </p>
       </div>
       <div class="nt-lock-badge" role="note" aria-label="Cam kết bảo mật không lưu ảnh">
-        Không lưu ảnh (Khóa Zero-Storage)
+        Không lưu ảnh cá nhân
       </div>
     </header>
 
@@ -1277,20 +1277,19 @@ onBeforeUnmount(stopCamera);
         </div>
       </section>
 
-      <!-- Hồ sơ kỹ thuật & kiểm toán thu gọn mặc định (không làm rối mắt khách) -->
+      <!-- Nguyên tắc, bảo mật & nguồn sách đối chiếu thu gọn mặc định -->
       <details class="nt-tech-audit">
-        <summary>Hồ sơ kỹ thuật, cam kết bảo mật &amp; căn cứ 12 tầng ({{ report.strata12_cards_matched.length }} thẻ)</summary>
+        <summary>Nguyên tắc đọc tướng, cam kết bảo mật &amp; nguồn sách đối chiếu</summary>
         <div class="nt-tech-body">
           <div class="nt-receipt">
-            <strong>Biên nhận Zero-Storage:</strong>
-            {{ report.zero_storage_receipt.ephemeral_mode }} ·
-            bytes_received={{ report.zero_storage_receipt.bytes_received }} ·
-            bytes_zeroized={{ report.zero_storage_receipt.bytes_zeroized }} ·
-            storage_persisted={{ report.zero_storage_receipt.storage_persisted }}
+            <strong>Cam kết bảo mật:</strong>
+            <span v-if="report.zero_storage_receipt?.bytes_zeroized && !report.zero_storage_receipt?.storage_persisted">
+              Đã xóa sạch dữ liệu ảnh tạm ngay sau khi đọc — không lưu ảnh hay dữ liệu nhận diện cá nhân.
+            </span>
           </div>
           <ul class="nt-card-list">
             <li v-for="c in report.strata12_cards_matched" :key="c.card_id">
-              <strong>{{ c.card_id }}</strong> — {{ c.active_statement_vi }}
+              <strong>{{ c.title_vi || "Nguồn cổ tịch đối chiếu" }}</strong> — {{ c.active_statement_vi }}
             </li>
           </ul>
           <ul v-if="report.ethics_and_limits?.length" class="nt-card-list nt-muted">
