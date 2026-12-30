@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
+import { downloadTetDayIcs } from "../lib/tetIcsExport.js";
 
 const activeTab = ref("duong_trach");
 const form = ref({
@@ -257,6 +258,15 @@ async function runTetQueDauXuan() {
     error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
     loading.value = false;
+  }
+}
+
+function exportTetDayIcs() {
+  if (!tetResult.value) return;
+  try {
+    downloadTetDayIcs(tetResult.value);
+  } catch (e) {
+    error.value = e?.message || "Không thể xuất tệp lịch .ics.";
   }
 }
 
@@ -646,6 +656,9 @@ async function runXongDat() {
           </article>
         </div>
         <p class="pt-muted">{{ tetResult.base_rate_note }}</p>
+        <button type="button" class="pt-tab pt-btn-tet-ics" @click="exportTetDayIcs">
+          Thêm vào lịch (.ics)
+        </button>
       </div>
 
       <div v-if="tetPhongViResult" class="pt-results pt-tet-phongvi">
@@ -662,7 +675,7 @@ async function runXongDat() {
               <li>Hỷ Thần: <strong>{{ tetPhongViResult.tet_day_directions.hy_than }}</strong></li>
               <li>Tài Thần: <strong>{{ tetPhongViResult.tet_day_directions.tai_than }}</strong></li>
             </ul>
-            <p class="pt-muted">{{ tetPhongViResult.direction_variant_note_vi }}</p>
+            <p class="pt-muted">{{ stripMdStars(tetPhongViResult.direction_variant_note_vi) }}</p>
           </article>
           <article class="pt-card">
             <h3>Phi Tinh năm {{ tetPhongViResult.survey_year }} (Vận {{ tetPhongViResult.phi_tinh.van }})</h3>
