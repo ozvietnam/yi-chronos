@@ -403,17 +403,35 @@ def compose_deep_reading(
             deep_ext["inclusion"] = _inclusion_deep(extended["inclusion_table"])
         bridges = extended.get("bridges") or {}
         for bk, bv in bridges.items():
-            deep_ext[f"bridge_{bk}"] = {
-                "name_vi": bv["name_vi"],
-                "value": bv["value"],
-                **describe_number(bv["value"]),
-                "read": (
-                    f"{bv['name_vi']} = {bv['value']}: khoảng cách cần bắc cầu giữa hai mặt. "
-                    f"Không phải lỗi — là khoảng luyện."
-                ),
-                "gap": "Bạn đang đứng về một phía và phủ nhận phía kia?",
-                "improve": f"Mỗi tuần làm 1 việc mang khí số cầu {bv['value']} để nối hai phía.",
-            }
+            val = bv["value"]
+            if val == 0:
+                deep_ext[f"bridge_{bk}"] = {
+                    "name_vi": bv["name_vi"],
+                    "value": 0,
+                    **describe_number(0),
+                    "archetype_vi": "Đồng nhịp (không lệch lớn)",
+                    "plain_vi": "Hai chỉ số đã cùng nhịp, không có khoảng lệch lớn cần bắc cầu.",
+                    "practice_vi": "Giữ góc nhìn phản biện nhẹ để tránh chủ quan khi hai mặt quá giống nhau.",
+                    "note": "Độ lệch bằng 0 — đọc theo trục đồng nhịp, không áp ý nghĩa số 1–9.",
+                    "read": (
+                        f"{bv['name_vi']} = 0: hai chỉ số đang đồng nhịp, không có khoảng lệch lớn cần bắc cầu. "
+                        "Điểm cần giữ là sự tỉnh táo để không rơi vào một chiều hoặc chủ quan."
+                    ),
+                    "gap": "Bạn có đang mặc định hai mặt giống nhau mà bỏ quên góc phản biện còn lại?",
+                    "improve": "Mỗi tuần chủ động thử một góc nhìn ngược nhẹ để giữ độ cân bằng cho mặt đồng nhịp.",
+                }
+            else:
+                deep_ext[f"bridge_{bk}"] = {
+                    "name_vi": bv["name_vi"],
+                    "value": val,
+                    **describe_number(val),
+                    "read": (
+                        f"{bv['name_vi']} = {val}: khoảng cách cần bắc cầu giữa hai mặt. "
+                        f"Không phải lỗi — là khoảng luyện."
+                    ),
+                    "gap": "Bạn đang đứng về một phía và phủ nhận phía kia?",
+                    "improve": f"Mỗi tuần làm 1 việc mang khí số cầu {val} để nối hai phía.",
+                }
 
     bd_val = core["birthday"]["value"]
     if birth_day is not None:
