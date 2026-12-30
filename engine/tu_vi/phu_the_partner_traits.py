@@ -41,12 +41,12 @@ TU_VI_TRAITS = {
         {
             "category": "quan_hệ",
             "trait": "CÓ KHUYNH HƯỚNG CHI PHỐI mệnh tạo — về tinh thần hoặc tiền bạc",
-            "warning": "Nếu kết cấu 'tại dã cô quân' hoặc 'vô đạo' → bạn đời tính BẠO NGƯỢC",
+            "warning": "Nếu kết cấu 'tại dã cô quân' hoặc 'vô đạo' → theo cách diễn đạt cổ điển (Trung Châu Q2), bạn đời có xu hướng cứng rắn, dễ nóng nảy — cần giữ sự tôn trọng và ranh giới rõ ràng hai phía",
             "source": "Trung Châu Q2 §5.3.1 p568",
         },
         {
             "category": "sự_nghiệp",
-            "trait": "Nam mệnh: VỢ NÊN CÓ SỰ NGHIỆP RIÊNG. Nếu ở nhà nhiều → 'không chế chồng' (tài lãnh đạo phát huy vào quan hệ gia đình)",
+            "trait": "Nam mệnh: VỢ NÊN CÓ SỰ NGHIỆP RIÊNG. Nếu ở nhà nhiều → 'khống chế chồng' (tài lãnh đạo phát huy vào quan hệ gia đình)",
             "gender": "nam",
             "source": "Trung Châu Q2 p571",
         },
@@ -61,8 +61,8 @@ TU_VI_TRAITS = {
     "Tử Vi+Phá Quân_1_7": [
         {
             "category": "quan_hệ",
-            "trait": "Trước hôn nhân CÓ SÓNG GIÓ, TRẮC TRỞ; nếu vốn không ổn định → dễ LY DỊ",
-            "warning": "Gặp 'sao lẻ' phụ-tá → thường có NGƯỜI THỨ BA xen vào",
+            "trait": "Trước hôn nhân có sóng gió, trắc trở; nếu nền tảng chưa vững → cần lưu tâm vun đắp sự tin cậy để tránh rạn nứt",
+            "warning": "Gặp 'sao lẻ' phụ-tá → sách cổ lưu ý cần minh bạch ranh giới quan hệ bên ngoài",
             "source": "Trung Châu Q2 §5.3.1 p569",
         },
         {
@@ -86,7 +86,7 @@ TU_VI_TRAITS = {
         {
             "category": "quan_hệ",
             "trait": "Lộc Tồn đồng → bạn đời ÍCH KỶ, có khuynh hướng chi phối",
-            "warning": "Không có cát phụ tá → dễ sinh ngoại tình tại lưu niên Liêm/Tướng/Đồng/Cơ Phu Thê",
+            "warning": "Không có cát phụ tá → sách cổ lưu ý cần chú trọng giao tiếp và ranh giới tình cảm ở lưu niên Liêm/Tướng/Đồng/Cơ tại Phu Thê",
             "source": "Trung Châu Q2 p569-570",
         },
     ],
@@ -94,7 +94,7 @@ TU_VI_TRAITS = {
     "Tử Vi+Tham Lang_3_9": [
         {
             "category": "tính_cách",
-            "trait": "Tinh hệ THUẦN DỤC VỌNG. Phân biệt 2 loại: VẬT CHẤT (chí tiến thủ) vs DỤC TÌNH (dễ ngoại tình)",
+            "trait": "Tinh hệ giàu tham vọng. Phân biệt 2 hướng: theo đuổi mục tiêu/vật chất (chí tiến thủ) vs thiên về cảm xúc/hưởng thụ (dễ dao động nếu thiếu ranh giới rõ)",
             "source": "Trung Châu Q2 §5.3.1 p569",
         },
         {
@@ -124,7 +124,7 @@ TU_VI_TRAITS = {
         },
         {
             "category": "lịch_sử",
-            "trait": "Nên lấy NGƯỜI ĐÃ TỪNG KẾT HÔN (tái hôn / li dị / góa) — gặp 'sao lẻ' phụ-tá càng đúng",
+            "trait": "Sách cổ gợi ý xu hướng hợp với người từng trải, chín chắn hoặc lập gia đình muộn (tham khảo truyền thống, không phải quy tắc bắt buộc)",
             "source": "Trung Châu Q2 p570",
         },
         {
@@ -474,7 +474,7 @@ LIEM_TRINH_TRAITS = {
         },
         {
             "category": "tâm_lý",
-            "warning": "Hỏa-Linh đồng → bạn đời gặp TRẮC TRỞ NGHIÊM TRỌNG, có khuynh hướng tự sát",
+            "warning": "Hỏa-Linh đồng → sách cổ ghi nhận giai đoạn áp lực tâm lý mạnh; nên lắng nghe, chia sẻ kịp thời và tìm hỗ trợ chuyên môn khi cần",
             "source": "Trung Châu Q2 p522",
         },
     ],
@@ -510,7 +510,7 @@ LIEM_TRINH_TRAITS = {
         },
         {
             "category": "quan_hệ",
-            "warning": "Liêm Hóa Kỵ + sát-hình → chủ về 'chết ở xứ người'; có khuynh hướng tự sát nếu Hỏa-Linh + Vũ/Văn Hóa Kỵ",
+            "warning": "Liêm Hóa Kỵ + sát-hình → sách cổ cảnh báo biến động khi đi xa và áp lực tinh thần nặng (nếu hội Hỏa-Linh + Vũ/Văn Hóa Kỵ); cần chủ động giữ cân bằng sức khỏe tinh thần và đồng hành cùng nhau",
             "source": "Trung Châu Q2 §5.1.6 p523",
         },
     ],
