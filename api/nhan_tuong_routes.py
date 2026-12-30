@@ -230,7 +230,11 @@ def nhan_tuong_sach_12_tang(
                 if not slug or slug in seen_slugs:
                     continue
                 seen_slugs.add(slug)
-                monos.append({k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS})
+                projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
+                for text_key in ("title_vi", "summary_vi"):
+                    if isinstance(projected.get(text_key), str):
+                        projected[text_key] = projected[text_key].replace("A/L/W", "Núi / Móc / Xoáy")
+                monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
     else:
