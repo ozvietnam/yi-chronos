@@ -217,6 +217,8 @@ POST /api/phong-thuy/duong-trach
 GET /api/phong-thuy/la-ban
 GET /api/phong-thuy/paradigm
 GET /api/phong-thuy/phi-tinh
+GET /api/phong-thuy/tet-phuong-vi-2027
+GET /api/phong-thuy/tet-que-dau-xuan
 GET /api/phong-thuy/tet-xuat-hanh
 GET /api/phong-thuy/trach-nhat
 GET /api/phong-thuy/xong-dat

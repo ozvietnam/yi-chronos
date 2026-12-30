@@ -1,0 +1,19 @@
+{
+  "book_id": "ha-lac-thai-huyen-kinh-duong-hung-pd",
+  "title_vi": "Thái Huyền Kinh — 81 Thủ · Tam Phương Cửu Cư Số Lý",
+  "title_orig": "太玄經 (揚雄 · 全帙)",
+  "author": "Dương Hùng (Tây Hán)",
+  "year": "Tây Hán",
+  "school": "ha_lac",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%A4%AA%E7%8E%84%E7%B6%93",
+  "extractor": "lop_chu",
+  "pages": 19,
+  "total_pages": 19,
+  "page_range": [
+    1,
+    19
+  ]
+}
