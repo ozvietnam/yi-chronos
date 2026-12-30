@@ -1,0 +1,20 @@
+{
+  "book_id": "tu-vi-tinh-hoc-dai-thanh-quyen-4-10-pd",
+  "title_vi": "Khâm Định Tinh Học Đại Thành — Quyển 4–10 (Tứ Khố Toàn Thư · Vạn Dân Anh)",
+  "title_orig": "欽定四庫全書 · 星學大成 (卷四至卷十)",
+  "author": "Vạn Dân Anh soạn (Dục Ngô Sơn Nhân, đời Minh)",
+  "subject_id": "tu_vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%98%9F%E5%AD%B8%E5%A4%A7%E6%88%90_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 31905,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng nối tiếp Quyển 4–10 bộ Khâm Định Tứ Khố Toàn Thư Tinh Học Đại Thành (Vạn Dân Anh): Khảo đính Tứ Khố Đề Yếu, Quát Thương Quý Tông Thư, Đậu Đào Thị Thập Vấn, Cung Độ Chủ Dụng, Trần Đô Hiến 12 Cung Luận, Trịnh Ấu Học 28 Tú Huyết Mạch Kinh, Tổng Quy và Cầm Đường 12 Vị, Đỗng Vi Bách Lục / Cấp Cước – Hoàng Tuyền / Trúc La Tam Hạn & Tây Thiên Duật Tư Kinh, Chỉ Kim Hư Thực Thiên Cơ Thất Ngũ Phú, Giáo Ngoại Biệt Ý 26 Thủ, Gia Luật Sở Tài Bí Quyết, Nhị Bách Tự Chân Kinh và Bộ Thiên Kinh – Gia Bàn Thông Quan Lệ."
+}
