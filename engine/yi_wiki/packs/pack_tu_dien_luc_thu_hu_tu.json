@@ -52453,7 +52453,7 @@
       "eraOrSchoolShifts": [
         "Toàn Thư Q1: 'dĩ Thiên Phủ vi nô tàng chi chủ' — ví sao chủ kho tàng."
       ],
-      "modernFalseFriendVi": "Đọc 'nô' hoặc 'noảng' (kho tiền); khác 奴 (nô tỳ).",
+      "modernFalseFriendVi": "Nghĩa kho bạc (nội thảng, quốc thảng) đọc 'thảng' hoặc 'nô/noảng' ('nô tàng chi chủ'); âm 'nô' còn mang nghĩa vợ con (thông 孥); khác 奴 (nô tỳ).",
       "schools": [
         "tu_vi"
       ],
@@ -52687,7 +52687,7 @@
       "eraOrSchoolShifts": [
         "Toàn Thư Q1: 'khấu cừu' — sự đối địch, rạn nứt sâu sắc."
       ],
-      "modernFalseFriendVi": "Phồn thể là 讎; giản thể là 雠.",
+      "modernFalseFriendVi": "Phồn thể là 讎; giản thể là 雠. Nghĩa thù oán đọc 'cừu', nghĩa đối chiếu/đáp lại đọc 'thù'.",
       "schools": [
         "tu_vi"
       ],
@@ -52732,14 +52732,14 @@
     {
       "char": "蒞",
       "simplifiedChar": "莅",
-      "hanViet": "ly",
+      "hanViet": "lỵ",
       "lucThu": "HINH_THANH",
       "radical": "艸",
       "etymologySource": "Khang Hi Tự Điển (艸部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Đến tận nơi, cầm quyền điều hành.",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q1: 'ly chính sự' — đứng ra lo liệu việc công, trị sự."
+        "Toàn Thư Q1: 'lỵ chính sự' — đứng ra lo liệu việc công, trị sự."
       ],
       "modernFalseFriendVi": "Phồn thể là 蒞; giản thể là 莅.",
       "schools": [
@@ -52795,7 +52795,7 @@
       "eraOrSchoolShifts": [
         "Toàn Thư Q1: 'danh dự nhân tranh mộ' — danh tiếng khiến người ngưỡng vọng."
       ],
-      "modernFalseFriendVi": "Khang Hi xếp vào bộ 心/小 (từ 心, 莫 thanh).",
+      "modernFalseFriendVi": "Khang Hi xếp duy nhất vào bộ 心 (11 nét, dạng đáy ⺗ là biến thể của 心, không phải 小).",
       "schools": [
         "tu_vi"
       ],
@@ -53443,7 +53443,7 @@
       "eraOrSchoolShifts": [
         "Toàn Thư Q2: 'Thạch Lựu Mộc' — tên Nạp Âm (Canh Thân, Tân Dậu)."
       ],
-      "modernFalseFriendVi": "Đừng nhầm với 流 (lưu — dòng chảy).",
+      "modernFalseFriendVi": "Âm Hán-Việt chuẩn là 'lưu', tên Nạp Âm Việt hóa quen đọc 'lựu' (Thạch Lựu Mộc). Đừng nhầm với 流 (lưu — dòng chảy).",
       "schools": [
         "tu_vi"
       ],

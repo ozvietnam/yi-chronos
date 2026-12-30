@@ -35,6 +35,13 @@ def test_dot39_luc_thu_2841_and_ttv_99_87() -> None:
         assert not _GLUED_CJK_RE.search(blob), f"Glued CJK-VN in {e['char']}: {blob}"
         assert e["sourceLicenseSpdx"] == "PUBLIC-DOMAIN"
         assert lookup_character_etymology(e["char"])["char"] == e["char"]
+        assert lookup_character_etymology(e["simplifiedChar"])["char"] == e["char"]
+
+    # Audit fixes locked
+    assert lookup_character_etymology("蒞")["hanViet"] == "lỵ"
+    assert "lỵ chính sự" in lookup_character_etymology("蒞")["eraOrSchoolShifts"][0]
+    assert "心/小" not in lookup_character_etymology("慕")["modernFalseFriendVi"]
+    assert "thảng" in lookup_character_etymology("帑")["modernFalseFriendVi"]
 
     known = {e["char"] for e in chars} | {e["simplifiedChar"] for e in chars}
     tt_txt = (ROOT / "data/restored_books/tu-vi-dau-so-toan-thu-viet/content.md").read_text(encoding="utf-8")
