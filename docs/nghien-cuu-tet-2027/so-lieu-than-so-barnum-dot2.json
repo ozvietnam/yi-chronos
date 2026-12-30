@@ -108,24 +108,24 @@
     "max": 1.0,
     "string_values_only": {
       "pairs": 36,
-      "mean": 0.8525,
+      "mean": 0.8522,
       "max": 1.0
     },
     "varied_names_string_values_only": {
       "pairs": 36,
-      "mean": 0.663,
-      "max": 0.8496
+      "mean": 0.6638,
+      "max": 0.8514
     },
     "per_key_string_values": {
       "attitude": {
         "pairs": 36,
-        "mean": 0.1343,
-        "max": 0.1719
+        "mean": 0.1335,
+        "max": 0.1652
       },
       "personal_year": {
         "pairs": 36,
-        "mean": 0.1343,
-        "max": 0.1719
+        "mean": 0.1335,
+        "max": 0.1652
       },
       "bridges": {
         "pairs": 36,
@@ -134,8 +134,8 @@
       },
       "core": {
         "pairs": 36,
-        "mean": 0.6543,
-        "max": 0.9123
+        "mean": 0.6562,
+        "max": 0.9126
       },
       "plain_summary": {
         "pairs": 36,
@@ -155,7 +155,7 @@
     },
     "single_number_all_12_jaccard": {
       "pairs": 66,
-      "mean": 0.128,
+      "mean": 0.1275,
       "max": 0.2083
     },
     "sample_core_value_set_jaccard": {
@@ -175,12 +175,12 @@
       ]
     },
     "role_matched_varied_names": {
-      "mean_across_roles": 0.2768,
+      "mean_across_roles": 0.2762,
       "by_role": {
         "core.life_path": {
           "pairs": 36,
-          "mean": 0.1487,
-          "max": 0.1846
+          "mean": 0.148,
+          "max": 0.181
         },
         "core.expression": {
           "pairs": 36,
@@ -189,33 +189,33 @@
         },
         "core.soul_urge": {
           "pairs": 36,
-          "mean": 0.2172,
+          "mean": 0.2157,
           "max": 1.0
         },
         "core.personality": {
           "pairs": 36,
-          "mean": 0.234,
+          "mean": 0.2326,
           "max": 1.0
         },
         "core.birthday": {
           "pairs": 36,
-          "mean": 0.1401,
-          "max": 0.1846
+          "mean": 0.1394,
+          "max": 0.181
         },
         "core.maturity": {
           "pairs": 36,
-          "mean": 0.2122,
+          "mean": 0.2107,
           "max": 1.0
         },
         "attitude": {
           "pairs": 36,
-          "mean": 0.1343,
-          "max": 0.1719
+          "mean": 0.1335,
+          "max": 0.1652
         },
         "personal_year": {
           "pairs": 36,
-          "mean": 0.1343,
-          "max": 0.1719
+          "mean": 0.1335,
+          "max": 0.1652
         },
         "hidden_passion": {
           "pairs": 36,

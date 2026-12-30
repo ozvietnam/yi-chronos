@@ -20,6 +20,7 @@ import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
+import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -40,14 +41,14 @@ async function loadMonographs(ev) {
   monographsLoading.value = true;
   monographsError.value = "";
   try {
-    const res = await fetch(`${props.apiBase}/sach-12-tang?limit=19`);
+    const res = await fetch(`${props.apiBase}/sach-12-tang?scope=all&limit=36`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (Array.isArray(data?.monographs)) {
       monographsList.value = data.monographs;
     }
   } catch {
-    monographsError.value = "Chưa tải được danh mục 19 chuyên khảo cổ tịch lúc này.";
+    monographsError.value = "Chưa tải được danh mục 36 chuyên khảo cổ tịch lúc này.";
   } finally {
     monographsLoading.value = false;
   }
@@ -1304,6 +1305,7 @@ onBeforeUnmount(() => {
             <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
           </div>
           <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
+          <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
         </div>
         <div class="nt-grid-3">
           <label>
@@ -1426,6 +1428,7 @@ onBeforeUnmount(() => {
               <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
             </div>
             <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
+            <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
           </div>
           <div class="nt-grid-3">
             <label>
@@ -1635,8 +1638,8 @@ onBeforeUnmount(() => {
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
-            <summary>Tra cứu nhanh 19 chuyên khảo cổ tịch (trích dẫn &amp; nguồn gốc)</summary>
-            <p v-if="monographsLoading" class="nt-muted" style="margin: 6px 0 0;">Đang tải 19 chuyên khảo cổ tịch…</p>
+            <summary>Tra cứu nhanh 36 chuyên khảo cổ tịch (trích dẫn &amp; nguồn gốc)</summary>
+            <p v-if="monographsLoading" class="nt-muted" style="margin: 6px 0 0;">Đang tải 36 chuyên khảo cổ tịch…</p>
             <p v-else-if="monographsError" class="nt-muted" style="margin: 6px 0 0;">{{ monographsError }}</p>
             <ClassicalMonographShelf v-else-if="monographsList.length" :monographs="monographsList" />
           </details>

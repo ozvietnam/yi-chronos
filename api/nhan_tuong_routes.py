@@ -42,6 +42,9 @@ router = APIRouter(prefix="/api/nhan-tuong", tags=["nhan-tuong"])
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 _PACK_PATH = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
+_DIAMOND_PATH = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "diamond_tnow_nhan_tuong_hoc.json"
+_HIEN_TRUONG_PATH = _REPO_ROOT / "engine" / "yi_wiki" / "packs" / "pack_hien_truong_tnow.json"
+_PUBLIC_MONO_FIELDS = ("slug", "title_vi", "title_zh", "source_quote_zh", "summary_vi", "primary_source_url")
 _SVG_DIR = _REPO_ROOT / "docs" / "nghien-cuu-nhan-tuong" / "hinh"
 
 
@@ -154,7 +157,7 @@ def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[s
     return payload_json, files
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=4)
 def _load_pack_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
@@ -207,14 +210,38 @@ def nhan_tuong_svg(kind: str) -> RawResponse:
 def nhan_tuong_sach_12_tang(
     keyword: str | None = Query(None, max_length=80),
     offset: int = Query(0, ge=0),
-    limit: int = Query(12, ge=1, le=30),
+    limit: int = Query(12, ge=1, le=40),
+    scope: str = Query("core", pattern="^(core|all)$"),
 ) -> dict[str, Any]:
-    """Đọc các chuyên khảo 12 tầng và thẻ vị từ PUBLIC-DOMAIN từ `pack_nhan_tuong_hoc.json`."""
+    """Đọc các chuyên khảo 12 tầng Nhân Tướng (`core` = 19, `all` = đủ 36 chuyên khảo đã lọc trường công khai)."""
     if not _PACK_PATH.is_file():
         raise HTTPException(status_code=404, detail="Chưa tìm thấy gói sách 12 tầng Nhân Tướng.")
-    data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
-    monos = list(data.get("monographs") or ())
-    cards = list(data.get("rule_cards") or ())
+    if scope == "all":
+        seen_slugs: set[str] = set()
+        monos: list[dict[str, Any]] = []
+        for path in (_PACK_PATH, _DIAMOND_PATH, _HIEN_TRUONG_PATH):
+            if not path.is_file():
+                continue
+            pack = _load_pack_cached(str(path), path.stat().st_mtime_ns)
+            for m in pack.get("monographs") or ():
+                if m.get("school") != "nhan_tuong_hoc":
+                    continue
+                slug = str(m.get("slug") or "")
+                if not slug or slug in seen_slugs:
+                    continue
+                seen_slugs.add(slug)
+                projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
+                for text_key in ("title_vi", "summary_vi"):
+                    if isinstance(projected.get(text_key), str):
+                        projected[text_key] = projected[text_key].replace("A/L/W", "Núi / Móc / Xoáy")
+                monos.append(projected)
+        cards: list[dict[str, Any]] = []
+        pack_id = "nhan-tuong-36-all"
+    else:
+        data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
+        monos = list(data.get("monographs") or ())
+        cards = list(data.get("rule_cards") or ())
+        pack_id = data.get("pack_id")
 
     if keyword and keyword.strip():
         kw = keyword.strip().lower()
@@ -238,7 +265,8 @@ def nhan_tuong_sach_12_tang(
     page_slugs = {m["slug"] for m in page}
     page_cards = [c for c in cards if c.get("monograph_slug") in page_slugs]
     return {
-        "pack_id": data.get("pack_id"),
+        "pack_id": pack_id,
+        "scope": scope,
         "total_monographs": len(monos),
         "total_rule_cards": len(cards),
         "offset": offset,

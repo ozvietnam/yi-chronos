@@ -1,0 +1,324 @@
+{
+  "elapsed_sec": 5.37,
+  "algebra_checks": {
+    "palace_deltas_from_menh": {
+      "Mệnh": 0,
+      "Huynh Đệ": 11,
+      "Phu Thê": 10,
+      "Tử Tức": 9,
+      "Quan Lộc": 4,
+      "Phụ Mẫu": 1
+    },
+    "liem_trinh_minus_pha_quan_mod12": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "huynh_de_minus_phu_the_mod12": 1,
+    "q23_parity_impossible": true,
+    "single_occupancy_impossible_rules": {
+      "Q14_vu_khuc_ki_sn_phu": "Vũ Khúc đồng thời ở Quan Lộc (+4) và Phu Thê (-2)",
+      "Q15_tham_lang_loc_cung_sang_lap": "Tham Lang đồng thời ở Quan Lộc (+4) và Phu Thê (-2)",
+      "Q21_tham_lang_dao_hoa_tu_tuc": "Tham Lang đồng thời ở Tử Tức (-3) và Phu Thê (-2)",
+      "Q24_cu_mon_phu_mau_phu_the": "Cự Môn đồng thời ở Phụ Mẫu (+1) và Phu Thê (-2) (docstring ghi HOẶC nhưng mã dùng and)"
+    },
+    "star_belt_locations": {
+      "Bạch Hổ": [
+        "thai_tue_belt"
+      ],
+      "Phi Xà": [],
+      "Hàm Trì": [
+        "tuong_tinh_belt"
+      ],
+      "Đại Hao": [
+        "bac_si_belt"
+      ],
+      "Đại Hao đào hoa": [
+        "sao_q2"
+      ]
+    }
+  },
+  "hoa_ki_nen_182_518k": {
+    "total_charts": 518400,
+    "cross_check_120_mismatches": 0,
+    "before_hits": 0,
+    "before_pct": 0.0,
+    "after_hits": 35424,
+    "after_pct": 6.8333,
+    "severe_hits": 12816,
+    "severe_pct": 2.4722,
+    "mild_hits": 22608,
+    "mild_pct": 4.3611,
+    "by_star": {
+      "Cự Môn": 4752,
+      "Thiên Cơ": 4752,
+      "Thiên Đồng": 4752,
+      "Liêm Trinh": 4608,
+      "Thái Dương": 4320,
+      "Tham Lang": 4176,
+      "Thái Âm": 4176,
+      "Vũ Khúc": 3888
+    },
+    "by_stem": {
+      "Giáp": 4320,
+      "Ất": 4176,
+      "Bính": 4608,
+      "Đinh": 4752,
+      "Mậu": 4752,
+      "Canh": 4752,
+      "Nhâm": 3888,
+      "Quý": 4176
+    },
+    "ky_tan_note": "Kỷ -> Văn Khúc, Tân -> Văn Xương là phụ tinh (không phải chính tinh), nên theo thiết kế _detect_hoa_ki() chỉ xét chính tinh.",
+    "v4_zero_proof_518k": {
+      "Q14": 0,
+      "Q15": 0,
+      "Q21": 0,
+      "Q23": 0,
+      "Q24": 0
+    }
+  },
+  "live_quy_luat_17280": {
+    "sample_size": 17280,
+    "sampling_design": "12 tháng × 12 giờ × 60 Hoa Giáp × 2 giới; ngày âm luân phiên ((m*7+h*11+hg*13)%30)+1 phủ đều 30 ngày",
+    "panorama_overall": {
+      "HUNG THẮNG": {
+        "count": 8686,
+        "pct": 50.2662
+      },
+      "TRUNG HÒA": {
+        "count": 7526,
+        "pct": 43.5532
+      },
+      "CÁT THẮNG": {
+        "count": 1068,
+        "pct": 6.1806
+      }
+    },
+    "hung_to_cat_ratio": 8.13,
+    "mean_score_cat": 1.9027,
+    "mean_score_hung": 3.4109,
+    "mean_net": -1.5082,
+    "boolean_rule_count": 50,
+    "zero_hit_rules": [
+      "quy_luat_v4.Q14_vu_khuc_ki_sn_phu",
+      "quy_luat_v4.Q15_tham_lang_loc_cung_sang_lap",
+      "quy_luat_v4.Q21_tham_lang_dao_hoa_tu_tuc",
+      "quy_luat_v4.Q23_lien_trinh_ki_hd_pha_phu",
+      "quy_luat_v4.Q24_cu_mon_phu_mau_phu_the"
+    ],
+    "high_hit_rules_ge_30pct": [
+      "quy_luat_v2.3_xuong_khuc_anh_huong",
+      "quy_luat_v3.22_sao_doi_cap_3_cung",
+      "quy_luat_v3.29_tham_lang_chi_nam_tam_hop",
+      "quy_luat_v3.57_da_la_cung_luc_than",
+      "quy_luat_v3.71_pha_toai_tai_tinh",
+      "quy_luat_v3.72_phuong_cac_menh"
+    ],
+    "rule_rates": {
+      "quy_luat_v2.2_dao_hoa_pham_chu": {
+        "count": 96,
+        "pct": 0.5556
+      },
+      "quy_luat_v2.3_xuong_khuc_anh_huong": {
+        "count": 7680,
+        "pct": 44.4444
+      },
+      "quy_luat_v2.4_ta_huu_doi_hoi_chieu": {
+        "count": 3840,
+        "pct": 22.2222
+      },
+      "quy_luat_v3.101_thien_tuong_ty_hoi_menh": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.103_tu_tham_mao_dau_phu_the": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.105_liem_that_hung_tu_kien_nguyen": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.106_thien_luong_ngo_phu_mau": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.107_liem_that_doat_kiem_tien_an_tu": {
+        "count": 164,
+        "pct": 0.9491
+      },
+      "quy_luat_v3.10_van_khuc_hoa_ki_cross": {
+        "count": 432,
+        "pct": 2.5
+      },
+      "quy_luat_v3.112_thien_tuong_loc_ton_an_tam_o_nha": {
+        "count": 20,
+        "pct": 0.1157
+      },
+      "quy_luat_v3.11_xuong_khuc_giap_phu_the": {
+        "count": 480,
+        "pct": 2.7778
+      },
+      "quy_luat_v3.127_thien_tuong_tham_moi_truong": {
+        "count": 1440,
+        "pct": 8.3333
+      },
+      "quy_luat_v3.128_thien_luong_phu_mau_am_tinh": {
+        "count": 1440,
+        "pct": 8.3333
+      },
+      "quy_luat_v3.12_xuong_khuc_chia_re_cat": {
+        "count": 960,
+        "pct": 5.5556
+      },
+      "quy_luat_v3.131_an_tu_tham_luyen_tran": {
+        "count": 36,
+        "pct": 0.2083
+      },
+      "quy_luat_v3.134_tu_tham_phu_the_vo_chu_so_huu": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.135_nam_tu_vi_phu_the_vo_su_nghiep": {
+        "count": 732,
+        "pct": 4.2361
+      },
+      "quy_luat_v3.139_thien_di_di_xa_khong_dinh_cu": {
+        "count": 28,
+        "pct": 0.162
+      },
+      "quy_luat_v3.13_dia_khong_cross_tam_phuc": {
+        "count": 4200,
+        "pct": 24.3056
+      },
+      "quy_luat_v3.14_phuc_duc_combo_canh_bao": {
+        "count": 988,
+        "pct": 5.7176
+      },
+      "quy_luat_v3.15_ta_huu_phuc_duc": {
+        "count": 2640,
+        "pct": 15.2778
+      },
+      "quy_luat_v3.16_khoi_viet_phuc_duc": {
+        "count": 2880,
+        "pct": 16.6667
+      },
+      "quy_luat_v3.17_cat_hoa_phuc_duc": {
+        "count": 3800,
+        "pct": 21.9907
+      },
+      "quy_luat_v3.18_menh_thien_tuong_co_doc": {
+        "count": 1440,
+        "pct": 8.3333
+      },
+      "quy_luat_v3.19_tu_vi_phu_the_tai_da_co_quan": {
+        "count": 1172,
+        "pct": 6.7824
+      },
+      "quy_luat_v3.20_thai_duong_ham_sinh_dem": {
+        "count": 3480,
+        "pct": 20.1389
+      },
+      "quy_luat_v3.21_thien_co_thai_am_tu_tuc": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v3.22_sao_doi_cap_3_cung": {
+        "count": 16662,
+        "pct": 96.4236
+      },
+      "quy_luat_v3.23_vu_pha_ty_hoi_nong_nay": {
+        "count": 2876,
+        "pct": 16.6435
+      },
+      "quy_luat_v3.24_vu_pha_sat_thien_di": {
+        "count": 102,
+        "pct": 0.5903
+      },
+      "quy_luat_v3.29_tham_lang_chi_nam_tam_hop": {
+        "count": 5540,
+        "pct": 32.0602
+      },
+      "quy_luat_v3.35_thien_tuong_menh_giap_cuc": {
+        "count": 1440,
+        "pct": 8.3333
+      },
+      "quy_luat_v3.40_phung_phu_khan_tuong": {
+        "count": 2900,
+        "pct": 16.7824
+      },
+      "quy_luat_v3.54_khong_kiep_doi_xung_menh": {
+        "count": 480,
+        "pct": 2.7778
+      },
+      "quy_luat_v3.57_da_la_cung_luc_than": {
+        "count": 7200,
+        "pct": 41.6667
+      },
+      "quy_luat_v3.71_pha_toai_tai_tinh": {
+        "count": 6620,
+        "pct": 38.3102
+      },
+      "quy_luat_v3.72_phuong_cac_menh": {
+        "count": 10320,
+        "pct": 59.7222
+      },
+      "quy_luat_v4.Q14_vu_khuc_ki_sn_phu": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "quy_luat_v4.Q15_tham_lang_loc_cung_sang_lap": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "quy_luat_v4.Q16_thien_ma_tu_vi_loan_du": {
+        "count": 1978,
+        "pct": 11.4468
+      },
+      "quy_luat_v4.Q17_loc_hop_uyen_uong": {
+        "count": 476,
+        "pct": 2.7546
+      },
+      "quy_luat_v4.Q18_thien_ma_da_la_sat_phu": {
+        "count": 1668,
+        "pct": 9.6528
+      },
+      "quy_luat_v4.Q19_cu_mon_menh_thi_phi": {
+        "count": 1420,
+        "pct": 8.2176
+      },
+      "quy_luat_v4.Q20_vu_khuc_hoa_linh_giao_tien": {
+        "count": 264,
+        "pct": 1.5278
+      },
+      "quy_luat_v4.Q21_tham_lang_dao_hoa_tu_tuc": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "quy_luat_v4.Q22_vu_khuc_ki_tai_bach": {
+        "count": 96,
+        "pct": 0.5556
+      },
+      "quy_luat_v4.Q23_lien_trinh_ki_hd_pha_phu": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "quy_luat_v4.Q24_cu_mon_phu_mau_phu_the": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "quy_luat_v4.Q25_vu_khuc_ki_dien_trach": {
+        "count": 240,
+        "pct": 1.3889
+      },
+      "quy_luat_v4.Q26_sat_tat_ach": {
+        "count": 240,
+        "pct": 1.3889
+      }
+    }
+  }
+}

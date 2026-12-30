@@ -179,7 +179,7 @@ def _detect_hoa_ki(la_so: dict, branch_idx: int) -> list[str]:
     if not isinstance(tu_hoa, dict):
         return []
     chinh_tinh_at = [s for s, i in la_so.get("chinh_tinh", {}).items() if i == branch_idx]
-    hoa_ki_star = tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")
+    hoa_ki_star = tu_hoa.get("Kỵ") or tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")
     if hoa_ki_star and hoa_ki_star in chinh_tinh_at:
         return [hoa_ki_star]
     return []
@@ -300,15 +300,15 @@ def chiem_phu_the(
         for star in hoa_ki:
             if star in {"Vũ Khúc", "Thái Dương", "Liêm Trinh"}:
                 canh_bao.append(
-                    f"⚠ {star} Hóa Kỵ tại Phu Thê — paradigm Trung Châu CỰC KỲ BẤT LỢI. "
-                    f"Cần xem kèm đại vận hiện tại + Thái Dương/Thái Âm miếu hãm."
+                    f"⚠ {star} Hóa Kỵ tại Phu Thê — sách Trung Châu lưu ý nhiều trở lực. "
+                    f"Cần xem kèm đại vận hiện tại và Thái Dương/Thái Âm miếu hãm."
                 )
             else:
                 canh_bao.append(f"⚠ {star} Hóa Kỵ tại Phu Thê — cần chú ý.")
     if luc_sat:
         canh_bao.append(
             f"⚠ Lục sát có {len(luc_sat)} sao ({', '.join(luc_sat)}) tại Phu Thê — "
-            f"paradigm: hình khắc / áp lực hôn nhân."
+            f"sách cổ lưu ý dễ có va chạm, áp lực trong hôn nhân."
         )
 
     quy_tac_doan = seed.get("quy_tac_doan_chung", [])

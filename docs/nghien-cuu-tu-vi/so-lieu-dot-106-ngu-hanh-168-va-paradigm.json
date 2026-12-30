@@ -1,0 +1,160 @@
+{
+  "elapsed_sec": 3.16,
+  "seed": 20261231,
+  "n_perm": 20000,
+  "alpha_bonferroni_6_tests": 0.008333,
+  "sao_tai_cung_168": {
+    "total_cells": 168,
+    "ghi_chu_lech_count": 45,
+    "ghi_chu_lech_pct": 26.79,
+    "by_type": {
+      "mieu_vuong_nhung_hanh_nghich": 29,
+      "ham_lac_nhung_hanh_thuan": 16
+    },
+    "top_stars_lech": {
+      "Thất Sát": 7,
+      "Liêm Trinh": 5,
+      "Phá Quân": 5,
+      "Thiên Cơ": 5,
+      "Thiên Lương": 4
+    }
+  },
+  "permutation_by_book": {
+    "toan_thu": {
+      "by_quan_he": {
+        "a_sinh_b": {
+          "sang": 16,
+          "toi": 8,
+          "trung": 8
+        },
+        "a_khac_b": {
+          "sang": 18,
+          "toi": 6,
+          "trung": 8
+        },
+        "b_sinh_a": {
+          "sang": 23,
+          "toi": 3,
+          "trung": 6
+        },
+        "dong_hanh": {
+          "sang": 29,
+          "toi": 1,
+          "trung": 4
+        },
+        "b_khac_a": {
+          "sang": 20,
+          "toi": 7,
+          "trung": 11
+        }
+      },
+      "thuan_vs_nghich": {
+        "obs_diff_pp": 22.27,
+        "p_global_one_sided": 0.00215,
+        "p_within_star_one_sided": 0.00765,
+        "survives_bonf_within_star": true
+      },
+      "dong_hanh_vs_rest": {
+        "obs_diff_pp": 20.43,
+        "p_global_one_sided": 0.00255,
+        "p_within_star_one_sided": 0.0061,
+        "survives_bonf_within_star": true
+      }
+    },
+    "tan_bien": {
+      "by_quan_he": {
+        "a_sinh_b": {
+          "sang": 20,
+          "toi": 10,
+          "trung": 2
+        },
+        "a_khac_b": {
+          "sang": 20,
+          "toi": 10,
+          "trung": 2
+        },
+        "b_sinh_a": {
+          "sang": 21,
+          "toi": 11,
+          "trung": 0
+        },
+        "dong_hanh": {
+          "sang": 28,
+          "toi": 5,
+          "trung": 1
+        },
+        "b_khac_a": {
+          "sang": 22,
+          "toi": 14,
+          "trung": 2
+        }
+      },
+      "thuan_vs_nghich": {
+        "obs_diff_pp": 11.75,
+        "p_global_one_sided": 0.078846,
+        "p_within_star_one_sided": 0.153692,
+        "survives_bonf_within_star": false
+      },
+      "dong_hanh_vs_rest": {
+        "obs_diff_pp": 20.0,
+        "p_global_one_sided": 0.013649,
+        "p_within_star_one_sided": 0.029099,
+        "survives_bonf_within_star": false
+      }
+    },
+    "trung_chau": {
+      "by_quan_he": {
+        "a_sinh_b": {
+          "sang": 15,
+          "toi": 7,
+          "trung": 10
+        },
+        "a_khac_b": {
+          "sang": 16,
+          "toi": 8,
+          "trung": 8
+        },
+        "b_sinh_a": {
+          "sang": 22,
+          "toi": 5,
+          "trung": 5
+        },
+        "dong_hanh": {
+          "sang": 24,
+          "toi": 1,
+          "trung": 9
+        },
+        "b_khac_a": {
+          "sang": 16,
+          "toi": 8,
+          "trung": 14
+        }
+      },
+      "thuan_vs_nghich": {
+        "obs_diff_pp": 21.07,
+        "p_global_one_sided": 0.00705,
+        "p_within_star_one_sided": 0.022699,
+        "survives_bonf_within_star": false
+      },
+      "dong_hanh_vs_rest": {
+        "obs_diff_pp": 24.87,
+        "p_global_one_sided": 0.00265,
+        "p_within_star_one_sided": 0.00605,
+        "survives_bonf_within_star": true
+      }
+    }
+  },
+  "paradigm_60_hoa_giap": {
+    "hoa_giap_count": 60,
+    "bac_tuoi_dist": {
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 12
+    },
+    "tam_hop_loc_ton_true": 12,
+    "tam_hop_loc_ton_false": 48,
+    "nhan_cung_hits_out_of_168": 15
+  }
+}

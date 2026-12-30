@@ -81,7 +81,7 @@ def cung_phu_the_dai_van(la_so: dict) -> list[dict[str, Any]]:
             canh_bao.append(f"{hoa_ki_star} Hóa Kỵ tại cung Phu Thê đại vận — cảnh báo")
         if hoa_ki_star in {"Vũ Khúc", "Thái Dương", "Liêm Trinh"} and hoa_ki_star in phu_the_stars:
             canh_bao.append(
-                f"⚠ {hoa_ki_star} Hóa Kỵ tại Phu Thê đại vận — sách Trung Châu: CỰC KỲ BẤT LỢI"
+                f"⚠ {hoa_ki_star} Hóa Kỵ tại Phu Thê đại vận — sách Trung Châu lưu ý nhiều trở lực"
             )
         if dv_luu and dv_luu["tu_hoa"].get("Kỵ") in phu_the_stars:
             canh_bao.append(

@@ -37,6 +37,38 @@ const SAMPLES = [
     summary_vi: "Mẫu kiểm tra URL lỗi.",
     primary_source_url: "https://",
   },
+  {
+    slug: "nhan-tuong-bang-giam-quan-dong-tinh",
+    title_vi: "Băng Giám — Quan động tĩnh",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Xét hành động và sự điềm tĩnh.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+  },
+  {
+    slug: "nhan-tuong-tuan-tu-hinh-bat-thang-tam-thuat",
+    title_vi: "Tuân Tử — Hình bất thắng tâm",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Tâm và phương pháp đứng trước hình tướng.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90",
+  },
+  {
+    slug: "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+    title_vi: "Nhân Luân — Thần an khí tĩnh",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Giữ thăng bằng trước khen chê.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB",
+  },
+  {
+    slug: "nhan-tuong-tam-tuong-va-hinh-khi-than",
+    title_vi: "Tâm Tướng — Hình < Khí < Thần < Tâm",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Thứ bậc bốn tầng đọc tướng.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+  },
 ];
 
 describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () => {
@@ -48,17 +80,23 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".cm-item").length).toBe(4);
+    expect(host.querySelectorAll(".cm-item").length).toBe(8);
     // Chặn cả javascript: lẫn URL hỏng "https://"
-    expect(host.querySelectorAll("a.cm-src").length).toBe(2);
+    expect(host.querySelectorAll("a.cm-src").length).toBe(6);
     expect(host.innerHTML).not.toContain("javascript:");
 
-    // Lọc nhóm Băng Giám
+    // Lọc nhóm Băng Giám (gồm cả slug rút gọn bg- và đầy đủ bang-giam-)
     const bgBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Băng Giám"));
     bgBtn.click();
     await nextTick();
-    expect(host.querySelectorAll(".cm-item").length).toBe(2);
+    expect(host.querySelectorAll(".cm-item").length).toBe(3);
     expect(host.textContent).toContain("聲主張，音主斂");
+
+    // Lọc nhóm Tâm Tướng · Tuân Tử (gồm cả tuan-tu-, nhan-luan-, tam-tuong-)
+    const ttBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Tâm Tướng"));
+    ttBtn.click();
+    await nextTick();
+    expect(host.querySelectorAll(".cm-item").length).toBe(3);
 
     // Trở về Tất cả rồi tìm từ khóa
     const allBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Tất cả"));

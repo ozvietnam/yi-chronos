@@ -203,3 +203,28 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     assert len(md["tiet_khi_24"]) == 24
     assert md["active_tiet_khi"]["term_vi"]
 
+    # scope=core mặc định vẫn trả đúng 19 chuyên khảo
+    rc = client.get("/api/nhan-tuong/sach-12-tang?limit=40")
+    assert rc.status_code == 200
+    assert rc.json()["total_monographs"] == 19
+
+    # scope=all trả đủ 36 chuyên khảo Nhân Tướng, lọc sạch trường nguồn nội bộ (không ORD-/sha256=/t_now)
+    ra = client.get("/api/nhan-tuong/sach-12-tang?scope=all&limit=40")
+    assert ra.status_code == 200
+    ad = ra.json()
+    assert ad["total_monographs"] == 36
+    assert len(ad["monographs"]) == 36
+    assert len({m["slug"] for m in ad["monographs"]}) == 36
+    assert ad["rule_cards"] == []
+    allowed_keys = {"slug", "title_vi", "title_zh", "source_quote_zh", "summary_vi", "primary_source_url"}
+    for m in ad["monographs"]:
+        assert set(m.keys()) == allowed_keys
+        blob = " ".join(str(m.get(k) or "") for k in allowed_keys)
+        for bad in ("ORD-", "sha256=", "t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W"):
+            assert bad not in blob
+
+    rk = client.get("/api/nhan-tuong/sach-12-tang?scope=all&keyword=Tu%C3%A2n%20T%E1%BB%AD&limit=40")
+    assert rk.status_code == 200
+    assert rk.json()["total_monographs"] >= 5
+
+

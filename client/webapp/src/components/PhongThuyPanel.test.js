@@ -233,10 +233,25 @@ it("quét nhanh Mùng 1 -> Mùng 10 Tết 2027 gọi đủ 10 ngày và chọn �
   await flush();
   expect(host.querySelector(".pt-reconcile")?.textContent).toContain("2027-02-14");
 
-  // Đổi mục đích hoặc năm sinh -> xóa bảng quét và kết quả cũ để không gây nhầm
+  // Đổi mục đích -> xóa bảng quét và kết quả cũ để không gây nhầm
   const purposeSelect = host.querySelector("select");
   purposeSelect.value = "khai_truong";
   purposeSelect.dispatchEvent(new Event("change"));
+  await flush();
+  expect(host.querySelectorAll(".pt-scan10-row").length).toBe(0);
+  expect(host.querySelector(".pt-reconcile")).toBeNull();
+
+  // Quét lại rồi đổi năm sinh -> cũng phải xóa bảng quét và kết quả cũ
+  host.querySelector(".pt-btn-scan10").click();
+  await flush();
+  expect(host.querySelectorAll(".pt-scan10-row").length).toBe(10);
+  host.querySelectorAll(".pt-scan10-row")[0].querySelector("button").click();
+  await flush();
+  expect(host.querySelector(".pt-reconcile")).not.toBeNull();
+  const yearInput = host.querySelector('input[type="number"]');
+  yearInput.value = "1992";
+  yearInput.dispatchEvent(new Event("input"));
+  yearInput.dispatchEvent(new Event("change"));
   await flush();
   expect(host.querySelectorAll(".pt-scan10-row").length).toBe(0);
   expect(host.querySelector(".pt-reconcile")).toBeNull();

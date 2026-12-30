@@ -691,7 +691,7 @@ describe("NhanTuongPanel", () => {
     expect(cheiroDrawer.textContent).toContain("tuyệt đối không đo tuổi thọ");
   });
 
-  it("chỉ tải lười /sach-12-tang khi mở ngăn tra cứu 19 chuyên khảo cổ tịch", async () => {
+  it("chỉ tải lười /sach-12-tang?scope=all&limit=36 khi mở ngăn tra cứu 36 chuyên khảo cổ tịch", async () => {
     const fetchMock = vi.fn(async (url) => {
       if (String(url).includes("/sach-12-tang")) {
         return {
@@ -725,7 +725,7 @@ describe("NhanTuongPanel", () => {
     drawer.dispatchEvent(new Event("toggle"));
     await flush();
     await flush();
-    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(1);
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang?scope=all&limit=36")).length).toBe(1);
     expect(drawer.textContent).toContain("Băng Giám ch.1 (Thần Cốt)");
     expect(drawer.textContent).toContain("一身精神，具乎兩目");
 
@@ -756,6 +756,6 @@ describe("NhanTuongPanel", () => {
     drawer.dispatchEvent(new Event("toggle"));
     await flush();
     await flush();
-    expect(drawer.textContent).toContain("Chưa tải được danh mục 19 chuyên khảo cổ tịch lúc này.");
+    expect(drawer.textContent).toContain("Chưa tải được danh mục 36 chuyên khảo cổ tịch lúc này.");
   });
 });

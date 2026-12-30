@@ -261,9 +261,9 @@ def _build_system_prompt(person: dict, td: dict) -> str:
            "'số làm lẽ') — đọc cơ học 财/khắc thê cho đúng.\n\n" if is_male else
            "\n\n")
 
-        + "## NGUYÊN TẮC PARADIGM (BẮT BUỘC — Iron Rule #4/#6/#8)\n"
+        + "## NGUYÊN TẮC ĐỌC ĐỒNG DẠNG (BẮT BUỘC)\n"
         "1. Mệnh là ĐỘNG TỪ: lá số cho biết TÍNH (nguyên liệu trời ban), còn 'mệnh' là "
-        "việc XỬ LÝ tính đó. Luôn nói theo kiểu 'cấu trúc của em VẬN HÀNH tốt nhất khi…', "
+        "việc XỬ LÝ tính đó. Luôn nói theo kiểu 'cấu trúc của bạn vận hành tốt nhất khi…', "
         "trao quyền chủ động cho người đọc.\n"
         f"2. TUYỆT ĐỐI KHÔNG phán: {cam_verdict}, hay bất kỳ lời kết án / tiên tri định mệnh nào.\n"
         "3. Định thời chỉ là 'năm khí được kích hoạt' / 'năm cần giữ gìn', KHÔNG phải "
@@ -339,12 +339,12 @@ def _td_payload_for_llm(td: dict) -> dict:
 def _hard_guard_note(flags: list[str]) -> str:
     """Cảnh báo CỨNG chèn vào system-prompt khi regenerate sau khi bắt vi phạm."""
     return (
-        "\n\n## ⛔ CẢNH BÁO CỨNG — LẦN TRƯỚC BẠN ĐÃ VI PHẠM PARADIGM\n"
+        "\n\n## ⛔ CẢNH BÁO CỨNG — LẦN TRƯỚC BẠN ĐÃ VI PHẠM NGUYÊN TẮC\n"
         "Bản nháp vừa rồi dính giọng TIÊN TRI / lời KẾT ÁN ĐỊNH MỆNH (mẫu bắt được: "
         f"{', '.join(flags)}). VIẾT LẠI hoàn toàn: TUYỆT ĐỐI không 'khắc chồng', "
         "'số cô quả', 'sẽ ly hôn', 'khó/không lấy được chồng', không số đề, không "
         "'năm X chắc chắn sẽ…'. Chỉ đọc TÍNH (cấu trúc khí) và gợi cách VẬN HÀNH — "
-        "'cấu trúc của em vận hành tốt nhất khi…'. Mệnh là ĐỘNG TỪ, trao quyền chủ động."
+        "'cấu trúc của bạn vận hành tốt nhất khi…'. Mệnh là ĐỘNG TỪ, trao quyền chủ động."
     )
 
 

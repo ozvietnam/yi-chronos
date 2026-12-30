@@ -1,0 +1,342 @@
+{
+  "elapsed_sec": 0.38,
+  "cross_check_live": {
+    "checked_charts": 60,
+    "mismatches": 0
+  },
+  "trung_phung_layer_combos": {
+    "two_layers_100_pairs": {
+      "mac_dinh": {
+        "any_trung_phung": {
+          "count": 74,
+          "pct": 74
+        },
+        "song_loc": {
+          "count": 10,
+          "pct": 10
+        },
+        "loc_ky_xung": {
+          "count": 16,
+          "pct": 16
+        },
+        "song_ky": {
+          "count": 10,
+          "pct": 10
+        }
+      },
+      "toan_thu_gian_the": {
+        "any_trung_phung": {
+          "count": 74,
+          "pct": 74
+        },
+        "song_loc": {
+          "count": 10,
+          "pct": 10
+        },
+        "loc_ky_xung": {
+          "count": 16,
+          "pct": 16
+        },
+        "song_ky": {
+          "count": 12,
+          "pct": 12
+        }
+      },
+      "toan_thu_ban_dich": {
+        "any_trung_phung": {
+          "count": 74,
+          "pct": 74
+        },
+        "song_loc": {
+          "count": 10,
+          "pct": 10
+        },
+        "loc_ky_xung": {
+          "count": 16,
+          "pct": 16
+        },
+        "song_ky": {
+          "count": 10,
+          "pct": 10
+        }
+      },
+      "trung_chau": {
+        "any_trung_phung": {
+          "count": 74,
+          "pct": 74
+        },
+        "song_loc": {
+          "count": 10,
+          "pct": 10
+        },
+        "loc_ky_xung": {
+          "count": 16,
+          "pct": 16
+        },
+        "song_ky": {
+          "count": 10,
+          "pct": 10
+        }
+      },
+      "thien_luong": {
+        "any_trung_phung": {
+          "count": 74,
+          "pct": 74
+        },
+        "song_loc": {
+          "count": 10,
+          "pct": 10
+        },
+        "loc_ky_xung": {
+          "count": 16,
+          "pct": 16
+        },
+        "song_ky": {
+          "count": 12,
+          "pct": 12
+        }
+      }
+    },
+    "three_layers_1000_triples": {
+      "mac_dinh": {
+        "any_trung_phung": {
+          "count": 988,
+          "pct": 98.8
+        },
+        "song_loc": {
+          "count": 214,
+          "pct": 21.4
+        },
+        "loc_ky_xung": {
+          "count": 402,
+          "pct": 40.2
+        },
+        "song_ky": {
+          "count": 256,
+          "pct": 25.6
+        }
+      },
+      "toan_thu_gian_the": {
+        "any_trung_phung": {
+          "count": 988,
+          "pct": 98.8
+        },
+        "song_loc": {
+          "count": 214,
+          "pct": 21.4
+        },
+        "loc_ky_xung": {
+          "count": 390,
+          "pct": 39.0
+        },
+        "song_ky": {
+          "count": 298,
+          "pct": 29.8
+        }
+      },
+      "toan_thu_ban_dich": {
+        "any_trung_phung": {
+          "count": 988,
+          "pct": 98.8
+        },
+        "song_loc": {
+          "count": 214,
+          "pct": 21.4
+        },
+        "loc_ky_xung": {
+          "count": 402,
+          "pct": 40.2
+        },
+        "song_ky": {
+          "count": 256,
+          "pct": 25.6
+        }
+      },
+      "trung_chau": {
+        "any_trung_phung": {
+          "count": 994,
+          "pct": 99.4
+        },
+        "song_loc": {
+          "count": 214,
+          "pct": 21.4
+        },
+        "loc_ky_xung": {
+          "count": 402,
+          "pct": 40.2
+        },
+        "song_ky": {
+          "count": 256,
+          "pct": 25.6
+        }
+      },
+      "thien_luong": {
+        "any_trung_phung": {
+          "count": 988,
+          "pct": 98.8
+        },
+        "song_loc": {
+          "count": 214,
+          "pct": 21.4
+        },
+        "loc_ky_xung": {
+          "count": 390,
+          "pct": 39.0
+        },
+        "song_ky": {
+          "count": 298,
+          "pct": 29.8
+        }
+      }
+    }
+  },
+  "tu_hoa_518k_by_school": {
+    "mac_dinh": {
+      "total_charts": 518400,
+      "at_least_1_tu_hoa": 518400,
+      "at_least_1_pct": 100.0,
+      "zero_tu_hoa": 0,
+      "zero_pct": 0.0,
+      "mean_per_chart": 4.0111,
+      "max_in_chart": 9,
+      "by_hoa": {
+        "Lộc": 520128,
+        "Quyền": 518400,
+        "Khoa": 518400,
+        "Kỵ": 522432
+      },
+      "count_hist": {
+        "1": 22080,
+        "2": 57024,
+        "3": 125088,
+        "4": 125808,
+        "5": 100248,
+        "6": 58056,
+        "7": 25944,
+        "8": 3816,
+        "9": 336
+      }
+    },
+    "toan_thu_gian_the": {
+      "total_charts": 518400,
+      "at_least_1_tu_hoa": 518400,
+      "at_least_1_pct": 100.0,
+      "zero_tu_hoa": 0,
+      "zero_pct": 0.0,
+      "mean_per_chart": 4.0089,
+      "max_in_chart": 8,
+      "by_hoa": {
+        "Lộc": 520128,
+        "Quyền": 518400,
+        "Khoa": 518400,
+        "Kỵ": 521280
+      },
+      "count_hist": {
+        "1": 20880,
+        "2": 64464,
+        "3": 127944,
+        "4": 108384,
+        "5": 100584,
+        "6": 67128,
+        "7": 26784,
+        "8": 2232
+      }
+    },
+    "toan_thu_ban_dich": {
+      "total_charts": 518400,
+      "at_least_1_tu_hoa": 518400,
+      "at_least_1_pct": 100.0,
+      "zero_tu_hoa": 0,
+      "zero_pct": 0.0,
+      "mean_per_chart": 4.0089,
+      "max_in_chart": 8,
+      "by_hoa": {
+        "Lộc": 520128,
+        "Quyền": 518400,
+        "Khoa": 517248,
+        "Kỵ": 522432
+      },
+      "count_hist": {
+        "1": 20880,
+        "2": 64464,
+        "3": 127944,
+        "4": 108384,
+        "5": 100584,
+        "6": 67128,
+        "7": 26784,
+        "8": 2232
+      }
+    },
+    "trung_chau": {
+      "total_charts": 518400,
+      "at_least_1_tu_hoa": 518400,
+      "at_least_1_pct": 100.0,
+      "zero_tu_hoa": 0,
+      "zero_pct": 0.0,
+      "mean_per_chart": 4.0078,
+      "max_in_chart": 8,
+      "by_hoa": {
+        "Lộc": 520128,
+        "Quyền": 518400,
+        "Khoa": 516672,
+        "Kỵ": 522432
+      },
+      "count_hist": {
+        "1": 22272,
+        "2": 72288,
+        "3": 125568,
+        "4": 98064,
+        "5": 93744,
+        "6": 74592,
+        "7": 29424,
+        "8": 2448
+      }
+    },
+    "thien_luong": {
+      "total_charts": 518400,
+      "at_least_1_tu_hoa": 518400,
+      "at_least_1_pct": 100.0,
+      "zero_tu_hoa": 0,
+      "zero_pct": 0.0,
+      "mean_per_chart": 4.0111,
+      "max_in_chart": 9,
+      "by_hoa": {
+        "Lộc": 520128,
+        "Quyền": 518400,
+        "Khoa": 519552,
+        "Kỵ": 521280
+      },
+      "count_hist": {
+        "1": 22080,
+        "2": 57024,
+        "3": 125088,
+        "4": 125808,
+        "5": 100248,
+        "6": 58056,
+        "7": 25944,
+        "8": 3816,
+        "9": 336
+      }
+    }
+  },
+  "thuong_su_518k": {
+    "total_charts": 518400,
+    "sat_tinh_set_size": 7,
+    "no_boc_thien_thuong": {
+      "count": 242760,
+      "pct": 46.8287
+    },
+    "tat_ach_thien_su": {
+      "count": 242760,
+      "pct": 46.8287
+    },
+    "any_of_two": {
+      "count": 358800,
+      "pct": 69.213
+    },
+    "both_palaces": {
+      "count": 126720,
+      "pct": 24.4444
+    }
+  }
+}
