@@ -282,7 +282,7 @@ Là đi chệch khỏi đạo lý đúng đắn.
 
 <!-- page 2 -->
 
-### Thái Huyền Kinh · Diễn Giải – Đoạn 2 (1)
+### Thái Huyền Kinh · Diễn Giải — Đoạn 2 (Lần 1)
 
 Tiếp theo là bảy: Người nữ không có dáng vẻ của người nữ.
 Trái tim họ cho đi.
@@ -397,7 +397,6 @@ Theo đó rơi xuống từ trời.
 Đo lường rằng: Can thiệp vào đám mây trôi.
 Là theo trời mà rơi xuống.
 
-.
 Dương khí mạnh ở bên trong nhưng yếu ở bên ngoài.
 Vạn vật đều được nâng đỡ và tiến tới cái lớn.
 
@@ -420,7 +419,7 @@ Tiếp theo bốn: Cháy trong tiệc rượu và thức ăn.
 Béo mập nhưng không có danh tiếng.
 Đo lường rằng: Cháy trong tiệc rượu và thức ăn.
 
-### Thái Huyền Kinh · Diễn Giải - Đoạn 2 (1)
+### Thái Huyền Kinh · Diễn Giải — Đoạn 2 (Lần 2)
 
 Quan chức không có phương hướng cố định.
 Hạng năm: Ngựa có chân.
@@ -2552,7 +2551,7 @@ Nhưng không thể thích nghi được.
 Trắc viết (Lời đoán): Con chim lớn bị bứt lông cánh.
 Không đáng tin cậy.
 
-### Phần 13 - Thái Huyền Kinh
+### Phần 13 (Tiếp) — Thái Huyền Kinh
 
 Lục lần thứ sáu: Mặt trời mất đi vẻ rực rỡ.
 Người quân tử sẽ suy giảm vận mệnh.

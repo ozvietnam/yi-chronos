@@ -29,7 +29,10 @@ _QUALITY_RE = re.compile(
     r"|Nguyên văn Hán|Dịch nghĩa|Dịch văn|Tóm lược ý nghĩa|Tóm tắt ý nghĩa|Đoạn văn này|Đoạn trích"
     r"|Lý Thuần Phong.*Tử Bình|Dương Cơ|Cả Đắc|Vị Đắc"
     r"|Cổnhất|Diênthượng|Đôn Phỉ|Tùng Hóa|Ám Dâu|Dật Canh|Hôn chưng|tề cương|bùa toán|ngũ tang|Điên linh"
+    r"|Cao Chấn|Truyền Thống\s*\(|Khâu Càn|Diệc Danh|Ngựa\s+(?:Rồng|Thường|Huyền|Quách|Hậu|Quý|Câu|Hổ|Khâu|Chu|Rắn|Nguyên|Âm|Hợp)"
+    r"|Quét đến|Quét khắc|\(chưa rõ nghĩa\)|Ấn Quái|ấn thước"
     r"|tại Tử\b|ở Tử\b(?!\s+(?:Tù|Địa|Tuyệt))|Nhâm Tử\b|ngày Tử\b|tại tử\s*\(|Âm xây|dương vận xây|âm vận xây|\(Lập, Trừ, Mãn|Chết Phù|tháng Đẩu đang xây dựng"
+    r"|tháng lập|tháng khí lập|nguyệt áy|nguyệt Án|Lập dương mà Án âm|\.\."
     r"|Tỷ Kiền|Tỷ Kiêm|Ấn Quải|Ấn Khôi|Bỉ Thân|Bỉ Kiếp|Truệ Ngôn|Kỳ Áp|an Triệt|Tuất Tài|Ái Quốc|Hưng, Lợi, Chánh"
     r"|Hữu giả đề cương|Mệnh chi chân giả|Dương Minh dùng sự|Bố cục trung sở hỷ|Tử Vi Đẩu Số và Mệnh Lý"
     r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]",
@@ -117,10 +120,12 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert markers == list(range(1, expected_pages + 1)), (bid, markers)
 
         seen_hdrs: dict[str, int] = {}
-        for ln in md_text.splitlines():
+        for lno, ln in enumerate(md_text.splitlines(), 1):
             s = ln.strip()
+            assert s != ".", (bid, lno, "Dòng chỉ có dấu chấm đơn lẻ")
             if s.startswith("#"):
-                seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
+                norm_h = re.sub(r"[–—]", "-", s)
+                seen_hdrs[norm_h] = seen_hdrs.get(norm_h, 0) + 1
         dup_hdrs = {h: c for h, c in seen_hdrs.items() if c > 1}
         assert dup_hdrs == {}, (bid, dup_hdrs)
 

@@ -853,7 +853,7 @@ Những họ tên thuộc nhóm đất (thân mang chữ thổ) hoặc chân l�
 ### Thiên Khôi ấn tín
 Thiên Khôi khi cưỡi Thường chủ về quan lại; khi cưỡi Quạ chủ về kiện tụng; Đô Quan; khi cưỡi Long là làm quan; đắp đất cao thành mộ (vào ngày Nhâm hoặc Quý khi cưỡi Hổ); tập hợp quần chúng (Khôi chủ về quần chúng, Cừu chủ về tập hợp); đức hợp (khi cưỡi Lục Hợp); tôi tớ (khi cưỡi Vũ là làm nô, khi cưỡi Âm là làm tiếp tế); đồng thời là người cao tuổi (khi cưỡi Hậu có lợi cho quân tử); chó, cáo, sói và thú vật khác (khi cừu gặp Đằng Xà chủ về chó sói, quái dị); tất cả đều là niềm vui (khi cưỡi Âm hợp chủ về hôn nhân).
 
-Thiên Khôi chủ về ấn tín, Thái Thường chủ về dải lụa; nếu Khôi hóa thân thành Thái Thường thì gọi là ấn tín. Quạ chủ về văn thư. Khi quạ nhập mộ hoặc giờ Tuất, mọi lời nói về kiện tụng đều ám chỉ quan lại. Long Thanh chủ về Đô Quan, Thiên Khôi chủ về tập hợp quần chúng. Mọi chức vụ quan lại đều phải có quyền hạn quản lý bộ phận. Nếu Khôi gặp hung thần Hổ hay hung tướng thì gọi là sát khí đắp đất; người bệnh sẽ chết. Cừu là sao Thổ, Thiên Khôi chủ về tập hợp quần chúng; khi hai vị thần tướng này cùng xuất hiện thì chủ về việc tụ họp đông đảo. Lục Hợp: Mão hợp với Tuất, lại là sự hợp của ngũ chi trước giờ chi, nên gọi là đức hợp. Huyền Vũ là tôi tớ, Thái Âm là tiếp tế; nếu hai vị tướng này lâm vào giờ Tuất thì gọi là âm không, đồng vị chủ về điều xấu, hoặc chạy trốn hoặc trộm cắp. Vào ngày Bính, Hậu Thiên lâm vào giờ Tuất chính là sao quan, có lợi cho quân tử nên gọi là người cao tuổi, gặp được đại nhân. Đằng Xà lâm vào giờ Tuất chủ về chó sói và quái dị. Giờ Thìn, Tuất, Sửu, Mùi là hung thần Thiên Chó; ngày Mậu là hung thần Nguyệt Án; ngày Giáp, Ất, Dần, Mão là Thiên Hỷ. Ba loại này đều cần xem xét kỹ lưỡng. Vào các ngày Mậu, Kỷ, Thìn, Tuất, Sửu, Mùi, nếu Đằng Xà xuất hiện nhiều thì chủ về chuyện quái lạ. Nếu vào các ngày Giáp, Ất, Dần, Mão mà giờ Tuất cưỡi hung tướng thì chủ về hôn nhân, sinh nở và sự vui mừng tốt lành.
+Thiên Khôi chủ về ấn tín, Thái Thường chủ về dải lụa; nếu Thiên Khôi làm Thái Thường thì gọi là ấn tín. Chu Tước chủ về văn thư; khi Chu Tước nhập mộ ở Tuất thì mọi lời kiện tụng đều liên quan đến quan lại. Thanh Long chủ Đô Quan, Thiên Khôi chủ tụ họp đông người (tượng bộ hạ quan lại tập trung quyền hành). Nếu Thiên Khôi gặp Bạch Hổ ác tướng thì gọi là sát khí đắp mộ, người bệnh ắt nguy kịch. Câu Trần là thần Thổ, Thiên Khôi chủ tập họp, hai vị cùng xuất hiện chủ về tụ hội đông đảo. Lục Hợp vốn ứng Mão hợp Tuất, lại thuộc cung hợp đức nên gọi là Đức Hợp. Huyền Vũ là tôi tớ, Thái Âm là đồ tiếp tế; nếu hai tướng này cùng lâm Tuất thì gọi là Âm Bại, chủ việc xấu hoặc bỏ trốn, trộm cắp. Ngày Bính gặp Thiên Hậu lâm Tuất chính là sao quan, lợi cho quân tử, gặp bậc trưởng lão, quý nhân. Đằng Xà lâm Tuất chủ về chó sói và sự quái dị. Các ngày Thìn, Tuất, Sửu, Mùi là hung thần Thiên Cẩu; ngày Mậu là hung thần Nguyệt Yếm; ngày Giáp, Ất, Dần, Mão là Thiên Hỷ — cả ba đều cần tra xét kỹ. Các ngày Mậu, Kỷ, Thìn, Tuất, Sửu, Mùi mà Đằng Xà xuất hiện nhiều chủ chuyện quái lạ; còn ngày Giáp, Ất, Dần, Mão gặp cát tướng lâm Tuất chủ hôn nhân, sinh nở và việc vui mừng.
 
 ### Tòng Khôi (Giờ Dậu)
 Thần Kim, sau tiết Cốc Vũ, sao đi qua cung Đại Lương, là tháng ba trong Nguyệt Tướng tháng Ba.
@@ -1017,12 +1017,12 @@ Thần Chu Tước chủ săn bắn hoặc cướp công kích chưa giải quy�
 * **Thiên Nhĩ:** Tháng 1 khởi Tuất, thuận hành Tứ Quý. Ngày Mộc chiêm bệnh, Bạch Hổ lâm là mộ phần Sát. Ngày Lục Ất chiêm Hổ lâm chủ Phong Sư, làm gió lớn.
 
 **Chi tiết thêm:**
-* Huyền Vũ ở Ngọ gọi là Tướng Quân Trái Mắt,Diệc Danh Thiên Nhãn Khai, chủ trộm cướp bại lộ.
+* Huyền Vũ ở Ngọ gọi là Tướng Quân Trái Mắt, cũng gọi là Thiên Nhãn Khai, chủ trộm cướp bại lộ.
 * Thiên Không chủ Thổ Công (công việc đất đai).
-* Đại Thường chủ điền sản.
+* Thái Thường chủ điền sản.
 * **Đằng Xà** bị Thiên Nhãn chiếu nghĩa đồng với "Diệt".
 * Thanh Long tượng văn quan nên gọi là Sử Quân.
-* Câu Trần tượng võ quan,Diệc Danh hương lão, địa quan nên gọi là Đình Trưởng.
+* Câu Trần tượng võ quan, cũng là bậc hương lão, địa quan nên gọi là Đình Trưởng.
 * Bạch Hổ chủ phố phường, lại là binh khí cầm giữ nên gọi là Phố Binh Trì.
 
 ---
@@ -1045,7 +1045,7 @@ Thiên Canh là nơi Đẩu Bào (cái cán của chòm sao Bắc Đẩu) thiế
 
 Thần Thiên Canh có da màu vàng, khuôn mặt tròn đầy, râu tóc rậm rạp, là hình tượng của các quan ngục sư thời cổ đại.
 
-Canh thuộc về hành Thổ và Thủy, nơi chôn cất của chúng; tượng trưng cho Hổ (Khâu Càn). Âm thanh tương ứng với Thương, số lượng là năm vị, vị ngọt; sao tương ứng là Giác, Kháng; loài vật là Giao (cá sấu), cá voi, cá chép, rồng; cung hoàng đạo là Thiên Bình; vùng đất tương ứng là Trịnh và Tương Châu; thuộc về Long, phương vị Đông Nam, gần phía Đông nhiều.
+Can Ất ký ở trên; Thủy và Thổ mộ ở bên dưới; tượng là Câu Trần. Âm thanh tương ứng với Thương, số là năm, vị ngọt; sao tương ứng là Giác, Kháng; loài vật là Giao, cá, rồng; cung hoàng đạo là Thiên Bình; vùng đất tương ứng là Trịnh và Tương Châu; thuộc loài rồng, phương vị Đông Nam, thiên về phương Đông.
 
 Chức năng chủ quản: tranh chấp kiện tụng, tang ma, điền sản, nhà cửa, chuyện cũ. Lại gọi là Thìn - Thiên Lao, Tuất - Địa Ngục, chuyên chủ quản ngục tù kiện tụng, quan phủ.
 
@@ -1053,28 +1053,28 @@ Chức năng chủ quản: tranh chấp kiện tụng, tang ma, điền sản, n
 
 Là chức Tể Công, Giám Tư.
 
-(Khi thêm tháng Kiến) Đại Tướng Quân, Chích Quân, Ngư Bại, Trục Sát. (Hổ thêm vào đất chết, lại thêm Kim) là Cáo Sách, Quan Sự. (Quét khắc Nhật thêm vào Nhâm hoặc Quý) là Vưu (cứng đầu, ương ngạnh) (ngàn) ác, kiên định cứng rắn, hung quái, lừa dối tranh đoạt, giết chóc đánh nhau. (Phát dụng khắc Nhật) là động đậy bi thương. (Hổ thêm vào) là kinh hãi. (Trên Nhật Thìn) là lo lắng. (Làm đầu truyền lại thêm Thổ) là thai nghén. (Thiên Hậu) là tà mộng. (Rắn phát mộng thêm Hành Niên) là tự thắt cổ. (Rắn Hổ khắc Nhật).
+(Khi thêm Nguyệt Kiến) là Đại Tướng Quân, Chích Quân, Ngư Bại, Đồ Sát. (Bạch Hổ thêm vào đất chết, lại thêm Kim) là Cáo Sách, Quan Sự. (Chu Tước và Câu Trần khắc Nhật trên ngày Nhâm hoặc Quý) là ngoan ác, kiên cường hung quái, lừa dối tranh đoạt, ẩu đả giết chóc. (Phát dụng khắc Nhật) là động đậy bi thương. (Bạch Hổ thêm vào) là kinh hãi. (Lâm trên Nhật Thìn) là lo lắng. (Làm sơ truyền hay mạt truyền lại thêm Thổ) là thai nghén. (Thiên Hậu) là tà mộng. (Đằng Xà phát mộng thêm Hành Niên) là tự thắt cổ (Đằng Xà, Bạch Hổ khắc Nhật).
 
-### Là ruột, ngực; lại là thi thể; là nửa mắt mù nhưng vẫn có thể nhìn thấy.
+### Chủ về ruột, ngực; lại là thi thể; là mắt lệch nhưng vẫn có thể nhìn thấy.
 
-Là hành lang, mái hiên, chùa chiền, miếu mạo, rãnh nước, đá tảng, mộ phần, ruộng vườn, đất trồng lúa mì, biển cả (Thiên Hậu thêm Hợi), giếng (Vũ thêm Kỷ), sườn núi (Thiên Không).
+Là hành lang, mái hiên, chùa chiền, miếu mạo, rãnh nước, đá tảng, mộ phần, ruộng vườn, đất trồng lúa mì, biển cả (Thiên Hậu thêm Hợi), giếng (Huyền Vũ thêm Tỵ), sườn núi (Thiên Không).
 
 ### Là giáp trụ, lưới chài.
 
 (Khi thêm Hỏa) là lụt lội, gông cùm, cối xay, cối giã, vại, hũ, tiền bạc, mũ, chậu, lông da, quần áo rách, keo, sơn.
 
-### Là ngũ cốc: gạo, lúa mì; thịt động vật và cá voi.
+### Là ngũ cốc: gạo, lúa mì; thịt động vật và thủy sản.
 
 (Khi thêm Thủy) là cá ăn (thêm Hợi).
 
-### Là họ Mã, Quách, Kiều, Trịnh, Câu, Nhạc, Long, Trần, Điền, Phổng.
+### Là họ Mã, Quách, Kiều, Trịnh, Khâu, Nhạc, Long, Trần, Điền, Bàng.
 
-(Thêm Khâu) là Châu. (Thêm Dậu).
+(Thêm Câu Trần) là họ Châu (thêm Dậu cũng vậy).
 
 ### Thiên Canh vốn dĩ là cá.
-(Ngựa Rồng vào mùa Thu Đông chiều tối) là vật rồng; (Ngựa Rồng vào mùa Xuân Hạ sáng sớm) là vật cá; (Ngựa Chu) là lừa dối; (Ngựa Rắn) là lưới bao vây; là người ác (Ngựa Hổ); chiến đấu (Ngựa Khâu); ao hồ (Ngựa Hậu); hai nghìn thạch (Ngựa Thường); bên phải mắt (Ngựa Nguyên chủ yêu tà); quan Ngư (Ngựa Âm); thần Trục Sát (Ngựa Hợp).
+(Cưỡi Thanh Long vào mùa Thu Đông chiều tối) là rồng; (cưỡi Thanh Long vào mùa Xuân Hạ sáng sớm) cũng hóa thành rồng, chiều tối hóa cá; (cưỡi Chu Tước) là lừa dối; (cưỡi Đằng Xà) là lưới bủa; (cưỡi Bạch Hổ) là người ác; (cưỡi Câu Trần) là chiến đấu; (cưỡi Thiên Hậu) là ao hồ; (cưỡi Thái Thường) là bậc hai nghìn thạch; (cưỡi Huyền Vũ) là mắt phải (chủ yêu tà); (cưỡi Thái Âm) là quan Ngu; (cưỡi Lục Hợp) là thần sát hại.
 
-Xanh Long đến Thìn, mùa Xuân Hạ chủ về rồng, Thu Đông chủ về cá; sáng là rồng, tối là cá. Quét đến gọi là lừa dối; Rắn đến gọi là lưới chài quấn quýt; Nhật Nhâm, phụ nữ bị quấn quýt; Nhật Quý, trộm cắp bị vướng víu. Canh hung thần, Hổ ác tướng, đồng chủ về người ác; Khâu Càn chủ về chiến đấu; Thiên Hậu chủ về ao hồ; Đại Thường chủ về hai nghìn thạch; Huyền Vũ đến Thìn gọi là bên phải mắt; Tướng quân ở dưới vị trí Bắc Đẩu, nắm giữ yêu tà, trộm cắp, chủ về nạn trộm khó bắt; Thái Âm chủ về quan Ngư, tức là các quan hầu cận bên trái và bên phải. Lục Hợp chủ quản việc giết chóc.
+Thanh Long lâm Thìn vào mùa Xuân Hạ chủ về rồng, mùa Thu Đông chủ về cá; sáng là rồng, tối là cá. Chu Tước lâm gọi là lừa dối; Đằng Xà lâm gọi là lưới chài quấn quýt (ngày Nhâm phụ nữ bị lụy, ngày Quý trộm cắp vướng mắc). Thiên Cang hung thần kết hợp Bạch Hổ ác tướng đồng chủ về kẻ ác; Câu Trần chủ chiến đấu; Thiên Hậu chủ ao hồ; Thái Thường chủ bậc quan hai nghìn thạch; Huyền Vũ lâm Thìn gọi là Tướng Quân Mắt Phải dưới Bắc Đẩu, nắm việc yêu tà trộm cắp khiến kẻ gian khó bắt; Thái Âm chủ quan Ngu (tức quan hầu cận tả hữu); Lục Hợp chủ việc tể sát.
 
 ### Đại Xung Mão
 
@@ -1122,15 +1122,15 @@ Cơ quan và bộ phận cơ thể: Tam tiêu, mật, gân mạch, tóc, miệng
 
 Kiến trúc và đồ vật: Cột nhà, cột trụ (khi Dần Ngọ cùng thêm vào); hoa cây, bình phong, kiếm báu, khung cửi, quan tài, chậu lửa, hương án, ghế thiền, cầu cống, hòm tre, thức ăn.
 
-### Phần Lục Nhâm Đại Toàn, Quyển Hai (4)
+### Công Tào Dần & Đại Cát Sửu
 
-**Về họ Hàn, Sô, Tăng, Kiều, Lâm:**
-(Kết hợp Dần Mão) – Khổng (Tử thêm vào Dần), Đổ (Thất thêm vào), Trình Chu (Thái Âm thêm vào). Những loài cây gỗ bên cạnh cỏ mọc cao như họ Triệu, Đổ v.v.
+**Về họ Hàn, Tô, Tằng, Kiều, Lâm:**
+(Dần Mão thêm lẫn nhau) là Hoắc, (Tý thêm vào Dần) là Đỗ, (Tuất thêm vào) là Trình, Chu, cùng phàm các họ có bộ Mộc, bộ Thảo, bộ Xước như Cao, Triệu, Đỗ, v.v.
 
 **Công Tào Đạo sĩ:**
-(Ngựa Rồng) kiêm sách vở (Ngựa Thường), văn bản nhiều màu sắc (Ngựa Huyền), đuốc đỏ rực (Ngựa Quách), việc hành chính (Ngựa Hậu), tín thành (Ngựa Quách), triệu tập (Ngựa Quý), quan lại (Ngựa Câu), hổ báo (Ngựa Hổ), mèo dơi (Ngựa Hổ, Thiên Không, Dạ); cư ngụ trong rừng cây (Ngựa Hợp). Vào ngày Nhâm hoặc Quý chủ về đám rậm cây gỗ; vào ngày Bính hoặc Đinh thì là củi đốt, vì lúc đó lửa vượng mà mộc nghỉ.
+(Cưỡi Thanh Long) kiêm sách vở; (cưỡi Thái Thường) đồ vằn vện nhiều màu sắc; (cưỡi Huyền Vũ) đuốc lửa đỏ; (cưỡi Chu Tước) sự việc công vụ; (cưỡi Thiên Hậu) tín thành; (cưỡi Chu Tước) triệu tập; (cưỡi Quý Nhân) quan lại; (cưỡi Câu Trần) hổ báo (cưỡi Bạch Hổ), mèo chồn (cưỡi Bạch Hổ, Đằng Xà, Thiên Không vào ban đêm); ở trong lùm cây (cưỡi Lục Hợp ngày Nhâm Quý là cây cối rậm rạp, ngày Bính Đinh là củi đốt).
 
-Rồng Xanh chủ đạo sĩ, Thường Chủ chủ sách vở, Huyền Vũ chủ văn bản nhiều màu sắc, Chu Tước chủ đồ vật đuốc, Hậu Thiên chủ việc hành chính (chưa rõ nghĩa), Chu Tước lại chủ tín thành, Thiên Ất chủ triệu tập, Câu Trần chủ quan lại, Bạch Hổ ban ngày chủ hổ báo, ban đêm chủ mèo dơi; Thiên Không chủ quái lạ của mèo dơi. Lục Hợp vào ngày Nhâm hoặc Quý chủ đám rậm cây gỗ; vào ngày Bính hoặc Đinh thì là củi đốt, vì lúc đó lửa vượng mà mộc nghỉ.
+Thanh Long chủ đạo sĩ, Thái Thường chủ sách vở, Huyền Vũ chủ đồ vật nhiều màu sắc, Chu Tước chủ bó đuốc và tin tức tín thành, Thiên Hậu chủ người tòng sự, Thiên Ất chủ triệu tập, Câu Trần chủ quan lại; Bạch Hổ ban ngày chủ hổ báo, ban đêm chủ mèo chồn; Đằng Xà và Thiên Không chủ loài yêu quái mèo chồn; Lục Hợp vào ngày Nhâm Quý chủ lùm cây gỗ, vào ngày Bính Đinh chủ củi đốt (vì Hỏa vượng thì Mộc hóa tro).
 
 **Đại Cát Sửu:**
 Thần Thổ, sau Đông Chí khi mặt trời đi qua cung Tinh Kỷ tháng mười một sẽ đến vị trí của tướng.
@@ -1158,7 +1158,7 @@ Là bệnh lách phổi ruột non, lại là bệnh hói đầu, bụng chảy 
 (Thêm vào Tử) Rắn độc.
 Là họ tính, ruộng vườn, con cháu; Ngưu Ngô Triệu Dương Đỗ Động Vương (Sửu Mùi thêm vào Hợi Tử); Mía Hoàng (cùng Lục Hợp thêm vào Sửu); Vang (Hợi thêm vào Sửu); tất cả các loại mang bộ thủ đất.
 ### Đại Cát Tướng Quân
-(Ngồi trên Hư) Chủ đề cử hiền tài; (Ngồi trên Tỉnh, ngày Hỏa) cầu đường; (Ngồi trên Long, ngày Bính Tân) người cao tuổi; (Ngồi trên Quý) thần địa; (Ngồi trên Âm) oan; (Ngồi trên Nguyệt Án) phong Bát; (Ngồi trên Hổ) vũ sư; (Ngồi trên Hậu) quý nhân triệu tập; (Ngồi trên Quý) xe; (xem Mão); súc vật ngưu cá sấu (ngồi trên Sa không); nhà và ruộng vườn (ngồi trên Thường).
+(Ngồi trên Hư) chủ đề cử hiền tài; (Ngồi trên Tỉnh, ngày Hỏa) cầu đường; (Ngồi trên Thanh Long, ngày Bính Tân) bậc trưởng lão; (Ngồi trên Quý) thần đất; (Ngồi trên Thái Âm) oan ức; (Ngồi trên Nguyệt Yếm) thần Phong Bá; (Ngồi trên Bạch Hổ) thần Vũ Sư; (Ngồi trên Thiên Hậu) quý nhân triệu tập; (Ngồi trên Quý) xe cộ (xem Mão); súc vật trâu cá sấu (ngồi trên Đằng Xà, Thiên Không); nhà cửa ruộng vườn (ngồi trên Thái Thường).
 Hư ngồi Sửu thêm vào Mão làm tướng quân, ngày Lục Bính thì Quạ chủ đề cử hiền tài, ngày Nhâm Quý thì chủ quan tụng khẩu thiệt, ngày Lục Tân Lục Ất đều Sửu Thanh Long Kim Tân Mộc Dật trảm xức mà Sửu Quý Thủy Long Mộc ở trên nước nên thuộc cầu đường. Thiên Ất tại Sửu là người cao tuổi, Thái Âm chủ thần địa, oan mang sát cũng vậy. Bạch Hổ là phong Bát, Thiên Hậu là vũ sư, Sửu thượng thành Thiên Ất là triệu tập, Lục Hợp chủ xe, Thiên Không Đằng Sa chủ cá sấu và chủ ngưu quái của rắn. Thái Thường chủ việc điền sản nhà cửa.
 ### Thần Hậu Tử
 Thần nước, sau ngày Đại Hanh, ngày tuần hành tại Nguyên Khâu, tháng mười hai tướng.

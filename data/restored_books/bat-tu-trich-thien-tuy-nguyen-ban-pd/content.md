@@ -791,7 +791,7 @@ Ngược lại, nếu nhật chủ đóng vai tôi thần, tinh thần quan sát
 
 Nhật chủ đóng vai mẹ, những gì nó sinh ra chính là con (thực hiện chức năng Thực Thương). Ví như ngày Giáp hay Ất, toàn cục ngũ hành đều thuộc Mộc, trong đó chỉ có một hai điểm Hỏa, đây là trường hợp mẹ vượng mà con cô độc. Muốn trợ giúp cho con, cần đi vận Hỏa thì mới mong có được phước lành "hạt dưa kết quả, họ lớn họ nhỏ nối tiếp nhau" như ý nguyện.
 
-Ngược lại, nhật chủ đóng vai con, những gì sinh ra nó chính là mẹ (thực hiện chức năng Ấn Quái). Ví như ngày Giáp hay Ất, toàn cục ngũ hành đều thuộc Mộc, trong đó chỉ có một hai điểm Thủy, đây là trường hợp con nhiều mà mẹ suy yếu. Muốn ổn định tình thế cho mẹ, cần dùng Kim để sinh Thủy, dùng Thổ để sinh Kim, thì tình cảm giữa cha con sẽ thuận hòa. Giả sử không có Kim, thì tình cảm của Thủy sẽ nương tựa vào Mộc; lúc này đi vận Mộc hoặc Hỏa vượng cũng là phương cách khả thi.
+Ngược lại, nhật chủ đóng vai con, những gì sinh ra nó chính là mẹ (thực hiện chức năng Ấn Thụ). Ví như ngày Giáp hay Ất, toàn cục ngũ hành đều thuộc Mộc, trong đó chỉ có một hai điểm Thủy, đây là trường hợp con nhiều mà mẹ suy yếu. Muốn ổn định tình thế cho mẹ, cần dùng Kim để sinh Thủy, dùng Thổ để sinh Kim, thì tình cảm giữa cha con sẽ thuận hòa. Giả sử không có Kim, thì tình cảm của Thủy sẽ nương tựa vào Mộc; lúc này đi vận Mộc hoặc Hỏa vượng cũng là phương cách khả thi.
 
 ---
 
@@ -937,7 +937,7 @@ Khi Tài và Quan vô lực, Thần Dụng cũng vô lực, chỉ là không th�
 
 Người có tính tĩnh lặng thường thọ mệnh lâu dài; nếu trong trụ không gặp xung khắc, không có hợp hóa, không khuyết tổn và không tham hợp, thì bản tính của họ vốn đã tĩnh tại. Người mà Nguyên Thần (nguyên thần) dày dặn, không chỉ hàm ý khí thần tĩnh lặng đầy đủ mà còn bao gồm cả sự viên mãn về tinh khí. Khi sao Quan không đứt đoạn, tài thần không tiêu vong, thương quan có khí, thân chủ yếu mà ấn nhẹ, cần dùng đề cương để trợ giúp chủ thể, thần dụng có lực mạnh, thời trụ sinh căn, vận hạn không gặp đất tuyệt, tất cả đều là biểu hiện của Nguyên Thần dày dặn. Đại khái mà nói, khí của Giáp Ất Dần Mão, nếu không gặp xung chiến làm hao tổn khí, dù có thịnh vượng hay trôi nổi cũng sẽ được an định vào chỗ thích hợp thì nhất định thọ mệnh; Mộc thuộc về đức Nhân, người có đức Nhân thường thọ mệnh, điều này thường xuyên đều ứng nghiệm. Nếu là số phận nghèo hèn mà vẫn thọ mệnh lâu dài, đó là do khí thanh thản và thân chủ thịnh vượng, hoặc thân chủ yếu nhưng vận hạn đi vào đất sinh, chỉ cần an ổn nhỏ bé, lương thực không thiếu thì cũng được gọi là thọ.
 
-Số mệnh có khí đục và thần khô héo rất dễ nhận biết: khi ấn thước quá thịnh, ngày chủ không có chỗ bám víu; khi tài sát quá thịnh, ngày chủ không có chỗ nương tựa; khi thần kỵ lẫn lộn với thần thích hợp mà tranh đấu hỗn loạn; khi tứ trụ và vận hạn xung khắc ngược lại, tạo thành tình thế tuyệt vọng mà không hòa hợp, tĩnh lặng nhưng không chuyên nhất, ẩm ướt mà trì trệ, khô ráo mà uất ức; tinh khí lưu lạc và khí bị hao tán, tất cả đều là số mệnh không có thọ mệnh.
+Số mệnh có khí đục và thần khô héo rất dễ nhận biết: khi Ấn Thụ quá thịnh, ngày chủ không có chỗ bám víu; khi Tài Sát quá thịnh, ngày chủ không có chỗ nương tựa; khi thần kỵ lẫn lộn với thần thích hợp mà tranh đấu hỗn loạn; khi tứ trụ và vận hạn xung khắc ngược lại, tạo thành tình thế tuyệt vọng mà không hòa hợp, tĩnh lặng nhưng không chuyên nhất, ẩm ướt mà trì trệ, khô ráo mà uất ức; tinh khí lưu lạc và khí bị hao tán, tất cả đều là số mệnh khó trường thọ.
 
 ---
 
