@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v1.0 -> PDF (WeasyPrint, A5 + bảng rộng A4 ngang).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v2.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -27,6 +27,9 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md", "Chương 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh"),
     ("05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md", "Chương 5 — Giải Phẫu Thực Chứng Bát Tự Hà Lạc & Quỹ Đạo 384 Hào"),
     ("06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md", "Chương 6 — Kiểm Chứng Thống Kê N=300, Bệnh–Thuốc & Kiểm Toán 12 Mô-đun"),
+    ("07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md", "Chương 7 — Phân Bố Nền Tương Hợp Bát Tự, Thần Số & Tết 2027"),
+    ("08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md", "Chương 8 — Độ Nhạy Giờ Dạ Tý 23h & Tháng Giêng Đinh Mùi 2027"),
+    ("09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md", "Chương 9 — Kỳ Môn Hai Phái & Ma Trận 60 Hoa Giáp Tết 2027"),
 )
 
 CSS = """
@@ -75,8 +78,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v1.0"
-subtitle: "6 Chuyên Khảo Đo Đạc Thiên Văn JPL DE440s, Tỷ Lệ Nền & Kiểm Định Bác Bỏ Monte Carlo"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v2.0"
+subtitle: "9 Chuyên Khảo Đo Đạc Thiên Văn JPL DE440s, Tỷ Lệ Nền, Giờ Dạ Tý & Tết Đinh Mùi 2027"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi

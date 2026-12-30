@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Verify compiled Bát Tự Thực Chứng compendium PDF v1.0 layout, fonts, links & hygiene."""
+"""Verify compiled Bát Tự Thực Chứng compendium PDF v2.0 layout, fonts, links & hygiene."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,9 +9,9 @@ import pytest
 _ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_bat_tu_thuc_chung_pdf_v1_quality_and_hygiene() -> None:
+def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     fitz = pytest.importorskip("fitz")
-    pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf"
+    pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf"
     assert pdf_path.is_file(), pdf_path
     raw = pdf_path.read_bytes()
     assert raw.startswith(b"%PDF-")
@@ -47,5 +47,5 @@ def test_bat_tu_thuc_chung_pdf_v1_quality_and_hygiene() -> None:
     # Full A4 printable width (Pandoc's 36em cap must stay overridden)
     assert max_tbl_w >= 500.0, round(max_tbl_w, 1)
     assert min_chars[0] >= 150, min_chars
-    assert len(doc.get_toc()) >= 35, len(doc.get_toc())
+    assert len(doc.get_toc()) >= 45, len(doc.get_toc())
     assert len(doc[-1].get_text().strip()) > 120
