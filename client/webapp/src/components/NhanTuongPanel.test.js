@@ -559,15 +559,21 @@ describe("NhanTuongPanel", () => {
     expect(line.textContent).toContain("Tiết Đông Chí");
     expect(line.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
 
-    // Kiểm nút sao chép bản đọc 4 tầng sạch mã máy
+    // Kiểm nút sao chép bản đọc 4 tầng sạch mã máy và khôi phục clipboard sau test
+    const prevDesc = Object.getOwnPropertyDescriptor(navigator, "clipboard");
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
-    host.querySelector(".nt-copy-reading-btn").click();
-    await flush();
-    expect(writeText).toHaveBeenCalledTimes(1);
-    const copied = writeText.mock.calls[0][0];
-    expect(copied).toContain("Bản đọc Nhân Tướng 4 tầng");
-    expect(copied).toContain("Tiết Đông Chí");
-    expect(copied).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
+    try {
+      host.querySelector(".nt-copy-reading-btn").click();
+      await flush();
+      expect(writeText).toHaveBeenCalledTimes(1);
+      const copied = writeText.mock.calls[0][0];
+      expect(copied).toContain("Bản đọc Nhân Tướng 4 tầng");
+      expect(copied).toContain("Tiết Đông Chí");
+      expect(copied).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
+    } finally {
+      if (prevDesc) Object.defineProperty(navigator, "clipboard", prevDesc);
+      else delete navigator.clipboard;
+    }
   });
 });

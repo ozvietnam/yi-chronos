@@ -15,6 +15,7 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
+import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1427,6 +1428,13 @@ onBeforeUnmount(() => {
       </p>
 
       <!-- Tháp 4 tầng: Tâm -> Thần -> Khí -> Hình -->
+      <FourLayerBalanceSvg
+        v-if="report.portrait_synthesis?.four_layers?.length"
+        :selfie-blocked="Boolean(report.channels?.face?.selfie_distortion_warning?.detected)"
+        :low-light="Boolean(report.channels?.face?.anh_sang_kem)"
+        :sleep-deprived="Boolean(report.channels?.demeanor?.derived_flags?.thieu_ngu || report.channels?.face?.thieu_ngu)"
+        :calm-steady="Boolean(report.channels?.demeanor?.derived_flags?.than_khi_on_dinh)"
+      />
       <div v-if="report.portrait_synthesis?.four_layers?.length" class="nt-layers-grid">
         <section v-for="(item, idx) in report.portrait_synthesis.four_layers" :key="item.layer" class="nt-layer-card">
           <div class="nt-layer-head">
