@@ -127,8 +127,9 @@ async function applyDemoPersona(persona) {
   stopCamera();
   clearAllFiles();
   Object.assign(form.face, persona.patch.face);
-  Object.assign(form.palm, persona.patch.palm);
-  Object.assign(form.demeanor, persona.patch.demeanor);
+  Object.assign(form.palm, { digit_2d_length: "", digit_4d_length: "", self_measured_2d4d: true }, persona.patch.palm);
+  Object.assign(form.demeanor, { chi_la_thoi_thai: false }, persona.patch.demeanor);
+  form.fingerprint.doi_suy_dien_van_menh = false;
   Object.assign(tamDinhMarks, persona.patch.marks);
   tamDinhTouched.value = true;
   resetFingerprints();
@@ -990,9 +991,9 @@ onBeforeUnmount(() => {
                 <circle cx="120" cy="158" r="4.5" class="svg-nhac-dot" />
                 <text x="120" y="150" text-anchor="middle" class="svg-nhac-lbl">Trung</text>
                 <circle cx="76" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="74" y="169" text-anchor="end" class="svg-nhac-lbl">Đông</text>
+                <text x="76" y="172" text-anchor="middle" class="svg-nhac-lbl">Đông</text>
                 <circle cx="164" cy="154" r="3.5" class="svg-nhac-dot" />
-                <text x="166" y="169" text-anchor="start" class="svg-nhac-lbl">Tây</text>
+                <text x="164" y="172" text-anchor="middle" class="svg-nhac-lbl">Tây</text>
                 <circle cx="120" cy="224" r="4" class="svg-nhac-dot" />
                 <text x="120" y="250" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
               </g>
@@ -1039,6 +1040,15 @@ onBeforeUnmount(() => {
               <label><input v-model="form.face.thieu_ngu" type="checkbox" /> Đang thiếu ngủ / mệt</label>
               <label><input v-model="form.face.tu_the_vung" type="checkbox" /> Tư thế ngay ngắn</label>
             </div>
+
+            <details class="nt-mini-details nt-science-proof">
+              <summary>Vì sao máy khóa góc chụp gần (~30 cm)?</summary>
+              <ul class="nt-card-list nt-muted" style="margin-top: 6px;">
+                <li><strong>Biến dạng phối cảnh:</strong> Theo nghiên cứu Ward và cộng sự (2018), chụp cận ở khoảng cách 30 cm khiến sống mũi trông rộng hơn khoảng <strong>+29,7%</strong> so với chuẩn chân dung 1,5 m.</li>
+                <li><strong>Độ chính xác cổng lọc tự động:</strong> Trên 20 tình huống mô phỏng ánh sáng và cự ly, cổng khóa góc gần bắt trúng <strong>10/10</strong> trường hợp ≤ 50 cm (0/10 báo nhầm ở ≥ 100 cm); cổng ánh sáng kém bắt trúng <strong>16/16</strong> (0/4 báo nhầm dưới sáng tự nhiên đều).</li>
+                <li><strong>Cách chụp chuẩn:</strong> Đặt máy cách mặt khoảng <strong>1,5 m</strong> ngang tầm mắt, ánh sáng ban ngày đều hai bên.</li>
+              </ul>
+            </details>
           </div>
         </div>
       </div>

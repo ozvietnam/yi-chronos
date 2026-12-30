@@ -1,26 +1,25 @@
 {
   "book_id": "nhan-tuong-tay-phuong-cheiro-galton",
-  "title_vi": "Tổng tập Thực Chứng Phương Tây (Cheiro's Language of the Hand 1894/1900 · Galton's Finger Prints 1892)",
-  "title_orig": "Cheiro's Language of the Hand (1894/1900) & Finger Prints (Francis Galton, 1892)",
-  "author": "Cheiro (Count Louis Hamon) & Sir Francis Galton",
+  "title_vi": "Tổng tập Thực Chứng Phương Tây (Galton 1892 · Cheiro 1900 · Kiểm định Hiện đại)",
+  "title_orig": "Finger Prints (Francis Galton, 1892) & Cheiro's Language of the Hand (1894/1900)",
+  "author": "Sir Francis Galton & Cheiro (Count Louis Hamon)",
   "school": "nhan_tuong_hoc",
   "language_orig": "en",
   "extractor": "lop_chu",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
   "sources_http_200": [
-    "https://archive.org/details/cheiroslanguageo00hamo",
-    "https://www.gutenberg.org/ebooks/36979"
+    "https://www.gutenberg.org/ebooks/36979",
+    "https://archive.org/details/cheiroslanguageo00hamo"
   ],
   "empirical_cross_checks": [
-    "Ward, Ward, Fried & Paskhover (2018), JAMA Facial Plastic Surgery — selfie 30 cm enlarges perceived nasal breadth ~30%",
-    "Ekman & Friesen (1978), Facial Action Coding System (FACS) — muscle movement coding, not destiny",
-    "Hönekopp & Watson (2010), Am. J. Hum. Biol. — 2D:4D right-hand effect & ~46% self-measurement reliability"
+    "Ward et al. (2018), JAMA Facial Plastic Surgery",
+    "Ekman & Friesen (1978), FACS",
+    "Hönekopp & Watson (2010), Am. J. Hum. Biol."
   ],
-  "paradigm": "Hình < Khí < Thần < Tâm · Phân tách tư liệu văn hóa & bằng chứng khoa học · Zero-Storage (0 PII)",
   "monograph_count": 2,
-  "svg_figures": [
-    "docs/nghien-cuu-nhan-tuong/hinh/long-ban-tay-cheiro.svg",
-    "docs/nghien-cuu-nhan-tuong/hinh/ba-ho-van-tay-galton.svg"
-  ]
+  "total_pages": 23,
+  "chars": 38025,
+  "pdf_bytes": 237584
 }
