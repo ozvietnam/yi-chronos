@@ -24,7 +24,7 @@ GOC = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(GOC))
 
 from engine.tinh_hoa.loi_de import van_tay  # noqa: E402
-from engine.tu_vi.cross_school import _CHINH_TINH  # noqa: E402
+from engine.tu_vi.cross_school import _CHINH_TINH, _SUA_THEO_MA_Y  # noqa: E402
 from engine.tu_vi.khop_la import TEN_VN  # noqa: E402
 
 DB = Path(os.environ.get("YI_WIKI_DB") or GOC / "data" / "yi_wiki" / "wiki.sqlite3")
@@ -151,7 +151,11 @@ def chon(conn: sqlite3.Connection) -> tuple[dict, collections.Counter]:
         if may.startswith("sub-agent") or fv != 1:
             continue
         dem["đã duyệt, ngoài cửa"] += 1
-        q = sach(goc)
+        goc_sua = goc
+        if b == TRUNG_CHAU and ma in _SUA_THEO_MA_Y:
+            for cu, dung in _SUA_THEO_MA_Y[ma]:
+                goc_sua = goc_sua.replace(cu, dung)
+        q = sach(goc_sua)
         if ma in BO_TAY:
             dem["bỏ: đọc tay thấy không dùng được"] += 1
             continue

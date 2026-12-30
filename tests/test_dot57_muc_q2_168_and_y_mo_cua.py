@@ -44,4 +44,4 @@ def test_y_mo_cua_unlocked_3_and_fixed_1045654() -> None:
     assert y["1044294"]["muc"] == "5.2.8" and y["1044294"]["sao"] == ["thai_am"]
     assert y["1047651"]["muc"] == "5.11.12" and y["1047651"]["sao"] == ["thien_luong"]
     assert y["1047675"]["muc"] == "5.11.13" and y["1047675"]["sao"] == ["that_sat"]
-    assert y["1045654"]["cap"] == [["cu_mon", "thien_dong"]]
+    assert y["1045654"]["cap"] == [["thai_am", "thien_dong"]]
