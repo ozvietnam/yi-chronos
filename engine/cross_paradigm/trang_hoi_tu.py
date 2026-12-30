@@ -38,6 +38,58 @@ PARADIGM_GUARD = (
     "KHÔNG thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn."
 )
 
+_LUC_SAT_NAMES: frozenset[str] = frozenset({
+    "Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp",
+})
+
+
+def _palace_summary_vi(la: Mapping[str, Any], palace_name: str, *, include_opposite_if_vcd: bool = True) -> Optional[str]:
+    """Tóm tắt ngắn gọn một cung Tử Vi cụ thể (`Quan Lộc`, `Tài Bạch`, `Phu Thê`...) bằng dữ liệu lá thật."""
+    palaces = la.get("palaces") or []
+    target = next((pl for pl in palaces if isinstance(pl, Mapping) and pl.get("name") == palace_name), None)
+    if not target:
+        return None
+    idx = target.get("branch_index")
+    branch = target.get("branch") or "?"
+    if not isinstance(idx, int):
+        return None
+    chinh_tinh = la.get("chinh_tinh") or {}
+    tu_hoa = la.get("tu_hoa") or {}
+    hoa_by_star: dict[str, str] = {
+        star: f"Hóa {kind}" for kind, star in tu_hoa.items() if isinstance(star, str) and isinstance(kind, str)
+    }
+    stars = [s for s, pos in chinh_tinh.items() if pos == idx]
+    if stars:
+        star_txt = ", ".join(f"{s} ({hoa_by_star[s]})" if s in hoa_by_star else s for s in stars)
+    else:
+        star_txt = "Vô Chính Diệu"
+        if include_opposite_if_vcd:
+            opp_idx = (idx + 6) % 12
+            opp_pal = next((pl for pl in palaces if isinstance(pl, Mapping) and pl.get("branch_index") == opp_idx), None)
+            opp_stars = [s for s, pos in chinh_tinh.items() if pos == opp_idx]
+            opp_branch = (opp_pal or {}).get("branch") or "?"
+            if opp_stars:
+                opp_fmt = ", ".join(f"{s} ({hoa_by_star[s]})" if s in hoa_by_star else s for s in opp_stars)
+                star_txt += f" (xung chiếu {opp_fmt} ở {opp_branch})"
+    notes: list[str] = []
+    sat_map = la.get("sat_tinh") or {}
+    if sat_map.get("Lộc Tồn") == idx:
+        notes.append("có Lộc Tồn")
+    sat_here = sorted(s for s, pos in sat_map.items() if pos == idx and s in _LUC_SAT_NAMES)
+    if sat_here:
+        notes.append(f"gặp {', '.join(sat_here)}")
+    tuan_pos = la.get("tuan") or []
+    triet_pos = la.get("triet") or []
+    if idx in tuan_pos and idx in triet_pos:
+        notes.append("đồng Tuần–Triệt")
+    elif idx in tuan_pos:
+        notes.append("gặp Tuần")
+    elif idx in triet_pos:
+        notes.append("gặp Triệt")
+    tail = (" · " + ", ".join(notes)) if notes else ""
+    return f"Cung {palace_name} ({branch}): {star_txt}{tail}"
+
+
 _AXIS_LABELS_VI: dict[str, str] = {
     "t_0": "Bản đồ gốc lúc sinh",
     "t_now": "Bối cảnh hiện tại",
@@ -514,9 +566,15 @@ def build_trang_hoi_tu(
         if isinstance(as_of_dt, datetime):
             ctx_parts.append(f"mốc soi năm {as_of_dt.year}")
         ctx_suffix = (" · " + " · ".join(ctx_parts)) if ctx_parts else ""
+        domain_palaces = {
+            "quan_loc": _palace_summary_vi(chosen_la, "Quan Lộc"),
+            "tai_bach": _palace_summary_vi(chosen_la, "Tài Bạch"),
+            "phu_the": _palace_summary_vi(chosen_la, "Phu Thê"),
+        }
         return {
             **short,
             "direction": direction,
+            "domain_palaces": domain_palaces,
             "summary_vi": (
                 f"Mệnh ({short['menh_branch'] or '?'}) tọa {', '.join(short['menh_stars']) or 'Vô Chính Diệu'}, "
                 f"{short['cuc_name'] or '?'}"
@@ -993,11 +1051,12 @@ def build_trang_hoi_tu(
             "summary_vi": " · ".join(
                 p for p in (
                     (bt_sum or {}).get("summary_vi"),
+                    ((tv_sum or {}).get("domain_palaces") or {}).get("quan_loc"),
                     (hc_sum or {}).get("summary_vi"),
                     (ts_sum or {}).get("summary_vi"),
                 ) if p
             ) or "Chưa đủ dữ liệu đầu vào.",
-            "citations": _gather(("bat_tu", "hoang_cuc", "ky_mon")),
+            "citations": _gather(("bat_tu", "tu_vi", "hoang_cuc", "ky_mon")),
         },
         "tai_chinh": {
             "title_vi": DOMAIN_TABS["tai_chinh"][0],
@@ -1005,7 +1064,7 @@ def build_trang_hoi_tu(
             "agreeing_schools": [s for s in ("tu_vi", "bat_tu", "ha_lac", "luc_hao") if s in school_details],
             "summary_vi": " · ".join(
                 p for p in (
-                    (tv_sum or {}).get("summary_vi"),
+                    ((tv_sum or {}).get("domain_palaces") or {}).get("tai_bach") or (tv_sum or {}).get("summary_vi"),
                     (hl_sum or {}).get("summary_vi"),
                     (school_details.get("luc_hao") or {}).get("summary_vi"),
                 ) if p
@@ -1018,8 +1077,7 @@ def build_trang_hoi_tu(
             "agreeing_schools": [s for s in ("tu_vi", "thiet_ban", "ha_lac", "mai_hoa", "nhan_tuong_hoc") if s in school_details],
             "summary_vi": " · ".join(
                 p for p in (
-                    (tb_sum or {}).get("summary_vi") if (tb_sum or {}).get("has_vi_translation") else (tv_sum or {}).get("summary_vi"),
-                    (hl_sum or {}).get("summary_vi") if not (tb_sum or {}).get("has_vi_translation") else None,
+                    (tb_sum or {}).get("summary_vi") if (tb_sum or {}).get("has_vi_translation") else (((tv_sum or {}).get("domain_palaces") or {}).get("phu_the") or (tv_sum or {}).get("summary_vi")),
                     (school_details.get("mai_hoa") or {}).get("summary_vi"),
                     (school_details.get("nhan_tuong_hoc") or {}).get("summary_vi"),
                 ) if p
