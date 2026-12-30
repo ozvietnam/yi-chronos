@@ -25,6 +25,8 @@ services:
       - YI_EMBED_BASE_URL=http://tei:80/v1
       - YI_EMBED_MODEL=bge-m3
       - YI_EMBED_DIM=1024
+      # Lưu bền disk cache PDF chuyên khảo 12 tầng trên ổ lưu bền (tránh tải lạnh ~20s sau mỗi lần deploy).
+      - YI_WIKI12_PDF_CACHE_DIR=/Users/ozvietnamdesktop/Desktop/yi/data/.cache_wiki12_pdf
     volumes:
       # Host /opt/yi-chronos/data → container path matching Mac (WORKDIR-relative)
       - /opt/yi-chronos/data:/Users/ozvietnamdesktop/Desktop/yi/data

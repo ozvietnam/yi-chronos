@@ -222,7 +222,7 @@ def build_html(person_key: str, user_id: Optional[int] = None) -> tuple[str, Per
         try:
             import sqlite3
             from pathlib import Path as _P
-            db = _P("/Users/ozvietnamdesktop/Desktop/yi/data/yi_users/users.sqlite3")
+            db = _P(__file__).resolve().parents[2] / "data" / "yi_users" / "users.sqlite3"
             if db.exists():
                 conn = sqlite3.connect(str(db))
                 row = conn.execute(

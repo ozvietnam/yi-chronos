@@ -207,7 +207,8 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
 
 if __name__ == "__main__":
     import sys
-    sys.path.insert(0, "/Users/ozvietnamdesktop/Desktop/yi")
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from engine.tu_vi.an_sao import cast_la_so
     from core.chronos import calculate_chronos_state
 

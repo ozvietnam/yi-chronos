@@ -96,7 +96,7 @@ function toggleExpand(age) {
     </div>
 
     <p class="sr-note">
-      Mỗi năm, Mặt Trời quay về đúng vị trí lúc anh sinh ra. Khoảnh khắc đó tạo
+      Mỗi năm, Mặt Trời quay về đúng vị trí lúc bạn sinh ra. Khoảnh khắc đó tạo
       ra lá số "năm cá nhân" — đọc cùng lá số sinh để hiểu chủ đề năm đó.
     </p>
 
