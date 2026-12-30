@@ -744,6 +744,7 @@ async function submitChangePassword() {
 @media (max-width: 560px) {
   .ub-pill {
     max-width: min(52vw, 220px);
+    min-height: 44px;
     padding: 0.4rem 0.65rem 0.4rem 0.5rem;
     font-size: 0.8rem;
   }
