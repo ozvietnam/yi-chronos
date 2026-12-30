@@ -173,7 +173,7 @@ PATH_NHUOC_THUC_THUONG_TIET = {
         },
     ],
     "hanh_dong": [
-        "Bớt show off / sáng tạo phóng tay (Thực Thương)",
+        "Bớt phô trương / sáng tạo phóng tay (Thực Thương)",
         "Nghỉ ngơi, thu khí (Ấn)",
         "Học cổ điển — không sáng tạo mới khi chưa nạp đủ",
     ],
