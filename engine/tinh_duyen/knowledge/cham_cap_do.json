@@ -7,12 +7,12 @@
     "cach_dung_engine": [
       "Engine quét tin_hieu_nhan_dien của từng cấp theo các factor ĐÃ có trong quy_trinh_day_du (KHÔNG tính lại lý). Khớp cấp CAO nhất mà tín hiệu CORE thoả → trả {cap, do_thay_doi_duoc, phan_loai, lo_trinh}.",
       "Nếu mơ hồ giữa 2 cấp → chọn cấp THẤP hơn (an toàn, không thổi phồng độ khó) và ghi chú 'ranh giới'.",
-      "ĐỐI CHIẾU CHÉO 2 phái trước khi chốt cấp CAO (≥4): nếu cấp cao do MỘT phái đẩy lên (vd Bát Tự Thương Quan vượng) mà phái KIA báo LÀNH RÕ (vd Tử Vi cung Phu Thê đắc, không Hóa Kỵ/Cô Thần) → hai phái DỊ BIỆT → HẠ 1 cấp + cờ doi_chieu_cheo (kept_all, Iron Rule #3). Tránh thổi phồng khi 2 phái mâu thuẫn. Tham chiếu tuvi_batu_reconcile.json.",
+      "ĐỐI CHIẾU CHÉO 2 phái trước khi chốt cấp CAO (≥4): nếu cấp cao do MỘT phái đẩy lên (vd Bát Tự Thương Quan vượng) mà phái KIA báo LÀNH RÕ (vd Tử Vi cung Phu Thê đắc, không Hóa Kỵ/Cô Thần) → hai phái DỊ BIỆT → HẠ 1 cấp + cờ doi_chieu_cheo (giữ song song hai phái). Tránh thổi phồng khi 2 phái mâu thuẫn. Tham chiếu tuvi_batu_reconcile.json.",
       "Mọi output phải đi kèm nguyen_tac_vang: đây là TIỀM NĂNG, không phải án — kích hoạt hay không tuỳ HÀNH VI."
     ],
     "nguong_so_hoc_la_quy_uoc_engine": {
       "_mo_ta": "Các MỐC SỐ engine dùng để lượng-hoá 'vượng/nhược' là QUY ƯỚC NỘI BỘ, KHÔNG phải con số có thẩm quyền cổ văn. _nguon trong file này ground KHÁI NIỆM (伤官见官, chế hóa, thân-Quan cân lệch), KHÔNG ground con số. Cổ văn nói định tính; engine lượng-hoá để chấm cấp nhất quán.",
-      "don_vi": "điểm Thập Thần (mỗi sao lộ = 1.0, mỗi sao tàng = 0.5 — quy ước engine/bat_tu nu_menh.py)",
+      "don_vi": "điểm Thập Thần (mỗi sao lộ = 1.0, mỗi sao tàng = 0.5 — quy ước tính điểm Thập Thần)",
       "thuong_quan_vuong": "≥ 2.0 điểm VÀ mạnh hơn tổng Quan Sát",
       "thuong_quan_cuc_vuong": "≥ 3.0 điểm VÀ mạnh hơn tổng Quan Sát",
       "quan_nhuoc": "tổng Quan Sát < 1.0 điểm",
@@ -27,7 +27,7 @@
         "Cùng một cấu trúc → outcome khác nhau tuỳ MÔI TRƯỜNG + LỰA CHỌN. Cấp cao = cần 'chọn khôn' nhiều hơn, KHÔNG = 'chắc chắn khổ'.",
         "Diễn đạt dạng: 'mức độ thử thách N/5 — cấu trúc này vận hành tốt nhất khi...', tuyệt đối tránh 'sẽ / chắc chắn / số phải chịu'."
       ],
-      "_nguon": "docs/design/bat-tu-thieu-vi-hoa-tham-nhuan.md (paradigm guardrail tr.7); Iron Rule #4/#6/#8 CLAUDE.md; memory honnhan_numenh_sources (王亭之 biện chính định kiến + 女命骨髓賦 + tc7 深造講義)"
+      "_nguon": "Vương Đình Chi (biện chính định kiến, Thâm Tạo Giảng Nghĩa Q7) và Nữ Mệnh Cốt Tủy Phú"
     },
     "thang_5_cap_tong_quan": {
       "L1": "70-80% đổi được — rèn nhẹ, ý thức vun vén là đủ",
@@ -163,7 +163,7 @@
       "Cấm lời-phán-vào-người: không bao giờ nói 'em khắc chồng / số cô quả / chắc chắn ly hôn'. Chỉ nói 'cấu trúc Thương Quan mạnh — mức độ thử thách N/5 — vận hành tốt nhất khi...'.",
       "Cấp 4-5 KHÔNG = bất hạnh: chúng nói trục hôn-nhân-truyền-thống khó vận hành, lối ra là chọn khôn hoặc chuyển hướng khí sang trục mạnh hơn (sự nghiệp/độc lập)."
     ],
-    "_nguon": "memory honnhan_numenh_sources (王亭之 深造講義 tc7 + biện chính định kiến); Iron Rule #8 (mệnh là động từ); guardrail tr.7; Trích Thiên Tủy (xét thế khí, không kết án)"
+    "_nguon": "Vương Đình Chi (Thâm Tạo Giảng Nghĩa Q7); Trích Thiên Tủy (xét thế khí, không kết án; mệnh là động từ)"
   },
 
   "lo_trinh_ren": {
