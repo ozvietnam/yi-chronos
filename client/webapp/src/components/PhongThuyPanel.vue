@@ -668,6 +668,9 @@ async function runXongDat() {
             <p><strong>{{ tetPhongViResult.cung_phi.label }}</strong></p>
             <p class="pt-good">Hướng hợp: {{ tetPhongViResult.cat_directions.join(", ") }}</p>
             <p class="pt-muted">Hướng tránh: {{ tetPhongViResult.hung_directions.join(", ") }}</p>
+            <p class="pt-muted" data-test="cung-phi-base-rate">
+              Tỷ lệ nền: mỗi người luôn có đúng 4/8 hướng hợp (50%); theo quy ước Trung Cung 5 → Khôn/Cấn, 5/9 (55,56%) thuộc Tây Tứ Mệnh và 4/9 (44,44%) thuộc Đông Tứ Mệnh.
+            </p>
           </article>
           <article class="pt-card">
             <h3>Mùng 1 Tết ({{ tetPhongViResult.tet_day_date }})</h3>
@@ -687,6 +690,13 @@ async function runXongDat() {
             </ul>
           </article>
         </div>
+        <p class="pt-muted" data-test="phi-tinh-base-rate">
+          Tỷ lệ nền cảnh báo năm (chu kỳ 36 năm 2020–2055): mỗi năm luôn có 3–5/8 hướng mang cờ truyền thống (trung bình 3,78/8 = 47,22%).
+          <template v-if="tetPhongViResult.survey_year === 2027">
+            Riêng năm Đinh Mùi 2027 (sao 9 nhập Trung Cung), có 4/8 hướng mang cờ (Bắc, Tây, Tây Nam, Đông Bắc), nên Đông Tứ còn 3/4 hướng hợp sạch cờ và Tây Tứ còn 1/4 (Tây Bắc).
+          </template>
+          Không có năm nào sạch cả 8/8 hướng — chỉ nên dùng làm gợi ý giữ sạch thoáng, gọn gàng và giảm ồn.
+        </p>
         <p class="pt-muted">{{ stripMdStars(tetPhongViResult.epistemic_note) }}</p>
       </div>
 
