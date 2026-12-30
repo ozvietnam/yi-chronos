@@ -98,9 +98,9 @@ LEVEL_HEALTH_GUIDE: dict[str, dict] = {
         "hanh_dong": [
             "Đậu đỏ + long nhãn + táo tàu",
             "Thiền 15-20 phút mỗi tối",
-            "TRÁNH suy nghĩ căng (đốt khí huyết Can — đau nửa đầu trái nặng lên)",
+            "TRÁNH suy nghĩ căng kéo dài (dễ hao khí Can, gây căng đầu)",
         ],
-        "tranh": ["Show off + tranh luận căng", "Thức khuya sáng tạo", "Cà phê + đồ kích thích"],
+        "tranh": ["Tranh luận gay gắt", "Thức khuya kéo dài", "Cà phê và chất kích thích"],
     },
     "🟠_tho": {
         "tang_dac_biet": "Tỳ + Vị (chú ý ăn uống)",
@@ -109,15 +109,15 @@ LEVEL_HEALTH_GUIDE: dict[str, dict] = {
             "Gạo lứt + bí đỏ + khoai lang + mật ong",
             "Ăn đúng giờ — đặc biệt sáng (giờ Tỳ-Vị 7h-11h)",
             "Massage bụng theo chiều kim đồng hồ sau ăn",
-            "Tránh ép kinh doanh / mở rộng quy mô (hao Tỳ)",
+            "Tránh ôm đồm công việc vượt sức (dễ hao Tỳ)",
         ],
-        "tranh": ["Ăn lạnh sống", "Bỏ bữa", "Đu trend tiền nhanh"],
+        "tranh": ["Ăn lạnh sống", "Bỏ bữa", "Làm việc gấp gáp bỏ nhịp sinh hoạt"],
     },
     "🔴_kim": {
-        "tang_dac_biet": "Phế + Đại trường + KHÍ HÔ HẤP (Mộc Anh sẽ bị Kim khắc)",
-        "tuong_so_goi_y": "80.20 (cổ vai gáy) + 260.50.30.80 (nửa đầu trái)",
+        "tang_dac_biet": "Phế + Đại trường + khí hô hấp (hành Mộc chịu Kim khắc)",
+        "tuong_so_goi_y": "80.20 (tham khảo cổ vai gáy) + 260.50.30.80 (thư giãn vùng đầu)",
         "hanh_dong": [
-            "🚨 THẬN TRỌNG: tháng này dễ tái phát đau cổ vai gáy + nửa đầu trái",
+            "🚨 Thận trọng: tháng Kim khắc Mộc dễ gây căng mỏi cổ vai gáy và đau đầu khi gặp gió lạnh hoặc áp lực",
             "TRÁNH gió lùa cổ vai (khăn mỏng khi đi xe máy + điều hòa)",
             "TRÁNH nhận thêm trách nhiệm vượt sức (Quan Sát = áp lực)",
             "Ngủ sớm hơn bình thường — dưỡng Can-Thận trước",
@@ -204,33 +204,35 @@ def _guide_for_level(level: str, element: str) -> dict:
 
 
 def _cross_chan_thuong_for_month(level: str, element: str, dm_element: str) -> str:
-    """Cross với chân dung 3 triệu chứng cố định của Anh."""
+    """Gợi ý dưỡng sinh theo tương tác hành tháng và Nhật chủ Mộc (tham khảo chung)."""
     if dm_element == "mộc":
         if element == "kim" and level == "🔴":
             return (
-                "⚠️ Tháng KIM khắc MỘC — cảnh báo CAO cho 3 triệu chứng của Anh: "
-                "đau cổ vai gáy + nửa đầu trái có thể tái phát mạnh. "
-                "Niệm 80.20 + 260.50.30.80 mỗi sáng để phòng."
+                "⚠️ Tháng Kim khắc Mộc — nên chú ý giữ ấm vùng cổ vai gáy, "
+                "tránh gió lạnh và giảm tải áp lực để ngừa căng đầu, mỏi vai. "
+                "Có thể tham khảo bài thư giãn 80.20 hoặc 260.50.30.80."
             )
         elif element == "thổ" and level == "🟠":
             return (
-                "Tháng THỔ (Tài) — Mộc Anh hao khí khắc Thổ. "
-                "Tiêu hóa có thể kém + máu lưu thông chậm. Niệm 650.070 buổi tối."
+                "Tháng Thổ (Tài) — hành Mộc tốn khí để khắc Thổ. "
+                "Nên ăn uống điều độ, giữ ấm bụng và nghỉ sớm để dưỡng Tỳ Vị. "
+                "Có thể tham khảo bài 650.070 buổi tối."
             )
         elif element == "thủy" and level == "🟢":
             return (
-                "✨ Tháng THỦY (Ấn) — mẹ nuôi Mộc cho Anh. ĐÂY LÀ THÁNG TỐT NHẤT "
-                "để dưỡng Can-Thận. Niệm 640 hàng ngày + đậu đen + ngủ sớm."
+                "✨ Tháng Thủy (Ấn) — tương sinh nuôi dưỡng hành Mộc. "
+                "Thời điểm thuận lợi để bồi dưỡng Can–Thận, ăn đậu đen và ngủ sớm. "
+                "Có thể tham khảo bài 640 hằng ngày."
             )
         elif element == "mộc" and level == "🟢":
             return (
-                "✨ Tháng MỘC (Tỷ Kiếp) — đồng đạo. Khí Mộc vượng dễ chịu, "
-                "nhưng đừng gắng sức. Hành động vừa phải."
+                "✨ Tháng Mộc (Tỷ Kiếp) — đồng hành. Khí Mộc thuận, dễ chịu, "
+                "vẫn nên giữ nhịp sinh hoạt điều độ, tránh gắng sức quá mức."
             )
         elif element == "hỏa" and level == "🟡":
             return (
-                "Tháng HỎA — Mộc tiết khí ra Hỏa. Đau nửa đầu trái dễ bùng (suy nghĩ "
-                "căng đốt Can). Tránh stress, niệm 640.30.80 trước khi ngủ."
+                "Tháng Hỏa — hành Mộc tiết khí sang Hỏa. Nên giảm căng thẳng, "
+                "tránh thức khuya suy nghĩ nhiều và thư giãn nhẹ trước khi ngủ (tham khảo 640.30.80)."
             )
     return ""
 
@@ -336,14 +338,13 @@ def _build_strategy(dm_element: str, green_months: list, red_months: list) -> li
             months_str = ", ".join(str(f.month_index) for f in red_months)
             strategy.append(
                 f"Cẩn trọng tháng {months_str} (Kim khắc Mộc): "
-                "GIỮ THẾ THỦ. Tránh nhận trách nhiệm lớn. Dưỡng cổ vai gáy + đầu trái."
+                "nên giữ nhịp ổn định, tránh nhận thêm áp lực vượt sức và giữ ấm cổ vai gáy."
             )
         strategy.append(
-            "Tháng 🟡 (Hỏa) tiết khí: thiền nhiều, tránh suy nghĩ căng — "
-            "đau nửa đầu trái dễ tái phát."
+            "Tháng 🟡 (Hỏa) tiết khí: ưu tiên nghỉ ngơi, thiền nhẹ và tránh căng thẳng kéo dài."
         )
         strategy.append(
-            "Tháng 🟠 (Thổ) Tài: tránh đu trend tiền nhanh, dưỡng Tỳ Vị."
+            "Tháng 🟠 (Thổ) Tài: tránh làm việc gấp gáp quá sức, chú trọng dưỡng Tỳ Vị."
         )
     return strategy
 

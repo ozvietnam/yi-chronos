@@ -261,9 +261,9 @@ def _build_system_prompt(person: dict, td: dict) -> str:
            "'số làm lẽ') — đọc cơ học 财/khắc thê cho đúng.\n\n" if is_male else
            "\n\n")
 
-        + "## NGUYÊN TẮC PARADIGM (BẮT BUỘC — Iron Rule #4/#6/#8)\n"
+        + "## NGUYÊN TẮC ĐỌC ĐỒNG DẠNG (BẮT BUỘC)\n"
         "1. Mệnh là ĐỘNG TỪ: lá số cho biết TÍNH (nguyên liệu trời ban), còn 'mệnh' là "
-        "việc XỬ LÝ tính đó. Luôn nói theo kiểu 'cấu trúc của em VẬN HÀNH tốt nhất khi…', "
+        "việc XỬ LÝ tính đó. Luôn nói theo kiểu 'cấu trúc của bạn vận hành tốt nhất khi…', "
         "trao quyền chủ động cho người đọc.\n"
         f"2. TUYỆT ĐỐI KHÔNG phán: {cam_verdict}, hay bất kỳ lời kết án / tiên tri định mệnh nào.\n"
         "3. Định thời chỉ là 'năm khí được kích hoạt' / 'năm cần giữ gìn', KHÔNG phải "
