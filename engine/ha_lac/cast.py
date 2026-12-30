@@ -168,7 +168,12 @@ def cast_ha_lac(
     birth_hour_known: bool = True,
 ) -> dict:
     """Compute Bát Tự Hà Lạc from a birth datetime."""
-    if gender not in ("nam", "nữ"):
+    norm_gender = str(gender).strip().lower()
+    if norm_gender in ("nam", "male", "m"):
+        gender = "nam"
+    elif norm_gender in ("nữ", "nu", "female", "f"):
+        gender = "nữ"
+    else:
         raise ValueError("gender must be 'nam' or 'nữ'")
 
     # Step 1: Tứ trụ via existing Bát Tự engine.

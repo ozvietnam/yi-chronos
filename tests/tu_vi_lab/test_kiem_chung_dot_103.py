@@ -25,6 +25,8 @@ def test_dot103_json_matches_live_sweep() -> None:
     assert live["hoa_ki_nen_182_518k"]["severe_hits"] == 12816
     assert live["hoa_ki_nen_182_518k"]["mild_hits"] == 22608
     assert live["hoa_ki_nen_182_518k"]["v4_zero_proof_518k"] == {"Q14": 0, "Q15": 0, "Q21": 0, "Q23": 0, "Q24": 0}
+    assert live["live_quy_luat_17280"]["sample_size"] == 17280
+    assert live["live_quy_luat_17280"]["boolean_rule_count"] == 50
     assert live["live_quy_luat_17280"]["hung_to_cat_ratio"] < saved["live_quy_luat_17280"]["hung_to_cat_ratio"]
 
     alg = saved["algebra_checks"]
