@@ -31,6 +31,7 @@ def test_dot21_no_owner_clash_in_top3_when_clean_days_exist() -> None:
             note = (win.get("owner_note") or "").lower()
             is_clash = ("lục xung" in note) or ("khắc xung" in note)
             assert not is_clash, (dt, gender, win)
+            assert "TIER_C" not in (win.get("base_rate_note") or ""), win
 
 
 def test_dot21_no_duplicate_citations_across_domains_and_clean_menh_group() -> None:
