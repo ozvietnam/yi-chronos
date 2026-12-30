@@ -1,7 +1,7 @@
 """TDD: engine.natal_universe.build_natal — gộp bầu trời THẬT + địa bàn KÝ HIỆU.
 
 Kiểm bằng lá số founder (1988-06-05 23:30 +07, Hà Nội):
-- bầu trời thật: Mặt Trời ~75° Song Tử (gemini), Asc Xử Nữ (virgo), 10 thiên thể.
+- bầu trời thật: Mặt Trời ~75° Song Tử (gemini), Asc Song Ngư (pisces), 10 thiên thể.
 - địa bàn ký hiệu: Mệnh tại Tỵ, năm Mậu Thìn, giờ Tý (khớp Bát Tự đã biết).
 """
 from datetime import datetime, timedelta, timezone
@@ -18,7 +18,7 @@ def test_real_sky_from_ephemeris():
     assert len(bodies) == 10
     assert 74.0 < bodies["sun"]["ecliptic_longitude"] < 77.0  # ~75.2
     assert bodies["sun"]["sign"] == "gemini"
-    assert n["sky"]["ascendant"]["sign"] == "virgo"
+    assert n["sky"]["ascendant"]["sign"] == "pisces"  # 331.36° rising in East (az=101.79°); virgo was 180° Descendant
     assert n["sky"]["sun_longitude"] == bodies["sun"]["ecliptic_longitude"]
     # Thủy + Kim nghịch hành lúc Anh sinh
     assert bodies["mercury"]["is_retrograde"] is True

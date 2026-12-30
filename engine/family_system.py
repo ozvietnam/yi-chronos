@@ -106,25 +106,26 @@ class MemberSignature:
         return asdict(self)
 
 
-def _signature_for_member(m: FamilyMember) -> MemberSignature:
-    year_branch = year_branch_for(m.birth_year)
-    year_branch_idx = year_branch_idx_for(m.birth_year)
+def _lunar_ymd_for_member(m: FamilyMember) -> tuple[int, int, int]:
+    """Return `(lunar_year, lunar_month, lunar_day)` — uses true lunar year when `birth_datetime_local` is provided."""
     if m.birth_datetime_local:
         state = calculate_chronos_state(m.birth_datetime_local, m.timezone)
-        lunar_day_str, lunar_month_str, _ = state.almanac.lunar_date.split("/")
-        lunar_month = int(lunar_month_str)
-        lunar_day = int(lunar_day_str)
-    else:
-        # Year-only fallback. Use month=1, day=1 as deterministic placeholder.
-        # User can refine later by adding birth_datetime_local.
-        lunar_month = 1
-        lunar_day = 1
+        lunar_day_str, lunar_month_str, lunar_year_str = state.almanac.lunar_date.split("/")
+        return int(lunar_year_str), int(lunar_month_str), int(lunar_day_str)
+    # Year-only fallback. Use month=1, day=1 as deterministic placeholder.
+    return m.birth_year, 1, 1
+
+
+def _signature_for_member(m: FamilyMember) -> MemberSignature:
+    eff_year, lunar_month, lunar_day = _lunar_ymd_for_member(m)
+    year_branch = year_branch_for(eff_year)
+    year_branch_idx = year_branch_idx_for(eff_year)
 
     signature_sum = year_branch_idx + lunar_month + lunar_day
     return MemberSignature(
         role=m.role,
         name=m.name,
-        year=m.birth_year,
+        year=eff_year,
         year_branch=year_branch,
         year_branch_idx=year_branch_idx,
         lunar_month=lunar_month,
@@ -203,7 +204,8 @@ def compute_family_overlay_for_branch(
     for m in family_members:
         if skip_self and m.role == "self":
             continue
-        member_branch = year_branch_for(m.birth_year)
+        eff_year, _, _ = _lunar_ymd_for_member(m)
+        member_branch = year_branch_for(eff_year)
         kind, score, expl = _interaction_between_branches(member_branch, target_branch)
         interactions.append(
             BranchInteraction(
@@ -239,7 +241,8 @@ def compute_thai_tue_overlay(
     for m in family_members:
         if m.role == "self":
             continue  # Self is the Hào Thế baseline.
-        member_branch = year_branch_for(m.birth_year)
+        eff_year, _, _ = _lunar_ymd_for_member(m)
+        member_branch = year_branch_for(eff_year)
         kind, score, expl = _interaction_between_branches(member_branch, natal_day_branch)
         out.append(
             BranchInteraction(

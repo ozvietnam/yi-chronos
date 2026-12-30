@@ -219,3 +219,21 @@ class TestComputeFamilyResonance:
         restored = json.loads(payload)
         assert "members" in restored
         assert "unified_household" in restored
+
+    def test_pre_tet_birth_uses_lunar_year_branch(self):
+        # 1990-01-20 là 24/12/1989 âm lịch (Kỷ Tỵ, trước Tết 1990-01-27 = Ngọ)
+        pre_tet = [
+            FamilyMember(
+                role="spouse",
+                name="PreTet",
+                birth_year=1990,
+                birth_datetime_local="1990-01-20T10:00:00",
+            ),
+        ]
+        hh = compute_unified_household_hexagram(pre_tet)
+        assert hh.member_signatures[0].year == 1989
+        assert hh.member_signatures[0].year_branch == "Tỵ"
+        from engine.family_system import compute_family_overlay_for_branch
+        overlay, _ = compute_family_overlay_for_branch(pre_tet, "Hợi")
+        assert overlay[0].member_year_branch == "Tỵ"
+        assert overlay[0].interaction == "xung"

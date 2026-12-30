@@ -25,19 +25,24 @@ from engine.sky import (
 # Importance: "major" = life-defining; "medium" = significant; "minor" = soft.
 MILESTONE_DEFS = [
     ("saturn",  0,   "saturn",  "Thổ Tinh hồi quy",                      "major"),
-    ("saturn",  90,  "saturn",  "Thổ Tinh vuông Thổ Tinh sinh",          "medium"),
+    ("saturn",  90,  "saturn",  "Thổ Tinh vuông Thổ Tinh sinh (thượng huyền)", "medium"),
     ("saturn",  180, "saturn",  "Thổ Tinh đối Thổ Tinh sinh",            "medium"),
+    ("saturn",  270, "saturn",  "Thổ Tinh vuông Thổ Tinh sinh (hạ huyền)", "medium"),
     ("jupiter", 0,   "jupiter", "Mộc Tinh hồi quy",                       "medium"),
-    ("uranus",  90,  "uranus",  "Thiên Vương vuông Thiên Vương sinh",    "medium"),
+    ("uranus",  90,  "uranus",  "Thiên Vương vuông Thiên Vương sinh (thượng huyền)", "medium"),
     ("uranus",  180, "uranus",  "Thiên Vương đối Thiên Vương sinh",      "major"),
-    ("neptune", 90,  "neptune", "Hải Vương vuông Hải Vương sinh",        "medium"),
-    ("pluto",   90,  "pluto",   "Diêm Vương vuông Diêm Vương sinh",      "major"),
+    ("uranus",  270, "uranus",  "Thiên Vương vuông Thiên Vương sinh (hạ huyền)", "medium"),
+    ("neptune", 90,  "neptune", "Hải Vương vuông Hải Vương sinh (thượng huyền)", "medium"),
+    ("neptune", 270, "neptune", "Hải Vương vuông Hải Vương sinh (hạ huyền)", "medium"),
+    ("pluto",   90,  "pluto",   "Diêm Vương vuông Diêm Vương sinh (thượng huyền)", "major"),
+    ("pluto",   270, "pluto",   "Diêm Vương vuông Diêm Vương sinh (hạ huyền)", "major"),
 ]
 
 ASPECT_TYPE_VI = {
     0: "return",
     90: "square",
     180: "opposition",
+    270: "square",
 }
 
 

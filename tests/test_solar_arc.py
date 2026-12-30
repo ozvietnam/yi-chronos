@@ -66,3 +66,8 @@ def test_works_without_location():
     assert len(hits_no_loc) > 0
     for h in hits_no_loc:
         assert h.natal_target not in {"ascendant", "midheaven"}
+
+
+def test_waning_aspects_included(hits):
+    angles = {h.aspect_angle for h in hits}
+    assert {240.0, 270.0, 300.0} <= angles, f"Missing waning aspects in {sorted(angles)}"
