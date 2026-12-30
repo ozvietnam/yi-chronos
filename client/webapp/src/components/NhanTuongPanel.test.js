@@ -524,5 +524,13 @@ describe("NhanTuongPanel", () => {
 
     // Đủ 4 liên kết tải PDF công cộng trong phần tài liệu
     expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(4);
+
+    // Thẻ giải thích khoa học Đợt 6 gọn trong details, sạch mã máy
+    const proof = host.querySelector(".nt-science-proof");
+    expect(proof).not.toBeNull();
+    expect(proof.textContent).toContain("+29,7%");
+    expect(proof.textContent).toContain("10/10");
+    expect(proof.textContent).toContain("16/16");
+    expect(proof.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
   });
 });
