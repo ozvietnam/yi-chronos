@@ -27,7 +27,7 @@ async function taiThienQuan() {
     <section class="safety-block">
       <header class="sb-head">
         <h4>💚 Lưu ý chăm sóc bản thân</h4>
-        <small>Iron Rule #6 — KHÔNG predict, chỉ là "dấu hiệu kích hoạt nhận thức"</small>
+        <small>Nguyên tắc đọc đồng dạng — không dự đoán định mệnh, chỉ là "dấu hiệu nhắc mình quan tâm bản thân"</small>
       </header>
       <div v-for="p in safetyCheck.patterns_triggered" :key="p.id" class="sb-pattern">
         <header class="sb-pattern-head">
@@ -91,19 +91,19 @@ async function taiThienQuan() {
   <template v-if="thienQuanArchetype">
     <section class="tq-archetype-block">
       <header class="tq-head">
-        <h4>🎭 Archetype Thiên Quán Phân Cung — Q4 p0268-p0271</h4>
+        <h4>🎭 Hình mẫu Thiên Quán Phân Cung — Quyển 4</h4>
         <small>Giờ {{ thienQuanArchetype.hour }} · khắc {{ thienQuanArchetype.khac }}</small>
       </header>
       <div class="tq-body">
         <div class="tq-cung-name">
-          <span class="tq-label">Cung archetype:</span>
+          <span class="tq-label">Cung hình mẫu:</span>
           <strong>{{ thienQuanArchetype.cung_name }}</strong>
         </div>
         <p v-if="thienQuanArchetype.summary_vi" class="tq-summary">
           📜 {{ thienQuanArchetype.summary_vi }}
         </p>
         <details class="tq-detail">
-          <summary>Chi tiết archetype (theo cổ kinh)</summary>
+          <summary>Chi tiết hình mẫu (theo cổ kinh)</summary>
           <ul>
             <li v-if="thienQuanArchetype.khac_phu_mau"><b>Khắc phụ mẫu:</b> {{ thienQuanArchetype.khac_phu_mau }}</li>
             <li v-if="thienQuanArchetype.luc_than"><b>Lục thân:</b> {{ thienQuanArchetype.luc_than }}</li>

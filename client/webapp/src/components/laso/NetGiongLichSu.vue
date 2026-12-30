@@ -12,7 +12,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
     <section v-show="hien" class="case-studies-block">
       <h4 class="section-h">
         🏛️ Lá số anh có nét giống ai trong lịch sử
-        <small class="case-paradigm-tag">Q3+Q4 — dẫn chứng phê mệnh</small>
+        <small class="case-paradigm-tag">Tham chiếu cổ tịch — Quyển 3 &amp; 4</small>
       </h4>
       <p class="case-warning">
         ⚠ Đây là <b>NÉT GIỐNG về cấu trúc sao</b>, không phải tiên tri "anh sẽ giống X".
@@ -24,12 +24,12 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
           <div class="cpc-title">
             <span class="cpc-badge" :class="'badge-' + m.polarity">
               {{ m.polarity === 'cát' ? '✦ Cát'
-                : m.polarity === 'ambiguous_warning' ? '⚠ Paradigm tension'
+                : m.polarity === 'ambiguous_warning' ? '⚠ Luận điểm còn khác biệt'
                 : m.polarity }}
             </span>
             <strong>{{ m.pattern_name }}</strong>
           </div>
-          <small class="cpc-score">match score {{ m.score }} · {{ m.pattern_name_zh }}</small>
+          <small class="cpc-score">độ khớp {{ m.score }} · {{ m.pattern_name_zh }}</small>
         </header>
         <div class="cpc-reasons">
           <span v-for="(r, ri) in m.reasons" :key="ri" class="cpc-reason">{{ r }}</span>
@@ -75,8 +75,8 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   </template>
   <template v-else-if="caseStudies && !caseStudies.matches?.length">
     <p class="case-empty">
-      🌿 Lá số anh không khớp pattern Q3+Q4 nào (Tử Phủ Dần hoặc Tử Phá Thìn Tuất).
-      Đó là <em>điều tốt</em> — lá số anh có cá tính riêng, không bị bóng các figure lịch sử.
+      🌿 Lá số không khớp mẫu cổ tịch nào trong bộ đối chiếu (Tử Phủ Dần hoặc Tử Phá Thìn Tuất).
+      Mỗi lá số đều mang nét riêng, không cần so chiếu gò ép với nhân vật lịch sử.
     </p>
   </template>
 </template>

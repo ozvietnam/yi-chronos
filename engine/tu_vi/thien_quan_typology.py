@@ -46,8 +46,8 @@ def get_archetype(hour: str, khac: str) -> dict | None:
         if a.get("hour") == hour and a.get("khac") == khac:
             return {
                 **a,
-                "iron_rule_note": "Đây là archetype CHUNG theo giờ-khắc, KHÔNG thay thế lá số Tử Vi đầy đủ. Anh có thể không match 100%.",
-                "paradigm_note": "Iron Rule #6 (Q4 p0299 r018): 'Bất khả chấp nhất' — 18 sao vận chuyển tùy người biến thông.",
+                "iron_rule_note": "Đây là hình mẫu tham chiếu chung theo giờ-khắc, không thay thế lá số Tử Vi đầy đủ. Bạn đọc có thể không trùng khớp hoàn toàn.",
+                "paradigm_note": "Nguyên tắc đọc đồng dạng (Quyển 4): 'Bất khả chấp nhất' — 18 sao vận chuyển tùy người biến thông.",
             }
     return None
 
@@ -69,6 +69,6 @@ if __name__ == "__main__":
         print(f"Lục thân: {a.get('luc_than')}")
         print(f"Sự nghiệp: {a.get('su_nghiep')}")
         print(f"Summary: {a.get('summary_vi')}")
-        print(f"\nIron Rule note: {a.get('iron_rule_note')}")
+        print(f"\nGhi chú nguyên tắc: {a.get('iron_rule_note')}")
 
     print(f"\n=== Total archetypes: {len(list_all_archetypes())} ===")

@@ -107,24 +107,24 @@ const compareRows = computed(() => {
   if (!tuviMenh.value || !cdkMenh.value) return [];
   const rows = [
     {
-      label: "Paradigm",
+      label: "Hệ quy chiếu",
       tuvi: "Bắc Phái — Trần Đoàn chính tổ",
-      cdk: "Phái khác — convention âm-dương ĐẢO",
-      note: "Hai trường phái độc lập, đối chiếu chéo (Iron Rule #3)",
+      cdk: "Phái khác — quy ước âm-dương đảo chiều",
+      note: "Hai trường phái độc lập, đối chiếu chéo không ép chung",
     },
     {
       label: "Số sao chính",
       tuvi: "14 chính tinh + Tứ Hóa + phụ-sát tinh",
       cdk: "18 Phi Tinh (KHÁC 14 chính tinh)",
-      note: "Một số tên overlap (Tử Vi, Văn Xương) nhưng paradigm khác",
+      note: "Một số tên trùng nhau (Tử Vi, Văn Xương) nhưng khác hệ quy chiếu",
     },
     {
       label: "Cung Mệnh",
       tuvi: `${tuviMenh.value.branch} (${BRANCH_INFO[tuviMenh.value.branch]?.conGiap || '?'})`,
       cdk: `${cdkMenh.value.branch} (${BRANCH_INFO[cdkMenh.value.branch]?.conGiap || '?'})`,
       note: tuviMenh.value.branch === cdkMenh.value.branch
-        ? "✓ Cùng địa chi — paradigm khác nhau nhưng kết quả trùng"
-        : "⚠ KHÁC địa chi — paradigm khác cho ra kết quả khác",
+        ? "✓ Cùng địa chi — khác hệ quy chiếu nhưng kết quả trùng"
+        : "⚠ KHÁC địa chi — khác hệ quy chiếu nên cho ra kết quả khác",
     },
     {
       label: "Sao thủ Mệnh",
@@ -147,7 +147,7 @@ const compareRows = computed(() => {
     {
       label: "Cục",
       tuvi: tuviMenh.value.cuc || '?',
-      cdk: "(không dùng cục riêng — chỉ dùng 12 chi raw)",
+      cdk: "(không dùng cục riêng — chỉ dùng 12 địa chi gốc)",
       note: "Cục TVĐS quyết định tuổi khởi đại vận",
     },
     {
@@ -164,11 +164,11 @@ const compareRows = computed(() => {
     },
     {
       label: "6 Cách cục đặc thù CDK",
-      tuvi: "(545 cách cục riêng Q1 Phú Thái Vi)",
+      tuvi: "(Các cách cục riêng trong Quyển 1 Toàn Thư)",
       cdk: cdkEval.value
         ? `${cdkEval.value.matched_count}/6 trúng${cdkEval.value.matched_count > 0 ? ': ' + cdkEval.value.matched.map(c => c.name_vi).join(', ') : ''}`
         : '?',
-      note: "Cách cục CDK = 6 mẫu lá số đặc biệt Q4 p0275 (Thân nịch giang hồ, Phú môn, etc.)",
+      note: "Cách cục Chiếu Đởm Kinh = 6 mẫu lá số đặc biệt trong Quyển 4 (như Thân nịch giang hồ, Phú môn…)",
     },
   ];
   return rows;
@@ -180,12 +180,12 @@ const compareRows = computed(() => {
     <header class="cmp-head">
       <h2>⚖️ So sánh chéo: TVĐS Bắc Phái vs Chiếu Đởm Kinh</h2>
       <p class="cmp-sub">
-        Hai paradigm song hành cho cùng một lá số. Cùng birth → 2 cách an sao, 2 mệnh khác nhau.
-        Iron Rule #3: <b>đa trường phái độc lập, không ép vào 1</b>.
+        Hai hệ quy chiếu song hành cho cùng một lá số. Cùng ngày giờ sinh → 2 cách an sao, 2 cách đặt Mệnh khác nhau.
+        Nguyên tắc: <b>đa trường phái độc lập, không ép vào 1</b>.
       </p>
     </header>
 
-    <p v-if="loading" class="cmp-loading">Đang tải dữ liệu 2 paradigm...</p>
+    <p v-if="loading" class="cmp-loading">Đang tải dữ liệu 2 hệ quy chiếu…</p>
     <p v-if="error" class="cmp-error">⚠ {{ error }}</p>
 
     <div v-if="compareRows.length" class="cmp-table">
@@ -197,7 +197,7 @@ const compareRows = computed(() => {
         </div>
         <div class="cmp-col cmp-col-cdk">
           <strong>📜 Chiếu Đởm Kinh (phái khác)</strong>
-          <small>18 Phi Tinh · convention âm-dương ĐẢO</small>
+          <small>18 Phi Tinh · quy ước âm-dương đảo chiều</small>
         </div>
       </div>
       <article v-for="(row, i) in compareRows" :key="i" class="cmp-row">
@@ -210,9 +210,9 @@ const compareRows = computed(() => {
 
     <footer class="cmp-foot">
       <p>
-        <b>Tinh thần Iron Rule #3:</b> Mỗi trường phái có cách an sao, cách luận giải riêng.
-        TVĐS phù hợp xem cung chức năng (sự nghiệp/hôn nhân/tài lộc). CDK phù hợp xem
-        bản chất sâu xa + thần sát đặc thù. Anh dùng cả 2 = đối chiếu chéo, tăng độ chính xác.
+        <b>Nguyên tắc đa trường phái:</b> Mỗi trường phái có cách an sao, cách luận giải riêng.
+        Tử Vi Đẩu Số phù hợp xem cung chức năng (sự nghiệp/hôn nhân/tài lộc). Chiếu Đởm Kinh phù hợp xem
+        nét khuynh hướng bổ trợ và thần sát đặc thù. Đọc cả 2 để đối chiếu chéo nhiều góc nhìn.
       </p>
     </footer>
   </section>

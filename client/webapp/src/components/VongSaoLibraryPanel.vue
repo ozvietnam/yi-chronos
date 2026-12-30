@@ -63,7 +63,7 @@ async function toggle() {
 <template>
   <section class="vsl-block">
     <button type="button" class="vsl-toggle" @click="toggle">
-      <span>✴️ Vòng sao &amp; Phụ tinh — roster đầy đủ (đã duyệt, có nguồn)</span>
+      <span>✴️ Vòng sao &amp; Phụ tinh — danh sách đầy đủ (đã duyệt, có nguồn)</span>
       <small>{{ open ? "thu gọn ▲" : "mở ra ▼" }}</small>
     </button>
 

@@ -1,4 +1,4 @@
-"""Vòng sao / phụ tinh — roster đầy đủ cho Thư viện Tử Vi (B4, Anh chốt 2026-07-03).
+"""Vòng sao / phụ tinh — danh sách đầy đủ cho Thư viện Tử Vi (B4, Anh chốt 2026-07-03).
 
 Nguồn = kho `sao_noi_dung` lớp 'def', CHỈ dòng đã DUYỆT ĐỐI KHÁNG (founder_verified=1):
 quote gốc chứng minh có trong sách (provenance) + bản dịch không bịa ý (LLM đối kháng
@@ -41,7 +41,7 @@ _BOOK_LABEL = {
 
 _DISCLAIMER = (
     "Vòng sao/phụ tinh là 'gia vị' — chỉ có nghĩa đầy đủ khi ghép với chính tinh trên "
-    "cung. Nội dung dưới đây đã qua duyệt đối kháng (quote có trong sách + dịch không "
+    "cung. Nội dung dưới đây đã qua duyệt đối kháng (nguyên văn có trong sách + dịch không "
     "bịa ý), kèm nguồn đích danh; phần chưa đủ nguồn để trống, KHÔNG suy đoán."
 )
 
