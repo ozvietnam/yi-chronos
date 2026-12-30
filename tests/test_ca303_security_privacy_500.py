@@ -169,3 +169,58 @@ def test_van_trong_van_and_gps_bad_inputs_return_422() -> None:
     assert r_tz_ws.status_code == 200 and r_tz_ws.json().get("timezone") == "Asia/Ho_Chi_Minh"
     r_aware = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "start_date": "2026-12-31T23:59Z", "timezone": "Asia/Ho_Chi_Minh", "span_days": 1})
     assert r_aware.status_code == 200 and r_aware.json()["days"][0]["date_local"] == "2027-01-01", r_aware.json()["days"][0]
+
+
+def test_qa303e_12_endpoints_bad_date_return_422() -> None:
+    for path, params in (
+        ("/api/natal-universe", {"at": "bad"}),
+        ("/api/transit-hits", {"birth_at": "bad"}),
+        ("/api/progressed-chart", {"birth_at": "bad", "at_age": 38}),
+        ("/api/lunar-returns", {"birth_at": "bad"}),
+        ("/api/eclipses", {"birth_at": "bad"}),
+        ("/api/solar-returns", {"birth_at": "bad"}),
+        ("/api/life-timeline", {"birth_at": "bad"}),
+        ("/api/personal-quai", {"birth_datetime_local": "bad"}),
+    ):
+        r = _CLIENT.get(path, params=params)
+        assert r.status_code == 422, (path, r.status_code, r.text)
+
+    for path, payload in (
+        ("/api/dong-y/full", {"birth_datetime_local": ""}),
+        ("/api/dong-y/full", {"birth_datetime_local": "bad"}),
+        ("/api/than-so/cast", {"name": "An", "birth_date": ""}),
+        ("/api/than-so/cast", {"name": "An", "birth_date": "bad"}),
+        ("/api/than-so/compatibility", {"name_a": "An", "birth_date_a": "bad", "name_b": "Binh", "birth_date_b": "1990-01-01"}),
+        ("/api/than-so/report-pdf", {"name": "An", "birth_date": "bad"}),
+        (
+            "/api/than-so/compatibility-pdf",
+            {"name_a": "An", "birth_date_a": "bad", "name_b": "Binh", "birth_date_b": "1990-01-01"},
+        ),
+        ("/api/bat-tu/luan-giai-soi-nhieu-sach", {"birth_datetime_local": "bad"}),
+        ("/api/bat-tu/luan-giai-soi-nhieu-sach", {"birth_datetime_local": "1990-05-15T08:30", "timezone": "Mars/Phobos"}),
+        ("/api/gps-pre-register", {"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"}),
+    ):
+        r = _CLIENT.post(path, json=payload)
+        assert r.status_code == 422, (path, payload, r.status_code, r.text)
+    # Biên OverflowError / EphemerisRangeError / DoS count / span_years / at_age (#589 V2)
+    for path, params in (
+        ("/api/transit-hits", {"birth_at": "9999-12-31T23:59-07:00"}),
+        ("/api/transit-hits", {"birth_at": "0001-01-01T00:00+07:00"}),
+        ("/api/transit-hits", {"birth_at": "9999-12-31T23:59Z"}),
+        ("/api/transit-hits", {"birth_at": "1990-05-15T08:30Z", "span_years": 999}),
+        ("/api/transit-hits", {"birth_at": "1990-05-15T08:30Z", "span_years": 0}),
+        ("/api/progressed-chart", {"birth_at": "9999-12-31T23:59Z", "at_age": 10}),
+        ("/api/progressed-chart", {"birth_at": "1990-05-15T08:30Z", "at_age": 9999}),
+        ("/api/progressed-chart", {"birth_at": "1990-05-15T08:30Z", "at_age": -1}),
+        ("/api/lunar-returns", {"birth_at": "1990-05-15T08:30Z", "count": 999}),
+        ("/api/lunar-returns", {"birth_at": "1990-05-15T08:30Z", "count": -5}),
+        ("/api/lunar-returns", {"birth_at": "1990-05-15T08:30Z", "from_at": "9999-12-31T23:59Z"}),
+        ("/api/eclipses", {"birth_at": "0001-01-01T00:00"}),
+        ("/api/solar-returns", {"birth_at": "9999-12-31T23:59Z"}),
+        ("/api/life-timeline", {"birth_at": "9999-12-31T23:59Z"}),
+        ("/api/solar-arc-hits", {"birth_at": "9999-12-31T23:59Z"}),
+        ("/api/progressed-moon-timeline", {"birth_at": "9999-12-31T23:59Z"}),
+        ("/api/gps-day", {"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"}),
+    ):
+        r = _CLIENT.get(path, params=params)
+        assert r.status_code == 422, (path, params, r.status_code, r.text)
