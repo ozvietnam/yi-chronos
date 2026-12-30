@@ -9,7 +9,7 @@
 ### 1. Tinh Bàn Hoặc Vấn và Cương Lĩnh Quát Thương Quý Tông Thư
 * **Tinh Bàn Hoặc Vấn:** Vạn Dân Anh tự hỏi đáp nghĩa lý 12 cung theo thứ tự từ **1 Mệnh đến 12 Tướng Mạo**, đồng thời giải nghi câu hỏi gốc lịch pháp vì sao phép khởi từ Mặt Trời quay về cung Mão an Mệnh mà chẳng lấy Thái Âm quay về Dậu an Thân. Sách chỉ rõ: **Thân lấy ngay đối cung của Mệnh** chứ không an riêng tách rời trục Mệnh, bởi Mệnh và Thân vốn một trục ứng đối trên Hoàng Đạo.
 * **Khảo Đính Đề Yếu:** *Tứ Khố Đề Yếu* dẫn **Chương Thế Thuần** nhấn mạnh thuật số có chỗ nghiệm do suy lý độ số và chỗ bất nghiệm ở vi diệu tạo hóa, đồng thời phản biện thuyết *Kiều Miếu* *(Hỏa ngày ở Tham Chẩn Cơ Bích, Thổ đêm ở Giác Đẩu Tỉnh Khuê)* khi tách rời tiết khí Ngũ Hành sinh khắc.
-* **Quát Thương Quý Tông Thư · Cầm Đường Ngũ Tinh Tổng Đoán:** Xác lập 4 cặp lực đối trọng cốt lõi là **Không – Thực · Cường – Nhược · Củng – Giáp · Xung – Mô**, kết hợp **Khán Tinh Phàm Lệ 8 Điều** và **Khán Tinh Tiết Yếu 81 Điều** *(Nhật Nguyệt Tịnh Minh · Tam Phương Củng Chiếu · Kim Tinh Ánh Nhật · Trì Lưu Phục Nghịch · La Kế Triệt Đoạn · Thái Ất Bão Thiềm)*.
+* **Quát Thương Quý Tông Thư · Cầm Đường Ngũ Tinh Tổng Đoán:** Xác lập 4 cặp lực đối trọng cốt lõi là **Không – Thực · Cường – Nhược · Củng – Giáp · Xung – Mạch**, kết hợp **Khán Tinh Phàm Lệ 8 Điều** và **Khán Tinh Tiết Yếu 81 Điều** *(Nhật Nguyệt Tịnh Minh · Tam Phương Củng Chiếu · Kim Tinh Ánh Nhật · Trì Lưu Phục Nghịch · La Kế Triệt Đoạn · Thái Ất Bão Thiềm)*.
 * **Quát Thương Nhị Thập Tự Lệ (Đủ 20 Chữ Phép Xem Tinh Bàn):** **Ân** *(sinh ta)* · **Sát** *(khắc ta)* · **Chế** *(ta khắc hoặc thần giữ hung)* · **Hóa** *(dẫn thông biến thù làm bạn)* · **Khí** *(tượng khí thuần hay tạp)* · **Thể** *(cách cục tĩnh nguyên bàn)* · **Dụng** *(chủ tinh cầm quyền hành sự)* · **Tinh** *(Thất Chính Tứ Dư bản vị)* · **Diệu** *(sức chiếu sáng và thần khí)* · **Nguyên** *(gốc Thân Mệnh và Độ Chủ)* · **Lưu** *(sao chuyển hành theo thời vận)* · **Cường** *(cung vị đắc địa đắc thời)* · **Nhược** *(cung vị hãm địa thất thời)* · **Không** *(rơi Tuần Không hay thoái lưu mất lực)* · **Thực** *(đóng tụ tụ hội có căn)* · **Củng** *(Tam Phương chầu về)* · **Giáp** *(hai bên kẹp giữ Mệnh Thân)* · **Xung** *(chiếu thẳng đối cung)* · **Hợp** *(Tam Hợp Lục Hợp tương thân)* · **Thiếp** *(bám sát độ chủ kề cận)*.
 
 ### 2. Đậu Đào Thị Thập Vấn — Mười Câu Hỏi Thực Chiến Của Quyển 4
@@ -50,7 +50,7 @@ Khác với lối phân tích chức năng 12 cung thông thường, trong **Quy
 * **Cung Tý** *(Nữ độ 2 đến Hư độ 6)*: Sách gọi là **Đế Vương Quý Thổ** — đất Thổ Tý cung giữ trục Bắc Cực, chủ khí lượng vững vàng; sang **Nguy độ 1 đến 5** chuyển thành **Hải Nhai Thổ** *(bờ biển rộng mênh mông, ưa Nhật Nguyệt Thủy chiếu soi)*.
 * **Cung Tỵ** *(Trương độ 15 đến 17)*: Ví như **Thủy Trung Chi Nguyệt** *(vầng trăng in đáy nước trong)*, thanh tú sâu sắc nhưng rất sợ Thổ Kế vấy đục dòng Thủy.
 * **Cung Ngọ** *(Liễu độ 4 đến 8)*: Gọi là **Đoan Môn Quý Thổ** *(cửa chính hướng Nam triều đình)*, tôn quý quang minh khi có Mộc Hỏa tương sinh.
-* **Cung Dậu** *(Vị Tự)*: Đóng vào vùng **Bại Thổ** trên Tây phương Kim địa — cần giữ Độ Chủ vô thương và Kim Thủy thanh khí mới khởi phát bền.
+* **Cung Dậu** *(Vị Độ)*: Đóng vào vùng **Bại Thổ** trên Tây phương Kim địa — cần giữ Độ Chủ vô thương và Kim Thủy thanh khí mới khởi phát bền.
 * **Hai Phép An Thân Độc Đáo Trong Quyển 5:** Bên cạnh cách lấy đối cung của Mệnh, Trần Đô Hiến phân tích sâu phép **An Thân Bàng Mẫu** *(Thân nương sát tinh sinh Mệnh Chủ để được che chở)* và **An Thân Bàng Quỷ** *(Thân kề bên tinh khắc Mệnh, cả đời hay gặp áp lực tranh đấu phải có Ấn–Thực hóa giải)*.
 * **Cảnh Giác Thế Nô Tinh Phạm Chủ:** Khi Dư Nô *(nhất là La Kế Bột)* hoặc sao cung Nô Bộc vượng khí xông thẳng vào Độ Chủ của Mệnh Thân mà thiếu Chính Tinh chế ngự gọi là *Nô Tinh Phạm Chủ* — dấu hiệu dưới quyền lấn trên hoặc bị cộng sự phản bội.
 
@@ -91,7 +91,7 @@ Sang **Quyển 6**, Vạn Dân Anh hệ thống hóa hoàn chỉnh phép đặt 
 Trong Quyển 7 ghi lại ba hệ thống **Tính Hạn Lịch Pháp** trụ cột của Tinh Học Trung Hoa cổ đại:
 
 ### 1. Đỗng Vi Bách Lục Hạn và Hoàng Tuyền Cấp Cước Hạn
-* **Bản Chất Đỗng Vi Bách Lục:** Nguyên văn gọi **Đỗng Vi Đại Hạn Bách Lục** *(truyền thống gọi 100 năm lẻ 6 tháng)*, đi nghịch qua trọn **đủ 12 cung** trên Hoàng Đạo với niên số chi tiết của từng cung trong Quyển 7: **Mệnh 15 năm · Tướng Mạo 10 năm · Phúc Đức 11 năm · Quan Lộc 15 năm · Thiên Di 8 năm · Tật Ách 7 năm · Thê Thiếp 11 năm · Nô Bộc 4 năm 6 tháng · Nam Nữ 4 năm 6 tháng · Điền Trạch 4 năm 6 tháng · Huynh Đệ 5 năm · Tài Bạch 11 năm**. Khi Đại Hạn đi qua từng độ của mỗi cung, phải soi kỹ xem có sao Ân hay sao Nạn nào chực sẵn trong độ ấy.
+* **Bản Chất Đỗng Vi Bách Lục:** Nguyên văn gọi **Đỗng Vi Đại Hạn Bách Lục** *(một trăm năm lẻ sáu tháng = 100,5 năm)*, đi nghịch qua trọn **đủ 12 cung** trên Hoàng Đạo với niên số chi tiết của từng cung trong Quyển 7: **Mệnh 15 năm · Tướng Mạo 10 năm · Phúc Đức 11 năm · Quan Lộc 15 năm · Thiên Di 8 năm · Tật Ách 7 năm · Thê Thiếp 11 năm · Nô Bộc 4 năm 6 tháng · Nam Nữ 4 năm 6 tháng · Điền Trạch 4 năm 6 tháng · Huynh Đệ 5 năm · Tài Bạch 5 năm**. Khi Đại Hạn đi qua từng độ của mỗi cung, phải soi kỹ xem có sao Ân hay sao Nạn nào chực sẵn trong độ ấy.
 * **Cấp Cước và Hoàng Tuyền:** Tính từ cung An Mệnh *(làm gốc 1 tuổi)* khởi bước đặc biệt: *Tý khởi Hợi, Sửu khởi Dần, Dần khởi Tỵ, Mão khởi Thân, Thìn khởi Mão, Tỵ khởi Ngọ, Ngọ khởi Dậu, Mùi khởi Tý, Thân khởi Tuất, Dậu khởi Mùi, Tuất khởi Sửu, Hợi khởi Thìn*. Quyển 7 nêu rõ bí quyết: **Đi thuận gọi là Cấp Cước Hạn, đi nghịch gọi là Hoàng Tuyền Hạn** — sợ nhất khi Đại Vận và Tiểu Hạn cùng nhập **Tứ Mộ (Nam kỵ Thìn Tuất, Nữ kỵ Sửu Mùi)** mà bị Hung Diệu chiếu kẹp.
 
 ### 2. Trúc La Tam Hạn và Tây Thiên Duật Tư Kinh
@@ -141,7 +141,7 @@ Trong Quyển 7 ghi lại ba hệ thống **Tính Hạn Lịch Pháp** trụ c�
 
 ## IX. Gia Luật Thuần Tinh Mệnh Bí Quyết · Thất Chính Luận và Nhị Bách Tự Chân Kinh (Quyển 10 · Phần Thượng)
 
-Trong Quyển 10 lưu giữ **Gia Luật Thuần Tinh Mệnh Bí Quyết** *(soạn đời Đại Liêu năm Trinh Hòa thứ 2, tương truyền tiếp nhận từ Cao Ly Quốc Thiền Sư — tác phẩm trứ danh của Gia Luật Thuần)* cùng **Thất Chính Luận**, **Thái Âm Cửu Hành**, **Nhị Bách Tự Chân Kinh**, **28 Điều Đoạn Lệ** và **20 Bài Thơ Luận Đảo Hạn**:
+Trong Quyển 10 lưu giữ **Gia Luật Thuần Tinh Mệnh Bí Quyết** *(soạn đời Đại Liêu năm Chinh Hòa thứ 2, tương truyền tiếp nhận từ Cao Ly Quốc Thiền Sư — tác phẩm trứ danh của Gia Luật Thuần)* cùng **Thất Chính Luận**, **Thái Âm Cửu Hành**, **Nhị Bách Tự Chân Kinh**, **28 Điều Đoạn Lệ** và **20 Bài Thơ Luận Đảo Hạn**:
 
 | Tinh Diệu Quy Thuộc | Phân Bổ 28 Tú Chính và Thiên Viên Theo *Gia Luật Thuần Bí Quyết* | Tổng Số Tú và Chú Giải Ứng Dụng |
 | ---| ---| ---|
