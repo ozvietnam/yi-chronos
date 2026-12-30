@@ -42,7 +42,7 @@
 ## 3. Lệch khóa `cuc` giữa `build_la_so_input()` và `hop_hon._tu_vi_compat()`
 
 - **Đường API sống (`api/tu_vi_3layer.py:262`) KHÔNG lỗi** vì `render_from_birth()` chủ động gắn thêm khóa `"cuc"` (`"thuy_nhi_cuc"`, ...).
-- **Tuy nhiên**, `engine/tu_vi/la_so_input_builder.py:186` **chỉ xuất khóa `"cuc_name"`** (`build_la_so_input_has_cuc_key: false`), còn `engine/tu_vi/hop_hon.py:106` chỉ đọc `ls.get("cuc")`. Vì vậy bất kỳ lời gọi trực tiếp nào đưa đầu ra của `build_la_so_input()` vào `phan_tich_hop_hon()` sẽ **âm thầm bỏ qua quy tắc `Cục sinh khắc`** (mẫu thử `Canh Ngọ` × `Ất Sửu` trong JSON: `56` điểm không có `"cuc"` vs `60` điểm khi gắn `"cuc"`, hụt **`4` điểm**).
+- **Tuy nhiên**, `engine/tu_vi/la_so_input_builder.py:186` **chỉ xuất khóa `"cuc_name"`** (`build_la_so_input_has_cuc_key: false`), còn `engine/tu_vi/hop_hon.py:106` chỉ đọc `ls.get("cuc")`. Vì vậy bất kỳ lời gọi trực tiếp nào đưa đầu ra của `build_la_so_input()` vào `phan_tich_hop_hon()` sẽ **âm thầm bỏ qua quy tắc `Cục sinh khắc`** (mẫu thử `Canh Ngọ` tháng `5` ngày `15` giờ `Ngọ` nam × `Ất Sửu` tháng `2` ngày `10` giờ `Mão` nữ trong JSON: điểm nhánh `_tu_vi_compat()["diem"]` là `56` khi thiếu `"cuc"` so với `60` khi gắn `"cuc"`, hụt **`4` điểm**; khi đi qua `phan_tich_hop_hon()` với trụ Bát Tự và quẻ Hà Lạc rỗng, `diem_tong` chịu trọng số `0,24` nên dịch `52 → 53`).
 
 ---
 

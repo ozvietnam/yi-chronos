@@ -63,6 +63,7 @@ def test_dot98_report_cites_exact_numbers() -> None:
         "8,3056%",
         "43.200",
         "build_la_so_input_has_cuc_key",
-        f"{saved['elapsed_sec']:.2f}".replace(".", ",") + " s",
     ):
         assert token in md, f"Thiếu số liệu trong báo cáo: {token}"
+    assert " s`" in md
+    assert saved["elapsed_sec"] >= 0

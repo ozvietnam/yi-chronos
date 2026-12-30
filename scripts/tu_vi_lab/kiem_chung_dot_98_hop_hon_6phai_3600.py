@@ -67,8 +67,7 @@ def run_sweep() -> dict:
             if r12["can_ngu_hop"]:
                 can_ngu_hop += 1
 
-    # 2. 144 Địa Chi pairs for _tu_vi_compat Phu Thê delta (18 / -12 / -6 / 0)
-    # 5 × 5 = 25 Cục pairs for _tu_vi_compat Cục sinh/khắc/cùng
+    # 2. 5 × 5 = 25 Cục pairs for _tu_vi_compat Cục sinh/khắc/cùng
     cuc_vals = list(CUC_NH.values())
     cuc_pair_dist: Counter[str] = Counter()
     for c1 in cuc_vals:
