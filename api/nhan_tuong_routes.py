@@ -36,6 +36,7 @@ from engine.nhan_tuong.privacy import (
 )
 from engine.nhan_tuong.schemas import DemeanorInput, FaceInput, NhanTuongRequest, T0ProfileRef
 from engine.nhan_tuong.service import phan_tich_nhan_tuong
+from engine.nhan_tuong.tiet_khi_khi_sac import get_active_tiet_khi_khi_sac, list_all_tiet_khi_khi_sac
 
 router = APIRouter(prefix="/api/nhan-tuong", tags=["nhan-tuong"])
 
@@ -179,6 +180,8 @@ def nhan_tuong_meta() -> dict[str, Any]:
         "facs_catalog": FACS_CATALOG,
         "cheiro_hand_types": CHEIRO_HAND_TYPES,
         "galton_1892_baseline_pct": GALTON_BASELINE_PCT,
+        "tiet_khi_24": list_all_tiet_khi_khi_sac(),
+        "active_tiet_khi": get_active_tiet_khi_khi_sac(),
         "adapters": ADAPTER_REGISTRY_META,
         "ethics_and_limits": list(ETHICS_AND_LIMITS),
     }
