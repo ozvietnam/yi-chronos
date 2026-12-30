@@ -8,7 +8,8 @@
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
   "extractor": "lop_chu",
-  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + PDF A4 dựng sẵn)",
+  "published_pdf": "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf",
   "paradigm": "Thực chứng thiên văn JPL DE440s, tỷ lệ nền Wilson 95% & kiểm định bác bỏ — không tiên tri cứng.",
   "bytes_utf8": 117591
 }

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 6 ấn phẩm PDF công cộng (4 Nhân Tướng + Balliett v2.0 + Tết 2027) vào Docker."""
+"""Khóa nhúng đủ 7 ấn phẩm PDF công cộng (4 Nhân Tướng + Balliett v2.0 + Tết 2027 + Bát Tự Thực Chứng v1.0) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -16,6 +16,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "balliett-philosophy-of-numbers-v2.0.pdf",
     "trach-nhat-xong-dat-tet-2027-v1.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v1.0.pdf",
 )
 
 
@@ -27,9 +28,28 @@ def test_six_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
         assert (_ROOT / "data/published" / name).is_file(), name
     assert "!data/published/balliett-philosophy-of-numbers-v2.0.pdf" in dockerignore
     assert "!data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf" in dockerignore
+    assert "!data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf" in dockerignore
     assert "balliett-philosophy-of-numbers-v2.0.pdf" in dockerfile
     assert "trach-nhat-xong-dat-tet-2027-v1.0.pdf" in dockerfile
+    assert "bat-tu-thuc-chung-tong-hop-v1.0.pdf" in dockerfile
     assert "- 'data/published/**'" not in deploy_yml
+
+
+def test_bat_tu_thuc_chung_manifest_serves_prebuilt_pdf_fast() -> None:
+    import json
+    import time
+
+    mf = json.loads((_ROOT / "data/restored_books/bat-tu-thuc-chung-tong-hop/manifest.json").read_text(encoding="utf-8"))
+    assert mf.get("published_pdf") == "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf"
+    t0 = time.perf_counter()
+    out = restored_books.render_restored_book_pdf("bat-tu-thuc-chung-tong-hop")
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    assert out is not None
+    pdf_bytes, filename = out
+    assert pdf_bytes.startswith(b"%PDF-")
+    assert len(pdf_bytes) == (_ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v1.0.pdf").stat().st_size
+    assert filename == "yi-chronos-bat-tu-thuc-chung-tong-hop.pdf"
+    assert elapsed_ms < 200.0, f"expected prebuilt PDF <200ms, got {elapsed_ms:.1f}ms"
 
 
 def test_render_published_pdf_prefers_embedded_and_blocks_traversal_and_non_pd(
