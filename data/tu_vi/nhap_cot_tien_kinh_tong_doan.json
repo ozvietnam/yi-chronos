@@ -3,8 +3,8 @@
   "source": "Q4 p0297-p0299 (Phase A Batch 6 thâm nhuần 2026-05-20)",
   "source_book": "Nhập Cốt Tiên Kinh 入骨先经 — kinh thứ 2 trong Q4 (sau Chiếu Đởm Kinh)",
   "subtitle_hv": "Tứ Ngôn Tổng Đoạn Toát Yếu Pháp (四言总断撮要法)",
-  "subtitle_meaning": "Phép tổng đoán yếu lược 4 chữ — short verdict per sao",
-  "paradigm_note": "Sau khi Chiếu Đởm Kinh dạy 18 Phi Tinh chi tiết, Nhập Cốt Tiên Kinh tóm gọn lại thành 'tổng đoán 4-chữ' cho mỗi sao — kiểu reference quick lookup. Kết quyển bằng paradigm 'bất khả chấp nhất' (p0299 r018).",
+  "subtitle_meaning": "Phép tổng đoán yếu lược 4 chữ — tóm tắt nhận định ngắn theo từng sao",
+  "paradigm_note": "Sau phần 18 Phi Tinh của Chiếu Đởm Kinh, Nhập Cốt Tiên Kinh tóm lược mỗi sao thành câu tổng đoán 4 chữ để tra cứu nhanh, kết thúc bằng nguyên tắc 'bất khả chấp nhất' — không nên bám cứng một câu (Quyển 4, tr. 299).",
   "intro_hv": "Nhất nguyên hỗn khí, ngũ hành vị kiến. Tam tài triệu phân, âm dương thủy biến. Đồng sinh dị hình, hữu cát hữu hung. Hữu nam hữu nữ, đồng sinh dị hình, quân thử nhất lý.",
   "intro_meaning": "Một mối hỗn khí, ngũ hành chưa hiện. Tam tài bắt đầu phân chia, âm dương mới biến hóa. Đồng sinh khác hình, có cát có hung. Có nam có nữ, đều cùng một lẽ.",
   "phi_tinh_summary": {
@@ -362,10 +362,10 @@
     "source_quote_zh": "十八星转，在人变通。不可执一，依身会断。运限同推，流年并看。",
     "meaning": "18 sao vận chuyển, tùy người biến thông. KHÔNG nên cứng nhắc một cách, dựa vào Thân cung mà đoán. Đại + Tiểu hạn + Lưu niên cùng xem.",
     "source_ref": "Q4 p0299 r018",
-    "iron_rule_note": "Đây là PARADIGM CHÍNH của Nhập Cốt Tiên Kinh — KHÔNG predict cứng, KHÔNG chấp nhất rule. Cùng Iron Rule #6 + 'mỗ' pattern Q4 p0259."
+    "iron_rule_note": "Nguyên tắc cốt lõi của Nhập Cốt Tiên Kinh (Quyển 4, tr. 259 & 299): đọc đồng dạng tham khảo, không phán định cứng nhắc hay bám chấp một quy tắc đơn lẻ."
   },
   "engine_notes": {
-    "usage": "Quick lookup per sao: input star_name → output hy_cung (positions favorable) + verdict_summary + đắc/thất hãm rules.",
-    "ui_implication": "Có thể show ở Chiếu Đởm Kinh panel — sau mỗi 18 Phi Tinh detail, append 'Tổng đoán Nhập Cốt Tiên Kinh' card."
+    "usage": "Tra cứu nhanh theo từng sao: vị trí hỷ cung, tóm tắt nhận định cổ tịch và điều kiện đắc/thất hãm.",
+    "ui_implication": "Hiển thị thẻ 'Tổng đoán Nhập Cốt Tiên Kinh' ngay dưới chi tiết từng sao trong mục Chiếu Đởm Kinh."
   }
 }
