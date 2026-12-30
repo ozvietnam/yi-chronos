@@ -29,6 +29,7 @@ def test_dot84_luc_thu_2948_covers_100pct_kinh_dich_tam_phap() -> None:
         assert not _GLUED_CJK_RE.search(blob), f"Glued CJK-VN in {e['char']}: {blob}"
         assert "?" not in blob, f"Uncertain mark in {e['char']}: {blob}"
         assert e["sourceLicenseSpdx"] == "PUBLIC-DOMAIN"
+        assert e["schools"] == ["chu_dich"]
         assert lookup_character_etymology(e["char"])["char"] == e["char"]
         assert lookup_character_etymology(e["simplifiedChar"])["char"] == e["char"]
 

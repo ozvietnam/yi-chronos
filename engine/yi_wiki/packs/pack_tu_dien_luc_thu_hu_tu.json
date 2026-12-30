@@ -54633,7 +54633,7 @@
       ],
       "modernFalseFriendVi": "Đừng nhầm với nghĩa dao găm hiện nay; trong Kinh Dịch là muôi múc thịt tế.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54651,7 +54651,7 @@
       ],
       "modernFalseFriendVi": "Đừng vội dịch thành thổ phỉ; trong Kinh Dịch thường mang nghĩa phủ định 'chẳng phải'.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54665,11 +54665,11 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Hợp 牛 (bò) và 口 (miệng): trình báo, giải đáp rõ ràng khi lễ tế hoặc hỏi quẻ.",
       "eraOrSchoolShifts": [
-        "Quẻ Mông: 'sơ phệ cáo, tái tam độc' — hỏi lần đầu thì ứng, hỏi nhiều lần rối loạn."
+        "Quẻ Mông: 'sơ thệ cáo, tái tam độc' (筮 đọc thệ, không nhầm với 噬 phệ) — hỏi lần đầu thì ứng, hỏi nhiều lần rối loạn."
       ],
       "modernFalseFriendVi": "Trong Kinh Dịch không chỉ là tố cáo hay báo tin mà là lời đáp ứng sáng rõ.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54681,13 +54681,13 @@
       "radical": "口",
       "etymologySource": "Khang Hi Tự Điển (口部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Miệng (口) kèm thanh 至: cắn mạnh vào.",
+      "ancientCoreSenseVi": "Thuyết Văn ghi nghĩa gốc là cười lớn (大笑也); riêng ở quẻ Lý Kinh Dịch mang nghĩa cắn (齧也).",
       "eraOrSchoolShifts": [
         "Quẻ Lý: 'lý hổ vĩ, bất điệt nhân' — dẫm đuôi hổ mà không bị cắn, hanh thông."
       ],
       "modernFalseFriendVi": "Chữ hiếm, chỉ âm điệt/hi trong điển lễ và quẻ Lý.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54703,9 +54703,9 @@
       "eraOrSchoolShifts": [
         "Quẻ Tùy: 'hướng hối nhập yến tức' — chiều tối thì quay vào nghỉ ngơi (liên hệ chữ 向)."
       ],
-      "modernFalseFriendVi": "Tách riêng khỏi 向 để tra cứu đúng nguyên văn Chu Dịch; nghĩa gần nhưng sắc thái cổ hơn.",
+      "modernFalseFriendVi": "Chuẩn giản thể Trung Quốc gộp 嚮 về 向; giữ mục riêng để tra đúng nguyên văn Chu Dịch.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54723,7 +54723,7 @@
       ],
       "modernFalseFriendVi": "Khác với 宿 (túc, ngủ lại qua đêm hay tú, chòm sao).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54741,7 +54741,7 @@
       ],
       "modernFalseFriendVi": "Không nhầm với 右 (bên phải) hay 祐 (phù hộ).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54749,17 +54749,17 @@
       "char": "宴",
       "simplifiedChar": "宴",
       "hanViet": "yến",
-      "lucThu": "HOI_Y",
+      "lucThu": "HINH_THANH",
       "radical": "宀",
       "etymologySource": "Khang Hi Tự Điển (宀部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Dưới mái nhà (宀) được yên ổn nghỉ ngơi (晏): an nhàn, nghỉ dưỡng.",
+      "ancientCoreSenseVi": "Mái nhà (宀) kèm thanh 妟 (日 và 女, theo Thuyết Văn từ 宀, 妟 thanh): yên ổn, nghỉ ngơi.",
       "eraOrSchoolShifts": [
         "Quẻ Tùy: 'nhập yến tức' — lui về nghỉ ngơi tĩnh dưỡng theo nhịp ngày đêm."
       ],
       "modernFalseFriendVi": "Trong Kinh Dịch mang nghĩa yên nghỉ hơn là tiệc tùng linh đình.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54767,17 +54767,17 @@
       "char": "弗",
       "simplifiedChar": "弗",
       "hanViet": "phất",
-      "lucThu": "CHI_SU",
+      "lucThu": "HOI_Y",
       "radical": "弓",
       "etymologySource": "Khang Hi Tự Điển (弓部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Hình dây buộc nắn vật cong; giả tá làm hư từ phủ định mạnh (chẳng, không).",
+      "ancientCoreSenseVi": "Theo Thuyết Văn gồm丿, 乀 và 韋 lược (nắn dây/vật cong); về sau giả tá làm hư từ phủ định mạnh (chẳng, không).",
       "eraOrSchoolShifts": [
         "Quẻ Đại Tráng: 'phi lễ phất lý' — điều trái lễ thì không bước theo."
       ],
       "modernFalseFriendVi": "Tránh nhầm với đơn vị tiền tệ nước ngoài hiện nay; cổ văn là từ phủ định.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54795,7 +54795,7 @@
       ],
       "modernFalseFriendVi": "Không nhầm với 惑 (mê hoặc); chữ này chỉ sự lệch chuẩn hay sai nhịp.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54813,7 +54813,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 闷; trong Kinh Dịch nhấn vào trạng thái tự tại không bức bối.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54831,7 +54831,7 @@
       ],
       "modernFalseFriendVi": "Không phải sợ hãi hoảng loạn, mà là sự cảnh giác tỉnh thức chủ động.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54849,7 +54849,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 惩; trong quẻ Tổn nhấn mạnh tự kỷ luật nội tâm.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54861,13 +54861,13 @@
       "radical": "手",
       "etymologySource": "Khang Hi Tự Điển (手部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Tay (扌) kèm thanh 為: vung mở rộng ra, biểu đạt khiêm cung.",
+      "ancientCoreSenseVi": "Thuyết Văn ghi nghĩa gốc là xé tách (裂也), nghĩa phụ chỉ vung/mở rộng tay khiêm cung (指撝也).",
       "eraOrSchoolShifts": [
         "Quẻ Khiêm (Lục Tứ): 'huy khiêm' — biểu lộ sự khiêm nhường đúng mực trong hành xử."
       ],
       "modernFalseFriendVi": "Chữ cổ ít gặp; phân biệt với 揮 (chỉ huy, vung tay).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54885,7 +54885,7 @@
       ],
       "modernFalseFriendVi": "Không nhầm với 幣 (tiền tệ) hay 蔽 (che lấp).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54903,7 +54903,7 @@
       ],
       "modernFalseFriendVi": "Thường đi liền với 梏 (cùm tay) thành 桎梏 nghĩa ràng buộc.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54921,7 +54921,7 @@
       ],
       "modernFalseFriendVi": "Trong quẻ Truân nhấn sự ngập ngừng kiên định, không phải do dự yếu ớt.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54939,7 +54939,7 @@
       ],
       "modernFalseFriendVi": "Đi cặp cùng 桎 (cùm chân).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54957,7 +54957,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 桡; đừng nhầm với 撓 (gãi, làm xáo trộn) dù có liên hệ từ nguyên.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54975,7 +54975,7 @@
       ],
       "modernFalseFriendVi": "Chữ cổ chỉ xuất hiện nhiều trong Kinh Dịch, đừng bỏ qua nghĩa 'suýt/gần như'.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -54993,7 +54993,7 @@
       ],
       "modernFalseFriendVi": "Chữ hiếm, không nhầm với 薦 (tiến cử).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55005,13 +55005,13 @@
       "radical": "水",
       "etymologySource": "Khang Hi Tự Điển (水部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Nước (氵) kèm thanh 需: thấm ướt, chìm đắm.",
+      "ancientCoreSenseVi": "Thuyết Văn ghi nghĩa gốc là tên một dòng sông cổ; chuyển nghĩa sang thấm ướt, chìm đắm.",
       "eraOrSchoolShifts": [
         "Quẻ Vị Tế: 'nhu kỳ vĩ' — cáo nhỏ qua sông bị ướt đuôi, chưa trọn công."
       ],
       "modernFalseFriendVi": "Phân biệt với 需 (cần dùng, chờ đợi) và 儒 (nhà Nho).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55029,7 +55029,7 @@
       ],
       "modernFalseFriendVi": "Đừng hiểu là yếu đuối; tượng trưng sức bền nâng đỡ và tính thuận.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55047,7 +55047,7 @@
       ],
       "modernFalseFriendVi": "Khác với 生 (sống, sinh nở).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55065,7 +55065,7 @@
       ],
       "modernFalseFriendVi": "Ít đứng lẻ trong văn hiện nay nhưng là bộ thủ gốc rất quan trọng.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55083,7 +55083,7 @@
       ],
       "modernFalseFriendVi": "Chữ cổ chỉ nghi thức tẩy tịnh, không nhầm với 灌 (tưới nước).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55101,7 +55101,7 @@
       ],
       "modernFalseFriendVi": "Phân biệt với 災 (tai họa tự nhiên bên ngoài).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55119,7 +55119,7 @@
       ],
       "modernFalseFriendVi": "Trong quẻ Tổn còn gặp ở 'trất dục' (chặn lòng dục).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55137,7 +55137,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 窥; nhấn vào giới hạn góc nhìn chứ không hẳn xấu xa.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55145,17 +55145,17 @@
       "char": "簋",
       "simplifiedChar": "簋",
       "hanViet": "quỹ",
-      "lucThu": "HINH_THANH",
+      "lucThu": "HOI_Y",
       "radical": "竹",
       "etymologySource": "Khang Hi Tự Điển (竹部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Đồ đan tre/đồng dùng đựng ngũ cốc tế lễ (hình chiếc âu tròn).",
+      "ancientCoreSenseVi": "Hợp 竹, 皿 và 皀 (hạt thóc): đồ tế lễ đựng ngũ cốc (Thuyết Văn ghi là khí vuông, Lễ Ký chép trong tròn ngoài vuông).",
       "eraOrSchoolShifts": [
         "Quẻ Tổn: 'nhị quỹ khả dụng hưởng' — chỉ hai chén lễ giản dị mà lòng thành vẫn đủ."
       ],
       "modernFalseFriendVi": "Không nhầm với 鬼 (quỷ) hay 軌 (quỹ đạo).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55173,7 +55173,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 纶; nghĩa gốc là gỡ mối tơ, về sau mở rộng thành hoạch định.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55187,11 +55187,11 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Sợi tơ (糸) kèm thanh 矞: dây thừng kéo nước từ giếng.",
       "eraOrSchoolShifts": [
-        "Quẻ Tỉnh: 'ngật chí diệc vị duật tỉnh' — dây chưa xuống tới đáy nước đã vội mừng."
+        "Quẻ Tỉnh: 'ngật chí diệc vị duật tỉnh' — gàu suýt lên tới mà chưa kéo hết dây ra khỏi miệng giếng, rồi vỡ bình (羸其瓶，凶)."
       ],
       "modernFalseFriendVi": "Chữ rất cổ trong quẻ Tỉnh, chỉ sợi dây gàu giếng.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55207,9 +55207,9 @@
       "eraOrSchoolShifts": [
         "Quẻ Càn (Dụng Cửu): 'kiến quần long vô thủ' — thấy đàn rồng đều không tranh đứng đầu."
       ],
-      "modernFalseFriendVi": "Tách riêng khỏi 群 để tra đúng nguyên bản Chu Dịch.",
+      "modernFalseFriendVi": "Chuẩn giản thể và dị thể quy phạm Trung Quốc gộp 羣 về 群; giữ mục riêng để tra đúng nguyên bản Chu Dịch.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55221,13 +55221,13 @@
       "radical": "虍",
       "etymologySource": "Khang Hi Tự Điển (虍部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Bộ hổ (虍) kèm thanh 隙: vẻ rùng mình tỉnh giấc trước tiếng sấm.",
+      "ancientCoreSenseVi": "Từ 虎 (bộ Khang Hi là 虍) kèm thanh 𡭴 (phần phải dùng chung với chữ 隙): vẻ rùng mình tỉnh giấc trước tiếng sấm.",
       "eraOrSchoolShifts": [
         "Quẻ Chấn: 'chấn lai khích khích' — lúc biến động ập tới giật mình cảnh giác."
       ],
       "modernFalseFriendVi": "Thường lặp đôi thành 虩虩 trong quẻ Chấn.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55235,17 +55235,17 @@
       "char": "裒",
       "simplifiedChar": "裒",
       "hanViet": "bầu",
-      "lucThu": "HINH_THANH",
+      "lucThu": "HOI_Y",
       "radical": "衣",
       "etymologySource": "Khang Hi Tự Điển (衣部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Áo (衣) kèm thanh 臼: thu gom lại, bớt chỗ thừa bù chỗ thiếu.",
+      "ancientCoreSenseVi": "Hợp 衣 (áo) và 臼 (hai tay vốc gom, theo Thuyết Văn là từ 衣 từ 臼): gom lại, bớt chỗ thừa bù chỗ thiếu.",
       "eraOrSchoolShifts": [
         "Quẻ Khiêm: 'bầu đa ích quả' — rút chỗ dư bù chỗ thiếu để quân bình."
       ],
       "modernFalseFriendVi": "Chữ cổ ít gặp; không nhầm với 褒 (khen ngợi).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55257,13 +55257,13 @@
       "radical": "豕",
       "etymologySource": "Khang Hi Tự Điển (豕部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Tay (肉/月 cổ dạng) giữ lợn con (豕): con lợn nhỏ dùng làm lễ vật giản dị.",
+      "ancientCoreSenseVi": "Theo Thuyết Văn từ 又 (bàn tay) cầm 肉 (thịt, viết gọn thành 月) ghép với 豕: con lợn nhỏ dùng làm lễ vật giản dị.",
       "eraOrSchoolShifts": [
         "Quẻ Trung Phu: 'đồn ngư cát' — ngay cả loài ít linh thức cũng cảm được lòng chân thành."
       ],
       "modernFalseFriendVi": "Không nhầm với 遁 (ẩn trốn) hay 頓 (ngừng lại).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55281,7 +55281,7 @@
       ],
       "modernFalseFriendVi": "Phân biệt với 過 (vượt qua, lỗi lầm).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55297,9 +55297,9 @@
       "eraOrSchoolShifts": [
         "Quẻ Đại Quá & quẻ Độn: 'độn thế vô muộn' — biết lui đúng lúc mà lòng vẫn bình thản."
       ],
-      "modernFalseFriendVi": "Tách riêng khỏi 遁 để đối chiếu đúng tên quẻ 遯 trong bản cổ.",
+      "modernFalseFriendVi": "Chuẩn giản thể và dị thể quy phạm Trung Quốc gộp 遯 về 遁; giữ mục riêng để đối chiếu tên quẻ 遯 trong bản cổ.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55317,7 +55317,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 遗; tùy ngữ cảnh đọc di (để lại/bỏ sót) hay dụy (tặng biếu).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55329,13 +55329,13 @@
       "radical": "邑",
       "etymologySource": "Khang Hi Tự Điển (邑部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Khu vực có ranh giới (囗) và người cư trú (巴): làng xã, đô ấp.",
+      "ancientCoreSenseVi": "Khu vực có ranh giới (囗) và người quỳ/phù tiết (卩, theo Thuyết Văn từ 囗 từ 卩): làng xã, đô ấp.",
       "eraOrSchoolShifts": [
         "Quẻ Quải: 'cáo tự ấp' — răn chỉnh ngay từ nội bộ nơi mình cai quản."
       ],
       "modernFalseFriendVi": "Thường đứng dạng bộ thủ 阝 bên phải trong tên đất cổ.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55353,7 +55353,7 @@
       ],
       "modernFalseFriendVi": "Phân biệt với 紹 (nối tiếp, giới thiệu) cùng âm thiệu.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55365,13 +55365,13 @@
       "radical": "頁",
       "etymologySource": "Khang Hi Tự Điển (頁部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Đầu (頁) kèm thanh 禺: dáng vẻ nghiêm trang, kính cẩn ngước trông.",
+      "ancientCoreSenseVi": "Thuyết Văn ghi nghĩa gốc là đầu lớn (大頭也); trong quẻ Quan mở rộng chỉ thần thái nghiêm trang, kính cẩn.",
       "eraOrSchoolShifts": [
         "Quẻ Quan: 'hữu phu ngung nhược' — lòng chân thành hiện rõ qua thần thái nghiêm kính."
       ],
       "modernFalseFriendVi": "Giản thể viết 颙; không nhầm với 愚 (ngu dốt).",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55389,7 +55389,7 @@
       ],
       "modernFalseFriendVi": "Giản thể viết 驯; trong quẻ Khôn nhấn nghĩa diễn tiến tiệm tiến.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     },
@@ -55407,7 +55407,7 @@
       ],
       "modernFalseFriendVi": "Chữ cổ chỉ rượu lễ; gần như chỉ còn gặp trong cổ thư Kinh Dịch và Lễ Ký.",
       "schools": [
-        "kinh_dich"
+        "chu_dich"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     }
