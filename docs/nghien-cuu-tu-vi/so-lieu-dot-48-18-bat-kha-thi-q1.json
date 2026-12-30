@@ -1,0 +1,242 @@
+{
+  "batch": "dot_48_18_bat_kha_thi_q1_518400",
+  "total_charts_checked": 518400,
+  "elapsed_seconds": 41.37,
+  "trung_chau_q1_count": 14,
+  "trung_chau_q1_nonzero_mac_dinh": 0,
+  "trung_chau_q1_nonzero_trung_chau": 1,
+  "trung_chau_q1_results": [
+    {
+      "idx": 1,
+      "trang": 204,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "co:thien_tuong hoa:liem_trinh@ky khonghoi:ta_phu,huu_bat,thien_khoi,thien_viet,thien_duc,giai_than,thien_tho,thien_phuc",
+      "ly_do_sach": "năm Bính thì Thiên Phúc luôn chiếu tới chỗ Liêm Trinh đi cùng Thiên Tướng, nên lúc nào cũng có sao gỡ",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 2,
+      "trang": 212,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "co:tham_lang hoi:hoa_ky,thien_hinh,dai_hao it2:kinh_duong,da_la,hoa_tinh,linh_tinh khonghoi:loc_ton,hoa_loc",
+      "ly_do_sach": "Hóa Kỵ, Thiên Hình, Đại Hao chỉ tụ đủ ở đây vào năm Kỷ, năm Quý, mà hai năm ấy sao hóa Lộc luôn chiếu tới",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 3,
+      "trang": 389,
+      "cung": "phu_mau",
+      "sao": "thien_dong",
+      "khi": "co:thai_am chi:ngo it2:kinh_duong,da_la,hoa_tinh,linh_tinh khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet",
+      "ly_do_sach": "Thiên Đồng, Thái Âm ở Ngọ làm cung Phụ Mẫu thì luôn có Tả Phù, Hữu Bật hoặc Văn Xương, Văn Khúc chiếu tới",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 4,
+      "trang": 206,
+      "cung": "menh",
+      "sao": "liem_trinh",
+      "khi": "co:that_sat hoa:liem_trinh@ky hoi:kinh_duong,da_la,hoa_tinh,linh_tinh khonghoi:loc_ton,hoa_loc,van_xuong,van_khuc",
+      "ly_do_sach": "Liêm Trinh hóa Kỵ là năm Bính, năm ấy Kình Dương, Đà La không bao giờ chiếu tới Sửu, Mùi, chỗ Liêm Trinh đi cùng Thất Sát",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 5,
+      "trang": 175,
+      "cung": "menh",
+      "sao": "thien_co",
+      "khi": "hoi:tham_lang",
+      "ly_do_sach": "hai sao chính cách nhau số cung không bao giờ gặp nhau",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 6,
+      "trang": 216,
+      "cung": "menh",
+      "sao": "thien_phu",
+      "khi": "hoa:thien_phu@khoa",
+      "ly_do_sach": "phép sao đổi tính đang dùng không cho Thiên Phủ hóa Khoa",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 8928,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": {
+        "stem": "Canh",
+        "branch": "Ngọ",
+        "gender": "nam",
+        "month": 1,
+        "day": 1,
+        "hour": "Thìn",
+        "palace_chi": "tuat"
+      }
+    },
+    {
+      "idx": 7,
+      "trang": 250,
+      "cung": "huynh_de",
+      "sao": "thien_phu",
+      "khi": "hoi:that_sat,pha_quan",
+      "ly_do_sach": "hai sao chính cách nhau số cung không bao giờ gặp nhau",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 8,
+      "trang": 254,
+      "cung": "huynh_de",
+      "sao": "van_khuc",
+      "khi": "toi:van_khuc hoimot:dia_khong,dia_kiep",
+      "ly_do_sach": "chưa có bảng độ sáng của Văn Xương, Văn Khúc theo sách này",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 9,
+      "trang": 260,
+      "cung": "phu_the",
+      "sao": "vu_khuc",
+      "khi": "co:that_sat,da_la",
+      "ly_do_sach": "Vũ Khúc, Thất Sát chỉ cùng cung ở Mão, Dậu, là hai cung Đà La không tới",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 10,
+      "trang": 270,
+      "cung": "phu_the",
+      "sao": "van_khuc",
+      "khi": "co:van_xuong chi:tuat",
+      "ly_do_sach": "Văn Xương, Văn Khúc chỉ cùng cung ở Sửu, Mùi",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 11,
+      "trang": 295,
+      "cung": "tai_bach",
+      "sao": "van_xuong",
+      "khi": "sang:van_xuong",
+      "ly_do_sach": "chưa có bảng độ sáng của Văn Xương, Văn Khúc theo sách này",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 12,
+      "trang": 326,
+      "cung": "no_boc",
+      "sao": "tu_vi",
+      "khi": "toi:tu_vi khonghoi:ta_phu,huu_bat,van_xuong,van_khuc,thien_khoi,thien_viet",
+      "ly_do_sach": "bảng độ sáng của chính sách này không có chỗ nào Tử Vi tối",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 13,
+      "trang": 356,
+      "cung": "quan_loc",
+      "sao": "tham_lang",
+      "khi": "hoi:hoa_loc,hoa_quyen,hoa_khoa khonghoi:kinh_duong,da_la,hoa_tinh,linh_tinh",
+      "ly_do_sach": "đủ ba sao tốt ấy thì năm sinh nào cũng kéo theo ít nhất một sao dữ",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    },
+    {
+      "idx": 14,
+      "trang": 386,
+      "cung": "phu_mau",
+      "sao": "tu_vi",
+      "khi": "toi:tu_vi",
+      "ly_do_sach": "bảng độ sáng của chính sách này không có chỗ nào Tử Vi tối",
+      "hits_mac_dinh": 0,
+      "hits_trung_chau": 0,
+      "sample_mac_dinh": null,
+      "sample_trung_chau": null
+    }
+  ],
+  "toan_thu_q1_results": [
+    {
+      "trang": 13,
+      "sao_1": "Thiên Phủ",
+      "sao_2": "Thái Dương",
+      "ly_do_sach": "cách nhau số cung lẻ, không bao giờ đồng cung hay chiếu nhau",
+      "distances_mod12": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "tu_vi_positions_hoi": 0,
+      "total_tu_vi_positions": 12
+    },
+    {
+      "trang": 16,
+      "sao_1": "Cự Môn",
+      "sao_2": "Tử Vi",
+      "ly_do_sach": "cách nhau số cung lẻ",
+      "distances_mod12": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "tu_vi_positions_hoi": 0,
+      "total_tu_vi_positions": 12
+    },
+    {
+      "trang": 18,
+      "sao_1": "Thiên Lương",
+      "sao_2": "Cự Môn",
+      "ly_do_sach": "luôn đứng cách Cự Môn đúng hai cung",
+      "distances_mod12": [
+        2
+      ],
+      "tu_vi_positions_hoi": 0,
+      "total_tu_vi_positions": 12
+    },
+    {
+      "trang": 19,
+      "sao_1": "Phá Quân",
+      "sao_2": "Thiên Lương",
+      "ly_do_sach": "cách nhau số cung lẻ",
+      "distances_mod12": [
+        5
+      ],
+      "tu_vi_positions_hoi": 0,
+      "total_tu_vi_positions": 12
+    }
+  ]
+}
