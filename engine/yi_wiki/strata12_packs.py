@@ -113,9 +113,10 @@ def _merge_monograph_and_cards(
                 mono["rendered_svg"] = None
         else:
             mono["rendered_svg"] = None
-        school_meta = SCHOOL_PROJECTION_REGISTRY.get(mono.get("school", ""), {})
+        school_key = mono.get("school", "")
+        school_meta = SCHOOL_PROJECTION_REGISTRY.get(school_key, {})
         mono["axis_id"] = school_meta.get("axis_id", "")
-        mono["school_label_vi"] = school_meta.get("label_vi", mono.get("school", ""))
+        mono["school_label_vi"] = school_meta.get("label_vi") or _EXTRA_SCHOOL_LABELS_VI.get(school_key, school_key)
         mono["rule_cards_count"] = len(linked_cards)
         mono["demo_scenarios"] = [
             sc
@@ -127,6 +128,13 @@ def _merge_monograph_and_cards(
 
     monos_list.sort(key=lambda m: (not m["is_diamond_complete"], m["axis_id"], m["slug"]))
     return monos_list, cards_list
+
+
+_EXTRA_SCHOOL_LABELS_VI: dict[str, str] = {
+    "dai_luc_nham": "Đại Lục Nhâm",
+    "thai_at": "Thái Ất",
+    "than_so": "Thần Số Học",
+}
 
 
 def get_merged_monographs(packs_dir: Path | None = None) -> list[dict[str, Any]]:

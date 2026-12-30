@@ -296,7 +296,7 @@ def build_monthly_health_view(tu_tru: dict, current_year: int = 2026) -> dict:
 
     summary = {
         "tong_quat": (
-            f"Năm {current_year} — Day Master {dm_stem} ({dm_element}). "
+            f"Năm {current_year} — Nhật chủ {dm_stem} ({dm_element}). "
             f"Có {len(green)} tháng 🟢, {len(yellow)} tháng 🟡, "
             f"{len(orange)} tháng 🟠, {len(red)} tháng 🔴."
         ),
@@ -312,9 +312,9 @@ def build_monthly_health_view(tu_tru: dict, current_year: int = 2026) -> dict:
         "months": [f.to_dict() for f in forecasts],
         "summary": summary,
         "paradigm_note": (
-            "🪷 Lịch là CẤU TRÚC KHÍ tháng — KHÔNG predict ngày cụ thể bệnh. "
-            "Mục đích: Anh CHỦ ĐỘNG dưỡng tạng yếu TRƯỚC khi tháng vào áp lực. "
-            "Engine kết hợp Bát Tự Lưu Nguyệt + paradigm Đông y."
+            "🪷 Lịch là cấu trúc khí theo tháng — không dự đoán ngày cụ thể phát sinh bệnh. "
+            "Mục đích: chủ động dưỡng tạng yếu trước khi bước vào tháng áp lực. "
+            "Kết hợp Bát Tự Lưu Nguyệt và góc nhìn Đông y."
         ),
         "sources": [
             "Bát Tự Lưu Nguyệt (Thiệu Vĩ Hoa + Trần Viên — Dự đoán Tứ Trụ)",
@@ -352,7 +352,7 @@ def render_monthly_view_markdown(view: dict) -> str:
     """Render markdown lịch 12 tháng."""
     lines = [
         f"# 📅 Lịch Sức Khỏe 12 Tháng — Năm {view['current_year']}\n",
-        f"**Day Master:** {view['day_master']} ({view['day_master_element']})\n",
+        f"**Nhật chủ:** {view['day_master']} ({view['day_master_element']})\n",
         f"## 🎯 Tổng quát\n{view['summary']['tong_quat']}\n",
         "## 📌 Chiến lược cả năm\n",
     ]
