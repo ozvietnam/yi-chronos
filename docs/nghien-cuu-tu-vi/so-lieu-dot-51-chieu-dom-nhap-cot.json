@@ -54,62 +54,223 @@
       "Mệnh",
       "Tài Bạch"
     ],
-    "renamed_palace_note": "Tướng Mạo",
-    "total_rules": 203,
+    "renamed_palace_note": "Tướng Mạo = cổ danh cung Phụ Mẫu",
+    "total_raw_rows": 203,
+    "noise_rows_total": 18,
+    "tu_vi_spillover_rows": 20,
+    "noise_rows_inside_spillover": 2,
+    "pure_palace_content_rows": 167,
     "page_min": 279,
     "page_max": 286,
     "empty_hv": 0,
     "empty_lg": 0,
     "dup_page_line_count": 0,
-    "dup_page_lines": [],
+    "noise_rows": [
+      {
+        "palace": "Huynh Đệ",
+        "page": 279,
+        "line_id": "r018-r018-l001",
+        "hv": "Tử Vi Đẩu Số",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Huynh Đệ",
+        "page": 280,
+        "line_id": "r003-r003-l001",
+        "hv": "Ca viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tử Tức",
+        "page": 280,
+        "line_id": "r018-r018-l001",
+        "hv": "Thi viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tử Tức",
+        "page": 281,
+        "line_id": "r004-r004-l001",
+        "hv": "Thi viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tử Tức",
+        "page": 281,
+        "line_id": "r015-r015-l001",
+        "hv": "Tử Vi đẩu số",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Thiên Di",
+        "page": 283,
+        "line_id": "r021-r021-l001",
+        "hv": "Tử Vi Đẩu Số.",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Thiên Di",
+        "page": 284,
+        "line_id": "r001-r001-l003",
+        "hv": "Khang thị thuyết mạn kim thư.",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Thiên Di",
+        "page": 284,
+        "line_id": "r001-r001-l004",
+        "hv": "Ca viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Quan Lộc",
+        "page": 284,
+        "line_id": "r012-r012-l001",
+        "hv": "Thi viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Phúc Đức",
+        "page": 285,
+        "line_id": "r005-r005-l001",
+        "hv": "Ca viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 285,
+        "line_id": "r014-r014-l001",
+        "hv": "Tử Vi Đẩu Số",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 285,
+        "line_id": "r015-r015-l001",
+        "hv": "Lục viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 285,
+        "line_id": "r018-r018-l001",
+        "hv": "Lục viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 286,
+        "line_id": "r003-r003-l001",
+        "hv": "Tương tiết thuyết Dịch kim thư ③",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 286,
+        "line_id": "r004-r004-l001",
+        "hv": "Lục viết:",
+        "in_tu_vi_spillover": false
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 286,
+        "line_id": "r017-r017-l001",
+        "hv": "Lục nhật:",
+        "in_tu_vi_spillover": true
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 286,
+        "line_id": "r022-r022-l001",
+        "hv": "Lục nhật:",
+        "in_tu_vi_spillover": true
+      },
+      {
+        "palace": "Tướng Mạo",
+        "page": 286,
+        "line_id": "r025-r025-l001",
+        "hv": "27",
+        "in_tu_vi_spillover": false
+      }
+    ],
     "by_palace": {
       "Huynh Đệ": {
-        "count": 34,
+        "raw_count": 34,
+        "noise_count": 2,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 32,
         "page_min": 279,
         "page_max": 280
       },
       "Điền Trạch": {
-        "count": 6,
+        "raw_count": 6,
+        "noise_count": 0,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 6,
         "page_min": 280,
         "page_max": 280
       },
       "Tử Tức": {
-        "count": 26,
+        "raw_count": 26,
+        "noise_count": 3,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 23,
         "page_min": 280,
         "page_max": 281
       },
       "Nô Bộc": {
-        "count": 9,
+        "raw_count": 9,
+        "noise_count": 0,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 9,
         "page_min": 281,
         "page_max": 282
       },
       "Phu Thê": {
-        "count": 22,
+        "raw_count": 22,
+        "noise_count": 0,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 22,
         "page_min": 282,
         "page_max": 283
       },
       "Tật Ách": {
-        "count": 16,
+        "raw_count": 16,
+        "noise_count": 0,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 16,
         "page_min": 283,
         "page_max": 283
       },
       "Thiên Di": {
-        "count": 19,
+        "raw_count": 19,
+        "noise_count": 3,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 16,
         "page_min": 283,
         "page_max": 284
       },
       "Quan Lộc": {
-        "count": 20,
+        "raw_count": 20,
+        "noise_count": 1,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 19,
         "page_min": 284,
         "page_max": 285
       },
       "Phúc Đức": {
-        "count": 13,
+        "raw_count": 13,
+        "noise_count": 1,
+        "tu_vi_spillover_count": 0,
+        "content_non_spill_non_noise": 12,
         "page_min": 285,
         "page_max": 285
       },
       "Tướng Mạo": {
-        "count": 38,
+        "raw_count": 38,
+        "noise_count": 8,
+        "tu_vi_spillover_count": 20,
+        "content_non_spill_non_noise": 12,
         "page_min": 285,
         "page_max": 286
       }
@@ -134,6 +295,18 @@
       "hung": 7,
       "âm": 3
     },
+    "cat_tinh_classification_count": 11,
+    "cat_tinh_classification_extra_star": "Nhật (Thái Dương)",
+    "combination_rule_stars": [
+      "Diêu",
+      "Dị",
+      "Hình",
+      "Mao",
+      "Thiên Diêu",
+      "Thiên Khốc",
+      "Thiên Nhận (Kình Dương)",
+      "Trượng"
+    ],
     "empty_quote_count": 0,
     "star_names": [
       "Tử Vi",
