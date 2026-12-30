@@ -10,7 +10,7 @@ const props = defineProps({
 
 const ROLE_COLOR = {
   chanh: "#e8c95a",  // Gold — surface
-  ho:    "#7a5ab0",  // Violet — hidden
+  ho:    "#8c6b3a",  // Bronze — hidden
   bien:  "#5ab07a",  // Green — direction
   giao:  "#c25a78",  // Crimson — opposing
   phuc:  "#4ab0c2",  // Cyan — reverse view
