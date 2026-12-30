@@ -399,6 +399,8 @@ def translate_tabular_corpus(
     resume: bool = True,
     retries: int = 3,
     throttle_sec: float = 0.35,
+    backend: str = "auto",
+    ollama_host: str | None = None,
     apply_import: bool = False,
     dry_run: bool = False,
 ) -> dict[str, Any]:
@@ -427,7 +429,11 @@ def translate_tabular_corpus(
     if dry_run:
         return {"corpus": corpus, "license": lic, "rows_planned": len(pending_rows), "rows_skipped_resume": skipped, "dry_run": True}
 
-    base_url, api_key = load_9router_config()
+    resolved_backend, resolved_ollama = _resolve_backend(backend, ollama_host)
+    if resolved_backend == "ollama":
+        base_url, api_key = "", ""
+    else:
+        base_url, api_key = load_9router_config()
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     if resume:
         _ensure_newline_before_append(out_jsonl)
@@ -452,6 +458,7 @@ def translate_tabular_corpus(
                     max_tokens=160,
                     timeout_sec=35.0,
                     retries=retries,
+                    ollama_host=resolved_ollama,
                 )
             except Exception:
                 errors += 1
@@ -550,6 +557,8 @@ def main() -> int:
             limit=args.limit,
             retries=args.retries,
             throttle_sec=args.throttle_sec,
+            backend=args.backend,
+            ollama_host=args.ollama_host,
             apply_import=args.apply_import,
             dry_run=args.dry_run,
         )

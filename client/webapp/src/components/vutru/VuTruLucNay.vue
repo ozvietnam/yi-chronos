@@ -1104,7 +1104,7 @@ button.nut-chinh:hover {
 /* Trên cảnh Giấy dó (nền sáng), làm trầm sắc --mau của từng vành để đạt tương phản >= 5:1 */
 :global(html[data-reading="paper"]) .vong-the b,
 :global(html[data-reading="paper"]) .lay-ra span,
-:global(html[data-reading="paper"]) .tru-ten {
+:global(html[data-reading="paper"]) .tru-tu {
   color: color-mix(in srgb, var(--mau) 34%, #1c1209);
 }
 :global(html[data-reading="paper"]) .lay-ra span {
