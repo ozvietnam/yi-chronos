@@ -42,7 +42,6 @@ async function loadPheMenh(force = false) {
     <header class="pm-head">
       <h4>📜 Đọc sâu lá số: câu sách và lời giải</h4>
       <div class="pm-actions">
-        <small v-if="pheMenh?.provider" class="pm-meta">via {{ pheMenh.provider }} · {{ (pheMenh.tokens?.prompt + pheMenh.tokens?.completion).toLocaleString() }} tokens</small>
         <button v-if="!pheMenh && !pheMenhLoading" class="pm-btn" @click="loadPheMenh(false)">
           ✨ Tạo phê mệnh
         </button>

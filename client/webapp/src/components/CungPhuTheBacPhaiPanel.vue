@@ -342,7 +342,7 @@ function mieuHamLine(reading) {
 
       <!-- Engine v2: 6 quy luật mới -->
       <div v-if="v2Rules" class="card v2-card">
-        <h3>🔬 Phân tích 6 quy luật (Engine v2)</h3>
+        <h3>🔬 Phân tích 6 quy luật</h3>
 
         <div v-if="v2Bias" class="bias-conclusion">
           <div class="bias-headline">{{ v2Bias.ket_luan }}</div>
