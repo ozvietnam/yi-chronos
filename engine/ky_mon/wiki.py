@@ -338,7 +338,7 @@ WIKI = {
     # Note Đàm Liên về tone KMDG
     "tone_binh_gia_note": {
         "warning": "KMDG GỐC LÀ MÔN BINH GIA (mưu sĩ chiến tranh — Trương Lương, Gia Cát Lượng, Lưu Bá Ôn đều là quân sư). Đàm Liên dùng nhiều ẩn dụ quân sự (đóng cửa thành, phòng thủ binh tướng, sắp binh chiến đấu, kẻ địch đánh bất ngờ, mật thám, cướp bóc).",
-        "implication": "User vào KMDG đừng chỉ nghĩ 'kết hôn, kinh doanh'. Paradigm gốc là TÁC CHIẾN: vì sao Thái Âm = đóng cửa thành, Cửu Địa = phòng thủ binh, Cửu Thiên = xuất binh — đó là context tasks 'Mai phục / Ẩn náu / Bắt tội phạm' đặc thù binh-gia.",
+        "implication": "Người tìm hiểu Kỳ Môn Độn Giáp không nên chỉ nghĩ đến 'kết hôn, kinh doanh'. Gốc tư duy của môn này là bố trí chiến lược: vì sao Thái Âm là đóng cửa thành, Cửu Địa là phòng thủ, Cửu Thiên là xuất kích — đều bắt nguồn từ bối cảnh binh gia (ẩn giấu, phòng bị, hành động).",
         "modern_translation": "Áp dụng modern: 'kẻ địch' = competitor / kẻ phản; 'đóng cửa thành' = consolidate position; 'xuất binh' = launch / pivot lớn; 'mật thám' = data leak / info security.",
     },
 

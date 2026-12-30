@@ -264,9 +264,9 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
             <span v-html="renderInline(snapshot[vong.key].luan_giai.hao_brief)"></span>
           </div>
           <details v-if="snapshot[vong.key].luan_giai.tom_cot" class="vong-tom">
-            <summary>📖 Tóm cốt + paradigm</summary>
+            <summary>📖 Tóm cốt và hướng đọc</summary>
             <p class="tom-cot">{{ snapshot[vong.key].luan_giai.tom_cot }}</p>
-            <p class="paradigm-line"><b>Paradigm:</b> {{ snapshot[vong.key].paradigm_meta.paradigm }}</p>
+            <p class="paradigm-line"><b>Hướng đọc:</b> {{ snapshot[vong.key].paradigm_meta.paradigm }}</p>
           </details>
         </div>
 
@@ -279,7 +279,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 
     <!-- V2 — Patterns insight box -->
     <div v-if="snapshot?.patterns?.length" class="lvd-patterns">
-      <h4>🔮 Patterns phát hiện ({{ snapshot.patterns.length }})</h4>
+      <h4>🔮 Các mẫu lặp nhận diện ({{ snapshot.patterns.length }})</h4>
       <div v-for="(p, i) in snapshot.patterns" :key="i" class="pattern-card" :class="`sev-${p.severity}`">
         <div class="p-label">{{ p.label }}</div>
         <div class="p-detail">{{ p.detail }}</div>
@@ -297,7 +297,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       <div v-if="llmError" class="lvd-error">{{ llmError }}</div>
       <div v-if="llmNarrative" class="llm-result">
         <div v-if="llmMeta" class="llm-meta">
-          Provider: <b>{{ llmMeta.provider }}</b> · Model: {{ llmMeta.model }} · Tokens: {{ llmMeta.tokens }} · Patterns: {{ llmMeta.patterns }}
+          Nguồn: <b>{{ llmMeta.provider }}</b> · Mô hình: {{ llmMeta.model }} · Từ mã: {{ llmMeta.tokens }} · Mẫu lặp: {{ llmMeta.patterns }}
         </div>
         <article class="llm-narrative" v-html="renderMarkdown(llmNarrative)"></article>
       </div>

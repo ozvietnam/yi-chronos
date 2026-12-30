@@ -82,7 +82,7 @@ def build_context_for_que(que_name: str) -> str:
             parts.append(f"  • {r}")
 
     if parts:
-        parts.append("\n⚠ Paradigm trạng thái, KHÔNG predict cát/hung.")
+        parts.append("\n⚠ Mô hình đọc trạng thái, không đoán định cát/hung.")
         return "\n".join(parts)
     return ""
 

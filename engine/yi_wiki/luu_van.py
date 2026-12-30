@@ -18,6 +18,7 @@ paradigm này dựa trên Tam Tài (Anh × Vũ trụ × Thời gian).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from engine.yi_wiki.cast import (
@@ -323,7 +324,9 @@ def detect_patterns(vongs: dict) -> list[dict]:
         if len(vks) >= 2:
             ten_quẻ = vongs[vks[0]]["chinh"].get("name_vi", que)
             number = vongs[vks[0]]["chinh"].get("number", 0)
-            paradigm_short = vongs[vks[0]].get("luan_giai", {}).get("tom_cot", "").split(".")[0][:120]
+            tom_cot_raw = vongs[vks[0]].get("luan_giai", {}).get("tom_cot", "")
+            tom_cot_clean = re.sub(r"[*_`]+", "", tom_cot_raw).strip()
+            paradigm_short = tom_cot_clean.split(".")[0][:120]
             severity = "high" if len(vks) >= 3 else "medium"
             labels = [vongs[vk]["paradigm_meta"]["ten"] for vk in vks]
             patterns.append({
@@ -331,9 +334,9 @@ def detect_patterns(vongs: dict) -> list[dict]:
                 "severity": severity,
                 "label": f"🔁 Quẻ #{number} {ten_quẻ} ({que}) xuất hiện ở {len(vks)} vòng",
                 "detail": (
-                    f"Quẻ này dominant tại các vòng: {', '.join(labels)}. "
-                    f"Paradigm cốt: {paradigm_short}. "
-                    f"→ Đáng quan tâm. Vũ trụ đang nhấn mạnh paradigm này nhiều lớp."
+                    f"Quẻ này lặp nổi bật tại các vòng: {', '.join(labels)}. "
+                    f"Ý cốt lõi: {paradigm_short}. "
+                    f"→ Đáng lưu tâm vì cùng một hình tượng quẻ xuất hiện qua nhiều lớp."
                 ),
                 "vong_keys": vks,
             })
@@ -355,7 +358,7 @@ def detect_patterns(vongs: dict) -> list[dict]:
                 "severity": "high",
                 "label": f"⛰ Bát quái {upper} ({hanh}) chiếm {len(vks)}/7 vòng",
                 "detail": (
-                    f"Hành {hanh} ({upper}) đang dominant ở thượng quái nhiều vòng. "
+                    f"Hành {hanh} ({upper}) chiếm ưu thế ở thượng quái qua nhiều vòng. "
                     f"→ Năng lượng {hanh} mạnh trong khoảng thời gian này."
                 ),
                 "vong_keys": vks,
