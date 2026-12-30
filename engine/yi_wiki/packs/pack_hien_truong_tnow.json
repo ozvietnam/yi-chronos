@@ -916,8 +916,8 @@
         "DOI_NGAU_BIEN_PHAP"
       ],
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "summary_vi": "Phân biệt rõ ba góc cổ tịch đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json: Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術), Tâm Tướng Thiên (心者貌之根) và Băng Giám (一身精神，具乎兩目). Khóa cứng thứ bậc Hình < Khí < Thần < Tâm theo nguyên tắc đa thanh (kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng), cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
-      "source_note_vi": "Chỉ dùng câu trích và URL tư liệu công cộng đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json / strata12_seeds.py (Tâm Tướng Thiên — zh.wikisource.org, trích yếu Tuân Tử — Phi Tướng Thiên và Băng Giám). Không dùng hai URL trần trả 404 (麻衣神相, 神相全編), không lưu ảnh mặt hay dữ liệu sinh trắc cá nhân.",
+      "summary_vi": "Phân biệt rõ ba góc cổ tịch đã kiểm chứng từ nguồn tư liệu công cộng: Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術), Tâm Tướng Thiên (心者貌之根) và Băng Giám (一身精神，具乎兩目). Khóa cứng thứ bậc Hình < Khí < Thần < Tâm theo nguyên tắc đa thanh (kinh nghiệm quan sát của cổ nhân có xác suất đúng/gần đúng), cấm kỳ thị ngoại hình bẩm sinh và cấm lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "Chỉ dùng câu trích và URL tư liệu công cộng đã kiểm chứng trong kho tư liệu cổ tịch gốc (Tâm Tướng Thiên — zh.wikisource.org, trích yếu Tuân Tử — Phi Tướng Thiên và Băng Giám). Không dùng hai URL trần trả 404 (麻衣神相, 神相全編), không lưu ảnh mặt hay dữ liệu sinh trắc cá nhân.",
       "author_context": {
         "era_vi": "Tiên Tần → Bắc Tống → Thanh (đối chiếu phản biện giữa ba tầng tư tưởng)",
         "authors_vi": "Tuân Tử (Phi Tướng Thiên) · tương truyền Trần Đoàn (Tâm Tướng Thiên) · Tăng Quốc Phiên (Băng Giám)",
@@ -994,7 +994,7 @@
           "claim_id": "clm-w05-nt-rev1",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi có phương pháp rèn luyện nhất quán (co_phuong_phap_ren_luyen=true) và thần sắc điềm tĩnh, hành động thực đảo ngược mọi ấn tượng bề ngoài; cấm lưu dữ liệu sinh trắc cá nhân.",
+          "statement_vi": "Khi có phương pháp rèn luyện nhất quán và thần sắc điềm tĩnh, hành động thực đảo ngược mọi ấn tượng bề ngoài; cấm lưu dữ liệu sinh trắc cá nhân.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -7328,7 +7328,7 @@
       "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "source_note_vi": "Đối chiếu Tâm Tướng Thiên và trích yếu Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Giọng nguyên tắc đa thanh; cấm lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "Đối chiếu Tâm Tướng Thiên và trích yếu Tuân Tử — Phi Tướng Thiên (形不勝心，心不勝術) đã kiểm chứng từ nguồn tư liệu công cộng. Giọng nguyên tắc đa thanh; cấm lưu dữ liệu sinh trắc cá nhân.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "TA_KHAC",
       "khi_vector": "CHUYEN_HOA",
@@ -7377,7 +7377,7 @@
       "cts_urn": "urn:yi:wikisource:tam-tuong-thien:opening",
       "primary_source_url": "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
       "source_quote_zh": "心者貌之根，审心而善恶自见；行者心之发，观行而祸福可知。",
-      "source_note_vi": "Phối chiếu Tâm Tướng Thiên và trích yếu Băng Giám (一身精神，具乎兩目) đã kiểm chứng trong diamond_tnow_nhan_tuong_hoc.json. Không dùng URL trần 404 (麻衣神相/神相全編); cấm lưu dữ liệu sinh trắc cá nhân.",
+      "source_note_vi": "Phối chiếu Tâm Tướng Thiên và trích yếu Băng Giám (一身精神，具乎兩目) đã kiểm chứng từ nguồn tư liệu công cộng. Không dùng URL trần 404 (麻衣神相/神相全編); cấm lưu dữ liệu sinh trắc cá nhân.",
       "root_principle_id": "AXIOM_ISOMORPHISM",
       "root_relation": "SINH_TA",
       "khi_vector": "HOI_TU",
