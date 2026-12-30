@@ -75,7 +75,37 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
 
 
 def test_hai_bo_sach_phuc_dung_day_du():
-    for folder in ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "nhan-tuong-tay-phuong-cheiro-galton"):
+    import re as _re
+
+    skip_keys = {
+        "source_license_spdx", "primary_source_url", "cts_urn", "source_urn",
+        "slug", "card_id", "claim_id", "from_claim_id", "to_claim_id",
+        "monograph_slug", "pack_id", "school", "kind", "epistemic_tier",
+        "khi_vector", "relation", "operator", "rhetoric_operators", "schema_type",
+        "field", "op", "status", "id", "claim_type", "book_id", "schema",
+    }
+    bad_re = _re.compile(r"t_now|t_0|Iron Rule|Zero-Storage|\bPII\b|ADR-|PUBLIC-DOMAIN|CITATION-ONLY|TIER_|card-nt-")
+    snake_re = _re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
+
+    def _walk(obj, key=None, path="$"):
+        if key in skip_keys:
+            return
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                _walk(v, k, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, x in enumerate(obj):
+                _walk(x, key, f"{path}[{i}]")
+        elif isinstance(obj, str):
+            assert not bad_re.search(obj), f"{path} còn lọt mã cấm: {obj[:80]!r}"
+            assert not snake_re.search(obj), f"{path} còn lọt snake_case: {obj[:80]!r}"
+
+    for folder in (
+        "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
+        "nhan-tuong-tay-phuong-cheiro-galton",
+        "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+        "nhan-tuong-ma-y-toan-bien-thai-thanh",
+    ):
         bdir = BOOKS_ROOT / folder
         manifest = json.loads((bdir / "manifest.json").read_text(encoding="utf-8"))
         idx = json.loads((bdir / "index_12_tang.json").read_text(encoding="utf-8"))
@@ -85,6 +115,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
         assert len(manifest["sources_http_200"]) >= 2
         assert len(idx["monographs"]) >= 2
         assert "Hình < Khí < Thần < Tâm" in md
+        _walk(idx, path=folder)
 
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
