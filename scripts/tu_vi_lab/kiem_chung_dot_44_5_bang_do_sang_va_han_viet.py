@@ -8,7 +8,7 @@
    đối chiếu 5 bảng tại cả `Dần` lẫn `Dậu`).
 3. Đối chiếu `109` chữ trong `data/tu_dien_co_nguon/han_viet.json` (`am_tung_chu`)
    với `engine/yi_wiki/packs/pack_tu_dien_luc_thu_hu_tu.json` (`101/109 = 92,66%`,
-   bóc rõ `3` lỗi gióng dịch nghĩa/lệch token vs `5` dị âm/chính tả).
+   bóc rõ `3` lỗi gióng dịch nghĩa/lệch từ vs `5` dị âm/chính tả).
 
 Chỉ đọc dữ liệu có sẵn trong kho, tái lập 100%.
 """
@@ -28,6 +28,8 @@ POLARITY = {
     "binh": "binh", "nhàn": "binh",
     "ham": "toi", "bat_dac": "toi",
 }
+# Quy ước phụ để đo độ nhạy so với `engine/tu_vi/mieu_vuong_ham.py` (`_nhom()` xếp `lợi` vào `giua`/`binh`).
+POLARITY_LOI_BINH = {**POLARITY, "loi": "binh"}
 
 
 def _flat_hinh(tbl: dict) -> dict[tuple[str, str], str]:
@@ -91,6 +93,7 @@ def build_report() -> dict:
     all_5_present = 0
     unanimous_exact = 0
     unanimous_pol = 0
+    unanimous_pol_loi_binh = 0
     for k in sorted(tables["TB"]):
         vals = [tables[n][k] for n in names if k in tables[n]]
         if len(vals) == 5:
@@ -99,14 +102,39 @@ def build_report() -> dict:
                 unanimous_exact += 1
             if len({POLARITY.get(v) for v in vals}) == 1:
                 unanimous_pol += 1
+            if len({POLARITY_LOI_BINH.get(v) for v in vals}) == 1:
+                unanimous_pol_loi_binh += 1
+
+    # Đo độ nhạy cực tính nếu xếp `lợi` -> `binh` (như `_nhom()` của `mieu_vuong_ham.py`)
+    pairwise_loi_binh = {}
+    for row in pairwise:
+        a, b = row["a"], row["b"]
+        ov = [k for k in tables[a] if k in tables[b]]
+        eq_lb = sum(1 for k in ov if POLARITY_LOI_BINH.get(tables[a][k]) == POLARITY_LOI_BINH.get(tables[b][k]))
+        if eq_lb != row["polarity_same"]:
+            pairwise_loi_binh[f"{a}__{b}"] = {
+                "polarity_same": eq_lb,
+                "overlap": len(ov),
+                "polarity_pct": round(100.0 * eq_lb / len(ov), 2),
+            }
 
     thai_am_check = {
         br: {n: tables[n].get(("Thái Âm", br)) for n in names}
         for br in ("Dần", "Dậu", "Tuất", "Hợi")
     }
     thai_am_lg_quote = lg["o"]["Thái Âm"]["dan"]
+    q2_lech_hinh_thai_am_dan = [
+        x for x in (q2.get("loi_quyen_2", {}).get("lech_hinh") or [])
+        if x.get("sao") == "Thái Âm" and x.get("chi") == "dan"
+    ]
+    lgct_missing_by_star = {}
+    for star in sorted(chinh):
+        present = sum(1 for br in CHI_ASC.values() if (star, br) in tables["LGCT"])
+        if present < 12:
+            lgct_missing_by_star[star] = 12 - present
 
     # Đối chiếu han_viet.json với từ điển Lục Thư
+    # Lưu ý: giản thể `阁` có 2 chữ phồn thể (`閣->các`, `閤->cáp`); `setdefault` chọn mục xuất hiện trước (`các`).
     hv = json.loads((ROOT / "data/tu_dien_co_nguon/han_viet.json").read_text(encoding="utf-8"))
     pack = json.loads((ROOT / "engine/yi_wiki/packs/pack_tu_dien_luc_thu_hu_tu.json").read_text(encoding="utf-8"))
     by_ch: dict[str, str] = {}
@@ -126,7 +154,13 @@ def build_report() -> dict:
         if am_hv.lower().strip() == am_lt.lower().strip():
             hv_eq += 1
         else:
-            hv_diffs.append({"char": ch, "han_viet_stat": am_hv, "luc_thu": am_lt, "so_cap": info.get("so_cap")})
+            hv_diffs.append({
+                "char": ch,
+                "han_viet_stat": am_hv,
+                "luc_thu": am_lt,
+                "so_cap": info.get("so_cap"),
+                "phieu": info.get("phieu"),
+            })
 
     return {
         "batch": "dot_44_5_bang_do_sang_va_han_viet",
@@ -135,14 +169,25 @@ def build_report() -> dict:
         "all_5_present_cells": all_5_present,
         "unanimous_exact_cells": unanimous_exact,
         "unanimous_polarity_cells": unanimous_pol,
+        "polarity_loi_binh_sensitivity": {
+            "unanimous_polarity_cells": unanimous_pol_loi_binh,
+            "changed_pairs": pairwise_loi_binh,
+        },
+        "lgct_missing_by_star": lgct_missing_by_star,
         "thai_am_dan_dau_tuat_hoi": thai_am_check,
         "thai_am_lgct_quote_dan": thai_am_lg_quote,
+        "tt_q2_lech_hinh_thai_am_dan": q2_lech_hinh_thai_am_dan,
         "han_viet_vs_luc_thu": {
             "total_chars_in_han_viet": len(hv["am_tung_chu"]),
             "matched_in_luc_thu": hv_eq,
             "overlap": hv_eq + len(hv_diffs),
             "agreement_pct": round(100.0 * hv_eq / (hv_eq + len(hv_diffs)), 2),
             "missing_in_luc_thu": hv_missing,
+            "han_viet_cap_summary": {
+                "total_cap": len(hv["cap"]),
+                "tu_kiem": hv["tu_kiem"],
+                "so_tu_chac": hv["so_tu_chac"],
+            },
             "diffs": hv_diffs,
         },
     }

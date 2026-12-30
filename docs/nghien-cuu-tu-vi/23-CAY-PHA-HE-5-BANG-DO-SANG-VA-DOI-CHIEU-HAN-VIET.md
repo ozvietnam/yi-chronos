@@ -1,6 +1,6 @@
 # 23. Cây Phả Hệ 5 Bảng Độ Sáng & Đối Chiếu `han_viet.json` ↔ Tự Điển Lục Thư
 
-Nghiên cứu **Đợt 44** của **Viện Tử Vi Thực Chứng & Tự Điển (`yi-tu-vi`)** mở rộng ma trận đối chiếu độ sáng `14` chính tinh từ `3` sách lên đủ **`5` bảng độc lập** (`10` cặp so sánh chéo) và kiểm định độc lập độ chuẩn xác của bảng âm `han_viet.json` (máy rút bằng thống kê đồng xuất hiện từ sách song ngữ) so với tự điển Lục Thư (`pack_tu_dien_luc_thu_hu_tu.json`). Mọi số liệu dưới đây tái lập hoàn toàn bằng `scripts/tu_vi_lab/kiem_chung_dot_44_5_bang_do_sang_va_han_viet.py` và lưu tại `docs/nghien-cuu-tu-vi/so-lieu-dot-44-5-bang-do-sang-va-han-viet.json`.
+Nghiên cứu **Đợt 44** của **Viện Tử Vi Thực Chứng & Tự Điển (`yi-tu-vi`)** mở rộng ma trận đối chiếu độ sáng `14` chính tinh lên **`5` bảng trích từ `4` đầu sách** (`10` cặp so sánh chéo — lưu ý `TT_Q2` và `TT_Q3` là hai quyển cùng bộ *Toàn Thư*, `TB` và `LGCT` cùng dòng *Tân Biên*) và kiểm định độc lập **`109` chữ đơn** trong `han_viet.json` (`am_tung_chu`, tách biệt với `386` cặp cụm `cap`) so với tự điển Lục Thư (`pack_tu_dien_luc_thu_hu_tu.json`). Mọi số liệu dưới đây tái lập hoàn toàn bằng `scripts/tu_vi_lab/kiem_chung_dot_44_5_bang_do_sang_va_han_viet.py` và lưu tại `docs/nghien-cuu-tu-vi/so-lieu-dot-44-5-bang-do-sang-va-han-viet.json`.
 
 > Lưu ý phương pháp: Đây là nghiên cứu **văn bản học và kiểm định thống kê** trên dữ liệu cổ tịch và sách hiện đại nhằm tách bạch **nguồn truyền bản nhất quán** khỏi **dị bản hoặc lỗi chế bản**. Khi chưa chứng minh được truyền bản nào phản ánh quy luật thực nghiệm cao hơn, cả hai dòng truyền bản đều được trích dẫn tôn trọng tác giả.
 
@@ -10,13 +10,13 @@ Nghiên cứu **Đợt 44** của **Viện Tử Vi Thực Chứng & Tự Điển
 
 | Ký hiệu | Nguồn | Số ô có nhãn / `168` | Ghi chú lọc |
 | --- | --- | ---: | --- |
-| `TT_Q2` | *Tử Vi Đẩu Số Toàn Thư* Quyển 2 (`data/tu_vi/do_sang_toan_thu_zh.json`) | `161` | Loại `6` ô không ghi và `1` ô in hai lần (`Phá Quân@Mùi`) nhất quán với Đợt 29 và Đợt 36 |
+| `TT_Q2` | *Tử Vi Đẩu Số Toàn Thư* Quyển 2 (`data/tu_vi/do_sang_toan_thu_zh.json`) | `161` | Hình khắc thô: loại `6` ô không ghi và `1` ô in hai lần (`Phá Quân@Mùi`), **không bù** `7` ô từ `loi_quyen_2.bu` (khác Đợt 29 gọi `nhom_sang()` có bù) |
 | `TT_Q3` | *Tử Vi Đẩu Số Toàn Thư* Quyển 3 (`data/tu_dien_co_nguon/do_sang_toan_thu_zh_quyen3.json`) | `130` | Bản văn theo từng sao/cung Quyển 3 |
 | `TB` | *Tử Vi Đẩu Số Tân Biên* (`data/tu_vi/do_sang_tan_bien.json`) | `168` | Đủ `14 × 12` ô |
 | `TC` | Trung Châu phái (`data/tu_vi/do_sang_trung_chau.json`) | `168` | Đủ `14 × 12` ô (gồm mức `nhàn`, xếp cùng nhóm cực tính trung tính `bình`) |
-| `LGCT` | *Luận giải các chính tinh* (`data/tu_dien_co_nguon/do_sang_luan_giai_chinh_tinh.json`) | `147` | Thang `5` mức (không có `lợi` và `bất đắc`) |
+| `LGCT` | *Luận giải các chính tinh* (`data/tu_dien_co_nguon/do_sang_luan_giai_chinh_tinh.json`) | `147` | Thang `5` mức (không có `lợi` và `bất đắc`); **khuyết `21` ô**: `9/12` cung `Thái Âm` và `12/12` cung `Vũ Khúc` |
 
-Quy ước cực tính (`polarity`): `sáng` = `{miếu, vượng, đắc, lợi}`, `bình` = `{bình, nhàn}`, `tối` = `{hãm, bất đắc}`.
+Quy ước cực tính (`polarity`): `sáng` = `{miếu, vượng, đắc, lợi}` (theo thang điểm `lợi = +1`), `bình` = `{bình, nhàn}`, `tối` = `{hãm, bất đắc}`. *(Lưu ý khác biệt với `engine/tu_vi/mieu_vuong_ham.py`: hàm `_nhom()` xếp `lợi` vào `giữa`; phép kiểm độ nhạy tương ứng được ghi ngay bên dưới.)*
 
 ---
 
@@ -41,8 +41,9 @@ Quy ước cực tính (`polarity`): `sáng` = `{miếu, vượng, đắc, lợi
    - **Cụm *Toàn Thư* – *Trung Châu*:** `TT_Q2`, `TT_Q3`, `TC` khớp tuyệt đối với nhau **`63,35% – 85,37%`** (cực tính **`78,88% – 95,93%`**). Trong đó `TT_Q3` gần `TC` (`79,23%`) hơn hẳn `TT_Q2` gần `TC` (`63,35%`), phù hợp với nhận định ở Đợt 36 rằng khi Q2 và Q3 bất đồng thì bản *Trung Châu* thường nghiêng về Q3.
    - **Cụm *Tân Biên* Việt Nam:** `TB` và `LGCT` gần như đồng nhất tuyệt đối (**`146 / 147 = 99,32%`**).
    - **Khoảng cách liên cụm:** Mọi cặp xuyên cụm chỉ khớp tuyệt đối **`30,71% – 46,92%`** (cực tính **`66,67% – 82,31%`**).
-2. **Mức đồng thuận toàn bộ `5` bảng:**
-   - Trên **`109`** ô có đủ nhãn ở cả `5` bảng, chỉ **`32` ô** đồng thuận tuyệt đối nhãn (`miếu / vượng / ...`), còn **`80` ô** đồng thuận cực tính (`sáng / bình / tối`). Hệ quả thực tiễn cho người tra cứu là nên luôn ghi rõ **tên sách nguồn** đi kèm nhãn độ sáng thay vì coi một bảng duy nhất là chuẩn tuyệt đối.
+2. **Mức đồng thuận toàn bộ `5` bảng & độ nhạy cực tính:**
+   - Trên **`109`** ô có đủ nhãn ở cả `5` bảng, chỉ **`32` ô** đồng thuận tuyệt đối nhãn (`miếu / vượng / ...`), còn **`80` ô** đồng thuận cực tính theo quy ước `lợi → sáng`.
+   - **Kiểm độ nhạy theo `_nhom()` của `mieu_vuong_ham.py` (`lợi → bình`):** số ô đồng thuận cực tính trên `5` bảng giảm từ `80` xuống **`74`**, `7/10` cặp có thay đổi (chẳng hạn `TT_Q2↔TT_Q3`: `116/123 = 94,31%`, `TT_Q2↔TB`: `105/161 = 65,22%`, `TT_Q2↔TC`: `122/161 = 75,78%`, `TT_Q2↔LGCT`: `88/140 = 62,86%`, `TT_Q3↔TB`: `103/130 = 79,23%`, `TT_Q3↔TC`: `111/130 = 85,38%`, `TT_Q3↔LGCT`: `90/116 = 77,59%`). Kết luận tách thành `2` cụm truyền bản không đổi. Hệ quả thực tiễn là nên luôn ghi rõ **tên sách nguồn** đi kèm nhãn độ sáng.
 
 ---
 
@@ -57,7 +58,10 @@ Quy ước cực tính (`polarity`): `sáng` = `{miếu, vượng, đắc, lợi
 
 Nguyên văn dòng trích trong `do_sang_luan_giai_chinh_tinh.json` tại `Thái Âm / dan` (trang tệp `20`): `"Miếu địa: Dần, Tuất, Hợi"`.
 
-- So sánh với bộ ba `Miếu địa` của *Tân Biên* (`Dậu, Tuất, Hợi`) và việc `LGCT` lại bỏ khuyết đúng cung **`Dậu`**, ta thấy **giả thuyết có cơ sở cao nhất là lỗi chế bản/đánh máy một chữ tiếng Việt (`Dậu` → `Dần`)** trong bản in PDF *Luận giải các chính tinh* trang `20` (về thiên văn học biểu tượng, Thái Âm cũng sáng nhất quanh trục `Dậu–Tuất–Hợi`, không phải `Dần`). Cần giữ nhãn gốc kèm chú thích cảnh báo cho tới khi đối chiếu ảnh chụp trang `20` của sách in gốc.
+- **Hai chứng cứ bắt buộc giữ cạnh nhau (tránh suy diễn một chiều):**
+  1. `LGCT` **không chỉ khuyết mỗi `Dậu`**: cả tệp `LGCT` khuyết **`21` ô**, gồm **`9/12` cung của `Thái Âm`** (`Tý, Sửu, Mão, Thìn, Tỵ, Ngọ, Mùi, Thân, Dậu` — do dòng `"Vượng địa: Thân, Tý"` trang tệp `20` không bắt được đề mục sao) và **`12/12` cung của `Vũ Khúc`** (lỗi tách dòng trang tệp `59`). Vì vậy việc thiếu `Dậu` ở `Thái Âm` không phải bằng chứng độc lập duy nhất.
+  2. **Phản chứng nội tại trong `TT_Q2`:** dù hình khắc `TT_Q2` ghi `Thái Âm@Dần = hãm`, mục `loi_quyen_2.lech_hinh` của chính `do_sang_toan_thu_zh.json` lại ghi nhận **`Thái Âm@Dần = "miếu"` ở trang in `98`**.
+- **Nhận định thận trọng:** Đặt cạnh bộ ba `Miếu địa` của *Tân Biên* (`Dậu, Tuất, Hợi`), khả năng chế bản/đánh máy nhầm một chữ tiếng Việt (`Dậu` → `Dần`) trong bản in *Luận giải các chính tinh* trang `20` vẫn rất đáng kiểm tra (lưu ý `TT_Q2`/`TC` đặt đỉnh của `Thái Âm` quanh `Tý–Sửu–Hợi`, còn `TB` đặt `Dậu` ở `miếu` trong khi `TT_Q2`/`TT_Q3`/`TC` xếp `Dậu = vượng`). Cần đối chiếu ảnh chụp gốc cả trang `20` *Luận giải các chính tinh* lẫn trang in `98` *Toàn Thư* Quyển 2 trước khi chỉnh nhãn.
 
 ---
 
@@ -79,6 +83,7 @@ Nguyên văn dòng trích trong `do_sang_luan_giai_chinh_tinh.json` tại `Thái
 | `宿` | `tú` | `túc` | `2` (`24`) | **Đa âm hợp lệ:** `tinh tú` (*tú*) vs `túc` (trọ lại) |
 | `辰` | `thần` | `thìn` | `2` (`24`) | **Đa âm hợp lệ:** `tinh thần / nhật nguyệt tinh thần` (*thần*) vs Địa Chi `Thìn` |
 
-### Hệ quả kỹ thuật
+### Hệ quả kỹ thuật (giới hạn chặt phạm vi kết luận)
 
-- Phép đối chiếu độc lập xác nhận thuật toán rút thống kê `han_viet.json` đạt độ sạch nền rất cao (`92,66%` khớp từng chữ, thực chất **`106 / 109 = 97,25%`** chấp nhận được nếu tính cả `5` đa âm/biến thể chính tả hợp lệ), đồng thời chỉ đích danh **`3` mục nhiễu thống kê** (`为`, `之`, `性`) để **không dùng mù `han_viet.json` thay cho tự điển Lục Thư** trong các bộ nạp tra cứu chính thức.
+- **Chỉ trên tập `109` chữ đơn `am_tung_chu`** (đã lọc qua bỏ phiếu): khớp tuyệt đối từng chữ với tự điển Lục Thư đạt **`101 / 109 = 92,66%`** (`0` chữ thiếu; `5` chữ dị âm/chính tả nêu trên là phân loại hậu kiểm thủ công, phần lớn do Lục Thư chỉ lưu `1` âm đại diện mỗi chữ như `đài`, `túc`, `thìn`; chỉ `3` chữ `为`, `之`, `性` là lỗi gióng thống kê rõ rệt).
+- **Không suy rộng sang toàn bộ `386` cặp cụm `han_viet.json["cap"]`:** thống kê nội tại của chính `han_viet.json` ghi nhận `tu_kiem = {am_khop: 259, it_doi_chung: 68, am_lech: 59}` (`so_tu_chac: 128`, còn **`15,28%` `am_lech`** — ví dụ `港台` bị gióng nhầm thành `"Hương Cảng"`, còn `之性 → "Tính chất"` lại tự chấm `am_khop`). Do đó **không dùng mù `han_viet.json` thay cho tự điển Lục Thư** trong các bộ nạp tra cứu chính thức.

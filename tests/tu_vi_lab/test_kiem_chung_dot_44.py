@@ -33,6 +33,10 @@ def test_dot44_key_findings_and_doc_sync() -> None:
     assert data["all_5_present_cells"] == 109
     assert data["unanimous_exact_cells"] == 32
     assert data["unanimous_polarity_cells"] == 80
+    assert data["polarity_loi_binh_sensitivity"]["unanimous_polarity_cells"] == 74
+    assert len(data["polarity_loi_binh_sensitivity"]["changed_pairs"]) == 7
+    assert data["lgct_missing_by_star"] == {"Thái Âm": 9, "Vũ Khúc": 12}
+    assert data["tt_q2_lech_hinh_thai_am_dan"] == [{"sao": "Thái Âm", "chi": "dan", "loi": "miếu", "trang_in": 98}]
 
     pairs = {(r["a"], r["b"]): r for r in data["pairwise_10"]}
     assert pairs[("TB", "LGCT")]["exact_same"] == 146
@@ -52,9 +56,22 @@ def test_dot44_key_findings_and_doc_sync() -> None:
     assert hv["total_chars_in_han_viet"] == 109
     assert hv["matched_in_luc_thu"] == 101
     assert hv["missing_in_luc_thu"] == []
-    diff_chars = {d["char"] for d in hv["diffs"]}
-    assert diff_chars == {"为", "之", "性", "凤", "台", "喜", "宿", "辰"}
+    assert hv["han_viet_cap_summary"] == {
+        "total_cap": 386,
+        "tu_kiem": {"am_khop": 259, "it_doi_chung": 68, "am_lech": 59},
+        "so_tu_chac": 128,
+    }
+    phieu_map = {d["char"]: d["phieu"] for d in hv["diffs"]}
+    assert phieu_map == {
+        "为": {"là": 64}, "之": {"tính": 14}, "性": {"chất": 14},
+        "凤": {"phượng": 20}, "台": {"thai": 22}, "喜": {"hỉ": 36},
+        "宿": {"tú": 24}, "辰": {"thần": 24},
+    }
 
     doc = DOC_PATH.read_text(encoding="utf-8")
-    for token in ("146", "99,32%", "105", "85,37%", "103", "79,23%", "101 / 109", "92,66%", "Miếu địa: Dần, Tuất, Hợi"):
+    for token in (
+        "146", "99,32%", "105", "85,37%", "103", "79,23%", "101 / 109", "92,66%",
+        "Miếu địa: Dần, Tuất, Hợi", "trang in `98`", "386", "15,28%", "74",
+        "9/12", "12/12", "`4` đầu sách",
+    ):
         assert token in doc, f"Missing {token!r} in monograph 23"
