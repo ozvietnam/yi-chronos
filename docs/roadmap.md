@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-30 · **Chủ đạo:** `decisions/0050` (Bảng Đích 4 Cột) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` đã bỏ chạy trùng `push`/`PR` (`#251`).
+**Cập nhật:** 2026-12-30 · **Chủ đạo:** Bảng Đích Sứ Mệnh 4 Cột (chốt nội bộ 30/12/2026) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` đã bỏ chạy trùng `push`/`PR` (`#251`).
 
-## 🎯 Bảng Đích Sứ Mệnh 4 Cột (`decisions/0050`)
+## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
 | Cột đích | Trạng thái hiện tại (2026-12-30) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
 | **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **10 bộ/cuốn 6/6** trong `PUBLISHING-LEDGER.md` + 3 sách PD kệ Nhân Tướng (`#268`) | Đưa nốt các cuốn PD dưới bảng lên 6/6 PDF & Thư viện web (`#272` Balliett 16tr A5, *Đạo Tạng*) | `docs/PUBLISHING-LEDGER.md`, `data/restored_books/` |
 | **2. Wiki Kim Cương & Tự điển** | **229/229** chuyên khảo · **266/266** thẻ (`#265`) · **1.509** chữ đơn Lục Thư (`#263`) | Phủ sạch `snake_case` còn lại ở `discourse_claims`, mở rộng kiểm chứng `SPRT` (`#258`) | `#240`, `#244`, `#253`, `#263`, `#265`, `#266` |
 | **3. Live `kinhdich.online`** | **Trang Hội Tụ ĐÃ BẬT (`=1`)** (`#225`, `Ca 300 V2 GATE_PASSED`) · Đã gộp trọn Đón Tết & **Ca 301** (`#233–#269`) | Kéo GHCR `52770323749` (`4fed0bf5`) lên VPS, kiểm `HTTP 200` + trình duyệt thật | `/health=200`, `/trang-hoi-tu=422`, `/ung-nghiem=401` |
-| **4. Kiểm định & Hạ tầng GPU `0đ`** | **`Ca 300 V2`: ĐẠT** · **`Ca 301`: đã vá** `#248–#253` · `translate_all_books_gpu.py` hỗ trợ `OLLAMA_HOST` (`#251`) | Nghiệm thu **`Ca 301 V2`** về `0 P0/P1` với `oz-kiem-dinh`; đăng ký `yi-pd-19-dich-16g` | `decisions/0050`, `#249`, `#250`, `#251`, `#253` |
+| **4. Kiểm định & Hạ tầng GPU `0đ`** | **`Ca 300 V2`: ĐẠT** · **`Ca 301`: đã vá** `#248–#253` · `translate_all_books_gpu.py` hỗ trợ `OLLAMA_HOST` (`#251`) | Nghiệm thu **`Ca 301 V2`** về `0 P0/P1`; đăng ký lô dịch PD 16GB | kiểm định độc lập, `#249`, `#250`, `#251`, `#253` |
 
 ## 📚 Ma trận `PUBLIC-DOMAIN` đi hết `6/6` PDF (nhóm chính)
 
@@ -26,9 +26,9 @@
 - [x] **Chiến dịch Đón Tết 2027 & `Ca 301` (`#233–#269`):** menu 2 cột desktop (`#249`), dọn tím AI + tương phản AA cả 3 cảnh (`#241`, `#243`, `#248`, `#250`, `#251`), mobile `>= 120px` (`#249`, `#251`), Hạc Thần `60/60` (`#247`, `#260`), Xông Đất `3.600` (`#254`), `N=120` Lưu Niên (`#256`), Jaccard Thần Số (`#257`), `SPRT` (`#258`), `Mutual Info` (`#259`), Lục Thư `1.509` (`#263`), `base_rate 229/229` (`#265`), gỡ `snake_case` `#246` (`#253`, `#266`), kệ Nhân Tướng 3 sách PD (`#268`).
 - [x] **Hạ tầng Tàu Gộp (`#251`):** `ci.yml` bỏ chạy trùng `push`/`PR` + `concurrency: cancel-in-progress: true`, `AGENTS.md` Mode A, `translate_all_books_gpu.py` gọi thẳng `OLLAMA_HOST`.
 
-## 🟢 0 mục chờ CEO (`decisions/0049` — đã đóng băng vĩnh viễn)
+## 🟢 0 mục chờ CEO (đã đóng băng toàn bộ ngày 30/12/2026)
 
 ## ⏭️ Việc tiếp theo
-1. Đợi `deploy.yml` (`52770323749` / `52770893801`) dựng xong → pull lên `kinhdich.online` → kiểm trình duyệt thật (`1440×900` & `390×844`, 3 cảnh đọc) → gửi `oz-kiem-dinh` chạy **`Ca 301 V2`**.
-2. Gộp `#271` (`api_route_inventory.txt`), `#272` (*Balliett* PDF), `#273` (`Peer Critique 0050`), `#267`/`#270` (sau khi gỡ conflict), rồi 1 PR nguyên tử cập nhật `tests/gate_files.txt` + `EXPECTED_FILES`.
-3. Đồng bộ mã mới sang trạm GPU `.131` và đăng ký lô dịch `yi-pd-19-dich-16g` (`OLLAMA_HOST`).
+1. Đợi lượt dựng GHCR mới hoàn tất → pull lên `kinhdich.online` → kiểm trình duyệt thật (`1440×900` & `390×844`, 3 cảnh đọc) → tái kiểm **`Ca 301 V2`**.
+2. Gộp `#271` (`api_route_inventory.txt`), `#272` (*Balliett* PDF), `#273` (`Peer Critique`), `#267`/`#270` (sau khi gỡ conflict), rồi 1 PR nguyên tử cập nhật `tests/gate_files.txt` + `EXPECTED_FILES`.
+3. Đồng bộ mã mới sang trạm GPU nội bộ và đăng ký lô dịch sách `PUBLIC-DOMAIN` (`OLLAMA_HOST`).

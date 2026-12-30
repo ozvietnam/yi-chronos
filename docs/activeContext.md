@@ -12,6 +12,6 @@
 - **Nội dung cổ học:** `229/229` chuyên khảo, `266/266` thẻ (`#265`), `1.509` chữ đơn Lục Thư (`#263`), kệ Nhân Tướng 3 sách PD (`#268`).
 
 ## Đang chạy & bước tiếp theo
-1. **`deploy.yml` `52770323749` (`4fed0bf5`)** đang chạy cổng kiểm → ngay khi push GHCR xong thì backup nóng DB + tag rollback + kéo lên `kinhdich.online` → kiểm trình duyệt thật + gọi `oz-kiem-dinh` chạy **`Ca 301 V2`**.
-2. **PR đang chờ CI xanh (`#271` cập nhật `api_route_inventory.txt`, `#272` *Balliett* PDF, `#273` `Peer Critique 0050`):** gộp ngay khi Webapp/CI xanh (bỏ qua Vercel Hobby `build-rate-limit`).
-3. **Đồng bộ trạm `.131`:** kéo `origin/main` mới và đăng ký lại `yi-pd-19-dich-16g` (`OLLAMA_HOST`).
+1. **Lượt dựng GHCR trên `main`** đang chạy cổng kiểm → ngay khi push GHCR xong thì backup nóng DB + tag rollback + kéo lên `kinhdich.online` → kiểm trình duyệt thật + tái kiểm **`Ca 301 V2`**.
+2. **PR đang chờ CI xanh (`#271` cập nhật `api_route_inventory.txt`, `#272` *Balliett* PDF, `#273` `Peer Critique`):** gộp ngay khi Webapp/CI xanh (bỏ qua Vercel Hobby `build-rate-limit`).
+3. **Đồng bộ trạm GPU nội bộ:** kéo `origin/main` mới và đăng ký lô dịch sách `PUBLIC-DOMAIN` (`OLLAMA_HOST`).
