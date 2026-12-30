@@ -18,11 +18,15 @@
 | 30 | `#431` | `c7d367a8c` | **Live `390×844` ĐẠT** — biểu đồ **Galton (1892) Bảng I** (`5.000` ngón, `30/30` ô gốc). |
 | 31 | `#438` | `a47679a3f` | **Live `390×844` ĐẠT** — `CheiroPalmGuide` (7 dáng tay đồng bộ `hand_type` + phản biện Galton). |
 | 32 | `#447` | `bbd10a867` | **Live** — nghiệm thu Đợt 27–31, đóng Ca 301 V7 (`144/144 UI`), kèm Thanh–Âm vào bản sao chép. |
-| 33 | `#458` | `31c38b543` | Đã gộp (chờ Docker kéo) — tách `nhanTuongShare.js` kèm liên kết `https://kinhdich.online`, gọn tab Tay Phải/Trái 1 dòng. |
+| 33 | `#458` | `31c38b543` | **Live** (`NhanTuongPanel-DNhzMLkU.js`) — tách `nhanTuongShare.js` kèm liên kết `https://kinhdich.online`, gọn tab Tay Phải/Trái 1 dòng. |
+| 34 | `#466` | `0f1d69599` | Đã gộp (chờ lượt triển khai kế) — thêm khoảng trắng `"Vuông vức (Square)"` / `"Triết lý (Philosophic)"` trong `CheiroPalmGuide.vue`. |
+| 35 | `#479` | `4d423630e` | Đã gộp (chờ lượt triển khai kế) — ngăn tra cứu nhanh 19 chuyên khảo cổ tịch tải lười từ `/api/nhan-tuong/sach-12-tang`. |
+| 36 | `#490` | `84d77d9ff` | Đã gộp — dọn sạch `(FACS trung tính)`, giải thích `FACS`, dịch trích dẫn Galton & `Núi / Móc / Xoáy`, siết `new URL(s)`, thêm test HTTP 500. |
 
 ## 2. Xác nhận thực chứng toàn phần
 - **Ca 301 V7 (`@ b6b3e875`):** **ĐẠT ĐÓNG 100%** (`144/144 UI`, `24/24` Desktop & Mobile, `clipboardLen: 1375`, `issues: []`).
-- **Kiểm tra trực quan điện thoại `390×844` (chỉ đọc, 0 ảnh thật, 0 đăng nhập):**
-  - Cả 3 giao diện *Sơn mài hắc kim*, *Tống bản giấy dó*, *Đài quan tượng đêm*: **ĐẠT**, 0 tràn ngang, 0 tím AI, 0 rò mã máy (`t_now`, `Iron Rule`, `Zero-Storage`, `card-nt-`, `PII`).
+- **Kiểm tra trực quan desktop `1280×800` & điện thoại `390×844` (chỉ đọc, 0 ảnh thật, 0 đăng nhập):**
+  - Xác nhận lại trên `kinhdich.online` (`1280×800` tải mới tinh): phần đáy (`Lộ trình tự rèn 7 ngày` + khung `Nguyên tắc đọc tướng, cam kết bảo mật & nguồn sách đối chiếu` đã mở) **0** `t_now`, **0** `Iron Rule`, **0** `Zero-Storage`, **0** `card-nt-`, **0** `PII`, **0** `RAM`, **0** `DB`, **0** tràn ngang.
+  - Cả 3 giao diện *Sơn mài hắc kim*, *Tống bản giấy dó*, *Đài quan tượng đêm*: **ĐẠT**, 0 tràn ngang, 0 tím AI, 0 rò mã máy.
   - Bốn ấn phẩm PDF song ngữ A5 (`168` trang, `4.274.918 B`): **HTTP 200**, `fitz_jargon=0`.
-- **Vi chỉnh cuối (`Đợt 34`):** thêm khoảng trắng `"Vuông vức (Square)"` / `"Triết lý (Philosophic)"` trong `CheiroPalmGuide.vue` (phát hiện từ ảnh chụp live `390×844`).
+- **Hoàn thiện tiếp (`Đợt 37–39`):** thêm bài tập thở 3 bước `4–4–6` dưỡng Thanh Âm + mở API `?scope=all` đủ `36` chuyên khảo (`Băng Giám 11`, `Ma Y · Thái Thanh 7`, `Tâm Tướng · Tuân Tử 16`, `Cheiro · Galton 2`).
