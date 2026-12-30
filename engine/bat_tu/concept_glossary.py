@@ -50,12 +50,12 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Ấn Tỷ",
         chu_han="印比",
         nghia_co_ban=(
-            "Nhóm 4 thần PHÙ TRỢ Day Master: Ấn (mẹ — sinh ra Tôi) + "
-            "Tỷ (anh em — đồng hành Tôi). Khi Day Master nhược, cần Ấn Tỷ để phù thân."
+            "Nhóm 4 thần PHÙ TRỢ Nhật chủ: Ấn (mẹ — sinh ra Tôi) + "
+            "Tỷ (anh em — đồng hành Tôi). Khi Nhật chủ nhược, cần Ấn Tỷ để phù thân."
         ),
         han_viet_explained=(
-            "**Ấn (印)** = ấn tín, dấu của mẹ trao — hành sinh Day Master. "
-            "**Tỷ (比)** = ngang vai, anh em đồng môn — cùng hành Day Master."
+            "**Ấn (印)** = ấn tín, dấu của mẹ trao — hành sinh Nhật chủ. "
+            "**Tỷ (比)** = ngang vai, anh em đồng môn — cùng hành Nhật chủ."
         ),
         trich_sach=[
             {
@@ -72,7 +72,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Chính Ấn",
         chu_han="正印",
         nghia_co_ban=(
-            "Thần sinh Day Master, khác cực âm-dương với DM. "
+            "Thần sinh Nhật chủ, khác cực âm-dương với Nhật chủ. "
             "Tượng MẸ ĐẺ — nuôi dưỡng chính thống, học vấn, danh dự."
         ),
         han_viet_explained="Chính = đúng cách, hợp lễ. Ấn = ấn tín mẹ trao.",
@@ -93,7 +93,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Thiên Ấn (Kiêu Thần)",
         chu_han="偏印 / 枭神",
         nghia_co_ban=(
-            "Thần sinh Day Master, cùng cực âm-dương với DM (lệch). "
+            "Thần sinh Nhật chủ, cùng cực âm-dương với Nhật chủ (lệch). "
             "Tượng MẸ KẾ / MẸ NUÔI. Khi gặp Thực Thần → cướp ăn → gọi Kiêu Thần."
         ),
         han_viet_explained=(
@@ -117,7 +117,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tỷ Kiên",
         chu_han="比肩",
         nghia_co_ban=(
-            "Thần đồng hành Day Master, cùng cực âm-dương. "
+            "Thần đồng hành Nhật chủ, cùng cực âm-dương. "
             "Tượng ANH EM / ĐỒNG ĐẠO CÙNG TẦN SỐ — trợ thân khi nhược."
         ),
         han_viet_explained="**Tỷ Kiên (比肩)** = sánh vai, ngang vai cùng đường.",
@@ -138,7 +138,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Kiếp Tài",
         chu_han="劫财",
         nghia_co_ban=(
-            "Thần đồng hành Day Master nhưng KHÁC CỰC âm-dương. "
+            "Thần đồng hành Nhật chủ nhưng KHÁC CỰC âm-dương. "
             "Tượng đồng đạo CÓ thể đoạt tiền của mình — trợ thân nhưng cẩn thận."
         ),
         han_viet_explained="**Kiếp (劫)** = cướp. **Tài (财)** = tiền của. Đồng đạo nhưng có thể cướp Tài.",
@@ -161,8 +161,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Quan Sát",
         chu_han="官杀",
         nghia_co_ban=(
-            "Nhóm thần KHẮC Day Master: Chính Quan (cấp trên hợp lễ) + "
-            "Thất Sát (kẻ cường, áp lực mạnh). Day Master nhược thì kỵ, vượng thì cần."
+            "Nhóm thần KHẮC Nhật chủ: Chính Quan (cấp trên hợp lễ) + "
+            "Thất Sát (kẻ cường, áp lực mạnh). Nhật chủ nhược thì kỵ, vượng thì cần."
         ),
         han_viet_explained="**Quan (官)** = chức danh. **Sát (杀)** = giết, áp đảo.",
         trich_sach=[
@@ -183,8 +183,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tài",
         chu_han="财",
         nghia_co_ban=(
-            "Nhóm thần Day Master KHẮC: Chính Tài (vợ chính, tiền chính đáng) + "
-            "Thiên Tài (vợ lẽ, tiền lệch). Cần Day Master mạnh để gánh Tài."
+            "Nhóm thần Nhật chủ KHẮC: Chính Tài (vợ chính, tiền chính đáng) + "
+            "Thiên Tài (vợ lẽ, tiền lệch). Cần Nhật chủ mạnh để gánh Tài."
         ),
         han_viet_explained="**Tài (财)** = tiền của — Tôi khắc Thổ/Mộc/... được tài.",
         trich_sach=[
@@ -205,7 +205,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Thực Thương",
         chu_han="食伤",
         nghia_co_ban=(
-            "Nhóm thần Day Master SINH RA: Thực Thần (con cái dịu) + "
+            "Nhóm thần Nhật chủ SINH RA: Thực Thần (con cái dịu) + "
             "Thương Quan (sáng tạo, phát tiết mạnh). Tiết khí ra ngoài."
         ),
         han_viet_explained=(
@@ -229,7 +229,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Hư Phù",
         chu_han="虚浮",
         nghia_co_ban=(
-            "Day Master 'có vẻ' mạnh trên Thiên Can nhưng KHÔNG có gốc trong Địa Chi. "
+            "Nhật chủ 'có vẻ' mạnh trên Thiên Can nhưng KHÔNG có gốc trong Địa Chi. "
             "Khí rỗng, gặp khắc dễ vỡ. Trái với THÔNG CĂN."
         ),
         han_viet_explained="**Hư (虚)** = rỗng. **Phù (浮)** = nổi, không có rễ.",
@@ -250,7 +250,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Thông Căn",
         chu_han="通根",
         nghia_co_ban=(
-            "Day Master có GỐC trong Địa Chi — qua Lộc, Trường Sinh, Kho Mộ, "
+            "Nhật chủ có GỐC trong Địa Chi — qua Lộc, Trường Sinh, Kho Mộ, "
             "hoặc chi cùng hành. Khí THẬT, có nền tảng."
         ),
         han_viet_explained="**Thông (通)** = xuyên. **Căn (根)** = rễ — Can xuyên xuống Chi tìm rễ.",
@@ -310,7 +310,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Dụng Thần",
         chu_han="用神",
         nghia_co_ban=(
-            "Thần CHÍNH cần dùng để cân bằng lá số. Day Master vượng → tiết, "
+            "Thần CHÍNH cần dùng để cân bằng lá số. Nhật chủ vượng → tiết, "
             "nhược → phù. Tìm đúng Dụng Thần là cốt lõi Tử Bình."
         ),
         han_viet_explained="**Dụng (用)** = dùng. **Thần (神)** = năng lượng — thần để dùng.",
@@ -340,7 +340,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Phù Ức",
         chu_han="扶抑",
         nghia_co_ban=(
-            "Paradigm cốt Tử Bình: nhược thì PHÙ (nâng), vượng thì ỨC (chế). "
+            "Nguyên lý cốt lõi Tử Bình: nhược thì PHÙ (nâng), vượng thì ỨC (chế). "
             "Cân bằng là mục tiêu."
         ),
         han_viet_explained="**Phù (扶)** = nâng. **Ức (抑)** = chế.",
@@ -361,7 +361,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="phù_thân",
         ten_han_viet="Phù Thân",
         chu_han="扶身",
-        nghia_co_ban="Nâng đỡ Day Master khi nhược. Dùng Ấn Tỷ.",
+        nghia_co_ban="Nâng đỡ Nhật chủ khi nhược. Dùng Ấn Tỷ.",
         related_concepts=["phù_ức", "ấn_tỷ"],
     ),
 
@@ -370,7 +370,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tiết Khí",
         chu_han="泄气",
         nghia_co_ban=(
-            "Khi Day Master vượng quá → cần xả khí qua Thực Thương "
+            "Khi Nhật chủ vượng quá → cần xả khí qua Thực Thương "
             "(con cháu sinh ra) hoặc Tài (Tôi khắc)."
         ),
         han_viet_explained="**Tiết (泄)** = xả. **Khí (气)** = năng lượng.",
@@ -384,7 +384,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Vượng Suy",
         chu_han="旺衰",
         nghia_co_ban=(
-            "Đánh giá Day Master mạnh hay yếu — gốc của mọi luận giải Tử Bình. "
+            "Đánh giá Nhật chủ mạnh hay yếu — gốc của mọi luận giải Tử Bình. "
             "Vượng = mạnh, Suy = yếu."
         ),
         han_viet_explained="**Vượng (旺)** = thịnh. **Suy (衰)** = giảm.",
@@ -421,7 +421,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Đắc Lệnh",
         chu_han="得令",
         nghia_co_ban=(
-            "Day Master sinh đúng vào tháng cùng hành — được THÁNG SINH ủng hộ. "
+            "Nhật chủ sinh đúng vào tháng cùng hành — được THÁNG SINH ủng hộ. "
             "Vd Giáp Mộc sinh tháng Dần/Mão = đắc lệnh."
         ),
         han_viet_explained="**Đắc (得)** = được. **Lệnh (令)** = mệnh lệnh của tháng.",
@@ -432,7 +432,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         key="nguyệt_lệnh",
         ten_han_viet="Nguyệt Lệnh",
         chu_han="月令",
-        nghia_co_ban="Mệnh lệnh của tháng sinh — chi tháng quyết định khí thế Day Master.",
+        nghia_co_ban="Mệnh lệnh của tháng sinh — chi tháng quyết định khí thế Nhật chủ.",
         han_viet_explained="**Nguyệt (月)** = tháng. **Lệnh (令)** = mệnh lệnh.",
         related_concepts=["đắc_lệnh", "vượng_suy"],
     ),
@@ -454,8 +454,8 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Nhật Chủ",
         chu_han="日主",
         nghia_co_ban=(
-            "Thiên Can của ngày sinh = CHÍNH ANH/BẢN THÂN trong lá số. "
-            "Day Master tiếng Anh."
+            "Thiên Can của ngày sinh = CHÍNH ANH/BẢN THÂN trong lá số "
+            "(chỉ số trung tâm để xét mọi quan hệ ngũ hành xung quanh)."
         ),
         han_viet_explained="**Nhật (日)** = ngày. **Chủ (主)** = chủ.",
         related_concepts=["day_master", "tứ_trụ"],
@@ -469,7 +469,7 @@ GLOSSARY: dict[str, ConceptDef] = {
             "Khí gốc trời ban — bẩm sinh không đổi. Trong Hà Lạc = quẻ Tiên Thiên + Niên Mệnh."
         ),
         related_concepts=["niên_mệnh", "đắc_thể"],
-        iron_rule_link="Iron Rule #6 (Tử Vi đồng dạng)",
+        iron_rule_link="Nguyên lý đọc đồng dạng (đối chiếu Tử Vi)",
     ),
 
     # ═══ Thâm Nhuần TTT Chương 17-18-19 (2026-06-02 — added after Phù-Ức) ═══
@@ -479,13 +479,13 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tứ Lệnh (Năm-Tháng-Ngày-Giờ)",
         chu_han="四令",
         nghia_co_ban=(
-            "Day Master KHÔNG chỉ nắm lệnh tháng. Trích Thiên Tủy: 'Không nắm lệnh tháng, "
+            "Nhật chủ KHÔNG chỉ nắm lệnh tháng. Trích Thiên Tủy: 'Không nắm lệnh tháng, "
             "cũng có thể nắm lệnh năm, lệnh ngày, lệnh giờ mà sinh vượng được.' "
             "Đánh giá Vượng-Suy phải xét cả 4 trụ, không chỉ chi tháng."
         ),
         han_viet_explained=(
             "**Tứ (四)** = bốn. **Lệnh (令)** = mệnh lệnh. Bốn vị trí năm-tháng-ngày-giờ "
-            "đều có thể là 'lệnh' của Day Master."
+            "đều có thể là 'lệnh' của Nhật chủ."
         ),
         trich_sach=[
             {
@@ -553,10 +553,10 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Vượng Suy Điên Đảo (20 lý lẽ)",
         chu_han="旺衰颠倒",
         nghia_co_ban=(
-            "Paradigm CỐT: cực vượng/cực suy KHÔNG cùng quy tắc với vượng/suy thường. "
+            "Nguyên lý cốt lõi: cực vượng/cực suy KHÔNG cùng quy tắc với vượng/suy thường. "
             "20 lý lẽ: Mộc thái vượng tựa Kim → cần Hỏa rèn; Mộc cực vượng tựa Hỏa → "
             "cần Thủy khắc; Mộc thái suy tựa Thủy → cần Kim sinh; v.v. "
-            "Đảo ngược logic — vì cực đoan thì chuyển hóa thành hành đối nghịch."
+            "Đảo ngược quy ước thường — vì cực đoan thì chuyển hóa thành hành đối nghịch."
         ),
         han_viet_explained=(
             "**Điên (颠)** = lộn. **Đảo (倒)** = ngược. Lý lẽ Ngũ Hành ngược lại bình thường."
@@ -575,7 +575,7 @@ GLOSSARY: dict[str, ConceptDef] = {
             },
         ],
         related_concepts=["vượng_suy", "tòng_cách", "trung_hòa"],
-        iron_rule_link="Engine `vuong_suy_dao_nghich.py` đã wire 20 patterns",
+        iron_rule_link="Đã tổng hợp 20 mẫu vượng suy đảo nghịch",
     ),
 
     "tòng_cách": ConceptDef(
@@ -583,14 +583,14 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tòng Cách",
         chu_han="从格",
         nghia_co_ban=(
-            "Khi Day Master quá yếu KHÔNG thể phù lên → đành 'tòng theo' khí dominant. "
+            "Khi Nhật chủ quá yếu KHÔNG thể phù lên → đành 'tòng theo' khí trội áp đảo. "
             "4 loại chính: Tòng Tài, Tòng Sát, Tòng Vượng, Tòng Cường. "
-            "Paradigm đảo: không hỗ trợ DM nữa mà thuận theo cường thần."
+            "Nguyên tắc đảo: không hỗ trợ Nhật chủ nữa mà thuận theo cường thần."
         ),
         han_viet_explained="**Tòng (从)** = theo, thuận. **Cách (格)** = cách cục.",
         trich_sach=[
             {
-                "sach": "Trích Thiên Tủy bình chú (case 103)",
+                "sach": "Trích Thiên Tủy bình chú (ví dụ 103)",
                 "dong": 2343,
                 "noi_dung": (
                     "Nhật chủ quá nhược, sát vượng nên tòng sát. "
@@ -606,13 +606,13 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tòng Tài",
         chu_han="从财",
         nghia_co_ban=(
-            "Day Master vô căn + Tài cực vượng (lộ trên Can) → tòng theo Tài. "
+            "Nhật chủ vô căn + Tài cực vượng (lộ trên Can) → tòng theo Tài. "
             "Dụng thần: Thực Thương + Tài. Vận tốt: Tài + Thực Thương. "
             "Vận xấu: Tỷ Kiếp + Ấn (vì phá Tài)."
         ),
         trich_sach=[
             {
-                "sach": "Trích Thiên Tủy bình chú (case 116)",
+                "sach": "Trích Thiên Tủy bình chú (ví dụ 116)",
                 "dong": 2474,
                 "noi_dung": (
                     "Nhật chủ quá nhược, trong mệnh cục thực tài quan đã vượng. "
@@ -629,12 +629,12 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tòng Sát",
         chu_han="从杀",
         nghia_co_ban=(
-            "Day Master cô yếu vô căn + Quan Sát cực vượng → tòng theo Sát. "
+            "Nhật chủ cô yếu vô căn + Quan Sát cực vượng → tòng theo Sát. "
             "Dụng thần: Tài + Quan Sát. Kỵ: Ấn (vì Ấn cứu thân chống Sát = phản đồ)."
         ),
         trich_sach=[
             {
-                "sach": "Trích Thiên Tủy bình chú (case 108)",
+                "sach": "Trích Thiên Tủy bình chú (ví dụ 108)",
                 "dong": 2406,
                 "noi_dung": (
                     "Chỉ có thủy vượng, trên lại lộ sát, nhật chủ cô yếu vô căn. "
@@ -650,12 +650,12 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Tòng Vượng",
         chu_han="从旺",
         nghia_co_ban=(
-            "Day Master + Tỷ Kiếp đều vượng, không có Tài Quan chế → tòng theo khí vượng. "
+            "Nhật chủ + Tỷ Kiếp đều vượng, không có Tài Quan chế → tòng theo khí vượng. "
             "Dụng thần: Tỷ Kiếp + Thực Thương. Kỵ: Tài Quan (vì chống cường thần)."
         ),
         trich_sach=[
             {
-                "sach": "Trích Thiên Tủy bình chú (case 117)",
+                "sach": "Trích Thiên Tủy bình chú (ví dụ 117)",
                 "dong": 2479,
                 "noi_dung": (
                     "Cách tòng vượng, do trong mệnh cục kiếp vượng, ấn suy lại có thực thương. "
@@ -676,7 +676,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Trích Thiên Tủy bình chú (case 106)",
+                "sach": "Trích Thiên Tủy bình chú (ví dụ 106)",
                 "dong": 2380,
                 "noi_dung": (
                     "Trụ này Ấn Kiếp đều vượng, thành cách tòng cường. "
@@ -717,7 +717,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ten_han_viet="Bệnh-Thuốc",
         chu_han="病药",
         nghia_co_ban=(
-            "Paradigm CỐT: 'Hữu bệnh phương vi quý, vô thương bát thị kỳ' — "
+            "Nguyên lý cốt lõi: 'Hữu bệnh phương vi quý, vô thương bát thị kỳ' — "
             "có bệnh có thuốc chữa mới là quý; không bệnh không thuốc thì hoạ phúc khó đoán. "
             "Lá số có khuyết nhưng có thần CHẾ được → vẫn cát."
         ),
@@ -789,7 +789,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         chu_han="德能胜数",
         nghia_co_ban=(
             "Đức + hành động của con người CÓ THỂ thắng được số mệnh. "
-            "Paradigm cốt — số chỉ là XÁC SUẤT, không phải định mệnh."
+            "Nguyên lý cốt lõi — số chỉ là XÁC SUẤT, không phải định mệnh."
         ),
         trich_sach=[
             {
@@ -800,7 +800,7 @@ GLOSSARY: dict[str, ConceptDef] = {
                 ),
             },
         ],
-        iron_rule_link="Iron Rule #4 + #6 (cận đại confirm)",
+        iron_rule_link="Nguyên lý đọc đồng dạng và xác suất (đối chiếu cận đại)",
         related_concepts=["đồng_dạng_học"],
     ),
 }
