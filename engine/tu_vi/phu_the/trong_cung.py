@@ -378,8 +378,8 @@ def luat_trong_cung(la_so: dict) -> dict[str, Any]:
         },
         "tu_tham_bias": bias_result,
         "iron_rule": (
-            "Paradigm Bắc Phái Trung Châu (Vương Đình Chi) — đọc ĐỒNG DẠNG, "
-            "KHÔNG predict tuyệt đối. 6 quy luật v2 tổng hợp từ section 5.3 + 3.x."
+            "Cách đọc Bắc Phái Trung Châu (Vương Đình Chi) là đọc ĐỒNG DẠNG, "
+            "KHÔNG dự đoán tuyệt đối. Sáu quy luật tổng hợp từ mục 5.3 và 3.x trong sách."
         ),
         "school": "bac_phai_trung_chau",
         "thay_to_su": seed.get("_meta", {}).get("thay_to_su", []),
