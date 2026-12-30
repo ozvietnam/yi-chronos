@@ -66,6 +66,7 @@ def test_w10_pd_tinh_hoc_and_tam_menh_q3_6() -> None:
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
         assert "?" not in md_text, bid
         assert '"' not in md_text, bid
+        assert "\u2026" not in md_text, bid
         assert "..." not in md_text, bid
         assert ".." not in md_text, bid
 

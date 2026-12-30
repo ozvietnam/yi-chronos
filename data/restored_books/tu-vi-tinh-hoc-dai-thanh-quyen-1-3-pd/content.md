@@ -63,7 +63,7 @@ Vạn Dân Anh luận rõ cơ chế vì sao 10 Thiên Can lần lượt hóa **1
 1. **Bảy Chính Tinh Đắc Độ Vượng Tối Thượng** *(Quả Lão / Tân Đãi Chế)*:
 * Mặt Trời ở **Bạch Dương (Tuất) độ 19**; Mặt Trăng ở **Kim Ngưu (Dậu) độ 3**; Thổ Tinh ở **Thiên Xứng (Thìn) độ 21**; Hỏa Tinh ở **Ma Kết (Sửu) độ 4 và 7**; Thủy Tinh ở **Song Nữ (Tỵ) độ 3 và 5**; Kim Tinh ở **Song Ngư (Hợi) độ 7 và 13**; Mộc Tinh ở **Cự Giải (Mùi) độ sơ nhập Quỷ** — hễ thấy sao đóng đúng điểm vượng này chẳng thể xem là người tầm thường!
 2. **Mặt Trái Của Sức Mạnh — Ngũ Nộ Cung Kinh Điển** *(Khẩu quyết Cẩn Trọng)*:
-* *Hỏa thiêu Ngưu giác* **(Hỏa phạm Kim Ngưu)** · *Thủy phiêu Dương* **(Thủy tràn Bạch Dương)** · *Thổ mai Song Nữ* **(Thổ lấp Song Nữ)** · *Mộc đả Bảo Bình* **(Mộc gặp Bảo Bình tơi tả)** · *Kim kỵ Nhân Mã* **(Kim vào Nhân Mã bôn ba)**: dù Mộc Tinh hay Kim Tinh vốn mang danh **cát tinh**, hễ rơi vào **cung Nộ** lại thành hung; trái lại Nguyệt Bột đóng cung Thiên Xứng giữ **Thiên Hỷ** hay dụng thần lại hóa quyền quý!
+* *Hỏa thiêu Ngưu giác* **(Hỏa phạm Kim Ngưu)** · *Thủy phiêu Dương* **(Thủy tràn Bạch Dương)** · *Thổ mai Song Nữ* **(Thổ lấp Song Nữ)** · *Mộc đả Bảo Bình* **(Mộc gặp Bảo Bình tơi tả)** · *Kim kỵ Nhân Mã* **(Kim vào Nhân Mã bôn ba)**: dù Mộc Tinh hay Kim Tinh vốn mang danh **cát tinh**, hễ rơi vào **cung Nộ** lại thành hung; trái lại Nguyệt Bột đóng cung Thiên Xứng *(Hỷ cung của Bột)* hoặc khi Mệnh ở Thiên Xứng có Nguyệt Bột thủ cung Quan Lộc ở Cự Giải lại hóa làm quan quý!
 
 ---
 
