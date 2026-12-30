@@ -5,7 +5,7 @@ import json
 import re
 
 from engine.bat_tu.cast import cast_bat_tu
-from engine.cross_paradigm.narrate import _build_system_prompt
+from engine.cross_paradigm.narrate import _build_system_prompt, _hard_guard_note
 from engine.dong_y.health_monthly_view import (
     build_monthly_health_view,
     render_monthly_view_markdown,
@@ -40,3 +40,16 @@ def test_health_monthly_view_and_weekly_planner_have_no_personal_symptoms() -> N
 def test_cross_paradigm_narrate_prompt_clean() -> None:
     prompt = _build_system_prompt({"gender": "nam", "tuoi": 32}, {})
     _assert_clean(prompt, "cross_paradigm.narrate._build_system_prompt")
+    guard = _hard_guard_note(["test"])
+    assert "VI PHẠM PARADIGM" not in guard
+    assert "VI PHẠM NGUYÊN TẮC" in guard
+    assert "của em" not in guard
+    assert "của bạn vận hành" in guard
+
+
+def test_phu_uc_route_no_show_off() -> None:
+    from engine.bat_tu import phu_uc_route
+    for name in dir(phu_uc_route):
+        val = getattr(phu_uc_route, name)
+        if name.startswith("PATH_") and isinstance(val, dict):
+            _assert_clean(json.dumps(val, ensure_ascii=False), f"phu_uc_route.{name}")
