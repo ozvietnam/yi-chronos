@@ -158,7 +158,7 @@ const cdkNhapCotPersonalized = computed(() => {
       isMenh,
       category: nc?.category || "?",
       hyCung: nc?.hy_cung || [],
-      verdictSummary: nc?.verdict_summary || "Chưa có verdict trong Nhập Cốt.",
+      verdictSummary: nc?.verdict_summary || "Chưa có lời tổng đoán trong Nhập Cốt.",
       verdictQuote: nc?.verdict_quote_hv || "",
       warning: nc?.warning || "",
       sourceRef: nc?.source_ref || "",
@@ -1146,7 +1146,7 @@ function cdkPriceLabel(kind) {
       <div class="cdk-noitam">
         <div class="cdk-noitam-head">
           <div class="cdk-noitam-intro">
-            <b>🪞 Luận Nội Tâm — Sage Chiếu Đởm Kinh</b>
+            <b>🪞 Luận Nội Tâm — Chiếu Đởm Kinh</b>
             <span>Giọng trầm-sâu, soi cốt cách tâm hồn &amp; chỗ khắc khoải. KHÔNG tiên tri — đọc đồng dạng (Bắc phái, 18 Phi Tinh).</span>
           </div>
           <button class="cdk-noitam-btn" :disabled="noiTamLoading" @click="loadNoiTam">
@@ -1271,7 +1271,7 @@ function cdkPriceLabel(kind) {
                     :class="{'is-hy': st.meaning.isHy}"
                     text-anchor="middle">{{ st.star }}<title>{{ st.star }} ({{ st.meaning.lookupName }}) — {{ st.meaning.isHy ? '✓ HỶ CUNG (đắc địa)' : '✗ thất vị' }}
 Nhóm: {{ st.meaning.category }}
-Verdict: {{ st.meaning.summary }}</title></text>
+Tổng đoán: {{ st.meaning.summary }}</title></text>
               <title>{{ node.branch }} — {{ BRANCH_INFO[node.branch]?.conGiap }} · {{ BRANCH_INFO[node.branch]?.gio }}{{ node.isMenh ? ' · MỆNH CDK' : node.isTamHopWithMenh ? ' · tam hợp với Mệnh' : node.isXungChieu ? ' · xung chiếu Mệnh' : '' }}</title>
             </g>
 
@@ -1398,7 +1398,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
             <!-- Deep interpretation by DeepSeek V4 Pro — trả bằng XU -->
             <section class="cdk-drawer-deep">
               <header class="cdk-deep-head">
-                <h5>🌟 Luận giải SÂU bởi DeepSeek V4 Pro</h5>
+                <h5>🌟 Luận giải chuyên sâu</h5>
                 <span class="cdk-vip-badge is-price">
                   {{ cdkPriceLabel('toan_bo') }} · 12 cung
                 </span>
@@ -1407,7 +1407,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
               <!-- Per-cung loading (legacy single cung force-regen) -->
               <div v-if="getDeepInterpSlot(selectedBranchInfo.branch).loading" class="cdk-deep-loading">
                 <span class="cdk-spinner"></span>
-                Đang nhờ DeepSeek phân tích cung {{ selectedBranchInfo.branch }}...
+                Đang phân tích cung {{ selectedBranchInfo.branch }}…
               </div>
               <p v-else-if="getDeepInterpSlot(selectedBranchInfo.branch).error" class="cdk-deep-error">
                 ⚠ {{ getDeepInterpSlot(selectedBranchInfo.branch).error }}
@@ -1459,7 +1459,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
                         @click="loadDeepInterpAll(false)">
                   <span v-if="cdkBulkLoading">
                     <span class="cdk-spinner"></span>
-                    Đang luận 12 cung song song bằng DeepSeek V4 Pro... (~3-5 phút)
+                    Đang luận 12 cung song song… (~3–5 phút)
                   </span>
                   <span v-else>
                     🚀 Luận TOÀN BỘ 12 cung CDK ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự lưu wiki)
@@ -1470,8 +1470,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
                 </p>
                 <p v-if="cdkBulkSummary" class="cdk-bulk-summary">
                   ✅ Vừa luận {{ cdkBulkSummary.fresh_calls }} cung mới
-                  + {{ cdkBulkSummary.cached_count }} từ cache.
-                  Tokens: {{ cdkBulkSummary.tokens?.prompt }} prompt + {{ cdkBulkSummary.tokens?.completion }} completion.
+                  + {{ cdkBulkSummary.cached_count }} bản đã lưu.
                 </p>
               </div>
             </section>
@@ -1592,8 +1591,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
         <!-- Nút luận khi chưa có bản lưu -->
         <div v-else class="cdk-dh-cta">
           <p class="cdk-bulk-explain">
-            💡 Engine đã có 8 vòng đại hạn raw (cung + tuổi).
-            Bấm bên dưới để DeepSeek V4 Pro luận sâu từng vòng — tổng quan + cơ hội + thử thách + lời khuyên.
+            💡 Đã tính sẵn 8 vòng đại hạn gốc (cung + tuổi).
+            Bấm bên dưới để hệ thống luận sâu từng vòng — tổng quan, cơ hội, thử thách và lời khuyên.
             Đã luận rồi → xem lại <b>miễn phí</b>.
           </p>
           <button type="button"
@@ -1687,8 +1686,8 @@ Verdict: {{ st.meaning.summary }}</title></text>
         <!-- Nút luận khi chưa có bản lưu -->
         <div v-if="!cdkLuuNien" class="cdk-dh-cta">
           <p class="cdk-bulk-explain">
-            💡 Engine đã tính sẵn can-chi + lưu Thái Tuế cho 10 năm.
-            Bấm bên dưới để DeepSeek V4 Pro luận sâu từng năm cụ thể.
+            💡 Đã tính sẵn can-chi và lưu Thái Tuế cho 10 năm.
+            Bấm bên dưới để hệ thống luận sâu từng năm cụ thể.
             Đã luận rồi → xem lại <b>miễn phí</b>.
           </p>
           <button type="button"
@@ -1803,11 +1802,11 @@ Verdict: {{ st.meaning.summary }}</title></text>
 
     <!-- 6 cách cục — PERSONALIZED cho lá số -->
     <section v-if="cachCucEval || cachCuc" class="cdk-section">
-      <h3>📐 6 Cách cục Chiếu Đởm Kinh — so khớp lá số của Anh</h3>
+      <h3>📐 6 Cách cục Chiếu Đởm Kinh — đối chiếu lá số</h3>
       <p class="cdk-intro" v-if="cachCucEval">
-        💡 Engine đã kiểm tra <b>6 mẫu cách cục</b> trong Q4 với lá số Anh.
-        <b v-if="cachCucEval.matched_count > 0" style="color: var(--read-han);">Trúng {{ cachCucEval.matched_count }} cách.</b>
-        <span v-else>Không cách nào khớp — lá số Anh không rơi vào các pattern đặc thù này.</span>
+        💡 Hệ thống đã kiểm tra <b>6 mẫu cách cục</b> trong Quyển 4 trên lá số.
+        <b v-if="cachCucEval.matched_count > 0" style="color: var(--read-han);">Khớp {{ cachCucEval.matched_count }} cách.</b>
+        <span v-else>Không cách nào khớp — lá số không rơi vào các mẫu đặc thù này.</span>
       </p>
 
       <!-- Matched -->
@@ -1867,10 +1866,10 @@ Verdict: {{ st.meaning.summary }}</title></text>
 
     <!-- Nhập Cốt Tiên Kinh — PERSONALIZED cho lá số -->
     <section v-if="cdkNhapCotPersonalized" class="cdk-section">
-      <h3>📚 Nhập Cốt Tiên Kinh — 18 sao của lá số Anh</h3>
+      <h3>📚 Nhập Cốt Tiên Kinh — 18 sao của lá số</h3>
       <p class="cdk-intro">
-        💡 <b>Phép tổng đoán 4-chữ</b> cho từng sao. Engine đã match 18 Phi Tinh của lá số Anh
-        với verdict Q4 p0297:
+        💡 <b>Phép tổng đoán 4 chữ</b> cho từng sao. Hệ thống đã đối chiếu 18 Phi Tinh của lá số
+        với lời tổng đoán Quyển 4:
         <b style="color: var(--read-jade-soft);">{{ cdkNhapCotPersonalized.hyCount }}/18 đắc hỷ cung</b>
         ·
         <b style="color: var(--read-red);">{{ cdkNhapCotPersonalized.thatViCount }}/18 thất vị</b>
@@ -1878,7 +1877,7 @@ Verdict: {{ st.meaning.summary }}</title></text>
         <b style="color: var(--read-han);">3 sao tại Mệnh {{ cdkNhapCotPersonalized.menhBranch }}</b>
       </p>
       <details>
-        <summary>📖 Lời mở quyển (verbatim Q4 p0297 r005-r007)</summary>
+        <summary>📖 Lời mở quyển (nguyên văn Quyển 4)</summary>
         <em>« {{ nhapCot.intro_hv }} »</em>
         <p>{{ nhapCot.intro_meaning }}</p>
         <p class="cdk-paradigm">💡 Triết lý nền: từ <abbr class="hv-tooltip" title="Một mối khí ban đầu, chưa phân chia">nhất nguyên hỗn khí</abbr> → ngũ hành → tam tài → âm dương → cát hung. Tất cả 18 sao có cát có hung, mỗi cái đúng theo lẽ riêng.</p>

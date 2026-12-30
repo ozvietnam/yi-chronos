@@ -12,7 +12,7 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
     <section v-show="hien" class="case-studies-block">
       <h4 class="section-h">
         🏛️ Lá số anh có nét giống ai trong lịch sử
-        <small class="case-paradigm-tag">Q3+Q4 — dẫn chứng phê mệnh</small>
+        <small class="case-paradigm-tag">Tham chiếu cổ tịch — Quyển 3 &amp; 4</small>
       </h4>
       <p class="case-warning">
         ⚠ Đây là <b>NÉT GIỐNG về cấu trúc sao</b>, không phải tiên tri "anh sẽ giống X".
@@ -75,8 +75,8 @@ const { ketQua: caseStudies, dangTai: caseLoading } = useTheoLaSo(() => props.la
   </template>
   <template v-else-if="caseStudies && !caseStudies.matches?.length">
     <p class="case-empty">
-      🌿 Lá số anh không khớp pattern Q3+Q4 nào (Tử Phủ Dần hoặc Tử Phá Thìn Tuất).
-      Đó là <em>điều tốt</em> — lá số anh có cá tính riêng, không bị bóng các figure lịch sử.
+      🌿 Lá số không khớp mẫu cổ tịch nào trong bộ đối chiếu (Tử Phủ Dần hoặc Tử Phá Thìn Tuất).
+      Mỗi lá số đều mang nét riêng, không cần so chiếu gò ép với nhân vật lịch sử.
     </p>
   </template>
 </template>

@@ -164,7 +164,7 @@ const compareRows = computed(() => {
     },
     {
       label: "6 Cách cục đặc thù CDK",
-      tuvi: "(545 cách cục riêng Q1 Phú Thái Vi)",
+      tuvi: "(Các cách cục riêng trong Quyển 1 Toàn Thư)",
       cdk: cdkEval.value
         ? `${cdkEval.value.matched_count}/6 trúng${cdkEval.value.matched_count > 0 ? ': ' + cdkEval.value.matched.map(c => c.name_vi).join(', ') : ''}`
         : '?',

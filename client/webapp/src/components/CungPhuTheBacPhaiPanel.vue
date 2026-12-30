@@ -215,7 +215,7 @@ function mieuHamLine(reading) {
       <p>🪐 Chưa có lá số. Vui lòng:</p>
       <ul>
         <li>👉 Mở tab <strong>"Hồ sơ"</strong> để nhập ngày-giờ sinh của Anh/Chị,</li>
-        <li>Hoặc dùng URL share: <code>?birth=YYYY-MM-DD-HH-{nam|nu}</code></li>
+        <li>Hoặc dùng liên kết chia sẻ: <code>?birth=YYYY-MM-DD-HH-{nam|nu}</code></li>
       </ul>
       <p class="hint-note">
         <em>Tính năng dùng lá số CỦA RIÊNG bạn — KHÔNG dùng lá số của người khác.</em>

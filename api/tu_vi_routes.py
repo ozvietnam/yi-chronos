@@ -42,7 +42,7 @@ def tu_vi_luu_nguyet(
 ) -> dict[str, object]:
     """NHỊP THÁNG (lưu nguyệt) đa-năm: mỗi tháng âm, Tứ Hóa tháng rọi cung chức nào.
 
-    La bàn chú-ý (Iron #4/#6/#8 — đọc đồng dạng, mệnh là động từ): cho biết cung
+    La bàn chú ý (đọc đồng dạng, mệnh là động từ): cho biết cung
     nào được cấu trúc rọi sáng từng tháng, KHÔNG phải bói kết cục.
 
     Query params (giống /api/natal-universe):
@@ -91,7 +91,7 @@ def tu_vi_vong_sao() -> dict[str, object]:
     """Vòng sao / phụ tinh (danh sách đầy đủ) cho Thư viện Tử Vi — B4.
 
     Nguồn = sao_noi_dung lớp 'def', CHỈ dòng đã DUYỆT ĐỐI KHÁNG (founder_verified=1):
-    quote có trong sách + dịch không bịa ý. Loại 14 chính tinh (đã có panel riêng).
+    nguyên văn có trong sách + dịch không bịa ý. Loại 14 chính tinh (đã có bảng riêng).
     """
     from engine.tu_vi.vong_sao import list_vong_sao
 
@@ -617,11 +617,11 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
 
 @router.get("/q4/thien-quan-archetype/{hour}/{khac}")
 def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
-    """Get 1 archetype Thiên Quán Phân Cung theo giờ + khắc (Q4 p0268-p0271)."""
+    """Lấy 1 hình mẫu Thiên Quán Phân Cung theo giờ và khắc (Quyển 4)."""
     from engine.tu_vi.thien_quan_typology import get_archetype
     a = get_archetype(hour, khac)
     if not a:
-        return {"status": "error", "message": f"No archetype for ({hour}, {khac})"}
+        return {"status": "error", "message": f"Không tìm thấy hình mẫu cho ({hour}, {khac})"}
     return {"status": "ok", "archetype": a}
 
 
@@ -636,9 +636,9 @@ def yi_tuvi_chieu_dom_phi_tinh() -> dict:
 
 @router.post("/q4/chieu-dom-kinh/cast")
 def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
-    """Cast lá số Chiếu Đởm Kinh — 18 Phi Tinh parallel với main Tử Vi engine.
+    """Lập lá số Chiếu Đởm Kinh — 18 Phi Tinh song song với Tử Vi Đẩu Số chính thống.
 
-    Per Q4 p0272-p0273 — formula an sao riêng của CDK.
+    Theo Quyển 4 — phép an sao riêng của Chiếu Đởm Kinh.
     """
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
     from core.chronos import calculate_chronos_state, gio_lap_la
@@ -836,10 +836,9 @@ def _xu_charge(user: dict, price: int, reason: str, result: dict) -> dict:
 
 @router.post("/q4/cdk/luan-cung")
 def yi_tuvi_cdk_luan_cung(req: _LuanCungRequest, request: Request) -> dict:
-    """Luận giải sâu 1 cung CDK bằng DeepSeek V4 Pro — trừ XU (10 xu/cung).
+    """Luận giải sâu 1 cung Chiếu Đởm Kinh — trừ xu (10 xu/cung).
 
-    Owner miễn phí. Đã luận cung này rồi → xem lại MIỄN PHÍ (cache), chỉ trừ khi sinh mới.
-    Auto-extract → wiki sau mỗi lần gen.
+    Chủ hệ thống miễn phí. Đã luận cung này rồi → xem lại miễn phí (đã lưu sẵn).
     """
     from engine.tu_vi.cdk_cung_analyzer import luan_cdk_cung, BRANCHES_ORDER
     from api.auth import get_current_user
@@ -865,9 +864,9 @@ def yi_tuvi_cdk_luan_cung(req: _LuanCungRequest, request: Request) -> dict:
 def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
     """Luận NỘI TÂM tổng thể bằng SAGE Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh).
 
-    Khác luận-cung (per-cung thực dụng): đây là GIỌNG sage chieu_dom — trầm-sâu-từ-bi,
-    soi cốt cách tâm hồn, chỗ khắc khoải + sức mạnh ngầm. Paradigm Iron #4/#6/#8 (đọc đồng
-    dạng, KHÔNG predict, mệnh-là-động-từ). Trừ XU (10 xu), owner miễn, có CACHE.
+    Khác luận-cung (per-cung thực dụng): đây là giọng Chiếu Đởm Kinh — trầm-sâu-từ-bi,
+    soi cốt cách tâm hồn, chỗ khắc khoải + sức mạnh ngầm (đọc đồng dạng,
+    không dự đoán định mệnh). Trừ XU (10 xu), owner miễn, có lưu tạm.
     """
     import json as _json
     from engine.ai.don_bai import bo_muc_noi_bo
@@ -1087,9 +1086,9 @@ def yi_tuvi_phe_menh_sau_tinh_trang(person_key: str, request: Request, tu_hoa_ph
 
 @router.post("/safety-check")
 def yi_tuvi_safety_check(req: _AnalyzeRequest, request: Request) -> dict:
-    """Phát hiện psychological safety patterns trong lá số (Q1 p0027-p0028, Q3 p0186).
+    """Phát hiện các dấu hiệu cần lưu ý chăm sóc bản thân trong lá số (Quyển 1 & Quyển 3).
 
-    KHÔNG predict — chỉ surface "dấu hiệu kích hoạt nhận thức" + self-care tips.
+    Không dự đoán định mệnh — chỉ gợi mở dấu hiệu nhắc tự quan tâm và chăm sóc bản thân.
     """
     from engine.tu_vi.psychological_safety import detect_safety_patterns
     from engine.tu_vi.analyzer import TuViAnalyzer
@@ -1121,15 +1120,15 @@ def yi_tuvi_chart_strength(req: _AnalyzeRequest, request: Request) -> dict:
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
     result = chart_strength(analyzer.la_so)
-    return {"status": "ok", "source": "Q2 p0102 + p0103-p0125", **result}
+    return {"status": "ok", "source": "Toàn Thư quyển 2", **result}
 
 
 @router.post("/dau-quan")
 def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     """Tính Đẩu Quân (斗君) per lưu niên + 12 tháng lưu nguyệt.
 
-    Đẩu Quân là sao THEO TIME — đi qua các cung mỗi tháng/năm, quyết định
-    cát/hung của giai đoạn đó (Q2 p0088 công thức, Q3 p0157 diễn giải).
+    Đẩu Quân là sao theo thời gian — đi qua các cung mỗi tháng/năm, tham chiếu
+    xu hướng của giai đoạn đó (Quyển 2 & Quyển 3).
 
     Returns Đẩu Quân năm + 12 tháng + diễn giải per palace.
     """
@@ -1189,7 +1188,7 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
             "palace": palace_at_branch.get(dq_year["dau_quan_branch_index"], "?"),
         },
         "dau_quan_months": dq_months,
-        "paradigm_note": "Đẩu Quân (Q3 p0157) — đi qua cung X, gặp cát/hung tinh tại đó quyết định cát hung của tháng/năm. KHÔNG đọc cứng — chỉ là 1 layer trong nhiều layer (Đại Vận + Lưu Niên + Tiểu Hạn + Đẩu Quân).",
+        "paradigm_note": "Đẩu Quân (Quyển 3) — đi qua cung X, gặp cát/hung tinh tại đó tham chiếu xu hướng của tháng/năm. Không đọc cứng — chỉ là 1 lớp trong nhiều lớp (Đại Vận, Lưu Niên, Tiểu Hạn, Đẩu Quân).",
     }
 
 
