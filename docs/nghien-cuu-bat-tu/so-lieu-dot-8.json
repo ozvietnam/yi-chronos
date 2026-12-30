@@ -1,0 +1,110 @@
+{
+  "wave": "dot-8",
+  "da_ty_sensitivity_23h_1950_2009": {
+    "seed_2027": {
+      "seed": 2027,
+      "pool_size_per_side": 1000,
+      "n_pairs": 10000,
+      "day_pillar_changed_pct": 100.0,
+      "dung_than_changed_pct": 64.7,
+      "compat_label_flip_pct": 60.78,
+      "compat_big_flip_2_steps_pct": 16.68,
+      "mean_abs_score_delta": 2.243,
+      "max_abs_score_delta": 11,
+      "top_flip_transitions": [
+        [
+          "trung bình <-> thuận",
+          1097
+        ],
+        [
+          "thuận <-> trung bình",
+          983
+        ],
+        [
+          "thuận <-> rất thuận",
+          874
+        ],
+        [
+          "rất thuận <-> thuận",
+          743
+        ],
+        [
+          "rất thuận <-> trung bình",
+          578
+        ]
+      ]
+    },
+    "seed_42": {
+      "seed": 42,
+      "pool_size_per_side": 1000,
+      "n_pairs": 10000,
+      "day_pillar_changed_pct": 100.0,
+      "dung_than_changed_pct": 65.2,
+      "compat_label_flip_pct": 59.92,
+      "compat_big_flip_2_steps_pct": 16.24,
+      "mean_abs_score_delta": 2.229,
+      "max_abs_score_delta": 12,
+      "top_flip_transitions": [
+        [
+          "trung bình <-> thuận",
+          1050
+        ],
+        [
+          "thuận <-> trung bình",
+          927
+        ],
+        [
+          "thuận <-> rất thuận",
+          864
+        ],
+        [
+          "rất thuận <-> thuận",
+          769
+        ],
+        [
+          "rất thuận <-> trung bình",
+          529
+        ]
+      ]
+    }
+  },
+  "lunar_month_1_2027_summary": {
+    "n_days": 30,
+    "hoang_dao_count": 16,
+    "hoang_dao_pct": 53.33,
+    "flagged_ky_count": 11,
+    "flagged_ky_pct": 36.67,
+    "hac_in_heaven_days": 0,
+    "hac_overlap_tai_days": 7,
+    "hac_overlap_hy_days": 5,
+    "first_day": {
+      "date": "2027-02-06",
+      "lunar": "01/01",
+      "day_can_chi": "Bính Thìn",
+      "is_hoang_dao": true,
+      "flags_ky": [],
+      "label_vi": "Rất thuận (tham khảo)",
+      "hac_than": "Chính Đông"
+    },
+    "ram_thang_gieng": {
+      "date": "2027-02-20",
+      "lunar": "15/01",
+      "day_can_chi": "Canh Ngọ",
+      "is_hoang_dao": false,
+      "flags_ky": [],
+      "label_vi": "Rất thuận (tham khảo)",
+      "hac_than": "Chính Nam"
+    },
+    "last_day": {
+      "date": "2027-03-07",
+      "lunar": "30/01",
+      "day_can_chi": "Ất Dậu",
+      "is_hoang_dao": true,
+      "flags_ky": [
+        "Nguyệt Phá"
+      ],
+      "label_vi": "Nên cân nhắc / ưu tiên gọn nhẹ",
+      "hac_than": "Tây Bắc"
+    }
+  }
+}
