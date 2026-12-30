@@ -44,7 +44,7 @@ BO_CUC = {
     },
 }
 # Câu đứng một mình trong bài thì không chọn câu quá nặng. Câu ấy không mất: vẫn nằm đủ ở mục Mười hai cung.
-_NANG = re.compile(r"(?<!\w)(chết|tử vong|chết yểu|yểu|tù|tù tội|gó?a|hình khắc|khắc (?:cha|mẹ|vợ|chồng|con|thê|phu|tử)|tự (?:tử|sát|hại|vẫn|ải)|trầm hà|chán sống|dâm|kỹ nữ|"
+_NANG = re.compile(r"(?<!\w)(chết|tử vong|chết yểu|yểu|tù|tù tội|gó?a|hình khắc|khắc (?:cha|mẹ|vợ|chồng|con|thê|phu|tử)|tự (?:tử|sát|hại|vẫn|ải|hủy|huỷ)|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống|dâm|kỹ nữ|"
                    r"hạ tiện|đê tiện|cùng khốn|tai nạn|tàn tật|hỏa hoạn|mù|cụt|không thọ|giảm thọ|đoản thọ|đoản mệnh|mất sớm|sinh ly|tử biệt|ly hôn|ly dị|đứt đoạn|thay lòng|bạc bẽo|"
                    r"tham ô|trộm|trộm cắp|trộm cướp|gian phi|gian trá|hèn hạ|hèn kém|ngu đần|ngu dại|bần cùng|bần hàn|bần tiện)(?!\w)", re.I)
 _SANG = re.compile(r"(?<!\w)(miếu|vượng|đắc địa)(?!\w)", re.I)

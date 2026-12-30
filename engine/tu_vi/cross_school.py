@@ -334,12 +334,19 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
 
 _BENH_NANG_RE = re.compile(r"(?<!\w)(?:liệt|bất toại|tai biến|trúng phong|đau thắt|xơ vữa|ung thư|ung bướu|sẩy thai|mù|điếc"
                            r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|chết yểu|yểu|yểu tử|đoản thọ|đoản mệnh|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc"
-                           r"|tự sát|tự tử|tự hại|tự vẫn|tự ải|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
+                           r"|tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
+_TU_TU_CON_NUOI_RE = re.compile(r"tự tử\s*\(\s*嗣子[^)]*\)|(?:làm|nhận)\s+tự tử(?:\s+kế\s+nghiệp)?", re.IGNORECASE)
+
+
+def _norm_safety_text(chu: str) -> str:
+    s = unicodedata.normalize("NFC", chu or "")
+    s = s.replace("**", "").replace("*", "").replace("_", " ")
+    return _TU_TU_CON_NUOI_RE.sub("", s)
 
 
 def co_benh_nang(chu: str) -> bool:
     """Lời đoán bệnh nặng / tai họa thân thể: vẫn hiện nguyên văn ở phần trích sách, nhưng không đưa cho máy viết kể lại."""
-    return bool(_BENH_NANG_RE.search(chu or ""))
+    return bool(_BENH_NANG_RE.search(_norm_safety_text(chu)))
 
 
 def loi_sach(a: dict, tran: int = 320) -> str:
