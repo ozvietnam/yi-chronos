@@ -1,0 +1,19 @@
+{
+  "book_id": "kinh-dich-thuyet-van-giai-tu-15-quyen-540-bo-thu",
+  "title_vi": "Thuyết Văn Giải Tự — Trọn 15 Quyển & 540 Bộ Thủ",
+  "title_orig": "說文解字 (十五卷 · 五百四十部)",
+  "author": "Hứa Thận (Đông Hán)",
+  "year": "100–121 CN",
+  "school": "chu_dich",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97",
+  "extractor": "lop_chu",
+  "pages": 31,
+  "total_pages": 31,
+  "page_range": [
+    1,
+    31
+  ]
+}

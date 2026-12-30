@@ -95,6 +95,24 @@ def _load_char_etymology_module() -> Any | None:
         return None
 
 
+def _load_classical_particles_160_module() -> Any | None:
+    """Nạp mềm `engine.yi_wiki.classical_particles_160` (trọn 160 hư từ *Kinh Truyện Thích Từ*)."""
+    try:
+        from engine.yi_wiki import classical_particles_160 as mod  # type: ignore[import-not-found]
+        return mod
+    except ImportError:
+        return None
+
+
+def _load_shuowen_15vols_module() -> Any | None:
+    """Nạp mềm `engine.yi_wiki.shuowen_15vols` (15 quyển & 540 bộ thủ *Thuyết Văn Giải Tự*)."""
+    try:
+        from engine.yi_wiki import shuowen_15vols as mod  # type: ignore[import-not-found]
+        return mod
+    except ImportError:
+        return None
+
+
 def _normalize_etymology_rows(raw_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Chuẩn hóa đầu ra `to_lexicon_4col_rows()` sang đúng lược đồ từ điển 4 cột `PUBLIC-DOMAIN`."""
     out: list[dict[str, Any]] = []
@@ -133,8 +151,8 @@ def _normalize_etymology_rows(raw_rows: Sequence[Mapping[str, Any]]) -> list[dic
                 "source_urn": _safe_http_url_text(raw.get("source_urn")) or str(raw.get("source_urn") or "").strip(),
                 "source_quote_zh": str(raw.get("source_quote_zh") or "").strip(),
                 "source_origin": str(raw.get("source_origin") or "").strip(),
-                "origin_kind": "char_etymology_luc_thu",
-                "waves": [],
+                "origin_kind": str(raw.get("origin_kind") or "char_etymology_luc_thu").strip(),
+                "waves": [str(w).strip() for w in (raw.get("waves") or ()) if str(w).strip()],
                 "monograph_slugs": [],
             }
         )
@@ -208,7 +226,7 @@ def lookup_char_etymology_safe(text_or_char: str, *, limit: int = 8) -> list[dic
 
 
 def extract_particles_safe(han_text: str) -> list[dict[str, Any]]:
-    """Tách hư từ bẻ mệnh đề cổ văn an toàn (`0-LLM`, trả `[]` nếu PR #222 chưa gộp)."""
+    """Tách hư từ bẻ mệnh đề cổ văn an toàn (`0-LLM`, gộp 36 AST lõi + bổ sung 160 *Kinh Truyện Thích Từ*)."""
     mod = _load_char_etymology_module()
     if mod is None or not han_text:
         return []
@@ -219,7 +237,77 @@ def extract_particles_safe(han_text: str) -> list[dict[str, Any]]:
         hits = fn(str(han_text))
     except (OSError, ValueError):
         return []
-    return [dict(h) for h in (hits or ()) if isinstance(h, Mapping)]
+    merged = [dict(h) for h in (hits or ()) if isinstance(h, Mapping)]
+    # Chỉ bổ sung 160 mục *Kinh Truyện Thích Từ* khi đang nạp mô-đun thật (giữ cô lập unit-test giả lập).
+    if hasattr(mod, "DEFAULT_CHAR_ETYMOLOGY_PACK_PATH"):
+        mod160 = _load_classical_particles_160_module()
+        ext_fn = getattr(mod160, "extract_particles_160", None) if mod160 is not None else None
+        if callable(ext_fn):
+            try:
+                extra_hits = ext_fn(str(han_text))
+            except (OSError, ValueError):
+                extra_hits = []
+            seen_spans = {(h.get("index"), h.get("token")) for h in merged}
+            taken_spans: set[int] = set()
+            for h in merged:
+                hidx = h.get("index")
+                htok = str(h.get("token") or "")
+                if isinstance(hidx, int):
+                    for pos in range(hidx, hidx + max(1, len(htok))):
+                        taken_spans.add(pos)
+            for eh in extra_hits or ():
+                if not isinstance(eh, Mapping):
+                    continue
+                eidx = eh.get("index")
+                etok = str(eh.get("token") or "")
+                if not isinstance(eidx, int) or (eidx, etok) in seen_spans:
+                    continue
+                if any(pos in taken_spans for pos in range(eidx, eidx + max(1, len(etok)))):
+                    continue
+                merged.append(dict(eh))
+                seen_spans.add((eidx, etok))
+                for pos in range(eidx, eidx + max(1, len(etok))):
+                    taken_spans.add(pos)
+            merged.sort(key=lambda h: int(h.get("index") or 0))
+    return merged
+
+
+def list_kinh_truyen_160_safe(
+    *,
+    q: str = "",
+    volume: str = "",
+    operator: str = "",
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tra cứu an toàn trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (`0-LLM`)."""
+    mod160 = _load_classical_particles_160_module()
+    if mod160 is None or not callable(getattr(mod160, "list_particles_160", None)):
+        return {"catalog_total": 0, "total": 0, "offset": 0, "limit": limit, "items": []}
+    return mod160.list_particles_160(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
+
+
+def get_shuowen_overview_safe() -> dict[str, Any]:
+    """Tổng quan 15 quyển & 540 bộ thủ *Thuyết Văn Giải Tự* (`0-LLM`)."""
+    mod_sw = _load_shuowen_15vols_module()
+    if mod_sw is None or not callable(getattr(mod_sw, "get_shuowen_overview", None)):
+        return {"volumes_total": 0, "radicals_total": 0, "entries_total": 0, "volumes": [], "luc_thu_postface": {}}
+    return mod_sw.get_shuowen_overview()
+
+
+def search_shuowen_safe(
+    *,
+    q: str = "",
+    volume: int | None = None,
+    radical: str = "",
+    limit: int = 40,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Tra cứu 0-LLM trên 540 bộ thủ & ~9.823 mục chữ *Thuyết Văn Giải Tự*."""
+    mod_sw = _load_shuowen_15vols_module()
+    if mod_sw is None or not callable(getattr(mod_sw, "search_shuowen", None)):
+        return {"radicals_total_catalog": 0, "entries_total_catalog": 0, "radicals": [], "entries": []}
+    return mod_sw.search_shuowen(q=q, volume=volume, radical=radical, limit=limit, offset=offset)
 _FONT_SERIF_STACK = (
     '"Georgia", "Noto Serif", "Times New Roman", "Songti TC", "Songti SC", '
     '"Noto Serif CJK TC", "Noto Serif CJK SC", "PingFang TC", "Arial Unicode MS", serif'
@@ -535,8 +623,9 @@ def _cached_default_lexicon_index(
     packs_dir_str: str,
     packs_sig: tuple[tuple[str, int, int], ...],
     etymology_sig: tuple[tuple[str, int, int], ...] = (),
+    extra_data_sig: tuple[tuple[str, int, int], ...] = (),
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], list[dict[str, Any]]]:
-    del corpus_sig, packs_sig, etymology_sig
+    del corpus_sig, packs_sig, etymology_sig, extra_data_sig
     wave_entries = load_wave_lexicon(dedup=True, nguyen_van_only=True, corpus_dir=Path(corpus_dir_str))
     packs_path = Path(packs_dir_str)
     monos = get_merged_monographs(packs_path)
@@ -548,6 +637,12 @@ def _cached_default_lexicon_index(
             etymology_rows = list(mod.to_lexicon_4col_rows(etym_pack if etym_pack.is_file() else None))
         except (OSError, ValueError, FileNotFoundError):
             etymology_rows = []
+    mod160 = _load_classical_particles_160_module()
+    if mod160 is not None and callable(getattr(mod160, "to_lexicon_4col_rows_160", None)):
+        try:
+            etymology_rows.extend(mod160.to_lexicon_4col_rows_160())
+        except (OSError, ValueError, FileNotFoundError):
+            pass
     entries, schools = _build_lexicon_index(
         wave_entries=wave_entries,
         monographs=monos,
@@ -626,12 +721,14 @@ def search_lexicon_4col(
     """Tìm kiếm 0-LLM trên toàn bộ từ điển 4 cột `PUBLIC-DOMAIN` (`corpus_waves` + `W00..W05`)."""
     corpus_dir = DEFAULT_CORPUS_DIR.resolve()
     packs_dir = DEFAULT_PACKS_DIR.resolve()
+    extra_data_dir = (Path(__file__).resolve().parent / "data").resolve()
     prepared, schools = _cached_default_lexicon_index(
         str(corpus_dir),
         _dir_sig(corpus_dir, "yi-corpus-w*-lexicon-4-cot.json"),
         str(packs_dir),
         _dir_sig(packs_dir, "*.json"),
         _dir_sig(packs_dir, _CHAR_ETYMOLOGY_PACK_NAME),
+        _dir_sig(extra_data_dir, "kinh_truyen_160_particles.json"),
     )
     return _search_prepared(
         prepared,

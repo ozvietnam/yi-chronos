@@ -1,0 +1,20 @@
+{
+  "book_id": "mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd",
+  "title_vi": "Mai Hoa Dịch Số — Nguyên Bản Thể Dụng Quái Khí",
+  "title_orig": "梅花易數",
+  "author": "Thiệu Khang Tiết (Bắc Tống)",
+  "year": "Bắc Tống",
+  "school": "mai_hoa",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8",
+  "extractor": "lop_chu",
+  "pages": 20,
+  "total_pages": 20,
+  "total_chunks_source": 30,
+  "page_range": [
+    1,
+    20
+  ]
+}

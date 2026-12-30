@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-dai-luc-nham-chi-nam-pd",
+  "title_vi": "Lục Nhâm Chỉ Nam & Đại Toàn — Cửu Tông Môn Cốt Yếu",
+  "title_orig": "六壬指南 · 六壬大全",
+  "author": "Trần Công Hiến · Quách Tái Lai (Minh–Thanh)",
+  "year": "Minh–Thanh",
+  "school": "dai_luc_nham",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%85%AD%E5%A3%AC%E6%8C%87%E5%8D%97",
+  "extractor": "lop_chu",
+  "pages": 20,
+  "total_pages": 20,
+  "total_chunks_source": 36,
+  "page_range": [
+    1,
+    20
+  ]
+}

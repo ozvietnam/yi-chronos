@@ -1,0 +1,20 @@
+{
+  "book_id": "kinh-dich-hoang-de-noi-kinh-ngu-van-luc-khi-pd",
+  "title_vi": "Hoàng Đế Nội Kinh Tố Vấn — Ngũ Vận Lục Khí & Thượng Cổ Thiên Chân",
+  "title_orig": "黃帝內經素問 (卷一 · 卷二 · 卷十九)",
+  "author": "Hoàng Đế Nội Kinh (Tiên Tần–Hán)",
+  "year": "Tiên Tần–Hán",
+  "school": "dong_y_van_khi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93_%E7%B4%A0%E5%95%8F",
+  "extractor": "lop_chu",
+  "pages": 17,
+  "total_pages": 17,
+  "total_chunks_source": 17,
+  "page_range": [
+    1,
+    17
+  ]
+}

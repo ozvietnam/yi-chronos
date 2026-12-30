@@ -1,0 +1,20 @@
+{
+  "book_id": "lich-hiep-ky-bien-phuong-thu-tinh-hoa-pd",
+  "title_vi": "Khâm Định Hiệp Kỷ Biện Phương Thư — Bản Nguyên & Nghĩa Lệ",
+  "title_orig": "欽定協紀辨方書",
+  "author": "Doãn Lộc · Mai Cốc Thành (Thanh, 1741)",
+  "year": "1741",
+  "school": "trach_nhat",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8",
+  "extractor": "lop_chu",
+  "pages": 19,
+  "total_pages": 19,
+  "total_chunks_source": 39,
+  "page_range": [
+    1,
+    19
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "book_id": "ha-lac-hoang-cuc-kinh-the-quan-vat-pd",
+  "title_vi": "Hoàng Cực Kinh Thế — Quan Vật Nội Ngoại Thiên Tinh Hoa",
+  "title_orig": "皇極經世書 (觀物內外篇)",
+  "author": "Thiệu Ung (Bắc Tống)",
+  "year": "Bắc Tống",
+  "school": "hoang_cuc",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E7%9A%87%E6%A5%B5%E7%B6%93%E4%B8%96%E6%9B%B8",
+  "extractor": "lop_chu",
+  "pages": 12,
+  "total_pages": 12,
+  "total_chunks_source": 12,
+  "page_range": [
+    1,
+    12
+  ]
+}

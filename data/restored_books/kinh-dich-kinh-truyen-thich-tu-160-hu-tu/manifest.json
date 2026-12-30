@@ -1,0 +1,19 @@
+{
+  "book_id": "kinh-dich-kinh-truyen-thich-tu-160-hu-tu",
+  "title_vi": "Kinh Truyện Thích Từ — Trọn 10 Quyển & 160 Hư Từ Cổ Văn",
+  "title_orig": "經傳釋詞 (十卷 · 王引之)",
+  "author": "Vương Dẫn Chi (Thanh, 1798)",
+  "year": "1798",
+  "school": "chu_dich",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%82%B3%E9%87%8B%E8%A9%9E",
+  "extractor": "lop_chu",
+  "pages": 23,
+  "total_pages": 23,
+  "page_range": [
+    1,
+    23
+  ]
+}
