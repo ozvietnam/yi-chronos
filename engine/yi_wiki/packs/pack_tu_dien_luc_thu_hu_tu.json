@@ -53484,6 +53484,906 @@
         "tu_vi"
       ],
       "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "另",
+      "simplifiedChar": "另",
+      "hanViet": "lánh",
+      "lucThu": "HOI_Y",
+      "radical": "口",
+      "etymologySource": "Khang Hi Tự Điển (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Khác, riêng ra, thêm một hướng khác.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'lánh hữu tiến nhất' — ngoài ra còn có phép tiến một cung."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 另.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "梵",
+      "simplifiedChar": "梵",
+      "hanViet": "phạm",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Khang Hi Tự Điển (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Tiếng Phạn, cõi Phật, thanh tịnh.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'không môn lễ phạm vương' — hướng về cửa thiền thanh tịnh."
+      ],
+      "modernFalseFriendVi": "Phân biệt với 凡 (phàm — trần tục).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "悻",
+      "simplifiedChar": "悻",
+      "hanViet": "hãnh",
+      "lucThu": "HINH_THANH",
+      "radical": "心",
+      "etymologySource": "Khang Hi Tự Điển (心部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Nóng nảy, bướng bỉnh, bất bình.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'cẩu hãnh lang tâm' — lời cổ tả tâm tính cứng đầu, thiếu khoan dung."
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với 幸 (hạnh — may mắn).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "該",
+      "simplifiedChar": "该",
+      "hanViet": "cai",
+      "lucThu": "HINH_THANH",
+      "radical": "言",
+      "etymologySource": "Khang Hi Tự Điển (言部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Đáng lẽ, phải nên, bao gồm.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'mệnh cai chung' — cách viết cổ mang nghĩa 'đáng lẽ/vốn chịu'."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 該; giản thể là 该.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "冥",
+      "simplifiedChar": "冥",
+      "hanViet": "minh",
+      "lucThu": "HINH_THANH",
+      "radical": "冖",
+      "etymologySource": "Khang Hi Tự Điển (冖部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Tối tăm, sâu kín, cõi u minh.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'phó u minh' — cảnh sâu tối hoặc nguy biến."
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với 明 (minh — sáng suốt).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "疤",
+      "simplifiedChar": "疤",
+      "hanViet": "ba",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Vết sẹo trên da.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'ban ngân ba chí' — dấu vết sẹo, nốt ruồi trên thân."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 疤.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "孀",
+      "simplifiedChar": "孀",
+      "hanViet": "sương",
+      "lucThu": "HINH_THANH",
+      "radical": "女",
+      "etymologySource": "Khang Hi Tự Điển (女部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Người góa bụa sống một mình.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'thủ cô sương' — cảnh sống lẻ bóng."
+      ],
+      "modernFalseFriendVi": "Phân biệt với 霜 (sương — sương giá).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "袍",
+      "simplifiedChar": "袍",
+      "hanViet": "bào",
+      "lucThu": "HINH_THANH",
+      "radical": "衣",
+      "etymologySource": "Khang Hi Tự Điển (衣部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Áo dài lễ phục quan lại thời cổ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'y tử bào' — áo tía bậc đại thần thời xưa."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 袍.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "垠",
+      "simplifiedChar": "垠",
+      "hanViet": "ngân",
+      "lucThu": "HINH_THANH",
+      "radical": "土",
+      "etymologySource": "Khang Hi Tự Điển (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Bờ bến, giới hạn (vô ngân — không bờ bến).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'hỷ vô ngân' — niềm vui rộng lớn không giới hạn."
+      ],
+      "modernFalseFriendVi": "Phân biệt với 銀 (ngân — bạc).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "裳",
+      "simplifiedChar": "裳",
+      "hanViet": "thường",
+      "lucThu": "HINH_THANH",
+      "radical": "衣",
+      "etymologySource": "Khang Hi Tự Điển (衣部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Áo váy phần dưới (y thường).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'trước hà thường' — áo xiêm rực rỡ."
+      ],
+      "modernFalseFriendVi": "Thường ghép cùng 衣 (y) thành y thường.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "廂",
+      "simplifiedChar": "厢",
+      "hanViet": "sương",
+      "lucThu": "HINH_THANH",
+      "radical": "广",
+      "etymologySource": "Khang Hi Tự Điển (广部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Gian nhà bên cạnh; kho chứa đồ (thông 倉廩).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'phú thương sương' — kho thóc đầy ắp."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 廂; giản thể là 厢.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "戕",
+      "simplifiedChar": "戕",
+      "hanViet": "tường",
+      "lucThu": "HINH_THANH",
+      "radical": "戈",
+      "etymologySource": "Khang Hi Tự Điển (戈部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Giết hại, tàn phá lẫn nhau.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'họa hoạn tường' — tai họa gây tổn hại."
+      ],
+      "modernFalseFriendVi": "Phân biệt với 牆 (tường — bức tường).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "癲",
+      "simplifiedChar": "癫",
+      "hanViet": "điên",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Rối loạn tâm thần, kích động cực độ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'điên cuồng' — lời cổ cảnh báo căng thẳng tinh thần."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 癲; giản thể là 癫.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "贓",
+      "simplifiedChar": "赃",
+      "hanViet": "tang",
+      "lucThu": "HINH_THANH",
+      "radical": "貝",
+      "etymologySource": "Khang Hi Tự Điển (貝部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Của phi nghĩa, hối lộ (tang lạm).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'tao tang lạm' — vướng vào chuyện tiền bạc bất chính."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 贓; giản thể là 赃.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "朵",
+      "simplifiedChar": "朵",
+      "hanViet": "đóa",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Khang Hi Tự Điển (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cành hoa rũ, cụm hoa; từ chỉ số lượng.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'đóa bất hòa thuận' — trong câu in có thể là dị bản cổ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 朵.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "螟",
+      "simplifiedChar": "螟",
+      "hanViet": "minh",
+      "lucThu": "HINH_THANH",
+      "radical": "虫",
+      "etymologySource": "Khang Hi Tự Điển (虫部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Sâu đục thân lúa (minh linh: con nuôi).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'minh linh chi tử' — điển cố Kinh Thi chỉ con nuôi."
+      ],
+      "modernFalseFriendVi": "Thường ghép cùng 蛉 (linh).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "蛉",
+      "simplifiedChar": "蛉",
+      "hanViet": "linh",
+      "lucThu": "HINH_THANH",
+      "radical": "虫",
+      "etymologySource": "Khang Hi Tự Điển (虫部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Côn trùng nhỏ (tò vò nuôi sâu minh linh).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'minh linh chi tử' — nghĩa bóng là con nuôi."
+      ],
+      "modernFalseFriendVi": "Thường ghép cùng 螟 (minh).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "現",
+      "simplifiedChar": "现",
+      "hanViet": "hiện",
+      "lucThu": "HINH_THANH",
+      "radical": "玉",
+      "etymologySource": "Khang Hi Tự Điển (玉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Ánh ngọc tỏa ra; bày ra trước mắt, sẵn có.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'hiện thành' — cơ nghiệp có sẵn."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 現; giản thể là 现.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "疢",
+      "simplifiedChar": "疢",
+      "hanViet": "sấn",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cơn sốt nóng, bệnh uất nhiệt.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'sấn tật tâm khí tật' — lời cổ mô tả chứng nóng sốt, khó chịu."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 疢.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "癩",
+      "simplifiedChar": "癞",
+      "hanViet": "lại",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Bệnh ghẻ lở, bệnh da liễu nặng thời xưa.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'sang lại' — chứng lở ngứa ngoài da thời cổ."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 癩; giản thể là 癞.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "撕",
+      "simplifiedChar": "撕",
+      "hanViet": "tê",
+      "lucThu": "HINH_THANH",
+      "radical": "手",
+      "etymologySource": "Khang Hi Tự Điển (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Xé rách; trong 'đề tê' là nâng đỡ, dẫn dắt.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'quý nhân đề tê' — có người nâng đỡ, chỉ bảo khi đi xa."
+      ],
+      "modernFalseFriendVi": "Phân biệt nghĩa 'xé' hiện đại với 'đề tê' (nâng đỡ) cổ.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "諭",
+      "simplifiedChar": "谕",
+      "hanViet": "dụ",
+      "lucThu": "HINH_THANH",
+      "radical": "言",
+      "etymologySource": "Khang Hi Tự Điển (言部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Lời chỉ dụ, khuyên bảo, hiểu rõ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'văn chức dụ' — lời chỉ giáo hoặc chức văn thư."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 諭; giản thể là 谕.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "卸",
+      "simplifiedChar": "卸",
+      "hanViet": "tá",
+      "lucThu": "HINH_THANH",
+      "radical": "卩",
+      "etymologySource": "Khang Hi Tự Điển (卩部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cởi bỏ, tháo xuống, rời nhiệm sở.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'thoái cung tá chức' — từ nhiệm, nghỉ chức vụ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 卸.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "黜",
+      "simplifiedChar": "黜",
+      "hanViet": "truất",
+      "lucThu": "HINH_THANH",
+      "radical": "黑",
+      "etymologySource": "Khang Hi Tự Điển (黑部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Bãi miễn, giáng chức, loại bỏ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'truất giáng' — xuống bậc hoặc rời chức."
+      ],
+      "modernFalseFriendVi": "Trái nghĩa với 陟 (trắc — thăng chức).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "買",
+      "simplifiedChar": "买",
+      "hanViet": "mãi",
+      "lucThu": "HOI_Y",
+      "radical": "貝",
+      "etymologySource": "Khang Hi Tự Điển (貝部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Mua sắm, tậu về.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'trí mãi' — mua sắm điền sản."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 買; giản thể là 买; khác 賣 (mại — bán).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "庇",
+      "simplifiedChar": "庇",
+      "hanViet": "tý",
+      "lucThu": "HINH_THANH",
+      "radical": "广",
+      "etymologySource": "Khang Hi Tự Điển (广部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Che chở, bảo bọc dưới mái hiên.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'tý ấm' — nhận sự che chở từ gia đình, cha mẹ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 庇.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "監",
+      "simplifiedChar": "监",
+      "hanViet": "giám",
+      "lucThu": "HOI_Y",
+      "radical": "皿",
+      "etymologySource": "Khang Hi Tự Điển (皿部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Soi bóng xuống chậu nước; giám sát, thanh tra.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'vị chí giám ty' — chức quan giám sát thời xưa."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 監; giản thể là 监.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "敷",
+      "simplifiedChar": "敷",
+      "hanViet": "phu",
+      "lucThu": "HINH_THANH",
+      "radical": "攴",
+      "etymologySource": "Khang Hi Tự Điển (攴部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Trải ra, trình bày rộng khắp.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'phu hạ' — trong bản in cổ ghi xếp thứ bậc."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 敷.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "昨",
+      "simplifiedChar": "昨",
+      "hanViet": "tạc",
+      "lucThu": "HINH_THANH",
+      "radical": "日",
+      "etymologySource": "Khang Hi Tự Điển (日部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Hôm qua, đêm qua.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'tạc dạ Hợi thì' — giờ Hợi đêm hôm trước (mốc giờ Dạ Tý)."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 昨.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "駭",
+      "simplifiedChar": "骇",
+      "hanViet": "hãi",
+      "lucThu": "HINH_THANH",
+      "radical": "馬",
+      "etymologySource": "Khang Hi Tự Điển (馬部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Ngựa hoảng sợ; kinh ngạc, chấn động.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'kinh hãi hương bang' — phát đạt bất ngờ khiến vùng quê xôn xao."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 駭; giản thể là 骇.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "荒",
+      "simplifiedChar": "荒",
+      "hanViet": "hoang",
+      "lucThu": "HINH_THANH",
+      "radical": "艸",
+      "etymologySource": "Khang Hi Tự Điển (艸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cỏ mọc rậm; bỏ bê, sa đà.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'tửu sắc hoang mê' — sa đà hưởng lạc bỏ bê chính sự."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 荒.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "宋",
+      "simplifiedChar": "宋",
+      "hanViet": "tống",
+      "lucThu": "HOI_Y",
+      "radical": "宀",
+      "etymologySource": "Khang Hi Tự Điển (宀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Tên nước cổ, triều Tống, họ Tống.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Tống Giao biên dịch kiều độ nghĩ' — điển cố Tống Giao cứu kiến."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 宋.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "郊",
+      "simplifiedChar": "郊",
+      "hanViet": "giao",
+      "lucThu": "HINH_THANH",
+      "radical": "邑",
+      "etymologySource": "Khang Hi Tự Điển (邑部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Vùng ngoại thành; tên riêng Tống Giao.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Tống Giao độ nghĩ' — điển cố nhân đức thời Bắc Tống."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 郊.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "編",
+      "simplifiedChar": "编",
+      "hanViet": "biên",
+      "lucThu": "HINH_THANH",
+      "radical": "糸",
+      "etymologySource": "Khang Hi Tự Điển (糸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Đan tết, bện lại; biên soạn sách.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'biên dịch kiều' — bện cỏ lau làm cầu cứu đàn kiến."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 編; giản thể là 编.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "瞋",
+      "simplifiedChar": "瞋",
+      "hanViet": "sân",
+      "lucThu": "HINH_THANH",
+      "radical": "目",
+      "etymologySource": "Khang Hi Tự Điển (目部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Trừng mắt giận dữ, bất bình.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Sửu Ngọ sân' — tên thế tương hại/bất hòa giữa Sửu và Ngọ."
+      ],
+      "modernFalseFriendVi": "Phân biệt với 嗔 (sân — hờn trách).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "預",
+      "simplifiedChar": "预",
+      "hanViet": "dự",
+      "lucThu": "HINH_THANH",
+      "radical": "頁",
+      "etymologySource": "Khang Hi Tự Điển (頁部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Trước đó, chuẩn bị trước.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'dự tiên chỉnh đốn y quan' — sớm chuẩn bị chỉnh tề trước biến động."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 預; giản thể là 预.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "唱",
+      "simplifiedChar": "唱",
+      "hanViet": "xướng",
+      "lucThu": "HINH_THANH",
+      "radical": "口",
+      "etymologySource": "Khang Hi Tự Điển (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cất tiếng hát, hô xướng.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'xướng vãn ca' — tiếng hát đưa tiễn thời cổ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 唱.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "挽",
+      "simplifiedChar": "挽",
+      "hanViet": "vãn",
+      "lucThu": "HINH_THANH",
+      "radical": "手",
+      "etymologySource": "Khang Hi Tự Điển (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Kéo xe tang, níu giữ, cứu vãn.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'vãn ca' — bài ca tiễn biệt cổ đại."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 挽.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "慌",
+      "simplifiedChar": "慌",
+      "hanViet": "hoảng",
+      "lucThu": "HINH_THANH",
+      "radical": "心",
+      "etymologySource": "Khang Hi Tự Điển (心部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Lo sợ, rối trí, hốt hoảng.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'kinh hoảng' — tâm lý bất an trước rủi ro."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 慌.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "楨",
+      "simplifiedChar": "桢",
+      "hanViet": "trinh",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Khang Hi Tự Điển (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cột gỗ cứng dựng khung nhà (trinh cán).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'trinh tử' — ví người làm trụ cột vững chãi."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 楨; giản thể là 桢.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "梓",
+      "simplifiedChar": "梓",
+      "hanViet": "tử",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Khang Hi Tự Điển (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Cây tử quý dùng làm gỗ khắc, quê hương (tang tử).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'trinh tử' — gỗ quý ví bậc tài năng."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 梓.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "趙",
+      "simplifiedChar": "赵",
+      "hanViet": "triệu",
+      "lucThu": "HINH_THANH",
+      "radical": "走",
+      "etymologySource": "Khang Hi Tự Điển (走部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Tên nước cổ, họ Triệu.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Triệu Cao mệnh' — tên nhân vật lịch sử đời Tần."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 趙; giản thể là 赵.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "疵",
+      "simplifiedChar": "疵",
+      "hanViet": "tì",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Vết xước nhỏ, khuyết điểm nhỏ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'gia tứ sát hữu tì' — gặp sát tinh thì thêm vết gợn nhỏ."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 疵.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "擬",
+      "simplifiedChar": "拟",
+      "hanViet": "nghĩ",
+      "lucThu": "HINH_THANH",
+      "radical": "手",
+      "etymologySource": "Khang Hi Tự Điển (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "So sánh, ví như, dự định.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'nghĩ tác đống lương chi khách' — ví như bậc rường cột."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 擬; giản thể là 拟.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "御",
+      "simplifiedChar": "御",
+      "hanViet": "ngự",
+      "lucThu": "HINH_THANH",
+      "radical": "彳",
+      "etymologySource": "Khang Hi Tự Điển (彳部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Đánh xe, điều khiển; chống giữ (trấn ngự).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'trấn ngự biên cương' — trấn giữ vùng biên ải."
+      ],
+      "modernFalseFriendVi": "Trong nghĩa phòng vệ có bản phồn thể khác là 禦 (bộ 示).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "孟",
+      "simplifiedChar": "孟",
+      "hanViet": "mạnh",
+      "lucThu": "HINH_THANH",
+      "radical": "子",
+      "etymologySource": "Khang Hi Tự Điển (子部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Con trưởng, đầu mùa; họ Mạnh (Mạnh Tử).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Mạnh Tử thiên di Tuất cung' — lá mẫu danh nhân thời Chiến Quốc."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 孟.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "臏",
+      "simplifiedChar": "膑",
+      "hanViet": "tẫn",
+      "lucThu": "HINH_THANH",
+      "radical": "肉",
+      "etymologySource": "Khang Hi Tự Điển (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Xương bánh chè; hình phạt cắt xương bánh chè thời cổ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'Tôn Tẫn chi mệnh' — tên nhà quân sự thời Chiến Quốc."
+      ],
+      "modernFalseFriendVi": "Khang Hi xếp bộ 肉; giản thể là 膑.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "婪",
+      "simplifiedChar": "婪",
+      "hanViet": "lam",
+      "lucThu": "HINH_THANH",
+      "radical": "女",
+      "etymologySource": "Khang Hi Tự Điển (女部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Tham lam, vơ vét không biết đủ.",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'tham lam' — tính chuộng lợi thái quá."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 婪.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "殞",
+      "simplifiedChar": "殒",
+      "hanViet": "vẫn",
+      "lucThu": "HINH_THANH",
+      "radical": "歹",
+      "etymologySource": "Khang Hi Tự Điển (歹部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Rơi xuống, mất mạng (thông 隕).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q2: 'khuynh vẫn thân' — lời cổ tả tai biến nặng."
+      ],
+      "modernFalseFriendVi": "Phồn thể là 殞 (bộ 歹); giản thể là 殒 (khác 隕/陨 rơi từ cao bộ 阜).",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "痼",
+      "simplifiedChar": "痼",
+      "hanViet": "cố",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Khang Hi Tự Điển (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Bệnh lâu ngày khó chữa (cố tật).",
+      "eraOrSchoolShifts": [
+        "Toàn Thư Q3: 'cố tật vưu đa' — lời cổ nhắc chú ý bệnh mãn tính."
+      ],
+      "modernFalseFriendVi": "Giản thể và phồn thể đều là 痼.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
     }
   ]
 }
