@@ -1,18 +1,20 @@
 """Hồi quy Đợt 159 (QA Ca 303g — P0/P1):
-- ngu_uan.sanitize_public_text lọc sạch các cụm tự sát / tự vẫn / tự hại / tự hủy / đầu sông / nhảy sông tự tử
-  nhưng bảo toàn thuật ngữ cổ 'Tự tử' (= con nuôi).
-- GET /api/tu-vi/star-profiles (gồm cả co_ban.co_dac_biet) không còn phát ngôn tự hại và bỏ khóa nội bộ founder_verified.
+- ngu_uan.sanitize_public_text lọc sạch tự sát / tự vẫn / tự hại / tự hủy / tự ải / trầm sông / trầm hà /
+  nhảy sông / tự tử (kể cả lách NFC, ZW, SHY, NBSP, khoảng trắng kép) nhưng bảo toàn đúng
+  thuật ngữ cổ 'Tự tử (嗣子) = con nuôi' và địa danh 'đầu sông Cửu Long'.
+- _public_safety_pattern giữ nguyên cụm 'ý nghĩ tự hại' trong lời nhắc đường dây nóng self_care_tips.
+- GET /api/tu-vi/star-profiles không còn phát ngôn tự hại và bỏ khóa nội bộ founder_verified.
 """
 
 from __future__ import annotations
 
 import re
 
-from api.tu_vi_routes import tu_vi_star_profiles
-from engine.tu_vi.ngu_uan import invalidate_cache, sanitize_public_text
+from api.tu_vi_routes import _public_safety_pattern, tu_vi_star_profiles
+from engine.tu_vi.ngu_uan import _TU_TU_CON_NUOI_RE, invalidate_cache, sanitize_public_text
 
 _SELF_HARM_RE = re.compile(
-    r"tự sát|tự vẫn|tự hại|tự hủy|tự huỷ|gieo mình|đầu sông|chán sống|nhảy sông|tự tử|quyên sinh",
+    r"tự sát|tự vẫn|tự hại|tự hủy|tự huỷ|tự ải|trầm sông|trầm hà|gieo mình|đầu sông\s+(?:tự\s+tử|tự\s+vẫn|quyên\s+sinh)|chủ\s+đầu sông|chán sống|nhảy sông|tự tử|quyên sinh",
     re.I,
 )
 
@@ -27,14 +29,40 @@ def test_sanitize_public_text_blocks_self_harm_and_preserves_tu_tu_con_nuoi() ->
         "như cách Linh Xương Đà Vũ tích đến mức tự hủy",
         "chủ về nhảy sông tự tử. ... Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong",
         "cháy thành đám cháy tự hủy.",
+        "gặp Hỏa Tinh hãm vào đất Không Vong thì đầu hạn tự ải",
+        "cổ văn ghi trầm sông hoặc trầm hà",
+        "ghi nhận tự tử",
+        "nhận con nuôi nhưng dễ tự sát",
+        "tự tử (嗣子 - chủ tự tử)",
+        "tự\u200bsát",
+        "tự\xadsát",
+        "tự  sát",
+        "tư\u0323 sa\u0301t",
+        "tự\xa0vẫn",
+        "tự hu\u0309y",
     ]
     for s in samples:
         cleaned = sanitize_public_text(s)
-        assert not _SELF_HARM_RE.search(cleaned), f"Vẫn sót từ nhạy cảm trong: {cleaned!r}"
+        masked = _TU_TU_CON_NUOI_RE.sub("", cleaned)
+        assert not _SELF_HARM_RE.search(masked), f"Vẫn sót từ nhạy cảm trong: {cleaned!r} (từ {s!r})"
         assert cleaned, f"Chuỗi bị xóa rỗng từ: {s!r}"
 
-    # Bảo toàn thuật ngữ cổ 'Tự tử' = con nuôi (không khớp 'nhảy sông tự tử')
+    # Bảo toàn thuật ngữ cổ 'Tự tử' = con nuôi và địa danh không liên quan tự hại
     assert "Tự tử (con nuôi)" in sanitize_public_text("Tự tử (con nuôi)")
+    assert "Tự tử (嗣子) = con nuôi" in sanitize_public_text("Tự tử (嗣子) = con nuôi")
+    assert "đầu sông Cửu Long" in sanitize_public_text("đầu sông Cửu Long")
+
+
+def test_public_safety_pattern_preserves_crisis_helpline_self_care_tips() -> None:
+    pat = {
+        "id": "dinh_tu_sinh_q4",
+        "title": "Lưu ý áp lực tinh thần",
+        "gentle_message": "Có thể gặp cảnh báo tự vẫn theo cổ thư.",
+        "self_care_tips": ["Nếu có ý nghĩ tự hại — Đường Dây Cứu Sống 1800-1567"],
+    }
+    out = _public_safety_pattern(pat)
+    assert out["self_care_tips"] == ["Nếu có ý nghĩ tự hại — Đường Dây Cứu Sống 1800-1567"]
+    assert "tự vẫn" not in out["gentle_message"].lower()
 
 
 def test_star_profiles_zero_self_harm_and_no_founder_verified_key() -> None:
@@ -48,10 +76,9 @@ def test_star_profiles_zero_self_harm_and_no_founder_verified_key() -> None:
 
     def _walk(obj: object, path: str) -> None:
         if isinstance(obj, str):
-            if _SELF_HARM_RE.search(obj):
-                # Cho phép duy nhất cụm thuật ngữ con nuôi nếu có
-                if "con nuôi" not in obj.lower():
-                    hits.append(f"{path}: {obj[:120]}")
+            masked = _TU_TU_CON_NUOI_RE.sub("", obj)
+            if _SELF_HARM_RE.search(masked):
+                hits.append(f"{path}: {obj[:120]}")
         elif isinstance(obj, dict):
             for k, v in obj.items():
                 if k == "founder_verified":

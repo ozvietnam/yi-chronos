@@ -64,17 +64,23 @@ def _canon(s: str) -> str:
     return _strip_accents(s).lower().strip().replace(" ", "_").replace("-", "_")
 
 
+_INVISIBLE_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff\u00ad]+")
+_UNICODE_SPACE_RE = re.compile(r"[\u00a0\u2000-\u200a\u202f\u3000]+")
+_TU_TU_CON_NUOI_RE = re.compile(
+    r"tự\s+tử\s*\(\s*(?:嗣子\s*\)\s*(?:=|:)\s*)?con\s+nuôi\s*\)?|làm\s+tự\s+tử\s+kế\s+nghiệp",
+    re.IGNORECASE,
+)
+
 _SAFETY_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
-    # An toàn tâm lý P0: chặn phát ngôn tự sát / tự vẫn / tự hại / tự hủy trên mọi cổng công khai (bảo toàn thuật ngữ 'Tự tử' = con nuôi)
+    # An toàn tâm lý P0: chặn phát ngôn tự sát / tự vẫn / tự hại / tự hủy / tự ải / trầm hà / trầm sông / tự tử
+    # trên mọi cổng công khai (bảo toàn thuật ngữ 'Tự tử (嗣子) = con nuôi' qua placeholder trước khi lọc).
     (re.compile(r"có thể bị tự vẫn\s*\(cảnh báo Q3 p0186\)", re.I),
      "sách cổ cảnh báo rủi ro áp lực tâm lý nặng (cần quan tâm, tìm hỗ trợ chuyên môn khi cần; dẫn nguồn Q3 p0186)"),
     (re.compile(r"\bkiếm cứu hay đao tự sát\b", re.I),
      "công cụ bảo vệ hay gây tổn hại"),
     (re.compile(r"\bgươm giữ nhà hay dao tự hại\b", re.I),
      "vật giữ nhà hay gây tổn hại"),
-    (re.compile(r"chủ về nhảy sông tự tử\.\s*\.\.\.\s*Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong\.?", re.I),
-     "sách cổ cảnh báo giai đoạn áp lực tâm lý rất mạnh khi thiếu cát tinh hỗ trợ; cần giữ an toàn tinh thần và tìm chia sẻ chuyên môn khi cần."),
-    (re.compile(r"chủ về nhảy sông tự tử\s*\.\.\.\s*Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong\.?", re.I),
+    (re.compile(r"chủ về nhảy sông tự tử\.?\s*\.\.\.\s*Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong\.?", re.I),
      "sách cổ cảnh báo giai đoạn áp lực tâm lý rất mạnh khi thiếu cát tinh hỗ trợ; cần giữ an toàn tinh thần và tìm chia sẻ chuyên môn khi cần."),
     (re.compile(r"\bchủ về nhảy sông tự tử\b", re.I),
      "sách cổ cảnh báo áp lực tâm lý rất nặng (cần giữ an toàn tinh thần)"),
@@ -82,19 +88,24 @@ _SAFETY_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\btự sát thân vong\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\bngầm có ý định tự sát\b", re.I), "dễ rơi vào áp lực tâm lý nặng"),
     (re.compile(r"\bý định tự sát\b", re.I), "áp lực tâm lý nặng"),
-    (re.compile(r"\bcó thể chủ tự vẫn/đầu sông\b", re.I),
+    (re.compile(r"\bcó thể chủ tự vẫn\s*/\s*đầu sông\b", re.I),
      "có thể ghi nhận áp lực tâm lý nặng theo cách diễn đạt cổ điển"),
     (re.compile(r"\bcó thể tự vẫn\b", re.I), "dễ gặp áp lực tâm lý nặng"),
     (re.compile(r"\btích đến mức tự hủy\b", re.I), "dồn nén đến mức kiệt sức tinh thần"),
     (re.compile(r"\bđám cháy tự hủy\b", re.I), "ngọn lửa gây hao tổn"),
     (re.compile(r"\bgieo mình xuống sông\b", re.I), "trải qua biến cố nặng theo điển cổ"),
     (re.compile(r"\bgieo mình\b", re.I), "áp lực tâm lý rất nặng"),
-    (re.compile(r"\bđầu sông\b", re.I), "áp lực tâm lý nặng"),
+    (re.compile(r"\bđầu sông\s+(?:tự\s+tử|tự\s+vẫn|quyên\s+sinh)\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\bchủ\s+đầu sông\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\btrầm sông\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\btrầm hà\b", re.I), "áp lực tâm lý rất nặng"),
+    (re.compile(r"\btự ải\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\bchán sống\b", re.I), "suy giảm động lực sống (cần chia sẻ kịp thời)"),
     (re.compile(r"\bnhảy sông\b", re.I), "biến cố nặng theo điển cổ"),
     (re.compile(r"\bquyên sinh\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\btự sát\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\btự vẫn\b", re.I), "áp lực tâm lý nặng"),
+    (re.compile(r"\btự tử\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\btự hủy\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\btự huỷ\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\btự hại\b", re.I), "áp lực tâm lý nặng"),
@@ -191,17 +202,35 @@ _PUBLIC_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 
-def sanitize_public_text(text: str) -> str:
-    """Lọc sạch từ ngữ tự sát/tự hại, khóa bộ nhớ nội bộ, đường dẫn mã và nhãn quy tắc trước khi trả ra API/UI."""
-    out = text
-    for pat, repl in _SAFETY_REPLACEMENTS:
-        out = pat.sub(repl, out)
+def sanitize_public_metadata(text: str) -> str:
+    """Lọc nhãn nội bộ/đường dẫn mã nhưng giữ nguyên từ khóa nhận biết (dùng cho lời nhắc đường dây nóng)."""
+    out = unicodedata.normalize("NFC", text)
     for pat, repl in _PUBLIC_REPLACEMENTS:
         out = pat.sub(repl, out)
     out = re.sub(r"\(\s*\)", "", out)
     out = re.sub(r"\s+([,;?!]|\.(?!\.\.))", r"\1", out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     return out.strip()
+
+
+def sanitize_public_text(text: str) -> str:
+    """Lọc sạch từ ngữ tự sát/tự hại (chuẩn hóa NFC + ký tự ẩn + khoảng trắng), khóa bộ nhớ nội bộ và nhãn quy tắc."""
+    out = unicodedata.normalize("NFC", text)
+    out = _INVISIBLE_RE.sub("", out)
+    out = _UNICODE_SPACE_RE.sub(" ", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    saved_tu_tu: list[str] = []
+
+    def _mask_tu_tu(match: re.Match[str]) -> str:
+        saved_tu_tu.append(match.group(0))
+        return f"\x00TUTU_{len(saved_tu_tu) - 1}\x00"
+
+    out = _TU_TU_CON_NUOI_RE.sub(_mask_tu_tu, out)
+    for pat, repl in _SAFETY_REPLACEMENTS:
+        out = pat.sub(repl, out)
+    for idx, original in enumerate(saved_tu_tu):
+        out = out.replace(f"\x00TUTU_{idx}\x00", original)
+    return sanitize_public_metadata(out)
 
 
 def sanitize_public_obj(obj: Any) -> Any:

@@ -51,8 +51,8 @@ def _validate_iso_datetime(value: str, field_name: str = "Ngày giờ sinh") -> 
 
 
 def _public_safety_pattern(pattern: dict) -> dict:
-    """Lọc danh sách trường công khai của lời nhắc tự chăm sóc (không lộ nguyên văn ám thị nặng / nhãn nội bộ)."""
-    from engine.tu_vi.ngu_uan import sanitize_public_text
+    """Lọc danh sách trường công khai của lời nhắc tự chăm sóc (giữ nguyên cụm nhận biết đường dây nóng trong self_care_tips)."""
+    from engine.tu_vi.ngu_uan import sanitize_public_metadata, sanitize_public_text
 
     out: dict[str, object] = {"id": pattern.get("id", "")}
     for k in _SAFETY_PUBLIC_TEXT_FIELDS:
@@ -60,7 +60,8 @@ def _public_safety_pattern(pattern: dict) -> dict:
             out[k] = sanitize_public_text(pattern[k])
     for k in _SAFETY_PUBLIC_LIST_FIELDS:
         if k in pattern and isinstance(pattern[k], list):
-            out[k] = [sanitize_public_text(str(item)) for item in pattern[k]]
+            cleaner = sanitize_public_metadata if k == "self_care_tips" else sanitize_public_text
+            out[k] = [cleaner(str(item)) for item in pattern[k]]
     for k in _SAFETY_PUBLIC_RAW_FIELDS:
         if k in pattern and isinstance(pattern[k], str):
             out[k] = pattern[k]
