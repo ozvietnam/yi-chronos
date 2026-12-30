@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 from core import doi_gio
 from engine.phong_thuy.bat_trach import evaluate_bat_trach
+from engine.phong_thuy.hac_than import lookup_hac_than
 from engine.phong_thuy.lac_thu_phi_tinh import phi_tinh_chart
 from engine.phong_thuy.trach_nhat import (
     BRANCHES,
@@ -169,6 +170,20 @@ def evaluate_tet_day(
     base = analyze_trach_nhat_day(target_date, timezone=timezone, birth_year=birth_year)
     day_stem, day_branch = base["can_chi"]["day"].split()
     dirs = HY_TAI_THAN_BY_DAY_STEM[day_stem]
+    hac_than = lookup_hac_than(base["can_chi"]["day"])
+    overlaps = []
+    if not hac_than.in_heaven:
+        if hac_than.direction_vi == dirs["hy_than"]:
+            overlaps.append("Hỷ Thần")
+        if hac_than.direction_vi == dirs["tai_than"]:
+            overlaps.append("Tài Thần")
+    dir_conflict_note = (
+        f"Lưu ý: Hạc Thần ({hac_than.gua_vi}/{hac_than.gua_zh}) đóng cùng phương {hac_than.direction_vi} với "
+        + " & ".join(overlaps)
+        + " — trình bày song song để người đọc tự cân nhắc (TIER_C)."
+        if overlaps
+        else None
+    )
     hours_12 = get_auspicious_hours_for_day(day_branch)
     good_hours = [h for h in hours_12 if h["is_hoang_dao"]]
 
@@ -215,6 +230,8 @@ def evaluate_tet_day(
             **dirs,
             "priority_key": prof["priority_dir"],
             "priority_direction": dirs[prof["priority_dir"]],
+            "hac_than": hac_than.to_dict(),
+            "hac_than_overlap_note_vi": dir_conflict_note,
         },
         "auspicious_hours": good_hours,
         "all_hours_12": hours_12,

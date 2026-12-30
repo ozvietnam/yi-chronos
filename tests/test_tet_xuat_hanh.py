@@ -61,8 +61,17 @@ def test_tet_dinh_mui_2027_mung_1_and_tam_nuong():
     assert m1["can_chi"]["year_lunar"] == "Đinh Mùi"
     assert m1["directions"]["hy_than"] == "Tây Nam"
     assert m1["directions"]["tai_than"] == "Chính Đông"
+    assert m1["directions"]["hac_than"]["gua_zh"] == "震"
+    assert m1["directions"]["hac_than"]["direction_vi"] == "Chính Đông"
+    assert m1["directions"]["hac_than_overlap_note_vi"] is not None
+    assert "Tài Thần" in m1["directions"]["hac_than_overlap_note_vi"]
     assert m1["flags_ky"] == []
     assert len(m1["auspicious_hours"]) == 6
+
+    # Ngày Hạc Thần tại thiên (2027-03-15 Quý Tỵ): không xung phương Hỷ/Tài Thần
+    heaven = evaluate_tet_day("2027-03-15", purpose="xuat_hanh")
+    assert heaven["directions"]["hac_than"]["in_heaven"] is True
+    assert heaven["directions"]["hac_than_overlap_note_vi"] is None
 
     m3 = evaluate_tet_day("2027-02-08", purpose="khai_truong")
     assert m3["lunar"]["label"] == "03/01"
