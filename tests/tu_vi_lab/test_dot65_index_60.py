@@ -18,7 +18,7 @@ def test_index_covers_all_32_merged_monographs_and_60_prs() -> None:
     for name in merged_32:
         assert name in md, f"Missing {name} in index"
     for tok in (
-        "60", "32", "71185", "168/168", "411 → 414", "1045654",
+        "mốc `60` PR", "Danh mục `32` chuyên khảo", "71185", "168/168", "411 → 414", "1045654",
         "#399", "#405", "#407", "#408", "#409", "#410", "#412",
         "5834", "5903", "17760", "37/39", "86/98", "40/17",
     ):
