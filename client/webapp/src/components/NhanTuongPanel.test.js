@@ -490,4 +490,39 @@ describe("NhanTuongPanel", () => {
     expect(host.textContent).toContain("Khai Xuân Dưỡng Thần (Băng Giám ch.1)");
     expect(host.querySelector(".nt-receipt").textContent).toContain("Chế độ xử lý tạm thời trên bộ nhớ");
   });
+
+  it("chạy ngay phân tích khi bấm hồ sơ mẫu 1 chạm và bật/tắt 5 đỉnh Ngũ Nhạc trên SVG", async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, status: 200, json: async () => MOCK_REPORT }));
+    vi.stubGlobal("fetch", fetchMock);
+    await mountPanel();
+
+    // Đủ 5 nhãn Ngũ Nhạc trên SVG mặc định
+    expect(host.querySelector(".svg-ngu-nhac")?.textContent).toContain("Nam Nhạc");
+    expect(host.querySelector(".svg-ngu-nhac")?.textContent).toContain("Bắc Nhạc");
+
+    // Bật tắt công tắc Ngũ Nhạc
+    const toggle = host.querySelector('input[aria-label="Hiện 5 điểm Ngũ Nhạc"]');
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change"));
+    await flush();
+    expect(host.querySelector(".svg-ngu-nhac")).toBeNull();
+
+    // Bấm 1 chạm mẫu "Thiếu ngủ · Selfie 30 cm" gửi ngay JSON không ảnh
+    const chips = [...host.querySelectorAll(".nt-demo-chip")];
+    expect(chips.length).toBe(4);
+    const selfieBtn = chips.find((b) => b.textContent.includes("Selfie 30 cm"));
+    selfieBtn.click();
+    await flush();
+    await flush();
+    const analyzeCalls = fetchMock.mock.calls.filter(([, o]) => o?.method === "POST");
+    expect(analyzeCalls.length).toBe(1);
+    const [, opts] = analyzeCalls[0];
+    const sent = JSON.parse(opts.body);
+    expect(sent.face.camera_distance_cm).toBe(30);
+    expect(sent.face.thieu_ngu).toBe(true);
+    expect(sent.face.mode).toBe("svg");
+
+    // Đủ 4 liên kết tải PDF công cộng trong phần tài liệu
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(4);
+  });
 });
