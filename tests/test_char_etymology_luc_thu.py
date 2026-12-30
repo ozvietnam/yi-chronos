@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử Tự điển Lục Thư (>=120 chữ đơn) & 36 Hư từ cổ văn AST (OZV-810 Mũi 1).
+"""Kiểm thử Tự điển Lục Thư (>=300 chữ đơn) & 36 Hư từ cổ văn AST (OZV-810 Mũi 1 Đợt 3).
 
 Tuân thủ chặt Kit PR #156 @ c3dd7eb (`ozvietnam/oz-deep-research`):
 - 3 nguồn `PUBLIC-DOMAIN` HTTP 200 (Thuyết Văn `/01../15`, Kinh Truyện Thích Từ, Khang Hi).
@@ -79,12 +79,15 @@ def test_pd_sources_and_trap_urls_separated():
         assert bad.lower() not in low, f"Phát hiện chuỗi bẫy/cấm trong gói JSON: {bad}"
 
 
-def test_pack_has_at_least_120_unique_chars_all_6_luc_thu_and_20_seeds():
+def test_pack_has_at_least_300_unique_chars_all_6_luc_thu_and_20_seeds():
+    from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY
+
     pack = load_char_etymology_pack()
     chars = pack["characters"]
-    assert len(chars) >= 120, f"Cần >= 120 chữ đơn, hiện có {len(chars)}"
+    assert len(chars) >= 300, f"Cần >= 300 chữ đơn, hiện có {len(chars)}"
     seen: set[str] = set()
     luc_thu_seen: set[str] = set()
+    schools_seen: set[str] = set()
     by_char = {}
     for entry in chars:
         ch = entry["char"]
@@ -92,10 +95,12 @@ def test_pack_has_at_least_120_unique_chars_all_6_luc_thu_and_20_seeds():
         seen.add(ch)
         by_char[ch] = entry
         luc_thu_seen.add(entry["lucThu"])
+        schools_seen.update(entry.get("schools") or ())
         res = validate_character_etymology_entry(entry)
         assert res["ok"] is True, f"{ch}: {res['errors']}"
 
     assert luc_thu_seen == set(YI_LUC_THU_CATEGORIES)
+    assert set(SCHOOL_PROJECTION_REGISTRY.keys()) <= schools_seen
     assert len(EXPECTED_DIAMOND_SEED_LUC_THU) == 20
     for ch, expected_lt in EXPECTED_DIAMOND_SEED_LUC_THU.items():
         assert ch in by_char, f"Thiếu chữ hạt giống {ch}"
@@ -129,7 +134,7 @@ def test_lookup_search_and_lexicon_4col_bridge():
     assert len(school_hits) >= 5
 
     rows = to_lexicon_4col_rows()
-    assert len(rows) >= 120
+    assert len(rows) >= 300
     for r in rows[:5]:
         assert r["source_license_spdx"] == "PUBLIC-DOMAIN"
         assert r["han_co"] and r["viet_han_viet"] and r["viet_giai_nghia"]
