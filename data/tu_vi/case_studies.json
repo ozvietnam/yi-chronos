@@ -158,7 +158,7 @@
           "name_zh": "孔子 (孔尼仲)",
           "era": "Xuân Thu Lỗ Quốc (~551-479 BC)",
           "title": "Tổ Nho gia · Vạn Thế Sư Biểu",
-          "lesson": "Suốt đời chu du chư hầu giảng đạo. Hậu thế tôn 'Chí Thánh Tiên Sư'. Lá số Q4: 庚戌年十一月初一子时, Thổ ngũ cục.",
+          "lesson": "Suốt đời chu du chư hầu giảng đạo. Hậu thế tôn 'Chí Thánh Tiên Sư'. Bản chép Q4 ghi 庚戌年十一月初一子时, Thổ ngũ cục (phép tính chuẩn: Hỏa lục cục (6)).",
           "wiki_zh": "孔子"
         }
       ]
@@ -179,7 +179,7 @@
       "source_ref": {
         "primary": "Q4 chart visual p0199-p0200 (image 7270a850...170a.jpg left)",
         "q3_reference": "Q3 p0188: 'Trọng Do (Tử Lộ) dũng mãnh, Liêm Trinh nhập miếu hội tướng quân'",
-        "verified_by": "Phase A Batch 1 (2026-05-20) & Đợt 23 audit"
+        "verified_by": "Đối chiếu bản in Q3/Q4 và kiểm toán thuật toán an sao"
       },
       "key_phrase_hv": "Trọng Do dũng mãnh, Liêm Trinh nhập miếu hội tướng quân",
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
