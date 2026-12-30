@@ -194,7 +194,7 @@ def _Q13_dia_khong_at_phuc_or_phu_or_tu(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q14-Q18: cross-bind sao đôi/Hóa/combo Phúc Đức (mở rộng 2026-06-08) ──
+# ─── Q14-Q18: cross-bind sao đôi/Hóa/combo Phúc Đức ──
 
 # Map combo chính tinh Phúc Đức → cảnh báo cross-bind Phu Thê
 _PHUC_DUC_COMBO_WARN = {
@@ -342,7 +342,7 @@ def _Q18_menh_thien_tuong_co_doc(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q19-Q21: từ thâm nhuần vòng 1 Trung Châu Q2 (Anh confirm ứng nghiệm 2026-06-08) ──
+# ─── Q19-Q21: từ thâm nhuần vòng 1 Trung Châu Q2 ──
 
 def _Q19_tu_vi_phu_the_tai_da_co_quan(la_so: dict) -> dict[str, Any]:
     """Q19: Tử Vi tọa Phu Thê + KHÔNG có Phủ-Tướng / Tả-Hữu / Khôi-Việt / Xương-Khúc
@@ -352,8 +352,6 @@ def _Q19_tu_vi_phu_the_tai_da_co_quan(la_so: dict) -> dict[str, Any]:
     'Tử Vi nhập miếu không có Bách Quan Triều Củng thì còn khá, nếu lạc hãm mà
     còn không có Bách Quan Triều Củng, là Tại Dã Cô Quân'.
 
-    Anh confirm 2026-06-08: Phu Thê Mão = Tử Vi + Tham Lang, không phụ tinh
-    nào → ứng paradigm này.
     """
     pal = _stars_at_named_palace(la_so, "Phu Thê")
     chinh = set(pal["chinh_tinh"])
@@ -401,9 +399,6 @@ def _Q20_thai_duong_ham_sinh_dem(la_so: dict) -> dict[str, Any]:
     tọa Mệnh, Thái Dương lạc hãm càng không nên... bản thân dễ bị nạn tai,
     bệnh tật, nhất là chủ về bệnh hệ tuần hoàn, hệ thần kinh. Nếu ánh sáng
     của Thái Dương quá thịnh hoặc quá yếu, thì dễ mắc bệnh tật ở mắt'.
-
-    Anh confirm 2026-06-08: anh sinh giờ Tý + Thái Dương ở Tật Ách Tý HÃM →
-    paradigm ứng nghiệm bệnh mắt/tim mạch (anh xác nhận thực tế).
 
     Mở rộng paradigm sách: KHÔNG chỉ Thái Dương tọa Mệnh, mà Thái Dương HÃM ở
     bất kỳ cung nào + sinh đêm cũng có khả năng ứng.
@@ -483,7 +478,6 @@ def _Q21_thien_co_thai_am_tu_tuc(la_so: dict) -> dict[str, Any]:
     - Tị/Hợi: Thiên Cơ bình + Thái Âm đối — hao phí trong chuyện theo đuổi
       người khác giới (sách p21)
 
-    Anh confirm 2026-06-08: con anh đúng paradigm.
     """
     pal = _stars_at_named_palace(la_so, "Tử Tức") or _stars_at_named_palace(la_so, "Tử Nữ")
     if not pal:
@@ -528,7 +522,7 @@ def _Q21_thien_co_thai_am_tu_tuc(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q22-Q24: từ thâm nhuần vòng 2 Trung Châu Q2 (Anh confirm 2026-06-08) ──
+# ─── Q22-Q24: từ thâm nhuần vòng 2 Trung Châu Q2 ──
 
 # 6 cặp sao đôi cát (Trung Châu Q2 p30 — Vương Đình Chi)
 _PAIRS_CAT = [
@@ -577,7 +571,6 @@ def _Q22_sao_doi_cap_3_cung(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 p30: 'Sao đôi đủ cặp đồng cung, sức mạnh lớn hơn 3-4
     sao lẻ trong lục cát phân tán.'
 
-    Anh: Phúc Đức Mùi có Tả-Hữu ĐÔI ✓ + Thiên Việt LẺ ⚠ — đã verify.
     """
     results = {}
     for palace in ("Mệnh", "Phúc Đức", "Phu Thê"):
@@ -632,7 +625,6 @@ def _Q23_vu_pha_ty_hoi_nong_nay(la_so: dict) -> dict[str, Any]:
     không có kế hoạch dài lâu, hay vì xung động nhất thời mà dẫn đến thất
     bại. Cổ nhân nói: Vũ-Phá khó quý hiển.'
 
-    Anh confirm 2026-06-08: 'hay nóng nảy ra quyết định lớn'.
     """
     # Tìm Vũ Khúc + Phá Quân đồng cung
     chinh = la_so.get("chinh_tinh", {}) or {}
@@ -683,7 +675,6 @@ def _Q24_vu_pha_sat_thien_di_tai_nan(la_so: dict) -> dict[str, Any]:
     Mở rộng paradigm: KHÔNG chỉ lưu niên, mà Thiên Di gốc có Vũ-Phá + sát
     cũng có cảnh báo.
 
-    Anh confirm 2026-06-08: 'tai nạn thì có, cũng gọi là cách xa nhà'.
     """
     # Tìm cung Thiên Di
     thien_di_pal = _stars_at_named_palace(la_so, "Thiên Di")
@@ -722,7 +713,7 @@ def _Q24_vu_pha_sat_thien_di_tai_nan(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q29 + Q35 + Q40: từ thâm nhuần vòng 3-5 Trung Châu Q2 (2026-06-08) ──
+# ─── Q29 + Q35 + Q40: từ thâm nhuần vòng 3-5 Trung Châu Q2 ──
 
 # Bảng tam hợp chi năm → cung Mệnh (Vương Đình Chi p64)
 _TAM_HOP_CUNG_MENH = {
@@ -746,8 +737,6 @@ def _Q29_tham_lang_vuong_chi_nam_tam_hop(la_so: dict) -> dict[str, Any]:
     Phu Thê: nếu bạn đời có Tham Lang vượng + sinh chi năm KHÔNG tam hợp
     với cung Phu Thê → bạn đời chủ dục tình.
 
-    Anh confirm 2026-06-08: 'có phần đúng' — Tham Lang Phu Thê Mão + Mậu
-    Thìn (tam hợp Thủy = Tý) → KHÔNG tam hợp với Mão (tam hợp Mộc).
     """
     chinh = la_so.get("chinh_tinh", {}) or {}
     tham_idx = chinh.get("Tham Lang")
@@ -818,7 +807,6 @@ def _Q35_thien_tuong_menh_giap_cuc(la_so: dict) -> dict[str, Any]:
     - Tài Ấm Giáp Ấn (CÁT): Cự Hóa Lộc + Thiên Lương giáp → tài+ấm phủ ấn
     - Hình Kỵ Giáp Ấn (HUNG): 1 cung Kình Dương + 1 cung Hóa Kỵ giáp
 
-    Anh confirm 2026-06-08: 'gia đình luôn che chở anh' — đúng Tài Ấm.
     """
     pal_menh = _stars_at_named_palace(la_so, "Mệnh")
     if "Thiên Tướng" not in pal_menh["chinh_tinh"]:
@@ -894,7 +882,7 @@ def _Q35_thien_tuong_menh_giap_cuc(la_so: dict) -> dict[str, Any]:
             ),
         }
 
-    # Tổ hợp lai (anh ứng — Tài Ấm thiếu Hóa Lộc + Kình Dương 1 cung)
+    # Tổ hợp lai
     parts = []
     if has_cu_giap and has_luong_giap:
         parts.append("Cự Môn + Thiên Lương giáp Mệnh (cấu trúc TÀI ẤM)")
@@ -930,8 +918,6 @@ def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
 
     Logic ngược lại: Tướng tốt + Phủ tốt → cả hai cộng hưởng cát.
 
-    Anh confirm 2026-06-08: 'có ý đúng' — Tướng Mệnh Tỵ + Phủ Tài Bạch Sửu
-    cả 2 đều KHÔNG xấu.
     """
     pal_menh = _stars_at_named_palace(la_so, "Mệnh")
     chinh_menh = set(pal_menh["chinh_tinh"])
@@ -1026,7 +1012,7 @@ def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q54 + Q57: từ thâm nhuần vòng 6-8 Trung Châu Q2 (2026-06-08) ──
+# ─── Q54 + Q57: từ thâm nhuần vòng 6-8 Trung Châu Q2 ──
 
 def _Q54_khong_kiep_doi_xung_menh(la_so: dict) -> dict[str, Any]:
     """Q54: Địa Không + Địa Kiếp đối xung Mệnh (Thiên Di) HOẶC đồng cung Mệnh
@@ -1037,8 +1023,6 @@ def _Q54_khong_kiep_doi_xung_menh(la_so: dict) -> dict[str, Any]:
     lúc còn nhỏ tuổi bất lợi, không được cha mẹ che chở, hay đau yếu, nghèo
     khó, hoặc nhiều tai ách.'
 
-    Anh confirm 2026-06-08: 'lúc nhỏ nhà nghèo, xa cha mẹ từ 10 tuổi,
-    không có khó khăn lớn' → ỨNG phần nghèo + xa cha mẹ.
     """
     menh_idx = _palace_index(la_so, "Mệnh")
     if menh_idx is None:
@@ -1094,7 +1078,6 @@ def _Q57_da_la_cung_luc_than(la_so: dict) -> dict[str, Any]:
     - Đà La (mở rộng) thủ Huynh Đệ → bất hòa hoặc xa cách anh chị em
       (Đà La âm ỉ kéo dài → quan hệ dây dưa, không công khai xung đột)
 
-    Anh confirm 2026-06-08: 'chị em ở xa, ít qua lại' — ỨNG Đà La Huynh Đệ.
     """
     sat_tinh = la_so.get("sat_tinh", {}) or {}
     da_la_idx = sat_tinh.get("Đà La")
@@ -1143,7 +1126,7 @@ def _Q57_da_la_cung_luc_than(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q71 + Q72: từ vòng 10 Trung Châu Q2 (2026-06-08, Anh confirm 2/2) ──
+# ─── Q71 + Q72: từ vòng 10 Trung Châu Q2 ──
 
 def _Q71_pha_toai_tai_tinh(la_so: dict) -> dict[str, Any]:
     """Q71: Phá Toái đồng cung với tài tinh (Vũ Khúc / Thiên Phủ / Thái Âm
@@ -1152,7 +1135,6 @@ def _Q71_pha_toai_tai_tinh(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 p150: 'Phá Toái đồng độ với các sao tiền tài chủ về
     làm yếu tài khí, có chút tiền ắt cũng phải hao tốn một phần.'
 
-    Anh confirm 2026-06-08: 'đúng' — Phá Toái + Thiên Phủ Tài Bạch Sửu.
     """
     sao_le = la_so.get("sao_le", {}) or {}
     pha_toai_idx = sao_le.get("Phá Toái")
@@ -1220,7 +1202,6 @@ def _Q72_phuong_cac_menh(la_so: dict) -> dict[str, Any]:
     - Phúc Đức: thiên hướng nghệ thuật
     - Sự Nghiệp / Tài Bạch: thu hoạch nhờ tài nghệ
 
-    Anh: Phượng Các Phụ Mẫu Ngọ (LẺ, Long Trì Huynh Đệ Thìn).
     """
     sao_q2 = la_so.get("sao_q2", {}) or {}
     pc_idx = sao_q2.get("Phượng Các")
@@ -1288,7 +1269,7 @@ def _Q72_phuong_cac_menh(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q101-Q103: CHƯƠNG CỐT cho lá số anh — §4.4 Tử Vi Mão/Dậu ──
+# ─── Q101-Q103: CHƯƠNG CỐT
 
 def _Q101_thien_tuong_ty_hoi_menh(la_so: dict) -> dict[str, Any]:
     """Q101 ⭐⭐⭐: Thiên Tướng độc tọa Mệnh Tỵ HOẶC Hợi = "ỔN NHẤT trong 12 cung".
@@ -1357,7 +1338,7 @@ def _Q101_thien_tuong_ty_hoi_menh(la_so: dict) -> dict[str, Any]:
 
     parts.append(
         "Lưu ý: Thiên Tướng = 'ấn tinh' → thiếu tính độc lập, dễ phải nhờ "
-        "trợ lực để tự chủ. Q40 'Phùng Tướng khán Phủ' đã xét Phủ tốt → "
+        "trợ lực để tự chủ. Phép 'Phùng Tướng khán Phủ' đã xét Phủ tốt → "
         "không kéo Tướng vào xấu."
     )
 
@@ -1385,8 +1366,6 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     - Thiên Diêu đồng cung + đào hoa hội = DỤC TÌNH
     - Xương-Khúc đồng cung = tăng DỤC TÌNH
 
-    Anh: Tử-Tham Phu Thê Mão + Tham Hóa Lộc → VẬT CHẤT
-    + Hàm Trì Dậu đối Mão (hội Tam Phương Tứ Chính) → có yếu tố DỤC TÌNH NHẸ
     """
     pal_phu = _stars_at_named_palace(la_so, "Phu Thê")
     chinh_phu = set(pal_phu["chinh_tinh"])
@@ -1474,7 +1453,7 @@ def _Q103_tu_tham_mao_dau_phu_the(la_so: dict) -> dict[str, Any]:
     }
 
 
-# ─── Q105 + Q106: từ vòng 17 §4.4.5 + §4.4.4 (Anh confirm 2/2 nuanced) ──
+# ─── Q105 + Q106: từ vòng 17 §4.4.5 + §4.4.4 ──
 
 def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
     """Q105 ⭐⭐: Liêm-Thất tại Phúc Đức Mùi/Sửu → "Hùng Tú Kiển Nguyên Cách"
@@ -1486,9 +1465,6 @@ def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
     thành đại nghiệp. Ngược lại 'CƯƠNG BẠO' — lục thân lạnh nhạt, nạn tai,
     bôn ba vất vả."
 
-    Anh confirm 2026-06-08: "đúng" — Liêm-Thất Phúc Đức Mùi + Tả-Hữu đôi
-    + Hữu Bật Hóa Khoa, NHƯNG thiếu Xương-Khúc + Lộc Tồn → PHẤN CHẤN
-    không đầy đủ (gian khổ thành quả nhưng không đại nghiệp tột bậc).
     """
     pal = _stars_at_named_palace(la_so, "Phúc Đức")
     chinh = set(pal["chinh_tinh"])
@@ -1508,7 +1484,7 @@ def _Q105_liem_that_phuc_duc_hung_tu(la_so: dict) -> dict[str, Any]:
     pos = []   # yếu tố tích cực
     neg = []   # yếu tố tiêu cực / thiếu
 
-    # 1. Tại Mùi (anh có) → cách Mùi tốt hơn Sửu
+    # 1. Tại Mùi → cách Mùi tốt hơn Sửu
     if phuc_branch == "Mùi":
         pos.append("Mùi (cách Hùng Tú Kiển Nguyên tại Mùi)")
     else:
@@ -1584,9 +1560,6 @@ def _Q106_thien_luong_ngo_phu_mau(la_so: dict) -> dict[str, Any]:
     "Thiên Lương Ngọ tất sẽ mang tính 'cô độc và hình khắc' vì Thái Dương
     đối cung Tý lạc hãm. Quan hệ lục thân không cát tường."
 
-    Anh confirm 2026-06-08: "chị cả rất quan tâm, chị 2 thì bình thường,
-    ai cũng bận cả" → KHÔNG phải hình khắc tuyệt đối. Em REFINE paradigm:
-    KHÔNG đoạn tuyệt, NHƯNG quan hệ thường ngày không gắn bó sâu sắc.
     """
     pal = _stars_at_named_palace(la_so, "Phụ Mẫu")
     chinh = set(pal["chinh_tinh"])
@@ -1636,9 +1609,6 @@ def _Q107_liem_that_doat_kiem_tien_an_tu(la_so: dict) -> dict[str, Any]:
     là "ĐOẠT SỨC KIẾM TIỀN, thu vào cho thật nhiều, mà KHÔNG THIẾT MỘT THỨ
     GÌ KHÁC, đời người ít hưởng thụ."
 
-    REFINED (founder confirm 2026-06-08): "thỉnh thoảng cũng thích ẩn tu,
-    không màng danh lợi. ĐÚNG". → Layer hai: paradigm KHÔNG thuần vật chất,
-    có chiều sâu tâm linh / ẩn dật xen kẽ.
     """
     pd_stars = _stars_at_named_palace(la_so, "Phúc Đức")
     pd_chinh = pd_stars["chinh_tinh"]
@@ -1671,8 +1641,6 @@ def _Q112_thien_tuong_loc_ton_an_tam_o_nha(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 §4.4.3 p347: Thiên Tướng Tỵ/Hợi = "ổn nhất 12 cung".
     Đối cung Vũ-Phá + Không-Kiếp → asymmetric paradigm Mệnh-Thiên Di.
 
-    REFINED (founder confirm 2026-06-08): "cảm giác AN TÂM KHI Ở NHÀ" —
-    paradigm tích cực (không cảnh báo nặng), chỉ đặc tả tính chất.
     """
     menh_stars = _stars_at_named_palace(la_so, "Mệnh")
     menh_chinh = menh_stars["chinh_tinh"]
@@ -1729,7 +1697,6 @@ def _Q127_thien_tuong_tham_moi_truong(la_so: dict) -> dict[str, Any]:
     xem trọng việc GIÁP CUNG. Thiên Tướng KHÔNG có bản chất cố định, mà
     THẤM theo môi trường + người xung quanh."
 
-    Anh confirm 2026-06-08: "1 có" → ứng nghiệm.
     """
     menh_stars = _stars_at_named_palace(la_so, "Mệnh")
     if not any("Thiên Tướng" in s for s in menh_stars["chinh_tinh"]):
@@ -1753,8 +1720,6 @@ def _Q128_thien_luong_phu_mau_am_tinh(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 p539 §5.1.12: "Thiên Lương = 'ấm tinh' — che chở
     thuộc TINH THẦN, KHÔNG VẬT CHẤT. Phải gặp NẠN TAI TRƯỚC rồi mới hóa giải."
 
-    Anh confirm 2026-06-08: "2 đúng" → ứng nghiệm. Refine/cross-bind Q54
-    "xa cha mẹ từ 10 tuổi" + Q106 "ai cũng bận".
     """
     pm_stars = _stars_at_named_palace(la_so, "Phụ Mẫu")
     if not any("Thiên Lương" in s for s in pm_stars["chinh_tinh"]):
@@ -1780,7 +1745,6 @@ def _Q131_an_tu_tham_luyen_tran(la_so: dict) -> dict[str, Any]:
     cảm thấy đời người HƯ ẢO, bước vào cửa PHẬT, ĐẠO. Có điều, nếu Thiên
     Phủ gặp SAO LỘC, thì trước sau vẫn THAM LUYẾN DUYÊN TRẦN."
 
-    Anh confirm 2026-06-08: "3 đúng" → ứng nghiệm chính xác chân dung anh.
     """
     pd_stars = _stars_at_named_palace(la_so, "Phúc Đức")
     td_stars = _stars_at_named_palace(la_so, "Thiên Di")
@@ -1805,7 +1769,7 @@ def _Q131_an_tu_tham_luyen_tran(la_so: dict) -> dict[str, Any]:
 
     return {
         "detected": True,
-        "is_cat": True,  # paradigm trung tính-tích cực, chân dung anh
+        "is_cat": True,  # paradigm trung tính-tích cực
         "paradigm": (
             "🕉 Thất Sát Phúc Đức + Không-Kiếp Thiên Di + Lộc Tồn Mệnh — sách "
             "Trung Châu Q2 tr.544 ghi nhận thế vừa hướng về đời sống tinh "
@@ -1821,11 +1785,6 @@ def _Q134_tu_tham_phu_the_vo_nhan_vat_chinh(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 p569 §5.3.1: "Tử-Tham gặp cát tinh — KHÔNG được coi
     là 'đào hoa phạm chủ'; mà chủ về VỢ CHỒNG CÓ THỂ CÙNG NHAU SÁNG LẬP
     SỰ NGHIỆP, NHƯNG NGƯỜI BẠN ĐỜI PHẢI LÀ NHÂN VẬT CHÍNH CỦA SỰ NGHIỆP."
-
-    Founder confirm 2026-06-08: "gần đúng — chủ thuê nhà chung của 2
-    công ty" → REFINED: bạn đời là chủ sở hữu / đứng tên pháp lý (không
-    nhất thiết là người dẫn dắt vận hành — mệnh tạo vẫn quản, nhưng tài
-    sản trên giấy ở bạn đời).
 
     NOTE: Paradigm chính ứng nghiệm cho nam (vợ đứng tên). Nữ mệnh cùng
     cấu hình → chồng có thể là chủ sở hữu pháp lý — tinh hệ thuần dục
@@ -1858,7 +1817,6 @@ def _Q135_nam_tu_vi_phu_the_vo_nen_co_su_nghiep(la_so: dict) -> dict[str, Any]:
     nhiều sẽ PHÁT HUY TÀI LÃNH ĐẠO Ở GIA ĐÌNH, thậm chí biến thành KHÔNG
     CHẾ CHỒNG."
 
-    Anh confirm 2026-06-08: "2 đúng" → ứng nghiệm.
     """
     gender = la_so.get("gender", "")
     if "nam" not in str(gender).lower():
@@ -1886,9 +1844,6 @@ def _Q139_thien_di_di_xa_khong_dinh_cu(la_so: dict) -> dict[str, Any]:
     Sách Trung Châu Q2 p738 §5.7.4: "Vũ-Phá có sát tinh hội — ở nơi xa
     NHIỀU THỊ PHI PHỨC TẠP, PHÁ TÁN... bị kẹt luôn ở tha hương."
 
-    Anh confirm 2026-06-08: "đi xa thôi, không chắc là nước ngoài"
-    → REFINED: đi xa (trong / ngoài nước) → tránh định cư lâu dài, nhất
-    là môi trường mới hoàn toàn.
     """
     td_stars = _stars_at_named_palace(la_so, "Thiên Di")
     td_chinh = td_stars["chinh_tinh"]
@@ -1921,7 +1876,7 @@ def luat_lien_cung(la_so: dict) -> dict[str, Any]:
 
     Q10-Q13: detect Xương-Khúc + Văn Khúc Hóa Kỵ + Địa Không (cấu trúc giáp)
     Q14-Q18: detect combo Phúc Đức + sao đôi + Hóa cát + Mệnh Tướng cô độc
-    Q19-Q21: từ thâm nhuần vòng 1 Trung Châu Q2 (2026-06-08, Anh confirm ứng nghiệm)
+    Q19-Q21: mở rộng từ sách Trung Châu Q2.
 
     Output structure: backward-compat với v2, thêm field `quy_luat_v3`.
     """
@@ -1938,38 +1893,38 @@ def luat_lien_cung(la_so: dict) -> dict[str, Any]:
         "16_khoi_viet_phuc_duc": _Q16_khoi_viet_at_phuc_duc(la_so),
         "17_cat_hoa_phuc_duc": _Q17_cat_hoa_at_phuc_duc(la_so),
         "18_menh_thien_tuong_co_doc": _Q18_menh_thien_tuong_co_doc(la_so),
-        # Từ vòng 1 thâm nhuần Trung Châu Q2 (2026-06-08)
+        # Từ vòng 1 thâm nhuần Trung Châu Q2
         "19_tu_vi_phu_the_tai_da_co_quan": _Q19_tu_vi_phu_the_tai_da_co_quan(la_so),
         "20_thai_duong_ham_sinh_dem": _Q20_thai_duong_ham_sinh_dem(la_so),
         "21_thien_co_thai_am_tu_tuc": _Q21_thien_co_thai_am_tu_tuc(la_so),
-        # Từ vòng 2 thâm nhuần Trung Châu Q2 (2026-06-08, Anh confirm)
+        # Từ vòng 2 thâm nhuần Trung Châu Q2
         "22_sao_doi_cap_3_cung": _Q22_sao_doi_cap_3_cung(la_so),
         "23_vu_pha_ty_hoi_nong_nay": _Q23_vu_pha_ty_hoi_nong_nay(la_so),
         "24_vu_pha_sat_thien_di": _Q24_vu_pha_sat_thien_di_tai_nan(la_so),
-        # Từ vòng 3+4+5 thâm nhuần Trung Châu Q2 (2026-06-08, Anh confirm 3/3)
+        # Từ vòng 3+4+5 thâm nhuần Trung Châu Q2
         "29_tham_lang_chi_nam_tam_hop": _Q29_tham_lang_vuong_chi_nam_tam_hop(la_so),
         "35_thien_tuong_menh_giap_cuc": _Q35_thien_tuong_menh_giap_cuc(la_so),
         "40_phung_phu_khan_tuong": _Q40_phung_phu_khan_tuong(la_so),
-        # Từ vòng 6+7+8 thâm nhuần Trung Châu Q2 (2026-06-08, Anh confirm 2/3)
+        # Từ vòng 6+7+8 thâm nhuần Trung Châu Q2
         "54_khong_kiep_doi_xung_menh": _Q54_khong_kiep_doi_xung_menh(la_so),
         "57_da_la_cung_luc_than": _Q57_da_la_cung_luc_than(la_so),
-        # Từ vòng 9+10+11 thâm nhuần Trung Châu Q2 (2026-06-08, Anh confirm 2/2)
+        # Từ vòng 9+10+11 thâm nhuần Trung Châu Q2
         "71_pha_toai_tai_tinh": _Q71_pha_toai_tai_tinh(la_so),
         "72_phuong_cac_menh": _Q72_phuong_cac_menh(la_so),
-        # Từ vòng 16 CHƯƠNG CỐT lá số anh — §4.4 Tử Vi Mão/Dậu (2026-06-08)
+        # Từ vòng 16 CHƯƠNG CỐT
         "101_thien_tuong_ty_hoi_menh": _Q101_thien_tuong_ty_hoi_menh(la_so),
         "103_tu_tham_mao_dau_phu_the": _Q103_tu_tham_mao_dau_phu_the(la_so),
-        # Từ vòng 17 CHƯƠNG CỐT (Anh confirm 2/2, Q106 refined)
+        # Từ vòng 17 CHƯƠNG CỐT
         "105_liem_that_hung_tu_kien_nguyen": _Q105_liem_that_phuc_duc_hung_tu(la_so),
         "106_thien_luong_ngo_phu_mau": _Q106_thien_luong_ngo_phu_mau(la_so),
-        # Từ vòng 18+19 thâm nhuần Trung Châu Q2 (2026-06-08, Anh confirm)
+        # Từ vòng 18+19 thâm nhuần Trung Châu Q2
         "107_liem_that_doat_kiem_tien_an_tu": _Q107_liem_that_doat_kiem_tien_an_tu(la_so),
         "112_thien_tuong_loc_ton_an_tam_o_nha": _Q112_thien_tuong_loc_ton_an_tam_o_nha(la_so),
-        # Từ vòng 24+26 thâm nhuần §5.1 Cung Viên Luận (2026-06-08, Anh confirm 3/3)
+        # Từ vòng 24+26 thâm nhuần §5.1 Cung Viên Luận
         "127_thien_tuong_tham_moi_truong": _Q127_thien_tuong_tham_moi_truong(la_so),
         "128_thien_luong_phu_mau_am_tinh": _Q128_thien_luong_phu_mau_am_tinh(la_so),
         "131_an_tu_tham_luyen_tran": _Q131_an_tu_tham_luyen_tran(la_so),
-        # Từ vòng 27+29 thâm nhuần §5.3 Phu Thê + §5.7 Thiên Di (2026-06-08, Anh confirm 3/4)
+        # Từ vòng 27+29 thâm nhuần §5.3 Phu Thê + §5.7 Thiên Di
         "134_tu_tham_phu_the_vo_chu_so_huu": _Q134_tu_tham_phu_the_vo_nhan_vat_chinh(la_so),
         "135_nam_tu_vi_phu_the_vo_su_nghiep": _Q135_nam_tu_vi_phu_the_vo_nen_co_su_nghiep(la_so),
         "139_thien_di_di_xa_khong_dinh_cu": _Q139_thien_di_di_xa_khong_dinh_cu(la_so),
