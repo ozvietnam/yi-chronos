@@ -1,0 +1,101 @@
+{
+  "total_variants": 101,
+  "q1_variants": 28,
+  "q2_variants": 73,
+  "skipped_short_lt2_han": 1,
+  "dao_tang_1445": {
+    "ban_in_khac_only": 10,
+    "ban_dang_dich_only": 0,
+    "both": 2,
+    "p_two_sided_binomial": 0.001953,
+    "exclusive_witnesses": [
+      {
+        "q": "Q1",
+        "trang_in": 45,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "地动",
+        "ban_in_khac": "地劫",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 68,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "甲子辰",
+        "ban_in_khac": "申子辰",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 90,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "无机",
+        "ban_in_khac": "天机",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 91,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "陷城",
+        "ban_in_khac": "陷地",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 96,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "通房",
+        "ban_in_khac": "偏房",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 100,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "三杀会",
+        "ban_in_khac": "三方会",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 119,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "未名",
+        "ban_in_khac": "未免",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 119,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "必主伤",
+        "ban_in_khac": "必刑伤",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 121,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "相后",
+        "ban_in_khac": "相侵",
+        "can_cu": "ban_in_khac"
+      },
+      {
+        "q": "Q2",
+        "trang_in": 123,
+        "match": "ban_in_khac",
+        "ban_dang_dich": "此遇",
+        "ban_in_khac": "若遇",
+        "can_cu": "ban_in_khac"
+      }
+    ]
+  },
+  "toan_thu_viet": {
+    "ban_in_khac_only": 71,
+    "ban_dang_dich_only": 0,
+    "both": 20
+  },
+  "json_leaks_count": 0,
+  "json_leaks": []
+}
