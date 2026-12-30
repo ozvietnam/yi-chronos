@@ -4,9 +4,9 @@ Chuyên khảo này quét vét cạn (`exhaustive sweep`) đủ **`518.400` lá 
 - `data/tu_vi/nguyet_do_dieu_kien.json`: **`371` luật** → **`402` cặp `(luật, cung)`** (mặc định dùng bảng độ sáng `""` / *Tân Biên*).
 - `data/tu_vi/ham_so_han.json`: **`122` luật** vận hạn *Tử Vi Hàm Số* (đo cả `at_menh` lẫn `any_12` — xuất hiện ít nhất `1/12` cung khi hạn đi qua).
 
-Mọi số liệu trích trực tiếp từ [`so-lieu-dot-69-nguyet-do-ham-so-518k.json`](so-lieu-dot-69-nguyet-do-ham-so-518k.json), tái lập `100%` bằng `scripts/tu_vi_lab/kiem_chung_dot_69_nguyet_do_ham_so.py` (**`181,61 s`**, theo dõi đồng bộ **`74` sao**, đối chứng chéo **`0 / 147.900` sai lệch** trên `300` lá ngẫu nhiên cố định hạt giống `20261231` với `La.dung()` thật).
+Mọi số liệu trích trực tiếp từ [`so-lieu-dot-69-nguyet-do-ham-so-518k.json`](so-lieu-dot-69-nguyet-do-ham-so-518k.json), tái lập `100%` bằng `scripts/tu_vi_lab/kiem_chung_dot_69_nguyet_do_ham_so.py` (**`182,67 s`**, theo dõi đồng bộ **`74` sao**, duyệt đủ cả `2` cung cho `tuan`/`triet` trong `ham_so_han.json`, đối chứng chéo **`0 / 147.900` sai lệch** trên `300` lá ngẫu nhiên cố định hạt giống `20261231` với `La.dung()` thật).
 
-> Lưu ý cách đọc: phần xác suất, bất biến vị trí sao và độ lệch giữa các bảng là **sự thật toán học tất định** của bộ mã hiện hành. Các lời kinh nghiệm cổ nhân / diễn giải video mang tính xác suất tham chiếu và tôn trọng nguồn trích dẫn, không phải phán định số phận cứng.
+> Lưu ý cách đọc: phép đo là kiểm một nhân tố (`OAT`: đổi độ sáng giữ Tứ Hóa `mac_dinh`, đổi Tứ Hóa giữ độ sáng `""` / *Tân Biên*). Phần xác suất, bất biến vị trí sao và độ lệch giữa các bảng là **sự thật toán học tất định** của bộ mã hiện hành. Các lời kinh nghiệm cổ nhân / diễn giải video mang tính xác suất tham chiếu và tôn trọng nguồn trích dẫn, không phải phán định số phận cứng.
 
 ---
 
@@ -20,16 +20,19 @@ Mọi số liệu trích trực tiếp từ [`so-lieu-dot-69-nguyet-do-ham-so-51
 
 ---
 
-## 2. Hai luật "tắt trắng `0`" khi đổi sang *Toàn Thư* / *Trung Châu*
+## 2. Ba luật "tắt trắng `0`" khi đổi sang *Toàn Thư* / *Trung Châu*
 
-Dù không có luật nào chết ở bảng mặc định (`""` / *Tân Biên*), có **`2` luật rơi về đúng `0 / 518.400`** ngay khi đổi bảng độ sáng:
+Dù không có luật nào chết ở bảng mặc định (`""` / *Tân Biên*), có **`3` luật rơi về đúng `0 / 518.400`** ngay khi đổi bảng độ sáng:
 
 | Bảng · Mã | Cung / Sao · `khi` | `mac_dinh` / `tan_bien` | `toan_thu` | `trung_chau` |
 | --- | --- | ---: | ---: | ---: |
 | `nguyet_do` `#1083253` | `menh` · `co:tham_lang,kinh_duong toi:tham_lang` | **`1.584`** (`0,3056%`) | **`0`** | **`0`** |
+| `nguyet_do` `#1083397` | `phu_the` · `gioi:F co:thai_am sang:thai_duong` | **`3.744`** (`0,7222%`) | `1.296` (`0,2500%`) | **`0`** |
 | `ham_so_han` `#30015` | `that_sat` · `toi:that_sat` | **`165.888`** (`32,00%`) | **`0`** | `44.928` (`8,67%`) |
 
-Ngoài ra biên độ chênh lệch lớn nhất ở `nguyet_do` là `#1083276` (`phu_the`, `co:thien_dong toi:thien_dong`: **`21.024`** ở *Tân Biên* / mặc định so với **`9.504`** ở *Toàn Thư* / *Trung Châu*, lệch **`2,21×`**), và `#1083278` (`menh`, `toimot:* khonghoi:hoa_loc,hoa_quyen,hoa_khoa`: **`38.544`** vs **`20.592`** ở *Toàn Thư* vs **`24.000`** ở *Trung Châu*).
+Ngoài ra, biên độ chênh lệch lớn nhất theo tỉ lệ trong các luật khác `0` ở cả `4` bảng của `nguyet_do` là `#1083276` (`phu_the`, `co:thien_dong toi:thien_dong`: **`21.024`** ở *Tân Biên* / mặc định so với **`9.504`** ở *Toàn Thư* / *Trung Châu*, lệch **`2,21×`**; nếu xét cả luật rơi `0` thì `#1083397` lệch **`2,89×`** giữa `3.744` và `1.296` trước khi tắt về `0` ở *Trung Châu*), còn biên độ tuyệt đối lớn nhất là `#1083305` (`phu_the`, `toimot:*`: **`136.224`** vs **`75.744`** ở *Toàn Thư*, lệch **`60.480`** lá). Riêng `#1083278` (`menh`, `toimot:* khonghoi:hoa_loc,hoa_quyen,hoa_khoa`) đạt `38.544` vs `20.592` (*Toàn Thư*) vs `24.000` (*Trung Châu*) dưới nền Tứ Hóa `mac_dinh` *(lưu ý tương tác `OAT`: kết hợp `toan_thu_gian_the` + độ sáng `toan_thu` còn thấp hơn)*.
+
+*(Đếm `any_12` đã duyệt đủ cả `2` cung cho `tuan`/`triet` trong `ham_so_han.json`: `#30102` `380.736 / 437.760 / 389.952 / 380.736`, `#30103` `219.456 / 144.576 / 166.464 / 219.456`, `#30104` `377.856 / 440.640 / 397.440 / 377.856`, `#30105` `206.784 / 139.968 / 158.976 / 206.784`.)*
 
 ---
 

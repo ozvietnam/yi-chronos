@@ -7,7 +7,7 @@
 2. Độ nhạy theo `3` bảng Tứ Hóa (`mac_dinh`, `trung_chau`, `toan_thu_gian_the`) cho TẤT CẢ luật tham chiếu sao/cờ Tứ Hóa.
 3. Độ nhạy theo `4` bảng độ sáng (`""` mặc định của `nguyet_do`/`loi_han`, `toan_thu`, `trung_chau`, `tan_bien`) cho TẤT CẢ luật `sang/sangmot/toi/toimot/hoisang`.
 4. Đối chứng trực tiếp `300` lá ngẫu nhiên cố định hạt giống `20261231` với `La.dung()` thật (`0` sai lệch trên đủ `74` sao × `12` cung).
-5. Vệ sinh dữ liệu: trùng khóa, bước nhảy số trang / video.
+5. Ghi nhận rõ giới hạn kiểm một nhân tố (`OAT`: đổi độ sáng giữ Tứ Hóa `mac_dinh`, đổi Tứ Hóa giữ độ sáng `""`).
 
 Không dùng mô hình ngôn ngữ, không đường dẫn cá nhân, không dữ liệu đời tư.
 """
@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 
 from engine.tu_vi import an_sao as an
 from engine.tu_vi.khop_la import _CHINH, IDX_TO_CHI
-from engine.tu_vi.la_so_input_builder import CAN_VI_TO_CANON, build_la_so_input
+from engine.tu_vi.la_so_input_builder import build_la_so_input
 from engine.tu_vi.mieu_vuong_ham import nhom_sang
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.tu_hoa_phai import bang_tu_hoa
@@ -96,6 +96,9 @@ def _collect_all_stars(nd_rows: list[dict], hs_rows: list[dict]) -> list[str]:
             for _, mu, ds in doc_dieu_kien(br):
                 if mu in ("co", "mot", "khong", "hoi", "hoimot", "khonghoi", "it2", "sang", "sangmot", "toi", "toimot", "hoisang"):
                     stars.update(ds)
+                elif mu == "tai":
+                    for x in ds:
+                        stars.add(x.split("@")[0])
     stars.discard("*")
     return sorted(stars)
 
@@ -235,10 +238,9 @@ def main() -> int:
         dk = doc_dieu_kien(r["khi"])
         uses_hoa = any(mu in ("co", "mot", "khong", "hoi", "hoimot", "khonghoi", "it2") and any(s in HOA_STARS for s in ds) for _, mu, ds in dk)
         uses_sang = any(mu in ("sang", "sangmot", "toi", "toimot", "hoisang") for _, mu, _ in dk)
-        has_gioi = any(mu == "gioi" for _, mu, _ in dk)
         nd_rules.append({
             "idx": idx, "id": r["id"], "video": r["video"], "cungs": r["cung"], "khi": r["khi"],
-            "dk": dk, "cdk": compile_dk(dk), "uses_hoa": uses_hoa, "uses_sang": uses_sang, "has_gioi": has_gioi,
+            "dk": dk, "cdk": compile_dk(dk), "uses_hoa": uses_hoa, "uses_sang": uses_sang,
         })
 
     hs_rules = []
@@ -250,10 +252,9 @@ def main() -> int:
             for br in branches for _, mu, ds in br
         )
         uses_sang = any(mu in ("sang", "sangmot", "toi", "toimot", "hoisang") for br in branches for _, mu, _ in br)
-        has_gioi = any(mu == "gioi" for br in branches for _, mu, _ in br)
         hs_rules.append({
             "ma": r["ma"], "sao": r["sao"], "sao_bit": star_bit[r["sao"]], "khi": r["khi"], "trang": r["trang"],
-            "branches": branches, "c_branches": c_branches, "uses_hoa": uses_hoa, "uses_sang": uses_sang, "has_gioi": has_gioi,
+            "branches": branches, "c_branches": c_branches, "uses_hoa": uses_hoa, "uses_sang": uses_sang,
         })
 
     # Precompute brightness bitmasks
@@ -523,16 +524,21 @@ def main() -> int:
                                 if eval_cdk(nd_rules[r_idx]["cdk"], pm_md, ci, menh_i, than_i, g_code, sm_def, tm_def):
                                     arr_nd[p_idx] += 1
 
-                        # All ham_so_han rules under baseline mac_dinh + ""
+                        # All ham_so_han rules under baseline mac_dinh + "" (iterate ALL matching palaces for tuan/triet!)
                         for sb, idxs in hs_groups:
-                            p_ci = next((cx for cx in range(12) if pm_md[cx] & sb), -1)
-                            if p_ci < 0:
+                            p_cis = [cx for cx in range(12) if pm_md[cx] & sb]
+                            if not p_cis:
                                 continue
                             for h_i in idxs:
-                                if any(eval_cdk(cbr, pm_md, p_ci, menh_i, than_i, g_code, sm_def, tm_def) for cbr in hs_rules[h_i]["c_branches"]):
+                                cbrs = hs_rules[h_i]["c_branches"]
+                                hit_any = False
+                                for p_ci in p_cis:
+                                    if any(eval_cdk(cbr, pm_md, p_ci, menh_i, than_i, g_code, sm_def, tm_def) for cbr in cbrs):
+                                        hit_any = True
+                                        if p_ci == menh_i:
+                                            cnt_hs_menh["mac_dinh"][h_i] += 1
+                                if hit_any:
                                     cnt_hs_any["mac_dinh"][h_i] += 1
-                                    if p_ci == menh_i:
-                                        cnt_hs_menh["mac_dinh"][h_i] += 1
 
                         # Brightness sensitivity across the other 3 tables (ALL uses_sang rules under mac_dinh)
                         for sk in ("toan_thu", "trung_chau", "tan_bien"):
@@ -547,11 +553,12 @@ def main() -> int:
                                         arr_nsk[p_idx] += 1
                             arr_hsk = cnt_hs_sang_any[sk]
                             for sb, idxs in hs_sang_groups:
-                                p_ci = next((cx for cx in range(12) if pm_md[cx] & sb), -1)
-                                if p_ci < 0:
+                                p_cis = [cx for cx in range(12) if pm_md[cx] & sb]
+                                if not p_cis:
                                     continue
                                 for h_i in idxs:
-                                    if any(eval_cdk(cbr, pm_md, p_ci, menh_i, than_i, g_code, sm_k, tm_k) for cbr in hs_rules[h_i]["c_branches"]):
+                                    cbrs = hs_rules[h_i]["c_branches"]
+                                    if any(eval_cdk(cbr, pm_md, p_ci, menh_i, than_i, g_code, sm_k, tm_k) for p_ci in p_cis for cbr in cbrs):
                                         arr_hsk[h_i] += 1
 
                         # Tu Hoa sensitivity across trung_chau & toan_thu_gian_the
@@ -569,14 +576,19 @@ def main() -> int:
                                     if eval_cdk(nd_rules[r_idx]["cdk"], pm, ci, menh_i, than_i, g_code, sm_def, tm_def):
                                         arr_np[p_idx] += 1
                             for sb, idxs in hs_hoa_groups:
-                                p_ci = next((cx for cx in range(12) if pm[cx] & sb), -1)
-                                if p_ci < 0:
+                                p_cis = [cx for cx in range(12) if pm[cx] & sb]
+                                if not p_cis:
                                     continue
                                 for h_i in idxs:
-                                    if any(eval_cdk(cbr, pm, p_ci, menh_i, than_i, g_code, sm_def, tm_def) for cbr in hs_rules[h_i]["c_branches"]):
+                                    cbrs = hs_rules[h_i]["c_branches"]
+                                    hit_any = False
+                                    for p_ci in p_cis:
+                                        if any(eval_cdk(cbr, pm, p_ci, menh_i, than_i, g_code, sm_def, tm_def) for cbr in cbrs):
+                                            hit_any = True
+                                            if p_ci == menh_i:
+                                                cnt_hs_menh[phai][h_i] += 1
+                                    if hit_any:
                                         cnt_hs_any[phai][h_i] += 1
-                                        if p_ci == menh_i:
-                                            cnt_hs_menh[phai][h_i] += 1
 
     # Fill non-hoa & non-sang entries identically
     for p_idx, (r_idx, _) in enumerate(nd_pairs):
@@ -673,6 +685,7 @@ def main() -> int:
             "tu_hoa_diffs": nd_hoa_diffs,
             "sang_diffs_count": len(nd_sang_diffs),
             "sang_diffs": nd_sang_diffs,
+            "zero_drop_sang_pairs": [x for x in nd_sang_diffs if any(v == 0 for v in x["counts"].values())],
             "rarest_10": nd_live[:10],
             "widest_10": sorted(nd_live, key=lambda x: (-x["so_la"], x["id"], x["cung"]))[:10],
         },
@@ -686,9 +699,11 @@ def main() -> int:
             "tu_hoa_diffs": hs_hoa_diffs,
             "sang_diffs_count": len(hs_sang_diffs),
             "sang_diffs": hs_sang_diffs,
+            "zero_drop_sang_rules": [x for x in hs_sang_diffs if any(v == 0 for v in x["counts"].values())],
             "rarest_10": hs_live[:10],
             "widest_10": sorted(hs_live, key=lambda x: (-x["any_12"], x["ma"]))[:10],
         },
+        "oat_caveat": "Phép đo độ sáng giữ Tứ Hóa ở mac_dinh; phép đo Tứ Hóa giữ độ sáng ở '' (Tân Biên).",
         "elapsed_sec": round(time.time() - t0, 2),
     }
     OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

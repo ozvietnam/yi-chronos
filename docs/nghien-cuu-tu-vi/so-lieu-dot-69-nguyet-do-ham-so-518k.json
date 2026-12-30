@@ -510,6 +510,30 @@
         }
       }
     ],
+    "zero_drop_sang_pairs": [
+      {
+        "id": 1083253,
+        "cung": "menh",
+        "khi": "co:tham_lang,kinh_duong toi:tham_lang",
+        "counts": {
+          "": 1584,
+          "toan_thu": 0,
+          "trung_chau": 0,
+          "tan_bien": 1584
+        }
+      },
+      {
+        "id": 1083397,
+        "cung": "phu_the",
+        "khi": "gioi:F co:thai_am sang:thai_duong",
+        "counts": {
+          "": 3744,
+          "toan_thu": 1296,
+          "trung_chau": 0,
+          "tan_bien": 3744
+        }
+      }
+    ],
     "rarest_10": [
       {
         "id": 1083373,
@@ -971,10 +995,10 @@
         "sao": "tuan",
         "khi": "sangmot:*",
         "counts": {
-          "": 336960,
-          "toan_thu": 365184,
-          "trung_chau": 346176,
-          "tan_bien": 336960
+          "": 380736,
+          "toan_thu": 437760,
+          "trung_chau": 389952,
+          "tan_bien": 380736
         }
       },
       {
@@ -982,10 +1006,10 @@
         "sao": "tuan",
         "khi": "toimot:*",
         "counts": {
-          "": 111168,
-          "toan_thu": 43776,
-          "trung_chau": 47232,
-          "tan_bien": 111168
+          "": 219456,
+          "toan_thu": 144576,
+          "trung_chau": 166464,
+          "tan_bien": 219456
         }
       },
       {
@@ -993,10 +1017,10 @@
         "sao": "triet",
         "khi": "sangmot:*",
         "counts": {
-          "": 343296,
-          "toan_thu": 370944,
-          "trung_chau": 354240,
-          "tan_bien": 343296
+          "": 377856,
+          "toan_thu": 440640,
+          "trung_chau": 397440,
+          "tan_bien": 377856
         }
       },
       {
@@ -1004,10 +1028,23 @@
         "sao": "triet",
         "khi": "toimot:*",
         "counts": {
-          "": 101952,
-          "toan_thu": 44928,
-          "trung_chau": 42048,
-          "tan_bien": 101952
+          "": 206784,
+          "toan_thu": 139968,
+          "trung_chau": 158976,
+          "tan_bien": 206784
+        }
+      }
+    ],
+    "zero_drop_sang_rules": [
+      {
+        "ma": 30015,
+        "sao": "that_sat",
+        "khi": "toi:that_sat",
+        "counts": {
+          "": 165888,
+          "toan_thu": 0,
+          "trung_chau": 44928,
+          "tan_bien": 165888
         }
       }
     ],
@@ -1236,5 +1273,6 @@
       }
     ]
   },
-  "elapsed_sec": 181.61
+  "oat_caveat": "Phép đo độ sáng giữ Tứ Hóa ở mac_dinh; phép đo Tứ Hóa giữ độ sáng ở '' (Tân Biên).",
+  "elapsed_sec": 182.67
 }
