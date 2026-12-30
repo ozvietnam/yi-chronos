@@ -51,19 +51,26 @@ h1 {
 h1:first-of-type { page-break-before: avoid; }
 p { margin: .34em 0; }
 pre, code {
-  font-family: "Menlo", "Courier New", "BiauKaiTC", "Arial Unicode MS", monospace;
-  font-size: 5.9pt;
-  line-height: 1.22;
+  font-family: "Courier New", "DejaVu Sans Mono", "BiauKaiTC", "Arial Unicode MS", monospace;
+  font-size: 5.2pt;
+  line-height: 1.24;
   white-space: pre;
   color: #2b2620;
 }
 pre {
   background: #fbf8f1;
   border: 0.6pt solid #dfd0b2;
-  padding: .45em .55em;
+  padding: .4em .45em;
   margin: .6em 0;
   page-break-inside: avoid;
-  overflow: hidden;
+}
+pre.wide-chart {
+  font-size: 3.7pt;
+  line-height: 1.28;
+  padding: .35em .35em;
+}
+pre.wide-chart code {
+  font-size: 3.7pt;
 }
 .abstract {
   border-left: 3pt solid #c49746;
@@ -111,7 +118,7 @@ def _is_chart_line(s: str) -> bool:
         return True
     if re.match(r"^[—–―\-+_=]{8,}$", t):
         return True
-    if re.search(r"-{8,}", t) and ("+" in t or any(k in t for k in ("局", "宮", "宫", "命"))):
+    if re.search(r"[—–―\-]{5,}", t) and ("+" in t or re.search(r"[—–―\-]{5,}.+[—–―\-]{5,}", t) or any(k in t for k in ("局", "宮", "宫", "命", "cục", "Cục"))):
         return True
     return False
 
@@ -151,9 +158,12 @@ def _normalize_markdown(raw: str) -> str:
             # Chỉ bọc code block nếu khối thực sự có khung nhiều dòng (tránh bọc nhầm gạch phân cách ngắn)
             if len(block) >= 3 or any("|" in b for b in block):
                 out.append("")
-                out.append("```text")
-                out.extend(block)
-                out.append("```")
+                import html as _html
+                def _disp_w(s: str) -> int:
+                    return sum(2 if ord(ch) > 0x2E7F else 1 for ch in s)
+                max_w = max((_disp_w(b) for b in block), default=0)
+                cls = ' class="wide-chart"' if max_w > 70 else ""
+                out.append(f"<pre{cls}><code>" + _html.escape("\n".join(block)) + "</code></pre>")
                 out.append("")
             else:
                 out.extend(["", "* * *", ""])
