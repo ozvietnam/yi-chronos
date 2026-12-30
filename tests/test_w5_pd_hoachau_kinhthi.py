@@ -99,11 +99,57 @@ def test_w5_2_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert r_pdf.content.startswith(b"%PDF-"), bid
         assert len(r_pdf.content) > 20_000, (bid, len(r_pdf.content))
 
-        fitz = pytest.importorskip("fitz")
-        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-        for pno, p in enumerate(doc):
-            assert "#### " not in p.get_text(), (bid, pno + 1)
-            for l in p.get_links():
-                assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
-            for f in p.get_fonts():
-                assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+        assert b"%%EOF" in r_pdf.content, bid
+
+        try:
+            import fitz  # type: ignore[import-not-found]
+        except ImportError:
+            fitz = None
+        if fitz is not None:
+            doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+            for pno, p in enumerate(doc):
+                assert "#### " not in p.get_text(), (bid, pno + 1)
+                for l in p.get_links():
+                    assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                for f in p.get_fonts():
+                    assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+
+
+def test_w5_kinh_thi_60_hoa_giap_ngu_tinh_and_28_tu_cycles() -> None:
+    """Đảm bảo mọi hàng Bát Cung Kinh Thị tuân đúng nghịch vòng 60 Hoa Giáp hoặc có chú thích nguyên bản Tứ Khố."""
+    hoa_giap = [f"{_STEMS[i % 10]} {_BRANCHES[i % 12]}" for i in range(60)]
+    hg_idx = {pair: i for i, pair in enumerate(hoa_giap)}
+
+    md_text = (_ROOT / "data" / "restored_books" / "chu-dich-kinh-thi-dich-truyen-pd" / "content.md").read_text(
+        encoding="utf-8"
+    )
+    pair_re = re.compile(
+        rf"((?:{'|'.join(_STEMS)})\s+(?:{'|'.join(_BRANCHES)}))(?:\s+(?:Kim|Mộc|Thủy|Hỏa|Thổ))?\s*->\s*"
+        rf"((?:{'|'.join(_STEMS)})\s+(?:{'|'.join(_BRANCHES)}))"
+    )
+    rows_checked = 0
+    for ln in md_text.splitlines():
+        if not ln.startswith("| **"):
+            continue
+        cols = [c.strip() for c in ln.strip("|").split("|")]
+        if len(cols) < 7 or cols[0] not in {
+            "**Bản Cung**",
+            "**Nhất Thế**",
+            "**Nhị Thế**",
+            "**Tam Thế**",
+            "**Tứ Thế**",
+            "**Ngũ Thế**",
+            "**Du Hồn**",
+            "**Quy Hồn**",
+        }:
+            continue
+        rows_checked += 1
+        tich_toan = cols[5]
+        m = pair_re.search(tich_toan)
+        assert m is not None, ln
+        a, b = m.group(1), m.group(2)
+        is_prev = (hg_idx[a] - 1) % 60 == hg_idx[b]
+        assert is_prev or "nguyên bản Tứ Khố" in ln, (a, b, ln)
+        assert any(p in cols[6] for p in ("Tuế Tinh", "Huỳnh Hoặc", "Trấn Tinh", "Thái Bạch", "Thái Âm")), ln
+        assert "Tú (" in cols[6], ln
+    assert rows_checked == 64
