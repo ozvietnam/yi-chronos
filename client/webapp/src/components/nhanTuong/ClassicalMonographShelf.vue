@@ -21,7 +21,7 @@ const query = ref("");
 
 function groupOf(slug) {
   const s = String(slug || "");
-  if (s.startsWith("nhan-tuong-bg-")) return "bang-giam";
+  if (s.startsWith("nhan-tuong-bg-") || s.startsWith("nhan-tuong-bang-giam-")) return "bang-giam";
   if (
     s.startsWith("nhan-tuong-mayi-") ||
     s.startsWith("nhan-tuong-sxqb-") ||
@@ -31,8 +31,11 @@ function groupOf(slug) {
   }
   if (
     s.startsWith("nhan-tuong-tt-") ||
+    s.startsWith("nhan-tuong-tam-tuong-") ||
     s.startsWith("nhan-tuong-xunzi-") ||
-    s.startsWith("nhan-tuong-nldt-")
+    s.startsWith("nhan-tuong-tuan-tu-") ||
+    s.startsWith("nhan-tuong-nldt-") ||
+    s.startsWith("nhan-tuong-nhan-luan-")
   ) {
     return "tam-tuong";
   }
