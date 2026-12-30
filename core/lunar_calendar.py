@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -92,7 +93,7 @@ def _get_sun_longitude(day_number: int, time_zone: float) -> int:
 
 def _get_lunar_month11(year: int, time_zone: float) -> int:
     off = _jd_from_date(31, 12, year) - 2415021
-    k = int(off / 29.530588853)
+    k = math.floor(off / 29.530588853)
     nm = _get_new_moon_day(k, time_zone)
     sun_long = _get_sun_longitude(nm, time_zone)
     if sun_long >= 9:
@@ -101,7 +102,7 @@ def _get_lunar_month11(year: int, time_zone: float) -> int:
 
 
 def _get_leap_month_offset(a11: int, time_zone: float) -> int:
-    k = int((a11 - 2415021.076998695) / 29.530588853 + 0.5)
+    k = math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5)
     last = 0
     i = 1
     arc = _get_sun_longitude(_get_new_moon_day(k + i, time_zone), time_zone)
@@ -121,10 +122,11 @@ def _get_leap_month_offset(a11: int, time_zone: float) -> int:
 
 def solar_to_lunar(day: int, month: int, year: int, time_zone: float = 7.0) -> LunarDate:
     day_number = _jd_from_date(day, month, year)
-    k = int((day_number - 2415021.076998695) / 29.530588853)
+    k = math.floor((day_number - 2415021.076998695) / 29.530588853)
     month_start = _get_new_moon_day(k + 1, time_zone)
-    if month_start > day_number:
-        month_start = _get_new_moon_day(k, time_zone)
+    while month_start > day_number:
+        k -= 1
+        month_start = _get_new_moon_day(k + 1, time_zone)
     a11 = _get_lunar_month11(year, time_zone)
     b11 = a11
     if a11 >= month_start:
@@ -134,7 +136,7 @@ def solar_to_lunar(day: int, month: int, year: int, time_zone: float = 7.0) -> L
         lunar_year = year + 1
         b11 = _get_lunar_month11(year + 1, time_zone)
     lunar_day = day_number - month_start + 1
-    diff = int((month_start - a11) / 29)
+    diff = math.floor((month_start - a11) / 29)
     lunar_leap = False
     lunar_month = diff + 11
     if b11 - a11 > 365:
@@ -172,7 +174,7 @@ def lunar_to_solar(day: int, month: int, year: int, is_leap: bool = False, time_
     else:
         a11 = _get_lunar_month11(year, time_zone)
         b11 = _get_lunar_month11(year + 1, time_zone)
-    k = int(0.5 + (a11 - 2415021.076998695) / 29.530588853)
+    k = math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853)
     off = month - 11
     if off < 0:
         off += 12
