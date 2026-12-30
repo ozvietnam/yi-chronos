@@ -235,6 +235,9 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
     if (ctx.state === "suspended" && typeof ctx.resume === "function") {
       await ctx.resume();
     }
+    if (signal?.aborted) {
+      throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
+    }
     const sampleRate = ctx.sampleRate || 16000;
     const targetLen = Math.max(1024, Math.ceil((sampleRate * durationMs) / 1000));
     captureBuf = new Float32Array(targetLen);
