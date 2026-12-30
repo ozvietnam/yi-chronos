@@ -1,0 +1,533 @@
+{
+  "batch": "dot_45_thuat_ngu_chi_muc",
+  "total_books": 106,
+  "tu_vi_named_books": 59,
+  "non_tu_vi_named_books": 47,
+  "total_terms": 670,
+  "total_hits": 1405840,
+  "one_word_terms": 74,
+  "one_word_hits": 893832,
+  "one_word_hit_pct": 63.58,
+  "multi_word_terms": 596,
+  "multi_word_hits": 512008,
+  "multi_word_hit_pct": 36.42,
+  "zero_hit_terms": 0,
+  "zero_def_terms": 270,
+  "zero_def_pct": 40.3,
+  "with_def_terms": 400,
+  "total_def_refs": 1341,
+  "def_types": {
+    "cau_la": 394,
+    "muc_tu": 947
+  },
+  "bad_top_books": [],
+  "bad_def_books": [],
+  "leaks": [],
+  "bad_khong_tu": [],
+  "single_word_ge_10k_count": 38,
+  "single_word_ge_10k": [
+    {
+      "term": "Không",
+      "so_lan": 122688,
+      "so_sach": 103
+    },
+    {
+      "term": "Mệnh",
+      "so_lan": 47189,
+      "so_sach": 99
+    },
+    {
+      "term": "Thân",
+      "so_lan": 39355,
+      "so_sach": 105
+    },
+    {
+      "term": "Dần",
+      "so_lan": 23071,
+      "so_sach": 105
+    },
+    {
+      "term": "Ngọ",
+      "so_lan": 22772,
+      "so_sach": 105
+    },
+    {
+      "term": "Hình",
+      "so_lan": 22113,
+      "so_sach": 105
+    },
+    {
+      "term": "Thìn",
+      "so_lan": 20972,
+      "so_sach": 93
+    },
+    {
+      "term": "Hợi",
+      "so_lan": 20754,
+      "so_sach": 104
+    },
+    {
+      "term": "Giáp",
+      "so_lan": 20684,
+      "so_sach": 103
+    },
+    {
+      "term": "Mão",
+      "so_lan": 20430,
+      "so_sach": 101
+    },
+    {
+      "term": "Tuất",
+      "so_lan": 20341,
+      "so_sach": 104
+    },
+    {
+      "term": "gia",
+      "so_lan": 20246,
+      "so_sach": 101
+    },
+    {
+      "term": "Kim",
+      "so_lan": 19876,
+      "so_sach": 102
+    },
+    {
+      "term": "hội",
+      "so_lan": 19769,
+      "so_sach": 101
+    },
+    {
+      "term": "Sửu",
+      "so_lan": 18771,
+      "so_sach": 102
+    },
+    {
+      "term": "Hỏa",
+      "so_lan": 18143,
+      "so_sach": 101
+    },
+    {
+      "term": "Dậu",
+      "so_lan": 18115,
+      "so_sach": 101
+    },
+    {
+      "term": "Thần",
+      "so_lan": 17670,
+      "so_sach": 103
+    },
+    {
+      "term": "Mùi",
+      "so_lan": 17667,
+      "so_sach": 95
+    },
+    {
+      "term": "Quý",
+      "so_lan": 17235,
+      "so_sach": 103
+    },
+    {
+      "term": "Tý",
+      "so_lan": 16876,
+      "so_sach": 96
+    },
+    {
+      "term": "Lộc",
+      "so_lan": 16561,
+      "so_sach": 101
+    },
+    {
+      "term": "Văn",
+      "so_lan": 15317,
+      "so_sach": 104
+    },
+    {
+      "term": "Khí",
+      "so_lan": 14889,
+      "so_sach": 100
+    },
+    {
+      "term": "Bệnh",
+      "so_lan": 13904,
+      "so_sach": 100
+    },
+    {
+      "term": "Dịch",
+      "so_lan": 13881,
+      "so_sach": 102
+    },
+    {
+      "term": "vượng",
+      "so_lan": 13707,
+      "so_sach": 97
+    },
+    {
+      "term": "Canh",
+      "so_lan": 13688,
+      "so_sach": 104
+    },
+    {
+      "term": "Quyền",
+      "so_lan": 13160,
+      "so_sach": 100
+    },
+    {
+      "term": "Phúc",
+      "so_lan": 12068,
+      "so_sach": 102
+    },
+    {
+      "term": "Tân",
+      "so_lan": 11994,
+      "so_sach": 103
+    },
+    {
+      "term": "Bính",
+      "so_lan": 11768,
+      "so_sach": 103
+    },
+    {
+      "term": "Khoa",
+      "so_lan": 11250,
+      "so_sach": 102
+    },
+    {
+      "term": "Kỷ",
+      "so_lan": 11047,
+      "so_sach": 103
+    },
+    {
+      "term": "Tỵ",
+      "so_lan": 10836,
+      "so_sach": 87
+    },
+    {
+      "term": "Nhâm",
+      "so_lan": 10831,
+      "so_sach": 101
+    },
+    {
+      "term": "Mậu",
+      "so_lan": 10749,
+      "so_sach": 100
+    },
+    {
+      "term": "Cục",
+      "so_lan": 10101,
+      "so_sach": 96
+    }
+  ],
+  "top_20_overall": [
+    {
+      "term": "Không",
+      "words": 1,
+      "so_lan": 122688,
+      "so_sach": 103,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Mệnh",
+      "words": 1,
+      "so_lan": 47189,
+      "so_sach": 99,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thân",
+      "words": 1,
+      "so_lan": 39355,
+      "so_sach": 105,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Dần",
+      "words": 1,
+      "so_lan": 23071,
+      "so_sach": 105,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Ngọ",
+      "words": 1,
+      "so_lan": 22772,
+      "so_sach": 105,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Hình",
+      "words": 1,
+      "so_lan": 22113,
+      "so_sach": 105,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Tử Vi",
+      "words": 2,
+      "so_lan": 21386,
+      "so_sach": 89,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thìn",
+      "words": 1,
+      "so_lan": 20972,
+      "so_sach": 93,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Hợi",
+      "words": 1,
+      "so_lan": 20754,
+      "so_sach": 104,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Giáp",
+      "words": 1,
+      "so_lan": 20684,
+      "so_sach": 103,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Mão",
+      "words": 1,
+      "so_lan": 20430,
+      "so_sach": 101,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Tuất",
+      "words": 1,
+      "so_lan": 20341,
+      "so_sach": 104,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "gia",
+      "words": 1,
+      "so_lan": 20246,
+      "so_sach": 101,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Kim",
+      "words": 1,
+      "so_lan": 19876,
+      "so_sach": 102,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "hội",
+      "words": 1,
+      "so_lan": 19769,
+      "so_sach": 101,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Sửu",
+      "words": 1,
+      "so_lan": 18771,
+      "so_sach": 102,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Hỏa",
+      "words": 1,
+      "so_lan": 18143,
+      "so_sach": 101,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Dậu",
+      "words": 1,
+      "so_lan": 18115,
+      "so_sach": 101,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thần",
+      "words": 1,
+      "so_lan": 17670,
+      "so_sach": 103,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Mùi",
+      "words": 1,
+      "so_lan": 17667,
+      "so_sach": 95,
+      "so_dinh_nghia": 4
+    }
+  ],
+  "top_15_multi_word": [
+    {
+      "term": "Tử Vi",
+      "so_lan": 21386,
+      "so_sach": 89,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "đồng cung",
+      "so_lan": 9317,
+      "so_sach": 68,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "cung Mệnh",
+      "so_lan": 9204,
+      "so_sach": 66,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thái Dương",
+      "so_lan": 8892,
+      "so_sach": 93,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thái Âm",
+      "so_lan": 8652,
+      "so_sach": 92,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thất Sát",
+      "so_lan": 7955,
+      "so_sach": 77,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Vũ Khúc",
+      "so_lan": 7952,
+      "so_sach": 68,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Phụ Mẫu",
+      "so_lan": 7798,
+      "so_sach": 90,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Tham Lang",
+      "so_lan": 7731,
+      "so_sach": 67,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Cự Môn",
+      "so_lan": 7511,
+      "so_sach": 67,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Phá Quân",
+      "so_lan": 7491,
+      "so_sach": 72,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Huynh Đệ",
+      "so_lan": 7342,
+      "so_sach": 84,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Liêm Trinh",
+      "so_lan": 7299,
+      "so_sach": 67,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Thiên Lương",
+      "so_lan": 7238,
+      "so_sach": 66,
+      "so_dinh_nghia": 4
+    },
+    {
+      "term": "Hóa Lộc",
+      "so_lan": 6932,
+      "so_sach": 62,
+      "so_dinh_nghia": 4
+    }
+  ],
+  "top_10_books_by_top6_hits": [
+    {
+      "slug": "tu-vi-dau-so-tuong-te",
+      "ten": "Tử vi đấu sổ tường tế",
+      "tong_luot_top": 79040,
+      "nhom_tu_vi": true
+    },
+    {
+      "slug": "tu-vi-dau-so-tinh-hoa-tap-thanh",
+      "ten": "Tử vi đẩu số tinh hoa tập thành",
+      "tong_luot_top": 58728,
+      "nhom_tu_vi": true
+    },
+    {
+      "slug": "tap-chi-khhb-truoc-1975",
+      "ten": "Tap Chi Khhb Truoc 1975",
+      "tong_luot_top": 54608,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "tam-hop-phai-quyen-2",
+      "ten": "tam-hop-phai-quyen-2",
+      "tong_luot_top": 46739,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "nguyen-ly-chon-ngay-theo-bat-tu-ha-lac-gg",
+      "ten": "Nguyên lý chọn ngày theo Bát tự Hà Lạc",
+      "tong_luot_top": 36715,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "ten": "tu-vi-dau-so-quyen-thuong-menh-ly",
+      "tong_luot_top": 35915,
+      "nhom_tu_vi": true
+    },
+    {
+      "slug": "chu-dich-voi-du-doan-hoc-gg",
+      "ten": "Chu Dịch với dự đoán học",
+      "tong_luot_top": 27983,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "tam-hop-phai-quyen-1",
+      "ten": "tam-hop-phai-quyen-1",
+      "tong_luot_top": 27143,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "du-doan-theo-tu-tru-thieu-vi-hoa",
+      "ten": "Dự đoán theo Tứ trụ (Thiệu Vĩ Hoa)",
+      "tong_luot_top": 25291,
+      "nhom_tu_vi": false
+    },
+    {
+      "slug": "trich-thien-tuy-binh-chu-full-nham-thiet-tieu",
+      "ten": "Trích Thiên tuỷ bình chú (Full)- Nhậm Thiết Tiều",
+      "tong_luot_top": 22155,
+      "nhom_tu_vi": false
+    }
+  ],
+  "sample_zero_def": [
+    "Bat Toa",
+    "Biến cảnh",
+    "Bách Quan Triều Củng",
+    "Bạch Dương",
+    "Bại tuyệt không vong",
+    "Bại Địa",
+    "Bắc Đẩu đế tinh",
+    "Bệnh Phủ",
+    "Chiêu quan phi",
+    "Chúng thủy triều đông",
+    "Chấn cung",
+    "Chủ tân",
+    "Cung nhàn",
+    "Cung vượng địa",
+    "Cách bào"
+  ]
+}

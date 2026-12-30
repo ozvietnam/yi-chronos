@@ -66,7 +66,7 @@ MinerU detected **10 table objects** in band → khớp với 10 trang (mỗi tr
 
 | # | Name (VI) | Name (ZH) | Era / Role | Gender | Birth (lunar) | Ngũ Cục | Source page |
 |---|-----------|-----------|-----------|--------|--------------|---------|-------------|
-| 1 | Khổng Tử | 孔尼仲 (Trọng Ni) | Xuân Thu Lỗ Quốc | 阳男 | 庚戌年 11/01 giờ Tý | 土五局 | p0199-p0200 area |
+| 1 | Khổng Tử | 孔仲尼 (Trọng Ni) | Xuân Thu Lỗ Quốc | 阳男 | 庚戌年 11/01 giờ Tý | 土五局 | p0199-p0200 area |
 | 2 | Tử Lộ | 子路 | Học trò Khổng Tử | 阴男 | 癸丑年 9/9 giờ Dần | 木二局 | p0199-p0200 area |
 | 3 | **Triệu Cao** | 赵高 | Gian thần Tần | 阴男 | 癸卯年 1/21 giờ Tuất | 土五局 | p0210 area |
 | 4 | Lý Tư | 李斯 | Tể tướng Tần | 阳男 | 癸巳年 10/11 giờ Tuất | 土五局 | p0210 area |

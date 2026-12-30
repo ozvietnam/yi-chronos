@@ -12,7 +12,7 @@
 
 MinerU `tuvidauso-zh_content_list.json` ghi rõ **12 images/tables** trong band p199-p208 (page_idx 198-206), chủ yếu `type=table`. Em đã visual inspect 1 image (`7270a850...170a.jpg`) — đây là **lá số Tử Vi 12-cung** cho **2 nhân vật cổ điển**:
 
-- **孔尼仲命** = Khổng Tử (Trọng Ni) — sinh 庚戌年十一月初一子时 (Canh Tuất, tháng 11 mùng 1, giờ Tý) — 阳男, 土五局
+- **孔仲尼命** = Khổng Tử (Trọng Ni) — sinh 庚戌年十一月初一子时 (Canh Tuất, tháng 11 mùng 1, giờ Tý) — 阳男, 土五局
 - **子路之命** = Tử Lộ (học trò Khổng Tử) — sinh 癸丑年九月初九寅时 (Quý Sửu, tháng 9 mùng 9, giờ Dần) — 阴男, 木二局
 
 → Đây là **case studies thật**, không phải "Khang Tiết commentary headers".
