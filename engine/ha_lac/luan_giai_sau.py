@@ -52,8 +52,8 @@ def luan_giai_thoi_que_sau(
     if not thoi:
         lop_nen = (
             f"## {role_label}: quẻ {quai_name}\n\n"
-            f"Quẻ **{quai_name}** chưa nằm trong 33+ quẻ đã thâm nhuần (em đang đọc Xuân Cang p1-235 + jump Tiết). "
-            f"Engine sẽ enrich khi em đọc tới quẻ này. Hiện tại dùng paradigm tổng quát Iron Rule #4+6."
+            f"Quẻ **{quai_name}** hiện chưa có phần chú giải chuyên sâu riêng. "
+            f"Bạn có thể đọc theo nguyên tắc đồng dạng tổng quát: quẻ phản chiếu bối cảnh và khuynh hướng, không đoán định cố định."
         )
     else:
         case_lines = []
@@ -71,7 +71,7 @@ def luan_giai_thoi_que_sau(
             lop_nen += f"**Tượng quẻ**: {thoi['tuong']}\n\n"
 
         if cases_md:
-            lop_nen += "### Key paradigm + case study\n\n" + cases_md
+            lop_nen += "### Điểm nhấn và dẫn chứng kinh điển\n\n" + cases_md
 
     # ── LỚP HÀO NGUYÊN ĐƯỜNG ──
     nd_section = f"## Hào Nguyên Đường (hào {nguyen_duong_line})\n\n"
@@ -81,17 +81,16 @@ def luan_giai_thoi_que_sau(
             nd_section += (
                 f"### {c['actor']}\n\n"
                 f"**Bối cảnh**: {c['situation']}\n\n"
-                f"**Bài học paradigm**: {c['paradigm_lesson']}\n\n"
+                f"**Bài học ứng xử**: {c['paradigm_lesson']}\n\n"
                 f"_Nguồn: {c['source']}_\n\n"
             )
     else:
         # Generic guidance từ vị trí hào
         nd_section += _generic_hao_guidance(nguyen_duong_line)
 
-    # ── LỚP IRON RULE CROSS-LINK ──
-    ironrules_section = "## Cross-link Iron Rule project\n\n"
-    # Match key bằng substring (case-insensitive, strip diacritics roughly)
-    # Map quẻ → list các key liên quan
+    # ── LỚP ĐỐI CHIẾU KINH ĐIỂN ──
+    ironrules_section = "## Góc nhìn tham chiếu từ kinh điển\n\n"
+    # Map quẻ → danh sách mục tham chiếu chung (không kèm ghi chú cá nhân)
     QUAI_TO_IR_KEYS: dict[str, list[str]] = {
         "Mông": ["Mông_2_3_lần_bói"],
         "Tiểu Súc": ["Tiểu_Súc_lập_ngôn"],
@@ -105,34 +104,49 @@ def luan_giai_thoi_que_sau(
         "Lâm": ["Lam_Ham_Lam_quan_tu_khong_chia_phe"],
         "Bí": ["Bi_van_chat_Khong_Tu_paradigm"],
         "Phệ Hạp": ["Phe_Hap_Tai_Vi_PBC"],
-        "Tiết": ["FOUNDER_Tiet_TT_hao1_HOC_RONG", "FOUNDER_Tiet_sau_Hoan_paradigm"],
-        "Khảm": ["FOUNDER_TapKham_HT_phu_suy"],
         "Bác": ["Bac_cho_thoi_paradigm"],
         "Phục": ["Phuc_duc_NHAN_hat_cay"],
         "Vô Vọng": ["Vo_Vong_biet_chu_THOI"],
+    }
+    _IR_TITLES: dict[str, str] = {
+        "Mông_2_3_lần_bói": "Giữ tâm tĩnh khi gieo hỏi",
+        "Tiểu_Súc_lập_ngôn": "Tích lũy chiều sâu trong thời Tiểu Súc",
+        "Tỷ_không_thất_giá": "Giữ giá trị tự thân ở hào 2 quẻ Tỷ",
+        "Thái_Bĩ_chong_predict_tinh": "Thái – Bĩ và thế chuyển hóa linh hoạt",
+        "Thai_dinh_cao_de_do_vo": "Giữ cẩn trọng ở đỉnh cao quẻ Thái",
+        "Bi_Khong_Tu_defensive": "Phòng xa khi thời vận bình ổn",
+        "Dai_Huu_Vo_Cuu_khong_dac_y": "Tiết chế tự mãn ở hào 2 Đại Hữu",
+        "Khiem_Lao_Khiem_Mo_xuyen_3_mon": "Tinh thần Lao Khiêm qua các môn cổ học",
+        "Tuy_Hung_Dao_Vuong_paradigm": "Giữ lòng trung tín ở hào 4 quẻ Tùy",
+        "Tuy_Khong_Tu_Tuy_Thoi": "Hành động đúng thời",
+        "Co_Tri_Co_Lexicon_paradigm": "Bồi đắp lại nền tảng cũ ở quẻ Cổ",
+        "Lam_Ham_Lam_quan_tu_khong_chia_phe": "Đồng lòng khi giải việc lớn ở quẻ Lâm",
+        "Bi_van_chat_Khong_Tu_paradigm": "Cân bằng giữa văn vẻ và thực chất ở quẻ Bí",
+        "Phe_Hap_Tai_Vi_PBC": "Giữ công minh trong thực thi ở quẻ Phệ Hạp",
+        "Bac_cho_thoi_paradigm": "Khiêm nhường chờ thời ở quẻ Bác",
+        "Phuc_duc_NHAN_hat_cay": "Mầm sinh trưởng ở quẻ Phục",
+        "Vo_Vong_biet_chu_THOI": "Biết chữ thời ở quẻ Vô Vọng",
     }
     found_keys = []
     keys_for_quai = QUAI_TO_IR_KEYS.get(canonical, [])
     for ir_key in keys_for_quai:
         content = lookup_iron_rule_link(ir_key)
         if content:
-            found_keys.append((ir_key, content))
+            found_keys.append((_IR_TITLES.get(ir_key, _format_key(ir_key)), content))
 
     if found_keys:
-        for key, content in found_keys:
-            ironrules_section += f"### `{key}`\n\n{content}\n\n"
+        for title, content in found_keys:
+            ironrules_section += f"### {title}\n\n{content}\n\n"
     else:
-        ironrules_section += "_(Chưa có cross-link Iron Rule cho quẻ này — em sẽ add khi đọc kỹ hơn.)_\n\n"
+        ironrules_section += "_Hiện chưa có mục tham chiếu riêng cho quẻ này; bạn có thể đọc theo phần bản chất và hào Nguyên Đường phía trên._\n\n"
 
-    # ── LỚP ỨNG DỤNG (paradigm guard) ──
+    # ── LỚP ỨNG DỤNG ──
     ung_dung = (
-        "## Cách đọc đồng dạng (Iron Rule #4+6)\n\n"
+        "## Cách đọc đồng dạng\n\n"
         "⚠️ Luận giải trên là **đọc đồng dạng cấu trúc khoảnh khắc sinh**, "
-        "KHÔNG phải predict tĩnh đời người. Sống thế nào thì đường đi đổi theo thế ấy. "
-        "Quẻ phản chiếu cái gì lớn hơn trong vũ trụ — không phải vận mệnh cứng. "
-        "Người trong cuộc là người quyết định; quẻ chỉ giúp **nhìn rõ thời** đang ở.\n\n"
-        "Nếu cần luận giải SÂU hơn cho một tình huống cụ thể, gọi LLM với context "
-        "tích lũy từ engine paradigm + Iron Rule cross-link."
+        "KHÔNG phải dự đoán cố định đời người. Sống thế nào thì đường đi đổi theo thế ấy. "
+        "Quẻ phản chiếu xu hướng và bối cảnh — không phải định mệnh cứng. "
+        "Người trong cuộc là người quyết định; quẻ chỉ giúp **nhìn rõ thời** đang ở."
     )
 
     return {
@@ -147,11 +161,11 @@ def luan_giai_thoi_que_sau(
 def _format_key(k: str) -> str:
     """Convert snake_case key → human title."""
     return (
-        k.replace("key_rule_", "Rule: ")
-        .replace("key_paradigm_", "Paradigm: ")
-        .replace("case_study_", "Case study: ")
-        .replace("case_study", "Case study")
-        .replace("cross_link_", "Cross-link: ")
+        k.replace("key_rule_", "Nguyên tắc: ")
+        .replace("key_paradigm_", "Góc nhìn: ")
+        .replace("case_study_", "Dẫn chứng: ")
+        .replace("case_study", "Dẫn chứng")
+        .replace("cross_link_", "Liên hệ: ")
         .replace("_", " ")
     )
 
@@ -239,8 +253,8 @@ def render_full_luan_giai(cast_result: dict) -> dict:
         "phuong_phap_7_buoc": phuong_phap_section,
         "danh_si_kiem_chung": danh_si_ctx,
         "paradigm_guard": (
-            "⚠️ Luận giải sâu = đọc đồng dạng cấu trúc khoảnh khắc sinh. "
-            "Iron Rule #4+6 — KHÔNG predict tĩnh. "
+            "⚠️ Luận giải sâu = đọc đồng dạng cấu trúc khoảnh khắc sinh, "
+            "KHÔNG dự đoán cố định đời người. "
             "Phương pháp 7 bước Xuân Cang (Phần Ba) — vận dụng linh hoạt từng người."
         ),
     }
@@ -282,18 +296,18 @@ def _build_phuong_phap_section(cast_result: dict) -> str:
                 lines.append(f"  - {e}")
         lines.append("")
 
-    lines.append("## 🎯 Áp dụng cho lá số HIỆN TẠI")
+    lines.append("## 🎯 Áp dụng cho lá số hiện tại")
     lines.append("")
     lines.append(
-        f"Lá số anh: **Tiên Thiên {tt}** + **Hậu Thiên {ht}**, NĐ hào {nd}. "
+        f"Lá số đang xét: **Tiên Thiên {tt}** + **Hậu Thiên {ht}**, Nguyên Đường hào {nd}. "
         f"Có thể tự kiểm phương pháp bằng cách:"
     )
     lines.append(
-        f"1. Cross-link tên anh, tên đất, nghề nghiệp với tượng quẻ {tt} + {ht}\n"
-        f"2. Lấy 3-5 sự kiện đời cụ thể (xuất bản sách, biến cố, di chuyển) → tra quẻ năm tương ứng → "
-        f"match với lời quẻ\n"
+        f"1. Đối chiếu tên gọi, vùng đất, nghề nghiệp với tượng quẻ {tt} + {ht}\n"
+        f"2. Lấy 3–5 sự kiện đời cụ thể (xuất bản, biến cố, chuyển chỗ ở) → tra quẻ năm tương ứng → "
+        f"so với lời quẻ\n"
         f"3. Đếm quẻ lặp lại nhiều trong 72 quẻ năm cuộc đời → đặc tính nổi bật\n"
-        f"4. Hào chủ mệnh {nd} của Tiên Thiên = paradigm hành xử cốt — đem so với cách sống thực"
+        f"4. Hào chủ mệnh {nd} của Tiên Thiên là trục hành xử cốt lõi — đem so với cách sống thực tế"
     )
     return "\n".join(lines)
 

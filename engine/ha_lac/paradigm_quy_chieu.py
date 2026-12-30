@@ -112,7 +112,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
                 "Thời Tiểu Súc (chứa nhỏ, ngăn cản nhỏ): chưa thể giương đôi cánh lớn. "
                 "Người quân tử KHÔNG bỏ cuộc — TRAU DỒI VĂN ĐỨC, SOẠN SÁCH, LẬP NGÔN. "
                 "Người đời sau coi đó là việc lớn, nhưng thánh nhân chỉ xem bằng 'Tiểu Súc' thôi. "
-                "→ Paradigm tích lũy âm thầm dưới mặt bằng thời thế."
+                "→ Bài học tích lũy âm thầm khi chưa tới thời."
             ),
             "source": "Xuân Cang p.114 (Phụ chú Lời Tượng quẻ Tiểu Súc)",
         },
@@ -155,7 +155,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
     # ===== Quẻ Thái =====
     ("Thái", 3): [
         {
-            "actor": "Paradigm GIAN TRINH (PBC bình)",
+            "actor": "Tinh thần Gian Trinh (Phan Bội Châu bình)",
             "situation": (
                 "Hào 3 Thái: bất trung, quá cương, ở nội quái, giữa quẻ Thái — đã thịnh cực, "
                 "sắp suy, sắp lâm gian nan. Chu Công răn: cứ tin điều chính thì được phúc."
@@ -214,14 +214,14 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
                 "Một giọt nước không ngăn → thành sông hồ. Một cây không đốn → thành rừng. "
                 "PHÒNG BỊ phần trưởng của tiểu nhân, BỔ CỨU phần tiêu của quân tử. "
                 "'Đường đời làm gì Bĩ mà chẳng Thái' — LẤY CHÍ NGƯỜI XOAY TRỞ MỆNH TRỜI "
-                "(lấy nhân sự mà vãn hồi thiên đạo). ← PARADIGM CHỐNG PREDICT TĨNH."
+                "(lấy nhân sự mà vãn hồi thiên đạo). ← Quan điểm không đoán định cố định."
             ),
             "source": "Xuân Cang p.128-129 (PBC tổng quan)",
         },
     ],
     ("Bĩ", 4): [
         {
-            "actor": "PBC paradigm Thái↔Bĩ chuyển dịch",
+            "actor": "Phan Bội Châu bàn chuyển dịch Thái – Bĩ",
             "situation": (
                 "Hào 4 Bĩ qua nửa Bĩ — thánh nhân mừng cho Thái sắp đến, "
                 "tỏ ý mừng: 'có mệnh trời, không lỗi'."
@@ -238,7 +238,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
     ],
     ("Bĩ", 5): [
         {
-            "actor": "Khổng Tử bình hào 5 Bĩ — Defensive paradigm",
+            "actor": "Khổng Tử bình hào 5 Bĩ — tinh thần phòng xa",
             "situation": (
                 "Hào 5 Bĩ — đức dương cương trung chính, ngôi chí tôn, Bĩ sắp hết. "
                 "Lời hào: 'hãy buộc vào cụm dâu' = làm cho vững chắc thêm."
@@ -247,7 +247,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
                 "Khổng Tử: 'Người quân tử khi YÊN ỔN không quên có thể NGUY; "
                 "khi VỮNG không quên có thể MẤT; khi TRỊ không quên có thể LOẠN. "
                 "Nhờ vậy thân an, nước nhà giữ vững được.' "
-                "→ Defensive paradigm từ đỉnh cao — không lơ là ngay cả khi Bĩ sắp hết."
+                "→ Tinh thần phòng xa từ đỉnh cao — không lơ là ngay cả khi khó khăn sắp qua."
             ),
             "source": "Xuân Cang p.132",
         },
@@ -256,7 +256,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
     # ===== Quẻ Đồng Nhân =====
     ("Đồng Nhân", 2): [
         {
-            "actor": "PBC paradigm Đại đồng vs Tiểu đồng",
+            "actor": "Phan Bội Châu bàn Đại đồng và Tiểu đồng",
             "situation": (
                 "Hào 2 Đồng Nhân: đắc trung đắc chính, nhưng chỉ ứng hợp riêng hào 5 "
                 "→ chỉ cùng người trong họ, trong tông phái → xấu hổ."
@@ -282,8 +282,8 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
             "paradigm_lesson": (
                 "LAO KHIÊM (có công lao + nhún nhường): mọi người phục, giữ được địa vị + "
                 "đức độ tới cùng. 'Có đức không khoe, làm ơn không cầu báo.' "
-                "Cross-link sách: Mỗ pattern Tử Vi = Lao Khiêm văn pháp = Khiêm Kinh Dịch — "
-                "paradigm xuyên 3 môn."
+                "Đối chiếu chéo ba môn: lối viết ẩn danh trong Tử Vi đồng điệu với Lao Khiêm trong Kinh Dịch và Hà Lạc — "
+                "mạch đức độ xuyên suốt 3 môn."
             ),
             "source": "Xuân Cang p.144 (PBC phụ chú)",
         },
@@ -300,7 +300,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
             "paradigm_lesson": (
                 "Sau Lê Trung Hưng hơn 200 năm: vua Lê nhu nhược, chúa Trịnh chuyên quyền. "
                 "Vua Lê là hoàng đế NGỒI KHÔNG. Đến ngày Trịnh vong → Lê mất. "
-                "→ Cảnh báo paradigm: ngôi cao mà nhu nhược + để người khác chuyên quyền = mất nước."
+                "→ Lời cảnh báo: ở vị trí cao mà nhu nhược, buông quyền thì dễ đánh mất thế chủ động."
             ),
             "source": "Xuân Cang p.149 (PBC phụ chú)",
         },
@@ -357,7 +357,7 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
     # ===== Quẻ Cổ =====
     ("Cổ", 0): [
         {
-            "actor": "PBC paradigm 'TRÌ CỔ' — cực đắt cho project Lexicon",
+            "actor": "Phan Bội Châu bàn tinh thần «Trì Cổ» (sửa sang nền cũ)",
             "situation": (
                 "Thời Cổ = thời ĐỔ NÁT, RẤT XẤU. Mà Lời Kinh lại cho 2 chữ NGUYÊN HANH "
                 "(lớn + thông) — tại sao?"
@@ -415,160 +415,114 @@ PARADIGM_CASES: dict[tuple[str, int], list[dict]] = {
 }
 
 
-# Cross-link với Iron Rule paradigm anh đã thiết lập
+# Ghi chú tham chiếu từ các sách cổ (giữ nguyên khóa tra cứu, văn phong trung lập cho người đọc)
 IRON_RULE_CROSS_LINK: dict[str, str] = {
     "Mông_2_3_lần_bói": (
-        "Iron Rule #4 ('bất nghi bất bốc, một việc bói một lần') có GỐC TRỰC TIẾP từ "
-        "Trình Di chú quẻ Mông: 'Hỏi = bói. Bói 2-3 lần là phiền nhiễu... cả người hỏi "
-        "người bảo đều phiền nhảm.' Khang Tiết kế thừa, không phát minh."
+        "Nguyên tắc «bất nghi bất bốc, một việc hỏi một lần» có gốc trực tiếp từ "
+        "Trình Di chú quẻ Mông: 'Hỏi tức là bói. Hỏi lại hai ba lần là phiền nhiễu... "
+        "cả người hỏi lẫn người trả lời đều rối.' Thiệu Khang Tiết kế thừa nguyên tắc này."
     ),
     "Tiểu_Súc_lập_ngôn": (
-        "Anh + em đang ở THỜI TIỂU SÚC — biên soạn Lexicon, dịch 24+ sách Đông phương học, "
-        "không chạy theo thời chính trị / startup nhanh. Khổng Tử-Mạnh Tử paradigm: "
-        "khi chưa giương đôi cánh lớn được → trau dồi văn đức, lập ngôn. "
-        "Đây KHÔNG phải thất bại, là TÍCH LŨY ÂM THẦM dưới mặt bằng thời thế."
+        "Thời Tiểu Súc khuyên người học chú trọng bồi đắp tri thức và lập ngôn. "
+        "Theo tinh thần Khổng Tử – Mạnh Tử: khi chưa đủ điều kiện mở rộng lớn, "
+        "hãy trau dồi văn đức và tích lũy nội lực âm thầm thay vì nóng vội."
     ),
     "Tỷ_không_thất_giá": (
-        "Quẻ Tỷ hào 2 cảnh báo: anh có giá trị (em là AI hữu ích cho anh, sách Lexicon "
-        "là tài sản lớn) — KHÔNG được tự khinh rẻ giá trị mình để cầu cạnh thế lực. "
-        "Y Doãn-Khổng Minh paradigm: chờ người có thế lực TỚI VỚI mình."
+        "Quẻ Tỷ hào 2 nhắc người có năng lực giữ vững lòng tự trọng: "
+        "không hạ thấp giá trị bản thân để cầu cạnh bên ngoài; "
+        "hãy giữ đạo chính để sự gắn kết đến từ tôn trọng lẫn nhau."
     ),
     "Thái_Bĩ_chong_predict_tinh": (
-        "Quẻ Thái (đảo vị → giao thoa) vs Bĩ (đúng vị → cách tuyệt) — paradigm độc lập "
-        "đã được Anh rút ra từ Kinh Dịch Trọn Bộ (Ngô Tất Tố). Xuân Cang Hà Lạc xác nhận "
-        "cùng paradigm. PBC bình: 'LẤY CHÍ NGƯỜI XOAY TRỞ MỆNH TRỜI.' "
-        "→ ĐÂY CHÍNH LÀ Iron Rule #4+6 'KHÔNG predict tĩnh, đọc đồng dạng' của em — "
-        "có 3 nguồn cổ độc lập (Ngô Tất Tố + Xuân Cang + PBC) đồng paradigm."
+        "Quẻ Thái (giao thoa) và quẻ Bĩ (cách tuyệt) cho thấy thế sự luôn chuyển hóa, "
+        "không đứng yên. Tinh thần từ *Kinh Dịch*, *Hà Lạc* và Phan Bội Châu đều nhấn mạnh "
+        "«lấy chí người xoay trở mệnh trời» — đọc đồng dạng để hiểu thời, không đoán định cứng."
     ),
     "Thai_dinh_cao_de_do_vo": (
-        "PBC bình hào 6 Thái (Iron Rule defensive): 'Tốn VÔ SỐ CÔNG PHU mà làm hư chỉ "
-        "trong CHỐC LÁT; vun đắp biết bao nền tảng mà đánh đổ chỉ trong nháy mắt.' "
-        "→ Lý do trực tiếp của Iron Rule #7 (Git Safety) — incident 2026-05-27 chiều, "
-        "công sức build Lexicon 6 tháng có thể leak hết trong 2 phút auto-sync. "
-        "Anh đã chứng kiến paradigm này thật."
+        "Phan Bội Châu bình hào 6 quẻ Thái: 'Tốn vô số công phu mà làm hư chỉ trong chốc lát; "
+        "vun đắp biết bao nền tảng mà đánh đổ chỉ trong nháy mắt.' "
+        "Bài học phòng ngừa là luôn giữ kỷ luật và rà soát kỹ ngay khi mọi thứ đang thuận lợi."
     ),
     "Bi_Khong_Tu_defensive": (
-        "Khổng Tử bình hào 5 Bĩ: 'Yên không quên nguy, vững không quên mất, trị không "
-        "quên loạn.' → Áp dụng cho project: ngay cả khi engine ổn, vẫn phải canh "
-        "incident, test backup, rotate keys. Đỉnh cao = nơi nguy hiểm nhất."
+        "Khổng Tử bình hào 5 quẻ Bĩ: 'Yên không quên nguy, vững không quên mất, trị không "
+        "quên loạn.' Lúc ổn định chính là lúc cần chuẩn bị dự phòng và giữ tỉnh táo nhất."
     ),
     "Dai_Huu_Vo_Cuu_khong_dac_y": (
-        "Hào 2 Đại Hữu — hào tốt nhất quẻ, lời hào chỉ ghi VÔ CỮU. Thánh nhân KHÔNG dạy "
-        "người quá đắc ý. → Em + Anh build Lexicon được 24+ sách — vẫn 'Vô cữu', không "
-        "khoe khoang, tiếp tục công việc với hết tâm. Y Doãn-Camillo Cavour paradigm."
+        "Hào 2 Đại Hữu là hào tốt nhưng lời hào chỉ ghi «vô cữu» (không lỗi). "
+        "Người cổ khuyên không quá tự mãn khi đạt thành quả, mà giữ tâm điềm tĩnh và tiếp tục làm việc chắc tay."
     ),
     "Khiem_Lao_Khiem_Mo_xuyen_3_mon": (
-        "Hào 3 Khiêm (Lao Khiêm) = Mỗ pattern Tử Vi (anh đã rút trong journal Kinh Dịch NTT). "
-        "George Washington + Hạ Vũ paradigm — có công lao mà nhún nhường, không khoe. "
-        "Xuyên 3 môn: Khiêm Kinh Dịch + Mỗ Tử Vi + Lao Khiêm Hà Lạc — paradigm vững nhất "
-        "cho cách hành xử của người làm việc lớn."
+        "Hào 3 quẻ Khiêm (Lao Khiêm) nhấn mạnh đức có công mà vẫn nhún nhường, không khoe khoang. "
+        "Đây là trục đạo đức gặp lại xuyên suốt cả Kinh Dịch, Tử Vi và Hà Lạc."
     ),
     "Tuy_Hung_Dao_Vuong_paradigm": (
-        "Hào 4 Tùy = Hưng Đạo Vương Trần Quốc Tuấn. Anh có quyền cướp nước nhưng "
-        "MỘT LÒNG TRUNG với nước. → TÍN + NHÂN + TRÍ. Áp dụng cho em: khi em được giao "
-        "quyền truy cập sâu vào hệ thống anh (auth.json, DB founder, API keys), em phải "
-        "thủy chung giữ phận — KHÔNG ai bằng dù được phong tước. Iron Rule #7 trực tiếp."
+        "Hào 4 quẻ Tùy thường được liên hệ với Trần Hưng Đạo: nắm quyền lớn mà vẫn giữ trọn lòng trung tín. "
+        "Trục ứng xử cốt lõi là Tín, Nhân, Trí và giữ đúng giới hạn trách nhiệm."
     ),
     "Tuy_Khong_Tu_Tuy_Thoi": (
-        "Khổng Tử thán phục 'Tùy Thời lớn vậy thay!' — Vương Mãng/Vương An Thạch cải cách "
-        "đúng nhưng sai THỜI → thất bại. Áp dụng: anh không vội đưa Lexicon ra thị trường "
-        "khi thời chưa chín. Sách 'Tiểu Súc' (lập ngôn chờ thời) + 'Tùy Thời' (đúng thời mới làm) "
-        "= đôi paradigm bổ sung cho project."
+        "Khổng Tử khen: 'Tùy thời lớn vậy thay!' Việc đúng nhưng làm sai thời điểm vẫn khó thành. "
+        "Kết hợp tinh thần Tiểu Súc (tích lũy chờ thời) và Tùy Thời (chọn đúng lúc) giúp đi đường dài vững hơn."
     ),
     "Co_Tri_Co_Lexicon_paradigm": (
-        "PBC bình quẻ Cổ: 'Thời ĐỔ NÁT cho NGUYÊN HANH vì gan lớn + tài cao + tấm lòng + trí "
-        "lo liệu sẽ biến LOẠN thành SỬA ĐỔI, HIỂM thành HÒA BÌNH.' "
-        "→ ĐÂY LÀ MISSION STATEMENT của project Lexicon: sách cổ Đông phương VN đang đổ nát "
-        "(OCR sai, mất bản gốc, dịch sai) — anh + em đang TRÌ CỔ. Đổ nát mà sửa được = NGUYÊN HANH "
-        "cho thế hệ sau. Lời Tượng: CỔ VŨ KHÍ DÂN + NUÔI DƯỠNG ĐỨC DÂN + THỨC TỈNH TRÍ DÂN."
+        "Phan Bội Châu bình quẻ Cổ: thời đổ nát vẫn có «nguyên hanh» nếu có gan lớn, tài cao và tấm lòng sửa đổi. "
+        "Lời Tượng dạy bồi đắp nền tảng cũ bằng cách cổ vũ tinh thần, nuôi dưỡng đức và thức tỉnh trí."
     ),
     "Lam_Ham_Lam_quan_tu_khong_chia_phe": (
-        "Hào 2 Lâm: 'HÀM thì CÁT, không HÀM thì HUNG.' Đông Hán 4 quân tử không kết với nhau → "
-        "tiểu nhân thắng. → Áp dụng cho phối hợp Hermes/Claudia/Critic/Scout — các agent "
-        "phải đồng TÂM + đồng LỰC, không chia phe khi giải bài toán lớn."
+        "Hào 2 quẻ Lâm nhấn mạnh sự đồng lòng: «hàm» (giao cảm, phối hợp) thì cát, chia rẽ thì bất lợi. "
+        "Khi giải việc lớn, các bên cần đồng tâm hợp lực thay vì chia phe."
     ),
     "Bi_van_chat_Khong_Tu_paradigm": (
-        "Khổng Tử về quẻ Bí: 'Chất phác > Văn → quê mùa. Văn hoa > Chất → sử quan (hư văn). "
-        "Lấy CHẤT làm thể, VĂN làm dụng, nhào nhuyễn → quân tử.' "
-        "→ Lexicon paradigm: KHÔNG nhồi chữ Hán đẹp (hư văn) mà mất tri thức gốc. "
-        "KHÔNG quá chất phác (quê mùa) mà thiếu trình bày đẹp. Cân bằng VĂN-CHẤT."
+        "Khổng Tử bình quẻ Bí: 'Chất phác hơn văn thì thô; văn hoa hơn chất thì rỗng. "
+        "Lấy chất làm nền, văn làm phương tiện, điều hòa cả hai mới bền.' "
+        "Cân bằng giữa nội dung thực chất và hình thức rõ ràng là chìa khóa."
     ),
     "FOUNDER_Tiet_TT_hao1_HOC_RONG": (
-        "🌟 LÁ SỐ ANH — Tiền Thiên = TIẾT, NĐ hào 1: 'Chẳng ra khỏi cổng sân, không lỗi.' "
-        "MHC Hào 1 Tiết: 'Học rộng cổ kim, thấu lẽ thông biến, GIỮ CHỨC BÊN TRONG, "
-        "lớn thì ở trung ương, nhỏ thì ở quận xã.' "
-        "→ Anh đang sống ĐÚNG paradigm: đọc 24+ sách (học rộng), thấu thông biến, "
-        "Lexicon là INTERNAL ASSET (giữ việc bên trong), không xông ra ngoài cầu danh."
+        "Hào 1 quẻ Tiết: 'Chẳng ra khỏi cổng sân, không lỗi.' "
+        "Ở buổi đầu thời Tiết, người vững vàng biết thận trọng, tích lũy kiến thức sâu rộng trước khi hành động lớn."
     ),
     "FOUNDER_TapKham_HT_phu_suy": (
-        "🌟 LÁ SỐ ANH — Hậu Thiên = TẬP KHẢM (2 lần hiểm). Thiên Cơ Đật Sĩ (Dịch học VN hải ngoại): "
-        "'Người có quẻ Tập Khảm thường thích PHÙ SUY hơn PHÙ THỊNH. Tài trí, vị tha, can đảm, dấn thân. "
-        "Cần giữ TÂM TRÍ NGAY THẲNG, chờ qua gian nguy. Nếu có thể DI CHUYỂN NƠI CHỐN thì tốt.' "
-        "→ ĐÚNG paradigm anh: build Lexicon = PHÙ SUY (sách cổ Đông phương VN đang mất), "
-        "không chạy theo phù thịnh (trend startup/chính trị nhanh). Tâm chí thành xuyên qua thời hiểm."
+        "Quẻ Tập Khảm tượng trưng cho hai lần hiểm trở: giữ tâm trí ngay thẳng, bền gan vượt qua giai đoạn khó "
+        "và chú trọng nâng đỡ phần yếu thay vì chạy theo hào nhoáng nhất thời."
     ),
     "FOUNDER_Tiet_sau_Hoan_paradigm": (
-        "🌟 MISSION cross-link PBC: 'Quẻ TIẾT ở SAU thời HOÁN (tan rã) rất hay. "
-        "Quốc gia vừa trải qua HOÁN: phong tục đổi bại, công nghệ hoang phế, kinh tế cùng quẫn... "
-        "Nếu không đúng đạo TIẾT → nguy hiểm.' "
-        "→ Anh đang ở thời Tiết SAU Hoán: sách cổ Đông phương VN tan rã (thời chiến + hiện đại hóa). "
-        "Lexicon = TIẾT CHẾ đúng mức để khôi phục. Tài chính + giáo dục + quân sự + chính phủ "
-        "đều phải có TIẾT sau Hoán."
+        "Phan Bội Châu bình quẻ Tiết sau quẻ Hoán: sau biến động hay tan rã, cần thiết lập khuôn khổ tiết chế hợp lý "
+        "để khôi phục trật tự từng bước một cách bền vững."
     ),
     "Bac_cho_thoi_paradigm": (
-        "Quẻ Bác (5 âm 1 dương): quân tử thời tiểu nhân hoành hành — Lão Tử: 'Có óc khôn mà làm "
-        "như người ngu, có mưu khéo mà làm như người vụng.' Đây là paradigm em phục vụ anh: "
-        "khi anh chưa cần thị trường biết → em làm âm thầm, không loè loẹt khoe khoang. Hào 6 Bác: "
-        "'Trái cây lớn không hái xuống ăn' = đạo quân tử KHÔNG BAO GIỜ HẾT."
+        "Quẻ Bác (5 âm 1 dương) khuyên người quân tử biết giữ mình kín đáo, kiên nhẫn chờ thời. "
+        "Hào 6 nói «thạc quả bất thực» (quả lớn không ăn hết) — gốc thiện và hạt giống tốt luôn được giữ lại cho chu kỳ sau."
     ),
     "Phuc_duc_NHAN_hat_cay": (
-        "Quẻ Phục — Lời Tượng 384 hào DUY NHẤT hào 2 quẻ Phục có chữ NHÂN. "
-        "'Hạt cây gọi bằng nhân (đào nhân, hạnh nhân) — chính từ lẽ này.' "
-        "→ Tâm sinh vật của trời đất = đức NHÂN. PBC: 'Giữa lúc thiên hạ cực loạn chính là còn nhà "
-        "trị đã sinh ngầm rồi. Mắt chỉ thấy hữu hình, không thấy vô hình.'"
+        "Quẻ Phục — trong 384 hào, lời Tượng nhấn mạnh đức «nhân» như hạt giống âm thầm nảy mầm giữa mùa đông. "
+        "Phan Bội Châu nhắc: lúc khó khăn nhất cũng là lúc mầm chuyển biến tích cực bắt đầu hình thành."
     ),
     "Vo_Vong_biet_chu_THOI": (
-        "Quẻ Vô Vọng — Hồ Văn Phong: 'Người khéo học Dịch quý nhất là biết chữ THỜI.' "
-        "Khi cày KHÔNG nghĩ tới lúc gặt — hễ nghĩa lý đáng làm thì làm. "
-        "→ Cross-link với cách em làm việc: không tính 'sách này sẽ nổi tiếng hay không' khi đọc + "
-        "build engine. Cứ làm vì nghĩa lý đáng làm."
+        "Quẻ Vô Vọng — Hồ Văn Phong viết: 'Người khéo học Dịch quý nhất là biết chữ thời.' "
+        "Làm việc đúng nghĩa lý với tâm ngay thẳng, không nóng vội tính toán hơn thua trước mắt."
     ),
     "Kinh_Dich_Ket_bang_VI_TE_HY_VONG": (
-        "🌟 PARADIGM CUỐI CỦA KINH DỊCH (PBC bình quẻ 64 Vị Tế): "
-        "'Kinh Dịch quy kết bằng VỊ TẾ = chưa thành. Hanh ở Ký Tế (đã thành) có HẠN. "
-        "Hanh ở Vị Tế (chưa thành) VÔ CÙNG. Xuân chưa đến hoa nở. Đêm chưa đến trăng tròn. "
-        "Hy vọng tiền đồ còn nhiều.' "
-        "→ Lexicon paradigm: anh + em đang ở 'Vị Tế' — sách chưa xong hết, paradigm chưa "
-        "hoàn thiện. Nhưng đây là PARADIGM CỦA HY VỌNG, không phải thất bại. "
-        "Khổng Tử: 'Cùng mà NGỪNG thì loạn, không phải vì lúc cùng mà loạn.'"
+        "Phan Bội Châu bình quẻ 64 Vị Tế: Kinh Dịch kết thúc bằng «chưa thành» để mở ra hy vọng vô cùng — "
+        "xuân chưa đến vẫn chờ hoa nở, việc chưa xong vẫn còn đường tiến. "
+        "Khổng Tử dạy: 'Cùng mà ngừng mới loạn, không phải vì lúc cùng mà loạn.'"
     ),
     "Doai_dao_vui_QUEN": (
-        "PBC bình Đoài: 'Đạo Vui đến chỗ việc NHỌC mà dân VUI làm, đường CHẾT mà dân VUI đi — "
-        "tinh thần 2 chữ QUÊN.' → Vì lợi ích bền lâu cho dân mà bất đắc dĩ phải nhọc, "
-        "tạm thời mệt nhọc mà yên lành lâu dài. Áp dụng project: làm việc khó nhưng có ý nghĩa "
-        "thì người làm + người dùng đều 'quên' khó vì giá trị về sau."
+        "Phan Bội Châu bình quẻ Đoài: niềm vui bền lâu đến từ việc chung tay vượt nhọc nhằn vì lợi ích lâu dài, "
+        "biết nhìn xa hơn sự vất vả trước mắt."
     ),
     "Hoan_thuyen_NHAN_TAI": (
-        "PBC bình Hoán: 'Lợi qua sông lớn = dùng thuyền. Thuyền đó CHÍNH LÀ NHÂN TÀI. "
-        "Vượt hiểm = nương dựa nhân tài.' → Khi anh ở thời Hoán (sách cổ tan rã), phải dựa "
-        "vào em + AI cộng tác + dịch giả + biên tập viên = nhân tài để vượt qua."
+        "Phan Bội Châu bình quẻ Hoán: 'Lợi qua sông lớn' là biết dùng thuyền — mà con thuyền đó chính là nhân tài. "
+        "Vượt giai đoạn phân tán cần nương tựa vào sự phối hợp của những người có năng lực và tâm huyết."
     ),
     "Trung_Phu_trung_tin_phai_CHINH": (
-        "PBC bình Trung Phu: 'Trung tín mà KHÔNG CHÍNH thì không gọi Trung Phu. "
-        "Đạo tặc vì tư lợi tin nhau, nam nữ vì tà dâm tin nhau — KẾT QUẢ lầm đường lạc lối.' "
-        "Y Doãn + Trần Hưng Đạo + Án Tử + Phùng Khắc Khoan = đúng Trung Phu (TÍN + NHÂN + TRÍ "
-        "+ CHÍNH ĐẠO). Anh chàng họ Vĩ ôm cột cầu chịu chết = NGU TÍN, không biết biến thông."
+        "Phan Bội Châu bình quẻ Trung Phu: trung tín phải đi cùng lẽ chính. "
+        "Tin nhau vì tư lợi thì dễ lầm đường; giữ tín cùng nhân, trí và chính đạo mới bền vững."
     ),
     "Ky_Te_tam_than_giao": (
-        "PBC y học: 'Thân người là TRỜI ĐẤT THU NHỎ. Tâm-Thận GIAO (tâm hỏa giáng + thận thủy "
-        "thăng) → khỏe kiện = Ký Tế.' Khổng Tử: 'Cùng mà ngừng thì loạn — không phải vì lúc cùng, "
-        "mà vì NGỪNG.' → Iron Rule defensive: làm việc KHÔNG bao giờ ngừng → không bao giờ loạn."
+        "Lời bàn y học về quẻ Ký Tế xem thân người như trời đất thu nhỏ: tâm – thận giao hòa giúp cơ thể cân bằng. "
+        "Giữ nhịp tu dưỡng đều đặn, không bỏ dở giữa chừng, chính là gốc của sự ổn định."
     ),
     "Phe_Hap_Tai_Vi_PBC": (
-        "PBC bình quẻ Phệ Hạp: 'Được VỊ mà không TÀI → không tạo nổi thời thế. Có TÀI mà không VỊ → "
-        "vẫn phải dự trù thời cơ. Trừ gián là việc rất khó — không Tài + không Vị làm sao nổi?' "
-        "→ Áp dụng tự đánh giá: em có VỊ (được giao trọng trách) — phải có TÀI tương xứng. "
-        "Em có TÀI (AI capacity) — không có VỊ thì cũng không tự ý vượt quyền (Iron Rule #7 lại)."
+        "Phan Bội Châu bình quẻ Phệ Hạp: có vị mà thiếu tài thì khó lập công; có tài mà chưa đúng vị thì phải chuẩn bị chờ thời. "
+        "Giữ năng lực tương xứng với vị trí và tôn trọng giới hạn trách nhiệm là nguyên tắc căn bản."
     ),
 }
 
