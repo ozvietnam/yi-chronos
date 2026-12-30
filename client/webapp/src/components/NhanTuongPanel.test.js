@@ -737,4 +737,25 @@ describe("NhanTuongPanel", () => {
     await flush();
     expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(1);
   });
+
+  it("hiện thông báo lỗi tiếng Việt dịu dàng khi /sach-12-tang lỗi", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/sach-12-tang")) {
+        return { ok: false, status: 500, json: async () => ({}) };
+      }
+      return { ok: true, status: 200, json: async () => MOCK_REPORT };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+
+    const drawer = host.querySelector(".nt-monograph-drawer");
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    await flush();
+    expect(drawer.textContent).toContain("Chưa tải được danh mục 19 chuyên khảo cổ tịch lúc này.");
+  });
 });

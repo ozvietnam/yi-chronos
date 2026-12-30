@@ -50,6 +50,7 @@ def _clean_card_statement_vi(text: str) -> str:
         ("tại t_now", "hiện tại"),
         ("(t_now)", "hiện tại"),
         ("t_now", "hiện tại"),
+        ("(FACS trung tính)", "(ít biến đổi cơ mặt)"),
         ("Iron Rule", "Nguyên tắc đạo đức"),
     ):
         cleaned = cleaned.replace(old, new)

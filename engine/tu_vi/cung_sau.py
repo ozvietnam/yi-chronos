@@ -86,9 +86,9 @@ def doc_no_boc(ls: dict) -> dict:
     chi, sao, co_sat = _cung(ls, "no_boc")
     luan = [f"{_SAO_VI.get(s, s)}: {NO[s]}" for s in sao if s in NO]
     if not sao:
-        luan.append("Nô Bộc vô chính diệu — quan hệ kẻ dưới/đối tác không định hình rõ; xét đối cung (Huynh Đệ) + sao phụ.")
+        luan.append("Nô Bộc vô chính diệu — quan hệ cộng sự/đối tác không định hình rõ; xét đối cung (Huynh Đệ) + sao phụ.")
     if co_sat:
-        luan.append("⚠ Có sát tinh ở Nô Bộc — cổ văn: kẻ dưới/bạn bè dễ phản, lường gạt; chọn người + giữ ranh giới kỹ.")
+        luan.append("⚠ Có sát tinh ở Nô Bộc — cổ văn nhắc bạn bè/cộng sự dễ bất hòa hoặc thiếu tin cậy; nên chọn người và giữ ranh giới rõ ràng.")
     return {
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,

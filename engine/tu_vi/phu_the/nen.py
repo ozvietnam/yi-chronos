@@ -348,7 +348,7 @@ def chiem_phu_the_summary_text(la_so: dict) -> str:
     cpt = result["cung_phu_the"]
     lines.append(f"# Cung Phu Thê — {cpt['branch']}")
     lines.append("")
-    lines.append(f"**Trường phái**: Bắc phái Trung Châu (Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu)")
+    lines.append("**Trường phái**: Bắc phái Trung Châu (Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu)")
     lines.append("")
 
     if result["chinh_tinh"]:
@@ -390,7 +390,7 @@ def chiem_phu_the_summary_text(la_so: dict) -> str:
 
     # Cảnh báo
     if result["canh_bao"]:
-        lines.append("## ⚠ Cảnh báo paradigm")
+        lines.append("## ⚠ Lưu ý khi đọc")
         for cb in result["canh_bao"]:
             lines.append(f"- {cb}")
         lines.append("")

@@ -252,8 +252,9 @@ def analyze_fingerprint(fp_in: FingerprintInput, image: Image.Image | None = Non
         "image_classification": image_classification,
         "doi_suy_dien_van_menh": fp_in.doi_suy_dien_van_menh,
         "empirical_disclaimer_vi": (
-            "Francis Galton (Finger Prints, 1892, N = 5.000 ngón): 'No indications of temperament, character, or ability "
-            "are to be found in finger marks.' Hệ thống CHỈ mô tả hình thái A/L/W và KHÔNG suy diễn tính cách, năng lực hay số phận."
+            "Francis Galton (Finger Prints, 1892, N = 5.000 ngón): 'Không tìm thấy dấu hiệu tính khí, nhân cách hay năng lực "
+            "trong hoa tay' (nguyên bản tiếng Anh: 'No indications of temperament, character, or ability are to be found in finger marks'). "
+            "Hệ thống chỉ mô tả hình thái Núi / Móc / Xoáy và không suy diễn tính cách, năng lực hay số phận."
         ),
         "source_refs": [
             "Francis Galton, Finger Prints (1892) — Project Gutenberg #36979 (HTTP 200 PUBLIC-DOMAIN)",

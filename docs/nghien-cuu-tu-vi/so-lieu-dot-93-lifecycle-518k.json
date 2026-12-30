@@ -1,0 +1,336 @@
+{
+  "total_charts": 518400,
+  "elapsed_sec": 0.28,
+  "cross_check": {
+    "charts": 120,
+    "mismatches": 0
+  },
+  "cuc_distribution": {
+    "2": {
+      "count": 103680,
+      "pct": 20.0
+    },
+    "3": {
+      "count": 103680,
+      "pct": 20.0
+    },
+    "4": {
+      "count": 103680,
+      "pct": 20.0
+    },
+    "5": {
+      "count": 103680,
+      "pct": 20.0
+    },
+    "6": {
+      "count": 103680,
+      "pct": 20.0
+    }
+  },
+  "dai_van_direction": {
+    "nghich": {
+      "count": 259200,
+      "pct": 50.0
+    },
+    "thuan": {
+      "count": 259200,
+      "pct": 50.0
+    }
+  },
+  "vong_truong_sinh": {
+    "at_menh": {
+      "Trường Sinh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Mộc Dục": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Quan Đới": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Lâm Quan": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Đế Vượng": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Suy": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Bệnh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Tử": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Mộ": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Tuyệt": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Thai": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Dưỡng": {
+        "count": 43200,
+        "pct": 8.3333
+      }
+    },
+    "at_than": {
+      "Trường Sinh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Mộc Dục": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Quan Đới": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Lâm Quan": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Đế Vượng": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Suy": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Bệnh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Tử": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Mộ": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Tuyệt": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Thai": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Dưỡng": {
+        "count": 43200,
+        "pct": 8.3333
+      }
+    },
+    "tho_cuc_vs_bat_tu_flip": {
+      "charts": 103680,
+      "pct": 20.0,
+      "note": "Thổ Ngũ Cục: Tử Vi khởi Thân (Thủy–Thổ đồng cung), Bát Tự khởi Dần (Hỏa–Thổ đồng cung) -> lệch đúng 6 cung (180°).",
+      "menh_state_pairs": {
+        "Dưỡng↔Suy": 8640,
+        "Thai↔Đế Vượng": 8640,
+        "Mộc Dục↔Tử": 8640,
+        "Quan Đới↔Mộ": 8640,
+        "Bệnh↔Trường Sinh": 8640,
+        "Tuyệt↔Lâm Quan": 8640,
+        "Suy↔Dưỡng": 8640,
+        "Lâm Quan↔Tuyệt": 8640,
+        "Tử↔Mộc Dục": 8640,
+        "Đế Vượng↔Thai": 8640,
+        "Mộ↔Quan Đới": 8640,
+        "Trường Sinh↔Bệnh": 8640
+      }
+    }
+  },
+  "dai_van_cycles_1_to_6": {
+    "cycle_1": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    },
+    "cycle_2": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    },
+    "cycle_3": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    },
+    "cycle_4": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    },
+    "cycle_5": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    },
+    "cycle_6": {
+      "vcd": {
+        "count": 85824,
+        "pct": 16.5556
+      },
+      "tuan_or_triet": {
+        "count": 158400,
+        "pct": 30.5556
+      }
+    }
+  },
+  "tieu_han_trung_phung_thai_tue": {
+    "nam": {
+      "total_year_slots": 144,
+      "hits": 0,
+      "pct": 0.0,
+      "hit_branches": {}
+    },
+    "nữ": {
+      "total_year_slots": 144,
+      "hits": 24,
+      "pct": 16.6667,
+      "hit_branches": {
+        "Dần": 2,
+        "Dậu": 2,
+        "Hợi": 2,
+        "Mão": 2,
+        "Mùi": 2,
+        "Ngọ": 2,
+        "Sửu": 2,
+        "Thân": 2,
+        "Thìn": 2,
+        "Tuất": 2,
+        "Tý": 2,
+        "Tỵ": 2
+      }
+    }
+  },
+  "menh_chu": {
+    "distinct_stars_in_table": [
+      "Cự Môn",
+      "Liêm Trinh",
+      "Lộc Tồn",
+      "Phá Quân",
+      "Tham Lang",
+      "Văn Khúc",
+      "Vũ Khúc"
+    ],
+    "distribution": {
+      "Lộc Tồn": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Cự Môn": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Văn Khúc": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Liêm Trinh": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Vũ Khúc": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Tham Lang": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Phá Quân": {
+        "count": 43200,
+        "pct": 8.3333
+      }
+    },
+    "in_menh_palace": {
+      "count": 39744,
+      "pct": 7.6667
+    }
+  },
+  "than_chu": {
+    "distinct_stars_in_table": [
+      "Hỏa Tinh",
+      "Linh Tinh",
+      "Thiên Cơ",
+      "Thiên Lương",
+      "Thiên Tướng",
+      "Thiên Đồng",
+      "Văn Xương"
+    ],
+    "distribution": {
+      "Thiên Tướng": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Thiên Lương": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Thiên Đồng": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Văn Xương": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Thiên Cơ": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Linh Tinh": {
+        "count": 43200,
+        "pct": 8.3333
+      },
+      "Hỏa Tinh": {
+        "count": 43200,
+        "pct": 8.3333
+      }
+    }
+  }
+}

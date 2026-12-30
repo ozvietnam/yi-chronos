@@ -286,7 +286,7 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
         "facs_observation": {
             "action_units": aus_valid,
             "note_vi": (
-                "Biểu cảm cơ mặt (theo hệ thống FACS của Ekman & Friesen, 1978) chỉ phản ánh trạng thái tại thời điểm chụp. "
+                "Biểu cảm cơ mặt (theo hệ thống mã hóa biểu cảm cơ mặt — FACS — của Ekman & Friesen, 1978) chỉ phản ánh trạng thái tại thời điểm chụp. "
                 "Tâm Tướng Thiên nhắc: 'Vui giận không lộ ra sắc mặt... người khéo che cũng có thể giữ vẻ điềm tĩnh', vì vậy không suy diễn đạo đức hay lòng người từ một tấm ảnh."
             ),
         },

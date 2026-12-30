@@ -29,6 +29,14 @@ const SAMPLES = [
     summary_vi: "Trọng thần và giọng sáng rõ.",
     primary_source_url: "https://zh.wikisource.org/wiki/test",
   },
+  {
+    slug: "nhan-tuong-bg-c1-than-cot",
+    title_vi: "Băng Giám ch.1 (URL hỏng)",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Mẫu kiểm tra URL lỗi.",
+    primary_source_url: "https://",
+  },
 ];
 
 describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () => {
@@ -40,8 +48,8 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".cm-item").length).toBe(3);
-    // Chặn javascript: URL
+    expect(host.querySelectorAll(".cm-item").length).toBe(4);
+    // Chặn cả javascript: lẫn URL hỏng "https://"
     expect(host.querySelectorAll("a.cm-src").length).toBe(2);
     expect(host.innerHTML).not.toContain("javascript:");
 
@@ -49,7 +57,7 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     const bgBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Băng Giám"));
     bgBtn.click();
     await nextTick();
-    expect(host.querySelectorAll(".cm-item").length).toBe(1);
+    expect(host.querySelectorAll(".cm-item").length).toBe(2);
     expect(host.textContent).toContain("聲主張，音主斂");
 
     // Trở về Tất cả rồi tìm từ khóa
