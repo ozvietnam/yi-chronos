@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Đợt 14: Kiểm định bác bỏ Popper cho tuyên bố 'tam hợp = chuỗi ngũ-hành-SINH (verify 100%)' & phân bố sắc thái 786 dòng Q4."""
+"""Đợt 14: Kiểm định bác bỏ Popper chính xác tổ hợp (C(14,3)*C(11,3) = 60.060)
+cho tuyên bố 'tam hợp = chuỗi ngũ-hành-SINH (verify 100%)' & phân bố từ khóa ranh giới từ trên 786 dòng Q4."""
 from __future__ import annotations
 
 import json
-import random
+import re
 from collections import Counter
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 from typing import Any
 
 SINH = {"mộc": "hỏa", "hỏa": "thổ", "thổ": "kim", "kim": "thủy", "thủy": "mộc"}
 POS_KW = ("cát", "quý", "phú", "diệu", "vinh", "hưng", "phúc", "thọ", "lộc", "tốt")
 NEG_KW = ("hung", "bần", "tiện", "yểu", "hình", "khắc", "cô", "phá", "sát", "kỵ", "hãm", "họa")
+POS_RE = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(w) for w in POS_KW) + r")(?!\w)")
+NEG_RE = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(w) for w in NEG_KW) + r")(?!\w)")
 
 
-def _has_chain(elems: tuple[str, ...]) -> bool:
+def _find_chain(elems: tuple[str, ...]) -> list[str] | None:
+    """Trả về thứ tự hoán vị tạo chuỗi sinh liên tiếp độ dài k-1 (không phải chu trình kín), hoặc None."""
     k = len(elems)
-    return any(all(SINH[p[i]] == p[i + 1] for i in range(k - 1)) for p in permutations(elems))
+    for p in permutations(elems):
+        if all(SINH[p[i]] == p[i + 1] for i in range(k - 1)):
+            return list(p)
+    return None
 
 
-def run_tam_hop_audit(root: Path | None = None, *, n_mc: int = 50_000, seed: int = 20261230) -> dict[str, Any]:
+def _is_fixed_chain(elems: tuple[str, ...]) -> bool:
+    return all(SINH[elems[i]] == elems[i + 1] for i in range(len(elems) - 1))
+
+
+def run_tam_hop_audit(root: Path | None = None) -> dict[str, Any]:
     base = root if root is not None else Path(__file__).resolve().parents[2]
     ct = json.loads((base / "data/tu_vi/chinh_tinh.json").read_text(encoding="utf-8"))["stars"]
     els_raw = {s["ten_vi"]: s["ngu_hanh"].strip().lower() for s in ct}
@@ -37,44 +48,49 @@ def run_tam_hop_audit(root: Path | None = None, *, n_mc: int = 50_000, seed: int
     for gname, stars in groups.items():
         first_tuple = tuple(els_first[s] for s in stars)
         combos = list(product(*(els_alt[s] for s in stars)))
-        valid_combos = [list(c) for c in combos if _has_chain(c)]
+        valid_chains = [ch for c in combos if (ch := _find_chain(c)) is not None]
+        fixed_valid = sum(1 for c in combos if _is_fixed_chain(c))
         group_results[gname] = {
             "stars": stars,
             "raw_elements": {s: els_raw[s] for s in stars},
-            "first_element_is_sinh_chain": _has_chain(first_tuple),
+            "first_element_is_sinh_chain_any_perm": _find_chain(first_tuple) is not None,
+            "first_element_is_sinh_chain_fixed_order": _is_fixed_chain(first_tuple),
             "total_element_combos": len(combos),
-            "valid_sinh_chain_combos": len(valid_combos),
-            "valid_examples": valid_combos,
+            "valid_sinh_chain_combos_any_perm": len(valid_chains),
+            "valid_sinh_chain_combos_fixed_order": fixed_valid,
+            "valid_chain_orders": valid_chains,
         }
 
-    # Monte Carlo kiểm H0: gán ngẫu nhiên ngũ hành cho 2 bộ 3 sao rời nhau rút từ 14 chính tinh
-    rng = random.Random(seed)
-    vals_first = list(els_first.values())
-    star_keys = list(els_alt.keys())
+    # Liệt kê CHÍNH XÁC không gian tổ hợp C(14,3) * C(11,3) = 60.060 cặp bộ 3 rời nhau (0 sai số Monte Carlo!)
+    idxs = list(range(len(ct)))
+    vals_first = [els_first[s["ten_vi"]] for s in ct]
+    vals_alt = [els_alt[s["ten_vi"]] for s in ct]
+
+    total_pairs = 0
     both_first = one_first = both_dual = 0
-    for _ in range(n_mc):
-        s6 = rng.sample(vals_first, 6)
-        a = _has_chain(tuple(s6[:3]))
-        b = _has_chain(tuple(s6[3:]))
-        if a and b:
-            both_first += 1
-        if a or b:
-            one_first += 1
+    for c1 in combinations(idxs, 3):
+        a_f = _find_chain(tuple(vals_first[i] for i in c1)) is not None
+        a_d = any(_find_chain(c) is not None for c in product(*(vals_alt[i] for i in c1)))
+        rem = [i for i in idxs if i not in c1]
+        for c2 in combinations(rem, 3):
+            total_pairs += 1
+            b_f = _find_chain(tuple(vals_first[i] for i in c2)) is not None
+            b_d = any(_find_chain(c) is not None for c in product(*(vals_alt[i] for i in c2)))
+            if a_f and b_f:
+                both_first += 1
+            if a_f or b_f:
+                one_first += 1
+            if a_d and b_d:
+                both_dual += 1
 
-        k6 = rng.sample(star_keys, 6)
-        ad = any(_has_chain(c) for c in product(*(els_alt[k] for k in k6[:3])))
-        bd = any(_has_chain(c) for c in product(*(els_alt[k] for k in k6[3:])))
-        if ad and bd:
-            both_dual += 1
-
-    # Phân bố sắc thái điều kiện trên 786 dòng phú Q4 Toàn Thư
+    # Đếm từ khóa ranh giới từ (?<!\w)...(?!\w) trên 786 dòng phú Q4 (tránh 'nhưng'/'công'/'chung'/'phát')
     q4 = json.loads((base / "data/tu_vi/q4_phu_thi_corpus.json").read_text(encoding="utf-8"))
     lines = q4["lines"]
     pos_n = neg_n = both_n = neutral_n = 0
     for row in lines:
         txt = (row.get("lg") or "").lower()
-        p = any(w in txt for w in POS_KW)
-        n = any(w in txt for w in NEG_KW)
+        p = bool(POS_RE.search(txt))
+        n = bool(NEG_RE.search(txt))
         if p:
             pos_n += 1
         if n:
@@ -86,24 +102,27 @@ def run_tam_hop_audit(root: Path | None = None, *, n_mc: int = 50_000, seed: int
 
     return {
         "n_main_stars": len(ct),
-        "element_counts_first": dict(sorted(Counter(els_first.values()).items())),
+        "element_counts_first": dict(sorted(Counter(vals_first).items())),
         "dual_element_stars": {k: v for k, v in els_alt.items() if len(v) > 1},
         "groups": group_results,
-        "monte_carlo": {
-            "iterations": n_mc,
-            "seed": seed,
-            "p_both_triples_sinh_first_element": round(both_first / n_mc, 4),
-            "p_at_least_one_triple_sinh_first_element": round(one_first / n_mc, 4),
-            "p_both_triples_sinh_allowing_dual_elements": round(both_dual / n_mc, 4),
+        "exact_combinatorics": {
+            "total_ordered_disjoint_triple_pairs": total_pairs,
+            "both_first_count": both_first,
+            "p_both_triples_sinh_first_element": round(both_first / total_pairs, 6),
+            "at_least_one_first_count": one_first,
+            "p_at_least_one_triple_sinh_first_element": round(one_first / total_pairs, 6),
+            "both_dual_count": both_dual,
+            "p_both_triples_sinh_allowing_dual_elements": round(both_dual / total_pairs, 6),
             "alpha": 0.05,
-            "reject_h0_at_005": (both_first / n_mc) < 0.05,
+            "reject_h0_at_005": (both_first / total_pairs) < 0.05,
         },
-        "q4_phu_thi_polarity": {
+        "q4_phu_thi_polarity_word_boundary": {
             "total_lines": len(lines),
             "pos_keyword_lines": pos_n,
             "neg_keyword_lines": neg_n,
             "both_pos_and_neg_lines": both_n,
             "neutral_lines": neutral_n,
+            "star_null_lines": sum(1 for r in lines if r.get("star") is None),
         },
     }
 
