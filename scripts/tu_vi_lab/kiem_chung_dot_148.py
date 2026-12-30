@@ -4,7 +4,7 @@
    - Phân phối `total_polarity_score` & `verdict` (`>= 5` / `<= -5` / đan xen) trên 518.400 lá số.
    - Bỏ sót Tứ Hóa rơi vào phụ tinh (`Văn Xương`, `Văn Khúc`, `Tả Phù`, `Hữu Bật`) vì
      `interpret_palace()` chỉ duyệt `chinh_at_palace`.
-   - Đối chiếu nguồn thật của `mieu_vuong_ham.py` so với chú thích dòng 338 của `interpretation.py`.
+   - Đối chiếu nguồn thật của `mieu_vuong_ham.py` so với chú thích dòng 337 (`note`) của `interpretation.py`.
 2. engine/tu_vi/cung_reading.py:
    - Kiểm tra bẫy khớp chuỗi con (`branch in text`, đặc biệt chi `"Thân"` trùng `"bản thân"`,
      `"thân thể"`, `"thân thiết"`, `"xuất thân"`, ...) trên dữ liệu Q3 thật (nếu có).
