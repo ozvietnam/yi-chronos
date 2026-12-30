@@ -55,7 +55,7 @@ _PHUC_X_PHU_THE = {
         ),
         "nam": (
             "⚖ Phúc Đức = Liêm-Thất + Tử-Tham Phu Thê (NAM MỆNH, Trung Châu Q2 V17 p358): "
-            "phấn biệt 'PHẤN CHẤN' (Xương-Khúc + Lộc, không sát) vs 'CƯƠNG BẠO'. "
+            "phân biệt 'PHẤN CHẤN' (Xương-Khúc + Lộc, không sát) vs 'CƯƠNG BẠO'. "
             "Tinh thần đa chiều — lý tưởng tinh thần + thực tế kiếm tiền song song. "
             "KHÔNG phải 'xướng kĩ' (cách luận đó chỉ ghi cho nữ mệnh cổ)"
         ),
