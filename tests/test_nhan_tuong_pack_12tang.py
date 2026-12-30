@@ -150,3 +150,56 @@ def test_strata12_ratchet_strict_dat_voi_goi_moi():
     assert report["monographs_total"] >= 147
     assert report["published_cards_count"] >= 209
     assert report["grounded_schools_count"] == 12
+
+
+def test_khong_lot_ten_tep_hay_co_snake_case_trong_tnow_nhan_tuong():
+    """Chặn rò tên tệp mã nguồn (.json/.py) và cờ snake_case trong lời văn Nhân Tướng."""
+    import re as _re
+
+    skip_keys = {
+        "source_license_spdx", "primary_source_url", "cts_urn", "source_urn",
+        "slug", "card_id", "claim_id", "from_claim_id", "to_claim_id",
+        "monograph_slug", "pack_id", "work_package_id", "axis_id",
+        "root_principle_id", "root_relation", "school", "kind", "epistemic_tier",
+        "khi_vector", "relation", "operator", "rhetoric_operators", "schema_type",
+        "field", "op", "status", "id", "claim_type", "when_ast", "unless_reversal_ast",
+        "replaces_legacy_atom_ids",
+    }
+    leak_re = _re.compile(
+        r"diamond_tnow_nhan_tuong_hoc\.json|strata12_seeds\.py|\b[a-z][a-z0-9]*_[a-z0-9_]+\s*=\s*(?:true|false)"
+    )
+
+    def _walk(obj, key=None, path="$"):
+        if key in skip_keys:
+            return
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                _walk(v, k, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, x in enumerate(obj):
+                _walk(x, key, f"{path}[{i}]")
+        elif isinstance(obj, str):
+            m = leak_re.search(obj)
+            assert not m, f"{path} còn lọt dấu vết nội bộ {m.group(0)!r}: {obj[:90]!r}"
+
+    packs_dir = ROOT / "engine" / "yi_wiki" / "packs"
+    diamond = json.loads((packs_dir / "diamond_tnow_nhan_tuong_hoc.json").read_text(encoding="utf-8"))
+    _walk(diamond, path="diamond_tnow_nhan_tuong_hoc")
+
+    hien_truong = json.loads((packs_dir / "pack_hien_truong_tnow.json").read_text(encoding="utf-8"))
+    for sec in ("monographs", "rule_cards"):
+        for idx, item in enumerate(hien_truong.get(sec, [])):
+            if item.get("school") != "nhan_tuong_hoc":
+                continue
+            if "ORD-" in str(item.get("source_note_vi") or ""):
+                # Gói W05/W06 giữ metadata kiểm chứng SHA-256 theo test_w06_tnow_import.py; chỉ quét câu văn
+                for field in ("summary_vi", "primary_statement_vi", "reversed_statement_vi", "why_root_vi"):
+                    val = item.get(field)
+                    if isinstance(val, str):
+                        assert not leak_re.search(val), f"pack_hien_truong_tnow.{sec}[{idx}].{field}: {val[:90]!r}"
+                for j, clm in enumerate(item.get("discourse_claims", [])):
+                    st = clm.get("statement_vi")
+                    if isinstance(st, str):
+                        assert not leak_re.search(st), f"pack_hien_truong_tnow.{sec}[{idx}].discourse_claims[{j}]: {st[:90]!r}"
+            else:
+                _walk(item, path=f"pack_hien_truong_tnow.{sec}[{idx}]")
