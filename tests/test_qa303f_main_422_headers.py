@@ -18,6 +18,7 @@ def test_calendar_convert_solar_bounds_and_lunar_feb29_30() -> None:
         assert r.status_code == 422, (bad, r.status_code, r.text)
     for ok_dt, exp_prefix in (
         ("1850-01-01T00:00", "1849-11-19T00:00:00"),
+        ("1851-08-27T10:00", "1851-08-01T10:00:00"),
         ("2025-03-28T10:00", "2025-02-29T10:00:00"),
         ("2026-04-16T10:00", "2026-02-29T10:00:00"),
         ("2054-05-07T10:00", "2054-03-30T10:00:00"),
@@ -27,6 +28,13 @@ def test_calendar_convert_solar_bounds_and_lunar_feb29_30() -> None:
         ok = client.post("/api/calendar-convert", json={"datetime_local": ok_dt, "source_calendar": "solar"})
         assert ok.status_code == 200, (ok_dt, ok.status_code, ok.text)
         assert ok.json()["converted_datetime_local"].startswith(exp_prefix), (ok_dt, ok.json())
+        if ok_dt.startswith("1851-08-27"):
+            assert ok.json()["is_leap_month"] is False
+    # Round-trip solar -> lunar -> solar trên biên 1850..2149
+    from core.lunar_calendar import lunar_to_solar, solar_to_lunar
+    for y, m, d in ((1850, 1, 1), (1851, 8, 27), (1900, 1, 1), (2025, 3, 28), (2054, 5, 7), (2062, 4, 9), (2149, 12, 31)):
+        lu = solar_to_lunar(d, m, y, 7.0)
+        assert lunar_to_solar(lu.day, lu.month, lu.year, lu.is_leap, 7.0) == (d, m, y)
     zi = client.post("/api/calendar-convert", json={"datetime_local": "1990-05-15T23:30", "source_calendar": "solar"})
     assert zi.status_code == 200 and zi.json().get("early_zi_lunar_date")
 
