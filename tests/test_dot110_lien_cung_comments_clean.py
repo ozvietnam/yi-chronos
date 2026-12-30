@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LIEN_CUNG = ROOT / "engine/tu_vi/phu_the/lien_cung.py"
 
 FORBIDDEN_COMMENTS = re.compile(
-    r"founder\s+confirm|anh\s+confirm|\b2026-06-08\b|chân dung anh|lá số anh|Q40 'Phùng Tướng",
+    r"founder\s+confirm|anh\s+confirm|\b2026-06-08\b|chân dung anh|lá số anh|Q40 'Phùng Tướng|"
+    r"\banh\s+có\b|\bem\s+verdict\b|\bengine\s+em\b",
     re.I,
 )
 

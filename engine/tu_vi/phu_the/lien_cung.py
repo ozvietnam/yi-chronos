@@ -594,7 +594,7 @@ def _Q22_sao_doi_cap_3_cung(la_so: dict) -> dict[str, Any]:
 
     summary_short = f"{total_pairs} cặp ĐÔI + {total_le} sao LẺ (Mệnh + Phúc Đức + Phu Thê)"
     # Sách Trung Châu p30: '1 cặp ĐÔI > 3-4 sao LẺ' → CÓ cặp là CÁT;
-    # NHƯNG le cũng có cảnh báo riêng (tái hôn / người thứ ba). Em verdict:
+    # NHƯNG le cũng có cảnh báo riêng (tái hôn / người thứ ba). Phân loại:
     #  - is_cat = True nếu có ít nhất 1 pair (giữ trọng tâm vào cát của cặp đôi)
     #  - Trong paradigm message vẫn liệt kê warning của sao LẺ để user thấy
     is_cat_overall = total_pairs > 0
@@ -658,8 +658,8 @@ def _Q23_vu_pha_ty_hoi_nong_nay(la_so: dict) -> dict[str, Any]:
             f"sách Trung Châu Q2 p34: 'biến tính cương thành nóng nảy, quyết "
             f"định xung động nhất thời → thất bại'. Lời khuyên: trước quyết "
             f"định lớn (mua bán, đổi nghề, lời nói) → dừng 24h, hỏi 1 người "
-            f"tin cẩn. Anh có Hữu Bật Hóa Khoa Phúc Đức = trợ lực tâm — dùng "
-            f"để cân bằng tính nóng."
+            f"tin cẩn. Nếu cung Phúc Đức có cát tinh hoặc Hóa Khoa trợ lực "
+            f"thì nên lấy đó làm điểm tựa cân bằng tính nóng."
         ),
     }
 
@@ -733,7 +733,7 @@ def _Q29_tham_lang_vuong_chi_nam_tam_hop(la_so: dict) -> dict[str, Any]:
     Mệnh, mới chủ về ham muốn vật chất. NẾU KHÔNG, là Đào hoa phạm chủ —
     chủ về DỤC TÌNH.'
 
-    Mở rộng: paradigm gốc nói về Tham Lang tại Mệnh. Engine em mở rộng cho
+    Mở rộng: paradigm gốc nói về Tham Lang tại Mệnh. Mô-đun mở rộng cho
     Phu Thê: nếu bạn đời có Tham Lang vượng + sinh chi năm KHÔNG tam hợp
     với cung Phu Thê → bạn đời chủ dục tình.
 
