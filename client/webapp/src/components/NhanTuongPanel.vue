@@ -20,6 +20,7 @@ import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
+import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1304,6 +1305,7 @@ onBeforeUnmount(() => {
             <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
           </div>
           <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
+          <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
         </div>
         <div class="nt-grid-3">
           <label>
@@ -1426,6 +1428,7 @@ onBeforeUnmount(() => {
               <span class="nt-vm-val">{{ voiceMetrics.amScore }}</span>
             </div>
             <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
+            <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
           </div>
           <div class="nt-grid-3">
             <label>
