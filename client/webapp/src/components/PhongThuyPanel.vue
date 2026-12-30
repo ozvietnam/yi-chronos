@@ -95,8 +95,8 @@ async function runTrachNhat() {
     <header class="pt-header">
       <h2>Phong Thủy Dương Trạch &amp; Trạch Nhật</h2>
       <p class="pt-sub">
-        Tách bạch rõ <strong>Vật lý kiến trúc đo được (TIER_A)</strong> khỏi hệ quy ước truyền thống
-        Bát Trạch, Phi Tinh và <em>Hiệp Kỷ Biện Phương Thư</em> (PUBLIC-DOMAIN, TIER_C).
+        Tách bạch rõ <strong>Vật lý kiến trúc đo được</strong> khỏi hệ quy ước truyền thống
+        Bát Trạch, Phi Tinh và <em>Hiệp Kỷ Biện Phương Thư</em> (cổ thư phạm vi công cộng).
       </p>
       <div class="pt-tabs" role="tablist">
         <button
@@ -200,7 +200,7 @@ async function runTrachNhat() {
           </article>
 
           <article class="pt-card">
-            <h3>Vật lý kiến trúc (TIER_A)</h3>
+            <h3>Vật lý kiến trúc (đo được)</h3>
             <p class="pt-score">{{ fmtNum(dtResult.vat_ly_kien_truc.metrics.climate_score, 1) }} / 100</p>
             <p><strong>{{ dtResult.vat_ly_kien_truc.metrics.climate_grade }}</strong></p>
             <ul>
@@ -211,7 +211,7 @@ async function runTrachNhat() {
           </article>
 
           <article class="pt-card">
-            <h3>Bát Trạch (TIER_C)</h3>
+            <h3>Bát Trạch (quy ước truyền thống)</h3>
             <p><strong>{{ dtResult.bat_trach.cung_phi.label }}</strong></p>
             <p>Du niên hướng nhà: <strong>{{ dtResult.bat_trach.du_nien.ten }}</strong></p>
             <p class="pt-muted">{{ dtResult.bat_trach.du_nien.goi_y }}</p>
