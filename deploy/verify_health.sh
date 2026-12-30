@@ -39,7 +39,7 @@ for i in $(seq 1 "$ATTEMPTS"); do
       -o /tmp/yi_than_so_cast.json -w '%{http_code}' \
       -X POST "https://kinhdich.online/api/than-so/cast" \
       -H 'Content-Type: application/json' \
-      -d '{"name":"Nguyen Van A","birth_date":"1988-06-05"}' 2>/tmp/yi_than_so_cast.err || true)
+      -d '{"name":"Nguyen Van A","birth_date":"1990-05-15"}' 2>/tmp/yi_than_so_cast.err || true)
     if [ "$cast_code" = "200" ]; then
       echo "✅ than-so/cast OK (HTTP 200)"
       python3 -c 'import json;d=json.load(open("/tmp/yi_than_so_cast.json")); assert "balliett" in d and "core" in d; print("  life_path", d["core"]["life_path"]["value"], "balliett_digit", d["balliett"]["birth_digit"]["birth_digit"])' 2>&1 || true

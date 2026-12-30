@@ -50,5 +50,18 @@ echo "═══ Trạng thái container sau start-period (worker healthy chưa?)
 sleep 45
 docker compose ps
 
+echo "═══ Làm ấm cache PDF chuyên khảo & lịch thiên văn (không chặn deploy) ═══"
+docker exec yi-chronos sh -c '
+  for ep in \
+    "/api/wiki-12-tang/overview" \
+    "/api/wiki-12-tang/monographs/dln-cuu-tong-mon-tac-ke-va-ti-dung/export-pdf" \
+    "/api/wiki-12-tang/monographs/ta-cuu-cung-va-luu-thai-at/export-pdf" \
+    "/api/wiki-12-tang/monographs/mai-hoa-ban-ho-bien-va-ngoai-ung/export-pdf" \
+    "/api/eclipses?birth_at=1990-05-15T03:30:00Z&span_years=40"; do
+    res=$(curl -sS --max-time 45 -o /dev/null -w "%{http_code} %{time_total}s" "http://127.0.0.1:8000${ep}" 2>&1 || echo "ERR")
+    echo "  warm ${ep} -> ${res}"
+  done
+' || echo "  (làm ấm cache bỏ qua — lỗi không chặn deploy)"
+
 echo "═══ Prune image rác (>24h) ═══"
 docker image prune -f --filter "until=24h" || true
