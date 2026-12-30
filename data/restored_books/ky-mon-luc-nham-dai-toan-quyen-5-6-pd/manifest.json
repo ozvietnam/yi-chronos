@@ -1,0 +1,20 @@
+{
+  "book_id": "ky-mon-luc-nham-dai-toan-quyen-5-6-pd",
+  "title_vi": "Lục Nhâm Đại Toàn — Quyển 5–6: Kho Khóa Kinh Thực Hành (Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "欽定四庫全書 · 六壬大全 (卷五至卷六)",
+  "author": "Quách Tái Lai hiệu đính (đời Minh)",
+  "subject_id": "ky_mon_thai_at",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%85%AD%E5%A3%AC%E5%A4%A7%E5%85%A8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 36276,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn hai quyển trọng tâm Khóa Kinh (Quyển 5–6) bộ Khâm Định Tứ Khố Toàn Thư Lục Nhâm Đại Toàn: Tứ Khố Đề Yếu (Kỷ Quân) về Thiên Ất Quý Nhân, đủ bộ Cửu Tông Khóa (Nguyên Thủ đến Phản Ngâm & Tỉnh Lan Xạ), bảy đại cát khóa (Tam Quang, Tam Dương, Tam Kỳ, 24 Liên Như, Lục Nghi, Thời Thái, Long Đức), sáu khóa Quan Lộc Q6, sáu khóa Gia Đạo Đức Hạnh, Trảm Quan – Bế Khẩu – Hình Đức truy tìm, và Du Tử – Tam Giao – Xung Phá – Giảo Đồng – Dật Nữ kèm năm kỷ luật Đính Ngoa."
+}

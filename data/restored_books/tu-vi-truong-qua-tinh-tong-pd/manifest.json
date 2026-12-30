@@ -1,0 +1,20 @@
+{
+  "book_id": "tu-vi-truong-qua-tinh-tong-pd",
+  "title_vi": "Trương Quả Tinh Tông Toàn Tập — Thất Chính Tứ Dư (Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "欽定四庫全書 · 張果星宗",
+  "author": "Trương Quả (tương truyền, đời Đường)",
+  "subject_id": "tu_vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%BC%B5%E6%9E%9C%E6%98%9F%E5%AE%97",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 44273,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng hệ thống trọn bộ Khâm Định Tứ Khố Toàn Thư Trương Quả Tinh Tông (tổ điển Thất Chính Tứ Dư — tiền thân của Tử Vi Đẩu Số): 12 Cung phân dã – 28 Tú độ số, 44 chữ Nhập Môn Khán Pháp, 11 Diệu & Thập Can Biến Diệu (Lộc Ám Phúc Hao Ấm Quý Hình Ấn Tù Quyền), Cung Chủ vs Độ Chủ, Tiên Thiên Tâm Pháp & Chí Bảo Luận Quyển 4, Đàm Tinh Áo Luận thực nghiệm, Cửu Đạo Thái Âm và Động Vi Bách Lục Hạn – Đảo Hạn trực chỉ."
+}
