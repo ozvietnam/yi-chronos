@@ -1469,8 +1469,8 @@ def _build_nhan_tuong_space() -> tuple[dict[str, Any], dict[str, tuple[str, int,
         },
         sp_galton: {
             "sample_size": 5000,
-            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, Table I, PUBLIC-DOMAIN): Arch 325 (6,5%), Loop 3375 (67,5%), Whorl 1300 (26,0%).",
-            "deterministic_method": "Thống kê xuất bản 1892 (PUBLIC-DOMAIN, không có dữ liệu người sống)",
+            "description_vi": "Phân bố chuẩn vân tay công khai Francis Galton (Finger Prints, 1892, Bảng I, phạm vi công cộng): Arch 325 (6,5%), Loop 3375 (67,5%), Whorl 1300 (26,0%).",
+            "deterministic_method": "Thống kê xuất bản 1892 (phạm vi công cộng, không có dữ liệu người sống)",
         },
     }
     return meta, metrics

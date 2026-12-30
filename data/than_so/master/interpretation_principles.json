@@ -31,7 +31,7 @@
       "name_vi": "Đơn = vật chất · Kép = tinh thần",
       "sources": ["cheiro-book-of-numbers Ch.XII–XIII", "vong-C3"],
       "axiom_vi": "Số đơn 1–9 thuộc mặt vật chất; số kép 10–52 thuộc mặt huyền/tinh thần. Alias 33→24…52→43; lực riêng 37/43/51.",
-      "for_user_vi": "Đừng chỉ nhìn số rút gọn — hỏi số kép tên đang nói sắc thái gì cần quan-sát."
+      "for_user_vi": "Đừng chỉ nhìn số rút gọn — hỏi số kép tên đang nói sắc thái gì cần quan sát."
     },
     {
       "id": "birth_day_key",
@@ -61,8 +61,8 @@
       "id": "name_birth_harmony",
       "name_vi": "Hòa / lệch Name ↔ Birth",
       "sources": ["cheiro-book-of-numbers Ch.XIV", "vong-C4"],
-      "axiom_vi": "Cùng số = dễ neo; lệch = muddle. Cheiro khuyên đổi tên — YI KHÔNG khuyên đổi tên cầu may; đọc lệch như GAP quan-sát.",
-      "for_user_vi": "Nếu Birth Day và Expression lệch: chọn một neo tạm + quan-sát chỗ đời đang 'lộn số'.",
+      "axiom_vi": "Cùng số = dễ neo; lệch = dễ rối. Cheiro khuyên đổi tên — hệ thống này không khuyên đổi tên cầu may; đọc lệch như điểm cần quan sát.",
+      "for_user_vi": "Nếu Ngày sinh và Biểu đạt lệch: chọn một neo tạm + quan sát chỗ đời đang 'lộn số'.",
       "forbid": ["đổi tên để đổi vận", "chọn ngày may theo số"]
     },
     {
@@ -97,8 +97,8 @@
       "id": "color_music_correspondence",
       "name_vi": "Màu / nhạc = correspondence văn hóa",
       "sources": ["cheiro-book-of-numbers Ch.XXII–XXVII", "vong-C6"],
-      "axiom_vi": "Bảng màu–đá–nhạc theo số là di sản correspondence, không lucky charm. Dùng để quan-sát khí thẩm mỹ / môi trường.",
-      "for_user_vi": "Nếu muốn neo khí số: chọn 1 màu/âm thanh anh thấy khớp — không mua đá để đổi vận."
+      "axiom_vi": "Bảng màu–đá–nhạc theo số là di sản tương ứng tượng số, không phải bùa may mắn. Dùng để quan sát khí thẩm mỹ / môi trường.",
+      "for_user_vi": "Nếu muốn neo khí số: chọn 1 màu/âm thanh bạn thấy khớp — không mua đá để đổi vận."
     },
     {
       "id": "environment_fit",
@@ -127,7 +127,7 @@
       "id": "balliett_tone_color",
       "name_vi": "Balliett: số · màu · âm (lớp tùy chọn)",
       "sources": ["balliett-philosophy-of-numbers B1–B2"],
-      "axiom_vi": "Mỗi số có màu và nốt — ba mặt một rung động. Dùng để quan-sát khí môi trường / GAP, không kê đơn màu may, đá quý, hay tài chính (money=9).",
+      "axiom_vi": "Mỗi số có màu và nốt — ba mặt một rung động. Dùng để quan sát khí môi trường / chỗ lệch, không kê đơn màu may, đá quý, hay tài chính.",
       "for_user_vi": "Nếu mở lớp Balliett: hỏi màu/âm đang mở hay đóng kênh — một tuần ghi nhận, không mua đồ theo số.",
       "forbid": [
         "lucky color shopping",
@@ -140,7 +140,7 @@
       "id": "balliett_spiritual_birthday",
       "name_vi": "Spiritual Birthday (Balliett) — ngày luyện",
       "sources": ["balliett-philosophy-of-numbers Ch.XVI", "vong-B3"],
-      "axiom_vi": "Mỗi tháng ~3 ngày cùng day-digit với ngày sinh mang lực birth digit (màu/âm). Dùng để quan-sát / luyện — không ngày may.",
+      "axiom_vi": "Mỗi tháng ~3 ngày cùng chữ số ngày sinh mang nhịp ngày sinh (màu/âm). Dùng để quan sát / luyện tập — không coi là ngày may.",
       "for_user_vi": "Trên Spiritual Birthday: nhật ký cảm–hành; tránh quyết định lớn chỉ vì 'đúng số'.",
       "forbid": ["lucky day decisions", "so sánh thắng/thua theo ngày số"]
     },

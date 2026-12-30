@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import fs from "node:fs";
+import path from "node:path";
+import ClassicalMonographShelf from "./ClassicalMonographShelf.vue";
+
+const SAMPLES = [
+  {
+    slug: "nhan-tuong-bg-c6-thanh-am",
+    title_vi: "Băng Giám ch.6 (Thanh Âm)",
+    title_zh: "冰鑑・聲音章第六",
+    source_quote_zh: "聲主張，音主斂",
+    summary_vi: "Phân biệt lực phát và dư âm.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+  },
+  {
+    slug: "nhan-tuong-galton-finger-prints-1892",
+    title_vi: "Francis Galton (1892)",
+    title_zh: "Finger Prints",
+    source_quote_zh: "",
+    summary_vi: "Ba họ vân tay chuẩn trên 5.000 ngón.",
+    primary_source_url: "javascript:alert(1)",
+  },
+  {
+    slug: "nhan-tuong-mayi-ngu-phap-thanh-am",
+    title_vi: "Ma Y Thần Tướng — Ngũ Pháp",
+    title_zh: "麻衣神相・五法",
+    source_quote_zh: "求全在聲",
+    summary_vi: "Trọng thần và giọng sáng rõ.",
+    primary_source_url: "https://zh.wikisource.org/wiki/test",
+  },
+  {
+    slug: "nhan-tuong-bg-c1-than-cot",
+    title_vi: "Băng Giám ch.1 (URL hỏng)",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Mẫu kiểm tra URL lỗi.",
+    primary_source_url: "https://",
+  },
+  {
+    slug: "nhan-tuong-bang-giam-quan-dong-tinh",
+    title_vi: "Băng Giám — Quan động tĩnh",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Xét hành động và sự điềm tĩnh.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+  },
+  {
+    slug: "nhan-tuong-tuan-tu-hinh-bat-thang-tam-thuat",
+    title_vi: "Tuân Tử — Hình bất thắng tâm",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Tâm và phương pháp đứng trước hình tướng.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90",
+  },
+  {
+    slug: "nhan-tuong-nhan-luan-quyen-ha-than-an-khi-tinh",
+    title_vi: "Nhân Luân — Thần an khí tĩnh",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Giữ thăng bằng trước khen chê.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB",
+  },
+  {
+    slug: "nhan-tuong-tam-tuong-va-hinh-khi-than",
+    title_vi: "Tâm Tướng — Hình < Khí < Thần < Tâm",
+    title_zh: "",
+    source_quote_zh: "",
+    summary_vi: "Thứ bậc bốn tầng đọc tướng.",
+    primary_source_url: "https://zh.wikisource.org/wiki/%E5%BF%83%E7%9B%B8%E7%AF%87",
+  },
+];
+
+describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () => {
+  it("lọc đúng theo nhóm sách, tìm từ khóa và chặn liên kết không phải https://", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(ClassicalMonographShelf, { monographs: SAMPLES });
+    app.mount(host);
+    await nextTick();
+
+    expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
+    expect(host.querySelectorAll(".cm-item").length).toBe(8);
+    // Chặn cả javascript: lẫn URL hỏng "https://"
+    expect(host.querySelectorAll("a.cm-src").length).toBe(6);
+    expect(host.innerHTML).not.toContain("javascript:");
+
+    // Lọc nhóm Băng Giám (gồm cả slug rút gọn bg- và đầy đủ bang-giam-)
+    const bgBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Băng Giám"));
+    bgBtn.click();
+    await nextTick();
+    expect(host.querySelectorAll(".cm-item").length).toBe(3);
+    expect(host.textContent).toContain("聲主張，音主斂");
+
+    // Lọc nhóm Tâm Tướng · Tuân Tử (gồm cả tuan-tu-, nhan-luan-, tam-tuong-)
+    const ttBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Tâm Tướng"));
+    ttBtn.click();
+    await nextTick();
+    expect(host.querySelectorAll(".cm-item").length).toBe(3);
+
+    // Trở về Tất cả rồi tìm từ khóa
+    const allBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Tất cả"));
+    allBtn.click();
+    await nextTick();
+    const input = host.querySelector("input.cm-search");
+    input.value = "5.000";
+    input.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll(".cm-item").length).toBe(1);
+    expect(host.textContent).toContain("Galton");
+
+    const src = fs.readFileSync(path.resolve(__dirname, "ClassicalMonographShelf.vue"), "utf-8");
+    expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN/);
+
+    app.unmount();
+    host.remove();
+  });
+});

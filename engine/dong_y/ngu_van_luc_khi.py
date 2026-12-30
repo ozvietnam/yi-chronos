@@ -305,7 +305,7 @@ def render_ngu_van_luc_khi_markdown(result: NguVanLucKhiResult) -> str:
     """Render markdown."""
     lines = [
         f"## 🌀 Ngũ Vận Lục Khí — Năm {result.year}\n",
-        f"_(Paradigm Hoàng Đế Nội Kinh — verified Lê Văn Sửu chương 3)_\n",
+        f"_(Theo Hoàng Đế Nội Kinh — đối chiếu Lê Văn Sửu chương 3)_\n",
         f"### Vận Khí năm\n",
         f"- **Năm:** {result.can_nam} {result.chi_nam}",
         f"- **Trung Vận (Ngũ Vận):** hành {result.trung_van_hanh}",

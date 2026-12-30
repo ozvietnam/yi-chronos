@@ -201,8 +201,8 @@ def luan_giai_tu_tru_soi_nhieu_sach(tu_tru: dict) -> dict:
         "glossary": glossary_section,
         "synthesis": synthesis,
         "paradigm_guard": (
-            "⚠️ Iron Rule #4+6: Engine ra cách cục, KHÔNG predict tĩnh. "
-            "Đức năng thắng số — số chỉ là xác suất, hành động của anh quyết định kết quả thật."
+            "⚠️ Lưu ý đọc tham khảo: phần mềm chỉ trình bày cách cục theo sách, không dự đoán cứng. "
+            "Đức năng thắng số — con số chỉ là xu hướng tham khảo, hành động thực tế quyết định kết quả thật."
         ),
         "sources": [
             "Trích Thiên Tủy bình chú — Nhậm Thiết Tiều",
@@ -221,10 +221,10 @@ def _build_snapshot(pillars: dict) -> dict:
             f"{pillars['month']['stem']} {pillars['month']['branch']} / "
             f"**{pillars['day']['stem']} {pillars['day']['branch']}** / "
             f"{pillars['hour']['stem']} {pillars['hour']['branch']}\n\n"
-            f"**Day Master** (Nhật Chủ): **{pillars['day']['stem']} {pillars['day']['stem_element']}** "
-            f"({pillars['day']['stem_polarity']}) — đây là CHÍNH ANH.\n\n"
+            f"**Nhật chủ**: **{pillars['day']['stem']} {pillars['day']['stem_element']}** "
+            f"({pillars['day']['stem_polarity']}) — trụ trung tâm của lá số.\n\n"
             f"**Tháng sinh**: {pillars['month']['branch']} ({pillars['month']['branch_element']}). "
-            "Tháng = NGUYỆT LỆNH, quyết định khí thế Day Master."
+            "Tháng = NGUYỆT LỆNH, quyết định khí thế Nhật chủ."
         ),
         "pillars": pillars,
     }
@@ -257,22 +257,22 @@ def _build_vuong_suy_cross_ref(day_master: str, month_branch: str, elem: str) ->
 
     return {
         "narrative": (
-            f"**3 sách CROSS-REFERENCE về Vượng-Suy Day Master {day_master} tháng {month_branch}**:\n\n"
+            f"**Đối chiếu 3 sách về Vượng–Suy Nhật chủ {day_master} tháng {month_branch}**:\n\n"
             f"━━━ 1. **Trích Thiên Tủy** (Nhậm Thiết Tiều) ━━━\n"
-            "Paradigm: 'Thông Căn' — Thiên Can phải có gốc ở Địa Chi mới VƯỢNG. Nếu thấu lộ "
-            "mà không thông căn → HƯ PHÙ (rỗng). 20 lý lẽ điên đảo Vượng-Suy: thái vượng "
+            "Nguyên lý 'Thông Căn' — Thiên Can phải có gốc ở Địa Chi mới VƯỢNG. Nếu thấu lộ "
+            "mà không thông căn → HƯ PHÙ (rỗng). 20 lý lẽ điên đảo Vượng–Suy: thái vượng "
             "ngược suy, thái suy ngược vượng.\n\n"
-            f"Day Master {day_master} ({elem}): cần KIỂM TRA THÔNG CĂN trong 4 Địa Chi.\n"
+            f"Nhật chủ {day_master} ({elem}): cần kiểm tra thông căn trong 4 Địa Chi.\n"
             f"━━━ 2. **Dự đoán Tứ Trụ** (Thiệu Vĩ Hoa, tr. 34) ━━━\n"
-            f"Paradigm 12 Trường Sinh: Day Master {day_master} ở tháng {month_branch} = "
-            "(xem section truong_sinh ở trên).\n\n"
+            f"Phép 12 Trường Sinh: Nhật chủ {day_master} ở tháng {month_branch} = "
+            "(xem mục vòng Trường Sinh ở trên).\n\n"
             f"━━━ 3. **Dự báo theo Tử Bình** (chưa đối chiếu số trang) ━━━\n"
             "Ý chung: can ngày gặp chi tháng cùng hành với mình thì được lệnh. Giáp, Ất ở Dần, Mão; "
             "Bính, Đinh ở Tỵ, Ngọ; Canh, Tân ở Thân, Dậu; Nhâm, Quý ở Hợi, Tý.\n\n"
-            f"→ Day Master {day_master} ở tháng {month_branch} — kiểm tra có lâm quan vượng "
+            f"→ Nhật chủ {day_master} ở tháng {month_branch} — kiểm tra có lâm quan vượng "
             f"hay không = nền tảng đánh giá CƯỜNG hay NHƯỢC.\n\n"
-            "**Synthesis 3 sách**: Cùng paradigm — Vượng-Suy do THÁNG SINH quyết định + "
-            "THÔNG CĂN tăng cường + 12 Trường Sinh chi tiết."
+            "**Tổng hợp 3 sách**: Cùng nguyên lý — Vượng–Suy do tháng sinh quyết định, "
+            "thông căn tăng cường và 12 Trường Sinh làm rõ chi tiết."
         ),
         "sources": [
             "Trích Thiên Tủy (Nhậm Thiết Tiều) — Thông Căn + 20 lý lẽ",
@@ -286,20 +286,20 @@ def _build_cach_dung_than(day_master: str, pillars: dict) -> dict:
     """Cách Dụng Thần paradigm — Nhậm Thiết Tiều + Thiệu Vĩ Hoa."""
     return {
         "narrative": (
-            f"**Cách Dụng Thần cho Day Master {day_master}** (cross-ref TTT + Thiệu Vĩ Hoa):\n\n"
-            "Day Master cần xác định: HỶ KỴ THẦN — 10 thần (Tỷ-Kiếp-Thực-Thương-Tài-Quan-Sát-Ấn-Kiêu) "
-            "thần nào HỖ TRỢ + thần nào KỴ.\n\n"
-            "**Quy tắc cốt** (TTT):\n"
-            "- Day Master VƯỢNG → Hỷ Khắc-Tiết (Quan/Sát + Thực/Thương + Tài)\n"
-            "- Day Master NHƯỢC → Hỷ Sinh-Phù (Ấn/Kiêu + Tỷ/Kiếp)\n"
-            "- Day Master TRUNG HÒA → Hỷ thần lưu thông\n\n"
-            "Engine `cach_dung_than_ttt.py` đã wire 5 cách Quan Sát + 5 cách Thương Quan + "
-            "8 patterns 'Thương Quan kiến Quan' (4 OK + 4 HUNG).\n\n"
-            f"Đối với anh: cross-check engine `nhi_khi_thanh_tuong.py` (5 cặp Nhị Khí) + "
-            "`vuong_suy_dao_nghich.py` (20 patterns điên đảo) → ra HỶ KỴ THẦN cụ thể."
+            f"**Cách Dụng Thần cho Nhật chủ {day_master}** (đối chiếu Trích Thiên Tủy và Thiệu Vĩ Hoa):\n\n"
+            "Nhật chủ cần xác định HỶ KỴ THẦN — 10 thần (Tỷ–Kiếp–Thực–Thương–Tài–Quan–Sát–Ấn–Kiêu), "
+            "thần nào hỗ trợ và thần nào kỵ.\n\n"
+            "**Quy tắc cốt lõi** (Trích Thiên Tủy):\n"
+            "- Nhật chủ VƯỢNG → Hỷ Khắc–Tiết (Quan/Sát + Thực/Thương + Tài)\n"
+            "- Nhật chủ NHƯỢC → Hỷ Sinh–Phù (Ấn/Kiêu + Tỷ/Kiếp)\n"
+            "- Nhật chủ TRUNG HÒA → Hỷ thần lưu thông\n\n"
+            "Hệ thống đã đối chiếu 5 cách Quan Sát, 5 cách Thương Quan và "
+            "8 mẫu 'Thương Quan kiến Quan' (4 thuận, 4 kỵ).\n\n"
+            "Đồng thời kiểm chéo 5 cặp Nhị Khí Thành Tượng và "
+            "20 mẫu vượng suy điên đảo để suy ra Hỷ–Kỵ thần cụ thể."
         ),
         "sources": [
-            "Trích Thiên Tủy (Nhậm Thiết Tiều) — 5+5+8 patterns Cách Dụng Thần",
+            "Trích Thiên Tủy (Nhậm Thiết Tiều) — 5+5+8 mẫu Cách Dụng Thần",
             "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa) — Hỷ Kỵ Thần",
             "Dự báo theo Tử Bình — Cách cục + Dụng Thần",
         ],
@@ -317,29 +317,29 @@ def _build_synthesis(day_master: str, month_branch: str, elem: str, pillars: dic
 def render_full_markdown(luan_giai_result: dict) -> str:
     """Render full luận giải dưới dạng markdown."""
     parts = [
-        "# 🔮 Luận Giải Tứ Trụ — SOI 4 SÁCH paradigm\n",
-        f"_Sources: {', '.join(luan_giai_result['sources'])}_\n",
-        "## A. Tứ Trụ Snapshot\n",
+        "# 🔮 Luận Giải Tứ Trụ — Đối Chiếu 4 Sách\n",
+        f"_Nguồn: {', '.join(luan_giai_result['sources'])}_\n",
+        "## A. Tổng Quan Tứ Trụ\n",
         luan_giai_result["snapshot"]["narrative"],
         "\n## B. 12 Trường Sinh (Thiệu Vĩ Hoa)\n",
         luan_giai_result["truong_sinh"]["narrative"],
-        "\n## C. Vượng-Suy — Cross 3 sách\n",
+        "\n## C. Vượng–Suy — Đối chiếu 3 sách\n",
         luan_giai_result["vuong_suy_cross_ref"]["narrative"],
-        "\n## D. Cách Dụng Thần (TTT + Thiệu Vĩ Hoa)\n",
+        "\n## D. Cách Dụng Thần (Trích Thiên Tủy + Thiệu Vĩ Hoa)\n",
         luan_giai_result["cach_dung_than"]["narrative"],
-        "\n## E. Hoàng Tuấn cross-trường phái\n",
+        "\n## E. Đối chiếu Hoàng Tuấn\n",
         luan_giai_result["hoang_tuan_cross"]["nien_menh_text"],
-        "\n## F. Tòng Cách Check (TTT chương 17 — bậc 2)\n",
+        "\n## F. Xét Tòng Cách (Trích Thiên Tủy chương 17 — bậc 2)\n",
         luan_giai_result["tong_cach"]["narrative"],
-        "\n## F2. Nguyên Lưu Trace (TTT chương 19)\n",
+        "\n## F2. Lần Nguyên Lưu (Trích Thiên Tủy chương 19)\n",
         luan_giai_result["nguyen_luu"]["narrative"],
-        "\n## F3. Bệnh-Thuốc (TTT chương 18)\n",
+        "\n## F3. Bệnh–Thuốc (Trích Thiên Tủy chương 18)\n",
         luan_giai_result["benh_thuoc"]["narrative"],
-        "\n## G. Phù-Ức Route (Ấn Tỷ ánh sáng — bậc 1)\n",
+        "\n## G. Lộ trình Phù–Ức (bậc 1)\n",
         luan_giai_result["phu_uc"]["narrative"],
-        "\n## H. Thuật Ngữ Sáng Tỏ\n",
+        "\n## H. Giải nghĩa thuật ngữ\n",
         luan_giai_result["glossary"]["narrative"],
-        "\n## I. Synthesis\n",
+        "\n## I. Tổng hợp\n",
         luan_giai_result["synthesis"],
         "\n---\n",
         luan_giai_result["paradigm_guard"],

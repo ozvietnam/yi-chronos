@@ -148,7 +148,7 @@ def build_phu_luc_context(menh: str | None, hoa_cong_que: str | None) -> str:
             if p:
                 parts.append(f"  • Gặp {que}: {p}")
 
-    parts.append("\n⚠ Iron Rule: paradigm chứ KHÔNG predict.")
+    parts.append("\n⚠ Đọc để hiểu cấu trúc thời khí — KHÔNG dự đoán cát hung cố định.")
     return "\n".join(parts)
 
 

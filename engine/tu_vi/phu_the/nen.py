@@ -300,15 +300,15 @@ def chiem_phu_the(
         for star in hoa_ki:
             if star in {"Vũ Khúc", "Thái Dương", "Liêm Trinh"}:
                 canh_bao.append(
-                    f"⚠ {star} Hóa Kỵ tại Phu Thê — paradigm Trung Châu CỰC KỲ BẤT LỢI. "
-                    f"Cần xem kèm đại vận hiện tại + Thái Dương/Thái Âm miếu hãm."
+                    f"⚠ {star} Hóa Kỵ tại Phu Thê — sách Trung Châu lưu ý nhiều trở lực. "
+                    f"Cần xem kèm đại vận hiện tại và Thái Dương/Thái Âm miếu hãm."
                 )
             else:
                 canh_bao.append(f"⚠ {star} Hóa Kỵ tại Phu Thê — cần chú ý.")
     if luc_sat:
         canh_bao.append(
             f"⚠ Lục sát có {len(luc_sat)} sao ({', '.join(luc_sat)}) tại Phu Thê — "
-            f"paradigm: hình khắc / áp lực hôn nhân."
+            f"sách cổ lưu ý dễ có va chạm, áp lực trong hôn nhân."
         )
 
     quy_tac_doan = seed.get("quy_tac_doan_chung", [])
@@ -328,7 +328,7 @@ def chiem_phu_the(
         "canh_bao": canh_bao,
         "quy_tac_doan_chung": quy_tac_doan,
         "iron_rule_disclaimer": (
-            "Paradigm Bắc phái Trung Châu = đọc ĐỒNG DẠNG, KHÔNG predict tuyệt đối. "
+            "Cách đọc Bắc phái Trung Châu là đọc ĐỒNG DẠNG, KHÔNG dự đoán tuyệt đối. "
             "Cung Phu Thê chỉ phản chiếu KHUYNH HƯỚNG hôn nhân, không phải số phận cố định. "
             "Cần xem kèm: Mệnh, Phúc Đức, đại vận hiện tại, Thái Dương/Thái Âm miếu hãm."
         ),
@@ -348,7 +348,7 @@ def chiem_phu_the_summary_text(la_so: dict) -> str:
     cpt = result["cung_phu_the"]
     lines.append(f"# Cung Phu Thê — {cpt['branch']}")
     lines.append("")
-    lines.append(f"**Trường phái**: Bắc phái Trung Châu (Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu)")
+    lines.append("**Trường phái**: Bắc phái Trung Châu (Vương Đình Chi, Trương Khai Quyển, Lục Bân Triệu)")
     lines.append("")
 
     if result["chinh_tinh"]:
@@ -390,7 +390,7 @@ def chiem_phu_the_summary_text(la_so: dict) -> str:
 
     # Cảnh báo
     if result["canh_bao"]:
-        lines.append("## ⚠ Cảnh báo paradigm")
+        lines.append("## ⚠ Lưu ý khi đọc")
         for cb in result["canh_bao"]:
             lines.append(f"- {cb}")
         lines.append("")

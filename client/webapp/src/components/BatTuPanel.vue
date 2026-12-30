@@ -540,6 +540,21 @@ function formatSolarDateTime(iso) {
         </div>
       </div>
       <Adr0002PolyphonicCard v-if="batTuPolyphonic" :context="batTuPolyphonic" compact />
+      <div
+        v-if="batTuData.da_ty_dual_convention"
+        class="dt-doc-hai bt-da-ty-note"
+        data-test="da-ty-dual-convention"
+      >
+        <p class="ts-hai-cach">
+          <strong>Lưu ý giờ Dạ Tý (23:00–23:59).</strong> {{ batTuData.da_ty_dual_convention.note_vi }}
+        </p>
+        <p class="dt-doc-hai-trio">
+          Sang ngày mới: <b>{{ batTuData.da_ty_dual_convention.early_zi.day_pillar }}</b>
+          (Dụng thần <b>{{ batTuData.da_ty_dual_convention.early_zi.dung_than_element }}</b>) ·
+          Giữ ngày cũ: <b>{{ batTuData.da_ty_dual_convention.late_zi.day_pillar }}</b>
+          (Dụng thần <b>{{ batTuData.da_ty_dual_convention.late_zi.dung_than_element }}</b>)
+        </p>
+      </div>
 
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
@@ -3853,6 +3868,13 @@ function formatSolarDateTime(iso) {
   line-height: 1.6;
 }
 .dt-doc-hai { margin-top: 10px; }
+.bt-da-ty-note {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
 .dt-doc-hai-trio { margin: 4px 0; font-size: 13px; color: var(--read-text, inherit); }
 .ts-loi-dan, .ts-khong-vong {
   font-size: 12.5px;

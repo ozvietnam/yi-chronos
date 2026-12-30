@@ -103,7 +103,7 @@ def build_llm_context(que_tien_thien: str, que_hau_thien: str) -> str:
         parts.append(f"**{d['ten_that']}** ({d.get('but_danh', '—')}) [{d['nam_sinh']}{'-' + str(d['nam_mat']) if 'nam_mat' in d else '-'}]")
         ct = d.get("cau_truc_ha_lac", {})
         parts.append(f"  Tiên Thiên: {ct.get('tien_thien', '?')} | Hậu Thiên: {ct.get('hau_thien', '?')}")
-        parts.append(f"  Paradigm CỐT: {d.get('paradigm_cot', '?')}")
+        parts.append(f"  Mạch đọc cốt lõi: {d.get('paradigm_cot', '?')}")
         parts.append(f"  Tác phẩm: {', '.join(d.get('tac_pham_tieu_bieu', [])[:3])}")
         if d.get("phat_hien_dat"):
             parts.append(f"  Phát hiện đắt:")
@@ -115,7 +115,7 @@ def build_llm_context(que_tien_thien: str, que_hau_thien: str) -> str:
             parts.append(f"  🌸 An tâm: {d['loi_an_tam']}")
         parts.append("")
 
-    parts.append("⚠ KHÔNG predict — chỉ ĐỒNG DẠNG cross-reference.")
+    parts.append("⚠ KHÔNG dự đoán cố định — chỉ đối chiếu đồng dạng với tư liệu lịch sử.")
     return "\n".join(parts)
 
 

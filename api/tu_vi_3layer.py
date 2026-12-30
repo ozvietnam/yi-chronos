@@ -61,7 +61,7 @@ class _CoPhai(BaseModel):
 
 
 class BirthInput(_CoPhai):
-    birth_datetime_local: str = Field(..., description="vd 1988-06-05T23:30")
+    birth_datetime_local: str = Field(..., description="vd 1990-05-15T10:30")
     timezone: str = Field("Asia/Ho_Chi_Minh")
     gender: str = Field("nam", description="nam | nữ (nhận cả 'nu', 'M', 'F')")
 
@@ -514,7 +514,7 @@ class _HaiNguoi(_CoPhai):
 
 
 class HopHonInput(_HaiNguoi):
-    birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1988-06-05T23:30)")
+    birth1: str = Field(..., description="Ngày giờ sinh người 1 (ISO local, vd 1990-05-15T10:30)")
     gender1: str = Field("nam", description="nam | nữ")
     ten1: str = Field("Người 1")
     birth2: str = Field(..., description="Ngày giờ sinh người 2")

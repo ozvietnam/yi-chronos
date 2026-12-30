@@ -7,7 +7,7 @@
     "work": "Cheiro's Book of Numbers (1926)",
     "public_domain": true,
     "source_of_record": "https://archive.org/details/cheirosbookofnumbers (full PDF)",
-    "note": "Nội dung dưới đây compiled từ bản public-domain + đối chiếu chéo nhiều nguồn tái hiện (astroccult, astronumero, livingincycles). 33-52: Cheiro cho biết phần lớn LẶP theo tổng chữ số → map về số kép thấp tương ứng; ưu tiên tra bản PDF gốc cho sắc thái đầy đủ.",
+    "note": "Nội dung dưới đây tổng hợp từ tư liệu công cộng + đối chiếu chéo nhiều nguồn tái hiện. 33–52: Cheiro cho biết phần lớn lặp theo tổng chữ số → quy về số kép thấp tương ứng; ưu tiên tra bản gốc cho sắc thái đầy đủ.",
     "paradigm_note": "ĐỌC ĐỒNG DẠNG: 'cảnh báo/may mắn' của Cheiro = sắc thái cấu trúc cần quan sát, KHÔNG phán định mệnh cứng (nguyên tắc đọc đồng dạng cơ – biến)."
   },
 
@@ -57,7 +57,7 @@
     "40": {"symbol": "Theo 31", "alias_of": 31, "meaning_vi": "Cheiro: cùng sắc thái 31 — cô lập / trầm tư."},
     "41": {"symbol": "Theo 32", "alias_of": 32, "meaning_vi": "Cheiro: cùng sắc thái 32 — sức mạnh huyền nếu giữ phán đoán riêng."},
     "42": {"symbol": "Theo 24", "alias_of": 24, "meaning_vi": "Cheiro: cùng sắc thái 24 — may mắn / quý nhân."},
-    "43": {"symbol": "Cách mạng / đảo lộn", "meaning_vi": "Biểu tượng đảo loạn, xung đột, thất bại, bị ngăn trở. Sắc thái cấu trúc cần quan-sát khi số này xuất hiện trong tính toán sự kiện."},
+    "43": {"symbol": "Cách mạng / đảo lộn", "meaning_vi": "Biểu tượng đảo loạn, xung đột, thất bại, bị ngăn trở. Sắc thái cấu trúc cần quan sát khi số này xuất hiện trong tính toán sự kiện."},
     "44": {"symbol": "Theo 26", "alias_of": 26, "meaning_vi": "Cheiro: cùng sắc thái 26 — cảnh báo nặng."},
     "45": {"symbol": "Theo 27", "alias_of": 27, "meaning_vi": "Cheiro: cùng sắc thái 27 — Vương Trượng."},
     "46": {"symbol": "Theo 37", "alias_of": 37, "meaning_vi": "Cheiro: cùng sắc thái 37 — tình thân / hợp tác may."},
@@ -65,7 +65,7 @@
     "48": {"symbol": "Theo 30", "alias_of": 30, "meaning_vi": "Cheiro: cùng sắc thái 30 — suy tưởng."},
     "49": {"symbol": "Theo 31", "alias_of": 31, "meaning_vi": "Cheiro: cùng sắc thái 31 — cô lập."},
     "50": {"symbol": "Theo 32", "alias_of": 32, "meaning_vi": "Cheiro: cùng sắc thái 32 — sức mạnh huyền."},
-    "51": {"symbol": "Chiến binh / thăng tiến đột ngột", "meaning_vi": "Lực riêng mạnh: khí chiến binh; thăng tiến đột ngột trong việc đảm nhận; thuận lĩnh đạo / quân sự / phong trào. Đồng thời báo hiệu kẻ thù, hiểm họa, nguy bị hại — quan-sát cả hai mặt."},
+    "51": {"symbol": "Chiến binh / thăng tiến đột ngột", "meaning_vi": "Lực riêng mạnh: khí chiến binh; thăng tiến đột ngột trong việc đảm nhận; thuận lĩnh đạo / quân sự / phong trào. Đồng thời báo hiệu kẻ thù, hiểm họa, nguy bị hại — quan sát cả hai mặt."},
     "52": {"symbol": "Theo 43", "alias_of": 43, "meaning_vi": "Cheiro: cùng sắc thái 43 — cách mạng / đảo lộn. Kết thúc chuỗi 52 số = 52 tuần trong năm."}
   },
 

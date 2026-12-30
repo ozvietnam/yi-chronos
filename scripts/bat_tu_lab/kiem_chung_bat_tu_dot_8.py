@@ -97,8 +97,6 @@ def _scan_full_lunar_month_1_2027() -> dict:
     for offset in range(30):
         iso = (date(2027, 2, 6) + timedelta(days=offset)).isoformat()
         ev = evaluate_tet_day(iso, purpose="khai_truong")
-        if ev["lunar"]["label"].endswith("/01"):
-            pass
         is_hd = bool(ev["hoang_hac"]["is_hoang_dao"])
         if is_hd:
             hoang_dao += 1

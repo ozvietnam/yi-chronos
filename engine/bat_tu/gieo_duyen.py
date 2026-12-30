@@ -32,7 +32,7 @@ from .constants import (
 from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HINH_GROUPS, TAM_HOP
 
 PARADIGM_GUARD = (
-    "Đọc đồng dạng, KHÔNG tiên tri (Iron Rule #6/#8). Con số/sao là chỉ dấu cấu "
+    "Đọc đồng dạng, không tiên tri. Con số/sao là chỉ dấu cấu "
     "trúc tương hợp giữa hai bên, không phải bản án số phận. Mệnh là động từ — "
     "tương hợp tốt nghĩa là 'dễ cùng vận hành', không phải 'chắc chắn hạnh phúc'."
 )

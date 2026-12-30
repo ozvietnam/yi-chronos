@@ -328,13 +328,13 @@ watch(isAuthenticated, loadEntries);
           </div>
         </div>
 
-        <h5>Update outcome (sau khi việc xong)</h5>
+        <h5>Cập nhật kết quả thực tế (sau khi việc xong)</h5>
         <label>
-          <span>Outcome thực tế</span>
+          <span>Kết quả thực tế</span>
           <textarea v-model="outcomeForm._outcome" rows="3" placeholder="Việc đã xong, kết quả thế nào..."></textarea>
         </label>
         <label>
-          <span>Sentiment cuối</span>
+          <span>Cảm nhận cuối</span>
           <select v-model="outcomeForm._sentiment">
             <option v-for="o in SENTIMENT_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
           </select>

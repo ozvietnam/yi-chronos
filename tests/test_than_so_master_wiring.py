@@ -48,6 +48,6 @@ def test_pinnacles_carry_meta_from_master():
     assert meta, "cycles.json có trong repo → meta phải nạp được"
     assert "Đỉnh Vận" in meta["pinnacles"]["name_vi"]
     assert meta["challenges"]["note"]          # note số 0 = thử thách lựa chọn
-    assert "KHÔNG predict" in meta["paradigm_note"]
+    assert "KHÔNG dự đoán" in meta["paradigm_note"]
     # Số vẫn tính đúng như cũ
     assert len(out["pinnacles"]) == 4 and len(out["challenges"]) == 4

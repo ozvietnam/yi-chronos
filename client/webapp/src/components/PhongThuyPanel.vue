@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 const activeTab = ref("duong_trach");
@@ -51,6 +51,14 @@ const TET_2027_DATES = Array.from({ length: 10 }, (_, idx) => {
   const d = 6 + idx;
   return `2027-02-${String(d).padStart(2, "0")}`;
 });
+
+watch(
+  () => [tetForm.value.purpose, tetForm.value.birth_year],
+  () => {
+    tetScanItems.value = [];
+    tetResult.value = null;
+  },
+);
 
 const bandLabelVi = (band) => ({
   uu_tien_cao: "Ưu tiên cao",
@@ -798,5 +806,6 @@ async function runXongDat() {
   .pt-form-grid input,
   .pt-form-grid select { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; }
   .pt-inline { flex-direction: column; }
+  .pt-btn-scan10 { margin-left: 0; margin-top: 8px; }
 }
 </style>

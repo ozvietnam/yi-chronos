@@ -87,6 +87,14 @@ tests/test_dot38_clean_copy_guards.py
 tests/test_dot39_nguyen_luu_tuong_so.py
 tests/test_dot43_dynamic_health_strategy.py
 tests/test_dot47_ca301_suc_khoe_clean.py
+tests/test_dot56_da_ty_compat_guard.py
+tests/test_dot58_battu_da_ty_cast.py
+tests/test_dot59_glossary_clean.py
+tests/test_dot60_routes_clean.py
+tests/test_dot61_ky_mon_clean.py
+tests/test_dot62_final_copy_sweep.py
+tests/test_dot64_than_so_json_clean.py
+tests/test_dot65_seed_polish.py
 tests/test_douyin_research_text.py
 tests/test_eclipses.py
 tests/test_evolve_gate.py

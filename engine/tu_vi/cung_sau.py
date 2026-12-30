@@ -77,7 +77,7 @@ def doc_phuc_duc(ls: dict) -> dict:
                         "tới liên hệ này — nên xem là góc dân gian Việt bổ sung, không phải gốc cổ.",
             "nguon": "Việt Viêm Tử – Tử Vi Áo Bí, tr.86 (atom wiki 19201, cờ kinh_nghiem_vn)",
         },
-        "paradigm": "Đọc đồng dạng, không predict. Phúc Đức = nơi quan-sát phúc phận + đức tổ tiên, để TU, không phán giàu nghèo.",
+        "paradigm": "Đọc đồng dạng, không đoán định. Phúc Đức = nơi quan sát phúc phận và đức tổ tiên, để tu dưỡng, không phán giàu nghèo.",
     }
 
 
@@ -86,9 +86,9 @@ def doc_no_boc(ls: dict) -> dict:
     chi, sao, co_sat = _cung(ls, "no_boc")
     luan = [f"{_SAO_VI.get(s, s)}: {NO[s]}" for s in sao if s in NO]
     if not sao:
-        luan.append("Nô Bộc vô chính diệu — quan hệ kẻ dưới/đối tác không định hình rõ; xét đối cung (Huynh Đệ) + sao phụ.")
+        luan.append("Nô Bộc vô chính diệu — quan hệ cộng sự/đối tác không định hình rõ; xét đối cung (Huynh Đệ) + sao phụ.")
     if co_sat:
-        luan.append("⚠ Có sát tinh ở Nô Bộc — cổ văn: kẻ dưới/bạn bè dễ phản, lường gạt; chọn người + giữ ranh giới kỹ.")
+        luan.append("⚠ Có sát tinh ở Nô Bộc — cổ văn nhắc bạn bè/cộng sự dễ bất hòa hoặc thiếu tin cậy; nên chọn người và giữ ranh giới rõ ràng.")
     return {
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,
@@ -98,5 +98,5 @@ def doc_no_boc(ls: dict) -> dict:
                         "quan này — góc dân gian Việt bổ sung.",
             "nguon": "Phú nôm tiền nhân Việt, tr.89 (atom wiki 19202, cờ kinh_nghiem_vn)",
         },
-        "paradigm": "Đọc đồng dạng, không predict. Nô Bộc = quan-sát quan hệ kẻ dưới/đối tác (và theo VN: cả lứa đôi), để ứng xử, không phán định.",
+        "paradigm": "Đọc đồng dạng, không đoán định. Nô Bộc = quan sát quan hệ bạn bè, cộng sự và đối tác (theo góc dân gian Việt: cả lứa đôi) để ứng xử, không phán định.",
     }

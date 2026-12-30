@@ -159,7 +159,7 @@ def cast_bat_tu(
     if hai and not hai["trung_dung_than"]:
         hai["suc"] = suc_dung_than(base["pillars"], hai["dung_than_element"], dm_assessment)
 
-    return {
+    out = {
         "method_id": METHOD_ID,
         "source_ref": SOURCE_REF,
         "birth_datetime_local": birth_datetime_local,
@@ -204,3 +204,58 @@ def cast_bat_tu(
         # v2: extreme cách cục (Five Special / Hóa Khí / Tòng) — None when chart is normal
         "extreme_pattern": extreme_pattern,
     }
+
+    # Đợt 8 thực chứng: sinh 23:00–23:59 (Dạ Tý) làm 100% đổi trụ ngày và ~65% đổi Dụng thần.
+    # Khi giờ áp dụng (đã chuẩn ADR-0040 + giờ mặt trời thật nếu có) rơi vào 23h và không khóa cứng quy ước,
+    # tính thêm quy ước đối chiếu một lần (không đệ quy vì lời gọi trong truyền rõ `day_pillar_convention`).
+    if day_pillar_convention is None:
+        try:
+            gio_ap_dung = gio_lap_la(lap_la, timezone)
+        except ValueError:
+            gio_ap_dung = None
+        if gio_ap_dung is not None and gio_ap_dung.hour == 23:
+            is_early = base["day_pillar_convention"] in ("early_zi", "early", "sxtwl_zao_zi")
+            alt_conv = "late_zi" if is_early else "early_zi"
+            alt_chart = cast_bat_tu(
+                birth_datetime_local=birth_datetime_local,
+                timezone=timezone,
+                gender=gender,
+                birth_longitude=birth_longitude,
+                birth_mien=birth_mien,
+                day_pillar_convention=alt_conv,
+            )
+
+            def _tom_tat(chart_dict: dict) -> dict:
+                dp = chart_dict["tu_tru"]["pillars"]["day"]
+                return {
+                    "day_pillar": f"{dp['stem']} {dp['branch']}",
+                    "day_master": chart_dict["tu_tru"]["day_master"]["stem"],
+                    "dung_than_element": chart_dict["dung_than"]["dung_than_element"],
+                    "strength_label": chart_dict["ngu_hanh"]["day_master_assessment"]["strength_label"],
+                }
+
+            cur_summary = _tom_tat(out)
+            alt_summary = _tom_tat(alt_chart)
+            early_sum = cur_summary if is_early else alt_summary
+            late_sum = alt_summary if is_early else cur_summary
+            dt_changed = early_sum["dung_than_element"] != late_sum["dung_than_element"]
+            if dt_changed:
+                note_vi = (
+                    f"Giờ sinh 23:00–23:59 (giờ Dạ Tý): theo quy ước sang ngày mới là trụ ngày "
+                    f"«{early_sum['day_pillar']}» (Dụng thần {early_sum['dung_than_element']}), còn giữ ngày cũ là "
+                    f"«{late_sum['day_pillar']}» (Dụng thần {late_sum['dung_than_element']}) — nên đọc song song cả hai cách."
+                )
+            else:
+                note_vi = (
+                    f"Giờ sinh 23:00–23:59 (giờ Dạ Tý): trụ ngày đổi giữa «{early_sum['day_pillar']}» (sang ngày mới) "
+                    f"và «{late_sum['day_pillar']}» (giữ ngày cũ), riêng lá này cả hai cùng chọn Dụng thần "
+                    f"{early_sum['dung_than_element']}."
+                )
+            out["da_ty_dual_convention"] = {
+                "early_zi": early_sum,
+                "late_zi": late_sum,
+                "dung_than_changed": dt_changed,
+                "note_vi": note_vi,
+            }
+
+    return out

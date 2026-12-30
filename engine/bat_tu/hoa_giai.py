@@ -149,14 +149,14 @@ def luan_hoa_giai(state: dict, current_luu_nien_chi: str | None = None) -> dict:
         "**Phóng sinh** không chỉ là thả cá. Theo Thiệu Vĩ Hoa Tập 2 Ch.24, "
         "phóng sinh = TÍCH ĐỨC qua việc thiện hàng ngày: giúp người yếu hơn, "
         "tha thứ kẻ làm sai, không tham đoạt cái không phải của mình. "
-        "Tích đức = chuyển hóa nghiệp = mở vận. Đây là CỐT của paradigm 'tu mệnh'."
+        "Tích đức = chuyển hóa nghiệp = mở vận. Đây là cốt lõi của tinh thần 'tu mệnh'."
     )
 
     paradigm_guard = (
         "⚠️ Hóa Giải KHÔNG phải bùa phép. Là CHUYỂN HÓA qua hành động cụ thể: "
         "phương vị cẩn trọng, môi trường bù hành thiếu, dưỡng sinh kỷ luật, "
-        "tích đức qua việc thiện. Tử Bình paradigm: 'Mệnh cố kết, vận lưu biến — "
-        "BỔ qua hành động là quyền của chính Anh.'"
+        "tích đức qua việc thiện. Quan điểm Tử Bình: 'Mệnh cố kết, vận lưu biến — "
+        "bồi đắp qua hành động là quyền của chính bạn.'"
     )
 
     return {

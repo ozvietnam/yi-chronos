@@ -345,7 +345,7 @@ THAI_DUONG_TRAITS = {
         },
         {
             "category": "tuổi_tác",
-            "trait": "Vợ chồng nên CHÊNH LỆCH TUỔI để bù paradigm lạc hãm",
+            "trait": "Vợ chồng nên chênh lệch tuổi để bù thế sao lạc hãm",
             "source": "Trung Châu Q2",
         },
     ],
@@ -457,7 +457,7 @@ LIEM_TRINH_TRAITS = {
         },
         {
             "category": "quan_hệ",
-            "warning": "Liêm Trinh Hóa Kỵ tại Phu Thê → CỰC KỲ BẤT LỢI (tình cảm tổn thương, có thể liên quan máu)",
+            "warning": "Liêm Trinh Hóa Kỵ tại Phu Thê — sách Trung Châu lưu ý dễ tổn thương tình cảm, cần giữ gìn sức khỏe và cách cư xử",
             "source": "Trung Châu Q2 §5.1.6 p521",
         },
     ],
@@ -857,10 +857,10 @@ def build_partner_traits(la_so: dict, gender: str = "nam") -> dict[str, Any]:
         "summary": (
             f"{len(traits)} đặc điểm {role} (cấu hình {tinh_he} tại cung {branch_name})"
             if traits
-            else f"Chưa có paradigm khớp cho cấu hình {tinh_he} tại {branch_name}"
+            else f"Chưa có mô tả khớp cho cấu hình {tinh_he} tại {branch_name}"
         ),
         "note": (
             f"Đặc điểm bạn đời ({role} của mệnh tạo) trích từ Trung Châu Tử Vi Đẩu Số Q2 "
-            f"(Vương Đình Chi) — §5.3 Cung Phu Thê. Paradigm 'đọc đồng dạng' không predict cứng."
+            f"(Vương Đình Chi) — mục 5.3 Cung Phu Thê. Lối đọc đồng dạng, không đoán định cứng."
         ),
     }

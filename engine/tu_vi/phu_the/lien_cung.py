@@ -1113,7 +1113,7 @@ def _Q57_da_la_cung_luc_than(la_so: dict) -> dict[str, Any]:
         "Tử Tức": "⚠ Đà La tại Tử Tức → CHẬM CÓ CON (Trung Châu Q2 p127)",
         "Huynh Đệ": (
             "⚠ Đà La tại Huynh Đệ → anh chị em xa cách / ít qua lại / âm ỉ "
-            "không công khai bất hòa (mở rộng paradigm Trung Châu Q2 p127: "
+            "không công khai bất hòa (mở rộng từ sách Trung Châu Q2 tr.127: "
             "Đà La 'dây dưa kéo dài' áp dụng cho cung lục thân)"
         ),
         "Phụ Mẫu": (

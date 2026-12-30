@@ -1880,19 +1880,73 @@ def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depe
     Source: Nạp Âm + 5 hợp Can + Lục/Tam hợp chi.
     Paradigm: KHÔNG predict ly hôn/hạnh phúc, đọc cấu hình tương tác.
     """
+    from core.chronos import gio_lap_la
+    from core.doi_gio import gio_chuan
     from engine.bat_tu import analyze_compatibility, cast_bat_tu
 
+    tz_a = request.person_a_timezone or request.timezone
+    tz_b = request.person_b_timezone or request.timezone
     chart_a = cast_bat_tu(
         birth_datetime_local=request.person_a_birth,
-        timezone=request.person_a_timezone or request.timezone,
+        timezone=tz_a,
         gender=request.person_a_gender,
     )
     chart_b = cast_bat_tu(
         birth_datetime_local=request.person_b_birth,
-        timezone=request.person_b_timezone or request.timezone,
+        timezone=tz_b,
         gender=request.person_b_gender,
     )
     result = analyze_compatibility(chart_a, chart_b, request.relationship_type)
+
+    # Đợt 8 thực chứng: sinh 23:00–23:59 (Dạ Tý) khiến ~60% cặp lật nhãn khi đổi quy ước.
+    # Khi một hoặc cả hai bên rơi vào 23:00–23:59 (giờ lập lá đã chuẩn ADR-0040), trả thêm đối chiếu `late_zi`.
+    is_da_ty_a = gio_lap_la(gio_chuan(request.person_a_birth, tz_a), tz_a).hour == 23
+    is_da_ty_b = gio_lap_la(gio_chuan(request.person_b_birth, tz_b), tz_b).hour == 23
+    if is_da_ty_a or is_da_ty_b:
+        alt_a = (
+            cast_bat_tu(
+                birth_datetime_local=request.person_a_birth,
+                timezone=tz_a,
+                gender=request.person_a_gender,
+                day_pillar_convention="late_zi",
+            )
+            if is_da_ty_a
+            else chart_a
+        )
+        alt_b = (
+            cast_bat_tu(
+                birth_datetime_local=request.person_b_birth,
+                timezone=tz_b,
+                gender=request.person_b_gender,
+                day_pillar_convention="late_zi",
+            )
+            if is_da_ty_b
+            else chart_b
+        )
+        alt_ov = analyze_compatibility(alt_a, alt_b, request.relationship_type)["overall"]
+        early_ov = result["overall"]
+        changed = early_ov["label"] != alt_ov["label"]
+        affected = [lbl for lbl, flag in (("A", is_da_ty_a), ("B", is_da_ty_b)) if flag]
+        who_vi = "người " + " và ".join(affected)
+        if changed:
+            note_vi = (
+                f"Lưu ý giờ Dạ Tý ({who_vi} sinh 23:00–23:59): theo quy ước sang ngày mới là "
+                f"«{early_ov['label']}» ({early_ov['score']} điểm), còn giữ ngày cũ là "
+                f"«{alt_ov['label']}» ({alt_ov['score']} điểm) — nên đọc song song cả hai cách."
+            )
+        else:
+            note_vi = (
+                f"Lưu ý giờ Dạ Tý ({who_vi} sinh 23:00–23:59): ở cặp này cả hai quy ước "
+                f"sang ngày mới ({early_ov['score']} điểm) và giữ ngày cũ ({alt_ov['score']} điểm) "
+                f"đều cho nhãn «{early_ov['label']}»."
+            )
+        result["da_ty_dual_convention"] = {
+            "affected_parties": affected,
+            "early_zi": {"score": early_ov["score"], "label": early_ov["label"]},
+            "late_zi": {"score": alt_ov["score"], "label": alt_ov["label"]},
+            "label_changed": changed,
+            "note_vi": note_vi,
+        }
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "chart_a": chart_a,

@@ -690,4 +690,72 @@ describe("NhanTuongPanel", () => {
     expect(cheiroDrawer.querySelectorAll("button.cg-chip").length).toBe(7);
     expect(cheiroDrawer.textContent).toContain("tuyệt đối không đo tuổi thọ");
   });
+
+  it("chỉ tải lười /sach-12-tang?scope=all&limit=36 khi mở ngăn tra cứu 36 chuyên khảo cổ tịch", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/sach-12-tang")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            monographs: [
+              {
+                slug: "nhan-tuong-bg-c1-than-cot",
+                title_vi: "Băng Giám ch.1 (Thần Cốt)",
+                title_zh: "冰鑑・神骨章第一",
+                source_quote_zh: "一身精神，具乎兩目",
+                summary_vi: "Ánh mắt là điểm tựa đầu tiên.",
+                primary_source_url: "https://zh.wikisource.org/wiki/%E5%86%B0%E9%91%91",
+              },
+            ],
+          }),
+        };
+      }
+      return { ok: true, status: 200, json: async () => MOCK_REPORT };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(0);
+
+    const drawer = host.querySelector(".nt-monograph-drawer");
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang?scope=all&limit=36")).length).toBe(1);
+    expect(drawer.textContent).toContain("Băng Giám ch.1 (Thần Cốt)");
+    expect(drawer.textContent).toContain("一身精神，具乎兩目");
+
+    // Đóng rồi mở lại không gọi lặp
+    drawer.open = false;
+    drawer.dispatchEvent(new Event("toggle"));
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    expect(fetchMock.mock.calls.filter(([u]) => String(u).includes("/sach-12-tang")).length).toBe(1);
+  });
+
+  it("hiện thông báo lỗi tiếng Việt dịu dàng khi /sach-12-tang lỗi", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/sach-12-tang")) {
+        return { ok: false, status: 500, json: async () => ({}) };
+      }
+      return { ok: true, status: 200, json: async () => MOCK_REPORT };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await mountPanel();
+    host.querySelector(".nt-demo-chip").click();
+    await flush();
+    await flush();
+
+    const drawer = host.querySelector(".nt-monograph-drawer");
+    drawer.open = true;
+    drawer.dispatchEvent(new Event("toggle"));
+    await flush();
+    await flush();
+    expect(drawer.textContent).toContain("Chưa tải được danh mục 36 chuyên khảo cổ tịch lúc này.");
+  });
 });

@@ -361,7 +361,7 @@ CACH_CUC_CANON = {
         "zh": "大格", "loai": "hung",
         "tom": "Trăm sự bất lợi NHƯNG bắt tù binh thì được",
         "dieu_kien": "Thiên Bàn Lục Canh + Địa Bàn Lục Quý",
-        "usage": "Xuất hành: xe hỏng ngựa ốm, không đi xa được. PARADOX: BẮT TÙ BINH thì được",
+        "usage": "Xuất hành: xe hỏng ngựa ốm, không đi xa được. Ngoại lệ: việc bắt giữ, truy xét lại thuận",
         "check": None,
     },
     "Tiểu Cách": {

@@ -102,8 +102,13 @@ def _tu_vi_compat(ls1, ls2):
     elif loc1 or loc2:
         diem += 6
         nx.append(("~", "Một người có Hóa Lộc ở cung Phu Thê — thêm điểm thuận nhẹ cho mối quan hệ."))
-    # Ngũ hành Cục sinh khắc
-    c1 = CUC_NH.get(ls1.get("cuc")); c2 = CUC_NH.get(ls2.get("cuc"))
+    # Ngũ hành Cục sinh khắc (chấp nhận cả khóa chuẩn 'cuc' lẫn 'cuc_name' từ build_la_so_input)
+    from engine.tu_vi.la_so_input_builder import CUC_NAME_TO_CANON
+
+    def _cuc_el(ls):
+        return CUC_NH.get(ls.get("cuc") or CUC_NAME_TO_CANON.get(ls.get("cuc_name") or ""))
+
+    c1, c2 = _cuc_el(ls1), _cuc_el(ls2)
     if c1 and c2:
         if _SINH.get(c1) == c2:
             diem += 8; nx.append(("+", f"Cục {c1} (người 1) sinh Cục {c2} (người 2) — người 1 nâng đỡ người 2."))

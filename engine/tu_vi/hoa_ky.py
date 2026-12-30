@@ -17,6 +17,19 @@ def _muc(sao: str, chi: str) -> str | None:
     return level_at(sao, chi)
 
 
+def hanh_menh_tu_la(la_so_input: dict) -> str | None:
+    """Ngũ hành bản mệnh Nạp Âm từ can–chi năm trong `la_so_input` (vd 'Thủy')."""
+    can = la_so_input.get("can")
+    chi = la_so_input.get("chi")
+    if not can or not chi:
+        return None
+    from engine.bat_tu.compatibility import NAP_AM_MAP
+    from .viet_names import vi_can, vi_chi
+
+    raw = NAP_AM_MAP.get((vi_can(can), vi_chi(chi)))
+    return raw.capitalize() if raw else None
+
+
 def o_la_goc(sao: str, chi: str, hanh_menh: str | None = None) -> dict | None:
     """Sao hóa Kỵ ở lá gốc: {nhe: bool, loi: câu cho khách} hoặc None khi sách không nêu đích danh."""
     if chi in CHO_SANG.get(sao, ()):

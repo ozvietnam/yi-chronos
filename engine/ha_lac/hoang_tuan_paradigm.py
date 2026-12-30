@@ -33,9 +33,8 @@ PHAN_LOAI_NHAN_HOC_PARADIGM: dict[str, str] = {
         "ở người cùng loại RẤT LỚN, nhưng KHÔNG giống nhau hoàn toàn từng chi tiết."
     ),
     "cross_link_iron_rule_4_6": (
-        "Khớp đúng Iron Rule #4+6 của project: 'Đọc đồng dạng, KHÔNG predict tĩnh.' "
-        "Hoàng Tuấn nói: 'Số Hà Lạc CHỈ cho HƯỚNG và NÉT LỚN — chi tiết phải do chính người đó.' "
-        "→ Hai nguồn độc lập xác nhận paradigm."
+        "Đồng nhất với nguyên tắc đọc đồng dạng, không đoán định cố định: "
+        "Hoàng Tuấn nhấn mạnh số Hà Lạc chỉ gợi mở hướng và nét lớn, chi tiết phụ thuộc vào chính đương sự."
     ),
     "phuong_phap_doi_xung_voi_khoa_hoc_hien_dai": (
         "Khoa học hiện đại = chia cắt vấn đề → nghiên cứu chi tiết + thực nghiệm chứng minh. "
@@ -99,8 +98,7 @@ KHONG_MINH_PARADIGM_TAM_TUONG: str = (
     "Trông hình tướng bên ngoài khó chính xác — nhiều khi TRÁI NGƯỢC, sai lầm. "
     "(Ông trích: 'Kẻ trông hiền lành nhu thuận mà vô đạo. Kẻ bề ngoài cung kính mà trong lòng "
     "trí tuệ vô lễ. Kẻ trông hùng dũng nhưng lại nhát gan. Kẻ có vẻ tận tụy nhưng lại bất trung...'). "
-    "→ Cross-link Iron Rule project: KHÔNG đánh giá người qua bề ngoài (commit message đẹp, "
-    "code phức tạp...) — đánh giá qua KẾT QUẢ + 7 cách phối hợp Khổng Minh."
+    "→ Nên tránh đánh giá người chỉ qua biểu hiện bên ngoài; hãy nhìn qua kết quả và 7 cách đối chiếu của Khổng Minh."
 )
 
 
@@ -152,7 +150,7 @@ TUC_NGU_VIET_LUAN_GIAI: list[dict] = [
     },
     {
         "tuc_ngu": "Cái sảy nảy cái ung",
-        "nghia": "Họa nhỏ thành họa lớn — phòng từ gốc (paradigm quẻ Tụng PBC)",
+        "nghia": "Họa nhỏ thành họa lớn — phòng từ gốc (tinh thần quẻ Tụng, Phan Bội Châu bình)",
     },
 ]
 
@@ -241,14 +239,12 @@ PARADIGM_VI_NHAN_NGHICH_SO: dict[str, str] = {
         "Stalin, Mao Trạch Đông... — đều là NGHỊCH SỐ mà lỗi lạc."
     ),
     "ket_luan": (
-        "**NGHỊCH SỐ chưa chắc xấu. HỢP SỐ chưa chắc tốt.** Phải kết hợp nhiều yếu tố. "
-        "→ Cross-link Iron Rule #4+6: KHÔNG predict tĩnh dựa trên 1 yếu tố."
+        "**NGHỊCH SỐ chưa chắc xấu. HỢP SỐ chưa chắc tốt.** Phải kết hợp nhiều yếu tố, "
+        "không đoán định cố định chỉ từ một dấu hiệu đơn lẻ."
     ),
     "ap_dung_founder": (
-        "Lá số anh: Dương 26 (gần Số Cơ Bản 25) + Âm 40 (vượt 30 = 10 đơn vị) — "
-        "NGHỊCH mùa Hạ (sinh 5/6 → giữa Xuân Phân-Hạ Chí). Nhưng Dương 26 chỉ hơn 25 chút, "
-        "Âm 40 cũng KHÔNG quá xa 30 → 'TRUNG HÒA NGHIÊNG VỀ TỐT'. "
-        "Engine TC6 hiện trả 'nghịch mùa' (hơi cứng) — phải mềm hóa: 'TRUNG HÒA dù nghịch nhẹ'."
+        "Khi số Dương gần 25 và số Âm chỉ lệch nhẹ quanh 30 dù nghịch mùa, nên đọc theo hướng "
+        "trung hòa và linh hoạt thay vì kết luận cứng là nghịch cách bất lợi."
     ),
 }
 
@@ -260,8 +256,7 @@ DUC_NANG_THANG_SO: str = (
     "Nó KHÔNG THỂ trả lời những sự việc cụ thể của từng người trong tương lai. "
     "Điều đó PHẢI DO CHÍNH ĐƯƠNG SỰ căn cứ vào những khả năng đã được dự báo "
     "ĐỂ TỰ TRẢ LỜI.'\n\n"
-    "Cốt: Số CHỈ HƯỚNG. ĐỨC + TÀI + Ý CHÍ + THỜI CƠ làm thay đổi số. "
-    "→ Iron Rule #4+6 paradigm CỰC ĐẮT (xác nhận nguồn thứ 4 sau Khang Tiết, Trình Di, PBC)."
+    "Cốt: Số chỉ gợi hướng. Đức, tài, ý chí và thời cơ mới quyết định đường đi."
 )
 
 
@@ -271,8 +266,7 @@ SO_CO_BAN_PARADIGM: str = (
     "Người sinh ra mang số CỦA TẠO HÓA. Khi tính quẻ Hà Lạc — phải trừ 25/30 (như TRẢ NỢ Tạo Hóa) "
     "→ số còn lại là 'Số Gốc của mình'.\n\n"
     "**Exception**: nếu Dương ≤ 25 hoặc Âm ≤ 30 → KHÔNG trừ (Tạo Hóa chưa ban đủ thì không phải trả).\n\n"
-    "→ Đây là quy tắc số học cốt yếu Xuân Cang + Hoàng Tuấn ĐỒNG nói. Engine `number_pools.py` "
-    "của em đã wire đúng."
+    "→ Đây là quy tắc số học cốt yếu được cả Xuân Cang và Hoàng Tuấn thống nhất."
 )
 
 

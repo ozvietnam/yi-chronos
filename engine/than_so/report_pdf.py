@@ -335,8 +335,8 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
     pdf.set_text_color(100, 100, 100)
     _p(
         pdf,
-        f"Spec: Decoz Method A · schema {chart.get('schema_version')} · "
-        f"Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} · engine=fpdf2",
+        f"Phương pháp Decoz · phiên bản {chart.get('schema_version')} · "
+        f"xuất ngày {datetime.now().strftime('%Y-%m-%d %H:%M')}",
         size=8,
     )
 

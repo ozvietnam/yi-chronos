@@ -339,8 +339,8 @@ def build_chan_dung(person: dict, phai: str | None = None) -> dict:
     }
 
 
-if __name__ == "__main__":   # test thực nghiệm với lá số founder
+if __name__ == "__main__":   # chạy thử với hồ sơ mẫu tổng hợp
     import json
-    r = build_chan_dung({"birth_datetime_local": "1988-06-05T23:30:00", "gender": "nam",
-                         "name": "Founder", "timezone": "Asia/Ho_Chi_Minh"})
+    r = build_chan_dung({"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam",
+                         "name": "Hồ sơ mẫu", "timezone": "Asia/Ho_Chi_Minh"})
     print(json.dumps(r, ensure_ascii=False, indent=2)[:2500])

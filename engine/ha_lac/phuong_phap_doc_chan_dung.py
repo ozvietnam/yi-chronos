@@ -42,16 +42,16 @@ PHUONG_PHAP_7_BUOC: list[dict] = [
         ),
         "vi_du": (
             "Tản Đà: Có Hóa Công + có Địa Nguyên Khí. "
-            "Founder: Có TNK Khảm (Can Mậu → Khảm có trong cấu trúc) — chủ về SANG TRỌNG."
+            "Ví dụ khác có Thiên Nguyên Khí Khảm (Can Mậu → Khảm có trong cấu trúc) — chủ về đường quan vị."
         ),
     },
     {
         "step": 3,
-        "title": "Cross-link tên người + tượng quẻ + nghề nghiệp",
+        "title": "Đối chiếu tên người + tượng quẻ + nghề nghiệp",
         "desc": (
             "Đây là bước Xuân Cang gọi 'reo lên: thế là chúng ta đã tìm ra đúng ngày giờ sinh!'. "
-            "Cross-link tên người, tên đất, nghề nghiệp với tượng quẻ. "
-            "Nếu khớp → chứng minh quẻ đúng. Nếu không → kiểm tra lại giờ sinh."
+            "Đối chiếu tên người, tên đất, nghề nghiệp với tượng quẻ. "
+            "Nếu khớp → củng cố độ tin cậy giờ sinh. Nếu không → kiểm tra lại giờ sinh."
         ),
         "vi_du": (
             "**Tản Đà = Sơn Thủy Mông**: Tản = núi Tản (Sơn), Đà = sông Đà (Thủy), "
@@ -89,7 +89,7 @@ PHUONG_PHAP_7_BUOC: list[dict] = [
     },
     {
         "step": 6,
-        "title": "Hào chủ mệnh suốt đời = paradigm hành xử cốt",
+        "title": "Hào chủ mệnh suốt đời là trục hành xử cốt lõi",
         "desc": (
             "Mỗi đại vận có 1 hào nguyên đường chi phối. Hào chủ mệnh CỦA TIỀN VẬN xuyên suốt "
             "1/2 đời đầu. Hào chủ mệnh CỦA HẬU VẬN xuyên suốt 1/2 đời sau. "
@@ -108,7 +108,7 @@ PHUONG_PHAP_7_BUOC: list[dict] = [
         "desc": (
             "Đây là bước CHỨNG MINH quẻ đúng — không thể có quẻ năm nào sai mà sự kiện đúng. "
             "Lấy 1 sự kiện đời (xuất bản, biến cố, thi đỗ, hôn nhân, mất...) → tra quẻ năm tương "
-            "ứng → cross-link với lời quẻ."
+            "ứng → đối chiếu với lời quẻ."
         ),
         "vi_du": (
             "**Tản Đà**:\n"
@@ -128,26 +128,25 @@ PHUONG_PHAP_7_BUOC: list[dict] = [
 
 # 3 mẹo Xuân Cang dùng — khi không biết giờ sinh
 MEO_TIM_GIO_SINH: list[str] = [
-    "1. Cross-check 12 quẻ × 12 giờ trong ngày Can Chi đã biết. Chọn quẻ ỨNG NGHIỆM NHẤT với đời.",
-    "2. Cross-link tên người + nghề nghiệp với tượng quẻ. Khớp = quẻ đúng.",
-    "3. Sự kiện đời cụ thể (thi đỗ/rớt, xuất bản, biến cố) phải match với quẻ năm tương ứng.",
+    "1. Đối chiếu 12 quẻ × 12 giờ trong ngày Can Chi đã biết. Chọn quẻ tương ứng nhất với dữ kiện đời thực.",
+    "2. Đối chiếu tên người + nghề nghiệp với tượng quẻ.",
+    "3. Sự kiện đời cụ thể (thi đỗ/rớt, xuất bản, biến cố) nên so chéo với quẻ năm tương ứng.",
 ]
 
 
 # 4 paradigm xuyên suốt cho LLM luận giải
 PARADIGM_CHO_LLM_LUAN_GIAI: dict[str, str] = {
     "khong_predict_tinh": (
-        "**KHÔNG predict cát/hung tĩnh**. Quẻ phản chiếu cấu trúc khoảnh khắc sinh — "
-        "không phải vận mệnh cứng. Người sống thế nào, paradigm có thể chuyển."
+        "**KHÔNG dự đoán cát/hung cố định**. Quẻ phản chiếu cấu trúc khoảnh khắc sinh — "
+        "không phải vận mệnh cứng. Cách sống đổi thì hướng đi đổi."
     ),
     "cross_link_doi_thuc": (
-        "**Cross-link đời thực**: Lấy 3-5 sự kiện cụ thể từ đời người (xuất bản, biến cố, "
-        "thi đỗ, hôn nhân, mất, di chuyển nơi chốn) → tra quẻ năm → match với lời quẻ → "
-        "chứng minh quẻ đúng."
+        "**Đối chiếu đời thực**: Lấy 3–5 sự kiện cụ thể từ đời người (xuất bản, biến cố, "
+        "thi đỗ, hôn nhân, di chuyển nơi chốn) → tra quẻ năm → so với lời quẻ."
     ),
     "tinh_cach_tu_que_chinh": (
-        "**Tính cách từ quẻ chính + nạp âm**: cross-table Mạng × Bát Quái (đã có engine). "
-        "Hào chủ mệnh suốt đời = paradigm hành xử cốt."
+        "**Tính cách từ quẻ chính + nạp âm**: tra bảng kết hợp Mạng × Bát Quái. "
+        "Hào chủ mệnh suốt đời là trục hành xử cốt lõi."
     ),
     "que_lap_lai_dac_tinh_noi_bat": (
         "**Quẻ lặp lại nhiều ≥3 lần = đặc tính nổi bật**. Vd Tản Đà có 4 Cách, 3 Bí, 2 Di "
@@ -164,7 +163,7 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
         "tien_thien": "Sơn Thủy Mông",
         "hao_chu_menh": 2,
         "phuong_phap_match": (
-            "Cross-link tên: Tản = Sơn (núi Tản), Đà = Thủy (sông Đà). "
+            "Đối chiếu tên: Tản = Sơn (núi Tản), Đà = Thủy (sông Đà). "
             "Sứ mạng: 'Bậc hiền tài lớn, đại lượng, bao dung' → viết Lên Sáu/Lên Tám/Đài Gương Kí "
             "dạy trẻ em (mệnh GIÁO HÓA quẻ Mông)."
         ),
@@ -191,13 +190,13 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
         "su_kien_match": [
             "1973: từ chối giải Ngô Đình Diệm 1 triệu = 25 lượng vàng ↔ Tổn hào 6 'cuối thời Tổn, không Tổn nữa'",
             "1979: viết 'Kinh Dịch - Đạo của người quân tử' ↔ Hàm 'hư tâm thu phục người'",
-            "1968+: bộ sách tâm đắc về 'người quân tử' ↔ paradigm Bác (hào 6 = đạo quân tử không bao giờ hết)",
+            "1968+: bộ sách tâm đắc về 'người quân tử' ↔ mạch quẻ Bác (hào 6 = đạo quân tử không bao giờ hết)",
         ],
         "source": "Xuân Cang p.532-541",
         "paradigm_can_them_vao_engine": (
-            "NHL chủ trương: 'Bỏ phần BÓI TOÁN huyền bí, nhất là phần TƯỚNG SỐ.' "
-            "→ Cross-link với Iron Rule #4+6 'không predict tĩnh' — NHL paradigm DỊCH = "
-            "ĐẠO của NGƯỜI QUÂN TỬ, không phải tool tướng số."
+            "NHL chủ trương: 'Bỏ phần bói toán huyền bí, nhất là phần tướng số.' "
+            "→ Cùng tinh thần không đoán định cố định: Kinh Dịch là đạo tu thân của người quân tử, "
+            "không phải công cụ xem tướng số."
         ),
     },
     {
@@ -210,13 +209,13 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
         "phuong_phap_match": (
             "Tô Hoài mệnh ĐẠI QUÁ + có Hóa Công → làm việc phi thường: 150+ đầu sách, đi khắp thế giới. "
             "Cấu trúc Phong (gió) + Thiên (trời) + Đoài (đầm hồ) → 'làn gió bay trên trời cao'. "
-            "Khi tập trung paradigm Đoài (đầm hồ) → viết về quê đầm hồ Tây (Hà Nội): Dế Mèn, "
+            "Khi tập trung vào hình tượng Đoài (đầm hồ) → viết về quê đầm hồ Tây (Hà Nội): Dế Mèn, "
             "Giảng Thề, Quê Nhà, Cát Bụi, Chuyện Cũ → kiệt tác."
         ),
         "paradigm_nhan_xet": (
             "**Tiếc**: Có Đại Quá + Hóa Công thì có thể làm phi thường, nhưng nếu Tô Hoài tập trung "
-            "150 đầu sách vào QUÊ ĐẦM HỒ (paradigm chính của cấu trúc), bạn đọc nước nhà còn nhờ "
-            "nhiều hơn — Đại Quá có ưu tiên năng lượng nhưng vẫn nên đi đúng paradigm tượng quẻ."
+            "150 đầu sách vào vùng đầm hồ (mạch tượng chính của cấu trúc), bạn đọc nước nhà còn nhờ "
+            "nhiều hơn — Đại Quá có ưu tiên năng lượng nhưng vẫn nên đi đúng mạch tượng quẻ."
         ),
         "source": "Xuân Cang p.465",
     },
@@ -234,7 +233,7 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
             "Cấu trúc 4 quẻ: Địa + Phong + Thủy + Sơn — toàn ĐẤT + CÂY + NƯỚC. "
             "→ Toàn bộ tác phẩm Nguyên Ngọc: 'Đất Nước Đứng Lên', 'Đất Quảng', 'Mạch nước ngầm', "
             "'Rừng xanh', 'Mùa hoa thuốc phiện cuối cùng' — đều ĐẤT và NƯỚC. Không đi đâu ra "
-            "khỏi paradigm tượng quẻ. **Nguyên Ngọc → tự nhận ngỡ ngàng khi nhận ra.**"
+            "khỏi mạch tượng quẻ. **Nguyên Ngọc → tự nhận ngỡ ngàng khi nhận ra.**"
         ),
         "paradigm_cay_mam_len_loi": (
             "**Hào 3 quẻ Thăng (chủ mệnh tiền vận)**: 'Tiến lên DỄ NHƯ vào ấp không người.' "
@@ -247,7 +246,7 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
             "**Hỗ Tiên Quy Muội** → Bạn bè dùng chữ CỰC ĐOAN để chỉ Nguyên Ngọc. "
             "1987 làm Tổng Biên Tập báo Văn Nghệ — quẻ Tỷ → để xuất hàng loạt quan điểm đổi mới + "
             "quá đà ('văn chương phải đạo', 'lời ai điếu cho văn chương minh họa'). "
-            "Cuối cùng chỉ làm được việc nhỏ, chưa đúng tham vọng lớn — paradigm Quy Muội."
+            "Cuối cùng chỉ làm được việc nhỏ, chưa đúng tham vọng lớn — ứng với mạch quẻ Quy Muội."
         ),
         "source": "Xuân Cang p.466-482",
     },
@@ -271,7 +270,7 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
         ),
         "case_di_chech_hanh_lang": (
             "**Đi chệch hành lang ngắn**: TĐK có ý định trở thành nhà thơ HẢI QUÂN — nhưng "
-            "TĐK không có duyên VÙNG TRỜI NƯỚC trong cấu trúc. Sau đó về đúng paradigm = "
+            "TĐK không có duyên vùng trời nước trong cấu trúc. Sau đó về đúng mạch tượng = "
             "nhà thơ của ĐẤT TRỜI + GIÓ CÂY + ĐẦM HỒ + SẤM CHỚP."
         ),
         "source": "Xuân Cang p.495-519",
@@ -287,7 +286,7 @@ CASE_STUDIES_PHAN_BA: list[dict] = [
             "Tiền Thiên BĨ → Thu Huệ tự bạch: 'ĐẶC BIỆT SỢ NHỮNG NGƯỜI LỪA LỌC.' "
             "→ Thu Huệ là BẠN của những THÂN PHẬN BĨ — người khốn khó, bế tắc, trôi dạt, cô đơn, "
             "nhiều người được xếp 'tiểu nhân'. Truyện ngắn 'Ký ức': anh họa sĩ vì tôn trọng "
-            "tiết trinh người con gái mà làm cô không biết hạnh phúc dâng hiến — paradigm Bĩ."
+            "tiết trinh người con gái mà làm cô không biết hạnh phúc dâng hiến — ứng với mạch quẻ Bĩ."
         ),
         "paradigm_troi_dat": (
             "**Tượng Thiên + Địa chi phối** → cảm xúc văn chương Thu Huệ về TRỜI ĐẤT: "

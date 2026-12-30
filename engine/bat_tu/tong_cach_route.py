@@ -33,28 +33,28 @@ from dataclasses import dataclass, field, asdict
 PATH_TONG_TAI = {
     "path_id": "TÒNG_TÀI",
     "ten_viet": "Tòng Tài (theo Tiền Của)",
-    "condition": "Day Master vô căn + Tài cực vượng + lộ Can",
+    "condition": "Nhật chủ vô căn + Tài cực vượng + lộ Can",
     "dung_than": ["Thực Thần", "Thương Quan", "Chính Tài", "Thiên Tài"],
     "ky_than": ["Tỷ Kiên", "Kiếp Tài", "Chính Ấn", "Thiên Ấn"],
     "ly_do_sach": (
-        "Day Master quá yếu, không có gốc trong Địa Chi. Tài cực vượng đến mức "
+        "Nhật chủ quá yếu, không có gốc trong Địa Chi. Tài cực vượng đến mức "
         "Tỷ Kiếp đến cũng không đoạt nổi, Ấn đến cũng bị Tài khắc tan. "
         "Đành tòng theo Tài — thuận theo dòng tài lực. Dụng Thực Thương sinh Tài + "
         "Tài bản thân làm dụng. Kỵ Tỷ Kiếp đoạt Tài (vô vọng) + Ấn (bị Tài khắc)."
     ),
     "trich_dan": [
         {
-            "sach": "Trích Thiên Tủy bình chú (case 116)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 116)",
             "dong": 2474,
             "noi_dung": (
                 "Nhật chủ quá nhược, trong mệnh cục thực tài quan đã vượng. "
-                "Thành cách tòng thủy. Dụng thân mộc, gặp mộc vận (tài vận) thì tốt, "
+                "Thành cách tòng thủy. Dụng thần mộc, gặp mộc vận (tài vận) thì tốt, "
                 "gặp thủy vận (thực thương vận) trung bình, hỏa vận cũng kém; "
                 "gặp thổ kim vận là đại họa."
             ),
         },
         {
-            "sach": "Trích Thiên Tủy bình chú (case 119)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 119)",
             "dong": 2489,
             "noi_dung": (
                 "Nhật chủ quá nhược, mộc hỏa vượng, trên can lại thấu mộc hỏa. "
@@ -74,18 +74,18 @@ PATH_TONG_TAI = {
 PATH_TONG_SAT = {
     "path_id": "TÒNG_SÁT",
     "ten_viet": "Tòng Sát (theo Quyền Lực)",
-    "condition": "Day Master cô yếu vô căn + Quan Sát cực vượng",
+    "condition": "Nhật chủ cô yếu vô căn + Quan Sát cực vượng",
     "dung_than": ["Chính Tài", "Thiên Tài", "Chính Quan", "Thất Sát"],
     "ky_than": ["Chính Ấn", "Thiên Ấn", "Tỷ Kiên", "Kiếp Tài"],
     "ly_do_sach": (
-        "Day Master quá yếu không cứu được, Quan Sát mạnh đến mức Ấn tới cũng không "
+        "Nhật chủ quá yếu không cứu được, Quan Sát mạnh đến mức Ấn tới cũng không "
         "hóa nổi (vì Ấn còn bị Tài khắc trước). Đành tòng theo Sát — thuận theo quyền lực. "
         "Dụng Tài sinh Sát + Sát làm dụng. Kỵ Ấn (vì Ấn hóa Sát = phản đồ với cường thần) "
         "+ Tỷ Kiếp (chống Sát = đối đầu vô lực)."
     ),
     "trich_dan": [
         {
-            "sach": "Trích Thiên Tủy bình chú (case 108)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 108)",
             "dong": 2406,
             "noi_dung": (
                 "Chỉ có thủy vượng, trên lại lộ sát, nhật chủ cô yếu vô căn. "
@@ -93,7 +93,7 @@ PATH_TONG_SAT = {
             ),
         },
         {
-            "sach": "Trích Thiên Tủy bình chú (case 103)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 103)",
             "dong": 2343,
             "noi_dung": (
                 "Trụ này Nhật chủ quá nhược, sát vượng nên tòng sát. "
@@ -112,17 +112,17 @@ PATH_TONG_SAT = {
 PATH_TONG_VUONG = {
     "path_id": "TÒNG_VƯỢNG",
     "ten_viet": "Tòng Vượng (theo Đồng Đạo)",
-    "condition": "Day Master + Tỷ Kiếp vượng + không có Tài Quan chế",
+    "condition": "Nhật chủ + Tỷ Kiếp vượng + không có Tài Quan chế",
     "dung_than": ["Tỷ Kiên", "Kiếp Tài", "Thực Thần", "Thương Quan"],
     "ky_than": ["Chính Tài", "Thiên Tài", "Chính Quan", "Thất Sát"],
     "ly_do_sach": (
-        "Day Master vượng + Tỷ Kiếp trùng điệp, KHÔNG có Tài Quan để chế tiết. "
+        "Nhật chủ vượng + Tỷ Kiếp trùng điệp, KHÔNG có Tài Quan để chế tiết. "
         "Khí thuần một hành, không thể đối nghịch — đành tòng theo khí vượng. "
         "Dụng Tỷ Kiếp + Thực Thương phát tiết. Kỵ Tài Quan (đối đầu vô lực với cường thần)."
     ),
     "trich_dan": [
         {
-            "sach": "Trích Thiên Tủy bình chú (case 117)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 117)",
             "dong": 2479,
             "noi_dung": (
                 "Trụ này thành cách tòng vượng, do trong mệnh cục kiếp vượng, "
@@ -152,7 +152,7 @@ PATH_TONG_CUONG = {
     ),
     "trich_dan": [
         {
-            "sach": "Trích Thiên Tủy bình chú (case 106)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 106)",
             "dong": 2380,
             "noi_dung": (
                 "Trụ này Ấn Kiếp đều vượng, thành cách tòng cường. "
@@ -161,7 +161,7 @@ PATH_TONG_CUONG = {
             ),
         },
         {
-            "sach": "Trích Thiên Tủy bình chú (case 114)",
+            "sach": "Trích Thiên Tủy bình chú (ví dụ 114)",
             "dong": 2441,
             "noi_dung": (
                 "Trụ này thành cách Tòng Cường (do Ấn vượng, Kiếp vượng). "
@@ -352,17 +352,16 @@ def render_tong_markdown(result: TongResult) -> str:
     if not result.is_tong:
         return (
             f"## 🚫 KHÔNG PHẢI TÒNG CÁCH\n\n"
-            f"Day Master {result.day_master_stem} ({result.day_master_element}) "
+            f"Nhật chủ {result.day_master_stem} ({result.day_master_element}) "
             f"không khớp điều kiện Tòng Cách.\n\n"
             f"**Lý do:** {result.not_tong_reason}\n\n"
-            f"→ Engine route theo **Phù-Ức bình thường** (bậc 1) — "
-            f"xem `phu_uc_route` cho hỉ-kỵ thần."
+            f"→ Đọc theo **Phù–Ức bình thường** (bậc 1) để xem Hỉ–Kỵ thần."
         )
 
     lines = [
         f"## 🌀 Tòng Cách — {result.ten_viet}\n",
-        f"**Path:** `{result.path_id}`  ",
-        f"**Day Master:** {result.day_master_stem} ({result.day_master_element.title()})  ",
+        f"**Lộ trình:** `{result.path_id}`  ",
+        f"**Nhật chủ:** {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Điều kiện:** {result.condition}\n",
         f"### ✅ Dụng Thần (tòng theo)",
         f"- **{' / '.join(result.dung_than)}**",
@@ -372,24 +371,24 @@ def render_tong_markdown(result: TongResult) -> str:
         f"- Hành: {' + '.join(result.ky_than_elements)}\n",
         f"### 📚 Lý do theo Trích Thiên Tủy\n",
         f"{result.ly_do_sach}\n",
-        f"### 📖 Trích nguyên văn (case study TTT)",
+        f"### 📖 Trích nguyên văn (ví dụ trong Trích Thiên Tủy)",
     ]
     for td in result.trich_dan:
         dong_str = f" (dòng {td['dong']})" if td.get("dong") else ""
         lines.append(f"\n> _{td['noi_dung']}_  ")
         lines.append(f"> — **{td['sach']}**{dong_str}")
 
-    lines.append("\n### 🎯 Hành động cụ thể (paradigm đồng-dạng, KHÔNG predict)")
+    lines.append("\n### 🎯 Hành động cụ thể (đọc đồng dạng, không dự đoán cứng)")
     for hd in result.hanh_dong:
         lines.append(f"- {hd}")
 
-    lines.append("\n### 🪷 Iron Rule #4+6")
+    lines.append("\n### 🪷 Lưu ý đọc tham khảo")
     lines.append(
         "Tòng = cấu trúc khí cực đoan. KHÔNG nghĩa 'số mệnh phải thuận'. "
-        "Anh vẫn có quyền chọn — chỉ là chọn theo dòng sẽ ít kháng cự hơn."
+        "Bạn vẫn có quyền chọn — chỉ là chọn theo dòng sẽ ít kháng cự hơn."
     )
     lines.append(
-        "\n_TTT chương 17 dòng 2505: 'Vượng cực không thể tốn, "
-        "suy cực không thể sinh' — đảo logic._"
+        "\n_Trích Thiên Tủy chương 17 dòng 2505: 'Vượng cực không thể tốn, "
+        "suy cực không thể sinh' — đảo chiều vận lý._"
     )
     return "\n".join(lines)
