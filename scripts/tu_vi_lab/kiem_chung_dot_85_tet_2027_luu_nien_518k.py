@@ -126,7 +126,7 @@ def main() -> int:
                         ky_hist[p][kc] += w_base
     assert total_charts == 518400
 
-    # Cross-check 12 synthetic profiles (year 1995-2006 placeholders, zero personal DOBs)
+    # Cross-check 12 synthetic profiles (year 1990-1999 placeholders, zero personal DOBs)
     # against live tinh_luu_nien_12_thang_tet() AND verify auxiliary star names
     synth_profiles = [
         (f"199{m % 10}-{m:02d}-15T{h:02d}:30:00", "nam" if (m + h) % 2 == 0 else "nữ")

@@ -37,13 +37,19 @@ def test_dot85_json_invariants() -> None:
     assert sc["thien_luong"]["ky_ge1_count"] == 353904
     j = d["jaccard_36_synthetic"]
     assert j["n_profiles"] == 36 and j["n_pairs"] == 630 and j["mean_jaccard"] == 0.062
+    assert j["min_jaccard"] == 0.0 and j["max_jaccard"] == 0.9024
+    assert d["annual_tu_hoa_invariant_all_5"] == {
+        "Lộc": "Thái Âm", "Quyền": "Thiên Đồng", "Khoa": "Thiên Cơ", "Kỵ": "Cự Môn",
+    }
+    assert d["elapsed_sec"] == 0.37
 
 
 def test_dot85_monograph_tokens() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     for tok in (
-        "2027-02-06", "Nhâm Dần", "518.400", "86.400", "0 / 144",
-        "345.600", "66,6667%", "353.832", "68,2546%", "353.904", "68,2685%",
+        "2027-02-06", "Nhâm Dần", "518.400", "86.400", "0 / 144", "0,37 s",
+        "7` can bất biến", "345.600", "66,6667%", "353.832", "68,2546%",
+        "353.904", "68,2685%", "ky_diff_months_across_5_schools",
         "0,062", "0,9024", "630", "72", "Canh Tuất",
     ):
         assert tok in md, f"Missing token {tok!r}"
