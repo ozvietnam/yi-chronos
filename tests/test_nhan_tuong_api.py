@@ -195,3 +195,11 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     page_slugs = {m["slug"] for m in pd["monographs"]}
     assert len(pd["monographs"]) == 2
     assert all(c["monograph_slug"] in page_slugs for c in pd["rule_cards"])
+
+    # /meta phải trả đủ 24 tiết khí và tiết khí hiện hành cho la bàn SVG tương tác
+    rm = client.get("/api/nhan-tuong/meta")
+    assert rm.status_code == 200
+    md = rm.json()
+    assert len(md["tiet_khi_24"]) == 24
+    assert md["active_tiet_khi"]["term_vi"]
+

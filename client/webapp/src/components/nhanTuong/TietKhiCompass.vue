@@ -1,0 +1,203 @@
+<script setup>
+import { computed, ref, watch } from "vue";
+
+const props = defineProps({
+  terms: { type: Array, default: () => [] },
+  activeTermVi: { type: String, default: "" },
+});
+
+const ELEMENT_COLORS = {
+  Mộc: "#2f6f68",
+  Hỏa: "#c94633",
+  Thổ: "#b08942",
+  Kim: "#8c8375",
+  Thủy: "#3c5a6a",
+};
+
+const selectedIndex = ref(null);
+
+watch(
+  () => [props.terms, props.activeTermVi],
+  () => {
+    if (selectedIndex.value !== null || !props.terms.length) return;
+    const match = props.terms.find(
+      (t) => t.term_vi && t.term_vi.toLowerCase() === props.activeTermVi.toLowerCase()
+    );
+    selectedIndex.value = match ? match.index : props.terms[0].index;
+  },
+  { immediate: true }
+);
+
+function polar(cx, cy, r, deg) {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function wedgePath(cx, cy, rIn, rOut, a0, a1) {
+  const [x1, y1] = polar(cx, cy, rOut, a0);
+  const [x2, y2] = polar(cx, cy, rOut, a1);
+  const [x3, y3] = polar(cx, cy, rIn, a1);
+  const [x4, y4] = polar(cx, cy, rIn, a0);
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+}
+
+const wedges = computed(() =>
+  props.terms.map((t, i) => {
+    const a0 = i * 15;
+    const a1 = a0 + 15;
+    const mid = a0 + 7.5;
+    const [dx, dy] = polar(120, 120, 88, mid);
+    const isActive =
+      Boolean(props.activeTermVi) &&
+      t.term_vi?.toLowerCase() === props.activeTermVi.toLowerCase();
+    return {
+      ...t,
+      d: wedgePath(120, 120, 56, 106, a0 + 0.6, a1 - 0.6),
+      fill: ELEMENT_COLORS[t.dominant_element] || "#8c8375",
+      dotX: dx.toFixed(1),
+      dotY: dy.toFixed(1),
+      isActive,
+      isSelected: t.index === selectedIndex.value,
+    };
+  })
+);
+
+const current = computed(
+  () =>
+    props.terms.find((t) => t.index === selectedIndex.value) ||
+    props.terms[0] ||
+    null
+);
+</script>
+
+<template>
+  <div v-if="terms.length === 24" class="tk-compass">
+    <svg
+      class="tk-wheel"
+      viewBox="0 0 240 240"
+      role="img"
+      aria-label="La bàn 24 tiết khí và sắc diện thuận mùa"
+    >
+      <circle cx="120" cy="120" r="110" class="tk-ring" />
+      <g
+        v-for="w in wedges"
+        :key="w.index"
+        role="button"
+        tabindex="0"
+        :aria-label="`Tiết ${w.term_vi} (${w.season}, hành ${w.dominant_element})`"
+        class="tk-wedge"
+        :class="{ 'is-selected': w.isSelected, 'is-active': w.isActive }"
+        @click="selectedIndex = w.index"
+        @keydown.enter.prevent="selectedIndex = w.index"
+        @keydown.space.prevent="selectedIndex = w.index"
+      >
+        <path :d="w.d" :fill="w.fill" />
+        <circle v-if="w.isActive" :cx="w.dotX" :cy="w.dotY" r="3.6" class="tk-active-dot" />
+      </g>
+      <circle cx="120" cy="120" r="50" class="tk-center" />
+      <text v-if="current" x="120" y="114" text-anchor="middle" class="tk-center-title">
+        {{ current.term_vi }}
+      </text>
+      <text v-if="current" x="120" y="132" text-anchor="middle" class="tk-center-sub">
+        {{ current.season }} · {{ current.dominant_element }}
+      </text>
+    </svg>
+
+    <div v-if="current" class="tk-detail">
+      <div class="tk-head">
+        <strong>{{ current.term_vi }} ({{ current.term_zh }})</strong>
+        <span class="tk-badge">{{ current.season }} · Hành {{ current.dominant_element }} · Tháng {{ current.bat_tu_month_branch }}</span>
+      </div>
+      <p><strong>Khí sắc thuận mùa:</strong> {{ current.classical_tint_vi }}</p>
+      <p><strong>Thói quen điều dưỡng:</strong> {{ current.seasonal_habit_vi }}</p>
+      <p class="tk-note">{{ current.caution_vi }}</p>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.tk-compass {
+  display: grid;
+  grid-template-columns: minmax(180px, 210px) 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .tk-compass {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+.tk-wheel {
+  width: 204px;
+  height: 204px;
+  max-width: 100%;
+}
+.tk-ring {
+  fill: none;
+  stroke: var(--read-line, rgba(176, 137, 66, 0.35));
+  stroke-width: 1.2;
+}
+.tk-wedge path {
+  opacity: 0.72;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  cursor: pointer;
+}
+.tk-wedge:hover path,
+.tk-wedge:focus-visible path,
+.tk-wedge.is-selected path {
+  opacity: 1;
+  stroke: var(--read-surface, #fffdf8);
+  stroke-width: 1.6;
+}
+.tk-wedge:focus-visible {
+  outline: none;
+}
+.tk-active-dot {
+  fill: #fffdf8;
+  stroke: #1f1b16;
+  stroke-width: 1.1;
+}
+.tk-center {
+  fill: var(--read-surface, #fbf6ec);
+  stroke: var(--read-line, rgba(176, 137, 66, 0.45));
+  stroke-width: 1;
+}
+.tk-center-title {
+  fill: var(--read-text, #1f1b16);
+  font-size: 11px;
+  font-weight: 700;
+}
+.tk-center-sub {
+  fill: var(--read-text-dim, #5b4d3c);
+  font-size: 8.5px;
+}
+.tk-detail {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--read-text, #1f1b16);
+}
+.tk-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tk-badge {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-line, rgba(176, 137, 66, 0.45));
+  color: var(--read-text-dim, #5b4d3c);
+}
+.tk-detail p {
+  margin: 0;
+  line-height: 1.48;
+}
+.tk-note {
+  font-size: 0.82rem;
+  color: var(--read-text-dim, #5b4d3c);
+}
+</style>

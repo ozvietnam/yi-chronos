@@ -14,11 +14,34 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
+import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
   initialT0Profile: { type: Object, default: null },
 });
+
+const tietKhiTerms = ref([]);
+const tietKhiLoading = ref(false);
+const tietKhiError = ref("");
+
+async function loadTietKhiMeta(ev) {
+  if (!ev?.target?.open || tietKhiTerms.value.length === 24 || tietKhiLoading.value) return;
+  tietKhiLoading.value = true;
+  tietKhiError.value = "";
+  try {
+    const res = await fetch(`${props.apiBase}/meta`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (Array.isArray(data?.tiet_khi_24) && data.tiet_khi_24.length === 24) {
+      tietKhiTerms.value = data.tiet_khi_24;
+    }
+  } catch {
+    tietKhiError.value = "Chưa tải được dữ liệu 24 tiết khí lúc này.";
+  } finally {
+    tietKhiLoading.value = false;
+  }
+}
 
 const FINGER_KEYS = ["L1", "L2", "L3", "L4", "L5", "R1", "R2", "R3", "R4", "R5"];
 const LEFT_FINGERS = ["L1", "L2", "L3", "L4", "L5"];
@@ -981,21 +1004,21 @@ onBeforeUnmount(() => {
               <line x1="20" :y1="svgLineY.brow" x2="220" :y2="svgLineY.brow" class="svg-measure" />
               <line x1="20" :y1="svgLineY.nose" x2="220" :y2="svgLineY.nose" class="svg-measure" />
               <line x1="20" :y1="svgLineY.chin" x2="220" :y2="svgLineY.chin" class="svg-measure" />
-              <text x="16" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
-              <text x="16" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
-              <text x="16" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
+              <text x="10" :y="(svgLineY.hairline + svgLineY.brow) / 2 + 4" class="svg-lbl">Thượng {{ tamDinhPct.thuong }}%</text>
+              <text x="10" :y="(svgLineY.brow + svgLineY.nose) / 2 + 4" class="svg-lbl">Trung {{ tamDinhPct.trung }}%</text>
+              <text x="10" :y="(svgLineY.nose + svgLineY.chin) / 2 + 4" class="svg-lbl">Hạ {{ tamDinhPct.ha }}%</text>
               <!-- 5 điểm Ngũ Nhạc (cân đối 5 hướng khuôn mặt) -->
               <g v-if="showNguNhac" class="svg-ngu-nhac" aria-label="5 đỉnh Ngũ Nhạc">
                 <circle cx="120" cy="76" r="4" class="svg-nhac-dot" />
-                <text x="120" y="68" text-anchor="middle" class="svg-nhac-lbl">Nam Nhạc</text>
+                <text x="120" y="66" text-anchor="middle" class="svg-nhac-lbl">Nam Nhạc</text>
                 <circle cx="120" cy="158" r="4.5" class="svg-nhac-dot" />
-                <text x="120" y="150" text-anchor="middle" class="svg-nhac-lbl">Trung</text>
+                <text x="120" y="146" text-anchor="middle" paint-order="stroke" stroke="var(--read-surface, #fbf6ec)" stroke-width="3" class="svg-nhac-lbl">Trung</text>
                 <circle cx="76" cy="154" r="3.5" class="svg-nhac-dot" />
                 <text x="76" y="172" text-anchor="middle" class="svg-nhac-lbl">Đông</text>
                 <circle cx="164" cy="154" r="3.5" class="svg-nhac-dot" />
                 <text x="164" y="172" text-anchor="middle" class="svg-nhac-lbl">Tây</text>
                 <circle cx="120" cy="224" r="4" class="svg-nhac-dot" />
-                <text x="120" y="250" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
+                <text x="120" y="261" text-anchor="middle" class="svg-nhac-lbl">Bắc Nhạc</text>
               </g>
             </svg>
             <figcaption class="nt-hint">
@@ -1442,6 +1465,16 @@ onBeforeUnmount(() => {
         <p v-if="report.portrait_synthesis?.active_tiet_khi_khi_sac?.summary_vi" class="nt-muted nt-tiet-khi-line">
           <strong>Nhịp tiết khí hiện hành:</strong> {{ report.portrait_synthesis.active_tiet_khi_khi_sac.summary_vi }}
         </p>
+        <details class="nt-mini-details nt-tiet-khi-drawer" @toggle="loadTietKhiMeta">
+          <summary>Mở La bàn 24 tiết khí &amp; Khí sắc theo mùa</summary>
+          <p v-if="tietKhiLoading" class="nt-muted" style="margin: 6px 0 0;">Đang tải dữ liệu 24 tiết khí…</p>
+          <p v-else-if="tietKhiError" class="nt-muted" style="margin: 6px 0 0;">{{ tietKhiError }}</p>
+          <TietKhiCompass
+            v-else-if="tietKhiTerms.length === 24"
+            :terms="tietKhiTerms"
+            :active-term-vi="report.portrait_synthesis?.active_tiet_khi_khi_sac?.term_vi || ''"
+          />
+        </details>
         <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
           <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
             <span class="nt-plan-slot">{{ step.slot }}</span>

@@ -40,6 +40,13 @@ def _load_terms_by_longitude() -> dict[int, dict[str, Any]]:
     return by_lon
 
 
+def list_all_tiet_khi_khi_sac() -> list[dict[str, Any]]:
+    """Trả về đủ 24 tiết khí sắp theo thứ tự Lập Xuân (1) → Đại Hàn (24)."""
+    items = [dict(v) for v in _load_terms_by_longitude().values()]
+    items.sort(key=lambda x: int(x.get("index") or 0))
+    return items
+
+
 def get_active_tiet_khi_khi_sac(dt: datetime | None = None) -> dict[str, Any]:
     """Trả về tiết khí hiện hành cùng gợi ý Khí Sắc & thói quen thuận mùa tương ứng."""
     moment = dt if dt is not None else datetime.now(_DEFAULT_TZ)
