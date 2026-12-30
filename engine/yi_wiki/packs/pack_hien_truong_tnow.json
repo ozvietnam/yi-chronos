@@ -2123,7 +2123,7 @@
         {
           "operator": "DOI_NGAU_BIEN_PHAP",
           "han_snippet": "天地之氣，勝復之作，不形於診也。",
-          "implicit_premise_vi": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại (t_now)",
+          "implicit_premise_vi": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại",
           "modern_meaning_vi": "Chỉ dùng làm lớp gợi nhắc điều chỉnh sinh hoạt và chuẩn bị dự phòng theo mùa"
         },
         {
@@ -2139,7 +2139,7 @@
           "claim_id": "clm-w05-dy-rule-08-q1",
           "claim_type": "QUESTION",
           "school": "dong_y_van_khi",
-          "statement_vi": "Khi tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại (t_now), nguyên văn cổ thư khuyến nghị quan sát điều gì?",
+          "statement_vi": "Khi tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại, nguyên văn cổ thư khuyến nghị quan sát điều gì?",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         },
         {
@@ -2183,7 +2183,7 @@
       "image_schema": {
         "schema_type": "CONTAINER_BOUNDARY",
         "title_vi": "Ranh giới nhận thức: biến đổi vĩ mô không thay thăm khám cá nhân (Tố Vấn quyển 19)",
-        "source_image_vi": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại (t_now)",
+        "source_image_vi": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại",
         "nodes": [
           {
             "label_vi": "Điều kiện",
@@ -2213,7 +2213,7 @@
         "structural_mappings": [
           {
             "ancient": "Bối cảnh",
-            "modern": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại (t_now)"
+            "modern": "Tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại"
           },
           {
             "ancient": "Ứng xử",
@@ -7791,7 +7791,7 @@
         "field": "dung_van_khi_thay_chan_doan",
         "value": true
       },
-      "primary_statement_vi": "Khi tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại (t_now). Chỉ dùng làm lớp gợi nhắc điều chỉnh sinh hoạt và chuẩn bị dự phòng theo mùa. (Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm hay phác đồ điều trị y khoa hiện đại.)",
+      "primary_statement_vi": "Khi tham chiếu khung ngũ vận lục khí để hiểu bối cảnh chu kỳ năm hiện tại. Chỉ dùng làm lớp gợi nhắc điều chỉnh sinh hoạt và chuẩn bị dự phòng theo mùa. (Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm hay phác đồ điều trị y khoa hiện đại.)",
       "reversed_statement_vi": "Ngoại lệ cốt tử của chính Tố Vấn: biến đổi vĩ mô trời đất không được phép dùng thay thế thăm khám thực tế trên từng cá nhân. (Dừng nhận thức y khoa: chỉ là mô hình nhịp sinh học và dưỡng sinh cổ điển hỗ trợ tự quan sát thói quen; tuyệt đối không thay thế chẩn đoán, xét nghiệm hay phác đồ điều trị y khoa hiện đại.)",
       "why_root_vi": "Tố Vấn tự chặn việc lấy khung vĩ mô trời đất thay thế thăm khám thực tế. Khóa ranh giới y khoa (W05).",
       "replaces_legacy_atom_ids": [],

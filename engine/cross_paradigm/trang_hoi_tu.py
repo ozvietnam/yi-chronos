@@ -734,12 +734,14 @@ def build_trang_hoi_tu(
             dy_facts["dm_element"] = dm_el
         if nv.trung_van_hanh:
             dy_facts["trung_van"] = nv.trung_van_hanh
-        _m = as_of_dt.month
-        if _m in (2, 3, 4):
+        from core.tiet_khi import tiet_khi_hien_tai
+
+        t_idx, _ = tiet_khi_hien_tai(as_of_dt)
+        if 3 <= t_idx <= 8:
             dy_facts["mua_xuan_sinh_khi"] = True
-        elif _m in (5, 6, 7):
+        elif 9 <= t_idx <= 14:
             dy_facts["mua_ha_nang_luong_cao"] = True
-        elif _m in (8, 9, 10):
+        elif 15 <= t_idx <= 20:
             dy_facts["mua_thu_chuyen_se"] = True
         else:
             dy_facts["mua_dong_sang_ngan"] = True
@@ -1097,11 +1099,9 @@ def build_trang_hoi_tu(
                     return out
                 if taken >= quota:
                     break
-        if len(out) < limit:
-            for c in fallback:
+        if not out:
+            for c in fallback[:limit]:
                 out.append(c)
-                if len(out) >= limit:
-                    break
         return out
 
     domains: dict[str, dict[str, Any]] = {
