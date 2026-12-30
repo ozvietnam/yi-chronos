@@ -238,7 +238,7 @@ def test_benh_thuoc_detector_detects_quy_on_svh_and_ttt():
     assert svh_grades["quý"] > 0 and svh_co_thuoc > 0
     assert ttt_grades["quý"] > 0
     assert ttt_co_thuoc_by_benh["Nguyên Lưu tắc mạch"] > 0
-    assert ttt_co_thuoc_by_benh["Hư Phù (DM không có gốc)"] > 0
+    assert ttt_co_thuoc_by_benh["Hư Phù (Nhật chủ không có gốc)"] > 0
     assert ttt_co_thuoc_by_benh["Quan Sát vượng + Ấn vô lực"] > 0
 
 

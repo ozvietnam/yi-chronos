@@ -176,10 +176,10 @@ def detect_benh_thuoc(tu_tru: dict) -> BenhThuocResult:
         support_total = pressure.get("ấn", 0) + pressure.get("tỷ", 0)
         thuoc_present = support_total >= 1.0
         benh_list.append(BenhThuoc(
-            benh_name="Hư Phù (DM không có gốc)",
+            benh_name="Hư Phù (Nhật chủ không có gốc)",
             benh_severity="nặng",
             benh_evidence=(
-                f"Thông căn score = 0, Ấn+Tỷ tổng {support_total:.1f} < 2.0. "
+                f"Điểm thông căn = 0, Ấn+Tỷ tổng {support_total:.1f} < 2.0. "
                 "Nhật chủ rỗng, gặp khắc dễ vỡ."
             ),
             thuoc_thần=f"Ấn ({thuoc_el_an}) + Tỷ Kiếp ({thuoc_el_ty})",
@@ -294,9 +294,9 @@ def render_benh_thuoc_markdown(result: BenhThuocResult) -> str:
     }
     emoji = grade_emoji.get(result.overall_grade, "?")
     lines = [
-        f"## 💊 Bệnh-Thuốc Detector (TTT chương 18) {emoji}\n",
+        f"## 💊 Đối chiếu Bệnh–Thuốc (Trích Thiên Tủy ch.18) {emoji}\n",
         result.narrative,
-        f"\n### 📖 Trích Trích Thiên Tủy",
+        f"\n### 📖 Trích dẫn — Trích Thiên Tủy",
     ]
     for td in result.trich_dan:
         dong_str = f" (dòng {td['dong']})" if td.get("dong") else ""
