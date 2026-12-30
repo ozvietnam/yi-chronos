@@ -35,6 +35,10 @@ describe("TietKhiCompass", () => {
     expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 1");
     expect(host.querySelector(".tk-detail").textContent).toContain("Thói quen mùa 1");
 
+    wedges[5].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await nextTick();
+    expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 6");
+
     // Sạch màu tím AI và mã máy
     const src = fs.readFileSync(path.resolve(__dirname, "TietKhiCompass.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);

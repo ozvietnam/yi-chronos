@@ -136,7 +136,7 @@ const current = computed(
 }
 .tk-ring {
   fill: none;
-  stroke: var(--read-line, rgba(176, 137, 66, 0.35));
+  stroke: var(--read-border, rgba(176, 137, 66, 0.35));
   stroke-width: 1.2;
 }
 .tk-wedge path {
@@ -145,11 +145,15 @@ const current = computed(
   cursor: pointer;
 }
 .tk-wedge:hover path,
-.tk-wedge:focus-visible path,
 .tk-wedge.is-selected path {
   opacity: 1;
   stroke: var(--read-surface, #fffdf8);
   stroke-width: 1.6;
+}
+.tk-wedge:focus-visible path {
+  opacity: 1;
+  stroke: var(--read-text, #1f1b16);
+  stroke-width: 2.2;
 }
 .tk-wedge:focus-visible {
   outline: none;
@@ -161,7 +165,7 @@ const current = computed(
 }
 .tk-center {
   fill: var(--read-surface, #fbf6ec);
-  stroke: var(--read-line, rgba(176, 137, 66, 0.45));
+  stroke: var(--read-border, rgba(176, 137, 66, 0.45));
   stroke-width: 1;
 }
 .tk-center-title {
@@ -189,7 +193,7 @@ const current = computed(
   font-size: 0.8rem;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--read-line, rgba(176, 137, 66, 0.45));
+  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
   color: var(--read-text-dim, #5b4d3c);
 }
 .tk-detail p {
