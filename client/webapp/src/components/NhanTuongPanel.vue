@@ -1569,10 +1569,22 @@ onBeforeUnmount(() => {
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
           <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 4 ấn phẩm PDF cổ điển">
-            <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Băng Giám &amp; Tâm Tướng</a>
-            <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Ma Y · Toàn Biên · Thái Thanh</a>
-            <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Thiết Quan Đao &amp; Hứa Phụ</a>
-            <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">PDF: Cheiro &amp; Galton</a>
+            <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
+              <span class="nt-pdf-sub">Song ngữ Hán–Việt · 11 mục dẫn đọc &amp; phản biện</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Ma Y · Toàn Biên · Thái Thanh</span>
+              <span class="nt-pdf-sub">Song ngữ 6 chương · kèm Thủy Kính Tập</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>
+              <span class="nt-pdf-sub">Tuyển tập đạo đức · 20 mục dẫn đọc &amp; từ điển</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Cheiro &amp; Galton (1892)</span>
+              <span class="nt-pdf-sub">13 chương vân tay tiếng Việt &amp; 3 kiểm định hiện đại</span>
+            </a>
           </div>
         </div>
       </details>
@@ -1700,17 +1712,27 @@ onBeforeUnmount(() => {
 .nt-inline-toggle { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); cursor: pointer; }
 .svg-nhac-dot { fill: var(--read-vermilion, #b8321f); stroke: var(--read-surface, #1c1611); stroke-width: 1; }
 .svg-nhac-lbl { font-size: 8.5px; font-weight: 600; fill: var(--read-han, #e8be5a); }
-.nt-pdf-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.nt-pdf-quicklinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
 .nt-pdf-quicklinks a {
-  padding: 4px 8px;
-  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
   border: 1px solid var(--read-border-strong, rgba(232, 190, 90, 0.45));
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
   color: var(--read-heading, #f3e6c8);
-  font-size: 0.78rem;
-  font-weight: 600;
   text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
 }
+.nt-pdf-quicklinks a:hover,
+.nt-pdf-quicklinks a:focus-visible {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-surface, #1c1611);
+  outline: none;
+}
+.nt-pdf-title { font-size: 0.8rem; font-weight: 700; color: var(--read-heading, #f3e6c8); }
+.nt-pdf-sub { font-size: 0.72rem; font-weight: 400; color: var(--read-text-dim, #bfa98b); }
 .nt-dist-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--read-text-soft, #e0d2bc); }
 .nt-dist-label input { width: 68px; }
 .nt-upload-grid { display: flex; flex-direction: column; gap: 8px; }
