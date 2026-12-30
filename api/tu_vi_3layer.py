@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, field_validator
 
@@ -132,15 +132,29 @@ CUC_NAME_TO_CANON = {
 async def render_from_birth(birth: BirthInput) -> dict:
     """Nhập ngày giờ sinh để tự an sao và trả về bản đọc 3 lớp."""
     # Re-use route handler có sẵn solar→lunar conversion (engine an_sao = source of truth)
-    from api.tu_vi_routes import tu_vi_cast
+    from api.tu_vi_routes import _validate_iso_datetime, tu_vi_cast
     from api.schemas import TuViCastRequest
 
+    birth_dt = (birth.birth_datetime_local or "").strip()
+    validated_dt = _validate_iso_datetime(birth_dt)
+    tz_name = (birth.timezone or "").strip()
+    if not tz_name:
+        raise HTTPException(status_code=422, detail="Múi giờ không được để trống.")
+    try:
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+        from core import doi_gio
+
+        ZoneInfo(doi_gio.mui_hien_tai(tz_name))
+    except (ZoneInfoNotFoundError, ValueError, KeyError):
+        raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {tz_name!r}.")
     cast = tu_vi_cast(TuViCastRequest(
-        birth_datetime_local=birth.birth_datetime_local,
-        timezone=birth.timezone,
+        birth_datetime_local=birth_dt,
+        timezone=tz_name,
         gender=birth.gender,
         tu_hoa_phai=birth.tu_hoa_phai,
     ))
+    if not isinstance(cast, dict) or "la_so" not in cast:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc tham số không hợp lệ.")
     ls = cast["la_so"]
 
     # Map chi index → cung CHỨC NĂNG (Mệnh/Tài Bạch/...) từ la_so palaces
@@ -234,8 +248,8 @@ async def render_from_birth(birth: BirthInput) -> dict:
 
     # Việc 3 — đại vận hiện tại (BIẾN): tuổi mụ → cycle đang đi, cung vận = "Mệnh 10 năm"
     from engine.tu_vi.from_birth import tuoi_mu as _tuoi_mu
-    birth_year = int(birth.birth_datetime_local[:4])
-    age_mu = _tuoi_mu(birth.birth_datetime_local, timezone=birth.timezone)  # theo năm ÂM LỊCH, không theo năm dương
+    birth_year = validated_dt.year
+    age_mu = _tuoi_mu(birth_dt, timezone=tz_name)  # theo năm ÂM LỊCH, không theo năm dương
     dai_van_hien_tai = None
     cur = next((dv for dv in (ls.get("dai_van") or [])
                 if dv["start_age"] <= age_mu <= dv["end_age"]), None)

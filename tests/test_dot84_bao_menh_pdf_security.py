@@ -61,6 +61,7 @@ def test_bao_menh_pdf_content_disposition_sanitizes_filename() -> None:
             json={"birth_datetime_local": "1990-05-15T08:30", "gender": "nam"},
         )
         assert resp_clean.status_code == 200
+        assert resp_clean.headers.get("x-content-type-options") == "nosniff"
         assert (
             resp_clean.headers.get("content-disposition")
             == 'attachment; filename="BaoMenh_1990-05-15_08-30.pdf"'

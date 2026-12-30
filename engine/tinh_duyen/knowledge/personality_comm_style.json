@@ -2,8 +2,8 @@
   "_meta": {
     "muc_dich": "Bản đồ TÍNH (cấu trúc) → cách VẬN HÀNH của 14 chính tinh khi tọa Mệnh, để engine lái GIỌNG VĂN của thầy theo tính cách của từng người (nữ mệnh). Không phải để bói.",
     "paradigm": {
-      "menh_la_dong_tu": "Iron Rule #8 — Mệnh = việc XỬ LÝ cái tính bẩm phú. Sao cho biết TÍNH (nguyên liệu trời ban); cách VẬN HÀNH là việc người đó làm. Output luôn dạng 'cấu trúc này vận hành tốt nhất khi...', KHÔNG 'số cô là...'.",
-      "doc_dong_dang_khong_predict": "Iron Rule #6 — quan-sao-trace-tính, không fortune-telling. Không nói 'sẽ thành/bại', 'năm X giàu/nghèo'.",
+      "menh_la_dong_tu": "Mệnh = việc XỬ LÝ cái tính bẩm phú. Sao cho biết TÍNH (nguyên liệu trời ban); cách VẬN HÀNH là việc người đó làm. Output luôn dạng 'cấu trúc này vận hành tốt nhất khi...', KHÔNG 'số cô là...'.",
+      "doc_dong_dang_khong_predict": "quan-sao-trace-tính, không fortune-telling. Không nói 'sẽ thành/bại', 'năm X giàu/nghèo'.",
       "vuong_dinh_chi": "Theo 王亭之 (Vương Đình Chi, Trung Châu phái) — 'bất phán yểu, bất kết án' (không phán chết yểu, không kết án). Tử Vi chỉ hiện tiên thiên vận thế趋向; thực tế còn 地运 (bối cảnh xã hội) + 人运 (hậu thiên nhân sự) — hậu thiên nhân sự thường có thể đổi tiên thiên vận thế. Cấm武断 kiểu cổ ('nữ Thất Sát福德cung tất là娼婢', 'Tham Lang居旺宫终身鼠窃') — đó là định kiến bối cảnh phong kiến, KHÔNG dùng phán người.",
       "nu_menh": "Riêng nữ mệnh: biện chính định kiến cổ ('hư mỹ nhi dâm', 'phụ đoạt phu quyền', 'khắc phu khắc tử'). Đọc TÍNH → cách vận hành lành mạnh, không gắn án 'sát chồng/số khổ'.",
       "khong_bia": "Chỉ dùng nội dung CÓ trong nguồn. Mỗi mục có field _nguon."
@@ -12,7 +12,7 @@
       "tc7.txt = 王亭之《中州派紫微斗数》深造讲义 — 上篇 星曜论 §1-14 (十四正曜), dòng 32-441 — mô tả TÍNH (性) từng chính tinh. Đây là chất liệu 形性 (hình tính) chính.",
       "tc7.txt 序论 — paradigm 'bất phán yểu, bất kết án' + hậu thiên đổi tiên thiên.",
       "numenh_phu.txt — chỉ chứa mục lục《女命骨髓赋》/《形性赋》(không có thân văn), dùng để xác nhận khung phú; thân văn 形性 lấy từ 星曜论 trong tc7.",
-      "CLAUDE.md Iron Rule #6 #8 (paradigm), MEMORY honnhan_numenh_sources (王亭之深造讲义 = nguồn sâu nhất nữ mệnh)."
+      "Phương pháp đọc đồng dạng, mệnh là động từ; Vương Đình Chi — Trung Châu Phái Thâm Tạo Giảng Nghĩa."
     ],
     "doi_chieu_batu_thap_than": "Cột thập thần (十神 Bát Tự) là ÁNH XẠ TÍNH HỌC (gần đúng) để engine bắc cầu sang luận Bát Tự — không phải đồng nhất hệ. Ghi rõ là ước lệ.",
     "so_muc": 14
@@ -72,7 +72,7 @@
   "vu_khuc": {
     "ten_han": "武曲",
     "khi_chat": "Bắc Đẩu đệ lục tinh (âm kim) — tài tinh, thiên về 'chất' (cụ thể, hành动) khác Thái Âm thiên 'tính' (kế hoạch, trừu tượng). Cương liệt, dứt khoát, thực tế, hành động mạnh. Vì cương liệt nên đới '孤克' (cô khắc) — bất lợi lục thân khi tọa các cung lục thân, nhưng ở tài-quan-phúc thì cương liệt thành tích cực tiến thủ. Điều hòa được bằng昌曲 (mềm lại nhưng优柔寡断), 天府, hoặc禄 ('见禄羁糜' — có lộc thì đổi tính cương). Cổ gọi nữ Vũ Khúc thủ phu thê là '寡宿' / '妇夺夫权' — đây là定kiến bối cảnh cổ, KHÔNG phán; đọc là: cô có tính tự chủ kinh tế-hành động mạnh, vận hành tốt khi được tôn trọng quyền tự quyết.",
-    "_nguon": "tc7.txt §4 武曲 dòng 116-137 (biện chính nữ mệnh theo序论 + Iron Rule)",
+    "_nguon": "Trung Châu Phái Thâm Tạo Giảng Nghĩa Q7 §4 Vũ Khúc (biện chính nữ mệnh)",
     "cach_yeu": "Yêu thực tế, dứt khoát, ít hoa mỹ — thể hiện bằng việc làm, bằng lo toan vật chất, bằng sự đáng tin cậy hơn lời ngọt. Thẳng, có thể có vẻ 'cứng'; cần người hiểu rằng cương là cách cô bảo vệ. Có禄/được tôn trọng thì mềm hẳn.",
     "_nguon_cach_yeu": "Suy từ 偏重质/行动/具体 + 刚烈 + 见禄则改其刚 (tc7 §4).",
     "khau_vi_giao_tiep": {

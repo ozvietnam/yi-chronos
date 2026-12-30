@@ -2,7 +2,7 @@
   "_meta": {
     "ten": "BỘ CÂU HỎI TÌNH DUYÊN THEO NHÓM TUỔI — NỮ MỆNH (định tuyến tới section reading_output)",
     "muc_dich": "Mỗi nhóm tuổi có nhu cầu hỏi tình duyên khác nhau. File này liệt kê các câu hỏi TOP theo từng nhóm, định tuyến mỗi câu tới section CÓ SẴN trong reading_output (read_tinh_duyen) để rút câu trả lời ĐÃ paradigm-safe — KHÔNG bịa luận mới.",
-    "paradigm": "KHÔNG bói, KHÔNG phán có/không. Mệnh là ĐỘNG TỪ (Iron Rule #8) — đọc đồng dạng, không predict (Iron Rule #4/#6). Câu 'có khắc chồng?' KHÔNG trả 'có/không' mà trả QUA chan_doan_cap_do (cấp + lộ trình rèn, ngôn ngữ xây dựng). Câu QUYẾT ĐỊNH nhị nguyên (có nên cưới/chia tay) → KHÔNG tự chốt từ lá số, mà flag can_gieo_que=true (cần câu hỏi + tâm user → Mai Hoa quan-vật-trace-tính). Mọi câu trả lời ground vào section thật + đi qua _scrub.",
+    "paradigm": "KHÔNG bói, KHÔNG phán có/không. Mệnh là ĐỘNG TỪ. Câu 'có khắc chồng?' KHÔNG trả 'có/không' mà trả QUA chan_doan_cap_do (cấp + lộ trình rèn, ngôn ngữ xây dựng). Câu QUYẾT ĐỊNH nhị nguyên (có nên cưới/chia tay) → KHÔNG tự chốt từ lá số, mà flag can_gieo_que=true (cần câu hỏi + tâm user → Mai Hoa quan-vật-trace-tính). Mọi câu trả lời ground vào section thật + đi qua _scrub.",
     "luu_y_section_nguon": "Giá trị section_nguon là KEY THẬT trong reading_output: stage | personality | cung_phu_the_tuvi | batu_hon_nhan | song_phai_reconcile | cach_cuc | dinh_thoi | chan_doan_cap_do | quy_trinh_day_du. Với quy_trinh_day_du ghi rõ bước cung con (Nô Bộc / Tử Tức / Tài Bạch) trong section_nguon_chi_tiet.",
     "ma_tran_engine": {
       "tu_vi": {

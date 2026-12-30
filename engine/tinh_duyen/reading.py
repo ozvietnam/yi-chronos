@@ -32,9 +32,9 @@ from .quy_trinh import build_quy_trinh_day_du
 METHOD_ID = "tinh_duyen_nu_menh_v1"
 
 _DISCLAIMER = (
-    "Engine đọc đồng dạng — KHÔNG bói, KHÔNG phán định mệnh. "
+    "Phương pháp đọc đồng dạng — KHÔNG bói, KHÔNG phán định mệnh. "
     "Lá số/bát tự cho biết TÍNH (nguyên liệu trời ban); 'mệnh' là việc XỬ LÝ tính đó "
-    "(mệnh là động từ — Iron Rule #8). Các mốc 'định thời' chỉ là 'năm khí được kích hoạt' "
+    "(mệnh là động từ). Các mốc 'định thời' chỉ là 'năm khí được kích hoạt' "
     "hoặc 'năm cần giữ gìn', KHÔNG phải lời tiên tri."
 )
 
@@ -158,7 +158,7 @@ _ANALYTIC_CONCEPTS = (
 _SCRUB_REPLACEMENT = (
     "[lời cổ mang sắc thái kết án thời phong kiến đã được lược — đọc đồng dạng: "
     "đây là một TÍNH (cấu trúc khí), không phải bản án; cấu trúc này VẬN HÀNH tốt "
-    "nhất khi được ý thức và chăm sóc (Iron Rule #8)]"
+    "nhất khi được ý thức và chăm sóc]"
 )
 
 
@@ -614,8 +614,7 @@ def _cach_cuc(la_so: dict, gender: str = "nữ") -> list[dict]:
             doc_dong_dang = (
                 "Đây là một TÍNH (cấu trúc khí bẩm phú), KHÔNG phải bản án. "
                 "Đọc đồng dạng thì cấu trúc này VẬN HÀNH tốt nhất khi được ý thức "
-                "và chăm sóc — mệnh là việc xử lý tính, không phải số phận đã định "
-                "(Iron Rule #8)."
+                "và chăm sóc — mệnh là việc xử lý tính, không phải số phận đã định."
             )
 
         van_hanh = doc_dong_dang if require_bien_chinh else None
