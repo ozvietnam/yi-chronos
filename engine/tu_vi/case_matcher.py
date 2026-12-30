@@ -8,7 +8,7 @@ Paradigm (theo thâm nhuần Q4 + Iron Rule #6):
 - Luôn present 2 paradigm khi có tension (vd Tử Phá Thìn Tuất: Trần Đoàn cát vs Khang Tiết hung)
 - Dùng "mỗ" pattern — gợi mở, không phán cứng
 
-Reference: `data/tu_vi/case_studies.json` schema_version=tu_vi_case_studies_v1
+Reference: `data/tu_vi/case_studies.json` schema_version=tu_vi_case_studies_v2
 """
 from __future__ import annotations
 
@@ -29,21 +29,29 @@ def _load_cases() -> dict:
     return _cases_cache
 
 
+def _all_placed_stars(la_so: dict) -> dict[str, int]:
+    """Merge chinh_tinh, phu_tinh, sat_tinh, and bac_si_belt (e.g. Tướng Quân)."""
+    return {
+        **(la_so.get("chinh_tinh") or {}),
+        **(la_so.get("phu_tinh") or {}),
+        **(la_so.get("sat_tinh") or {}),
+        **(la_so.get("bac_si_belt") or {}),
+    }
+
+
 def _stars_at_palace(la_so: dict, palace_name: str) -> list[str]:
-    """Get all chính tinh + phụ tinh + sát tinh at the given palace."""
+    """Get all chính tinh + phụ tinh + sát tinh + vòng Bác Sĩ at the given palace."""
     palaces = la_so.get("palaces", [])
     palace = next((p for p in palaces if p["name"] == palace_name), None)
     if not palace:
         return []
     bi = palace["branch_index"]
-    chinh = la_so.get("chinh_tinh", {})
-    phu = la_so.get("phu_tinh", {})
-    sat = la_so.get("sat_tinh", {})
-    out = []
-    for name, idx in {**chinh, **phu, **sat}.items():
-        if idx == bi:
-            out.append(name)
-    return out
+    return [name for name, idx in _all_placed_stars(la_so).items() if idx == bi]
+
+
+def _tam_phuong_tu_chinh_indices(menh_idx: int) -> set[int]:
+    """Tam Phương Tứ Chính: Mệnh, 2 cung Tam Hợp (+4, +8), và Đối Cung (+6)."""
+    return {menh_idx % 12, (menh_idx + 4) % 12, (menh_idx + 6) % 12, (menh_idx + 8) % 12}
 
 
 def _menh_info(la_so: dict) -> tuple[str | None, list[str]]:
@@ -111,15 +119,18 @@ def _check_pattern(la_so: dict, pattern: dict) -> dict:
         score += 5 * len(required)
         reasons.append(f"Mệnh có {sorted(required)} ✓")
 
-    # Supporting stars (any)
+    # Supporting stars (any) — chỉ xét sao tọa Mệnh hoặc hội chiếu Tam Phương Tứ Chính
     supporting = set(pattern.get("supporting_stars_any", []))
     if supporting:
-        # Check anywhere on the chart (any palace) — these are sao chiếu
-        all_stars = set(la_so.get("chinh_tinh", {}).keys()) | set(la_so.get("phu_tinh", {}).keys())
-        matched_support = supporting & all_stars
+        menh_idx = BRANCHES.index(menh_branch)
+        tptc = _tam_phuong_tu_chinh_indices(menh_idx)
+        visible_stars = {
+            name for name, idx in _all_placed_stars(la_so).items() if idx in tptc
+        }
+        matched_support = supporting & visible_stars
         if matched_support:
             score += 2 * len(matched_support)
-            reasons.append(f"Có sao trợ {sorted(matched_support)} ✓")
+            reasons.append(f"Có sao trợ hội chiếu {sorted(matched_support)} ✓")
 
     # Tam hợp
     tam_hop_req = pattern.get("tam_hop_required")
