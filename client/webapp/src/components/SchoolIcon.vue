@@ -16,7 +16,7 @@ const props = defineProps({
 const iconMap = {
   profiles: { comp: ClipboardList, tone: "gold" },
   universe: { comp: Orbit, tone: "blue" },
-  western: { comp: Sun, tone: "violet" },
+  western: { comp: Sun, tone: "gold" },
   maihoa: { comp: Flower2, tone: "teal" },
   "luc-hao": { comp: AlignJustify, tone: "slate" },
   "lien-hoa": { comp: Flower, tone: "green" },
@@ -26,15 +26,15 @@ const iconMap = {
   pytago: { comp: Calculator, tone: "cyan" },
   family: { comp: Users, tone: "sage" },
   gps: { comp: Compass, tone: "red" },
-  lexicon: { comp: BookA, tone: "indigo" },
+  lexicon: { comp: BookA, tone: "gold" },
   chronos: { comp: Clock, tone: "gold" },
   hexagram: { comp: AlignJustify, tone: "gold" },
   // Các tab/heading trước dùng emoji → nay SVG đồng bộ
   "my-publications": { comp: FileText, tone: "gold" },
   "chan-dung": { comp: ScanFace, tone: "magenta" },
   "hoi-hermes": { comp: Scale, tone: "gold" },
-  "hoang-cuc": { comp: Atom, tone: "violet" },
-  library: { comp: Library, tone: "indigo" },
+  "hoang-cuc": { comp: Atom, tone: "gold" },
+  library: { comp: Library, tone: "gold" },
   "gieo-duyen": { comp: HeartHandshake, tone: "magenta" },
   health: { comp: HeartPulse, tone: "green" },
   settings: { comp: Settings, tone: "slate" },
@@ -76,7 +76,6 @@ const px = computed(() => Number(props.size) || 16);
 /* Khoáng sắc học thuật Đông phương (đồng bộ Sơn Mài · Giấy Dó · Đài Đêm, 0 tím AI, 0 cyan neon) */
 .tone-gold { color: var(--read-han); }
 .tone-blue { color: var(--read-text-soft); }
-.tone-violet { color: var(--read-han); }
 .tone-teal { color: var(--read-jade); }
 .tone-slate { color: var(--read-text-dim); }
 .tone-green { color: var(--read-note-accent); }
@@ -85,6 +84,5 @@ const px = computed(() => Number(props.size) || 16);
 .tone-cyan { color: var(--read-jade); }
 .tone-sage { color: var(--read-note-accent); }
 .tone-red { color: var(--read-vermilion-text); }
-.tone-indigo { color: var(--read-han); }
 .tone-bronze { color: var(--read-rule); }
 </style>

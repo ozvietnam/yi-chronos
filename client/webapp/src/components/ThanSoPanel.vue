@@ -245,6 +245,8 @@ const ARC = {
       </p>
     </header>
 
+    <ActivePersonBar />
+
     <form class="ts-form" @submit.prevent="submit">
       <label class="ts-field ts-field-wide">
         <span>Họ tên khai sinh</span>
@@ -254,7 +256,10 @@ const ARC = {
         <span>Tên đang dùng <em class="ts-opt">tùy chọn · tên thường gọi</em></span>
         <input v-model="form.currentName" type="text" placeholder="tên thường gọi (nếu khác)" autocomplete="off" />
       </label>
-      <ActivePersonBar />
+      <label class="ts-field">
+        <span>Ngày sinh</span>
+        <input v-model="form.birthDate" type="date" />
+      </label>
       <label class="ts-field">
         <span>Thứ tự tên</span>
         <select v-model="form.nameOrder">
@@ -316,7 +321,50 @@ const ARC = {
         </div>
       </div>
 
-      <!-- Tóm tắt người thường đọc được — ngay dưới hero -->
+      <!-- Chu kỳ năm mới — đặt ngay sau Đường đời -->
+      <div v-if="result.cycles" class="ts-cycles-band">
+        <h3 class="ts-section-h">Chu kỳ năm mới &amp; hiện tại</h3>
+        <div class="ts-cycle-pills">
+          <div v-if="result.cycles.personal_year" class="ts-pill">
+            <span class="ts-pill-k">Năm CN</span>
+            <span class="ts-pill-v">{{ result.cycles.personal_year.value }}</span>
+            <span class="ts-pill-s">{{ ARC[result.cycles.personal_year.value] }}</span>
+          </div>
+          <div v-if="result.cycles.personal_month" class="ts-pill">
+            <span class="ts-pill-k">Tháng CN</span>
+            <span class="ts-pill-v">{{ result.cycles.personal_month.value }}</span>
+          </div>
+          <div v-if="result.cycles.personal_day" class="ts-pill">
+            <span class="ts-pill-k">Ngày CN</span>
+            <span class="ts-pill-v">{{ result.cycles.personal_day.value }}</span>
+          </div>
+          <div v-if="result.cycles.essence" class="ts-pill">
+            <span class="ts-pill-k">Tinh chất năm · tuổi {{ result.cycles.age }}</span>
+            <span class="ts-pill-v">{{ result.cycles.essence.value }}</span>
+          </div>
+          <div v-if="result.cycles.duality" class="ts-pill ts-pill-wide">
+            <span class="ts-pill-k">Song hành</span>
+            <span class="ts-pill-v">{{ result.cycles.duality.essence }} × {{ result.cycles.duality.personal_year }}</span>
+            <span v-if="result.cycles.transits" class="ts-pill-s">
+              Chữ chuyển vận: Thể chất {{ result.cycles.transits.physical?.letter }} /
+              Trí tuệ {{ result.cycles.transits.mental?.letter }} /
+              Tinh thần {{ result.cycles.transits.spiritual?.letter }}
+            </span>
+          </div>
+        </div>
+
+        <div v-if="result.deep_reading?.cycles?.personal_year" class="ts-note">
+          <p>{{ result.deep_reading.cycles.personal_year.read }}</p>
+          <ul v-if="result.deep_reading.cycles.personal_year.improve?.length">
+            <li v-for="(a, i) in result.deep_reading.cycles.personal_year.improve" :key="i">{{ a }}</li>
+          </ul>
+          <p v-if="result.deep_reading.cycles.duality" class="ts-duality">
+            {{ result.deep_reading.cycles.duality.read }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Tóm tắt người thường đọc được — ngay dưới chu kỳ năm mới -->
       <section v-if="plainSummary" class="ts-plain">
         <h3 class="ts-section-h">{{ plainSummary.title_vi }}</h3>
         <p class="ts-plain-intro">{{ plainSummary.intro_vi }}</p>
@@ -358,14 +406,14 @@ const ARC = {
       </section>
 
       <details class="ts-fold ts-fold-quiet">
-        <summary>Paradigm · disclaimer</summary>
+        <summary>Khung đọc · lưu ý giới hạn</summary>
         <div class="ts-note ts-note-teal">
           <p>{{ result.reading.paradigm_note }}</p>
           <p v-if="result.deep_reading?.disclaimer" class="ts-disclaimer">{{ result.deep_reading.disclaimer }}</p>
         </div>
         <p class="ts-meta">
           Chuẩn hoá <code>{{ result.input.name_normalized }}</code>
-          · schema {{ result.schema_version }}
+          · phiên bản cấu trúc {{ result.schema_version }}
         </p>
       </details>
 
@@ -413,55 +461,13 @@ const ARC = {
           v-if="result.deep_reading.core?.birthday?.cheiro_birth"
           class="ts-meta"
         >
-          Cheiro Birth {{ result.deep_reading.core.birthday.value }}:
+          Ngày sinh theo Cheiro {{ result.deep_reading.core.birthday.value }}:
           {{ result.deep_reading.core.birthday.cheiro_birth.planet_vi }} —
           {{ result.deep_reading.core.birthday.cheiro_birth.archetype_vi }}
           <template v-if="result.deep_reading.core.birthday.cheiro_birth.conflict_with_decoz">
-            · dual lens với Decoz
+            · đối chiếu song song với Decoz
           </template>
         </p>
-      </div>
-
-      <div v-if="result.cycles" class="ts-cycles-band">
-        <h3 class="ts-section-h">Chu kỳ hiện tại</h3>
-        <div class="ts-cycle-pills">
-          <div v-if="result.cycles.personal_year" class="ts-pill">
-            <span class="ts-pill-k">Năm CN</span>
-            <span class="ts-pill-v">{{ result.cycles.personal_year.value }}</span>
-            <span class="ts-pill-s">{{ ARC[result.cycles.personal_year.value] }}</span>
-          </div>
-          <div v-if="result.cycles.personal_month" class="ts-pill">
-            <span class="ts-pill-k">Tháng CN</span>
-            <span class="ts-pill-v">{{ result.cycles.personal_month.value }}</span>
-          </div>
-          <div v-if="result.cycles.personal_day" class="ts-pill">
-            <span class="ts-pill-k">Ngày CN</span>
-            <span class="ts-pill-v">{{ result.cycles.personal_day.value }}</span>
-          </div>
-          <div v-if="result.cycles.essence" class="ts-pill">
-            <span class="ts-pill-k">Essence · tuổi {{ result.cycles.age }}</span>
-            <span class="ts-pill-v">{{ result.cycles.essence.value }}</span>
-          </div>
-          <div v-if="result.cycles.duality" class="ts-pill ts-pill-wide">
-            <span class="ts-pill-k">Duality</span>
-            <span class="ts-pill-v">{{ result.cycles.duality.essence }} × {{ result.cycles.duality.personal_year }}</span>
-            <span v-if="result.cycles.transits" class="ts-pill-s">
-              Transit P {{ result.cycles.transits.physical?.letter }} /
-              M {{ result.cycles.transits.mental?.letter }} /
-              S {{ result.cycles.transits.spiritual?.letter }}
-            </span>
-          </div>
-        </div>
-
-        <div v-if="result.deep_reading?.cycles?.personal_year" class="ts-note">
-          <p>{{ result.deep_reading.cycles.personal_year.read }}</p>
-          <ul v-if="result.deep_reading.cycles.personal_year.improve?.length">
-            <li v-for="(a, i) in result.deep_reading.cycles.personal_year.improve" :key="i">{{ a }}</li>
-          </ul>
-          <p v-if="result.deep_reading.cycles.duality" class="ts-duality">
-            {{ result.deep_reading.cycles.duality.read }}
-          </p>
-        </div>
       </div>
 
       <details class="ts-fold" open>
@@ -534,7 +540,7 @@ const ARC = {
 
       <div v-if="result.cycles.personal_calendar?.length" class="ts-calendar">
         <h3 class="ts-section-h">
-          Lịch Personal Month
+          Lịch Tháng Cá Nhân
           <button type="button" class="ts-link" @click="calendarLimit = calendarLimit === 12 ? 24 : 12">
             {{ calendarLimit === 12 ? "Xem 24 tháng" : "Thu gọn 12" }}
           </button>
@@ -561,9 +567,9 @@ const ARC = {
             :key="row.date"
             class="timing-row"
           >
-            <strong>D+{{ row.offset }} · {{ row.date }}</strong>
+            <strong>N+{{ row.offset }} · {{ row.date }}</strong>
             <small>
-              PY/PM/PD {{ row.personal_year }}/{{ row.personal_month }}/{{ row.personal_day }}
+              Năm/Tháng/Ngày CN {{ row.personal_year }}/{{ row.personal_month }}/{{ row.personal_day }}
               · {{ ARC[row.personal_day] }}
             </small>
           </div>
@@ -571,13 +577,13 @@ const ARC = {
       </details>
 
       <details v-if="result.cycles.transit_timeline?.length" class="ts-fold">
-        <summary>Transit / Essence — 9 tuổi tới</summary>
+        <summary>Chữ chuyển vận / Tinh chất năm — 9 tuổi tới</summary>
         <p v-if="result.deep_reading?.cycles?.transit_timeline_hint" class="ts-meta">
           {{ result.deep_reading.cycles.transit_timeline_hint }}
         </p>
         <table class="ts-table-full">
           <thead>
-            <tr><th>Tuổi</th><th>P</th><th>M</th><th>S</th><th>Essence</th></tr>
+            <tr><th>Tuổi</th><th>Thể chất</th><th>Trí tuệ</th><th>Tinh thần</th><th>Tinh chất</th></tr>
           </thead>
           <tbody>
             <tr v-for="row in result.cycles.transit_timeline" :key="'tt'+row.age">
@@ -592,7 +598,7 @@ const ARC = {
       </details>
 
       <details v-if="result.extended" class="ts-fold">
-        <summary>Số mở rộng · Inclusion · Balliett</summary>
+        <summary>Số mở rộng · Bảng bao hàm · Âm sắc Balliett</summary>
         <div class="ts-grid ts-grid-sm">
           <article class="ts-card ts-card-quiet">
             <div class="ts-num">{{ result.extended.attitude.value }}</div>
@@ -627,19 +633,19 @@ const ARC = {
         </div>
         <div class="ts-meta-row ts-letters-meta">
           <span v-if="result.extended.cornerstone?.letter">
-            Cornerstone <strong>{{ result.extended.cornerstone.letter }}</strong>
+            Chữ khởi đầu <strong>{{ result.extended.cornerstone.letter }}</strong>
             ({{ result.extended.cornerstone.value }})
           </span>
           <span v-if="result.extended.capstone?.letter">
-            Capstone <strong>{{ result.extended.capstone.letter }}</strong>
+            Chữ kết thúc <strong>{{ result.extended.capstone.letter }}</strong>
             ({{ result.extended.capstone.value }})
           </span>
           <span v-if="result.extended.first_vowel?.letter">
-            First Vowel <strong>{{ result.extended.first_vowel.letter }}</strong>
+            Nguyên âm đầu <strong>{{ result.extended.first_vowel.letter }}</strong>
             ({{ result.extended.first_vowel.value }})
           </span>
           <span v-if="result.cycles.age_digit">
-            Age Digit <strong>{{ result.cycles.age_digit.value }}</strong>
+            Chữ số tuổi <strong>{{ result.cycles.age_digit.value }}</strong>
           </span>
         </div>
         <div class="ts-meta-row" v-if="result.extended.planes_of_expression">
@@ -649,10 +655,10 @@ const ARC = {
           </span>
         </div>
         <div v-if="result.extended.minor" class="ts-meta-row">
-          <strong>Minor</strong>
-          Expression {{ result.extended.minor.expression.value }} ·
-          Soul {{ result.extended.minor.soul_urge.value }} ·
-          Personality {{ result.extended.minor.personality.value }}
+          <strong>Tên thường gọi</strong>
+          Sứ Mệnh {{ result.extended.minor.expression.value }} ·
+          Linh Hồn {{ result.extended.minor.soul_urge.value }} ·
+          Nhân Cách {{ result.extended.minor.personality.value }}
         </div>
         <div v-if="result.extended.inclusion_table" class="ts-inclusion">
           <strong>{{ result.extended.inclusion_table.name_vi }}</strong>
@@ -679,24 +685,24 @@ const ARC = {
         </div>
 
         <div v-if="result.balliett" class="ts-balliett">
-          <h4 class="ts-section-h">Balliett — màu · âm · Life Song</h4>
+          <h4 class="ts-section-h">Âm sắc Balliett — màu · âm · Khúc đời</h4>
           <p class="ts-meta">{{ result.balliett.provenance?.note }}</p>
           <div v-if="result.balliett.life_song" class="ts-balliett-grid">
             <p>
-              <strong>Birth digit</strong>
+              <strong>Số ngày sinh</strong>
               {{ result.balliett.life_song.birth_digit }}
               <template v-if="result.balliett.life_song.keynote">
-                · keynote <em class="ts-keynote">{{ result.balliett.life_song.keynote }}</em>
+                · nốt chủ <em class="ts-keynote">{{ result.balliett.life_song.keynote }}</em>
               </template>
               <template v-if="result.balliett.life_song.colors?.length">
                 · {{ result.balliett.life_song.colors.join(", ") }}
               </template>
             </p>
             <p v-if="result.balliett.birth_digit?.wanamaker_mode" class="ts-meta">
-              Wanamaker: {{ (result.balliett.birth_digit.birth_numbers || []).join(", ") }}
+              Dãy Wanamaker: {{ (result.balliett.birth_digit.birth_numbers || []).join(", ") }}
             </p>
             <p v-if="result.balliett.life_song.spiritual_birthday">
-              <strong>Spiritual Birthday (ngày luyện)</strong>
+              <strong>Ngày sinh tinh thần (ngày luyện)</strong>
               {{ (result.balliett.life_song.spiritual_birthday.days_in_month || []).join(", ") }}
               mỗi tháng
               <span class="ts-meta"> — {{ result.balliett.life_song.spiritual_birthday.yi_reframe }}</span>
@@ -707,9 +713,9 @@ const ARC = {
             </p>
           </div>
           <div v-if="result.deep_reading?.layers?.balliett_tone" class="ts-rgi">
-            <p><span class="ts-rgi-k">Read</span> {{ result.deep_reading.layers.balliett_tone.read }}</p>
-            <p><span class="ts-rgi-k ts-rgi-gap">Gap</span> {{ result.deep_reading.layers.balliett_tone.gap }}</p>
-            <p><span class="ts-rgi-k ts-rgi-improve">Improve</span> {{ result.deep_reading.layers.balliett_tone.improve }}</p>
+            <p><span class="ts-rgi-k">Đọc</span> {{ result.deep_reading.layers.balliett_tone.read }}</p>
+            <p><span class="ts-rgi-k ts-rgi-gap">Chỗ lệch</span> {{ result.deep_reading.layers.balliett_tone.gap }}</p>
+            <p><span class="ts-rgi-k ts-rgi-improve">Việc nhỏ</span> {{ result.deep_reading.layers.balliett_tone.improve }}</p>
           </div>
         </div>
       </details>
@@ -741,21 +747,21 @@ const ARC = {
         <div class="ts-audit">
           <p>{{ result.method_audit.note }}</p>
           <p>
-            Decoz A: <strong>{{ result.method_audit.decoz_method_a.value }}</strong>
+            Decoz (cách A): <strong>{{ result.method_audit.decoz_method_a.value }}</strong>
             <template v-if="result.method_audit.decoz_method_a.karmic_debt">
               (bài học kèm {{ result.method_audit.decoz_method_a.karmic_debt }})
             </template>
-            · Shortcut chữ số: {{ result.method_audit.shortcut_digit_string.value }}
-            · Shortcut cộng đơn vị: {{ result.method_audit.shortcut_unit_sum.value }}
+            · Tính tắt chữ số: {{ result.method_audit.shortcut_digit_string.value }}
+            · Tính tắt cộng đơn vị: {{ result.method_audit.shortcut_unit_sum.value }}
           </p>
           <p v-if="result.method_audit.diverged || result.method_audit.karmic_hidden_by_shortcut" class="ts-audit-warn">
-            Shortcut lệch hoặc che bài học kèm — YI giữ Method A.
+            Cách tính tắt bị lệch hoặc che bài học kèm — YI giữ cách A chuẩn Decoz.
           </p>
           <template v-if="result.method_audit.expression">
             <p>{{ result.method_audit.expression.note }}</p>
             <p>
-              Expression Decoz: <strong>{{ result.method_audit.expression.decoz_per_part.value }}</strong>
-              · Flat: {{ result.method_audit.expression.flat_full_name_shortcut.value }}
+              Sứ Mệnh Decoz: <strong>{{ result.method_audit.expression.decoz_per_part.value }}</strong>
+              · Cộng phẳng: {{ result.method_audit.expression.flat_full_name_shortcut.value }}
             </p>
             <ul class="ts-audit-parts" v-if="result.method_audit.expression.decoz_per_part.parts?.length">
               <li v-for="(pt, i) in result.method_audit.expression.decoz_per_part.parts" :key="'ea'+i">
@@ -811,7 +817,7 @@ const ARC = {
     <details class="ts-fold ts-compat-box">
       <summary>Tương hợp với người B</summary>
       <p class="ts-sub ts-sub-inline">
-        So sánh Life Path · Expression · Soul Urge · Personality — đọc cấu trúc đôi, không phán hợp/khắc.
+        So sánh Đường Đời · Sứ Mệnh · Linh Hồn · Nhân Cách — đọc cấu trúc đôi, không phán hợp/khắc.
       </p>
       <form class="ts-form ts-form-compat" @submit.prevent="submitCompat">
         <label class="ts-field ts-field-wide">
@@ -826,7 +832,7 @@ const ARC = {
           <span>Thứ tự tên B</span>
           <select v-model="compatForm.nameOrderB">
             <option value="vn">Việt (Họ…Tên)</option>
-            <option value="western">Western</option>
+            <option value="western">Phương Tây (Tên…Họ)</option>
           </select>
         </label>
         <label class="ts-field">
@@ -863,9 +869,9 @@ const ARC = {
           <p class="ts-disclaimer">{{ compatResult.disclaimer }}</p>
         </div>
         <div class="ts-rgi">
-          <p><span class="ts-rgi-k">Read</span> {{ compatResult.overall.read }}</p>
-          <p><span class="ts-rgi-k ts-rgi-gap">Gap</span> {{ compatResult.overall.gap }}</p>
-          <p><span class="ts-rgi-k ts-rgi-improve">Improve</span> {{ compatResult.overall.improve }}</p>
+          <p><span class="ts-rgi-k">Đọc</span> {{ compatResult.overall.read }}</p>
+          <p><span class="ts-rgi-k ts-rgi-gap">Chỗ lệch</span> {{ compatResult.overall.gap }}</p>
+          <p><span class="ts-rgi-k ts-rgi-improve">Việc nhỏ</span> {{ compatResult.overall.improve }}</p>
         </div>
         <table class="ts-table-full">
           <thead>
@@ -883,9 +889,9 @@ const ARC = {
         <article v-for="asp in compatResult.aspects" :key="'cd'+asp.key" class="ts-deep-card">
           <h4>{{ asp.name_vi }}: {{ asp.a }} × {{ asp.b }}</h4>
           <div class="ts-rgi">
-            <p><span class="ts-rgi-k">Read</span> {{ asp.read }}</p>
-            <p><span class="ts-rgi-k ts-rgi-gap">Gap</span> {{ asp.gap }}</p>
-            <p><span class="ts-rgi-k ts-rgi-improve">Improve</span> {{ asp.improve }}</p>
+            <p><span class="ts-rgi-k">Đọc</span> {{ asp.read }}</p>
+            <p><span class="ts-rgi-k ts-rgi-gap">Chỗ lệch</span> {{ asp.gap }}</p>
+            <p><span class="ts-rgi-k ts-rgi-improve">Việc nhỏ</span> {{ asp.improve }}</p>
           </div>
         </article>
         <p v-if="compatResult.composite_life_path" class="ts-meta">{{ compatResult.composite_life_path.read }}</p>
@@ -897,16 +903,16 @@ const ARC = {
 
 <style scoped>
 .than-so-panel {
-  --ts-gold: var(--accent-gold, #e8c95a);
-  --ts-gold-soft: var(--accent-gold-soft, #f5e6b1);
-  --ts-teal: var(--accent-teal, #5be5d3);
-  --ts-surface: rgba(255, 255, 255, 0.035);
-  --ts-surface-strong: rgba(255, 255, 255, 0.055);
+  --ts-gold: var(--read-han);
+  --ts-gold-soft: var(--read-heading);
+  --ts-teal: var(--read-note-accent);
+  --ts-surface: var(--read-surface);
+  --ts-surface-strong: var(--read-surface-elevated);
   position: relative;
   max-width: 960px;
   margin: 0 auto;
   padding: 0.25rem 0.35rem 1.5rem;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
 }
 
 /* ── Header ─────────────────────────────────────────────── */
@@ -915,7 +921,7 @@ const ARC = {
   margin-bottom: 1.1rem;
   padding: 1.1rem 1rem 1rem;
   border-radius: 12px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: radial-gradient(ellipse 70% 80% at 12% 0%, var(--read-cite-bg), transparent 55%),
     radial-gradient(ellipse 50% 60% at 100% 100%, var(--read-note-bg), transparent 50%),
     var(--ts-surface);
@@ -928,7 +934,7 @@ const ARC = {
   letter-spacing: 0.04em;
   line-height: 1.05;
   color: var(--ts-gold);
-  text-shadow: 0 0 40px rgba(232, 201, 90, 0.25);
+  text-shadow: 0 2px 18px var(--read-cite-bg);
 }
 .ts-head h2 {
   margin: 0;
@@ -936,18 +942,18 @@ const ARC = {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-sub {
   margin: 0.45rem 0 0;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   font-size: 0.88rem;
   line-height: 1.45;
   max-width: 42rem;
 }
 .ts-sub-inline { margin: 0.35rem 0 0.85rem; }
 .ts-opt {
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
   font-style: normal;
   font-weight: 400;
   text-transform: none;
@@ -963,7 +969,7 @@ const ARC = {
   gap: 10px;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
 }
 .ts-form-compat { margin-top: 0.5rem; }
@@ -979,7 +985,7 @@ const ARC = {
   font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 .ts-form input,
 .ts-form select {
@@ -987,17 +993,17 @@ const ARC = {
   box-sizing: border-box;
   padding: 0.5rem 0.65rem;
   border-radius: 6px;
-  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
-  background: var(--bg-input, rgba(0, 0, 0, 0.35));
-  color: var(--text-primary, #e6eef5);
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
   font: inherit;
   font-size: 0.9rem;
 }
 .ts-form input:focus,
 .ts-form select:focus {
   outline: none;
-  border-color: var(--border-accent, rgba(232, 201, 90, 0.35));
-  box-shadow: 0 0 0 2px rgba(232, 201, 90, 0.12);
+  border-color: var(--read-border-strong);
+  box-shadow: 0 0 0 2px var(--read-cite-bg);
 }
 .ts-form select option { background: var(--read-surface); color: var(--read-text); }
 .ts-actions {
@@ -1026,12 +1032,12 @@ const ARC = {
   background: linear-gradient(180deg, color-mix(in srgb, var(--read-han) 24%, transparent), var(--read-cite-bg));
 }
 .ts-btn-ghost {
-  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--read-border);
   background: transparent;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-btn-ghost:hover:not(:disabled) {
-  border-color: var(--border-accent, rgba(232, 201, 90, 0.35));
+  border-color: var(--read-border-strong);
   color: var(--ts-gold-soft);
 }
 .ts-btn-primary:disabled,
@@ -1041,9 +1047,9 @@ const ARC = {
   margin: 0.75rem 0 0;
   padding: 0.55rem 0.75rem;
   border-radius: 6px;
-  border-left: 3px solid var(--accent-red, #ff9080);
+  border-left: 3px solid var(--read-vermilion-text);
   background: var(--read-vermilion-soft);
-  color: var(--accent-red, #ff9080);
+  color: var(--read-vermilion-text);
   font-size: 0.88rem;
 }
 
@@ -1055,7 +1061,7 @@ const ARC = {
   font-weight: 700;
   letter-spacing: 0.65px;
   text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
@@ -1064,7 +1070,7 @@ const ARC = {
 .ts-meta {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
 }
 .ts-meta code {
   color: var(--ts-teal);
@@ -1073,7 +1079,7 @@ const ARC = {
 .ts-disclaimer {
   margin: 0.35rem 0 0;
   font-size: 0.75rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   font-style: normal;
 }
 .ts-note {
@@ -1093,7 +1099,7 @@ const ARC = {
 .ts-duality {
   margin-top: 0.45rem !important;
   font-style: italic;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 
 /* ── Hero Life Path ─────────────────────────────────────── */
@@ -1119,7 +1125,7 @@ const ARC = {
 }
 .ts-hero:hover {
   border-color: var(--read-border-strong);
-  box-shadow: 0 0 28px rgba(232, 201, 90, 0.12);
+  box-shadow: var(--read-shadow-card);
 }
 .ts-hero-glow {
   position: absolute;
@@ -1136,7 +1142,7 @@ const ARC = {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--ts-gold);
-  text-shadow: 0 0 32px rgba(232, 201, 90, 0.35);
+  text-shadow: 0 2px 16px var(--read-cite-bg);
   min-width: 1.2em;
   text-align: center;
 }
@@ -1146,7 +1152,7 @@ const ARC = {
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
 }
 .ts-hero-arch {
   margin: 0.2rem 0 0;
@@ -1158,13 +1164,13 @@ const ARC = {
   margin: 0.45rem 0 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.78));
+  color: var(--read-text-soft);
   max-width: 36rem;
 }
 .ts-hero-name {
   margin: 0.3rem 0 0;
   font-size: 0.78rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 .ts-fold-quiet {
   background: transparent;
@@ -1173,7 +1179,7 @@ const ARC = {
   padding-right: 0;
 }
 .ts-fold-quiet > summary {
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
   font-weight: 600;
 }
 .ts-hero-cycle {
@@ -1183,14 +1189,14 @@ const ARC = {
   align-items: flex-end;
   gap: 0.1rem;
   padding-left: 1rem;
-  border-left: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border-left: 1px solid var(--read-border);
   min-width: 7rem;
 }
 .ts-hero-cycle-label {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-dim);
 }
 .ts-hero-cycle-num {
   font-size: 1.75rem;
@@ -1201,7 +1207,7 @@ const ARC = {
 }
 .ts-hero-cycle-arc {
   font-size: 0.7rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   text-align: right;
   max-width: 9rem;
 }
@@ -1217,7 +1223,7 @@ const ARC = {
   text-align: center;
   padding: 0.85rem 0.55rem;
   border-radius: 10px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
   animation: ts-card-in 0.45s ease-out both;
@@ -1251,13 +1257,13 @@ const ARC = {
   font-weight: 600;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 .ts-arch {
   margin-top: 0.25rem;
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
   line-height: 1.3;
 }
 .ts-card-plain {
@@ -1265,12 +1271,12 @@ const ARC = {
   font-size: 0.72rem;
   line-height: 1.4;
   text-align: left;
-  color: var(--text-muted, rgba(230, 238, 245, 0.58));
+  color: var(--read-text-dim);
 }
 .ts-kd {
   margin: 0.3rem 0 0;
   font-size: 0.7rem;
-  color: var(--accent-red, #ff9080);
+  color: var(--read-vermilion-text);
   line-height: 1.35;
 }
 
@@ -1278,7 +1284,7 @@ const ARC = {
 .ts-plain {
   padding: 0.95rem 1rem;
   border-radius: 12px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: radial-gradient(ellipse 80% 60% at 0% 0%, var(--read-note-bg), transparent 55%),
     var(--ts-surface);
 }
@@ -1286,23 +1292,23 @@ const ARC = {
   margin: 0.15rem 0 0.55rem;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-plain-howto {
   margin: 0 0 0.65rem;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: var(--text-muted, rgba(230, 238, 245, 0.58));
+  color: var(--read-text-dim);
 }
 .ts-plain-karmic-intro {
   margin: 0 0 0.65rem;
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
-  border-left: 3px solid var(--accent-red, #ff9080);
+  border-left: 3px solid var(--read-vermilion-text);
   background: var(--read-vermilion-soft);
   font-size: 0.84rem;
   line-height: 1.45;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-plain-list {
   margin: 0;
@@ -1314,7 +1320,7 @@ const ARC = {
 .ts-plain-list li {
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
 }
 .ts-plain-practice {
   margin-top: 0.85rem;
@@ -1336,7 +1342,7 @@ const ARC = {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.45;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
 }
 
 .ts-karmic-panel { display: flex; flex-direction: column; gap: 0.65rem; }
@@ -1345,6 +1351,9 @@ const ARC = {
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--read-vermilion) 36%, transparent);
   background: var(--read-vermilion-soft);
+}
+.ts-karmic-card .ts-meta {
+  color: var(--read-text-dim);
 }
 .ts-karmic-head {
   display: flex;
@@ -1356,7 +1365,7 @@ const ARC = {
   flex-shrink: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--accent-red, #ff9080);
+  color: var(--read-vermilion-text);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   padding-top: 0.1rem;
@@ -1370,20 +1379,20 @@ const ARC = {
   margin: 0.35rem 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--text-primary, #e6eef5);
+  color: var(--read-text);
 }
 .ts-karmic-practice,
 .ts-karmic-avoid {
   margin: 0.4rem 0 0;
   font-size: 0.84rem;
   line-height: 1.45;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 
 .ts-glossary {
   padding: 0.85rem 1rem;
   border-radius: 10px;
-  border: 1px solid var(--border-accent, rgba(232, 201, 90, 0.35));
+  border: 1px solid var(--read-border-strong);
   background: var(--read-cite-bg);
 }
 .ts-glossary h4 {
@@ -1399,10 +1408,10 @@ const ARC = {
   background: var(--read-note-bg);
   font-size: 0.88rem !important;
   line-height: 1.5 !important;
-  color: var(--text-primary, #e6eef5) !important;
+  color: var(--read-text) !important;
 }
 .ts-glossary p { margin: 0.3rem 0; font-size: 0.86rem; line-height: 1.45; }
-.ts-dd { color: var(--text-secondary, rgba(230, 238, 245, 0.72)); font-style: italic; }
+.ts-dd { color: var(--read-text-soft); font-style: italic; }
 
 /* ── Cycle pills ────────────────────────────────────────── */
 .ts-cycle-pills {
@@ -1416,7 +1425,7 @@ const ARC = {
   gap: 0.1rem;
   padding: 0.55rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
   min-width: 5.5rem;
 }
@@ -1426,7 +1435,7 @@ const ARC = {
   font-weight: 600;
   letter-spacing: 0.45px;
   text-transform: uppercase;
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
 }
 .ts-pill-v {
   font-size: 1.35rem;
@@ -1437,16 +1446,16 @@ const ARC = {
 }
 .ts-pill-s {
   font-size: 0.72rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 
-/* ── READ / GAP / IMPROVE ───────────────────────────────── */
+/* ── ĐỌC / CHỖ LỆCH / VIỆC NHỎ ──────────────────────────── */
 .ts-rgi { display: flex; flex-direction: column; gap: 0.4rem; }
 .ts-rgi p {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-rgi-k {
   display: inline-block;
@@ -1458,23 +1467,23 @@ const ARC = {
   text-transform: uppercase;
   color: var(--ts-gold);
 }
-.ts-rgi-gap { color: var(--accent-red, #ff9080); }
+.ts-rgi-gap { color: var(--read-vermilion-text); }
 .ts-rgi-improve { color: var(--ts-teal); }
 .ts-synth {
   padding: 0.85rem 0.95rem;
   border-radius: 10px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
 }
 .ts-steps {
   margin: 0.5rem 0 0 1.1rem;
   padding: 0;
   font-size: 0.82rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 .ts-deep-card {
   padding: 0.75rem 0;
-  border-top: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border-top: 1px solid var(--read-border);
 }
 .ts-deep-card:first-of-type { border-top: 0; padding-top: 0.25rem; }
 .ts-deep-card h4 {
@@ -1495,7 +1504,7 @@ const ARC = {
 /* ── Folds / tables / cal ───────────────────────────────── */
 .ts-fold {
   border-radius: 10px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
   padding: 0.15rem 0.85rem 0.85rem;
 }
@@ -1507,7 +1516,7 @@ const ARC = {
   font-weight: 700;
   letter-spacing: 0.55px;
   text-transform: uppercase;
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
 }
 .ts-fold > summary::-webkit-details-marker { display: none; }
 .ts-fold > summary::before {
@@ -1538,7 +1547,7 @@ const ARC = {
 .ts-table-full td,
 .ts-compat-result th,
 .ts-compat-result td {
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   padding: 0.35rem 0.65rem;
   font-size: 0.82rem;
   text-align: left;
@@ -1547,7 +1556,7 @@ const ARC = {
 .ts-table-full th,
 .ts-compat-result th {
   background: var(--read-overlay-subtle);
-  color: var(--text-muted, rgba(230, 238, 245, 0.55));
+  color: var(--read-text-dim);
   font-weight: 600;
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -1568,7 +1577,7 @@ const ARC = {
   text-align: center;
   padding: 0.55rem 0.35rem;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--read-overlay-subtle);
 }
 .ts-cal-cell.ts-click:hover {
@@ -1576,7 +1585,7 @@ const ARC = {
 }
 .ts-cal-label {
   font-size: 0.68rem;
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
 }
 .ts-cal-num {
   font-size: 1.35rem;
@@ -1587,13 +1596,13 @@ const ARC = {
 }
 .ts-cal-arc {
   font-size: 0.65rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
   line-height: 1.25;
 }
 .ts-cal-py {
   margin-top: 0.15rem;
   font-size: 0.62rem;
-  color: var(--text-faint, rgba(230, 238, 245, 0.35));
+  color: var(--read-text-faint);
 }
 
 .timing-list {
@@ -1607,14 +1616,14 @@ const ARC = {
 .timing-row {
   padding: 0.4rem 0.55rem;
   border-radius: 6px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--read-overlay-subtle);
   font-size: 0.82rem;
 }
 .timing-row small {
   display: block;
   margin-top: 0.15rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 
 .ts-link {
@@ -1636,14 +1645,14 @@ const ARC = {
 .ts-meta-row {
   margin: 0.55rem 0;
   font-size: 0.85rem;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
 .ts-meta-row strong { color: var(--ts-gold-soft); margin-right: 0.35rem; }
 .ts-letters-meta span { margin-right: 0.85rem; display: inline-block; }
 .ts-xref {
   padding: 0.7rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--read-border);
   background: var(--ts-surface);
   font-size: 0.86rem;
   line-height: 1.45;
@@ -1653,9 +1662,9 @@ const ARC = {
   margin: 0.35rem 0 0;
   padding-left: 1.1rem;
   font-size: 0.86rem;
-  color: var(--text-secondary, rgba(230, 238, 245, 0.72));
+  color: var(--read-text-soft);
 }
-.ts-karmic strong { color: var(--accent-red, #ff9080); }
+.ts-karmic strong { color: var(--read-vermilion-text); }
 
 .ts-inclusion { margin: 0.7rem 0; font-size: 0.86rem; }
 .ts-incl-grid { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
@@ -1669,17 +1678,17 @@ const ARC = {
 }
 .ts-incl-cell.miss {
   background: var(--read-vermilion-soft);
-  color: var(--accent-red, #ff9080);
+  color: var(--read-vermilion-text);
   border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent);
 }
 .ts-incl-cell.above { font-weight: 700; background: var(--read-note-bg); }
 
-.ts-balliett { margin-top: 0.85rem; padding-top: 0.5rem; border-top: 1px solid var(--border-soft); }
+.ts-balliett { margin-top: 0.85rem; padding-top: 0.5rem; border-top: 1px solid var(--read-border); }
 .ts-balliett-grid p { margin: 0.35rem 0; font-size: 0.86rem; line-height: 1.45; }
 .ts-keynote { color: var(--ts-gold); font-style: normal; font-weight: 700; }
 
-.ts-audit { font-size: 0.84rem; color: var(--text-secondary); }
-.ts-audit-warn { color: var(--accent-red, #ff9080); font-weight: 600; }
+.ts-audit { font-size: 0.84rem; color: var(--read-text-soft); }
+.ts-audit-warn { color: var(--read-vermilion-text); font-weight: 600; }
 .ts-audit-parts { margin: 0.35rem 0 0.5rem 1rem; padding: 0; font-size: 0.8rem; }
 
 .ts-letter {
@@ -1689,14 +1698,14 @@ const ARC = {
   border-radius: 4px;
   background: var(--read-overlay-subtle);
   font-size: 0.85rem;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
 }
 .ts-letter.vowel {
   background: var(--read-note-bg);
   border-color: color-mix(in srgb, var(--read-jade) 34%, transparent);
   color: var(--ts-teal);
 }
-.ts-parts { margin-top: 0.55rem; font-size: 0.84rem; color: var(--text-secondary); }
+.ts-parts { margin-top: 0.55rem; font-size: 0.84rem; color: var(--read-text-soft); }
 
 /* ── Compat ─────────────────────────────────────────────── */
 .ts-compat-box { margin-top: 1rem; }
@@ -1715,7 +1724,7 @@ const ARC = {
 }
 .ts-compat-score span {
   font-size: 0.9rem;
-  color: var(--text-muted, rgba(230, 238, 245, 0.5));
+  color: var(--read-text-dim);
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
@@ -1730,7 +1739,7 @@ const ARC = {
     align-items: baseline;
     gap: 0.55rem;
     border-left: 0;
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid var(--read-border);
     padding: 0.55rem 0 0;
     min-width: 0;
   }
