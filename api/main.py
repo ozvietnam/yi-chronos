@@ -7072,11 +7072,7 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
 
 @app.get("/api/yi-publishing/wiki/all-tuvi")
 def yi_publishing_wiki_all_tuvi() -> dict:
-    """Trả về tất cả concepts Tử Vi (ID 3818+ và những concept có Tử Vi keywords).
-
-    Dùng cho TermHighlighter: client cache list này, scan text content,
-    wrap term matches để hover/click → popup.
-    """
+    """Trả về danh sách thuật ngữ Tử Vi đầy đủ phục vụ tô sáng và tra cứu chú giải nhanh trên trang."""
     import sqlite3
     con = sqlite3.connect(YI_WIKI_DB)
     cur = con.cursor()
