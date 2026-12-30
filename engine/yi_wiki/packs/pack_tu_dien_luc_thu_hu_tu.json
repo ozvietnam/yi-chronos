@@ -53515,7 +53515,7 @@
       "eraOrSchoolShifts": [
         "Toàn Thư Q2: 'không môn lễ phạm vương' — hướng về cửa thiền thanh tịnh."
       ],
-      "modernFalseFriendVi": "Phân biệt với 凡 (phàm — trần tục).",
+      "modernFalseFriendVi": "Trong 'Phạm Vương' đọc 'phạm', trong 'Phạn ngữ' (tiếng Phạn) đọc 'phạn'. Phân biệt với 凡 (phàm — trần tục).",
       "schools": [
         "tu_vi"
       ],
@@ -53657,7 +53657,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Áo váy phần dưới (y thường).",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q2: 'trước hà thường' — áo xiêm rực rỡ."
+        "Toàn Thư Q2: 'trứ hà thường' — áo xiêm rực rỡ."
       ],
       "modernFalseFriendVi": "Thường ghép cùng 衣 (y) thành y thường.",
       "schools": [
@@ -53673,7 +53673,7 @@
       "radical": "广",
       "etymologySource": "Khang Hi Tự Điển (广部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Gian nhà bên cạnh; kho chứa đồ (thông 倉廩).",
+      "ancientCoreSenseVi": "Gian nhà bên cạnh; trong 'thương sương' thông 箱 (kho thóc, tương đương 倉廩).",
       "eraOrSchoolShifts": [
         "Toàn Thư Q2: 'phú thương sương' — kho thóc đầy ắp."
       ],
@@ -53741,7 +53741,7 @@
       "char": "朵",
       "simplifiedChar": "朵",
       "hanViet": "đóa",
-      "lucThu": "HINH_THANH",
+      "lucThu": "TUONG_HINH",
       "radical": "木",
       "etymologySource": "Khang Hi Tự Điển (木部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
@@ -53781,7 +53781,7 @@
       "radical": "虫",
       "etymologySource": "Khang Hi Tự Điển (虫部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
-      "ancientCoreSenseVi": "Côn trùng nhỏ (tò vò nuôi sâu minh linh).",
+      "ancientCoreSenseVi": "Sâu xanh nhỏ (thường ghép 螟蛉; điển cố Kinh Thi chỉ con nuôi qua hình ảnh tò vò 蜾蠃 nuôi sâu).",
       "eraOrSchoolShifts": [
         "Toàn Thư Q2: 'minh linh chi tử' — nghĩa bóng là con nuôi."
       ],
@@ -53813,7 +53813,7 @@
       "char": "疢",
       "simplifiedChar": "疢",
       "hanViet": "sấn",
-      "lucThu": "HINH_THANH",
+      "lucThu": "HOI_Y",
       "radical": "疒",
       "etymologySource": "Khang Hi Tự Điển (疒部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
@@ -53885,7 +53885,7 @@
       "char": "卸",
       "simplifiedChar": "卸",
       "hanViet": "tá",
-      "lucThu": "HINH_THANH",
+      "lucThu": "HOI_Y",
       "radical": "卩",
       "etymologySource": "Khang Hi Tự Điển (卩部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
@@ -54053,7 +54053,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Tên nước cổ, triều Tống, họ Tống.",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q3: 'Tống Giao biên dịch kiều độ nghĩ' — điển cố Tống Giao cứu kiến."
+        "Toàn Thư Q3: 'Tống Giao biên địch kiều độ nghĩ' — điển cố Tống Giao cứu kiến."
       ],
       "modernFalseFriendVi": "Giản thể và phồn thể đều là 宋.",
       "schools": [
@@ -54089,7 +54089,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Đan tết, bện lại; biên soạn sách.",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q3: 'biên dịch kiều' — bện cỏ lau làm cầu cứu đàn kiến."
+        "Toàn Thư Q3: 'biên địch kiều' — bện cỏ lau làm cầu cứu đàn kiến."
       ],
       "modernFalseFriendVi": "Phồn thể là 編; giản thể là 编.",
       "schools": [
@@ -54281,7 +54281,7 @@
       "char": "御",
       "simplifiedChar": "御",
       "hanViet": "ngự",
-      "lucThu": "HINH_THANH",
+      "lucThu": "HOI_Y",
       "radical": "彳",
       "etymologySource": "Khang Hi Tự Điển (彳部)",
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
@@ -54359,7 +54359,7 @@
       "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
       "ancientCoreSenseVi": "Rơi xuống, mất mạng (thông 隕).",
       "eraOrSchoolShifts": [
-        "Toàn Thư Q2: 'khuynh vẫn thân' — lời cổ tả tai biến nặng."
+        "Toàn Thư Q3: 'khuynh vẫn thân' — lời cổ tả tai biến nặng."
       ],
       "modernFalseFriendVi": "Phồn thể là 殞 (bộ 歹); giản thể là 殒 (khác 隕/陨 rơi từ cao bộ 阜).",
       "schools": [

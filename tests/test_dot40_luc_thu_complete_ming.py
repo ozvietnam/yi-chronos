@@ -59,3 +59,11 @@ def test_dot40_luc_thu_2891_complete_ming_corpora() -> None:
     assert lookup_character_etymology("監")["radical"] == "皿"
     assert lookup_character_etymology("敷")["radical"] == "攴"
     assert lookup_character_etymology("趙")["radical"] == "走"
+    # Audit R1 fixes locked
+    assert "biên địch kiều" in lookup_character_etymology("宋")["eraOrSchoolShifts"][0]
+    assert "biên địch kiều" in lookup_character_etymology("編")["eraOrSchoolShifts"][0]
+    assert "Q3" in lookup_character_etymology("殞")["eraOrSchoolShifts"][0]
+    assert lookup_character_etymology("朵")["lucThu"] == "TUONG_HINH"
+    assert lookup_character_etymology("疢")["lucThu"] == "HOI_Y"
+    assert lookup_character_etymology("卸")["lucThu"] == "HOI_Y"
+    assert lookup_character_etymology("御")["lucThu"] == "HOI_Y"
