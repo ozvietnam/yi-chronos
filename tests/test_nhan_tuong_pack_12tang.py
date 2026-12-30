@@ -21,12 +21,12 @@ def test_pack_nhan_tuong_12_tang_va_khong_trung_khoa():
     monos = data["monographs"]
     cards = data["rule_cards"]
     assert data["pack_id"] == "pack_nhan_tuong_hoc"
-    assert len(monos) == 12
-    assert len(cards) == 12
+    assert len(monos) == 17
+    assert len(cards) == 17
 
     my_slugs = {m["slug"] for m in monos}
     my_cards = {c["card_id"] for c in cards}
-    assert len(my_slugs) == 12 and len(my_cards) == 12
+    assert len(my_slugs) == 17 and len(my_cards) == 17
 
     for pack in load_diamond_packs():
         if pack["_source_file"] == PACK_PATH.name:

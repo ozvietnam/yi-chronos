@@ -217,6 +217,7 @@ BOOK_TITLES = {
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Cổ Điển — Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân",
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Hệ phái Hi Di)",
+    "nhan-tuong-ma-y-toan-bien-thai-thanh": "Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám & Thủy Kính Tập",
 }
 
 # Categories — for grouping in UI
@@ -274,10 +275,11 @@ BOOK_CATEGORIES = {
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Học",
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Học",
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Nhân Tướng Học",
+    "nhan-tuong-ma-y-toan-bien-thai-thanh": "Nhân Tướng Học",
 }
 
 _CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("Nhân Tướng Học", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu")),
+    ("Nhân Tướng Học", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu", "ma-y", "thuy-kinh", "thai-thanh")),
     ("Tử Vi Đẩu Số", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
     ("Tứ Trụ — Bát Tự", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi", "ha-lac")),
     ("Bốc Phệ", ("boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),

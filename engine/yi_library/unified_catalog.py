@@ -131,6 +131,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan_tuong",
     "nhan-tuong-tay-phuong-cheiro-galton": "nhan_tuong",
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "nhan_tuong",
+    "nhan-tuong-ma-y-toan-bien-thai-thanh": "nhan_tuong",
     # Tham khảo ngoài môn EN (3)
     "balliett-philosophy-of-numbers": REFERENCE_SUBJECT_ID,
     "campbell-your-days-are-numbered": REFERENCE_SUBJECT_ID,
@@ -138,7 +139,7 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
 }
 
 _SUBJECT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("nhan_tuong", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu")),
+    ("nhan_tuong", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu", "ma-y", "thuy-kinh", "thai-thanh")),
     ("tu_vi", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
     ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do")),
     ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),

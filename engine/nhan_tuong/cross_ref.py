@@ -10,9 +10,9 @@ from typing import Any
 from engine.nhan_tuong.schemas import T0ProfileRef
 from engine.yi_wiki.strata12 import route_progressive_reading
 
-# Chủ đích nạp đúng 13 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
+# Chủ đích nạp đúng 18 thẻ governed trực tiếp bởi cờ 4 kênh trong engine/nhan_tuong:
 # - diamond_tnow_nhan_tuong_hoc.json (1 thẻ: than_khi_on_dinh)
-# - pack_nhan_tuong_hoc.json (12 thẻ: Băng Giám 7 thiên, Tâm Tướng, Tuân Tử, Nhân Luân, Cheiro, Galton)
+# - pack_nhan_tuong_hoc.json (17 thẻ: Băng Giám 7 thiên, Tâm Tướng, Tuân Tử, Nhân Luân, Ma Y 3 thiên, Toàn Biên, Thái Thanh & Thủy Kính Tập, Cheiro, Galton)
 # (10 thẻ của pack_hien_truong_tnow.json dùng bộ cờ AST riêng trong engine/yi_wiki/chart_facts_tnow.py.)
 _PACK_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "pack_nhan_tuong_hoc.json"
 _DIAMOND_PATH = Path(__file__).resolve().parents[1] / "yi_wiki" / "packs" / "diamond_tnow_nhan_tuong_hoc.json"
@@ -168,6 +168,11 @@ _CLASSIC_FRIENDLY_META: dict[str, tuple[str, str]] = {
     "card-nt-nldt-tay-am-01": ("Nhân Luân Đại Thống Phú · Bàn tay", "Bàn tay phản ánh thói quen lao động và sự linh hoạt; năng lực thật vẫn luôn nằm ở việc làm cụ thể."),
     "card-nt-cheiro-chi-tay-01": ("Cheiro · Ngôn ngữ bàn tay", "Ba đường Tâm – Trí – Sinh đạo chỉ là khung biểu trưng văn hóa về tình cảm, suy nghĩ và sinh lực, không đo tuổi thọ."),
     "card-nt-galton-alw-01": ("Francis Galton (1892) · Phân loại vân tay", "Trên 5.000 mẫu ngón tay, ba họ vân Núi (6,5%), Móc (67,5%), Xoáy (26,0%) không dự báo tính cách hay giàu nghèo."),
+    "card-nt-mayi-thap-quan-01": ("Ma Y Thần Tướng · Tương Thuyết & Thập Quan", "Quan sát tổng thể khung cốt, Tam Đình cân đối và thần khí tươi tỉnh trước khi xét từng chi tiết nhỏ."),
+    "card-nt-mayi-tinh-than-01": ("Ma Y Thần Tướng · Tinh Thần & Uy Nghi", "Người giữ được sự tĩnh tại trong ăn ở, đi lại hàng ngày đáng tin hơn mọi nét mặt rời rạc."),
+    "card-nt-mayi-ngu-phap-01": ("Ma Y Thần Tướng · Ngũ Pháp & Thanh Âm", "Trọng tâm quan sát dồn vào ánh mắt (Thần) và giọng nói sáng rõ (Thanh âm), tránh soi vụn vặt."),
+    "card-nt-sxqb-tam-tien-01": ("Thần Tướng Toàn Biên · Tâm ở trước Hình", "Trần Đồ Nam khẳng định 'có tâm không tướng, tướng theo tâm sinh': tu dưỡng thói quen chuyển hóa thần thái."),
+    "card-nt-tqsj-hinh-tinh-01": ("Thái Thanh Thần Giám & Thủy Kính Tập", "Mượn quan sát hình dáng làm gương hiểu tính khí và nội tâm, không dùng để phán định mệnh cố định."),
 }
 
 
