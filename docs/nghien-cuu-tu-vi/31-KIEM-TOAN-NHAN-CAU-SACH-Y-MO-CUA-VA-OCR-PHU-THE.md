@@ -6,36 +6,36 @@ Nghiên cứu **Đợt 58** của **Viện Tử Vi Thực Chứng & Tự Điển
 
 ## 1. Tổng quan đối chiếu dấu vân (`van`) với `wiki.sqlite3` (chỉ-đọc)
 
-| Tệp dữ liệu | Số mục | Tìm thấy trong kho | Thiếu ID | Lệch dấu vân (`van`) | Phân bố `founder_verified` |
-| --- | ---: | ---: | ---: | ---: | --- |
-| `data/tu_vi/y_mo_cua.json` *(nền `main`)* | `411` | **`411 / 411`** | `0` | **`0`** | `fv=1: 411` (`100%`) |
-| `data/tu_vi/nhan_cau_sach.json` | `3.047` | **`3.047 / 3.047`** | `0` | **`9`** | `fv=1: 2.379` (`78,08%`) · `fv=0: 617` (`20,25%`) · **`fv=-1: 51` (`1,67%`)** |
+| Tệp dữ liệu | Số mục | Tìm thấy trong kho | Thiếu ID | Lệch thô (`raw`) | Lệch chạy thật *(sau `sua_chu_in_sai`)* | Phân bố `founder_verified` |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `data/tu_vi/y_mo_cua.json` *(nền `main`)* | `411` | **`411 / 411`** | `0` | **`0`** | **`0`** | `fv=1: 411` (`100%`) |
+| `data/tu_vi/nhan_cau_sach.json` | `3.047` | **`3.047 / 3.047`** | `0` | `9` | **`0`** | `fv=1: 2.379` (`78,08%`) · `fv=0: 617` (`20,25%`) · **`fv=-1: 51` (`1,67%`)** |
 
 - **`nhan_cau_sach.json` phân bố nhãn `ve`:** `nguoi: 2.758`, `nghe: 163`, `phu: 126`.
-- **`51` mục `founder_verified = -1`** (đã đánh dấu loại) nằm trọn **`51 / 51`** trong cuốn `tu-vi-dau-so-toan-thu-zh` (cần kiểm xem bộ lọc đọc cung có chặn theo `founder_verified = 1` trước khi gọi `nhan()` hay không).
+- **`51` mục `founder_verified = -1`** (đã đánh dấu loại) nằm trọn **`51 / 51`** trong cuốn `tu-vi-dau-so-toan-thu-zh` (bộ lọc đọc cung cần tiếp tục chặn theo `founder_verified = 1` trước khi gọi `nhan()`).
 - **`617` mục `founder_verified = 0`** tập trung chủ yếu ở `trung-chau-tu-vi-dau-so-2` (`365`), `tuvi-bon-ba-tiktok` (`116`), và `tu-vi-dau-so-toan-thu-zh` (`86`).
 
 ---
 
-## 2. Phát hiện thật: `9 / 9` dòng lệch dấu vân đều chứa `"nhân cung"` (`Nhàn cung`!)
+## 2. Xác minh `9` dòng lệch thô trong `nhan_cau_sach.json`: **`9 / 9` khớp hoàn toàn khi chạy thật**
 
-Toàn bộ **`9`** dòng lệch `van` trong `nhan_cau_sach.json` thuộc duy nhất cuốn `tu-vi-dau-so-toan-thu-vu-tai-luc` (`p63–p64, p74–p75`), đều có `founder_verified = 1`, và **`9 / 9`** đều chứa chuỗi **`"nhân cung"`** (không phân biệt hoa/thường). Ngay trên `p0063.md` của bản phục dựng, dòng trên viết *"Nhàn Cung hoặc Lạc Nhàn"* nhưng đoạn ngay dưới gõ thành *"nhân cung"*.
+Toàn bộ **`9`** dòng lệch `van` so với văn bản thô trong `wiki.sqlite3` (`3941–3946, 4055, 4062, 4064`) đều thuộc cuốn `tu-vi-dau-so-toan-thu-vu-tai-luc` (`p63–p64, p74–p75`), đều có `founder_verified = 1`, và **`9 / 9`** đều chứa `"nhân cung"` (bản chữ Hán in `闲宫`, tức *nhàn cung*).
 
-Vì `engine/tinh_hoa/loi_de.py:175–178` trả về `"nguoi"` bất cứ khi nào `m["van"] != van_tay(cau)`, sự lệch dấu vân này làm **`7 / 9` câu bị rơi nhãn về mặc định `"nguoi"`** (`6` câu `"nghe"` + `1` bài phú cổ `"phu"` `atom_id=4055`):
+Khi đi qua đường chạy thật (`engine/tu_vi/cross_school.py:127` gọi `sua_chu_in_sai()` trước khi `engine/tinh_hoa/doc_cung.py:106` gọi `nhan()`), **`9 / 9` dòng đều khớp chính xác từng mã SHA-1 (`runtime_van_mismatch_count = 0`)**:
 
-| `atom_id` | Trang | `ve` lưu trong tệp | `stored_van` | `live_van` | Bị rơi về `"nguoi"`? |
-| ---: | ---: | --- | --- | --- | --- |
-| `3941` | `63` | `nghe` | `a07c5ed274` | `6a0f1dbf2a` | **Có** |
-| `3942` | `63` | `nghe` | `028a2b5631` | `63ddcc377f` | **Có** |
-| `3943` | `64` | `nghe` | `42f417066b` | `f1abd1962c` | **Có** |
-| `3944` | `64` | `nghe` | `83ab7df4d3` | `211ebd7f58` | **Có** |
-| `3945` | `64` | `nghe` | `a5abd3ec30` | `12ed9f0b6e` | **Có** |
-| `3946` | `64` | `nghe` | `8cb2cef597` | `3b1c989a7e` | **Có** |
-| `4055` | `74` | `phu` | `98b85f2ed6` | `f160cdf13c` | **Có** |
-| `4062` | `75` | `nguoi` | `8b053c069e` | `7ff585ae90` | Không |
-| `4064` | `75` | `nguoi` | `c34a558202` | `8e55699ba2` | Không |
+| `atom_id` | Trang | `ve` | `stored_van` | `raw_live_van` | `post_sua_chu_in_sai_van` | Khớp chạy thật? |
+| ---: | ---: | --- | --- | --- | --- | --- |
+| `3941` | `63` | `nghe` | `a07c5ed274` | `6a0f1dbf2a` | `a07c5ed274` | **Khớp** |
+| `3942` | `63` | `nghe` | `028a2b5631` | `63ddcc377f` | `028a2b5631` | **Khớp** |
+| `3943` | `64` | `nghe` | `42f417066b` | `f1abd1962c` | `42f417066b` | **Khớp** |
+| `3944` | `64` | `nghe` | `83ab7df4d3` | `211ebd7f58` | `83ab7df4d3` | **Khớp** |
+| `3945` | `64` | `nghe` | `a5abd3ec30` | `12ed9f0b6e` | `a5abd3ec30` | **Khớp** |
+| `3946` | `64` | `nghe` | `8cb2cef597` | `3b1c989a7e` | `8cb2cef597` | **Khớp** |
+| `4055` | `74` | `phu` | `98b85f2ed6` | `f160cdf13c` | `98b85f2ed6` | **Khớp** |
+| `4062` | `75` | `nguoi` | `8b053c069e` | `7ff585ae90` | `8b053c069e` | **Khớp** |
+| `4064` | `75` | `nguoi` | `c34a558202` | `8e55699ba2` | `c34a558202` | **Khớp** |
 
-*(Ghi chú trung thực: phép thay trực tiếp `"nhân cung" → "nhàn cung"` trên văn bản hiện tại chưa khôi phục đúng `stored_van` cũ — tức bản gốc trước đây còn có khác biệt khác ngoài riêng chữ `"nhân"`, nên đợt kiểm toán này ghi đúng cả hai mã `stored_van` và `live_van` mà không suy đoán nguyên nhân.)*
+**Kết luận bác bỏ báo động giả:** `nhan_cau_sach.json` **không bị lệch nhãn khi chạy thật** (`3.047 / 3.047 = 100,00%` khớp qua `sua_chu_in_sai()`), chỉ khác hợp đồng so với `y_mo_cua.json` *(tệp `y_mo_cua.json` băm văn bản thô trước `sua_chu_in_sai()`, còn `nhan_cau_sach.json` băm văn bản sau `sua_chu_in_sai()`)*. **Không được** ghi đè `9` mã `van` trong `nhan_cau_sach.json` bằng băm thô, vì làm vậy sẽ gây hỏng ngược đường chạy thật!
 
 ---
 
@@ -50,5 +50,5 @@ Vì `engine/tinh_hoa/loi_de.py:175–178` trả về `"nguoi"` bất cứ khi n�
 
 ## 4. Khuyến nghị tiếp theo
 
-1. Đồng bộ lại `van` cho `9` mục (`3941–3946, 4055, 4062, 4064`) trong `data/tu_vi/nhan_cau_sach.json` sau khi rà nguyên văn từng dòng trên `wiki.sqlite3`, để `7` mục (`6` `"nghe"`, `1` `"phu"`) không bị rơi nhãn về `"nguoi"`.
-2. Đợt tiếp theo có thể giữ nguyên tệp nguồn phục dựng `p0381.md` (chỉ đọc) hoặc ghi chú lỗi OCR (`"cung Phụ Thê"`, `"Thiên H"`, `"Linh Tình"`, `"Liên Tình"`) ở tầng hiển thị nếu đoạn này từng được đưa vào bài luận.
+1. Ghi chú rõ hai hợp đồng dấu vân khác nhau (`y_mo_cua.json` = thô; `nhan_cau_sach.json` = sau `sua_chu_in_sai()`) trong kiểm tra đồng bộ tương lai để không sửa nhầm.
+2. Tiếp tục kiểm toán lược đồ `nhap_cot_tien_kinh_tong_doan.json` (tách hai trục `polarity` / `auspiciousness` dạng trường bổ sung không phá vỡ tương thích ngược).

@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.tinh_hoa.loi_de import van_tay
+from engine.tu_vi.cross_school import sua_chu_in_sai
 
 OUT_JSON = ROOT / "docs" / "nghien-cuu-tu-vi" / "so-lieu-dot-58-van-hash-ocr.json"
 
@@ -60,6 +61,12 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
             fv_zero_books[book] += 1
         live_van = van_tay(sq)
         if live_van != rec.get("van"):
+            fixed_sq = sua_chu_in_sai({
+                "atom_id": int(k),
+                "book_corpus_id": book,
+                "source_quote": sq,
+            })["source_quote"]
+            fixed_van = van_tay(fixed_sq)
             drifts.append({
                 "atom_id": int(k),
                 "book": book,
@@ -67,9 +74,10 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
                 "founder_verified": fv,
                 "ve": rec.get("ve"),
                 "stored_van": rec.get("van"),
-                "live_van": live_van,
+                "raw_live_van": live_van,
+                "post_sua_chu_in_sai_van": fixed_van,
+                "matches_after_sua_chu_in_sai": (fixed_van == rec.get("van")),
                 "has_nhan_cung": ("nhân cung" in sq.lower()),
-                "affected_fallback_to_nguoi": rec.get("ve") not in (None, "nguoi"),
             })
 
     return {
@@ -81,7 +89,8 @@ def _audit_van_table(conn: sqlite3.Connection, rel_path: str) -> dict:
         "founder_verified_counts": dict(sorted(fv_counts.items())),
         "fv_neg1_by_book": dict(fv_neg1_books.most_common()),
         "fv_zero_by_book": dict(fv_zero_books.most_common()),
-        "van_mismatch_count": len(drifts),
+        "raw_van_mismatch_count": len(drifts),
+        "runtime_van_mismatch_count": sum(1 for d in drifts if not d["matches_after_sua_chu_in_sai"]),
         "van_mismatches": drifts,
     }
 
@@ -131,7 +140,7 @@ def main() -> int:
     }
     OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for rel, info in van_tables.items():
-        print(f"{rel}: {info['found_in_wiki']}/{info['total_rows']} | mismatch={info['van_mismatch_count']} | fv={info['founder_verified_counts']}")
+        print(f"{rel}: {info['found_in_wiki']}/{info['total_rows']} | raw_mismatch={info['raw_van_mismatch_count']} | runtime_mismatch={info['runtime_van_mismatch_count']} | fv={info['founder_verified_counts']}")
     ocr = report["ocr_cung_phu_the"]
     print(f"OCR cung Phụ Thê: {ocr['total_line_hits']} hits across {ocr['files']}")
     print(f"Wrote {OUT_JSON.relative_to(ROOT)}")

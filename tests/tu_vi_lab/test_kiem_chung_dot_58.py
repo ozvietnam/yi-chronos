@@ -17,7 +17,8 @@ def test_dot58_van_tables_snapshot() -> None:
     assert ymc["total_rows"] == 411
     assert ymc["found_in_wiki"] == 411
     assert ymc["missing_ids"] == []
-    assert ymc["van_mismatch_count"] == 0
+    assert ymc["raw_van_mismatch_count"] == 0
+    assert ymc["runtime_van_mismatch_count"] == 0
     assert ymc["founder_verified_counts"] == {"1": 411}
 
     ncs = vt["data/tu_vi/nhan_cau_sach.json"]
@@ -27,9 +28,9 @@ def test_dot58_van_tables_snapshot() -> None:
     assert ncs["ve_counts"] == {"nguoi": 2758, "nghe": 163, "phu": 126}
     assert ncs["founder_verified_counts"] == {"-1": 51, "0": 617, "1": 2379}
     assert ncs["fv_neg1_by_book"] == {"tu-vi-dau-so-toan-thu-zh": 51}
-    assert ncs["van_mismatch_count"] == 9
-    assert all(m["has_nhan_cung"] for m in ncs["van_mismatches"])
-    assert sum(1 for m in ncs["van_mismatches"] if m["affected_fallback_to_nguoi"]) == 7
+    assert ncs["raw_van_mismatch_count"] == 9
+    assert ncs["runtime_van_mismatch_count"] == 0
+    assert all(m["has_nhan_cung"] and m["matches_after_sua_chu_in_sai"] for m in ncs["van_mismatches"])
     assert {m["atom_id"] for m in ncs["van_mismatches"]} == {
         3941, 3942, 3943, 3944, 3945, 3946, 4055, 4062, 4064,
     }
@@ -51,6 +52,7 @@ def test_dot58_monograph_tokens() -> None:
     md = MD_PATH.read_text(encoding="utf-8")
     for tok in (
         "3.047", "411", "2.379", "78,08%", "617", "20,25%", "51", "1,67%",
-        "nhân cung", "4055", "3941", "3946", "p0381.md", "10130", "10134",
+        "nhân cung", "sua_chu_in_sai", "runtime_van_mismatch_count = 0",
+        "4055", "3941", "3946", "p0381.md", "10130", "10134",
     ):
         assert tok in md, f"Missing token {tok!r}"

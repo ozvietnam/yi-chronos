@@ -28,7 +28,8 @@
         "tu-vi-nghiem-ly-toan-thu-thien-luong": 15,
         "tu-vi-huy-tuan-tiktok": 1
       },
-      "van_mismatch_count": 9,
+      "raw_van_mismatch_count": 9,
+      "runtime_van_mismatch_count": 0,
       "van_mismatches": [
         {
           "atom_id": 3941,
@@ -37,9 +38,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "a07c5ed274",
-          "live_van": "6a0f1dbf2a",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "6a0f1dbf2a",
+          "post_sua_chu_in_sai_van": "a07c5ed274",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 3942,
@@ -48,9 +50,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "028a2b5631",
-          "live_van": "63ddcc377f",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "63ddcc377f",
+          "post_sua_chu_in_sai_van": "028a2b5631",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 3943,
@@ -59,9 +62,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "42f417066b",
-          "live_van": "f1abd1962c",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "f1abd1962c",
+          "post_sua_chu_in_sai_van": "42f417066b",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 3944,
@@ -70,9 +74,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "83ab7df4d3",
-          "live_van": "211ebd7f58",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "211ebd7f58",
+          "post_sua_chu_in_sai_van": "83ab7df4d3",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 3945,
@@ -81,9 +86,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "a5abd3ec30",
-          "live_van": "12ed9f0b6e",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "12ed9f0b6e",
+          "post_sua_chu_in_sai_van": "a5abd3ec30",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 3946,
@@ -92,9 +98,10 @@
           "founder_verified": 1,
           "ve": "nghe",
           "stored_van": "8cb2cef597",
-          "live_van": "3b1c989a7e",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "3b1c989a7e",
+          "post_sua_chu_in_sai_van": "8cb2cef597",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 4055,
@@ -103,9 +110,10 @@
           "founder_verified": 1,
           "ve": "phu",
           "stored_van": "98b85f2ed6",
-          "live_van": "f160cdf13c",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": true
+          "raw_live_van": "f160cdf13c",
+          "post_sua_chu_in_sai_van": "98b85f2ed6",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 4062,
@@ -114,9 +122,10 @@
           "founder_verified": 1,
           "ve": "nguoi",
           "stored_van": "8b053c069e",
-          "live_van": "7ff585ae90",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": false
+          "raw_live_van": "7ff585ae90",
+          "post_sua_chu_in_sai_van": "8b053c069e",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         },
         {
           "atom_id": 4064,
@@ -125,9 +134,10 @@
           "founder_verified": 1,
           "ve": "nguoi",
           "stored_van": "c34a558202",
-          "live_van": "8e55699ba2",
-          "has_nhan_cung": true,
-          "affected_fallback_to_nguoi": false
+          "raw_live_van": "8e55699ba2",
+          "post_sua_chu_in_sai_van": "c34a558202",
+          "matches_after_sua_chu_in_sai": true,
+          "has_nhan_cung": true
         }
       ]
     },
@@ -142,7 +152,8 @@
       },
       "fv_neg1_by_book": {},
       "fv_zero_by_book": {},
-      "van_mismatch_count": 0,
+      "raw_van_mismatch_count": 0,
+      "runtime_van_mismatch_count": 0,
       "van_mismatches": []
     }
   },
