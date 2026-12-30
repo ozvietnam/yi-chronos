@@ -524,10 +524,10 @@ class HopHonInput(_HaiNguoi):
 
 @router.post("/hop-hon", dependencies=[Depends(cast_throttle)])
 async def hop_hon(inp: HopHonInput) -> dict:
-    """Hợp Hôn Tam Hệ — chấm độ tương ứng 2 lá số (Tử Vi + Bát Tự + Kinh Dịch).
+    """Hợp Hôn Tam Hệ — đối chiếu độ tương ứng 2 lá số (Tử Vi + Bát Tự + Kinh Dịch).
 
-    User nhập lá số mình + 1 lá số khác → kết quả + gia quy + hướng dẫn đọc.
-    Paradigm: đọc đồng dạng, KHÔNG predict.
+    Người dùng nhập 2 lá số để xem kết quả, nguyên tắc và hướng dẫn đọc.
+    Đọc đồng dạng tham khảo, không phán định số phận.
     """
     from engine.bat_tu.tu_tru import extract_tu_tru
     from engine.ha_lac.cast import cast_ha_lac
@@ -833,7 +833,7 @@ async def so_sanh_duyen(inp: SoSanhInput,
 
 @router.get("/danh-muc-sach")
 def danh_muc_sach(request: Request) -> dict:
-    """Cuốn này dùng tới đâu: đã đọc, đã tách ý, đã vào bài luận. Đếm thẳng từ kho (ADR-0029). Chỉ chủ hệ thống xem."""
+    """Thống kê mức độ khai thác từng đầu sách: đã đọc, đã tách ý, đã đưa vào bài luận. Chỉ tài khoản quản trị xem."""
     from api.auth import require_owner
     require_owner(request)
     from engine.tu_vi.danh_muc import danh_muc
