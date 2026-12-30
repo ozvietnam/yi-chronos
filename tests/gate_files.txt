@@ -154,8 +154,10 @@ tests/test_nap_am_60_parity.py
 tests/test_narrate_fallback.py
 tests/test_natal_universe.py
 tests/test_nhan_tuong_api.py
+tests/test_nhan_tuong_dot6_7_8.py
 tests/test_nhan_tuong_engine.py
 tests/test_nhan_tuong_pack_12tang.py
+tests/test_nhan_tuong_tiet_khi_khi_sac.py
 tests/test_peer_critique_0050_bat_tu.py
 tests/test_per_cung.py
 tests/test_personal_quai.py
