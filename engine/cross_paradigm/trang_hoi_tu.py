@@ -618,7 +618,6 @@ def build_trang_hoi_tu(
         return {
             "year": as_of_dt.year,
             "nam_que_vi": nq.get("viet"),
-            "nam_que_han": nq.get("han"),
             "nam_trong_the": nq.get("nam_trong_the"),
             "summary_vi": f"Quẻ năm {as_of_dt.year}: {nq.get('viet') or '?'}, năm thứ {nq.get('nam_trong_the') or '?'} trong thế.",
         }
@@ -711,19 +710,22 @@ def build_trang_hoi_tu(
         from engine.phong_thuy.bat_trach import BITS_TO_QUAI, QUAI_BITS, du_nien_star
 
         cp = _cung_phi(chuan_birth, gender_norm)
-        menh_quai = str(cp.get("cung") or cp.get("quai") or "")
+        menh_quai = str(cp.get("quai") or "")
+        menh_group = str(cp.get("menh_group") or "")
         cat_dirs: list[str] = []
         if menh_quai in QUAI_BITS:
             for d_quai in BITS_TO_QUAI.values():
                 dn = du_nien_star(menh_quai, d_quai)
                 if dn.get("ten") in ("Sinh Khí", "Thiên Y"):
                     cat_dirs.append(f"{dn['ten']} {dn['phuong_vi']}")
+        # Lưu ý: các thẻ `phong_thuy` trong `pack_hien_truong_tnow.json` hiện đều dùng
+        # `when_ast: HAS_KEY school_active`, nên `pt_facts` chỉ xoay vòng tất định các nguyên lý
+        # Hình Thế chung theo `cung_phi`/`east_west_group` (chưa gắn khớp ngữ nghĩa Bát Trạch).
         pt_facts: dict[str, Any] = {}
         if menh_quai:
             pt_facts["cung_phi"] = menh_quai
-            pt_facts["east_west_group"] = "dong_tu" if menh_quai in ("Khảm", "Ly", "Chấn", "Tốn") else "tay_tu"
-        if bt_sum and bt_sum.get("dm_element"):
-            pt_facts["dm_element"] = bt_sum["dm_element"]
+        if menh_group:
+            pt_facts["east_west_group"] = menh_group
         citations_by_school["phong_thuy"] = _pull_citations("phong_thuy", pt_facts, limit=1)
         top_dates = ", ".join(w["date"] for w in auspicious_windows if w.get("date"))
         return {
@@ -731,7 +733,7 @@ def build_trang_hoi_tu(
             "hoang_dao_rate": tn.get("hoang_dao_rate"),
             "duong_trach": dt_info,
             "cung_phi": menh_quai or None,
-            "cat_directions": cat_dirs,
+            "primary_cat_directions": cat_dirs,
             "summary_vi": (
                 (f"Cung {menh_quai} ({', '.join(cat_dirs)}). " if menh_quai and cat_dirs else "")
                 + f"3 ngày thuận gần nhất: {top_dates or 'chưa đủ dữ liệu'}."

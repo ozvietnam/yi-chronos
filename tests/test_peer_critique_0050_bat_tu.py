@@ -1,11 +1,25 @@
-"""Regression tests for Peer Critique 0050 fixes on Trang Hội Tụ, Đông Y & Bát Tự pack."""
+"""Regression tests for Peer Critique 0050 fixes on Trang Hội Tụ, Đông Y & Bát Tự pack.
+
+Note on `thoi_diem_phuong_vi`: `pack_hien_truong_tnow.json` cards currently carry
+`when_ast: HAS_KEY school_active`, so `pt_facts` (`cung_phi`, `east_west_group`) only
+deterministically rotates general Hình Thế citations while `summary_vi` surfaces
+real `cung_phi` + `Sinh Khí`/`Thiên Y` directions.
+"""
 from __future__ import annotations
 
+import json
 import re
 from itertools import combinations
+from pathlib import Path
 
 from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
+from engine.dong_y.ngu_van_luc_khi import (
+    LUC_DAM,
+    compute_ngu_van_luc_khi,
+    render_ngu_van_luc_khi_markdown,
+)
 
+_ROOT = Path(__file__).resolve().parents[1]
 _ZERO_PII_PROFILES = (
     ("1990-05-15T10:00:00", "nam", 105.85, "bac"),
     ("2000-02-04T23:30:00", "nu", 106.63, "nam"),
@@ -13,8 +27,8 @@ _ZERO_PII_PROFILES = (
 )
 
 _FORBIDDEN_RE = re.compile(
-    r"TN\d+[a-z]?|ADR-\d+|phe mình|Day Master|NẶNG HƠN|đau khớp nặng nề"
-    r"|\([\u4e00-\u9fff]+\)|tn_quy_nhan|cm_xung"
+    r"TN\d+[a-z]?|ADR-\d+|(?i:phe mình)|(?i:Day Master)|NẶNG HƠN|đau khớp nặng nề"
+    r"|Giúp Anh|(?i:Iron Rule)|\b(?i:predict)\b|\([\u4e00-\u9fff]+\)|tn_quy_nhan|cm_xung"
 )
 
 
@@ -24,7 +38,28 @@ def _jaccard_tokens(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb) if (ta | tb) else 0.0
 
 
-def test_peer_critique_0050_no_internal_leaks_or_alarmist_text() -> None:
+def test_pack_bat_tu_all_rule_cards_have_zero_internal_leaks() -> None:
+    pack = json.loads((_ROOT / "engine/yi_wiki/packs/pack_bat_tu.json").read_text(encoding="utf-8"))
+    cards = pack["rule_cards"]
+    assert len(cards) >= 23
+    for i, card in enumerate(cards):
+        for field in ("primary_statement_vi", "reversed_statement_vi", "why_root_vi"):
+            txt = str(card.get(field) or "")
+            m = _FORBIDDEN_RE.search(txt)
+            assert m is None, (i, card.get("card_id"), field, m.group(0))
+
+
+def test_dong_y_markdown_and_moc_branches_calm_vietnamese() -> None:
+    joined_thap = " ".join(LUC_DAM["thấp"]["trieu_chung"])
+    assert _FORBIDDEN_RE.search(joined_thap) is None, joined_thap
+
+    res = compute_ngu_van_luc_khi("Đinh", "Mão", 1987, day_master_element="mộc")
+    assert _FORBIDDEN_RE.search(str(res.cross_dm_element or "")) is None, res.cross_dm_element
+    md = render_ngu_van_luc_khi_markdown(res)
+    assert _FORBIDDEN_RE.search(md) is None, md
+
+
+def test_peer_critique_0050_no_leaks_and_cung_phi_plus_jaccard() -> None:
     results = [
         build_trang_hoi_tu(
             birth_datetime_local=dt,
@@ -37,6 +72,10 @@ def test_peer_critique_0050_no_internal_leaks_or_alarmist_text() -> None:
     ]
     for idx, res in enumerate(results):
         assert res["paradigm_ok"], (idx, res["paradigm_flags"])
+        pt = res["school_details"]["phong_thuy"]
+        assert pt["cung_phi"]
+        assert len(pt["primary_cat_directions"]) == 2
+        assert "nam_que_han" not in res["school_details"]["hoang_cuc"]
         for dom_key, dom in res["domains"].items():
             m = _FORBIDDEN_RE.search(dom["summary_vi"])
             assert m is None, (idx, dom_key, "summary_vi", m.group(0), dom["summary_vi"])
@@ -44,18 +83,6 @@ def test_peer_critique_0050_no_internal_leaks_or_alarmist_text() -> None:
                 m_c = _FORBIDDEN_RE.search(cit["statement_vi"])
                 assert m_c is None, (idx, dom_key, cit["card_id"], m_c.group(0), cit["statement_vi"])
 
-
-def test_peer_critique_0050_domain_jaccards_below_barnum_threshold() -> None:
-    results = [
-        build_trang_hoi_tu(
-            birth_datetime_local=dt,
-            gender=gender,
-            birth_longitude=lon,
-            birth_mien=mien,
-            as_of_datetime_local="2026-12-30T10:00:00",
-        )
-        for dt, gender, lon, mien in _ZERO_PII_PROFILES
-    ]
     pt_card_ids = [
         r["domains"]["thoi_diem_phuong_vi"]["citations"][0]["card_id"]
         for r in results

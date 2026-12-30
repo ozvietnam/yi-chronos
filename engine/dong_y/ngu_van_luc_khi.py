@@ -116,7 +116,7 @@ LUC_DAM: dict[str, dict] = {
         "tang_dich_chu_yeu": "Tỳ + Vị",
         "mua": "Cuối hạ (giao mùa)",
         "trieu_chung": [
-            "Đau khớp nặng nề, nhức mỏi cố định",
+            "Cảm giác mỏi khớp, nặng mình khi thời tiết ẩm kéo dài",
             "Tiêu hóa kém, tiêu chảy",
             "Người nặng nề, lười vận động",
             "Da nhờn, viêm da tiết bã",
@@ -311,7 +311,7 @@ def render_ngu_van_luc_khi_markdown(result: NguVanLucKhiResult) -> str:
         f"\n{result.paradigm_y_nghia}\n",
     ]
     if result.cross_dm_element:
-        lines.append(f"### 🎯 Cross với Day Master\n{result.cross_dm_element}\n")
+        lines.append(f"### 🎯 Đối chiếu với hành bản mệnh\n{result.cross_dm_element}\n")
 
     lines.append("### ⚠️ Lục Dâm cảnh báo")
     for cb in result.luc_dam_canh_bao:
@@ -325,7 +325,8 @@ def render_ngu_van_luc_khi_markdown(result: NguVanLucKhiResult) -> str:
         lines.append(f"- Thực phẩm chống: {' · '.join(info['thuc_an_chong'])}")
 
     lines.append(
-        "\n🪷 _Iron Rule #4+6: Vận khí năm là CẤU TRÚC KHÍ TRỜI tổng quát. "
-        "KHÔNG predict ngày bệnh cụ thể. Giúp Anh chủ động phòng theo MÙA._"
+        "\n🪷 _Vận khí năm chỉ mô tả xu hướng thời tiết tổng quát, "
+        "KHÔNG thay thế chẩn đoán y khoa hay dự đoán ngày bệnh cụ thể. "
+        "Giúp người đọc chủ động giữ gìn sức khỏe theo mùa._"
     )
     return "\n".join(lines)
