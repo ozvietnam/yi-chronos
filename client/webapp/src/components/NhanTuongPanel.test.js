@@ -778,10 +778,38 @@ describe("NhanTuongPanel", () => {
     await flush();
     await flush();
 
-    // Nút tải lịch 7 ngày (.ics)
+    // Nút tải lịch 7 ngày (.ics) — bấm thử với mock URL.createObjectURL / revokeObjectURL
     const icsBtn = host.querySelector(".nt-download-ics-btn");
     expect(icsBtn).not.toBeNull();
     expect(icsBtn.textContent).toContain(".ics");
+    const prevCreate = URL.createObjectURL;
+    const prevRevoke = URL.revokeObjectURL;
+    const prevClick = HTMLAnchorElement.prototype.click;
+    const createSpy = vi.fn(() => "blob:yi-nt-test-url");
+    const revokeSpy = vi.fn();
+    let clickedDownload = "";
+    URL.createObjectURL = createSpy;
+    URL.revokeObjectURL = revokeSpy;
+    HTMLAnchorElement.prototype.click = function mockClick() {
+      clickedDownload = this.download || "";
+    };
+    vi.useFakeTimers();
+    try {
+      icsBtn.click();
+      await nextTick();
+      expect(createSpy).toHaveBeenCalledTimes(1);
+      expect(createSpy.mock.calls[0][0]).toBeInstanceOf(Blob);
+      expect(createSpy.mock.calls[0][0].type).toBe("text/calendar;charset=utf-8");
+      expect(clickedDownload).toBe("yi-nhan-tuong-7-ngay.ics");
+      expect(host.textContent).toContain("Đã tải lịch tự rèn 7 ngày (.ics)");
+      vi.advanceTimersByTime(1000);
+      expect(revokeSpy).toHaveBeenCalledWith("blob:yi-nt-test-url");
+    } finally {
+      vi.useRealTimers();
+      URL.createObjectURL = prevCreate;
+      URL.revokeObjectURL = prevRevoke;
+      HTMLAnchorElement.prototype.click = prevClick;
+    }
 
     // 4 chu kỳ động Băng Giám ch.7 nằm gọn trong ngăn tiết khí
     const tkDrawer = host.querySelector(".nt-tiet-khi-drawer");
