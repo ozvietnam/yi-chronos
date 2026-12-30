@@ -298,4 +298,22 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
       vi.doUnmock("../stores/userDataStore.js");
     }
   });
+
+  it("hiện liên kết tải PDF phạm vi công cộng Balliett mà không gắn sách khóa bản quyền", async () => {
+    await dung();
+    const links = [...host.querySelectorAll(".ts-pdf-quicklinks a")].map((a) => ({
+      href: a.getAttribute("href"),
+      target: a.getAttribute("target"),
+      rel: a.getAttribute("rel"),
+    }));
+    expect(links).toEqual([
+      {
+        href: "/api/library/restored-books/balliett-philosophy-of-numbers/export-pdf",
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
+    ]);
+    expect(host.innerHTML).not.toContain("cheiro-book-of-numbers/export-pdf");
+    expect(host.innerHTML).not.toContain("campbell-your-days-are-numbered/export-pdf");
+  });
 });

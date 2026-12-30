@@ -910,6 +910,19 @@ const ARC = {
         <p v-if="compatResult.personal_year?.read" class="ts-meta">{{ compatResult.personal_year.read }}</p>
       </div>
     </details>
+
+    <div class="ts-pdf-box" aria-label="Ấn phẩm PDF tư liệu công cộng">
+      <p class="ts-pdf-note">
+        Tư liệu gốc phạm vi công cộng (bản phục chế trọn 36 chương, có thể tải trực tiếp dạng PDF):
+      </p>
+      <div class="ts-pdf-quicklinks">
+        <a
+          href="/api/library/restored-books/balliett-philosophy-of-numbers/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Philosophy of Numbers — Balliett (EN)</a>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -1750,6 +1763,37 @@ const ARC = {
 .ts-compat-score span {
   font-size: 0.9rem;
   color: var(--read-text-dim);
+}
+.ts-pdf-box {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+}
+.ts-pdf-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--read-text-dim);
+}
+.ts-pdf-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ts-pdf-quicklinks a {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ts-pdf-quicklinks a:hover {
+  background: var(--read-surface);
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
