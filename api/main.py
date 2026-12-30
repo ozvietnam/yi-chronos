@@ -5874,8 +5874,8 @@ def yi_wiki_kinhdich_daily(date: str | None = None) -> dict:
     return {
         "status": "ok",
         "deprecation_warning": (
-            "Endpoint này paradigm SAI (Iron Rule #4 — KHÔNG predict cát/hung tĩnh). "
-            "Dùng /api/yi-wiki/luu-van/* thay thế."
+            "Tuyến này chỉ trả quẻ tham chiếu tĩnh theo ngày, không còn khuyến nghị dùng cho luận giải động. "
+            "Vui lòng dùng /api/yi-wiki/luu-van/* thay thế."
         ),
         **data,
     }

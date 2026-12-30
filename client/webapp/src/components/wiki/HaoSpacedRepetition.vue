@@ -149,7 +149,7 @@ onMounted(() => {
 <template>
   <div class="hsr">
     <header class="hsr-head">
-      <h3>🎴 Học 343 Hào — Spaced Repetition</h3>
+      <h3>🎴 Học 343 Hào — Ôn Tập Lặp Lại</h3>
       <div class="hsr-stats">
         <span><b>{{ stats.learned }}</b>/{{ stats.total }} đã học</span>
         <span class="due"><b>{{ stats.due }}</b> đến hạn ôn</span>
@@ -158,7 +158,7 @@ onMounted(() => {
       </div>
     </header>
 
-    <div v-if="loading" class="hsr-status">Đang tải cards...</div>
+    <div v-if="loading" class="hsr-status">Đang tải thẻ...</div>
     <div v-if="error" class="hsr-error">{{ error }}</div>
 
     <div v-if="!loading && !error">
