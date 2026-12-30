@@ -220,6 +220,160 @@ def _dec(s, default=None):
         return default
 
 
+_STRICT_DEV_TRIGGERS = (
+    "iron rule",
+    "cross-link",
+    "commit message",
+    "founder_",
+    "engine/",
+    "yi-chronos",
+    "chủ đề catalog",
+    "project lexicon",
+    "paradigm",
+)
+_PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
+_TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
+_TRAILING_SEPS = " \t,:;—–-"
+
+
+def _strip_trailing_dangling_linear(text: str) -> str:
+    """Cắt bỏ liên từ/giới từ treo ở cuối dòng theo thời gian tuyến tính O(n)."""
+    s = text.rstrip(_TRAILING_SEPS)
+    while s:
+        if s.endswith("("):
+            s = s[:-1].rstrip(_TRAILING_SEPS)
+            continue
+        idx = len(s)
+        while idx > 0 and s[idx - 1] not in _TRAILING_SEPS:
+            idx -= 1
+        last_word = s[idx:].lower()
+        if idx > 0 and last_word in _TRAILING_DANGLING_WORDS:
+            s = s[:idx].rstrip(_TRAILING_SEPS)
+            continue
+        break
+    return s
+
+
+def _has_dev_trigger(text: str) -> bool:
+    low = text.lower()
+    return any(tok in low for tok in _STRICT_DEV_TRIGGERS)
+
+
+def _clean_json_str_list(raw: object) -> object:
+    if raw is None:
+        return raw
+    if isinstance(raw, list):
+        return [x for x in raw if not (isinstance(x, str) and _has_dev_trigger(x))]
+    if isinstance(raw, str) and raw.startswith("["):
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return raw
+        if isinstance(parsed, list):
+            kept = [x for x in parsed if not (isinstance(x, str) and _has_dev_trigger(x))]
+            return json.dumps(kept, ensure_ascii=False)
+    if isinstance(raw, str) and "," in raw and _has_dev_trigger(raw):
+        kept = [p.strip() for p in raw.split(",") if p.strip() and not _has_dev_trigger(p)]
+        return ", ".join(kept)
+    return raw
+
+
+def is_public_wiki_concept(item: dict) -> bool:
+    """Loại bỏ các mục ghi chú nội bộ/dev khỏi API công khai (giữ nguyên dữ liệu gốc trong DB)."""
+    title = str(item.get("canonical_vi") or item.get("vi") or "")
+    corpus = str(item.get("first_seen_corpus") or "")
+    if _has_dev_trigger(title):
+        return False
+    if corpus.startswith("catalog-"):
+        return False
+    return True
+
+
+def _clean_mutated_line(line: str) -> str:
+    # Gỡ ghi chú ngoặc đơn (Iron Rule ...) theo thời gian tuyến tính trước khi tách câu
+    s = _PAREN_IRON_RULE_RE.sub("", line)
+    if _has_dev_trigger(s):
+        kept_sents: list[str] = []
+        for sent in _SENTENCE_SPLIT_RE.split(s):
+            if not _has_dev_trigger(sent):
+                kept_sents.append(sent)
+                continue
+            if ";" in sent:
+                kept_parts = [p for p in _SEMICOLON_SPLIT_RE.split(sent) if p.strip() and not _has_dev_trigger(p)]
+                if kept_parts:
+                    joined = "; ".join(kept_parts)
+                    if not joined.endswith((".", "!", "?")):
+                        joined += "."
+                    kept_sents.append(joined)
+        s = " ".join(kept_sents).strip()
+    if not s:
+        return ""
+    s = _strip_trailing_dangling_linear(s).strip(" -–—;,")
+    # Cân bằng markdown ** nếu bị cắt dở
+    if s.count("**") % 2 == 1:
+        s = s.replace("**", "")
+    # Cân bằng ngoặc đơn nếu còn dư '(' cuối câu hoặc ')' mồ côi
+    if s.count("(") > s.count(")"):
+        diff = s.count("(") - s.count(")")
+        for _ in range(diff):
+            idx = s.rfind("(")
+            if idx != -1:
+                s = (s[:idx] + s[idx + 1 :]).strip()
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s.strip()
+
+
+def clean_public_concept_note(note: str | None) -> str:
+    """Làm sạch ghi chú khái niệm theo thời gian tuyến tính O(n); giữ nguyên tuyệt đối các mục sạch."""
+    if not note:
+        return ""
+    raw = str(note)
+    if not _has_dev_trigger(raw):
+        return raw
+    kept_lines: list[str] = []
+    for line in raw.splitlines():
+        if not _has_dev_trigger(line):
+            kept_lines.append(line)
+            continue
+        cleaned = _clean_mutated_line(line)
+        if cleaned:
+            kept_lines.append(cleaned)
+    out = "\n".join(kept_lines)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
+
+
+def filter_public_concepts(items: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    for item in items:
+        if not is_public_wiki_concept(item):
+            continue
+        copy = dict(item)
+        had_primary = False
+        cleaned_empty = False
+        for field in ("short_note", "note"):
+            if field in copy and isinstance(copy[field], str) and copy[field].strip():
+                had_primary = True
+                copy[field] = clean_public_concept_note(copy[field])
+                if not copy[field].strip():
+                    cleaned_empty = True
+        if had_primary and cleaned_empty:
+            continue
+        for field in ("thuan_viet_giai", "han_viet_giai"):
+            if field in copy and isinstance(copy[field], str):
+                copy[field] = clean_public_concept_note(copy[field])
+        if "paradigm" in str(copy.get("category") or "").lower():
+            copy["category"] = "nguyên lý"
+        if "tags_json" in copy:
+            copy["tags_json"] = _clean_json_str_list(copy["tags_json"])
+        if "aliases" in copy:
+            copy["aliases"] = _clean_json_str_list(copy["aliases"])
+        out.append(copy)
+    return out
+
+
 class WikiStore:
     def __init__(self, db_path: Path | str = _DB_PATH):
         self.db_path = Path(db_path)
@@ -656,12 +810,15 @@ class WikiStore:
             conn.commit()
             return cid
 
-    def list_concepts(self) -> list[dict]:
+    def list_concepts(self, *, public_only: bool = False) -> list[dict]:
         with self._conn() as conn:
             rows = conn.execute(
                 "SELECT * FROM concept_index ORDER BY canonical_vi"
             ).fetchall()
-        return [dict(r) for r in rows]
+        items = [dict(r) for r in rows]
+        if not public_only:
+            return items
+        return filter_public_concepts(items)
 
     def append_concept_passage(self, concept_id: int, passage_id: int):
         """Append passage_id to concept's mentioned_in_passages list."""

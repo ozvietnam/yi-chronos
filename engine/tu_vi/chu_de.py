@@ -87,7 +87,7 @@ def gom_chu_de(chu_de: str, la_so_input: dict, three_layer: dict) -> dict | None
                         continue  # chưa chắc hợp lá → máy viết sẽ kể như chuyện thật, nên không đưa
                     vt = loi_sach(a)
                     khoa = re.sub(r"\W+", "", vt.lower())[:60]
-                    if not vt or khoa in da_dung or giu >= 2 or (cung == "tat_ach" and co_benh_nang(vt)):
+                    if not vt or khoa in da_dung or giu >= 2 or co_benh_nang(vt):
                         continue
                     da_dung.add(khoa)
                     giu += 1
@@ -187,7 +187,7 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
                         continue
                     xx = nhan_xuat_xu(a.get("book_corpus_id"), a.get("page_start"))
                     vt = a.get("viet_thuan") or a.get("source_quote")
-                    if vt and not (cung == "tat_ach" and co_benh_nang(vt)):
+                    if vt and not co_benh_nang(vt):
                         tru_views.append({
                             "phai_code": code, "xuat_xu": xx, "atom_id": a.get("atom_id"),
                             "text": vt[:480], "page": a.get("page_start"),

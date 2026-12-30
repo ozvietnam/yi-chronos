@@ -110,7 +110,7 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
 
     Returns:
         List of triggered patterns (có thể empty). Mỗi pattern có:
-        - id, title, source, raw_concern, gentle_message, self_care_tips
+        - id, title, source, gentle_message, self_care_tips
         - which_dai_van: list các Đại Vận có thể kích hoạt
     """
     triggered: list[dict] = []
@@ -230,13 +230,12 @@ if __name__ == "__main__":
         year_stem=year_parts[0], year_branch=year_parts[1], gender="nam",
     )
     triggered = detect_safety_patterns(la_so, year_parts[0])
-    print(f"=== Founder safety check (year stem: {year_parts[0]}) ===")
+    print(f"=== Safety check (year stem: {year_parts[0]}) ===")
     if not triggered:
-        print("Không có pattern nào kích hoạt — lá số an toàn về phương diện này.")
+        print("Không có mẫu nào kích hoạt — không phát hiện lưu ý đặc biệt.")
     else:
         for p in triggered:
             print(f"\n⚠️ {p['title']} (source: {p['source']})")
-            print(f"   Concern: {p['raw_concern']}")
             print(f"   Gentle: {p['gentle_message']}")
             if p.get("which_dai_van"):
                 print(f"   Khi nào: {p['which_dai_van']}")

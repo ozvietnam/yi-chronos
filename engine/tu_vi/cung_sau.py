@@ -1,8 +1,7 @@
 """Đọc sâu cung Phúc Đức + Nô Bộc (Anh duyệt Q2/Q3, 2026-06-17).
 
-Bám cổ văn Toàn Thư tr.84-89 (đã đọc vòng 5) + góc dân gian Việt đã ingest wiki
-(atom 19201 Phúc Đức↔mộ phần · 19202 Nô Bộc↔lứa đôi). Giữ NGUYÊN NGHĨA cổ, KHÔNG
-nhẹ hóa (Anh chốt); góc Việt gắn cờ nguồn rõ. Đọc đồng dạng, không predict.
+Bám cổ văn Toàn Thư tr.84-89 + góc dân gian Việt (Phúc Đức↔mộ phần · Nô Bộc↔lứa đôi) có gắn cờ nguồn rõ.
+Đọc đồng dạng, không phán định, tránh dùng cách nói khắt khe/hạ thấp cổ nhân với người đọc hiện đại.
 """
 from __future__ import annotations
 
@@ -26,12 +25,12 @@ PHUC = {
     "cu_mon": "lao lực bất an; cùng Thiên Đồng hưởng phúc; cùng Thái Dương vui buồn thất thường",
     "thien_tuong": "an dật hưởng phúc hữu thọ; cùng Tử Vi khoái lạc; cùng Thái Dương phúc thọ song toàn",
     "thien_luong": "thanh nhàn hưởng phúc, có thọ",
-    "that_sat": "nhập miếu hưởng phúc, hãm + sát lao tâm phí lực (cổ văn: nữ Mệnh Thất Sát đơn thủ Phúc Đức → làm nô tỳ/kỹ nữ)",
+    "that_sat": "nhập miếu hưởng phúc, hãm + sát lao tâm phí lực (cổ văn có cách nói khắt khe cho nữ mệnh xưa, hiện nay không áp dụng — chỉ hiểu là nhắc giữ cân bằng tâm sức)",
     "pha_quan": "lao tâm phí lực; cùng Tử Vi an lạc; thêm sát thì nhiễu buồn lo",
 }
 # Nô Bộc per chính tinh (Toàn Thư tr.88-89, nguyên nghĩa)
 NO = {
-    "tu_vi": "đắc lực, kẻ dưới sinh tài; gặp sát chỉ toàn bọn láo khoét, dễ chiêu oán phản bội",
+    "tu_vi": "đắc lực, người dưới hỗ trợ sinh tài; gặp sát dễ gặp cộng sự thiếu trung thực hoặc bất hòa",
     "thien_co": "miếu vượng chủ, hãm cung oán chủ; gặp sát gặp loại phản phúc khó chơi",
     "thai_duong": "nhập miếu vượng chủ (nhiều người theo); gặp Cự Môn dễ bị oán; sát → luôn bị phản",
     "vu_khuc": "miếu địa 'hô một tiếng trăm người thưa'; cùng Thất Sát bội chủ",
@@ -43,7 +42,7 @@ NO = {
     "cu_mon": "thường khẩu thiệt với kẻ dưới",
     "thien_tuong": "có người giúp việc đắc lực",
     "thien_luong": "nhiều gia nhân; cùng Thiên Đồng thuộc hạ biết bảo vệ chủ",
-    "that_sat": "khi lăng chủ, gia nhân rình rập trộm cướp; cùng Vũ Khúc phản chủ",
+    "that_sat": "cổ văn cảnh báo dễ gặp cộng sự hoặc người dưới thiếu trung tín; cùng Vũ Khúc cần giữ ranh giới và giám sát rõ",
     "pha_quan": "nhập miếu gia nhân đắc lực, hãm chiêu oán bội chủ; gặp sát nguy hiểm",
 }
 
@@ -67,7 +66,7 @@ def doc_phuc_duc(ls: dict) -> dict:
     if not sao:
         luan.append("Phúc Đức vô chính diệu — phúc phận tự tạo, nương tam phương; xét sao phụ + đối cung.")
     if co_sat:
-        luan.append("⚠ Có sát tinh (Tứ Sát) ở Phúc Đức — cổ văn: dễ lao tâm, phúc phận hao; cần tu tâm tích đức để chuyển.")
+        luan.append("⚠ Có sát tinh (Lục Sát) ở Phúc Đức — cổ văn: dễ lao tâm, phúc phận hao; cần tu tâm tích đức để chuyển.")
     return {
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,
@@ -75,7 +74,7 @@ def doc_phuc_duc(ls: dict) -> dict:
             "noi_dung": "Phú nôm VN (Tử Vi Áo Bí – Việt Viêm Tử) cho rằng cung Phúc Đức liên hệ PHẦN MỘ ông cha "
                         "(phúc ấm tổ tiên, phong thủy mộ phần). Vũ Tài Lục lưu ý: Trần Đoàn (Toàn Thư) KHÔNG nói "
                         "tới liên hệ này — nên xem là góc dân gian Việt bổ sung, không phải gốc cổ.",
-            "nguon": "Việt Viêm Tử – Tử Vi Áo Bí, tr.86 (atom wiki 19201, cờ kinh_nghiem_vn)",
+            "nguon": "Việt Viêm Tử – Tử Vi Áo Bí, tr.86 (góc nhìn dân gian Việt)",
         },
         "paradigm": "Đọc đồng dạng, không đoán định. Phúc Đức = nơi quan sát phúc phận và đức tổ tiên, để tu dưỡng, không phán giàu nghèo.",
     }
@@ -96,7 +95,7 @@ def doc_no_boc(ls: dict) -> dict:
             "noi_dung": "Phú nôm VN cho rằng cung Nô Bộc liên quan cả cuộc sống LỨA ĐÔI: Đào Hồng/Phụ Bật ở Nô → "
                         "chính thê thứ thiếp; Hóa Quyền ở Nô → vợ lẽ cướp quyền chính thê. Toàn Thư KHÔNG nói liên "
                         "quan này — góc dân gian Việt bổ sung.",
-            "nguon": "Phú nôm tiền nhân Việt, tr.89 (atom wiki 19202, cờ kinh_nghiem_vn)",
+            "nguon": "Phú nôm tiền nhân Việt, tr.89 (góc nhìn dân gian Việt)",
         },
         "paradigm": "Đọc đồng dạng, không đoán định. Nô Bộc = quan sát quan hệ bạn bè, cộng sự và đối tác (theo góc dân gian Việt: cả lứa đôi) để ứng xử, không phán định.",
     }

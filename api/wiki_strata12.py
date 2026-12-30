@@ -50,6 +50,49 @@ class SimulateRouteRequest(BaseModel):
     facts: dict[str, Any] = Field(default_factory=dict)
 
 
+_ADR_REF_RE = re.compile(r"\s*\(ADR-\d+\)")
+_ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
+_ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
+_WAVE_ID_RE = re.compile(r"\bW-STRATA(?:-\d+)?\b|\bW0[1-9](?:\.\.W0[1-9])?\b", re.IGNORECASE)
+_RULE_ID_RE = re.compile(r"\s*\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
+_PR_REF_RE = re.compile(r"\s*\(?PR\s*#\d+\)?", re.IGNORECASE)
+_ENGINE_PATH_RE = re.compile(r"\bengine/[a-zA-Z0-9_/\-.]+")
+_SKIP_CLEAN_KEYS = {
+    "slug", "cts_urn", "source_url", "source_license_spdx", "school",
+    "axis_id", "rendered_svg", "url", "id", "epistemic_tier", "id_code",
+}
+
+
+def _clean_public_overview_text(text: str) -> str:
+    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine khỏi văn bản công khai."""
+    s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
+    s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
+    s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
+    s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
+    s = _ADR_REF_RE.sub("", s)
+    s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
+    s = _PR_REF_RE.sub("", s)
+    s = _ENGINE_PATH_RE.sub("", s)
+    s = _RULE_ID_RE.sub("", s)
+    s = _WAVE_ID_RE.sub("đợt biên soạn", s)
+    s = re.sub(r"\(\s*\)", "", s)
+    s = re.sub(r"\s+([.,;:])", r"\1", s)
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def _clean_public_obj(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return _clean_public_overview_text(obj)
+    if isinstance(obj, list):
+        return [_clean_public_obj(v) for v in obj]
+    if isinstance(obj, dict):
+        return {
+            k: (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
+            for k, v in obj.items()
+        }
+    return obj
+
+
 @lru_cache(maxsize=1)
 def _build_cached_overview() -> dict[str, Any]:
     axes = [
@@ -74,9 +117,9 @@ def _build_cached_overview() -> dict[str, Any]:
             "school": m["school"],
             "school_label_vi": m["school_label_vi"],
             "axis_id": m["axis_id"],
-            "title_vi": m["title_vi"],
+            "title_vi": _clean_public_overview_text(str(m["title_vi"])),
             "title_zh": m.get("title_zh") or "",
-            "summary_vi": m.get("summary_vi") or "",
+            "summary_vi": _clean_public_overview_text(str(m.get("summary_vi") or "")),
             "is_diamond_complete": bool(m.get("is_diamond_complete")),
             "source_license_spdx": m.get("source_license_spdx"),
             "epistemic_tier": m.get("epistemic_tier"),
@@ -85,6 +128,10 @@ def _build_cached_overview() -> dict[str, Any]:
         for m in get_merged_monographs()
     ]
     audit = audit_strata12_packs()
+    public_wps = [
+        _clean_public_obj({k: v for k, v in wp.items() if k not in ("owner_hint", "target_file", "target_file_exists")})
+        for wp in audit["work_packages"]
+    ]
     return {
         "axes": axes,
         "monographs": monos,
@@ -96,7 +143,7 @@ def _build_cached_overview() -> dict[str, Any]:
             "grounded_schools_count": audit["grounded_schools_count"],
             "ratchet_ok": audit["ok"],
         },
-        "work_packages": audit["work_packages"],
+        "work_packages": public_wps,
     }
 
 
@@ -172,7 +219,7 @@ def get_wiki_12_tang_monograph(slug: str, response: Response) -> dict[str, Any]:
     quote_src = str(detail.get("source_quote_zh") or "")
     detail["char_etymology_chars"] = lookup_char_etymology_safe(quote_src or str(detail.get("title_zh") or ""), limit=10)
     detail["classical_particles"] = extract_particles_safe(quote_src)
-    return detail
+    return _clean_public_obj(detail)
 
 
 @router.get("/adr0002/polyphonic")

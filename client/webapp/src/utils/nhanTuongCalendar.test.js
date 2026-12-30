@@ -15,11 +15,18 @@ describe("buildSevenDayPlanIcs — tạo lịch nhắc 7 ngày RFC 5545 thuần 
     expect(ics).toContain("VERSION:2.0\r\n");
     expect((ics.match(/BEGIN:VEVENT\r\n/g) || []).length).toBe(21);
     expect((ics.match(/END:VEVENT\r\n/g) || []).length).toBe(21);
+    // Kiểm chuẩn gập dòng RFC 5545 §3.1: mọi dòng <= 75 byte UTF-8
+    const enc = new TextEncoder();
+    const rawLines = ics.trimEnd().split("\r\n");
+    for (const line of rawLines) {
+      expect(enc.encode(line).length).toBeLessThanOrEqual(75);
+    }
+    const unfolded = ics.replace(/\r\n /g, "");
     // Bắt đầu từ ngày kế tiếp (31/12/2026), thoát dấu phẩy, chấm phẩy và xuống dòng
-    expect(ics).toContain("DTSTART:20261231T073000\r\n");
-    expect(ics).toContain("thở sâu 3 phút\\; mở vai.");
-    expect(ics).toContain("Nói chậm\\, rõ chữ\\nHạ vai khi căng.\\nThở đều.");
-    expect(ics).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
+    expect(unfolded).toContain("DTSTART:20261231T073000\r\n");
+    expect(unfolded).toContain("thở sâu 3 phút\\; mở vai.");
+    expect(unfolded).toContain("Nói chậm\\, rõ chữ\\nHạ vai khi căng.\\nThở đều.");
+    expect(unfolded).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|card-nt-/);
   });
 
   it("thoát ký tự CR đơn lẻ, ký tự điều khiển cấm RFC 5545 và giới hạn tối đa 3 khung giờ", () => {

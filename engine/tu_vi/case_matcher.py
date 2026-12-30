@@ -102,14 +102,14 @@ def _check_pattern(la_so: dict, pattern: dict) -> dict:
             score += 5
             reasons.append(f"Mệnh tại {menh_branch} ✓")
         else:
-            gaps.append(f"Mệnh phải tại {required_branch} (anh tại {menh_branch})")
+            gaps.append(f"Mệnh phải tại {required_branch} (hiện tại {menh_branch})")
             return {"matched": False, "score": 0, "reasons": reasons, "gaps": gaps}
     elif branch_any:
         if menh_branch in branch_any:
             score += 5
             reasons.append(f"Mệnh tại {menh_branch} ∈ {branch_any} ✓")
         else:
-            gaps.append(f"Mệnh phải ∈ {branch_any} (anh tại {menh_branch})")
+            gaps.append(f"Mệnh phải ∈ {branch_any} (hiện tại {menh_branch})")
             return {"matched": False, "score": 0, "reasons": reasons, "gaps": gaps}
 
     # Required chính tinh

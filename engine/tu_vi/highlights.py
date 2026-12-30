@@ -115,12 +115,9 @@ def quet_diem_noi_bat(la_so_input: dict, three_layer: dict, top_n: int = 5) -> l
 def _cung_sang_toi(la_so_input: dict):
     fn_to_chi = la_so_input.get("fn_to_chi") or {}
     chi_to_fn = {c: f for f, c in fn_to_chi.items()}
+    from engine.tu_vi.bo_phu_tinh import build_all_stars
     from engine.tu_vi.viet_names import vi_chi
-    allp: dict[str, list[str]] = {}
-    for src in ("chinh_tinh_per_palace", "phu_tinh_per_palace", "vong_sao_per_palace"):
-        for chi, stars in (la_so_input.get(src) or {}).items():
-            if chi in CHI_RING:
-                allp.setdefault(chi, []).extend(stars)
+    allp = build_all_stars(la_so_input)
     best_c = best_s = None
     for chi, stars in allp.items():
         nc = sum(1 for s in stars if s in CAT_TINH)
