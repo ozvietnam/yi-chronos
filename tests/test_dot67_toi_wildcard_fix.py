@@ -56,6 +56,9 @@ def test_sang_wildcard_and_explicit_list_behavior() -> None:
     # Explicit toi list still requires ALL listed stars to be dark
     assert la.dung(doc_dieu_kien("toi:liem_trinh,tu_vi"), 5) is None
     assert la.dung(doc_dieu_kien("toi:liem_trinh,tham_lang"), 5) == {"liem_trinh", "tham_lang"}
-    # sang:* works for >= 1 bright main star (cung Dần/Mão/Thìn/... check palace with >= 1 bright)
+    # sang:* works for >= 2 bright main stars (palace with >= 2 bright)
     bright_ci = next(i for i in range(12) if len(la._sang(i, ["*"], "sang")) >= 2)
     assert la.dung(doc_dieu_kien("sang:*"), bright_ci) == set(la._sang(bright_ci, ["*"], "sang"))
+    # Negative check: toi:* returns None on a palace with 0 dark main stars
+    zero_dark_ci = next(i for i in range(12) if not la._sang(i, ["*"], "toi"))
+    assert la.dung(doc_dieu_kien("toi:*"), zero_dark_ci) is None
