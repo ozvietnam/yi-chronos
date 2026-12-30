@@ -945,7 +945,7 @@ onBeforeUnmount(() => {
         :class="['nt-tab', { 'is-active': inputMode === 'svg' }]"
         @click="inputMode = 'svg'; stopCamera(); clearAllFiles()"
       >
-        Chọn trực quan trên sơ đồ SVG
+        Chọn trực quan trên sơ đồ minh họa
       </button>
       <button
         type="button"
