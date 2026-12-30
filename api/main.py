@@ -1244,7 +1244,7 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             local_dt.second,
             tzinfo=zone,
         )
-        return {
+        res_payload: dict[str, object] = {
             "source_calendar": "solar",
             "target_calendar": "lunar",
             "source_datetime_local": local_dt.replace(microsecond=0).isoformat(),
@@ -1254,6 +1254,18 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             "ziwei_school": ZIWEI_SCHOOL,
             "ziwei_ruleset_id": ZIWEI_RULESET_ID,
         }
+        if local_dt.hour >= 23:
+            from datetime import timedelta as _td
+
+            nxt = local_dt.date() + _td(days=1)
+            lunar_zi = solar_to_lunar(nxt.day, nxt.month, nxt.year, tz_offset_hours)
+            civil_s = f"{lunar.day:02d}/{lunar.month:02d}{' nhuận' if lunar.is_leap else ''}/{lunar.year}"
+            zi_s = f"{lunar_zi.day:02d}/{lunar_zi.month:02d}{' nhuận' if lunar_zi.is_leap else ''}/{lunar_zi.year}"
+            res_payload["early_zi_lunar_date"] = zi_s
+            res_payload["early_zi_note"] = (
+                f"Âm lịch dân sự {civil_s} · theo phép Tý sớm (từ 23:00) khi lập lá số tính sang {zi_s}."
+            )
+        return res_payload
 
     try:
         day, month, year = lunar_to_solar(
@@ -1353,10 +1365,11 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
     )
     score += 1
 
+    status_vi_map = {"matched": "Khớp", "mismatch": "Lệch", "unknown": "Chưa rõ"}
     confidence = round(score / max(len(checks), 1), 3)
     report_lines = [
         "# Báo cáo so sánh cơ bản",
-        f"- Ruleset: {ZIWEI_RULESET_ID} ({ZIWEI_RULESET_LABEL})",
+        f"- Hệ quy chiếu: {ZIWEI_RULESET_LABEL}",
         f"- Thời điểm sinh: {local_dt.replace(microsecond=0).isoformat()}",
         f"- Múi giờ: {request.timezone}",
         f"- Nguồn thiên văn: {planets.get('source', 'UNKNOWN')}",
@@ -1364,7 +1377,8 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
         "",
     ]
     for check in checks:
-        report_lines.append(f"- [{check['status']}] {check['label']}: {check['detail']}")
+        lbl = status_vi_map.get(str(check["status"]), str(check["status"]))
+        report_lines.append(f"- [{lbl}] {check['label']}: {check['detail']}")
 
     return {
         "birth_datetime_local": local_dt.replace(microsecond=0).isoformat(),
