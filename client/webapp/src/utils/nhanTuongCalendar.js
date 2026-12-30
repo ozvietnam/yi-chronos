@@ -3,6 +3,7 @@
  * hoàn toàn trên bộ nhớ trình duyệt để người đọc tự nhập vào lịch điện thoại.
  * Không gọi máy chủ, không lưu trữ và không chứa dữ liệu định danh cá nhân.
  */
+import { escapeIcsText, foldIcsLine } from "../lib/tetIcsExport.js";
 
 const SLOT_SCHEDULE = {
   Sáng: { hour: 7, minute: 30, durationMin: 10 },
@@ -19,16 +20,6 @@ function formatFloatingLocal(date) {
     `${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}` +
     `T${pad2(date.getHours())}${pad2(date.getMinutes())}00`
   );
-}
-
-function escapeIcsText(raw) {
-  return String(raw || "")
-    .replace(/\\/g, "\\\\")
-    .replace(/\r\n|\r|\n/g, "\\n")
-    // eslint-disable-next-line no-control-regex -- RFC 5545 §3.3.11 cấm ký tự điều khiển trong TEXT
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
-    .replace(/;/g, "\\;")
-    .replace(/,/g, "\\,");
 }
 
 /**
@@ -85,5 +76,6 @@ export function buildSevenDayPlanIcs(sevenDayPlan, baseDate = new Date()) {
   }
 
   lines.push("END:VCALENDAR");
-  return `${lines.join("\r\n")}\r\n`;
+  const folded = lines.flatMap((line) => foldIcsLine(line, 75));
+  return `${folded.join("\r\n")}\r\n`;
 }
