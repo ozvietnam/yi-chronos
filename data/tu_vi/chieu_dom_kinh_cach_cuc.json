@@ -3,7 +3,7 @@
   "source": "Q4 p0275 r009 (Phase A Batch 4 thâm nhuần 2026-05-20)",
   "source_quote_hv": "Phù thử thập bát tinh danh, hữu luận cách, ngoại hữu đại cách, kim tuyển như tả.",
   "source_quote_zh": "夫此十八星名，有论格，外有大格，今选如左。",
-  "paradigm_note": "Đây là 6 cách cục riêng của Chiếu Đởm Kinh (KHÔNG phải 545 cách của Phú Thái Vi Q1). Tách riêng để tránh confict namespace.",
+  "paradigm_note": "Đây là 6 cách cục riêng của Chiếu Đởm Kinh (tách biệt với các cách cục Phú Thái Vi ở Quyển 1) để tránh nhầm lẫn nguồn sách.",
   "cach_cuc": [
     {
       "id": "than_nich_giang_ho",
@@ -66,7 +66,7 @@
       "source_quote_hv": "Thiên Nhận Thiên Hư cư Mão thượng, vi mệnh tọa phú môn cách, phàm vi hung bất hung giả, giai hữu cát sự",
       "lesson_short": "Mệnh ngồi cửa nhà giàu — phàm là HUNG mà KHÔNG hung, đều có việc lành (kỳ cách).",
       "source_ref": "Q4 p0275 r009-l007",
-      "paradigm_note": "Tương tự Thạch Trung Ẩn Ngọc cách Q2 (Cự Môn + Kình Dương Tý Ngọ) — paradigm 'hung-mà-không-hung'. Engine cần đánh dấu là KỲ CÁCH (reverse-cát)."
+      "paradigm_note": "Tương tự cách Thạch Trung Ẩn Ngọc (Cự Môn + Kình Dương tại Tý/Ngọ) theo lối hiểu 'hung mà không hung' — được xem là kỳ cách đảo chiều theo sách cổ."
     },
     {
       "id": "xa_nhap_long_cung",
@@ -80,11 +80,11 @@
       "source_quote_hv": "Phàm nhân ngộ Mão thời Mão cung tọa mệnh giả, vi xà nhập long cung, bất vấn thậm thời, đãn tại Mão cung tọa mệnh giả, giai hảo dã",
       "lesson_short": "Rắn vào long cung — giờ Mão + Mệnh Mão, đều tốt cả.",
       "source_ref": "Q4 p0275 r009-l008",
-      "paradigm_note": "Rule mạnh: chỉ cần Mệnh Mão + giờ Mão = tốt, KHÔNG cần xét sao gì khác."
+      "paradigm_note": "Quy tắc nổi bật của sách cổ: chỉ cần Mệnh Mão kèm giờ Mão đã xét cát, không phụ thuộc các sao đi kèm."
     }
   ],
   "engine_notes": {
-    "usage": "Add vào cach_cuc dictionary nhưng đánh dấu source = 'chieu_dom_kinh'. Engine match_cach có thể filter theo source.",
-    "ky_cach_flag": "Cách 'Mệnh tọa phú môn' là kỳ cách (reverse-cát) — engine PHẢI render special để user hiểu paradigm 'hung-mà-không-hung'."
+    "usage": "Các cách cục mang rõ nhãn nguồn Chiếu Đởm Kinh để tra cứu tách biệt với nhóm cách cục Tử Vi chính thống.",
+    "ky_cach_flag": "Cách 'Mệnh tọa phú môn' là kỳ cách đảo chiều — sách cổ luận theo hướng 'hung mà không hung'."
   }
 }

@@ -4,6 +4,28 @@ import { buildTetDayIcs, escapeIcsText, formatUtcStamp } from "./tetIcsExport.js
 describe("tetIcsExport (RFC 5545)", () => {
   it("thoát ký tự đặc biệt theo chuẩn RFC 5545", () => {
     expect(escapeIcsText("a, b; c\\d\ne")).toBe("a\\, b\\; c\\\\d\\ne");
+    expect(escapeIcsText("Xuat hanh\rFAKE:PROP\u0000\u0007\u001B\u007F")).toBe("Xuat hanh\\nFAKE:PROP");
+  });
+
+  it("chặn tiêm CR/control char trong VEVENT, bỏ khung giờ ngoài biên và kiểm ngày hợp lệ", () => {
+    const ics = buildTetDayIcs(
+      {
+        date: "2027-02-06",
+        purpose_label_vi: "Xuất hành\rFAKE:YES\u0000",
+        label_vi: "",
+        auspicious_hours: [
+          { branch: "Tý", time_range: "99:99–01:00", than: "Tư Mệnh" },
+          { branch: "Thìn", time_range: "07:00–08:59", than: "Thanh Long" },
+        ],
+      },
+      new Date("invalid"),
+    );
+    expect(ics).not.toContain("\rFAKE:");
+    expect(ics).not.toMatch(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/); // eslint-disable-line no-control-regex
+    expect(ics).not.toContain("Đánh giá: ");
+    expect(ics).not.toContain("DTSTAMP:NaN");
+    expect((ics.match(/BEGIN:VEVENT\r\n/g) || []).length).toBe(1);
+    expect(() => buildTetDayIcs({ date: "bad-date" })).toThrow();
   });
 
   it("đổi giờ Việt Nam UTC+07:00 sang UTC và xử lý Giờ Tý qua nửa đêm", () => {

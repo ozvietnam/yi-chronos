@@ -1204,7 +1204,7 @@ def test_api_compare_basic_does_not_call_an_approximation_a_match(api, jpl_env):
     assert "NASA" in earth["detail"] and "AU" not in earth["detail"]     # không in toạ độ xấp xỉ như số đo
     assert body["confidence"] == 0.75
     assert "- Nguồn thiên văn: LOCAL_FALLBACK" in body["report_markdown"]
-    assert "- [unknown] Vector Trái Đất" in body["report_markdown"]
+    assert "- [Chưa rõ] Vector Trái Đất" in body["report_markdown"]
 
 
 def test_api_universe_now_labels_a_reading_measured_long_ago(api, noaa_env):
