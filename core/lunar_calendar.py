@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -121,10 +122,11 @@ def _get_leap_month_offset(a11: int, time_zone: float) -> int:
 
 def solar_to_lunar(day: int, month: int, year: int, time_zone: float = 7.0) -> LunarDate:
     day_number = _jd_from_date(day, month, year)
-    k = int((day_number - 2415021.076998695) / 29.530588853)
+    k = math.floor((day_number - 2415021.076998695) / 29.530588853)
     month_start = _get_new_moon_day(k + 1, time_zone)
-    if month_start > day_number:
-        month_start = _get_new_moon_day(k, time_zone)
+    while month_start > day_number:
+        k -= 1
+        month_start = _get_new_moon_day(k + 1, time_zone)
     a11 = _get_lunar_month11(year, time_zone)
     b11 = a11
     if a11 >= month_start:
@@ -134,7 +136,7 @@ def solar_to_lunar(day: int, month: int, year: int, time_zone: float = 7.0) -> L
         lunar_year = year + 1
         b11 = _get_lunar_month11(year + 1, time_zone)
     lunar_day = day_number - month_start + 1
-    diff = int((month_start - a11) / 29)
+    diff = math.floor((month_start - a11) / 29)
     lunar_leap = False
     lunar_month = diff + 11
     if b11 - a11 > 365:

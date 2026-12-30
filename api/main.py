@@ -336,8 +336,10 @@ class _SecurityHeaders:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        req_headers = dict(scope.get("headers") or ())
-        is_https = scope.get("scheme") == "https" or req_headers.get(b"x-forwarded-proto", b"").lower() == b"https"
+        req_headers = {k.lower(): v for k, v in (scope.get("headers") or ())}
+        xfp_raw = req_headers.get(b"x-forwarded-proto", b"").decode("latin-1")
+        xfp_first = xfp_raw.split(",")[0].strip().lower()
+        is_https = scope.get("scheme") == "https" or xfp_first == "https"
 
         async def send_with_headers(message) -> None:
             if message["type"] == "http.response.start":
@@ -1387,22 +1389,20 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             )
         try:
             lunar = solar_to_lunar(local_dt.day, local_dt.month, local_dt.year, tz_offset_hours)
-            converted = datetime(
-                lunar.year,
-                lunar.month,
-                lunar.day,
-                local_dt.hour,
-                local_dt.minute,
-                local_dt.second,
-                tzinfo=zone,
-            )
         except (ValueError, OverflowError, KeyError) as exc:
             raise HTTPException(status_code=422, detail="Ngày dương lịch không hợp lệ.") from exc
+        if not (1 <= lunar.day <= 30 and 1 <= lunar.month <= 12):
+            raise HTTPException(status_code=422, detail="Ngày dương lịch ngoài biên quy đổi.")
+        tz_suffix = local_dt.replace(microsecond=0).isoformat()[19:]
+        converted_iso = (
+            f"{lunar.year:04d}-{lunar.month:02d}-{lunar.day:02d}"
+            f"T{local_dt.hour:02d}:{local_dt.minute:02d}:{local_dt.second:02d}{tz_suffix}"
+        )
         res_payload: dict[str, object] = {
             "source_calendar": "solar",
             "target_calendar": "lunar",
             "source_datetime_local": local_dt.replace(microsecond=0).isoformat(),
-            "converted_datetime_local": converted.replace(microsecond=0).isoformat(),
+            "converted_datetime_local": converted_iso,
             "is_leap_month": lunar.is_leap,
             "timezone": request.timezone,
             "ziwei_school": ZIWEI_SCHOOL,
@@ -2878,7 +2878,7 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
             gender=request.gender,
         )
     except (ValueError, OverflowError, KeyError) as exc:
-        raise HTTPException(status_code=422, detail=str(exc) or "Tham số không hợp lệ.") from exc
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     luan = render_full_luan_giai(cast_result)
     return {
         "algorithm_version": ALGORITHM_VERSION,
