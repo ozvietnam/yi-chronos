@@ -81,8 +81,8 @@ HANH_QUE: dict[str, str] = {
 NIEN_MENH_60: dict[str, dict] = {
     "Giáp Tý":   {"nap_am": "Hải Trung Kim",   "hanh": "Kim"},
     "Ất Sửu":    {"nap_am": "Hải Trung Kim",   "hanh": "Kim"},
-    "Bính Dần":  {"nap_am": "Lô Trung Hỏa",    "hanh": "Hỏa"},
-    "Đinh Mão":  {"nap_am": "Lô Trung Hỏa",    "hanh": "Hỏa"},
+    "Bính Dần":  {"nap_am": "Lư Trung Hỏa",    "hanh": "Hỏa"},
+    "Đinh Mão":  {"nap_am": "Lư Trung Hỏa",    "hanh": "Hỏa"},
     "Mậu Thìn":  {"nap_am": "Đại Lâm Mộc",     "hanh": "Mộc"},  # 1928, 1988 — anh!
     "Kỷ Tỵ":     {"nap_am": "Đại Lâm Mộc",     "hanh": "Mộc"},
     "Canh Ngọ":  {"nap_am": "Lộ Bàng Thổ",     "hanh": "Thổ"},
@@ -123,8 +123,8 @@ NIEN_MENH_60: dict[str, dict] = {
     "Ất Tỵ":     {"nap_am": "Phúc Đăng Hỏa",   "hanh": "Hỏa"},
     "Bính Ngọ":  {"nap_am": "Thiên Hà Thủy",   "hanh": "Thủy"},
     "Đinh Mùi":  {"nap_am": "Thiên Hà Thủy",   "hanh": "Thủy"},
-    "Mậu Thân":  {"nap_am": "Đại Trạch Thổ",   "hanh": "Thổ"},
-    "Kỷ Dậu":    {"nap_am": "Đại Trạch Thổ",   "hanh": "Thổ"},
+    "Mậu Thân":  {"nap_am": "Đại Dịch Thổ",    "hanh": "Thổ"},
+    "Kỷ Dậu":    {"nap_am": "Đại Dịch Thổ",    "hanh": "Thổ"},
     "Canh Tuất": {"nap_am": "Thoa Xuyến Kim",  "hanh": "Kim"},
     "Tân Hợi":   {"nap_am": "Thoa Xuyến Kim",  "hanh": "Kim"},
     "Nhâm Tý":   {"nap_am": "Tang Đố Mộc",     "hanh": "Mộc"},
