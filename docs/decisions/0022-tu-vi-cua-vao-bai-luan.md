@@ -53,3 +53,9 @@ trị nhất trong số đứng ngoài; để dành cho lúc làm sách vận h�
 
 - Thêm sách vào cửa: làm bảng mục như `muc_trung_chau_q2.json`, chạy `scripts/mo_cua_y_da_duyet.py`, đọc tay 100 câu, rồi mới ghi.
 - Trên máy chủ phải chạy `scripts/ghim_nguon.py --tra-lai` một lần, TRƯỚC khi mã mới lên, kẻo 555 câu biến khỏi bài.
+
+## Phụ lục cập nhật (Đợt 57, PR `#408`)
+
+- Bảng `data/tu_vi/muc_trung_chau_q2.json` đã bổ sung đủ `5` tiểu mục chương 5 còn thiếu (`5.2.8`, `5.4.9`, `5.6.11`, `5.11.12`, `5.11.13`), nâng tổng từ `223 → 228` mục (chương 5 đạt `168/168`).
+- `scripts/mo_cua_y_da_duyet.py` đã áp dụng `_SUA_THEO_MA_Y` trước `sach()` (vẫn băm `source_quote` gốc cho `van_tay`, giữ nguyên `1045654` `cap = [["thai_am", "thien_dong"]]`) và mở khóa thêm `3` ý đã duyệt (`data/tu_vi/y_mo_cua.json`: `411 → 414`).
+

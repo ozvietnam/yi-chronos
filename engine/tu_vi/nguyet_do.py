@@ -112,7 +112,9 @@ class La:
                 thay = {s for k in (0, 4, 8, 6) for s in self._sang((g + k) % 12, ds, "sang")}
             elif muc == "hoa":
                 thay = {s for s, h in (x.split("@") for x in ds) if s in o and (s, h) in self.hoa}
-            ok = {"co": len(thay) == len(ds), "hoi": len(thay) == len(ds), "sang": len(thay) == len(ds), "toi": len(thay) == len(ds),
+            ok = {"co": len(thay) == len(ds), "hoi": len(thay) == len(ds),
+                  "sang": bool(thay) if ds == ["*"] else len(thay) == len(ds),
+                  "toi": bool(thay) if ds == ["*"] else len(thay) == len(ds),
                   "mot": bool(thay), "hoimot": bool(thay), "sangmot": bool(thay), "toimot": bool(thay), "hoisang": bool(thay),
                   "khong": not thay, "khonghoi": not thay, "it2": len(thay) >= 2, "luon": True, "hoa": len(thay) == len(ds),
                   "chi": IDX_TO_CHI[g] in ds, "gioi": self.gioi in ds, "than": self.than == g,
