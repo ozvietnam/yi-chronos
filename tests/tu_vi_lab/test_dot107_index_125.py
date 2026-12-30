@@ -20,11 +20,13 @@ def test_index_covers_all_57_merged_monographs_and_125_prs() -> None:
         assert name in md, f"Missing {name} in index"
     for tok in (
         "Mốc `125` PR đã gộp", "`57` chuyên khảo",
-        "#502", "#503", "#507", "#509", "#510", "#512", "#515", "#517", "#518",
+        "#502", "#503", "#507", "#508", "#509", "#510", "#512", "#515", "#517", "#518",
         "#520", "#523", "#527", "#529", "#530", "#531", "#532", "#536", "#537",
         "#539", "#543", "#545", "#547", "#550", "#551", "#552",
-        "Ca 302", "Ca 303", "Ca 303b", "3.650 → 0", "36/240 → 0/240", "6.872 → 0",
+        "HUNG THẮNG / CÁT THẮNG / HÒA", "Ca 303", "Ca 303b", "3.650 → 0", "36/240 → 0/240", "6.872 → 0",
     ):
         assert tok in md, f"Missing token {tok!r}"
     assert "chờ ci" not in md.lower()
     assert "timeout" not in md.lower()
+    assert "#499" not in md
+    assert "Ca 302" not in md.split("## 5.")[1]

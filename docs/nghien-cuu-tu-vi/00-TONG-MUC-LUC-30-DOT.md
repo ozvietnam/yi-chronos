@@ -92,7 +92,7 @@ Bản đồ tra cứu nhanh toàn bộ công trình của **Viện Tử Vi Thự
 
 ## 5. Bổ sung Đợt 101–127 — Mốc `125` PR đã gộp & `57` chuyên khảo (`01..57`)
 
-Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương thích toàn bộ khóa hồi quy trước đó; dưới đây là phần nối tiếp đã gộp lên `main` (`#499..#552`, trong đó PR anh em `#507` nằm ngoài bộ đếm gốc của Viện như `#495`):
+Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương thích toàn bộ khóa hồi quy trước đó; dưới đây là phần nối tiếp đã gộp lên `main` (`#502..#552`, trong đó PR anh em `#507` nằm ngoài bộ đếm gốc của Viện như `#495`; cộng thêm `#508` của Đợt 101 đủ tròn `25` PR: `100 + 25 = 125`):
 
 ### 5.1. Danh mục `10` chuyên khảo mới (`48..57`)
 
@@ -102,23 +102,23 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 | 49 | `49-PHI-HOA-TU-HOA-TRUNG-PHUNG-VA-THIEN-THUONG-SU-518K.md` | *Phi Hóa* Tứ Hóa trùng phùng & *Thiên Thương / Thiên Sứ* trên `518.400` lá | `#509` |
 | 50 | `50-NGU-HANH-SAO-TAI-CUNG-VS-3-BANG-DO-SANG-168-O.md` | Kiểm định `sao_tai_cung()` × `3` bảng độ sáng (`168` ô, `20.000` hoán vị) | `#510` |
 | 51 | `51-HANH-PHU-3-SAO-SONG-HANH-VA-PHAN-RA-HUNG-THANG-Q27.md` | Bác bỏ hành phụ `3` sao song hành & phân rã thiên lệch `HUNG THẮNG` (`Q27`) | `#515` |
-| 52 | `52-KIEM-DINH-4-CAU-TRUC-AN-BANG-DO-SANG-168-O.md` | Kiểm định `4` cấu trúc ẩn bảng độ sáng (`168` ô; trục đối cung `p=0,00005`) | `#517` |
-| 53 | `53-DINH-LY-TACH-DOI-NHAT-NGUYET-VA-12-SAO-168-O.md` | Định lý tách đôi *Nhật–Nguyệt* & `12` sao (`96,0%`, `p=0,00005`) | `#518` |
+| 52 | `52-KIEM-DINH-4-CAU-TRUC-AN-BANG-DO-SANG-168-O.md` | Kiểm định `4` cấu trúc ẩn bảng độ sáng (`168` ô; đối cung *Tân Biên* `p=0,00005`, *Trung Châu* `p=0,0013`, *Toàn Thư* `p=0,011749`) | `#517` |
+| 53 | `53-DINH-LY-TACH-DOI-NHAT-NGUYET-VA-12-SAO-168-O.md` | Định lý tách đôi *Nhật–Nguyệt* & `12` sao (`91,04%–96,0%`, `p=0,00005–0,00015`) | `#518` |
 | 54 | `54-NHOM-DOI-XUNG-D12-KLEIN4-VA-15-CAP-TRUC-168-O.md` | Nhóm đối xứng `D₁₂`, `Z₂ × Z₂` (*Tân Biên*) & cặp trục *Tứ Mộ* (*Trung Châu*) | `#529` |
 | 55 | `55-PHA-HE-D12-5-BANG-CHINH-TINH-VA-46-O-PHU-TINH.md` | Phả hệ `D₁₂` trên `5` bảng chính tinh & `46` ô phụ tinh (`180°`: `36/46 = 78,26%`) | `#532` |
 | 56 | `56-GIAI-PHAU-DUONG-CONG-VAN-HAN-LIFE-ARC-VA-ANCHOR-15.md` | Đường cong `life_arc` (`diem_quay = 100%`, `TĨNH = 0%`) & lệch tháng âm `2026` | `#537` |
 | 57 | `57-DAI-SO-LUU-NGUYET-NGU-HO-DON-VA-TRUNG-DIEP-LUU-TRU.md` | Đại số *Lưu Nguyệt* (`30/60` mất phụ tinh), đẳng thức `Z₁₂` lưu trú & *parity* `17,3333%` | `#550` |
 
-### 5.2. Các bản vá lỗi chạy thật & dọn sạch phát ngôn đã gộp (`#503..#552`)
+### 5.2. Các bản vá lỗi chạy thật, cập nhật mục lục & dọn sạch phát ngôn đã gộp (`#503..#552`)
 
 - **Vá thuật toán & dữ liệu sống:**
   - `#507` *(nhánh anh em)*: khôi phục khóa `"Kỵ"` ở `engine/tu_vi/phu_the/nen.py:182` (`0 → 35.424 / 518.400`).
   - `#531` (Đợt 117): sửa `Q26` khôi phục *Bạch Hổ* qua `thai_tue_belt`, gỡ sao lạc *Phi Xà* (`240 → 600 / 17.280`) & trung tính hóa `Q22`/`Q128`.
   - `#536` (Đợt 119): `CungPhuTheBacPhaiPanel.vue` `ruleColor()` ưu tiên `is_neutral` trước `is_cat`.
   - `#539` (Đợt 121): thống nhất ưu tiên `is_neutral` cho `Q40` (`576 → 0` lọt `diem_cat_cross`).
-  - `#547` (Đợt 124): trung tính hóa nhánh cân bằng `Q103` (`3.650 → 0` cảnh báo oan trên `518.400` lá; trên `3.650` lá cân bằng: `2.112 / 1.094 / 444 → 1.612 / 1.538 / 500`).
+  - `#547` (Đợt 124): trung tính hóa nhánh cân bằng `Q103` (`3.650 → 0` cảnh báo oan trên `518.400` lá; trên `3.650` lá cân bằng, trục `HUNG THẮNG / CÁT THẮNG / HÒA`: `2.112 / 1.094 / 444 → 1.612 / 1.538 / 500`).
   - `#551` (Đợt 126): an đủ `4` phụ tinh hóa được ở `luu_nguyet_rhythm()` (`30/60 → 0/60` tháng, `36/240 → 0/240` ô mất cung đích).
   - `#552` (Đợt 127): `tu_tuc_reader.py` nhận mã chuẩn `ham_tri` (`+960 / 17.280` lá, đổi `xu_huong` `624` lá) & Việt hóa `GIAM_CON` (`6.872 → 0` rò `snake_case`).
-- **Bảo mật, quyền riêng tư & đóng ca QA (`Ca 302`, `Ca 303`):**
-  - `#503` (Đợt 104), `#512` (Đợt 108 — gỡ `10` ghi chú riêng), `#520` (Đợt 113), `#523` (Đợt 110), `#527` (Đợt 114 — sửa offset *Phu Thê* `−2`), `#530` (Đợt 116), `#543` (Đợt 122 — đóng trọn `2` P1 của `Ca 303`), `#545` (Đợt 123 — làm sạch `4` tệp JSON công khai Q4).
-  - Các PR dọn ghi chú `Ca 303b` & P2 `#545` đang chạy kiểm tự động trên GitHub được theo dõi ngoài mục này và sẽ cập nhật ở mốc kế tiếp.
+- **Bảo mật, quyền riêng tư, mục lục & đóng `Ca 303`:**
+  - `#503` (Đợt 104), `#508` (Đợt 101 — tổng mục lục mốc `100` PR & `47` chuyên khảo), `#512` (Đợt 108 — gỡ `10` ghi chú riêng), `#520` (Đợt 113), `#523` (Đợt 110), `#527` (Đợt 114 — sửa offset *Phu Thê* `−2`), `#530` (Đợt 116), `#543` (Đợt 122 — đóng trọn `2` P1 của `Ca 303`), `#545` (Đợt 123 — làm sạch `4` tệp JSON công khai Q4).
+  - Các PR nối tiếp sau mốc này (`#554` P2 `#545`, cùng `#556` và `#557` xử lý phần `Ca 303b` của Tử Vi; riêng `#549` thuộc phần Kinh Dịch/hằng ngày đã gộp trước đó) sẽ được cập nhật ở mốc kế tiếp.
