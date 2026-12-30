@@ -349,6 +349,32 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
     assert "<table>" not in not_table
 
 
+def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
+    import time
+
+    assert restored_books._escape_inline_md("*Chú thích*") == "<em>Chú thích</em>"
+    assert restored_books._escape_inline_md("**Chữ *nghiêng* đậm**") == "<strong>Chữ <em>nghiêng</em> đậm</strong>"
+    assert restored_books._escape_inline_md("***Tựa***") == "<strong><em>Tựa</em></strong>"
+    assert restored_books._escape_inline_md("`a*b*c` và 2 * 3 * 4") == "<code>a*b*c</code> và 2 * 3 * 4"
+    assert (
+        restored_books._escape_inline_md("[Xem](https://example.com/a*b*c)")
+        == '<a href="https://example.com/a*b*c">Xem</a>'
+    )
+
+    t0 = time.perf_counter()
+    res = restored_books._escape_inline_md("*a " * 40000)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.5, f"ReDoS regression on italic: {elapsed:.3f}s"
+    assert res.startswith("*a *a ")
+
+    # Unclosed ** with no matching closer must also stay linear
+    t1 = time.perf_counter()
+    res2 = restored_books._escape_inline_md("**a " * 20000)
+    elapsed2 = time.perf_counter() - t1
+    assert elapsed2 < 0.5, f"ReDoS regression on bold: {elapsed2:.3f}s"
+    assert res2.startswith("**a **a ")
+
+
 def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
     forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
     for slug in (
