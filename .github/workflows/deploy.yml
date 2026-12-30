@@ -7,9 +7,8 @@ on:
       - '**.md'
       - 'docs/**'
       - '.gitignore'
-      # Phi-runtime — KHÔNG vào image (tránh deploy no-op). LƯU Ý: KHÔNG ignore cả
-      # data/** vì Dockerfile embed data/{tu_vi,seeds,restored_books,hermes_yi/skills}.
-      - 'data/published/**'
+      # LƯU Ý: KHÔNG ignore data/** hay data/published/** vì Dockerfile embed
+      # data/{tu_vi,seeds,restored_books,hermes_yi/skills,published/*.pdf công cộng}.
       # KHÔNG bỏ qua tests/** và scripts/** (trước 2026-12-04 có bỏ qua): toàn bộ định nghĩa của
       # cổng nằm ở đó (scripts/ci/gate.sh, tests/gate_files.txt, tests/api_route_inventory.txt,
       # từng tệp test). Lượt đẩy A làm cổng đỏ → không deploy; lượt đẩy B sửa đúng chỗ nhưng chỉ
