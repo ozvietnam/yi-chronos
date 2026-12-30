@@ -179,7 +179,7 @@ def _detect_hoa_ki(la_so: dict, branch_idx: int) -> list[str]:
     if not isinstance(tu_hoa, dict):
         return []
     chinh_tinh_at = [s for s, i in la_so.get("chinh_tinh", {}).items() if i == branch_idx]
-    hoa_ki_star = tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")
+    hoa_ki_star = tu_hoa.get("Kỵ") or tu_hoa.get("Hóa Kỵ") or tu_hoa.get("hoa_ki") or tu_hoa.get("ki")
     if hoa_ki_star and hoa_ki_star in chinh_tinh_at:
         return [hoa_ki_star]
     return []

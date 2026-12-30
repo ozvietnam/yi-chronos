@@ -157,7 +157,7 @@ def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[s
     return payload_json, files
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=4)
 def _load_pack_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
@@ -216,7 +216,6 @@ def nhan_tuong_sach_12_tang(
     """Đọc các chuyên khảo 12 tầng Nhân Tướng (`core` = 19, `all` = đủ 36 chuyên khảo đã lọc trường công khai)."""
     if not _PACK_PATH.is_file():
         raise HTTPException(status_code=404, detail="Chưa tìm thấy gói sách 12 tầng Nhân Tướng.")
-    data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
     if scope == "all":
         seen_slugs: set[str] = set()
         monos: list[dict[str, Any]] = []
@@ -235,6 +234,7 @@ def nhan_tuong_sach_12_tang(
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
     else:
+        data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
         monos = list(data.get("monographs") or ())
         cards = list(data.get("rule_cards") or ())
         pack_id = data.get("pack_id")
