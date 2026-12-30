@@ -13,6 +13,9 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
+from skyfield.framelib import ecliptic_frame
+
 from engine.sky import (
     BODY_EPHEMERIS_KEYS,
     _ecliptic_longitude,
@@ -111,6 +114,12 @@ def _bisect_aspect_date(
     return lo + (hi - lo) / 2
 
 
+def _ecliptic_longitudes_vec(earth_at, body) -> np.ndarray:
+    """Vectorized geocentric apparent ecliptic longitudes in [0, 360)."""
+    _, lon, _ = earth_at.observe(body).apparent().frame_latlon(ecliptic_frame)
+    return np.atleast_1d(lon.degrees % 360.0)
+
+
 def compute_life_timeline(
     birth_dt: datetime,
     span_years: int = 90,
@@ -119,73 +128,135 @@ def compute_life_timeline(
     """Compute major life milestones from birth_dt to birth_dt + span_years.
 
     birth_dt: timezone-aware datetime. Naive is treated as UTC.
+    Uses vectorized Skyfield evaluations per unique planet so a 90-year scan
+    preserves exact apparent DE440s positions while avoiding thousands of
+    scalar ephemeris calls.
     """
+    if step_days <= 0:
+        raise ValueError("step_days must be positive")
+
     if birth_dt.tzinfo is None:
         birth_dt = birth_dt.replace(tzinfo=timezone.utc)
     else:
         birth_dt = birth_dt.astimezone(timezone.utc)
 
-    eph, ts = _load_ephemeris()
-    natal_lons = _natal_longitudes(eph, ts, birth_dt)
-
     end_dt = birth_dt + timedelta(days=365.25 * span_years)
     step = timedelta(days=step_days)
 
-    milestones: list[Milestone] = []
-    seen: set[tuple[str, str, float, str]] = set()
+    dates: list[datetime] = []
+    cur_dt = birth_dt
+    while cur_dt <= end_dt:
+        dates.append(cur_dt)
+        cur_dt = cur_dt + step
+    if len(dates) < 2:
+        return []
 
+    eph, ts = _load_ephemeris()
+    earth = eph["earth"]
+
+    unique_transits = tuple(dict.fromkeys(m[0] for m in MILESTONE_DEFS))
+    unique_natals = tuple(dict.fromkeys(m[2] for m in MILESTONE_DEFS))
+    extra_natals = tuple(n for n in unique_natals if n not in unique_transits)
+
+    # Evaluate coarse grid (index 0 == birth_dt) once per unique planet so
+    # natal_lon == coarse_lons[name][0] bit-for-bit, avoiding spurious
+    # floating-point zero-crossings (age 0.0 "returns") at birth_dt.
+    earth_grid = earth.at(ts.from_datetimes(dates))
+    coarse_lons: dict[str, np.ndarray] = {
+        name: _ecliptic_longitudes_vec(earth_grid, eph[BODY_EPHEMERIS_KEYS[name]])
+        for name in unique_transits
+    }
+    natal_lons: dict[str, float] = {
+        name: float(coarse_lons[name][0]) for name in unique_transits
+    }
+    if extra_natals:
+        earth_birth = earth.at(ts.from_datetime(birth_dt))
+        for name in extra_natals:
+            natal_lons[name] = float(
+                _ecliptic_longitudes_vec(earth_birth, eph[BODY_EPHEMERIS_KEYS[name]])[0]
+            )
+
+    # Group candidate coarse crossings by transit body for batched bisection.
+    pending: dict[str, list[tuple[int, str, float, str, str, datetime, datetime, float]]] = {}
     for transit_name, target_angle, natal_name, label, importance in MILESTONE_DEFS:
         natal_lon = natal_lons[natal_name]
-        transit_key = BODY_EPHEMERIS_KEYS[transit_name]
         target_point = (natal_lon + target_angle) % 360.0
-
-        prev_dt = birth_dt
-        prev_lon, _ = _ecliptic_longitude(eph, transit_key, ts.from_datetime(prev_dt))
-        prev_diff = _signed_diff(prev_lon, target_point)
-        cur_dt = prev_dt + step
-
-        while cur_dt <= end_dt:
-            cur_lon, _ = _ecliptic_longitude(eph, transit_key, ts.from_datetime(cur_dt))
-            cur_diff = _signed_diff(cur_lon, target_point)
-
-            crossed = (
-                prev_diff * cur_diff < 0
-                and abs(prev_diff) < 30.0
-                and abs(cur_diff) < 30.0
+        diffs = (coarse_lons[transit_name] - target_point + 540.0) % 360.0 - 180.0
+        prev_diffs = diffs[:-1]
+        cur_diffs = diffs[1:]
+        crossed_mask = (
+            (prev_diffs * cur_diffs < 0)
+            & (np.abs(prev_diffs) < 30.0)
+            & (np.abs(cur_diffs) < 30.0)
+        )
+        for idx in np.nonzero(crossed_mask)[0]:
+            i = int(idx)
+            pending.setdefault(transit_name, []).append(
+                (
+                    target_angle,
+                    natal_name,
+                    float(target_point),
+                    label,
+                    importance,
+                    dates[i],
+                    dates[i + 1],
+                    float(prev_diffs[i]),
+                )
             )
-            if crossed:
-                exact = _bisect_aspect_date(
-                    eph, ts, transit_key, natal_lon, float(target_angle), prev_dt, cur_dt
+
+    milestones: list[Milestone] = []
+    for transit_name, items in pending.items():
+        body = eph[BODY_EPHEMERIS_KEYS[transit_name]]
+        lo = [it[5] for it in items]
+        hi = [it[6] for it in items]
+        d_lo = np.array([it[7] for it in items], dtype=float)
+        targets = np.array([it[2] for it in items], dtype=float)
+
+        for _ in range(50):
+            active = [
+                i
+                for i in range(len(items))
+                if (hi[i] - lo[i]).total_seconds() >= 3600 and d_lo[i] != 0.0
+            ]
+            if not active:
+                break
+            mids = [lo[i] + (hi[i] - lo[i]) / 2 for i in active]
+            mid_lons = _ecliptic_longitudes_vec(earth.at(ts.from_datetimes(mids)), body)
+            d_mid = (mid_lons - targets[active] + 540.0) % 360.0 - 180.0
+            for k, i in enumerate(active):
+                dm = float(d_mid[k])
+                if d_lo[i] * dm <= 0:
+                    hi[i] = mids[k]
+                else:
+                    lo[i] = mids[k]
+                    d_lo[i] = dm
+
+        exact_dts = [
+            lo[i] if d_lo[i] == 0.0 else lo[i] + (hi[i] - lo[i]) / 2
+            for i in range(len(items))
+        ]
+        exact_lons = _ecliptic_longitudes_vec(earth.at(ts.from_datetimes(exact_dts)), body)
+
+        # Keep all crossings — retrograde triple-hits are real.
+        for i, (target_angle, natal_name, _tp, label, importance, _lo, _hi, _dl) in enumerate(items):
+            exact = exact_dts[i]
+            age = (exact - birth_dt).total_seconds() / (365.25 * 86400.0)
+            sign, sign_deg = _longitude_to_sign(float(exact_lons[i]))
+            date_iso = exact.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            milestones.append(
+                Milestone(
+                    date_utc=date_iso,
+                    age_years=round(age, 3),
+                    transit_body=transit_name,
+                    natal_body=natal_name,
+                    aspect_type=ASPECT_TYPE_VI[target_angle],
+                    aspect_angle=float(target_angle),
+                    label_vi=label,
+                    importance=importance,
+                    transit_sign=sign,
+                    transit_degree=round(sign_deg, 3),
                 )
-                age = (exact - birth_dt).total_seconds() / (365.25 * 86400.0)
-                lon_at, _ = _ecliptic_longitude(eph, transit_key, ts.from_datetime(exact))
-                sign, sign_deg = _longitude_to_sign(lon_at)
-                date_iso = exact.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-                # Dedup: triple-crossings within ~10 days collapse to first.
-                key = (transit_name, natal_name, float(target_angle), date_iso[:7])
-                if key in seen:
-                    pass  # keep all crossings — retrograde triple-hits are real
-                seen.add(key)
-
-                milestones.append(
-                    Milestone(
-                        date_utc=date_iso,
-                        age_years=round(age, 3),
-                        transit_body=transit_name,
-                        natal_body=natal_name,
-                        aspect_type=ASPECT_TYPE_VI[target_angle],
-                        aspect_angle=float(target_angle),
-                        label_vi=label,
-                        importance=importance,
-                        transit_sign=sign,
-                        transit_degree=round(sign_deg, 3),
-                    )
-                )
-
-            prev_dt = cur_dt
-            prev_diff = cur_diff
-            cur_dt = cur_dt + step
+            )
 
     milestones.sort(key=lambda m: m.age_years)
     return milestones

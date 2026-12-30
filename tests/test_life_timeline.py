@@ -102,3 +102,24 @@ def test_waning_square_270_included(sample_milestones):
     ]
     assert len(saturn_waning) >= 1
     assert 20.0 < saturn_waning[0].age_years < 24.0
+
+
+def test_zero_span_and_invalid_step_days():
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    assert compute_life_timeline(birth, span_years=0) == []
+    with pytest.raises(ValueError):
+        compute_life_timeline(birth, span_years=10, step_days=0)
+
+
+def test_90y_timeline_stays_fast_regression(sample_milestones):
+    """Khóa hồi quy hiệu năng [CR-P1-03]: tránh quay lại quét vô hướng Skyfield (~7-73s)."""
+    import time
+
+    birth = datetime(1988, 6, 5, 16, 30, tzinfo=timezone.utc)
+    # Ephemeris đã warm-up bởi fixture `sample_milestones`
+    t0 = time.perf_counter()
+    res = compute_life_timeline(birth, span_years=90)
+    elapsed_s = time.perf_counter() - t0
+    assert len(res) == 51
+    assert all(m.age_years > 0.1 for m in res), "không được phát sinh mốc hồi quy giả tại thời điểm sinh (age 0.0)"
+    assert elapsed_s < 2.5, f"compute_life_timeline(90y) quá chậm: {elapsed_s:.3f}s"
