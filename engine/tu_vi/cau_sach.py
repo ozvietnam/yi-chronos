@@ -47,6 +47,14 @@ BO_CUC = {
 _NANG = re.compile(r"(?<!\w)(chết|tử vong|chết yểu|yểu|tù|tù tội|gó?a|hình khắc|khắc (?:cha|mẹ|vợ|chồng|con|thê|phu|tử)|tự (?:tử|sát|hại|vẫn|ải|hủy|huỷ)|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống|dâm|kỹ nữ|"
                    r"hạ tiện|đê tiện|cùng khốn|tai nạn|tàn tật|hỏa hoạn|mù|cụt|không thọ|giảm thọ|đoản thọ|đoản mệnh|mất sớm|sinh ly|tử biệt|ly hôn|ly dị|đứt đoạn|thay lòng|bạc bẽo|"
                    r"tham ô|trộm|trộm cắp|trộm cướp|gian phi|gian trá|hèn hạ|hèn kém|ngu đần|ngu dại|bần cùng|bần hàn|bần tiện)(?!\w)", re.I)
+def co_nang(chu: str) -> bool:
+    """Kiểm câu quá nặng sau khi chuẩn hoá NFC, xoá ký tự ẩn và xử lý dấu */_."""
+    from engine.tu_vi.cross_school import _safety_forms
+
+    joined, spaced = _safety_forms(chu)
+    return bool(_NANG.search(joined) or _NANG.search(spaced))
+
+
 _SANG = re.compile(r"(?<!\w)(miếu|vượng|đắc địa)(?!\w)", re.I)
 _TOI = re.compile(r"(?<!\w)(hãm|lạc hãm)(?!\w)", re.I)
 # Câu nối tiếp câu trước, đứng riêng thì cụt.
@@ -159,7 +167,7 @@ def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str,
     o_day = {s for s, p in (vi_tri or {}).items() if IDX_TO_CHI[p % 12] == cung["chi"]}
     for x in cung["cau"]:
         van = x["nguyen_van"] or ""
-        if not x["la_loi_sach"] or x["chua_chac"] or x["benh_nang"] or x["muon"] or _NANG.search(van) or _loi_quet(van) or _KE_RIENG.search(van):
+        if not x["la_loi_sach"] or x["chua_chac"] or x["benh_nang"] or x["muon"] or co_nang(van) or _loi_quet(van) or _KE_RIENG.search(van):
             continue
         if not (loc or x["chinh"]) or _trai_do_sang(van, x["sao"], cung["chi"]) or _hoa_khong_co(van, tu_hoa or {}):
             continue
