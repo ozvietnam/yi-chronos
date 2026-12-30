@@ -297,7 +297,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
       <div v-if="llmError" class="lvd-error">{{ llmError }}</div>
       <div v-if="llmNarrative" class="llm-result">
         <div v-if="llmMeta" class="llm-meta">
-          Nguồn: <b>{{ llmMeta.provider }}</b> · Mô hình: {{ llmMeta.model }} · Từ mã: {{ llmMeta.tokens }} · Mẫu lặp: {{ llmMeta.patterns }}
+          Số mẫu lặp đối chiếu: {{ llmMeta.patterns }}
         </div>
         <article class="llm-narrative" v-html="renderMarkdown(llmNarrative)"></article>
       </div>

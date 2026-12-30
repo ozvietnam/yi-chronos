@@ -1436,8 +1436,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
                   </div>
                 </template>
                 <small class="cdk-deep-meta">
-                  Provider: {{ getDeepInterpSlot(selectedBranchInfo.branch).data.provider }} ·
-                  {{ getDeepInterpSlot(selectedBranchInfo.branch).data.from_bulk ? 'Đã luận cùng 12 cung' : 'Đã lưu wiki ✓' }}
+                  {{ getDeepInterpSlot(selectedBranchInfo.branch).data.from_bulk ? 'Đã luận cùng 12 cung' : 'Đã lưu sẵn ✓' }}
                   <span v-if="cdkIsCached(getDeepInterpSlot(selectedBranchInfo.branch).data)" class="cdk-cache-note">
                     · ✅ Bản đã lưu — xem lại miễn phí
                   </span>

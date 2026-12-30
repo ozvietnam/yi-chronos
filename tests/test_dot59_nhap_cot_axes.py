@@ -22,12 +22,26 @@ def test_nhap_cot_dual_axes_and_legacy_category_preserved() -> None:
     assert Counter(x["auspiciousness"] for x in items) == {"cát": 10, "hung": 7, None: 1}
 
     by_star = {x["star"]: x for x in items}
-    assert by_star["Khố Quán"]["polarity"] == "hỗn_hợp"
-    assert by_star["Khố Quán"]["auspiciousness"] == "cát"
-    assert by_star["Phúc Lộc"]["polarity"] == "dương"
-    assert by_star["Phúc Lộc"]["auspiciousness"] == "cát"
-    assert by_star["Thiên Hư"]["polarity"] == "âm"
-    assert by_star["Thiên Hư"]["auspiciousness"] is None
-    for x in items:
-        assert x["polarity"] in ("dương", "âm", "hỗn_hợp")
-        assert x["auspiciousness"] in ("cát", "hung", None)
+    expected = {
+        "Tử Vi": ("dương", "cát"),
+        "Thiên Hư": ("âm", None),
+        "Thiên Quý": ("âm", "cát"),
+        "Thiên Ấn": ("dương", "cát"),
+        "Thiên Thọ": ("dương", "cát"),
+        "Hồng Loan": ("âm", "cát"),
+        "Khố Quán": ("hỗn_hợp", "cát"),
+        "Văn Xương": ("dương", "cát"),
+        "Phúc Lộc": ("dương", "cát"),
+        "Thiên Trượng": ("dương", "hung"),
+        "Mao Đầu": ("âm", "hung"),
+        "Thiên Dị": ("âm", "hung"),
+        "Thiên Nhận (Kình Dương)": ("âm", "hung"),
+        "Thiên Diêu": ("dương", "hung"),
+        "Thiên Hình": ("âm", "hung"),
+        "Thiên Khốc": ("âm", "hung"),
+        "Thiên Khố": ("dương", "cát"),
+        "Thiên Quán": ("âm", "cát"),
+    }
+    assert set(by_star.keys()) == set(expected.keys())
+    for star, (exp_pol, exp_ausp) in expected.items():
+        assert (by_star[star]["polarity"], by_star[star]["auspiciousness"]) == (exp_pol, exp_ausp), star
