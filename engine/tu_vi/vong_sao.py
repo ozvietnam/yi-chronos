@@ -65,7 +65,6 @@ def _db() -> "sqlite3.Connection | None":
 
 
 def _words(s: str) -> set:
-    import re
     return set(re.sub(r"[^\w\s]", " ", (s or "").lower()).split())
 
 
@@ -73,8 +72,28 @@ _VONG_SAO_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     # An toàn tâm lý P0: giữ nguyên ngữ cảnh sao cổ, không hiển thị phát ngôn tự sát/tự hại (không chạm thuật ngữ 'Tự tử' = con nuôi)
     (re.compile(r"chủ về nhảy sông tự tử\.\s*\.\.\.\s*Liêm Phá Hỏa Tinh hãm địa vô cát tới cứu gia kị tự sát thân vong\.?", re.I),
      "sách cổ cảnh báo giai đoạn áp lực tâm lý rất mạnh khi thiếu cát tinh hỗ trợ; cần giữ cân bằng tinh thần và tìm chia sẻ chuyên môn khi cần."),
-    (re.compile(r"\(?theo cách cổ có thể chủ tự vẫn/đầu sông\)?", re.I),
+    (re.compile(r"\(theo cách cổ có thể chủ tự vẫn/đầu sông\)", re.I),
+     "(theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần)"),
+    (re.compile(r"(?<![(;—–,])\s+theo cách cổ có thể chủ tự vẫn/đầu sông", re.I),
+     ", theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần"),
+    (re.compile(r"theo cách cổ có thể chủ tự vẫn/đầu sông", re.I),
      "theo cách cổ ghi nhận rủi ro áp lực tâm lý nặng; cần lắng nghe, giữ an toàn và tìm hỗ trợ chuyên môn khi cần"),
+    (re.compile(r"có ý gieo mình xuống sông\s*\(cảnh báo tự hủy\)", re.I),
+     "dễ rơi vào áp lực tâm lý nặng theo cách ghi cổ điển (cần giữ an toàn tinh thần)"),
+    (re.compile(r"\(gieo mình/chết đuối\)", re.I),
+     "(cách ghi cổ cảnh báo rủi ro nặng, cần giữ an toàn)"),
+    (re.compile(r"\bgieo mình xuống sông\b", re.I),
+     "trải qua biến cố nặng theo điển cổ"),
+    (re.compile(r"\bgieo mình\b", re.I),
+     "áp lực tâm lý rất nặng"),
+    (re.compile(r"\bnguy cơ tự hủy\b", re.I),
+     "áp lực tâm lý rất mạnh (cần chăm sóc tinh thần kịp thời)"),
+    (re.compile(r"\btự hủy\b", re.I),
+     "áp lực tâm lý nặng"),
+    (re.compile(r"\btự hại\b", re.I),
+     "áp lực tâm lý nặng"),
+    (re.compile(r"\bchán sống\b", re.I),
+     "suy giảm động lực sống (cần chia sẻ kịp thời)"),
     (re.compile(r"hạn chủ đầu sông\b", re.I),
      "hạn ghi nhận rủi ro áp lực tâm lý nặng theo cách diễn đạt cổ điển (cần giữ an toàn tinh thần)"),
     (re.compile(r"\bđầu sông\b", re.I), "áp lực tâm lý nặng"),
@@ -88,7 +107,9 @@ _VONG_SAO_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\btự sát thân vong\b", re.I), "áp lực tâm lý rất nặng"),
     (re.compile(r"\btự sát\b", re.I), "áp lực tâm lý nặng"),
     (re.compile(r"\btự vẫn\b", re.I), "áp lực tâm lý nặng"),
-    # Dọn các vết nội bộ đặc thù của bảng sao_noi_dung
+    # Dọn các vết nội bộ đặc thù của bảng sao_noi_dung (trước sanitize_public_text để không cụt 'của.')
+    (re.compile(r"\s+của\s+Iron(?:\s+Rule)?\s*#?\d+\b", re.I), ""),
+    (re.compile(r"(^|[.!?]\s+)Paradigm\b"), r"\1Góc nhìn"),
     (re.compile(r"\bCross-ref\s+trực tiếp với bản Hán\s+passage\s+\d+\.?", re.I), ""),
     (re.compile(r"\bpassage\s+\d+\.?", re.I), ""),
     (re.compile(r"\bengine gọi tắt\b", re.I), "tên gọi tắt"),
@@ -103,7 +124,8 @@ def _clean_vong_sao_text(text: str) -> str:
     # Làm sạch dấu câu sau khi cắt 'Iron Rule #...' hoặc 'Cross-ref...'
     out = re.sub(r"\(\s*[—–-]\s*theo\s*\.\s*\)", "", out)
     out = re.sub(r"[—–-]\s*\.\s*$", ".", out)
-    out = re.sub(r"\s{2,}", " ", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()
 
 
