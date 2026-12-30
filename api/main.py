@@ -1259,8 +1259,8 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
 
             nxt = local_dt.date() + _td(days=1)
             lunar_zi = solar_to_lunar(nxt.day, nxt.month, nxt.year, tz_offset_hours)
-            civil_s = f"{lunar.day:02d}/{lunar.month:02d}/{lunar.year}"
-            zi_s = f"{lunar_zi.day:02d}/{lunar_zi.month:02d}/{lunar_zi.year}"
+            civil_s = f"{lunar.day:02d}/{lunar.month:02d}{' nhuận' if lunar.is_leap else ''}/{lunar.year}"
+            zi_s = f"{lunar_zi.day:02d}/{lunar_zi.month:02d}{' nhuận' if lunar_zi.is_leap else ''}/{lunar_zi.year}"
             res_payload["early_zi_lunar_date"] = zi_s
             res_payload["early_zi_note"] = (
                 f"Âm lịch dân sự {civil_s} · theo phép Tý sớm (từ 23:00) khi lập lá số tính sang {zi_s}."
