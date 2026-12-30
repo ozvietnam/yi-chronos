@@ -3,7 +3,7 @@
   "method": "cheiro_chaldean",
   "source": "Cheiro's Book of Numbers — Chapters III–XI (OCR)",
   "journal": "docs/design/than-so-cheiro-tham-nhuan-vong-C1.md + C2",
-  "paradigm": "Đọc đồng dạng (quan số → hiểu tính). KHÔNG predict cát/hung. Mệnh = động từ. Đa phái: ngày sinh Cheiro và ngày sinh Decoz khác nhau thì trình bày song song cả hai.",
+  "paradigm": "Đọc đồng dạng (quan số → hiểu tính). KHÔNG dự đoán cát/hung. Mệnh = động từ. Đa phái: ngày sinh Cheiro và ngày sinh Decoz khác nhau thì trình bày song song cả hai.",
   "disclaimer": "Cheiro's Book of Numbers is public domain (UK/US). Attribution required. Not medical/financial advice.",
   "numbers": {
     "1": {
