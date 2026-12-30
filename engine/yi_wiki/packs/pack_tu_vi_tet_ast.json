@@ -2150,7 +2150,7 @@
         "value": true
       },
       "primary_statement_vi": "Với năm âm lịch thường gồm 12 tháng, hãy xác định cung Lưu Niên theo đúng địa chi năm mới và giữ góc nhìn xác suất nền 8,33% cho mỗi cung chức trước khi đối chiếu yếu tố riêng của lá số.",
-      "reversed_statement_vi": "Khi năm âm lịch có tháng nhuận (co_thang_nhuan = true), không nén gượng 13 tháng vào 12 ô; hãy mở song song quy ước tháng trước và tháng sau để tách bạch biên lịch.",
+      "reversed_statement_vi": "Khi năm âm lịch có tháng nhuận, không nén gượng 13 tháng vào 12 ô; hãy mở song song quy ước tháng trước và tháng sau để tách bạch biên lịch.",
       "why_root_vi": "Phép xoay địa chi mod 12 tạo ra chu kỳ 12 năm cố định: mọi cung đều lần lượt đến lượt mỗi 12 năm, không phải tín hiệu hiếm.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2196,7 +2196,7 @@
         "value": true
       },
       "primary_statement_vi": "Ở nửa đầu tháng nhuận (mùng 1–15), nhiều bản cổ truyền xếp theo tháng chính trước đó; tuy vậy hệ thống vẫn nên ghi chú minh bạch sự khác biệt giữa ba trường phái.",
-      "reversed_statement_vi": "Khi rơi từ ngày 16 tháng nhuận trở đi (thang_nhuan_tu_nua_sau = true), cách chia nửa tháng chuyển sang tháng kế tiếp nên bắt buộc trình bày song phương án để người đọc tự đối chiếu.",
+      "reversed_statement_vi": "Khi rơi từ ngày 16 tháng nhuận trở đi, cách chia nửa tháng chuyển sang tháng kế tiếp nên bắt buộc trình bày song phương án để người đọc tự đối chiếu.",
       "why_root_vi": "Chu kỳ Meton gồm 7 tháng nhuận trong 19 năm âm lịch khiến 36,84% số năm phải xử lý bài toán biên 13 tháng ánh xạ vào 12 cung.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2242,7 +2242,7 @@
         "value": true
       },
       "primary_statement_vi": "Sau thời điểm giao năm âm lịch mùng 1 Tết, áp dụng trực tiếp công thức (2 * (chi_so_can_nam % 5) + 2) mod 10 để xác định can tháng Giêng rồi tiến thuận 12 tháng.",
-      "reversed_statement_vi": "Khi còn trước Giao thừa (tháng 1–2 dương lịch nhưng chưa qua mùng 1 Tết âm lịch, lech_can_nam_giao_thua = true), bắt buộc giữ can năm âm cũ thay vì lấy sớm năm dương mới.",
+      "reversed_statement_vi": "Khi còn trước Giao thừa (tháng 1–2 dương lịch nhưng chưa qua mùng 1 Tết âm lịch), bắt buộc giữ can năm âm cũ thay vì lấy sớm năm dương mới.",
       "why_root_vi": "Chu kỳ 60 Hoa Giáp nối 10 can × 12 tháng = 120 tháng đúng 2 vòng Lục Thập Giáp; do đó sau 5 năm can tháng Giêng lặp lại đúng vị trí.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2288,7 +2288,7 @@
         "value": true
       },
       "primary_statement_vi": "Với 6 can đồng thuận (gồm Đinh 2027: Thái Âm Lộc, Thiên Đồng Quyền, Thiên Cơ Khoa, Cự Môn Kỵ), có thể trình bày một bảng duy nhất mà không lo lệch phái trên cả 5 bảng đang cài đặt.",
-      "reversed_statement_vi": "Khi can năm là Mậu, Canh hoặc Nhâm (bat_dong_mau_canh_nham = true), bắt buộc gắn tên bảng phái đang tra trong 5 bảng (`mac_dinh`, `toan_thu_gian_the`, `toan_thu_ban_dich`, `trung_chau`, `thien_luong`).",
+      "reversed_statement_vi": "Khi can năm là Mậu, Canh hoặc Nhâm, bắt buộc gắn rõ tên bảng phái đang tra trong 5 bảng (Mặc định, Toàn Thư giản thể, Toàn Thư bản dịch, Trung Châu, Thiên Lương).",
       "why_root_vi": "Sáu can cố định tạo điểm tựa chung, nhưng ba can phân nhánh cho thấy lịch sử truyền bản Tứ Hóa chưa bao giờ là một khối đơn nhất.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2334,7 +2334,7 @@
         "value": true
       },
       "primary_statement_vi": "Khi chỉ trích nhãn Miếu, Vượng hoặc Hãm từ một cuốn sách, phải ghi rõ đó là quy ước của riêng ấn bản ấy vì cả 3 sách chỉ đồng thuận nguyên văn ở 41/161 ô (25,47%).",
-      "reversed_statement_vi": "Khi đã đối chiếu đủ 3 bảng (da_doi_chieu_3_ban = true), hãy hiển thị cụm Cổ Hán (Toàn Thư–Trung Châu) tách bạch khỏi cụm Việt Nam hiện đại (Tân Biên) và gắn cờ ô đảo ngược sáng↔hãm.",
+      "reversed_statement_vi": "Khi đã đối chiếu đủ 3 bảng, hãy hiển thị cụm Cổ Hán (Toàn Thư–Trung Châu) tách bạch khỏi cụm Việt Nam hiện đại (Tân Biên) và gắn cờ ô đảo ngược sáng↔hãm.",
       "why_root_vi": "Kiểm định Monte Carlo 20.000 phép hoán vị đã bác bỏ giả thuyết ngũ hành đơn giản sinh ra bảng độ sáng, đồng thời chứng minh tồn tại 2 cụm truyền bản riêng biệt.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2380,7 +2380,7 @@
         "value": true
       },
       "primary_statement_vi": "Đọc đóng góp duy lý của tác giả Đằng Sơn như một khung sắp xếp cấu trúc nhận thức và tự quan sát bản thân, đồng thời tôn trọng bối cảnh sáng tạo riêng của phái thứ 6.",
-      "reversed_statement_vi": "Bất cứ khi nào gặp thuật ngữ mượn uy tín vật lý hoặc sinh học (la_an_du_vat_ly = true), gắn cờ metaphor_not_proof và nêu rõ đó là hình ảnh ví von chứ không phải phép đo phòng thí nghiệm.",
+      "reversed_statement_vi": "Bất cứ khi nào gặp thuật ngữ mượn uy tín vật lý hoặc sinh học, gắn nhãn lưu ý ẩn dụ và nêu rõ đó là hình ảnh ví von chứ không phải phép đo phòng thí nghiệm.",
       "why_root_vi": "Nguyên tắc đồng dạng (isomorphism) chỉ giữ hiệu lực khi bảo toàn cấu trúc toán học kiểm chứng được; phép ví von tu từ không tự trở thành chứng cứ nhân quả vật lý.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2426,7 +2426,7 @@
         "value": true
       },
       "primary_statement_vi": "Coi Tam Hợp và Lục Hợp là ngôn ngữ văn hóa truyền thống chiếm tổng cộng 25,00% không gian 144 cặp ngẫu nhiên — đủ phổ biến để làm lời chúc đầu năm vui vẻ và cởi mở.",
-      "reversed_statement_vi": "Khi xuất hiện xu hướng thần thánh hóa cặp tuổi (co_xu_huong_than_thanh_hoa = true), hãy nhắc ngay rằng một phần tư dân số gặp nhau ngẫu nhiên đã thuộc nhóm Tam Hợp hoặc Lục Hợp.",
+      "reversed_statement_vi": "Khi xuất hiện xu hướng thần thánh hóa cặp tuổi, hãy nhắc ngay rằng một phần tư dân số gặp nhau ngẫu nhiên đã thuộc nhóm Tam Hợp hoặc Lục Hợp.",
       "why_root_vi": "Tỷ lệ 24/144, 12/144 và 72/144 là phân hoạch giải tích chính xác của các quan hệ đối xứng trên đa giác đều 12 đỉnh (nhóm nhị diện D_12).",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2472,7 +2472,7 @@
         "value": true
       },
       "primary_statement_vi": "Nhìn Lục Xung như góc nhìn đối diện bổ trợ tính đa chiều (hai người khác biệt thói quen có thể nhắc nhau tỉnh táo hơn), giữ tinh thần tôn trọng phong tục địa phương nhưng không gieo sợ hãi.",
-      "reversed_statement_vi": "Nếu có người định dùng nhãn Lục Xung/Lục Hại để từ chối hoặc loại người thân dịp xông đất (dung_de_loai_nguoi_xong_dat = true), nhắc rõ xác suất 16,67% ngẫu nhiên và ưu tiên tình cảm gia đình.",
+      "reversed_statement_vi": "Nếu có người định dùng nhãn Lục Xung/Lục Hại để từ chối hoặc loại người thân dịp xông đất, nhắc rõ xác suất 16,67% ngẫu nhiên và ưu tiên tình cảm gia đình.",
       "why_root_vi": "Quan hệ cực đối lập (đối xứng 180° trên Z_12) chỉ biểu thị hai pha bổ sung về mùa và phương vị, không mang bằng chứng nhân quả gây tai họa.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2518,7 +2518,7 @@
         "value": true
       },
       "primary_statement_vi": "Khi phép hợp tuổi cho kết quả hoàn toàn đối xứng f(a, b) == f(b, a), các nhãn cân bằng, tương trợ và cần giao tiếp khéo nhất quán tuyệt đối bất kể thứ tự hai người.",
-      "reversed_statement_vi": "Nếu phát hiện lệch thứ tự (f(a, b) != f(b, a), lech_thu_tu_ab_ba = true), coi đó là lỗi bất biến thuật toán cần chặn ngay chứ không được diễn giải thành thiên vị vai vế.",
+      "reversed_statement_vi": "Nếu phát hiện lệch thứ tự khi đổi chỗ hai người trong cặp tuổi, coi đó là lỗi bất biến thuật toán cần chặn ngay chứ không được diễn giải thành thiên vị vai vế.",
       "why_root_vi": "Tương tác giữa hai tọa độ ngang hàng thuộc quan hệ đối xứng trên tập tích S × S; lỗi không giao hoán phá vỡ tính nhất quán logic ngay từ đầu vào.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2564,7 +2564,7 @@
         "value": true
       },
       "primary_statement_vi": "Khi chỉ số trùng từ Jaccard giữa hai hồ sơ khác lá số nằm dưới ngưỡng 0,15, mỗi bài vận hạn phản ánh được sự khác biệt cấu trúc cung và sao riêng của hồ sơ đó.",
-      "reversed_statement_vi": "Khi chỉ số trùng từ vượt ngưỡng 0,15 (jaccard_vuot_nguong = true), phải gắn cờ cảnh báo văn mẫu chung chung và yêu cầu viết lại bám sát tổ hợp cung/sao cụ thể.",
+      "reversed_statement_vi": "Khi chỉ số trùng từ vượt ngưỡng 0,15, phải gắn cờ cảnh báo văn mẫu chung chung và yêu cầu viết lại bám sát tổ hợp cung/sao cụ thể.",
       "why_root_vi": "Hiệu ứng Forer/Barnum xuất hiện khi entropy thông tin giữa các đầu ra sụp về gần 0: nhiều lá số khác nhau nhưng nhận cùng một gói lời khuyên chung.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2610,7 +2610,7 @@
         "value": true
       },
       "primary_statement_vi": "Ở các ngày thông thường trong khung 23:00–23:59, nếu 14 chính tinh, Cục và Mệnh/Thân đều không đổi (nhóm 17,53%) thì không cần làm phiền khách bằng câu hỏi hiệu chuẩn.",
-      "reversed_statement_vi": "Khi sinh sát biên đêm Giao thừa 23:00–23:59 (giao_thua_23h = true), buộc mở Song Lá Dạ Tý vì có thể đổi đồng thời cả năm âm, can năm, Tứ Hóa lẫn toàn bộ 14 chính tinh.",
+      "reversed_statement_vi": "Khi sinh sát biên đêm Giao thừa 23:00–23:59, buộc mở Song Lá Dạ Tý vì có thể đổi đồng thời cả năm âm, can năm, Tứ Hóa lẫn toàn bộ 14 chính tinh.",
       "why_root_vi": "Khác biệt quy ước Dạ Tý (đổi ngày lúc 23:00 hay 00:00) tại ranh giới giao năm kích hoạt dịch chuyển đồng thời trên cả năm lớp lịch âm.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -2656,7 +2656,7 @@
         "value": true
       },
       "primary_statement_vi": "Đặt kinh nghiệm cổ nhân đúng vai trò tấm gương gợi nhắc quản trị năng lượng, tài chính và giao tiếp: giúp người đọc chủ động chuẩn bị thay vì trông chờ phép màu hay lo âu.",
-      "reversed_statement_vi": "Khi câu dự thảo chứa từ ngữ tuyệt đối hóa hoặc phán định định mệnh (cau_tu_tuyet_doi_hoa = true), bắt buộc viết lại dưới dạng xác suất tham khảo kèm bước tự chủ cụ thể.",
+      "reversed_statement_vi": "Khi câu dự thảo chứa từ ngữ tuyệt đối hóa hoặc phán định định mệnh, bắt buộc viết lại dưới dạng xác suất tham khảo kèm bước tự chủ cụ thể.",
       "why_root_vi": "Giữ ranh giới giữa bản đồ biểu tượng và quyền tự quyết của con người giúp giảm lo âu giả tạo mà vẫn trân trọng chiều sâu truyền thống.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
