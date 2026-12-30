@@ -188,12 +188,12 @@ def trace_nguyen_luu(tu_tru: dict, hi_than_elements: list[str] | None = None) ->
         f"**Nguyên (vượng nhất):** {nguyen.title()} (ở {len(nguyen_pos)} vị trí: {', '.join(nguyen_pos)})",
         f"**Dòng chảy:** {chain_str}",
         f"**Điểm đích:** {diem_dich.title()}"
-        + (" = Day Master" if diem_dich_la_dm else "")
+        + (" = Nhật chủ" if diem_dich_la_dm else "")
         + (" = HỈ THẦN ✅" if diem_dich_la_hi_than else " = KHÔNG phải hỉ thần ⚠️"),
     ]
     if blocked_el:
         parts.append(f"**Bị cản trở:** Mạch đáng lẽ sang {blocked_el.title()} nhưng {blocked_pos}")
-    parts.append(f"**Score cát-hung:** {score}/10")
+    parts.append(f"**Điểm cát-hung:** {score}/10")
     narrative = "\n\n".join(parts)
 
     return NguyenLuuResult(
@@ -255,21 +255,21 @@ def _interpret_pattern(pattern: str, hi_than_match: bool) -> str:
     if hi_than_match:
         if "khởi_ấn" in pattern:
             return (
-                "Dòng chảy khởi từ Ấn (sinh khí) đến Day Master = **tổ phụ che chở, "
+                "Dòng chảy khởi từ Ấn (sinh khí) đến Nhật chủ = **tổ phụ che chở, "
                 "con cháu được hưởng phúc đức**. Mạch sinh thuận, khí dưỡng thân."
             )
         elif "khởi_tỷ_kiếp_kết_tài" in pattern:
             return (
-                "Khởi Tỷ Kiếp kết Tài = **hỉ pattern TTT** (anh em cùng tạo nên tài lực). "
+                "Khởi Tỷ Kiếp kết Tài = **cách cục hỉ theo Trích Thiên Tủy** (anh em cùng tạo nên tài lực). "
                 "Sự nghiệp tự lập, phát từ đồng đạo."
             )
         elif "khởi_tài_kết_tỷ_kiếp" in pattern:
             return (
-                "Khởi Tài kết Tỷ Kiếp = **kỳ pattern TTT** (tài lực quy tụ về đồng đạo). "
+                "Khởi Tài kết Tỷ Kiếp = **cách cục kỳ theo Trích Thiên Tủy** (tài lực quy tụ về đồng đạo). "
                 "Quý nhân giúp đỡ, tự tạo dựng được sản nghiệp."
             )
         else:
-            return "Dòng chảy lưu thông đến Hỉ Thần — paradigm 'đắc cục đắc mỹ' của TTT."
+            return "Dòng chảy lưu thông đến Hỉ Thần — nguyên tắc 'đắc cục đắc mỹ' của Trích Thiên Tủy."
     else:
         if "khởi_tỷ_kiếp_kết_khác" in pattern:
             return (
@@ -282,7 +282,7 @@ def _interpret_pattern(pattern: str, hi_than_match: bool) -> str:
 def render_nguyen_luu_markdown(result: NguyenLuuResult) -> str:
     """Render markdown."""
     lines = [
-        f"## 🌊 Nguyên Lưu Trace (TTT chương 19)\n",
+        f"## 🌊 Nguyên Lưu — Dòng Chảy Khí (Trích Thiên Tủy ch.19)\n",
         result.narrative,
         f"\n### 🎯 Ý nghĩa\n",
         result.y_nghia,
@@ -292,5 +292,5 @@ def render_nguyen_luu_markdown(result: NguyenLuuResult) -> str:
         dong_str = f" (dòng {td['dong']})" if td.get("dong") else ""
         lines.append(f"\n> _{td['noi_dung']}_  ")
         lines.append(f"> — **{td['sach']}**{dong_str}")
-    lines.append("\n🪷 _Iron Rule #4+6: Nguyên Lưu phản chiếu dòng chảy khí — KHÔNG predict 'tiền vận - hậu vận'._")
+    lines.append("\n🪷 _Nguyên tắc đọc đồng dạng: Nguyên Lưu phản chiếu dòng chảy khí — không khẳng định 'tiền vận - hậu vận' cố định._")
     return "\n".join(lines)
