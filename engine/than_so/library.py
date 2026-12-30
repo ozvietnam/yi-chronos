@@ -57,8 +57,8 @@ def resolve_cheiro_birth(digit: int | None) -> dict | None:
         "linked_with": node.get("linked_with"),
         "source": "cheiro-book-of-numbers Ch.III–XI",
         "dong_dang": (
-            "Cheiro Birth Day = Key vật chất thân thiết — quan-sát khí hành tinh/series; "
-            "KHÔNG may/xui. Khi lệch Decoz: present BOTH (Iron Rule #3)."
+            "Cheiro Ngày Sinh = chỉ số thực tế thân thiết — quan-sát khí hành tinh/dãy số; "
+            "KHÔNG may/xui. Khi lệch Decoz: trình bày song song cả hai góc nhìn để người đọc tự đối chiếu."
         ),
     }
 
@@ -233,8 +233,8 @@ def balliett_birth_digit(month: int, day: int, year: int) -> dict:
         "method": "balliett_month_plus_day_digit_plus_year_digit",
         "differs_from": ["decoz_life_path", "cheiro_birth_day_only"],
         "note_vi": (
-            "Balliett birth digit = khí bài học hiện tại (màu/âm đi kèm); "
-            "không thay Life Path Decoz hay Birth Day Cheiro."
+            "Balliett số ngày sinh = khí bài học hiện tại (màu/âm đi kèm); "
+            "không thay Đường đời (Decoz) hay Ngày sinh (Cheiro)."
         ),
         "tone": resolve_balliett_tone(birth),
     }
@@ -242,8 +242,8 @@ def balliett_birth_digit(month: int, day: int, year: int) -> dict:
         out["birth_numbers"] = birth_numbers
         out["wanamaker_mode"] = True
         out["note_vi"] += (
-            f" Ngày master {day_d}: OCR cũng liệt kê birth numbers {birth_numbers} "
-            "(tháng+năm · ngày) — present BOTH."
+            f" Ngày chủ đạo {day_d}: bản gốc cũng liệt kê cặp số {birth_numbers} "
+            "(tháng+năm · ngày) — trình bày song song cả hai góc nhìn để người đọc tự đối chiếu."
         )
     return out
 

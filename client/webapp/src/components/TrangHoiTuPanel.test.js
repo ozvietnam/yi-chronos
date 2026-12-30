@@ -171,6 +171,11 @@ it("dựng đủ 5 khối đúng schema v2.0.0: 3 trục SVG, 5 mặt, trích c�
   expect(host.textContent).toContain("8 môn tham gia");
   expect(host.textContent).not.toContain("早/晚子");
   expect(host.textContent).toContain("Tý sớm / Tý muộn");
+  expect(Array.from(host.querySelectorAll(".ht-code")).map((el) => el.textContent.trim())).toEqual(["Gốc", "Hỏi", "Nay"]);
+  expect(host.textContent).toContain("trục câu hỏi");
+  for (const bad of ["t_0", "t_q", "t_n", "t₀", "TRỤC T_Q", "ADR-0042"]) {
+    expect(host.textContent).not.toContain(bad);
+  }
   expect(host.querySelectorAll(".ht-gauge").length).toBe(3);
   expect(host.querySelectorAll(".ht-facet-card").length).toBe(5);
   expect(host.querySelectorAll(".ht-lever-item").length).toBe(3);
@@ -281,4 +286,14 @@ it("xử lý chuẩn 503 (cầu dao kiểm định), 422 mảng, cảnh báo hư
   await flush();
   expect(host.querySelectorAll(".ht-fb-btn")[0].classList.contains("active")).toBe(false);
   expect(host.textContent).toContain("Đăng nhập để lưu dài hạn");
+});
+
+it("gỡ tiền tố ADR-0042: nếu phản hồi cũ gửi về và đổi sang nhãn thuần Việt", async () => {
+  vi.stubGlobal("fetch", vi.fn(() => tra({
+    ...MOCK_REPORT,
+    adr0042_note: "ADR-0042: lực nâng đỡ đạt 84.5% (>= 80%).",
+  })));
+  await mountPanel();
+  expect(host.querySelector(".ht-adr-note")?.textContent).toContain("Lưu ý đối chiếu: lực nâng đỡ đạt 84.5%");
+  expect(host.textContent).not.toContain("ADR-0042");
 });

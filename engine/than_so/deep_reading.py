@@ -1,4 +1,4 @@
-"""Luận sâu Pythagoras — khung READ → GAP → IMPROVE (không predict).
+"""Luận sâu Pythagoras — khung Đọc cấu trúc → Khoảng lệch → Gợi ý điều chỉnh (không tiên tri).
 
 Nguyên lý thư viện: data/than_so/master/interpretation_principles.json
 Journal: docs/design/than-so-thu-vien-tham-nhuan.md
@@ -217,7 +217,7 @@ def _cheiro_birth_layers(day: int, month: int, year: int) -> dict:
         "source": "cheiro-book-of-numbers Ch.XV + Ch.III–XI",
         "note": (
             "Cheiro tách Ngày (cá nhân) · Tháng (chung) · Năm (dòng lớn) — "
-            "KHÔNG cộng ba lớp. Decoz Life Path là khung khác (Iron Rule #3)."
+            "KHÔNG cộng ba lớp. Đường đời (Decoz) là khung đối chiếu khác."
         ),
         "day": day_node,
         "month": {"raw": month, "value": m, "role_vi": "Việc chung / bối cảnh"},
@@ -234,7 +234,7 @@ def _cheiro_birth_layers(day: int, month: int, year: int) -> dict:
 
 
 def _enrich_birthday_dual_lens(node: dict) -> dict:
-    """Birthday: Cheiro Birth + Decoz — present BOTH khi conflict (#3)."""
+    """Ngày Sinh: Cheiro + Decoz — trình bày song song cả hai góc nhìn khi khác biệt."""
     cheiro = resolve_cheiro_birth(node["value"])
     if not cheiro:
         return node
@@ -251,8 +251,8 @@ def _enrich_birthday_dual_lens(node: dict) -> dict:
             f"Ngày Sinh = {node['value']}. "
             f"Cheiro ({cheiro['planet_vi']}): {cheiro['archetype_vi']}. "
             f"Decoz: {decoz_arch}. "
-            f"Hai khung lệch — giữ BOTH (#3): {cheiro['cheiro_vs_decoz']} "
-            f"Key Cheiro = vật chất thân thiết nhất; đừng gộp vào Life Path."
+            "Hai khung lệch — trình bày song song cả hai góc nhìn để người đọc tự đối chiếu. "
+            "Chỉ số Cheiro là góc nhìn ngày sinh thân thiết nhất; không gộp vào Đường đời."
         )
         node["gap"] = (
             f"Bạn đang chỉ nghe một trường (Cheiro hoặc Decoz) cho số {node['value']}? "
@@ -266,7 +266,7 @@ def _enrich_birthday_dual_lens(node: dict) -> dict:
             f"Ngày Sinh = {node['value']} — Cheiro {cheiro['planet_vi']}: "
             f"{cheiro['archetype_vi']}. "
             f"(Decoz cùng hướng: {decoz_arch}.) "
-            f"Đây là Key ngày sinh thân thiết nhất — khác Life Path đã gộp tháng/năm."
+            "Đây là chỉ số ngày sinh thân thiết nhất — khác Đường đời đã gộp tháng/năm."
         )
         node["archetype_vi"] = cheiro["archetype_vi"]
     node["keywords"] = list(
@@ -435,6 +435,13 @@ def compose_deep_reading(
         )
         ex_tone = resolve_balliett_tone(core["expression"]["value"])
         bd_tone = bb.get("tone") or resolve_balliett_tone(bb["birth_digit"])
+        bd_colors = (bd_tone or {}).get("colors") or (bd_tone or {}).get("colors_expresses") or []
+        bd_meta_parts = []
+        if bd_colors:
+            bd_meta_parts.append(", ".join(bd_colors))
+        if song.get("keynote"):
+            bd_meta_parts.append(f"nốt chủ {song.get('keynote')}")
+        ex_colors = (ex_tone or {}).get("colors") or (ex_tone or {}).get("colors_expresses") or []
         layers["balliett_tone"] = {
             "source": "balliett-philosophy-of-numbers B1–B3",
             "birth_digit": bb,
@@ -447,29 +454,21 @@ def compose_deep_reading(
             "spiritual_birthday": song.get("spiritual_birthday"),
             "expression_tone": ex_tone,
             "read": (
-                f"Balliett: birth digit {bb['birth_digit']}"
-                + (
-                    f" ({', '.join(bd_tone.get('colors') or [])} / keynote {song.get('keynote')})"
-                    if bd_tone
-                    else ""
-                )
-                + f"; Expression {core['expression']['value']}"
-                + (
-                    f" ({', '.join(ex_tone.get('colors') or [])})"
-                    if ex_tone
-                    else ""
-                )
-                + f". Spiritual Birthday days (cùng day-digit): "
+                f"Balliett: số ngày sinh {bb['birth_digit']}"
+                + (f" ({' / '.join(bd_meta_parts)})" if bd_meta_parts else "")
+                + f"; Sứ Mệnh {core['expression']['value']}"
+                + (f" ({', '.join(ex_colors)})" if ex_colors else "")
+                + ". Ngày sinh tinh thần (cùng chữ số ngày): "
                 f"{song.get('spiritual_birthday', {}).get('days_in_month', [])}. "
                 "Số·màu·âm = quan-sát khí — không mua màu may."
             ),
             "gap": (
-                "Bạn đang dùng môi trường (màu/âm) để mở hay đóng kênh khí birth digit? "
-                "Ngày Spiritual Birthday đang được dùng để luyện hay để 'cầu may'?"
+                "Bạn đang dùng môi trường (màu/âm) để mở hay đóng kênh khí số ngày sinh? "
+                "Ngày sinh tinh thần đang được dùng để luyện hay để 'cầu may'?"
             ),
             "improve": (
                 "Một tuần: (1) ghi 1 lần màu/âm mở–đóng kênh; "
-                "(2) trên 1 Spiritual Birthday day — nhật ký cảm/hành, không quyết định lớn vì 'ngày đẹp'."
+                "(2) trên 1 ngày sinh tinh thần — nhật ký cảm/hành, không quyết định lớn vì 'ngày đẹp'."
             ),
             "forbid": (bd_tone or {}).get("forbid")
             or [
@@ -573,7 +572,7 @@ def compose_deep_reading(
             )
 
     return {
-        "method": "READ→GAP→IMPROVE",
+        "method": "Đọc cấu trúc → Khoảng lệch → Gợi ý điều chỉnh",
         "disclaimer": (
             "Thần Số ở YI MƯỢN khung soi tâm (Balliett/Campbell/Cheiro/Decoz) — "
             "không phải lời tiên tri. Lá số không thay tu học hay y tế. "

@@ -167,19 +167,19 @@
     }
   ],
   "reading_steps": [
-    "Neo vật chất: Birth Day Cheiro (+ dual lens Decoz nếu 3/4/9) + Life Path Decoz — nói rõ khung",
-    "Lớp tên: Expression / Soul / Personality (+ compound Chaldean nếu có)",
-    "Hòa/lệch Birth Day ↔ Expression",
-    "Inclusion: thiếu / trội",
-    "BIẾN: Personal Y/M/D + một IMPROVE kiểu tập trung",
+    "Neo thực tế: Ngày sinh (Cheiro, đối chiếu Decoz nếu là 3/4/9) + Đường đời (Decoz) — nói rõ khung",
+    "Lớp tên: Biểu đạt / Nội tâm / Ấn tượng ngoài (kèm số kép Chaldean nếu có)",
+    "Hòa/lệch Ngày sinh ↔ Biểu đạt",
+    "Bảng bao hàm: thiếu / trội",
+    "Chuyển biến: Năm/Tháng/Ngày cá nhân + một gợi ý rèn trọng tâm",
     "Biên giới: không chẩn bệnh; không cá cược/xổ số"
   ],
   "forbid_user_facing": [
     "may/xui cố định",
     "đổi tên để đổi vận",
     "đoán chết/tai nạn từ 4/8/16",
-    "gộp Cheiro day+month+year như Decoz mà không nói",
-    "ghi đè Decoz archetype bằng Cheiro (hoặc ngược) khi conflict — phải present BOTH",
+    "gộp ngày+tháng+năm theo Cheiro như Decoz mà không nói rõ",
+    "ghi đè hình mẫu Decoz bằng Cheiro (hoặc ngược lại) khi lệch — phải trình bày song song cả hai góc nhìn để người đọc tự đối chiếu",
     "chẩn bệnh / kê thảo mộc theo số",
     "chọn số đề / đua ngựa / xổ số theo số"
   ]

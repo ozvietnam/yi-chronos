@@ -225,6 +225,14 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
       "Spiritual Birthday",
       "Paradigm · disclaimer",
       "Method A",
+      "READ→GAP→IMPROVE",
+      "Iron Rule",
+      "dual lens",
+      "present BOTH",
+      "Kiểm chứng công thức Life Path",
+      "Expression 3 ()",
+      "ADR-",
+      "()",
     ]) {
       expect(text).not.toContain(forbidden);
     }
