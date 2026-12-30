@@ -221,6 +221,7 @@ const ADMIN_SECTION_BY_TAB = {
 const OWNER_ONLY_TABS = Object.keys(ADMIN_SECTION_BY_TAB);
 const adminInitialSection = ref("overview");
 const adminInitialSubTab = ref("dashboard");
+const adminNavNonce = ref(0);
 
 // 🔒 Chặn user thường / khách lạc vào khu vực quản trị (nếu điều hướng lập trình → đẩy về trang đầu).
 watch([isOwner, activeMainTab], () => {
@@ -232,6 +233,7 @@ watch([isOwner, activeMainTab], () => {
   if (isOwner.value && adminRoute && activeMainTab.value !== "admin-center") {
     adminInitialSection.value = adminRoute.section;
     adminInitialSubTab.value = adminRoute.subTab;
+    adminNavNonce.value += 1;
     activeMainTab.value = "admin-center";
   }
 }, { immediate: true });
@@ -457,8 +459,20 @@ async function handleFeedbackSubmit(payload) {
   }
 }
 
+function buildDiagnosticsPayload() {
+  return JSON.stringify({
+    generated_at_utc: new Date().toISOString(),
+    algorithm_version: activeRuleset.value?.algorithm_version || universe.value?.algorithm_version || "unknown",
+    ziwei_school: activeRuleset.value?.ziwei_school || universe.value?.ziwei_school || "unknown",
+    ziwei_ruleset_id: activeRuleset.value?.ziwei_ruleset_id || universe.value?.ziwei_ruleset_id || "unknown",
+    ziwei_ruleset_label: activeRuleset.value?.ziwei_ruleset_label || universe.value?.ziwei_ruleset_label || "unknown",
+    universe_timestamp_utc: universe.value?.timestamp_utc || null,
+    planet_source: planetPositions.value?.source || null,
+    planet_stale: planetPositions.value?.stale ?? null
+  }, null, 2);
+}
+
 const diagnosticsText = computed(() => JSON.stringify({
-  generated_at_utc: new Date().toISOString(),
   algorithm_version: activeRuleset.value?.algorithm_version || universe.value?.algorithm_version || "unknown",
   ziwei_school: activeRuleset.value?.ziwei_school || universe.value?.ziwei_school || "unknown",
   ziwei_ruleset_id: activeRuleset.value?.ziwei_ruleset_id || universe.value?.ziwei_ruleset_id || "unknown",
@@ -470,7 +484,7 @@ const diagnosticsText = computed(() => JSON.stringify({
 
 async function copyDiagnostics() {
   try {
-    await navigator.clipboard.writeText(diagnosticsText.value);
+    await navigator.clipboard.writeText(buildDiagnosticsPayload());
     feedbackStatus.value = "Đã sao chép thông số chẩn đoán.";
   } catch (err) {
     error.value = "Không thể sao chép thông số chẩn đoán. Trình duyệt có thể đang chặn bộ nhớ tạm.";
@@ -600,7 +614,9 @@ onBeforeUnmount(() => {
           <b>{{ urlBirthBanner.birthDatetimeLocal.slice(0, 10) }}</b>
           lúc <b>{{ urlBirthBanner.birthDatetimeLocal.slice(11, 16) }}</b>
           <span v-if="urlBirthBanner.gender">· {{ urlBirthBanner.gender }}</span>.
-          Các mục đang xem theo ngày sinh này. Muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.
+          Các mục đang xem theo ngày sinh này.
+          <template v-if="isAuthenticated">Muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.</template>
+          <template v-else>Muốn lưu lâu dài thì đăng nhập hoặc đăng ký tài khoản.</template>
         </p>
         <button class="url-birth-dismiss" type="button" @click="urlBirthBannerDismissed = true" aria-label="Đóng">×</button>
       </div>
@@ -635,7 +651,7 @@ onBeforeUnmount(() => {
             type="button"
             class="tab-admin-entry"
             :class="{ active: activeMainTab === 'admin-center' }"
-            @click="adminInitialSection = 'overview'; adminInitialSubTab = 'dashboard'; activeMainTab = 'admin-center'"
+            @click="adminInitialSection = 'overview'; adminInitialSubTab = 'dashboard'; adminNavNonce += 1; activeMainTab = 'admin-center'"
           >
             <Shield :size="14" aria-hidden="true" />
             <span>Quản trị</span>
@@ -1163,6 +1179,7 @@ onBeforeUnmount(() => {
         <AdminWorkspace
           :initial-section="adminInitialSection"
           :initial-admin-sub-tab="adminInitialSubTab"
+          :admin-nav-nonce="adminNavNonce"
           :diagnostics-text="diagnosticsText"
           @copy-diagnostics="copyDiagnostics"
           @section-change="(s) => { adminInitialSection = s; }"
@@ -1241,7 +1258,11 @@ onBeforeUnmount(() => {
 }
 .hoi-tu-entry-btn:hover { filter: brightness(1.05); }
 .hoi-tu-entry-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
-.tab-admin-entry {
+</style>
+
+<style>
+/* Độ ưu tiên cao hơn .workspace-editorial .main-tabs button (và html[data-reading="paper"]) trong main.css */
+html .workspace-editorial .main-tabs .tab-admin-entry {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
@@ -1255,17 +1276,18 @@ onBeforeUnmount(() => {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart), color 150ms var(--ease-out-quart);
 }
-.tab-admin-entry:hover,
-.tab-admin-entry.active {
-  background: var(--read-vermilion);
+html .workspace-editorial .main-tabs .tab-admin-entry:hover,
+html .workspace-editorial .main-tabs .tab-admin-entry.active {
+  background: #a83222;
+  border-color: #a83222;
   color: #fffaf0;
 }
-.tab-admin-entry:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
-</style>
-
-<style>
+html .workspace-editorial .main-tabs .tab-admin-entry:focus-visible {
+  outline: 2px solid var(--read-han);
+  outline-offset: 2px;
+}
 @media print {
   body:has(.ht-shell),
   .app-shell:has(.ht-shell),

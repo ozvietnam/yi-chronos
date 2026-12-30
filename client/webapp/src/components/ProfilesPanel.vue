@@ -154,7 +154,7 @@ const stats = computed(() => ({
 <template>
   <section class="panel profiles-panel">
     <div class="panel-title">
-      <span>Hồ sơ: người, gia đình, tổ chức, sự kiện</span>
+      <span>Hồ sơ: người, gia đình, sự kiện</span>
       <small>Nhập một lần, các mục đều dùng chung</small>
     </div>
 
@@ -186,7 +186,6 @@ const stats = computed(() => ({
         <span><b>{{ stats.persons }}</b> {{ isAuthenticated ? "Hồ sơ đã lưu" : "Người" }}</span>
         <template v-if="!isAuthenticated">
           <span><b>{{ stats.families }}</b> Gia đình</span>
-          <span><b>{{ stats.organizations }}</b> Tổ chức</span>
           <span><b>{{ stats.events }}</b> Sự kiện</span>
         </template>
       </div>
@@ -318,38 +317,6 @@ const stats = computed(() => ({
         </li>
       </ul>
       <p v-else class="empty">Chưa có gia đình. Cần ≥1 người trong tab Người trước.</p>
-    </div>
-
-    <!-- ====================== ORGANIZATIONS ====================== -->
-    <div v-if="activeSection === 'organizations'" class="section">
-      <h5>Tạo tổ chức</h5>
-      <div class="form-block">
-        <input v-model="newOrgDraft.name" type="text" placeholder="Tên tổ chức (vd: Công ty XYZ)" />
-        <select v-model="newOrgDraft.type">
-          <option v-for="t in ORG_TYPES" :key="t.value" :value="t.value">{{ t.label }}</option>
-        </select>
-        <label>
-          <span>Ngày thành lập (tuỳ chọn)</span>
-          <input v-model="newOrgDraft.founded_datetime_local" type="datetime-local" step="60" />
-        </label>
-        <button class="add-btn" @click="submitOrg">+ Tạo tổ chức</button>
-      </div>
-
-      <h5>Danh sách ({{ stats.organizations }})</h5>
-      <ul v-if="organizations.length" class="entity-list block">
-        <li v-for="o in organizations" :key="o.id">
-          <div class="entity-head">
-            <strong>{{ o.name }}</strong>
-            <span class="badge">{{ orgTypeLabel(o.type) }}</span>
-            <button class="del-btn" @click="removeOrganization(o.id)">×</button>
-          </div>
-          <div class="entity-body">
-            <span v-if="o.founded_datetime_local"><b>Thành lập:</b> {{ o.founded_datetime_local }}</span>
-            <span><b>Thành viên:</b> {{ o.member_links.length }}</span>
-          </div>
-        </li>
-      </ul>
-      <p v-else class="empty">Chưa có tổ chức.</p>
     </div>
 
     <!-- ====================== EVENTS ====================== -->

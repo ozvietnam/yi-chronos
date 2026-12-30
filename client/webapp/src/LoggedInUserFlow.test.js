@@ -170,10 +170,24 @@ describe("Luồng người dùng thường sau đăng nhập (role=user)", () =>
     expect(host.textContent).not.toContain("Khám phá thêm");
     expect(host.textContent).not.toContain("Điển tịch · Quản trị");
 
-    // Điều hướng lập trình tới tab quản trị cũ cũng bị kéo về trang đầu
-    window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "admin" }));
+    // Điều hướng lập trình tới TOÀN BỘ tab quản trị cũ & mới đều bị kéo về trang đầu
+    for (const tab of ["admin-center", "admin", "admin-users", "admin-hermes", "atom-verify", "lexicon", "wiki", "publishing", "research"]) {
+      window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: tab }));
+      await flush();
+      expect(host.querySelector(".aw-shell")).toBeNull();
+    }
+
+    // Mount trực tiếp AdminWorkspace khi role=user cũng không render công cụ quản trị nào
+    const { default: AdminWorkspace } = await import("./components/AdminWorkspace.vue");
+    const awHost = document.createElement("div");
+    document.body.appendChild(awHost);
+    const awApp = createApp(AdminWorkspace);
+    awApp.mount(awHost);
     await flush();
-    expect(host.querySelector(".aw-shell")).toBeNull();
+    expect(awHost.querySelector(".aw-denied")).not.toBeNull();
+    expect(awHost.querySelector(".aw-shell")).toBeNull();
+    awApp.unmount();
+    awHost.remove();
   });
 
   it("App.vue tách riêng nút Quản trị và giữ nguyên 4 nhóm đọc sách cho role=owner", async () => {
@@ -294,5 +308,37 @@ describe("Luồng người dùng thường sau đăng nhập (role=user)", () =>
     expect(host.textContent).not.toContain("Refresh");
     expect(host.textContent).not.toContain("lan_9x8a");
     expect(host.textContent).not.toContain("Quan hệ với anh");
+  });
+
+  it("UserBadge trỏ sang admin-users và AdminPanel giữ đúng form + Tạo tài khoản mới", async () => {
+    currentUser.value = { ...currentUser.value, role: "owner" };
+    const { default: UserBadge } = await import("./components/UserBadge.vue");
+    const { default: AdminPanel } = await import("./components/AdminPanel.vue");
+    const navEvents = [];
+    const onNav = (e) => navEvents.push(e.detail);
+    window.addEventListener("yi-nav-tab", onNav);
+
+    app = createApp(UserBadge);
+    app.mount(host);
+    await flush();
+    host.querySelector(".ub-pill").click();
+    await flush();
+    const usersBtn = [...host.querySelectorAll(".ub-item")].find((el) => el.textContent.includes("Quản lý tài khoản"));
+    expect(usersBtn).not.toBeUndefined();
+    usersBtn.click();
+    await flush();
+    expect(navEvents).toContain("admin-users");
+    window.removeEventListener("yi-nav-tab", onNav);
+    app.unmount();
+
+    app = createApp(AdminPanel, { initialSubTab: "users", navNonce: 1 });
+    app.mount(host);
+    await flush();
+    const createToggle = host.querySelector(".ap-btn-create");
+    expect(createToggle).not.toBeNull();
+    expect(createToggle.textContent).toContain("+ Tạo tài khoản mới");
+    createToggle.click();
+    await flush();
+    expect(host.querySelector(".ap-create-form")).not.toBeNull();
   });
 });

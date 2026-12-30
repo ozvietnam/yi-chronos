@@ -6,16 +6,17 @@
  */
 import { ref, onMounted, computed, watch } from "vue";
 import BuocDiPanel from "./BuocDiPanel.vue";
-import { sessionToken, currentUser, isOwner } from "../stores/authStore.js";
+import { sessionToken, currentUser, isOwner, registerUser } from "../stores/authStore.js";
 
 const props = defineProps({
   initialSubTab: { type: String, default: "dashboard" },
+  navNonce: { type: Number, default: 0 },
 });
 const VALID_SUB_TABS = new Set(["dashboard", "users", "audit", "vip", "xu", "activity", "buoc"]);
 const subTab = ref(VALID_SUB_TABS.has(props.initialSubTab) ? props.initialSubTab : "dashboard");
 watch(
-  () => props.initialSubTab,
-  (val) => {
+  [() => props.initialSubTab, () => props.navNonce],
+  ([val]) => {
     if (val && VALID_SUB_TABS.has(val)) subTab.value = val;
   }
 );
@@ -116,6 +117,42 @@ async function loadUsers() {
     usersData.value = d;
   } catch (e) { usersError.value = e.message; }
   finally { usersLoading.value = false; }
+}
+
+// ── Tạo tài khoản mới (dời từ modal UserBadge sang 1 nơi duy nhất) ───────────
+const showCreateUser = ref(false);
+const newUserForm = ref({ email: "", display_name: "", password: "", role: "user" });
+const newUserBusy = ref(false);
+const newUserError = ref("");
+const newUserSuccess = ref("");
+async function submitCreateUser() {
+  newUserError.value = "";
+  newUserSuccess.value = "";
+  if (!newUserForm.value.email.trim() || !newUserForm.value.password) {
+    newUserError.value = "Email và mật khẩu là bắt buộc.";
+    return;
+  }
+  if (newUserForm.value.password.length < 8) {
+    newUserError.value = "Mật khẩu tối thiểu 8 ký tự.";
+    return;
+  }
+  newUserBusy.value = true;
+  try {
+    const emailCreated = newUserForm.value.email.trim();
+    await registerUser({
+      email: emailCreated,
+      display_name: newUserForm.value.display_name.trim(),
+      password: newUserForm.value.password,
+      role: newUserForm.value.role,
+    });
+    newUserSuccess.value = `Đã tạo tài khoản ${emailCreated}.`;
+    newUserForm.value = { email: "", display_name: "", password: "", role: "user" };
+    await loadUsers();
+  } catch (e) {
+    newUserError.value = e?.message || "Không tạo được tài khoản mới.";
+  } finally {
+    newUserBusy.value = false;
+  }
 }
 
 async function openUserDetail(userId) {
@@ -722,8 +759,36 @@ const actionIcon = {
 
     <!-- ─── USERS ─────────────────────────────────────────────────────────── -->
     <section v-if="subTab === 'users'" class="ap-section">
+      <form v-if="showCreateUser" class="ap-create-form" @submit.prevent="submitCreateUser">
+        <h3>Tạo tài khoản mới</h3>
+        <div class="ap-create-grid">
+          <label>Email
+            <input v-model="newUserForm.email" type="email" required placeholder="email@example.com" />
+          </label>
+          <label>Tên hiển thị
+            <input v-model="newUserForm.display_name" type="text" placeholder="Họ tên" />
+          </label>
+          <label>Mật khẩu (≥ 8 ký tự)
+            <input v-model="newUserForm.password" type="password" minlength="8" required autocomplete="new-password" />
+          </label>
+          <label>Vai trò
+            <select v-model="newUserForm.role">
+              <option value="user">Thành viên</option>
+              <option value="owner">Chủ hệ thống (quản trị)</option>
+            </select>
+          </label>
+        </div>
+        <p v-if="newUserError" class="ap-error">{{ newUserError }}</p>
+        <p v-if="newUserSuccess" class="ap-ok">{{ newUserSuccess }}</p>
+        <button type="submit" class="ap-btn-create" :disabled="newUserBusy">
+          {{ newUserBusy ? "Đang tạo…" : "Xác nhận tạo tài khoản" }}
+        </button>
+      </form>
       <div class="ap-toolbar">
-        <input v-model="userSearch" placeholder="🔍 Tìm email / tên..."
+        <button type="button" class="ap-btn-create" @click="showCreateUser = !showCreateUser">
+          {{ showCreateUser ? "Đóng form tạo tài khoản" : "+ Tạo tài khoản mới" }}
+        </button>
+        <input v-model="userSearch" placeholder="Tìm email / tên…"
                @input="userOffset = 0; loadUsers()" />
         <select v-model="userRoleFilter" @change="userOffset = 0; loadUsers()">
           <option value="">Tất cả vai trò</option>
@@ -1542,4 +1607,25 @@ const actionIcon = {
 .vip-modal-actions {
   display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem;
 }
+.ap-btn-create {
+  padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--read-border-strong);
+  background: var(--read-btn-bg); color: var(--read-btn-fg); font-weight: 700;
+  font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+}
+.ap-btn-create:disabled { opacity: 0.55; cursor: not-allowed; }
+.ap-create-form {
+  margin-bottom: 1rem; padding: 0.9rem 1rem; border-radius: 8px;
+  border: 1px solid var(--read-border-strong); background: var(--read-bg-soft);
+  display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start;
+}
+.ap-create-form h3 { margin: 0; font-family: var(--font-display); color: var(--read-heading); font-size: 1rem; }
+.ap-create-grid {
+  width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.65rem;
+}
+.ap-create-grid label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--read-text-dim); }
+.ap-create-grid input, .ap-create-grid select {
+  background: var(--read-surface); border: 1px solid var(--read-border-strong);
+  color: var(--read-text); padding: 0.45rem 0.6rem; border-radius: 6px; font-size: 0.86rem;
+}
+.ap-ok { margin: 0; color: var(--read-jade-soft); font-size: 0.85rem; }
 </style>

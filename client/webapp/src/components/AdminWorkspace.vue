@@ -36,6 +36,7 @@ const ResearchPanel = defineAsyncComponent(() => import("./ResearchPanel.vue"));
 const props = defineProps({
   initialSection: { type: String, default: "overview" },
   initialAdminSubTab: { type: String, default: "dashboard" },
+  adminNavNonce: { type: Number, default: 0 },
   diagnosticsText: { type: String, default: "" },
 });
 const emit = defineEmits(["copy-diagnostics", "section-change"]);
@@ -70,7 +71,6 @@ const GROUPS = [
 const ALL_IDS = GROUPS.flatMap((g) => g.items.map((i) => i.id));
 const activeSection = ref(ALL_IDS.includes(props.initialSection) ? props.initialSection : "overview");
 const selectedBookId = ref(null);
-const copiedNotice = ref("");
 
 watch(
   () => props.initialSection,
@@ -87,8 +87,6 @@ function selectSection(id) {
 
 function handleCopyDiag() {
   emit("copy-diagnostics");
-  copiedNotice.value = "Đã gửi lệnh sao chép thông số chẩn đoán.";
-  window.setTimeout(() => { copiedNotice.value = ""; }, 2600);
 }
 
 const currentMeta = computed(() => {
@@ -145,12 +143,12 @@ const currentMeta = computed(() => {
           <span>Chép chẩn đoán</span>
         </button>
       </header>
-      <p v-if="copiedNotice" class="aw-notice" role="status">{{ copiedNotice }}</p>
 
       <div class="aw-body">
         <AdminPanel
           v-if="activeSection === 'overview'"
           :initial-sub-tab="initialAdminSubTab"
+          :nav-nonce="adminNavNonce"
         />
         <HermesAdminPanel v-else-if="activeSection === 'hermes'" />
         <SettingsPanel v-else-if="activeSection === 'keys'" mode="admin" />
@@ -316,15 +314,6 @@ const currentMeta = computed(() => {
   cursor: pointer;
 }
 .aw-diag-quick:hover { color: var(--read-heading); background: var(--read-overlay-hover); }
-.aw-notice {
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--read-jade);
-  background: var(--read-note-bg);
-  color: var(--read-jade-soft);
-  font-size: 0.84rem;
-}
 .aw-body { min-width: 0; }
 .aw-diag-box {
   background: var(--read-surface);
@@ -375,8 +364,10 @@ const currentMeta = computed(() => {
     overflow-x: auto;
     padding-bottom: 2px;
   }
-  .aw-group-title { display: none; }
-  .aw-nav-btn {
+  .aw-group-title { font-size: 0.68rem; padding: 0 2px; margin-bottom: 1px; flex: 0 0 auto; align-self: center; }
+  .aw-nav-btn,
+  .aw-diag-quick,
+  .aw-btn-primary {
     width: auto;
     white-space: nowrap;
     min-height: 44px;

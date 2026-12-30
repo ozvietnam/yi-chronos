@@ -7,13 +7,13 @@
  *     - Đổi mật khẩu
  *     - Chuyển hồ sơ (impersonate)
  *     - Đăng xuất
- * - Owner sees extra "Quản lý user" item
+ * - Owner sees "Trung tâm Quản trị" & "Quản lý tài khoản" items
  */
 import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { lazyPanel } from "../lib/lazyPanel.js";
 import {
   currentUser, currentPerson, isAuthenticated, isOwner, sessionToken,
-  logout, listPersons, switchPerson, listUsers, changePassword, registerUser, login, signup,
+  logout, changePassword, login, signup,
   forgotPassword, resetPassword,
 } from "../stores/authStore.js";
 import { lanViDoi } from "../stores/viXu.js";
@@ -54,7 +54,6 @@ onMounted(() => window.addEventListener("yi-mo-dang-ky", onMoDangKy));
 onBeforeUnmount(() => window.removeEventListener("yi-mo-dang-ky", onMoDangKy));
 watch([showLogin, loginTab], () => { if (showLogin.value && loginTab.value === "signup") ghiBuoc("mo_dang_ky"); });
 const showPasswordModal = ref(false);
-const showUsersModal = ref(false);
 const showSwitchPersonModal = ref(false);
 const showWallet = ref(false);
 const walletBalance = ref(null);   // số dư hiện trên chip (at-a-glance)
@@ -124,19 +123,11 @@ const loginError = ref("");
 const passwordForm = ref({ current: "", next: "", confirm: "" });
 const passwordError = ref("");
 const passwordSuccess = ref("");
-const persons = ref([]);
-const users = ref([]);
-const usersLoading = ref(false);
-const newUserForm = ref({
-  email: "", display_name: "", password: "", default_person_id: "", role: "user",
-});
-const newUserError = ref("");
-const newUserSuccess = ref("");
 
 // Nút hiện/ẩn mật khẩu — 1 cờ show/hide riêng cho mỗi ô password trong file.
 const showPw = ref({
   login: false, signupPw: false, signupConfirm: false,
-  pwCurrent: false, pwNext: false, pwConfirm: false, newUserPw: false,
+  pwCurrent: false, pwNext: false, pwConfirm: false,
   resetNext: false, resetConfirm: false,
 });
 function togglePw(key) { showPw.value[key] = !showPw.value[key]; }
@@ -279,35 +270,6 @@ function openUsers() {
 function openAdminCenter() {
   showMenu.value = false;
   window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "admin-center" }));
-}
-
-async function submitNewUser() {
-  newUserError.value = "";
-  newUserSuccess.value = "";
-  if (!newUserForm.value.email || !newUserForm.value.password) {
-    newUserError.value = "Email + password bắt buộc";
-    return;
-  }
-  if (newUserForm.value.password.length < 8) {
-    newUserError.value = "Password ≥ 8 ký tự";
-    return;
-  }
-  try {
-    await registerUser({
-      email: newUserForm.value.email,
-      display_name: newUserForm.value.display_name || newUserForm.value.email,
-      password: newUserForm.value.password,
-      default_person_id: newUserForm.value.default_person_id || null,
-      role: newUserForm.value.role,
-    });
-    newUserSuccess.value = `✓ Đã tạo user ${newUserForm.value.email}`;
-    newUserForm.value = { email: "", display_name: "", password: "", default_person_id: "", role: "user" };
-    // Refresh users
-    const d = await listUsers();
-    users.value = d.users || [];
-  } catch (e) {
-    newUserError.value = e.message;
-  }
 }
 
 async function submitChangePassword() {
@@ -547,63 +509,6 @@ async function submitChangePassword() {
       </div>
     </div></Teleport>
 
-    <!-- Users management (owner only) -->
-    <Teleport to="body"><div v-if="showUsersModal" class="ub-modal-backdrop" @click.self="showUsersModal = false">
-      <div class="ub-modal ub-modal-wide">
-        <h3>Quản lý tài khoản</h3>
-
-        <h4 class="ub-section-h">Users hiện tại ({{ users.length }})</h4>
-        <table class="ub-users-table">
-          <thead>
-            <tr><th>ID</th><th>Email</th><th>Tên</th><th>Role</th><th>Default person</th><th>Last login</th></tr>
-          </thead>
-          <tbody>
-            <tr v-for="u in users" :key="u.user_id" :class="{ owner: u.role === 'owner' }">
-              <td>{{ u.user_id }}</td>
-              <td>{{ u.email }}</td>
-              <td>{{ u.display_name }}</td>
-              <td>{{ u.role === 'owner' ? '👑 Chủ' : 'User' }}</td>
-              <td>{{ u.default_person_id || '—' }}</td>
-              <td>{{ u.last_login_at ? new Date(u.last_login_at * 1000).toLocaleString('vi') : '—' }}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h4 class="ub-section-h">+ Tạo user mới</h4>
-        <form class="ub-newuser-form" @submit.prevent="submitNewUser">
-          <label>Email <input v-model="newUserForm.email" type="email" required /></label>
-          <label>Tên hiển thị <input v-model="newUserForm.display_name" /></label>
-          <label>Password (≥ 8 ký tự)
-            <div class="ub-pw-wrap">
-              <input v-model="newUserForm.password" :type="showPw.newUserPw ? 'text' : 'password'" minlength="8" required />
-              <button type="button" class="ub-pw-toggle" @click="togglePw('newUserPw')"
-                      :aria-label="showPw.newUserPw ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPw.newUserPw ? '🙈' : '👁️' }}</button>
-            </div>
-          </label>
-          <label>Role
-            <select v-model="newUserForm.role">
-              <option value="user">User</option>
-              <option value="owner">Owner</option>
-            </select>
-          </label>
-          <label>Hồ sơ mặc định (person_id, tùy chọn)
-            <select v-model="newUserForm.default_person_id">
-              <option value="">— Không —</option>
-              <option v-for="p in persons" :key="p.person_id" :value="p.person_id">
-                {{ p.person_id }} — {{ p.name }}
-              </option>
-            </select>
-          </label>
-          <p v-if="newUserError" class="ub-error">{{ newUserError }}</p>
-          <p v-if="newUserSuccess" class="ub-success">{{ newUserSuccess }}</p>
-          <button type="submit" class="ub-btn-primary">Tạo user</button>
-        </form>
-
-        <div class="ub-modal-actions">
-          <button class="ub-btn-secondary" @click="showUsersModal = false">Đóng</button>
-        </div>
-      </div>
-    </div></Teleport>
   </div>
 </template>
 
@@ -724,7 +629,6 @@ async function submitChangePassword() {
   gap: 0.3rem;
 }
 .ub-modal form { display: flex; flex-direction: column; gap: 0.6rem; }
-.ub-modal-wide { max-width: 800px; }
 .ub-modal h3 { margin: 0 0 0.8rem 0; font-family: var(--font-display); font-size: 1.3rem; color: var(--read-heading); }
 .ub-tabs {
   display: flex; gap: 0; margin-bottom: 1rem;
@@ -837,14 +741,6 @@ async function submitChangePassword() {
 .ub-person-pick small { color: var(--read-text-dim); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .ub-tag { background: var(--read-cite-bg); border: 1px solid var(--read-rule); color: var(--read-heading); padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; }
 
-.ub-users-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
-.ub-users-table th { background: var(--read-bg-soft); padding: 0.4rem 0.55rem; text-align: left; border-bottom: 1px solid var(--read-border); color: var(--read-text-dim); }
-.ub-users-table td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--read-border); }
-.ub-users-table tr.owner td:nth-child(4) { color: var(--read-heading); font-weight: 600; }
-
-.ub-newuser-form label { display: block; }
-.ub-newuser-form button[type=submit] { margin-top: 0.5rem; }
-
 @media (max-width: 560px) {
   .ub-pill {
     max-width: min(52vw, 220px);
@@ -888,14 +784,6 @@ async function submitChangePassword() {
     border-radius: 12px 12px 0 0;
     max-height: 92vh;
     padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-  }
-  .ub-modal-wide {
-    max-width: none;
-  }
-  .ub-users-table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }
 </style>
