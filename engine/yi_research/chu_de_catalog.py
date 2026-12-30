@@ -102,7 +102,7 @@ CATALOG: tuple[ChuDe, ...] = (
         id="kinh_dich_64_que",
         ten="64 quẻ Dịch + 384 hào (Chu Dịch)",
         truong_phai="kinh-dich",
-        mo_ta="Toàn bộ 64 quẻ x 6 hào — paradigm gốc Đông phương.",
+        mo_ta="Toàn bộ 64 quẻ x 6 hào — nền tảng cổ điển Đông phương.",
         refs=(
             SachRef("kinh-dich-tron-bo-ngo-tat-to", "Kinh Dịch Trọn Bộ", "Ngô Tất Tố", priority=1, note="⭐⭐ Bản dịch CỐT TV — 1.6M chars, full 64 quẻ + Trình Di + Chu Hy + Phan Bội Châu"),
             SachRef("dich-hoc-tinh-hoa-nguyen-duy-can", "Dịch học Tinh hoa", "Nguyễn Duy Cần", priority=1),
@@ -125,7 +125,7 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="thai_bi_paradigm",
-        ten="Thái-Bĩ paradigm (đảo vị giao thoa)",
+        ten="Thái–Bĩ (đảo vị giao thoa)",
         truong_phai="kinh-dich",
         mo_ta="Thái = Khôn trên Càn dưới = đảo vị giao thoa. Bĩ = Càn trên Khôn dưới = đúng vị cách tuyệt.",
         refs=(
@@ -136,9 +136,9 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="vi_te_hy_vong",
-        ten="Vị Tế (quẻ 64) — paradigm HY VỌNG VÔ CÙNG",
+        ten="Vị Tế (quẻ 64) — tinh thần hy vọng vô cùng",
         truong_phai="kinh-dich",
-        mo_ta="Kinh Dịch KẾT bằng Vị Tế (chưa thành) → hy vọng tiền đồ vô cùng. PBC paradigm cốt.",
+        mo_ta="Kinh Dịch kết bằng Vị Tế (chưa trọn) → mở ra triển vọng chuyển hóa lâu dài.",
         refs=(
             SachRef("bat-tu-ha-lac-va-quy-dao-doi-nguoi", "Hà Lạc Xuân Cang", "Xuân Cang", (406, 415), priority=1, note="PBC bình quẻ Vị Tế"),
             SachRef("kinh-dich-tron-bo-ngo-tat-to", "Kinh Dịch", "Ngô Tất Tố", priority=2),
@@ -223,9 +223,9 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="phan_loai_nhan_hoc",
-        ten="Paradigm 'Phân loại nhân học cổ' (Hoàng Tuấn)",
+        ten="Góc nhìn 'Phân loại nhân học cổ' (Hoàng Tuấn)",
         truong_phai="ha-lac",
-        mo_ta="Hà Lạc + Tử Vi = MÔN PHÂN LOẠI NHÂN HỌC CỔ. Answer 'tại sao hàng triệu người cùng lá số?'",
+        mo_ta="Hà Lạc và Tử Vi như môn phân loại nhân học cổ — giải đáp câu hỏi vì sao hàng triệu người cùng lá số.",
         refs=(
             SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (5, 25), priority=1),
             SachRef("kinh-dich-va-he-nhi-phan", "Kinh Dịch và Hệ Nhị Phân", "Hoàng Tuấn", priority=2),
@@ -237,7 +237,7 @@ CATALOG: tuple[ChuDe, ...] = (
         truong_phai="ha-lac",
         mo_ta="Niên Mệnh (nạp âm 60 Giáp Tý) × Quẻ Tiên Thiên (sinh nhập/xuất). Đắc Thể = Niên Mệnh × Quẻ cung Thiên Can.",
         refs=(
-            SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (65, 72), priority=1, note="⭐ Paradigm độc đắc Hoàng Tuấn"),
+            SachRef("ly-thuyet-tuong-so-hoang-tuan", "Lý Thuyết Tượng Số", "Hoàng Tuấn", (65, 72), priority=1, note="⭐ Góc nhìn đặc sắc Hoàng Tuấn"),
             SachRef("bat-tu-ha-lac-va-quy-dao-doi-nguoi", "Hà Lạc Xuân Cang", "Xuân Cang", priority=2),
         ),
         related_concepts=("niên mệnh", "đắc thể", "nạp âm", "sinh nhập"),
@@ -303,7 +303,7 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="bat_nghi_bat_boc",
-        ten="Bất nghi bất bốc (Iron Rule #4)",
+        ten="Bất nghi bất bốc (không nghi không bói)",
         truong_phai="mai-hoa",
         mo_ta="Không nghi không bói. 1 việc bói 1 lần. Trình Di chú quẻ Mông xác nhận gốc.",
         refs=(
@@ -326,7 +326,7 @@ CATALOG: tuple[ChuDe, ...] = (
     # ── 8. CROSS-CUTTING (xuyên trường phái) ────────────────────────────────
     ChuDe(
         id="duc_nang_thang_so",
-        ten="ĐỨC NĂNG THẮNG SỐ (Iron Rule #4+6)",
+        ten="Đức năng thắng số",
         truong_phai="cross",
         mo_ta="Số chỉ là XÁC SUẤT. ĐỨC + TÀI + Ý CHÍ + THỜI CƠ thay đổi số. 4 nguồn cổ độc lập xác nhận.",
         refs=(
@@ -359,7 +359,7 @@ CATALOG: tuple[ChuDe, ...] = (
     ),
     ChuDe(
         id="vi_nhan_nghich_so",
-        ten="Paradigm vĩ nhân nghịch số",
+        ten="Các vĩ nhân nghịch số",
         truong_phai="cross",
         mo_ta="Hemingway, Van Gogh, Beethoven, Lobachevsky đều nghịch số mà lỗi lạc. Nghịch số chưa chắc xấu.",
         refs=(

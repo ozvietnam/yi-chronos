@@ -2390,7 +2390,7 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
         "sources": [
             "Chữa bệnh theo Chu Dịch (Lý Ngọc Sơn + Lý Kiện Dân)",
             "Hoàng Đế Nội Kinh (hệ quy chiếu chung)",
-            "Hệ thống đối chiếu Bát Tự YI-Chronos",
+            "Bộ máy tính Bát Tự",
         ],
     }
 
