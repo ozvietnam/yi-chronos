@@ -101,7 +101,6 @@ async function loadPheMenh(force = false) {
 .pm-head h4 { margin: 0; color: var(--read-heading); font-size: 14px; }
 /* Thân cư — trọng tâm & hậu vận (grounded, có nguồn) */
 .pm-actions { display: flex; align-items: center; gap: 8px; }
-.pm-meta { font-size: 10.5px; color: var(--read-text-dim); font-style: italic; }
 .pm-btn {
   background: var(--read-btn-grad);
   border: none;

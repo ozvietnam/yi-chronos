@@ -109,10 +109,7 @@ async function callLLMTongDoc() {
     }
     const d = await r.json();
     llmNarrative.value = d.narrative || "Máy chưa viết được bài này. Bạn thử lại sau ít phút.";
-    llmMeta.value = {
-      provider: d.provider, model: d.model,
-      tokens: d.tokens_used, patterns: d.patterns_count,
-    };
+    llmMeta.value = { patterns: d.patterns_count };
   } catch {
     llmError.value = loiDeHieu(0);
   } finally {
@@ -606,7 +603,6 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
   font-size: 0.74rem; color: var(--read-text-dim); padding: 0.3rem 0.5rem;
   background: var(--read-overlay-subtle); border-radius: 4px; margin-bottom: 0.5rem;
 }
-.llm-meta b { color: var(--read-heading, #f3e6c8); }
 .llm-narrative :deep(h1), .llm-narrative :deep(h2), .llm-narrative :deep(h3) {
   color: var(--read-han); margin: 0.8rem 0 0.4rem;
 }
