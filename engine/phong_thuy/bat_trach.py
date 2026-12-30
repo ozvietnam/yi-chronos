@@ -110,6 +110,6 @@ def evaluate_bat_trach(
         "hung_directions": [d["phuong_vi"] for d in all_8 if d["nhom"] == "hung"],
         "base_rate_note": (
             "Xác suất ngẫu nhiên trúng hướng Cát Bát Trạch luôn là 4/8 = 50,00%. "
-            "Đây là hệ đối xứng truyền thống (TIER_C), cần đối chiếu cùng nắng/gió/nhiệt thực tế."
+            "Đây là hệ đối xứng truyền thống, cần đối chiếu cùng nắng/gió/nhiệt thực tế."
         ),
     }

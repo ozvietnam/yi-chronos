@@ -180,7 +180,7 @@ def evaluate_tet_day(
     dir_conflict_note = (
         f"Lưu ý: Hạc Thần ({hac_than.gua_vi}/{hac_than.gua_zh}) đóng cùng phương {hac_than.direction_vi} với "
         + " & ".join(overlaps)
-        + " — trình bày song song để người đọc tự cân nhắc (TIER_C)."
+        + " — trình bày song song để người đọc tự cân nhắc theo truyền thống."
         if overlaps
         else None
     )
@@ -311,8 +311,8 @@ def scan_tet_season_2027(
             "note_vi": "Đo trên đúng 30 ngày kể từ start_date (n=30 đạt chuẩn fail-closed Wilson 95%).",
         },
         "epistemic_note": (
-            "Gợi ý lịch truyền thống *Hiệp Kỷ Biện Phương Thư* & *Ngọc Hạp Ký* (PUBLIC-DOMAIN, TIER_C) "
-            "trên nền thiên văn sxtwl (TIER_A). Dùng để lên kế hoạch gọn gàng, không phán định định mệnh."
+            "Gợi ý lịch truyền thống *Hiệp Kỷ Biện Phương Thư* & *Ngọc Hạp Ký* (cổ thư phạm vi công cộng) "
+            "trên nền lịch thiên văn. Dùng để lên kế hoạch gọn gàng, không phán định định mệnh."
         ),
     }
 
@@ -365,8 +365,8 @@ def gieo_que_dau_xuan(
         "bien_summary_vi": bien_vi,
         "formula_trace": list(cast.formula_trace),
         "adr0002_note_vi": (
-            "Quẻ đầu xuân là khung tự soi định hướng đầu năm theo biểu tượng *Mai Hoa Dịch Số* (PUBLIC-DOMAIN, "
-            "TIER_C), không phải lời tiên tri chắc chắn. Luôn ưu tiên hành động thực tế và kiểm soát rủi ro."
+            "Quẻ đầu xuân là khung tự soi định hướng đầu năm theo biểu tượng *Mai Hoa Dịch Số* (cổ thư phạm vi công cộng), "
+            "không phải lời tiên tri chắc chắn. Luôn ưu tiên hành động thực tế và kiểm soát rủi ro."
         ),
     }
 
@@ -419,7 +419,7 @@ def analyze_tet_feng_shui_2027(
             "tam_sat_palace": pt["tam_sat_palace"],
         },
         "epistemic_note": (
-            "Kết hợp Bát Trạch & Huyền Không Phi Tinh (*Hiệp Kỷ* / *Lạc Thư*, TIER_C) với lưu ý "
-            "cân bằng ánh sáng – đối lưu thực tế (TIER_A); không thay đổi kết cấu chịu lực hay hù dọa."
+            "Kết hợp Bát Trạch & Huyền Không Phi Tinh (*Hiệp Kỷ* / *Lạc Thư*, quy ước truyền thống) với lưu ý "
+            "cân bằng ánh sáng – đối lưu thực tế; không thay đổi kết cấu chịu lực hay hù dọa."
         ),
     }

@@ -1,8 +1,9 @@
-"""Resolve data/than_so/master — prefer mounted data/, fallback embedded_data/.
+"""Resolve Thần Số master dicts — prefer baked embedded_data/, fallback data/.
 
-VPS mounts /opt/yi-chronos/data → shadow data/. Master dicts are COPY'd into
-image as embedded_data/than_so/master/ (Dockerfile). If the volume has a stale
-partial tree, fall back to embedded so new JSON (balliett_tone_color, …) load.
+VPS mounts /opt/yi-chronos/data → shadows data/. Master dicts are COPY'd into
+the Docker image as embedded_data/than_so/master/ (Dockerfile), so production
+must prefer embedded_data/ to avoid stale host copies hiding updated JSON.
+In local dev / CI (no embedded_data/), it cleanly falls back to data/.
 """
 from __future__ import annotations
 
@@ -21,12 +22,12 @@ _REQUIRED = (
 
 @lru_cache(maxsize=1)
 def than_so_master_dir() -> Path:
-    primary = _ROOT / "data" / "than_so" / "master"
     embedded = _ROOT / "embedded_data" / "than_so" / "master"
-    if all((primary / name).is_file() for name in _REQUIRED):
-        return primary
+    primary = _ROOT / "data" / "than_so" / "master"
     if embedded.is_dir() and all((embedded / name).is_file() for name in _REQUIRED):
         return embedded
+    if all((primary / name).is_file() for name in _REQUIRED):
+        return primary
     if primary.is_dir():
         return primary
     return embedded

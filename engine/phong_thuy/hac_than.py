@@ -133,7 +133,7 @@ def hac_than_for_date(iso_date: str | date, timezone: str = "Asia/Ho_Chi_Minh") 
         "note_vi": (
             "Hạc Thần tại thiên (16 ngày 癸巳→戊申): theo cổ tịch không đóng phương kỵ dưới đất."
             if entry.in_heaven
-            else f"Hạc Thần đóng phương {entry.direction_vi} ({entry.gua_vi}/{entry.gua_zh}, quy ước văn hóa TIER_C — tham khảo khi xuất hành/tu tạo)."
+            else f"Hạc Thần đóng phương {entry.direction_vi} ({entry.gua_vi}/{entry.gua_zh}, quy ước văn hóa truyền thống — tham khảo khi xuất hành/tu tạo)."
         ),
         "license_scope": "PUBLIC-DOMAIN",
     }

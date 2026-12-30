@@ -25,8 +25,8 @@ from .trach_nhat import analyze_trach_nhat_day, scan_trach_nhat_range
 from .vat_ly_kien_truc import analyze_building_physics, solar_noon_altitude
 
 PARADIGM_GUARD = (
-    "Đọc đồng dạng không gian & lịch truyền thống (Iron Rule #4/#6/#8): tách bạch rõ "
-    "Vật lý kiến trúc đo được (TIER_A) khỏi hệ quy ước Bát Trạch / Phi Tinh / Trạch Nhật (TIER_C). "
+    "Đọc đồng dạng không gian & lịch truyền thống: tách bạch rõ "
+    "vật lý kiến trúc đo được khỏi hệ quy ước Bát Trạch / Phi Tinh / Trạch Nhật truyền thống. "
     "Không hù dọa tai họa, không thay thế kỹ sư kiến trúc hay bác sĩ."
 )
 
@@ -57,12 +57,12 @@ def analyze_duong_trach(
         reconciliation = "ĐỒNG THUẬN TỐT — vừa hợp Bát Trạch truyền thống, vừa thuận nắng gió thực tế."
     elif bt_cat and not phys_good:
         reconciliation = (
-            "LỆCH PHA — hợp Bát Trạch (TIER_C) nhưng bất lợi nắng/gió (TIER_A); "
+            "LỆCH PHA — hợp Bát Trạch truyền thống nhưng bất lợi nắng/gió thực tế; "
             "ưu tiên giải pháp cách nhiệt, lam chắn nắng & thông gió cơ học."
         )
     elif (not bt_cat) and phys_good:
         reconciliation = (
-            "LỆCH PHA — thuận khí hậu thực tế (TIER_A) dù khác nhóm Bát Trạch (TIER_C); "
+            "LỆCH PHA — thuận khí hậu thực tế dù khác nhóm Bát Trạch truyền thống; "
             "giữ công năng thoáng sáng, dùng bố trí nội thất nhẹ nhàng thay vì đập phá."
         )
     else:

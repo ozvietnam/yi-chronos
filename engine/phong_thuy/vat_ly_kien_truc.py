@@ -148,7 +148,7 @@ def analyze_building_physics(
         "mitigation_notes": solutions,
         "epistemic_tier": "TIER_A_DERIVABLE",
         "epistemic_note": (
-            "Chỉ số vật lý kiến trúc tính thuần từ quỹ đạo Mặt Trời và gió mùa Việt Nam (TIER_A_DERIVABLE), "
+            "Chỉ số vật lý kiến trúc tính thuần từ quỹ đạo Mặt Trời và gió mùa Việt Nam, "
             "độc lập hoàn toàn với Bát Trạch/Phi Tinh."
         ),
     }
