@@ -1,0 +1,151 @@
+# -*- coding: utf-8 -*-
+"""Kiểm thử Wave 3B: 6 bộ cổ tịch Public Domain toàn tập (140 trang) sạch 0-CJK & xuất PDF 200."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api.main import app
+from engine.yi_library import restored_books
+
+_ROOT = Path(__file__).resolve().parents[1]
+_CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U0003134a\U0001d300-\U0001d35f]")
+_CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
+_DEV_LEAK_RE = re.compile(
+    r"```|agy/|origin/main|\bPR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
+    r"|ADR-\d+|Zero-PII|0-LLM|Zero-Storage|TIER_C|Iron Rule|t_now|PUBLIC-DOMAIN|\bPII\b|EXIT=0"
+    r"|Kính gửi|Ý nghĩa cho CEO|giám đốc|\bpytest\b|<think>|</think>|Yang\s|quước"
+)
+_MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
+_QUALITY_RE = re.compile(
+    r"\b(?:idleness|suddenly|narra|snake|dương ren|kham dinh|hiep ky|kan yu|chủ nhật|th\s+chu\s+tước)\b"
+    r"|Địch Thiên Tủy|ĐẤU THIÊN TỬ|ĐIÊN THIÊU|Tiết Thiên Tủy|TẠI HUYỀN KINH"
+    r"|Quỷ\s+(?:Tỵ|Tị|Sửu|Hợi)|Nhinh\s+(?:Tử|Tuất|Dâm)"
+    r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]",
+    re.IGNORECASE,
+)
+_STRICT_FOREIGN_WORD_RE = re.compile(
+    r"^(?:"
+    r".*[fjwz].*|"
+    r".*(?P<dc>[bcdfghjklmnpqrstvwxz])(?P=dc).*|"
+    r".*(?:ee|oo|ou|ea|ew|ow|aw|gui|huai|xie|tious|ious|tion|sion|ble|kle|dle).*|"
+    r"^(?:bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|sc|sk|sl|sm|sn|sp|st|sw|ts|zh|sh).*|"
+    r".*(?:[bdfjklqrsvwxz]|[^n]g|[^cn]h)$|"
+    r"(?:axit|compa|niu|th|ych)"
+    r")$",
+    re.IGNORECASE,
+)
+_ROMAN_ALLOW = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx", "page"})
+_BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
+
+_EXPECTED_BOOKS = {
+    "bat-tu-trich-thien-tuy-nguyen-ban-pd": ("bat_tu", 42),
+    "phong-thuy-thanh-nang-tang-thu-pd": ("lich_phong_thuy", 11),
+    "kinh-dich-tham-dong-khe-nguyen-ban-pd": ("kinh_dich", 35),
+    "ha-lac-thai-huyen-kinh-duong-hung-pd": ("ha_lac_hoang_cuc", 19),
+    "ky-mon-luc-nham-dai-toan-quyen-1-2-pd": ("ky_mon_thai_at", 20),
+    "lich-hiep-ky-than-sat-nghi-ky-pd": ("lich_phong_thuy", 13),
+}
+
+
+def _check_markdown_tables(text: str, bid: str) -> None:
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines) - 1:
+        if lines[i].lstrip().startswith("|") and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
+            expected_cols = lines[i].strip().strip("|").count("|") + 1
+            j = i + 2
+            while j < len(lines) and lines[j].lstrip().startswith("|"):
+                cols = lines[j].strip().strip("|").count("|") + 1
+                assert cols == expected_cols, (bid, j + 1, expected_cols, cols, lines[j])
+                j += 1
+            i = j
+        else:
+            i += 1
+
+
+def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
+    client = TestClient(app)
+    books = {b["book_id"]: b for b in restored_books.list_books()}
+
+    for bid, (expected_subj, expected_pages) in _EXPECTED_BOOKS.items():
+        assert bid in books, bid
+        b = books[bid]
+        assert b["subject_id"] == expected_subj, (bid, b["subject_id"])
+        assert b["public_domain"] is True, bid
+        assert b["source_license_spdx"] == "PUBLIC-DOMAIN", bid
+        assert b["maturity_rung"] == "NAC_4_XUAT_BAN", bid
+
+        manifest_path = _ROOT / "data" / "restored_books" / bid / "manifest.json"
+        md_path = _ROOT / "data" / "restored_books" / bid / "content.md"
+        assert manifest_path.is_file(), bid
+        assert md_path.is_file(), bid
+
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        assert manifest["pages"] == expected_pages
+        assert manifest["total_pages"] == expected_pages
+        assert manifest["page_range"] == [1, expected_pages]
+
+        md_text = md_path.read_text(encoding="utf-8")
+        assert not _CJK_RE.search(md_text), f"{bid} còn ký tự CJK/PUA/Hangul"
+        assert not _CAMPBELL_RE.search(md_text), bid
+        leak = _DEV_LEAK_RE.search(md_text)
+        assert leak is None, (bid, leak.group(0))
+        mw = _MEDIAWIKI_RE.search(md_text)
+        assert mw is None, (bid, mw.group(0))
+        qm = _QUALITY_RE.search(md_text)
+        assert qm is None, (bid, qm.group(0))
+
+        markers = [int(m) for m in re.findall(r"<!-- page (\d+) -->", md_text)]
+        assert markers == list(range(1, expected_pages + 1)), (bid, markers)
+
+        for seg in md_text.split("<!-- page ")[1:]:
+            pno = int(seg.split(" -->", 1)[0])
+            body = seg.split(" -->", 1)[1].rsplit("\n---", 1)[0].strip()
+            last_ln = body.splitlines()[-1].strip() if body else ""
+            assert not _BAD_PAGE_END_RE.search(last_ln), (bid, pno, last_ln)
+            if last_ln and not last_ln.startswith("|"):
+                assert last_ln[-1] in ".!?:;\"')»*”’", (bid, pno, last_ln[-40:])
+
+        for lno, line in enumerate(md_text.splitlines(), 1):
+            assert line.count("`") % 2 == 0, (bid, lno, line)
+            assert line.count("(") == line.count(")"), (bid, lno, line)
+            assert not line.startswith("#### "), (bid, lno, line)
+            for w in re.findall(r"\b[A-Za-zÀ-ỹ]{2,}\b", line):
+                if all(ord(c) < 128 for c in w) and w.lower() not in _ROMAN_ALLOW:
+                    assert not _STRICT_FOREIGN_WORD_RE.match(w), (bid, lno, w, line[:100])
+        _check_markdown_tables(md_text, bid)
+
+        r_content = client.get(f"/api/library/restored-books/{bid}/content")
+        assert r_content.status_code == 200, bid
+        r_pdf = client.get(f"/api/library/restored-books/{bid}/export-pdf")
+        assert r_pdf.status_code == 200, bid
+        assert r_pdf.content.startswith(b"%PDF-"), bid
+        assert len(r_pdf.content) > 20_000, (bid, len(r_pdf.content))
+
+        fitz = pytest.importorskip("fitz")
+        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+        file_uris: list[str] = []
+        last_resort: list[str] = []
+        raw_h4: list[int] = []
+        raw_wiki_pdf: list[int] = []
+        for pno, p in enumerate(doc):
+            ptxt = p.get_text()
+            if "#### " in ptxt:
+                raw_h4.append(pno + 1)
+            if "{|" in ptxt or "|}" in ptxt:
+                raw_wiki_pdf.append(pno + 1)
+            for l in p.get_links():
+                if str(l.get("uri") or "").startswith("file://"):
+                    file_uris.append(f"p{pno + 1}:{l.get('uri')}")
+            for f in p.get_fonts():
+                if "LastResort" in str(f[3]):
+                    last_resort.append(f"p{pno + 1}:{f[3]}")
+        assert file_uris == [], (bid, file_uris[:5])
+        assert last_resort == [], (bid, last_resort[:5])
+        assert raw_h4 == [], (bid, raw_h4[:5])
+        assert raw_wiki_pdf == [], (bid, raw_wiki_pdf[:5])
