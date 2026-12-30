@@ -108,9 +108,9 @@ useActivePersonBirth(birthSolar, { onReady: loadTimeline });
 <template>
   <div class="lnt">
     <header class="lnt-head">
-      <h3>📅 Timeline 12 Lưu Nguyệt × 3 năm — so sánh paradigm</h3>
+      <h3>📅 Bảng 12 Lưu Nguyệt × 3 năm — đối chiếu qua từng năm</h3>
       <p class="subtitle">
-        Click 1 cell để xem chi tiết quẻ tháng đó. Màu cell = Ngũ hành relation vs Khởi Sinh.
+        Bấm vào 1 ô để xem chi tiết quẻ tháng đó. Màu ô thể hiện quan hệ Ngũ hành so với quẻ Khởi Sinh.
       </p>
     </header>
 
