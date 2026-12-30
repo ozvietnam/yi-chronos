@@ -2,7 +2,7 @@
   "schema_version": "tu_vi_case_studies_v2",
   "source": "Tử Vi Đẩu Số Toàn Thư Q3 + Q4 (Trần Đoàn chính tổ + Khang Tiết bổ chú 4-5 chỗ)",
   "paradigm_note": "Các trường hợp lịch sử trong Toàn Thư Q3–Q4 không dùng để đoán ai sẽ giống ai, mà làm dẫn chứng minh họa cho phú thi cổ nhân. Cùng một cách cục có thể có hai góc nhìn khác nhau (ví dụ Tử Phá Thìn/Tuất: phú quý theo Trần Đoàn, nhưng rủi ro bất nghĩa theo Khang Tiết). Kết quả đối chiếu chỉ để gợi mở suy ngẫm, không phán định.",
-  "verification_note": "All figures verified via Phase B.3 (2026-05-20) — grep VI translations + ZH OCR. Cung Toại + Hoàng Bá từng nghi tự bịa nhưng thực ra CÓ THẬT trong p0258 (compound 'Cung Hoàng' = 龚-黄 = Cung Toại + Hoàng Bá classical). Đã rà soát lại thuật toán và cục số bằng kiểm toán thực chứng Đợt 23.",
+  "verification_note": "Các nhân vật lịch sử đã đối chiếu bản dịch tiếng Việt và văn bản Hán; cụm 'Cung Hoàng' ở Quyển 4, tr. 258 chỉ hai nhân vật Cung Toại và Hoàng Bá. Thuật toán và cục số đã được rà soát thực chứng.",
   "patterns": [
     {
       "id": "tu_phu_dan",
@@ -137,7 +137,7 @@
         "menh_chinh_tinh_required": [],
         "supporting_stars_any": ["Thái Dương", "Thái Âm", "Văn Xương", "Văn Khúc"],
         "additional_hints": [
-          "Thiên Di Tý/Ngọ là vị 'Phu Tử' (Khổng Tử) — Q3 p0195 verbatim",
+          "Thiên Di Tý/Ngọ là vị 'Phu Tử' (Khổng Tử) — dẫn nguyên văn Quyển 3, tr. 195",
           "Lưu ý tỷ lệ nền: riêng điều kiện Mệnh tại Tý hoặc Ngọ không lọc chính tinh khớp 1/6 (16,67%) lá số.",
           "Đối chiếu dữ liệu Q4 Canh Tuất 11/01 Tý nam: thuật toán an sao cho Hỏa lục cục (6), Mệnh Tý, Thân Tý, Thiên Di Ngọ — khác ghi chú Thổ ngũ cục ở bản chép cũ."
         ]
@@ -172,7 +172,7 @@
         "menh_chinh_tinh_required": ["Liêm Trinh"],
         "supporting_stars_any": ["Tướng Quân"],
         "additional_hints": [
-          "Liêm Trinh nhập miếu (Toàn Thư/Trung Châu; vượng theo Tân Biên) + hội Tướng Quân — Q3 p0188 verbatim",
+          "Liêm Trinh nhập miếu (Toàn Thư/Trung Châu; vượng theo Tân Biên) + hội Tướng Quân — dẫn nguyên văn Quyển 3, tr. 188",
           "Hệ Ngũ Cục chỉ có Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6 (không tồn tại Mộc nhị cục)."
         ]
       },
@@ -185,7 +185,7 @@
       "key_phrase_zh": "仲由勇猛，廉贞入庙会将军",
       "lesson_short": "Cách võ dũng + trung nghĩa — cương trực, dám chết vì nghĩa.",
       "lesson_long": "Tử Lộ (子路, Trọng Do, ~542-480 BC) — học trò Khổng Tử, nổi tiếng dũng mãnh + trung nghĩa. Bản chép Q4 ghi 癸丑年九月初九寅时生, 阴男; phép tính chuẩn cho Mộc tam cục (3, không phải Mộc nhị cục), Mệnh tại Thân có Liêm Trinh đồng cung Tướng Quân (vòng Bác Sĩ, nam mệnh). Q3 phú lệnh nói Liêm Trinh nhập miếu + hội Tướng Quân = cách Tử Lộ. Đặc trưng: cương trực, võ dũng, trung nghĩa nhưng có thể chết vì nghĩa.",
-      "warning": "Cách dũng mãnh dễ gặp hiểm nguy — sử sách chép Tử Lộ mất trong chiến trận. Không dự đoán tai nạn cố định; chỉ lưu ý cấu trúc cương dũng nên thận trọng trước hành động liều lĩnh.",
+      "warning": "Cách dũng mãnh dễ gặp hiểm nguy — sử sách chép Tử Lộ mất trong loạn Vệ. Không dự đoán tai nạn cố định; chỉ lưu ý cấu trúc cương dũng nên thận trọng trước hành động liều lĩnh.",
       "historical_figures": [
         {
           "name_vi": "Tử Lộ (Trọng Do)",
