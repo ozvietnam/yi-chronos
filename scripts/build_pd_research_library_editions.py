@@ -207,10 +207,10 @@ def _build_edition(
 def main() -> int:
     _build_edition(
         book_id="bat-tu-thuc-chung-tong-hop",
-        title_vi="Bát Tự Thực Chứng — Tổng Tập 6 Chuyên Khảo (v1.0)",
+        title_vi="Bát Tự Thực Chứng — Tổng Tập 9 Chuyên Khảo (v2.0)",
         author="Viện Bát Tự Thực Chứng · YI-Chronos",
         school="bat_tu",
-        description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh và Bát Tự Hà Lạc.",
+        description="Tổng hợp đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, độ nhạy giờ Dạ Tý và Kỳ Môn Tết Đinh Mùi 2027.",
         sources=[
             ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
             ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -219,6 +219,9 @@ def main() -> int:
             ("docs/nghien-cuu-bat-tu/04-KIEM-MU-TIM-GIO-SINH-VA-LOI-BAT-BIEN-12-CANH.md", "Chuyên khảo 4 — Kiểm Mù Tìm Giờ Sinh & Lời Bất Biến 12 Canh"),
             ("docs/nghien-cuu-bat-tu/05-GIAI-PHAU-THUC-CHUNG-BAT-TU-HA-LAC-VA-QUY-DAO-384-HAO.md", "Chuyên khảo 5 — Bát Tự Hà Lạc & Quỹ Đạo 384 Hào"),
             ("docs/nghien-cuu-bat-tu/06-KIEM-CHUNG-LUC-THONG-KE-N300-BENH-THUOC-VA-KIEM-TOAN-12-MO-DUN.md", "Chuyên khảo 6 — Thống Kê N=300, Bệnh–Thuốc & 12 Mô-đun"),
+            ("docs/nghien-cuu-bat-tu/07-DO-NEN-TUONG-HOP-BAT-TU-THAN-SO-VA-TET-2027.md", "Chuyên khảo 7 — Phân Bố Nền Tương Hợp Bát Tự, Thần Số & Tết 2027"),
+            ("docs/nghien-cuu-bat-tu/08-DO-NHAY-DA-TY-VA-THANG-GIENG-2027.md", "Chuyên khảo 8 — Độ Nhạy Giờ Dạ Tý 23h & Tháng Giêng 2027"),
+            ("docs/nghien-cuu-bat-tu/09-KY-MON-HAI-PHAI-VA-MA-TRAN-60-TUOI-TET-2027.md", "Chuyên khảo 9 — Kỳ Môn Hai Phái & Ma Trận 60 Hoa Giáp Tết 2027"),
         ],
     )
     _build_edition(

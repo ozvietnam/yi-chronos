@@ -1,0 +1,1693 @@
+{
+  "meta": {
+    "script": "scripts/tu_vi_lab/kiem_chung_dot_115.py",
+    "seed": 115,
+    "n_perm": 50000,
+    "bonferroni": {
+      "shift_18": 0.002778,
+      "refl_36": 0.001389,
+      "axis_pair_90": 0.000556,
+      "lum_cross_72": 0.000694
+    },
+    "runtime_sec": 29.5
+  },
+  "tan_bien_thai_am_identity_am_2mi_eq_am_ip6": "12/12",
+  "books": {
+    "toan_thu": {
+      "n_tiers": 7,
+      "tiers": [
+        "bình",
+        "bất đắc",
+        "hãm",
+        "lợi",
+        "miếu",
+        "vượng",
+        "đắc"
+      ],
+      "exact_180_summary": {
+        "match": 46,
+        "total": 66,
+        "pct": 69.7,
+        "within_1_score": 53,
+        "mean_abs_diff": 0.6591,
+        "per_axis": {
+          "Tý–Ngọ": {
+            "match": 7,
+            "total": 11,
+            "pct": 63.64
+          },
+          "Sửu–Mùi": {
+            "match": 6,
+            "total": 9,
+            "pct": 66.67
+          },
+          "Dần–Thân": {
+            "match": 6,
+            "total": 11,
+            "pct": 54.55
+          },
+          "Mão–Dậu": {
+            "match": 7,
+            "total": 12,
+            "pct": 58.33
+          },
+          "Thìn–Tuất": {
+            "match": 10,
+            "total": 12,
+            "pct": 83.33
+          },
+          "Tỵ–Hợi": {
+            "match": 10,
+            "total": 11,
+            "pct": 90.91
+          }
+        }
+      },
+      "k2_excluding_thin_tuat": {
+        "match": 8,
+        "total": 45,
+        "pct": 17.78,
+        "p_cond_180_shuffle_5_axes": 0.296094,
+        "p_cond_180_fix_suu_mui_shuffle_4_axes": 0.527509,
+        "survives_bonf36_5axes": false,
+        "survives_bonf36_4axes": false
+      },
+      "cyclic_shifts": [
+        {
+          "d": 6,
+          "match": 46,
+          "total": 66,
+          "pct": 69.7,
+          "p_free": 2e-05,
+          "survives_bonf18": true
+        },
+        {
+          "d": 3,
+          "match": 36,
+          "total": 132,
+          "pct": 27.27,
+          "p_free": 0.02482,
+          "survives_bonf18": false
+        },
+        {
+          "d": 4,
+          "match": 18,
+          "total": 132,
+          "pct": 13.64,
+          "p_free": 0.99406,
+          "survives_bonf18": false
+        },
+        {
+          "d": 1,
+          "match": 18,
+          "total": 133,
+          "pct": 13.53,
+          "p_free": 0.99152,
+          "survives_bonf18": false
+        },
+        {
+          "d": 5,
+          "match": 16,
+          "total": 133,
+          "pct": 12.03,
+          "p_free": 0.99824,
+          "survives_bonf18": false
+        },
+        {
+          "d": 2,
+          "match": 15,
+          "total": 132,
+          "pct": 11.36,
+          "p_free": 0.99932,
+          "survives_bonf18": false
+        }
+      ],
+      "reflections_top5": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 18,
+          "total": 57,
+          "pct": 31.58,
+          "p_free": 0.01946,
+          "p_cond_180": 0.158537,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 15,
+          "total": 54,
+          "pct": 27.78,
+          "p_free": 0.129897,
+          "p_cond_180": 0.50329,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 5,
+          "axis": "Dần/Mão–Thân/Dậu",
+          "match": 17,
+          "total": 66,
+          "pct": 25.76,
+          "p_free": 0.170837,
+          "p_cond_180": 0.02058,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 11,
+          "axis": "Tỵ/Ngọ–Hợi/Tý",
+          "match": 17,
+          "total": 66,
+          "pct": 25.76,
+          "p_free": 0.167517,
+          "p_cond_180": 0.02048,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 14,
+          "total": 55,
+          "pct": 25.45,
+          "p_free": 0.216196,
+          "p_cond_180": 0.628367,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "reflections_all": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 18,
+          "total": 57,
+          "pct": 31.58,
+          "p_free": 0.01946,
+          "p_cond_180": 0.158537,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 15,
+          "total": 54,
+          "pct": 27.78,
+          "p_free": 0.129897,
+          "p_cond_180": 0.50329,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 5,
+          "axis": "Dần/Mão–Thân/Dậu",
+          "match": 17,
+          "total": 66,
+          "pct": 25.76,
+          "p_free": 0.170837,
+          "p_cond_180": 0.02058,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 11,
+          "axis": "Tỵ/Ngọ–Hợi/Tý",
+          "match": 17,
+          "total": 66,
+          "pct": 25.76,
+          "p_free": 0.167517,
+          "p_cond_180": 0.02048,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 14,
+          "total": 55,
+          "pct": 25.45,
+          "p_free": 0.216196,
+          "p_cond_180": 0.628367,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 6,
+          "axis": "Mão–Dậu",
+          "match": 11,
+          "total": 54,
+          "pct": 20.37,
+          "p_free": 0.597188,
+          "p_cond_180": 0.920822,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 0,
+          "axis": "Tý–Ngọ",
+          "match": 11,
+          "total": 55,
+          "pct": 20.0,
+          "p_free": 0.595828,
+          "p_cond_180": 0.920342,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 10,
+          "axis": "Tỵ–Hợi",
+          "match": 10,
+          "total": 55,
+          "pct": 18.18,
+          "p_free": 0.724486,
+          "p_cond_180": 0.962301,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 11,
+          "total": 67,
+          "pct": 16.42,
+          "p_free": 0.839343,
+          "p_cond_180": 0.456191,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 9,
+          "axis": "Thìn/Tỵ–Tuất/Hợi",
+          "match": 10,
+          "total": 66,
+          "pct": 15.15,
+          "p_free": 0.907622,
+          "p_cond_180": 0.595808,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 1,
+          "axis": "Tý/Sửu–Ngọ/Mùi",
+          "match": 8,
+          "total": 66,
+          "pct": 12.12,
+          "p_free": 0.97954,
+          "p_cond_180": 0.833843,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 7,
+          "axis": "Mão/Thìn–Dậu/Tuất",
+          "match": 7,
+          "total": 67,
+          "pct": 10.45,
+          "p_free": 0.99292,
+          "p_cond_180": 0.916002,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "axis_pairs_top6": [
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "same",
+          "match": 10,
+          "total": 21,
+          "pct": 47.62,
+          "p_cond_180": 0.00112,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "flip",
+          "match": 10,
+          "total": 21,
+          "pct": 47.62,
+          "p_cond_180": 0.00148,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Tý–Ngọ vs Mão–Dậu",
+          "orientation": "same",
+          "match": 6,
+          "total": 23,
+          "pct": 26.09,
+          "p_cond_180": 0.123518,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Tý–Ngọ vs Dần–Thân",
+          "orientation": "flip",
+          "match": 5,
+          "total": 22,
+          "pct": 22.73,
+          "p_cond_180": 0.260435,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Dần–Thân vs Mão–Dậu",
+          "orientation": "same",
+          "match": 5,
+          "total": 23,
+          "pct": 21.74,
+          "p_cond_180": 0.253175,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Dần–Thân vs Mão–Dậu",
+          "orientation": "flip",
+          "match": 5,
+          "total": 23,
+          "pct": 21.74,
+          "p_cond_180": 0.253315,
+          "survives_bonf90": false
+        }
+      ],
+      "per_star_klein4": {
+        "Phá Quân": {
+          "match_180": "4/4",
+          "match_k2": "1/4",
+          "match_k8": "0/3",
+          "exact_klein4": false
+        },
+        "Thiên Lương": {
+          "match_180": "3/6",
+          "match_k2": "2/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Thiên Tướng": {
+          "match_180": "3/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Phủ": {
+          "match_180": "3/6",
+          "match_k2": "3/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Thiên Cơ": {
+          "match_180": "4/5",
+          "match_k2": "1/5",
+          "match_k8": "0/4",
+          "exact_klein4": false
+        },
+        "Tử Vi": {
+          "match_180": "4/6",
+          "match_k2": "3/5",
+          "match_k8": "4/5",
+          "exact_klein4": false
+        },
+        "Thất Sát": {
+          "match_180": "3/4",
+          "match_k2": "0/4",
+          "match_k8": "0/3",
+          "exact_klein4": false
+        },
+        "Vũ Khúc": {
+          "match_180": "6/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Cự Môn": {
+          "match_180": "4/5",
+          "match_k2": "1/4",
+          "match_k8": "0/4",
+          "exact_klein4": false
+        },
+        "Thiên Đồng": {
+          "match_180": "3/6",
+          "match_k2": "2/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Tham Lang": {
+          "match_180": "4/6",
+          "match_k2": "1/5",
+          "match_k8": "0/5",
+          "exact_klein4": false
+        },
+        "Liêm Trinh": {
+          "match_180": "5/6",
+          "match_k2": "2/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        }
+      },
+      "luminaries_self_mirror": {
+        "Thái Dương": {
+          "best": {
+            "k": 11,
+            "axis": "Tỵ/Ngọ–Hợi/Tý",
+            "match": 2,
+            "total": 5,
+            "pct": 40.0,
+            "p_within_star": 0.093438
+          },
+          "top3": [
+            {
+              "k": 11,
+              "axis": "Tỵ/Ngọ–Hợi/Tý",
+              "match": 2,
+              "total": 5,
+              "pct": 40.0,
+              "p_within_star": 0.093438
+            },
+            {
+              "k": 6,
+              "axis": "Mão–Dậu",
+              "match": 1,
+              "total": 4,
+              "pct": 25.0,
+              "p_within_star": 0.378412
+            },
+            {
+              "k": 8,
+              "axis": "Thìn–Tuất",
+              "match": 1,
+              "total": 4,
+              "pct": 25.0,
+              "p_within_star": 0.381212
+            }
+          ]
+        },
+        "Thái Âm": {
+          "best": {
+            "k": 7,
+            "axis": "Mão/Thìn–Dậu/Tuất",
+            "match": 3,
+            "total": 6,
+            "pct": 50.0,
+            "p_within_star": 0.036459
+          },
+          "top3": [
+            {
+              "k": 7,
+              "axis": "Mão/Thìn–Dậu/Tuất",
+              "match": 3,
+              "total": 6,
+              "pct": 50.0,
+              "p_within_star": 0.036459
+            },
+            {
+              "k": 6,
+              "axis": "Mão–Dậu",
+              "match": 1,
+              "total": 5,
+              "pct": 20.0,
+              "p_within_star": 0.572569
+            },
+            {
+              "k": 0,
+              "axis": "Tý–Ngọ",
+              "match": 1,
+              "total": 5,
+              "pct": 20.0,
+              "p_within_star": 0.574989
+            }
+          ]
+        }
+      },
+      "luminaries_cross_shift_top3": [
+        {
+          "d": 5,
+          "match": 4,
+          "total": 11,
+          "pct": 36.36,
+          "p_within_star": 0.080418,
+          "survives_bonf72": false
+        },
+        {
+          "d": 8,
+          "match": 3,
+          "total": 11,
+          "pct": 27.27,
+          "p_within_star": 0.245715,
+          "survives_bonf72": false
+        },
+        {
+          "d": 3,
+          "match": 3,
+          "total": 11,
+          "pct": 27.27,
+          "p_within_star": 0.249635,
+          "survives_bonf72": false
+        }
+      ],
+      "luminaries_cross_refl_top3": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 5,
+          "total": 11,
+          "pct": 45.45,
+          "p_within_star": 0.0172,
+          "survives_bonf72": false
+        },
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 5,
+          "total": 11,
+          "pct": 45.45,
+          "p_within_star": 0.01748,
+          "survives_bonf72": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 5,
+          "total": 11,
+          "pct": 45.45,
+          "p_within_star": 0.0178,
+          "survives_bonf72": false
+        }
+      ]
+    },
+    "tan_bien": {
+      "n_tiers": 5,
+      "tiers": [
+        "bình",
+        "hãm",
+        "miếu",
+        "vượng",
+        "đắc"
+      ],
+      "exact_180_summary": {
+        "match": 61,
+        "total": 72,
+        "pct": 84.72,
+        "within_1_score": 64,
+        "mean_abs_diff": 0.5139,
+        "per_axis": {
+          "Tý–Ngọ": {
+            "match": 9,
+            "total": 12,
+            "pct": 75.0
+          },
+          "Sửu–Mùi": {
+            "match": 11,
+            "total": 12,
+            "pct": 91.67
+          },
+          "Dần–Thân": {
+            "match": 10,
+            "total": 12,
+            "pct": 83.33
+          },
+          "Mão–Dậu": {
+            "match": 10,
+            "total": 12,
+            "pct": 83.33
+          },
+          "Thìn–Tuất": {
+            "match": 12,
+            "total": 12,
+            "pct": 100.0
+          },
+          "Tỵ–Hợi": {
+            "match": 9,
+            "total": 12,
+            "pct": 75.0
+          }
+        }
+      },
+      "k2_excluding_thin_tuat": {
+        "match": 20,
+        "total": 48,
+        "pct": 41.67,
+        "p_cond_180_shuffle_5_axes": 0.00058,
+        "p_cond_180_fix_suu_mui_shuffle_4_axes": 0.00268,
+        "survives_bonf36_5axes": true,
+        "survives_bonf36_4axes": false
+      },
+      "cyclic_shifts": [
+        {
+          "d": 6,
+          "match": 61,
+          "total": 72,
+          "pct": 84.72,
+          "p_free": 2e-05,
+          "survives_bonf18": true
+        },
+        {
+          "d": 2,
+          "match": 30,
+          "total": 144,
+          "pct": 20.83,
+          "p_free": 0.761845,
+          "survives_bonf18": false
+        },
+        {
+          "d": 4,
+          "match": 30,
+          "total": 144,
+          "pct": 20.83,
+          "p_free": 0.755285,
+          "survives_bonf18": false
+        },
+        {
+          "d": 3,
+          "match": 29,
+          "total": 144,
+          "pct": 20.14,
+          "p_free": 0.823384,
+          "survives_bonf18": false
+        },
+        {
+          "d": 1,
+          "match": 16,
+          "total": 144,
+          "pct": 11.11,
+          "p_free": 1.0,
+          "survives_bonf18": false
+        },
+        {
+          "d": 5,
+          "match": 14,
+          "total": 144,
+          "pct": 9.72,
+          "p_free": 0.99998,
+          "survives_bonf18": false
+        }
+      ],
+      "reflections_top5": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 32,
+          "total": 60,
+          "pct": 53.33,
+          "p_free": 2e-05,
+          "p_cond_180": 0.00022,
+          "survives_free_bonf36": true,
+          "survives_cond_bonf36": true
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 31,
+          "total": 60,
+          "pct": 51.67,
+          "p_free": 2e-05,
+          "p_cond_180": 0.00036,
+          "survives_free_bonf36": true,
+          "survives_cond_bonf36": true
+        },
+        {
+          "k": 10,
+          "axis": "Tỵ–Hợi",
+          "match": 16,
+          "total": 60,
+          "pct": 26.67,
+          "p_free": 0.268875,
+          "p_cond_180": 0.770365,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.381052,
+          "p_cond_180": 0.858883,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 0,
+          "axis": "Tý–Ngọ",
+          "match": 14,
+          "total": 60,
+          "pct": 23.33,
+          "p_free": 0.50573,
+          "p_cond_180": 0.922242,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "reflections_all": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 32,
+          "total": 60,
+          "pct": 53.33,
+          "p_free": 2e-05,
+          "p_cond_180": 0.00022,
+          "survives_free_bonf36": true,
+          "survives_cond_bonf36": true
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 31,
+          "total": 60,
+          "pct": 51.67,
+          "p_free": 2e-05,
+          "p_cond_180": 0.00036,
+          "survives_free_bonf36": true,
+          "survives_cond_bonf36": true
+        },
+        {
+          "k": 10,
+          "axis": "Tỵ–Hợi",
+          "match": 16,
+          "total": 60,
+          "pct": 26.67,
+          "p_free": 0.268875,
+          "p_cond_180": 0.770365,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.381052,
+          "p_cond_180": 0.858883,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 0,
+          "axis": "Tý–Ngọ",
+          "match": 14,
+          "total": 60,
+          "pct": 23.33,
+          "p_free": 0.50573,
+          "p_cond_180": 0.922242,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 6,
+          "axis": "Mão–Dậu",
+          "match": 13,
+          "total": 60,
+          "pct": 21.67,
+          "p_free": 0.634747,
+          "p_cond_180": 0.961201,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 1,
+          "axis": "Tý/Sửu–Ngọ/Mùi",
+          "match": 13,
+          "total": 72,
+          "pct": 18.06,
+          "p_free": 0.871323,
+          "p_cond_180": 0.416912,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 11,
+          "axis": "Tỵ/Ngọ–Hợi/Tý",
+          "match": 13,
+          "total": 72,
+          "pct": 18.06,
+          "p_free": 0.874643,
+          "p_cond_180": 0.415172,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 7,
+          "axis": "Mão/Thìn–Dậu/Tuất",
+          "match": 12,
+          "total": 72,
+          "pct": 16.67,
+          "p_free": 0.929481,
+          "p_cond_180": 0.52253,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 5,
+          "axis": "Dần/Mão–Thân/Dậu",
+          "match": 11,
+          "total": 72,
+          "pct": 15.28,
+          "p_free": 0.964001,
+          "p_cond_180": 0.632207,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 6,
+          "total": 72,
+          "pct": 8.33,
+          "p_free": 0.99984,
+          "p_cond_180": 0.969921,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 9,
+          "axis": "Thìn/Tỵ–Tuất/Hợi",
+          "match": 4,
+          "total": 72,
+          "pct": 5.56,
+          "p_free": 1.0,
+          "p_cond_180": 0.99612,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "axis_pairs_top6": [
+        {
+          "pair": "Tý–Ngọ vs Dần–Thân",
+          "orientation": "same",
+          "match": 11,
+          "total": 24,
+          "pct": 45.83,
+          "p_cond_180": 0.006,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Tý–Ngọ vs Dần–Thân",
+          "orientation": "flip",
+          "match": 11,
+          "total": 24,
+          "pct": 45.83,
+          "p_cond_180": 0.00654,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Mão–Dậu vs Tỵ–Hợi",
+          "orientation": "same",
+          "match": 9,
+          "total": 24,
+          "pct": 37.5,
+          "p_cond_180": 0.035139,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Mão–Dậu vs Tỵ–Hợi",
+          "orientation": "flip",
+          "match": 9,
+          "total": 24,
+          "pct": 37.5,
+          "p_cond_180": 0.035959,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "same",
+          "match": 6,
+          "total": 24,
+          "pct": 25.0,
+          "p_cond_180": 0.238295,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "flip",
+          "match": 6,
+          "total": 24,
+          "pct": 25.0,
+          "p_cond_180": 0.239175,
+          "survives_bonf90": false
+        }
+      ],
+      "per_star_klein4": {
+        "Tử Vi": {
+          "match_180": "4/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Liêm Trinh": {
+          "match_180": "6/6",
+          "match_k2": "5/5",
+          "match_k8": "5/5",
+          "exact_klein4": true
+        },
+        "Thiên Đồng": {
+          "match_180": "4/6",
+          "match_k2": "2/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Vũ Khúc": {
+          "match_180": "6/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Thiên Cơ": {
+          "match_180": "4/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Phủ": {
+          "match_180": "5/6",
+          "match_k2": "3/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Tham Lang": {
+          "match_180": "6/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Cự Môn": {
+          "match_180": "4/6",
+          "match_k2": "2/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Thiên Tướng": {
+          "match_180": "6/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Lương": {
+          "match_180": "4/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Thất Sát": {
+          "match_180": "6/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Phá Quân": {
+          "match_180": "6/6",
+          "match_k2": "3/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        }
+      },
+      "luminaries_self_mirror": {
+        "Thái Dương": {
+          "best": {
+            "k": 8,
+            "axis": "Thìn–Tuất",
+            "match": 3,
+            "total": 5,
+            "pct": 60.0,
+            "p_within_star": 0.072019
+          },
+          "top3": [
+            {
+              "k": 8,
+              "axis": "Thìn–Tuất",
+              "match": 3,
+              "total": 5,
+              "pct": 60.0,
+              "p_within_star": 0.072019
+            },
+            {
+              "k": 7,
+              "axis": "Mão/Thìn–Dậu/Tuất",
+              "match": 3,
+              "total": 6,
+              "pct": 50.0,
+              "p_within_star": 0.122538
+            },
+            {
+              "k": 6,
+              "axis": "Mão–Dậu",
+              "match": 2,
+              "total": 5,
+              "pct": 40.0,
+              "p_within_star": 0.303114
+            }
+          ]
+        },
+        "Thái Âm": {
+          "best": {
+            "k": 8,
+            "axis": "Thìn–Tuất",
+            "match": 5,
+            "total": 5,
+            "pct": 100.0,
+            "p_within_star": 0.00076
+          },
+          "top3": [
+            {
+              "k": 8,
+              "axis": "Thìn–Tuất",
+              "match": 5,
+              "total": 5,
+              "pct": 100.0,
+              "p_within_star": 0.00076
+            },
+            {
+              "k": 7,
+              "axis": "Mão/Thìn–Dậu/Tuất",
+              "match": 3,
+              "total": 6,
+              "pct": 50.0,
+              "p_within_star": 0.120738
+            },
+            {
+              "k": 9,
+              "axis": "Thìn/Tỵ–Tuất/Hợi",
+              "match": 3,
+              "total": 6,
+              "pct": 50.0,
+              "p_within_star": 0.121538
+            }
+          ]
+        }
+      },
+      "luminaries_cross_shift_top3": [
+        {
+          "d": 6,
+          "match": 9,
+          "total": 12,
+          "pct": 75.0,
+          "p_within_star": 0.0011,
+          "survives_bonf72": false
+        },
+        {
+          "d": 5,
+          "match": 7,
+          "total": 12,
+          "pct": 58.33,
+          "p_within_star": 0.027919,
+          "survives_bonf72": false
+        },
+        {
+          "d": 4,
+          "match": 6,
+          "total": 12,
+          "pct": 50.0,
+          "p_within_star": 0.092438,
+          "survives_bonf72": false
+        }
+      ],
+      "luminaries_cross_refl_top3": [
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 9,
+          "total": 12,
+          "pct": 75.0,
+          "p_within_star": 0.00108,
+          "survives_bonf72": false
+        },
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 7,
+          "total": 12,
+          "pct": 58.33,
+          "p_within_star": 0.027679,
+          "survives_bonf72": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 6,
+          "total": 12,
+          "pct": 50.0,
+          "p_within_star": 0.090118,
+          "survives_bonf72": false
+        }
+      ]
+    },
+    "trung_chau": {
+      "n_tiers": 5,
+      "tiers": [
+        "bình",
+        "hãm",
+        "miếu",
+        "nhàn",
+        "vượng"
+      ],
+      "exact_180_summary": {
+        "match": 44,
+        "total": 72,
+        "pct": 61.11,
+        "within_1_score": 55,
+        "mean_abs_diff": 0.8889,
+        "per_axis": {
+          "Tý–Ngọ": {
+            "match": 8,
+            "total": 12,
+            "pct": 66.67
+          },
+          "Sửu–Mùi": {
+            "match": 8,
+            "total": 12,
+            "pct": 66.67
+          },
+          "Dần–Thân": {
+            "match": 6,
+            "total": 12,
+            "pct": 50.0
+          },
+          "Mão–Dậu": {
+            "match": 5,
+            "total": 12,
+            "pct": 41.67
+          },
+          "Thìn–Tuất": {
+            "match": 8,
+            "total": 12,
+            "pct": 66.67
+          },
+          "Tỵ–Hợi": {
+            "match": 9,
+            "total": 12,
+            "pct": 75.0
+          }
+        }
+      },
+      "k2_excluding_thin_tuat": {
+        "match": 6,
+        "total": 48,
+        "pct": 12.5,
+        "p_cond_180_shuffle_5_axes": 0.732485,
+        "p_cond_180_fix_suu_mui_shuffle_4_axes": 0.827263,
+        "survives_bonf36_5axes": false,
+        "survives_bonf36_4axes": false
+      },
+      "cyclic_shifts": [
+        {
+          "d": 6,
+          "match": 44,
+          "total": 72,
+          "pct": 61.11,
+          "p_free": 2e-05,
+          "survives_bonf18": true
+        },
+        {
+          "d": 3,
+          "match": 41,
+          "total": 144,
+          "pct": 28.47,
+          "p_free": 0.00646,
+          "survives_bonf18": false
+        },
+        {
+          "d": 1,
+          "match": 23,
+          "total": 144,
+          "pct": 15.97,
+          "p_free": 0.925101,
+          "survives_bonf18": false
+        },
+        {
+          "d": 5,
+          "match": 23,
+          "total": 144,
+          "pct": 15.97,
+          "p_free": 0.924362,
+          "survives_bonf18": false
+        },
+        {
+          "d": 2,
+          "match": 14,
+          "total": 144,
+          "pct": 9.72,
+          "p_free": 0.9999,
+          "survives_bonf18": false
+        },
+        {
+          "d": 4,
+          "match": 14,
+          "total": 144,
+          "pct": 9.72,
+          "p_free": 0.99996,
+          "survives_bonf18": false
+        }
+      ],
+      "reflections_top5": [
+        {
+          "k": 5,
+          "axis": "Dần/Mão–Thân/Dậu",
+          "match": 22,
+          "total": 72,
+          "pct": 30.56,
+          "p_free": 0.02304,
+          "p_cond_180": 0.0028,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 11,
+          "axis": "Tỵ/Ngọ–Hợi/Tý",
+          "match": 22,
+          "total": 72,
+          "pct": 30.56,
+          "p_free": 0.02098,
+          "p_cond_180": 0.00248,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.208796,
+          "p_cond_180": 0.550569,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.205136,
+          "p_cond_180": 0.550089,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 14,
+          "total": 60,
+          "pct": 23.33,
+          "p_free": 0.307534,
+          "p_cond_180": 0.678966,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "reflections_all": [
+        {
+          "k": 5,
+          "axis": "Dần/Mão–Thân/Dậu",
+          "match": 22,
+          "total": 72,
+          "pct": 30.56,
+          "p_free": 0.02304,
+          "p_cond_180": 0.0028,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 11,
+          "axis": "Tỵ/Ngọ–Hợi/Tý",
+          "match": 22,
+          "total": 72,
+          "pct": 30.56,
+          "p_free": 0.02098,
+          "p_cond_180": 0.00248,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.208796,
+          "p_cond_180": 0.550569,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 8,
+          "axis": "Thìn–Tuất",
+          "match": 15,
+          "total": 60,
+          "pct": 25.0,
+          "p_free": 0.205136,
+          "p_cond_180": 0.550089,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 14,
+          "total": 60,
+          "pct": 23.33,
+          "p_free": 0.307534,
+          "p_cond_180": 0.678966,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 1,
+          "axis": "Tý/Sửu–Ngọ/Mùi",
+          "match": 14,
+          "total": 72,
+          "pct": 19.44,
+          "p_free": 0.602988,
+          "p_cond_180": 0.261135,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 10,
+          "axis": "Tỵ–Hợi",
+          "match": 11,
+          "total": 60,
+          "pct": 18.33,
+          "p_free": 0.683926,
+          "p_cond_180": 0.930341,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 6,
+          "axis": "Mão–Dậu",
+          "match": 10,
+          "total": 60,
+          "pct": 16.67,
+          "p_free": 0.795824,
+          "p_cond_180": 0.967381,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 7,
+          "axis": "Mão/Thìn–Dậu/Tuất",
+          "match": 11,
+          "total": 72,
+          "pct": 15.28,
+          "p_free": 0.882562,
+          "p_cond_180": 0.600348,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 9,
+          "axis": "Thìn/Tỵ–Tuất/Hợi",
+          "match": 10,
+          "total": 72,
+          "pct": 13.89,
+          "p_free": 0.933241,
+          "p_cond_180": 0.718666,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 0,
+          "axis": "Tý–Ngọ",
+          "match": 7,
+          "total": 60,
+          "pct": 11.67,
+          "p_free": 0.970661,
+          "p_cond_180": 0.99846,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        },
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 8,
+          "total": 72,
+          "pct": 11.11,
+          "p_free": 0.98622,
+          "p_cond_180": 0.897582,
+          "survives_free_bonf36": false,
+          "survives_cond_bonf36": false
+        }
+      ],
+      "axis_pairs_top6": [
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "flip",
+          "match": 13,
+          "total": 24,
+          "pct": 54.17,
+          "p_cond_180": 6e-05,
+          "survives_bonf90": true
+        },
+        {
+          "pair": "Sửu–Mùi vs Thìn–Tuất",
+          "orientation": "same",
+          "match": 12,
+          "total": 24,
+          "pct": 50.0,
+          "p_cond_180": 0.00014,
+          "survives_bonf90": true
+        },
+        {
+          "pair": "Dần–Thân vs Mão–Dậu",
+          "orientation": "same",
+          "match": 8,
+          "total": 24,
+          "pct": 33.33,
+          "p_cond_180": 0.032759,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Dần–Thân vs Mão–Dậu",
+          "orientation": "flip",
+          "match": 8,
+          "total": 24,
+          "pct": 33.33,
+          "p_cond_180": 0.033079,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Tý–Ngọ vs Sửu–Mùi",
+          "orientation": "same",
+          "match": 6,
+          "total": 24,
+          "pct": 25.0,
+          "p_cond_180": 0.180316,
+          "survives_bonf90": false
+        },
+        {
+          "pair": "Dần–Thân vs Tỵ–Hợi",
+          "orientation": "flip",
+          "match": 5,
+          "total": 24,
+          "pct": 20.83,
+          "p_cond_180": 0.336493,
+          "survives_bonf90": false
+        }
+      ],
+      "per_star_klein4": {
+        "Tử Vi": {
+          "match_180": "2/6",
+          "match_k2": "1/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Thiên Cơ": {
+          "match_180": "5/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Vũ Khúc": {
+          "match_180": "4/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Đồng": {
+          "match_180": "3/6",
+          "match_k2": "2/5",
+          "match_k8": "3/5",
+          "exact_klein4": false
+        },
+        "Liêm Trinh": {
+          "match_180": "4/6",
+          "match_k2": "1/5",
+          "match_k8": "0/5",
+          "exact_klein4": false
+        },
+        "Thiên Phủ": {
+          "match_180": "3/6",
+          "match_k2": "3/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Tham Lang": {
+          "match_180": "6/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Cự Môn": {
+          "match_180": "4/6",
+          "match_k2": "0/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Tướng": {
+          "match_180": "3/6",
+          "match_k2": "1/5",
+          "match_k8": "1/5",
+          "exact_klein4": false
+        },
+        "Thiên Lương": {
+          "match_180": "4/6",
+          "match_k2": "2/5",
+          "match_k8": "2/5",
+          "exact_klein4": false
+        },
+        "Thất Sát": {
+          "match_180": "3/6",
+          "match_k2": "0/5",
+          "match_k8": "0/5",
+          "exact_klein4": false
+        },
+        "Phá Quân": {
+          "match_180": "3/6",
+          "match_k2": "1/5",
+          "match_k8": "0/5",
+          "exact_klein4": false
+        }
+      },
+      "luminaries_self_mirror": {
+        "Thái Dương": {
+          "best": {
+            "k": 9,
+            "axis": "Thìn/Tỵ–Tuất/Hợi",
+            "match": 3,
+            "total": 6,
+            "pct": 50.0,
+            "p_within_star": 0.056339
+          },
+          "top3": [
+            {
+              "k": 9,
+              "axis": "Thìn/Tỵ–Tuất/Hợi",
+              "match": 3,
+              "total": 6,
+              "pct": 50.0,
+              "p_within_star": 0.056339
+            },
+            {
+              "k": 11,
+              "axis": "Tỵ/Ngọ–Hợi/Tý",
+              "match": 2,
+              "total": 6,
+              "pct": 33.33,
+              "p_within_star": 0.262915
+            },
+            {
+              "k": 10,
+              "axis": "Tỵ–Hợi",
+              "match": 1,
+              "total": 5,
+              "pct": 20.0,
+              "p_within_star": 0.602828
+            }
+          ]
+        },
+        "Thái Âm": {
+          "best": {
+            "k": 11,
+            "axis": "Tỵ/Ngọ–Hợi/Tý",
+            "match": 2,
+            "total": 6,
+            "pct": 33.33,
+            "p_within_star": 0.198456
+          },
+          "top3": [
+            {
+              "k": 11,
+              "axis": "Tỵ/Ngọ–Hợi/Tý",
+              "match": 2,
+              "total": 6,
+              "pct": 33.33,
+              "p_within_star": 0.198456
+            },
+            {
+              "k": 6,
+              "axis": "Mão–Dậu",
+              "match": 1,
+              "total": 5,
+              "pct": 20.0,
+              "p_within_star": 0.50759
+            },
+            {
+              "k": 8,
+              "axis": "Thìn–Tuất",
+              "match": 1,
+              "total": 5,
+              "pct": 20.0,
+              "p_within_star": 0.50763
+            }
+          ]
+        }
+      },
+      "luminaries_cross_shift_top3": [
+        {
+          "d": 5,
+          "match": 7,
+          "total": 12,
+          "pct": 58.33,
+          "p_within_star": 0.0062,
+          "survives_bonf72": false
+        },
+        {
+          "d": 7,
+          "match": 5,
+          "total": 12,
+          "pct": 41.67,
+          "p_within_star": 0.086258,
+          "survives_bonf72": false
+        },
+        {
+          "d": 6,
+          "match": 5,
+          "total": 12,
+          "pct": 41.67,
+          "p_within_star": 0.088358,
+          "survives_bonf72": false
+        }
+      ],
+      "luminaries_cross_refl_top3": [
+        {
+          "k": 3,
+          "axis": "Sửu/Dần–Mùi/Thân",
+          "match": 5,
+          "total": 12,
+          "pct": 41.67,
+          "p_within_star": 0.085158,
+          "survives_bonf72": false
+        },
+        {
+          "k": 2,
+          "axis": "Sửu–Mùi",
+          "match": 5,
+          "total": 12,
+          "pct": 41.67,
+          "p_within_star": 0.086318,
+          "survives_bonf72": false
+        },
+        {
+          "k": 4,
+          "axis": "Dần–Thân",
+          "match": 4,
+          "total": 12,
+          "pct": 33.33,
+          "p_within_star": 0.230755,
+          "survives_bonf72": false
+        }
+      ]
+    }
+  }
+}

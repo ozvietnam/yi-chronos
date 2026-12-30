@@ -223,7 +223,7 @@ BOOK_TITLES = {
     "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "Thần Tướng Thiết Quan Đao & Hứa Phụ Tướng Pháp (Hệ phái Hi Di)",
     "nhan-tuong-ma-y-toan-bien-thai-thanh": "Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám & Thủy Kính Tập",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 6 Chuyên Khảo (v1.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 9 Chuyên Khảo (v2.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 8 Chuyên Khảo (v1.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
