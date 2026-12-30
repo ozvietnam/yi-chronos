@@ -71,7 +71,7 @@ _CHINH_TINH_14 = (
 
 _DISCLAIMER = (
     "Đọc đồng dạng — KHÔNG bói, KHÔNG phán định mệnh. Lá số cho biết TÍNH "
-    "(cấu trúc bẩm phú); 'mệnh' là việc XỬ LÝ tính đó (mệnh là động từ — Iron Rule #8). "
+    "(cấu trúc bẩm phú); 'mệnh' là việc XỬ LÝ tính đó (mệnh là động từ). "
     "Mốc định thời chỉ là 'năm khí được kích hoạt / năm cần giữ gìn'."
 )
 
@@ -515,7 +515,7 @@ def doc_tuvi_12_buoc(
     return {
         "method_id": METHOD_ID,
         "gender": gender,
-        "paradigm": "đọc đồng dạng — mệnh là động từ (Iron Rule #4/#6/#8)",
+        "paradigm": "đọc đồng dạng — mệnh là động từ",
         "disclaimer": _DISCLAIMER,
         "cung_phu_the_chi": pt_branch,
         "as_of_year": as_of_year,

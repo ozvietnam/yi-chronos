@@ -89,10 +89,9 @@ def _glens(gender: Optional[str]) -> dict:
     }
 
 _NHAT_CHI_DISCLAIMER = (
-    "Engine đọc đồng dạng (Iron Rule #4/#6/#8) — KHÔNG bói, KHÔNG phán-vào-người (cấm "
-    "mọi lời tiên tri định mệnh hướng thẳng vào chủ thể). Lá số cho biết TÍNH (nguyên "
-    "liệu trời ban); 'mệnh' là việc XỬ LÝ tính đó (mệnh là ĐỘNG TỪ). Các CẤU TRÚC khắc "
-    "Quan / áp lực lên sao phối ngẫu chỉ là KHÍ cần ý thức + chăm sóc, KHÔNG phải bản "
+    "Phương pháp đọc đồng dạng — KHÔNG bói, KHÔNG phán định mệnh hướng thẳng vào chủ thể. "
+    "Lá số cho biết TÍNH (nguyên liệu trời ban); 'mệnh' là việc XỬ LÝ tính đó (mệnh là ĐỘNG TỪ). "
+    "Các CẤU TRÚC khắc Quan / áp lực lên sao phối ngẫu chỉ là KHÍ cần ý thức + chăm sóc, KHÔNG phải bản "
     "án. Định thời chỉ là 'năm cần giữ gìn'."
 )
 
@@ -476,7 +475,7 @@ def _buoc_4_che_hoa(state: dict, distrib: dict, gl: dict) -> dict:
     else:
         ket = (
             f"{ke_khac_chinh} = {kk_n:.1f} nhưng THIẾU đường chế hóa → áp lực lên sao phối ngẫu "
-            "trực diện hơn. Hóa giải qua HÀNH ĐỘNG (Iron Rule #8): dùng đúng kênh khí + chọn "
+            "trực diện hơn. Hóa giải qua HÀNH ĐỘNG: dùng đúng kênh khí + chọn "
             "đối tác khí trường bù đắp + đầu tư giao tiếp. KHÔNG phải bản án."
         )
         muc = "truc_tiep"

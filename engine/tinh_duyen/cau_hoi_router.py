@@ -88,7 +88,7 @@ def _ans_chan_doan_cap_do(out: dict) -> str:
     if lo_trinh:
         parts.append("Lộ trình: " + "; ".join(str(x) for x in lo_trinh[:2]) + ".")
     parts.append("Đây là ĐỘ KHÓ của nguyên liệu trời ban (TÍNH), KHÔNG phải bản án — "
-                 "mệnh là việc XỬ LÝ tính (Iron Rule #8).")
+                 "mệnh là việc XỬ LÝ tính.")
     return " ".join(parts)
 
 
@@ -170,7 +170,7 @@ def _ans_dinh_thoi(out: dict) -> str:
         parts.append(f"Giai đoạn cần GIỮ GÌN/chăm sóc quan hệ: {khoang}.")
 
     parts.append("Đây là 'năm khí được kích hoạt / năm cần giữ gìn', KHÔNG phải "
-                 "lời tiên tri (Iron Rule #4/#6).")
+                 "lời tiên tri.")
     return " ".join(parts)
 
 

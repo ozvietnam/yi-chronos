@@ -2,7 +2,7 @@
   "_meta": {
     "ten": "6 chặng tuổi tình duyên — nữ mệnh (gieo duyên)",
     "mo_ta": "Hình thức hóa thành dữ liệu để engine chọn chặng theo tuổi thật từ ngày sinh, rồi đọc lá số nữ về hôn nhân theo paradigm ĐỌC ĐỒNG DẠNG (mệnh là động từ), KHÔNG bói.",
-    "paradigm": "Iron Rule #4/#6/#8: đọc TÍNH (cấu trúc sao/cung Phu) → cách VẬN HÀNH phù hợp tuổi & thời nay. KHÔNG phán 'số cô quả / sát chồng'. Theo 王亭之: '不可贸贸然推断' (đừng đoán ẩu), không kết án nữ mệnh; '以今日社会言, 女命反易奋发' (thời nay tính 'cô khắc' lại giúp nữ tự lập).",
+    "paradigm": "đọc TÍNH (cấu trúc sao/cung Phu) → cách VẬN HÀNH phù hợp tuổi & thời nay. KHÔNG phán 'số cô quả / sát chồng'. Theo 王亭之: '不可贸贸然推断' (đừng đoán ẩu), không kết án nữ mệnh; '以今日社会言, 女命反易奋发' (thời nay tính 'cô khắc' lại giúp nữ tự lập).",
     "doi_tuong": "nữ mệnh (female chart)",
     "nguon_goc": [
       "中州派紫微斗数深造讲义 — 王亭之 (Vương Đình Chi) — đã tải, catalog books.json",
@@ -30,7 +30,7 @@
       "do_sau": "nong",
       "goi": "free",
       "gia_xu_goi_y": 0,
-      "_nguon": "tam_ly + product (chặng tuổi, tâm lý người dùng VN). Cách đọc 'TÍNH → vận hành, không phán số' = paradigm 王亭之 / Iron Rule #4/#6/#8. Tuổi này KHÔNG luận hôn nhân/cung Phu (chưa phù hợp) — chỉ soi tính cách + cảm xúc."
+      "_nguon": "tam_ly + product (chặng tuổi, tâm lý người dùng VN). Cách đọc 'TÍNH → vận hành, không phán số' = paradigm 王亭之 / đọc đồng dạng/#6/#8. Tuổi này KHÔNG luận hôn nhân/cung Phu (chưa phù hợp) — chỉ soi tính cách + cảm xúc."
     },
     {
       "id": "kham-pha-truong-thanh",
@@ -87,7 +87,7 @@
       "do_sau": "sau",
       "goi": "paid",
       "gia_xu_goi_y": 39,
-      "_nguon": "tam_ly + product (chặng tuổi, nhóm chi trả cao nhất). ĐỊNH THỜI 'lưu niên 夫妻宫 gặp 化忌 + 擎羊 = năm nguy hiểm hôn nhân, cần giữ gìn' = trực tiếp 王亭之 mục 2.B.3 (vd 丁酉 巨门化忌 + 擎羊; 太阴落陷 vận phòng biến). 'Mệnh là động từ / việc giữ gìn' = Iron Rule #8."
+      "_nguon": "tam_ly + product (chặng tuổi, nhóm chi trả cao nhất). ĐỊNH THỜI 'lưu niên 夫妻宫 gặp 化忌 + 擎羊 = năm nguy hiểm hôn nhân, cần giữ gìn' = trực tiếp 王亭之 mục 2.B.3 (vd 丁酉 巨门化忌 + 擎羊; 太阴落陷 vận phòng biến). 'Mệnh là động từ / việc giữ gìn' = mệnh là động từ."
     },
     {
       "id": "lam-lai-tai-hop",
@@ -106,7 +106,7 @@
       "do_sau": "sau",
       "goi": "paid",
       "gia_xu_goi_y": 35,
-      "_nguon": "tam_ly + product (chặng tuổi). '天姚 hội sát-kỵ ở 夫妻宫 → trùng hôn tái giá' + '古代认为宜偏房继室, 现代或主无正式婚礼' = trực tiếp 王亭之 mục 2.B.2 + 2.C. Đọc như 'khả năng vận hành, không kết tội' = paradigm 王亭之 ('不可贸贸然推断') + Iron Rule #8."
+      "_nguon": "tam_ly + product (chặng tuổi). '天姚 hội sát-kỵ ở 夫妻宫 → trùng hôn tái giá' + '古代认为宜偏房继室, 现代或主无正式婚礼' = trực tiếp 王亭之 mục 2.B.2 + 2.C. Đọc như 'khả năng vận hành, không kết tội' = paradigm 王亭之 ('不可贸贸然推断') + mệnh là động từ."
     },
     {
       "id": "an-yen-tu-tai",
@@ -125,7 +125,7 @@
       "do_sau": "sau",
       "goi": "paid",
       "gia_xu_goi_y": 30,
-      "_nguon": "tam_ly + product (chặng tuổi). Đọc 夫妻宫 + 福德宫 = khung Tử Vi tổng quát. 'Không phán hậu vận, chiếu sáng cách an trú' = paradigm đồng dạng (Iron Rule #4/#6), mệnh là động từ (#8). Mặt sao tốt nền tảng: 廉贞清白能相守 / 天同理亦然 (女命骨髓赋)."
+      "_nguon": "tam_ly + product (chặng tuổi). Đọc 夫妻宫 + 福德宫 = khung Tử Vi tổng quát. 'Không phán hậu vận, chiếu sáng cách an trú' = paradigm đồng dạng, mệnh là động từ (#8). Mặt sao tốt nền tảng: 廉贞清白能相守 / 天同理亦然 (女命骨髓赋)."
     }
   ]
 }
