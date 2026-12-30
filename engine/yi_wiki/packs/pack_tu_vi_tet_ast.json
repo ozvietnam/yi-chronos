@@ -2241,7 +2241,7 @@
         "field": "lech_can_nam_giao_thua",
         "value": true
       },
-      "primary_statement_vi": "Sau thời điểm giao năm âm lịch mùng 1 Tết, áp dụng trực tiếp công thức (2 * (chi_so_can_nam % 5) + 2) mod 10 để xác định can tháng Giêng rồi tiến thuận 12 tháng.",
+      "primary_statement_vi": "Sau thời điểm giao năm âm lịch mùng 1 Tết, áp dụng trực tiếp công thức (2 * (chỉ số can năm % 5) + 2) mod 10 để xác định can tháng Giêng rồi tiến thuận 12 tháng.",
       "reversed_statement_vi": "Khi còn trước Giao thừa (tháng 1–2 dương lịch nhưng chưa qua mùng 1 Tết âm lịch), bắt buộc giữ can năm âm cũ thay vì lấy sớm năm dương mới.",
       "why_root_vi": "Chu kỳ 60 Hoa Giáp nối 10 can × 12 tháng = 120 tháng đúng 2 vòng Lục Thập Giáp; do đó sau 5 năm can tháng Giêng lặp lại đúng vị trí.",
       "replaces_legacy_atom_ids": [],
