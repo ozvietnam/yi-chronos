@@ -16,10 +16,10 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3"
-# Volume mount shadows data/ trong container → fallback embedded_data/
+# Ưu tiên embedded_data/ (bản trong image theo commit mới), máy dev/CI rơi về data/
 _SEED_CANDIDATES = [
-    PROJECT_ROOT / "data" / "tu_vi" / "star_aliases.json",
     PROJECT_ROOT / "embedded_data" / "tu_vi" / "star_aliases.json",
+    PROJECT_ROOT / "data" / "tu_vi" / "star_aliases.json",
 ]
 SEED_PATH = next((p for p in _SEED_CANDIDATES if p.exists()), _SEED_CANDIDATES[0])
 
