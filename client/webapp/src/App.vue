@@ -595,10 +595,14 @@ onBeforeUnmount(() => {
           Đã nhận ngày sinh từ đường dẫn chia sẻ:
           <b>{{ urlBirthBanner.birthDatetimeLocal.slice(0, 10) }}</b>
           lúc <b>{{ urlBirthBanner.birthDatetimeLocal.slice(11, 16) }}</b>
-          <span v-if="urlBirthBanner.gender">· {{ urlBirthBanner.gender }}</span>.
-          Các mục đang xem theo ngày sinh này.
-          <template v-if="isAuthenticated">Muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.</template>
-          <template v-else>Muốn lưu lâu dài thì đăng nhập hoặc đăng ký tài khoản.</template>
+          <span v-if="urlBirthBanner.gender"> · {{ urlBirthBanner.gender }}</span>.
+          <template v-if="isAuthenticated">
+            Các mục đang xem theo ngày sinh này; muốn giữ thì đặt tên ở mục <em>Hồ sơ</em>.
+          </template>
+          <template v-else>
+            <b>Mở ngay không cần tài khoản:</b> Trang đầu, Mai Hoa, Lục Hào, Kỳ Môn, Phong Thủy, Thần số học, Tam Thức, Gia đạo.
+            <b>Cần đăng nhập để lưu hồ sơ &amp; xem sâu:</b> Tử Vi đầy đủ, Bát Tự &amp; Hà Lạc, Chân dung, Hỏi chuyên gia, Sổ tay chuyên sâu.
+          </template>
         </p>
         <button class="url-birth-dismiss" type="button" @click="urlBirthBannerDismissed = true" aria-label="Đóng">×</button>
       </div>

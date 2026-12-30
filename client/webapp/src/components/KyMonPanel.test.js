@@ -63,6 +63,49 @@ it("cách theo khắc nói rõ là chưa có sách", async () => {
   expect(host.textContent).toContain("Cách theo khắc chưa có sách nào trong thư viện");
 });
 
+it("Việt hóa Chabu, Quan sát chung, gỡ form/cast và chú âm Hán-Việt cho Trị Phù – Trị Sử", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "2026-01-01T12:00" });
+    }
+    if (String(url) === "/api/ky-mon/cast") {
+      return tra({
+        ky_mon_state: {
+          tu_tru_zh: "乙巳 戊子 甲子 庚午",
+          tiet_khi_vn: "Đông Chí",
+          bai_cuc: { duong_am: "Dương", cuc_so: 1, nguyen: "Thượng nguyên" },
+          tri_phu_tri_su: {
+            tri_phu_can: ["甲子", "戊"],
+            tri_phu_tinh_cung: ["蓬", "坎"],
+            tri_su_mon_cung: ["休", "坎"],
+          },
+          thien_ban: [],
+          dia_ban: [],
+          mon: [],
+          tinh: [],
+          than: [],
+          cach_cuc_detected: [],
+          paradigm_note: "Đọc đồng dạng, không đoán trước.",
+        },
+      });
+    }
+    return tra({});
+  }));
+  await dung();
+  expect(host.textContent).toContain("Phép Sách Bổ (拆補)");
+  expect(host.textContent).not.toContain("Chabu 拆補");
+  await lap();
+  const txt = host.textContent;
+  expect(txt).toContain("Quan sát chung");
+  expect(txt).not.toContain("Quan-sát chung");
+  expect(txt).toContain("biểu mẫu phía trên và lập lại quẻ");
+  expect(txt).not.toContain("form phía trên + cast lại");
+  expect(txt).not.toContain("Iron Rule");
+  expect(txt).toContain("Giáp Tý (甲子), Mậu (戊)");
+  expect(txt).toContain("Thiên Bồng (蓬) → Khảm (坎)");
+  expect(txt).toContain("Hưu (休) → Khảm (坎)");
+});
+
 it("Kỳ Môn Đàm Liên dùng hồ sơ sinh activePerson thay vì giờ hiện tại hay ngoặc rỗng ()", async () => {
   const { ref } = await import("vue");
   vi.doMock("../stores/userDataStore.js", async (importOriginal) => {

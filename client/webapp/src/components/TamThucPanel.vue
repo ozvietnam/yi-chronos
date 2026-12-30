@@ -45,6 +45,13 @@ async function runDaiLucNham() {
   }
 }
 
+function formatGhiChuThaiAt(raw) {
+  const text = raw || "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)";
+  return text.includes("Vô Thiên")
+    ? text
+    : text.replace("無天/無地/無人", "Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
+}
+
 async function runThaiAt() {
   loading.value = true;
   error.value = "";
@@ -75,7 +82,7 @@ async function runThaiAt() {
           chu kỳ <strong>72</strong> cục / <strong>360</strong> năm Thái Ất Niên Gia (kết nối Kỳ Môn).
         </p>
       </div>
-      <div class="tt-badge">Tứ Khố Toàn Thư · PUBLIC-DOMAIN</div>
+      <div class="tt-badge">Tứ Khố Toàn Thư · cổ thư phạm vi công cộng</div>
     </header>
 
     <div class="tt-note">
@@ -168,7 +175,7 @@ async function runThaiAt() {
           <div class="tt-chip"><strong>Chủ Toán / Khách Toán:</strong> {{ thaiAtResult.toan_so.chu_toan }} / {{ thaiAtResult.toan_so.khach_toan }} ({{ thaiAtResult.toan_so.tuong_quan }})</div>
         </div>
         <p class="tt-muted">
-          Ghi chú phép tính: {{ thaiAtResult.toan_so.ghi_chu_phap || "chỉ số đại số rút gọn (chưa phải trọng số cổ điển 無天/無地/無人)" }}.
+          Ghi chú phép tính: {{ formatGhiChuThaiAt(thaiAtResult.toan_so.ghi_chu_phap) }}.
         </p>
       </div>
     </div>

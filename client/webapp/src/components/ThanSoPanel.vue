@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, watch, computed } from "vue";
 import { castThanSo, thanSoReportPdf, thanSoGlossary, thanSoCompatibility, thanSoCompatibilityPdf } from "../lib/api.js";
+import { URL_DRIVEN_PERSON_NAME } from "../composables/useBirthShare.js";
 import { activePerson } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 
@@ -203,15 +204,22 @@ async function downloadCompatPdf() {
   }
 }
 
+const laTenTamTuUrl = computed(() => activePerson.value?.name === URL_DRIVEN_PERSON_NAME);
+
 let _lastSynced = null;
 function syncFromActive(force) {
   const p = activePerson.value;
   const bd = p?.birth_datetime_local ? p.birth_datetime_local.split("T")[0] : "";
   if (!bd) return;
   if (force || !form.value.birthDate || form.value.birthDate === _lastSynced) {
-    const changed = form.value.birthDate !== bd || form.value.name !== (p.name || "");
+    const tenHopLe = p.name && p.name !== URL_DRIVEN_PERSON_NAME ? p.name : "";
+    const changed = form.value.birthDate !== bd || (tenHopLe && form.value.name !== tenHopLe);
     form.value.birthDate = bd;
-    if (p.name) form.value.name = p.name;
+    if (tenHopLe) {
+      form.value.name = tenHopLe;
+    } else if (form.value.name === URL_DRIVEN_PERSON_NAME) {
+      form.value.name = "";
+    }
     _lastSynced = bd;
     if ((changed || force) && form.value.name.trim() && bd) submit();
   }
@@ -246,11 +254,15 @@ const ARC = {
     </header>
 
     <ActivePersonBar />
+    <p v-if="laTenTamTuUrl" class="ts-url-hint" role="note">
+      <b>Khách (từ URL)</b> chỉ là nhãn hồ sơ tạm cho ngày sinh lấy từ đường dẫn.
+      Vui lòng nhập <b>Họ tên khai sinh</b> thật vào ô bên dưới để tính đúng số chữ cái.
+    </p>
 
     <form class="ts-form" @submit.prevent="submit">
       <label class="ts-field ts-field-wide">
-        <span>Họ tên khai sinh</span>
-        <input v-model="form.name" type="text" placeholder="Nguyễn Văn An" autocomplete="off" />
+        <span>Họ tên khai sinh <em class="ts-opt">{{ laTenTamTuUrl ? "tên thật trên giấy tờ — khác nhãn Khách (từ URL)" : "dùng để tính số chữ cái" }}</em></span>
+        <input v-model="form.name" type="text" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off" />
       </label>
       <label class="ts-field ts-field-wide">
         <span>Tên đang dùng <em class="ts-opt">tùy chọn · tên thường gọi</em></span>
@@ -960,6 +972,19 @@ const ARC = {
   letter-spacing: 0;
   font-size: 0.72rem;
   margin-left: 0.35rem;
+}
+.ts-url-hint {
+  margin: -6px 0 12px;
+  padding: 8px 12px;
+  background: var(--read-cite-bg);
+  border-left: 3px solid var(--read-cite-accent);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+}
+.ts-url-hint b {
+  color: var(--read-heading);
 }
 
 /* ── Form ───────────────────────────────────────────────── */

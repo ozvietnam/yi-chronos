@@ -270,4 +270,32 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     const siSrc = readComp("SchoolIcon.vue");
     expect(siSrc).not.toMatch(/violet|indigo|purple/i);
   });
+
+  it("khi mở từ URL ?birth= thì không đổ nhãn Khách (từ URL) vào ô Họ tên khai sinh và hiện hướng dẫn rõ", async () => {
+    const { ref } = await import("vue");
+    const { URL_DRIVEN_PERSON_NAME } = await import("../composables/useBirthShare.js");
+    vi.doMock("../stores/userDataStore.js", async (importOriginal) => {
+      const actual = await importOriginal();
+      return {
+        ...actual,
+        activePerson: ref({
+          person_key: "url_1",
+          name: URL_DRIVEN_PERSON_NAME,
+          birth_datetime_local: "1988-06-05T23:30:00",
+        }),
+        persons: ref([]),
+      };
+    });
+    try {
+      await dung();
+      const nameInput = host.querySelector('.ts-form input[type="text"]');
+      const dateInput = host.querySelector('.ts-form input[type="date"]');
+      expect(nameInput.value).toBe("");
+      expect(dateInput.value).toBe("1988-06-05");
+      expect(host.textContent).toContain("Khách (từ URL)");
+      expect(host.textContent).toContain("Họ tên khai sinh");
+    } finally {
+      vi.doUnmock("../stores/userDataStore.js");
+    }
+  });
 });

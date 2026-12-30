@@ -45,12 +45,79 @@ describe("parseBirthSlug", () => {
     });
   });
 
-  it("parses ISO datetime fallback", () => {
+  it("parses ISO datetime fallback without gender query param", () => {
     expect(parseBirthSlug("1995-08-15T10:30:00")).toEqual({
       birthDatetimeLocal: "1995-08-15T10:30:00",
       gender: null,
       source: "iso",
     });
+  });
+
+  it("parses ISO datetime with explicit gender param (nam / nu / nữ)", () => {
+    expect(parseBirthSlug("1988-06-05T23:30", "nam")).toEqual({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: "nam",
+      source: "iso",
+    });
+    expect(parseBirthSlug("1988-06-05T23:30", "nu")).toEqual({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: "nữ",
+      source: "iso",
+    });
+    expect(parseBirthSlug("1988-06-05T23:30", "NỮ")).toEqual({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: "nữ",
+      source: "iso",
+    });
+    expect(parseBirthSlug("1988-06-05T23:30", "male")).toEqual({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: null,
+      source: "iso",
+    });
+  });
+
+  it("reads gender from window.location.href query param on ISO branch and persists it on mount", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    localStorage.clear();
+    window.history.replaceState({}, "", "/?birth=1988-06-05T23:30&gender=nam");
+    const { parseBirthSlug: parseIso, applyBirthFromUrlOnMount } = await import("./useBirthShare.js");
+    const { activePerson } = await import("../stores/profileStore.js");
+    expect(parseIso("1988-06-05T23:30")).toEqual({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: "nam",
+      source: "iso",
+    });
+    const applied = applyBirthFromUrlOnMount();
+    expect(applied).toMatchObject({
+      birthDatetimeLocal: "1988-06-05T23:30:00",
+      gender: "nam",
+      source: "iso",
+    });
+    expect(activePerson.value).toMatchObject({
+      birth_datetime_local: "1988-06-05T23:30:00",
+      gender: "nam",
+    });
+    localStorage.clear();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("normalizes ?gender=nu to 'nữ' on ISO URL mount", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    localStorage.clear();
+    window.history.replaceState({}, "", "/?birth=1992-03-14T08:15&gender=nu");
+    const { applyBirthFromUrlOnMount } = await import("./useBirthShare.js");
+    const { activePerson } = await import("../stores/profileStore.js");
+    const applied = applyBirthFromUrlOnMount();
+    expect(applied).toMatchObject({
+      birthDatetimeLocal: "1992-03-14T08:15:00",
+      gender: "nữ",
+      source: "iso",
+    });
+    expect(activePerson.value?.gender).toBe("nữ");
+    localStorage.clear();
+    window.history.replaceState({}, "", "/");
   });
 
   it("rejects empty / null", () => {
