@@ -14,9 +14,10 @@
       "Văn Xương": 9,
       "Đà La": 8
     },
-    "q2_chinh_tinh_cells": 162,
+    "q2_chinh_tinh_cells": 161,
     "q2_missing_cells": [
       "Cự Môn@Tỵ",
+      "Phá Quân@Mùi",
       "Phá Quân@Thân",
       "Thiên Cơ@Mùi",
       "Thái Dương@Tỵ",
@@ -33,6 +34,13 @@
         "q3": "binh",
         "tan_bien": "ham",
         "trung_chau": "binh"
+      },
+      {
+        "star": "Phá Quân",
+        "branch": "Mùi",
+        "q3": "vuong",
+        "tan_bien": "vuong",
+        "trung_chau": "mieu"
       },
       {
         "star": "Phá Quân",
@@ -71,8 +79,8 @@
       }
     ],
     "missing_in_both_q2_q3": [],
-    "q2_vs_q3_overlap": 124,
-    "q2_vs_q3_same": 106,
+    "q2_vs_q3_overlap": 123,
+    "q2_vs_q3_same": 105,
     "q2_vs_q3_diffs": [
       {
         "star": "Cự Môn",
@@ -301,9 +309,9 @@
     },
     "q3_pairwise_agreement": {
       "toan_thu_q2": {
-        "same": 106,
-        "overlap": 124,
-        "pct": 85.48
+        "same": 105,
+        "overlap": 123,
+        "pct": 85.37
       },
       "tan_bien": {
         "same": 61,

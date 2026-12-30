@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Đợt 36 — Kiểm định tam giác nguồn gốc *Toàn Thư*:
-1. Bảng 150 ô `Tử Vi(cục, ngày)` (Q2 tr.95–99) đối chiếu `engine/tu_vi/an_sao.tu_vi_position`.
-2. Đối chiếu bảng độ sáng *Toàn Thư* Quyển 3 (`卷之三`, 130 ô / 14 chính tinh + 44 ô phụ tinh)
-   với *Toàn Thư* Quyển 2 (`162` ô), *Tân Biên*, *Trung Châu* — kèm kiểm tra 10 cặp luật Đợt 29.
+1. Bảng 150 ô `Tử Vi(cục, ngày)` (Q2, trang in 79–84 / trang tệp 95–100) đối chiếu `engine/tu_vi/an_sao.tu_vi_position`.
+2. Đối chiếu bảng độ sáng *Toàn Thư* Quyển 3 (`卷之三`, trang in 163–178, 130 ô / 14 chính tinh + 44 ô phụ tinh)
+   với *Toàn Thư* Quyển 2 (`161` ô phân xử được; 6 ô khuyết + 1 ô in kép `Phá Quân@Mùi`), *Tân Biên*, *Trung Châu*.
 3. Đối chiếu toàn bộ 114 lá mẫu *Toàn Thư* Quyển 4 (`cuc_in`, `menh`, `tu_vi` và `12` ô `la_so_mau_12_o`)
    với `engine/tu_vi/an_sao.cast_la_so`.
 
@@ -36,33 +36,35 @@ CHI_ASC_TO_VI = {
     "than": "Thân", "dau": "Dậu", "tuat": "Tuất", "hoi": "Hợi",
 }
 CUC_HAN_TO_NUM = {"水二局": 2, "木三局": 3, "金四局": 4, "土五局": 5, "火六局": 6}
-STAR_HAN_TO_VI = {
-    "紫微": "Tử Vi", "紫": "Tử Vi",
-    "天機": "Thiên Cơ", "天机": "Thiên Cơ", "機": "Thiên Cơ", "机": "Thiên Cơ",
-    "太陽": "Thái Dương", "太阳": "Thái Dương", "日": "Thái Dương",
-    "武曲": "Vũ Khúc", "武": "Vũ Khúc",
-    "天同": "Thiên Đồng", "同": "Thiên Đồng",
-    "廉貞": "Liêm Trinh", "廉贞": "Liêm Trinh", "廉": "Liêm Trinh", "貞": "Liêm Trinh", "贞": "Liêm Trinh",
-    "天府": "Thiên Phủ", "府": "Thiên Phủ",
-    "太陰": "Thái Âm", "太阴": "Thái Âm", "月": "Thái Âm",
-    "貪狼": "Tham Lang", "贪狼": "Tham Lang", "貪": "Tham Lang", "贪": "Tham Lang",
-    "巨門": "Cự Môn", "巨门": "Cự Môn", "巨": "Cự Môn",
-    "天相": "Thiên Tướng", "相": "Thiên Tướng",
-    "天梁": "Thiên Lương", "梁": "Thiên Lương",
-    "七殺": "Thất Sát", "七杀": "Thất Sát", "殺": "Thất Sát", "杀": "Thất Sát",
-    "破軍": "Phá Quân", "破军": "Phá Quân", "破": "Phá Quân",
+CHINH_HAN_TO_VI = {
+    "紫微": "Tử Vi", "天機": "Thiên Cơ", "天机": "Thiên Cơ",
+    "太陽": "Thái Dương", "太阳": "Thái Dương", "武曲": "Vũ Khúc",
+    "天同": "Thiên Đồng", "廉貞": "Liêm Trinh", "廉贞": "Liêm Trinh",
+    "天府": "Thiên Phủ", "太陰": "Thái Âm", "太阴": "Thái Âm",
+    "貪狼": "Tham Lang", "贪狼": "Tham Lang", "巨門": "Cự Môn", "巨门": "Cự Môn",
+    "天相": "Thiên Tướng", "天梁": "Thiên Lương",
+    "七殺": "Thất Sát", "七杀": "Thất Sát", "破軍": "Phá Quân", "破军": "Phá Quân",
 }
 TOI_LEVELS = {"ham", "bat_dac"}
 
 
 def _flatten_q2(tbl: dict) -> dict[tuple[str, str], str]:
+    """Đọc phẳng bảng Q2 và loại bỏ ô `ghi_hai_lan` (tránh ghi đè âm thầm theo thứ tự khóa)."""
     abbr = tbl["chu_viet_tat"]
+    ambiguous = {
+        (g["sao"], CHI_ASC_TO_VI[g["chi"]])
+        for g in (tbl.get("ghi_chu_ban_in") or [])
+        if g.get("loai") == "ghi_hai_lan"
+    }
     out: dict[tuple[str, str], str] = {}
     for lv, br_map in tbl["hinh"].items():
         for br_a, chars in br_map.items():
             for ch in chars:
                 if ch in abbr:
-                    out[(abbr[ch], CHI_ASC_TO_VI[br_a])] = lv
+                    key = (abbr[ch], CHI_ASC_TO_VI[br_a])
+                    if key in ambiguous:
+                        continue
+                    out[key] = lv
     return out
 
 
@@ -207,15 +209,6 @@ def audit_114_q4_charts() -> dict:
     # So đối chiếu 14 chính tinh trong 12 ô `la_so_mau_12_o`
     # Dạng dữ liệu thật: {tên_sao_Hán: chuỗi_chi}; chỉ chấm các ô đơn trị len(chi_str) == 1,
     # ghi nhận rõ số mục đa trị (nhiễu OCR hoặc chữ trùng) để không làm bẩn mẫu số.
-    chinh_names = {
-        "紫微": "Tử Vi", "天機": "Thiên Cơ", "天机": "Thiên Cơ",
-        "太陽": "Thái Dương", "太阳": "Thái Dương", "武曲": "Vũ Khúc",
-        "天同": "Thiên Đồng", "廉貞": "Liêm Trinh", "廉贞": "Liêm Trinh",
-        "天府": "Thiên Phủ", "太陰": "Thái Âm", "太阴": "Thái Âm",
-        "貪狼": "Tham Lang", "贪狼": "Tham Lang", "巨門": "Cự Môn", "巨门": "Cự Môn",
-        "天相": "Thiên Tướng", "天梁": "Thiên Lương",
-        "七殺": "Thất Sát", "七杀": "Thất Sát", "破軍": "Phá Quân", "破军": "Phá Quân",
-    }
     box_multi_ocr = 0
     box_total_checked = box_exact_14 = 0
     box_star_matches = box_star_total = 0
@@ -269,7 +262,7 @@ def audit_114_q4_charts() -> dict:
         if isinstance(sao_12, dict):
             drawn_chinh: dict[str, str] = {}
             for st_raw, chi_str in sao_12.items():
-                st_vi = chinh_names.get(st_raw)
+                st_vi = CHINH_HAN_TO_VI.get(st_raw)
                 if not st_vi or not isinstance(chi_str, str):
                     continue
                 if len(chi_str) != 1 or chi_str not in CHI_HAN_TO_VI:
