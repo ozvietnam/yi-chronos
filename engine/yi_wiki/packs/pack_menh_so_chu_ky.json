@@ -7250,7 +7250,7 @@
         "value": true
       },
       "primary_statement_vi": "Theo kinh nghiệm khảo cứu số lý cổ nhân (tham chiếu xác suất, không phán định số phận): khi có bản in gốc đã đối chiếu, vẫn phải tách rạch ròi thứ tự vị trí (vị) và trọng số đếm (số) trước khi đọc.",
-      "reversed_statement_vi": "Thiếu bản in Thiết Bản gốc đã đối chiếu trong W03..W04: dừng lại ở nguyên lý phân biệt vị và số, tuyệt đối KHÔNG bịa số điều văn hay suy diễn lời giải ngoài nguồn sạch.",
+      "reversed_statement_vi": "Thiếu bản in Thiết Bản gốc đã đối chiếu nguồn cổ: dừng lại ở nguyên lý phân biệt vị và số, tuyệt đối KHÔNG bịa số điều văn hay suy diễn lời giải ngoài nguồn sạch.",
       "why_root_vi": "Phân tách nhãn thứ tự và đại lượng tính toán tránh sai lệch cấu trúc; khóa bản in gốc ngăn trộn số điều văn giữa các ấn bản.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
@@ -7342,7 +7342,7 @@
         "value": true
       },
       "primary_statement_vi": "Khung Nguyên–Hội–Vận–Thế đạt bất biến phân cấp 129.600/129.600 năm (12 Hội, 360 Vận, 4.320 Thế) làm đồng hồ lịch pháp chuẩn.",
-      "reversed_statement_vi": "Riêng bảng phẳng nam_que.py khuyết dữ liệu giai đoạn 1988–2019: trả None trung thực (32/32 năm), tuyệt đối không suy ngoại.",
+      "reversed_statement_vi": "Riêng bảng tra năm truyền thống khuyết dữ liệu giai đoạn 1988–2019: bỏ trống trung thực (32/32 năm), tuyệt đối không suy ngoại.",
       "why_root_vi": "Phân biệt phép đếm chu kỳ đóng với dữ liệu bảng phẳng bị khuyết.",
       "replaces_legacy_atom_ids": [],
       "source_license_spdx": "PUBLIC-DOMAIN",
