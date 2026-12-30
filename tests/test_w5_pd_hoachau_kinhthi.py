@@ -23,6 +23,7 @@ _DEV_LEAK_RE = re.compile(
     r"|\bpytest\b|<think>|</think>|SKchar|MediaWiki"
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
+_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME)\b")
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
@@ -58,7 +59,9 @@ def test_w5_2_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert manifest.get("extractor") == "lop_chu", bid
 
         md_text = md_path.read_text(encoding="utf-8")
+        assert manifest.get("bytes_utf8") == len(md_text.encode("utf-8")), bid
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
+        assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
         assert not _CAMPBELL_RE.search(md_text), bid
         assert _DEV_LEAK_RE.search(md_text) is None, bid
         assert _MEDIAWIKI_RE.search(md_text) is None, bid

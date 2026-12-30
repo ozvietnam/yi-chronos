@@ -11,14 +11,14 @@ Tứ doanh thành Dịch, Bát Quái làm Thể; Tam Tài biến hóa, Sáu Hào
   * **Thiên Can (tầng trên):** Chủ chiêm nghiệm chín tầng trời, nhật nguyệt tinh thần, phong lôi vân vũ, tạnh mưa sấm chớp.
   * **Địa Chi (tầng giữa):** Chủ chiêm nghiệm mặt đất, sơn xuyên thảo mộc, nhân luân cát hung, bĩ thái tồn vong.
   * **Nạp Âm (tầng dưới):** Chủ chiêm nghiệm cửu tuyền, âm trạch, phần mộ, địa lý sâu kín. Tóm lại: **Thiên Can quản Thiên Văn, Địa Chi quản Nhân Sự, Nạp Âm quản Địa Lý**.
-* **Ví dụ bói mồ mả trong kinh văn:** Hào sơ quẻ *Càn* là Giáp Tý động, xem thiên văn chủ gió; xem nhân sự chủ con cháu, gia súc, hoa mộc, tiệc rượu, lo mừng; xem địa lý chủ trong huyệt có đá. Hay bói đất táng được quẻ **Cấu biến Đỉnh**: hào Thế mang Thổ Tân Sửu ẩn phục dưới hào Giáp Tý Kim (nên *dưới đất có đá*); quẻ Tốn ẩn phục Càn đại xích; hào 5 Nhâm Thân (Kiếm Phong Kim, số 4) biến Kỷ Mùi Hỏa khắc bản cung làm Quỷ (phục thi tại Tây Nam vì Thân hóa Mùi); đào sâu 5 thước thấy đá (số Thổ là 5); cách huyệt 40 bước về hướng Tây Nam gần cây liễu (hào Kỷ Mùi hợp Nhâm Ngọ *Dương Liễu Mộc*) dễ vướng họa đao thương và hỏa tai. Lại ví dụ bói quẻ *Độn biến Cấu*: hào 2 Bính Ngọ Hỏa (Quỷ) biến Tân Hợi Thủy (Tử Tôn), cả hai đều Nạp Âm Thủy (*Thiên Hà Thủy / Thoa Xuyến Kim*), ứng cặp nam nữ trâm xuyến chôn ở góc Tây Bắc (*Hợi — mộ Thủy tại Tuất, tuyệt Hỏa tại Hợi*).
+* **Ví dụ bói mồ mả trong kinh văn:** Hào sơ quẻ *Càn* là Giáp Tý động, xem thiên văn chủ gió; xem nhân sự chủ con cháu, gia súc, hoa mộc, tiệc rượu, lo mừng; xem địa lý chủ trong huyệt có đá. Hay bói đất táng được quẻ **Cấu biến Đỉnh**: hào Thế trì Tân Sửu Thổ (*Phi thần*), dưới hào Thế ẩn phục hào Giáp Tý Kim (*Phục thần*, nên *dưới đất có đá*); quẻ Tốn ẩn phục Càn đại xích; hào 5 Nhâm Thân (Kiếm Phong Kim, số 4) biến Kỷ Mùi Hỏa khắc bản cung làm Quỷ (phục thi tại Tây Nam vì Thân hóa Mùi); đào sâu 5 thước thấy đá (số Thổ là 5); cách huyệt 40 bước về hướng Tây Nam gần cây liễu (hào Kỷ Mùi hợp Nhâm Ngọ *Dương Liễu Mộc*) dễ vướng họa đao thương và hỏa tai. Lại ví dụ bói quẻ *Độn biến Cấu*: hào 2 Bính Ngọ Hỏa (Quan Quỷ, Nạp Âm *Thiên Hà Thủy*) biến Tân Hợi Thủy (Tử Tôn, Nạp Âm vốn là *Thoa Xuyến Kim* làm trâm xuyến — bản Tống chép gộp "hóa Tân Hợi hựu thuộc Thủy" theo Ngũ Hành Hợi Thủy chứ không phải Nạp Âm Thủy), ứng cặp nam nữ tính nóng/cương vì trâm xuyến ám chướng, chôn ở góc Tây Bắc (*Hợi — mộ Thủy tại Tuất, tuyệt Hỏa tại Hợi*).
 
 ## II. Lục Thân Căn Nguyên & Phép Lập Quẻ Thân
 
 Đặt quẻ lấy căn nguyên ở Bát Cung, dùng Lục Thân làm chủ, kết hợp xem **Phi — Phục bàng thông** qua Ngũ Hành sinh khắc.
 
 * **Cơ chế Bát Cung & Phi Phục:** Một cung chính thống lĩnh tám quẻ; bảy quẻ còn lại đều từ quẻ thuần bản cung biến ra. Sáu hào bản cung nằm dưới gọi là **Phục Thần**; sáu hào của quẻ bói bên ngoài đắp lên trên gọi là **Phi Thần** (cũng tựa Thiên Bàn và Địa Bàn trong Lục Nhâm). Phải xét kỹ hào nằm dưới và hào đè trên để phân định tồn vong.
-* **Vì sao gọi đủ Lục Thân dù chỉ có 5 nhóm (*Phụ Mẫu, Huynh Đệ, Thê Tài, Tử Tôn, Quan Quỷ*)?** Vị thứ sáu chính là **Quẻ Thân** (*Thân Quái*): đếm từ tháng Tý nếu Thế là hào Dương, đếm từ tháng Ngọ nếu Thế là hào Âm, thuận 6 hào để định chữ Địa Chi của Quẻ Thân — hễ trong quẻ hào Thế rơi vào Tuần Không thì mượn ngay Quẻ Thân để luận đoán sự việc, tránh lối an theo Nguyệt Quái của sách *Nguyên Quy* kém ứng nghiệm.
+* **Vì sao gọi đủ Lục Thân dù chỉ có 5 nhóm (*Phụ Mẫu, Huynh Đệ, Thê Tài, Tử Tôn, Quan Quỷ*)?** Vị thứ sáu chính là **Quẻ Thân** (*Thân Quái*): nếu hào Thế là hào Dương thì khởi tháng **Tý** từ Sơ Hào, nếu hào Thế là hào Âm thì khởi tháng **Ngọ** từ Sơ Hào, đếm thuận từng hào **dừng ngay tại hào Thế** để định Địa Chi của Quẻ Thân — hễ trong quẻ hào Thế rơi vào Tuần Không thì mượn ngay Quẻ Thân để luận đoán sự việc, tránh lối an theo Nguyệt Quái của sách *Nguyên Quy* kém ứng nghiệm.
 
 ## III. Tài Quan Phụ Trợ & Ngũ Hành Vượng Tướng Theo Tứ Thời
 
@@ -92,7 +92,7 @@ Tách rẽ thì muôn việc trăm ngàn mối, thu gọn vào một chữ *Tài
 7. **Chiêm Quan Phục Tử Tôn:** *Dê húc giậu*, mất lối tiến thoái — chỉ hợp để giải sầu thoát họa; nếu vợ hỏi bệnh chồng mà thấy Tử Tôn vượng ở đây thì đại hung. Nếu Quan vượng dưới Thế mà Tử Tôn bên ngoài rơi Không Vong, chỉ chủ có người gièm pha cản trở cửa quan chứ chưa tuyệt đường.
 8. **Chiêm Quan Quỷ Phục Quan Quỷ:** *Kẻ tiểu nhân làm khó* — do Quan Thân (Quý Nhân) bị Quan Bên Ngoài (lại dịch) che khuất không thấu lộ. Chỉ khi hào Thế phát động biến hóa thành Quan Quỷ hoặc Phụ Mẫu thì tự thân đích thân đi gặp trực tiếp Quý Nhân mới hanh thông vui vẻ.
 
-## III. Xuất Hiện Trùng Điệp & Cửu Mộ Câu Cục
+## III. Xuất Hiện Trùng Điệp & Tứ Mộ Câu Cục
 
 Hễ hào Thế xuất hiện gặp *Thìn, Tuất, Sửu, Mùi* (Tứ Mộ tạp khí) thì phải xem thêm phép **Câu Hợp Tam Hợp Cục**:
 * Ví dụ quẻ *Đại Hữu* có hào Thế Giáp Thìn Phụ Mẫu: là Mộ Thủy có thể câu kéo *Thân — Tý — Thìn* hóa Thủy cục làm Tử Tôn thương Quan nên bất lợi cho việc cầu Quan.
@@ -112,7 +112,7 @@ Hễ hào Thế xuất hiện gặp *Thìn, Tuất, Sửu, Mùi* (Tứ Mộ tạ
 3. **Phụ Mẫu độc phát:** Vì cha mẹ gồm hai tầng (tổ phụ mẫu và phụ mẫu) nên gọi là *trùng điệp gian nan*, đại kỵ động khi cầu tài; duy chỉ hợp chuyện cầu xin văn thư, khế ước, bổ khuyết tên tuổi nếu vượng tướng.
    * *Phụ chương Động Chỉ (lúc đi lúc về):* Hỏi quan đi nhậm chức xem ngày văn thư nhập Mộ/Tuyệt là lên đường; hỏi người nhà ở xa muốn về xem ngày hào Thế nhập Mộ/Tuyệt là khởi hành, hoặc chờ ngày Nhật Thần xung phá hào Thế là về tới. Hào biến quay lại sinh hợp Thế thì thành tựu; xung khắc hình hại Thế là bị níu chân (nếu biến Tài là do phụ nữ cản).
 4. **Quan Quỷ độc phát:** Gặp cát thần thì công danh thanh cao; gặp tù thần thì kiện cáo trộm cướp tà mị hại người.
-5. **Thê Tài độc phát:** Tài động tất sinh Quỷ và khắc Phụ Mẫu (cha mẹ, văn thư) nên hỏi bệnh khó khỏi, hỏi việc thân quyến mất đường; chỉ duy nhất **chiếm bán tháo hàng hóa (*thoát hóa*)** là ưa Tài động. Riêng hỏi kiện cáo hoặc hôn nhân mà cả Tài và Quỷ đều động thì Quỷ sinh Phụ (cha mẹ, văn thư có gốc) nên không hại cha mẹ và giấy tờ vẫn thành.
+5. **Thê Tài độc phát:** Tài động tất sinh Quỷ và khắc Phụ Mẫu (cha mẹ, văn thư) nên hỏi bệnh khó khỏi, hỏi việc thân quyến mất đường; chỉ duy nhất **chiêm bán tháo hàng hóa (*thoát hóa*)** là ưa Tài động. Riêng hỏi kiện cáo hoặc hôn nhân mà cả Tài và Quỷ đều động thì Quỷ sinh Phụ (cha mẹ, văn thư có gốc) nên không hại cha mẹ và giấy tờ vẫn thành.
 
 ## II. Chiêm Thân Mệnh, Hình Tính Ngũ Hành & Tướng Nữ Mệnh
 
@@ -143,7 +143,7 @@ Hễ hào Thế xuất hiện gặp *Thìn, Tuất, Sửu, Mùi* (Tứ Mộ tạ
 ## III. Chiêm Thai Sản, Khoa Cử & Yết Kiến Quý Nhân
 
 * **Thai sản (*sinh con*):** Bắt buộc tìm sao **Thanh Long, Thiên Hỷ và Thai Thần**; Bạch Hổ lâm Thê Tài vượng tướng sinh **trai**, hưu tù sinh **gái**. Quẻ *Càn, Đoài, Khảm, Ly* ở hạ quái chủ **thuận sinh** (đầu, miệng, tai, mắt quay xuống dưới); quẻ *Chấn, Tốn, Cấn, Khôn* ở hạ quái chủ **nghịch sản** (chân, đùi, tay, bụng ở dưới). Ví dụ cung Càn lấy Thủy làm Tử Tôn trường sinh ở Thân, Thai tại Ngọ — vào tam hợp *Dần Ngọ Tuất* ắt sinh. Hỏi bà đỡ xem Gian Hào (Tài Tử tay nghề cao, Phụ Huynh Quan tay nghề thấp); hỏi sữa mẹ xem Thê Tài (vượng nhiều sữa, suy không ít sữa).
-* **Khoa Cử Công Danh:** Lấy **Quan Quỷ làm chủ, Phụ Mẫu (Văn Thư) làm phụ**. Muốn đỗ đạt cao (Trạng Nguyên) cần Văn Thư trì Thế vượng tướng không bị Thái Tuế hình khắc; kỵ Tử Tôn trì Thế (thi rớt hoặc chẳng hết nhiệm kỳ). Cửu chỉ một hào có khí động là nhanh thành, sợ nhất mất mặt hoặc rơi Tuần Không.
+* **Khoa Cử Công Danh:** Lấy **Quan Quỷ làm chủ, Phụ Mẫu (Văn Thư) làm phụ**. Muốn đỗ đạt cao (Trạng Nguyên) cần Văn Thư trì Thế vượng tướng không bị Thái Tuế hình khắc; kỵ Tử Tôn trì Thế (thi rớt hoặc chẳng hết nhiệm kỳ). Trong sáu hào chỉ có một hào có khí phát động thì chóng thành đạt nhất; kỵ nhất Huynh Đệ động (*hư trá khó thành*) hoặc Văn Thư, Quý Nhân không lên quẻ hay rơi Tuần Không.
 * **Yết Kiến Quý Nhân:** Ngoại quẻ làm ngoài — ngoại quẻ hào dương dễ gặp, ngoại quẻ hào âm khó gặp (Quỷ âm Thế dương rồi gặp; Quỷ dương Thế âm người đã ra ngoài). Dụng Thần xuất hiện vượng tĩnh là có mặt ở nhà; bị Nhật Thần xung tán hay Không Vong là vắng mặt; Thế Ứng sinh hợp là vui vẻ, tương khắc dễ chuốc oán giận.
 
 ---
@@ -186,7 +186,7 @@ Hễ hào Thế xuất hiện gặp *Thìn, Tuất, Sửu, Mùi* (Tứ Mộ tạ
 
 * **Biện nam nữ của Kẻ Trộm & Tà Túy:** Cung Dương Quỷ hiện là nam, Quỷ phục là nữ; cung Âm Quỷ hiện là nữ, Quỷ phục là nam. Xét hào động của Quỷ: *Đơn (thiếu dương), Sách (thiếu âm), Trùng (thái dương), Giao (thái âm)* để phân tuổi tác (kết hợp Nhật Can và hào Ứng). Khi Quỷ ẩn phục (*phản đối nhi thủ*), tìm **hang ổ của trộm ở phương Quỷ Trường Sinh** và định **ngày bắt được trộm là ngày Tử Tôn vượng tướng**.
 * **Định tính chất kẻ trộm theo biến hóa:**
-  * *Six Hào tĩnh không có Quan Quỷ:* Không phải trộm lấy, chỉ là **tự đánh mất quên chỗ để**!
+  * *Sáu hào tĩnh không có Quan Quỷ:* Không phải trộm lấy, chỉ là **tự đánh mất quên chỗ để**!
   * *Thê Tài ở Nội Quái tĩnh vượng không Không Vong:* Đồ vật vẫn còn trong nhà; Tài Không Vong hay phát động là đồ đã ra khỏi cửa.
   * *Tài hóa Quỷ:* Người trong nhà là phụ nữ lấy; *Tử hóa Quỷ:* Trẻ nhỏ hoặc người xuất gia; *Quỷ hóa Quỷ:* Kẻ tái phạm tội; *Phụ hóa Quỷ:* Người già hay người giữ văn thư; *Huynh hóa Quỷ:* Người quen anh em đồng bọn nhiều người.
 
@@ -225,7 +225,7 @@ Phép phân biệt Hưu Tù là *Quỷ* quấy, Vượng Tướng là *Thần* �
 * **Bệnh nặng kỵ nhất Quan Quỷ vượng độc phát** và chủ dụng rơi vào **Không Vong / Phục dưới Huynh, Phụ, Quỷ khắc Thế** (*Huynh không lương thực, Phụ không thuốc chữa, Quỷ là bệnh thật*); người già và trẻ nhỏ gặp quẻ *Bát Thuần, Du Hồn, Quy Hồn* bệnh tất trầm trọng.
 * **Ngũ Hành Quỷ Bệnh & Hướng Cầu Thầy Thuốc:**
   * *Kim Quỷ:* Phổi hen suyễn, máu mủ, gân cốt -> hợp chữa ở phương **Nam**, kỵ châm kim (nên cứu ấm).
-  * *Mộc Quỷ:* Tứ chi liệt, gan mật méo miệng -> phương **Tây**, dùng phương thuốc thảo mộc.
+  * *Mộc Quỷ:* Tứ chi liệt, gan mật méo miệng -> phương **Tây** cầu thầy, kỵ lạm dụng thảo mộc bừa bãi (*dùng đúng phương thang Mộc Quỷ đã lập trong kinh*); riêng Sửu Quỷ kiêng ăn thịt trâu bò, Mùi Tử Tôn nên ăn thịt dê.
   * *Thủy Quỷ:* Hàn lạnh đau lưng thận -> nơi đất **Thổ**, uống thuốc tính nhiệt, kỵ tắm rửa thuốc nước.
   * *Hỏa Quỷ:* Đau đầu sốt cao cuồng sảng -> phương **Bắc**, uống thuốc thanh mát, kỵ đốt cứu.
   * *Thổ Quỷ:* Tỳ vị trướng phù, dịch bệnh -> phương **Đông**, dùng vị Mộc, kỵ thuốc hoàn cứng.
@@ -253,7 +253,7 @@ Phép phân biệt Hưu Tù là *Quỷ* quấy, Vượng Tướng là *Thần* �
 ## II. Phần Mộ (Âm Trạch), Triều Quốc & Chinh Chiến
 
 * **Phần Mộ:** Quỷ là thi hài (*trước khi chôn kỵ Quỷ vượng — thà hỏa táng còn hơn; sau khi chôn rồi lại ưa Nhật Mộ nội ngoại tương sinh để vong an*), Phụ là nấm mồ ưa tĩnh, Tài là lộc, Tử là con cháu tế tự, Thế là phong thủy đất, Ứng là quan quách đều ưa tĩnh. *Độ cao thấp của huyệt:* Quẻ Thân ở sơ/nhị hào chôn đất thấp, tam/tứ hào chôn đất bằng, ngũ/thượng hào chôn gò cao; *phương hướng mộ:* xét theo **Trường Sinh của cung Quẻ** (như cung Khảm ở phương Bắc, Thủy trường sinh tại Thân nên huyệt quay hướng Thân).
-* **Triều Quốc:** Thế là Đế Vương, Ứng là Công Thần, bản cung là Kinh Đô; hào 5 là ngôi Chí Tôn (cộng Thái Tuế Thanh Long là minh quân nhân từ, cộng Bạch Hổ đại sát là bạo quân); Tử Tôn là Thái Tử Đông cung. Sĩ dân dâng thư xem động tĩnh sơ hào khắc Thế; các quan gián nghị xem hào 2, chư hầu xem hào 3, cận thần xem hào 4.
+* **Triều Quốc:** Thế là Đế Vương, Ứng là Công Thần, bản cung là Kinh Đô; hào 5 là ngôi Chí Tôn (cộng Thái Tuế Thanh Long là minh quân nhân từ, cộng Bạch Hổ đại sát là bạo quân); Tử Tôn là Thái Tử Đông cung. Hào **Tử Tôn** tại sơ hào động khắc hào 3 hoặc Thế là sĩ dân dâng thư thẳng thắn; động ở hào 2 có quan gián nghị tài đức dâng sớ; động ở hào 3 có chư hầu hiền trực can gián; động ở hào 4 có cận thần tận trung khuyên răn.
 * **Chinh Chiến:** Quan Quỷ là địch quân, Tử Tôn là quân ta, Thê Tài là quân lương, Phụ Mẫu là thành lũy cờ xí, Huynh Đệ là doanh trại phục binh. *Tử Tôn vượng tướng ắt toàn thắng*; Thế Không Vong quân yếu, Ứng Không Vong địch lui, Thế Ứng đều Không hai bên giảng hòa; Huynh Đệ biến Quỷ hợp Thế đề phòng nội gián ngay trong quân doanh!
 
 ---
@@ -270,14 +270,18 @@ Phép phân biệt Hưu Tù là *Quỷ* quấy, Vượng Tướng là *Thần* �
   * Theo Lục Thân: **Thê Tài chủ Nắng, Phụ Mẫu chủ Mưa** (tạnh vào ngày Tuyệt/Không của Phụ), **Huynh Đệ chủ Gió**, **Tử Tôn chủ Mây Mù** (mùa đông là tuyết), **Quan Quỷ chủ Sấm Sét**. Quỷ động mưa nhưng biến Tử Tôn thì tạnh; Phụ sinh Thế hoặc khắc Tử cũng mưa.
   * *Dẫn chứng chuẩn giờ mưa:* Tháng Sáu ngày Giáp Thìn cầu mưa được *Càn biến Đại Tráng*, hào 5 Nhâm Thân Huynh Đệ động — giờ Thân đúng cơn giông bão ập xuống! Trái lại ngày Đinh Dậu được quẻ *Khôn* (Quý Dậu trì Thế) vẫn không mưa vì Dậu là Quý Nhân của Đinh làm Thủy nhường Hỏa.
 
-## II. Xạ Phúc Đoán Vật & 19 Dấu Hiệu Nhận Biết "Lai Tình" (Đạt Nhân Sự)
+## II. Xạ Phúc Đoán Vật Sắc (Tiết Lục) & Chiêm Lai Tình (*Thái Dịch Tẩy Tâm*)
 
-1. **Xạ Phúc (Đoán vật kín trong hộp):** *Tài là vỏ ngoài, Quỷ là ruột trong* (cả hai lộ có vỏ có ruột; thiếu cả hai là vật rỗng nhẹ). Quẻ dương vật tròn, quẻ âm vật vuông; Ứng vượng vật mới, Ứng suy vật cũ; hợp tròn, phù dài, sinh vuông, khắc sứt mẻ. *Khẩu quyết tóm tắt theo Ma Y (phần Bảng tra Cổ):* Quỷ ở *Càn Đoài* đồ kim ngọc, *Chấn Tốn* tre gỗ, *Khôn Cấn* đất đá, *Khảm* thủy sản cá sợi, *Ly* tơ lụa văn thư bố bạch.
-2. **Đạt Nhân Sự (Bắt mạch ý định người đến hỏi ngay qua Quẻ):**
-   * *Chân Hỷ hợp Trạch Mẫu:* Hỏi việc thai sản; *Cách Giác khắc Thanh Long vô khí động:* Hỏi việc tử tang.
-   * *Huyền Vũ lâm môn Câu Trần động:* Hỏi mất đồ; *Thiên Tài đới Thiên Hỏa:* Hỏi hỏa hoạn; *Tang Xa lâm Quái động:* Người nhà mất bất minh.
-   * *Thế Ứng hợp hào 5 Thủy Thổ động:* Hỏi việc phong thủy; *Quỷ khắc xung Cơ hoặc hợp Thái Tuế:* Hỏi khởi công cất nhà.
-   * *Dịch Mã vượng khắc cửa:* Hỏi xuất hành; *Thiên Di lâm vượng xung động:* Hỏi dọn nhà; *Văn Thư thừa Chu Tước động hào 5 Cách Giác:* Hỏi nộp đơn kiện hộ. Nếu ý định không lên thẳng chính quẻ thì cứ xem **Biến Hào** (*Trùng* chỉ việc đã qua, *Giao* chỉ việc sắp tới).
+1. **Xạ Phúc Vật Sắc (Đoán vật kín qua Ngũ Hành & Tượng Khí):**
+   * *Tài là vỏ ngoài, Quỷ là sắc chính* (Quỷ lộ là chính sắc / nam; Quỷ phục là bàng sắc / nữ; Tài phục ăn được, Tử phục dùng được, Phụ phục che chở được, Huynh phục bất trung). Quẻ dương vật tròn, quẻ âm vật vuông; Ứng làm bề ngoài (ở Ngoại dài, ở Nội ngắn; Ứng vượng mới, hưu cũ); Thế làm ruột và hình dạng.
+   * *Tượng theo hào động:* Tử Tôn động vật có chân, Huynh Đệ động có vỏ bì, Thê Tài động ăn được, Phụ Mẫu động có sinh khí, Quan Quỷ động không lọt trung tâm. Hợp thì tròn, Phù thì dài, Sinh thì vuông, Khắc sứt mẻ, Hình khuyết thiếu; Nội Quái là Đất, Ngoại Quái là Trời; *Thanh Long trái, Bạch Hổ phải, Chu Tước trước, Huyền Vũ sau, Câu Trần hào Thế quản ở giữa*.
+   * *Quy tắc động tĩnh:* Sáu hào tĩnh trước xem Thế Ứng có sinh hợp hình xung hại hay không, tiếp xét hào động, xem hào phục ẩn dưới vị nào, xét Quẻ Thân cát hung — *bên kia tới sinh hợp ta là Thuận; ta đi sinh hợp bên kia là Nghịch*. Quan Quỷ tại *Càn Đoài* đồ kim ngọc, *Chấn Tốn* tre gỗ, *Khôn Cấn* đất đá, *Khảm* cá tơ thủy sản, *Ly* gấm lụa (tại *Khôn Ly* cũng chủ văn thư vải vóc).
+2. **Chiêm Lai Tình (*Thái Dịch Tẩy Tâm*):**
+   * *"Tư lự chưa khởi, quỷ thần chẳng hay; chẳng do nơi ta, còn do nơi ai?"* Nguyên gốc Dịch vốn không Bát Quái, chỉ có Càn Khôn; nguyên không Càn Khôn, chỉ có **Thái Dịch**: Thái Dịch ở Trời là Nhật Nguyệt, ở Đất là Thủy Hỏa, ở Người là Tai Mắt (*luyện tai tự thính, tu mắt tự minh — Thánh nhân lấy đó rửa lòng, lui về ẩn mật*).
+3. **Đạt Nhân Sự (Đủ 19 Dấu Hiệu Nhận Biết Ý Người Đến Hỏi):**
+   * (1) Chân Hỷ hợp Trạch Mẫu -> hỏi việc thai sản; (2) Cách Giác khắc Thanh Long vô khí động -> hỏi việc tử tang; (3) Quỷ phục lâm Dậu xung bản mệnh gia trưởng -> hỏi công sự ngục tù; (4) Huyền Vũ lâm môn Câu Trần động -> hỏi mất trộm thất thoát; (5) Thế Ứng hợp hào 5 Thủy Thổ động -> hỏi việc phong thủy; (6) Trong quẻ khắc Quỷ xung hợp toàn sinh Tài -> phạm đao thớt hay chuyện lục súc; (7) Thiên Tài đới Thiên Hỏa -> hỏi việc hỏa hoạn; (8) Quái hợp thấy Nguyệt Quỷ -> việc kinh hãi quái dị; (9) Tang Xa lâm Quái động -> người nhà chết bất minh; (10) Quỷ khắc xung nền -> chuyện nhà ở bất an; (11) Quỷ khắc xung nền hoặc hợp Thái Tuế -> hỏi khởi công cất dựng; (12) Lộc Mã hợp Nguyệt Quỷ động -> hỏi mưu cầu dự định; (13) Dịch Mã vượng khắc cửa -> hỏi việc xuất hành; (14) Thiên Di lâm vượng xung động -> hỏi việc dời chỗ ở; (15) Nguyệt Quỷ Âm Hỷ động -> chuyện phụ nữ mang thai lạ; (16) Thế Ứng hòa hợp, Lộc Mã đới Tài -> hỏi mưu việc thay người; (17) Văn Thư thừa Chu Tước động hào 5 trùng Cách Giác -> hỏi đứng tên kiện cáo hộ; (18) Thời Quỷ động xung nhân khẩu -> nhà cửa bất an; (19) Nếu ý đến hỏi không hiện lên chính quẻ thì cứ xem **Biến Hào** (*hào Trùng* chỉ việc đã qua, *hào Giao* chỉ việc sắp tới).
+   * *Phụ 1 — Ngũ Hành Sinh Khắc Quyết:* Mộc vượng khắc Thổ, hưu tù Hỏa lại sinh; vượng tướng quyết định họa phúc, hưu tù bị chế chẳng hành được.
+   * *Phụ 2 — Ngũ Hành Loại Số (Can Chi & Địa Chi):* Kim **4–9** (*Dậu 4, Thân 9*), Mộc **3–8** (*Dần 3, Mão 8*), Thủy **1–6** (*Tý 1, Hợi 6*), Hỏa **2–7** (*Tỵ 2, Ngọ 7*), Thổ **5–10** (*Thìn Tuất 5, Sửu Mùi 10*).
 
 ---
 
@@ -290,19 +294,29 @@ Phép phân biệt Hưu Tù là *Quỷ* quấy, Vượng Tướng là *Thần* �
 Lấy Thiên Can của ngày hỏi phối hợp với Dụng Hào, Nội-Ngoại-Hỗ-Biến cùng Lục Thân hợp thành bộ thủ để luận họ tên (ví dụ ngày *Giáp Ất Mộc* mất trộm bói được *Thuần Cấn Thổ* thấy Quỷ *Dần Mộc* — ba tầng hội Mộc tất đoán họ *Lâm* có hai chữ Mộc ghép lại!).
 
 * **Theo Bát Quái:** *Càn* hình tròn, chấm, ngựa, bộ Kim/Ngọc/Ngôn/Đầu; *Khảm* bộ Vũ/Thủy/Cung; *Cấn* nét ngang, bộ Khẩu/Thủ/Môn/Nhân/Điền/Sơn; *Chấn* bộ Mộc/Trúc, nét sổ đứng trên lớn dưới nhọn; *Tốn* bộ Thảo/Mịch dài thon; *Ly* bộ Nhật/Tâm/Hỏa/Qua (ngoài thực trong rỗng); *Khôn* nét ngang, bộ Thổ/Phương; *Đoài* bộ Kim/Khẩu/Khuyết/Bát (nhỏ mịn).
-* **Theo Thiên Can & Địa Chi (trích điểm nhấn):** *Giáp* (Mộc, Điền, Nhật), *Ất* (Thảo, Cung, nét cong), *Bính Đinh* (Hỏa, Nhất, Câu), *Mậu Kỷ* (Thổ, Qua, nửa Khẩu), *Canh Tân* (Kim), *Nhâm Quý* (Thủy song đầu). Chi *Tý* (Thủy, Tí, Chuột), *Sửu* (Thổ, Trâu), *Dần* (Mộc, Sơn, Hổ), *Mão* (Mộc, Thỏ), *Thìn* (Thổ, Rồng), *Tỵ* (Hỏa, Rắn), *Ngọ* (Hỏa, Ngựa), *Mùi* (Thổ, Dê), *Thân* (Kim, Xa, Khỉ), *Dậu* (Kim, Mục, Gà), *Tuất* (Thổ, Chó), *Hợi* (Thủy, Mịch, Lợn). *Ngũ Hành Loại Số:* Thủy **1–6**, Hỏa **2–7**, Mộc **3–8**, Kim **4–9**, Thổ **5–10**.
+* **Theo Thiên Can & Địa Chi (trích điểm nhấn):** *Giáp* (Mộc, Điền, Nhật), *Ất* (Thảo, Cung, nét cong), *Bính Đinh* (Hỏa, Nhất, Câu), *Mậu Kỷ* (Thổ, Qua, nửa Khẩu), *Canh Tân* (Kim), *Nhâm Quý* (Thủy song đầu). Chi *Tý* (Thủy, bộ Tử, Chuột), *Sửu* (Thổ, Trâu), *Dần* (Mộc, Sơn, Hổ), *Mão* (Mộc, Thỏ), *Thìn* (Thổ, Rồng), *Tỵ* (Hỏa, Rắn), *Ngọ* (Hỏa, Ngựa), *Mùi* (Thổ, Dê), *Thân* (Kim, Xa, Khỉ), *Dậu* (Kim, Mục, Gà), *Tuất* (Thổ, Chó), *Hợi* (Thủy, Mịch, Lợn). *Ngũ Hành Loại Số:* Thủy **1–6**, Hỏa **2–7**, Mộc **3–8**, Kim **4–9**, Thổ **5–10**.
 
-## II. Lệ Quẻ Mẫu Càn Biến Ly (Bản Tống — Đoán Đủ 8 Môn Trên 1 Lá Quẻ)
+## II. Lệ Quẻ Mẫu Càn Biến Ly (Bản Tống — Đoán Đủ 10 Môn Trên 1 Lá Quẻ)
 
-Trích phần *Chiếm Pháp Quái Số* (năm Ất Sửu, tháng Tân Tỵ, ngày Đinh Dậu, giờ Đinh Mùi chiêm được quẻ **Càn biến Ly** — hào 2 Dần động biến Sửu, hào 5 Thân động biến Mùi):
-* **Cơ sở:** Thế ở thượng cửu Nhâm Tuất (Thanh Long), Ứng ở hào 3 Giáp Thìn Phụ Mẫu; trong quẻ hai tầng Phụ Mẫu (cộng Thái Tuế Sửu và Thời Mùi thành đất Thổ vượng nhưng tháng Sơ Hạ Hỏa sinh Thổ / Khôn Thìn Tuất giao nhau).
-* **Ứng nghiệm:** *Lai tình:* Phụ Mẫu (Ấn Thụ) nhiều -> cầu quan; *Gia trạch:* hào 3 Giáp Thìn Tuất Khố bị Tuổi Sửu hình phá -> nhà cũ 2–4 gian từng hư hại vì việc nữ/tài nhưng về sau phục hồi; *Cầu quan:* hào 2 Dần Tài động làm tổn thương văn thư, hào 5 Thân Huynh động cản trở -> đợi đến năm/tháng Hỏa (*Ngọ Quan*) hoặc Thổ (*Thìn Ấn*) mới thành; *Bệnh tật:* hào 4 Nhâm Ngọ Hỏa Quỷ chủ nóng sốt nhưng hào 5 Thân Kim động chế bớt Mộc Tài (Dần) nên bệnh có thể khỏi dù còn kéo dài; *Hành nhân:* vốn ứng ngày Giáp Dần về nhưng bị Huynh động cản nên hết một Tuần mới về tới.
+Trích trọn vẹn 10 mục phần *Chiếm Pháp Quái Số* (năm Ất Sửu, tháng Tân Tỵ, ngày Đinh Dậu, giờ Đinh Mùi chiêm được quẻ **Càn biến Ly** — hào 2 Giáp Dần động biến Sửu, hào 5 Nhâm Thân động biến Mùi):
+* **Cơ sở:** Thế ở thượng cửu Nhâm Tuất (Thanh Long), Ứng ở hào 3 Giáp Thìn Phụ Mẫu; trong quẻ hai tầng Phụ Mẫu (cộng Thái Tuế Sửu và Thời Mùi), nhưng bói vào **đầu mùa Hạ (*Sơ Hạ*), Thổ bị Tuyệt**.
+* **Đủ 10 ứng nghiệm nguyên văn:**
+  1. *Lai tình:* Quẻ nhiều Phụ Mẫu (Ấn Thụ) -> người đến hỏi **cầu quan** (ứng hào 5 Cửu Ngũ *Phi long tại thiên* hóa *Ly* cát lợi).
+  2. *Gia trạch:* Hai tầng Phụ Mẫu gặp Sơ Hạ Thổ Tuyệt -> nhà cũ còn 2–4 gian; hào 3 **Giáp Thìn** rơi Tuần Không (*nhà cũ hư/cháy*); thượng cửu **Nhâm Tuất** Thanh Long là Quỷ Khố tại Tuất bị Thái Tuế Ất Sửu hình phá -> nhà hư hại vì nữ nhân/tiền tài nhưng hào biến Sửu Mùi được Nhật Thần Đinh Mùi sinh phù nên sau lại phục hồi.
+  3. *Phu thê:* Dần Mộc động cùng Thân Kim Huynh Đệ động, đầu Hạ Mộc bệnh Kim sinh quay sang khắc Mộc -> số 3 chiết giảm còn 2 người là tốt.
+  4. *Con cái (*Tử*):* Sơ hào Giáp Tý Thủy vào đầu Hạ bị Tuyệt -> chủ một người con cát.
+  5. *Hôn nhân:* Huynh Đệ động khắc Thê Tài, Thê Tài động thương Phụ Mẫu -> bất cát.
+  6. *Đại Tiểu Hạn:* Cứ 5 tuổi đi 1 hào từ Thế (Dương thuận Âm nghịch) -> 1–5 tuổi tại Thượng Cửu Thanh Long (mừng có trệ nhỏ), 6–10 tuổi tại Sơ Cửu gặp Phúc Đức (cát), 11–15 tuổi tại Cửu Nhị Giáp Dần Tài động khắc Thế (cực nguy).
+  7. *Cầu quan:* Quẻ cát nhưng hào 2 Giáp Dần Tài động hại văn thư, hào 5 Nhâm Thân Huynh động cản trở -> đợi năm Ngọ (Hỏa Quan) hoặc năm Thìn (Thổ Ấn) mới thành.
+  8. *Cầu tài:* Cửu Nhị Tài động ắt có tài nhưng Cửu Ngũ Tỷ Kiên động cản -> có lực tranh đoạt chưa dễ cầm ngay.
+  9. *Tật bệnh:* Nhâm Ngọ Hỏa Quỷ ở Cửu Tứ chủ nóng sốt; hễ hỏi cha mẹ gặp Cửu Nhị Mộc Tài động tất tổn thương, may nhờ Cửu Ngũ Kim động chế Mộc nên bệnh thuyên giảm nhưng còn dây dưa.
+  10. *Hành nhân quy kỳ:* Vốn ứng ngày Giáp Dần về nhưng bị Huynh động cản nên hết một Tuần mới về tới.
 
 ## III. Dịch Đạo Tâm Tính (Cốt Tủy Cuối Kinh Của Ma Y & Thiệu Khang Tiết)
 
 *Dịch đạo trục tâm xuất từ Hỗn Nguyên; Đại Đạo trục tính xuất từ Thần Tiên.*
 
-Bản chất Dịch vận động theo **Tâm**: một được một mất đều nằm trong lẽ tròn khuyết nhật nguyệt, từ không lập có. Bởi thế kẻ chiêm bói nhất thiết phải giữ **tâm thuần khiết chí thành**, không gợn một mảy may tư dục; lúc lấy Dụng Tượng phải quả quyết chẳng do dự phân vân thì thần linh tự khắc cảm ứng mà mách bảo đúng kỳ hạn — đây chính là công thức **Ma Y Lục Thân** quy về hai trụ cột **Thế, Ứng, Nhật, Nguyệt, Phi, Phục, Động, Tĩnh** kết hợp **Tám Phép Khắc — Hợp — Hình — Hại — Mộ — Vượng — Không — Xung**.
+Bản chất Dịch vận động theo **Tâm**: một được một mất đều nằm trong lẽ tròn khuyết nhật nguyệt, từ không lập có. Bởi thế kẻ chiêm bói nhất thiết phải giữ **tâm thuần khiết chí thành**, không gợn một mảy may tư dục; lúc lấy Dụng Tượng phải quả quyết chẳng do dự phân vân thì thần linh tự khắc cảm ứng mà mách bảo đúng kỳ hạn — đây chính là công thức **Ma Y Lục Thân** quy về **tám trụ cột Thế, Ứng, Nhật, Nguyệt, Phi, Phục, Động, Tĩnh** kết hợp **Tám Phép Khắc — Hợp — Hình — Hại — Mộ — Vượng — Không — Xung**.
 
 Khép lại toàn bộ kinh văn bằng bốn câu thơ của **Thiệu Nghiêu Phu** (*Thiệu Ung*):
 > *Cát hung chỉ tại trước mắt mà định quyết,*
