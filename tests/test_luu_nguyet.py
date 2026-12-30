@@ -80,23 +80,27 @@ def test_tu_vi_routes_validate_tz_and_year_return_422():
     for params in (
         {"at": "1990-05-15T10:00:00", "tz_hours": 24},
         {"at": "1990-05-15T10:00:00", "tz_hours": -13},
+        {"at": "1990-05-15T10:00:00", "tz_hours": "nan"},
+        {"at": "1990-05-15T10:00:00", "tz_hours": "inf"},
         {"at": "1990-05-15T10:00:00", "year_start": 2030, "year_end": 2026},
         {"at": "1990-05-15T10:00:00", "year_start": 2000, "year_end": 2031},
         {"at": "1990-05-15T10:00:00", "year_start": 1800, "year_end": 1801},
+        {"at": "1990-05-15T10:00:00", "year_start": 2149, "year_end": 2150},
     ):
         r = client.get("/api/tu-vi/luu-nguyet", params=params)
         assert r.status_code == 422, (params, r.status_code, r.text)
 
     for path in ("/api/tu-vi/dau-quan", "/api/tu-vi/q4/cdk/eval-cach-cuc"):
-        r = client.post(
-            path,
-            json={
-                "birth_datetime_local": "1990-05-15T10:00:00",
-                "gender": "nam",
-                "timezone": "Invalid/Zone",
-            },
-        )
-        assert r.status_code == 422, (path, r.status_code, r.text)
+        for bad_tz in ("Invalid/Zone", "", "   ", "a" * 500):
+            r = client.post(
+                path,
+                json={
+                    "birth_datetime_local": "1990-05-15T10:00:00",
+                    "gender": "nam",
+                    "timezone": bad_tz,
+                },
+            )
+            assert r.status_code == 422, (path, bad_tz[:20], r.status_code, r.text)
 
     for bad_year in (0, 1800, 9999):
         r = client.post(

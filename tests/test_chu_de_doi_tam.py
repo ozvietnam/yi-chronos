@@ -103,11 +103,12 @@ def test_gom_gia_vi_filters_co_benh_nang():
             ]
         }
     }
-    three_layer = {"lop_3_sach_co": {"per_palace": {"Mệnh": {"stars": ["Tử Vi"]}}}}
-    la_so_input = {"fn_to_chi": {"Mệnh": "Ngọ"}, "gender": "nam", "palaces": []}
-    with patch("engine.tu_vi.cross_school.luan_sao_cung", return_value=fake_cv):
+    three_layer = {"lop_3_sach_co": {"per_palace": {"menh": {"stars": ["Tử Vi"]}}}}
+    la_so_input = {"fn_to_chi": {"menh": "Ngọ"}, "gender": "nam", "palaces": []}
+    with patch("engine.tu_vi.cross_school.luan_sao_cung", return_value=fake_cv) as mock_luan:
         out = gom_gia_vi("su_nghiep", la_so_input, three_layer, max_cau=6)
+    assert mock_luan.call_count >= 1
     ids = [item["atom_id"] for item in out]
     assert "bad-1" not in ids
-    # Chú ý: [:1] lấy 1 atom/phái/sao → nếu atom đầu bị lọc, không được lọt bad-1!
+    assert "ok-1" in ids
     assert all("chết" not in item["goi_y_text"].lower() for item in out)

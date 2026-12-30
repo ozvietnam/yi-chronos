@@ -61,9 +61,14 @@ def _validate_timezone(value: str | None) -> str:
             status_code=422,
             detail="Múi giờ không được để trống (ví dụ: Asia/Ho_Chi_Minh).",
         )
+    if len(tz_name) > 100:
+        raise HTTPException(
+            status_code=422,
+            detail="Múi giờ không hợp lệ (quá dài).",
+        )
     try:
         ZoneInfo(doi_gio.mui_hien_tai(tz_name))
-    except (ZoneInfoNotFoundError, ValueError, KeyError):
+    except (ZoneInfoNotFoundError, ValueError, KeyError, OSError):
         raise HTTPException(
             status_code=422,
             detail=f"Múi giờ không hợp lệ: '{tz_name}'.",
@@ -603,11 +608,13 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         if not user:
             raise HTTPException(401, "Login required to use person_key")
         db = sqlite3.connect(AUTH_DB)
-        row = db.execute(
-            "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE user_id=? AND person_key=?",
-            (user["user_id"], req.person_key),
-        ).fetchone()
-        db.close()
+        try:
+            row = db.execute(
+                "SELECT name, gender, birth_datetime_local, timezone FROM user_persons WHERE user_id=? AND person_key=?",
+                (user["user_id"], req.person_key),
+            ).fetchone()
+        finally:
+            db.close()
         if not row:
             raise HTTPException(404, f"person_key '{req.person_key}' not found")
         return Person(
@@ -615,7 +622,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
             name=row[0],
             gender=row[1] or "nam",
             birth_datetime_local=row[2] or "",
-            timezone=row[3] or "Asia/Ho_Chi_Minh",
+            timezone=_validate_timezone(row[3] or "Asia/Ho_Chi_Minh"),
             user_id=uid,
         )
     raise HTTPException(400, "Must provide person_key OR birth_datetime_local+gender")
@@ -1221,6 +1228,14 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
     from engine.tu_vi.analyzer import TuViAnalyzer
     from core.chronos import calculate_chronos_state, gio_lap_la
 
+    # Validate year before expensive chart computation
+    year = 2026 if req.luu_nguyet_year is None else req.luu_nguyet_year
+    if not (1850 <= year <= 2149):
+        raise HTTPException(
+            status_code=422,
+            detail="Năm lưu nguyệt phải nằm trong khoảng 1850–2149.",
+        )
+
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person)
     la_so = analyzer.la_so
@@ -1233,14 +1248,6 @@ def yi_tuvi_dau_quan(req: _AnalyzeRequest, request: Request) -> dict:
 
     hour = gio_lap_la(person.birth_datetime_local, person.timezone).hour
     hour_branch = "Tý" if hour >= 23 or hour < 1 else BRANCHES[((hour + 1) // 2) % 12]
-
-    # Year — default current
-    year = 2026 if req.luu_nguyet_year is None else req.luu_nguyet_year
-    if not (1850 <= year <= 2149):
-        raise HTTPException(
-            status_code=422,
-            detail="Năm lưu nguyệt phải nằm trong khoảng 1850–2149.",
-        )
 
     # Get year branch via Ganzhi
     from core.chronos import calculate_chronos_state as ccs
