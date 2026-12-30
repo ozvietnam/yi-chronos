@@ -1,22 +1,22 @@
-# 00. Tổng Mục Lục & Kết Quả Thực Chứng Viện Tử Vi (Đợt 1–30)
+# 00. Tổng Mục Lục & Kết Quả Thực Chứng Viện Tử Vi (Đợt 1–42)
 
 Bản đồ tra cứu nhanh toàn bộ công trình của **Viện Tử Vi Thực Chứng & Tự Điển (`yi-tu-vi`)** — tách bạch **phần tính toán xác định / kiểm chứng toán học** với **di sản kinh nghiệm cổ nhân mang tính xác suất tham chiếu** (tôn trọng tác giả cổ tịch, không phán định số phận cứng, không dữ liệu đời tư, không dùng mô hình ngôn ngữ trong kiểm định).
 
 ---
 
-## 1. Bức tranh tổng thể sau 30 đợt
+## 1. Bức tranh tổng thể sau 42 đợt (`41` PR đã gộp + `3` PR đã duyệt chờ CI)
 
 | Mảng | Kết quả đo được |
 | --- | --- |
-| **Tự điển Lục Thư chữ Hán** | `148 → 342 → 2.721` chữ phồn thể chuẩn; độ phủ *Đạo Tạng 1445 CE* đạt **`99,95%`** (`26.559 / 26.572`), *Toàn Thư Việt* **`99,60%`**, `tuvidauso-zh` HTML **`100,00%`** (`2.660 / 2.660`). |
-| **Tủ sách PDF `PUBLIC-DOMAIN` (nấc 6/6 xuất bản)** | `1` tổng tập + `4` ấn phẩm mới = `5` đầu sách: `tu-vi-thuc-chung-tong-hop` (`18,1 KB`, `11` tr.), `chieu-dom-nhap-cot-q4` (`31` tr.), `toan-thu-q4-phu-thi` (`48` tr.), `so-tay-phep-an-tu-vi` (`30` tr.), `cach-cuc-toan-thu-q1` (`46` tr., đang hoàn tất gộp qua PR `#335`). |
-| **Lỗi thật đã vá trên nhánh chính** | Vá `POST /api/tu-vi/case-studies/match` (`bac_si_belt` Tướng Quân `0 → 1.212 nam / 1.188 nữ`, Tam Phương Tứ Chính, `Tả Phù`, `Mộc tam cục`, `Sửu/Mùi`); hồi sinh luật chết duy nhất `51047` (`0 → 408 / 3.600`); xóa `16` trường rò từ nội bộ (`t_0/t_now/t_query/XNK`) trong Lục Thư. |
-| **Bằng chứng toán học mới** | Khóa `6/6` bất khả thi `khong_the_co` ở Q1; chứng minh `4` ngoại lệ `0 / 518.400` ở Q2/Q3 (`#175, #270, #10228, #10229`, đang gộp `#331`); `6` mâu thuẫn độ sáng nội tại Q2↔Q3 (`#10018, #10341, #10453, #10700, #10793, #10921`, đang gộp `#332`); chứng minh lệch dương `chart_strength` (`[-4, +45]`, `rất yếu = 0,00%`, `vượng + rất vượng = 64,00%`). |
+| **Tự điển Lục Thư chữ Hán** | `148 → 342 → 2.721` (Đợt 24) `→ 2.773` (Đợt 33, PR `#350`) `→ 2.841` (Đợt 39, PR `#359`); độ phủ *Đạo Tạng 1445 CE* đạt **`99,95%`** (`26.559 / 26.572`), *Toàn Thư Việt* **`99,87%`** (`55.217 / 55.289`), `tuvidauso-zh` HTML **`100,00%`** (`2.660 / 2.660`). Đợt 40 (PR `#366`, đã duyệt chờ CI) mở rộng lên `2.891` chữ (`99,96%` trên cả hai bộ). |
+| **Tủ sách PDF `PUBLIC-DOMAIN` trực tuyến** | Đủ **`5 / 5`** ấn phẩm mới trả `HTTP 200 application/pdf` sống trên `kinhdich.online` (`194–270 ms`): `tu-vi-thuc-chung-tong-hop` (`18,1 KB`, `11` tr.), `chieu-dom-nhap-cot-q4` (`31` tr.), `toan-thu-q4-phu-thi` (`48` tr.), `so-tay-phep-an-tu-vi` (`30` tr.), `cach-cuc-toan-thu-q1` (`69,0 KB`, `47` tr., đã bỏ toàn bộ dấu `~` qua PR `#355`). Đợt 42 (PR `#368`, đã duyệt chờ CI) gắn `published_pdf` cho 2 đại tạng nhà Minh để hết timeout `> 15 s`. |
+| **Số đếm vét cạn & vá lỗi chạy thật** | Đã lưu số nguyên chính xác `so_la` / `so_la_bi_pha` trên toàn bộ `518.400` lá cho `134` cách cục (PR `#347`); vá `POST /api/tu-vi/case-studies/match` (`bac_si_belt` Tướng Quân `0 → 1.212 nam / 1.188 nữ`, Tam Phương Tứ Chính, `Tả Phù`, `Mộc tam cục`, `Sửu/Mùi`); hồi sinh luật chết duy nhất `51047` (`0 → 408 / 3.600`); xóa `16` trường rò từ nội bộ trong Lục Thư; đồng bộ `embedded_data/tu_vi/` cho toàn bộ `23` bộ nạp chỉ-đọc (`#344` + `#348`) và khôi phục `686` khái niệm Q1 ở `concept_dict.py` (`#349`); PR `#360` (đã duyệt chờ CI) sửa lỗi đảo chữ `孔尼仲 → 孔仲尼` trên API sống. |
+| **Bằng chứng toán học & văn bản mới** | Khóa `6/6` bất khả thi `khong_the_co` ở Q1; chứng minh `4` ngoại lệ `0 / 518.400` ở Q2/Q3 (`#175, #270, #10228, #10229`, PR `#331`); `6` mâu thuẫn độ sáng nội tại Q2↔Q3 (`#10018, #10341, #10453, #10700, #10793, #10921`, PR `#332`); `150/150` ô bảng an Tử Vi, `18/123` mâu thuẫn độ sáng Q2↔Q3 và `114` lá mẫu Q4 (PR `#353`); đối chiếu Tứ Hóa trên `26` sách (`Canh` `13` vs `7` đảo Khoa/Kỵ, `Nhâm` `11` vs `10`, PR `#356`); chứng minh lệch dương `chart_strength` (`[-4, +45]`, `rất yếu = 0,00%`, `vượng + rất vượng = 64,00%`). |
 | **Điểm giữ chờ quyết định** | Giữ nguyên `26` luật Tuần/Triệt `tan_bien_cung.json` chờ phê duyệt; giữ khóa *Florence Campbell 1931* đến `2027-01-01`. |
 
 ---
 
-## 2. Danh mục 20 chuyên khảo (`docs/nghien-cuu-tu-vi/`)
+## 2. Danh mục 22 chuyên khảo (`docs/nghien-cuu-tu-vi/`)
 
 | STT | Tệp báo cáo | Chủ đề chính | Trạng thái |
 | ---: | --- | --- | --- |
@@ -38,23 +38,26 @@ Bản đồ tra cứu nhanh toàn bộ công trình của **Viện Tử Vi Thự
 | 16 | `16-KIEM-DINH-TAM-HOP-NGU-HANH-VA-Q4.md` | Kiểm định Tam Hợp, Ngũ Hành & nguồn Quyển 4 | Đã gộp |
 | 17 | `17-KIEM-TOAN-THIEN-QUAN-36-VA-LUAT-VAN-HAN.md` | Kiểm toán `thien_quan_36` (`10/10` hoán vị) & `54/54` luật vận hạn | Đã gộp |
 | 18 | `18-KIEM-TOAN-CASE-STUDIES-MVH-CDK-Y-TRA-LAI.md` | Kiểm toán `case_studies`, `mieu_vuong_ham`, CDK & `555/555` SHA-1 `y_tra_lai` | Đã gộp |
-| 19 | `19-CHUNG-MINH-4-LUAT-BAT-KHA-THI-Q2-Q3.md` | Quét `4.117` dòng (`2.146` thực kiểm) & `4` ngoại lệ `0 / 518.400` Q2/Q3 | PR `#331` |
-| 20 | `20-MAU-THUAN-DO-SANG-TOAN-THU-Q2-VS-Q3.md` | Ma trận `sang:/toi:` `5` bảng × `3` sách & `6` mâu thuẫn nội tại Q2↔Q3 | PR `#332` |
+| 19 | `19-CHUNG-MINH-4-LUAT-BAT-KHA-THI-Q2-Q3.md` | Quét `4.117` dòng (`2.146` thực kiểm) & `4` ngoại lệ `0 / 518.400` Q2/Q3 | Đã gộp (`#331`) |
+| 20 | `20-MAU-THUAN-DO-SANG-TOAN-THU-Q2-VS-Q3.md` | Ma trận `sang:/toi:` `5` bảng × `3` sách & `6` mâu thuẫn nội tại Q2↔Q3 | Đã gộp (`#332`) |
+| 21 | `21-KIEM-DINH-150-O-114-LA-MAU-Q4-VA-DO-SANG-Q3.md` | `150/150` ô an Tử Vi, `18/123` mâu thuẫn Q2↔Q3 (`7/7` khuyết/in kép) & `114` lá mẫu Q4 | Đã gộp (`#353`) |
+| 22 | `22-DOI-CHIEU-TU-HOA-26-SACH-VA-CHIA-RE-CAN-NHAM.md` | Đối chiếu Tứ Hóa trên `26` mã tệp sách (`Canh` `13` vs `7`, `Nhâm` `11` vs `10`) | Đã gộp (`#356`) |
 
 ---
 
 ## 3. Tủ sách Tử Vi `PUBLIC-DOMAIN` trực tuyến (API `export-pdf`)
 
-1. **`tu-vi-thuc-chung-tong-hop`** — Tổng tập 8 chuyên khảo đầu (`18,1 KB`, `11` trang PDF)
-2. **`chieu-dom-nhap-cot-q4`** — *Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh* Q4 (`63,6 KB`, `31` trang PDF)
-3. **`toan-thu-q4-phu-thi`** — *Hợp Tuyển Phú Thi Quyển 4* (`111,9 KB`, `48` trang PDF)
-4. **`so-tay-phep-an-tu-vi`** — *Sổ Tay Đối Chiếu 86 Quy Tắc An Sao & 23 Điểm Khác Biệt* (`45,2 KB`, `30` trang PDF)
-5. **`cach-cuc-toan-thu-q1`** — *134 Cách Cục Quyển 1 & 6 Phép Chứng Minh Bất Khả Thi* (`67,6 KB`, `46` trang PDF — PR `#335`)
+1. **`tu-vi-thuc-chung-tong-hop`** — Tổng tập 8 chuyên khảo đầu (`18,1 KB`, `11` trang PDF — sống HTTP `200`)
+2. **`chieu-dom-nhap-cot-q4`** — *Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh* Q4 (`63,6 KB`, `31` trang PDF — sống HTTP `200`)
+3. **`toan-thu-q4-phu-thi`** — *Hợp Tuyển Phú Thi Quyển 4* (`111,9 KB`, `48` trang PDF — sống HTTP `200`)
+4. **`so-tay-phep-an-tu-vi`** — *Sổ Tay Đối Chiếu 86 Quy Tắc An Sao & 23 Điểm Khác Biệt* (`45,2 KB`, `30` trang PDF — sống HTTP `200`)
+5. **`cach-cuc-toan-thu-q1`** — *134 Cách Cục Quyển 1 & 6 Phép Chứng Minh Bất Khả Thi* (`69,0 KB`, `47` trang PDF — sống HTTP `200`, bản số nguyên không dấu `~` qua PR `#355`)
+6. **Hai đại tạng gốc** — `tu-vi-dau-so-toan-thu-viet` (`242` tr. PDF) & `dao-tang-tu-vi-dau-so` (`152` tr. PDF) đang gắn `published_pdf` qua PR `#368`.
 
 ---
 
-## 4. Hướng mở rộng tiếp theo (từ Đợt 31 trở đi)
+## 4. Hướng mở rộng tiếp theo (từ Đợt 43 trở đi)
 
-1. Triển khai lại số đếm **nguyên chính xác** (bỏ làm tròn 4 chữ số có nghĩa) trong `scripts/do_hiem_cach_cuc.py` cho `cach_cuc_toan_thu.json`.
-2. Quét nốt `180` mặt chữ còn lại (`219` token / `55.289`) trong *Toàn Thư Việt* để đưa cả 2 kho lớn vượt mốc `99,8%+`.
-3. Xử lý `26` luật Tuần/Triệt `tan_bien_cung.json` ngay sau khi có quyết định phê duyệt (gồm sửa `bon_the`, `cau`, `cach_xem`, `dong`).
+1. Xử lý `26` luật Tuần/Triệt `tan_bien_cung.json` ngay sau khi có quyết định phê duyệt (gồm sửa `bon_the`, `cau`, `cach_xem`, `dong`).
+2. Sau khi Coolify triển khai `#355`, `#360`, `#368`: đo kiểm lại tốc độ xuất PDF sống của 2 đại tạng (`< 500 ms`) và tên `孔仲尼` trên `POST /api/tu-vi/case-studies/match`.
+3. Nghiên cứu mở: đối chiếu trực tiếp hai bản *Toàn Thư* chữ Hán (`tuvidauso-zh` vs `tu-vi-dau-so-toan-thu-2-1`) trên `4` can Tứ Hóa phân hóa.
