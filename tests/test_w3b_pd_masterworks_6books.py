@@ -219,25 +219,31 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
         assert r_pdf.content.startswith(b"%PDF-"), bid
         assert len(r_pdf.content) > 20_000, (bid, len(r_pdf.content))
 
-        fitz = pytest.importorskip("fitz")
-        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
-        file_uris: list[str] = []
-        last_resort: list[str] = []
-        raw_h4: list[int] = []
-        raw_wiki_pdf: list[int] = []
-        for pno, p in enumerate(doc):
-            ptxt = p.get_text()
-            if "#### " in ptxt:
-                raw_h4.append(pno + 1)
-            if "{|" in ptxt or "|}" in ptxt:
-                raw_wiki_pdf.append(pno + 1)
-            for l in p.get_links():
-                if str(l.get("uri") or "").startswith("file://"):
-                    file_uris.append(f"p{pno + 1}:{l.get('uri')}")
-            for f in p.get_fonts():
-                if "LastResort" in str(f[3]):
-                    last_resort.append(f"p{pno + 1}:{f[3]}")
-        assert file_uris == [], (bid, file_uris[:5])
-        assert last_resort == [], (bid, last_resort[:5])
-        assert raw_h4 == [], (bid, raw_h4[:5])
-        assert raw_wiki_pdf == [], (bid, raw_wiki_pdf[:5])
+        assert b"%%EOF" in r_pdf.content, bid
+
+        try:
+            import fitz  # type: ignore[import-not-found]
+        except ImportError:
+            fitz = None
+        if fitz is not None:
+            doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+            file_uris: list[str] = []
+            last_resort: list[str] = []
+            raw_h4: list[int] = []
+            raw_wiki_pdf: list[int] = []
+            for pno, p in enumerate(doc):
+                ptxt = p.get_text()
+                if "#### " in ptxt:
+                    raw_h4.append(pno + 1)
+                if "{|" in ptxt or "|}" in ptxt:
+                    raw_wiki_pdf.append(pno + 1)
+                for l in p.get_links():
+                    if str(l.get("uri") or "").startswith("file://"):
+                        file_uris.append(f"p{pno + 1}:{l.get('uri')}")
+                for f in p.get_fonts():
+                    if "LastResort" in str(f[3]):
+                        last_resort.append(f"p{pno + 1}:{f[3]}")
+            assert file_uris == [], (bid, file_uris[:5])
+            assert last_resort == [], (bid, last_resort[:5])
+            assert raw_h4 == [], (bid, raw_h4[:5])
+            assert raw_wiki_pdf == [], (bid, raw_wiki_pdf[:5])
