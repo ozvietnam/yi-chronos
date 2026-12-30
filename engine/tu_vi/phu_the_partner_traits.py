@@ -345,7 +345,7 @@ THAI_DUONG_TRAITS = {
         },
         {
             "category": "tuổi_tác",
-            "trait": "Vợ chồng nên CHÊNH LỆCH TUỔI để bù paradigm lạc hãm",
+            "trait": "Vợ chồng nên chênh lệch tuổi để bù thế sao lạc hãm",
             "source": "Trung Châu Q2",
         },
     ],
