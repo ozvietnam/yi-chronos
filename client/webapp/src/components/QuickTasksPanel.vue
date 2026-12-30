@@ -269,6 +269,7 @@ defineExpose({ openTask });
             <span class="m-overall-label">{{ mResult.overall?.label }}</span>
             <p class="m-summary">{{ mResult.overall?.narrative }}</p>
             <p v-if="mResult.overall?.base_rate_note" class="m-base-rate">{{ mResult.overall.base_rate_note }}</p>
+            <p v-if="mResult.da_ty_dual_convention?.note_vi" class="m-da-ty-note">{{ mResult.da_ty_dual_convention.note_vi }}</p>
           </div>
 
           <div class="m-layers">
@@ -571,6 +572,16 @@ defineExpose({ openTask });
 .m-paradigm { font-size: 0.8125rem; color: var(--read-text-dim); line-height: 1.5; margin: 0.3rem 0 0; }
 .m-summary { font-size: 0.9rem; color: var(--read-text); padding: 0.3rem 0 0.2rem; line-height: 1.6; }
 .m-base-rate { font-size: 0.8125rem; color: var(--read-text-dim); margin: 0.25rem 0 0; line-height: 1.5; }
+.m-da-ty-note {
+  font-size: 0.8125rem;
+  color: var(--read-heading);
+  margin: 0.35rem 0 0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  line-height: 1.5;
+}
 
 .m-layers { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.65rem 0; }
 .m-layer {
