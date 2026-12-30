@@ -4,8 +4,8 @@
    chủ tinh năm, Vận 8 (2004–2023) / Vận 9 (2024–2043) và nguyệt tinh tháng Giêng.
 2. Bát Trạch Du Niên (`8 × 8 = 64` cặp): đối xứng song ánh tuyệt đối.
 3. Mùng 1 Tết âm lịch (`2024–2032`) khớp đúng `sxtwl` (`01/01`).
-4. Xông Đất `3.600` cặp Hoa Giáp (`2026–2030`) & `cung_phi` 1900–1999 (`200/200` Nam/Nữ).
-   *(Phần `cung_phi` 2000–2099 chờ PR #319 gộp để khóa nối tiếp.)*
+4. Xông Đất `3.600` cặp Hoa Giáp (`2026–2030`) & `cung_phi` trọn 200 năm `1900–2099` (`400/400` Nam/Nữ,
+   gồm giao mốc Lập Xuân `2000-02-03 → Khảm` / `2000-02-05 → Ly` sau khi PR `#319` đã gộp).
 5. Thần Số Học Pytago qua mốc giao thế kỷ (`1999-12-31 → 2000-01-01`) & ngày nhuận `29/02`.
 """
 from __future__ import annotations
@@ -75,17 +75,19 @@ def test_tet_mung1_2024_2032_sxtwl_exact() -> None:
         assert (info.get("lunar") or {}).get("label") == "01/01", (yr, iso, info.get("lunar"))
 
 
-def test_xong_dat_3600_and_cung_phi_1900_1999() -> None:
+def test_xong_dat_3600_and_cung_phi_1900_2099() -> None:
     for ty in range(2026, 2031):
         br = audit_xong_dat_base_rates(ty)
         assert br["total_pairs"] == 3600, (ty, br)
-    for y in range(1900, 2000):
+    for y in range(1900, 2100):
         for gender in ("nam", "nữ"):
             raw = ((1 - (y - 1900)) % 9) if gender == "nam" else ((5 + (y - 1900)) % 9)
             n = raw or 9
             if n == 5:
                 n = 2 if gender == "nam" else 8
             assert cung_phi(y, gender)["quai"] == _QUAI_NUM[n], (y, gender)
+    assert cung_phi("2000-02-03T12:00:00", "nam")["quai"] == "Khảm"
+    assert cung_phi("2000-02-05T12:00:00", "nam")["quai"] == "Ly"
 
 
 def test_than_so_century_and_leap_day() -> None:
