@@ -1,0 +1,159 @@
+{
+  "dot": 60,
+  "so_luat_goc": {
+    "total_rules": 86,
+    "source_codes": [
+      "AB",
+      "DS",
+      "HS",
+      "ML",
+      "TB",
+      "TC",
+      "TH",
+      "TT"
+    ],
+    "khong_phai_phep_an_count": 3,
+    "total_ham_refs": 98,
+    "missing_ham_refs": [],
+    "bad_source_codes": [],
+    "missing_nguon": 0,
+    "missing_phep": 0,
+    "with_classical_han_chu": 28,
+    "without_classical_han_chu": 58,
+    "with_school_variants_khac": 23,
+    "dup_ten": []
+  },
+  "cach_cuc_named": {
+    "total_items": 40,
+    "declared_condition_types": 23,
+    "used_condition_types": 21,
+    "dup_slugs": [],
+    "bad_condition_types": [],
+    "loai_counts": {
+      "cat": 23,
+      "hung": 12,
+      "trung_tinh": 3,
+      "hung_hoa_cat": 2
+    },
+    "null_match_rules": [
+      "loc_trung_diep",
+      "nguong_dien_trieu_dau",
+      "phong_luu_thai_truong",
+      "tu_ma"
+    ],
+    "in_theo_sach_count": 17,
+    "in_theo_khop_la_count": 2,
+    "unused_condition_types": [
+      "hoa_all_in_tu_chinh_of_star",
+      "tuan_triet_at_chi"
+    ],
+    "missing_nguon_count": 17,
+    "missing_nguon_and_not_theo_sach": [],
+    "top_condition_types": {
+      "star_at_chi": 15,
+      "same_palace_any": 9,
+      "menh_or_than_has": 8,
+      "same_palace": 7,
+      "menh_has": 6,
+      "star_level": 5,
+      "menh_chi_in": 3,
+      "tuan_triet_at_menh": 3,
+      "hoa_any": 2,
+      "any": 2
+    }
+  },
+  "thu_vien": {
+    "total_entries": 59,
+    "dup_ma": [],
+    "non_positive_or_null_trang": [
+      {
+        "ma": "tuvi-bon-ba-tiktok",
+        "trang": null,
+        "cach_doc": null
+      },
+      {
+        "ma": "tu-vi-huy-tuan-tiktok",
+        "trang": null,
+        "cach_doc": null
+      },
+      {
+        "ma": "nguyet-do-so-menh-tiktok",
+        "trang": null,
+        "cach_doc": null
+      },
+      {
+        "ma": "tu_vi_tianji",
+        "trang": null,
+        "cach_doc": null
+      }
+    ],
+    "cach_doc_counts": {
+      "chữ có sẵn trong tệp": 45,
+      "máy đọc ảnh quét": 10,
+      "None": 4
+    },
+    "with_bo_y": 12,
+    "with_ban_chep": 9,
+    "with_trang_hong": 5
+  },
+  "10_buoc_luan": {
+    "total_steps": 10,
+    "step_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "all_have_zh_and_vi": true,
+    "all_have_description": true,
+    "steps_with_source_detail": [
+      1
+    ],
+    "all_have_engine_module": true
+  },
+  "chinh_tinh": {
+    "total_stars": 14,
+    "unique_ids": 14,
+    "ngu_hanh_counts": {
+      "thủy": 4,
+      "thổ": 3,
+      "hỏa": 2,
+      "mộc": 1,
+      "kim": 1,
+      "mộc / thủy": 1,
+      "thủy / thổ": 1,
+      "kim / hỏa": 1
+    },
+    "am_duong_counts": {
+      "âm": 8,
+      "dương": 6
+    },
+    "thuoc_dau_counts": {
+      "Nam Đẩu": 6,
+      "Bắc Đẩu": 5,
+      "Nam Bắc Đẩu": 3
+    },
+    "missing_or_empty_by_key": {
+      "bias_nam_sinh": 7,
+      "lac_dia": 12,
+      "uy_che": 13
+    }
+  },
+  "sao_dinh_nghia_co_nguon": {
+    "sao_chi_tiet_count": 3,
+    "sao_chi_tiet_names": [
+      "Lộc Tồn",
+      "Thiên Phủ",
+      "Thiên Tướng"
+    ],
+    "registry_14_count": 14,
+    "chan_ly_pho_quat_count": 6,
+    "registry_all_nonempty_str": true
+  }
+}
