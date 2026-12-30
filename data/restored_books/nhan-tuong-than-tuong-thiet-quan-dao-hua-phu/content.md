@@ -7,6 +7,9 @@
 ## Phần I · Thần Tướng Thiết Quan Đao (16 thiên cốt lõi)
 
 ### 1. Nguyên tựa (Hệ phái Hi Di Trần Đoàn)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Lời tựa mở ra bằng câu khẳng định tinh thần tự chủ **“Nhân định thắng thiên”** (*con người rèn luyện có thể vượt qua giới hạn ban đầu*). Tác giả kể lại cơ duyên lưu truyền sách gắn với truyền thống Trần Đoàn (*Hi Di Tiên Sinh*) và nhắc người học giữ tâm khiêm tốn, không biến tri thức quan sát thành trò khoe khoang.
+
 - **Nguyên đề:** `铁关刀原序` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 相，秘术也；能指迷而越险，能解祸而为祥；其道非轻，其技非小；人定胜天，莫此为最。
@@ -24,6 +27,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 2. Biện tướng diện khắc ngộ (Tránh đoán sai do nhìn bề mặt)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Thiên này định vị chính xác tên gọi các vùng giải phẫu trên trán và quanh mắt (*Sơn Lâm, Biên Thành, Tinh Xá, Quang Điện, Thái Hà, Ấn Đường, Thiên Đình*). Mục đích chính là chống nhầm lẫn vị trí khi đọc sách cổ — ví dụ không hiểu sai câu bóng gió kiểu *lấy mây che mặt trời* thành nét cố định.
+
 - **Nguyên đề:** `辨相面刻误秘旨` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 何为山林，在头角之耸突处，从耳上高二寸许；骨高处号山，发密号林，管乎风；本男左女右，祖业主之，有气是为得风水也。
@@ -55,6 +61,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 3. Tương khí bí quyết (Khí thuộc thực, Sắc thuộc hư)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Đây là một trong những thiên sắc sảo nhất của *Thiết Quan Đao*: **“Sắc thuộc hư, khí thuộc thực”**. Sắc da chỉ là biểu hiện thoáng qua trên bề mặt (rất dễ đổi vì ánh đèn, thời tiết, giấc ngủ); **Khí** mới là sinh lực bền vững từ bên trong. Thiên cũng chia Tam Tài (*Thiên – Nhân – Địa*) tương ứng Thượng – Trung – Hạ đình để nhấn mạnh sự cân đối tổng thể.
+
 - **Nguyên đề:** `相气秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 气与色不同，色属虚，气属实；气从骨来，色从肉现；有色无气不发，有气无色终荣。天地人三才，自额至眉为天，自眉至准自为人，自人中至地阁为地；此气之所以为天、地、人三才者也。得天之气旺，则风水必发，祖德必厚，夙根必深；气从山林、冢墓、邱陵、边城诸位认取。山林管旧风水，邱陵冢墓管新风水，边城辅迅管祖德；天中、王庭、枕骨管夙根；此上停所管三事也。
@@ -68,6 +77,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 4. Biện ngũ quan chi khí (Tổng hòa ngũ quan)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Mô tả cách nhận biết *sức sống* trên tai, đầu, mặt, trán, mũi, miệng, gò má và vóc dáng toàn thân. Câu đáng nhớ nhất: **“Hữu thần nhi bất hung, tàng thần nhi bất muội”** (*ánh mắt có lực mà không dữ dằn; lắng sâu mà không u mê*).
+
 - **Nguyên đề:** `辨五官之气` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 耳有气，轮廓成星辰耸，耳白有珠，穷宽耳厚、耳硬；反此无气。
@@ -89,6 +101,11 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 5. Tương thần bí quyết (Đọc Thần qua toàn thân)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Bác bỏ lối nhìn chằm chằm mỗi đôi mắt: tác giả khẳng định **Thần hiện ra trong toàn bộ nếp sinh hoạt** — ngồi, đứng, đi lại, ăn uống, lắng nghe, hơi thở và cách nói chuyện. Ngồi sụm, vội vàng, liếc lén hay nghe không tập trung là dấu hiệu thần tán; ngược lại, điềm tĩnh, ngay ngắn và chú tâm là thần vững.
+
+**Gợi ý tự quán sát thực tế:** Mỗi khi làm việc trên máy tính hoặc họp dài, thử chỉnh lại lưng thẳng và hơi thở đều trong 30 giây — bạn sẽ thấy sự tập trung thay đổi ngay tức khắc.
+
 - **Nguyên đề:** `相神秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 人以神为主，有神则发，无神则衰；神足则富贵福寿，神衰则夭折贫寒。神从何处得，不徒眼中认，取合一身动作，周旋饮食起居，进退、言语、视听、声息中求之也。譬如坐则腰折是无神，坐如山峙是有神，立则足破是无神，立如石蹲是有神；语则继续悲咽是无神，语如洪钟宫商各叶是有神；默则眉锁容愁是无神，听则如聋令蠢是无神，视则昏昧不明，动则头倾身软，言不响亮；威不发扬，食则过缓过速，饮则如流如难，不睡而鼻有声息，不语而日常呼吸，足摇手摆，睡仰行俯，此皆神不足之谓也。
@@ -102,6 +119,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 6. Tương đầu (Bối cảnh cấu trúc khung đầu)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Tài liệu cổ mô tả các tiêu chuẩn hài hòa khung đầu (*đầy đặn, cân đối, ngay ngắn*). Độc giả hiện đại đọc đoạn này thuần túy như lịch sử thẩm mỹ cổ truyền; tuyệt đối không gán chuyện *phong thủy, con cả/con thứ* hay *sang hèn* vào cấu trúc sọ bẩm sinh.
+
 - **Nguyên đề:** `相头秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 头有三要：一要在山林位起，起则有风水所催；二要在边城位起，起则有积德所催；三要在壶中骨起，起则有夙根；而生尖，此非夭则贱。
@@ -115,6 +135,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 7. Tương mi (Lông mày & biểu cảm)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Nêu quan niệm xưa về độ cân đối giữa lông mày và đôi mắt. **Lưu ý đọc phản biện cổ văn:** Các câu gán số lượng anh em, chuyện hôn nhân hay tai họa lao ngục vào một sợi mày hay nốt ruồi là mê tín truyền miệng cũ, hoàn toàn không có cơ sở thực chứng.
+
 - **Nguyên đề:** `相眉秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 三十一岁至三十四岁行眉运，三十五至四十行眼运。
@@ -132,6 +155,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 8. Tương nhãn (Ánh mắt & sự tập trung)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Nhắc lại quy luật trọng tâm: mắt sáng, đen trắng rõ ràng và giữ nhịp bình tĩnh (*thanh lãng*) thể hiện tinh thần minh mẫn. **Lưu ý đọc phản biện cổ văn:** Những câu gắn *mắt hơi vàng / tia máu* với tính hung bạo hay chết dữ bị bác bỏ — trong hiện đại, mắt đỏ hoặc vàng là dấu hiệu cần nghỉ ngơi hoặc khám nhãn khoa/gan mật, không phải nhãn tính cách.
+
 - **Nguyên đề:** `相眼秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 三十五至四十行眼运。
@@ -147,6 +173,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 9. Tương tỵ (Sống mũi & phối hợp trung đình)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Cổ thư nhấn mạnh **không xem mũi đơn lẻ** mà luôn xét tương phối với hai gò má và toàn khu vực trung đình. **Lưu ý đọc phản biện cổ văn:** Đoạn cuối chứa nhiều câu định mệnh nặng nề về bệnh trĩ, tai nạn sông nước, thậm chí ấn định *chết trong mười ngày* (*tuần nội tử*). Những câu này chỉ được giữ nguyên làm tư liệu lịch sử và **bị phủ nhận hoàn toàn** bởi y khoa hiện đại; thêm nữa, ảnh selfie cận 30 cm luôn làm mũi bị méo rộng giả (~29–30%).
+
 - **Nguyên đề:** `相鼻秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 四十一至五十岁行鼻运。
@@ -164,6 +193,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 10. Tương khẩu (Khẩu hình & ngôn từ)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Sau phần mô tả khẩu hình hài hòa cổ điển, thông điệp ứng dụng bền vững nhất vẫn là **cách dùng lời nói**: thẳng thắn, biết chừng mực và giữ chữ tín. **Lưu ý đọc phản biện cổ văn:** Môi khô sẫm hoặc nứt nẻ thường liên quan tới thiếu nước, thời tiết lạnh hay ánh sáng, tuyệt đối không phải dấu hiệu nghèo đói.
+
 - **Nguyên đề:** `相口秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 五十至六十三直参此位。
@@ -179,6 +211,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 11. Tương cốt (Độ vững chãi tư thế)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Giới thiệu hệ tên gọi cổ truyền của khung xương đầu – mặt (*Thiên Tê, Phục Tê, Nhật Nguyệt giác, Ngọc Chẩm...*). Nguyên tắc hay nhất nằm ở cuối thiên: mọi nét cứng đều cần sự mềm mại hài hòa bao bọc (*cốt nghi nhục bao*), tránh thái cực cứng nhắc.
+
 - **Nguyên đề:** `相骨秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 骨为阳，肉为阴，不可阳胜于阴；宜丰隆耸起，亦要肉包乃贵，倘孤露则俗而不贵也。
@@ -192,6 +227,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 12. Tương chưởng (Bác bỏ định kiến cố định)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Điểm sáng phản biện ngay bên trong *Thiết Quan Đao*: **“Người gầy hôm nay chưa chắc mai không đậm; người sạm hôm nay chưa chắc mai không sáng — lấy điều tạm bợ đó mà đoán người thì sao không sai!”** Cổ văn nhắc thẳng rằng hình dáng bên ngoài luôn biến đổi theo tuổi tác và nếp sống.
+
 - **Nguyên đề:** `相掌秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 大人相貌形容，必有定局如泥，肥瘦黑白以定形格，则今日之瘦者，未必他日不肥矣；今日之黑者，未必他日之不白宜；以此相人焉有不差者哉！况夫金木水火土，各有肥瘦之分：如以金论，则有大金小金之别，所谓庚金辛金是也；以木论；以火论；则有丙火丁火；以上论，则有戊土已土；是显然肥瘦各一也。
@@ -211,6 +249,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 13. Tương hành động (Dáng đi & phong thái)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Đọc dáng đi qua chữ **“Trọng”** (*vững chãi, bước đều, thân không nghiêng lắc*) đối lập với vẻ **“Khinh, Phù, Mang, Cấp”** (*hấp tấp, chao đảo, thiếu điểm tựa*). Đây là kỹ năng ngôn ngữ cơ thể có thể luyện tập được mỗi ngày để tạo phong thái điềm đạm.
+
 - **Nguyên đề:** `相行动秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 行乃一身之举动，形为之所流露也。贵人之行，气从下降，力聚踵履之间，故身不摇而足不乱也；得一"重"字所以贵。
@@ -222,6 +263,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 14. Tương ngôn ngữ (Nhịp nói & chữ tín)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Chốt ngắn gọn mà sâu: **“Lời nói quan hệ tới vinh nhục; nói nhẹ thì dễ vạ, nói cẩn trọng thì ít oán.”** Đặt tiêu chí mạch lạc, có gốc rễ và thống nhất lời nói – việc làm (*chống khẩu thị tâm phi*) lên cao hơn hình dáng răng hay môi.
+
 - **Nguyên đề:** `相言语秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 言语关乎荣辱，轻则招尤，纳则寡怨；泛言多露齿，狂言多口大；慎言多唇长，直言多齿齐；急言者多口薄，诈言者多齿小；好说便宜者，多口反；好说长短者，多口疏唇不盖齿；当门齿大而齐，小狡不毒；当门齿小而斜，不谨不信；舌大口小，多言不了；舌小口大，言语急快；舌大多纹，言必合理；舌长者，言有根抵；舌短者，言无经济；舌上黑暗，言无始终；有黑痣在舌主为言，舌内鲜红者言必有中；语未出而舌先见，好语人非；语不已而头下垂，心非口是；此乃相言语之大略也。
@@ -231,6 +275,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 15. Tương sắc (Loại trừ nhiễu ánh sáng & bệnh lý)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Ghi nhận sắc diện thay đổi từng ngày (*nhất nhật nhất biến*), khuyên phải theo dõi dài ngày chứ không vội kết luận từ một khoảnh khắc. **Lưu ý đọc phản biện cổ văn:** Các lời gán màu da xanh/đỏ/đen cho cháy nhà, kiện tụng hay *chủ tử* là mê tín xưa; khi da đổi màu bất thường dài ngày, hãy gặp bác sĩ chuyên khoa.
+
 - **Nguyên đề:** `相色秘诀` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 色者饰也，现于外者也。色有一日一变，有数日、数十日一变；大抵以久凝为实色，则可以定吉凶。
@@ -250,6 +297,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Ấn phẩm này là tư liệu văn hóa cổ điển thuộc phạm vi công cộng, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.
 
 ### 16. Sát tướng thiên (Tổng kết quan sát toàn cục)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Tổng hợp lại các trích dẫn lịch sử (*Tả Truyện*, *Hán Thư*) và nhấn mạnh ba trục kinh điển: **nhịp thở êm dài**, **dáng đi đứng đĩnh đạc** (*dung chỉ*), và **sự hài hòa Ngũ Nhạc – Tứ Độc**. Bản đọc hiện đại dùng thiên này để nhắc: *quyết đoán sáng suốt quyết định thành bại* chứ không phải đường nét tĩnh.
+
 - **Nguyên đề:** `察相篇` · **Nguồn:** https://zh.wikisource.org/wiki/%E7%A5%9E%E7%9B%B8%E9%90%B5%E9%97%9C%E5%88%80
 
 > 左传曰，周肉史叔服如鲁公叔，教闻其能相人也，见其二子焉，叔服曰谷也，食子谁也，收子谷也，丰下必有，后于鲁国○杜预曰，丰下谓方面也。
@@ -270,6 +320,9 @@
 - **Nguồn:** https://zh.wikisource.org/wiki/%E8%A8%B1%E8%B2%A0%E7%9B%B8%E6%B3%95
 
 ### Tựa Hứa Phụ Tướng Pháp (Hoàng Tỉnh Tăng chép)
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Học giả đời Minh Hoàng Tỉnh Tăng thẳng thắn ghi chú rằng các câu khẩu quyết gán cho Hứa Phụ (đời Hán) **đã được người đời sau thêm thắt nhiều** (*tuy đa hậu thế tăng sắc*), nên khi đọc phải biết gạn lọc tinh thần cổ phác.
+
 > 今之游夫術子以宅墓，祿命、形相三事，致道吉凶、卑榮。王矦百官之門，日無虛者。聽其言也，則亹亹昭昭，明根曲據，若銖毫無爽矣。而率皆無騐，要之三事，唯形相人各判殊，可以案察推。取神斯理者，當揚目而洞覩也。
 
 > 國朝永樂間，盛稱柳莊、袁生，百無一謬。而其精奧，竟鮮有傳之者。
@@ -283,6 +336,9 @@
 > 五獄山人黃省曾撰
 
 ### Thiên 1 · Tương Mục
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Những câu thơ ngắn dễ nhớ đề cao đôi mắt **thanh tú, đen trắng phân minh**. **Lưu ý đọc phản biện cổ văn:** Các câu *“nữ mục tứ bạch”*, *“mắt đỏ lo sinh nở”* hay *“pháp tử”* là thành kiến phong kiến và mê tín cũ — giữ nguyên để đối chiếu văn bản học, tuyệt đối không áp dụng.
+
 > 目秀而長，必近君王。
 
 > 龍睛鳳目，必食重祿。
@@ -320,6 +376,9 @@
 > 目長一寸，五分刀筆，五分凌雲。
 
 ### Thiên 2 · Tương Tỵ
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Mô tả vẻ cân đối của sống mũi trong văn vần cổ (*ngay thẳng, sáng sủa*). **Lưu ý đọc phản biện cổ văn:** Các câu gắn dáng mũi với *tai nạn xe ngựa*, *nuôi con người khác* hay *đói khát* là ẩn dụ phóng đại thời cổ, không mang giá trị khoa học.
+
 > 鼻准洪直，富貴無極。
 
 > 鼻狹高危，兄弟微羸。
@@ -361,6 +420,9 @@
 > 鼻如缺破，孤獨飢餓。
 
 ### Thiên 3 · Tương Nhân Trung
+
+**Dẫn đọc & Dịch ý tiếng Việt:** Văn vần mô tả vùng nhân trung hài hòa. **Lưu ý đọc phản biện cổ văn:** Toàn bộ các dự đoán về *con cái, vô sinh hay tuổi thọ* dựa vào độ sâu nhân trung **không có bất kỳ bằng chứng y khoa nào** và được bác bỏ dứt khoát.
+
 > 人中平長，至老吉昌。兼有年壽，更益兒郎。
 
 > 人中短促，子孫不足。人中高厚，壽年長久。
@@ -372,3 +434,13 @@
 > 人中深長，子孫滿堂。人中漫漫，無子可憐。
 
 **Bình giải hiện đại:** Tác phẩm tương truyền đời Hán mang tính súc tích, cổ phác; lời tựa ghi rõ văn bản đời sau có thêm thắt, do đó bản đọc hiện đại luôn đối chiếu cùng *Tuân Tử Phi Tướng* và kiến thức quang học – tâm lý học đương đại.
+
+### Từ điển 4 cột
+| Thuật ngữ gốc | Bình giải cổ | Hán Việt / Thuật ngữ | Giải nghĩa hiện đại |
+|---|---|---|---|
+| 色屬虛，氣屬實 | 膚色易變，氣為根 | Sắc hư, khí thực | Sắc bề mặt đổi nhanh theo đèn/ngủ; sinh lực bên trong mới bền. |
+| 藏神不昧 | 眼神沉靜清醒 | Tàng thần bất muội | Ánh mắt điềm đạm, tập trung sâu nhưng không gườm gắt hay đờ đẫn. |
+| 骨宜肉包 | 剛中帶柔 | Cốt nghi nhục bao | Sự cứng cáp luôn cần độ mềm mại hài hòa bao bọc. |
+| 容止 / 喘息 | 儀態與呼吸 | Dung chỉ / Suyễn tức | Phong thái cư xử và nhịp thở êm đều trong giao tiếp. |
+
+**Gợi ý tự quán sát thực tế:** Nếu chỉ chọn giữ lại **ba bài học thực chứng** từ toàn bộ *Thiết Quan Đao* và *Hứa Phụ*, đó là: (1) *Sắc bề mặt đổi nhanh, đừng vội tin một khung ảnh*, (2) *Luyện dáng đứng vững và hơi thở đều*, (3) *Giữ lời nói cẩn trọng đi đôi với hành động*.
