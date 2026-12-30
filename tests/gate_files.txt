@@ -296,6 +296,7 @@ tests/test_w6_pd_linhky_luocle.py
 tests/test_w7_pd_lyhutrung_lacluctu.py
 tests/test_w8_pd_nhanluan_lucnham.py
 tests/test_w9_pd_dongiap_tammenh.py
+tests/test_wiki_search_passages_clean.py
 tests/test_wiki_strata12_research.py
 tests/test_xong_dat.py
 tests/test_xu_wallet.py

@@ -232,6 +232,10 @@ _STRICT_DEV_TRIGGERS = (
     "paradigm",
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_COMMENTATOR_PARADIGM_RE = re.compile(
+    r"([—–-]\s*(?:Trình Di|Chu Hy))\s+paradigm\b",
+    re.IGNORECASE,
+)
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
 _TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
@@ -343,6 +347,28 @@ def clean_public_concept_note(note: str | None) -> str:
     out = "\n".join(kept_lines)
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()
+
+
+def clean_public_passage_text(text: str | None) -> str:
+    """Làm sạch vết nội bộ trong đoạn trích sách trước khi trả ra đường công khai."""
+    if not text:
+        return ""
+    s = _COMMENTATOR_PARADIGM_RE.sub(r"\1", str(text))
+    return clean_public_concept_note(s)
+
+
+def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
+    out: list[dict] = []
+    for raw_row in rows:
+        row = dict(raw_row)
+        if isinstance(row.get("raw_text"), str):
+            row["raw_text"] = clean_public_passage_text(row["raw_text"])
+            if not row["raw_text"].strip():
+                continue
+        out.append(row)
+        if len(out) >= limit:
+            break
+    return out
 
 
 def filter_public_concepts(items: list[dict]) -> list[dict]:
@@ -748,7 +774,7 @@ class WikiStore:
         except Exception:
             vec_ids = []
         if not vec_ids:
-            return fts_hits[:limit]
+            return _clean_public_passage_rows(fts_hits, limit)
         # RRF fuse: score = Σ 1/(k + rank) across both rankings.
         scores: dict[int, float] = {}
         fts_ids = [h["passage_id"] for h in fts_hits]
@@ -756,7 +782,7 @@ class WikiStore:
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
         for rank, pid in enumerate(vec_ids):
             scores[pid] = scores.get(pid, 0.0) + 1.0 / (k_rrf + rank + 1)
-        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)[:limit]
+        top_ids = sorted(scores, key=lambda p: scores[p], reverse=True)[: limit * 2]
         by_id = {h["passage_id"]: h for h in fts_hits}
         missing = [pid for pid in top_ids if pid not in by_id]
         if missing:
@@ -766,7 +792,9 @@ class WikiStore:
                     f"SELECT * FROM passages WHERE passage_id IN ({qs})", tuple(missing)
                 ).fetchall():
                     by_id[r["passage_id"]] = dict(r)
-        return [by_id[pid] for pid in top_ids if pid in by_id]
+        return _clean_public_passage_rows(
+            [by_id[pid] for pid in top_ids if pid in by_id], limit
+        )
 
     # ─── Concept index ─────────────────────────────────────────────────────
     def upsert_concept(self, c: ConceptIndex) -> int:
