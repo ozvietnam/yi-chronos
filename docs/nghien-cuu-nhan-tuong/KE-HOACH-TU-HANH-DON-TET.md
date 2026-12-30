@@ -37,23 +37,17 @@
 
 ---
 
-## Đợt 4 — Nối Hàng Đợi QA Ca 299 (`P1-02..P1-04` & `P2`)
-- **Trạng thái:** tiếp nối sau khi `#248` / `#249` / `#251` hạ cánh.
-- **Mục tiêu (bám sát `docs/roadmap.md`):**
-  1. `P1-02`: Kỳ Môn Đàm Liên đọc đúng giờ sinh hồ sơ thay vì giờ hiện tại.
-  2. `P1-03`: Đồng bộ `YI_ZI_CONVENTION=late` xuống `engine/yi_wiki/lich_conversion.py`.
-  3. `P1-04`: Mở luồng xem trước thân thiện cho khách vãng lai (`Chân dung / Tử Vi / Bát Tự`).
-  4. `P2`: Khắc phục tràn ngang Mai Hoa `390px`, bỏ lặp đoạn mô tả, thống nhất tuổi mụ / tuổi dương.
-- **Cổng ra:** Mỗi mục có regression test riêng (Đỏ → Xanh), đo trước/sau thực tế.
+## Đợt 4 — Đo Nhịp Giọng 5 Giây Cục Bộ (`yi-nhan-tuong`, `#262`) & Vá P2 `#252`
+- **Trạng thái:** đã hoàn tất và kiểm toán xong ở `PR #262` (chờ xác nhận gộp tự động Mode A).
+- **Kết quả:** thêm `nhanTuongVoiceMeter.js` (thu mẫu PCM liên tục bằng `ScriptProcessorNode`, trung vị `F0`/`clarity` trên đa cửa sổ hữu thanh, `samples.fill(0)`, `AbortSignal` giải phóng micro khi rời tab), dòng **Khai Xuân Dưỡng Thần** (*Băng Giám* ch.1 & ch.7), vá 2 P2 `#252`.
+- **Ghi chú chéo:** các mục `QA Ca 299` thuộc `yi-chronos`/`yi-bat-tu` (`Kỳ Môn`, `lich_conversion`) tiếp tục do nhánh sở hữu tương ứng xử lý để tránh chồng tệp.
 
 ---
 
-## Đợt 5 — Tổng Duyệt Đón Tết & Nghiệm Thu Trực Tiếp `kinhdich.online`
-- **Trạng thái:** chờ kiểm tra sống sau khi máy chủ kéo image `main` mới nhất (theo `ADR-0026`).
-- **Mục tiêu:**
-  1. Kiểm chứng cổng CI tổng (`gate.sh` + `vitest run` + `npm run build`) xanh trên `main`.
-  2. Chạy kiểm tra sống sau deploy trên desktop (`1440×900`) và điện thoại (`360×800`, `390×844`) cho các luồng chính: Trang đầu → Lá số / Năm mới Pytago → Gieo Duyên → Nhân Tướng → Trang Hội Tụ 12 môn.
-  3. Cập nhật `docs/roadmap.md` và `docs/activeContext.md`; giữ `autoResume: true` trong `.oz-commander-state.json` cho tới khi hoàn tất cả 5 đợt và được nghiệm thu.
+## Đợt 5 — Kiểm Định E2E `N=64` Ca × Wilson 95% & Nghiệm Thu 5 Đợt Đón Tết
+- **Trạng thái:** **ĐÃ HOÀN TẤT** kiểm định tất định `N=64` ca — chi tiết tại [05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md](05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md).
+- **Số đo thực tế:** `zeroize = 64/64`, `Cache-Control: no-store = 64/64`, `rò mã máy = 0/64`, `max_retest_delta = 0.0000` (`[0.24, 0.526, 0.234]`), `max_warning_rate = 50.0% < 60%`.
+- **Vận hành tiếp theo:** giữ nguyên `autoResume: true` trong `.oz-commander-state.json`; đợi máy chủ `kinhdich.online` kéo image `main` mới nhất theo `ADR-0026` để kiểm sống lần cuối.
 
 ---
 
