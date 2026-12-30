@@ -904,11 +904,11 @@ def build_trang_hoi_tu(
     adr0042_note: Optional[str] = None
     if bt_sum and bt_sum.get("adr0042_extreme"):
         adr0042_note = (
-            f"ADR-0042: Phe mình đạt {bt_sum['self_party_pct']}% (>= 80%). "
-            "Nêu song song lẽ thuận thế của Nhậm Thiết Tiều; KHÔNG tự ý đổi dụng thần đã tính của máy chủ."
+            f"Lưu ý biên cực vượng: lực nâng đỡ bản mệnh đạt {bt_sum['self_party_pct']}% (>= 80%). "
+            "Nêu song song lẽ thuận thế của Nhậm Thiết Tiều; giữ nguyên hành điều tiết đã tính của máy chủ."
         )
         divergences.append({
-            "chu_de": "Ngưỡng cực vượng Bát Tự (>= 80%, ADR-0042)",
+            "chu_de": "Ngưỡng cực vượng Bát Tự (>= 80%, đối chiếu song song)",
             "goc_nhin_a": f"Phù ức (máy chủ giữ nguyên): điều tiết hành {bt_sum.get('dung_than_element') or '?'}",
             "goc_nhin_b": f"Thuận thế (Nhậm Thiết Tiều): nương theo hành vượng {bt_sum.get('dm_element') or '?'}",
             "ly_do": "Vùng cực biên (>= 80%) có độ bất định cao giữa ghìm cứng và nương dòng.",
@@ -916,8 +916,8 @@ def build_trang_hoi_tu(
         })
     elif bt_sum and bt_sum.get("adr0042_weak_zone"):
         adr0042_note = (
-            f"ADR-0042: Phe mình {bt_sum['self_party_pct']}% (< 40%, vùng lá yếu có độ nhiễu thống kê cao). "
-            "Giữ nguyên dụng thần của máy chủ và đọc song song bối cảnh mùa sinh / đại vận."
+            f"Lưu ý vùng lá yếu: lực nâng đỡ bản mệnh {bt_sum['self_party_pct']}% (< 40%, có độ nhiễu thống kê cao). "
+            "Giữ nguyên hành điều tiết của máy chủ và đọc song song bối cảnh mùa sinh / đại vận."
         )
 
     if bt_sum and bt_sum.get("climate_element") and bt_sum.get("dung_than_element") and bt_sum["climate_element"] != bt_sum["dung_than_element"]:

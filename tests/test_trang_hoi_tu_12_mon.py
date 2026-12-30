@@ -176,7 +176,8 @@ def test_adr0042_extreme_and_fault_isolation(monkeypatch):
         as_of_datetime_local=_AS_OF_ISO,
     )
     assert res["adr0042_note"] and "84.5%" in res["adr0042_note"]
-    assert any("ADR-0042" in d["chu_de"] for d in res["divergences"])
+    assert "ADR-0042" not in res["adr0042_note"]
+    assert any("Ngưỡng cực vượng Bát Tự" in d["chu_de"] and "ADR-0042" not in d["chu_de"] for d in res["divergences"])
     assert "hoang_cuc" in res["errors_by_school"]
     assert "bat_tu" in res["overview"]["schools_included"]
     assert "tu_vi" in res["overview"]["schools_included"]

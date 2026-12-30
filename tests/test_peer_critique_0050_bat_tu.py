@@ -98,3 +98,24 @@ def test_peer_critique_0050_no_leaks_and_cung_phi_plus_jaccard() -> None:
         scores = [_jaccard_tokens(a, b) for a, b in combinations(texts, 2)]
         mean_j = sum(scores) / len(scores)
         assert mean_j < 0.45, (dom_key, round(mean_j, 4), [round(s, 4) for s in scores])
+
+
+def test_hs02_da_ty_weak_zone_no_adr0042_or_phe_minh_leak() -> None:
+    res = build_trang_hoi_tu(
+        birth_datetime_local="1988-06-05T23:30:00",
+        gender="nam",
+        zi_convention="early",
+        as_of_datetime_local="2026-12-30T10:00:00",
+    )
+    assert res["adr0042_note"] and "37.9%" in res["adr0042_note"]
+    checked = [
+        res["adr0042_note"],
+        res["active_convention"]["la_a_summary"]["bat_tu"]["summary_vi"],
+        res["domains"]["su_nghiep"]["summary_vi"],
+        res["school_details"]["bat_tu"]["summary_vi"],
+    ]
+    for dv in res["divergences"]:
+        checked.extend([dv["chu_de"], dv["goc_nhin_a"], dv["goc_nhin_b"], dv["ly_do"], dv["cach_dung"]])
+    for text in checked:
+        assert _FORBIDDEN_RE.search(str(text or "")) is None, text
+
