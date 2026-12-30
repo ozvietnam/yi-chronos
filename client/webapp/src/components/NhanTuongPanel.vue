@@ -13,6 +13,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
+import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -533,6 +534,30 @@ function startCountdownCapture() {
   }, 1000);
 }
 
+const voiceMeasuring = ref(false);
+const voiceMeterNote = ref("");
+const voiceMeterError = ref("");
+
+async function runVoiceMeter5s() {
+  if (voiceMeasuring.value) return;
+  voiceMeasuring.value = true;
+  voiceMeterNote.value = "";
+  voiceMeterError.value = "";
+  try {
+    const res = await measureMicrophone5s({ durationMs: 5000 });
+    if (res?.suggestedCode && res.suggestedCode !== "chua_ro") {
+      form.demeanor.thanh_am = res.suggestedCode;
+    }
+    voiceMeterNote.value = res?.summaryVi || "Đã đo xong nhịp giọng (không lưu ghi âm).";
+  } catch (err) {
+    voiceMeterError.value = err?.name === "NotAllowedError"
+      ? "Chưa cấp quyền micro — bạn có thể tự chọn giọng nói ở danh sách bên cạnh."
+      : (err?.message || "Chưa đo được micro trên thiết bị này — hãy tự chọn ở danh sách bên cạnh.");
+  } finally {
+    voiceMeasuring.value = false;
+  }
+}
+
 function buildPayload() {
   const fingersSelected = {};
   for (const k of FINGER_KEYS) {
@@ -1041,6 +1066,13 @@ onBeforeUnmount(stopCamera);
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
       <div v-show="activeChannel === 'demeanor'" class="nt-panel">
+        <div class="nt-voice-bar">
+          <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
+            {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
+          </button>
+          <span v-if="voiceMeterNote" class="nt-muted">{{ voiceMeterNote }}</span>
+          <span v-if="voiceMeterError" class="nt-alert-vermilion">{{ voiceMeterError }}</span>
+        </div>
         <div class="nt-grid-3">
           <label>
             Giọng nói hiện tại
@@ -1142,6 +1174,13 @@ onBeforeUnmount(stopCamera);
               <label>Chính tinh cung Mệnh <input v-model="form.t0.menh_chinh_tinh_text" type="text" placeholder="vd: Tử Vi, Thiên Phủ" aria-label="Chính tinh cung Mệnh (chế độ ảnh)" /></label>
               <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự (chế độ ảnh)" /></label>
             </div>
+          </div>
+          <div class="nt-voice-bar">
+            <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
+              {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
+            </button>
+            <span v-if="voiceMeterNote" class="nt-muted">{{ voiceMeterNote }}</span>
+            <span v-if="voiceMeterError" class="nt-alert-vermilion">{{ voiceMeterError }}</span>
           </div>
           <div class="nt-grid-3">
             <label>
@@ -1269,6 +1308,9 @@ onBeforeUnmount(stopCamera);
       <!-- Lịch tự rèn 7 ngày -->
       <section class="nt-card nt-card-accent">
         <h3>Lộ trình tự rèn 7 ngày (Tâm chuyển Tướng)</h3>
+        <p v-if="report.portrait_synthesis?.new_year_focus_vi" class="nt-muted">
+          {{ report.portrait_synthesis.new_year_focus_vi }}
+        </p>
         <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
           <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
             <span class="nt-plan-slot">{{ step.slot }}</span>
@@ -1285,6 +1327,9 @@ onBeforeUnmount(stopCamera);
             <strong>Cam kết bảo mật:</strong>
             <span v-if="report.zero_storage_receipt?.bytes_zeroized && !report.zero_storage_receipt?.storage_persisted">
               Đã xóa sạch dữ liệu ảnh tạm ngay sau khi đọc — không lưu ảnh hay dữ liệu nhận diện cá nhân.
+            </span>
+            <span v-else>
+              Chế độ xử lý tạm thời trên bộ nhớ, không lưu trữ dữ liệu cá nhân.
             </span>
           </div>
           <ul class="nt-card-list">
@@ -1333,6 +1378,7 @@ onBeforeUnmount(stopCamera);
   font-weight: 600;
 }
 .nt-mode-bar, .nt-channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.nt-voice-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .nt-tab, .nt-channel-tabs button, .nt-chip, .nt-btn-secondary {
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
