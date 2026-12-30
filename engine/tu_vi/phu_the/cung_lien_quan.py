@@ -37,8 +37,8 @@ _MENH_X_PHU_THE = {
     "Cự Môn": "Mệnh Cự Môn → 'một đời chuốc điều tiếng' (sách) — tiếng thị phi ảnh hưởng quan hệ vợ chồng",
     "Thiên Tướng": "Mệnh Thiên Tướng → công minh, trợ giúp tha nhân; Phu Thê cần cát tinh hỗ trợ vì Tướng kỵ cô độc",
     "Thiên Lương": "Mệnh Thiên Lương → trưởng thượng, cần vợ/chồng nhỏ hơn (5-10 tuổi) để cân bằng",
-    "Thất Sát": "Mệnh Thất Sát → bạo liệt; Phu Thê thường gặp sóng gió, kết hôn muộn tốt hơn",
-    "Phá Quân": "Mệnh Phá Quân → thay đổi nhiều; Phu Thê dễ tái hôn — cần Hóa Lộc/Quyền hỗ trợ",
+    "Thất Sát": "Mệnh Thất Sát → quyết liệt; Phu Thê thường gặp sóng gió, kết hôn muộn tốt hơn",
+    "Phá Quân": "Mệnh Phá Quân → thay đổi nhiều; Phu Thê dễ trải biến động — cần Hóa Lộc/Quyền hỗ trợ và kiên nhẫn vun đắp",
 }
 
 
@@ -48,10 +48,9 @@ _PHUC_X_PHU_THE = {
     # Liêm-Thất Phúc Đức + Tử-Tham Phu Thê — phân biệt nam/nữ theo Trung Châu Q2 §5.3.6 + V17
     ("Liêm Trinh", "Thất Sát"): {
         "nữ": (
-            "⚠ Phúc Đức = Liêm-Thất → sách Trung Châu Q2 §5.3.6 (NỮ MỆNH cổ): "
-            "'Liêm-Thất ở Phúc Đức + Tử-Tham ở Phu Thê → mệnh xướng kĩ'. "
-            "HIỆN ĐẠI cho nữ: tâm lý dễ thiên ham muốn vật chất + tình dục lẫn lộn, "
-            "cần kỷ luật bản thân + chọn chồng có nguyên tắc"
+            "⚠ Phúc Đức = Liêm-Thất → sách cổ *Trung Châu Q2 §5.3.6* có cách diễn đạt khắt khe về nữ mệnh thời xưa; "
+            "khi đọc trong bối cảnh hiện đại chỉ hiểu là lời nhắc về sức hút cảm xúc và vật chất đan xen — "
+            "cần giữ kỷ luật bản thân, ranh giới rõ ràng và chọn bạn đời có nguyên tắc"
         ),
         "nam": (
             "⚖ Phúc Đức = Liêm-Thất + Tử-Tham Phu Thê (NAM MỆNH, Trung Châu Q2 V17 p358): "
