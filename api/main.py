@@ -10,7 +10,7 @@ from typing import Optional
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, Request, HTTPException, Depends
+from fastapi import FastAPI, Request, Response, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -4173,7 +4173,7 @@ def yi_lexicon_current_week() -> dict:
 # Anh đọc trực tiếp trên live — content.md đã embedded vào image
 
 @app.get("/api/library/restored-books/list")
-def yi_library_restored_books_list() -> dict:
+def yi_library_restored_books_list(response: Response) -> dict:
     """List all restored books (Tứ Trụ, Tử Vi, Chu Dịch Việt) đã phục chế."""
     from engine.yi_library.restored_books import list_books
     books = list_books()
@@ -4183,6 +4183,7 @@ def yi_library_restored_books_list() -> dict:
         by_category.setdefault(b["category"], []).append(b)
     total_chars = sum(b["chars"] for b in books)
     total_pages = sum(b["total_pages"] for b in books)
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
     return {
         "status": "ok",
         "total_books": len(books),
