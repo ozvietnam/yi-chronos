@@ -14,7 +14,9 @@ Paradigm (memory tu_vi_doc_la_so_tien_trinh_phan_lop):
 Engine TẤT ĐỊNH: 0 LLM. LLM (nếu có) chỉ được biên tập câu chữ ở tầng trên, không sinh nghĩa.
 """
 from __future__ import annotations
-import os, sqlite3
+import os
+import sqlite3
+from pathlib import Path
 from typing import Optional
 
 from engine.tu_vi import from_birth, an_sao, la_so_input_builder, cach_cuc_named
@@ -162,7 +164,7 @@ def doc_la_so_tien_trinh(birth_datetime_local: str, gender: str,
     except Exception:
         menh_than_dong = None
 
-    conn = sqlite3.connect(db_path or _DB_DEFAULT)
+    conn = sqlite3.connect(Path(db_path or _DB_DEFAULT).resolve().as_uri() + "?mode=ro", uri=True)
     cur = conn.cursor()
     try:
         readings = []
@@ -223,7 +225,7 @@ def doc_mot_cung(birth_datetime_local: str, gender: str, cung_name: str,
     cach_map = _cach_per_cung(la, cachs)
     node = spc[cung_name]
     tp = _tam_phuong(node["branch_index"], spc_by_idx)
-    conn = sqlite3.connect(db_path or _DB_DEFAULT)
+    conn = sqlite3.connect(Path(db_path or _DB_DEFAULT).resolve().as_uri() + "?mode=ro", uri=True)
     try:
         reading = doc_cung(conn.cursor(), cung_name, node, cach_map.get(cung_name, []), tp)
     finally:

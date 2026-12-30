@@ -127,7 +127,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ## 6. Mốc `145` PR & `63` Chuyên Khảo Đã Gộp (bổ sung `#554..#594`, đúng `+20` PR sau mốc `125`)
 
-> **Quy ước kiểm đếm:** `125` (trước `#554`) `+ 20` PR đã gộp (`#554, #556, #557, #559, #561, #562, #565, #569, #570, #571, #572, #575, #576, #578, #582, #586, #590, #591, #593, #594`) `= 145` PR chuỗi chuyên đề đã gộp; **`63`** chuyên khảo (`01..63`). Các PR đang mở sau mốc này (`#596` chuyên khảo `64`, `#599`, `#603`, `#604`) sẽ được ghi ở đợt cập nhật kế tiếp.
+> **Quy ước kiểm đếm:** `125` (trước `#554`) `+ 20` PR đã gộp (`#554, #556, #557, #559, #561, #562, #565, #569, #570, #571, #572, #575, #576, #578, #582, #586, #590, #591, #593, #594`) `= 145` PR chuỗi chuyên đề đã gộp; **`63`** chuyên khảo (`01..63`). Các PR nối tiếp sau mốc này (`#596, #599, #603, #604, #608, #612`) đã gộp và được tổng hợp tại **Mục 7** bên dưới.
 
 ### 6.1. `6` chuyên khảo mới đã gộp (`58..63`)
 
@@ -143,7 +143,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 6.2. Các bản vá an toàn, bảo mật, kỹ thuật & mục lục đã gộp (`14` PR)
 
 - **An toàn tâm lý & đóng các ca kiểm định `303b`, `303d`, `303e`:**
-  - `#556` (Đợt 129, `2d6ddbaf`): đóng `P1 #1` của `Ca 303b` — làm sạch `310+` vết lộ nội bộ trên `/api/tu-vi/star-profiles` & `ChinhTinhLibraryPanel`.
+  - `#556` (Đợt 129, `2d6ddbaf`): đóng `P1 #1` của `Ca 303b` — làm sạch `691 → 0` vết lộ nội bộ trên `15` JSON + `ngu_hanh_nen` (tiêu đề PR: `71+`), `/api/tu-vi/star-profiles` & `ChinhTinhLibraryPanel`.
   - `#557` (Đợt 130, `f2611362`): đóng `P1 #2` của `Ca 303b` — khôi phục dấu tiếng Việt cho `54/99` thẻ Oracle Tử Vi.
   - `#565` (Đợt 132, `ae7adb24`): gỡ đường dẫn máy cá nhân khỏi `source_image` & `source_project` trong `2` tệp `cards.json` Oracle.
   - `#572` (Đợt 137, `74369533`, `P0`): gỡ cụm từ tự sát / chết ở xứ người / định mệnh cứng ở `phu_the_partner_traits.py`.
@@ -158,3 +158,23 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
   - `#562` (Đợt 133, `5d58687b`): Việt hóa chi trong `tu_tuc_reader.py` & dọn `10_buoc_luan` / `thien_quan_36` / `chieu_dom_kinh`.
   - `#570` (Đợt 135, `c543788f`): Việt hóa nhãn sao `dao_hoa_field.mo_ta` (`1.882 → 0` rò `snake_case`).
   - `#594` (Đợt 147, `93bcded0`): vá `3` phát hiện từ Chuyên khảo `63` — `highlights._cung_sang_toi()` dùng `bo_phu_tinh.build_all_stars()` đếm đủ `thien_quy` từ `sao_nho`, `cung_sao_mapping.py` mở SQLite `?mode=ro`, và trung tính hóa đại từ `case_matcher.py`.
+
+---
+
+## 7. Mốc `151` PR & `65` Chuyên Khảo Đã Gộp (bổ sung `#596..#612`, đúng `+6` PR sau mốc `145`)
+
+> **Quy ước kiểm đếm:** `145` (Mục 6) `+ 6` PR chuỗi chuyên đề đã gộp (`#596, #599, #603, #604, #608, #612`) `= 151` PR đã gộp; **`65`** chuyên khảo (`01..65`). Ghi chú nhánh anh em ngoài bộ đếm: `#602` (`04ef45e8`, vá giới hạn năm `1850–2149` & `3-layer/from-birth` trả `422` hậu `#591`).
+
+### 7.1. `2` chuyên khảo mới đã gộp (`64..65`)
+
+| STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
+| ---: | --- | --- | --- |
+| 64 | `64-KIEM-TOAN-INTERPRETATION-CUNG-READING-VA-DEEP-CUNG.md` | Quét vét cạn `518.400` lá ở `interpretation.py`: trước `#599` nhánh `challenging <= -5` chết (`0%`, `min = -3, max = 49, mean = +23,3933`) và rơi `Tứ Hóa` phụ tinh ở `259.200/518.400 (50,0%)` lá; `cung_reading.py` Q3 `2/2` khớp nhầm chữ `"Thân"` (*tâm thân*) | `#596` (`d4a68186`) |
+| 65 | `65-DAI-SO-DUYEN-DAO-HOA-VAN-VA-6-CUC-THAI-DO-SO-PHAN.md` | Quét vét cạn `518.400` lá: `thai_do_so_phan.py` có `4/6` cực thống trị chết (`0%`, `noi_ngoai > 0 = 100,0%`); `duyen.py` `muộn/kén chọn = 59,2917%`, `dao_hoa_ge_1 = 52,5463%`, `dao_hoa_van` cố định `4/12` năm trên `12/12` Mệnh, phát hiện khóa chết `'dao_hoa'` | `#612` (`6d35fdcf`) |
+
+### 7.2. `4` bản vá & mục lục đã gộp (`#599, #603, #604, #608`)
+
+- `#599` (Đợt 149, `c24e0815`): chuẩn hóa ngưỡng `verdict` của `interpretation.py` (`<= 13 / 14..34 / >= 35` = `14,67% / 60,67% / 24,67%`), giữ đủ `4/4` `Tứ Hóa` (gồm phụ tinh `dict.fromkeys`), đồng bộ `Luan12Cung.vue:31-32`.
+- `#603` (Đợt 150, `eac84b4c`): dọn `P2` từ `#590/#591/#594` — bỏ `*` thô & làm mềm câu `cung_lien_quan.py`/`lien_cung.py`, siết chặt `cung_sao_mapping.py` với `Path.resolve().as_uri() + "?mode=ro"`, chặn `<details>` rỗng ở `GhiChuLaSo.vue`.
+- `#604` (Đợt 151, `5c684847`): làm sạch `cung_sau.py` (`Tứ Sát → Lục Sát`, bỏ cụm hạ thấp cổ & thẻ nội bộ), bỏ giới hạn `cung == "tat_ach"` ở `chu_de.py:90,190` (chặn `3` atom tự hại ngoài `tat_ach`), siết `cross_school._BENH_NANG_RE` (`0/19` chặn oan).
+- `#608` (Đợt 142, `125dd45c`): cập nhật Tổng Mục Lục mốc `145` PR & `63` chuyên khảo.
