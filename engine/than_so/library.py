@@ -57,7 +57,7 @@ def resolve_cheiro_birth(digit: int | None) -> dict | None:
         "linked_with": node.get("linked_with"),
         "source": "cheiro-book-of-numbers Ch.III–XI",
         "dong_dang": (
-            "Cheiro Ngày Sinh = chỉ số thực tế thân thiết — quan-sát khí hành tinh/dãy số; "
+            "Cheiro Ngày Sinh = chỉ số thực tế thân thiết — quan sát khí hành tinh/dãy số; "
             "KHÔNG may/xui. Khi lệch Decoz: trình bày song song cả hai góc nhìn để người đọc tự đối chiếu."
         ),
     }
@@ -100,8 +100,8 @@ def resolve_compound(n: int | None) -> dict | None:
                 "symbol": node.get("symbol", ""),
                 "meaning_vi": node.get("meaning_vi", ""),
                 "dong_dang": (
-                    "Sắc thái cấu trúc cần quan-sát — KHÔNG phán may/xui cố định "
-                    "(Cheiro PD → paradigm YI đồng dạng)."
+                    "Sắc thái cấu trúc cần quan sát — không phán may/xui cố định "
+                    "(theo cách đọc đồng dạng từ bản gốc Cheiro)."
                 ),
                 "source": "cheiro-book-of-numbers Ch.XIII (OCR thư viện)",
             }
@@ -189,7 +189,7 @@ def resolve_balliett_tone(digit: int | None) -> dict | None:
         "ocr_confidence": node.get("ocr_confidence", "medium"),
         "source": "balliett-philosophy-of-numbers",
         "dong_dang": (
-            "Balliett: số·màu·âm = ba mặt một rung động để quan-sát khí — "
+            "Balliett: số·màu·âm = ba mặt một rung động để quan sát khí — "
             "KHÔNG kê đơn màu may / đá quý / bệnh."
         ),
         "forbid": data.get("forbid") or [],
@@ -269,7 +269,7 @@ def balliett_spiritual_birthday_days(day: int) -> dict:
         "method": "same_day_digit_each_month",
         "source": "balliett-philosophy-of-numbers Ch.XVI (Spiritual Birthday)",
         "yi_reframe": (
-            "Ngày luyện / quan-sát khí birth — ghi nhật ký cảm-hành; "
+            "Ngày luyện / quan sát nhịp ngày sinh — ghi nhật ký cảm nhận; "
             "KHÔNG phải ngày may để quyết định lớn."
         ),
         "example_ocr": "Sinh 1/3/1883 → day digit 1 → Spiritual Birthday 1, 10, 19, 28",
