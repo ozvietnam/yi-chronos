@@ -36,11 +36,14 @@
 - [x] **#208 (`60c77669`):** đấu trường Bát Tự ↔ JPL DE440s (`0,01"` mẫu / `0,094"` cả năm) + `BanHoiTuMotTrangCard.vue`.
 - [x] **#209 (`595117b5`):** đấu trường `iztro@2.7.1` + `SongLaGioTyCard.vue` (`23:00–00:00`).
 
-## 🔴 Chờ CEO (Đèn Đỏ)
-- [ ] Bật cổng nạp xu thật (`payOS`/`SePay`) & thử giao dịch `10.000đ`.
-- [ ] Rà bản quyền `15 COPYRIGHTED_REVIEW` + `81 REVIEW_LICENSE` trong `115` `doc_gg` trước khi dịch thêm.
-- [ ] Chốt xử lý `26` luật `Tân Biên` (`benh_nang`; đang bật khung an toàn ADR-0002).
-- [x] **Đã khép (30/12, không nhắc lại):** VPS `ai_keys.json` đã đủ 4 khóa (`minimax`/`gemini`/`openrouter`/`deepseek`); `#41` Postgres/RLS hoãn tới `>= 5.000` user trả phí; `#61` tự dịch cuốn chiếu `19` sách `PUBLIC-DOMAIN` (`#204`) trên GPU `0đ`; bộ đếm bước `0-PII` tự chạy.
+## 🟢 0 mục chờ CEO — đã chốt vĩnh viễn 30/12/2026 (`decisions/0049`)
+- [x] **6/6 mục đã đóng băng (không nhắc lại trong báo cáo):**
+  1. Cổng nạp xu (`payOS`/`SePay`): giữ miễn phí / tặng xu trải nghiệm, tắt lời nhắc thu tiền tới khi anh chủ động bật.
+  2. `96` sách hiện đại (`15 COPYRIGHTED_REVIEW` + `81 REVIEW_LICENSE` trong `115` cuốn): khóa tra cứu nội bộ, cấm xuất PDF/trích nguyên văn công khai; chỉ dịch & đăng web `19` sách `PUBLIC-DOMAIN` (`#204`) trên GPU `0đ`.
+  3. `26` câu *Tân Biên* (`benh_nang`): giữ nguyên khung nguyên văn + nguồn sách/trang + nhãn *“kinh nghiệm cổ nhân tham khảo, không thay chẩn đoán y khoa”*.
+  4. Khóa API máy viết: VPS `ai_keys.json` đã đủ 4 khóa (`minimax`/`gemini`/`openrouter`/`deepseek`), không phơi `9Router` LAN ra Internet.
+  5. `#41` Postgres/RLS hoãn tới `>= 5.000` user trả phí; `#61` tự dịch cuốn chiếu `19` sách `PUBLIC-DOMAIN`.
+  6. Bộ đếm bước `0-PII` `/api/admin/buoc/report` tự chạy (ngừng nhắc gửi link 10 người quen).
 
 ## ⏭️ Sắp tới — Hàng đợi QA Ca 299 (đợt kế tiếp sau live `v5`)
 1. **`P1-02`:** Kỳ Môn Đàm Liên đọc đúng giờ sinh `1988-06-05 23:30` thay vì giờ hiện tại `2026-12-29` và sửa chữ `"()"`.
