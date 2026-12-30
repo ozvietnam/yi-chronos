@@ -116,7 +116,7 @@ LUC_DAM: dict[str, dict] = {
         "tang_dich_chu_yeu": "Tỳ + Vị",
         "mua": "Cuối hạ (giao mùa)",
         "trieu_chung": [
-            "Đau khớp nặng nề, nhức mỏi cố định",
+            "Cảm giác mỏi khớp, nặng mình khi thời tiết ẩm kéo dài",
             "Tiêu hóa kém, tiêu chảy",
             "Người nặng nề, lười vận động",
             "Da nhờn, viêm da tiết bã",
@@ -255,15 +255,15 @@ def compute_ngu_van_luc_khi(can_nam: str, chi_nam: str, year: int,
     if dm_low in _sinh and khi_hanh:
         if dm_low == "mộc":
             if luc_khi_tc == "phong":
-                cross = "Khí Phong (gió) năm nay đồng với Mộc Day Master — KHÍ THÔNG, dễ chịu. Nhưng cẩn trọng: PHONG cũng dễ thổi vào cổ vai gáy."
+                cross = "Khí Phong (gió) năm nay đồng hành với Nhật chủ Mộc — thuận nhịp vận động, vẫn nên giữ ấm vùng cổ vai gáy khi đổi gió."
             elif luc_khi_tc in ("hỏa", "thử"):
-                cross = "Khí Hỏa năm nay TIẾT khí Mộc của Anh — cần giảm suy nghĩ căng (đau nửa đầu trái) + tránh tranh luận."
+                cross = "Khí Hỏa năm nay tiết khí Nhật chủ Mộc — nên ưu tiên ngủ đủ, giảm căng thẳng trí óc và điều tiết nhịp trao đổi."
             elif luc_khi_tc == "thấp":
-                cross = "Khí Thấp năm nay làm Mộc Anh khắc Thổ NẶNG HƠN — Tỳ Vị dễ kém, đau khớp nặng nề."
+                cross = "Khí Thấp năm nay dễ làm nhịp Mộc–Thổ chênh lệch — nên ưu tiên ăn uống thanh nhẹ, giữ ấm bụng và vận động đều khớp."
             elif luc_khi_tc == "táo":
-                cross = "Khí Táo (Kim) năm nay KHẮC Mộc — cẩn trọng cổ vai gáy + nửa đầu trái + đau khớp gối tăng."
+                cross = "Khí Táo (Kim) năm nay thiên khắc hành Mộc — nên chú ý nghỉ ngơi vùng cổ vai gáy, giữ ẩm và giãn cơ nhẹ nhàng."
             elif luc_khi_tc == "hàn":
-                cross = "Khí Hàn năm nay sinh Mộc (Thủy → Mộc) — TỐT cho Anh. Nhưng máu chảy chậm có thể tăng nếu giữ ấm không kỹ."
+                cross = "Khí Hàn (Thủy) năm nay tương sinh cho Nhật chủ Mộc — nâng đỡ thể lực nền, vẫn nên giữ ấm đều tay chân."
         elif khi_hanh == dm_low:
             cross = f"Khí {luc_khi_tc.title()} ({khi_hanh.title()}) đồng hành với Nhật chủ {dm_low.title()} — thuận dòng nhưng tránh quá vượng làm lệch cân bằng."
         elif _sinh[khi_hanh] == dm_low:
@@ -311,7 +311,7 @@ def render_ngu_van_luc_khi_markdown(result: NguVanLucKhiResult) -> str:
         f"\n{result.paradigm_y_nghia}\n",
     ]
     if result.cross_dm_element:
-        lines.append(f"### 🎯 Cross với Day Master\n{result.cross_dm_element}\n")
+        lines.append(f"### 🎯 Đối chiếu với hành bản mệnh\n{result.cross_dm_element}\n")
 
     lines.append("### ⚠️ Lục Dâm cảnh báo")
     for cb in result.luc_dam_canh_bao:
@@ -325,7 +325,8 @@ def render_ngu_van_luc_khi_markdown(result: NguVanLucKhiResult) -> str:
         lines.append(f"- Thực phẩm chống: {' · '.join(info['thuc_an_chong'])}")
 
     lines.append(
-        "\n🪷 _Iron Rule #4+6: Vận khí năm là CẤU TRÚC KHÍ TRỜI tổng quát. "
-        "KHÔNG predict ngày bệnh cụ thể. Giúp Anh chủ động phòng theo MÙA._"
+        "\n🪷 _Vận khí năm chỉ mô tả xu hướng thời tiết tổng quát, "
+        "KHÔNG thay thế chẩn đoán y khoa hay dự đoán ngày bệnh cụ thể. "
+        "Giúp người đọc chủ động giữ gìn sức khỏe theo mùa._"
     )
     return "\n".join(lines)
