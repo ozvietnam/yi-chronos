@@ -80,6 +80,30 @@ const lifePathPlain = computed(() => {
   return card?.plain_vi || "";
 });
 const karmicDebts = computed(() => result.value?.reading?.karmic_debts || []);
+function reduceKeepMaster(n) {
+  let x = Math.trunc(Number(n));
+  if (!Number.isFinite(x) || x <= 0) return null;
+  while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
+    x = String(x).split("").reduce((acc, ch) => acc + Number(ch), 0);
+  }
+  return x;
+}
+const personalYearMasterHint = computed(() => {
+  const py = result.value?.cycles?.personal_year;
+  if (!py || py.raw == null || py.value == null) return null;
+  const master = reduceKeepMaster(py.raw);
+  if ((master === 11 || master === 22 || master === 33) && master !== py.value) {
+    const rawPart = master !== py.raw ? `gốc ${py.raw}` : `tổng gốc ${py.raw}`;
+    return {
+      master,
+      single: py.value,
+      raw: py.raw,
+      shortLabel: `Giữ số chủ: ${master}/${py.value}`,
+      detailLabel: `Nếu giữ số chủ (không rút gọn 11/22/33): ${master}/${py.value} (${rawPart})`,
+    };
+  }
+  return null;
+});
 function karmicLabel(kd) {
   if (kd == null) return "";
   return `Bài học kèm ${kd}`;
@@ -330,6 +354,9 @@ const ARC = {
           <span class="ts-hero-cycle-label">Năm CN {{ result.cycles.personal_year.target_year }}</span>
           <span class="ts-hero-cycle-num">{{ result.cycles.personal_year.value }}</span>
           <span class="ts-hero-cycle-arc">{{ ARC[result.cycles.personal_year.value] }}</span>
+          <span v-if="personalYearMasterHint" class="ts-master-hint" data-test="py-master-hint-hero">
+            {{ personalYearMasterHint.shortLabel }}
+          </span>
         </div>
       </div>
 
@@ -341,6 +368,9 @@ const ARC = {
             <span class="ts-pill-k">Năm CN</span>
             <span class="ts-pill-v">{{ result.cycles.personal_year.value }}</span>
             <span class="ts-pill-s">{{ ARC[result.cycles.personal_year.value] }}</span>
+            <span v-if="personalYearMasterHint" class="ts-master-hint" data-test="py-master-hint-pill">
+              {{ personalYearMasterHint.shortLabel }}
+            </span>
           </div>
           <div v-if="result.cycles.personal_month" class="ts-pill">
             <span class="ts-pill-k">Tháng CN</span>
@@ -366,6 +396,9 @@ const ARC = {
         </div>
 
         <div v-if="result.deep_reading?.cycles?.personal_year" class="ts-note">
+          <p v-if="personalYearMasterHint" class="ts-meta" data-test="py-master-hint-note">
+            {{ personalYearMasterHint.detailLabel }}. Hệ thống giữ số đơn ở chu kỳ năm theo quy ước cổ điển.
+          </p>
           <p>{{ result.deep_reading.cycles.personal_year.read }}</p>
           <ul v-if="result.deep_reading.cycles.personal_year.improve?.length">
             <li v-for="(a, i) in result.deep_reading.cycles.personal_year.improve" :key="i">{{ a }}</li>
@@ -1251,6 +1284,18 @@ const ARC = {
   color: var(--read-text-dim);
   text-align: right;
   max-width: 9rem;
+}
+.ts-master-hint {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg, var(--read-surface));
+  color: var(--ts-teal);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* ── Cards / grids ──────────────────────────────────────── */
