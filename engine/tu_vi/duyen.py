@@ -126,9 +126,9 @@ def duyen_ca_nhan(ls: dict, tuoi_mu: int | None = None, gender: str = "M") -> di
     # Hóa Kỵ Phu Thê
     ky = next((t for t in (ls.get("tu_hoa") or []) if t.get("hoa") == "hoa_ky" and t.get("palace_fn") == "phu_the"), None)
     if ky:
-        from engine.tu_vi.hoa_ky import o_la_goc
+        from engine.tu_vi.hoa_ky import hanh_menh_tu_la, o_la_goc
         from engine.tu_vi.viet_names import vi_chi, vi_star
-        rieng = o_la_goc(vi_star(ky.get("star", "")), vi_chi(ky.get("palace_chi") or ""))
+        rieng = o_la_goc(vi_star(ky.get("star", "")), vi_chi(ky.get("palace_chi") or ""), hanh_menh=hanh_menh_tu_la(ls))
         tin_hieu.append(("vuong", "Có Hóa Kỵ ở Phu Thê. " + (rieng["loi"] if rieng else "")
                          + ("" if rieng and rieng["nhe"] else " Chuyện tình dễ vướng mắc, trăn trở; "
                             "cần học buông cái 'phải hoàn hảo' và giao tiếp thẳng.")))
