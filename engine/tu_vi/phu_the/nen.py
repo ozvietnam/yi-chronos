@@ -300,15 +300,15 @@ def chiem_phu_the(
         for star in hoa_ki:
             if star in {"Vũ Khúc", "Thái Dương", "Liêm Trinh"}:
                 canh_bao.append(
-                    f"⚠ {star} Hóa Kỵ tại Phu Thê — paradigm Trung Châu CỰC KỲ BẤT LỢI. "
-                    f"Cần xem kèm đại vận hiện tại + Thái Dương/Thái Âm miếu hãm."
+                    f"⚠ {star} Hóa Kỵ tại Phu Thê — sách Trung Châu lưu ý nhiều trở lực. "
+                    f"Cần xem kèm đại vận hiện tại và Thái Dương/Thái Âm miếu hãm."
                 )
             else:
                 canh_bao.append(f"⚠ {star} Hóa Kỵ tại Phu Thê — cần chú ý.")
     if luc_sat:
         canh_bao.append(
             f"⚠ Lục sát có {len(luc_sat)} sao ({', '.join(luc_sat)}) tại Phu Thê — "
-            f"paradigm: hình khắc / áp lực hôn nhân."
+            f"sách cổ lưu ý dễ có va chạm, áp lực trong hôn nhân."
         )
 
     quy_tac_doan = seed.get("quy_tac_doan_chung", [])
