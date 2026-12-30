@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 from skyfield.framelib import ecliptic_frame
 
 from engine.sky import (
@@ -63,13 +64,30 @@ def _signed_diff(a: float, b: float) -> float:
     return (a - b + 540.0) % 360.0 - 180.0
 
 
-def _bulk_lon_lat(eph, ts, body_key: str, datetimes: list[datetime]):
-    times = ts.from_datetimes(datetimes)
-    earth = eph["earth"]
-    body = eph[body_key]
-    apparent = earth.at(times).observe(body).apparent()
-    lat, lon, _ = apparent.frame_latlon(ecliptic_frame)
-    return [v % 360.0 for v in lon.degrees.tolist()], list(lat.degrees.tolist())
+def _bulk_sun_moon_lon_lat(
+    eph,
+    ts,
+    birth_dt: datetime,
+    sample_count: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Compute daily apparent ecliptic longitudes/latitudes for Sun and Moon in one vectorized pass."""
+    day_offsets = np.arange(sample_count, dtype=float)
+    times = ts.utc(
+        birth_dt.year,
+        birth_dt.month,
+        birth_dt.day + day_offsets,
+        birth_dt.hour,
+        birth_dt.minute,
+        birth_dt.second + birth_dt.microsecond / 1_000_000.0,
+    )
+    earth_at = eph["earth"].at(times)
+    _, sun_lon, _ = earth_at.observe(eph[BODY_EPHEMERIS_KEYS["sun"]]).apparent().frame_latlon(ecliptic_frame)
+    moon_lat, moon_lon, _ = earth_at.observe(eph[BODY_EPHEMERIS_KEYS["moon"]]).apparent().frame_latlon(ecliptic_frame)
+    return (
+        np.mod(sun_lon.degrees, 360.0),
+        np.mod(moon_lon.degrees, 360.0),
+        moon_lat.degrees,
+    )
 
 
 def _classify_solar_subtype(abs_lat: float) -> str:
@@ -116,6 +134,9 @@ def compute_eclipses(
     else:
         birth_dt = birth_dt.astimezone(timezone.utc)
 
+    if span_years < 0:
+        return []
+
     eph, ts = _load_ephemeris()
 
     natal_t = ts.from_datetime(birth_dt)
@@ -127,31 +148,28 @@ def compute_eclipses(
         natal_lons["ascendant"] = asc.ecliptic_longitude
         natal_lons["midheaven"] = mc.ecliptic_longitude
 
-    end_dt = birth_dt + timedelta(days=365.25 * span_years)
-    sample_dts: list[datetime] = []
-    cur = birth_dt
-    step = timedelta(days=1)
-    while cur <= end_dt:
-        sample_dts.append(cur)
-        cur = cur + step
+    sample_count = int(timedelta(days=365.25 * span_years) // timedelta(days=1)) + 1
+    if sample_count < 2:
+        return []
 
-    sun_lons, _ = _bulk_lon_lat(eph, ts, BODY_EPHEMERIS_KEYS["sun"], sample_dts)
-    moon_lons, moon_lats = _bulk_lon_lat(eph, ts, BODY_EPHEMERIS_KEYS["moon"], sample_dts)
-    phases = [(m - s) % 360.0 for m, s in zip(moon_lons, sun_lons)]
+    sun_lons, moon_lons, moon_lats = _bulk_sun_moon_lon_lat(eph, ts, birth_dt, sample_count)
+    phases = np.mod(moon_lons - sun_lons, 360.0)
+    prev_phases = phases[:-1]
+    cur_phases = phases[1:]
+    # New Moon detection: phase wraps from > 270 down through 360 to < 90.
+    new_moon_mask = (prev_phases > 270.0) & (cur_phases < 90.0)
+    # Full Moon detection: phase crosses 180 going up.
+    full_moon_mask = (prev_phases < 180.0) & (cur_phases >= 180.0)
+    candidate_indices = np.flatnonzero(new_moon_mask | full_moon_mask)
 
     eclipses: list[Eclipse] = []
 
-    for i in range(1, len(phases)):
-        prev_p = phases[i - 1]
-        cur_p = phases[i]
-
-        # New Moon detection: phase wraps from > 270 down through 360 to < 90.
-        new_moon = prev_p > 270.0 and cur_p < 90.0
-        # Full Moon detection: phase crosses 180 going up.
-        full_moon = prev_p < 180.0 <= cur_p
-
-        if not new_moon and not full_moon:
-            continue
+    for idx in candidate_indices:
+        k = int(idx)
+        i = k + 1
+        prev_p = float(phases[k])
+        cur_p = float(phases[i])
+        new_moon = bool(new_moon_mask[k])
 
         # Linear interpolate the exact crossing within the 1-day window.
         if new_moon:
@@ -162,21 +180,21 @@ def compute_eclipses(
             target = 180.0
             frac = (target - prev_p) / (cur_p - prev_p) if cur_p != prev_p else 0.0
         frac = max(0.0, min(1.0, frac))
-        delta = sample_dts[i] - sample_dts[i - 1]
-        exact = sample_dts[i - 1] + delta * frac
+        exact = birth_dt + timedelta(days=k + frac)
 
         # Interpolate moon longitude/latitude at that fraction (handle wrap for lon).
-        prev_moon_lon = moon_lons[i - 1]
-        cur_moon_lon = moon_lons[i]
+        prev_moon_lon = float(moon_lons[k])
+        cur_moon_lon = float(moon_lons[i])
         if cur_moon_lon < prev_moon_lon - 180.0:
             cur_moon_lon += 360.0
         moon_lon_at = (prev_moon_lon + (cur_moon_lon - prev_moon_lon) * frac) % 360.0
-        moon_lat_at = moon_lats[i - 1] + (moon_lats[i] - moon_lats[i - 1]) * frac
+        prev_moon_lat = float(moon_lats[k])
+        moon_lat_at = prev_moon_lat + (float(moon_lats[i]) - prev_moon_lat) * frac
 
         abs_lat = abs(moon_lat_at)
         if new_moon and abs_lat > SOLAR_ECLIPSE_LAT_THRESHOLD:
             continue
-        if full_moon and abs_lat > LUNAR_ECLIPSE_LAT_THRESHOLD:
+        if not new_moon and abs_lat > LUNAR_ECLIPSE_LAT_THRESHOLD:
             continue
 
         eclipse_lon = moon_lon_at  # at conjunction/opposition, moon's longitude is the eclipse longitude
