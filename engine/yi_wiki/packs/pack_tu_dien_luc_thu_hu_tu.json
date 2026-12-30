@@ -1,0 +1,3261 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pack_tu_dien_luc_thu_hu_tu",
+  "work_package_id": "OZV-810-MUI-1",
+  "source_kit_ref": "ozvietnam/oz-deep-research PR #156 @ c3dd7eb",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "monographs": [],
+  "rule_cards": [],
+  "pd_sources": [
+    {
+      "id": "thuyet-van-giai-tu",
+      "titleVi": "Thuyết Văn Giải Tự (Đông Hán · Hứa Thận, 15 quyển /01../15)",
+      "titleZh": "說文解字",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "indexUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97",
+      "httpStatus": 200,
+      "rawCharsSample": 79858,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Template:PD-old (trang con hợp lệ: /01../15)",
+      "role": "Gốc chiết tự Lục Thư và nghĩa sơ khai của 9.353 chữ Hán cổ"
+    },
+    {
+      "id": "kinh-truyen-thich-tu",
+      "titleVi": "Kinh Truyện Thích Từ (Thanh · Vương Dẫn Chi, 1798, 10 quyển nguyên khối)",
+      "titleZh": "經傳釋詞",
+      "url": "https://zh.wikisource.org/wiki/%E7%B6%93%E5%82%B3%E9%87%8B%E8%A9%9E",
+      "httpStatus": 200,
+      "rawCharsSample": 130496,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Tác giả mất 1834 (>190 năm, nguyên khối 130.496 ký tự)",
+      "role": "Giải nghĩa 160 hư từ cổ văn (凡/苟/雖/惟/蓋/則...) chống đọc đảo chiều mệnh đề"
+    },
+    {
+      "id": "khang-hi-tu-dien",
+      "titleVi": "Khang Hi Tự Điển (Thanh · 1716, tra theo bộ thủ & nét)",
+      "titleZh": "康熙字典",
+      "url": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "httpStatus": 200,
+      "rawCharsSample": 3909,
+      "licenseSpdx": "PUBLIC-DOMAIN",
+      "evidenceTag": "Template:PD-old (trang con theo bộ: 康熙字典/<bộ>/<nét>)",
+      "role": "Đối chiếu dị thể, âm đọc cổ và nghĩa mở rộng qua các triều đại"
+    }
+  ],
+  "particles_ast": [
+    {
+      "token": "凡",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "phàm",
+      "glossVi": "phàm hễ / mọi trường hợp"
+    },
+    {
+      "token": "皆",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "giai",
+      "glossVi": "đều / toàn bộ"
+    },
+    {
+      "token": "悉",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "tất",
+      "glossVi": "tất thảy / hết thảy"
+    },
+    {
+      "token": "俱",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "câu",
+      "glossVi": "cùng / đều cả"
+    },
+    {
+      "token": "咸",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "hàm",
+      "glossVi": "đều / khắp cả"
+    },
+    {
+      "token": "盡",
+      "operator": "UNIVERSAL_SCOPE",
+      "hanViet": "tận",
+      "glossVi": "hết / trọn vẹn"
+    },
+    {
+      "token": "苟",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "cẩu",
+      "glossVi": "nếu quả thực / giả như"
+    },
+    {
+      "token": "若",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "nhược",
+      "glossVi": "nếu như / ví bằng"
+    },
+    {
+      "token": "如",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "như",
+      "glossVi": "giả sử / khi"
+    },
+    {
+      "token": "設",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "thiết",
+      "glossVi": "giả thiết rằng"
+    },
+    {
+      "token": "倘",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "thảng",
+      "glossVi": "nhược bằng / giả dụ"
+    },
+    {
+      "token": "使",
+      "operator": "WHEN_CONDITION",
+      "hanViet": "sử",
+      "glossVi": "giả khiến / nếu để"
+    },
+    {
+      "token": "惟",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "duy",
+      "glossVi": "chỉ riêng / trừ khi"
+    },
+    {
+      "token": "唯",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "duy",
+      "glossVi": "chỉ duy nhất / ngoại lệ"
+    },
+    {
+      "token": "獨",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "độc",
+      "glossVi": "riêng chỉ / duy một"
+    },
+    {
+      "token": "但",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đãn",
+      "glossVi": "chỉ / miễn là"
+    },
+    {
+      "token": "特",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đặc",
+      "glossVi": "chỉ riêng / đặc biệt"
+    },
+    {
+      "token": "第",
+      "operator": "UNLESS_REVERSAL",
+      "hanViet": "đệ",
+      "glossVi": "chỉ cần / duy chỉ"
+    },
+    {
+      "token": "雖",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tuy",
+      "glossVi": "tuy rằng / dẫu cho"
+    },
+    {
+      "token": "縱",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "túng",
+      "glossVi": "dẫu rằng / dù cho"
+    },
+    {
+      "token": "即",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tức",
+      "glossVi": "dù / ngay cả khi"
+    },
+    {
+      "token": "借使",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "tá sử",
+      "glossVi": "ví dẫu có"
+    },
+    {
+      "token": "假令",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "giả lệnh",
+      "glossVi": "giả dù / dẫu khiến"
+    },
+    {
+      "token": "饒",
+      "operator": "CONCESSIVE_PIVOT",
+      "hanViet": "nhiêu",
+      "glossVi": "dẫu có / tha hồ dù"
+    },
+    {
+      "token": "無論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "vô luận",
+      "glossVi": "bất kể / không xét đến"
+    },
+    {
+      "token": "不論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "bất luận",
+      "glossVi": "không luận / bất kể"
+    },
+    {
+      "token": "不問",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "bất vấn",
+      "glossVi": "không hỏi / bất kể"
+    },
+    {
+      "token": "莫論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "mạc luận",
+      "glossVi": "chớ luận / bất kể"
+    },
+    {
+      "token": "勿論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "vật luận",
+      "glossVi": "không xét / bỏ qua điều kiện"
+    },
+    {
+      "token": "靡論",
+      "operator": "INVARIANT_OVERRIDE",
+      "hanViet": "mỹ luận",
+      "glossVi": "không kể đến"
+    },
+    {
+      "token": "蓋",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "cái",
+      "glossVi": "bởi vì / sở dĩ là"
+    },
+    {
+      "token": "夫",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "phù",
+      "glossVi": "xét rằng / mở đầu lập luận"
+    },
+    {
+      "token": "故",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "cố",
+      "glossVi": "cho nên / do đó"
+    },
+    {
+      "token": "是以",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "thị dĩ",
+      "glossVi": "bởi thế nên"
+    },
+    {
+      "token": "乃",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "nãi",
+      "glossVi": "bèn / mới là"
+    },
+    {
+      "token": "則",
+      "operator": "CAUSAL_INFERENCE",
+      "hanViet": "tắc",
+      "glossVi": "thì / ắt dẫn tới"
+    }
+  ],
+  "characters": [
+    {
+      "char": "氣",
+      "simplifiedChar": "气",
+      "hanViet": "khí",
+      "lucThu": "TUONG_HINH",
+      "radical": "氣",
+      "etymologySource": "Thuyết Văn Giải Tự (氣部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hơi mây bốc lên; trong dịch học chỉ trạng thái lưu thông năng lực và mật độ sinh lực.",
+      "eraOrSchoolShifts": [
+        "Đông Y: chính khí/tà khí",
+        "Phong Thủy: sinh khí/sát khí",
+        "Bát Tự: hàn/ấm/vượng/suy"
+      ],
+      "modernFalseFriendVi": "Hiện đại hay dịch máy thành 'không khí' hoặc 'tính khí', làm mất nghĩa động lực trường.",
+      "schools": [
+        "dong_y_van_khi",
+        "phong_thuy",
+        "bat_tu",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "神",
+      "simplifiedChar": "神",
+      "hanViet": "thần",
+      "lucThu": "HINH_THANH",
+      "radical": "示",
+      "etymologySource": "Thuyết Văn Giải Tự (示部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cơ chế vận hành tinh vi khó thấy; biểu hiện sáng tỏ và nhất quán của tâm ý.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: ánh mắt & thần thái",
+        "Tử Vi/Bát Tự: dụng thần/kỵ thần",
+        "Đại Lục Nhâm: thập nhị thiên tướng"
+      ],
+      "modernFalseFriendVi": "Không đồng nhất với 'thần linh siêu nhiên' khi sách dùng theo nghĩa 'tinh thần điều phối'.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "tu_vi",
+        "bat_tu",
+        "dai_luc_nham"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "體",
+      "simplifiedChar": "体",
+      "hanViet": "thể",
+      "lucThu": "HINH_THANH",
+      "radical": "骨",
+      "etymologySource": "Thuyết Văn Giải Tự (骨部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cấu trúc khung gốc bất biến (bản thể) làm điểm tựa trước khi xét biến động bên ngoài.",
+      "eraOrSchoolShifts": [
+        "Mai Hoa: quái Thể (chủ)",
+        "Đông Y: hình thể/tạng phủ",
+        "Lục Hào: bản quái"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu đơn thuần là 'cơ thể'; cổ văn chỉ 'chủ thể chịu tác động'.",
+      "schools": [
+        "mai_hoa",
+        "dong_y_van_khi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "用",
+      "simplifiedChar": "用",
+      "hanViet": "dụng",
+      "lucThu": "TUONG_HINH",
+      "radical": "用",
+      "etymologySource": "Thuyết Văn Giải Tự (用部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Phần phát động, công năng và biến số tương tác với Thể trong từng thời điểm.",
+      "eraOrSchoolShifts": [
+        "Mai Hoa: quái Dụng (khách/biến)",
+        "Bát Tự: Dụng thần điều phối",
+        "Lục Hào: Dụng thần sự việc"
+      ],
+      "modernFalseFriendVi": "Không phải 'sử dụng đồ vật'; cổ văn đặt Thể–Dụng làm cặp đối ngẫu chức năng.",
+      "schools": [
+        "mai_hoa",
+        "bat_tu",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "命",
+      "simplifiedChar": "命",
+      "hanViet": "mệnh",
+      "lucThu": "HOI_Y",
+      "radical": "口",
+      "etymologySource": "Thuyết Văn Giải Tự (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lệnh/điều kiện khởi tạo ban đầu (t_0) đặt ra biên độ và ràng buộc nền.",
+      "eraOrSchoolShifts": [
+        "Bát Tự/Tử Vi: cấu trúc gốc lúc sinh",
+        "Tiên Tần: thiên mệnh/sứ mệnh đạo đức"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'định mệnh bất biến không thể điều chỉnh'.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "運",
+      "simplifiedChar": "运",
+      "hanViet": "vận",
+      "lucThu": "HINH_THANH",
+      "radical": "辵",
+      "etymologySource": "Thuyết Văn Giải Tự (辵部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sự xoay chuyển theo chu kỳ thời gian đi qua từng vùng điều kiện khác nhau.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: đại vận 10 năm",
+        "Đông Y: ngũ vận lưu chuyển",
+        "Hoàng Cực: vận 360 năm"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu gọn là 'vận may'; cổ văn chỉ 'chu kỳ vận hành có quy luật'.",
+      "schools": [
+        "bat_tu",
+        "dong_y_van_khi",
+        "hoang_cuc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "象",
+      "simplifiedChar": "象",
+      "hanViet": "tượng",
+      "lucThu": "TUONG_HINH",
+      "radical": "象",
+      "etymologySource": "Thuyết Văn Giải Tự (象部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình thái biểu trưng cho một cấu trúc quan hệ có thể ánh xạ sang nhiều hiện tượng đồng dạng.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quái tượng/hào tượng",
+        "Mai Hoa: ngoại ứng tượng",
+        "Nhân Tướng: hình tượng"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'con voi' hay 'hình vẽ bề mặt' mà là 'mô hình đồng cấu'.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "數",
+      "simplifiedChar": "数",
+      "hanViet": "số",
+      "lucThu": "HINH_THANH",
+      "radical": "攴",
+      "etymologySource": "Thuyết Văn Giải Tự (攴部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Phép đếm, tỷ lệ và quy luật lượng hóa chu kỳ của sự vật.",
+      "eraOrSchoolShifts": [
+        "Hoàng Cực: nguyên-hội-vận-thế số",
+        "Thiết Bản: điều văn mật số",
+        "Thần Số: số lý tên gọi"
+      ],
+      "modernFalseFriendVi": "Hiện đại hiểu 'số phận' mê tín; cổ văn nhấn mạnh 'tỷ lệ/trình tự định lượng'.",
+      "schools": [
+        "hoang_cuc",
+        "thiet_ban",
+        "than_so"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "理",
+      "simplifiedChar": "理",
+      "hanViet": "lý",
+      "lucThu": "HINH_THANH",
+      "radical": "玉",
+      "etymologySource": "Thuyết Văn Giải Tự (玉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Vân thớ tự nhiên trong ngọc; chỉ trật tự, cấu trúc logic nội tại ẩn sau hiện tượng.",
+      "eraOrSchoolShifts": [
+        "Tống Nho: thiên lý/nguyên lý",
+        "Phong Thủy: lý khí",
+        "Tử Vi: mệnh lý"
+      ],
+      "modernFalseFriendVi": "Không phải 'lý thuyết suông' mà là 'quy luật vận hành có cấu trúc'.",
+      "schools": [
+        "phong_thuy",
+        "tu_vi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "勢",
+      "simplifiedChar": "势",
+      "hanViet": "thế",
+      "lucThu": "HINH_THANH",
+      "radical": "力",
+      "etymologySource": "Khang Hi Tự Điển (力部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Lực đẩy và độ nghiêng hoàn cảnh ở thời điểm hiện tại khiến sự việc dễ nghiêng về một hướng.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: tòng thế/khí thế",
+        "Phong Thủy: hình thế long mạch",
+        "Kỳ Môn: cục thế"
+      ],
+      "modernFalseFriendVi": "Khác với 'thế lực tiền bạc'; chỉ 'cục diện tương quan lực lượng'.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "德",
+      "simplifiedChar": "德",
+      "hanViet": "đức",
+      "lucThu": "HOI_Y",
+      "radical": "彳",
+      "etymologySource": "Thuyết Văn Giải Tự (彳部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đi thẳng với tâm ngay; trong lịch pháp là vị trí sinh trợ điều hòa trung tính.",
+      "eraOrSchoolShifts": [
+        "Trạch Nhật/Hiệp Kỷ: Tuế Đức/Nguyệt Đức",
+        "Nhân Tướng: Tâm đức chuyển tướng"
+      ],
+      "modernFalseFriendVi": "Trong lịch pháp (Hiệp Kỷ), 'Đức' là tọa độ khí hòa hợp chứ không phải nhãn đạo đức cá nhân.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "煞",
+      "simplifiedChar": "煞",
+      "hanViet": "sát",
+      "lucThu": "HINH_THANH",
+      "radical": "灬",
+      "etymologySource": "Khang Hi Tự Điển (灬部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Dòng lực gắt, xung ngược hoặc biến số bất lợi tập trung cần đề phòng và hóa giải.",
+      "eraOrSchoolShifts": [
+        "Hiệp Kỷ/Phong Thủy: thần sát/hình sát",
+        "Bát Tự: thất sát/thần sát",
+        "Tử Vi: lục sát tinh"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'chết chóc/tai họa chắc chắn' mà là 'tín hiệu lực gắt có xác suất'.",
+      "schools": [
+        "phong_thuy",
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "空",
+      "simplifiedChar": "空",
+      "hanViet": "không",
+      "lucThu": "HINH_THANH",
+      "radical": "穴",
+      "etymologySource": "Thuyết Văn Giải Tự (穴部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khoang trống chưa có vật lấp; chỉ vị trí bị rỗng, chưa thực hiện hoặc tạm hoãn hiệu lực.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Tuần Không (xuất không/điền thực)",
+        "Tử Vi: Địa Không/Tuần Triệt"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'hư vô vô nghĩa'; trong Lục Hào, xuất không vẫn ứng nghiệm.",
+      "schools": [
+        "luc_hao",
+        "tu_vi",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "亡",
+      "simplifiedChar": "亡",
+      "hanViet": "vong",
+      "lucThu": "CHI_SU",
+      "radical": "亡",
+      "etymologySource": "Thuyết Văn Giải Tự (亡部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tránh đi, khuyết mặt hoặc ra khỏi phạm vi đang xét.",
+      "eraOrSchoolShifts": [
+        "Lục Hào/Kỳ Môn: Không Vong (chưa tới phiên)",
+        "Cổ văn: thất thoát/lánh mặt"
+      ],
+      "modernFalseFriendVi": "Hiện đại hay hiểu thẳng là 'tử vong'; trong cổ lịch chỉ 'vắng mặt khỏi chu kỳ 10 ngày'.",
+      "schools": [
+        "luc_hao",
+        "ky_mon",
+        "dai_luc_nham"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "墓",
+      "simplifiedChar": "墓",
+      "hanViet": "mộ",
+      "lucThu": "HINH_THANH",
+      "radical": "土",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Chỗ thu tàng, khép lại để cất giữ chờ xung mở.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Tứ Mộ Khố (Thìn/Tuất/Sửu/Mùi)",
+        "Lục Hào: nhập mộ (tạm ẩn lực)"
+      ],
+      "modernFalseFriendVi": "Cấm dịch thô thành 'mồ mả/chết chóc'; trong Bát Tự 'Mộ Khố' là kho cất trữ.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "絕",
+      "simplifiedChar": "绝",
+      "hanViet": "tuyệt",
+      "lucThu": "HOI_Y",
+      "radical": "糸",
+      "etymologySource": "Thuyết Văn Giải Tự (糸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sợi tơ bị đứt đoạn, pha năng lượng xuống đáy trước khi chuyển sang mầm Thai mới.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Tuyệt địa (chuyển pha)",
+        "Lục Hào: hóa tuyệt"
+      ],
+      "modernFalseFriendVi": "Không phải 'tuyệt vọng/hủy diệt hoàn toàn'; là điểm cực tiểu của chu kỳ 12 pha.",
+      "schools": [
+        "bat_tu",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "生",
+      "simplifiedChar": "生",
+      "hanViet": "sinh",
+      "lucThu": "CHI_SU",
+      "radical": "生",
+      "etymologySource": "Thuyết Văn Giải Tự (生部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cây cỏ nhú lên khỏi mặt đất; chỉ tác động tiếp năng lượng và tạo điều kiện nảy nở.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: tương sinh (SINH_TA/TA_SINH)",
+        "Đông Y: sinh phát"
+      ],
+      "modernFalseFriendVi": "Không luôn luôn 'tốt tuyệt đối' (sinh thái quá cũng gây úng/ứ).",
+      "schools": [
+        "bat_tu",
+        "dong_y_van_khi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "克",
+      "simplifiedChar": "克",
+      "hanViet": "khắc",
+      "lucThu": "TUONG_HINH",
+      "radical": "克",
+      "etymologySource": "Thuyết Văn Giải Tự (克部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sức gánh vác và kiềm chế định hình; giữ cho hệ không bung tràn vượt biên.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: tương khắc (chế ước)",
+        "Lục Hào: hóa khắc/hồi đầu khắc"
+      ],
+      "modernFalseFriendVi": "Tránh hiểu hẹp là 'xung khắc thù địch'; ở mức vừa phải, khắc là kỷ luật tạo thành tựu.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "mai_hoa"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "制",
+      "simplifiedChar": "制",
+      "hanViet": "chế",
+      "lucThu": "HINH_THANH",
+      "radical": "刀",
+      "etymologySource": "Thuyết Văn Giải Tự (刀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cắt gọt thành khuôn mẫu; dùng lực ngược có chọn lọc để thuần hóa biến số quá mức.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thực Thần chế Sát",
+        "Nhân Tướng: Thần chế Hình"
+      ],
+      "modernFalseFriendVi": "Không phải 'chế tạo công nghiệp' hay 'áp chế độc đoán' mà là 'cơ chế điều tiết'.",
+      "schools": [
+        "bat_tu",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "化",
+      "simplifiedChar": "化",
+      "hanViet": "hóa",
+      "lucThu": "HOI_Y",
+      "radical": "匕",
+      "etymologySource": "Thuyết Văn Giải Tự (匕部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đổi dạng và chuyển tính chất bên trong sang một pha hay vai trò mới.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Tứ Hóa (Lộc/Quyền/Khoa/Kỵ)",
+        "Bát Tự: hợp hóa",
+        "Lục Hào: động biến hóa"
+      ],
+      "modernFalseFriendVi": "Khác với 'hóa học'; trong cổ thư là 'chuyển hóa trạng thái chức năng'.",
+      "schools": [
+        "tu_vi",
+        "bat_tu",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "陰",
+      "simplifiedChar": "阴",
+      "hanViet": "âm",
+      "lucThu": "HINH_THANH",
+      "radical": "阜",
+      "etymologySource": "Thuyết Văn Giải Tự (阜部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bờ bắc núi, chỗ khuất bóng nắng; chỉ cực thu liễm, tĩnh, ẩm, hướng vào trong.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: âm hào",
+        "Đông Y: âm dịch/tạng",
+        "Phong Thủy: hướng âm"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'xấu xa' hay 'ma quỷ'; âm và dương là cặp đối ngẫu cân bằng.",
+      "schools": [
+        "chu_dich",
+        "bat_tu",
+        "dong_y_van_khi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "陽",
+      "simplifiedChar": "阳",
+      "hanViet": "dương",
+      "lucThu": "HINH_THANH",
+      "radical": "阜",
+      "etymologySource": "Thuyết Văn Giải Tự (阜部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bờ nam núi đón ánh mặt trời; chỉ cực phát tán, động, ấm, hướng ra ngoài.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: dương hào",
+        "Đông Y: dương khí/phủ",
+        "Tử Vi: cung dương"
+      ],
+      "modernFalseFriendVi": "Không phải 'tốt tuyệt đối'; dương quá thịnh không có âm chế cũng sinh mất cân bằng.",
+      "schools": [
+        "chu_dich",
+        "bat_tu",
+        "dong_y_van_khi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "金",
+      "simplifiedChar": "金",
+      "hanViet": "kim",
+      "lucThu": "HINH_THANH",
+      "radical": "金",
+      "etymologySource": "Thuyết Văn Giải Tự (金部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Kim khí ẩn trong lòng đất; chỉ tính thu liễm, sắc gọn, quy củ và quyết đoán.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: mùa Thu",
+        "Bát Tự: hành Kim",
+        "Phong Thủy: phương Tây"
+      ],
+      "modernFalseFriendVi": "Không dịch bó hẹp thành 'tiền vàng'; trong ngũ hành Kim là pha co gọn, định hình.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "木",
+      "simplifiedChar": "木",
+      "hanViet": "mộc",
+      "lucThu": "TUONG_HINH",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình cây có cành rễ; chỉ tính vươn phát, giãn nở, sinh trưởng hướng lên.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: mùa Xuân",
+        "Đông Y: tạng Can",
+        "Nhân Tướng: mộc hình"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'gỗ chết'; cổ văn chỉ động lực sinh phát và mềm dẻo.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "dong_y_van_khi",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "水",
+      "simplifiedChar": "水",
+      "hanViet": "thủy",
+      "lucThu": "TUONG_HINH",
+      "radical": "水",
+      "etymologySource": "Thuyết Văn Giải Tự (水部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dòng nước chảy uốn lượn; chỉ tính thấm nhuần, đi xuống, linh hoạt và tàng chứa.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: mùa Đông",
+        "Đông Y: tạng Thận",
+        "Phong Thủy: thủy pháp"
+      ],
+      "modernFalseFriendVi": "Khác với nước uống vật lý đơn thuần; là pha tích trữ và luân lưu.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "火",
+      "simplifiedChar": "火",
+      "hanViet": "hỏa",
+      "lucThu": "TUONG_HINH",
+      "radical": "火",
+      "etymologySource": "Thuyết Văn Giải Tự (火部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình ngọn lửa bốc sáng; chỉ tính tỏa nhiệt, chiếu rọi, biến chuyển nhanh.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: mùa Hạ",
+        "Đông Y: tạng Tâm",
+        "Nhân Tướng: hỏa sắc"
+      ],
+      "modernFalseFriendVi": "Không đồng nhất với 'hỏa hoạn'; hỏa vừa độ là ánh sáng và nhiệt lực điều hòa.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "dong_y_van_khi",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "土",
+      "simplifiedChar": "土",
+      "hanViet": "thổ",
+      "lucThu": "CHI_SU",
+      "radical": "土",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đất nhô trên mặt phẳng sinh vạn vật; chỉ tính trung hòa, nâng đỡ và chuyển hóa.",
+      "eraOrSchoolShifts": [
+        "Ngũ hành: tứ quý giao mùa",
+        "Đông Y: Tỳ Vị",
+        "Phong Thủy: trung cung"
+      ],
+      "modernFalseFriendVi": "Không hiểu đơn giản là 'đất bẩn'; Thổ là trục dung hòa bốn hành còn lại.",
+      "schools": [
+        "bat_tu",
+        "phong_thuy",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "甲",
+      "simplifiedChar": "甲",
+      "hanViet": "giáp",
+      "lucThu": "TUONG_HINH",
+      "radical": "田",
+      "etymologySource": "Thuyết Văn Giải Tự (田部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hạt giống nứt vỏ cứng nhú mầm đầu tiên; tượng dương Mộc khởi đầu chu kỳ.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Giáp",
+        "Kỳ Môn: Lục Giáp ẩn độn"
+      ],
+      "modernFalseFriendVi": "Không nhầm với 'áo giáp chiến trận' hay 'đứng nhất' đơn thuần.",
+      "schools": [
+        "bat_tu",
+        "ky_mon",
+        "dai_luc_nham"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "乙",
+      "simplifiedChar": "乙",
+      "hanViet": "ất",
+      "lucThu": "TUONG_HINH",
+      "radical": "乙",
+      "etymologySource": "Thuyết Văn Giải Tự (乙部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Chồi non còn cong mềm tìm hướng ánh sáng; tượng âm Mộc uyển chuyển thích nghi.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Ất",
+        "Kỳ Môn: Nhật Kỳ Ất"
+      ],
+      "modernFalseFriendVi": "Không chỉ là ký hiệu 'B' xếp hạng; trong cổ lịch chỉ pha Mộc nhu bền.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "丙",
+      "simplifiedChar": "丙",
+      "hanViet": "bính",
+      "lucThu": "HOI_Y",
+      "radical": "一",
+      "etymologySource": "Thuyết Văn Giải Tự (一部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí nóng bừng sáng rộng khắp ban ngày; tượng dương Hỏa rực rỡ minh bạch.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Bính",
+        "Kỳ Môn: Nguyệt Kỳ Bính"
+      ],
+      "modernFalseFriendVi": "Không phải ký hiệu 'C' vô nghĩa; Bính là mặt trời tỏa chiếu công khai.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "丁",
+      "simplifiedChar": "丁",
+      "hanViet": "đinh",
+      "lucThu": "TUONG_HINH",
+      "radical": "一",
+      "etymologySource": "Thuyết Văn Giải Tự (一部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Ngọn đèn/đinh đồng vững vàng tập trung; tượng âm Hỏa tinh tế, bền bỉ.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Đinh",
+        "Kỳ Môn: Tinh Kỳ Đinh"
+      ],
+      "modernFalseFriendVi": "Tránh hiểu duy nhất là 'con trai/đinh tráng' khi xét Can Đinh.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "戊",
+      "simplifiedChar": "戊",
+      "hanViet": "mậu",
+      "lucThu": "TUONG_HINH",
+      "radical": "戈",
+      "etymologySource": "Thuyết Văn Giải Tự (戈部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí trung tâm dày vững như gò núi; tượng dương Thổ che chở, gánh vác.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Mậu",
+        "Kỳ Môn: Lục Nghi Mậu"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'vũ khí'; trong can chi Mậu chỉ nền đất cao kiên cố.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "己",
+      "simplifiedChar": "己",
+      "hanViet": "kỷ",
+      "lucThu": "TUONG_HINH",
+      "radical": "己",
+      "etymologySource": "Thuyết Văn Giải Tự (己部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sợi dây uốn nắn ghi nhớ trật tự; tượng âm Thổ đồng ruộng nuôi dưỡng mềm mỏng.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Kỷ",
+        "Kỳ Môn: Lục Nghi Kỷ"
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với 'bản thân' (tự kỷ) khi sách bàn về thiên can Kỷ.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "庚",
+      "simplifiedChar": "庚",
+      "hanViet": "canh",
+      "lucThu": "HOI_Y",
+      "radical": "广",
+      "etymologySource": "Thuyết Văn Giải Tự (广部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí thu đổi chiều gặt hái và tinh luyện; tượng dương Kim sắc bén cải cách.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Canh",
+        "Kỳ Môn: Lục Nghi Canh"
+      ],
+      "modernFalseFriendVi": "Không nhầm với 'tuổi tác' (canh niên) hay 'canh giờ'.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "辛",
+      "simplifiedChar": "辛",
+      "hanViet": "tân",
+      "lucThu": "CHI_SU",
+      "radical": "辛",
+      "etymologySource": "Thuyết Văn Giải Tự (辛部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dụng cụ khắc nhỏ tinh xảo, vị cay se; tượng âm Kim châu ngọc đã mài giũa.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Tân",
+        "Kỳ Môn: Lục Nghi Tân"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'cay đắng/gian khổ'; còn chỉ độ tinh tế sắc nét.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "壬",
+      "simplifiedChar": "壬",
+      "hanViet": "nhâm",
+      "lucThu": "TUONG_HINH",
+      "radical": "士",
+      "etymologySource": "Thuyết Văn Giải Tự (士部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nước lớn ôm thai mang vạn vật lưu chuyển; tượng dương Thủy rộng sâu.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Nhâm",
+        "Đại Lục Nhâm: nguồn tên môn"
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với 'tốt/đảm nhiệm' (nhiệm); Nhâm là pha nước sông biển lớn.",
+      "schools": [
+        "bat_tu",
+        "dai_luc_nham",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "癸",
+      "simplifiedChar": "癸",
+      "hanViet": "quý",
+      "lucThu": "TUONG_HINH",
+      "radical": "癶",
+      "etymologySource": "Thuyết Văn Giải Tự (癶部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dòng nước thấm đều đo đạc bốn phương; tượng âm Thủy mưa sương tĩnh lặng.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Can Quý",
+        "Kỳ Môn: Lục Nghi Quý"
+      ],
+      "modernFalseFriendVi": "Khác với 'cao quý' (貴); Quý là chữ thứ mười trong hàng Thiên Can.",
+      "schools": [
+        "bat_tu",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "子",
+      "simplifiedChar": "子",
+      "hanViet": "tý",
+      "lucThu": "TUONG_HINH",
+      "radical": "子",
+      "etymologySource": "Thuyết Văn Giải Tự (子部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mầm nhỏ nảy sinh dưới lòng đất giữa mùa đông; chi đầu tiên của 12 giờ và 12 tháng.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 23h–1h",
+        "Bát Tự: Tý Thủy"
+      ],
+      "modernFalseFriendVi": "Không dịch là 'con trai' khi nằm trong chuỗi can chi.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao",
+        "dai_luc_nham"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "丑",
+      "simplifiedChar": "丑",
+      "hanViet": "sửu",
+      "lucThu": "TUONG_HINH",
+      "radical": "一",
+      "etymologySource": "Thuyết Văn Giải Tự (一部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bàn tay nắm chặt giữ mầm chưa bung hẳn; kho ẩm của Kim (Thổ ướt).",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Tứ Mộ Khố",
+        "Tử Vi: cung Sửu"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'xấu xí' (chữ giản thể hóa của 醜).",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "寅",
+      "simplifiedChar": "寅",
+      "hanViet": "dần",
+      "lucThu": "HOI_Y",
+      "radical": "宀",
+      "etymologySource": "Thuyết Văn Giải Tự (宀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí dương thúc mạnh phá vỏ mùa đông bước sang Xuân; đầu Tứ Sinh.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: tháng Giêng",
+        "Bát Tự: trường sinh của Hỏa"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'con hổ'; hổ chỉ là biểu tượng động vật gắn sau.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "卯",
+      "simplifiedChar": "卯",
+      "hanViet": "mão",
+      "lucThu": "TUONG_HINH",
+      "radical": "卩",
+      "etymologySource": "Thuyết Văn Giải Tự (卩部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hai cánh cửa hé mở đón ánh bình minh; trung điểm Mộc thuần túy.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 5h–7h",
+        "Bát Tự: Tứ Đào Hoa"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'con mèo/thỏ'; chỉ pha cửa mở phát sinh.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "辰",
+      "simplifiedChar": "辰",
+      "hanViet": "thìn",
+      "lucThu": "HOI_Y",
+      "radical": "辰",
+      "etymologySource": "Thuyết Văn Giải Tự (辰部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sấm xuân rung động báo mùa gieo cấy; kho chứa Thủy trong Tứ Mộ Khố.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: kho Thủy",
+        "Phong Thủy: phương Đông Nam"
+      ],
+      "modernFalseFriendVi": "Không chỉ 'con rồng'; còn nghĩa 'thời điểm/tinh thần (nhật nguyệt tinh thần)'.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "巳",
+      "simplifiedChar": "巳",
+      "hanViet": "tỵ",
+      "lucThu": "TUONG_HINH",
+      "radical": "己",
+      "etymologySource": "Thuyết Văn Giải Tự (己部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình phôi thai vươn đầy dương khí đầu mùa Hạ; đất khởi sinh của Kim.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 9h–11h",
+        "Bát Tự: Tứ Sinh"
+      ],
+      "modernFalseFriendVi": "Phân biệt rõ với 己 (Kỷ) và 已 (dĩ — đã).",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "午",
+      "simplifiedChar": "午",
+      "hanViet": "ngọ",
+      "lucThu": "TUONG_HINH",
+      "radical": "十",
+      "etymologySource": "Thuyết Văn Giải Tự (十部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dương khí cực thịnh bắt đầu giao âm từ giữa trưa; tâm điểm Hỏa.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 11h–13h",
+        "Phong Thủy: chính Nam"
+      ],
+      "modernFalseFriendVi": "Không chỉ 'con ngựa'; chỉ điểm giao cực giữa ngày và giữa năm.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "未",
+      "simplifiedChar": "未",
+      "hanViet": "mùi",
+      "lucThu": "TUONG_HINH",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cây cối cành lá rậm rạp, mùi quả chín; kho Mộc trong đất nóng khô.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: kho Mộc",
+        "Lịch pháp: tháng 6 âm"
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với hư từ 'chưa' (vị) khi đọc trụ can chi.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "申",
+      "simplifiedChar": "申",
+      "hanViet": "thân",
+      "lucThu": "TUONG_HINH",
+      "radical": "田",
+      "etymologySource": "Thuyết Văn Giải Tự (田部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hai tay vươn giữ luồng điện/lực thu hoạch đầu Thu; đất khởi sinh của Thủy.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 15h–17h",
+        "Bát Tự: Tứ Sinh"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'cơ thể' (身) hay 'khai báo' trong văn bản hành chính.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "酉",
+      "simplifiedChar": "酉",
+      "hanViet": "dậu",
+      "lucThu": "TUONG_HINH",
+      "radical": "酉",
+      "etymologySource": "Thuyết Văn Giải Tự (酉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Vò rượu ủ chín mùa thu; cực điểm tĩnh lặng và tinh khiết của hành Kim.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 17h–19h",
+        "Bát Tự: Tứ Chính"
+      ],
+      "modernFalseFriendVi": "Không chỉ 'con gà'; gắn với mùa thu thành thục.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "戌",
+      "simplifiedChar": "戌",
+      "hanViet": "tuất",
+      "lucThu": "HOI_Y",
+      "radical": "戈",
+      "etymologySource": "Thuyết Văn Giải Tự (戈部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bóng nắng lặn hết vào đất khô, khí dương thu vào kho; kho của Hỏa.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: kho Hỏa",
+        "Tử Vi: cung Tuất"
+      ],
+      "modernFalseFriendVi": "Phân biệt với 戊 (Mậu) và 戍 (thú — canh giữ biên ải).",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "亥",
+      "simplifiedChar": "亥",
+      "hanViet": "hợi",
+      "lucThu": "TUONG_HINH",
+      "radical": "亠",
+      "etymologySource": "Thuyết Văn Giải Tự (亠部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí âm dương ôm ấp bảo tồn hạt giống cuối năm; đất khởi sinh của Mộc.",
+      "eraOrSchoolShifts": [
+        "Lịch pháp: 21h–23h",
+        "Bát Tự: Tứ Sinh"
+      ],
+      "modernFalseFriendVi": "Không chỉ 'con lợn'; chỉ pha khép vòng chuẩn bị tái sinh.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "乾",
+      "simplifiedChar": "乾",
+      "hanViet": "kiền",
+      "lucThu": "HINH_THANH",
+      "radical": "乙",
+      "etymologySource": "Thuyết Văn Giải Tự (乙部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khí dương mạnh mẽ vận hành không nghỉ; quẻ đầu 64 quẻ, tượng trời/khung dẫn dắt.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Càn",
+        "Phong Thủy: Tây Bắc"
+      ],
+      "modernFalseFriendVi": "Khác với chữ 'khô ráo' (can, giản thể cũng viết 干); âm đọc đúng là Càn/Kiền.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy",
+        "ha_lac"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "坤",
+      "simplifiedChar": "坤",
+      "hanViet": "khôn",
+      "lucThu": "HINH_THANH",
+      "radical": "土",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đất thuận theo trời mà dung nạp, nuôi dưỡng; tượng sức chứa và bền bỉ.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Khôn",
+        "Phong Thủy: Tây Nam"
+      ],
+      "modernFalseFriendVi": "Không hiểu là 'khôn lanh/ma mãnh' trong tiếng Việt đời thường.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy",
+        "ha_lac"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "震",
+      "simplifiedChar": "震",
+      "hanViet": "chấn",
+      "lucThu": "HINH_THANH",
+      "radical": "雨",
+      "etymologySource": "Thuyết Văn Giải Tự (雨部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tiếng sấm rung động đánh thức sinh cơ; tượng khởi phát, hành động đầu tiên.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Chấn",
+        "Phong Thủy: chính Đông"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'chấn thương/sốc' tiêu cực; còn chỉ sức bật đổi mới.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "巽",
+      "simplifiedChar": "巽",
+      "hanViet": "tốn",
+      "lucThu": "HOI_Y",
+      "radical": "己",
+      "etymologySource": "Thuyết Văn Giải Tự (己部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Gió luồn êm thấm khắp ngóc ngách; tượng mềm mỏng nhưng kiên trì thâm nhập.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Tốn",
+        "Phong Thủy: Đông Nam"
+      ],
+      "modernFalseFriendVi": "Không nhầm với 'tốn kém' hay 'khiêm tốn' đơn lẻ; nghĩa gốc là thuận nhập.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "坎",
+      "simplifiedChar": "坎",
+      "hanViet": "khảm",
+      "lucThu": "HINH_THANH",
+      "radical": "土",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hố sâu chứa nước chảy qua khe hẹp; tượng thử thách, chiều sâu và dòng ngầm.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Khảm",
+        "Phong Thủy: chính Bắc"
+      ],
+      "modernFalseFriendVi": "Không hiểu duy nhất là 'tai nạn hiểm nghèo'; Khảm còn chỉ trí tuệ sâu.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "離",
+      "simplifiedChar": "离",
+      "hanViet": "ly",
+      "lucThu": "HINH_THANH",
+      "radical": "隹",
+      "etymologySource": "Thuyết Văn Giải Tự (隹部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bám vào vật để cháy sáng rõ ràng; tượng lửa, văn minh, sáng tỏ và lệ thuộc.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Ly",
+        "Phong Thủy: chính Nam"
+      ],
+      "modernFalseFriendVi": "Không dịch thẳng thành 'chia ly' khi sách nói về quẻ Ly (bám víu/hiển minh).",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "艮",
+      "simplifiedChar": "艮",
+      "hanViet": "cấn",
+      "lucThu": "HOI_Y",
+      "radical": "艮",
+      "etymologySource": "Thuyết Văn Giải Tự (艮部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Ngoảnh mắt dừng lại đúng ranh giới; tượng núi, biết dừng đúng lúc để giữ thế.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Cấn",
+        "Phong Thủy: Đông Bắc"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'cản trở/trì trệ'; biết dừng đúng ngưỡng là năng lực tự chủ.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "兌",
+      "simplifiedChar": "兑",
+      "hanViet": "đoài",
+      "lucThu": "HOI_Y",
+      "radical": "儿",
+      "etymologySource": "Thuyết Văn Giải Tự (儿部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đầm hồ phẳng lặng giao lưu tạo niềm vui; tượng miệng nói, thuyết phục, hòa hợp.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: quẻ Đoài",
+        "Phong Thủy: chính Tây"
+      ],
+      "modernFalseFriendVi": "Không nhầm với 'đổi chác/trao đổi' (giản thể dùng 兑); gốc là duyệt/vui.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "卦",
+      "simplifiedChar": "卦",
+      "hanViet": "quái",
+      "lucThu": "HINH_THANH",
+      "radical": "卜",
+      "etymologySource": "Thuyết Văn Giải Tự (卜部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tổ hợp các hào xếp chồng biểu diễn một cấu trúc biến thiên trọn vẹn.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: 64 quẻ",
+        "Mai Hoa: Bản/Hỗ/Biến"
+      ],
+      "modernFalseFriendVi": "Không phải 'bùa chú huyền bí'; là mô hình tổ hợp nhị phân 6 bit.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "爻",
+      "simplifiedChar": "爻",
+      "hanViet": "hào",
+      "lucThu": "TUONG_HINH",
+      "radical": "爻",
+      "etymologySource": "Thuyết Văn Giải Tự (爻部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hai nét giao nhau biểu thị một tầng trạng thái âm hoặc dương trong quẻ.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: 384 hào",
+        "Lục Hào: Nạp Giáp"
+      ],
+      "modernFalseFriendVi": "Mỗi hào là một cấp độ/vị trí trong quy trình, không tách rời toàn quẻ.",
+      "schools": [
+        "chu_dich",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "動",
+      "simplifiedChar": "动",
+      "hanViet": "động",
+      "lucThu": "HINH_THANH",
+      "radical": "力",
+      "etymologySource": "Thuyết Văn Giải Tự (力部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lực đẩy làm biến chuyển trạng thái từ ổn định sang pha mới.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: hào động",
+        "Mai Hoa: động hào"
+      ],
+      "modernFalseFriendVi": "Động không mặc định là 'xấu/bất an'; động là nơi thông tin biến hóa tập trung.",
+      "schools": [
+        "chu_dich",
+        "luc_hao",
+        "mai_hoa"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "靜",
+      "simplifiedChar": "静",
+      "hanViet": "tĩnh",
+      "lucThu": "HINH_THANH",
+      "radical": "青",
+      "etymologySource": "Thuyết Văn Giải Tự (青部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Trạng thái lắng đọng ổn định, giữ nguyên lực chờ thời cơ kích hoạt.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: hào tĩnh",
+        "Nhân Tướng: thần tĩnh"
+      ],
+      "modernFalseFriendVi": "Tĩnh không có nghĩa là 'chết lặng/lười biếng'; là trạng thái tích năng.",
+      "schools": [
+        "luc_hao",
+        "nhan_tuong_hoc",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "變",
+      "simplifiedChar": "变",
+      "hanViet": "biến",
+      "lucThu": "HINH_THANH",
+      "radical": "言",
+      "etymologySource": "Thuyết Văn Giải Tự (言部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lời và cấu trúc chuyển đổi sang hình thái khác sau khi gặp lực tác động.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: Biến quái",
+        "Lục Hào: động biến hóa"
+      ],
+      "modernFalseFriendVi": "Đọc biến phải xét cả Bản lẫn Chi, tránh chỉ nhìn mặt chữ kết quả.",
+      "schools": [
+        "chu_dich",
+        "mai_hoa",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "伏",
+      "simplifiedChar": "伏",
+      "hanViet": "phục",
+      "lucThu": "HOI_Y",
+      "radical": "人",
+      "etymologySource": "Thuyết Văn Giải Tự (人部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Người cúi mình ẩn nấp dưới đất chờ đợi; chỉ nhân tố có thật nhưng chưa lộ mặt.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Phục Thần",
+        "Đông Y: phục khí"
+      ],
+      "modernFalseFriendVi": "Phục không phải 'mất hẳn'; gặp Nhật/Nguyệt xung phi sẽ xuất hiện.",
+      "schools": [
+        "luc_hao",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "飛",
+      "simplifiedChar": "飞",
+      "hanViet": "phi",
+      "lucThu": "TUONG_HINH",
+      "radical": "飛",
+      "etymologySource": "Thuyết Văn Giải Tự (飛部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Chim dang cánh bay trên cao che khuất tầng dưới; hào lộ mặt phủ trên Phục Thần.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Phi Thần"
+      ],
+      "modernFalseFriendVi": "Không hiểu là 'chuyến bay/tốc độ cao'; là vị trí hào che/sinh cho Phục Thần.",
+      "schools": [
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "衝",
+      "simplifiedChar": "冲",
+      "hanViet": "xung",
+      "lucThu": "HINH_THANH",
+      "radical": "行",
+      "etymologySource": "Thuyết Văn Giải Tự (行部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dòng lực đi thẳng đối diện nhau; có thể phá vỡ hoặc đánh thức vật đang ẩn/mộ.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: lục xung",
+        "Lục Hào: ám động/xung tán"
+      ],
+      "modernFalseFriendVi": "Cấm gán nhãn 'xung là xấu/chết chóc'; xung kỵ là cứu, xung mộ là mở kho.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "合",
+      "simplifiedChar": "合",
+      "hanViet": "hợp",
+      "lucThu": "HOI_Y",
+      "radical": "口",
+      "etymologySource": "Thuyết Văn Giải Tự (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Miệng nắp khớp khít vào nhau; chỉ sự gắn kết, ràng buộc hoặc chuyển tính chất.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: thiên can/địa chi hợp",
+        "Lục Hào: lục hợp"
+      ],
+      "modernFalseFriendVi": "Hợp không luôn tốt; tham hợp quên sinh hoặc hợp trói dụng thần vẫn bất lợi.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "刑",
+      "simplifiedChar": "刑",
+      "hanViet": "hình",
+      "lucThu": "HINH_THANH",
+      "radical": "刀",
+      "etymologySource": "Thuyết Văn Giải Tự (刀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khuôn sắt rèn cắt tạo ma sát nội tại; chỉ mâu thuẫn, áp lực hoặc tự sửa mình.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: tam hình",
+        "Lục Hào: hình hại"
+      ],
+      "modernFalseFriendVi": "Không dịch thẳng thành 'án tù/hình phạt nhà nước'; chủ yếu chỉ ma sát quy chuẩn.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "害",
+      "simplifiedChar": "害",
+      "hanViet": "hại",
+      "lucThu": "HINH_THANH",
+      "radical": "宀",
+      "etymologySource": "Thuyết Văn Giải Tự (宀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nói lời trái ý gây tổn hao kín đáo; quan hệ lệch nhịp phá sự tương hợp.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: lục hại",
+        "Lục Hào: tương hại"
+      ],
+      "modernFalseFriendVi": "Cường độ nhẹ và kín hơn Xung; không phóng đại thành tai họa tuyệt đối.",
+      "schools": [
+        "bat_tu",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "破",
+      "simplifiedChar": "破",
+      "hanViet": "phá",
+      "lucThu": "HINH_THANH",
+      "radical": "石",
+      "etymologySource": "Thuyết Văn Giải Tự (石部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đá nứt vỡ cấu trúc cũ; chỉ khe hở, rạn nứt hoặc phá bỏ khuôn lỗi thời.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: lục phá",
+        "Tử Vi: Phá Quân"
+      ],
+      "modernFalseFriendVi": "Phá có hai mặt: tổn thất hoặc khai mở đường mới khi cấu trúc cũ bế tắc.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "旺",
+      "simplifiedChar": "旺",
+      "hanViet": "vượng",
+      "lucThu": "HINH_THANH",
+      "radical": "日",
+      "etymologySource": "Thuyết Văn Giải Tự (日部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Ánh mặt trời rực rỡ đang mùa sung mãn; chỉ năng lực đạt đỉnh trong mùa xét.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: lệnh tháng vượng",
+        "Lục Hào: Tứ Thời Vượng Tướng"
+      ],
+      "modernFalseFriendVi": "Vượng quá không tiết/chế dễ hóa cố chấp, cực biên (`ADR-0042`).",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "mai_hoa"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "相",
+      "simplifiedChar": "相",
+      "hanViet": "tướng",
+      "lucThu": "HOI_Y",
+      "radical": "目",
+      "etymologySource": "Thuyết Văn Giải Tự (目部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mắt chăm chú ngắm cây xét thế lực; pha được mùa sinh trợ đứng thứ hai sau Vượng.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Vượng Tướng Hưu Tù",
+        "Nhân Tướng: quan sát hình thần"
+      ],
+      "modernFalseFriendVi": "Phân biệt hai âm: Tướng (xét/hỗ trợ) và Tương (qua lại); cấm dịch sai vai.",
+      "schools": [
+        "luc_hao",
+        "bat_tu",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "休",
+      "simplifiedChar": "休",
+      "hanViet": "hưu",
+      "lucThu": "HOI_Y",
+      "radical": "人",
+      "etymologySource": "Thuyết Văn Giải Tự (人部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Người tựa lưng vào cây nghỉ ngơi; pha vừa sinh ra mùa nên tạm lắng dưỡng sức.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Tứ Thời Hưu Tù"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'hư hỏng/nghỉ việc vĩnh viễn'; là giai đoạn phục hồi.",
+      "schools": [
+        "luc_hao",
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "囚",
+      "simplifiedChar": "囚",
+      "hanViet": "tù",
+      "lucThu": "HOI_Y",
+      "radical": "囗",
+      "etymologySource": "Thuyết Văn Giải Tự (囗部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Người bị vây giữa bốn bức tường; pha lực bị kìm hãm vì cố khắc mùa đang vượng.",
+      "eraOrSchoolShifts": [
+        "Lục Hào: Tứ Thời Hưu Tù"
+      ],
+      "modernFalseFriendVi": "Cấm hiểu thành 'đi tù hình sự'; trong ngũ hành chỉ trạng thái bị ghìm lực.",
+      "schools": [
+        "luc_hao",
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "印",
+      "simplifiedChar": "印",
+      "hanViet": "ấn",
+      "lucThu": "HOI_Y",
+      "radical": "卩",
+      "etymologySource": "Thuyết Văn Giải Tự (卩部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bàn tay cầm con dấu xác lập tư cách; chỉ nguồn sinh trợ, học thuật và che chở.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Chính Ấn",
+        "Nhân Tướng: Ấn Đường"
+      ],
+      "modernFalseFriendVi": "Ấn nhiều quá sinh ỷ lại, không hẳn càng nhiều Ấn càng thông minh.",
+      "schools": [
+        "bat_tu",
+        "nhan_tuong_hoc",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "梟",
+      "simplifiedChar": "枭",
+      "hanViet": "kiêu",
+      "lucThu": "TUONG_HINH",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình loài chim săn đêm sắc bén; chỉ Thiên Ấn lệch chiều, tư duy dị biệt.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Kiêu Thần đoạt Thực"
+      ],
+      "modernFalseFriendVi": "Tránh gắn mác đạo đức 'hung ác'; Kiêu hợp dụng mang lại trực giác độc đáo.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "比",
+      "simplifiedChar": "比",
+      "hanViet": "tỷ",
+      "lucThu": "HOI_Y",
+      "radical": "比",
+      "etymologySource": "Thuyết Văn Giải Tự (比部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hai người đứng sát vai ngang nhau; chỉ đồng loại cùng hành, cùng cực âm dương.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Tỷ Kiên",
+        "Chu Dịch: quẻ Tỷ"
+      ],
+      "modernFalseFriendVi": "Vừa là đồng đội nâng đỡ vừa là đối thủ chia sẻ nguồn lực.",
+      "schools": [
+        "bat_tu",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "劫",
+      "simplifiedChar": "劫",
+      "hanViet": "kiếp",
+      "lucThu": "HINH_THANH",
+      "radical": "力",
+      "etymologySource": "Thuyết Văn Giải Tự (力部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dùng sức mạnh lấy đi phần vượt biên; chỉ ngang hàng trái cực âm dương.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Kiếp Tài",
+        "Tử Vi: Địa Kiếp"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'cướp giật'; Kiếp Tài giúp gánh tài khi thân quá nhược.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "食",
+      "simplifiedChar": "食",
+      "hanViet": "thực",
+      "lucThu": "HOI_Y",
+      "radical": "食",
+      "etymologySource": "Thuyết Văn Giải Tự (食部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nắp nồi mở ra dâng thức ăn nuôi sống; chỉ năng lực sáng tạo và tiết khí ôn hòa.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thực Thần"
+      ],
+      "modernFalseFriendVi": "Không hiểu đơn giản là 'ăn uống'; trong Bát Tự là đầu ra kỹ năng và chế Sát.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "傷",
+      "simplifiedChar": "伤",
+      "hanViet": "thương",
+      "lucThu": "HINH_THANH",
+      "radical": "人",
+      "etymologySource": "Thuyết Văn Giải Tự (人部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Người bị xước tổn khi vượt quy củ; chỉ tài năng bộc phát sắc bén, phản biện.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thương Quan"
+      ],
+      "modernFalseFriendVi": "Đừng sợ chữ 'thương' là 'thương tích'; Thương Quan hợp cách là tài hoa hiếm.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "財",
+      "simplifiedChar": "财",
+      "hanViet": "tài",
+      "lucThu": "HINH_THANH",
+      "radical": "貝",
+      "etymologySource": "Thuyết Văn Giải Tự (貝部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Vỏ sò tiền tệ do công sức quản lý tạo ra; chỉ phần ta khắc chế, điều phối.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Chính/Thiên Tài",
+        "Lục Hào: Thê Tài"
+      ],
+      "modernFalseFriendVi": "Tài không chỉ là 'tiền mặt'; còn chỉ kết quả kiểm soát và mục tiêu hiện thực.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "官",
+      "simplifiedChar": "官",
+      "hanViet": "quan",
+      "lucThu": "HOI_Y",
+      "radical": "宀",
+      "etymologySource": "Thuyết Văn Giải Tự (宀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mái nhà đặt dưới trật tự chức trách; chỉ kỷ luật, chuẩn mực xã hội khắc thân.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Chính Quan",
+        "Lục Hào: Quan Quỷ"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'làm quan chức'; chỉ khung luật lệ và trách nhiệm đảm nhận.",
+      "schools": [
+        "bat_tu",
+        "luc_hao",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "殺",
+      "simplifiedChar": "杀",
+      "hanViet": "sát",
+      "lucThu": "HINH_THANH",
+      "radical": "殳",
+      "etymologySource": "Thuyết Văn Giải Tự (殳部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cắt tỉa quyết liệt bỏ cành thừa; tương đương Thất Sát (thử thách cực mạnh).",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thất Sát"
+      ],
+      "modernFalseFriendVi": "Phân biệt với 煞 (thần sát); Sát có chế hóa thành uy quyền và kỷ luật thép.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "祿",
+      "simplifiedChar": "禄",
+      "hanViet": "lộc",
+      "lucThu": "HINH_THANH",
+      "radical": "示",
+      "etymologySource": "Thuyết Văn Giải Tự (示部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bổng lộc trời ban từ năng lực chân chính; địa chi tương ứng vị trí Lâm Quan.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Kiến Lộc",
+        "Tử Vi: Hóa Lộc/Lộc Tồn"
+      ],
+      "modernFalseFriendVi": "Không phải 'trúng số ngẫu nhiên'; Lộc gốc là phần thưởng của năng lực đứng vững.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "刃",
+      "simplifiedChar": "刃",
+      "hanViet": "nhận",
+      "lucThu": "CHI_SU",
+      "radical": "刀",
+      "etymologySource": "Thuyết Văn Giải Tự (刀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dấu chấm chỉ ngay lưỡi sắc của con dao; năng lượng cực thịnh vượt chuẩn cân bằng.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Dương Nhận"
+      ],
+      "modernFalseFriendVi": "Dương Nhận gặp Quan Sát điều tiết trở thành dũng khí giải quyết việc khó.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "扶",
+      "simplifiedChar": "扶",
+      "hanViet": "phù",
+      "lucThu": "HINH_THANH",
+      "radical": "手",
+      "etymologySource": "Thuyết Văn Giải Tự (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tay nâng đỡ người đang yếu; cơ chế trợ giúp khi phe mình thiếu căn cơ.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Phù ức"
+      ],
+      "modernFalseFriendVi": "Chỉ dùng Phù khi thực sự nhược; phù thêm người đã vượng quá hóa ngạo.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "抑",
+      "simplifiedChar": "抑",
+      "hanViet": "ức",
+      "lucThu": "HOI_Y",
+      "radical": "手",
+      "etymologySource": "Thuyết Văn Giải Tự (手部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tay nhấn nhẹ xuống giữ thăng bằng; cơ chế kìm nén phần dư thừa vượt biên.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Phù ức"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'đàn áp thô bạo'; là van giảm áp bảo toàn hệ thống.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "洩",
+      "simplifiedChar": "泄",
+      "hanViet": "tiết",
+      "lucThu": "HINH_THANH",
+      "radical": "水",
+      "etymologySource": "Thuyết Văn Giải Tự (水部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mở dòng xả bớt nước lũ; dùng hành ta sinh ra để giảm áp lực thái quá.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Thông quan/tiết tú"
+      ],
+      "modernFalseFriendVi": "Khác với 'tiết lộ bí mật'; là đường dẫn năng lượng dư thành sản phẩm.",
+      "schools": [
+        "bat_tu",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "耗",
+      "simplifiedChar": "耗",
+      "hanViet": "hao",
+      "lucThu": "HINH_THANH",
+      "radical": "耒",
+      "etymologySource": "Thuyết Văn Giải Tự (耒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Giảm sút dần lượng tích trữ khi làm việc; lực tiêu tốn nhẹ hơn Khắc.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: Tài hao thân",
+        "Tử Vi: Đại/Tiểu Hao"
+      ],
+      "modernFalseFriendVi": "Hao có thể là đầu tư cần thiết để đổi lấy kết quả, không phải mất trắng.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "根",
+      "simplifiedChar": "根",
+      "hanViet": "căn",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Rễ cây bám sâu trong lòng đất; chỉ phần gốc tàng can nâng đỡ thiên can.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: thông căn"
+      ],
+      "modernFalseFriendVi": "Can nổi mà vô căn dễ đổi ý khi gặp biến cố thời vận.",
+      "schools": [
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "長",
+      "simplifiedChar": "长",
+      "hanViet": "trường",
+      "lucThu": "GIA_TA",
+      "radical": "長",
+      "etymologySource": "Thuyết Văn Giải Tự (長部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình người tóc dài, mượn chỉ sự lâu dài lớn mạnh; đầu chu kỳ 12 pha.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Trường Sinh",
+        "Tử Vi: vòng Trường Sinh"
+      ],
+      "modernFalseFriendVi": "Đừng nhầm âm 'trưởng' (người đứng đầu) với 'trường' (lớn/bền lâu).",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "沐",
+      "simplifiedChar": "沐",
+      "hanViet": "mộc",
+      "lucThu": "HINH_THANH",
+      "radical": "水",
+      "etymologySource": "Thuyết Văn Giải Tự (水部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nước gội tóc làm sạch sau khi sinh; pha nhạy cảm dễ dao động bởi bên ngoài.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Mộc Dục"
+      ],
+      "modernFalseFriendVi": "Không phải 'hành Mộc' (木); là pha tắm gội bộc lộ tính Đào Hoa.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "浴",
+      "simplifiedChar": "浴",
+      "hanViet": "dục",
+      "lucThu": "HINH_THANH",
+      "radical": "水",
+      "etymologySource": "Thuyết Văn Giải Tự (水部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Tắm rửa thân thể để làm mới; đi cặp thành Mộc Dục trong 12 pha.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Mộc Dục"
+      ],
+      "modernFalseFriendVi": "Không nhầm với 'dục vọng' (欲); gốc là tẩy rửa thanh lọc.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "冠",
+      "simplifiedChar": "冠",
+      "hanViet": "quan",
+      "lucThu": "HOI_Y",
+      "radical": "冖",
+      "etymologySource": "Thuyết Văn Giải Tự (冖部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đội mũ trưởng thành bước vào xã hội; pha lập thân và rèn tác phong.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Quan Đới"
+      ],
+      "modernFalseFriendVi": "Phân biệt với 'quan chức' (官); Quan Đới là nghi thức đội mũ trưởng thành.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "臨",
+      "simplifiedChar": "临",
+      "hanViet": "lâm",
+      "lucThu": "HINH_THANH",
+      "radical": "臣",
+      "etymologySource": "Thuyết Văn Giải Tự (臣部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cúi nhìn xuống kiểm soát công việc; pha đảm đương trách nhiệm độc lập.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Lâm Quan"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'lâm nguy'; là bước vào vị trí điều hành vững chắc.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "帝",
+      "simplifiedChar": "帝",
+      "hanViet": "đế",
+      "lucThu": "TUONG_HINH",
+      "radical": "巾",
+      "etymologySource": "Thuyết Văn Giải Tự (巾部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cuống hoa kết trái ở đỉnh sinh trưởng; cực đại lực của 12 pha Trường Sinh.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Đế Vượng",
+        "Tử Vi: đế tinh"
+      ],
+      "modernFalseFriendVi": "Đế Vượng đã chạm đỉnh nên cần chuẩn bị chuyển pha, tránh chủ quan.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "衰",
+      "simplifiedChar": "衰",
+      "hanViet": "suy",
+      "lucThu": "TUONG_HINH",
+      "radical": "衣",
+      "etymologySource": "Thuyết Văn Giải Tự (衣部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Áo tơi rủ xuống bớt hào quang bề ngoài; pha giảm tốc chuyển sang chín chắn.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Suy",
+        "Lục Hào: vượng suy"
+      ],
+      "modernFalseFriendVi": "Suy không phải 'sụp đổ'; là bước lùi an toàn giữ thực chất.",
+      "schools": [
+        "bat_tu",
+        "luc_hao"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "病",
+      "simplifiedChar": "病",
+      "hanViet": "bệnh",
+      "lucThu": "HINH_THANH",
+      "radical": "疒",
+      "etymologySource": "Thuyết Văn Giải Tự (疒部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Thân thể lệch khỏi cân bằng cần điều chỉnh; điểm lộ rõ chỗ yếu trong hệ.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Bệnh",
+        "Đông Y: bệnh cơ"
+      ],
+      "modernFalseFriendVi": "Cấm suy diễn chữ Bệnh trên lá số thành chẩn đoán bệnh lý y khoa.",
+      "schools": [
+        "bat_tu",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "死",
+      "simplifiedChar": "死",
+      "hanViet": "tử",
+      "lucThu": "HOI_Y",
+      "radical": "歹",
+      "etymologySource": "Thuyết Văn Giải Tự (歹部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sinh lực bề ngoài ngưng hẳn để quay về gốc; pha tĩnh cực trong vòng 12.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Tử"
+      ],
+      "modernFalseFriendVi": "Cấm dịch nghĩa đen là 'chết người' trong bát tự/tử vi; chỉ lực tĩnh lặng.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "胎",
+      "simplifiedChar": "胎",
+      "hanViet": "thai",
+      "lucThu": "HINH_THANH",
+      "radical": "肉",
+      "etymologySource": "Thuyết Văn Giải Tự (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mầm mới vừa kết hình trong bóng tối; ý tưởng/xu hướng bắt đầu nhen nhóm.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Thai",
+        "Nhân Tướng: thai tức"
+      ],
+      "modernFalseFriendVi": "Thai chỉ giai đoạn hình thành kế hoạch, chưa đủ lực phô trương.",
+      "schools": [
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "養",
+      "simplifiedChar": "养",
+      "hanViet": "dưỡng",
+      "lucThu": "HINH_THANH",
+      "radical": "食",
+      "etymologySource": "Thuyết Văn Giải Tự (食部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cung cấp thức ăn nuôi mầm lớn lên trong êm ái; pha bồi đắp trước khi ra đời.",
+      "eraOrSchoolShifts": [
+        "12 Trường Sinh: Dưỡng"
+      ],
+      "modernFalseFriendVi": "Là thời gian ủ lực nội tại, không phải trì trệ vô ích.",
+      "schools": [
+        "bat_tu",
+        "tu_vi",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "紫",
+      "simplifiedChar": "紫",
+      "hanViet": "tử",
+      "lucThu": "HINH_THANH",
+      "radical": "糸",
+      "etymologySource": "Khang Hi Tự Điển (糸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Sắc tía của trục sao Bắc Đẩu trung tâm; biểu trưng đầu mối điều phối tối cao.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Tử Vi tinh",
+        "Thiên văn cổ: Tử Vi Viên"
+      ],
+      "modernFalseFriendVi": "Không phải 'màu tím trang trí AI'; trong thiên văn cổ là vòng sao Bắc Cực.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "府",
+      "simplifiedChar": "府",
+      "hanViet": "phủ",
+      "lucThu": "HINH_THANH",
+      "radical": "广",
+      "etymologySource": "Thuyết Văn Giải Tự (广部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Kho tàng và công sở lưu giữ tài nguyên; sao chủ sự tích lũy và giữ nền.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Thiên Phủ",
+        "Đông Y: Lục Phủ"
+      ],
+      "modernFalseFriendVi": "Khác với 'chính phủ hiện đại'; gốc là kho chứa và nơi điều tiết.",
+      "schools": [
+        "tu_vi",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "曜",
+      "simplifiedChar": "曜",
+      "hanViet": "diệu",
+      "lucThu": "HINH_THANH",
+      "radical": "日",
+      "etymologySource": "Khang Hi Tự Điển (日部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E5%BA%B7%E7%86%99%E5%AD%97%E5%85%B8",
+      "ancientCoreSenseVi": "Ánh sáng chói lọi của tinh tú chuyển động; đơn vị sao hoạt động trong Tử Vi.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: chính/phụ diệu"
+      ],
+      "modernFalseFriendVi": "Chỉ chức năng/tính chất biểu tượng của vị trí sao, không phải bùa phép.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "昌",
+      "simplifiedChar": "昌",
+      "hanViet": "xương",
+      "lucThu": "HOI_Y",
+      "radical": "日",
+      "etymologySource": "Thuyết Văn Giải Tự (日部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lời nói đẹp đẽ sáng rõ dưới ánh ngày; tượng văn chương, khảo thí và trật tự chữ.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Văn Xương"
+      ],
+      "modernFalseFriendVi": "Không chỉ 'thịnh vượng' chung chung; gắn với học thuật quy củ.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "曲",
+      "simplifiedChar": "曲",
+      "hanViet": "khúc",
+      "lucThu": "TUONG_HINH",
+      "radical": "曰",
+      "etymologySource": "Thuyết Văn Giải Tự (曰部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đồ dùng đan cong uyển chuyển; tượng nghệ thuật, khẩu tài và linh hoạt ứng biến.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Văn Khúc"
+      ],
+      "modernFalseFriendVi": "Không đồng nghĩa với 'gian dối/cong queo'; chỉ lối biểu đạt mềm dẻo.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "輔",
+      "simplifiedChar": "辅",
+      "hanViet": "phụ",
+      "lucThu": "HINH_THANH",
+      "radical": "車",
+      "etymologySource": "Thuyết Văn Giải Tự (車部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Thanh gỗ nẹp hai bên bánh xe giúp xe vững; tượng cộng sự hỗ trợ sát cánh.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Tả Phụ"
+      ],
+      "modernFalseFriendVi": "Phụ tá không có nghĩa 'yếu kém'; là hệ đỡ giữ cho chính tinh không cô lập.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "弼",
+      "simplifiedChar": "弼",
+      "hanViet": "bật",
+      "lucThu": "HINH_THANH",
+      "radical": "弓",
+      "etymologySource": "Thuyết Văn Giải Tự (弓部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khuôn nắn thân cung cho thẳng; tượng phản biện xây dựng và trợ lực tinh tế.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Hữu Bật"
+      ],
+      "modernFalseFriendVi": "Không dịch là 'đối đầu'; Bật là sửa lệch để giữ đúng hướng.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "魁",
+      "simplifiedChar": "魁",
+      "hanViet": "khôi",
+      "lucThu": "HOI_Y",
+      "radical": "鬼",
+      "etymologySource": "Thuyết Văn Giải Tự (鬼部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cái muôi lớn đứng đầu chòm Bắc Đẩu; tượng dẫn đầu và cơ hội bứt phá dương.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Thiên Khôi"
+      ],
+      "modernFalseFriendVi": "Đừng hoảng sợ bởi bộ Quỷ; nghĩa gốc là sao đầu gáo Bắc Đẩu.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "鉞",
+      "simplifiedChar": "钺",
+      "hanViet": "việt",
+      "lucThu": "HINH_THANH",
+      "radical": "金",
+      "etymologySource": "Thuyết Văn Giải Tự (金部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cây rìu nghi lễ biểu trưng uy quyền ban lệnh; tượng quý nhân cơ hội kín đáo.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Thiên Việt"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa 'bạo lực chém giết'; chỉ thẩm quyền và sự trao cơ hội.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "權",
+      "simplifiedChar": "权",
+      "hanViet": "quyền",
+      "lucThu": "HINH_THANH",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Quả cân trên đòn cân định lượng; tượng năng lực quyết định và nắm giữ vị thế.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Hóa Quyền"
+      ],
+      "modernFalseFriendVi": "Gốc nghĩa là 'cân đo linh hoạt' (quyền biến), không phải chuyên quyền.",
+      "schools": [
+        "tu_vi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "科",
+      "simplifiedChar": "科",
+      "hanViet": "khoa",
+      "lucThu": "HOI_Y",
+      "radical": "禾",
+      "etymologySource": "Thuyết Văn Giải Tự (禾部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đong đếm thóc lúa theo chuẩn rõ ràng; tượng danh tiếng sáng, giải tỏa rắc rối.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Hóa Khoa"
+      ],
+      "modernFalseFriendVi": "Hóa Khoa mạnh nhất ở khả năng minh bạch hóa và cứu giải khủng hoảng.",
+      "schools": [
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "忌",
+      "simplifiedChar": "忌",
+      "hanViet": "kỵ",
+      "lucThu": "HINH_THANH",
+      "radical": "心",
+      "etymologySource": "Thuyết Văn Giải Tự (心部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lòng băn khoăn, vướng mắc và chú tâm quá mức vào một điểm; tạo áp lực tập trung.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Hóa Kỵ",
+        "Bát Tự: Kỵ thần"
+      ],
+      "modernFalseFriendVi": "Hóa Kỵ không hoàn toàn 'xui xẻo'; đó là chỗ đòi ta dồn công sức tháo gỡ.",
+      "schools": [
+        "tu_vi",
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "宅",
+      "simplifiedChar": "宅",
+      "hanViet": "trạch",
+      "lucThu": "HINH_THANH",
+      "radical": "宀",
+      "etymologySource": "Thuyết Văn Giải Tự (宀部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nơi con người định cư nương tựa; khung không gian sống và làm việc.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Điền Trạch",
+        "Phong Thủy: Dương Trạch"
+      ],
+      "modernFalseFriendVi": "Trạch còn là môi trường tinh thần và nếp sinh hoạt quanh người.",
+      "schools": [
+        "tu_vi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "垣",
+      "simplifiedChar": "垣",
+      "hanViet": "viên",
+      "lucThu": "HINH_THANH",
+      "radical": "土",
+      "etymologySource": "Thuyết Văn Giải Tự (土部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bức tường thấp bao quanh khoảnh trời/đất; khu vực quy hoạch thiên văn cổ.",
+      "eraOrSchoolShifts": [
+        "Tử Vi: Tam Viên",
+        "Phong Thủy: thành viên"
+      ],
+      "modernFalseFriendVi": "Chỉ ranh giới bảo vệ trường khí, không phải 'nhà giam'.",
+      "schools": [
+        "tu_vi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "門",
+      "simplifiedChar": "门",
+      "hanViet": "môn",
+      "lucThu": "TUONG_HINH",
+      "radical": "門",
+      "etymologySource": "Thuyết Văn Giải Tự (門部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hai cánh cửa đóng mở luân lưu; cửa ngõ tương tác giữa người và hoàn cảnh.",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn: Bát Môn",
+        "Phong Thủy: khai môn"
+      ],
+      "modernFalseFriendVi": "Không chỉ là cửa gỗ; chỉ kênh tiếp cận và hướng mở giải pháp.",
+      "schools": [
+        "ky_mon",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "遁",
+      "simplifiedChar": "遁",
+      "hanViet": "độn",
+      "lucThu": "HINH_THANH",
+      "radical": "辵",
+      "etymologySource": "Thuyết Văn Giải Tự (辵部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lùi lại ẩn đi để giữ thực lực; cơ chế ẩn Giáp dưới Lục Nghi trong Kỳ Môn.",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn Độn Giáp",
+        "Chu Dịch: quẻ Độn"
+      ],
+      "modernFalseFriendVi": "Không phải 'bỏ trốn hèn nhát'; là rút đúng nhịp bảo toàn thế trận.",
+      "schools": [
+        "ky_mon",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "奇",
+      "simplifiedChar": "奇",
+      "hanViet": "kỳ",
+      "lucThu": "HINH_THANH",
+      "radical": "大",
+      "etymologySource": "Thuyết Văn Giải Tự (大部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khác biệt vượt ngoài lệ thường; chỉ ba cánh hỗ trợ đặc biệt (Ất, Bính, Đinh).",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn: Tam Kỳ"
+      ],
+      "modernFalseFriendVi": "Khác với 'kỳ quái/ma mị'; chỉ biến số đột phá phi tuyến tính.",
+      "schools": [
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "儀",
+      "simplifiedChar": "仪",
+      "hanViet": "nghi",
+      "lucThu": "HINH_THANH",
+      "radical": "人",
+      "etymologySource": "Thuyết Văn Giải Tự (人部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Chuẩn mực đo đạc và tác phong trang nghiêm; sáu trụ nền trong Kỳ Môn.",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn: Lục Nghi",
+        "Nhân Tướng: uy nghi"
+      ],
+      "modernFalseFriendVi": "Còn chỉ thước ngắm thiên văn cổ (hồn thiên nghi).",
+      "schools": [
+        "ky_mon",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "局",
+      "simplifiedChar": "局",
+      "hanViet": "cục",
+      "lucThu": "HOI_Y",
+      "radical": "尸",
+      "etymologySource": "Thuyết Văn Giải Tự (尸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khung bàn cờ chia ô định luật; cấu hình toàn cục của không-thời gian đang xét.",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn: Âm/Dương cục",
+        "Tử Vi: Ngũ hành cục"
+      ],
+      "modernFalseFriendVi": "Không xem lẻ 1 điểm mà bỏ qua 'cục' (bối cảnh tổng thể).",
+      "schools": [
+        "ky_mon",
+        "tu_vi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "盤",
+      "simplifiedChar": "盘",
+      "hanViet": "bàn",
+      "lucThu": "HINH_THANH",
+      "radical": "皿",
+      "etymologySource": "Thuyết Văn Giải Tự (皿部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đồ đựng phẳng xoay tròn định phương; mặt phẳng lập đồ thị lịch số.",
+      "eraOrSchoolShifts": [
+        "Kỳ Môn: Thiên/Địa bàn",
+        "Đại Lục Nhâm: Thiên bàn"
+      ],
+      "modernFalseFriendVi": "Bàn là bản đồ biểu diễn quan hệ góc độ và thời điểm.",
+      "schools": [
+        "ky_mon",
+        "dai_luc_nham",
+        "thai_at"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "式",
+      "simplifiedChar": "式",
+      "hanViet": "thức",
+      "lucThu": "HINH_THANH",
+      "radical": "工",
+      "etymologySource": "Thuyết Văn Giải Tự (工部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khuôn thước chuẩn mực kỹ nghệ; hệ bàn xoay Tam Thức cổ điển.",
+      "eraOrSchoolShifts": [
+        "Tam Thức: Thái Ất/Kỳ Môn/Lục Nhâm"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'nghi thức cúng bái'; gốc là mô hình toán hình học.",
+      "schools": [
+        "dai_luc_nham",
+        "thai_at",
+        "ky_mon"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "龍",
+      "simplifiedChar": "龙",
+      "hanViet": "long",
+      "lucThu": "TUONG_HINH",
+      "radical": "龍",
+      "etymologySource": "Thuyết Văn Giải Tự (龍部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dòng uốn lượn sinh động; trong Phong Thủy chỉ mạch núi/dòng dẫn khí tự nhiên.",
+      "eraOrSchoolShifts": [
+        "Phong Thủy: Long mạch",
+        "Chu Dịch: lục long"
+      ],
+      "modernFalseFriendVi": "Không hiểu theo nghĩa rồng thần thoại bay trên trời khi khảo địa hình.",
+      "schools": [
+        "phong_thuy",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "穴",
+      "simplifiedChar": "穴",
+      "hanViet": "huyệt",
+      "lucThu": "TUONG_HINH",
+      "radical": "穴",
+      "etymologySource": "Thuyết Văn Giải Tự (穴部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Chỗ lõm tụ ấm tránh gió; điểm giao hội khí của địa hình hoặc kinh lạc.",
+      "eraOrSchoolShifts": [
+        "Phong Thủy: điểm huyệt",
+        "Đông Y: huyệt vị"
+      ],
+      "modernFalseFriendVi": "Không mang nghĩa duy nhất là 'hang động' hay 'mồ mả'.",
+      "schools": [
+        "phong_thuy",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "砂",
+      "simplifiedChar": "砂",
+      "hanViet": "sa",
+      "lucThu": "HINH_THANH",
+      "radical": "石",
+      "etymologySource": "Thuyết Văn Giải Tự (石部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đất đá đắp nổi thành gò bao bọc; địa thế che chắn trái phải trước sau.",
+      "eraOrSchoolShifts": [
+        "Phong Thủy: Tứ tượng Sa"
+      ],
+      "modernFalseFriendVi": "Không chỉ nghĩa 'hạt cát nhỏ'; chỉ gò đồi bảo vệ tụ khí.",
+      "schools": [
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "向",
+      "simplifiedChar": "向",
+      "hanViet": "hướng",
+      "lucThu": "TUONG_HINH",
+      "radical": "口",
+      "etymologySource": "Thuyết Văn Giải Tự (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cửa sổ quay mặt đón sáng; phương thu nạp khí và định chiều hoạt động.",
+      "eraOrSchoolShifts": [
+        "Phong Thủy: tọa–hướng"
+      ],
+      "modernFalseFriendVi": "Hướng tốt mà tọa yếu hay ánh sáng kém vẫn mất cân bằng.",
+      "schools": [
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "經",
+      "simplifiedChar": "经",
+      "hanViet": "kinh",
+      "lucThu": "HINH_THANH",
+      "radical": "糸",
+      "etymologySource": "Thuyết Văn Giải Tự (糸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Sợi chỉ dọc căng thẳng trên khung dệt; mạch chính dẫn khí và sách gốc bất biến.",
+      "eraOrSchoolShifts": [
+        "Đông Y: 12 kinh mạch",
+        "Cổ thư: Dịch Kinh"
+      ],
+      "modernFalseFriendVi": "Khác với 'kinh nghiệm' hiện đại; gốc là trục dọc chuẩn mực.",
+      "schools": [
+        "dong_y_van_khi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "絡",
+      "simplifiedChar": "络",
+      "hanViet": "lạc",
+      "lucThu": "HINH_THANH",
+      "radical": "糸",
+      "etymologySource": "Thuyết Văn Giải Tự (糸部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Mạng sợi ngang nối liền các trục dọc; nhánh phụ điều phối cục bộ.",
+      "eraOrSchoolShifts": [
+        "Đông Y: kinh lạc"
+      ],
+      "modernFalseFriendVi": "Kinh là trục chính, Lạc là mạng kết nối — phải đọc song hành.",
+      "schools": [
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "臟",
+      "simplifiedChar": "脏",
+      "hanViet": "tạng",
+      "lucThu": "HINH_THANH",
+      "radical": "肉",
+      "etymologySource": "Thuyết Văn Giải Tự (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Kho chứa tinh khí bên trong cơ thể (ngũ tạng: Tâm/Can/Tỳ/Phế/Thận).",
+      "eraOrSchoolShifts": [
+        "Đông Y: tạng tượng"
+      ],
+      "modernFalseFriendVi": "Chú ý: tạng Đông Y là cụm chức năng sinh lý, không trùng 1-1 cơ quan giải phẫu Tây y.",
+      "schools": [
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "腑",
+      "simplifiedChar": "腑",
+      "hanViet": "phủ",
+      "lucThu": "HINH_THANH",
+      "radical": "肉",
+      "etymologySource": "Thuyết Văn Giải Tự (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Bộ phận tiếp nhận, tiêu hóa và truyền dẫn (lục phủ thông thoáng).",
+      "eraOrSchoolShifts": [
+        "Đông Y: tạng phủ biểu lý"
+      ],
+      "modernFalseFriendVi": "Đừng nhầm với 'phủ huyện' hay 'dơ bẩn' (giản thể gộp 髒->脏).",
+      "schools": [
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "脈",
+      "simplifiedChar": "脉",
+      "hanViet": "mạch",
+      "lucThu": "HINH_THANH",
+      "radical": "肉",
+      "etymologySource": "Thuyết Văn Giải Tự (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dòng chảy phân nhánh đều đặn; biểu hiện nhịp khí huyết và mạch lập luận.",
+      "eraOrSchoolShifts": [
+        "Đông Y: thiết mạch",
+        "Phong Thủy: địa mạch"
+      ],
+      "modernFalseFriendVi": "Không thể suy đoán bệnh mạch lý chỉ từ ảnh chụp khuôn mặt.",
+      "schools": [
+        "dong_y_van_khi",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "精",
+      "simplifiedChar": "精",
+      "hanViet": "tinh",
+      "lucThu": "HINH_THANH",
+      "radical": "米",
+      "etymologySource": "Thuyết Văn Giải Tự (米部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hạt gạo đã chọn lọc kỹ tinh khiết; nền tảng vật chất sâu nhất nuôi Khí và Thần.",
+      "eraOrSchoolShifts": [
+        "Đông Y: Tinh–Khí–Thần",
+        "Nhân Tướng: thần tinh"
+      ],
+      "modernFalseFriendVi": "Không chỉ là nghĩa sinh học hẹp; chỉ chất lượng nền tích lũy.",
+      "schools": [
+        "dong_y_van_khi",
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "形",
+      "simplifiedChar": "形",
+      "hanViet": "hình",
+      "lucThu": "HINH_THANH",
+      "radical": "彡",
+      "etymologySource": "Thuyết Văn Giải Tự (彡部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đường nét khuôn khung nhìn thấy được; tầng thấp nhất trong thứ bậc Nhân Tướng.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Hình < Khí < Thần < Tâm",
+        "Phong Thủy: hình thế"
+      ],
+      "modernFalseFriendVi": "Cấm lấy Hình tĩnh định đoạt cả đời người; Hình đứng sau Khí, Thần và Tâm.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "phong_thuy"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "骨",
+      "simplifiedChar": "骨",
+      "hanViet": "cốt",
+      "lucThu": "TUONG_HINH",
+      "radical": "骨",
+      "etymologySource": "Thuyết Văn Giải Tự (骨部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Khung xương cứng cáp chống đỡ cơ thể; ẩn dụ cho bản lĩnh và cấu trúc chính.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Băng Giám ch.2 Cốt Pháp"
+      ],
+      "modernFalseFriendVi": "Xem cốt qua tư thế/góc chuẩn, cấm phán đoán bệnh lý hay giàu nghèo.",
+      "schools": [
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "眉",
+      "simplifiedChar": "眉",
+      "hanViet": "mi",
+      "lucThu": "TUONG_HINH",
+      "radical": "目",
+      "etymologySource": "Thuyết Văn Giải Tự (目部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Dải lông phía trên mắt che mồ hôi và định biểu cảm vùng Ấn Đường.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Bảo Thọ Quan",
+        "FACS: AU1/AU4"
+      ],
+      "modernFalseFriendVi": "Lông mày dễ đổi do tỉa/vẽ; đọc biểu cảm động chuẩn hơn hình tĩnh.",
+      "schools": [
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "目",
+      "simplifiedChar": "目",
+      "hanViet": "mục",
+      "lucThu": "TUONG_HINH",
+      "radical": "目",
+      "etymologySource": "Thuyết Văn Giải Tự (目部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình con mắt mở ngang nhìn rõ; cửa sổ phản ánh độ tập trung của Thần.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Băng Giám ch.1 Thần",
+        "Đông Y: Can khai khiếu"
+      ],
+      "modernFalseFriendVi": "Ảnh tĩnh thiếu ngủ làm mắt mệt nhất thời, không phản ánh trọn đời.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "鼻",
+      "simplifiedChar": "鼻",
+      "hanViet": "tỵ",
+      "lucThu": "HINH_THANH",
+      "radical": "鼻",
+      "etymologySource": "Thuyết Văn Giải Tự (鼻部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cơ quan khứu giác trung tâm Trung Đình; rất nhạy với méo góc chụp cận selfie.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Trung Nhạc",
+        "Ward 2018: méo ~30% ở 30 cm"
+      ],
+      "modernFalseFriendVi": "Chụp gần ~30 cm làm mũi phình cảm giác — hệ thống tự ngắt tỷ lệ mũi tĩnh.",
+      "schools": [
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "口",
+      "simplifiedChar": "口",
+      "hanViet": "khẩu",
+      "lucThu": "TUONG_HINH",
+      "radical": "口",
+      "etymologySource": "Thuyết Văn Giải Tự (口部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Miệng để ăn nói và trao đổi; biểu thị độ rõ ràng của lời và kỷ luật ngôn ngữ.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Xuất Nạp Quan",
+        "FACS: AU12/AU15/AU20"
+      ],
+      "modernFalseFriendVi": "Nét khóe miệng phản ánh thói quen biểu cảm hiện tại hơn là số mệnh cố định.",
+      "schools": [
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "耳",
+      "simplifiedChar": "耳",
+      "hanViet": "nhĩ",
+      "lucThu": "TUONG_HINH",
+      "radical": "耳",
+      "etymologySource": "Thuyết Văn Giải Tự (耳部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hình vành tai lắng nghe; trong cổ pháp liên kết với khả năng tiếp nhận tĩnh tại.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Thải Thính Quan",
+        "Đông Y: Thận khai khiếu"
+      ],
+      "modernFalseFriendVi": "Chưa có bằng chứng khoa học nối cỡ tai với tuổi thọ hay giàu có.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "dong_y_van_khi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "聲",
+      "simplifiedChar": "声",
+      "hanViet": "thanh",
+      "lucThu": "HINH_THANH",
+      "radical": "耳",
+      "etymologySource": "Thuyết Văn Giải Tự (耳部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Âm vang phát ra chạm tới tai nghe; trụ cột Thanh Âm (ch.6 Băng Giám).",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Băng Giám ch.6 Thanh Âm",
+        "Âm học: F0/HNR/Jitter"
+      ],
+      "modernFalseFriendVi": "Ảnh tĩnh KHÔNG đo được thanh âm; phải thu mẫu giọng ngắn riêng tại chỗ.",
+      "schools": [
+        "nhan_tuong_hoc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "心",
+      "simplifiedChar": "心",
+      "hanViet": "tâm",
+      "lucThu": "TUONG_HINH",
+      "radical": "心",
+      "etymologySource": "Thuyết Văn Giải Tự (心部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Trái tim trung tâm điều phối; tầng cao nhất trong thứ bậc Hình < Khí < Thần < Tâm.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Tâm Tướng Thiên",
+        "Đông Y: Tâm tạng"
+      ],
+      "modernFalseFriendVi": "Cổ pháp khẳng định Tâm chuyển được Tướng qua hành vi nhất quán.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "dong_y_van_khi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "志",
+      "simplifiedChar": "志",
+      "hanViet": "chí",
+      "lucThu": "HOI_Y",
+      "radical": "心",
+      "etymologySource": "Thuyết Văn Giải Tự (心部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Hướng đi bền vững do lòng đã chọn định; động lực giúp người vượt giới hạn t_0.",
+      "eraOrSchoolShifts": [
+        "Đông Y: ngũ chí",
+        "Chu Dịch: lập chí"
+      ],
+      "modernFalseFriendVi": "Chí là lựa chọn chủ động tại t_now, không có sẵn trên ảnh khuôn mặt.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "dong_y_van_khi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "誠",
+      "simplifiedChar": "诚",
+      "hanViet": "thành",
+      "lucThu": "HINH_THANH",
+      "radical": "言",
+      "etymologySource": "Thuyết Văn Giải Tự (言部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Lời nói đi liền thực hiện không gian dối; điểm tựa giữ sự nhất quán trước sau.",
+      "eraOrSchoolShifts": [
+        "Nhân Tướng: Thần–Tâm nhất quán",
+        "Trung Dung: Thành giả thiên chi đạo"
+      ],
+      "modernFalseFriendVi": "Tính chân thành phải kiểm qua hành vi thời gian dài, không qua ấn tượng đầu.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "老",
+      "simplifiedChar": "老",
+      "hanViet": "lão",
+      "lucThu": "CHUYEN_CHU",
+      "radical": "老",
+      "etymologySource": "Thuyết Văn Giải Tự (老部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cặp chữ Chuyển chú kinh điển trong Thuyết Văn (老↔考): người lớn tuổi nhiều trải nghiệm.",
+      "eraOrSchoolShifts": [
+        "Hoàng Cực: chu kỳ thành–lão",
+        "Đông Y: dưỡng sinh"
+      ],
+      "modernFalseFriendVi": "Trong cổ văn, chữ 'lão' chỉ độ chín và uy tín kinh nghiệm chứ không chỉ già yếu.",
+      "schools": [
+        "chu_dich",
+        "dong_y_van_khi",
+        "hoang_cuc"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "考",
+      "simplifiedChar": "考",
+      "hanViet": "khảo",
+      "lucThu": "CHUYEN_CHU",
+      "radical": "老",
+      "etymologySource": "Thuyết Văn Giải Tự (老部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Cặp chữ Chuyển chú kinh điển với 老 (Thuyết Văn: 考老也): đối chiếu lâu bền và kiểm chứng.",
+      "eraOrSchoolShifts": [
+        "Nghiên cứu cổ tịch: khảo chứng",
+        "Tự điển: Chuyển chú mẫu"
+      ],
+      "modernFalseFriendVi": "Không chỉ là 'thi cử' (khảo thí); gốc là soi chiếu bền bỉ để kiểm thật.",
+      "schools": [
+        "chu_dich",
+        "hoang_cuc",
+        "thiet_ban"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "能",
+      "simplifiedChar": "能",
+      "hanViet": "năng",
+      "lucThu": "GIA_TA",
+      "radical": "肉",
+      "etymologySource": "Thuyết Văn Giải Tự (肉部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Gốc vẽ hình con gấu khỏe, mượn âm chỉ năng lực gánh vác và khả năng làm được.",
+      "eraOrSchoolShifts": [
+        "Mọi trường phái: thực năng tại t_now",
+        "Nhân Tướng: hành vi thực"
+      ],
+      "modernFalseFriendVi": "Không lẫn 'năng lực' với 'tướng mạo bề ngoài'; phải đo bằng việc làm thật.",
+      "schools": [
+        "nhan_tuong_hoc",
+        "bat_tu",
+        "tu_vi"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "來",
+      "simplifiedChar": "来",
+      "hanViet": "lai",
+      "lucThu": "GIA_TA",
+      "radical": "木",
+      "etymologySource": "Thuyết Văn Giải Tự (木部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Gốc vẽ cây lúa mì, mượn âm chỉ sự tiến tới gần hoặc thời cơ sắp đến.",
+      "eraOrSchoolShifts": [
+        "Hoàng Cực/Chu Dịch: vãng lai",
+        "Lục Hào: lai tình"
+      ],
+      "modernFalseFriendVi": "Nhắc nguyên tắc đọc cổ văn: tránh chiết tự thô vào chữ Giả tá.",
+      "schools": [
+        "chu_dich",
+        "hoang_cuc",
+        "mai_hoa"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "順",
+      "simplifiedChar": "顺",
+      "hanViet": "thuận",
+      "lucThu": "HINH_THANH",
+      "radical": "頁",
+      "etymologySource": "Thuyết Văn Giải Tự (頁部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Nét mặt và dòng khí đi xuôi chiều không gượng ép; thuận nhịp giúp giảm ma sát.",
+      "eraOrSchoolShifts": [
+        "Chu Dịch: thuận thiên",
+        "Phong Thủy: thuận thế"
+      ],
+      "modernFalseFriendVi": "Thuận không phải 'thụ động cam chịu'; là nương theo quy luật để điều hướng.",
+      "schools": [
+        "chu_dich",
+        "phong_thuy",
+        "bat_tu"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    },
+    {
+      "char": "逆",
+      "simplifiedChar": "逆",
+      "hanViet": "nghịch",
+      "lucThu": "HINH_THANH",
+      "radical": "辵",
+      "etymologySource": "Thuyết Văn Giải Tự (辵部)",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/01",
+      "ancientCoreSenseVi": "Đi ngược dòng chảy tự nhiên; tạo lực cản lớn hoặc cần chế hóa khéo léo.",
+      "eraOrSchoolShifts": [
+        "Bát Tự: nghịch vận",
+        "Đông Y: khí nghịch"
+      ],
+      "modernFalseFriendVi": "Nghịch không mặc định 'thảm họa'; nghịch thế có kỷ luật vẫn tạo đột phá.",
+      "schools": [
+        "bat_tu",
+        "dong_y_van_khi",
+        "chu_dich"
+      ],
+      "sourceLicenseSpdx": "PUBLIC-DOMAIN"
+    }
+  ]
+}
