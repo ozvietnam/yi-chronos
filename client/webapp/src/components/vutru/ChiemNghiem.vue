@@ -115,13 +115,13 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
         <circle class="day" :cx="x2(180)" cy="62" r="4" />
 
         <text x="0" y="86" class="trai">Kinh Dịch, 12 quẻ của 12 tháng</text>
-        <g v-for="q in ba.kinhDich" :key="q.nhan" :transform="`translate(${f(x2(q.giua) - 9)} 92)`" :style="{ color: q.nhan === 'Phục' ? 'var(--accent-gold)' : mau('kinh_dich') }" :class="{ nhat: q.nhan !== 'Phục' }">
+        <g v-for="q in ba.kinhDich" :key="q.nhan" :transform="`translate(${f(x2(q.giua) - 9)} 92)`" :style="{ color: q.nhan === 'Phục' ? 'var(--read-han)' : mau('kinh_dich') }" :class="{ nhat: q.nhan !== 'Phục' }">
           <QueHinh v-if="q.giua > 8 && q.giua < 352" :hao="q.hao" :rong="18" :ten="q.nhan" />
         </g>
         <text :x="x2(180) + 13" y="122" class="chon dau">Phục</text>
 
         <text x="0" y="142" class="trai">Hoàng Cực, 64 quẻ</text>
-        <rect v-for="(o, i) in ba.hoangCuc" :key="i" :x="f(x2(o.dau))" y="148" :width="f(x2(o.cuoi - o.dau) - 0.7)" height="13" :fill="o.nhan === 'Phục' ? 'var(--accent-gold)' : mau('hoang_cuc')" :opacity="o.nhan === 'Phục' ? 1 : o.hao[0] ? 0.75 : 0.2" />
+        <rect v-for="(o, i) in ba.hoangCuc" :key="i" :x="f(x2(o.dau))" y="148" :width="f(x2(o.cuoi - o.dau) - 0.7)" height="13" :fill="o.nhan === 'Phục' ? 'var(--read-han)' : mau('hoang_cuc')" :opacity="o.nhan === 'Phục' ? 1 : o.hao[0] ? 0.75 : 0.2" />
         <text :x="x2(180) + 9" y="173" class="chon dau">Phục</text>
 
         <text x="0" y="186" class="trai">Kỳ Môn</text>
@@ -206,7 +206,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   flex-direction: column;
   min-width: 0;
   padding: 18px 18px 20px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--read-border);
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.2);
 }
@@ -214,25 +214,25 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   margin: 0 0 10px;
   font-size: 1.12rem;
   line-height: 1.35;
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
 }
 .dieu > p {
   margin: 10px 0 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font-size: 0.94rem;
   line-height: 1.62;
 }
 .dieu strong {
-  color: var(--text-primary);
+  color: var(--read-text);
   font-weight: 600;
 }
 .dieu .hoi {
   margin: 14px 0 16px;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent-teal);
+  border-left: 3px solid var(--read-jade);
   background: rgba(91, 229, 211, 0.07);
   border-radius: 0 8px 8px 0;
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .hinh {
   display: block;
@@ -243,7 +243,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   overflow: visible;
 }
 .hinh text {
-  fill: var(--text-secondary);
+  fill: var(--read-text-soft);
   font-size: 10.5px;
   text-anchor: middle;
 }
@@ -258,14 +258,14 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   text-anchor: end;
 }
 .hinh text.chon {
-  fill: var(--accent-gold);
+  fill: var(--read-han);
   font-weight: 700;
 }
 .hinh .tren {
-  fill: var(--text-primary);
+  fill: var(--read-text);
 }
 .tia {
-  stroke: var(--accent-gold);
+  stroke: var(--read-han);
   stroke-width: 1.4;
   stroke-dasharray: 4 3;
 }
@@ -285,47 +285,47 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 }
 .ngay {
   fill: none;
-  stroke: var(--accent-gold-soft);
+  stroke: var(--read-heading);
   stroke-width: 2;
 }
 .day,
 .mt {
-  fill: var(--accent-gold);
+  fill: var(--read-han);
 }
 .nhat {
   opacity: 0.45;
 }
 .noi path {
   fill: none;
-  stroke: var(--text-muted);
+  stroke: var(--read-text-dim);
   stroke-width: 1.2;
 }
 .noi {
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
 }
 .noi .o-thang {
   fill: rgba(255, 255, 255, 0.04);
-  stroke: var(--border-soft);
+  stroke: var(--read-border);
 }
 .noi .o-tien {
-  fill: var(--text-muted);
+  fill: var(--read-text-dim);
 }
 .noi .ten-que {
   font-size: 9.5px;
 }
 .noi.chinh {
-  color: var(--accent-gold);
+  color: var(--read-han);
 }
 .noi.chinh path,
 .noi.chinh .o-thang {
-  stroke: var(--accent-gold);
+  stroke: var(--read-han);
 }
 .noi.chinh .o-tien,
 .noi.chinh .ten-que {
-  fill: var(--accent-gold);
+  fill: var(--read-han);
 }
 .truc {
-  stroke: var(--text-muted);
+  stroke: var(--read-text-dim);
 }
 .cung path {
   fill: rgba(183, 156, 242, 0.08);
@@ -336,7 +336,7 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
   stroke: #b79cf2;
 }
 .cung.dang text {
-  fill: var(--text-primary);
+  fill: var(--read-text);
   font-weight: 700;
 }
 .cung .chi,
@@ -357,35 +357,35 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 .xem {
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--read-border-strong);
   border-radius: 999px;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   font: inherit;
   font-size: 0.84rem;
   cursor: pointer;
 }
 .chon-tiet button[aria-pressed="true"] {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold-soft);
+  border-color: var(--read-han);
+  color: var(--read-heading);
 }
 .chon-tiet button:hover,
 .xem:hover {
-  border-color: var(--accent-gold);
+  border-color: var(--read-han);
 }
 .chon-tiet button:focus-visible,
 .xem:focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--read-han);
   outline-offset: 2px;
 }
 .xem {
   align-self: flex-start;
   margin-top: auto;
-  color: var(--text-primary);
+  color: var(--read-text);
 }
 .ket b {
   display: block;
-  color: var(--text-primary);
+  color: var(--read-text);
   font-weight: 600;
 }
 .the-mon {
@@ -404,23 +404,23 @@ const matTroi = computed(() => diem(gocVongNam(props.luc.mat_troi.kinh_do), 60))
 .gom {
   margin-top: 18px;
   padding: 18px 20px;
-  border: 1px dashed var(--border-accent);
+  border: 1px dashed var(--read-border-strong);
   border-radius: 12px;
   text-align: center;
 }
 .gom p {
   max-width: 68ch;
   margin: 8px auto 0;
-  color: var(--text-secondary);
+  color: var(--read-text-soft);
   line-height: 1.62;
 }
 .gom .gom-cau {
   margin-top: 0;
-  color: var(--accent-gold-soft);
+  color: var(--read-heading);
   font-size: 1.14rem;
 }
 .gom .nho {
-  color: var(--text-muted);
+  color: var(--read-text-dim);
   font-size: 0.86rem;
 }
 @media (max-width: 900px) {
