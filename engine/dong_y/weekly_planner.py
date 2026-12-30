@@ -249,8 +249,8 @@ def build_weekly_plan(
         days=days,
         summary=summary,
         iron_rule=(
-            "🪷 Iron Rule: Lịch là KHUNG, không ép. Anh chọn ngày nào áp dụng phù hợp. "
-            "KHÔNG predict bệnh ngày X. Mục đích: dưỡng tạng trước khi cần."
+            "🪷 Nguyên tắc đọc đồng dạng: Lịch là khung tham khảo, không ép buộc. "
+            "Chọn ngày áp dụng phù hợp, không dự đoán bệnh theo ngày — mục đích là dưỡng tạng chủ động."
         ),
     )
 
@@ -259,7 +259,7 @@ def render_weekly_markdown(result: WeeklyPlannerResult) -> str:
     """Render markdown."""
     lines = [
         f"# 📅 Lịch Dưỡng Sinh 7 Ngày — bắt đầu {result.start_date}\n",
-        f"**Day Master:** {result.day_master} ({result.day_master_element})\n",
+        f"**Nhật chủ:** {result.day_master} ({result.day_master_element})\n",
         f"{result.summary}\n",
         "---\n",
     ]
