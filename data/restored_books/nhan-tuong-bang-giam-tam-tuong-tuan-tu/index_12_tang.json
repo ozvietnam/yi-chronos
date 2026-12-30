@@ -78,7 +78,7 @@
           "claim_id": "clm-nt-bg-c1-than-cot-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Nếu ánh mắt mỏi tạm thời do thiếu ngủ hoặc ánh sáng kém (anh_sang_kem=true hoặc thieu_ngu=true), tạm hoãn kết luận thần khí.",
+          "statement_vi": "Nếu ánh mắt mỏi tạm thời do thiếu ngủ hoặc ánh sáng kém, tạm hoãn kết luận thần khí.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -215,7 +215,7 @@
           "claim_id": "clm-nt-bg-c2-cuong-nhu-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi biết kết hợp cương với chu mật (co_ky_luat_chu_mat=true), thiên hướng bộc trực chuyển thành năng lực thực thi bền vững.",
+          "statement_vi": "Khi biết kết hợp cương với chu mật, thiên hướng bộc trực chuyển thành năng lực thực thi bền vững.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -348,7 +348,7 @@
           "claim_id": "clm-nt-bg-c3-dung-mao-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi giữ tư thế đĩnh đạc và sinh hoạt điều độ (tu_the_vung=true), ấn tượng tổng thể cải thiện rõ dù thể trạng khác nhau.",
+          "statement_vi": "Khi giữ tư thế đĩnh đạc và sinh hoạt điều độ, ấn tượng tổng thể cải thiện rõ dù thể trạng khác nhau.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -476,7 +476,7 @@
           "claim_id": "clm-nt-bg-c4-tinh-thai-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi một biểu hiện khó coi chỉ mang tính nhất thời (chi_la_thoi_thai=true), không được dùng nó để đóng đinh nhân cách.",
+          "statement_vi": "Khi một biểu hiện khó coi chỉ mang tính nhất thời, không được dùng nó để đóng đinh nhân cách.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -741,7 +741,7 @@
           "claim_id": "clm-nt-bg-c6-thanh-am-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi người nói đang mệt hoặc khan tiếng do thời tiết (khan_tieng_tam_thoi=true), không đọc sự khàn đục thành khí chất.",
+          "statement_vi": "Khi người nói đang mệt hoặc khan tiếng do thời tiết, không đọc sự khàn đục thành khí chất.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -874,7 +874,7 @@
           "claim_id": "clm-nt-bg-c7-khi-sac-chu-ky-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi chụp dưới đèn vàng hoặc vừa thức khuya (anh_sang_kem=true hoặc thieu_ngu=true), độ lệch màu phản ánh môi trường/nhịp nghỉ chứ không phản ánh vận hạn.",
+          "statement_vi": "Khi chụp dưới đèn vàng hoặc vừa thức khuya, độ lệch màu phản ánh môi trường/nhịp nghỉ chứ không phản ánh vận hạn.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -1006,7 +1006,7 @@
           "claim_id": "clm-nt-tt-tri-tuc-va-tu-tam-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Chỉ khi hành vi nhất quán trước sau (hanh_vi_nhat_quan=true) thì sự điềm tĩnh mới là dấu hiệu trưởng thành thực sự.",
+          "statement_vi": "Chỉ khi hành vi nhất quán trước sau thì sự điềm tĩnh mới là dấu hiệu trưởng thành thực sự.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -1139,7 +1139,7 @@
           "claim_id": "clm-nt-xunzi-co-thanh-hinh-di-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Chỉ khi xét hành động và đường lối rèn luyện (xet_hanh_vi_thuc=true) mới có căn cứ nhận định khách quan.",
+          "statement_vi": "Chỉ khi xét hành động và đường lối rèn luyện mới có căn cứ nhận định khách quan.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
@@ -1263,7 +1263,7 @@
           "claim_id": "clm-nt-nldt-thanh-am-va-chi-ban-tay-r",
           "claim_type": "REVERSAL_BOUNDARY",
           "school": "nhan_tuong_hoc",
-          "statement_vi": "Khi kết cấu tay lệch với thực chứng hành vi (xet_hanh_vi_thuc=true), luôn ưu tiên năng lực và hành vi thực tế.",
+          "statement_vi": "Khi kết cấu tay lệch với thực chứng hành vi, luôn ưu tiên năng lực và hành vi thực tế.",
           "epistemic_tier": "TIER_C_HERITAGE_CONSENSUS"
         }
       ],
