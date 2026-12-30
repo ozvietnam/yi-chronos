@@ -5,6 +5,7 @@
   "subject_id": "kinh_dich",
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
   "source_url": "https://zh.wikisource.org/wiki/%E4%BA%AC%E6%B0%8F%E6%98%93%E5%82%B3",
   "pages": 10,
   "total_pages": 10,
