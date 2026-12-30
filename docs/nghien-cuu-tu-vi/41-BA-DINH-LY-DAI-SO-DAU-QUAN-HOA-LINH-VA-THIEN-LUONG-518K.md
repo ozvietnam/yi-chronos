@@ -48,6 +48,6 @@ Quét đủ **`8.640`** bộ `(can chi × tháng × giờ)` × `60` = **`518.400
 - **`5` bậc tuổi (`bac_tuoi`):** chia đều tuyệt đối **`12` năm / `60` năm** (**`103.680` lá = `20,0%`** mỗi bậc `1..5`).
 - **`am_duong_thuan_nghich`:** chia đôi tuyệt đối **`259.200` thuận lý (`50,0%`)** / **`259.200` nghịch lý (`50,0%`)**.
 - **Cặp vòng `(Mệnh → Thân)` theo Thái Tuế (`4 × 4 = 16` cặp lý thuyết):**
-  - Chỉ **`8 / 16` cặp** tồn tại, mỗi cặp đúng **`64.800` lá (`12,5%`)** (`Thái Tuế ↔ Thái Tuế / Tuế Phá` và `Thiếu Dương ↔ Thiếu Dương / Thiếu Âm`).
-  - **`8 / 16` cặp bất khả (`0 / 518.400`)** do `Thân − Mệnh ≡ 2 · giờ (mod 12)` luôn là số chẵn nên không bao giờ lệch `1` hoặc `3 (mod 4)`.
+  - Chỉ **`8 / 16` cặp** tồn tại, mỗi cặp đúng **`64.800` lá (`12,5%`)** (mọi cặp có hướng trong `{Thái Tuế, Tuế Phá}²` và `{Thiếu Dương, Thiếu Âm}²`, gồm cả `Tuế Phá → Tuế Phá` và `Thiếu Âm → Thiếu Âm`).
+  - **`8 / 16` cặp bất khả (`0 / 518.400`)** do `Thân − Mệnh ≡ 2 · hi (mod 12)` (`hi` đếm từ `0`: `Tý = 0..Hợi = 11`, tức `2 · (H − 1)`) luôn là số chẵn nên không bao giờ lệch `1` hoặc `3 (mod 4)`.
 - **Động lực đời người (`dong_luc_doi_nguoi` khác `null`):** kích hoạt đúng **`129.600 / 518.400` (`25,0%` = `1/4`)**, gồm `64.800` lá `Thái Tuế → Tuế Phá` và `64.800` lá `Tuế Phá → Thái Tuế`.
