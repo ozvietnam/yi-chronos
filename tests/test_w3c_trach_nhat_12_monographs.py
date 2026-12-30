@@ -20,7 +20,7 @@ from engine.yi_wiki.strata12_ratchet import (
 
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _CAMPBELL_RE = re.compile(r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered", re.IGNORECASE)
-_FORBIDDEN_DEV_TOKENS = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
+_FORBIDDEN_DEV_TOKENS = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII", "sxtwl")
 
 _PACK_PATH = (
     Path(__file__).resolve().parents[1]
