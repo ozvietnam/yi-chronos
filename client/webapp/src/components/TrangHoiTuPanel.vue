@@ -125,7 +125,10 @@ const selectedZi = computed(() => {
 const cleanNote = (txt) => String(txt || "")
   .replace(/早\s*\/\s*晚子/g, "Tý sớm / Tý muộn")
   .replace(/早子/g, "Tý sớm")
-  .replace(/晚子/g, "Tý muộn");
+  .replace(/晚子/g, "Tý muộn")
+  .replace(/\bADR-0042\s*:\s*/gi, "Lưu ý đối chiếu: ")
+  .replace(/\bADR-\d{4}\s*:?\s*/gi, "")
+  .replace(/\bTRỤC\s+T_Q\b/gi, (m) => (m === m.toUpperCase() ? "TRỤC CÂU HỎI" : "trục câu hỏi"));
 
 function formatApiError(errBody, status) {
   const detail = errBody?.detail;
@@ -159,7 +162,7 @@ const axesList = computed(() => {
   return [
     {
       key: "t_0",
-      code: "t₀",
+      code: "Gốc",
       title: "Bản mệnh gốc",
       subtitle: "Tử Vi · Bát Tự · Hà Lạc · Thiết Bản · Thần Số",
       countLabel: `${t0Loaded.length}/${t0Schools.length} môn`,
@@ -170,7 +173,7 @@ const axesList = computed(() => {
     },
     {
       key: "t_query",
-      code: "t_q",
+      code: "Hỏi",
       title: "Thời điểm hỏi",
       subtitle: "Kỳ Môn · Lục Hào · Mai Hoa · Đại Lục Nhâm",
       countLabel: tqActive ? `${tqLoaded.length}/${tqSchools.length} môn` : "Chưa bật",
@@ -181,7 +184,7 @@ const axesList = computed(() => {
     },
     {
       key: "t_now",
-      code: "t_n",
+      code: "Nay",
       title: "Không gian & Lịch",
       subtitle: "Hoàng Cực · Đông Y Vận Khí · Phong Thủy · Trạch Nhật",
       countLabel: `${tnLoaded.length}/${tnSchools.length} môn`,
@@ -515,7 +518,7 @@ onBeforeUnmount(() => {
 
       <div class="ht-control-grid">
         <label class="ht-field ht-field-wide">
-          <span>Câu hỏi quyết định (bật 4 môn chiêm sự trục t<sub>q</sub>)</span>
+          <span>Câu hỏi quyết định (bật 4 môn chiêm sự trục câu hỏi)</span>
           <input
             v-model="queryTopic"
             type="text"
@@ -607,7 +610,7 @@ onBeforeUnmount(() => {
     </p>
 
     <template v-if="report">
-      <p v-if="report.adr0042_note" class="ht-adr-note">{{ report.adr0042_note }}</p>
+      <p v-if="report.adr0042_note" class="ht-adr-note">{{ cleanNote(report.adr0042_note) }}</p>
       <p v-else-if="isEarlyZiWindow && report.active_convention?.note_vi" class="ht-zi-note">
         {{ cleanNote(report.active_convention.note_vi) }}
       </p>

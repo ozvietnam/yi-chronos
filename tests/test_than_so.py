@@ -651,6 +651,73 @@ def test_disclaimer_forbids_betting_and_medical():
     assert "y tế" in d or "chẩn bệnh" in d
 
 
+def test_deep_reading_and_method_audit_vietnamese_clean(monkeypatch):
+    """Khóa Việt hóa Ca 301 Vòng 3 (CA301V2-P1-04): sạch mã nội bộ/tiếng Anh & không rò '()'."""
+    from engine.than_so import deep_reading as dr
+    from engine.than_so.library import balliett_birth_digit
+
+    res = cast_than_so("Nguyễn Văn An", "1990-03-12", include_chaldean=True)
+    deep = res["deep_reading"]
+    audit = res["method_audit"]
+
+    assert deep["method"] == "Đọc cấu trúc → Khoảng lệch → Gợi ý điều chỉnh"
+    assert audit["name_vi"] == "Kiểm chứng công thức Đường đời"
+    assert audit["expression"]["name_vi"] == "Kiểm chứng Sứ Mệnh (rút từng phần tên)"
+
+    user_texts = [
+        deep["method"],
+        deep["disclaimer"],
+        *deep["synthesis"]["steps"],
+        *deep["layers"]["forbid"],
+        deep["layers"]["cheiro_birth_layers"]["note"],
+        deep["layers"]["balliett_tone"]["read"],
+        deep["layers"]["balliett_tone"]["gap"],
+        deep["layers"]["balliett_tone"]["improve"],
+        deep["core"]["birthday"]["read"],
+        deep["core"]["birthday"]["cheiro_birth"]["dong_dang"],
+        audit["name_vi"],
+        audit["note"],
+        audit["expression"]["name_vi"],
+        audit["expression"]["note"],
+        balliett_birth_digit(7, 11, 1838)["note_vi"],
+    ]
+    forbidden = (
+        "READ→GAP→IMPROVE",
+        "Iron Rule",
+        "dual lens",
+        "present BOTH",
+        "ADR-",
+        "CONFLICT:",
+        "Life Path",
+        "Birth Day",
+        "Expression",
+        "Spiritual Birthday",
+        "birth digit",
+        "Method A",
+        "Shortcut",
+        "Master/Karmic",
+        "()",
+    )
+    for txt in user_texts:
+        for bad in forbidden:
+            assert bad not in txt, f"rò '{bad}' trong: {txt}"
+        assert "READ" not in txt and "GAP" not in txt and "IMPROVE" not in txt
+
+    # Nếu ex_tone trả màu rỗng vẫn ẩn cặp ngoặc ()
+    monkeypatch.setattr(dr, "resolve_balliett_tone", lambda _v: {"colors": []})
+    res_empty = dr.compose_deep_reading(
+        res["core"],
+        res["extended"],
+        res["cycles"],
+        birth_day=12,
+        birth_month=3,
+        birth_year=1990,
+    )
+    bt_read = res_empty["layers"]["balliett_tone"]["read"]
+    assert "Sứ Mệnh 3." in bt_read
+    assert "()" not in bt_read
+
+
 def test_than_so_master_dir_falls_back_when_volume_stale(tmp_path):
     """VPS volume may have partial data/than_so/master — prefer embedded_data."""
     import shutil

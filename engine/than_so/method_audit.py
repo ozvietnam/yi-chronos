@@ -46,7 +46,7 @@ def expression_name_audit(name: str, name_order: str = "vn", system: str = "pyth
     karmic_in_parts = [p.get("karmic_debt") for p in (decoz.get("parts") or []) if p.get("karmic_debt")]
     karmic_hidden = bool(karmic_in_parts) and not flat.get("karmic_debt")
     return {
-        "name_vi": "Kiểm chứng Expression (rút từng phần tên)",
+        "name_vi": "Kiểm chứng Sứ Mệnh (rút từng phần tên)",
         "decoz_per_part": {
             "value": decoz["value"],
             "raw": decoz["raw"],
@@ -67,7 +67,7 @@ def expression_name_audit(name: str, name_order: str = "vn", system: str = "pyth
         "karmic_hidden_by_flat": karmic_hidden,
         "note": (
             "Chuẩn YI = Decoz: rút từng phần Họ/Đệm/Tên rồi cộng. "
-            "Cộng tràn cả chuỗi có thể lệch số cuối hoặc che Master/Karmic từng phần."
+            "Cộng tràn cả chuỗi có thể lệch số cuối hoặc che số chủ đạo/bài học kèm từng phần."
         ),
     }
 
@@ -90,7 +90,7 @@ def method_audit(
         and correct["karmic_debt"] not in (s1.get("karmic_debt"), s2.get("karmic_debt"))
     )
     out = {
-        "name_vi": "Kiểm chứng công thức Life Path",
+        "name_vi": "Kiểm chứng công thức Đường đời",
         "decoz_method_a": {
             "value": correct["value"],
             "components": correct["components"],
@@ -103,8 +103,8 @@ def method_audit(
         "diverged": diverged,
         "karmic_hidden_by_shortcut": karmic_hidden,
         "note": (
-            "Chuẩn YI = Decoz Method A (rút riêng tháng/ngày/năm). "
-            "Shortcut có thể trùng số cuối nhưng mất Master/Karmic trung gian."
+            "Chuẩn YI = Decoz cách A (rút riêng tháng/ngày/năm). "
+            "Cách tính tắt có thể trùng số cuối nhưng mất số chủ đạo/bài học kèm trung gian."
         ),
     }
     if name and name.strip():
