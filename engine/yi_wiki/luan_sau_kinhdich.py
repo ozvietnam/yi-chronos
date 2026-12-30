@@ -388,6 +388,142 @@ def _parse_yaml_frontmatter(text: str) -> dict:
     return out
 
 
+_PUBLIC_DESCRIPTION_OVERRIDES: dict[int, str] = {
+    4: 'Quẻ Mông 蒙 — thầy trò khai sáng, giữ tâm thành kính và nguyên tắc "một việc chỉ hỏi một lần".',
+    18: 'Quẻ Cổ 蠱 — nát hỏng cần chấn chỉnh. "Tiên giáp tam nhật, hậu giáp tam nhật": xét căn nguyên trước và lường hậu quả sau.',
+    36: 'Quẻ Minh Di 明夷 — ánh sáng bị che khuất. Khôn trên Ly dưới là mặt trời lặn vào đất: "lợi gian trinh", giữ chính đạo trong gian khó.',
+}
+
+_KEEP_CLASSICAL_HEADING_RE = re.compile(
+    r"^(?:Lời\s+(?:Kinh|Tượng|Thoán)|Trình\s+Di|Chu\s+Hy|Tóm\s+cốt|6\s+[Hh]ào|Hào\s+)",
+    re.I,
+)
+_DROP_SECTION_HEADING_RE = re.compile(
+    r"(?:^|\b)(?:Cross-ref|Bookflow|YI-CHRONOS|Iron\s+Rule|Mai\s+Hoa\s+Sage\s+SOUL|"
+    r"User\s*\+\s*YI-CHRONOS|Engine\s+(?:vs|output|cảnh\s+báo|có\s+quyền|tech\s+debt|lesson|debug))",
+    re.I,
+)
+_INTERNAL_LINE_RE = re.compile(
+    r"(?:Bookflow|YI-CHRONOS|Iron\s+Rule|Cross-ref|engine/[a-z0-9_./]+|"
+    r"\bEngine\s+(?:lesson|output|external_omen|phe_menh_sau|cảnh\s+báo|vs\s+Engine|tech\s+debt|có\s+quyền|debug|architecture)|"
+    r"\bengine\s+(?:interpret\.py|sage|tu_vi|bat_tu|ha_lac|ky_mon|mai_hoa|luc_hao|LLM)\b|"
+    r"Anh\s*\+\s*em|Anh\s+chọn|Q3\s+v\d|yi_lexicon|ho_warning|phe_menh_sau|"
+    r"external_omen|interpret\.py|safety_check\.py|filler\s+rác|"
+    r"\bMaster-Apprentice\b|\bPrivacy\s+paradigm\b|\brefactor\s+paradigm\b|"
+    r"\bSoul\s+refactor\b|\bSAGE\b|\brouting_key\b|"
+    r"privacy\s+incident|audit\s+privacy|Privacy:\s+thông\s+báo|blame-free\s+postmortem|"
+    r"PR\s+approved|ticket\s+linked|hot\s+feature|pre-prod\s+check|double-test|"
+    r"layout-aware\s+OCR|retry-loop|fix\s+root\s+cause|LLM\s+output|Trị\s+bug|"
+    r"Áp\s+dụng\s+debug|Áp\s+dụng\s+listener)",
+    re.I,
+)
+
+
+def _clean_public_phrase(text: str) -> str:
+    s = str(text or "")
+    s = re.sub(r"\s*[-—–]\s*gốc\s+Iron\s+Rule\s*#[0-9/#,\s]+", "", s, flags=re.I)
+    s = re.sub(r"\s*\((?:gốc|theo)\s+Iron\s+Rule\s*#[0-9/#,\s]+\)", "", s, flags=re.I)
+    s = re.sub(r"\bIron\s+Rule\s*#[0-9/#,\s]+", "nguyên tắc đọc đồng dạng", s, flags=re.I)
+    s = re.sub(r"([—–-]\s*(?:Trình Di|Chu Hy))\s+paradigm\b", r"\1", s, flags=re.I)
+    s = re.sub(r"\bparadigm\b", "nguyên tắc", s, flags=re.I)
+    s = re.sub(r"\brefactor\b", "chỉnh lý", s, flags=re.I)
+    s = re.sub(r"\bMaster-Apprentice\b", "đạo thầy trò", s, flags=re.I)
+    s = re.sub(r"\bCross-ref\b", "tham chiếu", s, flags=re.I)
+    s = re.sub(r" {2,}", " ", s)
+    return s.strip()
+
+
+def _clean_public_description(number: int, desc: str) -> str:
+    if number in _PUBLIC_DESCRIPTION_OVERRIDES:
+        return _PUBLIC_DESCRIPTION_OVERRIDES[number]
+    cleaned = _clean_public_phrase(desc)
+    if _INTERNAL_LINE_RE.search(cleaned):
+        # Cắt bỏ vế chứa ghi chú nội bộ
+        parts = [p.strip() for p in re.split(r"[.;]", cleaned) if p.strip() and not _INTERNAL_LINE_RE.search(p)]
+        cleaned = ". ".join(parts)
+    return cleaned
+
+
+def _clean_public_table_row(line: str) -> str:
+    if not _INTERNAL_LINE_RE.search(line):
+        return _clean_public_phrase(line)
+    # Tách theo ô bảng; trong từng ô bỏ câu/mảnh chứa ghi chú nội bộ để giữ trọn cột Hào & Lời Kinh
+    stripped = line.strip()
+    if not (stripped.startswith("|") and stripped.endswith("|")):
+        return ""
+    cells = stripped[1:-1].split("|")
+    clean_cells: list[str] = []
+    for idx, cell in enumerate(cells):
+        c = cell.strip()
+        if idx == 0:
+            clean_cells.append(_clean_public_phrase(c))
+            continue
+        if not _INTERNAL_LINE_RE.search(c):
+            clean_cells.append(_clean_public_phrase(c))
+            continue
+        # Chỉ giữ phần câu sạch trong ô ghi chú/tâm pháp
+        sents = [p.strip() for p in re.split(r"(?:<br\s*/?>|\s+·\s+|\s+—\s+|\.\s+)", c) if p.strip()]
+        kept = [_clean_public_phrase(p) for p in sents if not _INTERNAL_LINE_RE.search(p)]
+        clean_cells.append(" · ".join(kept) if kept else "—")
+    return "| " + " | ".join(clean_cells) + " |"
+
+
+def _clean_public_hexagram_markdown(body: str) -> str:
+    """Lọc sạch ghi chú nội bộ/dev khỏi bài đọc 64 quẻ trước khi trả ra giao diện người đọc."""
+    out: list[str] = []
+    skip_level = 0
+    for raw_line in body.splitlines():
+        m_hdr = re.match(r"^(#{1,6})\s+(.*)$", raw_line)
+        if m_hdr:
+            lvl = len(m_hdr.group(1))
+            title = m_hdr.group(2).strip()
+            if skip_level and lvl <= skip_level:
+                skip_level = 0
+            if skip_level:
+                continue
+            if _DROP_SECTION_HEADING_RE.search(title) and not _KEEP_CLASSICAL_HEADING_RE.search(title):
+                skip_level = lvl
+                continue
+            clean_title = _clean_public_phrase(title)
+            clean_title = re.sub(r"\s*[-—–]\s*nguyên tắc\s+.*$", "", clean_title, flags=re.I).strip()
+            out.append(f"{m_hdr.group(1)} {clean_title or title}")
+            continue
+
+        if skip_level:
+            continue
+
+        s = raw_line.strip()
+        if s.startswith("|") and s.endswith("|"):
+            cleaned_row = _clean_public_table_row(raw_line)
+            if cleaned_row:
+                out.append(cleaned_row)
+            continue
+
+        if _INTERNAL_LINE_RE.search(raw_line):
+            # Giữ câu sạch cùng dòng nếu là câu bình có dính chú thích ngắn cuối dòng
+            raw_s = raw_line.strip()
+            if re.search(r"[-—–]\s*như\s+privacy\s+incident.*$", raw_s, flags=re.I):
+                cleaned_s = re.sub(r"\s*[-—–]\s*như\s+privacy\s+incident[^.]*\.?", ".", raw_s, flags=re.I)
+                parts_c = [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned_s) if p.strip()]
+                kept_c = [_clean_public_phrase(p) for p in parts_c if not _INTERNAL_LINE_RE.search(p)]
+                if kept_c:
+                    prefix = raw_line[: len(raw_line) - len(raw_line.lstrip())]
+                    out.append(prefix + " ".join(kept_c))
+                continue
+            parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", raw_s) if p.strip()]
+            kept = [_clean_public_phrase(p) for p in parts if not _INTERNAL_LINE_RE.search(p)]
+            if kept and not raw_line.lstrip().startswith(("- **Gốc", "* **Gốc", "> **")):
+                prefix = raw_line[: len(raw_line) - len(raw_line.lstrip())]
+                out.append(prefix + " ".join(kept))
+            continue
+
+        out.append(_clean_public_phrase(raw_line) if raw_line.strip() else "")
+
+    text = "\n".join(out)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
 def _hexagram_slug_to_filename(slug: str, number: int) -> str:
     """Map (number, slug) → filename trong quẻ/. Format: NN-slug.md (zero-padded)."""
     return f"quẻ/{number:02d}-{slug}.md"
@@ -410,7 +546,7 @@ def list_hexagrams() -> list[dict]:
             try:
                 text = f.read_text(encoding="utf-8")
                 fm = _parse_yaml_frontmatter(text)
-                description = fm.get("description", "")
+                description = _clean_public_description(number, fm.get("description", ""))
             except Exception:
                 pass
         out.append({
@@ -718,9 +854,9 @@ def build_hexagram_graph() -> dict:
             if a < b:
                 edges.append({"source": a, "target": b, "type": "thuan", "label": "thuần"})
 
-    # 4. Cross-ref từ frontmatter (lazy — chỉ check kinh_dich refs)
+    # 4. Cross-ref từ frontmatter (dùng bản raw nội bộ để giữ trọn cạnh đồ thị)
     for h in items:
-        detail = get_hexagram(str(h["number"]))
+        detail = _get_hexagram_raw(str(h["number"]))
         if not detail:
             continue
         body = detail.get("body_markdown", "")
@@ -832,13 +968,8 @@ def _extract_daily_excerpt(body: str, max_chars: int = 800) -> str:
     return text
 
 
-def get_hexagram(slug_or_number: str) -> Optional[dict]:
-    """Đọc 1 quẻ theo slug (vd: 'kien', 'thai') hoặc số (vd: '1', '63').
-
-    Returns:
-        {number, slug, name_vi, name_zh, upper, lower, structure_unicode,
-         file, description, body_markdown, has_deep} hoặc None nếu không tìm thấy.
-    """
+def _get_hexagram_raw(slug_or_number: str) -> Optional[dict]:
+    """Đọc nguyên bản markdown 1 quẻ (nội bộ — chỉ dùng cho đồ thị cross-ref)."""
     target_meta = None
     # Try parse số trước
     try:
@@ -882,4 +1013,17 @@ def get_hexagram(slug_or_number: str) -> Optional[dict]:
         "routing_keys": fm.get("routing_keys", []),
         "body_markdown": body,
         "has_deep": filename in _DEEP_QUE_FILES,
+    }
+
+
+def get_hexagram(slug_or_number: str) -> Optional[dict]:
+    """Đọc 1 quẻ theo slug (vd: 'kien', 'thai') hoặc số (vd: '1', '63') — đã lọc sạch ghi chú nội bộ cho người đọc."""
+    raw = _get_hexagram_raw(slug_or_number)
+    if raw is None:
+        return None
+    return {
+        **raw,
+        "description": _clean_public_description(raw["number"], raw["description"]),
+        "routing_keys": [],
+        "body_markdown": _clean_public_hexagram_markdown(raw["body_markdown"]),
     }

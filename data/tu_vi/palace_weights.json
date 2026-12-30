@@ -1,8 +1,8 @@
 {
   "schema_version": "tu_vi_palace_weights_v1",
-  "source": "Q4 p0276 r003-r005 (Phase A Batch 4 thâm nhuần 2026-05-20)",
+  "source": "Tử Vi Đẩu Số Toàn Thư Q4, tr. 276",
   "source_quote_hv": "Phàm cát diệu gia lâm vi phúc mệnh cung, điền trạch thê thiếp quan lộc tứ cung hệ cao cường, nam nữ phúc đức vi thứ cường, tài bạch vi cận cường dã. Thị tướng mạo nô bộc vi ác nhược, hựu hãm chi địa, huynh đệ vi bán hãm cung, hựu vi nhàn cực cung. Tật ách thiên di vi thứ ác sát. Cư miếu vi kỳ.",
-  "paradigm_note": "Quyển 4 Tử Vi Đẩu Số Toàn Thư chia 12 cung thành 6 tầng theo độ mạnh-yếu (5+1+1+1+2+2 = 12 cung). Sao tốt vào cung cường (Mệnh/Phúc/Quan/Điền/Thê) nặng phúc; vào cung ác nhược (Tướng Mạo-Phụ Mẫu/Nô Bộc) giảm phúc. Engine chart_strength dùng weight này nhân với per-star Miếu-Vượng-Hãm score.",
+  "paradigm_note": "Quyển 4 Tử Vi Đẩu Số Toàn Thư chia 12 cung thành 6 tầng theo độ mạnh-yếu (5+1+1+1+2+2 = 12 cung). Sao tốt vào cung cường (Mệnh/Phúc/Quan/Điền/Thê) nặng phúc; vào cung ác nhược (Tướng Mạo-Phụ Mẫu/Nô Bộc) giảm phúc. Bảng điểm sức mạnh lá số nhân hệ số này với điểm Miếu-Vượng-Hãm của từng sao.",
   "tiers": {
     "cao_cường": {
       "weight": 1.5,

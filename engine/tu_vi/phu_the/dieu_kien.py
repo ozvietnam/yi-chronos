@@ -138,7 +138,7 @@ def check_condition(
     """
     # ─── 1. Always-apply keys ───────────────────────────────
     if key in ALWAYS_APPLY:
-        return True, "paradigm chung cho cặp Sao × Vị trí"
+        return True, "Nhận định chung cho cặp Sao × Vị trí"
 
     # ─── 2. Gender-conditional ──────────────────────────────
     if key in GENDER_MALE_KEYS:
@@ -183,7 +183,7 @@ def check_condition(
     if key == "voi_sao_le_phu_ta":
         # phu-ta nhưng LẺ (1 trong 2)
         n = len(TA_HUU & in_pal)
-        return (n == 1, f"có {n} sao đôi Tả-Hữu (1 lẻ = ứng paradigm)" if n == 1
+        return (n == 1, f"có {n} sao đôi Tả-Hữu (1 lẻ đúng điều kiện sách nêu)" if n == 1
                 else f"có {n} sao Tả-Hữu, không lẻ")
 
     if key == "voi_sao_le_phu_ta_+_dao_hoa_nam":
@@ -406,7 +406,7 @@ def check_condition(
         # specific to vị trí Thìn
         chinh = stars["chinh_tinh"]
         has_loc = any(has_hoa(s, "Lộc") for s in chinh)
-        return has_loc, ("có Hóa Lộc (paradigm Thìn)" if has_loc else "không Hóa Lộc")
+        return has_loc, ("có Hóa Lộc (trường hợp tại Thìn)" if has_loc else "không Hóa Lộc")
 
     # voi_vu_khuc_hoa_ki_+_sat
     if key == "voi_vu_khuc_hoa_ki_+_sat":
@@ -475,7 +475,7 @@ def check_condition(
     # ta_huu_xuong_khuc_chia_ra_2_cung — cross palace
     if key == "ta_huu_xuong_khuc_chia_ra_2_cung":
         # 1 cặp ở Phu Thê + cặp khác ở cung khác — đã wire v3 Q12; coarse always show as paradigm chung
-        return True, "paradigm cross-bind (xem chi tiết Engine v3)"
+        return True, "Nhận định liên cung (xem chi tiết phần phân tích liên cung)"
 
     # ─── tuoi-tac / khuyen — non-conditional ─────────────────
     if key in ("khuyen", "khuyen_tuoi", "tuoi_tac", "tinh_chat", "y_nghia",
@@ -488,7 +488,7 @@ def check_condition(
         return ("Đà La" in in_pal,
                 "có Đà La" if "Đà La" in in_pal else "không có Đà La")
     if key == "ki_nhat":
-        return True, "luôn áp dụng (paradigm chung)"
+        return True, "luôn áp dụng (nhận định chung)"
 
     if key == "vu_khuc_hoa_ki":
         cond = has_hoa("Vũ Khúc", "Kỵ")
@@ -501,10 +501,10 @@ def check_condition(
         return cond, ("Cự Môn Hóa Kỵ" if cond else "Cự Môn không Hóa Kỵ")
     if key == "tuat_voi_cu_mon_hoa_ki":
         cond = has_hoa("Cự Môn", "Kỵ")
-        return cond, ("Cự Môn Hóa Kỵ (paradigm Tuất)" if cond else "không")
+        return cond, ("Cự Môn Hóa Kỵ (trường hợp tại Tuất)" if cond else "không")
     if key == "thin_voi_cu_mon_hoa_ki":
         cond = has_hoa("Cự Môn", "Kỵ")
-        return cond, ("Cự Môn Hóa Kỵ (paradigm Thìn)" if cond else "không")
+        return cond, ("Cự Môn Hóa Kỵ (trường hợp tại Thìn)" if cond else "không")
     if key == "thin_voi_hoa_loc_quyen_khoa":
         chinh = stars["chinh_tinh"]
         for star in chinh:
@@ -544,10 +544,10 @@ def check_condition(
 
     # ─── fallback: nếu chứa "hoa_ki" → conditional; ngược lại always
     if "hoa_ki" in key:
-        return False, f"key chưa map — coi như conditional (chưa pass)"
+        return False, "Mục chứa Hóa Kỵ chưa có điều kiện lọc riêng — tạm xếp nhóm chưa khớp"
 
     # Fallback safe: nếu không match pattern → coi là paradigm chung
-    return True, "paradigm chung (key chưa có condition riêng)"
+    return True, "Nhận định chung (mục chưa có điều kiện lọc riêng)"
 
 
 def personalize_vi_tri_paradigm(

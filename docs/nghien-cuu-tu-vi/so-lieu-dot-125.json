@@ -1,0 +1,342 @@
+{
+  "batch": "dot_125",
+  "monograph": "57-DAI-SO-LUU-NGUYET-NGU-HO-DON-VA-TRUNG-DIEP-LUU-TRU.md",
+  "luu_nguyet": {
+    "exact_period_5_years_1984_2043": true,
+    "year_stem_matches_luu_tru_1900_2100": true,
+    "cycle_total_months": 60,
+    "distinct_month_can_chi": 60,
+    "month_stem_counts": {
+      "Bính": 6,
+      "Đinh": 6,
+      "Mậu": 6,
+      "Kỷ": 6,
+      "Canh": 6,
+      "Tân": 6,
+      "Nhâm": 6,
+      "Quý": 6,
+      "Giáp": 6,
+      "Ất": 6
+    },
+    "aux_stars_list": [
+      "Hữu Bật",
+      "Tả Phù",
+      "Văn Khúc",
+      "Văn Xương"
+    ],
+    "aux_stems_detail": {
+      "Bính": {
+        "Khoa": "Văn Xương"
+      },
+      "Mậu": {
+        "Khoa": "Hữu Bật"
+      },
+      "Kỷ": {
+        "Kỵ": "Văn Khúc"
+      },
+      "Tân": {
+        "Khoa": "Văn Khúc",
+        "Kỵ": "Văn Xương"
+      },
+      "Nhâm": {
+        "Khoa": "Tả Phù"
+      }
+    },
+    "aux_stems_count": 5,
+    "aux_months_with_missing_palace": 30,
+    "aux_months_pct": 50.0,
+    "aux_slots_missing": 36,
+    "total_slots": 240,
+    "aux_slots_pct": 15.0,
+    "missing_by_hoa": {
+      "Lộc": {
+        "missing": 0,
+        "total": 60,
+        "pct": 0.0
+      },
+      "Quyền": {
+        "missing": 0,
+        "total": 60,
+        "pct": 0.0
+      },
+      "Khoa": {
+        "missing": 24,
+        "total": 60,
+        "pct": 40.0
+      },
+      "Kỵ": {
+        "missing": 12,
+        "total": 60,
+        "pct": 20.0
+      }
+    },
+    "natal_universe_mentions_phu_tinh_key": false
+  },
+  "luu_tru_algebra": {
+    "xuong_eq_loc_ton_plus_3": true,
+    "khuc_eq_11_minus_loc_ton": true,
+    "xuong_khuc_sum_mod12_eq_2": true,
+    "loc_ton_avoids_tu_mo": true,
+    "xuong_avoids_tu_mo": true,
+    "khuc_avoids_tu_mo": true,
+    "ngu_ho_don_parity_always_matches_branch": true,
+    "loc_ton_mod3_counts": {
+      "2": 5,
+      "0": 5
+    },
+    "loc_ton_branch_counts": {
+      "Dần": 1,
+      "Mão": 1,
+      "Tỵ": 2,
+      "Ngọ": 2,
+      "Thân": 1,
+      "Dậu": 1,
+      "Hợi": 1,
+      "Tý": 1
+    },
+    "stem_pairs_100": {
+      "loc_ton_tptc": 38,
+      "xuong_khuc_hoi": 38,
+      "xuong_vs_khuc_or_disagreement": 0,
+      "xuong_khuc_vs_loc_ton_disagreement": 0,
+      "same_mod3_tptc": 26,
+      "diff_mod3_tptc": 12
+    },
+    "branch_pairs_144": {
+      "nien_giai_tptc": 48,
+      "nien_giai_vs_raw_branch_disagreement": 0
+    },
+    "parity_coupling_3600": {
+      "same_parity": {
+        "total": 1800,
+        "lt": 936,
+        "ng": 1200,
+        "both": 624
+      },
+      "diff_parity": {
+        "total": 1800,
+        "lt": 432,
+        "ng": 0,
+        "both": 0
+      },
+      "total_both": 624,
+      "total_both_pct": 17.3333,
+      "naive_independence_pct": 12.6667,
+      "excess_pct_points": 4.6667
+    },
+    "tu_hoa_phai_comparison": {
+      "mac_dinh": {
+        "hoa_loc_distinct_stars": 10,
+        "hoa_ky_distinct_stars": 10,
+        "hoa_ky_collisions": {},
+        "hoa_loc_same_pairs_100": 10,
+        "hoa_ky_same_pairs_100": 10,
+        "song_loc_bool_pairs_100": 38,
+        "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 30,
+        "luu_nguyet_aux_slots_240": 36
+      },
+      "thien_luong": {
+        "hoa_loc_distinct_stars": 10,
+        "hoa_ky_distinct_stars": 9,
+        "hoa_ky_collisions": {
+          "Thái Âm": [
+            "Ất",
+            "Canh"
+          ]
+        },
+        "hoa_loc_same_pairs_100": 10,
+        "hoa_ky_same_pairs_100": 12,
+        "song_loc_bool_pairs_100": 38,
+        "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 30,
+        "luu_nguyet_aux_slots_240": 36
+      },
+      "toan_thu_ban_dich": {
+        "hoa_loc_distinct_stars": 10,
+        "hoa_ky_distinct_stars": 10,
+        "hoa_ky_collisions": {},
+        "hoa_loc_same_pairs_100": 10,
+        "hoa_ky_same_pairs_100": 10,
+        "song_loc_bool_pairs_100": 38,
+        "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 24,
+        "luu_nguyet_aux_slots_240": 30
+      },
+      "toan_thu_gian_the": {
+        "hoa_loc_distinct_stars": 10,
+        "hoa_ky_distinct_stars": 9,
+        "hoa_ky_collisions": {
+          "Thái Âm": [
+            "Ất",
+            "Canh"
+          ]
+        },
+        "hoa_loc_same_pairs_100": 10,
+        "hoa_ky_same_pairs_100": 12,
+        "song_loc_bool_pairs_100": 38,
+        "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 24,
+        "luu_nguyet_aux_slots_240": 30
+      },
+      "trung_chau": {
+        "hoa_loc_distinct_stars": 10,
+        "hoa_ky_distinct_stars": 10,
+        "hoa_ky_collisions": {},
+        "hoa_loc_same_pairs_100": 10,
+        "hoa_ky_same_pairs_100": 10,
+        "song_loc_bool_pairs_100": 38,
+        "song_loc_extra_from_hoa_loc_beyond_loc_ton": 0,
+        "song_loc_equals_xuong_khuc_hoi_100": true,
+        "luu_nguyet_aux_months_60": 18,
+        "luu_nguyet_aux_slots_240": 24
+      }
+    },
+    "ngu_ho_don_dv_stem_counts_120": {
+      "Bính": 12,
+      "Đinh": 12,
+      "Mậu": 12,
+      "Kỷ": 12,
+      "Canh": 12,
+      "Tân": 12,
+      "Nhâm": 12,
+      "Quý": 12,
+      "Giáp": 12,
+      "Ất": 12
+    },
+    "real_7200_chart_years": {
+      "total": 7200,
+      "counts": {
+        "nien_giai_dong_chieu": 2400,
+        "song_loc": 2736,
+        "xuong_khuc_hoi": 2736,
+        "loc_and_nien_giai": 1248,
+        "song_ky": 720
+      },
+      "rates_pct": {
+        "nien_giai_dong_chieu": 33.3333,
+        "song_loc": 38.0,
+        "xuong_khuc_hoi": 38.0,
+        "loc_and_nien_giai": 17.3333,
+        "song_ky": 10.0
+      }
+    }
+  },
+  "phu_the_dai_van_and_markers": {
+    "hong_loan_thien_hi_always_opposite": true,
+    "marker_hits_per_12_years_all_menh": [
+      4
+    ],
+    "marker_rate_pct": 33.3333,
+    "live_markers_sample_2024_2035_count": 4,
+    "dai_van_phu_the_invariance_checked": true,
+    "dai_van_phu_the_audit_full_3600_distinct_mac_dinh": {
+      "total_dv_palaces": 43200,
+      "dv_with_any_warning": 5350,
+      "dv_with_any_warning_pct": 12.3843,
+      "warn_natal_hoa_ky": 2880,
+      "warn_natal_hoa_ky_pct": 6.6667,
+      "warn_natal_hoa_ky_double_fired": 1080,
+      "warn_natal_hoa_ky_double_pct_of_natal_ky": 37.5,
+      "warn_dv_hoa_ky": 2868,
+      "warn_dv_hoa_ky_pct": 6.6389,
+      "warn_both_natal_and_dv_ky": 398,
+      "dv_hoa_ky_by_star": {
+        "Cự Môn": {
+          "hits": 352,
+          "total": 4320,
+          "pct": 8.1481
+        },
+        "Liêm Trinh": {
+          "hits": 356,
+          "total": 4320,
+          "pct": 8.2407
+        },
+        "Tham Lang": {
+          "hits": 360,
+          "total": 4320,
+          "pct": 8.3333
+        },
+        "Thiên Cơ": {
+          "hits": 360,
+          "total": 4320,
+          "pct": 8.3333
+        },
+        "Thiên Đồng": {
+          "hits": 356,
+          "total": 4320,
+          "pct": 8.2407
+        },
+        "Thái Dương": {
+          "hits": 372,
+          "total": 4320,
+          "pct": 8.6111
+        },
+        "Thái Âm": {
+          "hits": 348,
+          "total": 4320,
+          "pct": 8.0556
+        },
+        "Văn Khúc": {
+          "hits": 0,
+          "total": 4320,
+          "pct": 0.0
+        },
+        "Văn Xương": {
+          "hits": 0,
+          "total": 4320,
+          "pct": 0.0
+        },
+        "Vũ Khúc": {
+          "hits": 364,
+          "total": 4320,
+          "pct": 8.4259
+        }
+      },
+      "dv_hoa_ky_by_menh_pct": {
+        "Tý": 6.4444,
+        "Sửu": 6.4444,
+        "Dần": 6.5,
+        "Mão": 6.5,
+        "Thìn": 6.7778,
+        "Tỵ": 6.7778,
+        "Ngọ": 6.9444,
+        "Mùi": 6.9444,
+        "Thân": 6.6667,
+        "Dậu": 6.6667,
+        "Tuất": 6.5,
+        "Hợi": 6.5
+      }
+    },
+    "dai_van_phu_the_audit_full_3600_distinct_thien_luong": {
+      "total_dv_palaces": 43200,
+      "dv_with_any_warning": 5294,
+      "dv_with_any_warning_pct": 12.2546,
+      "warn_natal_hoa_ky": 2880,
+      "warn_natal_hoa_ky_double_fired": 1080,
+      "warn_dv_hoa_ky": 2872,
+      "warn_dv_hoa_ky_pct": 6.6481,
+      "warn_both_natal_and_dv_ky": 458
+    },
+    "dai_van_phu_the_audit_d15_120_distinct": {
+      "total_dv_palaces": 17280,
+      "dv_with_any_warning": 2136,
+      "dv_with_any_warning_pct": 12.3611,
+      "warn_natal_hoa_ky": 1152,
+      "warn_natal_hoa_ky_pct": 6.6667,
+      "warn_natal_hoa_ky_double_fired": 432,
+      "warn_natal_hoa_ky_double_pct_of_natal_ky": 37.5,
+      "double_fired_by_star": {
+        "Thái Dương": 144,
+        "Liêm Trinh": 144,
+        "Vũ Khúc": 144
+      },
+      "warn_dv_hoa_ky": 1104,
+      "warn_dv_hoa_ky_pct": 6.3889
+    }
+  }
+}
