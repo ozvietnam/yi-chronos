@@ -16,7 +16,7 @@
 
     <!-- Phúc Đức (mộ phần tổ tiên) + Nô Bộc (đối tác / lứa đôi) -->
     <section v-if="tab==='phuc'" class="gd2-card">
-      <p class="gd2-sub">Đọc sâu cung Phúc Đức (phúc ấm tổ tiên) và Nô Bộc (kẻ dưới / đối tác / lứa đôi) — theo Toàn Thư cổ + góc dân gian Việt (ghi rõ nguồn).</p>
+      <p class="gd2-sub">Đọc sâu cung Phúc Đức (phúc ấm tổ tiên) và Nô Bộc (cộng sự / bạn bè / lứa đôi) — theo Toàn Thư cổ + góc dân gian Việt (ghi rõ nguồn).</p>
       <div class="gd2-person" style="max-width:340px;margin:0 auto;">
         <PersonPicker v-model="pbirth" label="Chọn hồ sơ" @picked="p => { pgender = p.gender || pgender; }" />
         <select v-model="pgender" class="gd2-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
@@ -24,7 +24,7 @@
       <button class="gd2-run" :disabled="!pbirth || ploading" @click="runPhuc">{{ ploading ? '⏳ Đang đọc...' : '🏮 Đọc Phúc Đức & Nô Bộc' }}</button>
       <p v-if="perr" class="gd2-err">{{ perr }}</p>
       <div v-if="phuc" class="gd2-result">
-        <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Nô Bộc (đối tác / kẻ dưới / lứa đôi)':phuc.no_boc}" :key="key">
+        <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Nô Bộc (cộng sự / bạn bè / lứa đôi)':phuc.no_boc}" :key="key">
           <h5>{{ key }} — {{ blk.chinh_tinh.join(', ') || 'vô chính diệu' }}</h5>
           <ul><li v-for="(l,i) in blk.luan_co_van" :key="i">{{ l }}</li></ul>
           <div class="gd2-viet">
