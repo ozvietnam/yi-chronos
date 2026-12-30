@@ -31,7 +31,6 @@ from engine.tu_vi.an_sao import (  # noqa: E402
     tieu_han_for_age,
     tu_vi_position,
     van_khuc,
-    van_xuong,
     vong_trang_sinh,
 )
 from engine.tu_vi.sao_q3 import BRANCHES, STEMS, triet, tuan  # noqa: E402
@@ -76,7 +75,7 @@ def run_sweep() -> dict:
     mc_not_in_chinh_tinh_table = sorted(set(_MENH_CHU_BY_BRANCH.values()))
     tc_stars_table = sorted(set(_THAN_CHU_BY_YEAR_BRANCH.values()))
 
-    # Precompute Tiểu Hạn "Trùng Phùng Thái Tuế" (tieu_han == luu_nien_chi) over 120 years (12 chi × 2 giới × 12 tuổi)
+    # Precompute Tiểu Hạn "Trùng Phùng Thái Tuế" (tieu_han == luu_nien_chi) over 288 slots (12 chi × 2 giới × 12 tuổi)
     th_trung_thai_tue: dict[str, dict] = {}
     for g in genders:
         hits = 0
@@ -117,7 +116,6 @@ def run_sweep() -> dict:
                 cuc = cuc_by_menh[menh_i]
                 ts_arr = ts_idx_by_cd[(cuc, direction)]
                 mc_name = menh_chu(menh_i)
-                vx_idx = van_xuong(h)
                 vk_idx = van_khuc(h)
                 tv_list = tv_by_menh_day[menh_i]
 
@@ -155,8 +153,6 @@ def run_sweep() -> dict:
                         mc_bi = chinh[mc_name]
                     elif mc_name == "Lộc Tồn":
                         mc_bi = lt_idx
-                    elif mc_name == "Văn Xương":
-                        mc_bi = vx_idx
                     elif mc_name == "Văn Khúc":
                         mc_bi = vk_idx
                     else:
