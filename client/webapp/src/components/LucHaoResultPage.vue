@@ -1011,13 +1011,13 @@ h3 {
 }
 .jingfang-block h3 {
   margin: 0 0 8px 0;
-  color: var(--accent-teal, var(--read-jade-soft));
+  color: var(--read-jade, var(--read-jade-soft));
   font-size: 16px;
 }
 .jingfang-block h4 {
   margin: 18px 0 8px 0;
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.6px;
   font-weight: 700;
@@ -1025,13 +1025,13 @@ h3 {
 .jf-intro {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft, var(--read-text-soft));
   margin: 0 0 12px 0;
   border-left: 3px solid var(--read-jade);
   padding-left: 12px;
 }
-.jf-intro b { color: var(--accent-gold-soft, #f5e6b1); }
-.jf-intro em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
+.jf-intro b { color: var(--read-heading, #f5e6b1); }
+.jf-intro em { color: var(--read-jade, var(--read-jade-soft)); font-style: normal; }
 
 .jf-summary {
   display: grid;
@@ -1045,18 +1045,18 @@ h3 {
 .jf-cell { display: flex; flex-direction: column; gap: 2px; }
 .jf-cell span {
   font-size: 10px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
 .jf-cell strong {
   font-size: 16px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading, #f5e6b1);
 }
 .jf-cell small {
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
 }
 
 .jf-table {
@@ -1068,7 +1068,7 @@ h3 {
   text-align: left;
   padding: 6px 10px;
   font-size: 11px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border-bottom: 1px solid var(--read-border);
@@ -1092,13 +1092,13 @@ h3 {
   margin-right: 4px;
   font-weight: 700;
 }
-.tag-shih { background: var(--read-cite-bg); color: var(--accent-gold, #e8c95a); }
-.tag-ying { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); }
+.tag-shih { background: var(--read-cite-bg); color: var(--read-han, #e8c95a); }
+.tag-ying { background: var(--read-note-bg); color: var(--read-jade, var(--read-jade-soft)); }
 .tag-shen { background: var(--read-vermilion-soft); color: var(--read-vermilion-text); }
 
 .jf-empty {
   font-size: 12.5px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
   font-style: italic;
   padding: 8px 12px;
   background: var(--read-overlay-subtle);
@@ -1118,17 +1118,17 @@ h3 {
 }
 .jf-fushen-meta {
   font-size: 12px;
-  color: var(--text-muted, var(--read-text-dim));
+  color: var(--read-text-dim, var(--read-text-dim));
   font-family: ui-monospace, monospace;
 }
 .jf-fushen-note {
   margin: 4px 0 0 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft, var(--read-text-soft));
 }
-.jf-fushen-note b { color: var(--accent-gold-soft, #f5e6b1); }
-.jf-fushen-note em { color: var(--accent-teal, var(--read-jade-soft)); font-style: normal; }
+.jf-fushen-note b { color: var(--read-heading, #f5e6b1); }
+.jf-fushen-note em { color: var(--read-jade, var(--read-jade-soft)); font-style: normal; }
 
 /* ── 28-tú card ─────────────────────────────────────────────────────────── */
 .xiu-card {
@@ -1136,7 +1136,7 @@ h3 {
   padding: 12px 14px;
   background: var(--read-overlay-subtle);
   border: 1px solid var(--read-border);
-  border-left: 3px solid var(--accent-gold, #e8c95a);
+  border-left: 3px solid var(--read-han, #e8c95a);
   border-radius: 6px;
 }
 .xiu-card[data-quadrant="Đông"] { border-left-color: var(--read-jade); }
@@ -1148,7 +1148,7 @@ h3 {
 .xiu-glyph {
   font-size: 38px;
   font-family: "Noto Serif TC", "Noto Serif SC", serif;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading, #f5e6b1);
   line-height: 1;
   min-width: 56px;
   text-align: center;
@@ -1157,7 +1157,7 @@ h3 {
 .xiu-info h6 {
   margin: 0 0 6px 0;
   font-size: 13px;
-  color: var(--accent-gold-soft, #f5e6b1);
+  color: var(--read-heading, #f5e6b1);
   text-transform: none;
   letter-spacing: 0;
   font-weight: 700;
@@ -1168,11 +1168,11 @@ h3 {
   padding: 2px 8px;
   border-radius: 3px;
   background: var(--read-overlay-subtle);
-  color: var(--text-secondary, var(--read-text-soft));
+  color: var(--read-text-soft, var(--read-text-soft));
   border: 1px solid var(--read-border);
 }
-.xiu-pill.quadrant { background: var(--read-note-bg); color: var(--accent-teal, var(--read-jade-soft)); border-color: var(--read-border-strong); }
-.xiu-pill.spirit   { background: var(--read-cite-bg); color: var(--accent-gold, #e8c95a); border-color: var(--read-border); }
+.xiu-pill.quadrant { background: var(--read-note-bg); color: var(--read-jade, var(--read-jade-soft)); border-color: var(--read-border-strong); }
+.xiu-pill.spirit   { background: var(--read-cite-bg); color: var(--read-han, #e8c95a); border-color: var(--read-border); }
 .xiu-pill.element  { background: var(--read-vermilion-soft); color: var(--read-han); border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent); }
 .xiu-pill.animal   { background: var(--read-note-bg); color: var(--read-jade-soft); border-color: color-mix(in srgb, var(--read-jade) 34%, transparent); }
 </style>
