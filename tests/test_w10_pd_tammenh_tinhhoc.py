@@ -159,7 +159,7 @@ def test_w10_tinh_hoc_and_tam_menh_markers() -> None:
     for req in (
         "Kim Dư",
         "Thiên Ất Quý Nhân",
-        "16 cách Kiếp Sát quý",
+        "16 hạng Kiếp Sát",
         "Không Vong",
         "Chính Ấn & Đức Tú",
         "Chính Quan",

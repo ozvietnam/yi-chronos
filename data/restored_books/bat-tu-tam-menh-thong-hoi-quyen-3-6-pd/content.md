@@ -2,7 +2,7 @@
 
 # Tam Mệnh Thông Hội — Quyển 3–6 (Khâm Định Tứ Khố Toàn Thư · Vạn Dân Anh): Lộc · Mã · Quý · Thần Sát & Toàn Tập Cách Cục Tử Bình
 
-**Bối cảnh nối tiếp Quyển 1–2:** Từ Quyển 3 tới Quyển 6, tiến sĩ **Vạn Dân Anh** hệ thống hóa trọn vẹn **từ vựng thực hành và kiến trúc Cách Cục Tử Bình**: *(Quyển 3)* Toàn bộ Lộc, Kim Dư, Dịch Mã, Thiên Ất Quý Nhân, Tam Kỳ, Thiên Nguyệt Đức, Học Đường, Kiếp Sát, Vong Thần, Dương Nhẫn và Không Vong; *(Quyển 4)* Đặc tính Mười Thiên Can tọa 12 Địa Chi phối hợp 12 Tháng Nguyệt Lệnh; *(Quyển 5)* Sáu Đại Cách Cục nền tảng *(Chính Quan, Thiên Quan, Chính Tài, Thiên Tài, Ấn Thụ — Kiêu Thần, Thương Quan — Thực Thần, Dương Nhẫn — Kiến Lộc)*; *(Quyển 6)* Bát Tượng Hóa Khí & hàng trăm Ngoại Cách cổ điển kèm tổng kết phản biện định mệnh bằng thực chứng đồng Bát Tự.
+**Bối cảnh nối tiếp Quyển 1–2:** Từ Quyển 3 tới Quyển 6, tiến sĩ **Vạn Dân Anh** hệ thống hóa trọn vẹn **từ vựng thực hành và kiến trúc Cách Cục Tử Bình**: *(Quyển 3)* Toàn bộ Lộc, Kim Dư, Dịch Mã, Thiên Ất Quý Nhân, Tam Kỳ, Thiên Nguyệt Đức, Học Đường, Kiếp Sát, Vong Thần, Dương Nhẫn và Không Vong; *(Quyển 4)* Đặc tính Mười Thiên Can tọa 12 Địa Chi phối hợp 12 Tháng Nguyệt Lệnh; *(Quyển 5)* Các nhóm Cách Cục nền tảng *(Chính Quan, Thiên Quan, Chính Tài, Thiên Tài, Ấn Thụ — Kiêu Thần, Thương Quan — Thực Thần, Dương Nhẫn — Kiến Lộc)*; *(Quyển 6)* Bát Tượng Hóa Khí & hàng trăm Ngoại Cách cổ điển kèm tổng kết phản biện định mệnh bằng thực chứng đồng Bát Tự.
 
 ## I. Lộc · Kim Dư & Dịch Mã *(Bốn Mốc Hào Quang Thực Chiến — Quyển 3)*
 
@@ -40,7 +40,7 @@
 
 1. **Kiếp Sát & Vong Thần — Mặt Tốt Với Mặt Xấu:**
 * **Thân Tý Thìn:** Tuyệt ở **Tỵ** *(Kiếp Sát)*, Lâm Quan ở **Hợi** *(Vong Thần)*. **Dần Ngọ Tuất:** Tuyệt ở **Hợi** *(Kiếp)*, Lâm Quan ở **Tỵ** *(Vong)*. **Tỵ Dậu Sửu:** Tuyệt ở **Dần** *(Kiếp)*, Lâm Quan ở **Thân** *(Vong)*. **Hợi Mão Mùi:** Tuyệt ở **Thân** *(Kiếp)*, Lâm Quan ở **Dần** *(Vong)*.
-* **Khi đi cùng Cát Thần** *(Trường Sinh · Quý Nhân · Kiến Lộc · Quan Ấn)*: tạo nên **16 cách Kiếp Sát quý** *(như Tụ Bảo, Nghi Quyền, Tấu Hiệu, Trình Thụy, Diêm Mai)* và **16 cách Vong Thần quý** *(như Phú Tàng, Khuê Ngọc, Hiên Miện, Đỉnh Nãi, Quy Củ)* chủ cơ trí sắc sảo, mưu lược quân chính bậc đại thần! Trái lại khi thất thời tử tuyệt đi kèm **Hình Xung Phá Tặc** mới rơi vào 16 hạng hung *(Tiên Đao, Thiên Lao, Phun Huyết, Câu Hắc cùng 12 hạng khác)*.
+* **Nguyên bản Quyển 3 chia 16 hạng cho MỖI thần** *(tổng cộng 16 hạng Kiếp Sát và 16 hạng Vong Thần, gồm cả quý lẫn hung)*: khi đi cùng Cát Thần *(Trường Sinh · Quý Nhân · Kiến Lộc · Quan Ấn)* tạo các cách quý của **Kiếp Sát** *(Tụ Bảo, Nghi Quyền, Tấu Hiệu, Trình Thụy, Diêm Mai)* và **Vong Thần** *(Phú Tàng, Khuê Ngọc, Hiên Miện, Đỉnh Nãi, Quy Củ)*; khi thất thời kèm **Hình Xung Phá Tặc** mới rơi vào các hạng hung *(Kiếp Sát: Thiên Lao, Đao Thương; Vong Thần: Phun Huyết, Câu Hác cùng các hạng khác)*.
 2. **Dương Nhẫn** *(Sống Nhờ Dao Bén Giữ Của Lộc)*:
 * Đứng **trước Lộc 1 cung**: 5 Can Dương *(Giáp→Mão, Bính/Mậu→Ngọ, Canh→Dậu, Nhâm→Tý)* là **Dương Nhẫn thật**; 5 Can Âm nhu không có Dương Nhẫn đích thực nhưng **Thương Quan đóng vai trò tương tự Dương Nhẫn**.
 * *Luật quân bình:* **Sát vô Nhẫn bất hiển, Nhẫn vô Sát bất uy** — có Lộc quá vượng cần Sát rèn đúc; ngược lại thân nhược quá yếu gặp Dương Nhẫn chia gánh tài lộc lại thành bạn hiền hỗ trợ! Chỉ kỵ gặp Tứ Hình, Phi Nhẫn xung Thái Tuế mà thiếu Thất Sát hay Ấn cứu giải.
@@ -56,7 +56,7 @@
 
 | Thần Sát Trọng Yếu *(Quyển 3 Cuối)* | Phép Tra Chuẩn & Luận Giải Khoa Học Theo Tứ Khố |
 | ---| ---|
-| **Nguyên Thần** *(Đại Hao — Khí Ngược Chiều Gió)* | **Dương nam Âm nữ** ở ngôi **sau Xung 1 cung**; **Âm nam Dương nữ** ở ngôi **trước Xung 1 cung** *(ví dụ Giáp Tý nam đối Ngọ → Ất Mùi là Nguyên Thần; Ất Sửu nam đối Mùi → Giáp Ngọ)*. Đại vận gặp dễ biến động chao đảo — **trừ khi gặp Lục Hợp (Nguyên Thần Ngộ Hợp) lại hóa hanh thông**! |
+| **Nguyên Thần** *(Đại Hao — Khí Ngược Chiều Gió)* | **Dương nam Âm nữ** ở ngôi **Xung tiền nhất vị** *(tiến trước Xung 1 cung)*; **Âm nam Dương nữ** ở ngôi **Xung hậu nhất vị** *(lùi sau Xung 1 cung)* *(ví dụ Giáp Tý nam đối Ngọ → Ất Mùi là Nguyên Thần; Ất Sửu nam đối Mùi → Giáp Ngọ)*. Đại vận gặp dễ biến động chao đảo — **trừ khi gặp Lục Hợp (Nguyên Thần Ngộ Hợp) lại hóa hanh thông**! |
 | **Ám Kim Đích Sát** *(Toái · Ngâm Sầu · Bạch Y)* | Khởi từ Tứ Trọng **Tý Ngọ Mão Dậu tại Tỵ** *(Ngâm Sầu/hình ngục)* · Tứ Sinh **Dần Thân Tỵ Hợi tại Dậu** *(Phá Toái/huyết quang)* · Tứ Mộ **Thìn Tuất Sửu Mùi tại Sửu** *(Bạch Y/tang phục)*. Có Quý Đức chế vẫn dùng uy quyền. |
 | **Cô Thần · Quả Tú & Cách Giác Sát** | Hợi Tý Sửu ở **Dần (Cô) · Tuất (Quả)**; Dần Mão Thìn ở **Tỵ · Sửu**; Tỵ Ngọ Mùi ở **Thân · Thìn**; Thân Dậu Tuất ở **Hợi · Mùi**. Dựa trên **Mẫu Tuyệt làm Cô, Phu/Thê Mộ làm Quả**. Nếu có Quý Nhân bao bọc thì không thành cô độc! |
 | **Thiên La** *(Tuất Hợi)* & **Địa Võng** *(Thìn Tỵ)* | **Nam kỵ Thiên La** *(Hỏa mệnh rõ nhất)* · **Nữ kỵ Địa Võng** *(Thủy Thổ mệnh rõ nhất)*; Kim–Mộc mệnh không phạm nặng. |
@@ -92,7 +92,7 @@ Bước sang **Quyển 5**, Từ Tử Bình và Vạn Dân Anh mở đầu bằn
 * **Sinh ta** là **Ấn Thụ** *(cha mẹ, ân đức chở che, văn bằng ấn tín)* · **Ta sinh** là **Thực Thần** *(con cái phụng dưỡng cha mẹ)* · **Khắc ta** là **Quan Sát** *(công quyền kỷ luật — Quan là chức tước chính danh nhờ Âm Dương phối hợp; Sát là áp lực hại thân khi đồng cực chống nhau)* · **Ta khắc** là **Thê Tài** *(vợ con tài sản phải đủ sức khỏe để gánh vác)*.
 * **Âm Dương Tòng Loại và Phối Hợp:** Sinh–Thực chuộng **đồng tính** *(Giáp thích Nhâm sinh để cây chết giữ bền, ưa Bính chế Canh Sát; ghét Quý làm mục gỗ và Đinh thương Quan)*; ngược lại Khắc–Tài chuộng **khác tính** *(Tân là Chính Quan, Kỷ là Chính Tài)*.
 
-## I. Cách **Chính Quan** *(Đứng Đầu Lục Cách)* & 20 Thế Biến Hóa
+## I. Cách **Chính Quan** *(Đứng Đầu Các Chính Cách)* & 20 Thế Biến Hóa
 
 1. **Nguyên tắc vàng của Chính Quan:**
 * Chỉ cần **một vị thanh thuần tại Nguyệt Lệnh** *(tốt nhất Tàng Chi Thấu Can)*, đi kèm **Thân Vượng + Tài sinh + Ấn hộ**, tuyệt đối tránh *Hình Xung Phá Hại, Thương Quan, Thất Sát hỗn tạp, Tham Hợp Vong Quan, Tỷ Kiếp đoạt Tài*.
