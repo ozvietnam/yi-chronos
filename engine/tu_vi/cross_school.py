@@ -336,12 +336,29 @@ _BENH_NANG_RE = re.compile(r"(?<!\w)(?:(?<!quyết )(?<!mãnh )(?<!cương )(?<!
                            r"|bất toại(?! chí)|tai biến|trúng phong|đau thắt|xơ vữa|ung thư|ung bướu|sẩy thai"
                            r"|(?<!điểm )mù(?! quáng)|điếc"
                            r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|chết yểu|yểu|yểu tử|đoản thọ|đoản mệnh|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc"
-                           r"|tự sát|tự tử|tự hại|tự vẫn|tự ải|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
+                           r"|tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
+_TU_TU_CON_NUOI_RE = re.compile(
+    r"(?<!\w)(?:tự\s+tử\s*\(\s*嗣子\s*\)\s*:\s*con\s+nuôi|làm\s+tự\s+tử\s+kế\s+nghiệp)(?!\w)",
+    re.IGNORECASE,
+)
+_ZW_RE = re.compile(r"[\u200b\u200c\u200d\u00ad]")
+
+
+def _safety_forms(chu: str) -> tuple[str, str]:
+    raw = unicodedata.normalize("NFC", chu or "")
+    joined = _TU_TU_CON_NUOI_RE.sub(" ", _ZW_RE.sub("", raw).replace("*", "").replace("_", ""))
+    spaced = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw))
+    return joined, spaced
+
+
+def _norm_safety_text(chu: str) -> str:
+    return _safety_forms(chu)[1]
 
 
 def co_benh_nang(chu: str) -> bool:
     """Lời đoán bệnh nặng / tai họa thân thể: vẫn hiện nguyên văn ở phần trích sách, nhưng không đưa cho máy viết kể lại."""
-    return bool(_BENH_NANG_RE.search(chu or ""))
+    joined, spaced = _safety_forms(chu)
+    return bool(_BENH_NANG_RE.search(joined) or _BENH_NANG_RE.search(spaced))
 
 
 def loi_sach(a: dict, tran: int = 320) -> str:

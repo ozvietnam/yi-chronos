@@ -75,7 +75,7 @@ def cau_hop(cau: str, la: dict, *, cung: str, o: int, sao: str | None = None, va
     van=True: đang đọc một tầng vận, nên câu nói theo vận cũng nhận.
     ban_han=True: câu bản dịch chữ Hán của «Toàn Thư» — xét thêm lưới `han_vuong` (dựa câu khác, tên gọi tắt, đủ bộ sao, Hóa, Mệnh/Thân).
     """
-    if not cau.strip() or any(r.search(cau) for r in (cau_sach._NANG, NANG_LOI, _LOI_NGUOI_DICH)):
+    if not cau.strip() or cau_sach.co_nang(cau) or any(r.search(cau) for r in (NANG_LOI, _LOI_NGUOI_DICH)):
         return False
     if sai_gioi(cau, la) or any((a or b) != cung for a, b in _CUNG_NEU.findall(cau)):
         return False

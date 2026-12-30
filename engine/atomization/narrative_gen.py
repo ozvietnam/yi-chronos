@@ -512,7 +512,7 @@ def _chon_trich(three_layer: dict, la_so_input: dict, feedback: dict | None = No
     ra, da, dem = [], set(), {}
     for _, dau, sao, cung, phai, a in ung:
         loi = loi_sach(a)
-        if cung == "tat_ach" and co_benh_nang(loi):
+        if co_benh_nang(loi):
             continue  # lời đoán bệnh nặng vẫn nằm ở phần trích sách, không để máy kể lại trong bài về tính cách
         khoa = re.sub(r"\W+", "", loi.lower())[:60]
         if not loi or khoa in da or dem.get(cung, 0) >= (4 if cung == "menh" else 2) or dem.get((cung, sao, phai), 0) >= 2:
