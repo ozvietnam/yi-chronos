@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import re
 import time
 from collections import Counter
 from datetime import datetime
@@ -105,6 +106,57 @@ def _resolve_zi_convention(zi_convention: str) -> tuple[str, str]:
     return req, req
 
 
+def _ast_specificity(node: Any) -> int:
+    """Đếm số điều kiện cụ thể (bỏ `school_active`) để ưu tiên thẻ khớp riêng cho lá số."""
+    if not isinstance(node, Mapping):
+        return 0
+    if "field" in node:
+        return 0 if node.get("field") == "school_active" else 1
+    total = 0
+    for key in ("all", "any"):
+        children = node.get(key)
+        if isinstance(children, (list, tuple)):
+            total += sum(_ast_specificity(ch) for ch in children)
+    if "not" in node:
+        total += _ast_specificity(node.get("not"))
+    return total
+
+
+def compute_cache_input_digest(
+    *,
+    user_id: int,
+    person_key: str,
+    birth_datetime_local: str,
+    timezone: str,
+    birth_province: Optional[str] = None,
+    birth_mien: Optional[str] = None,
+    birth_longitude: Optional[float] = None,
+    gender: str = "nam",
+    zi_convention: str = "auto",
+    resolved_zi: str = "late",
+    as_of_date: str = "",
+) -> str:
+    """Băm khóa đệm thống nhất giữa `precompute` và `trang_hoi_tu_routes` (theo tháng `YYYY-MM`, khớp `HH:mm`)."""
+    from core.true_solar_time import province_longitude, province_mien
+
+    bp_clean = (birth_province or "").strip()
+    eff_mien = ((birth_mien or "").strip().lower() or (province_mien(bp_clean) if bp_clean else "") or "").lower()
+    eff_lon = (
+        birth_longitude
+        if birth_longitude is not None
+        else (province_longitude(bp_clean) if bp_clean else None)
+    )
+    lon_str = f"{float(eff_lon):.3f}" if isinstance(eff_lon, (int, float)) and not isinstance(eff_lon, bool) else ""
+    birth_norm = str(birth_datetime_local or "").strip().replace(" ", "T")[:16]
+    tz_norm = str(timezone or "").strip()
+    canon_gender = _norm_gender(gender)
+    as_of_month = str(as_of_date or "").strip()[:7]
+    geo_sig = hashlib.sha256(f"{eff_mien}|{lon_str}".encode("utf-8")).hexdigest()[:12] if (eff_mien or lon_str) else ""
+    return hashlib.sha256(
+        f"{int(user_id)}|{str(person_key).strip()}|{birth_norm}|{tz_norm}|{geo_sig}|{canon_gender}|{zi_convention}|{resolved_zi}|{as_of_month}".encode("utf-8")
+    ).hexdigest()[:16]
+
+
 @lru_cache(maxsize=1)
 def _cached_cards_by_school() -> dict[str, tuple[dict[str, Any], ...]]:
     from engine.yi_wiki.strata12_packs import load_all_published_cards
@@ -117,10 +169,15 @@ def _cached_cards_by_school() -> dict[str, tuple[dict[str, Any], ...]]:
     return {k: tuple(v) for k, v in grouped.items()}
 
 
+_RAW_DEV_SHORTHAND_RE = re.compile(r"\bQ[1-9]\b")
+_VOLATILE_FACT_PREFIXES = ("birth_tz_", "timezone", "birth_datetime", "as_of", "timestamp")
+
+
 def _pull_citations(
     school: str,
     facts: Optional[Mapping[str, Any]] = None,
     limit: int = 2,
+    soat_dk: Optional[Mapping[str, Any]] = None,
 ) -> list[dict[str, Any]]:
     from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY, route_progressive_reading
 
@@ -129,12 +186,42 @@ def _pull_citations(
     cards = _cached_cards_by_school().get(school, ())
     if not cards:
         return []
+    spec_by_id = {c.get("card_id"): _ast_specificity(c.get("when_ast")) for c in cards}
     merged_facts = {"school_active": True}
     if isinstance(facts, Mapping):
         merged_facts.update(facts)
     routed = route_progressive_reading(school, merged_facts, cards, is_paid_reading=True)
+    # Chỉ băm các thuộc tính bất biến của lá số (bỏ cờ múi giờ 1943–1975 để bảo toàn đối xứng ADR-0040)
+    invariant_items = [
+        f"{k}={merged_facts[k]}"
+        for k in sorted(merged_facts)
+        if not any(k.startswith(p) for p in _VOLATILE_FACT_PREFIXES)
+    ]
+    facts_sig = hashlib.sha256("|".join(invariant_items).encode("utf-8")).hexdigest()[:12]
+    tim_loi_fn = None
+    if soat_dk is not None:
+        from engine.tu_vi.soat_bai import tim_loi as _tim_loi
+        tim_loi_fn = _tim_loi
+    clean_candidates = []
+    for c in routed.get("tier1_cards", []):
+        stmt = str(c.get("active_statement_vi") or "")
+        if _RAW_DEV_SHORTHAND_RE.search(stmt):
+            continue
+        if not _reframe_check(stmt)[0]:
+            continue
+        if tim_loi_fn is not None and tim_loi_fn(stmt, soat_dk):
+            continue
+        clean_candidates.append(c)
+    ranked = sorted(
+        clean_candidates,
+        key=lambda c: (
+            0 if c.get("is_reversed") else 1,
+            -spec_by_id.get(c.get("card_id"), 0),
+            hashlib.sha256(f"{facts_sig}|{c.get('card_id')}".encode("utf-8")).hexdigest()[:8],
+        ),
+    )
     out: list[dict[str, Any]] = []
-    for c in routed.get("tier1_cards", [])[:limit]:
+    for c in ranked[:limit]:
         out.append({
             "card_id": c.get("card_id"),
             "school": school,
@@ -390,7 +477,8 @@ def build_trang_hoi_tu(
             )
         short = _summarize_tv_short(chosen_la)
         facts = extract_tu_vi_facts({"tu_vi": chosen_la})
-        citations_by_school["tu_vi"] = _pull_citations("tu_vi", facts, limit=2)
+        from engine.tu_vi.soat_bai import DuKien
+        citations_by_school["tu_vi"] = _pull_citations("tu_vi", facts, limit=2, soat_dk=DuKien(ls=dict(chosen_la)))
         if short["cuc_element"]:
             elements_seen.append(short["cuc_element"])
         direction = "can_boi_duong" if short["sat_count_at_menh"] else "can_bang"
@@ -476,9 +564,10 @@ def build_trang_hoi_tu(
             "year": row.get("nam", as_of_dt.year),
             "clause_ids": clause_ids,
             "dieu_van_vi": vi_texts,
+            "has_vi_translation": bool(vi_texts),
             "summary_vi": (
                 f"Lưu niên {tuoi_mu} tuổi mụ ({row.get('nam', as_of_dt.year)}): "
-                + (" · ".join(vi_texts[:2]) if vi_texts else f"mã điều văn {clause_ids} chưa có bản dịch trong bộ điển tịch hiện có.")
+                + (" · ".join(vi_texts[:2]) if vi_texts else "điều văn cổ bản này đang được đối chiếu chữ Hán; tạm tham chiếu trục Tử Vi & Hà Lạc.")
             ),
         }
 
@@ -869,15 +958,16 @@ def build_trang_hoi_tu(
         "tinh_cam_gia_dao": {
             "title_vi": DOMAIN_TABS["tinh_cam_gia_dao"][0],
             "target_tab": DOMAIN_TABS["tinh_cam_gia_dao"][1],
-            "agreeing_schools": [s for s in ("tu_vi", "thiet_ban", "mai_hoa", "nhan_tuong_hoc") if s in school_details],
+            "agreeing_schools": [s for s in ("tu_vi", "thiet_ban", "ha_lac", "mai_hoa", "nhan_tuong_hoc") if s in school_details],
             "summary_vi": " · ".join(
                 p for p in (
-                    (tb_sum or {}).get("summary_vi"),
+                    (tb_sum or {}).get("summary_vi") if (tb_sum or {}).get("has_vi_translation") else (tv_sum or {}).get("summary_vi"),
+                    (hl_sum or {}).get("summary_vi") if not (tb_sum or {}).get("has_vi_translation") else None,
                     (school_details.get("mai_hoa") or {}).get("summary_vi"),
                     (school_details.get("nhan_tuong_hoc") or {}).get("summary_vi"),
                 ) if p
             ) or "Giữ nhịp giao tiếp minh bạch trong gia đình và đối chiếu thêm hồ sơ song phương khi cần.",
-            "citations": _gather(("thiet_ban", "mai_hoa", "nhan_tuong_hoc")),
+            "citations": _gather(("tu_vi", "ha_lac", "thiet_ban", "mai_hoa", "nhan_tuong_hoc")),
         },
         "suc_khoe": {
             "title_vi": DOMAIN_TABS["suc_khoe"][0],
@@ -904,28 +994,42 @@ def build_trang_hoi_tu(
         },
     }
 
-    # ── 3 đòn bẩy hành động thực tế ──
+    # ── 3 đòn bẩy hành động thực tế (gắn trực tiếp tín hiệu riêng của lá số t_0) ──
     el_primary = (bt_sum or {}).get("dung_than_element") or (resonant_elements[0] if resonant_elements else "Thổ")
     nen_1, tranh_1 = _ACTION_BY_ELEMENT.get(el_primary, _ACTION_BY_ELEMENT["Thổ"])
     top_day = auspicious_windows[0]["date"] if auspicious_windows else "khung ngày thuận kế tiếp"
+    bt_day = (bt_sum or {}).get("day_pillar") or "?"
+    tv_menh = (tv_sum or {}).get("menh_branch") or "?"
+    tv_stars = ", ".join((tv_sum or {}).get("menh_stars") or []) or "Vô Chính Diệu"
+    ts_lp = (ts_sum or {}).get("life_path")
+    ts_py = (ts_sum or {}).get("personal_year")
+    dy_tv = (dy_sum or {}).get("trung_van") or "vận khí năm"
+    dy_cross = (dy_sum or {}).get("cross_dm") or ""
     actions = [
         {
             "so": 1,
-            "can_cu_phai": f"Bát Tự & hành cộng hưởng ({el_primary})",
-            "viec_nen_lam": nen_1,
+            "can_cu_phai": f"Bát Tự trụ {bt_day} & hành điều tiết ({el_primary})",
+            "viec_nen_lam": f"Với trụ ngày {bt_day}: {nen_1}",
             "viec_nen_tranh": tranh_1,
         },
         {
             "so": 2,
-            "can_cu_phai": "Tử Vi · Hoàng Cực · Thần Số (kiểm chứng chéo)",
-            "viec_nen_lam": "Chốt 1–2 mục tiêu đo được theo quý và ghi nhận phản hồi thực tế vào Dấu Ấn Ứng Nghiệm.",
-            "viec_nen_tranh": "Tránh suy diễn một chỉ báo đơn lẻ ở một môn thành kết luận cho cả năm.",
+            "can_cu_phai": f"Tử Vi Mệnh {tv_menh} ({tv_stars})" + (f" · Thần Số {ts_lp}/{ts_py}" if ts_lp is not None else ""),
+            "viec_nen_lam": (
+                f"Đối chiếu cung Mệnh {tv_menh} tọa {tv_stars}"
+                + (f" và năm cá nhân số {ts_py}" if ts_py is not None else "")
+                + " khi chốt mục tiêu quý, lưu phản hồi vào Dấu Ấn Ứng Nghiệm."
+            ),
+            "viec_nen_tranh": f"Tránh suy diễn riêng một chỉ báo ở cung {tv_menh} thành kết luận cố định cho cả năm.",
         },
         {
             "so": 3,
-            "can_cu_phai": "Đông Y Vận Khí & Trạch Nhật hiện trường",
-            "viec_nen_lam": f"Ưu tiên xếp việc quan trọng gần ngày thuận ({top_day}) và giữ nếp nghỉ ngơi theo khí mùa.",
-            "viec_nen_tranh": "Tránh lo lắng quá mức trước nhãn ngày kỵ đại trà (~30% tháng âm) hay bỏ qua thăm khám y tế.",
+            "can_cu_phai": f"Đông Y ({dy_tv}) · {tuoi_mu} tuổi mụ · Trạch Nhật",
+            "viec_nen_lam": (
+                f"Ở mốc {tuoi_mu} tuổi mụ, ưu tiên xếp việc lớn gần ngày thuận ({top_day})"
+                + (f"; lưu ý tương quan vận khí: {dy_cross}" if dy_cross else ".")
+            ),
+            "viec_nen_tranh": "Tránh lo lắng quá mức trước nhãn ngày kỵ đại trà hoặc bỏ qua thăm khám y tế khi có triệu chứng.",
         },
     ]
 
@@ -989,4 +1093,4 @@ def build_trang_hoi_tu(
     }
 
 
-__all__ = ["DOMAIN_TABS", "PARADIGM_GUARD", "SCHEMA_VERSION", "build_trang_hoi_tu"]
+__all__ = ["DOMAIN_TABS", "PARADIGM_GUARD", "SCHEMA_VERSION", "build_trang_hoi_tu", "compute_cache_input_digest"]

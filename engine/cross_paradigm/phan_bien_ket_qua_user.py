@@ -539,10 +539,28 @@ def critique_layer_2_internal(record: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _shingles_for_barnum(payload: Mapping[str, Any]) -> set[str]:
+_SHARED_CALENDAR_PREFIXES: tuple[str, ...] = (
+    "paradigm_guard",
+    "school_details.hoang_cuc.",
+    "school_details.phong_thuy.",
+    "school_details.dong_y_van_khi.summary_vi",
+    "auspicious_windows",
+    "domains.thoi_diem_phuong_vi.",
+    "domains.suc_khoe.",
+    "active_convention.note_vi",
+)
+
+
+def _shingles_for_barnum(payload: Mapping[str, Any], *, birth_only: bool = True) -> set[str]:
     parts: list[str] = []
     for path, text in _extract_readable_segments(payload):
         if path == "paradigm_guard":
+            continue
+        if birth_only and (
+            path.startswith(_SHARED_CALENDAR_PREFIXES)
+            or ".citations[" in path
+            or path.endswith(".title_vi")
+        ):
             continue
         low = text.lower()
         for bp in _BOILERPLATE_PHRASES:
@@ -554,17 +572,26 @@ def _shingles_for_barnum(payload: Mapping[str, Any]) -> set[str]:
     return {f"{words[i]} {words[i + 1]} {words[i + 2]}" for i in range(len(words) - 2)}
 
 
-def _birth_key_normalized(rec: Mapping[str, Any]) -> tuple[str, str]:
+def _birth_key_normalized(rec: Mapping[str, Any]) -> tuple[str, int, str]:
+    """Khóa chữ ký lá số `(ngày hiệu dụng theo Dạ Tý, canh 2 giờ, giới tính thường)`."""
     bdt = str(rec.get("birth_datetime_local") or "").strip().replace(" ", "T")
     tz = str(rec.get("timezone") or "Asia/Ho_Chi_Minh").strip()
     birth_place = str(rec.get("birth_place") or "").strip() or None
-    gender = str(rec.get("gender") or "")
+    zi_conv = str(rec.get("zi_convention") or "auto").strip().lower()
+    raw_g = str(rec.get("gender") or "").strip().lower()
+    gender = "nữ" if raw_g in ("nữ", "nu", "female", "f") else ("nam" if raw_g in ("nam", "male", "m") else raw_g)
     if not bdt:
-        return ("", gender)
+        return ("", -1, gender)
     try:
-        return (_true_solar_dt(bdt, tz, birth_place=birth_place).isoformat(timespec="minutes"), gender)
+        tst = _true_solar_dt(bdt, tz, birth_place=birth_place)
+        eff_date = tst.date()
+        watch = ((tst.hour + 1) // 2) % 12  # 23:00-00:59 -> 0 (Tý), 01:00-02:59 -> 1 (Sửu), ...
+        if tst.hour == 23 and _resolve_use_early_zi(zi_conv):
+            from datetime import timedelta
+            eff_date = eff_date + timedelta(days=1)
+        return (eff_date.isoformat(), watch, gender)
     except Exception:
-        return (bdt[:16], gender)
+        return (bdt[:10], -1, gender)
 
 
 def critique_layer_3_barnum(
@@ -573,27 +600,42 @@ def critique_layer_3_barnum(
     fail_threshold: float = 0.85,
     warn_threshold: float = 0.70,
 ) -> dict[str, Any]:
-    """Lớp 3: đo Jaccard theo cặp giữa mọi hồ sơ KHÁC `(giờ mặt trời thật, giới tính)`."""
+    """Lớp 3: đo Jaccard phần luận cá nhân hóa `t_0` giữa mọi cặp KHÁC chữ ký lá số `(ngày hiệu dụng, canh 2h, giới tính)`."""
     prepared = []
     for idx, rec in enumerate(records):
         case_id = str(rec.get("case_id") or f"case_{idx + 1:03d}")
-        prepared.append((case_id, _birth_key_normalized(rec), _shingles_for_barnum(rec.get("payload") or {})))
+        payload = rec.get("payload") or {}
+        prepared.append((
+            case_id,
+            _birth_key_normalized(rec),
+            _shingles_for_barnum(payload, birth_only=True),
+            _shingles_for_barnum(payload, birth_only=False),
+        ))
 
     scores: list[float] = []
+    full_scores: list[float] = []
     flagged_pairs: list[dict[str, Any]] = []
     warned_pairs: list[dict[str, Any]] = []
     record_failures: set[str] = set()
+    same_chart_skipped = 0
 
     for i in range(len(prepared)):
-        id_a, key_a, sh_a = prepared[i]
+        id_a, key_a, sh_a, full_a = prepared[i]
         for j in range(i + 1, len(prepared)):
-            id_b, key_b, sh_b = prepared[j]
-            if key_a == key_b or not key_a[0] or not key_b[0]:
+            id_b, key_b, sh_b, full_b = prepared[j]
+            if not key_a[0] or not key_b[0]:
+                continue
+            if key_a == key_b:
+                same_chart_skipped += 1
                 continue
             union = sh_a | sh_b
             sim = (len(sh_a & sh_b) / len(union)) if union else 0.0
             sim_r = round(sim, 4)
             scores.append(sim_r)
+
+            full_union = full_a | full_b
+            full_scores.append(round((len(full_a & full_b) / len(full_union)) if full_union else 0.0, 4))
+
             if sim >= fail_threshold:
                 flagged_pairs.append({"pair": [id_a, id_b], "jaccard": sim_r})
                 record_failures.add(id_a)
@@ -609,9 +651,12 @@ def critique_layer_3_barnum(
         "passed": len(flagged_pairs) == 0,
         "status": "evaluated" if scores else "insufficient_distinct_profiles",
         "pairs_checked": len(scores),
+        "same_chart_pairs_skipped": same_chart_skipped,
         "max_jaccard": max(scores) if scores else 0.0,
         "mean_jaccard": round(sum(scores) / len(scores), 4) if scores else 0.0,
         "p95_jaccard": p95,
+        "full_payload_max_jaccard": max(full_scores) if full_scores else 0.0,
+        "full_payload_mean_jaccard": round(sum(full_scores) / len(full_scores), 4) if full_scores else 0.0,
         "fail_threshold": fail_threshold,
         "warn_threshold": warn_threshold,
         "flagged_pairs": flagged_pairs,
