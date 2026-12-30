@@ -1100,4 +1100,20 @@ button.nut-chinh:hover {
     font-size: 1.35rem;
   }
 }
+
+/* Trên cảnh Giấy dó (nền sáng), làm trầm sắc --mau của từng vành để đạt tương phản >= 5:1 */
+:global(html[data-reading="paper"]) .vong-the b,
+:global(html[data-reading="paper"]) .lay-ra span,
+:global(html[data-reading="paper"]) .tru-ten {
+  color: color-mix(in srgb, var(--mau) 34%, #1c1209);
+}
+:global(html[data-reading="paper"]) .lay-ra span {
+  border-color: color-mix(in srgb, var(--mau) 42%, #1c1209);
+}
+:global(html[data-reading="paper"]) .hom-nay > div {
+  border-left-color: color-mix(in srgb, var(--mau) 45%, #1c1209);
+}
+:global(html[data-reading="paper"]) .vong-the {
+  border-top-color: color-mix(in srgb, var(--mau) 45%, #1c1209);
+}
 </style>

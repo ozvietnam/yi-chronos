@@ -145,3 +145,62 @@ def test_translate_all_books_gpu_blocks_campbell_and_non_public_domain(tmp_path:
     with pytest.raises(ValueError):
         tr_gpu.translate_doc_gg_book(book_dir=pd_dir, out_jsonl=out_res, models=[], dry_run=True)
     assert tr_gpu._split_chunks("A\n\nB\n\nC", max_chars=3) == ["A", "B", "C"]
+
+
+def test_translate_all_books_gpu_ollama_host_and_scoped_id_resume(tmp_path: Path, monkeypatch):
+    # Đảm bảo 2 sách cùng trang 0 không đè nhau khi dùng khoá `id: <slug>:<page>`
+    pd_a = tmp_path / "thiet-ban-than-so-gg"
+    pd_a.mkdir()
+    (pd_a / "trang.jsonl").write_text(json.dumps({"trang_pdf": 0, "chu": "梅花開早"}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    out_jsonl = tmp_path / "multi.jsonl"
+    out_jsonl.write_text(json.dumps({"id": "sach-khac:0", "slug": "sach-khac", "page": 0, "vi": "Khác."}) + "\n", encoding="utf-8")
+
+    captured: dict[str, object] = {}
+
+    class _FakeResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps({"message": {"content": "Hoa mai nở sớm."}}, ensure_ascii=False).encode("utf-8")
+
+    def _fake_urlopen(req, timeout=0):
+        captured["url"] = req.full_url
+        captured["payload"] = json.loads(req.data.decode("utf-8"))
+        return _FakeResp()
+
+    def _fail_9router():
+        raise AssertionError("Không được gọi load_9router_config khi có OLLAMA_HOST")
+
+    monkeypatch.setattr(tr_gpu.urllib.request, "urlopen", _fake_urlopen)
+    monkeypatch.setattr(tr_gpu, "load_9router_config", _fail_9router)
+
+    res = tr_gpu.translate_doc_gg_book(
+        book_dir=pd_a,
+        out_jsonl=out_jsonl,
+        models=["gpu-5060/qwen3.5:9b"],
+        ollama_host="http://127.0.0.1:11434/",
+        throttle_sec=0.0,
+    )
+    assert res["pages_done"] == 1
+    assert captured["url"] == "http://127.0.0.1:11434/api/chat"
+    assert captured["payload"]["model"] == "qwen3.5:9b"
+    assert captured["payload"]["think"] is False
+    lines = [json.loads(x) for x in out_jsonl.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert lines[-1]["id"] == "thiet-ban-than-so-gg:0"
+    assert lines[-1]["backend"] == "ollama"
+
+    # Lần chạy lại phải bỏ qua đúng id đã xong
+    res2 = tr_gpu.translate_doc_gg_book(
+        book_dir=pd_a,
+        out_jsonl=out_jsonl,
+        models=["gpu-5060/qwen3.5:9b"],
+        ollama_host="http://127.0.0.1:11434",
+        dry_run=True,
+    )
+    assert res2["pages_planned"] == 0 and res2["pages_skipped_resume"] == 1
+

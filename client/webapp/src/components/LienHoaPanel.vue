@@ -697,4 +697,19 @@ h5 {
   line-height: 1.45;
 }
 .domain-evidence li::before { content: "› "; color: var(--read-jade, var(--read-jade-soft)); }
+
+@media (max-width: 640px) {
+  .lh-form { grid-template-columns: 1fr; }
+  .lh-form input,
+  .lh-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .lh-actions .apply-btn,
+  .lh-actions .secondary-btn {
+    min-height: 44px;
+  }
+}
 </style>

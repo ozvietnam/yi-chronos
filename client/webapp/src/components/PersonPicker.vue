@@ -68,4 +68,11 @@ function goProfiles() { window.dispatchEvent(new CustomEvent("yi-nav-tab", { det
   background: none; border: none; cursor: pointer; padding: 2px 4px;
   color: var(--read-accent, #7ec8e3); font-size: 0.85em; text-decoration: underline; white-space: nowrap;
 }
+@media (max-width: 640px) {
+  .pp-add {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
 </style>

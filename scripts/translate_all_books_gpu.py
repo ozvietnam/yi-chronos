@@ -3,7 +3,7 @@
 """Dây chuyền dịch cuốn chiếu toàn bộ sách `PUBLIC-DOMAIN` bằng cụm GPU nội bộ `0đ` (`gpu-5060` + `gpu-nha-nhe`).
 
 Rào chắn an toàn bắt buộc:
-1. Chỉ đọc `OZ_9ROUTER_BASE_URL` / `OZ_9ROUTER_API_KEY` từ môi trường hoặc `~/.config/oz/9router.env`.
+1. Mặc định dùng `OLLAMA_HOST` (nếu có hoặc `--backend ollama`) để gọi thẳng `/api/chat` của worker GPU; nếu không thì đọc `OZ_9ROUTER_BASE_URL` / `OZ_9ROUTER_API_KEY` từ môi trường hoặc `~/.config/oz/9router.env`.
 2. Chỉ cho phép sách `PUBLIC-DOMAIN`; khoá cứng `Campbell 1931` và sách `COPYRIGHTED_REVIEW`.
 3. Lột tham chiếu ảnh ảo (`phantom image refs`), chặn rò `<think>` / prompt, kiểm `cjk_ratio <= 0.35`.
 4. Ghi nối tiếp bền vững (`--resume` + kiểm ký tự xuống dòng cuối tệp + `flush()` từng dòng).
@@ -12,10 +12,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import sys
 import time
+import urllib.parse
+import urllib.request
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -95,6 +98,81 @@ def _load_seen_ids(path: Path, key: str) -> set[Any]:
     return seen
 
 
+def _load_seen_page_ids(path: Path, slug: str) -> set[str]:
+    """Hỗ trợ khôi phục cả khoá chuẩn `id: <slug>:<page>` lẫn bản ghi cũ chỉ có `page`."""
+    seen: set[str] = set()
+    if not path.is_file():
+        return seen
+    for ln in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not ln.strip():
+            continue
+        try:
+            rec = json.loads(ln)
+            if not isinstance(rec, dict):
+                continue
+            if rec.get("id"):
+                seen.add(str(rec["id"]))
+            elif "page" in rec and rec.get("slug") in (None, "", slug):
+                seen.add(f"{slug}:{rec['page']}")
+        except json.JSONDecodeError:
+            continue
+    return seen
+
+
+def _strip_model_prefix(model: str) -> str:
+    return model.split("/", 1)[1] if "/" in model else model
+
+
+def _validate_ollama_host(host: str) -> str:
+    raw = (host or "").strip().rstrip("/")
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        raise ValueError(f"OLLAMA_HOST không hợp lệ: {host!r}")
+    return raw
+
+
+def call_ollama_chat(
+    *,
+    ollama_host: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    max_tokens: int,
+    timeout_sec: float,
+) -> tuple[str, int]:
+    base = _validate_ollama_host(ollama_host)
+    payload = {
+        "model": _strip_model_prefix(model),
+        "stream": False,
+        "think": False,
+        "options": {"num_predict": max_tokens},
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+    req = urllib.request.Request(
+        f"{base}/api/chat",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    t0 = time.monotonic()
+    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    ms = int((time.monotonic() - t0) * 1000)
+    content = str(((body.get("message") or {}).get("content")) or "")
+    return content, ms
+
+
+def _resolve_backend(backend: str, ollama_host: str | None) -> tuple[str, str]:
+    chosen = (backend or "auto").strip().lower()
+    host = (ollama_host if ollama_host is not None else os.environ.get("OLLAMA_HOST", "")).strip()
+    if chosen == "ollama" or (chosen == "auto" and host):
+        return "ollama", _validate_ollama_host(host)
+    return "9router", ""
+
+
 def _call_dual_gpu(
     *,
     base_url: str,
@@ -106,6 +184,7 @@ def _call_dual_gpu(
     max_tokens: int,
     timeout_sec: float,
     retries: int,
+    ollama_host: str = "",
 ) -> tuple[str, str, int]:
     if not models:
         raise ValueError("Cần ít nhất 1 mô hình GPU.")
@@ -114,15 +193,25 @@ def _call_dual_gpu(
     for attempt in range(total_attempts):
         model = models[(idx + attempt) % len(models)]
         try:
-            out, ms = call_9router_chat(
-                base_url=base_url,
-                api_key=api_key,
-                model=model,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                max_tokens=max_tokens,
-                timeout_sec=timeout_sec,
-            )
+            if ollama_host:
+                out, ms = call_ollama_chat(
+                    ollama_host=ollama_host,
+                    model=model,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=max_tokens,
+                    timeout_sec=timeout_sec,
+                )
+            else:
+                out, ms = call_9router_chat(
+                    base_url=base_url,
+                    api_key=api_key,
+                    model=model,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=max_tokens,
+                    timeout_sec=timeout_sec,
+                )
             return out, model, ms
         except Exception as exc:
             last_err = exc
@@ -163,6 +252,8 @@ def translate_doc_gg_book(
     retries: int = 3,
     throttle_sec: float = 0.35,
     max_tokens: int = 700,
+    backend: str = "auto",
+    ollama_host: str | None = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     slug = book_dir.name
@@ -196,8 +287,8 @@ def translate_doc_gg_book(
             continue
         parsed_pages.append((page_no, txt))
 
-    seen = _load_seen_ids(out_jsonl, "page") if resume else set()
-    pending_pages = [(p, t) for p, t in parsed_pages if p not in seen]
+    seen = _load_seen_page_ids(out_jsonl, slug) if resume else set()
+    pending_pages = [(p, t) for p, t in parsed_pages if f"{slug}:{p}" not in seen]
     skipped = len(parsed_pages) - len(pending_pages)
     if limit > 0:
         pending_pages = pending_pages[:limit]
@@ -213,7 +304,11 @@ def translate_doc_gg_book(
             "dry_run": True,
         }
 
-    base_url, api_key = load_9router_config()
+    resolved_backend, resolved_ollama = _resolve_backend(backend, ollama_host)
+    if resolved_backend == "ollama":
+        base_url, api_key = "", ""
+    else:
+        base_url, api_key = load_9router_config()
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     if resume:
         _ensure_newline_before_append(out_jsonl)
@@ -222,15 +317,16 @@ def translate_doc_gg_book(
     done = errors = stripped_total = 0
     with out_jsonl.open(mode, encoding="utf-8") as fh:
         for idx, (page_no, raw_txt) in enumerate(pending_pages, 1):
-            if page_no in seen:
+            rec_id = f"{slug}:{page_no}"
+            if rec_id in seen:
                 continue
             cleaned, n_removed = strip_phantom_image_refs(raw_txt)
             stripped_total += n_removed
             if not _CJK_RE.search(cleaned):
-                out_rec = {"slug": slug, "page": page_no, "vi": cleaned, "model": "passthrough_no_cjk", "phantom_removed": n_removed}
+                out_rec = {"id": rec_id, "slug": slug, "page": page_no, "vi": cleaned, "model": "passthrough_no_cjk", "phantom_removed": n_removed}
                 fh.write(json.dumps(out_rec, ensure_ascii=False) + "\n")
                 fh.flush()
-                seen.add(page_no)
+                seen.add(rec_id)
                 done += 1
                 continue
 
@@ -250,6 +346,7 @@ def translate_doc_gg_book(
                         max_tokens=max_tokens,
                         timeout_sec=45.0,
                         retries=retries,
+                        ollama_host=resolved_ollama,
                     )
                     valid, vi_clean, _ = validate_translation_text(vi_part, ch)
                     if not valid:
@@ -265,16 +362,18 @@ def translate_doc_gg_book(
                 errors += 1
                 continue
             out_rec = {
+                "id": rec_id,
                 "slug": slug,
                 "page": page_no,
                 "vi": "\n\n".join(translated_parts),
                 "model": used_model,
+                "backend": resolved_backend,
                 "phantom_removed": n_removed,
                 "audited_at": date.today().isoformat(),
             }
             fh.write(json.dumps(out_rec, ensure_ascii=False) + "\n")
             fh.flush()
-            seen.add(page_no)
+            seen.add(rec_id)
             done += 1
             if idx == 1 or idx % 20 == 0:
                 print(f"[pages:{slug}] {idx}/{len(pending_pages)} done={done} skip={skipped} err={errors}", flush=True)
@@ -406,6 +505,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Dịch cuốn chiếu sách PUBLIC-DOMAIN bằng cụm GPU nội bộ 0đ")
     parser.add_argument("--mode", choices=("pages", "tabular"), required=True)
     parser.add_argument("--book-dir", type=Path, default=None)
+    parser.add_argument("--book-dirs", type=str, default="", help="Danh sách đường dẫn sách PUBLIC-DOMAIN cách nhau bởi dấu phẩy")
+    parser.add_argument("--backend", choices=("auto", "ollama", "9router"), default="auto")
+    parser.add_argument("--ollama-host", type=str, default=None)
     parser.add_argument("--db", type=Path, default=PROJECT_ROOT / "data" / "yi_wiki" / "wiki.sqlite3")
     parser.add_argument("--corpus", type=str, default="thiet-ban-than-so-tujie")
     parser.add_argument("--out-jsonl", type=Path, required=True)
@@ -419,17 +521,26 @@ def main() -> int:
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     if args.mode == "pages":
-        if args.book_dir is None:
-            parser.error("--mode pages yêu cầu --book-dir")
-        out = translate_doc_gg_book(
-            book_dir=args.book_dir,
-            out_jsonl=args.out_jsonl,
-            models=models,
-            limit=args.limit,
-            retries=args.retries,
-            throttle_sec=args.throttle_sec,
-            dry_run=args.dry_run,
-        )
+        book_dirs = [Path(p.strip()) for p in args.book_dirs.split(",") if p.strip()]
+        if args.book_dir is not None:
+            book_dirs.insert(0, args.book_dir)
+        if not book_dirs:
+            parser.error("--mode pages yêu cầu --book-dir hoặc --book-dirs")
+        results = [
+            translate_doc_gg_book(
+                book_dir=bd,
+                out_jsonl=args.out_jsonl,
+                models=models,
+                limit=args.limit,
+                retries=args.retries,
+                throttle_sec=args.throttle_sec,
+                backend=args.backend,
+                ollama_host=args.ollama_host,
+                dry_run=args.dry_run,
+            )
+            for bd in book_dirs
+        ]
+        out = results[0] if len(results) == 1 else {"books": results, "pages_done_total": sum(r.get("pages_done", 0) for r in results)}
     else:
         out = translate_tabular_corpus(
             db_path=args.db,

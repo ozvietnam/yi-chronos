@@ -162,8 +162,8 @@ function fmtAge(age) {
       trên cả đời. Đối chiếu mốc với ký ức để kiểm chứng.
     </p>
 
+    <ActivePersonBar />
     <div class="timeline-form">
-      <ActivePersonBar />
       <label>
         <span>Trải dài (năm)</span>
         <input v-model.number="inputSpan" type="number" min="20" max="100" step="10" />
@@ -569,5 +569,18 @@ function fmtAge(age) {
   text-align: center;
   padding: 30px 0;
   margin: 0;
+}
+
+@media (max-width: 640px) {
+  .timeline-form {
+    grid-template-columns: 1fr;
+  }
+  .timeline-form input,
+  .apply-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }
 </style>
