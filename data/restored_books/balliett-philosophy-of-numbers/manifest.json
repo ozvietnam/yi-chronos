@@ -12,9 +12,16 @@
   "source_license_spdx": "PUBLIC-DOMAIN",
   "source_of_record": "https://archive.org/details/philosophyofnum00ball · Library of Congress 08001111",
   "acquisition": "Public domain. OCR Abbyy từ IA 2026-07-22 → source/balliett-philosophy-of-numbers-ocr.txt. PDF scan gitignored.",
-  "bookflow_stage": "6/6 (PDF v1.0 xuất bản WeasyPrint từ nguồn PD 1908/1917 + mở API export-pdf; biểu đồ Life Song tr.102 OCR thiếu nên không bịa).",
-  "published_pdf": "data/published/balliett-philosophy-of-numbers-v1.0.pdf",
+  "bookflow_stage": "6/6 (trọn bộ Phần I dẫn giải VN + Phần II nguyên tác EN 1908/1917 đủ 36/36 chương trên kệ web + PDF v2.0 A4; biểu đồ Life Song tr.102 mất trong OCR gốc nên không tự bịa)",
+  "published_pdf": "data/published/balliett-philosophy-of-numbers-v2.0.pdf",
   "paradigm": "Đọc đồng dạng. Số ↔ màu ↔ âm — quan-sát khí, không predict.",
-  "deep_read": ["B0", "B1", "B2", "B3"],
-  "ts": 1780617600
+  "deep_read": [
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "ts": 1780617600,
+  "extractor": "lop_chu",
+  "bytes_utf8": 166825
 }
