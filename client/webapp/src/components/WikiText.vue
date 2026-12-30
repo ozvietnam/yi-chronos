@@ -20,10 +20,34 @@ const props = defineProps({
 });
 
 // Build segments: [{type: 'text', content: '...'} | {type: 'term', concept: {...}, content: 'matched text'}]
+const HAN_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+const _hanCache = new Map();
+let _hanReqSeq = 0;
+
+function splitHanChars(text) {
+  if (!text || !HAN_RE.test(text)) return [{ type: "text", content: text }];
+  const parts = [];
+  let buf = "";
+  for (const ch of text) {
+    if (HAN_RE.test(ch)) {
+      if (buf) {
+        parts.push({ type: "text", content: buf });
+        buf = "";
+      }
+      parts.push({ type: "han", content: ch });
+    } else {
+      buf += ch;
+    }
+  }
+  if (buf) parts.push({ type: "text", content: buf });
+  return parts;
+}
+
 const segments = computed(() => {
   const txt = props.text || "";
-  if (!txt || sortedByLength.value.length === 0) {
-    return [{ type: "text", content: txt }];
+  if (!txt) return [{ type: "text", content: "" }];
+  if (sortedByLength.value.length === 0) {
+    return splitHanChars(txt);
   }
 
   // Build regex from all terms — longest first (matters for greedy)
@@ -32,7 +56,7 @@ const segments = computed(() => {
     .map((c) => ({ pattern: c.vi, concept: c }))
     .filter((t) => t.pattern && t.pattern.length >= 2);
 
-  if (!terms.length) return [{ type: "text", content: txt }];
+  if (!terms.length) return splitHanChars(txt);
 
   // Use single combined regex for speed: (term1|term2|term3...)
   const escaped = terms.map((t) => t.pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -51,7 +75,7 @@ const segments = computed(() => {
 
   while ((m = re.exec(txt)) !== null) {
     if (m.index > lastIdx) {
-      out.push({ type: "text", content: txt.slice(lastIdx, m.index) });
+      out.push(...splitHanChars(txt.slice(lastIdx, m.index)));
     }
     out.push({
       type: "term",
@@ -61,13 +85,57 @@ const segments = computed(() => {
     lastIdx = m.index + m[0].length;
   }
   if (lastIdx < txt.length) {
-    out.push({ type: "text", content: txt.slice(lastIdx) });
+    out.push(...splitHanChars(txt.slice(lastIdx)));
   }
   return out;
 });
 
 function onTermClick(concept) {
   if (concept) showPopup(concept);
+}
+
+async function onHanClick(ch) {
+  if (!ch) return;
+  const seq = ++_hanReqSeq;
+  if (_hanCache.has(ch)) {
+    const cached = _hanCache.get(ch);
+    if (cached && seq === _hanReqSeq) showPopup(cached);
+    return;
+  }
+  try {
+    const r = await fetch(`/api/wiki-12-tang/lexicon/search?q=${encodeURIComponent(ch)}&limit=1`);
+    if (!r.ok || seq !== _hanReqSeq) return;
+    const data = await r.json();
+    if (seq !== _hanReqSeq) return;
+    const hit = data?.char_etymology_matches?.[0];
+    if (hit) {
+      const concept = {
+        id: `luc-thu:${hit.char}`,
+        zh: hit.char,
+        vi: hit.hanViet || hit.char,
+        note: "",
+        etymology: hit,
+      };
+      _hanCache.set(ch, concept);
+      showPopup(concept);
+      return;
+    }
+    const lex = data?.items?.[0];
+    if (lex) {
+      const concept = {
+        id: lex.id || ch,
+        zh: lex.han_co || ch,
+        vi: lex.viet_han_viet || ch,
+        note: lex.viet_giai_nghia || "",
+      };
+      _hanCache.set(ch, concept);
+      showPopup(concept);
+    } else {
+      _hanCache.set(ch, null);
+    }
+  } catch {
+    // Im lặng an toàn khi mất kết nối API tra cứu chữ đơn
+  }
 }
 </script>
 
@@ -79,6 +147,16 @@ function onTermClick(concept) {
         class="wt-term"
         :title="seg.concept.note?.substring(0, 100) || seg.concept.vi"
         @click.stop="onTermClick(seg.concept)"
+      >{{ seg.content }}</span>
+      <span
+        v-else-if="seg.type === 'han'"
+        class="wt-han-char"
+        role="button"
+        tabindex="0"
+        title="Bấm để tra chiết tự Lục Thư"
+        @click.stop="onHanClick(seg.content)"
+        @keydown.enter.prevent.stop="onHanClick(seg.content)"
+        @keydown.space.prevent.stop="onHanClick(seg.content)"
       >{{ seg.content }}</span>
       <template v-else>{{ seg.content }}</template>
     </template>
@@ -99,5 +177,14 @@ function onTermClick(concept) {
   border-bottom-style: solid;
   border-bottom-color: var(--read-link);
   color: var(--read-link);
+}
+.wt-han-char {
+  cursor: pointer;
+  border-bottom: 1px dotted var(--read-han);
+  transition: background-color 140ms var(--ease-out-quart), color 140ms var(--ease-out-quart);
+}
+.wt-han-char:hover {
+  background: var(--read-cite-bg);
+  color: var(--read-han);
 }
 </style>

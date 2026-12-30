@@ -72,7 +72,154 @@ _SAFE_SVG_TAGS = frozenset(
 _EXTRA_SCHOOL_LABELS_VI: Mapping[str, str] = {
     "than_so": "Thần Số (Cổ học số lý)",
     "trach_nhat": "Trạch Nhật (Chọn ngày)",
+    "dai_luc_nham": "Đại Lục Nhâm (Tam Thức)",
+    "thai_at": "Thái Ất Thần Số (Tam Thức)",
 }
+_CHAR_ETYMOLOGY_PACK_NAME = "pack_tu_dien_luc_thu_hu_tu.json"
+_LUC_THU_LABELS_FALLBACK: Mapping[str, str] = {
+    "TUONG_HINH": "Tượng hình",
+    "CHI_SU": "Chỉ sự",
+    "HOI_Y": "Hội ý",
+    "HINH_THANH": "Hình thanh",
+    "CHUYEN_CHU": "Chuyển chú",
+    "GIA_TA": "Giả tá",
+}
+
+
+def _load_char_etymology_module() -> Any | None:
+    """Nạp mềm `engine.yi_wiki.char_etymology` (xanh CI độc lập cả trước lẫn sau khi PR #222 gộp)."""
+    try:
+        from engine.yi_wiki import char_etymology as mod  # type: ignore[import-not-found]
+        return mod
+    except ImportError:
+        return None
+
+
+def _normalize_etymology_rows(raw_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Chuẩn hóa đầu ra `to_lexicon_4col_rows()` sang đúng lược đồ từ điển 4 cột `PUBLIC-DOMAIN`."""
+    out: list[dict[str, Any]] = []
+    for raw in raw_rows:
+        if not isinstance(raw, Mapping):
+            continue
+        if not _is_public_domain(raw.get("source_license_spdx")):
+            continue
+        han_co = str(raw.get("han_co") or "").strip()
+        han_viet = str(raw.get("viet_han_viet") or "").strip()
+        if not han_co and not han_viet:
+            continue
+        schools_raw = raw.get("schools")
+        if isinstance(schools_raw, Sequence) and not isinstance(schools_raw, (str, bytes)) and schools_raw:
+            school = str(schools_raw[0] or raw.get("school") or "chung").strip().lower() or "chung"
+        else:
+            school = str(raw.get("school") or "chung").strip().lower() or "chung"
+        luc_thu = str(raw.get("luc_thu") or "").strip().upper()
+        out.append(
+            {
+                "id": str(raw.get("id") or f"luc-thu:{han_co}").strip(),
+                "han_co": han_co,
+                "han_co_gian": str(raw.get("han_co_gian") or han_co).strip(),
+                "han_thuong": str(raw.get("han_thuong") or "").strip(),
+                "viet_han_viet": han_viet,
+                "thuan_viet_ngan": str(raw.get("thuan_viet_ngan") or "").strip(),
+                "viet_giai_nghia": str(raw.get("viet_giai_nghia") or "").strip(),
+                "false_friend_vi": str(raw.get("false_friend_vi") or "").strip(),
+                "false_friend_zh": str(raw.get("false_friend_zh") or "").strip(),
+                "modern_bridge_vi": str(raw.get("modern_bridge_vi") or "").strip(),
+                "school": school,
+                "school_label_vi": _school_label_vi(school),
+                "luc_thu": luc_thu,
+                "luc_thu_label_vi": _LUC_THU_LABELS_FALLBACK.get(luc_thu, luc_thu),
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "source_urn": _safe_http_url_text(raw.get("source_urn")) or str(raw.get("source_urn") or "").strip(),
+                "source_quote_zh": str(raw.get("source_quote_zh") or "").strip(),
+                "source_origin": str(raw.get("source_origin") or "").strip(),
+                "origin_kind": "char_etymology_luc_thu",
+                "waves": [],
+                "monograph_slugs": [],
+            }
+        )
+    return out
+
+
+def lookup_char_etymology_safe(text_or_char: str, *, limit: int = 8) -> list[dict[str, Any]]:
+    """Tra cứu chữ đơn Lục Thư an toàn (`0-LLM`, trả `[]` nếu PR #222 chưa gộp)."""
+    mod = _load_char_etymology_module()
+    if mod is None or not text_or_char:
+        return []
+    safe_limit = max(1, min(int(limit), 24))
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    labels = getattr(mod, "LUC_THU_LABELS_VI", _LUC_THU_LABELS_FALLBACK)
+    lookup_fn = getattr(mod, "lookup_character_etymology", None)
+    pack_fn = getattr(mod, "load_char_etymology_pack", None)
+    char_map: dict[str, Mapping[str, Any]] | None = None
+    if callable(pack_fn):
+        try:
+            pack = pack_fn()
+            char_map = {}
+            for e in (pack.get("characters") or ()) if isinstance(pack, Mapping) else ():
+                if not isinstance(e, Mapping):
+                    continue
+                for k in ("char", "simplifiedChar"):
+                    val = str(e.get(k) or "").strip()
+                    if val and val not in char_map:
+                        char_map[val] = e
+        except (OSError, ValueError, FileNotFoundError):
+            return []
+    elif not callable(lookup_fn):
+        return []
+    for ch in str(text_or_char):
+        if ch in seen or not _CJK_RE.match(ch):
+            continue
+        seen.add(ch)
+        if char_map is not None:
+            entry = char_map.get(ch)
+        else:
+            try:
+                entry = lookup_fn(ch)
+            except (OSError, ValueError, FileNotFoundError):
+                return []
+        if not isinstance(entry, Mapping):
+            continue
+        if not _is_public_domain(entry.get("sourceLicenseSpdx")):
+            continue
+        lt = str(entry.get("lucThu") or "").strip().upper()
+        shifts_raw = entry.get("eraOrSchoolShifts")
+        shifts = [str(s).strip() for s in (shifts_raw or ()) if str(s).strip()] if isinstance(shifts_raw, Sequence) and not isinstance(shifts_raw, (str, bytes)) else []
+        out.append(
+            {
+                "char": str(entry.get("char") or ch).strip(),
+                "simplifiedChar": str(entry.get("simplifiedChar") or ch).strip(),
+                "hanViet": str(entry.get("hanViet") or "").strip(),
+                "radical": str(entry.get("radical") or "").strip(),
+                "lucThu": lt,
+                "lucThuLabelVi": str(labels.get(lt, lt)),
+                "etymologySource": str(entry.get("etymologySource") or "").strip(),
+                "ancientCoreSenseVi": str(entry.get("ancientCoreSenseVi") or "").strip(),
+                "eraOrSchoolShifts": shifts,
+                "modernFalseFriendVi": str(entry.get("modernFalseFriendVi") or "").strip(),
+                "sourceUrl": _safe_http_url_text(entry.get("sourceUrl")),
+                "sourceLicenseSpdx": "PUBLIC-DOMAIN",
+            }
+        )
+        if len(out) >= safe_limit:
+            break
+    return out
+
+
+def extract_particles_safe(han_text: str) -> list[dict[str, Any]]:
+    """Tách hư từ bẻ mệnh đề cổ văn an toàn (`0-LLM`, trả `[]` nếu PR #222 chưa gộp)."""
+    mod = _load_char_etymology_module()
+    if mod is None or not han_text:
+        return []
+    fn = getattr(mod, "extract_classical_particle_operators", None)
+    if not callable(fn):
+        return []
+    try:
+        hits = fn(str(han_text))
+    except (OSError, ValueError):
+        return []
+    return [dict(h) for h in (hits or ()) if isinstance(h, Mapping)]
 _FONT_SERIF_STACK = (
     '"Georgia", "Noto Serif", "Times New Roman", "Songti TC", "Songti SC", '
     '"Noto Serif CJK TC", "Noto Serif CJK SC", "PingFang TC", "Arial Unicode MS", serif'
@@ -298,6 +445,7 @@ def _build_lexicon_index(
     *,
     wave_entries: Sequence[Mapping[str, Any]],
     monographs: Sequence[Mapping[str, Any]],
+    etymology_rows: Sequence[Mapping[str, Any]] = (),
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Gộp, lọc `PUBLIC-DOMAIN` fail-closed và khử trùng theo `(han_co, _fold_vi(han_viet), school)`."""
     by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -320,6 +468,14 @@ def _build_lexicon_index(
             else:
                 by_key[key] = row
                 ordered.append(row)
+
+    for row in _normalize_etymology_rows(etymology_rows):
+        key = (row["han_co"].strip(), _fold_vi(row["viet_han_viet"]), _fold_vi(row["school"]))
+        if key in by_key:
+            _merge_lexicon_row(by_key[key], row)
+        else:
+            by_key[key] = row
+            ordered.append(row)
 
     school_counts: dict[str, int] = {}
     for row in ordered:
@@ -378,11 +534,25 @@ def _cached_default_lexicon_index(
     corpus_sig: tuple[tuple[str, int, int], ...],
     packs_dir_str: str,
     packs_sig: tuple[tuple[str, int, int], ...],
+    etymology_sig: tuple[tuple[str, int, int], ...] = (),
 ) -> tuple[list[tuple[dict[str, Any], dict[str, str]]], list[dict[str, Any]]]:
-    del corpus_sig, packs_sig
+    del corpus_sig, packs_sig, etymology_sig
     wave_entries = load_wave_lexicon(dedup=True, nguyen_van_only=True, corpus_dir=Path(corpus_dir_str))
-    monos = get_merged_monographs(Path(packs_dir_str))
-    entries, schools = _build_lexicon_index(wave_entries=wave_entries, monographs=monos)
+    packs_path = Path(packs_dir_str)
+    monos = get_merged_monographs(packs_path)
+    etymology_rows: list[dict[str, Any]] = []
+    mod = _load_char_etymology_module()
+    if mod is not None and callable(getattr(mod, "to_lexicon_4col_rows", None)):
+        try:
+            etym_pack = packs_path / _CHAR_ETYMOLOGY_PACK_NAME
+            etymology_rows = list(mod.to_lexicon_4col_rows(etym_pack if etym_pack.is_file() else None))
+        except (OSError, ValueError, FileNotFoundError):
+            etymology_rows = []
+    entries, schools = _build_lexicon_index(
+        wave_entries=wave_entries,
+        monographs=monos,
+        etymology_rows=etymology_rows,
+    )
     return _precompute_search_fields(entries), schools
 
 
@@ -461,6 +631,7 @@ def search_lexicon_4col(
         _dir_sig(corpus_dir, "yi-corpus-w*-lexicon-4-cot.json"),
         str(packs_dir),
         _dir_sig(packs_dir, "*.json"),
+        _dir_sig(packs_dir, _CHAR_ETYMOLOGY_PACK_NAME),
     )
     return _search_prepared(
         prepared,
