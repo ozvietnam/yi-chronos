@@ -1000,7 +1000,7 @@ def _Q40_phung_phu_khan_tuong(la_so: dict) -> dict[str, Any]:
 
     return {
         "detected": True,
-        "is_cat": True,
+        "is_cat": False,
         "is_neutral": True,
         "menh_star": menh_star,
         "target_star": target_star,
@@ -1978,10 +1978,10 @@ def luat_lien_cung(la_so: dict) -> dict[str, Any]:
         rule = cross[key]
         if not rule.get("detected"):
             continue
+        if rule.get("is_neutral", False):
+            continue
         if rule.get("is_cat", False):
             diem_cat.append(rule["paradigm"])
-        elif rule.get("is_neutral", False):
-            continue
         else:
             # Q14 không có is_cat field (luôn warn nếu detected)
             canh_bao.append(rule["paradigm"])
