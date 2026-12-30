@@ -65,6 +65,18 @@ def test_tnow_allowlist_matches_pack_hien_truong_100_pct():
             got = extract_tnow_facts(sch, {sch: {flag: True}})
             assert got.get(flag) is True, f"Flag dropped: {sch}.{flag}"
 
+    # Mọi cờ T_now trong gói bổ sung W4 đều phải được chấp nhận qua TNOW_DIAMOND_EXTRA_FLAGS
+    w4_pack = json.loads((_PACKS_DIR / "pack_w4_rule_cards_full_12_schools.json").read_text(encoding="utf-8"))
+    for card in w4_pack["rule_cards"]:
+        sch = card["school"]
+        if sch not in TNOW_SCHOOLS:
+            continue
+        for flag in _collect_ast_fields(card.get("when_ast")) | _collect_ast_fields(card.get("unless_reversal_ast")):
+            got = extract_tnow_facts(sch, {sch: {flag: True}})
+            assert got.get(flag) is True, f"Flag W4 dropped: {card['card_id']} {sch}.{flag}"
+        for vi_key in ("primary_statement_vi", "reversed_statement_vi", "why_root_vi"):
+            assert not _CJK_RE.search(str(card.get(vi_key) or "")), f"CJK rò tại {card['card_id']}.{vi_key}"
+
 
 def test_tnow_fail_closed_and_no_fabricated_flags():
     for sch in TNOW_SCHOOLS:
@@ -273,3 +285,32 @@ def test_pack_bat_tu_has_no_truncated_20_char_roles():
             assert len(role) != 20, f"{mono['slug']} node[{idx}] nghi cắt cụt 20 ký tự: {role!r}"
             assert len(role) <= 26, f"{mono['slug']} node[{idx}] quá dài ({len(role)}): {role!r}"
             assert not _CJK_RE.search(role), f"{mono['slug']} node[{idx}] chứa CJK: {role!r}"
+
+
+def test_pack_w4_clean_customer_copy():
+    import re
+    data = json.loads(
+        (_PACKS_DIR / "pack_w4_rule_cards_full_12_schools.json").read_text(encoding="utf-8")
+    )
+    bad_re = re.compile(
+        r"revid=|UTF-16|\b[a-z]+_[a-z0-9_]+\b|\(\s*,|Python|holdout|\bD_4\b"
+        r"|giao diện|mô-đun|trạng thái chưa xác minh|thông báo thẳng cho người dùng"
+        r"|dữ liệu giữ ngoài|hàm băm|toán tử logic|bộ sinh quái|hàm bước nhảy",
+        re.IGNORECASE,
+    )
+    cards = data.get("rule_cards") or []
+    assert len(cards) >= 48, f"Số thẻ W4 quá ít: {len(cards)}"
+    for card in cards:
+        cid = card.get("card_id", "")
+        ps = str(card.get("primary_statement_vi") or "").strip()
+        assert ps.endswith((".", "!", "?", "”")), f"{cid}.primary_statement_vi thiếu dấu chấm cuối câu: {ps!r}"
+        fields = [
+            ("primary_statement_vi", card.get("primary_statement_vi") or ""),
+            ("reversed_statement_vi", card.get("reversed_statement_vi") or ""),
+            ("why_root_vi", card.get("why_root_vi") or ""),
+        ]
+        for idx, scen in enumerate(card.get("demo_scenarios") or []):
+            fields.append((f"demo_scenarios[{idx}].label_vi", scen.get("label_vi") or ""))
+        for fname, text in fields:
+            assert not bad_re.search(text), f"{cid}.{fname} lộ từ khóa nội bộ/lỗi chữ: {text!r}"
+            assert not _CJK_RE.search(text), f"{cid}.{fname} chứa CJK: {text!r}"

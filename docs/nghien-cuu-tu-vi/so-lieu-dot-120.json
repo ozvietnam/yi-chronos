@@ -1,0 +1,555 @@
+{
+  "meta": {
+    "script": "scripts/tu_vi_lab/kiem_chung_dot_120.py",
+    "cohort": "60 Hoa Giáp (birth_year 1950–2009) × 4 tháng (1,4,7,10) × 4 giờ (Tý,Mão,Ngọ,Dậu), nam",
+    "runtime_sec": 5.9
+  },
+  "layers": {
+    "dai_van_2_tang": {
+      "n_points": 4800,
+      "duong_hanh": {
+        "DÙNG": {
+          "count": 1512,
+          "pct": 31.5
+        },
+        "CẨN": {
+          "count": 1680,
+          "pct": 35.0
+        },
+        "TĨNH": {
+          "count": 1608,
+          "pct": 33.5
+        }
+      },
+      "trung_phung_any": {
+        "count": 3504,
+        "pct": 73.0
+      },
+      "diem_quay": {
+        "count": 2376,
+        "pct": 49.5
+      },
+      "diem_quay_has_loc_ky": {
+        "count": 840,
+        "pct": 17.5
+      },
+      "diem_quay_only_quyen_or_khoa_ky": {
+        "count": 1056,
+        "pct": 22.0
+      },
+      "cong_huong": {
+        "count": 480,
+        "pct": 10.0
+      },
+      "xa_tu_hoa_loc": {
+        "count": 432,
+        "pct": 9.0
+      },
+      "song_loc": {
+        "count": 480,
+        "pct": 10.0
+      },
+      "song_ky": {
+        "count": 480,
+        "pct": 10.0
+      },
+      "khi": {
+        "mean": 0.0082,
+        "median": 0.0,
+        "min": -0.7,
+        "max": 0.688
+      },
+      "counterfactual_loc_ky_or_song_ky": {
+        "DÙNG": {
+          "count": 1536,
+          "pct": 32.0
+        },
+        "CẨN": {
+          "count": 960,
+          "pct": 20.0
+        },
+        "TĨNH": {
+          "count": 2304,
+          "pct": 48.0
+        }
+      },
+      "counterfactual_song_ky_only": {
+        "DÙNG": {
+          "count": 1632,
+          "pct": 34.0
+        },
+        "CẨN": {
+          "count": 336,
+          "pct": 7.0
+        },
+        "TĨNH": {
+          "count": 2832,
+          "pct": 59.0
+        }
+      }
+    },
+    "luu_nien_3_tang": {
+      "n_points": 9600,
+      "duong_hanh": {
+        "DÙNG": {
+          "count": 3412,
+          "pct": 35.54
+        },
+        "CẨN": {
+          "count": 5688,
+          "pct": 59.25
+        },
+        "TĨNH": {
+          "count": 500,
+          "pct": 5.21
+        }
+      },
+      "trung_phung_any": {
+        "count": 9496,
+        "pct": 98.92
+      },
+      "diem_quay": {
+        "count": 8776,
+        "pct": 91.42
+      },
+      "diem_quay_has_loc_ky": {
+        "count": 3892,
+        "pct": 40.54
+      },
+      "diem_quay_only_quyen_or_khoa_ky": {
+        "count": 2676,
+        "pct": 27.88
+      },
+      "cong_huong": {
+        "count": 948,
+        "pct": 9.88
+      },
+      "xa_tu_hoa_loc": {
+        "count": 912,
+        "pct": 9.5
+      },
+      "song_loc": {
+        "count": 2048,
+        "pct": 21.33
+      },
+      "song_ky": {
+        "count": 2440,
+        "pct": 25.42
+      },
+      "khi": {
+        "mean": -0.0531,
+        "median": -0.15,
+        "min": -0.912,
+        "max": 0.875
+      },
+      "counterfactual_loc_ky_or_song_ky": {
+        "DÙNG": {
+          "count": 3528,
+          "pct": 36.75
+        },
+        "CẨN": {
+          "count": 3980,
+          "pct": 41.46
+        },
+        "TĨNH": {
+          "count": 2092,
+          "pct": 21.79
+        }
+      },
+      "counterfactual_song_ky_only": {
+        "DÙNG": {
+          "count": 3740,
+          "pct": 38.96
+        },
+        "CẨN": {
+          "count": 1596,
+          "pct": 16.62
+        },
+        "TĨNH": {
+          "count": 4264,
+          "pct": 44.42
+        }
+      }
+    },
+    "luu_nguyet_4_tang": {
+      "n_points": 2880,
+      "duong_hanh": {
+        "DÙNG": {
+          "count": 1080,
+          "pct": 37.5
+        },
+        "CẨN": {
+          "count": 1800,
+          "pct": 62.5
+        },
+        "TĨNH": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "trung_phung_any": {
+        "count": 2880,
+        "pct": 100.0
+      },
+      "diem_quay": {
+        "count": 2880,
+        "pct": 100.0
+      },
+      "diem_quay_has_loc_ky": {
+        "count": 2119,
+        "pct": 73.58
+      },
+      "diem_quay_only_quyen_or_khoa_ky": {
+        "count": 181,
+        "pct": 6.28
+      },
+      "cong_huong": {
+        "count": 240,
+        "pct": 8.33
+      },
+      "xa_tu_hoa_loc": {
+        "count": 228,
+        "pct": 7.92
+      },
+      "song_loc": {
+        "count": 828,
+        "pct": 28.75
+      },
+      "song_ky": {
+        "count": 1100,
+        "pct": 38.19
+      },
+      "khi": {
+        "mean": -0.0447,
+        "median": -0.15,
+        "min": -0.73,
+        "max": 0.875
+      },
+      "counterfactual_loc_ky_or_song_ky": {
+        "DÙNG": {
+          "count": 1084,
+          "pct": 37.64
+        },
+        "CẨN": {
+          "count": 1659,
+          "pct": 57.6
+        },
+        "TĨNH": {
+          "count": 137,
+          "pct": 4.76
+        }
+      },
+      "counterfactual_song_ky_only": {
+        "DÙNG": {
+          "count": 1167,
+          "pct": 40.52
+        },
+        "CẨN": {
+          "count": 643,
+          "pct": 22.33
+        },
+        "TĨNH": {
+          "count": 1070,
+          "pct": 37.15
+        }
+      }
+    }
+  },
+  "anchor_15_calendar_1950_2049": {
+    "range": "1950–2049",
+    "n_years": 100,
+    "dup_count": 4,
+    "dup_years": [
+      {
+        "year": 1961,
+        "dup": [
+          [
+            1961,
+            1,
+            false
+          ]
+        ]
+      },
+      {
+        "year": 1991,
+        "dup": [
+          [
+            1991,
+            1,
+            false
+          ]
+        ]
+      },
+      {
+        "year": 2010,
+        "dup": [
+          [
+            2010,
+            1,
+            false
+          ]
+        ]
+      },
+      {
+        "year": 2037,
+        "dup": [
+          [
+            2037,
+            1,
+            false
+          ]
+        ]
+      }
+    ],
+    "skipped_lunar_year_count": 41,
+    "skipped_lunar_years": [
+      {
+        "lunar_year": 1950,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 1952,
+        "missing_lunar_months": [
+          11
+        ]
+      },
+      {
+        "lunar_year": 1955,
+        "missing_lunar_months": [
+          9
+        ]
+      },
+      {
+        "lunar_year": 1958,
+        "missing_lunar_months": [
+          6
+        ]
+      },
+      {
+        "lunar_year": 1960,
+        "missing_lunar_months": [
+          12
+        ]
+      },
+      {
+        "lunar_year": 1961,
+        "missing_lunar_months": [
+          2
+        ]
+      },
+      {
+        "lunar_year": 1963,
+        "missing_lunar_months": [
+          11
+        ]
+      },
+      {
+        "lunar_year": 1966,
+        "missing_lunar_months": [
+          7
+        ]
+      },
+      {
+        "lunar_year": 1969,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 1971,
+        "missing_lunar_months": [
+          12
+        ]
+      },
+      {
+        "lunar_year": 1974,
+        "missing_lunar_months": [
+          8
+        ]
+      },
+      {
+        "lunar_year": 1977,
+        "missing_lunar_months": [
+          6
+        ]
+      },
+      {
+        "lunar_year": 1980,
+        "missing_lunar_months": [
+          2
+        ]
+      },
+      {
+        "lunar_year": 1982,
+        "missing_lunar_months": [
+          9
+        ]
+      },
+      {
+        "lunar_year": 1985,
+        "missing_lunar_months": [
+          7
+        ]
+      },
+      {
+        "lunar_year": 1988,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 1990,
+        "missing_lunar_months": [
+          12
+        ]
+      },
+      {
+        "lunar_year": 1991,
+        "missing_lunar_months": [
+          2
+        ]
+      },
+      {
+        "lunar_year": 1993,
+        "missing_lunar_months": [
+          8
+        ]
+      },
+      {
+        "lunar_year": 1996,
+        "missing_lunar_months": [
+          6
+        ]
+      },
+      {
+        "lunar_year": 1999,
+        "missing_lunar_months": [
+          3
+        ]
+      },
+      {
+        "lunar_year": 2001,
+        "missing_lunar_months": [
+          9
+        ]
+      },
+      {
+        "lunar_year": 2004,
+        "missing_lunar_months": [
+          7
+        ]
+      },
+      {
+        "lunar_year": 2007,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 2009,
+        "missing_lunar_months": [
+          11
+        ]
+      },
+      {
+        "lunar_year": 2010,
+        "missing_lunar_months": [
+          2
+        ]
+      },
+      {
+        "lunar_year": 2012,
+        "missing_lunar_months": [
+          8
+        ]
+      },
+      {
+        "lunar_year": 2015,
+        "missing_lunar_months": [
+          6
+        ]
+      },
+      {
+        "lunar_year": 2018,
+        "missing_lunar_months": [
+          3
+        ]
+      },
+      {
+        "lunar_year": 2020,
+        "missing_lunar_months": [
+          9
+        ]
+      },
+      {
+        "lunar_year": 2023,
+        "missing_lunar_months": [
+          7
+        ]
+      },
+      {
+        "lunar_year": 2026,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 2028,
+        "missing_lunar_months": [
+          11
+        ]
+      },
+      {
+        "lunar_year": 2031,
+        "missing_lunar_months": [
+          9
+        ]
+      },
+      {
+        "lunar_year": 2034,
+        "missing_lunar_months": [
+          6
+        ]
+      },
+      {
+        "lunar_year": 2036,
+        "missing_lunar_months": [
+          12
+        ]
+      },
+      {
+        "lunar_year": 2037,
+        "missing_lunar_months": [
+          3
+        ]
+      },
+      {
+        "lunar_year": 2039,
+        "missing_lunar_months": [
+          11
+        ]
+      },
+      {
+        "lunar_year": 2042,
+        "missing_lunar_months": [
+          7
+        ]
+      },
+      {
+        "lunar_year": 2045,
+        "missing_lunar_months": [
+          4
+        ]
+      },
+      {
+        "lunar_year": 2047,
+        "missing_lunar_months": [
+          11
+        ]
+      }
+    ],
+    "years_hitting_leap_month": 36
+  }
+}

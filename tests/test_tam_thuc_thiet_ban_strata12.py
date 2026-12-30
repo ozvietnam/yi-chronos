@@ -136,12 +136,28 @@ def test_so_lieu_tam_thuc_va_thiet_ban_18767():
 
 
 def test_strata12_ratchet_strict_and_new_diamond_cards():
+    from engine.yi_wiki.strata12 import SCHOOL_PROJECTION_REGISTRY
+    from engine.yi_wiki.strata12_packs import get_merged_monographs, load_all_published_cards
+
     rep = audit_strata12_packs()
     assert rep["ok"] is True, rep["violations"]
     assert rep["grounded_schools_count"] == 12
     assert rep["diamond_monographs_count"] >= 141
-    assert rep["published_cards_count"] >= 203
+    assert rep["published_cards_count"] >= 321
     tv = json.loads((ROOT / "engine/yi_wiki/packs/pack_tu_vi.json").read_text(encoding="utf-8"))
     ms = json.loads((ROOT / "engine/yi_wiki/packs/pack_menh_so_chu_ky.json").read_text(encoding="utf-8"))
     assert len(tv["monographs"]) >= 18 and len(tv["rule_cards"]) >= 18
     assert len(ms["monographs"]) >= 34 and len(ms["rule_cards"]) >= 34
+
+    # Toàn bộ 12 môn lõi phải có ít nhất 1 thẻ AST đã xuất bản gắn vào từng chuyên khảo
+    cards_by_slug: dict[str, int] = {}
+    for c in load_all_published_cards():
+        slug = c.get("monograph_slug")
+        if slug:
+            cards_by_slug[slug] = cards_by_slug.get(slug, 0) + 1
+    uncovered = [
+        f"{m['school']}:{m['slug']}"
+        for m in get_merged_monographs()
+        if m.get("school") in SCHOOL_PROJECTION_REGISTRY and cards_by_slug.get(m["slug"], 0) == 0
+    ]
+    assert uncovered == [], f"Chuyên khảo lõi chưa có thẻ AST: {uncovered}"

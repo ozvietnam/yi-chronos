@@ -15,7 +15,10 @@ import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { measureMicrophone5s } from "../utils/nhanTuongVoiceMeter.js";
 import { formatShareableReading } from "../utils/nhanTuongShare.js";
+import { buildSevenDayPlanIcs } from "../utils/nhanTuongCalendar.js";
 import TietKhiCompass from "./nhanTuong/TietKhiCompass.vue";
+import FourCycleKhiSac from "./nhanTuong/FourCycleKhiSac.vue";
+import MythCheckQuiz from "./nhanTuong/MythCheckQuiz.vue";
 import FourLayerBalanceSvg from "./nhanTuong/FourLayerBalanceSvg.vue";
 import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
@@ -66,6 +69,30 @@ async function copyPortraitSummary() {
     copyStatus.value = "Đã sao chép bản đọc sạch";
   } catch {
     copyStatus.value = "Trình duyệt chặn tự sao chép — vui lòng bôi đen bản đọc";
+  }
+  if (copyResetTimer) clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    copyStatus.value = "";
+  }, 3500);
+}
+
+function downloadSevenDayCalendar() {
+  const plan = report.value?.portrait_synthesis?.seven_day_plan;
+  const ics = buildSevenDayPlanIcs(plan);
+  if (!ics) return;
+  try {
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "yi-nhan-tuong-7-ngay.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    copyStatus.value = "Đã tải lịch tự rèn 7 ngày (.ics)";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa hỗ trợ tải tệp lịch tự động";
   }
   if (copyResetTimer) clearTimeout(copyResetTimer);
   copyResetTimer = setTimeout(() => {
@@ -1475,6 +1502,14 @@ onBeforeUnmount(() => {
           <button type="button" class="nt-btn-secondary nt-copy-reading-btn" @click="copyPortraitSummary">
             Sao chép bản đọc
           </button>
+          <button
+            v-if="report.portrait_synthesis?.seven_day_plan?.length"
+            type="button"
+            class="nt-btn-secondary nt-download-ics-btn"
+            @click="downloadSevenDayCalendar"
+          >
+            Lưu lịch 7 ngày (.ics)
+          </button>
           <span v-if="copyStatus" class="nt-muted" aria-live="polite">{{ copyStatus }}</span>
         </div>
       </div>
@@ -1589,6 +1624,7 @@ onBeforeUnmount(() => {
             :terms="tietKhiTerms"
             :active-term-vi="report.portrait_synthesis?.active_tiet_khi_khi_sac?.term_vi || ''"
           />
+          <FourCycleKhiSac />
         </details>
         <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
           <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
@@ -1596,6 +1632,10 @@ onBeforeUnmount(() => {
             <p>{{ step.action_vi }}</p>
           </div>
         </div>
+        <details class="nt-mini-details nt-quiz-drawer">
+          <summary>Tự kiểm nhanh: 4 hiểu lầm thường gặp về Nhân Tướng Học (30 giây)</summary>
+          <MythCheckQuiz />
+        </details>
       </section>
 
       <!-- Nguyên tắc, bảo mật & nguồn sách đối chiếu thu gọn mặc định -->
