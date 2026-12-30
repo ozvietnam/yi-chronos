@@ -10,6 +10,7 @@
 import { computed, onMounted, ref } from "vue";
 import WikiDebateGraph from "./WikiDebateGraph.vue";
 import WikiLexiconSearch from "./WikiLexiconSearch.vue";
+import WikiThuyetVanKinhTruyen from "./WikiThuyetVanKinhTruyen.vue";
 import Adr0002PolyphonicCard from "./Adr0002PolyphonicCard.vue";
 
 const props = defineProps({
@@ -447,6 +448,26 @@ onMounted(loadOverview);
         >
           {{ lexiconTabLabel }}
         </button>
+        <button
+          type="button"
+          role="tab"
+          data-test="tab-shuowen-540"
+          :aria-selected="activeMode === 'shuowen' ? 'true' : 'false'"
+          :class="{ active: activeMode === 'shuowen' }"
+          @click="activeMode = 'shuowen'"
+        >
+          Thuyết Văn 540 bộ
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-test="tab-kinh-truyen-160"
+          :aria-selected="activeMode === 'particles' ? 'true' : 'false'"
+          :class="{ active: activeMode === 'particles' }"
+          @click="activeMode = 'particles'"
+        >
+          160 Hư từ Kinh Truyện
+        </button>
       </div>
 
       <WikiLexiconSearch
@@ -456,6 +477,11 @@ onMounted(loadOverview);
         :format-text="formatReaderText"
         :format-license="formatLicense"
         @update:total="lexiconTotal = $event"
+      />
+      <WikiThuyetVanKinhTruyen
+        v-else-if="activeMode === 'shuowen' || activeMode === 'particles'"
+        :mode="activeMode"
+        :format-license="formatLicense"
       />
 
       <template v-else>

@@ -220,7 +220,7 @@ describe("WikiChuyenKhao12Phai.vue", () => {
   });
 
   it("tuân thủ vệ sinh giao diện: không v-html, không transition: all, không màu tím AI", () => {
-    for (const file of ["WikiChuyenKhao12Phai.vue", "WikiLexiconSearch.vue", "WikiDebateGraph.vue"]) {
+    for (const file of ["WikiChuyenKhao12Phai.vue", "WikiLexiconSearch.vue", "WikiDebateGraph.vue", "WikiThuyetVanKinhTruyen.vue"]) {
       const src = readFileSync(join(HERE, file), "utf8");
       const stripped = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
       expect(stripped, file).not.toMatch(/\bv-html\s*=/);
