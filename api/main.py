@@ -5448,7 +5448,7 @@ def yi_wiki_list_passages(author_id: int | None = None,
 @app.get("/api/yi-wiki/concepts")
 def yi_wiki_list_concepts() -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "concepts": get_store().list_concepts()}
+    return {"status": "ok", "concepts": get_store().list_concepts(public_only=True)}
 
 
 @app.get("/api/yi-wiki/case-studies")
@@ -7197,13 +7197,18 @@ def yi_publishing_wiki_all_tuvi() -> dict:
     """)
     rows = cur.fetchall()
     con.close()
-    return {
-        "status": "ok",
-        "count": len(rows),
-        "concepts": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    concepts = filter_public_concepts(
+        [
             {"id": r[0], "vi": r[1], "zh": r[2], "aliases": r[3], "note": r[4]}
             for r in rows
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "count": len(concepts),
+        "concepts": concepts,
     }
 
 

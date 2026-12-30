@@ -220,6 +220,58 @@ def _dec(s, default=None):
         return default
 
 
+_INTERNAL_CONCEPT_TITLE_RE = re.compile(
+    r"Iron\s+Rule|Chủ\s+đề\s+catalog|FOUNDER_|cross-link|commit\s+message|project\s+Lexicon",
+    re.IGNORECASE,
+)
+_INTERNAL_NOTE_CLAUSE_RE = re.compile(
+    r"(?:Cross-link[^.\n]*\.?|"
+    r"Là\s+source\s+chính\s+cho\s+engine\s+\S+\s+trong\s+YI-CHRONOS[^.\n]*\.?|"
+    r"[^.\n]*commit\s+message[^.\n]*\.?|"
+    r"\(\s*Iron\s+Rule[^)]*\)|"
+    r"Iron\s+Rule\s*#?\d*[^.\n]*\.?|"
+    r"\bengine/[a-zA-Z0-9_/\-.]+|"
+    r"FOUNDER_[A-Za-z0-9_]+|"
+    r"\bYI-CHRONOS\b|"
+    r"\bparadigm\b[^.\n]*\.?)",
+    re.IGNORECASE,
+)
+
+
+def is_public_wiki_concept(item: dict) -> bool:
+    """Loại bỏ các mục ghi chú nội bộ/dev khỏi API công khai (giữ nguyên dữ liệu gốc trong DB)."""
+    title = str(item.get("canonical_vi") or item.get("vi") or "")
+    corpus = str(item.get("first_seen_corpus") or "")
+    if _INTERNAL_CONCEPT_TITLE_RE.search(title):
+        return False
+    if corpus.startswith("catalog-"):
+        return False
+    return True
+
+
+def clean_public_concept_note(note: str | None) -> str:
+    if not note:
+        return ""
+    cleaned = _INTERNAL_NOTE_CLAUSE_RE.sub("", str(note))
+    cleaned = re.sub(r"\(\s*\)", "", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
+    return cleaned.strip(" -–—;,")
+
+
+def filter_public_concepts(items: list[dict]) -> list[dict]:
+    out: list[dict] = []
+    for item in items:
+        if not is_public_wiki_concept(item):
+            continue
+        copy = dict(item)
+        for field in ("short_note", "note", "thuan_viet_giai", "han_viet_giai"):
+            if field in copy and isinstance(copy[field], str):
+                copy[field] = clean_public_concept_note(copy[field])
+        out.append(copy)
+    return out
+
+
 class WikiStore:
     def __init__(self, db_path: Path | str = _DB_PATH):
         self.db_path = Path(db_path)
@@ -656,12 +708,15 @@ class WikiStore:
             conn.commit()
             return cid
 
-    def list_concepts(self) -> list[dict]:
+    def list_concepts(self, *, public_only: bool = False) -> list[dict]:
         with self._conn() as conn:
             rows = conn.execute(
                 "SELECT * FROM concept_index ORDER BY canonical_vi"
             ).fetchall()
-        return [dict(r) for r in rows]
+        items = [dict(r) for r in rows]
+        if not public_only:
+            return items
+        return filter_public_concepts(items)
 
     def append_concept_passage(self, concept_id: int, passage_id: int):
         """Append passage_id to concept's mentioned_in_passages list."""

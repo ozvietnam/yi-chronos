@@ -50,6 +50,21 @@ class SimulateRouteRequest(BaseModel):
     facts: dict[str, Any] = Field(default_factory=dict)
 
 
+_ADR_REF_RE = re.compile(r"\s*\(ADR-\d+\)")
+_ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
+_ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
+
+
+def _clean_public_overview_text(text: str) -> str:
+    """Làm sạch mã nội bộ ADR-xxxx khỏi văn bản hiển thị công khai ở màn tổng quan."""
+    s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
+    s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
+    s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
+    s = _ADR_REF_RE.sub("", s)
+    s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
 @lru_cache(maxsize=1)
 def _build_cached_overview() -> dict[str, Any]:
     axes = [
@@ -74,9 +89,9 @@ def _build_cached_overview() -> dict[str, Any]:
             "school": m["school"],
             "school_label_vi": m["school_label_vi"],
             "axis_id": m["axis_id"],
-            "title_vi": m["title_vi"],
+            "title_vi": _clean_public_overview_text(str(m["title_vi"])),
             "title_zh": m.get("title_zh") or "",
-            "summary_vi": m.get("summary_vi") or "",
+            "summary_vi": _clean_public_overview_text(str(m.get("summary_vi") or "")),
             "is_diamond_complete": bool(m.get("is_diamond_complete")),
             "source_license_spdx": m.get("source_license_spdx"),
             "epistemic_tier": m.get("epistemic_tier"),
@@ -85,6 +100,10 @@ def _build_cached_overview() -> dict[str, Any]:
         for m in get_merged_monographs()
     ]
     audit = audit_strata12_packs()
+    public_wps = [
+        {k: v for k, v in wp.items() if k not in ("owner_hint", "target_file", "target_file_exists")}
+        for wp in audit["work_packages"]
+    ]
     return {
         "axes": axes,
         "monographs": monos,
@@ -96,7 +115,7 @@ def _build_cached_overview() -> dict[str, Any]:
             "grounded_schools_count": audit["grounded_schools_count"],
             "ratchet_ok": audit["ok"],
         },
-        "work_packages": audit["work_packages"],
+        "work_packages": public_wps,
     }
 
 

@@ -840,7 +840,7 @@ onMounted(loadOverview);
             <tbody>
               <tr v-for="wp in workPackages" :key="wp.id">
                 <td><b>{{ wp.id }}</b></td>
-                <td>{{ wp.title_vi }}<small class="ck12-wp-file">{{ wp.target_file }}</small></td>
+                <td>{{ wp.title_vi }}</td>
                 <td>{{ wp.diamond_monographs_done }}</td>
                 <td>{{ wp.published_cards_done }}</td>
                 <td>{{ wp.wave_rules_available }}</td>

@@ -90,3 +90,22 @@ def test_privacy_and_gieo_duyen_copy_clean() -> None:
     gd = (_ROOT / "client/webapp/src/content/gieo-duyen.md").read_text(encoding="utf-8")
     assert "paradigm" not in gd.lower()
     assert "YI-Chronos" not in gd
+
+
+def test_qa303d_wiki_concepts_filter_strips_internal_rows_and_notes() -> None:
+    from engine.yi_wiki.store import filter_public_concepts
+
+    sample = [
+        {"id": 9093, "vi": "Iron Rule cross-link — Lam_Ham", "note": "Cross-link Iron Rule project: commit message đẹp"},
+        {"id": 9095, "vi": "Iron Rule cross-link — FOUNDER_Tiet_TT_hao1", "note": "FOUNDER_Tiet_TT_hao1"},
+        {"id": 9159, "vi": "Chủ đề catalog — Vị Tế (quẻ 64)", "first_seen_corpus": "catalog-64", "note": "x"},
+        {"id": 8459, "canonical_vi": "Học Năng", "short_note": "Tác giả Hà Lạc. Là source chính cho engine engine/ha_lac/ trong YI-CHRONOS. Rất hay."},
+        {"id": 1001, "canonical_vi": "Cung Mệnh", "short_note": "Cung gốc lập lá số (Iron Rule #4)."},
+    ]
+    clean = filter_public_concepts(sample)
+    assert [c.get("canonical_vi") or c.get("vi") for c in clean] == ["Học Năng", "Cung Mệnh"]
+    assert clean[0]["short_note"] == "Tác giả Hà Lạc. Rất hay."
+    assert clean[1]["short_note"] == "Cung gốc lập lá số."
+    blob = str(clean)
+    for bad in ("Iron Rule", "FOUNDER_", "commit message", "engine/", "YI-CHRONOS", "Chủ đề catalog", "cross-link"):
+        assert bad not in blob, bad
