@@ -30,6 +30,7 @@ from engine.yi_wiki.strata12_packs import (
 )
 
 _FORBIDDEN_PURPLE = ("#6366f1", "#8b5cf6", "#a855f7", "#7c3aed", "#c4b5fd")
+EXTRA_PACK_MONOGRAPH_SCHOOLS: frozenset[str] = frozenset({"dai_luc_nham", "thai_at", "than_so", "trach_nhat"})
 
 BASELINE_METRICS: dict[str, float] = {
     "pinned_coverage_pct": 10.66,
@@ -101,8 +102,8 @@ def audit_strata12_packs(packs_dir: Path | None = None) -> dict[str, Any]:
         for mono in pack.get("monographs") or ():
             slug = mono.get("slug", "?")
             school = mono.get("school")
-            # Cửa 1: trường phái hợp lệ
-            if school not in SCHOOL_PROJECTION_REGISTRY:
+            # Cửa 1: trường phái hợp lệ (cho phép chuyên khảo mở rộng Tam Thức / Thần Số / Trạch Nhật)
+            if school not in SCHOOL_PROJECTION_REGISTRY and school not in EXTRA_PACK_MONOGRAPH_SCHOOLS:
                 violations.append(f"[{src}:{slug}] school không hợp lệ: {school!r}")
             # Cửa 2: bản quyền sạch thương mại
             if not is_commercial_clean_license(mono.get("source_license_spdx")):
