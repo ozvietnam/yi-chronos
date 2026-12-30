@@ -876,6 +876,9 @@ const ARC = {
           <strong>{{ compatResult.overall.percent }}</strong>
           <span>/100 · {{ compatResult.overall.label_vi }}</span>
         </div>
+        <p v-if="compatResult.overall?.base_rate_note" class="ts-disclaimer ts-base-rate">
+          {{ compatResult.overall.base_rate_note }}
+        </p>
         <div class="ts-note ts-note-teal">
           <p>{{ compatResult.paradigm_note }}</p>
           <p class="ts-disclaimer">{{ compatResult.disclaimer }}</p>
@@ -1783,6 +1786,8 @@ const ARC = {
   margin-top: 8px;
 }
 .ts-pdf-quicklinks a {
+  display: inline-flex;
+  align-items: center;
   padding: 5px 10px;
   border-radius: 6px;
   border: 1px solid var(--read-border-strong, var(--read-border));
@@ -1795,9 +1800,15 @@ const ARC = {
 .ts-pdf-quicklinks a:hover {
   background: var(--read-surface);
 }
+.ts-base-rate {
+  margin: 0.15rem 0 0.65rem;
+  font-size: 0.82rem;
+  color: var(--read-text-dim);
+}
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 720px) {
+  .ts-pdf-quicklinks a { min-height: 44px; }
   .ts-form { grid-template-columns: 1fr 1fr; }
   .ts-hero {
     grid-template-columns: auto 1fr;

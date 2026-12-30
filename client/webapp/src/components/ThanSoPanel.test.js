@@ -315,5 +315,11 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     ]);
     expect(host.innerHTML).not.toContain("cheiro-book-of-numbers/export-pdf");
     expect(host.innerHTML).not.toContain("campbell-your-days-are-numbered/export-pdf");
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const tsSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/ThanSoPanel.vue"), "utf8");
+    const qtSrc = fs.readFileSync(path.resolve(process.cwd(), "src/components/QuickTasksPanel.vue"), "utf8");
+    expect(tsSrc).toContain("compatResult.overall?.base_rate_note");
+    expect(qtSrc).toContain("mResult.overall?.base_rate_note");
   });
 });

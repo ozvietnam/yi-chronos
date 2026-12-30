@@ -309,20 +309,20 @@ def _generate_than_so_pdf_fpdf(chart: dict) -> bytes:
         expr_audit = audit.get("expression") or {}
         if expr_audit:
             pdf.ln(2)
-            _p(pdf, "VIII.b Kiểm chứng Expression", size=11, bold=True)
+            _p(pdf, "VIII.b Kiểm chứng Sứ Mệnh", size=11, bold=True)
             _p(pdf, expr_audit.get("note", ""), size=8)
             de = expr_audit.get("decoz_per_part") or {}
             flat = expr_audit.get("flat_full_name_shortcut") or {}
             _p(
                 pdf,
-                f"Decoz từng phần: {de.get('value')} · Flat shortcut: {flat.get('value')}",
+                f"Decoz từng phần: {de.get('value')} · Rút gọn phẳng: {flat.get('value')}",
                 size=9,
             )
             for pt in de.get("parts") or []:
                 kd = f" (nợ {pt['karmic_debt']})" if pt.get("karmic_debt") else ""
                 _p(pdf, f"  {pt.get('part')}: {pt.get('raw')} → {pt.get('reduced')}{kd}", size=8)
             if expr_audit.get("diverged") or expr_audit.get("master_hidden_by_flat"):
-                _p(pdf, "Flat lệch hoặc che Master — YI giữ Decoz per-part.", size=8)
+                _p(pdf, "Rút gọn phẳng bị lệch hoặc ẩn số chính — giữ cách cộng từng phần theo Decoz.", size=8)
 
     letters = chart.get("core", {}).get("breakdown") or []
     if letters:

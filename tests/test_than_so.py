@@ -340,7 +340,7 @@ def test_analyze_compatibility_structure():
     assert "Chỗ lệch:" in ch_html and "Việc nhỏ:" in ch_html and "Đường Đời" in ch_html
     from pathlib import Path
     pdf_src = (Path(__file__).resolve().parents[1] / "engine/than_so/report_pdf.py").read_text(encoding="utf-8")
-    for bad in ("Luận READ → GAP → IMPROVE", "Kiểm chứng Life Path", "Lịch Personal Month", "PY/PM/PD", "· Shortcut:", "f\"READ:", "f\"GAP:", "f\"IMPROVE:"):
+    for bad in ("Luận READ → GAP → IMPROVE", "Kiểm chứng Life Path", "Kiểm chứng Expression", "Lịch Personal Month", "PY/PM/PD", "· Shortcut:", "Flat shortcut:", "Decoz per-part", "f\"READ:", "f\"GAP:", "f\"IMPROVE:"):
         assert bad not in pdf_src, bad
     assert report["person_a"]["core"]["life_path"]["value"]
     assert report["person_b"]["core"]["life_path"]["value"]
