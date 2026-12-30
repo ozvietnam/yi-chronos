@@ -1,0 +1,15 @@
+{
+  "book_id": "bat-tu-ngoc-chieu-dinh-chan-kinh-pd",
+  "title_vi": "Ngọc Chiếu Định Chân Kinh Toàn Tập — Trương Ngung Chú (Khâm Định Tứ Khố Toàn Thư)",
+  "author": "Cựu đề Quách Phác · Trương Ngung chú giải",
+  "subject_id": "bat_tu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%8E%89%E7%85%A7%E5%AE%9A%E7%9C%9F%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 6,
+  "total_pages": 6,
+  "page_range": [1, 6],
+  "language": "vi",
+  "notes_vi": "Bản phục dựng học thuật toàn văn Ngọc Chiếu Định Chân Kinh (bản Tứ Khố Toàn Thư): Khảo đính Đề Yếu Càn Long 46, Phép Sinh Khí Thiên Đức & Can Chi Nạp Âm, Luận Quan Tai Hình Hại & Mộ Khố, Tạng Phủ Tật Bệnh Can Chi, Tam Chủ Hạn & Bát Quái Cửu Cung, cùng Chính Đạo Ca toàn thiên."
+}

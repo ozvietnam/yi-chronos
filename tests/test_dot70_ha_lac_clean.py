@@ -32,7 +32,7 @@ FORBIDDEN_RE = re.compile(
     r"(Iron Rule|predict|paradigm|auth\.json|DB founder|API keys|incident 2026-05-27|"
     r"em sẽ add|em đang đọc|jump Tiết|LÁ SỐ ANH|FOUNDER_Tiet|FOUNDER_TapKham|"
     r"Cross-link|cross-reference|commit message đẹp|sinh 5/6|\.gitignore|TODO wiki|"
-    r"ngo-tat-to-tham-nhuan|Anh \+ Em|của Anh|Áp dụng project|show off|"
+    r"ngo-tat-to-tham-nhuan|Anh \+ Em|của Anh|cho Anh|Áp dụng project|show off|"
     r"number_pools|đã wire|của em|3 triệu chứng|nửa đầu trái)",
     re.I,
 )
@@ -72,8 +72,8 @@ def test_thoi_que_table_all_values_clean() -> None:
 
 
 def test_luan_giai_sau_has_no_founder_or_dev_leaks() -> None:
-    # Kiểm thử cả 2 quẻ từng dính ghi chú cá nhân (Tiết, Khảm) và mẫu tổng quát
-    for dt in ("1990-06-05T10:30", "1993-11-18T08:15", "1986-02-20T22:00"):
+    # Kiểm thử cả 2 quẻ từng dính ghi chú cá nhân (Khảm tại 1990-06-05T01:30) và mẫu tổng quát
+    for dt in ("1990-06-05T01:30", "1990-06-05T10:30", "1993-11-18T08:15", "1986-02-20T22:00"):
         st = cast_ha_lac(birth_datetime_local=dt, timezone="Asia/Ho_Chi_Minh", gender="nam")
         out = render_full_luan_giai(st)
         _assert_clean(out, f"render_full_luan_giai({dt})")
