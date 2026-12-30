@@ -141,7 +141,7 @@ Lý Hư Trung giải thích trọn vẹn nguồn gốc toán học của bảng 
 *Kiểm chứng bằng ví dụ nguyên tác Lý Hư Trung:*
 * **Bính Tý + Đinh Sửu:** `7+9 + 6+8 = 30` -> không dư ngoài `30` (đủ `5` cặp `6`) -> hành **Thủy** *(Giản Hạ Thủy)*.
 * **Mậu Tý + Kỷ Sửu:** `5+9 + 9+8 = 31` -> `31 - 30 = 1` -> hành **Hỏa** *(Tích Lịch Hỏa)*.
-* **Nhâm Tý + Quý Sửu:** `6+9 + 5+8 = 28` -> `28 mod 5` dư **3** (phần thừa vượt `25`) -> hành **Mộc** *(Tang Đố Mộc)*.
+* **Nhâm Tý + Quý Sửu:** `6+9 + 5+8 = 28` -> `28 chia 5` dư **3** (phần thừa vượt `25`) -> hành **Mộc** *(Tang Đố Mộc)*.
 * **Giáp Tý + Ất Sửu:** `9+9 + 8+8 = 34` -> `34 - 30 = 4` -> hành **Kim** *(Hải Trung Kim)*.
 * **Canh Tý + Tân Sửu:** `8+9 + 7+8 = 32` -> `32 - 30 = 2` -> hành **Thổ** *(Bích Thượng Thổ)*.
 
