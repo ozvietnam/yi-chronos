@@ -42,15 +42,13 @@ def test_bt_p1_01_dong_y_clean_vietnamese() -> None:
 
 
 def test_bt_p1_02_than_so_master_json_clean() -> None:
-    for rel in (
-        "data/than_so/master/interpretation_principles.json",
-        "data/than_so/master/balliett_tone_color.json",
-        "data/than_so/master/chaldean_compound_numbers.json",
-        "data/than_so/master/cycles.json",
-    ):
-        raw = (_REPO_ROOT / rel).read_text(encoding="utf-8")
-        assert "present BOTH" not in raw, rel
-        assert "Iron Rule" not in raw, rel
+    master_dir = _REPO_ROOT / "data/than_so/master"
+    json_files = sorted(master_dir.glob("*.json"))
+    assert len(json_files) >= 10, len(json_files)
+    for path in json_files:
+        low = path.read_text(encoding="utf-8").lower()
+        for bad in ("present both", "iron rule", "conflict:"):
+            assert bad not in low, (path.name, bad)
 
 
 def test_bt_p2_01_no_snake_case_school_label_vi() -> None:
