@@ -122,6 +122,10 @@ def test_hai_bo_sach_phuc_dung_day_du():
         assert len(idx["monographs"]) >= 2
         assert "Hình < Khí < Thần < Tâm" in md
         _walk(idx, path=folder)
+        raw_idx = json.dumps(idx, ensure_ascii=False)
+        assert "FACS trung tính" not in raw_idx
+        for bad_vn in ("họ vân tay A/L/W", "hình thái học A/L/W", "phân bố A/L/W"):
+            assert bad_vn not in raw_idx
 
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
