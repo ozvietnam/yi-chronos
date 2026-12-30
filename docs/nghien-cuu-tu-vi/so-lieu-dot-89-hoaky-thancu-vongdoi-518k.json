@@ -1,0 +1,274 @@
+{
+  "total_charts": 518400,
+  "elapsed_sec": 0.99,
+  "mvh_vs_tan_bien_diff": 0,
+  "cross_check": {
+    "charts": 120,
+    "mismatches": 0
+  },
+  "hoa_ky": {
+    "o_la_goc_by_table": {
+      "toan_thu_zh": {
+        "nhe_cho_sang": {
+          "count": 41472,
+          "pct": 8.0
+        },
+        "nang_ham": {
+          "count": 27072,
+          "pct": 5.2222
+        },
+        "nhe_liem_hoi_thuy": {
+          "count": 576,
+          "pct": 0.1111
+        },
+        "none": {
+          "count": 449280,
+          "pct": 86.6667
+        }
+      },
+      "tan_bien": {
+        "nhe_cho_sang": {
+          "count": 41472,
+          "pct": 8.0
+        },
+        "nang_ham": {
+          "count": 40896,
+          "pct": 7.8889
+        },
+        "nhe_liem_hoi_thuy": {
+          "count": 576,
+          "pct": 0.1111
+        },
+        "none": {
+          "count": 435456,
+          "pct": 84.0
+        }
+      },
+      "trung_chau": {
+        "nhe_cho_sang": {
+          "count": 41472,
+          "pct": 8.0
+        },
+        "nang_ham": {
+          "count": 31392,
+          "pct": 6.0556
+        },
+        "nhe_liem_hoi_thuy": {
+          "count": 576,
+          "pct": 0.1111
+        },
+        "none": {
+          "count": 444960,
+          "pct": 85.8333
+        }
+      }
+    },
+    "o_la_goc_flip_tan_bien_vs_toan_thu": {
+      "count": 13824,
+      "pct": 2.6667,
+      "details": {
+        "Thái Dương@Tuất: TB=nang_ham vs TT=none": 4320,
+        "Thái Dương@Thân: TB=nang_ham vs TT=none": 3456,
+        "Thái Âm@Ngọ: TB=nang_ham vs TT=none": 3456,
+        "Thái Dương@Dậu: TB=nang_ham vs TT=none": 2592
+      }
+    },
+    "o_la_goc_flip_tan_bien_vs_trung_chau": {
+      "count": 21024,
+      "pct": 4.0556
+    },
+    "o_van_han_mieu_slots": {
+      "total_slots": 5184000,
+      "by_table": {
+        "toan_thu_zh": {
+          "count": 1002240,
+          "pct": 19.3333
+        },
+        "tan_bien": {
+          "count": 905472,
+          "pct": 17.4667
+        },
+        "trung_chau": {
+          "count": 1226880,
+          "pct": 23.6667
+        }
+      }
+    },
+    "ky_diff_across_5_schools": {
+      "Canh": {
+        "mac_dinh": "Thiên Đồng",
+        "toan_thu_gian_the": "Thái Âm",
+        "toan_thu_ban_dich": "Thiên Đồng",
+        "trung_chau": "Thiên Đồng",
+        "thien_luong": "Thái Âm"
+      }
+    },
+    "dinh_tan_ky_in_20_books": {
+      "dinh_books": 21,
+      "tan_books": 20,
+      "dinh_thien_dong_ky": 0,
+      "tan_cu_mon_ky": 0
+    }
+  },
+  "than_cu": {
+    "counts": {
+      "Mệnh": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Phu Thê": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Phúc Đức": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Quan Lộc": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Thiên Di": {
+        "count": 86400,
+        "pct": 16.6667
+      },
+      "Tài Bạch": {
+        "count": 86400,
+        "pct": 16.6667
+      }
+    },
+    "vcd_when_than_cu": {
+      "Mệnh": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      },
+      "Phu Thê": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      },
+      "Phúc Đức": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      },
+      "Quan Lộc": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      },
+      "Thiên Di": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      },
+      "Tài Bạch": {
+        "count": 14304,
+        "pct_of_palace": 16.5556
+      }
+    },
+    "wiki_coverage": {
+      "checked": true,
+      "founder_verified_eq_1_by_palace": {
+        "Mệnh": 1,
+        "Phúc Đức": 6,
+        "Quan Lộc": 7,
+        "Thiên Di": 6,
+        "Tài Bạch": 1,
+        "Phu Thê": 5
+      }
+    }
+  },
+  "vong_doi_36x36_exact": {
+    "nam": {
+      "total_year_pairs": 1296,
+      "any_luu_y": {
+        "count": 468,
+        "pct": 36.1111
+      },
+      "both_hop_and_tam_tai": {
+        "count": 72,
+        "pct": 5.5556
+      },
+      "luu_y_count_hist": {
+        "0": {
+          "count": 828,
+          "pct": 63.8889
+        },
+        "1": {
+          "count": 396,
+          "pct": 30.5556
+        },
+        "2": {
+          "count": 72,
+          "pct": 5.5556
+        }
+      },
+      "by_signal": {
+        "hop_thai_tue": {
+          "count": 216,
+          "pct": 16.6667
+        },
+        "nam_tuoi": {
+          "count": 108,
+          "pct": 8.3333
+        },
+        "tam_tai": {
+          "count": 324,
+          "pct": 25.0
+        },
+        "xung_thai_tue": {
+          "count": 108,
+          "pct": 8.3333
+        }
+      }
+    },
+    "nu": {
+      "total_year_pairs": 1296,
+      "any_luu_y": {
+        "count": 852,
+        "pct": 65.7407
+      },
+      "both_hop_and_tam_tai": {
+        "count": 72,
+        "pct": 5.5556
+      },
+      "luu_y_count_hist": {
+        "0": {
+          "count": 444,
+          "pct": 34.2593
+        },
+        "1": {
+          "count": 612,
+          "pct": 47.2222
+        },
+        "2": {
+          "count": 216,
+          "pct": 16.6667
+        },
+        "3": {
+          "count": 24,
+          "pct": 1.8519
+        }
+      },
+      "by_signal": {
+        "hop_thai_tue": {
+          "count": 216,
+          "pct": 16.6667
+        },
+        "kim_lau": {
+          "count": 576,
+          "pct": 44.4444
+        },
+        "nam_tuoi": {
+          "count": 108,
+          "pct": 8.3333
+        },
+        "tam_tai": {
+          "count": 324,
+          "pct": 25.0
+        },
+        "xung_thai_tue": {
+          "count": 108,
+          "pct": 8.3333
+        }
+      }
+    }
+  }
+}
