@@ -3,7 +3,7 @@
   "method": "cheiro_chaldean",
   "source": "Cheiro's Book of Numbers — Chapters III–XI (OCR)",
   "journal": "docs/design/than-so-cheiro-tham-nhuan-vong-C1.md + C2",
-  "paradigm": "Đọc đồng dạng (quan số → trace tính). KHÔNG predict cát/hung. Mệnh = động từ. Multi-school: Cheiro Birth Day ≠ Decoz Birthday Number — present both khi conflict.",
+  "paradigm": "Đọc đồng dạng (quan số → hiểu tính). KHÔNG predict cát/hung. Mệnh = động từ. Đa phái: ngày sinh Cheiro và ngày sinh Decoz khác nhau thì trình bày song song cả hai.",
   "disclaimer": "Cheiro's Book of Numbers is public domain (UK/US). Attribution required. Not medical/financial advice.",
   "numbers": {
     "1": {
@@ -40,7 +40,7 @@
       "favorable_days": [3, 12, 21, 30],
       "colors": ["mauve", "violet", "purple"],
       "jewels": ["amethyst", "purple stones"],
-      "cheiro_vs_decoz": "CONFLICT: Decoz Birthday 3 = creative/expressive (Mercury/communication vibe). Cheiro 3 = Jupiter/authority. Present BOTH lenses; do not overwrite Decoz archetype."
+      "cheiro_vs_decoz": "Khác biệt: Decoz ngày sinh 3 (sáng tạo / biểu đạt) · Cheiro 3 (sao Mộc / quyền uy) — trình bày song song hai góc nhìn, không ghi đè."
     },
     "4": {
       "planet": "Uranus",
@@ -53,7 +53,7 @@
       "linked_with": 8,
       "colors": ["electric blues", "greys", "electric shades"],
       "jewels": ["sapphire", "blue stones"],
-      "cheiro_vs_decoz": "CONFLICT: Decoz Birthday 4 = builder/organizer (stable). Cheiro 4 = Uranus/unconventional. Present BOTH. See also Ch.XXIII (4&8)."
+      "cheiro_vs_decoz": "Khác biệt: Decoz ngày sinh 4 (kiến tạo / tổ chức) · Cheiro 4 (sao Thiên Vương / phá cách) — trình bày song song hai góc nhìn (xem thêm Ch.XXIII)."
     },
     "5": {
       "planet": "Mercury",
@@ -102,7 +102,7 @@
       "linked_with": 4,
       "colors": ["dark greys", "black", "dark blue", "purple"],
       "jewels": ["amethyst", "dark sapphires", "black pearls"],
-      "cheiro_vs_decoz": "Partial: Decoz 8 = power/ambition/material; Cheiro adds Saturn delay/solitude + link to 4. Present BOTH."
+      "cheiro_vs_decoz": "Tương đồng một phần: Decoz 8 (quyền uy / vật chất); Cheiro thêm sắc thái sao Thổ (chậm chắc / tĩnh lặng) và liên hệ số 4 — trình bày song song cả hai."
     },
     "9": {
       "planet": "Mars",
@@ -114,13 +114,13 @@
       "favorable_days": [9, 18, 27],
       "colors": ["all shades of crimson or red", "rose"],
       "jewels": ["ruby", "garnet", "bloodstone"],
-      "cheiro_vs_decoz": "CONFLICT: Decoz Birthday 9 = humanitarian/completion. Cheiro 9 = Mars/energy/conflict. Present BOTH lenses."
+      "cheiro_vs_decoz": "Khác biệt: Decoz ngày sinh 9 (nhân đạo / hoàn tất) · Cheiro 9 (sao Hỏa / hành động) — trình bày song song hai góc nhìn."
     }
   },
   "conflict_digits": [3, 4, 9],
   "notes": [
     "Cheiro Birth Number = day of month reduced (keep Masters 11/22/33 as special in Decoz layer; Cheiro discusses compounds separately).",
-    "Do NOT merge into number_meanings.json — Iron Rule #3 multi-school.",
+    "Không gộp vào bảng nghĩa gốc — giữ tách bạch đa trường phái.",
     "Colors/jewels = symbolic correspondence for reading, NOT medical/financial prescription."
   ]
 }
