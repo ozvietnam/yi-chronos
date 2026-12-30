@@ -271,20 +271,14 @@ function pickPerson(p) {
   showSwitchPersonModal.value = false;
 }
 
-async function openUsers() {
+function openUsers() {
   showMenu.value = false;
-  usersLoading.value = true;
-  try {
-    const d = await listUsers();
-    users.value = d.users || [];
-    const p = await listPersons();
-    persons.value = p.persons || [];
-    showUsersModal.value = true;
-  } catch (e) {
-    alert(`Lỗi tải users: ${e.message}`);
-  } finally {
-    usersLoading.value = false;
-  }
+  window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "admin-users" }));
+}
+
+function openAdminCenter() {
+  showMenu.value = false;
+  window.dispatchEvent(new CustomEvent("yi-nav-tab", { detail: "admin-center" }));
 }
 
 async function submitNewUser() {
@@ -362,6 +356,7 @@ async function submitChangePassword() {
         <button v-if="isOwner" class="ub-item" @click="openSwitchPerson">Chuyển hồ sơ</button>
         <button class="ub-item" @click="showWallet = true; showMenu = false">Ví xu của tôi<span v-if="walletBalance !== null" class="ub-item-bal">{{ walletBalance }} xu</span></button>
         <button class="ub-item" @click="showPasswordModal = true; showMenu = false">Đổi mật khẩu</button>
+        <button v-if="isOwner" class="ub-item" @click="openAdminCenter">Trung tâm Quản trị</button>
         <button v-if="isOwner" class="ub-item" @click="openUsers">Quản lý tài khoản</button>
         <button class="ub-item ub-danger" @click="handleLogout">Đăng xuất</button>
       </div>

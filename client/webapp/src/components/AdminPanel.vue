@@ -8,7 +8,17 @@ import { ref, onMounted, computed, watch } from "vue";
 import BuocDiPanel from "./BuocDiPanel.vue";
 import { sessionToken, currentUser, isOwner } from "../stores/authStore.js";
 
-const subTab = ref("dashboard"); // 'dashboard' | 'users' | 'audit' | 'vip'
+const props = defineProps({
+  initialSubTab: { type: String, default: "dashboard" },
+});
+const VALID_SUB_TABS = new Set(["dashboard", "users", "audit", "vip", "xu", "activity", "buoc"]);
+const subTab = ref(VALID_SUB_TABS.has(props.initialSubTab) ? props.initialSubTab : "dashboard");
+watch(
+  () => props.initialSubTab,
+  (val) => {
+    if (val && VALID_SUB_TABS.has(val)) subTab.value = val;
+  }
+);
 
 function authHeaders() {
   const h = { "Content-Type": "application/json" };
@@ -580,7 +590,13 @@ watch(subTab, (newTab) => {
 }, { immediate: false });
 
 onMounted(() => {
-  if (isOwner.value) loadDashboard();
+  if (!isOwner.value) return;
+  if (subTab.value === "users") loadUsers();
+  else if (subTab.value === "audit") loadAudit();
+  else if (subTab.value === "vip") loadVipData();
+  else if (subTab.value === "xu") loadXuTab();
+  else if (subTab.value === "activity") loadActivity();
+  else if (subTab.value !== "buoc") loadDashboard();
 });
 
 // Format helpers
@@ -606,8 +622,8 @@ const actionIcon = {
 
 <template>
   <div v-if="!isOwner" class="ap-no-access">
-    <h2>🚫 Yêu cầu quyền chủ hệ thống</h2>
-    <p>Trang này chỉ dành cho owner. Bạn đang đăng nhập với vai trò user thường.</p>
+    <h2>Khu vực dành riêng cho quản trị viên</h2>
+    <p>Tài khoản hiện tại không có quyền truy cập khu vực quản trị.</p>
   </div>
 
   <div v-else class="ap-wrap">

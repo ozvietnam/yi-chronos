@@ -1,14 +1,13 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { BookOpen, Compass, House, Link2, MessageCircle, RotateCcw, SlidersHorizontal } from "lucide-vue-next";
+import { BookOpen, House, Link2, MessageCircle, RotateCcw, Shield } from "lucide-vue-next";
 import SchoolIcon from "./components/SchoolIcon.vue";
 import NavDropdown from "./components/NavDropdown.vue";
 import UserBadge from "./components/UserBadge.vue";
 import OnboardingModal from "./components/OnboardingModal.vue";
 import { rememberActiveTab, takeTabToRestore } from "./lib/chunkReload.js";
 import { shouldRefreshUniverse } from "./utils/universeRefresh.js";
-const AdminPanel = defineAsyncComponent(() => import("./components/AdminPanel.vue"));
-const HermesAdminPanel = defineAsyncComponent(() => import("./components/HermesAdminPanel.vue"));
+const AdminWorkspace = defineAsyncComponent(() => import("./components/AdminWorkspace.vue"));
 const MyPublicationsPanel = defineAsyncComponent(() => import("./components/MyPublicationsPanel.vue"));
 import WikiPopup from "./components/WikiPopup.vue";
 import { authReady, isAuthenticated, isOwner } from "./stores/authStore.js";
@@ -64,11 +63,7 @@ const HoiHermesPanel = defineAsyncComponent(() => import("./components/HoiHermes
 const ChanDungPanel = defineAsyncComponent(() => import("./components/ChanDungPanel.vue"));
 const TrangHoiTuPanel = defineAsyncComponent(() => import("./components/TrangHoiTuPanel.vue"));
 const DeepReadingPanel = defineAsyncComponent(() => import("./components/DeepReadingPanel.vue"));
-const AtomVerifyPanel = defineAsyncComponent(() => import("./components/AtomVerifyPanel.vue"));
-const LexiconPanel = defineAsyncComponent(() => import("./components/LexiconPanel.vue"));
 const SettingsPanel = defineAsyncComponent(() => import("./components/SettingsPanel.vue"));
-const ResearchPanel = defineAsyncComponent(() => import("./components/ResearchPanel.vue"));
-const MasterView = defineAsyncComponent(() => import("./components/wiki/MasterView.vue"));
 const MaiHoaCastPanel = defineAsyncComponent(() => import("./components/wiki/MaiHoaCastPanel.vue"));
 const KinhDichBrowser = defineAsyncComponent(() => import("./components/wiki/KinhDichBrowser.vue"));
 const KinhDichGraph = defineAsyncComponent(() => import("./components/wiki/KinhDichGraph.vue"));
@@ -80,8 +75,6 @@ const RestoredLibrary = defineAsyncComponent(() => import("./components/library/
 const SachDungToiDau = defineAsyncComponent(() => import("./components/library/SachDungToiDau.vue"));
 const WikiChuyenKhao12Phai = defineAsyncComponent(() => import("./components/wiki/WikiChuyenKhao12Phai.vue"));
 const CrossCastPanel = defineAsyncComponent(() => import("./components/wiki/CrossCastPanel.vue"));
-const PublishingWorkspace = defineAsyncComponent(() => import("./components/publishing/PublishingWorkspace.vue"));
-const LibraryView = defineAsyncComponent(() => import("./components/publishing/LibraryView.vue"));
 import { applyBirthFromUrlOnMount } from "./composables/useBirthShare.js";
 import { getActiveRuleset, getNatalUniverse, getPlanetPositions, getUniverseNow, submitFeedback, submitPersonalProfile } from "./lib/api";
 import {
@@ -175,43 +168,8 @@ async function openLibraryStar(sao) {
   tryOpen();
 }
 
-// Cấu trúc nav — gom mỗi nhóm vào 1 dropdown (menu xổ). Data-driven cho gọn.
-const NAV_GROUPS = [
-  { label: "Dữ liệu", tabs: [
-    { id: "profiles", icon: "profiles", label: "Hồ sơ" },
-    { id: "my-publications", icon: "my-publications", label: "Kết quả" },
-  ] },
-  { label: "Luận giải", tabs: [
-    { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
-    { id: "chan-dung", icon: "chan-dung", label: "Chân dung" },
-    { id: "hoi-hermes", icon: "hoi-hermes", label: "Hỏi chuyên gia" },
-    { id: "deep-reading", icon: "deep-reading", label: "Sổ tay chuyên sâu" },
-  ] },
-  { label: "Trường phái", tabs: [
-    { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
-    { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
-    { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
-    { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
-    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
-    { id: "bat-tu", icon: "bat-tu", label: "Bát Tự" },
-    { id: "tu-vi", icon: "tu-vi", label: "Tử Vi" },
-    { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
-    { id: "pytago", icon: "pytago", label: "Thần số học" },
-    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
-    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
-    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
-    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
-    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
-  ] },
-  { label: "Tổng hợp", tabs: [
-    { id: "library", icon: "library", label: "Thư viện" },
-    { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên" },
-    { id: "family", icon: "family", label: "Gia đạo" },
-    { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
-    { id: "health", icon: "health", label: "Sức khỏe" },
-    { id: "settings", icon: "settings", label: "Cài đặt" },
-  ] },
-];
+// Thanh điều hướng đọc sách thống nhất cho MỌI tài khoản đã đăng nhập (chủ trang trải nghiệm
+// đúng giao diện như người dùng thật; toàn bộ công cụ quản trị tách riêng sang nút "Quản trị").
 const NAV_USER_GROUPS = [
   { label: "Luận giải", tabs: [
     { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
@@ -225,22 +183,22 @@ const NAV_USER_GROUPS = [
     { id: "bat-tu", icon: "bat-tu", label: "Bát Tự & Hà Lạc" },
     { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
     { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
-    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
     { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
-    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
-    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
-    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
-    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
-    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
-    { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
+    { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy" },
     { id: "pytago", icon: "pytago", label: "Thần số học" },
+    { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
+    { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+    { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản" },
+    { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức" },
+    { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng" },
+    { id: "western", icon: "western", label: "Chiêm tinh" },
     { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
   ] },
   { label: "Thư viện & Đời sống", tabs: [
-    { id: "library", icon: "library", label: "Thư viện sách" },
+    { id: "library", icon: "library", label: "Thư viện" },
     { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo duyên" },
     { id: "family", icon: "family", label: "Gia đạo" },
-    { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
+    { id: "gps", icon: "gps", label: "Nhịp giờ" },
     { id: "health", icon: "health", label: "Sức khỏe" },
   ] },
   { label: "Tài khoản", tabs: [
@@ -248,56 +206,65 @@ const NAV_USER_GROUPS = [
     { id: "settings", icon: "settings", label: "Cài đặt" },
   ] },
 ];
-const NAV_DEV = { label: "Điển tịch · Quản trị", tabs: [
-  { id: "lexicon", icon: "lexicon", label: "Từ điển thuật ngữ" },
-  { id: "research", icon: "research", label: "Khảo cứu chuyên sâu" },
-  { id: "wiki", icon: "wiki", label: "Tàng thư Tổ sư" },
-  { id: "publishing", icon: "publishing", label: "Phục chế & Dịch sách" },
-  { id: "admin", icon: "admin", label: "Quản trị hệ thống" },
-  { id: "admin-hermes", icon: "admin-hermes", label: "Điều phối Hội đồng" },
-  { id: "atom-verify", icon: "atom-verify", label: "Kiểm định mệnh đề" },
-] };
+const NAV_GROUPS = NAV_USER_GROUPS;
+const ADMIN_SECTION_BY_TAB = {
+  "admin-center": { section: "overview", subTab: "dashboard" },
+  admin: { section: "overview", subTab: "dashboard" },
+  "admin-users": { section: "overview", subTab: "users" },
+  "admin-hermes": { section: "hermes", subTab: "dashboard" },
+  "atom-verify": { section: "atoms", subTab: "dashboard" },
+  lexicon: { section: "lexicon", subTab: "dashboard" },
+  wiki: { section: "wiki", subTab: "dashboard" },
+  publishing: { section: "publishing", subTab: "dashboard" },
+  research: { section: "research", subTab: "dashboard" },
+};
+const OWNER_ONLY_TABS = Object.keys(ADMIN_SECTION_BY_TAB);
+const adminInitialSection = ref("overview");
+const adminInitialSubTab = ref("dashboard");
 
-// 🔒 Chặn user thường lạc vào tab owner-only. Nav đã ẩn nhóm Dev (v-if isOwner);
-// đây là LỚP 2: nếu state cũ / điều hướng lập trình đưa user tới tab admin → kéo về trang đầu.
-const OWNER_ONLY_TABS = NAV_DEV.tabs.map((t) => t.id);
+// 🔒 Chặn user thường / khách lạc vào khu vực quản trị (nếu điều hướng lập trình → đẩy về trang đầu).
 watch([isOwner, activeMainTab], () => {
   if (!isOwner.value && OWNER_ONLY_TABS.includes(activeMainTab.value)) {
     activeMainTab.value = "trang-chu";
+    return;
+  }
+  const adminRoute = ADMIN_SECTION_BY_TAB[activeMainTab.value];
+  if (isOwner.value && adminRoute && activeMainTab.value !== "admin-center") {
+    adminInitialSection.value = adminRoute.section;
+    adminInitialSubTab.value = adminRoute.subTab;
+    activeMainTab.value = "admin-center";
   }
 }, { immediate: true });
 
 // Sau một lần TỰ tải lại vì đã có bản build mới (lib/chunkReload.js): đưa người dùng về đúng mục
 // họ vừa bấm thay vì mục mặc định. Chỉ nhận mục có trên thanh điều hướng của bản đang chạy; mục
 // chỉ-chủ thì chờ tới khi biết chắc là chủ (lớp chặn ở trên sẽ đẩy về trang đầu nếu đặt sớm).
+// Khách vãng lai chỉ hiển thị các mục thực sự mở hoặc đáng khám phá (lược Hồ sơ/Kết quả/Cài đặt).
 const NAV_KHACH_THEM = { label: "Khám phá thêm", tabs: [
   { id: "hoi-tu", icon: "hoi-tu", label: "Trang Hội Tụ" },
   { id: "chan-dung", icon: "chan-dung", label: "Chân Dung" },
-  { id: "tu-vi", icon: "tu-vi", label: "Tử Vi đầy đủ" },
-  { id: "bat-tu", icon: "bat-tu", label: "Bát Tự" },
+  { id: "tu-vi", icon: "tu-vi", label: "Tử Vi" },
+  { id: "bat-tu", icon: "bat-tu", label: "Bát Tự & Hà Lạc" },
   { id: "maihoa", icon: "maihoa", label: "Mai Hoa" },
   { id: "luc-hao", icon: "luc-hao", label: "Lục Hào" },
-  { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
   { id: "ky-mon", icon: "ky-mon", label: "Kỳ Môn" },
-  { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
-  { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy & Trạch Nhật" },
-  { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng Học" },
-  { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản Thần Số" },
-  { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức (Lục Nhâm · Thái Ất)" },
-  { id: "western", icon: "western", label: "Chiêm tinh phương Tây" },
+  { id: "phong-thuy", icon: "phong-thuy", label: "Phong Thủy" },
   { id: "pytago", icon: "pytago", label: "Thần số học" },
+  { id: "lien-hoa", icon: "lien-hoa", label: "Liên Hoa" },
+  { id: "hoang-cuc", icon: "hoang-cuc", label: "Hoàng Cực" },
+  { id: "thiet-ban", icon: "thiet-ban", label: "Thiết Bản" },
+  { id: "tam-thuc", icon: "tam-thuc", label: "Tam Thức" },
+  { id: "nhan-tuong", icon: "nhan-tuong", label: "Nhân Tướng" },
+  { id: "western", icon: "western", label: "Chiêm tinh" },
   { id: "universe", icon: "universe", label: "Vũ trụ hiện tại" },
-  { id: "profiles", icon: "profiles", label: "Hồ sơ" },
-  { id: "my-publications", icon: "my-publications", label: "Kết quả đã lưu" },
-  { id: "library", icon: "library", label: "Thư viện sách" },
+  { id: "library", icon: "library", label: "Thư viện" },
   { id: "gieo-duyen", icon: "gieo-duyen", label: "Gieo Duyên" },
   { id: "family", icon: "family", label: "Gia đạo" },
-  { id: "gps", icon: "gps", label: "Nhịp giờ trong ngày" },
+  { id: "gps", icon: "gps", label: "Nhịp giờ" },
   { id: "health", icon: "health", label: "Sức khỏe" },
-  { id: "settings", icon: "settings", label: "Cài đặt" },
 ] };
 
-const NAV_TAB_IDS = ["trang-chu", "deep-reading", ...NAV_GROUPS.flatMap((group) => group.tabs), ...NAV_DEV.tabs].map((t) => t.id);
+const NAV_TAB_IDS = ["trang-chu", "deep-reading", ...NAV_GROUPS.flatMap((group) => group.tabs), ...OWNER_ONLY_TABS].map((t) => t.id);
 let tabToRestore = takeTabToRestore();
 if (!NAV_TAB_IDS.includes(tabToRestore)) tabToRestore = null;
 function restoreTabIfAllowed() {
@@ -329,10 +296,6 @@ function onOpenPage(tab) {
   activeMainTab.value = tab;
   if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
 }
-// Publishing tab state: null = Library gallery, "<book_id>" = Workspace
-const publishingSelectedBook = ref(null);
-function openBookInWorkspace(bookId) { publishingSelectedBook.value = bookId; }
-function backToLibrary() { publishingSelectedBook.value = null; }
 const activeTuViSchool = ref("bac-phai");
 const latestLucHaoResult = ref(null);
 const latestLucHaoMeta = ref(null);
@@ -494,19 +457,20 @@ async function handleFeedbackSubmit(payload) {
   }
 }
 
+const diagnosticsText = computed(() => JSON.stringify({
+  generated_at_utc: new Date().toISOString(),
+  algorithm_version: activeRuleset.value?.algorithm_version || universe.value?.algorithm_version || "unknown",
+  ziwei_school: activeRuleset.value?.ziwei_school || universe.value?.ziwei_school || "unknown",
+  ziwei_ruleset_id: activeRuleset.value?.ziwei_ruleset_id || universe.value?.ziwei_ruleset_id || "unknown",
+  ziwei_ruleset_label: activeRuleset.value?.ziwei_ruleset_label || universe.value?.ziwei_ruleset_label || "unknown",
+  universe_timestamp_utc: universe.value?.timestamp_utc || null,
+  planet_source: planetPositions.value?.source || null,
+  planet_stale: planetPositions.value?.stale ?? null
+}, null, 2));
+
 async function copyDiagnostics() {
-  const diagnostics = {
-    generated_at_utc: new Date().toISOString(),
-    algorithm_version: activeRuleset.value?.algorithm_version || universe.value?.algorithm_version || "unknown",
-    ziwei_school: activeRuleset.value?.ziwei_school || universe.value?.ziwei_school || "unknown",
-    ziwei_ruleset_id: activeRuleset.value?.ziwei_ruleset_id || universe.value?.ziwei_ruleset_id || "unknown",
-    ziwei_ruleset_label: activeRuleset.value?.ziwei_ruleset_label || universe.value?.ziwei_ruleset_label || "unknown",
-    universe_timestamp_utc: universe.value?.timestamp_utc || null,
-    planet_source: planetPositions.value?.source || null,
-    planet_stale: planetPositions.value?.stale ?? null
-  };
   try {
-    await navigator.clipboard.writeText(JSON.stringify(diagnostics, null, 2));
+    await navigator.clipboard.writeText(diagnosticsText.value);
     feedbackStatus.value = "Đã sao chép thông số chẩn đoán.";
   } catch (err) {
     error.value = "Không thể sao chép thông số chẩn đoán. Trình duyệt có thể đang chặn bộ nhớ tạm.";
@@ -620,9 +584,6 @@ onBeforeUnmount(() => {
             <RotateCcw :size="16" :class="{ spinning: loadingUniverse }" />
             <span>{{ loadingUniverse ? "Đang tải" : "Làm mới" }}</span>
           </button>
-          <button v-if="isOwner" class="diag-button" type="button" @click="copyDiagnostics" title="Sao chép thông số chẩn đoán" aria-label="Sao chép thông số chẩn đoán">
-            <SlidersHorizontal :size="15" />
-          </button>
         </div>
       </header>
 
@@ -661,7 +622,7 @@ onBeforeUnmount(() => {
             @select="activeMainTab = $event"
           />
         </template>
-        <template v-else-if="!isOwner">
+        <template v-else>
           <NavDropdown
             v-for="g in NAV_USER_GROUPS"
             :key="g.label"
@@ -669,20 +630,16 @@ onBeforeUnmount(() => {
             :active="activeMainTab"
             @select="activeMainTab = $event"
           />
-        </template>
-        <template v-else>
-          <NavDropdown
-            v-for="g in NAV_GROUPS"
-            :key="g.label"
-            :group="g"
-            :active="activeMainTab"
-            @select="activeMainTab = $event"
-          />
-          <NavDropdown
-            :group="NAV_DEV"
-            :active="activeMainTab"
-            @select="activeMainTab = $event"
-          />
+          <button
+            v-if="isOwner"
+            type="button"
+            class="tab-admin-entry"
+            :class="{ active: activeMainTab === 'admin-center' }"
+            @click="adminInitialSection = 'overview'; adminInitialSubTab = 'dashboard'; activeMainTab = 'admin-center'"
+          >
+            <Shield :size="14" aria-hidden="true" />
+            <span>Quản trị</span>
+          </button>
         </template>
       </section>
 
@@ -1154,25 +1111,6 @@ onBeforeUnmount(() => {
         <HealthPanel />
       </section>
 
-      <section v-else-if="tabHien === 'lexicon'" class="single-column" aria-label="Lexicon — Dịch tự điển">
-        <TabIntro
-          icon="lexicon"
-          title="YI-Lexicon — Dịch tự điển đa trường phái"
-          purpose="Thư viện ánh xạ symbol → cosmology (Bát Quái, Ngũ Hành, Can-Chi…) trích xuất từ kho sách cổ. Tuyên ngôn: nghiên cứu đa trường phái độc lập, có đối chiếu chéo + tranh luận, khai mở dần điểm chung/riêng."
-          :steps="[
-            'Browse: tìm 1 concept (vd: lá, Càn, số 5) → xem mappings + source citation + page traceback.',
-            'Duyệt mâu thuẫn: anh là arbiter — chọn primary, kept_all (đa phái valid), hoặc dismiss.',
-            'Distill queue: LLM auto-extract đã merge YOLO → anh duyệt approve/reject để dạy lại lexicon.',
-            'Reading plan: 6 tuần đọc tuần tự theo trường phái (Tier S+A → Bát Tự → Lục Hào → Mai/Liên Hoa → Tử Vi → Trạch nhật).'
-          ]"
-        />
-        <LexiconPanel />
-      </section>
-
-      <section v-else-if="tabHien === 'research'" class="single-column" aria-label="AI Research Agent">
-        <ResearchPanel />
-      </section>
-
       <!-- Tab Thư viện: 3 mảng SONG SONG -->
       <section v-else-if="tabHien === 'library'" class="single-column" aria-label="Thư viện">
         <nav class="tuvi-school-tabs" aria-label="Thư viện: 3 mảng">
@@ -1217,28 +1155,18 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section v-else-if="tabHien === 'wiki'" class="single-column" aria-label="Wiki Tổ sư - Đệ tử">
-        <MasterView />
+      <section v-else-if="tabHien === 'settings'" class="single-column" aria-label="Cài đặt cá nhân">
+        <SettingsPanel mode="personal" />
       </section>
 
-      <section v-else-if="tabHien === 'publishing'" class="single-column" aria-label="Workspace dịch sách">
-        <LibraryView
-          v-if="!publishingSelectedBook"
-          @open-book="openBookInWorkspace"
+      <section v-else-if="tabHien === 'admin-center'" class="single-column" aria-label="Trung tâm Quản trị">
+        <AdminWorkspace
+          :initial-section="adminInitialSection"
+          :initial-admin-sub-tab="adminInitialSubTab"
+          :diagnostics-text="diagnosticsText"
+          @copy-diagnostics="copyDiagnostics"
+          @section-change="(s) => { adminInitialSection = s; }"
         />
-        <PublishingWorkspace
-          v-else
-          :book-id="publishingSelectedBook"
-          @back="backToLibrary"
-        />
-      </section>
-
-      <section v-else-if="tabHien === 'settings'" class="single-column" aria-label="Cài đặt hệ thống">
-        <SettingsPanel />
-      </section>
-
-      <section v-else-if="tabHien === 'admin'" class="single-column" aria-label="Admin dashboard">
-        <AdminPanel />
       </section>
 
       <section v-else-if="tabHien === 'hoi-tu'" class="single-column" aria-label="Trang Hội Tụ 12 môn">
@@ -1255,14 +1183,6 @@ onBeforeUnmount(() => {
 
       <section v-else-if="tabHien === 'deep-reading'" class="single-column" aria-label="Luận Sâu Trọn Đời">
         <DeepReadingPanel />
-      </section>
-
-      <section v-else-if="tabHien === 'admin-hermes'" class="single-column" aria-label="Phòng Quản Trị Hermes">
-        <HermesAdminPanel />
-      </section>
-
-      <section v-else-if="tabHien === 'atom-verify'" class="single-column" aria-label="Bàn duyệt Atoms">
-        <AtomVerifyPanel />
       </section>
 
       <section v-else-if="tabHien === 'pytago'" class="maihoa-page" aria-label="Trang trường phái Pytago">
@@ -1321,6 +1241,28 @@ onBeforeUnmount(() => {
 }
 .hoi-tu-entry-btn:hover { filter: brightness(1.05); }
 .hoi-tu-entry-btn:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
+.tab-admin-entry {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--read-vermilion);
+  background: var(--read-vermilion-soft);
+  color: var(--read-vermilion-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
+}
+.tab-admin-entry:hover,
+.tab-admin-entry.active {
+  background: var(--read-vermilion);
+  color: #fffaf0;
+}
+.tab-admin-entry:focus-visible { outline: 2px solid var(--read-han); outline-offset: 2px; }
 </style>
 
 <style>

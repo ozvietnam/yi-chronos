@@ -207,9 +207,6 @@ const stats = computed(() => ({
       <button :class="{ on: activeSection === 'families' }" @click="activeSection = 'families'">
         Gia đình ({{ stats.families }})
       </button>
-      <button :class="{ on: activeSection === 'organizations' }" @click="activeSection = 'organizations'">
-        Tổ chức ({{ stats.organizations }})
-      </button>
       <button :class="{ on: activeSection === 'events' }" @click="activeSection = 'events'">
         Sự kiện ({{ stats.events }})
       </button>
