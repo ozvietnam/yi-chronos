@@ -598,15 +598,21 @@ def _escape_inline_md(raw: str) -> str:
     while sentinel in esc:
         sentinel += "X"
     stash: list[str] = []
+    raw_codes: dict[int, str] = {}
+    ph_pattern = _re.compile(rf"{_re.escape(sentinel)}(\d+)\x00")
 
     def _stash_code(m: _re.Match[str]) -> str:
         idx = len(stash)
         stash.append(f"<code>{m.group(1)}</code>")
+        raw_codes[idx] = f"`{m.group(1)}`"
         return f"{sentinel}{idx}\x00"
 
     def _stash_link(m: _re.Match[str]) -> str:
         idx = len(stash)
-        stash.append(f'<a href="{m.group(2)}">{m.group(1)}</a>')
+        # Bung mã nội tuyến đã đóng băng bên trong nhãn link (giữ nguyên dạng thô ở URL)
+        label = ph_pattern.sub(lambda cm: stash[int(cm.group(1))], m.group(1))
+        url = ph_pattern.sub(lambda cm: raw_codes[int(cm.group(1))], m.group(2))
+        stash.append(f'<a href="{url}">{label}</a>')
         return f"{sentinel}{idx}\x00"
 
     # Đóng băng `code` TRƯỚC link để `[x](https://...)` trong code không bị biến thành <a>
@@ -618,8 +624,7 @@ def _escape_inline_md(raw: str) -> str:
     )
     esc = _apply_emphasis_linear(esc)
     if stash:
-        pattern = _re.compile(rf"{_re.escape(sentinel)}(\d+)\x00")
-        esc = pattern.sub(lambda m: stash[int(m.group(1))], esc)
+        esc = ph_pattern.sub(lambda m: stash[int(m.group(1))], esc)
     return esc
 
 

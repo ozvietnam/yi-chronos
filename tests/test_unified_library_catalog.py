@@ -363,6 +363,16 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
     assert restored_books._escape_inline_md("***a**") == "*<strong>a</strong>"
     assert restored_books._escape_inline_md("`a*b*c` và 2 * 3 * 4") == "<code>a*b*c</code> và 2 * 3 * 4"
     assert restored_books._escape_inline_md("`[x](https://evil.test)`") == "<code>[x](https://evil.test)</code>"
+    assert restored_books._escape_inline_md("[`b`](https://a.test)") == '<a href="https://a.test"><code>b</code></a>'
+    assert (
+        restored_books._escape_inline_md("[a `b` and `c`](https://a.test)")
+        == '<a href="https://a.test">a <code>b</code> and <code>c</code></a>'
+    )
+    assert restored_books._escape_inline_md("[x](https://a.test/`b`)") == '<a href="https://a.test/`b`">x</a>'
+    assert (
+        restored_books._escape_inline_md("**[a `b`](https://a.test)**")
+        == '<strong><a href="https://a.test">a <code>b</code></a></strong>'
+    )
     assert (
         restored_books._escape_inline_md("[Xem](https://example.com/a*b*c)")
         == '<a href="https://example.com/a*b*c">Xem</a>'
