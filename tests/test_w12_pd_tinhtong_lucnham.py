@@ -124,7 +124,10 @@ def test_w12_pd_tinhtong_and_lucnham_q5_6() -> None:
             doc = fitz.open(stream=r_pdf.content, filetype="pdf")
             try:
                 for pno, p in enumerate(doc):
-                    assert "#### " not in p.get_text(), (bid, pno + 1)
+                    pt = p.get_text()
+                    assert "#### " not in pt, (bid, pno + 1)
+                    assert "*" not in pt, (bid, pno + 1)
+                    assert not _CJK_RE.search(pt), (bid, pno + 1)
                     for l in p.get_links():
                         assert not str(l.get("uri") or "").startswith("file://"), (bid, pno + 1)
                     for f in p.get_fonts():
@@ -148,7 +151,11 @@ def test_w12_tinhtong_and_lucnham_markers() -> None:
         "Thái Âm",
         "Cửu Đạo",
         "Động Vi Bách Lục Hạn",
-        "Tam Miệt Quan",
+        "Sơ Quan",
+        "Trung Quan",
+        "Mạt Quan",
+        "Lang Can Kinh",
+        "Lạc Cung",
         "Đảo Hạn",
     ):
         assert req in tq, req
@@ -156,6 +163,7 @@ def test_w12_tinhtong_and_lucnham_markers() -> None:
     ln = (_ROOT / "data" / "restored_books" / "ky-mon-luc-nham-dai-toan-quyen-5-6-pd" / "content.md").read_text(
         encoding="utf-8"
     )
+    assert "vợ Kim Tỵ Hợi" not in ln, "Khong duoc ghep hai Dia Chi thanh Tỵ Hợi thay cho Kỷ Hợi"
     for req in (
         "Quách Tái Lai",
         "Nguyên Thủ Khóa",
@@ -170,5 +178,6 @@ def test_w12_tinhtong_and_lucnham_markers() -> None:
         "Hình Đức Quái",
         "Giảo Đồng Cách",
         "Dật Nữ Cách",
+        "Kỷ Hợi",
     ):
         assert req in ln, req
