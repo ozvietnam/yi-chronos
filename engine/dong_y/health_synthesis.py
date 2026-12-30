@@ -63,6 +63,50 @@ class HealthSynthesisResult:
         return asdict(self)
 
 
+_ELEMENT_HEALTH_PLAN: dict[str, dict[str, str]] = {
+    "mộc": {
+        "tang": "Can–Đởm",
+        "caution_season": "tháng 7–8 âm (Kim vượng khắc Mộc)",
+        "restore_season": "tháng 10–11 âm (Thủy sinh Mộc)",
+        "taste_note": "giữ điều độ vị cay và ngọt quá đà",
+        "habit": "giữ nhịp ngủ trước 23h, đi bộ giãn gân và giảm căng thẳng kéo dài",
+        "weak_code": "640 (tượng số tham khảo cho Can–Đởm)",
+    },
+    "hỏa": {
+        "tang": "Tâm–Tiểu Trường",
+        "caution_season": "tháng 10–11 âm (Thủy vượng khắc Hỏa)",
+        "restore_season": "tháng 1–2 âm (Mộc sinh Hỏa)",
+        "taste_note": "giữ điều độ vị mặn và đồ quá lạnh hoặc quá cay nóng",
+        "habit": "nghỉ mắt giữa giờ, hít thở chậm buổi chiều và hạn chế thức khuya",
+        "weak_code": "260.30 (tượng số tham khảo cho Tâm–Tiểu Trường)",
+    },
+    "thổ": {
+        "tang": "Tỳ–Vị",
+        "caution_season": "tháng 1–2 âm (Mộc vượng khắc Thổ)",
+        "restore_season": "tháng 4–5 âm (Hỏa sinh Thổ)",
+        "taste_note": "giữ điều độ vị chua và đồ quá ngọt, nhiều dầu béo",
+        "habit": "ăn đúng giờ, nhai chậm, giữ ấm bụng và đi lại nhẹ sau bữa",
+        "weak_code": "820 (tượng số tham khảo cho Tỳ–Vị)",
+    },
+    "kim": {
+        "tang": "Phế–Đại Trường",
+        "caution_season": "tháng 4–5 âm (Hỏa vượng khắc Kim)",
+        "restore_season": "tháng 3, 6, 9, 12 âm (Thổ sinh Kim)",
+        "taste_note": "giữ điều độ vị đắng quá mạnh và đồ quá cay khô",
+        "habit": "tập thở sâu sáng sớm, giữ ẩm cổ họng và giữ phòng thông thoáng",
+        "weak_code": "200.60 (tượng số tham khảo cho Phế–Đại Trường)",
+    },
+    "thủy": {
+        "tang": "Thận–Bàng Quang",
+        "caution_season": "tháng 3, 6, 9, 12 âm (Thổ vượng khắc Thủy)",
+        "restore_season": "tháng 7–8 âm (Kim sinh Thủy)",
+        "taste_note": "giữ điều độ vị ngọt đặc và muối quá mặn",
+        "habit": "uống đủ nước ấm rải đều trong ngày, giữ ấm lưng chân và ngủ đủ giấc",
+        "weak_code": "650 (tượng số tham khảo cho Thận–Bàng Quang)",
+    },
+}
+
+
 def build_health_synthesis(
     birth_datetime_local: str,
     timezone: str = "Asia/Ho_Chi_Minh",
@@ -96,8 +140,15 @@ def build_health_synthesis(
 
     # 3. Đông Y tạng phủ
     tp = chan_doan_tang_phu(chan_thuong) if chan_thuong else None
-    dong_y_tang = tp.primary_tang if tp and tp.primary_tang else "Chưa input chấn thương"
-    dong_y_strength = "yếu" if dm_el == "mộc" and phu_uc.strength_tag == "nhược" else "trung bình"
+    dong_y_tang = tp.primary_tang if tp and tp.primary_tang else "Chưa nhập triệu chứng"
+    if phu_uc.strength_tag == "nhược":
+        dong_y_strength = "yếu"
+    elif phu_uc.strength_tag == "vượng":
+        dong_y_strength = "mạnh"
+    else:
+        dong_y_strength = "trung bình"
+
+    plan = _ELEMENT_HEALTH_PLAN.get(dm_el, _ELEMENT_HEALTH_PLAN["thổ"])
 
     # 4. Vận khí năm
     year_pillar = compute_luu_nien_pillar_by_year(current_year)
@@ -111,43 +162,38 @@ def build_health_synthesis(
     # 5. Bệnh tật TTT
     benh_tat = analyze_benh_tat_ttt(dm_el, phu_uc.ky_than_elements or [])
 
-    # 6. Tượng số ưu tiên (sort theo chấn thương + chân dung)
+    # 6. Tượng số ưu tiên (tổng quát theo hành Nhật chủ + triệu chứng nhập vào)
     tuong_so_list = []
-    # 640 cho founder Mộc nhược (bổ Can dưỡng gân)
-    if dm_el == "mộc" and phu_uc.strength_tag == "nhược":
-        tuong_so_list.append("640 (bổ Can dưỡng gân — dùng hàng ngày)")
-    # Theo chấn thương
+    if phu_uc.strength_tag == "nhược" and dm_el in _ELEMENT_HEALTH_PLAN:
+        tuong_so_list.append(plan["weak_code"])
     if chan_thuong:
         ts = tim_tuong_so(chan_thuong)
         if ts.primary_formula:
             tuong_so_list.append(f"{ts.primary_formula['tuong_so']} ({ts.primary_formula['y_nghia']})")
-    # Bài tổng quát
-    tuong_so_list.append("650.30.820 (KHÍ NGŨ TẠNG — khi thấy nhiều vấn đề kèm)")
+    tuong_so_list.append("650.30.820 (tham khảo cân bằng ngũ tạng khi có nhiều yếu tố đi kèm)")
 
-    # 7. Synthesis paradigm tổng
+    # 7. Tổng hợp theo hành Nhật chủ & vận khí năm
     paradigm = (
         f"Nhật chủ {dm_stem} ({dm_el}) — {phu_uc.strength_tag}. "
         f"Hà Lạc: Tiên Thiên {ha_lac_ta.tien_thien_quai} + Hậu Thiên {ha_lac_ta.hau_thien_quai}. "
         f"Vận khí năm {current_year}: Trung Vận {van_khi.trung_van_hanh}, Khí trời {van_khi.luc_khi_name}."
     )
 
-    # 8. Chiến lược 3 tháng + 1 năm
+    # 8. Chiến lược 3 tháng + 1 năm (động theo hành Nhật chủ, không cố định theo một hồ sơ)
     chien_luoc_3 = (
-        f"Tháng tới (gần Lập Hạ → Tiểu Thử): Mộc đang tiết khí ra Hỏa. "
-        f"Tránh suy nghĩ căng (đốt Can → đau nửa đầu trái). "
-        f"Niệm 640 + 260.50.30.80 mỗi sáng. "
-        f"Ngủ trước 23h để dưỡng Đởm-Can."
+        f"Trọng tâm 3 tháng tới cho Nhật chủ {dm_el.title()} (nhóm tạng {plan['tang']}, trạng thái {phu_uc.strength_tag}): "
+        f"{plan['habit']}. Theo dõi thêm khi thời tiết chuyển mùa và {plan['taste_note']}."
     )
     chien_luoc_1y = (
-        f"Năm {current_year}: trọng điểm dưỡng tháng 7-8 âm (khi Kim khắc Mộc dễ chịu áp lực). "
-        f"Tháng 10-11 âm (Thủy nuôi Mộc) — mùa hồi phục tốt nhất. "
-        f"Tránh đồ cay và ngọt quá đà cả năm (tăng gánh cho Kim và Thổ)."
+        f"Năm {current_year} (Trung Vận {van_khi.trung_van_hanh}): giai đoạn nên lưu ý dưỡng {plan['tang']} là "
+        f"{plan['caution_season']}; mùa dễ hồi phục hơn là {plan['restore_season']}. "
+        f"Khuyến nghị chung: {plan['taste_note']} (chỉ tham khảo dưỡng sinh, không thay khám y khoa)."
     )
 
-    # 9. Tâm Đức (paradigm TTT chương 26)
+    # 9. Tâm Đức (Trích Thiên Tủy chương 26)
     tam_duc = (
-        "🪷 'Tâm đức là số một, phong thủy là số hai, mệnh cách là thứ ba' (TTT ch.26). "
-        "Lá số chỉ là cấu trúc. Hành động đạo đức + thiền + nuôi tâm an = thuốc lớn nhất."
+        "🪷 'Tâm đức là số một, phong thủy là số hai, mệnh cách là thứ ba' (Trích Thiên Tủy ch.26). "
+        "Lá số chỉ là cấu trúc tham khảo; sinh hoạt điều độ và giữ tâm an vẫn là nền tảng lớn nhất."
     )
 
     return HealthSynthesisResult(
