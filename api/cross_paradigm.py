@@ -129,7 +129,7 @@ def tinh_duyen_gieo_que(req: GieoQueRequest,
     cau_hoi = (req.cau_hoi or "").strip()
     if not cau_hoi:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            "thiếu câu hỏi quyết định — không nghi không bói (Iron #4)")
+                            "thiếu câu hỏi quyết định — cổ nhân dặn không nghi không bói.")
     return gieo_que_tinh_duyen(cau_hoi, req.seed_numbers)
 
 

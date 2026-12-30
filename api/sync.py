@@ -840,8 +840,8 @@ def enqueue_hermes_quick(
     req: HermesQuickRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """H6.0 — xếp hàng 1 lượt trả lời nhanh 1-sage (everyday, rẻ). Rào phạm vi chạy NGAY
-    (ngoài miền/cần làm rõ → reply, không enqueue). 404/422/403 như council."""
+    """Xếp hàng 1 lượt trả lời nhanh (gói hằng ngày). Rào phạm vi chạy ngay
+    (ngoài miền/cần làm rõ → trả lời trực tiếp, không xếp hàng). 404/422/403 như hội đồng."""
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.hermes_service import precheck_quick
@@ -998,9 +998,9 @@ def wallet_deduct(
     req: XuDeductRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ):
-    """Trừ xu (PRVchat lì xì / hong bao) — đối xứng /wallet/grant. IDEMPOTENT theo `ref`.
+    """Trừ xu (lì xì / hồng bao) — đối xứng /wallet/grant. Chống trừ lặp theo `ref`.
     200 {balance} · 402 {error:insufficient_funds, balance} · 404 {error:user_not_found}
-    · 400 {error:invalid_request, message}. `ref`=hongBaoId để Cloud Function retry (timeout)
+    · 400 {error:invalid_request, message}. `ref`=hongBaoId để khi gọi lại do quá giờ
     KHÔNG trừ trùng tiền. Xu là ví TRUNG TÂM chung với web → trừ ở đây web thấy ngay."""
     _require_service_key(x_api_key)
     _ensure_schema()
@@ -1109,8 +1109,8 @@ def hon_nhan_song_phai_bridge(
     req: HonNhanSongPhaiRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """#55 — hợp nhất song phái (12 khía cạnh) cho AppChat. 404 chưa sync · 422 thiếu
-    giờ sinh · 402 không đủ xu (insufficient_xu). Trừ 30 xu (cache Iron #4 không trừ lại)."""
+    """#55 — hợp nhất song phái (12 khía cạnh) cho ứng dụng trò chuyện. 404 chưa đồng bộ · 422 thiếu
+    giờ sinh · 402 không đủ xu (insufficient_xu). Trừ 30 xu (bản đã lưu không trừ lại)."""
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.cross_paradigm import service as cps
@@ -1138,8 +1138,8 @@ def tinh_duyen_bridge(
     req: TinhDuyenRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """Tình duyên nữ mệnh (engine làm giàu) cho AppChat. 404 chưa sync · 422 thiếu giờ
-    sinh · 402 không đủ xu. Trừ 30 xu (cache Iron #4 không trừ lại)."""
+    """Tình duyên nữ mệnh (bộ tính làm giàu) cho ứng dụng trò chuyện. 404 chưa đồng bộ · 422 thiếu giờ
+    sinh · 402 không đủ xu. Trừ 30 xu (bản đã lưu không trừ lại)."""
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.cross_paradigm import service as cps
@@ -1173,9 +1173,9 @@ def couple_sync_bridge(
     req: CoupleSyncRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """#56 — so đôi đích danh 2 lá cho AppChat. Người thứ 2 lấy từ partner_person_key
-    (đã lưu, đã đồng thuận) hoặc partner_birth (nhập trực tiếp, KHÔNG lưu — PDPL).
-    404 chưa sync · 422 thiếu giờ sinh · 402 không đủ xu. Trừ 30 xu (cache Iron #4)."""
+    """#56 — so đôi đích danh 2 lá cho ứng dụng trò chuyện. Người thứ 2 lấy từ partner_person_key
+    (đã lưu, đã đồng thuận) hoặc partner_birth (nhập trực tiếp, KHÔNG lưu).
+    404 chưa đồng bộ · 422 thiếu giờ sinh · 402 không đủ xu. Trừ 30 xu (bản đã lưu không trừ lại)."""
     _require_service_key(x_api_key)
     _ensure_schema()
     from engine.cross_paradigm import service as cps
@@ -1370,7 +1370,7 @@ def phac_hoa_bridge(
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
     """Phác hoạ CHÂN DUNG BIỂU TƯỢNG người phối ngẫu (+ ảnh) — 50 xu. HOÀN xu nếu yêu cầu
-    ảnh mà không tạo được (Iron #4 cache). 402 thiếu xu · 404 chưa sync · 422 thiếu giờ sinh."""
+    ảnh mà không tạo được (giữ bản đã lưu). 402 thiếu xu · 404 chưa đồng bộ · 422 thiếu giờ sinh."""
     _require_service_key(x_api_key)
     user_id, person = _synced_person(req.firebase_uid, req.person_key)
     from engine.cross_paradigm import service as cps
@@ -1395,13 +1395,13 @@ def gieo_que_bridge(
     req: GieoQueSyncRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """Gieo 1 quẻ Mai Hoa cho câu hỏi QUYẾT ĐỊNH tình duyên — 0 xu (deterministic).
-    Iron #4: không nghi không bói, KHÔNG cát/hung, KHÔNG chốt nên/không cưới-chia."""
+    """Gieo 1 quẻ Mai Hoa cho câu hỏi QUYẾT ĐỊNH tình duyên — 0 xu (tất định).
+    Cổ nhân dặn không nghi không bói, KHÔNG phán cát/hung, KHÔNG chốt nên/không cưới-chia."""
     _require_service_key(x_api_key)
     cau_hoi = (req.cau_hoi or "").strip()
     if not cau_hoi:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            "thiếu câu hỏi quyết định — không nghi không bói (Iron #4)")
+                            "thiếu câu hỏi quyết định — cổ nhân dặn không nghi không bói.")
     from engine.tinh_duyen.gieo_que_quyet_dinh import gieo_que_tinh_duyen
     from engine.tinh_duyen.duyen_display import build_gieo_que_display
     out = gieo_que_tinh_duyen(cau_hoi, req.seed_numbers)
@@ -1415,8 +1415,8 @@ def narrate_bridge(
     req: DuyenSyncRequest,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    """Lời thầy diễn đạt tình duyên đã luận — 0 xu nếu đã cached trong TTL (Iron #4);
-    chỉ trừ 30 xu nếu user CHƯA từng luận (miss cache). 402 thiếu xu."""
+    """Lời diễn đạt tình duyên đã luận — 0 xu nếu đã lưu trong thời hạn ngắn hạn;
+    chỉ trừ 30 xu nếu chưa từng luận. 402 thiếu xu."""
     _require_service_key(x_api_key)
     user_id, person = _synced_person(req.firebase_uid, req.person_key)
     from engine.cross_paradigm import service as cps
