@@ -139,9 +139,9 @@ def build_health_synthesis(
         f"Ngủ trước 23h để dưỡng Đởm-Can."
     )
     chien_luoc_1y = (
-        f"Năm {current_year}: TRỌNG ĐIỂM dưỡng tháng 7-8 âm (Kim khắc Mộc — paradigm Anh dễ tái phát). "
-        f"Tháng 10-11 âm (Thủy nuôi Mộc) — MÙA HỒI PHỤC tốt nhất. "
-        f"Tránh đồ CAY + NGỌT quá đà cả năm (sinh Kim + Thổ — kỵ thần)."
+        f"Năm {current_year}: trọng điểm dưỡng tháng 7-8 âm (khi Kim khắc Mộc dễ chịu áp lực). "
+        f"Tháng 10-11 âm (Thủy nuôi Mộc) — mùa hồi phục tốt nhất. "
+        f"Tránh đồ cay và ngọt quá đà cả năm (tăng gánh cho Kim và Thổ)."
     )
 
     # 9. Tâm Đức (paradigm TTT chương 26)
@@ -184,14 +184,14 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         "# 🌿 Chân Dung Sức Khỏe Tổng Hợp — 4 Trường Phái\n",
         "_(Bát Tự + Hà Lạc + Đông Y + Vận Khí)_\n",
         "---\n",
-        "## 1. Snapshot\n",
+        "## 1. Tổng quan\n",
         f"- **Nhật chủ:** {result.day_master} ({result.day_master_element})",
         f"- **Hà Lạc Tiên Thiên:** {result.tien_thien_quai}",
         f"- **Hà Lạc Hậu Thiên:** {result.hau_thien_quai}",
         f"- **Năm vận khí:** {result.van_khi_year}",
         "\n## 2. Bát Tự — Phù Ức\n",
         f"- **Cường độ:** {result.bat_tu_strength.upper()}",
-        f"- **Path:** {result.bat_tu_path}",
+        f"- **Hướng khí:** {result.bat_tu_path}",
         f"- **Dụng thần:** {' + '.join(result.bat_tu_dung_than)}",
         f"- **Kỵ thần:** {' + '.join(result.bat_tu_ky_than)}",
         "\n## 3. Hà Lạc Tật Ách\n",
@@ -233,8 +233,8 @@ def render_synthesis_markdown(result: HealthSynthesisResult) -> str:
         lines.append(f"- `{ts}`")
 
     lines.extend([
-        "\n## 8. Synthesis + Chiến lược\n",
-        f"### Tổng paradigm\n{result.overall_paradigm}\n",
+        "\n## 8. Tổng hợp và chiến lược\n",
+        f"### Góc nhìn tổng hợp\n{result.overall_paradigm}\n",
         f"### Chiến lược 3 tháng tới\n{result.chien_luoc_3_thang}\n",
         f"### Chiến lược cả năm {result.van_khi_year}\n{result.chien_luoc_1_nam}\n",
         f"### Tâm Đức\n{result.tam_duc_loi_khuyen}\n",

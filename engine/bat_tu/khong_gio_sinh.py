@@ -282,7 +282,7 @@ def danh_gia_khong_gio_sinh(
         ),
         "naive_noon_benchmark": NAIVE_NOON_ERROR_BENCHMARK,
         "paradigm_guard": (
-            "Đọc đồng dạng, KHÔNG tiên tri (Iron Rule #4/#6/#8). Khi thiếu giờ sinh, "
+            "Đọc đồng dạng, không đoán định mệnh. Khi thiếu giờ sinh, "
             "chỉ trình bày Lõi Bất Biến và phân bố xác suất qua 12 canh giờ."
         ),
     }

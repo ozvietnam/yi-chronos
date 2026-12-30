@@ -71,9 +71,9 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "high",
             "narrative": (
                 "**Quan Sát vô căn** (cả Chính Quan + Thất Sát ≤0.5 trong Tứ Trụ). "
-                "Trong paradigm Trích Thiên Tủy, Quan = phu — Quan không có = không có "
-                "tín hiệu hôn nhân rõ trong cấu trúc. KHÔNG predict 'không lấy chồng' — "
-                "chỉ là tín hiệu phải đầu tư communication và lựa chọn đối tác kỹ."
+                "Theo góc nhìn Trích Thiên Tủy, Quan = phu — Quan không có = không có "
+                "tín hiệu hôn nhân rõ trong cấu trúc. Không khẳng định 'không lập gia đình' — "
+                "chỉ là gợi ý nên đầu tư giao tiếp và lựa chọn đối tác kỹ."
             ),
         })
     elif quan_sat >= 1 and thuc_thuong >= 2 and an < 0.5:
@@ -83,7 +83,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "high",
             "narrative": (
                 f"**Thương Quan/Thực Thần ({thuc_thuong:.1f}) >> Quan Sát ({quan_sat:.1f})** + KHÔNG Ấn. "
-                "Paradigm Trích Thiên Tủy: Thương Quan trực tiếp khắc Quan (= phu). "
+                "Theo Trích Thiên Tủy: Thương Quan trực tiếp khắc Quan (= phu). "
                 "Tín hiệu hôn nhân biến động. **Hóa giải**: dùng Ấn (học vấn, từ thiện) "
                 "để 'Thương Quan phối Ấn' — biến trí tuệ thành hữu dụng."
             ),
@@ -95,8 +95,8 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "medium",
             "narrative": (
                 f"**Quan Sát quá vượng ({quan_sat:.1f}) + thân nhược + thiếu Ấn**. "
-                "Khí phu áp đảo khí bản thân — nguy cơ bị chồng át hoặc kết hôn với "
-                "đối tác overbearing. Hóa giải: bù Ấn (học vấn) + Tỉ Kiếp (bạn bè đồng vai)."
+                "Khí phu áp đảo khí bản thân — dễ gặp cảm giác bị đối tác áp đặt. "
+                "Hóa giải: bù Ấn (học vấn) + Tỉ Kiếp (bạn bè đồng vai)."
             ),
         })
 
@@ -108,7 +108,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "count_tag": "it_con",
             "narrative": (
                 "Nhật chủ vượng + Ấn trọng + Thực Thương khinh → "
-                "**ÍT CON** (paradigm Trích Thiên Tủy). Ấn khắc Thực Thương."
+                "**ÍT CON** (theo Trích Thiên Tủy). Ấn khắc Thực Thương."
             ),
         }
     elif day_strong and tai >= 1.5 and an >= 1 and thuc_thuong >= 0.5:
@@ -132,7 +132,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "count_tag": "kho_con",
             "narrative": (
                 "Nhật chủ nhược + Thực Thương vượng + không Ấn → "
-                "**KHÓ CÓ CON** (cấu trúc khô — paradigm Trích Thiên Tủy). "
+                "**KHÓ CÓ CON** (cấu trúc khô — theo Trích Thiên Tủy). "
                 "Cần điều chỉnh môi trường + bổ Ấn."
             ),
         }
@@ -151,14 +151,14 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "neutral",
             "narrative": (
                 "**Cấu trúc Thực Thương vượng + Tỉ Kiếp + Tài**. "
-                "Paradigm Trích Thiên Tủy CỔ gọi là 'dâm tà' — NHƯNG đây là góc nhìn "
-                "phong kiến. Theo paradigm hiện đại: cấu trúc này = tính cách THOÁNG, "
+                "Quan niệm cổ trong Trích Thiên Tủy gọi là 'dâm tà' — NHƯNG đây là góc nhìn "
+                "phong kiến. Theo góc nhìn hiện đại: cấu trúc này = tính cách THOÁNG, "
                 "giao tiếp rộng, độc lập tài chính, sáng tạo. KHÔNG phải xấu. "
-                "Chỉ là tính cách MẠNH MẼ, lựa chọn đối tác kỹ + communication tốt là đủ."
+                "Chỉ là tính cách mạnh mẽ, lựa chọn đối tác kỹ và giao tiếp tốt là đủ."
             ),
             "paradigm_warning": (
                 "⚠️ Trích Thiên Tủy Ch.6 thuộc thời cận đại, có thiên kiến giới. "
-                "Engine output giữ nguyên nguồn nhưng anh/chị đọc với góc nhìn hiện đại."
+                "Bản đối chiếu giữ nguyên ngữ cảnh gốc để bạn đọc với góc nhìn hiện đại."
             ),
         })
 
@@ -169,7 +169,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "type": "quan_an_can_bang",
             "severity": "positive",
             "narrative": (
-                "**Quan + Ấn cân bằng** — paradigm cổ điển = 'nữ mệnh đoan chính, "
+                "**Quan + Ấn cân bằng** — quan niệm cổ điển = 'nữ mệnh đoan chính, "
                 "có học vấn, sự nghiệp + gia đình hài hòa'."
             ),
         })
@@ -185,7 +185,7 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
         },
         "source": "Trích Thiên Tủy bình chú — Nhậm Thiết Tiều, Chương 6 Nữ Mệnh",
         "paradigm_guard": (
-            "⚠️ Iron Rule #4+6: Đây là TÍN HIỆU CẤU TRÚC, KHÔNG predict tĩnh. "
-            "Nữ mệnh hiện đại khác cổ điển — môi trường xã hội + lựa chọn cá nhân quyết định nhiều hơn cấu trúc."
+            "⚠️ Nguyên tắc đọc đồng dạng: Đây là tín hiệu cấu trúc, không khẳng định kết quả cố định. "
+            "Nữ mệnh hiện đại khác cổ điển — môi trường xã hội và lựa chọn cá nhân quyết định nhiều hơn cấu trúc."
         ),
     }

@@ -19,7 +19,7 @@ from engine.cross_paradigm._common import (
 )
 
 PARADIGM_GUARD = (
-    "Bản đồ đồng dạng đa phái để tự soi và hành động chủ động (Iron Rule #3/#4/#6/#8): "
+    "Bản đồ đồng dạng đa phái để tự soi và hành động chủ động (đọc đồng dạng, không đoán định mệnh): "
     "giữ độc lập từng trường phái, KHÔNG tiên tri định mệnh, KHÔNG thay thế tư vấn chuyên môn."
 )
 
