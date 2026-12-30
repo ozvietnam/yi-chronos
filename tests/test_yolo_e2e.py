@@ -375,7 +375,7 @@ def test_yolo_review_invalid_status_raises():
 # ─── 8. API E2E: corpora → ingest → queue → resolve ──────────────────────────
 
 
-def test_api_yolo_full_cycle(tmp_path, monkeypatch):
+def test_api_yolo_full_cycle(tmp_path, monkeypatch, as_owner):
     from fastapi.testclient import TestClient
 
     import engine.ai.registry as registry_mod
