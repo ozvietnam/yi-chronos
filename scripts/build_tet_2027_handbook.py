@@ -170,11 +170,21 @@ def _split_base_and_appendix() -> tuple[str, str]:
     def _polish(txt: str) -> str:
         txt = _REL_LINK_RE.sub(r"\1", txt)
         txt = re.sub(r"Đợt\s+(?:7|9|10)\s*—\s*", "", txt)
+        txt = txt.replace("Sau Đợt 7:", "Sau tối ưu chống lặp:")
+        txt = txt.replace("Đợt 7 rút gọn bản rút gọn đối chiếu", "Bản biên tập rút gọn mô tả")
+        txt = txt.replace("Đợt 7 rút gọn `describe_compact`", "Bản biên tập rút gọn mô tả")
+        txt = txt.replace("`0` LLM trả phí", "không dùng mô hình ngôn ngữ trả phí")
         txt = txt.replace("0 LLM trả phí", "không dùng mô hình ngôn ngữ trả phí")
         txt = txt.replace("`describe_compact`", "bản rút gọn đối chiếu")
         txt = txt.replace("`string_values_only`", "tập chuỗi nội dung")
         txt = txt.replace("`warning_gt_0_65 = true`", "ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật")
+        txt = txt.replace("`role_matched_warning_gt_0_65 = false`", "không vượt ngưỡng cảnh báo trùng lặp 0,65")
+        txt = txt.replace("`varied_names`", "nhóm 9 tên khác nhau")
         txt = txt.replace("`plain_summary`", "tóm tắt lời thường")
+        txt = txt.replace("plain_summary", "tóm tắt lời thường")
+        txt = txt.replace("`master_note` trên `bullets`", "ghi chú số chủ trên từng ý")
+        txt = txt.replace("`cycles_hint`", "gợi ý chu kỳ")
+        txt = txt.replace("`system_label_vi`", "nhãn hệ quy chiếu tiếng Việt")
         return txt.strip()
 
     return _polish(base), _polish(appendix)
@@ -192,13 +202,13 @@ h2 { color:#ba4d00; font-size:12pt; border-bottom:1.5px solid #e6b843; padding-b
   margin:.95em 0 .35em; page-break-before: always; break-after: avoid; }
 h2.first-section { page-break-before: avoid; }
 h3 { color:#806000; font-size:9.8pt; margin:.65em 0 .25em; break-after: avoid; }
-blockquote { border-left:3.5px solid #d9a449; background:#fff9e3; padding:.4em .7em;
-  margin:.5em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
-table { display: table !important; border-collapse:collapse; width:100% !important; margin:.45em 0;
+blockquote { border-left:3.5px solid #d9a449; background:#fff9e3; padding:.35em .65em;
+  margin:.35em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
+table { display: table !important; border-collapse:collapse; width:100% !important; margin:.30em 0;
   font-size:6.4pt; table-layout:auto; overflow: visible !important; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
-th,td { border:1px solid #d8d0c0; padding:.15em .22em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
+th,td { border:1px solid #d8d0c0; padding:.10em .19em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; }
 em { color:#446690; } strong { color:#ba4d00; }
 code { background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
