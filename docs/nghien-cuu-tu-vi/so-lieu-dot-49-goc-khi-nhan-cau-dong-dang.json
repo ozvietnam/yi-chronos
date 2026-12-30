@@ -1,0 +1,115 @@
+{
+  "batch": "dot_49_goc_khi_nhan_cau_dong_dang",
+  "goc_khi": {
+    "total_stars": 32,
+    "hoa_khi_true": 12,
+    "hoa_khi_false": 20,
+    "dan_total_links": 465,
+    "dan_unique_pairs": 91,
+    "dan_zero_stars": [],
+    "dan_bad_cung": [],
+    "khong_dan_actual_len": 97,
+    "khong_dan_reasons": {
+      "chua_ro": 35,
+      "di_kem": 11,
+      "nguoc": 32,
+      "so_dem": 19
+    },
+    "khong_dan_top_stars": [
+      {
+        "sao": "thien_co",
+        "count": 12
+      },
+      {
+        "sao": "thien_dong",
+        "count": 11
+      },
+      {
+        "sao": "tu_vi",
+        "count": 10
+      },
+      {
+        "sao": "liem_trinh",
+        "count": 9
+      },
+      {
+        "sao": "cu_mon",
+        "count": 8
+      },
+      {
+        "sao": "pha_quan",
+        "count": 5
+      },
+      {
+        "sao": "tham_lang",
+        "count": 5
+      },
+      {
+        "sao": "thien_luong",
+        "count": 5
+      }
+    ],
+    "y_it_sach_count": 3
+  },
+  "nhan_cau_sach": {
+    "total_rows": 3047,
+    "ve_counts": {
+      "nghe": 163,
+      "nguoi": 2758,
+      "phu": 126
+    },
+    "unique_van_hashes": 3047,
+    "dup_van_hash_groups": 0,
+    "dup_van_extra_rows": 0
+  },
+  "dong_dang": {
+    "total_clauses": 1008,
+    "unique_clauses": 899,
+    "dup_clause_texts": 96,
+    "dup_clause_extra_rows": 109,
+    "exact_triple_dups": 0,
+    "unique_cung_y_pairs": 97,
+    "bad_cung": [],
+    "by_cung": {
+      "phu_the": 227,
+      "menh": 151,
+      "tai_bach": 120,
+      "quan_loc": 106,
+      "tu_tuc": 102,
+      "thien_di": 74,
+      "tat_ach": 70,
+      "phu_mau": 41,
+      "dien_trach": 34,
+      "no_boc": 32,
+      "phuc_duc": 28,
+      "huynh_de": 23
+    },
+    "max_min_palace_ratio": 9.87,
+    "dup_clause_top5": [
+      {
+        "count": 4,
+        "preview": "Nữ hợp lĩnh vực ổn định hơn (công chức, giáo dục, tài chính ngân hàng, kế toán) theo hướng chắc chắn."
+      },
+      {
+        "count": 4,
+        "preview": "Tài năng: nhạy bén nắm cơ hội kiếm tiền, giỏi ngoại giao giao tiếp (sao duyên tình), năng khiếu ngôn ngữ (học "
+      },
+      {
+        "count": 3,
+        "preview": "Có Văn Xương, Văn Khúc ở cùng cung hay cùng chiếu tới, là dấu hiệu chồng nhờ vợ mà quý hiển, cũng là dấu hiệu "
+      },
+      {
+        "count": 3,
+        "preview": "Có sao Cự Môn tay trắng làm giàu rồi vì thường cao ngạo không tính toán kỹ càng mà hoang phí"
+      },
+      {
+        "count": 3,
+        "preview": "Có sao Thiên Tướng: Có vợ đẹp và hiển thục, đàn bà nên lấy chồng nhiều tuổi"
+      }
+    ]
+  },
+  "cross_check": {
+    "dong_dang_only_pairs": [],
+    "goc_khi_only_pairs": []
+  }
+}
