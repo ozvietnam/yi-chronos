@@ -469,6 +469,26 @@ function formatSolarDateTime(iso) {
   const time = (t || "").slice(0, 5);
   return time ? `${day}/${m}/${y} ${time}` : `${day}/${m}/${y}`;
 }
+
+const lapXuanTruocTetNote = computed(() => {
+  const data = batTuData.value;
+  const lunar = data?.tu_tru?.lunar;
+  const term = (data?.tu_tru?.solar_term?.name_vi || "").trim().toLowerCase();
+  const solarYear = Number(String(data?.birth_datetime_local || "").slice(0, 4));
+  const yearGz = data?.tu_tru?.ganzhi_raw?.year || "";
+  if (!lunar || !yearGz || !Number.isFinite(solarYear)) return null;
+  if (lunar.month === 12 && solarYear > Number(lunar.year) && (term === "lập xuân" || term === "vũ thủy")) {
+    return {
+      lunarDay: lunar.day,
+      lunarMonth: lunar.month,
+      lunarYear: lunar.year,
+      solarYear,
+      yearGz,
+      termName: data.tu_tru.solar_term.name_vi,
+    };
+  }
+  return null;
+});
 </script>
 
 <template>
@@ -553,6 +573,20 @@ function formatSolarDateTime(iso) {
           (Dụng thần <b>{{ batTuData.da_ty_dual_convention.early_zi.dung_than_element }}</b>) ·
           Giữ ngày cũ: <b>{{ batTuData.da_ty_dual_convention.late_zi.day_pillar }}</b>
           (Dụng thần <b>{{ batTuData.da_ty_dual_convention.late_zi.dung_than_element }}</b>)
+        </p>
+      </div>
+      <div
+        v-if="lapXuanTruocTetNote"
+        class="dt-doc-hai bt-da-ty-note bt-lap-xuan-note"
+        data-test="lap-xuan-truoc-tet-note"
+      >
+        <p class="ts-hai-cach">
+          <strong>Lưu ý giao thời Lập Xuân – Tết Nguyên Đán.</strong>
+          Ngày sinh đang ở {{ lapXuanTruocTetNote.lunarDay }}/{{ lapXuanTruocTetNote.lunarMonth }} âm lịch năm
+          {{ lapXuanTruocTetNote.lunarYear }} (chưa tới Mùng 1 Tết), nhưng đã qua tiết
+          <b>{{ lapXuanTruocTetNote.termName }}</b> nên trụ năm Bát Tự đã chuyển sang
+          <b>{{ lapXuanTruocTetNote.yearGz }}</b> ({{ lapXuanTruocTetNote.solarYear }}).
+          Khi đối chiếu với lá số theo năm âm lịch, tên năm can chi sẽ lệch nhau 1 năm.
         </p>
       </div>
 

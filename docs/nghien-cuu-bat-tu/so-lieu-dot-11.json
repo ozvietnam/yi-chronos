@@ -1,0 +1,1059 @@
+{
+  "dot": 11,
+  "scope": "Bát Trạch Cung Phi 1900–2050, Phi Tinh Đinh Mùi 2027 (Cửu Tử nhập Trung Cung) & tỷ lệ nền 8 hướng chu kỳ 36 năm",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn27_bat_trach_symmetry": {
+    "z2_cubed_group": {
+      "pairs_checked": 64,
+      "symmetry_errors": 0,
+      "all_quai_have_4_cat_4_hung": true,
+      "cat_counts_by_quai": {
+        "Càn": 4,
+        "Khôn": 4,
+        "Khảm": 4,
+        "Ly": 4,
+        "Chấn": 4,
+        "Tốn": 4,
+        "Cấn": 4,
+        "Đoài": 4
+      },
+      "base_rate_cat": 0.5
+    },
+    "lo_shu_properties": {
+      "row_sums": [
+        15,
+        15,
+        15
+      ],
+      "col_sums": [
+        15,
+        15,
+        15
+      ],
+      "diag_sums": [
+        15,
+        15
+      ],
+      "magic_constant": 15,
+      "all_equal_15": true,
+      "determinant": 360
+    },
+    "total_3x3_magic_squares_in_9_factorial": 8,
+    "range": "1900-2050",
+    "by_gender": {
+      "nam": {
+        "n_years": 151,
+        "trung_cung_years": 17,
+        "tay_tu_count": 84,
+        "dong_tu_count": 67,
+        "tay_tu_pct": 55.63,
+        "dong_tu_pct": 44.37,
+        "chi2_vs_50_50": 1.9139,
+        "p_value_vs_50_50": 0.16653,
+        "quai_counts": {
+          "Khảm": 17,
+          "Cấn": 17,
+          "Chấn": 16,
+          "Tốn": 17,
+          "Ly": 17,
+          "Khôn": 33,
+          "Đoài": 17,
+          "Càn": 17
+        }
+      },
+      "nữ": {
+        "n_years": 151,
+        "trung_cung_years": 17,
+        "tay_tu_count": 85,
+        "dong_tu_count": 66,
+        "tay_tu_pct": 56.29,
+        "dong_tu_pct": 43.71,
+        "chi2_vs_50_50": 2.3907,
+        "p_value_vs_50_50": 0.122057,
+        "quai_counts": {
+          "Khảm": 17,
+          "Cấn": 34,
+          "Chấn": 16,
+          "Tốn": 16,
+          "Ly": 17,
+          "Khôn": 17,
+          "Đoài": 17,
+          "Càn": 17
+        }
+      }
+    },
+    "exact_9_year_cycle_2020_2028": {
+      "nam": {
+        "tay": 5,
+        "dong": 4,
+        "tay_pct": 55.56
+      },
+      "nữ": {
+        "tay": 5,
+        "dong": 4,
+        "tay_pct": 55.56
+      }
+    },
+    "n_xor_stars": 8,
+    "n_quai": 8
+  },
+  "tn28_phi_tinh_2027_overlap": {
+    "year": 2027,
+    "year_branch": "Mùi",
+    "van": 9,
+    "year_center_star": 9,
+    "direction_warnings": {
+      "Đông Nam": [],
+      "Nam": [],
+      "Tây Nam": [
+        "Thái Tuế"
+      ],
+      "Đông": [],
+      "Tây": [
+        "Tam Sát",
+        "Nhị Hắc năm"
+      ],
+      "Đông Bắc": [
+        "Tuế Phá"
+      ],
+      "Bắc": [
+        "Ngũ Hoàng năm"
+      ],
+      "Tây Bắc": []
+    },
+    "direction_year_stars": {
+      "Đông Nam": 8,
+      "Nam": 4,
+      "Tây Nam": 6,
+      "Đông": 7,
+      "Tây": 2,
+      "Đông Bắc": 3,
+      "Bắc": 5,
+      "Tây Bắc": 1
+    },
+    "flagged_dirs_count_of_8": 4,
+    "clean_dirs_count_of_8": 4,
+    "flagged_dirs": [
+      "Bắc",
+      "Tây",
+      "Tây Nam",
+      "Đông Bắc"
+    ],
+    "clean_dirs": [
+      "Nam",
+      "Tây Bắc",
+      "Đông",
+      "Đông Nam"
+    ],
+    "dong_tu_flagged_dirs_of_4": 1,
+    "dong_tu_flagged_dirs": [
+      "Bắc"
+    ],
+    "tay_tu_flagged_dirs_of_4": 3,
+    "tay_tu_flagged_dirs": [
+      "Đông Bắc",
+      "Tây Nam",
+      "Tây"
+    ],
+    "cat_pairs_total": 32,
+    "cat_pairs_flagged": 16,
+    "cat_pairs_flagged_pct": 50.0,
+    "dong_tu_clean_cat_of_16": 12,
+    "tay_tu_clean_cat_of_16": 4,
+    "sinh_khi_flagged_count_of_8": 4,
+    "sinh_khi_flagged_pct": 50.0,
+    "nhi_ngu_giao_gia_2027_count": 3,
+    "nhi_ngu_giao_gia_2027_hits": [
+      {
+        "solar_month_index": 3,
+        "palace": 7,
+        "phuong_vi": "Tây",
+        "year_star": 2,
+        "month_star": 5
+      },
+      {
+        "solar_month_index": 9,
+        "palace": 1,
+        "phuong_vi": "Bắc",
+        "year_star": 5,
+        "month_star": 2
+      },
+      {
+        "solar_month_index": 12,
+        "palace": 7,
+        "phuong_vi": "Tây",
+        "year_star": 2,
+        "month_star": 5
+      }
+    ],
+    "by_quai": {
+      "Khảm": {
+        "group": "dong",
+        "sinh_khi_dir": "Đông Nam",
+        "sinh_khi_year_star": 8,
+        "sinh_khi_flags_2027": [],
+        "clean_cat_count_of_4": 3,
+        "clean_cat_dirs": [
+          "Đông",
+          "Đông Nam",
+          "Nam"
+        ],
+        "flagged_cat_count_of_4": 1,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Bắc",
+            "du_nien": "Phục Vị",
+            "flags": [
+              "Ngũ Hoàng năm"
+            ]
+          }
+        ]
+      },
+      "Cấn": {
+        "group": "tay",
+        "sinh_khi_dir": "Tây Nam",
+        "sinh_khi_year_star": 6,
+        "sinh_khi_flags_2027": [
+          "Thái Tuế"
+        ],
+        "clean_cat_count_of_4": 1,
+        "clean_cat_dirs": [
+          "Tây Bắc"
+        ],
+        "flagged_cat_count_of_4": 3,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Đông Bắc",
+            "du_nien": "Phục Vị",
+            "flags": [
+              "Tuế Phá"
+            ]
+          },
+          {
+            "phuong_vi": "Tây Nam",
+            "du_nien": "Sinh Khí",
+            "flags": [
+              "Thái Tuế"
+            ]
+          },
+          {
+            "phuong_vi": "Tây",
+            "du_nien": "Diên Niên",
+            "flags": [
+              "Tam Sát",
+              "Nhị Hắc năm"
+            ]
+          }
+        ]
+      },
+      "Chấn": {
+        "group": "dong",
+        "sinh_khi_dir": "Nam",
+        "sinh_khi_year_star": 4,
+        "sinh_khi_flags_2027": [],
+        "clean_cat_count_of_4": 3,
+        "clean_cat_dirs": [
+          "Đông",
+          "Đông Nam",
+          "Nam"
+        ],
+        "flagged_cat_count_of_4": 1,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Bắc",
+            "du_nien": "Thiên Y",
+            "flags": [
+              "Ngũ Hoàng năm"
+            ]
+          }
+        ]
+      },
+      "Tốn": {
+        "group": "dong",
+        "sinh_khi_dir": "Bắc",
+        "sinh_khi_year_star": 5,
+        "sinh_khi_flags_2027": [
+          "Ngũ Hoàng năm"
+        ],
+        "clean_cat_count_of_4": 3,
+        "clean_cat_dirs": [
+          "Đông",
+          "Đông Nam",
+          "Nam"
+        ],
+        "flagged_cat_count_of_4": 1,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Bắc",
+            "du_nien": "Sinh Khí",
+            "flags": [
+              "Ngũ Hoàng năm"
+            ]
+          }
+        ]
+      },
+      "Ly": {
+        "group": "dong",
+        "sinh_khi_dir": "Đông",
+        "sinh_khi_year_star": 7,
+        "sinh_khi_flags_2027": [],
+        "clean_cat_count_of_4": 3,
+        "clean_cat_dirs": [
+          "Đông",
+          "Đông Nam",
+          "Nam"
+        ],
+        "flagged_cat_count_of_4": 1,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Bắc",
+            "du_nien": "Diên Niên",
+            "flags": [
+              "Ngũ Hoàng năm"
+            ]
+          }
+        ]
+      },
+      "Khôn": {
+        "group": "tay",
+        "sinh_khi_dir": "Đông Bắc",
+        "sinh_khi_year_star": 3,
+        "sinh_khi_flags_2027": [
+          "Tuế Phá"
+        ],
+        "clean_cat_count_of_4": 1,
+        "clean_cat_dirs": [
+          "Tây Bắc"
+        ],
+        "flagged_cat_count_of_4": 3,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Đông Bắc",
+            "du_nien": "Sinh Khí",
+            "flags": [
+              "Tuế Phá"
+            ]
+          },
+          {
+            "phuong_vi": "Tây Nam",
+            "du_nien": "Phục Vị",
+            "flags": [
+              "Thái Tuế"
+            ]
+          },
+          {
+            "phuong_vi": "Tây",
+            "du_nien": "Thiên Y",
+            "flags": [
+              "Tam Sát",
+              "Nhị Hắc năm"
+            ]
+          }
+        ]
+      },
+      "Đoài": {
+        "group": "tay",
+        "sinh_khi_dir": "Tây Bắc",
+        "sinh_khi_year_star": 1,
+        "sinh_khi_flags_2027": [],
+        "clean_cat_count_of_4": 1,
+        "clean_cat_dirs": [
+          "Tây Bắc"
+        ],
+        "flagged_cat_count_of_4": 3,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Đông Bắc",
+            "du_nien": "Diên Niên",
+            "flags": [
+              "Tuế Phá"
+            ]
+          },
+          {
+            "phuong_vi": "Tây Nam",
+            "du_nien": "Thiên Y",
+            "flags": [
+              "Thái Tuế"
+            ]
+          },
+          {
+            "phuong_vi": "Tây",
+            "du_nien": "Phục Vị",
+            "flags": [
+              "Tam Sát",
+              "Nhị Hắc năm"
+            ]
+          }
+        ]
+      },
+      "Càn": {
+        "group": "tay",
+        "sinh_khi_dir": "Tây",
+        "sinh_khi_year_star": 2,
+        "sinh_khi_flags_2027": [
+          "Tam Sát",
+          "Nhị Hắc năm"
+        ],
+        "clean_cat_count_of_4": 1,
+        "clean_cat_dirs": [
+          "Tây Bắc"
+        ],
+        "flagged_cat_count_of_4": 3,
+        "flagged_cat_details": [
+          {
+            "phuong_vi": "Đông Bắc",
+            "du_nien": "Thiên Y",
+            "flags": [
+              "Tuế Phá"
+            ]
+          },
+          {
+            "phuong_vi": "Tây Nam",
+            "du_nien": "Diên Niên",
+            "flags": [
+              "Thái Tuế"
+            ]
+          },
+          {
+            "phuong_vi": "Tây",
+            "du_nien": "Sinh Khí",
+            "flags": [
+              "Tam Sát",
+              "Nhị Hắc năm"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "tn29_36_year_warning_base_rate": {
+    "years": "2020-2055",
+    "cycle_len_lcm_9_12": 36,
+    "min_flagged_of_8": 3,
+    "max_flagged_of_8": 5,
+    "mean_flagged_of_8": 3.7778,
+    "mean_flagged_pct": 47.22,
+    "mean_clean_of_8": 4.2222,
+    "mean_clean_pct": 52.78,
+    "flagged_count_histogram": {
+      "3": 15,
+      "4": 14,
+      "5": 7
+    },
+    "years_2020_2031": [
+      {
+        "year": 2020,
+        "branch": "Tý",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2021,
+        "branch": "Sửu",
+        "center_star": 6,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2022,
+        "branch": "Dần",
+        "center_star": 5,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2023,
+        "branch": "Mão",
+        "center_star": 4,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2024,
+        "branch": "Thìn",
+        "center_star": 3,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2025,
+        "branch": "Tỵ",
+        "center_star": 2,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây Bắc",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2026,
+        "branch": "Ngọ",
+        "center_star": 1,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc"
+        ]
+      },
+      {
+        "year": 2027,
+        "branch": "Mùi",
+        "center_star": 9,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2028,
+        "branch": "Thân",
+        "center_star": 8,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2029,
+        "branch": "Dậu",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2030,
+        "branch": "Tuất",
+        "center_star": 6,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2031,
+        "branch": "Hợi",
+        "center_star": 5,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Tây Nam",
+          "Đông Nam"
+        ]
+      }
+    ],
+    "rows_36": [
+      {
+        "year": 2020,
+        "branch": "Tý",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2021,
+        "branch": "Sửu",
+        "center_star": 6,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2022,
+        "branch": "Dần",
+        "center_star": 5,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2023,
+        "branch": "Mão",
+        "center_star": 4,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2024,
+        "branch": "Thìn",
+        "center_star": 3,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2025,
+        "branch": "Tỵ",
+        "center_star": 2,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây Bắc",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2026,
+        "branch": "Ngọ",
+        "center_star": 1,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc"
+        ]
+      },
+      {
+        "year": 2027,
+        "branch": "Mùi",
+        "center_star": 9,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2028,
+        "branch": "Thân",
+        "center_star": 8,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2029,
+        "branch": "Dậu",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2030,
+        "branch": "Tuất",
+        "center_star": 6,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2031,
+        "branch": "Hợi",
+        "center_star": 5,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Tây Nam",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2032,
+        "branch": "Tý",
+        "center_star": 4,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2033,
+        "branch": "Sửu",
+        "center_star": 3,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Nam",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2034,
+        "branch": "Dần",
+        "center_star": 2,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2035,
+        "branch": "Mão",
+        "center_star": 1,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2036,
+        "branch": "Thìn",
+        "center_star": 9,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2037,
+        "branch": "Tỵ",
+        "center_star": 8,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Tây Bắc",
+          "Tây Nam",
+          "Đông",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2038,
+        "branch": "Ngọ",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2039,
+        "branch": "Mùi",
+        "center_star": 6,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Nam",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2040,
+        "branch": "Thân",
+        "center_star": 5,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2041,
+        "branch": "Dậu",
+        "center_star": 4,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2042,
+        "branch": "Tuất",
+        "center_star": 3,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2043,
+        "branch": "Hợi",
+        "center_star": 2,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2044,
+        "branch": "Tý",
+        "center_star": 1,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc"
+        ]
+      },
+      {
+        "year": 2045,
+        "branch": "Sửu",
+        "center_star": 9,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Nam",
+          "Đông",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2046,
+        "branch": "Dần",
+        "center_star": 8,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2047,
+        "branch": "Mão",
+        "center_star": 7,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2048,
+        "branch": "Thìn",
+        "center_star": 6,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2049,
+        "branch": "Tỵ",
+        "center_star": 5,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây Bắc",
+          "Tây Nam",
+          "Đông",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2050,
+        "branch": "Ngọ",
+        "center_star": 4,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Nam",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2051,
+        "branch": "Mùi",
+        "center_star": 3,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Nam",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2052,
+        "branch": "Thân",
+        "center_star": 2,
+        "flagged_count_of_8": 3,
+        "clean_count_of_8": 5,
+        "flagged_dirs": [
+          "Nam",
+          "Tây Nam",
+          "Đông Bắc"
+        ]
+      },
+      {
+        "year": 2053,
+        "branch": "Dậu",
+        "center_star": 1,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Nam",
+          "Tây",
+          "Tây Bắc",
+          "Đông"
+        ]
+      },
+      {
+        "year": 2054,
+        "branch": "Tuất",
+        "center_star": 9,
+        "flagged_count_of_8": 4,
+        "clean_count_of_8": 4,
+        "flagged_dirs": [
+          "Bắc",
+          "Tây",
+          "Tây Bắc",
+          "Đông Nam"
+        ]
+      },
+      {
+        "year": 2055,
+        "branch": "Hợi",
+        "center_star": 8,
+        "flagged_count_of_8": 5,
+        "clean_count_of_8": 3,
+        "flagged_dirs": [
+          "Tây",
+          "Tây Bắc",
+          "Tây Nam",
+          "Đông Bắc",
+          "Đông Nam"
+        ]
+      }
+    ]
+  }
+}

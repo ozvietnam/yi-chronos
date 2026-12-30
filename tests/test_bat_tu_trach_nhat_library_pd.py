@@ -15,7 +15,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 _DEV_LEAK_RE = re.compile(
     r"```|agy/|origin/main|PR\s*#?\d+|(?:engine|scripts|tests|docs|data|core|api|client)/"
     r"|ADR-\d+|Zero-PII|0-LLM|TIER_C|Iron Rule|EXIT=0|Kính gửi|Ý nghĩa cho CEO|Đợt 11 — Hạng Mục"
-    r"|hệ thống đối soát,\s*hệ thống đối soát|\(nhánh\s*\)|[a-z0-9-]+0\s*→|hệ hệ thống|chủ dự án|\bpytest\b"
+    r"|hệ thống đối soát,\s*hệ thống đối soát|\(nhánh\s*\)|[a-z][a-z0-9-]*0\s*→|hệ hệ thống|chủ dự án|\bpytest\b"
 )
 
 

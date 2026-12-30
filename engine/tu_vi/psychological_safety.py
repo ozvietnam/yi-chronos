@@ -24,7 +24,7 @@ BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "
 SAFETY_PATTERNS = [
     {
         "id": "dinh_tu_sinh_q4",
-        "title": "Định tử sinh quyết (Q4 Chiếu Đởm Kinh) — Thiên Khốc + Thiên Hư đồng vị Thân/Mệnh",
+        "title": "Lưu ý chăm sóc thân tâm — Thiên Khốc và Thiên Hư đồng vị Thân/Mệnh",
         "source": "Q4 p0274 r009",
         "source_quote_hv": "Nhược Thiên Khốc chính lâm thân mệnh, cánh dữ Thiên Hư đồng vị, hỉ tinh hựu thả vô lực, kỳ nhân sinh hạ bất xuất tam ngũ nhật nhi tử.",
         "source_quote_zh": "若天哭正临身命，更与天虚同位，喜星又且无力，其人生下不出三五日而死。",
@@ -36,10 +36,10 @@ SAFETY_PATTERNS = [
             "palace_any": ["Mệnh", "Thân"],
         },
         "raw_concern": "Cổ kinh ghi nhận pattern này — KHÔNG dùng để predict, mà để gợi mở chăm sóc thân thể đặc biệt",
-        "gentle_message": "Lá số có cấu trúc Thiên Khốc + Thiên Hư đặc thù theo cổ kinh Q4. Đây KHÔNG phải predict — chỉ là 'dấu hiệu nhận thức' để chăm sóc thân thể + tâm trạng. Bạn vẫn đang sống và khỏe — đó là minh chứng paradigm cứng nhắc cổ KHÔNG đúng. Iron Rule #6: 'mỗ' pattern — không phán cứng.",
+        "gentle_message": "Lá số có tổ hợp Thiên Khốc và Thiên Hư đặc thù theo cổ thư. Đây không phải dự đoán hay kết luận cố định — chỉ là lời nhắc nhẹ để bạn quan tâm hơn tới sức khỏe thể chất, giấc ngủ và tinh thần khi bước vào giai đoạn áp lực.",
         "self_care_tips": [
             "Lưu ý sức khỏe định kỳ — khám tổng quát hàng năm",
-            "Quản lý stress + tâm trạng — đặc biệt giai đoạn Đại Vận khó",
+            "Quản lý căng thẳng và tâm trạng — đặc biệt giai đoạn Đại Vận khó",
             "Duy trì kết nối xã hội — không cô lập",
             "Nếu có ý nghĩ tự hại — Đường Dây Cứu Sống 1800-1567",
         ],
@@ -88,6 +88,17 @@ SAFETY_PATTERNS = [
     # trên lá, mà lá nào cũng có, nên 100% khách bị nhắc về mắt và tinh thần. Trên lá gốc Phá Quân không bao giờ cùng cung, tam hợp
     # hay đối cung với Thái Dương, Thái Âm (thử đủ 12 thế), nên điều sách nói không gặp được ở đây.
 ]
+
+
+_PUBLIC_SAFETY_KEYS = (
+    "id",
+    "title",
+    "source",
+    "gentle_message",
+    "self_care_tips",
+    "key_phrase_hv",
+    "key_phrase_zh",
+)
 
 
 def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
@@ -197,10 +208,9 @@ def detect_safety_patterns(la_so: dict, year_stem: str = "") -> list[dict]:
                     matched = False
 
         if matched:
-            triggered.append({
-                **pattern,
-                "which_dai_van": which_dai_van,
-            })
+            public_item = {k: pattern[k] for k in _PUBLIC_SAFETY_KEYS if k in pattern}
+            public_item["which_dai_van"] = which_dai_van
+            triggered.append(public_item)
 
     return triggered
 

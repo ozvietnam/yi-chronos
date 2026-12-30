@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from uuid import uuid4
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import FastAPI, Request, Response, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
@@ -637,24 +637,45 @@ def natal_universe(
     - lat, lon: nơi sinh (mặc định Hà Nội).
     - tz_hours: múi giờ nếu `at` không có offset (mặc định +7).
     """
-    if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
-        at = doi_gio.gio_chuan(at, mui)
-    dt = datetime.fromisoformat(at.replace("Z", "+00:00"))
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
-    return build_natal(dt, lat=lat, lon=lon, target_year=year)
+    try:
+        if tz_hours == 7:                    # người sinh ở Việt Nam 1943–1975: lùi giờ đồng hồ trước (ADR-0040)
+            at = doi_gio.gio_chuan(at, mui)
+        dt = datetime.fromisoformat(at.strip().replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone(timedelta(hours=tz_hours)))
+        return build_natal(dt, lat=lat, lon=lon, target_year=year)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thời điểm sinh hoặc múi giờ không hợp lệ.") from exc
 
 
 
 
 def _parse_birth_utc(birth_at: str) -> datetime:
-    cleaned = birth_at.replace("Z", "+00:00")
-    dt = datetime.fromisoformat(cleaned)
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    else:
-        dt = dt.astimezone(timezone.utc)
+    cleaned = str(birth_at or "").strip().replace("Z", "+00:00")
+    if not cleaned:
+        raise HTTPException(status_code=422, detail="Thời điểm birth_at không được để trống.")
+    try:
+        dt = datetime.fromisoformat(cleaned)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt = dt.astimezone(timezone.utc)
+    except (ValueError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thời điểm birth_at không hợp lệ (định dạng ISO 8601).") from exc
     return dt
+
+
+def _call_astro(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thời điểm hoặc phạm vi tính thiên văn không hợp lệ.") from exc
+
+
+def _require_span_years(span_years: int) -> int:
+    if not 1 <= span_years <= 120:
+        raise HTTPException(status_code=422, detail="Tham số span_years phải trong khoảng 1–120.")
+    return span_years
 
 
 @app.get("/api/transit-hits")
@@ -672,7 +693,8 @@ def transit_hits(
     - span_years: 1..120, defaults 90.
     """
     birth_dt = _parse_birth_utc(birth_at)
-    hits = compute_transit_hits(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    hits = _call_astro(compute_transit_hits, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -690,8 +712,12 @@ def progressed_chart(
     lon: float | None = None,
 ) -> dict[str, object]:
     """Secondary progression chart at given age (1 day = 1 year)."""
+    import math as _math
+
     birth_dt = _parse_birth_utc(birth_at)
-    chart = compute_progressed_chart(birth_dt, at_age_years=at_age, lat=lat, lon=lon)
+    if not _math.isfinite(at_age) or not 0 <= at_age <= 120:
+        raise HTTPException(status_code=422, detail="Tham số at_age phải trong khoảng 0–120.")
+    chart = _call_astro(compute_progressed_chart, birth_dt, at_age_years=at_age, lat=lat, lon=lon)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "at_age": at_age,
@@ -707,7 +733,8 @@ def progressed_moon_timeline(
 ) -> dict[str, object]:
     """Progressed Moon's sign across a lifespan."""
     birth_dt = _parse_birth_utc(birth_at)
-    phases = compute_progressed_moon_timeline(birth_dt, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    phases = _call_astro(compute_progressed_moon_timeline, birth_dt, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -727,7 +754,9 @@ def lunar_returns(
     """Next `count` lunar returns starting at or after `from_at` (default now)."""
     birth_dt = _parse_birth_utc(birth_at)
     from_dt = _parse_birth_utc(from_at) if from_at else None
-    rs = compute_lunar_returns(birth_dt, from_dt=from_dt, count=count, lat=lat, lon=lon)
+    if not 1 <= count <= 60:
+        raise HTTPException(status_code=422, detail="Tham số count phải trong khoảng 1–60.")
+    rs = _call_astro(compute_lunar_returns, birth_dt, from_dt=from_dt, count=count, lat=lat, lon=lon)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "from_utc": from_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z") if from_dt else None,
@@ -746,7 +775,8 @@ def solar_arc_hits(
 ) -> dict[str, object]:
     """Solar arc directions: arc'd planet aspects to natal points."""
     birth_dt = _parse_birth_utc(birth_at)
-    hits = compute_solar_arc_hits(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    hits = _call_astro(compute_solar_arc_hits, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -766,7 +796,8 @@ def eclipses_api(
 ) -> dict[str, object]:
     """Solar/lunar eclipses + activation against natal points."""
     birth_dt = _parse_birth_utc(birth_at)
-    es = compute_eclipses(birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
+    span_years = _require_span_years(span_years)
+    es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -785,7 +816,8 @@ def solar_returns(
 ) -> dict[str, object]:
     """Compute exact Solar Return moments + chart for each year of life."""
     birth_dt = _parse_birth_utc(birth_at)
-    rs = compute_solar_returns(birth_dt, lat=lat, lon=lon, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    rs = _call_astro(compute_solar_returns, birth_dt, lat=lat, lon=lon, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -807,7 +839,8 @@ def life_timeline(
     - span_years: how far ahead to scan (default 90).
     """
     birth_dt = _parse_birth_utc(birth_at)
-    milestones = compute_life_timeline(birth_dt, span_years=span_years)
+    span_years = _require_span_years(span_years)
+    milestones = _call_astro(compute_life_timeline, birth_dt, span_years=span_years)
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -830,9 +863,16 @@ def gps_day(
 ) -> dict[str, object]:
     """Compute GPS recommendations for a specific date (preview, no persistence)."""
     from datetime import date as _date
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+
+    tz = _normalize_timezone(timezone)
+    if not 0 <= min_score <= 100:
+        raise HTTPException(status_code=422, detail="min_score phải trong khoảng 0–100.")
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), tz)
+        target = _date.fromisoformat(str(target_date).strip())
+        gps = compute_gps_day(natal, target, tz, min_score_for_trigger=min_score)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, ngày đích hoặc múi giờ không hợp lệ.") from exc
     return gps.to_dict()
 
 
@@ -843,16 +883,19 @@ def gps_pre_register(payload: dict) -> dict[str, object]:
     payload: { birth_datetime_local, target_date, timezone, min_score }
     """
     from datetime import date as _date
+
     birth_datetime_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 70))
+    timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_datetime_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local and target_date required"}
-
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+    min_score = _strict_int_in_range(payload.get("min_score"), 70, 0, 100, "min_score")
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), timezone)
+        target = _date.fromisoformat(str(target_date).strip())
+        gps = compute_gps_day(natal, target, timezone, min_score_for_trigger=min_score)
+    except (TypeError, ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, ngày đích hoặc múi giờ không hợp lệ.") from exc
     try:
         receipts = register_predictions(gps)
     except GpsDisabledError as e:
@@ -907,19 +950,84 @@ def gps_accuracy(profile_hash: str) -> dict[str, object]:
     return compute_accuracy_stats(profile_hash)
 
 
-def _parse_family_members(raw: list | None) -> list:
+def _normalize_timezone(raw: object) -> str:
+    if raw is None:
+        return "Asia/Ho_Chi_Minh"
+    if not isinstance(raw, str):
+        raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.")
+    return raw.strip() or "Asia/Ho_Chi_Minh"
+
+
+def _strict_int_in_range(raw: object, default: int, lo: int, hi: int, label: str) -> int:
+    val = default if raw is None else raw
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise HTTPException(status_code=422, detail=f"{label} phải là số nguyên.")
+    if not lo <= val <= hi:
+        raise HTTPException(status_code=422, detail=f"{label} phải trong khoảng {lo}–{hi}.")
+    return val
+
+
+def _parse_family_members(raw: object) -> list:
     if not raw:
         return []
-    return [
-        FamilyMember(
-            role=m.get("role", "self"),
-            name=m.get("name", ""),
-            birth_year=int(m["birth_year"]),
-            birth_datetime_local=m.get("birth_datetime_local"),
-            timezone=m.get("timezone", "Asia/Ho_Chi_Minh"),
+    if not isinstance(raw, list):
+        raise HTTPException(status_code=422, detail="Danh sách members phải là mảng.")
+    members: list = []
+    for m in raw:
+        if not isinstance(m, dict):
+            raise HTTPException(status_code=422, detail="Mỗi phần tử trong members phải là đối tượng JSON.")
+        role = m.get("role", "self")
+        name = m.get("name", "")
+        if not isinstance(role, str) or not isinstance(name, str):
+            raise HTTPException(status_code=422, detail="Trường role/name của thành viên phải là chuỗi.")
+        if "birth_year" not in m:
+            raise HTTPException(status_code=422, detail="Thiếu birth_year cho thành viên gia đình.")
+        birth_year = _strict_int_in_range(m.get("birth_year"), 0, 1, 9999, "birth_year")
+        member_tz = _normalize_timezone(m.get("timezone"))
+        try:
+            ZoneInfo(doi_gio.mui_hien_tai(member_tz))
+        except (ZoneInfoNotFoundError, KeyError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail="Múi giờ thành viên không hợp lệ.") from exc
+        member_dt = m.get("birth_datetime_local")
+        if member_dt is not None:
+            if not isinstance(member_dt, str):
+                raise HTTPException(status_code=422, detail="birth_datetime_local thành viên phải là chuỗi.")
+            member_dt = member_dt.strip() or None
+            if member_dt:
+                try:
+                    datetime.fromisoformat(member_dt)
+                except ValueError as exc:
+                    raise HTTPException(status_code=422, detail="birth_datetime_local thành viên không hợp lệ.") from exc
+        members.append(
+            FamilyMember(
+                role=role,
+                name=name,
+                birth_year=birth_year,
+                birth_datetime_local=member_dt,
+                timezone=member_tz,
+            )
         )
-        for m in raw
-    ]
+    return members
+
+
+def _parse_optional_start_dt(start_iso: str | None, timezone: str) -> datetime | None:
+    """Chuyển chuỗi start_date tùy chọn kèm múi giờ hợp lệ; sai định dạng trả HTTP 422."""
+    if start_iso is None:
+        return None
+    if not isinstance(start_iso, str):
+        raise HTTPException(status_code=422, detail="Ngày bắt đầu không hợp lệ (định dạng YYYY-MM-DD).")
+    cleaned = start_iso.strip()
+    if not cleaned:
+        return None
+    try:
+        tz = ZoneInfo(doi_gio.mui_hien_tai(timezone))
+    except (ZoneInfoNotFoundError, KeyError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+    try:
+        parsed = datetime.fromisoformat(cleaned)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Ngày bắt đầu không hợp lệ (định dạng YYYY-MM-DD).") from exc
+    return parsed.astimezone(tz) if parsed.tzinfo is not None else parsed.replace(tzinfo=tz)
 
 
 @app.post("/api/van-trong-van-with-family")
@@ -931,30 +1039,25 @@ def van_trong_van_with_family(payload: dict) -> dict[str, object]:
       members: [...] (optional, same shape as /api/family-resonance)
     }
     """
-    from datetime import datetime as _dt
-    from zoneinfo import ZoneInfo
-
     birth_local = payload.get("birth_datetime_local")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    span_days = int(payload.get("span_days", 30))
+    timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local:
         return {"status": "error", "message": "birth_datetime_local required"}
+    span_days = _strict_int_in_range(payload.get("span_days"), 30, 1, 366, "span_days")
 
-    natal = compute_natal_hexagram(birth_local, timezone)
+    start_dt = _parse_optional_start_dt(payload.get("start_date"), timezone)
     family = _parse_family_members(payload.get("members"))
-    start_iso = payload.get("start_date")
-    if start_iso:
-        start_dt = _dt.fromisoformat(start_iso).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
-    else:
-        start_dt = None
-
-    result = compute_van_trong_van(
-        natal,
-        start_date=start_dt,
-        span_days=span_days,
-        timezone_name=timezone,
-        family_members=family or None,
-    )
+    try:
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+        result = compute_van_trong_van(
+            natal,
+            start_date=start_dt,
+            span_days=span_days,
+            timezone_name=timezone,
+            family_members=family or None,
+        )
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, khoảng ngày hoặc múi giờ không hợp lệ.") from exc
     return {"status": "ok", **result.to_dict()}
 
 
@@ -965,19 +1068,21 @@ def gps_day_with_family(payload: dict) -> dict[str, object]:
 
     birth_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 55))
+    timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local + target_date required"}
-
-    natal = compute_natal_hexagram(birth_local, timezone)
+    min_score = _strict_int_in_range(payload.get("min_score"), 55, 0, 100, "min_score")
     family = _parse_family_members(payload.get("members"))
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(
-        natal, target, timezone,
-        min_score_for_trigger=min_score,
-        family_members=family or None,
-    )
+    try:
+        target = _date.fromisoformat(str(target_date).strip())
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+        gps = compute_gps_day(
+            natal, target, timezone,
+            min_score_for_trigger=min_score,
+            family_members=family or None,
+        )
+    except (TypeError, ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thông số ngày giờ, múi giờ hoặc điểm tối thiểu không hợp lệ.") from exc
     return {"status": "ok", **gps.to_dict()}
 
 
@@ -988,19 +1093,21 @@ def gps_pre_register_with_family(payload: dict) -> dict[str, object]:
 
     birth_local = payload.get("birth_datetime_local")
     target_date = payload.get("target_date")
-    timezone = payload.get("timezone", "Asia/Ho_Chi_Minh")
-    min_score = int(payload.get("min_score", 70))
+    timezone = _normalize_timezone(payload.get("timezone"))
     if not birth_local or not target_date:
         return {"status": "error", "message": "birth_datetime_local + target_date required"}
-
-    natal = compute_natal_hexagram(birth_local, timezone)
+    min_score = _strict_int_in_range(payload.get("min_score"), 70, 0, 100, "min_score")
     family = _parse_family_members(payload.get("members"))
-    target = _date.fromisoformat(target_date)
-    gps = compute_gps_day(
-        natal, target, timezone,
-        min_score_for_trigger=min_score,
-        family_members=family or None,
-    )
+    try:
+        target = _date.fromisoformat(str(target_date).strip())
+        natal = compute_natal_hexagram(str(birth_local).strip(), timezone)
+        gps = compute_gps_day(
+            natal, target, timezone,
+            min_score_for_trigger=min_score,
+            family_members=family or None,
+        )
+    except (TypeError, ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Thông số ngày giờ, múi giờ hoặc điểm tối thiểu không hợp lệ.") from exc
     try:
         receipts = register_predictions(gps)
     except GpsDisabledError as e:
@@ -1066,7 +1173,11 @@ def personal_quai(
     timezone: str = "Asia/Ho_Chi_Minh",
 ) -> dict[str, object]:
     """Compute quẻ bản mệnh + 5 derived charts from birth Mai Hoa NNTT."""
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
+    tz = _normalize_timezone(timezone)
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), tz)
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return natal.to_dict()
 
 
@@ -1078,16 +1189,17 @@ def van_trong_van(
     span_days: int = 30,
 ) -> dict[str, object]:
     """30-day forward outlook of compatibility with quẻ bản mệnh."""
-    from zoneinfo import ZoneInfo
-
-    natal = compute_natal_hexagram(birth_datetime_local, timezone)
-    if start_date:
-        start_dt = datetime.fromisoformat(start_date).replace(tzinfo=ZoneInfo(doi_gio.mui_hien_tai(timezone)))
-    else:
-        start_dt = None
-    result = compute_van_trong_van(
-        natal, start_date=start_dt, span_days=span_days, timezone_name=timezone
-    )
+    tz = _normalize_timezone(timezone)
+    if not 1 <= span_days <= 366:
+        raise HTTPException(status_code=422, detail="Số ngày span_days phải trong khoảng 1–366.")
+    start_dt = _parse_optional_start_dt(start_date, tz)
+    try:
+        natal = compute_natal_hexagram(str(birth_datetime_local).strip(), tz)
+        result = compute_van_trong_van(
+            natal, start_date=start_dt, span_days=span_days, timezone_name=tz
+        )
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh, khoảng ngày hoặc múi giờ không hợp lệ.") from exc
     return result.to_dict()
 
 
@@ -1508,6 +1620,18 @@ class ThanSoCastRequest(BaseModel):
     as_of: str | None = None  # 'YYYY-MM-DD'
 
 
+def _require_iso_date(raw: str, label: str = "Ngày sinh") -> str:
+    """Kiểm nhanh chuỗi YYYY-MM-DD trước khi gọi engine/PDF để trả HTTP 422 sớm."""
+    from datetime import date as _date
+
+    cleaned = str(raw or "").strip()
+    try:
+        _date.fromisoformat(cleaned)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=f"{label} không hợp lệ (định dạng YYYY-MM-DD).") from exc
+    return cleaned
+
+
 @app.post("/api/than-so/cast")
 def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
     """Lập lá số Thần Số Học Pythagoras (Decoz P0) từ TÊN + NGÀY SINH.
@@ -1516,19 +1640,23 @@ def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
     """
     from engine.than_so import cast_than_so
 
-    return cast_than_so(
-        name=request.name,
-        birth_date=request.birth_date,
-        system=request.system,
-        include_chaldean=request.include_chaldean,
-        include_dong_phuong=request.include_dong_phuong,
-        target_year=request.target_year,
-        target_month=request.target_month,
-        target_day=request.target_day,
-        current_name=request.current_name,
-        name_order=request.name_order,
-        as_of=request.as_of,
-    )
+    birth_date = _require_iso_date(request.birth_date)
+    try:
+        return cast_than_so(
+            name=request.name,
+            birth_date=birth_date,
+            system=request.system,
+            include_chaldean=request.include_chaldean,
+            include_dong_phuong=request.include_dong_phuong,
+            target_year=request.target_year,
+            target_month=request.target_month,
+            target_day=request.target_day,
+            current_name=request.current_name,
+            name_order=request.name_order,
+            as_of=request.as_of,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
 
 
 @app.get("/api/than-so/glossary")
@@ -1552,16 +1680,20 @@ def than_so_report_pdf(request: ThanSoPdfRequest):
     """Xuất PDF lá số Pythagoras (Decoz) — artifact báo cáo."""
     from fastapi.responses import Response
 
+    birth_date = _require_iso_date(request.birth_date)
     from engine.than_so.report_pdf import generate_than_so_pdf, safe_filename
 
-    pdf_bytes = generate_than_so_pdf(
-        name=request.name,
-        birth_date=request.birth_date,
-        current_name=request.current_name,
-        name_order=request.name_order,
-        target_year=request.target_year,
-    )
-    filename = safe_filename(request.name, request.birth_date)
+    try:
+        pdf_bytes = generate_than_so_pdf(
+            name=request.name,
+            birth_date=birth_date,
+            current_name=request.current_name,
+            name_order=request.name_order,
+            target_year=request.target_year,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
+    filename = safe_filename(request.name, birth_date)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
@@ -1585,16 +1717,21 @@ def than_so_compatibility(request: ThanSoCompatRequest) -> dict[str, object]:
     """So sánh tương hợp Pythagoras (multi-aspect) — đọc đồng dạng, không predict."""
     from engine.than_so.compatibility import analyze_compatibility
 
-    return analyze_compatibility(
-        name_a=request.name_a,
-        birth_date_a=request.birth_date_a,
-        name_b=request.name_b,
-        birth_date_b=request.birth_date_b,
-        name_order_a=request.name_order_a,
-        name_order_b=request.name_order_b,
-        relationship_type=request.relationship_type,
-        target_year=request.target_year,
-    )
+    birth_date_a = _require_iso_date(request.birth_date_a, "Ngày sinh người A")
+    birth_date_b = _require_iso_date(request.birth_date_b, "Ngày sinh người B")
+    try:
+        return analyze_compatibility(
+            name_a=request.name_a,
+            birth_date_a=birth_date_a,
+            name_b=request.name_b,
+            birth_date_b=birth_date_b,
+            name_order_a=request.name_order_a,
+            name_order_b=request.name_order_b,
+            relationship_type=request.relationship_type,
+            target_year=request.target_year,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
 
 
 @app.post("/api/than-so/compatibility-pdf")
@@ -1602,20 +1739,25 @@ def than_so_compatibility_pdf(request: ThanSoCompatRequest):
     """Xuất PDF báo cáo tương hợp Pythagoras."""
     from fastapi.responses import Response
 
+    birth_date_a = _require_iso_date(request.birth_date_a, "Ngày sinh người A")
+    birth_date_b = _require_iso_date(request.birth_date_b, "Ngày sinh người B")
     from engine.than_so.compatibility import analyze_compatibility
     from engine.than_so.report_pdf import generate_compatibility_pdf, safe_compat_filename
 
-    report = analyze_compatibility(
-        name_a=request.name_a,
-        birth_date_a=request.birth_date_a,
-        name_b=request.name_b,
-        birth_date_b=request.birth_date_b,
-        name_order_a=request.name_order_a,
-        name_order_b=request.name_order_b,
-        relationship_type=request.relationship_type,
-        target_year=request.target_year,
-    )
-    pdf_bytes = generate_compatibility_pdf(report)
+    try:
+        report = analyze_compatibility(
+            name_a=request.name_a,
+            birth_date_a=birth_date_a,
+            name_b=request.name_b,
+            birth_date_b=birth_date_b,
+            name_order_a=request.name_order_a,
+            name_order_b=request.name_order_b,
+            relationship_type=request.relationship_type,
+            target_year=request.target_year,
+        )
+        pdf_bytes = generate_compatibility_pdf(report)
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail="Thông tin họ tên hoặc ngày sinh không hợp lệ.") from exc
     filename = safe_compat_filename(request.name_a, request.name_b)
     return Response(
         content=pdf_bytes,
@@ -1998,26 +2140,39 @@ class BatTuBaoMenhPDFRequest(BaseModel):
 @app.post("/api/bat-tu/bao-menh-pdf")
 def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
     """Báo Mệnh PDF — compose all luận giải vào 1 PDF artifact (Bookflow v2.0)."""
-    import traceback
-    from fastapi.responses import JSONResponse, Response
+    import logging
+    import re
+    from zoneinfo import ZoneInfoNotFoundError
+    from fastapi.responses import Response
+
+    from engine.bat_tu.bao_menh_pdf import generate_bao_menh_pdf
+
     try:
-        from engine.bat_tu.bao_menh_pdf import generate_bao_menh_pdf
         pdf_bytes = generate_bao_menh_pdf(
             birth_datetime_local=request.birth_datetime_local,
             timezone=request.timezone,
             gender=request.gender,
             current_age=request.current_age,
         )
-    except Exception as e:
-        return JSONResponse(
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Ngày giờ sinh hoặc tham số không hợp lệ.",
+        ) from exc
+    except Exception as exc:
+        logging.getLogger(__name__).exception("Lỗi tạo Báo Mệnh PDF")
+        raise HTTPException(
             status_code=500,
-            content={
-                "error": str(e),
-                "type": type(e).__name__,
-                "traceback": traceback.format_exc(limit=20),
-            },
-        )
-    safe_birth = request.birth_datetime_local.replace(":", "-").replace("T", "_")
+            detail="Không thể tạo báo cáo PDF lúc này.",
+        ) from exc
+    safe_birth = (
+        re.sub(
+            r"[^A-Za-z0-9._-]+",
+            "_",
+            request.birth_datetime_local.replace(":", "-").replace("T", "_"),
+        ).strip("._-")[:48]
+        or "la-so"
+    )
     filename = f"BaoMenh_{safe_birth}.pdf"
     return Response(
         content=pdf_bytes,
@@ -2190,7 +2345,10 @@ def bat_tu_luan_giai_soi_nhieu_sach(request: HaLacCastRequest) -> dict[str, obje
         render_full_markdown,
     )
 
-    tu_tru = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        tu_tru = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     luan = luan_giai_tu_tru_soi_nhieu_sach(tu_tru)
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -2256,7 +2414,10 @@ def dong_y_monthly_health(request: MonthlyHealthRequest) -> dict[str, object]:
     """Lịch sức khỏe 12 tháng cá nhân — Bát Tự Lưu Nguyệt × Đông Y × chân dung sức khỏe."""
     from engine.bat_tu import extract_tu_tru
     from engine.dong_y.health_monthly_view import build_monthly_health_view, render_monthly_view_markdown
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     view = build_monthly_health_view(tu_tru, current_year=request.year)
     return {
@@ -2378,7 +2539,10 @@ def dong_y_benh_tat_ttt(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.bat_tu.constants import STEM_ELEMENT as SE
     from engine.dong_y.benh_tat_ttt import analyze_benh_tat_ttt, render_benh_tat_ttt_markdown
 
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     dm_stem = base["pillars"]["day"]["stem"]
     dm_el = SE.get(dm_stem, "")
@@ -2409,7 +2573,10 @@ def dong_y_ngu_van_luc_khi(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.dong_y.ngu_van_luc_khi import compute_ngu_van_luc_khi, render_ngu_van_luc_khi_markdown
     from engine.bat_tu.constants import STEM_ELEMENT as SE
 
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     dm_stem = base["pillars"]["day"]["stem"]
     dm_el = SE.get(dm_stem, "")
 
@@ -2450,7 +2617,10 @@ def dong_y_full_analysis(request: DongYRequest) -> dict[str, object]:
     from engine.dong_y.am_duong_can_bang import evaluate_am_duong_can_bang, render_am_duong_markdown
     from engine.dong_y.lieu_phap_tuong_so import tim_tuong_so, render_tuong_so_markdown
 
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
 
     # 1. Tạng phủ chẩn đoán
@@ -2515,7 +2685,10 @@ def bat_tu_suc_khoe_sau(request: SucKhoeSauRequest) -> dict[str, object]:
     """
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.suc_khoe_sau import analyze_suc_khoe_sau, render_suc_khoe_sau_markdown
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     result = analyze_suc_khoe_sau(
         tu_tru,
@@ -2535,7 +2708,10 @@ def bat_tu_nguyen_luu_trace(request: HaLacCastRequest) -> dict[str, object]:
     """Trace Nguyên Lưu (TTT chương 19) — dòng chảy ngũ hành trong 4 trụ."""
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.nguyen_luu_trace import trace_nguyen_luu, render_nguyen_luu_markdown
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     result = trace_nguyen_luu(tu_tru)
     return {
@@ -2551,7 +2727,10 @@ def bat_tu_benh_thuoc(request: HaLacCastRequest) -> dict[str, object]:
     """Detect Bệnh-Thuốc (TTT chương 18) — phát hiện bệnh + tìm thần thuốc."""
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.benh_thuoc_detector import detect_benh_thuoc, render_benh_thuoc_markdown
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     result = detect_benh_thuoc(tu_tru)
     return {
@@ -2575,7 +2754,10 @@ def bat_tu_tong_cach_route(request: HaLacCastRequest) -> dict[str, object]:
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.tong_cach_route import route_tong_cach, render_tong_markdown
 
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     result = route_tong_cach(tu_tru)
     return {
@@ -2596,7 +2778,10 @@ def bat_tu_phu_uc_route(request: HaLacCastRequest) -> dict[str, object]:
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.phu_uc_route import route_phu_uc, render_phu_uc_markdown
 
-    base = extract_tu_tru(request.birth_datetime_local, request.timezone)
+    try:
+        base = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
+    except (ValueError, KeyError, OverflowError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
     result = route_phu_uc(tu_tru)
     return {
@@ -5307,13 +5492,20 @@ def yi_wiki_glossary_tuvi_full() -> dict:
               -- câu "phú" do máy tự chế, ghi chú còn kèm tên người (ADR-0021)
               AND COALESCE(first_seen_corpus, '') != 'luan-giai-deepseek-v4-pro'
         """).fetchall()
+        from engine.yi_wiki.store import filter_public_concepts
+        raw_rows = [
+            {"canonical_vi": vi, "canonical_zh": zh or "", "short_note": note, "aliases": aliases}
+            for vi, zh, note, aliases in rows
+        ]
         terms = {}
-        for vi, zh, note, aliases in rows:
-            entry = {"note": note, "zh": zh or "", "aliases": []}
+        for item in filter_public_concepts(raw_rows):
+            vi = item["canonical_vi"]
+            aliases = item["aliases"]
+            entry = {"note": item["short_note"], "zh": item["canonical_zh"], "aliases": []}
             if aliases:
                 try:
                     import json as _j
-                    al = _j.loads(aliases) if aliases.startswith("[") else [a.strip() for a in aliases.split(",")]
+                    al = _j.loads(aliases) if isinstance(aliases, str) and aliases.startswith("[") else (aliases if isinstance(aliases, list) else [a.strip() for a in str(aliases).split(",")])
                     entry["aliases"] = [a for a in al if isinstance(a, str) and len(a) >= 2][:5]
                 except Exception:
                     pass
@@ -5336,9 +5528,9 @@ def yi_wiki_search(q: str, limit: int = 20) -> dict:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
                 "message": "query too short (min 2 chars)"}
     try:
-        from engine.yi_wiki.store import get_store
+        from engine.yi_wiki.store import filter_public_concepts, get_store
         store = get_store()
-        concepts = store.search_concepts(q, limit=limit)
+        concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
         # Hybrid (FTS5 + vector RRF) where an embedder is available; FTS5-only otherwise.
         passages = store.search_passages_hybrid(q, limit=6)
     except Exception as e:  # noqa: BLE001
@@ -5448,7 +5640,7 @@ def yi_wiki_list_passages(author_id: int | None = None,
 @app.get("/api/yi-wiki/concepts")
 def yi_wiki_list_concepts() -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "concepts": get_store().list_concepts()}
+    return {"status": "ok", "concepts": get_store().list_concepts(public_only=True)}
 
 
 @app.get("/api/yi-wiki/case-studies")
@@ -5492,8 +5684,12 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
             ).fetchone()
     if not row:
         return {"status": "not_found"}
-    d = dict(row)
-    d["aliases"] = _dec(d["aliases"], [])
+    from engine.yi_wiki.store import filter_public_concepts
+    cleaned = filter_public_concepts([dict(row)])
+    if not cleaned:
+        return {"status": "not_found"}
+    d = cleaned[0]
+    d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
     d["mentioned_in_passages"] = _dec(d["mentioned_in_passages"], [])
     return {"status": "ok", "concept": d}
 
@@ -7161,10 +7357,10 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
         """, (f"%{vi}%",))
         matches.extend(cur.fetchall())
     con.close()
-    return {
-        "status": "ok",
-        "query": {"zh": zh, "vi": vi},
-        "matches": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    cleaned_matches = filter_public_concepts(
+        [
             {
                 "concept_id": m[0],
                 "canonical_vi": m[1],
@@ -7173,7 +7369,12 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
                 "short_note": m[4],
             }
             for m in matches
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "query": {"zh": zh, "vi": vi},
+        "matches": cleaned_matches,
     }
 
 
@@ -7197,13 +7398,18 @@ def yi_publishing_wiki_all_tuvi() -> dict:
     """)
     rows = cur.fetchall()
     con.close()
-    return {
-        "status": "ok",
-        "count": len(rows),
-        "concepts": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    concepts = filter_public_concepts(
+        [
             {"id": r[0], "vi": r[1], "zh": r[2], "aliases": r[3], "note": r[4]}
             for r in rows
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "count": len(concepts),
+        "concepts": concepts,
     }
 
 
@@ -7230,9 +7436,10 @@ def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
     """, (like, like, like, q, q, f"{q}%", limit))
     rows = cur.fetchall()
     con.close()
-    return {
-        "status": "ok",
-        "matches": [
+    from engine.yi_wiki.store import filter_public_concepts
+
+    cleaned_matches = filter_public_concepts(
+        [
             {
                 "concept_id": r[0],
                 "canonical_vi": r[1],
@@ -7244,7 +7451,11 @@ def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
                 "corpora": r[7],
             }
             for r in rows
-        ],
+        ]
+    )
+    return {
+        "status": "ok",
+        "matches": cleaned_matches,
     }
 
 

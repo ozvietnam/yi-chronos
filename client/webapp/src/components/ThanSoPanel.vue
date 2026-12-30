@@ -80,6 +80,31 @@ const lifePathPlain = computed(() => {
   return card?.plain_vi || "";
 });
 const karmicDebts = computed(() => result.value?.reading?.karmic_debts || []);
+function reduceKeepMaster(n) {
+  const num = Number(n);
+  if (!Number.isInteger(num) || num <= 0) return null;
+  let x = num;
+  while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
+    x = String(x).split("").reduce((acc, ch) => acc + Number(ch), 0);
+  }
+  return x;
+}
+const personalYearMasterHint = computed(() => {
+  const py = result.value?.cycles?.personal_year;
+  if (!py || py.raw == null || py.value == null) return null;
+  const master = reduceKeepMaster(py.raw);
+  if ((master === 11 || master === 22 || master === 33) && master !== py.value) {
+    const rawPart = master !== py.raw ? `gốc ${py.raw}` : `tổng gốc ${py.raw}`;
+    return {
+      master,
+      single: py.value,
+      raw: py.raw,
+      shortLabel: `Giữ số chủ: ${master}/${py.value}`,
+      detailLabel: `Nếu giữ số chủ (không rút gọn 11/22/33): ${master}/${py.value} (${rawPart})`,
+    };
+  }
+  return null;
+});
 function karmicLabel(kd) {
   if (kd == null) return "";
   return `Bài học kèm ${kd}`;
@@ -330,6 +355,9 @@ const ARC = {
           <span class="ts-hero-cycle-label">Năm CN {{ result.cycles.personal_year.target_year }}</span>
           <span class="ts-hero-cycle-num">{{ result.cycles.personal_year.value }}</span>
           <span class="ts-hero-cycle-arc">{{ ARC[result.cycles.personal_year.value] }}</span>
+          <span v-if="personalYearMasterHint" class="ts-master-hint" data-test="py-master-hint-hero">
+            {{ personalYearMasterHint.shortLabel }}
+          </span>
         </div>
       </div>
 
@@ -341,6 +369,9 @@ const ARC = {
             <span class="ts-pill-k">Năm CN</span>
             <span class="ts-pill-v">{{ result.cycles.personal_year.value }}</span>
             <span class="ts-pill-s">{{ ARC[result.cycles.personal_year.value] }}</span>
+            <span v-if="personalYearMasterHint" class="ts-master-hint" data-test="py-master-hint-pill">
+              {{ personalYearMasterHint.shortLabel }}
+            </span>
           </div>
           <div v-if="result.cycles.personal_month" class="ts-pill">
             <span class="ts-pill-k">Tháng CN</span>
@@ -366,6 +397,9 @@ const ARC = {
         </div>
 
         <div v-if="result.deep_reading?.cycles?.personal_year" class="ts-note">
+          <p v-if="personalYearMasterHint" class="ts-meta" data-test="py-master-hint-note">
+            {{ personalYearMasterHint.detailLabel }}. Hệ thống giữ số đơn ở chu kỳ năm theo quy ước cổ điển.
+          </p>
           <p>{{ result.deep_reading.cycles.personal_year.read }}</p>
           <ul v-if="result.deep_reading.cycles.personal_year.improve?.length">
             <li v-for="(a, i) in result.deep_reading.cycles.personal_year.improve" :key="i">{{ a }}</li>
@@ -398,6 +432,9 @@ const ARC = {
         <p class="ts-plain-intro">
           Không phải án kiếp trước. Khi cộng ra 13 / 14 / 16 / 19 rồi mới rút về 4 / 5 / 7 / 1,
           hệ ghi nhận thêm một thói quen cần luyện.
+        </p>
+        <p class="ts-meta" data-test="karmic-base-rate">
+          Tỷ lệ nền thực tế (1900–2050, 55.152 ngày): khoảng 1/4 ngày sinh (25,20%) mang bài học kèm ở Đường Đời theo chuẩn Decoz cách A (13: 6,50% · 14: 6,44% · 16: 6,66% · 19: 5,60%) — không phải nhãn «hiếm».
         </p>
         <article v-for="kd in karmicDebts" :key="'kd'+kd.number" class="ts-karmic-card">
           <header class="ts-karmic-head">
@@ -516,6 +553,9 @@ const ARC = {
             </tbody>
           </table>
         </div>
+        <p class="ts-meta" data-test="challenge-base-rate">
+          Tỷ lệ nền Thử thách chính (1900–2050, 55.152 ngày): số 1 phổ biến nhất (25,95%), nhóm 0/1/2 chiếm tới 61,42% dân số; số 8 hiếm nhất (0,62%).
+        </p>
         <div v-if="result.deep_reading?.cycles?.pinnacles?.length" class="ts-pin-deep">
           <article v-for="(p, i) in result.deep_reading.cycles.pinnacles" :key="'pd'+i" class="ts-deep-card">
             <p>{{ p.read }}</p>
@@ -768,6 +808,9 @@ const ARC = {
           </p>
           <p v-if="result.method_audit.diverged || result.method_audit.karmic_hidden_by_shortcut" class="ts-audit-warn">
             Cách tính tắt bị lệch hoặc che bài học kèm — YI giữ cách A chuẩn Decoz.
+          </p>
+          <p class="ts-meta" data-test="method-audit-base-rate">
+            Đối chiếu 1900–2050 (55.152 ngày): 3 cách cộng lệch số đơn 0% (0/55.152); toàn bộ 20,90% ca khác biệt giữa chuẩn Decoz và cách tính tắt đều do số chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại, gấp 15,5 lần).
           </p>
           <template v-if="result.method_audit.expression">
             <p>{{ result.method_audit.expression.note }}</p>
@@ -1251,6 +1294,18 @@ const ARC = {
   color: var(--read-text-dim);
   text-align: right;
   max-width: 9rem;
+}
+.ts-master-hint {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg, var(--read-surface));
+  color: var(--ts-teal);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* ── Cards / grids ──────────────────────────────────────── */

@@ -37,8 +37,8 @@ _MENH_X_PHU_THE = {
     "Cự Môn": "Mệnh Cự Môn → 'một đời chuốc điều tiếng' (sách) — tiếng thị phi ảnh hưởng quan hệ vợ chồng",
     "Thiên Tướng": "Mệnh Thiên Tướng → công minh, trợ giúp tha nhân; Phu Thê cần cát tinh hỗ trợ vì Tướng kỵ cô độc",
     "Thiên Lương": "Mệnh Thiên Lương → trưởng thượng, cần vợ/chồng nhỏ hơn (5-10 tuổi) để cân bằng",
-    "Thất Sát": "Mệnh Thất Sát → bạo liệt; Phu Thê thường gặp sóng gió, kết hôn muộn tốt hơn",
-    "Phá Quân": "Mệnh Phá Quân → thay đổi nhiều; Phu Thê dễ tái hôn — cần Hóa Lộc/Quyền hỗ trợ",
+    "Thất Sát": "Mệnh Thất Sát → quyết liệt; Phu Thê thường gặp sóng gió, kết hôn muộn tốt hơn",
+    "Phá Quân": "Mệnh Phá Quân → thay đổi nhiều; Phu Thê dễ trải biến động — cần Hóa Lộc/Quyền hỗ trợ và kiên nhẫn vun đắp",
 }
 
 
@@ -48,21 +48,20 @@ _PHUC_X_PHU_THE = {
     # Liêm-Thất Phúc Đức + Tử-Tham Phu Thê — phân biệt nam/nữ theo Trung Châu Q2 §5.3.6 + V17
     ("Liêm Trinh", "Thất Sát"): {
         "nữ": (
-            "⚠ Phúc Đức = Liêm-Thất → sách Trung Châu Q2 §5.3.6 (NỮ MỆNH cổ): "
-            "'Liêm-Thất ở Phúc Đức + Tử-Tham ở Phu Thê → mệnh xướng kĩ'. "
-            "HIỆN ĐẠI cho nữ: tâm lý dễ thiên ham muốn vật chất + tình dục lẫn lộn, "
-            "cần kỷ luật bản thân + chọn chồng có nguyên tắc"
+            "⚠ Phúc Đức = Liêm-Thất → sách cổ *Trung Châu Q2 §5.3.6* có cách diễn đạt khắt khe về nữ mệnh thời xưa; "
+            "khi đọc trong bối cảnh hiện đại chỉ hiểu là lời nhắc về sức hút cảm xúc và vật chất đan xen — "
+            "cần giữ kỷ luật bản thân, ranh giới rõ ràng và chọn bạn đời có nguyên tắc"
         ),
         "nam": (
             "⚖ Phúc Đức = Liêm-Thất + Tử-Tham Phu Thê (NAM MỆNH, Trung Châu Q2 V17 p358): "
             "phân biệt 'PHẤN CHẤN' (Xương-Khúc + Lộc, không sát) vs 'CƯƠNG BẠO'. "
-            "Tinh thần đa chiều — lý tưởng tinh thần + thực tế kiếm tiền song song. "
-            "KHÔNG phải 'xướng kĩ' (cách luận đó chỉ ghi cho nữ mệnh cổ)"
+            "Tinh thần đa chiều — lý tưởng tinh thần + thực tế kiếm tiền song song "
+            "(lưu ý: cách luận đó chỉ ghi cho nữ mệnh cổ, không áp dụng cho hiện đại)"
         ),
     },
     ("Tử Vi", "Phá Quân"): "Phúc Đức Tử-Phá → tâm bất an, dễ thay đổi quyết định hôn nhân",
     ("Thiên Cơ", "Cự Môn"): "Phúc Đức Cơ-Cự → suy nghĩ nhiều + tiếng thị phi → ảnh hưởng hoà thuận vợ chồng",
-    ("Tham Lang",): "Phúc Đức có Tham Lang → đào hoa nội tâm → Phu Thê dễ có người thứ ba xen",
+    ("Tham Lang",): "Phúc Đức có Tham Lang → nội tâm giàu cảm xúc → Phu Thê cần giữ ranh giới quan hệ rõ ràng",
     ("Thái Âm",): "Phúc Đức có Thái Âm → tình cảm phong phú; Miếu = phúc đức tốt, Hãm = ẩn ức tâm lý",
     ("Vũ Khúc",): "Phúc Đức có Vũ Khúc → 'cô độc' (sách) → cần Phu Thê có sao đôi để bù",
 }
@@ -207,7 +206,7 @@ def build_cross_reference(
             if len(pair) == 2:
                 sao_doi_notes.append(f"✓ Có {pair_name} ĐÔI ở Phúc Đức → vợ chồng đoàn tụ")
             elif len(pair) == 1:
-                sao_doi_notes.append(f"⚠ Có {pair_name} LẺ ở Phúc Đức → tái hôn / người thứ ba xen")
+                sao_doi_notes.append(f"⚠ Có {pair_name} LẺ ở Phúc Đức → sách cổ nhắc đường duyên cần kiên nhẫn, minh bạch ranh giới")
 
         hoa_in_phuc = []
         tu_hoa = la_so.get("tu_hoa", {}) or {}

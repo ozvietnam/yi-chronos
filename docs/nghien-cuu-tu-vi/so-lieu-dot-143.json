@@ -1,0 +1,95 @@
+{
+  "batch": "dot_143",
+  "monograph": "62-KIEM-TOAN-HOP-NHAT-4-BO-LOC-AN-TOAN-VA-TOAN-THU-Q2-DONG.md",
+  "totals": {
+    "rows": 4029,
+    "union_of_3": 177,
+    "all_3_agree": 15,
+    "bn_only": 1,
+    "nang_only": 78,
+    "nang_loi_only": 0,
+    "tagged_benh_nang": 220,
+    "tagged_caught_by_union": 99,
+    "tagged_missed_by_union": 121
+  },
+  "toan_thu_q2_dynamic": {
+    "counts": {
+      "benh_nang": 36,
+      "loi_che": 17,
+      "none": 411
+    },
+    "nang_regex_missed_by_dynamic": 8
+  },
+  "per_book": [
+    {
+      "file": "tan_bien_cung.json",
+      "rows": 767,
+      "bn_hits": 40,
+      "nang_hits": 81,
+      "nang_loi_hits": 26,
+      "union_hits": 81,
+      "tagged_benh_nang": 103,
+      "tagged_caught_by_union": 66
+    },
+    {
+      "file": "toan_thu_q1.json",
+      "rows": 289,
+      "bn_hits": 10,
+      "nang_hits": 22,
+      "nang_loi_hits": 4,
+      "union_hits": 22,
+      "tagged_benh_nang": 5,
+      "tagged_caught_by_union": 4
+    },
+    {
+      "file": "toan_thu_q2.json",
+      "rows": 464,
+      "bn_hits": 13,
+      "nang_hits": 36,
+      "nang_loi_hits": 0,
+      "union_hits": 37,
+      "tagged_benh_nang": 0,
+      "tagged_caught_by_union": 0
+    },
+    {
+      "file": "toan_thu_q3.json",
+      "rows": 1054,
+      "bn_hits": 1,
+      "nang_hits": 5,
+      "nang_loi_hits": 0,
+      "union_hits": 5,
+      "tagged_benh_nang": 36,
+      "tagged_caught_by_union": 2
+    },
+    {
+      "file": "toan_thu_q3_sau.json",
+      "rows": 160,
+      "bn_hits": 0,
+      "nang_hits": 1,
+      "nang_loi_hits": 0,
+      "union_hits": 1,
+      "tagged_benh_nang": 9,
+      "tagged_caught_by_union": 0
+    },
+    {
+      "file": "trung_chau_q1.json",
+      "rows": 1173,
+      "bn_hits": 1,
+      "nang_hits": 14,
+      "nang_loi_hits": 6,
+      "union_hits": 15,
+      "tagged_benh_nang": 23,
+      "tagged_caught_by_union": 11
+    },
+    {
+      "file": "ham_so_han.json",
+      "rows": 122,
+      "bn_hits": 6,
+      "nang_hits": 16,
+      "nang_loi_hits": 8,
+      "union_hits": 16,
+      "tagged_benh_nang": 44,
+      "tagged_caught_by_union": 16
+    }
+  ]
+}

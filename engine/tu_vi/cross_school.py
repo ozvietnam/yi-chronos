@@ -333,7 +333,8 @@ def luan_sao_cung(star: str, palace: str, limit_per_school: int = 5,
 
 
 _BENH_NANG_RE = re.compile(r"(?<!\w)(?:liệt|bất toại|tai biến|trúng phong|đau thắt|xơ vữa|ung thư|ung bướu|sẩy thai|mù|điếc"
-                           r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|yểu|đoản thọ|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc)(?!\w)", re.IGNORECASE)
+                           r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|chết yểu|yểu|yểu tử|đoản thọ|đoản mệnh|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc"
+                           r"|tự sát|tự tử|tự hại|tự vẫn|tự ải|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
 
 
 def co_benh_nang(chu: str) -> bool:
