@@ -157,7 +157,7 @@ def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[s
     return payload_json, files
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=4)
 def _load_pack_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
