@@ -44,6 +44,23 @@ def test_dot33_luc_thu_2773_and_ttv_99_75() -> None:
     tt_cov = 100.0 * sum(n for ch, n in tt_counts.items() if ch in known) / sum(tt_counts.values())
     assert tt_cov >= 99.74, f"Expected >= 99.74% on Toan Thu Viet, got {tt_cov:.4f}%"
 
+    dt_txt = (ROOT / "data/restored_books/dao-tang-tu-vi-dau-so/content.md").read_text(encoding="utf-8")
+    dt_counts = Counter(_HAN_RE.findall(dt_txt))
+    dt_cov = 100.0 * sum(n for ch, n in dt_counts.items() if ch in known) / sum(dt_counts.values())
+    assert dt_cov >= 99.95, f"Expected >= 99.95% on Dao Tang, got {dt_cov:.4f}%"
+
+    # Audit fixes locked
+    assert "tên riêng" in lookup_character_etymology("勃")["ancientCoreSenseVi"]
+    assert "oán hận" in lookup_character_etymology("恨")["eraOrSchoolShifts"][0]
+    assert "phủng trất" in lookup_character_etymology("櫛")["eraOrSchoolShifts"][0]
+    assert "phủng trất" in lookup_character_etymology("輦")["eraOrSchoolShifts"][0]
+    assert "Q2" in lookup_character_etymology("蜚")["eraOrSchoolShifts"][0]
+    assert "Q2" in lookup_character_etymology("赴")["eraOrSchoolShifts"][0]
+    assert "Q2" in lookup_character_etymology("茫")["eraOrSchoolShifts"][0]
+    assert "Q2–Q3" in lookup_character_etymology("戎")["eraOrSchoolShifts"][0]
+    assert "Q3" in lookup_character_etymology("嫉")["eraOrSchoolShifts"][0]
+    assert "mục lục" in lookup_character_etymology("轂")["eraOrSchoolShifts"][0]
+
     # Verified Khang Hi radicals & readings
     assert lookup_character_etymology("旨")["radical"] == "日"
     assert lookup_character_etymology("厭")["radical"] == "厂"
