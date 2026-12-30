@@ -139,8 +139,8 @@ def compatibility_to_html(report: dict) -> str:
             f"<td>{_e(asp.get('read'))}</td></tr>"
         )
         aspects_rows.append(
-            f"<tr><td colspan='4'><strong>GAP:</strong> {_e(asp.get('gap'))} · "
-            f"<strong>IMPROVE:</strong> {_e(asp.get('improve'))}</td></tr>"
+            f"<tr><td colspan='4'><strong>Chỗ lệch:</strong> {_e(asp.get('gap'))} · "
+            f"<strong>Việc nhỏ:</strong> {_e(asp.get('improve'))}</td></tr>"
         )
 
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{_css()}</style></head><body>
@@ -153,8 +153,9 @@ def compatibility_to_html(report: dict) -> str:
     <div class="score">{_e(overall.get('percent'))}/100</div>
     <div class="band">{_e(overall.get('label_vi'))}</div>
     <p>{_e(overall.get('read'))}</p>
-    <p><strong>GAP:</strong> {_e(overall.get('gap'))}</p>
-    <p><strong>IMPROVE:</strong> {_e(overall.get('improve'))}</p>
+    {f"<p class='disc'>{_e(overall.get('base_rate_note'))}</p>" if overall.get('base_rate_note') else ""}
+    <p><strong>Chỗ lệch:</strong> {_e(overall.get('gap'))}</p>
+    <p><strong>Việc nhỏ:</strong> {_e(overall.get('improve'))}</p>
     <h2>Bốn lớp số</h2>
     <table><thead><tr><th>Lớp</th><th>A × B</th><th>Khí</th><th>Đọc</th></tr></thead>
     <tbody>{''.join(aspects_rows)}</tbody></table>
@@ -162,7 +163,7 @@ def compatibility_to_html(report: dict) -> str:
     <p>{_e((report.get('composite_life_path') or {}).get('read'))}</p>
     <h2>Năm cá nhân</h2>
     <p>{_e((report.get('personal_year') or {}).get('read'))}</p>
-    <p><strong>IMPROVE:</strong> {_e((report.get('personal_year') or {}).get('improve'))}</p>
+    <p><strong>Việc nhỏ:</strong> {_e((report.get('personal_year') or {}).get('improve'))}</p>
     <p class="footer">YI-CHRONOS · tương hợp Pythagoras ·
     {_e(datetime.now().strftime('%Y-%m-%d %H:%M'))}</p>
     </body></html>"""

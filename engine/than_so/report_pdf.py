@@ -97,6 +97,8 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
     _p(pdf, report.get("paradigm_note", ""), size=9)
     _p(pdf, f"Tổng hợp: {overall.get('percent')}/100 — {overall.get('label_vi')}", size=12, bold=True)
     _p(pdf, overall.get("read", ""), size=9)
+    if overall.get("base_rate_note"):
+        _p(pdf, overall.get("base_rate_note", ""), size=8)
     for asp in report.get("aspects") or []:
         pdf.ln(1)
         _p(
@@ -105,9 +107,9 @@ def _generate_compatibility_pdf_fpdf(report: dict) -> bytes:
             size=10,
             bold=True,
         )
-        _p(pdf, f"READ: {asp.get('read')}", size=8)
-        _p(pdf, f"GAP: {asp.get('gap')}", size=8)
-        _p(pdf, f"IMPROVE: {asp.get('improve')}", size=8)
+        _p(pdf, f"Đọc: {asp.get('read')}", size=8)
+        _p(pdf, f"Chỗ lệch: {asp.get('gap')}", size=8)
+        _p(pdf, f"Việc nhỏ: {asp.get('improve')}", size=8)
     buf = BytesIO()
     pdf.output(buf)
     return buf.getvalue()
