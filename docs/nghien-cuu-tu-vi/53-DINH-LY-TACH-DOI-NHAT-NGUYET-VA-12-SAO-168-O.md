@@ -8,13 +8,13 @@
 
 ## 1. Bảng chứng minh tách đôi `12` sao phi Nhật–Nguyệt vs `2` sao Nhật–Nguyệt
 
-| Bảng độ sáng | **`12` sao phi Nhật–Nguyệt** (cùng cực `bi == bi+6`) | Sao hoàn hảo (`0` lệch) | `p` (`within-star`) | Vượt `Bonferroni` `α = 0,008333`? | **`Thái Dương + Thái Âm`** (phản đối xứng `bi ≠ bi+6`) | Tỷ trọng trong mọi cặp lệch của `14` sao | `Dương(i) ≠ Âm(i)` cùng chi | `p` (`within-star`) |
+| Bảng độ sáng | **`12` sao phi Nhật–Nguyệt** (cùng cực `bi == bi+6`) | Sao hoàn hảo (`0` lệch) | `p` (`within-star`) | Vượt `Bonferroni` `α = 0,008333`? | **`Thái Dương + Thái Âm`** (phản đối xứng `bi ≠ bi+6`) | Tỷ trọng trong mọi cặp lệch của `14` sao | `Dương(i) ≠ Âm(i)` cùng chi | `p` (`bi ≠ bi+6`, `within-star`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | ***Toàn Thư*** | **`48 / 50` (`96,0%`)** | **`10 / 12`** | **`0,0001`** | **VƯỢT (`83×` nhỏ hơn `α`)** | `8 / 10` (`80,0%`) | **`80,0%`** (`8/10`) | **`9 / 10` (`90,0%`)** | `0,073996` (mẫu nhỏ) |
 | ***Trung Châu*** | **`42 / 46` (`91,3%`)** | **`8 / 12`** | **`0,00015`** | **VƯỢT (`55×` nhỏ hơn `α`)** | **`6 / 6` (`100,0%`)** | **`60,0%`** (`6/10`) | **`7 / 7` (`100,0%`)** | `0,034898` (mẫu nhỏ) |
 | ***Tân Biên*** | **`61 / 67` (`91,04%`)** | **`8 / 12`** | **`0,00005`** | **VƯỢT (chạm sàn `1/20.001`)** | `10 / 12` (`83,33%`) | **`62,5%`** (`10/16`) | **`10 / 12` (`83,33%`)** | `0,061447` (mẫu nhỏ) |
 
-- **Trong *Toàn Thư* (nhà Minh):** trên cả `12` chính tinh ngoài Mặt Trời/Mặt Trăng, **chỉ duy nhất `2` cặp lệch cực** (`Thiên Lương` `Dần–Thân` và `Thiên Đồng` `Tý–Ngọ`); **`10 / 12` sao còn lại đối xứng chẵn `100,0%`**!
+- **Trong *Toàn Thư* (nhà Minh):** trên cả `12` chính tinh ngoài Mặt Trời/Mặt Trăng, **chỉ duy nhất `2` cặp lệch cực** (`Thiên Lương` `Dần–Thân` và `Thiên Đồng` `Tý–Ngọ`); **`10 / 12` sao còn lại đối xứng chẵn `100,0%`**! *(Kiểm độ bền khi loại các sao toàn sáng `T=0` — `4` sao ở *Toàn Thư*, `2` sao ở *Trung Châu*/*Tân Biên*: tỷ lệ cùng cực vẫn đạt `90,00%–93,33%`, đều `p = 0,0001`.)*
 - **Ở `Thái Dương` & `Thái Âm`:** chúng tạo thành **`60,0%–80,0%` tổng số cặp bất đối xứng của cả bảng `14` sao**, và **nghịch cực nhau trực tiếp** (`9/10` ở *Toàn Thư*, **`7/7 = 100,0%`** ở *Trung Châu*, `10/12` ở *Tân Biên*) — khớp hoàn hảo nhịp ngày/đêm thiên văn. *(Trung thực thống kê: vì chỉ có `2` sao × `6` trục = `6–12` cặp cực hóa, kiểm định hoán vị riêng `2` sao có `p = 0,0349–0,0740`, mang tính **bằng chứng cấu trúc gợi ý mạnh**, chưa đủ công suất vượt `Bonferroni` `α = 0,008333`.)*
 
 ---
