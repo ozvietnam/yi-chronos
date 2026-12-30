@@ -140,7 +140,7 @@ def _check_anchor_15(start_year: int = 1950, end_year: int = 2049) -> dict:
 def main() -> None:
     t0 = time.perf_counter()
 
-    # 1. Đại Vận (2 tầng): 60 Hoa Giáp × 4 tháng × 4 giờ × 6 đại vận (0..5) = 5.760 điểm
+    # 1. Đại Vận (2 tầng): 60 Hoa Giáp × 4 tháng × 4 giờ × 5 đại vận hợp lệ (1..5; ci=0 trả available=False) = 4.800 điểm
     dv_pts: list[dict] = []
     dv_blks: list[dict] = []
     # 2. Lưu Niên (3 tầng): 60 Hoa Giáp × 4 tháng × 4 giờ × 10 năm (2020..2029) = 9.600 điểm
@@ -153,7 +153,7 @@ def main() -> None:
     for hg in range(60):
         st = STEMS[hg % 10]
         yb = BRANCHES[hg % 12]
-        byear = 1950 + hg
+        byear = 1950 + hg  # năm sinh giả lập đều để rải tuổi (can-chi năm truyền tường minh vào cast_la_so)
         birth = f"{byear}-06-15"
         for m in (1, 4, 7, 10):
             for h in ("Tý", "Mão", "Ngọ", "Dậu"):

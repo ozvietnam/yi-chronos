@@ -1,6 +1,6 @@
 # 56. Giải Phẫu Đường Cong Vận Hạn (`life_arc` / `_arc_point`): Bão `điểm quay` `100%` & Nhảy Cóc Tháng Âm `anchor_day = 15`
 
-Kiểm toán trực tiếp động cơ vận hạn sống **`engine/tu_vi/van_han.py`** (`_arc_point()` dòng `898`, `_solar_month_to_lunar()` dòng `488`) trên đoàn hệ **`60` Hoa Giáp** (`birth_year` `1950–2009`) × `4` tháng âm (`1, 4, 7, 10`) × `4` giờ (`Tý, Mão, Ngọ, Dậu`), giới tính `nam`: tổng cộng **`17.280` điểm thời gian** (`4.800` *Đại Vận* `2` tầng + `9.600` *Lưu Niên* `3` tầng giai đoạn `2020–2029` + `2.880` *Lưu Nguyệt* `4` tầng năm `2026`, lọc giờ `Ngọ`), kèm quét lịch **`100` năm (`1950–2049`)**.
+Kiểm toán trực tiếp động cơ vận hạn sống **`engine/tu_vi/van_han.py`** (`_arc_point()` dòng `898`, `_solar_month_to_lunar()` dòng `488`) trên đoàn hệ giả lập **`60` Hoa Giáp** (`birth_year` gán đều `1950–2009` để phủ đủ tuổi `dai_van`; can–chi truyền tường minh nên không phụ thuộc năm dương) × `4` tháng âm (`1, 4, 7, 10`) × `4` giờ (`Tý, Mão, Ngọ, Dậu`), giới tính `nam`: tổng cộng **`17.280` điểm thời gian** (`4.800` *Đại Vận* `2` tầng với `cycle_index 1..5` + `9.600` *Lưu Niên* `3` tầng giai đoạn `2020–2029` + `2.880` *Lưu Nguyệt* `4` tầng năm `2026`, lọc giờ `Ngọ`), kèm quét lịch **`100` năm (`1950–2049`)**.
 
 - **Tệp tái lập:** `scripts/tu_vi_lab/kiem_chung_dot_120.py` (chạy hết `5,9 s`).
 - **Số liệu gốc:** `docs/nghien-cuu-tu-vi/so-lieu-dot-120.json`.
@@ -11,7 +11,7 @@ Kiểm toán trực tiếp động cơ vận hạn sống **`engine/tu_vi/van_ha
 
 ## 1. Bão `điểm quay` theo số tầng Tứ Hóa — **`TĨNH` bị xóa sổ (`0,00%`) ở `Lưu Nguyệt`**
 
-Tại `van_han.py:919`, `diem_quay` bật bất cứ khi nào **có ít nhất `1` trùng phùng chứa `Kỵ`** (`any("Kỵ" in ... for t in tp)`), và `van_han.py:944–952` ép nhãn **`CẨN`** (*"chớ khởi sự lớn"*) nếu `diem_quay == True` và `khi ≤ 0,15`:
+Tại `van_han.py:918`, `diem_quay` bật bất cứ khi nào **có ít nhất `1` trùng phùng chứa `Kỵ`** (`any("Kỵ" in ... for t in tp)`), và `van_han.py:943–952` ép nhãn **`CẨN`** (*"chớ khởi sự lớn"*) nếu `diem_quay == True` và `khi ≤ 0,15`:
 
 | Tầng | `n` | Trùng phùng `≥ 1` | **`diem_quay`** | `Song Kỵ` | `Lộc–Kỵ` | Chỉ `Quyền/Khoa–Kỵ` | **`DÙNG / CẨN / TĨNH` (hiện tại)** | **`mean khi` `[min, max]`** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -40,7 +40,7 @@ Tại `van_han.py:919`, `diem_quay` bật bất cứ khi nào **có ít nhất `
 
 Vì một tháng âm trung bình dài `29,53` ngày còn tháng dương dài `30–31` ngày, hàm `_solar_month_to_lunar(year, month, anchor_day=15)` (`van_han.py:488`) tạo ra `3` lỗi hệ thống trên **`100` năm (`1950–2049`)**:
 
-- **`4 / 100` năm dương lặp trùng tháng `1` âm hai lần** (và mất tháng `2` âm ngay kế tiếp): **`1961, 1991, 2010, 2037`** (ví dụ năm `2010`: `2010-02-15` và `2010-03-15` đều ánh xạ thành `(2010, 1, False)`, nhảy thẳng sang `2010-04-15 → (2010, 3, False)`).
+- **`4 / 100` năm dương lặp trùng tháng `1` âm hai lần:** **`1961, 1991, 2010, 2037`** — trong đó `1961, 1991, 2010` mất tháng **`2`** âm ngay kế tiếp (ví dụ năm `2010`: `2010-02-15` và `2010-03-15` đều là `(2010, 1, False)`, nhảy sang `2010-04-15 → (2010, 3, False)`), còn riêng **`2037` giữ tháng `2` (`2037-04-15`) và mất tháng `3`** (`2037-05-15 → (2037, 4, False)`).
 - **`41 / 100` năm âm bị nhảy cóc mất hẳn `1` tháng âm thường** khỏi toàn bộ chuỗi mốc ngày `15` dương (ngay cả khi quét dải mở rộng `±2` tháng để tránh tính nhầm tháng `11/12` vắt sang năm mới) — **ví dụ ngay trong năm `2026`:** `2026-05-15 → (2026, 3, False)` và `2026-06-15 → (2026, 5, False)` → **mất trọn tháng `4` âm năm `2026`!**
 - **`36 / 100` năm dương** có mốc ngày `15` rơi vào **tháng nhuận**.
 
