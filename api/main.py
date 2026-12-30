@@ -5182,10 +5182,9 @@ def yi_wiki_stats() -> dict:
 # ─── Tử Vi glossary (tooltip) ───────────────
 @app.get("/api/yi-wiki/glossary/tu-vi-full")
 def yi_wiki_glossary_tuvi_full() -> dict:
-    """Glossary Tử Vi FULL từ concept_index wiki (787+ concepts school=tu_vi).
+    """Bảng chú giải thuật ngữ Tử Vi đầy đủ phục vụ tra cứu nhanh trên giao diện.
 
-    Wiki hạ cấp làm glossary layer phục vụ atom store (Anh chốt 2026-06-10).
-    Format: {"terms": {"<canonical_vi>": {"note": ..., "zh": ..., "aliases": [...]}}}
+    Định dạng: {"terms": {"<canonical_vi>": {"note": ..., "zh": ..., "aliases": [...]}}}
     """
     import sqlite3 as _sq
     from pathlib import Path as _P
