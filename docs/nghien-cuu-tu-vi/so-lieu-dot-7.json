@@ -1,0 +1,208 @@
+{
+  "wave": "dot-7",
+  "experiments": [
+    "TN23",
+    "TN24",
+    "TN25"
+  ],
+  "seed": 20261230,
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn23_song_la_da_ty": {
+    "year_scanned": 2023,
+    "total_cases": 730,
+    "khong_can_phan_biet_count": 128,
+    "khong_can_phan_biet_pct": 17.53,
+    "cuc_khac_count": 12,
+    "cuc_khac_pct": 1.64,
+    "menh_khac_count": 22,
+    "than_khac_count": 22,
+    "doi_nam_giao_thua_count": 2,
+    "chinh_tinh_lech_hist": {
+      "0": 130,
+      "14": 600
+    },
+    "distinguishable_questions_hist": {
+      "0": 128,
+      "2": 2,
+      "3": 600
+    },
+    "special_cases_breakdown": {
+      "doi_nam_giao_thua": [
+        "2023-01-21:nam",
+        "2023-01-21:nữ"
+      ],
+      "lech_0_sao_nhung_lech_menh_than": [
+        "2023-05-18:nam",
+        "2023-05-18:nữ"
+      ],
+      "chi_2_cau_phan_biet": [
+        "2023-08-15:nam",
+        "2023-08-15:nữ"
+      ]
+    },
+    "mc_assumption_vi": "Áp dụng cho nhóm ca đủ 3 câu phân biệt (600/730 ca).",
+    "monte_carlo_cham_diem": [
+      {
+        "p_err": 0.05,
+        "p_unknown": 0.2,
+        "n_trials": 6000,
+        "correct_pct": 94.68,
+        "wrong_pct": 0.67,
+        "tie_insufficient_pct": 4.65
+      },
+      {
+        "p_err": 0.15,
+        "p_unknown": 0.2,
+        "n_trials": 6000,
+        "correct_pct": 84.05,
+        "wrong_pct": 5.22,
+        "tie_insufficient_pct": 10.73
+      },
+      {
+        "p_err": 0.25,
+        "p_unknown": 0.2,
+        "n_trials": 6000,
+        "correct_pct": 71.52,
+        "wrong_pct": 13.12,
+        "tie_insufficient_pct": 15.37
+      },
+      {
+        "p_err": 0.35,
+        "p_unknown": 0.2,
+        "n_trials": 6000,
+        "correct_pct": 58.92,
+        "wrong_pct": 22.83,
+        "tie_insufficient_pct": 18.25
+      }
+    ]
+  },
+  "tn24_tim_gio_blind_eval": {
+    "n_configs_requested": 120,
+    "modes": {
+      "oracle_clean": {
+        "evaluated": 120,
+        "top1_recall_pct": 100.0,
+        "top2_recall_pct": 100.0,
+        "top3_recall_pct": 100.0,
+        "ece": 0.1697,
+        "brier_score": 0.0709,
+        "mean_entropy_bits": 0.8291,
+        "muc_distribution": {
+          "nghieng_ro": 94,
+          "nghieng": 14,
+          "chua_tach": 12
+        }
+      },
+      "noisy_20pct": {
+        "evaluated": 120,
+        "top1_recall_pct": 71.67,
+        "top2_recall_pct": 89.17,
+        "top3_recall_pct": 93.33,
+        "ece": 0.1879,
+        "brier_score": 0.4339,
+        "mean_entropy_bits": 1.9818,
+        "muc_distribution": {
+          "nghieng_ro": 21,
+          "nghieng": 21,
+          "chua_tach": 78
+        }
+      },
+      "abstaining_40pct": {
+        "evaluated": 120,
+        "top1_recall_pct": 88.33,
+        "top2_recall_pct": 99.17,
+        "top3_recall_pct": 100.0,
+        "ece": 0.38,
+        "brier_score": 0.368,
+        "mean_entropy_bits": 2.1092,
+        "muc_distribution": {
+          "nghieng_ro": 15,
+          "chua_tach": 82,
+          "nghieng": 23
+        }
+      },
+      "adjacent_boundary": {
+        "evaluated": 120,
+        "top1_recall_pct": 99.17,
+        "top2_recall_pct": 100.0,
+        "top3_recall_pct": 100.0,
+        "ece": 0.1904,
+        "brier_score": 0.0809,
+        "mean_entropy_bits": 0.8089,
+        "muc_distribution": {
+          "chua_tach": 15,
+          "nghieng_ro": 86,
+          "nghieng": 19
+        }
+      }
+    },
+    "convergence_journal_audit": {
+      "db_present": false,
+      "table_present": false,
+      "scope_note_vi": "Kiểm toán SQLite cục bộ; bảng sản xuất thực tế chạy trên Postgres RLS (db/postgres/schema.sql).",
+      "total_rows": 0,
+      "resolved_total": 0,
+      "pending_dang_theo_doi": 0,
+      "wilson_95": {
+        "ok": false,
+        "error": "SAMPLE_SIZE_TOO_SMALL",
+        "hits": 0,
+        "n": 0,
+        "min_n": 30
+      }
+    }
+  },
+  "tn25_power_and_sprt": {
+    "n_domains": 6,
+    "alpha_raw": 0.05,
+    "alpha_bonferroni": 0.008333,
+    "baseline_p0": 0.5,
+    "n_min_table": [
+      {
+        "delta_above_chance": 0.1,
+        "p1_target": 0.6,
+        "n_min_power_80": 300,
+        "n_min_power_90": 380
+      },
+      {
+        "delta_above_chance": 0.15,
+        "p1_target": 0.65,
+        "n_min_power_80": 132,
+        "n_min_power_90": 166
+      },
+      {
+        "delta_above_chance": 0.2,
+        "p1_target": 0.7,
+        "n_min_power_80": 73,
+        "n_min_power_90": 91
+      },
+      {
+        "delta_above_chance": 0.25,
+        "p1_target": 0.75,
+        "n_min_power_80": 46,
+        "n_min_power_90": 57
+      }
+    ],
+    "sprt_wald": {
+      "h0_p": 0.5,
+      "h1_p": 0.65,
+      "alpha": 0.008333,
+      "beta": 0.1,
+      "upper_reject_h0_llr": 4.6821,
+      "lower_accept_h0_llr": -2.2942,
+      "llr_per_dung": 0.2624,
+      "llr_per_chua_khop": -0.3567,
+      "sprt_llr_at_k26_n35": 3.6114
+    },
+    "fixed_sample_check": {
+      "method": "exact_two_sided_binomial_vs_0.5",
+      "k": 26,
+      "n": 35,
+      "p_value": 0.005988,
+      "note_vi": "Mẫu cố định k=26/n=35 vượt ngưỡng Bonferroni 0,008333 (p=0,005988), trong khi LLR tuần tự SPRT mới đạt +3,6114 < +4,6821."
+    },
+    "n_min_method_vi": "Xấp xỉ chuẩn hai phía (không hiệu chỉnh liên tục); thấp hơn nhị thức chính xác khoảng 1–5 mẫu.",
+    "ui_publish_rule_vi": "Chỉ công bố tỷ lệ thực nghiệm trên giao diện khi N >= 30 cho từng nhóm (chốt Wilson 95%), và chỉ gắn nhãn 'vượt nền ngẫu nhiên có ý nghĩa' khi vượt biên Bonferroni 6 miền (alpha = 0,008333) hoặc biên dừng sớm SPRT."
+  }
+}
