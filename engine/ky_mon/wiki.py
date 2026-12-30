@@ -130,7 +130,7 @@ WIKI = {
             "zh": "傷門", "ngu_hanh": "Mộc", "than": "Mộc thần",
             "cat_hung": "đại hung",
             "tinh_chat": "HUNG MÔN XẤU NHẤT (trong 5 hung môn)",
-            "viec_thuan": "PARADOX — Đòi nợ, bắt tội phạm trốn thoát (đạt kết quả CAO)",
+            "viec_thuan": "Ngoại lệ cổ điển — Đòi nợ, bắt tội phạm trốn thoát (đạt kết quả cao)",
             "viec_tranh": "Đi ra ngoài: mắc bệnh, tai nạn thương vong, thị phi",
             "ngoai_le": "Cung Khôn 2 / Cấn 8 (Thổ) → Mộc khắc Thổ → CÀNG XẤU",
             "desc": "Đàm Liên: 'Thương môn chính là hung môn XẤU NHẤT. Khi đi ra ngoài dễ gặp xấu như mắc bệnh, tai nạn thương vong, thị phi. NHƯNG nếu đòi nợ thì lại đạt được kết quả cao, dễ dàng bắt được tội phạm đã trốn thoát.'",
@@ -166,7 +166,7 @@ WIKI = {
             "zh": "驚門", "ngu_hanh": "Kim", "than": "Kim thần",
             "cat_hung": "hung",
             "tinh_chat": "Hung môn — KINH HOÀNG KINH KHỦNG",
-            "viec_thuan": "PARADOX — Dễ TÌM ĐỒ ĐÃ MẤT, TRUY ĐUỔI TỘI PHẠM",
+            "viec_thuan": "Ngoại lệ cổ điển — Dễ tìm đồ đã mất, truy đuổi tội phạm",
             "viec_tranh": "Xuất hành / đi xa: khó khăn nguy hiểm trên đường, đến đích nhưng mục đích KHÔNG thực hiện được",
             "ngoai_le": "Cung Tốn 4 / Chấn 3 → mức độ hung hiểm RẤT CAO",
             "desc": "Đàm Liên: 'Kinh môn không nên xuất hành. Tuy nhiên dễ dàng tìm được đồ đã mất, truy đuổi tội phạm. Chữ kinh = kinh hoàng, kinh khủng — mọi việc đều xảy ra KÌ LẠ BẤT NGỜ.'",
@@ -204,7 +204,7 @@ WIKI = {
         "Thiên Bồng": {
             "zh": "天蓬", "ngu_hanh": "Thủy", "cat_hung": "đại hung",
             "tinh_chat": "Thủy tặc — đầu hung tinh",
-            "viec_thuan": "PARADOX — nếu gặp Sinh môn + Bính Kỳ/Đinh Kỳ → có thể làm việc lớn (chỉ MÙA XUÂN/HÈ áp dụng)",
+            "viec_thuan": "Ngoại lệ cổ điển — nếu gặp Sinh môn + Bính Kỳ/Đinh Kỳ → có thể làm việc lớn (chỉ mùa Xuân/Hè áp dụng)",
             "viec_tranh": "KẾT HÔN, XÂY DỰNG, DI DỜI — không nên",
             "mua_hop": "Xuân/Hạ may; Thu/Đông xấu",
             "desc": "Đàm Liên: 'Thiên Bồng là thủy tặc. Nếu vào mùa xuân hay mùa hạ thì may mắn nhưng nếu vào mùa thu hay mùa đông thì xấu. Là thời gian để TU TẠO LẠI MỒ MẢ. Nếu gặp Sinh môn + Bính/Đinh Kỳ thì có thể làm việc lớn, mùa xuân hè áp dụng được, không thể mùa thu đông.'",
@@ -261,7 +261,7 @@ WIKI = {
         "Thiên Nhuế": {
             "zh": "天芮", "ngu_hanh": "Thổ", "cat_hung": "đại hung",
             "tinh_chat": "Sao Thổ — bệnh tinh đầu",
-            "viec_thuan": "Dễ KẾT GIAO BẠN BÈ, THẦY CÔ (paradox)",
+            "viec_thuan": "Dễ kết giao bạn bè, thầy cô (ngoại lệ cổ điển)",
             "viec_tranh": "Xuất hành (mọi việc thất bại), xây dựng (tai họa), KẾT HÔN, di dời, tố tụng — DÙ ĐẮC KÌ ĐẮC MÔN cũng khó may",
             "mua_hop": "Đông/Thu may; Hạ/Xuân xấu",
             "desc": "Đàm Liên: 'Thiên Nhuế — không nên xuất hành, nếu xuất hành thì mọi việc thất bại. Vào thời gian này dễ dàng kết giao bạn bè, thầy cô NHƯNG không nên kết hôn, di dời, tố tụng xây dựng, MẶC DÙ ĐẮC KÌ ĐẮC MÔN nhưng cùng khó mà gặp may mắn.'",
@@ -271,7 +271,7 @@ WIKI = {
     # Note Đàm Liên về Cửu tinh
     "cuu_tinh_note_dam_lien": {
         "warning": "Đàm Liên thẳng thắn: 'Các sách bói toán có những cách nói KHÔNG ĐỒNG NHẤT với nhau về ý nghĩa lành dữ của 9 sao, cũng như xuất hiện nhiều mâu thuẫn.' (page 42)",
-        "stance": "Engine YI-Chronos TRUNG THÀNH với Đàm Liên (source canonical đã chọn). Tradition khác có thể có version khác cho Thiên Anh / Thiên Trụ.",
+        "stance": "Bản đọc giữ trung thành theo sách Đàm Liên đã chọn làm nguồn gốc. Các trường phái khác có thể ghi khác cho Thiên Anh / Thiên Trụ.",
     },
 
     # ─── 8 thần (verbatim Đàm Liên Chương I phần IV pages 43-44) ───
@@ -371,8 +371,8 @@ WIKI = {
         "title": "Tư Mã Hư Tịnh — Cố vấn Minh Thái Tổ Chu Nguyên Chương",
         "work": "Bá Ôn Bí Truyền Kỳ Môn Độn Giáp (truyền thuyết)",
         "lineage": "Cửu Thiên Huyền Nữ → Hoàng Đế → Phong Hậu → Khương Tử Nha → Trương Lương → Gia Cát Lượng → Lưu Bá Ôn",
-        "lineage_note": "Lineage này là TRUYỀN THUYẾT cổ. Theo Đàm Liên (sách reference), Sử ký Tư Mã Thiên + Khổng Tử + tác phẩm trước Tần KHÔNG nhắc KMDG. Hậu Hán Thư của Phạm Hoa mới nhắc người am thông KMDG (Đông Hán, TK 2-3 SCN). Thực tế lịch sử: KMDG xuất hiện Đông Hán, không cổ hơn.",
-        "paradigm": "Hệ thống KMDG cận đại stable + procedural. Phù hợp Author-Worldview-First.",
+        "lineage_note": "Truyền thừa này là truyền thuyết cổ. Theo Đàm Liên (sách tham chiếu), Sử ký Tư Mã Thiên, Khổng Tử và tác phẩm trước Tần không nhắc Kỳ Môn Độn Giáp. Hậu Hán Thư của Phạm Hoa mới nhắc người am thông môn này (Đông Hán, thế kỷ 2–3 SCN).",
+        "paradigm": "Hệ thống Kỳ Môn Độn Giáp cận đại ổn định, trình bày theo quy trình rõ ràng và bám sát quan điểm tác giả gốc.",
     },
 
     # ─── 5 Cổ thư KMDG canon (theo Đàm Liên Chương I) ───
