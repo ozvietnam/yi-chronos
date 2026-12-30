@@ -169,6 +169,7 @@ def interpret_palace(
     chinh_at_palace: list[str],
     tu_hoa: dict[str, str],
     reminder_seed: int = 0,
+    phu_at_palace: list[str] | None = None,
 ) -> PalaceReading:
     """Build reading for one palace.
 
@@ -177,14 +178,16 @@ def interpret_palace(
         branch: Vietnamese branch name (e.g. 'Tý').
         chinh_at_palace: list of chính tinh names present in this palace.
         tu_hoa: {Lộc/Quyền/Khoa/Kỵ → star_name} for the year.
-        reminder_seed: xoay vòng lời nhắc paradigm (thường = index cung).
+        reminder_seed: xoay vòng lời nhắc (thường = index cung).
+        phu_at_palace: optional list of phụ tinh names present in this palace
+            (để không đánh rơi Tứ Hóa rơi vào Văn Xương, Văn Khúc, Tả Phù, Hữu Bật).
     """
     domain = PALACE_DOMAIN.get(palace_name, {"question": "", "frame": palace_name})
 
-    # Hóa attachments where the hóa'd star sits in THIS palace.
+    # Hóa attachments where the hóa'd star (chính tinh hoặc phụ tinh) sits in THIS palace.
     star_to_hoa = {star: hoa for hoa, star in tu_hoa.items()}
     hoa_attachments = []
-    for s in chinh_at_palace:
+    for s in dict.fromkeys((*chinh_at_palace, *(phu_at_palace or ()))):
         if s in star_to_hoa:
             hoa_attachments.append({
                 "star": s,
@@ -192,9 +195,9 @@ def interpret_palace(
                 "label": HOA_TAG_LABEL[star_to_hoa[s]],
             })
 
-    # Độ-khó-bài-học score: miếu/vượng/đắc/bình/lạc/hãm của sao TẠI CHI này
-    # (paradigm: không có sao tốt/sao xấu — chỉ có độ khó của bài học;
-    #  bảng Q2 "Thập nhị cung Miếu Vượng Lạc Hãm đồ").
+    # Độ-khó-bài-học score: miếu/vượng/đắc/bình/hãm của sao TẠI CHI này
+    # (không có sao tốt/sao xấu — chỉ có độ khó của bài học;
+    #  bảng mặc định theo sách Tử Vi Đẩu Số Tân Biên, trang 3–8).
     score = 0
     mieu_ham: dict[str, str] = {}
     for s in chinh_at_palace:
@@ -272,12 +275,16 @@ def interpret_la_so(la_so: dict) -> dict:
     """
     palaces = la_so["palaces"]
     chinh_tinh = la_so["chinh_tinh"]   # name → branch_index
+    phu_tinh = la_so.get("phu_tinh") or {}
     tu_hoa = la_so["tu_hoa"]
 
     # Group stars by branch_index for fast lookup.
     stars_by_branch: dict[int, list[str]] = {i: [] for i in range(12)}
     for name, idx in chinh_tinh.items():
         stars_by_branch[idx].append(name)
+    phu_by_branch: dict[int, list[str]] = {i: [] for i in range(12)}
+    for name, idx in phu_tinh.items():
+        phu_by_branch[idx].append(name)
 
     readings = []
     for i, p in enumerate(palaces):
@@ -287,6 +294,7 @@ def interpret_la_so(la_so: dict) -> dict:
             chinh_at_palace=stars_by_branch[p["branch_index"]],
             tu_hoa=tu_hoa,
             reminder_seed=i,
+            phu_at_palace=phu_by_branch[p["branch_index"]],
         )
         readings.append(reading.to_dict())
 
@@ -300,20 +308,22 @@ def interpret_la_so(la_so: dict) -> dict:
     mixed_count = sum(1 for r in readings if r["polarity_tag"] == "mixed")
     empty_count = sum(1 for r in readings if r["polarity_tag"] == "empty")
 
-    if total_score >= 5:
+    # Ngưỡng chuẩn hóa trên phân phối thật 518.400 lá (thang Tân Biên + 4 Tứ Hóa: min=-2, max=47, mean≈23,39):
+    # <= 13 (~14,67% thấp hơn nền) · 14..34 (~60,67% đan xen) · >= 35 (~24,67% thuận hơn nền).
+    if total_score >= 35:
         verdict = (
-            "Nhiều bối cảnh thuận đà — bài học đời này phần lớn dễ vào nhịp. "
+            "Nhiều bối cảnh thuận đà hơn mặt bằng chung — bài học đời này phần lớn dễ vào nhịp. "
             "Lưu ý: số đẹp dễ tạo ảo tưởng an toàn; thuận mà chủ quan thì vẫn lỡ bài."
         )
-    elif total_score <= -5:
+    elif total_score <= 13:
         verdict = (
-            "Nhiều bối cảnh có độ khó cao — không phải án phạt, mà là bộ bài tập nặng đô. "
-            "Sao chỉ quyết định độ khó của bài học, không quyết định kết cục; "
+            "Nhiều bối cảnh có độ khó cao hơn mặt bằng chung — không phải án phạt, mà là bộ bài tập nặng đô. "
+            "Sao chỉ gợi ý độ khó của bài học, không quyết định kết cục; "
             "người vượt được bài của mình thì trạng thái nào cũng thành công được."
         )
     else:
         verdict = (
-            "Các bối cảnh có độ khó đan xen — nơi thuận để lấy đà, nơi khó để rèn. "
+            "Các bối cảnh có độ khó đan xen ở vùng trung vị — nơi thuận để lấy đà, nơi khó để rèn. "
             "Đọc theo từng cung để biết bài học nào đang chờ ở bối cảnh nào."
         )
 
