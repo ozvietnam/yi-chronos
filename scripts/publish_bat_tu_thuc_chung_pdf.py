@@ -11,10 +11,15 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
 OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v2.0.pdf"
 EDITION_DATE = "12/2026"
@@ -174,7 +179,11 @@ def _build_markdown() -> str:
         src = SRC_DIR / fname
         if not src.is_file():
             raise FileNotFoundError(f"Thiếu chuyên khảo: {src}")
-        cleaned = _strip_relative_links(_strip_first_h1(src.read_text(encoding="utf-8")))
+        cleaned = _clean_md_for_reader(
+            _strip_relative_links(_strip_first_h1(src.read_text(encoding="utf-8"))),
+            drop_section_prefixes=("## 4. Tái lập",),
+            flatten_headings=False,
+        )
         parts.append(f"\n# {ch_title}\n")
         parts.append(_normalize_headings(cleaned))
         parts.append("")
