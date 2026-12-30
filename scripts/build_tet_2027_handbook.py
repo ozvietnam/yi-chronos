@@ -305,12 +305,68 @@ def _build_pdf(content_md: str) -> None:
         HTML(filename=str(html_path), url_fetcher=_blocked_url_fetcher).write_pdf(str(OUT_PDF))
 
 
+def _build_ky_mon_da_ty_section() -> list[str]:
+    d9 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-9.json").read_text(encoding="utf-8"))
+    d8 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-8.json").read_text(encoding="utf-8"))
+    km_rand = d9["ky_mon_divergence"]["random_2020_2029"]
+    km_tet = d9["ky_mon_divergence"]["tet_2027_mung_1_10"]
+    m60 = d9["tet_2027_60_age_matrix"]["xuat_hanh"]
+    dt = d8["da_ty_sensitivity_23h_1950_2009"]["seed_2027"]
+
+    lines = [
+        "## Phần 6 — Đối Chiếu Hai Phái Kỳ Môn (Mùng 1–10), Giờ Dạ Tý 23h & Phiếu Thực Hành Tết 2027",
+        "",
+        "### 6.1. Độ đồng thuận giữa hai phái Kỳ Môn (*Sách Bổ* và *Đặt Nhuận*)",
+        "",
+        f"Trên {_vn_int(km_rand['n'])} mốc giờ ngẫu nhiên giai đoạn 2020–2029, hai phái khác cục ở "
+        f"**{_vn_pct(km_rand['cuc_diff_pct'])}** ({km_rand['cuc_diff']}/{_vn_int(km_rand['n'])}) số bàn và "
+        f"lật hướng ưu tiên số 1 ở **{_vn_pct(km_rand['top_di_xa_diff_pct'])}** (đi xa) – "
+        f"**{_vn_pct(km_rand['top_khoi_nghiep_diff_pct'])}** (khởi nghiệp). "
+        f"Riêng **10 ngày đầu Tết Đinh Mùi 2027** ({km_tet['n_hours_total']} canh giờ), tính chung lệch cục "
+        f"**{_vn_pct(km_tet['cuc_diff_pct'])} ({km_tet['cuc_diff']}/{km_tet['n_hours_total']})** và "
+        f"lật hướng số 1 **{_vn_pct(km_tet['top_di_xa_diff_pct'])} ({km_tet['top_di_xa_diff']}/{km_tet['n_hours_total']})** "
+        f"— toàn bộ phần phân kỳ tập trung ở **Mùng 8–10**, trong khi **Mùng 1–7 đồng thuận 100%**:",
+        "",
+        "| Ngày Tết | Dương lịch | Lệch cục (trên 12 canh) | Lật hướng Đi xa | Lật hướng Khởi nghiệp |",
+        "|---|---|---|---|---|",
+    ]
+    for day in km_tet["days"]:
+        lines.append(
+            f"| {day['mung']} | {day['date']} | {day['cuc_diff_count']}/{day['n_hours']} | "
+            f"{day['top_di_xa_diff_count']}/{day['n_hours']} | {day['top_khoi_nghiep_diff_count']}/{day['n_hours']} |"
+        )
+
+    lines.extend([
+        "",
+        "### 6.2. Ma trận 60 Hoa Giáp & Lưu ý giờ Dạ Tý (23:00–23:59)",
+        "",
+        f"- **Phủ kín 60/60 tuổi (1960–2019) dịp Mùng 1–10:** **{m60['years_with_at_least_1_clean_hd_no_clash']}/{m60['n_years']}** "
+        f"({_vn_pct(m60['years_with_at_least_1_clean_hd_no_clash_pct'])}) tuổi đều có ít nhất 1 ngày Hoàng Đạo sạch cờ kỵ và không xung tuổi. "
+        f"Tổng hợp {m60['n_evals']} lượt xét: bình hòa {m60['owner_kind_counts']['binh_hoa']}, "
+        f"lục xung chi {m60['owner_kind_counts']['luc_xung_chi']}, thiên khắc địa xung {m60['owner_kind_counts']['thien_khac_dia_xung']}.",
+        f"- **Độ nhạy giờ Dạ Tý (23:00–23:59):** Đổi quy ước tính trụ ngày ở khung 23h làm lật trụ ngày **{_vn_pct(dt['day_pillar_changed_pct'])}**, "
+        f"đổi Dụng thần **{_vn_pct(dt['dung_than_changed_pct'])}** và đổi nhãn tương hợp **{_vn_pct(dt['compat_label_flip_pct'])}** "
+        f"(trên {_vn_int(dt['n_pairs'])} cặp mô phỏng). Ai sinh trong khung 23:00–23:59 nên đối chiếu song song cả hai quy ước *Tý sớm* và *Tý muộn* trước khi kết luận.",
+        "",
+        "### 6.3. Phiếu thực hành 5 bước cho gia đình dịp Tết Đinh Mùi 2027",
+        "",
+        "1. Tra **Phần 3** chọn ngày Hoàng Đạo sạch cờ kỵ phù hợp mục đích (xuất hành, khai trương, mở hàng).",
+        "2. Đối chiếu **Phần 4** để chọn khách xông đất không lục xung với tuổi gia chủ.",
+        "3. Đối chiếu **Phần 5** xem hướng hợp Cung Phi và vị trí Thái Tuế, Tuế Phá, Tam Sát năm 2027.",
+        "4. Nếu xem kèm Kỳ Môn từ **Mùng 8–10**, ghi rõ đang dùng phái *Sách Bổ* hay *Đặt Nhuận* (Mùng 1–7 hai phái hoàn toàn thống nhất).",
+        "5. Giữ tinh thần chủ động: lịch pháp truyền thống là khung tham khảo nhịp sinh hoạt và an toàn, không thay thế quyết định thực tế.",
+        "",
+    ])
+    return lines
+
+
 def main() -> int:
     base, appendix = _split_base_and_appendix()
     full_parts = [base, ""]
     full_parts.extend(_build_30_day_table())
     full_parts.extend(_build_60_hoa_giap_xong_dat_table())
     full_parts.extend(_build_bat_trach_phi_tinh_table())
+    full_parts.extend(_build_ky_mon_da_ty_section())
     if appendix:
         full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
@@ -320,7 +376,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang đầy đủ 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi & tra nhanh 1964–2023 + PDF v1.0 A4)"
+        "6/6 (Cẩm nang 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi & tra nhanh 1964–2023 + Phần 6 Kỳ Môn hai phái & giờ Dạ Tý + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

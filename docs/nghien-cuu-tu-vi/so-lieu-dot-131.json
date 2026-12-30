@@ -1,0 +1,419 @@
+{
+  "batch": "dot_131",
+  "monograph": "58-KIEM-DINH-17-DINH-LY-DANG-SON-VA-4-DO-HINH-CO.md",
+  "seed": 131,
+  "n_permutations": 20000,
+  "bonferroni_alpha_12_brightness_tests": 0.004167,
+  "dang_son_17_summary": {
+    "tam_hop": {
+      "Tử-Vũ-Liêm": {
+        "stars": [
+          "tu_vi",
+          "vu_khuc",
+          "liem_trinh"
+        ],
+        "hanh": [
+          "thổ",
+          "kim",
+          "hỏa"
+        ],
+        "is_sinh_chain": true,
+        "sinh_order": [
+          "liem_trinh",
+          "tu_vi",
+          "vu_khuc"
+        ],
+        "sinh_order_hanh": [
+          "hỏa",
+          "thổ",
+          "kim"
+        ]
+      },
+      "Sát-Phá-Tham": {
+        "stars": [
+          "that_sat",
+          "pha_quan",
+          "tham_lang"
+        ],
+        "hanh": [
+          "kim",
+          "thủy",
+          "mộc"
+        ],
+        "is_sinh_chain": true,
+        "sinh_order": [
+          "that_sat",
+          "pha_quan",
+          "tham_lang"
+        ],
+        "sinh_order_hanh": [
+          "kim",
+          "thủy",
+          "mộc"
+        ]
+      }
+    },
+    "brightness": {
+      "n_pairs": 168,
+      "correlation": 0.2081
+    },
+    "brightness_relation": {
+      "n_pairs": 168,
+      "correlation": 0.1332,
+      "group_means": {
+        "sao khắc cung": 1.344,
+        "đồng hành": 2.147,
+        "cung khắc sao": 1.0,
+        "cung sinh sao": 1.5,
+        "sao sinh cung": 1.375
+      }
+    },
+    "hoa_ky_structure": {
+      "duong_ky": [
+        "Liêm Trinh",
+        "Thiên Cơ",
+        "Thiên Đồng",
+        "Thái Dương",
+        "Vũ Khúc"
+      ],
+      "duong_match_tu_vi_chum_minus_tuvi": true,
+      "am_ky": [
+        "Thái Âm",
+        "Cự Môn",
+        "Văn Khúc",
+        "Văn Xương",
+        "Tham Lang"
+      ],
+      "am_phu_chum_stars": [
+        "Thái Âm",
+        "Cự Môn",
+        "Tham Lang"
+      ],
+      "am_auxiliary_stars": [
+        "Văn Khúc",
+        "Văn Xương"
+      ]
+    },
+    "loc_quyen_walk": {
+      "n_can": 10,
+      "loc_match": 10,
+      "quyen_match": 10,
+      "perfect": true
+    },
+    "star_hoa_participation": {
+      "never_hoa": [
+        "Thiên Phủ",
+        "Thiên Tướng",
+        "Thất Sát"
+      ],
+      "full_hoa": [
+        "Thiên Cơ",
+        "Thái Âm",
+        "Vũ Khúc"
+      ],
+      "never_ky": [
+        "Tử Vi",
+        "Thiên Lương"
+      ],
+      "phu_tuong_sat_never_hoa": true,
+      "co_nguyet_vu_full_hoa": true
+    },
+    "bat_quai_ngu_hanh": {
+      "n_quai_stars": 8,
+      "n_match": 7,
+      "matches": [
+        "Vũ Khúc",
+        "Phá Quân",
+        "Tử Vi",
+        "Thiên Cơ",
+        "Tham Lang",
+        "Liêm Trinh",
+        "Thiên Lương"
+      ],
+      "mismatches": [
+        "Thiên Đồng"
+      ],
+      "covers_all_14": true
+    },
+    "loc_ton_kinh_da": {
+      "n_stems": 10,
+      "tien_kinh_hau_da": 10,
+      "loc_ton_avoids_tu_mo": 10,
+      "loc_ton_matches_season": 10,
+      "all_pass": true
+    },
+    "luu_ha_school": {
+      "n_stems": 10,
+      "match_ngu_hanh_thuan": 10,
+      "follows_dang_son_school": true,
+      "differs_from_thai_thu_lang_at": [
+        "Canh",
+        "Đinh"
+      ]
+    },
+    "khoi_viet_school": {
+      "n_stems": 10,
+      "match_traditional": 10,
+      "follows_dang_son_school": true,
+      "canh_traditional_suu_mui": true,
+      "ky_traditional_than_ty": true
+    },
+    "dao_ma_cai_sat": {
+      "n_branches": 12,
+      "dao_hoa_is_moc_duc": 12,
+      "thien_ma_is_benh": 12,
+      "hoa_cai_is_mo": 12,
+      "kiep_sat_is_tuyet": 12,
+      "follows_dong_sinh_cong_tu": true,
+      "dao_sat_tam_hop": 12
+    },
+    "tu_mo_tu_duong": {
+      "tu_mo_years_corner_colocated": 4,
+      "tu_mo_lac_long_eq_long_duc": 4,
+      "dao_hoa_thien_khong_doc_thu": 4,
+      "follows_dang_son_tu_duong": true
+    },
+    "hoa_linh_school": {
+      "match_traditional": 12,
+      "match_dang_son_correction": 9,
+      "engine_follows_traditional": true,
+      "diverges_from_dang_son_at": [
+        "Dậu",
+        "Sửu",
+        "Tỵ"
+      ],
+      "ty_dau_suu_engine": [
+        "Mão",
+        "Tuất"
+      ],
+      "ty_dau_suu_dang_son": [
+        "Tuất",
+        "Mão"
+      ],
+      "gio_both_thuan_han_school": true
+    },
+    "menh_than_chu": {
+      "menh_chu_match": 12,
+      "menh_chu_follows_dang_son": true,
+      "than_chu_match": 12,
+      "than_chu_diverges_at": [],
+      "ty_than_chu_engine": "Linh Tinh",
+      "ty_than_chu_dang_son": "Linh Tinh",
+      "linh_tinh_missing_in_engine_table": false
+    },
+    "tuan_triet": {
+      "triet_match": 10,
+      "triet_follows_dang_son": true,
+      "thai_tue_never_in_tuan": true
+    },
+    "tu_hoa_balance": {
+      "per_hoa": {
+        "Lộc": {
+          "duong": 4,
+          "am": 6
+        },
+        "Quyền": {
+          "duong": 4,
+          "am": 6
+        },
+        "Khoa": {
+          "duong": 3,
+          "am": 7
+        },
+        "Kỵ": {
+          "duong": 4,
+          "am": 6
+        }
+      },
+      "total_duong": 15,
+      "total_am": 25,
+      "naive_balanced": false,
+      "aux_duong": 3,
+      "aux_am": 3,
+      "aux_balanced": true
+    },
+    "conservation": {
+      "n_duong": 6,
+      "n_am": 8,
+      "balanced_raw": false,
+      "note": "Âm-dương TRUYỀN THỐNG 6 dương / 8 âm — chưa cân. Đằng Sơn (tr.120) dùng âm-dương theo CỘNG HƯỞNG (trái nghịch=âm, tương đồng=dương), khác bảng truyền thống → phải trích bộ giá trị ấy mới kiểm định luật =0."
+    }
+  },
+  "brightness_monte_carlo_3_books": {
+    "tan_bien": {
+      "truong_sinh_free": {
+        "n_pairs": 168,
+        "r_obs": 0.2239,
+        "p_two_sided": 0.0041,
+        "p_one_sided_pos": 0.00215
+      },
+      "truong_sinh_within_star": {
+        "n_pairs": 168,
+        "r_obs": 0.2239,
+        "p_within_star_two_sided": 0.00425
+      },
+      "ngu_hanh_relation_free": {
+        "n_pairs": 168,
+        "r_obs": 0.1526,
+        "p_two_sided": 0.050997,
+        "p_one_sided_pos": 0.026049
+      },
+      "ngu_hanh_relation_within_star": {
+        "n_pairs": 168,
+        "r_obs": 0.1526,
+        "p_within_star_two_sided": 0.067647
+      }
+    },
+    "toan_thu_zh": {
+      "truong_sinh_free": {
+        "n_pairs": 161,
+        "r_obs": 0.1651,
+        "p_two_sided": 0.035448,
+        "p_one_sided_pos": 0.018149
+      },
+      "truong_sinh_within_star": {
+        "n_pairs": 161,
+        "r_obs": 0.1651,
+        "p_within_star_two_sided": 0.034598
+      },
+      "ngu_hanh_relation_free": {
+        "n_pairs": 161,
+        "r_obs": 0.2555,
+        "p_two_sided": 0.0014,
+        "p_one_sided_pos": 0.0005
+      },
+      "ngu_hanh_relation_within_star": {
+        "n_pairs": 161,
+        "r_obs": 0.2555,
+        "p_within_star_two_sided": 0.00305
+      }
+    },
+    "trung_chau": {
+      "truong_sinh_free": {
+        "n_pairs": 168,
+        "r_obs": 0.1816,
+        "p_two_sided": 0.020049,
+        "p_one_sided_pos": 0.00965
+      },
+      "truong_sinh_within_star": {
+        "n_pairs": 168,
+        "r_obs": 0.1816,
+        "p_within_star_two_sided": 0.021849
+      },
+      "ngu_hanh_relation_free": {
+        "n_pairs": 168,
+        "r_obs": 0.2272,
+        "p_two_sided": 0.0033,
+        "p_one_sided_pos": 0.002
+      },
+      "ngu_hanh_relation_within_star": {
+        "n_pairs": 168,
+        "r_obs": 0.2272,
+        "p_within_star_two_sided": 0.0051
+      }
+    }
+  },
+  "binomial_checks": {
+    "conservation_6_duong_8_am": {
+      "duong": 6,
+      "am": 8,
+      "p_two_sided_vs_half": 0.7905
+    },
+    "tu_hoa_balance_15_duong_25_am": {
+      "duong": 15,
+      "am": 25,
+      "p_two_sided_vs_half": 0.1539
+    },
+    "bat_quai_ngu_hanh_7_of_8": {
+      "n_match": 7,
+      "n_total": 8,
+      "p_one_sided_vs_1_over_5": 8.4e-05
+    }
+  },
+  "tam_hop_combinatorics": {
+    "valid_triples": 30,
+    "total_triples": 125,
+    "p_single_triad": 0.24,
+    "p_all_4_triads_independent": 0.003318
+  },
+  "do_hinh_co_audit": {
+    "tien_thien": {
+      "n_positions": 8,
+      "xor_eq_7_count": 8,
+      "all_bitwise_complement": true,
+      "pairs": [
+        {
+          "que": "Càn",
+          "doi_tam": "Khôn",
+          "xor": 7
+        },
+        {
+          "que": "Tốn",
+          "doi_tam": "Chấn",
+          "xor": 7
+        },
+        {
+          "que": "Khảm",
+          "doi_tam": "Ly",
+          "xor": 7
+        },
+        {
+          "que": "Cấn",
+          "doi_tam": "Đoài",
+          "xor": 7
+        },
+        {
+          "que": "Khôn",
+          "doi_tam": "Càn",
+          "xor": 7
+        },
+        {
+          "que": "Chấn",
+          "doi_tam": "Tốn",
+          "xor": 7
+        },
+        {
+          "que": "Ly",
+          "doi_tam": "Khảm",
+          "xor": 7
+        },
+        {
+          "que": "Đoài",
+          "doi_tam": "Cấn",
+          "xor": 7
+        }
+      ]
+    },
+    "lac_thu": {
+      "n_cells": 9,
+      "all_8_lines_sum_15": true,
+      "magic_sums": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "total_normal_3x3_magic_squares_in_9fact": 8,
+      "probability_by_chance": "8/362880 = 1/45360"
+    },
+    "ha_do": {
+      "n_entries": 5,
+      "diff_eq_5_count": 5,
+      "opposite_parity_count": 5
+    },
+    "hau_thien": {
+      "n_positions": 8,
+      "hanh_counts": {
+        "hỏa": 1,
+        "thổ": 2,
+        "kim": 2,
+        "thủy": 1,
+        "mộc": 2
+      }
+    }
+  }
+}

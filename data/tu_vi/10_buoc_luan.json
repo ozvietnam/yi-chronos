@@ -121,19 +121,19 @@
       "step": 10,
       "name_vi": "Bài cát hung",
       "name_zh": "排吉凶",
-      "description": "Đoán ứng kỳ niên/nguyệt/nhật/thời/khắc — nhưng DÙNG 'mỗ' pattern, không đoán định cứng (nguyên tắc 'bất khả chấp nhất' p0299 r018).",
+      "description": "Tham khảo ứng kỳ niên/nguyệt/nhật/thời/khắc — theo lối dùng chữ 'mỗ' (chỉ định linh hoạt, không ấn định cứng) theo nguyên tắc 'bất khả chấp nhất' (Q4 p0299 r018).",
       "engine_module": "engine.tu_vi.analyzer.TuViAnalyzer.phe_menh",
       "key_factors": [
         "lạc chẩn an ủy",
         "tao hổ ngộ xà",
         "đoán tử mệnh vận hạn"
       ],
-      "iron_rule_note": "BƯỚC 10 phải wrap 'mỗ' pattern — Q4 p0299 r018: 'Thập bát tinh chuyển, tại nhân biến thông. Bất khả chấp nhất.' KHÔNG phán cứng năm/tháng/ngày cụ thể."
+      "iron_rule_note": "Bước 10 dùng lối nói linh hoạt ('mỗ' — không ấn định cứng), theo Q4 p0299 r018: 'Thập bát tinh chuyển, tại nhân biến thông. Bất khả chấp nhất.' Không khẳng định cứng năm/tháng/ngày cụ thể."
     }
   ],
   "engine_implications": {
-    "sage_soul": "Tử Vi Sage SOUL.md PHẢI embed 10 bước này làm checklist khi luận lá số. Hiện chưa có.",
-    "phe_menh_generator": "phe_menh() đã được update structure theo 10 bước (5 sections gộp). Phase C Done.",
-    "ui_panel": "TuViLaSoPanel.vue có thể show progress 10 bước (đã làm bước nào, chưa bước nào) — Phase D11."
+    "sage_soul": "Danh mục 10 bước tham chiếu khi trình bày tổng quan lá số Tử Vi.",
+    "phe_menh_generator": "Hàm phe_menh() đã tổ chức đầu ra thành 5 phần gộp tương ứng trình tự 10 bước.",
+    "ui_panel": "Bảng lá số TuViLaSoPanel.vue có thể hiển thị tiến trình 10 bước để người đọc dễ theo dõi."
   }
 }
