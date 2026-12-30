@@ -35,7 +35,13 @@ _QUALITY_RE = re.compile(
     r"|tháng lập|tháng khí lập|nguyệt áy|nguyệt Án|Lập dương mà Án âm|\.\."
     r"|Tỷ Kiền|Tỷ Kiêm|Ấn Quải|Ấn Khôi|Bỉ Thân|Bỉ Kiếp|Truệ Ngôn|Kỳ Áp|an Triệt|Tuất Tài|Ái Quốc|Hưng, Lợi, Chánh"
     r"|Hữu giả đề cương|Mệnh chi chân giả|Dương Minh dùng sự|Bố cục trung sở hỷ|Tử Vi Đẩu Số và Mệnh Lý"
-    r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]",
+    r"|\((?:nội dung khuyết|thiếu văn bản|phần còn lại khuyết)\)"
+    r"|\[\s*(?:bản văn )?thiếu[^\]]*\]|[A-Za-zÀ-Ỹ]\?[A-Za-zÀ-Ỹ]|\?[A-Za-zÀ-Ỹ]"
+    r"|Hầu Càn|\bQuạ\b|chim quạ|Mía Hoàng|Trống ấn|Thìn Trống|Phục Âm|chiếu Diệp|Táy sát|\(Gang\)"
+    r"|Lý Tử Bình|phong thủy và tử vi|Tiêu đề phụ|Thế Sát|Tháng Sát|Năm mỏng|Hành Ngoan, Liệt"
+    r"|Mạnh Ký|Trọng Ký|Ký Mạnh|Ký Trọng|Ký Ký|Khuê Tử|lao lao|Vào vào|Ngọ Kỷ|\x22\x22|\*\*[^\s*][^*\n]*?(?<!\*)\*(?!\*)\s+[^\s*][^*\n]*?\*(?!\*)"
+    r"|(?<!can\s)\b(?:chi|cung|tại|xung)\s+Kỷ\b(?!\s+(?:Mão|Tỵ|Dậu|Sửu|Mùi|Hợi))|Dần,\s*Kỷ,\s*Thân|\bKỷ,\s*Ngọ|\bKỷ\s+(?:Ngọ|Dần|Thân|Thìn|Tý|Tuất)"
+    r"|\bMão\s+Tử\b|\bHợi\s+Tử\b|Thần Hậu Tử|\bTử và Ngọ\b|\bTử giờ\b|Khổng Tử nói:\s*\x22Đi qua biển",
     re.IGNORECASE,
 )
 _STRICT_FOREIGN_WORD_RE = re.compile(
@@ -51,6 +57,39 @@ _STRICT_FOREIGN_WORD_RE = re.compile(
 )
 _ROMAN_ALLOW = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx", "page"})
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
+
+_STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
+_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
+_BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
+_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+_MULTI_STEM_BRANCH_PREFIX = ("Giáp ", "Canh ", "Nhâm ", "Bính ", "Mậu ", "Ất ", "Đinh ", "Kỷ ", "Tân ", "Quý ")
+
+
+def _check_luc_thap_hoa_giap(text: str, bid: str) -> None:
+    """Chặn cặp Can-Chi vi phạm tính chẵn/lẻ Lục Thập Hoa Giáp (loại trừ liệt kê Can+Chi liên tiếp hoặc ký hiệu Chi-Can ngược trong ngoặc)."""
+    for lno, line in enumerate(text.splitlines(), 1):
+        # Bỏ qua cặp (Chi Can) đảo ngược dạng "(Mão Nhâm Mùi Nhâm)" trong Lục Nhâm Tông Môn
+        cleaned = re.sub(r"\((?:Mão|Dần|Tý|Sửu|Thìn|Tỵ|Ngọ|Mùi|Thân|Dậu|Tuất|Hợi)\s+(?:Giáp|Ất|Bính|Đinh|Mậu|Kỷ|Canh|Tân|Nhâm|Quý)[^)]*\)", "", line)
+        # Bỏ qua liệt kê cặp Can liên tiếp trước cặp Chi liên tiếp kiểu "Giáp Ất Dần Mão", "Canh Tân Thân Dậu"
+        cleaned = re.sub(
+            r"\b(?:Giáp\s+Ất|Ất\s+Giáp|Bính\s+Đinh|Mậu\s+Kỷ|Canh\s+Tân|Nhâm\s+Quý)\s+(?:Dần\s+Mão|Tỵ\s+Ngọ|Thìn\s+Tuất|Sửu\s+Mùi|Thân\s+Dậu|Hợi\s+Tý)\b",
+            "",
+            cleaned,
+        )
+        for m in _HOAGIAP_RE.finditer(cleaned):
+            s, b = m.group(1), m.group(2)
+            assert _STEM_IDX[s] % 2 == _BRANCH_IDX[b] % 2, (bid, lno, f"{s} {b}", line[:120])
+
+
+def _check_tue_duc_hop_and_trac(md_text: str, bid: str) -> None:
+    """Kiểm nhất quán Tuế Đức Hợp (Hiệp Kỷ) và thống nhất Trắc viết (Thái Huyền)."""
+    if bid == "lich-hiep-ky-than-sat-nghi-ky-pd":
+        assert "Bính, Đinh, Kỷ, Tân, Quý" not in md_text, bid
+        assert "Ất, Đinh, Kỷ, Tân, Quý" in md_text, bid
+        assert "Giáp, Bính, Mậu, Canh, Nhâm" in md_text, bid
+    if bid == "ha-lac-thai-huyen-kinh-duong-hung-pd":
+        assert not re.search(r"^(?:Đo lường nói|Đo lường rằng|Đoán rằng|Đo lường nói rằng|Trắc viết):", md_text, re.M), bid
 
 _EXPECTED_BOOKS = {
     "bat-tu-trich-thien-tuy-nguyen-ban-pd": ("bat_tu", 42),
@@ -135,6 +174,13 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
             paras = [x.strip() for x in re.split(r"\n{2,}", body) if len(x.strip()) > 80 and not x.strip().startswith("#") and not x.strip().startswith("|")]
             dup_paras = [p[:60] for p in set(paras) if paras.count(p) > 1]
             assert dup_paras == [], (bid, pno, dup_paras)
+            prose_paras = [p for p in paras if not p.startswith(("* ", "**Tháng", "Vào năm", "Năm "))]
+            for idx_p in range(len(prose_paras) - 1):
+                w1 = set(re.findall(r"[^\W\d_]{2,}", prose_paras[idx_p].lower()))
+                w2 = set(re.findall(r"[^\W\d_]{2,}", prose_paras[idx_p + 1].lower()))
+                if len(w1) >= 25 and len(w2) >= 25:
+                    jacc = len(w1 & w2) / len(w1 | w2)
+                    assert jacc < 0.68, (bid, pno, round(jacc, 2), prose_paras[idx_p][:50], prose_paras[idx_p + 1][:50])
             last_ln = body.splitlines()[-1].strip() if body else ""
             assert not last_ln.startswith("#"), (bid, pno, last_ln)
             assert not _BAD_PAGE_END_RE.search(last_ln), (bid, pno, last_ln)
@@ -148,6 +194,8 @@ def test_w3b_6_complete_pd_books_clean_prose_and_pdf_export() -> None:
             for w in re.findall(r"\b[A-Za-zÀ-ỹ]{2,}\b", line):
                 if all(ord(c) < 128 for c in w) and w.lower() not in _ROMAN_ALLOW:
                     assert not _STRICT_FOREIGN_WORD_RE.match(w), (bid, lno, w, line[:100])
+        _check_luc_thap_hoa_giap(md_text, bid)
+        _check_tue_duc_hop_and_trac(md_text, bid)
         _check_markdown_tables(md_text, bid)
 
         r_content = client.get(f"/api/library/restored-books/{bid}/content")
