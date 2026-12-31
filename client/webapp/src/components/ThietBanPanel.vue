@@ -512,6 +512,7 @@ async function runSearch() {
 }
 .tb-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
@@ -527,7 +528,10 @@ async function runSearch() {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 .tb-note {
   background: var(--read-cite-bg);

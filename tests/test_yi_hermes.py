@@ -300,7 +300,7 @@ def test_public_glossary_labels_and_reverse_lookup(monkeypatch):
     r_raw = client.get("/api/yi-hermes/glossary/term/Aspect")
     assert r_raw.status_code == 200 and r_raw.json()["term"]["term_vi"] == "Góc chiếu"
     r_miss = client.get("/api/yi-hermes/glossary/term/KhongTonTai")
-    assert r_miss.status_code == 200 and r_miss.json()["status"] == "not_found"
+    assert r_miss.status_code == 404 and "KhongTonTai" in r_miss.json()["detail"]
 
     # Tìm kiếm theo nhãn tiếng Việt và hỏi Hermes chat
     r_search = client.get(f"/api/yi-hermes/glossary/search?q={urllib.parse.quote('góc chiếu')}")

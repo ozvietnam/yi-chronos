@@ -237,15 +237,18 @@ def _cross_chan_thuong_for_month(level: str, element: str, dm_element: str) -> s
     return ""
 
 
-def build_monthly_health_view(tu_tru: dict, current_year: int = 2026) -> dict:
+def build_monthly_health_view(tu_tru: dict, current_year: int | None = None) -> dict:
     """Engine chính — sinh lịch 12 tháng sức khỏe cá nhân.
 
     Args:
         tu_tru: pillars
-        current_year: năm cần xem (default 2026)
+        current_year: năm cần xem (mặc định năm hiện hành theo giờ VN UTC+7)
 
     Returns: dict với 12 months + summary
     """
+    if current_year is None:
+        from datetime import datetime, timedelta, timezone
+        current_year = datetime.now(timezone(timedelta(hours=7))).year
     from engine.bat_tu.luu_nien import _compute_luu_nguyet
     from engine.bat_tu.constants import STEM_ELEMENT as SE
 

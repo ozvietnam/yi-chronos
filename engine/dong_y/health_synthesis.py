@@ -112,9 +112,12 @@ def build_health_synthesis(
     timezone: str = "Asia/Ho_Chi_Minh",
     gender: str = "nam",
     chan_thuong: str = "",
-    current_year: int = 2026,
+    current_year: int | None = None,
 ) -> HealthSynthesisResult:
     """Engine TÍCH HỢP — gọi tất cả engines + tổng hợp."""
+    if current_year is None:
+        from datetime import datetime, timedelta, timezone
+        current_year = datetime.now(timezone(timedelta(hours=7))).year
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.constants import STEM_ELEMENT as SE
     from engine.bat_tu.phu_uc_route import route_phu_uc

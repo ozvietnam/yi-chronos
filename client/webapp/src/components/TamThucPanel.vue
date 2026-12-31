@@ -219,6 +219,7 @@ async function runThaiAt() {
 }
 .tt-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
@@ -234,7 +235,10 @@ async function runThaiAt() {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 .tt-note {
   background: var(--read-cite-bg);

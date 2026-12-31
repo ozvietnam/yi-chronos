@@ -10,7 +10,9 @@ Cross paradigm:
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+_VN_TZ = timezone(timedelta(hours=7))
 
 
 # Mapping chi ngày → giờ vượng tạng phủ
@@ -148,8 +150,8 @@ def build_weekly_plan(
     if start_date:
         start = datetime.strptime(start_date, "%Y-%m-%d")
     else:
-        # Use a fixed date for reproducibility (engine không có "today")
-        start = datetime(2026, 6, 4)  # Bắt đầu kế hoạch
+        today_vn = datetime.now(_VN_TZ)
+        start = datetime(today_vn.year, today_vn.month, today_vn.day)
 
     days = []
     for i in range(7):
