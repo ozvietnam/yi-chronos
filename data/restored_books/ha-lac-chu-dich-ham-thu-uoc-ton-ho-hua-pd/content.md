@@ -6,7 +6,7 @@ Chu Dịch Hàm Thư Ước Tồn là **bộ đại khảo cứu tượng số �
 ## Giá trị học thuật cốt lõi trên kệ Hà Lạc — Hoàng Cực
 - **Hợp nhất đồ thức tiên thiên với lý nghĩa:** *Hồ Hứa* phản đối lối *bỏ tượng chỉ bàn lý* từ thời *Vương Bật*, khẳng định **tượng như hình, lý như bóng** (*Tự Hồ Hứa d.13–15*), đồng thời đưa khái niệm **Thể số** và **Dụng số** xuyên suốt 18 quyển.
 - **Một bộ bách khoa nối thẳng tới các môn cổ học khác:** Riêng ba quyển cuối (*Q.12–Q.15*) mở rộng từ *Cửu chương câu cổ*, **phép tam suất phương Tây** (*Q.13*), **âm luật ngũ âm** (*Q.14*) đến **Đại Lục Nhâm** (*Q.15*), tạo thành cầu nối hiếm có giữa Dịch học, toán học và thuật số!
-- **Bảo lưu tinh hoa từ bản gốc 118 quyển đã thất truyền:** Tên sách có hai chữ *Ước tồn* (*rút gọn còn lại*) vì bản *Chính tập 99 quyển* giao cho môn đệ *Lý Học Dụ* mang đi khắc in thì thầy trò gặp nạn mất bản thảo (*Đề yếu d.16–26*).
+- **Bảo lưu tinh hoa từ bản gốc 118 quyển đã thất truyền:** Tên sách có hai chữ *Ước tồn* (*rút gọn còn lại*) vì bản *Chính tập 99 quyển* giao cho môn đệ *Lý Học Dụ* mang đi khắc in thì thầy trò gặp nạn mất bản thảo (*Đề yếu d.17–26*).
 
 ---
 
@@ -43,8 +43,8 @@ Quét trực tiếp trên **18 quyển** (*3 Quyển thủ và 15 quyển Q.1–
 - **Nhóm bốn bậc thánh nhân Kinh Dịch:**
 - *Phục Hy*: **173 lượt** (*chủ thể của đồ thức Tiên thiên*); *Khổng Tử*: **131 lượt**; *Văn Vương*: **94 lượt**; *Chu Công*: **63 lượt**.
 - **Nhóm phép biến quẻ và các nhà Dịch học:**
-- *Quái biến*: **78 lượt**; *Thiệu Tử / Khang Tiết / Nghiêu Phu*: **68 lượt**; *Chu Hy (Chu tử)*: **47 lượt**; *Kinh Phòng / Kinh thị*: **27 lượt**; *Tiêu thị / Dịch lâm*: **19 lượt**; *Thác tông*: **10 lượt**; *Trình Di*: **9 lượt**; *Lai Tri Đức*: **6 lượt**; *Quái tông*: **6 lượt**; *Vương Bật*: **3 lượt**; *Ngu Phiên*: **1 lượt**.
-- **Liên thông tam thức cổ học ở Q.11–Q.15:** *Thái ất / Thái nhất*: **27 lượt**; *Lục nhâm*: **13 lượt**; *Hoàng cực*: **12 lượt**; *Tham đồng khế*: **3 lượt**; *Kỳ môn*: **1 lượt**.
+- *Quái biến*: **78 lượt**; *Thiệu Tử / Khang Tiết / Nghiêu Phu*: **68 lượt**; *Chu Hy (Chu tử)*: **47 lượt**; *Kinh Phòng / Kinh thị*: **27 lượt**; *Tiêu thị / Dịch lâm*: **18 lượt** (*đã gộp 1 cụm đi liền*); *Thác tông*: **10 lượt**; *Trình Di*: **9 lượt**; *Lai Tri Đức*: **6 lượt** (*4 lượt Lai thị và 2 lượt Lai Hỹ Tiên*); *Quái tông*: **6 lượt**; *Vương Bật*: **3 lượt**; *Ngu Phiên*: **7 lượt** (*6 lượt gọi biểu tự Ngu Trọng Tường và 1 lượt Ngu thị*).
+- **Liên thông tam thức cổ học ở Q.11–Q.15:** *Thái ất / Thái nhất*: **27 lượt** (*18 Thái ất và 9 Thái nhất; có một số lượt chỉ tên thần Lục nhâm hoặc vận khí chứ không riêng tam thức*); *Lục nhâm*: **13 lượt**; *Hoàng cực*: **12 lượt**; *Tham đồng khế*: **3 lượt**; *Kỳ môn*: **1 lượt**.
 
 ---
 
@@ -61,7 +61,7 @@ Ba quyển *Quyển thủ* (*35.617 chữ / 1.796 dòng*) chính là **ba quyể
 
 <!-- page 6 -->
 # Đọc sâu Q.1–Q.11: Từ Tuần hoàn Thái cực đồ đến Hoàng cực và Dịch vĩ
-- **Q.1 Nguyên đồ Hà Lạc (513 dòng):** Dẫn *Lý Bản Cố* và *Thiệu Ung* phân biệt rạch ròi số tròn *tinh lịch* (*Hà Đồ*) với số vuông *hoạch dã* (*Lạc Thư*).
+- **Q.1 Nguyên đồ Hà Lạc (513 dòng):** Dẫn *Lý Bản Cố* và *Thiệu Ung* phân biệt rạch ròi số tròn *tinh lịch* (*Hà Đồ*) với số vuông *hoạch châu tỉnh địa* (*Lạc Thư*).
 - **Q.2 Nguyên đồ Tiên thiên — Hậu thiên (491 dòng):** Giải thích mối nối giữa *thiên phú vật hình* (*tính*) và *thiên hiển đạo đồ* (*lý*).
 - **Q.3–Q.4 Nguyên đồ Thái cực (549 và 582 dòng):** Hai quyển phác họa **Tuần hoàn Thái cực đồ** — sáng tạo riêng của *Hồ Hứa* mô phỏng nhịp sinh **Tiêu trưởng** âm dương từ *nguyệt quật* lên đến cực thịnh.
 - **Q.5 Nguyên quái — Nhị dụng đồ giải (784 dòng):** Đào sâu **Dụng cửu** và **Dụng lục**, xem ba quẻ nam là dụng của *Càn cửu* trong *Khôn*!
@@ -77,7 +77,7 @@ Phần thú vị nhất đối với người đọc liên ngành nằm trọn t
 - **Q.12 Cửu chương giai Câu cổ (420 dòng):** Trích *Chu Lễ* chín phép toán (*Phương điền, Túc bố*) chứng minh *mọi phép toán cổ đều quy về tam giác vuông Câu cổ*!
 - **Q.13 Dị thừa đồng trừ pháp (800 dòng):** Gọi thẳng tên **phương pháp tam suất phương Tây** (*Thái Tây vị chi tam suất*) — minh chứng tuyệt đẹp cho sự giao thoa với **Ngự Chế Số Lý Tinh Uẩn** (*Đợt 111*) ngay trong một bộ sách Kinh Dịch!
 - **Q.14 Âm luật ngũ âm (487 dòng):** Phân tích khoảng cách giữa *cung, thương, giốc, chủy, vũ* và lý do sinh bán âm *biến chủy — biến cung*.
-- **Q.15 Chi lưu dị phái — Lục nhâm (509 dòng):** Dẫn *Thẩm Tồn Trung (Thẩm Quát)* giải thích *12 thần tướng* từ *Hợi Đăng Minh* (tháng Giêng) đến *Tuất Thiên Khôi* (tháng Hai), nối thẳng sang kệ **Đại Lục Nhâm**!
+- **Q.15 Chi lưu dị phái — Lục nhâm (509 dòng):** Dẫn *Thẩm Tồn Trung (Thẩm Quát)* giải thích *12 nguyệt tương (thập nhị thần)* từ *Hợi Đăng Minh* (tháng Giêng) đến *Tuất Thiên Khôi* (tháng Hai), tách riêng với mục *12 thần tướng* bên dưới (*thực chỉ 11 vì Quý Nhân làm chủ*), nối thẳng sang kệ **Đại Lục Nhâm**!
 
 ---
 
@@ -171,8 +171,8 @@ Phần thú vị nhất đối với người đọc liên ngành nằm trọn t
 | *Thiệu Tử / Khang Tiết* | 68 | Khởi nguồn tượng số Hoàng cực và đồ thức |
 | *Chu Hy (Chu tử)* | 47 | Đối tượng phản biện ôn hòa giữa Hán và Tống |
 | *Kinh Phòng / Kinh thị* | 27 | Hệ tượng số nạp giáp cổ thời Tây Hán |
-| *Thái ất / Thái nhất* | 27 | Giao điểm vũ trụ luận tam thức trong Q.11–15 |
-| *Tiêu thị / Dịch lâm* | 19 | Kho tượng quẻ biến thời Hán |
+| *Thái ất / Thái nhất* | 27 | Giao điểm tam thức, vận khí và Lục nhâm (Q.11–15) |
+| *Tiêu thị / Dịch lâm* | 18 | Kho tượng quẻ biến thời Hán |
 | *Lục nhâm* | 13 | Môn thuật số xếp ở phần chi lưu dị phái Q.15 |
 
 

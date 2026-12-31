@@ -56,18 +56,18 @@ Phát minh lớn nhất của *Lý Thời Trân* về mặt **khoa học phân l
 # Bản đồ trích dẫn các bậc danh y trong 91 tệp chính văn (chống đếm lặp)
 Quét trực tiếp trên **91 tệp chính văn** (*đã tách 71 dòng tên quyển cuối tệp và áp dụng chuẩn hóa dị tự Tứ Khố*):
 
-- **Tôn Tư Mạc / Thiên kim (Đợt 110):** **1.144 lượt** — dẫn đầu áp đảo toàn bộ kho nguồn phương thuốc lâm sàng! (*Cầu nối trực tiếp chứng minh sức ảnh hưởng khổng lồ của Bị Cấp Thiên Kim Yếu Phương sau chín thế kỷ!*)
-- **Tô Tụng / Đồ kinh bản thảo:** **617 lượt** — nguồn khảo chứng thổ sản và hình thái thực vật chủ lực thời Tống.
-- **Cát Hồng / Trửu hậu phương:** **416 lượt** — kho phương cấp cứu thực dụng thời Tấn.
+- **Tôn Tư Mạc / Thiên kim (Đợt 110):** **1.083 lượt** (*đã gộp 36 cặp đứng liền và loại các cụm tên cây thuốc như thiên kim đằng, thiên kim thảo, thiên kim tử; dẫn đầu áp đảo kho nguồn phương thuốc lâm sàng!*)
+- **Tô Tụng / Đồ kinh bản thảo:** **574 lượt** (*đã gộp các cặp tên đứng liền Tô Tụng Đồ kinh*) — nguồn khảo chứng thổ sản và hình thái thực vật chủ lực thời Tống.
+- **Cát Hồng / Trửu hậu phương:** **688 lượt** (*chuẩn hóa cả dị tự chữ Hậu và đã gộp các cặp đứng liền*) — kho phương cấp cứu thực dụng thời Tấn.
 - **Tô Cung / Tô Kính (Đường bản thảo):** **304 lượt** — trụ cột hiệu đính dược vật thời Đường.
 - **Trương Trọng Cảnh:** **249 lượt** — gốc phương tễ *Thương hàn — Kim quỹ*.
-- **Trần Tàng Khí (Bản thảo thập di):** **124 lượt**.
-- **Khấu Tông Thích / Diễn nghĩa:** **119 lượt**.
-- **Chu Đan Khê:** **118 lượt**.
-- **Đào Hoằng Cảnh / Đào Ẩn Cư:** **89 lượt**.
-- **Lý Đông Viên:** **71 lượt**.
-- **Đường Thận Vi / Chứng loại bản thảo (Đợt 108):** **58 lượt**. (*Dù chỉ trích tên 58 lượt, trên thực tế cấu trúc gốc của Bản Thảo Cương Mục kế thừa trực tiếp từ Chứng Loại Bản Thảo — đúng như Tiến sớ d.24 xác nhận!*)
-- **Lưu Hoàn Tố / Hà Gian:** **46 lượt**; **Vương Hảo Cổ / Hải Tạng:** **34 lượt**.
+- **Trần Tàng Khí (Bản thảo thập di):** **124 lượt** (*gọi đủ họ tên; riêng dạng gọi tắt Tàng Khí xuất hiện tới 1.479 lượt*).
+- **Khấu Tông Thích / Diễn nghĩa:** **117 lượt** (*chuẩn hóa đủ dị tự chữ Khấu và đã gộp cặp đứng liền*).
+- **Chu Đan Khê:** **118 lượt** (*mặt chữ Đan Khê; riêng tên thật Chu Chấn Hanh xuất hiện thêm 32 lượt*).
+- **Đào Hoằng Cảnh / Đào Ẩn Cư:** **149 lượt** (*gồm đầy đủ dị tự chữ Hoằng mở rộng và chữ Ẩn*).
+- **Lý Đông Viên:** **71 lượt** (*mặt chữ Đông Viên; riêng tên thật Lý Cảo xuất hiện thêm 70 lượt*).
+- **Đường Thận Vi / Chứng loại bản thảo (Đợt 108):** **52 lượt** (*đã chuẩn hóa dị tự chữ Chứng và gộp các cặp đứng liền; trên thực tế cấu trúc gốc của Bản Thảo Cương Mục kế thừa trực tiếp từ Chứng Loại Bản Thảo — đúng như Tiến sớ d.24 xác nhận!*).
+- **Lưu Hoàn Tố / Hà Gian:** **47 lượt**; **Vương Hảo Cổ / Hải Tạng:** **39 lượt** (*đã gộp 2 cặp đứng liền Hải Tạng Vương Hảo Cổ*).
 
 ---
 
@@ -77,7 +77,7 @@ Ghép hai đại điển dược học trên cùng kệ *Đông y — Vận khí
 
 - **Về phương pháp phân loại:** *Chứng Loại Bản Thảo* (thời Tống) vẫn giữ lối xếp cổ điển *thượng — trung — hạ phẩm* kèm tích hợp phụ phương dài; *Bản Thảo Cương Mục* (thời Minh) phá khung cũ thành **16 bộ — 62 loại** dựa trên bản chất tự nhiên (*từ khoáng vật đến thực vật, động vật*).
 - **Về độ sâu phản biện:** *Chứng Loại Bản Thảo* thiên về **giữ nguyên trích dẫn cổ** (*Đào Ẩn Cư 645, Nhật Hoa Tử 593, Trần Tàng Khí 492*); *Bản Thảo Cương Mục* thiên về **đọc hiểu, lọc trùng và phê bình trực tiếp** (*3.738 lượt Thời Trân viết, 1.391 Tập giải, 961 Phát minh, 77 Chính ngộ*).
-- **Về mật độ lâm sàng liên thông:** *Lý Thời Trân* dẫn *Thiên kim* tới **1.144 lượt** và *Trửu hậu* **416 lượt** — biến bộ sách thành **từ điển mở ngược từ dược vật về thẳng bệnh án và phương tễ**.
+- **Về mật độ lâm sàng liên thông:** *Lý Thời Trân* dẫn *Thiên kim* tới **1.083 lượt** và *Trửu hậu* **688 lượt** — biến bộ sách thành **từ điển mở ngược từ dược vật về thẳng bệnh án và phương tễ**.
 
 ---
 
@@ -118,12 +118,12 @@ Ghép hai đại điển dược học trên cùng kệ *Đông y — Vận khí
 | *Phụ phương* | 1.408 | Kho phương thuốc thực chứng gắn ngay dưới từng vị |
 | *Tập giải* | 1.391 | Khảo cứu thổ sản, hình thái và nhận diện thật giả |
 | *Thích danh* | 1.323 | Chuẩn hóa tên chính và biệt danh địa phương |
-| *Tôn Tư Mạc / Thiên kim* | 1.144 | Nguồn phương tễ cổ được trích dẫn dày đặc nhất |
+| *Tôn Tư Mạc / Thiên kim* | 1.083 | Nguồn phương tễ cổ trích dẫn dày nhất (đã lọc tên cây) |
 | *Phát minh* | 961 | Lý giải cơ chế sâu theo âm dương ngũ hành |
-| *Tô Tụng / Đồ kinh* | 617 | Tham chiếu thực vật và địa lý dược học thời Tống |
-| *Cát Hồng / Trửu hậu* | 416 | Phương thuốc cấp cứu giản tiện thời Tấn |
+| *Cát Hồng / Trửu hậu* | 688 | Phương cấp cứu thời Tấn (chuẩn hóa dị tự chữ Hậu) |
+| *Tô Tụng / Đồ kinh* | 574 | Tham chiếu thực vật và địa lý dược học thời Tống |
 
-- **Chú ý phương pháp đếm:** Mọi con số trên đều được đo sau khi tách **71 dòng tên quyển cuối tệp** và áp dụng quy tắc chống đếm lặp tên kép (*như Đào Ẩn Cư, Trương Trọng Cảnh, Lý Đông Viên, Chu Đan Khê*).
+- **Chú ý phương pháp đếm:** Mọi con số trên đều được đo sau khi tách **71 dòng tên quyển cuối tệp** và gộp các cặp tên đứng liền cách nhau không quá 4 ký tự (*như Tôn Tư Mạc — Thiên kim, Tô Tụng — Đồ kinh, Cát Hồng — Trửu hậu, Khấu Tông Thích — Diễn nghĩa, Đường Thận Vi — Chứng loại, Vương Hảo Cổ — Hải Tạng*) và chuẩn hóa đầy đủ dị tự *Tứ Khố*.
 
 ---
 
@@ -159,10 +159,10 @@ Ghép hai đại điển dược học trên cùng kệ *Đông y — Vận khí
 | *Hỏa bộ* | Quyển 6 | 1 | Các loại lửa trị liệu và sao chế |
 | *Thổ bộ* | Quyển 7 | 1 | Đất, bùn, tro và khoáng thổ tự nhiên |
 | *Kim thạch bộ* | Quyển 8 đến 11 | 5 | Kim, Ngọc, Thạch thượng hạ và Lỗ thạch |
-| *Thảo bộ* | Quyển 12 đến 21 | 11 | Sơn, Phương, Thấp, Độc, Mạn, Thủy, Thạch, Đài, Tạp thảo |
+| *Thảo bộ* | Quyển 12 đến 21 | 11 | Sơn (thượng hạ), Phương, Thấp (thượng hạ), Độc, Mạn, Thủy, Thạch, Đài, Tạp thảo |
 | *Cốc bộ* | Quyển 22 đến 25 | 4 | Ma mạch đạo, Tắc túc, Đậu và Tạo nhưỡng |
-| *Thái bộ* | Quyển 26 đến 28 | 5 | Huân tân, Nhu hoạt, Lõa thái, Thủy thái và Chi nhĩ |
-| *Quả bộ* | Quyển 29 đến 33 | 6 | Ngũ quả, Sơn quả, Di quả, Vị, Lõa và Thủy quả |
+| *Thái bộ* | Quyển 26 đến 28 | 5 | Huân tân, Nhu hoạt, Lỏa thái, Thủy thái và Chi nhĩ |
+| *Quả bộ* | Quyển 29 đến 33 | 6 | Ngũ quả, Sơn quả, Di quả, Vị, Lỏa và Thủy quả |
 | *Mộc bộ* | Quyển 34 đến 37 | 6 | Hương, Kiều, Quán, Ngụ, Bào và Tạp mộc |
 | *Phục khí bộ* | Quyển 38 | 2 | Phục bạch và Khí vật |
 | *Trùng bộ* | Quyển 39 đến 42 | 4 | Noãn sinh (2 loại) và Hóa sinh, Thấp sinh |
@@ -186,4 +186,4 @@ Ghép hai đại điển dược học trên cùng kệ *Đông y — Vận khí
 - **Tác phẩm:** *Bản Thảo Cương Mục* (52 quyển *Tứ Khố Toàn Thư*, 104 tệp số hóa).
 - **Tác giả:** *Lý Thời Trân* (1518–1593; *Đề yếu* 6/1778).
 - **Quy mô:** **1.433.993 chữ Hán sạch / 91.405 dòng**, 16 bộ, 62 loại, **1.882 vị theo Tổng mục — Đề yếu** (*1.892 theo phép cộng Nguyên tự*).
-- **Giá trị cốt lõi:** **Thẩm sát bệnh cơ**, 8 thẻ chuẩn hóa dữ liệu, **3.738 lượt Thời Trân viết**, **1.144 lượt Thiên kim**, cầu nối đỉnh cao của kho dược học cổ điển trên kệ *Đông y — Vận khí*.
+- **Giá trị cốt lõi:** **Thẩm sát bệnh cơ**, 8 thẻ chuẩn hóa dữ liệu, **3.738 lượt Thời Trân viết**, **1.083 lượt Thiên kim**, cầu nối đỉnh cao của kho dược học cổ điển trên kệ *Đông y — Vận khí*.

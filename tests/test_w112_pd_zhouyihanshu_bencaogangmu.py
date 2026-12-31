@@ -178,7 +178,9 @@ def test_w112_domain_accuracy_and_scholarly_notes() -> None:
         assert req in zh, req
     bc = (_ROOT / "data" / "restored_books" / "kinh-dich-ban-thao-cuong-muc-ly-thoi-tran-pd" / "content.md").read_text(encoding="utf-8")
     bc_m = (_ROOT / "data" / "restored_books" / "kinh-dich-ban-thao-cuong-muc-ly-thoi-tran-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("1.433.993", "91.405", "Lý Thời Trân", "1.882", "1.892", "3.738", "1.144", "Thẩm sát bệnh cơ"):
+    for req in ("1.433.993", "91.405", "Lý Thời Trân", "1.882", "1.892", "3.738", "1.083", "688", "574", "149", "Thẩm sát bệnh cơ"):
         assert req in bc, req
     assert "Hồ Hứa" in zh_m and "Lý Thời Trân" in bc_m
     assert "ha_lac_hoang_cuc" not in zh and "dong_y_van_khi" not in bc
+    assert ".txt" not in zh and ".txt" not in bc
+    assert "12 nguyệt tương" in zh and "7 lượt" in zh
