@@ -3,16 +3,16 @@ import { ref, onMounted, watch, computed } from "vue";
 import { castThanSo, thanSoReportPdf, thanSoGlossary, thanSoCompatibility, thanSoCompatibilityPdf } from "../lib/api.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { URL_DRIVEN_PERSON_NAME } from "../composables/useBirthShare.js";
+import { activePerson } from "../stores/userDataStore.js";
+import ActivePersonBar from "./ActivePersonBar.vue";
 
 function formatThanSoError(err) {
-  const status = err?.status ?? Number(String(err?.message || "").match(/^HTTP (\d{3}):/)?.[1] || 0);
-  if (status === 429 || status === 401 || status === 402 || status === 403 || status >= 500) {
+  const status = err?.status ?? Number(String(err?.message || "").match(/^HTTP (\d{3})\b/)?.[1] || 0);
+  if (status === 0 || status === 429 || status === 401 || status === 402 || status === 403 || status >= 500) {
     return loiDeHieu(status);
   }
   return err?.message || loiDeHieu(status);
 }
-import { activePerson } from "../stores/userDataStore.js";
-import ActivePersonBar from "./ActivePersonBar.vue";
 
 const form = ref({
   name: "",

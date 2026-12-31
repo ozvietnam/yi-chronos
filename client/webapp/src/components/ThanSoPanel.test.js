@@ -474,4 +474,37 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(host.textContent).not.toContain("rate_limited");
     expect(host.textContent).not.toContain("retry_after_seconds");
   });
+
+  it("ẩn raw JSON khi tải PDF (/api/than-so/report-pdf) gặp HTTP 429", async () => {
+    if (app) { app.unmount(); app = null; }
+    if (host) { host.remove(); host = null; }
+    vi.resetModules();
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      if (String(url).includes("/api/than-so/glossary")) return tra({ numbers: {} });
+      if (String(url).includes("/api/than-so/cast")) return tra(MOCK_CAST);
+      if (String(url).includes("/api/than-so/report-pdf")) {
+        return {
+          ok: false,
+          status: 429,
+          text: async () => JSON.stringify({ ok: false, error: "rate_limited", retry_after_seconds: 12 }),
+        };
+      }
+      return tra({});
+    }));
+    await dung();
+    const nameInput = host.querySelector('.ts-form input[type="text"]');
+    const dateInput = host.querySelector('.ts-form input[type="date"]');
+    nameInput.value = "Nguyễn Văn An";
+    nameInput.dispatchEvent(new Event("input"));
+    dateInput.value = "1990-05-15";
+    dateInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    const pdfBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("PDF"));
+    pdfBtn.click();
+    await cho();
+    expect(host.textContent).toContain("Bạn vừa thử khá nhiều lần. Xin chờ một lát rồi thử lại.");
+    expect(host.textContent).not.toContain("rate_limited");
+  });
 });
