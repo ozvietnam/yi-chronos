@@ -11,7 +11,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 
 _EXPECTED_PDFS = (
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v12.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v13.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
@@ -118,8 +118,8 @@ def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
         rest = parts[1].strip()
         # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=... trước cả dạng shell và JSON
         while rest.startswith("--"):
-            _, _, rest = rest.partition(" ")
-            rest = rest.lstrip()
+            flag_parts = rest.split(None, 1)
+            rest = flag_parts[1].lstrip() if len(flag_parts) > 1 else ""
         tokens: list[str]
         if rest.startswith("["):
             parsed = json.loads(rest)
@@ -135,8 +135,12 @@ def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
             src_norm = _normalize_docker_dest(src)
             if src_norm == "data/published" or src_norm.startswith("data/published/"):
                 assert "*" not in src and "?" not in src and "[" not in src, src
-                if dest_norm == "embedded_data/published" or dest_norm.startswith("embedded_data/published/"):
+                if dest_norm == "embedded_data/published":
                     found.append(src_norm.removeprefix("data/published/"))
+                elif dest_norm.startswith("embedded_data/published/"):
+                    src_name = src_norm.removeprefix("data/published/")
+                    assert Path(dest_norm).name == Path(src_name).name, line
+                    found.append(src_name)
     return found
 
 
@@ -166,7 +170,7 @@ def test_extract_embedded_pdf_copies_edge_cases() -> None:
             "  data/published/a.pdf \\",
             "  ./data/published/b.pdf \\",
             "  embedded_data/published//",
-            'COPY --chown=app:app ["data/published/c.pdf", "./embedded_data/published"]',
+            'COPY --chown=app:app\t["data/published/c.pdf", "./embedded_data/published"]',
             "COPY data/published/e.pdf ./embedded_data/published/e.pdf",
             "COPY data/published-backup/*.pdf ./embedded_data/other/",
             "COPY data/published/d.pdf ./embedded_data/other/",

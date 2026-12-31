@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 33 Chuyên Khảo (v12.0)
+# Bát Tự Thực Chứng — Tổng Tập 35 Chuyên Khảo (v13.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 33 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử và đấu trường 4 quy tắc cổ điển sạch cụm.
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 35 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh và đối sánh Cùng Thông Bảo Giám trên 518.400 bộ.
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 33 Đợt (`TN1–TN74`, `132` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 35 Đợt (`TN1–TN78`, `140` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -56,10 +56,12 @@
 | **Đợt 31** | `TN69–TN70`: Kiểm định cụm lá (`MC` cấp lá, `bootstrap B = 10.000`, `CMH`, dấu nội lá, `5-fold GroupKFold`) cho *Nạp Âm Năm – Đại Vận* vs *Lục Xung* | 31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 32** | `TN71–TN72`: Thiên lệch độ dài ghi chép (`n_full = 0..3`, từ mất mát), `CMH` phân tầng, bỏ-từng-hành *Nạp Âm* & thứ tự lời bình trên `386` dòng | 32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 33** | `TN73–TN74`: Đấu trường `4` quy tắc cổ điển sạch cụm (`219 / 202` câu đầu, `7` lát cắt) & xác thực thứ tự tiểu sử (`entry_idx = 0, 1, 2+`) | 33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 34** | `TN75–TN76`: Giải mã trọn vẹn nghịch lý *Điều hầu* (`4` mùa, `5` hành, `3` dải độ vượng, `CMH` kép) & định lý va chạm *Nguyệt lệnh* (`120` ô + `40` lá Thiệu Vĩ Hoa) | 34-GIAI-MA-NGHICH-LY-DIEU-HAU-VA-DINH-LY-XUNG-NGUYET-LENH.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 35** | `TN77–TN78`: Đối sánh bản gốc *Cùng Thông Bảo Giám* (`101` ô), định lý va chạm `4` trụ trên `518.400` bộ & đấu trường `5-fold GroupKFold` | 35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN74` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN78` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -96,6 +98,8 @@
 | **Kiểm định cụm lá *Nạp Âm Năm – Đại Vận* (Đợt 31):** dấu nội lá sụp hoàn toàn về **`17` vs `17` (`0,00` điểm `%`, `p = 1,0000`)** trên `42` lá hỗn hợp; *Lục Xung* × *Nạp Âm* dạng cổng HOẶC (`(0,0) 62,92%` vs ba ô có cờ `35,29%–38,18%`) | Giữ ở **giả thuyết mở**: `MC` cấp lá `269`/`199` chưa vượt `Bonferroni` (`p_Bonf = 0,090895 / 0,084146`), dù `bootstrap` loại trừ `0` và `CMH p = 0,010541` | Nâng *Nạp Âm Năm – Đại Vận* thành luật sản phẩm chỉ từ `p` cấp dòng hoặc cho rằng hai cờ cộng dồn gấp đôi |
 | **Thiên lệch độ dài & thứ tự lời bình (Đợt 32):** `n_full >= 2` đạt `74,29%` tốt (`2/70 = 2,86%` mất mát) vs `n_full <= 1 46,84%` (`p = 0,000034`); câu đầu `59,82%` vs câu sau `41,32%` (`p = 0,000330`); `CMH` theo `n_full` giữ ý nghĩa (`Lục Xung p = 0,000052`, *Nạp Âm* `p = 0,008688`), `5/5` bỏ hành âm | Mọi phân tích sau bắt buộc phân tầng `n_full` và kiểm riêng `219` câu đầu mỗi lá (nơi *Nạp Âm* `109` dòng trượt `p = 0,303825`) | Gộp chung `n_full = 0..3` rồi suy diễn nhân quả (ở `n_full >= 2` *Lục Xung* phẳng về `0,00` điểm `%`) |
 | **Đấu trường `4` quy tắc sạch cụm & thứ tự tiểu sử (Đợt 33):** từ mất mát tăng **`15,98% → 32,74% → 42,59%`** (`+19,95` điểm `%`, `p = 0,000009`); *Điều hầu* tra thô dưới `50%` ở cả `7/7` lát cắt (`42,49%` / `41,10%` / `40,59%`); *Không Lục Xung* dẫn đầu `branch_353` (`59,21%`), `first_202` (`62,38%`), `n_full = 0` (`73,81%`) | Ngưỡng *Tòng `>= 80%`* vẫn là **giả thuyết mở** (`76` dòng `+19,00`, `p = 0,152714`; `36` câu đầu `+16,67`, `p = 0,481498`); kiểm *Điều hầu* đúng câu gốc *Cùng Thông Bảo Giám* ngoài *TTT* | Dùng bảng *Điều hầu* tra thô để chấm vận hoặc suy diễn ngược *"cứ trái Điều hầu là tốt"* |
+| **Giải mã nghịch lý *Điều hầu* & xung *Nguyệt lệnh* (Đợt 34):** `2` cơ chế tạo cú sụt `−14,94` điểm `%`: cực vượng `>= 80%` (**`11,43% vs 70,73%`**, **`−59,30` điểm `%`**, `MC p = 0,000050`, `83,33%` đánh ngược phe mình) & `120` ô `BANG_DIEU_HAU` đẩy xung *Nguyệt lệnh* lên **`14,17%`** (Hạ **`26,67%`**, Đông **`16,67%`**), kéo *Lục Xung* thực tế **`27,81% → 42,77%`** (`p = 0,003644`). Bỏ `>= 80%` và kiểm soát *Lục Xung*: **`OR = 0,9726, p = 0,909033`** (trung tính tuyệt đối!). Mẫu *Thiệu Vĩ Hoa* `15/40` (`37,50%`) xung đột với *Phù ức* | Kiểm trên cổ thư chuyên phái *Cùng Thông Bảo Giám* ngoài Nhậm Thiết Tiều xem *Điều hầu* có vượt trung tính trên dải `40%–80%` hay không | Nói *"cứ đi ngược Điều hầu là tốt"* hoặc áp cứng bảng *Điều hầu* lên lá cực vượng mà bỏ qua xung đột thế lá |
+| ***Cùng Thông Bảo Giám* gốc & định lý `518.400` bộ (Đợt 35):** trùng `98,02%` ít nhất `1` can (`55,45%` can đầu) và lặp lại y hệt nghịch lý (`44,39% vs 60,81%`; `40%–80%` phẳng `56,31% vs 57,89%`; `>= 80%` sụt **`−41,82` điểm `%`**). Toán tổ hợp **`518.400` bộ**: chọn chi thuộc hành *Điều hầu* chính đẩy xung `>= 1` trụ từ `29,39% →` **`33,89%`** (Hạ **`43,51%`**, `+14,12` điểm `%`; Đông **`35,81%`**, `+6,42` điểm `%`). `5-fold GroupKFold 202` câu đầu chỉ đạt **`AUROC = 0,5506–0,5767`** | Cần thêm tập kiểm chứng ngoài *Trích Thiên Tủy* trước khi thay đổi thứ tự ưu tiên trường phái; giữ giới hạn `AUROC ~0,55–0,58` công khai | Đổ lỗi nghịch lý cho lỗi in bảng Thiệu Vĩ Hoa hoặc kỳ vọng quy tắc cổ đơn giản dự báo `> 70%–80%` ngoài mẫu |
 
 ---
 
@@ -2813,3 +2817,133 @@ Cả `5/5` lần bỏ đều giữ hướng âm (`−13,78` đến `−24,70` đ
 | Thứ tự câu trong bộ `386` lời bình *Trích Thiên Tủy* phản ánh **thứ tự tiểu sử thật**: tỷ lệ từ mất mát tăng từ **`15,98%` → `32,74%` → `42,59%`** (`>= 1` vs `0`: **`+19,95` điểm `%`, `p = 0,000009`**) | Kiểm thử *Điều hầu* bằng đúng câu gốc *Cùng Thông Bảo Giám* kèm điều kiện có/không trong lá (thay vì tra thô theo hành trội của vận) trên nguồn cổ thư khác | Gộp chung câu đầu đời và câu cuối đời thành các mẫu độc lập ngang nhau |
 | Quy tắc *Điều hầu* tra thô theo hành trội **đứng cuối ở cả `7/7` lát cắt** (`38,57%–46,23%`; `all_386`: `42,49%`, `p thô = 0,004275`; `first_219`: `41,10%`, `p thô = 0,012881`) | — | Dùng bảng *Điều hầu* tra thô làm bộ chấm vận tự động hoặc suy diễn ngược *"cứ trái Điều hầu là gặp vận tốt"* |
 | *Không Lục Xung* dẫn đầu ở `branch_353` (`59,21%`), `first_202` (`62,38%`), `n_full = 0` (`73,81%`, `McNemar` thắng *Phù ức* `p = 0,013718`), và `n_full = 1` (`56,28%`) | Ngưỡng *Tòng `>= 80%`* vẫn là **giả thuyết mở**: trên `76` dòng (`36` câu đầu) đều giữ hướng dương (`+19,00 / +16,67` điểm `%`) nhưng trượt `Fisher` (`p = 0,152714 / 0,481498`) và `McNemar` (`p = 0,617719` trên `first_219`) | Coi mốc `80%` hay *Phù ức* tuyến tính là quy luật dự đoán đã thắng tuyệt đối trong sách cổ |
+
+## Chuyên khảo 34 — Giải Mã Nghịch Lý Điều Hầu & Va Chạm Nguyệt Lệnh
+
+> **Đợt 146 (`TN75–TN76`)** · Giải thích tận gốc vì sao phép tra *Điều hầu* (`BANG_DIEU_HAU`) chỉ đạt `40,59%–44,56%` ở Chuyên khảo 33 (`−14,94` điểm `%`!). Phân rã `386` / `353` dòng *Trích Thiên Tủy Xiển Vi* theo `4` mùa, `5` hành trội, `3` dải độ vượng (`<40%`, `40–80%`, `>=80%`), va chạm *Lục Xung*, kiểm định phân tầng kép `CMH` (`MC = 20.000` hoán vị, `SEED = 20261231`), và chứng minh **định lý va chạm *Nguyệt lệnh*** trên toàn bộ `120` ô `BANG_DIEU_HAU` + `40` lá mẫu Thiệu Vĩ Hoa · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+
+---
+
+### 1. Kết quả `TN75` — Hai nguyên nhân tạo nên cú sụt **`−14,94` điểm `%`** của *Điều hầu*
+
+### 1.1. Phân rã theo `4` mùa và `5` hành trội (loại trừ nghịch lý *Simpson* đơn giản)
+
+| Nhóm cắt lớp (`386` dòng) | Khớp *Điều hầu* → tốt | Không khớp → tốt | Chênh lệch | `Fisher p` thô |
+|---|---:|---:|---:|---:|
+| Mùa Xuân | `30/64` (`46,88%`) | `32/57` (`56,14%`) | `−9,27` điểm `%` | `0,363790` |
+| **Mùa Hạ** | **`17/48` (`35,42%`)** | **`31/52` (`59,62%`)** | **`−24,20` điểm `%`** | **`0,017622`** |
+| Mùa Thu | `16/27` (`59,26%`) | `22/37` (`59,46%`) | `−0,20` điểm `%` | `1,000000` |
+| **Mùa Đông** | **`20/49` (`40,82%`)** | **`32/52` (`61,54%`)** | **`−20,72` điểm `%`** | **`0,047154`** |
+
+Cả **`4/4` mùa** và **`5/5` hành trội** (*Mộc* `−1,40`, *Thổ* `−5,71`, *Hỏa* `−15,44`, *Thủy* `−18,10`, *Kim* `−19,23` điểm `%`) đều mang dấu âm hoặc gần `0`; đặc biệt **cú sụt tập trung toàn bộ ở hai mùa khí hậu cực đoan là *Hạ* (`−24,20` điểm `%`) và *Đông* (`−20,72` điểm `%`)**, trong khi *Thu* phẳng tuyệt đối (`−0,20` điểm `%`).
+
+### 1.2. Nguyên nhân 1 — Va chạm trực diện với vùng *Cực vượng / Tòng* (`phe >= 80%`)!
+
+| Dải độ vượng `phe` (`386` dòng) | Khớp *Điều hầu* → tốt | Không khớp → tốt | Chênh lệch | `Fisher p` thô |
+|---|---:|---:|---:|---:|
+| Yếu (`< 40%`) | `22/53` (`41,51%`) | `36/67` (`53,73%`) | `−12,22` điểm `%` | `0,202188` |
+| **Cân bằng (`40%–80%`)** | **`57/100` (`57,00%`)** | **`52/90` (`57,78%`)** | **`−0,78` điểm `%`** | **`1,000000`** |
+| **Cực vượng (`>= 80%`)** | **`4/35` (`11,43%`)** | **`29/41` (`70,73%`)** | **`−59,30` điểm `%`** | **`< 0,000001`** |
+
+- Trên **`353` dòng có *Địa chi***: dải `40%–80%` gần bằng nhau tuyệt đối (`57,78%` vs `58,33%`, `−0,56` điểm `%`, `p = 1,000000`); dải **`>= 80%`** lao dốc **`4/28` (`14,29%`) vs `26/38` (`68,42%`)** (`−54,14` điểm `%`, `p = 0,000014`).
+- **Kiểm tra độ bền riêng nhóm `>= 80%`:**
+  - `MC` hoán vị `20.000` lần: **`p = 0,000050`**.
+  - Khi **loại sạch *Lục Xung*** (`46` dòng): vẫn sụt **`2/15` (`13,33%`) vs `22/31` (`70,97%`)**, chênh **`−57,63` điểm `%`**, `Fisher p = 0,000370`.
+  - Khi chỉ giữ **câu đầu tiên mỗi lá** (`36` dòng, `0` tương quan cụm): **`3/11` (`27,27%`) vs `17/25` (`68,00%`)**, chênh `−40,73` điểm `%`, `Fisher p = 0,033512`.
+  - **Đối chiếu sạch cụm `202` câu đầu theo `3` dải độ vượng** *(trước khi kiểm soát Lục Xung)*: dưới `40%` là `17/34` (`50,00%`) vs `23/34` (`67,65%`, `−17,65` điểm `%`, `p = 0,217680`); `40%–80%` là `29/50` (`58,00%`) vs `35/50` (`70,00%`, `−12,00` điểm `%`, `p = 0,297560`); `>= 80%` là `3/9` (`33,33%`) vs `17/25` (`68,00%`, `−34,67` điểm `%`, `p = 0,115709`).
+  - *(Cần lưu ý: dải `>= 80%` là `76` dòng / `36` lá trong sách cổ Nhậm Thiết Tiều — phản ánh triết lý «thuận thế không nghịch thế» của riêng tác giả, không phải bằng chứng nhân quả đời thực.)*
+
+### 1.3. Nguyên nhân 2 — Khớp *Điều hầu* tự kéo tỷ lệ *Lục Xung* tăng vọt **`+14,96` điểm `%`**!
+
+- Trên **`353` dòng có *Địa chi***:
+  - Khi **khớp *Điều hầu***: **`71/166` (`42,77%`)** gặp *Lục Xung* bản mệnh!
+  - Khi **không khớp *Điều hầu***: chỉ **`52/187` (`27,81%`)** gặp *Lục Xung* (**`+14,96` điểm `%`**, **`Fisher p = 0,003644`**).
+  - Xung trực tiếp chi **Tháng** (*Nguyệt lệnh*): `28/166` (`16,87%`) vs `20/187` (`10,70%`, `p = 0,119208`).
+- **Phép kiểm quyết định (`CMH` loại nhóm `>= 80%`, phân tầng theo *Lục Xung*):**
+  - Khi **bỏ `phe >= 80%` và kiểm soát *Lục Xung***: **`χ² = 0,0131`**, **`OR = 0,9726`**, **`p = 0,909033`**!
+  - Tức là toàn bộ hiệu ứng *"ngược dấu"* của *Điều hầu* trên lá thường **tan biến sạch về đúng `OR = 0,9726` (trung tính tuyệt đối)**.
+  - *(Đối chiếu thêm: `CMH` toàn bộ `353` dòng phân tầng theo «Lục Xung» còn `OR = 0,6793, p = 0,078331`; phân tầng kép `phe × xung` còn `OR = 0,6590, p = 0,054049`; riêng `CMH` phân tầng theo `phe 386` dòng đạt `p = 0,001857` vì chưa tách «Lục Xung».)*
+
+---
+
+### 2. Kết quả `TN76` — Định lý va chạm *Nguyệt lệnh* trên `120` ô `BANG_DIEU_HAU` & `40` lá Thiệu Vĩ Hoa
+
+| Phép đo cấu trúc (thuần toán học, không phụ thuộc sách *TTT*) | Giá trị đo được | Kỳ vọng ngẫu nhiên | Ghi chú |
+|---|---:|---:|---|
+| Xác suất chọn đều `1` chi thuộc hành *Điều hầu* chính xung **chi Tháng** (`120` ô) | **`14,17%`** | `8,33%` | Gấp **`1,70×`** mức ngẫu nhiên |
+| Riêng **Mùa Hạ** (`30` ô) | **`26,67%`** | `8,33%` | Gấp **`3,20×`**! (*Thủy* xung *Ngọ / Tỵ*) |
+| Riêng **Mùa Đông** (`30` ô) | **`16,67%`** | `8,33%` | Gấp **`2,00×`**! (*Hỏa* xung *Tý / Hợi*) |
+| Riêng **Mùa Xuân** (`30` ô) | `8,33%` | `8,33%` | Đúng bằng mức ngẫu nhiên |
+| Riêng **Mùa Thu** (`30` ô) | `5,00%` | `8,33%` | Thấp hơn mức ngẫu nhiên |
+| Lá *Trích Thiên Tủy* cực vượng (`>= 80%`): *Điều hầu* đánh ngược phe mình | **`30/36` (`83,33%`)** | — | Va chạm trực diện *Tòng cách* |
+| Mẫu *Thiệu Vĩ Hoa* (`40` lá): *Điều hầu* chính ngược phe *Phù ức* | **`15/40` (`37,50%`)** | — | Hơn `1/3` lá mẫu xung đột nội bộ |
+
+---
+
+### 3. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Nghịch lý *Điều hầu* (`40,59%–44,56%` ở Chuyên khảo 33) được **giải mã trọn vẹn bởi `2` cơ chế**: **(1)** va chạm *Cực vượng / Tòng* (`>= 80%`: **`11,43%` vs `70,73%`**, **`−59,30` điểm `%`**, `MC p = 0,000050`; `83,33%` lá `>= 80%` bị đánh ngược phe mình); **(2)** định lý toán học trên `120` ô `BANG_DIEU_HAU` đẩy xác suất xung *Nguyệt lệnh* lên **`14,17%`** (mùa Hạ **`26,67%` = `3,20×`**, mùa Đông **`16,67%` = `2,00×`**) và kéo *Lục Xung* thực tế từ `27,81%` lên **`42,77%`** (`p = 0,003644`) | Kiểm tra lại nếu có cổ thư chuyên theo phái *Cùng Thông Bảo Giám* độc lập (ngoài Nhậm Thiết Tiều) xem quy tắc *Điều hầu* có vượt trung tính trên dải `40%–80%` hay không | Nói *"cứ đi ngược Điều hầu là tốt"* — thực tế **khi bỏ nhóm `>= 80%` và kiểm soát *Lục Xung*, `CMH` của *Điều hầu* bằng `OR = 0,9726` (`p = 0,909033`, hoàn toàn trung tính)**! |
+| Trên dải cân bằng **`40%–80%`**, *Điều hầu* hoàn toàn phẳng (**`57,00%` vs `57,78%`, `p = 1,000000`**; có *Địa chi*: `57,78%` vs `58,33%`, `p = 1,000000`) | — | Áp cứng bảng *Điều hầu* lên lá cực vượng mà không kiểm tra xung đột với thế của lá (ngay trên `40` lá mẫu Thiệu Vĩ Hoa đã có **`37,50%`** xung đột trực diện với *Phù ức*) |
+
+## Chuyên khảo 35 — Đối Sánh Cùng Thông Bảo Giám & Định Lý 518.400 Bộ
+
+> **Đợt 147 (`TN77–TN78`)** · Đối chiếu trực tiếp bản gốc *Cùng Thông Bảo Giám* (`101` ô) với bảng Thiệu Vĩ Hoa (`BANG_DIEU_HAU`, `120` ô), chứng minh **định lý va chạm *Lục Xung* trên cả `4` trụ** bằng quét chính xác toàn bộ **`518.400` bộ Bát Tự hợp lệ**, và chạy đấu trường ngoài mẫu `5-fold GroupKFold` (nhóm theo lá) trên `353` dòng và `202` câu đầu sạch cụm · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+
+---
+
+### 1. Kết quả `TN77` — Tái lập nghịch lý ngay trên bản gốc *Cùng Thông Bảo Giám* & định lý `518.400` bộ
+
+### 1.1. *Cùng Thông Bảo Giám* (`101` ô) vs `BANG_DIEU_HAU` (`120` ô)
+
+- **Độ phủ & trùng khớp:** *Cùng Thông Bảo Giám* thiếu **`19` ô** so với `BANG_DIEU_HAU`: *Kỷ* thiếu `9` tháng (`4–12`), *Đinh* thiếu `5` tháng (`6, 8, 9, 10, 12`), *Mậu* thiếu `4` tháng (`1, 2, 11, 12`), và *Ất* thiếu `1` tháng (`12`). Trong `101` ô chung:
+  - Trùng ít nhất `1` can: **`99/101` (`98,02%`)**.
+  - Trùng đúng **can đầu tiên**: chỉ **`56/101` (`55,45%`)**; trùng **hành đầu tiên**: **`57/101` (`56,44%`)**.
+- **Nghịch lý lặp lại y hệt trên bản gốc *Cùng Thông Bảo Giám* (`353/386` dòng thuộc `101` ô phủ — khác tập `353` dòng có *Địa chi*):**
+  - Toàn tập phủ: `91/205` (`44,39%`) vs `90/148` (`60,81%`), **`−16,42` điểm `%`**, `Fisher p thô = 0,002550`.
+  - **Dải cân bằng `40%–80%`:** `58/103` (`56,31%`) vs `44/76` (`57,89%`), **`−1,58` điểm `%`**, `Fisher p = 0,879253` (hoàn toàn phẳng!).
+  - **Dải cực vượng `>= 80%`:** `10/42` (`23,81%`) vs `21/32` (`65,62%`), **`−41,82` điểm `%`**, `Fisher p thô = 0,000390`.
+  - *Kết luận:* nghịch lý phát hiện ở Chuyên khảo 34 **không** phải do lỗi chép bảng Thiệu Vĩ Hoa, mà bắt nguồn từ xung đột nguyên lý giữa phép *Điều hầu* (*Cùng Thông Bảo Giám*) và triết lý *thuận thế* (*Trích Thiên Tủy*).
+
+### 1.2. Định lý va chạm *Lục Xung* trên cả `4` trụ trên toàn bộ **`518.400` bộ Bát Tự**
+
+| Mùa sinh | Xác suất chi hành *Điều hầu* chính xung `>= 1` trụ | Xác suất chọn ngẫu nhiên `1` chi | Chênh lệch (điểm `%`) |
+|---|---:|---:|---:|
+| **Toàn bộ `518.400` bộ** | **`33,89%`** | **`29,39%`** | **`+4,49`** *(tính trên số chưa làm tròn)* |
+| **Mùa Hạ** | **`43,51%`** | `29,39%` | **`+14,12`** |
+| **Mùa Đông** | **`35,81%`** | `29,39%` | **`+6,42`** |
+| Mùa Xuân | `29,28%` | `29,39%` | `−0,12` *(tính trên số chưa làm tròn)* |
+| Mùa Thu | `26,94%` | `29,39%` | `−2,45` |
+
+Chỉ từ toán tổ hợp thuần túy (chưa đụng tới bất kỳ lời bình nào!), chọn một *Địa chi* thuộc hành *Điều hầu* chính vào mùa Hạ làm **tăng xác suất xung ít nhất `1` trong `4` trụ bản mệnh thêm `+14,12` điểm `%` (`43,51%` vs `29,39%`)**, mùa Đông tăng **`+6,42` điểm `%` (`35,81%` vs `29,39%`)**.
+
+---
+
+### 2. Kết quả `TN78` — Đấu trường ngoài mẫu `5-fold GroupKFold` (giới hạn khiêm tốn của mọi mô hình cổ điển)
+
+| Tập / Mô hình hồi quy logistic `L2` (tách cụm theo lá) | `AUROC` | `Log-Loss` | Độ chính xác |
+|---|---:|---:|---:|
+| `353` dòng (`209` lá) · *Phù ức* | `0,4836` | `0,6964` | `50,99%` |
+| `353` dòng · *Tòng `>= 80%`* | `0,5166` | `0,6919` | `54,96%` |
+| `353` dòng · *Không Lục Xung* | `0,5494` | `0,6798` | `59,21%` |
+| `353` dòng · *Không Xung + Phù ức* | `0,5652` | `0,6834` | `59,21%` |
+| `353` dòng · *Không Xung + Tòng `>= 80%`* *(thăm dò)* | `0,5776` | `0,6785` | `59,21%` |
+| `353` dòng · *Không Xung + Điều hầu* *(âm)* | **`0,5847`** | **`0,6762`** | `59,21%` |
+| `202` câu đầu sạch cụm · *Phù ức* | `0,4870` | `0,6714` | `61,39%` |
+| `202` câu đầu · *Tòng `>= 80%`* | `0,5080` | `0,6713` | `61,39%` |
+| `202` câu đầu · *Không Lục Xung* | `0,5247` | `0,6622` | `58,42%` |
+| `202` câu đầu · *Không Xung + Phù ức* | `0,5618` | `0,6592` | `61,88%` |
+| `202` câu đầu · *Không Xung + Tòng `>= 80%`* *(thăm dò)* | `0,5506` | `0,6621` | **`65,84%`** |
+| `202` câu đầu · *Không Xung + Điều hầu* *(âm)* | **`0,5767`** | **`0,6577`** | `65,35%` |
+
+*(Cần lưu ý: ngưỡng nền lớp đa số trên `202` câu đầu là `61,39%`; cả «Phù ức» và «Tòng >= 80%» đơn lẻ đều đạt `61,39%` chủ yếu do dự báo nhãn đa số. Riêng mô hình «Không Xung + Điều hầu (âm)» học được trọng số âm cho Điều hầu ngay trong các phần huấn luyện trên Trích Thiên Tủy — phần lớn do nhóm cực vượng `>= 80%` kéo xuống — nên chỉ có giá trị mô tả trần trong bộ sách cổ này. Ngay cả tổ hợp `2` biến tốt nhất ngoài mẫu cũng chỉ đạt `AUROC = 0,55–0,58` — mức cải thiện rất khiêm tốn và hoàn toàn chưa chứng minh khả năng dự đoán đời sống thật.)*
+
+---
+
+### 3. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Trên **`518.400` bộ Bát Tự hợp lệ**, chọn chi thuộc hành *Điều hầu* chính tự đẩy xác suất xung `>= 1` trụ bản mệnh lên **`33,89%`** vs `29,39%` ngẫu nhiên (**Mùa Hạ `43,51%`**, **`+14,12` điểm `%`**; **Mùa Đông `35,81%`**, **`+6,42` điểm `%`**) | Tổng hợp thêm dữ liệu kiểm chứng **ngoài** *Trích Thiên Tủy* (ví dụ cổ thư phái *Cùng Thông Bảo Giám* hoặc *Tử Bình Chân Thuyên*) trước khi cân nhắc thay đổi thứ tự ưu tiên giữa các trường phái | Đổ lỗi nghịch lý *Điều hầu* cho lỗi in bảng Thiệu Vĩ Hoa — bản gốc *Cùng Thông Bảo Giám* (`101` ô, trùng `98,02%` ít nhất `1` can, `55,45%` can đầu) cũng cho **`44,39%` vs `60,81%`**, phẳng ở `40%–80%` (`56,31%` vs `57,89%`) và sụt **`−41,82` điểm `%`** ở `>= 80%` |
+| Trên `202` câu đầu sạch cụm (`5-fold GroupKFold`), ngay cả tổ hợp `2` biến tốt nhất cũng chỉ đạt **`AUROC = 0,5506–0,5767`** (so với `0,50` tung đồng xu) | Tiếp tục ghi rõ giới hạn `AUROC ~0,55–0,58` khi biên tập ấn bản tổng tập `v13.0` | Kỳ vọng các quy tắc cổ điển đơn giản dự báo chính xác cao từng chặng vận (`> 70%–80%`) ngoài mẫu trên lá số mới |

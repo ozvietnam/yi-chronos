@@ -296,11 +296,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 33 Chuyên Khảo (v12.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 35 Chuyên Khảo (v13.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 33 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử và đấu trường 4 quy tắc cổ điển sạch cụm.",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf",
+            description="Tổng hợp 35 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh và đối sánh Cùng Thông Bảo Giám trên 518.400 bộ.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v13.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -336,6 +336,8 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md", "Chuyên khảo 31 — Kiểm Định Cụm Lá Nạp Âm Năm–Đại Vận vs Lục Xung"),
                 ("docs/nghien-cuu-bat-tu/32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md", "Chuyên khảo 32 — Thiên Lệch Độ Dài Ghi Chép & Thứ Tự Lời Bình"),
                 ("docs/nghien-cuu-bat-tu/33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md", "Chuyên khảo 33 — Đấu Trường 4 Quy Tắc Sạch Cụm & Thứ Tự Tiểu Sử"),
+                ("docs/nghien-cuu-bat-tu/34-GIAI-MA-NGHICH-LY-DIEU-HAU-VA-DINH-LY-XUNG-NGUYET-LENH.md", "Chuyên khảo 34 — Giải Mã Nghịch Lý Điều Hầu & Va Chạm Nguyệt Lệnh"),
+                ("docs/nghien-cuu-bat-tu/35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md", "Chuyên khảo 35 — Đối Sánh Cùng Thông Bảo Giám & Định Lý 518.400 Bộ"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:

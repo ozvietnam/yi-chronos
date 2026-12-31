@@ -1,0 +1,345 @@
+{
+  "dot": 36,
+  "scope": "Kiểm toán 3 mô-đun sống (tong_cach_route, vuong_suy_dao_nghich, nu_menh) trên toàn bộ 518.400 bộ hợp lệ (+ phát hiện lỗi sai dấu 'Tỉ Kiên' vs 'Tỷ Kiên'), đối chiếu 4 phép chọn Dụng thần trên trọn 61 lá Thiệu Vĩ Hoa (40+15+6), và kiểm định tong_cach/vuong_suy trên 386/219 dòng Trích Thiên Tủy",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn79_live_modules_518400": {
+    "total_charts": 518400,
+    "tong_cach_route": {
+      "total_is_tong": 8965,
+      "pct_is_tong": 1.73,
+      "by_path": {
+        "TÒNG_TÀI": {
+          "count": 1199,
+          "pct": 0.23
+        },
+        "TÒNG_SÁT": {
+          "count": 1112,
+          "pct": 0.21
+        },
+        "TÒNG_VƯỢNG": {
+          "count": 2524,
+          "pct": 0.49
+        },
+        "TÒNG_CƯỜNG": {
+          "count": 4130,
+          "pct": 0.8
+        }
+      },
+      "note": "Trong thong_can.py, trọng số nhỏ nhất khác 0 là 1,5 (Kho Mộ / chi cùng hành) nên điều kiện dm_too_weak (score < 1,5) trùng khít score == 0,0 (vô căn)."
+    },
+    "vuong_suy_dao_nghich": {
+      "total_triggered": 46656,
+      "pct_triggered": 9.0,
+      "by_state": {
+        "thai_vuong": {
+          "count": 29716,
+          "pct": 5.73
+        },
+        "cuc_vuong": {
+          "count": 4401,
+          "pct": 0.85
+        },
+        "thai_suy": {
+          "count": 11763,
+          "pct": 2.27
+        },
+        "cuc_suy": {
+          "count": 776,
+          "pct": 0.15
+        }
+      },
+      "threshold_spec_mismatch": {
+        "docstring_lines_18_21": "thai_vuong>=40%, cuc_vuong>=50%, thai_suy<=10%, cuc_suy<=5%",
+        "code_lines_183_191": "thai_vuong: support>=65% & dm>=35%; cuc_vuong: support>=80% & dm>=35%; thai_suy: support<=18%; cuc_suy: support<=10%",
+        "display_label_lines_209_213": "thai_vuong '>=50%', cuc_vuong '>=75%', thai_suy '<=18%', cuc_suy '<=10%'"
+      }
+    },
+    "nu_menh_exact_518400": {
+      "quan_sat_vo_can": {
+        "count": 23942,
+        "pct": 4.62
+      },
+      "thuong_quan_khac_quan": {
+        "count": 12817,
+        "pct": 2.47
+      },
+      "quan_an_can_bang": {
+        "count": 178018,
+        "pct": 34.34
+      },
+      "phong_luu_buggy_ti_kien": {
+        "count": 13898,
+        "pct": 2.68
+      },
+      "phong_luu_fixed_ty_kien": {
+        "count": 50009,
+        "pct": 9.65
+      },
+      "phong_luu_missed_count": 36111,
+      "phong_luu_missed_pct_of_true": 72.21,
+      "ty_kien_typo_bug": {
+        "thap_than_emits": [
+          "Tỷ Kiên",
+          "Kiếp Tài",
+          "Thiên Ấn",
+          "Chính Ấn"
+        ],
+        "nu_menh_looks_up": [
+          "Tỉ Kiên",
+          "Tỉ Kiếp",
+          "Kiếp Tài",
+          "Kiêu Thần"
+        ],
+        "dead_keys": [
+          "Tỉ Kiên",
+          "Tỉ Kiếp",
+          "Kiêu Thần"
+        ]
+      }
+    },
+    "nu_menh_sample_2000_with_do_vuong": {
+      "n": 2000,
+      "by_type": {
+        "an_trong_thuc_thuong_khinh": {
+          "count": 176,
+          "pct": 8.8
+        },
+        "nhuoc_co_an_khong_thuc": {
+          "count": 90,
+          "pct": 4.5
+        },
+        "nhuoc_thuc_thuong_vuong_khong_an": {
+          "count": 43,
+          "pct": 2.15
+        },
+        "quan_an_can_bang": {
+          "count": 733,
+          "pct": 36.65
+        },
+        "quan_qua_vuong_than_nhuoc": {
+          "count": 104,
+          "pct": 5.2
+        },
+        "quan_sat_vo_can": {
+          "count": 94,
+          "pct": 4.7
+        },
+        "tai_giai_an_khac": {
+          "count": 450,
+          "pct": 22.5
+        },
+        "thuc_thuong_ti_kiep_tai": {
+          "count": 48,
+          "pct": 2.4
+        },
+        "thuong_quan_khac_quan": {
+          "count": 43,
+          "pct": 2.15
+        }
+      }
+    },
+    "parity_check_200": {
+      "tong_counts": {
+        "TÒNG_VƯỢNG": 2
+      },
+      "vs_counts": {
+        "thai_vuong": 11,
+        "thai_suy": 4,
+        "cuc_vuong": 1
+      },
+      "nm_phong_luu_buggy_hits": 8
+    }
+  },
+  "tn80_external_svh_61_and_ttt_386": {
+    "svh_61": {
+      "ch5_40": {
+        "group": "ch5_40",
+        "n": 40,
+        "vn_match": "21/29",
+        "vn_match_pct": 72.41,
+        "phu_uc_c1_hit": 17,
+        "phu_uc_c1_hit_pct": 42.5,
+        "phu_uc_c1_ky": 7,
+        "phu_uc_c1_ky_pct": 17.5,
+        "c1_or_c2_hit": 31,
+        "c1_or_c2_hit_pct": 77.5,
+        "dh1_hit": 22,
+        "dh1_hit_pct": 55.0,
+        "dh1_ky": 3,
+        "dh1_ky_pct": 7.5,
+        "c12_or_dh1_hit": 36,
+        "c12_or_dh1_hit_pct": 90.0,
+        "dh_conflict_phu_uc": 15,
+        "dh_conflict_phu_uc_pct": 37.5,
+        "n_ctbg_covered": 37,
+        "ctbg1_hit": 15,
+        "ctbg1_hit_pct": 40.54,
+        "ctbg1_ky": 9,
+        "ctbg1_ky_pct": 24.32,
+        "ctbg_conflict_phu_uc": 19,
+        "ctbg_conflict_phu_uc_pct": 51.35,
+        "tong_cach_triggered": 1,
+        "vuong_suy_paradox_triggered": 5
+      },
+      "ch13_15": {
+        "group": "ch13_15",
+        "n": 15,
+        "vn_match": "11/15",
+        "vn_match_pct": 73.33,
+        "phu_uc_c1_hit": 6,
+        "phu_uc_c1_hit_pct": 40.0,
+        "phu_uc_c1_ky": 1,
+        "phu_uc_c1_ky_pct": 6.67,
+        "c1_or_c2_hit": 9,
+        "c1_or_c2_hit_pct": 60.0,
+        "dh1_hit": 5,
+        "dh1_hit_pct": 33.33,
+        "dh1_ky": 0,
+        "dh1_ky_pct": 0.0,
+        "c12_or_dh1_hit": 11,
+        "c12_or_dh1_hit_pct": 73.33,
+        "dh_conflict_phu_uc": 8,
+        "dh_conflict_phu_uc_pct": 53.33,
+        "n_ctbg_covered": 12,
+        "ctbg1_hit": 3,
+        "ctbg1_hit_pct": 25.0,
+        "ctbg1_ky": 2,
+        "ctbg1_ky_pct": 16.67,
+        "ctbg_conflict_phu_uc": 8,
+        "ctbg_conflict_phu_uc_pct": 66.67,
+        "tong_cach_triggered": 1,
+        "vuong_suy_paradox_triggered": 1
+      },
+      "ch23_6": {
+        "group": "ch23_6",
+        "n": 6,
+        "vn_match": "6/6",
+        "vn_match_pct": 100.0,
+        "phu_uc_c1_hit": 2,
+        "phu_uc_c1_hit_pct": 33.33,
+        "phu_uc_c1_ky": 0,
+        "phu_uc_c1_ky_pct": 0.0,
+        "c1_or_c2_hit": 2,
+        "c1_or_c2_hit_pct": 33.33,
+        "dh1_hit": 4,
+        "dh1_hit_pct": 66.67,
+        "dh1_ky": 0,
+        "dh1_ky_pct": 0.0,
+        "c12_or_dh1_hit": 5,
+        "c12_or_dh1_hit_pct": 83.33,
+        "dh_conflict_phu_uc": 3,
+        "dh_conflict_phu_uc_pct": 50.0,
+        "n_ctbg_covered": 5,
+        "ctbg1_hit": 0,
+        "ctbg1_hit_pct": 0.0,
+        "ctbg1_ky": 0,
+        "ctbg1_ky_pct": 0.0,
+        "ctbg_conflict_phu_uc": 3,
+        "ctbg_conflict_phu_uc_pct": 60.0,
+        "tong_cach_triggered": 1,
+        "vuong_suy_paradox_triggered": 2
+      },
+      "all_61": {
+        "group": "all_61",
+        "n": 61,
+        "vn_match": "38/50",
+        "vn_match_pct": 76.0,
+        "phu_uc_c1_hit": 25,
+        "phu_uc_c1_hit_pct": 40.98,
+        "phu_uc_c1_ky": 8,
+        "phu_uc_c1_ky_pct": 13.11,
+        "c1_or_c2_hit": 42,
+        "c1_or_c2_hit_pct": 68.85,
+        "dh1_hit": 31,
+        "dh1_hit_pct": 50.82,
+        "dh1_ky": 3,
+        "dh1_ky_pct": 4.92,
+        "c12_or_dh1_hit": 52,
+        "c12_or_dh1_hit_pct": 85.25,
+        "dh_conflict_phu_uc": 26,
+        "dh_conflict_phu_uc_pct": 42.62,
+        "n_ctbg_covered": 54,
+        "ctbg1_hit": 18,
+        "ctbg1_hit_pct": 33.33,
+        "ctbg1_ky": 11,
+        "ctbg1_ky_pct": 20.37,
+        "ctbg_conflict_phu_uc": 30,
+        "ctbg_conflict_phu_uc_pct": 55.56,
+        "tong_cach_triggered": 3,
+        "vuong_suy_paradox_triggered": 8
+      }
+    },
+    "ttt_386": {
+      "n_charts": 219,
+      "tong_chart_paths": {
+        "TÒNG_CƯỜNG": 5,
+        "TÒNG_VƯỢNG": 10,
+        "TÒNG_SÁT": 1,
+        "TÒNG_TÀI": 1
+      },
+      "vs_chart_states": {
+        "cuc_vuong": 13,
+        "thai_vuong": 15,
+        "cuc_suy": 1,
+        "thai_suy": 3
+      },
+      "all_386": {
+        "label": "all_386",
+        "n_rows": 386,
+        "tong_rows": 38,
+        "tong_charts": 17,
+        "tong_dung_eval": {
+          "fav_1": 15,
+          "n_1": 20,
+          "pct_1": 75.0,
+          "fav_0": 4,
+          "n_0": 18,
+          "pct_0": 22.22,
+          "diff_pp": 52.78,
+          "fisher_p": 0.002918
+        },
+        "vs_rows": 70,
+        "vs_charts": 32,
+        "vs_suggested_eval": {
+          "fav_1": 17,
+          "n_1": 20,
+          "pct_1": 85.0,
+          "fav_0": 19,
+          "n_0": 50,
+          "pct_0": 38.0,
+          "diff_pp": 47.0,
+          "fisher_p": 0.000463
+        }
+      },
+      "first_219": {
+        "label": "first_219",
+        "n_rows": 219,
+        "tong_rows": 17,
+        "tong_charts": 17,
+        "tong_dung_eval": {
+          "fav_1": 11,
+          "n_1": 14,
+          "pct_1": 78.57,
+          "fav_0": 0,
+          "n_0": 3,
+          "pct_0": 0.0,
+          "diff_pp": 78.57,
+          "fisher_p": 0.029412
+        },
+        "vs_rows": 32,
+        "vs_charts": 32,
+        "vs_suggested_eval": {
+          "fav_1": 9,
+          "n_1": 11,
+          "pct_1": 81.82,
+          "fav_0": 11,
+          "n_0": 21,
+          "pct_0": 52.38,
+          "diff_pp": 29.44,
+          "fisher_p": 0.13885
+        }
+      }
+    }
+  }
+}
