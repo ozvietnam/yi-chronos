@@ -152,6 +152,10 @@ def test_w35_domain_accuracy_and_scholarly_notes() -> None:
         "Y Xuyên Dịch Truyện",
         "Trình Di",
         "1099",
+        "Hiệp Châu",
+        "Đồng Nhân 6-2",
+        "Dĩ Nhật",
+        "Bí – Tổn – Ích – Tùy",
         "Thể Dụng Nhất Nguyên",
         "Hiển Vi Vô Gian",
         "Dương Thời",
@@ -164,12 +168,14 @@ def test_w35_domain_accuracy_and_scholarly_notes() -> None:
         "Tập Khảm",
         "Cấn Chỉ",
         "Vô Ngã",
-        "Tổn Hạ Ích Thượng",
         "Trí Mệnh Toại Chí",
         "Vị Tế",
         "Từ Điển 4 Cột",
     ):
         assert req in yc, f"Missing marker in YichuanYizhuan: {req}"
+    assert "Tùy 9-2" not in yc
+    assert "Giáp Châu" not in yc
+    assert "Trình Truyền" not in yc
 
     by = (_ROOT / "data" / "restored_books" / "kinh-dich-chu-dich-ban-nghia-chu-hy-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -186,10 +192,14 @@ def test_w35_domain_accuracy_and_scholarly_notes() -> None:
         "Quái Biến Đồ",
         "Thệ Nghi",
         "49 cọng",
+        "Tứ Doanh",
         "Quy Kỳ Ư Lặc",
         "18 biến",
         "Dụng Cửu",
         "Dụng Lục",
+        "Tùy chi thời nghĩa đại hỹ tai",
+        "Vị Tế Sơ Lục",
+        "Hệ Từ Thượng",
         "Vương Túc",
         "Hàm Tốc Hằng Cửu",
         "Cảm tốc thường cửu",
@@ -197,3 +207,6 @@ def test_w35_domain_accuracy_and_scholarly_notes() -> None:
         "Kim thả khuyết chi",
     ):
         assert req in by, f"Missing marker in ZhouyiBenyi: {req}"
+    assert "Ký Tế Sơ Lục" not in by
+    assert "hồ thất kỳ chính" not in by
+    assert "Tư Doanh" not in by

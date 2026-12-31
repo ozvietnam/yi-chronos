@@ -24,8 +24,8 @@ Ngay đầu sách (*Đồ Mục*) bày đủ **9 Đồ Bản** làm nền tảng
 - **Đồ 7 & 8 · Văn Vương Bát Quái Thứ Tự & Phương Vị (Hậu Thiên Học):** Phụ mẫu lục tử (*Càn Khôn → Tam Nam Tam Nữ*) vận chuyển 4 mùa từ phương Đông Chấn (*Đế Xuất Hồ Chấn*).
 - **Đồ 9 · Quái Biến Đồ (Tổ Hợp Âm Dương Chặt Chẽ):** Lập bảng toàn thể 64 quẻ biến theo số lượng hào Âm – Dương:
 - **1 Âm 1 Dương (mỗi loại 6 quẻ):** Đều từ **Phục** *(1 dương)* hoặc **Cấu** *(1 âm)* tới *(Bác · Tỷ · Dự · Khiêm · Sư · Phục; Quải · Đại Hữu · Tiểu Súc · Lý · Đồng Nhân · Cấu)*.
-- **2 Âm 2 Dương (mỗi loại 15 quẻ):** Từ **Lâm** *(2 dương)* hoặc **Độn** *(2 âm)* tới *(Di · Truân · Chấn · Minh Di · Khảm · Kiển · Cấn · Tấn · Tụy · Quán · Lâm; Đại Quá · Đỉnh · Tốn · Tụng · Ly · Khuê · Đoài · Nhu · Đại Súc · Đại Tráng · Độn)*.
-- **3 Âm 3 Dương (20 quẻ mỗi nhóm):** Đều từ **Thái** hoặc **Bĩ** tới *(Tổn · Tiết · Quy Muội · Bí · Ký Tế · Phong · Phệ Hạp · Tùy · Ích · Cổ · Tỉnh · Hằng · Vị Tế · Khốn · Hoán · Lữ · Hàm · Tiệm · Bĩ)*.
+- **2 Âm 2 Dương (mỗi loại 15 quẻ):** Từ **Lâm** *(Di · Truân · Chấn · Minh Di · Lâm · Mông · Khảm · Giải · Thăng · Cấn · Kiển · Tiểu Quá · Tấn · Tụy · Quán)* hoặc **Độn** *(Đại Quá · Đỉnh · Tốn · Tụng · Độn · Cách · Ly · Gia Nhân · Vô Vọng · Đoài · Khuê · Trung Phu · Nhu · Đại Súc · Đại Tráng)*.
+- **3 Âm 3 Dương (20 quẻ mỗi nhóm):** Đều từ **Thái** hoặc **Bĩ** tới *(Thái · Tổn · Tiết · Quy Muội · Bí · Ký Tế · Phong · Phệ Hạp · Tùy · Ích · Cổ · Tỉnh · Hằng · Vị Tế · Khốn · Hoán · Lữ · Hàm · Tiệm · Bĩ)*.
 - **4 Âm 4 Dương (mỗi loại 15 quẻ) & 5 Âm 5 Dương (mỗi loại 6 quẻ):** Từ **Đại Tráng · Quán** hoặc **Quải · Bác** biến tới!
 - **Lời Tổng Kết Cuối Đồ Mục Của Chu Hy (Tách Bốn Tầng Tác Giả):** *Có Dịch tự nhiên của Trời Đất · có Dịch của Phục Hy (vô văn tự, chỉ có Đồ Họa) · có Dịch của Văn Vương Chu Công · và có Dịch của Khổng Tử* — **người đọc phải tùy bản văn mà hiểu rõ**, tuyệt đối không lấy lời giải thích của Khổng Tử áp đặt thành nguyên ý Văn Vương!
 
@@ -42,9 +42,9 @@ Ngay đầu sách (*Đồ Mục*) bày đủ **9 Đồ Bản** làm nền tảng
 
 ### Thệ Nghi — Nghi Thức & Thuật Toán 18 Biến Của Chu Hy
 Thiên **Thệ Nghi** miêu tả chính xác tới từng tấc bàn thờ và từng ngón tay phép bói cỏ thi cổ:
-- **Bày biện Thệ Thất:** Chọn phòng sạch mở cửa hướng Nam, đặt giường giữa phòng (dài 5 thước, rộng 3 thước); ống đựng 50 cọng cỏ thi bọc lụa màu huân túi đen đường kính 3 tấc đặt trên bệ phía Bắc; đặt tấm **Mộc Cách** dài suốt giường cao 1 thước phía Nam ống cỏ chia **2 đại khắc** cách nhau 1 thước và **3 tiểu khắc** ở phía Tây cách nhau 5 tấc; đặt lư hương, hộp hương phía Nam Mộc Cách; trải nghiên nước bút mực **hoàng tất bản** phía Đông lư hương; người bói trai khiết áo mũ xoay mặt **hướng Bắc** vái lạy.
+- **Bày biện Thệ Thất:** Chọn phòng sạch mở cửa hướng Nam, đặt giường giữa phòng (dài 5 thước, rộng 3 thước); ống đựng 50 cọng cỏ thi bọc lụa màu huân túi đen đường kính 3 tấc đặt trên bệ phía Bắc; đặt tấm **Mộc Cách** dài suốt giường cao 1 thước phía Nam ống cỏ chia **2 đại khắc** cách nhau 1 thước và **3 tiểu khắc** ở phía Tây cách nhau 5 tấc; đặt lư hương, hộp hương phía Nam Mộc Cách; trải nghiên nước, bút mực, bảng sơn vàng **hoàng tất bản** phía Đông lư hương; người bói trai khiết áo mũ xoay mặt **hướng Bắc** vái lạy.
 - **Khấn Mệnh Từ & Trừ 1 Còn 49:** Cầm 50 cọng hơ qua hương khấn *«Giả nhĩ thái thệ hữu thường»* rồi dùng tay phải trả **1 cọng** lại ống *(tượng Thái Cực)*, tay trái phải chia đôi **49 cọng** vào 2 đại khắc (**Phân Nhị Tượng Lưỡng**).
-- **Quy Trình 3 Lần Đổi = 1 Hào (Tư Doanh Tứ Thời · Quy Kỳ Ư Lặc):** Gài 1 cọng ở kẽ út trái (**Quải Nhất**), đếm từng 4 bên trái (**Điệp Tứ**), gài số dư 1–4 vào kẽ giữa **ngón áp út và ngón út** (**Quy Kỳ Ư Lặc**); đếm từng 4 bên phải rồi gài số dư vào kẽ **ngón giữa và ngón áp út** (**Tái Lặc**). Hợp cả Quải + 2 Lặc thành số dư **Biến 1 = 5 (Kỳ · 3 phần) hoặc 9 (Ngẫu · 1 phần)** đặt ở Tiểu Khắc thứ 1; gộp phần còn lại (44 hoặc 40) lặp lại **Biến 2** và **Biến 3** thu **4 (Kỳ) hoặc 8 (Ngẫu)**.
+- **Quy Trình 3 Lần Đổi = 1 Hào (Tứ Doanh Tứ Thời · Quy Kỳ Ư Lặc):** Gài 1 cọng ở kẽ út trái (**Quải Nhất**), đếm từng 4 bên trái (**Điệp Tứ**), gài số dư 1–4 vào kẽ giữa **ngón áp út và ngón út** (**Quy Kỳ Ư Lặc**); đếm từng 4 bên phải rồi gài số dư vào kẽ **ngón giữa và ngón áp út** (**Tái Lặc**). Hợp cả Quải + 2 Lặc thành số dư **Biến 1 = 5 (Kỳ · 3 phần) hoặc 9 (Ngẫu · 1 phần)** đặt ở Tiểu Khắc thứ 1; gộp phần còn lại (44 hoặc 40) lặp lại **Biến 2** và **Biến 3** thu **4 (Kỳ) hoặc 8 (Ngẫu)**.
 - **Vạch Hào Trên Bảng Sơn Vàng:** **3 Kỳ (5+4+4=13, còn 36) → Lão Dương 9 [O · Trùng]** · **2 Kỳ 1 Ngẫu (17, còn 32) → Thiếu Âm 8 [— — · Sách]** · **2 Ngẫu 1 Kỳ (21, còn 28) → Thiếu Dương 7 [— · Đơn]** · **3 Ngẫu (9+8+8=25, còn 24) → Lão Âm 6 [X · Giao]**. Đủ **18 biến** hoàn thành cả 6 hào từ dưới lên trên!
 
 ---
@@ -55,8 +55,8 @@ Thiên **Thệ Nghi** miêu tả chính xác tới từng tấc bàn thờ và t
 ### Cốt Lõi Khác Biệt Của Chu Hy: Từ Ngữ Kinh Văn Vốn Sinh Ra Để Chiêm Bốc
 Khác hoàn toàn với lối giảng thuần đạo lý của *Trình Truyện*, Chu Hy đọc từng câu của Văn Vương và Chu Công dưới góc nhìn **Tượng – Chiêm thực tế cho người gieo quẻ**:
 - **Càn (6 Hào · Dụng Cửu):** Hào **9-2** (*Kiến long tại điền · Lợi kiến đại nhân*) phân làm 2 trường hợp chủ-khách rõ rệt: người hỏi nếu là kẻ có đức Cửu Nhị thì lợi gặp bậc đại nhân ngôi 9-5; người bình thường chiêm được chỉ là lợi gặp bậc đại nhân tại thế dưới đồng! Hào **9-3** chỉ rõ *Quân tử chỉ người đi chiêm* biết lo sợ giữ mình không tai họa. Đặc biệt **Dụng Cửu «Kiến quần long vô thủ cát»**: bói được **cả 6 hào Càn đều biến sang Khôn**, Dương không dám đứng đầu muôn vật nên cát lành!
-- **Khôn (Lý Sương · Văn Ngôn & Dụng Lục):** Văn Ngôn 6-2 chú chữ *Trình Truyện* nói dưới chữ *Chủ* bị sót chữ *Lợi*; **Văn Ngôn** *«Cái ngôn thuận dã»* đính chính chữ cổ **Thuận – Thận** thông dụng, ở đây phải đọc là **Thận** *(biện biệt từ lúc mới chớm)*. **Dụng Lục «Lợi vĩnh trinh · Dĩ đại chung dã»** giải cả 6 hào Âm đều biến thành Dương (lấy *Lợi Trinh* của Càn nhưng thiếu *Nguyên Hanh* vì khởi từ Âm nhu!).
-- **Tùy (Trạch Lôi Tùy) — Sửa Chữ «Thời» Theo Vương Túc:** Trong Thoán Truyện *«Nhi thiên hạ tùy chi · Tùy chi nghĩa đại hỹ tai»*, Chu Hy ghi rõ **theo bản Vương Túc** đổi chữ *Thời* thành **Chi** làm căn cứ văn hiến chuẩn!
+- **Khôn (Lý Sương · Văn Ngôn & Dụng Lục):** Ở **đoạn mở đầu Khôn Văn Ngôn** (*Hậu đắc chủ nhi hữu thường*), Chu Hy dẫn *Trình Truyện* nói dưới chữ *Chủ* nên có chữ *Lợi*; ở **Sơ Lục** *(Lý sương kiên băng chí · Cái ngôn thuận dã)* đính chính chữ cổ **Thuận – Thận** thông dụng, ở đây phải đọc là **Thận** *(biện biệt từ lúc mới chớm)*; còn **Lục Nhị** giải *Trực kỳ chính dã · Phương kỳ nghĩa dã*. **Dụng Lục «Lợi vĩnh trinh · Dĩ đại chung dã»** giải cả 6 hào Âm đều biến thành Dương (lấy *Lợi Trinh* của Càn nhưng thiếu *Nguyên Hanh* vì khởi từ Âm nhu!).
+- **Tùy (Trạch Lôi Tùy) — Theo Vương Túc Đổi «Thời» Thành «Chi» & «Chi Thời»:** Trong Thoán Truyện câu thứ nhất *«Nhi thiên hạ tùy thời»*, Chu Hy theo **bản Vương Túc** đổi chữ *Thời* thành **Chi** (*Nhi thiên hạ tùy chi*); câu kế *«Tùy thời chi nghĩa đại hỹ tai»*, bản Vương Túc chuyển chữ *Thời* xuống sau chữ *Chi* thành **«Tùy chi thời nghĩa đại hỹ tai»**, Chu Hy đều tán thành chọn theo!
 - **Phục (Địa Lôi Phục — Hai Cách Tính «Thất Nhật Lai Phục»):** Giảng hào 1 Dương sau Thuần Khôn tháng 10 tích lũy hơn tháng tới tháng **Thập Nhất Nguyệt (11)** mới thành thể quay lại; xét từ **Cấu** *(tháng 5 nhất âm)* đi qua đúng **7 hào (Thất Hào)** thành nhất dương Phục ở đầu chu kỳ tự nhiên (**Thất Nhật** là hạn kỳ bói dự báo sự trở lại!).
 
 ---
@@ -66,27 +66,27 @@ Khác hoàn toàn với lối giảng thuần đạo lý của *Trình Truyện*
 
 ### Hạ Kinh Từ Hàm Đến Vị Tế — Bảo Lưu Tối Đa Phán Đoán Bốc Phệ
 - **Hàm (Sơn Trạch Hàm):** Trình bày rõ cách Khổng Tử trong *Thoán Truyện* mượn cả **Quái Thể · Quái Đức · Quái Tượng** và thêm cả **Quái Biến** (*Nhu thượng cương hạ*); hào 1–6 từ ngón chân cái (*Mẫu*), bắp chân (*Phì*), đùi (*Cổ*), lưng (*Mũi*), hàm lưỡi minh họa phép xem Tượng cơ thể người theo từng tầng hào.
-- **Hằng & Thăng — Chữ «Thuận» và «Thận» Theo Vương Túc:** Tại **Thăng** Đại Tượng *«Địa trung sinh mộc, Thăng · Quân tử dĩ thuận đức tích tiểu dĩ cao đại»*, Chu Hy trích **bản Vương Túc** viết **Thận Đức** *(cẩn thận tích đức nhỏ)* rõ nghĩa hơn hẳn, giống trường hợp Văn Ngôn Khôn!
+- **Thăng — Chữ «Thuận» và «Thận» Theo Vương Túc:** Tại **Thăng** Đại Tượng *«Địa trung sinh mộc, Thăng · Quân tử dĩ thuận đức tích tiểu dĩ cao đại»*, Chu Hy trích **bản Vương Túc** viết **Thận Đức** *(cẩn thận tích đức nhỏ)* rõ nghĩa hơn hẳn, giống trường hợp Văn Ngôn Sơ Lục quẻ Khôn!
 - **Quải (Trạch Thiên Quải):** Nhấn mạnh lời răn 5 hào Dương quyết trừ 1 hào Âm: phải chính danh tuyên tội triều đình, kêu gọi đồng tâm và **tự trị phần tư trong ấp trước** chớ cậy sức võ làm bừa.
-- **Vô Vọng · Đại Súc · Tổn · Ích · Cách · Đỉnh:** Khẳng định lại quẻ *Đỉnh* hoàn toàn mượn **Tượng Vạc** (Sơ là chân chỉ ra ngoài, 2–3–4 là bụng chứa thực, 5 là tai vàng, Thượng là quai ngọc) làm quy chuẩn chiêm tụng quan chức – ẩm thực – cải cách.
+- **Vô Vọng · Đại Súc · Tổn · Ích · Cách · Đỉnh:** Khẳng định lại quẻ *Đỉnh* hoàn toàn mượn **Tượng Vạc** (Sơ là chân vạc *hạ âm vi túc*, 2–3–4 là bụng chứa thực, 5 là tai vàng, Thượng là quai ngọc) làm quy chuẩn chiêm tụng quan chức – ẩm thực – cải cách.
 
 ### Đính Chính Văn Tự Hiếm Ở Cuối Quyển 2 (Ký Tế & Vị Tế)
-- **Ký Tế «Hanh Tiểu Lợi Trinh»:** Chu Hy chỉ ra câu Thoán *«Ký Tế hanh tiểu giả hanh dã»* bị thiếu sót một chữ **Tiểu** ở trên câu kinh (*đúng ra là Ký Tế hanh, Tiểu hanh — đại việc đã thông, việc nhỏ hanh thông tiếp tục giữ chính mà phòng loạn lúc cuối*).
-- **Vị Tế Sơ Lục Tiểu Tượng «Diệc Bất Tri Cực Dã»:** Vì chữ **Cực** chẳng ăn vần với phần trên dưới *(hồ thất kỳ chính trong toàn quẻ)*, Chu Hy ngờ chữ gốc là **Kính** (*Diệc bất tri kính dã*), song theo kỷ luật nghiêm cẩn của cổ học: **«Kim thả khuyết chi»** — giữ nguyên chữ nghi vấn chứ không tự tiện sửa bừa kinh văn!
+- **Ký Tế «Hanh Tiểu Lợi Trinh»:** Chu Hy chỉ ra kinh văn đúng ra nên viết là *«Ký Tế tiểu hanh»*, và câu Thoán *«Ký Tế hanh tiểu giả hanh dã»* nghi bị rụng mất một chữ **Tiểu** dưới chữ *Tế* (*đáng ra là Ký Tế tiểu hanh, tiểu giả hanh dã* — đại việc đã thông, việc nhỏ hanh thông tiếp tục giữ chính mà phòng loạn lúc cuối).
+- **Vị Tế Sơ Lục Tiểu Tượng «Diệc Bất Tri Cực Dã»:** Vì chữ **Cực** không hiệp vần với phần trên dưới (*khảo thượng hạ vận diệc bất hiệp*), Chu Hy ngờ chữ gốc là **Kính** (*Diệc bất tri kính dã*), song theo kỷ luật nghiêm cẩn của cổ học: **«Kim thả khuyết chi»** *(cũng chép Lệnh thả khuyết chi)* — giữ nguyên chữ nghi vấn chứ không tự tiện sửa bừa kinh văn!
 
 ---
 
 <!-- page 6 -->
 ## 7. Quyển 3 — Hệ Từ Thượng Hạ · Thái Cực Sinh Lưỡng Nghi & Toán Học Đại Diễn
 
-### Hệ Từ Thượng (12 Chương) — Cương Lĩnh Tạo Hóa Và Toán Điệp Thi
+### Hệ Từ Thượng (12 Chương) — Cương Lĩnh Tạo Hóa, Toán Điệp Thi & Văn Ngôn Trùng Xuất
 - **Chương 1–3 (Thái Cực – Âm Dương – Tứ Lệ Từ Chiêm):** Trời cao đất thấp định vị Càn Khôn; *Cương Nhu tương ma → Bát Quái tương đãng*; rõ rệt nghĩa từng từ bói kinh điển (**Cát Hung** = được mất · **Hối Lận** = lỗi nhỏ · **Vô Cữu** = khéo sửa lỗi; *Ưu hối lận tồn hồ giới · Chấn vô cữu tồn hồ hối*).
+- **Chương 8 (Văn Ngôn Trùng Xuất · Tiết Sơ Cửu · Giải Lục Tam):** Chỉ ra chính xác phần giải thích *Kháng Long Hữu Hối* cuối Chương 8 Hệ Từ Thượng vốn thuộc thiên *Văn Ngôn* được chép lặp lại ở đây, đồng thời giảng rành rọt *Tiết Sơ Cửu (Bất xuất hộ đình)* và *Giải Lục Tam (Phụ thả thừa)*.
 - **Chương 9 (Đại Diễn Chi Số 50 · Thái Dương 9 · Thiếu Âm 8 · Thiếu Dương 7 · Thái Âm 6):** Công bố rành mạch lý số gốc từ Hà Đồ: **50 = Thiên 5 nhân Địa 10**, dùng 49 diễn 18 biến thu 1 trong 4 kết quả dư **4 (= Kỳ · viên 1 vi 3 lấy đủ 3)** và **8 (= Ngẫu · phương 1 vi 4 lấy nửa = 2)**; cộng 3 lần dư suy ra đúng **13 (36 ÷ 4 = 9 · Lão Dương)**, **17 (32 ÷ 4 = 8 · Thiếu Âm)**, **21 (28 ÷ 4 = 7 · Thiếu Dương)**, **25 (24 ÷ 4 = 6 · Lão Âm)** — **tất cả tự nhiên phát sinh chứ không phải sức khéo của con người nhào nặn!**
 - **Chương 11 (Thị Cố Dịch Hữu Đại Cực · Thị Sinh Lưỡng Nghi):** Ghi chú đọc chữ **Đại Cực** theo âm **Thái**, giải thích: **Dịch là biến hóa Âm Dương, Thái Cực là cái Lý của sự biến hóa ấy**, rồi theo luật *«Nhất mỗi sinh Nhị»* tự nhiên tuần tự **1 → 2 (Lưỡng Nghi) → 4 (Tứ Tượng) → 8 (Bát Quái)** — không mảy may trí xảo gượng gạo! Đọc thêm chú dẫn thẳng về sách *Dịch Học Khải Mông*.
 
-### Hệ Từ Hạ (12 Chương) — Chế Khí Thượng Tượng, Dương Quẻ Âm Quẻ & Văn Ngôn Trùng Xuất
-- **Chương 3–4 (Chế Khí Thượng Tượng · Dương Nhất Quân Nhị Dân):** Giải thích **Dương quẻ đa Âm (Chấn Khảm Cấn = 5 nét)** lấy **1 Quân 2 Dân** là đạo quân tử; **Âm quẻ đa Dương (Tốn Ly Đoài = 4 nét)** lấy **2 Quân 1 Dân** là đạo tiểu nhân!
-- **Chương 5 & 8 (Văn Ngôn Trùng Xuất):** Chỉ ra chính xác phần giải thích *Kháng Long Hữu Hối* ở Chương 8 vốn thuộc thiên *Văn Ngôn* được chép lặp lại trong Hệ Từ Hạ, tách rạch ròi lời giải *Tiết Sơ Cửu (Bất xuất hộ đình)* và *Giải Lục Tam (Phụ thả thừa)*.
+### Hệ Từ Hạ (12 Chương) — Chế Khí Thượng Tượng & Dương Quẻ Âm Quẻ
+- **Chương 2 & 4 (Chế Khí Thượng Tượng ở Chương 2 · Dương Nhất Quân Nhị Dân ở Chương 4):** Chương 2 bàn thánh nhân phỏng Tượng chế 13 khí cụ (*Võng Lưới Lý → Thư Khế Quải*); Chương 4 giải thích **Dương quẻ đa Âm (Chấn Khảm Cấn = 5 nét)** lấy **1 Quân 2 Dân** là đạo quân tử; **Âm quẻ đa Dương (Tốn Ly Đoài = 4 nét)** lấy **2 Quân 1 Dân** là đạo tiểu nhân!
 
 ---
 
@@ -96,7 +96,7 @@ Khác hoàn toàn với lối giảng thuần đạo lý của *Trình Truyện*
 ### Thuyết Quái Truyện (11 Chương) — Tam Thiên Lưỡng Địa & Đối Chiếu Tiên – Hậu Thiên
 - **Chương 1 · Tam Thiên Lưỡng Địa Nhi Ỷ Số:** Trời tròn đường kính 1 chu vi 3 (dùng cả 3 = **Tham Thiên**) · Đất vuông đường kính 1 chu vi 4 lấy một nửa 2 đường đối (dùng 2 = **Lưỡng Địa**) — 3 lần lẻ thành **3+3+3 = 9**, 3 lần chẵn thành **2+2+2 = 6**, 2 chẵn 1 lẻ = **7**, 2 lẻ 1 chẵn = **8**!
 - **Chương 3–4 · Phục Hy Tiên Thiên («Dịch Nghịch Số Dã»):** Trích **Thiệu Tử (Thiệu Ung)**: Càn Nam Khôn Bắc Ly Đông Khảm Tây Đoài Đông Nam Chấn Đông Bắc Tốn Tây Nam Cấn Tây Bắc; *Sổ Vãng Giả Thuận* (Chấn → Ly → Đoài → Càn đếm quẻ đã sinh) · *Tri Lai Giả Nghịch* (Tốn → Khảm → Cấn → Khôn suy quẻ chưa sinh) — phép lập 64 quẻ đi theo thứ tự *Càn Đoài Ly Chấn Tốn Khảm Cấn Khôn* đều là **Nghịch Số**!
-- **Chương 5–6 · Văn Vương Hậu Thiên («Đế Xuất Hồ Chấn»):** Ghi trung thực án chú khoa học cực quý của Chu Hy: **«Thử chương sở suy quái vị chi thuyết đa vị tường giả»** *(nhiều chỗ luận phương vị chương này chưa rõ ràng, không ép giải bừa!)* — đồng thời bảo lưu các *Dật Tượng Cửu Gia* cuối Chương 11 *(gồm Long · Trực · Y · Ngôn ở Càn; Tẫn · Mê · Phương · Nang ở Khôn; Dương · Quán ở Tốn; Cung · Luật · Đống · Tùng Cức · Hồ · Tật Lê ở Khảm; Tẫn Ngưu ở Ly)*.
+- **Chương 5–6 · Văn Vương Hậu Thiên («Đế Xuất Hồ Chấn»):** Ghi trung thực án chú khoa học cực quý của Chu Hy: **«Thử chương sở suy quái vị chi thuyết đa vị tường giả»** *(nhiều chỗ luận phương vị chương này chưa rõ ràng, không ép giải bừa!)* — đồng thời bảo lưu đầy đủ *Dật Tượng Cửu Gia* cuối Chương 11 *(gồm Long · Trực · Y · Ngôn ở Càn; Tẫn · Mê · Phương · Nang · Thường · Hoàng · Bạch · Tương ở Khôn; Ngọc · Hộc · Cổ ở Chấn; Dương · Quán ở Tốn; Cung · Luật · Khả · Đống · Tùng Cức · Hồ · Tật Lê · Chất Cốc ở Khảm; Tẫn Ngưu ở Ly; Tỵ · Hổ · Hồ ở Cấn; Thường · Phụ Giáp ở Đoài)*.
 
 ### Tự Quái & Tạp Quái — Đính Chính Chữ «Hàm Tốc · Hằng Cửu» Theo Bản Tống Ngô Cách
 - **Tự Quái Truyện:** Chia rõ Thượng Kinh tới *Ly* và Hạ Kinh từ *Hàm* tới *Vị Tế* theo quy luật nối tiếp nhân quả luân thường.
@@ -121,13 +121,13 @@ Hai bộ tác phẩm thời Tống hợp thành đỉnh cao Kinh Dịch cổ h�
 ---
 
 <!-- page 9 -->
-## 10. Thực Hành Kết Hợp «Trình Truyền – Chu Nghĩa» Trong Nghiên Cứu & Ứng Dụng
+## 10. Thực Hành Kết Hợp «Trình Truyện – Chu Nghĩa» Trong Nghiên Cứu & Ứng Dụng
 
 ### Quy Trình Ba Bước Đọc Đúng Một Quẻ Dịch Theo Tiêu Chuẩn Cổ Học
 Dựa trên tổng hòa phương pháp của cả hai bộ sách kinh điển đời Tống trong Kho Kinh Dịch:
 - **Bước 1 — Định Khung Tượng & Quẻ Gốc (Chu Dịch Bản Nghĩa):** Mở đúng quẻ Thượng/Hạ Quái, kiểm xem **Bản Quái (Trinh) hay Chi Quái (Hối)** theo 0–6 hào động từ phép bói *Thệ Nghi 49 cọng*, xác định **Chiêm Từ gốc** (*Nguyên Hanh Lợi Trinh · Cát Hung Hối Lận*) và phân biệt rõ hào động là **lão 9/6 (biến)** hay **thiếu 7/8 (bất biến)** trước khi gán giải!
 - **Bước 2 — Đọc Thời Thế & Đạo Lý Của Hào (Y Xuyên Dịch Truyện):** Đặt lá quẻ đã xác định vào bối cảnh **Thời (Thời Trung · Tùy Thời Thủ Nghĩa)** xem vị trí hào có *Đắc Vị · Đắc Trung · Hữu Ứng* hay không; xét đạo quân thần, cha con, vợ chồng và bài học tự tu giữa nghịch cảnh (*Khốn · Kiển · Cấn*).
-- **Bước 3 — Kiểm Chứng Đối Chiếu Hán Dịch (Lý Đỉnh Tộ · Chu Dịch Tập Giải):** Khi gặp chỗ *Bản Nghĩa* chú *«Vị tường»* (khuyết văn như Ký Tế Sơ Lục hay Tạp Quái cuối), tra lại mạch *Hán Tượng Số* (*Ngu Phiên · Tuân Sảng · Trịnh Huyền*) để biết gốc hình tượng cổ *(như Hỗ Thể · Tiêu Tức · Bàng Thông)* trước khi tự suy đoán.
+- **Bước 3 — Kiểm Chứng Đối Chiếu Hán Dịch (Lý Đỉnh Tộ · Chu Dịch Tập Giải):** Khi gặp chỗ *Bản Nghĩa* chú *«Vị tường»* (khuyết văn như Vị Tế Sơ Lục hay Tạp Quái cuối), tra lại mạch *Hán Tượng Số* (*Ngu Phiên · Tuân Sảng · Trịnh Huyền*) để biết gốc hình tượng cổ *(như Hỗ Thể · Tiêu Tức · Bàng Thông)* trước khi tự suy đoán.
 
 ### Kết Nối Hoàn Hảo Tam Giác Kinh Dịch Trong Thư Viện Cổ Tịch
 Bộ tứ **Chu Dịch Lược Lệ (Vương Bật) → Chu Dịch Tập Giải (Lý Đỉnh Tộ) → Y Xuyên Dịch Truyện (Trình Di) → Chu Dịch Bản Nghĩa (Chu Hy) & Dịch Học Khải Mông Thông Thích (Chu Hy · Hồ Phương Bình)** hợp thành trọn vẹn mạch truyền thừa 1.100 năm từ Hán – Ngụy – Đường đến Nam Tống – Nguyên. Mọi độc giả và bộ công cụ tra cứu từ điển 4 cột nay có thể truy xuất liên thông cả **Tượng Số Hán Học**, **Nghĩa Lý Tống Học** lẫn **Chiêm Phệ Cổ Pháp** trên cùng một nền văn bản chính thống công cộng.
@@ -149,4 +149,4 @@ Bộ tứ **Chu Dịch Lược Lệ (Vương Bật) → Chu Dịch Tập Giải 
 
 ### Tuyên Bố Trung Thực Ấn Bản Tống 1265 & Phiên Bản Tứ Khố
 - **Minh bạch hiện vật bản Tứ Khố:** Ấn bản trung thực với bản *Chu Dịch Bản Nghĩa* chép trong *Khâm Định Tứ Khố Toàn Thư* *(dựa bản Tống Hàm Thuần Ất Sửu 1265 của Ngô Cách do Lưu Hoành hiệu chính)*; giải thích rõ sự khác biệt giữa bản gốc 12 quyển (chỉ gồm 9 Đồ ở đầu, 5 Dịch Tán và Thệ Nghi ở cuối) với hệ bản điện tử Tứ Khố hiện lưu *(gồm đủ Đề Yếu · Tự · 9 Đồ · Quái Ca · Thệ Nghi cùng 4 quyển Kinh – Truyện)*.
-- **Giữ nguyên các ghi chú bản cổ:** Bảo lưu đủ chú phản thiết, đối chiếu bản *Vương Túc*, án dẫn *Trình Truyện* ở Khôn Văn Ngôn (*chữ Lợi thiếu sau chữ Chủ*), chú cổ chữ *Thuận–Thận* thông dụng, chú trùng xuất của *Văn Ngôn* ở Hệ Từ Hạ và toàn bộ phần *Cửu Gia Dật Tượng* cuối Thuyết Quái.
+- **Giữ nguyên các ghi chú bản cổ:** Bảo lưu đủ chú phản thiết, đối chiếu bản *Vương Túc*, án dẫn *Trình Truyện* ở đoạn đầu Khôn Văn Ngôn (*chữ Lợi thiếu sau chữ Chủ*), chú cổ chữ *Thuận–Thận* thông dụng ở Khôn Sơ Lục, chú trùng xuất của *Văn Ngôn* ở Chương 8 Hệ Từ Thượng và toàn bộ phần *Cửu Gia Dật Tượng* cuối Thuyết Quái.
