@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-charles-bell-giai-phau-1844-pd",
+  "title_vi": "Giải phẫu và Triết lý Biểu cảm (Charles Bell, 1844)",
+  "title_orig": "The Anatomy and Philosophy of Expression (1844 / 1893)",
+  "author": "Sir Charles Bell (1774–1842) · Internet Archive",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/anatomyphilosoph00bell",
+    "https://archive.org/download/anatomyphilosoph00bell/anatomyphilosoph00bell_djvu.txt"
+  ],
+  "monograph_count": 8,
+  "total_pages": 11,
+  "pdf_bytes": 363951,
+  "chars": 15980
+}

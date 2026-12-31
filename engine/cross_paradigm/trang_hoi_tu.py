@@ -905,7 +905,7 @@ def build_trang_hoi_tu(
                 "bai_cuc": f"{bc.get('duong_am', '?')} {bc.get('cuc_so', '?')} ({bc.get('nguyen', '?')})",
                 "tiet_khi": km.get("tiet_khi_vn"),
                 "cach_cuc_count": len(km.get("cach_cuc_detected") or []),
-                "summary_vi": f"{bc.get('duong_am', '?')} cục {bc.get('cuc_so', '?')} ({km.get('tiet_khi_vn') or '?'}), {len(km.get('cach_cuc_detected') or [])} cách cục.",
+                "summary_vi": f"{bc.get('duong_am', '?')} {bc.get('cuc_so', '?')} ({km.get('tiet_khi_vn') or '?'}), {len(km.get('cach_cuc_detected') or [])} cách cục.",
             }
 
         km_sum = _run_school("ky_mon", _run_ky_mon, errors)

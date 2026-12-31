@@ -216,9 +216,22 @@ def thiet_ban_nguyen_hoi(req: NguyenHoiRequest) -> dict:
     return {"status": "ok", "method": "元会运世法(一)", "source": SOURCE_REF, **r}
 
 
+_PUBLIC_CONF_LABELS = {
+    "mineru-only": "ban_quet_don",
+    "uncertain-qwen": "can_doi_chieu_them",
+}
+
+
 @router.get("/stats")
 def thiet_ban_stats() -> dict:
-    return {"status": "ok", "method": METHOD_ID, "source": SOURCE_REF, **V.stats()}
+    raw = V.stats()
+    conf = raw.get("by_confidence") or {}
+    clean_conf: dict[str, int] = {}
+    for k, val in conf.items():
+        lk = _PUBLIC_CONF_LABELS.get(str(k), str(k))
+        clean_conf[lk] = clean_conf.get(lk, 0) + val
+    raw["by_confidence"] = clean_conf
+    return {"status": "ok", "method": METHOD_ID, "source": SOURCE_REF, **raw}
 
 
 @router.get("/verse/{seq_no}")

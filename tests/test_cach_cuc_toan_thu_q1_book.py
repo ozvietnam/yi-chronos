@@ -99,7 +99,7 @@ def test_cach_cuc_toan_thu_q1_live_pdf_export() -> None:
     if fitz is not None:
         doc = fitz.open(stream=resp.content, filetype="pdf")
         try:
-            assert doc.page_count >= 24
+            assert doc.page_count >= 22  # A4 xuất bản sẵn (#730) ít trang hơn A5 động
             full_text = re.sub(r"\s+", " ", "\n".join(page.get_text() for page in doc))
             assert "134 Cách Cục Quyển 1" in full_text
             for bad in ("\ufffd", "*", "---", "|"):
