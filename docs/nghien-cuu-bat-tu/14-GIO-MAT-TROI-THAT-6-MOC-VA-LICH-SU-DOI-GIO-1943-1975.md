@@ -47,10 +47,11 @@
 | Ngày chạy sớm `+1` tiếng (`tru = 1`) | `3.544` | `9.459` |
 | Ngày chạy sớm `+2` tiếng (`tru = 2`) | `171` | `171` |
 | Tổng ngày bị ảnh hưởng (`tru ≥ 1`) | **`3.715` (`30,82%`)** | **`9.630` (`79,90%`)** |
-| Ngày bất đồng hai nguồn (tzdb vs sách cổ) | `3.364` (`27,91%`) | `3.376` (`28,01%`) |
+| Ngày chưa chắc chắn (đa khả năng: vùng Pháp/kháng chiến, mốc chuyển tiếp, hoặc `tzdb` vs sách cổ) | `3.364` (`27,91%`) | `3.376` (`28,01%`) |
 | Tỷ lệ khung giờ bị lệch 1 cung nếu quên lùi giờ | **`16,12%`** | **`40,66%`** |
 
 - **Hai miền khác nhau về múi giờ:** **`5.915 / 12.053` ngày (`49,07%`)**, tập trung từ giai đoạn `1954–1975` — chứng minh việc hỏi tỉnh sinh (miền Bắc hay miền Nam theo vĩ tuyến 17) là bắt buộc cho mọi hồ sơ `1943–1975`.
+- **Cấu trúc các ngày chưa chắc chắn (`not chac`):** `2.740` ngày phân vùng Pháp kiểm soát vs kháng chiến (`1947-04-01..1954-09-30`), cộng `31` ngày chưa rõ mốc chuyển tiếp miền Bắc (`10/1954`), và `636` ngày (`17 + 576 + 43 = 5,28%`) khác biệt giữa sổ múi giờ quốc tế với bảng sách cổ miền Nam (`3.364 = 17 + 576 + 2.740 + 31`; `3.376 = 17 + 576 + 2.740 + 43`).
 - **Mâu thuẫn giữa sổ múi giờ quốc tế và bảng sách cổ (*Tử Vi Hàm Số* / Vô Long) ở miền Nam:** **`636 / 12.053` ngày (`5,28%`)** — chứng minh thiết kế ghi rõ `khac` để đối chiếu song song hai giờ (thay vì đoán một) là quyết định đúng đắn về mặt phương pháp.
 
 ---
@@ -59,6 +60,6 @@
 
 | 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở đợt sau (kèm điều kiện bác bỏ) | 3. Ngộ nhận cần tránh |
 |---|---|---|
-| Phương trình thời gian tại Việt Nam năm 2027 lệch `-14,60..+16,45` phút, làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ. | Đo thực nghiệm xem công thức NOAA/Meeus thay cho xấp xỉ 3 số hạng có cải thiện đáng kể tỷ lệ phân loại giờ ranh `< 2` phút (bác bỏ nếu tỷ lệ đổi Chi giờ toàn năm khác `< 0,05%`). | Cho rằng dùng chung giờ đồng hồ `UTC+7` cho cả Điện Biên lẫn Phú Yên không ảnh hưởng Chi giờ (thực tế biên độ tối đa chênh nhau tới **`25` phút** kinh độ). |
+| Phương trình thời gian tại Việt Nam năm 2027 lệch `-14,60..+16,45` phút, làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ. | Đo thực nghiệm xem công thức NOAA/Meeus thay cho xấp xỉ 3 số hạng có cải thiện đáng kể tỷ lệ phân loại giờ ranh `< 2` phút (bác bỏ nếu tỷ lệ đổi Chi giờ toàn năm khác `< 0,05%`). | Cho rằng dùng chung giờ đồng hồ `UTC+7` cho cả Điện Biên lẫn Phú Yên không ảnh hưởng Chi giờ (thực tế biên độ tối đa chênh nhau tới **`25,12` phút** kinh độ). |
 | Lập Xuân `2027-02-04 08:45:59` giữ nguyên giờ Thìn ở cả `6/6` mốc kinh độ Việt Nam. | Đánh giá ảnh hưởng đồng hồ địa phương trên bảng các năm có Lập Xuân rơi sát phút `:50–:59` của giờ lẻ (`2020–2050`). | Tưởng rằng Lập Xuân 2027 rơi vào giờ Tỵ ở miền Trung/Nam Trung Bộ (thực tế `EoT = -14,08` phút kéo lùi về `08:44:59` ở Đà Nẵng và `08:48:59` ở Phú Yên). |
 | `1943–1975`: miền Nam có `79,90%` ngày chạy sớm (quên lùi làm lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác sách cổ. | Không mở thêm giả thuyết dữ liệu cá nhân; tiếp tục giữ bắt buộc lớp quy đổi giờ lịch sử `ADR-0040` ở mọi cổng lập lá. | Coi mọi ngày sinh `1943–1975` dùng thẳng giờ trên giấy là chính xác, hoặc tự ý chọn 1 nguồn duy nhất trong `5,28%` ngày còn bất đồng giữa `tzdb` và sách cổ. |
