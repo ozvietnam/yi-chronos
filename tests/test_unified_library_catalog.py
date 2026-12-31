@@ -428,3 +428,82 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         assert f"yi-chronos-{slug}.pdf" in pdf_r.headers.get("content-disposition", "")
 
 
+def test_all_pd_books_resolve_human_vietnamese_titles_and_match_12_school_4cot_lexicon():
+    books = restored_books.list_books()
+    assert books
+
+    # Không một đầu sách nào được rơi về slug thô thiếu dấu khi manifest đã khai `title_vi`.
+    for b in books:
+        assert b["title"], b
+        if b["public_domain"] and b["book_id"] != "balliett-philosophy-of-numbers":
+            assert b["title"] != restored_books._slug_to_title(b["book_id"]), b["book_id"]
+
+    entries = unified_catalog.load_lexicon_4cot()
+    assert len(entries) >= 1500
+    all_tags = {tag for e in entries for tag in e.get("schoolTags", [])}
+    assert {
+        "phong_thuy",
+        "trach_nhat",
+        "dai_luc_nham",
+        "thai_at",
+        "hoang_cuc",
+        "thiet_ban",
+        "dong_y_van_khi",
+        "nhan_tuong_hoc",
+    }.issubset(all_tags)
+
+    # Mọi sách PD thuộc Đông phương (ngoài EN stub) đều khớp từ điển 4 cột ngay trong trình đọc.
+    for b in books:
+        if not b["public_domain"] or b["is_reference_stub"]:
+            continue
+        content = restored_books.get_book_content(b["book_id"])
+        assert content["status"] == "ok"
+        assert content["title"] == b["title"]
+        assert len(content["lexicon_4cot"]) >= 1, f"{b['book_id']} ({b['subject_id']}) thiếu từ điển 4 cột"
+
+    # Kiểm tra riêng Nội Kinh Tố Vấn phải mang thẻ `dong_y_van_khi` và Mai Hoa Dịch Số phải về đúng kệ `mai_hoa_luc_hao`.
+    nk_subj = unified_catalog.resolve_subject(
+        "kinh-dich-hoang-de-noi-kinh-ngu-van-luc-khi-pd",
+        school_hint="dong_y_van_khi",
+    )
+    assert "dong_y_van_khi" in nk_subj["school_tags"]
+
+    mh_subj = unified_catalog.resolve_subject(
+        "mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd",
+        school_hint="mai_hoa",
+    )
+    assert mh_subj["subject_id"] == "mai_hoa_luc_hao"
+    assert "mai_hoa" in mh_subj["school_tags"]
+    mh_content = restored_books.get_book_content("mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd")
+    assert mh_content["subject_id"] == "mai_hoa_luc_hao"
+    assert any("mai_hoa" in t.get("schoolTags", []) for t in mh_content["lexicon_4cot"])
+
+
+def test_lexicon_falls_back_to_embedded_data_when_docs_dir_is_absent(tmp_path, monkeypatch):
+    emb_dir = tmp_path / "embedded_data" / "du-lieu-thi-diem"
+    emb_dir.mkdir(parents=True)
+    sample = {
+        "entries": [
+            {
+                "id": "emb-phong-thuy-minh-duong",
+                "schoolTags": ["phong_thuy"],
+                "licenseSpdx": "PUBLIC-DOMAIN",
+                "hanCo": {"pinStatus": "NGUYEN_VAN", "glyphTraditional": "明堂"},
+                "viet": {"hanViet": "Minh đường"},
+            }
+        ]
+    }
+    (emb_dir / "yi-corpus-w04-lexicon-4-cot.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+
+    monkeypatch.setattr(unified_catalog, "_PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(unified_catalog, "DEFAULT_LEXICON_DIR", tmp_path / "docs" / "nghien-cuu" / "du-lieu-thi-diem")
+
+    resolved = unified_catalog._resolve_default_lexicon_dir()
+    assert resolved == emb_dir
+    isolated = unified_catalog.load_lexicon_4cot()
+    assert [e["id"] for e in isolated] == ["emb-phong-thuy-minh-duong"]
+    matched = unified_catalog.match_lexicon_4cot_for_book("phong-thuy-hoang-de-trach-kinh-pd", "Xem Minh đường 明堂.")
+    assert [t["id"] for t in matched["terms"]] == ["emb-phong-thuy-minh-duong"]
+
+
+

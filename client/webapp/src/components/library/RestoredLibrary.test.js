@@ -266,3 +266,96 @@ it("hiển thị kệ Nhân Tướng Học, bảng Markdown an toàn và nút t�
   expect(el.querySelector(".reader-body")?.textContent).toContain("<script>alert(1)</script>");
 });
 
+it("hỗ trợ lọc Tư liệu công cộng, hiển thị tên gốc/tác giả và nhãn tiếng Việt đủ mọi trường phái ở ngăn 4 cột", async () => {
+  const multiSchoolBook = {
+    book_id: "phong-thuy-hoang-de-trach-kinh-pd",
+    title: "Hoàng Đế Trạch Kinh — Nhị Thập Tứ Lộ",
+    title_orig: "黃帝宅經",
+    author: "Tương truyền Hoàng Đế · Tứ Khố Toàn Thư",
+    category: "Lịch Pháp & Phong Thủy",
+    subject_id: "lich_phong_thuy",
+    subject_label: "Lịch Pháp & Phong Thủy",
+    maturity_rung: "NAC_4_XUAT_BAN",
+    maturity_label: "Nấc 4 · Bản dịch/chú chuẩn",
+    extractor: "lop_chu",
+    source_quality_rank: 3,
+    upgraded_from_doc_gg: false,
+    public_domain: true,
+    source_license_spdx: "PUBLIC-DOMAIN",
+    total_pages: 10,
+    chars: 32000,
+    is_reference_stub: false,
+  };
+  const multiSchoolContent = {
+    ...multiSchoolBook,
+    status: "ok",
+    content_md: "# Quyển Thượng\n\nLuận Nhị thập tứ lộ 二十四路 và Khí mạch.",
+    lexicon_4cot: [
+      {
+        id: "pt-24-lo",
+        schoolTags: ["phong_thuy", "trach_nhat"],
+        hanCo: { glyphTraditional: "二十四路" },
+        viet: { hanViet: "Nhị thập tứ lộ" },
+        vietGiaiNghia: { domainMeaningVi: "24 phương vị quanh nhà ở." },
+      },
+      {
+        id: "dy-dung-binh",
+        schoolTags: ["dong_y_van_khi"],
+        hanCo: { glyphTraditional: "容平" },
+        viet: { hanViet: "Dung bình" },
+        vietGiaiNghia: { domainMeaningVi: "Trạng thái Kim vận bình hòa." },
+      },
+    ],
+    homonym_warnings: [],
+  };
+
+  global.fetch = vi.fn(async (url) => {
+    const s = String(url);
+    if (s.includes("/api/library/restored-books/list")) {
+      return {
+        ok: true,
+        json: async () => ({
+          books: [...BOOKS, multiSchoolBook],
+          total_books: 4,
+          total_pages: 394,
+          total_chars: 251000,
+        }),
+      };
+    }
+    if (s.includes("phong-thuy-hoang-de-trach-kinh-pd/content")) {
+      return { ok: true, json: async () => multiSchoolContent };
+    }
+    return { ok: true, json: async () => BOOK_CONTENT };
+  });
+
+  const el = document.createElement("div");
+  document.body.appendChild(el);
+  createApp(RestoredLibrary).mount(el);
+  await flush();
+  await flush();
+
+  // Có nút lọc "Tư liệu công cộng (1)" và khi bấm chỉ còn đúng sách PD
+  const pdBtn = [...el.querySelectorAll(".filter-chip")].find((b) =>
+    b.textContent.includes("Tư liệu công cộng (1)")
+  );
+  expect(pdBtn).toBeTruthy();
+  pdBtn.click();
+  await flush();
+  expect(el.textContent).toContain("Hoàng Đế Trạch Kinh");
+  expect(el.textContent).toContain("黃帝宅經");
+  expect(el.textContent).not.toContain("Trích Thiên Tủy Bình Chú");
+
+  // Mở sách kiểm tra submeta và nhãn trường phái tiếng Việt (không rò snake_case)
+  el.querySelector(".rlib-cat li").click();
+  await flush();
+  await flush();
+  expect(el.querySelector(".reader-submeta")?.textContent).toContain("黃帝宅經");
+  const drawerText = el.querySelector("details.td4")?.textContent || "";
+  expect(drawerText).toContain("Phong Thủy");
+  expect(drawerText).toContain("Trạch Nhật");
+  expect(drawerText).toContain("Đông Y · Ngũ Vận Lục Khí");
+  expect(drawerText).not.toContain("dong_y_van_khi");
+  expect(drawerText).not.toContain("trach_nhat");
+});
+
+

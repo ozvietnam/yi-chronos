@@ -5,12 +5,15 @@ Design: docs/design/engine-hoang-cuc-thiet-ban-2026-06-10.md
 """
 from __future__ import annotations
 
+import logging
+
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from engine.thiet_ban import METHOD_ID, SOURCE_REF
 from engine.thiet_ban import verses as V
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/thiet-ban", tags=["thiet-ban"])
 
 
@@ -128,8 +131,9 @@ def thiet_ban_luan_dieu_van(req: LuanDieuVanRequest, request: Request) -> dict:
     items = [{"so": it.so, "zh": it.zh, "ngu_canh": it.ngu_canh} for it in req.items]
     try:
         r = luan_dieu_van(items, force=req.force)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Lỗi luận điều văn: {e}")
+    except Exception:
+        logger.exception("Lỗi luận điều văn Thiết Bản (%d mục)", len(items))
+        raise HTTPException(status_code=500, detail="Không thể luận điều văn lúc này.")
     return {"status": "ok", "method": "thiet_ban_sage_dich", **r}
 
 
