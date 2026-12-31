@@ -32,6 +32,12 @@ _SAFETY_RE = re.compile(
 )
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*+|:\*\*|:\s*|,\s*)$")
 
+_STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
+_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
+_BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
+_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+
 _EXPECTED_W37 = {
     "kinh-dich-dich-han-hoc-hue-dong-pd": ("kinh_dich", "chu_dich", "chu_dich", 10),
     "tu-vi-dien-cam-thong-toan-pd": ("tu_vi", "tu_vi", "tu_vi", 10),
@@ -101,6 +107,9 @@ def test_w37_pd_yihanxue_and_yanqin() -> None:
             s_no_bold = re.sub(r"\*\*[^*\n]+?\*\*", "", ln)
             s_strip = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", "", s_no_bold)
             assert "*" not in s_strip, (bid, lno, ln)
+            for m_hg in _HOAGIAP_RE.finditer(ln):
+                si, bi = _STEM_IDX[m_hg.group(1)], _BRANCH_IDX[m_hg.group(2)]
+                assert (si % 2) == (bi % 2), (bid, lno, m_hg.group(0))
             s = ln.strip()
             if s.startswith("#"):
                 seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
@@ -169,9 +178,17 @@ def test_w37_domain_accuracy_and_scholarly_notes() -> None:
         "31 Dật Tượng",
         "Nguyễn Dật",
         "Bán Nông",
+        "Lang Nghĩ",
+        "Đường Nhất Hạnh",
+        "Khai Danh Kinh",
+        "Thẩm Tồn Trung",
+        "Vương·Hộc·Cổ",
+        "Thiệu Cổ",
         "Từ Điển 4 Cột",
     ):
         assert req in yh, f"Missing marker in Yihanxue: {req}"
+    for stale in ("Tống Đan Đạo", "Ngọc·Hộc·Cổ", "Chú Tả Truyện", "Lục Tích và Ngụy Chính Quang Lịch", "Bốn Tuyên Ngôn"):
+        assert stale not in yh, f"Stale error in Yihanxue: {stale}"
 
     yq = (_ROOT / "data" / "restored_books" / "tu-vi-dien-cam-thong-toan-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -183,6 +200,7 @@ def test_w37_domain_accuracy_and_scholarly_notes() -> None:
         "Tiên Ngạc Kinh",
         "Hồi Hồi Lịch",
         "Giáp Tý Bảo Bình",
+        "Triều Công Vũ",
         "36 Cầm",
         "Thôn Đàm",
         "Minh Cầm",
@@ -192,6 +210,10 @@ def test_w37_domain_accuracy_and_scholarly_notes() -> None:
         "Chân Hóa",
         "Giác Hóa",
         "Lục Hợp Tú",
+        "Yến Lạc Thìn Cung",
+        "Ngũ Chủ Quý Tiện",
         "Thủy 1 năm",
     ):
         assert req in yq, f"Missing marker in Yanqin: {req}"
+    for stale in ("Triệu Công Vũ", "Bôn Tẩu", "Bức Lạc Thìn Cung"):
+        assert stale not in yq, f"Stale error in Yanqin: {stale}"
