@@ -206,6 +206,7 @@ def test_api_yi_hermes_modules():
 
 
 def test_api_yi_hermes_glossary_list():
+    import re
     from fastapi.testclient import TestClient
     from api.main import app
 
@@ -214,6 +215,13 @@ def test_api_yi_hermes_glossary_list():
     assert r.status_code == 200
     payload = r.json()
     assert payload["count"] >= 50
+    bad_re = re.compile(
+        r"\b(pattern|phase|tagged|overlay|natal chart|real-time|framework|layer|day master)\b",
+        re.IGNORECASE,
+    )
+    for term in payload["terms"]:
+        for f in ("short_def", "long_def", "example"):
+            assert not bad_re.search(str(term.get(f) or "")), (term["term_vi"], f, term.get(f))
 
 
 def test_api_yi_hermes_glossary_list_by_module():

@@ -2484,15 +2484,11 @@ def ha_lac_cast(request: HaLacCastRequest, caller: dict = Depends(require_caller
 
 
 @app.get("/api/chu-de-catalog")
-def chu_de_catalog_list(truong_phai: str | None = None, keyword: str | None = None) -> dict[str, object]:
-    """Chủ Đề Catalog — quản trị 30+ sách Đông phương theo CHỦ ĐỀ.
+def chu_de_catalog_list(http_request: Request, truong_phai: str | None = None, keyword: str | None = None) -> dict[str, object]:
+    """Chủ Đề Catalog — quản trị 30+ sách Đông phương theo CHỦ ĐỀ. Owner-only."""
+    from api.auth import require_owner
 
-    Paradigm Anh duyệt (2026-06-02): VÒNG 3 cross-reference theo chủ đề.
-
-    Query params:
-    - truong_phai: filter by trường phái (bat-tu / tu-vi / ha-lac / mai-hoa / kmdg / cross / nen-tang / kinh-dich)
-    - keyword: search trong tên, mô tả, related_concepts
-    """
+    require_owner(http_request)
     from engine.yi_research.chu_de_catalog import (
         CATALOG, search_chu_de, list_chu_de_by_truong_phai, get_summary_stats,
     )
@@ -2509,8 +2505,11 @@ def chu_de_catalog_list(truong_phai: str | None = None, keyword: str | None = No
 
 
 @app.get("/api/chu-de-catalog/{chu_de_id}")
-def chu_de_catalog_detail(chu_de_id: str) -> dict[str, object]:
-    """Detail 1 chủ đề + markdown render."""
+def chu_de_catalog_detail(chu_de_id: str, http_request: Request) -> dict[str, object]:
+    """Detail 1 chủ đề + markdown render. Owner-only."""
+    from api.auth import require_owner
+
+    require_owner(http_request)
     from engine.yi_research.chu_de_catalog import get_chu_de, render_chu_de_markdown
     c = get_chu_de(chu_de_id)
     if not c:
@@ -3993,6 +3992,7 @@ def yi_hermes_modules() -> dict:
 def yi_hermes_glossary_list(module: str | None = None) -> dict:
     """List glossary terms, optionally filtered by module."""
     from engine.yi_hermes import get_glossary_store
+    from engine.yi_hermes.glossary import clean_public_glossary_dict
 
     store = get_glossary_store()
     terms = store.list_all(module=module)
@@ -4000,7 +4000,7 @@ def yi_hermes_glossary_list(module: str | None = None) -> dict:
         "status": "ok",
         "count": len(terms),
         "modules_summary": store.modules_summary(),
-        "terms": [t.to_dict() for t in terms],
+        "terms": [clean_public_glossary_dict(t.to_dict()) for t in terms],
     }
 
 
@@ -4008,6 +4008,7 @@ def yi_hermes_glossary_list(module: str | None = None) -> dict:
 def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
     """Fuzzy search glossary."""
     from engine.yi_hermes import get_glossary_store
+    from engine.yi_hermes.glossary import clean_public_glossary_dict
 
     if not q.strip():
         return {"status": "error", "message": "Query empty"}
@@ -4016,7 +4017,7 @@ def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
         "status": "ok",
         "query": q,
         "count": len(results),
-        "terms": [t.to_dict() for t in results],
+        "terms": [clean_public_glossary_dict(t.to_dict()) for t in results],
     }
 
 
@@ -4024,11 +4025,12 @@ def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
 def yi_hermes_glossary_get(term_vi: str) -> dict:
     """Get single term by Vietnamese name (URL-encoded)."""
     from engine.yi_hermes import get_glossary_store
+    from engine.yi_hermes.glossary import clean_public_glossary_dict
 
     t = get_glossary_store().get(term_vi)
     if t is None:
         return {"status": "not_found", "term_vi": term_vi}
-    return {"status": "ok", "term": t.to_dict()}
+    return {"status": "ok", "term": clean_public_glossary_dict(t.to_dict())}
 
 
 @app.put("/api/yi-hermes/glossary/term/{term_vi}", dependencies=[Depends(_dep_require_owner)])

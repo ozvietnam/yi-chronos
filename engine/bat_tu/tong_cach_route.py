@@ -350,7 +350,7 @@ def render_tong_markdown(result: TongResult) -> str:
 
     lines = [
         f"## 🌀 Tòng Cách — {result.ten_viet}\n",
-        f"**Lộ trình:** `{result.path_id}`  ",
+        f"**Lộ trình:** {result.ten_viet}  ",
         f"**Nhật chủ:** {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Điều kiện:** {result.condition}\n",
         f"### ✅ Dụng Thần (tòng theo)",
