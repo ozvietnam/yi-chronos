@@ -450,6 +450,62 @@ def _build_2027_empirical_part7_section() -> list[str]:
     return lines
 
 
+def _build_full_year_2027_part8_section() -> list[str]:
+    d13 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-13.json").read_text(encoding="utf-8"))
+    t32 = d13["tn32_lunar_year_2027"]
+    t33 = d13["tn33_xong_dat_3600"]
+    fc = t32["flag_counts"]
+    br = t33["audit_base_rates"]
+    lines = [
+        "## Phần 8 — Toàn Cảnh 12 Tháng Âm Lịch Đinh Mùi 2027 (354 Ngày) & Đối Xứng 12 Con Giáp",
+        "",
+        "### 8.1. Lịch tóm tắt trọn năm âm lịch Đinh Mùi 2027 (không tháng nhuận)",
+        "",
+        f"Năm âm lịch **Đinh Mùi 2027** kéo dài từ **{t32['start_date']}** đến **{t32['end_date']}** "
+        f"(29 Chạp, tháng Chạp thiếu 29 ngày; Tết Mậu Thân 2028 rơi vào **{t32['next_tet_2028']}**): "
+        f"đúng **{t32['n_days']} ngày**, **{t32['n_months_30']} tháng đủ (30 ngày)**, "
+        f"**{t32['n_months_29']} tháng thiếu (29 ngày)** và **{t32['n_leap_months']} tháng nhuận**. "
+        f"Toàn năm có **{t32['hoang_dao_total']}/{t32['n_days']} ({_vn_pct(t32['hoang_dao_pct'])})** ngày Hoàng Đạo, "
+        f"**{t32['flagged_any_total']}/{t32['n_days']} ({_vn_pct(t32['flagged_any_pct'])})** ngày có cờ kỵ "
+        f"(Tam Nương {fc['Tam Nương']}, Nguyệt Kỵ {fc['Nguyệt Kỵ']}, Nguyệt Phá {fc['Nguyệt Phá']}, "
+        f"Dương Công Kỵ Nhật {fc['Dương Công Kỵ Nhật']}), và **{t32['clean_hoang_dao_total']}/{t32['n_days']} "
+        f"({_vn_pct(t32['clean_hoang_dao_pct'])})** ngày **Hoàng Đạo sạch cờ** "
+        f"({t32['clean_hoang_dao_score_pos']} ngày có điểm tổng dương):",
+        "",
+        "| Tháng ÂL | Loại | Ngày | Dương lịch | Hoàng Đạo | Có cờ kỵ | Hoàng Đạo sạch cờ | Ngày sạch nổi bật |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for m in t32["months"]:
+        lines.append(
+            f"| Tháng {m['month']} | {m['kind']} | {m['n_days']} | {m['start_date']} → {m['end_date']} | "
+            f"{m['hoang_dao']} | {m['flagged_any']} | {m['clean_hoang_dao']} | "
+            f"{m['best_clean_day']} ({m['best_clean_score']} điểm) |"
+        )
+
+    lines.extend([
+        "",
+        "### 8.2. Đối xứng tuyệt đối 12 con giáp trên 3.600 cặp xông đất năm 2027",
+        "",
+        f"Trên toàn bộ **{_vn_int(br['total_pairs'])}** cặp Hoa Giáp (chủ × khách), có "
+        f"**{_vn_int(br['no_clash']['hit_count'])} ({_vn_pct(br['no_clash']['pct'])})** cặp sạch xung. "
+        f"Điểm trung bình của **mọi 12/12 con giáp gia chủ đều bằng đúng "
+        f"{str(t33['branch_mean_score_min']).replace('.', ',')}** — riêng tuổi **Mùi** (trùng chi năm 2027) "
+        f"có **275/300 ({_vn_pct(t33['by_host_branch']['Mùi']['no_clash_pct'])})** khách sạch xung "
+        f"(chỉ tránh 1 chi Sửu), trong khi 11 con giáp còn lại đều đúng **250/300 (83,33%)**:",
+        "",
+        "| Chi gia chủ | Sạch xung / 300 | Tỷ lệ sạch xung | Ưu tiên cao (>= 5 điểm) | Điểm trung bình |",
+        "|---|---|---|---|---|",
+    ])
+    for chi, info in t33["by_host_branch"].items():
+        lines.append(
+            f"| {chi} | {info['no_clash_count']} | {_vn_pct(info['no_clash_pct'])} | "
+            f"{info['score_ge5_count']} ({_vn_pct(info['score_ge5_pct'])}) | "
+            f"{str(info['mean_score']).replace('.', ',')} |"
+        )
+    lines.append("")
+    return lines
+
+
 def main() -> int:
     base, appendix = _split_base_and_appendix()
     full_parts = [base, ""]
@@ -458,6 +514,7 @@ def main() -> int:
     full_parts.extend(_build_bat_trach_phi_tinh_table())
     full_parts.extend(_build_ky_mon_da_ty_section())
     full_parts.extend(_build_2027_empirical_part7_section())
+    full_parts.extend(_build_full_year_2027_part8_section())
     if appendix:
         full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
@@ -467,7 +524,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi 1964–2023 + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân, Phi Tinh 36 năm & Thần Số 11/2 + PDF v1.0 A4)"
+        "6/6 (Cẩm nang 30 ngày Giêng 2027 + 60/60 tuổi xông đất + 8 Cung Phi + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân/Phi Tinh/Thần Số + Phần 8 Toàn cảnh 354 ngày Đinh Mùi 2027 + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
