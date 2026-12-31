@@ -32,7 +32,7 @@ Sau 18 biến lập 64 Trọng Quái, nếu tiếp tục gieo thêm cho Nội–
 | :--- | :--- | :--- | :--- | :--- |
 | **0 hào & 6 hào biến** | Không biến / Toàn biến | 1 và 1 trên mỗi quẻ → **64 & 64** | **128** | 0 hào biến: dùng **Thoán từ quẻ Chánh** (*Nội Trinh · Ngoại Hối*); 6 hào biến: **Càn–Khôn dùng Dụng Cửu / Dụng Lục**, quẻ khác xem **Chi quẻ** |
 | **1 hào & 5 hào biến** | Đơn hào / Ngũ hào | 6 và 6 trên mỗi quẻ → **384 & 384** | **768** | 1 hào biến: dùng **Hào từ của hào biến**; 5 hào biến: dùng **hào Bất Biến duy nhất** |
-| **2 hào & 4 hào biến** | Song hào / Tứ hào | 15 và 15 trên mỗi quẻ → **960 & 960** | **1.920** | Dùng đồng thời **Bản Quái (Trinh) và Chi Quẻ (Hối)** (*quẻ thuần như Truân giữ 8, Dự giữ 8*) |
+| **2 hào & 4 hào biến** | Song hào / Tứ hào | 15 và 15 trên mỗi quẻ → **960 & 960** | **1.920** | Dùng đồng thời **Bản Quái (Trinh) và Chi Quẻ (Hối)** (*bởi các hào bất biến thuần giữ số 8 ở vị trí 2, 3, Thượng*) |
 | **3 hào biến** | Tam hào bán biến | 20 trên mỗi quẻ → **1.280** | **1.280** | Lấy **Bản Quái làm Trinh (Chủ thể) và Chi Quẻ làm Hối (Xu thế)** |
 
 ### Đính Chính Luật 5 Hào Biến & 3 Câu Kinh Điển (Thiên 7)
@@ -44,7 +44,7 @@ Sau 18 biến lập 64 Trọng Quái, nếu tiếp tục gieo thêm cho Nội–
 ## 4. Thiên 8 (Phần 1) · Giải Phẫu Thực Chứng Các Quẻ Lớn Trong «Tả Truyện – Quốc Ngữ – Tam Quốc»
 
 ### Bốn Tích Cổ Chốt Phép «Củng Quẻ Khác Người Khác Đoán»
-- **1. Trùng Nhĩ Chiêm Về Nước Tấn** *(Truân chi Dự Giai Bát)*: Tấn Văn Công (*Trùng Nhĩ*) bói được **Truân** (hào Sơ–Tứ–Ngũ động biến sang **Dự**, còn 2·3·Thượng giữ 8 bất biến). Trong *Truân*: Hào Sơ không vị mà đắc dân (Trùng Nhĩ bôn ba ngoài nước), Hào 5 bị che lấp (Huệ–Hoài mất dân); sang *Dự*: Cửu Tứ một hào Dương nắm toàn bộ chúng Âm (Khôn = đất nước, Chấn = Chư hầu → tượng *Trùng Nhĩ dựng nghiệp bá*)! Lại giải chữ *Hạp Tán* (Cài trâm tóc) bằng sử liệu *Diêm Thiết Luận*: chiếc trâm thắt tóc thuở xưa của Đại Vũ chính là cây trâm cố định mũ *Biện*!
+- **1. Trùng Nhĩ Chiêm Về Nước Tấn** *(Truân chi Dự Giai Bát)*: Tấn Văn Công (*Trùng Nhĩ*) bói được **Truân** (hào Sơ–Tứ–Ngũ động biến sang **Dự**, còn 2·3·Thượng giữ 8 bất biến). Trong *Truân*: Hào Sơ không vị mà đắc dân (Trùng Nhĩ bôn ba ngoài nước), Hào 5 bị che lấp (Huệ–Hoài mất dân); sang *Dự*: Cửu Tứ một hào Dương nắm toàn bộ chúng Âm (Khôn = đất nước, Chấn = Chư hầu → tượng *Trùng Nhĩ dựng nghiệp bá*)! Lại giải chữ *Hạp Trâm* (Cài trâm tóc) bằng sử liệu *Diêm Thiết Luận*: chiếc trâm thắt tóc thuở xưa của Đại Vũ chính là cây trâm cố định mũ *Biện*!
 - **2. Mục Khương Bói Cấn chi Tùy** *(Hào Bất Biến 8 Ở Cấn Nhị)*: Hào Sáu Hai (*Cấn kỳ phi bất chửng kỳ tùy*) nằm dính dưới hào Chín Ba khi đang dừng không cứu giúp nhau; bên quẻ *Tùy* lại là *Hệ tiểu tử thất trượng phu* — đáng ứng lên Cửu Ngũ mà mất, trái lại vướng vào Sơ Cửu nên mắc kẹt suốt đời ở Đông Cung!
 - **3. Cùng Một Quẻ «Truân chi Bỉ» Mà Hai Kết Cục Khác Hẳn:**
 - *Tất Vạn* (Mẫn Công năm 1) bói ra quan được **Truân chi Bỉ** → Sử quan *Tân Liêu* phán *Đại Cát (Truân cố Bỉ nhập)*.
@@ -60,7 +60,7 @@ Sau 18 biến lập 64 Trọng Quái, nếu tiếp tục gieo thêm cho Nội–
 
 ### Vì Sao Kinh Dịch Chính Thống Không Dùng «Thế Ứng Bát Cung» Và «9 Biến 6» (Thiên 8)
 - **Phản Biện Vĩ Thư Thế – Ứng · Du Hồn · Quy Hồn:** Hệ phái Bát Cung gán hào Sơ tới Ngũ làm Ngũ Thế, rồi **bỏ không đổi hào Thượng mà tụt ngược xuống đổi hào Tứ làm Du Hồn, rồi đổi hết 3 hào Nội Quái làm Quy Hồn** (56 quẻ bất thông). **Trình Quýnh** chỉ rõ:
-- *Chu Dịch* dùng biến ở cả 6 hào (lão **9 và 6** tự do); tự tiện cấm hào Thượng biến rồi nhảy cóc ở hào Tứ khiến **con số mất độ kín (bất mật)**, cuối cùng buộc phải **mượn thêm Lục Thần phối Nhật Can để vá lấp** nên càng xa rời Kinh từ và Quẻ tượng cổ! (*Lục Đức Minh* chỉ chép phụ thuyết này vào *Dịch Âm Biện* chứ *Trình Quýnh* dứt khoát loại bỏ hoàn toàn *Nạp Giáp · Quái Khí* thuộc vĩ thư!).
+- *Chu Dịch* dùng biến ở cả 6 hào (lão **9 và 6** tự do); tự tiện cấm hào Thượng biến rồi nhảy cóc ở hào Tứ khiến **con số mất độ kín (bất mật)**, cuối cùng buộc phải **mượn thêm Lục Thần phối Nhật Can để vá lấp** nên càng xa rời Kinh từ và Quẻ tượng cổ! (*Lục Đức Minh* chỉ chép phụ thuyết này vào *Dịch Âm*, và phản bác *Lưu Vũ Tích*, chứ *Trình Quýnh* dứt khoát loại bỏ hoàn toàn *Nạp Giáp · Quái Khí* thuộc vĩ thư!).
 - **Khôi Phục Phép «Liên Sơn · Quy Tàng» Dùng Biến Lẫn Bất Biến:** Nhiều người bảo *Chu Dịch* chỉ bói hào biến, còn *Liên Sơn · Quy Tàng* chỉ bói quẻ bất biến — **cả hai đều sai**! *Vệ Nguyên* bói **Truân** (Chu Dịch vẫn dùng *bất biến*), còn *Quý Hữu* bói **Đại Hữu chi Càn** (*Đồng phục ư phụ · Kính như quân sở* vốn là từ của *Quy Tàng/Liên Sơn* nhưng vẫn dùng *chi Càn biến quẻ*!).
 - **Phép Toán Đính Chính «9 Không Biến 6 · Mà 9 Biến 8 · 6 Biến 7»:**
 - Trích *Quốc Ngữ*: **Đổng Nhân** bói cho Tấn Văn Công được **Thái chi Bát** (*Hào 1·2·3 dùng 9 đã biến thành 8, còn hào 4·5·Thượng giữ nguyên 8 bất biến → Thái chi Bát*)! Khớp với **Trương Viên đời Đường** *(Chu Dịch Khải Nguyên)*: **Lão Dương (9) biến thành Thiếu Âm (8), Lão Âm (6) biến thành Thiếu Dương (7)** — vì 9 và 6 vốn là *cực số* động mới phát hào, biến xong liền hóa tĩnh 8 và 7!
@@ -80,7 +80,7 @@ Sau 18 biến lập 64 Trọng Quái, nếu tiếp tục gieo thêm cho Nội–
 
 | Tổ hợp 3 Biến | Hào nhận được & Số cọng dư | Số trường hợp trên 64 | Tổng Lặc+Quải & Diện Quá Phệ | Tích Sách (*Toàn Bộ / Thực Bố*) |
 | :--- | :--- | :--- | :--- | :--- |
-| **3 Thiếu (Tam Thiếu)** | **Lão Dương (9)** · còn **36 cọng** | **12** (được số Thiên 3) | Quải+Lặc = **13** | 12 × 9 = **108** · Sách = **432** (cộng Âm: 992 chung) |
+| **3 Thiếu (Tam Thiếu)** | **Lão Dương (9)** · còn **36 cọng** | **12** (được số Thiên 3) | Quải+Lặc = **13** | 12 × 9 = **108** · Dương Sách 432 + 560 = **992** · Âm Sách 96 + 896 = **992** |
 | **3 Đa (Tam Đa)** | **Lão Âm (6)** · còn **24 cọng** | **4** (được số Thiên 1) | Quải+Lặc = **25** | 4 × 6 = **24** · Sách = **96** |
 | **2 Đa 1 Thiếu** | **Thiếu Dương (7)** · còn **28 cọng** | **20** (được số Thiên 5) | Quải+Lặc = **21** | 20 × 7 = **140** · Sách = **560** |
 | **2 Thiếu 1 Đa** | **Thiếu Âm (8)** · còn **32 cọng** | **28** (được số Thiên 7) | Quải+Lặc = **17** | 28 × 8 = **224** · Sách = **896** |
@@ -97,7 +97,7 @@ Dẫn trọn **Càn làm mẫu** phân phối toàn bộ 64 quẻ theo số hào
 - **Không hào biến:** 1 (Càn) · **6 hào biến:** 1 (Khôn).
 - **1 hào biến (6 quẻ):** *Cấu · Đồng Nhân · Lý · Tiểu Súc · Đại Hữu · Quải* · **5 hào biến (6 quẻ):** *Bác · Tỷ · Dự · Khiêm · Sư · Phục*.
 - **2 hào biến (15 quẻ):** *Độn · Tụng · Tốn · Đỉnh · Đại Quá · Vô Vọng · Gia Nhân · Ly · Cách · Đại Súc · Trung Phu · Khuê · Đoài · Nhu · Đại Tráng* · **4 hào biến (15 quẻ):** *Quan · Tấn · Tụy · Cấn · Kiển · Tiểu Quá · Mông · Khảm · Truân · Di · Giải · Chấn · Thăng · Minh Di · Lâm*.
-- **3 hào biến (20 quẻ):** *Bĩ · Tiệm · Lữ · Hàm · Hoán · Vị Tế · Khốn · Tùng · Thệ Hạp · Tùy · Cổ · Bí · Tổn · Tỉnh · Ký Tế · Tiết · Hằng · Phong · Quy Muội · Thái*.
+- **3 hào biến (20 quẻ):** *Bĩ · Tiệm · Lữ · Hàm · Hoán · Vị Tế · Khốn · Ích · Phệ Hạp · Tùy · Cổ · Bí · Tổn · Tỉnh · Ký Tế · Tiết · Hằng · Phong · Quy Muội · Thái*.
 
 ### Vai Trò Hai «Cơ Số» Vô Xạ Và Trọng Lữ Trong Hệ 12 Luật – 60 Điệu (Thiên 11)
 | Số Thiên Địa Sinh Thành (Hà Đồ) | Tháng Âm Lịch & Địa Chi | Luật Lữ Tương Ứng | Ngũ Hành | Ngũ Thanh |
@@ -118,7 +118,7 @@ Dẫn trọn **Càn làm mẫu** phân phối toàn bộ 64 quẻ theo số hào
 ### Trục Trời–Đất «Trùng Càn Đông Nam · Trùng Khôn Tây Bắc» & Sử Liệu «Chí Nhật»
 - **Gắn Tọa Độ Thiên Văn – Tiết Khí Vào Hào Sơ Càn & Khôn:** Trình Quýnh dẫn thuyết *Trời như quả trứng gà (kê tử), Đất nằm nửa dưới trong Trời (Tây Bắc cao · Đông Nam thấp)*; vì khí Âm–Dương chạy 6 tháng mới đổi chiều nên **Trùng Càn đặt tại Đông Nam (khởi Cửu Sơ tại Dần · lập Xuân = tiềm long vật dụng, trước vị Cấn nơi vạn vật thành chung thủy → Cửu Nhị ở Địa = Kiến long tại điền → Cửu Ngũ = Phi long tại thiên)**, **Trùng Khôn đặt tại Tây Bắc (khởi Lục Sơ tại Mạnh Thu = Lý sương kiên băng chí)**! Khớp với *Nạn Kinh Bách Khắc Đồ*: **Thăng giáng 1 năm hội ở Lập Xuân, Hôn–Hiểu 1 ngày hội ở giờ Cấn (Dần)** — y hệt câu Thánh nhân chép **Hạ Thời (Liên Sơn khởi Cấn = Dần)** và **Khôn Càn (Quy Tàng khởi Khôn)**!
 - **Biện Giải Sắc Bén «Bế Quan Ngày Chí Nhật» (Quẻ Phục Tượng Truyện):**
-- Người xưa thắc mắc: *Sách Lễ viết Tiên Vương ngày Đông Chí đi tuần thú phương Bắc, sao Tượng quẻ Phục lại bảo Tiên Vương dĩ chí nhật bế quan, thương lữ bất hành.* (Giải thích trong Chính Nghĩa:)
+- Người xưa thắc mắc: *Sách Lễ viết Tiên Vương ngày Đông Chí đi tuần thú phương Bắc, sao Tượng quẻ Phục lại bảo Tiên Vương dĩ chí nhật bế quan, thương lữ bất hành.*
 - Trình Quýnh tra suốt kinh **Xuân Thu** thấy các câu *Công hành thư chí tự mỗ* có tới **83 lần**, và khám phá **lệ ngày nghỉ Yết Bạc Giả**: **Thiên Tử (Tiên Vương)** đóng cửa ải vào **ngày Đông Chí** (*nghỉ tuần du*), **Chư Hầu (Hậu)** nghỉ việc tỉnh phương vào **ngày Chí**; còn thương nhân không đi lại được vì **quan lại giữ cửa ải cũng được nghỉ phép ngày Chí Nhật không cấp giấy thông hành** (*quan lại hữu giả tắc thương lữ bất đắc hành hỹ*)! Một phát hiện sử học – thể chế vô cùng xác thực!
 
 ---

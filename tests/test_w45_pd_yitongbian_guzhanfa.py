@@ -198,3 +198,32 @@ def test_w45_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in gz, f"Missing marker in Guzhanfa: {req}"
+
+    for req in (
+        "183 lượng",
+        "160 lượng 5 thù",
+        "đúng 96 hào",
+        "5 + 5 + 5 + 10 = 25",
+        "hai vị bằng 17.280",
+        "70 Sách",
+        "Dụng Số Chi Dụng",
+        "Lý Tâm Truyền",
+        "Viên Xu",
+        "Quải Nhất Đồ",
+        "Tập 804",
+    ):
+        assert req in tb, f"Missing corrected TB marker: {req}"
+    assert "Quái Nhất" not in tb
+    assert "Lý Tâm Truyện" not in tb
+    assert "70 Hành" not in tb
+
+    for req in (
+        "thuần giữ số 8",
+        "Hạp Trâm",
+        "Dương Sách 432 + 560 = **992**",
+        "Ích · Phệ Hạp",
+    ):
+        assert req in gz, f"Missing corrected GZ marker: {req}"
+    assert "Hạp Tán" not in gz
+    assert "Tùng · Thệ Hạp" not in gz
+    assert "(Giải thích trong Chính Nghĩa:)" not in gz
