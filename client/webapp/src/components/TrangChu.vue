@@ -296,6 +296,23 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
       </template>
     </div>
 
+    <section class="tc-tet" data-test="tet-2027-banner" aria-label="Cẩm nang Tết Đinh Mùi 2027">
+      <div class="tc-tet-copy">
+        <strong>Tết Đinh Mùi 2027 (Mùng 1 · 06/02/2027)</strong>
+        <p>Tra nhanh hướng xuất hành, giờ Hoàng Đạo và tuổi xông đất theo tính toán thiên văn thực chứng.</p>
+      </div>
+      <div class="tc-tet-actions">
+        <button type="button" data-test="tet-2027-open-phong-thuy" @click="sangMuc('phong-thuy')">Xem Xuất Hành &amp; Xông Đất</button>
+        <a
+          class="tc-tet-pdf"
+          data-test="tet-2027-pdf-link"
+          href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Tải cẩm nang Tết 2027 (PDF)</a>
+      </div>
+    </section>
+
     <HopTranhSao :tranh="tranhDangXem" @close="tranhDangXem = null" />
     <QuickTasksPanel ref="viecNhanh" :collapsed="!hienO" />
   </div>
@@ -886,6 +903,68 @@ const bamCung = (e) => { if (e.target.closest?.(".mhc-cung > summary")) ghiBuoc(
   }
   .tc-hoc-thuat {
     padding: 0 16px;
+  }
+}
+.tc-tet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--read-border);
+  border-radius: 12px;
+  background: var(--read-surface);
+  color: var(--read-text);
+}
+.tc-tet-copy {
+  flex: 1 1 280px;
+}
+.tc-tet-copy strong {
+  display: block;
+  color: var(--read-heading);
+  margin-bottom: 2px;
+}
+.tc-tet-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--read-text-dim);
+}
+.tc-tet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tc-tet-actions button,
+.tc-tet-pdf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.tc-tet-actions button:hover,
+.tc-tet-pdf:hover {
+  border-color: var(--read-rule);
+  color: var(--read-heading);
+}
+@media (max-width: 560px) {
+  .tc-tet-actions {
+    width: 100%;
+  }
+  .tc-tet-actions button,
+  .tc-tet-pdf {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
