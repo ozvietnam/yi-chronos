@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-quan-tu-noi-nghiep-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Nội Nghiệp (Quản Tử, bài 49) về dáng ngay, an vinh, giảm xao nhãng, tâm tĩnh khí lý, điều hòa giác quan và làm chủ tâm–ngôn–hành.",
+  "monographs": [
+    {
+      "slug": "neiye-01-chinh-hinh-tinh-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Dáng ngay đi liền với lòng tĩnh",
+      "title_zh": "內業 · 形不正・中不靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "形不正，德不來；中不靜，心不治。正形攝德",
+      "summary_vi": "Nguyên lý mở đầu của Nội Nghiệp nối liền thân thể và tâm trí: dáng ngồi đứng xộc xệch thì sự điềm đạm khó tụ, bên trong rối ren thì lòng khó yên. Chỉnh lại lưng vai thư giãn là bước đầu rất thực tế để tâm trí lắng xuống.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Chỉnh tư thế là thói quen chăm sóc cơ thể hằng ngày, không phải thước đo đạo đức hay định kiến về hình dáng bẩm sinh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    },
+    {
+      "slug": "neiye-02-tinh-ton-an-vinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nội lực ổn định thì sắc diện an hòa",
+      "title_zh": "內業 · 精存自生・其外安榮",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "精存自生，其外安榮。內藏以爲泉原，浩然和平，以爲氣淵",
+      "summary_vi": "Hình ảnh ví von giàu sức sống: dưỡng nguồn năng lượng yên bình bên trong giống như suối nguồn không cạn, tự nhiên diện mạo và thần khí bên ngoài tỏa nét tươi tắn, an ổn (an vinh) mà không cần gồng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Đừng chạy theo tiêu chuẩn vẻ ngoài nhất thời trên ảnh; sự ổn định từ giấc ngủ và nếp sống mới bền vững theo năm tháng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    },
+    {
+      "slug": "neiye-03-kinh-tru-ky-xa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gột bớt xao nhãng để định thần",
+      "title_zh": "內業 · 敬除其舍・耳目不淫",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "敬除其舍，精將自來。精想思之，寧念治之。嚴容畏敬，精將至定",
+      "summary_vi": "Thiên sách ví thân tâm như một ngôi nhà: dọn bớt ồn ào và xao nhãng thì sự tập trung và sáng suốt tự khắc quay về. Giữ nét mặt gọn gàng, ý nghĩ lắng dịu là cách thiết thực nhất để rèn thần định trong nhịp sống hiện đại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Dành vài phút không nhìn màn hình trước khi nghỉ ngơi giúp mắt và cơ mặt thả lỏng rõ rệt.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    },
+    {
+      "slug": "neiye-04-tam-tinh-khi-ly",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tâm tĩnh thì hơi thở tự điều hòa",
+      "title_zh": "內業 · 心靜氣理",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心靜氣理，道乃可止",
+      "summary_vi": "Chỉ tám chữ nhưng bao trọn mối liên hệ giữa Tâm và Khí: khi tâm lắng xuống thì hơi thở trở nên êm và trật tự. Người tập nhịp thở 4–4–6 sẽ cảm nhận trực tiếp sự dịu lại từ lồng ngực tới đôi mắt và giọng nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Luyện thở chậm chỉ là công cụ thư giãn nhẹ nhàng, không thay thế điều trị y tế khi gặp vấn đề hô hấp hay lo âu kéo dài.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    },
+    {
+      "slug": "neiye-05-tam-tri-quan-an",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lòng an thì giác quan và nét mặt dịu",
+      "title_zh": "內業 · 我心治・官乃治",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "我心治，官乃治；我心安，官乃安",
+      "summary_vi": "Chữ Quan chỉ các giác quan (mắt, tai, miệng, dáng điệu). Khi tâm thế vững vàng thì ánh nhìn, lắng nghe và lời nói đều tự nhiên điều độ — thay vì gượng sửa từng nét mặt bên ngoài, hãy quay về ổn định trung tâm bên trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Khi mệt hoặc đang giận dữ, tạm dừng vài phút trước khi trả lời tin nhắn hay chụp ảnh nhận xét bản thân.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    },
+    {
+      "slug": "neiye-06-chu-dong-tu-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Làm chủ tâm, lời và việc hằng ngày",
+      "title_zh": "內業 · 執一之君子",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2326052",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子使物，不爲物使，得一之理，治心在於中，治言出於口",
+      "summary_vi": "Lời khép đĩnh đạc cho cặp sách thứ 15: người tự chủ dẫn dắt thói quen chứ không để hoàn cảnh kéo đi, lấy sự nhất quán làm gốc — giữ tâm sáng ở trong, giữ lời ôn hòa khi nói ra và làm việc gọn ghẽ có trách nhiệm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Quản Tử · Nội Nghiệp, zh.wikisource.org). Chỉ dùng để tự quán sát hơi thở, sự tĩnh tại, tư thế ngồi đứng và nếp sống điều độ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh giàu nghèo từ một ảnh tĩnh. Thực hành 7 ngày: mỗi chiều dừng 2 phút chỉnh lại dáng ngồi, thở chậm ra dài và ghi nhận 1 việc nhỏ đã giữ trọn lời hứa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Tề quốc · Tắc Hạ · zh.wikisource.org)",
+        "authors_vi": "Quản Tử (管子 · Thiên thứ 49: Nội Nghiệp)",
+        "foundational_axioms_vi": "Tư thế ngay ngắn, tâm trí yên tĩnh và hơi thở điều hòa tự nhiên bồi đắp thần khí vững bền từ bên trong.",
+        "polemical_target_vi": "Lối chăm chuốt vẻ bề ngoài rời rạc mà bỏ quên sự nghỉ ngơi, nhịp thở và tâm an ở bên trong."
+      }
+    }
+  ]
+}
