@@ -1405,7 +1405,7 @@ def hexagram_text(name_vi: str) -> dict[str, object]:
 def hexagram_interpretation_v2(king_wen_index: int) -> dict[str, object]:
     record = get_hexagram_interpretation_v2(king_wen_index=king_wen_index)
     if not record:
-        return {"status": "not_found", "king_wen_index": king_wen_index}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy quẻ số {king_wen_index}.")
     return {"status": "ok", "record": record}
 
 
@@ -1416,10 +1416,10 @@ def hexagram_by_slug(slug: str) -> dict[str, object]:
 
     king_wen_index = king_wen_from_slug(slug)
     if king_wen_index is None:
-        return {"status": "not_found", "slug": slug}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy quẻ với mã '{slug}'.")
     record = get_hexagram_interpretation_v2(king_wen_index=king_wen_index)
     if not record:
-        return {"status": "not_found", "slug": slug, "king_wen_index": king_wen_index}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy luận giải cho quẻ '{slug}'.")
     return {
         "status": "ok",
         "slug": slug,
@@ -6364,10 +6364,36 @@ def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
     try:
         r = analyze_full(birth_iso=req.birth_iso, target_year=req.target_year, target_month=req.target_month,
                          timezone=req.timezone)
-        return {"status": "ok", **r}
-    except Exception:
-        logging.getLogger("yi.auspicious_day").exception("không lập được lịch tháng")
-        return {"status": "error", "message": "Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem."}
+    except (ValueError, KeyError, TypeError) as exc:
+        logging.getLogger("yi.auspicious_day").warning("dữ liệu không hợp lệ khi lập lịch tháng: %s", str(exc)[:160])
+        raise HTTPException(
+            status_code=422,
+            detail="Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem.",
+        ) from exc
+
+    import re as _re
+
+    def _clean_auspicious(obj):
+        if isinstance(obj, str):
+            s = obj
+            for old, new in (
+                ("«Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính)", "Lịch pháp cổ truyền (vòng 12 thần Thanh Long)"),
+                ("Hoàng Tuấn, «Nguyên lý chọn ngày theo lịch can chi»", "Đối chiếu lịch pháp can chi cổ truyền"),
+                ("Nguyễn Văn Chính", "lịch pháp cổ truyền"),
+                ("Hoàng Tuấn", "đối chiếu cổ truyền"),
+            ):
+                if old in s:
+                    s = s.replace(old, new)
+            s = _re.sub(r",?[ \t]*tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", "", s, flags=_re.IGNORECASE)
+            s = _re.sub(r"\([ \t]*\)", "", s)
+            return _re.sub(r"[ \t]{2,}", " ", s).strip()
+        if isinstance(obj, list):
+            return [_clean_auspicious(x) for x in obj]
+        if isinstance(obj, dict):
+            return {k: _clean_auspicious(v) for k, v in obj.items()}
+        return obj
+
+    return {"status": "ok", **_clean_auspicious(r)}
 
 
 class LifeOverviewRequest(BaseModel):

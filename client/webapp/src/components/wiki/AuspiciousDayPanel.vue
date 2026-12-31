@@ -69,7 +69,10 @@ async function compute() {
       body: JSON.stringify(kemMui({ birth_iso, target_year: Number(form.value.target_year), target_month: Number(form.value.target_month) })),
     });
     const d = await r.json();
-    if (d.status !== "ok") { error.value = d.message || "Chưa lập được lịch tháng."; return; }
+    if (r.ok === false || d.status !== "ok") {
+      error.value = typeof d.detail === "string" ? d.detail : (d.message || "Chưa lập được lịch tháng.");
+      return;
+    }
     result.value = d;
   } catch (e) {
     error.value = "Chưa lập được lịch tháng. Bạn thử lại sau.";

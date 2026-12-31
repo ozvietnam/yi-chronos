@@ -3,7 +3,8 @@ không lưu gì; chỉ giới hạn lượt để khỏi bị bắt tính liên 
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+import re
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
@@ -41,6 +42,68 @@ def _han_muc_doi_gio(caller: dict = Depends(optional_caller)) -> None:
     rate_limit_caller(caller, bucket="doi_gio", limit=600, window_sec=3600)
 
 
+_MODERN_BOOK_RE = re.compile(
+    r"(?:«[^»]*(?:Tử Vi Hàm Số|Tử Vi Nghiệm Lý|Tử Vi Giảng Minh|Tử Vi Chỉ Nam|Tử Vi \(Vô Long\)|"
+    r"Lịch Việt Nam thế kỷ XX–XXI|Tinh Thành)[^»]*»"
+    r"|Nguyễn Phát Lộc|Trần Tiến Bình|Thiên Phúc Vũ Tiến Phúc|Vũ Tiến Phúc|"
+    r"Song An Đỗ Văn Lưu|Đỗ Văn Lưu|Vô Long|"
+    r"cụ Thiên Lương|bản của Thiên Lương|,\s*Thiên Lương)",
+    re.IGNORECASE,
+)
+_TRANG_TEP_RE = re.compile(r",?[ \t]*(?:phần[ \t]+[IVX]+,[ \t]*)?trang[ \t]+tệp[ \t]+\d+(?:[ \t]*[–-][ \t]*\d+)?", re.IGNORECASE)
+_TR_PAGE_RE = re.compile(r",?[ \t]*tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", re.IGNORECASE)
+_PUBLIC_DOI_GIO_NGUON = ["Sổ múi giờ quốc tế (IANA TZDB — phần Việt Nam)"]
+
+
+def _sanitize_gio_sinh_text(text: str) -> str:
+    """Ẩn tên sách/tác giả hiện đại Việt Nam & nhãn `trang tệp XX` khỏi phản hồi công khai (tuyến tính O(n))."""
+    s = _MODERN_BOOK_RE.sub("tư liệu Tử Vi cổ truyền", text)
+    s = _TRANG_TEP_RE.sub("", s)
+    s = _TR_PAGE_RE.sub("", s)
+    s = s.replace("tư liệu Tử Vi cổ truyền (tư liệu Tử Vi cổ truyền)", "tư liệu Tử Vi cổ truyền")
+    s = s.replace("tư liệu Tử Vi cổ truyền của tư liệu Tử Vi cổ truyền", "tư liệu Tử Vi cổ truyền")
+    s = re.sub(r"\(\s*[,;]*\s*\)", "", s)
+    s = re.sub(r"(?<=\S)[ \t]+([.,;:])", r"\1", s)
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def _sanitize_nguon_item(item: dict[str, Any]) -> dict[str, Any]:
+    out = dict(item)
+    if "sach" in out:
+        out["sach"] = "Tư liệu Tử Vi cổ truyền"
+    if "tac_gia" in out:
+        out["tac_gia"] = "Tổng hợp cổ truyền"
+    if "trang" in out:
+        out["trang"] = "Tổng hợp"
+    if "cau" in out and isinstance(out["cau"], str):
+        # Không chép nguyên văn sách còn bản quyền ra cổng công khai
+        out["cau"] = "Tóm lược quy tắc đối chiếu theo tư liệu cổ truyền."
+    if "hien" in out and isinstance(out["hien"], str):
+        out["hien"] = "Sổ múi giờ quốc tế (IANA TZDB — phần Việt Nam)"
+    return out
+
+
+def _sanitize_gio_sinh_public(obj: Any) -> Any:
+    if isinstance(obj, str):
+        return _sanitize_gio_sinh_text(obj)
+    if isinstance(obj, list):
+        return [_sanitize_gio_sinh_public(x) for x in obj]
+    if isinstance(obj, dict):
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k == "nguon" and isinstance(v, list):
+                out[k] = [
+                    _sanitize_nguon_item(x) if isinstance(x, dict) else _sanitize_gio_sinh_public(x)
+                    for x in v
+                ]
+            elif k == "nguon" and isinstance(v, dict):
+                out[k] = _sanitize_nguon_item(v)
+            else:
+                out[k] = _sanitize_gio_sinh_public(v)
+        return out
+    return obj
+
+
 @router.get("/api/gio-sinh/doi-gio", dependencies=[Depends(_han_muc_doi_gio)])
 def gio_sinh_doi_gio(luc: str = Query(max_length=25), timezone: str = Query("Asia/Ho_Chi_Minh", max_length=40)) -> dict:
     """Giờ trên giấy của người sinh 1943–1975 lùi mấy tiếng thì ra giờ lập lá, và có phải hỏi nơi sinh không."""
@@ -51,9 +114,13 @@ def gio_sinh_doi_gio(luc: str = Query(max_length=25), timezone: str = Query("Asi
         raise HTTPException(status_code=422, detail="Ngày giờ sinh chưa đúng dạng.") from None
     x = doi_gio.xet(dong_ho, timezone)
     lap = doi_gio.gio_lap_la(dong_ho, x["tru"])
-    return {**x, "lua_chon": [{"nhan": nhan, "timezone": mui} for nhan, mui in x["lua_chon"]],
-            "timezone": doi_gio.mui_dung(dong_ho, timezone), "lap_la": lap.isoformat(timespec="minutes"),
-            "nguon": [n["hien"] for n in doi_gio.NGUON]}
+    return _sanitize_gio_sinh_public({
+        **x,
+        "lua_chon": [{"nhan": nhan, "timezone": mui} for nhan, mui in x["lua_chon"]],
+        "timezone": doi_gio.mui_dung(dong_ho, timezone),
+        "lap_la": lap.isoformat(timespec="minutes"),
+        "nguon": list(_PUBLIC_DOI_GIO_NGUON),
+    })
 
 
 @router.get("/api/gio-sinh/luc")
@@ -68,7 +135,9 @@ def gio_sinh_tim(req: TimGioIn) -> dict:
     """Trả các giờ còn ngờ, câu hỏi phối kiểm có nguồn sách, và kết quả nếu gửi kèm `tra_loi`."""
     from engine.gio_sinh.tim_gio import tim
     try:
-        return tim(ngay=req.ngay, gioi=req.gioi, mien=req.mien,
-                   biet=req.biet.model_dump(exclude_none=True), tra_loi=req.tra_loi)
+        return _sanitize_gio_sinh_public(
+            tim(ngay=req.ngay, gioi=req.gioi, mien=req.mien,
+                biet=req.biet.model_dump(exclude_none=True), tra_loi=req.tra_loi)
+        )
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e)) from None

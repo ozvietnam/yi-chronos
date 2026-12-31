@@ -92,8 +92,8 @@ def test_api_hexagram_by_slug_not_found():
     client = TestClient(app)
 
     response = client.get("/api/hexagram-by-slug/invalid-slug")
-    assert response.status_code == 200
-    assert response.json()["status"] == "not_found"
+    assert response.status_code == 404
+    assert "Không tìm thấy" in response.json()["detail"]
 
 
 def test_api_hexagram_slugs_table_endpoint():

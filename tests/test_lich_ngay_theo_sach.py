@@ -184,6 +184,6 @@ def test_cong_api_tra_lich_va_bao_loi_khi_ngay_sinh_hong():
     d = khach.post("/api/yi-wiki/auspicious-day", json={"birth_iso": "1990-03-15T08:20:00", "target_year": 2007,
                                                          "target_month": 2, "intent": "chuyen_nha"}).json()
     assert d["status"] == "ok" and len(d["cac_ngay"]) == 28 and "top_days" not in d
-    loi = khach.post("/api/yi-wiki/auspicious-day", json={"birth_iso": "T08:00:00", "target_year": 2027, "target_month": 1}).json()
-    assert loi["status"] == "error" and set(loi) == {"status", "message"}
+    r_loi = khach.post("/api/yi-wiki/auspicious-day", json={"birth_iso": "T08:00:00", "target_year": 2027, "target_month": 1})
+    assert r_loi.status_code == 422 and "Chưa lập được lịch tháng" in r_loi.json()["detail"]
     assert khach.get("/api/yi-wiki/auspicious-intents").status_code in (404, 405) or "intents" not in khach.get("/api/yi-wiki/auspicious-intents").text
