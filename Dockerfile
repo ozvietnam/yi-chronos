@@ -198,6 +198,7 @@ COPY \
     data/published/thuong-han-luan-luc-kinh-v1.0.pdf \
     data/published/tiem-hu-phat-vi-luan-v1.0.pdf \
     data/published/tieu-thi-dich-lam-v1.0.pdf \
+    data/published/tinh-duyen-lien-mon-thuc-chung-tong-hop-v1.0.pdf \
     data/published/toan-thu-q4-phu-thi-v1.0.pdf \
     data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf \
     data/published/tu-dien-luc-thu-hu-tu-song-ngu-v1.0.pdf \
