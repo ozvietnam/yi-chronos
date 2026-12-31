@@ -83,9 +83,16 @@ function formatDayNextCompact(isoDate) {
   return `${next.getUTCFullYear()}${pad2(next.getUTCMonth() + 1)}${pad2(next.getUTCDate())}`;
 }
 
+function safeStampDate(nowDate) {
+  return nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
+}
+
 function buildDayNotice(day, tuoi) {
-  if (!day?.ky_tuoi || !tuoi?.can || !tuoi?.chi) return "";
-  return `Lưu ý: bảng «những ngày kỵ cho các tuổi» (tr. 22–23) ghi ngày ${day.can} ${day.chi} kỵ tuổi ${tuoi.can} ${tuoi.chi}.`;
+  if (!day?.ky_tuoi) return "";
+  if (tuoi?.can && tuoi?.chi) {
+    return `Lưu ý: bảng «những ngày kỵ cho các tuổi» (tr. 22–23) ghi ngày ${day.can} ${day.chi} kỵ tuổi ${tuoi.can} ${tuoi.chi}.`;
+  }
+  return `Lưu ý: bảng «những ngày kỵ cho các tuổi» (tr. 22–23) ghi ngày ${day.can || ""} ${day.chi || ""} kỵ tuổi đang xem.`.replace(/\s+/g, " ");
 }
 
 function wrapCalendar(lines, calName) {
@@ -113,7 +120,7 @@ export function buildAuspiciousDayIcs(day, tuoi = null, nowDate = new Date()) {
   const hours = Array.isArray(day.gio_hoang_dao) ? day.gio_hoang_dao : [];
   if (!hours.length) throw new Error("Ngày này chưa có danh sách giờ hoàng đạo để xuất .ics");
 
-  const stamp = formatUtcStamp(nowDate);
+  const stamp = formatUtcStamp(safeStampDate(nowDate));
   const lunar = formatLunarShort(day.am_lich);
   const dayCc = `${day.can || ""} ${day.chi || ""}`.trim();
   const thanText = day.than?.ten ? `${day.than.ten} (${day.than.loai || ""})` : "";
@@ -176,7 +183,7 @@ export function buildAuspiciousMonthIcs(days, tuoi = null, label = "Lịch ngày
     });
   if (!sorted.length) throw new Error("Không có ngày hợp lệ để xuất lịch .ics");
 
-  const stamp = formatUtcStamp(nowDate);
+  const stamp = formatUtcStamp(safeStampDate(nowDate));
   const events = [];
   for (const d of sorted) {
     const { compact } = parseIsoDate(d.date);
@@ -188,7 +195,9 @@ export function buildAuspiciousMonthIcs(days, tuoi = null, label = "Lịch ngày
     const gioList = Array.isArray(d.gio_hoang_dao)
       ? d.gio_hoang_dao.map((g) => `${g.chi} (${g.gio})`).join(", ")
       : "";
-    const kyTag = d.ky_tuoi && tuoi?.can && tuoi?.chi ? ` [kỵ ${tuoi.can} ${tuoi.chi}]` : "";
+    const kyTag = d.ky_tuoi
+      ? (tuoi?.can && tuoi?.chi ? ` [kỵ ${tuoi.can} ${tuoi.chi}]` : " [kỵ tuổi]")
+      : "";
     const summary = `${thanName ? `${thanName} (${thanType})` : "Lịch ngày"} · ${dayCc}${lunar ? ` · ÂL ${lunar}` : ""}${kyTag}`;
     const descLines = [
       `Dương lịch ${d.date}${d.thu ? ` (${d.thu})` : ""}${lunar ? ` · Âm lịch ${lunar}` : ""}`,
@@ -228,9 +237,12 @@ export function buildAuspiciousDaySummary(day, tuoi = null) {
   const gioText = Array.isArray(day.gio_hoang_dao)
     ? day.gio_hoang_dao.map((g) => `${g.chi} (${g.gio})`).join(", ")
     : "";
+  const thanLabel = day.than?.ten
+    ? `${day.than.ten}${day.than.loai ? ` (${day.than.loai})` : ""}`
+    : "";
   const lines = [
     `Lịch ngày ${dateVn}${day.thu ? ` (${day.thu})` : ""}${lunar ? ` — Âm lịch ${lunar}` : ""}`,
-    `Can chi: ${dayCc} · Thần: ${day.than?.ten || ""} (${day.than?.loai || ""})`,
+    [dayCc ? `Can chi: ${dayCc}` : "", thanLabel ? `Thần: ${thanLabel}` : ""].filter(Boolean).join(" · "),
     gioText ? `Giờ hoàng đạo: ${gioText}` : "",
     day.than?.cau ? `Lời sách (tr. ${day.than.trang || "?"}): «${day.than.cau}»` : "",
     buildDayNotice(day, tuoi),

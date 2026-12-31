@@ -501,43 +501,52 @@ it("bảng quét 10 ngày Tết hiện nút xuất gói .ics và cảnh báo tr�
 
 it("tự đồng bộ năm sinh/giới tính từ hồ sơ đang chọn và sao chép gợi ý Xông Đất sạch dữ liệu riêng", async () => {
   const { persons, activePersonId } = await import("../stores/profileStore.js");
-  persons.value = [{
-    id: "pt1",
-    role: "self",
-    name: "Tên Riêng Không Lộ",
-    birth_datetime_local: "1992-08-15T09:00",
-    gender: "nữ",
-  }];
-  activePersonId.value = "pt1";
+  const prevPersons = persons.value;
+  const prevActive = activePersonId.value;
+  const origClip = navigator.clipboard;
+  try {
+    persons.value = [{
+      id: "pt1",
+      role: "self",
+      name: "Tên Riêng Không Lộ",
+      birth_datetime_local: "1992-08-15T09:00",
+      gender: "nữ",
+    }];
+    activePersonId.value = "pt1";
 
-  const writeText = vi.fn(() => Promise.resolve());
-  Object.defineProperty(navigator, "clipboard", {
-    configurable: true,
-    value: { writeText },
-  });
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
 
-  await mountPanel();
-  const xdTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Xông Đất"));
-  xdTab.click();
-  await flush();
-  host.querySelector(".pt-btn-primary").click();
-  await flush();
-  const xdCall = calls.find(([u]) => u.includes("/api/phong-thuy/xong-dat"));
-  expect(xdCall?.[0]).toContain("host_year=1992");
+    await mountPanel();
+    const xdTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Xông Đất"));
+    xdTab.click();
+    await flush();
+    host.querySelector(".pt-btn-primary").click();
+    await flush();
+    const xdCall = calls.find(([u]) => u.includes("/api/phong-thuy/xong-dat"));
+    expect(xdCall?.[0]).toContain("host_year=1992");
 
-  const copyBtn = host.querySelector('[data-test="xong-dat-copy-btn"]');
-  expect(copyBtn).toBeTruthy();
-  copyBtn.click();
-  await flush();
-  expect(writeText).toHaveBeenCalledTimes(1);
-  const copied = writeText.mock.calls[0][0];
-  expect(copied).toContain("Gợi ý tuổi Xông Đất Tết 2027 (Đinh Mùi)");
-  expect(copied).toContain("1983 (Quý Hợi · Đại Hải Thủy)");
-  expect(copied).toContain("tham khảo văn hóa truyền thống");
-  expect(copied).not.toContain("Tên Riêng Không Lộ");
-  expect(copied).not.toContain("1992-08-15");
-  expect(host.querySelector('[data-test="xong-dat-copy-status"]')?.textContent).toContain("Đã sao chép");
-
-  persons.value = [];
-  activePersonId.value = null;
+    const copyBtn = host.querySelector('[data-test="xong-dat-copy-btn"]');
+    expect(copyBtn).toBeTruthy();
+    copyBtn.click();
+    await flush();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const copied = writeText.mock.calls[0][0];
+    expect(copied).toContain("Gợi ý tuổi Xông Đất Tết 2027 (Đinh Mùi)");
+    expect(copied).toContain("1983 (Quý Hợi · Đại Hải Thủy)");
+    expect(copied).toContain("tham khảo văn hóa truyền thống");
+    expect(copied).not.toContain("Tên Riêng Không Lộ");
+    expect(copied).not.toContain("1992-08-15");
+    const copyStatus = host.querySelector('[data-test="xong-dat-copy-status"]');
+    expect(copyStatus?.textContent).toContain("Đã sao chép");
+    expect(copyStatus?.getAttribute("role")).toBe("status");
+    expect(copyStatus?.getAttribute("aria-live")).toBe("polite");
+  } finally {
+    persons.value = prevPersons;
+    activePersonId.value = prevActive;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+  }
 });
