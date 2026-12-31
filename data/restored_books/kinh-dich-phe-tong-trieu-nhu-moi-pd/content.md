@@ -64,7 +64,7 @@ Nửa sau **Chương 1** kết nối thao tác **Sơ Tứ (đếm 4)** với **h
 - **Lão Dương (Số 9 · còn 36 sách · Quải Lặc 13):** 3 × 2 × 2 = **12** tổ hợp (**18,75 phần trăm**).
 - **Lão Âm (Số 6 · còn 24 sách · Quải Lặc 25):** 1 × 2 × 2 = **4** tổ hợp (**6,25 phần trăm**).
 - **Thiếu Dương (Số 7 · còn 28 sách · Quải Lặc 21):** cộng đủ ba đường *5+8+8* (3×2×2 = 12), *9+4+8* (1×2×2 = 4) và *9+8+4* (1×2×2 = 4) thành đúng **20** tổ hợp (**31,25 phần trăm**).
-- **Thiếu Âm (Số 8 · còn 32 sách · Quải Lặc 17):** cộng đủ ba đường *5+4+8* (3×2×2 = 12), *5+8+4* (3×2×2 = 12) và *9+4+4* (1×2×2 = 4) thành đúng **28** tổ hợp (**43,75 phần trăm**). Cộng chung `12 + 4 + 20 + 28 = 64` *(Dương 9+7 = 32 bằng Âm 6+8 = 32, chia trọn 4 số lẻ 1 · 3 · 5 · 7 × 4)*.
+- **Thiếu Âm (Số 8 · còn 32 sách · Quải Lặc 17):** cộng đủ ba đường *5+4+8* (3×2×2 = 12), *5+8+4* (3×2×2 = 12) và *9+4+4* (1×2×2 = 4) thành đúng **28** tổ hợp (**43,75 phần trăm**). Cộng chung 12 + 4 + 20 + 28 = **64** *(Dương 9+7 = 32 bằng Âm 6+8 = 32, chia trọn 4 số lẻ 1 · 3 · 5 · 7 × 4)*.
 - **Đồ Càn Biến 64 Quẻ (Hệ Số Nhị Thức Pascal Đời Tống):** *Không động (1) · Động 1 hào (6) · Động 2 hào (15) · Động 3 hào (20) · Động 4 hào (15) · Động 5 hào (6) · Động 6 hào (1)* — tổng cũng bằng **64 Quẻ Biến**! Và nhân các sách số ra **11.520 Sách** bất biến dù lấy cặp *Cửu–Lục* (6.912 + 4.608) hay cặp *Thất–Bát* (5.376 + 6.144)!
 
 ---
