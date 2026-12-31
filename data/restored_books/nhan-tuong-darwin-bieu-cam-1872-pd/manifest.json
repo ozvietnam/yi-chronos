@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-darwin-bieu-cam-1872-pd",
+  "title_vi": "Biểu cảm Cảm xúc ở Người (Charles Darwin, 1872)",
+  "title_orig": "The Expression of the Emotions in Man and Animals (1872 / 1899)",
+  "author": "Charles Darwin (1809–1882) · Project Gutenberg #1227",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
+  "sources_http_200": [
+    "https://www.gutenberg.org/ebooks/1227",
+    "https://www.gutenberg.org/cache/epub/1227/pg1227.txt"
+  ],
+  "monograph_count": 10,
+  "total_pages": 13,
+  "pdf_bytes": 423928,
+  "chars": 21052
+}
