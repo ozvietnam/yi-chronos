@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import math
 import time
 from collections import Counter
 from datetime import datetime
@@ -466,7 +467,7 @@ def build_trang_hoi_tu(
         dt_el = short["dung_than_element"]
         mua_el = _canon_element((bt_raw.get("dung_than") or {}).get("climate_dung_than"))
         pct = short["self_party_pct"]
-        is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool)
+        is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool) and math.isfinite(pct)
         adr0042_active = is_pct and pct >= 80.0
         adr0042_weak_zone = is_pct and pct < 40.0
         direction: Optional[str] = (
@@ -1072,7 +1073,13 @@ def build_trang_hoi_tu(
             "cach_dung": "Xem hành nào thiếu hơn trong từng giai đoạn thực tế để điều tiết sinh hoạt.",
         })
 
-    if bt_sum and tv_sum and bt_sum["direction"] != tv_sum["direction"]:
+    if (
+        bt_sum
+        and tv_sum
+        and bt_sum["direction"] is not None
+        and tv_sum["direction"] is not None
+        and bt_sum["direction"] != tv_sum["direction"]
+    ):
         divergences.append({
             "chu_de": "Nhịp năng lượng nền (Bát Tự ↔ Tử Vi)",
             "goc_nhin_a": f"Bát Tự: {bt_sum['summary_vi']}",

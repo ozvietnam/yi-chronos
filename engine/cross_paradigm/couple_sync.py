@@ -15,6 +15,7 @@ ngược lại, chân dung từ kho NUA_KIA) + panorama 56 quy luật mỗi lá.
 """
 from __future__ import annotations
 
+import math
 import unicodedata
 from typing import Any, Optional
 
@@ -80,10 +81,10 @@ def _dir_compat(out: Optional[dict]) -> Optional[str]:
     return "thuan" if out.get("overall") else None
 
 
-def _pano_net(o: Optional[dict]) -> Optional[int]:
+def _pano_net(o: Optional[dict]) -> Optional[float]:
     p = (o or {}).get("panorama_hon_nhan") or {}
     n = p.get("net")
-    return n if isinstance(n, (int, float)) and not isinstance(n, bool) else None
+    return n if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n) else None
 
 
 def _dir_phu_the(a_out: Optional[dict], b_out: Optional[dict]) -> Optional[str]:

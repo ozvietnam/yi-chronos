@@ -1,6 +1,8 @@
 """Kiểm thử 3 bản vá nhỏ trong `couple_sync` & `trang_hoi_tu` (Đợt 259)."""
 from __future__ import annotations
 
+import math
+
 import engine.bat_tu as bt_pkg
 from engine.cross_paradigm.couple_sync import _pano_net
 from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
@@ -8,11 +10,14 @@ from engine.cross_paradigm.trang_hoi_tu import build_trang_hoi_tu
 AS_OF = "2026-12-31T12:00:00"
 
 
-def test_pano_net_rejects_bool() -> None:
+def test_pano_net_rejects_bool_and_nonfinite() -> None:
     assert _pano_net({"panorama_hon_nhan": {"net": True}}) is None
     assert _pano_net({"panorama_hon_nhan": {"net": False}}) is None
+    assert _pano_net({"panorama_hon_nhan": {"net": math.nan}}) is None
+    assert _pano_net({"panorama_hon_nhan": {"net": math.inf}}) is None
     assert _pano_net({"panorama_hon_nhan": {"net": 0}}) == 0
     assert _pano_net({"panorama_hon_nhan": {"net": -2}}) == -2
+    assert _pano_net({"panorama_hon_nhan": {"net": 1.5}}) == 1.5
 
 
 def test_trang_hoi_tu_tie_metadata_explicit() -> None:
@@ -62,9 +67,11 @@ def test_trang_hoi_tu_tie_3_schools_explicit() -> None:
         ov = out["overview"]
         if ov["concordance_pct"] == 33.3:
             tie3_seen = True
+            assert ov["concordance_denominator"] == 3
             assert ov["concordance_tied"] is True
             assert ov["concordance_tied_directions"] == ["can_bang", "can_boi_duong", "can_tiet_giam"]
             assert ov["concordance_tie_note_vi"]
+            assert out["paradigm_ok"] is True
             break
     assert tie3_seen
 
@@ -97,3 +104,4 @@ def test_bat_tu_missing_self_party_pct_does_not_fabricate_vote(monkeypatch) -> N
     assert "bat_tu" not in ov["concordance_basis_schools"]
     assert ov["concordance_denominator"] == 1
     assert ov["concordance_tied"] is False
+    assert all(dv["chu_de"] != "Nhịp năng lượng nền (Bát Tự ↔ Tử Vi)" for dv in out["divergences"])
