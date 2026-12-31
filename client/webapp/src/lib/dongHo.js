@@ -35,6 +35,13 @@ export function muiCua(sinh) {
   return DA_NOI.test(m || "") ? m : nho[ngay(sinh)] || m || MUI_CHUNG;
 }
 
+/** Ưu tiên múi giờ nước ngoài lưu trên hồ sơ; nếu rỗng hoặc mặc định Việt Nam thì dùng `muiCua(birth)` (ADR-0040). */
+export function resolvePersonTimezone(person, birthOverride = undefined) {
+  const tz = person?.timezone;
+  if (tz && tz !== MUI_CHUNG) return tz;
+  return muiCua(birthOverride ?? person?.birth_datetime_local);
+}
+
 /** Ở ô nhập: câu vừa chọn đi trước hồ sơ cũ. Bấm "Huỷ" thì mọi lá số vẫn theo hồ sơ. */
 export const muiDangNhap = (sinh) => nho[ngay(sinh)] || muiCua(sinh);
 

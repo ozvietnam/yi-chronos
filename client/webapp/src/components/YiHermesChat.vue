@@ -9,6 +9,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { yiHermesChat } from "../lib/api";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
+import { resolvePersonTimezone } from "../lib/dongHo.js";
 
 const props = defineProps({
   activeTab: { type: String, default: "" },
@@ -62,7 +63,7 @@ const personContext = computed(() => {
     ? {
         active_person_name: p.name,
         active_person_birth: p.birth_datetime_local,
-        active_person_timezone: p.timezone || "",
+        active_person_timezone: p.birth_datetime_local ? resolvePersonTimezone(p) : (p.timezone || ""),
         user_gender: p.gender || "nam",
       }
     : {};
