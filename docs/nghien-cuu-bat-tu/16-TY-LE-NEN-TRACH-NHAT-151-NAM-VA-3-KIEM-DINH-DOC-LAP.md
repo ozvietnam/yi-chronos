@@ -51,7 +51,7 @@
 | `Hoàng Đạo` × `28 Tú (cat)` | *Cát* trên Hoàng Đạo: **`50,00%`** vs Hắc Đạo: **`50,00%`** | **`0,000`** | `1` | `0,0000` | Độc lập tuyệt đối |
 | `Hoàng Đạo` × `12 Trực` | Mọi Trực từ *Bế* **`49,85%`** đến *Chấp* **`50,14%`** | **`0,21`** | `11` | — | Độc lập |
 
-*(Chú thích bảng `2×2`: `[Hắc sạch, Hắc cờ, Hoàng sạch, Hoàng cờ] = [17.074, 10.499, 17.085, 10.494]`; `[Hắc lưu ý, Hắc cát, Hoàng lưu ý, Hoàng cát] = [13.787, 13.786, 13.789, 13.790]`.)*
+*(Chú thích bảng `2×2`: `[Hắc sạch, Hắc cờ, Hoàng sạch, Hoàng cờ] = [17.074, 10.499, 17.085, 10.494]`; `[Hắc lưu ý, Hắc cát, Hoàng lưu ý, Hoàng cát] = [13.787, 13.786, 13.789, 13.790]`. Giá trị `χ²` sát `0` với `28 Tú` và `12 Trực` phản ánh sự triệt tiêu đại số giữa hai vòng tất định lệch pha đều mod `12` / mod `28`, không phải ngẫu nhiên lấy mẫu.)*
 
 ---
 
@@ -59,5 +59,5 @@
 
 | 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở đợt sau (kèm điều kiện bác bỏ) | 3. Ngộ nhận cần tránh |
 |---|---|---|
-| Nền `151` năm (`55.152` ngày): Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, Hoàng Đạo sạch cờ `30,98%`, nhãn *Thuận lợi* `12,60%`, điểm TB `-0,1744`. | Đánh giá tỷ lệ nền riêng cho từng mục đích (*cưới hỏi*, *khai trương*, *động thổ*) xem quy tắc lọc có quá chặt (`< 5%`) hay không. | Nghĩ rằng «năm Đinh Mùi 2027 đặc biệt hiếm ngày lành» (`|z| <= 0,31` so với nền `151` năm). |
+| Nền `151` năm (`55.152` ngày): Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, Hoàng Đạo sạch cờ `30,98%`, nhãn *Thuận lợi* `12,60%`, điểm TB `-0,1744`. | Đánh giá tỷ lệ nền riêng cho từng mục đích (*cưới hỏi*, *khai trương*, *động thổ*) xem quy tắc lọc có quá chặt (`< 5%`) hay không. | Nghĩ rằng «năm Đinh Mùi 2027 đặc biệt hiếm ngày lành» (`∣z∣ <= 0,31` so với nền `151` năm). |
 | `Hoàng Đạo` hoàn toàn độc lập với `cờ kỵ` (`χ² = 0,004`), `28 Tú` (`χ² = 0,000`) và `12 Trực` (`χ² = 0,21`). | Không cần tìm mối liên hệ nội tại giữa `3` vòng lịch rời rạc; giữ nguyên hiển thị tách biệt từng lớp kèm tỷ lệ nền trên giao diện. | Tưởng rằng «chọn ngày Hoàng Đạo là tự động tránh được Tam Nương/Nguyệt Kỵ hoặc chắc chắn gặp sao Cát» (`38,05%` vẫn dính cờ kỵ, `50%` vẫn gặp sao *lưu ý*). |

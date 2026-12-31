@@ -26,7 +26,7 @@
 
 ### 2) Bảng đối chiếu 6 mốc kinh độ dọc Việt Nam (đã kiểm chéo vòng lặp từng phút ở `6/6` mốc)
 
-| Địa danh | Kinh độ (°E) | Lệch kinh độ (phút) | Biên độ tổng (phút) | Trung bình `|lệch|` (phút) | Đổi Chi giờ (phút / `%`) | Đổi ranh `00:00` / `23:00` (`%`) | Lập Xuân `08:45:59` → TST | Đổi sang Tỵ? |
+| Địa danh | Kinh độ (°E) | Lệch kinh độ (phút) | Biên độ tổng (phút) | Trung bình `∣lệch∣` (phút) | Đổi Chi giờ (phút / `%`) | Đổi ranh `00:00` / `23:00` (`%`) | Lập Xuân `08:45:59` → TST | Đổi sang Tỵ? |
 |---|---:|---:|---:|---:|---:|---:|---:|:---:|
 | Điện Biên | `103,02` | `-7,92` | `-23 .. +9` | `10,21` | `44.700` (`8,50%`) | `3.725` (`0,71%`) | `08:23:59` (`-22p`) | Không |
 | Kinh tuyến chuẩn `105°E` | `105,00` | `0,00` | `-15 .. +16` | `7,24` | `31.692` (`6,03%`) | `2.641` (`0,50%`) | `08:31:59` (`-14p`) | Không |

@@ -1,4 +1,4 @@
-# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 13 Đợt Nghiên Cứu (`TN1–TN33`)
+# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 16 Đợt Nghiên Cứu (`TN1–TN39`)
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Danh mục trọn bộ 13 Đợt (`TN1–TN33`, `52` tạo phẩm + mục lục này)
+## 2. Danh mục trọn bộ 16 Đợt (`TN1–TN39`, `64` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`pytest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -33,10 +33,13 @@
 | **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | [11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md](11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md) | [so-lieu-dot-11.json](so-lieu-dot-11.json) | [kiem_chung_bat_tu_dot_11.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_11.py) | [test_kiem_chung_bat_tu_dot_11.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_11.py) |
 | **Đợt 12** | `TN30–TN31`: Đối sánh `3` công thức Đường Đời (`mod 9` bất biến) & phân bố nền Thần Số `1900–2050` (`55.152` ngày) | [12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md](12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md) | [so-lieu-dot-12.json](so-lieu-dot-12.json) | [kiem_chung_bat_tu_dot_12.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_12.py) | [test_kiem_chung_bat_tu_dot_12.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_12.py) |
 | **Đợt 13** | `TN32–TN33`: Toàn cảnh `354` ngày năm âm lịch Đinh Mùi `2027` (`107` Hoàng Đạo sạch) & đối xứng `3.600` cặp xông đất | [13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md](13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md) | [so-lieu-dot-13.json](so-lieu-dot-13.json) | [kiem_chung_bat_tu_dot_13.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_13.py) | [test_kiem_chung_bat_tu_dot_13.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_13.py) |
+| **Đợt 14** | `TN34–TN35`: Giờ Mặt Trời thật (`525.600` phút `2027`, `6` mốc VN) & lịch sử đổi giờ `1943–1975` (`12.053` ngày) | [14-GIO-MAT-TROI-THAT-6-MOC-VA-LICH-SU-DOI-GIO-1943-1975.md](14-GIO-MAT-TROI-THAT-6-MOC-VA-LICH-SU-DOI-GIO-1943-1975.md) | [so-lieu-dot-14.json](so-lieu-dot-14.json) | [kiem_chung_bat_tu_dot_14.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_14.py) | [test_kiem_chung_bat_tu_dot_14.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_14.py) |
+| **Đợt 15** | `TN36–TN37`: `51` kỳ Lập Xuân `2000–2050` qua `6` mốc VN & độ dài `4` mùa Kepler (`50` chu kỳ) | [15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md](15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md) | [so-lieu-dot-15.json](so-lieu-dot-15.json) | [kiem_chung_bat_tu_dot_15.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_15.py) | [test_kiem_chung_bat_tu_dot_15.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_15.py) |
+| **Đợt 16** | `TN38–TN39`: Tỷ lệ nền Trạch Nhật Hiệp Kỷ `151` năm (`55.152` ngày) & `3` kiểm định độc lập `χ²` | [16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md](16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md) | [so-lieu-dot-16.json](so-lieu-dot-16.json) | [kiem_chung_bat_tu_dot_16.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_16.py) | [test_kiem_chung_bat_tu_dot_16.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_16.py) |
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN33` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN39` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |
@@ -53,6 +56,9 @@
 | **Bát Trạch × Phi Tinh 2027 (Đợt 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
 | **Thần Số `1900–2050` (Đợt 12, `55.152` ngày):** `0/55.152` lệch số đơn `1..9` (`mod 9` bất biến); `20,90%` lệch ít nhất `1` cách tắt đều do Số Chủ `11/22/33`; `33` *Decoz A* chiếm `0,61%` (`339` ngày); `C3 = 1` tới `25,95%` vs `C3 = 8` chỉ `0,62%` | Hiển thị nền **`25,20%`** cạnh nhãn *Bài học kèm* (`13/14/16/19`) và nền `C3` trên báo cáo web | Tưởng «*Bài học kèm* là hiếm» (`25,20%` dân số!) hoặc «cộng ngang 8 chữ số cho đúng số `33`» (`1.708` vs `110` ngày, lệch `15,5×`) |
 | **Toàn cảnh Đinh Mùi `2027` (Đợt 13):** `354` ngày (`6` đủ / `6` thiếu, `0` nhuận, kết `29` Chạp `2028-01-25`), `107/354 = 30,23%` Hoàng Đạo sạch cờ (`7–11`/tháng); mọi `12/12` con giáp có điểm xông đất TB bằng nhau **`0,967`**, tuổi *Mùi* sạch xung `91,67%` | Bổ sung lịch `12` ngày sạch nổi bật theo tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ «khó chọn ngày lành» (`30,23%` Hoàng Đạo sạch!) hoặc «có tuổi ít khách xông đất hợp» (`10,33%–19,00%` *Ưu tiên cao* ở mọi chi) |
+| **Giờ Mặt Trời thật & đổi giờ `1943–1975` (Đợt 14):** `EoT` `−14,60..+16,45` phút làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ; miền Nam `1943–1975` có `79,90%` ngày chạy sớm (quên lùi lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác bảng sách cổ miền Nam | Hiện cảnh báo động trên giao diện Bát Tự cho hồ sơ `1943–1975` và nơi sinh sát ranh giờ lẻ | Coi giờ đồng hồ `UTC+7` chính xác đều toàn quốc hoặc giữ nguyên giờ trên giấy giai đoạn `1943–1975` |
+| **`51` kỳ Lập Xuân `2000–2050` & `4` mùa Kepler (Đợt 15):** trước Tết `25/51` (`49,02%`), trùng Tết `1/51`, sau Tết `25/51` (`49,02%`); Đà Nẵng `0/51` lật Chi giờ vs Điện Biên `10/51` (`19,61%`); `2` ca `EoT` lệch `1` phút (`2004` Phú Yên, `2025` Hà Nội); Hạ `94,0025` vs Đông `88,6605` ngày (`+5,3420` ngày / `+6,03%`) | Cân nhắc nâng cấp hàm `EoT` sang NOAA/Meeus liên tục cho các ca sát ranh `±1` phút | Nghĩ «Tết luôn trước Lập Xuân» hoặc «`4` mùa chia đều `25%` mỗi mùa» |
+| **Trạch Nhật Hiệp Kỷ `151` năm (Đợt 16, `55.152` ngày):** Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, sạch cờ `30,98%`, *Thuận lợi* `12,60%`, điểm TB `−0,1744`; Đinh Mùi `2027` bình thường (`∣z∣ <= 0,31`); Hoàng Đạo độc lập với cờ kỵ (`χ² = 0,004`), `28 Tú` (`χ² = 0,000`), `12 Trực` (`χ² = 0,21`) | Không cần ghép giả các vòng lịch rời rạc; luôn hiển thị tách lớp kèm tỷ lệ nền | Tưởng «ngày Hoàng Đạo tự tránh Tam Nương / chắc gặp sao Cát» hoặc «`2027` đặc biệt ít ngày lành» |
 
 ---
 
@@ -60,7 +66,7 @@
 
 ```bash
 PYTHONPATH=. .venv/bin/python3 -m pytest tests/bat_tu_lab/ -q
-# Kết quả chuẩn sau Đợt 13: 50 passed (EXIT=0)
+# Kết quả chuẩn sau Đợt 16: 56 passed (EXIT=0)
 ```
 
 > Lưu ý: Bộ tệp này thuần nghiên cứu thực chứng (nằm hoàn toàn trong `docs/nghien-cuu-bat-tu/`, `scripts/bat_tu_lab/`, `tests/bat_tu_lab/`), **không chỉnh sửa** bất kỳ mã nguồn chạy sản phẩm (`engine/`, `core/`, `api/`, `client/`) nào. Danh sách vá lỗi mã thật sẽ được tách thành Pull Request (yêu cầu gộp mã) kỹ thuật riêng.
