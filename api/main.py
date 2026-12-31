@@ -2149,6 +2149,8 @@ def bat_tu_compatible_years(request: CompatibleYearsRequest) -> dict[str, object
 
     if not (1800 <= request.birth_year <= 2200):
         raise HTTPException(status_code=422, detail="Năm sinh phải nằm trong khoảng 1800–2200.")
+    if not (1 <= request.span <= 100) or not (1 <= request.top <= 50):
+        raise HTTPException(status_code=422, detail="Tham số span (1–100) hoặc top (1–50) không hợp lệ.")
     if request.gender is not None and request.gender.strip() and request.gender not in ("nam", "nữ"):
         raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
     items = compatible_years(request.birth_year, request.gender,
@@ -6915,6 +6917,29 @@ def yi_wiki_luu_van_timeline(req: TimelineRequest, request: Request) -> dict:
     birth_solar = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth_solar:
         raise HTTPException(400, "Không có birth_solar")
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    _valid_chi = frozenset(
+        {"Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"}
+    )
+    if req.timezone is not None and req.timezone.strip():
+        try:
+            ZoneInfo(doi_gio.mui_hien_tai(req.timezone))
+        except (ValueError, KeyError, ZoneInfoNotFoundError) as exc:
+            raise HTTPException(status_code=422, detail="Múi giờ không hợp lệ.") from exc
+    cleaned_years: list[str] = []
+    for raw_yc in req.year_chi_list:
+        yc = (raw_yc or "").strip()
+        parts = yc.split()
+        if not parts or parts[-1] not in _valid_chi:
+            raise HTTPException(
+                status_code=422,
+                detail="Danh sách năm (year_chi_list) phải chứa Địa Chi hợp lệ (Tý..Hợi).",
+            )
+        cleaned_years.append(yc)
+    if not cleaned_years:
+        raise HTTPException(status_code=422, detail="Danh sách năm (year_chi_list) không được để trống.")
+    if req.months is not None and any(not isinstance(m, int) or isinstance(m, bool) or not (1 <= m <= 12) for m in req.months):
+        raise HTTPException(status_code=422, detail="Danh sách tháng (months) chỉ nhận số nguyên 1–12.")
     try:
         bs = parse_solar_string(birth_solar)
         bl = solar_to_lunar(bs)
@@ -6923,9 +6948,9 @@ def yi_wiki_luu_van_timeline(req: TimelineRequest, request: Request) -> dict:
             lunar_day=bl.lunar_day, hour_chi=bl.hour_chi,
         )
         data = timeline_luu_nguyet_nam(
-            birth, year_chi_list=req.year_chi_list, months=req.months,
+            birth, year_chi_list=cleaned_years, months=req.months,
         )
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày sinh hoặc danh sách năm không hợp lệ.") from exc
     return {"status": "ok", **data}
 

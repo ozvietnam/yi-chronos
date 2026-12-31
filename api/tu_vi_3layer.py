@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import logging
 from typing import Optional
+from zoneinfo import ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -623,8 +624,10 @@ async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
-    except Exception as exc:
-        logger.exception("thien_luong: lỗi lập lá số")
+    except HTTPException:
+        raise
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        logger.warning("thien_luong: lỗi dữ liệu đầu vào lập lá số: %s", str(exc)[:160])
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
@@ -677,8 +680,10 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception as exc:
-        logger.exception("duyen: lỗi lập lá số")
+    except HTTPException:
+        raise
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        logger.warning("duyen: lỗi dữ liệu đầu vào lập lá số: %s", str(exc)[:160])
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
@@ -720,8 +725,10 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception as exc:
-        logger.exception("gia_dao: lỗi lập lá số")
+    except HTTPException:
+        raise
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        logger.warning("gia_dao: lỗi dữ liệu đầu vào lập lá số: %s", str(exc)[:160])
         raise HTTPException(
             status_code=422,
             detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
@@ -755,8 +762,10 @@ async def dat_ten(inp: DatTenInput) -> dict:
     from engine.tu_vi.gia_dao import dat_ten_con
     try:
         pillars = extract_tu_tru(inp.birth_con, inp.timezone)
-    except Exception as exc:
-        logger.exception("dat_ten: lỗi lập Bát Tự bé")
+    except HTTPException:
+        raise
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        logger.warning("dat_ten: lỗi dữ liệu đầu vào lập Bát Tự bé: %s", str(exc)[:160])
         raise HTTPException(
             status_code=422,
             detail="Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
