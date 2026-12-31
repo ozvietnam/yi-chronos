@@ -24,13 +24,13 @@ Chứng Loại Bản Thảo là **bộ đại điển dược học vĩ đại n
 - **Số lượt trích dẫn đo trực tiếp trên trọn 30 quyển chính văn (658.160 chữ Hán):**
 - *Đồ kinh* (*Bản thảo đồ kinh* thời *Tống*): **1.012 lượt** — nguồn tư liệu hình thái dược liệu lớn nhất.
 - *Đường bản* (*Tân tu bản thảo* đời *Đường*): **732 lượt**.
-- *Nhật Hoa Tử* (*bản thảo Ngũ đại*): **585 lượt**.
+- *Nhật Hoa Tử* (*bản thảo Ngũ đại*): **593 lượt**.
 - *Diễn nghĩa* (*Bản thảo diễn nghĩa* của *Khấu Tông Thích* do *Trương Tồn Huệ* ghép thêm): **477 lượt**.
-- *Trần Tàng Khí* (*Bản thảo thập di* đời *Đường*): **458 lượt**.
-- *Đào Ẩn Cư* (*Đào Hoằng Cảnh*, chú *Thần Nông Bản Thảo* đời *Lương*): **400 lượt**.
+- *Trần Tàng Khí* (*Bản thảo thập di* đời *Đường*): **492 lượt**.
+- *Đào Ẩn Cư* (*Đào Hoằng Cảnh*, chú *Thần Nông Bản Thảo* đời *Lương*): **645 lượt**.
 - *Thục bản* (*Trùng quảng Anh công bản thảo* thời *Hậu Thục*): **342 lượt**.
 - *Lôi Công* (*Lôi Công bào chích luận*): **274 lượt**.
-- *Ngoại đài* (*Ngoại đài bí yếu* đời *Đường*): **213 lượt**.
+- *Ngoại đài* (*Ngoại đài bí yếu* đời *Đường*): **245 lượt**.
 - *Trửu hậu* (*Trửu hậu bị cấp phương* của *Cát Hồng*): **182 lượt**.
 - *Thiên kim phương* (*Bị cấp Thiên kim yếu phương* của *Tôn Tư Mạo*): **179 lượt**.
 - *Thần Nông*: **114 lượt** (riêng phần thống kê đầu mỗi quyển liệt kê trực tiếp **359 vị gốc** từ *Thần Nông Bản Kinh*).
@@ -50,16 +50,16 @@ Chứng Loại Bản Thảo là **bộ đại điển dược học vĩ đại n
 
 <!-- page 5 -->
 # Hai bài tựa Ma Cách và Tào Hiếu Trung — Triết lý kiểm chứng chân giả
-- **Tựa của Ma Cách** (*tự Tín Chi, Trùng tu Chứng loại bản thảo tự, d.1–26*): Viết cho bản khắc của **Trương Tồn Huệ** (*tự Ngụy Khanh*, người *Bình Dương*) vào rằm tháng Mạnh thu năm *Kỷ Dậu* (*Đề yếu d.41* ghi là *Đại Định Kỷ Dậu*). Ông nhấn mạnh mục tiêu tối thượng của dược điển: **khiến người thầy thuốc không bao giờ lẫn lộn vị thuốc giả với vị thuốc thật** (*biện chân ngụy*), rõ *vật sản phong khí*, *quân thần tá sứ*, *ngũ vị* (*ngọt, cay, mặn, đắng, chua*) và *ôn lương hàn nhiệt có độc hay không độc* (*d.10–12*). Sách phải sáng tỏ như *mặt nước tĩnh soi hình, tiếng chuông đồng đáp vang* (*d.19*).
+- **Tựa của Ma Cách** (*tự Tín Chi, Trùng tu Chứng loại bản thảo tự, d.1–26*): Viết cho bản khắc của **Trương Tồn Huệ** (*tự Ngụy Khanh*, người *Bình Dương*) vào rằm tháng Mạnh thu năm *Kỷ Dậu* (*Đề yếu d.41* ghi là *Đại Định Kỷ Dậu*; giới khảo chứng lưu ý năm *Kỷ Dậu* này thực ứng với năm *Thuần Hựu Kỷ Dậu 1249* sau đời *Thái Hòa*). Ông nhấn mạnh mục tiêu tối thượng của dược điển: **khiến người thầy thuốc không bao giờ lẫn lộn vị thuốc giả với vị thuốc thật** (*biện chân ngụy*), rõ *vật sản phong khí*, *quân thần tá sứ*, *ngũ vị* (*ngọt, cay, mặn, đắng, chua*) và *ôn lương hàn nhiệt có độc hay không độc* (*d.10–12*). Sách phải sáng tỏ như *mặt nước tĩnh soi hình, tiếng chuông đồng đáp vang* (*d.19*).
 - **Tựa của Tào Hiếu Trung (mồng 1 tháng 9 âm lịch năm Chính Hòa thứ 6 — 1116, d.27–45):** Kể lại việc *Chu lễ* đặt quan *Y sư* ngay dưới *Thiên quan*, tiếp nối truyền thống *Gia Hựu* hai lần tu chỉnh *Đồ kinh* và *Bổ chú*. Khi *Đường Thận Vi* hoàn thành sách, triều đình sai *Dương Tiễn* lo khắc in, còn *Tào Hiếu Trung* đối chiếu lại kinh truyện để sửa chỗ sai, dùng *Tự thuyết* nắn lại chữ thô, sửa lỗi sao chép **không biết mấy nghìn chỗ** (*vô lự sổ thiên*, *d.43*).
-- **Câu cảnh báo của Đào Ẩn Cư vang vọng sang Wave 105 và Wave 108:** Ngay ở sách *Đồng Khê Dịch Truyện* (*cùng đợt*) và *Chu Dịch Khuy Dư* (*Đợt 105*), hai nhà Dịch học lớn đều đối thoại với câu nói nổi tiếng của *Đào Ẩn Cư*: **chú sai Bản thảo thì có thể làm chết người**! Bộ *Chứng Loại Bản Thảo* này chính là chứng cứ sống giải thích vì sao *Đào Hoằng Cảnh* và *Đường Thận Vi* coi việc hiệu đính từng vị thuốc là trách nhiệm sinh tử.
+- **Câu cảnh báo của Đào Ẩn Cư vang vọng sang Đợt 105 và Đợt 108:** Ngay ở sách *Đồng Khê Dịch Truyện* (*cùng đợt*) và bài tựa của *Phan Quế* trong *Chu Dịch Khuy Dư* (*Đợt 105*), cả hai tác giả đều đối thoại trực tiếp với câu nói nổi tiếng của *Đào Ẩn Cư*: **chú sai Bản thảo thì có thể làm chết người**! Bộ *Chứng Loại Bản Thảo* này chính là chứng cứ sống giải thích vì sao *Đào Hoằng Cảnh* và *Đường Thận Vi* coi việc hiệu đính từng vị thuốc là trách nhiệm sinh tử.
 
 ---
 
 <!-- page 6 -->
 # Đối chiếu ba cột mốc dược học trên kệ Đông y Vận khí
 - **Thần Nông Bản Thảo Kinh Sơ (Mậu Hy Ung, đời Minh):** Chuyên sâu bình giải lý dược, khí vị quy kinh của các vị thuốc cốt lõi.
-- **Chứng Loại Bản Thảo (Đường Thận Vi, thế kỷ 11, 658.160 chữ — Đợt 108):** Đỉnh cao **bảo tồn nguyên văn bách gia** (*1.530 vị, 1.012 lượt Đồ kinh, 732 lượt Đường bản, 585 lượt Nhật Hoa Tử, 477 lượt Diễn nghĩa*), giữ nguyên quy chuẩn *tam phẩm thượng trung hạ*.
+- **Chứng Loại Bản Thảo (Đường Thận Vi, thế kỷ 11, 658.160 chữ — Đợt 108):** Đỉnh cao **bảo tồn nguyên văn bách gia** (*1.530 vị, 1.012 lượt Đồ kinh, 732 lượt Đường bản, 593 lượt Nhật Hoa Tử, 477 lượt Diễn nghĩa*), giữ nguyên quy chuẩn *tam phẩm thượng trung hạ*.
 - **Danh Y Loại Án (Giang Quán, 1549–1591, 295.995 chữ — Đợt 107):** Trụ cột **bệnh án lâm sàng và phản biện**. Ghép hai bộ lại, người học có đủ **cặp đôi Dược liệu gốc** (*Chứng Loại Bản Thảo*) **và Phác đồ kiểm chứng** (*Danh Y Loại Án*).
 
 ---
@@ -99,7 +99,7 @@ Chứng Loại Bản Thảo là **bộ đại điển dược học vĩ đại n
 | *Quyển 30 (Bản kinh ngoại thảo)* | 14.608 | 756 | *75 vị ngoài Bản kinh trích từ Bản thảo đồ kinh* |
 | **Tổng cộng (32 tệp)** | **658.160** | **23.998** | **1.530 vị cộng 2 quyển Tự lệ** |
 - **Quy ước đếm đồng nhất:** Đếm trực tiếp từ 32 tệp nguồn *Văn Uyên Các Tứ Khố Toàn Thư* sau khi bỏ ký tự khoảng trắng ẩn, số trang, mũi tên điều hướng, ký hiệu chỉnh sửa, thông báo bản quyền cuối trang và tiêu đề đầu có tên sách trong 12 dòng đầu; giữ dòng *Khâm Định Tứ Khố Toàn Thư* và tên quyển cuối tệp.
-- **Đặc điểm định dạng nguồn:** Trên tệp *Quyển 12* của bản số hóa, dòng tiêu đề đầu quyển viết dị tự *Bản thảo thượng phẩm* thay vì *Mộc bộ thượng phẩm*; thực tế trọn 3 quyển *Q.12–14* đều thuộc *Mộc bộ*.
+- **Đặc điểm định dạng nguồn:** Trên tệp *Quyển 12* của bản số hóa, dòng tiêu đề đầu quyển chép nhầm *Bản thảo thượng phẩm* thay vì *Mộc bộ thượng phẩm*; thực tế trọn 3 quyển *Q.12–14* đều thuộc *Mộc bộ*.
 
 ---
 

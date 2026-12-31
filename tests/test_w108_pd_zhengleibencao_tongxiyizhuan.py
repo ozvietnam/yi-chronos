@@ -179,3 +179,5 @@ def test_w108_domain_accuracy_and_scholarly_notes() -> None:
     for req in ("Vương Tông Truyền", "220.301", "11.511", "Ninh Đức", "Lâm Đôn", "1178", "1205", "Đào Ẩn Cư", "727"):
         assert req in tx, req
     assert "Đường Thận Vi" in zl_m and "Vương Tông Truyền" in tx_m
+    assert "ha_lac_hoang_cuc" not in tx and "Wave " not in zl and "Wave " not in tx
+    assert "645" in zl and "Trang Chu" in tx
