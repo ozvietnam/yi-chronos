@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Verify compiled Bát Tự Thực Chứng compendium PDF v10.0 layout, fonts, links & hygiene (0 *.py / *.json)."""
+"""Verify compiled Bát Tự Thực Chứng compendium PDF v11.0 layout, fonts, links & hygiene (0 *.py / *.json)."""
 from __future__ import annotations
 
 import json
@@ -26,14 +26,14 @@ _DEV_LEAK_RE = re.compile(
 
 
 def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
-    pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v10.0.pdf"
+    pdf_path = _ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf"
     content_md = _ROOT / "data/restored_books/bat-tu-thuc-chung-tong-hop/content.md"
     manifest_path = _ROOT / "data/restored_books/bat-tu-thuc-chung-tong-hop/manifest.json"
     assert pdf_path.is_file(), pdf_path
     assert content_md.is_file(), content_md
     assert manifest_path.is_file(), manifest_path
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assert manifest.get("published_pdf") == "data/published/bat-tu-thuc-chung-tong-hop-v10.0.pdf"
+    assert manifest.get("published_pdf") == "data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf"
 
     raw = pdf_path.read_bytes()
     assert raw.startswith(b"%PDF-")
@@ -102,12 +102,12 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
     assert len(doc.get_toc()) >= 50, len(doc.get_toc())
     assert len(doc[-1].get_text().strip()) > 120
 
-    # Đảm bảo ấn bản PDF v10.0 có đủ Chuyên khảo 10–27 và 0 tên tệp .py / .json / tzdb / thuật ngữ kỹ thuật nội bộ
+    # Đảm bảo ấn bản PDF v11.0 có đủ Chuyên khảo 10–30 và 0 tên tệp .py / .json / tzdb / thuật ngữ kỹ thuật nội bộ
     full_text = "\n".join(page.get_text() for page in doc)
     for required in (
         "Chương 10", "Chương 11", "Chương 12", "Chương 13", "Chương 14", "Chương 15", "Chương 16", "Chương 17",
         "Chương 18", "Chương 19", "Chương 20", "Chương 21", "Chương 22", "Chương 23", "Chương 24",
-        "Chương 25", "Chương 26", "Chương 27",
+        "Chương 25", "Chương 26", "Chương 27", "Chương 28", "Chương 29", "Chương 30",
         "Lập Xuân", "Cửu Tử", "47,22%", "10,38%", "55.152", "25,20%", "354", "0,967", "91,67%",
         "525.600", "12.053", "79,90%", "19,61%", "94,0025", "50,01%", "0,004",
         "3.653", "81,25%", "89,71%", "23,45%", "83/83",
@@ -116,14 +116,17 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
         "40,34%", "64,35%", "4,86%", "14,70%", "46,29%", "12,50%",
         "−18,48", "0,025599", "−29,14", "0,671811", "23,1169", "0,2380", "61,48%", "0,006053",
         "33,33%", "80,25%", "51,77%", "12,63%", "6,29%", "88,42%",
+        "68,36%", "31,64%", "35,81%", "22,97%", "27,27%",
+        "249", "8,01%", "0,31%", "3,694",
+        "0/36", "0,2016", "20,00%", "−24,74", "0,0885",
     ):
-        assert required in full_text, f"PDF v10.0 thiếu nội dung mới: {required!r}"
-    assert re.findall(r"[A-Za-z0-9_./-]+\.py\b", full_text) == [], "Còn tên tệp .py trong PDF v10.0"
-    assert re.findall(r"[A-Za-z0-9_.*-]+\.json\b", full_text) == [], "Còn tên tệp .json trong PDF v10.0"
+        assert required in full_text, f"PDF v11.0 thiếu nội dung mới: {required!r}"
+    assert re.findall(r"[A-Za-z0-9_./-]+\.py\b", full_text) == [], "Còn tên tệp .py trong PDF v11.0"
+    assert re.findall(r"[A-Za-z0-9_.*-]+\.json\b", full_text) == [], "Còn tên tệp .json trong PDF v11.0"
     for bad in (
         "ADR-0002", "ADR-0040", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/", "tzdb",
         "zero_pii", "zero_llm", "Bát Tựthap_than", "vat_ly_kien_truc.py",
         "thap_than.py", "test_kiem_chung_bat_tu_dot_11.py", "2 passed", "so-lieu-dot-",
         "−0,57", "van_xung_natal", "*",
     ):
-        assert bad not in full_text, f"PDF v10.0 còn rò cụm kỹ thuật: {bad!r}"
+        assert bad not in full_text, f"PDF v11.0 còn rò cụm kỹ thuật: {bad!r}"

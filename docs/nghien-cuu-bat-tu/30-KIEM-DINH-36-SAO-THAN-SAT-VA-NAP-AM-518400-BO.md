@@ -49,13 +49,13 @@ Trong `39` sao của hệ thống *Thần Sát*, có `3` sao phụ thuộc giớ
 
 ### 2.3. Kiểm tra độ nhạy hậu nghiệm: có phải bóng của *Lục Xung* hay *Thiên can* Năm?
 
-- **Trên `144` dòng đơn chi *KHÔNG* có bất kỳ *Lục Xung* nào:** *Nạp Âm Năm – Đại Vận tương khắc* vẫn đạt **`21/55` (`38,18%`)** vs không khắc **`56/89` (`62,92%`)** — chênh **`−24,74` điểm `%`**, **`Fisher p = 0,005735`**! *(Khi đã có *Lục Xung*, `55` dòng: `6/17 = 35,29%` vs `14/38 = 36,84%`, `p = 1,0000`.)*
+- **Trên `144` dòng đơn chi *KHÔNG* có bất kỳ *Lục Xung* nào:** *Nạp Âm Năm – Đại Vận tương khắc* vẫn đạt **`21/55` (`38,18%`)** vs không khắc **`56/89` (`62,92%`)** — chênh **`−24,74` điểm `%`**, **`Fisher p = 0,005735`**! *(Khi đã có Lục Xung, `55` dòng: `6/17 = 35,29%` vs `14/38 = 36,84%`, `p = 1,0000`.)*
 - **Đối chứng các trụ và *Thiên can*:**
   - *Nạp Âm Tháng – Đại Vận* (`199` dòng): `38/98` (`38,78%`) vs `59/101` (`58,42%`), `−19,64` điểm `%`, `p = 0,007013` *(khi không xung: `−12,00` điểm `%`, `p = 0,180700`)*.
   - *Nạp Âm Giờ – Đại Vận* (`199` dòng): `38/81` (`46,91%`) vs `59/118` (`50,00%`), `p = 0,772934`.
-  - *Thiên can Năm khắc Thiên can Đại Vận* (`144` dòng không xung): `31/68` (`45,59%`) vs `46/76` (`60,53%`), `−14,94` điểm `%`, `p = 0,094281`.
+  - *Thiên can Năm – Đại Vận tương khắc* (`144` dòng không xung): `31/68` (`45,59%`) vs `46/76` (`60,53%`), `−14,94` điểm `%`, `p = 0,094281`.
 
-*(Cảnh báo khoa học: tín hiệu `Nạp Âm Năm – Đại Vận` trên `199` dòng đơn chi là phát hiện bất ngờ và **độc lập toán học** với `Lục Xung`; tuy vậy, vì `m = 2` chỉ là hiệu chỉnh cục bộ và văn bản cổ điển *Trích Thiên Tủy* không phải dữ liệu đời sống hiện đại, kết luận trung thực là **xếp vào giả thuyết mở** chờ kiểm chứng mù trên mẫu lớn hơn.)*
+*(Cảnh báo khoa học: tín hiệu `Nạp Âm Năm – Đại Vận` trên `199` dòng đơn chi là phát hiện bất ngờ và **độc lập toán học** với `Lục Xung`; tuy vậy, `m = 2` chỉ là hiệu chỉnh cục bộ — nếu gộp cả `5` phép thử `Nạp Âm` thì **`p_Bonf (m = 5) = 0,0885`**, đồng thời hoán vị đang thực hiện ở **cấp dòng** thay vì cấp lá nên chưa triệt tiêu hết tương quan nội lá; kết hợp việc văn bản cổ điển «Trích Thiên Tủy» không phải dữ liệu đời sống hiện đại, kết luận trung thực là **xếp vào giả thuyết mở** chờ kiểm chứng mù trên mẫu lớn hơn.)*
 
 ---
 
@@ -64,5 +64,5 @@ Trong `39` sao của hệ thống *Thần Sát*, có `3` sao phụ thuộc giớ
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
 | **Trọn bảng `36/36` sao *Thần Sát* phi giới tính** cho **`0/36`** đạt `Bonferroni` (`2/35` vượt `0,05` thô vs `1,75` kỳ vọng ngẫu nhiên); *Kiếp Sát* từ Chuyên khảo 28 về **`p_Bonf = 0,2016`** | Khi xuất bản tổng tập `v11.0`, chốt rõ bảng `36/36` *Thần Sát* là **đặc trưng văn hóa – từ điển**, không phải công cụ chấm vận | Dựa vào một vài sao lẻ (kể cả *Kiếp Sát*, *Kim Thần*, *Thiên Ất*) để phán tốt / xấu trên lá số |
-| *Nạp Âm* trên `518.400` bộ chia đều `20%` tỷ hòa / `40%` sinh / `40%` khắc và **trực giao tuyệt đối `100%` với *Lục Xung*** (`40,00%` vs `40,00%`); bản mệnh *Năm – Ngày* tương khắc cho hiệu ứng **`−0,53` điểm `%` (`p_Bonf = 1,00`)** | **Giả thuyết mở mới:** *Nạp Âm Năm – Đại Vận tương khắc* trên `199` dòng đơn chi (`37,50% vs 55,12%, p_Bonf = 0,0354`; không xung `38,18% vs 62,92%, p = 0,005735`) cần kiểm chéo trên cổ thư độc lập khác và dữ liệu lịch sử ngoài sách | Dọa *"hai mệnh Nạp Âm Năm – Ngày khắc nhau là xấu"* (`51,47% vs 52,00%, p = 0,9180`), dù tới **`40%`** cặp tự nhiên đều tương khắc |
+| *Nạp Âm* trên `518.400` bộ chia đều `20%` tỷ hòa / `40%` sinh / `40%` khắc và **trực giao tuyệt đối `100%` với *Lục Xung*** (`40,00%` vs `40,00%`); bản mệnh *Năm – Ngày* tương khắc cho hiệu ứng **`−0,53` điểm `%` (`p_Bonf = 1,00`)** | **Giả thuyết mở mới:** *Nạp Âm Năm – Đại Vận tương khắc* trên `199` dòng đơn chi (`37,50% vs 55,12%`, `m = 2: p_Bonf = 0,0354`, `m = 5: p_Bonf = 0,0885`; không xung `38,18% vs 62,92%, p = 0,005735`, hoán vị cấp dòng) cần kiểm chéo cấp lá trên cổ thư độc lập khác và dữ liệu lịch sử ngoài sách | Dọa *"hai mệnh Nạp Âm Năm – Ngày khắc nhau là xấu"* (`51,47% vs 52,00%, p = 0,9180`), dù tới **`40%`** cặp tự nhiên đều tương khắc |
 | *Nạp Âm Ngày – Đại Vận* (`p_Bonf = 1,00`) và *Giờ – Đại Vận* (`p = 0,7729`) đều vô hiệu | — | Nhầm lẫn *Nạp Âm tương khắc* với *Lục Xung địa chi* (hai biến này độc lập tuyệt đối trên `3.600` cặp Hoa Giáp) |
