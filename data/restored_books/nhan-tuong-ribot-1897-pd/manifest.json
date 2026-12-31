@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-ribot-1897-pd",
+  "title_vi": "Théodule Ribot (1897) · Tâm Lý Học Cảm Xúc",
+  "title_orig": "The Psychology of the Emotions (1897)",
+  "author": "Théodule Armand Ribot (1839–1916 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-ribot-1897-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/psychologyofemot00ribouoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 236851,
+  "chars": 7576
+}

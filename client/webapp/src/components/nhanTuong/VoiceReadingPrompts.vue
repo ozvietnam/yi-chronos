@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Ba câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Năm câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -9,18 +9,35 @@ const PROMPTS = [
     label: "Giới thiệu ngắn",
     text: "Hôm nay tâm tôi bình tĩnh, hơi thở đều và giọng nói rõ ràng.",
     tip: "Đọc tự nhiên như đang trò chuyện ở khoảng cách 20–30 cm.",
+    pace: "Hít nhẹ 1 giây · Đọc chậm đều · Thu hơi êm cuối câu",
   },
   {
     id: "wish",
     label: "Lời chúc đầu năm",
     text: "Chúc một năm thân khỏe, trí sáng, gia đạo thuận hòa và công việc vững vàng.",
     tip: "Giữ nhịp đều từ đầu đến cuối câu, không cần cố lên giọng.",
+    pace: "Mở vai thả lỏng · Nối nhịp khoan thai · Dứt chữ gọn",
   },
   {
     id: "classic",
-    label: "Cổ ngữ tĩnh tâm",
+    label: "Nguyệt Ba tĩnh tâm",
     text: "Bảy tấc gương mặt không bằng một tấc tấm lòng; giữ tâm an thì phong thái sáng.",
-    tip: "Gợi ý theo lời kết trong Nguyệt Ba Đỗng Trung Ký (bản cổ công cộng).",
+    tip: "Gợi ý theo lời kết trong Nguyệt Ba Đỗng Trung Ký.",
+    pace: "Ngắt nhẹ sau dấu chấm phẩy · Giữ giọng trầm ấm",
+  },
+  {
+    id: "nhac-ky",
+    label: "Nhạc Ký hòa thanh",
+    text: "Lòng kính trọng thì tiếng ngay ngắn rõ ràng; lòng yêu thương thì lời êm ái dịu dàng.",
+    tip: "Gợi ý theo Lễ Ký · Nhạc Ký — sáu sắc thái giọng đều biến đổi theo cảm xúc nhất thời.",
+    pace: "Thở sâu trước khi đọc · Tránh ép cao độ cổ họng",
+  },
+  {
+    id: "duc-sung-phu",
+    label: "Trang Tử nước tĩnh",
+    text: "Không ai soi mình trên dòng nước chảy; giữ lòng phẳng lặng thì nét mặt tự nhiên sáng rõ.",
+    tip: "Gợi ý theo Trang Tử · Đức Sung Phù (hình hài lùi sau sự điềm tĩnh nội tâm).",
+    pace: "Hạ nhịp 1 nhịp trước chữ cuối · Cảm nhận hơi thở đều",
   },
 ];
 
@@ -49,6 +66,10 @@ const activePrompt = computed(
       </div>
     </div>
     <p class="vrp-quote">“{{ activePrompt.text }}”</p>
+    <p class="vrp-pace">
+      <span class="vrp-pace-dot" aria-hidden="true" />
+      {{ activePrompt.pace }}
+    </p>
     <p class="vrp-tip">{{ activePrompt.tip }}</p>
   </div>
 </template>
@@ -106,6 +127,22 @@ const activePrompt = computed(
   line-height: 1.45;
   color: var(--read-text, #f0e6d5);
   font-style: italic;
+}
+.vrp-pace {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--read-jade, #6fa388);
+}
+.vrp-pace-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--read-jade, #6fa388);
+  flex-shrink: 0;
 }
 .vrp-tip {
   margin: 0;
