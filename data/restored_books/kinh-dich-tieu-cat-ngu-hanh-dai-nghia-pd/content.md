@@ -112,11 +112,11 @@ Nguyên lý thống nhất: **Mình Vượng → Con sinh ra làm Tướng** (*k
 - **Cô và Hư (Trong 1 Tuần 10 Can Có 2 Chi Cô Độc Không Can Ghép):** Tuần **Giáp Tý** không có Tuất Hợi (**Cô** ở Tuất Hợi gọi *Thiên Môn · Thủy Thổ bán không vong*; đối xung là **Hư** ở Thìn Tỵ gọi *Địa Hộ*). Tuần **Giáp Tuất** không Thân Dậu (**Kim toàn không vong**); Tuần **Giáp Thìn** không Dần Mão (**Mộc toàn không vong**).
 - **Lục Thân Ngũ Tạng Trên Tay Chân Thân Người:** Giáp Ất = Đầu/Gan/Lông da · Bính Đinh = Ngực Sườn/Tim/Móng gân · Mậu Kỷ = Tâm Phúc/Tỳ/Thịt · Canh Tân = Đùi Vế/Phổi/Xương · Nhâm Quý = Tay Chân/Thận/Huyết Mạch *(12 Chi: Tý đầu, Sửu Hợi ngực tay, Dần Tuất tay, Mão Dậu eo sườn, Thìn Thân mông cánh tay, Tỵ Mùi ống chân, Ngọ bàn chân)*.
 
-### 4. Ngũ Hành Tương Tạp (Khổng Tạp Thì Không Thành Mười) · Tứ Đức & Ngũ Hợp – Lục Hợp Nguyệt Tướng
+### 4. Ngũ Hành Tương Tạp (Không Tạp Thì Không Thành Mười) · Tứ Đức & Ngũ Hợp – Lục Hợp Nguyệt Tướng
 
 - **Một Hành Tự Chứa Năm Khí:** Ví dụ trong **Mộc** có *uốn thẳng* (Mộc), *chất cháy ẩn* (Hỏa), *cứng làm binh khí* (Kim), *nhựa ẩm* (Thủy), *hoa quả hạt trái* (Thổ). Quy tắc vật lý cổ: *chất yếu dễ thấm chất cứng, chất cứng không dễ thấm vào chất yếu* (nước thấm đá gỗ nhưng vàng không hòa làm nước; cây san hô/cây đất Viêm Châu sống trong lửa là *lửa không đốt nổi chứ không phải lửa sinh cây*).
 - **Thiên Can Tương Tạp** (*Ngũ Thê Giáp Ất Cưới Em Gái Cho Chồng Khác Hành*): Giáp gả em gái Ất cho Canh (Kim) nên **Ất có tạp Kim**; Bính gả Đinh cho Nhâm nên **Đinh tạp Thủy**; Mậu gả Kỷ cho Giáp nên **Kỷ tạp Mộc**; Canh gả Tân cho Bính nên **Tân tạp Hỏa**; Nhâm gả Quý cho Mậu nên **Quý tạp Thổ**; do đó 5 Can Âm có khí lai tạp (như cây tề mạch nở hoa mùa thu, tang thầm chín đen mùa hạ), còn 4 Chính (*Mão Ngọ Dậu Tý*) là **Thuần Khí**, 4 Mạnh (*Dần Thân Tỵ Hợi*) là **Hoài Nhậm Tạp Khí Mới Sinh**, 4 Quý (*Thìn Tuất Sửu Mùi*) chứa **12 ngày dư khí** của mùa trước để thu tàng.
-**Ba Đời Đức Trong Dịch Thuật** (*Đức Là Phúc Đức Giải Trăm Tai*):
+**Bốn Quy Tắc Đức Trong Dịch Thuật** (*Đức Là Phúc Đức Giải Trăm Tai*):
 
 - **1. Can Đức:** *Giáp Mậu Canh Bính Nhâm* tự ở ngôi mình; 5 Can Âm (*Ất ở Canh, Đinh ở Nhâm, Kỷ ở Giáp, Tân ở Bính, Quý ở Mậu*) lấy Đức theo chồng.
 - **2. Chi Đức** (*Theo Ngôi Sinh Trợ Của Chồng*): Tý ở Tỵ · Sửu Ngọ · Dần Mùi · Mão Thân · Thìn Dậu · Tỵ Tuất · Ngọ Hợi · Mùi Tý · Thân Sửu · Dậu Dần · Tuất Mão · Hợi Thìn.

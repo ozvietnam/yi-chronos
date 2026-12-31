@@ -86,7 +86,7 @@ Quỷ Cốc Tử phát biểu định đề nổi tiếng: **Thế vô thường
 
 ### 3. Sủy Thiên Đệ Thất (Cân Thế Lực · Dò Lòng Người Lúc Cực Mừng Cực Sợ)
 
-Trước khi thuyết phục phải **Lượng Quyền** trên 8 mặt: *lớn nhỏ, đông ít, tiền của thừa thiếu, địa hình hiểm dễ, mưu dài ngắn, vua tôi thân sơ, tân khách trí ngu, thiên thời phúc họa, lòng dân an nguy*. Muốn **Sủy Tình** (đo sâu tâm sự bên trong):
+Trước khi thuyết phục phải **Lượng Quyền** trên 9 mặt: *lớn nhỏ, đông ít, tiền của thừa thiếu, địa hình hiểm dễ, mưu dài ngắn, vua tôi thân sơ, tân khách trí ngu, thiên thời phúc họa, lòng dân an nguy*. Muốn **Sủy Tình** (đo sâu tâm sự bên trong):
 
 - Gõ đúng lúc họ **cực kỳ mừng rỡ** để đẩy lòng tham lên cực độ — có dục ắt không giấu nổi tình.
 - Gõ đúng lúc họ **cực kỳ sợ hãi** để chạm nỗi ám ảnh lớn nhất — có sợ ắt lộ rõ biến tướng.
@@ -223,7 +223,7 @@ Mở đầu bằng tinh thần cứu thế: *Chấn cùng xu cấp* (nâng ngư�
 | **Chuyết Khứ · Khước Ngữ** | Giấu kín khuyết điểm người đã lỡ lộ bằng sự tôn trọng chân thành | Bảo vệ thể diện đối tác sau sự cố, giữ bí mật khuyết điểm không lạm dụng đe dọa — biến người từng sai thành đồng minh đáng tin | Chỉ giữ tín nghĩa thật mới kết bền (*Thành sướng vu thiên hạ thần minh*), giả dối tất tự diệt ở hồi sau |
 
 <!-- page 10 -->
-## Tổng Mục Đối Chiếu Văn Bản Toàn Bộ 21 Mục (Bản Tiền Tuân Vương & Đạo Tạng 1805)
+## Tổng Mục Đối Chiếu Văn Bản (12 Thiên Chính + 2 Thiên Khuyết + 7 Thuật Âm Phù = 21 Mục Nền, Kèm Trì Xu 22 · Trung Kinh 23 · Tựa & Phụ Lục)
 
 Để bảo đảm tính khả kiểm của thư viện nghiên cứu, bảng tổng mục toàn bộ các thiên còn nguyên văn, phần khuyết bản, và bản chú *Lục Tự Thất Thuật* được lập thành một sơ đồ tra cứu khép kín gồm đủ 3 Quyển và 2 Phụ Lục Khảo Chứng:
 
