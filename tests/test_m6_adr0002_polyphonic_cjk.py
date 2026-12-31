@@ -294,11 +294,25 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     r_poly = client.get("/api/wiki-12-tang/adr0002/polyphonic?limit=5")
     assert r_poly.status_code == 200
     assert r_poly.json()["policy"] == "ADR-0002"
+    for _it in r_poly.json()["items"]:
+        for _dt in _it.get("da_thanh_truong_phai") or ():
+            _sv = str(_dt.get("statement_vi") or "")
+            assert "PUBLIC-DOMAIN" not in _sv and "primary_source_url" not in _sv, _sv
     first_slug = r_poly.json()["items"][0]["slug"]
 
     r_mono = client.get(f"/api/wiki-12-tang/monographs/{first_slug}")
     assert r_mono.status_code == 200
     assert "adr0002_context" in r_mono.json()
+    mono_body = r_mono.json()
+    assert all("replaces_legacy_atom_ids" not in c for c in (mono_body.get("rule_cards") or ()))
+    _svg = str(mono_body.get("rendered_svg") or "")
+    for _bad in ("0-LLM SVG", "PHASE_WAVE_12", "PUBLIC-DOMAIN", "ADR-0002", "rule-"):
+        assert _bad not in _svg, (_bad, _svg)
+
+    r_dg = client.get(f"/api/wiki-12-tang/monographs/{first_slug}/debate-graph")
+    assert r_dg.status_code == 200
+    _dg_boundary = str(r_dg.json().get("epistemic_stop_boundary_vi") or "")
+    assert "ADR-" not in _dg_boundary and "PUBLIC-DOMAIN" not in _dg_boundary, _dg_boundary
 
     r_guard = client.get("/api/wiki-12-tang/adr0002/tan-bien-guard")
     assert r_guard.status_code == 200
@@ -307,18 +321,40 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     import re as _re
     import time as _time
 
-    from api.wiki_strata12 import _clean_public_overview_text
+    from api.wiki_strata12 import _clean_public_overview_text, _clean_public_svg
 
     r_ov = client.get("/api/wiki-12-tang/overview")
     assert r_ov.status_code == 200
     for mono in r_ov.json().get("monographs", []):
+        tv = str(mono.get("title_vi") or "")
         sv = str(mono.get("summary_vi") or "")
-        assert "``" not in sv and "PUBLIC-DOMAIN" not in sv, (mono.get("slug"), sv)
+        for _bad in ("``", "PUBLIC-DOMAIN", "NGUYEN_VAN", "DUNG_SINH_THE", "TT_161", "TT_162"):
+            assert _bad not in tv and _bad not in sv, (mono.get("slug"), _bad, tv, sv)
         assert not _re.search(r"(?<![.\d])\.\.(?![.\d])", sv), (mono.get("slug"), sv)
 
     assert _clean_public_overview_text("Quy tắc (ADR-0002) mới (PR #12) .") == "Quy tắc mới."
     assert _clean_public_overview_text("Thử. (Kế thừa nguyên văn abc).") == "Thử."
     assert _clean_public_overview_text("Dải 1..8 và dấu...") == "Dải 1..8 và dấu..."
+    assert _clean_public_overview_text("W02 · rule-cd-01 · PUBLIC-DOMAIN") == "đợt biên soạn · tư liệu công cộng"
+    assert _clean_public_overview_text("bản TT_161 ghi nhận") == "bản 161 ô rõ ghi nhận"
+    assert _clean_public_overview_text("bản TT_162 ghi nhận") == "bản 162 ô ghi nhận"
+    assert (
+        _clean_public_overview_text("Ngoại lệ W06 (dy-w06-rule-01) neo đúng UTF-16 [2510, 2520].")
+        == "Ngoại lệ đợt biên soạn neo đúng UTF-16 [2510, 2520]."
+    )
+    assert _clean_public_overview_text("Nguyên văn W05 dy-rule-06.") == "Nguyên văn đợt biên soạn."
+    assert (
+        _clean_public_overview_text("Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-28-YI-CORPUS-W06-TNOW, neo UTF-16).")
+        == "Nguyên văn từ gói đợt biên soạn (neo UTF-16)."
+    )
+    assert "Sơ đồ nhịp 12 pha · dựng tự động" in _clean_public_svg("<svg><text>PHASE_WAVE_12 · 0-LLM SVG</text></svg>")
+    assert "ADR-0002" not in _clean_public_svg('<svg aria-label="Đa thanh ADR-0002"><text>x</text></svg>')
+    assert _clean_public_svg('<svg><text x="1" y="2"/><text x="3" y="4">hello</text></svg>') == (
+        '<svg><text x="1" y="2"/><text x="3" y="4">hello</text></svg>'
+    )
+    r_hl = client.get("/api/wiki-12-tang/monographs/tu-vi-hoa-linh-tam-phai-da-thanh")
+    assert r_hl.status_code == 200
+    assert "ADR-0002" not in str(r_hl.json().get("rendered_svg") or "")
     for _payload in (" " * 40000 + "(Kế thừa nguyên văn abc", "a" + " " * 40000 + "b", "(Kế thừa nguyên văn " * 10000):
         _t0 = _time.perf_counter()
         _clean_public_overview_text(_payload)

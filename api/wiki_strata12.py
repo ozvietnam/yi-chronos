@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import logging
 import re
@@ -53,7 +54,12 @@ class SimulateRouteRequest(BaseModel):
 _ADR_REF_RE = re.compile(r"\(ADR-\d+\)")
 _ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
 _ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
-_WAVE_ID_RE = re.compile(r"\bW-STRATA(?:-\d+)?\b|\bW0[1-9](?:\.\.W0[1-9])?\b", re.IGNORECASE)
+_WAVE_ID_RE = re.compile(
+    r"(?<![a-zA-Z0-9-])(?:W-STRATA(?:-\d+)?|W0[1-9](?:\.\.W0[1-9])?)(?![a-zA-Z0-9-])",
+    re.IGNORECASE,
+)
+_COMPOUND_RULE_ID_RE = re.compile(r"\b[a-z]{2,4}-(?:w0[1-9]-)?rule-\d+\b", re.IGNORECASE)
+_ORD_ID_RE = re.compile(r"\bORD-[A-Z0-9-]+\b")
 _RULE_ID_RE = re.compile(r"\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\(?PR\s*#\d+\)?", re.IGNORECASE)
 _ENGINE_PATH_RE = re.compile(r"(?<![:/a-zA-Z0-9_.-])(?:engine|data|docs)/[a-zA-Z0-9_/\-.]+")
@@ -83,30 +89,134 @@ def _strip_editorial_parens(text: str) -> str:
 _SKIP_CLEAN_KEYS = {
     "slug", "cts_urn", "source_url", "primary_source_url", "source_license_spdx", "school",
     "axis_id", "rendered_svg", "url", "id", "epistemic_tier", "id_code",
+    "citation_id", "claim_id", "edge_id", "from_claim_id", "to_claim_id",
+    "source_urn", "node_type", "claim_type", "relation", "kind",
+    "card_id", "pack_id", "monograph_slug", "root_relation", "root_principle_id",
+    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh",
+}
+_DROP_PUBLIC_KEYS = {"replaces_legacy_atom_ids"}
+_SVG_SCHEMA_LABELS_VI = {
+    "FORCE_VECTOR_FIELD": "Sơ đồ lực tương tác",
+    "PHASE_WAVE_12": "Sơ đồ nhịp 12 pha",
+    "CONTAINER_BOUNDARY": "Sơ đồ ranh giới",
+    "BALANCE_FULCRUM": "Sơ đồ cân đòn",
+    "OBSERVER_MIRROR": "Sơ đồ gương phản chiếu",
+    "ROOT_BRANCH_FLOW": "Sơ đồ gốc – ngọn",
 }
 
 
 def _clean_public_overview_text(text: str) -> str:
-    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine khỏi văn bản công khai."""
+    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/ORD-*/PR/engine/mã enum khỏi văn bản công khai."""
     s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
     s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
     s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
+    s = s.replace("xem liên kết gốc tại primary_source_url", "xem liên kết gốc ở phần nguồn tư liệu")
+    s = s.replace("primary_source_url", "nguồn gốc tư liệu")
+    s = s.replace("(DUNG_SINH_THE)", "").replace("DUNG_SINH_THE", "Dụng sinh Thể")
+    s = re.sub(r"\b(nguyên văn)\s+NGUYEN_VAN\b", r"\1", s, flags=re.IGNORECASE)
+    s = s.replace("NGUYEN_VAN", "nguyên văn")
+    s = s.replace("(TT_161)", "").replace("bản TT_161", "bản 161 ô rõ").replace("TT_161", "bản 161 ô rõ")
+    s = s.replace("bản TT_162", "bản 162 ô").replace("TT_162", "bản 162 ô")
+    s = s.replace("(0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE)", "(tái lập tự động bằng Python thuần)")
+    s = s.replace("(TIER_A_DERIVABLE, 0-LLM)", "")
+    s = s.replace("TIER_A_DERIVABLE", "suy diễn toán học kiểm chứng được")
+    s = s.replace("0-LLM", "tự động không dùng AI")
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
     s = _PR_REF_RE.sub("", s)
     s = _ENGINE_PATH_RE.sub("", s)
+    s = _COMPOUND_RULE_ID_RE.sub("", s)
+    s = _ORD_ID_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
     s = _strip_editorial_parens(s)
     s = re.sub(r"`\s*`", "", s)
     s = re.sub(r"\bPUBLIC-DOMAIN\b", "tư liệu công cộng", s, flags=re.IGNORECASE)
     s = re.sub(r",\s*\)", ")", s)
-    s = re.sub(r"\(\s*,", "(", s)
+    s = re.sub(r"\(\s*,\s*", "(", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"(?<=\S)\s+([.,;:])", r"\1", s)
     s = re.sub(r"(?<![.\d])\.\.(?![.\d])", ".", s)
+    if "·" in s:
+        s = " · ".join(p.strip() for p in s.split("·") if p.strip())
     return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def _clean_svg_aria_labels(svg: str) -> str:
+    """Làm sạch thuộc tính aria-label="..." trong SVG theo thời gian tuyến tính O(n)."""
+    needle = 'aria-label="'
+    out: list[str] = []
+    pos = 0
+    n = len(svg)
+    while pos < n:
+        idx = svg.find(needle, pos)
+        if idx == -1:
+            out.append(svg[pos:])
+            break
+        val_start = idx + len(needle)
+        val_end = svg.find('"', val_start)
+        if val_end == -1:
+            out.append(svg[pos:])
+            break
+        raw_val = html.unescape(svg[val_start:val_end])
+        cleaned_val = _clean_public_overview_text(raw_val)
+        out.append(svg[pos:val_start])
+        out.append(html.escape(cleaned_val, quote=True))
+        out.append('"')
+        pos = val_end + 1
+    return "".join(out)
+
+
+def _clean_public_svg(svg: str) -> str:
+    """Làm sạch aria-label và nội dung trong thẻ <text> lá của SVG theo O(n)."""
+    src = _clean_svg_aria_labels(svg)
+    out: list[str] = []
+    pos = 0
+    n = len(src)
+    while pos < n:
+        start = src.find("<text", pos)
+        if start == -1:
+            out.append(src[pos:])
+            break
+        after_tag = start + 5
+        if after_tag < n and src[after_tag] not in " \t\n\r>/":
+            out.append(src[pos:after_tag])
+            pos = after_tag
+            continue
+        gt = src.find(">", after_tag)
+        if gt == -1:
+            out.append(src[pos:])
+            break
+        if src[gt - 1] == "/":
+            out.append(src[pos : gt + 1])
+            pos = gt + 1
+            continue
+        next_lt = src.find("<", gt + 1)
+        if next_lt == -1:
+            out.append(src[pos:])
+            break
+        if not src.startswith("</text>", next_lt):
+            out.append(src[pos:next_lt])
+            pos = next_lt
+            continue
+        end = next_lt
+        inner = src[gt + 1 : end]
+        raw_txt = html.unescape(inner)
+        stripped = raw_txt.strip()
+        if stripped.endswith(" · 0-LLM SVG"):
+            prefix = stripped[: -len(" · 0-LLM SVG")].strip()
+            if prefix in _SVG_SCHEMA_LABELS_VI:
+                cleaned = f"{_SVG_SCHEMA_LABELS_VI[prefix]} · dựng tự động"
+            else:
+                cleaned = _clean_public_overview_text(raw_txt)
+        else:
+            cleaned = _clean_public_overview_text(raw_txt)
+        out.append(src[pos : gt + 1])
+        out.append(html.escape(cleaned, quote=True))
+        out.append("</text>")
+        pos = end + len("</text>")
+    return "".join(out)
 
 
 def _clean_public_obj(obj: Any) -> Any:
@@ -116,8 +226,13 @@ def _clean_public_obj(obj: Any) -> Any:
         return [_clean_public_obj(v) for v in obj]
     if isinstance(obj, dict):
         return {
-            k: (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
+            k: (
+                _clean_public_svg(v)
+                if k == "rendered_svg" and isinstance(v, str)
+                else (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
+            )
             for k, v in obj.items()
+            if k not in _DROP_PUBLIC_KEYS
         }
     return obj
 
@@ -298,7 +413,12 @@ def get_wiki_12_tang_adr0002_polyphonic(
     """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo nguyên tắc đọc đồng dạng (0-LLM)."""
     payload = list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
-    return payload
+    if not isinstance(payload, dict):
+        return payload
+    cleaned = _clean_public_obj(payload)
+    if "policy" in payload:
+        cleaned["policy"] = payload["policy"]
+    return cleaned
 
 
 @router.get("/adr0002/tan-bien-guard")
@@ -436,7 +556,7 @@ def get_wiki_12_tang_debate_graph(slug: str, response: Response) -> dict[str, An
     if graph is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
-    return graph
+    return _clean_public_obj(graph)
 
 
 @router.get("/monographs/{slug}/export-pdf")
