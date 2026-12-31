@@ -301,6 +301,7 @@ tests/test_w16_pd_linhkhu_tiemhu.py
 tests/test_w17_pd_thuonghan_hoainam.py
 tests/test_w18_pd_hongpham_ngochap.py
 tests/test_w19_pd_quycoc_nguhanh.py
+tests/test_w24_pd_huangji_dunjia.py
 tests/test_w3b_pd_masterworks_6books.py
 tests/test_w6_pd_linhky_luocle.py
 tests/test_w7_pd_lyhutrung_lacluctu.py
