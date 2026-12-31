@@ -47,7 +47,14 @@ const SAMPLE_SPREAD = {
       chu_su_name: "Quẻ Chủ",
       menh_cung: "Đoài",
       menh_cung_side: "upper",
-      tagged: [],
+      tagged: [
+        { position: "chanh_upper", trigram: "Ly", element: "hỏa", luc_than: "TA", luc_than_name: "Quẻ Chủ" },
+        { position: "chanh_lower", trigram: "Tốn", element: "mộc", luc_than: "P", luc_than_name: "Phụ Mẫu" },
+        { position: "ho_upper", trigram: "Đoài", element: "kim", luc_than: "T", luc_than_name: "Thê Tài" },
+        { position: "ho_lower", trigram: "Càn", element: "kim", luc_than: "T", luc_than_name: "Thê Tài" },
+        { position: "bien_upper", trigram: "Ly", element: "hỏa", luc_than: "TA", luc_than_name: "Quẻ Chủ" },
+        { position: "bien_lower", trigram: "Cấn", element: "thổ", luc_than: "C", luc_than_name: "Tử Tôn" },
+      ],
     },
   ],
   luan_su: {
