@@ -187,9 +187,11 @@ def test_w31_lingtai_and_kaiyuan_domain_markers() -> None:
         "Thiên Thị Viên",
         "6 Thụy Tinh",
         "39 tên",
+        "5.306/10.000",
+        "đúng hiệu 779,91",
     ):
         assert req in lt, req
-    for forbidden in ("tự sát", "Khai Nguyên Chiêm Kinh do Vương An Lễ soạn"):
+    for forbidden in ("tự sát", "Khai Nguyên Chiêm Kinh do Vương An Lễ soạn", "200.000 phân kỳ = 5.306 ngày", "(13°37')"):
         assert forbidden not in lt, forbidden
 
     ky = (
@@ -213,9 +215,11 @@ def test_w31_lingtai_and_kaiyuan_domain_markers() -> None:
         "Vương Phiên",
         "Tổ Hằng",
         "Lưu Trác",
-        "Giao Chỉ",
-        "Cửu Chân",
-        "Nhật Nam",
+        "Thương Ngô · Uất Lâm · Hợp Phố · Giao Chỉ · Cửu Chân · Nhật Nam · Nam Hải",
+        "Quân Thiên",
+        "1/243",
+        "chia lấy dư 60",
+        "sai phân bậc nhất",
         "18.000 năm",
         "Ngũ Trọng Thủ",
         "Lân Đức Lịch",
@@ -228,5 +232,11 @@ def test_w31_lingtai_and_kaiyuan_domain_markers() -> None:
         "A Tu La",
     ):
         assert req in ky, req
-    for forbidden in ("tự sát", "Linh Đài Bí Uyển bảo tồn Thiên Trúc Cửu Chấp Lịch"):
+    for forbidden in (
+        "tự sát",
+        "Linh Đài Bí Uyển bảo tồn Thiên Trúc Cửu Chấp Lịch",
+        "Nhị Thiên Địa Tứ Thiện Đạo",
+        "1/242",
+        "Trung Ương Câu Thiên",
+    ):
         assert forbidden not in ky, forbidden

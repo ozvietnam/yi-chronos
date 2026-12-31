@@ -38,13 +38,13 @@ Hai quyển mở đầu **Khai Nguyên Chiêm Kinh** là **tổng tập thiên v
 - **Hồn Thiên đối chiếu Cái Thiên & Tuyên Dạ:**
 - **Cái Thiên** *(Chu Bễ Toán Kinh)* ví Trời như *xe lọng tròn (viên cái)* và Đất như *chậu úp (phúc bàn)* đều giữa cao ngoài thấp, nhật nguyệt không lặn xuống đất mà chỉ xoay xa gần; **Dương Hùng** lập luận nếu dựng **thủy chuẩn trên đỉnh núi cao** nhìn xuống vẫn thấy Mặt Trời mọc **bên dưới đường thăng bằng**, khiến thuyết Cái Thiên phá sản!
 - **Hồn Thiên** *(Trương Hành Linh Hiến · Thái Ung Nguyệt Lệnh Chương Cú · Lục Tích · Vương Phiên)* ví **Trời như vỏ trứng gà bọc lấy lòng đỏ là Đất**, nửa trên mặt đất 182 độ 5/8, nửa dưới mặt đất 182 độ 5/8; trục quay nghiêng về Bắc nên **Bắc Cực nhô cao 36 độ**, **Nam Cực chìm sâu 36 độ** *(vòng kính 72° quanh Bắc Cực thường hiện, quanh Nam Cực thường ẩn)*; Xích Đạo chia giữa cách hai cực 91° 5/19, Hoàng Đạo cắt nghiêng ±24° *(Đông Chí Đẩu 21° xuống 115° thiếu cường · Hạ Chí Tỉnh 25° lên 67° thiếu cường · Xuân Phân Khuê 14° · Thu Phân Giác 5°)*.
-- **Thống kê bầu trời của Trương Hành (Linh Hiến):** Trong ngoài có **124 tinh quan thường minh**, **320 danh hiệu** gồm **2.500 sao lớn** *(chưa kể sao hải nhân)*, còn **vi tinh lên tới 11.520 ngôi** *(ứng trọn vạn vật Nhị Thiên Địa Tứ Thiện Đạo)*.
+- **Thống kê bầu trời của Trương Hành (Linh Hiến):** Trong ngoài có **124 tinh quan thường minh**, **320 danh hiệu** gồm **2.500 sao lớn** *(chưa kể sao hải nhân)*, còn **vi tinh lên tới 11.520 ngôi** *(ứng số vạn vật sinh sôi — thứ vật xuẩn động hàm đắc hệ mệnh)*.
 - **Bước Nhảy Toán Học Từ «Chu Tam Kính Nhất» Tới Vương Phiên & Tổ Hằng:**
 
 | Nhà Thiên Văn | Hằng Số Pi (π) Sử Dụng | Kích Thước Vũ Trụ & Công Thức Đo Mặt Trời / Mặt Trăng |
 | :--- | :--- | :--- |
 | **Cổ Lịch & Lục Tích** | **Chu 3 Kính 1** (π = 3) | Chu thiên **1.071.000 dặm** → Đường kính Đông Tây Nam Bắc **357.000 dặm** |
-| **Trương Hành** *(Hậu Hán)* | **Chu 92 Kính 29** (~3,1724) | Đường kính Mặt Trời/Trăng bằng 1/736 chu thiên, địa quảng 1/242 *(bị Tổ Hằng chê chu rộng kính hẹp)* |
+| **Trương Hành** *(Hậu Hán)* | **Chu 92 Kính 29** (~3,1724) | Đường kính Mặt Trời/Trăng bằng 1/736 chu thiên, địa quảng **1/243** *(nhị bách tứ thập tam phân chi nhất — bị Tổ Hằng chê chu rộng kính hẹp)* |
 | **Vương Phiên** *(Đông Ngô)* | **Chu 142 Kính 45** (~3,1556) | Từ 1.071.000 dặm ra kính **329.401 dặm** *(bản Tứ Khố in 329.401 từ phép 1.071.000 × 45 / 142 ra 339.401)*; bằng **Tam Giác Vuông Dương Thành (80.000 × 15.000)** tính **Bán Kính = 81.394 dặm**, **Đường Kính = 162.788 dặm**, **Chu Thiên = 513.687 dặm** |
 | **Tổ Hằng** *(Nam Lương)* | Dựa **số cao Trời Vương Phiên** + Cọc 8 thước | Giải định lý Pythagore tính **Độ cao Mặt Trời Đông Chí = 42.658 dặm** (cách Nam Đới Nhật 69.320 dặm), **Xuân Thu Phân = 67.502 dặm** (bóng 5 thước 3 tấc 9 phân, cách 45.479 dặm), **phép ống dòm lỗ kim** tính đường kính thực của Mặt Trời & Trăng |
 
@@ -76,7 +76,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 
 - **Từ Chỉnh · Tam Ngũ Lịch Kỷ — Khởi Nguyên 18.000 Năm Của Bàn Cổ (Quyển 3):**
 - Trước khi Trời Đất tách bạch còn là hỗn độn như trứng gà, **Bàn Cổ** sinh ở trong đó **18.000 năm**. Mỗi ngày Bàn Cổ **biến hóa chín lần**, thần linh hơn Trời và thánh trí hơn Đất: **Trời mỗi ngày cao thêm 1 trượng, Đất mỗi ngày dày thêm 1 trượng, Bàn Cổ mỗi ngày lớn thêm 1 trượng** — trải đủ **18.000 năm** thì Trời cao tột cùng, Đất sâu tột cùng, Bàn Cổ lớn tột cùng, sau mới có Tam Hoàng!
-- Phối **Chín Trời** *(Thái Huyền): Trung · Tiện · Thuận · Canh · Túy · Khuếch · Hàm · Trầm · Thành*; và **Chín Phương Sao** *(Khảo Linh Diệu): Trung Ương Câu Thiên (Giác Kháng Đê) · Đông Thương Thiên (Phòng Tâm Vĩ) · Đông Bắc Biến Thiên (Cơ Đẩu Ngưu) · Bắc Huyền Thiên (Nữ Hư Nguy Thất) · Tây Bắc U Thiên (Bích Khuê Lâu) · Tây Hạo Thiên (Vị Mão Tất) · Tây Nam Chu Thiên (Chủy Sâm Tỉnh) · Nam Viêm Thiên (Quỷ Liễu Tinh) · Đông Nam Dương Thiên (Trương Dực Chẩn)*.
+- Phối **Chín Trời** *(Thái Huyền): Trung · Tiện · Thuận · Canh · Túy · Khuếch · Hàm · Trầm · Thành*; và **Chín Phương Sao** *(Khảo Linh Diệu): Trung Ương Quân Thiên (Giác Kháng Đê) · Đông Thương Thiên (Phòng Tâm Vĩ) · Đông Bắc Biến Thiên (Cơ Đẩu Ngưu) · Bắc Huyền Thiên (Nữ Hư Nguy Thất) · Tây Bắc U Thiên (Bích Khuê Lâu) · Tây Hạo Thiên (Vị Mão Tất) · Tây Nam Chu Thiên (Chủy Sâm Tỉnh) · Nam Viêm Thiên (Quỷ Liễu Tinh) · Đông Nam Dương Thiên (Trương Dực Chẩn)*.
 - **Tổng Hợp Thiên Chiếm (Quyển 3) & Địa Chiếm (Quyển 4):**
 - **Quyển 3:** Phân tích điềm báo qua *Thiên Liệt · Thiên Minh* *(gồm án sử năm Nghĩa Hy nguyên niên nhà Tấn)*, *Mưa Cầm Thú · Mưa Trùng Cá Ba Ba · Mưa Xương Thịt Mỡ · Mưa Tước Tích (Cam Lộ trắng / Tước Tích vàng) · Mưa Thủy Ngân · Mưa Huyết (Kinh Phòng · Sử Ký Tần Hiến Công 18 năm mưa vàng) · Mưa Lông Vũ · Mưa Kim Thiết Tiền · Mưa Đá Nước Đá · Mưa Đất Tro · Mưa Ngũ Cốc Thảo Mộc · Mưa Mực · Mưa Lửa*.
 - **Quyển 4 (Địa Chiếm):** Nêu kích thước Địa đại cổ điển *(Hà Đồ Quát Địa Tượng 3.600 trục; Lã Thị Xuân Thu bốn bể Đông Tây dài rộng 597.000 dặm, Nam Bắc cũng 597.000 dặm; Hoài Nam Tử Đại Chương – Thụ Hợi đo 233.500 dặm 75 bước)*; giải **Địa Động** bằng nguyên lý **Quốc Ngữ — Bá Dương Phủ giải Tam Xuyên Chấn năm Chu U Vương thứ 2** *(dương phục dưới âm, âm ép không bốc lên nổi nên nguồn sông tắc, núi sụp, mất nước không quá 10 năm)*, kèm **Địa Tích · Địa Hãm · Địa Nhiên · Địa Minh · Địa Sinh Mao · Địa Ẩu Huyết · Địa Xuất Quang · Địa Tự Xuất Tuyền · Địa Tự Trường · Địa Sinh Thạch Cốc**.
@@ -90,10 +90,10 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 Đi vào phần chiêm hậu quy chuẩn, ba nhóm quyển trọng tâm **Q.5 (Nhật)**, **Q.11 (Nguyệt)** và **Q.18–19 (Ngũ Tinh)** thiết lập phép đo thực chứng cho từng thiên thể:
 
 - **Quyển 5 (Nhật Chiếm Một) — Bản Thể Mặt Trời & Thổ Khuê Đo Đất:**
-- Dẫn *Trương Hành Linh Hiến* *(hỏa ngoại chiếu)*, *Hà Đồ*, *Lạc Thư* *(Đường hoàng đạo qua 28 Tú từ Ngưu tới Đẩu)*, *Hoài Nam Tử* *(4 tháng Tý Ngọ Mão Dậu = Nhị Thằng · Sửu Dần Thìn Tỵ Mùi Thân Tuất Hợi = Tứ Câu · Đông Bắc Báo Đức Chi Duy)*.
+- Dẫn *Trương Hành Linh Hiến* *(hỏa ngoại chiếu)*, *Hà Đồ*, *Lạc Thư* *(Đường hoàng đạo qua 28 Tú từ Ngưu tới Đẩu)*, *Hoài Nam Tử* *(4 phương/trục chính Tý Ngọ Mão Dậu = Nhị Thằng · Sửu Dần Thìn Tỵ Mùi Thân Tuất Hợi = Tứ Câu · Đông Bắc Báo Đức Chi Duy)*.
 - Dẫn *Nam Việt Chí*: **Tại vùng cực Nam, đứng biểu tháng Năm nhìn thấy bóng ngả ngược về phía Nam**, khớp với quan sát **Dương Thành** bóng Hạ Chí đúng **1 thước 5 tấc** trên biểu **8 thước**.
 - **Quyển 11 (Nguyệt Chiếm Một) — Hằng Số Lân Đức Lịch Của Mặt Trăng:**
-- Khác với giá trị thập phân đời Tống (13,37°), **Quyển 11 Khai Nguyên Chiêm Kinh** lưu nguyên văn phân số của **Lân Đức Lịch**: tốc độ bình quân Mặt Trăng là **13 độ 25,5/67 mỗi ngày**, chu kỳ cận điểm **27 ngày 743/1.340**, và tháng giao hội **Hợp Sóc = 29 ngày 711/1.340** *(Tổng Pháp 1.340 — chuẩn gần 29,530597 ngày!)*, một năm thường đi 13 vòng, năm nhuận đi 14 vòng quanh Trời; định nghĩa rành mạch **Thiểu/Thiệu** *(chữ Nguyệt ghép Thiệu, mảnh trăng cuối tháng thấy sớm phương Tây)* và **Trắc Nặc** *(trăng đầu tháng sớm hiện phương Đông)*.
+- Khác với giá trị thập phân đời Tống (13,37°), **Quyển 11 Khai Nguyên Chiêm Kinh** lưu nguyên văn phân số của **Lân Đức Lịch**: tốc độ bình quân Mặt Trăng là **13 độ 25,5/67 mỗi ngày**, chu kỳ cận điểm **27 ngày 743/1.340**, và tháng giao hội **Hợp Sóc = 29 ngày 711/1.340** *(Tổng Pháp 1.340 — chuẩn gần 29,530597 ngày!)*, một năm thường đi 13 vòng, năm nhuận đi 14 vòng quanh Trời; định nghĩa rành mạch **Thiểu/Thiệu** *(chữ Nguyệt ghép Triệu, mảnh trăng cuối tháng thấy sớm phương Tây)* và **Trắc Nặc** *(trăng đầu tháng sớm hiện phương Đông)*.
 - **Quyển 18–19 (Ngũ Tinh Một & Hai) — «Ngũ Trọng Thủ» & Ngũ Tinh Tụ Hội:**
 - Đặt ngưỡng **7 tấc** để luận phạm *(nguy trong 20–60 ngày nếu lưu thủ không đi)*.
 - Phân giải quy luật **Ngũ Tinh nhập 28 Tú cùng Hành (Ngũ Trọng Thủ & Tương Sinh / Tương Khắc)** theo **Vu Hàm**:
@@ -102,8 +102,8 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 | :--- | :--- | :--- |
 | **Cùng Hành** *(Mộc thủ Mộc · Hỏa thủ Hỏa)* | **Ngũ Trọng Thủ (Tịnh Khí)** | Ban phát quá độ dẫn tới dân dịch bệnh, ngũ cốc không chín, đại hạn |
 | **Sao Sinh Tú** *(Mộc thủ Hỏa)* | **Thủ Kỳ Tử** | Dương khí bất túc gây nhiều thủy tai, mùa màng thất bát |
-| **Sao Khắc Tú** *(Mộc thủ Thổ)* | **Thủ Sở Thắng (Hạ Lăng Thượng)** | Thuế má nặng lao dịch nhiều, kẻ mạnh ức hiếp kẻ yếu, trộm cướp nổi |
-| **Tú Khắc Sao** *(Mộc thủ Kim)* | **Thủ Sở Bất Thắng (Thượng Lăng Hạ)** | Bề tôi lộng quyền lấn vua, sinh họa gian thần mưu phản |
+| **Sao Khắc Tú** *(Mộc thủ Thổ)* | **Thủ Sở Thắng (Hạ chi Tượng · Thượng Lăng Hạ)** | Thuế má nặng lao dịch nhiều, kẻ mạnh ức hiếp kẻ yếu, trộm cướp nổi |
+| **Tú Khắc Sao** *(Mộc thủ Kim)* | **Thủ Sở Bất Thắng (Thượng chi Tượng · Thần Lăng Quân / Hạ Lăng Thượng)** | Bề tôi lộng quyền lấn vua, sinh họa gian thần mưu phản |
 | **Tú Sinh Sao** *(Mộc thủ Thủy)* | **Thủ Kỳ Mẫu** | Âm khí bất thành gây hạn hán nhiều hỏa hoạn, ngũ cốc hư hỏng |
 
 - Kết nối *Hải Trung Chiêm · Xuân Thu Vĩ* với **Ngũ Tinh Tụ (Liên Châu)**: lúc triều mới hưng có 5 sao tụ *(như nhà Chu tụ ở Phòng · Tề Hoàn tụ ở Cơ · Hán Cao Tổ tụ ở Đông Tỉnh)*, nếu sao lớn thì việc lớn, sao nhỏ thì việc nhỏ.
@@ -133,7 +133,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 | **Đại Hỏa** *(Mão)* | **Đê 5° → Vĩ 9°** | **Đê 11° → Vĩ 8°** | **Kháng 8° → Vĩ 4°** | **Tống · Dự Châu** · Vị Ương (*Phòng Tâm*) |
 | **Tích Mộc** *(Dần)* | **Vĩ 10° → Nam Đẩu 11°** | **Vĩ 9° → Nam Đẩu 9°** | **Vĩ 4° → Nam Đẩu 6°** | **Yên · U Châu** · Vị Ương (*Vĩ Cơ*) |
 
-- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng · **Giao Chỉ · Cửu Chân · Nhật Nam**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*. *(Lưu ý biên tập: ở mục Tinh Kỷ chính văn Q.64, chữ đầu hàng Dương Châu có tự dạng Tứ Khố khuyết mã chữ, đọc chuẩn là Dương Châu).*
+- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ đất Việt cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng (đất Ngô), cùng trọn **7 quận đất Việt: Thương Ngô · Uất Lâm · Hợp Phố · Giao Chỉ · Cửu Chân · Nhật Nam · Nam Hải**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*. *(Lưu ý biên tập: ở mục Tinh Kỷ chính văn Q.64, chữ đầu hàng Dương Châu có tự dạng Tứ Khố khuyết mã chữ, đọc chuẩn là Dương Châu).*
 
 ---
 
@@ -195,9 +195,9 @@ Trong *Cựu Đường Thư · Tân Đường Thư*, **Lân Đức Lịch** *(do
 - **Mốc khởi** *(Lịch Thủ)*: Ngày **1 tháng 2 năm Minh Khánh thứ 2 Đinh Tỵ (657)** *(tức niên hiệu Hiển Khánh triều Đường Cao Tông)*; đến **Khai Nguyên thứ 2 Giáp Dần (714)** đặt **tích niên = 57 toán** *(Giáp Tý 50 toán)*.
 - **Chia vòng tròn chuẩn Ấn – Hy Lạp:** Toàn vòng **360 độ** *(bỏ phần lẻ 5 1/4° — Trung Hoa gọi là Nhật Lịch bỏ Một Nhật)*, mỗi **60 Lập Đa (Lipta = phút)** thành **1 Bạc Già (Bhaga = độ)**, **30 Bạc Già** thành **1 Tinh Thí (Rasi = Tướng / Cung)**, đủ **12 Tướng** (360°).
 - **27 Tú** *(Khởi Lâu kết Khuê · Bỏ Ngưu Tú)*: Mỗi Tú chia đều **800 phân** (13°20'); riêng **Ngưu Tú** chỉ dùng riêng lúc cát tường chứ không đưa vào vòng chia đều *27 × 800 = 21.600'*!
-- **Thất Diệu Trực Nhật (Thứ Tự Hành Tinh Ấn Độ):** Đem tích ngày trừ 60 khởi **Canh Thân** được Can Chi, còn trừ 7 tính thứ tự tuần **7 ngày Thất Diệu**: 1 = Huỳnh Hoặc (Hỏa) · 2 = Thần Tinh (Thủy) · 3 = Tuế Tinh (Mộc) · 4 = Thái Bạch (Kim) · 5 = Trấn Tinh (Thổ) *(cùng Mặt Trời · Mặt Trăng đủ 7 ngày)*.
+- **Thất Diệu Trực Nhật (Thứ Tự Hành Tinh Ấn Độ):** Đem tích ngày **chia lấy dư 60** *(dĩ lục thập trừ khí chi)* khởi **Canh Thân** được Can Chi, còn **chia lấy dư 7** *(dĩ thất trừ khí chi)* tính thứ tự tuần **7 ngày Thất Diệu**: 1 = Huỳnh Hoặc (Hỏa) · 2 = Thần Tinh (Thủy) · 3 = Tuế Tinh (Mộc) · 4 = Thái Bạch (Kim) · 5 = Trấn Tinh (Thổ) *(cùng Mặt Trời · Mặt Trăng đủ 7 ngày)*.
 - **Bảng Hàm Sin 6 Bậc Của Mặt Trời & Mặt Trăng** *(Đoạn Pháp bước 15°, 2 đoạn = 1 Tướng = 30°, tổng 6 đoạn = 90° = 3 Tướng)*:
-- **6 Bậc Sin Mặt Trời (Đoạn 1 đến 6):** **35 · 32 · 27 · 22 · 13 · 5** *(tổng 134, ứng giá trị sin từ 15 độ tới 90 độ với bán kính quy chuẩn độ dài cung 900 chia đoạn!)*; **0–5 Tướng gọi là Cổ Thủ (Giảm/Tổn)**, **6–11 Tướng gọi là Xứng Thủ (Tăng/Ích)**.
+- **6 Bậc Sin Mặt Trời (Đoạn 1 đến 6):** **35 · 32 · 27 · 22 · 13 · 5** *(tổng bán kính quy chuẩn R = 134', là các giá trị sai phân bậc nhất Δ(R·sin θ) ứng từng đoạn cung 15° = 900', trong công thức chia cho 900 để nội suy)*; **0–5 Tướng gọi là Cổ Thủ (Giảm/Tổn)**, **6–11 Tướng gọi là Xứng Thủ (Tăng/Ích)**.
 - **6 Bậc Sin Mặt Trăng (Đoạn 1 đến 6):** **77 · 70/71 · 61 · 47 · 30 · 10** *(bản khắc Tứ Khố ghi Thất Thập/Nhất ở bậc 2; đối chiếu toán lượng giác tương ứng ~300 phút cực đại của phương trình tâm Mặt Trăng!)*.
 
 ---
