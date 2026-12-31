@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-tuan-tu-tu-than-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Tu Thân (Tuân Tử, bài 2) về tự tỉnh, điều độ huyết khí, dung mạo–tiến thoái, trị khí dưỡng tâm, tích lũy từng bước và giữ nét mặt dịu khi mệt nhọc.",
+  "monographs": [
+    {
+      "slug": "xiushen-01-tu-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thấy điều lành thì giữ, điều dở thì soi",
+      "title_zh": "修身 · 自存與自省",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "見善，修然必以自存也；見不善，愀然必以自省也",
+      "summary_vi": "Mở đầu thiên Tu Thân, Tuân Tử đặt phản xạ tự soi trước mọi nhận xét bên ngoài: thấy điều tốt thì chỉnh tề giữ lấy, thấy điều chưa ổn thì trầm lắng quay về tự xét. Sửa mình bắt đầu từ sự trung thực với hành vi hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Tự soi để tiến bộ nhẹ nhàng mỗi ngày, không biến sự phản tỉnh thành tự trách khắc nghiệt.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    },
+    {
+      "slug": "xiushen-02-huyet-khi-dieu-do",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Dùng khí lực và nghỉ ngơi có tiết độ",
+      "title_zh": "修身 · 治氣與動靜",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡用血氣、志意、知慮，由禮則治通，不由禮則勃亂提僈",
+      "summary_vi": "Nhịp làm việc, cảm xúc và suy nghĩ đều cần khung nhịp rõ ràng: có tiết độ thì thông suốt, buông thả thì rối ren và mệt mỏi. Câu ngay sau nhấn thêm ăn uống, nghỉ ngơi và động tĩnh cân bằng giúp bớt sinh mệt bệnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Điều tiết giờ ngủ và nghỉ giải lao là việc thực tế hơn mọi lời đoán tướng về sức khỏe.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    },
+    {
+      "slug": "xiushen-03-dung-mao-tien-thoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Dung mạo phản chiếu tác phong",
+      "title_zh": "修身 · 容貌與態度",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "容貌、態度、進退、趨行，由禮則雅，不由禮則夷固僻違",
+      "summary_vi": "Tuân Tử không chấm điểm đường nét xương mặt bẩm sinh mà nhìn dung mạo, thái độ, lúc tiến lùi và dáng bước (Hằng thái rèn được): khi có phép tắc tôn trọng người đối diện, phong thái tự nhiên thanh nhã và vững chãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Tác phong là thói quen luyện được ở mọi lứa tuổi, không liên quan đến sang hèn hay đẹp xấu bẩm sinh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    },
+    {
+      "slug": "xiushen-04-tri-khi-duong-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phép điều hòa khí chất thiên lệch",
+      "title_zh": "修身 · 治氣養心之術",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "血氣剛强，則柔之以調和；知慮漸深，則一之以易良",
+      "summary_vi": "Đoạn nổi tiếng bậc nhất về trị khí dưỡng tâm: mạnh mẽ quá cứng thì làm mềm bằng sự hài hòa; suy tính quá sâu thì đưa về sự giản dị chân thành. Nét Cương nhu không phải bản án cố định mà là bài toán cân chỉnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có thiên hướng riêng; nhận ra chỗ quá tay để giảm nhẹ quan trọng hơn cố trở thành người khác.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    },
+    {
+      "slug": "xiushen-05-khuoc-bo-bat-huu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Từng bước nhỏ bền bỉ hơn sức bộc phát",
+      "title_zh": "修身 · 蹞步千里",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故蹞步而不休，跛鼈千里；累土而不輟，丘山崇成",
+      "summary_vi": "Hình ảnh đối chiếu rất gần với nhịp rèn thói quen ngày nay: bước ngắn mà không dừng thì rùa què cũng tới ngàn dặm; đắp đất không thôi thì thành gò núi. Phong thái ổn định đến từ sự lặp lại nhỏ mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Không có mẹo đổi thần sắc cấp tốc sau một đêm; sự bền bỉ mới tạo chuyển biến rõ ràng và tự nhiên.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    },
+    {
+      "slug": "xiushen-06-lao-khuyen-dung-mao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mệt nhọc vẫn giữ sắc diện dịu tươi",
+      "title_zh": "修身 · 安燕不惰・勞勌不枯",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1761058",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子貧窮而志廣，富貴而體恭，安燕而血氣不惰，勞勌而容貌不枯，怒不過奪，喜不過予",
+      "summary_vi": "Lời khép trọn vẹn cho cặp sách thứ 16: an nhàn thì khí lực không lười rệu; bận rộn mệt nhọc mà nét mặt vẫn giữ sự dịu tươi không héo úa; giận chẳng quá tay, vui chẳng quá đà. Đó là đỉnh cao của tự chủ (Thần cốt vững vàng).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học tu dưỡng cổ điển phạm vi công cộng (Tuân Tử · Tu Thân, zh.wikisource.org). Chỉ dùng để tự soi thói quen hằng ngày, điều hòa khí chất và rèn tác phong điềm đạm — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: khi thấy căng thẳng, dừng 30 giây, thở ra dài và chọn câu nói ngắn gọn chừng mực nhất.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (Triệu quốc · zh.wikisource.org)",
+        "authors_vi": "Tuân Tử (荀況 · Thiên thứ 2: Tu Thân)",
+        "foundational_axioms_vi": "Khí chất không cố định: mọi thiên lệch nóng–lạnh, gấp–chậm đều điều hòa được qua thói quen, sự tự tỉnh và học hỏi bền bỉ.",
+        "polemical_target_vi": "Thói đổ lỗi cho khí chất bẩm sinh hoặc né tránh lời góp ý thẳng thắn khi sửa mình."
+      }
+    }
+  ]
+}
