@@ -404,13 +404,69 @@ app.include_router(nhan_tuong_router)
 app.include_router(thiet_ban_tam_thuc_router)
 app.include_router(trang_hoi_tu_router)
 
-# ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
+# ⭐ Serve figures from restored books — khóa chặt phần mở rộng ảnh, chống path traversal & chỉ mở công khai corpus PD đã duyệt
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path as _Path
 _YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", str(_Path(__file__).resolve().parents[1])))
 _FIGURES_ROOT = _YI_ROOT / "data" / "yi_restored"
-if _FIGURES_ROOT.exists():
-    app.mount("/figures", StaticFiles(directory=str(_FIGURES_ROOT)), name="figures")
+_PUBLIC_FIGURE_CORPORA: frozenset[str] = frozenset({"thieu-khang-tiet-tq"})
+_ALLOWED_FIGURE_EXTS: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+import re as _re
+_SAFE_CORPUS_RE = _re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+_SAFE_FIG_NAME_RE = _re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_PRIVATE_VARY_HEADERS = {
+    "Vary": "Cookie, Authorization, X-Session-Token",
+    "Cache-Control": "private, no-store",
+}
+
+
+def _is_owner_safe(request: Request) -> bool:
+    """Fail-closed check cho quyền chủ trang (role == 'owner')."""
+    try:
+        from api.auth import get_current_user
+        user = get_current_user(request)
+        return isinstance(user, dict) and user.get("role") == "owner"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@app.get("/figures/{corpus_id}/figures/{filename}")
+def serve_restored_figure(corpus_id: str, filename: str, request: Request):
+    """Phục vụ ảnh minh hoạ sách phục chế: chặn đọc .md/.json/.svg, chống symlink chéo corpus, khóa non-PD."""
+    if not _SAFE_CORPUS_RE.fullmatch(corpus_id) or not _SAFE_FIG_NAME_RE.fullmatch(filename) or ".." in filename:
+        raise HTTPException(status_code=404, detail="Not found")
+    if _Path(filename).suffix.lower() not in _ALLOWED_FIGURE_EXTS:
+        raise HTTPException(status_code=404, detail="Not found")
+    is_owner = _is_owner_safe(request)
+    if corpus_id not in _PUBLIC_FIGURE_CORPORA and not is_owner:
+        raise HTTPException(
+            status_code=403,
+            detail="Chỉ chủ trang mới được xem hình minh hoạ tài liệu nội bộ.",
+            headers=_PRIVATE_VARY_HEADERS,
+        )
+    base_root = _FIGURES_ROOT.resolve()
+    raw_corpus_dir = base_root / corpus_id
+    raw_figures_dir = raw_corpus_dir / "figures"
+    if raw_corpus_dir.is_symlink() or raw_figures_dir.is_symlink():
+        raise HTTPException(status_code=404, detail="Not found")
+    corpus_dir = raw_figures_dir.resolve()
+    if corpus_dir != raw_figures_dir or not corpus_dir.is_relative_to(base_root):
+        raise HTTPException(status_code=404, detail="Not found")
+    target = (corpus_dir / filename).resolve()
+    if (
+        not target.is_relative_to(corpus_dir)
+        or target.suffix.lower() not in _ALLOWED_FIGURE_EXTS
+        or not target.is_file()
+    ):
+        raise HTTPException(status_code=404, detail="Not found")
+    from fastapi.responses import FileResponse
+    headers = {
+        "X-Content-Type-Options": "nosniff",
+        "Vary": "Cookie, Authorization, X-Session-Token",
+    }
+    if is_owner and corpus_id not in _PUBLIC_FIGURE_CORPORA:
+        headers["Cache-Control"] = "private, no-store"
+    return FileResponse(str(target), headers=headers)
 
 # Workbench static — section-aware research project (đúng nguyên tắc 2026-06-09)
 _WORKBENCH_ROOT = _YI_ROOT / "client" / "workbench"
@@ -3634,7 +3690,8 @@ def chan_dung_get(http_request: Request, person_key: str = "self", tu_hoa_phai: 
     try:
         phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
+        logger.warning("Phái Tứ Hóa không hợp lệ (chan-dung): %r (%s)", str(tu_hoa_phai)[:200], e)
+        raise HTTPException(status_code=422, detail="Phái Tứ Hóa không hợp lệ.")
     return build_chan_dung(person, phai)
 
 
@@ -5723,8 +5780,12 @@ def yi_wiki_list_authors() -> dict:
 
 
 @app.get("/api/yi-wiki/authors/{author_id}")
-def yi_wiki_get_author(author_id: int) -> dict:
-    """Detail 1 author + works + methods + passages."""
+def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> dict:
+    """Detail 1 author + works + methods + passages (chỉ chủ trang mới nhận passages)."""
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    is_owner = _is_owner_safe(request)
+    if is_owner:
+        response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
     from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
@@ -5732,7 +5793,7 @@ def yi_wiki_get_author(author_id: int) -> dict:
     a = s.get_author(author_id)
     if not a:
         return {"status": "error", "message": "author not found"}
-    p_rows = s.list_passages(author_id=author_id)
+    p_rows = s.list_passages(author_id=author_id) if is_owner else []
     return {
         "status": "ok",
         "author": {
@@ -5778,8 +5839,15 @@ def yi_wiki_list_methods(author_id: int | None = None) -> dict:
 
 
 @app.get("/api/yi-wiki/passages")
-def yi_wiki_list_passages(author_id: int | None = None,
+def yi_wiki_list_passages(request: Request, response: Response,
+                          author_id: int | None = None,
                           corpus_id: str | None = None) -> dict:
+    """Nguyên văn passages trong wiki.sqlite3 chứa sách ngoài PD nên chỉ trả cho chủ trang."""
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    is_owner = _is_owner_safe(request)
+    if not is_owner:
+        return {"status": "ok", "passages": []}
+    response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _clean_public_passage_rows
     p_rows = get_store().list_passages(author_id=author_id, corpus_id=corpus_id)
@@ -5961,14 +6029,31 @@ def yi_wiki_intents() -> dict:
 
 
 @app.get("/api/yi-wiki/figures")
-def yi_wiki_figures(corpus_id: str = "thieu-khang-tiet-tq") -> dict:
-    """List figures (ảnh minh hoạ) cho 1 corpus.
+def yi_wiki_figures(request: Request, response: Response, corpus_id: str = "thieu-khang-tiet-tq") -> dict:
+    """List figures (ảnh minh hoạ) cho 1 corpus (chặn path traversal & khóa corpus nội bộ).
 
     Files đặt tại: data/yi_restored/{corpus_id}/figures/
     Served qua /figures/{corpus_id}/figures/{filename}
     """
-    base = _YI_ROOT / "data" / "yi_restored" / corpus_id / "figures"
-    if not base.exists():
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    if not _SAFE_CORPUS_RE.fullmatch(corpus_id):
+        raise HTTPException(status_code=400, detail="corpus_id không hợp lệ.")
+    is_owner = _is_owner_safe(request)
+    if corpus_id not in _PUBLIC_FIGURE_CORPORA and not is_owner:
+        raise HTTPException(
+            status_code=403,
+            detail="Chỉ chủ trang mới được xem hình minh hoạ tài liệu nội bộ.",
+            headers=_PRIVATE_VARY_HEADERS,
+        )
+    if is_owner and corpus_id not in _PUBLIC_FIGURE_CORPORA:
+        response.headers["Cache-Control"] = "private, no-store"
+    root_resolved = _FIGURES_ROOT.resolve()
+    raw_corpus_dir = root_resolved / corpus_id
+    raw_figures_dir = raw_corpus_dir / "figures"
+    if raw_corpus_dir.is_symlink() or raw_figures_dir.is_symlink():
+        return {"status": "ok", "figures": []}
+    base = raw_figures_dir.resolve()
+    if base != raw_figures_dir or not base.is_relative_to(root_resolved) or not base.is_dir():
         return {"status": "ok", "figures": []}
 
     # Curated figures với metadata
@@ -6007,7 +6092,14 @@ def yi_wiki_figures(corpus_id: str = "thieu-khang-tiet-tq") -> dict:
 
     figures = []
     for f in sorted(base.iterdir()):
-        if not f.is_file() or f.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        resolved_f = f.resolve()
+        if (
+            f.name.startswith(".")
+            or not resolved_f.is_relative_to(base)
+            or not resolved_f.is_file()
+            or f.suffix.lower() not in (".png", ".jpg", ".jpeg")
+            or resolved_f.suffix.lower() not in (".png", ".jpg", ".jpeg")
+        ):
             continue
         meta = CURATED.get(f.name, {})
         figures.append({

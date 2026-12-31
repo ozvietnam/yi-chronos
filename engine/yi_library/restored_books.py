@@ -214,9 +214,9 @@ BOOK_TITLES = {
     "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số Toàn Thư (bản Việt)",
     "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
     "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Nghiệm Lý Tinh Điển",
-    "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
-    "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
-    "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
+    "balliett-philosophy-of-numbers": "Triết Lý Các Con Số — Balliett (nguyên tác tiếng Anh)",
+    "campbell-your-days-are-numbered": "Những Ngày Được Đánh Số — Campbell (nguyên tác tiếng Anh)",
+    "cheiro-book-of-numbers": "Sách Về Các Con Số — Cheiro (nguyên tác tiếng Anh)",
     # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Cổ Điển — Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân",
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
@@ -229,8 +229,9 @@ BOOK_TITLES = {
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
     "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
     "nhan-tuong-mantegazza-1890-pd": "Sinh lý và Biểu cảm — Paolo Mantegazza (1890 · Internet Archive)",
+    "nhan-tuong-linh-khu-ngu-sac-pd": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình (Hoàng Đế Nội Kinh · Wikisource)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 24 Chuyên Khảo (v9.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
@@ -306,6 +307,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Nhân Tướng Học",
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Nhân Tướng Học",
     "nhan-tuong-lavater-pocket-1817-pd": "Nhân Tướng Học",
+    "nhan-tuong-mantegazza-1890-pd": "Nhân Tướng Học",
+    "nhan-tuong-linh-khu-ngu-sac-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

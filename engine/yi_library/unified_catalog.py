@@ -53,7 +53,7 @@ SUBJECT_SHELVES: dict[str, str] = {
     "ha_lac_hoang_cuc": "Hà Lạc, Hoàng Cực & Thiết Bản",
     "lich_phong_thuy": "Lịch Pháp & Phong Thủy",
     "nhan_tuong": "Nhân Tướng Học",
-    REFERENCE_SUBJECT_ID: "Tham khảo ngoài môn (EN)",
+    REFERENCE_SUBJECT_ID: "Tham khảo ngoài môn",
 }
 
 MATURITY_RUNGS: dict[str, str] = {

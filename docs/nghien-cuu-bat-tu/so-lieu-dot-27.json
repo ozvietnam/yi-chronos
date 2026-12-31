@@ -1,0 +1,282 @@
+{
+  "dot": 27,
+  "scope": "Kiểm định Thiên Khắc Địa Xung / Phục Ngâm / Tam Hình / Tự Hình / Lục Hại trên 353 dòng (283 đơn chi) Trích Thiên Tủy & tỷ lệ nền chính xác năm Đinh Mùi 2027 trên 518.400 bộ",
+  "zero_pii": true,
+  "zero_llm": true,
+  "seed": 20261231,
+  "mc_perms": 20000,
+  "bonferroni_m": 5,
+  "alpha_bonf": 0.01,
+  "tn61_ttt_pillar_interactions": {
+    "all_branch_rows": {
+      "scope": "all_353_branch_rows",
+      "n_branch_rows": 353,
+      "n_full_pillar_rows": 269,
+      "primary_tests_bonf_m5": {
+        "tkdx_strict_full_pillars": {
+          "fav_1": 31,
+          "n_1": 60,
+          "pct_1": 51.67,
+          "fav_0": 118,
+          "n_0": 209,
+          "pct_0": 56.46,
+          "diff_pp": -4.79,
+          "fisher_p_two_sided": 0.556871,
+          "mc_p_two_sided": 0.560722,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        },
+        "phuc_ngam_full_pillars": {
+          "fav_1": 15,
+          "n_1": 25,
+          "pct_1": 60.0,
+          "fav_0": 134,
+          "n_0": 244,
+          "pct_0": 54.92,
+          "diff_pp": 5.08,
+          "fisher_p_two_sided": 0.677474,
+          "mc_p_two_sided": 0.675816,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        },
+        "tu_hinh_branch_rows": {
+          "fav_1": 19,
+          "n_1": 32,
+          "pct_1": 59.38,
+          "fav_0": 167,
+          "n_0": 321,
+          "pct_0": 52.02,
+          "diff_pp": 7.35,
+          "fisher_p_two_sided": 0.462603,
+          "mc_p_two_sided": 0.465277,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        },
+        "tuong_tam_hinh_branch_rows": {
+          "fav_1": 76,
+          "n_1": 124,
+          "pct_1": 61.29,
+          "fav_0": 110,
+          "n_0": 229,
+          "pct_0": 48.03,
+          "diff_pp": 13.26,
+          "fisher_p_two_sided": 0.019185,
+          "mc_p_two_sided": 0.019649,
+          "bonf_p": 0.098245,
+          "significant_bonf_005": false
+        },
+        "luc_hai_branch_rows": {
+          "fav_1": 67,
+          "n_1": 123,
+          "pct_1": 54.47,
+          "fav_0": 119,
+          "n_0": 230,
+          "pct_0": 51.74,
+          "diff_pp": 2.73,
+          "fisher_p_two_sided": 0.65544,
+          "mc_p_two_sided": 0.655617,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        }
+      },
+      "tkdx_vs_branch_only_clash_strict": {
+        "tkdx_fav": 31,
+        "tkdx_n": 60,
+        "tkdx_pct": 51.67,
+        "branch_only_fav": 15,
+        "branch_only_n": 30,
+        "branch_only_pct": 50.0,
+        "diff_pp": 1.67,
+        "fisher_p_two_sided": 1.0
+      },
+      "tkdx_vs_branch_only_clash_broad": {
+        "tkdx_fav": 31,
+        "tkdx_n": 60,
+        "tkdx_pct": 51.67,
+        "branch_only_fav": 15,
+        "branch_only_n": 30,
+        "branch_only_pct": 50.0,
+        "diff_pp": 1.67,
+        "fisher_p_two_sided": 1.0
+      }
+    },
+    "single_decade_rows": {
+      "scope": "single_decade_283_rows",
+      "n_branch_rows": 283,
+      "n_full_pillar_rows": 199,
+      "primary_tests_bonf_m5": {
+        "tkdx_strict_full_pillars": {
+          "fav_1": 9,
+          "n_1": 32,
+          "pct_1": 28.12,
+          "fav_0": 88,
+          "n_0": 167,
+          "pct_0": 52.69,
+          "diff_pp": -24.57,
+          "fisher_p_two_sided": 0.012228,
+          "mc_p_two_sided": 0.013049,
+          "bonf_p": 0.065247,
+          "significant_bonf_005": false
+        },
+        "phuc_ngam_full_pillars": {
+          "fav_1": 6,
+          "n_1": 12,
+          "pct_1": 50.0,
+          "fav_0": 91,
+          "n_0": 187,
+          "pct_0": 48.66,
+          "diff_pp": 1.34,
+          "fisher_p_two_sided": 1.0,
+          "mc_p_two_sided": 1.0,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        },
+        "tu_hinh_branch_rows": {
+          "fav_1": 12,
+          "n_1": 24,
+          "pct_1": 50.0,
+          "fav_0": 122,
+          "n_0": 259,
+          "pct_0": 47.1,
+          "diff_pp": 2.9,
+          "fisher_p_two_sided": 0.833018,
+          "mc_p_two_sided": 0.828459,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        },
+        "tuong_tam_hinh_branch_rows": {
+          "fav_1": 49,
+          "n_1": 91,
+          "pct_1": 53.85,
+          "fav_0": 85,
+          "n_0": 192,
+          "pct_0": 44.27,
+          "diff_pp": 9.58,
+          "fisher_p_two_sided": 0.160849,
+          "mc_p_two_sided": 0.163842,
+          "bonf_p": 0.819209,
+          "significant_bonf_005": false
+        },
+        "luc_hai_branch_rows": {
+          "fav_1": 44,
+          "n_1": 90,
+          "pct_1": 48.89,
+          "fav_0": 90,
+          "n_0": 193,
+          "pct_0": 46.63,
+          "diff_pp": 2.26,
+          "fisher_p_two_sided": 0.798388,
+          "mc_p_two_sided": 0.79671,
+          "bonf_p": 1.0,
+          "significant_bonf_005": false
+        }
+      },
+      "tkdx_vs_branch_only_clash_strict": {
+        "tkdx_fav": 9,
+        "tkdx_n": 32,
+        "tkdx_pct": 28.12,
+        "branch_only_fav": 11,
+        "branch_only_n": 23,
+        "branch_only_pct": 47.83,
+        "diff_pp": -19.7,
+        "fisher_p_two_sided": 0.163024
+      },
+      "tkdx_vs_branch_only_clash_broad": {
+        "tkdx_fav": 9,
+        "tkdx_n": 32,
+        "tkdx_pct": 28.12,
+        "branch_only_fav": 11,
+        "branch_only_n": 23,
+        "branch_only_pct": 47.83,
+        "diff_pp": -19.7,
+        "fisher_p_two_sided": 0.163024
+      }
+    }
+  },
+  "tn62_dinh_mui_2027_base_rates": {
+    "dinh_mui_2027": {
+      "target": "Đinh Mùi",
+      "xung_branch": "Sửu",
+      "hai_branch": "Tý",
+      "hinh_branches": [
+        "Sửu",
+        "Tuất"
+      ],
+      "union_branches": [
+        "Mùi",
+        "Sửu",
+        "Tuất",
+        "Tý"
+      ],
+      "year_pillar_only_pct": {
+        "truc_only": 8.33,
+        "xung_only": 8.33,
+        "hai_only": 8.33,
+        "thai_tue_union": 33.33
+      },
+      "any_of_4_pillars_518400": {
+        "phuc_ngam": {
+          "charts": 32591,
+          "pct": 6.29
+        },
+        "truc": {
+          "charts": 152375,
+          "pct": 29.39
+        },
+        "xung": {
+          "charts": 152375,
+          "pct": 29.39
+        },
+        "hai": {
+          "charts": 152375,
+          "pct": 29.39
+        },
+        "hinh": {
+          "charts": 268400,
+          "pct": 51.77
+        },
+        "xung_or_hai": {
+          "charts": 268400,
+          "pct": 51.77
+        },
+        "thai_tue_any4": {
+          "charts": 416000,
+          "pct": 80.25
+        },
+        "tkdx_strict": {
+          "charts": 65471,
+          "pct": 12.63
+        },
+        "tkdx_broad": {
+          "charts": 65471,
+          "pct": 12.63
+        }
+      }
+    },
+    "invariance_60_hoa_giap": {
+      "phuc_ngam_pct_min_max": [
+        6.29,
+        6.56
+      ],
+      "tkdx_strict_pct_min_max": [
+        12.63,
+        12.89
+      ],
+      "tkdx_broad_pct_min_max": [
+        12.63,
+        12.89
+      ],
+      "thai_tue_any4_pct_unique": [
+        68.36,
+        80.25,
+        88.42
+      ]
+    },
+    "expected_closed_form": {
+      "one_branch_any4_pct": 29.39,
+      "two_branches_any4_pct": 51.77,
+      "four_branches_any4_pct": 80.25,
+      "three_branches_any4_pct": 68.36
+    }
+  }
+}

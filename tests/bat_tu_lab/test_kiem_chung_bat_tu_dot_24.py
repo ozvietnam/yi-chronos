@@ -31,4 +31,8 @@ def test_dot24_json_reproducible_without_disk_write() -> None:
 
     t55 = actual["tn55_stem_hop_and_polarity"]
     assert t55["total_charts"] == 518400
+    assert t55["iid_uniform_4_stems_count"] == 4630
+    assert t55["iid_uniform_4_stems_pct"] == 46.3
+    assert t55["pair_independence_approx_pct"] == 46.86
+    assert abs(t55["shift_vs_iid_pp"]) <= 0.02
     assert t55["thuan_duong_4_stems"]["charts"] == t55["thuan_am_4_stems"]["charts"]

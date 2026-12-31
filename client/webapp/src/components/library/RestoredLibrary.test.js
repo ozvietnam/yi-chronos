@@ -35,10 +35,10 @@ const BOOKS = [
   },
   {
     book_id: "balliett-philosophy-of-numbers",
-    title: "Philosophy of Numbers — Balliett (EN)",
-    category: "Tham khảo ngoài môn (EN)",
+    title: "Triết Lý Các Con Số — Balliett (nguyên tác tiếng Anh)",
+    category: "Tham khảo ngoài môn",
     subject_id: "tham_khao_ngoai_mon",
-    subject_label: "Tham khảo ngoài môn (EN)",
+    subject_label: "Tham khảo ngoài môn",
     maturity_rung: "NAC_2_SACH_CHUONG",
     maturity_label: "Nấc 2 · Đã tách chương sạch",
     extractor: "markitdown",
@@ -139,7 +139,7 @@ it("mặc định ẩn bản tham khảo ngoài môn EN và cho phép lọc kệ
   const el = await mountLibrary();
   expect(el.textContent).toContain("Trích Thiên Tủy Bình Chú");
   expect(el.textContent).toContain("Tử Vi Hàm Số");
-  expect(el.textContent).not.toContain("Philosophy of Numbers");
+  expect(el.textContent).not.toContain("Triết Lý Các Con Số");
   expect(el.textContent).toContain("Lớp chữ gốc");
   expect(el.textContent).toContain("Bản phục chế");
 
@@ -163,7 +163,7 @@ it("mặc định ẩn bản tham khảo ngoài môn EN và cho phép lọc kệ
   );
   refBtn.click();
   await flush();
-  expect(el.textContent).toContain("Philosophy of Numbers");
+  expect(el.textContent).toContain("Triết Lý Các Con Số");
 });
 
 it("mở sách hiển thị chia chương thật và ngăn kéo từ điển cổ thư 4 cột", async () => {

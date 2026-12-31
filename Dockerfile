@@ -129,7 +129,7 @@ COPY data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf ./embedded_data/
 COPY data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf ./embedded_data/published/
 COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf ./embedded_data/published/
-COPY data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf ./embedded_data/published/
+COPY data/published/bat-tu-thuc-chung-tong-hop-v9.0.pdf ./embedded_data/published/
 COPY data/published/cach-cuc-toan-thu-q1-v1.0.pdf ./embedded_data/published/
 COPY data/published/chieu-dom-nhap-cot-q4-v1.0.pdf ./embedded_data/published/
 COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/published/
