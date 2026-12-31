@@ -149,6 +149,7 @@ COPY \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
     data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf \
     data/published/linh-ky-kinh-125-que-v1.0.pdf \
+    data/published/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop-v1.0.pdf \
     data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf \
     data/published/luc-nham-dai-toan-quyen-1-2-v1.0.pdf \
     data/published/luc-nham-dai-toan-quyen-3-4-v1.0.pdf \
@@ -183,6 +184,7 @@ COPY \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \
     data/published/quy-coc-tu-toan-ban-v1.0.pdf \
     data/published/so-tay-phep-an-tu-vi-v1.0.pdf \
+    data/published/tam-thuc-thuc-chung-tong-hop-v1.0.pdf \
     data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf \
     data/published/thai-huyen-kinh-81-thu-v1.0.pdf \
     data/published/than-so-thuc-chung-tong-hop-v1.0.pdf \
