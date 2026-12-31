@@ -111,6 +111,15 @@ def _sample_rows() -> list[dict]:
             "aliases": '["5 centre palace"]',
             "category": "ha_lac_core",
             "short_note": "Số 5 trong Lạc Thư — TRUNG CUNG. Engine flag low-confidence khi gặp số 5.",
+            "thuan_viet_giai": "Phái VN phổ thông (Học Năng): mặc định Ly (dương)/Đoài (âm). Engine đánh dấu độ tin thấp khi gặp số 5.",
+        },
+        {
+            "concept_id": 8459,
+            "canonical_vi": "Học Năng",
+            "aliases": '["Hoc Nang"]',
+            "category": "author",
+            "short_note": "Tác giả VN của cuốn _Bát Tự Hà Lạc Lược Khảo_, Saigon 1974.",
+            "thuan_viet_giai": "Tác giả Việt Nam của cuốn 'Bát Tự Hà Lạc Lược Khảo' (Saigon 1974) — nguồn chính cho engine Hà Lạc trong YI. Truyền thừa phái Hà Lạc VN, nối từ Trần Đoàn (Hi Di tiên sinh).",
         },
         {
             "concept_id": 9148,
@@ -129,6 +138,7 @@ def _sample_rows() -> list[dict]:
             "canonical_vi": "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn dataset",
             "aliases": '["cụm từ biểu tượng"]',
             "category": "dataset-bieu-tuong",
+            "tags_json": '["ha-lac", "hoang-tuan", "dataset", "bieu-tuong", "ngon-ngu-doan"]',
             "short_note": "### Cụm từ Hán-Việt\n- **Bàn thuyên tại liễu**: Con én sầu đậu trên cành liễu",
         },
         {
@@ -144,6 +154,7 @@ def _sample_rows() -> list[dict]:
             "aliases": '["thắng tàn khử sát"]',
             "category": "nguyên lý",
             "short_note": "Đây là chỗ THẾ 30 năm gắn nhịp BIẾN của lịch sử — nối engine hoang_cuc.",
+            "thuan_viet_giai": "Đây là chỗ nhịp THẾ 30 năm khớp với nhịp biến của lịch sử — nối thẳng engine hoang_cuc.",
         },
         {
             "concept_id": 9227,
@@ -159,10 +170,10 @@ def test_filter_public_concepts_cleans_all_ca321_p2_patterns() -> None:
     out = filter_public_concepts(_sample_rows())
     by_id = {c["concept_id"]: c for c in out}
     assert 9227 not in by_id
-    assert len(out) == 16
+    assert len(out) == 17
 
     for c in out:
-        for field in ("canonical_vi", "aliases", "short_note", "category"):
+        for field in ("canonical_vi", "aliases", "short_note", "thuan_viet_giai", "han_viet_giai", "tags_json", "category"):
             val = str(c.get(field) or "")
             assert not _LEAK_RE.search(val), f"Rò tại {c['concept_id']}.{field}: {val!r}"
 
@@ -178,18 +189,36 @@ def test_filter_public_concepts_cleans_all_ca321_p2_patterns() -> None:
     assert "xung đột lợi ích" in by_id[9148]["short_note"]
     assert by_id[9149]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"
     assert by_id[9149]["category"] == "bieu-tuong"
+    assert by_id[9149]["tags_json"] == '["ha-lac", "hoang-tuan", "bieu-tuong", "ngon-ngu-doan"]'
     assert by_id[9149]["short_note"] == "Cụm từ Hán-Việt\n- Bàn thuyên tại liễu: Con én sầu đậu trên cành liễu"
     assert by_id[9150]["short_note"] == "Xuân Phân: 21/3\nHạ Chí: 21/6\nThu Phân: 23/9\nĐông Chí: 22/12"
+    assert by_id[8458]["thuan_viet_giai"] == "Phái VN phổ thông (Học Năng): mặc định Ly (dương)/Đoài (âm)."
+    assert by_id[8459]["thuan_viet_giai"] == (
+        "Tác giả Việt Nam của cuốn 'Bát Tự Hà Lạc Lược Khảo' (Saigon 1974). "
+        "Truyền thừa phái Hà Lạc VN, nối từ Trần Đoàn (Hi Di tiên sinh)."
+    )
     assert by_id[9188]["short_note"] == "Đây là chỗ THẾ 30 năm gắn nhịp BIẾN của lịch sử."
+    assert by_id[9188]["thuan_viet_giai"] == "Đây là chỗ nhịp THẾ 30 năm khớp với nhịp biến của lịch sử."
 
 
 def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
-    rows = _sample_rows()
+    rows = _sample_rows() + [
+        {
+            "concept_id": 9991,
+            "canonical_vi": "Khái niệm nội bộ dataset",
+            "aliases": "[]",
+            "school": "ha-lac-xuan-cang",
+            "category": "ha_lac",
+            "short_note": "Tài liệu không thuộc phạm vi công khai.",
+        }
+    ]
     by_name = {r["canonical_vi"]: r for r in rows}
+    seen_params: list[tuple] = []
 
     fake_conn = MagicMock()
 
     def _exec(sql: str, params: tuple = ()):
+        seen_params.append(params)
         cur = MagicMock()
         row = by_name.get(params[0]) if params else None
         cur.fetchone.return_value = row
@@ -216,6 +245,10 @@ def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
             params={"name": "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"},
         )
         r_stub = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Miếu Vượng Hãm"})
+        r_nonpd = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Khái niệm nội bộ"})
+        seen_params.clear()
+        r_blank = client.get("/api/yi-wiki/concepts/by-name", params={"name": "   "})
+        r_double = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Khái niệm không có dataset"})
 
     assert r_list.status_code == 200
     assert r_raw.status_code == 200 and r_raw.json()["status"] == "ok"
@@ -224,13 +257,28 @@ def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
     assert r_clean.json()["concept"]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"
     assert r_clean.json()["concept"]["category"] == "bieu-tuong"
     assert r_stub.status_code == 200 and r_stub.json() == {"status": "not_found"}
+    assert r_nonpd.status_code == 200 and r_nonpd.json() == {"status": "not_found"}
+    assert r_blank.status_code == 200 and r_blank.json() == {"status": "not_found"}
+    assert r_double.status_code == 200 and r_double.json() == {"status": "not_found"}
+    assert all(not (p and str(p[0]).endswith(" dataset dataset")) for p in seen_params)
+    assert all(not (p and str(p[0]).strip() == "dataset") for p in seen_params)
 
 
 def test_preserves_passage_headings_and_linear_time() -> None:
     assert clean_public_passage_text("## Cross-ref Tiên Nho") == "## Tham chiếu Tiên Nho"
-    t0 = time.perf_counter()
-    assert clean_public_concept_note("a" * 40000) == "a" * 40000
-    clean_public_concept_note("**a**" * 8000)
-    clean_public_concept_note("## " * 10000)
-    clean_public_concept_note("— nối engine " + "a" * 40000)
-    assert time.perf_counter() - t0 < 1.0
+    for payload in (
+        "a" * 40000,
+        "**a**" * 8000,
+        "## " * 10000,
+        "— nối engine " + "a" * 40000,
+        "— nối engine " + " " * 40000 + "!",
+        " " * 40000 + "X",
+        " " * 40000 + "—",
+    ):
+        t0 = time.perf_counter()
+        clean_public_concept_note(payload)
+        assert time.perf_counter() - t0 < 0.05
+
+    t1 = time.perf_counter()
+    filter_public_concepts([{"concept_id": 1, "canonical_vi": " " * 40000 + "x", "short_note": "ok"}])
+    assert time.perf_counter() - t1 < 0.05

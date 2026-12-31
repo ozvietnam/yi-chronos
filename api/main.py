@@ -6068,7 +6068,7 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
                 "SELECT * FROM concept_index WHERE canonical_vi=? ORDER BY concept_id LIMIT 1",
                 (name,),
             ).fetchone()
-        if row is None:
+        if row is None and name.strip() and not name.strip().casefold().endswith(" dataset"):
             dataset_name = f"{name} dataset"
             if school:
                 row = conn.execute(

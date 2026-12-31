@@ -237,6 +237,7 @@ _STRICT_DEV_TRIGGERS = (
     "engine `",
     "engine:",
     "engine flag",
+    "engine đánh dấu",
     "wired vào engine",
     "wiki_connect_v1",
     "safety_check.py",
@@ -319,7 +320,11 @@ _POLARITY_RE = re.compile(r"\bpolarity\b", re.IGNORECASE)
 _VN_SPECIFIC_RE = re.compile(r"\bvn-specific\b", re.IGNORECASE)
 _PY_FILE_RE = re.compile(r"\b[a-z_][a-z0-9_]*\.py\b", re.IGNORECASE)
 _TRAILING_ENGINE_CLAUSE_RE = re.compile(
-    r"[ \t]*[—–-][ \t]*nối[ \t]+engine[ \t]+[a-z0-9_/`]+(?:\.[a-z0-9_]+)*",
+    r"nối[ \t]+(?:thẳng[ \t]+)?engine[ \t]+[a-z0-9_/`]+(?:\.[a-z0-9_]+)*$",
+    re.IGNORECASE,
+)
+_TRAILING_ENGINE_SOURCE_RE = re.compile(
+    r"nguồn[ \t]+chính[ \t]+cho[ \t]+engine[ \t]+[^.!?;\n]{1,60}[ \t]+trong[ \t]+YI(?:-CHRONOS)?$",
     re.IGNORECASE,
 )
 _MD_HEADING_PREFIX_RE = re.compile(r"(?m)^[ \t]{0,3}#{1,6}[ \t]+(?:🎓[ \t]*)?")
@@ -352,10 +357,9 @@ _CONCEPT_JARGON_TRIGGERS = (
     "deadline",
     "casual hangout",
 )
-_DATASET_TITLE_SUFFIX_RE = re.compile(r"[ \t]+dataset\b", re.IGNORECASE)
 _SCORE_SENTENCE_RE = re.compile(r"\s*Điểm\s+[+-]?\d+\.?", re.IGNORECASE)
 _SPACE_BEFORE_PUNCT_RE = re.compile(r"[ \t]+([.,!?;:])")
-_PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
+_PAREN_KEY_DOC_BANG_RE = re.compile(r"\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
@@ -404,11 +408,76 @@ def _unwrap_paired_md_bold_linear(text: str) -> str:
     return "".join(out_lines)
 
 
+def _strip_key_doc_bang_paren(title: str) -> str:
+    """Gỡ cụm '(key đọc bảng)' theo O(n), không dùng regex \\s* đầu chuỗi."""
+    if "(" not in title or "key" not in title.lower():
+        return title
+    parts: list[str] = []
+    pos = 0
+    for m in _PAREN_KEY_DOC_BANG_RE.finditer(title):
+        left = title[pos : m.start()].rstrip(" \t")
+        parts.append(left)
+        pos = m.end()
+    parts.append(title[pos:])
+    return "".join(parts)
+
+
+def _strip_dataset_title_suffix(title: str) -> str:
+    """Cắt hậu tố ' dataset' cuối tiêu đề theo O(n), không dùng regex khoảng trắng đầu chuỗi."""
+    s = title.rstrip(" \t")
+    if len(s) > 7 and s[-7:].lower() == "dataset" and s[-8] in " \t":
+        return s[:-7].rstrip(" \t").strip()
+    return s.strip()
+
+
+def _strip_trailing_engine_clause_linear(text: str) -> str:
+    """Cắt mệnh đề nối/nguồn engine cuối câu theo O(n), giữ nguyên dấu kết câu."""
+    out_lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        if "engine" not in line.lower():
+            out_lines.append(line)
+            continue
+        nl = ""
+        body = line
+        if body.endswith("\r\n"):
+            nl, body = "\r\n", body[:-2]
+        elif body.endswith(("\n", "\r")):
+            nl, body = body[-1], body[:-1]
+        parts = _SENTENCE_SPLIT_RE.split(body)
+        changed = False
+        kept_parts: list[str] = []
+        for sent in parts:
+            if "engine" not in sent.lower():
+                kept_parts.append(sent)
+                continue
+            core = sent.rstrip(" \t")
+            punct_start = len(core)
+            while punct_start > 0 and core[punct_start - 1] in ".!?":
+                punct_start -= 1
+            punct = core[punct_start:]
+            core = core[:punct_start].rstrip(" \t")
+            m = _TRAILING_ENGINE_CLAUSE_RE.search(core) or _TRAILING_ENGINE_SOURCE_RE.search(core)
+            if m is None:
+                kept_parts.append(sent)
+                continue
+            changed = True
+            prefix = core[: m.start()].rstrip(" \t")
+            if prefix and prefix[-1] in "—–-":
+                prefix = prefix[:-1].rstrip(" \t")
+            if prefix:
+                kept_parts.append(f"{prefix}{punct}")
+        if changed:
+            out_lines.append(" ".join(kept_parts) + nl)
+        else:
+            out_lines.append(line)
+    return "".join(out_lines)
+
+
 def _normalize_public_concept_text(raw: str) -> str:
     """Việt hóa thuật ngữ dev/Markdown thô trong ghi chú khái niệm theo O(n), giữ nguyên nghĩa học thuật."""
     s = raw
-    if "nối engine" in s.lower():
-        s = _TRAILING_ENGINE_CLAUSE_RE.sub("", s)
+    if "engine" in s.lower():
+        s = _strip_trailing_engine_clause_linear(s)
     if "#" in s:
         s = _MD_HEADING_PREFIX_RE.sub("", s)
     if "**" in s:
@@ -433,41 +502,35 @@ def _normalize_public_concept_text(raw: str) -> str:
     return s
 
 
-def _clean_concept_aliases(raw: object) -> object:
-    cleaned = _clean_json_str_list(raw)
-    if isinstance(cleaned, list):
-        return [x for x in cleaned if not (isinstance(x, str) and x.strip().lower() == "day master")]
-    if isinstance(cleaned, str) and cleaned.startswith("["):
-        try:
-            parsed = json.loads(cleaned)
-        except json.JSONDecodeError:
-            return cleaned
-        if isinstance(parsed, list):
-            kept = [x for x in parsed if not (isinstance(x, str) and x.strip().lower() == "day master")]
-            if len(kept) != len(parsed):
-                return json.dumps(kept, ensure_ascii=False)
-    if isinstance(cleaned, str) and "day master" in cleaned.lower():
-        kept = [p.strip() for p in cleaned.split(",") if p.strip() and p.strip().lower() != "day master"]
-        return ", ".join(kept)
-    return cleaned
+_DROP_ALIAS_EXACT = frozenset({"day master"})
+_DROP_TAG_EXACT = frozenset({"dataset"})
 
 
-def _clean_json_str_list(raw: object) -> object:
+def _should_drop_list_item(val: object, drop_exact: frozenset[str]) -> bool:
+    if not isinstance(val, str):
+        return False
+    return _has_dev_trigger(val) or (bool(drop_exact) and val.strip().lower() in drop_exact)
+
+
+def _clean_json_str_list(raw: object, *, drop_exact: frozenset[str] = frozenset()) -> object:
     if raw is None:
         return raw
     if isinstance(raw, list):
-        return [x for x in raw if not (isinstance(x, str) and _has_dev_trigger(x))]
+        return [x for x in raw if not _should_drop_list_item(x, drop_exact)]
     if isinstance(raw, str) and raw.startswith("["):
         try:
             parsed = json.loads(raw)
         except json.JSONDecodeError:
             return raw
         if isinstance(parsed, list):
-            kept = [x for x in parsed if not (isinstance(x, str) and _has_dev_trigger(x))]
+            kept = [x for x in parsed if not _should_drop_list_item(x, drop_exact)]
             return json.dumps(kept, ensure_ascii=False)
-    if isinstance(raw, str) and "," in raw and _has_dev_trigger(raw):
-        kept = [p.strip() for p in raw.split(",") if p.strip() and not _has_dev_trigger(p)]
-        return ", ".join(kept)
+    if isinstance(raw, str) and (
+        _has_dev_trigger(raw) or (bool(drop_exact) and any(tok in raw.lower() for tok in drop_exact))
+    ):
+        if "," in raw or (bool(drop_exact) and raw.strip().lower() in drop_exact):
+            kept = [p.strip() for p in raw.split(",") if p.strip() and not _should_drop_list_item(p, drop_exact)]
+            return ", ".join(kept)
     return raw
 
 
@@ -609,8 +672,8 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         copy = dict(item)
         for title_field in ("canonical_vi", "vi"):
             if title_field in copy and isinstance(copy[title_field], str):
-                cleaned_title = _PAREN_KEY_DOC_BANG_RE.sub("", copy[title_field])
-                copy[title_field] = _DATASET_TITLE_SUFFIX_RE.sub("", cleaned_title).strip()
+                cleaned_title = _strip_key_doc_bang_paren(copy[title_field])
+                copy[title_field] = _strip_dataset_title_suffix(cleaned_title)
         had_primary = False
         cleaned_empty = False
         for field in ("short_note", "note"):
@@ -629,9 +692,9 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         elif isinstance(copy.get("category"), str) and copy["category"].lower().startswith("dataset-"):
             copy["category"] = copy["category"][len("dataset-"):]
         if "tags_json" in copy:
-            copy["tags_json"] = _clean_json_str_list(copy["tags_json"])
+            copy["tags_json"] = _clean_json_str_list(copy["tags_json"], drop_exact=_DROP_TAG_EXACT)
         if "aliases" in copy:
-            copy["aliases"] = _clean_concept_aliases(copy["aliases"])
+            copy["aliases"] = _clean_json_str_list(copy["aliases"], drop_exact=_DROP_ALIAS_EXACT)
         if str(copy.get("school") or "").strip().lower() == "ha-lac-xuan-cang":
             continue
         blob_all = f"{copy.get('canonical_vi') or ''}\n{copy.get('vi') or ''}\n{copy.get('aliases') or ''}\n{copy.get('short_note') or ''}\n{copy.get('note') or ''}".lower()
