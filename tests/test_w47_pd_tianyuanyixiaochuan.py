@@ -168,6 +168,8 @@ def test_w47_domain_accuracy_and_scholarly_notes() -> None:
         "384",
         "Phương Đồ",
         "4 · 12 · 20 · 28",
+        "Thái Tiết Trai",
+        "đánh đồng chữ *Dịch* với *Vô Cực*",
         "Chu Tử Ngữ",
         "Đoài ở Đông Nam ứng Nguyệt",
         "Tinh, Tốn ở Tây Nam ứng Thạch",
@@ -183,8 +185,16 @@ def test_w47_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in ty, f"Missing marker in TianYuan: {req}"
-    for bad in ("Khôn đứng tượng Nguyệt", "Mười Hai Biểu Đồ", "Tam Quái", "Quải khởi Trung Phu", "7 phân sang"):
-        assert bad not in ty, f"Found W47 V1 regression in TianYuan: {bad}"
+    for bad in (
+        "Khôn đứng tượng Nguyệt",
+        "Mười Hai Biểu Đồ",
+        "Tam Quái",
+        "Quải khởi Trung Phu",
+        "7 phân sang",
+        "Từ Kiệt [Tiết Trai]",
+        "đánh đồng chữ *Dịch* với *Thái Cực*",
+    ):
+        assert bad not in ty, f"Found W47 V1/V2 regression in TianYuan: {bad}"
 
     xc = (_ROOT / "data" / "restored_books" / "kinh-dich-dich-tieu-truyen-tham-cai-pd" / "content.md").read_text(
         encoding="utf-8"
