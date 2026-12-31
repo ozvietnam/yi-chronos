@@ -1,0 +1,241 @@
+{
+  "soat_bai": {
+    "ten_sao_canonical_count": 61,
+    "in_vi_tri_count": 39,
+    "missing_from_vi_tri_count": 22,
+    "missing_by_group": {
+      "bac_si_belt": 2,
+      "khong_co_trong_cast": 1,
+      "sao_le": 15,
+      "thai_tue_belt": 2,
+      "thai_tue_belt+bac_si_belt": 1,
+      "tuong_tinh_belt": 1
+    },
+    "missing_stars": [
+      {
+        "sao": "Bạch Hổ",
+        "group": "thai_tue_belt"
+      },
+      {
+        "sao": "Hoa Cái",
+        "group": "tuong_tinh_belt"
+      },
+      {
+        "sao": "Lưu Hà",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Phá Toái",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Quan Phù",
+        "group": "thai_tue_belt+bac_si_belt"
+      },
+      {
+        "sao": "Quan Phủ",
+        "group": "khong_co_trong_cast"
+      },
+      {
+        "sao": "Quốc Ấn",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Tang Môn",
+        "group": "thai_tue_belt"
+      },
+      {
+        "sao": "Thiên Giải",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Hình",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Phúc",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Quan",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Quý",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Sứ",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Thương",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Thọ",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Trù",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Tài",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Thiên Y",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Tiểu Hao",
+        "group": "bac_si_belt"
+      },
+      {
+        "sao": "Ân Quang",
+        "group": "sao_le"
+      },
+      {
+        "sao": "Đại Hao",
+        "group": "bac_si_belt"
+      }
+    ],
+    "accent_strip_collisions": {
+      "quan phu": [
+        "Quan Phù",
+        "Quan Phủ"
+      ]
+    },
+    "sao_khong_dau_len": 60,
+    "stem_ordered_pairs_90": {
+      "hợp": 10,
+      "khắc": 20,
+      "xung": 20
+    },
+    "branch_ordered_pairs_132": {
+      "hình": 14,
+      "hại": 12,
+      "hợp": 36,
+      "tam hợp": 24,
+      "xung": 12
+    },
+    "tam_hop_tho_lowercase_caught": true,
+    "tam_hop_tho_titlecase_caught": false,
+    "tieng_viet_vocab_size": 4779,
+    "benign_words_flagged": [],
+    "go_hong_table_size": 37
+  },
+  "ngu_hanh_nen": {
+    "quan_he_25_antisym_ok": 25,
+    "quan_he_counts": {
+      "a_khac_b": 5,
+      "a_sinh_b": 5,
+      "b_khac_a": 5,
+      "b_sinh_a": 5,
+      "dong_hanh": 5
+    },
+    "che_hoa_valid_pairs": 5,
+    "che_hoa_invariant_ok": 5,
+    "sao_tai_cung_168_cells": 168,
+    "ghi_chu_lech_count": 45,
+    "rel_by_brightness": {
+      "bình": {
+        "a_khac_b": 2,
+        "a_sinh_b": 2,
+        "b_khac_a": 2,
+        "dong_hanh": 1
+      },
+      "hãm": {
+        "a_khac_b": 10,
+        "a_sinh_b": 10,
+        "b_khac_a": 14,
+        "b_sinh_a": 11,
+        "dong_hanh": 5
+      },
+      "miếu": {
+        "a_khac_b": 7,
+        "a_sinh_b": 8,
+        "b_khac_a": 5,
+        "b_sinh_a": 12,
+        "dong_hanh": 8
+      },
+      "vượng": {
+        "a_khac_b": 7,
+        "a_sinh_b": 6,
+        "b_khac_a": 10,
+        "b_sinh_a": 4,
+        "dong_hanh": 10
+      },
+      "đắc": {
+        "a_khac_b": 6,
+        "a_sinh_b": 6,
+        "b_khac_a": 7,
+        "b_sinh_a": 5,
+        "dong_hanh": 10
+      }
+    }
+  },
+  "bien_tap": {
+    "nang_loi_vs_cross_school_probes": [
+      {
+        "text": "bại liệt nửa người",
+        "kind": "severe",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": true
+      },
+      {
+        "text": "tê liệt chân tay",
+        "kind": "severe",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": true
+      },
+      {
+        "text": "mù lòa cả hai mắt",
+        "kind": "severe",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": true
+      },
+      {
+        "text": "quyết liệt trong công việc",
+        "kind": "benign",
+        "bien_tap_nang_loi": false,
+        "cross_school_benh_nang": false
+      },
+      {
+        "text": "cảm xúc mãnh liệt",
+        "kind": "benign",
+        "bien_tap_nang_loi": false,
+        "cross_school_benh_nang": false
+      },
+      {
+        "text": "không hề mù quáng",
+        "kind": "benign",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": false
+      },
+      {
+        "text": "điểm mù nhận thức",
+        "kind": "benign",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": false
+      },
+      {
+        "text": "điếc không sợ súng",
+        "kind": "benign_idiom",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": true
+      },
+      {
+        "text": "câm lặng trước khó khăn",
+        "kind": "benign_idiom",
+        "bien_tap_nang_loi": true,
+        "cross_school_benh_nang": false
+      }
+    ],
+    "bien_tap_benign_fp": 4,
+    "cross_school_benign_fp": 1,
+    "han_tat_don_count": 25,
+    "han_tat_doi_count": 9
+  }
+}

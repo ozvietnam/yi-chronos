@@ -155,7 +155,9 @@ def ghep(la_so: dict) -> list[dict]:
 
 def loi_doc(k: dict) -> str:
     """Lời cho khách: lời sách ra lời sách, điều kiện ra điều kiện, không thêm lời phán của máy."""
-    cau = [f"Sách ghi: «{k['vi']}»", f"Điều kiện: {k['dieu_kien']}", k["la_nay"]]
+    from engine.tu_vi.ngu_uan import sanitize_public_text
+    vi_safe = sanitize_public_text(str(k["vi"]))
+    cau = [f"Sách ghi: «{vi_safe}»", f"Điều kiện: {k['dieu_kien']}", k["la_nay"]]
     if k["bi_pha"]:
         cau.append("Lá này có hình của cách, nhưng cũng gặp điều mà theo sách thì cách giảm đi hoặc không còn tính nữa.")
     else:

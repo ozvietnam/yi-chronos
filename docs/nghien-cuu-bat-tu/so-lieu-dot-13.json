@@ -1,0 +1,341 @@
+{
+  "dot": 13,
+  "scope": "Toàn cảnh năm âm lịch Đinh Mùi 2027 (354 ngày) & đối xứng 3.600 cặp Hoa Giáp xông đất",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn32_lunar_year_2027": {
+    "lunar_year": 2027,
+    "can_chi": "Đinh Mùi",
+    "start_date": "2027-02-06",
+    "end_date": "2028-01-25",
+    "next_tet_2028": "2028-01-26",
+    "n_days": 354,
+    "n_leap_months": 0,
+    "n_months_30": 6,
+    "n_months_29": 6,
+    "hoang_dao_total": 179,
+    "hoang_dao_pct": 50.56,
+    "flagged_any_total": 133,
+    "flagged_any_pct": 37.57,
+    "clean_hoang_dao_total": 107,
+    "clean_hoang_dao_pct": 30.23,
+    "clean_hoang_dao_score_pos": 79,
+    "flag_counts": {
+      "Tam Nương": 72,
+      "Nguyệt Kỵ": 36,
+      "Nguyệt Phá": 29,
+      "Dương Công Kỵ Nhật": 13
+    },
+    "truc_counts": {
+      "Bình": 30,
+      "Bế": 29,
+      "Chấp": 31,
+      "Khai": 31,
+      "Kiến": 28,
+      "Mãn": 29,
+      "Nguy": 29,
+      "Phá": 29,
+      "Thu": 28,
+      "Thành": 30,
+      "Trừ": 29,
+      "Định": 31
+    },
+    "months": [
+      {
+        "month": 1,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-02-06",
+        "end_date": "2027-03-07",
+        "hoang_dao": 16,
+        "flagged_any": 11,
+        "clean_hoang_dao": 11,
+        "best_clean_day": "2027-02-24",
+        "best_clean_score": 3
+      },
+      {
+        "month": 2,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-03-08",
+        "end_date": "2027-04-06",
+        "hoang_dao": 14,
+        "flagged_any": 12,
+        "clean_hoang_dao": 7,
+        "best_clean_day": "2027-03-17",
+        "best_clean_score": 3
+      },
+      {
+        "month": 3,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-04-07",
+        "end_date": "2027-05-05",
+        "hoang_dao": 15,
+        "flagged_any": 11,
+        "clean_hoang_dao": 10,
+        "best_clean_day": "2027-04-08",
+        "best_clean_score": 3
+      },
+      {
+        "month": 4,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-05-06",
+        "end_date": "2027-06-04",
+        "hoang_dao": 15,
+        "flagged_any": 10,
+        "clean_hoang_dao": 8,
+        "best_clean_day": "2027-05-15",
+        "best_clean_score": 3
+      },
+      {
+        "month": 5,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-06-05",
+        "end_date": "2027-07-03",
+        "hoang_dao": 13,
+        "flagged_any": 10,
+        "clean_hoang_dao": 7,
+        "best_clean_day": "2027-06-29",
+        "best_clean_score": 3
+      },
+      {
+        "month": 6,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-07-04",
+        "end_date": "2027-08-01",
+        "hoang_dao": 15,
+        "flagged_any": 10,
+        "clean_hoang_dao": 11,
+        "best_clean_day": "2027-07-07",
+        "best_clean_score": 3
+      },
+      {
+        "month": 7,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-08-02",
+        "end_date": "2027-08-31",
+        "hoang_dao": 15,
+        "flagged_any": 12,
+        "clean_hoang_dao": 9,
+        "best_clean_day": "2027-08-11",
+        "best_clean_score": 3
+      },
+      {
+        "month": 8,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-09-01",
+        "end_date": "2027-09-29",
+        "hoang_dao": 15,
+        "flagged_any": 11,
+        "clean_hoang_dao": 9,
+        "best_clean_day": "2027-09-04",
+        "best_clean_score": 3
+      },
+      {
+        "month": 9,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-09-30",
+        "end_date": "2027-10-28",
+        "hoang_dao": 16,
+        "flagged_any": 13,
+        "clean_hoang_dao": 8,
+        "best_clean_day": "2027-10-07",
+        "best_clean_score": 3
+      },
+      {
+        "month": 10,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-10-29",
+        "end_date": "2027-11-27",
+        "hoang_dao": 14,
+        "flagged_any": 10,
+        "clean_hoang_dao": 9,
+        "best_clean_day": "2027-11-01",
+        "best_clean_score": 3
+      },
+      {
+        "month": 11,
+        "kind": "đủ",
+        "n_days": 30,
+        "start_date": "2027-11-28",
+        "end_date": "2027-12-27",
+        "hoang_dao": 16,
+        "flagged_any": 11,
+        "clean_hoang_dao": 10,
+        "best_clean_day": "2027-12-06",
+        "best_clean_score": 3
+      },
+      {
+        "month": 12,
+        "kind": "thiếu",
+        "n_days": 29,
+        "start_date": "2027-12-28",
+        "end_date": "2028-01-25",
+        "hoang_dao": 15,
+        "flagged_any": 12,
+        "clean_hoang_dao": 8,
+        "best_clean_day": "2028-01-05",
+        "best_clean_score": 3
+      }
+    ]
+  },
+  "tn33_xong_dat_3600": {
+    "audit_base_rates": {
+      "target_year": 2027,
+      "target_can_chi": "Đinh Mùi",
+      "total_pairs": 3600,
+      "no_clash": {
+        "ok": true,
+        "hit_count": 3025,
+        "sample_size": 3600,
+        "pct": 84.03,
+        "low": 82.79,
+        "high": 85.19
+      },
+      "bands": {
+        "uu_tien_cao": {
+          "ok": true,
+          "hit_count": 548,
+          "sample_size": 3600,
+          "pct": 15.22,
+          "low": 14.09,
+          "high": 16.43
+        },
+        "kha_hoa": {
+          "ok": true,
+          "hit_count": 1417,
+          "sample_size": 3600,
+          "pct": 39.36,
+          "low": 37.78,
+          "high": 40.97
+        },
+        "trung_binh_hoac_luu_y": {
+          "ok": true,
+          "hit_count": 1060,
+          "sample_size": 3600,
+          "pct": 29.44,
+          "low": 27.98,
+          "high": 30.95
+        },
+        "nen_tranh_xung": {
+          "ok": true,
+          "hit_count": 575,
+          "sample_size": 3600,
+          "pct": 15.97,
+          "low": 14.81,
+          "high": 17.21
+        }
+      }
+    },
+    "branch_mean_score_min": 0.967,
+    "branch_mean_score_max": 0.967,
+    "branch_no_clash_pct_min": 83.33,
+    "branch_no_clash_pct_max": 91.67,
+    "by_host_branch": {
+      "Tý": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 31,
+        "score_ge5_pct": 10.33,
+        "mean_score": 0.967
+      },
+      "Sửu": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 40,
+        "score_ge5_pct": 13.33,
+        "mean_score": 0.967
+      },
+      "Dần": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 54,
+        "score_ge5_pct": 18.0,
+        "mean_score": 0.967
+      },
+      "Mão": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 53,
+        "score_ge5_pct": 17.67,
+        "mean_score": 0.967
+      },
+      "Thìn": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 40,
+        "score_ge5_pct": 13.33,
+        "mean_score": 0.967
+      },
+      "Tỵ": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 36,
+        "score_ge5_pct": 12.0,
+        "mean_score": 0.967
+      },
+      "Ngọ": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 50,
+        "score_ge5_pct": 16.67,
+        "mean_score": 0.967
+      },
+      "Mùi": {
+        "n_pairs": 300,
+        "no_clash_count": 275,
+        "no_clash_pct": 91.67,
+        "score_ge5_count": 55,
+        "score_ge5_pct": 18.33,
+        "mean_score": 0.967
+      },
+      "Thân": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 43,
+        "score_ge5_pct": 14.33,
+        "mean_score": 0.967
+      },
+      "Dậu": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 42,
+        "score_ge5_pct": 14.0,
+        "mean_score": 0.967
+      },
+      "Tuất": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 57,
+        "score_ge5_pct": 19.0,
+        "mean_score": 0.967
+      },
+      "Hợi": {
+        "n_pairs": 300,
+        "no_clash_count": 250,
+        "no_clash_pct": 83.33,
+        "score_ge5_count": 47,
+        "score_ge5_pct": 15.67,
+        "mean_score": 0.967
+      }
+    }
+  }
+}
