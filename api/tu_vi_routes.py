@@ -207,7 +207,7 @@ def tu_vi_than_menh(request: Request, response: Response) -> dict[str, object]:
     """Quan hệ Thân↔Mệnh (đồng cung so với khác cung) cho Thư viện Tử Vi.
 
     Khách ẩn danh chỉ nhận phần cấu trúc / tư liệu PUBLIC-DOMAIN; nguyên văn sách hiện đại
-    chỉ hiển thị cho chủ trang (`role == 'owner'`).
+    chỉ hiển thị cho tài khoản quản trị.
     """
     from engine.tu_vi.than_cu import list_than_menh
 
@@ -239,7 +239,7 @@ def tu_vi_vong_sao(request: Request, response: Response) -> dict[str, object]:
     """Vòng sao và phụ tinh cho Thư viện Tử Vi.
 
     Khách ẩn danh chỉ nhận các mục thuộc nguồn PUBLIC-DOMAIN; trích dẫn nguyên văn từ
-    sách hiện đại chỉ hiển thị cho chủ trang (`role == 'owner'`).
+    sách hiện đại chỉ hiển thị cho tài khoản quản trị.
     """
     from engine.tu_vi.vong_sao import list_vong_sao
 

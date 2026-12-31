@@ -27,9 +27,21 @@ def test_source_labels_clean_copyright_and_filenames() -> None:
         == "Chu Dịch (bản cổ văn đối chiếu)"
     )
 
-    vu_tru_blob = repr((vu_tru_can_cu.BON_TRU, vu_tru_can_cu.PHAI_TREN_TROI, vu_tru_can_cu.MAI_HOA_PHEP, vu_tru_can_cu.MAI_HOA_LOI_DAN))
+    vu_tru_blob = repr((
+        vu_tru_can_cu.MUOI_HAI_QUE_THANG,
+        vu_tru_can_cu.BON_TRU,
+        vu_tru_can_cu.PHAI_TREN_TROI,
+        vu_tru_can_cu.MAI_HOA_PHEP,
+        vu_tru_can_cu.MAI_HOA_LOI_DAN,
+    ))
     for bad in ("Ngô Tất Tố", "Thiệu Vĩ Hoa", "Thái Thứ Lang", "Xuân Cang", "Kim Thuyết", "Đàm Liên", ".pdf"):
         assert bad not in vu_tru_blob, (bad, vu_tru_blob[:200])
+
+    from pathlib import Path
+
+    mau_text = (Path(__file__).resolve().parents[1] / "client/webapp/src/components/vutru/mau_luc.json").read_text(encoding="utf-8")
+    for bad in ("Ngô Tất Tố", "Thiệu Vĩ Hoa", "Thái Thứ Lang", "Xuân Cang", "Kim Thuyết", "Đàm Liên", ".pdf"):
+        assert bad not in mau_text, bad
 
     ls = {"fn_to_chi": {"phuc_duc": "dan", "no_boc": "ty"}, "chinh_tinh_per_palace": {}, "phu_tinh_per_palace": {}, "vong_sao_per_palace": {}}
     cs_blob = repr((doc_phuc_duc(ls), doc_no_boc(ls)))
@@ -55,6 +67,34 @@ def test_cdk_5_routes_401_before_branch_and_422_vietnamese(monkeypatch) -> None:
     assert r_bad_auth.status_code == 422, r_bad_auth.text
     detail = r_bad_auth.json().get("detail", "")
     assert "Invalid branch" not in detail and "Cung địa chi không hợp lệ" in detail
+
+
+def test_hexagram_text_endpoint_cleans_source_ref(monkeypatch) -> None:
+    from api.main import app
+    import core.hexagram_texts as ht
+
+    monkeypatch.setattr(
+        ht,
+        "_by_name",
+        lambda: {
+            "kiền": {
+                "name_vi": "Kiền",
+                "king_wen_index": 1,
+                "judgement_text": "Nguyên hanh lợi trinh.",
+                "line_texts": {"1": "Tiềm long vật dụng."},
+                "source_ref": "thu\u031b vie\u0323\u0302n sa\u0301ch/Kinh Di\u0323ch Tro\u0323n Bo\u0323\u0302 - Ngo\u0302 Ta\u0302\u0301t To\u0302\u0301 - khoahoctamlinh.vn.pdf",
+            }
+        },
+    )
+    client = TestClient(app)
+    r = client.get("/api/hexagram-text/Ki%E1%BB%81n")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body.get("status") == "ok", body
+    src = body["record"].get("source_ref", "")
+    assert src == "Chu Dịch (bản cổ văn đối chiếu)", src
+    for bad in (".pdf", "khoahoctamlinh", "thư viện sách", "Ngô Tất Tố"):
+        assert bad.casefold() not in src.casefold(), src
 
 
 def test_cung_sau_invalid_birth_returns_422_and_phong_thuy_epistemic_tier() -> None:

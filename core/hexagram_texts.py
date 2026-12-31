@@ -76,7 +76,12 @@ def _interpret_v2_by_name() -> dict[str, dict[str, Any]]:
 
 
 def get_hexagram_text(name_vi: str) -> dict[str, Any] | None:
-    return _by_name().get(name_vi.strip().lower())
+    rec = _by_name().get(name_vi.strip().lower())
+    if rec is None:
+        return None
+    if "source_ref" not in rec:
+        return dict(rec)
+    return {**rec, "source_ref": _public_source_label(rec.get("source_ref"))}
 
 
 def get_hexagram_interpretation_v2(*, name_vi: str | None = None, king_wen_index: int | None = None) -> dict[str, Any] | None:

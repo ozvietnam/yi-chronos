@@ -463,6 +463,7 @@ async function tryLoadCachedNoiTam() {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify({ ...base, peek: true }),
     });
+    if (!resp.ok) return;
     const data = await resp.json();
     if (data.status === "ok" && data.luan) {
       noiTamLuan.value = data.luan;
