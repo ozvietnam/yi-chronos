@@ -175,6 +175,6 @@ def test_w104_domain_accuracy_and_scholarly_notes() -> None:
         assert req in ns, req
     sy = (_ROOT / "data" / "restored_books" / "kinh-dich-the-y-dac-hieu-phuong-nguy-diec-lam-pd" / "content.md").read_text(encoding="utf-8")
     sy_m = (_ROOT / "data" / "restored_books" / "kinh-dich-the-y-dac-hieu-phuong-nguy-diec-lam-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("Ngụy Diệc Lâm", "291.705", "18.283", "A Lão Đinh", "ma dược", "280 tiểu mục", "dưỡng sinh"):
+    for req in ("Nguy Diệc Lâm", "291.705", "18.283", "A Lão Đinh", "ma dược", "280 tiểu mục", "dưỡng sinh"):
         assert req in sy, req
-    assert "Trần Phu" in ns_m and "Ngụy Diệc Lâm" in sy_m
+    assert "Trần Phu" in ns_m and "Nguy Diệc Lâm" in sy_m

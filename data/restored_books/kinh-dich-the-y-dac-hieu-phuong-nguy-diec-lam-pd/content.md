@@ -1,18 +1,18 @@
 <!-- page 1 -->
-# Thế Y Đắc Hiệu Phương — Ngụy Diệc Lâm (20 Quyển, Tứ Khố Toàn Thư)
+# Thế Y Đắc Hiệu Phương — Nguy Diệc Lâm (20 Quyển, Tứ Khố Toàn Thư)
 
-Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng kết năm thế hệ gia truyền nổi tiếng bậc nhất thời nhà Nguyên**, do vị *Y học giáo thụ* đất *Nam Phong* **Ngụy Diệc Lâm** (*tự Đạt Trai*, soạn từ năm *Thiên Lịch nguyên niên 1328* tới *Hậu Chí Nguyên thứ 3 Đinh Sửu 1337*, được *Thái Y Viện* khảo duyệt khắc in năm *Chí Nguyên thứ 5 — 1339*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại (*bản Văn Uyên Các*), *Đề yếu* **tháng 10 năm Càn Long thứ 46 âm lịch (1781)**, gồm **24 tệp số hóa toàn bích** (*Đề yếu, Tự tự 1337, Đề thức, Hàm danh Thái Y Viện và trọn 20 quyển chính văn*), đạt **291.705 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**18.283 dòng** theo bộ lọc đồng nhất trên cả 24 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa, bỏ tiêu đề đầu có tên sách trong 12 dòng đầu, giữ dòng Khâm Định Tứ Khố Toàn Thư và tên quyển cuối tệp).
+Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng kết năm thế hệ gia truyền nổi tiếng bậc nhất thời nhà Nguyên**, do vị *Y học giáo thụ* đất *Nam Phong* **Nguy Diệc Lâm** (*tự Đạt Trai*, soạn từ năm *Thiên Lịch nguyên niên 1328* tới *Hậu Chí Nguyên thứ 3 Đinh Sửu 1337*, được *Thái Y Viện* khảo duyệt khắc in năm *Chí Nguyên thứ 5 — 1339*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại (*bản Văn Uyên Các*), *Đề yếu* **tháng 10 năm Càn Long thứ 46 âm lịch (1781)**, gồm **24 tệp số hóa toàn bích** (*Đề yếu, Tự tự 1337, Đề thức, Hàm danh Thái Y Viện và trọn 20 quyển chính văn*), đạt **291.705 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**18.283 dòng** theo bộ lọc đồng nhất trên cả 24 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa, bỏ tiêu đề đầu có tên sách trong 12 dòng đầu, giữ dòng Khâm Định Tứ Khố Toàn Thư và tên quyển cuối tệp).
 
 # Quy trình kiểm duyệt liên vùng độc đáo của Thái Y Viện đời Nguyên (Đề yếu d.14–23)
 
 - **Từ bản thảo gia tộc thành ấn phẩm chuẩn quốc gia (Đề yếu d.15–20, Đề thức d.1–5):** Sau 10 năm biên tập (*1328–1337*), tác phẩm được *Giang Tây Quan y Đề cử ti* duyệt trước, trình lên *Thái Y Viện*, rồi **gửi xuống các lộ Đề cử ti hiệu đính lại một vòng nữa** mới báo về viện cho khắc in!
-- **Bức danh sách Hàm danh đa sắc tộc cực hiếm (259 chữ / 25 dòng):** Lưu trọn tên tuổi các quan *Thái Y Viện* năm 1339 (*11 viện sứ, 2 đồng tri, 2 thiêm viện, 2 phán quan, 2 kinh lịch, 2 đô sự, 1 duyện sử*), trong đó có vị đô sự gốc Tây Vực/Trung Á tên **A Lão Đinh** — dấu ấn sống động của nền y học giao thoa thời *Nguyên*.
-- **Đính chính chuyện mục Châm cứu khoa có mục lục không có quyển (Đề yếu d.12–14):** *Tứ Khố* kiểm tra kỹ và phát hiện các phép châm cứu **không hề bị thất lạc**, mà được *Ngụy Diệc Lâm* **gắn thẳng rải rác vào từng khoa bệnh**! *(Riêng câu chuyện cụ tổ gặp hậu duệ đời thứ 25 của tiên nhân Đổng Phụng trong Tự tự d.7, biên thần khuyên xem như lối tự sự ký thác của y gia chứ không câu nệ.)*
+- **Bức danh sách Hàm danh đa sắc tộc cực hiếm (259 chữ / 25 dòng):** Lưu trọn **24 dòng quan chức** *Thái Y Viện* năm 1339 (*Đề yếu d.16–18 chỉ liệt kê 22 vị, sót 2 đồng thiêm ở d.09–10 gồm Hồ khuyết và Cung Thúc Chính; riêng d.18 ghi viện sứ khuyết tên*), trong đó có vị đô sự gốc Tây Vực/Trung Á tên **A Lão Đinh** — dấu ấn sống động của nền y học giao thoa thời *Nguyên*.
+- **Đính chính chuyện mục Châm cứu khoa có mục lục không có quyển (Đề yếu d.12–14):** *Tứ Khố* kiểm tra kỹ và phát hiện các phép châm cứu **không hề bị thất lạc**, mà được *Nguy Diệc Lâm* **gắn thẳng rải rác vào từng khoa bệnh**! *(Riêng câu chuyện cụ tổ gặp hậu duệ đời thứ 25 của tiên nhân Đổng Phụng trong Tự tự d.7, biên thần khuyên xem như lối tự sự ký thác của y gia chứ không câu nệ.)*
 
 ---
 
 <!-- page 2 -->
-# Năm đời truyền nghề của họ Ngụy đất Nam Phong (Tự tự 1337, 22 dòng)
+# Năm đời truyền nghề của họ Nguy đất Nam Phong (Tự tự 1337, 22 dòng)
 
 - **Câu mở đầu quen thuộc về dụng cụ tốt (d.2):** Dẫn lời cổ *Công dục thiện kỳ sự, tất tiên lợi kỳ khí* — coi *phương thư* là công cụ sắc bén không thể thiếu của thầy thuốc.
 - **Chuỗi gia phả năm thế hệ liền mạch (d.6–11):** Từ thủy tổ dời từ *Phủ Châu* tới *Nam Phong*:
@@ -20,7 +20,7 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 - **Đời 2 — Bá tổ Tử Mỹ:** Tiếp nhận thêm các khoa **Phụ nhân, Chính cốt, Kim thốc**.
 - **Đời 3 — Đại phụ Bích Nhai:** Học **Tiểu phương mạch** từ nhà họ *Chu*.
 - **Đời 4 — Bá Hy Tải:** Đào sâu **Nhãn khoa** và bệnh lao tổn.
-- **Đời 5 — Ngụy Diệc Lâm (tự Đạt Trai):** Bổ sung thêm **Sang thũng, Yết hầu, Khẩu xỉ**, gom đủ cổ phương cùng phương cận đại thành bộ sách **19 quyển + 1 quyển dưỡng sinh**.
+- **Đời 5 — Nguy Diệc Lâm (tự Đạt Trai):** Bổ sung thêm **Sang thũng, Yết hầu, Khẩu xỉ**, gom đủ cổ phương cùng phương cận đại thành bộ sách **19 quyển + 1 quyển dưỡng sinh**.
 
 ---
 
@@ -45,7 +45,7 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 <!-- page 5 -->
 # Quyển 18 — Kỳ tích gây mê và nắn khớp thời nhà Nguyên (8.392 chữ / 527 dòng)
 
-- **Một trong những chương chấn thương chỉnh hình nổi tiếng nhất lịch sử y học thế giới!** Mở đầu mục *Bí luận* (*Q.18 d.5–7*), **Ngụy Diệc Lâm** tuyên bố rõ ràng: gặp gãy xương hay trật khớp khuỷu, tay, eo, gối, **trước hết phải cho uống thuốc tê** (*ma dược*) **để bệnh nhân không còn đau đớn rồi mới được dùng tay nắn chỉnh**!
+- **Một trong những chương chấn thương chỉnh hình nổi tiếng nhất lịch sử y học thế giới!** Mở đầu mục *Bí luận* (*Q.18 d.5–7*), **Nguy Diệc Lâm** tuyên bố rõ ràng: gặp gãy xương hay trật khớp khuỷu, tay, eo, gối, **trước hết phải cho uống thuốc tê** (*ma dược*) **để bệnh nhân không còn đau đớn rồi mới được dùng tay nắn chỉnh**!
 - **Quy luật 6 xuất cữu — 4 chiết cốt (d.8–12):** Phân tích chi tiết mỗi bàn tay và bàn chân đều có *6 chỗ trật khớp, 4 chỗ gãy xương*; nhấn mạnh cấm chỉ giật kéo bừa bãi vì *kéo thô mười ca hỏng tám chín thành cố tật*, phải **đưa xương trở về đúng hõm khớp**.
 - **Kỹ thuật nắn trật khớp vai bằng chày cối hoặc thang đôi (d.19–25):** Hướng dẫn cơ học cực kỳ thông minh: cho bệnh nhân đứng lên ghế nhỏ tựa hõm nách lên **đầu chày cối** (*hoặc treo thân qua thanh gỗ bắc ngang giữa hai chiếc thang nhỏ*), rồi để trọng lượng cơ thể nhẹ nhàng kéo xuống — khớp vai tự động trượt về đúng vị trí! *(Chính kỹ thuật thế kỷ XIV này là tổ tiên trực tiếp của phương pháp Chính cốt tâm pháp trong Y Tông Kim Giám năm 1742!)*
 
@@ -54,7 +54,7 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 <!-- page 6 -->
 # Quyển 19 (Ngoại khoa tinh yếu) và Quyển 20 (Tôn chân nhân dưỡng sinh thư)
 
-- **Quyển 19 — Sang thũng khoa (16.711 chữ / 1.080 dòng, 24 tiểu mục):** Đề tựa riêng *Ngoại khoa tinh yếu*, chuyên điều trị *sang thũng, mụn nhọt, áp xe sâu* — hoàn thiện trọn vẹn *19 quyển chính văn* của nhà họ *Ngụy*.
+- **Quyển 19 — Sang thũng khoa (16.711 chữ / 1.080 dòng, 24 tiểu mục):** Đề tựa riêng *Ngoại khoa tinh yếu*, chuyên điều trị *sang thũng, mụn nhọt, áp xe sâu* — hoàn thiện trọn vẹn *19 quyển chính văn* của nhà họ *Nguy*.
 - **Quyển 20 — Phụ lục Tôn chân nhân dưỡng sinh thư (12.132 chữ / 633 dòng, 4,2%):** Chọn lọc phần **dưỡng tính, điều khí, phòng bệnh của Tôn Tư Mạo** (*đời Đường*) khép lại bộ sách bằng thông điệp **trị vị bệnh** (*phòng bệnh trước khi bệnh phát*) — gắn kết hoàn hảo **cấp cứu chấn thương (Q.18)** với **dưỡng sinh thường ngày (Q.20)**!
 
 ---
@@ -65,13 +65,13 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 - **Đường dây lịch sử xuyên 6 thế kỷ ngay trên kệ sách của kinhdich.online:**
 - **Nam Tống (Hứa Thúc Vi — Bản Sự Phương, 44.349 chữ):** *Biện chứng cá nhân tinh gọn, thẩm sát bệnh cơ, quân thần tá sứ*.
 - **Nam Tống (Vương Chấp Trung — Châm Cứu Tư Sinh Kinh, 108.955 chữ):** *360 huyệt hai chiều, Châm cứu tu dược*.
-- **Nhà Nguyên (Ngụy Diệc Lâm — Thế Y Đắc Hiệu Phương, 291.705 chữ):** *Tổng hợp 5 đời, 8 đại khoa + 1 dưỡng sinh, gây mê nắn khớp Q.18, kiểm duyệt đa sắc tộc Thái Y Viện*.
+- **Nhà Nguyên (Nguy Diệc Lâm — Thế Y Đắc Hiệu Phương, 291.705 chữ):** *Tổng hợp 5 đời, 8 đại khoa + 1 dưỡng sinh, gây mê nắn khớp Q.18, kiểm duyệt đa sắc tộc Thái Y Viện*.
 - **Nhà Thanh (Ngô Khiêm — Ngự Toản Y Tông Kim Giám, 855.309 chữ):** *Chuẩn hóa cung đình 90 quyển, Vận khí yếu quyết Q.35, Chính cốt Q.87–90*.
 
 ---
 
 <!-- page 8 -->
-# Từ điển thuật ngữ Chỉnh hình — Dược học (Ngụy Diệc Lâm)
+# Từ điển thuật ngữ Chỉnh hình — Dược học (Nguy Diệc Lâm)
 
 - **Ma dược (thuốc tê uống trước khi nắn):** Bước chuẩn bị tiên quyết tại *Q.18 d.6–7* giúp cơ thả lỏng và người bệnh không đau khi chỉnh hình.
 - **Xuất cữu — Chiết cốt:** Hai loại tổn thương cơ học nền tảng (*trật khớp* và *gãy xương*), được hệ thống theo quy luật *6 xuất cữu — 4 chiết cốt* cho mỗi tay và chân (*Q.18 d.8*).
@@ -104,7 +104,7 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 <!-- page 10 -->
 # Năm điểm sáng vượt thời đại của Thế Y Đắc Hiệu Phương
 
-- **Một là kỷ luật tích lũy năm đời liên tiếp:** Hiếm có bộ phương thư nào ghi rõ lộ trình tiếp nhận từng chuyên khoa qua năm thế hệ từ *Vân Xí* tới *Ngụy Diệc Lâm* (*Tự tự d.6–11*).
+- **Một là kỷ luật tích lũy năm đời liên tiếp:** Hiếm có bộ phương thư nào ghi rõ lộ trình tiếp nhận từng chuyên khoa qua năm thế hệ từ *Vân Xí* tới *Nguy Diệc Lâm* (*Tự tự d.6–11*).
 - **Hai là quy trình thẩm định chéo liên tỉnh mẫu mực:** Từ *Giang Tây Đề cử ti* → *Thái Y Viện* → *các lộ Đề cử ti* → quay lại *Thái Y Viện* mới khắc in (*1339*), gần giống mô hình **kiểm toán ngang hàng** ngày nay!
 - **Ba là tiên phong trong gây mê và cơ học chỉnh hình (Q.18):** Việc dùng *ma dược* trước khi nắn khớp và tận dụng trọng lực qua *chày cối / thang đôi* là cột mốc rực rỡ của ngoại khoa Á Đông thế kỷ XIV.
 - **Bốn là cấu trúc tiểu mục minh bạch:** Tổng cộng **280 tiểu mục** được đánh số mạch lạc qua 8 đại khoa chính (*91 + 71 + 14 + 33 + 12 + 6 + 29 + 24 = 280!*).
@@ -137,26 +137,26 @@ Thế Y Đắc Hiệu Phương là **đại điển lâm sàng 13 khoa tổng k�
 | Tệp nguồn | Chữ Hán | Dòng sạch | Giá trị sử liệu chính |
 | --- | --- | --- | --- |
 | *Đề yếu* | 399 | 26 | *Tháng 10/1781, đếm 280 tiểu mục, giải thích Châm cứu khoa* |
-| *Tự tự* | 439 | 22 | *Tháng 7/1337 âm lịch, gia phả 5 đời họ Ngụy* |
-| *Hàm danh* | 259 | 25 | *22 quan Thái Y Viện (gồm đô sự A Lão Đinh)* |
+| *Tự tự* | 439 | 22 | *Tháng 7/1337 âm lịch, gia phả 5 đời họ Nguy* |
+| *Hàm danh* | 259 | 25 | *24 dòng quan chức Thái Y Viện (Đề yếu sót 2 đồng thiêm d.09–10; gồm đô sự A Lão Đinh)* |
 | *Đề thức* | 88 | 5 | *Xác nhận kiểm duyệt hai vòng qua các lộ Đề cử ti* |
 
 # So sánh tiến hóa kỹ thuật nắn khớp vai giữa Nguyên (1337) và Thanh (1742)
 
-- **Thế Y Đắc Hiệu Phương (Q.18 d.19–25, Ngụy Diệc Lâm):** Dùng *trọng lực tự thân* bằng cách cho bệnh nhân đứng lên ghế nhỏ, đặt hõm nách lên **chày cối** hoặc thanh gỗ bắc ngang giữa **hai chiếc thang nhỏ**, kết hợp **uống ma dược giảm đau trước** (*d.6–7*).
+- **Thế Y Đắc Hiệu Phương (Q.18 d.19–25, Nguy Diệc Lâm):** Dùng *trọng lực tự thân* bằng cách cho bệnh nhân đứng lên ghế nhỏ, đặt hõm nách lên **chày cối** hoặc thanh gỗ bắc ngang giữa **hai chiếc thang nhỏ**, kết hợp **uống ma dược giảm đau trước** (*d.6–7*).
 - **Ngự Toản Y Tông Kim Giám (Q.87, Ngô Khiêm):** Hệ thống hóa thành **tám khí cụ có đồ hình minh họa** (*khỏa liêm, chấn đĩnh, phi kiên, phan sách điệp chuyên, thông mộc, yêu trụ, trúc liêm sam ly, bão tất*) — cho thấy bước tiến rõ rệt từ *ghi chép kinh nghiệm gia truyền* sang *giáo trình y học quan phương chuẩn hóa*.
-- **Bài học về ghi nhận nguồn gốc phương thuốc:** *Ngụy Diệc Lâm* luôn đề cao tinh thần *thẩm sát bệnh cơ* và *quân thần tá sứ* trong nội khoa (*Q.1–10*), song ở phần lịch sử gia tộc vẫn chép truyền thuyết *tổ tiên gặp hậu duệ Đổng Phụng* (*Tự tự d.7*); *Đề yếu* (*d.20–23*) ứng xử rất chuẩn mực khi gạt bỏ huyền thoại nhưng vẫn trân trọng giá trị bảo tồn cổ phương của bộ sách.
+- **Bài học về ghi nhận nguồn gốc phương thuốc:** *Nguy Diệc Lâm* luôn đề cao tinh thần *thẩm sát bệnh cơ* và *quân thần tá sứ* trong nội khoa (*Q.1–10*), song ở phần lịch sử gia tộc vẫn chép truyền thuyết *tổ tiên gặp hậu duệ Đổng Phụng* (*Tự tự d.7*); *Đề yếu* (*d.20–23*) ứng xử rất chuẩn mực khi gạt bỏ huyền thoại nhưng vẫn trân trọng giá trị bảo tồn cổ phương của bộ sách.
 
 
 # Nhịp tổ chức chặt chẽ của mười quyển Đại phương mạch và phụ lục dưỡng sinh
 
-- **Mở đầu Đại phương mạch từ Quyển 1 (25.082 chữ / 1.351 dòng — tệp đơn dày nhất toàn bộ 24 tệp):** *Ngụy Diệc Lâm* không xếp thuốc hỗn tạp mà mở rộng dần từ mạch bệnh chứng trị nền tảng sang từng tạng phủ, mở đầu bằng *Tập mạch thuyết* (*Q.1 d.5–15*: phép tam bộ *thốn – quan – xích*, cửu hậu *phù – trung – trầm* xem lục phủ, ngũ tạng và **vị khí sinh tử** — *hữu vị khí tắc sinh, vô vị khí tắc tử*) giúp học trò nắm chắc **khung chẩn đoán mạch lý** trước khi chọn phương thuốc ở *Q.2–10* (*trung bình mỗi quyển 12.000 đến 20.000 chữ*).
+- **Mở đầu Đại phương mạch từ Quyển 1 (25.082 chữ / 1.351 dòng — tệp đơn dày nhất toàn bộ 24 tệp):** *Nguy Diệc Lâm* không xếp thuốc hỗn tạp mà mở rộng dần từ mạch bệnh chứng trị nền tảng sang từng tạng phủ, mở đầu bằng *Tập mạch thuyết* (*Q.1 d.5–15*: phép tam bộ *thốn – quan – xích*, cửu hậu *phù – trung – trầm* xem lục phủ, ngũ tạng và **vị khí sinh tử** — *hữu vị khí tắc sinh, vô vị khí tắc tử*) giúp học trò nắm chắc **khung chẩn đoán mạch lý** trước khi chọn phương thuốc ở *Q.2–10* (*từ 11.172 chữ ở Quyển 2 đến 20.099 chữ ở Quyển 8, trung bình 14.391 chữ mỗi quyển*).
 - **Chuyển mạch liền lạc sang Chuyên khoa và Ngoại khoa (Q.11–19):** Sau *Đại phương mạch* (*Q.1–10*), sách đặt ngay *Tiểu phương khoa* (*Q.11–12*: 30.642 chữ), *Phong khoa* (*Q.13*: 13.668 chữ), *Sản khoa phụ nhân* (*Q.14–15*: 33.991 chữ), *Nhãn khoa* (*Q.16*: 12.591 chữ), *Khẩu xỉ yết hầu* (*Q.17*: 7.785 chữ), *Chính cốt kim thốc* (*Q.18*: 8.392 chữ), khép lại bằng *Ngoại khoa tinh yếu* (*Q.19*: 16.711 chữ).
-- **Lý do đính kèm Tôn chân nhân dưỡng sinh thư ở Quyển 20 (12.132 chữ / 633 dòng):** Mở đầu ngay bằng mục *Dưỡng tính tự* (*Q.20 d.4*, nhắc *năm điều khó* ở *d.13–15* của *Kê Khang*: **năm điều khó khi dưỡng tính của Kê Khang**: *chưa bỏ danh lợi, chưa trừ hỷ nộ, chưa xa thanh sắc, chưa dứt tham vị, thần lự tinh tán*), phần phụ lục này giúp cả bộ sách **đi trọn vòng tròn từ phòng bệnh thường ngày đến cấp cứu chấn thương**. Nói theo tinh thần cổ điển của *Nội Kinh*, người thầy thuốc giỏi không chỉ nắn lại khớp gãy (*Q.18*) hay trị ngoại cảm (*Q.1–10*), mà còn dạy con người giữ khí huyết quân bình theo bốn mùa trước khi bệnh kịp phát sinh!
+- **Lý do đính kèm Tôn chân nhân dưỡng sinh thư ở Quyển 20 (12.132 chữ / 633 dòng):** Mở đầu ngay bằng mục *Dưỡng tính tự* (*Q.20 d.4*, nhắc **năm điều khó khi dưỡng tính của Kê Khang** (*d.13–15*): *chưa bỏ danh lợi, chưa trừ hỷ nộ, chưa xa thanh sắc, chưa dứt ham mê mùi vị (nguyên bản chép ỷ vị bất tuyệt), thần lự tinh tán*), phần phụ lục này giúp cả bộ sách **đi trọn vòng tròn từ phòng bệnh thường ngày đến cấp cứu chấn thương**. Nói theo tinh thần cổ điển của *Nội Kinh*, người thầy thuốc giỏi không chỉ nắn lại khớp gãy (*Q.18*) hay trị ngoại cảm (*Q.1–10*), mà còn dạy con người giữ khí huyết quân bình theo bốn mùa trước khi bệnh kịp phát sinh!
 
 # Quy ước đếm sạch trên 24 tệp Thế Y Đắc Hiệu Phương
 
-- **Chuẩn thống nhất 291.705 chữ Hán / 18.283 dòng:** Đếm từ toàn bộ 24 tệp sau khi bỏ ký tự khoảng trắng ẩn, dòng tiêu đề đầu có tên sách trong 12 dòng đầu, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa; *Q.18 d.23* có một ô khuyết mặt chữ trên bản số hóa (*nguyên văn tả khoảnh khắc khớp vai trượt về hõm khớp*).
+- **Chuẩn thống nhất 291.705 chữ Hán / 18.283 dòng:** Đếm từ toàn bộ 24 tệp sau khi bỏ ký tự khoảng trắng ẩn, dòng tiêu đề đầu có tên sách trong 12 dòng đầu, mũi tên điều hướng, dòng số trang, thông báo bản quyền cuối trang và ký hiệu chỉnh sửa; *Q.18* có ba dòng chứa ô khuyết mặt chữ trên bản số hóa (*d.23* tả khoảnh khắc khớp vai trượt về hõm khớp, *d.27* ở mục khớp cổ chân, và *d.287* trong bài *Hắc thần tán*).
 
 # Cảnh báo an toàn y khoa bắt buộc
 
