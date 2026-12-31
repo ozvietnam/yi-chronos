@@ -56,7 +56,7 @@ Hai quyển cuối khép lại bộ cẩm nang cấp cứu dù *Đề yếu d.17
 Quét trực tiếp trên **6 quyển chính văn** (*13.910 chữ Hán sạch / 1.050 dòng, gộp liền tối đa 4 ký tự*) vẽ ra **đặc trưng của một cuốn cẩm nang bào chế ngoại khoa**:
 
 - **Dạng bào chế dẫn đầu tuyệt đối (đã tách 6 tiêu đề quyển khỏi thân bài):** **Tán (bột)** **83** lượt (*90 gốc*), **Phương** **76** lượt (*82 nếu cộng 6 tiêu đề quyển*), **Hoàn (viên)** **75** lượt (*82 gốc*), **Thang (sắc)** **70** lượt (*71 gốc*), **Tửu (rượu dẫn)** **61** lượt (*64 gốc*), **Cao** **38** lượt (*39 gốc*).
-- **Thao tác ngoại khoa tại chỗ:** **Đắp / bôi (gộp cả hai chữ phú / phu)** **33** lượt (*34 gốc: gồm 21 chữ phu từ 22 gốc và 12 chữ phó*), **Dán (thiếp)** **22** lượt (*24 gốc*), **Cứu ngải** **15** lượt (*18 gốc, 16 nếu không gộp nối tiếp*).
+- **Thao tác ngoại khoa tại chỗ:** **Đắp / bôi (gộp cả hai chữ phó / phu)** **33** lượt (*34 gốc: gồm 21 chữ phu từ 22 gốc và 12 chữ phó*), **Dán (thiếp)** **22** lượt (*24 gốc*), **Cứu ngải** **15** lượt (*18 gốc, 16 nếu không gộp nối tiếp*).
 - **Bốn yếu tố bệnh sinh nổi trội:** **Độc** **77** lượt, **Phong** **55** lượt (*56 gốc*), **Huyết** **55** lượt (*58 gốc*), **Hỏa** **41** lượt.
 - **Đối chiếu nguồn trích dẫn cổ:** Trong thân bài chỉ nhắc *Tiên phương* đúng **1 lượt** (*ở Quyển 6; 7 nếu tính cả 6 dòng tiêu đề đầu quyển*), **0 lượt** trích sách của *Tôn Tư Mạc* (*1 chữ Thiên kim duy nhất ở Q.1 d.7 nằm trong tên bài Nội thác thiên kim tán!*); hoàn toàn **0 lượt** dẫn *Nội kinh, Trọng Cảnh, Hoa Đà, Tôn Chân Nhân, Đạo tạng* — đúng bản chất một tập **phương nghiệm truyền tay** cô đặc, ít trích dẫn kinh viện!
 
@@ -116,7 +116,7 @@ Trên kệ **Đông y — Vận khí**, việc đặt *Cấp Cứu Tiên Phươn
 <!-- page 10 -->
 # Năm nguyên tắc đọc và khai thác Cấp Cứu Tiên Phương đúng chuẩn
 - **Nguyên tắc 1 — Xem đây là tài liệu sử liệu y học cổ đại:** Tuyệt đối **không tự ý áp dụng** các đơn thuốc ngoại khoa hay giải độc cổ (*nhất là các bài mạnh công độc*) thay cho điều trị cấp cứu và kháng sinh hiện đại!
-- **Nguyên tắc 2 — Chú ý dấu hiệu âm chứng không đau ở Q.1:** Nhìn ra tư duy lâm sàng sắc sảo của y học cổ: *nhọt sẫm đen mà không đau* lại nguy hiểm hơn cả nhọt sưng đỏ nóng đau.
+- **Nguyên tắc 2 — Chú ý dấu hiệu âm chứng không đau ở Q.1:** Nhìn ra tư duy **Thẩm sát bệnh cơ** sắc sảo của y học cổ: *nhọt sẫm đen mà không đau* lại nguy hiểm hơn cả nhọt sưng đỏ nóng đau.
 - **Nguyên tắc 3 — Trân trọng phép hiệu đính một chữ của Tứ Khố (Khảo chứng Q.2):** Thiếu đúng một chữ **mạch** (*thể lãnh nhi mạch bất hiện*) làm mất hẳn tiêu chuẩn chẩn đoán choáng lạnh nguy kịch — bài học lớn về kỷ luật hiệu đính văn bản!
 - **Nguyên tắc 4 — Cảnh giác với sự chắp vá niên đại khi đọc cổ phương:** Chi tiết ghi tên *Dụ Gia Ngôn* trong *Q.1* cho thấy các bản phương nghiệm lưu truyền trong dân gian và *Đạo tạng* thường được hậu nhân bổ sung qua nhiều đời.
 - **Nguyên tắc 5 — Đọc nhanh trọn bộ trong 20 phút đối chiếu Đợt 114:** Đặt **Cấp Cứu Tiên Phương (14.259 chữ, 0 dẫn Nội kinh)** cạnh **Tiết Thị Y Án (817.558 chữ, Bổ trung 1.317)** và **Chu Dịch Thiển Thuật (177.795 chữ)** để cảm nhận biên độ phong phú của kho cổ tịch *Tứ Khố*!
