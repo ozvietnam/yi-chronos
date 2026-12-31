@@ -20,7 +20,7 @@
 
 ### 1.2. Độ lệch hiệu chuẩn giữa mẫu cũ (`N = 3.000`) và mẫu toàn lịch (`N = 10.000`)
 
-- Có **`13/249`** luật lệch `|Δ| >= 1,5` điểm `%`, **`5/249`** luật lệch `|Δ| >= 2,0` điểm `%`, **`18/249`** luật đạt `|z| >= 2,0` và **`2/249`** luật vượt **`|z| >= 3,0`** (sai khác lớn nhất **`−2,47` điểm `%`**, **`|z|` cực đại `3,694`**).
+- Có **`13/249`** luật lệch `∣Δ∣ >= 1,5` điểm `%`, **`5/249`** luật lệch `∣Δ∣ >= 2,0` điểm `%`, **`18/249`** luật đạt `∣z∣ >= 2,0` và **`2/249`** luật vượt **`∣z∣ >= 3,0`** (sai khác lớn nhất **`−2,47` điểm `%`**, **`∣z∣` cực đại `3,694`**).
 - **`0`** luật dùng chung bị lệch tỷ lệ giữa hai giới *nam / nữ*.
 
 | Mã luật (top lệch tuyệt đối & `z`) | Cũ (`3.000`) | Toàn lịch (`10.000`) | `Δ` (điểm `%`) | `z` |
@@ -33,7 +33,7 @@
 
 ### 1.3. Bất định lớn ở `15` luật hiếm (`< 1%` trên mẫu cũ `N = 3.000`)
 
-Ở `N = 3.000`, tỷ lệ **`0,1%`** chỉ ứng với khoảng **`3` lá** — khoảng tin cậy `Wilson 95%` kéo dài từ **`0,03%` đến `0,29%`** (biên độ tương đối **`9,67×`**!). Khi đo lại trên `N = 10.000`:
+Ở `N = 3.000`, tỷ lệ **`0,1%`** chỉ ứng với khoảng **`3` lá** — khoảng tin cậy `Wilson 95%` kéo dài từ **`0,03%` đến `0,29%`** (biên độ tương đối **`9,67×`** từ đầu mút làm tròn, tức **`8,63×`** trên số chưa làm tròn!). Khi đo lại trên `N = 10.000`:
 
 - *Cách Viêm Thượng:* cũ **`0,10%`** (`3` lá, CI `[0,03%–0,29%]`) → mới **`0,31%`** (`31` lá, CI `[0,22%–0,44%]`) — **vọt ra ngoài cận trên `95%` của mẫu cũ**!
 - *Thương Quan không Tài Quan:* cũ `0,10%` → mới **`0,07%`** (`7` lá).
@@ -67,6 +67,6 @@ Quét chữ ký nhị phân trên cả `10.000` lá phát hiện **`29` nhóm lu
 
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
-| Bộ sinh tỷ lệ *Sổ Đời Sống* cũ **bỏ sót `8,01%` số ngày sinh (`29–31`)**; trên `10.000` ngày toàn lịch có **`13`** luật lệch `>= 1,5` điểm `%`, **`2`** luật vượt `|z| >= 3,0` (cực đại `−2,47` điểm `%`, `|z| = 3,694`) | Nâng cấp bộ sinh tỷ lệ lên mẫu toàn lịch **`N >= 20.000` lá/giới** (gồm đủ ngày `29–31`) ở bản cập nhật kỹ thuật riêng | Xem con số `0,1%` sinh từ `3.000` lá là tỷ lệ chính xác (thực chất biên `95%` rộng **`9,67×`**, ví dụ *Viêm Thượng* nhảy từ `0,10% → 0,31%`) |
+| Bộ sinh tỷ lệ *Sổ Đời Sống* cũ **bỏ sót `8,01%` số ngày sinh (`29–31`)**; trên `10.000` ngày toàn lịch có **`13`** luật lệch `>= 1,5` điểm `%`, **`2`** luật vượt `∣z∣ >= 3,0` (cực đại `−2,47` điểm `%`, `∣z∣ = 3,694`) | Nâng cấp bộ sinh tỷ lệ lên mẫu toàn lịch **`N >= 20.000` lá/giới** (gồm đủ ngày `29–31`) ở bản cập nhật kỹ thuật riêng | Xem con số `0,1%` sinh từ `3.000` lá là tỷ lệ chính xác (thực chất biên `95%` rộng **`8,63×`–`9,67×`**, ví dụ *Viêm Thượng* nhảy từ `0,10% → 0,31%`) |
 | Có **`29` nhóm điều kiện trùng khớp `100%`** (`36` lượt lặp trong `244` luật đơn, lớn nhất **`6` câu** cùng `1` điều kiện *Tài nhiều thân nhược*) và **`19` luật đơn** xuất hiện trên **`>= 30%`** lá số | Cân nhắc hiển thị nhãn gom nhóm *"cùng gốc cấu trúc"* trên giao diện *Sổ Đời Sống* để chống hiệu ứng khuếch đại *Barnum* | Đếm `6` dòng bình luận lặp lại của cùng `1` điều kiện như `6` bằng chứng độc lập trên một lá số |
 | Chênh lệch giữa ngày `29–31` và ngày `1–28` cho **`0/249`** luật đạt `Bonferroni` (`α = 0,000201`); **`0`** luật dùng chung bị lệch nam / nữ | — | Cho rằng bộ đo cũ bỏ ngày `29–31` đã làm hỏng hoàn toàn thứ hạng hiếm / đại trà của `249` câu |
