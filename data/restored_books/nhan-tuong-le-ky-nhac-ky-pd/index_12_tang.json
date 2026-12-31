@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-nhac-ky-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi của thiên Nhạc Ký (Lễ Ký) về mối liên hệ giữa thanh âm, cảm xúc tạm thời, tính phi cố định của khí huyết và sự tự dưỡng tâm bằng hơi thở – tác phong.",
+  "monographs": [
+    {
+      "slug": "nhac-ky-01-tam-sinh-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thanh âm khởi sinh từ nội tâm",
+      "title_zh": "樂本篇 · 凡音之起",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡音之起，由人心生也。人心之動，物使之然也。感於物而動，故形於聲。聲相應，故生變。變成方，謂之音。",
+      "summary_vi": "Ngay mở đầu thiên Nhạc Ký, cổ nhân phân biệt ba tầng rõ rệt: Thanh (聲 — tiếng phát ra khi nội tâm rung động), Âm (音 — nhiều tiếng đáp ứng và biến chuyển thành nhịp điệu) và Nhạc (樂 — hòa hợp cùng hơi thở, cử chỉ và không gian). Đặt sang quan sát giọng nói đời thường, cao độ hay độ ngân chỉ là lớp ngoài; gốc rễ luôn nằm ở trạng thái tinh thần lúc ấy.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Vì tiếng nói phản ánh rung động tức thời trước hoàn cảnh, không lấy một cuộc gọi lúc mệt hay căng thẳng để gắn nhãn cả con người.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    },
+    {
+      "slug": "nhac-ky-02-luc-thanh-cam-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sáu sắc thái giọng & tính phi cố định",
+      "title_zh": "樂本篇 · 六聲感心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故其哀心感者，其聲噍以殺；其樂心感者，其聲嘽以緩；其喜心感者，其聲發以散；其怒心感者，其聲粗以厲；其敬心感者，其聲直以廉；其愛心感者，其聲和以柔。六者非性也，感於物而後動。",
+      "summary_vi": "Nhạc Ký liệt kê sáu âm sắc thường gặp: buồn nghe khô và thu hẹp; an vui nghe rộng rãi khoan thai; mừng đột ngột nghe bùng nở phân tán; giận nghe thô và sắc; kính trọng nghe ngay ngắn rõ ràng; yêu thương nghe êm và mềm. Điểm đắt giá nhất là câu kết: “Lục giả phi tính dã” — cả sáu sắc giọng đều KHÔNG phải bản tính bẩm sinh, mà chỉ là phản ứng nhất thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Đối chiếu thực nghiệm hiện đại: âm sắc thay đổi rõ theo giấc ngủ, hơi thở, độ ẩm thanh quản và cảm xúc tạm thời — trùng khớp với khẳng định *không phải bản tính*.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    },
+    {
+      "slug": "nhac-ky-03-thanh-am-ngu-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cân bằng âm vực và trật tự giao tiếp",
+      "title_zh": "樂本篇 · 五音不亂",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "凡音者，生人心者也。情動於中，故形於聲。聲成文，謂之音。是故治世之音安以樂，其政和；亂世之音怨以怒，其政乖；亡國之音哀以思，其民困。",
+      "summary_vi": "Khi nghe cả một tập thể hay gia đình trò chuyện, Nhạc Ký khuyên lắng nghe nhịp chung chứ không soi từng chữ lẻ: môi trường an hòa tạo giọng đối đáp thong thả, nhẹ nhõm; nơi bất ổn thường vang lên âm điệu gấp gáp, trách móc hoặc nặng trĩu. Trong đối chiếu Băng Giám, đây chính là nghệ thuật phân biệt lực phát giọng (Thanh) với độ êm gọn khi dứt câu (Âm).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Hãy coi đây là thước đo bầu không khí giao tiếp hiện tại của cả nhóm hoặc gia đình, không dùng để gán định kiến vùng miền hay âm vực bẩm sinh.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    },
+    {
+      "slug": "nhac-ky-04-huyet-khi-vo-thuong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Khí huyết biến chuyển, không có cảm xúc đóng cứng",
+      "title_zh": "樂言篇 · 血氣無常",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫民有血氣心知之性，而無哀樂喜怒之常，應感起物而動，然後心術形焉。",
+      "summary_vi": "Một trong những câu khẳng định mạnh mẽ nhất chống lại định mệnh trong cổ tịch Đông Á: con người có khí huyết và tri giác, nhưng không có ai mang mãi một trạng thái buồn, vui, giận hay sợ cố định. Tâm thế đổi theo trải nghiệm, môi trường và ý thức tự điều tiết; nghe giọng nói chính là cơ hội để quay vào hỏi xem mình đang căng ở đâu mà nghỉ ngơi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Nếu một ngày giọng nói mệt hoặc căng, đó là lời nhắc giảm nhịp, uống nước ấm và ngủ đủ — không phải dấu hiệu vận xấu.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    },
+    {
+      "slug": "nhac-ky-05-hoa-thuan-tich-trung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dưỡng nội tâm thì thần thái tự sáng",
+      "title_zh": "樂象篇 · 和順積中",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故情深而文明，氣盛而化神，和順積中，而英華發外，唯樂不可以爲僞。",
+      "summary_vi": "Chân lý cốt lõi của Hình < Khí < Thần < Tâm: sự hòa nhã và điềm đạm tích lũy bên trong mới là thứ tỏa ra ánh mắt và âm sắc bên ngoài. Giọng nói có thể gắng gượng trong vài giây để tỏ ra tự tin, nhưng độ thư thái của hơi thở và nhịp câu dài rất khó giả tạo lâu dài — vì vậy rèn hơi thở và sự chân thành luôn quý hơn kỹ xảo diễn đạt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Áp dụng thực tế: trước khi bước vào cuộc họp quan trọng, thở chậm đều bốn nhịp và thả lỏng vai giúp âm sắc tròn rõ hơn hẳn việc ép cổ họng nói to.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    },
+    {
+      "slug": "nhac-ky-06-tri-tam-tri-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Dưỡng tâm bằng âm điệu, dưỡng thân bằng tác phong",
+      "title_zh": "樂化篇 · 致樂治心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117417",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "致樂以治心者也。致禮以治躬，則莊敬，莊敬則嚴威。心中斯須不和不樂，而鄙詐之心入之矣。外貌斯須不莊不敬，而易慢之心入之矣。",
+      "summary_vi": "Khép lại cuốn sách là cặp đôi thực hành Nội – Ngoại song tu: nhịp điều hòa thanh âm (Nhạc) để lắng dịu bên trong; tác phong ngay ngắn (Lễ) để nâng đỡ bên ngoài. Hai mặt tác động ngược lại lẫn nhau: chỉ cần ngồi thẳng lưng, hạ giọng chậm lại và giữ thái độ tôn trọng, lòng nóng nảy lập tức lắng xuống — đúng tinh thần Mệnh là động từ và Tâm chuyển Tướng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học thanh âm – giáo hóa cổ điển phạm vi công cộng (Lễ Ký · Nhạc Ký, zh.wikisource.org). Chỉ dùng để lắng nghe hơi thở, độ hòa thanh của giọng nói và rèn sự tĩnh tại — không đoán mệnh giàu nghèo hay chẩn đoán bệnh lý. Thử nghiệm 7 ngày: mỗi tối dành 3 phút đọc chậm một đoạn văn ngắn, giữ hơi bụng đều và thả lỏng hàm để cảm nhận giọng ấm hơn mà không tốn sức.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (~thế kỷ I TCN, kế thừa tư liệu Tiền Tần · zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Nhạc Ký (禮記·樂記) — tổng tập kinh điển Nho gia về âm thanh, cảm xúc và điều hòa tâm tính",
+        "foundational_axioms_vi": "Thanh âm khởi sinh từ chuyển động nội tâm trước ngoại cảnh; cảm xúc không bất biến mà biến đổi theo môi trường sống và công phu tu dưỡng.",
+        "polemical_target_vi": "Lối phán đoán cố định một giọng nói khàn hay gấp là xấu trọn đời, tách rời âm thanh khỏi bối cảnh cảm xúc, giấc ngủ và sự rèn luyện."
+      }
+    }
+  ]
+}
