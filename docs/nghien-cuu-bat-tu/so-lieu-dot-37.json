@@ -1,0 +1,317 @@
+{
+  "dot": 37,
+  "scope": "Kiểm toán định lượng 2 mô-đun còn lại (phu_uc_route, nguyen_luu_trace) trên toàn bộ 518.400 bộ hợp lệ, 386/219 dòng Trích Thiên Tủy và 61 lá Thiệu Vĩ Hoa",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn81_exact_518400": {
+    "total_charts": 518400,
+    "phu_uc_route": {
+      "strength": {
+        "nhược": {
+          "count": 171697,
+          "pct": 33.12
+        },
+        "vượng": {
+          "count": 107129,
+          "pct": 20.67
+        },
+        "trung_hòa": {
+          "count": 239574,
+          "pct": 46.21
+        }
+      },
+      "by_path": {
+        "NHƯỢC_QUAN_SÁT_VƯỢNG": {
+          "count": 39216,
+          "pct": 7.56
+        },
+        "NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC": {
+          "count": 61649,
+          "pct": 11.89
+        },
+        "NHƯỢC_TÀI_NHIỀU_NHƯNG_ẤN_CÒN_GỐC": {
+          "count": 13993,
+          "pct": 2.7
+        },
+        "NHƯỢC_THỰC_THƯƠNG_TIẾT_NHIỀU": {
+          "count": 56839,
+          "pct": 10.96
+        },
+        "VƯỢNG_ẤN_QUÁ_NHIỀU": {
+          "count": 20480,
+          "pct": 3.95
+        },
+        "VƯỢNG_TỶ_KIẾP_TRÙNG_ĐIỆP": {
+          "count": 17465,
+          "pct": 3.37
+        },
+        "VƯỢNG_GẶP_TÀI_QUAN_LỘ": {
+          "count": 69184,
+          "pct": 13.35
+        },
+        "TRUNG_HÒA_LƯU_THÔNG": {
+          "count": 239574,
+          "pct": 46.21
+        }
+      },
+      "fallback_nhuoc_tai_khac_an_when_tai_le_2": {
+        "count": 34662,
+        "pct_of_all": 6.69,
+        "tai_exactly_zero_count": 3211,
+        "tai_exactly_zero_pct_of_all": 0.62
+      },
+      "duplicate_elements_bug": {
+        "dung_than_has_dup": {
+          "count": 114858,
+          "pct": 22.16
+        },
+        "ky_than_has_dup": {
+          "count": 0,
+          "pct": 0.0
+        }
+      },
+      "n_paths_defined": 8
+    },
+    "nguyen_luu_trace": {
+      "score_distribution": {
+        "8.5": {
+          "count": 49264,
+          "pct": 9.5
+        },
+        "7.0": {
+          "count": 111636,
+          "pct": 21.53
+        },
+        "5.0": {
+          "count": 127980,
+          "pct": 24.69
+        },
+        "4.0": {
+          "count": 229520,
+          "pct": 44.27
+        }
+      },
+      "chain_length": {
+        "1": {
+          "count": 106900,
+          "pct": 20.62
+        },
+        "2": {
+          "count": 92068,
+          "pct": 17.76
+        },
+        "3": {
+          "count": 88578,
+          "pct": 17.09
+        },
+        "4": {
+          "count": 72386,
+          "pct": 13.96
+        },
+        "5": {
+          "count": 158468,
+          "pct": 30.57
+        }
+      },
+      "blocked_count": 359932,
+      "blocked_pct": 69.43,
+      "diem_dich_la_hi_than_count": 49264,
+      "diem_dich_la_hi_than_pct": 9.5,
+      "diem_dich_la_dm_count": 129541,
+      "diem_dich_la_dm_pct": 24.99,
+      "top_patterns": [
+        {
+          "pattern": "khởi_tỷ_kiếp_kết_khác",
+          "count": 139893,
+          "pct": 26.99
+        },
+        {
+          "pattern": "khởi_tỷ_kiếp_kết_tài",
+          "count": 35209,
+          "pct": 6.79
+        },
+        {
+          "pattern": "khởi_mộc_kết_thủy",
+          "count": 33871,
+          "pct": 6.53
+        },
+        {
+          "pattern": "khởi_thổ_kết_hỏa",
+          "count": 29183,
+          "pct": 5.63
+        },
+        {
+          "pattern": "khởi_tỷ_kiếp_kết_quan_sát",
+          "count": 28743,
+          "pct": 5.54
+        },
+        {
+          "pattern": "khởi_hỏa_kết_mộc",
+          "count": 22839,
+          "pct": 4.41
+        }
+      ],
+      "docstring_hygiene_note": "Chú thích đầu nguyen_luu_trace.py còn ghi 4 trụ ví dụ cá nhân (nên thay bằng ví dụ cổ thư công cộng ở PR dọn vệ sinh riêng)."
+    },
+    "parity_checked_charts": 200
+  },
+  "tn82_external_ttt_and_svh": {
+    "ttt_all_386": {
+      "label": "all_386",
+      "n_rows": 386,
+      "phu_uc_dung_hit": {
+        "fav_1": 49,
+        "n_1": 88,
+        "pct_1": 55.68,
+        "fav_0": 151,
+        "n_0": 298,
+        "pct_0": 50.67,
+        "diff_pp": 5.01,
+        "fisher_p": 0.466626
+      },
+      "phu_uc_ky_hit": {
+        "fav_1": 28,
+        "n_1": 54,
+        "pct_1": 51.85,
+        "fav_0": 172,
+        "n_0": 332,
+        "pct_0": 51.81,
+        "diff_pp": 0.04,
+        "fisher_p": 1.0
+      },
+      "nguyen_luu_85_vs_rest": {
+        "fav_1": 41,
+        "n_1": 79,
+        "pct_1": 51.9,
+        "fav_0": 159,
+        "n_0": 307,
+        "pct_0": 51.79,
+        "diff_pp": 0.11,
+        "fisher_p": 1.0
+      },
+      "nguyen_luu_blocked": {
+        "fav_1": 161,
+        "n_1": 313,
+        "pct_1": 51.44,
+        "fav_0": 39,
+        "n_0": 73,
+        "pct_0": 53.42,
+        "diff_pp": -1.99,
+        "fisher_p": 0.795671
+      },
+      "nguyen_luu_spearman": {
+        "r": -0.017,
+        "p": 0.738539
+      },
+      "nguyen_luu_by_score": {
+        "8.5": {
+          "fav": 41,
+          "n": 79,
+          "pct": 51.9
+        },
+        "7.0": {
+          "fav": 32,
+          "n": 65,
+          "pct": 49.23
+        },
+        "5.0": {
+          "fav": 27,
+          "n": 53,
+          "pct": 50.94
+        },
+        "4.0": {
+          "fav": 100,
+          "n": 189,
+          "pct": 52.91
+        }
+      }
+    },
+    "ttt_first_219": {
+      "label": "first_219",
+      "n_rows": 219,
+      "phu_uc_dung_hit": {
+        "fav_1": 33,
+        "n_1": 49,
+        "pct_1": 67.35,
+        "fav_0": 98,
+        "n_0": 170,
+        "pct_0": 57.65,
+        "diff_pp": 9.7,
+        "fisher_p": 0.249837
+      },
+      "phu_uc_ky_hit": {
+        "fav_1": 16,
+        "n_1": 26,
+        "pct_1": 61.54,
+        "fav_0": 115,
+        "n_0": 193,
+        "pct_0": 59.59,
+        "diff_pp": 1.95,
+        "fisher_p": 1.0
+      },
+      "nguyen_luu_85_vs_rest": {
+        "fav_1": 27,
+        "n_1": 43,
+        "pct_1": 62.79,
+        "fav_0": 104,
+        "n_0": 176,
+        "pct_0": 59.09,
+        "diff_pp": 3.7,
+        "fisher_p": 0.730102
+      },
+      "nguyen_luu_blocked": {
+        "fav_1": 104,
+        "n_1": 176,
+        "pct_1": 59.09,
+        "fav_0": 27,
+        "n_0": 43,
+        "pct_0": 62.79,
+        "diff_pp": -3.7,
+        "fisher_p": 0.730102
+      },
+      "nguyen_luu_spearman": {
+        "r": -0.0009,
+        "p": 0.989771
+      },
+      "nguyen_luu_by_score": {
+        "8.5": {
+          "fav": 27,
+          "n": 43,
+          "pct": 62.79
+        },
+        "7.0": {
+          "fav": 20,
+          "n": 37,
+          "pct": 54.05
+        },
+        "5.0": {
+          "fav": 19,
+          "n": 31,
+          "pct": 61.29
+        },
+        "4.0": {
+          "fav": 65,
+          "n": 108,
+          "pct": 60.19
+        }
+      }
+    },
+    "svh_61": {
+      "n": 61,
+      "n_vn": 50,
+      "pu_strength_exact": "26/50",
+      "pu_strength_exact_pct": 52.0,
+      "pu_strength_trung_hoa_count": 23,
+      "pu_dung_any_hit": 24,
+      "pu_dung_any_hit_pct": 39.34,
+      "pu_dung_hits_sach_ky": 1,
+      "pu_dung_hits_sach_ky_pct": 1.64,
+      "pu_ky_hits_sach_dung": 3,
+      "pu_ky_hits_sach_dung_pct": 4.92,
+      "nl_score_85_count": 6,
+      "nl_score_85_pct": 9.84,
+      "nl_blocked_count": 43,
+      "nl_blocked_pct": 70.49
+    }
+  }
+}
