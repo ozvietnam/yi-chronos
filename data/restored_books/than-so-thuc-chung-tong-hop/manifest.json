@@ -1,0 +1,15 @@
+{
+  "book_id": "than-so-thuc-chung-tong-hop",
+  "title_vi": "Thần Số Học Thực Chứng — Tổng Tập Nghiên Cứu (v1.0)",
+  "author": "Viện Nghiên Cứu Thực Chứng · YI-CHRONOS",
+  "year": 2026,
+  "school": "than_so",
+  "language_orig": "vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+  "paradigm": "Kiểm toán 73.049 ngày lịch (1900–2099), số chủ 11/22/33, ma trận tương hợp 81⁴, Bốn Đỉnh Vận & định lý P3 ≠ 33 trên nền Balliett ~1908 và Cheiro 1926 (phạm vi công cộng).",
+  "bytes_utf8": 20632,
+  "published_pdf": "data/published/than-so-thuc-chung-tong-hop-v1.0.pdf"
+}

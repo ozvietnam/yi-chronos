@@ -1,0 +1,63 @@
+"""Kiểm thử khóa hồi quy Đợt 175: ấn bản PDF `than-so-thuc-chung-tong-hop-v1.0.pdf`."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import fitz
+
+ROOT = Path(__file__).resolve().parents[1]
+PDF = ROOT / "data/published/than-so-thuc-chung-tong-hop-v1.0.pdf"
+BOOK_DIR = ROOT / "data/restored_books/than-so-thuc-chung-tong-hop"
+
+
+def test_than_so_pdf_and_manifest_clean():
+    assert PDF.is_file()
+    raw = PDF.read_bytes()
+    assert raw[:5] == b"%PDF-"
+    assert len(raw) > 250_000
+
+    doc = fitz.open(str(PDF))
+    assert 6 <= len(doc) <= 9
+    toc = doc.get_toc()
+    assert len(toc) >= 18
+
+    full = "\n".join(p.get_text() for p in doc)
+    assert len(re.findall(r"\*[^*\s]", full)) == 0
+    leaks = re.findall(
+        r"\.py\b|\.json\b|ADR-\d+|Iron Rule|sqlite3|Anh Thắng|LỖI P0|pytest|EXIT=|engine/|data/|core/|api/|client/|scripts/|tests/|agy/|dân số",
+        full,
+        re.I,
+    )
+    assert leaks == [], leaks
+    bad_chars = [
+        ch for ch in full if ord(ch) in (0xFFFD, 0x25CC) or 0x0B00 <= ord(ch) <= 0x0B7F
+    ]
+    assert bad_chars == []
+
+    for marker in (
+        "Chương 1 — Đối Chiếu Pytago / Chaldean & Kiểm Chứng Chống Barnum",
+        "Chương 2 — Giải Phẫu 200 Năm Ngày Sinh, Số Chủ 33 & Ma Trận Tương Hợp 81⁴",
+        "Chương 3 — Bốn Đỉnh Vận, Bốn Thử Thách & Định Lý Bất Khả Thi P3 ≠ 33",
+        "73.049",
+        "10,02%",
+        "11,30%",
+        "71,20",
+        "62,96%",
+        "40,37",
+        "1.320",
+    ):
+        assert marker in full, marker
+
+    manifest = json.loads((BOOK_DIR / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["public_domain"] is True
+    assert manifest["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert manifest["published_pdf"] == "data/published/than-so-thuc-chung-tong-hop-v1.0.pdf"
+    content_bytes = (BOOK_DIR / "content.md").read_bytes()
+    assert manifest["bytes_utf8"] == len(content_bytes)
+    content_txt = content_bytes.decode("utf-8")
+    assert "$" not in content_txt
+    assert "***" not in content_txt
+    assert "dân số" not in content_txt.lower()
+    assert content_txt.endswith("\n") and not content_txt.endswith("\n\n")
