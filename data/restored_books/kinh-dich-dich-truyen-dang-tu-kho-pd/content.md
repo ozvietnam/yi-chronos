@@ -19,7 +19,7 @@ Trong thiên *Dịch vi thánh nhân minh thiên mệnh chi thư*, tác giả ch
 
 - **Quẻ Tỷ hào Cửu Ngũ** chép *vương dụng tam khu* phản ánh lễ đi săn của thiên tử cổ: **không vây kín bốn mặt** mà chỉ vây ba mặt để chừa đường sống cho muông thú.
 - **Quẻ Đồng Nhân hào Cửu Tam** chép *phục nhung vu mãng* ghi lại chế độ phục binh cổ.
-- **Quẻ Cấu hào Cửu Tam** (hay liên hệ tục bao cá *bao hữu ngư*) gợi lễ *bao thư* (gói cá kính biếu).
+- **Quẻ Cấu hào Cửu Tam** (nguyên văn sách chép *Cấu Cửu Tam ngôn bao hữu ngư*, lưu ý bản Kinh Dịch thông hành câu *bao hữu ngư* nằm ở hào Cửu Nhị) gợi lễ *bao thư* (gói cá kính biếu).
 - **Quẻ Tốn hào Cửu Nhị** chép *dụng sử vu phân nhược cát* chứng minh thời cổ có đủ chế độ **thái sử, nam vu và nữ vu**.
 - **Quẻ Tốn hào Lục Tứ** chép *điền hoạch tam phẩm* gắn với ba bậc lễ: tế tự, tân khách và bếp vua (*quân bào*).
 - **Quẻ Ký Tế** có *phụ tang kỳ phất* (lễ xe của phụ nữ ra ngoài), *sát ngưu dược tế* (phân biệt đại lễ và tiểu lễ tế tự) và tích lịch sử *Cao Tông phạt Quỷ Phương*.
@@ -39,10 +39,10 @@ Cuối phần tổng luận quyển 1, tác giả trình bày **Tiên Thiên Bá
 - **Càn thượng bát quái:** *Càn, Cấu, Tụng, Độn, Bĩ, Vô Vọng, Đồng Nhân, Lý*.
 - **Càn hạ bát quái:** *Đại Tráng, Đại Hữu, Quải, Càn, Tiểu Súc, Nhu, Đại Súc, Thái*.
 - **Khôn thượng bát quái:** *Khôn, Phục, Minh Di, Lâm, Thái, Thăng, Sư, Khiêm*.
-- **Khôn hạ bát quái:** *Bĩ, Tụy, Tấn, Dự, Quan, Tỷ, Bác, Khôn*.
+- **Khôn hạ bát quái:** *Bĩ, Tụy, Tấn, Dự, Quán, Tỷ, Bác, Khôn*.
 - **Chấn thượng bát quái:** *Đại Tráng, Hằng, Giải, Tiểu Quá, Dự, Chấn, Phong, Quy Muội*.
 - **Chấn hạ bát quái:** *Vô Vọng, Tùy, Phệ Hạp, Chấn, Ích, Truân, Di, Phục*.
-- **Tốn thượng bát quái:** *Quan, Ích, Gia Nhân, Trung Phu, Tiểu Súc, Tốn, Hoán, Tiệm*.
+- **Tốn thượng bát quái:** *Quán, Ích, Gia Nhân, Trung Phu, Tiểu Súc, Tốn, Hoán, Tiệm*.
 - **Tốn hạ bát quái:** *Cấu, Đại Quá, Đỉnh, Hằng, Tốn, Tỉnh, Cổ, Thăng*.
 
 Thí dụ tiêu biểu nhất được *Tứ Khố Đề Yếu* trích dẫn trực tiếp làm mẫu mực nằm ở thiên **Càn hạ bát quái** (*hào Cửu Tam*). Từ Tổng Cán chia 8 quẻ có nội quái Càn thành đúng **2 nhóm 4 quẻ** cực kỳ mạch lạc:
@@ -71,7 +71,7 @@ Ngay đầu thiên **Khảm thượng bát quái**, Từ Tổng Cán giải thí
 
 Phần thứ hai của quyển 2 là một **từ điển quy lệ từ ngữ Kinh Dịch** vô cùng thiết thực cho người tự học tra cứu ý nghĩa thống nhất của những cụm chữ lặp đi lặp lại trong quái hào từ:
 
-- **Thượng hạ nhị thể** (vai trò đối lập giữa nội quái và ngoại quái, phê bình thói nói bừa âm trạch của Vương Bật).
+- **Thượng hạ nhị thể** (vai trò đối lập giữa nội quái và ngoại quái, phê bình thói nói bừa âm trích — sự quở phạt ngầm — của Vương Bật).
 - **Nguyên Hanh Lợi Trinh** và **Trinh giả sự chi cán** (tách rõ nghĩa gốc đạo đức và nghĩa chiêm đoán việc làm).
 - **Kỳ huyết huyền hoàng** (màu máu giao tranh của âm dương cực độ).
 - **Thập niên, tam niên, tam tuế, thất nhật** (quy ước thời gian chu kỳ chứ không phải đếm lịch máy móc — chống suy diễn tư ý).
@@ -148,12 +148,12 @@ Vì *Dịch Truyền Đăng* là một tác phẩm *thuần bác tham bán* (tro
 **Ba đóng góp học thuật sáng giá nhất:**
 
 - **Phương pháp 16 thiên Bát quái tổng luận:** Đây là bài học mẫu mực về *đọc quẻ theo cấu trúc ma trận* (8 × 8 thượng/hạ thể). Thay vì bình giải từng quẻ rời rạc, Từ Tổng Cán chứng minh bằng bằng chứng chữ nghĩa thật rằng mọi hào cùng vị trí trong một nhóm hạ thể (như 4 hào Cửu Tam của nhóm *Càn dưới Càn–Đoài–Ly–Chấn* so với 4 hào Cửu Tam của nhóm *Càn dưới Tốn–Khảm–Cấn–Khôn*) đều chia sẻ chung một cấu trúc răn bảo đạo đức rõ rệt.
-- **Khảo chứng chế độ tam đại gắn với tượng quẻ:** Các ví dụ đi săn ba mặt (*tam khu*), *tử tế* – *sử vu* (*sử, nam vu, nữ vu*), lễ *tam phẩm*, phép *tỉnh điền* nối Kinh Dịch trực tiếp với *Lễ Ký*, *Chu Lễ*, *Xuân Thu*, ngăn ngừa xu hướng biến quái tượng thành mật mã bí hiểm tách rời lịch sử.
+- **Khảo chứng chế độ tam đại gắn với tượng quẻ:** Các ví dụ đi săn ba mặt (*tam khu*), *tế tự* – *sử vu* (*sử, nam vu, nữ vu*), lễ *tam phẩm*, phép *tỉnh điền* nối Kinh Dịch trực tiếp với *Lễ Ký*, *Chu Lễ*, *Xuân Thu*, ngăn ngừa xu hướng biến quái tượng thành mật mã bí hiểm tách rời lịch sử.
 - **Đọc Cửu quái chi đức và Tự quái phản đối cho người thực hành:** Tách rõ *6 quẻ thời khả vi* với *3 quẻ thời nan xử* biến triết lý Dịch thành cẩm nang rèn nhân cách và ứng phó biến động quốc gia – tổ chức.
 
 **Ba điểm sai lệch cần lọc bỏ khi sử dụng:**
 
-- **Lẫn khái niệm tôn giáo vào kinh giải:** Việc mượn cụm từ *Truyền Đăng* (vốn là tên sách truyền pháp Thiền tông *Cảnh Đức Truyền Đăng Lục*) đặt tiêu đề giải Kinh Dịch bị vua Càn Long và các quan Tứ Khố nhắc nhở thẳng là *quái thích* (lệch chuẩn đặt tên).
+- **Lẫn khái niệm tôn giáo vào kinh giải:** Việc mượn cụm từ *Truyền Đăng* (vốn là tên sách truyền pháp Thiền tông *Cảnh Đức Truyền Đăng Lục*) đặt tiêu đề giải Kinh Dịch bị vua Càn Long và các quan Tứ Khố nhắc nhở thẳng là *quai lạt* (trái ngược, chỏi lệch với chuẩn đặt tên).
 - **Gán Cửu Cung sắc màu Ngũ hành vào Hà Đồ:** Lấy sắc **trắng–tía là cát, vàng–đen là hung** và nối tên sao *Tham–Cự–Văn–Vũ* vào Kinh Dịch thực chất là chen lẫn ngôn ngữ phương thuật chiêm bốc vào lời kinh, không có cơ sở trong nguyên văn Thập Dực.
 - **Nghi cổ quá mức với Ba chương Hệ Từ Hạ:** Theo dấu Âu Dương Tu coi chương *Dịch chi vi thư* và *kiêm tam vi lưỡng* là văn giả của Hán Nho Dịch Vĩ đi quá xa chứng cứ văn bản học; tuy vậy, câu phản vấn của tác giả về Càn Cửu Nhị và Khôn Lục Ngũ vẫn có ích để nhắc người học không máy móc trói buộc hào vị âm dương.
 
