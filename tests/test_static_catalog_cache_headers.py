@@ -29,6 +29,36 @@ def test_wiki_overview_supports_cache_control_and_etag_304() -> None:
     )
     assert r3.status_code == 304
 
+    r4 = client.get(
+        "/api/wiki-12-tang/overview",
+        headers={"If-None-Match": f'W/"a,b", {etag.removeprefix("W/")}'},
+    )
+    assert r4.status_code == 304
+
+    r5 = client.get(
+        "/api/wiki-12-tang/overview",
+        headers={"If-None-Match": "*"},
+    )
+    assert r5.status_code == 304
+
+
+def test_etag_matches_linear_no_redos() -> None:
+    import time
+
+    from api.wiki_strata12 import _etag_matches
+
+    etag = 'W/"0123456789abcdef"'
+    assert _etag_matches(f'W/"a, {etag}", "other"', etag) is False
+    assert _etag_matches(f'khong-ngoac, {etag}', etag) is True
+    assert _etag_matches(f'W/"a\\"b", {etag}', etag) is True
+    assert _etag_matches('w/"0123456789abcdef"', etag) is False
+
+    # Dưới trần 8192 ký tự vẫn quét tuyến tính O(n), không quay lui ReDoS.
+    for payload in ('W/"' + '\\"' * 4000, 'W/"' + '\\"' * 20000):
+        t0 = time.perf_counter()
+        assert _etag_matches(payload, etag) is False
+        assert (time.perf_counter() - t0) < 0.05
+
 
 def test_wiki_monograph_cache_header_only_on_200() -> None:
     client = TestClient(app)
