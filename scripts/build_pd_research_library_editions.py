@@ -296,11 +296,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 24 Chuyên Khảo (v9.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 21 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ và Vòng Trường Sinh 12 cung.",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf",
+            description="Tổng hợp 24 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong và Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v9.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -324,6 +324,9 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/19-LA-BAN-24-SON-360-DO-VA-XAC-SUAT-NHAY-SON-DO-TU-THIEN.md", "Chuyên khảo 19 — La Bàn 24 Sơn 360° & Xác Suất Nhảy Sơn Do Từ Thiên"),
                 ("docs/nghien-cuu-bat-tu/20-VAT-LY-KIEN-TRUC-360-DO-VA-CHENH-LECH-DONG-TU-TAY-TU.md", "Chuyên khảo 20 — Vật Lý Kiến Trúc 360° & Chênh Lệch Đông Tứ vs Tây Tứ"),
                 ("docs/nghien-cuu-bat-tu/21-VONG-TRUONG-SINH-12-CUNG-TUONG-QUAN-TANG-CAN-VA-MAU-THUAN-THO.md", "Chuyên khảo 21 — Vòng Trường Sinh 12 Cung, Tàng Can 30° & Đảo Pha Thổ"),
+                ("docs/nghien-cuu-bat-tu/22-PHAN-BO-THAP-THAN-VA-KHUYET-NGU-HANH-518400-BO.md", "Chuyên khảo 22 — Phân Bố Thập Thần & Khuyết Ngũ Hành Trên 518.400 Bộ"),
+                ("docs/nghien-cuu-bat-tu/23-KHUYET-NGU-HANH-TANG-CAN-VA-TUAN-KHONG-VONG-518400-BO.md", "Chuyên khảo 23 — Khuyết Ngũ Hành (Tàng Can 30°) & Tuần Không Vong"),
+                ("docs/nghien-cuu-bat-tu/24-TY-LE-NEN-XUNG-HOP-HAI-TAM-HOP-TU-HINH-VA-NGU-HOP-518400-BO.md", "Chuyên khảo 24 — Tỷ Lệ Nền Xung–Hợp–Hại, Tam Hợp, Tự Hình & Ngũ Hợp"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:
