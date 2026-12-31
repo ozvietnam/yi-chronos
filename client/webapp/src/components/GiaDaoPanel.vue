@@ -22,7 +22,7 @@
         <select v-model="pgender" class="gd2-in"><option value="nam">Nam</option><option value="nữ">Nữ</option></select>
       </div>
       <button class="gd2-run" :disabled="!pbirth || ploading" @click="runPhuc">{{ ploading ? '⏳ Đang đọc...' : '🏮 Đọc Phúc Đức & Nô Bộc' }}</button>
-      <p v-if="perr" class="gd2-err">{{ perr }}</p>
+      <p v-if="perr" class="gd2-err" role="alert">{{ perr }}</p>
       <div v-if="phuc" class="gd2-result">
         <div class="gd2-box" v-for="(blk,key) in {'🏮 Phúc Đức (phúc ấm tổ tiên)':phuc.phuc_duc, '🤝 Nô Bộc (cộng sự / bạn bè / lứa đôi)':phuc.no_boc}" :key="key">
           <h5>{{ key }} — {{ blk.chinh_tinh.join(', ') || 'vô chính diệu' }}</h5>
@@ -55,7 +55,7 @@
       <button class="gd2-run" :disabled="!h.birth || !w.birth || loading" @click="runNha">
         {{ loading ? '⏳ Đang xem...' : '🧭 Xem nếp nhà & năm đón con' }}
       </button>
-      <p v-if="err" class="gd2-err">{{ err }}</p>
+      <p v-if="err" class="gd2-err" role="alert">{{ err }}</p>
 
       <div v-if="nha" class="gd2-result">
         <div class="gd2-box">
@@ -96,7 +96,7 @@
       <button class="gd2-run" :disabled="!con.birth || lloading" @click="runLuanCon">
         {{ lloading ? '⏳ Đang luận...' : '👶 Luận lá số con' }}
       </button>
-      <p v-if="lerr" class="gd2-err">{{ lerr }}</p>
+      <p v-if="lerr" class="gd2-err" role="alert">{{ lerr }}</p>
 
       <div v-if="luancon" class="gd2-result">
         <div v-if="luancon.bat_tu && luancon.bat_tu.nhat_chu" class="gd2-box gd2-hanh">
@@ -143,7 +143,7 @@
       <button class="gd2-run" :disabled="!cbirth || tloading" @click="runTen">
         {{ tloading ? '⏳ Đang tính...' : '👶 Gợi ý tên cho bé' }}
       </button>
-      <p v-if="terr" class="gd2-err">{{ terr }}</p>
+      <p v-if="terr" class="gd2-err" role="alert">{{ terr }}</p>
 
       <div v-if="ten" class="gd2-result">
         <div class="gd2-box">

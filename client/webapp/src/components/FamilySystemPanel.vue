@@ -175,7 +175,7 @@ const unifiedSig = computed(() => data.value?.unified_household?.member_signatur
       </button>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <template v-if="data">
       <!-- Method 1: Marriage / Self natal -->

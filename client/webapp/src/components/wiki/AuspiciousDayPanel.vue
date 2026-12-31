@@ -156,7 +156,7 @@ async function saoChepNgay(day) {
       <button type="button" class="ln-nut ln-nut-phu" :disabled="loading" @click="xemThangTet2027">Tháng Tết 2027 (02/2027)</button>
     </section>
 
-    <p v-if="error" class="ln-loi">{{ error }}</p>
+    <p v-if="error" class="ln-loi" role="alert">{{ error }}</p>
 
     <template v-if="result">
       <section class="ln-khoi">

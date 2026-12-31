@@ -219,7 +219,7 @@ function formatSolarDateTime(iso) {
       </div>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <!-- ── Lá số 4×4 grid ─────────────────────────────────────────── -->
     <template v-if="data">

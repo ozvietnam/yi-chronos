@@ -200,10 +200,10 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           {{ cauNoiLoading ? "Đang xem…" : "Cầu nối Đông – Tây" }}
         </button>
       </div>
-      <p v-if="errorMsg" class="hp-error">{{ errorMsg }}</p>
-      <p v-if="dongYError" class="hp-error">{{ dongYError }}</p>
-      <p v-if="monthlyError" class="hp-error">{{ monthlyError }}</p>
-      <p v-if="cauNoiError" class="hp-error">{{ cauNoiError }}</p>
+      <p v-if="errorMsg" class="hp-error" role="alert">{{ errorMsg }}</p>
+      <p v-if="dongYError" class="hp-error" role="alert">{{ dongYError }}</p>
+      <p v-if="monthlyError" class="hp-error" role="alert">{{ monthlyError }}</p>
+      <p v-if="cauNoiError" class="hp-error" role="alert">{{ cauNoiError }}</p>
     </div>
 
     <!-- ── CẦU NỐI HAI MẮT: Tử Vi (CÁI GÌ) × Bát Tự (KHI NÀO) ─────────── -->
