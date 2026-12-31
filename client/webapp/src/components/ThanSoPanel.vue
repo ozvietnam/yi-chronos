@@ -982,6 +982,11 @@ const ARC = {
           target="_blank"
           rel="noopener noreferrer"
         >PDF: Triết Học Về Các Con Số — Balliett (bản tiếng Anh)</a>
+        <a
+          href="/api/library/restored-books/than-so-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Tổng tập Thần Số Học Thực Chứng v1.0 (7 tr A4)</a>
       </div>
     </div>
   </div>
