@@ -885,6 +885,7 @@ def solar_arc_hits(
 @app.get("/api/eclipses")
 def eclipses_api(
     birth_at: str,
+    response: Response,
     lat: float | None = None,
     lon: float | None = None,
     span_years: int = 90,
@@ -894,6 +895,8 @@ def eclipses_api(
     birth_dt = _parse_birth_utc(birth_at)
     span_years = _require_span_years(span_years)
     es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
+    # Phép tính tất định JPL DE440s; chỉ lưu đệm ở trình duyệt (private) vì query có birth_at.
+    response.headers["Cache-Control"] = "private, max-age=86400"
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -8350,7 +8353,7 @@ def yi_publishing_save_line_translation(
 
 
 @app.get("/api/yi-publishing/phu/phu-thai-vi")
-def yi_publishing_phu_thai_vi() -> dict:
+def yi_publishing_phu_thai_vi(response: Response) -> dict:
     """Return Phú Thái Vi 3-layer (hanviet + luangiai + giaithichdande).
     
     Source: Q4 Tử Vi Đẩu Số Toàn Thư, Trần Đoàn (p16-17).
@@ -8358,9 +8361,11 @@ def yi_publishing_phu_thai_vi() -> dict:
     """
     layer3_path = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / "_phu_thai_vi_layer3.json"
     if not layer3_path.exists():
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Layer 3 not generated yet"}
     try:
         data = json.loads(layer3_path.read_text())
+        response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
         return {
             "status": "ok",
             "source": data.get("source"),
@@ -8370,6 +8375,7 @@ def yi_publishing_phu_thai_vi() -> dict:
         }
     except Exception:  # noqa: BLE001
         logger.exception("yi_publishing_phu_thai_vi failed")
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Failed to load passage data"}
 
 
