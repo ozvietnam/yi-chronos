@@ -369,7 +369,9 @@ def is_public_wiki_concept(item: dict) -> bool:
 
 
 def _has_passage_dev_trigger(text: str) -> bool:
-    return _has_dev_trigger(text) or bool(_PASSAGE_ONLY_DEV_RE.search(text))
+    # Thu gọn khoảng trắng liên tiếp (O(n) ở tầng C) để regex nhiều nhánh không quét lặp 40k+ khoảng trắng.
+    norm = " ".join(text.split())
+    return _has_dev_trigger(norm) or bool(_PASSAGE_ONLY_DEV_RE.search(norm))
 
 
 def _clean_mutated_line(line: str, trigger_fn=None) -> str:
