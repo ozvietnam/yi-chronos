@@ -142,6 +142,7 @@ COPY data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf ./embedded_data/publis
 COPY data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf ./embedded_data/published/
+COPY data/published/nhan-tuong-duchenne-1862-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/
 COPY data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf ./embedded_data/published/
