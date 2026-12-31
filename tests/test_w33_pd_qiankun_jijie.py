@@ -102,14 +102,21 @@ def test_w33_pd_qiankun_and_jijie() -> None:
             s_strip = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", "", s_no_bold)
             assert "*" not in s_strip, (bid, lno, ln)
 
-        r_pages = client.get(f"/api/library/restored-books/{bid}")
+        chunks = re.split(r"<!-- page \d+ -->", md_text)
+        assert len(chunks) == expected_pages + 1, bid
+        assert not chunks[0].strip(), bid
+        for pno in range(1, expected_pages + 1):
+            pbody = chunks[pno].strip()
+            assert pbody, (bid, pno)
+            if pno < expected_pages:
+                assert pbody.endswith("---"), (bid, pno, pbody[-40:])
+                before_hr = [x.strip() for x in pbody[:-3].strip().splitlines() if x.strip()]
+                last_line = before_hr[-1] if before_hr else ""
+                assert not _BAD_PAGE_END_RE.search(last_line), (bid, pno, last_line)
+
+        r_pages = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_pages.status_code == 200, (bid, r_pages.text)
-        payload = r_pages.json()
-        assert len(payload.get("pages") or []) == expected_pages, bid
-        for pg in payload["pages"]:
-            pg_txt = (pg.get("content_md") or "").rstrip()
-            assert pg_txt, (bid, pg)
-            assert not _BAD_PAGE_END_RE.search(pg_txt), (bid, pg.get("page_number"), pg_txt[-40:])
+        assert r_pages.json().get("content_md") == md_text, bid
 
         r_pdf = client.get(f"/api/library/restored-books/{bid}/export-pdf")
         assert r_pdf.status_code == 200, (bid, r_pdf.text)
