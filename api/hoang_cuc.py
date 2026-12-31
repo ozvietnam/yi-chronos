@@ -57,8 +57,8 @@ def hoang_cuc_timeline(start: int = Query(...), end: int = Query(...)) -> dict:
 
 
 @router.get("/nam-que")
-def hoang_cuc_nam_que(year: int = Query(...)) -> dict:
-    """Quẻ-năm theo PHÉP 经世 (year_que_method) — hệ duy nhất, mọi năm."""
+def hoang_cuc_nam_que(year: int = Query(..., ge=1, le=9999)) -> dict:
+    """Quẻ năm theo phép Hoàng Cực Kinh Thế cổ truyền (mọi năm 1..9999)."""
     try:
         return {"status": "ok", "year": year, "nam_que": year_que_method(year)}
     except ValueError:
