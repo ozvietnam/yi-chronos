@@ -36,10 +36,10 @@ Kiểm tra trực tiếp ký hiệu quẻ mở đầu từng mục xác nhận 7
 # Cơ chế Quái biến — Hào biến ngay đầu mỗi quẻ
 Đúng như *Đề yếu d.19–20* nhận xét (*mỗi đầu quẻ đều lấy quái biến lập luận*), kiểm tra nguyên văn 7 tệp chính văn cho thấy một công thức biên soạn nhất quán hiếm có:
 
-- **Đoạn mở đầu Q.1 Hạ (Giải):** Ghi rõ vừa là *Chấn hạ Khảm thượng*, vừa xét theo **Quái biến** là *Khảm trùng Chấn*, theo **Hào biến** là *quẻ hai hào dương biến từ Lâm hào 2 và hào 5*.
+- **Đoạn mở đầu Q.1 Hạ (Truân):** Ghi rõ vừa là *Chấn hạ Khảm thượng*, vừa xét theo **Quái biến** là *Khảm trùng Chấn*, theo **Hào biến** là *quẻ hai hào dương biến từ Lâm hào 2 và hào 5* (*lưu ý bản số hóa in nhầm ký hiệu Unicode của quẻ Giải thay cho quẻ Truân, còn nguyên văn ngay đó ghi rõ Vân lôi Truân!*).
 - **Đoạn mở đầu Q.2 (Thái):** Ghi *Càn hạ Khôn thượng*, theo **Quái biến** là *Khôn trùng Càn*, theo **Hào biến** là *quẻ ba hào dương khởi đầu biến thể*.
 - **Đoạn mở đầu Q.3 (Bác):** Ghi *Khôn hạ Cấn thượng*, theo **Hào biến** là *quẻ một hào dương từ Phục sơ thượng hỗ biến*.
-- **Đoạn mở đầu Q.4 (Hàm) — Q.5 (Quải) — Q.6 (Phong):** Toàn bộ các quẻ đều mở bằng đúng bộ ba tọa độ **Tượng trùng quái — Quái biến — Hào biến** trước khi đi vào giải nghĩa lời hào!
+- **Đoạn mở đầu Q.4 (Hàm) — Q.5 (Quải) — Q.6 (Phong):** **63/64 quẻ** mở bằng trục *Quái biến* (*riêng quẻ Càn mở thẳng bằng lời dẫn chữ viết đầu tiên*) và **62/64 quẻ** ghi đủ cả hai cụm *Quái biến — Hào biến* (*riêng quẻ Cấn bị nhầm chữ Văn biến thay cho Hào biến*)!
 - **Ưu và nhược điểm thực tế:** Cách lập trục này giúp người tra nắm ngay quan hệ sinh thành giữa các quẻ cùng số hào dương/âm, dù *Đề yếu* nhắc nhẹ là đôi khi hơi thiên về một góc nhìn *quái biến*.
 
 ---
@@ -62,8 +62,8 @@ Quét trực tiếp trên **7 tệp chính văn** (*136.155 chữ Hán sạch / 
 - **Âm dương:** **92 lượt** (*94 lượt gốc*) — nền tảng vận hành xuyên suốt 64 quẻ.
 - **Quái biến:** **79 lượt** và **Hào biến:** **74 lượt** (*75 lượt gốc*) — minh chứng số hóa tuyệt đối cho phương pháp lập luận ngay đầu mỗi quẻ!
 - **Tiêu trưởng:** **14 lượt** — nhấn mạnh quy luật đầy vơi tăng giảm theo thời gian.
-- **Bát quái:** **13 lượt** (*15 lượt gốc*); **Tỉ ứng / Thừa thừa:** **2 lượt**; **Thái cực:** **2 lượt**; **Đại diễn:** **1 lượt**.
-- **Dấu ấn học thuật rất chọn lọc:** Chỉ gọi tên trực tiếp *Hán nho* (**4**), *Trịnh Huyền* (**3**), *Vương Bật* (**2**), *Ngu Phiên* (**1**), *Trình tử* (**1**); hoàn toàn **0 lượt** nhắc trực tiếp *Hà Đồ, Lạc Thư, Chu Hy, Thiệu tử, Hỗ thể* trong chính văn (*khớp tuyệt đối với lập trường tách Đồ thư sang Dịch nhã!*).
+- **Bát quái:** **13 lượt** (*15 lượt gốc*); **Thừa thừa:** **2 lượt** (*nhắc ở cụm thừa thừa; riêng Tỉ ứng 0 lượt*); **Thái cực:** **2 lượt**; **Đại diễn:** **1 lượt**.
+- **Dấu ấn học thuật rất chọn lọc:** Tính theo tên chính và biểu tự thường gặp có *Hán nho* (**4**), *Trịnh Khang Thành* (**3**, *cộng 1 lượt kỵ húy Trịnh Nguyên, 5 Trịnh thị, 2 Trịnh chú*), *Vương Bật* (**2**, *cộng 2 Phụ Tự*), *Ngu Phiên* (**1**), *Y Xuyên* (**1**, *cộng 1 Trình thị; chữ Trình tử 0*); hoàn toàn **0 lượt** nhắc trực tiếp *Hà Đồ, Lạc Thư, Chu Hy, Thiệu tử, Hỗ thể* trong chính văn (*khớp tuyệt đối với lập trường tách Đồ thư sang Dịch nhã!*).
 
 ---
 
@@ -108,10 +108,10 @@ Quét trực tiếp trên **7 tệp chính văn** (*136.155 chữ Hán sạch / 
 | *Tiêu trưởng* | 14 | Nhịp tăng giảm thịnh suy theo vị trí hào |
 | *Bát quái* | 13 | Tám đơn quái tổ hợp thành tượng trùng quái |
 | *Hán nho* | 4 | Đối tượng được khảo xét về Thập dực |
-| *Trịnh Huyền* | 3 | Đại diện chú giải Hán học cổ |
-| *Vương Bật* | 2 | Gốc chia phụ truyện vào lời quẻ |
+| *Trịnh Khang Thành (gồm kỵ húy 1)* | 3 | Đại diện chú giải Hán học cổ (cộng 5 Trịnh thị, 2 Trịnh chú) |
+| *Vương Bật (chưa cộng 2 Phụ Tự)* | 2 | Gốc chia phụ truyện vào lời quẻ |
 | *Thái cực* | 2 | Nền thể tĩnh trước khi biến hóa |
-| *Tỉ ứng / Thừa thừa* | 2 | Quan hệ vị trí giữa các hào trong một quẻ |
+| *Thừa thừa (Tỉ ứng 0)* | 2 | Quan hệ vị trí giữa các hào trong một quẻ |
 
 - **Ghi chú biên khảo:** Số liệu được quét sau khi tách đủ **7/7 dòng tên quyển cuối tệp** và gộp các lượt liền kề cách tối đa *4 ký tự*. *Hà Đồ, Lạc Thư, Hỗ thể, Chu Hy, Thiệu tử* đều **0 lượt** trong 7 tệp chính văn.
 

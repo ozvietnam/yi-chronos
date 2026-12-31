@@ -174,12 +174,14 @@ def test_w114_pd_zhouyijiwen_and_xueshiyian() -> None:
 def test_w114_domain_accuracy_and_scholarly_notes() -> None:
     zy = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-tap-van-trieu-nhu-muu-pd" / "content.md").read_text(encoding="utf-8")
     zy_m = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-tap-van-trieu-nhu-muu-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("137.137", "8.146", "Triệu Nhữ Mưu", "64 quẻ", "Quái biến", "79", "Hào biến", "74", "Diễn số", "Tích số"):
+    for req in ("137.137", "8.146", "Triệu Nhữ Mưu", "64 quẻ", "Truân", "Quái biến", "79", "Hào biến", "74", "Diễn số", "Tích số"):
         assert req in zy, req
+    assert "Q.1 Hạ (Giải)" not in zy
     xs = (_ROOT / "data" / "restored_books" / "kinh-dich-tiet-thi-y-an-tiet-ky-pd" / "content.md").read_text(encoding="utf-8")
     xs_m = (_ROOT / "data" / "restored_books" / "kinh-dich-tiet-thi-y-an-tiet-ky-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("817.558", "50.211", "Tiết Kỷ", "16 bộ sách", "1.317", "801", "559", "524", "436", "1.389", "230"):
+    for req in ("817.558", "50.211", "Tiết Kỷ", "16 bộ sách", "1.317", "969", "801", "524", "468", "1.389", "230", "Tố vấn 8, Linh khu 3", "*Mạch kinh* (**2**", "Trần Văn Trung"):
         assert req in xs, req
+    assert "Tố vấn 11" not in xs and "*Mạch kinh* (**7**" not in xs
     assert "Triệu Nhữ Mưu" in zy_m and "Tiết Kỷ" in xs_m
     assert "ha_lac_hoang_cuc" not in zy and "dong_y_van_khi" not in xs
     assert ".txt" not in zy and ".txt" not in xs

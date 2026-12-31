@@ -5,7 +5,7 @@ Tiết Thị Y Án là **tổng tập lâm sàng mở đường cho trường ph
 
 ## Ba điểm đột phá làm nên tên tuổi Tiết Lập Trai
 - **Gom gọn 16 tác phẩm cốt lõi (9 tự soạn, 7 hiệu đính):** Không phình tạp như các bản thương mại đời sau (*Đề yếu d.27–30* cảnh báo bản khắc phố xá nhồi thêm *Thập tứ kinh phát huy*, ví với lỗi của *Đông Viên thập thư* và *Hà Gian lục thư*).
-- **Chuyển dịch trọng tâm sang Bổ trung — Tỳ vị — Thận âm dương:** Thống kê tần suất trên 77 quyển bộc lộ rõ cuộc cách mạng đơn thuốc: **Bổ trung ích khí thang dẫn đầu với 1.317 lượt**, vượt xa mọi cổ phương khác, kế đến là **Tiêu dao tán (801), Lục vị hoàn (559), Quy tỳ thang (524) và Bát vị hoàn (436)**!
+- **Chuyển dịch trọng tâm sang Bổ trung — Tỳ vị — Thận âm dương:** Thống kê tần suất trên 77 quyển bộc lộ rõ cuộc cách mạng đơn thuốc: **Bổ trung ích khí thang dẫn đầu với 1.317 lượt**, kế đến là **Lục vị hoàn / địa hoàng hoàn (969 lượt gộp đủ biến thể)**, **Tiêu dao tán (801)**, **Quy tỳ thang (524) và Bát vị hoàn / địa hoàng hoàn (468 lượt gộp đủ biến thể)**!
 - **Lời minh oan kinh điển trong Đề yếu (d.19–26):** Phê bình thẳng những người lấy thất bại cuối đời của *Tiết Kỷ* hay bệnh án máy móc của *Triệu Hiến Khả (Y quán)* rồi đổ lỗi ngược cho *Tiết thị* — **không thể vì Lý Tư mà bắt tội Tuân Khanh**!
 
 ---
@@ -37,7 +37,7 @@ Quét trực tiếp trên **77 quyển chính văn** (*tách trọn 77/77 dòng 
 
 - **Bổ trung ích khí thang:** **1.317 lượt** — gấp hơn 1,6 lần phương đứng nhì, minh chứng *Tiết Lập Trai* luôn dựng trung khí *Tỳ — Vị* trước khi chữa cả nội khoa, ngoại khoa, phụ khoa lẫn nhi khoa!
 - **Tiêu dao tán:** **801 lượt** (*811 lượt gốc*) — chuyên sơ can giải uất, điều hòa khí huyết (*đặc biệt dày ở Phụ nhân lương phương Q.26–48 và Nội khoa trích yếu*).
-- **Lục vị hoàn (địa hoàng):** **559 lượt** (*561 lượt gốc*) và **Bát vị hoàn:** **436 lượt** (*438 lượt gốc*) — bộ đôi tư bổ chân âm và chân dương (**995 lượt cộng gộp!**).
+- **Lục vị hoàn (gộp đủ biến thể):** **969 lượt** (*972 lượt gốc: gồm 561 lượt viết gọn Lục vị hoàn và 411 lượt viết đầy đủ Lục vị địa hoàng hoàn với 410 giản thể hoàng + 1 phồn thể hoàng!*) và **Bát vị hoàn (gộp đủ biến thể):** **468 lượt** (*470 lượt gốc: gồm 438 lượt viết gọn và 32 lượt viết đầy đủ Bát vị địa hoàng hoàn*) — bộ đôi tư bổ chân âm và chân dương (**1.437 lượt cộng gộp!**).
 - **Quy tỳ thang:** **524 lượt** (*531 lượt gốc*) — trị tâm tỳ lưỡng hư, mất ngủ và xuất huyết mạn tính.
 - **Thập toàn đại bổ thang:** **380 lượt** (*381 lượt gốc*); **Tứ vật thang:** **306 lượt** (*309 lượt gốc*); **Tứ quân tử thang:** **240 lượt** (*242 lượt gốc*).
 - **Ý nghĩa thực chiến:** Bảy phần tám bài thuốc trụ cột là **phương kiện tỳ, dưỡng huyết, điều can, bổ thận** — hoàn toàn đối lập với lối công hạ bừa bãi hay lạm dụng thuốc hàn lương!
@@ -61,8 +61,8 @@ Không giống *Chứng Trị Chuẩn Thằng* vốn đặt *Trương Trọng C�
 - **Lý Đông Viên / Lý Cảo / Lý Minh Chi:** **230 lượt** — đứng đầu toàn bộ các bậc tiền nhân, gần gấp đôi người đứng thứ hai!
 - **Chu Đan Khê / Chu Chấn Hanh / Chu Ngạn Tu:** **132 lượt** — giữ vai trò tư âm bổ trợ cho trục kiện tỳ.
 - **Tiền Ất / Tiền thị / Tiền Trọng Dương:** **90 lượt** — tập trung dày đặc tại *Tiền thị Tiểu nhi trực quyết (Q.50–53)* và *Bảo anh toát yếu (Q.54–73)*.
-- **Nội kinh (gồm Tố vấn 11 / Linh khu và Nội kinh 69):** **80 lượt**; **Kim quỹ:** **52 lượt**; **Trương Trọng Cảnh:** **49 lượt**; **Thiên kim / Tôn Chân Nhân:** **47 lượt** (*48 lượt gốc*).
-- **Các tác gia khác:** *Khiết Cổ* (**31**), *Cục phương* (**28**), *Sào thị / Bệnh nguyên* (**23**, *25 lượt gốc*), *Hải Tạng* (**22**), *Hà Gian* (**18**), *Tử Hòa* (**14**), *Trần Tự Minh* (**7**), *Mạch kinh* (**7**).
+- **Nội kinh (gồm Tố vấn 8, Linh khu 3 và Nội kinh 69):** **80 lượt**; **Kim quỹ:** **52 lượt**; **Trương Trọng Cảnh:** **49 lượt**; **Thiên kim / Tôn Chân Nhân:** **47 lượt** (*48 lượt gốc*).
+- **Các tác gia khác:** *Khiết Cổ* (**31**), *Cục phương* (**28**), *Sào thị / Bệnh nguyên* (**23**, *25 lượt gốc*), *Hải Tạng* (**22**), *Hà Gian* (**18**), *Tử Hòa* (**14**), *Trần thị* (**7**, *chủ yếu là Trần Văn Trung qua Dị công tán và Mộc hương tán, không gán toàn bộ cho Trần Tự Minh*), *Mạch kinh* (**2**, *đã loại 5 lượt đồng hình giải phẫu huyết mạch kinh lạc và đốc mạch kinh*).
 - **Sự dịch chuyển rõ nét:** Tổng lượt dẫn *Đông Viên + Đan Khê* (**362 lượt**) vượt **hơn 7 lần** *Trương Trọng Cảnh* (**49 lượt**) — cho thấy nét đặc trưng của phái Ôn bổ đầu — giữa Minh!
 
 ---
@@ -109,10 +109,10 @@ Không giống *Chứng Trị Chuẩn Thằng* vốn đặt *Trương Trọng C�
 | Bài thuốc hoặc tác gia | Số lượt (đã gộp liền) | Nhóm chức năng hoặc vai trò |
 | --- | ---: | --- |
 | *Bổ trung ích khí thang* | 1.317 | Thăng dương ích khí, dựng trung tiêu Tỳ Vị |
+| *Lục vị (địa hoàng) hoàn* | 969 | Tư bổ chân âm Thận thủy (gộp cả 411 dạng đầy đủ) |
 | *Tiêu dao tán* | 801 | Sơ can giải uất, điều hòa khí huyết |
-| *Lục vị hoàn* | 559 | Tư bổ chân âm Thận thủy |
 | *Quy tỳ thang* | 524 | Bổ tâm tỳ, dưỡng huyết an thần |
-| *Bát vị hoàn* | 436 | Ôn bổ mệnh môn chân dương |
+| *Bát vị (địa hoàng) hoàn* | 468 | Ôn bổ mệnh môn chân dương (gộp cả 32 dạng đầy đủ) |
 | *Thập toàn đại bổ thang* | 380 | Đại bổ khí huyết lưỡng hư |
 | *Tứ vật thang* | 306 | Phương gốc bổ huyết điều kinh |
 | *Tứ quân tử thang* | 240 | Phương gốc kiện tỳ ích khí |
@@ -139,7 +139,7 @@ Không giống *Chứng Trị Chuẩn Thằng* vốn đặt *Trương Trọng C�
 | *Khí huyết* | 911 | Cặp cơ sở đánh giá hư thực trước khi bổ hay công |
 | *Mệnh môn* | 108 | Mầm sớm của học thuyết thủy hỏa cuối Minh |
 | *Tiền Ất / Tiền Trọng Dương* | 90 | Tập trung ở Q.50–53 và Bảo anh toát yếu Q.54–73 |
-| *Nội kinh (Tố vấn / Linh khu / Nội kinh)* | 80 | Dẫn làm khung lý giải gốc bệnh tạng phủ |
+| *Nội kinh (Tố vấn 8, Linh khu 3, Nội kinh 69)* | 80 | Dẫn làm khung lý giải gốc bệnh tạng phủ |
 | *Kim quỹ* | 52 | Tham chiếu song song với Trọng Cảnh (49) |
 | *Thiên kim / Tôn Chân Nhân* | 47 | Nguồn phương phụ trợ cấp cứu và dưỡng huyết |
 | *Khiết Cổ* | 31 | Gốc quy kinh tạng phủ kế thừa sang Đông Viên |
@@ -172,4 +172,4 @@ Không giống *Chứng Trị Chuẩn Thằng* vốn đặt *Trương Trọng C�
 - **Tác phẩm:** *Tiết Thị Y Án* (77 quyển *Tứ Khố Toàn Thư*, 16 bộ sách, 78 tệp số hóa).
 - **Tác giả:** *Tiết Kỷ* (*Lập Trai*, người *Ngô Huyện*, đời *Minh*; *Đề yếu* 3/1779).
 - **Quy mô:** **817.558 chữ Hán sạch / 50.211 dòng** (*tách 77/77 tên quyển cuối tệp, 0 khuyết quyển*).
-- **Trọng tâm:** **Bổ trung ích khí (1.317), Tỳ vị (1.389), Tiêu dao tán (801), Lục vị / Bát vị (995)** — cầu nối giữa *Đông Viên (230)* và trường phái *Ôn bổ* đời sau!
+- **Trọng tâm:** **Bổ trung ích khí (1.317), Tỳ vị (1.389), Lục vị / Bát vị (1.437 gộp đủ biến thể), Tiêu dao tán (801)** — cầu nối giữa *Đông Viên (230)* và trường phái *Ôn bổ* đời sau!
