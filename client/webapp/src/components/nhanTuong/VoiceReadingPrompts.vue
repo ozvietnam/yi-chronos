@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Bảy câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Chín câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -59,6 +59,22 @@ const PROMPTS = [
     tip: "Gợi ý theo Quản Tử · Nội Nghiệp (dáng ngay, định tâm và hơi thở làm nền giọng nói).",
     pace: "Thả lỏng vai trước khi nói · Nối tròn hơi · Dừng nhẹ",
     wave: [0.3, 0.62, 0.66, 0.3, 0.62, 0.56, 0.28],
+  },
+  {
+    id: "khuc-le",
+    label: "Khúc Lễ an định",
+    text: "Tâm tĩnh và kính trọng làm gốc; nét mặt an định và lời nói rõ ràng ấm áp.",
+    tip: "Gợi ý theo Lễ Ký · Khúc Lễ Thượng (từ dáng ngồi vững tới lời đáp chắc chắn).",
+    pace: "Hít nhẹ trước khi mở lời · Đọc đều hai vế · Thu gọn cuối câu",
+    wave: [0.28, 0.6, 0.64, 0.24, 0.6, 0.58, 0.28],
+  },
+  {
+    id: "huong-dang",
+    label: "Hương Đảng ôn hòa",
+    text: "Khi thân quen thì giọng dịu dàng gần gũi; khi bàn việc lớn thì rõ ràng chừng mực.",
+    tip: "Gợi ý theo Luận Ngữ · Hương Đảng Đệ Thập (điều tiết nhịp nói linh hoạt theo người nghe).",
+    pace: "Nối tròn hơi giữa hai vế · Giữ âm lượng vừa đủ · Hạ nhẹ",
+    wave: [0.3, 0.58, 0.62, 0.22, 0.64, 0.54, 0.26],
   },
 ];
 
