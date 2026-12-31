@@ -1,4 +1,4 @@
-# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 24 Đợt Nghiên Cứu (`TN1–TN55`)
+# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 27 Đợt Nghiên Cứu (`TN1–TN62`)
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Danh mục trọn bộ 24 Đợt (`TN1–TN55`, `96` tạo phẩm + mục lục này)
+## 2. Danh mục trọn bộ 27 Đợt (`TN1–TN62`, `108` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`pytest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -44,10 +44,13 @@
 | **Đợt 22** | `TN50–TN51`: Phân bố chính xác *Thập Thần* & *Khuyết Ngũ Hành* trên toàn bộ `518.400` bộ hợp lệ | [22-PHAN-BO-THAP-THAN-VA-KHUYET-NGU-HANH-518400-BO.md](22-PHAN-BO-THAP-THAN-VA-KHUYET-NGU-HANH-518400-BO.md) | [so-lieu-dot-22.json](so-lieu-dot-22.json) | [kiem_chung_bat_tu_dot_22.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_22.py) | [test_kiem_chung_bat_tu_dot_22.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_22.py) |
 | **Đợt 23** | `TN52–TN53`: *Khuyết Ngũ Hành* (`8` chữ gốc vs *Tàng Can `30°`*) & *Tuần Không Vong* trên `518.400` bộ | [23-KHUYET-NGU-HANH-TANG-CAN-VA-TUAN-KHONG-VONG-518400-BO.md](23-KHUYET-NGU-HANH-TANG-CAN-VA-TUAN-KHONG-VONG-518400-BO.md) | [so-lieu-dot-23.json](so-lieu-dot-23.json) | [kiem_chung_bat_tu_dot_23.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_23.py) | [test_kiem_chung_bat_tu_dot_23.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_23.py) |
 | **Đợt 24** | `TN54–TN55`: Tỷ lệ nền chính xác *Lục Xung/Hợp/Hại*, *Tam Hợp/Hội*, *Tự Hình*, *Ngũ Hợp* & *Thuần Dương/Âm* (`518.400` bộ) | [24-TY-LE-NEN-XUNG-HOP-HAI-TAM-HOP-TU-HINH-VA-NGU-HOP-518400-BO.md](24-TY-LE-NEN-XUNG-HOP-HAI-TAM-HOP-TU-HINH-VA-NGU-HOP-518400-BO.md) | [so-lieu-dot-24.json](so-lieu-dot-24.json) | [kiem_chung_bat_tu_dot_24.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_24.py) | [test_kiem_chung_bat_tu_dot_24.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_24.py) |
+| **Đợt 25** | `TN56–TN58`: Kiểm định `MC = 20.000` (`Bonferroni m = 16`) *Không Vong*, *Tam Hợp/Hội*, *Lục Xung* & *Vòng Trường Sinh* trên `386` lời bình *TTT* | [25-KIEM-DINH-KHONG-VONG-TAM-HOP-XUNG-VA-TRUONG-SINH-386-LOI-BINH.md](25-KIEM-DINH-KHONG-VONG-TAM-HOP-XUNG-VA-TRUONG-SINH-386-LOI-BINH.md) | [so-lieu-dot-25.json](so-lieu-dot-25.json) | [kiem_chung_bat_tu_dot_25.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_25.py) | [test_kiem_chung_bat_tu_dot_25.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_25.py) |
+| **Đợt 26** | `TN59–TN60`: Giải phẫu cơ chế *Lục Xung Đại Vận* (`CMH`, `6` cặp, *Phù ức*) & đối chiếu ngoài mẫu `5-fold` cụm lá (`353`/`283` dòng) | [26-GIAI-PHAU-CO-CHE-LUC-XUNG-DAI-VAN-VA-LOOCV-353-DONG.md](26-GIAI-PHAU-CO-CHE-LUC-XUNG-DAI-VAN-VA-LOOCV-353-DONG.md) | [so-lieu-dot-26.json](so-lieu-dot-26.json) | [kiem_chung_bat_tu_dot_26.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_26.py) | [test_kiem_chung_bat_tu_dot_26.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_26.py) |
+| **Đợt 27** | `TN61–TN62`: Kiểm định *Thiên Khắc Địa Xung*, *Phục Ngâm*, *Tam Hình* (`MC = 20.000`) & tỷ lệ nền *«phạm Thái Tuế»* Đinh Mùi `2027` (`518.400` bộ) | [27-KIEM-DINH-THIEN-KHAC-DIA-XUNG-PHUC-NGAM-VA-THAI-TUE-2027.md](27-KIEM-DINH-THIEN-KHAC-DIA-XUNG-PHUC-NGAM-VA-THAI-TUE-2027.md) | [so-lieu-dot-27.json](so-lieu-dot-27.json) | [kiem_chung_bat_tu_dot_27.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_27.py) | [test_kiem_chung_bat_tu_dot_27.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_27.py) |
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN55` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN62` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |
@@ -75,6 +78,9 @@
 | ***Thập Thần* & *Khuyết Ngũ Hành* `518.400` bộ (Đợt 22):** *Thập Thần* chia đều toàn cục **`10,00%`** (`χ² = 0,00`) nhưng theo từng *Nhật can*, `2` thần ở *Thời can* gấp **`2,00×`** (`16,67%`); **`69,43%`** (`359.932`) thiếu `>= 1` hành trên `8` chữ gốc (`30,57%` đủ `5`); *Thổ* chỉ thiếu **`7,72%`** (`2,58×` hiếm hơn `4` hành kia, **`χ² = 115.200,00`**), tối đa `Kim/Mộc = 6`, thuần `1` hành chỉ `21` lá | Đã gắn tỷ lệ nền *Khuyết Ngũ Hành* lên giao diện Bát Tự | Nói *"khuyết hành bề mặt là dấu hiệu hiếm"* hoặc mặc định `5` hành cùng xác suất thiếu `16,78%` |
 | ***Tàng Can `30°`* & *Tuần Không Vong* `518.400` bộ (Đợt 23):** cộng *Tàng Can* kéo tỷ lệ thiếu `>= 1` hành từ **`69,43% → 18,71%`** (`81,29%` đủ `5`, `0` lá thuần `1` hành), cứu **`73,05%`** (`262.915/359.932`) ca bề mặt (*Thổ* xuống **`0,44%`**, cứu `94,24%`); **`42,13%`** (`218.400`) có `>= 1` trụ *Không Vong* (`16,67%`/trụ) | Kiểm định *Không Vong* trụ Tháng/Giờ trên `386` lời bình vận cổ điển xem có vượt nền `16,67%` hay không | Phán *"khuyết hành hoàn toàn"* chỉ từ `8` chữ bề mặt hoặc coi *"gặp Không Vong"* là hiếm |
 | ***Xung–Hợp–Hại, Tam Hợp & Ngũ Hợp* `518.400` bộ (Đợt 24):** *Lục Xung = Lục Hợp = Lục Hại* = **`40,34%`** (`209.100`, liền kề `22,97%`); **`64,35%`** có `>= 1` *Xung/Hại*, sạch cả hai **`35,65%`**; *Tam Hợp = Tam Hội* = **`4,86%`** (`25.200`); *Tự Hình* `14,70%`; *Ngũ Hợp* **`46,29%`** (`239.976`, `−0,57` điểm `%` so với `46,86%`); *Thuần Dương/Âm* **`12,50%`** (`64.800`) | Kiểm định *Tam Hợp / Tam Hội đủ `3`* trên `386` lời bình vận xem có vượt nền `4,86%` hay không | Dọa người xem trước *Lục Xung / Lục Hại / Ngũ Hợp*, hoặc xem *Thuần Dương/Âm* (`12,50%`) và *Tự Hình* (`14,70%`) là cực hiếm |
+| **Kiểm định `386` lời bình *Trích Thiên Tủy* (Đợt 25):** ***Đại Vận Lục Xung* bản mệnh** là tín hiệu duy nhất qua `Bonferroni m = 16` (**`−18,48` điểm `%`**, `p_Bonf = 0,025599`; vận đơn chi **`−29,14` điểm `%`**, `p = 0,000006`; bỏ chữ `"冲"` vẫn `−27,43`; nội lá `31` vs `9`, `p = 0,000680`). Lệch chọn mẫu trên `219` lá cổ: *Thuần Dương/Âm* `20,09%`, *Tự Hình* `22,37%`, *Tam Hội đủ `3`* `9,59%` | Kiểm chứng độc lập quy luật *Lục Xung* ngoài cổ thư Nhậm Thiết Tiều (không đồng nhất nhân quả đời thực) | Đổi Âm Can *Vòng Trường Sinh* sang đi thuận (`59,00%` vs `54,17%`, `McNemar p = 0,671811`) hoặc tin *Không Vong / Tam Hợp* dự báo xấu (`p_Bonf = 1,00`) |
+| **Cơ chế *Lục Xung* & `5-fold` cụm lá (Đợt 26):** `CMH` đơn chi **`χ² = 23,1169, OR = 0,2380, p = 0,000002`** (vùng `>= 80%`: **`0/12 = 0,00%`**); cả `6/6` cặp `< 37%`; luật *chỉ tránh Xung* đạt **`61,48%`** vs *Phù ức* `49,82%` (**`McNemar p = 0,006053`**); `5-fold` cụm lá `AUROC = 0,5881` vs `0,4931` | Kiểm tra lại giả thuyết xung trúng *Dụng thần gốc* khi có mẫu lớn hơn (hiện `20` ca đơn chi, `p = 0,324561`) | Tin *"Tứ Khố xung mở kho phát tài"* (`36,00%` < `56,41%` nền), *"xung Kỵ thần tốt"* theo *Phù ức* (`26,98% vs 28,00%`), hoặc dùng `AUROC` *LOOCV* đơn biến (`0,3452`) |
+| ***TKĐX / Phục Ngâm* & nền *Đinh Mùi 2027* (Đợt 27):** đồng nhất cực tính `TKĐX` trên `60` Hoa Giáp; **`0/5`** phép thử `TN61` qua `Bonferroni`. Năm **Đinh Mùi `2027`** (`518.400` bộ): trụ Năm **`33,33%`**; cả `4` trụ *Phục Ngâm* **`6,29%`**, *TKĐX* **`12,63%`**, *Trực/Xung/Hại* **`29,39%`**, *Xung/Hại* **`51,77%`**, gộp `4` chi **`80,25%`** (bất biến `60` Hoa Giáp: `68,36% / 80,25% / 88,42%`) | Gắn nền *Thái Tuế `2027`* (`33,33% / 80,25% / 12,63% / 6,29%`) lên giao diện xem năm `2027` | Dọa khách về *Phục Ngâm* (`50%–60%` thuận), *Lục Hại* (`p_Bonf = 1,00`), hay *«phạm Thái Tuế `2027` hiếm gặp»* (`1/3` theo tuổi, `4/5` theo `4` trụ) |
 
 ---
 
@@ -82,7 +88,7 @@
 
 ```bash
 PYTHONPATH=. .venv/bin/python3 -m pytest tests/bat_tu_lab/ -q
-# Kết quả chuẩn sau Đợt 24: 66 passed (EXIT=0)
+# Kết quả chuẩn sau Đợt 27: 69 passed (EXIT=0)
 ```
 
 > Lưu ý: Bộ tệp này thuần nghiên cứu thực chứng (nằm hoàn toàn trong `docs/nghien-cuu-bat-tu/`, `scripts/bat_tu_lab/`, `tests/bat_tu_lab/`), **không chỉnh sửa** bất kỳ mã nguồn chạy sản phẩm (`engine/`, `core/`, `api/`, `client/`) nào. Danh sách vá lỗi mã thật sẽ được tách thành Pull Request (yêu cầu gộp mã) kỹ thuật riêng.

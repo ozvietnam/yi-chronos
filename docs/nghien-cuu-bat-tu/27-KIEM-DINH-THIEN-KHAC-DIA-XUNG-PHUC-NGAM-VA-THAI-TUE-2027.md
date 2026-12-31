@@ -6,7 +6,7 @@
 
 ## 1. Kết quả `TN61` — Các tín hiệu *"nặng ký"* truyền miệng đều không qua `Bonferroni m = 5`
 
-> **Định lý đồng nhất cực tính (phát hiện phụ):** Trong vòng `60` Hoa Giáp hợp lệ, mọi trụ đều có *Thiên can* và *Địa chi* cùng cực (cùng dương hoặc cùng âm), và mọi cặp *Lục Xung* cũng nối hai chi cùng cực. Vì thế, khi đã có *Lục Xung* địa chi, điều kiện *«khắc can cùng cực»* và *«khắc can bất kỳ»* là **trùng khít 100%** (trên cả `269` dòng sách cổ lẫn `518.400` bộ hợp lệ).
+> **Định lý đồng nhất cực tính (phát hiện phụ):** Trong vòng `60` Hoa Giáp hợp lệ, mọi trụ đều có *Thiên can* và *Địa chi* cùng cực (cùng dương hoặc cùng âm), và mọi cặp *Lục Xung* cũng nối hai chi cùng cực. Vì thế, khi đã có *Lục Xung* địa chi, điều kiện *«khắc can cùng cực»* và *«khắc can bất kỳ»* (khắc `2` chiều) là **trùng khít 100%** (trên cả `269` dòng sách cổ lẫn `518.400` bộ hợp lệ).
 
 ### 1.1. `5` phép thử chính trên lời bình vận (`Monte Carlo = 20.000`, `m = 5`)
 

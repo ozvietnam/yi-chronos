@@ -732,6 +732,9 @@ const doiGio1943Note = computed(() => {
       <p class="dv-note" data-test="xung-hop-base-rate-note">
         <em>Xung–Hợp–Hại trên 518.400 lá: mỗi phép Lục Xung, Lục Hợp hay Lục Hại xuất hiện ở 40,34% lá (liền kề 22,97%), 64,35% lá tự nhiên có ít nhất 1 cặp Xung hoặc Hại, Ngũ Hợp 46,29%, Thuần Dương/Âm 12,50%; chỉ Tam Hợp hoặc Tam Hội đủ 3 chi (4,86%) mới thật sự hiếm. (Tham chiếu cổ thư Trích Thiên Tủy: đại vận đơn chi có Lục Xung gắn với tỷ lệ vận thuận thấp hơn 29,14 điểm %, nhưng đây là quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực.)</em>
       </p>
+      <p class="dv-note" data-test="thai-tue-2027-base-rate-note">
+        <em>Tỷ lệ nền năm Đinh Mùi 2027 (518.400 lá): nếu chỉ xét trụ Năm (tuổi), đã có 33,33% dân số (1/3) trúng nhãn Trực/Xung/Hại/Hình (Mùi, Sửu, Tý, Tuất). Nếu quét cả 4 trụ: 80,25% (4/5) lá có ít nhất 1 trụ liên quan, 51,77% gặp Xung hoặc Hại, 12,63% gặp Thiên Khắc Địa Xung (Quý/Tân Sửu), 6,29% gặp Phục Ngâm. Trên 386 lời bình cổ thư Trích Thiên Tủy, Phục Ngâm, Tự Hình và Lục Hại đều không lệch khỏi ngẫu nhiên.</em>
+      </p>
 
       <!-- ── Cách Cục ────────────────────────────────────────────── -->
       <template v-if="batTuData.cach_cuc">
