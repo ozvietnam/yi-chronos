@@ -59,7 +59,22 @@ const CYCLES = [
 ];
 
 const activeId = ref("day");
+const activePhaseIdx = ref(0);
 const activeCycle = computed(() => CYCLES.find((c) => c.id === activeId.value) || CYCLES[0]);
+const activePhase = computed(() => activeCycle.value.phases[activePhaseIdx.value] || activeCycle.value.phases[0]);
+
+function selectCycle(id) {
+  activeId.value = id;
+  activePhaseIdx.value = 0;
+}
+
+// 4 cung tròn đồng tâm (gap nhỏ 6° giữa các pha) theo chiều kim đồng hồ bắt đầu từ đỉnh 12h.
+const QUAD_ARCS = [
+  { idx: 0, d: "M 57.1 9.1 A 45 45 0 0 1 98.9 50.9", lx: 78.7, ly: 29.3 },
+  { idx: 1, d: "M 98.9 57.1 A 45 45 0 0 1 57.1 98.9", lx: 78.7, ly: 78.7 },
+  { idx: 2, d: "M 50.9 98.9 A 45 45 0 0 1 9.1 57.1", lx: 29.3, ly: 78.7 },
+  { idx: 3, d: "M 9.1 50.9 A 45 45 0 0 1 50.9 9.1", lx: 29.3, ly: 29.3 },
+];
 </script>
 
 <template>
@@ -77,7 +92,7 @@ const activeCycle = computed(() => CYCLES.find((c) => c.id === activeId.value) |
         role="tab"
         :aria-selected="activeId === c.id"
         :class="['fc-tab', { 'is-active': activeId === c.id }]"
-        @click="activeId = c.id"
+        @click="selectCycle(c.id)"
       >
         {{ c.label }}
       </button>
@@ -85,13 +100,53 @@ const activeCycle = computed(() => CYCLES.find((c) => c.id === activeId.value) |
 
     <blockquote class="fc-quote">{{ activeCycle.quoteZh }}</blockquote>
 
-    <div class="fc-phases">
-      <div v-for="(p, idx) in activeCycle.phases" :key="p.name" class="fc-phase">
-        <span class="fc-phase-idx">{{ idx + 1 }}</span>
-        <div class="fc-phase-body">
-          <strong>{{ p.name }}</strong>
-          <span>{{ p.note }}</span>
+    <div class="fc-body-grid">
+      <div class="fc-dial-wrap">
+        <svg class="fc-dial-svg" viewBox="0 0 108 108" width="108" height="108" aria-hidden="true">
+          <circle class="fc-dial-inner" cx="54" cy="54" r="29" stroke-width="1.2" />
+          <path
+            v-for="arc in QUAD_ARCS"
+            :key="arc.idx"
+            :d="arc.d"
+            fill="none"
+            stroke-width="8"
+            stroke-linecap="round"
+            :class="['fc-dial-arc', { 'is-active': activePhaseIdx === arc.idx }]"
+            @click="activePhaseIdx = arc.idx"
+          />
+          <text
+            v-for="arc in QUAD_ARCS"
+            :key="`n-${arc.idx}`"
+            :x="arc.lx"
+            :y="arc.ly"
+            text-anchor="middle"
+            dominant-baseline="central"
+            :class="['fc-dial-num', { 'is-active': activePhaseIdx === arc.idx }]"
+          >
+            {{ arc.idx + 1 }}
+          </text>
+        </svg>
+        <div class="fc-dial-center" aria-hidden="true">
+          <strong class="fc-dial-step">{{ activePhaseIdx + 1 }}/4</strong>
+          <span class="fc-dial-name">{{ activePhase.name }}</span>
         </div>
+      </div>
+
+      <div class="fc-phases">
+        <button
+          v-for="(p, idx) in activeCycle.phases"
+          :key="p.name"
+          type="button"
+          :aria-pressed="activePhaseIdx === idx"
+          :class="['fc-phase', { 'is-active': activePhaseIdx === idx }]"
+          @click="activePhaseIdx = idx"
+        >
+          <span class="fc-phase-idx">{{ idx + 1 }}</span>
+          <div class="fc-phase-body">
+            <strong>{{ p.name }}</strong>
+            <span>{{ p.note }}</span>
+          </div>
+        </button>
       </div>
     </div>
 
@@ -155,14 +210,78 @@ const activeCycle = computed(() => CYCLES.find((c) => c.id === activeId.value) |
   line-height: 1.5;
   color: var(--read-heading, #f3e6c8);
 }
+.fc-body-grid {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.fc-dial-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin: 0 auto;
+}
+.fc-dial-svg {
+  width: 108px;
+  height: 108px;
+  display: block;
+}
+.fc-dial-inner {
+  fill: var(--read-surface, #1c1611);
+  stroke: var(--read-border, rgba(232, 190, 90, 0.21));
+}
+.fc-dial-arc {
+  stroke: var(--read-border, rgba(232, 190, 90, 0.28));
+  cursor: pointer;
+  transition: stroke 220ms ease;
+}
+.fc-dial-arc.is-active {
+  stroke: var(--read-han, #e8be5a);
+}
+.fc-dial-num {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--read-text-dim, #bfa98b);
+  pointer-events: none;
+}
+.fc-dial-num.is-active {
+  fill: var(--read-han, #e8be5a);
+}
+.fc-dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 26px;
+  pointer-events: none;
+}
+.fc-dial-step {
+  font-size: 0.78rem;
+  color: var(--read-heading, #f3e6c8);
+  font-variant-numeric: tabular-nums;
+}
+.fc-dial-name {
+  font-size: 0.66rem;
+  line-height: 1.2;
+  color: var(--read-text-dim, #bfa98b);
+}
 .fc-phases {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 @media (max-width: 640px) {
-  .fc-phases {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .fc-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-dial-arc {
+    transition: none;
   }
 }
 .fc-phase {
@@ -173,6 +292,12 @@ const activeCycle = computed(() => CYCLES.find((c) => c.id === activeId.value) |
   border-radius: 8px;
   background: var(--read-surface, #1c1611);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  text-align: left;
+  cursor: pointer;
+}
+.fc-phase.is-active {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
 }
 .fc-phase-idx {
   width: 17px;
