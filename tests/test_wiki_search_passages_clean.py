@@ -180,3 +180,25 @@ def test_filter_public_concepts_cleans_9190_and_ocr_tags() -> None:
     assert "engine v2" not in c9190["thuan_viet_giai"].lower()
     assert "ocr-nghi" not in c5747["tags_json"]
     assert "nhập liệu/ocr" not in c8003["thuan_viet_giai"].lower()
+
+
+def test_clean_public_passage_text_blocks_cross_ref_and_is_linear_time() -> None:
+    import time
+
+    sample = (
+        "Quẻ Mông mở sáng. "
+        "Xem cross-ref mục 12 và safety_check.py (ho_warning, yi_lexicon, engine sage). "
+        "Giữ lại lời kinh."
+    )
+    cleaned = clean_public_passage_text(sample)
+    for bad in ("cross-ref", "safety_check.py", "ho_warning", "yi_lexicon", "engine sage"):
+        assert bad not in cleaned.lower(), (bad, cleaned)
+    assert "Quẻ Mông mở sáng." in cleaned
+    assert "Giữ lại lời kinh." in cleaned
+
+    adv_paren = "a" + (" " * 40000) + "(Iron Rule #4)"
+    adv_semi = "a" + (" " * 40000) + "; cross-ref foo"
+    t0 = time.perf_counter()
+    clean_public_passage_text(adv_paren)
+    clean_public_passage_text(adv_semi)
+    assert (time.perf_counter() - t0) < 0.2

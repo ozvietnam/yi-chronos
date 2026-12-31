@@ -223,12 +223,17 @@ def _dec(s, default=None):
 _STRICT_DEV_TRIGGERS = (
     "iron rule",
     "cross-link",
+    "cross-ref",
     "commit message",
     "founder_",
     "engine/",
     "engine v1",
     "engine v2",
     "engine v3",
+    "engine sage",
+    "safety_check.py",
+    "ho_warning",
+    "yi_lexicon",
     "qwen-vl",
     "ocr-nghi",
     "nhập liệu/ocr",
@@ -237,14 +242,13 @@ _STRICT_DEV_TRIGGERS = (
     "project lexicon",
     "paradigm",
 )
-_PAREN_IRON_RULE_RE = re.compile(r"\s*\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_PAREN_IRON_RULE_RE = re.compile(r"\([ \t]*Iron[ \t]+Rule[^()]*\)", re.IGNORECASE)
 _PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
 )
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
-_SEMICOLON_SPLIT_RE = re.compile(r"\s*;\s*")
 _TRAILING_DANGLING_WORDS = frozenset({"theo", "của", "cho", "với", "tại", "như", "và", "hoặc", "("})
 _TRAILING_SEPS = " \t,:;—–-"
 
@@ -312,7 +316,7 @@ def _clean_mutated_line(line: str) -> str:
                 kept_sents.append(sent)
                 continue
             if ";" in sent:
-                kept_parts = [p for p in _SEMICOLON_SPLIT_RE.split(sent) if p.strip() and not _has_dev_trigger(p)]
+                kept_parts = [p.strip() for p in sent.split(";") if p.strip() and not _has_dev_trigger(p)]
                 if kept_parts:
                     joined = "; ".join(kept_parts)
                     if not joined.endswith((".", "!", "?")):
