@@ -26,7 +26,7 @@ Mở đầu **Quyển Thượng**, Khổng Tử giảng nguồn gốc Đạo th�
 - **2. Phục Hy:** Nối nghiệp Toại Hoàng, chuyên tâm quán sát trời đất vạch **Bát Quái** làm pháp lệnh trị dân *không viết chữ mà chỉ dùng nét vẽ tượng hình* (*Phục Hy phương nha Thương Tinh tác Dịch vô thư*).
 - **3. Chu Văn Vương:** Tăng thông **8 × 8 = 64 tiết**, chuyển tự **384 hào** ứng với mệnh của **35 bậc quân chủ** trong đại quỹ **31.920 năm**, kèm hệ thống **42 vua thuần đức gồm 7 bậc** (*3 pháp Thiên, 4 pháp Địa*, mỗi quỹ **760 năm**) nối *Càn* làm đầu và *Khôn* làm cuối.
 - **4. Khổng Tử:** Hoạch Lân, làm **Thập Dực** mở sáng kinh điển *(Trịnh chú gọi Khổng Tử là Thủy Tinh vì đạo đức thông đạt như nước)*.
-- **Hệ Tượng Trời Đất Của Bát Quái Trong Quyển Thượng:** Khảo sát điềm ứng đổi triều qua tám quẻ: **Cấn** thuộc tứ quý Tây Bắc Mộc; **Đoài** chủ Kim tinh; **Khảm** chủ Nguyệt và Thủy *(hỗ thể Chấn Cấn động cao như núi, mất ngôi thì đất nứt núi sụp quỷ khóc đêm)*; **Càn** chủ Vua cầm trục Đẩu *(bố quyền sang Chấn – Tốn)*; **Ly** chủ phương Nam Xích Đế *(lòng sáng hợp Thái Vi)*; **Khôn** giữ chữ *Tẫn Mã Chi Trinh* (ngựa cái bền vững hành đất không bờ).
+- **Hệ Tượng Trời Đất Của Bát Quái Trong Quyển Thượng:** Khảo sát điềm ứng đổi triều qua tám quẻ: **Cấn** thuộc tứ quý Đông Bắc Thổ *(kẻ thay thế khởi ở Tây Bắc lấy Mộc làm họ vì Mộc khắc Thổ)*; **Đoài** chủ Kim tinh; **Khảm** chủ Nguyệt và Thủy *(hỗ thể Chấn Cấn động cao như núi, mất ngôi thì đất nứt núi sụp quỷ khóc đêm)*; **Càn** chủ Vua cầm trục Đẩu *(bố quyền sang Chấn – Tốn)*; **Ly** chủ phương Nam Xích Đế *(lòng sáng hợp Thái Vi)*; **Khôn** giữ chữ *Tẫn Mã Chi Trinh* (ngựa cái bền vững hành đất không bờ).
 
 ---
 
@@ -87,7 +87,7 @@ Mở đầu **Quyển Hạ**, **Thông Quái Nghiệm** định chuẩn năm tr�
 | **Tốn · Đông Nam** | **Lập Hạ** *(Giờ Ăn)* | **Thanh khí** | Gió dữ bẻ gãy cây | Vật thương dân bệnh thấp | Bất chí → cuồng phong bốc mái bay cát; Tiến Hạ Chí → gió gãy cây; Thoái → *Manh Phong* loạn |
 | **Ly · Nam** | **Hạ Chí** *(Chính Ngọ)* | **Xích khí** | Muôn vật nửa chết | Đất đỏ khô ngàn dặm | Bất chí → thiếu nắng đông không băng dân đau mắt; Tiến Lập Thu → khởi binh; Thoái → nhật thực |
 | **Khôn · Tây Nam** | **Lập Thu** *(Bô Thời)* | **Hoàng khí** | Muôn vật nửa chết | Động đất rung chuyển | Bất chí → động đất trâu dê chết nhiều; Tiến Thu Phân → sông lúc cạn lúc đầy; Thoái → nứt đất |
-| **Đoài · Tây** | **Thu Phân** *(Hoàng Hôn)* | **Bạch khí** | Muôn vật chẳng sinh | Hổ dữ hại người | Bất chí → sương sớm cây rụng dân ghẻ lở; Tiến Lập Đông → hổ sói hại đầm; Thoái → đầm cạn |
+| **Đoài · Tây** | **Thu Phân** *(bản Tứ Khố ghi khuyết chữ sau Nhật)* | **Bạch khí** | Muôn vật chẳng sinh | Hổ dữ hại người | Bất chí → sương sớm cây rụng dân ghẻ lở; Tiến Lập Đông → hổ sói hại đầm; Thoái → đầm cạn |
 
 - **Mạch kết Bát Quái Quyển Hạ:** Chẳng thuận Trời Đất, bỏ chức Vua Tôi thì **Càn Khôn** biến động; chẳng kính Tông Miếu Xã Tắc thì **Chấn Tốn** biến gió lốc sét đánh; vào núi đầm trái mùa thì **Cấn** sụp núi cạn đầm; vợ chồng mất đạo đại thần bất lương thì **Ly Khảm** biến nhật nguyệt mờ tối — tất cả quy về *Bát Quái biến tượng giai tại ư Kỷ*!
 
@@ -97,7 +97,7 @@ Mở đầu **Quyển Hạ**, **Thông Quái Nghiệm** định chuẩn năm tr�
 
 ## Quyển Hạ (Phần 2) · Thập Nhị Tiêu Tức Hậu Quý (3 Tháng Bất Chí) & Phương Trình Tính Ngày Kỳ Ứng
 
-Không dừng ở 8 tiết chính, **Thông Quái Nghiệm** đặt thêm lớp kiểm tra tinh vi bằng **12 quẻ Tiêu Tức** (*mỗi mùa 3 tháng lấy 3 quẻ: Xuân = Thái · Đại Tráng · Quải; Hạ = Càn · Cấu · Độn; Thu = Bĩ · Quan · Bác; Đông = Khôn · Phục · Lâm* — chú Trịnh Huyền lưu ý lấy **chính hào 9/3 và thượng 6/9** để đo thực khí):
+Không dừng ở 8 tiết chính, **Thông Quái Nghiệm** đặt thêm lớp kiểm tra tinh vi bằng **12 quẻ Tiêu Tức** (*mỗi mùa 3 tháng lấy 3 quẻ: Xuân = Thái · Đại Tráng · Quải; Hạ = Càn · Cấu · Độn; Thu = Bĩ · Quan · Bác; Đông = Khôn · Phục · Lâm* — chú Trịnh Huyền lưu ý lấy **hào Tam (9/3 hoặc 6/3) và Thượng hào (6/9)** để đo thực khí):
 
 - **Bốn Mùa Hậu Khí Toàn Quý (Cả 3 Quẻ Liên Tiếp Đều Bất Chí):**
 - **Xuân Tam Nguyệt:** Nhật thực vô quang, vua mất chính bề tôi mưu phản; *Bạch khí* ứng kỳ **120 ngày** ở cung xung *(nếu trừng trị kẻ mưu gian thì tai tự giảm)*.
@@ -145,7 +145,7 @@ Bước sang **Quẻ Chấn (Phương Đông Mộc)**, khí Dương bốc mạnh
 | **Tiểu Mãn** *(Chấn Lục Ngũ · Mão)* | Chim sẻ nhỏ tập bay, dế trũi kêu | **3 thước 4 tấc** | Thượng Dương vân **Thất Tinh** *(đỏ rực xoay vòng)* | **Túc Thái Dương** hư → đại tang, trước lụt sau hạn, co rút gân; thực → khí xông sưng | **Tiểu Tuyết** *(Yên)* |
 | **Mang Chủng** *(Chấn Thượng Lục · Tỵ)* | Giun đất bò lên mặt đất | **2 thước 4 phân** *(Hậu Hán Thư: 2t 4 tấc 4p)* | Trường Dương vân *(sắc đỏ mịt mù)* | **Túc Thái Dương** hư → cuồng lệnh, huyết tý; thực → choáng váng nhức đầu | **Đại Tuyết** *(Tề / Ngô Việt)* |
 
-- **Tứ Khố chú giải tại Cốc Vũ & Lập Hạ:** Sáu hào hỗ thể ĐOÀI của **Chấn Lục Tam** giải thích vì sao mất hòa khí thì thủy sản hư hại và sinh dịch hoắc loạn; còn tại **Lập Hạ** sao Chủy gặp Khảm hỗn tạp với Ngọ Hỏa nên mây mang sắc tím đỏ như chuỗi ngọc châu!
+- **Tứ Khố chú giải tại Cốc Vũ & Lập Hạ:** **Chấn Lục Tam** ứng với hào **Đoài** và **hỗ thể Khảm**, giải thích vì sao mất hòa khí thì thủy sản hư hại và sinh dịch hoắc loạn; còn tại **Lập Hạ** sao Chủy gặp Khảm hỗn tạp với Ngọ Hỏa nên mây mang sắc tím đỏ như chuỗi ngọc châu!
 
 ---
 

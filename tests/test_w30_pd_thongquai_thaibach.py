@@ -201,7 +201,7 @@ def test_w30_thongquai_and_thaibach_domain_markers() -> None:
         "Thủy Bình",
         "Địa Thính",
         "Tỳ Sa Môn Thiên Vương",
-        "Kỳ Giản Khả Dung Kiếm",
+        "Kỳ Gian Khả Dung Kiếm",
         "Giao Chỉ",
         "1.800 Cục",
         "Thiên Bồng",
