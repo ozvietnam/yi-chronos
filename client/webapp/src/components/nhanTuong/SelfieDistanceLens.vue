@@ -115,25 +115,25 @@ const activePoint = computed(() => {
 
     <div class="sdl-visuals">
       <figure class="sdl-fig">
-        <svg viewBox="0 0 120 128" width="120" height="128" role="img" aria-label="Hình minh họa độ nở vùng mũi theo cự ly">
+        <svg viewBox="0 0 136 128" width="136" height="128" role="img" aria-label="Hình minh họa độ nở vùng mũi theo cự ly">
           <!-- Khuôn mặt chuẩn -->
-          <ellipse cx="60" cy="64" rx="40" ry="50" class="sdl-face-outline" />
+          <ellipse cx="68" cy="64" rx="40" ry="50" class="sdl-face-outline" />
           <!-- Hai mắt -->
-          <ellipse cx="42" cy="52" rx="7" ry="4" class="sdl-eye" />
-          <ellipse cx="78" cy="52" rx="7" ry="4" class="sdl-eye" />
-          <circle cx="42" cy="52" r="2" class="sdl-pupil" />
-          <circle cx="78" cy="52" r="2" class="sdl-pupil" />
+          <ellipse cx="50" cy="52" rx="7" ry="4" class="sdl-eye" />
+          <ellipse cx="86" cy="52" rx="7" ry="4" class="sdl-eye" />
+          <circle cx="50" cy="52" r="2" class="sdl-pupil" />
+          <circle cx="86" cy="52" r="2" class="sdl-pupil" />
           <!-- Sống mũi co giãn theo phối cảnh -->
           <path
-            :d="`M 60 44 L ${(60 - noseHalfWidth).toFixed(1)} 78 Q 60 85 ${(60 + noseHalfWidth).toFixed(1)} 78 Z`"
+            :d="`M 68 44 L ${(68 - noseHalfWidth).toFixed(1)} 78 Q 68 85 ${(68 + noseHalfWidth).toFixed(1)} 78 Z`"
             class="sdl-nose"
             :class="{ 'is-warn': isDistorted }"
           />
           <!-- Đường nét đứt chuẩn 1,5 m -->
-          <line x1="48" y1="86" x2="72" y2="86" class="sdl-ref-line" />
+          <line x1="56" y1="86" x2="80" y2="86" class="sdl-ref-line" />
           <!-- Miệng -->
-          <path d="M 46 95 Q 60 100 74 95" class="sdl-mouth" />
-          <text x="60" y="122" text-anchor="middle" class="sdl-svg-cap">
+          <path d="M 54 95 Q 68 100 82 95" class="sdl-mouth" />
+          <text x="68" y="122" text-anchor="middle" class="sdl-svg-cap">
             Mũi: {{ inflationLabel }}
           </text>
         </svg>
@@ -244,9 +244,14 @@ const activePoint = computed(() => {
   width: 100%;
   accent-color: var(--read-han, #e8be5a);
 }
+.sdl-slider-row input[type="range"]:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 .sdl-visuals {
   display: grid;
-  grid-template-columns: 124px 1fr;
+  grid-template-columns: 140px 1fr;
   gap: 10px;
   align-items: center;
 }

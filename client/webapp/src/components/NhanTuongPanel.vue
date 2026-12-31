@@ -27,6 +27,7 @@ import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
 import VoiceReadingPrompts from "./nhanTuong/VoiceReadingPrompts.vue";
 import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
+import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1186,6 +1187,10 @@ onBeforeUnmount(() => {
                 <li><strong>Cách chụp chuẩn:</strong> Đặt máy cách mặt khoảng <strong>1,5 m</strong> ngang tầm mắt, ánh sáng ban ngày đều hai bên.</li>
               </ul>
             </details>
+            <details class="nt-mini-details nt-selfie-drawer">
+              <summary>Thử thanh trượt: Vì sao ảnh chụp gần làm lệch tỷ lệ mũi?</summary>
+              <SelfieDistanceLens />
+            </details>
             <details class="nt-mini-details nt-ngunhac-drawer">
               <summary>Bản đồ tương tác: Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân)</summary>
               <NguNhacTuDocGuide />
@@ -1523,7 +1528,7 @@ onBeforeUnmount(() => {
 
       <div class="nt-submit-row">
         <button type="submit" class="nt-btn-primary" :disabled="loading">
-          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích theo Hình < Khí < Thần < Tâm" }}
+          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích: Hình < Khí < Thần < Tâm" }}
         </button>
       </div>
     </form>
@@ -2050,6 +2055,7 @@ onBeforeUnmount(() => {
 .nt-warn-text { color: var(--read-han, #e8be5a); font-size: 0.84rem; margin: 6px 0 0; }
 .nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
 @media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
+@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.76rem, 3.6vw, 0.88rem); padding: 11px 10px; white-space: nowrap; } }
 .nt-optional-manual, .nt-channel-details {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;

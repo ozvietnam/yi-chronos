@@ -217,6 +217,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert len({m["slug"] for m in b9_idx["monographs"]}) == 8
     for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
         assert bad not in b9_md.lower(), f"b9 còn sót {bad!r}"
+        assert bad not in json.dumps(b9_idx, ensure_ascii=False).lower(), f"b9_idx còn sót {bad!r}"
     assert b9_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 8
     _walk(b9_idx, path="nhan-tuong-charles-bell-giai-phau-1844-pd")
     b9_pdf = ROOT / b9_man["published_pdf"]
@@ -237,6 +238,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert len({m["slug"] for m in b10_idx["monographs"]}) == 6
     for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
         assert bad not in b10_md.lower(), f"b10 còn sót {bad!r}"
+        assert bad not in json.dumps(b10_idx, ensure_ascii=False).lower(), f"b10_idx còn sót {bad!r}"
     assert b10_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
     _walk(b10_idx, path="nhan-tuong-lavater-pocket-1817-pd")
     b10_pdf = ROOT / b10_man["published_pdf"]
