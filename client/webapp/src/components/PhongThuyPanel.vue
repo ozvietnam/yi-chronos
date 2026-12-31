@@ -426,7 +426,7 @@ async function runXongDat() {
             <p class="pt-muted">{{ dtResult.la_ban.boundary_note }}</p>
             <p class="pt-muted" data-test="la-ban-base-rate-note">
               Thực nghiệm hình học 360°: 40,00% vòng la bàn (144°) nằm vùng Kiêm hướng (33,33%) hoặc Đại Không Vong (6,67%) — nên hoàn toàn thường gặp.
-              Tại Hà Nội (−1,5°), quên trừ độ lệch từ làm 10,00% hướng nhà đổi Sơn; nếu đo sai lệch ±3°, vùng sát ranh đổi Sơn tới 31,37% (so với 5,75% ở chính hướng).
+              Tại Hà Nội (−1,5°), quên trừ độ lệch từ làm 10,00% hướng nhà đổi Sơn; nếu sai số đo ngẫu nhiên có độ lệch chuẩn σ = 3° (phân bố chuẩn), vùng sát ranh đổi Sơn tới 31,37% (so với 5,75% ở chính hướng).
             </p>
           </article>
 
