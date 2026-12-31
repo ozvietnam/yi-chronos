@@ -133,6 +133,38 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     expect(src).toContain("min-height: 44px");
     expect(src).toContain("overflow-x: auto");
 
+    expect(host.textContent).toContain("20/20");
+
+    // Chuyển cặp trước/sau bằng nút điều hướng (gồm vòng lặp 20/20 → 1/20 → 20/20)
+    const prevBtn = host.querySelector('button[aria-label="Cặp trước"]');
+    const nextBtn = host.querySelector('button[aria-label="Cặp sau"]');
+    nextBtn.click();
+    await nextTick();
+    expect(host.textContent).toContain("1/20");
+    prevBtn.click();
+    await nextTick();
+    expect(host.textContent).toContain("20/20");
+
+    // Tìm tiếng Việt không dấu (gồm đ/Đ)
+    const search = host.querySelector("input.ewb-search");
+    search.value = "dai hoc";
+    search.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(1);
+    expect(host.textContent).toContain("Lễ Ký · Đại Học");
+    expect(host.textContent).toContain("1/1");
+
+    // Trạng thái không khớp và xóa lọc
+    search.value = "khongtontai999";
+    search.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(0);
+    expect(host.textContent).toContain("0/0");
+    expect(host.textContent).toContain("Không tìm thấy cặp đối chiếu");
+    host.querySelector('button[aria-label="Xóa từ khóa tìm kiếm"]').click();
+    await nextTick();
+    expect(host.querySelectorAll("button.ewb-tab")).toHaveLength(20);
+
     app.unmount();
     host.remove();
   });
