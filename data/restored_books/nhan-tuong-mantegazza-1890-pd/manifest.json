@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-mantegazza-1890-pd",
+  "title_vi": "Biểu cảm & Thực chứng (Paolo Mantegazza, 1890)",
+  "title_orig": "Physiognomy and Expression (1890)",
+  "author": "Paolo Mantegazza (1831–1910) · Walter Scott, London · Internet Archive",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-mantegazza-1890-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/physiognomyexpre00mantuoft",
+    "https://archive.org/download/physiognomyexpre00mantuoft/physiognomyexpre00mantuoft_djvu.txt"
+  ],
+  "monograph_count": 8,
+  "total_pages": 11,
+  "pdf_bytes": 354706,
+  "chars": 12315
+}
