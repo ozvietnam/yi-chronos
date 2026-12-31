@@ -261,6 +261,25 @@ def _fetch_now(now: datetime) -> dict[str, object]:
     return result
 
 
+def get_earth_position(timestamp: datetime) -> dict[str, object]:
+    """Lấy riêng vector Trái Đất (COMMAND=399) cho `/api/compare-basic` (1 lời gọi NASA thay vì 8)."""
+    moment = _minute(timestamp)
+    earth_spec = next(spec for spec in PLANETS if spec["id"] == "399")
+    try:
+        vector = _query_planet(earth_spec["id"], moment, timeout=min(10.0, _ROUND_DEADLINE_S))
+        return {
+            "timestamp_utc": moment.isoformat().replace("+00:00", "Z"),
+            "source": "NASA/JPL Horizons",
+            "reference_frame": "heliocentric ecliptic J2000, geometric vectors, AU-D",
+            "stale": False,
+            "planets": [{**earth_spec, **vector}],
+        }
+    except Exception:
+        fallback = _fallback_positions(moment)
+        earth_fb = [p for p in fallback["planets"] if p.get("id") == "399"]
+        return {**fallback, "planets": earth_fb}
+
+
 def get_planet_positions(timestamp: datetime | None = None) -> dict[str, object]:
     """Vị trí 8 hành tinh. Không truyền `timestamp` = "bây giờ" (có đệm 10 phút).
 

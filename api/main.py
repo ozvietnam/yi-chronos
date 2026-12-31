@@ -57,7 +57,7 @@ from api.schemas import (
     LucHaoSaveCaseRequest,
     PersonalProfileRequest,
 )
-from collectors.jpl_horizons import get_planet_positions
+from collectors.jpl_horizons import get_earth_position, get_planet_positions
 from collectors.noaa_swpc import get_current_kp
 from core import doi_gio
 from core.chronos import calculate_chronos_state, parse_local_datetime
@@ -1564,7 +1564,7 @@ def compare_basic(request: CompareBasicRequest) -> dict[str, object]:
     local_dt = _parse_required_local_datetime(birth_str, request.timezone)
     utc_dt = local_dt.astimezone(timezone.utc)
     chronos = calculate_chronos_state(birth_str, request.timezone)
-    planets = get_planet_positions(utc_dt)
+    planets = get_earth_position(utc_dt)
 
     earth = next((planet for planet in planets.get("planets", []) if planet.get("name_vi") == "Trái Đất"), None)
     moon_name_map = {
