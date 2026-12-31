@@ -73,11 +73,11 @@ LUC_THAN_NAMES = {
 }
 
 LUC_THAN_DESCRIPTIONS = {
-    "H": "Đồng hành với TA — bè đảng, vây cánh, liên kết, tổ hợp.",
-    "P": "Sanh nhập TA — quý nhân, cơ may, thời vận tốt, mẫu thân, lành sự.",
-    "C": "TA sanh xuất — phải chi ra (sức lực, tiền tài), lo âu, tính toán; với TA nữ là con cái.",
-    "Q": "Khắc nhập TA — vận thời xấu, chướng ngại, hung sự; với TA nữ là chồng, với TA nam là con.",
-    "T": "TA khắc xuất — tiền tài, thu nhập; với TA nam là vợ.",
+    "H": "Đồng hành với Quẻ Chủ — bè bạn, liên kết, tổ hợp.",
+    "P": "Sinh nhập Quẻ Chủ — quý nhân, cơ may, thời vận tốt, mẫu thân, việc lành.",
+    "C": "Quẻ Chủ sinh xuất — phải chi ra (sức lực, tiền tài), lo âu, tính toán; với mệnh nữ là con cái.",
+    "Q": "Khắc nhập Quẻ Chủ — vận thời xấu, chướng ngại, việc bất lợi; với mệnh nữ là chồng, với mệnh nam là con.",
+    "T": "Quẻ Chủ khắc xuất — tiền tài, thu nhập; với mệnh nam là vợ.",
 }
 
 

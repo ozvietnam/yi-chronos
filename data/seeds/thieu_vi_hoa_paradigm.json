@@ -41,7 +41,16 @@
     "_paradigm": "Trạng thái QUẺ phản ánh tâm thái + hoàn cảnh user lúc cast",
     "du_hon": {
       "y_nghia": "Hồn đang DI CHUYỂN — không ổn định, đang tan tác",
-      "8_que_du_hon": ["Hỏa Địa Tấn", "Lôi Sơn Tiểu Quá", "Thiên Thủy Tụng", "Trạch Phong Đại Quá", "Hỏa Thủy Vị Tế", "Phong Lôi Ích", "Sơn Phong Cổ", "Phong Lôi Ích (bản 2)"],
+      "8_que_du_hon": [
+        "Hỏa Địa Tấn",
+        "Trạch Phong Đại Quá",
+        "Phong Trạch Trung Phu",
+        "Thủy Thiên Nhu",
+        "Địa Hỏa Minh Di",
+        "Thiên Thủy Tụng",
+        "Sơn Lôi Di",
+        "Lôi Sơn Tiểu Quá"
+      ],
       "y_nghia_doc": [
         "Quẻ Du Hồn xuất hiện = đương sự đang BÔN BA, chuẩn bị TRỞ VỀ",
         "Đoán hôn nhân: gặp Du Hồn = mối tình lâu dài đang tan",
@@ -52,7 +61,16 @@
     },
     "quy_hon": {
       "y_nghia": "Hồn ĐÃ TRỞ VỀ — quay về nơi xuất phát, hoàn thành chu kỳ",
-      "8_que_quy_hon": ["Hỏa Thiên Đại Hữu", "Lôi Trạch Quy Muội", "Thiên Hỏa Đồng Nhân", "Trạch Lôi Tùy", "Hỏa Sơn Lữ (?)", "Phong Sơn Tiệm", "Sơn Lôi Di", "Phong Sơn Tiệm (bản 2)"],
+      "8_que_quy_hon": [
+        "Hỏa Thiên Đại Hữu",
+        "Trạch Lôi Tùy",
+        "Phong Sơn Tiệm",
+        "Thủy Địa Tỷ",
+        "Địa Thủy Sư",
+        "Thiên Hỏa Đồng Nhân",
+        "Sơn Phong Cổ",
+        "Lôi Trạch Quy Muội"
+      ],
       "y_nghia_doc": [
         "Quẻ Quy Hồn = đã hoàn thành 1 chu kỳ, trở về nơi cũ",
         "Đoán việc lâu dài = sắp kết thúc, định hình",

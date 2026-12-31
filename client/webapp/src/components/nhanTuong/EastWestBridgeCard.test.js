@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
-  it("chuyển đúng 7 cặp phủ kín 14 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
+  it("chuyển đúng 9 cặp phủ kín 18 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(EastWestBridgeCard);
@@ -13,7 +13,7 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
 
     const tabs = [...host.querySelectorAll("button.ewb-tab")];
-    expect(tabs).toHaveLength(7);
+    expect(tabs).toHaveLength(9);
     expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.textContent).toContain("Darwin (1872 · Ch.VI)");
     expect(host.textContent).toContain("Rãnh mũi–má");
@@ -47,6 +47,16 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
     expect(host.textContent).toContain("Mantegazza (1890)");
     expect(host.textContent).toContain("Pocket Lavater (1817)");
+
+    tabs[7].click();
+    await nextTick();
+    expect(host.textContent).toContain("Nhân Vật Chí");
+    expect(host.textContent).toContain("Francis Warner, M.D. (London, 1885)");
+
+    tabs[8].click();
+    await nextTick();
+    expect(host.textContent).toContain("Lễ Ký · Nhạc Ký");
+    expect(host.textContent).toContain("Hermann von Helmholtz (1895");
 
     expect(host.textContent).not.toMatch(
       /t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|FACS/,

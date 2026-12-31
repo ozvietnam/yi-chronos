@@ -194,8 +194,9 @@ def search_cjk_unified(
     school: str = "",
     limit: int = 20,
     db_path: Path | None = None,
+    include_private_passages: bool = False,
 ) -> dict[str, Any]:
-    """Tìm xuyên từ điển 4 cột PUBLIC-DOMAIN, bảng `passages` và bảng `tabular_verses`."""
+    """Tìm xuyên từ điển 4 cột PUBLIC-DOMAIN; `passages`/`tabular_verses` chỉ mở khi `include_private_passages=True` (fail-closed)."""
     clean_q = unicodedata.normalize("NFC", str(query or "")[:MAX_QUERY_LEN]).strip()
     clean_school = str(school or "").strip().lower()[:40]
     safe_limit = max(1, min(int(limit), MAX_LIMIT))
@@ -223,6 +224,12 @@ def search_cjk_unified(
         for item in (lex_res.get("items") or [])
         if not _is_blocked_campbell(
             item.get("han_co"),
+            item.get("viet_han_viet"),
+            item.get("viet_giai_nghia"),
+            item.get("false_friend_vi"),
+            item.get("false_friend_zh"),
+            item.get("modern_bridge_vi"),
+            item.get("source_origin"),
             item.get("han_viet"),
             item.get("nghia_viet"),
             item.get("source_note_vi"),
@@ -234,13 +241,14 @@ def search_cjk_unified(
     passage_hits: list[dict[str, Any]] = []
     verse_hits: list[dict[str, Any]] = []
 
-    conn = _open_ro_db(target_db)
-    if conn is not None:
-        try:
-            passages_avail, passage_hits = _search_passages(conn, clean_q, limit=safe_limit)
-            verses_avail, verse_hits = _search_tabular_verses(conn, clean_q, limit=safe_limit)
-        finally:
-            conn.close()
+    if include_private_passages:
+        conn = _open_ro_db(target_db)
+        if conn is not None:
+            try:
+                passages_avail, passage_hits = _search_passages(conn, clean_q, limit=safe_limit)
+                verses_avail, verse_hits = _search_tabular_verses(conn, clean_q, limit=safe_limit)
+            finally:
+                conn.close()
 
     return {
         "query": clean_q,

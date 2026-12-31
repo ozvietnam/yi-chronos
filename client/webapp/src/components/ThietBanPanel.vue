@@ -432,6 +432,16 @@ async function runSearch() {
         <span :class="item.vi ? 'tb-dv-orig' : 'tb-zh'"> {{ item.zh }}</span>
       </li>
     </ul>
+
+    <div class="tb-pdf-box" aria-label="Ấn phẩm PDF thực chứng Thiết Bản và Kỳ Môn">
+      <span class="tb-muted">Nghiên cứu công cộng (4 chuyên khảo · 10 trang A4):</span>
+      <a
+        class="tb-pdf-link"
+        href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Thiết Bản &amp; Kỳ Môn Thực Chứng v1.0</a>
+    </div>
   </section>
 </template>
 
@@ -611,4 +621,22 @@ async function runSearch() {
 .tb-zh { font-size: 1.02rem; color: var(--read-han); }
 .tb-muted { color: var(--read-text-dim); font-size: 0.82rem; }
 .tb-list { padding-left: 18px; font-size: 0.88rem; color: var(--read-text-soft); display: flex; flex-direction: column; gap: 6px; }
+.tb-pdf-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-surface-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tb-pdf-link {
+  color: var(--read-han);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 </style>
