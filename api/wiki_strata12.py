@@ -199,6 +199,8 @@ def _clean_public_overview_text(text: str) -> str:
     s = re.sub(r"[ \t]{2,}", " ", s)
     s = s.replace("Đông Y đợt biên soạn Nội Kinh", "Đông Y Nội Kinh")
     s = s.replace("vòng vòng 12 chi", "vòng 12 chi")
+    s = s.replace("Vòng vòng ngũ hành", "Vòng ngũ hành")
+    s = s.replace("vòng vòng ngũ hành", "vòng ngũ hành")
     s = s.replace("bất đồng mẫu Canh/Nhâm=true", "có bất đồng mẫu Canh/Nhâm")
     s = s.replace("khi bất đồng mẫu Canh/Nhâm", "khi có bất đồng mẫu Canh/Nhâm")
     s = s.replace("trong engine.", "trong bộ tính toán.")
@@ -223,6 +225,9 @@ def _clean_public_overview_text(text: str) -> str:
     s = s.replace("và kiểm chứng.", "và kiểm chứng tự động.")
     s = s.replace("(nhóm nghiên cứu Bát Tự &.", "(nhóm nghiên cứu Bát Tự).")
     s = s.replace("trực tiếp tại.", "trực tiếp tại kho đối chiếu nội bộ.")
+    s = s.replace("Trích trực tiếp từ và (TN21", "Trích trực tiếp từ hồ sơ kiểm chứng đối chiếu (TN21")
+    s = s.replace("đợt biên soạn )", "đợt biên soạn)")
+    s = s.replace("pytest 24/24 EXIT=0", "kiểm thử tự động 24/24 đạt")
     s = re.sub(r"(?<![.\d])\.\.(?![.\d])", ".", s)
     if "·" in s:
         s = " · ".join(p.strip() for p in s.split("·") if p.strip())

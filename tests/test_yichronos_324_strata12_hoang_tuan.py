@@ -29,7 +29,8 @@ _LEAK_RE = re.compile(
     r":L\d+(?:-L\d+)?|vòng vòng 12 chi|trong engine\.|bản engine hiện ghi rõ|"
     r"nhóm nghiên cứu Bát Tự &\.|bất đồng mẫu Canh/Nhâm=true|5 bảng PHAI|"
     r"Kiểm tra bằng\s+và|theo\s+và\s+hồ sơ|qua\s+và\s+hồ sơ|"
-    r"hiện tại kho đối chiếu nội bộ|nội tại kho đối chiếu nội bộ|\bma=\d+)",
+    r"hiện tại kho đối chiếu nội bộ|nội tại kho đối chiếu nội bộ|\bma=\d+|"
+    r"Vòng vòng ngũ hành|Trích trực tiếp từ và \(TN21|đợt biên soạn \)|pytest 24/24 EXIT=0)",
     re.IGNORECASE,
 )
 
@@ -89,6 +90,8 @@ def test_overview_and_4_sample_monographs_clean() -> None:
         "tu-vi-di-ban-dao-cuc-toan-thu",
         "tu-vi-hoa-linh-tam-phai-da-thanh",
         "tu-vi-khong-vong-hai-chieu-tuan-triet",
+        "ta-cuu-cung-va-luu-thai-at",
+        "bat-tu-thuc-chung-tn1-tn11",
     ):
         _check(c.get(f"/api/wiki-12-tang/monographs/{slug}").json(), slug)
 
