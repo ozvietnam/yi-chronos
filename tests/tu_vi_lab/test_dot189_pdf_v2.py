@@ -36,7 +36,7 @@ _LEAK_CHECKS: tuple[tuple[str, str], ...] = (
     ("worktree_word", r"yi-wt-|worktree"),
     ("mech_artifacts", r"đã gộp|bộ dữ liệu kiểm chứng|bài kiểm định lịch sử|dữ liệu kiểm chứng|mô-đun mô-đun|kho kho|kiểm định mù\s+Kiểm\s+mù|Kiểm\s+định\s+mù\s+đôi\s+kiểm\s+định\s+mù|kết luận kết luận|tư liệu thực chứng\s+và\s+tư liệu thực chứng|chỉ-đọc\s+chế độ chỉ đọc|nhãn nội bộ\s*/\s*nhãn nội bộ|phục dựngbản"),
     ("factual_56_161", r"khớp\s+\**`?56/161"),
-    ("r3_tokens", r"da_thanh_adr_0002|embedded_data|tự\s*sát|Trạng thái khuyến nghị|mẫu 68[34]|<br\s*/?>|tu_tham_count|_PAIR_COMBO_MAP|avg_score_hung|avg_score_cat|GENDER_FEMALE_KEYS|_LABEL_MAP|__init__"),
+    ("r3_tokens", r"da_thanh_adr_0002|embedded_data|tự\s*sát|Trạng thái khuyến nghị|mẫu 68[34]|<br\s*/?>|tu_tham_count|_PAIR_COMBO_MAP|avg_score_hung|avg_score_cat|GENDER_FEMALE_KEYS|_LABEL_MAP|__init__|sóng gió, sau sóng gió tình cảm|bắn thông điệp"),
     ("sensitive_phrase", r"dễ ngoại tình"),
 )
 _PDF_ONLY_CHECKS: tuple[tuple[str, str], ...] = (
@@ -98,6 +98,6 @@ def test_pdf_v2_clean_reader_text_and_unicode() -> None:
     fitz = pytest.importorskip("fitz")
     with fitz.open(PDF) as doc:
         ftxt = "\n".join(pg.get_text("text") for pg in doc)
-    bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x25CC, 0xFFFD)]
+    bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x082F, 0x25CC, 0xFFFD, 0xFE0E, 0xFE0F)]
     assert not bad, f"PDF lỗi ký tự/glyph sau mũi tên: {bad[:8]}"
     assert not re.search(r"Kiểm\s+định\s+mù\s+đôi\s+kiểm\s+định\s+mù", ftxt, re.I)
