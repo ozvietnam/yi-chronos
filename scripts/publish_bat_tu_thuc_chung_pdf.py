@@ -70,10 +70,10 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
 
 CSS = """
 @page { size: A4; margin: 1.5cm 1.2cm 1.7cm 1.2cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", "Arial Unicode MS", sans-serif; color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: Georgia, "Noto Serif", "Noto Sans CJK SC", serif;
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
   color:#2b2b2b; line-height:1.48; font-size:9.3pt; text-align:left; }
 h1 { color:#ba4d00; font-size:15pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.2em; margin:1.1em 0 .5em; page-break-before: always; break-after: avoid; }
@@ -100,7 +100,8 @@ em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
 code { font-family: "Be Vietnam Pro", "PingFang SC", "Arial Unicode MS", sans-serif;
   background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:7.3pt;
   overflow-wrap: anywhere; }
-pre { background:#f4efe6; padding:.5em .7em; border-radius:3px; font-size:7.3pt;
+pre { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+  background:#f4efe6; padding:.5em .7em; border-radius:3px; font-size:7.3pt;
   white-space:pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
 hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 #TOC { page-break-before: always; page-break-after: always; }
