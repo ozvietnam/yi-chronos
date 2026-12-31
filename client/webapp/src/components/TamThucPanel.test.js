@@ -101,3 +101,23 @@ it("chuyển sang Thái Ất Niên Gia và hiển thị đúng cục 55/72 năm 
   expect(host.textContent).not.toContain("PUBLIC-DOMAIN");
   expect(host.textContent).toContain("Vô Thiên / Vô Địa / Vô Nhân — 無天/無地/無人");
 });
+
+it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (720 khóa) và Thái Ất (360 năm)", async () => {
+  await mountPanel();
+  const dlnNote = host.querySelector('[data-test="tam-thuc-base-rate-note"]');
+  expect(dlnNote).toBeTruthy();
+  expect(dlnNote.textContent).toContain("623");
+  expect(dlnNote.textContent).toContain("26,94%");
+  expect(dlnNote.textContent).toContain("3,40×");
+  expect(dlnNote.textContent).toContain("2,50×");
+
+  host.querySelectorAll(".tt-tabs button")[1].click();
+  await cho();
+  const taNote = host.querySelector('[data-test="thai-at-base-rate-note"]');
+  expect(taNote).toBeTruthy();
+  expect(taNote.textContent).toContain("5 × 72");
+  expect(taNote.textContent).toContain("50,00%");
+  expect(taNote.textContent).toContain("43,06%");
+  expect(taNote.textContent).toContain("6,94%");
+  expect(taNote.textContent).toContain("56/72");
+});
