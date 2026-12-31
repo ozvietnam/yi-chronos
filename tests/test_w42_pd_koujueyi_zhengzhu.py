@@ -213,8 +213,8 @@ def test_w42_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in zz, f"Missing marker in ZhengZhouyi: {req}"
+    assert "thất xuất" not in zz.lower(), "Stale Thất Xuất in ZhengZhouyi"
     for bad_zz in (
-        "Thất xuất",
         "Cốc Chi Cương",
         "Nguyên = Thiện",
         "bản tâm bất động",
