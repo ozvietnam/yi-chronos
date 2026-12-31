@@ -8,6 +8,7 @@ import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../../stores/userDataStore.js";
 import { kemMui } from "../../lib/dongHo.js";
 import {
+  TET_2027_MILESTONE,
   buildAuspiciousDaySummary,
   downloadAuspiciousDayIcs,
   downloadAuspiciousMonthIcs,
@@ -169,6 +170,9 @@ async function saoChepNgay(day) {
           Tháng {{ Number(result.target.split("/")[0]) }}/{{ result.target.split("/")[1] }}: {{ result.dem.hoang_dao }} ngày hoàng đạo, {{ result.dem.hac_dao }} ngày hắc đạo;
           {{ result.dem.ky_tuoi }} ngày rơi vào bốn ngày kỵ của tuổi.
         </p>
+        <p v-if="result.target === '02/2027'" class="ln-tet-banner" role="note" data-test="auspicious-tet-2027-banner">
+          {{ TET_2027_MILESTONE }}
+        </p>
       </section>
 
       <section class="ln-khoi">
@@ -282,6 +286,7 @@ async function saoChepNgay(day) {
 .ln-chi-tiet td { background: var(--read-bg-soft); cursor: default; }
 .ln-chi-tiet p { margin: 0.2rem 0; font-size: 0.875rem; }
 .ln-nho { font-size: 0.84rem !important; color: var(--read-text-dim) !important; }
+.ln-tet-banner { padding: 0.55rem 0.75rem; border-left: 3px solid var(--read-rule); border-radius: 6px; background: var(--read-cite-bg); color: var(--read-text); font-size: 0.875rem; }
 .ln-pdf-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; padding: 0.65rem 0.85rem; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-surface-elevated, var(--read-bg-soft)); font-size: 0.875rem; color: var(--read-text-dim); }
 .ln-pdf-link { color: var(--read-han, var(--read-heading)); font-weight: 600; text-decoration: underline; }
 @media (max-width: 640px) {

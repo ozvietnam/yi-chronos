@@ -149,4 +149,25 @@ describe("AuspiciousDayPanel: lịch ngày theo sách", () => {
       URL.revokeObjectURL = origRevokeUrl;
     }
   });
+
+  it("chỉ hiển thị băng mốc thiên văn Tết Đinh Mùi 2027 khi xem đúng tháng 02/2027", async () => {
+    await lapLich();
+    expect(host.querySelector('[data-test="auspicious-tet-2027-banner"]')).toBeNull();
+
+    vi.stubGlobal("fetch", vi.fn(async (url, opt) => {
+      goi.push([url, opt && JSON.parse(opt.body)]);
+      return { json: async () => ({ ...KET_QUA, target: "02/2027" }) };
+    }));
+    const tetBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Tháng Tết 2027"));
+    expect(tetBtn).toBeTruthy();
+    tetBtn.click();
+    for (let i = 0; i < 5; i++) await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+
+    const banner = host.querySelector('[data-test="auspicious-tet-2027-banner"]');
+    expect(banner?.textContent).toContain("Lập Xuân 04/02/2027 08:45:59");
+    expect(banner?.textContent).toContain("29 Chạp là 05/02/2027 (không có đêm 30)");
+    expect(banner?.textContent).toContain("Mùng 1 Tết 06/02/2027");
+  });
 });
