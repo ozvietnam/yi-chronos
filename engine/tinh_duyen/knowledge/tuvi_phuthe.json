@@ -161,7 +161,7 @@
     "moc_duc": {
       "ten_han": "沐浴 (Mộc Dục)",
       "nghia_thuan": "Tình cảm dồi dào, tươi mới, nhiều sức sống; cần có chỗ giải tỏa lành mạnh để năng lượng ấy nuôi quan hệ thay vì dồn nén.",
-      "y_nghia_duyen": "Đào hoa thuộc vòng Tràng Sinh, chủ sức xuân, duyên dáng. Đi trong nhóm 天姚沐浴咸池大耗 — khi tụ ở cung Phu/Phúc + bất như ý hôn nhân → cổ nói dễ sinh ngoại tình (红杏出墙). Đọc: năng lượng tình cảm dồi dào, cần chỗ thoát lành mạnh.",
+      "y_nghia_duyen": "Đào hoa thuộc vòng Tràng Sinh, chủ sức xuân, duyên dáng. Đi trong nhóm 天姚沐浴咸池大耗 — khi tụ ở cung Phu/Phúc + bất như ý hôn nhân → cổ thư nhắc dễ phát sinh vướng mắc tình cảm ngoài hôn nhân (红杏出墙). Đọc: năng lượng tình cảm dồi dào, cần chỗ thoát lành mạnh.",
       "_nguon": "tc7.txt dòng 494, 615, 871"
     },
     "dai_hao": {
@@ -217,7 +217,7 @@
     "hoa_ky": {
       "ten_han": "化忌",
       "nghia_thuan": "Đây là điểm cần được chăm sóc nhất trong tình cảm: dễ có lời qua tiếng lại, hiểu lầm hay vướng mắc. Những giai đoạn này nên trò chuyện nhiều hơn và hoãn các quyết định lớn — không có nghĩa là chia tay.",
-      "y_nghia": "Kỵ nhập Phu Thê = tiêu điểm cần CHĂM SÓC: Cự Môn hóa Kỵ → khẩu giác, dễ ngoại tình; Vũ Khúc hóa Kỵ (bị Kình-Đà giáp) → kết cấu rất xấu của bản hôn; Văn Khúc hóa Kỵ → đào hoa kiếp; Thái Dương/Thái Âm hóa Kỵ → 'phòng gặp người không tốt' / quan hệ có biến. Đọc ĐỘNG TỪ: năm/vận Kỵ tới Phu Thê = NĂM CẦN GIỮ GÌN, đối thoại nhiều, hoãn quyết định lớn — KHÔNG phán 'tất ly hôn'.",
+      "y_nghia": "Kỵ nhập Phu Thê = tiêu điểm cần CHĂM SÓC: Cự Môn hóa Kỵ → khẩu giác, dễ nảy sinh vướng mắc tình cảm; Vũ Khúc hóa Kỵ (bị Kình-Đà giáp) → kết cấu rất xấu của bản hôn; Văn Khúc hóa Kỵ → đào hoa kiếp; Thái Dương/Thái Âm hóa Kỵ → 'phòng gặp người không tốt' / quan hệ có biến. Đọc ĐỘNG TỪ: năm/vận Kỵ tới Phu Thê = NĂM CẦN GIỮ GÌN, đối thoại nhiều, hoãn quyết định lớn — KHÔNG phán 'tất ly hôn'.",
       "_nguon": "tc7.txt dòng 616, 891, 903, 938, 939, 1119, 1623; design doc §2B,§2C"
     }
   },
