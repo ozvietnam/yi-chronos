@@ -662,12 +662,12 @@ def test_api_element_deep():
     r = client.get("/api/ky-mon/element-deep/mon/Khai")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
-    # Not found
+    # Not found -> HTTP 404 tiếng Việt (YICHRONOS-326)
     r = client.get("/api/ky-mon/element-deep/mon/NotExist")
-    assert r.json()["status"] == "not_found"
-    # Bad kind
+    assert r.status_code == 404 and "Không tìm thấy" in r.json()["detail"]
+    # Bad kind -> HTTP 404 tiếng Việt
     r = client.get("/api/ky-mon/element-deep/foo/Khai")
-    assert r.json()["status"] == "not_found"
+    assert r.status_code == 404 and "không hợp lệ" in r.json()["detail"]
 
 
 def test_api_founder_birth_data():

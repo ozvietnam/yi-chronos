@@ -3161,19 +3161,9 @@ def ky_mon_cast(request: KyMonCastRequest) -> dict[str, object]:
 def ky_mon_wiki() -> dict[str, object]:
     """Return full KMDG wiki — categories: cung, mon, tinh, than, structure, to_su."""
     from engine.ky_mon import WIKI
+    from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
-    def _clean_kmdg(obj):
-        if isinstance(obj, dict):
-            out = {}
-            for k, v in obj.items():
-                nk = "goc_nhin" if k == "paradigm" else ("goc_nhin_dong_dieu" if k == "paradigm_alignment" else k)
-                out[nk] = _clean_kmdg(v)
-            return out
-        if isinstance(obj, list):
-            return [_clean_kmdg(x) for x in obj]
-        return obj
-
-    return {"status": "ok", "wiki": _clean_kmdg(WIKI)}
+    return {"status": "ok", "wiki": sanitize_ky_mon_public(WIKI)}
 
 
 @app.get("/api/ky-mon/tasks")
@@ -3195,14 +3185,15 @@ def ky_mon_personal_reading(request: KyMonCastRequest) -> dict[str, object]:
     khoảnh khắc ra đời (theo Iron Rule #4 'đọc đồng dạng'), không predict.
     """
     from engine.ky_mon import cast as cast_ky_mon, interpret_personal_chart
+    from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
     state = cast_ky_mon(**_gio_ky_mon(request), method=request.method)
     insights = interpret_personal_chart(state)
 
     return {
         "algorithm_version": ALGORITHM_VERSION,
-        "ky_mon_state": state,
-        "personal_insights": insights,
+        "ky_mon_state": sanitize_ky_mon_public(state),
+        "personal_insights": sanitize_ky_mon_public(insights),
     }
 
 
@@ -3218,10 +3209,11 @@ def ky_mon_founder_birth(request: Request) -> dict[str, object]:
 
 @app.get("/api/ky-mon/combo-patterns")
 def ky_mon_combo_patterns() -> dict[str, object]:
-    """Return danh sách 14+ combo Môn × Tinh × Thần patterns (từ deep_readings)."""
+    """Return danh sách 14+ combo Môn × Tinh × Thần patterns."""
     from engine.ky_mon import list_combo_patterns
+    from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
-    return {"status": "ok", "patterns": list_combo_patterns()}
+    return {"status": "ok", "patterns": sanitize_ky_mon_public(list_combo_patterns())}
 
 
 class KyMonCellDeepRequest(BaseModel):
@@ -3241,6 +3233,7 @@ def ky_mon_cell_deep(request: KyMonCellDeepRequest) -> dict[str, object]:
     Trả về: mon_deep + tinh_deep + than_deep + triple_combo (nếu có) + overall.
     """
     from engine.ky_mon import interpret_cell_deep
+    from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
     result = interpret_cell_deep(
         cung_vn=request.cung_vn,
@@ -3250,7 +3243,7 @@ def ky_mon_cell_deep(request: KyMonCellDeepRequest) -> dict[str, object]:
         thien_can=request.thien_can,
         dia_can=request.dia_can,
     )
-    return {"status": "ok", "cell_deep": result}
+    return {"status": "ok", "cell_deep": sanitize_ky_mon_public(result)}
 
 
 @app.get("/api/ky-mon/element-deep/{kind}/{name}")
@@ -3261,14 +3254,22 @@ def ky_mon_element_deep(kind: str, name: str) -> dict[str, object]:
     name: VN name (Khai, Thiên Phụ, Trị Phù, ...)
     """
     from engine.ky_mon import MON_DEEP, TINH_DEEP, THAN_DEEP
+    from engine.ky_mon.public_sanitize import sanitize_ky_mon_public
 
+    labels = {"mon": "Bát Môn", "tinh": "Cửu Tinh", "than": "Bát Thần"}
     pool = {"mon": MON_DEEP, "tinh": TINH_DEEP, "than": THAN_DEEP}.get(kind)
     if pool is None:
-        return {"status": "not_found", "reason": f"unknown kind: {kind}"}
+        raise HTTPException(
+            status_code=404,
+            detail="Loại mục tra cứu không hợp lệ (chỉ hỗ trợ 'mon', 'tinh', 'than').",
+        )
     data = pool.get(name)
     if data is None:
-        return {"status": "not_found", "reason": f"{kind} '{name}' không có trong deep_readings"}
-    return {"status": "ok", "kind": kind, "name": name, "deep": data}
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy mục '{name}' trong nhóm {labels[kind]}.",
+        )
+    return {"status": "ok", "kind": kind, "name": name, "deep": sanitize_ky_mon_public(data)}
 
 
 
