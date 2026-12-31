@@ -889,11 +889,15 @@ def eclipses_api(
     lon: float | None = None,
     span_years: int = 90,
     only_activated: bool = True,
+    response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, object]:
     """Solar/lunar eclipses + activation against natal points."""
     birth_dt = _parse_birth_utc(birth_at)
     span_years = _require_span_years(span_years)
     es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
+    # Phép tính tất định JPL DE440s; chỉ lưu đệm ở trình duyệt (private) vì query có birth_at.
+    if response is not None:
+        response.headers["Cache-Control"] = "private, max-age=86400"
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -4476,16 +4480,50 @@ def yi_hermes_network(founder_id: str, request: Request) -> dict:
 # ─── YI-Lexicon endpoints ───────────────────────────────────────────────────
 
 
-@app.get("/api/yi-lexicon/stats")
-def yi_lexicon_stats() -> dict:
-    from engine.yi_lexicon import stats
-    return {"status": "ok", "stats": stats()}
-
-
 def _dep_require_owner(request: Request) -> dict:
     # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
     import api.auth
     return api.auth.require_owner(request)
+
+
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
+    import api.auth
+    return api.auth.require_user(request)
+
+
+_PUBLIC_WORK_INTERNAL_NOTE_RE = _re.compile(
+    r"(?:CHỜ\s+ANH\s+TÌM\.?|Đã\s+restored\s+\d+/\d+\s+trang\.?|"
+    r"Bản\s+TQ\s*[—-][^\n]*|64\s+quẻ\s+đã\s+deep[^\n]*|"
+    r"Sách\s+chính\s+cho\s+engine[^\n]*|\(\s*school\s+[^)]+\)|"
+    r"\d+\s+pages?,\s*\d+\s+tranh\.?|"
+    r";?\s*harvest\s+[^\n;]+;?|"
+    r";?\s*CC-BY-NC[^\n;]*\.?)",
+    _re.IGNORECASE,
+)
+
+
+def _sanitize_public_work_row(w: dict) -> dict:
+    from engine.yi_wiki.store import clean_public_concept_note
+
+    out = dict(w)
+    out["corpus_id"] = None
+    notes = out.get("notes")
+    if isinstance(notes, str):
+        cleaned = _PUBLIC_WORK_INTERNAL_NOTE_RE.sub(" ", notes)
+        cleaned = _re.sub(r"\s*;\s*(?:;\s*)*", "; ", cleaned)
+        cleaned = _re.sub(r"^[\s;.,]+|[\s;]+$", "", cleaned)
+        cleaned = _re.sub(r"\s{2,}", " ", cleaned).strip()
+        out["notes"] = clean_public_concept_note(cleaned)
+    return out
+
+
+@app.get("/api/yi-lexicon/stats", dependencies=[Depends(_dep_require_owner)])
+def yi_lexicon_stats(response: Response) -> dict:
+    from engine.yi_lexicon import stats
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store"
+    return {"status": "ok", "stats": stats()}
 
 
 @app.post("/api/yi-lexicon/concepts", dependencies=[Depends(_dep_require_owner)])
@@ -4628,17 +4666,21 @@ def yi_lexicon_resolve_conflict(conflict_group_id: int, req: LexiconResolveConfl
     return {"status": "ok" if ok else "not_found"}
 
 
-@app.get("/api/yi-lexicon/tiers/manifest")
-def yi_lexicon_tier_manifest() -> dict:
-    """Return the source tier manifest (42 PDFs + reading plan)."""
+@app.get("/api/yi-lexicon/tiers/manifest", dependencies=[Depends(_dep_require_owner)])
+def yi_lexicon_tier_manifest(response: Response) -> dict:
+    """Return the source tier manifest (42 PDFs + reading plan). Owner-only."""
     from engine.yi_lexicon.tiers import _load_manifest
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store"
     return {"status": "ok", "manifest": _load_manifest()}
 
 
-@app.get("/api/yi-lexicon/tiers/current-week")
-def yi_lexicon_current_week() -> dict:
-    """Next pending week in reading plan."""
+@app.get("/api/yi-lexicon/tiers/current-week", dependencies=[Depends(_dep_require_owner)])
+def yi_lexicon_current_week(response: Response) -> dict:
+    """Next pending week in reading plan. Owner-only."""
     from engine.yi_lexicon.tiers import current_reading_week
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store"
     week = current_reading_week()
     return {"status": "ok", "current_week": week}
 
@@ -4701,11 +4743,23 @@ def yi_library_restored_book_export_pdf(book_id: str):
     try:
         rendered = render_restored_book_pdf(book_id)
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=403,
+            detail=str(exc),
+            headers=_PRIVATE_VARY_HEADERS,
+        ) from exc
     except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+            headers={"Cache-Control": "no-store"},
+        ) from exc
     if rendered is None:
-        raise HTTPException(status_code=404, detail=f"Không tìm thấy sách: {book_id}")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy sách: {book_id}",
+            headers={"Cache-Control": "no-store"},
+        )
     pdf_bytes, filename = rendered
     return Response(
         content=pdf_bytes,
@@ -4713,6 +4767,7 @@ def yi_library_restored_book_export_pdf(book_id: str):
         headers={
             "Content-Disposition": f'attachment; filename="{filename}"',
             "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
         },
     )
 
@@ -4766,14 +4821,17 @@ def yi_lexicon_library_list(
     }
 
 
-@app.get("/api/yi-lexicon/library/stats")
+@app.get("/api/yi-lexicon/library/stats", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_stats(
+    response: Response,
     tier: str | None = None,
     status: str | None = None,
     school: str | None = None,
 ) -> dict:
-    """Library dashboard counts: total, by_tier, by_status, overall progress."""
+    """Library dashboard counts: total, by_tier, by_status, overall progress. Owner-only."""
     from engine.yi_lexicon.store import library_stats
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store"
     return {"status": "ok", "stats": library_stats(tier=tier, status=status, school=school)}
 
 
@@ -5744,8 +5802,7 @@ def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20
     """
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     is_owner = _is_owner_safe(request)
-    if is_owner:
-        response.headers["Cache-Control"] = "private, no-store"
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
 
     q = (q or "").strip()
     if len(q) < 2:
@@ -5815,9 +5872,8 @@ def yi_wiki_list_authors() -> dict:
 def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> dict:
     """Detail 1 author + works + methods + passages (chỉ chủ trang mới nhận passages)."""
     response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    response.headers["Cache-Control"] = "private, no-store"
     is_owner = _is_owner_safe(request)
-    if is_owner:
-        response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
     from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
@@ -5842,25 +5898,26 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
             "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
             "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
         },
-        "works": [
-            {**w, "notes": clean_public_concept_note(w.get("notes"))}
-            if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
-            for w in s.list_works(author_id)
-        ],
+        "works": (
+            s.list_works(author_id)
+            if is_owner
+            else [_sanitize_public_work_row(w) if isinstance(w, dict) else w for w in s.list_works(author_id)]
+        ),
         "methods": s.list_methods(author_id),
         "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
 
 
 @app.get("/api/yi-wiki/works")
-def yi_wiki_list_works(author_id: int | None = None) -> dict:
+def yi_wiki_list_works(request: Request, response: Response, author_id: int | None = None) -> dict:
     from engine.yi_wiki import get_store
-    from engine.yi_wiki.store import clean_public_concept_note
-    works = [
-        {**w, "notes": clean_public_concept_note(w.get("notes"))}
-        if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
-        for w in get_store().list_works(author_id)
-    ]
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    is_owner = _is_owner_safe(request)
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
+    rows = get_store().list_works(author_id)
+    if is_owner:
+        return {"status": "ok", "works": rows}
+    works = [_sanitize_public_work_row(w) if isinstance(w, dict) else w for w in rows]
     return {"status": "ok", "works": works}
 
 
@@ -5876,10 +5933,10 @@ def yi_wiki_list_passages(request: Request, response: Response,
                           corpus_id: str | None = None) -> dict:
     """Nguyên văn passages trong wiki.sqlite3 chứa sách ngoài PD nên chỉ trả cho chủ trang."""
     response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    response.headers["Cache-Control"] = "private, no-store"
     is_owner = _is_owner_safe(request)
     if not is_owner:
         return {"status": "ok", "passages": []}
-    response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _clean_public_passage_rows
     p_rows = get_store().list_passages(author_id=author_id, corpus_id=corpus_id)
@@ -6612,7 +6669,7 @@ def _resolve_user_id(request: Request, default: str = "founder") -> str:
     return default
 
 
-@app.post("/api/yi-wiki/nhat-ky/create")
+@app.post("/api/yi-wiki/nhat-ky/create", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_create(req: NhatKyCreateRequest, request: Request) -> dict:
     """Tạo entry nhật ký + auto-snapshot 7 vòng quẻ tại happened_at. Login required."""
     from api.auth import require_user
@@ -6666,7 +6723,7 @@ def yi_wiki_nhat_ky_get(entry_id: int, request: Request) -> dict:
     return {"status": "ok", "entry": entry_to_dict(e)}
 
 
-@app.post("/api/yi-wiki/nhat-ky/update-outcome/{entry_id}")
+@app.post("/api/yi-wiki/nhat-ky/update-outcome/{entry_id}", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_update_outcome(entry_id: int, req: NhatKyUpdateOutcomeRequest, request: Request) -> dict:
     """Update diary entry outcome. Login required."""
     from api.auth import require_user
@@ -6860,7 +6917,7 @@ class NhatKyReadbackRequest(BaseModel):
     user_question: str | None = None
 
 
-@app.post("/api/yi-wiki/nhat-ky/llm-doc-lai")
+@app.post("/api/yi-wiki/nhat-ky/llm-doc-lai", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_llm_doc_lai(req: NhatKyReadbackRequest, request: Request) -> dict:
     """V5 — LLM ĐỌC LẠI 1 entry nhật ký với 7 quẻ snapshot. Login required.
 
@@ -8350,7 +8407,7 @@ def yi_publishing_save_line_translation(
 
 
 @app.get("/api/yi-publishing/phu/phu-thai-vi")
-def yi_publishing_phu_thai_vi() -> dict:
+def yi_publishing_phu_thai_vi(response: Response) -> dict:
     """Return Phú Thái Vi 3-layer (hanviet + luangiai + giaithichdande).
     
     Source: Q4 Tử Vi Đẩu Số Toàn Thư, Trần Đoàn (p16-17).
@@ -8358,18 +8415,24 @@ def yi_publishing_phu_thai_vi() -> dict:
     """
     layer3_path = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / "_phu_thai_vi_layer3.json"
     if not layer3_path.exists():
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Layer 3 not generated yet"}
     try:
         data = json.loads(layer3_path.read_text())
-        return {
+        if not isinstance(data, dict):
+            raise ValueError("Layer 3 JSON must be an object")
+        payload = {
             "status": "ok",
             "source": data.get("source"),
             "model": data.get("model"),
             "passages": data.get("passages", []),
             "count": len(data.get("passages", [])),
         }
+        response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
+        return payload
     except Exception:  # noqa: BLE001
         logger.exception("yi_publishing_phu_thai_vi failed")
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Failed to load passage data"}
 
 

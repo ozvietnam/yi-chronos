@@ -48,9 +48,9 @@ Phân bố số bệnh trên mỗi lá: `0` bệnh **`357.902` (`69,04%`)** · `
 | *Nạp Âm* trụ năm | `3.600` (`60 × 60`) | *Lành* `1.440` (`40,00%`) · *Trung* `720` (`20,00%`) · *Căng* `1.440` (`40,00%`) | `+2 / 0 / −1` | **`+0,40`** |
 | *Can ngày* (*Nhật chủ*) | `100` (`10 × 10`) | *Hợp can* `10` (`10,00%`) · *Lành* `40` (`40,00%`) · *Trung* `20` (`20,00%`) · *Căng* `30` (`30,00%`) | `+3 / +1 / 0 / −1` | **`+0,40`** |
 | *Cung phối* (chi ngày) | `144` (`12 × 12`) | `+2`: `34` (`23,61%`) · `0`: `82` (`56,94%`) · `−2`: `22` (`15,28%`) · `−4`: `6` (`4,17%`) | `±2` mỗi quan hệ | **`0,00`** |
-| **Tổng `3` tầng tĩnh** | — | Chưa tính `3` tầng bổ sung chỉ cộng **không âm `[0, +4]`** | — | **`+0,80`** |
+| **Tổng `3` tầng tĩnh** | — | Chưa tính `3` tầng động cộng **không âm `[0, +4]`** *(nam–nữ; cùng giới `[0, +2]`)* | — | **`+0,80`** |
 
-- **Hệ quả đại số đẹp mắt:** riêng tầng *Cung phối* cân bằng tuyệt đối (`(34 × 2 − 22 × 2 − 6 × 4) / 144 = 0/144 = 0,00`). Độ lệch dương bắt nguồn từ việc *Nạp Âm* thưởng `+2` nhưng chỉ phạt `−1` (`+0,40`), *Ngũ hợp can* kéo `10` cặp từ *Căng* sang `+3` (`+0,40`), cộng thêm `3` tầng động (*bổ khuyết ngũ hành*, *chung dụng thần*, *khớp sao vợ/chồng*) chỉ nhận giá trị từ `0` đến `+4` — lý giải trọn vẹn vì sao hơn một nửa cặp ngẫu nhiên đạt *«thuận»* hoặc *«rất thuận»*.
+- **Hệ quả đại số đẹp mắt:** riêng tầng *Cung phối* cân bằng tuyệt đối (`(34 × 2 − 22 × 2 − 6 × 4) / 144 = 0/144 = 0,00`). Độ lệch dương bắt nguồn từ việc *Nạp Âm* thưởng `+2` nhưng chỉ phạt `−1` (`+0,40`), *Ngũ hợp can* kéo `10` cặp từ *Căng* sang `+3` (`+0,40`), cộng thêm `3` tầng động (*bổ khuyết ngũ hành*, *chung dụng thần*, *khớp sao vợ/chồng*) chỉ nhận giá trị từ `0` đến `+4` với cặp nam–nữ (và `0` đến `+2` với cặp cùng giới do không chấm *khớp sao vợ/chồng*) — lý giải trọn vẹn vì sao hơn một nửa cặp ngẫu nhiên đạt *«thuận»* hoặc *«rất thuận»*.
 
 ---
 
@@ -59,4 +59,4 @@ Phân bố số bệnh trên mỗi lá: `0` bệnh **`357.902` (`69,04%`)** · `
 | Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
 |---|---|---|
 | **`69,04%`** toàn bộ lá số (`357.902/518.400`) rơi vào mức *khó đoán*; **`0/10`** phép từng bệnh và **`0/2`** phép `χ²` mức đánh giá đạt `p < 0,05` trên *Trích Thiên Tủy*. | Ghi chú ngắn tỷ lệ nền `69,04%` / `22,66%` / `8,12%` cạnh nhãn *Bệnh–Thuốc* nếu mục này hiển thị trực tiếp cho người đọc. | Hiểu nhãn *«quý»* (`22,66%`) như bảo chứng vận tốt hay nhãn *«rất hung»* (`8,12%`) như điềm xấu — trên `219` câu đầu *TTT*, `rất hung` thậm chí đạt `72,22%` còn `quý` chỉ `50,98%`. |
-| Ba tầng tĩnh của bộ chấm *Hợp Hôn* có kỳ vọng đúng **`+0,80`** (`+0,40` + `+0,40` + `0,00`), chưa tính dải cộng **`[0, +4]`** từ `3` tầng động. | Nên giữ nguyên chú thích tỷ lệ nền ngay trong kết quả *Hợp Hôn* để chống ảo giác *«hợp hiếm»*. | Coi điểm *«thuận / rất thuận»* ở phép so `2` lá số là dấu hiệu hiếm gặp — cấu trúc thang điểm tự động đẩy kỳ vọng lên trên mốc `0`. |
+| Ba tầng tĩnh của bộ chấm *Hợp Hôn* có kỳ vọng đúng **`+0,80`** (`+0,40` + `+0,40` + `0,00`), chưa tính dải cộng **`[0, +4]`** *(nam–nữ)* hay **`[0, +2]`** *(cùng giới)* từ `3` tầng động. | Nên giữ nguyên chú thích tỷ lệ nền ngay trong kết quả *Hợp Hôn* để chống ảo giác *«hợp hiếm»*. | Coi điểm *«thuận / rất thuận»* ở phép so `2` lá số là dấu hiệu hiếm gặp — cấu trúc thang điểm tự động đẩy kỳ vọng lên trên mốc `0`. |

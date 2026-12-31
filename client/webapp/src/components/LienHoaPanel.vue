@@ -20,12 +20,28 @@ const LUC_THAN_COLOR = {
 };
 
 const LUC_THAN_LABEL = {
-  TA: "TA",
+  TA: "Quẻ Chủ",
   H: "Huynh Đệ",
   P: "Phụ Mẫu",
   C: "Tử Tôn",
   Q: "Quan Quỷ",
   T: "Thê Tài",
+};
+
+function formatChanhDang(dang) {
+  return String(dang || "")
+    .split("/")
+    .map((code) => LUC_THAN_LABEL[code] || code)
+    .join(" / ");
+}
+
+const LUC_THAN_SHORT = {
+  TA: "Quẻ Chủ",
+  H: "Huynh",
+  P: "Phụ",
+  C: "Tử",
+  Q: "Quan",
+  T: "Tài",
 };
 
 const DOMAIN_ICON = {
@@ -208,7 +224,7 @@ const summaryByLucThan = computed(() => {
         <div class="sum-cell">
           <span>Hoàn thành</span>
           <strong :style="{ color: data.completed ? '#5ab07a' : '#d65a4a' }">
-            {{ data.completed ? "✓ TA giành lại chủ sự" : "✗ Chưa hoàn thành" }}
+            {{ data.completed ? "✓ Quẻ Chủ giành lại chủ sự" : "✗ Chưa hoàn thành" }}
           </strong>
         </div>
       </div>
@@ -234,17 +250,28 @@ const summaryByLucThan = computed(() => {
           </div>
           <div class="luan-meta">
             <div class="luan-cell">
-              <span>Mệnh cung TA (Hổ quái Tiên đề)</span>
+              <span>Mệnh cung Quẻ Chủ (Hổ quái Tiên đề)</span>
               <strong :style="{ color: LUC_THAN_COLOR[data.luan_su.menh_cung_lt] }">
                 {{ data.luan_su.menh_cung_lt_name }}
               </strong>
             </div>
             <div class="luan-cell">
               <span>Dạng Chánh quái Tiên đề</span>
-              <strong>{{ data.luan_su.chanh_dang_tien_de }}</strong>
+              <strong>{{ formatChanhDang(data.luan_su.chanh_dang_tien_de) }}</strong>
             </div>
           </div>
         </div>
+
+        <p class="lh-base-rate-note" data-test="lien-hoa-base-rate-note">
+          <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Mệnh cung</em> từ <em>Hổ quái</em> tạo thiên lệch
+          <code>6,20×</code> (Thê Tài + Quan Quỷ chiếm <code>64,58%</code>, Phụ Mẫu + Tử Tôn chỉ <code>10,42%</code>),
+          và phân bố 10 lĩnh vực dưới đây <strong>giống hệt ở cả nam và nữ</strong> — riêng Hôn nhân gắn
+          <em>“Bất thành / bất thường”</em> ở <code>101/192 (52,60%)</code>, Con cái gắn
+          <em>“Hiếm con / muộn con”</em> ở <code>62/192 (32,29%)</code>, Học vấn gắn
+          <em>“Học vấn hạn chế”</em> ở <code>62/192 (32,29%)</code>, Sức khỏe gắn
+          <em>“Bệnh nặng, ít cơ may”</em> ở <code>28/192 (14,58%)</code>. Đây là đặc tính hình học của cổ pháp
+          để tham khảo, không phải kết luận định mệnh cá nhân.
+        </p>
 
         <div class="domain-grid">
           <div v-for="reading in data.luan_su.domain_readings" :key="reading.domain"
@@ -324,11 +351,11 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[0].element] }">
                     <b>thượng</b> {{ kt.tagged[0].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[0].luc_than] }">[{{ kt.tagged[0].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[0].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[0].luc_than] || kt.tagged[0].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[1].element] }">
                     <b>hạ</b> {{ kt.tagged[1].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[1].luc_than] }">[{{ kt.tagged[1].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[1].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[1].luc_than] || kt.tagged[1].luc_than }}]</em>
                   </span>
                 </div>
               </div>
@@ -341,14 +368,14 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[2].element] }">
                     <b>thượng</b> {{ kt.tagged[2].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[2].luc_than] }">[{{ kt.tagged[2].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[2].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[2].luc_than] || kt.tagged[2].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[3].element] }">
                     <b>hạ</b> {{ kt.tagged[3].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[3].luc_than] }">[{{ kt.tagged[3].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[3].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[3].luc_than] || kt.tagged[3].luc_than }}]</em>
                   </span>
                 </div>
-                <div class="menh-tag">★ Mệnh cung TA ở {{ kt.menh_cung_side === 'upper' ? 'thượng' : 'hạ' }}</div>
+                <div class="menh-tag">★ Mệnh cung Quẻ Chủ ở {{ kt.menh_cung_side === 'upper' ? 'thượng' : 'hạ' }}</div>
               </div>
 
               <div class="quai-block clickable" @click.stop="openHexagram(kt.bien.king_wen_index)" title="Mở chi tiết quẻ">
@@ -359,11 +386,11 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[4].element] }">
                     <b>thượng</b> {{ kt.tagged[4].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[4].luc_than] }">[{{ kt.tagged[4].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[4].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[4].luc_than] || kt.tagged[4].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[5].element] }">
                     <b>hạ</b> {{ kt.tagged[5].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[5].luc_than] }">[{{ kt.tagged[5].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[5].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[5].luc_than] || kt.tagged[5].luc_than }}]</em>
                   </span>
                 </div>
               </div>
@@ -409,6 +436,27 @@ const summaryByLucThan = computed(() => {
   padding-left: 12px; margin: 0; line-height: 1.6;
 }
 .lh-note b { color: var(--read-heading, #f5e6b1); }
+
+.lh-base-rate-note {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--read-text-soft);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-border-strong);
+  border-radius: 6px;
+}
+.lh-base-rate-note b,
+.lh-base-rate-note strong { color: var(--read-heading); }
+.lh-base-rate-note code {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--read-cite-bg);
+  color: var(--read-text);
+  font-size: 12px;
+}
 
 .lh-form {
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;

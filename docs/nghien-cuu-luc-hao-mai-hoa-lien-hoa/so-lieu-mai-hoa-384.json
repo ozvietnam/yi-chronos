@@ -1,0 +1,129 @@
+{
+  "campaign": "dot190_mai_hoa_384",
+  "license_scope": "PUBLIC-DOMAIN",
+  "nuclear_attractor": {
+    "unique_after_1_step": 16,
+    "unique_after_2_steps": 4,
+    "unique_after_3_steps": 4,
+    "step_1_preimage_sizes": [
+      4
+    ],
+    "step_2_distribution": {
+      "000000 (Khôn)": 16,
+      "010101 (Ký Tế)": 16,
+      "101010 (Vị Tế)": 16,
+      "111111 (Kiền)": 16
+    },
+    "fixed_points": [
+      "000000 (Khôn)",
+      "111111 (Kiền)"
+    ],
+    "two_cycle": [
+      "010101 (Ký Tế)",
+      "101010 (Vị Tế)"
+    ]
+  },
+  "configs_384": {
+    "total_configs": 384,
+    "relation_chanh": {
+      "Dụng khắc Thể": 78,
+      "Dụng sinh Thể": 72,
+      "Ngang nhau": 84,
+      "Thể khắc Dụng": 78,
+      "Thể sinh Dụng": 72
+    },
+    "relation_ho": {
+      "Dụng khắc Thể": 84,
+      "Dụng sinh Thể": 60,
+      "Ngang nhau": 96,
+      "Thể khắc Dụng": 84,
+      "Thể sinh Dụng": 60
+    },
+    "relation_bien": {
+      "Dụng khắc Thể": 78,
+      "Dụng sinh Thể": 72,
+      "Ngang nhau": 84,
+      "Thể khắc Dụng": 78,
+      "Thể sinh Dụng": 72
+    },
+    "cat_hung_chanh": {
+      "CÁT": 162,
+      "HAO TỔN": 72,
+      "HUNG": 78,
+      "TIN MỪNG": 72
+    },
+    "cat_hung_bien": {
+      "CÁT": 162,
+      "HAO TỔN": 72,
+      "HUNG": 78,
+      "TIN MỪNG": 72
+    },
+    "positive_chanh_count": 234,
+    "positive_chanh_pct": 60.94,
+    "positive_bien_count": 234,
+    "positive_bien_pct": 60.94,
+    "polarity_transitions": {
+      "positive_to_positive": 144,
+      "positive_to_non_positive": 90,
+      "non_positive_to_positive": 90,
+      "non_positive_to_non_positive": 60
+    },
+    "chanh_to_bien_matrix": {
+      "CÁT -> CÁT": 72,
+      "CÁT -> HAO TỔN": 26,
+      "CÁT -> HUNG": 34,
+      "CÁT -> TIN MỪNG": 30,
+      "HAO TỔN -> CÁT": 26,
+      "HAO TỔN -> HAO TỔN": 12,
+      "HAO TỔN -> HUNG": 18,
+      "HAO TỔN -> TIN MỪNG": 16,
+      "HUNG -> CÁT": 34,
+      "HUNG -> HAO TỔN": 18,
+      "HUNG -> HUNG": 12,
+      "HUNG -> TIN MỪNG": 14,
+      "TIN MỪNG -> CÁT": 30,
+      "TIN MỪNG -> HAO TỔN": 16,
+      "TIN MỪNG -> HUNG": 14,
+      "TIN MỪNG -> TIN MỪNG": 12
+    }
+  },
+  "du_quy_hon_parity": {
+    "canonical_du_hon": [
+      "Hỏa Địa Tấn",
+      "Lôi Sơn Tiểu Quá",
+      "Phong Trạch Trung Phu",
+      "Sơn Lôi Di",
+      "Thiên Thủy Tụng",
+      "Thủy Thiên Nhu",
+      "Trạch Phong Đại Quá",
+      "Địa Hỏa Minh Di"
+    ],
+    "canonical_quy_hon": [
+      "Hỏa Thiên Đại Hữu",
+      "Lôi Trạch Quy Muội",
+      "Phong Sơn Tiệm",
+      "Sơn Phong Cổ",
+      "Thiên Hỏa Đồng Nhân",
+      "Thủy Địa Tỷ",
+      "Trạch Lôi Tùy",
+      "Địa Thủy Sư"
+    ],
+    "seed_matches_du_hon": true,
+    "seed_matches_quy_hon": true
+  },
+  "la_que_ngang_nhau_audit": {
+    "true_ngang_count": 14,
+    "matched_on_short_name_vi": 6,
+    "false_positives": [],
+    "missed_pure_names": [
+      "Chấn",
+      "Cấn",
+      "Khôn",
+      "Kiền",
+      "Ly",
+      "Tập Khảm",
+      "Tốn",
+      "Đoài"
+    ]
+  }
+}

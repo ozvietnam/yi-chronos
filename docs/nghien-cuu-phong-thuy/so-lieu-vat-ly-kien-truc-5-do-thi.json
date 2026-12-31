@@ -1,0 +1,266 @@
+{
+  "dot": 167,
+  "monograph": 3,
+  "experiments": [
+    "PT6",
+    "PT7"
+  ],
+  "zero_pii": true,
+  "zero_llm": true,
+  "formula_notes": {
+    "theoretical_ceiling_score": 90.0,
+    "lat_cold_weight_clamp_floor": 0.2,
+    "lat_cold_weight_clamp_lat_deg": 10.8,
+    "tay_tu_menh_ratio": "5/9 (55,56%)",
+    "dong_tu_menh_ratio": "4/9 (44,44%)"
+  },
+  "pt6_cities_360_sweep": [
+    {
+      "name": "Hà Nội",
+      "lat_deg": 21.03,
+      "lon_deg": 105.85,
+      "lat_cold_weight": 0.9307,
+      "best_score": 90.0,
+      "best_deg": 135,
+      "worst_score": 5.3,
+      "worst_deg": 258,
+      "west_265_score": 5.8,
+      "mean_360_score": 44.99,
+      "grades_360": {
+        "thuan_khi_hau": 84,
+        "trung_binh": 53,
+        "tai_nhiet_cao": 223
+      },
+      "summer_noon_altitude_deg": 87.59,
+      "summer_noon_side": "Bắc",
+      "winter_noon_altitude_deg": 45.53,
+      "winter_noon_side": "Nam",
+      "ideal_summer_overhang_ratio": 0.04,
+      "south_winter_sun_depth_per_m": 0.53,
+      "per_quai_scores": {
+        "Khảm (Bắc)": 41.8,
+        "Cấn (Đông Bắc)": 36.4,
+        "Chấn (Đông)": 66.6,
+        "Tốn (Đông Nam)": 90.0,
+        "Ly (Nam)": 69.9,
+        "Khôn (Tây Nam)": 15.4,
+        "Đoài (Tây)": 6.7,
+        "Càn (Tây Bắc)": 33.4
+      },
+      "dong_tu_avg": 67.08,
+      "tay_tu_avg": 22.97,
+      "dong_minus_tay": 44.1
+    },
+    {
+      "name": "Huế",
+      "lat_deg": 16.46,
+      "lon_deg": 107.59,
+      "lat_cold_weight": 0.6043,
+      "best_score": 90.0,
+      "best_deg": 135,
+      "worst_score": 5.3,
+      "worst_deg": 258,
+      "west_265_score": 5.8,
+      "mean_360_score": 47.07,
+      "grades_360": {
+        "thuan_khi_hau": 92,
+        "trung_binh": 54,
+        "tai_nhiet_cao": 214
+      },
+      "summer_noon_altitude_deg": 83.02,
+      "summer_noon_side": "Bắc",
+      "winter_noon_altitude_deg": 50.1,
+      "winter_noon_side": "Nam",
+      "ideal_summer_overhang_ratio": 0.12,
+      "south_winter_sun_depth_per_m": 0.39,
+      "per_quai_scores": {
+        "Khảm (Bắc)": 46.5,
+        "Cấn (Đông Bắc)": 42.9,
+        "Chấn (Đông)": 71.2,
+        "Tốn (Đông Nam)": 90.0,
+        "Ly (Nam)": 69.9,
+        "Khôn (Tây Nam)": 15.4,
+        "Đoài (Tây)": 6.7,
+        "Càn (Tây Bắc)": 33.4
+      },
+      "dong_tu_avg": 69.4,
+      "tay_tu_avg": 24.6,
+      "dong_minus_tay": 44.8
+    },
+    {
+      "name": "Đà Nẵng",
+      "lat_deg": 16.05,
+      "lon_deg": 108.22,
+      "lat_cold_weight": 0.575,
+      "best_score": 90.0,
+      "best_deg": 135,
+      "worst_score": 5.3,
+      "worst_deg": 258,
+      "west_265_score": 5.8,
+      "mean_360_score": 47.26,
+      "grades_360": {
+        "thuan_khi_hau": 92,
+        "trung_binh": 55,
+        "tai_nhiet_cao": 213
+      },
+      "summer_noon_altitude_deg": 82.61,
+      "summer_noon_side": "Bắc",
+      "winter_noon_altitude_deg": 50.51,
+      "winter_noon_side": "Nam",
+      "ideal_summer_overhang_ratio": 0.13,
+      "south_winter_sun_depth_per_m": 0.37,
+      "per_quai_scores": {
+        "Khảm (Bắc)": 46.9,
+        "Cấn (Đông Bắc)": 43.5,
+        "Chấn (Đông)": 71.6,
+        "Tốn (Đông Nam)": 90.0,
+        "Ly (Nam)": 69.9,
+        "Khôn (Tây Nam)": 15.4,
+        "Đoài (Tây)": 6.7,
+        "Càn (Tây Bắc)": 33.4
+      },
+      "dong_tu_avg": 69.6,
+      "tay_tu_avg": 24.75,
+      "dong_minus_tay": 44.85
+    },
+    {
+      "name": "TP.HCM",
+      "lat_deg": 10.82,
+      "lon_deg": 106.63,
+      "lat_cold_weight": 0.2014,
+      "best_score": 90.0,
+      "best_deg": 135,
+      "worst_score": 5.3,
+      "worst_deg": 258,
+      "west_265_score": 5.8,
+      "mean_360_score": 49.64,
+      "grades_360": {
+        "thuan_khi_hau": 103,
+        "trung_binh": 115,
+        "tai_nhiet_cao": 142
+      },
+      "summer_noon_altitude_deg": 77.38,
+      "summer_noon_side": "Bắc",
+      "winter_noon_altitude_deg": 55.74,
+      "winter_noon_side": "Nam",
+      "ideal_summer_overhang_ratio": 0.22,
+      "south_winter_sun_depth_per_m": 0.23,
+      "per_quai_scores": {
+        "Khảm (Bắc)": 52.2,
+        "Cấn (Đông Bắc)": 51.0,
+        "Chấn (Đông)": 76.9,
+        "Tốn (Đông Nam)": 90.0,
+        "Ly (Nam)": 69.9,
+        "Khôn (Tây Nam)": 15.4,
+        "Đoài (Tây)": 6.7,
+        "Càn (Tây Bắc)": 33.4
+      },
+      "dong_tu_avg": 72.25,
+      "tay_tu_avg": 26.62,
+      "dong_minus_tay": 45.62
+    },
+    {
+      "name": "Cà Mau",
+      "lat_deg": 9.18,
+      "lon_deg": 105.15,
+      "lat_cold_weight": 0.2,
+      "best_score": 90.0,
+      "best_deg": 135,
+      "worst_score": 5.3,
+      "worst_deg": 258,
+      "west_265_score": 5.8,
+      "mean_360_score": 49.65,
+      "grades_360": {
+        "thuan_khi_hau": 103,
+        "trung_binh": 115,
+        "tai_nhiet_cao": 142
+      },
+      "summer_noon_altitude_deg": 75.74,
+      "summer_noon_side": "Bắc",
+      "winter_noon_altitude_deg": 57.38,
+      "winter_noon_side": "Nam",
+      "ideal_summer_overhang_ratio": 0.25,
+      "south_winter_sun_depth_per_m": 0.19,
+      "per_quai_scores": {
+        "Khảm (Bắc)": 52.2,
+        "Cấn (Đông Bắc)": 51.0,
+        "Chấn (Đông)": 76.9,
+        "Tốn (Đông Nam)": 90.0,
+        "Ly (Nam)": 69.9,
+        "Khôn (Tây Nam)": 15.4,
+        "Đoài (Tây)": 6.7,
+        "Càn (Tây Bắc)": 33.4
+      },
+      "dong_tu_avg": 72.25,
+      "tay_tu_avg": 26.62,
+      "dong_minus_tay": 45.62
+    }
+  ],
+  "pt7_la_ban_24_son_36000": {
+    "grid_points": 36000,
+    "step_deg": 0.01,
+    "son_count": 24,
+    "symbol_types": {
+      "can": 8,
+      "chi": 12,
+      "quái": 4
+    },
+    "tam_nguyen_long_counts": {
+      "Nhân": 8,
+      "Thiên": 8,
+      "Địa": 8
+    },
+    "toa_huong_tam_nguyen_long_preserved": 24,
+    "boundary_zones": {
+      "chinh_huong": {
+        "points": 21576,
+        "degrees": 215.76,
+        "pct": 59.93
+      },
+      "kiem_huong": {
+        "points": 12016,
+        "degrees": 120.16,
+        "pct": 33.38
+      },
+      "dai_khong_vong": {
+        "points": 2408,
+        "degrees": 24.08,
+        "pct": 6.69
+      }
+    },
+    "declination_flips": [
+      {
+        "location": "TP.HCM",
+        "declination_deg": -0.5,
+        "son_flip_count": 1200,
+        "son_flip_pct": 3.33,
+        "quai_flip_count": 400,
+        "quai_flip_pct": 1.11
+      },
+      {
+        "location": "Đà Nẵng",
+        "declination_deg": -1.0,
+        "son_flip_count": 2400,
+        "son_flip_pct": 6.67,
+        "quai_flip_count": 800,
+        "quai_flip_pct": 2.22
+      },
+      {
+        "location": "Hà Nội",
+        "declination_deg": -1.5,
+        "son_flip_count": 3600,
+        "son_flip_pct": 10.0,
+        "quai_flip_count": 1200,
+        "quai_flip_pct": 3.33
+      },
+      {
+        "location": "Biên giới Bắc",
+        "declination_deg": -2.0,
+        "son_flip_count": 4800,
+        "son_flip_pct": 13.33,
+        "quai_flip_count": 1600,
+        "quai_flip_pct": 4.44
+      }
+    ]
+  }
+}

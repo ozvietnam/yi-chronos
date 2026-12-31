@@ -755,6 +755,16 @@ const catHungClass = (label) => {
         Nhập thời gian phía trên + bấm <em>An cục KMDG</em> để xem bàn đầu tiên.
       </p>
     </section>
+
+    <div class="km-pdf-box" aria-label="Ấn phẩm PDF thực chứng Thiết Bản và Kỳ Môn">
+      <span class="km-pdf-note">Nghiên cứu công cộng (4 chuyên khảo · 10 trang A4):</span>
+      <a
+        class="km-pdf-link"
+        href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Thiết Bản &amp; Kỳ Môn Thực Chứng v1.0</a>
+    </div>
   </div>
 </template>
 
@@ -1150,5 +1160,24 @@ const catHungClass = (label) => {
 @media (max-width: 768px) {
   .km-modal { padding: 16px; max-height: 92vh; }
   .km-modal-header h3 { font-size: 1.2rem; }
+}
+.km-pdf-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.km-pdf-note { color: var(--read-text-dim); font-size: 0.82rem; }
+.km-pdf-link {
+  color: var(--read-han);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

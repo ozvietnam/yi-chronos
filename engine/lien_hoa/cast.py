@@ -115,7 +115,7 @@ def cast_lien_hoa(
 
     note = (
         f"Đợt độn hoàn thành sau {dot_at_completion}/{dot_count} đợt — "
-        f"TA quái {ta_ref_trigram_name} ({ta_ref_element}) "
+        f"Quẻ Chủ {ta_ref_trigram_name} ({ta_ref_element}) "
         f"{'giành lại quyền chủ sự' if completed else 'chưa giành lại chủ sự'}."
     )
 

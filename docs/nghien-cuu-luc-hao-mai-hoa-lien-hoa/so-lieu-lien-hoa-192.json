@@ -1,0 +1,228 @@
+{
+  "schema_version": "dot194_lien_hoa_192_v1",
+  "scope": {
+    "raw_input_grid_24x24": 576,
+    "reachable_seeds": 192,
+    "math_triples_8x8x6": 384,
+    "reachable_ratio_pct": 50.0,
+    "parity_holds_all_192": true
+  },
+  "completion": {
+    "reachable_192": {
+      "true": 192
+    },
+    "math_384_by_dot": {
+      "true_dot_1": 128,
+      "true_dot_2": 128,
+      "true_dot_3": 128
+    },
+    "dot_counts_192": {
+      "1": 64,
+      "2": 64,
+      "3": 64
+    },
+    "kts_lens_192": {
+      "5": 64,
+      "9": 64,
+      "13": 64
+    },
+    "total_kts_192": 1728,
+    "total_hau_de_192": 1536,
+    "mean_kts_per_spread": 9.0
+  },
+  "menh_cung_ho_quai": {
+    "reachable_192": {
+      "TA": 20,
+      "H": 28,
+      "P": 10,
+      "C": 10,
+      "Q": 62,
+      "T": 62
+    },
+    "truoc_menh_192": {
+      "TA": 0,
+      "H": 52,
+      "P": 29,
+      "C": 29,
+      "Q": 41,
+      "T": 41
+    },
+    "both_ta_192": 0,
+    "math_384": {
+      "TA": 48,
+      "H": 48,
+      "P": 24,
+      "C": 24,
+      "Q": 120,
+      "T": 120
+    },
+    "truoc_menh_384": {
+      "TA": 0,
+      "H": 96,
+      "P": 60,
+      "C": 60,
+      "Q": 84,
+      "T": 84
+    },
+    "both_ta_384": 0,
+    "tq_plus_192": 124,
+    "pc_plus_192": 20,
+    "tq_over_pc_ratio_192": 6.2,
+    "tq_share_pct_192": 64.58,
+    "pc_share_pct_192": 10.42,
+    "tq_over_pc_ratio_384": 5.0,
+    "tq_share_pct_384": 62.5,
+    "pc_share_pct_384": 12.5
+  },
+  "chu_su_192": {
+    "all_kts": {
+      "TA": 576,
+      "H": 72,
+      "P": 264,
+      "C": 264,
+      "Q": 276,
+      "T": 276
+    },
+    "hau_de_only": {
+      "TA": 384,
+      "H": 72,
+      "P": 264,
+      "C": 264,
+      "Q": 276,
+      "T": 276
+    },
+    "ta_per_spread_all": 3.0,
+    "ta_per_spread_hau_de": 2.0,
+    "hau_de_max_over_min_ratio": 5.3333
+  },
+  "domain_base_rates_192": {
+    "marriage_gender_identical": true,
+    "all_domains_gender_identical": true,
+    "nam": {
+      "ls.health": {
+        "Trung tính": 147,
+        "Bệnh nặng, ít cơ may": 28,
+        "Bình ổn": 7,
+        "Có bệnh nhưng qua khỏi": 5,
+        "Hao sức": 5
+      },
+      "ls.house": {
+        "Chưa rõ vị trí": 101,
+        "Nhà trong ngõ hẻm": 39,
+        "Nhà mặt đường": 36,
+        "Có giai đoạn nhà mặt đường": 16
+      },
+      "ls.life_arc": {
+        "Có biến giữa đời": 64,
+        "Nhiều thăng trầm": 64,
+        "Ổn định / ít biến": 64
+      },
+      "ls.marriage": {
+        "Bất thành / bất thường": 101,
+        "Thành — hợp cách": 62,
+        "Thành nhưng có sự bất ngờ": 29
+      },
+      "ls.travel": {
+        "Có lợi có hại — tránh phương Quan Quỷ": 86,
+        "An toàn": 44,
+        "Hiểm nguy": 44,
+        "Trung tính": 18
+      },
+      "ls.wealth": {
+        "Có thu nhập nhưng có hao": 100,
+        "Trung tính": 30,
+        "Vượng tài": 30,
+        "Hao nhiều, không có cơ may": 18,
+        "Hao tổn / khốn cùng": 14
+      },
+      "lsd.career": {
+        "Bình thường": 104,
+        "Có chức nhưng thu nhập kém": 30,
+        "Tự kinh doanh, không vào chức": 30,
+        "Sự nghiệp + tài chính cùng tốt": 28
+      },
+      "lsd.children": {
+        "Hiếm con / muộn con": 62,
+        "Bình thường": 58,
+        "Có con nhưng lo lắng nhiều": 40,
+        "Đông con / con cái đa dạng": 32
+      },
+      "lsd.lawsuit": {
+        "Có thể có kiện, nhưng có quý nhân hỗ trợ": 86,
+        "Không vướng kiện": 62,
+        "Rủi ro kiện tụng, không có quan bảo hộ": 28,
+        "Bình thường": 16
+      },
+      "lsd.study": {
+        "Trung bình": 84,
+        "Học vấn hạn chế": 62,
+        "Học vấn tốt": 46
+      }
+    },
+    "nu": {
+      "ls.health": {
+        "Trung tính": 147,
+        "Bệnh nặng, ít cơ may": 28,
+        "Bình ổn": 7,
+        "Có bệnh nhưng qua khỏi": 5,
+        "Hao sức": 5
+      },
+      "ls.house": {
+        "Chưa rõ vị trí": 101,
+        "Nhà trong ngõ hẻm": 39,
+        "Nhà mặt đường": 36,
+        "Có giai đoạn nhà mặt đường": 16
+      },
+      "ls.life_arc": {
+        "Có biến giữa đời": 64,
+        "Nhiều thăng trầm": 64,
+        "Ổn định / ít biến": 64
+      },
+      "ls.marriage": {
+        "Bất thành / bất thường": 101,
+        "Thành — hợp cách": 62,
+        "Thành nhưng có sự bất ngờ": 29
+      },
+      "ls.travel": {
+        "Có lợi có hại — tránh phương Quan Quỷ": 86,
+        "An toàn": 44,
+        "Hiểm nguy": 44,
+        "Trung tính": 18
+      },
+      "ls.wealth": {
+        "Có thu nhập nhưng có hao": 100,
+        "Trung tính": 30,
+        "Vượng tài": 30,
+        "Hao nhiều, không có cơ may": 18,
+        "Hao tổn / khốn cùng": 14
+      },
+      "lsd.career": {
+        "Bình thường": 104,
+        "Có chức nhưng thu nhập kém": 30,
+        "Tự kinh doanh, không vào chức": 30,
+        "Sự nghiệp + tài chính cùng tốt": 28
+      },
+      "lsd.children": {
+        "Hiếm con / muộn con": 62,
+        "Bình thường": 58,
+        "Có con nhưng lo lắng nhiều": 40,
+        "Đông con / con cái đa dạng": 32
+      },
+      "lsd.lawsuit": {
+        "Có thể có kiện, nhưng có quý nhân hỗ trợ": 86,
+        "Không vướng kiện": 62,
+        "Rủi ro kiện tụng, không có quan bảo hộ": 28,
+        "Bình thường": 16
+      },
+      "lsd.study": {
+        "Trung bình": 84,
+        "Học vấn hạn chế": 62,
+        "Học vấn tốt": 46
+      }
+    }
+  },
+  "dead_branches": {
+    "marriage_doc_than_tu_hanh_count_192": 0,
+    "reason": "khong_thoi.py chỉ gán TA cho nửa Hổ cùng phía ta_side, nên truoc_menh không bao giờ mang nhãn TA (0/192 và 0/384)."
+  }
+}
