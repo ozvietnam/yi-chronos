@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-ich-co-dien-doan-so-thuat-ky-di-pd",
+  "title_vi": "Ích Cổ Diễn Đoạn & Số Thuật Ký Di (Tứ Khố Toàn Thư — Toán Kinh Cổ Điển)",
+  "title_orig": "益古演段 · 數術記遺 (四庫全書本)",
+  "author": "Lý Dã (Nguyên, 1259/1282); Chân Loan chú (Bắc Chu, đề Hán Từ Nhạc)",
+  "year": 1259,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%9B%8A%E5%8F%A4%E6%BC%94%E6%AE%B5_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 28121,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ hai kinh điển Toán học Tứ Khố: Ích Cổ Diễn Đoạn (Lý Dã, 3 quyển 64 bài năm Đại Nguyên Kỷ Mùi 1259 / tựa Nghiễn Kiên Chí Nguyên Nhâm Ngọ 1282 — kết hợp Lập Thiên Nguyên Nhất với Điều Đoạn cắt ghép, triển tích 1.96, Đảo Tích Đảo Tùng và hợp ba chuẩn Pi bài 43) cùng Số Thuật Ký Di (Bắc Chu Chân Loan chú, Tứ Khố 1781 bác ngụy thác Từ Nhạc — bảo tồn Tam Đẳng Thập Tiến tới Tái, 14 thuật tính cổ đại gồm Châu Toán 1-4 hạt và hai bài Bách Kê sớm). Kho PD ha_lac_hoang_cuc / ha_lac."
+}
