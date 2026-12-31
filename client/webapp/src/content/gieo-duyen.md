@@ -279,4 +279,4 @@ Còn bây giờ, nếu bạn là một trong hai người trong sách, hay là b
 
 ---
 
-*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (Trần Đoàn), Trung Châu phái (Vương Đình Chi), Tử Vi Hàm Số (Nguyễn Phát Lộc), Dự đoán theo Tứ Trụ (Thiệu Vĩ Hoa), Kinh Dịch trọn bộ (Ngô Tất Tố), và phép Hà Lạc lý số. Mọi câu trích đều có nguồn sách – trang. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*
+*GIEO DUYÊN — đúc kết của nhóm biên soạn sau khi đọc Tử Vi Đẩu Số Toàn Thư (Trần Đoàn), Trung Châu phái (Vương Đình Chi), Tử Vi Hàm Số (Nguyễn Phát Lộc), hệ quy chiếu Tứ Trụ cổ truyền, Kinh Dịch trọn bộ (Ngô Tất Tố), và phép Hà Lạc lý số. Viết theo nguyên tắc đọc đồng dạng — không bói toán, không tiên tri. Mệnh là động từ.*

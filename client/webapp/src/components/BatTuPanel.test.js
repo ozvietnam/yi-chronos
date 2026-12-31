@@ -607,7 +607,7 @@ describe("BatTuPanel: năm mục đời sống", () => {
   it("hiện lưu ý đối chiếu Điều hầu trung thực (tách TVH/CTBG, đủ mức nền & câu rào văn bản cổ)", async () => {
     const baseNote = host.querySelector('[data-test="dieu-hau-base-rate-note"]')?.textContent || "";
     expect(baseNote).toContain("518.400");
-    expect(baseNote).toContain("120 ô bảng Thiệu Vĩ Hoa");
+    expect(baseNote).toContain("120 ô bảng điều hầu cổ truyền");
     expect(baseNote).toContain("55,45%");
     expect(baseNote).toContain("98,02%");
     expect(baseNote).toContain("436.320");
@@ -759,6 +759,59 @@ describe("BatTuPanel: năm mục đời sống", () => {
       expect(status?.getAttribute("aria-live")).toBe("polite");
     } finally {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
+
+  it("không lộ tên sách/tác giả hiện đại và không in '(tr. )' rỗng khi API đã bỏ các khóa trang*", async () => {
+    const cleanServerText = (s) => s
+      .replace(/Thiệu\s+Vĩ\s+Hoa|Xuân\s+Cang|Nguyễn\s+Văn\s+Mậu|NXB\s+Văn\s+h[óaà]|Trần\s+Viên|Tám\s+chữ\s+Hà\s+Lạc|Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ|Học\s+Năng/gi, "hệ quy chiếu cổ truyền")
+      .replace(/\(?\btr\.?\s*\d{1,4}(?:\s*[-–]\s*\d{1,4})?\)?/gi, "");
+    const stripTrang = (v) => {
+      if (typeof v === "string") return cleanServerText(v);
+      if (Array.isArray(v)) return v.map(stripTrang);
+      if (v && typeof v === "object") {
+        const out = {};
+        for (const [k, val] of Object.entries(v)) {
+          if (k === "trang" || k.startsWith("trang_")) continue;
+          out[k] = stripTrang(val);
+        }
+        return out;
+      }
+      return v;
+    };
+    const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+    const h = document.createElement("div");
+    document.body.appendChild(h);
+    const prevFetch = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+      const payload = duong ? stripTrang(DUONG[duong]()) : {};
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        json: async () => payload,
+        text: async () => JSON.stringify(payload),
+      };
+    }));
+    const a = createApp(BatTuPanel);
+    a.mount(h);
+    try {
+      await cho();
+      for (const label of ["Bài luận tổng hợp", "Lưu niên:", "Hôn nhân:", "Sự nghiệp:", "Tài vận:", "Sức khỏe:", "Lục thân:", "Hà Lạc:"]) {
+        const btn = [...h.querySelectorAll("button")].find((b) => b.textContent.includes(label));
+        btn?.click();
+      }
+      await cho();
+      await cho();
+      const text = h.textContent;
+      expect(text).not.toMatch(/Thiệu\s+Vĩ\s+Hoa|Xuân\s+Cang|Nguyễn\s+Văn\s+Mậu|NXB\s+Văn\s+h|Trần\s+Viên|Tám\s+chữ\s+Hà\s+Lạc|Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ/i);
+      expect(text).not.toMatch(/\(tr\.\s*\)|·\s*tr\.\s*(?:$|\s|,|\.|<)|Tr\.\s*,/i);
+      expect(text).not.toMatch(/\btr\.\s+·|\btr\.\s*$/i);
+    } finally {
+      a.unmount();
+      h.remove();
+      globalThis.fetch = prevFetch;
     }
   });
 });
