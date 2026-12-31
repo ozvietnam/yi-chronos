@@ -1055,7 +1055,7 @@ const catHungClass = (label) => {
 .km-cell { background: var(--read-surface); border: 1px solid var(--read-border-strong); border-radius: 6px; padding: 8px; min-height: 180px; display: flex; flex-direction: column; box-shadow: var(--read-shadow-card); }
 .km-cell.km-trung { background: var(--read-surface-elevated); border-color: var(--read-rule); border-style: dashed; }
 .km-cell-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding-bottom: 6px; border-bottom: 1px solid var(--read-border); margin-bottom: 6px; }
-.km-cell-num { background: var(--read-vermilion); color: var(--read-heading); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.km-cell-num { background: var(--read-vermilion); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .km-cell-cung { font-weight: 600; color: var(--read-heading); }
 .km-cell-dir { color: var(--read-text-faint); font-size: 0.7rem; }
 .km-cell-body { display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; flex: 1; }
