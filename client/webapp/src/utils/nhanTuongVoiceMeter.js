@@ -306,7 +306,7 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
   let timer = null;
 
   try {
-    if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+    if (ctx.state !== "running" && ctx.state !== "closed" && typeof ctx.resume === "function") {
       resumePromise = Promise.resolve(ctx.resume()).catch((err) => {
         resumeErr = err;
       });
@@ -318,6 +318,9 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
     if (resumePromise) {
       await resumePromise;
       if (resumeErr) throw resumeErr;
+    }
+    if (ctx.state !== "running" && ctx.state !== "closed" && typeof ctx.resume === "function") {
+      await Promise.resolve(ctx.resume());
     }
     if (signal?.aborted) {
       throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
