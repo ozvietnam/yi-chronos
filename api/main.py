@@ -1833,7 +1833,7 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
             ),
             birth_mien=province_mien(request.birth_province),
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -1887,7 +1887,7 @@ def _lap_la_bat_tu(request) -> dict:
             birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
             birth_mien=province_mien(tinh),
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
 
 
@@ -2022,7 +2022,7 @@ def bat_tu_marriage_years(request: MarriageYearsRequest) -> dict[str, object]:
             request.birth_datetime_local, request.gender, request.timezone,
             from_year=request.from_year, count=request.count, scan=request.scan,
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algo_version": algo_version("marriage_years"),
@@ -2537,7 +2537,7 @@ def dong_y_synthesis(request: MonthlyHealthRequest) -> dict[str, object]:
             gender=request.gender,
             current_year=request.year,
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
@@ -2566,7 +2566,7 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
             gender=request.gender,
             start_date=today_str,
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     today_data = weekly.days[0] if weekly.days else None
 
@@ -2590,7 +2590,7 @@ def dong_y_weekly_plan(request: WeeklyPlanRequest) -> dict[str, object]:
             gender=request.gender,
             start_date=request.start_date,
         )
-    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
