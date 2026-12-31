@@ -311,6 +311,26 @@ async def render_from_birth(birth: BirthInput) -> dict:
         result["highlights"] = quet_diem_noi_bat(la_so_input, result, top_n=6)
     except Exception:
         result["highlights"] = []
+    # Ca 304: loại bỏ khóa nội bộ (founder_verified, iron_rule_warning) và lọc sạch
+    # đường dẫn mã nguồn / từ khóa dev (paradigm, engine/...) khỏi dữ liệu công khai.
+    from engine.tu_vi.ngu_uan import sanitize_public_text
+
+    def _clean_public_3layer(obj):
+        if isinstance(obj, str):
+            return sanitize_public_text(obj)
+        if isinstance(obj, dict):
+            return {
+                ("goc_nhin" if k == "paradigm" else k): _clean_public_3layer(v)
+                for k, v in obj.items()
+                if k not in ("founder_verified", "iron_rule_warning")
+            }
+        if isinstance(obj, list):
+            return [_clean_public_3layer(x) for x in obj]
+        return obj
+
+    for pub_key in ("lop_3_sach_co", "highlights", "warnings"):
+        if pub_key in result:
+            result[pub_key] = _clean_public_3layer(result[pub_key])
     return result
 
 
