@@ -138,6 +138,17 @@ const BRIDGES = [
     westView: "Giải thích cơ chế ánh mắt sáng khi cười qua cơ quanh mắt và tuần hoàn, vai trò phổi–cơ hoành và bản chất xã hội của nụ cười.",
     action: "Tối nay ngủ sớm hơn 20 phút và sáng mai lắng nghe cảm xúc thật sau mỗi nụ cười — bắt đầu từ sự chân thành với chính mình.",
   },
+  {
+    id: "demeanor-voice",
+    short: "Dung mạo & Thanh khí",
+    eastSource: "Luận Ngữ · Thái Bá Đệ Bát (~TK VI–V TCN)",
+    eastQuote: "“Giữ dáng điệu ngay ngắn để xa thô mạn, giữ sắc diện chân chính để gần chữ tín, giữ thanh khí êm hòa để xa lời thô thiển.”",
+    eastView: "Cân bằng bốn nét cung–thận–dũng–trực bằng chừng mực và rèn hơi thở qua thơ, lễ, nhạc.",
+    westSource: "Edward W. Scripture (Yale, 1902)",
+    westQuote: "“Lời nói điềm tĩnh giữ giai điệu trầm đều; khoảng nghỉ tự nhiên và hơi thở bụng quyết định sự sáng rõ.”",
+    westView: "Đo thực nghiệm hai kiểu thở bụng–ngực, âm sắc đa tầng và ảnh hưởng của mệt mỏi tới nhịp phát âm.",
+    action: "Trước cuộc trò chuyện quan trọng, dừng một nhịp thở bụng chậm và chừa khoảng lặng ngắn giữa các ý để lời nói sáng rõ.",
+  },
 ];
 
 const selectedId = ref("fold");
