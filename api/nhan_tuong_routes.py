@@ -238,7 +238,16 @@ def nhan_tuong_sach_12_tang(
                 projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
                 for text_key in ("title_vi", "summary_vi"):
                     if isinstance(projected.get(text_key), str):
-                        projected[text_key] = projected[text_key].replace("A/L/W", "Núi / Móc / Xoáy")
+                        val = projected[text_key]
+                        for old, new in (
+                            ("A/L/W", "Núi / Móc / Xoáy"),
+                            ("Arch (6,5%), Loop (67,5%), Whorl (26,0%)", "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)"),
+                            (" (Cheirognomy)", ""),
+                            (" (Cheiromancy: Tâm/Trí/Sinh đạo)", " (Tâm/Trí/Sinh đạo)"),
+                            (" (Cheiromancy)", ""),
+                        ):
+                            val = val.replace(old, new)
+                        projected[text_key] = val
                 monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
