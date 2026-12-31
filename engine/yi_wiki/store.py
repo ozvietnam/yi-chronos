@@ -234,7 +234,12 @@ _STRICT_DEV_TRIGGERS = (
     "engine v2",
     "engine v3",
     "engine sage",
+    "engine `",
+    "engine:",
+    "engine flag",
+    "engine đánh dấu",
     "wired vào engine",
+    "wiki_connect_v1",
     "safety_check.py",
     "ho_warning",
     "yi_lexicon",
@@ -309,9 +314,52 @@ _PAREN_IRON_RULE_RE = re.compile(r"\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
 _CROSS_REF_LABEL_RE = re.compile(r"\bCross-ref\b", re.IGNORECASE)
 _PHASE_12_RE = re.compile(r"\bPhase\s+(\d+/12)\.", re.IGNORECASE)
 _DAY_MASTER_RE = re.compile(r"\bDay\s+Master\b", re.IGNORECASE)
+_DM_PAREN_DAY_MASTER_RE = re.compile(r"\bDM\s*\(\s*Day\s+Master\s*\)", re.IGNORECASE)
+_DAY_MASTER_PAREN_NHAT_CHU_RE = re.compile(r"\bDay\s+Master\s*\(\s*Nhật\s+chủ\s*\)", re.IGNORECASE)
+_POLARITY_RE = re.compile(r"\bpolarity\b", re.IGNORECASE)
+_VN_SPECIFIC_RE = re.compile(r"\bvn-specific\b", re.IGNORECASE)
+_PY_FILE_RE = re.compile(r"\b[a-z_][a-z0-9_]*\.py\b", re.IGNORECASE)
+_TRAILING_ENGINE_CLAUSE_RE = re.compile(
+    r"nối[ \t]+(?:thẳng[ \t]+)?engine[ \t]+[a-z0-9_/`]+(?:\.[a-z0-9_]+)*$",
+    re.IGNORECASE,
+)
+_TRAILING_ENGINE_SOURCE_RE = re.compile(
+    r"nguồn[ \t]+chính[ \t]+cho[ \t]+engine[ \t]+[^.!?;\n]{1,60}[ \t]+trong[ \t]+YI(?:-CHRONOS)?$",
+    re.IGNORECASE,
+)
+_MD_HEADING_PREFIX_RE = re.compile(r"(?m)^[ \t]{0,3}#{1,6}[ \t]+(?:🎓[ \t]*)?")
+_SEASON_KEY_MAP = {
+    "xuan_phan": "Xuân Phân",
+    "ha_chi": "Hạ Chí",
+    "thu_phan": "Thu Phân",
+    "dong_chi": "Đông Chí",
+}
+_SEASON_KEY_RE = re.compile(r"\b(?:xuan_phan|ha_chi|thu_phan|dong_chi)\b", re.IGNORECASE)
+_CONCEPT_JARGON_REPLACEMENTS: tuple[tuple[re.Pattern[str], str, str], ...] = (
+    (re.compile(r"\bsystem design\b", re.IGNORECASE), "thiết kế hệ thống", "Thiết kế hệ thống"),
+    (re.compile(r"\bdebug edge case\b", re.IGNORECASE), "xử lý tình huống biên", "Xử lý tình huống biên"),
+    (re.compile(r"\btrade-off\b", re.IGNORECASE), "đánh đổi", "Đánh đổi"),
+    (re.compile(r"\bconflict of interest\b", re.IGNORECASE), "xung đột lợi ích", "Xung đột lợi ích"),
+    (re.compile(r"\bstress test phỏng vấn\b", re.IGNORECASE), "tình huống áp lực khi trao đổi", "Tình huống áp lực khi trao đổi"),
+    (re.compile(r"\bscenario khó\b", re.IGNORECASE), "tình huống khó", "Tình huống khó"),
+    (re.compile(r"\boffer hấp dẫn\b", re.IGNORECASE), "đề nghị hấp dẫn", "Đề nghị hấp dẫn"),
+    (re.compile(r"\bdeadline\b", re.IGNORECASE), "hạn chót", "Hạn chót"),
+    (re.compile(r"\bcasual hangout\b", re.IGNORECASE), "trò chuyện đời thường", "Trò chuyện đời thường"),
+)
+_CONCEPT_JARGON_TRIGGERS = (
+    "system design",
+    "debug edge case",
+    "trade-off",
+    "conflict of interest",
+    "stress test phỏng vấn",
+    "scenario khó",
+    "offer hấp dẫn",
+    "deadline",
+    "casual hangout",
+)
 _SCORE_SENTENCE_RE = re.compile(r"\s*Điểm\s+[+-]?\d+\.?", re.IGNORECASE)
 _SPACE_BEFORE_PUNCT_RE = re.compile(r"[ \t]+([.,!?;:])")
-_PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
+_PAREN_KEY_DOC_BANG_RE = re.compile(r"\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
     re.IGNORECASE,
@@ -341,25 +389,148 @@ def _strip_trailing_dangling_linear(text: str) -> str:
 
 def _has_dev_trigger(text: str) -> bool:
     low = text.lower()
-    return any(tok in low for tok in _STRICT_DEV_TRIGGERS)
+    if any(tok in low for tok in _STRICT_DEV_TRIGGERS):
+        return True
+    return ".py" in low and bool(_PY_FILE_RE.search(low))
 
 
-def _clean_json_str_list(raw: object) -> object:
+def _unwrap_paired_md_bold_linear(text: str) -> str:
+    """Gỡ cặp dấu Markdown `**...**` theo từng dòng ở thời gian tuyến tính O(n)."""
+    if "**" not in text:
+        return text
+    out_lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        cnt = line.count("**")
+        if cnt >= 2 and cnt % 2 == 0:
+            out_lines.append(line.replace("**", ""))
+        else:
+            out_lines.append(line)
+    return "".join(out_lines)
+
+
+def _strip_key_doc_bang_paren(title: str) -> str:
+    """Gỡ cụm '(key đọc bảng)' theo O(n), không dùng regex \\s* đầu chuỗi."""
+    if "(" not in title or "key" not in title.lower():
+        return title
+    parts: list[str] = []
+    pos = 0
+    for m in _PAREN_KEY_DOC_BANG_RE.finditer(title):
+        left = title[pos : m.start()].rstrip(" \t")
+        parts.append(left)
+        pos = m.end()
+    parts.append(title[pos:])
+    return "".join(parts)
+
+
+def _strip_dataset_title_suffix(title: str) -> str:
+    """Cắt hậu tố ' dataset' cuối tiêu đề theo O(n), không dùng regex khoảng trắng đầu chuỗi."""
+    s = title.rstrip(" \t")
+    if len(s) > 7 and s[-7:].lower() == "dataset" and s[-8] in " \t":
+        return s[:-7].rstrip(" \t").strip()
+    return s.strip()
+
+
+def _strip_trailing_engine_clause_linear(text: str) -> str:
+    """Cắt mệnh đề nối/nguồn engine cuối câu theo O(n), giữ nguyên dấu kết câu."""
+    out_lines: list[str] = []
+    for line in text.splitlines(keepends=True):
+        if "engine" not in line.lower():
+            out_lines.append(line)
+            continue
+        nl = ""
+        body = line
+        if body.endswith("\r\n"):
+            nl, body = "\r\n", body[:-2]
+        elif body.endswith(("\n", "\r")):
+            nl, body = body[-1], body[:-1]
+        parts = _SENTENCE_SPLIT_RE.split(body)
+        changed = False
+        kept_parts: list[str] = []
+        for sent in parts:
+            if "engine" not in sent.lower():
+                kept_parts.append(sent)
+                continue
+            core = sent.rstrip(" \t")
+            punct_start = len(core)
+            while punct_start > 0 and core[punct_start - 1] in ".!?":
+                punct_start -= 1
+            punct = core[punct_start:]
+            core = core[:punct_start].rstrip(" \t")
+            m = _TRAILING_ENGINE_CLAUSE_RE.search(core) or _TRAILING_ENGINE_SOURCE_RE.search(core)
+            if m is None:
+                kept_parts.append(sent)
+                continue
+            changed = True
+            prefix = core[: m.start()].rstrip(" \t")
+            if prefix and prefix[-1] in "—–-":
+                prefix = prefix[:-1].rstrip(" \t")
+            if prefix:
+                kept_parts.append(f"{prefix}{punct}")
+        if changed:
+            out_lines.append(" ".join(kept_parts) + nl)
+        else:
+            out_lines.append(line)
+    return "".join(out_lines)
+
+
+def _normalize_public_concept_text(raw: str) -> str:
+    """Việt hóa thuật ngữ dev/Markdown thô trong ghi chú khái niệm theo O(n), giữ nguyên nghĩa học thuật."""
+    s = raw
+    if "engine" in s.lower():
+        s = _strip_trailing_engine_clause_linear(s)
+    if "#" in s:
+        s = _MD_HEADING_PREFIX_RE.sub("", s)
+    if "**" in s:
+        s = _unwrap_paired_md_bold_linear(s)
+    if "_" in s:
+        s = _SEASON_KEY_RE.sub(lambda m: _SEASON_KEY_MAP[m.group(0).lower()], s)
+    low = s.lower()
+    if "day master" in low:
+        s = _DM_PAREN_DAY_MASTER_RE.sub("Nhật Chủ", s)
+        s = _DAY_MASTER_PAREN_NHAT_CHU_RE.sub("Nhật Chủ", s)
+        s = _DAY_MASTER_RE.sub("Nhật Chủ", s)
+    if "polarity" in low:
+        s = _POLARITY_RE.sub(
+            lambda m: "Tính chất" if m.group(0)[0].isupper() else "tính chất",
+            s,
+        )
+    if "vn-specific" in low:
+        s = _VN_SPECIFIC_RE.sub("đặc thù Việt Nam", s)
+    if any(tok in low for tok in _CONCEPT_JARGON_TRIGGERS):
+        for pat, rep_lo, rep_hi in _CONCEPT_JARGON_REPLACEMENTS:
+            s = pat.sub(lambda m, lo=rep_lo, hi=rep_hi: hi if m.group(0)[0].isupper() else lo, s)
+    return s
+
+
+_DROP_ALIAS_EXACT = frozenset({"day master"})
+_DROP_TAG_EXACT = frozenset({"dataset"})
+
+
+def _should_drop_list_item(val: object, drop_exact: frozenset[str]) -> bool:
+    if not isinstance(val, str):
+        return False
+    return _has_dev_trigger(val) or (bool(drop_exact) and val.strip().lower() in drop_exact)
+
+
+def _clean_json_str_list(raw: object, *, drop_exact: frozenset[str] = frozenset()) -> object:
     if raw is None:
         return raw
     if isinstance(raw, list):
-        return [x for x in raw if not (isinstance(x, str) and _has_dev_trigger(x))]
+        return [x for x in raw if not _should_drop_list_item(x, drop_exact)]
     if isinstance(raw, str) and raw.startswith("["):
         try:
             parsed = json.loads(raw)
         except json.JSONDecodeError:
             return raw
         if isinstance(parsed, list):
-            kept = [x for x in parsed if not (isinstance(x, str) and _has_dev_trigger(x))]
+            kept = [x for x in parsed if not _should_drop_list_item(x, drop_exact)]
             return json.dumps(kept, ensure_ascii=False)
-    if isinstance(raw, str) and "," in raw and _has_dev_trigger(raw):
-        kept = [p.strip() for p in raw.split(",") if p.strip() and not _has_dev_trigger(p)]
-        return ", ".join(kept)
+    if isinstance(raw, str) and (
+        _has_dev_trigger(raw) or (bool(drop_exact) and any(tok in raw.lower() for tok in drop_exact))
+    ):
+        if "," in raw or (bool(drop_exact) and raw.strip().lower() in drop_exact):
+            kept = [p.strip() for p in raw.split(",") if p.strip() and not _should_drop_list_item(p, drop_exact)]
+            return ", ".join(kept)
     return raw
 
 
@@ -437,6 +608,8 @@ def clean_public_concept_note(note: str | None, *, _trigger_fn=None) -> str:
         raw = _PHASE_12_RE.sub(r"Giai đoạn \1.", raw)
         raw = _DAY_MASTER_RE.sub("Nhật Chủ", raw)
         raw = _SCORE_SENTENCE_RE.sub("", raw)
+    if _trigger_fn is None:
+        raw = _normalize_public_concept_text(raw)
     if not check(raw):
         return raw
     kept_lines: list[str] = []
@@ -499,7 +672,8 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         copy = dict(item)
         for title_field in ("canonical_vi", "vi"):
             if title_field in copy and isinstance(copy[title_field], str):
-                copy[title_field] = _PAREN_KEY_DOC_BANG_RE.sub("", copy[title_field]).strip()
+                cleaned_title = _strip_key_doc_bang_paren(copy[title_field])
+                copy[title_field] = _strip_dataset_title_suffix(cleaned_title)
         had_primary = False
         cleaned_empty = False
         for field in ("short_note", "note"):
@@ -515,10 +689,12 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
                 copy[field] = clean_public_concept_note(copy[field])
         if "paradigm" in str(copy.get("category") or "").lower():
             copy["category"] = "nguyên lý"
+        elif isinstance(copy.get("category"), str) and copy["category"].lower().startswith("dataset-"):
+            copy["category"] = copy["category"][len("dataset-"):]
         if "tags_json" in copy:
-            copy["tags_json"] = _clean_json_str_list(copy["tags_json"])
+            copy["tags_json"] = _clean_json_str_list(copy["tags_json"], drop_exact=_DROP_TAG_EXACT)
         if "aliases" in copy:
-            copy["aliases"] = _clean_json_str_list(copy["aliases"])
+            copy["aliases"] = _clean_json_str_list(copy["aliases"], drop_exact=_DROP_ALIAS_EXACT)
         if str(copy.get("school") or "").strip().lower() == "ha-lac-xuan-cang":
             continue
         blob_all = f"{copy.get('canonical_vi') or ''}\n{copy.get('vi') or ''}\n{copy.get('aliases') or ''}\n{copy.get('short_note') or ''}\n{copy.get('note') or ''}".lower()

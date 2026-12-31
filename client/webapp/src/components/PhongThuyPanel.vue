@@ -887,7 +887,7 @@ async function copyXongDatSummary() {
           >
             Sao chép gợi ý gửi gia đình
           </button>
-          <span v-if="xdCopyStatus" class="pt-muted" data-test="xong-dat-copy-status">{{ xdCopyStatus }}</span>
+          <span v-if="xdCopyStatus" class="pt-muted" role="status" aria-live="polite" data-test="xong-dat-copy-status">{{ xdCopyStatus }}</span>
         </div>
         <div class="pt-table-wrap">
           <table class="pt-table">

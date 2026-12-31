@@ -463,6 +463,7 @@ async function tryLoadCachedNoiTam() {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
       body: JSON.stringify({ ...base, peek: true }),
     });
+    if (!resp.ok) return;
     const data = await resp.json();
     if (data.status === "ok" && data.luan) {
       noiTamLuan.value = data.luan;
@@ -481,11 +482,11 @@ async function loadNoiTam() {
       credentials: "include", body: JSON.stringify(chartPayload),
     });
     const data = await resp.json();
-    if (data.status === "ok") {
+    if (resp.ok && data.status === "ok") {
       noiTamLuan.value = data.luan || "";
       noiTamCached.value = cdkIsCached(data);
     } else {
-      noiTamError.value = cdkXuBlocked(data) || data.message || `Lỗi ${resp.status}`;
+      noiTamError.value = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
     }
   } catch (e) {
     noiTamError.value = String(e.message || e);
@@ -1012,10 +1013,10 @@ async function loadDeepInterp(branch, force = false) {
       body: JSON.stringify(payload),
     });
     const data = await resp.json();
-    if (data.status === 'ok') {
+    if (resp.ok && data.status === 'ok') {
       slot.data = data;
     } else {
-      slot.error = cdkXuBlocked(data) || data.message || 'Lỗi không xác định';
+      slot.error = cdkXuBlocked(data) || data?.detail || data?.message || `Lỗi ${resp.status}`;
     }
   } catch (e) {
     slot.error = String(e.message || e);

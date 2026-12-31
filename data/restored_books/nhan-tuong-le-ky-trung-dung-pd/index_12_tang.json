@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-trung-dung-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Trung Dung (Lễ Ký, thiên 31) về thận độc, cân bằng cảm xúc (Trung–Hòa), năm bước học hỏi phản biện, sự chuyển hóa qua thói quen, tính chân thành và phong thái tĩnh.",
+  "monographs": [
+    {
+      "slug": "trungdung-01-than-doc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ sự ngay thẳng ngay lúc một mình",
+      "title_zh": "中庸 · 慎獨",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "莫見乎隱，莫顯乎微，故君子慎其獨也",
+      "summary_vi": "Không có điều gì lộ rõ hơn những thói quen nhỏ khi không ai để ý. Thận độc nhắc ta nuôi dưỡng nếp sống thật và giấc ngủ–hơi thở điều độ ở nơi riêng tư (Hằng thái), thay vì chỉ diễn khi bước vào phòng chụp ảnh hay cuộc họp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự chân thật với bản thân tạo cảm giác an tâm bền vững hơn mọi nỗ lực tạo dáng bên ngoài.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    },
+    {
+      "slug": "trungdung-02-trung-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Cảm xúc phát ra đúng mức là Hòa",
+      "title_zh": "中庸 · 中與和",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "喜怒哀樂之未發，謂之中；發而皆中節，謂之和",
+      "summary_vi": "Câu nói kinh điển bậc nhất của Trung Dung: trước khi cảm xúc khởi lên thì giữ tâm ngay ngắn (Trung); lúc biểu lộ ra vẫn vừa vặn đúng mực thì gọi là Hòa. Đây chính là nền tảng Cương nhu đối thoại thẳng sang Wundt (1902) (#36).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không phải kiềm chế cảm xúc cứng nhắc; cảm xúc được nhận diện và tiết độ hợp lý mới thực sự lành mạnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    },
+    {
+      "slug": "trungdung-03-hoc-hoi-tinh-tao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Học rộng, hỏi kỹ và làm trọn vẹn",
+      "title_zh": "中庸 · 五步修學",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "博學之，審問之，慎思之，明辨之，篤行之",
+      "summary_vi": "Năm bước rèn tư duy sáng suốt: học rộng, hỏi rõ, nghĩ kỹ, phân biệt rành mạch và thực hành chắc chắn. Khi đọc bất kỳ nhận định nào về tướng mạo hay chỉ tay, năm bước này giữ ta đứng vững trên nền thực chứng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đặt câu hỏi phản biện giúp bảo vệ cả chính mình lẫn người khác khỏi các lời phán võ đoán.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    },
+    {
+      "slug": "trungdung-04-dong-bien-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rõ ràng, chuyển động rồi tự đổi mới",
+      "title_zh": "中庸 · 動變與化",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "動則變，變則化",
+      "summary_vi": "Chỉ sáu chữ nhưng nói trọn triết lý nếp sống chuyển hóa diện mạo: có hành động kiên trì thì tạo thay đổi, thay đổi đủ lâu thì hóa thành thói quen tự nhiên (Thời thái nối dài thành Hằng thái tốt lành).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người thay đổi theo nhịp độ riêng; so sánh tiến bộ của hôm nay với tuần trước là đủ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    },
+    {
+      "slug": "trungdung-05-chan-thanh-lam-goc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thành thật là đầu cuối của mọi việc",
+      "title_zh": "中庸 · 誠為根本",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "誠者，物之終始，不誠無物",
+      "summary_vi": "Nét mặt có thể bắt chước thoáng qua, nhưng sự nhất quán và chân thành (Thành) mới giữ được niềm tin dài lâu trong công việc lẫn đời sống gia đình — đúng trọng tâm Tâm & Ngôn hành đứng trên mọi nét mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đánh giá một con người cần thời gian cùng làm việc và đối thoại thật, không qua vài giây nhìn ảnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    },
+    {
+      "slug": "trungdung-06-bat-dong-nhi-kinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Chưa nói vẫn tỏ nét tĩnh tại",
+      "title_zh": "中庸 · 不動而敬・不言而信",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100041",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子不動而敬，不言而信",
+      "summary_vi": "Lời khép đĩnh đạc cho cặp sách thứ 18: khi bên trong lắng sạch, chân thành và ngay thẳng (Thần cốt vững vàng), ngay cả lúc chưa cử động hay cất tiếng, phong thái vẫn toát lên sự tôn trọng và đáng tin (Tình thái ôn hòa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Trung Dung, zh.wikisource.org). Chỉ dùng để tự quán sát sự cân bằng cảm xúc, tính chân thành và nếp học hỏi bền bỉ — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: trước khi mở lời trong cuộc họp quan trọng, dừng 2 nhịp thở êm để giọng nói ấm và rõ ràng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên thứ 31: Trung Dung (中庸)",
+        "foundational_axioms_vi": "Cân bằng cảm xúc (*Trung – Hòa*) và sự chân thành bền bỉ từ bên trong tự tạo nên phong thái đáng kính không cần gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài chỉ khi có người nhìn hoặc dồn nén cực đoan làm lệch nhịp cảm xúc."
+      }
+    }
+  ]
+}

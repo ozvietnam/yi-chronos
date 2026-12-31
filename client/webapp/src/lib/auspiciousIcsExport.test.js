@@ -115,4 +115,16 @@ describe("buildAuspiciousDaySummary", () => {
     expect(text).toContain("kinhdich.online");
     expect(text).not.toMatch(/1990|birth|person_key|XUẤT SẮC|RẤT TỐT|CẤM|Score|điểm \d/i);
   });
+
+  it("giữ cảnh báo kỵ tuổi và không rớt lỗi khi caller truyền tuoi=null, day.than rỗng hoặc nowDate hỏng", () => {
+    const ics = buildAuspiciousMonthIcs([SAMPLE_DAY_KY], null, "Kiểm biên", new Date("invalid"));
+    const unfolded = ics.replace(/\r\n /g, "");
+    expect(unfolded).toContain("[kỵ tuổi]");
+    expect(unfolded).toContain("kỵ tuổi đang xem");
+    expect(unfolded).toMatch(/DTSTAMP:\d{8}T\d{6}Z/);
+
+    const bareSummary = buildAuspiciousDaySummary({ ...SAMPLE_DAY_KY, than: null }, null);
+    expect(bareSummary).not.toContain("()");
+    expect(bareSummary).toContain("kỵ tuổi đang xem");
+  });
 });

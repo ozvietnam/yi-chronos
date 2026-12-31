@@ -100,17 +100,17 @@ const CHEIRO_TYPES = [
 function creaseAttrs(val) {
   switch (val) {
     case "dai_ro":
-      return { dash: "", scale: 1.0, width: 2.8, opacity: 1 };
+      return { dash: "", width: 2.8, opacity: 1 };
     case "trung_binh":
-      return { dash: "", scale: 0.78, width: 2.3, opacity: 0.92 };
+      return { dash: "", width: 2.3, opacity: 0.92 };
     case "ngan":
-      return { dash: "", scale: 0.56, width: 2.2, opacity: 0.9 };
+      return { dash: "", width: 2.2, opacity: 0.9 };
     case "dut_quang":
-      return { dash: "7 5", scale: 0.88, width: 2.3, opacity: 0.92 };
+      return { dash: "7 5", width: 2.3, opacity: 0.92 };
     case "phan_nhanh":
-      return { dash: "", scale: 0.92, width: 2.4, opacity: 0.96 };
+      return { dash: "", width: 2.4, opacity: 0.96 };
     default:
-      return { dash: "3 4", scale: 0.82, width: 1.8, opacity: 0.52 };
+      return { dash: "3 4", width: 1.8, opacity: 0.52 };
   }
 }
 
@@ -177,7 +177,7 @@ function pickType(value) {
     <div class="cg-diagram-row">
       <svg
         class="cg-palm-svg"
-        viewBox="0 0 180 190"
+        viewBox="0 0 158 190"
         role="img"
         :aria-label="palmAriaLabel"
       >
