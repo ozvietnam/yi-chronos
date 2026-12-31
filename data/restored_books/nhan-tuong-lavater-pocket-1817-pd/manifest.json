@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-lavater-pocket-1817-pd",
+  "title_vi": "The Pocket Lavater — Đọc Phản Biện (1817)",
+  "title_orig": "The Pocket Lavater; or, The Science of Physiognomy (1817)",
+  "author": "J. C. Lavater & G. della Porta · Project Gutenberg #57030",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf",
+  "sources_http_200": [
+    "https://www.gutenberg.org/ebooks/57030",
+    "https://www.gutenberg.org/cache/epub/57030/pg57030.txt"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_bytes": 314589,
+  "chars": 11796
+}

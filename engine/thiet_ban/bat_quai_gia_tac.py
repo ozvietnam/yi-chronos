@@ -101,7 +101,7 @@ def tien_hau_thien_gia_tac(birth_dt: str, gender: str = "nam",
         "dieu_van_tien_thien": pack(_pm96(tt_q["so"], True)),    # +96×4
         "dieu_van_hau_thien": pack(_pm96(ht_q["so"], False)),    # −96×4
         "_phap": "先后天卦八卦加则法 — 先天卦/后天卦 (河洛真数) → 八卦加则 → ±96×4. "
-                 "Cơ chế validate cặp kiểm sách; quẻ tiên/hậu thiên từ engine ha_lac.",
+                 "Cơ chế đối chiếu cặp kiểm sách; quẻ tiên/hậu thiên từ phép Hà Lạc.",
     }
 
 
@@ -277,5 +277,5 @@ def bat_quai_gia_tac(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dict:
     return {"bat_tu": " ".join(f"{p[pk]['stem']}{p[pk]['branch']}"
                                for pk in ("year", "month", "day", "hour")),
             "quai": rows,
-            "_phap": "八卦加则法 (biến thể 1, validate cặp kiểm 2472/3384). "
-                     "Mỗi trụ → 1 quẻ → 1 条文. Đọc cái ĐÃ ĐỊNH, KHÔNG bói."}
+            "_phap": "八卦加则法 (biến thể 1, đối chiếu cặp kiểm 2472/3384). "
+                     "Mỗi trụ → 1 quẻ → 1 điều văn. Đọc cái đã định, không bói."}

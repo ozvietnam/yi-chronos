@@ -221,9 +221,9 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
         "ghi_chu": ("Bản luận CỐ ĐỊNH theo giờ SINH (THỂ) — để quan sát đúng/sai. " +
                     ("秘数 cho 辟卦 này CHƯA khôi phục đủ → phần điều văn còn trống (không bịa)."
                      if not ban_menh_dieu_van
-                     else "Muốn chốt chính xác hơn KHẮC sinh: 考刻 bằng lục thân (gia đạo), KHÔNG dùng giờ hỏi.")),
-        "paradigm": "Đọc cái ĐÃ ĐỊNH (THỂ) — cái nền từ lúc sinh — để HIỂU mình, không phán. "
-                    "Mệnh là dịch: người là cái biến (DỤNG), tự viết lấy.",
+                     else "Muốn chốt chính xác hơn KHẮC sinh: khảo khắc (考刻) bằng lục thân (gia đạo), KHÔNG dùng giờ hỏi.")),
+        "nguyen_tac": "Đọc cái ĐÃ ĐỊNH (THỂ) — cái nền từ lúc sinh — để HIỂU mình, không phán. "
+                      "Mệnh là dịch: người là cái biến (DỤNG), tự viết lấy.",
     }
 
 

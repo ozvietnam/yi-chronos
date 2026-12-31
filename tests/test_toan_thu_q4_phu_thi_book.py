@@ -98,7 +98,7 @@ def test_toan_thu_q4_phu_thi_live_pdf_export() -> None:
 
     doc = fitz.open(stream=resp.content, filetype="pdf")
     try:
-        assert doc.page_count >= 28
+        assert doc.page_count >= 21  # A4 xuất bản sẵn (#730) ít trang hơn A5 động
         full_text = re.sub(r"\s+", " ", "\n".join(page.get_text() for page in doc))
         assert "Hợp Tuyển Phú Thi Quyển 4" in full_text
         for bad in ("\ufffd", "*", "---", "|", "}", "腔", "《", "》"):

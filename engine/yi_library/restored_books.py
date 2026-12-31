@@ -229,7 +229,7 @@ BOOK_TITLES = {
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
-    "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 8 Chuyên Khảo (v1.0)",
+    "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
     "toan-thu-q4-phu-thi": "Tử Vi Đẩu Số Toàn Thư — Hợp Tuyển Phú Thi Quyển 4 (v1.0)",
     "so-tay-phep-an-tu-vi": "Sổ Tay Đối Chiếu Phép An Sao Tử Vi — 86 Quy Tắc & 23 Điểm Khác Biệt (v1.0)",

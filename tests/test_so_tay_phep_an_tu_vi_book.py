@@ -94,7 +94,7 @@ def test_so_tay_phep_an_tu_vi_live_pdf_export() -> None:
 
     doc = fitz.open(stream=resp.content, filetype="pdf")
     try:
-        assert doc.page_count >= 20
+        assert doc.page_count >= 14  # A4 xuất bản sẵn (#730) ít trang hơn A5 động
         full_text = re.sub(r"\s+", " ", "\n".join(page.get_text() for page in doc))
         assert "Sổ Tay Đối Chiếu Phép An Sao Tử Vi" in full_text
         for bad in ("\ufffd", "*", "---", "|"):
