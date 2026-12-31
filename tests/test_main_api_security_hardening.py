@@ -238,3 +238,30 @@ def test_finalize_handles_symlinked_project_root_and_preserves_429_retry(tmp_pat
         assert out["rate_limited"] is True
         assert "429" in out["message"]
         assert "secret_token_xyz" not in out["message"]
+
+
+def test_main_uses_portable_project_root_and_hides_pdf_abs_paths(tmp_path: Path) -> None:
+    src = Path(main_mod.__file__).read_text(encoding="utf-8")
+    assert "/Users/ozvietnamdesktop" not in src
+
+    secret_pdf = tmp_path / "secret_missing_dir" / "internal.pdf"
+    fake_store = SimpleNamespace(
+        get_book=lambda _bid: {"pdf_path": str(secret_pdf)},
+        book_exists=lambda _bid: True,
+        update_book=lambda _bid, **_kw: (_ for _ in ()).throw(ValueError("INTERNAL_VAL_SECRET")),
+    )
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch("engine.yi_publishing.books_store.get_store", return_value=fake_store),
+    ):
+        r_onboard = client.post("/api/yi-publishing/books/demo/onboard", json={})
+        assert r_onboard.status_code == 404
+        assert str(secret_pdf) not in r_onboard.json()["detail"]
+
+        r_ocr = client.post("/api/yi-publishing/books/demo/jobs/ocr", json={"start_page": 1, "end_page": 2})
+        assert r_ocr.status_code == 404
+        assert str(secret_pdf) not in r_ocr.json()["detail"]
+
+        r_patch = client.patch("/api/yi-publishing/books/demo", json={"title_vi": "X"})
+        assert r_patch.status_code == 400
+        assert "INTERNAL_VAL_SECRET" not in r_patch.json()["detail"]

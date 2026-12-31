@@ -407,7 +407,7 @@ app.include_router(trang_hoi_tu_router)
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path as _Path
-_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi"))
+_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", str(_Path(__file__).resolve().parents[1])))
 _FIGURES_ROOT = _YI_ROOT / "data" / "yi_restored"
 if _FIGURES_ROOT.exists():
     app.mount("/figures", StaticFiles(directory=str(_FIGURES_ROOT)), name="figures")
@@ -1823,15 +1823,18 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
     from engine.bat_tu import cast_bat_tu
     from core.true_solar_time import province_mien, resolve_longitude
 
-    result = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(
-            birth_longitude=request.birth_longitude, birth_province=request.birth_province
-        ),
-        birth_mien=province_mien(request.birth_province),
-    )
+    try:
+        result = cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(
+                birth_longitude=request.birth_longitude, birth_province=request.birth_province
+            ),
+            birth_mien=province_mien(request.birth_province),
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": result,
@@ -1876,13 +1879,16 @@ def _lap_la_bat_tu(request) -> dict:
     from engine.bat_tu import cast_bat_tu
 
     tinh = getattr(request, "birth_province", None)
-    return cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
-        birth_mien=province_mien(tinh),
-    )
+    try:
+        return cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
+            birth_mien=province_mien(tinh),
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
 
 
 @app.post("/api/bat-tu/luan-giai")
@@ -2011,10 +2017,13 @@ def bat_tu_marriage_years(request: MarriageYearsRequest) -> dict[str, object]:
     from engine.algo_version import algo_version
     from engine.bat_tu.gieo_duyen import PARADIGM_GUARD, marriage_years
 
-    items = marriage_years(
-        request.birth_datetime_local, request.gender, request.timezone,
-        from_year=request.from_year, count=request.count, scan=request.scan,
-    )
+    try:
+        items = marriage_years(
+            request.birth_datetime_local, request.gender, request.timezone,
+            from_year=request.from_year, count=request.count, scan=request.scan,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algo_version": algo_version("marriage_years"),
         "paradigm_guard": PARADIGM_GUARD,
@@ -2521,12 +2530,15 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
 def dong_y_synthesis(request: MonthlyHealthRequest) -> dict[str, object]:
     """Health Synthesis — báo cáo tổng hợp 4 trường phái."""
     from engine.dong_y.health_synthesis import build_health_synthesis, render_synthesis_markdown
-    result = build_health_synthesis(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        current_year=request.year,
-    )
+    try:
+        result = build_health_synthesis(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            current_year=request.year,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
@@ -2547,12 +2559,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
     vn_tz = timezone(timedelta(hours=7))
     today_str = request.start_date or datetime.now(vn_tz).strftime("%Y-%m-%d")
 
-    weekly = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=today_str,
-    )
+    try:
+        weekly = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=today_str,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     today_data = weekly.days[0] if weekly.days else None
 
     return {
@@ -2568,12 +2583,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
 def dong_y_weekly_plan(request: WeeklyPlanRequest) -> dict[str, object]:
     """Lịch dưỡng sinh 7 ngày cá nhân hóa."""
     from engine.dong_y.weekly_planner import build_weekly_plan, render_weekly_markdown
-    result = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=request.start_date,
-    )
+    try:
+        result = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=request.start_date,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
@@ -6917,7 +6935,7 @@ from fastapi.responses import FileResponse
 
 # Project root — overrideable via env for tests (YI_PROJECT_ROOT)
 PUBLISHING_PROJECT_ROOT = Path(
-    os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi")
+    os.environ.get("YI_PROJECT_ROOT", str(Path(__file__).resolve().parents[1]))
 )
 
 MINERU_OUTPUT_ROOT = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing_mineru"
@@ -8319,8 +8337,9 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
             cover_custom=False,
             page_count=page_count,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_finalize_book rejected invalid book metadata for book_id=%s", req.book_id)
+        raise HTTPException(status_code=400, detail="Invalid book metadata")
 
     return {"status": "ok", "book": book}
 
@@ -8404,8 +8423,9 @@ def yi_publishing_update_book_metadata(book_id: str, req: UpdateBookRequest, req
 
     try:
         updated = store.update_book(book_id, **fields)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_update_book_metadata rejected invalid fields")
+        raise HTTPException(status_code=400, detail="Invalid book update fields")
     return {"status": "ok", "book": updated}
 
 
@@ -8472,10 +8492,12 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
-    output_dir = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding" / book_id
+    output_dir = _safe_child_path(PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding", book_id)
+    if output_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
 
     jobs_store = get_default_store()
     try:
@@ -8486,10 +8508,11 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
             n_sample_pages=req.n_sample_pages,
             skip_thumbnails=req.skip_thumbnails,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_onboard conflict")
+        raise HTTPException(status_code=409, detail="Onboarding job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
@@ -8568,8 +8591,8 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
     jobs_store = get_default_store()
     try:
@@ -8583,10 +8606,11 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
             workers=req.workers,
             formula_enable=req.formula_enable,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_submit_ocr conflict")
+        raise HTTPException(status_code=409, detail="OCR job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
