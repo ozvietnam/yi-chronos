@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import MythCheckQuiz from "./MythCheckQuiz.vue";
 
-describe("MythCheckQuiz — tự kiểm nhanh 18 câu Nhân Tướng Học", () => {
+describe("MythCheckQuiz — tự kiểm nhanh 20 câu Nhân Tướng Học", () => {
   it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
@@ -13,8 +13,8 @@ describe("MythCheckQuiz — tự kiểm nhanh 18 câu Nhân Tướng Học", () 
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".mq-item").length).toBe(18);
-    expect(host.textContent).toContain("0/18");
+    expect(host.querySelectorAll(".mq-item").length).toBe(20);
+    expect(host.textContent).toContain("0/20");
 
     // Câu 1 chọn "Không đúng" (chính xác)
     const items = host.querySelectorAll(".mq-item");
@@ -51,10 +51,14 @@ describe("MythCheckQuiz — tự kiểm nhanh 18 câu Nhân Tướng Học", () 
     items[16].querySelectorAll("button.mq-btn")[1].click();
     // Câu 18 (Angelo Mosso 1896) chọn "Đúng" (chính xác)
     items[17].querySelectorAll("button.mq-btn")[0].click();
+    // Câu 19 (Quản Tử · Nội Nghiệp) chọn "Không đúng" (chính xác)
+    items[18].querySelectorAll("button.mq-btn")[1].click();
+    // Câu 20 (Edward B. Titchener 1896) chọn "Không đúng" (chính xác)
+    items[19].querySelectorAll("button.mq-btn")[1].click();
     await nextTick();
 
-    expect(host.textContent).toContain("17/18");
-    expect(host.textContent).toContain("Đúng 16/17");
+    expect(host.textContent).toContain("19/20");
+    expect(host.textContent).toContain("Đúng 18/19");
     expect(host.textContent).toContain("Chính xác.");
     expect(host.textContent).toContain("Chưa chính xác.");
     expect(host.textContent).toContain("Núi 6,5%, Móc 67,5%, Xoáy 26,0%");
@@ -73,13 +77,15 @@ describe("MythCheckQuiz — tự kiểm nhanh 18 câu Nhân Tướng Học", () 
     expect(host.textContent).toContain("Edward W. Scripture (1902)");
     expect(host.textContent).toContain("Lễ Ký · Ngọc Tảo");
     expect(host.textContent).toContain("Angelo Mosso (1896)");
+    expect(host.textContent).toContain("Quản Tử · Nội Nghiệp");
+    expect(host.textContent).toContain("Edward B. Titchener (1896)");
     expect(host.textContent).toContain("buồn, vui, mừng, giận, kính, ái");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
 
     // Đặt lại
     host.querySelector("button.mq-reset").click();
     await nextTick();
-    expect(host.textContent).toContain("0/18");
+    expect(host.textContent).toContain("0/20");
 
     const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);

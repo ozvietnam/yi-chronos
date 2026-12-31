@@ -149,6 +149,22 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Mosso đo thực nghiệm cho thấy hệ mạch da mặt phản ứng cực nhanh với nhiệt độ, vận động và xúc động — vì vậy một tấm ảnh tái nhợt hay đỏ ửng nhất thời không bao giờ kết luận được sức khỏe hay vận mệnh dài hạn.",
   },
+  {
+    id: "quantu-dang-ngay",
+    prompt: "Theo Quản Tử · Nội Nghiệp, chỉ cần giữ vẻ mặt nghiêm chỉnh bên ngoài là đủ, không cần buông bớt xao nhãng hay điều hòa hơi thở bên trong đúng không?",
+    answer: false,
+    sourceVi: "Quản Tử · Nội Nghiệp",
+    explainVi:
+      "Không. Quản Tử đặt thân và tâm đi cùng nhau ('hình bất chính, đức bất lai; trung bất tĩnh, tâm bất trị'): dọn bớt xao nhãng thì sự tập trung, hơi thở và sắc diện mới tự ổn định.",
+  },
+  {
+    id: "titchener-tam-trang-cung",
+    prompt: "Thực nghiệm tâm lý có xác định được một khung giờ cố định, như tâm trạng luôn kéo dài đúng một tuần còn cảm xúc chỉ đúng một ngày không?",
+    answer: false,
+    sourceVi: "Edward B. Titchener (1896) · Tâm Lý Chú Ý & Biểu Cảm",
+    explainVi:
+      "Không. Titchener chỉ rõ không tồn tại chiếc đồng hồ cố định cho tâm trạng hay cảm xúc; mỗi người biến động mạch đập, nhịp thở và hồi phục theo nhịp riêng.",
+  },
 ];
 
 const answers = reactive({});
@@ -168,10 +184,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 18 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 20 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 18 câu về Nhân Tướng Học (2 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 20 câu về Nhân Tướng Học (2 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
