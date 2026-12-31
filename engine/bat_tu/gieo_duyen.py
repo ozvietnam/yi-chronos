@@ -339,6 +339,12 @@ def _nap_am_points(el_a: str, el_b: str) -> tuple[int, str]:
     return 0, rel["narrative"]
 
 
+def _join_notes(notes: list[str]) -> str:
+    """Nối các ghi chú tiếng Việt bằng '; ' và đúng 1 dấu chấm cuối (tránh '..' / '.;')."""
+    cleaned = [n.strip().rstrip(".") for n in notes if n and n.strip().rstrip(".")]
+    return "; ".join(cleaned) + "." if cleaned else ""
+
+
 def _grade(score: float | int) -> str:
     if score >= 5:
         return "Rất hợp"
@@ -391,7 +397,7 @@ def compatible_years(
             "age_gap": eff_year - cand,
             "score": score,
             "grade": _grade(score),
-            "reason": "; ".join(notes) + ".",
+            "reason": _join_notes(notes),
         })
     items.sort(key=lambda it: (it["score"], -abs(it["age_gap"])), reverse=True)
     return items[:top]
@@ -469,7 +475,7 @@ def marriage_years(birth_datetime_local: str, gender: str,
             "score": score,
             "is_favorable": score > 0,
             "grade": _grade(score),
-            "reason": ("; ".join(notes) + "." if notes
+            "reason": (_join_notes(notes) if notes
                        else "Năm trung hòa, không xung không hợp nổi bật."),
         })
     # Trả đủ top `count` năm mà KHÔNG kiểm duyệt bỏ năm <= 0 (khắc phục thiên kiến dương 100%).
@@ -568,7 +574,7 @@ def compat_batch(anchor: dict, candidates: list[dict]) -> list[dict]:
             "percent": percent,
             "stars": stars,
             "grade": _grade(score),
-            "highlight": ("; ".join(notes) + "." if notes
+            "highlight": (_join_notes(notes) if notes
                           else "Cấu trúc khí hai bên độc lập, không nổi bật."),
         })
     out.sort(key=lambda r: r["score"], reverse=True)
