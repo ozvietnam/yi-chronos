@@ -137,7 +137,7 @@ Nhìn qua con số thô sẽ rất dễ hiểu nhầm nếu không biết **hệ
 
 ## Bảng phân tích tỷ trọng ba thẻ trích dẫn và sáu kinh mạch trên 42.236 chữ chính văn
 
-| Nhóm chỉ số | Thành phần chi tiết | Số lượt gộp nối tiếp (4 ký tự) | Ghi chú ứng dụng thực tiễn |
+| Nhóm chỉ số | Thành phần chi tiết | Số lượt (gộp mốc đầu ≤ 4 ký tự) | Ghi chú ứng dụng thực tiễn |
 | --- | --- | ---: | --- |
 | *3 thẻ viết tắt (272 lượt)* | *Trân (101) — Tượng (90) — Tâm (81)* | 272 | Giúp tra ngược ngay nguồn sách *Khiết Cổ* hay *Đông Viên* |
 | *Ba kinh Dương (158 lượt)* | *Dương minh (72) — Thái dương (61) — Thiếu dương (25)* | 158 | *Dương minh* dẫn đầu nhờ vai trò trung tiêu Vị khí |
