@@ -23,13 +23,13 @@ Trong *Phàm lệ*, ông vạch rạch ròi vị trí của từng trường ph�
 - **Kỷ luật trích dẫn trung thực đương thời:** nhiều tuyển tập đương thời hay lấy ý tiền nhân mà giấu tên tác giả; Tiền Trừng Chi tra soát **trả lại đúng tên người sáng tác**, dẫn sâu ba bộ thầy bạn đồng thời: *Tượng Chính* (Hoàng Đạo Chu trao tận tay), *Đính Cổ* (Hà Huyền Tử trực tiếp đàm luận ở Lưu Đô), và *Thời Luận* (Phương Trung Thừa Bạch Lộc công soạn, ông cùng **Phương Mật Chi / Dược Địa** tham đính).
 - **Di ngôn gia học** (*Kiến Dịch*): ghi lại nguyên vẹn lời cha mình (**Tiền Chí Lập**, tức *Kính Tu tiên sinh*) truyền lại trên giường bệnh trước lúc mất.
 
-Ở thiên **Chu Dịch tạp khảo**, Tiền Trừng Chi dẫn lời Chu Chấn (*Hán Thượng*) và Lã Tổ Khiêm truy vết **quá trình ghép Kinh vào Truyện** từ **Phí Trực** (đầu Hán, cổ văn Thập Dực tách riêng), sang **Mã Dung – Trịnh Khang Thành** (bắt đầu gắn *Thoán/Tượng* vào quái hào từ), rồi **Vương Bật** (gắn thêm *Văn Ngôn* vào Càn–Khôn), cho đến **Tào học Lã Tổ Khiêm** khôi phục lại **12 thiên cổ Dịch** theo Triều thị đất Tung Sơn. Tuy nhiên, *Tứ Khố Đề Yếu* cũng chỉ thẳng một giới hạn khách quan thời bấy giờ: Tiền Trừng Chi rất xót bản hiện hành khác bản cổ Chu Hy nhưng vì đầu triều Thanh chưa thấy bản khắc cũ của Lưu Mông nên ông **biết sai mà đành giữ thứ tự bản Chú sớ**.
+Ở thiên **Chu Dịch tạp khảo**, Tiền Trừng Chi dẫn lời Chu Chấn (*Hán Thượng*) và Lã Tổ Khiêm truy vết **quá trình ghép Kinh vào Truyện** từ **Phí Trực** (đầu Hán, cổ văn Thập Dực tách riêng), sang **Mã Dung – Trịnh Khang Thành** (bắt đầu gắn *Thoán/Tượng* vào quái hào từ), rồi **Vương Bật** (gắn thêm *Văn Ngôn* vào Càn–Khôn), cho đến **Đông Lai Lã Tổ Khiêm** khôi phục lại **12 thiên cổ Dịch** theo Triều thị đất Tung Sơn. Tuy nhiên, *Tứ Khố Đề Yếu* cũng chỉ thẳng một giới hạn khách quan thời bấy giờ: Tiền Trừng Chi rất xót bản hiện hành khác bản cổ Chu Hy nhưng vì đầu triều Thanh chưa thấy bản khắc cũ của **Lưu Dung** (*dị thể cổ văn của chữ Dung*) nên ông **biết sai mà đành giữ thứ tự bản Chú sớ**.
 
 ---
 <!-- page 3 -->
 # Quyển thủ Thượng: Đồ tượng Tiên Thiên, Hà Đồ Lạc Thư và Kỳ Môn dùng Hậu Thiên
 
-Hai quyển đầu (*Quyển thủ Thượng* và *Quyển thủ Hạ*, chiếm hơn 65.000 chữ!) là **bách khoa đồ tượng và pháp số có phê phán** của *Điền Gian Dịch Học*.
+Hai quyển đầu (*Quyển thủ Thượng* và *Quyển thủ Hạ*, khoảng **59.350 chữ Hán thuần**) là **bách khoa đồ tượng và pháp số có phê phán** của *Điền Gian Dịch Học*.
 
 **Quyển thủ Thượng** đi qua tuần tự từ **Trùng quái thuyết**, **Phụ Số vãng tri lai thuyết**, **Hà Đồ – Lạc Thư – Đồ thư hợp luận**, **Hà Đồ biến Lạc Thư thuyết**, **Phụ Ngũ hành luận**, **Kỳ Môn dụng Hậu Thiên luận**, đến **Thiệt pháp** (*nghi thức bói cỏ thi*), **Quái biến đồ**, **Khải Mông 32 quái biến đồ lệ** và **Chiêm biến quái hào chi từ**.
 
@@ -54,11 +54,11 @@ Hai mảng học thuật đắt giá nhất của *Quyển thủ Hạ*:
 <!-- page 5 -->
 # Quyển 1–3: Thượng kinh trọn vẹn 30 quẻ (Càn đến Ly)
 
-Phần chính văn giải **Thượng kinh** chiếm **3 quyển (Quyển 1, 2, 3)** với dung lượng gần **94.000 chữ** (*đủ 30 quẻ không khuyết*):
+Phần chính văn giải **Thượng kinh** chiếm **3 quyển (Quyển 1, 2, 3)** với dung lượng khoảng **84.600 chữ Hán thuần** (*đủ 30 quẻ không khuyết*):
 
 - **Quyển 1 (4 quẻ mở đầu: Càn, Khôn, Truân, Mông):** riêng 4 quẻ đầu tiên đã chiếm gần 30.000 chữ! Đây là phần tổng tập đồ sộ nhất về *tứ đức Nguyên Hanh Lợi Trinh*, *Văn Ngôn*, cùng đối chiếu song song *Trình Truyện*, *Bản Nghĩa*, *Hán Thượng*, *Tô Thức*, *Thái Hư Trai*, *Tượng Chính* (Hoàng Đạo Chu), *Đính Cổ* (Hà Huyền Tử), *Thời Luận* (Phương Bạch Lộc / Phương Mật Chi), *Hỏa Truyền* và *Kiến Dịch*.
 - **Quyển 2 (12 quẻ: Nhu, Tụng, Sư, Tỷ, Tiểu Súc, Lý, Thái, Bĩ, Đồng Nhân, Đại Hữu, Khiêm, Dự):** đi trọn các bài học về kiên nhẫn chờ thời (*Nhu*), phòng tranh chấp (*Tụng*), cầm quân (*Sư*), đoàn kết lập nước (*Tỷ*), vượt thế tiểu nhân chèn ép (*Tiểu Súc, Bĩ*), và giữ đức khiêm hạ lúc thịnh vượng (*Đại Hữu, Khiêm, Dự*).
-- **Quyển 3 (14 quẻ: Tùy, Cổ, Lâm, Quán, Phệ Hạp, Bí, Bác, Phục, Vô Vọng, Đại Súc, Di, Đại Quá, Khảm, Ly):** quyển dày nhất Thượng kinh (hơn 35.000 chữ!), tổng hợp toàn bộ mạch **cải cách suy bại** (*Cổ*), **giáo hóa** (*Quán*), **hình ngục công minh** (*Phệ Hạp–Bí*), **trở lại đạo gốc** (*Phục*), **dưỡng thân tâm** (*Di*), **bản lĩnh gánh việc lớn** (*Đại Quá*) và **giữ lòng tin giữa hiểm sáng** (*Khảm–Ly*).
+- **Quyển 3 (14 quẻ: Tùy, Cổ, Lâm, Quán, Phệ Hạp, Bí, Bác, Phục, Vô Vọng, Đại Súc, Di, Đại Quá, Khảm, Ly):** quyển dày nhất Thượng kinh (hơn 32.000 chữ Hán thuần), tổng hợp toàn bộ mạch **cải cách suy bại** (*Cổ*), **giáo hóa** (*Quán*), **hình ngục công minh** (*Phệ Hạp–Bí*), **trở lại đạo gốc** (*Phục*), **dưỡng thân tâm** (*Di*), **bản lĩnh gánh việc lớn** (*Đại Quá*) và **giữ lòng tin giữa hiểm sáng** (*Khảm–Ly*).
 
 Mỗi hào trong cả 3 quyển đều tuân thủ kỷ luật trình bày rất sạch của *Điền Gian Dịch Học*: đặt kinh văn và *Bản Nghĩa* làm xương sống, sau đó nối tiếp lời bình chọn lọc của các nhà trước và cuối cùng mới gắn ý riêng (*Hỏa Truyền / Kiến Dịch / Trừng Chi án*) để người đọc tự cân nhắc.
 
@@ -66,10 +66,10 @@ Mỗi hào trong cả 3 quyển đều tuân thủ kỷ luật trình bày rất
 <!-- page 6 -->
 # Quyển 4–6: Hạ kinh trọn vẹn 34 quẻ (Hàm đến Vị Tế)
 
-Phần chính văn giải **Hạ kinh** cũng chia cân xứng đúng **3 quyển (Quyển 4, 5, 6)** với tổng dung lượng gần **87.000 chữ** (*đủ 34 quẻ*):
+Phần chính văn giải **Hạ kinh** cũng chia cân xứng đúng **3 quyển (Quyển 4, 5, 6)** với tổng dung lượng khoảng **78.400 chữ Hán thuần** (*đủ 34 quẻ*):
 
 - **Quyển 4 (10 quẻ: Hàm, Hằng, Độn, Đại Tráng, Tấn, Minh Di, Gia Nhân, Khuê, Kiển, Giải):** tập trung vào đạo cảm ứng gia đình – xã hội, rút lui đúng lúc (*Độn*), ẩn sáng trước hôn quân (*Minh Di*), và giải tỏa bế tắc (*Kiển–Giải*).
-- **Quyển 5 (14 quẻ: Tổn, Ích, Quải, Cấu, Tụy, Thăng, Khốn, Tỉnh, Cách, Đỉnh, Chấn, Cấn, Tiệm, Quy Muội):** quyển đồ sộ nhất toàn bộ chính văn (**37.613 chữ!**). Đi sâu vào cân bằng nguồn lực (*Tổn–Ích*), phòng ngừa tiểu nhân (*Quải–Cấu*), rèn nghị lực cảnh khó (*Khốn–Tỉnh*), đổi mới thể chế (*Cách–Đỉnh*), và nghi lễ nhân luân (*Tiệm–Quy Muội*).
+- **Quyển 5 (14 quẻ: Tổn, Ích, Quải, Cấu, Tụy, Thăng, Khốn, Tỉnh, Cách, Đỉnh, Chấn, Cấn, Tiệm, Quy Muội):** quyển đồ sộ nhất toàn bộ chính văn (**33.991 chữ Hán thuần**!). Đi sâu vào cân bằng nguồn lực (*Tổn–Ích*), phòng ngừa tiểu nhân (*Quải–Cấu*), rèn nghị lực cảnh khó (*Khốn–Tỉnh*), đổi mới thể chế (*Cách–Đỉnh*), và nghi lễ nhân luân (*Tiệm–Quy Muội*).
 - **Quyển 6 (10 quẻ: Phong, Lữ, Tốn, Đoài, Hoán, Tiết, Trung Phu, Tiểu Quá, Ký Tế, Vị Tế):** khép trọn 64 quẻ Kinh Dịch bằng những bài học thực tiễn về tiết chế (*Tiết*), tín nghĩa (*Trung Phu*), cẩn trọng (*Tiểu Quá*) và tinh thần tỉnh táo không tự mãn ở điểm giao chuyển *Ký Tế – Vị Tế*.
 
 Như vậy toàn bộ **Quyển 1–6** bao phủ trọn **64 quẻ không thiếu một quẻ nào** (4 + 12 + 14 = 30 Thượng kinh; 10 + 14 + 10 = 34 Hạ kinh).
@@ -80,10 +80,10 @@ Như vậy toàn bộ **Quyển 1–6** bao phủ trọn **64 quẻ không thi�
 
 Bốn quyển cuối cùng hoàn thiện bức tranh tổng tập bằng việc giải nghĩa trọn vẹn **các thiên đại truyện của Khổng Tử**:
 
-- **Quyển 7 — Hệ Từ Thượng Truyện:** mở đầu bằng lời *Bản Nghĩa* định nghĩa *Hệ Từ* là bản thông luận đại thể và phàm lệ của cả bộ kinh; tiếp nối là bình giải 12 chương từ *Thiên tôn địa ti* qua *Đại Diễn 50* đến *thư bất tận ngôn*, dẫn thêm chú thích của **Hồ Đình Phương** thống kê **6 lần** Khổng Tử nhắc cụm *hệ từ yên* trong Hệ Từ truyện.
+- **Quyển 7 — Hệ Từ Thượng Truyện:** mở đầu bằng lời *Bản Nghĩa* định nghĩa *Hệ Từ* là bản thông luận đại thể và phàm lệ của cả bộ kinh; tiếp nối là bình giải 12 chương từ *Thiên tôn địa ti* qua *Đại Diễn 50* đến *thư bất tận ngôn*, dẫn thêm chú thích của **Hồ Đình Phương** thống kê **6 lần** *Hệ Từ truyện* nhắc việc thánh nhân (*Văn Vương – Chu Công*) gắn lời (*hệ từ yên*).
 - **Quyển 8 — Hệ Từ Hạ Truyện:** dẫn **Khổng Sớ** lưu giữ song song hai cách chia chương cổ — cách chia **12 chương** của Lưu Hiến (đối xứng 12 chương Hệ Từ Thượng) và cách chia **9 chương** của Chu thị – Trang thị (nổi bật từ *Bát quái thành liệt*, *13 quẻ chế khí*, *Cửu quái chi đức* đến *Tình ngụy tương cảm*).
 - **Quyển 9 — Thuyết Quái Truyện:** dẫn nhận định tỉnh táo của **Ngô Ấu Thanh (Ngô Trừng)** (*bảo lưu tư liệu cổ kiểu Bát Sách, Khổng Tử biên sửa làm truyện*) và **Hồ Đình Phương** (*mỗi vị thánh nhân tự có lối lấy tượng riêng, nên tượng trong Thuyết Quái không nhất thiết khớp cứng hết với lời kinh của Văn Vương – Chu Công!*).
-- **Quyển 10 — Tự Quái Truyện & Tạp Quái Truyện:** mở bằng câu *Hàn chú*, lời bình đối sánh của **Tô Tử Chiêm** (*Tạp quái tương phản, Tự quái tương nhân*) và **Thái Hư Trai** (*nhóm cực nhi biến đối nhóm vị chí cực*); phần **Tạp Quái** dẫn thêm **Trương Kính Phu** (*trong tạp có bất tạp*), **Hồ Trọng Hổ** (tách **12 quẻ Tịch quái** giữa Thượng và Hạ kinh), **Lai Nguyên Thành** (phát hiện ý nghĩa *Tạp quái kết ở Quải* — khác với *Hoành đồ kết ở Khôn* — để nhấn mạnh quyết trừ một âm cuối cùng khôi phục Càn đạo!).
+- **Quyển 10 — Tự Quái Truyện & Tạp Quái Truyện:** mở bằng câu *Hàn chú*, lời bình đối sánh của **Tô Tử Chiêm** (*Tạp quái tương phản, Tự quái tương nhân*) và **Thái Hư Trai** (*nhóm cực nhi biến đối nhóm vị chí cực*); phần **Tạp Quái** dẫn thêm **Trương Kính Phu** (*trong tạp có bất tạp*), **Hồ Trọng Hổ** (chỉ ra 30 quẻ Thượng kinh xen 12 quẻ Hạ kinh và 34 quẻ Hạ kinh xen 12 quẻ Thượng kinh, đồng thời xếp 12 quẻ Tịch quái trừ Càn–Khôn để số hào âm dương tương ứng), **Lai Nguyên Thành** (phát hiện ý nghĩa *Tạp quái kết ở Quải* — khác với *Hoành đồ kết ở Khôn* — để nhấn mạnh quyết trừ một âm cuối cùng khôi phục Càn đạo!).
 
 ---
 <!-- page 8 -->
@@ -95,7 +95,7 @@ Bốn quyển cuối cùng hoàn thiện bức tranh tổng tập bằng việc 
 - **Lưu trữ nguồn tư liệu minh bạch hiếm thấy:** Sách giữ nguyên vẹn mạch trích dẫn từ **Trịnh Huyền, Vương Bật, Khổng Dĩnh Đạt, Trình Di, Chu Hy, Tô Thức**, sang **Thái Hư Trai**, và đặc biệt là ba tác phẩm lớn cuối Minh (*Tượng Chính* của Hoàng Đạo Chu, *Đính Cổ* của Hà Huyền Tử, *Thời Luận* của Phương Bạch Lộc/Phương Mật Chi) cùng di huấn gia đình (*Kiến Dịch*).
 - **Tôn trọng sự khác biệt giữa 4 vị thánh nhân:** Nhờ dẫn lời Hồ Đình Phương và Ngô Trừng, Tiền Trừng Chi nhắc người đọc không ép lời *Văn Vương*, *Chu Công* và *Khổng Tử* vào một khuôn duy nhất — mỗi lớp kinh truyện đều có quy luật lấy tượng và mục đích giáo hóa riêng.
 
-Cũng nhờ *Tứ Khố Đề Yếu*, ta nhớ một điểm khiêm tốn về mặt văn bản học: bộ sách này vẫn **sắp thứ tự theo bản Chú sớ Vương Bật** (do đầu đời Thanh chưa có lại bản cổ Lưu Mông), nên khi cần đọc riêng *12 thiên cổ Dịch* thì nên đối chiếu thêm *Chu Dịch Bản Nghĩa* bản cổ hoặc *Chu Dịch Tập Giải*.
+Cũng nhờ *Tứ Khố Đề Yếu*, ta nhớ một điểm khiêm tốn về mặt văn bản học: bộ sách này vẫn **sắp thứ tự theo bản Chú sớ Vương Bật** (do đầu đời Thanh chưa có lại bản cổ Lưu Dung), nên khi cần đọc riêng *12 thiên cổ Dịch* thì nên đối chiếu thêm *Chu Dịch Bản Nghĩa* bản cổ hoặc *Chu Dịch Tập Giải*.
 
 ---
 <!-- page 9 -->
@@ -109,7 +109,7 @@ Cũng nhờ *Tứ Khố Đề Yếu*, ta nhớ một điểm khiêm tốn về m
 | Họa quái tại tiền | Đề yếu & Phàm lệ | Nguyên tắc: vẽ quẻ đi trước, sinh cỏ thi đi sau; đồ Hà–Lạc chỉ phục vụ phép bói cỏ thi. | Lý giải công bằng giúp giữ lại đồ hình cổ mà không rơi vào gắn ghép xuyên tạc. |
 | Kỳ Môn dụng Hậu Thiên | Quyển thủ Thượng | Nhận xét của *Hỏa Truyền*: 3 số không đổi giữa Hà–Lạc là 1, 3, 5 (chỉ có 1 và 3 giữ hành Thủy, Mộc). | Phân tích ý hiếu sinh: 7 quẻ hộ vệ Chấn Mộc, dùng Tam Kỳ Ất–Bính–Đinh chế ngự Canh Kim. |
 | Tượng Chính, Đính Cổ, Thời Luận | Phàm lệ | Ba sách đương thời được dẫn nhiều: Hoàng Đạo Chu, Hà Huyền Tử, Phương Bạch Lộc (cùng Phương Mật Chi). | Kỷ luật trích dẫn minh bạch, trả lại đúng tên người sáng tác thay vì chép ẩn danh. |
-| Chu Dịch tạp khảo | Phần đầu sách | Khảo cứu việc ghép Kinh–Truyện từ Phí Trực, Trịnh Huyền, Vương Bật đến Lã Tổ Khiêm 12 thiên. | Ghi nhận trung thực hạn chế đầu Thanh chưa có bản cổ Lưu Mông nên tạm giữ bản Chú sớ. |
+| Chu Dịch tạp khảo | Phần đầu sách | Khảo cứu việc ghép Kinh–Truyện từ Phí Trực, Trịnh Huyền, Vương Bật đến Lã Tổ Khiêm 12 thiên. | Ghi nhận trung thực hạn chế đầu Thanh chưa có bản cổ Lưu Dung nên tạm giữ bản Chú sớ. |
 | Dụng Cửu Dụng Lục toàn quẻ | Quyển thủ Hạ | Khẳng định cả 64 quẻ đều có Dụng Cửu/Dụng Lục, Càn–Khôn chỉ là hai quẻ làm mẫu (*kiến lệ*). | Phá hiểu lầm cho rằng chỉ riêng Càn và Khôn mới dùng 9 và 6 khi hào biến động. |
 | Quái khí 60 và 12 Tịch quái | Quyển thủ Hạ (Phụ lục) | Phép Kinh Phòng bỏ 4 chính quẻ (Khảm, Ly, Chấn, Đoài), lấy 60 quẻ chia 5 bậc (*Công, Tịch, Hầu, Đại phu, Khanh*). | Tư liệu gốc quý giá giúp tra cứu lịch sử Hán Dịch ngay bên cạnh chính văn Tống Dịch. |
 | Hệ Từ 12 / 9 chương | Quyển 8 (Khổng Sớ) | Lưu giữ song song 2 lối chia chương *Hệ Từ Hạ*: 12 chương (Lưu Hiến) và 9 chương (Chu–Trang). | Phản ánh trung thực truyền thống văn bản học Kinh Dịch qua nhiều triều đại. |
