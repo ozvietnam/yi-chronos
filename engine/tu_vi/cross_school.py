@@ -364,8 +364,11 @@ def _safety_forms_all(chu: str) -> tuple[str, ...]:
 
 
 def _safety_forms(chu: str) -> tuple[str, str]:
-    forms = _safety_forms_all(chu)
-    return forms[0], forms[1]
+    raw = unicodedata.normalize("NFC", chu or "")
+    de_zw = _ZW_RE.sub("", raw)
+    joined = _TU_TU_CON_NUOI_RE.sub(" ", de_zw.replace("*", "").replace("_", ""))
+    spaced = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw))
+    return joined, spaced
 
 
 def _norm_safety_text(chu: str) -> str:

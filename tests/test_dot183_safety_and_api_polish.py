@@ -24,7 +24,8 @@ def test_tu_vi_routes_analyze_no_raw_exception_str() -> None:
     for h in handlers:
         if h.type is None or (isinstance(h.type, ast.Name) and h.type.id == "Exception"):
             segment = ast.unparse(h)
-            assert "str(e)" not in segment, f"Còn rò str(e) trong yi_tuvi_analyze: {segment}"
+            if h.name:
+                assert f"str({h.name})" not in segment, f"Còn rò str({h.name}) trong yi_tuvi_analyze: {segment}"
 
 
 def test_tu_vi_3layer_log_labels_match_routes() -> None:
@@ -51,5 +52,9 @@ def test_tu_vi_3layer_log_labels_match_routes() -> None:
 def test_safety_forms_all_dedup_and_cross_zw() -> None:
     forms = cross_school._safety_forms_all("người hiền lành")
     assert forms == ("người hiền lành",)
+    assert cross_school._safety_forms("") == ("", "")
+    assert cross_school._safety_forms("người hiền lành") == ("người hiền lành", "người hiền lành")
+    assert cross_school._safety_forms("a_b") == ("ab", "a b")
+    assert cross_school._norm_safety_text("người hiền lành") == "người hiền lành"
     assert cross_school.co_benh_nang("tự\u200bs*át") is True
     assert cross_school.co_benh_nang("t_ự\u200bs*át") is True
