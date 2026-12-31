@@ -461,12 +461,22 @@ def test_all_pd_books_resolve_human_vietnamese_titles_and_match_12_school_4cot_l
         assert content["title"] == b["title"]
         assert len(content["lexicon_4cot"]) >= 1, f"{b['book_id']} ({b['subject_id']}) thiếu từ điển 4 cột"
 
-    # Kiểm tra riêng Nội Kinh Tố Vấn phải mang thẻ `dong_y_van_khi`.
+    # Kiểm tra riêng Nội Kinh Tố Vấn phải mang thẻ `dong_y_van_khi` và Mai Hoa Dịch Số phải về đúng kệ `mai_hoa_luc_hao`.
     nk_subj = unified_catalog.resolve_subject(
         "kinh-dich-hoang-de-noi-kinh-ngu-van-luc-khi-pd",
         school_hint="dong_y_van_khi",
     )
     assert "dong_y_van_khi" in nk_subj["school_tags"]
+
+    mh_subj = unified_catalog.resolve_subject(
+        "mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd",
+        school_hint="mai_hoa",
+    )
+    assert mh_subj["subject_id"] == "mai_hoa_luc_hao"
+    assert "mai_hoa" in mh_subj["school_tags"]
+    mh_content = restored_books.get_book_content("mai-hoa-dich-so-thieu-khang-tiet-nguyen-ban-pd")
+    assert mh_content["subject_id"] == "mai_hoa_luc_hao"
+    assert any("mai_hoa" in t.get("schoolTags", []) for t in mh_content["lexicon_4cot"])
 
 
 def test_lexicon_falls_back_to_embedded_data_when_docs_dir_is_absent(tmp_path, monkeypatch):
@@ -490,8 +500,10 @@ def test_lexicon_falls_back_to_embedded_data_when_docs_dir_is_absent(tmp_path, m
 
     resolved = unified_catalog._resolve_default_lexicon_dir()
     assert resolved == emb_dir
+    isolated = unified_catalog.load_lexicon_4cot()
+    assert [e["id"] for e in isolated] == ["emb-phong-thuy-minh-duong"]
     matched = unified_catalog.match_lexicon_4cot_for_book("phong-thuy-hoang-de-trach-kinh-pd", "Xem Minh đường 明堂.")
-    assert any(t["id"] == "emb-phong-thuy-minh-duong" for t in matched["terms"])
+    assert [t["id"] for t in matched["terms"]] == ["emb-phong-thuy-minh-duong"]
 
 
 

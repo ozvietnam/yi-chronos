@@ -3,7 +3,7 @@
  * RestoredLibrary — Thư viện phục chế sách Việt môn Đông phương (8 kệ môn × 4 nấc trưởng thành).
  *
  * Hỗ trợ:
- *  - Lọc theo 7 kệ môn chuẩn và lọc chất lượng nguồn (Tất cả / Lớp chữ sạch)
+ *  - Lọc theo 8 kệ môn chuẩn và lọc chất lượng nguồn (Tất cả / Lớp chữ sạch)
  *  - Mặc định ẩn 3 bản tóm tắt tiếng Anh khỏi kệ chính, kèm nút bật "Tham khảo ngoài môn"
  *  - Chia chương thật theo ranh giới Chương/Tiết (`chiaChuongSach`)
  *  - Ngăn kéo Từ điển cổ thư 4 cột đã cô lập đúng trường phái (`TuDien4CotDrawer`)
@@ -117,7 +117,9 @@ const availableSubjects = computed(() => {
 });
 
 const pdBookCount = computed(() =>
-  normalizedBooks.value.filter((b) => !isReferenceBook(b) && isPublicDomainBook(b)).length
+  normalizedBooks.value.filter(
+    (b) => (showReferenceStubs.value || !isReferenceBook(b)) && isPublicDomainBook(b)
+  ).length
 );
 
 const filteredBooks = computed(() => {

@@ -806,7 +806,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
                     if pub_bytes.startswith(b"%PDF-"):
                         return pub_bytes, filename
 
-    title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
+    title = _resolve_book_title(book_id, manifest)
     author = str(manifest.get("author") or "Tư liệu công cộng")
     subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
 

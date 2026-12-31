@@ -88,14 +88,24 @@ BOOK_EXTRA_SCHOOL_TAGS: dict[str, tuple[str, ...]] = {
     "mai-hoa-linh-ky-kinh-toan-tap-pd": ("chu_dich",),
 }
 _ALLOWED_SCHOOL_HINTS: frozenset[str] = frozenset({
-    "dong_y_van_khi",
+    "bat_tu",
+    "chu_dich",
     "dai_luc_nham",
-    "thai_at",
-    "thiet_ban",
+    "dich_hoc",
+    "dong_y_van_khi",
+    "ha_lac",
     "hoang_cuc",
-    "trach_nhat",
-    "phong_thuy",
+    "ky_mon",
+    "luc_hao",
+    "mai_hoa",
     "nhan_tuong_hoc",
+    "phong_thuy",
+    "thai_at",
+    "than_so",
+    "thiet_ban",
+    "trach_nhat",
+    "tu_binh",
+    "tu_vi",
 })
 
 # Ánh xạ tường minh toàn bộ 48 sách trong thư viện phục chế về 7 môn chính + 1 nhóm EN ngoài môn.
@@ -173,9 +183,9 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
 _SUBJECT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nhan_tuong", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu", "ma-y", "thuy-kinh", "thai-thanh")),
     ("tu_vi", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
+    ("mai_hoa_luc_hao", ("mai-hoa", "boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
     ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do", "thai-huyen")),
     ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),
-    ("mai_hoa_luc_hao", ("mai-hoa", "boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
     ("ky_mon_thai_at", ("ky-mon", "ki-mon", "thai-at", "luc-nham", "don-toan", "don-giap", "lien-hoa-don")),
     ("lich_phong_thuy", ("lich", "phong-thuy", "trach-nhat", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
     (REFERENCE_SUBJECT_ID, ("numbers", "numerology", "cheiro", "balliett", "campbell")),
@@ -354,17 +364,23 @@ def _packs_signature(packs_dir: Path) -> tuple[tuple[str, int, int], ...]:
     return tuple(rows)
 
 
-def _load_pack_lexicon_entries() -> list[dict[str, Any]]:
+def _resolve_default_packs_dir() -> Path:
+    """Trả về thư mục gói chuyên khảo bám theo `_PROJECT_ROOT` để test `tmp_path` cô lập hoàn toàn."""
+    return _PROJECT_ROOT / "engine" / "yi_wiki" / "packs"
+
+
+def _load_pack_lexicon_entries(packs_dir: Path | None = None) -> list[dict[str, Any]]:
     """Tái sử dụng `strata12_packs` + `strata12_research` để nạp mục 4 cột PD từ các gói chuyên khảo."""
+    target_dir = packs_dir if packs_dir is not None else _resolve_default_packs_dir()
+    if not target_dir.is_dir():
+        return []
     try:
-        from engine.yi_wiki.strata12_packs import DEFAULT_PACKS_DIR, get_merged_monographs
+        from engine.yi_wiki.strata12_packs import get_merged_monographs
         from engine.yi_wiki.strata12_research import _normalize_mono_rows
     except Exception:
         return []
-    if not DEFAULT_PACKS_DIR.is_dir():
-        return []
     out: list[dict[str, Any]] = []
-    for mono in get_merged_monographs(DEFAULT_PACKS_DIR):
+    for mono in get_merged_monographs(target_dir):
         if not isinstance(mono, dict):
             continue
         primary_url = _clean_str(mono.get("primary_source_url"))
@@ -431,13 +447,10 @@ def _resolve_lexicon_base(data_dir: Path | None) -> Path:
 def _load_lexicon_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
     base = _resolve_lexicon_base(data_dir)
     include_packs = data_dir is None
-    packs_sig: tuple[tuple[str, int, int], ...] = ()
-    if include_packs:
-        try:
-            from engine.yi_wiki.strata12_packs import DEFAULT_PACKS_DIR
-            packs_sig = _packs_signature(DEFAULT_PACKS_DIR)
-        except Exception:
-            packs_sig = ()
+    packs_dir = _resolve_default_packs_dir() if include_packs else None
+    packs_sig: tuple[tuple[str, int, int], ...] = (
+        _packs_signature(packs_dir) if packs_dir is not None else ()
+    )
     cache_key = (str(base.resolve()), _dir_signature(base, LEXICON_FILENAMES) + packs_sig)
     cached = _cache_get(_LEXICON_CACHE, cache_key)
     if cached is not None:
@@ -503,7 +516,7 @@ def _load_lexicon_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
             _register_seen_keys(seen_terms, norm)
 
     if include_packs:
-        for pack_entry in _load_pack_lexicon_entries():
+        for pack_entry in _load_pack_lexicon_entries(packs_dir):
             school = pack_entry["schoolTags"][0]
             hc = pack_entry["hanCo"]
             hv_low = pack_entry["viet"]["hanViet"].lower()
