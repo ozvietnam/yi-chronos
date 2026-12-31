@@ -56,7 +56,7 @@ def _vao_bai(con: sqlite3.Connection) -> dict[str, int]:
 def danh_muc() -> dict:
     from engine.tu_vi import cross_school
     sach = json.loads(TEP.read_text(encoding="utf-8"))["sach"]
-    con = sqlite3.connect(f"file:{cross_school.DB_PATH}?mode=ro", uri=True)
+    con = sqlite3.connect(f"{Path(cross_school.DB_PATH).resolve().as_uri()}?mode=ro", uri=True)
     try:
         kho, vao = _dem_kho(con), _vao_bai(con)
     finally:

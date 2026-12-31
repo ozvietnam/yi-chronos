@@ -336,12 +336,32 @@ class TuViAnalyzer:
 
         Lá không đủ hình cách nào thì danh sách rỗng; đó là kết quả, không phải lỗi (cứ 15 lá có 1 lá như vậy).
         """
+        from engine.tu_vi.ngu_uan import sanitize_public_text
+
         cached = None if self.force else self._doc("cach_cuc")
         if cached:
+            # Lọc lại bản lưu cũ trước đợt siết ngôn từ để tránh tái lộ cụm nhạy cảm
+            items = cached.get("cach_cucs")
+            if isinstance(items, list):
+                cached = {
+                    **cached,
+                    "cach_cucs": [
+                        {
+                            **item,
+                            **{
+                                k: sanitize_public_text(item[k])
+                                for k in ("y_nghia", "loi_sach")
+                                if isinstance(item.get(k), str)
+                            },
+                        }
+                        if isinstance(item, dict)
+                        else item
+                        for item in items
+                    ],
+                }
             return cached
 
         from engine.tu_vi import cach_cuc_sach as S
-        from engine.tu_vi.ngu_uan import sanitize_public_text
 
         data = {
             "person_key": self.person.person_key,

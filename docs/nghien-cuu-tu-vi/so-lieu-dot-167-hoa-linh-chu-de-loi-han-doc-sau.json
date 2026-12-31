@@ -1,0 +1,212 @@
+{
+  "dot": 167,
+  "chuyen_khao": 71,
+  "hoa_linh_phai": {
+    "total_combinations": 288,
+    "hoa_agreement": {
+      "tc_vn": {
+        "count": 168,
+        "pct": 58.3333
+      },
+      "tc_tt": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "tt_vn": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "all3": {
+        "count": 24,
+        "pct": 8.3333
+      }
+    },
+    "linh_agreement": {
+      "tc_vn": {
+        "count": 168,
+        "pct": 58.3333
+      },
+      "tc_tt": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "tt_vn": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "all3": {
+        "count": 24,
+        "pct": 8.3333
+      }
+    },
+    "both_agreement": {
+      "tc_vn": {
+        "count": 48,
+        "pct": 16.6667
+      },
+      "tc_tt": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "tt_vn": {
+        "count": 24,
+        "pct": 8.3333
+      },
+      "all3": {
+        "count": 24,
+        "pct": 8.3333
+      }
+    },
+    "tc_vn_both_hours": {
+      "Ngọ": 24,
+      "Tý": 24
+    },
+    "all3_both_hours": {
+      "Tý": 24
+    }
+  },
+  "chu_de": {
+    "topic_count": 5,
+    "misaligned_with_true_chom_count": 5,
+    "topics": {
+      "su_nghiep": {
+        "cung_chinh": "quan_loc",
+        "cung_lien_quan": [
+          "quan_loc",
+          "menh",
+          "tai_bach",
+          "thien_di"
+        ],
+        "true_tam_phuong_tu_chinh": [
+          "menh",
+          "phu_the",
+          "quan_loc",
+          "tai_bach"
+        ],
+        "outside_true_chom": [
+          "thien_di"
+        ],
+        "missing_from_true_chom": [
+          "phu_the"
+        ]
+      },
+      "tinh_duyen": {
+        "cung_chinh": "phu_the",
+        "cung_lien_quan": [
+          "phu_the",
+          "menh",
+          "phuc_duc"
+        ],
+        "true_tam_phuong_tu_chinh": [
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di"
+        ],
+        "outside_true_chom": [
+          "menh"
+        ],
+        "missing_from_true_chom": [
+          "quan_loc",
+          "thien_di"
+        ]
+      },
+      "tai_loc": {
+        "cung_chinh": "tai_bach",
+        "cung_lien_quan": [
+          "tai_bach",
+          "dien_trach",
+          "phuc_duc",
+          "quan_loc"
+        ],
+        "true_tam_phuong_tu_chinh": [
+          "menh",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach"
+        ],
+        "outside_true_chom": [
+          "dien_trach"
+        ],
+        "missing_from_true_chom": [
+          "menh"
+        ]
+      },
+      "suc_khoe": {
+        "cung_chinh": "tat_ach",
+        "cung_lien_quan": [
+          "tat_ach",
+          "menh",
+          "phuc_duc"
+        ],
+        "true_tam_phuong_tu_chinh": [
+          "dien_trach",
+          "huynh_de",
+          "phu_mau",
+          "tat_ach"
+        ],
+        "outside_true_chom": [
+          "menh",
+          "phuc_duc"
+        ],
+        "missing_from_true_chom": [
+          "dien_trach",
+          "huynh_de",
+          "phu_mau"
+        ]
+      },
+      "gia_dao": {
+        "cung_chinh": "phu_mau",
+        "cung_lien_quan": [
+          "phu_mau",
+          "phu_the",
+          "tu_tuc",
+          "huynh_de",
+          "no_boc"
+        ],
+        "true_tam_phuong_tu_chinh": [
+          "no_boc",
+          "phu_mau",
+          "tat_ach",
+          "tu_tuc"
+        ],
+        "outside_true_chom": [
+          "huynh_de",
+          "phu_the"
+        ],
+        "missing_from_true_chom": [
+          "tat_ach"
+        ]
+      }
+    },
+    "tru_chinh_is_unordered_set": true,
+    "gia_vi_is_unordered_set": true,
+    "iterates_tru_chinh_directly": true,
+    "iterates_gia_vi_directly": true
+  },
+  "loi_han": {
+    "ham_so_han_total_rows": 122,
+    "unique_stars": 43,
+    "nang_counts": {
+      "": 77,
+      "benh_nang": 44,
+      "loi_che": 1
+    },
+    "self_harm_hits_count": 0,
+    "four_digit_birth_error": "ValueError: Invalid isoformat string: '1990'",
+    "cho_khoi_signature": "(la_so: 'dict', gender: 'str', birth: 'str', i: 'int', tang: 'str') -> 'dict[str, list[dict]]'"
+  },
+  "doc_sau_nen": {
+    "kind": "phe_menh_sau",
+    "nhip_sec": 20,
+    "mat_nhip_sec": 150,
+    "cho_lau_sec": 1800,
+    "mat_nhip_over_nhip_ratio": 7.5,
+    "cho_lau_over_mat_nhip_ratio": 12.0,
+    "person_field_count": 8,
+    "uses_flock_lock": true,
+    "uses_atomic_os_replace": true,
+    "uses_idempotent_spend": true,
+    "deserializes_person_with_splat": true
+  }
+}

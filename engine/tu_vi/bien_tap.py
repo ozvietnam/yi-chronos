@@ -29,8 +29,12 @@ LUẬT:
 
 
 # Tên bệnh nặng, tai nạn: sách có ghi, nhưng đem viết thành bài cho một người thì thành lời dọa.
-NANG_LOI = re.compile(r"tâm thần|thiểu năng|dị dạng|bẩm sinh|ung thư|u bướu|xuất huyết|ra máu|bại liệt|tê liệt|(?<!\w)(?:mù|câm|điếc)(?!\w)|nan y"
-                      r"|hỏa tai|tai nạn|bệnh đột ngột|tù tội", re.I)
+NANG_LOI = re.compile(
+    r"tâm thần|thiểu năng|dị dạng|bẩm sinh|ung thư|u bướu|xuất huyết|ra máu|bại liệt|tê liệt"
+    r"|(?<!\w)(?:(?<!điểm )mù(?!\s+(?:quáng|màu|chữ|thông tin|tịt))|câm(?!\s+(?:lặng|nín))|điếc(?!\s+không\s+sợ\s+súng))(?!\w)"
+    r"|nan y|hỏa tai|tai nạn|bệnh đột ngột|tù tội",
+    re.I,
+)
 # Lời ghi chú của người dịch lẫn trong kho nội dung sao, không phải nghĩa của sao.
 _LOI_NGUOI_DICH = re.compile(r"OCR|corpus|bản (?:gốc|Hán|dịch)|Toàn Thư|Vũ Tài Lục|phú số|\((?:[Ll]ưu ý|Ghi)|^\s*[—–]|sách (?:gốc|lưu ý|(?:cũng )?không)|cố định ở cung|cách an"
                              r"|(?<!\w)ví dụ|sao đôi", re.I)      # "sao đôi": máy chưa kiểm được lá có hay không
