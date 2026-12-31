@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from collections import Counter
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -106,6 +107,9 @@ def danh_gia_khong_gio_sinh(
     include_ha_lac: bool = True,
 ) -> dict:
     """Quét 12 canh giờ (`Tý..Hợi`) để rút Lõi Bất Biến & phân bố độ bất định."""
+    if not isinstance(gender, str):
+        raise ValueError("gender must be 'nam' or 'nữ'")
+    gender = unicodedata.normalize("NFC", gender).strip().casefold()
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
     day_str = birth_date_iso.strip()

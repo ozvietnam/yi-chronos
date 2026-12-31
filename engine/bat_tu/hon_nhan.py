@@ -12,6 +12,8 @@ Mục «tóm lại» chỉ đếm số câu khen, số câu dặn. Các khoá c�
 
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import BRANCH_ELEMENT, BRANCH_HIDDEN_STEMS
 from .luu_nien import LUC_HAI, LUC_HOP, LUC_XUNG, TAM_HOP, TAM_HINH_GROUPS
 from .so_doi_song import SACH, TEN_TRU, BoiCanh, xet_muc
@@ -69,6 +71,10 @@ def _branch_interactions_with(target: str, others: list[str]) -> list[dict]:
 
 def _count_partner_star(pillars: dict, day_master: str, gender: str) -> dict:
     """Sao vợ (tài, mệnh nam) hoặc sao chồng (quan sát, mệnh nữ) đứng ở những đâu trong lá."""
+    if isinstance(gender, str):
+        norm = unicodedata.normalize("NFC", gender).strip().casefold()
+        if norm in ("nam", "nữ"):
+            gender = norm
     if gender == "nam":
         target, main, secondary = {"Chính Tài", "Thiên Tài"}, "Chính Tài", "Thiên Tài"
     else:

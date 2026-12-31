@@ -18,6 +18,7 @@ Lời dẫn của sách cho cả chương (tr. 294): thần sát «là tiêu ch�
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 
 from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS, STEM_ELEMENT, STEM_POLARITY
@@ -729,9 +730,10 @@ def detect_than_sat(pillars: dict, day_master_stem: str | None = None,
             g.them("co_than", t, chi[t], "chi năm")
         if chi[t] == qua:
             g.them("qua_tu", t, chi[t], "chi năm")
-    if gender in ("nam", "nữ"):
+    norm_gender = unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else ""
+    if norm_gender in ("nam", "nữ"):
         nam_duong = STEM_POLARITY[can["year"]] == "dương"
-        thuan = (gender == "nam") == nam_duong          # nam dương, nữ âm
+        thuan = (norm_gender == "nam") == nam_duong          # nam dương, nữ âm
         chi_cau = EARTHLY_BRANCHES[(i_nam + (3 if thuan else -3)) % 12]
         chi_giao = EARTHLY_BRANCHES[(i_nam + (-3 if thuan else 3)) % 12]
         chi_nguyen = EARTHLY_BRANCHES[(i_nam + 6 + (1 if thuan else -1)) % 12]
