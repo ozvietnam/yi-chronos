@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-alexander-bain-1859-pd",
+  "title_vi": "Alexander Bain (1859) · Cảm Xúc & Tự Chủ",
+  "title_orig": "The Emotions and the Will (London, 1859)",
+  "author": "Alexander Bain (London, 1859 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/emotionsandwill02baingoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 230640,
+  "chars": 7319
+}
