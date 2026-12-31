@@ -647,7 +647,7 @@ import { activeBirthDatetime, activePerson } from "../stores/userDataStore.js";
 import RefBlock from "./RefBlock.vue";
 import PersonPicker from "./PersonPicker.vue";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { sessionToken } from "../stores/authStore.js";
+import { authReady, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { tuviPersonName, tuviPersonBirth, tuviPersonGender } from "../stores/tuviPersonStore.js";
 
 const mode = ref("tim");  // 'tim' | 'cap' | 'so' | 'tinh'
@@ -909,10 +909,16 @@ function fmtYeuTo(y) {
 const dtho = ref(""); const dthoLoading = ref(false);
 async function runDuyenTho() {
   if (!db.value) return;
+  if (authReady.value && !isAuthenticated.value) {
+    dtho.value = "Bạn cần đăng nhập để nghe lời tâm tình về duyên của bạn.";
+    return;
+  }
   dthoLoading.value = true; dtho.value = "";
   try {
     const r = await fetch("/api/tu-vi/duyen-tho", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
     if (r.status === 401) {
@@ -938,10 +944,16 @@ async function runSoSanh() {
   if (!soMe.value.birth) { soErr.value = "Nhập lá số của bạn."; return; }
   const others = soOthers.value.filter(o => o.birth);
   if (!others.length) { soErr.value = "Nhập ít nhất 1 người để so."; return; }
+  if (authReady.value && !isAuthenticated.value) {
+    soErr.value = "Bạn cần đăng nhập để so sánh duyên nhiều người.";
+    return;
+  }
   soLoading.value = true; soErr.value = ""; soRes.value = null;
   try {
     const r = await fetch("/api/tu-vi/so-sanh-duyen", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
       body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map((o) => kemMui(o)) })),
     });
     if (r.status === 401) {
@@ -1062,10 +1074,16 @@ function concordLabel(c) {
   return c === "đồng_tham" ? "✓ đồng-tham" : c === "dị_tham" ? "⚠ dị-tham" : "• một-phía";
 }
 async function openSongPhai() {
+  if (authReady.value && !isAuthenticated.value) {
+    spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn.";
+    return;
+  }
   spLoading.value = true; spErr.value = "";
   try {
     const r = await fetch("/api/cross-paradigm/hon-nhan", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
       body: JSON.stringify({ person_key: "self" }),
     });
     if (r.status === 401) { spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn."; return; }
