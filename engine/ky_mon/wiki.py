@@ -240,31 +240,31 @@ WIKI = {
         "Thiên Tâm": {
             "zh": "天心", "ngu_hanh": "Kim", "cat_hung": "đại cát",
             "tinh_chat": "Tiên nhân cho thuốc quý (đại cát)",
-            "viec_thuan": "VẠN SỰ MAY MẮN — chữa bệnh NHANH CHÓNG, luyện tập sức khỏe, kinh doanh, di dời, xây mồ mả",
+            "viec_thuan": "Cổ thư xem là thuận cho chăm sóc sức khỏe, nghỉ ngơi, kinh doanh, di dời (biểu tượng cổ, không thay thế tư vấn y tế)",
             "mua_hop": "Đông/Thu may; Xuân/Hạ xấu",
-            "desc": "Đàm Liên: 'Thiên Tâm gặp được TIÊN NHÂN CHO THUỐC QUÝ, làm ăn buôn bán mang về nhiều lợi lộc. Nếu chữa bệnh vào thời gian này sẽ NHANH CHÓNG CHỮA ĐƯỢC BỆNH TẬT. VẠN SỰ ĐỀU MAY MẮN, CÁT TƯỜNG.'",
+            "desc": "Đàm Liên: 'Thiên Tâm gặp được tiên nhân cho thuốc quý, làm ăn buôn bán mang về nhiều lợi lộc.' (Biểu tượng cổ mang tính tham khảo văn hóa, không thay thế thăm khám hay tư vấn y tế.)",
         },
         "Thiên Trụ": {
             "zh": "天柱", "ngu_hanh": "Kim", "cat_hung": "hung",
-            "tinh_chat": "TẤT CẢ MỌI VIỆC ĐỀU KHÔNG THUẬN LỢI (tiểu hung)",
-            "viec_thuan": "(không có việc nào thuận)",
-            "viec_tranh": "Xuất hành, kinh doanh, tìm việc — LẬP TỨC GẶP XẤU nếu làm",
-            "desc": "Đàm Liên: 'Thiên Trụ KHÔNG NÊN xuất hành hay làm kinh doanh. Làm kinh doanh đều không thuận lợi, nếu làm LẬP TỨC GẶP XẤU. Bởi thế không nên xuất hành, đi tìm việc, TẤT CẢ MỌI VIỆC ĐỀU KHÔNG THUẬN LỢI.' (Em ĐÃ BIAS lần trước với 'phòng thủ giữ thành' — Đàm Liên KHÔNG nói thế.)",
+            "tinh_chat": "Nhiều việc không thuận lợi theo cổ thư (tiểu hung)",
+            "viec_thuan": "(không có việc nào thuận theo Đàm Liên)",
+            "viec_tranh": "Xuất hành, kinh doanh, tìm việc — cổ thư khuyên thận trọng",
+            "desc": "Theo sách Đàm Liên: Thiên Trụ không phù hợp để xuất hành hay làm kinh doanh, tìm việc; cổ thư xếp vào nhóm tiểu hung nên khuyên giữ nhịp thận trọng.",
         },
         "Thiên Anh": {
             "zh": "天英", "ngu_hanh": "Hỏa", "cat_hung": "hung",
-            "tinh_chat": "SAO XẤU — mọi việc đều không may (tiểu hung)",
-            "viec_thuan": "(không có)",
-            "viec_tranh": "Kết hôn, đi xa, di dời, CẦU DANH, CẦU TÀI — đều KHÔNG có kết quả",
-            "desc": "Đàm Liên: 'Thiên Anh — KHÔNG nên kết hôn, đi xa hay di dời. Cầu danh, cầu tài đều không có kết quả gì. Đây là SAO XẤU nên mọi việc đều KHÔNG MAY MẮN.' (Em đã BIAS với 'văn thư danh tiếng' — Đàm Liên dứt khoát phản đối Thiên Anh cho cầu danh.)",
+            "tinh_chat": "Sao bất lợi theo Đàm Liên (tiểu hung)",
+            "viec_thuan": "(không có việc nào thuận theo Đàm Liên)",
+            "viec_tranh": "Kết hôn, đi xa, di dời, cầu danh, cầu tài — cổ thư khuyên thận trọng",
+            "desc": "Theo sách Đàm Liên: Thiên Anh không phù hợp cho kết hôn, đi xa, di dời, cầu danh hay cầu tài; cổ thư xếp vào nhóm tiểu hung nên khuyên cân nhắc kỹ trước khi khởi sự.",
         },
         "Thiên Nhuế": {
             "zh": "天芮", "ngu_hanh": "Thổ", "cat_hung": "đại hung",
-            "tinh_chat": "Sao Thổ — bệnh tinh đầu",
+            "tinh_chat": "Sao Thổ — cổ thư xem là biểu tượng sức khỏe và trở ngại",
             "viec_thuan": "Dễ kết giao bạn bè, thầy cô (ngoại lệ cổ điển)",
-            "viec_tranh": "Xuất hành (mọi việc thất bại), xây dựng (tai họa), KẾT HÔN, di dời, tố tụng — DÙ ĐẮC KÌ ĐẮC MÔN cũng khó may",
-            "mua_hop": "Đông/Thu may; Hạ/Xuân xấu",
-            "desc": "Đàm Liên: 'Thiên Nhuế — không nên xuất hành, nếu xuất hành thì mọi việc thất bại. Vào thời gian này dễ dàng kết giao bạn bè, thầy cô NHƯNG không nên kết hôn, di dời, tố tụng xây dựng, MẶC DÙ ĐẮC KÌ ĐẮC MÔN nhưng cùng khó mà gặp may mắn.'",
+            "viec_tranh": "Xuất hành, xây dựng, kết hôn, di dời, tố tụng — cổ thư khuyên thận trọng ngay cả khi đắc kỳ đắc môn",
+            "mua_hop": "Đông/Thu thuận hơn; Hạ/Xuân nên thận trọng",
+            "desc": "Theo sách Đàm Liên: Thiên Nhuế thuận cho việc kết giao bạn bè, thầy cô, nhưng khuyên thận trọng khi xuất hành, kết hôn, di dời, xây dựng hay tố tụng (kể cả khi đắc kỳ đắc môn). Đây là biểu tượng cổ, không thay thế tư vấn y tế hay pháp lý.",
         },
     },
 
@@ -436,8 +436,8 @@ WIKI = {
 
     # ─── Phương pháp an cục KMDG ───
     "phuong_phap_an_cuc": {
-        "overview": "KMDG có 4 hệ thời gian (per Đàm Liên): niên gia / nguyệt gia / nhật gia / thời gia. Mỗi hệ có cách xác định Nguyên + cục số khác nhau.",
-        "ky_mon_thoi_gia": "60 đơn vị (60 giờ) = 1 nguyên. Phổ biến nhất, library kinqimen support full.",
+        "overview": "KMDG có 4 hệ thời gian (theo Đàm Liên): niên gia / nguyệt gia / nhật gia / thời gia. Mỗi hệ có cách xác định Nguyên + cục số khác nhau.",
+        "ky_mon_thoi_gia": "60 đơn vị (60 giờ) = 1 nguyên. Phổ biến nhất, hệ thống hiện hỗ trợ đầy đủ.",
         "ky_mon_nguyet_gia": {
             "desc": "60 tháng (5 năm) = 1 nguyên",
             "rule_thuong_nguyen": "Niên can Giáp/Kỷ + niên chi Tứ Mạnh (Dần Thân Tỵ Hợi) → năm Giáp Tý Thượng Nguyên → cung Khảm số 1",
@@ -495,7 +495,7 @@ WIKI = {
 
     # ─── Phân cấp Cửu tinh chính xác (Đàm Liên Chương I phần IV pages 39-40) ───
     "cuu_tinh_phan_cap": {
-        "overview": "9 sao chia 2 nhóm × 2 mức độ. 5 cát + 4 hung. Em đã CORRECTED constants per Đàm Liên (commit batch 2).",
+        "overview": "9 sao chia 2 nhóm × 2 mức độ: 5 cát tinh + 4 hung tinh (phân loại theo hệ Đàm Liên).",
         "cat_tinh": {
             "dai_cat (3 sao)": ["Thiên Phụ 天輔", "Thiên Cầm 天禽", "Thiên Tâm 天心"],
             "tieu_cat (2 sao)": ["Thiên Xung 天沖", "Thiên Nhậm 天任"],
@@ -528,7 +528,7 @@ WIKI = {
         "1080": "Practical: 4320 ÷ 4 (trùng lặp 4 lần/năm) = 1080 bố cục thực dụng",
         "72": "Canon: 24 tiết khí × 3 nguyên (Thượng/Trung/Hạ) = 72 bố cục",
         "18_dia_ban": "Địa Bàn cố định: 72 ÷ 4 = 18 cục (9 Dương Độn + 9 Âm Độn). Trích Yên Ba Chước Du Ca: 'Chế ra thời gian 1800 giờ, Thái Công chia 72, đến Hán Trương Tử Phòng tiết giảm còn 18 cục'",
-        "implication": "Khi cast, kinqimen library xử lý đủ 4320 case. UI hiển thị 1 cục (1 bố cục cụ thể của thời điểm). Wiki + UI tooltip cho user hiểu 18 cục gốc.",
+        "implication": "Khi lập bàn, hệ thống xử lý đủ 4.320 tổ hợp và hiển thị 1 bố cục cụ thể của thời điểm, kèm chú giải 18 cục gốc.",
     },
 
     # ─── Tiết vs Trung Khí (Đàm Liên Chương II page 55) ───
@@ -553,7 +553,7 @@ WIKI = {
     "tri_nhuan_chabu": {
         "overview": "Khi Phù Đầu cách tiết khí > 9 ngày thì cần 'Trí Nhuận' để chỉnh. Đây là hai phép lập cục chính trong Kỳ Môn Độn Giáp.",
         "chabu_拆補": {
-            "name_vn": "Tách Bổ (拆補)",
+            "name_vn": "Sách Bổ (拆補)",
             "rule": "Mặc định. Mỗi 5 ngày 1 nguyên, không chèn ngày bổ sung. Phù hợp khi Phù Đầu cách tiết khí < 9 ngày.",
             "library_value": "method='chabu' trong kinqimen (default)",
         },
@@ -562,7 +562,7 @@ WIKI = {
             "rule": "Khi Phù Đầu cách tiết khí > 9 ngày, lặp lại 15 ngày (lặp Thượng/Trung/Hạ Nguyên). Siêu Thần → Tiếp Khí.",
             "library_value": "method='zhirun' trong kinqimen",
         },
-        "implication": "Người đọc chọn 'Trí Nhuận (Đặt nhuận)' trong danh sách chọn khi muốn theo phép lịch nhuận (cận đại hơn). Mặc định 'Tách Bổ' cho gọn.",
+        "implication": "Người đọc chọn 'Trí Nhuận (Đặt nhuận)' trong danh sách chọn khi muốn theo phép lịch nhuận (cận đại hơn). Mặc định 'Sách Bổ' cho gọn.",
     },
 
     # ─── Sách tham khảo chính trong YI-Chronos ───

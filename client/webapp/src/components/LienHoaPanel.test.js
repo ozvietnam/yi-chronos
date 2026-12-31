@@ -116,5 +116,9 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     expect(note.textContent).toContain("62/192 (32,29%)");
     expect(note.textContent).toContain("28/192 (14,58%)");
     expect(note.textContent).toContain("không phải kết luận định mệnh");
+    const pdfLink = host.querySelector('a[href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"]');
+    expect(pdfLink?.textContent).toContain("Lục Hào · Mai Hoa · Liên Hoa Thực Chứng v1.0");
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
   });
 });
