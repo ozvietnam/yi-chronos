@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-trac-vien-hai-kinh-ly-da-pd",
+  "title_vi": "Trắc Viên Hải Kính (Lý Dã — 12 Quyển Tứ Khố Toàn Thư)",
+  "title_orig": "測圓海鏡 (四庫全書本)",
+  "author": "Lý Dã (Kim–Nguyên; 1248) · Vương Đức Uyên & Lý Duệ hiệu đính (Tứ Khố Tập 0798; 1781)",
+  "year": 1781,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B8%AC%E5%9C%93%E6%B5%B7%E9%8F%A1",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 25323,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Trắc Viên Hải Kính (12 quyển · 170 bài toán, Lý Dã 1248): Viên Thành Đồ Thức 240 bộ, Tổng Suất 15 tam giác, Thức Biệt Tạp Kỷ, Động Uyên Cửu Dung, Lập Thiên Nguyên Nhất, Ký Phân Mẫu, Tương Tiêu phương trình tới bậc 6 (Ngũ Thừa Phương), đối chiếu Tá Căn Phương (A Nhĩ Nhiệt Ba Lạp) qua Mai Cốc Thành và Lý Duệ 1797. Kho PD ha_lac_hoang_cuc / ha_lac."
+}
