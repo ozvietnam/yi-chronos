@@ -1,4 +1,4 @@
-// Danh mục tường minh 36 ấn phẩm PDF cổ điển công cộng (18 Á Đông · 18 Phương Tây).
+// Danh mục tường minh 40 ấn phẩm PDF cổ điển công cộng (20 Á Đông · 20 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -215,5 +215,29 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Wilhelm Wundt (1902)",
     "sub": "8 tr A5 · Ba trục cảm xúc, ngưỡng biểu cảm & phản hồi cơ"
+  },
+  {
+    "id": "nhan-tuong-le-ky-dai-hoc-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Đại Học",
+    "sub": "8 tr A5 · Định tĩnh quan sát, tâm rộng & đổi mới mỗi ngày"
+  },
+  {
+    "id": "nhan-tuong-jastrow-1900-pd",
+    "tradition": "tay",
+    "title": "Joseph Jastrow (1900)",
+    "sub": "8 tr A5 · Sai lệch quan sát, ánh sáng mờ & lẽ thường khoa học"
+  },
+  {
+    "id": "nhan-tuong-mengzi-duong-khi-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Dưỡng Khí",
+    "sub": "8 tr A5 · Bất động tâm, ý chí dẫn khí & bốn mầm thiện"
+  },
+  {
+    "id": "nhan-tuong-hippocrates-1849-pd",
+    "tradition": "tay",
+    "title": "Hippocrates · Khí Sắc (1849)",
+    "sub": "8 tr A5 · Mùa, đường nền cá nhân, giấc ngủ & hơi thở êm"
   }
 ];
