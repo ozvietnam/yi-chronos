@@ -43,8 +43,8 @@ class AmDuongResult:
     am_count: int
     duong_count: int
     am_duong_ratio: str          # "cân bằng" / "thiên âm" / "thiên dương"
-    nhiet_count: int             # Số element nhiệt (hỏa + thổ)
-    han_count: int               # Số element hàn (thủy + kim)
+    nhiet_count: int             # Số chi ấm/nóng (hỏa + thổ + mộc; dòng 82 gộp cả mộc)
+    han_count: int               # Số chi mát/lạnh (thủy + kim)
     nhiet_han_balance: str       # "cân bằng" / "thiên nhiệt" / "thiên hàn"
     nguyen_am_vs_nguyen_duong: str  # paradigm Thận âm vs Thận dương
     advice_thuc_pham: list[str]

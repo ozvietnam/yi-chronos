@@ -83,6 +83,28 @@ const BRIDGES = [
     westView: "Tác phẩm 1890 hệ thống hóa các yếu tố làm nhiễu và phê bình lối suy diễn cực đoan; bản trích 1817 giữ lại giá trị lịch sử kèm giới hạn rõ ràng.",
     action: "Kiểm tra ánh sáng, giấc ngủ và bối cảnh công việc trước khi rút ra bất kỳ nhận xét nào.",
   },
+  {
+    id: "zones",
+    short: "Ba tầng & Phép thử",
+    eastSource: "Lưu Thiệu · Nhân Vật Chí (~240 CN)",
+    eastQuote: "“Khi ở yên, thành đạt, dư dả, cùng khó, thiếu thốn — đó là phép thử đã sống thật, không phải xem tướng lúc mới gặp.”",
+    eastView: "Khẳng định hành vi bền bỉ qua thời gian và sự khớp nhau giữa lời nói–ánh mắt đáng tin hơn mọi ấn tượng thoáng qua hay lời đồn.",
+    westSource: "Francis Warner, M.D. (London, 1885)",
+    westQuote: "“Chia gương mặt thành ba tầng ngang và tách nhãn cầu khỏi mí mắt, cung mày giúp quan sát mệt mỏi rõ ràng.”",
+    westView: "Một bác sĩ lâm sàng thế kỷ XIX dùng đúng phép chia ba tầng ngang (tương đồng Tam Đình) để rà dấu hiệu mỏi cơ và tư thế nghỉ — không phán định mệnh.",
+    action: "Thay vì kết luận từ lần gặp đầu, hãy quan sát sự nhất quán qua nhiều buổi và biết nghỉ ngơi khi cơ thể mỏi.",
+  },
+  {
+    id: "resonance",
+    short: "Thanh âm & Hòa điệu",
+    eastSource: "Lễ Ký · Nhạc Ký (~TK I TCN)",
+    eastQuote: "“Sáu sắc thái giọng buồn, vui, giận, kính, ái đều không phải bản tính bẩm sinh, mà do hoàn cảnh lay động.”",
+    eastView: "Nối thẳng độ êm của giọng nói với sự tĩnh tại nội tâm; khẳng định khí huyết không đóng khung vĩnh viễn và có thể tự dưỡng bằng nhịp thở – tác phong.",
+    westSource: "Hermann von Helmholtz (1895 · Dịch: Ellis)",
+    westQuote: "“Hòa thanh là dòng âm liên tục, êm dịu; nghịch thanh là các xung âm cắt nhau thành nhịp gắt. Khàn giọng do niêm mạc thanh quản, không phải số phận.”",
+    westView: "Vật lý âm học chứng minh độ vang, âm sắc và độ khàn bắt nguồn từ dao động dây thanh, cộng hưởng khoang miệng và sức khỏe sinh lý tạm thời.",
+    action: "Khi cần trò chuyện căng thẳng, dừng 2 giây, thả lỏng hàm và thở đều — giọng tự ấm hơn mà không cần gồng cổ.",
+  },
 ];
 
 const selectedId = ref("fold");

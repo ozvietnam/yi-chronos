@@ -103,8 +103,10 @@ LOI_CM_XUNG = ("Như sao mã chủ về động, có Tứ trụ không có sao m
 # Bản in tr. 290 in lỗi một chữ: «tưogn xung». Sổ ghi «tương xung».
 BAN_IN_CM_XUNG = LOI_CM_XUNG[0].replace("tương xung", "tưogn xung")
 
-# Tỉ lệ số lá khớp từng câu, đo trên 3.000 lá ngẫu nhiên 1930–2025 (hạt 20261224). Test đo lại trên mẫu khác.
-TY_LE_PHAN_TRAM = {"tn_sinh_menh": 21.8, "tn_khac_menh": 19.3, "tn_quy_nhan": 29.8, "cm_xung": 31.3}
+# Tỉ lệ số lá khớp từng câu, đếm chính xác trên toàn bộ 518.400 bộ hợp lệ (Ngũ Hổ Độn & Ngũ Thử Độn).
+TY_LE_PHAN_TRAM = {"tn_sinh_menh": 21.39, "tn_khac_menh": 20.0, "tn_quy_nhan": 30.0, "cm_xung": 29.98}
+# Riêng vế "bốn trụ không có quý nhân nhưng thai nguyên gặp quý nhân": 50.672 / 518.400 bộ (20,23% còn lại đã có sẵn).
+TY_LE_TN_QUY_NHAN_THIEU_4_TRU = 9.77
 
 CAU_DE_LAI = (
     {"cau": "Thai nguyên gặp đế vượng tất sẽ thọ lâu.", "trang": 291, "ly_do": "Không đoán thọ yểu."},
@@ -149,7 +151,8 @@ def lay_cung(pillars: dict) -> dict:
         co_san = any(chi[t] in THIEN_AT_QUY_NHAN[can[g]] for t in TEN_TRU for g in ("year", "day"))
         loi_tn.append(_cau("tn_quy_nhan", LOI_TN_QUY_NHAN, "khen",
                            f"Chi thai nguyên {tn['chi']} là thiên ất quý nhân của {' và '.join(goc)}. Bốn trụ của lá "
-                           + ("cũng đã có quý nhân." if co_san else "không có quý nhân.")))
+                           + ("cũng đã có quý nhân." if co_san else "không có quý nhân.")
+                           + " (Tỷ lệ nền chính xác 518.400 bộ: 30,00% gặp ở thai nguyên, nhưng chỉ 9,77% thực sự thiếu trong bốn trụ.)"))
 
     cm = nap_am(*cung_menh(chi["month"], chi["hour"], can["year"]))
     bi_xung = [t for t in TEN_TRU if frozenset((cm["chi"], chi[t])) in LUC_XUNG]

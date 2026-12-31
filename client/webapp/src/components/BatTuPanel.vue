@@ -763,6 +763,9 @@ const doiGio1943Note = computed(() => {
             </ul>
             <p class="ts-nguon">{{ batTuData.extreme_pattern.notes }}</p>
           </details>
+          <p class="dv-note" data-test="special-pattern-base-rate-note">
+            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): hai cách nhận diện «cách đặc biệt» giữa Thiệu Vĩ Hoa (7,87%) và Trích Thiên Tủy (1,73%) gần như không trùng nhau (chỉ khớp 2.296 / 47.490 bộ = 4,83%); nên đọc rõ tên trường phái khi đối chiếu.</em>
+          </p>
         </article>
         <article class="cach-cuc-card" :data-polarity="cachCucPolarityClass(batTuData.cach_cuc.polarity)">
           <header>
@@ -774,6 +777,11 @@ const doiGio1943Note = computed(() => {
             <span class="cc-polarity" v-else-if="batTuData.cach_cuc.thau === false">sách để ngỏ, máy chọn</span>
           </header>
           <p class="cc-essence">{{ batTuData.cach_cuc.essence }}</p>
+          <p class="dv-note"
+            v-if="batTuData.cach_cuc.thau === false || (batTuData.cach_cuc.cung_lo && batTuData.cach_cuc.cung_lo.length)"
+            data-test="cach-cuc-open-choice-note">
+            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): 46,97% lá số chạm chỗ sách để ngỏ (40,83% không thấu can và 6,14% nhiều nhân nguyên cùng lộ), nên tên cách này phụ thuộc quy ước phụ của máy.</em>
+          </p>
           <details class="ts-sach" v-if="batTuData.cach_cuc.tot">
             <summary>Sách đánh giá cách này thế nào · tr. {{ batTuData.cach_cuc.trang_danh_gia }}</summary>
             <p class="ts-cach-tra">Sách ghi là tốt:</p>

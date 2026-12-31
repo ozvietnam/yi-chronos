@@ -1,0 +1,91 @@
+{
+  "dot": 163,
+  "monograph": 3,
+  "experiments": [
+    "TB4",
+    "TB5"
+  ],
+  "zero_pii": true,
+  "zero_llm": true,
+  "tb4_khoi_so_tables": {
+    "ban_menh_distinct": 750,
+    "ban_menh_range": [
+      181,
+      930
+    ],
+    "hex_by_khac_total_slots": 1500,
+    "hex_by_khac_present": 1499,
+    "hex_by_khac_missing": [
+      "正刻|700"
+    ],
+    "complement_pairs_verified": 749,
+    "complement_pair_counts": {
+      "临↔遁": 64,
+      "乾↔坤": 50,
+      "剥↔夬": 85,
+      "否↔泰": 80,
+      "坤↔乾": 75,
+      "复↔姤": 80,
+      "大壮↔观": 50,
+      "夬↔剥": 45,
+      "姤↔复": 35,
+      "泰↔否": 55,
+      "观↔大壮": 70,
+      "遁↔临": 60
+    },
+    "fix_940_zhengke_700": {
+      "raw_simple_700": "临",
+      "chuke_700": "临",
+      "resolved_chuke_700": "临",
+      "resolved_zhengke_700": "遁"
+    },
+    "hex_simple": {
+      "present": 726,
+      "missing_count": 24,
+      "eq_chuke": 666,
+      "eq_chuke_pct": 91.74,
+      "eq_zhengke": 2,
+      "eq_neither": 58
+    },
+    "offsets_288": {
+      "total": 288,
+      "complete_4_cats": 256,
+      "complete_pct": 88.89,
+      "incomplete_count": 32,
+      "incomplete_pct": 11.11,
+      "missing_by_cat": {
+        "huynh_de": 6,
+        "tai_nang": 18,
+        "tai_van": 8
+      }
+    },
+    "luu_nien_letter_age": {
+      "total_entries": 2028,
+      "odd_letters": 20,
+      "even_letters": 20,
+      "overlap_letters": 0,
+      "odd_1_79_hits": 800,
+      "odd_1_79_total": 800,
+      "even_2_80_hits": 800,
+      "even_2_80_total": 800,
+      "age_range": [
+        1,
+        107
+      ],
+      "missing_ages_in_range": [
+        106
+      ]
+    }
+  },
+  "tb5_cross_school_vs_bat_tu": {
+    "nap_am_match_60": 60,
+    "ngu_am_120_distribution": {
+      "商": 24,
+      "宫": 24,
+      "徵": 24,
+      "羽": 24,
+      "角": 24
+    },
+    "cung_menh_agree_144": 0
+  }
+}

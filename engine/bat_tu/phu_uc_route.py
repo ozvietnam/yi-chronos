@@ -424,6 +424,27 @@ def _route_path(strength: str, pressure: dict, thong_can_score: float) -> dict:
         return PATH_TRUNG_HOA
 
 
+def resolve_thap_than_element(label: str, day_master_element: str) -> str:
+    """Ánh xạ nhãn Thập Thần sang ngũ hành.
+
+    Cắt phần chú thích trong ngoặc đơn và kiểm 'Thực'/'Thương' trước 'Quan'/'Sát'
+    để tránh khớp nhầm chuỗi con ('Thương Quan' → quan_sát, 'Tài (vì bị Tỷ Kiếp đoạt)' → tỷ).
+    """
+    rel = ELEMENT_RELATION.get(day_master_element, {})
+    head = (label or "").split("(", 1)[0].strip()
+    if "Thực" in head or "Thương" in head:
+        return rel.get("thực_thương", "")
+    if "Tỷ" in head or "Kiếp" in head:
+        return rel.get("tỷ", "")
+    if "Ấn" in head or "Kiêu" in head:
+        return rel.get("ấn", "")
+    if "Tài" in head:
+        return rel.get("tài", "")
+    if "Quan" in head or "Sát" in head:
+        return rel.get("quan_sát", "")
+    return ""
+
+
 def route_phu_uc(tu_tru: dict) -> PhuUcResult:
     """Routing chính — đầu vào tu_tru full → đầu ra PhuUcResult.
 
@@ -460,32 +481,8 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
     path = _route_path(strength, pressure, thong_can_score)
 
     # 6. Resolve dung/ky thần elements (Hán-Việt → element)
-    rel = ELEMENT_RELATION.get(day_master_element, {})
-    dung_elements = []
-    for dt in path["dung_than"]:
-        if "Tỷ" in dt or "Kiếp" in dt:
-            dung_elements.append(rel.get("tỷ"))
-        elif "Ấn" in dt or "Kiêu" in dt:
-            dung_elements.append(rel.get("ấn"))
-        elif "Tài" in dt:
-            dung_elements.append(rel.get("tài"))
-        elif "Quan" in dt or "Sát" in dt:
-            dung_elements.append(rel.get("quan_sát"))
-        elif "Thực" in dt or "Thương" in dt:
-            dung_elements.append(rel.get("thực_thương"))
-
-    ky_elements = []
-    for kt in path["ky_than"]:
-        if "Tỷ" in kt or "Kiếp" in kt:
-            ky_elements.append(rel.get("tỷ"))
-        elif "Ấn" in kt or "Kiêu" in kt:
-            ky_elements.append(rel.get("ấn"))
-        elif "Tài" in kt:
-            ky_elements.append(rel.get("tài"))
-        elif "Quan" in kt or "Sát" in kt:
-            ky_elements.append(rel.get("quan_sát"))
-        elif "Thực" in kt or "Thương" in kt:
-            ky_elements.append(rel.get("thực_thương"))
+    dung_elements = [resolve_thap_than_element(dt, day_master_element) for dt in path["dung_than"]]
+    ky_elements = [resolve_thap_than_element(kt, day_master_element) for kt in path["ky_than"]]
 
     return PhuUcResult(
         day_master_stem=day_master_stem,
