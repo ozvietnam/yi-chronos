@@ -127,6 +127,23 @@ def test_hai_bo_sach_phuc_dung_day_du():
         for bad_vn in ("họ vân tay A/L/W", "hình thái học A/L/W", "phân bố A/L/W"):
             assert bad_vn not in raw_idx
 
+    # Kiểm riêng chỉ mục 12 tầng cho ấn phẩm thứ 5 (Nhân Luân Đại Thống Phú — Khâm Định Tứ Khố Toàn Thư)
+    b5 = BOOKS_ROOT / "nhan-tuong-nhan-luan-dai-thong-phu-pd"
+    b5_man = json.loads((b5 / "manifest.json").read_text(encoding="utf-8"))
+    b5_idx = json.loads((b5 / "index_12_tang.json").read_text(encoding="utf-8"))
+    assert b5_man["public_domain"] is True
+    assert b5_idx["schema"] == "strata12-v1"
+    assert b5_idx["monograph_count"] == 10
+    assert len(b5_idx["monographs"]) == 10
+    assert len({m["slug"] for m in b5_idx["monographs"]}) == 10
+    for m in b5_idx["monographs"]:
+        assert m["source_license_spdx"] == "PUBLIC-DOMAIN"
+        assert m["primary_source_url"].startswith("https://zh.wikisource.org/w/index.php?oldid=")
+        assert len(m["source_quote_zh"]) >= 20
+    assert "định kiến giới" in b5_idx["monographs"][8]["epistemic_stop_boundary_vi"].lower()
+    assert "ngũ tạng" in b5_idx["monographs"][9]["summary_vi"].lower()
+    _walk(b5_idx, path="nhan-tuong-nhan-luan-dai-thong-phu-pd")
+
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
     expected = (
