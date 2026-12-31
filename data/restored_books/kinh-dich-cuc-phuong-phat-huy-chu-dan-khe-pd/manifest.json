@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-cuc-phuong-phat-huy-chu-dan-khe-pd",
+  "title_vi": "Cục Phương Phát Huy (Tứ Khố Toàn Thư — 1 Quyển)",
+  "title_orig": "局方發揮 (四庫全書本)",
+  "author": "Chu Chấn Hanh (tên tự Ngạn Tu, hiệu Đan Khê Ông; người Kim Hoa, đời Nguyên)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%B1%80%E6%96%B9%E7%99%BC%E6%8F%AE_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 20914,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cục Phương Phát Huy (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 10/1781, tổng 12.964 chữ Hán thuộc dải chuẩn / 670 dòng đã lọc): viết tiếp mạch phản biện lâm sàng của Cách Trí Dư Luận (1347, Đợt 70) qua trọn bộ 30 màn vấn đáp Hoặc viết – Dư viết. Gồm đính chính niên đại Hòa Tễ Cục Phương thời Tống Huy Tông (bác Trương Giới Tân), so sánh 313 phương Trọng Cảnh, bất ngữ vs ngữ sáp, tách riêng Tiểu Tục Mệnh thang và Địa Tiên đan (Thận ố táo), bác Hắc Tích đan/Dưỡng Chính đan/Tô Hợp Hương hoàn, phê phán Ô Phụ trong ế cách vị quản can cảo, Bình Vị tán vs Điều Vị Thừa Khí thang, Phụ khoa, cấm tỳ sương/đan/ba đậu/não sa, phản biện Lưu Hà Gian về ca lỵ đại hư đại hàn, Xá Lợi Biệt (nước trái cây cô đặc Tiễn, cuối dòng 619 khuyết chữ) và đoạn kết phản đối Hắc Thần tán sau sinh. Kho PD kinh_dich / dong_y_van_khi."
+}
