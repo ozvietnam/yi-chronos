@@ -254,6 +254,8 @@ _STRICT_DEV_TRIGGERS = (
     "privacy audit",
     "privacy fix",
     "privacy by design",
+    "di ngôn",
+    "đêm lạng sơn",
 )
 # Các từ/cụm chỉ lọc ở đường `passages` (tránh cắt nhầm bảng `concept_index` / `authors` / `works`,
 # ví dụ "Viên Thiên Cương — đồng tác giả Thôi Bối Đồ", "trolley problem", "Phase 1/12." Vòng Trường Sinh).
@@ -357,11 +359,17 @@ def _clean_json_str_list(raw: object) -> object:
     return raw
 
 
+_PRIVATE_FOUNDER_TOKENS = ("di ngôn", "đêm lạng sơn")
+
+
 def is_public_wiki_concept(item: dict) -> bool:
     """Loại bỏ các mục ghi chú nội bộ/dev khỏi API công khai (giữ nguyên dữ liệu gốc trong DB)."""
     title = str(item.get("canonical_vi") or item.get("vi") or "")
     corpus = str(item.get("first_seen_corpus") or "")
     if _has_dev_trigger(title):
+        return False
+    note_blob = f"{item.get('short_note') or ''}\n{item.get('note') or ''}".lower()
+    if any(tok in note_blob for tok in _PRIVATE_FOUNDER_TOKENS):
         return False
     if corpus.startswith("catalog-"):
         return False
@@ -518,6 +526,7 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
             continue
         copy.pop("corpora", None)
         copy.pop("first_seen_corpus", None)
+        copy.pop("mentioned_in_passages", None)
         out.append(copy)
     return out
 
