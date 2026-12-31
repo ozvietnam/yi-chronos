@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 12 ấn phẩm PDF công cộng (7 Nhân Tướng + Balliett v2.0 + Tết 2027 + Bát Tự Tổng Tập + Toàn Thư Việt + Đạo Tạng) vào Docker."""
+"""Khóa nhúng đủ 13 ấn phẩm PDF công cộng (8 Nhân Tướng + Balliett v2.0 + Tết 2027 + Bát Tự Tổng Tập + Toàn Thư Việt + Đạo Tạng) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,6 +12,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 _EXPECTED_PDFS = (
     "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
     "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
+    "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
     "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
@@ -25,7 +26,7 @@ _EXPECTED_PDFS = (
 )
 
 
-def test_twelve_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_thirteen_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
@@ -33,7 +34,7 @@ def test_twelve_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name
         assert pdf_path.read_bytes()[:5] == b"%PDF-", name
-    for name in _EXPECTED_PDFS[7:]:
+    for name in _EXPECTED_PDFS[8:]:
         assert f"!data/published/{name}" in dockerignore, name
         assert name in dockerfile, name
     assert "COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/" in dockerfile
