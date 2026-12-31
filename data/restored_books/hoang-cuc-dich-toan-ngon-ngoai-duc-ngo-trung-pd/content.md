@@ -6,8 +6,8 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 # Tứ Khố cứu sống bộ sách thất truyền từ Vĩnh Lạc Đại Điển (Đề yếu d.6–33)
 
 - **Sách quý từng tưởng mất trắng (d.6–9):** Trong khi *Dịch Toản Ngôn* có bản khắc *Thông Chí Đường* lưu hành rộng rãi, bản *Ngoại Dực* gần như biến mất; ngay **Chu Di Tôn** (*Kinh Nghĩa Khảo*) cũng chỉ chép lại mục lục nhà họ *Diệp* ở *Côn Sơn* (4 tập) chứ chưa hề được thấy sách thật! Nhờ **Vĩnh Lạc Đại Điển** chép rải theo từng vần, ban biên soạn *Tứ Khố* mới gom góp phục dựng lại được 8 quyển quý giá này.
-- **Hiện trạng đầy đủ và khuyết thiếu minh bạch (d.23–25):** Đối chiếu *Nguyên tự 12 thiên*, bản hiện lưu **bị thiếu trọn 3 thiên** (*Quái biến thứ 3, Biến quái thứ 5, Hỗ quái thứ 6*), thiên **Dịch lưu thứ 12** *khuyết mất nửa sau* (*chỉ giữ Hoàng Cực Kinh Thế của Thiệu Ung, mất Thái Huyền, Tiềm Hư và Hồng Phạm nội thiên!*), còn **Dịch nguyên thứ 11** có thể chưa thật trọn vẹn.
-- **Đánh giá vượt tầm trình — chu (d.25–31):** *Tứ Khố* nhận định sau khi *Đường* chọn *Vương Bật* làm chuẩn, học thuật tượng số bị bỏ quên lâu ngày. Riêng hai thiên **Quái thống** và **Quái đối** giải thích vì sao Kinh Dịch chia làm *Thượng – Hạ thiên* là điều mà **ngay cả Trình Di lẫn Chu Hy chưa bàn tới**!
+- **Hiện trạng đầy đủ và khuyết thiếu minh bạch (d.23–25):** Đối chiếu *Nguyên tự 12 thiên*, bản hiện lưu **bị thiếu trọn 3 thiên** (*Quái biến thứ 3, Biến quái thứ 5, Hỗ quái thứ 6*), thiên **Dịch lưu thứ 12** *khuyết mất nửa sau* (*chỉ giữ Hoàng Cực Kinh Thế của Thiệu Ung, mất Thái Huyền, Tiềm Hư và Hồng Phạm Hoàng Cực nội thiên!*), còn **Dịch nguyên thứ 11** có thể chưa thật trọn vẹn.
+- **Đánh giá vượt tầm Trình — Chu (d.25–31):** *Tứ Khố* nhận định sau khi *Đường* chọn *Vương Bật* làm chuẩn, học thuật tượng số bị bỏ quên lâu ngày. Riêng hai thiên **Quái thống** và **Quái đối** giải thích vì sao Kinh Dịch chia làm *Thượng – Hạ thiên* là điều mà **ngay cả Trình Di lẫn Chu Hy chưa bàn tới**!
 
 ---
 
@@ -17,7 +17,7 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 - **Mỗi thiên khép bằng chữ Thuật đầy mạch lạc:** *Nguyên tự* liệt kê đủ mười hai thiên theo trật tự logic hiếm có từ *cấu trúc 64 quẻ* tới *dòng chảy tượng số hậu thế*:
 - **Nhóm 1 — Cấu trúc quẻ (thiên 1–6):** *Quái thống 1* (*d.2–4*: 8 quẻ thuần – hợp làm kinh, 48 quẻ tạp làm vĩ), *Quái đối 2* (*d.5–7*: 8 quẻ bất phản dịch, 28 cặp phản dịch thành 56 quẻ), *Quái biến 3* (*d.8–10*: Càn Khôn sinh 6 tử, 10 tích biến 46 quẻ — *bản gốc khuyết*), *Quái chủ 4* (*d.11–12*: lấy 1 hào làm chủ cả quẻ như lời Vô Vọng), *Biến quái 5* (*d.13–14*: 1 quẻ biến thành 64 quẻ — *khuyết*), *Hỗ quái 6* (*d.15–16*: 4 hào giữa thành quẻ dưới 234 và trên 345 — *khuyết*).
 - **Nhóm 2 — Tượng, Chiêm, Từ, Biến (thiên 7–10):** *Tượng lệ 7* (*d.17–18*: gom mọi hình ảnh trong kinh), *Chiêm lệ 8* (*d.19–20*: *nguyên, hanh, lợi, trinh, cát, hung, vô cữu*), *Từ lệ 9* (*d.21–22*: chỗ giao thoa giữa tượng và chiêm), *Biến lệ 10* (*d.23–24*: *18 biến phép bói cỏ thi*).
-- **Nhóm 3 — Nguồn gốc và dòng chảy (thiên 11–12):** *Dịch nguyên 11* (*d.25–27*: *Hà Đồ — Lạc Thư*), và *Dịch lưu 12* (*d.28–33* — lưu ý bản số hóa *d.28* rụng họ *Dương* trước chữ *thị* và *d.32* trước *Mã, Thái*; lời bình bất hủ: **Thiệu Ung thong dong bên trong nét vạch Phục Hy nên thuộc kinh lưu; Dương Hùng, Tư Mã Quang, Thái Trầm lao ra ngoài nét vạch nên thuộc chi lưu**!).
+- **Nhóm 3 — Nguồn gốc và dòng chảy (thiên 11–12):** *Dịch nguyên 11* (*d.25–27*: *Hà Đồ — Lạc Thư*), và *Dịch lưu 12* (*d.28–33* — lưu ý bản số hóa *d.28* rụng họ *Dương* trước chữ *thị*, còn *d.32* tỉnh lược thành *Thiệu, Mã, Thái*; lời bình bất hủ: **Thiệu Ung thong dong bên trong nét vạch Phục Hy nên thuộc kinh lưu; Dương Hùng, Tư Mã Quang, Thái Trầm lao ra ngoài nét vạch nên thuộc chi lưu**!).
 
 ---
 
@@ -25,7 +25,7 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 # Quyển 1 — Quái thống, Quái đối và Quái chủ (2.885 chữ / 203 dòng)
 
 - **Ba thiên nền móng còn lưu được trong Quyển 1:** Riêng tệp này chứa trọn **Quái thống thứ 1** (*d.2*), **Quái đối thứ 2** (*d.70*), lời ghi chú khuyết *Quái biến thứ 3* (*d.133*), **Quái chủ thứ 4** (*d.134*) và danh mục khuyết *Biến quái thứ 5 — Hỗ quái thứ 6* (*d.201–202*).
-- **Quái thống — Hệ thống Kinh Vĩ của 64 quẻ:** Ngô Trừng chia 64 quẻ thành **16 quẻ Kinh** (*Càn – Khôn* thuần âm dương thống lĩnh 8 quẻ Vĩ mỗi nhóm, tiếp theo 6 quẻ giao hợp như *Thái, Bĩ, Hàm, Hằng, Ký Tế, Vị Tế*) và **48 quẻ Vĩ**, giải mã trực diện cách *Văn Vương* sắp xếp thứ tự *Thượng – Hạ kinh*.
+- **Quái thống — Hệ thống Kinh Vĩ của 64 quẻ (Q.1 d.3–26):** Ngô Trừng chia 64 quẻ thành **16 quẻ Kinh** (*8 quẻ thuần và 8 quẻ hợp*: *Càn – Khôn* thống 8 vĩ, *Thái – Bĩ* thống 16 vĩ, *Khảm – Ly* 0, *Hàm – Hằng* thống 8 vĩ, *Tổn – Ích* thống 8 vĩ, *Chấn – Cấn* thống 4 vĩ, *Tốn – Đoài* thống 4 vĩ, *Ký Tế – Vị Tế* 0!) và **48 quẻ Vĩ**, giải mã trực diện cách *Văn Vương* sắp xếp thứ tự *Thượng – Hạ kinh* (*bộ lọc dòng sạch bỏ dòng tiêu đề đầu có tên sách trong 12 dòng đầu, giữ dòng tên quyển cuối tệp*).
 - **Quái đối — Kiến trúc đối xứng âm dương (d.70–128):** Phân tách rõ **8 quẻ bất phản dịch** (*Càn, Khôn, Di, Đại Quá, Khảm, Ly, Trung Phu, Tiểu Quá*) và **28 cặp phản dịch** (*56 quẻ*), đồng thời đính chính các cặp đối song song giữa *Thượng kinh* và *Hạ kinh*.
 - **Quái chủ — Đỉnh cao tìm hào chủ (d.134–199):** Tách biệt hào chủ theo *lục thuần, thập tích* và quẻ hỗn hợp, lý giải vì sao hào giữa nắm giữ cả **quẻ trùng lẫn quẻ hợp**.
 
@@ -62,8 +62,8 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 # Quyển 8 — Dịch lưu: Đỉnh cao tổ hợp toán học Hoàng Cực Kinh Thế (6.479 chữ)
 
 - **Bảng lũy thừa vĩ mô hiếm thấy nhất thế kỷ XIV (6.479 chữ / 645 dòng, 13,5%):** Đáng tiếc bản *Vĩnh Lạc Đại Điển* đã làm thất truyền ba phần *Thái Huyền, Tiềm Hư, Hồng Phạm*, chỉ giữ lại đúng phần **Thiệu Tử Hoàng Cực Kinh Thế thư** (*Đề yếu d.23–24, Q.8 d.2–3*).
-- **Trình diễn trọn bảng số Nguyên — Hội — Vận — Thế — Tuế — Nguyệt — Nhật — Thần:** Từ số cơ bản **12** và **129.600** (*Nguyên chi tuế*), Ngô Trừng mở rộng ma trận chéo (*Hội chi nguyên, Vận chi thần, Tuế chi nguyên, Nhật chi thế, Thần chi thần*) sang các bậc số thiên văn **ức, triệu, kinh, cai, tỉ, nhương, câu, giản** (*lên tới hàng chục nghìn tỷ tỷ!*) — chứng minh **năng lực tư duy tổ hợp của thuật số Hà Lạc — Hoàng Cực thời Tống – Nguyên**.
-- **Luật thanh âm 12 và 32 quẻ dụng — bất dụng (d.472–618):** Ghi lại các quy tắc *12 âm có 3 vô âm, 12 âm có 7 vô âm* và phép *bỏ 4 quẻ tự thừa Càn Đoài Ly Chấn để chia 32 quẻ dùng — 32 quẻ không dùng*.
+- **Trình diễn trọn bảng số Nguyên — Hội — Vận — Thế — Tuế — Nguyệt — Nhật — Thần:** Từ số cơ bản **12** và **129.600** (*Nguyên chi tuế*), Ngô Trừng mở rộng ma trận chéo (*Hội chi nguyên, Vận chi thần, Tuế chi nguyên, Nhật chi thế, Thần chi thần*) sang các bậc số thiên văn **ức, triệu, kinh, cai, tỉ, nhưỡng, câu, giản** (*lên tới hàng chục nghìn tỷ tỷ!*) — chứng minh **năng lực tư duy tổ hợp của thuật số Hà Lạc — Hoàng Cực thời Tống – Nguyên**.
+- **Luật thanh âm 12 và phép tự nhân chia 32 quẻ dụng — 32 bất dụng (d.472–599):** Ghi lại các quy tắc *12 âm có 3 vô âm, 12 âm có 7 vô âm* và phép **tự nhân** (*4 quẻ Càn Đoài Ly Chấn tự phối 4 × 4 = 16 dùng cho Thanh, 4 quẻ Khôn Cấn Khảm Tốn tự phối 4 × 4 = 16 dùng cho Âm → **32 quẻ dùng**; còn 32 tổ hợp chéo giữa hai nhóm → **32 không dùng***!).
 
 ---
 
@@ -109,7 +109,7 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 - **Một là minh bạch phần đã mất:** Không ngụy tạo các thiên *Quái biến 3, Biến quái 5, Hỗ quái 6* hay nửa sau *Dịch lưu 12* (*Thái Huyền, Tiềm Hư, Hồng Phạm*) mà giữ nguyên lời chú *nguyên khuyết* của *Tứ Khố*.
 - **Hai là chỉnh lại tiêu đề bị xáo trộn:** Các tiêu đề *Từ lệ* (*Q.6*), *Biến lệ* và *Dịch nguyên* (*Q.7*), *Dịch lưu* (*Q.8*) đều được *Tứ Khố* đối chiếu *Nguyên tự* khôi phục đúng vị trí.
 - **Ba là nối trực tiếp sang lịch pháp ngũ hành:** Đoạn *Q.7 d.186–188* (*45, 60, 90, 360*) là cầu nối ngắn gọn nhất giữa *Hà Đồ — Lạc Thư* và chu kỳ *can chi — ngũ hành*.
-- **Bốn là ghi nhận năng lực tổ hợp số lớn:** *Q.8* mở rộng *Nguyên – Hội – Vận – Thế* tới các bậc số *cai, tỉ, nhương, câu, giản* theo đúng tinh thần *Thiệu Ung*.
+- **Bốn là ghi nhận năng lực tổ hợp số lớn:** *Q.8* mở rộng *Nguyên – Hội – Vận – Thế* tới các bậc số *cai, tỉ, nhưỡng, câu, giản* theo đúng tinh thần *Thiệu Ung*.
 - **Năm là xác lập phân biệt kinh lưu — chi lưu:** Giúp người học nhận rõ ranh giới giữa hệ thống đi từ *64 quẻ Phục Hy* với các hệ thống mô phỏng theo số 3, số 10 hoặc số 9.
 
 
@@ -132,16 +132,16 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 
 # Điểm giao thoa sâu sắc giữa Ngô Trừng và Thiệu Ung
 
-- **Thiên 12 — Dịch lưu không chỉ sao chép số liệu Hoàng Cực Kinh Thế:** Qua *Nguyên tự d.28–33*, Ngô Trừng lập **hệ phả tư tưởng tượng số** chia làm hai mạch rõ ràng: *Thiệu Ung* (**kinh lưu** — đi từ bên trong 64 quẻ Phục Hy) đối lập với ba nhà *Dương Hùng (Thái Huyền — số 3), Tư Mã Quang (Tiềm Hư — số 10), Thái Trầm (Hồng Phạm nội thiên — số 9)* (**chi lưu** — phóng ra ngoài nét vạch).
-- **Ý nghĩa của số 32 quẻ dùng — 32 quẻ không dùng (Q.8 d.598–599):** Trong bảng thanh âm luật lữ cuối *Quyển 8*, việc tách 4 quẻ thuần tự thừa (*Càn, Đoài, Ly, Chấn*) để chia đôi 64 quẻ phản ánh **quy luật âm thanh ứng với quẻ tượng** đặc trưng của trường phái *Thiệu Ung* thời Bắc Tống — minh chứng trực tiếp cho mạch truyền thừa liên tục từ *Bắc Tống* sang *Nguyên*.
+- **Thiên 12 — Dịch lưu không chỉ sao chép số liệu Hoàng Cực Kinh Thế:** Qua *Nguyên tự d.28–33*, Ngô Trừng lập **hệ phả tư tưởng tượng số** chia làm hai mạch rõ ràng: *Thiệu Ung* (**kinh lưu** — đi từ bên trong 64 quẻ Phục Hy) đối lập với ba nhà *Dương Hùng (Thái Huyền — số 3), Tư Mã Quang (Tiềm Hư — số 10), Thái Trầm (Hồng Phạm Hoàng Cực nội thiên — số 9)* (**chi lưu** — phóng ra ngoài nét vạch).
+- **Ý nghĩa phép tự nhân 32 quẻ dùng — 32 quẻ không dùng (Q.8 d.595–599):** Trong bảng thanh âm luật lữ cuối *Quyển 8*, hai nhóm bốn quẻ (*Càn Đoài Ly Chấn* cho Thanh; *Khôn Cấn Khảm Tốn* cho Âm) tự nhân nội nhóm được *16 + 16 = 32 quẻ dùng*, còn 32 tổ hợp chéo không dùng — minh chứng trực tiếp cho mạch truyền thừa liên tục từ *Bắc Tống* sang *Nguyên*.
 
 
-# Ma trận Tiên thiên phương đồ cuối Quyển 7 (d.216–369)
+# Tổng luận Đồ Thư và mục chú Tiên thiên phương đồ cuối Quyển 7 (d.216–369)
 
-- **Từ số học bội số 5 sang đồ hình không gian 64 quẻ:** Sau phần lý luận *Hà Đồ — Lạc Thư* và *nhịp 45, 60, 90, 360* (*d.186–188*), phần nửa sau *Dịch nguyên* (*d.216–369*) tái dựng **đồ hình Tiên thiên phương đồ** (*bản vẽ 8 × 8 xếp liền 64 quẻ thành hình vuông theo trật tự Phục Hy*).
-- **Lời chú minh bạch về phần đồ hình bị rụng (d.369):** Chính dòng kết *Quyển 7* (*d.369*) ghi nhận thẳng thắn: *đây là Tiên thiên phương đồ của Dịch chi nguyên*, còn **Viên đồ** (*hình tròn*) và **Đồ thuyết** (*bài giải thích*) *ngờ đã rụng mất trong quá trình lưu truyền từ Vĩnh Lạc Đại Điển, nên cẩn trọng giữ lại đúng bức Phương đồ còn nguyên*.
+- **Từ số học bội số 5 sang tổng luận Hà Đồ — Lạc Thư (d.216–367):** Sau phần *nhịp 45, 60, 90, 360* (*d.186–188*), toàn bộ đoạn *d.216–367* là văn xuôi tổng luận phân biệt rõ ranh giới giữa *Hà Đồ* và *Lạc Thư* (*d.367* kết lại bằng *Hữu tổng luận Hà Đồ Lạc Thư*).
+- **Mục chú Tiên thiên phương đồ và phần đồ hình bị rụng (d.368–369):** Chính hai dòng kết *Quyển 7* (*d.368–369*) mới đặt tiêu đề **Tiên thiên phương đồ** (không có bản vẽ 8 × 8 bằng ký tự trong tệp chữ) kèm lời chú thẳng thắn rằng **Viên đồ** (*hình tròn*) và **Đồ thuyết** (*bài giải thích*) ngờ đã rụng mất trong quá trình lưu truyền từ *Vĩnh Lạc Đại Điển*!
 - **Khảo cứu sâu về Quyển 1 và Quyển 2–4:** Trong khi *Quyển 1* (*2.885 chữ / 203 dòng*) chỉ còn ba trên sáu thiên cấu trúc (*Quái thống, Quái đối, Quái chủ*), ba quyển **Tượng lệ** (*Q.2: 5.249 chữ, Q.3: 6.114 chữ, Q.4: 7.616 chữ — tổng 18.979 chữ, chiếm 39,6% toàn thư!*) gần như còn nguyên vẹn theo từng cặp *quái tượng — quái vị — vật loại*. Nhờ vậy *Ngoại Dực* vẫn giữ trọn vai trò **bộ từ điển tham chiếu cấu trúc** bổ sung đắc lực cho *Dịch Toản Ngôn* (*195.659 chữ*).
-- **Ghi chú về dị tự rụng chữ ở Nguyên tự d.28 và d.32:** Khi nhắc tới *Thái Huyền kinh* của *Dương Hùng*, bản số hóa *Nguyên tự* (*d.28*) rụng mất chữ họ *Dương* đứng trước chữ *thị*, và ở *d.32* chỉ nêu *Thiệu, Mã, Thái* — đối chiếu chéo với *Đề yếu d.23* giúp xác định đầy đủ bốn tên *Thiệu Ung, Dương Hùng, Tư Mã Quang* và *Thái Trầm*.
+- **Ghi chú về chữ rụng ở Nguyên tự d.28 và lối tỉnh lược ở d.32:** Khi nhắc tới *Thái Huyền kinh* của *Dương Hùng*, bản số hóa *Nguyên tự* (*d.28*) rụng mất chữ họ *Dương* đứng trước chữ *thị*, còn ở *d.32* lối tỉnh lược cổ văn chỉ viết gọn *Thiệu, Mã, Thái* — đối chiếu chéo với *d.29–30* và *Đề yếu d.23* giúp xác định đầy đủ bốn tên *Thiệu Ung, Dương Hùng, Tư Mã Quang* và *Thái Trầm*.
 
 # Ghi chú ứng dụng học thuật
 
