@@ -11,7 +11,8 @@ import { kemMui } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
 const viewMode = ref("year");      // 'year' | 'month'
-const activeYear = ref(2026);
+const startYear = Math.max(2026, new Date().getFullYear());
+const activeYear = ref(startYear);
 const activeMonth = ref(1);
 const years = ref([]);             // luu_nien_overview
 const dauQuanData = ref(null);
@@ -49,19 +50,24 @@ async function vanHan(payload) {
 }
 
 async function loadDauQuan() {
+  if (!tuviPersonBirth.value) { dauQuanData.value = null; return; }
   try {
     const resp = await fetch("/api/tu-vi/dau-quan", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify({ person_key: tuviPersonKey.value, luu_nguyet_year: activeYear.value }),
+      body: JSON.stringify({
+        ...reqBase(),
+        ...(tuviPersonKey.value ? { person_key: tuviPersonKey.value } : {}),
+        luu_nguyet_year: activeYear.value,
+      }),
     }).then((r) => r.json());
-    if (resp.status === "ok") dauQuanData.value = resp;
-  } catch (e) { /* silent */ }
+    dauQuanData.value = resp?.status === "ok" ? resp : null;
+  } catch (e) { dauQuanData.value = null; }
 }
 
 async function loadYears() {
   if (!tuviPersonBirth.value) { error.value = "Chưa có ngày giờ sinh — chọn người ở tab Hồ sơ."; return; }
   error.value = "";
-  const d = await vanHan({ tang: "luu_nien_overview", year: 2026, year_end: 2030 });
+  const d = await vanHan({ tang: "luu_nien_overview", year: startYear, year_end: startYear + 4 });
   if (d.status === "ok") years.value = d.years || [];
 }
 
