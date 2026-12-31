@@ -60,6 +60,7 @@ const chartMode = ref("co_ban");   // "co_ban" (gọn: chính tinh+Tứ Hóa) | 
 const showDeepRead = ref(false);   // khối luận sâu — mặc định ẩn, bấm "Đọc sâu" mới hiện
 const loading = ref(false);
 const errorMsg = ref("");
+const copyStatus = ref("");
 const showPhuThaiVi = ref(false);  // Phú Thái Vi modal
 const showCachCuc = ref(false);    // Cách cục đọc sâu modal
 const showDaiVan = ref(false);     // 12 Đại Vận modal
@@ -81,6 +82,7 @@ async function castChart(tuyChon) {
   const so = ++luot;
   loading.value = true;
   errorMsg.value = "";
+  copyStatus.value = "";
   try {
     const payload = kemTuHoaPhai({
       birth_datetime_local: inputBirth.value,
@@ -133,6 +135,38 @@ function reset() {
   cucLuan.value = null;
   songLaDaTy.value = null;
   errorMsg.value = "";
+  copyStatus.value = "";
+}
+
+function buildTuViShareText(ls, tc) {
+  if (!ls) return "";
+  const parts = [
+    ls.cuc_name ? `Cục: ${ls.cuc_name}` : "",
+    ls.menh_branch ? `Mệnh: ${ls.menh_branch}` : "",
+    ls.than_branch ? `Thân: ${ls.than_branch}${tc?.than_cung ? ` (cư ${tc.than_cung})` : ""}` : "",
+    ls.menh_chu ? `Mệnh chủ: ${ls.menh_chu}` : "",
+    ls.than_chu ? `Thân chủ: ${ls.than_chu}` : "",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  return [
+    "Tóm tắt khung lá số Tử Vi (không kèm ngày/giờ sinh hay giới tính)",
+    parts.join(" · "),
+    "Tra cứu tại kinhdich.online — đối chiếu cổ thư Tử Vi Đẩu Số, không đoán vận.",
+  ].join("\n");
+}
+
+const hasTuViCopyText = computed(() => Boolean(buildTuViShareText(data.value, thanCu.value)));
+
+async function copyTuViSummary() {
+  const text = buildTuViShareText(data.value, thanCu.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép khung lá số (không kèm ngày giờ sinh).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
 }
 
 function formatSolarDateTime(iso) {
@@ -209,6 +243,13 @@ function formatSolarDateTime(iso) {
 
       <DiaBan v-model:che-do="chartMode" :la-so="data" :luu-tru="luuTru" :than-cu="thanCu" :thang-am="thangAmHienThi"
         @mo-thu-vien="moThuVienSao" />
+
+      <div v-if="hasTuViCopyText" class="tvls-copy-row">
+        <button type="button" class="secondary-btn" data-test="tvls-copy-btn" @click="copyTuViSummary">
+          Sao chép khung lá số
+        </button>
+        <span v-if="copyStatus" class="tvls-copy-status" role="status" aria-live="polite" data-test="tvls-copy-status">{{ copyStatus }}</span>
+      </div>
 
       <TuHoaPhaiChon :disabled="loading" @doi="castChart({ luu: false })" />
       <HoaLinhGhiChu :cac-loi="hoaLinhCacLoi" />
@@ -385,6 +426,8 @@ function formatSolarDateTime(iso) {
   font-weight: 600;
 }
 .tvls-actions { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+.tvls-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 6px; }
+.tvls-copy-status { font-size: 0.84rem; color: var(--read-text-dim); }
 
 /* Cách cục button */
 .cach-cuc-btn {
