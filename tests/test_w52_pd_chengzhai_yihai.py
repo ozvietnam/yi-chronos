@@ -106,6 +106,12 @@ def test_w52_pd_chengzhai_and_yihai() -> None:
             s_no_bold = re.sub(r"\*\*[^*\n]+?\*\*", "", ln)
             s_strip = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", "", s_no_bold)
             assert "*" not in s_strip, (bid, lno, ln)
+            html_ln = restored_books._apply_emphasis_linear(re.sub(r"^\*\s+", "", ln))
+            assert "*" not in html_ln, (bid, lno, html_ln)
+            assert not re.search(r"<em>(?:(?!</em>).)*<strong>", html_ln), (bid, lno, html_ln)
+            assert not re.search(r"<strong>(?:(?!</strong>).)*<em>", html_ln), (bid, lno, html_ln)
+            assert html_ln.count("<em>") == html_ln.count("</em>"), (bid, lno, html_ln)
+            assert html_ln.count("<strong>") == html_ln.count("</strong>"), (bid, lno, html_ln)
             for m_hg in _HOAGIAP_RE.finditer(ln):
                 si, bi = _STEM_IDX[m_hg.group(1)], _BRANCH_IDX[m_hg.group(2)]
                 assert (si % 2) == (bi % 2), (bid, lno, m_hg.group(0))
