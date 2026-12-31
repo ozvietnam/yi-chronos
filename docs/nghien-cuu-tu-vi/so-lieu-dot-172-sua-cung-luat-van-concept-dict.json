@@ -1,0 +1,76 @@
+{
+  "dot": 172,
+  "chuyen_khao": 74,
+  "sua_cung": {
+    "dong_count": 7,
+    "dong_reassigned": 4,
+    "dong_cleared": 3,
+    "y_count": 13,
+    "ma_dong_items": 7,
+    "unused_path_import": true
+  },
+  "luat_van": {
+    "rows_count": 54,
+    "unique_ma_count": 54,
+    "nang_counts": {
+      "": 52,
+      "tang": 2
+    },
+    "hay_gap_counts": {
+      "False": 51,
+      "True": 3
+    },
+    "tang_counts": {
+      "dai_van": 10,
+      "dai_van+luu_nien": 15,
+      "luu_nien": 29
+    },
+    "missing_tu_hoa_stars": [],
+    "self_harm_hits_count": 0,
+    "sample_total": 144,
+    "sample_scope": "12_hoa_giap_dau_x_12_thang_gio_Mao_day15_nam_luu_nien_Giap_Ty_mc0",
+    "sample_nonzero_count": 96,
+    "sample_nonzero_pct": 66.6667,
+    "sample_unique_rules_triggered": 12,
+    "sample_top5_rules": [
+      {
+        "ma": 50008,
+        "count": 48
+      },
+      {
+        "ma": 50044,
+        "count": 36
+      },
+      {
+        "ma": 50056,
+        "count": 14
+      },
+      {
+        "ma": 50009,
+        "count": 12
+      },
+      {
+        "ma": 50007,
+        "count": 12
+      }
+    ],
+    "unused_path_import": true
+  },
+  "concept_dict": {
+    "docstring_claims_320": true,
+    "actual_total": 686,
+    "by_kind": {
+      "bien_cach": 174,
+      "cach_cuc": 1,
+      "cung": 74,
+      "hoa": 21,
+      "sao": 257,
+      "the_loai": 159
+    },
+    "self_harm_regex_keys": [
+      "Tự tử"
+    ],
+    "tu_tu_definition": "Con nuôi, thường là con nuôi để thay thế con ruột.",
+    "dev_token_keys_count": 0
+  }
+}

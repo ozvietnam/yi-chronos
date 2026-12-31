@@ -1,0 +1,140 @@
+{
+  "dot": 171,
+  "chuyen_khao": 73,
+  "viet_names": {
+    "chart_unique_star_names": 114,
+    "star_vi_keys": 108,
+    "star_vi_unique_values": 106,
+    "duplicate_star_vi_values": {
+      "Liêm Trinh": [
+        "liem_trinh",
+        "lien_trinh"
+      ],
+      "Đại Hao": [
+        "dai_hao",
+        "dai_hao_nien"
+      ]
+    },
+    "in_chart_not_in_star_vi": [
+      "Bệnh",
+      "Dưỡng",
+      "Lâm Quan",
+      "Mộ",
+      "Mộc Dục",
+      "Quan Đới",
+      "Suy",
+      "Thai",
+      "Thiên Hỉ",
+      "Thiên La",
+      "Trường Sinh",
+      "Tuyệt",
+      "Tả Phù",
+      "Tử",
+      "Văn Tinh",
+      "Đại Hao đào hoa",
+      "Đẩu Quân",
+      "Địa Giải",
+      "Địa Võng"
+    ],
+    "in_chart_not_in_star_vi_count": 19,
+    "in_star_vi_not_in_chart": [
+      "Hóa Khoa",
+      "Hóa Kỵ",
+      "Hóa Lộc",
+      "Hóa Quyền",
+      "Quan Phủ",
+      "Thiên Hỷ",
+      "Triệt",
+      "Tràng Sinh",
+      "Tuần",
+      "Tả Phụ",
+      "Đào Hoa"
+    ],
+    "in_star_vi_not_in_chart_count": 11
+  },
+  "star_aliases": {
+    "vi_to_canon_count": 28,
+    "vi_to_canon_not_in_chart": [
+      "Tả Phụ"
+    ],
+    "seed_aliases_count": 66,
+    "seed_palace_aliases_count": 12,
+    "opens_sqlite_read_write": true,
+    "uses_mode_ro": false,
+    "uses_as_uri": false
+  },
+  "bo_phu_tinh": {
+    "pair_count": 14,
+    "sample_total": 1728,
+    "sample_scope": "12_hoa_giap_dau_x_12_thang_x_12_gio_day15_nam_menh",
+    "du_cap_rates_at_menh": {
+      "ta_huu": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "xuong_khuc": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "khoi_viet": {
+        "count": 384,
+        "pct": 22.2222
+      },
+      "kinh_da": {
+        "count": 432,
+        "pct": 25.0
+      },
+      "hoa_linh": {
+        "count": 432,
+        "pct": 25.0
+      },
+      "khong_kiep": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "loc_ma": {
+        "count": 444,
+        "pct": 25.6944
+      },
+      "long_phuong": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "khoc_hu": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "thai_cao": {
+        "count": 432,
+        "pct": 25.0
+      },
+      "an_quy": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "thai_toa": {
+        "count": 480,
+        "pct": 27.7778
+      },
+      "hong_hy": {
+        "count": 288,
+        "pct": 16.6667
+      },
+      "co_qua": {
+        "count": 432,
+        "pct": 25.0
+      }
+    },
+    "opens_sqlite_read_write": true,
+    "uses_mode_ro": false,
+    "uses_as_uri": false
+  },
+  "vong_sao": {
+    "chinh_tinh_filter_count": 14,
+    "book_label_count": 11,
+    "replacement_rules_count": 45,
+    "uses_raw_file_uri": true,
+    "uses_as_uri": false,
+    "docstring_mentions_iron_9": true
+  }
+}
