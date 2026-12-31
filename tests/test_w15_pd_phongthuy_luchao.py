@@ -98,6 +98,8 @@ def test_w15_pd_phongthuy_and_luchao() -> None:
             rendered = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s_md)
             rendered = re.sub(r"(^|[^*])\*([^*\n]+)\*(?!\*)", r"\1<em>\2</em>", rendered)
             assert "*" not in rendered, (bid, lno, rendered)
+            assert not re.search(r"<strong>[^<]*\s</strong>", rendered), (bid, lno, rendered)
+            assert "<strong></strong>" not in rendered, (bid, lno, rendered)
             rep_p = re.search(r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", ln, re.IGNORECASE)
             assert rep_p is None, (bid, lno, rep_p.group(0))
             s = ln.strip()
@@ -163,6 +165,9 @@ def test_w15_phongthuy_and_luchao_domain_markers() -> None:
         "hai dấu khuyết văn cổ",
         "Tứ Tam Nhị Nhất",
         "Nhất Nhị Tam Tứ",
+        "Tý Ngọ",
+        "thủy từ phương Quan Vượng bản Quái",
+        "Thân · Tuất · Nhâm · Tân",
     ):
         assert req in pt, req
 
@@ -177,7 +182,13 @@ def test_w15_phongthuy_and_luchao_domain_markers() -> None:
         "Lục Xung biến Lục Hợp",
         "Thần triệu cơ ư động",
         "tập tước trưởng phòng",
-        "Thân → Dậu",
+        "Thìn → Mùi",
+        "Mậu Thìn Quẻ Ly biến Ký Tế",
+        "tháng Thìn ngày Mậu Tý được Càn biến Quải",
+        "đoán sâu 5 thước",
+        "Phục biến Di",
+        "Nguyên Thần trợ phù",
+        "hào Độc Phát hoặc Độc Tĩnh",
         "Tử Tôn vi Nhật Nguyệt Tinh Đẩu",
         "Phân Chiếm Pháp",
         "4 con trai 2 con gái",

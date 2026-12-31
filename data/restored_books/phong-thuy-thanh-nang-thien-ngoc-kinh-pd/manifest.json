@@ -1,6 +1,6 @@
 {
   "book_id": "phong-thuy-thanh-nang-thien-ngoc-kinh-pd",
-  "title_vi": "Thanh Nang Kinh · Thanh Nang Tự · Áo Ngữ & Thiên Ngọc Kinh (Tứ Khố Toàn Thư 4 Quyển)",
+  "title_vi": "Thiên Ngọc Kinh (Tứ Khố Toàn Thư 4 Quyển) & Cương Lĩnh Tam Kinh Thanh Nang",
   "title_orig": "青囊經 · 青囊序 · 青囊奧語 · 欽定四庫全書天玉經 (卷一至三 · 外編)",
   "author": "Dương Quân Tùng · Tăng Văn Xán (Đường) · Tưởng Đại Hồng & Ngô Công chú",
   "school": "phong_thuy",
@@ -15,8 +15,8 @@
     1,
     10
   ],
-  "bytes_utf8": 53887,
+  "bytes_utf8": 54317,
   "language": "vi",
   "language_orig": "lzh",
-  "notes_vi": "Hợp tuyển Tứ Kinh Địa Lý Tam Nguyên công cộng: Thanh Nang Kinh 3 quyển Hóa Thủy – Hóa Cơ – Hóa Thành kèm chú giải Tưởng Đại Hồng (Wikisource mã 1145490), Thanh Nang Tự của Tăng Văn Xán (mã 189463), Thanh Nang Áo Ngữ (mã 59133) và trọn Thiên Ngọc Kinh Tứ Khố Toàn Thư Quyển 1–3 cùng Quyển 4 Ngoại Biên (mã 258472–258476): Tam Quái Nhị Phụ Mẫu 48 Cục, Chính Thần Sơn · Linh Thần Thủy, Tiến Thoái Thần (14/10), Tự Khố vs Tá Khố, Tứ Long Chiết Thủy 4 Phòng, Tứ Kinh Ngũ Hành 24 Sơn, Bát Sát Hoàng Tuyền và Cứu Bần Hoàng Tuyền; giữ nguyên 2 dấu khuyết chữ ở bản khắc Tứ Khố và hai dị thuyết chiều nước Q3/Q4."
+  "notes_vi": "Thiên Ngọc Kinh Tứ Khố Toàn Thư Quyển 1–3 cùng Quyển 4 Ngoại Biên (Wikisource mã 258472–258476) kèm phần dẫn nhập cương lĩnh ba kinh Thanh Nang Kinh (1145490), Thanh Nang Tự (189463) và Thanh Nang Áo Ngữ (59133): Tam Quái Nhị Phụ Mẫu 48 Cục, Chính Thần Sơn · Linh Thần Thủy, Tiến Thoái Thần (14/10), Tự Khố vs Tá Khố, Tứ Long Chiết Thủy 4 Phòng, Tứ Kinh Ngũ Hành 24 Sơn, Bát Sát Hoàng Tuyền và Cứu Bần Hoàng Tuyền; giữ nguyên 2 dấu khuyết chữ ở Quyển 1, 2 chỗ khuyết đoạn cuối Quyển 4 Ngoại Biên và hai dị thuyết chiều nước Q3/Q4."
 }

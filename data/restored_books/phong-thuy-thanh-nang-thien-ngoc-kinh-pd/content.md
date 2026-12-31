@@ -1,6 +1,6 @@
 <!-- page 1 -->
 
-# Thanh Nang Kinh · Thanh Nang Tự · Thanh Nang Áo Ngữ & Thiên Ngọc Kinh — Phần 1: Thanh Nang Kinh — Thượng Quyển Hóa Thủy (Khí Tiên Thiên & Hà Đồ · Lạc Thư)
+# Thiên Ngọc Kinh (Tứ Khố Toàn Thư 4 Quyển) & Cương Lĩnh Tam Kinh Thanh Nang — Phần 1: Thanh Nang Kinh — Thượng Quyển Hóa Thủy (Khí Tiên Thiên & Hà Đồ · Lạc Thư)
 
 **Nguồn gốc & Giá trị kinh điển:** Hợp tuyển bộ Tứ Kinh cốt lõi của Địa Lý Phong Thủy Huyền Không Tam Nguyên công cộng trên kho tư liệu cổ tịch: *Thanh Nang Kinh* *(Thượng · Trung · Hạ Quyển kèm chú giải Tưởng Đại Hồng đời Thanh)*, *Thanh Nang Tự* *(Tăng Văn Xán đời Đường)*, *Thanh Nang Áo Ngữ* *(Dương Quân Tùng)* và trọn bộ bốn quyển *Thiên Ngọc Kinh* trong *Khâm Định Tứ Khố Toàn Thư* *(Dương Quân Tùng soạn, Ngô Công & Dư Giới Thạch chú)*.
 
@@ -61,7 +61,7 @@
 
 <!-- page 3 -->
 
-# Thanh Nang Tự — Phần 3: Trọn Bài Thanh Nang Tự (Tăng Văn Xán) & Cương Lĩnh Bốn Mươi Tám Cục
+# Thanh Nang Tự — Phần 3: Phân Tích Cốt Lõi Thanh Nang Tự (Tăng Văn Xán) & Bốn Mươi Tám Cục
 
 **Tác giả & Nội dung:** Tương truyền do cao đồ **Tăng Văn Xán** đời Đường chép lại tâm pháp truyền thừa trực tiếp từ Dương Quân Tùng (*Thanh Nang Tự*, Tứ Khố Toàn Thư bản, wikisource mã 189463), mở đầu bằng câu nổi danh nhất của phái Tam Nguyên: **Dương Công dưỡng lão khán Thư Hùng**.
 
@@ -88,18 +88,20 @@
 
 <!-- page 4 -->
 
-# Thanh Nang Áo Ngữ — Phần 4: Trọn Bài Khẩu Quyết Dương Quân Tùng & Thập Đại Áo Nghĩa Huyền Không
+# Thanh Nang Áo Ngữ — Phần 4: Khẩu Quyết Cốt Lõi Dương Quân Tùng & Thập Đại Áo Nghĩa Huyền Không
 
 **Vị thế đặc biệt:** *Thanh Nang Áo Ngữ* ngắn gọn chỉ 37 câu *(nguồn Wikisource mã 59133)* nhưng được các bậc thầy Tam Nguyên tôn làm **tổng quyết nhập môn** vì nói thẳng tên bốn sao **Tham Lang · Cự Môn · Vũ Khúc · Phá Quân**, cách chia 24 Sơn thành Âm/Dương, và **Mười Cương Lĩnh Lập Huyệt Điểm Thủy**.
 
-## I. Bốn Câu Khẩu Quyết Định 24 Sơn & Chia Hai Nửa Âm Dương
+## I. Tứ Tổ Tam Sơn Định Cát Tinh & Hai Nửa Thuận Nghịch Vòng 24 Sơn
 
-| Nhóm Sơn *(24 Sơn)* | Ngôi Sao Đại Diện | Phân Nửa Âm / Dương | Hàm Ý Cốt Lõi Của Dương Công |
-| ---| ---| ---| ---|
-| **Khôn · Nhâm · Ất** | **Cự Môn** *(Thổ — sao cát từ đầu ra)* | **Tả Vi Dương:** từ **Tý · Quý** xoay qua **Hợi · Nhâm** *(12 vị nửa Đông Bắc – Bắc thuận)* | Nơi Cự Môn khởi nguyên sinh khí, phối cùng cặp giao cấu Âm Dương để hóa Huyền Không. |
-| **Cấn · Bính · Tân** | **Phá Quân** *(Kim — từng vị trí đều là Phá tinh)* | **Hữu Vi Âm:** từ **Ngọ · Đinh** xoay qua **Tỵ · Bính** *(12 vị nửa Nam – Tây Nam nghịch)* | Chỉ rõ vùng có tính chất sát phạt đổi thay nếu sai thời vận, hoặc dùng thu sát khi đắc vị. |
-| **Tốn · Thìn · Hợi** | **Vũ Khúc** *(Kim — toàn bộ là ngôi Vũ Khúc)* | Phân theo mạch **Thư giữ Hùng · Hùng giữ Thư** giao hội | Làm trụ quyền uy, quan tước và tài lộc chính thống khi được thủy triều hoặc sa tú. |
-| **Giáp · Quý · Thân** | **Tham Lang** *(Mộc — một đường chạy thẳng)* | Một đường sinh khí dẫn mạch đi lên | Chủ văn chương, đinh tài nối đời nếu hợp Huyền Không Quái nội chứ **không cần tìm Nạp Giáp** gò bó. |
+| Nhóm Tam Sơn *(24 Sơn)* | Ngôi Sao Đại Diện | Vai Trò & Hàm Ý Cốt Lõi Của Dương Công |
+| ---| ---| ---|
+| **Khôn · Nhâm · Ất** | **Cự Môn** *(Thổ — sao cát từ đầu ra)* | Nơi Cự Môn khởi nguyên sinh khí, phối cùng cặp giao cấu Âm Dương để hóa Huyền Không. |
+| **Cấn · Bính · Tân** | **Phá Quân** *(Kim — từng vị trí đều là Phá tinh)* | Chỉ rõ vùng có tính chất sát phạt đổi thay nếu sai thời vận, hoặc dùng thu sát khi đắc vị. |
+| **Tốn · Thìn · Hợi** | **Vũ Khúc** *(Kim — toàn bộ là ngôi Vũ Khúc)* | Làm trụ quyền uy, quan tước và tài lộc chính thống khi được thủy triều hoặc sa tú. |
+| **Giáp · Quý · Thân** | **Tham Lang** *(Mộc — một đường chạy thẳng)* | Chủ văn chương, đinh tài nối đời nếu hợp Huyền Không Quái nội chứ **không cần tìm Nạp Giáp** gò bó. |
+
+* **Phân đôi vòng 24 Sơn (Tả Vi Dương · Hữu Vi Âm):** Tiếp ngay sau bốn câu Tam Sơn, *Áo Ngữ* viết trọn một cặp đối xứng trên vòng tròn 24 sơn: **Tả vi Dương — từ Tý · Quý xoay thuận suốt vòng tới Hợi · Nhâm** *(chỉ chiều thuận Dương trên la kinh 24 sơn)* và **Hữu vi Âm — từ Ngọ · Đinh xoay nghịch suốt vòng tới Tỵ · Bính** *(chỉ chiều nghịch Âm trên la kinh 24 sơn)* để phối cặp *Thư giữ Hùng · Hùng giữ Thư* trong lòng Quái Huyền Không.
 
 ## II. Mười Cương Lĩnh Điểm Huyệt — Áo Ngữ Trung Tâm
 
@@ -137,7 +139,7 @@
 
 1. **Chia 24 Long thành Ba Quái và Hai Cặp Cha Mẹ (Giang Đông · Giang Tây · Nam Bắc):**
 * **Giang Đông Nhất Quái** *(Tám Thần Bốn Cái Một)*: gồm **8 sơn từ Dần tới Bính** *(Dần · Giáp · Mão · Ất · Thìn · Tốn · Tỵ · Bính)*; lấy **Dần Thìn Bính Ất** là bốn ngôi ở **Nhất Long**. Thu sao cát Tham · Cự · Vũ.
-* **Giang Tây Nhị Quái** *(Tám Thần Bốn Cái Hai)*: gồm **8 sơn từ Thân tới Nhâm** *(Thân · Canh · Dậu · Tân · Tuất · Càn · Hợi · Nhâm)*; lấy **Giáp Tuất Nhâm Tân** *(chính là Thân Canh Tân Hợi Nhâm theo chú bản Tứ Khố: Giáp · Tuất · Nhâm · Tân ở Nhị Long)* là **Nhị Quái**.
+* **Giang Tây Nhị Quái** *(Tám Thần Bốn Cái Hai)*: gồm **8 sơn từ Thân tới Nhâm** *(Thân · Canh · Dậu · Tân · Tuất · Càn · Hợi · Nhâm)*; trong đó **4 sơn làm trụ Nhị Long** được bản khắc Tứ Khố ghi là **Giáp · Tuất · Nhâm · Tân** *(các bản hiệu đính Phong Thủy cổ thường đính chính chữ Giáp là Thân để hợp đúng 4 vị Thân · Tuất · Nhâm · Tân nằm trong Giang Tây)* là **Nhị Quái**.
 * **Nam Bắc Bát Thần Cộng Nhất Quái:** **Giang Nam** 4 sơn *(Ngọ · Đinh · Mùi · Khôn)* hợp với **Giang Bắc** 4 sơn *(Tý · Quý · Sửu · Cấn)* thành **Tam Quái** — tuy hai phương Nam Bắc đối diện nhưng **Khảm Ly Thủy Hỏa Ký Tế** chung một cặp Cha Mẹ, còn Đông Tây **Chấn Đoài mới giao hợp** chung một cặp Cha Mẹ *(Càn Khôn Cấn Tốn bốn sinh bốn mộ hợp làm Khung Thể)*.
 2. **Thiên Quái Giang Đông (Ai Tinh Ngũ Hành) và Địa Họa Bát Quái (Song Sơn Tam Hợp):**
 
@@ -179,7 +181,7 @@
 | ---| ---| ---|
 | **Thiên Địa Phụ Mẫu Tam Ban Quái** | *Thiên Quái* là Ai Tinh Ngũ Hành, *Địa Quái* là Song Sơn Tam Hợp; chia Đông Tây Nam Bắc làm **Ba Quái · Hai Cặp Cha Mẹ**, đặt Địa Quái lộn chồng lên Thiên Quái thành **Đại Huyền Không Quái**. | Thợ đời tục bỏ gốc, lấy nhầm pháp *Phiên Quái Ngũ Hành Nhị Quái Thiên Phụ Địa Mẫu* do **Thiền sư Nhất Hành** lập ra *(vốn chỉ dùng xem cửa ngõ rãnh nước)* mà luận sinh tử mộ phần khiến người ta bại tuyệt! |
 | **Long · Hướng · Thủy Tam Hợp Nhất Nguyên** | **Long phải hợp Quái Cha Mẹ**, phối Liên Châu cùng Quan Vượng lập Hướng; **Hướng phải đón đường Thủy bản Quái**; **Thủy phải hợp 4 Cát Tinh** *(Tham Cự Vũ Phụ)* hoặc Lộc · Mã · Quý Nhân bản quái. | Gặp năm **Thái Tuế** hay năm **Tam Hợp** chiếu tới phương ứng liền ứng phát ngay vào đúng Công Vị của con cháu *(như Thân Ngọ Tuất · Khôn Tân Nhâm chủ Nhị Phòng)*. |
-| **Thập Nhị Tràng Sinh Phân Đường Ba Con** | Trên Hướng gia Thiên Quái khởi Cửu Tinh: **Sinh Vượng Thủy** tới trước thì phòng ấy phát trước; sắp đủ **Tràng Sinh · Lâm Quan · Đế Vượng** lai triều, **Bệnh · Tử · Mộ** chảy ra thì cả **ba con đồng vinh hiển** *(Tam Tử Nhất Tề Xương)*. | Thấy Mậu/Tài thủy ở phương *Mã Thượng Trảm Đầu Thủy Xuất Quái* *(vừa vào đã chảy tuột ra ngoài Quái)* chỉ phát quan lộc một đời rồi hết; nước thẳng không uốn lượn về Cha Mẹ chỉ làm quan tạp vụ nhỏ. |
+| **Thập Nhị Tràng Sinh Phân Đường Ba Con** | Trên Hướng gia Thiên Quái khởi Cửu Tinh: **Sinh Vượng Thủy** tới trước thì phòng ấy phát trước; sắp đủ **Tràng Sinh · Lâm Quan · Đế Vượng** lai triều, **Bệnh · Tử · Mộ** chảy ra thì cả **ba con đồng vinh hiển** *(Tam Tử Nhất Tề Xương)*. | Thấy **thủy từ phương Quan Vượng bản Quái tới triều rồi tuột chảy ngay ra ngoài Quái** *(Mã Thượng Trảm Đầu Thủy Xuất Quái)* chỉ phát quan lộc một đời rồi hết; nước thẳng không uốn lượn về Cha Mẹ chỉ làm quan tạp vụ nhỏ. |
 
 ## III. Phép Bốn Long Chiết Thủy Định Công Vị (Tử · Tôn · Tứ Phòng)
 
@@ -212,7 +214,7 @@
 
 | Tên Sơn / Vị | Tên Thiên Tinh Trong *Thiên Ngọc Kinh Quyển 3* | Công Dụng & Kiêng Kỵ Khi Hành Long Chiết Thủy |
 | ---| ---| ---|
-| **Tý / Ngọ** | **Đế Tọa** *(Tý)* · **Long Trì** *(Ngọ)* | Hai ngôi Tử Ngọ thuộc *Thiên Kiếp / Bắc Đẩu*; thủy dài trăm dặm hợp quan vượng xuất tướng cầm quyền, thủy ngắn mang sát tổn đinh. |
+| **Tý / Ngọ** | **Đế Tọa** *(Tý)* · **Long Trì** *(Ngọ)* | Hai ngôi **Tý Ngọ** thuộc *Thiên Kiếp / Bắc Đẩu*; thủy dài trăm dặm hợp quan vượng xuất tướng cầm quyền, thủy ngắn mang sát tổn đinh. |
 | **Mão / Dậu** | **Tướng Tinh Kim Thủy** *(Mão)* · **Hoa Cái Thái Âm** *(Dậu)* | Chủ quyền bính uy danh và văn hoa thanh quý; tránh nước ngắn rơi Mộc Dục dễ sinh phóng đãng. |
 | **Càn / Khôn / Cấn / Tốn** | **Long Lâu** *(Càn)* · **Bảo Cái Tá Tôn** *(Khôn)* · **Phượng Các** *(Cấn)* · **Bảo Điện** *(Tốn)* | Tứ Duy tối quý: **Khôn** là Tá Tôn Kim Thần vị, hợp Tam Dương thủy triều chủ hưng long vang danh. |
 | **Dần / Thân / Tỵ / Hợi** | **Kim Sương** *(Dần)* · **Ngọc Ấn** *(Thân)* · **Kim Chi** *(Tỵ)* · **Ngọc Diệp / Tử Vi** *(Hợi)* | Bốn góc Mạnh sinh khí: như **Hợi (Tử Vi) hợp Bính (Đế Thích) quy Càn Tuất** làm thế **Đảo Bài Phụ Mẫu**. |
@@ -253,10 +255,10 @@
 
 | Dòng Khẩu Quyết | Nguyên Câu Quyết *(Âm Hán-Việt Giữ Đủ)* | Quy Tắc Vàng Khi Cắm Hướng · Mở Cửa · Tháo Nước |
 | ---| ---| ---|
-| **Bát Sát Hoàng Tuyền** *(Lưu Khứ Đại Hung)* | **Canh Đinh Khôn thượng thị Hoàng Tuyền · Ất Bính tu phòng Tốn thủy tiên · Giáp Quý hướng trung ưu kiến Cấn · Tân Nhâm thủy lộ phạ đương Càn** | Dùng từ **Hướng** nhìn ra: nước, mương, ao giếng hoặc đường đi **CHẢY RA / ĐI TỚI** vị trí Hoàng Tuyền *(Canh Đinh kỵ Khôn · Ất Bính kỵ Tốn · Giáp Quý kỵ Cấn · Tân Nhâm kỵ Càn)* thì gần **6 năm · 12 năm**, xa **24 năm** phát đại họa *(khuyết 4 địa chi Mão Thìn Tỵ Ngọ sợ Tốn, Ngọ Mùi Thân Dậu chớ gặp Khôn cùng các cặp kế tiếp)*. **Kỵ ĐỔ RA** *(khứ)* **chứ không kỵ TỚI** *(lai)*! |
+| **Bát Sát Hoàng Tuyền** *(Lưu Khứ Đại Hung)* | **Canh Đinh Khôn thượng thị Hoàng Tuyền · Ất Bính tu phòng Tốn thủy tiên · Giáp Quý hướng trung ưu kiến Cấn · Tân Nhâm thủy lộ phạ đương Càn** | Dùng từ **Hướng** nhìn ra: nước, mương, ao giếng hoặc đường đi **CHẢY RA / ĐI TỚI** vị trí Hoàng Tuyền *(Canh Đinh kỵ Khôn · Ất Bính kỵ Tốn · Giáp Quý kỵ Cấn · Tân Nhâm kỵ Càn)* thì gần **6 năm · 12 năm**, xa **24 năm** phát đại họa *(phối đủ 4 nhóm địa chi: Mão Thìn Tỵ Ngọ sợ Tốn, Ngọ Mùi Thân Dậu chớ gặp Khôn, Dậu Tuất Hợi Tý gặp Càn là hung, Tý Sửu Dần Mão nước Cấn xấu)*. **Kỵ ĐỔ RA** *(khứ)* **chứ không kỵ TỚI** *(lai)*! |
 | **Cứu Bần Hoàng Tuyền** *(Triều Lai Đại Phú)* | **Tân nhập Càn cung bách vạn trang · Quý quy Cấn vị phát văn chương · Ất hướng Tốn lưu thanh phú quý · Đinh Khôn chung thị vạn tư sương** | Cũng chính bốn cặp ngôi Hoàng Tuyền đó *(Càn – Cấn – Tốn – Khôn)*, nếu **LAI THỦY triều vào từ đúng phương Hoàng Tuyền** *(chảy tụ vào trước mặt rồi tiêu đi nơi bệnh tử tuyệt)* lại biến thành **đại phú đại quý, văn chương vang lừng** — gọi là *Cứu Bần Hoàng Tuyền / Thôi Quan Thủy*! |
 
-* **Chú trọng Kim – Hỏa tương hình & khuyết văn cuối Ngoại Biên:** *Kim đến Hỏa cung người tuyệt tự · Hỏa vào Kim cung tất tổn thê · Kim Hỏa tương hình họa yểu nặng sinh ly tán* — đồng thời dẫn thêm cách *Di Cung Thuận Long* hóa giải *(như Hợi sơn Bính hướng thủy quy Tốn Giáp vẫn phát tam công)*. Ở đoạn Thìn Tuất Tứ Khố cuối Ngoại Biên *(Thìn sơn Tuất hướng chấn động thế nhân và đoạn kế tiếp)*, bản *Khâm Định Tứ Khố Toàn Thư* để **hai dấu khuyết văn cổ** *(ghi khuyết tại bản gốc Tứ Khố)* và được người hiệu đính giữ nguyên vẹn không tự điền bừa.
+* **Chú trọng Kim – Hỏa tương hình & hai dấu khuyết văn cổ cuối Ngoại Biên:** *Kim đến Hỏa cung người tuyệt tự · Hỏa vào Kim cung tất tổn thê · Kim Hỏa tương hình họa yểu nặng sinh ly tán* — đồng thời dẫn thêm cách *Di Cung Thuận Long* hóa giải *(như Hợi sơn Bính hướng thủy quy Tốn Giáp vẫn phát tam công)*. Ở đoạn Thìn Tuất Tứ Khố cuối Ngoại Biên *(Thìn sơn Tuất hướng chấn động thế nhân và đoạn kế tiếp)*, bản *Khâm Định Tứ Khố Toàn Thư* để **hai dấu khuyết văn cổ** nguyên trạng và được người hiệu đính giữ nguyên vẹn không tự điền bừa.
 
 ---
 
