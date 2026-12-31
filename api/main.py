@@ -5393,8 +5393,9 @@ def yi_research_run(req: ResearchRunRequest, request: Request) -> dict:
     try:
         pid = spawn_research_subprocess(job)
         return {"status": "ok", "job_id": job.job_id, "pid": pid}
-    except Exception as e:
-        return {"status": "error", "job_id": job.job_id, "error": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_research_run failed for job_id=%s", job.job_id)
+        return {"status": "error", "job_id": job.job_id, "error": "Failed to start research job"}
 
 
 @app.get("/api/yi-research/jobs/{job_id}")
@@ -5438,8 +5439,9 @@ def yi_research_get_report(job_id: str, request: Request) -> dict:
         return {"status": "no_report"}
     try:
         markdown = Path(job.report_path).read_text(encoding="utf-8")
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_research_get_report failed for job_id=%s", job_id)
+        return {"status": "error", "message": "Failed to read report"}
     return {
         "status": "ok",
         "job_id": job_id,
@@ -5467,8 +5469,9 @@ def yi_research_apply_catalog(job_id: str, request: Request) -> dict:
         md = _P(job.report_path).read_text(encoding="utf-8")
         result = sync_from_report(md, apply=True, verbose=False)
         return {"status": "ok", **result}
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_research_apply_catalog failed for job_id=%s", job_id)
+        return {"status": "error", "message": "Failed to apply catalog sync"}
 
 
 from pathlib import Path  # ensure Path import (used in get_report)
@@ -5595,8 +5598,9 @@ def yi_wiki_search(q: str, limit: int = 20) -> dict:
         concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
         # Hybrid (FTS5 + vector RRF) where an embedder is available; FTS5-only otherwise.
         passages = store.search_passages_hybrid(q, limit=6)
-    except Exception as e:  # noqa: BLE001
-        return {"status": "error", "message": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_wiki_search failed")
+        return {"status": "error", "message": "Không thể tra cứu từ điển lúc này. Vui lòng thử lại sau."}
     results = [
         {
             "canonical_vi": c.get("canonical_vi"),
@@ -6994,10 +6998,30 @@ def yi_publishing_books(hide_test: bool = False) -> dict:
     return {"status": "ok", "books": books}
 
 
+def _safe_path_segment(value: str) -> bool:
+    """Validate a single URL/path segment (no separators, null bytes, or dot segments)."""
+    return bool(value) and "\x00" not in value and "/" not in value and "\\" not in value and value not in (".", "..")
+
+
+def _safe_child_path(base: Path, *parts: str) -> Optional[Path]:
+    """Resolve child path strictly inside base directory; return None on traversal or symlink escape."""
+    if not parts or any(not _safe_path_segment(p) for p in parts):
+        return None
+    base_resolved = base.resolve()
+    candidate = (base_resolved / Path(*parts)).resolve()
+    try:
+        candidate.relative_to(base_resolved)
+    except ValueError:
+        return None
+    if candidate == base_resolved:
+        return None
+    return candidate
+
+
 def _resolve_book_content(book_id: str) -> Optional[dict]:
     """Load MinerU content_list_v2.json for a book."""
-    book_dir = MINERU_OUTPUT_ROOT / book_id
-    if not book_dir.exists():
+    book_dir = _safe_child_path(MINERU_OUTPUT_ROOT, book_id)
+    if book_dir is None or not book_dir.is_dir():
         return None
     v2_files = list(book_dir.rglob("*_content_list_v2.json"))
     if not v2_files:
@@ -7017,8 +7041,9 @@ def yi_publishing_pages(book_id: str) -> dict:
         return {"status": "error", "message": f"Book not found: {book_id}"}
     try:
         data = json.loads(info["v2_path"].read_text())
-    except Exception as e:
-        return {"status": "error", "message": f"Failed to load: {e}"}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_pages failed for book_id=%s", book_id)
+        return {"status": "error", "message": "Failed to load book pages"}
     pages = []
     for page_idx, page in enumerate(data, 1):
         from collections import Counter as _Counter
@@ -7097,8 +7122,9 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
 
     try:
         middle = json.loads(middle_path.read_text())
-    except Exception as e:
-        return {"status": "error", "message": f"Failed to load middle.json: {e}"}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_page_detail failed for book_id=%s", book_id)
+        return {"status": "error", "message": "Failed to load page metadata"}
 
     pdf_info = middle.get("pdf_info", [])
     if page_num < 1 or page_num > len(pdf_info):
@@ -7197,6 +7223,8 @@ def yi_publishing_page_image(book_id: str, page_num: int):
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
+    if page_num < 1:
+        return {"status": "error", "message": "Page out of range"}
 
     # Cache: render PNG once on demand
     cache_dir = info["ocr_dir"] / "page_images"
@@ -7210,16 +7238,19 @@ def yi_publishing_page_image(book_id: str, page_num: int):
         try:
             import fitz
             doc = fitz.open(str(origin_pdfs[0]))
-            if page_num < 1 or page_num > doc.page_count:
-                return {"status": "error", "message": f"Page {page_num} out of range"}
-            page = doc[page_num - 1]
-            pix = page.get_pixmap(matrix=fitz.Matrix(150/72, 150/72))
-            pix.save(str(cached_png))
-            doc.close()
-        except Exception as e:
-            return {"status": "error", "message": f"Render fail: {e}"}
+            try:
+                if page_num > doc.page_count:
+                    return {"status": "error", "message": f"Page {page_num} out of range"}
+                page = doc[page_num - 1]
+                pix = page.get_pixmap(matrix=fitz.Matrix(150/72, 150/72))
+                pix.save(str(cached_png))
+            finally:
+                doc.close()
+        except Exception:  # noqa: BLE001
+            logger.exception("yi_publishing_page_image render failed for book_id=%s page=%s", book_id, page_num)
+            return {"status": "error", "message": "Failed to render page image"}
 
-    return FileResponse(cached_png, media_type="image/png")
+    return FileResponse(cached_png, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/api/yi-publishing/images/{book_id}/{filename}")
@@ -7228,10 +7259,10 @@ def yi_publishing_extracted_image(book_id: str, filename: str):
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
-    img_path = info["ocr_dir"] / "images" / filename
-    if not img_path.exists():
+    img_path = _safe_child_path(info["ocr_dir"] / "images", filename)
+    if img_path is None or not img_path.is_file():
         return {"status": "error", "message": "Image not found"}
-    return FileResponse(img_path, media_type="image/jpeg")
+    return FileResponse(img_path, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
 
 
 class TranslationSaveRequest(BaseModel):
@@ -7309,7 +7340,11 @@ def yi_publishing_redraw_region(
     from engine.yi_publishing.image_redraw import build_redraw_prompt, generate_redraw
 
     # Build output path with sequence number
-    book_dir = REDRAWN_ROOT / book_id
+    if page_num < 1 or not _safe_path_segment(region_id):
+        raise HTTPException(status_code=400, detail="Invalid page or region identifier")
+    book_dir = _safe_child_path(REDRAWN_ROOT, book_id)
+    if book_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
     book_dir.mkdir(parents=True, exist_ok=True)
     prefix = f"p{page_num:04d}-{region_id}"
     existing = list(book_dir.glob(f"{prefix}-*.png"))
@@ -7347,24 +7382,25 @@ def yi_publishing_redraw_region(
             "elapsed_seconds": result["elapsed_seconds"],
             "prompt_used": prompt,
         }
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_redraw_region failed for book_id=%s page=%s", book_id, page_num)
+        return {"status": "error", "message": "Failed to redraw region"}
 
 
 @app.get("/api/yi-publishing/redrawn/{book_id}/{filename}")
 def yi_publishing_redrawn_image(book_id: str, filename: str):
     """Serve redrawn PNG."""
-    img_path = REDRAWN_ROOT / book_id / filename
-    if not img_path.exists():
+    img_path = _safe_child_path(REDRAWN_ROOT, book_id, filename)
+    if img_path is None or not img_path.is_file():
         return {"status": "error", "message": "Not found"}
-    return FileResponse(img_path, media_type="image/png")
+    return FileResponse(img_path, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn")
 def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str) -> dict:
     """List all redrawn versions for a region."""
-    book_dir = REDRAWN_ROOT / book_id
-    if not book_dir.exists():
+    book_dir = _safe_child_path(REDRAWN_ROOT, book_id)
+    if book_dir is None or not book_dir.is_dir():
         return {"status": "ok", "versions": []}
     prefix = f"p{page_num:04d}-{region_id}"
     versions = []
@@ -7684,12 +7720,13 @@ def yi_publishing_auto_translate_page(
             allow_paid_fallback=req.allow_paid_fallback,
             two_layer=req.luangiai_mode,
         )
-    except Exception as e:
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_auto_translate failed for book_id=%s page=%s", book_id, page_num)
         return {
             "status": "error",
             "book_id": book_id,
             "page_num": page_num,
-            "message": f"Translation failed: {e}",
+            "message": "Translation failed",
         }
 
     translations_by_id = result["translations_by_line_id"]
@@ -8044,8 +8081,9 @@ def yi_publishing_phu_thai_vi() -> dict:
             "passages": data.get("passages", []),
             "count": len(data.get("passages", [])),
         }
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_phu_thai_vi failed")
+        return {"status": "error", "message": "Failed to load passage data"}
 
 
 # ─── Serve built Vue webapp (production: SPA fallback) ─────────────────
@@ -8128,9 +8166,10 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
     try:
         meta = extract_pdf_metadata(temp_pdf)
         extract_cover(temp_pdf, temp_cover)
-    except Exception as e:
+    except Exception:  # noqa: BLE001
         temp_pdf.unlink(missing_ok=True)
-        raise HTTPException(status_code=422, detail=f"Cannot parse PDF: {e}")
+        logger.exception("yi_publishing_upload_book failed to parse PDF")
+        raise HTTPException(status_code=422, detail="Cannot parse PDF file")
 
     # Suggest book_id slug from original filename
     base_name = Path(file.filename).stem
@@ -8155,10 +8194,12 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
 @app.get("/api/yi-publishing/uploads/{temp_id}/cover")
 def yi_publishing_upload_cover(temp_id: str):
     """Serve temp cover during upload wizard."""
-    p = UPLOAD_TEMP_ROOT / f"{temp_id}-cover.jpg"
-    if not p.exists():
+    if not _safe_path_segment(temp_id):
         raise HTTPException(status_code=404, detail="Cover not found")
-    return FileResponse(p, media_type="image/jpeg")
+    p = _safe_child_path(UPLOAD_TEMP_ROOT, f"{temp_id}-cover.jpg")
+    if p is None or not p.is_file():
+        raise HTTPException(status_code=404, detail="Cover not found")
+    return FileResponse(p, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
 
 
 @app.post("/api/yi-publishing/books/finalize")
@@ -8169,10 +8210,12 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
     from engine.yi_publishing.books_store import get_store
     from engine.yi_publishing.cover_extractor import extract_pdf_metadata
 
-    temp_pdf = UPLOAD_TEMP_ROOT / f"{req.temp_id}.pdf"
-    temp_cover = UPLOAD_TEMP_ROOT / f"{req.temp_id}-cover.jpg"
-    if not temp_pdf.exists():
-        raise HTTPException(status_code=404, detail=f"Temp upload {req.temp_id} not found or expired")
+    if not _safe_path_segment(req.temp_id) or not _safe_path_segment(req.book_id):
+        raise HTTPException(status_code=400, detail="Invalid upload or book identifier")
+    temp_pdf = _safe_child_path(UPLOAD_TEMP_ROOT, f"{req.temp_id}.pdf")
+    temp_cover = _safe_child_path(UPLOAD_TEMP_ROOT, f"{req.temp_id}-cover.jpg")
+    if temp_pdf is None or temp_cover is None or not temp_pdf.is_file():
+        raise HTTPException(status_code=404, detail="Temp upload not found or expired")
 
     store = get_store()
     if store.book_exists(req.book_id):
@@ -8181,8 +8224,10 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
     # Move files to permanent location
     RAW_PDFS_ROOT.mkdir(parents=True, exist_ok=True)
     COVERS_ROOT.mkdir(parents=True, exist_ok=True)
-    final_pdf = RAW_PDFS_ROOT / f"{req.book_id}.pdf"
-    final_cover = COVERS_ROOT / f"{req.book_id}.jpg"
+    final_pdf = _safe_child_path(RAW_PDFS_ROOT, f"{req.book_id}.pdf")
+    final_cover = _safe_child_path(COVERS_ROOT, f"{req.book_id}.jpg")
+    if final_pdf is None or final_cover is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
     temp_pdf.replace(final_pdf)
     if temp_cover.exists():
         temp_cover.replace(final_cover)
@@ -8220,18 +8265,25 @@ def yi_publishing_book_cover(book_id: str):
     """Serve cover JPEG. Falls back to placeholder if missing."""
     from engine.yi_publishing.books_store import get_store
 
+    if not _safe_path_segment(book_id):
+        raise HTTPException(status_code=404, detail="Cover not found")
     store = get_store()
     book = store.get_book(book_id)
     if book and book.get("cover_path"):
         cp = Path(book["cover_path"])
         if not cp.is_absolute():
             cp = PUBLISHING_PROJECT_ROOT / cp
-        if cp.exists():
-            return FileResponse(cp, media_type="image/jpeg")
+        try:
+            cp_resolved = cp.resolve()
+            cp_resolved.relative_to(PUBLISHING_PROJECT_ROOT.resolve())
+        except ValueError:
+            cp_resolved = None
+        if cp_resolved is not None and cp_resolved.is_file():
+            return FileResponse(cp_resolved, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
     # Default location guess
-    default_cover = COVERS_ROOT / f"{book_id}.jpg"
-    if default_cover.exists():
-        return FileResponse(default_cover, media_type="image/jpeg")
+    default_cover = _safe_child_path(COVERS_ROOT, f"{book_id}.jpg")
+    if default_cover is not None and default_cover.is_file():
+        return FileResponse(default_cover, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
     raise HTTPException(status_code=404, detail="Cover not found")
 
 
@@ -8254,12 +8306,17 @@ async def yi_publishing_upload_custom_cover(book_id: str, request: Request, file
     if len(image_bytes) > 10 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Image > 10 MB")
 
+    if not _safe_path_segment(book_id):
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
     COVERS_ROOT.mkdir(parents=True, exist_ok=True)
-    final_cover = COVERS_ROOT / f"{book_id}.jpg"
+    final_cover = _safe_child_path(COVERS_ROOT, f"{book_id}.jpg")
+    if final_cover is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
     try:
         save_uploaded_cover(image_bytes, final_cover)
-    except Exception as e:
-        raise HTTPException(status_code=422, detail=f"Cannot process image: {e}")
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_upload_custom_cover failed for book_id=%s", book_id)
+        raise HTTPException(status_code=422, detail="Cannot process image file")
 
     updated = store.update_book(
         book_id,
@@ -8316,8 +8373,9 @@ def yi_publishing_recompute_progress(book_id: str, request: Request) -> dict:
         raise HTTPException(status_code=404, detail=f"Book {book_id} not found")
     try:
         updated = store.recompute_progress(book_id)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Recompute failed: {e}")
+    except Exception:  # noqa: BLE001
+        logger.exception("yi_publishing_recompute_progress failed for book_id=%s", book_id)
+        raise HTTPException(status_code=500, detail="Recompute failed")
     return {"status": "ok", "book": updated}
 
 
