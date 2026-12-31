@@ -50,6 +50,7 @@ describe("AtomVerifyPanel — vách bản quyền, huy hiệu ghim, lọc tranh 
         ok: true,
         json: async () => [
           { atom_id: 1, question_text: "Mệnh đề kiểm chứng?", founder_verified: 0, atom_ghim_loai: "khong_thay" },
+          { atom_id: 2, question_text: "Mệnh đề đã bị bác?", founder_verified: -1, atom_ghim_loai: "mat_neo" },
         ],
       };
     }));
@@ -75,6 +76,15 @@ describe("AtomVerifyPanel — vách bản quyền, huy hiệu ghim, lọc tranh 
     toggle.dispatchEvent(new Event("change"));
     await flush();
     expect(calls.some((u) => u.includes("disputed_only=true&limit=99"))).toBe(true);
+    // Phải hiện cả ca tranh biện đã bị đánh dấu Sai (founder_verified = -1)
+    expect(host.textContent).toContain("Mệnh đề đã bị bác?");
+    expect(host.textContent).toContain("Mất neo");
+
+    // Chuyển bộ lọc bản quyền sang Nội bộ -> ẩn sách Công cộng đang chọn
+    const noiBoBtn = [...host.querySelectorAll(".av-pill")].find((el) => el.textContent.includes("Nội bộ"));
+    noiBoBtn.click();
+    await flush();
+    expect(host.querySelector(".av-atoms")).toBeNull();
     app.unmount();
   });
 });
