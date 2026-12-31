@@ -1,0 +1,22 @@
+{
+  "book_id": "luc-hao-hoa-chau-lam-tang-san-boc-dich-pd",
+  "title_vi": "Hỏa Châu Lâm (Ma Y · Tống) & Tăng San Bốc Dịch (Dã Hạc Lão Nhân · Thanh)",
+  "title_orig": "火珠林 · 增刪卜易 (野鶴老人 · 李我平鑑定)",
+  "author": "Ma Y Đạo Giả (Tống) · Dã Hạc Lão Nhân & Lý Văn Huy · Lý Ngã Bình (Thanh Khang Hy)",
+  "school": "luc_hao",
+  "subject_id": "mai_hoa_luc_hao",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 48694,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng kinh điển Lục Hào Nạp Giáp công cộng: trọn Hỏa Châu Lâm đời Tống (Wikisource mã 795606 — Lục Thân Quái Thân, Tài Quan Phụ Tá, Ngũ Hương Phục Tàng, Hình Tính Bát Quái Ngũ Hành, Dược Pháp, Dương Trạch, Xạ Phú Chiêm Tự) cùng Tăng San Bốc Dịch Quyển 1–4 của Dã Hạc Lão Nhân & Lý Ngã Bình đời Thanh Khang Hy (mã 795607 và trang con Q1 — cải chính 12 Tràng Sinh còn 4 bậc, Thổ Ký Sinh Thân, Lục Xung biến Hợp, Nguyệt Phá Thực Phá, Đa Chiếm Tuần Không, Tăng San Hoàng Kim Sách 40 năm thử thời tiết, Phân Chiếm Pháp, Chỉ Sự Nghi Mà Chiếm nhà ở, Tầm Địa Thế Hào và 19 Quy Luật Ứng Kỳ)."
+}
