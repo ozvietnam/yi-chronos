@@ -508,6 +508,7 @@ def test_all_sixteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         assert pub_path.is_file(), f"Thiếu ấn phẩm PDF đã xuất bản: {pub_path}"
         assert len(pdf_r.content) > 100_000, f"{pdf_name} quá nhỏ: {len(pdf_r.content)}"
         assert pdf_r.content == pub_path.read_bytes(), f"{slug} chưa phục vụ đúng PDF đã dàn trang"
+        assert f"yi-chronos-{slug}.pdf" in pdf_r.headers.get("content-disposition", "")
 
 
 def test_all_nhan_tuong_pd_books_dynamic_clean_and_exact_pdf():
@@ -519,11 +520,11 @@ def test_all_nhan_tuong_pd_books_dynamic_clean_and_exact_pdf():
     assert len(manifests) >= 29
     forbidden = (
         "t_now",
-        "Iron Rule",
-        "Zero-Storage",
-        "PUBLIC-DOMAIN",
-        "ADR-",
-        "PII",
+        "iron rule",
+        "zero-storage",
+        "public-domain",
+        "adr-",
+        "pii",
         "sha256=",
     )
     client = TestClient(app)
@@ -532,9 +533,9 @@ def test_all_nhan_tuong_pd_books_dynamic_clean_and_exact_pdf():
         slug = m["book_id"]
         assert m.get("public_domain") is True, f"{slug} thiếu public_domain=True"
         content_path = mp.parent / "content.md"
-        md = content_path.read_text(encoding="utf-8")
+        md_lower = content_path.read_text(encoding="utf-8").lower()
         for tok in forbidden:
-            assert tok not in md, f"{slug}/content.md còn lọt từ cấm {tok!r}"
+            assert tok not in md_lower, f"{slug}/content.md còn lọt từ cấm {tok!r}"
         pub_rel = m["published_pdf"]
         pub_path = repo_root / pub_rel
         assert pub_path.is_file(), f"Thiếu PDF cho {slug}: {pub_path}"
