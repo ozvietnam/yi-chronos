@@ -196,9 +196,17 @@ def test_clean_public_passage_text_blocks_cross_ref_and_is_linear_time() -> None
     assert "Quẻ Mông mở sáng." in cleaned
     assert "Giữ lại lời kinh." in cleaned
 
-    adv_paren = "a" + (" " * 40000) + "(Iron Rule #4)"
-    adv_semi = "a" + (" " * 40000) + "; cross-ref foo"
+    # Bảo toàn tiêu đề/chú giải cổ thư khi thay 'Cross-ref' → 'Tham chiếu'
+    assert clean_public_passage_text("## Cross-ref Tiên Nho") == "## Tham chiếu Tiên Nho"
+    # Khớp test_ca303_security_privacy_500.py:121 + giữ khoảng trắng Unicode trong ngoặc
+    assert clean_public_passage_text("Cung gốc lập lá số (Iron Rule #4).") == "Cung gốc lập lá số."
+    assert clean_public_passage_text("Đoạn có (\xa0Iron Rule #4).") == "Đoạn có."
+    assert clean_public_passage_text("Phần A; (Iron Rule #4); Phần B.") == "Phần A;; Phần B."
+
+    # Kiểm đúng 2 ca O(n^2) thật trên origin/main (1.72-1.77s -> < 0.05s)
+    adv_paren = "a" + (" " * 40000) + "(Iron Rule #4"
+    adv_semi = "a" + (" " * 40000) + "; iron rule foo"
     t0 = time.perf_counter()
     clean_public_passage_text(adv_paren)
     clean_public_passage_text(adv_semi)
-    assert (time.perf_counter() - t0) < 0.2
+    assert (time.perf_counter() - t0) < 0.05

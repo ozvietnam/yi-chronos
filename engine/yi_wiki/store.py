@@ -223,7 +223,6 @@ def _dec(s, default=None):
 _STRICT_DEV_TRIGGERS = (
     "iron rule",
     "cross-link",
-    "cross-ref",
     "commit message",
     "founder_",
     "engine/",
@@ -242,7 +241,9 @@ _STRICT_DEV_TRIGGERS = (
     "project lexicon",
     "paradigm",
 )
-_PAREN_IRON_RULE_RE = re.compile(r"\([ \t]*Iron[ \t]+Rule[^()]*\)", re.IGNORECASE)
+_PAREN_IRON_RULE_RE = re.compile(r"\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
+_CROSS_REF_LABEL_RE = re.compile(r"\bCross-ref\b", re.IGNORECASE)
+_SPACE_BEFORE_PUNCT_RE = re.compile(r"[ \t]+([.,!?;:])")
 _PAREN_KEY_DOC_BANG_RE = re.compile(r"\s*\(\s*key\s+đọc\s+bảng\s*\)", re.IGNORECASE)
 _COMMENTATOR_PARADIGM_RE = re.compile(
     r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
@@ -337,6 +338,7 @@ def _clean_mutated_line(line: str) -> str:
             if idx != -1:
                 s = (s[:idx] + s[idx + 1 :]).strip()
     s = re.sub(r"[ \t]{2,}", " ", s)
+    s = _SPACE_BEFORE_PUNCT_RE.sub(r"\1", s)
     return s.strip()
 
 
@@ -345,6 +347,11 @@ def clean_public_concept_note(note: str | None) -> str:
     if not note:
         return ""
     raw = str(note)
+    if _CROSS_REF_LABEL_RE.search(raw):
+        raw = _CROSS_REF_LABEL_RE.sub(
+            lambda m: "Tham chiếu" if m.group(0)[0].isupper() else "tham chiếu",
+            raw,
+        )
     if not _has_dev_trigger(raw):
         return raw
     kept_lines: list[str] = []
