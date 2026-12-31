@@ -58,14 +58,14 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
 )
 
 CSS = """
-@page { size: A4; margin: 1.32cm 1.15cm 1.48cm 1.15cm;
-  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.3pt; } }
+@page { size: A4; margin: 1.15cm 1.05cm 1.32cm 1.05cm;
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.2pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
-  color:#2b2b2b; line-height:1.42; font-size:8.1pt; text-align:left; }
-h1 { color:#ba4d00; font-size:14.2pt; border-bottom:2px solid #ba4d00;
-  padding-bottom:.18em; margin:.85em 0 .45em; page-break-before: always; break-after: avoid; }
+  color:#2b2b2b; line-height:1.35; font-size:7.75pt; text-align:left; }
+h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
+  padding-bottom:.16em; margin:.75em 0 .4em; page-break-before: always; break-after: avoid; }
 h1:first-of-type { page-break-before: avoid; }
 h2 { color:#806000; font-size:11pt; border-bottom:1px solid #e6b843;
   padding-bottom:.1em; margin:.78em 0 .32em; break-after: avoid; }
@@ -77,7 +77,7 @@ li { margin:.15em 0; }
 table { border-collapse:collapse; width:100%; margin:.55em 0; font-size:7.6pt; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; page-break-inside: avoid; }
-th, td { border:1px solid #d8d0c0; padding:.24em .32em; vertical-align:top; text-align:left;
+th, td { border:1px solid #d8d0c0; padding:.2em .28em; vertical-align:top; text-align:left;
   overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; font-weight:bold; }
 .wide-table { break-inside: auto; }
@@ -133,6 +133,8 @@ def _clean_reader_pass(md: str) -> str:
         if "Bảng Phân Loại 3 Cột Cho CEO Anh Thắng" in ln:
             cleaned_lines.append("## 4. Bảng Phân Loại 3 Cột Tổng Hợp")
             continue
+        ln = ln.replace(r"$\log_2 518.400 = 18,9837$", "log₂ 518.400 = 18,9837")
+        ln = ln.replace(r"$19,9837$", "19,9837")
         ln = ln.replace("($\\log_2 144 = 7,1699$)", "(log₂ 144 = 7,1699)")
         ln = ln.replace(r"$\log_2 144 = 7,1699$", "log₂ 144 = 7,1699")
         ln = ln.replace(r"$3,5850$", "3,5850")
@@ -156,7 +158,11 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("dữ liệu mẫu `1988`", "dữ liệu mẫu cứng nội bộ")
         ln = ln.replace("lá mẫu `1988`", "mẫu cứng nội bộ")
         ln = ln.replace("`age = 2026 - 1988`", "tuổi cố định theo năm mẫu")
-        ln = ln.replace("`12/60` năm (`20%`) mất `父母爻`", "`12/60` năm (`20%`) thiếu hào `父母爻` hiện *(đã bổ sung Phục Thần ở Chương 4)*")
+        ln = ln.replace(
+            "**`12/60` năm (`20%`) mất `父母爻`**",
+            "**`12/60` năm (`20%`) thiếu hào `父母爻` hiện** *(đã bổ sung Phục Thần ở Chương 4)*",
+        )
+        ln = ln.replace("`12/60` năm (`20%`) mất `父母爻`", "`12/60` năm (`20%`) thiếu hào `父母爻` hiện")
         ln = ln.replace("**LỖI P0:**", "**Lỗi nghiêm trọng (đã xử lý trên bản mới):**")
         ln = ln.replace("Anh Thắng", "độc giả")
         ln = re.sub(r"`?data/yi_wiki/wiki\.sqlite3`?", "kho tư liệu cổ tịch (chỉ đọc)", ln)
@@ -257,8 +263,8 @@ def main() -> int:
 
     BOOK_DIR.mkdir(parents=True, exist_ok=True)
     # Xuất bản content.md sạch (bỏ frontmatter YAML) + manifest.json chuẩn Thư viện web 6/6
-    content_body = re.sub(r"^---\n.*?\n---\n+", "", master_md, count=1, flags=re.DOTALL)
-    content_md = "# Thiết Bản Thần Số & Kỳ Môn Độn Giáp — Tổng Tập Thực Chứng v1.0\n\n" + content_body
+    content_body = re.sub(r"^---\n.*?\n---\n+", "", master_md, count=1, flags=re.DOTALL).rstrip("\n")
+    content_md = "# Thiết Bản Thần Số & Kỳ Môn Độn Giáp — Tổng Tập Thực Chứng v1.0\n\n" + content_body + "\n"
     content_bytes = content_md.encode("utf-8")
     (BOOK_DIR / "content.md").write_bytes(content_bytes)
     manifest = {

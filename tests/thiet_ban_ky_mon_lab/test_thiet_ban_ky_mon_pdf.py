@@ -54,3 +54,8 @@ def test_thiet_ban_ky_mon_pdf_and_manifest_clean():
     assert manifest["published_pdf"] == "data/published/thiet-ban-ky-mon-thuc-chung-tong-hop-v1.0.pdf"
     content_bytes = (BOOK_DIR / "content.md").read_bytes()
     assert manifest["bytes_utf8"] == len(content_bytes)
+    content_txt = content_bytes.decode("utf-8")
+    assert "$" not in content_txt
+    assert "***" not in content_txt
+    assert content_txt.endswith("\n") and not content_txt.endswith("\n\n")
+    assert "log₂ 518.400 = 18,9837" in content_txt

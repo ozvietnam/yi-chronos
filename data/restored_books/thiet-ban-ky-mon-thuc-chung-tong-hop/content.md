@@ -67,7 +67,7 @@
 
 ## 2. Thí Nghiệm `TB2` — Phẫu Thuật Hàm Nén Thông Tin (các mô-đun khởi số, lưu niên & khảo khắc)
 
-Không gian đầu vào Bát Tự có `518.400` lá ($\log_2 518.400 = 18,9837$ bit), thêm giới tính là `1.036.800` trường hợp ($19,9837$ bit). Quét `10.000` lá lịch thật (`1900–2049`) lộ rõ các điểm thắt cổ chai toán học:
+Không gian đầu vào Bát Tự có `518.400` lá (log₂ 518.400 = 18,9837 bit), thêm giới tính là `1.036.800` trường hợp (19,9837 bit). Quét `10.000` lá lịch thật (`1900–2049`) lộ rõ các điểm thắt cổ chai toán học:
 
 | Cơ chế trong mã nguồn | Kết quả đo thực nghiệm | Ý nghĩa khoa học |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Không gian đầu vào Bát Tự có `518.400` lá ($\log_2 518.400 = 18,9837$ 
 | Bảng `NGU_AM_MAP` (phân hệ lập số) | **Trùng hàng `(3, 4) == (11, 12)`** (`True`) | Hai cặp Tiên Thiên Mệnh Số khác nhau chia sẻ cùng 1 dòng phối ngũ âm. |
 | `本命数` (`lap_thiet_ban_so`) | **`750` giá trị** (`181..930`, tối đa `25 × 30 = 750`), `entropy = 9,4966` bit *(lượng thông tin hiệu dụng)* | **Hệ số nén `1.382,4 : 1`** so với `518.400 × 2` lá sinh! Mọi cặp lá cùng `(Bản mệnh số)` sẽ nhận chung khung số; độ phủ `ban_menh_dieu_van` đạt `10.000 / 10.000` (`0,00%` thiếu). |
 | `basic_so` (phân hệ vận niên) | **`3` chữ số `{3, 4, 6}` → `81` giá trị** (`3^4 = 81`), trần `entropy = 6,3399` bit | **Hệ số nén `6.400 : 1`** so với `518.400` lá Bát Tự! Hai phép Đại vận/Lưu niên Thiết Bản này chỉ phân biệt tối đa `81` nhóm người. |
-| `kao_khac_cha_me` (phân hệ khảo khắc, đủ `60` Hoa Giáp trụ Năm) | **`12/60` năm (`20%`) thiếu hào `父母爻` hiện *(đã bổ sung Phục Thần ở Chương 4)***; **`4/12` con giáp (`Dần, Mão, Thân, Dậu`) không bao giờ xuất hiện** | Về lý thuyết thông tin, cặp tuổi cha+mẹ chỉ mang log₂ 144 = 7,1699 bit (một con giáp đơn chỉ 3,5850 bit) trong khi mục tiêu `120` khắc là 6,9069 bit → **hàm băm ngược từ lời khai gia đạo**, không phải phép suy diễn nhân quả từ giờ sinh. |
+| `kao_khac_cha_me` (phân hệ khảo khắc, đủ `60` Hoa Giáp trụ Năm) | **`12/60` năm (`20%`) thiếu hào `父母爻` hiện** *(đã bổ sung Phục Thần ở Chương 4)*; **`4/12` con giáp (`Dần, Mão, Thân, Dậu`) không bao giờ xuất hiện** | Về lý thuyết thông tin, cặp tuổi cha+mẹ chỉ mang log₂ 144 = 7,1699 bit (một con giáp đơn chỉ 3,5850 bit) trong khi mục tiêu `120` khắc là 6,9069 bit → **hàm băm ngược từ lời khai gia đạo**, không phải phép suy diễn nhân quả từ giờ sinh. |
 
 ---
 
@@ -323,4 +323,3 @@ Phân bố ngũ hành cung quẻ trên 60 Hoa Giáp: **Kim 24 (40,00%)**, **Th�
 
 
 <div class="colophon">Hoàn tất biên mục thực chứng — Viện Nghiên Cứu Thực Chứng · YI-Chronos (12/2026).</div>
-
