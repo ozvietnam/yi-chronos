@@ -70,7 +70,17 @@ def test_thiet_ban_ky_mon_pdf_and_manifest_clean():
         "hex_simple",
         "roadmap.md",
         "_flu",
+        "_tien_thien_menh_so",
         "if thien_can",
+        "Bảng bảng Ngũ Âm",
+        "bộ tính tiết khí bộ tính tiết khí",
+        "tiết khí bộ tính tiết khí",
+        "Trùng hàng bảng Ngũ Âm trùng hàng",
+        "bảng dự phòng bảng đơn giản dự phòng",
+        "năm đỉnh cao (năm đỉnh cao)",
+        "điểm tổng hợp (điểm tổng hợp",
+        "uncertain-qwen",
+        "mineru-only",
     ):
         assert stale not in full, stale
         assert stale not in content_txt, stale

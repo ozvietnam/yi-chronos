@@ -36,7 +36,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v1.0
 | **1. Bí ẩn lệch ~1/3 tuổi Thiết Bản** | Khớp chính xác **`64,60%`**, đỉnh dịch chỉ số **`Δ = 0`**, khớp trong biên **`±1` tuổi đạt `87,66%`** (`100%` trên `436` câu chữ Hán) | Bảng điều văn **không trôi chỉ số**; phần lệch đến từ câu song niên và chênh tuổi mụ. |
 | **2. Hàm nén cực đoan Thiết Bản** | *Bản mệnh số* nén xuống **`750`** giá trị (`1.382,4 : 1`), phép cơ sở nén xuống **`81`** giá trị (`6.400 : 1`) | Nên đọc như khung tham khảo văn hóa thay vì mô tả cá thể duy nhất. |
 | **3. Toàn vẹn bảng khởi số & định lý `0/144`** | **`749/749`** cặp `初刻 ↔ 正刻` đối cực chuẩn; lưu niên `1..80` đủ **`1.600/1.600`**; *Tiên Thiên Mệnh Số* trùng *Cung Mệnh* Bát Tự **`0/144`** | Hai môn dùng hai quy tắc lịch khác nhau; không thể ghép cưỡng bức bằng tên gọi. |
-| **4. Thiên lệch *Khảo Khắc* `60` Hoa Giáp** | `4/8` hạ quái (`Cấn = 25/60`), chỉ **`27/64` quẻ**, **`0/60`** cung Khảm (Thủy); *Dần/Thân/Dậu* **`0/60`**, *Tỵ/Ngọ/Hợi* **`30/60` (`50,00%`, `χ² = 36,40`)** | Tỷ lệ khớp ngẫu nhiên với ít nhất 1 trong 2 phụ huynh là **`23/144 = 15,97%`**. |
+| **4. Thiên lệch Khảo Khắc `60` Hoa Giáp** | `4/8` hạ quái (`Cấn = 25/60`), chỉ **`27/64` quẻ**, **`0/60`** cung Khảm (Thủy); *Dần/Thân/Dậu* **`0/60`**, *Tỵ/Ngọ/Hợi* **`30/60` (`50,00%`, `χ² = 36,40`)** | Tỷ lệ khớp ngẫu nhiên với ít nhất 1 trong 2 phụ huynh là **`23/144 = 15,97%`**. |
 | **5. Thiên văn Kỳ Môn vs 2 phái định cục** | Lệch *JPL DE440s* trung bình **`18,72` giây** (cực đại `-57,11` giây); *Sách Bổ* và *Đặt Nhuận* lệch nhau **`39,35%`** số bàn | Thiên văn chuẩn xác cao, nhưng phải luôn ghi rõ phái định cục đang dùng. |
 | **6. Kiểm định mù `N = 100` danh nhân** | Thiết Bản **`p = 0,5897`**; Kỳ Môn **`0/4`** chỉ số vượt *Bonferroni* (`p = 0,27–0,62`) | Các chỉ số cổ truyền không có năng lực dự báo vượt ngẫu nhiên trên mẫu kiểm. |
 
@@ -158,6 +158,27 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("bộ lọc `_flu`", "bộ lọc dấu hiệu rò rỉ")
         ln = ln.replace("Trong `detect_cach_cuc`, điều kiện đang viết:", "Ở hàm nhận diện cách cục ban đầu, điều kiện đã bắt cả 6 thiên can địa bàn `戊, 己, 庚, 辛, 壬, 癸` khi thiên bàn gặp `丙` (lỗi đã được vá trên bản mới):")
         for _src_tok, _dst_tok in (
+            # Cụm nguyên câu đặt trước rule đơn để tránh lặp chữ
+            ("Có cột nhãn tuổi (`age_marks_raw`)", "Có cột nhãn tuổi gốc"),
+            ("Độ tin cậy đánh số (`seq_confidence`)", "Mức độ tin cậy đánh số"),
+            ("Bảng `NGU_AM_MAP` (phân hệ lập số)", "Bảng Ngũ Âm (phân hệ lập số)"),
+            ("`_tien_thien_menh_so`", "Tiên Thiên Mệnh Số"),
+            ("năm đỉnh cao sự nghiệp (`peak_year`)", "năm đỉnh cao sự nghiệp"),
+            ("năm biến cố / qua đời (`adverse_year`)", "năm biến cố / qua đời"),
+            ("năm đỉnh cao (`peak_year`) vs năm biến cố/qua đời (`adverse_year`)", "năm đỉnh cao so với năm biến cố / qua đời"),
+            ("Trùng hàng `NGU_AM_MAP[(3,4)] == NGU_AM_MAP[(11,12)]`", "Bảng Ngũ Âm trùng hàng `(3,4)` và `(11,12)`"),
+            ("Sai số tiết khí bộ tính tiết khí", "Sai số bộ tính tiết khí"),
+            ("Sai số tiết khí `core/tiet_khi.py`", "Sai số bộ tính tiết khí"),
+            ("`composite_score` (điểm tổng hợp đã sạch lỗi Phi Điểu)", "Điểm tổng hợp (đã sạch lỗi Phi Điểu)"),
+            ("`tri_phu_mon_score` (điểm Môn tại cung Trị Phù)", "Điểm Môn tại cung Trị Phù"),
+            ("`ky_at_cat_mon` (số Tam Kỳ rơi 3 Cát Môn)", "Số Tam Kỳ rơi 3 Cát Môn"),
+            ("`cach_cuc_clean_score` (điểm Cách cục sạch)", "Điểm cách cục sạch"),
+            ("Bảng đơn giản dự phòng (`hex_simple`)", "Bảng đơn giản dự phòng"),
+            ("Dùng bảng dự phòng `hex_simple` cho *Chính khắc*", "Dùng bảng đơn giản dự phòng cho *Chính khắc*"),
+            ("- `hour == 23` cuối tháng", "- Giờ Tý muộn `23h` cuối tháng"),
+            ("`vi-tri-2: 10.960`, `sach-de-trong: 771`, `di-ban: 264`, `uncertain-qwen: 8`, `vi-tri-1: 5`, `mineru-only: 1`", "vị trí 2: 10.960, sách để trống: 771, dị bản: 264, câu cần soát thêm: 8, vị trí 1: 5, nguồn quét tự động: 1"),
+            ("`anchored: 6.689`, `counted: 69`", "đã neo số: 6.689, đếm nối tiếp: 69"),
+            ("chỉ_số_chi", "chỉ số chi"),
             ("`age_marks_raw`", "cột nhãn tuổi gốc"),
             ("`seq_confidence`", "mức tin cậy đánh số"),
             ("`NGU_AM_MAP`", "bảng Ngũ Âm"),
@@ -207,12 +228,20 @@ def _clean_reader_pass(md: str) -> str:
             ("`NGU_AM_MAP[(3,4)] == NGU_AM_MAP[(11,12)]`", "bảng Ngũ Âm trùng hàng `(3,4)` và `(11,12)`"),
             ("`pan_minute()` (*Khắc Gia Kỳ Môn*)", "*Khắc Gia Kỳ Môn*"),
             ("`gpan()` (*Kim Hàm Ngọc Kính*)", "*Kim Hàm Ngọc Kính*"),
-            ("`hour == 23`", "giờ Tý muộn `23h`"),
+            ("`hour == 23`", "Giờ Tý muộn `23h`"),
             ("`roadmap.md`", "lộ trình cũ"),
             ("roadmap.md", "lộ trình cũ"),
             ("NGU_AM_MAP", "bảng Ngũ Âm"),
             ("pan_minute", "Khắc Gia Kỳ Môn"),
             ("| - bộ tính tiết khí", "| - Bộ tính tiết khí"),
+            ("vi-tri-2:", "vị trí 2:"),
+            ("sach-de-trong:", "sách để trống:"),
+            ("di-ban:", "dị bản:"),
+            ("uncertain-qwen:", "câu cần soát thêm:"),
+            ("vi-tri-1:", "vị trí 1:"),
+            ("mineru-only:", "nguồn quét tự động:"),
+            ("anchored:", "đã neo số:"),
+            ("counted:", "đếm nối tiếp:"),
         ):
             ln = ln.replace(_src_tok, _dst_tok)
         ln = ln.replace("(nhờ `ADR-0039` đã thống nhất `kinqimen` về bộ tính tiết khí)", "(đã thống nhất toàn hệ thống về cùng một bộ tính tiết khí)")
