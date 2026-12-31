@@ -306,7 +306,7 @@ PATH_TRUNG_HOA = {
     ],
     "hanh_dong": [
         "Giữ nhịp, không tham một hướng",
-        "Quan-vật-trace-tính theo từng giai đoạn",
+        "Quan sát và chiêm nghiệm diễn biến theo từng giai đoạn",
     ],
 }
 
@@ -505,13 +505,38 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
     )
 
 
+_PATH_LABELS_VI: dict[str, str] = {
+    "NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC": "Nhật chủ nhược, Tài trùng điệp và Ấn bị khắc",
+    "NHƯỢC_QUAN_SÁT_VƯỢNG": "Nhật chủ nhược, Quan Sát vượng",
+    "NHƯỢC_THỰC_THƯƠNG_TIẾT_NHIỀU": "Nhật chủ nhược, Thực Thương tiết khí nhiều",
+    "NHƯỢC_TÀI_NHIỀU_NHƯNG_ẤN_CÒN_GỐC": "Nhật chủ nhược, Tài nhiều nhưng Ấn còn gốc",
+    "VƯỢNG_GẶP_TÀI_QUAN_LỘ": "Nhật chủ vượng, gặp Tài Quan lộ",
+    "VƯỢNG_TỶ_KIẾP_TRÙNG_ĐIỆP": "Nhật chủ vượng, Tỷ Kiếp trùng điệp",
+    "VƯỢNG_ẤN_QUÁ_NHIỀU": "Nhật chủ vượng, Ấn quá nhiều",
+    "TRUNG_HÒA_LƯU_THÔNG": "Trung hòa lưu thông",
+    "NHƯỢC_THIẾU_TRỢ_CHUNG": "Nhật chủ nhược, thiếu trợ lực chung",
+}
+
+
+_PRESSURE_LABELS_VI: dict[str, str] = {
+    "tài": "Tài",
+    "quan_sát": "Quan Sát",
+    "thực_thương": "Thực Thương",
+    "ấn": "Ấn",
+    "tỷ": "Tỷ",
+    "cân_bằng": "Cân bằng",
+}
+
+
 def render_phu_uc_markdown(result: PhuUcResult) -> str:
     """Render PhuUcResult → markdown đầy đủ ánh sáng."""
+    path_label = _PATH_LABELS_VI.get(result.path_id, result.path_id.replace("_", " ").capitalize())
+    pressure_label = _PRESSURE_LABELS_VI.get(result.pressure_dominant, result.pressure_dominant.replace("_", " "))
     lines = [
-        f"## 🔆 Lộ trình Phù–Ức — {result.path_id}\n",
+        f"## 🔆 Lộ trình Phù–Ức — {path_label}\n",
         f"**Nhật chủ**: {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Cường độ**: **{result.strength_tag.upper()}**  ",
-        f"**Áp lực trội**: {result.pressure_dominant}\n",
+        f"**Áp lực trội**: {pressure_label}\n",
         f"### ✅ Dụng Thần (Hỉ — cần dùng)",
         f"- **{' + '.join(result.dung_than)}** (hành: {' + '.join(result.dung_than_elements)})\n",
         f"### ❌ Kỵ Thần (tránh)",
