@@ -54,7 +54,12 @@ class SimulateRouteRequest(BaseModel):
 _ADR_REF_RE = re.compile(r"\(ADR-\d+\)")
 _ADR_INLINE_RE = re.compile(r"\btheo\s+ADR-\d+\b", re.IGNORECASE)
 _ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
-_WAVE_ID_RE = re.compile(r"\bW-STRATA(?:-\d+)?\b|\bW0[1-9](?:\.\.W0[1-9])?\b", re.IGNORECASE)
+_WAVE_ID_RE = re.compile(
+    r"(?<![a-zA-Z0-9-])(?:W-STRATA(?:-\d+)?|W0[1-9](?:\.\.W0[1-9])?)(?![a-zA-Z0-9-])",
+    re.IGNORECASE,
+)
+_COMPOUND_RULE_ID_RE = re.compile(r"\b[a-z]{2,4}-w0[1-9]-rule-\d+\b", re.IGNORECASE)
+_ORD_ID_RE = re.compile(r"\bORD-[A-Z0-9-]+\b")
 _RULE_ID_RE = re.compile(r"\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\(?PR\s*#\d+\)?", re.IGNORECASE)
 _ENGINE_PATH_RE = re.compile(r"(?<![:/a-zA-Z0-9_.-])(?:engine|data|docs)/[a-zA-Z0-9_/\-.]+")
@@ -87,7 +92,7 @@ _SKIP_CLEAN_KEYS = {
     "citation_id", "claim_id", "edge_id", "from_claim_id", "to_claim_id",
     "source_urn", "node_type", "claim_type", "relation", "kind",
     "card_id", "pack_id", "monograph_slug", "root_relation", "root_principle_id",
-    "topic_id", "school_id", "layer_id",
+    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh",
 }
 _DROP_PUBLIC_KEYS = {"replaces_legacy_atom_ids"}
 _SVG_SCHEMA_LABELS_VI = {
@@ -101,28 +106,35 @@ _SVG_SCHEMA_LABELS_VI = {
 
 
 def _clean_public_overview_text(text: str) -> str:
-    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine/mã enum khỏi văn bản công khai."""
+    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/ORD-*/PR/engine/mã enum khỏi văn bản công khai."""
     s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
     s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
     s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
     s = s.replace("xem liên kết gốc tại primary_source_url", "xem liên kết gốc ở phần nguồn tư liệu")
     s = s.replace("primary_source_url", "nguồn gốc tư liệu")
     s = s.replace("(DUNG_SINH_THE)", "").replace("DUNG_SINH_THE", "Dụng sinh Thể")
+    s = re.sub(r"\b(nguyên văn)\s+NGUYEN_VAN\b", r"\1", s, flags=re.IGNORECASE)
     s = s.replace("NGUYEN_VAN", "nguyên văn")
-    s = s.replace("(TT_161)", "").replace("TT_161", "bản 161 ô rõ")
+    s = s.replace("(TT_161)", "").replace("bản TT_161", "bản 161 ô rõ").replace("TT_161", "bản 161 ô rõ")
     s = s.replace("bản TT_162", "bản 162 ô").replace("TT_162", "bản 162 ô")
+    s = s.replace("(0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE)", "(tái lập tự động bằng Python thuần)")
+    s = s.replace("(TIER_A_DERIVABLE, 0-LLM)", "")
+    s = s.replace("TIER_A_DERIVABLE", "suy diễn toán học kiểm chứng được")
+    s = s.replace("0-LLM", "tự động không dùng AI")
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
     s = _PR_REF_RE.sub("", s)
     s = _ENGINE_PATH_RE.sub("", s)
+    s = _COMPOUND_RULE_ID_RE.sub("", s)
+    s = _ORD_ID_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
     s = _strip_editorial_parens(s)
     s = re.sub(r"`\s*`", "", s)
     s = re.sub(r"\bPUBLIC-DOMAIN\b", "tư liệu công cộng", s, flags=re.IGNORECASE)
     s = re.sub(r",\s*\)", ")", s)
-    s = re.sub(r"\(\s*,", "(", s)
+    s = re.sub(r"\(\s*,\s*", "(", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"(?<=\S)\s+([.,;:])", r"\1", s)
     s = re.sub(r"(?<![.\d])\.\.(?![.\d])", ".", s)
@@ -131,36 +143,75 @@ def _clean_public_overview_text(text: str) -> str:
     return re.sub(r"[ \t]{2,}", " ", s).strip()
 
 
-def _clean_public_svg(svg: str) -> str:
-    """Làm sạch nội dung trong thẻ <text> của SVG theo thời gian tuyến tính O(n)."""
+def _clean_svg_aria_labels(svg: str) -> str:
+    """Làm sạch thuộc tính aria-label="..." trong SVG theo thời gian tuyến tính O(n)."""
+    needle = 'aria-label="'
     out: list[str] = []
     pos = 0
     n = len(svg)
     while pos < n:
-        start = svg.find("<text", pos)
-        if start == -1:
+        idx = svg.find(needle, pos)
+        if idx == -1:
             out.append(svg[pos:])
+            break
+        val_start = idx + len(needle)
+        val_end = svg.find('"', val_start)
+        if val_end == -1:
+            out.append(svg[pos:])
+            break
+        raw_val = html.unescape(svg[val_start:val_end])
+        cleaned_val = _clean_public_overview_text(raw_val)
+        out.append(svg[pos:val_start])
+        out.append(html.escape(cleaned_val, quote=True))
+        out.append('"')
+        pos = val_end + 1
+    return "".join(out)
+
+
+def _clean_public_svg(svg: str) -> str:
+    """Làm sạch aria-label và nội dung trong thẻ <text> lá của SVG theo O(n)."""
+    src = _clean_svg_aria_labels(svg)
+    out: list[str] = []
+    pos = 0
+    n = len(src)
+    while pos < n:
+        start = src.find("<text", pos)
+        if start == -1:
+            out.append(src[pos:])
             break
         after_tag = start + 5
-        if after_tag < n and svg[after_tag] not in " \t\n\r>":
-            out.append(svg[pos:after_tag])
+        if after_tag < n and src[after_tag] not in " \t\n\r>/":
+            out.append(src[pos:after_tag])
             pos = after_tag
             continue
-        gt = svg.find(">", after_tag)
+        gt = src.find(">", after_tag)
         if gt == -1:
-            out.append(svg[pos:])
+            out.append(src[pos:])
             break
-        end = svg.find("</text>", gt + 1)
+        if src[gt - 1] == "/":
+            out.append(src[pos : gt + 1])
+            pos = gt + 1
+            continue
+        end = src.find("</text>", gt + 1)
         if end == -1:
-            out.append(svg[pos:])
+            out.append(src[pos:])
             break
-        raw_txt = html.unescape(svg[gt + 1 : end])
-        if raw_txt.endswith(" · 0-LLM SVG"):
-            prefix = raw_txt[: -len(" · 0-LLM SVG")].strip()
-            cleaned = f"{_SVG_SCHEMA_LABELS_VI.get(prefix, 'Sơ đồ cấu trúc')} · dựng tự động"
+        inner = src[gt + 1 : end]
+        if "<" in inner:
+            out.append(src[pos : gt + 1])
+            pos = gt + 1
+            continue
+        raw_txt = html.unescape(inner)
+        stripped = raw_txt.strip()
+        if stripped.endswith(" · 0-LLM SVG"):
+            prefix = stripped[: -len(" · 0-LLM SVG")].strip()
+            if prefix in _SVG_SCHEMA_LABELS_VI:
+                cleaned = f"{_SVG_SCHEMA_LABELS_VI[prefix]} · dựng tự động"
+            else:
+                cleaned = _clean_public_overview_text(raw_txt)
         else:
             cleaned = _clean_public_overview_text(raw_txt)
-        out.append(svg[pos : gt + 1])
+        out.append(src[pos : gt + 1])
         out.append(html.escape(cleaned, quote=True))
         out.append("</text>")
         pos = end + len("</text>")

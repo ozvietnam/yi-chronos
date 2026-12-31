@@ -336,8 +336,24 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert _clean_public_overview_text("Thử. (Kế thừa nguyên văn abc).") == "Thử."
     assert _clean_public_overview_text("Dải 1..8 và dấu...") == "Dải 1..8 và dấu..."
     assert _clean_public_overview_text("W02 · rule-cd-01 · PUBLIC-DOMAIN") == "đợt biên soạn · tư liệu công cộng"
+    assert _clean_public_overview_text("bản TT_161 ghi nhận") == "bản 161 ô rõ ghi nhận"
     assert _clean_public_overview_text("bản TT_162 ghi nhận") == "bản 162 ô ghi nhận"
+    assert (
+        _clean_public_overview_text("Ngoại lệ W06 (dy-w06-rule-01) neo đúng UTF-16 [2510, 2520].")
+        == "Ngoại lệ đợt biên soạn neo đúng UTF-16 [2510, 2520]."
+    )
+    assert (
+        _clean_public_overview_text("Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-28-YI-CORPUS-W06-TNOW, neo UTF-16).")
+        == "Nguyên văn từ gói đợt biên soạn (neo UTF-16)."
+    )
     assert "Sơ đồ nhịp 12 pha · dựng tự động" in _clean_public_svg("<svg><text>PHASE_WAVE_12 · 0-LLM SVG</text></svg>")
+    assert "ADR-0002" not in _clean_public_svg('<svg aria-label="Đa thanh ADR-0002"><text>x</text></svg>')
+    assert _clean_public_svg('<svg><text x="1" y="2"/><text x="3" y="4">hello</text></svg>') == (
+        '<svg><text x="1" y="2"/><text x="3" y="4">hello</text></svg>'
+    )
+    r_hl = client.get("/api/wiki-12-tang/monographs/tu-vi-hoa-linh-tam-phai-da-thanh")
+    assert r_hl.status_code == 200
+    assert "ADR-0002" not in str(r_hl.json().get("rendered_svg") or "")
     for _payload in (" " * 40000 + "(Kế thừa nguyên văn abc", "a" + " " * 40000 + "b", "(Kế thừa nguyên văn " * 10000):
         _t0 = _time.perf_counter()
         _clean_public_overview_text(_payload)
