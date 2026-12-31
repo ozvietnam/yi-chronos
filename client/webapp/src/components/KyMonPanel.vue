@@ -267,12 +267,14 @@ function buildKyMonShareText(st) {
     tuTru ? `Tứ trụ bàn: ${tuTru}` : "",
   ].filter(Boolean);
   const ta = st.task_analysis;
-  if (ta?.huong_tot?.length) {
-    lines.push(`Hướng thuận tham khảo: ${ta.huong_tot.map((h) => `${h.cung} (${h.direction})`).join(", ")}`);
-  }
-  if (ta?.huong_tranh?.length) {
-    lines.push(`Hướng nên cân nhắc tránh: ${ta.huong_tranh.map((h) => `${h.cung} (${h.direction})`).join(", ")}`);
-  }
+  const formatHuongList = (list) => (Array.isArray(list) ? list : [])
+    .map((h) => (h?.cung && h?.direction ? `${h.cung} (${h.direction})` : (h?.cung || h?.direction || "")))
+    .filter(Boolean)
+    .join(", ");
+  const huongTot = formatHuongList(ta?.huong_tot);
+  if (huongTot) lines.push(`Hướng thuận tham khảo: ${huongTot}`);
+  const huongTranh = formatHuongList(ta?.huong_tranh);
+  if (huongTranh) lines.push(`Hướng nên cân nhắc tránh: ${huongTranh}`);
   if (lines.length <= 1) return "";
   lines.push("Tra cứu tại kinhdich.online — tham khảo cổ thư Kỳ Môn Độn Giáp, không đoán vận.");
   return lines.join("\n");

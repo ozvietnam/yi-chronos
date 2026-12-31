@@ -189,8 +189,8 @@ it("sao chép tóm tắt bàn Kỳ Môn không kèm câu hỏi riêng tư, có a
             },
             task_analysis: {
               task_label: "Xuất hành",
-              huong_tot: [{ cung: "Khảm", direction: "Bắc", score: 4, reasons: [] }],
-              huong_tranh: [{ cung: "Ly", direction: "Nam", score: -3, reasons: [] }],
+              huong_tot: [{ cung: "Khảm", direction: "Bắc", score: 4, reasons: [] }, { cung: "Chấn" }, {}],
+              huong_tranh: [{ cung: "Ly", direction: "Nam", score: -3, reasons: [] }, {}],
               cach_cuc_relevant: [],
               note: "Tham khảo.",
             },
@@ -219,8 +219,9 @@ it("sao chép tóm tắt bàn Kỳ Môn không kèm câu hỏi riêng tư, có a
     expect(copied.length).toBe(1);
     expect(copied[0]).toContain("Tiết khí: Lập Xuân");
     expect(copied[0]).toContain("Dương 8 — Thượng nguyên");
-    expect(copied[0]).toContain("Khảm (Bắc)");
+    expect(copied[0]).toContain("Khảm (Bắc), Chấn");
     expect(copied[0]).toContain("Ly (Nam)");
+    expect(copied[0]).not.toMatch(/undefined|\(\)/);
     expect(copied[0]).toContain("kinhdich.online");
     expect(copied[0]).not.toContain("Câu hỏi riêng tư không được lộ");
     const status = host.querySelector('[data-test="km-copy-status"]');
