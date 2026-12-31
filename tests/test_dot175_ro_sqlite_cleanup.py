@@ -67,12 +67,16 @@ def test_bo_phu_tinh_atoms_for_bo_reads_special_path_ro(tmp_path: Path) -> None:
 
     real_connect = sqlite3.connect
     seen: list[tuple[str, bool]] = []
+    conns: list[_CheckingConn] = []
 
     class _CheckingConn(sqlite3.Connection):
-        closed = False
+        def __init__(self, *args, **kwargs) -> None:
+            super().__init__(*args, **kwargs)
+            self.was_closed = False
+            conns.append(self)
 
         def close(self) -> None:
-            self.__class__.closed = True
+            self.was_closed = True
             super().close()
 
     def _spy(dsn, *args, **kwargs):
@@ -87,4 +91,11 @@ def test_bo_phu_tinh_atoms_for_bo_reads_special_path_ro(tmp_path: Path) -> None:
     assert len(seen) == 1
     assert seen[0][0].startswith("file:") and seen[0][0].endswith("?mode=ro")
     assert seen[0][1] is True
-    assert _CheckingConn.closed is True
+    assert len(conns) == 1 and conns[0].was_closed is True
+    # Xác nhận trực tiếp URI ?mode=ro chặn ghi
+    ro_con = sqlite3.connect(seen[0][0], uri=True)
+    try:
+        with pytest.raises(sqlite3.OperationalError):
+            ro_con.execute("CREATE TABLE forbidden (x INT)")
+    finally:
+        ro_con.close()
