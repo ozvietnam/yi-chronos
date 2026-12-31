@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-sherrington-1906-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Integrative Action of the Nervous System (Charles S. Sherrington, 1906) về cảm xúc gắn cử động cơ, phản ứng nội tạng, phản xạ tư thế, cân bằng động, phối hợp hài hòa và giai đoạn nghỉ.",
+  "monographs": [
+    {
+      "slug": "sherrington-01-emotion-moves",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cảm xúc luôn gắn liền cử động cơ",
+      "title_zh": "Lecture VII · Emotional Expression",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is a strong bond between emotion and muscular action. Emotion \"moves\" us, hence the word itself.",
+      "summary_vi": "Sherrington giải thích ngay từ gốc chữ: cảm xúc và cử động cơ bắp gắn chặt nhau đến mức chính từ emotion cũng hàm nghĩa chuyển động. Điều ta thấy trên nét mặt hay vai gáy là tiếng vọng của dòng cảm xúc đang diễn ra.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Vì cử động đi liền cảm xúc tức thời, không suy diễn tính cách trọn đời chỉ từ một nét nhăn hay cái nhíu mày.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    },
+    {
+      "slug": "sherrington-02-visceral-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phản ứng bên trong góp phần tạo thần sắc",
+      "title_zh": "Lecture VII · Corporeal Expression",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Visceral disturbance is evidently a part of the corporeal expression of emotion.",
+      "summary_vi": "Cơ thể biểu lộ cảm xúc không chỉ qua khuôn mặt mà cả nhịp tim, hơi thở và cảm giác bụng ngực. Đối chiếu Hoài Nam Tử (#33): khí chuyên ngũ tạng — chăm sóc nhịp thở và tiêu hóa ổn định giúp thần sắc thư thái hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Sắc mặt nhợt nhạt sau bữa ăn muộn hay lúc hồi hộp là phản ứng sinh lý bình thường, không phải dấu hiệu vận hạn.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    },
+    {
+      "slug": "sherrington-03-tonic-posture",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tư thế đứng ngồi dễ bị ngắt khi căng",
+      "title_zh": "Lecture IX · Tonic Reflexes of Attitude",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The tonic reflexes of attitude are of habitually low intensity, easily interfered with and temporarily suppressed by intercurrent reflexes, these latter having higher intensity.",
+      "summary_vi": "Tư thế đĩnh đạc thường ngày thực ra được giữ bởi phản xạ cường độ dịu nhẹ nên rất dễ bị gián đoạn tạm thời khi gặp tiếng động, lo âu hay quá tải thông tin — đúng lời nhắc tai mắt sao chịu quá tải mãi không nghỉ (#33).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Thả lỏng vai và hít sâu vài nhịp giúp phản xạ tư thế êm ái quay lại nhanh chóng.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    },
+    {
+      "slug": "sherrington-04-relative-equilibrium",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cân bằng cơ thể luôn là cân bằng động",
+      "title_zh": "Lecture IV · Relative Equilibrium",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus each reflex breaks in upon a condition of relative equilibrium, which latter is itself reflex.",
+      "summary_vi": "Không tồn tại tư thế hay nét mặt bất động tuyệt đối: mỗi phản ứng đều diễn ra trên một thế cân bằng tương đối, tự điều chỉnh liên tục theo từng khoảnh khắc (Động tĩnh giao hòa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Đừng cố ép bản thân giữ mãi một nét cười cứng; vẻ tự nhiên linh hoạt luôn dễ chịu hơn.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    },
+    {
+      "slug": "sherrington-05-allied-harmony",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Các phản xạ hài hòa luôn hỗ trợ nhau",
+      "title_zh": "Lecture IV · Allied Reflexes",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Allied reflexes act harmoniously, are capable of simultaneous combination, and in many cases reinforce one another's action on the final common path.",
+      "summary_vi": "Khi mắt, tai, hơi thở và cử chỉ cùng hướng về một mục đích chung, chúng phối hợp hài hòa và tăng cường lẫn nhau. Đọc tổng thể Thần–Khí–Hình luôn sáng suốt hơn soi rời một nét mặt lẻ loi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Một cuộc trò chuyện tự nhiên luôn có sự đồng nhịp giữa ánh nhìn dịu, nhịp thở đều và lời nói rõ ràng.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    },
+    {
+      "slug": "sherrington-06-refractory-rest",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nhịp tim và thần kinh cần nghỉ",
+      "title_zh": "Lecture II · Refractory Phase",
+      "primary_source_url": "https://archive.org/details/integrativeacti03shergoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "By refractory period was originally meant by Marey the time during which the heart was inexcitable to a stimulus however intense.",
+      "summary_vi": "Lời khép đắt giá nối thẳng Hoài Nam Tử (#33) hình lao bất hưu tắc quỵ: ngay cả trái tim khỏe nhất cũng có giai đoạn trơ ngắn để tự nạp lại sức giữa mỗi nhịp đập. Nghỉ ngơi là quy luật gốc của sinh học, không phải sự lười biếng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu thần kinh học thực nghiệm lịch sử phạm vi công cộng (Charles S. Sherrington, 1906, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa phản xạ tư thế, cân bằng động, biểu hiện cơ–nội tạng và quãng nghỉ hồi phục — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Thực hành 7 ngày: sau mỗi giờ làm việc tập trung, đứng dậy nghỉ 5 phút không cầm điện thoại để giữ mắt sáng và vai nhẹ.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Yale / Liverpool, 1906 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Charles Scott Sherrington (1857–1952) — nhà sinh lý học thần kinh (Nobel 1932)",
+        "foundational_axioms_vi": "Hệ thần kinh tích hợp phản xạ thành tư thế cân bằng động; cảm xúc gắn liền cử động cơ và mọi phản ứng đều cần quãng nghỉ hồi phục.",
+        "polemical_target_vi": "Cách xem dáng điệu hay nét mặt như dấu ấn tĩnh tách khỏi phản xạ nhất thời và nhịp nghỉ sinh lý."
+      }
+    }
+  ]
+}
