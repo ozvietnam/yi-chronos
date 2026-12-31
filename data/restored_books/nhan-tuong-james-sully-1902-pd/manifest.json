@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-james-sully-1902-pd",
+  "title_vi": "James Sully (1902) · Tâm Lý Học Tiếng Cười",
+  "title_orig": "An Essay on Laughter (1902)",
+  "author": "James Sully (1842–1923 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-james-sully-1902-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/cu31924028924888"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 234934,
+  "chars": 7442
+}
