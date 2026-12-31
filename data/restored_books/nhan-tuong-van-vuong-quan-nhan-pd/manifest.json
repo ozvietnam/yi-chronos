@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-van-vuong-quan-nhan-pd",
+  "title_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân",
+  "title_orig": "大戴禮記·文王官人 (Elder Dai's Book of Rites)",
+  "author": "Kinh điển Tiền Tần – Tây Hán (Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=14100257"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 333485,
+  "chars": 6279
+}
