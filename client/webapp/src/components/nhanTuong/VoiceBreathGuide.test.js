@@ -74,5 +74,7 @@ describe("VoiceBreathGuide — luyện nhịp thở 3 bước 4–4–6", () => 
     const src = fs.readFileSync(path.resolve(__dirname, "VoiceBreathGuide.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(src).toContain("prefers-reduced-motion: reduce");
+    expect(src).toMatch(/\.vb-btn\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toContain(":focus-visible");
   });
 });

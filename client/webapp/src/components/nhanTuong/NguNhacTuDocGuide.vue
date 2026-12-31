@@ -375,7 +375,11 @@ function isSelected(id) {
   gap: 6px;
 }
 .nn-tab {
-  padding: 4px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -462,7 +466,11 @@ function isSelected(id) {
   gap: 5px;
 }
 .nn-pill {
-  padding: 3px 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -550,5 +558,11 @@ function isSelected(id) {
   font-size: 0.73rem;
   line-height: 1.42;
   color: var(--read-text-dim, #bfa98b);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nn-dot,
+  .nn-zone-band {
+    transition: none;
+  }
 }
 </style>

@@ -222,13 +222,21 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .vb-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 7px;
-  padding: 5px 10px;
+  padding: 0 12px;
   font-size: 0.76rem;
   cursor: pointer;
+}
+.vb-btn:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .vb-btn-primary {
   background: var(--read-btn-bg, #e5b74c);

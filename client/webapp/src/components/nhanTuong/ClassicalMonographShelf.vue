@@ -423,7 +423,11 @@ function setTradition(trad) {
   gap: 6px;
 }
 .cm-mode-btn {
-  padding: 5px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -461,7 +465,11 @@ function setTradition(trad) {
 }
 .cm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-chip {
-  padding: 4px 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -478,6 +486,7 @@ function setTradition(trad) {
 .cm-select,
 .cm-search {
   width: 100%;
+  min-height: 44px;
   box-sizing: border-box;
   padding: 7px 10px;
   border-radius: 8px;

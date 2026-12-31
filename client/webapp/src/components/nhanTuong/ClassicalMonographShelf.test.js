@@ -257,6 +257,11 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     expect(p.querySelector("img")).toBeNull();
     expect(p.textContent).toContain("<img src=x onerror=1>");
 
+    const src = fs.readFileSync(path.resolve(__dirname, "ClassicalMonographShelf.vue"), "utf-8");
+    expect(src).toMatch(/\.cm-mode-btn\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/\.cm-chip\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/\.cm-search\s*\{[^}]*min-height:\s*44px;/);
+
     app.unmount();
     host.remove();
   });

@@ -186,7 +186,11 @@ const QUAD_ARCS = [
   gap: 6px;
 }
 .fc-tab {
-  padding: 4px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
@@ -194,6 +198,12 @@ const QUAD_ARCS = [
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
+}
+.fc-tab:focus-visible,
+.fc-phase:focus-visible,
+.fc-dial-arc:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .fc-tab.is-active {
   border-color: var(--read-han, #e8be5a);
@@ -288,7 +298,8 @@ const QUAD_ARCS = [
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 8px 10px;
   border-radius: 8px;
   background: var(--read-surface, #1c1611);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));

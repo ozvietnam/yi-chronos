@@ -44,6 +44,8 @@ describe("WhorlOddsExplorer", () => {
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|PMF|i\.i\.d\./);
     const src = readFileSync(resolve(__dirname, "WhorlOddsExplorer.vue"), "utf-8").toLowerCase();
     expect(src).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toContain("min-height: 44px;");
+    expect(src).toContain("prefers-reduced-motion: reduce");
 
     app.unmount();
     host.remove();

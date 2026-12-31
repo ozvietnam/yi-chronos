@@ -175,6 +175,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
 }
 .woe-slider-row input[type="range"] {
   width: 100%;
+  min-height: 44px;
   accent-color: var(--read-han, #e8be5a);
 }
 .woe-slider-row input[type="range"]:focus-visible {
@@ -255,5 +256,10 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   font-size: 0.71rem;
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
+}
+@media (prefers-reduced-motion: reduce) {
+  .woe-bar {
+    transition: none;
+  }
 }
 </style>
