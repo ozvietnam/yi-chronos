@@ -575,6 +575,13 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(xhNote).toContain("12,50%");
     expect(xhNote).toContain("4,86%");
     expect(xhNote).toContain("29,14 điểm %");
+    const ttNote = host.querySelector('[data-test="thai-tue-2027-base-rate-note"]')?.textContent || "";
+    expect(ttNote).toContain("Đinh Mùi 2027");
+    expect(ttNote).toContain("33,33%");
+    expect(ttNote).toContain("80,25%");
+    expect(ttNote).toContain("51,77%");
+    expect(ttNote).toContain("12,63%");
+    expect(ttNote).toContain("6,29%");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });
