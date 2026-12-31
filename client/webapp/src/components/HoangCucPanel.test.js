@@ -1,0 +1,110 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApp, nextTick } from "vue";
+
+const SAMPLE_THE_CUC = {
+  status: "ok",
+  vi_tri: {
+    year: 2027,
+    can_chi: "Đinh Mùi",
+    nguyen: { label: "Nguyên Giáp Tý", start: 1, end: 129600 },
+    hoi: { label: "Hội Ngọ", note: "trung điểm chu kỳ" },
+    van: { label: "Vận Quý Mão", start: 1984, end: 2343 },
+    the: { label: "Thế Đinh Mùi", start: 2014, end: 2043, nam_trong_the: 14, so_toan_nguyen: 72 },
+  },
+  nam_que: { han: "困", viet: "Trạch Thủy Khốn", the_que: "Đỉnh" },
+  atoms_lien_quan: [],
+};
+
+async function flush() {
+  for (let i = 0; i < 6; i += 1) {
+    await Promise.resolve();
+    await nextTick();
+  }
+}
+
+describe("HoangCucPanel", () => {
+  let app, host, prevPersons, prevActive, origClip;
+
+  beforeEach(async () => {
+    origClip = navigator.clipboard;
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    prevPersons = persons.value;
+    prevActive = activePersonId.value;
+    persons.value = [{
+      id: "hc-test-id",
+      name: "Nguyễn Văn Mẫu",
+      birth_datetime_local: "1990-05-15T08:00",
+      gender: "nam",
+    }];
+    activePersonId.value = "hc-test-id";
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const u = String(url);
+      if (u.includes("/api/hoang-cuc/the-cuc")) {
+        return { ok: true, status: 200, json: async () => SAMPLE_THE_CUC };
+      }
+      if (u.includes("/api/hoang-cuc/timeline")) {
+        return { ok: true, status: 200, json: async () => ({ status: "ok", marks: [] }) };
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
+    }));
+    host = document.createElement("div");
+    document.body.appendChild(host);
+  });
+
+  afterEach(async () => {
+    app?.unmount();
+    host?.remove();
+    const { persons, activePersonId } = await import("../stores/profileStore.js");
+    persons.value = prevPersons;
+    activePersonId.value = prevActive;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    vi.unstubAllGlobals();
+  });
+
+  it("định vị Nguyên–Hội–Vận–Thế và sao chép tóm tắt không kèm năm sinh/tuổi/tên cá nhân", async () => {
+    const copied = [];
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+    });
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+
+    const copyBtn = host.querySelector('[data-test="hc-copy-btn"]');
+    expect(copyBtn).toBeTruthy();
+    copyBtn.click();
+    await flush();
+
+    expect(copied.length).toBe(1);
+    expect(copied[0]).toContain("Năm 2027 (Đinh Mùi)");
+    expect(copied[0]).toContain("Nguyên Giáp Tý");
+    expect(copied[0]).toContain("Trạch Thủy Khốn");
+    expect(copied[0]).toContain("kinhdich.online");
+    expect(copied[0]).not.toMatch(/1990|Nguyễn Văn Mẫu|hc-test-id|person_key|37 tuổi|tuổi cá nhân\s*\d/i);
+
+    const status = host.querySelector('[data-test="hc-copy-status"]');
+    expect(status?.getAttribute("role")).toBe("status");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+
+    host.querySelector(".hc-form button").click();
+    await flush();
+    expect(host.querySelector('[data-test="hc-copy-status"]')).toBeNull();
+  });
+
+  it("báo lỗi thân thiện khi trình duyệt từ chối clipboard", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async () => { throw new Error("denied"); }) },
+    });
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+
+    host.querySelector('[data-test="hc-copy-btn"]').click();
+    await flush();
+    expect(host.querySelector('[data-test="hc-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
+  });
+});
