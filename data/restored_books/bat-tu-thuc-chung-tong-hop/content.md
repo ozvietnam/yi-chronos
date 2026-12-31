@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 37 Chuyên Khảo (v14.0)
+# Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 37 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh, đối sánh Cùng Thông Bảo Giám trên 518.400 bộ, kiểm toán 3 mô-đun sống / 61 lá Thiệu Vĩ Hoa và kiểm toán Phù ức / Nguyên Lưu.
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 40 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh, đối sánh Cùng Thông Bảo Giám trên 518.400 bộ, kiểm toán 3 mô-đun sống / 61 lá Thiệu Vĩ Hoa, kiểm toán Phù ức / Nguyên Lưu, Cái đầu / Tiết cước / TQGQ–QSHT, Cách cục / Thai nguyên · Cung mệnh & đối chiếu Tòng Cách, Bệnh–Thuốc và giải tích điểm nền Hợp Hôn.
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 37 Đợt (`TN1–TN82`, `148` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 40 Đợt (`TN1–TN88`, `160` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -60,10 +60,13 @@
 | **Đợt 35** | `TN77–TN78`: Đối sánh bản gốc *Cùng Thông Bảo Giám* (`101` ô), định lý va chạm `4` trụ trên `518.400` bộ & đấu trường `5-fold GroupKFold` | 35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 36** | `TN79–TN80`: Kiểm toán `3` mô-đun sống trên `518.400` bộ (`tong_cach_route`, `vuong_suy_dao_nghich`, `nu_menh`), lỗi `"Tỉ Kiên"` & đối chiếu trọn `61` lá *Thiệu Vĩ Hoa* | 36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 37** | `TN81–TN82`: Kiểm toán `phu_uc_route` (`8` lộ trình) & `nguyen_luu_trace` trên `518.400` bộ, *Trích Thiên Tủy* (`386/219`) và `61` lá *Thiệu Vĩ Hoa* | 37-KIEM-TOAN-PHU-UC-ROUTE-VA-NGUYEN-LUU-TRACE.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 38** | `TN83–TN84`: Kiểm định *Cái đầu / Tiết cước* (`60` Hoa Giáp, `269` dòng), `tqgq` / `qsht` (`518.400` bộ) & `suc_dung_than` | 38-KIEM-DINH-CAI-DAU-TIET-CUOC-TQGQ-QSHT-VA-SUC-DUNG-THAN.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 39** | `TN85–TN86`: Kiểm toán *Cách cục* (`Jaccard = 0,0483` vs *Tòng Cách*), *Thai nguyên* & *Cung mệnh* trên `518.400` bộ | 39-KIEM-TOAN-CACH-CUC-LAY-CUNG-VA-DOI-CHIEU-TONG-CACH.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 40** | `TN87–TN88`: Kiểm toán *Bệnh–Thuốc* (`518.400` bộ, `386/219` *TTT*) & giải tích `3` tầng tĩnh *Hợp Hôn* (`3.600 / 100 / 144`) | 40-KIEM-TOAN-BENH-THUOC-VA-GIAI-TICH-HOP-HON.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN82` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN88` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -104,6 +107,9 @@
 | ***Cùng Thông Bảo Giám* gốc & định lý `518.400` bộ (Đợt 35):** trùng `98,02%` ít nhất `1` can (`55,45%` can đầu) và lặp lại y hệt nghịch lý (`44,39% vs 60,81%`; `40%–80%` phẳng `56,31% vs 57,89%`; `>= 80%` sụt **`−41,82` điểm `%`**). Toán tổ hợp **`518.400` bộ**: chọn chi thuộc hành *Điều hầu* chính đẩy xung `>= 1` trụ từ `29,39% →` **`33,89%`** (Hạ **`43,51%`**, `+14,12` điểm `%`; Đông **`35,81%`**, `+6,42` điểm `%`). `5-fold GroupKFold 202` câu đầu chỉ đạt **`AUROC = 0,5506–0,5767`** | Cần thêm tập kiểm chứng ngoài *Trích Thiên Tủy* trước khi thay đổi thứ tự ưu tiên trường phái; giữ giới hạn `AUROC ~0,55–0,58` công khai | Đổ lỗi nghịch lý cho lỗi in bảng Thiệu Vĩ Hoa hoặc kỳ vọng quy tắc cổ đơn giản dự báo `> 70%–80%` ngoài mẫu |
 | **Kiểm toán `3` mô-đun sống & `61` lá *SVH* (Đợt 36):** trên `518.400` bộ, `tong_cach_route` **`1,73%`**, `vuong_suy_dao_nghich` **`9,00%`** (lệch `3` bộ ngưỡng, đã đồng bộ); lỗi sai dấu `"Tỉ Kiên"` bỏ sót **`36.111/50.009` (`72,21%`)** ca `phong_luu` (mẫu `2.000` lá: `48 → 201 = 10,05%` sau sửa). Trọn `61` lá *SVH*: *CTBG* gốc lấy can đầu chỉ **`18/54` (`33,33%`)**, dính kỵ **`20,37%`** (gấp `4,14×` bảng `BANG_DIEU_HAU 4,92%`) | Kiểm *Tòng cách* & *Vượng–Suy Điên Đảo* ngoài Chương 17 *Trích Thiên Tủy* trước khi coi là quy luật phổ quát (`219` câu đầu *Vượng–Suy*: `p = 0,138850`) | Dùng độ khớp trong mẫu `75%–85%` của *Tòng cách* / *Vượng–Suy* trên *TTT* làm bằng chứng ngoài mẫu, hoặc coi *Quan–Ấn cân bằng* (`34,34%`) là hiếm |
 | **Kiểm toán `phu_uc_route` & `nguyen_luu_trace` (Đợt 37):** định lý hợp nhất **`359.932/518.400` (`69,43%`)** tắc mạch ≡ thiếu `>= 1` hành bề mặt (Ch. 22); `phu_uc_route` lặp hành **`22,16%`** (`114.858`) & fallback *Tài* sai **`6,69%`** (`34.662`, `3.211` bộ `tài = 0` — đã vá) | Kiểm thêm trên cổ thư ngoài *Trích Thiên Tủy* trước khi dùng *Phù ức* / *Nguyên Lưu* như tín hiệu dự báo độc lập | Tin điểm `8,5 / 4,0` của *Nguyên Lưu* (`Spearman r = −0,0170` trên `386` dòng, **`r = −0,0009, p = 0,989771`** trên `219` câu đầu *TTT*) |
+| **Kiểm định *Cái đầu / Tiết cước*, `tqgq`, `qsht` & `suc_dung_than` (Đợt 38):** `60` Hoa Giáp đều `12/60 = 20,00%`; tính cả *Tàng Can* làm `tqgq` phình **`9,78×`** (`5,40% → 52,86%`) và `qsht` phình **`9,60×`** (`5,42% → 52,00%`); **`0/16`** phép `TN84` đạt `p < 0,05` | Giữ *Tỷ hòa* (`50/73 = 68,49%`, `p thô = 0,008936`) và khắc nội bộ đại vận (`173` câu đầu: `p thô = 0,047077`) ở nhóm giả thuyết mở chờ tập ngoài *TTT* | Phán *«Cái đầu / Tiết cước chắc xấu»* (`p_Bonf = 0,909754 / 0,097696`) hoặc dọa người xem trước `tqgq` / `qsht` tính cả *Tàng Can* (`> 52%` toàn bộ lá số!) |
+| **Kiểm toán *Cách cục* & *Thai nguyên · Cung mệnh* (Đợt 39):** hai bộ nhận diện cách đặc biệt chỉ trùng **`Jaccard = 0,0483`** (`2.296 / 47.490`, *SVH* `61`: `0/8`); **`46,97%`** chạm chỗ sách để ngỏ (`40,83%` không thấu + `6,14%` cùng lộ); `tn_quy_nhan` đúng nghĩa thiếu `4` trụ chỉ **`9,77%`** (`50.672/518.400`, vs `30,00%` gộp); `720` cặp `154/144/134/144/144`; `12` cung mệnh đều `43.200` | Đã vá hằng `TY_LE_PHAN_TRAM` sang `518.400` bộ chính xác & ghi chú UI `4,83%` / `46,97%` | Coi *«cách đặc biệt»* là khái niệm thống nhất giữa các sách (`7,87%` vs `1,73%`) hoặc đọc `29,8%` như tỷ lệ thiếu quý nhân trong bốn trụ |
+| **Kiểm toán *Bệnh–Thuốc* & giải tích *Hợp Hôn* (Đợt 40):** `69,04%` (`357.902/518.400`) rơi vào *khó đoán*, `22,66%` *quý*, `8,12%` *rất hung*, `0,18%` *trung bình*; `3` tầng tĩnh *Hợp Hôn* có kỳ vọng **`+0,80`** (`+0,40` + `+0,40` + `0,00`) chưa kể dải động `[0,+4]` *(nam–nữ)* / `[0,+2]` *(cùng giới)* | Giữ công khai tỷ lệ nền cạnh kết quả *Hợp Hôn* và *Bệnh–Thuốc* | Coi nhãn *«quý»* (`22,66%`) bảo đảm vận tốt (trên `219` câu đầu *TTT*: *quý* **`50,98%`** vs *rất hung* **`72,22%`**, `χ² p = 0,310667`, `0/10` bệnh đạt `p < 0,05`) |
 
 ---
 
@@ -3114,3 +3120,213 @@ Sau khi `#922` sửa lỗi đảo ngũ hành do khớp chuỗi con, tín hiệu 
 |---|---|---|
 | Định lý hợp nhất: **«tắc mạch Nguyên Lưu»** trên `518.400` bộ xảy ra đúng **`359.932` lần (`69,43%`)**, trùng khít `100%` tập bộ thiếu `>= 1` hành trên `8` chữ bề mặt ở Chuyên khảo 22; lưu thông kín `5` hành đúng **`158.468` (`30,57%`)** | Theo dõi kiểm định thêm nếu gộp `PATH_NHUOC_THIEU_TRO` vào `ALL_PATHS` và khi xuất bản tổng tập `v14.0` sau khi vá các lỗi P1 còn lại | Tin vào con số điểm **`8,5 / 4,0`** của `nguyen_luu_trace` để phán cát hung — thực chứng trên *Trích Thiên Tủy* cho **`Spearman r = −0,0170` (`386` dòng) và `r = −0,0009` (`219` câu đầu, `p = 0,989771`)** |
 | `#917` + `#922` đã khử trọn **`114.858`** bộ trùng hành (`→ 0`), tách **`34.662`** bộ `tài <= 2,0` sang `NHƯỢC_THIẾU_TRỢ_CHUNG`, dọn ví dụ chú thích bộ dò Nguyên lưu, và đưa `ky_than` *TTT* đổi chiều từ `+0,04` sang **`−12,60` điểm `%`** (`p = 0,074004`) | Thử kiểm chứng ngoài mẫu lớn hơn cho `phu_uc_route` để xem mức `−12,60` điểm `%` có vượt ngưỡng `p < 0,05` | Coi nhãn *«tắc mạch Nguyên Lưu»* (`69,43%`) là bất lợi hiếm, hoặc coi *dụng/kỵ* của `phu_uc_route` đã đạt chuẩn thống kê `p < 0,05` (`p = 0,135757 / 0,074004` trên `386` dòng *TTT*) |
+
+## Chuyên khảo 38 — Kiểm Định Cái Đầu/Tiết Cước, TQGQ/QSHT & Độ Có Lực Dụng Thần
+
+> **Đợt 156 (`TN83–TN84`)** · Kiểm định định lượng các mệnh đề cổ điển còn lại trong `di_biet_sach` và `suc_dung_than`: **(1)** *Cái đầu* (can khắc chi), *Tiết cước* (chi khắc can) và `5` kiểu quan hệ *Can–Chi Đại vận* (*Trích Thiên Tủy*, tr. 197–198) trên `269` dòng đủ *Can–Chi* (`MC = 20.000` hoán vị cấp lá, `CMH` phân tầng *Lục Xung* / `n_full`); **(2)** tỷ lệ nền chính xác trên toàn bộ **`518.400` bộ hợp lệ** cho *Thương quan kiến Quan* (`tqgq`), *Quan sát hỗn tạp* (`qsht`) — đối chiếu `3` can lộ vs tính cả *Tàng Can* — cùng kiểm định `3` cờ độ có lực của *Dụng thần* (`thau`, `co_goc`, `bi_dung`) trên `386` / `219` dòng *Trích Thiên Tủy* · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+
+---
+
+### 1. Kết quả `TN83` — Kiểm định *Cái đầu*, *Tiết cước* & `5` kiểu *Can–Chi Đại vận* (`60` Hoa Giáp & `269` dòng)
+
+Trên `60` Hoa Giáp, cả `5` kiểu quan hệ *Can–Chi* chia đều tuyệt đối: mỗi loại đúng **`12/60` (`20,00%`)**.
+
+| Kiểu quan hệ *Can–Chi Đại vận* (`269` dòng, `173` lá) | Tốt / Tổng | Tỷ lệ tốt | So với phần còn lại (`Fisher p` thô) | `CMH` *Lục Xung* (`p`) | `MC` cấp lá (`p_Bonf m = 2`) |
+|---|---:|---:|---:|---:|---:|
+| ***Tỷ hòa*** (can, chi cùng hành) | **`50/73`** | **`68,49%`** | **`+17,98` điểm `%`** (`0,008936`) | — | *(hậu kiểm thăm dò)* |
+| *Chi sinh Can* | `37/62` | `59,68%` | — | — | — |
+| *Cái đầu* (can khắc chi) | `17/34` | `50,00%` | `−6,17` điểm `%` (`0,580734`) | `0,463375` | `0,909754` |
+| *Tiết cước* (chi khắc can) | `26/57` | `45,61%` | `−12,40` điểm `%` (`0,100963`) | `0,106365` | `0,097696` |
+| ***Can sinh Chi*** | **`19/43`** | **`44,19%`** | — | — | — |
+
+- Trên **`179` dòng không dính *Lục Xung***: *Cái đầu* phẳng gần như tuyệt đối (`14/25 = 56,00%` vs `89/154 = 57,79%`, `−1,79` điểm `%`, `p = 1,000000`); *Tiết cước* đạt `16/35 = 45,71%` vs `87/144 = 60,42%` (`−14,70` điểm `%`, `p = 0,129776`).
+- Trên **`173` câu đầu sạch cụm** (*Can–Chi* đầy đủ): gộp *Cái đầu* hoặc *Tiết cước* (`khac_any`) đạt **`31/59` (`52,54%`) vs `78/114` (`68,42%`)** (`−15,88` điểm `%`, `Fisher p thô = 0,047077`), nhưng từng loại riêng lẻ đều trượt (`cai_dau p = 0,111792`, `tiet_cuoc p = 0,334595`). Phân tầng `CMH` theo `n_full` cho kết quả tương tự (`cai_dau p = 0,485322`, `tiet_cuoc p = 0,110115`).
+- **Điểm đáng suy ngẫm:** trong `269` dòng, kiểu ***Can sinh Chi*** (`44,19%`) còn thấp hơn cả *Tiết cước* (`45,61%`) và *Cái đầu* (`50,00%`), nên chưa thể khẳng định riêng *Cái đầu / Tiết cước* là nguyên nhân duy nhất — chênh lệch chủ yếu đến từ nhóm ***Tỷ hòa* (`68,49%`)** cao hơn mặt bằng chung. *(Với các dòng có từ `2` trụ đầy đủ trở lên, phép đo lấy quan hệ Can–Chi của trụ đầy đủ đầu tiên.)*
+
+---
+
+### 2. Kết quả `TN84` — Tỷ lệ nền `518.400` bộ cho `tqgq`, `qsht` & kiểm định `suc_dung_than`
+
+### 2.1. Tỷ lệ nền chính xác trên toàn bộ **`518.400` bộ hợp lệ** (`3` can lộ vs tính cả *Tàng Can*)
+
+| Cấu trúc (bỏ *Nhật can*) | Chỉ `3` can lộ | Tính cả `4` chi tàng | Tỷ lệ phình |
+|---|---:|---:|---:|
+| *Thương quan kiến Quan* (`tqgq`) | `28.008` (`5,40%`) | **`274.035` (`52,86%`)** | **`9,78×`** |
+| — trong đó *có Tài* | `6.192` (`1,19%`) | **`260.636` (`50,28%`)** | — |
+| — trong đó *không Tài* | `21.816` (`4,21%`) | `13.399` (`2,58%`) | — |
+| *Quan sát hỗn tạp* (`qsht`) | `28.080` (`5,42%`) | **`269.544` (`52,00%`)** | **`9,60×`** |
+
+**Cảnh báo tỷ lệ nền (`Barnum`):** nếu đếm cả *Tàng Can*, hơn **một nửa tổng số lá số** (`52,86%` và `52,00%`) đều dính nhãn *«Thương quan kiến Quan»* hoặc *«Quan sát hỗn tạp»* — gấp gần `10` lần so với khi chỉ xét `3` can lộ (`5,40%` / `5,42%`)!
+
+### 2.2. Kiểm định trên `386` dòng & `219` câu đầu *Trích Thiên Tủy* (`0/16` phép đạt `p < 0,05`)
+
+| Biến kiểm định | `386` dòng (tốt nhóm `1` vs `0`) | `Fisher p` | `219` câu đầu (tốt nhóm `1` vs `0`) | `Fisher p` |
+|---|---:|---:|---:|---:|
+| `tqgq` (`3` can lộ) | `10/20` (`50,00%`) vs `190/366` (`51,91%`) | `1,000000` | `7/10` (`70,00%`) vs `124/209` (`59,33%`) | `0,743289` |
+| `qsht` (`3` can lộ) | `17/27` (`62,96%`) vs `183/359` (`50,97%`) | `0,239564` | `11/14` (`78,57%`) vs `120/205` (`58,54%`) | `0,167596` |
+| `tqgq` (cả *Tàng Can*) | `96/183` (`52,46%`) vs `104/203` (`51,23%`) | `0,838723` | `64/103` (`62,14%`) vs `67/116` (`57,76%`) | `0,581066` |
+| `tqgq` không *Tài* (cả *Tàng Can*) | `5/14` (`35,71%`) vs `195/372` (`52,42%`) | `0,279495` | `3/8` (`37,50%`) vs `128/211` (`60,66%`) | `0,272358` |
+| `qsht` (cả *Tàng Can*) | `80/145` (`55,17%`) vs `120/241` (`49,79%`) | `0,344088` | `52/79` (`65,82%`) vs `79/140` (`56,43%`) | `0,197651` |
+| `suc_dung_than` · thấu can (`thau`) | `109/215` (`50,70%`) vs `91/171` (`53,22%`) | `0,681836` | `68/117` (`58,12%`) vs `63/102` (`61,76%`) | `0,678656` |
+| `suc_dung_than` · có gốc (`co_goc`) | `185/354` (`52,26%`) vs `15/32` (`46,88%`) | `0,584274` | `120/200` (`60,00%`) vs `11/19` (`57,89%`) | `1,000000` |
+| `suc_dung_than` · bị đụng (`bi_dung`) | `74/139` (`53,24%`) vs `126/247` (`51,01%`) | `0,750321` | `43/79` (`54,43%`) vs `88/140` (`62,86%`) | `0,251868` |
+
+Cả **`0/16` phép thử** đạt `p < 0,05`: không tìm thấy bằng chứng nào trong bộ lời bình *Trích Thiên Tủy* cho thấy *Thương quan kiến Quan*, *Quan sát hỗn tạp* hay `3` cờ độ có lực của *Dụng thần* phép tính điểm (`thau`, `co_goc`, `bi_dung`) làm lệch đáng kể tỷ lệ vận tốt.
+
+---
+
+### 3. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Trên **`518.400` bộ hợp lệ**, tính cả *Tàng Can* làm tỷ lệ *Thương quan kiến Quan* phình **`9,78×`** (`5,40% → 52,86%`) và *Quan sát hỗn tạp* phình **`9,60×`** (`5,42% → 52,00%`) | Giữ ***Tỷ hòa* (`50/73 = 68,49%`, `p thô = 0,008936`)** và ***khắc nội bộ đại vận* (`173` câu đầu: `52,54% vs 68,42%`, `p thô = 0,047077`)** ở nhóm giả thuyết mở chờ kiểm chéo ngoài *TTT* | Dọa người xem trước nhãn *«Thương quan kiến Quan»* hay *«Quan sát hỗn tạp»* khi đếm cả *Tàng Can* — thực tế **`> 52%`** toàn bộ lá số mang nhãn đó, và trên *TTT* cả hai đều vô hiệu (`p = 0,167–1,000`) |
+| Trên `60` Hoa Giáp, cả `5` kiểu *Can–Chi Đại vận* chia đều **`12/60 = 20,00%`**; riêng *Cái đầu* (`p_Bonf = 0,909754`) và *Tiết cước* (`p_Bonf = 0,097696`) đều **không vượt `Bonferroni`**; **`0/16`** phép thử `TN84` đạt `p < 0,05` | Chờ kiểm định bổ sung trên cổ thư ngoài Nhậm Thiết Tiều (đặc biệt nhánh `tqgq` không *Tài* hiện mới có `14` dòng / `8` lá đầu) | Phán *«vận Cái đầu chắc giảm nửa cát lợi»* hay *«Dụng thần thấu can luôn tốt hơn»* (`50,70% vs 53,22%`, `p = 0,681836`) |
+
+## Chuyên khảo 39 — Kiểm Toán Cách Cục, Thai Nguyên · Cung Mệnh & Đối Chiếu Tòng Cách
+
+> **Đợt 157 (`TN85–TN86`)** · Kiểm toán toàn bộ **`518.400` bộ Bát Tự hợp lệ** (chuẩn *Ngũ Hổ Độn* và *Ngũ Thử Độn*) trên hai đường ống cốt lõi đang chạy sống cho mọi lá số: **(1)** phân loại *Thập Cách* phổ thông và cách đặc biệt (*Hoá khí*, *Chuyên vượng*, *Tòng*), đối chiếu chéo với bộ định tuyến *Tòng Cách*; **(2)** nạp âm, *Thai nguyên* và *Cung mệnh* so với ước lượng `3.000` lá trong bảng tham chiếu hiện hành. Kèm kiểm định trên trọn **`386` dòng (`219` câu đầu)** *Trích Thiên Tủy* và **`61` lá** *Thiệu Vĩ Hoa* · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+
+---
+
+### 1. Kết quả `TN85` — Kiểm toán *Cách cục* và độ lệch giữa hai bộ nhận diện cách đặc biệt
+
+### 1.1. Phân bố chính xác `10` cách phổ thông trên **`518.400` bộ hợp lệ**
+
+| Cách cục phổ thông | Số lá số | Tỷ lệ |
+|---|---:|---:|
+| *Chính Quan cách* | `58.032` | `11,19%` |
+| *Thất Sát cách* | `57.852` | `11,16%` |
+| *Chính Tài cách* | `54.324` | `10,48%` |
+| *Thiên Tài cách* | `54.324` | `10,48%` |
+| *Thực Thần cách* | `53.424` | `10,31%` |
+| *Thương Quan cách* | `52.884` | `10,20%` |
+| *Chính Ấn cách* | `50.760` | `9,79%` |
+| *Thiên Ấn cách* | `50.400` | `9,72%` |
+| *Kiến Lộc cách* | `43.200` | `8,33%` |
+| *Kình Dương cách* | `43.200` | `8,33%` |
+
+- Hai cách đặc thù *Kiến Lộc* và *Kình Dương* đúng tuyệt đối **`1/12` (`43.200` bộ = `8,33%`)** mỗi loại; `8` cách còn lại **không chia đều** (*Chính Quan* cao hơn *Thiên Ấn* **`1,47` điểm `%`**, tương đương `7.632` bộ, trong khi *Chính Tài* và *Thiên Tài* cân nhau tuyệt đối `54.324` bộ).
+- **Gần một nửa toàn bộ lá số chạm quy ước do máy tự chọn (`243.468 / 518.400 = 46,97%`):**
+  - Không có nhân nguyên nào thấu can (*«nếu không thấu thì tùy đó mà chọn»*): **`211.644` bộ (`40,83%`)**.
+  - Có từ `2` nhân nguyên cùng lộ lên can (sách không nói chọn cái nào trước): **`31.824` bộ (`6,14%`)**, gồm `30.960` bộ lộ thêm `1` can (`5,97%`) và `864` bộ lộ thêm `2` can (`0,17%`).
+
+### 1.2. Phát hiện lớn: hai bộ nhận diện cách đặc biệt gần như **không trùng nhau (`Jaccard = 0,0483`)**
+
+| Phép đo | Số lá số (`518.400` bộ) | Tỷ lệ | Chi tiết theo nhóm |
+|---|---:|---:|---|
+| Bộ *Cách cục* theo *Thiệu Vĩ Hoa* | **`40.821`** | **`7,87%`** | *Tòng*: `16.728` (`3,23%`) · *Hoá khí*: `16.359` (`3,16%`) · *Chuyên vượng*: `7.734` (`1,49%`) |
+| Bộ định tuyến *Tòng Cách* theo *Trích Thiên Tủy* | **`8.965`** | **`1,73%`** | *Tòng Cường*: `4.130` (`0,80%`) · *Tòng Vượng*: `2.524` (`0,49%`) · *Tòng Tài*: `1.199` (`0,23%`) · *Tòng Sát*: `1.112` (`0,21%`) |
+| Trùng cả hai bộ | **`2.296`** | **`0,44%`** | Hợp hai bộ: **`47.490` bộ (`9,16%`)** → **`Jaccard = 0,0483` (`4,83%`)** |
+| Chỉ bộ *Thiệu Vĩ Hoa* nhận | `38.525` | `7,43%` | Tổng `40.821` ca gấp **`4,55×`** bộ *Trích Thiên Tủy* |
+| Chỉ bộ *Trích Thiên Tủy* nhận | `6.669` | `1,29%` | Trong đó `3.315` *Tòng Cường* và `2.017` *Tòng Vượng* bị bộ kia xếp là *cách thường* |
+
+- **Đối chiếu khớp tuyệt đối với Chuyên khảo 36:** bộ định tuyến *Tòng Cách* cho đúng **`8.965` bộ** (`4.130 + 2.524 + 1.199 + 1.112`), khớp `100%` tới từng lá đơn lẻ; khẳng định tương đương `586/586` trên `200` bộ phân tầng và trọn `386` dòng *Trích Thiên Tủy*.
+- **Điểm đứt gãy rõ nhất giữa hai trường phái:** nhóm *Tòng* của *Thiệu Vĩ Hoa* (`16.728` bộ) **giao đúng `0` bộ** với cả *Tòng Vượng* (`2.524`) lẫn *Tòng Cường* (`4.130`), vì hai nhánh sau gọi lá cực vượng là *Tòng* trong khi *Thiệu Vĩ Hoa* tách riêng sang *Chuyên vượng* (`7.734`) hoặc để ở *cách thường*.
+- Trong `13` tên cách đặc biệt của *Thiệu Vĩ Hoa*, phổ biến nhất là *Cách tòng tài* (`8.538 = 1,65%`) và *Cách hoá thổ* (`4.980 = 0,96%`); hiếm nhất là *Cách gia tường* (`1.174 = 0,23%`) và *Cách viêm thượng* (`1.460 = 0,28%`).
+- **Trên `61` lá *Thiệu Vĩ Hoa*:** bộ *Thiệu Vĩ Hoa* gắn `5` lá (`2` *Hoá*, `2` *Tòng*, `1` *Chuyên vượng*), bộ *Tòng Cách* gắn `3` lá (`2` *Tòng Cường*, `1` *Tòng Vượng*), **độ trùng đúng `0/8` (`0,00%`)**!
+- **Trên `219` câu đầu *Trích Thiên Tủy*:** `25` lá chỉ bộ *Thiệu Vĩ Hoa* nhận, `10` lá chỉ bộ *Tòng Cách* nhận, `7` lá cả hai cùng nhận (`Jaccard = 7/42 = 0,1667`).
+
+### 1.3. Kiểm định trên `386` dòng & `219` câu đầu *Trích Thiên Tủy* (`0/20` cờ đạt `p < 0,05`)
+
+| Biến kiểm định | `386` dòng (tốt nhóm `1` vs `0`) | `Fisher p` | `219` câu đầu (tốt nhóm `1` vs `0`) | `Fisher p` |
+|---|---:|---:|---:|---:|
+| Có nhân nguyên thấu can (`thau`) | `135/267` (`50,56%`) vs `65/119` (`54,62%`) | `0,508491` | `88/151` (`58,28%`) vs `43/68` (`63,24%`) | `0,552270` |
+| Nhiều nhân nguyên cùng lộ (`cung_lo`) | `10/23` (`43,48%`) vs `190/363` (`52,34%`) | `0,519663` | `7/15` (`46,67%`) vs `124/204` (`60,78%`) | `0,290251` |
+| Cách đặc biệt (*Thiệu Vĩ Hoa*) | `30/64` (`46,88%`) vs `170/322` (`52,80%`) | `0,413297` | `19/32` (`59,38%`) vs `112/187` (`59,89%`) | `1,000000` |
+| Bộ định tuyến *Tòng Cách* | `19/38` (`50,00%`) vs `181/348` (`52,01%`) | `0,865174` | `11/17` (`64,71%`) vs `120/202` (`59,41%`) | `0,799119` |
+| Cả hai bộ cùng nhận cách đặc biệt | `10/20` (`50,00%`) vs `190/366` (`51,91%`) | `1,000000` | `4/7` (`57,14%`) vs `127/212` (`59,91%`) | `1,000000` |
+| *Thai nguyên* sinh *Mệnh* năm | `41/79` (`51,90%`) vs `159/307` (`51,79%`) | `1,000000` | `28/48` (`58,33%`) vs `103/171` (`60,23%`) | `0,868222` |
+| *Thai nguyên* khắc *Mệnh* năm | `44/83` (`53,01%`) vs `156/303` (`51,49%`) | `0,901402` | `30/49` (`61,22%`) vs `101/170` (`59,41%`) | `0,869725` |
+| *Thai nguyên* gặp quý nhân (gộp) | `69/140` (`49,29%`) vs `131/246` (`53,25%`) | `0,460515` | `43/78` (`55,13%`) vs `88/141` (`62,41%`) | `0,315831` |
+| *Thai nguyên* quý nhân (tứ trụ thiếu) | `34/66` (`51,52%`) vs `166/320` (`51,88%`) | `1,000000` | `21/32` (`65,62%`) vs `110/187` (`58,82%`) | `0,560028` |
+| *Cung mệnh* xung một chi tứ trụ | `48/95` (`50,53%`) vs `152/291` (`52,23%`) | `0,813516` | `33/52` (`63,46%`) vs `98/167` (`58,68%`) | `0,627730` |
+
+Kiểm định `χ²` theo `8` nhóm cách cục phổ thông (*Ấn*, *Lộc*, *Nhận*, *Quan*, *Sát*, *Tài*, *Thực*, *Thương*) cũng hoàn toàn phẳng: **`p = 0,244232`** trên `386` dòng (`37,50%–60,61%`) và **`p = 0,933787`** trên `219` câu đầu (`51,72%–66,67%`).
+
+---
+
+### 2. Kết quả `TN86` — Tỷ lệ nền chính xác `518.400` bộ cho *Thai nguyên* & *Cung mệnh*
+
+| Câu sách điều kiện | Đếm chính xác (`518.400` bộ) | Tỷ lệ chính xác | Ước lượng `3.000` lá trong mã | Sai lệch |
+|---|---:|---:|---:|---:|
+| *Thai nguyên* sinh *Mệnh* năm | `110.880` | **`21,39%`** | `21,8%` | `−0,41` điểm `%` |
+| *Thai nguyên* khắc *Mệnh* năm | `103.680` | **`20,00%`** | `19,3%` | `+0,70` điểm `%` |
+| *Thai nguyên* gặp quý nhân (tất cả) | `155.520` | **`30,00%`** | `29,8%` | `+0,20` điểm `%` |
+| — trong đó *tứ trụ thực sự không có* | `50.672` | **`9,77%`** | *(chưa tách riêng)* | `20,23%` đã có sẵn |
+| *Cung mệnh* xung một chi tứ trụ | `155.400` | **`29,98%`** | `31,3%` | `−1,32` điểm `%` |
+
+- **Định lý phân rã `720` cặp `(năm × tháng)` nạp âm:** ba nhánh *Thai nguyên khắc Mệnh*, *Mệnh khắc Thai nguyên* và *tỷ hòa* đều bằng đúng **`144/720` (`20,00%`)**. Riêng cặp sinh lệch đúng `±10` ô: *Thai nguyên* sinh *Mệnh* chiếm **`154/720` (`21,39%`)**, còn *Mệnh* sinh *Thai nguyên* chiếm **`134/720` (`18,61%`)** do bước nhảy của phép lấy *Thai nguyên* trên vòng `60` Hoa Giáp (`30` cặp nạp âm).
+- **Đối xứng tuyệt đối của `12` *Cung mệnh*:** cả `12` chi (*Tý* đến *Hợi*) đều nhận đúng **`43.200 / 518.400` bộ (`8,33% = 1/12`)**.
+- **Lưu ý hiển thị quan trọng:** câu *«trong Tứ trụ không có quý nhân nhưng địa chi thai nguyên gặp quý nhân»* thực chất chỉ đúng cho **`9,77%`** lá số (`50.672` bộ); `20,23%` lá còn lại đã có sẵn *Thiên Ất Quý Nhân* trong bốn trụ nên nếu gộp chung hiện `30,00%` (mã đang ghi `29,8%`) sẽ phóng đại gấp **`3,07×`** tỷ lệ ca đúng nghĩa câu sách.
+
+---
+
+### 3. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Trên **`518.400` bộ**, hai bộ nhận diện cách đặc biệt đang chạy sống chỉ đạt **`Jaccard = 0,0483`** (`2.296 / 47.490`); trên `61` lá *Thiệu Vĩ Hoa* độ trùng là **`0/8`**. | Nên ghi rõ nguồn trường phái bên cạnh nhãn cách đặc biệt trên giao diện để người xem không ngạc nhiên khi hai mục cùng trang gọi khác nhau. | Coi *«cách đặc biệt»* là một khái niệm duy nhất thống nhất giữa các sách — thực tế *Thiệu Vĩ Hoa* nhận `7,87%` còn định tuyến *Trích Thiên Tủy* nhận `1,73%`. |
+| **`46,97%`** lá số (`243.468/518.400`) rơi vào chỗ sách để ngỏ (*không thấu* `40,83%` + *cùng lộ* `6,14%`); **`0/20`** phép cờ và **`0/2`** phép `χ²` nhóm cách đạt `p < 0,05` trên *Trích Thiên Tủy*. | Cập nhật `4` hằng tỷ lệ ước lượng `3.000` lá trong mô-đun nạp âm · cung mệnh sang số chính xác `518.400` bộ và tách rõ `9,77%` vs `30,00%`. | Đọc con số `29,8%` của quý nhân *Thai nguyên* như thể `29,8%` lá số đều thiếu quý nhân trong bốn trụ — thực tế chỉ **`9,77%`** thỏa cả hai vế. |
+
+## Chuyên khảo 40 — Kiểm Toán Bệnh–Thuốc (518.400 Bộ) & Giải Tích Điểm Nền Hợp Hôn
+
+> **Đợt 160 (`TN87–TN88`)** · Hoàn tất cột mốc **40 chuyên khảo** nghiên cứu thực chứng Bát Tự: **(1)** kiểm toán toàn bộ **`518.400` bộ Bát Tự hợp lệ** (chuẩn *Ngũ Hổ Độn* và *Ngũ Thử Độn*) cho bộ dò *Bệnh–Thuốc* (*Trích Thiên Tủy* chương 18: *«Hữu bệnh phương vi quý»*), đối chiếu trên **`386` dòng (`219` câu đầu)** *Trích Thiên Tủy*; **(2)** giải tích chính xác `3` tầng tĩnh của bộ chấm *Hợp Hôn* (`3.600` cặp *Nạp Âm* năm, `100` cặp *Can ngày*, `144` cặp *Chi ngày*) để giải thích bằng đại số độ lệch dương của thang điểm · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí**.
+
+---
+
+### 1. Kết quả `TN87` — Kiểm toán *Bệnh–Thuốc* trên **`518.400` bộ** & **`386` / `219` dòng**
+
+### 1.1. Tỷ lệ nền chính xác `4` mức đánh giá & `5` loại bệnh
+
+| Mức đánh giá *Bệnh–Thuốc* | Số lá số (`518.400` bộ) | Tỷ lệ |
+|---|---:|---:|
+| *Khó đoán* (không bệnh, không thuốc) | **`357.902`** | **`69,04%`** |
+| *Quý* (có bệnh và đủ thuốc) | `117.477` | `22,66%` |
+| *Rất hung* (chưa đủ thuốc) | `42.082` | `8,12%` |
+| *Trung bình* (có bệnh đủ thuốc nhiều hơn thiếu) | `939` | `0,18%` |
+
+Phân bố số bệnh trên mỗi lá: `0` bệnh **`357.902` (`69,04%`)** · `1` bệnh `135.980` (`26,23%`) · `2` bệnh `20.718` (`4,00%`) · `3` bệnh `3.800` (`0,73%`).
+
+| Loại bệnh cấu trúc | Số lá số (`518.400` bộ) | Tỷ lệ | Đã có thuốc (trên số ca mắc) |
+|---|---:|---:|---:|
+| *Nguyên lưu tắc mạch* | **`119.575`** | **`23,07%`** | `99.523` (`83,23%`) |
+| *Hư phù* (nhật chủ không gốc) | `45.915` | `8,86%` | `32.241` (`70,22%`) |
+| *Tài nhiều khắc Ấn* | `9.693` | `1,87%` | `3.500` (`36,11%`) |
+| *Quan Sát vượng + Ấn vô lực* | `8.255` | `1,59%` | `5.132` (`62,17%`) |
+| *Tỷ Kiếp đoạt Tài* | `5.378` | `1,04%` | `1.126` (`20,94%`) |
+
+### 1.2. Kiểm định trên `386` dòng & `219` câu đầu *Trích Thiên Tủy* (`0/10` bệnh đạt `p < 0,05`)
+
+| Mức đánh giá | `386` dòng (tốt / tổng) | Tỷ lệ tốt | `219` câu đầu (tốt / tổng) | Tỷ lệ tốt |
+|---|---:|---:|---:|---:|
+| *Quý* (đủ thuốc) | `45/88` | `51,14%` | **`26/51`** | **`50,98%`** |
+| *Trung bình* | `2/3` | `66,67%` | `1/1` | `100,00%` |
+| *Khó đoán* (không bệnh) | `137/262` | `52,29%` | `91/149` | `61,07%` |
+| *Rất hung* (chưa thuốc) | `16/33` | `48,48%` | **`13/18`** | **`72,22%`** |
+| Kiểm định `χ² 4` mức | — | `p = 0,929403` | — | `p = 0,310667` |
+| *Quý* so với phần còn lại (`Fisher`) | `−0,88` điểm `%` | `p = 0,903865` | `−11,52` điểm `%` | `p = 0,146578` |
+
+- Không có bất kỳ loại bệnh đơn lẻ nào đạt `p < 0,05` trên cả `386` dòng lẫn `219` câu đầu: *Hư phù* (`58,82%`, `p = 0,473192` / `70,59%`, `p = 0,443771`), *Nguyên lưu tắc mạch* (`47,25%`, `p = 0,338751` / `54,72%`, `p = 0,422808`), *Quan Sát vượng + Ấn vô lực* (`72,73%`, `p = 0,223263` / `83,33%`, `p = 0,405377`), *Tài nhiều khắc Ấn* (`1/1 = 100,00%`, `p = 1,000000`), *Tỷ Kiếp đoạt Tài* (`55,56%`, `p = 1,000000` / `60,00%`, `p = 1,000000`).
+- **Đáng chú ý:** ở `219` câu đầu, nhóm mang nhãn *«quý»* (`50,98%`) thậm chí còn thấp hơn cả *«khó đoán»* (`61,07%`) lẫn *«rất hung»* (`72,22%`) — chưa có bằng chứng cho thấy quy tắc chấm `quý / rất hung` hiện tại phân biệt được vận tốt theo Nhậm Thiết Tiều.
+
+---
+
+### 2. Kết quả `TN88` — Giải tích chính xác `3` tầng tĩnh của bộ chấm *Hợp Hôn*
+
+| Tầng chấm điểm | Không gian đầy đủ | Phân bố chính xác | Trọng số điểm | Kỳ vọng đóng góp |
+|---|---:|---|---:|---:|
+| *Nạp Âm* trụ năm | `3.600` (`60 × 60`) | *Lành* `1.440` (`40,00%`) · *Trung* `720` (`20,00%`) · *Căng* `1.440` (`40,00%`) | `+2 / 0 / −1` | **`+0,40`** |
+| *Can ngày* (*Nhật chủ*) | `100` (`10 × 10`) | *Hợp can* `10` (`10,00%`) · *Lành* `40` (`40,00%`) · *Trung* `20` (`20,00%`) · *Căng* `30` (`30,00%`) | `+3 / +1 / 0 / −1` | **`+0,40`** |
+| *Cung phối* (chi ngày) | `144` (`12 × 12`) | `+2`: `34` (`23,61%`) · `0`: `82` (`56,94%`) · `−2`: `22` (`15,28%`) · `−4`: `6` (`4,17%`) | `±2` mỗi quan hệ | **`0,00`** |
+| **Tổng `3` tầng tĩnh** | — | Chưa tính `3` tầng động cộng **không âm `[0, +4]`** *(nam–nữ; cùng giới `[0, +2]`)* | — | **`+0,80`** |
+
+- **Hệ quả đại số đẹp mắt:** riêng tầng *Cung phối* cân bằng tuyệt đối (`(34 × 2 − 22 × 2 − 6 × 4) / 144 = 0/144 = 0,00`). Độ lệch dương bắt nguồn từ việc *Nạp Âm* thưởng `+2` nhưng chỉ phạt `−1` (`+0,40`), *Ngũ hợp can* kéo `10` cặp từ *Căng* sang `+3` (`+0,40`), cộng thêm `3` tầng động (*bổ khuyết ngũ hành*, *chung dụng thần*, *khớp sao vợ/chồng*) chỉ nhận giá trị từ `0` đến `+4` với cặp nam–nữ (và `0` đến `+2` với cặp cùng giới do không chấm *khớp sao vợ/chồng*) — lý giải trọn vẹn vì sao hơn một nửa cặp ngẫu nhiên đạt *«thuận»* hoặc *«rất thuận»*.
+
+---
+
+### 3. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| **`69,04%`** toàn bộ lá số (`357.902/518.400`) rơi vào mức *khó đoán*; **`0/10`** phép từng bệnh và **`0/2`** phép `χ²` mức đánh giá đạt `p < 0,05` trên *Trích Thiên Tủy*. | Ghi chú ngắn tỷ lệ nền `69,04%` / `22,66%` / `8,12%` cạnh nhãn *Bệnh–Thuốc* nếu mục này hiển thị trực tiếp cho người đọc. | Hiểu nhãn *«quý»* (`22,66%`) như bảo chứng vận tốt hay nhãn *«rất hung»* (`8,12%`) như điềm xấu — trên `219` câu đầu *TTT*, `rất hung` thậm chí đạt `72,22%` còn `quý` chỉ `50,98%`. |
+| Ba tầng tĩnh của bộ chấm *Hợp Hôn* có kỳ vọng đúng **`+0,80`** (`+0,40` + `+0,40` + `0,00`), chưa tính dải cộng **`[0, +4]`** *(nam–nữ)* hay **`[0, +2]`** *(cùng giới)* từ `3` tầng động. | Nên giữ nguyên chú thích tỷ lệ nền ngay trong kết quả *Hợp Hôn* để chống ảo giác *«hợp hiếm»*. | Coi điểm *«thuận / rất thuận»* ở phép so `2` lá số là dấu hiệu hiếm gặp — cấu trúc thang điểm tự động đẩy kỳ vọng lên trên mốc `0`. |
