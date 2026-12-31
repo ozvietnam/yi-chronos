@@ -1,4 +1,4 @@
-# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 30 Đợt Nghiên Cứu (`TN1–TN68`)
+# 🔥 Viện Bát Tự Thực Chứng (`yi-bat-tu`) — Tổng Hợp 33 Đợt Nghiên Cứu (`TN1–TN74`)
 
 > **Mục tiêu:** Áp dụng phương pháp khoa học thực chứng vào toàn bộ hệ thống **Bát Tự (Tứ Trụ)**, **Bát Tự Hà Lạc**, **Tìm Giờ Sinh (`tim_gio.py`)**, và các mô-đun đời sống liên quan để tách rạch ròi giữa **quy luật toán học/thiên văn có thật**, **giả thuyết mở chưa đủ dữ liệu**, và **lỗi mã nguồn / ảo giác tỷ lệ nền (`Barnum` — hiệu ứng thấy câu mô tả chung chung cũng tưởng đúng riêng mình)**.
 >
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Danh mục trọn bộ 30 Đợt (`TN1–TN68`, `120` tạo phẩm + mục lục này)
+## 2. Danh mục trọn bộ 33 Đợt (`TN1–TN74`, `132` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`pytest`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -50,10 +50,13 @@
 | **Đợt 28** | `TN63–TN64`: Kiểm định `8` sao *Thần Sát* nổi tiếng (`MC = 20.000`) & tỷ lệ nền *Thông Căn* (`Lộc / Trường Sinh / Kho Mộ`, `518.400` bộ) | [28-KIEM-DINH-8-SAO-THAN-SAT-VA-THONG-CAN-518400-BO.md](28-KIEM-DINH-8-SAO-THAN-SAT-VA-THONG-CAN-518400-BO.md) | [so-lieu-dot-28.json](so-lieu-dot-28.json) | [kiem_chung_bat_tu_dot_28.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_28.py) | [test_kiem_chung_bat_tu_dot_28.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_28.py) |
 | **Đợt 29** | `TN65–TN66`: Kiểm toán `249` luật *Sổ Đời Sống* trên `N = 10.000` ngày toàn lịch (`1930–2020`), `29` nhóm trùng & lỗi bỏ ngày `29–31` | [29-KIEM-TOAN-249-LUAT-SO-DOI-SONG-VA-BO-NGAY-29-31.md](29-KIEM-TOAN-249-LUAT-SO-DOI-SONG-VA-BO-NGAY-29-31.md) | [so-lieu-dot-29.json](so-lieu-dot-29.json) | [kiem_chung_bat_tu_dot_29.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_29.py) | [test_kiem_chung_bat_tu_dot_29.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_29.py) |
 | **Đợt 30** | `TN67–TN68`: Khép kín `36/36` sao *Thần Sát* phi giới tính (`Bonferroni m = 36`) & kiểm định *Nạp Âm* trên `518.400` bộ / `386` lời bình | [30-KIEM-DINH-36-SAO-THAN-SAT-VA-NAP-AM-518400-BO.md](30-KIEM-DINH-36-SAO-THAN-SAT-VA-NAP-AM-518400-BO.md) | [so-lieu-dot-30.json](so-lieu-dot-30.json) | [kiem_chung_bat_tu_dot_30.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_30.py) | [test_kiem_chung_bat_tu_dot_30.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_30.py) |
+| **Đợt 31** | `TN69–TN70`: Kiểm định cụm lá (`MC` cấp lá, `bootstrap B = 10.000`, `CMH`, dấu nội lá, `5-fold GroupKFold`) cho *Nạp Âm Năm – Đại Vận* vs *Lục Xung* | [31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md](31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md) | [so-lieu-dot-31.json](so-lieu-dot-31.json) | [kiem_chung_bat_tu_dot_31.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_31.py) | [test_kiem_chung_bat_tu_dot_31.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_31.py) |
+| **Đợt 32** | `TN71–TN72`: Thiên lệch độ dài ghi chép (`n_full = 0..3`, từ mất mát), `CMH` phân tầng, bỏ-từng-hành *Nạp Âm* & thứ tự lời bình trên `386` dòng | [32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md](32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md) | [so-lieu-dot-32.json](so-lieu-dot-32.json) | [kiem_chung_bat_tu_dot_32.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_32.py) | [test_kiem_chung_bat_tu_dot_32.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_32.py) |
+| **Đợt 33** | `TN73–TN74`: Đấu trường `4` quy tắc cổ điển sạch cụm (`219 / 202` câu đầu, `7` lát cắt) & xác thực thứ tự tiểu sử (`entry_idx = 0, 1, 2+`) | [33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md](33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md) | [so-lieu-dot-33.json](so-lieu-dot-33.json) | [kiem_chung_bat_tu_dot_33.py](../../scripts/bat_tu_lab/kiem_chung_bat_tu_dot_33.py) | [test_kiem_chung_bat_tu_dot_33.py](../../tests/bat_tu_lab/test_kiem_chung_bat_tu_dot_33.py) |
 
 ---
 
-## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN68` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
+## 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN74` (`ADR-0002 (chỉ đạo 28/12 — Viện Nghiên Cứu)`)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 | :--- | :--- | :--- |
@@ -87,6 +90,9 @@
 | **`8` sao *Thần Sát* & *Thông Căn* (Đợt 28):** `68,36%` có `>= 1` gốc, **`31,64%` (`164.025`) *vô căn***; *Mộc/Kim* gặp *Lộc* **`35,81%`** vs *Hỏa/Thổ/Thủy* **`22,97%`** (`1,56×`); `7/8` sao *Thần Sát* `p_Bonf = 1,00`, tổng sao lành/dữ vô hiệu (`p = 0,6257 / 0,3252`); xung trúng gốc vs chi thường giống hệt nhau (**`27,27%`**) | Kiểm *xung trúng Lộc* khi mẫu lớn hơn (`n = 12`, `p = 0,4996`) | Hoảng sợ trước lá số *"vô căn"* (`~1/3` dân số), đếm sao lành chấm điểm lá số, hoặc mặc định `10` Nhật can cùng xác suất *Lộc* |
 | **Kiểm toán `249` luật *Sổ Đời Sống* (Đợt 29):** bộ đo cũ bỏ `2.662/33.238 = 8,01%` ngày (`29–31`, nhưng `0/249` đạt `Bonferroni`); **`19`** luật đơn `>= 30%`, **`29` nhóm điều kiện trùng khớp `100%`** (`36` lượt lặp, lớn nhất `6` câu); **`2`** luật vượt `∣z∣ >= 3,0` (*Viêm Thượng* nhảy `0,10% → 0,31%`, đã vá bộ sinh lên `15.000` lá/giới toàn lịch) | Gom nhãn *"cùng gốc cấu trúc"* cho `29` nhóm trùng trên giao diện *Sổ Đời Sống* | Xem `0,1%` trên mẫu `3.000` là chính xác (biên `95%` rộng `8,63×–9,67×`) hoặc đếm `6` câu trùng là `6` bằng chứng độc lập |
 | **Trọn bộ `36/36` *Thần Sát* & *Nạp Âm* (Đợt 30):** **`0/36`** sao phi giới tính đạt `Bonferroni` (`m = 36`, `2/35` thô vs `1,75` kỳ vọng; *Kiếp Sát* về **`p_Bonf = 0,2016`**). *Nạp Âm* chia đều `20% / 40% / 40%`, **trực giao `100%` với *Lục Xung***; bản mệnh *Năm – Ngày* vô hiệu (`−0,53` điểm `%`, `p_Bonf = 1,00`) | *Nạp Âm Năm – Đại Vận* đơn chi (`199` dòng: `37,50% vs 55,12%`, `m = 2: p_Bonf = 0,0354`, `m = 5: p_Bonf = 0,0885`; không xung `−24,74` điểm `%`, `p = 0,005735`, hoán vị cấp dòng) cần kiểm chéo ngoài *TTT* | Dựa vào bất kỳ sao *Thần Sát* nào (kể cả *Kiếp Sát*) để chấm vận, hoặc dọa *"hai mệnh Nạp Âm Năm – Ngày khắc nhau"* (`40%` tự nhiên!) |
+| **Kiểm định cụm lá *Nạp Âm Năm – Đại Vận* (Đợt 31):** dấu nội lá sụp hoàn toàn về **`17` vs `17` (`0,00` điểm `%`, `p = 1,0000`)** trên `42` lá hỗn hợp; *Lục Xung* × *Nạp Âm* dạng cổng HOẶC (`(0,0)` `62,92%` vs ba ô có cờ `35,29%–38,18%`) | Giữ ở **giả thuyết mở**: `MC` cấp lá `269`/`199` chưa vượt `Bonferroni` (`p_Bonf = 0,090895 / 0,084146`), dù `bootstrap` loại trừ `0` và `CMH p = 0,010541` | Nâng *Nạp Âm Năm – Đại Vận* thành luật sản phẩm chỉ từ `p` cấp dòng hoặc cho rằng hai cờ cộng dồn gấp đôi |
+| **Thiên lệch độ dài & thứ tự lời bình (Đợt 32):** `n_full >= 2` đạt `74,29%` tốt (`2/70 = 2,86%` mất mát) vs `n_full <= 1` `46,84%` (`p = 0,000034`); câu đầu `59,82%` vs câu sau `41,32%` (`p = 0,000330`); `CMH` theo `n_full` giữ ý nghĩa (`Lục Xung p = 0,000052`, *Nạp Âm* `p = 0,008688`), `5/5` bỏ hành âm | Mọi phân tích sau bắt buộc phân tầng `n_full` và kiểm riêng `219` câu đầu mỗi lá (nơi *Nạp Âm* `109` dòng trượt `p = 0,303825`) | Gộp chung `n_full = 0..3` rồi suy diễn nhân quả (ở `n_full >= 2` *Lục Xung* phẳng về `0,00` điểm `%`) |
+| **Đấu trường `4` quy tắc sạch cụm & thứ tự tiểu sử (Đợt 33):** từ mất mát tăng **`15,98% → 32,74% → 42,59%`** (`+19,95` điểm `%`, `p = 0,000009`); *Điều hầu* tra thô dưới `50%` ở cả `7/7` lát cắt (`42,49%` / `41,10%` / `40,59%`); *Không Lục Xung* dẫn đầu `branch_353` (`59,21%`), `first_202` (`62,38%`), `n_full = 0` (`73,81%`) | Ngưỡng *Tòng `>= 80%`* vẫn là **giả thuyết mở** (`76` dòng `+19,00`, `p = 0,152714`; `36` câu đầu `+16,67`, `p = 0,481498`); kiểm *Điều hầu* đúng câu gốc *Cùng Thông Bảo Giám* ngoài *TTT* | Dùng bảng *Điều hầu* tra thô để chấm vận hoặc suy diễn ngược *"cứ trái Điều hầu là tốt"* |
 
 ---
 
@@ -94,7 +100,7 @@
 
 ```bash
 PYTHONPATH=. .venv/bin/python3 -m pytest tests/bat_tu_lab/ -q
-# Kết quả chuẩn sau Đợt 30: 72 passed (EXIT=0)
+# Kết quả chuẩn sau Đợt 33: 78 passed (EXIT=0)
 ```
 
 > Lưu ý: Bộ tệp này thuần nghiên cứu thực chứng (nằm hoàn toàn trong `docs/nghien-cuu-bat-tu/`, `scripts/bat_tu_lab/`, `tests/bat_tu_lab/`), **không chỉnh sửa** bất kỳ mã nguồn chạy sản phẩm (`engine/`, `core/`, `api/`, `client/`) nào. Danh sách vá lỗi mã thật sẽ được tách thành Pull Request (yêu cầu gộp mã) kỹ thuật riêng.
