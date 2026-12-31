@@ -801,6 +801,18 @@ def test_318_cau_noi_and_lap_la_bat_tu_422() -> None:
         assert r.status_code == 422, (slug, r.status_code)
         assert r.json()["detail"] == "Giới tính chỉ nhận 'nam' hoặc 'nữ'.", (slug, r.json())
 
+    # Input người dùng chứa chữ 'gender' không được bị đổ nhầm thành lỗi giới tính.
+    for path, body in (
+        ("/api/dong-y/cau-noi-suc-khoe", {"birth_datetime_local": "gender", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"}),
+        ("/api/dong-y/cau-noi-suc-khoe", {"birth_datetime_local": "1990-06-05T01:30", "gender": "nam", "timezone": "gender"}),
+        ("/api/bat-tu/luan-giai", {"birth_datetime_local": "gender", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"}),
+        ("/api/bat-tu/luan-giai", {"birth_datetime_local": "1990-06-05T01:30", "gender": "nam", "timezone": "gender"}),
+        ("/api/dong-y/weekly-plan", {"birth_datetime_local": "1990-06-05T01:30", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh", "start_date": "gender"}),
+    ):
+        r = client.post(path, json=body)
+        assert r.status_code == 422, (path, body, r.status_code)
+        assert r.json()["detail"] == "Ngày giờ sinh hoặc múi giờ không hợp lệ.", (path, r.json())
+
     # mat_bat_tu không được lộ repr(exception) khi gặp lỗi nội bộ
     from unittest.mock import patch
     from engine.dong_y.cau_noi_suc_khoe import mat_bat_tu
@@ -808,4 +820,5 @@ def test_318_cau_noi_and_lap_la_bat_tu_422() -> None:
     with patch("engine.bat_tu.cast_bat_tu", side_effect=RuntimeError("SECRET_PATH=/internal/db")):
         out = mat_bat_tu("1990-06-05T01:30", gender="nam", timezone="Asia/Ho_Chi_Minh", year=2026)
     assert out["available"] is False
+    assert out.get("error") == "Tạm thời chưa tính được phần Bát Tự / Đông y."
     assert "SECRET_PATH" not in str(out.get("error") or "")
