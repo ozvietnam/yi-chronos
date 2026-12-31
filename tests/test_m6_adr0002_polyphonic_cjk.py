@@ -342,6 +342,7 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
         _clean_public_overview_text("Ngoại lệ W06 (dy-w06-rule-01) neo đúng UTF-16 [2510, 2520].")
         == "Ngoại lệ đợt biên soạn neo đúng UTF-16 [2510, 2520]."
     )
+    assert _clean_public_overview_text("Nguyên văn W05 dy-rule-06.") == "Nguyên văn đợt biên soạn."
     assert (
         _clean_public_overview_text("Nguyên văn NGUYEN_VAN từ gói W06 (ORD-2026-12-28-YI-CORPUS-W06-TNOW, neo UTF-16).")
         == "Nguyên văn từ gói đợt biên soạn (neo UTF-16)."

@@ -58,7 +58,7 @@ _WAVE_ID_RE = re.compile(
     r"(?<![a-zA-Z0-9-])(?:W-STRATA(?:-\d+)?|W0[1-9](?:\.\.W0[1-9])?)(?![a-zA-Z0-9-])",
     re.IGNORECASE,
 )
-_COMPOUND_RULE_ID_RE = re.compile(r"\b[a-z]{2,4}-w0[1-9]-rule-\d+\b", re.IGNORECASE)
+_COMPOUND_RULE_ID_RE = re.compile(r"\b[a-z]{2,4}-(?:w0[1-9]-)?rule-\d+\b", re.IGNORECASE)
 _ORD_ID_RE = re.compile(r"\bORD-[A-Z0-9-]+\b")
 _RULE_ID_RE = re.compile(r"\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\(?PR\s*#\d+\)?", re.IGNORECASE)
@@ -192,15 +192,16 @@ def _clean_public_svg(svg: str) -> str:
             out.append(src[pos : gt + 1])
             pos = gt + 1
             continue
-        end = src.find("</text>", gt + 1)
-        if end == -1:
+        next_lt = src.find("<", gt + 1)
+        if next_lt == -1:
             out.append(src[pos:])
             break
-        inner = src[gt + 1 : end]
-        if "<" in inner:
-            out.append(src[pos : gt + 1])
-            pos = gt + 1
+        if not src.startswith("</text>", next_lt):
+            out.append(src[pos:next_lt])
+            pos = next_lt
             continue
+        end = next_lt
+        inner = src[gt + 1 : end]
         raw_txt = html.unescape(inner)
         stripped = raw_txt.strip()
         if stripped.endswith(" · 0-LLM SVG"):
