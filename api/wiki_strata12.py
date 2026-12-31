@@ -56,9 +56,9 @@ _ADR_WORD_RE = re.compile(r"\bADR-\d+\b")
 _WAVE_ID_RE = re.compile(r"\bW-STRATA(?:-\d+)?\b|\bW0[1-9](?:\.\.W0[1-9])?\b", re.IGNORECASE)
 _RULE_ID_RE = re.compile(r"\s*\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\s*\(?PR\s*#\d+\)?", re.IGNORECASE)
-_ENGINE_PATH_RE = re.compile(r"\bengine/[a-zA-Z0-9_/\-.]+")
+_ENGINE_PATH_RE = re.compile(r"(?<![:/a-zA-Z0-9_.-])(?:engine|data|docs)/[a-zA-Z0-9_/\-.]+")
 _SKIP_CLEAN_KEYS = {
-    "slug", "cts_urn", "source_url", "source_license_spdx", "school",
+    "slug", "cts_urn", "source_url", "primary_source_url", "source_license_spdx", "school",
     "axis_id", "rendered_svg", "url", "id", "epistemic_tier", "id_code",
 }
 
@@ -75,6 +75,8 @@ def _clean_public_overview_text(text: str) -> str:
     s = _ENGINE_PATH_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
+    s = re.sub(r",\s*\)", ")", s)
+    s = re.sub(r"\(\s*,", "(", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"\s+([.,;:])", r"\1", s)
     return re.sub(r"[ \t]{2,}", " ", s).strip()
@@ -238,7 +240,10 @@ def get_wiki_12_tang_adr0002_polyphonic(
 @router.get("/adr0002/tan-bien-guard")
 def get_wiki_12_tang_tan_bien_guard(response: Response) -> dict[str, Any]:
     """Cấu hình hiển thị mặc định an toàn theo nguyên tắc tôn trọng cổ tịch cho các luật `benh_nang` trong *Tân Biên*."""
-    payload = get_tan_bien_benh_nang_guard()
+    payload = dict(get_tan_bien_benh_nang_guard())
+    payload.pop("source_file", None)
+    if payload.get("policy") == "ADR-0002":
+        payload["policy"] = "đối chiếu đa nguồn"
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     return payload
 
