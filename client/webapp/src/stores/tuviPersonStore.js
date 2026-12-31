@@ -78,11 +78,12 @@ export async function fetchCachedAnalysis(personKey, kind) {
 }
 
 export async function runAnalysis(personKey, kind, options = {}) {
+  const defaultYear = Math.max(2026, new Date().getFullYear());
   const body = {
     person_key: personKey,
-    luu_nien_start: options.luu_nien_start ?? 2026,
-    luu_nien_end: options.luu_nien_end ?? 2030,
-    luu_nguyet_year: options.luu_nguyet_year ?? 2026,
+    luu_nien_start: options.luu_nien_start ?? defaultYear,
+    luu_nien_end: options.luu_nien_end ?? (defaultYear + 4),
+    luu_nguyet_year: options.luu_nguyet_year ?? defaultYear,
     phu_top_n: options.phu_top_n ?? 5,
     force: !!options.force,
   };
