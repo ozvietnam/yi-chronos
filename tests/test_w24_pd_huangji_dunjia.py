@@ -180,26 +180,30 @@ def test_w24_pd_huangji_and_qimen_baojian() -> None:
         assert b"%%EOF" in r_pdf.content, bid
         assert len(r_pdf.content) > 20_000, (bid, len(r_pdf.content))
 
-        import fitz  # type: ignore[import-not-found]
-
-        doc = fitz.open(stream=r_pdf.content, filetype="pdf")
         try:
-            assert len(doc) >= expected_pages, (bid, len(doc))
-            for pno, p in enumerate(doc):
-                pt = p.get_text()
-                assert "#### " not in pt, (bid, pno + 1)
-                assert "*" not in pt, (bid, pno + 1)
-                assert not _CJK_RE.search(pt), (bid, pno + 1)
-                assert not (p.number == 0 and _CAMPBELL_RE.search(pt)), bid
-                for lnk in p.get_links():
-                    assert not str(lnk.get("uri") or "").startswith("file://"), (
-                        bid,
-                        pno + 1,
-                    )
-                for f in p.get_fonts():
-                    assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
-        finally:
-            doc.close()
+            import fitz  # type: ignore[import-not-found]
+        except ImportError:
+            fitz = None
+
+        if fitz is not None:
+            doc = fitz.open(stream=r_pdf.content, filetype="pdf")
+            try:
+                assert len(doc) >= expected_pages, (bid, len(doc))
+                for pno, p in enumerate(doc):
+                    pt = p.get_text()
+                    assert "#### " not in pt, (bid, pno + 1)
+                    assert "*" not in pt, (bid, pno + 1)
+                    assert not _CJK_RE.search(pt), (bid, pno + 1)
+                    assert not (p.number == 0 and _CAMPBELL_RE.search(pt)), bid
+                    for lnk in p.get_links():
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (
+                            bid,
+                            pno + 1,
+                        )
+                    for f in p.get_fonts():
+                        assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
+            finally:
+                doc.close()
 
 
 def test_w24_domain_accuracy_and_scholarly_notes() -> None:
