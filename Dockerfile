@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (32 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (35 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -159,16 +159,19 @@ COPY \
     data/published/ngu-hanh-dai-nghia-v1.0.pdf \
     data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
+    data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
     data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf \
     data/published/nhan-tuong-duchenne-1862-v1.0.pdf \
     data/published/nhan-tuong-francis-warner-1885-v1.0.pdf \
     data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
+    data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf \
     data/published/nhan-tuong-james-sully-1902-v1.0.pdf \
     data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
     data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf \
     data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf \
+    data/published/nhan-tuong-le-ky-trung-dung-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \

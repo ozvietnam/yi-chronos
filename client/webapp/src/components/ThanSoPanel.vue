@@ -37,6 +37,7 @@ const loading = ref(false);
 const pdfLoading = ref(false);
 const error = ref("");
 const result = ref(null);
+const copyStatus = ref("");
 const showDeep = ref(true);
 const calendarLimit = ref(12);
 const glossary = ref(null);
@@ -130,9 +131,43 @@ function truncatePlain(text, n = 110) {
   return t.length > n ? `${t.slice(0, n - 1)}…` : t;
 }
 
+function buildThanSoShareText(res, masterHint) {
+  const core = res?.core;
+  if (!core) return "";
+  const items = CORE_ORDER
+    .map(([key, label]) => (core[key]?.value != null ? `${label}: ${core[key].value}` : ""))
+    .filter(Boolean);
+  if (!items.length) return "";
+  const lines = [
+    "Chỉ số Thần Số Học Pythagoras (không kèm họ tên/ngày sinh cá nhân)",
+    items.join(" · "),
+  ];
+  const py = res?.cycles?.personal_year;
+  if (py?.value != null) {
+    const yr = py.target_year ? ` ${py.target_year}` : "";
+    const hint = masterHint?.shortLabel ? ` (${masterHint.shortLabel})` : "";
+    lines.push(`Năm cá nhân${yr}: ${py.value}${ARC[py.value] ? ` — ${ARC[py.value]}` : ""}${hint}`);
+  }
+  lines.push("Tra cứu tại kinhdich.online — đọc cấu trúc qua số, không bói cát/hung.");
+  return lines.join("\n");
+}
+
+async function copyThanSoSummary() {
+  const text = buildThanSoShareText(result.value, personalYearMasterHint.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép chỉ số (không kèm họ tên/ngày sinh).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
+
 async function submit() {
   error.value = "";
   result.value = null;
+  copyStatus.value = "";
   if (!form.value.name.trim() || !form.value.birthDate) {
     error.value = "Vui lòng nhập đầy đủ Họ tên khai sinh và Ngày sinh.";
     return;
@@ -336,6 +371,22 @@ const ARC = {
         >
           {{ pdfLoading ? "Đang xuất PDF…" : "Tải PDF" }}
         </button>
+        <button
+          v-if="result"
+          type="button"
+          class="ts-btn-ghost"
+          data-test="ts-copy-btn"
+          @click="copyThanSoSummary"
+        >
+          Sao chép chỉ số
+        </button>
+        <span
+          v-if="copyStatus"
+          class="ts-copy-status"
+          role="status"
+          aria-live="polite"
+          data-test="ts-copy-status"
+        >{{ copyStatus }}</span>
       </div>
     </form>
 
@@ -1114,8 +1165,13 @@ const ARC = {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 2px;
+}
+.ts-copy-status {
+  font-size: 0.84rem;
+  color: var(--read-text-dim);
 }
 .ts-btn-primary,
 .ts-btn-ghost {

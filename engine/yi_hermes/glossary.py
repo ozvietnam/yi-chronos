@@ -264,6 +264,8 @@ def expand_public_glossary_queries(query: str) -> list[str]:
         return []
     q_cf = q_clean.casefold()
     out = [q_clean]
+    if len(q_cf) < 2:
+        return out
     for raw, vi in _PUBLIC_TERM_LABELS_VI.items():
         if q_cf in vi.casefold() and raw not in out:
             out.append(raw)

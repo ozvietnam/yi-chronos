@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hoai-nam-tu-tinh-than-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ quyển Tinh Thần Huấn (Hoài Nam Tử, quyển 7) về quan hệ Hình–Thần, giữ tĩnh định thần, dưỡng tai mắt, huyết khí nội thủ và nguyên tắc Tâm chủ Hình hài.",
+  "monographs": [
+    {
+      "slug": "jingshen-01-tinh-than-va-cot-hai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thần khí và hình hài nương tựa nhau",
+      "title_zh": "精神訓 · 精神與骨骸",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故精神，天之有也；而骨骸者，地之有也",
+      "summary_vi": "Câu mở đầu đặt nền tảng hài hòa giữa Khí–Thần (nhịp biến động, tinh anh) và Hình (khung xương vững chắc): phần mềm năng lượng và phần cứng cơ thể cùng hiện diện, không được tách rời hay thiên lệch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Diện mạo chỉ là lớp ngoài của sự cân bằng giữa nghỉ ngơi thể chất và trạng thái tinh thần.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    },
+    {
+      "slug": "jingshen-02-tinh-mac-dinh-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lặng tĩnh là nơi thần minh an định",
+      "title_zh": "精神訓 · 靜漠定神",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫靜漠者，神明之定也；虛無者，道之所居也",
+      "summary_vi": "Thiên sách gọi sự yên tĩnh lắng sâu là chỗ đứng vững của thần minh: khi bớt xao động bên ngoài, tinh thần tự tìm lại trật tự (Hằng thái), ánh nhìn trở nên dịu và sáng hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dành vài phút yên tĩnh mỗi ngày là thói quen chăm sóc tinh thần lành mạnh, không mang màu sắc huyền bí.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    },
+    {
+      "slug": "jingshen-03-tai-mat-can-nghi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tai mắt cần nghỉ giữa giờ",
+      "title_zh": "精神訓 · 耳目節勞",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人之耳目曷能久熏勞而不息乎？精神何能久馳騁而不既乎",
+      "summary_vi": "Câu hỏi tu từ cực kỳ hợp thời đại màn hình: đôi tai đôi mắt sao có thể chịu quá tải mãi không nghỉ, tinh thần sao chạy mãi không cạn?. Đây chính là lời cảnh báo Thời thái khi thiếu ngủ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đôi mắt đờ đẫn sau giờ làm khuya là dấu hiệu cần nghỉ ngơi, không nói lên bản tính hay năng lực.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    },
+    {
+      "slug": "jingshen-04-khi-chuyen-ngu-tang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ khí lực bên trong thay vì tản mát",
+      "title_zh": "精神訓 · 血氣內守",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "夫血氣能專于五藏而不外越，則胸腹充而嗜欲省矣",
+      "summary_vi": "Khi năng lượng cơ thể tập trung nuôi dưỡng bên trong thay vì tiêu hao vào ham muốn tán loạn, lồng ngực và hơi thở đầy đặn, nhịp sống tự nhiên giản dị và bền bỉ hơn (Cương nhu điều hòa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ăn đủ chất, ngủ đều giờ và thở chậm sâu mang lại lợi ích rõ rệt hơn mọi mẹo chỉnh sửa ngoại hình.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    },
+    {
+      "slug": "jingshen-05-tai-mat-trong-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lòng đầy đặn thì tai mắt trong sáng",
+      "title_zh": "精神訓 · 耳目清達",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "胸腹充而嗜欲省，則耳目清、聽視達矣",
+      "summary_vi": "Tiếp nối ngay mạch ý trên: khi thân tâm điều độ, giác quan trở nên sáng rõ, nghe kỹ và nhìn sâu hơn. Sự tinh anh không phải nét sắc lạnh bẩm sinh mà là quả ngọt của nếp sống cân bằng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Rèn thói quen nghe kỹ khi đối thoại giúp tạo ấn tượng tin cậy tự nhiên mà không cần gồng tạo dáng.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    },
+    {
+      "slug": "jingshen-06-tam-chu-than-bao",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tâm là chủ hình hài, Thần là báu vật",
+      "title_zh": "精神訓 · 心主神寶",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=7909697",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故心者，形之主也；而神者，心之寶也。形勞而不休則蹶，精用而不已則竭",
+      "summary_vi": "Câu tổng kết sáng chói cho cặp sách thứ 17: Tâm làm chủ thân thể, Thần là báu vật của Tâm; thân làm quá sức không nghỉ thì quỵ, tinh thần dùng mãi không ngừng thì cạn. Biết dừng đúng lúc chính là giữ trọn cả Hình lẫn Thần.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học dưỡng sinh cổ điển phạm vi công cộng (Hoài Nam Tử · Tinh Thần Huấn, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp nghỉ ngơi, sự tĩnh tại của tâm trí và sức bền giác quan — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: áp dụng quy tắc nghỉ mắt 20 giây sau mỗi 20 phút nhìn màn hình và ngủ đủ giờ.",
+      "author_context": {
+        "era_vi": "Thời Tây Hán (Lưu An chủ biên · zh.wikisource.org)",
+        "authors_vi": "Hoài Nam Tử (淮南子 · Quyển 7: Tinh Thần Huấn)",
+        "foundational_axioms_vi": "Tâm là chủ của hình hài, Thần là báu vật của Tâm; mắt tai và tinh thần đều cần nghỉ ngơi đều đặn để không hao cạn.",
+        "polemical_target_vi": "Lối vắt kiệt tinh thần và giác quan liên tục mà vẫn kỳ vọng giữ được ánh mắt sáng hay thần sắc an hòa."
+      }
+    }
+  ]
+}

@@ -30,6 +30,8 @@ describe("GaltonFingerChart — Bảng I gốc (1892, N=5.000 ngón tay)", () =>
 
     const src = fs.readFileSync(path.resolve(__dirname, "GaltonFingerChart.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toContain("var(--read-vermilion-text");
+    expect(src).not.toMatch(/--read-vermilion(?!-text)\b/);
 
     app.unmount();
     host.remove();

@@ -2023,7 +2023,7 @@ onBeforeUnmount(() => {
 .nt-demo-label { font-size: 0.84rem; font-weight: 600; color: var(--read-heading, #f3e6c8); }
 .nt-demo-desc { font-size: 0.76rem; color: var(--read-text-dim, #bfa98b); }
 .nt-inline-toggle { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); cursor: pointer; }
-.svg-nhac-dot { fill: var(--read-vermilion, #b8321f); stroke: var(--read-surface, #1c1611); stroke-width: 1; }
+.svg-nhac-dot { fill: var(--read-vermilion-text, #f27e68); stroke: var(--read-surface, #1c1611); stroke-width: 1; }
 .svg-nhac-lbl { font-size: 8.5px; font-weight: 600; fill: var(--read-han, #e8be5a); }
 .nt-pdf-quicklinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
 .nt-pdf-quicklinks a {

@@ -347,7 +347,7 @@ def do_hinh_payload() -> dict:
                           "3 hành Thủy/Mộc/Thổ trùng, nhưng HỎA↔KIM HOÁN VỊ (Kim người Việt = tam "
                           "giác = Hỏa người TQ). Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, "
                           "bảng TQ chỉ là quy ước. (tr. 198, Địa lý ngũ quyết)",
-            "khi_hoa_mau": "Tuệ Tĩnh (Hồng nghĩa giác tư y thư, 'Khí hóa âm dương' tr.66): khí đen → "
+            "khi_hoa_mau": "Tuệ Tĩnh (Hồng nghĩa giác tư y thư, 'Khí hóa âm dương' tr. 66): khí đen → "
                            "thủy sinh, khí đỏ → hỏa sinh, khí xanh → mộc sinh, khí trắng → kim sinh, "
                            "khí vàng → thổ sinh.",
             "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 tr. 190–200 (Bảng 4-11, 4-13, Hình 4-19)",

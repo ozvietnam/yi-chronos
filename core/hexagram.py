@@ -16,8 +16,7 @@ class Hexagram:
     source_ref: str
 
 SOURCE_REF = (
-    "Kinh Dịch Trọn Bộ - Ngô Tất Tố - khoahoctamlinh.vn.pdf"
-    " (Mục lục + phần Chu Dịch Thượng/Hạ Kinh, pages 2-4 trong bản số hóa)"
+    "Chu Dịch (bản 64 quẻ theo thứ tự Văn Vương — đối chiếu cổ văn Thượng/Hạ Kinh)"
 )
 
 TRIGRAM_BITS = {

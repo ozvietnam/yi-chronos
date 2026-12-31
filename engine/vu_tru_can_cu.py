@@ -14,9 +14,9 @@ mười hai quẻ ấy nhưng gắn với tầng hội của Hoàng Cực, dẫn
 
 from __future__ import annotations
 
-SACH_KINH_DICH = "Kinh Dịch trọn bộ, Ngô Tất Tố dịch và chú giải"
-SACH_TU_TRU = "Dự đoán theo Tứ trụ, Thiệu Vĩ Hoa"
-SACH_MAI_HOA = "Mai Hoa Dịch Số, Thiệu Khang Tiết"
+SACH_KINH_DICH = "Chu Dịch (bản cổ văn đối chiếu)"
+SACH_TU_TRU = "Tứ Trụ cổ pháp (quy ước Lập xuân & Tiết lệnh)"
+SACH_MAI_HOA = "Mai Hoa Dịch Số (Thiệu Khang Tiết — cổ tịch)"
 
 # Mười hai quẻ ứng mười hai tháng âm lịch. `hao` đọc từ dưới lên, 1 là hào dương.
 # Từ tháng Mười một (tháng có ngày Đông chí) mỗi tháng thêm một hào dương ở dưới;
@@ -181,10 +181,10 @@ MAI_HOA_LOI_DAN = {
     "trang": 64,
 }
 
-SACH_TU_VI = "Tử Vi Đẩu Số Tân Biên, Vân Đằng Thái Thứ Lang"
-SACH_HA_LAC = "Tám chữ Hà Lạc và quỹ đạo đời người, Xuân Cang"
-SACH_KY_MON = "Kỳ Môn Độn Giáp, Đàm Liên"
-SACH_HOANG_CUC = "Hoàng Cực Kinh Thế Thư Kim Thuyết, quyển thượng"
+SACH_TU_VI = "Tử Vi Đẩu Số (cổ pháp an cung Mệnh)"
+SACH_HA_LAC = "Hà Lạc Lý Số (quy ước bốn quẻ Hoá Công)"
+SACH_KY_MON = "Kỳ Môn Độn Giáp (quy ước Dương/Âm độn)"
+SACH_HOANG_CUC = "Hoàng Cực Kinh Thế (Thiệu Khang Tiết — cổ tịch)"
 
 # Mỗi môn chia vòng trời ra sao (các vành bật tắt trên cảnh 3D). Môn nào chưa có trang sách nói cách chia
 # thì chưa có vành: sáu khí của Đông y đang thiếu, ngày 2026-12-24 dò cả thư viện chưa thấy trang nào.

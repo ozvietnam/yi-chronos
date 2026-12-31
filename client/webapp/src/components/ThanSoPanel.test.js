@@ -530,4 +530,74 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(lpNote).toContain("11,30%");
     expect(lpNote).toContain("0 ngày số 33");
   });
+
+  it("sao chép chỉ số Thần Số không kèm họ tên hay ngày sinh cá nhân và xóa trạng thái khi lập lại", async () => {
+    const origClip = navigator.clipboard;
+    const copied = [];
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+      await dung();
+      const nameInput = host.querySelector('.ts-form input[type="text"]');
+      const dateInput = host.querySelector('.ts-form input[type="date"]');
+      nameInput.value = "Nguyễn Văn An";
+      nameInput.dispatchEvent(new Event("input"));
+      dateInput.value = "1990-05-15";
+      dateInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await cho();
+
+      const copyBtn = host.querySelector('[data-test="ts-copy-btn"]');
+      expect(copyBtn).not.toBeNull();
+      copyBtn.click();
+      await cho();
+
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain("Số Đường Đời: 3");
+      expect(copied[0]).toContain("Số Sứ Mệnh: 7");
+      expect(copied[0]).toContain("Số Linh Hồn: 9");
+      expect(copied[0]).toContain("Năm cá nhân 2026: 4");
+      expect(copied[0]).toContain("kinhdich.online");
+      expect(copied[0]).not.toMatch(/Nguyễn Văn An|NGUYEN VAN AN|1990-05-15|1990|person_key/i);
+
+      const status = host.querySelector('[data-test="ts-copy-status"]');
+      expect(status?.getAttribute("role")).toBe("status");
+      expect(status?.getAttribute("aria-live")).toBe("polite");
+
+      host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await cho();
+      expect(host.querySelector('[data-test="ts-copy-status"]')).toBeNull();
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
+
+  it("báo lỗi thân thiện khi trình duyệt từ chối clipboard lúc sao chép chỉ số", async () => {
+    const origClip = navigator.clipboard;
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async () => { throw new Error("denied"); }) },
+      });
+      await dung();
+      const nameInput = host.querySelector('.ts-form input[type="text"]');
+      const dateInput = host.querySelector('.ts-form input[type="date"]');
+      nameInput.value = "Nguyễn Văn An";
+      nameInput.dispatchEvent(new Event("input"));
+      dateInput.value = "1990-05-15";
+      dateInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+      await cho();
+
+      host.querySelector('[data-test="ts-copy-btn"]').click();
+      await cho();
+      expect(host.querySelector('[data-test="ts-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
 });

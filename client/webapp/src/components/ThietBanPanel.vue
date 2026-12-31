@@ -111,6 +111,39 @@ const searchResults = ref([]);
 const loading = ref(false);
 const error = ref("");
 const activeTab = ref("lap-so");
+const copyStatus = ref("");
+
+watch(activeTab, () => { copyStatus.value = ""; });
+
+function buildThietBanShareText(ls) {
+  const bm = ls?.ban_menh;
+  if (!bm) return "";
+  const parts = [
+    bm.tien_thien_menh_so != null ? `Tiên thiên: ${bm.tien_thien_menh_so}` : "",
+    bm.ngu_am ? `Ngũ âm: ${formatHanGloss(bm.ngu_am, NGU_AM_VI)}` : "",
+    bm.ban_menh_so != null ? `Bản mệnh số: ${bm.ban_menh_so}` : "",
+    bm.thap_nhi_tich_quai ? `Tích quái: ${formatHanGloss(bm.thap_nhi_tich_quai, TICH_QUAI_VI)}` : "",
+    bm.khao_khac ? `Khảo khắc: ${formatHanGloss(bm.khao_khac, KHAO_KHAC_VI)}` : "",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  return [
+    "Tóm tắt Bản Mệnh Thiết Bản (không kèm ngày/giờ sinh cá nhân)",
+    parts.join(" · "),
+    "Tra cứu tại kinhdich.online — đối chiếu văn bản cổ Thiết Bản Thần Số, không đoán vận.",
+  ].join("\n");
+}
+
+async function copyBanMenh() {
+  const text = buildThietBanShareText(lapSo.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép tóm tắt Bản Mệnh (không kèm ngày giờ sinh).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
 
 onMounted(async () => {
   try {
@@ -130,6 +163,7 @@ async function runLapSo() {
   loading.value = true;
   error.value = "";
   lapSo.value = null;
+  copyStatus.value = "";
   try {
     const r = await fetch("/api/thiet-ban/lap-so", {
       method: "POST",
@@ -371,6 +405,12 @@ async function runSearch() {
           Khảo khắc: <strong>{{ formatHanGloss(lapSo.ban_menh.khao_khac, KHAO_KHAC_VI) }}</strong>
         </span>
       </div>
+      <div v-if="lapSo.ban_menh" class="tb-copy-row">
+        <button type="button" class="tb-copy-btn" data-test="tb-copy-btn" @click="copyBanMenh">
+          Sao chép tóm tắt Bản Mệnh
+        </button>
+        <span v-if="copyStatus" class="tb-muted" role="status" aria-live="polite" data-test="tb-copy-status">{{ copyStatus }}</span>
+      </div>
       <div v-if="lapSo.ban_menh?.ban_menh_dieu_van?.muc?.length" class="tb-dv-list">
         <div v-for="(m, i) in lapSo.ban_menh.ban_menh_dieu_van.muc" :key="'bm-' + i" class="tb-dv-item">
           <span class="tb-dv-tag">{{ m.muc }}</span>
@@ -578,6 +618,20 @@ async function runSearch() {
 }
 .tb-result h3 { margin: 0 0 8px; color: var(--read-heading); }
 .tb-bm-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.tb-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.tb-copy-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tb-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
 .tb-chip {
   background: var(--read-bg-soft);
   border: 1px solid var(--read-border);

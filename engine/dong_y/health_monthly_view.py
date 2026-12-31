@@ -319,9 +319,9 @@ def build_monthly_health_view(tu_tru: dict, current_year: int = 2026) -> dict:
             "Kết hợp Bát Tự Lưu Nguyệt và góc nhìn Đông y."
         ),
         "sources": [
-            "Bát Tự Lưu Nguyệt (Thiệu Vĩ Hoa + Trần Viên — Dự đoán Tứ Trụ)",
+            "Bát Tự Lưu Nguyệt (cổ pháp Tứ Trụ)",
             "Đông y Tạng phủ ↔ Giờ vượng kinh (Hoàng Đế Nội Kinh)",
-            "Liệu pháp Tượng Số (Chữa bệnh theo Chu Dịch — Lý Ngọc Sơn + Lý Kiện Dân)",
+            "Liệu pháp Tượng Số (quy ước Chu Dịch ứng Đông y)",
         ],
     }
 

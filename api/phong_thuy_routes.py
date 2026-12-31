@@ -66,7 +66,7 @@ def phong_thuy_paradigm() -> dict[str, object]:
             {"ten": "Táng Thư & Dương Trạch cổ", "license": "PUBLIC-DOMAIN"},
             {"ten": "Bát Trạch Minh Cảnh", "license": "PUBLIC-DOMAIN"},
             {"ten": "Hiệp Kỷ Biện Phương Thư & Ngọc Hạp Ký", "license": "PUBLIC-DOMAIN"},
-            {"ten": "Quỹ đạo Mặt Trời & Gió mùa Việt Nam", "tier": "TIER_A_DERIVABLE"},
+            {"ten": "Quỹ đạo Mặt Trời & Gió mùa Việt Nam", "epistemic_tier": "TIER_A_DERIVABLE"},
         ],
     }
 

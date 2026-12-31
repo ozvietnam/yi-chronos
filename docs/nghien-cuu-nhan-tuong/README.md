@@ -2,7 +2,7 @@
 
 > **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
 
-## 1. Bộ 26 ấn phẩm PDF A5 nhúng sẵn (`411` trang · `12.725.439 B` · `209` chuyên khảo — cân xứng `13` Á Đông + `13` Phương Tây)
+## 1. Bộ 30 ấn phẩm PDF A5 nhúng sẵn (`443` trang · `13.735.586 B` · `233` chuyên khảo — cân xứng `15` Á Đông + `15` Phương Tây)
 
 | # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
 |---:|---|---|---:|---:|---|---:|
@@ -32,13 +32,17 @@
 | 24 | `nhan-tuong-james-sully-1902-v1.0.pdf` | *James Sully (1902 · Internet Archive)* | 8 | 234.934 | `nhan-tuong-james-sully-1902-pd` | 6 |
 | 25 | `nhan-tuong-luan-ngu-thai-ba-v1.0.pdf` | *Luận Ngữ · Thái Bá Đệ Bát (~TK VI–V TCN · Wikisource)* | 8 | 331.832 | `nhan-tuong-luan-ngu-thai-ba-pd` | 6 |
 | 26 | `nhan-tuong-scripture-1902-v1.0.pdf` | *Edward W. Scripture (1902 · Internet Archive)* | 8 | 200.819 | `nhan-tuong-scripture-1902-pd` | 6 |
+| 27 | `nhan-tuong-le-ky-ngoc-tao-v1.0.pdf` | *Lễ Ký · Ngọc Tảo — Cửu Dung (Wikisource)* | 8 | 299.887 | `nhan-tuong-le-ky-ngoc-tao-pd` | 6 |
+| 28 | `nhan-tuong-mosso-1896-v1.0.pdf` | *Angelo Mosso (1896 · Internet Archive)* | 8 | 199.048 | `nhan-tuong-mosso-1896-pd` | 6 |
+| 29 | `nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf` | *Quản Tử · Nội Nghiệp (Wikisource)* | 8 | 311.656 | `nhan-tuong-quan-tu-noi-nghiep-pd` | 6 |
+| 30 | `nhan-tuong-titchener-1896-v1.0.pdf` | *Edward B. Titchener (1896 · Internet Archive)* | 8 | 199.556 | `nhan-tuong-titchener-1896-pd` | 6 |
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
 
 - **Diện tướng & Khí sắc:** `FourLayerBalanceSvg.vue`, `SelfieDistanceLens.vue` (mô phỏng méo góc chụp 30–200 cm theo Ward 2018), `NguNhacTuDocGuide.vue` (gồm thẻ *Ba tầng 1885*), `TietKhiCompass.vue`, `FourCycleKhiSac.vue` (đĩa vòng tròn 4 cung SVG tương tác).
-- **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue`, `FingerRatioExplorer.vue` (chồng lấp lý thuyết 2D:4D & suy giảm tự đo), `GaltonFingerChart.vue` (nhấn mạnh 1 chạm *Núi/Móc/Xoáy* kèm gom ngón đồng hạng), `WhorlOddsExplorer.vue` (giải mã xác suất 0–10 hoa tay theo Galton 1892).
+- **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue` (sơ đồ SVG phẳng 3 nếp gấp đồng bộ & nút chạm `44px`), `FingerRatioExplorer.vue` (chồng lấp lý thuyết 2D:4D & suy giảm tự đo), `GaltonFingerChart.vue` (nhấn mạnh 1 chạm *Núi/Móc/Xoáy* kèm gom ngón đồng hạng), `WhorlOddsExplorer.vue` (giải mã xác suất 0–10 hoa tay theo Galton 1892).
 - **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (5 câu đọc mẫu 5 giây kèm nhịp thở), `VoiceBreathGuide.vue` (vòng thở SVG đồng bộ 4–4–6), `ThanhAmQuadrant.vue` (bản đồ 2 chiều *Thanh × Âm* kèm sóng cộng hưởng *Helmholtz × Nhạc Ký*).
-- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (13 cặp Đông–Tây phủ kín 26 bộ sách cổ), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 26 bộ sách Đông–Tây · 209 chương, lọc 4 trụ cột 1 chạm, tách đậm/nghiêng an toàn), `MythCheckQuiz.vue` (16 câu tự kiểm cân xứng `2×8` phủ kín 13 cặp Đông–Tây).
+- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (15 cặp Đông–Tây phủ kín 30 bộ sách cổ), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 30 bộ sách Đông–Tây · 233 chương, lọc 4 trụ cột 1 chạm, tách đậm/nghiêng an toàn), `MythCheckQuiz.vue` (20 câu tự kiểm cân xứng `2×10` phủ kín 15 cặp Đông–Tây).
 
 ## 3. Bốn sơ đồ giải phẫu chuẩn (`docs/nghien-cuu-nhan-tuong/hinh/`)
 
@@ -49,9 +53,9 @@
 
 Sinh lại đồng bộ qua `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py`.
 
-## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `37`)
+## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `39`)
 
 - **Nền tảng & thiết kế:** [01](./01-TONG-QUAN-12-TANG-VA-NGUON-PUBLIC-DOMAIN.md) · [02](./02-KIEM-DINH-KHOA-HOC-VA-BAO-MAT-ZERO-STORAGE.md) · [03](./03-NGUON-MO-RONG-VA-CHUAN-THI-GIAC-LA-HAN.md) · [04](./04-KE-HOACH-SAN-PHAM-HOAN-THIEN-CAO.md) · [KE-HOACH-TU-HANH-DON-TET.md](./KE-HOACH-TU-HANH-DON-TET.md)
 - **Thực chứng & quyết định:** [05](./05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md) · [06](./06-NGHIEM-THU-QUYET-DINH-0050.md) · [07](./07-KE-HOACH-CHU-SAN-PHAM-0051.md) · [08](./08-DOT6-BAT-BIEN-ANH-SANG-CU-LY.md) · [09](./09-DOT7-MA-TRAN-24-TIET-KHI-KHI-SAC.md) · [10](./10-DOT8-DANH-GIA-N12-TRANG-HOI-TU.md) · [11](./11-KE-HOACH-DOT9-10-11.md)
 - **Nghiệm thu các mốc sản phẩm:** [12](./12-NGHIEM-THU-QUYET-DINH-0051.md) · [13](./13-NGHIEM-THU-DOT21-26-SONG-NGU.md) · [14](./14-NGHIEM-THU-DOT27-31-HOAN-THIEN-4-TRU-COT.md) · [15](./15-NGHIEM-THU-LIVE-4-TRU-COT.md) · [16](./16-KIEM-TOAN-4-AN-PHAM-VA-CA-302.md) · [17](./17-NGHIEM-THU-MOC-40-PR.md) · [18](./18-NGHIEM-THU-MOC-47-PR-VA-5-AN-PHAM.md) · [19](./19-NGHIEM-THU-5-PDF-NHUNG-VA-4-SVG.md) · [20](./20-NGHIEM-THU-6-AN-PHAM-VOICE-IOS-VA-SACH-JARGON.md)
-- **Mốc 8–26 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md) · [29](./29-TONG-KET-100-PR-4-CONG-CU-14-AN-PHAM.md) · [30](./30-NGHIEM-THU-LIVE-14-PDF-VA-4-CONG-CU.md) · [31](./31-NGHIEM-THU-16-AN-PHAM-8-DONG-8-TAY.md) · [32](./32-NGHIEM-THU-LIVE-16-AN-PHAM-VA-8-CAP.md) · [33](./33-NGHIEM-THU-18-AN-PHAM-9-DONG-9-TAY.md) · [34](./34-NGHIEM-THU-20-AN-PHAM-10-DONG-10-TAY.md) · [35](./35-NGHIEM-THU-22-AN-PHAM-11-DONG-11-TAY.md) · [36](./36-NGHIEM-THU-24-AN-PHAM-12-DONG-12-TAY.md) · [37](./37-NGHIEM-THU-26-AN-PHAM-13-DONG-13-TAY.md)
+- **Mốc 8–30 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md) · [29](./29-TONG-KET-100-PR-4-CONG-CU-14-AN-PHAM.md) · [30](./30-NGHIEM-THU-LIVE-14-PDF-VA-4-CONG-CU.md) · [31](./31-NGHIEM-THU-16-AN-PHAM-8-DONG-8-TAY.md) · [32](./32-NGHIEM-THU-LIVE-16-AN-PHAM-VA-8-CAP.md) · [33](./33-NGHIEM-THU-18-AN-PHAM-9-DONG-9-TAY.md) · [34](./34-NGHIEM-THU-20-AN-PHAM-10-DONG-10-TAY.md) · [35](./35-NGHIEM-THU-22-AN-PHAM-11-DONG-11-TAY.md) · [36](./36-NGHIEM-THU-24-AN-PHAM-12-DONG-12-TAY.md) · [37](./37-NGHIEM-THU-26-AN-PHAM-13-DONG-13-TAY.md) · [38](./38-NGHIEM-THU-30-AN-PHAM-15-DONG-15-TAY.md) · [39](./39-NGHIEM-THU-LIVE-30-AN-PHAM-20-CAU-VA-SVG-BAN-TAY.md)
