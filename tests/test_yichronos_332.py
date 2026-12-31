@@ -21,7 +21,7 @@ from engine.bat_tu.public_sanitize import clean_bat_tu_public_text, sanitize_bat
 
 _BAD_RE = re.compile(
     r"Thiệu\s+Vĩ\s+Hoa|Trần\s+Viên|Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ|Dự\s+báo\s+theo\s+Tử\s+Bình|"
-    r"NXB\s+Văn\s+h[oó][aà]\s+Thông\s+tin|Nguyễn\s+Văn\s+Mậu|tái\s+bản\s+lần|"
+    r"NXB\s+Văn\s+h(?:óa|oá|oa|òa|oà)\s+Thông\s+tin|Nguyễn\s+Văn\s+Mậu|tái\s+bản\s+lần|"
     r"Xuân\s+Cang|Tám\s+chữ\s+Hà\s+Lạc|Bát\s+Tự\s+Hà\s+Lạc\s+Lược\s+Khảo|Học\s+Năng|"
     r"Sài\s+Gòn,?\s*1974|Nguyễn\s+Hiến\s+Lê|\bNHL\b|"
     r"quỹ\s+đạo\s+đời\s+người|Hoàng\s+Tuấn|Lý\s+Thuyết\s+Tượng\s+Số|kèm\s+số\s+trang|"
@@ -116,14 +116,27 @@ def test_public_sanitize_edge_cases_and_linear_time() -> None:
         assert not _BAD_RE.search(cleaned), (raw, cleaned)
         assert clean_bat_tu_public_text(cleaned) == cleaned
 
-    for kept in ("cấp 10", "phần 12", "Tr. Nguyễn Văn A", "Trang điểm nhẹ nhàng", "Bình tĩnh, tự tin."):
+    for kept in (
+        "cấp 10",
+        "phần 12",
+        "Tr. Nguyễn Văn A",
+        "Trang điểm nhẹ nhàng",
+        "Bình tĩnh, tự tin.",
+        "khoa học năng lượng",
+        "người đang xem).",
+    ):
         assert clean_bat_tu_public_text(kept) == kept
 
+    assert "NXB Văn hoá" not in clean_bat_tu_public_text("NXB Văn hoá Thông tin, dịch giả Nguyễn Văn Mậu, tái bản lần thứ 5")
+    assert "tư liệu cổ truyền" in clean_bat_tu_public_text("NXB Văn hoá Thông tin")
     assert "trang_nap_am" not in sanitize_bat_tu_public({"trang_nap_am": 264, "trang_mau": 557, "ok": 1})
 
     for payload in (
         "tr. " + "12, " * 10000,
         " " * 40000 + "(tr. 331–355)",
+        "xuân cang" + " " * 40000,
+        "tái bản" + " " * 40000,
+        "thiệu vĩ hoa" + " " * 40000,
         "p" * 40000,
         "(" * 20000 + ")" * 20000,
     ):

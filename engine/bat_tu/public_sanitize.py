@@ -21,39 +21,39 @@ _RENAME_PUBLIC_KEYS: dict[str, str] = {
 _PLAIN_REGEXES: tuple[tuple[re.Pattern[str], str], ...] = (
     (
         re.compile(
-            r"Thiệu\s+Vĩ\s+Hoa\s*&\s*Trần\s+Viên\s*[—–-]\s*(?:«)?Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ(?:»)?\s*"
-            r"\(NXB\s+Văn\s+h[oó][aà]\s+Thông\s+tin,\s*dịch\s+giả\s+Nguyễn\s+Văn\s+Mậu[^)]{0,40}\)",
+            r"Thiệu\s{1,3}Vĩ\s{1,3}Hoa\s{0,2}&\s{0,2}Trần\s{1,3}Viên\s{0,2}[—–-]\s{0,2}(?:«)?Dự\s{1,3}đoán\s{1,3}(?:theo\s{1,3})?Tứ\s{1,3}trụ(?:»)?\s{0,2}"
+            r"\(NXB\s{1,3}Văn\s{1,3}h(?:óa|oá|oa|òa|oà)\s{1,3}Thông\s{1,3}tin,\s{0,2}dịch\s{1,3}giả\s{1,3}Nguyễn\s{1,3}Văn\s{1,3}Mậu[^)]{0,40}\)",
             re.IGNORECASE,
         ),
         "Hệ quy chiếu Tứ Trụ cổ truyền",
     ),
-    (re.compile(r"Thiệu\s+Vĩ\s+Hoa\s*&\s*Trần\s+Viên", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
-    (re.compile(r"NXB\s+Văn\s+h[oó][aà]\s+Thông\s+tin", re.IGNORECASE), "tư liệu cổ truyền"),
-    (re.compile(r"(?:dịch\s+giả\s+)?Nguyễn\s+Văn\s+Mậu(?:\s+dịch)?", re.IGNORECASE), "bản dịch cổ truyền"),
-    (re.compile(r",?\s*tái\s+bản\s+lần\s+(?:thứ\s+)?\d{1,2}", re.IGNORECASE), ""),
-    (re.compile(r"Thiệu\s+Vĩ\s+Hoa,?\s*«Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ»", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
-    (re.compile(r"Thiệu\s+Vĩ\s+Hoa,?\s*«Chu\s+Dịch\s+dự\s+đoán\s+học»", re.IGNORECASE), "hệ quy chiếu Chu Dịch"),
-    (re.compile(r"Thiệu\s+Vĩ\s+Hoa", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
-    (re.compile(r"Trần\s+Viên", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
-    (re.compile(r"«?Dự\s+đoán\s+(?:theo\s+)?Tứ\s+trụ»?", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
-    (re.compile(r"«?Dự\s+báo\s+theo\s+Tử\s+Bình»?", re.IGNORECASE), "hệ quy chiếu Tử Bình"),
-    (re.compile(r"«?Chu\s+Dịch\s+dự\s+đoán\s+học»?", re.IGNORECASE), "hệ quy chiếu Chu Dịch"),
-    (re.compile(r"Học\s+Năng,?\s*«Bát\s+Tự\s+Hà\s+Lạc\s+Lược\s+Khảo»(?:\s*\(Sài\s+Gòn,?\s*1974\))?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"«?Bát\s+Tự\s+Hà\s+Lạc\s+Lược\s+Khảo»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"\(Sài\s+Gòn,?\s*1974\)", re.IGNORECASE), ""),
-    (re.compile(r"Học\s+Năng", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"Nguyễn\s+Hiến\s+Lê", re.IGNORECASE), "tư liệu tham khảo hiện đại"),
+    (re.compile(r"Thiệu\s{1,3}Vĩ\s{1,3}Hoa\s{0,2}&\s{0,2}Trần\s{1,3}Viên", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
+    (re.compile(r"NXB\s{1,3}Văn\s{1,3}h(?:óa|oá|oa|òa|oà)\s{1,3}Thông\s{1,3}tin", re.IGNORECASE), "tư liệu cổ truyền"),
+    (re.compile(r"(?:dịch\s{1,3}giả\s{1,3})?Nguyễn\s{1,3}Văn\s{1,3}Mậu(?:\s{1,3}dịch)?", re.IGNORECASE), "bản dịch cổ truyền"),
+    (re.compile(r"(?:,[ \t]{0,2})?\btái[ \t]{1,2}bản[ \t]{1,2}lần[ \t]{1,2}(?:thứ[ \t]{1,2})?\d{1,2}", re.IGNORECASE), ""),
+    (re.compile(r"Thiệu\s{1,3}Vĩ\s{1,3}Hoa,?\s{0,2}«Dự\s{1,3}đoán\s{1,3}(?:theo\s{1,3})?Tứ\s{1,3}trụ»", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
+    (re.compile(r"Thiệu\s{1,3}Vĩ\s{1,3}Hoa,?\s{0,2}«Chu\s{1,3}Dịch\s{1,3}dự\s{1,3}đoán\s{1,3}học»", re.IGNORECASE), "hệ quy chiếu Chu Dịch"),
+    (re.compile(r"Thiệu\s{1,3}Vĩ\s{1,3}Hoa", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
+    (re.compile(r"Trần\s{1,3}Viên", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
+    (re.compile(r"«?Dự\s{1,3}đoán\s{1,3}(?:theo\s{1,3})?Tứ\s{1,3}trụ»?", re.IGNORECASE), "hệ quy chiếu Tứ Trụ"),
+    (re.compile(r"«?Dự\s{1,3}báo\s{1,3}theo\s{1,3}Tử\s{1,3}Bình»?", re.IGNORECASE), "hệ quy chiếu Tử Bình"),
+    (re.compile(r"«?Chu\s{1,3}Dịch\s{1,3}dự\s{1,3}đoán\s{1,3}học»?", re.IGNORECASE), "hệ quy chiếu Chu Dịch"),
+    (re.compile(r"Học\s{1,3}Năng,?\s{0,2}«Bát\s{1,3}Tự\s{1,3}Hà\s{1,3}Lạc\s{1,3}Lược\s{1,3}Khảo»(?:\s{0,2}\(Sài\s{1,3}Gòn,?\s{0,2}1974\))?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"«?Bát\s{1,3}Tự\s{1,3}Hà\s{1,3}Lạc\s{1,3}Lược\s{1,3}Khảo»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"\(Sài\s{1,3}Gòn,?\s{0,2}1974\)", re.IGNORECASE), ""),
+    (re.compile(r"\bHọc[ \t]{1,2}Năng\b"), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"Nguyễn\s{1,3}Hiến\s{1,3}Lê", re.IGNORECASE), "tư liệu tham khảo hiện đại"),
     (re.compile(r"\bNHL\b"), "hệ tham chiếu"),
-    (re.compile(r"Xuân\s+Cang,?\s*«Tám\s+chữ\s+Hà\s+Lạc(?:\s+và\s+quỹ\s+đạo\s+đời\s+người)?»", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"Xuân\s+Cang\s*[—–-]?\s*«?Bát\s+Tự\s+Hà\s+Lạc\s+(?:và|&)\s+Quỹ\s+Đạo\s+Đời\s+Người»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"Xuân\s+Cang\s*[—–-]\s*Tám\s+chữ\s+Hà\s+Lạc\s+và\s+quỹ\s+đạo\s+đời\s+người", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"«?Tám\s+chữ\s+Hà\s+Lạc(?:\s+và\s+quỹ\s+đạo\s+đời\s+người)?»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"«?Bát\s+Tự\s+Hà\s+Lạc\s+(?:và|&)\s+Quỹ\s+Đạo\s+Đời\s+Người»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"Xuân\s+Cang", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
-    (re.compile(r"Hoàng\s+Tuấn\s*[—–-]\s*Lý\s+Thuyết\s+Tượng\s+Số", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
-    (re.compile(r"Lý\s+Thuyết\s+Tượng\s+Số", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
-    (re.compile(r"Hoàng\s+Tuấn", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
-    (re.compile(r",?\s*kèm\s+số\s+trang", re.IGNORECASE), ""),
+    (re.compile(r"Xuân\s{1,3}Cang,?\s{0,2}«Tám\s{1,3}chữ\s{1,3}Hà\s{1,3}Lạc(?:\s{1,3}và\s{1,3}quỹ\s{1,3}đạo\s{1,3}đời\s{1,3}người)?»", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"Xuân\s{1,3}Cang(?:[ \t]{0,2}[—–-])?[ \t]{0,2}«?Bát\s{1,3}Tự\s{1,3}Hà\s{1,3}Lạc\s{1,3}(?:và|&)\s{1,3}Quỹ\s{1,3}Đạo\s{1,3}Đời\s{1,3}Người»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"Xuân\s{1,3}Cang\s{0,2}[—–-]\s{0,2}Tám\s{1,3}chữ\s{1,3}Hà\s{1,3}Lạc\s{1,3}và\s{1,3}quỹ\s{1,3}đạo\s{1,3}đời\s{1,3}người", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"«?Tám\s{1,3}chữ\s{1,3}Hà\s{1,3}Lạc(?:\s{1,3}và\s{1,3}quỹ\s{1,3}đạo\s{1,3}đời\s{1,3}người)?»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"«?Bát\s{1,3}Tự\s{1,3}Hà\s{1,3}Lạc\s{1,3}(?:và|&)\s{1,3}Quỹ\s{1,3}Đạo\s{1,3}Đời\s{1,3}Người»?", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"Xuân\s{1,3}Cang", re.IGNORECASE), "hệ quy chiếu Hà Lạc cổ truyền"),
+    (re.compile(r"Hoàng\s{1,3}Tuấn\s{0,2}[—–-]\s{0,2}Lý\s{1,3}Thuyết\s{1,3}Tượng\s{1,3}Số", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
+    (re.compile(r"Lý\s{1,3}Thuyết\s{1,3}Tượng\s{1,3}Số", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
+    (re.compile(r"Hoàng\s{1,3}Tuấn", re.IGNORECASE), "hệ quy chiếu Tượng Số"),
+    (re.compile(r"(?:,[ \t]{0,2})?\bkèm[ \t]{1,2}số[ \t]{1,2}trang\b", re.IGNORECASE), ""),
 )
 
 # Regex số trang tuyến tính O(n) (tránh mọi lặp lồng & khoảng trắng không giới hạn).
@@ -85,6 +85,10 @@ _AUTHOR_TRIGGER_TOKS = (
 _DEDUP_PHRASES: tuple[tuple[str, str], ...] = (
     ("sách của hệ quy chiếu Tứ Trụ", "hệ quy chiếu Tứ Trụ"),
     ("hệ quy chiếu Tứ Trụ (hệ quy chiếu Tứ Trụ)", "hệ quy chiếu Tứ Trụ"),
+    ("**hệ quy chiếu Tứ Trụ** (hệ quy chiếu Tứ Trụ)", "**hệ quy chiếu Tứ Trụ**"),
+    ("«hệ quy chiếu Tượng Số» (hệ quy chiếu Tượng Số)", "«hệ quy chiếu Tượng Số»"),
+    ("hệ quy chiếu Tứ Trụ — hệ quy chiếu Tứ Trụ", "hệ quy chiếu Tứ Trụ"),
+    ("hệ quy chiếu Tứ Trụ hệ quy chiếu Tứ Trụ", "hệ quy chiếu Tứ Trụ"),
     ("hệ quy chiếu Hà Lạc cổ truyền (hệ quy chiếu Hà Lạc cổ truyền)", "hệ quy chiếu Hà Lạc cổ truyền"),
     ("hệ quy chiếu Tượng Số (hệ quy chiếu Tượng Số)", "hệ quy chiếu Tượng Số"),
     ("hệ quy chiếu Tứ Trụ, hệ quy chiếu Tứ Trụ", "hệ quy chiếu Tứ Trụ"),
@@ -123,7 +127,6 @@ def _clean_once(text: str) -> str:
             s = s.replace(old, new)
     # Dọn dấu câu thừa sau khi gỡ số trang — chạy SAU _PUNCT_SPACE_RE nên không bao giờ thành mã chết.
     s = s.replace(",.", ".").replace(",;", ";").replace(",:", ":").replace(".,", ",")
-    s = s.replace("xem).", "xem cổ thư).")
     s = _MULTI_SPACE_RE.sub(" ", s).strip()
     return s
 
