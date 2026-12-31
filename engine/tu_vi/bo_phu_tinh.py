@@ -146,36 +146,38 @@ def atoms_for_bo(sao_a: str, sao_b: str, limit_per_school: int = 1, la: dict | N
     from .cross_school import SCHOOL_MAP, _fetch_atom_details, _lay_chu
     from .khop_la import hop_cung, sat_la, yeu_cau_cua_y
     db = Path(__file__).resolve().parents[2] / "data" / "yi_wiki" / "wiki.sqlite3"
-    conn = sqlite3.connect(db)
-    conn.row_factory = sqlite3.Row
-    rows = conn.execute(
-        """SELECT a.atom_id, a.source_quote, a.confidence, c.book_corpus_id
-           FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id=a.chunk_id
-           WHERE a.subject_identifiers LIKE ? AND a.subject_identifiers LIKE ?
-             AND a.founder_verified >= 0
-             AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'
-             AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
-           ORDER BY a.confidence DESC, a.atom_id LIMIT 200""",
-        (f"%{sao_a}%", f"%{sao_b}%"),
-    ).fetchall()
-    if la is not None:
-        goc = CHI_RING.index(chi) if chi in CHI_RING else None
-        rows = [r for r in rows if _nhac_bo(r["source_quote"], sao_a, sao_b)]
-        chu = _lay_chu(conn, [r["atom_id"] for r in rows])
-        rows = [r for r in rows if hop_cung(yeu_cau_cua_y(r["atom_id"], chu.get(r["atom_id"], "")), la, goc)]
-        rows = [{**dict(r), "sat": sat_la(dict(r), la, goc, the)} for r in rows]
-        rows.sort(key=lambda r: not r["sat"])  # câu tả đúng thế của lá đứng trước
-    by_school: dict[str, list[int]] = {}
-    for r in rows:
-        sc = SCHOOL_MAP.get(r["book_corpus_id"])
-        if sc and len(by_school.setdefault(sc, [])) < limit_per_school:
-            by_school[sc].append(r["atom_id"])
-    schools = {sc: _fetch_atom_details(conn, ids) for sc, ids in by_school.items()}
-    sat = {r["atom_id"] for r in rows if la is not None and r["sat"]}
-    for ds in schools.values():
-        for a in ds:
-            a["sat_la"] = a["atom_id"] in sat
-    conn.close()
+    conn = sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            """SELECT a.atom_id, a.source_quote, a.confidence, c.book_corpus_id
+               FROM atomic_questions a JOIN chunks_v2 c ON c.chunk_id=a.chunk_id
+               WHERE a.subject_identifiers LIKE ? AND a.subject_identifiers LIKE ?
+                 AND a.founder_verified >= 0
+                 AND a.subject_identifiers NOT LIKE '%"anti_paradigm"%'
+                 AND a.subject_identifiers NOT LIKE '%"quan_diem"%'
+               ORDER BY a.confidence DESC, a.atom_id LIMIT 200""",
+            (f"%{sao_a}%", f"%{sao_b}%"),
+        ).fetchall()
+        if la is not None:
+            goc = CHI_RING.index(chi) if chi in CHI_RING else None
+            rows = [r for r in rows if _nhac_bo(r["source_quote"], sao_a, sao_b)]
+            chu = _lay_chu(conn, [r["atom_id"] for r in rows])
+            rows = [r for r in rows if hop_cung(yeu_cau_cua_y(r["atom_id"], chu.get(r["atom_id"], "")), la, goc)]
+            rows = [{**dict(r), "sat": sat_la(dict(r), la, goc, the)} for r in rows]
+            rows.sort(key=lambda r: not r["sat"])  # câu tả đúng thế của lá đứng trước
+        by_school: dict[str, list[int]] = {}
+        for r in rows:
+            sc = SCHOOL_MAP.get(r["book_corpus_id"])
+            if sc and len(by_school.setdefault(sc, [])) < limit_per_school:
+                by_school[sc].append(r["atom_id"])
+        schools = {sc: _fetch_atom_details(conn, ids) for sc, ids in by_school.items()}
+        sat = {r["atom_id"] for r in rows if la is not None and r["sat"]}
+        for ds in schools.values():
+            for a in ds:
+                a["sat_la"] = a["atom_id"] in sat
+    finally:
+        conn.close()
     return {"schools": schools, "total_atoms": sum(len(v) for v in schools.values())}
 
 

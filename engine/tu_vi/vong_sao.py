@@ -8,7 +8,7 @@ Loại 14 chính tinh (đã có hồ sơ sâu ở ChinhTinhLibraryPanel) → pan
 sao: vòng Bác Sĩ, vòng Thái Tuế (Tang Môn/Bạch Hổ…), lục sát (Kình/Đà/Hỏa/Linh/Không/
 Kiếp), Lộc Tồn, Thiên Mã, Tứ Hóa, cát/hung tinh lẻ…
 
-Iron #9 quote-or-silence: chỉ hiện cái đã duyệt + NGUỒN đích danh. Không có → không hiện.
+Nguyên tắc trích nguồn rõ ràng: chỉ hiện nội dung đã duyệt kèm NGUỒN đích danh. Không có → không hiện.
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def _db() -> "sqlite3.Connection | None":
     if not p.exists():
         return None
     try:
-        return sqlite3.connect(f"file:{p}?mode=ro", uri=True, check_same_thread=False)
+        return sqlite3.connect(f"{p.resolve().as_uri()}?mode=ro", uri=True, check_same_thread=False)
     except Exception:
         return None
 
