@@ -1,4 +1,4 @@
-"""Concept dictionary — 320 thuật ngữ Tử Vi từ Quyển 1.
+"""Concept dictionary — 686 thuật ngữ Tử Vi từ Quyển 1.
 
 Dùng cho WikiText highlight + tooltip popup.
 Nguồn: `data/yi_publishing/q1_tuvi/master/concepts_index.json`

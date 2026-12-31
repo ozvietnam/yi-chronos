@@ -1,6 +1,6 @@
 """Trục Đằng Sơn — view phái sinh: 4 trợ-tinh (cực dương) ↔ 4 hoại-tinh (cực âm).
 
-Paradigm: 《Tử Vi Hoàn Toàn Khoa Học》— Đằng Sơn, Ch.24-25 (journal
+Nguồn tham chiếu: 《Tử Vi Hoàn Toàn Khoa Học》— Đằng Sơn, Ch.24-25 (journal
 docs/design/tu-vi-dang-son-FULL-vong-18-p328-348.md). Luật "toàn-không":
 Hình-Riêu-Không-Kiếp là PHẢN ĐỀ phương-vị BẮT BUỘC của Tả-Hữu-Xương-Khúc. Đọc lá số
 mà chỉ thấy cực dương (trợ-tinh) là đọc LỆCH; phải soi cả cực âm (hoại-tinh) để cân
@@ -13,7 +13,7 @@ bug từng dính 2026-06-13). 8 sao đã hiện diện sẵn trong engine, ở c
     - Thiên Riêu (天姚, engine key "Thiên Diêu") → la_so["sao_q2"]["Thiên Diêu"]
     - Địa Không / Địa Kiếp                     → la_so["sat_tinh"]
 
-⚠️ Iron Rule #4/#6 + #8 (đọc đồng dạng, KHÔNG predict cát/hung): view chỉ nêu CẤU TRÚC
+⚠️ Nguyên tắc đọc đồng dạng, không đoán định cát/hung cứng: view chỉ nêu CẤU TRÚC
 — sao nào tới tam-phương-tứ-chính của cung target, cực nào đang trội. Không phán hên/xui.
 """
 
