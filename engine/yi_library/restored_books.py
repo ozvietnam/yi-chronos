@@ -357,6 +357,25 @@ def _page_count(manifest: dict[str, Any], chars: int) -> int:
     return max(1, chars // 2500)
 
 
+def _resolve_book_title(book_id: str, manifest: dict[str, Any]) -> str:
+    """Ưu tiên tên hiển thị chuẩn hóa trong BOOK_TITLES, kế đến `manifest.title_vi`, cuối cùng mới tách slug."""
+    if book_id in BOOK_TITLES:
+        return BOOK_TITLES[book_id]
+    title_vi = manifest.get("title_vi")
+    if isinstance(title_vi, str) and title_vi.strip():
+        return title_vi.strip()
+    return _slug_to_title(book_id)
+
+
+def _extract_book_meta(manifest: dict[str, Any]) -> dict[str, str]:
+    title_orig = manifest.get("title_orig") or manifest.get("title_zh") or ""
+    author = manifest.get("author") or ""
+    return {
+        "title_orig": title_orig.strip() if isinstance(title_orig, str) else "",
+        "author": author.strip() if isinstance(author, str) else "",
+    }
+
+
 def list_books() -> list[dict[str, Any]]:
     """List all restored books with metadata."""
     root = _resolve_library_root()
@@ -390,15 +409,19 @@ def list_books() -> list[dict[str, Any]]:
                     dg_pages = dg_meta.get("trang")
                     pages = dg_pages if _is_count(dg_pages) else len(dg_rows)
 
-        subj = resolve_subject(bid)
+        school_hint = manifest.get("school") if isinstance(manifest.get("school"), str) else None
+        subj = resolve_subject(bid, school_hint=school_hint)
         is_pd = bool(manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN")
         license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
         maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
         is_ref_stub = subj["subject_id"] == REFERENCE_SUBJECT_ID
+        meta = _extract_book_meta(manifest)
 
         books.append({
             "book_id": bid,
-            "title": BOOK_TITLES.get(bid) or _slug_to_title(bid),
+            "title": _resolve_book_title(bid, manifest),
+            "title_orig": meta["title_orig"],
+            "author": meta["author"],
             "category": subj["subject_label"],
             "subject_id": subj["subject_id"],
             "subject_label": subj["subject_label"],
@@ -436,8 +459,10 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
     extractor = _base_extractor(manifest)
     quality_rank = resolve_extractor_rank(extractor)
     upgraded = False
-    subj = resolve_subject(book_id)
-    title = BOOK_TITLES.get(book_id) or _slug_to_title(book_id)
+    school_hint = manifest.get("school") if isinstance(manifest.get("school"), str) else None
+    subj = resolve_subject(book_id, school_hint=school_hint)
+    title = _resolve_book_title(book_id, manifest)
+    meta = _extract_book_meta(manifest)
 
     # Ưu tiên lớp chữ gốc `doc_gg` (hạng 3) thay cho bản OCR thô (hạng 1) khi có sẵn trên đĩa.
     if quality_rank == 1:
@@ -451,11 +476,13 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
                 quality_rank = 3
                 upgraded = True
                 maturity_rung, maturity_label = resolve_maturity(quality_rank)
-                lex = match_lexicon_4cot_for_book(book_id, md[:160000])
+                lex = match_lexicon_4cot_for_book(book_id, md[:160000], school_hint=school_hint)
                 res: dict[str, Any] = {
                     "status": "ok",
                     "book_id": book_id,
                     "title": title,
+                    "title_orig": meta["title_orig"],
+                    "author": meta["author"],
                     "category": subj["subject_label"],
                     "subject_id": subj["subject_id"],
                     "subject_label": subj["subject_label"],
@@ -483,11 +510,13 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
         page_path = pages_dir / f"p{page:04d}.md"
         if page_path.exists():
             md = page_path.read_text(encoding="utf-8")
-            lex = match_lexicon_4cot_for_book(book_id, md[:160000])
+            lex = match_lexicon_4cot_for_book(book_id, md[:160000], school_hint=school_hint)
             return {
                 "status": "ok",
                 "book_id": book_id,
                 "title": title,
+                "title_orig": meta["title_orig"],
+                "author": meta["author"],
                 "category": subj["subject_label"],
                 "subject_id": subj["subject_id"],
                 "subject_label": subj["subject_label"],
@@ -507,11 +536,13 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
         return {"status": "not_found", "reason": f"Page {page} not split for {book_id}"}
 
     content = content_path.read_text(encoding="utf-8")
-    lex = match_lexicon_4cot_for_book(book_id, content[:160000])
+    lex = match_lexicon_4cot_for_book(book_id, content[:160000], school_hint=school_hint)
     return {
         "status": "ok",
         "book_id": book_id,
         "title": title,
+        "title_orig": meta["title_orig"],
+        "author": meta["author"],
         "category": subj["subject_label"],
         "subject_id": subj["subject_id"],
         "subject_label": subj["subject_label"],
@@ -775,7 +806,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
                     if pub_bytes.startswith(b"%PDF-"):
                         return pub_bytes, filename
 
-    title = BOOK_TITLES.get(book_id) or str(manifest.get("title_vi") or _slug_to_title(book_id))
+    title = _resolve_book_title(book_id, manifest)
     author = str(manifest.get("author") or "Tư liệu công cộng")
     subtitle = f"{author} · Tư liệu công cộng · Định dạng đọc tham khảo"
 

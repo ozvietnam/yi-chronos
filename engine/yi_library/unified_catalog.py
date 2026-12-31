@@ -16,7 +16,16 @@ from pathlib import Path
 from typing import Any
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_LEXICON_DIR = _PROJECT_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
+def _resolve_default_lexicon_dir() -> Path:
+    """Ưu tiên `docs/nghien-cuu/du-lieu-thi-diem`; trong Docker container dùng `embedded_data/du-lieu-thi-diem`."""
+    docs_dir = _PROJECT_ROOT / "docs" / "nghien-cuu" / "du-lieu-thi-diem"
+    if docs_dir.exists():
+        return docs_dir
+    embedded_dir = _PROJECT_ROOT / "embedded_data" / "du-lieu-thi-diem"
+    return embedded_dir if embedded_dir.exists() else docs_dir
+
+
+DEFAULT_LEXICON_DIR = _resolve_default_lexicon_dir()
 
 LEXICON_FILENAMES: tuple[str, ...] = (
     "trich-thien-tuy-tu-dien-4-cot-full.json",
@@ -66,12 +75,38 @@ SUBJECT_SCHOOL_TAGS: dict[str, tuple[str, ...]] = {
     "tu_vi": ("tu_vi",),
     "bat_tu": ("bat_tu", "tu_binh"),
     "mai_hoa_luc_hao": ("mai_hoa", "luc_hao"),
-    "ky_mon_thai_at": ("ky_mon",),
-    "ha_lac_hoang_cuc": ("ha_lac", "dich_hoc"),
-    "lich_phong_thuy": (),
+    "ky_mon_thai_at": ("ky_mon", "thai_at", "dai_luc_nham"),
+    "ha_lac_hoang_cuc": ("ha_lac", "hoang_cuc", "thiet_ban", "dich_hoc"),
+    "lich_phong_thuy": ("phong_thuy", "trach_nhat"),
     "nhan_tuong": ("nhan_tuong_hoc",),
     REFERENCE_SUBJECT_ID: (),
 }
+
+# Bổ sung thẻ trường phái theo đầu sách đặc thù (ví dụ: Y Dịch Vận Khí, Linh Kỳ Kinh).
+BOOK_EXTRA_SCHOOL_TAGS: dict[str, tuple[str, ...]] = {
+    "kinh-dich-hoang-de-noi-kinh-ngu-van-luc-khi-pd": ("dong_y_van_khi",),
+    "mai-hoa-linh-ky-kinh-toan-tap-pd": ("chu_dich",),
+}
+_ALLOWED_SCHOOL_HINTS: frozenset[str] = frozenset({
+    "bat_tu",
+    "chu_dich",
+    "dai_luc_nham",
+    "dich_hoc",
+    "dong_y_van_khi",
+    "ha_lac",
+    "hoang_cuc",
+    "ky_mon",
+    "luc_hao",
+    "mai_hoa",
+    "nhan_tuong_hoc",
+    "phong_thuy",
+    "thai_at",
+    "than_so",
+    "thiet_ban",
+    "trach_nhat",
+    "tu_binh",
+    "tu_vi",
+})
 
 # Ánh xạ tường minh toàn bộ 48 sách trong thư viện phục chế về 7 môn chính + 1 nhóm EN ngoài môn.
 BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
@@ -148,11 +183,11 @@ BOOK_SUBJECT_OVERRIDES: dict[str, str] = {
 _SUBJECT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nhan_tuong", ("nhan-tuong", "bang-giam", "thiet-quan-dao", "hua-phu", "ma-y", "thuy-kinh", "thai-thanh")),
     ("tu_vi", ("tu-vi", "ziwei", "trung-chau", "dau-so")),
-    ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do")),
-    ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),
     ("mai_hoa_luc_hao", ("mai-hoa", "boc-phe", "tang-san", "luc-hao", "khong-minh", "384-que")),
-    ("ky_mon_thai_at", ("ky-mon", "ki-mon", "thai-at", "don-toan", "don-giap", "lien-hoa-don")),
-    ("lich_phong_thuy", ("lich", "phong-thuy", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
+    ("ha_lac_hoang_cuc", ("ha-lac", "hoang-cuc", "thiet-ban", "tuong-so", "dich-so", "ha-do", "thai-huyen")),
+    ("bat_tu", ("tu-tru", "bat-tu", "tu-binh", "trich-thien-tuy", "can-chi")),
+    ("ky_mon_thai_at", ("ky-mon", "ki-mon", "thai-at", "luc-nham", "don-toan", "don-giap", "lien-hoa-don")),
+    ("lich_phong_thuy", ("lich", "phong-thuy", "trach-nhat", "cuu-tinh", "quai-trach", "con-giap", "lap-thanh")),
     (REFERENCE_SUBJECT_ID, ("numbers", "numerology", "cheiro", "balliett", "campbell")),
     ("kinh_dich", ("chu-dich", "kinh-dich", "bat-quai", "dich-hoc", "tu-thu", "am-duong", "ngu-hanh")),
 )
@@ -206,8 +241,8 @@ def resolve_extractor_rank(extractor: str | None) -> int:
     return 1
 
 
-def resolve_subject(book_id: str) -> dict[str, Any]:
-    """Ánh xạ `book_id` về đúng 1 trong 7 kệ môn chính hoặc `tham_khao_ngoai_mon`."""
+def resolve_subject(book_id: str, *, school_hint: str | None = None) -> dict[str, Any]:
+    """Ánh xạ `book_id` về đúng 1 trong 8 kệ môn chính hoặc `tham_khao_ngoai_mon`."""
     bid = _clean_str(book_id)
     sid = BOOK_SUBJECT_OVERRIDES.get(bid)
     if not sid:
@@ -218,10 +253,18 @@ def resolve_subject(book_id: str) -> dict[str, Any]:
                 break
     if not sid:
         sid = "kinh_dich"
+    tags: list[str] = list(SUBJECT_SCHOOL_TAGS.get(sid, ()))
+    if sid != REFERENCE_SUBJECT_ID:
+        for extra in BOOK_EXTRA_SCHOOL_TAGS.get(bid, ()):
+            if extra not in tags:
+                tags.append(extra)
+        hint = _clean_str(school_hint).lower()
+        if hint in _ALLOWED_SCHOOL_HINTS and hint not in tags:
+            tags.append(hint)
     return {
         "subject_id": sid,
         "subject_label": SUBJECT_SHELVES[sid],
-        "school_tags": list(SUBJECT_SCHOOL_TAGS.get(sid, ())),
+        "school_tags": tags,
     }
 
 
@@ -308,22 +351,121 @@ def _normalize_lexicon_entry(raw: Any, source_file: str) -> dict[str, Any] | Non
     }
 
 
+def _packs_signature(packs_dir: Path) -> tuple[tuple[str, int, int], ...]:
+    if not packs_dir.is_dir():
+        return ()
+    rows: list[tuple[str, int, int]] = []
+    for fp in sorted(packs_dir.glob("*.json")):
+        try:
+            st = fp.stat()
+        except OSError:
+            continue
+        rows.append((fp.name, st.st_mtime_ns, st.st_size))
+    return tuple(rows)
+
+
+def _resolve_default_packs_dir() -> Path:
+    """Trả về thư mục gói chuyên khảo bám theo `_PROJECT_ROOT` để test `tmp_path` cô lập hoàn toàn."""
+    return _PROJECT_ROOT / "engine" / "yi_wiki" / "packs"
+
+
+def _load_pack_lexicon_entries(packs_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Tái sử dụng `strata12_packs` + `strata12_research` để nạp mục 4 cột PD từ các gói chuyên khảo."""
+    target_dir = packs_dir if packs_dir is not None else _resolve_default_packs_dir()
+    if not target_dir.is_dir():
+        return []
+    try:
+        from engine.yi_wiki.strata12_packs import get_merged_monographs
+        from engine.yi_wiki.strata12_research import _normalize_mono_rows
+    except Exception:
+        return []
+    out: list[dict[str, Any]] = []
+    for mono in get_merged_monographs(target_dir):
+        if not isinstance(mono, dict):
+            continue
+        primary_url = _clean_str(mono.get("primary_source_url"))
+        slug = _clean_str(mono.get("slug")) or "pack"
+        for row in _normalize_mono_rows(mono):
+            school = _clean_str(row.get("school")).lower()
+            han_co = _clean_str(row.get("han_co"))
+            han_viet = _clean_str(row.get("viet_han_viet"))
+            if not school or school == "chung" or (not han_co and not han_viet):
+                continue
+            out.append({
+                "id": _clean_str(row.get("id")) or f"pack:{slug}:{han_viet}",
+                "w01SourceId": "",
+                "schoolTags": [school],
+                "licenseSpdx": "PUBLIC-DOMAIN",
+                "pinStatus": "NGUYEN_VAN",
+                "sourceFile": f"packs:{slug}",
+                "hanCo": {
+                    "glyphTraditional": han_co,
+                    "glyphSimplified": _clean_str(row.get("han_co_gian")) or han_co,
+                    "sourceQuote": _clean_str(row.get("source_quote_zh")),
+                    "sourceUrn": _clean_str(row.get("source_urn")),
+                    "sourceOrigin": _clean_str(row.get("source_origin")),
+                    "pageOrComment": None,
+                    "primarySourceUrl": primary_url,
+                },
+                "hanThuong": {
+                    "modernMandarin": _clean_str(row.get("han_thuong")),
+                    "modernFalseFriendZh": _clean_str(row.get("false_friend_zh")),
+                },
+                "viet": {
+                    "hanViet": han_viet,
+                    "thuanVietNgan": _clean_str(row.get("thuan_viet_ngan")),
+                },
+                "vietGiaiNghia": {
+                    "domainMeaningVi": _clean_str(row.get("viet_giai_nghia")),
+                    "falseFriendVi": _clean_str(row.get("false_friend_vi")),
+                    "modernMechanismBridgeVi": _clean_str(row.get("modern_bridge_vi")),
+                },
+                "aliases": [],
+            })
+    return out
+
+
+def _register_seen_keys(seen_terms: set[tuple[str, str]], entry: dict[str, Any]) -> None:
+    hc = entry["hanCo"]
+    hv = entry["viet"]["hanViet"].lower()
+    for s in entry["schoolTags"]:
+        for glyph in (hc["glyphTraditional"], hc["glyphSimplified"]):
+            if glyph:
+                seen_terms.add((glyph, s))
+        if hv:
+            seen_terms.add((hv, s))
+
+
+def _resolve_lexicon_base(data_dir: Path | None) -> Path:
+    if data_dir is not None:
+        return Path(data_dir)
+    if DEFAULT_LEXICON_DIR.exists():
+        return DEFAULT_LEXICON_DIR
+    return _resolve_default_lexicon_dir()
+
+
 def _load_lexicon_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
-    base = Path(data_dir) if data_dir is not None else DEFAULT_LEXICON_DIR
-    cache_key = (str(base.resolve()), _dir_signature(base, LEXICON_FILENAMES))
+    base = _resolve_lexicon_base(data_dir)
+    include_packs = data_dir is None
+    packs_dir = _resolve_default_packs_dir() if include_packs else None
+    packs_sig: tuple[tuple[str, int, int], ...] = (
+        _packs_signature(packs_dir) if packs_dir is not None else ()
+    )
+    cache_key = (str(base.resolve()), _dir_signature(base, LEXICON_FILENAMES) + packs_sig)
     cached = _cache_get(_LEXICON_CACHE, cache_key)
     if cached is not None:
         return cached
 
-    if not base.exists():
+    if not base.exists() and not packs_sig:
         _cache_set(_LEXICON_CACHE, cache_key, [])
         return []
 
     accepted: list[dict[str, Any]] = []
     # Lập chỉ mục theo id và theo trường phái: CHỈ khử trùng khi giao nhau schoolTags.
     by_id: dict[str, list[dict[str, Any]]] = {}
+    seen_terms: set[tuple[str, str]] = set()
 
-    for fname in LEXICON_FILENAMES:
+    for fname in LEXICON_FILENAMES if base.exists() else ():
         fp = base / fname
         if not fp.is_file():
             continue
@@ -371,6 +513,22 @@ def _load_lexicon_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
             norm["aliases"] = []
             accepted.append(norm)
             by_id.setdefault(norm["id"], []).append(norm)
+            _register_seen_keys(seen_terms, norm)
+
+    if include_packs:
+        for pack_entry in _load_pack_lexicon_entries(packs_dir):
+            school = pack_entry["schoolTags"][0]
+            hc = pack_entry["hanCo"]
+            hv_low = pack_entry["viet"]["hanViet"].lower()
+            if any(
+                (tok, school) in seen_terms
+                for tok in (hc["glyphTraditional"], hc["glyphSimplified"], hv_low)
+                if tok
+            ):
+                continue
+            accepted.append(pack_entry)
+            by_id.setdefault(pack_entry["id"], []).append(pack_entry)
+            _register_seen_keys(seen_terms, pack_entry)
 
     _cache_set(_LEXICON_CACHE, cache_key, accepted)
     return accepted
@@ -400,7 +558,7 @@ def _normalize_homonym_side(raw: Any) -> dict[str, Any] | None:
 
 
 def _load_homonyms_cached(data_dir: Path | None = None) -> list[dict[str, Any]]:
-    base = Path(data_dir) if data_dir is not None else DEFAULT_LEXICON_DIR
+    base = _resolve_lexicon_base(data_dir)
     cache_key = (str(base.resolve()), _dir_signature(base, HOMONYM_FILENAMES))
     cached = _cache_get(_HOMONYM_CACHE, cache_key)
     if cached is not None:
@@ -475,9 +633,10 @@ def match_lexicon_4cot_for_book(
     max_terms: int = 24,
     *,
     data_dir: Path | None = None,
+    school_hint: str | None = None,
 ) -> dict[str, Any]:
     """Khớp thuật ngữ Từ điển 4 cột & cảnh báo đồng danh ĐÚNG trường phái của sách."""
-    subject = resolve_subject(book_id)
+    subject = resolve_subject(book_id, school_hint=school_hint)
     allowed_schools = set(subject["school_tags"])
     if not allowed_schools or not isinstance(text_sample, str) or not text_sample.strip() or max_terms <= 0:
         return {"terms": [], "homonym_warnings": []}

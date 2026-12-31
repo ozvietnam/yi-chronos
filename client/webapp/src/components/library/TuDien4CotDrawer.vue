@@ -31,7 +31,16 @@ const SCHOOL_LABELS = {
   mai_hoa: "Mai Hoa",
   luc_hao: "Lục Hào",
   ky_mon: "Kỳ Môn Độn Giáp",
+  dai_luc_nham: "Đại Lục Nhâm",
+  thai_at: "Thái Ất Thần Số",
   ha_lac: "Hà Lạc",
+  hoang_cuc: "Hoàng Cực Kinh Thế",
+  thiet_ban: "Thiết Bản Thần Số",
+  phong_thuy: "Phong Thủy",
+  trach_nhat: "Trạch Nhật",
+  dong_y_van_khi: "Đông Y · Ngũ Vận Lục Khí",
+  nhan_tuong_hoc: "Nhân Tướng Học",
+  than_so: "Thần Số học",
 };
 
 function schoolNames(tags) {
