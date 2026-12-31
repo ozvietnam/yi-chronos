@@ -15,6 +15,10 @@ CAO khi hai mắt CÙNG chỉ một tạng. Iron #9: đọc để DƯỠNG–PH�
 """
 from __future__ import annotations
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 
 def _norm_hanh(e: str) -> str:
@@ -54,7 +58,8 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
         from engine.dong_y.health_monthly_view import build_monthly_health_view
         from engine.dong_y.ngu_van_luc_khi import compute_ngu_van_luc_khi
     except Exception as e:                       # engine thiếu → mắt này 'nhắm', vẫn trả mắt kia
-        out["error"] = repr(e)
+        logger.warning("mat_bat_tu import lỗi: %s", e)
+        out["error"] = "Tạm thời chưa nạp được phần Bát Tự / Đông y."
         return out
     try:
         st = cast_bat_tu(birth_datetime_local=birth_datetime_local, timezone=timezone, gender=gender)
@@ -87,7 +92,8 @@ def mat_bat_tu(birth_datetime_local: str, gender: str = "nam", *,
                           "canh_bao": rd.get("luc_dam_canh_bao")}
         out["available"] = True
     except Exception as e:
-        out["error"] = repr(e)
+        logger.warning("mat_bat_tu tính toán lỗi: %s", e)
+        out["error"] = "Tạm thời chưa tính được phần Bát Tự / Đông y."
     return out
 
 

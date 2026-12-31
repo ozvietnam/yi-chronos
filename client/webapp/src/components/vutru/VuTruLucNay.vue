@@ -11,7 +11,7 @@ import { computed, ref, watch } from "vue";
 import { ArrowRight } from "lucide-vue-next";
 
 import { chupLuc } from "../../lib/api";
-import { muiCua } from "../../lib/dongHo.js";
+import { muiCua, resolvePersonTimezone } from "../../lib/dongHo.js";
 import { activePerson } from "../../stores/userDataStore.js";
 import ChiemNghiem from "./ChiemNghiem.vue";
 import QueHinh from "./QueHinh.vue";
@@ -121,9 +121,7 @@ async function chupLucSinh() {
   if (!at) return;
   dangChupSinh.value = true;
   try {
-    const timezone = nguoi.timezone && nguoi.timezone !== "Asia/Ho_Chi_Minh"
-      ? nguoi.timezone
-      : muiCua(at);
+    const timezone = resolvePersonTimezone(nguoi, at);
     const kq = await chupLuc({ at, timezone });
     if (lan === lanGoi) sinh.value = kq; // đổi người giữa chừng thì bỏ câu trả lời về trễ
   } catch {

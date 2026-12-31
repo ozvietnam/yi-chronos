@@ -30,11 +30,18 @@ describe("TietKhiCompass", () => {
     expect(host.querySelector("svg.tk-wheel").getAttribute("role")).toBe("group");
     expect(host.querySelectorAll(".tk-active-dot").length).toBe(1);
     expect(host.querySelector(".tk-detail").textContent).toContain("Đông Chí");
+    expect(host.querySelector(".tk-home-btn")).toBeNull();
 
     wedges[0].dispatchEvent(new Event("click"));
     await nextTick();
     expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 1");
     expect(host.querySelector(".tk-detail").textContent).toContain("Thói quen mùa 1");
+    expect(host.querySelector(".tk-home-btn")?.textContent.trim()).toBe("Về tiết hiện hành");
+
+    host.querySelector(".tk-home-btn").click();
+    await nextTick();
+    expect(host.querySelector(".tk-detail").textContent).toContain("Đông Chí");
+    expect(host.querySelector(".tk-home-btn")).toBeNull();
 
     wedges[5].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await nextTick();
@@ -58,6 +65,9 @@ describe("TietKhiCompass", () => {
     // Sạch màu tím AI và mã máy
     const src = fs.readFileSync(path.resolve(__dirname, "TietKhiCompass.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toContain("var(--hanh-moc");
+    expect(src).toContain("var(--hanh-thuy");
+    expect(src).toContain("prefers-reduced-motion: reduce");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
 
     app.unmount();

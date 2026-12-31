@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-titchener-1896-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ An Outline of Psychology (Edward B. Titchener, 1896) về cảm xúc gắn mạch–thở–cơ, ánh mắt theo chú ý, tâm trạng vs cảm xúc, giá trị đúng mực của biểu cảm, đa dạng cá nhân và tự quán sát nhẹ nhàng.",
+  "monographs": [
+    {
+      "slug": "titchener-01-emotion-body",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cảm xúc luôn đổi mạch, thở và cơ",
+      "title_zh": "Chapter IX · Nature of Emotion",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We find, as a matter of fact, that every emotion brings with it changes in pulse, respiration, volume and muscular strength.",
+      "summary_vi": "Titchener tóm gọn kết quả thực nghiệm thế kỷ XIX chỉ trong một câu rõ ràng: mỗi cảm xúc đều đi kèm thay đổi đồng thời về mạch đập, nhịp thở và trương lực cơ. Đối chiếu Quản Tử · Nội Nghiệp (#29), đó chính là nền tảng khoa học cho lời nhắc tâm tĩnh khí lý.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Vì cả cơ thể cùng phản ứng tức thời, không nên tách rời biểu cảm khuôn mặt khỏi thể trạng lúc ngủ thiếu hay vận động mạnh.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    },
+    {
+      "slug": "titchener-02-gaze-attention",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ánh mắt tự quay theo sự chú ý",
+      "title_zh": "Chapter VI · Conation and Attention",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I turn my eyes directly upon anything that catches my attention in the visual field, and so bring the particular object upon the spot of clearest vision, without realising that I am moving my eyes or why I am moving them.",
+      "summary_vi": "Ánh mắt hiếm khi đứng yên vô thức — nó tự động hướng về nơi tâm trí đang đặt sự chú ý. Kết nối sang Quản Tử (#29) về nhĩ mục bất dâm và tinh tương chí định: giảm xao nhãng môi trường giúp ánh mắt tự nhiên an định và sáng rõ hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Đảo mắt nhanh trong môi trường ồn ào hoặc trước màn hình nhiều ánh sáng là phản xạ tự nhiên, không chứng tỏ sự thiếu trung thực.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    },
+    {
+      "slug": "titchener-03-mood-vs-emotion",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không đặt khung cứng cho tâm trạng",
+      "title_zh": "Chapter IX · Mood and Emotion",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We cannot say that a mood lasts for a week, and an emotion for a day ; or that a passion exhausts us in five minutes, and an emotion in five hours.",
+      "summary_vi": "Một cảnh báo thực nghiệm sắc sảo: không tồn tại chiếc đồng hồ cố định để phân định tâm trạng, cảm xúc hay tính khí. Mỗi người phục hồi với nhịp độ riêng tùy sức khỏe, giấc ngủ và câu chuyện đời sống — do đó tuyệt đối không dán nhãn một ngày khó ở thành bản tính cả đời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Hãy quan sát xu hướng qua nhiều tuần và lắng nghe câu chuyện thật thay vì kết luận trong một buổi gặp ngắn.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    },
+    {
+      "slug": "titchener-04-value-of-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giá trị đúng mực của việc đọc biểu cảm",
+      "title_zh": "Chapter IX · Expression of Emotions",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The observation of the various forms of expression is of psychological value (2) in that it helps us to analyse and reconstruct a particular emotion ; we know what sort of organic sensations to look for and take account of.",
+      "summary_vi": "Titchener đặt lại đúng vai trò khiêm tốn của quan sát biểu cảm: nó không dùng để bói toán hay phán xét, mà giúp ta nhận ra những cảm giác cơ thể (hơi thở gấp, vai co, hàm nghiến) để tự hiểu trạng thái mình rõ hơn và chăm sóc kịp thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Mọi phân tích biểu cảm đều chỉ là gợi ý tham khảo mềm, không thay thế đối thoại trực tiếp và tôn trọng lẫn nhau.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    },
+    {
+      "slug": "titchener-05-individual-variety",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Mỗi con người là một tổ hợp riêng",
+      "title_zh": "Chapter XV · Individual Differences",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Differences of mental constitution show themselves in differences of character, temperament, ability, preferred employment, etc.",
+      "summary_vi": "Không có một khuôn mẫu duy nhất cho tất cả mọi người: sự khác biệt về năng lực, khí chất và sở thích rất đa dạng. Đặt cạnh lời nhắc chấp nhất, bất vi vật sử trong Quản Tử (#29), vẻ đẹp của tự quán sát nằm ở việc hiểu rõ thế mạnh riêng của mình thay vì so sánh ngoại hình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Đa dạng về gương mặt, giọng nói hay tính cách là điều bình thường và quý giá trong mọi tập thể lành mạnh.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    },
+    {
+      "slug": "titchener-06-calm-self-observation",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự quán sát không cần gồng căng",
+      "title_zh": "Chapter I · Careful Introspection",
+      "primary_source_url": "https://archive.org/details/cu31924032305306",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The observer will be apt to interrupt his introspection, asking himself whether he is carrying out instructions, whether his attention is at full strain, what is the meaning of this or that condition of the experiment, etc.",
+      "summary_vi": "Khép lại cột mốc tròn 30/30 ấn phẩm (15 Á Đông · 15 Phương Tây), Titchener nhắc một điều vô cùng thực tế: tự quan sát mà quá gồng mình soi xét từng cử chỉ sẽ chỉ làm tâm thêm rối. Hãy giữ sự nhẹ nhàng của Nội Nghiệp (#29) — thở đều, ngủ đủ, sống chân thành và tự rèn từng thói quen nhỏ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Edward B. Titchener, 1896, Internet Archive). Chỉ dùng để hiểu mối liên hệ giữa chú ý, ánh mắt, hơi thở, tâm trạng và phép tự quán sát điềm tĩnh — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Thực hành 7 ngày: dành 2 phút yên tĩnh mỗi ngày quan sát hơi thở tự nhiên mà không cố chấm điểm hay gồng mình thay đổi mọi thứ cùng lúc.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Cornell / New York, 1896 · Internet Archive)",
+        "authors_vi": "Edward Bradford Titchener (1867–1927) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Sự chú ý dẫn hướng ánh mắt, cảm xúc làm đổi mạch–hơi thở–trương lực cơ, và tâm trạng khác nhau rất xa theo thời lượng và bối cảnh.",
+        "polemical_target_vi": "Sự nhầm lẫn giữa cảm xúc thoáng qua với bản tính bền vững hoặc gượng ép quá mức khi tự quan sát bản thân."
+      }
+    }
+  ]
+}

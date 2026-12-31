@@ -6,12 +6,7 @@
  */
 import { computed, ref, onMounted } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
-import { muiCua } from "../lib/dongHo.js";
-
-function resolvePersonTimezone(person) {
-  const tz = person?.timezone;
-  return tz && tz !== "Asia/Ho_Chi_Minh" ? tz : muiCua(person?.birth_datetime_local);
-}
+import { resolvePersonTimezone } from "../lib/dongHo.js";
 
 function buildCdkPersonPayload(person) {
   if (!person) return null;

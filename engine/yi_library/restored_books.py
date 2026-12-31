@@ -244,6 +244,8 @@ BOOK_TITLES = {
     "nhan-tuong-james-sully-1902-pd": "Tâm Lý Học Tiếng Cười — James Sully (1902 · Internet Archive)",
     "nhan-tuong-luan-ngu-thai-ba-pd": "Luận Ngữ · Thái Bá Đệ Bát — Dung Mạo, Sắc Diện & Thanh Khí (Wikisource)",
     "nhan-tuong-scripture-1902-pd": "Ngữ Âm Thực Nghiệm — Edward W. Scripture (1902 · Internet Archive)",
+    "nhan-tuong-le-ky-ngoc-tao-pd": "Lễ Ký · Ngọc Tảo — Cửu Dung, Ôn Hòa & Ngọc Sắc (Wikisource)",
+    "nhan-tuong-mosso-1896-pd": "Sinh Lý Cảm Xúc — Angelo Mosso (1896 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -337,6 +339,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-james-sully-1902-pd": "Nhân Tướng Học",
     "nhan-tuong-luan-ngu-thai-ba-pd": "Nhân Tướng Học",
     "nhan-tuong-scripture-1902-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-ngoc-tao-pd": "Nhân Tướng Học",
+    "nhan-tuong-mosso-1896-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
