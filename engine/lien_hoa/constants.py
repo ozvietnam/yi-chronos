@@ -107,5 +107,5 @@ DOT_COUNT_BY_HAO = {
 
 KHONG_THOI_COUNT_BY_DOT = {1: 5, 2: 9, 3: 13}
 
-SOURCE_REF = "Liên Hoa Độn Pháp (thư viện sách/LIENHOADON.pdf)"
+SOURCE_REF = "Liên Hoa Độn Pháp"
 METHOD_ID = "lien_hoa_don_v1"
