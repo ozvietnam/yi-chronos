@@ -118,7 +118,7 @@ function printReport() {
         <button class="btn-primary" @click="generate" :disabled="loading">
           {{ loading ? "Đang lập…" : "Lập báo cáo" }}
         </button>
-        <p v-if="error" class="err">{{ error }}</p>
+        <p v-if="error" class="err" role="alert">{{ error }}</p>
       </div>
 
       <!-- Report -->

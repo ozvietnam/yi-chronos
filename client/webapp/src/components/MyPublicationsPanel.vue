@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
 
     <p v-if="loading" class="pub-loading">Đang tải…</p>
     <p v-if="notice" class="pub-notice">{{ notice }}</p>
-    <p v-if="error" class="pub-error">{{ error }}</p>
+    <p v-if="error" class="pub-error" role="alert">{{ error }}</p>
     <p v-if="!loading && !visiblePublications.length" class="pub-empty">
       Chưa có bài nào. Hãy mở mục Sổ tay chuyên sâu hoặc Tử Vi để soạn bài đầu tiên.
     </p>
