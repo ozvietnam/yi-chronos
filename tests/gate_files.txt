@@ -298,6 +298,7 @@ tests/test_ve_hinh_tu_vi_toan_thu.py
 tests/test_version_contract.py
 tests/test_vong_trang_sinh.py
 tests/test_vu_tru_luc.py
+tests/test_w109_pd_nongzhengquanshu_xumingyileian.py
 tests/test_w10_pd_tammenh_tinhhoc.py
 tests/test_w11_pd_dichlam_tammenh.py
 tests/test_w12_pd_tinhtong_lucnham.py
