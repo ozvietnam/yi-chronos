@@ -16,8 +16,11 @@ describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Lu�
     const tabs = [...host.querySelectorAll("button.nn-tab")];
     expect(tabs.length).toBe(3);
 
-    // Mặc định Ngũ Nhạc: 5 điểm
+    // Mặc định Ngũ Nhạc: 5 điểm, role="group", ký hiệu viết tắt không trùng nhau
+    expect(host.querySelector("svg.nn-map")?.getAttribute("role")).toBe("group");
     expect(host.querySelectorAll(".nn-node").length).toBe(5);
+    const nhacShorts = [...host.querySelectorAll(".nn-dot-txt")].map((el) => el.textContent.trim());
+    expect(new Set(nhacShorts).size).toBe(5);
     expect(host.textContent).toContain("Nam Nhạc (Hành Sơn)");
 
     // Chọn Mũi (Trung Nhạc)
@@ -25,10 +28,12 @@ describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Lu�
     await nextTick();
     expect(host.textContent).toContain("Trung Nhạc (Tung Sơn)");
 
-    // Chuyển Tứ Độc: 4 điểm
+    // Chuyển Tứ Độc: 4 điểm, ký hiệu viết tắt không trùng nhau
     tabs[1].click();
     await nextTick();
     expect(host.querySelectorAll(".nn-node").length).toBe(4);
+    const docShorts = [...host.querySelectorAll(".nn-dot-txt")].map((el) => el.textContent.trim());
+    expect(new Set(docShorts).size).toBe(4);
     expect(host.textContent).toContain("Hoài (Sông Hoài)");
     [...host.querySelectorAll("button.nn-pill")].find((b) => b.textContent.trim() === "Miệng").click();
     await nextTick();
