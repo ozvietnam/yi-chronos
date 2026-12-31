@@ -17,7 +17,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Đọc Lavater như một tấm gương soi lại thói quen phán xét vội vàng của tâm trí con người, không phải cẩm nang chấm điểm người khác.",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
@@ -27,15 +27,15 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 2 · Vùng trán: Từ mỹ từ văn học đến giải phẫu cơ",
-      "title_zh": "Lavater · On the Forehead",
+      "title_zh": "Herder (dẫn trong Preface) · On the Forehead",
       "primary_source_url": "https://www.gutenberg.org/ebooks/57030",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "I can conceive no spectator to whom the forehead can appear uninteresting. Here all the graces revel, or all the Cyclops thunder! Nature has left it bare, that, by it, the countenance may be enlightened or darkened.",
-      "summary_vi": "Lavater ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động. Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.",
+      "summary_vi": "Triết gia Đức Johann Gottfried Herder (được Lavater dẫn trong Lời tựa bản 1817) ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động (câu liền kề sau đoạn trích). Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.",
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Trán cao hay thấp, rộng hay hẹp là biến thiên di truyền hoàn toàn bình thường — không dự báo trí thông minh hay địa vị xã hội.",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
@@ -45,15 +45,15 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 3 · Sống mũi: Cùng ẩn dụ 'Ngọn núi' Đông – Tây",
-      "title_zh": "Lavater · The Nose as a Mountain",
+      "title_zh": "Herder (dẫn trong Preface) · The Nose as a Mountain",
       "primary_source_url": "https://www.gutenberg.org/ebooks/57030",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "The nose imparts solidity and unity to the whole countenance. It is the mountain that shelters the fair vales beneath.",
-      "summary_vi": "Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **Lavater ở Thụy Sĩ gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.",
+      "summary_vi": "Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **triết gia Đức Johann Gottfried Herder (được trích trong Lời tựa bản 1817) gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.",
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Nghiên cứu *Ward et al. (2018)* cho thấy chụp selfie gần (~30 cm) làm sống mũi nhìn rộng hơn khoảng 30% — tuyệt đối không phán đoán dáng mũi qua ảnh cận!",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
@@ -63,7 +63,7 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 4 · Đôi mắt: 'Cửa sổ tâm hồn' & giới hạn tĩnh",
-      "title_zh": "Lavater · Eyes as Windows of the Soul",
+      "title_zh": "Herder (dẫn trong Preface) · Eyes as Windows of the Soul",
       "primary_source_url": "https://www.gutenberg.org/ebooks/57030",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "The eyes, considered only as tangible objects, are by their form the windows of the soul, the fountains of light and life. Mere feeling would discover that their size and globular shape are not unmeaning.",
@@ -71,7 +71,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Giữ ánh mắt thư thả khi lắng nghe là thói quen rèn luyện được — không nên gán nhãn cứng lên bất kỳ dáng mắt bẩm sinh nào.",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
@@ -81,15 +81,15 @@
       "kind": "CLASSICAL_CHAPTER",
       "school": "nhan_tuong_hoc",
       "title_vi": "Chương 5 · Lời nói là bức tranh của tâm",
-      "title_zh": "Lavater · Words Are the Pictures of the Mind",
+      "title_zh": "Herder (dẫn trong Preface) · Words Are the Pictures of the Mind",
       "primary_source_url": "https://www.gutenberg.org/ebooks/57030",
       "source_license_spdx": "PUBLIC-DOMAIN",
       "source_quote_zh": "Words are the pictures of the mind. We judge of the host by the portal. He holds the flaggon of truth, of love, and endearing friendship.",
-      "summary_vi": "Lại thêm một câu danh ngôn xuyên lục địa: **Lavater viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.",
-      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Đoạn gốc ngay sau có câu ẩn dụ khá chủ quan về chiếc cằm — bản biên tập cố ý dừng lại ở *Lời nói là bức tranh của tâm* và phản biện mọi định kiến về môi/cằm.",
+      "summary_vi": "Lại thêm một câu danh ngôn xuyên lục địa: **Herder (được trích trong Lời tựa bản 1817) viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Chính tả gốc bản 1817 viết \"flaggon\" [sic] (hiện nay: flagon). Đoạn gốc ngay sau ba câu trích có nhận định chủ quan về chiếc cằm — bản biên tập dừng lại trước đoạn đó và phản biện mọi định kiến về môi/cằm.",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
@@ -107,7 +107,7 @@
       "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân. Đây là bài học khép lại trọn bộ 10 ấn phẩm của Viện Nhân Tướng Thực Chứng: trân trọng di sản cổ thư Đông – Tây, giữ vững khoa học thực chứng và **luôn đặt Tâm đức – Hành vi lên trên Hình tướng**.",
       "author_context": {
         "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-        "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+        "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
         "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
         "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định."
       }
