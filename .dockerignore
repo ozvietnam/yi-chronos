@@ -124,7 +124,7 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 34 ấn phẩm PDF công cộng (~22,1 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 38 ấn phẩm PDF công cộng (~22,88 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/nhan-tuong-*.pdf
@@ -135,10 +135,14 @@ data/published/*
 !data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf
 !data/published/chu-dich-tham-dong-khe-v1.0.pdf
 !data/published/dao-tang-tu-vi-dau-so-v1.0.pdf
+!data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf
 !data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf
+!data/published/hoang-de-81-nan-kinh-v1.0.pdf
+!data/published/hoang-de-trach-kinh-v1.0.pdf
 !data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf
 !data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf
 !data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf
+!data/published/linh-ky-kinh-125-que-v1.0.pdf
 !data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf
 !data/published/so-tay-phep-an-tu-vi-v1.0.pdf
 !data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf
