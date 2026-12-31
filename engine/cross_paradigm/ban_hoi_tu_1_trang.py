@@ -8,6 +8,7 @@ Gom tín hiệu thật từ nhiều trường phái độc lập (`Bát Tự`, `
 """
 from __future__ import annotations
 
+import math
 from typing import Any, Optional
 
 from engine.cross_paradigm._common import (
@@ -63,22 +64,26 @@ def _extract_bat_tu_summary(bt_state: Optional[dict[str, Any]]) -> Optional[dict
         pct = (nh.get("do_vuong") or {}).get("ty_le_phe_minh")
     dt_el = str((bt_state.get("dung_than") or {}).get("dung_than_element") or "").strip().lower()
     dm_el = str(dm.get("element") or "").strip().lower()
-    is_balanced = isinstance(pct, (int, float)) and 40.0 <= float(pct) <= 55.0
-    direction = (
-        "can_bang"
-        if is_balanced
-        else ("can_tiet_giam" if (isinstance(pct, (int, float)) and float(pct) > 55.0) else "can_boi_duong")
+    is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool) and math.isfinite(pct)
+    direction: Optional[str] = (
+        None
+        if not is_pct
+        else (
+            "can_bang"
+            if 40.0 <= float(pct) <= 55.0
+            else ("can_tiet_giam" if float(pct) > 55.0 else "can_boi_duong")
+        )
     )
     return {
         "school": "Bát Tự",
         "direction": direction,
         "dm_element": dm_el,
         "dung_than_element": dt_el,
-        "self_party_pct": round(float(pct), 1) if isinstance(pct, (int, float)) else None,
+        "self_party_pct": round(float(pct), 1) if is_pct else None,
         "detail": (
             f"Nhật chủ hành {dm_el or '?'}, phe mình {float(pct):.1f}%"
             + (f", hành điều tiết gợi ý: {dt_el}" if dt_el else "")
-            if isinstance(pct, (int, float))
+            if is_pct
             else f"Nhật chủ hành {dm_el or '?'}"
         ),
     }
@@ -194,7 +199,7 @@ def build_ban_hoi_tu_1_trang(
                 "phai": ["Bát Tự", "Tử Vi"],
                 "noi_dung": f"Cả hai môn cùng hướng '{bt['direction'].replace('_', ' ')}': {bt['detail']} · {tv['detail']}.",
             })
-        else:
+        elif cc == CONCORD_DI:
             khac_biet_va_ly_do.append({
                 "chu_de": "Nhịp năng lượng nền (Bát Tự ↔ Tử Vi)",
                 "muc_do": CONCORD_DI,
@@ -204,6 +209,14 @@ def build_ban_hoi_tu_1_trang(
                     "Bát Tự đo tỷ trọng 5 hành quanh Can ngày (năng lượng tiên thiên), còn Tử Vi đọc tổ hợp "
                     "chính/sát tinh tại cung Mệnh (cách vận hành 12 cung); lệch nhau là bình thường — giữ cả hai."
                 ),
+            })
+        else:
+            khac_biet_va_ly_do.append({
+                "chu_de": "Nhịp năng lượng nền (Bát Tự ↔ Tử Vi)",
+                "muc_do": CONCORD_MOT,
+                "goc_nhin_a": f"Bát Tự: {bt['detail']}",
+                "goc_nhin_b": f"Tử Vi: {tv['detail']}",
+                "ly_do": "Chưa có tỷ lệ phe mình hợp lệ của Bát Tự để so hướng — giữ nguyên cả hai tóm tắt độc lập.",
             })
 
         # Đối chiếu hành nền / cục (nếu cả 2 rõ)
