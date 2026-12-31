@@ -138,7 +138,7 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 61 ấn phẩm PDF công cộng (~26,73 MiB / 28.026.392 B, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 62 ấn phẩm PDF công cộng (~26,81 MiB / 28.116.699 B, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/balliett-philosophy-of-numbers-v2.0.pdf
@@ -185,6 +185,7 @@ data/published/*
 !data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
+!data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
 !data/published/quy-coc-tu-toan-ban-v1.0.pdf
 !data/published/so-tay-phep-an-tu-vi-v1.0.pdf
 !data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf
