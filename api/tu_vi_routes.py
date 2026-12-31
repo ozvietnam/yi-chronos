@@ -1154,7 +1154,8 @@ def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Opt
     try:
         person.tu_hoa_phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        raise HTTPException(422, str(e))
+        logger.warning("tu_vi nguoi_doc_sau tu_hoa_phai loi dau vao: %s", str(e)[:200])
+        raise HTTPException(422, "Phái Tứ Hóa không hợp lệ.")
     return user, person
 
 

@@ -24,7 +24,9 @@ from engine.bat_tu.constants import EARTHLY_BRANCHES, HEAVENLY_STEMS
 from engine.bat_tu.nguyen_ly_do import do as do_vong_8
 from engine.bat_tu.than_sat import SO_LUAT, detect_than_sat
 from engine.bat_tu.vi_du_trich_thien_tuy import KET_QUA as TTT_KQ
-from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_1 import (
+pytest.importorskip("scipy")
+
+from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_1 import (  # noqa: E402
     ANCHOR_DATE,
     ANCHOR_DAY_GZ,
     TZ_OFFSET_SEC,

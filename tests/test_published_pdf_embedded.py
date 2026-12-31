@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 23 ấn phẩm PDF công cộng (10 Nhân Tướng + 13 PDF tên tường minh) vào Docker."""
+"""Khóa nhúng đủ 26 ấn phẩm PDF công cộng (10 Nhân Tướng + 16 PDF tên tường minh) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -33,14 +33,17 @@ _EXPECTED_PDFS = (
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "toan-thu-q4-phu-thi-v1.0.pdf",
+    "kinh-dich-thuyet-van-giai-tu-v1.0.pdf",
+    "kinh-dich-kinh-truyen-thich-tu-v1.0.pdf",
+    "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
 )
 
 
-def test_twenty_three_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_twenty_six_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 23
+    assert len(_EXPECTED_PDFS) == 26
     for name in _EXPECTED_PDFS:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name

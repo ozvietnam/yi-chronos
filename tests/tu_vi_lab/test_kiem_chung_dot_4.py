@@ -20,7 +20,11 @@ from __future__ import annotations
 
 import math
 
-from scripts.tu_vi_lab import kiem_chung_dot_4 as kc4
+import pytest
+
+pytest.importorskip("scipy")
+
+from scripts.tu_vi_lab import kiem_chung_dot_4 as kc4  # noqa: E402
 
 
 def test_tn12_palace_combinatorial_topology_and_unsat_audit():

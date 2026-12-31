@@ -1,0 +1,241 @@
+{
+  "dot": 19,
+  "scope": "Hình học 360° La bàn 24 Sơn, phân bố Ngũ hành và xác suất nhảy sơn/quái theo độ lệch từ & nhiễu la bàn",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn44_geometry_360": {
+    "n_points": 36000,
+    "step_deg": 0.01,
+    "kiem_huong_half_deg": 3.0,
+    "khong_vong_half_deg": 1.5,
+    "status_counts": {
+      "chinh_huong": 21576,
+      "dai_khong_vong": 2408,
+      "kiem_huong": 12016
+    },
+    "status_pcts": {
+      "chinh_huong": 59.93,
+      "dai_khong_vong": 6.69,
+      "kiem_huong": 33.38
+    },
+    "analytic_degrees": {
+      "chinh_huong_deg": 216.0,
+      "chinh_huong_pct": 60.0,
+      "kiem_huong_deg": 120.0,
+      "kiem_huong_pct": 33.33,
+      "dai_khong_vong_deg": 24.0,
+      "dai_khong_vong_pct": 6.67,
+      "any_flagged_border_deg": 144.0,
+      "any_flagged_border_pct": 40.0
+    },
+    "sym_180_status_match_pct": 100.0,
+    "sym_180_tam_nguyen_long_match_pct": 100.0,
+    "son_24_hanh_counts": {
+      "hỏa": 4,
+      "kim": 5,
+      "mộc": 5,
+      "thổ": 6,
+      "thủy": 4
+    },
+    "son_24_tam_nguyen_long_counts": {
+      "Nhân": 8,
+      "Thiên": 8,
+      "Địa": 8
+    },
+    "son_24_loai_counts": {
+      "can": 8,
+      "chi": 12,
+      "quái": 4
+    },
+    "quai_uniform_hanh_count": 4,
+    "quai_hanh_mix": {
+      "Khảm": {
+        "count": 3,
+        "hanh_list": [
+          "thủy"
+        ],
+        "is_uniform_hanh": true
+      },
+      "Cấn": {
+        "count": 3,
+        "hanh_list": [
+          "mộc",
+          "thổ"
+        ],
+        "is_uniform_hanh": false
+      },
+      "Chấn": {
+        "count": 3,
+        "hanh_list": [
+          "mộc"
+        ],
+        "is_uniform_hanh": true
+      },
+      "Tốn": {
+        "count": 3,
+        "hanh_list": [
+          "hỏa",
+          "mộc",
+          "thổ"
+        ],
+        "is_uniform_hanh": false
+      },
+      "Ly": {
+        "count": 3,
+        "hanh_list": [
+          "hỏa"
+        ],
+        "is_uniform_hanh": true
+      },
+      "Khôn": {
+        "count": 3,
+        "hanh_list": [
+          "kim",
+          "thổ"
+        ],
+        "is_uniform_hanh": false
+      },
+      "Đoài": {
+        "count": 3,
+        "hanh_list": [
+          "kim"
+        ],
+        "is_uniform_hanh": true
+      },
+      "Càn": {
+        "count": 3,
+        "hanh_list": [
+          "kim",
+          "thổ",
+          "thủy"
+        ],
+        "is_uniform_hanh": false
+      }
+    }
+  },
+  "tn45_declination_and_noise": {
+    "n_grid_points": 36000,
+    "declination_scenarios": [
+      {
+        "key": "tphcm",
+        "label": "TP.HCM",
+        "declination_deg": -0.5,
+        "flip_son_count": 1200,
+        "flip_son_pct": 3.33,
+        "analytic_flip_son_pct": 3.33,
+        "flip_quai_count": 400,
+        "flip_quai_pct": 1.11,
+        "analytic_flip_quai_pct": 1.11
+      },
+      {
+        "key": "da_nang",
+        "label": "Đà Nẵng",
+        "declination_deg": -1.0,
+        "flip_son_count": 2400,
+        "flip_son_pct": 6.67,
+        "analytic_flip_son_pct": 6.67,
+        "flip_quai_count": 800,
+        "flip_quai_pct": 2.22,
+        "analytic_flip_quai_pct": 2.22
+      },
+      {
+        "key": "ha_noi",
+        "label": "Hà Nội",
+        "declination_deg": -1.5,
+        "flip_son_count": 3600,
+        "flip_son_pct": 10.0,
+        "analytic_flip_son_pct": 10.0,
+        "flip_quai_count": 1200,
+        "flip_quai_pct": 3.33,
+        "analytic_flip_quai_pct": 3.33
+      },
+      {
+        "key": "bien_bac",
+        "label": "Cao Bằng / Lạng Sơn",
+        "declination_deg": -2.0,
+        "flip_son_count": 4800,
+        "flip_son_pct": 13.33,
+        "analytic_flip_son_pct": 13.33,
+        "flip_quai_count": 1600,
+        "flip_quai_pct": 4.44,
+        "analytic_flip_quai_pct": 4.44
+      },
+      {
+        "key": "tham_chieu_3",
+        "label": "Tham chiếu lệch 3°",
+        "declination_deg": -3.0,
+        "flip_son_count": 7200,
+        "flip_son_pct": 20.0,
+        "analytic_flip_son_pct": 20.0,
+        "flip_quai_count": 2400,
+        "flip_quai_pct": 6.67,
+        "analytic_flip_quai_pct": 6.67
+      },
+      {
+        "key": "tham_chieu_5",
+        "label": "Tham chiếu lệch 5°",
+        "declination_deg": -5.0,
+        "flip_son_count": 12000,
+        "flip_son_pct": 33.33,
+        "analytic_flip_son_pct": 33.33,
+        "flip_quai_count": 4000,
+        "flip_quai_pct": 11.11,
+        "analytic_flip_quai_pct": 11.11
+      }
+    ],
+    "gaussian_compass_noise": {
+      "seed": 42,
+      "n_samples_per_sigma": 20000,
+      "rows": [
+        {
+          "sigma_deg": 1.0,
+          "n_samples": 20000,
+          "flip_son_count": 1061,
+          "flip_son_pct": 5.3,
+          "approx_theory_son_pct": 5.32,
+          "flip_quai_count": 366,
+          "flip_quai_pct": 1.83,
+          "approx_theory_quai_pct": 1.77,
+          "flip_son_given_flagged_pct": 13.29,
+          "flip_son_given_chinh_huong_pct": 0.01
+        },
+        {
+          "sigma_deg": 2.0,
+          "n_samples": 20000,
+          "flip_son_count": 2080,
+          "flip_son_pct": 10.4,
+          "approx_theory_son_pct": 10.64,
+          "flip_quai_count": 720,
+          "flip_quai_pct": 3.6,
+          "approx_theory_quai_pct": 3.55,
+          "flip_son_given_flagged_pct": 23.83,
+          "flip_son_given_chinh_huong_pct": 1.32
+        },
+        {
+          "sigma_deg": 3.0,
+          "n_samples": 20000,
+          "flip_son_count": 3189,
+          "flip_son_pct": 15.95,
+          "approx_theory_son_pct": 15.96,
+          "flip_quai_count": 1099,
+          "flip_quai_pct": 5.5,
+          "approx_theory_quai_pct": 5.32,
+          "flip_son_given_flagged_pct": 31.37,
+          "flip_son_given_chinh_huong_pct": 5.75
+        },
+        {
+          "sigma_deg": 5.0,
+          "n_samples": 20000,
+          "flip_son_count": 5294,
+          "flip_son_pct": 26.47,
+          "approx_theory_son_pct": 26.6,
+          "flip_quai_count": 1730,
+          "flip_quai_pct": 8.65,
+          "approx_theory_quai_pct": 8.87,
+          "flip_son_given_flagged_pct": 39.32,
+          "flip_son_given_chinh_huong_pct": 17.76
+        }
+      ]
+    }
+  }
+}
