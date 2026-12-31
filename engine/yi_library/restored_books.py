@@ -775,7 +775,11 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         if line.startswith("- ") or line.startswith("* "):
             items: list[str] = []
-            while i < len(lines) and (lines[i].startswith("- ") or lines[i].startswith("* ")):
+            while (
+                i < len(lines)
+                and (lines[i].startswith("- ") or lines[i].startswith("* "))
+                and not _is_md_hr(lines[i])
+            ):
                 items.append(f"<li>{_escape_inline_md(lines[i][2:].strip())}</li>")
                 i += 1
             blocks.append(f"<ul>{''.join(items)}</ul>")
@@ -883,7 +887,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
     md_text = content_path.read_text(encoding="utf-8")
     digest = hashlib.sha256(
-        f"v2|{title}|{author}|{md_text}".encode("utf-8")
+        f"v3|{title}|{author}|{md_text}".encode("utf-8")
     ).hexdigest()[:16]
 
     cache_dir = Path(tempfile.gettempdir()) / "yi_restored_pdf_cache"

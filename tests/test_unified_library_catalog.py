@@ -403,6 +403,12 @@ def test_markdown_to_safe_pdf_html_renders_horizontal_rules():
     assert "--" in html_out
     assert "hr {" in html_out
 
+    list_hr = restored_books._markdown_to_safe_pdf_html("T", "S", "- mục 1\n- - -\n- mục 2\n* * *\n* mục 3")
+    assert list_hr.count("<hr />") == 2
+    assert "<li>- -</li>" not in list_hr
+    assert "<li>* *</li>" not in list_hr
+    assert list_hr.count("<li>mục ") == 3
+
 
 def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
     import time
