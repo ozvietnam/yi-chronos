@@ -6,7 +6,7 @@
 
 ## Bối Cảnh Biên Soạn & Tinh Thần Chấn Chỉnh Môn Trạch Nhật Thế Kỷ XIX
 
-Giữa thế kỷ XIX, trước thực trạng các sách thông thư lưu truyền đầy rẫy thần sát giả mạo khiến người đời sa vào mê tín (*treo quan tài nhiều năm không chôn vì sợ kỵ tháng kỵ tuổi, đặt hàng trăm thần sát dọa dân*), nhà thiên văn học **Nam Bỉnh Cát** *(tác giả nhiều công trình lịch toán)* cùng các giáo thụ mệnh khóa học ở **Quan Tượng Giám** *(Lý Kiện Mô · Lưu Tuấn Hỗ · Lâm Căng Uyên · Thôi Hán Triết · Kim Tế Chính · Kim Tái Lâm)* cho soạn bộ **Tuyển Trạch Kỷ Yếu (1867)** với ba trục lập trường dứt khoát:
+Giữa thế kỷ XIX, trước thực trạng các sách thông thư lưu truyền đầy rẫy thần sát giả mạo khiến người đời sa vào mê tín (*treo quan tài nhiều năm không chôn vì sợ kỵ tháng kỵ tuổi, đặt hàng trăm thần sát dọa dân*), nhà thiên văn học **Nam Bỉnh Cát** *(tác giả nhiều công trình lịch toán)* cùng các vị Vựng Biên tại **Quan Tượng Giám** *(gồm cựu Quan Tượng Giám Chính · Giám Mục Quan · Huấn Đạo và Kiêm Mệnh Khóa Học Giáo Thụ: Lý Kiện Mô · Lưu Tuấn Hỗ · Lâm Căng Uyên · Thôi Hán Triết · Kim Tế Chính · Kim Tái Lâm)* cho soạn bộ **Tuyển Trạch Kỷ Yếu (1867)** với ba trục lập trường dứt khoát:
 
 - **Trả Trạch Nhật về bản chất «Kính Thiên Tuân Thời» thay cho mê tín cầu phúc:** Ngay thiên *Bản Nguyên*, tác giả dẫn *Kinh Lễ* và *Tả Truyện* khẳng định cổ nhân xem ngày giờ để **không dám tự chuyên trước Đạo Trời** và hài hòa khí tiết trị sự (*từ tế tự · triều hạ · phong sách tới dân gian*); ai bảo *«làm đúng giờ này ắt phát tài, trái giờ kia ắt tai vạ»* chỉ là lời uốn cong của thuật sĩ.
 - **Khảo chứng từ «Hiệp Kỷ Biện Ngụy» tới thiên văn thực đo:** Khác với những tập tục thư cóp nhặt, sách dẫn trực tiếp bộ khâm định **Hiệp Kỷ Biện Ngụy** *(đời Thanh Càn Long)*, **Đường Thư · Lã Tài truyện**, tấu sớ **Ngô Cảnh Loan** và lịch đo thực tế **Thời Hiến Thư** để **xóa bỏ 38 thần sát vô căn cứ**, sửa hàng loạt lỗi sai trong *Thiên Cơ Đại Yếu* và *Hiệp Cát Thông Nghĩa*.
@@ -23,7 +23,9 @@ Nửa đầu **Thượng Biên** dựng lại bộ khung lý thuyết căn bản
 - **Hà Đồ Tròn (Lịch Số) & Lạc Thư Vuông (Địa Lý · Cửu Trù):** *Hà Đồ* bảy trước sáu sau, tám trái chín phải chủ ngôi sao và lịch pháp; *Lạc Thư* đội 9 đạp 1, trái 3 phải 7 chủ đất đai Cửu Trù — làm kinh vĩ biểu lý cho Bát Quái Tiên Thiên *(thuận Càn tới Đoài, nghịch Tốn tới Khôn)* và Hậu Thiên.
 - **Hồn Thiên Nạp Giáp & Nạp Giáp Tịnh Âm Dương:**
 - **6 Hào Trang Quái (từ dưới lên):** *Càn Kim Giáp Tý ngoại Nhâm Ngọ · Khảm Thủy Mậu Dần ngoại Mậu Thân · Cấn Thổ Bính Thìn ngoại Bính Tuất · Chấn Mộc Canh Tý ngoại Canh Ngọ · Tốn Mộc Tân Sửu ngoại Tân Mùi · Ly Hỏa Kỷ Mão ngoại Kỷ Dậu · Khôn Thổ Ất Mùi ngoại Quý Sửu · Đoài Kim Đinh Tỵ ngoại Đinh Hợi*.
-- **Tịnh Âm · Tịnh Dương cho Địa Lý 24 Sơn (Nhất Quái Thống Tam Sơn):** **Dương** gồm *Càn (Tuất · Hợi) · Giáp, Khảm (Nhâm · Quý) · Thân · Thìn, Ly (Bính · Đinh) · Dần · Tuất, Khôn (Mùi · Thân) · Ất*; **Âm** gồm *Cấn (Sửu · Dần) · Bính, Chấn (Giáp · Ất) · Hợi · Mùi, Đoài (Canh · Tân) · Tỵ · Sửu, Tốn (Thìn · Tỵ) · Tân* *(riêng Mậu Kỷ trung ương gửi Bính/Đinh hoặc Cấn/Khôn khi xét Bất Tương)*.
+- **Nạp Giáp Tịnh Âm · Tịnh Dương Tách Bạch Với Nhất Quái Thống Tam Sơn (24 Sơn):**
+- **Nạp Giáp Tịnh Âm · Tịnh Dương:** **Dương (12 sơn)** gồm *Càn nạp Giáp, Khảm nạp Quý · Thân · Thìn, Ly nạp Nhâm · Dần · Tuất, Khôn nạp Ất*; **Âm (12 sơn)** gồm *Cấn nạp Bính, Chấn nạp Canh · Hợi · Mùi, Đoài nạp Đinh · Tỵ · Sửu, Tốn nạp Tân*.
+- **Nhất Quái Thống Tam Sơn (Chia 24 Sơn Theo Từng Cung Địa Lý):** *Càn thống Tuất · Hợi, Khảm thống Nhâm · Quý, Cấn thống Sửu · Dần, Chấn thống Giáp · Ất, Tốn thống Thìn · Tỵ, Ly thống Bính · Đinh, Khôn thống Mùi · Thân, Đoài thống Canh · Tân* — bảng vị trí địa lý này tuyệt đối không đem gán làm cực tính Nạp Giáp Âm/Dương *(riêng Mậu · Kỷ trung ương xét theo cung gửi khi định Bất Tương)*.
 - **Du Niên Biến Quái — Tách Bạch Phép Địa Lý và Phép Tuyển Trạch:** Cùng là **9 Tinh** *Tham Lang (1 Mộc) · Cự Môn (2 Thổ) · Lộc Tồn (3 Mộc) · Văn Khúc (4 Mộc) · Liêm Trinh (5 Thổ) · Vũ Khúc (6 Kim) · Phá Quân (7 Kim) · Tả Phụ (8 Thổ) · Hữu Bật (9 Hỏa)*, nhưng:
 - **Nhà Địa Lý** khởi từ **Long** dùng **Tham · Cự · Vũ · Liêm** là Cát, còn *Lộc · Văn · Phá · Bật* là Hung;
 - **Nhà Tuyển Trạch** khởi từ **Hướng** lại dùng **Tham · Cự · Vũ · Văn** là Cát, còn *Lộc · Liêm · Phá · Bật* là Hung *(còn Dương Trạch Du Niên lại biến theo Sinh Khí · Thiên Y · Tuyệt Mệnh · Quy Hồn)* — không được áp nhầm chuẩn của Long sang Hướng!
@@ -62,8 +64,8 @@ Mục **Giá Thú Loại (Hôn Nhân)** và **Dụng Sự Loại** trong **Thư�
 - **3. Bác Thuyết Phục Đoạn & Mật Nhật (Từ Tây Vực Nhập Về):** Phục Đoạn 7 nguyên 420 ngày không khớp chu kỳ 60 ngày 12 túc; còn **Mật Nhật** *(Phòng · Hư · Tinh · Mão — ngày Chủ Nhật gọi «Mật» theo tiếng Tây Vực / Ba Tư)* vốn ở Tây Vực lại là **ngày vui đại hỷ**, du nhập sang Đông Á bị thuật sĩ đổi ngược thành ngày kỵ cưới chôn vô cùng khôi hài!
 - **4. Xóa 36 Mục Thần Sát Vô Căn Cứ:** Theo *Hiệp Kỷ Biện Ngụy*, ngoài *Phi Ma (Tai Sát)* và *Hồng Sa* dùng tham khảo, toàn bộ **36 tên hung thần ghép nhầm** như *Thiên Tặc · Địa Cách · Thụ Tử* bị xóa bỏ triệt để!
 - **Dụng Sự Đời Sống & Bốn Cát Tinh Cấp Quốc Gia – Gia Tộc:** Hệ thống rành mạch lịch nghi kỵ cho **50+ công việc dân sinh** *(Từ Vũ Di An · Nhập Trạch · Nhập Học · Khai Thương · An Sàng · Giao Dịch · Cầu Y · Châm Cứu · Khai Cừ · Xuyên Tỉnh · Thụ Tạo · Tạo Môn · Môn Quang Tinh)* rồi kết **Thượng Biên** bằng 4 phép cao cấp:
-- **Đấu Lâm Thì Phương** (*Tháng tháng gia Tuất tìm Phá Quân — Tham Vũ Phụ nhập Trung là Thánh Nhân Đăng Điện Cách*); **Vận Bạc Vĩnh Định Cục** *(lấy chính Long Nhập Thủ phi Cửu Cung)*; **Tôn Tinh (Bắc Đẩu) · Đế Tinh (Nam Đẩu)**; **Chân Thái Dương Đáo Sơn theo 12 Cung Tiết Khí** *(bác thẳng 4 Thái Dương giả là Thăng Huyền · Đô Toản · Ô Thố · Tứ Lợi vì Trời chỉ có 1 Mặt Trời thật theo Đài Lịch!)*; và bảng **Quý Nhân Đăng Thiên Môn (Hợi)** đủ 12 Nguyệt Tướng Triều – Mộ!
-- Kết Thượng Biên bằng bài **Luận Chư Gia Đấu Thủ Chi Mậu**, vạch trần 5 lỗi sai của thuật *Đấu Thủ Ngũ Hành* do hiểu lầm *Đồng Hàm Kinh* của Nhất Hành Thiền Sư.
+- **Đẩu Lâm Thì Phương** (*Tháng tháng gia Tuất tìm Phá Quân — Tham Vũ Phụ nhập Trung là Thánh Nhân Đăng Điện Cách*); **Vận Bạc Vĩnh Định Cục** *(lấy chính Long Nhập Thủ phi Cửu Cung)*; **Tôn Tinh (Bắc Đẩu) · Đế Tinh (Nam Đẩu)**; **Chân Thái Dương Đáo Sơn theo 12 Cung Tiết Khí** *(bác thẳng 4 Thái Dương giả là Thăng Huyền · Đô Toản · Ô Thố · Tứ Lợi vì Trời chỉ có 1 Mặt Trời thật theo Đài Lịch!)*; và bảng **Quý Nhân Đăng Thiên Môn (Hợi)** đủ 12 Nguyệt Tướng Triều – Mộ!
+- Kết Thượng Biên bằng bài **Luận Chư Gia Đẩu Thủ Chi Mậu**, vạch trần 5 lỗi sai của thuật *Đẩu Thủ Ngũ Hành* do hiểu lầm *Đồng Hàm Kinh* của Nhất Hành Thiền Sư.
 
 ---
 
@@ -120,7 +122,7 @@ Nửa sau phần **Tạo Táng Loại Hạ** cung cấp bộ công cụ thực h
 - **Các Phép Thần Cơ Xuất Trận Đặc Thù Trong Hành Quân:**
 - **Cửu Thiên Huyền Nữ Thấu Thiên Quan & Khởi Ngũ Phù:** Lập 12 thần *(Ngũ Phù · Thiên Tào · Địa Phù · Phong Bá · Lôi Công · Vũ Sư · Phong Vân · Đường Phù · Quốc Ấn · Thiên Quan · Địa Trục · Thiên Tặc)* khởi Ngũ Phù từ **Lộc Can Ngày**; trong cơn nguy cấp không kịp tra chữ, hễ gặp đúng 3 giờ/3 phương **Ngũ Phù · Đường Phù · Quốc Ấn** là xuất quân tất thắng!
 - **Hướng Thiên Môn Phương (Từ Tuần Thủ Lục Giáp Khởi Thanh Long):** Tìm phương **Thiên Môn (Thìn)** theo 12 thần *Thanh Long · Bồng Tinh · Minh Đường · Thái Âm · Thiên Môn · Địa Hộ · Thiên Đình · Thiên Lao · Thiên Ngục · Dương Cô · Hoa Cái · Ngọc Nữ* để lánh nạn cấp bách; phối hợp **Lục Đạo Pháp** *(Thiên Cấn Khôn · Địa Giáp Canh · Binh Ất Tân · Nhân Tốn Càn · Quỷ Bính Nhâm · Tử Đinh Quý — 4 cát 2 hung xoay vòng 2 vòng 12 năm)*.
-- **Tam Đại Bối Hướng Quyết Thắng:** **Bối Cô Kích Hư** *(trên vạn quân dùng Niên Cô, dưới nghìn dùng Nguyệt Cô, dưới trăm dùng Thì/Tuần Cô — Thái Công chép từ Tý Đông Cô Tây Hư tới Tuất Hợi Nam Cô Bắc Hư)*; **Bối Hùng Kích Thư** *(Hùng: Xuân Dần · Hạ Tỵ · Thu Thân · Đông Tý)*; **Bối Thiên Quan Hướng Thiên Lương** *(theo Nhị Thập Bát Tú 4 mùa)*; **Bối Đình Đình Kích Bạch Gian**; **Tam Bộ Phân Binh khi bị vây** *(Bộ 1 Nguyệt Kiến · Bộ 2 Nguyệt Đức · Bộ 3 Sinh Khí, Tướng đóng Đình Đình)*; và phép **Thiên Cương Thù Thì Dụng Phương** *(lấy Nguyệt Tướng gia Chính Thời đếm tới Thìn)*.
+- **Tam Đại Bối Hướng Quyết Thắng:** **Bối Cô Kích Hư** *(trên vạn quân dùng Niên Cô, dưới nghìn dùng Nguyệt Cô, dưới trăm dùng Thì/Tuần Cô — Thái Công chép từ Tý Đông Cô Tây Hư tới Tuất Hợi Nam Cô Bắc Hư)*; **Bối Hùng Kích Thư** *(Hùng: Xuân Dần · Hạ Tỵ · Thu Thân · Đông Tý)*; **Bối Thiên Quan Hướng Thiên Lương** *(theo Nhị Thập Bát Tú 4 mùa)*; **Bối Đình Đình Kích Bạch Gian**; **Tam Bộ Phân Binh khi bị vây** *(Bộ 1 Nguyệt Kiến · Bộ 2 Nguyệt Đức · Bộ 3 Sinh Khí, Tướng đóng Đình Đình)*; và phép **Thiên Cương Thủ Thì Dụng Phương** *(lấy Nguyệt Tướng gia Chính Thời đếm tới Thìn)*.
 
 ---
 
@@ -137,7 +139,7 @@ Khép lại **Hạ Biên**, *Tuyển Trạch Kỷ Yếu* bảo lưu trọn vẹn
 - **Phê Bình Công Bằng Cuối Sách (Vô Kê Thần Sát Tổng Luận):**
 - Nam Bỉnh Cát thẳng tay gạt bỏ **38 thần sát vô căn cứ** trong tục thư như *La Võng · Địa Phá · Thiên Địa Ương Bại · Thiên Địa Tranh Hùng · Lục Bất Thành · Ngũ Bất Quy · Lôi Đình Bạch Hổ · Đoạn Yên Hỏa · Thập Cách* *(vì Hiệp Kỷ Biện Ngụy đã chứng minh hoàn toàn bịa đặt hù dọa dân)*.
 - Ngay với thuật **Phiên Cầm & Tinh Cầm Tỏa Bạc**, tác giả cũng dẫn thẳng *Tịch Mậu Thông Thư* bình luận chua chát: *«Thử vào việc khác chẳng ứng, chỉ dùng lấp hang chuột (Tắc Thử Huyệt) là nghiệm!»* — khẳng định lối phân «nước cầm chẳng thắng nổi sơn cầm» ngang hàng với mê tín Nạp Âm cứng mềm, giữ quyền **đọc làm sử liệu binh thư cổ đại chứ không mê tín nô lệ**!
-- **Hội Đồng Giám Đổng & Biên Soạn Quan Tượng Giám (1867):** Sách ghi đầy đủ hàm quan 6 vị Hiệu Biên (*Lý Kiện Mô · Lưu Tuấn Hỗ · Lâm Căng Uyên · Thôi Hán Triết · Kim Tế Chính · Kim Tái Lâm*) và 4 vị Giám Đổng đứng đầu là *Thôi Đức Uyên · Kim Tấn Hỗ · Kim Ích Hiển*!
+- **Hội Đồng Giám Đổng & Biên Soạn Quan Tượng Giám (1867):** Sách ghi đầy đủ hàm quan 6 vị Vựng Biên (*Lý Kiện Mô · Lưu Tuấn Hỗ · Lâm Căng Uyên · Thôi Hán Triết · Kim Tế Chính · Kim Tái Lâm*) và đầy đủ 4 vị Giám Đổng (*Thôi Đức Uyên · Kim Tấn Hỗ · Kim Ích Hiển · Lâm Căng Uyên*)!
 
 ---
 
@@ -152,7 +154,7 @@ Khép lại **Hạ Biên**, *Tuyển Trạch Kỷ Yếu* bảo lưu trọn vẹn
 | **Biến Quái 9 Tinh** | Địa Lý khởi **Long** *(Tham Cự Vũ Liêm)* · Trạch Nhật khởi **Hướng** *(Tham Cự Vũ Văn)* | Trộn lẫn chuẩn chọn Long của Địa Lý vào chuẩn chọn Hướng |
 | **Hôn Nhân Giá Thú** | **Âm Dương Bất Tương** + **Lục Đức** + Lục Lễ thực tế | **Lã Tài Bế Khai Cung Hợp** · **Cát Sóc Phục Đoạn** · **Mật Nhật Tây Vực** · **36 Sát giả** |
 | **Thái Dương Đáo Sơn** | **Chân Thái Dương · Chân Thái Âm** theo Đài Lịch 12 cung | **Thăng Huyền · Đô Toản · Ô Thố · Tứ Lợi Thái Dương** 4 mặt trời giả |
-| **Thần Sát & Vạn Niên Đồ** | Quy về **Thái Tuế · Nguyệt Kiến**; **Tuế Phá khả hướng bất khả tọa** | **Thiên Cơ Đại Yếu / Hiệp Cát** ghi *Đại/Tiểu Lợi* vào Tuế Phá; **Đấu Thủ Ngũ Hành** |
+| **Thần Sát & Vạn Niên Đồ** | Quy về **Thái Tuế · Nguyệt Kiến**; **Tuế Phá khả hướng bất khả tọa** | **Thiên Cơ Đại Yếu / Hiệp Cát** ghi *Đại/Tiểu Lợi* vào Tuế Phá; **Đẩu Thủ Ngũ Hành** |
 | **Lễ Tang & An Mộ** | *Kinh Lễ* an táng kịp thời + Sinh Khí bổ Long · Lộc Mã Quý Tử Bạch | Giữ xác cha mẹ hàng chục năm không chôn vì sợ tuổi/tháng giả tạo |
 | **Hành Binh Cật Nhung** | **Ngũ Phù · Đường Phù · Quốc Ấn** · **Bối Cô Kích Hư** · **Đình Đình Bạch Gian** | Câu nệ *Vãng Vong Nhật* trái lý *(gương Võ Vương phạt Trụ)*; 38 sát vô kê |
 
@@ -165,7 +167,7 @@ Khép lại **Hạ Biên**, *Tuyển Trạch Kỷ Yếu* bảo lưu trọn vẹn
 | Chữ Hán cổ | Âm Hán-Việt | Nghĩa Gốc Trong *Tuyển Trạch Kỷ Yếu* (1867) | Phân Giới Đa Phái *(Chống Lẫn Nghĩa)* |
 | :--- | :--- | :--- | :--- |
 | Thể Dụng Tạo Mệnh | **Thể dụng tạo mệnh** | *Long · Sơn · Hướng* bất biến là **Thể**; *Năm · Tháng · Ngày · Giờ* Bổ Long Phù Sơn là **Dụng**. | Tương đồng cấu trúc Thể–Dụng với *Hoàng Cực*, khác khái niệm Bát Tự *Dụng Thần*. |
-| Chính Thể · Hồng Phạm | **Chính thể · Hồng phạm** | Hai bảng Ngũ Hành đi đôi: *Chính Thể* dùng độn Long Vận, *Hồng Phạm* (có Kim Sơn biến ở Đông Chí) độn Sơn Vận. | Khác hoàn toàn bảng *Đấu Thủ Ngũ Hành* (Tân · Tuất Thổ, Quý · Sửu Hỏa) bị *Kỷ Yếu* bác bỏ. |
+| Chính Thể · Hồng Phạm | **Chính thể · Hồng phạm** | Hai bảng Ngũ Hành đi đôi: *Chính Thể* dùng độn Long Vận, *Hồng Phạm* (có Kim Sơn biến ở Đông Chí) độn Sơn Vận. | Khác hoàn toàn bảng *Đẩu Thủ Ngũ Hành* (Tân · Tuất Thổ, Quý · Sửu Hỏa) bị *Kỷ Yếu* bác bỏ. |
 | Du Niên Tham Cự | **Du niên tham cự** | Phép biến Cửu Tinh trên 8 Quái; Địa Lý lấy **Tham Cự Vũ Liêm** cát, còn Tuyển Trạch lấy **Tham Cự Vũ Văn** cát. | Tuyệt đối không dùng chung với *Bát Trạch Du Niên* ở cung Mệnh người (Sinh Khí · Thiên Y · Tuyệt Mệnh). |
 | Âm Dương Bất Tương | **Âm dương bất tương** | Bảng 12 tháng ghép Can trên Yếm Tiền với Chi sau Yếm Hậu (vừa là ngày cưới tốt vừa hợp bách sự). | Bảng thực hành gốc giữ lại sau khi *Hiệp Kỷ* xóa sạch Bế Khai Cung Hợp · Mật Nhật · Phục Đoạn. |
 | Củng Cách · Tú Khí | **Củng cách · Tú khí** | Bốn cột Tứ Trụ ghép thành *Tam Hội một phương* (*Tú Khí*) hay *kẹp ngầm chữ Lộc/Quý* (*Củng Cách*). | Cấu trúc đối xứng đặc thù của *Trạch Nhật Tứ Khoá*, mở rộng kỹ thuật Tứ Trụ sang Phong Thủy. |
@@ -176,5 +178,5 @@ Khép lại **Hạ Biên**, *Tuyển Trạch Kỷ Yếu* bảo lưu trọn vẹn
 ### Tuyên Bố Văn Bản Công Cộng & Giá Trị Sử Liệu
 
 - **Mục 1 · Nguyên bản công cộng đối chiếu:** Toàn văn **Tuyển Trạch Kỷ Yếu** (*Tựa · Thượng Biên · Hạ Biên*) soạn năm **1867** dưới sự chủ biên của **Nam Bỉnh Cát** (*1820–1869*) và các học giả Quan Tượng Giám *(nguồn cổ văn công cộng toàn cầu — tác giả qua đời trên 150 năm, xuất bản trước 1931)*.
-- **Mục 2 · Trung thực văn bản gốc 1867:** Chú thích rõ dấu ấn in khắc bản cổ *(như dòng tháng 10 kiến Hợi Khôn in lầm thành «Cửu nguyệt» ngay sau tháng 9 Tuất Bác ở mục 12 Nguyệt Tịch Quái, chữ Đinh Tỵ ghi trong Minh Phệ Nhật / bảng Tôn Đế Trung Nguyên chữ Chấn in dạng Thìn)* và truyền thống đặt **Lạp Nhật ở ngày Mùi thứ ba** tại Đông Á.
+- **Mục 2 · Trung thực văn bản gốc 1867:** Chú thích rõ dấu ấn in khắc bản cổ *(như dòng tháng 10 kiến Hợi Khôn in lầm thành «Cửu nguyệt» ngay sau tháng 9 Tuất Bác ở mục 12 Nguyệt Tịch Quái, chữ Tỵ Dậu in lặp ở Minh Phệ Nhật thay cho Tỵ Hợi, chữ Đinh Tỵ khắc nhầm ở mục Khởi Ngũ Phù thay cho Đinh Kỷ, hay bảng Tôn Đế Trung Nguyên chữ Chấn in dạng Thìn)* và truyền thống đặt **Lạp Nhật ở ngày Mùi thứ ba** tại Đông Á.
 - **Mục 3 · Chuẩn mực tiếp cận hiện đại:** Công trình giá trị lớn về **lịch sử thiên văn — lịch pháp Đông Á, phê bình dị đoan và bảo tồn binh thư cổ**; mọi thuật ngữ quân sự, y học hay nghi lễ cổ truyền chỉ phục vụ nghiên cứu văn hóa, không thay thế quyết định thực tiễn hiện đại.

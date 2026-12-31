@@ -167,7 +167,8 @@ def test_w25_domain_accuracy_and_scholarly_notes() -> None:
         "Bất Dụng Chi Nhất",
         "4 quái Bất Dịch",
         "8 quái Bất Dịch",
-        "28.211.099.074.560.000",
+        "16.796.160.000",
+        "282.110.990.745.600.000.000",
         "354 ngày",
         "3 năm 1 nhuận",
         "50 dùng 49",
@@ -212,5 +213,9 @@ def test_w25_domain_accuracy_and_scholarly_notes() -> None:
         "Bối Cô Kích Hư",
         "28 Tinh Cầm",
         "38 thần sát vô căn cứ",
+        "Càn nạp Giáp",
+        "Lâm Căng Uyên",
+        "Đẩu Thủ Ngũ Hành",
+        "Thủ Thì",
     ):
         assert req in tt, f"Missing marker in Tuyen Trach Ky Yeu: {req}"
