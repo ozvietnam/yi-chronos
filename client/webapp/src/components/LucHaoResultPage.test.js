@@ -74,6 +74,7 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
     const ptNote = host.querySelector('[data-test="luc-hao-phuc-than-base-rate"]');
     expect(ptNote?.textContent).toContain("68,75%");
     expect(ptNote?.textContent).toContain("44/64");
+    expect(ptNote?.textContent).toContain("mỗi loại vắng 25,00%");
     expect(ptNote?.textContent).toContain("64/64");
   });
 });
