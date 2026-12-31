@@ -48,9 +48,14 @@ def make_gps():
 
     natal = compute_natal_hexagram("1985-07-20T03:30:00", "Asia/Ho_Chi_Minh")
 
-    def _factory(days_offset: int = 3):
+    def _factory(days_offset: int = 3, min_score: int = 70):
+        for bump in range(14):
+            target = date.today() + timedelta(days=days_offset + bump)
+            gps = compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=min_score)
+            if gps.triggers:
+                return natal, gps
         target = date.today() + timedelta(days=days_offset)
-        return natal, compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=70)
+        return natal, compute_gps_day(natal, target, "Asia/Ho_Chi_Minh", min_score_for_trigger=min_score)
     return _factory
 
 

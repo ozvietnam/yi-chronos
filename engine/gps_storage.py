@@ -42,6 +42,26 @@ class FeedbackTooEarlyError(PredictionLogError):
     pass
 
 
+class PredictionAccessError(PredictionLogError):
+    pass
+
+
+def _row_owned_by(payload_json: str, owner_user_id: str | None, is_owner: bool) -> bool:
+    """Enforce owner isolation without altering existing SQLite schema."""
+    if owner_user_id is None:
+        return True
+    if is_owner:
+        return True
+    try:
+        parsed = json.loads(payload_json or "{}")
+    except (TypeError, ValueError):
+        return False
+    row_owner = parsed.get("owner_user_id")
+    if row_owner is None:
+        return False
+    return str(row_owner) == str(owner_user_id)
+
+
 def _utc_now_iso() -> str:
     return datetime.now(tz=timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -50,7 +70,11 @@ def _today_local() -> date:
     return date.today()
 
 
-def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> list[dict[str, Any]]:
+def register_predictions(
+    gps_day: GPSDay,
+    profile_hash: str | None = None,
+    owner_user_id: str | None = None,
+) -> list[dict[str, Any]]:
     """Register every trigger of a GPSDay as an immutable prediction.
 
     Returns a list of registration receipts (one per trigger).
@@ -62,13 +86,13 @@ def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> li
     actual_hash = profile_hash or gps_day.profile_hash
     if not gps_enabled_for(actual_hash):
         raise GpsDisabledError(
-            "GPS pre-registration disabled for this profile by current runtime mode."
+            "Tính năng khóa dự đoán đang tạm giới hạn cho hồ sơ này."
         )
 
     target = date.fromisoformat(gps_day.date_local)
     if target < _today_local():
         raise BackDatingError(
-            f"Cannot register predictions for past date {target.isoformat()}."
+            f"Không thể khóa dự đoán cho ngày đã qua ({target.isoformat()})."
         )
 
     receipts: list[dict[str, Any]] = []
@@ -77,7 +101,7 @@ def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> li
     with engine.begin() as conn:
         for trigger in gps_day.triggers:
             payload_hash = hash_trigger(trigger, actual_hash, gps_day.date_local)
-            payload = {
+            payload: dict[str, Any] = {
                 "trigger": trigger.to_dict(),
                 "day": {
                     "date_local": gps_day.date_local,
@@ -88,6 +112,8 @@ def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> li
                 "natal_snapshot": gps_day.natal_snapshot,
                 "runtime_mode": gps_day.runtime_mode,
             }
+            if owner_user_id is not None:
+                payload["owner_user_id"] = str(owner_user_id)
             prediction_id = f"gp_{uuid4().hex}"
             try:
                 conn.execute(
@@ -111,7 +137,7 @@ def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> li
                 # UNIQUE constraint violation = duplicate registration of same trigger.
                 if "UNIQUE" in str(e) or "duplicate" in str(e).lower():
                     raise DuplicatePredictionError(
-                        f"Trigger already registered (hash {payload_hash[:12]})."
+                        "Khung giờ này đã được khóa dự đoán trước đó."
                     ) from e
                 raise
             receipts.append(
@@ -129,17 +155,27 @@ def register_predictions(gps_day: GPSDay, profile_hash: str | None = None) -> li
     return receipts
 
 
-def list_predictions(profile_hash: str, status: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
-    """List predictions for a profile, newest first."""
+def list_predictions(
+    profile_hash: str,
+    status: str | None = None,
+    limit: int = 200,
+    owner_user_id: str | None = None,
+    is_owner: bool = False,
+) -> list[dict[str, Any]]:
+    """List predictions for a profile, newest first (scoped by owner when provided)."""
     init_db()
     stmt = select(gps_prediction).where(gps_prediction.c.profile_hash == profile_hash)
     if status:
         stmt = stmt.where(gps_prediction.c.status == status)
-    stmt = stmt.order_by(gps_prediction.c.for_date.desc()).limit(limit)
+    stmt = stmt.order_by(gps_prediction.c.for_date.desc())
+    if owner_user_id is None or is_owner:
+        stmt = stmt.limit(limit)
 
     out: list[dict[str, Any]] = []
     with engine.begin() as conn:
         for row in conn.execute(stmt):
+            if not _row_owned_by(row.payload_json, owner_user_id, is_owner):
+                continue
             out.append(
                 {
                     "prediction_id": row.prediction_id,
@@ -156,6 +192,8 @@ def list_predictions(profile_hash: str, status: str | None = None, limit: int = 
                     "algorithm_version": row.algorithm_version,
                 }
             )
+            if len(out) >= limit:
+                break
     return out
 
 
@@ -164,6 +202,8 @@ def submit_feedback(
     response_enum: str,
     confidence_enum: str = "unsure",
     actual_outcome: str | None = None,
+    owner_user_id: str | None = None,
+    is_owner: bool = False,
 ) -> dict[str, Any]:
     """Submit feedback for a prediction. Only allowed after `for_date` has passed."""
     init_db()
@@ -178,11 +218,13 @@ def submit_feedback(
         ).first()
         if row is None:
             raise PredictionLogError(f"unknown prediction_id: {prediction_id}")
+        if not _row_owned_by(row.payload_json, owner_user_id, is_owner):
+            raise PredictionAccessError("Không có quyền truy cập dự đoán này.")
 
         for_date = date.fromisoformat(row.for_date)
         if for_date >= _today_local():
             raise FeedbackTooEarlyError(
-                f"Cannot submit feedback for {row.for_date} — date has not yet passed."
+                f"Chưa thể chấm dự đoán ngày {row.for_date} khi ngày này chưa qua."
             )
 
         feedback_id = f"gf_{uuid4().hex}"
@@ -221,15 +263,20 @@ def submit_feedback(
     }
 
 
-def compute_accuracy_stats(profile_hash: str) -> dict[str, Any]:
-    """Compute rolling accuracy metrics from feedback history."""
+def compute_accuracy_stats(
+    profile_hash: str,
+    owner_user_id: str | None = None,
+    is_owner: bool = False,
+) -> dict[str, Any]:
+    """Compute rolling accuracy metrics from feedback history (scoped by owner)."""
     init_db()
 
     with engine.begin() as conn:
-        joined = conn.execute(
+        raw_joined = conn.execute(
             select(
                 gps_prediction.c.domain,
                 gps_prediction.c.rule_id,
+                gps_prediction.c.payload_json,
                 gps_feedback.c.response_enum,
                 gps_feedback.c.confidence_enum,
             )
@@ -241,6 +288,8 @@ def compute_accuracy_stats(profile_hash: str) -> dict[str, Any]:
             )
             .where(gps_prediction.c.profile_hash == profile_hash)
         ).all()
+
+    joined = [r for r in raw_joined if _row_owned_by(r.payload_json, owner_user_id, is_owner)]
 
     total = len(joined)
     matched = sum(1 for r in joined if r.response_enum == "matched")
