@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-jastrow-1900-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn thực chứng sạch từ Fact and Fable in Psychology (1900) về sai lệch quan sát, ánh sáng mờ, thói quen diễn giải, cử động chú ý vô thức và kiểm chứng niềm tin.",
+  "monographs": [
+    {
+      "slug": "jastrow-01-defective-observation",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ngộ nhận do lập luận lỗi và định kiến",
+      "title_zh": "Preface · Logic and Observation",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "misconceptions in psychology, as in other realms, are as often the result of bad logic as of defective observation, and that both are apt to be called into being by inherent mental prepossessions.",
+      "summary_vi": "Jastrow mở đầu cuốn sách bằng lời cảnh báo sắc bén: sai lầm không chỉ đến từ nhìn thiếu rõ mà còn từ suy luận vội dưới tác động của định kiến sẵn có. Đối chiếu Đại Học (#37): biết dừng để tâm tĩnh (Tri chỉ) giúp ta tránh kết luận cảm tính.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Kiểm tra điều kiện ánh sáng, góc máy và giả định cá nhân trước khi tin bất kỳ nhận xét tướng mạo nào.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    },
+    {
+      "slug": "jastrow-02-vague-impressions",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ảnh mờ làm nét chủ quan dễ nổi lên",
+      "title_zh": "The Mind's Eye · Poor Conditions",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Whenever an impression is vague, or an observation made under poor conditions, this subjective element comes to the front. Darkness, fear, any strong emotion, any difficulty in perception reveal the same influence.",
+      "summary_vi": "Bóng tối, lo âu hay bức ảnh mờ khiến não tự lấp đầy khoảng trống bằng kỳ vọng chủ quan. Do đó, một tấm ảnh ngược sáng hay chụp vội lúc mệt mỏi không bao giờ phản ánh đáng tin khí sắc nền (Thời thái).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Luôn đọc nét mặt dưới ánh sáng tự nhiên đều và tránh chụp khi vừa căng thẳng hay thiếu ngủ.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    },
+    {
+      "slug": "jastrow-03-interpretative-habits",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ống kính tách ảo giác và thói quen",
+      "title_zh": "Psychology of Deception · Visual Habits",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the photographs do not show the essential illusion which the eyes seem to see, but which is really supplied by the fixed interpretative habits of the spectators.",
+      "summary_vi": "Jastrow dẫn thí nghiệm chụp chuỗi ảnh nhanh: nhiều ảo giác mà mắt tưởng thấy thực chất do thói quen diễn giải của người xem tự gắn thêm. Khi đọc diện tướng hay chỉ tay cũng vậy, cần phân biệt dữ kiện thực với lời kể dân gian.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Giữ tách bạch rõ ràng giữa đặc điểm đo được trên hình và lời bình mang tính truyền thống văn hóa.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    },
+    {
+      "slug": "jastrow-04-involuntary-attention",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cử động tay vô thức đi theo sự chú ý",
+      "title_zh": "Involuntary Movements · Attention",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "So striking and regular and so varied an involuntary movement, in conformity with changes in the direction of attention, one can expect to secure but seldom, and then only with a good subject.",
+      "summary_vi": "Trong thí nghiệm ghi nét vẽ tay khi chú ý đổi hướng, Jastrow cho thấy cơ tay có thể khẽ dịch theo tâm trí mà chính chủ thể không hay biết. Đây là bằng chứng thực nghiệm giải thích các hiện tượng xưa hay gán cho thần bí.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Đừng giải thích những cử động nhỏ ngẫu nhiên bằng lời đoán siêu nhiên khi chưa loại trừ phản xạ chú ý.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    },
+    {
+      "slug": "jastrow-05-false-beliefs",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hiểu cách niềm tin sai lệch lan truyền",
+      "title_zh": "Psychical Research · Belief Spread",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the study of how false beliefs spread, of how deception proceeds, teems with points of psychological significance.",
+      "summary_vi": "Thay vì chế giễu chuyện xưa, Jastrow khuyên nghiên cứu nghiêm túc cách ngộ nhận lan rộng để hiểu tâm lý con người. Đó đúng là tinh thần bộ câu hỏi tự kiểm trên trang web: gỡ hiểu lầm bằng dữ kiện rõ ràng thay vì chê bai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Trước khi chia sẻ lời phán về hoa tay hay nốt ruồi, hãy tự hỏi nguồn đo gốc có kiểm chứng được không.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    },
+    {
+      "slug": "jastrow-06-logic-common-sense",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giữ lẽ thường trước cơn sốt cảm xúc",
+      "title_zh": "Modern Occultism · Common Sense",
+      "primary_source_url": "https://archive.org/details/factfableinpsych00jastuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "utterly consuming all inherent foundations of logic and common sense, in the white heat of the emotional interest with which they advance.",
+      "summary_vi": "Lời khép sắc sảo cho cặp sách thứ 19: sự tò mò quá nóng rất dễ làm lu mờ lẽ thường. Khi đọc cùng Lễ Ký · Đại Học (#37), ta có trọn đôi cánh: tĩnh tâm ở bên trong, sáng suốt kiểm chứng ở bên ngoài (Tâm & Ngôn hành).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Joseph Jastrow, 1900, Internet Archive). Chỉ dùng để nhận diện sai lệch quan sát, ảnh hưởng của định kiến và kiểm chứng các tuyên bố thiếu bằng chứng — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Thực hành 7 ngày: trước một kết luận nghe rất hấp dẫn, dừng lại 10 giây kiểm nguồn và điều kiện áp dụng.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (Đại học Wisconsin, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Joseph Jastrow (1863–1944) — nhà tâm lý học thực nghiệm",
+        "foundational_axioms_vi": "Ngộ nhận tâm lý sinh ra từ quan sát kém và lập luận lỗi do định kiến sẵn có; cần kiểm chứng bằng điều kiện đo rõ ràng.",
+        "polemical_target_vi": "Các lời đoán mò dựa trên ấn tượng mơ hồ, điều kiện thiếu sáng và thói quen diễn giải cảm tính."
+      }
+    }
+  ]
+}
