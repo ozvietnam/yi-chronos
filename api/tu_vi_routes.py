@@ -799,6 +799,22 @@ class _AnalyzeRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+def _normalize_tu_vi_gender(raw: object) -> str:
+    """Chuẩn hóa giới tính Tử Vi: nhận 'nam', 'nữ', 'nu' (NFC); từ chối giá trị lạ bằng 422 tiếng Việt."""
+    g = normalize_gender_nfc(raw)
+    if g == "nam":
+        return "nam"
+    if g in ("nữ", "nu"):
+        return "nữ"
+    raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+
+
+_ALLOWED_ANALYZE_KINDS = frozenset({
+    "cach_cuc", "dai_van", "luu_nien", "luu_nguyet",
+    "phu_match", "phu_reading", "cung_reading", "phe_menh", "all",
+})
+
+
 def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     """Resolve Person from request — either person_key (user_persons) or direct.
 
@@ -810,11 +826,11 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     user = get_current_user(request)
     uid = user["user_id"] if user else None
 
-    if req.birth_datetime_local and req.gender:
+    if req.birth_datetime_local and (req.gender is not None or not req.person_key):
         bdt = req.birth_datetime_local.strip()
         _validate_iso_datetime(bdt)
         tz_name = _validate_timezone(req.timezone)
-        g_norm = normalize_gender_nfc(req.gender)
+        g_norm = _normalize_tu_vi_gender(req.gender)
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
@@ -861,7 +877,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         return Person(
             person_key=req.person_key,
             name=row[0],
-            gender=normalize_gender_nfc(row[1] or "nam"),
+            gender=_normalize_tu_vi_gender(row[1] or "nam"),
             birth_datetime_local=row[2] or "",
             timezone=_validate_timezone(row[3] or "Asia/Ho_Chi_Minh"),
             user_id=uid,
@@ -875,8 +891,12 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
 
     kind: 'cach_cuc' | 'dai_van' | 'luu_nien' | 'luu_nguyet' | 'phu_match' | 'phu_reading' | 'cung_reading' | 'phe_menh' | 'all'
     """
+    from api.auth import get_current_user
     from engine.tu_vi.analyzer import TuViAnalyzer
-    from fastapi import HTTPException
+
+    if kind not in _ALLOWED_ANALYZE_KINDS:
+        raise HTTPException(400, f"Loại phân tích không hợp lệ: {kind}.")
+
     person = _resolve_person_from_request(req, request)
     analyzer = TuViAnalyzer(person, force=req.force)
 
@@ -897,19 +917,42 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
             return {"status": "ok", "kind": kind, **analyzer.cung_reading()}
         elif kind == "phe_menh":
             return {"status": "ok", "kind": kind, **analyzer.phe_menh()}
-        elif kind == "all":
-            return {"status": "ok", "kind": kind, **analyzer.run_all(
+        else:  # kind == "all"
+            raw = analyzer.run_all(
                 luu_nien_years=(req.luu_nien_start, req.luu_nien_end),
                 luu_nguyet_year=req.luu_nguyet_year,
                 phu_top_n=req.phu_top_n,
-            )}
-        else:
-            raise HTTPException(400, f"Unknown analysis kind: {kind}")
+            )
+            user = get_current_user(request)
+            is_owner = bool(user and user.get("role") == "owner")
+            raw_stages = raw.get("stages") or {}
+            clean_stages: dict[str, dict] = {}
+            for st_name, st_val in raw_stages.items():
+                st_out = dict(st_val) if isinstance(st_val, dict) else {"ok": False}
+                if not st_out.get("ok"):
+                    st_out["error"] = "Chưa hoàn tất chặng phân tích này."
+                if not is_owner:
+                    st_out.pop("cost_usd", None)
+                clean_stages[st_name] = st_out
+            if not clean_stages or all(not s.get("ok") for s in clean_stages.values()):
+                raise HTTPException(
+                    status_code=500,
+                    detail="Chưa phân tích được lá số lúc này, vui lòng thử lại sau.",
+                )
+            overall = "ok" if all(s.get("ok") for s in clean_stages.values()) else "partial"
+            out = {**raw, "status": overall, "kind": kind, "stages": clean_stages}
+            if not is_owner:
+                out.pop("total_cost_usd", None)
+                out.pop("person", None)
+            return out
     except HTTPException:
         raise
     except Exception:
         logger.exception("yi_tuvi_analyze lỗi cho kind=%s", kind)
-        return {"status": "error", "kind": kind, "message": "Chưa phân tích được lúc này, vui lòng thử lại sau."}
+        raise HTTPException(
+            status_code=500,
+            detail="Chưa phân tích được lúc này, vui lòng thử lại sau.",
+        )
 
 
 @router.get("/analyze/{person_key}/{kind}")
@@ -937,7 +980,9 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
                              (uid, person_key)).fetchone()
         finally:
             db.close()
-        ky = _chu_ky(row[0], normalize_gender_nfc(row[1]), row[2]) if row and row[0] else None
+        g_raw = normalize_gender_nfc(row[1] or "nam") if row else "nam"
+        g_ky = "nữ" if g_raw in ("nữ", "nu") else g_raw
+        ky = _chu_ky(row[0], g_ky, row[2]) if row and row[0] else None
     cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}
@@ -1146,14 +1191,14 @@ def tu_vi_chu_de_doi_tam(req: _ChuDeRequest, request: Request) -> dict:
     from engine.tu_vi.from_birth import cast_la_so_from_birth
 
     if req.chu_de not in CHU_DE:
-        return {"status": "error", "message": f"Chủ đề không hỗ trợ. Có: {sorted(CHU_DE)}"}
+        raise HTTPException(status_code=422, detail=f"Chủ đề không hỗ trợ. Có: {sorted(CHU_DE)}")
     person = _resolve_person_from_request(req, request)
     try:
         la_so = cast_la_so_from_birth(birth_datetime_local=person.birth_datetime_local,
                                       gender=person.gender, timezone=person.timezone, tu_hoa_phai=req.tu_hoa_phai)
     except (ValueError, KeyError) as e:
         logger.warning("tu_vi chu_de doi_tam loi dau vao: %s", str(e)[:200])
-        return {"status": "error", "message": "Dữ liệu ngày giờ sinh không hợp lệ."}
+        raise HTTPException(status_code=422, detail="Dữ liệu ngày giờ sinh không hợp lệ.") from e
     blk = doc_doi_tam(la_so, req.chu_de)
     return {"status": "ok", **blk, "source_text": doi_tam_source_text(blk)}
 
