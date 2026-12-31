@@ -383,7 +383,7 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-nguyet-ba-dong-trung-ky-pd", "dong", "Nguyệt Ba Đỗng Trung Ký"),
     ("nhan-tuong-nhan-luan-dai-thong-phu-pd", "dong", "Nhân Luân Đại Thống Phú"),
     ("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu", "dong", "Thiết Quan Đao · Hứa Phụ"),
-    ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Cheiro & Francis Galton (1892)"),
+    ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
     ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
     ("nhan-tuong-lavater-pocket-1817-pd", "tay", "The Pocket Lavater (1817)"),
@@ -393,17 +393,38 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
 )
 
 
+_ARCHAIC_SLUR_RE = re.compile(
+    r"\b(negro|kafir|kaffir|hindoo|savage|barbarians?|primitive|lunatic|idiot|hottentot)\b",
+    re.IGNORECASE,
+)
+
+
 def _clean_reader_vi(val: Any) -> str:
     text = str(val or "")
-    for old, new in (
-        (" (Cheirognomy)", ""),
-        ("Cheirognomy", "dáng bàn tay"),
-        (" (Cheiromancy: Tâm/Trí/Sinh đạo)", " (Tâm/Trí/Sinh đạo)"),
-        (" (Cheiromancy)", ""),
-        ("Cheiromancy", "chỉ tay"),
-        ("FACS", "mã hóa cơ mặt"),
+    for pat, repl in (
+        (r"\s*\(Cheirognomy\)", ""),
+        (r"\bcheirognomy\b", "dáng bàn tay"),
+        (r"\s*\(Cheiromancy:\s*Tâm/Trí/Sinh đạo\)", " (Tâm/Trí/Sinh đạo)"),
+        (r"\s*\(Cheiromancy\)", ""),
+        (r"\bcheiromancy\b", "chỉ tay"),
+        (r"Hệ mã chuyển động cơ mặt\s+FACS", "Hệ mã chuyển động cơ mặt"),
+        (r"\bFACS\b", "mã hóa cơ mặt"),
     ):
-        text = text.replace(old, new)
+        text = re.sub(pat, repl, text, flags=re.IGNORECASE)
+    return text
+
+
+def _clean_reader_quote(val: Any, max_len: int = 420) -> str:
+    raw = str(val or "").strip()
+    if not raw:
+        return ""
+    if _ARCHAIC_SLUR_RE.search(raw):
+        return "[Trích đoạn gốc thế kỷ XIX chứa thuật ngữ phân loại cũ — xem phản biện khoa học trong phần tóm tắt và liên kết nguồn.]"
+    text = re.sub(r"_([^_\n]+)_", r"\1", raw)
+    text = _clean_reader_vi(text)
+    if len(text) > max_len:
+        cut = text[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        text = f"{cut}…"
     return text
 
 
@@ -430,6 +451,7 @@ def nhan_tuong_muc_luc_14_sach(
 ) -> dict[str, Any]:
     """Trả mục lục các chương song ngữ từ danh sách tường minh 14 bộ sách cổ (7 Đông · 7 Tây)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
     chapters: list[dict[str, Any]] = []
     kw = (keyword or "").strip().lower()
@@ -462,7 +484,7 @@ def nhan_tuong_muc_luc_14_sach(
                 "slug": str(m.get("slug") or ""),
                 "title_vi": _clean_reader_vi(m.get("title_vi")),
                 "title_zh": _clean_reader_vi(m.get("title_zh")),
-                "source_quote_zh": str(m.get("source_quote_zh") or ""),
+                "source_quote_zh": _clean_reader_quote(m.get("source_quote_zh")),
                 "summary_vi": _clean_reader_vi(m.get("summary_vi")),
                 "primary_source_url": str(m.get("primary_source_url") or ""),
                 "pdf_url": f"/api/library/restored-books/{bid}/export-pdf",

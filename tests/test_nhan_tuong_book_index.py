@@ -37,6 +37,7 @@ def test_muc_luc_14_sach_khop_dockerignore_va_sach_thuat_ngu():
     resp = _client.get("/api/nhan-tuong/muc-luc-14-sach")
     assert resp.status_code == 200
     assert resp.headers.get("x-content-type-options") == "nosniff"
+    assert "max-age=300" in resp.headers.get("cache-control", "")
     body = resp.json()
     assert body["total_books"] >= 13
     assert body["dong_books"] == 7
@@ -45,9 +46,11 @@ def test_muc_luc_14_sach_khop_dockerignore_va_sach_thuat_ngu():
     assert body["filtered_chapters"] == body["total_chapters_all"]
 
     for ch in body["chapters"]:
-        joined = f"{ch['book_label_vi']} {ch['title_vi']} {ch['title_zh']} {ch['summary_vi']}"
+        joined = f"{ch['book_label_vi']} {ch['title_vi']} {ch['title_zh']} {ch['source_quote_zh']} {ch['summary_vi']}"
         assert not _FORBIDDEN_UI_RE.search(joined), f"Rò thuật ngữ ở {ch['book_id']}/{ch['slug']}: {joined}"
         assert not _SLUR_RE.search(joined), f"Từ ngữ lỗi thời ở {ch['book_id']}/{ch['slug']}"
+        assert "mã hóa cơ mặt mã hóa cơ mặt" not in joined
+        assert not re.search(r"_[A-Za-z][^_]+_", ch["source_quote_zh"])
 
 
 def test_muc_luc_14_sach_loc_dong_tay_va_tu_khoa():
@@ -62,6 +65,10 @@ def test_muc_luc_14_sach_loc_dong_tay_va_tu_khoa():
     kw = _client.get("/api/nhan-tuong/muc-luc-14-sach?keyword=Galton").json()
     assert kw["filtered_chapters"] >= 1
     assert all("galton" in str(ch).lower() for ch in kw["chapters"])
+
+    by_book = _client.get("/api/nhan-tuong/muc-luc-14-sach?book_id=nhan-tuong-duchenne-1862-pd").json()
+    assert by_book["filtered_chapters"] == 6
+    assert all(ch["book_id"] == "nhan-tuong-duchenne-1862-pd" for ch in by_book["chapters"])
 
     bad = _client.get("/api/nhan-tuong/muc-luc-14-sach?tradition=khong-hop-le")
     assert bad.status_code == 422
