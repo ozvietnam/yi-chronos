@@ -128,6 +128,70 @@ def test_analyze_all_sanitizes_guest_cost_and_status(monkeypatch: pytest.MonkeyP
     assert r_all_fail.status_code == 500
     assert "boom" not in r_all_fail.text
 
+    monkeypatch.setattr(
+        A.TuViAnalyzer,
+        "run_all",
+        lambda self, **kw: {"person": self.person.person_key, "stages": {}},
+    )
+    r_empty = client.post(
+        "/api/tu-vi/analyze/all",
+        json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nu"},
+    )
+    assert r_empty.status_code == 500
+
+
+@pytest.mark.parametrize("bad_gender", ["", "   ", None])
+def test_empty_or_missing_gender_with_birth_returns_422_vietnamese(bad_gender) -> None:
+    payload = {"birth_datetime_local": "1990-05-15T10:30:00"}
+    if bad_gender is not None:
+        payload["gender"] = bad_gender
+    for url in (*P1_ROUTES, "/api/tu-vi/chu-de/doi-tam"):
+        r = client.post(url, json=payload)
+        assert r.status_code == 422, f"{url} gender={bad_gender!r} -> {r.status_code}: {r.text}"
+        assert "Giới tính" in str(r.json().get("detail", ""))
+
+
+def test_get_analyze_cache_key_matches_post_for_user_with_nu(users_db, monkeypatch: pytest.MonkeyPatch) -> None:
+    import sqlite3
+    import time
+    from api import auth
+    from engine.tu_vi import analyzer as A
+
+    db = sqlite3.connect(users_db)
+    uid = db.execute(
+        "INSERT INTO users (email, display_name, password_hash, password_salt, role, created_at)"
+        " VALUES ('nu333@example.com', 'Nu', 'x', 'x', 'user', ?)",
+        (int(time.time()),),
+    ).lastrowid
+    cols = {r[1]: r for r in db.execute("PRAGMA table_info(user_persons)")}
+    row_data = {
+        "user_id": uid,
+        "person_key": "self",
+        "name": "Nu",
+        "gender": "nu",
+        "birth_datetime_local": "1990-05-15T10:30:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+    }
+    for col, info in cols.items():
+        if info[3] and info[4] is None and not info[5] and col not in row_data:
+            row_data[col] = 0 if "INT" in (info[2] or "").upper() else ""
+    db.execute(
+        f"INSERT INTO user_persons ({', '.join(row_data)}) VALUES ({', '.join('?' * len(row_data))})",
+        tuple(row_data.values()),
+    )
+    db.commit()
+    db.close()
+
+    headers = {"X-Session-Token": auth._create_session(uid)}
+    tmp_cache = users_db.parent / "bai333"
+    tmp_cache.mkdir(exist_ok=True)
+    monkeypatch.setattr(A, "CACHE_ROOT", tmp_cache)
+
+    r_post = client.post("/api/tu-vi/analyze/cach_cuc", json={"person_key": "self"}, headers=headers)
+    assert r_post.status_code == 200 and r_post.json()["status"] == "ok"
+    r_get = client.get("/api/tu-vi/analyze/self/cach_cuc", headers=headers)
+    assert r_get.status_code == 200 and r_get.json()["status"] == "ok" and r_get.json()["cached"] is True
+
 
 def test_chu_de_doi_tam_normalizes_nu_and_returns_422() -> None:
     r_ok = client.post(

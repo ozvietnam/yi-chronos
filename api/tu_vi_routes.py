@@ -826,7 +826,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     user = get_current_user(request)
     uid = user["user_id"] if user else None
 
-    if req.birth_datetime_local and req.gender:
+    if req.birth_datetime_local and (req.gender is not None or not req.person_key):
         bdt = req.birth_datetime_local.strip()
         _validate_iso_datetime(bdt)
         tz_name = _validate_timezone(req.timezone)
@@ -934,13 +934,13 @@ def yi_tuvi_analyze(kind: str, req: _AnalyzeRequest, request: Request) -> dict:
                 if not is_owner:
                     st_out.pop("cost_usd", None)
                 clean_stages[st_name] = st_out
-            if clean_stages and all(not s.get("ok") for s in clean_stages.values()):
+            if not clean_stages or all(not s.get("ok") for s in clean_stages.values()):
                 raise HTTPException(
                     status_code=500,
                     detail="Chưa phân tích được lá số lúc này, vui lòng thử lại sau.",
                 )
             overall = "ok" if all(s.get("ok") for s in clean_stages.values()) else "partial"
-            out = {"status": overall, "kind": kind, **raw, "stages": clean_stages}
+            out = {**raw, "status": overall, "kind": kind, "stages": clean_stages}
             if not is_owner:
                 out.pop("total_cost_usd", None)
                 out.pop("person", None)
@@ -980,7 +980,9 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
                              (uid, person_key)).fetchone()
         finally:
             db.close()
-        ky = _chu_ky(row[0], normalize_gender_nfc(row[1]), row[2]) if row and row[0] else None
+        g_raw = normalize_gender_nfc(row[1] or "nam") if row else "nam"
+        g_ky = "nữ" if g_raw in ("nữ", "nu") else g_raw
+        ky = _chu_ky(row[0], g_ky, row[2]) if row and row[0] else None
     cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}

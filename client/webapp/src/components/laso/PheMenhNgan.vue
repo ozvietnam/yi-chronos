@@ -26,7 +26,7 @@ async function loadPheMenh(force = false) {
         body: JSON.stringify({ person_key: personKey, force }),
       }).then((r) => r.json());
     }
-    if (ra.status !== "ok") ra = { error: ra.message || "Tạo phê mệnh thất bại" };
+    if (ra.status !== "ok") ra = { error: (typeof ra.detail === "string" ? ra.detail : null) || ra.message || "Tạo phê mệnh thất bại" };
   } catch (e) {
     ra = { error: String(e.message || e) };
   }
