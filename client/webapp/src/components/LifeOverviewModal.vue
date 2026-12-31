@@ -52,7 +52,7 @@ async function generate() {
     });
     const d = await r.json();
     if (d.status !== "ok") {
-      error.value = (r.ok && d.message) || loiDeHieu(r.status); return;
+      error.value = (typeof d.detail === "string" ? d.detail : null) || (r.ok && d.message) || loiDeHieu(r.status); return;
     }
     report.value = d;
   } catch {

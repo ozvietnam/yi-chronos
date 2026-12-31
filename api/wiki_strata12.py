@@ -576,7 +576,7 @@ def search_wiki_12_tang_cjk(
 
 
 @router.post("/simulate-route")
-def simulate_wiki_12_tang_route(payload: SimulateRouteRequest) -> dict[str, Any]:
+def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request) -> dict[str, Any]:
     """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (0-LLM)."""
     if len(payload.facts) > 24:
         raise HTTPException(status_code=400, detail="Quá nhiều trường dữ kiện (tối đa 24).")
@@ -596,13 +596,18 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest) -> dict[str, Any]
         for card in cards
         for aid in (card.get("replaces_legacy_atom_ids") or ())
     ]
-    return route_progressive_reading(
+    res = route_progressive_reading(
         payload.school,
         payload.facts,
         cards,
         legacy_atoms=legacy_atoms,
         is_paid_reading=True,
     )
+    if not _is_owner_safe(request):
+        # Ẩn danh sách mã quy tắc/atom nội bộ khỏi khách; chỉ giữ tổng số để minh họa định tuyến.
+        tier2 = res.get("tier2_legacy_atoms") or []
+        res = {**res, "tier2_legacy_atoms": [], "tier2_legacy_count": len(tier2)}
+    return res
 
 
 @router.get("/lexicon/search")
