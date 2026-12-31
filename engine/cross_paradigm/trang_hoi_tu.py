@@ -27,6 +27,7 @@ from functools import lru_cache
 from typing import Any, Callable, Mapping, Optional
 from zoneinfo import ZoneInfo
 
+from engine.cross_paradigm._common import norm_gender as _common_norm_gender
 from engine.cross_paradigm._common import reframe_check as _reframe_check
 
 logger = logging.getLogger(__name__)
@@ -152,7 +153,7 @@ def _canon_element(raw: Any) -> Optional[str]:
 
 
 def _norm_gender(gender: str) -> str:
-    return "nữ" if str(gender or "").strip().lower() in ("nữ", "nu", "female", "f") else "nam"
+    return _common_norm_gender(gender, default="nam")
 
 
 def _resolve_zi_convention(zi_convention: str) -> tuple[str, str]:
