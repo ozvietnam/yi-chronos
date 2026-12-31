@@ -78,8 +78,8 @@ th { background:#fff3d6; color:#806000; font-weight:bold; }
 .wide-table th, .wide-table td { padding:.24em .26em; overflow-wrap: break-word; }
 .wide-table td code, .wide-table th code { font-size:6.5pt; white-space:normal; overflow-wrap: anywhere; }
 em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
-code { font-family: "Menlo", "Arial Unicode MS", monospace;
-  background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:7.7pt;
+code { font-family: "Be Vietnam Pro", "PingFang SC", "Arial Unicode MS", sans-serif;
+  background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:7.3pt;
   overflow-wrap: anywhere; }
 pre { background:#f4efe6; padding:.5em .7em; border-radius:3px; font-size:7.3pt;
   white-space:pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
@@ -91,7 +91,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:.8em; padding-top:.45em; border-top:1px solid #d9c89a;
   font-size:8.2pt; color:#6b5c3e; font-style:italic; }
-.arrow-sym { font-family: "Apple Symbols", "Arial Unicode MS", sans-serif; font-weight: normal; }
+.arrow-sym { font-family: "Helvetica Neue", "Arial", "Arial Unicode MS", sans-serif; font-weight: normal; font-style: normal; }
 """
 
 COVER = """---

@@ -908,8 +908,25 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     return pdf_bytes, filename
 
 
+def _clean_search_snippet(raw: str) -> str:
+    """Loại bỏ chú thích HTML & ký tự Markdown thô (O(n), giữ nguyên văn có dấu '-->' thường)."""
+    import re as _re
+
+    s = _strip_html_comments(raw)
+    s = _re.sub(r"(?m)^[ \t]*[-*_]{3,}[ \t]*$", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*#{1,6}[ \t]+", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*>+[ \t]*", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*\*[ \t]+", " ", s)
+    s = _re.sub(r"\|(?:[ \t]*:?-{2,}:?[ \t]*\|)+", " ", s)
+    s = _re.sub(r"[ \t]+", " ", s.replace("\n", " "))
+    s = _re.sub(r"(?:^|\s)\|?[ \t]*:?-{3,}:?[ \t]*\|?(?=\s|$)", " ", s)
+    s = _re.sub(r"(?:^|\s)#{1,6}(?=\s|$)", " ", s)
+    s = s.replace("**", "").replace("__", "").replace("`", "").replace("*", "").replace("|", " ")
+    return _re.sub(r"\s+", " ", s).strip()
+
+
 def search_books(query: str, max_results: int = 50, public_only: bool = False) -> list[dict[str, Any]]:
-    """Full-text search across all books. Returns snippets with context."""
+    """Full-text search across all books. Returns clean plain-text snippets."""
     if not query or len(query.strip()) < 2:
         return []
     q = query.strip().lower()
@@ -920,7 +937,7 @@ def search_books(query: str, max_results: int = 50, public_only: bool = False) -
         content_path = root / bid / "content.md"
         if not content_path.exists():
             continue
-        text = content_path.read_text(encoding="utf-8")
+        text = _strip_html_comments(content_path.read_text(encoding="utf-8"))
         text_lower = text.lower()
         idx = 0
         hits_for_book = 0
@@ -928,9 +945,9 @@ def search_books(query: str, max_results: int = 50, public_only: bool = False) -
             pos = text_lower.find(q, idx)
             if pos < 0:
                 break
-            start = max(0, pos - 100)
-            end = min(len(text), pos + len(q) + 150)
-            snippet = text[start:end].replace("\n", " ")
+            start = max(0, pos - 110)
+            end = min(len(text), pos + len(q) + 170)
+            snippet = _clean_search_snippet(text[start:end])
             results.append({
                 "book_id": bid,
                 "title": book["title"],

@@ -14,6 +14,8 @@ const sections = ref([]);
 const section = ref(null);     // section đang chọn
 const atoms = ref([]);
 const onlyUnverified = ref(true);
+const onlyDisputed = ref(false);
+const licenseFilter = ref("all"); // all | PUBLIC-DOMAIN | NOI-BO
 const loading = ref("");
 const err = ref("");
 
@@ -37,6 +39,18 @@ const pct = computed(() => {
 });
 const shownAtoms = computed(() =>
   onlyUnverified.value ? atoms.value.filter((a) => a.founder_verified === 0) : atoms.value);
+const filteredBooks = computed(() => {
+  if (licenseFilter.value === "all") return books.value;
+  return books.value.filter((b) => (b.license_scope || "NOI-BO") === licenseFilter.value);
+});
+const licenseCounts = computed(() => {
+  let pd = 0; let nb = 0;
+  for (const b of books.value) {
+    if ((b.license_scope || "NOI-BO") === "PUBLIC-DOMAIN") pd += 1;
+    else nb += 1;
+  }
+  return { all: books.value.length, pd, nb };
+});
 
 const BOOK_VI = {
   "trung-chau-tu-vi-dau-so-2": "Trung Châu Tử Vi — Quyển 2 (Vương Đình Chi)",
@@ -44,7 +58,18 @@ const BOOK_VI = {
   "tu-vi-ham-so": "Tử Vi Hàm Số",
   "tu-vi-nghiem-ly-toan-thu-thien-luong": "Tử Vi Nghiệm Lý (Thiên Lương)",
 };
-const bookVi = (b) => BOOK_VI[b] || b;
+const bookVi = (b) => (typeof b === "object" && b ? (b.title_vi || BOOK_VI[b.book] || b.book) : (BOOK_VI[b] || b));
+const isPublicDomain = (b) => (b?.license_scope || "NOI-BO") === "PUBLIC-DOMAIN";
+const licenseLabel = (b) => (isPublicDomain(b) ? "Công cộng" : "Nội bộ");
+const GHIM_VI = {
+  nguyen_van: "Nguyên văn",
+  gan_dung: "Gần đúng",
+  dien_giai: "Diễn giải",
+  khong_thay: "Không thấy",
+  mat_neo: "Mất neo",
+  rong: "Rỗng",
+};
+const ghimLabel = (k) => GHIM_VI[k] || "";
 const STATUS_VI = { todo: "chưa làm", in_progress: "đang làm", done: "đã trích", verified: "đã duyệt" };
 
 async function loadStats() {
@@ -56,30 +81,84 @@ async function loadBooks() {
   catch (e) { err.value = String(e.message || e); }
   finally { loading.value = ""; }
 }
+const DISPUTED_GHIMS = new Set(["khong_thay", "mat_neo", "rong"]);
+const DEFAULT_LIMIT = 500;
+const DISPUTED_LIMIT = 99;
+const isDisputedAtom = (a, v = a.founder_verified) => v === -1 || DISPUTED_GHIMS.has(a.atom_ghim_loai);
+const isTruncated = computed(() => {
+  if (!section.value || loading.value === "atoms") return false;
+  const lim = onlyDisputed.value ? DISPUTED_LIMIT : DEFAULT_LIMIT;
+  const total = onlyDisputed.value ? (section.value.n_disputed || 0) : (section.value.n_atoms || 0);
+  return atoms.value.length >= lim && total > atoms.value.length;
+});
+const emptyAtomsMsg = computed(() => {
+  if (onlyDisputed.value && onlyUnverified.value) return "Không còn ca tranh biện chưa duyệt trong mục này.";
+  if (onlyDisputed.value) return "Không có ca tranh biện nào trong mục này.";
+  if (onlyUnverified.value) return "Không còn atom nào chưa duyệt trong mục này.";
+  return "Không có atom nào trong mục này.";
+});
+
+function setLicenseFilter(val) {
+  licenseFilter.value = val;
+  selected.value = new Set();
+  if (book.value && !filteredBooks.value.some((b) => b.book === book.value)) {
+    book.value = "";
+    sections.value = [];
+    section.value = null;
+    atoms.value = [];
+  }
+}
+function onToggleUnverified() {
+  selected.value = new Set();
+}
+async function onToggleDisputed() {
+  if (onlyDisputed.value) onlyUnverified.value = false;
+  await reloadAtoms();
+}
+function applyVerdictDelta(atom, prev, verdict) {
+  if (!section.value || prev === verdict) return;
+  if (prev === 1) section.value.n_verified = Math.max(0, (section.value.n_verified || 0) - 1);
+  if (verdict === 1) section.value.n_verified = (section.value.n_verified || 0) + 1;
+  if (prev === -1) section.value.n_rejected = Math.max(0, (section.value.n_rejected || 0) - 1);
+  if (verdict === -1) section.value.n_rejected = (section.value.n_rejected || 0) + 1;
+  const wasD = isDisputedAtom(atom, prev);
+  const nowD = isDisputedAtom(atom, verdict);
+  if (wasD && !nowD) section.value.n_disputed = Math.max(0, (section.value.n_disputed || 0) - 1);
+  if (!wasD && nowD) section.value.n_disputed = (section.value.n_disputed || 0) + 1;
+}
+
 async function pickBook(b) {
-  book.value = b; section.value = null; atoms.value = []; sections.value = [];
+  book.value = b; section.value = null; atoms.value = []; sections.value = []; selected.value = new Set();
   loading.value = "sections"; err.value = "";
   try { sections.value = await api(`/books/${encodeURIComponent(b)}/sections`); }
   catch (e) { err.value = String(e.message || e); }
   finally { loading.value = ""; }
 }
-async function pickSection(s) {
-  section.value = s; atoms.value = [];
+async function reloadAtoms() {
+  if (!book.value || !section.value) return;
+  atoms.value = []; selected.value = new Set();
   loading.value = "atoms"; err.value = "";
-  try { atoms.value = await api(`/books/${encodeURIComponent(book.value)}/sections/${encodeURIComponent(s.id)}/atoms`); }
+  const qs = onlyDisputed.value
+    ? `?disputed_only=true&limit=${DISPUTED_LIMIT}`
+    : `?limit=${DEFAULT_LIMIT}`;
+  try {
+    atoms.value = await api(
+      `/books/${encodeURIComponent(book.value)}/sections/${encodeURIComponent(section.value.id)}/atoms${qs}`,
+    );
+  }
   catch (e) { err.value = String(e.message || e); }
   finally { loading.value = ""; }
+}
+async function pickSection(s) {
+  section.value = s;
+  await reloadAtoms();
 }
 async function verify(atom, verdict) {
   const prev = atom.founder_verified;
   atom.founder_verified = verdict;           // optimistic
   try {
     await api(`/verify/${atom.atom_id}?verdict=${verdict}`, { method: "POST" });
-    // cập nhật tiến độ section + tổng (đếm lại tại chỗ)
-    if (section.value) {
-      section.value.n_verified = atoms.value.filter((a) => a.founder_verified === 1).length;
-      section.value.n_rejected = atoms.value.filter((a) => a.founder_verified === -1).length;
-    }
+    applyVerdictDelta(atom, prev, verdict);
     loadStats();
   } catch (e) {
     atom.founder_verified = prev;            // rollback nếu lỗi
@@ -99,12 +178,14 @@ async function bulkVerify(verdict) {
   if (!ids.length) return;
   try {
     await api(`/verify-bulk?verdict=${verdict}`, { method: "POST", body: JSON.stringify(ids) });
-    atoms.value.forEach((a) => { if (selected.value.has(a.atom_id)) a.founder_verified = verdict; });
+    atoms.value.forEach((a) => {
+      if (selected.value.has(a.atom_id)) {
+        const prev = a.founder_verified;
+        a.founder_verified = verdict;
+        applyVerdictDelta(a, prev, verdict);
+      }
+    });
     selected.value = new Set();
-    if (section.value) {
-      section.value.n_verified = atoms.value.filter((a) => a.founder_verified === 1).length;
-      section.value.n_rejected = atoms.value.filter((a) => a.founder_verified === -1).length;
-    }
     loadStats();
   } catch (e) { err.value = String(e.message || e); }
 }
@@ -134,12 +215,30 @@ onMounted(() => { loadStats(); loadBooks(); });
 
     <p v-if="err" class="av-err">⚠ {{ err }}</p>
 
-    <!-- Chọn sách -->
+    <!-- Bộ lọc vách bản quyền + Chọn sách -->
+    <div v-if="books.length" class="av-license-filter" role="tablist" aria-label="Lọc theo phạm vi bản quyền">
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'all' }" @click="setLicenseFilter('all')">
+        Tất cả ({{ licenseCounts.all }})
+      </button>
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'PUBLIC-DOMAIN' }" @click="setLicenseFilter('PUBLIC-DOMAIN')">
+        Công cộng ({{ licenseCounts.pd }})
+      </button>
+      <button type="button" class="av-pill" :class="{ on: licenseFilter === 'NOI-BO' }" @click="setLicenseFilter('NOI-BO')">
+        Nội bộ ({{ licenseCounts.nb }})
+      </button>
+    </div>
+
     <div class="av-books">
-      <button v-for="b in books" :key="b.book" type="button"
+      <button v-for="b in filteredBooks" :key="b.book" type="button"
         class="av-book" :class="{ on: book === b.book }" @click="pickBook(b.book)">
-        <span class="av-book-ten">{{ bookVi(b.book) }}</span>
-        <span class="av-book-n">{{ b.n_atoms }} atoms · {{ b.n_sections }} mục</span>
+        <span class="av-book-top">
+          <span class="av-book-ten">{{ bookVi(b) }}</span>
+          <span class="av-badge" :class="isPublicDomain(b) ? 'bd-pd' : 'bd-nb'">{{ licenseLabel(b) }}</span>
+        </span>
+        <span class="av-book-n">
+          {{ (b.n_atoms || 0).toLocaleString() }} atoms · {{ b.n_sections }} mục
+          <template v-if="b.n_disputed"> · <b class="av-disp">{{ b.n_disputed }} tranh biện</b></template>
+        </span>
       </button>
       <span v-if="loading === 'books'" class="av-mut">đang tải sách…</span>
     </div>
@@ -147,11 +246,17 @@ onMounted(() => { loadStats(); loadBooks(); });
     <!-- Chọn mục (section) -->
     <div v-if="book" class="av-sections">
       <span v-if="loading === 'sections'" class="av-mut">đang tải mục…</span>
-      <button v-for="s in sections" :key="s.id" type="button"
+      <span v-else-if="!sections.length" class="av-mut">
+        Nguồn này chưa tách mệnh đề nguyên tử (0 atom) — sẵn sàng nạp sạch theo vách bản quyền.
+      </span>
+      <button v-for="(s, idx) in sections" :key="`${s.id}-${idx}`" type="button"
         class="av-sec" :class="{ on: section && section.id === s.id, ['st-' + s.status]: true }"
         @click="pickSection(s)">
         <span class="av-sec-ten">{{ s.title || s.id }}</span>
-        <span class="av-sec-meta">{{ s.n_verified }}✓/{{ s.n_atoms }} · {{ STATUS_VI[s.status] || s.status }}</span>
+        <span class="av-sec-meta">
+          {{ s.n_verified }}✓/{{ s.n_atoms }} · {{ STATUS_VI[s.status] || s.status }}
+          <template v-if="s.n_disputed"> · {{ s.n_disputed }} tranh biện</template>
+        </span>
       </button>
     </div>
 
@@ -159,8 +264,14 @@ onMounted(() => { loadStats(); loadBooks(); });
     <div v-if="section" class="av-atoms">
       <div class="av-atoms-head">
         <h3>{{ section.title || section.id }} — {{ shownAtoms.length }} atom</h3>
-        <label class="av-toggle"><input type="checkbox" v-model="onlyUnverified" /> chỉ hiện chưa duyệt</label>
+        <div class="av-toggles">
+          <label class="av-toggle"><input type="checkbox" v-model="onlyDisputed" @change="onToggleDisputed" /> Chỉ xem ca tranh biện (&lt; 100 ca)</label>
+          <label class="av-toggle"><input type="checkbox" v-model="onlyUnverified" @change="onToggleUnverified" /> chỉ hiện chưa duyệt</label>
+        </div>
       </div>
+      <p v-if="isTruncated" class="av-atom-warn">
+        Đang hiển thị {{ atoms.length }}/{{ onlyDisputed ? section.n_disputed : section.n_atoms }} atom đầu tiên của mục này.
+      </p>
       <div v-if="selected.size" class="av-bulk">
         <span>Đã chọn <b>{{ selected.size }}</b> →</span>
         <button class="av-ok active" @click="bulkVerify(1)">✓ Đúng tất cả</button>
@@ -168,7 +279,7 @@ onMounted(() => { loadStats(); loadBooks(); });
         <button class="av-reset" @click="selected = new Set()">bỏ chọn</button>
       </div>
       <p v-if="loading === 'atoms'" class="av-mut">đang tải atoms…</p>
-      <p v-else-if="!shownAtoms.length" class="av-mut">Không còn atom nào {{ onlyUnverified ? 'chưa duyệt' : '' }} trong mục này. 🎉</p>
+      <p v-else-if="!shownAtoms.length" class="av-mut">{{ emptyAtomsMsg }}</p>
 
       <article v-for="a in shownAtoms" :key="a.atom_id" class="av-atom"
         :class="{ ok: a.founder_verified === 1, no: a.founder_verified === -1, sel: selected.has(a.atom_id) }">
@@ -176,6 +287,9 @@ onMounted(() => { loadStats(); loadBooks(); });
           <input type="checkbox" class="av-atom-sel" :checked="selected.has(a.atom_id)"
             @change="toggleSel(a.atom_id)" aria-label="chọn atom để duyệt hàng loạt" />
           <div class="av-atom-q">{{ a.question_text }}</div>
+          <span v-if="ghimLabel(a.atom_ghim_loai)" class="av-badge" :class="'gh-' + a.atom_ghim_loai">
+            {{ ghimLabel(a.atom_ghim_loai) }}
+          </span>
         </div>
         <p v-if="sid(a)" class="av-atom-sid">{{ sid(a) }}</p>
         <blockquote v-if="a.source_quote" class="av-atom-src">“{{ a.source_quote }}”
@@ -210,12 +324,26 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-bar { flex: 1; min-width: 120px; height: 8px; border-radius: 4px; background: var(--read-border, #e5e5e5); overflow: hidden; }
 .av-bar-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #65a30d); }
 .av-err { color: var(--read-han); background: var(--read-cite-bg); padding: .5rem .7rem; border-radius: 6px; }
-.av-books { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
-.av-book { text-align: left; display: flex; flex-direction: column; gap: .15rem; cursor: pointer;
-  border: 1px solid var(--read-border, #ccc); border-radius: 10px; padding: .55rem .8rem; background: transparent; color: inherit; }
+.av-license-filter { display: flex; gap: .45rem; flex-wrap: wrap; margin: .9rem 0 .2rem; }
+.av-pill { padding: .32rem .75rem; border-radius: 999px; border: 1px solid var(--read-border, #ccc);
+  background: transparent; color: inherit; cursor: pointer; font-size: .82rem; font-weight: 500;
+  transition: border-color 160ms ease, background-color 160ms ease; }
+.av-pill.on { border-color: var(--read-jade); background: var(--read-note-bg); font-weight: 600; }
+.av-books { display: flex; gap: .5rem; flex-wrap: wrap; margin: .7rem 0 1rem; }
+.av-book { text-align: left; display: flex; flex-direction: column; gap: .18rem; cursor: pointer;
+  border: 1px solid var(--read-border, #ccc); border-radius: 10px; padding: .55rem .8rem; background: transparent; color: inherit;
+  transition: border-color 160ms ease, background-color 160ms ease; }
 .av-book.on { border-color: var(--read-jade); background: var(--read-note-bg); }
+.av-book-top { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .av-book-ten { font-weight: 600; font-size: .92rem; }
 .av-book-n { font-size: .78rem; color: var(--read-muted, #999); }
+.av-disp { color: var(--read-han); font-weight: 600; }
+.av-badge { font-size: .7rem; font-weight: 600; padding: .12rem .45rem; border-radius: 999px;
+  border: 1px solid var(--read-border, #ccc); white-space: nowrap; flex: 0 0 auto; }
+.bd-pd, .gh-nguyen_van { color: var(--read-jade); border-color: var(--read-jade); background: var(--read-note-bg); }
+.bd-nb, .gh-gan_dung, .gh-dien_giai { color: var(--read-muted, #666); border-color: var(--read-border-strong, #aaa); background: var(--read-overlay-subtle); }
+.gh-khong_thay, .gh-mat_neo, .gh-rong { color: var(--read-han); border-color: var(--read-han); background: var(--read-cite-bg); }
+.av-toggles { display: flex; gap: .85rem; flex-wrap: wrap; align-items: center; }
 .av-sections { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .av-sec { text-align: left; cursor: pointer; border: 1px solid var(--read-border, #ddd); border-radius: 8px;
   padding: .35rem .6rem; background: transparent; color: inherit; display: flex; flex-direction: column; gap: .1rem; }
@@ -247,7 +375,7 @@ onMounted(() => { loadStats(); loadBooks(); });
 .av-atom-com summary { cursor: pointer; color: var(--read-muted, #888); }
 .av-atom-com p { line-height: 1.65; margin: .35rem 0; }
 .av-atom-vd { color: var(--read-muted, #777); font-style: italic; }
-.av-atom-ly { border-left: 2px solid var(--read-accent, #534AB7); padding-left: .55rem; }
+.av-atom-ly { border-left: 2px solid var(--read-jade, #16a34a); padding-left: .55rem; }
 .av-atom-cs { color: var(--read-muted, #777); font-size: .85rem; }
 .av-atom-warn { font-size: .82rem; color: var(--read-han); margin: .35rem 0; }
 .av-atom-acts { display: flex; gap: .5rem; margin-top: .6rem; }

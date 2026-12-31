@@ -3,6 +3,7 @@ tests/test_admin_hermes.py
 tests/test_admin_xu.py
 tests/test_analyzer_luu_nguyet.py
 tests/test_api_sky.py
+tests/test_atomization_workbench.py
 tests/test_auth_forgot_password.py
 tests/test_auth_hardening.py
 tests/test_auth_persona_gate.py
