@@ -29,7 +29,7 @@ Nông Tang Tập Yếu là **bộ cẩm nang nông nghiệp và tằm tang cấp
 - *Bác Văn Lục* (cả hai mặt chữ dị tự *lục*): **21 lượt**.
 - *Phiếm Thắng Chi thư* (cả hai dị tự *Phiếm*): **17 lượt**.
 - *Hàn Thị Trực Thuyết*: **13 lượt**.
-- *Chủng Thí Trực*: **2 lượt**.
+- *Chủng Thí Trực Thuyết*: **2 lượt**.
 - **Khoảng trắng lịch sử cực kỳ thú vị — Không hề dẫn Trần Phu (0 lượt):** Cuốn *Nông Thư* vùng *Giang Nam* của *Trần Phu* (1149, đã nạp Đợt 104) **không xuất hiện một lần nào** trong bản *Nông Tang Tập Yếu* năm 1273. Điều này cho thấy giai đoạn đầu nhà Nguyên (trước khi thống nhất trọn Nam Tống năm 1279), tri thức nông nghiệp nhà nước tập trung tuyệt đối vào hệ thống **đồng bằng phương Bắc** trước khi mở rộng dần kỹ thuật *lúa nước* và *bông vải*!
 
 ---
@@ -47,15 +47,15 @@ Nông Tang Tập Yếu là **bộ cẩm nang nông nghiệp và tằm tang cấp
 # Quyển 3 và Quyển 4 — Đỉnh cao kỹ thuật Trồng dâu và Nuôi tằm
 
 - **Quyển 3 — Tài tang (8.511 chữ / 346 dòng):** Dạy trọn vòng đời cây dâu: chọn giống, gieo quả (*chủng thầm*), lập vườn dâu thấp (*địa tang*), bứng trồng (*di tài*), chiết cành (*áp tang*), giâm cành (*tài điều*), xếp hàng (*bố hành tang*), cắt tỉa trừ sâu mọt (*tu thí, trị trùng đố*), và kỹ thuật **ghép cải tạo cây dâu già / cây dâu tạp** (*tiếp phế thụ, tiếp đại tiểu thụ*).
-- **Quyển 4 — Dưỡng tàm (11.377 chữ / 525 dòng — dày nhất toàn bộ 10 tệp!):** Chiếm gần **một phần năm** toàn sách (*18,5 phần trăm*). Chia nhỏ cực kỳ chi tiết từ chuẩn bị nhà tằm (*hướng bắc tốt nhất, tránh tây và nam*, *Q.4 d.95*), đặt lò than bốn góc nhà cho đều nhiệt (*dẫn Tề Dân Yếu Thuật, d.122*), thu lá dâu khô, ngâm đậu xanh mồng tám tháng chạp (*d.74*), ủ phân bò từ mùa đông (*d.78*), cắt cỏ tranh làm ổ tằm (*d.82*), đến các khâu nở tằm, rắc lá, sang nong không để ủ nóng (*d.256*).
-- **Khung quản trị rủi ro bằng con số ở cuối Quyển 4 (d.352–366):** *Nông Tang Tập Yếu* rút toàn bộ kinh nghiệm từ *Vụ Bản Tân Thư* thành **năm bộ khẩu quyết dễ nhớ** cho nông dân mù chữ: **Thập thể** (*10 trạng thái: hàn, nhiệt, cơ, bão, hy, mật, miên, khởi, khẩn, mạn*), **Tam quang**, **Bát nghi**, **Tam hy**, **Ngũ quảng**, kèm mục **Tạp kỵ** (*kiêng lá ướt, kiêng lá nóng, kiêng khói bụi lúc tằm mới nở*).
+- **Quyển 4 — Dưỡng tàm (11.377 chữ / 489 dòng — dày nhất toàn bộ 10 tệp!):** Chiếm gần **một phần năm** toàn sách (*18,5 phần trăm*). Chia nhỏ cực kỳ chi tiết từ chuẩn bị nhà tằm (*nhà bắc tốt nhất, nhà nam và tây thứ nhì, đại kỵ nhà đông do nắng tây chiếu và gió tây*, *Q.4 d.95–96*), đặt lò than bốn góc nhà cho đều nhiệt (*dẫn Tề Dân Yếu Thuật, d.122*), thu lá dâu khô, ngâm đậu xanh mồng tám tháng chạp (*d.74*), ủ phân bò từ mùa đông (*d.78*), cắt cỏ tranh làm ổ tằm (*d.82*), đến các khâu nở tằm, rắc lá, sang nong không để ủ nóng (*d.256*).
+- **Khung quản trị rủi ro bằng con số ở cuối Quyển 4 (d.352–366):** *Nông Tang Tập Yếu* tổng hợp từ **ba sách thực nghiệm khác nhau** thành **năm bộ khẩu quyết dễ nhớ** cho nông dân: **Thập thể** (*10 trạng thái: hàn, nhiệt, cơ, bão, hy, mật, miên, khởi, khẩn, mạn*) và **Tạp kỵ** (*kiêng lá ướt, lá nóng, khói bụi lúc tằm mới nở*) lấy từ *Vụ Bản Tân Thư*; **Tam quang**, **Tam hy**, **Ngũ quảng** lấy từ *Tàm kinh*; còn **Bát nghi** lấy từ *Hàn Thị Trực Thuyết*.
 
 ---
 
 <!-- page 6 -->
 # Quyển 5, 6, 7 — Rau quả, Gỗ dược liệu và Chăn nuôi toàn diện
 
-- **Quyển 5 — Qua thái và Quả thực (10.967 chữ / 525 dòng — dày thứ nhì):** Bao phủ gần *30 giống rau dưa* (*dưa gang, dưa chuột, dưa hấu, bí đao, bầu, khoai, cà, củ cải thường và cà rốt, gừng, nấm, tỏi, hành, hẹ, rau mùi, rau chân vịt, rau diếp, rau cúc tần ô, đậu xị*) và trọn *17 mục cây ăn quả* (*lê và phép cất giữ lê, đào, anh đào, nho, mận, mơ, táo, hồng, lựu, mộc qua, bạch quả, cam quýt, kèm kỹ thuật ghép cây ăn quả*).
+- **Quyển 5 — Qua thái và Quả thực (10.967 chữ / 525 dòng — dày thứ nhì):** Bao phủ trọn *31 mục rau dưa* (*dưa gang, dưa chuột, dưa hấu, bí đao, bầu, khoai, cà, củ cải thường và cà rốt, gừng, nấm, tỏi, hành, hẹ, rau mùi, rau chân vịt, rau diếp, rau cúc tần ô, đậu xị*) và trọn *17 mục cây ăn quả* (*lê và phép cất giữ lê, đào, anh đào, nho, mận, mơ, táo, hồng, lựu, mộc qua, bạch quả, cam quýt, kèm kỹ thuật ghép cây ăn quả*).
 - **Quyển 6 — Trúc mộc và Dược thảo (8.668 chữ / 444 dòng):** Từ tre, thông, tùng bách, du, dương, hòe, liễu, sơn mài, bồ kết, sầu đâu, đến làm hàng rào và mùa đốn gỗ (*phạt mộc*). Phần **Dược thảo** rất phong phú cho người đọc Đông y: *tử thảo, hồng hoa, chàm, chi tử, trà, tiêu, thù du, hồi hương, sen, ấu, củ mài, địa hoàng, câu kỷ, cúc hoa, thương truật, hoàng tinh, bách hợp, ngưu bàng, thảo quyết minh, mía, ý dĩ, bạc hà, anh túc và cỏ mục túc*.
 - **Quyển 7 — Tư súc (6.140 chữ / 282 dòng):** Đóng khép nền kinh tế nông trang khép kín bằng *ngựa, lừa, la, bò vàng, trâu nước, dê, lợn, gà, ngỗng vịt, ao cá, nuôi ong mật*, cùng mục cuối **Tuế dụng tạp sự** (*các việc vặt cần làm theo đúng từng mùa trong năm*).
 
@@ -69,7 +69,7 @@ Nông Tang Tập Yếu là **bộ cẩm nang nông nghiệp và tằm tang cấp
 | *Đại điền* | Phép luân canh đổi rãnh hàng năm | *Q.1 Canh khẩn* | Phục hồi độ phì đất và giảm sâu bệnh lưu niên |
 | *Khu điền* | Phép canh tác hố sâu bón phân tập trung | *Q.1 dẫn Phiếm Thắng Chi* | Tối ưu nước tưới và phân bón trên đất khô hạn |
 | *Thập thể* | Mười cặp trạng thái sinh học của con tằm | *Q.4 d.352–353* | Khung theo dõi 5 biến số: nhiệt độ, thức ăn, mật độ, ngủ dậy, nhịp cho ăn |
-| *Sơ chử* | Đun sấy/chế biến kén giữ chất lượng tơ | *Q.4 mục Chưng lưu kiển pháp* | Chuẩn hóa bảo quản nguyên liệu sau thu hoạch |
+| *Chưng lưu kiển pháp* | Hấp chưng kén giữ chất lượng tơ không hỏng nhộng | *Q.4 d.450* | Chuẩn hóa bảo quản nguyên liệu sau thu hoạch |
 | *Địa tang* | Trồng dâu tán thấp để dễ hái và thu lá sớm | *Q.3 mục Địa tang* | Mô hình nông nghiệp năng suất cao tiết kiệm công lao động |
 | *Tuế dụng tạp sự* | Danh mục việc mùa vụ cuối năm | *Q.7 cuối sách* | Lịch bảo trì định kỳ cho hộ sản xuất nhỏ |
 

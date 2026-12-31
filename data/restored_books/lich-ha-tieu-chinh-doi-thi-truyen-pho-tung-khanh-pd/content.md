@@ -15,15 +15,15 @@ Hạ Tiểu Chính Đới Thị Truyện là **bản tách riêng Kinh và Truy�
 
 - **Đính chính chức quan của Đại Đới (Tựa d.25–29):** Bản *Đại Đới Lễ ký* ở *Tập Hiền viện* đề nhầm là *Hán Cửu Giang thái thú Đới Đức*. *Phó Tùng Khanh* tra thẳng *Nho lâm truyện* trong *Hán thư* chứng minh: người làm *Cửu Giang thái thú* là **Đới Thánh** (*Tiểu Đới*), còn **Đới Đức** (*Đại Đới*, cùng quê nước *Lương* theo học *Hậu Thương*) giữ chức **Tín Đô thái phó**.
 - **Cuộc tranh biện giữa Phó Tùng Khanh và biên thần Tứ Khố (Đề yếu d.5–21):** Thấy *Hán chí* và *Đường chí* không tách riêng sách *Hạ Tiểu Chính*, riêng *Tùy thư Kinh tịch chí* lại kê một quyển ghi *Đới Đức soạn*, *Phó Tùng Khanh* đoán người thời *Tùy* hám tiền thưởng nộp dật thư nên cố ý tách bài từ *Đại Đới Lễ ký*. Ngược lại, biên thần *Tứ Khố* dẫn *Thảo mộc điểu thú trùng ngư sớ* của *Lục Cơ* (*thời Tam Quốc*) chứng minh ngay từ thế kỷ thứ 3 đã gọi tên sách là **Đại Đới Lễ Hạ Tiểu Chính truyện** — nghĩa là sách gốc vốn đi riêng trước khi *Lư Biện* đời *Bắc Chu* gom truyện nhập lại vào *Đại Đới Lễ ký*.
-- **Tám trích dẫn nền tảng của Trịnh Huyền trong Nguyệt lệnh (Tựa d.4–10):** *Phó Tùng Khanh* liệt kê đầy đủ cả tám câu *Trịnh Huyền* dẫn *Hạ Tiểu Chính* để chú thích *Lễ ký Nguyệt lệnh* — từ *Tháng Giêng khải trập, cá đội băng nổi*, *nông suất quân điền*, *động đàn sáu thú*, *Tháng Hai vào học*, *Tháng Ba hái dâu nuôi tằm*, *Tháng Tư vương phụ nở*, *Tháng Năm gieo chàm*, *Tháng Sáu chim ưng học vồ* đến *Tháng Tám chim đan điểu cống chim bạch điểu*.
+- **Tám trích dẫn nền tảng của Trịnh Huyền trong Nguyệt lệnh (Tựa d.4–10):** *Phó Tùng Khanh* liệt kê đầy đủ cả tám câu *Trịnh Huyền* dẫn *Hạ Tiểu Chính* để chú thích *Lễ ký Nguyệt lệnh* — gồm *Tháng Giêng khải trập, cá đội băng nổi*, *nông suất quân điền*, *Tháng Hai đinh hợi vào học*, *Tháng Ba thiếp tử làm tằm*, *Tháng Tư vương phụ nở*, *Tháng Năm gieo chàm*, *Tháng Sáu chim ưng học vồ* và *Tháng Chín chim đan điểu cống chim bạch điểu* (*chú cho mục Trọng thu tháng Tám của Nguyệt lệnh*).
 
 ---
 
 <!-- page 3 -->
 # Quyển 1 — Mùa Xuân: Khởi tiết trời đất và mở đầu nông sự (2.239 chữ / 95 dòng)
 
-- **Tháng Giêng — Chín thiên tượng và sinh vật báo hiệu xuân về (Q.1 d.5–51):** Mở đầu ngay bằng các dấu hiệu vật hậu cực sắc nét: *khải trập* (*côn trùng thức dậy*), *nhạn bắc hướng* (*nhạn bay về phương bắc là quê hương*), *trĩ chấn hủ* (*gà lôi vỗ cánh kêu*), *ngư trắc phụ băng* (*cá trồi lên sát mặt băng*), *nông vĩ quyết lỗi* (*nông dân sửa cày*), *hữu kiến phỉ* (*trong vườn thấy rau hẹ*), *tuấn phong* (*gió đông nam ấm*), *đồng thử xuất* (*chuột đồng chui ra*), *thát thú tế ngư* (*rái cá bày cá tế*), *ưng tắc vi cưu* (*diều hâu hóa chim cưu*), và thiên tượng **sơ hôn Sâm trung** (*chập tối sao Sâm đứng giữa trời*).
-- **Chú ý văn bản học ở chữ Tước và chữ Trĩ (Q.1 d.5–18):** Bản *Quan Cối* sót chữ *hủ* trong *trĩ chấn hủ*, chép nhầm chữ *sướng* (*rượu thơm tế cày*) thành *thướng*, và đổi chữ *số* thành *như*. *Phó Tùng Khanh* vừa sửa theo *Đại Đới Lễ*, vừa dẫn *Đường vận* giải thích *đệ* nghĩa là *đi xa, tránh rét* khi giảng đàn hồng nhạn tháng chín.
+- **Tháng Giêng — Mười một thiên tượng và sinh vật báo hiệu xuân về (Q.1 d.5–51):** Mở đầu ngay bằng các dấu hiệu vật hậu cực sắc nét: *khải trập* (*côn trùng thức dậy*), *nhạn bắc hướng* (*nhạn bay về phương bắc là quê hương*), *trĩ chấn hủ* (*gà lôi vỗ cánh kêu*), *ngư trắc phụ băng* (*cá trồi lên sát mặt băng*), *nông vĩ quyết lỗi* (*nông dân sửa cày*), *hữu kiến phỉ* (*trong vườn thấy rau hẹ*), *tuấn phong* (*gió đông nam ấm*), *điền thử xuất* (*chuột đồng chui ra*), *thát thú tế ngư* (*rái cá bày cá tế*), *ưng tắc vi cưu* (*diều hâu hóa chim cưu*), và thiên tượng **sơ hôn Sâm trung** (*chập tối sao Sâm đứng giữa trời*).
+- **Chú ý văn bản học ở chữ Trĩ và chữ Sướng (Q.1 d.5–18):** Bản *Quan Cối* sót chữ *hủ* trong *trĩ chấn hủ*, chép nhầm chữ *sướng* (*rượu thơm tế cày*) thành *thướng*, và đổi chữ *số* thành *như*. *Phó Tùng Khanh* vừa sửa theo *Đại Đới Lễ*, vừa dẫn *Đường vận* giải thích *đệ* nghĩa là *đi xa, tránh rét* khi giảng đàn hồng nhạn tháng chín.
 - **Tháng Hai (Q.1 d.52–78) — Gieo lúa thử và tiết lễ:** *Vãng ưu thử* (*đi bừa đất gieo kê*), *sơ tuấn cao* (*dê non khỏe phụ mẹ bú*), *tuy đa nữ sĩ* (*giao hòa nam nữ đúng mùa xuân*).
 - **Tháng Ba (Q.1 d.79–95) — Sao Sâm lặn và phát băng:** *Sâm tắc phục* (*chòm sao Sâm ẩn xuống chân trời*), *nhiếp tang* (*cây dâu nảy lá*), *ban băng* (*triều đình phát băng dự trữ*), *thái thức* (*hái rau làm đồ tế lễ*).
 
@@ -44,7 +44,7 @@ Hạ Tiểu Chính Đới Thị Truyện là **bản tách riêng Kinh và Truy�
 - **Quyển 3 — Mùa Thu: Tiết thu hái và cất lửa (833 chữ / 41 dòng):**
 - *Tháng Bảy (Q.3 d.5–17):* Cỏ lau trổ hoa (*tú hoàn vĩ*), báo con tập săn (*ly tử triệu tứ*), vũng nước mưa sinh bèo tấm (*hoàng lạo sinh bình*), đối chiếu *Nhĩ Nhã* để phân biệt loài bèo.
 - *Tháng Tám (Q.3 d.18–31):* Hái dưa (*bác qua*), đập táo (*bác táo*), chim đom đóm (*đan điểu*) ăn muỗi (*bạch điểu*), và hiện tượng lịch pháp đặc biệt *thần tắc phục* (*chòm Đại Thần lặn khuất*).
-- *Tháng Chín (Q.3 d.32–41):* **Nội hỏa** (*cất lửa vào nhà tránh gió thu*), hồng nhạn bay đi (*đệ hồng nhạn*), chim én ẩn mình (*trập huyền điểu*), gấu trúc gấu ngựa bắt đầu ngủ đông.
+- *Tháng Chín (Q.3 d.32–41):* **Nội hỏa** (*cất lửa vào nhà tránh gió thu*), hồng nhạn bay đi (*đệ hồng nhạn*), chim én ẩn mình (*trắc huyền điểu trập*), gấu và gấu lớn bắt đầu ngủ đông.
 - **Quyển 4 — Mùa Đông: Săn lễ, giữ đêm dài và khép năm (453 chữ / 25 dòng):**
 - *Tháng Mười (Q.4 d.5–12):* Chó sói tế thú (*sài tế thú*), **sơ hôn Nam Môn kiến** (*Nam Môn lộ diện*), đối xứng với *thời hữu dưỡng nhật* của tháng Năm là **thời hữu dưỡng dạ** (*tiết Đông chí đêm dài nhất*), gà lôi chui vào nước Hoài hóa sò.
 - *Tháng Mười một (Q.4 d.13–17):* Nhà vua đi săn cuối năm (*vương thú*), bày gân da làm binh khí, và **vẫn mi giác** (*hươu lớn rụng sừng* — dấu hiệu khí dương mới nhen trong lòng đất).
@@ -55,9 +55,9 @@ Hạ Tiểu Chính Đới Thị Truyện là **bản tách riêng Kinh và Truy�
 <!-- page 6 -->
 # Phản biện công tâm của Tứ Khố Toàn Thư về ranh giới Kinh — Truyện
 
-- **Bốn chỗ Đề yếu đánh giá là đặt nhầm Truyện vào Kinh (Đề yếu d.32–37):** Dù ca ngợi công đầu tách kinh của *Phó Tùng Khanh*, *Đề yếu* vẫn nghiêm túc vạch ra bốn đoạn bị xếp sai tầng:
+- **Bốn chỗ Đề yếu đánh giá là đặt nhầm Kinh vào Truyện (Đề yếu d.32–37):** Dù ca ngợi công đầu tách kinh của *Phó Tùng Khanh*, *Đề yếu* vẫn nghiêm túc vạch ra bốn đoạn bị xếp sai tầng:
 - *Tháng Giêng:* Câu **Đẩu bính huyền tại hạ** (*cán Đẩu treo hướng dưới*) thực chất là lời kinh bị đẩy xuống thành truyện.
-- *Tháng Năm:* Đoạn nói về cỏ *thúc tương gián* thực chất là kinh văn bị xếp xuống tầng truyện.
+- *Tháng Năm:* Hai mục riêng là đoạn nói về cây đậu rau *thúc* (*Quyển 2 d.32*) và đoạn *tương gián chư tắc* (*Quyển 2 d.34*) thực chất là kinh văn bị xếp xuống tầng truyện.
 - *Tháng Chín:* Câu **thần hệ vu nhật** (*chòm sao Thần gắn vào mặt trời*) là lời kinh bị đẩy xuống dưới.
 - *Tháng Mười một:* Câu **vu thời nhật dã vạn vật bất thông** cũng thuộc lời kinh nhưng lại bị nhập vào lời truyện.
 - **Một chỗ ngược lại bị đặt nhầm từ Truyện lên Kinh:** Câu **thủy dụng sướng** (*bắt đầu dùng rượu thơm*) ở *Tháng Giêng* vốn là lời truyện giải thích câu *sơ tuế tế lỗi* phía trước, song *Phó Tùng Khanh* lại tách đưa lên phần kinh văn.
@@ -133,7 +133,7 @@ Hạ Tiểu Chính Đới Thị Truyện là **bản tách riêng Kinh và Truy�
 | *Tháng Mười một* | *Khí dương mới nhen* | *Hươu lớn rụng sừng* | *Nhà vua đi săn, bày gân da làm khí cụ* |
 | *Tháng Chạp* | *Kết thúc chu kỳ năm cũ* | *Ngựa non mạnh mẽ, hươu rụng sừng* | *Dâng tỏi mầm, người coi rừng vào đầm cá* |
 
-- **Ghi chú đối chiếu bản cổ (Quan bản — Đại Đới Lễ):** Việc bảng trên đặt liền *12 tháng thiên tượng — vật hậu — nông sự* cho thấy rất rõ *Hạ Tiểu Chính* vốn là **lịch nông nghiệp dựa trên bầu trời phương Bắc**: chỉ cần bốn mốc *Sâm trung (Tháng Giêng)*, *Sâm phục (Tháng Ba)*, *Mão kiến (Tháng Tư)*, *Sâm kiến (Tháng Năm)* và *Đẩu bính thượng (Tháng Sáu)* là người xưa đã khóa chặt nửa đầu năm mùa vụ mà không cần máy đo góc!
+- **Ghi chú đối chiếu bản cổ (Quan bản — Đại Đới Lễ):** Việc bảng trên đặt liền *12 tháng thiên tượng — vật hậu — nông sự* cho thấy rất rõ *Hạ Tiểu Chính* vốn là **lịch nông nghiệp dựa trên bầu trời phương Bắc**: chỉ cần năm mốc *Sâm trung (Tháng Giêng)*, *Sâm phục (Tháng Ba)*, *Mão kiến (Tháng Tư)*, *Sâm kiến (Tháng Năm)* và *Đẩu bính thượng (Tháng Sáu)* là người xưa đã khóa chặt nửa đầu năm mùa vụ mà không cần máy đo góc!
 
 # Ghi chú ứng dụng học thuật
 
