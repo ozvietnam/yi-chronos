@@ -207,7 +207,7 @@ def tu_vi_than_menh(request: Request, response: Response) -> dict[str, object]:
     """Quan hệ Thân↔Mệnh (đồng cung so với khác cung) cho Thư viện Tử Vi.
 
     Khách ẩn danh chỉ nhận phần cấu trúc / tư liệu PUBLIC-DOMAIN; nguyên văn sách hiện đại
-    chỉ hiển thị cho chủ trang (`role == 'owner'`).
+    chỉ hiển thị cho tài khoản quản trị.
     """
     from engine.tu_vi.than_cu import list_than_menh
 
@@ -239,7 +239,7 @@ def tu_vi_vong_sao(request: Request, response: Response) -> dict[str, object]:
     """Vòng sao và phụ tinh cho Thư viện Tử Vi.
 
     Khách ẩn danh chỉ nhận các mục thuộc nguồn PUBLIC-DOMAIN; trích dẫn nguyên văn từ
-    sách hiện đại chỉ hiển thị cho chủ trang (`role == 'owner'`).
+    sách hiện đại chỉ hiển thị cho tài khoản quản trị.
     """
     from engine.tu_vi.vong_sao import list_vong_sao
 
@@ -1053,12 +1053,15 @@ def yi_tuvi_cdk_luan_cung(req: _LuanCungRequest, request: Request) -> dict:
     from engine.tu_vi.cdk_cung_analyzer import luan_cdk_cung, BRANCHES_ORDER
     from api.auth import get_current_user
 
-    if not req.branch or req.branch not in BRANCHES_ORDER:
-        return {"status": "error", "message": f"Invalid branch. Must be one of {BRANCHES_ORDER}"}
-
     user = get_current_user(request)
     if not user:
-        return {"status": "error", "message": "Phải đăng nhập để dùng tính năng này."}
+        raise HTTPException(status_code=401, detail="Phải đăng nhập để dùng tính năng này.")
+
+    if not req.branch or req.branch not in BRANCHES_ORDER:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Cung địa chi không hợp lệ. Chỉ nhận một trong: {', '.join(BRANCHES_ORDER)}.",
+        )
 
     person = _resolve_person_from_request(req, request)
     price = CDK_XU["cung"]
@@ -1087,7 +1090,7 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
 
     user = get_current_user(request)
     if not user:
-        return {"status": "error", "message": "Phải đăng nhập để dùng tính năng này."}
+        raise HTTPException(status_code=401, detail="Phải đăng nhập để dùng tính năng này.")
 
     person = _resolve_person_from_request(req, request)
     price = CDK_XU["noi_tam"]
@@ -1171,7 +1174,7 @@ def yi_tuvi_cdk_luan_luu_nien(req: _AnalyzeRequest, request: Request) -> dict:
 
     user = get_current_user(request)
     if not user:
-        return {"status": "error", "message": "Phải đăng nhập để dùng tính năng này."}
+        raise HTTPException(status_code=401, detail="Phải đăng nhập để dùng tính năng này.")
 
     person = _resolve_person_from_request(req, request)
     price = CDK_XU["luu_nien"]
@@ -1190,7 +1193,7 @@ def yi_tuvi_cdk_luan_dai_han(req: _AnalyzeRequest, request: Request) -> dict:
 
     user = get_current_user(request)
     if not user:
-        return {"status": "error", "message": "Phải đăng nhập để dùng tính năng này."}
+        raise HTTPException(status_code=401, detail="Phải đăng nhập để dùng tính năng này.")
 
     person = _resolve_person_from_request(req, request)
     price = CDK_XU["dai_han"]
@@ -1213,7 +1216,7 @@ def yi_tuvi_cdk_luan_toan_bo(req: _AnalyzeRequest, request: Request) -> dict:
 
     user = get_current_user(request)
     if not user:
-        return {"status": "error", "message": "Phải đăng nhập để dùng tính năng này."}
+        raise HTTPException(status_code=401, detail="Phải đăng nhập để dùng tính năng này.")
 
     person = _resolve_person_from_request(req, request)
     price = CDK_XU["toan_bo"]
