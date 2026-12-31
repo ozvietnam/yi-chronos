@@ -281,6 +281,46 @@ Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`),
 - **Đối sánh 3 công thức Đường Đời trên 55.152 ngày (1900-01-01..2050-12-31):** số đơn 1..9 **lệch 0/55.152 (0,00%)** do đồng dư mô-đun 9; toàn bộ **20,90%** khác biệt giữa chuẩn *Decoz cách A* và 2 cách tính tắt đều do Số Chủ 11/22/33 (cộng ngang đổi 6 thành 33 ở 1.708 ngày so với 110 ngày chiều ngược lại).
 - **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở **25,20%** (13.900/55.152) ngày sinh; *Thử thách chính* số 1 chiếm **25,95%**, nhóm 0/1/2 chiếm **61,42%**, còn số 8 chỉ **0,62%**.
 
+## Phần 8 — Toàn Cảnh 12 Tháng Âm Lịch Đinh Mùi 2027 (354 Ngày) & Đối Xứng 12 Con Giáp
+
+### 8.1. Lịch tóm tắt trọn năm âm lịch Đinh Mùi 2027 (không tháng nhuận)
+
+Năm âm lịch **Đinh Mùi 2027** kéo dài từ **2027-02-06** đến **2028-01-25** (29 Chạp, tháng Chạp thiếu 29 ngày; Tết Mậu Thân 2028 rơi vào **2028-01-26**): đúng **354 ngày**, **6 tháng đủ (30 ngày)**, **6 tháng thiếu (29 ngày)** và **0 tháng nhuận**. Toàn năm có **179/354 (50,56%)** ngày Hoàng Đạo, **133/354 (37,57%)** ngày có cờ kỵ (Tam Nương 72, Nguyệt Kỵ 36, Nguyệt Phá 29, Dương Công Kỵ Nhật 13), và **107/354 (30,23%)** ngày **Hoàng Đạo sạch cờ** (79 ngày có điểm tổng dương):
+
+| Tháng ÂL | Loại | Ngày | Dương lịch | Hoàng Đạo | Có cờ kỵ | Hoàng Đạo sạch cờ | Ngày sạch nổi bật |
+|---|---|---|---|---|---|---|---|
+| Tháng 1 | đủ | 30 | 2027-02-06 → 2027-03-07 | 16 | 11 | 11 | 2027-02-24 (3 điểm) |
+| Tháng 2 | đủ | 30 | 2027-03-08 → 2027-04-06 | 14 | 12 | 7 | 2027-03-17 (3 điểm) |
+| Tháng 3 | thiếu | 29 | 2027-04-07 → 2027-05-05 | 15 | 11 | 10 | 2027-04-08 (3 điểm) |
+| Tháng 4 | đủ | 30 | 2027-05-06 → 2027-06-04 | 15 | 10 | 8 | 2027-05-15 (3 điểm) |
+| Tháng 5 | thiếu | 29 | 2027-06-05 → 2027-07-03 | 13 | 10 | 7 | 2027-06-29 (3 điểm) |
+| Tháng 6 | thiếu | 29 | 2027-07-04 → 2027-08-01 | 15 | 10 | 11 | 2027-07-07 (3 điểm) |
+| Tháng 7 | đủ | 30 | 2027-08-02 → 2027-08-31 | 15 | 12 | 9 | 2027-08-11 (3 điểm) |
+| Tháng 8 | thiếu | 29 | 2027-09-01 → 2027-09-29 | 15 | 11 | 9 | 2027-09-04 (3 điểm) |
+| Tháng 9 | thiếu | 29 | 2027-09-30 → 2027-10-28 | 16 | 13 | 8 | 2027-10-07 (3 điểm) |
+| Tháng 10 | đủ | 30 | 2027-10-29 → 2027-11-27 | 14 | 10 | 9 | 2027-11-01 (3 điểm) |
+| Tháng 11 | đủ | 30 | 2027-11-28 → 2027-12-27 | 16 | 11 | 10 | 2027-12-06 (3 điểm) |
+| Tháng 12 | thiếu | 29 | 2027-12-28 → 2028-01-25 | 15 | 12 | 8 | 2028-01-05 (3 điểm) |
+
+### 8.2. Đối xứng tuyệt đối 12 con giáp trên 3.600 cặp xông đất năm 2027
+
+Trên toàn bộ **3.600** cặp Hoa Giáp (chủ × khách), có **3.025 (84,03%)** cặp sạch xung. Điểm trung bình của **mọi 12/12 con giáp gia chủ đều bằng đúng 0,967** — riêng tuổi **Mùi** (trùng chi năm 2027) có **275/300 (91,67%)** khách sạch xung (chỉ tránh 1 chi Sửu), trong khi 11 con giáp còn lại đều đúng **250/300 (83,33%)**:
+
+| Chi gia chủ | Sạch xung / 300 | Tỷ lệ sạch xung | Ưu tiên cao (>= 5 điểm) | Điểm trung bình |
+|---|---|---|---|---|
+| Tý | 250 | 83,33% | 31 (10,33%) | 0,967 |
+| Sửu | 250 | 83,33% | 40 (13,33%) | 0,967 |
+| Dần | 250 | 83,33% | 54 (18,00%) | 0,967 |
+| Mão | 250 | 83,33% | 53 (17,67%) | 0,967 |
+| Thìn | 250 | 83,33% | 40 (13,33%) | 0,967 |
+| Tỵ | 250 | 83,33% | 36 (12,00%) | 0,967 |
+| Ngọ | 250 | 83,33% | 50 (16,67%) | 0,967 |
+| Mùi | 275 | 91,67% | 55 (18,33%) | 0,967 |
+| Thân | 250 | 83,33% | 43 (14,33%) | 0,967 |
+| Dậu | 250 | 83,33% | 42 (14,00%) | 0,967 |
+| Tuất | 250 | 83,33% | 57 (19,00%) | 0,967 |
+| Hợi | 250 | 83,33% | 47 (15,67%) | 0,967 |
+
 ## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
 
 *Lưu ý cho bạn đọc đón Tết:* phần phụ lục ngắn này chỉ ghi lại số liệu đối chứng nhằm minh bạch phương pháp chống lời giải thích chung chung "ai nghe cũng thấy đúng" — không bắt buộc đọc khi tra lịch xuất hành, xông đất hay chọn hướng.
