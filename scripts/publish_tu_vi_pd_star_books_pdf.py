@@ -22,7 +22,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     (
         "tu-vi-truong-qua-tinh-tong-pd",
         "data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf",
-        "Trương Quả Tinh Tông — Thất Chính Tứ Dư (Cổ Tịch Phạm Vi Công Cộng)",
+        "Thất Chính Tứ Dư (Cổ Tịch Phạm Vi Công Cộng)",
     ),
     (
         "tu-vi-tinh-hoc-dai-thanh-quyen-1-3-pd",
@@ -42,10 +42,10 @@ CSS = """
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
 body { font-family: "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.48; font-size:9.8pt; text-align:left; }
-h1 { color:#ba4d00; font-size:14.4pt; border-bottom:2px solid #ba4d00;
-  padding-bottom:.2em; margin:1.0em 0 .5em; page-break-before: always; break-after: avoid; }
-h1:first-of-type { page-break-before: avoid; }
+  color:#2b2b2b; line-height:1.45; font-size:9.6pt; text-align:left; }
+h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
+  padding-bottom:.18em; margin:1.15em 0 .45em; break-after: avoid; }
+h1:first-of-type { margin-top: .2em; }
 h2 { color:#806000; font-size:11.5pt; border-bottom:1px solid #e6b843;
   padding-bottom:.12em; margin:.85em 0 .35em; break-after: avoid; }
 h3 { color:#806000; font-size:10.2pt; margin:.7em 0 .25em; break-after: avoid; }
@@ -82,6 +82,8 @@ def _blocked_url_fetcher(url: str, *args, **kwargs):
 
 def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
+    # Xóa đường kẻ `---` ngay trước tiêu đề `# ` để không sinh trang trắng hay trang mồ côi
+    txt = re.sub(r"\n-{3,}\s*\n+(?=# )", "\n\n", txt)
     # Tách dòng trống trước danh sách Markdown để tránh xuất `**` thô
     out: list[str] = []
     for ln in txt.splitlines():
@@ -100,7 +102,7 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {book_id}")
     title = manifest["title_vi"].replace('"', "'")
     author = manifest.get("author", "Cổ tịch khuyết danh").replace('"', "'")
-    title_orig = manifest.get("title_orig", "")
+    title_orig = manifest.get("title_orig", "").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
