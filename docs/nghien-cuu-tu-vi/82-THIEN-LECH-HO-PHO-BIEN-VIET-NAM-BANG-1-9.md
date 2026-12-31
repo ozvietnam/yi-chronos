@@ -14,7 +14,7 @@ Trong bảng chữ số Pythagoras (`A=1..I=9`, `J=1..R=9`, `S=1..Z=8`), riêng 
 
 - **Biến thể Bắc:** `Hoàng` (`5,1%`) & `Vũ` (`3,9%`).
 - **Biến thể Nam:** `Huỳnh` (`5,1%`) & `Võ` (`3,9%`). *(Lưu ý thú vị: `Huỳnh = [8,3,7,5,8]` và `Hoàng = [8,6,1,5,7]` đều mang đúng `1` chữ số `7`, nên tần suất số `7` bất biến `24,43%`, trong khi số `8` tăng từ `4,47% → 5,73%` còn số `1`/`6` giảm.)*
-- **Mô hình phối trộn (`w_surname = 0,35 / 0,40 / 0,45`):** Trộn tuyến tính giữa xác suất phần họ (Bắc) và tần suất chữ cái tiếng Việt đo từ kho học thuật (**`83` tệp / `175.828` chữ cái** `docs/nghien-cuu-tu-vi/*.md` bao gồm tệp này).
+- **Mô hình phối trộn (`w_surname = 0,35 / 0,40 / 0,45`):** Trộn tuyến tính giữa xác suất phần họ (Bắc) và tần suất chữ cái tiếng Việt đo từ kho học thuật (**`83` tệp / `175.810` chữ cái** `docs/nghien-cuu-tu-vi/*.md` bao gồm tệp này).
 
 | Số | Chữ | Đều `1/9` | Chỉ họ (Bắc) | Chỉ họ (Nam) | Trộn `w=0,35` | Trộn `w=0,40` | Trộn `w=0,45` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
