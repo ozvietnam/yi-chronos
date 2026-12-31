@@ -508,6 +508,39 @@ def test_all_sixteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         assert pub_path.is_file(), f"Thiếu ấn phẩm PDF đã xuất bản: {pub_path}"
         assert len(pdf_r.content) > 100_000, f"{pdf_name} quá nhỏ: {len(pdf_r.content)}"
         assert pdf_r.content == pub_path.read_bytes(), f"{slug} chưa phục vụ đúng PDF đã dàn trang"
+
+
+def test_all_nhan_tuong_pd_books_dynamic_clean_and_exact_pdf():
+    """Quét động TOÀN BỘ sách Nhân Tướng PD trên đĩa (>= 29 cuốn): sạch mã máy & khớp byte PDF."""
+    import json
+
+    repo_root = Path(__file__).resolve().parents[1]
+    manifests = sorted((repo_root / "data" / "restored_books").glob("nhan-tuong-*/manifest.json"))
+    assert len(manifests) >= 29
+    forbidden = (
+        "t_now",
+        "Iron Rule",
+        "Zero-Storage",
+        "PUBLIC-DOMAIN",
+        "ADR-",
+        "PII",
+        "sha256=",
+    )
+    client = TestClient(app)
+    for mp in manifests:
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        slug = m["book_id"]
+        assert m.get("public_domain") is True, f"{slug} thiếu public_domain=True"
+        content_path = mp.parent / "content.md"
+        md = content_path.read_text(encoding="utf-8")
+        for tok in forbidden:
+            assert tok not in md, f"{slug}/content.md còn lọt từ cấm {tok!r}"
+        pub_rel = m["published_pdf"]
+        pub_path = repo_root / pub_rel
+        assert pub_path.is_file(), f"Thiếu PDF cho {slug}: {pub_path}"
+        pdf_r = client.get(f"/api/library/restored-books/{slug}/export-pdf")
+        assert pdf_r.status_code == 200 and pdf_r.content.startswith(b"%PDF-"), slug
+        assert pdf_r.content == pub_path.read_bytes(), f"{slug} PDF API lệch byte tệp gốc"
         assert f"yi-chronos-{slug}.pdf" in pdf_r.headers.get("content-disposition", "")
 
 
