@@ -246,7 +246,7 @@ function setTradition(trad) {
               v-model="bookQuery"
               type="search"
               class="cm-search"
-              placeholder="Tìm chương (vd: nụ cười, khí sắc, Duchenne, ánh mắt…)"
+              placeholder="Tìm chương (vd: nụ cười, khí sắc…)"
               aria-label="Tìm trong mục lục chương sách cổ"
             />
           </div>
