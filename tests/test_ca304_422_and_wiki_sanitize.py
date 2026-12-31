@@ -135,3 +135,76 @@ def test_chan_dung_get_hides_raw_chuan_phai_value_error() -> None:
     assert res.status_code == 422
     assert "SECRET_RAW_PHAI" not in res.text
     assert res.json()["detail"] == "Phái Tứ Hóa không hợp lệ."
+
+
+def test_309_lexicon_search_strips_copyright_lock_notes() -> None:
+    import json
+
+    for q in ("Campbell", "Cheiro 1959"):
+        res = client.get("/api/wiki-12-tang/lexicon/search", params={"q": q, "limit": 5})
+        assert res.status_code == 200
+        body = res.json()
+        assert body["total"] == 0 and body["items"] == [], (q, body)
+        items_dump = json.dumps(body["items"], ensure_ascii=False).lower()
+        assert "campbell" not in items_dump
+        assert "cheiro 1959" not in items_dump
+    clean = client.get("/api/wiki-12-tang/lexicon/search", params={"q": "字母", "limit": 5})
+    assert clean.status_code == 200
+    assert any(it["id"] == "than-so-thanh-am-tu-mau" for it in clean.json()["items"])
+    assert "campbell" not in clean.text.lower()
+    assert "cheiro 1959" not in clean.text.lower()
+
+
+def test_309_owner_only_lexicon_and_nhat_ky_auth_before_422() -> None:
+    from unittest.mock import patch
+
+    with patch("api.auth.get_current_user", return_value=None):
+        for url in (
+            "/api/yi-lexicon/stats",
+            "/api/yi-lexicon/tiers/manifest",
+            "/api/yi-lexicon/tiers/current-week",
+            "/api/yi-lexicon/library/stats",
+        ):
+            r = client.get(url)
+            assert r.status_code == 401, (url, r.status_code)
+
+        for url in (
+            "/api/yi-wiki/nhat-ky/create",
+            "/api/yi-wiki/nhat-ky/update-outcome/1",
+            "/api/yi-wiki/nhat-ky/llm-doc-lai",
+        ):
+            r = client.post(url, json={})
+            assert r.status_code == 401, (url, r.status_code)
+
+
+def test_309_yi_wiki_works_and_guest_no_store() -> None:
+    from unittest.mock import MagicMock, patch
+
+    fake_store = MagicMock()
+    fake_store.list_works.return_value = [
+        {"work_id": 2, "corpus_id": None, "notes": "CHỜ ANH TÌM. Cosmology + chu kỳ vũ trụ."},
+        {"work_id": 6, "corpus_id": "thieu-khang-tiet-tq", "notes": "Bản TQ — Thang Hành Dịch biên soạn, 321 pages, 500 tranh."},
+        {"work_id": 9, "corpus_id": "bat-tu-ha-lac-hoc-nang", "notes": "608 trang, NXB Saigon 1974."},
+    ]
+    fake_store.search_concepts.return_value = []
+    fake_store.get_author.return_value = None
+    with (
+        patch("engine.yi_wiki.get_store", return_value=fake_store),
+        patch("api.auth.get_current_user", return_value=None),
+    ):
+        rw = client.get("/api/yi-wiki/works")
+        rs = client.get("/api/yi-wiki/search?q=tu")
+        ra = client.get("/api/yi-wiki/authors/999999")
+        rp = client.get("/api/yi-wiki/passages")
+    assert rw.status_code == 200
+    assert rw.headers.get("cache-control") == "private, no-store"
+    assert "CHỜ ANH TÌM" not in rw.text
+    assert "thieu-khang-tiet-tq" not in rw.text
+    assert "bat-tu-ha-lac-hoc-nang" not in rw.text
+    assert "Bản TQ" not in rw.text
+    assert all(w["corpus_id"] is None for w in rw.json()["works"])
+    assert "608 trang, NXB Saigon 1974." in rw.json()["works"][2]["notes"]
+    assert "Cosmology + chu kỳ vũ trụ." in rw.json()["works"][0]["notes"]
+    for resp in (rs, ra, rp):
+        assert resp.headers.get("cache-control") == "private, no-store"
+        assert "Cookie" in (resp.headers.get("vary") or "")

@@ -616,6 +616,37 @@ def _precompute_search_fields(entries: list[dict[str, Any]]) -> list[tuple[dict[
     return prepared
 
 
+_COPYRIGHT_LOCK_NOTE_RE = re.compile(
+    r"campbell|your[-_ ]days[-_ ]are[-_ ]numbered|cheiro\s*1959",
+    re.IGNORECASE,
+)
+
+
+def _strip_copyright_lock_sentences(text: str) -> str:
+    if not text or not _COPYRIGHT_LOCK_NOTE_RE.search(text):
+        return text
+    parts = re.split(r"(?<=[.!?;。！？；])\s+", text.strip())
+    kept = [p for p in parts if not _COPYRIGHT_LOCK_NOTE_RE.search(p)]
+    return " ".join(kept).strip()
+
+
+def _sanitize_public_lexicon_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    cleaned: list[dict[str, Any]] = []
+    for raw in entries:
+        if any(
+            _COPYRIGHT_LOCK_NOTE_RE.search(str(raw.get(k) or ""))
+            for k in ("han_co", "han_co_gian", "source_origin", "source_urn", "source_quote_zh")
+        ):
+            continue
+        row = dict(raw)
+        for field in ("false_friend_vi", "viet_giai_nghia", "modern_bridge_vi", "thuan_viet_ngan"):
+            val = row.get(field)
+            if isinstance(val, str) and _COPYRIGHT_LOCK_NOTE_RE.search(val):
+                row[field] = _strip_copyright_lock_sentences(val)
+        cleaned.append(row)
+    return cleaned
+
+
 @lru_cache(maxsize=4)
 def _cached_default_lexicon_index(
     corpus_dir_str: str,
@@ -648,7 +679,7 @@ def _cached_default_lexicon_index(
         monographs=monos,
         etymology_rows=etymology_rows,
     )
-    return _precompute_search_fields(entries), schools
+    return _precompute_search_fields(_sanitize_public_lexicon_entries(entries)), schools
 
 
 def _search_prepared(
