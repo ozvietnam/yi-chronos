@@ -133,6 +133,8 @@ data/published/*
 !data/published/bat-tu-thuc-chung-tong-hop-v6.0.pdf
 !data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf
 !data/published/dao-tang-tu-vi-dau-so-v1.0.pdf
+!data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf
+!data/published/tu-vi-tinh-hoc-dai-thanh-*.pdf
 
 # Backup / temp
 *.bak
