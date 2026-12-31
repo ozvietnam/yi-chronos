@@ -13,6 +13,9 @@ Output: 1 báo cáo TỔNG HỢP 8 sections cho người dùng.
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict
+from datetime import datetime, timedelta, timezone as _dt_tz
+
+_VN_TZ = _dt_tz(timedelta(hours=7))
 
 
 @dataclass
@@ -116,8 +119,7 @@ def build_health_synthesis(
 ) -> HealthSynthesisResult:
     """Engine TÍCH HỢP — gọi tất cả engines + tổng hợp."""
     if current_year is None:
-        from datetime import datetime, timedelta, timezone
-        current_year = datetime.now(timezone(timedelta(hours=7))).year
+        current_year = datetime.now(_VN_TZ).year
     from engine.bat_tu import extract_tu_tru
     from engine.bat_tu.constants import STEM_ELEMENT as SE
     from engine.bat_tu.phu_uc_route import route_phu_uc

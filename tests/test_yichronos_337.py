@@ -8,6 +8,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from api.main import app
+from engine.bat_tu import extract_tu_tru
+from engine.dong_y.health_monthly_view import build_monthly_health_view
+from engine.dong_y.health_synthesis import build_health_synthesis
 from engine.dong_y.weekly_planner import build_weekly_plan
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -16,26 +19,33 @@ _CLIENT = TestClient(app, raise_server_exceptions=False)
 
 
 def test_dong_y_weekly_and_monthly_default_to_vn_clock() -> None:
-    now_vn = datetime.now(_VN_TZ)
-    expected_date = now_vn.strftime("%Y-%m-%d")
-    expected_year = now_vn.year
-
+    before_vn = datetime.now(_VN_TZ)
     wp = build_weekly_plan("1990-05-15T10:30:00", "Asia/Ho_Chi_Minh", gender="nam")
-    assert wp.start_date == expected_date
-
     r_wk = _CLIENT.post(
         "/api/dong-y/weekly-plan",
         json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"},
     )
-    assert r_wk.status_code == 200, r_wk.text
-    assert r_wk.json()["result"]["start_date"] == expected_date
-
     r_mo = _CLIENT.post(
         "/api/dong-y/monthly-health",
         json={"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"},
     )
+    base = extract_tu_tru("1990-05-15T10:30:00", "Asia/Ho_Chi_Minh")
+    mv_direct = build_monthly_health_view({"pillars": base["pillars"]})
+    syn_direct = build_health_synthesis(
+        "1990-05-15T10:30:00", "Asia/Ho_Chi_Minh", "nam"
+    )
+    after_vn = datetime.now(_VN_TZ)
+
+    valid_dates = {before_vn.strftime("%Y-%m-%d"), after_vn.strftime("%Y-%m-%d")}
+    valid_years = {before_vn.year, after_vn.year}
+
+    assert wp.start_date in valid_dates
+    assert r_wk.status_code == 200, r_wk.text
+    assert r_wk.json()["result"]["start_date"] in valid_dates
     assert r_mo.status_code == 200, r_mo.text
-    assert r_mo.json()["monthly_view"]["current_year"] == expected_year
+    assert r_mo.json()["monthly_view"]["current_year"] in valid_years
+    assert mv_direct["current_year"] in valid_years and len(mv_direct["months"]) == 12
+    assert syn_direct.van_khi_year in valid_years
 
 
 @pytest.mark.parametrize("bad_year", [-1, 0, 1899, 2101])

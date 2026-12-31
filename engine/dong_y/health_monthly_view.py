@@ -21,6 +21,9 @@ khi tháng vào áp lực.
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict
+from datetime import datetime, timedelta, timezone
+
+_VN_TZ = timezone(timedelta(hours=7))
 
 
 # ─── Element relations cho DM Mộc (founder) ─────────────────────────────────
@@ -247,8 +250,7 @@ def build_monthly_health_view(tu_tru: dict, current_year: int | None = None) -> 
     Returns: dict với 12 months + summary
     """
     if current_year is None:
-        from datetime import datetime, timedelta, timezone
-        current_year = datetime.now(timezone(timedelta(hours=7))).year
+        current_year = datetime.now(_VN_TZ).year
     from engine.bat_tu.luu_nien import _compute_luu_nguyet
     from engine.bat_tu.constants import STEM_ELEMENT as SE
 
