@@ -26,7 +26,7 @@ Pythagoras, con trai người thợ khắc Mnesarchus, sinh khoảng năm 580 tr
 
 - **Năm năm im lặng chiêm nghiệm:** Mỗi môn sinh nhập môn phải trải qua năm năm tĩnh mặc lắng nghe trước khi được phát biểu hay tranh luận.
 - **Sống cộng đồng & ăn chay:** Từ bỏ thịt động vật, đề cao thuyết luân hồi, chia sẻ tài sản chung và giữ tình huynh đệ khăng khít qua châm ngôn *Bạn tôi là một cái Tôi khác của chính tôi*.
-- **Phân tầng học thuật bốn bậc:** Học viên khởi đầu ở bậc *Exoterici* (Nghe giảng), vượt qua rèn luyện mới tiến tới *Genuini*, *Perfecti*, *Mathematici* và bậc cao nhất là *Esoterici*, tuyệt đối không viết ra giấy điều mật truyền khi Thầy còn tại thế.
+- **Phân tầng học thuật bốn bậc:** Học viên khởi đầu ở bậc *Exoterici* (còn gọi *Auscultantes*, nghe giảng), vượt qua rèn luyện mới tiến tới *Genuini*, *Perfecti*, và vươn lên bậc cao hơn *Mathematici* hoặc danh xưng cao quý nhất *Esoterici*, tuyệt đối không viết ra giấy điều mật truyền khi Thầy còn tại thế.
 
 ### Hệ thống triết học bốn nhánh & nguồn sử liệu chính yếu
 
@@ -104,7 +104,7 @@ Là số đầu tiên rời khỏi tính thống nhất của Đơn Nhất, Nh�
 
 ### 3 · Tam Nguyên (Triad) & Số 3,5 (Ba rưỡi)
 
-Tam Nguyên là số đầu tiên có **Khởi đầu — Trung gian — Kết thúc** hoàn chỉnh nên được xem là **con số thực thụ đầu tiên** hình thành hình khối mặt phẳng (tam giác là đa giác đơn giản nhất). Phái Pythagoras tôn xưng Tam Nguyên là *Hòa Âm*, *Hôn Nhân*, *Hòa Bình*, *Tiết Độ*; tương ứng **Tam Tài Thiên — Địa — Nhân**, ba bộ lạc Rome thuở lập quốc (*Ramnes, Titienses, Luceres*), bộ ba *Brahma — Vishnu — Shiva* (Ấn Độ), *Osiris — Isis — Horus* (Ai Cập), và ba yếu tố Luyện Kim (*Lưu Huỳnh — Thủy Ngân — Muối*).
+Tam Nguyên là số đầu tiên có **Khởi đầu — Trung gian — Kết thúc** hoàn chỉnh nên được xem là **con số thực thụ đầu tiên** hình thành hình khối mặt phẳng (tam giác là đa giác đơn giản nhất). Phái Pythagoras tôn xưng Tam Nguyên là *Hòa Âm*, *Hôn Nhân*, *Hòa Bình*, *Tiết Độ*; tương ứng **Tam Tài Thiên — Địa — Nhân**, ba bộ lạc Rome thuở lập quốc (*Ramnes, Titienses, Luceres*), bộ ba *Brahma — Vishnu — Shiva* (Ấn Độ), *Osiris — Isis — Horus* (Ai Cập), ba yếu tố Luyện Kim (*Lưu Huỳnh — Thủy Ngân — Muối*), cùng khảo luận trực tiếp về **Kinh Dịch Trung Hoa** và **Bát Quái (Phục Hy)** gồm tám quẻ ba vạch (*khien, tui, li, chan, sien, khan, kan, kwan*), hệ thống **64 quẻ**, hai đồ hình **Hà Đồ** (*River Horse*) và **Lạc Thư** (*Writing of Lo*), phối hợp Dương (25 — tổng số lẻ đến 9) với Âm (30 — tổng số chẵn đến 10).
 
 Xen giữa 3 và 4, Westcott lập riêng một mục ngắn về số **3,5 (Ba năm rưỡi — nửa của Bảy)**: ứng với 42 tháng hoặc 1.260 ngày (theo lịch chuẩn 360 ngày/năm, tức 3,5 × 360 = 1.260), xuất hiện dày đặc trong *Sách Đa-ni-en* và *Khải Huyền* như chu kỳ thử thách trước khi chuyển nhịp chu kỳ mới.
 
@@ -129,7 +129,7 @@ Mười một bậc **Tetractys** (hình tam giác đều gồm 1 + 2 + 3 + 4 = 
 
 ### 5 · Ngũ Nguyên (Pentad) — Giao hòa Âm Dương & Ngũ Hành
 
-Sinh từ cộng của số lẻ đầu tiên đúng nghĩa (3) với số chẵn đầu tiên (2), nên phái Pythagoras gọi Số Năm là **Hôn Nhân**, *Ánh Sáng*, *Công Bằng* (đứng chính giữa bộ chín 1 đến 9, chia nửa tổng cặp đối diện: 1+9 = 2+8 = 3+7 = 4+6 = 10), lại là **Số Vòng** đầu tiên (5 × 5 = 25, mọi lũy thừa đều tận cùng bằng 5). Về hình tượng: năm giác quan con người, Ngũ Hành kim mộc thủy hỏa thổ phương Đông (liên hệ năm giác thể đều trong hình học không gian), ngũ tinh hành tinh ngoài Nhật Nguyệt, và biểu tượng *Ngũ Giác Tinh* (*Pentagram* — năm đường nét khép kín gắn năm thương tích hay năm chữ *Hygeia* biểu tượng Sức Khỏe). Westcott còn dẫn chi tiết về *Tam Hợp Hội* (*Triad Society / Thiên Địa Hội*) ở Trung Hoa lấy số 5 làm tổ số và ngón tay làm ám hiệu liên lạc.
+Sinh từ cộng của số lẻ đầu tiên đúng nghĩa (3) với số chẵn đầu tiên (2), nên phái Pythagoras gọi Số Năm là **Hôn Nhân**, *Ánh Sáng*, *Công Bằng* (đứng chính giữa bộ chín 1 đến 9, chia nửa tổng cặp đối diện: 1+9 = 2+8 = 3+7 = 4+6 = 10), lại là **Số Vòng** đầu tiên (5 × 5 = 25, mọi lũy thừa đều tận cùng bằng 5). Về hình tượng: năm giác quan con người, Ngũ Hành kim mộc thủy hỏa thổ phương Đông (liên hệ năm giác thể đều trong hình học không gian), ngũ tinh hành tinh ngoài Nhật Nguyệt, và biểu tượng *Ngũ Giác Tinh* (*Pentagram* — năm đường nét khép kín gắn năm thương tích hay năm chữ *Hygeia* biểu tượng Sức Khỏe). Westcott còn dẫn chi tiết về *Tam Hợp Hội* (*Triad Society / Thiên Địa Hội*) ở Trung Hoa lấy số 5 làm con số huyền bí chủ chốt với ấn ngũ giác gắn năm chữ Ngũ Hành trên năm góc (*Thổ · Mộc · Thủy · Kim · Hỏa*).
 
 ### 6 · Lục Nguyên (Hexad) — Số Hoàn Hảo Đầu Tiên & Lục Giác Vĩ Mô
 
@@ -151,7 +151,7 @@ Trong y học cổ và chiêm tinh học:
 
 ### 8 · Bát Nguyên (Ogdoad) — Lập Phương Đầu Tiên & Hài Hòa Âm Giai
 
-Là **lập phương đầu tiên** (2 × 2 × 2 = 8), vừa chia đôi liên tục thành 4 → 2 → 1 nên đại diện cho **Bền Vững — Bất Biến — Đền Bù Công Chính** (*luật tương xứng*). Bát Âm trên nốt thứ tám của dãy nhạc lý khép trọn một quãng tám hòa điệu. Trong thần thoại và huyền học: tám vị thần nguyên thủy Ai Cập ở Hermopolis, tám người thoát nạn Đại Hồng Thủy trên thuyền Nô-ê, ngày thứ tám lập giao ước cắt bì ở Israel, và **Bát Quái (Phục Hy)** gồm tám quẻ ba vạch (Càn Đoài Ly Chấn Tốn Khảm Cấn Khôn) của Trung Hoa làm khung biến hóa vạn tượng.
+Là **lập phương đầu tiên** (2 × 2 × 2 = 8), vừa chia đôi liên tục thành 4 → 2 → 1 nên đại diện cho **Bền Vững — Bất Biến — Đền Bù Công Chính** (*luật tương xứng*). Bát Âm trên nốt thứ tám của dãy nhạc lý khép trọn một quãng tám hòa điệu. Trong thần thoại và huyền học: tám vị thần nguyên thủy Ai Cập ở Hermopolis, tám người thoát nạn Đại Hồng Thủy trên thuyền Nô-ê, ngày thứ tám lập giao ước cắt bì ở Israel, cùng lời dẫn nguồn Hán học của G. Schlegel về **Bát Âm** (*Pah-yin*) — tám âm thanh nhạc khí cổ Trung Hoa.
 
 ### 9 · Cửu Nguyên (Ennead) — Cực Hạn Chữ Số Đơn & Bình Phương Lẻ Đầu Tiên
 
@@ -179,18 +179,18 @@ Gấp đôi số Hoàn Hảo 6 và là tích 3 × 4, Số Mười Hai điều ph
 
 | Cung Hoàng Đạo (Việt / La-tinh) | Nhóm Nguyên Tố & Tính Chất | Tên tiếng Do Thái (Hebrew) | Tên tiếng Ả Rập | Tên Phạn Ấn Độ (Sanskrit) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Bạch Dương (Aries)** | Hỏa · Phương Bắc · Khởi động | Taleh | Al Hamal | Mesha |
-| **Kim Ngưu (Taurus)** | Thổ · Phương Tây · Cố định | Shur | Al Thaur | Rishaba |
-| **Song Tử (Gemini)** | Khí · Phương Nam · Biến đổi | Thaumim | Al Tauman | Mithuna |
-| **Cự Giải (Cancer)** | Thủy · Phương Đông · Khởi động | Sartan | Al Sartan | Katakam |
-| **Sư Tử (Leo)** | Hỏa · Phương Bắc · Cố định | Ariah | Al Asad | Simha |
-| **Xử Nữ (Virgo)** | Thổ · Phương Tây · Biến đổi | Bethuleh | Sunbul | Kanya |
-| **Thiên Bình (Libra)** | Khí · Phương Nam · Khởi động | Mazanaim | Al Zubena | Tulam |
-| **Bọ Cạp (Scorpio)** | Thủy · Phương Đông · Cố định | Akrab | Al Akrab | Vrishchika |
-| **Nhân Mã (Sagittarius)** | Hỏa · Phương Bắc · Biến đổi | Kesith | Al Kaus | Dhanus |
-| **Ma Kết (Capricorn)** | Thổ · Phương Tây · Khởi động | Gedi | Al Gedi | Makaram |
-| **Bảo Bình (Aquarius)** | Khí · Phương Nam · Cố định | Deli | Debi | Kumbha |
-| **Song Ngư (Pisces)** | Thủy · Phương Đông · Biến đổi | Dagim | Al Haut | Minam |
+| **Bạch Dương (Aries)** | Hỏa · Phương Đông · Khởi động | Taleh | Al Hamal | Mesha |
+| **Kim Ngưu (Taurus)** | Thổ · Phương Nam · Cố định | Shur | Al Thaur | Rishaba |
+| **Song Tử (Gemini)** | Khí · Phương Tây · Biến đổi | Thaumim | Al Tauman | Mithuna |
+| **Cự Giải (Cancer)** | Thủy · Phương Bắc · Khởi động | Sartan | Al Sartan | Katakam |
+| **Sư Tử (Leo)** | Hỏa · Phương Đông · Cố định | Ariah | Al Asad | Simha |
+| **Xử Nữ (Virgo)** | Thổ · Phương Nam · Biến đổi | Bethuleh | Sunbul | Kanya |
+| **Thiên Bình (Libra)** | Khí · Phương Tây · Khởi động | Mazanaim | Al Zubena | Tulam |
+| **Bọ Cạp (Scorpio)** | Thủy · Phương Bắc · Cố định | Akrab | Al Akrab | Vrishchika |
+| **Nhân Mã (Sagittarius)** | Hỏa · Phương Đông · Biến đổi | Kesith | Al Kaus | Dhanus |
+| **Ma Kết (Capricorn)** | Thổ · Phương Nam · Khởi động | Gedi | Al Gedi | Makaram |
+| **Bảo Bình (Aquarius)** | Khí · Phương Tây · Cố định | Deli | Debi | Kumbha |
+| **Song Ngư (Pisces)** | Thủy · Phương Bắc · Biến đổi | Dagim | Al Haut | Minam |
 
 *(Ghi chú học thuật: bản tiếng Trung mà Westcott chuyển tự như Pe yaugh, Kin nieu, Shang huing chính là 12 cung Hoàng Đạo du nhập qua Minh–Thanh thiên văn Tây phương — Bạch Dương, Kim Ngưu, Song Huynh khác với tên 12 Địa Chi truyền thống Tý–Sửu–Dần–Mão).*
 
@@ -211,7 +211,7 @@ Dẫn nhà nhân học Edward B. Tylor, Westcott ghi nhận người Ấn Độ 
 ### Số Cao Hơn, Chu Kỳ Lịch Sử & Số Sách Khải Huyền
 
 - **Chuỗi số cao hơn tiêu biểu (14–6.000+):** 14 khúc thi thể Osiris, 14 sách Nguỵ Thư Hy Lạp, ba nhịp 14 đời gia phả trong Phúc Âm Ma-thi-ơ và ngày thứ 14 cơn sốt; 16 là *Hạnh Phúc* (số lá Hoàng Gia trong bộ Tarot); 17 bị người Ai Cập và phái Pythagoras kiêng kỵ gọi là *Antiphraxis (Ách Tắc)* vì đứng xen giữa bình phương 16 (4×4) và hình chữ nhật 18 (3×6), lại là ngày rằm âm lịch liên quan truyền thuyết Osiris (theo Plutarch); 25 là chu kỳ Ai Cập Apis; 40 ngày thử thách hoặc thanh lọc; 50 năm *Ân Xá*; 70 trưởng lão; 120 năm hầm mộ Rosicrucian đóng kín từ 1484 đến 1604; 365 ngày năm dương lịch; 432.000 năm của *Kali Yuga* (với năm 1911 ứng năm thứ 5.013 khởi đầu từ tháng Hai năm 3.102 TCN); và 6.000 năm phân chia kỷ nguyên thế giới (*2.000 năm Hỗn Mang + 2.000 năm Luật Pháp + 2.000 năm thời Đấng Cứu Thế*).
-- **Bảng tổng kết các con số Sách Khải Huyền:** Nêu cấu trúc chặt chẽ qua các bộ **2** (*2 nhân chứng, 2 chân đèn*), **3,5** (*ba ngày rưỡi*), **4** (*bốn góc đất, bốn sinh vật sống bốn cánh sáu cánh — Westcott chú thích từ Beasts nên dịch là sinh vật sống, bốn kỵ sĩ trắng-đỏ-xám-đen*), **7** (*7 Hội Thánh, 7 chân đèn, 7 ngôi sao, 7 ấn, 7 kèn, 7 sấm, 7 bát thịnh nộ, 7 thần linh trước Ngai*), **10** (*10 sừng, 10 vương miện*), **12** (*12 chi tộc Israel, 12 sứ đồ, 12 cổng Thành Jerusalem Mới*), và **666** (*tượng trưng con thú có hai sừng*).
+- **Bảng tổng kết các con số Sách Khải Huyền:** Nêu cấu trúc chặt chẽ qua các bộ **2** (*2 nhân chứng, 2 chân đèn*), **3,5** (*ba ngày rưỡi*), **4** (*bốn góc đất, bốn sinh vật sống đầy mắt có sáu cánh — Westcott chú thích từ Beasts nên dịch là sinh vật sống, bốn kỵ sĩ trắng-đỏ-xám-đen*), **7** (*7 Hội Thánh, 7 chân đèn, 7 ngôi sao, 7 ấn, 7 kèn, 7 sấm, 7 bát thịnh nộ, 7 thần linh trước Ngai*), **10** (*10 sừng, 10 vương miện*), **12** (*12 chi tộc Israel, 12 sứ đồ, 12 cổng Thành Jerusalem Mới*), và **666** (*tượng trưng con thú có hai sừng*).
 
 ---
 
@@ -227,11 +227,11 @@ Dẫn nhà nhân học Edward B. Tylor, Westcott ghi nhận người Ấn Độ 
 | **Số Hoàn Hảo (6 · 28 · 496)** | Trung Dung · Hài Hòa Số Thành | Số bằng tổng ước thực sự của chính nó, hiếm có như đức hạnh cân bằng giữa thiếu hụt và thái quá. | Kết hợp 28 (Nhị Thập Bát Tú chu thiên) và 6 (Lục Hào thành quẻ Dịch), đều lấy quân bình làm gốc. |
 | **Số Giao Hảo (220 ↔ 284)** | Tương Hợp · Hô Ứng Tỷ Hòa | Hai số mà tổng ước thực sự của số này sinh thành trọn vẹn số kia (*Iamblichus & Ozanam*). | Phản ánh nguyên lý *đồng thanh tương ứng, đồng khí tương cầu* và hai quẻ hỗ–biến nương nhau sinh nghĩa. |
 | **Gematria & Temurah** | Chiết Tự · Biến Hào Hóa Quái | Quy chữ thành tổng số (*Abram 243 → Abraham 248*) hoặc hoán vị chữ cái để mở tầng nghĩa ẩn. | Gần gũi phương pháp chiết tự Nho-Đạo và phép nạp giáp, biến hào để truy nguồn ý tượng đằng sau văn tự. |
-| **Heptad (7) & Ogdoad (8)** | Thất Chính · Bát Quái | Số 7 ứng Bảy Hành Tinh cổ và âm giai hài hòa; Số 8 ứng khối lập phương đầu tiên (2³) và tính công bằng. | 7 ứng Thất Chính (Nhật Nguyệt Ngũ Tinh); 8 được Westcott dẫn thẳng tới **Bát Quái (Phục Hy)** của Dịch Kinh. |
+| **Triad (3) · Bát Quái & Ogdoad (8)** | Tam Tài · Bát Quái · Bát Âm | Westcott đặt **Bát Quái (Phục Hy)**, 64 quẻ, Hà Đồ và Lạc Thư ở **Tam Nguyên (3)**, còn **Bát Nguyên (8)** nhắc **Bát Âm** (*Pah-yin*) và khối lập phương 2³. | Khớp trục Dịch Kinh từ Tam Tài hóa thành 8 Quẻ — 64 Quẻ ở mục 3 và quãng tám Bát Âm hài hòa ở mục 8. |
 | **Decad (10) & Sephiroth** | Thập Thiên Can · Thập Cung Sáng Thế | Mười nấc ánh sáng từ tâm vô hạn xuống thế giới hữu hình; vượt qua 10 lại quay vòng về Đơn Nhất 1. | Tương đồng hệ thập phân *Thập Thiên Can* và mười nấc *Hoàng Cực Kinh Thế* khép mở một chu kỳ biến hóa. |
 
 ### Tuyên bố phạm vi & Trung thực văn bản (1911)
 
 - **Mục 1 · Nguyên bản sử dụng:** Chuyển ngữ tổng hợp đầy đủ từ nguyên tác *Huyền Vi Và Đức Tính Huyền Bí Của Con Số* của Tiến sĩ William Wynn Westcott, tái bản lần thứ ba (London, Theosophical Publishing Society, 1911, gồm ba Lời tựa 1890/1902/1911 và bốn Phần trọn vẹn).
 - **Mục 2 · Bảo toàn số liệu lịch sử:** Các hệ số *Nicomachus*, *Iamblichus*, *Gematria*, bảy *Ma Phương* và *Định luật Bode* được giữ đúng theo văn bản xuất bản năm 1911 (bao gồm việc thời Westcott mới thống kê tới Thiên Vương tinh ở dãy Bode và giữ ranh giới diễn giải tượng số học so sánh, không biến số thành bói toán mê tín).
-- **Mục 3 · Kết nối Đông Tây dựa trên chính văn:** Việc đặt tác phẩm trên kệ đối chiếu Hà Lạc — Tượng Số xuất phát trực tiếp từ lời nhắc *Kinh Dịch* (Lời tựa 1902) và *Bát Quái* (mục Bát Nguyên 8) ngay trong văn bản gốc của Westcott, bổ trợ kho từ vựng đối sánh đa văn minh cho thư viện *Dịch Lý*.
+- **Mục 3 · Kết nối Đông Tây dựa trên chính văn:** Việc đặt tác phẩm trên kệ đối chiếu Hà Lạc — Tượng Số xuất phát trực tiếp từ lời nhắc *Kinh Dịch* (Lời tựa 1902), *Bát Quái Phục Hy · Hà Đồ · Lạc Thư* (mục Tam Nguyên 3) và *Bát Âm* (mục Bát Nguyên 8) ngay trong văn bản gốc của Westcott, bổ trợ kho từ vựng đối sánh đa văn minh cho thư viện *Dịch Lý*.

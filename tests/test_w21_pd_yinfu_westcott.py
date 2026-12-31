@@ -161,7 +161,7 @@ def test_w21_domain_accuracy_and_scholarly_notes() -> None:
     for req in (
         "Lâu Phưởng",
         "Hạ Nguyên Đỉnh",
-        "Bảo Khánh năm thứ 2",
+        "Bảo Khánh thứ 2",
         "Bính Tuất 1226",
         "Vương Cửu Vạn",
         "Đinh Hợi 1227",
@@ -175,7 +175,7 @@ def test_w21_domain_accuracy_and_scholarly_notes() -> None:
         "89 tuổi",
         "72 Hậu",
         "360 ngày",
-        "khuyết bản vẽ gốc",
+        "khuyết nét khắc cổ",
     ):
         assert req in yf, f"Missing expected marker in Am Phu Kinh: {req}"
 
@@ -208,6 +208,11 @@ def test_w21_domain_accuracy_and_scholarly_notes() -> None:
         "25.920",
         "2.160",
         "Bát Quái",
+        "Hỏa · Phương Đông",
+        "Thổ · Phương Nam",
+        "Khí · Phương Tây",
+        "Thủy · Phương Bắc",
+        "Bát Âm",
     ):
         assert req in ws, f"Missing expected marker in Westcott 1911: {req}"
 

@@ -8,7 +8,7 @@
 
 ## Bức tranh toàn cảnh văn bản
 
-*Hoàng Đế Âm Phù Kinh Giảng Nghĩa* gồm bốn quyển giảng giải bộ cổ kinh 300 chữ *Âm Phù Kinh*, gắn liền với phụ bản *Thôi Công Nhập Dược Kính Giảng Nghĩa* (243 chữ). Khác với các bản chú thích thiên về mưu lược hoặc thuật số rời rạc, Hạ Nguyên Đỉnh thống nhất Nho gia chính tâm, binh pháp Âm Dương và phép luyện khí Đạo gia thành một trục **Nhất Khí — Tam Tài — Nhất Tâm**.
+*Hoàng Đế Âm Phù Kinh Giảng Nghĩa* gồm bốn quyển giảng giải bộ cổ kinh 300 chữ *Âm Phù Kinh*, đi kèm bốn bài tựa · ký · hậu tựa cho bản giảng *Thôi Công Nhập Dược Kính* (một cổ kinh 243 chữ). Khác với các bản chú thích thiên về mưu lược hoặc thuật số rời rạc, Hạ Nguyên Đỉnh thống nhất Nho gia chính tâm, binh pháp Âm Dương và phép luyện khí Đạo gia thành một trục **Nhất Khí — Tam Tài — Nhất Tâm**.
 
 ## Khảo chứng nguồn lưu qua Bài Tựa của Lâu Phưởng (1226)
 
@@ -19,7 +19,7 @@ Trong bài *Hoàng Đế Âm Phù Kinh Giảng Nghĩa Tựa* (viết vào trung 
 - **Âm dương:** Mười sáu nhà, quán sát thời vận, cô hư, thuận nghịch.
 - **Kỹ xảo:** Mười ba nhà, phép đóng mở, co duỗi khí giới.
 
-Lâu Phưởng phản biện rằng Ban Mạnh Kiên gom ba nhà sau về Quyền mưu, còn ông gom cả bốn nhà quy về **một đạo Âm Dương**: quyền mưu có tung bế, hình thế có ly hợp, kỹ xảo có hấp trương — tất thảy đều là biến hóa của **một Âm một Dương** (*Nhất Âm nhất Dương chi vị Đạo*). Lịch sử ghi nhận Phạm Lãi phá Ngô nhờ tinh xét tiết độ doanh súc sớm muộn (*Phạm Lãi mưu Ngô*), Phong Hậu chế phép Ốc Cơ, Khổng Minh lập Bát Trận Đồ, Lý Tĩnh (Lý Vệ Công) tinh cô hư ô chiếm, và Trương Lương (Lưu Hầu) quỳ gối dưới cầu Dĩ Hạ thụ thư từ lão nhân. Riêng lời bàn truyền bản của Lâu Phưởng giữ tinh thần Nho–Đạo hợp nhất: thần tiên không tìm ngoài thân, mà khi lòng thanh minh ở trong, chí khí như thần, thì thông đạt phép dưỡng thần tức thông đạt binh cơ. Hạ Nguyên Đỉnh vốn người Vĩnh Gia (Ôn Châu, Triết Giang), sang đất Mân (Phúc Kiến), cầu đạo tại núi Long Hổ rồi gặp bậc chí nhân trên đỉnh Chúc Dung, một mạch viết trọn bộ giảng nghĩa.
+Lâu Phưởng phản biện rằng Ban Mạnh Kiên gom ba nhà sau về Quyền mưu, còn ông gom cả bốn nhà quy về **một đạo Âm Dương**: quyền mưu có tung bế, hình thế có ly hợp, kỹ xảo có hấp trương — tất thảy đều là biến hóa của **một Âm một Dương** (*Nhất Âm nhất Dương chi vị Đạo*). Lịch sử ghi nhận Phạm Lãi phá Ngô nhờ tinh xét tiết độ doanh súc sớm muộn (*Phạm Lãi mưu Ngô*), Phong Hậu chế phép Ốc Cơ, Khổng Minh lập Bát Trận Đồ, Lý Tĩnh (Lý Vệ Công) tinh cô hư ô chiếm, và Trương Lương (Lưu Hầu) quỳ gối dưới cầu Dĩ Hạ thụ thư từ lão nhân. Riêng lời bàn truyền bản của Lâu Phưởng giữ tinh thần Nho–Đạo hợp nhất: thần tiên không tìm ngoài thân, mà khi lòng thanh minh ở trong, chí khí như thần, thì thông đạt phép dưỡng thần tức thông đạt binh cơ. Hạ Nguyên Đỉnh vốn người Vĩnh Gia (Ôn Châu, Chiết Giang), sang đất Mân (Phúc Kiến), cầu đạo tại núi Long Hổ rồi gặp bậc chí nhân trên đỉnh Chúc Dung, một mạch viết trọn bộ giảng nghĩa.
 
 ---
 
@@ -57,7 +57,7 @@ Kinh văn viết: *Thiên tính, nhân dã; nhân tâm, cơ dã; lập thiên ch
 
 ### Tính hữu xảo chuyết, khả dĩ phục tàng — Cửu khiếu chi tà tại hồ tam yếu
 
-Hạ Nguyên Đỉnh phản biện lối chú giản lược chỉ gán *Diên* cho Âm và *Hồng* cho Dương, khẳng định *xảo chuyết* nằm ở Thiên Tính còn *phục tàng* là **đãi thời** (*luyện kỷ đãi thời* theo lời Lã Động Tân). Tiếp đó, thân người có chín khiếu (bảy khiếu trên đầu mặt, hai khiếu dưới thân), dễ bị thanh sắc hương vị kéo lệch. Ba chốt giữ cửa gọi là **Tam Yếu**:
+Hạ Nguyên Đỉnh phản biện lối chú giản lược chỉ gán *Diên* cho Âm và *Hồng* cho Dương, khẳng định *xảo chuyết* nằm ở Thiên Tính còn *phục tàng* là **đãi thời** (*luyện kỷ đãi thời* theo lời Lữ Động Tân). Tiếp đó, thân người có chín khiếu (bảy khiếu trên đầu mặt, hai khiếu dưới thân), dễ bị thanh sắc hương vị kéo lệch. Ba chốt giữ cửa gọi là **Tam Yếu**:
 
 - **Tai (Khảm):** Nghe vạn tiếng không bị cướp mất thính sáng.
 - **Mắt (Ly):** Nhìn muôn sắc không bị che lấp minh suốt.
@@ -144,23 +144,24 @@ Trở về câu *Tự nhiên chi đạo tĩnh, cố thiên địa vạn vật si
 
 ## Quyển Bốn · Hoàng Đế Âm Phù Kinh Giảng Nghĩa Đồ Thuyết
 
-Quyển bốn (*Hoàng Đế Âm Phù Kinh Giảng Nghĩa Đồ Thuyết quyển chi tứ*) vốn gồm bảy bộ đồ hình kèm lời thuyết giải của Hạ Nguyên Đỉnh. Trong văn bản Tứ Khố truyền chép đến nay, các khung đồ họa đã trống ô khuyết nét khắc cổ, chỉ còn **trọn vẹn tên đồ mục và toàn văn lời thuyết giảng** của Vân Phong Tán Nhân. Việc ghi rõ phần hình đã mất là nguyên tắc giữ trung thực văn hiến:
+Quyển bốn (*Hoàng Đế Âm Phù Kinh Giảng Nghĩa Đồ Thuyết quyển chi tứ*) gồm tám mục đồ thuyết (tổng chín ô đồ hình đã khuyết nét khắc cổ, giữ nguyên đủ lời thuyết giải của Hạ Nguyên Đỉnh). Trong văn bản Tứ Khố truyền chép đến nay, các khung đồ họa đã trống ô khuyết nét khắc cổ, chỉ còn **trọn vẹn tên đồ mục và toàn văn lời thuyết giảng** của Vân Phong Tán Nhân. Việc ghi rõ phần hình đã mất là nguyên tắc giữ trung thực văn hiến:
 
 - **Mục 1 · Nội Ngoại Tam Quan Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên văn dẫn)*: Dẫn lời *Thùy năng xuất bất do hộ*. Trong có Tam Quan lấy Tính làm chủ, Thần Khí làm tông (thường thu về trong, không để tán ra ngoài). Ngoài có Tam Quan lấy Miệng làm trục xoay, Tai Mắt làm chốt khóa — hợp trọn câu *Cửu khiếu chi tà tại hồ tam yếu* và bảy bậc tiến đức trong Mạnh Tử (*Thiện → Tín → Đại → Hóa Thánh → Bất khả tri chi Thần*).
 - **Mục 2 · Nhật Nguyệt Thánh Công Đồ** *(khuyết bản vẽ gốc, giữ nguyên văn dẫn)*: Mặt Trời là Chân Hỏa (ứng Đông Nam, sinh bởi Mộc, ứng Xuân Hạ), Mặt Trăng là Chân Thủy (ứng Tây Bắc, trưởng bởi Kim, túc thu muôn vật). Lấy Hỏa của Nhật làm số Hai, Thủy của Nguyệt làm số Một; nửa tháng thượng huyền (15 ngày đầu) quẻ Khôn biến Chấn sang Đoài thành Càn viên mãn; nửa tháng hạ huyền (15 ngày sau) Càn tổn thành Tốn sang Cấn trở về Khôn giao hợp.
 - **Mục 3 · Kỳ Khí Vạn Tượng Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên lời bình)*: Nhấn mạnh thân người là một Kỳ Khí chứa trọn Nhị Nghi, Tam Quang, Tứ Tượng, Ngũ Hành, Bát Quái, Cửu Cung, Thập Can, Thập Nhất Diệu, Thập Nhị Chi, Nhị Thập Tứ Khí và Chu Thiên Lục Thập Giáp Tý — không tìm ngoài thân.
 - **Mục 4 · Tam Giáo Quy Nhất Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên giai thoại đối đáp)*: Ghi lại chuyện Vân Phong gặp Thiền sư Mông Am Thông Lão hỏi tông chỉ *Pháp thân tức hư không*. Khi Thông Lão nói đói gọi ăn bánh canh, Hạ Nguyên Đỉnh chất vấn chuyện đói no sạch dơ giữa hư không khiến sư lặng thinh, rồi dẫn ngữ lục Hòa thượng Trí Nhàn và Nam Tuyền (trong *Tuyết Đậu Ngữ Lục*) để chứng Nho-Thích-Đạo vốn đồng một bản lai diện mục, chỉ khác áo màu ngoài thân.
 - **Mục 5 · Tiên Thiên Hậu Thiên Đồ Thuyết** *(khuyết hai đồ gốc, giữ nguyên văn dẫn)*: Trước khi phân Thái Cực là Tiên Thiên (lẻ là số 1, quẻ Càn thuần Dương); khi phân tách một thành hai là Hậu Thiên (chẵn là số 2, quẻ Khôn thuần Âm). Tu đạo quy nguyên là chuyển Hậu Thiên hợp về Tiên Thiên.
-- **Mục 6 · Thượng Hạ Thước Kiều Đồ Thuyết (còn gọi Khúc Giang Ô Kiều)** *(khuyết hình vẽ, giữ nguyên lời giải)*: Dẫn từ *Thấm Viên Xuân* của Lã Động Tân (*Khúc Giang thượng, nguyệt hoa oánh tịnh, hữu cá ô phi*). Trong mặt trời có quạ ba chân thuộc Dậu Kim (hồn Dương trong Kim Tây phương), nối thông mạch khí qua cả hạ kiều và thượng kiều mới thông suốt.
-- **Mục 7 · Thất Thập Nhị Hậu Đồ Thuyết & Ngũ Hành Sinh Thành Đồ Thuyết** *(khuyết bản vẽ, giữ nguyên phép tính chu thiên)*: Dẫn *Nguyên Thủy Bí Ngôn*: Hỏa bốc lên lấy **số 7** sinh Thần, Thủy chảy xuống lấy **số 6** hóa Tinh; 7 và 6 hợp số 13. Trời có **36 hậu Dương** sinh Hỏa, Đất có **36 hậu Âm** sinh Thủy, gộp thành **72 Hậu** tròn một Chu Thiên. Kết thúc bằng phép tính Ngũ Hành Sinh Thành đồ trong Chu Thiên **360 ngày**: Giáp 36 ngày + Ất 36 ngày đủ khí Mộc (72 ngày); tương tự Bính Đinh Hỏa 72 ngày, Mậu Kỷ Thổ 72 ngày, Canh Tân Kim 72 ngày, Nhâm Quý Thủy 72 ngày; năm thất 35 (350 ngày) cộng thêm hai phần năm là 10 ngày thành đúng **360 ngày**, phần lẻ dư kết thành năm nhuận.
+- **Mục 6 · Thượng Hạ Thước Kiều Đồ Thuyết (còn gọi Khúc Giang Ô Kiều)** *(khuyết hình vẽ, giữ nguyên lời giải)*: Dẫn từ *Thấm Viên Xuân* của Lữ Động Tân (*Khúc Giang thượng, nguyệt hoa oánh tịnh, hữu cá ô phi*). Trong mặt trời có quạ ba chân thuộc Dậu Kim (hồn Dương trong Kim Tây phương), nối thông mạch khí qua cả hạ kiều và thượng kiều mới thông suốt.
+- **Mục 7 · Thất Thập Nhị Hậu Đồ Thuyết** *(khuyết bản vẽ, giữ nguyên lời giải)*: Dẫn *Nguyên Thủy Bí Ngôn*: Hỏa bốc lên lấy **số 7** sinh Thần, Thủy chảy xuống lấy **số 6** hóa Tinh; 7 và 6 hợp số 13. Trời có **36 hậu Dương** sinh Hỏa, Đất có **36 hậu Âm** sinh Thủy, gộp thành **72 Hậu** tròn một Chu Thiên.
+- **Mục 8 · Ngũ Hành Sinh Thành Đồ Thuyết** *(khuyết bản vẽ, giữ nguyên phép tính chu thiên)*: Nêu phép tính Chu Thiên **360 ngày** theo Ngũ Hành Sinh Thành đồ: Giáp 36 ngày + Ất 36 ngày đủ khí Mộc (72 ngày); tương tự Bính Đinh Hỏa 72 ngày, Mậu Kỷ Thổ 72 ngày, Canh Tân Kim 72 ngày, Nhâm Quý Thủy 72 ngày; năm lần bảy là ba trăm năm mươi ngày (350 ngày) cộng thêm hai lần năm là mười ngày (2 × 5 = 10 ngày) thành đúng **360 ngày**, phần lẻ dư kết thành năm nhuận.
 
 ---
 
 <!-- page 8 -->
 
-## Phụ Bản Đồng Bộ · Vân Phong Nhập Dược Kính Tiên Tự
+## Phụ Bản Đồng Bộ · Bốn Thiên Tựa · Ký · Hậu Tựa Nhập Dược Kính
 
-Văn bản *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* lưu truyền trọn vẹn chung quyển với bộ *Thôi Công Nhập Dược Kính Giảng Nghĩa* (*Thôi Diễn Thôi Xích Nhập Dược Kính*, nguyên bản cổ kinh đúng 243 chữ của Thôi Gia Ngôn). Chính ở bài Tựa của Lục sử trực viện xá nhân **Lưu Nguyên Cương** (người Thanh Nguyên, hiệu Tề Vân Sơn Nhân) viết sau tiết Tiểu Tuyết 5 ngày tháng năm **Bảo Khánh Bính Tuất (1226)**, chân dung học thuật của Hạ Nguyên Đỉnh hiện lên rất rõ nét:
+Kèm cuối bản truyền chép *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* là **bốn bài tựa · ký · hậu tựa** xoay quanh bản giảng *Thôi Công Nhập Dược Kính* (*Vân Phong Nhập Dược Kính Tiên Tự*, *Vân Phong Tục Ký*, *Vân Phong Tự Tựa* và *Hậu Tự* — phần chính văn 243 chữ *Nhập Dược Kính* và chú giải từng câu không có trong bản truyền lưu này mà chỉ được nhắc tới trong tự tựa). Ngay ở bài Tựa mở đầu của Tả sử trực viện xá nhân **Lưu Nguyên Cương** (người Thanh Nguyên, hiệu Tề Vân Sơn Nhân) viết năm ngày sau tiết **Tiểu Tuyết năm Bảo Khánh Bính Tuất (1226)**, chân dung học thuật của Hạ Nguyên Đỉnh hiện lên rất rõ nét:
 
 - **Từ binh mạc bước vào Đạo học:** Hạ Nguyên Đỉnh là danh sĩ đất Đông Gia (Vĩnh Gia), mưu lược phóng khoáng, từng tòng sự chế mạc nơi biên thùy phương Bắc (Sơn Đông, Hà Bắc), số phận long đong không gặp thời, rồi từ bỏ quan trường đi chu du tầm đạo phục sinh chân khí.
 - **Khí tiết Nho sĩ vượt lên thuật sĩ tầm thường:** Lưu Nguyên Cương khen ba bộ sách Kim Đan chú giải của Tông Vũ (trong đó có *Âm Phù Kinh* và *Nhập Dược Kính*) giữ tiết tháo giống Lỗ Trọng Liên thời Chiến Quốc (giúp giải vây mà từ khước vàng lụa, thà nghèo thanh cao không chịu khuất thân trước quyền quý), khác hẳn hạng du thuyết như Ngu Khanh hay Khoái Thông, đủ sánh với bậc tiên cổ An Kỳ Sinh.
@@ -177,7 +178,7 @@ Trong *Vân Phong Tục Ký* (lấy ý câu người Tấn: *Hạ vân đa kỳ 
 
 ### Tự tựa của Hạ Nguyên Đỉnh
 
-Mở đầu bài tự tựa, Hạ Nguyên Đỉnh dẫn lời pháp ngôn của Thôi Công: **Động loạn vi nghiệp căn, Tĩnh định vi dược kính** (*Động loạn là gốc nghiệp, tĩnh định là gương thuốc*). Cả bảy thứ chất lỏng thân thể (nước mắt, nước bọt, tinh, tân, huyết, khí, dịch) và bảy mối phiền nhiễu (rượu, sắc, danh, lợi, tham, sân, si) đều bị thu phục bởi sức Tĩnh Định. Lữ Động Tân từng ca ngợi *Nhân khán Thôi Công Nhập Dược Kính, linh nhân tâm địa chuyển phân minh*. Hạ Nguyên Đỉnh tra duyệt Tam Tạng ba lượt, sưu tập được **7 bản dị văn** của *Nhập Dược Kính* đều sai khác từng chữ, đối hiệu lại thành bản định bản **243 chữ**, gọn chặt như bản kinh *Thái Thượng* và chính kinh *Xuân Thu*. Nhân tiết Đoan Ngọ (tháng Năm) qua đất Bát Bảo, dừng chân tại trái thục của Bành Trung Phủ và trao tâm đắc cho hai đệ tử học đạo là Hồ Quý Triệt (Linh Nguyên Tử đất Dự Chương) và Vương Hòa Phủ (Nguyên Mạc Tử đất Thiên Thai).
+Mở đầu bài tự tựa, Hạ Nguyên Đỉnh dẫn lời pháp ngôn của Thôi Công: **Động loạn vi nghiệp căn, Tĩnh định vi dược kính** (*Động loạn là gốc nghiệp, tĩnh định là gương thuốc*). Cả bảy thứ chất lỏng thân thể (nước mắt, nước bọt, tinh, tân, huyết, khí, dịch) và bảy mối phiền nhiễu (rượu, sắc, danh, lợi, tham, sân, si) đều bị thu phục bởi sức Tĩnh Định. Lữ Động Tân từng ca ngợi *Nhân khán Thôi Công Nhập Dược Kính, linh nhân tâm địa chuyển phân minh*. Hạ Nguyên Đỉnh tra duyệt Tam Tạng ba lượt, sưu tập được **7 bản dị văn** của *Nhập Dược Kính* đều sai khác từng chữ, đối hiệu lại thành bản định bản **243 chữ**, gọn chặt như bản kinh *Thái Thượng* và chính kinh *Xuân Thu*. Nhân tiết Đoan Ngọ (tháng Năm) qua đất Bát Bảo, dừng chân tại tả thục của Bành Trung Phủ và trao tâm đắc cho hai đệ tử học đạo là Hồ Quý Triệt (Linh Nguyên Tử đất Dự Chương) và Vương Hòa Phủ (Nguyên Mạc Tử đất Thiên Thai).
 
 ### Hậu tựa của Vương Cửu Vạn (Đinh Hợi 1227) — Dĩ Thần Ngự Khí Pháp
 
@@ -207,6 +208,6 @@ Mở đầu bài tự tựa, Hạ Nguyên Đỉnh dẫn lời pháp ngôn của 
 
 ### Tuyên bố phạm vi & Trung thực văn bản (1226–1227)
 
-- **Mục 1 · Nguyên bản sử dụng:** Toàn văn *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* (Quyển 1 đến Quyển 4 *Đồ Thuyết*) cùng phụ bản bài dẫn *Nhập Dược Kính* trong bộ Tứ Khố Toàn Thư (bản cổ văn phạm vi công cộng, Tống Bảo Khánh năm thứ 2–3).
-- **Mục 2 · Bảo toàn dấu vết văn hiến:** Mọi trích đoạn nguyên văn chỉ gồm phần chữ truyền bản; bảy vị trí khắc gỗ ở Quyển 4 (*Nội Ngoại Tam Quan*, *Nhật Nguyệt Thánh Công*, *Kỳ Khí Vạn Tượng*, *Tam Giáo Quy Nhất*, *Tiên Thiên Hậu Thiên*, *Thượng Hạ Thước Kiều*, *Thất Thập Nhị Hậu*, *Ngũ Hành Sinh Thành*) đã mất hình minh họa trong bản truyền chép và được giữ nguyên vẹn phần lời thuyết minh, tuyệt đối không tự bịa sơ đồ thay thế.
+- **Mục 1 · Nguyên bản sử dụng:** Toàn văn *Hoàng Đế Âm Phù Kinh Giảng Nghĩa* (Quyển 1 đến Quyển 4 *Đồ Thuyết*) cùng bốn bài tựa, tục ký, tự tựa và hậu tựa quanh *Thôi Công Nhập Dược Kính* trong bộ Tứ Khố Toàn Thư (bản cổ văn phạm vi công cộng, Tống Bảo Khánh năm thứ 2–3).
+- **Mục 2 · Bảo toàn dấu vết văn hiến:** Mọi trích đoạn nguyên văn chỉ gồm phần chữ truyền bản; tám mục đồ thuyết (gồm chín ô đồ hình do mục *Tiên Thiên Hậu Thiên* khuyết hai bản vẽ) ở Quyển 4 (*Nội Ngoại Tam Quan*, *Nhật Nguyệt Thánh Công*, *Kỳ Khí Vạn Tượng*, *Tam Giáo Quy Nhất*, *Tiên Thiên Hậu Thiên*, *Thượng Hạ Thước Kiều*, *Thất Thập Nhị Hậu*, *Ngũ Hành Sinh Thành*) đã mất hình minh họa trong bản truyền chép và được giữ nguyên vẹn phần lời thuyết minh, tuyệt đối không tự bịa sơ đồ thay thế.
 - **Mục 3 · Giá trị đối chiếu Chu Dịch — Tu thân:** Văn bản không coi Đạo gia là huyền thuật ly kỳ ngoài thế gian, mà liên kết trực tiếp Chu Dịch (Khảm — Ly — Ký Tế — 64 quẻ), Nho học (Trung Dung — Mạnh Tử Hạo Nhiên Chi Khí) và dưỡng sinh thở sâu đan điền làm nền tảng lý luận nhất quán.
