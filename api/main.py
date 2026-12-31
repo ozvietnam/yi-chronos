@@ -720,8 +720,8 @@ def sky_now(
 @app.get("/api/natal-universe")
 def natal_universe(
     at: str,
-    lat: float = 21.03,
-    lon: float = 105.85,
+    lat: float = Query(default=21.03, ge=-90.0, le=90.0),
+    lon: float = Query(default=105.85, ge=-180.0, le=180.0),
     tz_hours: float = 7.0,
     year: int | None = None,
     mui: str | None = None,

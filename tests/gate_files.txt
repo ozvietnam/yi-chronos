@@ -140,6 +140,7 @@ tests/test_hoang_cuc.py
 tests/test_hoi_dong_ban_han.py
 tests/test_hoi_dong_cau_tra_loi_cuoi.py
 tests/test_hon_nhan_song_phai.py
+tests/test_hygiene_335.py
 tests/test_idor_cross_user.py
 tests/test_ky_mon.py
 tests/test_la_cho_sage.py

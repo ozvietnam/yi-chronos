@@ -22,6 +22,7 @@ client = TestClient(app, raise_server_exceptions=False)
         ("/api/lunar-returns", {"birth_at": "1990-05-15T10:30:00Z", "lat": 0, "lon": -181}),
         ("/api/solar-arc-hits", {"birth_at": "1990-05-15T10:30:00Z", "lat": 95, "lon": 0}),
         ("/api/solar-returns", {"birth_at": "1990-05-15T10:30:00Z", "lat": 0, "lon": 200}),
+        ("/api/natal-universe", {"at": "1990-05-15T10:30:00", "lat": 999, "lon": 105.85}),
     ],
 )
 def test_all_remaining_astro_routes_reject_bad_coords(url: str, params: dict) -> None:

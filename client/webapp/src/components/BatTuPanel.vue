@@ -672,8 +672,7 @@ const doiGio1943Note = computed(() => {
 
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
-        Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»
-        <template v-if="batTuData.nguon_bon_tru.trang">(tr. {{ batTuData.nguon_bon_tru.trang }})</template>. Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
+        Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»<template v-if="batTuData.nguon_bon_tru.trang"> (tr. {{ batTuData.nguon_bon_tru.trang }})</template>. Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
       </p>
       <div class="pillar-grid">
         <article v-for="p in orderedPillars" :key="p.position"
