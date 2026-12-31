@@ -23,7 +23,7 @@ _T = TypeVar("_T")
 def _run_thiet_ban(label: str, fn: Callable[[], _T]) -> _T:
     try:
         return fn()
-    except (ValueError, ZoneInfoNotFoundError):
+    except (ValueError, ZoneInfoNotFoundError, KeyError, OverflowError):
         raise HTTPException(status_code=400, detail=f"Tham số không hợp lệ cho {label}.")
     except Exception:
         logger.exception("Lỗi nội bộ Thiết Bản (%s)", label)
