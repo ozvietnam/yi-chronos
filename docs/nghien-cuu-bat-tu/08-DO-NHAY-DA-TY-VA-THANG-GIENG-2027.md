@@ -17,8 +17,8 @@ Với `1.000` hồ sơ Nam sinh ngẫu nhiên trong khung **`23:00–23:59`** (`
 | Đổi hành Dụng thần (`dung_than_element`) | **`64,70%`** | **`65,20%`** | ~2/3 lá sinh giờ `23h` đổi hẳn Dụng thần |
 | **Lật nhãn tương hợp (`overall.label`)** | **`60,78%`** | **`59,92%`** | **~6/10 cặp đổi kết luận** chỉ vì chọn quy ước `23h` |
 | Nhảy `>= 2` bậc nhãn | **`16,68%`** | **`16,24%`** | ~1/6 cặp nhảy xa (vd. *rất thuận* ↔ *trung bình*) |
-| Độ lệch điểm tuyệt đối TB (`|Δscore|`) | **`2,243`** | **`2,229`** | Biến thiên lớn so với miền `-6..+11` |
-| Độ lệch điểm cực đại (`max |Δscore|`) | **`11`** | **`12`** | Có cặp đảo chiều gần trọn thang điểm |
+| Độ lệch điểm tuyệt đối TB (`∣Δscore∣`) | **`2,243`** | **`2,229`** | Biến thiên lớn so với miền `-6..+11` |
+| Độ lệch điểm cực đại (`max ∣Δscore∣`) | **`11`** | **`12`** | Có cặp đảo chiều gần trọn thang điểm |
 
 **5 kiểu lật nhãn nhiều nhất (`seed=2027`, trên `10.000` cặp):**
 1. `trung bình <-> thuận`: `1.097` cặp
