@@ -404,13 +404,69 @@ app.include_router(nhan_tuong_router)
 app.include_router(thiet_ban_tam_thuc_router)
 app.include_router(trang_hoi_tu_router)
 
-# ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
+# ⭐ Serve figures from restored books — khóa chặt phần mở rộng ảnh, chống path traversal & chỉ mở công khai corpus PD đã duyệt
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path as _Path
 _YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", str(_Path(__file__).resolve().parents[1])))
 _FIGURES_ROOT = _YI_ROOT / "data" / "yi_restored"
-if _FIGURES_ROOT.exists():
-    app.mount("/figures", StaticFiles(directory=str(_FIGURES_ROOT)), name="figures")
+_PUBLIC_FIGURE_CORPORA: frozenset[str] = frozenset({"thieu-khang-tiet-tq"})
+_ALLOWED_FIGURE_EXTS: frozenset[str] = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+import re as _re
+_SAFE_CORPUS_RE = _re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+_SAFE_FIG_NAME_RE = _re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_PRIVATE_VARY_HEADERS = {
+    "Vary": "Cookie, Authorization, X-Session-Token",
+    "Cache-Control": "private, no-store",
+}
+
+
+def _is_owner_safe(request: Request) -> bool:
+    """Fail-closed check cho quyền chủ trang (role == 'owner')."""
+    try:
+        from api.auth import get_current_user
+        user = get_current_user(request)
+        return isinstance(user, dict) and user.get("role") == "owner"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@app.get("/figures/{corpus_id}/figures/{filename}")
+def serve_restored_figure(corpus_id: str, filename: str, request: Request):
+    """Phục vụ ảnh minh hoạ sách phục chế: chặn đọc .md/.json/.svg, chống symlink chéo corpus, khóa non-PD."""
+    if not _SAFE_CORPUS_RE.fullmatch(corpus_id) or not _SAFE_FIG_NAME_RE.fullmatch(filename) or ".." in filename:
+        raise HTTPException(status_code=404, detail="Not found")
+    if _Path(filename).suffix.lower() not in _ALLOWED_FIGURE_EXTS:
+        raise HTTPException(status_code=404, detail="Not found")
+    is_owner = _is_owner_safe(request)
+    if corpus_id not in _PUBLIC_FIGURE_CORPORA and not is_owner:
+        raise HTTPException(
+            status_code=403,
+            detail="Chỉ chủ trang mới được xem hình minh hoạ tài liệu nội bộ.",
+            headers=_PRIVATE_VARY_HEADERS,
+        )
+    base_root = _FIGURES_ROOT.resolve()
+    raw_corpus_dir = base_root / corpus_id
+    raw_figures_dir = raw_corpus_dir / "figures"
+    if raw_corpus_dir.is_symlink() or raw_figures_dir.is_symlink():
+        raise HTTPException(status_code=404, detail="Not found")
+    corpus_dir = raw_figures_dir.resolve()
+    if corpus_dir != raw_figures_dir or not corpus_dir.is_relative_to(base_root):
+        raise HTTPException(status_code=404, detail="Not found")
+    target = (corpus_dir / filename).resolve()
+    if (
+        not target.is_relative_to(corpus_dir)
+        or target.suffix.lower() not in _ALLOWED_FIGURE_EXTS
+        or not target.is_file()
+    ):
+        raise HTTPException(status_code=404, detail="Not found")
+    from fastapi.responses import FileResponse
+    headers = {
+        "X-Content-Type-Options": "nosniff",
+        "Vary": "Cookie, Authorization, X-Session-Token",
+    }
+    if is_owner and corpus_id not in _PUBLIC_FIGURE_CORPORA:
+        headers["Cache-Control"] = "private, no-store"
+    return FileResponse(str(target), headers=headers)
 
 # Workbench static — section-aware research project (đúng nguyên tắc 2026-06-09)
 _WORKBENCH_ROOT = _YI_ROOT / "client" / "workbench"
@@ -3634,7 +3690,8 @@ def chan_dung_get(http_request: Request, person_key: str = "self", tu_hoa_phai: 
     try:
         phai = chuan_phai(tu_hoa_phai)
     except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
+        logger.warning("Phái Tứ Hóa không hợp lệ (chan-dung): %r (%s)", str(tu_hoa_phai)[:200], e)
+        raise HTTPException(status_code=422, detail="Phái Tứ Hóa không hợp lệ.")
     return build_chan_dung(person, phai)
 
 
@@ -4560,19 +4617,12 @@ def yi_lexicon_current_week() -> dict:
 # ─── Restored Books Library — phục chế sách Việt qua OCR/MarkItDown ───
 # Anh đọc trực tiếp trên live — content.md đã embedded vào image
 
-def _is_owner_request(request: Request) -> bool:
-    from api.auth import get_current_user
-
-    user = get_current_user(request)
-    return bool(user and user.get("role") == "owner")
-
-
 @app.get("/api/library/restored-books/list")
 def yi_library_restored_books_list(request: Request, response: Response) -> dict:
     """List restored books (khách chỉ thấy PUBLIC-DOMAIN; chủ trang thấy toàn kho)."""
     from engine.yi_library.restored_books import list_books
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
     books = list_books(public_only=not is_owner)
     # Group by category
     by_category: dict[str, list] = {}
@@ -4580,7 +4630,7 @@ def yi_library_restored_books_list(request: Request, response: Response) -> dict
         by_category.setdefault(b["category"], []).append(b)
     total_chars = sum(b["chars"] for b in books)
     total_pages = sum(b["total_pages"] for b in books)
-    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
     response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     return {
         "status": "ok",
@@ -4593,15 +4643,22 @@ def yi_library_restored_books_list(request: Request, response: Response) -> dict
 
 
 @app.get("/api/library/restored-books/{book_id}/content")
-def yi_library_restored_book_content(book_id: str, request: Request, page: int | None = None) -> dict:
+def yi_library_restored_book_content(
+    book_id: str,
+    request: Request,
+    response: Response,
+    page: int | None = None,
+) -> dict:
     """Get full markdown content of a restored book (403 nếu non-PD với khách)."""
     from engine.yi_library.restored_books import get_book_content
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     try:
         return get_book_content(book_id, page=page, public_only=not is_owner)
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
+        raise HTTPException(status_code=403, detail=str(exc), headers=_PRIVATE_VARY_HEADERS) from exc
 
 
 @app.get("/api/library/restored-books/{book_id}/export-pdf")
@@ -4630,11 +4687,18 @@ def yi_library_restored_book_export_pdf(book_id: str):
 
 
 @app.get("/api/library/restored-books/search")
-def yi_library_restored_books_search(q: str, request: Request, max_results: int = 30) -> dict:
+def yi_library_restored_books_search(
+    q: str,
+    request: Request,
+    response: Response,
+    max_results: int = 30,
+) -> dict:
     """Full-text search across restored books (khách chỉ tìm trong kho PUBLIC-DOMAIN)."""
     from engine.yi_library.restored_books import search_books
 
-    is_owner = _is_owner_request(request)
+    is_owner = _is_owner_safe(request)
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     hits = search_books(q, max_results=max_results, public_only=not is_owner)
     return {
         "status": "ok",
@@ -4900,7 +4964,7 @@ def _load_book_manifest(corpus_id: int):
         return c, None
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_overview(corpus_id: int) -> dict:
     """Manifest summary for a restored book: TOC, page count, wikilink count."""
     corpus, manifest = _load_book_manifest(corpus_id)
@@ -4937,7 +5001,7 @@ def yi_lexicon_restored_overview(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/page/{page_no}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/page/{page_no}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_page(
     corpus_id: int,
     page_no: int,
@@ -4995,7 +5059,7 @@ def yi_lexicon_restored_page(
     return out
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/translation-status")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/translation-status", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_translation_status(corpus_id: int) -> dict:
     """Báo cáo tiến độ dịch sang tiếng Việt: bao nhiêu trang đã có bản dịch."""
     from pathlib import Path as _P
@@ -5023,7 +5087,7 @@ def yi_lexicon_translation_status(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/figure/{figure_id}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/figure/{figure_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_figure(corpus_id: int, figure_id: str):
     """Serve a restored figure PNG. Returns FileResponse or 404."""
     from fastapi.responses import FileResponse
@@ -5042,7 +5106,7 @@ def yi_lexicon_restored_figure(corpus_id: int, figure_id: str):
     return FileResponse(str(target), media_type="image/png")
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/figures")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/figures", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_figures(corpus_id: int, status: str | None = None) -> dict:
     """Danh sách figures (extracted + detected) trong sách.
 
@@ -5111,7 +5175,7 @@ def yi_lexicon_update_figure(corpus_id: int, figure_id: str,
     }}
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/hashtags")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/hashtags", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_hashtags(corpus_id: int) -> dict:
     """Aggregated hashtag cloud: tag → list of pages mentioning it."""
     _, manifest = _load_book_manifest(corpus_id)
@@ -5127,7 +5191,7 @@ def yi_lexicon_restored_hashtags(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/persons")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/persons", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_persons(corpus_id: int) -> dict:
     """Aggregated NER: persons mentioned → pages."""
     _, manifest = _load_book_manifest(corpus_id)
@@ -5143,7 +5207,7 @@ def yi_lexicon_restored_persons(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/search")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/search", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_search(
     corpus_id: int,
     hashtag: str | None = None,
@@ -5197,7 +5261,7 @@ def yi_lexicon_restored_search(
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/wikilinks")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/wikilinks", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_wikilinks(corpus_id: int) -> dict:
     """All wikilinks in this book + page anchors. Powers 'concept → trang' navigation."""
     corpus, manifest = _load_book_manifest(corpus_id)
@@ -5639,13 +5703,19 @@ def yi_wiki_glossary_tuvi_full() -> dict:
 
 
 @app.get("/api/yi-wiki/search")
-def yi_wiki_search(q: str, limit: int = 20) -> dict:
+def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20) -> dict:
     """Full-text search wiki concepts + passages (FTS5 bm25 — #18 Phase 1).
 
-    Upgrades the old LIKE substring search to ranked FTS5, and surfaces matching
-    `passages` (intact text excerpts from restored books) which were previously a
-    'dead corpus' — never returned by any retrieval path.
+    Upgrades the old LIKE substring search to ranked FTS5. Raw `passages` excerpts
+    from `wiki.sqlite3` include non-public-domain reference books, so they are
+    restricted strictly to `role == "owner"` (fail-closed) while glossary concepts
+    remain publicly searchable.
     """
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    is_owner = _is_owner_safe(request)
+    if is_owner:
+        response.headers["Cache-Control"] = "private, no-store"
+
     q = (q or "").strip()
     if len(q) < 2:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
@@ -5654,8 +5724,8 @@ def yi_wiki_search(q: str, limit: int = 20) -> dict:
         from engine.yi_wiki.store import filter_public_concepts, get_store
         store = get_store()
         concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
-        # Hybrid (FTS5 + vector RRF) where an embedder is available; FTS5-only otherwise.
-        passages = store.search_passages_hybrid(q, limit=6)
+        # Chỉ chủ trang mới nhận nguyên văn passages từ wiki.sqlite3 (tránh rò sách ngoài PD).
+        passages = store.search_passages_hybrid(q, limit=6) if is_owner else []
     except Exception:  # noqa: BLE001
         logger.exception("yi_wiki_search failed")
         return {"status": "error", "message": "Không thể tra cứu từ điển lúc này. Vui lòng thử lại sau."}
@@ -5711,8 +5781,12 @@ def yi_wiki_list_authors() -> dict:
 
 
 @app.get("/api/yi-wiki/authors/{author_id}")
-def yi_wiki_get_author(author_id: int) -> dict:
-    """Detail 1 author + works + methods + passages."""
+def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> dict:
+    """Detail 1 author + works + methods + passages (chỉ chủ trang mới nhận passages)."""
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    is_owner = _is_owner_safe(request)
+    if is_owner:
+        response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
     from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
@@ -5720,7 +5794,7 @@ def yi_wiki_get_author(author_id: int) -> dict:
     a = s.get_author(author_id)
     if not a:
         return {"status": "error", "message": "author not found"}
-    p_rows = s.list_passages(author_id=author_id)
+    p_rows = s.list_passages(author_id=author_id) if is_owner else []
     return {
         "status": "ok",
         "author": {
@@ -5766,8 +5840,15 @@ def yi_wiki_list_methods(author_id: int | None = None) -> dict:
 
 
 @app.get("/api/yi-wiki/passages")
-def yi_wiki_list_passages(author_id: int | None = None,
+def yi_wiki_list_passages(request: Request, response: Response,
+                          author_id: int | None = None,
                           corpus_id: str | None = None) -> dict:
+    """Nguyên văn passages trong wiki.sqlite3 chứa sách ngoài PD nên chỉ trả cho chủ trang."""
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    is_owner = _is_owner_safe(request)
+    if not is_owner:
+        return {"status": "ok", "passages": []}
+    response.headers["Cache-Control"] = "private, no-store"
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _clean_public_passage_rows
     p_rows = get_store().list_passages(author_id=author_id, corpus_id=corpus_id)
@@ -5949,14 +6030,31 @@ def yi_wiki_intents() -> dict:
 
 
 @app.get("/api/yi-wiki/figures")
-def yi_wiki_figures(corpus_id: str = "thieu-khang-tiet-tq") -> dict:
-    """List figures (ảnh minh hoạ) cho 1 corpus.
+def yi_wiki_figures(request: Request, response: Response, corpus_id: str = "thieu-khang-tiet-tq") -> dict:
+    """List figures (ảnh minh hoạ) cho 1 corpus (chặn path traversal & khóa corpus nội bộ).
 
     Files đặt tại: data/yi_restored/{corpus_id}/figures/
     Served qua /figures/{corpus_id}/figures/{filename}
     """
-    base = _YI_ROOT / "data" / "yi_restored" / corpus_id / "figures"
-    if not base.exists():
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    if not _SAFE_CORPUS_RE.fullmatch(corpus_id):
+        raise HTTPException(status_code=400, detail="corpus_id không hợp lệ.")
+    is_owner = _is_owner_safe(request)
+    if corpus_id not in _PUBLIC_FIGURE_CORPORA and not is_owner:
+        raise HTTPException(
+            status_code=403,
+            detail="Chỉ chủ trang mới được xem hình minh hoạ tài liệu nội bộ.",
+            headers=_PRIVATE_VARY_HEADERS,
+        )
+    if is_owner and corpus_id not in _PUBLIC_FIGURE_CORPORA:
+        response.headers["Cache-Control"] = "private, no-store"
+    root_resolved = _FIGURES_ROOT.resolve()
+    raw_corpus_dir = root_resolved / corpus_id
+    raw_figures_dir = raw_corpus_dir / "figures"
+    if raw_corpus_dir.is_symlink() or raw_figures_dir.is_symlink():
+        return {"status": "ok", "figures": []}
+    base = raw_figures_dir.resolve()
+    if base != raw_figures_dir or not base.is_relative_to(root_resolved) or not base.is_dir():
         return {"status": "ok", "figures": []}
 
     # Curated figures với metadata
@@ -5995,7 +6093,14 @@ def yi_wiki_figures(corpus_id: str = "thieu-khang-tiet-tq") -> dict:
 
     figures = []
     for f in sorted(base.iterdir()):
-        if not f.is_file() or f.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+        resolved_f = f.resolve()
+        if (
+            f.name.startswith(".")
+            or not resolved_f.is_relative_to(base)
+            or not resolved_f.is_file()
+            or f.suffix.lower() not in (".png", ".jpg", ".jpeg")
+            or resolved_f.suffix.lower() not in (".png", ".jpg", ".jpeg")
+        ):
             continue
         meta = CURATED.get(f.name, {})
         figures.append({
@@ -7000,14 +7105,16 @@ UPLOAD_TEMP_ROOT = PUBLISHING_PROJECT_ROOT / "tmp_uploads"
 
 
 @app.get("/api/yi-publishing/books")
-def yi_publishing_books(hide_test: bool = False) -> dict:
-    """List all books from books_store, merged with MinerU output detection.
+def yi_publishing_books(request: Request, hide_test: bool = False) -> dict:
+    """List all books from books_store, merged with MinerU output detection. Owner-only.
 
     Returns enhanced fields: cover_url, progress, stage, active_job_id, is_test_fragment.
     Set `hide_test=true` to omit obvious smoke-test slices (e.g. `q3-first5`, `q3-pages6-15`).
     For books found in MinerU output but not in books_store, auto-register
     a stub entry (migration backward-compat).
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
     from engine.yi_publishing.five_layer_page import dich_lai_stats
     from engine.yi_publishing.jobs import get_default_store as get_jobs_store
@@ -7122,8 +7229,10 @@ def _resolve_book_content(book_id: str) -> Optional[dict]:
 
 
 @app.get("/api/yi-publishing/books/{book_id}/pages")
-def yi_publishing_pages(book_id: str) -> dict:
-    """List pages with region count + types for a book."""
+def yi_publishing_pages(book_id: str, request: Request) -> dict:
+    """List pages with region count + types for a book. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": f"Book not found: {book_id}"}
@@ -7201,12 +7310,14 @@ def _build_lines_for_block(block: dict, region_id: str) -> list[dict]:
 
 
 @app.get("/api/yi-publishing/pages/{book_id}/{page_num}")
-def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
-    """Get layout JSON for a specific page (1-indexed).
+def yi_publishing_page_layout(book_id: str, page_num: int, request: Request) -> dict:
+    """Get layout JSON for a specific page (1-indexed). Owner-only.
 
     Reads MinerU middle.json (line-level structure preserved).
     Merges with stored translations per region/line.
     """
+    from api.auth import require_owner
+    require_owner(request)
     middle_path = _find_middle_json(book_id)
     if not middle_path:
         return {"status": "error", "message": f"Book middle.json not found: {book_id}"}
@@ -7311,8 +7422,10 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
 
 
 @app.get("/api/yi-publishing/pages/{book_id}/{page_num}/image")
-def yi_publishing_page_image(book_id: str, page_num: int):
-    """Return page image (PNG rendered from origin PDF)."""
+def yi_publishing_page_image(book_id: str, page_num: int, request: Request):
+    """Return page image (PNG rendered from origin PDF). Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
@@ -7359,8 +7472,10 @@ def yi_publishing_page_image(book_id: str, page_num: int):
 
 
 @app.get("/api/yi-publishing/images/{book_id}/{filename}")
-def yi_publishing_extracted_image(book_id: str, filename: str):
-    """Return extracted image (from MinerU images/ folder)."""
+def yi_publishing_extracted_image(book_id: str, filename: str, request: Request):
+    """Return extracted image (from MinerU images/ folder). Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
@@ -7503,8 +7618,10 @@ def yi_publishing_redraw_region(
 
 
 @app.get("/api/yi-publishing/redrawn/{book_id}/{filename}")
-def yi_publishing_redrawn_image(book_id: str, filename: str):
-    """Serve redrawn PNG."""
+def yi_publishing_redrawn_image(book_id: str, filename: str, request: Request):
+    """Serve redrawn PNG. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     img_path = _safe_child_path(REDRAWN_ROOT, book_id, filename)
     if img_path is None or not img_path.is_file():
         return {"status": "error", "message": "Not found"}
@@ -7512,8 +7629,10 @@ def yi_publishing_redrawn_image(book_id: str, filename: str):
 
 
 @app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn")
-def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str) -> dict:
-    """List all redrawn versions for a region."""
+def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str, request: Request) -> dict:
+    """List all redrawn versions for a region. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     if page_num < 1 or not _safe_path_segment(region_id):
         return {"status": "ok", "versions": []}
     book_dir = _safe_child_path(REDRAWN_ROOT, book_id)
@@ -7763,7 +7882,7 @@ def yi_publishing_auto_translate_page(
     require_owner(request)
     from engine.yi_publishing.translator import translate_page_lines
 
-    layout_resp = yi_publishing_page_layout(book_id, page_num)
+    layout_resp = yi_publishing_page_layout(book_id, page_num, request)
     if layout_resp.get("status") != "ok":
         return layout_resp
 
@@ -7956,8 +8075,10 @@ def yi_publishing_auto_translate_page(
 
 
 @app.get("/api/yi-publishing/translator/status")
-def yi_publishing_translator_status() -> dict:
-    """Report which providers are configured for the translator."""
+def yi_publishing_translator_status(request: Request) -> dict:
+    """Report which providers are configured for the translator. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.translator import has_paid_fallback, PAID_TRANSLATION_MODELS, FREE_TRANSLATION_MODELS
     return {
         "status": "ok",
@@ -8017,7 +8138,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
         last_err = None
         for attempt in range(req.retry_on_429 + 1):
             try:
-                result = yi_publishing_auto_translate_page(book_id, page_num, sub_req)
+                result = yi_publishing_auto_translate_page(book_id, page_num, sub_req, request)
                 msg = result.get("message", "") if result.get("status") == "error" else ""
                 if result.get("rate_limited") or "429" in (msg or "") or "rate" in (msg or "").lower():
                     last_err = msg or "Translation rate limited (429)"
@@ -8073,7 +8194,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
                 luangiai_mode=req.luangiai_mode,
             )
             try:
-                paid_result = yi_publishing_auto_translate_page(book_id, page_num, paid_req)
+                paid_result = yi_publishing_auto_translate_page(book_id, page_num, paid_req, request)
                 if paid_result.get("status") == "ok":
                     paid_qc = paid_result.get("quality", {}) or {}
                     paid_err = paid_qc.get("error_count", 0)
@@ -8328,8 +8449,10 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
 
 
 @app.get("/api/yi-publishing/uploads/{temp_id}/cover")
-def yi_publishing_upload_cover(temp_id: str):
-    """Serve temp cover during upload wizard."""
+def yi_publishing_upload_cover(temp_id: str, request: Request):
+    """Serve temp cover during upload wizard. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     if not _safe_path_segment(temp_id):
         raise HTTPException(status_code=404, detail="Cover not found")
     p = _safe_child_path(UPLOAD_TEMP_ROOT, f"{temp_id}-cover.jpg")
@@ -8399,8 +8522,10 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
 
 
 @app.get("/api/yi-publishing/books/{book_id}/cover")
-def yi_publishing_book_cover(book_id: str):
-    """Serve cover JPEG. Falls back to placeholder if missing."""
+def yi_publishing_book_cover(book_id: str, request: Request):
+    """Serve cover JPEG. Falls back to placeholder if missing. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
 
     if not _safe_path_segment(book_id):
@@ -8571,11 +8696,13 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
 
 
 @app.get("/api/yi-publishing/books/{book_id}/plan")
-def yi_publishing_get_plan(book_id: str) -> dict:
-    """Get onboarding plan artifacts (profile + TOC + OCR config) for a book.
+def yi_publishing_get_plan(book_id: str, request: Request) -> dict:
+    """Get onboarding plan artifacts (profile + TOC + OCR config) for a book. Owner-only.
 
     Returns 404 if book hasn't been onboarded yet.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
 
     store = get_store()
@@ -8670,11 +8797,14 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
 
 @app.get("/api/yi-publishing/jobs")
 def yi_publishing_list_jobs(
+    request: Request,
     active: bool = False,
     book_id: Optional[str] = None,
     limit: int = 50,
 ) -> dict:
-    """List jobs (newest first). Optional filters."""
+    """List jobs (newest first). Optional filters. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.jobs import get_default_store
 
     jobs_store = get_default_store()
@@ -8683,8 +8813,10 @@ def yi_publishing_list_jobs(
 
 
 @app.get("/api/yi-publishing/jobs/{job_id}")
-def yi_publishing_get_job(job_id: str) -> dict:
-    """Single job status."""
+def yi_publishing_get_job(job_id: str, request: Request) -> dict:
+    """Single job status. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.jobs import get_default_store
 
     jobs_store = get_default_store()

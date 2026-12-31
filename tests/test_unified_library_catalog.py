@@ -392,6 +392,24 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
     assert "<table>" not in not_table
 
 
+def test_markdown_to_safe_pdf_html_renders_horizontal_rules():
+    md = "Đoạn đầu\n---\nĐoạn hai\n\n***\n\n- - -\n\n___\n\n--- không phải kẻ ngang\n--"
+    html_out = restored_books._markdown_to_safe_pdf_html("T", "S", md)
+    assert html_out.count("<hr />") == 4
+    assert "<p>---</p>" not in html_out
+    assert "<p>***</p>" not in html_out
+    assert "<p>___</p>" not in html_out
+    assert "--- không phải kẻ ngang" in html_out
+    assert "--" in html_out
+    assert "hr {" in html_out
+
+    list_hr = restored_books._markdown_to_safe_pdf_html("T", "S", "- mục 1\n- - -\n- mục 2\n* * *\n* mục 3")
+    assert list_hr.count("<hr />") == 2
+    assert "<li>- -</li>" not in list_hr
+    assert "<li>* *</li>" not in list_hr
+    assert list_hr.count("<li>mục ") == 3
+
+
 def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
     import time
 
@@ -438,7 +456,7 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
         assert elapsed < 0.5, f"ReDoS/O(n^2) regression on {label}: {elapsed:.3f}s"
 
 
-def test_all_ten_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
+def test_all_fourteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
     forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
     for slug in (
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
@@ -451,6 +469,10 @@ def test_all_ten_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-darwin-bieu-cam-1872-pd",
         "nhan-tuong-charles-bell-giai-phau-1844-pd",
         "nhan-tuong-lavater-pocket-1817-pd",
+        "nhan-tuong-mantegazza-1890-pd",
+        "nhan-tuong-linh-khu-ngu-sac-pd",
+        "nhan-tuong-william-james-1890-pd",
+        "nhan-tuong-duchenne-1862-pd",
     ):
         body = restored_books.get_book_content(slug)
         assert body["status"] == "ok"
@@ -470,6 +492,10 @@ def test_all_ten_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-darwin-bieu-cam-1872-pd": "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
         "nhan-tuong-charles-bell-giai-phau-1844-pd": "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
         "nhan-tuong-lavater-pocket-1817-pd": "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
+        "nhan-tuong-mantegazza-1890-pd": "nhan-tuong-mantegazza-1890-v1.0.pdf",
+        "nhan-tuong-linh-khu-ngu-sac-pd": "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
+        "nhan-tuong-william-james-1890-pd": "nhan-tuong-william-james-1890-v1.0.pdf",
+        "nhan-tuong-duchenne-1862-pd": "nhan-tuong-duchenne-1862-v1.0.pdf",
     }
     for slug, pdf_name in expected_pdfs.items():
         pdf_r = client.get(f"/api/library/restored-books/{slug}/export-pdf")

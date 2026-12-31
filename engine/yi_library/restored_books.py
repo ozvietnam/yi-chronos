@@ -214,9 +214,9 @@ BOOK_TITLES = {
     "tu-vi-dau-so-toan-thu-viet": "Tử Vi Đẩu Số Toàn Thư (bản Việt)",
     "tu-vi-nghiem-ly-cu-thien-luong": "Tử Vi Nghiệm Lý — Cụ Thiên Lương",
     "tu-vi-nghiem-ly-tinh-dien": "Tử Vi Nghiệm Lý Tinh Điển",
-    "balliett-philosophy-of-numbers": "Philosophy of Numbers — Balliett (EN)",
-    "campbell-your-days-are-numbered": "Your Days Are Numbered — Campbell (EN)",
-    "cheiro-book-of-numbers": "Book of Numbers — Cheiro (EN)",
+    "balliett-philosophy-of-numbers": "Triết Lý Các Con Số — Balliett (nguyên tác tiếng Anh)",
+    "campbell-your-days-are-numbered": "Những Ngày Được Đánh Số — Campbell (nguyên tác tiếng Anh)",
+    "cheiro-book-of-numbers": "Sách Về Các Con Số — Cheiro (nguyên tác tiếng Anh)",
     # Nhân Tướng Học — tuyển tập PUBLIC-DOMAIN (decisions/0049)
     "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "Nhân Tướng Cổ Điển — Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân",
     "nhan-tuong-tay-phuong-cheiro-galton": "Nhân Tướng Thực Chứng Phương Tây — Cheiro (1900) & Galton (1892)",
@@ -229,8 +229,11 @@ BOOK_TITLES = {
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
     "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
     "nhan-tuong-mantegazza-1890-pd": "Sinh lý và Biểu cảm — Paolo Mantegazza (1890 · Internet Archive)",
+    "nhan-tuong-linh-khu-ngu-sac-pd": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình (Hoàng Đế Nội Kinh · Wikisource)",
+    "nhan-tuong-william-james-1890-pd": "Cảm xúc & Cơ thể — William James (1890 · Gutenberg #57634)",
+    "nhan-tuong-duchenne-1862-pd": "Cơ chế Biểu cảm — G.-B. Duchenne de Boulogne (1862 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 33 Chuyên Khảo (v12.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
@@ -306,6 +309,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Nhân Tướng Học",
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Nhân Tướng Học",
     "nhan-tuong-lavater-pocket-1817-pd": "Nhân Tướng Học",
+    "nhan-tuong-mantegazza-1890-pd": "Nhân Tướng Học",
+    "nhan-tuong-linh-khu-ngu-sac-pd": "Nhân Tướng Học",
+    "nhan-tuong-william-james-1890-pd": "Nhân Tướng Học",
+    "nhan-tuong-duchenne-1862-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
@@ -689,6 +696,12 @@ def _is_md_table_sep(line: str) -> bool:
     return bool(_re.fullmatch(_TABLE_SEP_RE, line.strip()))
 
 
+def _is_md_hr(line: str) -> bool:
+    """Nhận diện đường kẻ ngang Markdown (`---`, `***`, `___`, `- - -`) tuyến tính O(n)."""
+    compact = line.replace(" ", "").replace("\t", "").replace("\r", "")
+    return len(compact) >= 3 and compact[0] in "-*_" and len(set(compact)) == 1
+
+
 def _strip_html_comments(text: str) -> str:
     """Loại bỏ chú thích HTML <!-- ... --> theo vòng lặp tuyến tính O(n)."""
     out: list[str] = []
@@ -727,6 +740,10 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
         if not line.strip():
             i += 1
             continue
+        if _is_md_hr(line):
+            blocks.append("<hr />")
+            i += 1
+            continue
         if line.startswith("# "):
             blocks.append(f"<h1>{_escape_inline_md(line[2:].strip())}</h1>")
             i += 1
@@ -760,14 +777,23 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         if line.startswith("- ") or line.startswith("* "):
             items: list[str] = []
-            while i < len(lines) and (lines[i].startswith("- ") or lines[i].startswith("* ")):
+            while (
+                i < len(lines)
+                and (lines[i].startswith("- ") or lines[i].startswith("* "))
+                and not _is_md_hr(lines[i])
+            ):
                 items.append(f"<li>{_escape_inline_md(lines[i][2:].strip())}</li>")
                 i += 1
             blocks.append(f"<ul>{''.join(items)}</ul>")
             continue
         para_lines = [line.strip()]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ")):
+        while (
+            i < len(lines)
+            and lines[i].strip()
+            and not lines[i].strip().startswith(("#", ">", "|", "- ", "* "))
+            and not _is_md_hr(lines[i])
+        ):
             para_lines.append(lines[i].strip())
             i += 1
         blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")
@@ -798,6 +824,7 @@ th {{ background: #f3e8cf; color: #634614; }}
 ul {{ padding-left: 16pt; margin: 4pt 0; }}
 li {{ margin: 2pt 0; }}
 code {{ background: #f3ece0; padding: 0.5pt 2pt; font-size: 8.5pt; }}
+hr {{ border: none; border-top: 0.8px solid #d9c08a; margin: 10pt 0; }}
 a {{ color: #7a581c; text-decoration: none; }}
 </style>
 </head>
@@ -862,7 +889,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
     md_text = content_path.read_text(encoding="utf-8")
     digest = hashlib.sha256(
-        f"v2|{title}|{author}|{md_text}".encode("utf-8")
+        f"v3|{title}|{author}|{md_text}".encode("utf-8")
     ).hexdigest()[:16]
 
     cache_dir = Path(tempfile.gettempdir()) / "yi_restored_pdf_cache"

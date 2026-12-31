@@ -3,20 +3,30 @@
 Chạy lại sau khi thêm, bớt hay sửa điều kiện của một câu:
     .venv/bin/python3 scripts/do_ty_le_so_doi_song.py
 
-Mẫu: ngày giờ sinh ngẫu nhiên 1930–2020, hạt cố định, mỗi giới `SO_LA` lá. Test
-`tests/test_bat_tu_so_doi_song.py` đo lại trên mẫu khác và đòi số trong tệp không lệch xa.
+Mẫu: ngày giờ sinh phân bố đều trên toàn bộ lịch thật 1930-01-01..2020-12-31 (gồm đủ
+ngày 29, 30, 31 và năm nhuận — khắc phục lỗi cũ bỏ sót 8,01% số ngày), hạt cố định,
+mỗi giới `SO_LA` lá. Test `tests/test_bat_tu_so_doi_song.py` đo lại trên mẫu khác và đòi
+số trong tệp không lệch xa.
 """
 from __future__ import annotations
 
 import pathlib
 import random
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-SO_LA = 3000
+SO_LA = 15000
 HAT = 20261224
+_NGAY_DAU = date(1930, 1, 1)
+_NGAY_CUOI = date(2020, 12, 31)
+_TONG_SO_NGAY = (_NGAY_CUOI - _NGAY_DAU).days + 1
+
+
+def _lam_tron_ty_le(n: int, so_la: int) -> float:
+    p = 100.0 * n / so_la
+    return round(p, 2) if 0.0 < p < 1.0 else round(p, 1)
 
 
 def do(so_la: int = SO_LA, hat: int = HAT, theo_ve: dict | None = None) -> dict[str, dict[str, float]]:
@@ -26,7 +36,8 @@ def do(so_la: int = SO_LA, hat: int = HAT, theo_ve: dict | None = None) -> dict[
     rd = random.Random(hat)
     dem: dict[str, dict[str, int]] = {l.ma: {"nam": 0, "nữ": 0} for l in SO}
     for _ in range(so_la):
-        dt = datetime(rd.randint(1930, 2020), rd.randint(1, 12), rd.randint(1, 28), rd.randint(0, 23), rd.randint(0, 59))
+        d = _NGAY_DAU + timedelta(days=rd.randint(0, _TONG_SO_NGAY - 1))
+        dt = datetime(d.year, d.month, d.day, rd.randint(0, 23), rd.randint(0, 59))
         for gioi in ("nam", "nữ"):
             b = BoiCanh(cast_bat_tu(birth_datetime_local=dt.isoformat(timespec="minutes"), gender=gioi))
             for l in SO:
@@ -37,8 +48,8 @@ def do(so_la: int = SO_LA, hat: int = HAT, theo_ve: dict | None = None) -> dict[
                         o[l.ve(b)] = o.get(l.ve(b), 0) + 1
     for theo_gioi in (theo_ve or {}).values():
         for o in theo_gioi.values():
-            o.update({v: round(100.0 * n / so_la, 1) for v, n in sorted(o.items())})
-    return {ma: {g: round(100.0 * n / so_la, 1) for g, n in d.items()} for ma, d in dem.items()}
+            o.update({v: _lam_tron_ty_le(n, so_la) for v, n in sorted(o.items())})
+    return {ma: {g: _lam_tron_ty_le(n, so_la) for g, n in d.items()} for ma, d in dem.items()}
 
 
 def main() -> None:

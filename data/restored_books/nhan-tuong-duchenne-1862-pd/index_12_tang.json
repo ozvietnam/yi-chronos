@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-duchenne-1862-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Chỉ tuyển 6 đoạn giải phẫu học biểu cảm cốt lõi (1862); giữ cảnh báo nhân văn về nụ cười xã giao và không suy diễn đạo đức hay chân giả từ một ảnh tĩnh.",
+  "monographs": [
+    {
+      "slug": "duchenne-01-muscular-action",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giải mã biểu cảm bằng hành động cơ mặt",
+      "title_zh": "Préface · Analyse électro-physiologique (1862)",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Les lois qui régissent l’expression de la physionomie humaine peuvent être recherchées par l’étude de l’action musculaire.",
+      "summary_vi": "Mở đầu công trình 1862 tại Paris, bác sĩ thần kinh Duchenne de Boulogne nêu một nguyên tắc mở đường cho toàn bộ khoa học hiện đại: quy luật biểu cảm phải được nghiên cứu từ sự co duỗi thực tế của từng nhóm cơ mặt, chứ không từ truyền thuyết hay suy đoán cảm tính. Ông dùng nhiếp ảnh sớm để ghi lại chính xác từng chuyển động cơ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Kỹ thuật kích điện thí nghiệm năm 1862 chỉ mang giá trị lịch sử giải phẫu — bản đọc hiện đại tuyệt đối không khuyến khích thử nghiệm trên cơ thể.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    },
+    {
+      "slug": "duchenne-02-nasolabial-fold",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Rãnh mũi–má & vết chân chim quanh mắt",
+      "title_zh": "Considérations générales · Sillon naso-labial",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Alors le sillon naso-labial se creuse, sa courbe devient sinueuse, et des rides rayonnantes apparaissent, dans la plupart des cas, au pourtour de l’angle externe de l’œil.",
+      "summary_vi": "Trong Ma Y và Băng Giám, rãnh mũi–má (Pháp lệnh) thường bị dân gian gắn với quyền uy hay thọ mệnh. Duchenne giải thích thuần giải phẫu: khi cơ gò má kéo khóe môi lên, rãnh mũi–má tự hằn sâu, uốn cong và kéo theo các nếp nhăn tỏa ra ở đuôi mắt — một phản xạ cơ học rất tự nhiên của nụ cười và tuổi tác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Không dùng độ sâu hay độ dài của rãnh mũi–má (*Pháp lệnh*) để dự báo tuổi thọ, chức vụ hay tính cách.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    },
+    {
+      "slug": "duchenne-03-duchenne-smile",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Công thức nụ cười bằng mắt (1862)",
+      "title_zh": "Chapitre des passions · Joie et synergie musculaire",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "La joie qui est due à la synergie du grand zygomatique et de l’orbiculaire inférieur (l’un des muscles moteurs de la paupière inférieure), sont des expressions primordiales.",
+      "summary_vi": "Đây chính là phát hiện mang tên ông suốt hơn 160 năm: nụ cười tự nhiên rạng rỡ (nụ cười Duchenne) không chỉ nhếch khóe miệng mà còn phối hợp nhịp nhàng với cơ vòng mắt dưới. Ngồi đối chiếu với Băng Giám chương 1, ta thấy Đông–Tây lại gặp nhau kỳ lạ ở cùng một chữ: muốn đọc niềm vui thật, hãy nhìn sự ấm áp ở vùng mắt (Thần).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Nghiên cứu tâm lý học hiện đại lưu ý một số người vẫn có thể chủ động nheo mắt khi chụp ảnh — nên nụ cười quanh mắt chỉ là gợi ý, không phải bằng chứng tuyệt đối.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    },
+    {
+      "slug": "duchenne-04-social-smile",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nụ cười xã giao & giới hạn của ảnh chụp",
+      "title_zh": "Table synoptique · Grand zygomatique seul",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Joie fausse, sourire menteur : Grand zygomatique seul.",
+      "summary_vi": "Bảng tóm tắt của Duchenne tách riêng cười xã giao chỉ dùng cơ gò má lớn khỏi nụ cười phối hợp cả mắt. Tuy nhiên, người đọc hiện đại cần cực kỳ tỉnh táo: trong giao tiếp văn minh, một nụ cười lịch sự trước ống kính không hề đồng nghĩa với dối trá — nhiều khi chỉ là phép lịch thiệp, ngại ngùng hoặc mỏi mắt dưới đèn flash.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Dịch vụ tự xưng *AI phát hiện nói dối qua nụ cười* hiện không đạt độ tin cậy khoa học để phán xét con người.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    },
+    {
+      "slug": "duchenne-05-melancholic-smile",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nụ cười mang nỗi buồn sâu kín",
+      "title_zh": "Observations · Le sourire mélancolique",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Je reconnaissais alors l’image du sourire mélancolique. C’était un éclair de contentement, de joie, qui ne pouvait cependant dissiper les traces d’une douleur récente ou les signes d’un chagrin habituel.",
+      "summary_vi": "Một trong những quan sát nhân văn nhất của Duchenne: nụ cười thoáng qua vẫn có thể đứng cạnh dấu vết buồn phiền còn chưa tan. Ví dụ người mẹ mỉm cười dịu dàng với con dù vừa mất người thân nhắc ta không bao giờ đọc một khung hình vui vẻ bề mặt thành khẳng định chắc nịch về tâm trạng trọn vẹn của người đó.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Mục tiêu cao nhất của đọc biểu cảm là **tăng sự thấu cảm** với người đối diện, không phải soi mói hay dán nhãn.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    },
+    {
+      "slug": "duchenne-06-synoptic-muscles",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bốn cơ biểu cảm kinh điển (1862)",
+      "title_zh": "Table synoptique · Muscles complètement expressifs",
+      "primary_source_url": "https://archive.org/details/b2491941x_0001",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Frontal : Muscle de l’attention. Orbiculaire palpébral supérieur : Muscle de la réflexion. Sourcilier : Muscle de la douleur. Pyramidal du nez : Muscle de l’agression.",
+      "summary_vi": "Hơn một thế kỷ trước hệ mã hóa cơ mặt của Paul Ekman & Wallace Friesen (1978), Duchenne đã rút gọn 4 nhóm cơ biểu cảm mạnh nhất ở nửa trên gương mặt: cơ trán (chú ý), cơ vòng mắt trên (suy ngẫm), cơ cau mày (đau đáu), cơ sống mũi (căng gắt). Nhìn vào đây, ta thấy nửa trên quanh trán và mắt (Thượng Đình – Giám Sát Quan) thực sự là vùng năng động nhất — nhưng luôn chỉ là nhịp động nhất thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giải phẫu học lịch sử phạm vi công cộng (G.-B. Duchenne de Boulogne, Paris 1862, Internet Archive), làm rõ cơ chế các cơ biểu cảm mặt trước thời Paul Ekman hơn một thế kỷ. Không dùng nếp quanh mắt như phép đo chân giả tuyệt đối, không chẩn đoán y khoa và không lưu ảnh cá nhân. Không dùng 4 cơ này để chấm điểm tính cách hung dữ hay bi quan — mọi co cơ thoáng qua đều phụ thuộc ánh sáng, thị lực và bối cảnh công việc.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (ấn bản gốc Paris 1862, Internet Archive)",
+        "authors_vi": "G.-B. Duchenne de Boulogne (1806–1875) — bác sĩ thần kinh học người Pháp",
+        "foundational_axioms_vi": "Biểu cảm là ngôn ngữ động của các nhóm cơ mặt phối hợp; nụ cười trọn vẹn gắn với cả khóe môi lẫn vùng cơ quanh mắt.",
+        "polemical_target_vi": "Những suy đoán cảm tính thiếu kiểm chứng giải phẫu về nét mặt và thói quen đọc riêng một nếp nhăn rời rạc."
+      }
+    }
+  ]
+}

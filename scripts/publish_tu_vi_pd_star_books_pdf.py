@@ -38,12 +38,12 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
 
 # Be Vietnam Pro + Helvetica Neue .arrow-sym đảm bảo ToUnicode tiếng Việt sạch & loại bỏ U+FE0E của Pandoc.
 CSS = """
-@page { size: A4; margin: 1.4cm 1.2cm 1.55cm 1.2cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.3pt; } }
+@page { size: A4; margin: 1.48cm 1.26cm 1.62cm 1.26cm;
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.3pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
-  color:#2b2b2b; line-height:1.46; font-size:8.6pt; text-align:left; }
+  color:#2b2b2b; line-height:1.56; font-size:9.35pt; text-align:left; }
 h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.18em; margin:1.15em 0 .45em; break-after: avoid; }
 h1:first-of-type { margin-top: .2em; }
@@ -74,8 +74,17 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.85em 0; }
 """
 
 
+def _fix_ol_start(html: str) -> str:
+    """Bù lỗi WeasyPrint 68.1 bỏ qua thuộc tính start='N' trên thẻ <ol>."""
+    return re.sub(
+        r'<ol([^>]*\bstart="(\d+)"[^>]*)>',
+        lambda m: f'<ol{m.group(1)} style="counter-reset: list-item {int(m.group(2)) - 1};">',
+        html,
+    )
+
+
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -85,10 +94,11 @@ def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
     # Xóa đường kẻ `---` ngay trước tiêu đề `# ` để không sinh trang trắng hay trang mồ côi
     txt = re.sub(r"\n-{3,}\s*\n+(?=# )", "\n\n", txt)
+    txt = txt.replace(" <-> ", " ↔ ").replace(" -> ", " → ")
     # Tách dòng trống trước danh sách Markdown để tránh xuất `**` thô
     out: list[str] = []
     for ln in txt.splitlines():
-        if out and re.match(r"^\s*[-*]\s+", ln) and out[-1].strip() and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1]):
+        if out and re.match(r"^\s*(?:[-*]|\d+\.)\s+", ln) and out[-1].strip() and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1]):
             out.append("")
         out.append(ln)
     while out and (not out[-1].strip() or re.fullmatch(r"-{3,}", out[-1].strip())):
@@ -103,18 +113,17 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {book_id}")
     title = manifest["title_vi"].replace('"', "'")
     author = manifest.get("author", "Cổ tịch khuyết danh").replace('"', "'")
-    title_orig = manifest.get("title_orig", "").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig + " — " if title_orig else ""}{subtitle}"\n'
+        f'subtitle: "{subtitle}"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
         'toc-title: "Mục lục"\n'
         "---\n\n"
-        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Văn bản phục dựng thuộc **phạm vi công cộng** "
-        "(`PUBLIC-DOMAIN`). Mọi quy luật tinh mệnh cổ điển được lưu giữ trung thực như **kinh nghiệm cổ nhân** "
+        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Văn bản phục dựng thuộc **phạm vi công cộng**. "
+        "Mọi quy luật tinh mệnh cổ điển được lưu giữ trung thực như **kinh nghiệm cổ nhân** "
         "phục vụ nghiên cứu lịch sử thiên văn và văn hóa Đông phương — không dùng để phán định số phận cứng.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
@@ -142,7 +151,8 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = re.sub(r"↔[\ufe0e\ufe0f]?", '<span class="arrow-sym">↔</span>', html_text)
+        html_text = _fix_ol_start(html_text)
+        html_text = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', html_text)
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML

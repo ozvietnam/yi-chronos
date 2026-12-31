@@ -51,3 +51,6 @@ def test_ham_long_kinh_pdf_clean_full_width() -> None:
     full_txt = "\n".join(all_text_parts)
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+", r"<->"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
+    # Khóa hồi quy #796: _clean_md() phải chèn dòng trống trước danh sách đánh số (đủ trọn 32 mục tách rời, không gộp 15 mục tr.8-10)
+    actual_markers = re.findall(r"^\s*\d+\.[ \t]*$", full_txt, re.M)
+    assert len(actual_markers) == 32, f"Số mục danh sách tách dòng lệch (bị gộp đoạn): {len(actual_markers)}"
