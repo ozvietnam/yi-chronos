@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-helmholtz-1895-pd",
+  "title_vi": "Helmholtz (1895) · Khoa Học Thanh Âm",
+  "title_orig": "On the Sensations of Tone as a Physiological Basis for the Theory of Music (3rd ed., 1895)",
+  "author": "Hermann von Helmholtz · Dịch: A. J. Ellis (1895)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-helmholtz-1895-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/onsensationston00elligoog",
+    "https://archive.org/details/onsensationston02helmgoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 197930,
+  "chars": 7919
+}
