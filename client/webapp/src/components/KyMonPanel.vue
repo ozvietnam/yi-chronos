@@ -898,7 +898,7 @@ const catHungClass = (label) => {
 .km-insight-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .km-insight-num {
   width: 24px; height: 24px; border-radius: 50%;
-  background: var(--read-vermilion); color: var(--read-heading);
+  background: var(--read-vermilion); color: #fff;
   display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
   flex-shrink: 0;
 }
@@ -1055,7 +1055,7 @@ const catHungClass = (label) => {
 .km-cell { background: var(--read-surface); border: 1px solid var(--read-border-strong); border-radius: 6px; padding: 8px; min-height: 180px; display: flex; flex-direction: column; box-shadow: var(--read-shadow-card); }
 .km-cell.km-trung { background: var(--read-surface-elevated); border-color: var(--read-rule); border-style: dashed; }
 .km-cell-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding-bottom: 6px; border-bottom: 1px solid var(--read-border); margin-bottom: 6px; }
-.km-cell-num { background: var(--read-vermilion); color: var(--read-heading); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.km-cell-num { background: var(--read-vermilion); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .km-cell-cung { font-weight: 600; color: var(--read-heading); }
 .km-cell-dir { color: var(--read-text-faint); font-size: 0.7rem; }
 .km-cell-body { display: flex; flex-direction: column; gap: 3px; font-size: 0.8rem; flex: 1; }
@@ -1068,7 +1068,7 @@ const catHungClass = (label) => {
   border: 1px solid var(--read-border-strong);
   background: var(--read-art-mat);
 }
-.km-row-lbl { color: var(--read-text-faint); font-size: 0.7rem; }
+.km-row-lbl { color: var(--read-text-soft); font-size: 0.7rem; }
 .km-row-val { color: var(--read-text); }
 .km-row-cat { font-size: 0.65rem; color: var(--read-text-dim); }
 .km-row-tag { font-size: 0.6rem; padding: 1px 4px; border-radius: 2px; background: var(--read-btn-bg); color: var(--read-btn-fg); }
