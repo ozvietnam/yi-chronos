@@ -103,6 +103,17 @@ def test_passage_sanitizer_strips_ca304e_ngo_tat_to_dev_notes() -> None:
         assert tok.lower() not in cleaned.lower(), f"Còn rò {tok}: {cleaned}"
 
 
+def test_concept_and_author_sanitizers_preserve_valid_history_and_terms() -> None:
+    assert clean_public_concept_note("Đường — đồng tác giả Thôi Bối Đồ.") == "Đường — đồng tác giả Thôi Bối Đồ."
+    assert (
+        clean_public_concept_note("Đồng tác giả + biên tập 'Dự đoán theo Tứ trụ' với Thiệu Vĩ Hoa.")
+        == "Đồng tác giả + biên tập 'Dự đoán theo Tứ trụ' với Thiệu Vĩ Hoa."
+    )
+    trolley = "_Hiện đại_: Đưa case study mơ hồ về đạo đức (kiểu trolley problem) → xem họ ưu tiên giá trị nào."
+    assert clean_public_concept_note(trolley) == trolley
+    assert clean_public_concept_note("Phase 1/12. Trường Sinh.") == "Phase 1/12. Trường Sinh."
+
+
 def test_restored_books_has_no_en_suffix_in_titles_or_categories() -> None:
     res = client.get("/api/library/restored-books/list")
     assert res.status_code == 200

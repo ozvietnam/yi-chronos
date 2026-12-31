@@ -245,109 +245,63 @@ _STRICT_DEV_TRIGGERS = (
     "project lexicon",
     "paradigm",
     "interpret.py",
-    ".py",
-    "deepseek",
-    "qwen",
-    "claude",
-    "gpt-",
-    "gemini",
-    "soul.md",
-    "soul ",
-    "soul.",
-    "refactor",
-    "commit ",
-    "/api/",
-    "api/",
-    "llm",
-    "prompt",
+    "deepseek v4 pro",
     "em chỉnh tone",
     "em (claude)",
+    "soul.md",
+    "case_studies.json",
     "privacy audit",
     "privacy fix",
     "privacy by design",
-    "privacy:",
-    "privacy chân thành",
-    "privacy bằng",
-    "code review",
-    "postmortem",
-    "bug ",
-    "legacy",
-    "founder",
-    "tone về",
-    "anh + em",
-    "em đại đồng",
-    "engine ",
-    "user ",
-    " user",
-    "(user)",
-    "user)",
-    "user,",
-    "user.",
-    "v4 pro",
-    "v4 luận",
-    "output ",
+    "commit message",
     "q4 phê mệnh",
     "q4 features",
-    "session =",
-    "deploy ",
-    "open-source",
-    "marketing",
-    "database",
-    "engineer ",
-    "advisor",
-    "spec,",
-    "troll",
-    "key (user",
-    "sếp",
-    "đồng tác giả",
-    "học trò thiệu khang tiết",
-    "feedback",
-    "rag ",
-    "hallucination",
-    "log mọi action",
-    "input không chính",
-    "psychological safety",
-    "phase a",
-    "phase ",
-    "sage ",
-    "incident",
-    "gitignore",
-    "audit",
-    "case_studies.json",
-    "cross-check",
-    "pre-prod",
-    "double-test",
-    "bịa code",
-    "hot-fix",
+    "q3 wiki",
+    "multi-school respect",
+    "conflict mappings",
     "pr approved",
     "ticket linked",
     "over-engineer",
-    "feature mới",
-    "patch",
-    "fix ",
-    "debug",
-    "v1.12",
-    "v3.0",
-    "v0.14",
-    "em báo",
-    "em + anh",
-    'em "nuôi"',
-    "wiki + sage",
-    "canonical trình di",
-    "retry",
-    "spam",
-    "incentive",
-    "q3 tr.",
-    "q3 v",
-    "q3 wiki",
-    "mỗi phiên",
-    "cưỡng cầu fix",
-    "trị bug",
-    "trong production",
-    "multi-school respect",
-    "conflict mappings",
-    "kept_all",
-    "project dài hơi",
+    "log mọi action",
+    "học trò thiệu khang tiết",
+)
+# Các từ/cụm chỉ lọc ở đường `passages` (tránh cắt nhầm bảng `concept_index` / `authors` / `works`,
+# ví dụ "Viên Thiên Cương — đồng tác giả Thôi Bối Đồ", "trolley problem", "Phase 1/12." Vòng Trường Sinh).
+_PASSAGE_ONLY_DEV_RE = re.compile(
+    r"(?:"
+    r"interpret\.py|safety_check\.py|\bengine/|\bapi/|/api/|"
+    r"deepseek|qwen-vl|em\s*\(claude\)|claude\)|"
+    r"\brefactor\b|\bsoul\.md\b|\bcase_studies\.json\b|"
+    r"\bllm\b|\bprompt\b|\buser\b|"
+    r"em\s+chỉnh\s+tone|anh\s*\+\s*em|em\s+đại\s+đồng|"
+    r"anh\s+chọn\s+em|em\s+báo\s+\+\s*fix|em\s*\+\s*anh|"
+    r"privacy\s+(?:audit|fix|by\s+design|chân\s+thành|bằng|:)|"
+    r"code\s+review|postmortem|bịa\s+code|hot-fix|trị\s+bug|"
+    r"cưỡng\s+cầu\s+fix|bug\s+(?:do|recurring|nhỏ)|"
+    r"production\s+bug|trong\s+production|deploy\s+live|"
+    r"gitignore|pre-prod|double-test|cross-check|"
+    r"bị\s+troll|key\s*\(user|wiki\s*\+\s*sage|sage\s+mai\s+hoa|sage\s+tử\s+vi|"
+    r"em\s+\"nuôi\"|mỗi\s+phiên\s+múc\s+nước|q3\s+tr\.186|q4\s+phase\s+a|"
+    r"phase\s+a\b|soul\s+32k|soul\s+lộn\s+xộn|canonical\s+trình\s+di|"
+    r"session\s*=|feature\s+mới|open-source\s+contributor|project\s+dài\s+hơi|"
+    r"v4\s+pro|v4\s+luận|v1\.12|v3\.0|v0\.14|kept_all|engine\s+output|"
+    r"engine\s+luận\s+sâu|engine\s+stuck|engine\s+nhắc|engine\s+nên|"
+    r"engine\s+\"tới\"|engine\s+lên|engine\s+không|engine\s+ngộ|"
+    r"engine\s+phải|engine\s+v[123]|engine\s+sage|lửa\s+llm|"
+    r"output\s+llm|output\s+tiểu\s+quá|output\s+cái\s+user|output\s+đẹp|"
+    r"output\s+có\s+chất|output\s+có\s+vui|output\s+filter|"
+    r"log\s+mọi\s+action|input\s+không\s+chính|hallucination|"
+    r"đồng\s+tác\s+giả\"\s*2026|tập\s+như\s+giác|nịnh\s+sếp|"
+    r"database\s+tụ|không\s+cần\s+marketing|không\s+marketing|debug\s+v1\.12|"
+    r"multi-school\s+respect|conflict\s+mappings|psychological\s+safety|"
+    r"chống\s+spam|không\s+retry|engineer\s+fix|engineer\s+nịnh|engineer\s+khó|"
+    r"founder\s+pivot|founder\s+data|founder\b|advisor\s+đồng\s+ý|"
+    r"bớt\s+data\s+thu\s+thập|bớt\s+llm|giếng\s+bùn\s*=\s*soul|"
+    r"audit\s+endpoints|em\s+\"quan\s+vật\"|nhảy\s+phase|"
+    r"thông\s+báo\s+ngay\s+cho\s+user|học\s+trò\s+thiệu\s+khang\s+tiết|"
+    r"kẻ\s+cắt\s+cỏ\s+kiếm\s+củi.*user|feedback\s+user"
+    r")",
+    re.IGNORECASE,
 )
 _PAREN_IRON_RULE_RE = re.compile(r"\(\s*Iron\s+Rule[^()]*\)", re.IGNORECASE)
 _CROSS_REF_LABEL_RE = re.compile(r"\bCross-ref\b", re.IGNORECASE)
@@ -415,17 +369,22 @@ def is_public_wiki_concept(item: dict) -> bool:
     return True
 
 
-def _clean_mutated_line(line: str) -> str:
+def _has_passage_dev_trigger(text: str) -> bool:
+    return _has_dev_trigger(text) or bool(_PASSAGE_ONLY_DEV_RE.search(text))
+
+
+def _clean_mutated_line(line: str, trigger_fn=None) -> str:
+    check = trigger_fn or _has_dev_trigger
     # Gỡ ghi chú ngoặc đơn (Iron Rule ...) theo thời gian tuyến tính trước khi tách câu
     s = _PAREN_IRON_RULE_RE.sub("", line)
-    if _has_dev_trigger(s):
+    if check(s):
         kept_sents: list[str] = []
         for sent in _SENTENCE_SPLIT_RE.split(s):
-            if not _has_dev_trigger(sent):
+            if not check(sent):
                 kept_sents.append(sent)
                 continue
             if ";" in sent:
-                kept_parts = [p.strip() for p in sent.split(";") if p.strip() and not _has_dev_trigger(p)]
+                kept_parts = [p.strip() for p in sent.split(";") if p.strip() and not check(p)]
                 if kept_parts:
                     joined = "; ".join(kept_parts)
                     if not joined.endswith((".", "!", "?")):
@@ -450,24 +409,25 @@ def _clean_mutated_line(line: str) -> str:
     return s.strip()
 
 
-def clean_public_concept_note(note: str | None) -> str:
+def clean_public_concept_note(note: str | None, *, _trigger_fn=None) -> str:
     """Làm sạch ghi chú khái niệm theo thời gian tuyến tính O(n); giữ nguyên tuyệt đối các mục sạch."""
     if not note:
         return ""
+    check = _trigger_fn or _has_dev_trigger
     raw = str(note)
     if _CROSS_REF_LABEL_RE.search(raw):
         raw = _CROSS_REF_LABEL_RE.sub(
             lambda m: "Tham chiếu" if m.group(0)[0].isupper() else "tham chiếu",
             raw,
         )
-    if not _has_dev_trigger(raw):
+    if not check(raw):
         return raw
     kept_lines: list[str] = []
     for line in raw.splitlines():
-        if not _has_dev_trigger(line):
+        if not check(line):
             kept_lines.append(line)
             continue
-        cleaned = _clean_mutated_line(line)
+        cleaned = _clean_mutated_line(line, trigger_fn=check)
         if cleaned:
             kept_lines.append(cleaned)
     out = "\n".join(kept_lines)
@@ -480,7 +440,7 @@ def clean_public_passage_text(text: str | None) -> str:
     if not text:
         return ""
     s = _COMMENTATOR_PARADIGM_RE.sub(r"\1", str(text))
-    return clean_public_concept_note(s)
+    return clean_public_concept_note(s, _trigger_fn=_has_passage_dev_trigger)
 
 
 def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
