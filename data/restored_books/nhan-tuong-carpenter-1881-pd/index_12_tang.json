@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-carpenter-1881-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Principles of Mental Physiology (William B. Carpenter, 1881) về giới hạn ảnh phẳng, biểu cảm không quy giản vào cơ tĩnh, thói quen thần kinh, trí nhớ nét mặt, mệt mỏi và giá trị của tự chủ.",
+  "monographs": [
+    {
+      "slug": "carpenter-01-picture-limits",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giới hạn vốn có của một bức ảnh phẳng",
+      "title_zh": "Mental Physiology · Projection & Pictures",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Every picture must be essentially defective in some of the attributes of the original, as, for example, in the representation of the projection of objects",
+      "summary_vi": "Carpenter nhấn mạnh giới hạn vật lý của ảnh hai chiều: mọi bức hình đều thiếu hụt thuộc tính của nguyên bản, nhất là độ lồi lõm chiều sâu. Vì thế một tấm ảnh đơn lẻ không thể đại diện trọn vẹn gương mặt thật.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Hãy luôn xem ảnh tĩnh chỉ là bản tham chiếu sơ bộ, tuyệt đối tránh chấm điểm nét mặt từ một góc chụp.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    },
+    {
+      "slug": "carpenter-02-expression-not-static",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Biểu cảm không quy giản vào cơ tĩnh",
+      "title_zh": "Mental Physiology · Emotion & Expression",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The faintest expression of Emotion in a tone, a look, or a touch, cannot be brought to any common measure, either with those Muscular contractions, or with those molecular changes in Nervous matter, which are the Physical causes of its manifestation.",
+      "summary_vi": "Một câu kết nối hiếm có sang Hình < Khí < Thần < Tâm: nét cảm xúc mong manh trong giọng nói, ánh nhìn hay cái chạm không thể đo ngang bằng với vài co cơ hay biến đổi vật chất. Tinh thần và bối cảnh luôn vượt lên trên phép đo thô.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Không dùng một thông số hình học đơn lẻ để quy kết đạo đức hay mức độ chân thành của ai đó.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    },
+    {
+      "slug": "carpenter-03-habit-plasticity",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hệ thần kinh lớn lên theo thói quen",
+      "title_zh": "Mental Physiology · Habit & Automatism",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The tendency of the Nervous system to grow to the mode in which it is habitually exercised.",
+      "summary_vi": "Câu nói kinh điển của Carpenter đặt nền tảng cho khoa học rèn thói quen: hệ thần kinh tự điều chỉnh theo đúng khuôn mẫu mà ta tập luyện hằng ngày. Đối chiếu Tuân Tử (#31): khuể bộ bất hưu, từng bước nhỏ lặp lại làm dịu cả dáng đứng lẫn nét mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Thói quen thay đổi theo cả hai chiều; ta có thể chủ động tạo nếp ngủ nghỉ và thả lỏng mới bất cứ lúc nào.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    },
+    {
+      "slug": "carpenter-04-countenance-memory",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Trí nhớ giữ biểu cảm hơn từng nét rời",
+      "title_zh": "Mental Physiology · Memory of Countenance",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The expression of a countenance, which directly appeals to our Ideational consciousness, is much more distinctly recollected by most persons than the features.",
+      "summary_vi": "Carpenter quan sát hiện tượng quen thuộc trong đời sống: ta nhớ rất lâu nét biểu cảm và thần thái của một gương mặt, lâu hơn nhiều so với số đo mũi, cằm hay gò má rời rạc — đúng tinh thần trọng Thần hơn Hình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Đừng bị cuốn vào so sánh từng chi tiết khuôn mặt; ấn tượng dài lâu đến từ cách bạn hiện diện và lắng nghe.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    },
+    {
+      "slug": "carpenter-05-fatigue-volition",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Mệt mỏi làm suy giảm tư thế và tự chủ",
+      "title_zh": "Mental Physiology · Fatigue & Effort",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "With the increasing sense of fatigue, an increased effort becomes necessary ; and at last even the most determined Volition may find itself unable to evoke a respondent movement from the exhausted Muscles.",
+      "summary_vi": "Khi mệt mỏi tăng dần, ngay cả ý chí vững nhất cũng khó giữ được cơ thể nhanh nhẹn và sắc mặt tươi tắn. Kết nối trực tiếp với Tuân Tử (#31) lao khuyến nhi dung mạo bất khô: biết nghỉ ngơi đúng lúc là dấu hiệu của trí tuệ, không phải yếu đuối.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Tránh tự chụp ảnh hay nhận xét người khác vào cuối ngày kiệt sức hoặc sau đêm mất ngủ.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    },
+    {
+      "slug": "carpenter-06-self-control",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự chủ là gốc của mọi rèn luyện",
+      "title_zh": "Mental Physiology · Discipline & Self-Control",
+      "primary_source_url": "https://archive.org/details/b28068026",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The power of Self-control, which the most enlightened Writers of antiquity, and the most successful of modern Educators, concur in regarding as the most valuable result alike of Moral and of Intellectual discipline.",
+      "summary_vi": "Lời khép trang trọng cho cặp sách thứ 16: cả cổ học phương Đông lẫn giáo dục thực nghiệm phương Tây đều gặp nhau ở một điểm — khả năng tự chủ điềm đạm là thành quả quý nhất của rèn luyện tâm trí và thân thể (Cương nhu điều hòa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu sinh lý học thần kinh lịch sử phạm vi công cộng (William B. Carpenter, 1881, Internet Archive). Chỉ dùng để hiểu giới hạn của ảnh phẳng, tính linh hoạt của thói quen, tác động của mệt mỏi và rèn luyện tự chủ — không thay thế chẩn đoán y khoa, không dùng để dán nhãn tính cách cố định từ một bức ảnh. Thực hành 7 ngày: dành 5 phút buổi tối nghỉ ngơi không màn hình để hệ thần kinh học lại nhịp thư giãn tự nhiên.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1881 · Public Domain Mark 1.0 · Internet Archive)",
+        "authors_vi": "William Benjamin Carpenter (1813–1885) — bác sĩ sinh lý học người Anh",
+        "foundational_axioms_vi": "Hệ thần kinh định hình theo thói quen lặp lại; một bức ảnh phẳng luôn khiếm khuyết về chiều sâu và biểu cảm động quan trọng hơn nét mặt tĩnh.",
+        "polemical_target_vi": "Cách quy giản cảm xúc thành đường nét cứng hoặc đánh giá bản chất con người khi đang kiệt sức."
+      }
+    }
+  ]
+}
