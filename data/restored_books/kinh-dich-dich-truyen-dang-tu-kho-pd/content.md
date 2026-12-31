@@ -56,7 +56,7 @@ Phương pháp đặt 8 quẻ cùng hạ thể hay cùng thượng thể song so
 <!-- page 4 -->
 # Quyển 2: Nửa sau 16 thiên Bát quái tổng luận (Khảm, Ly, Cấn, Đoài) và từ vựng lệ thức
 
-Quyển 2 mở đầu bằng **8 thiên Bát quái tổng luận còn lại** (thuộc 4 quẻ Khảm, Ly, Cấn, Đoài), hoàn thiện bản đồ so sánh đủ **64 × 2 = 128 lượt** thượng hạ thể:
+Ở quyển 2, tác giả mở đầu bằng **8 thiên Bát quái tổng luận còn lại** (thuộc 4 quẻ Khảm, Ly, Cấn, Đoài), hoàn thiện bản đồ so sánh đủ **64 × 2 = 128 lượt** thượng hạ thể:
 
 * **Khảm thượng bát quái:** *Tỷ, Truân, Ký Tế, Tiết, Nhu, Tỉnh, Khảm, Kiển*.
 * **Khảm hạ bát quái:** *Tụng, Khốn, Vị Tế, Giải, Hoán, Tập Khảm, Mông, Sư*.
@@ -84,7 +84,7 @@ Phần thứ hai của quyển 2 là một **từ điển quy lệ từ ngữ Ki
 <!-- page 5 -->
 # Quyển 3: Hệ Từ Thượng Truyện — Lục vị, Đại Diễn 50 và Hà Đồ Lạc Thư
 
-Quyển 3 chuyển sang khảo luận **Hệ Từ Thượng Truyện** qua **12 chuyên đề** cô đọng: *Lục vị quý tiện*, *Thiết quái quan tượng*, *Tiểu đại hiểm dị*, *Cực số tri lai*, *Đại Diễn ngũ thập*, *Tái lặc hậu quải*, *Cửu lục thất bát*, *Động hào chi quái*, *Cực nghi tượng quái*, *Dịch hữu tứ tượng*, *Hà Đồ Lạc Thư* và *Càn Khôn thành liệt*.
+Ở quyển 3, tác giả chuyển sang khảo luận **Hệ Từ Thượng Truyện** qua **12 chuyên đề** cô đọng: *Lục vị quý tiện*, *Thiết quái quan tượng*, *Tiểu đại hiểm dị*, *Cực số tri lai*, *Đại Diễn ngũ thập*, *Tái lặc hậu quải*, *Cửu lục thất bát*, *Động hào chi quái*, *Cực nghi tượng quái*, *Dịch hữu tứ tượng*, *Hà Đồ Lạc Thư* và *Càn Khôn thành liệt*.
 
 Trong thiên **Lục vị quý tiện**, Từ Tổng Cán tách rất sắc nét **4 tên gọi khác nhau của cùng sáu vạch quẻ**: gọi là **Lục họa** khi nói lúc thành quẻ; gọi là **Lục hào** khi noi theo biến động của thiên hạ; gọi là **Lục hư** khi nói cương nhu xô đẩy nhau; và gọi là **Lục vị** khi xác lập bậc sang hèn trên dưới.
 
@@ -100,7 +100,7 @@ Thiên **Hà Đồ Lạc Thư** chính là nơi *Tứ Khố Đề Yếu* và *Ng
 <!-- page 6 -->
 # Quyển 4: Hệ Từ Hạ Truyện — Cửu quái chi đức, Tự quái phản đối và nghi án Ba chương
 
-Quyển 4 gồm **14 thiên** khảo luận **Hệ Từ Hạ Truyện**, *Thuyết Quái*, *Tự Quái*: *Bát quái thành liệt*, *Bát quái trùng quái*, *Cương nhu tương thôi*, *Kỳ ngẫu quân dân*, *Càn Khôn dịch môn*, *Cửu quái chi đức*, *Sơ thượng trung hào*, *Kiêm tam vi lưỡng*, *Càn Khôn hiểm trở*, *Bách vật*, *Thi số quái hào*, *Vãng lai nghịch thuận*, *Bát quái danh nghĩa* và *Tự quái phản đối*.
+Ở quyển 4, sách gồm **14 thiên** khảo luận **Hệ Từ Hạ Truyện**, *Thuyết Quái*, *Tự Quái*: *Bát quái thành liệt*, *Bát quái trùng quái*, *Cương nhu tương thôi*, *Kỳ ngẫu quân dân*, *Càn Khôn dịch môn*, *Cửu quái chi đức*, *Sơ thượng trung hào*, *Kiêm tam vi lưỡng*, *Càn Khôn hiểm trở*, *Bách vật*, *Thi số quái hào*, *Vãng lai nghịch thuận*, *Bát quái danh nghĩa* và *Tự quái phản đối*.
 
 Điểm gây tranh cãi lớn nhất của quyển 4 nằm ở thiên **Sơ thượng trung hào** và **Kiêm tam vi lưỡng**, nơi Từ Tổng Cán **nối gót Âu Dương Tu** đưa ra nhận định táo bạo: ba chương bắt đầu bằng *Dịch chi vi thư* trong Hệ Từ Hạ (chương 8–10, bàn sơ–thượng–trung hào, bàn kiêm tam tài thành lưỡng và bàn đức hưng suy) cùng lối mở câu *nhược phu* và *ý* đều là **văn Hán Nho Dịch Vĩ** (như *Càn Tạc Độ*) trà trộn vào Đại Truyện chứ không giống văn phong *Luận Ngữ* của Khổng Tử! Ông lấy ngay chứng cớ nội bộ: nếu thật sự hào nhị phải là âm mới đắc vị, hào ngũ phải là dương mới đắc vị (*nhị tứ đồng âm công, tam ngũ đồng dương công*), vậy tại sao **Càn Cửu Nhị** (*hiện long tại điền*) và **Khôn Lục Ngũ** (*hoàng thường nguyên cát*) lại là những hào cực tốt mà không bị coi là thất vị! *Tứ Khố Đề Yếu* bác lại quan điểm nghi cổ này là *duyên Âu Dương Tu chi ngộ* (theo vết nhầm của Âu Dương Tu), song lập luận về Càn 9/2 và Khôn 6/5 vẫn rất đáng suy ngẫm khi đọc về *đắc trung* so với *đắc chính*.
 

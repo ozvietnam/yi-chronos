@@ -13,7 +13,7 @@ Bên cạnh các phát kiến rực rỡ, *Tứ Khố Đề Yếu* cũng giữ t
 <!-- page 2 -->
 # Quyển 1: Thiên đạo tả huyền, bóng mặt trời hai chí và phép định tháng nhuận
 
-Quyển 1 gồm **9 thiên** tuần tự giải thích những hiện tượng cơ bản nhất của vòm trời và năm lịch: *Thiên đạo tả huyền*, *Nhật chí chi cảnh*, *Tuế tự chung thủy*, *Nhuận định tứ thời*, *Thiên chu tuế chung*, *Lịch pháp cải cách*, *Tinh phân kỳ bố*, *Nhật đạo tuế sai* và *Hoàng đạo tổn ích*.
+Ở quyển 1, sách gồm **9 thiên** tuần tự giải thích những hiện tượng cơ bản nhất của vòm trời và năm lịch: *Thiên đạo tả huyền*, *Nhật chí chi cảnh*, *Tuế tự chung thủy*, *Nhuận định tứ thời*, *Thiên chu tuế chung*, *Lịch pháp cải cách*, *Tinh phân kỳ bố*, *Nhật đạo tuế sai* và *Hoàng đạo tổn ích*.
 
 Ở thiên *Thiên đạo tả huyền*, Triệu Hữu Khâm xuất phát từ quan sát trực tiếp bằng *hành quản* (ống ngắm). Ông nhận thấy mọi ngôi sao quanh phương Bắc đều xoay quanh một điểm hẹp nhất mà ngôi sao **Nữu Tinh** (*Bắc Cực Tinh*) chuyển động không thoát khỏi tầm ống ngắm, ví như rốn cối xay (*ma tề*), trục bánh xe (*xa luân chi trục*) hay cuống quả dưa (*biện qua chi toản đỉnh*). Suy rộng ra phương Nam, tuy người ở bắc bán cầu không thấy sao Nam Cực nhưng cung xoay của sao phương Nam cũng thu hẹp dần, từ đó suy ra trời đất đều có **hai cực Bắc và Nam**, cực Bắc nằm trên đường chân trời, cực Nam nằm dưới đường chân trời. Tác giả đặc biệt lưu ý câu ví *trời như trứng gà, đất như lòng đỏ* (*thiên như kê tử, địa như trung hoàng*) không nhằm nói trời méo hình bầu dục mà chỉ dụ ý **trời bao bọc ngoài đất**; và hình tượng *quả cầu đá chứa nửa nước, thả miếng ván gỗ nổi trên mặt* giúp người học hình dung bề mặt đất tương đối phẳng tại nơi đứng quan sát.
 
@@ -54,7 +54,7 @@ Lời án Tứ Khố ghi nhận Triệu Hữu Khâm nắm được lịch sử t
 <!-- page 4 -->
 # Quyển 2: Phê phán tích niên thượng nguyên, phản biện Hoàng Cực Kinh Thế và thời khắc 100 khắc
 
-Quyển 2 gồm **10 thiên** chuyên sâu về hệ thống mốc lịch, tốc độ mặt trăng mặt trời và địa lý thiên văn: *Tích niên nhật pháp*, *Nguyên hội vận thế*, *Khí sóc diệt một*, *Nhật nguyệt doanh súc*, *Nguyệt hữu cửu hành*, *Thời phân bách khắc*, *Trú dạ đoản trường*, *Khí tích hàn thử*, *Thiên địa chính trung* và *Địa vực viễn cận*.
+Ở quyển 2, sách gồm **10 thiên** chuyên sâu về hệ thống mốc lịch, tốc độ mặt trăng mặt trời và địa lý thiên văn: *Tích niên nhật pháp*, *Nguyên hội vận thế*, *Khí sóc diệt một*, *Nhật nguyệt doanh súc*, *Nguyệt hữu cửu hành*, *Thời phân bách khắc*, *Trú dạ đoản trường*, *Khí tích hàn thử*, *Thiên địa chính trung* và *Địa vực viễn cận*.
 
 Hai thiên đầu quyển mang tinh thần **cải cách táo bạo hiếm thấy trong lịch học cổ**. Ở *Tích niên nhật pháp*, Triệu Hữu Khâm trình bày cách các nhà lịch cũ truy ngược hàng chục triệu năm tìm mốc *thượng nguyên Giáp Tý* để gom đủ bội số của ngày, tháng, năm và thất chính. Từ mốc *nhật pháp 940* (một nguyên mới **4.560 năm**), các đời sau thêm chu kỳ hành tinh khiến tích niên phình lên hàng chục triệu năm, đẻ ra vô số mẫu số lẻ như **81**, **3.040**, **9.740**. Tác giả hoan nghênh cuộc cải cách của **lịch Thụ Thời (1281)** khi dứt khoát bãi bỏ *tích niên nhật pháp* và chuyển sang phương pháp **tiệt nguyên** (cắt lấy một mốc gần sát thực tế mà đo trực tiếp). Ông lập luận sắc sảo: từ thời Hoàng Đế mới có Đại Nhiễu đặt ra Giáp Tý; cưỡng ép truy tìm Giáp Tý trước cả Hoàng Đế hàng chục triệu năm chỉ làm tính toán rối rắm vô ích mà rời xa quy luật thật của bầu trời.
 
@@ -66,7 +66,7 @@ Các thiên còn lại bàn về chuyển động lệch tâm (*nhật nguyệt 
 <!-- page 5 -->
 # Quyển 3: Quang học mặt trăng, nhật nguyệt thực và ngũ vĩ cự hợp
 
-Quyển 3 gồm **4 thiên** khảo sát cơ chế ánh sáng và chuyển động tương đối của thiên thể: *Nguyệt thể bán minh*, *Nhật nguyệt bạc thực*, *Mục luân phân thị* và *Ngũ vĩ cự hợp*.
+Ở quyển 3, sách gồm **4 thiên** khảo sát cơ chế ánh sáng và chuyển động tương đối của thiên thể: *Nguyệt thể bán minh*, *Nhật nguyệt bạc thực*, *Mục luân phân thị* và *Ngũ vĩ cự hợp*.
 
 Mở đầu thiên *Nguyệt thể bán minh*, Triệu Hữu Khâm dùng một **thí nghiệm mô hình cực kỳ sinh động**: treo một **quả cầu sơn đen** (*hắc tất cầu*) dưới mái hiên đón ánh mặt trời. Mặt cầu quay về hướng mặt trời luôn sáng, mặt kia luôn tối và có thể hắt sáng vào vách tối. Mặt trăng hình cầu chính là quả cầu sơn đen ấy: bản thân nó **không hề có tròn hay khuyết**; luôn chỉ có đúng một nửa sáng hướng về mặt trời và một nửa tối quay đi. Khi trăng đối diện mặt trời (ngày *vọng*, rằm), toàn bộ nửa sáng hướng về mặt đất nên người thấy trăng tròn; khi trăng cùng kinh độ với mặt trời (ngày *sóc*, mùng một), nửa sáng hướng trọn lên trời còn nửa tối quay xuống đất nên mắt không thấy. Nhờ chuyển động góc tương đối, nửa sáng xoay dần tạo thành các pha thượng huyền, vọng, hạ huyền, hối sóc.
 
@@ -80,7 +80,7 @@ Thiên *Mục luân phân thị* bàn về ảo giác thị giác của mắt ng
 <!-- page 6 -->
 # Quyển 4: Phê phán Cái Thiên, chế tạo Hỗn Nghi và phép định kinh độ hằng tinh
 
-Quyển 4 gồm **6 thiên** chuyển sang mặt thực hành khí cụ và phê bình vũ trụ quan: *Cái thiên suy lý*, *Hỗn nghi chế độ*, *Kinh tinh định triền*, *Hoành độ khứ cực*, *Chiêm cảnh tri giao* và *Thiên viễn chuẩn tắc*.
+Ở quyển 4, sách gồm **6 thiên** chuyển sang mặt thực hành khí cụ và phê bình vũ trụ quan: *Cái thiên suy lý*, *Hỗn nghi chế độ*, *Kinh tinh định triền*, *Hoành độ khứ cực*, *Chiêm cảnh tri giao* và *Thiên viễn chuẩn tắc*.
 
 Trong thiên *Cái thiên suy lý*, Triệu Hữu Khâm trình bày rõ hai mô hình vũ trụ lớn nhất thời cổ:
 
@@ -97,7 +97,7 @@ Hai thiên cuối *Chiêm cảnh tri giao* và *Thiên viễn chuẩn tắc* bà
 <!-- page 7 -->
 # Quyển 5: Thí nghiệm lỗ kim quang học (Tiểu khổng quang ảnh) và câu cổ đo trời
 
-Quyển 5 — đỉnh cao thực nghiệm và toán học của toàn bộ *Cách Tượng Tân Thư* — gồm đúng **3 thiên**: *Tiểu khổng quang ảnh*, *Câu cổ trắc thiên* và *Càn tượng Chu Bễ*.
+Ở quyển 5 — đỉnh cao thực nghiệm và toán học của toàn bộ *Cách Tượng Tân Thư* — sách gồm đúng **3 thiên**: *Tiểu khổng quang ảnh*, *Câu cổ trắc thiên* và *Càn tượng Chu Bễ*.
 
 Mở đầu *Tiểu khổng quang ảnh*, Triệu Hữu Khâm nêu một nghịch lý quang học ai cũng từng thấy nhưng ít ai cắt nghĩa tận gốc: khe hở trên mái nhà dù hình vuông, hình dài hay méo xẹo, bóng nắng chiếu qua khe nhỏ xuống nền vẫn **tròn vành vạnh**; lúc nhật thực, bóng nhỏ ấy cũng **khuyết đúng theo tỷ lệ đĩa mặt trời**. Ngược lại, nếu lỗ hở lớn thì bóng in lại **mang hình dáng của chính cái lỗ** chứ không theo hình nguồn sáng.
 
