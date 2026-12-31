@@ -49,7 +49,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.54em 0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:1.0em; padding-top:.44em; border-top:1px solid #d9c89a;
   font-size:8.0pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
-.arrow-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
+.arrow-sym, .pinyin-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
 """
 
 
@@ -155,6 +155,14 @@ def main() -> int:
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
         html_text = _fix_ol_start(html_text)
         html_text = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', html_text)
+        head_html, sep_head, body_html = html_text.partition("</head>")
+        if sep_head:
+            body_html = re.sub(
+                r"([ǎǐǒǔěǍǏǑǓĚǖǘǚǜǕǗǙǛ])",
+                r'<span class="pinyin-sym">\1</span>',
+                body_html,
+            )
+            html_text = head_html + sep_head + body_html
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML
