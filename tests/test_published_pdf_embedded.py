@@ -74,6 +74,50 @@ _EXPECTED_PDFS = (
 )
 
 
+def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
+    """Đọc mọi tệp PDF trong các lệnh COPY đích ./embedded_data/published/ (hỗ trợ đa dòng \\)."""
+    logical_lines: list[str] = []
+    buf = ""
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if not buf and (not stripped or stripped.startswith("#")):
+            continue
+        if stripped.endswith("\\"):
+            buf += stripped[:-1] + " "
+        else:
+            buf += stripped
+            logical_lines.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        logical_lines.append(buf.strip())
+
+    found: list[str] = []
+    for line in logical_lines:
+        if not line.startswith("COPY "):
+            continue
+        tokens = line.split()[1:]
+        if len(tokens) < 2 or tokens[-1] != "./embedded_data/published/":
+            continue
+        sources = tokens[:-1]
+        for src in sources:
+            assert "*" not in src and "?" not in src and "[" not in src, src
+            if src.startswith("data/published/"):
+                found.append(src.removeprefix("data/published/"))
+    return found
+
+
+def _count_stage2_layers(dockerfile: str) -> int:
+    stage = 0
+    layers = 0
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if stripped.startswith("FROM "):
+            stage += 1
+        elif stage >= 2 and stripped.startswith(("COPY ", "RUN ", "ADD ")):
+            layers += 1
+    return layers
+
+
 def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
@@ -82,6 +126,11 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore
+    copied = _extract_embedded_pdf_copies(dockerfile)
+    assert len(copied) == len(set(copied)) == len(_EXPECTED_PDFS), len(copied)
+    assert set(copied) == set(_EXPECTED_PDFS)
+    # Khóa dư địa layer Stage 2 xa trần 127 layer của Docker overlay2
+    assert _count_stage2_layers(dockerfile) <= 50
     pd_map: dict[str, tuple[bool, str | None]] = {}
     for mp in (_ROOT / "data/restored_books").glob("*/manifest.json"):
         m = json.loads(mp.read_text(encoding="utf-8"))
@@ -94,7 +143,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
         assert pdf_path.read_bytes()[:5] == b"%PDF-", name
         assert pd_map.get(name) == (True, "PUBLIC-DOMAIN"), (name, pd_map.get(name))
         assert f"!data/published/{name}" in dockerignore, name
-        assert f"COPY data/published/{name} ./embedded_data/published/" in dockerfile, name
+    assert "COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/" in dockerfile
     assert "- 'data/published/**'" not in deploy_yml
 
 
