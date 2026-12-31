@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Hoàng Cực Kinh Thế Thư Giải — Tứ Khố Toàn Thư (Trọn Bộ 14 Quyển & Quyển Thủ, 1756)
 
-Hoàng Cực Kinh Thế Thư Giải là bộ chú giải quy mô bậc nhất thời Thanh về trước tác toán số – triết học của Thiệu Ung (*Thiệu Khang Tiết*), do **Vương Thực** (Tri châu Bì Châu, tự xưng *Tư Tân lão nông*) biên soạn và hoàn thành lời *Thư ý* vào **mồng 15 tháng 8 năm Càn Long Bính Tý (1756)** khi tác giả tròn **72 tuổi**. Sách thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thuật số loại, Toán học chi thuộc.
+Hoàng Cực Kinh Thế Thư Giải là bộ chú giải quy mô bậc nhất thời Thanh về trước tác toán số – triết học của Thiệu Ung (*Thiệu Khang Tiết*), do **Vương Thực** (Tri châu Bì Châu, tự xưng *Tư Tân lão nông*) biên soạn và hoàn thành lời *Thư ý* vào **mồng 5 tháng 8 năm Càn Long Bính Tý (1756)** khi tác giả tròn **72 tuổi**. Sách thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thuật số loại, Toán học chi thuộc.
 
 Toàn bộ văn bản số hóa hiện hành gồm **14 quyển chính văn**, **2 quyển thủ** (Thượng và Hạ) cùng *Thư ý*, *Lệ ngôn* và *Mục lục*, đạt tổng dung lượng **209.256 chữ Hán thuộc dải chuẩn** (sau khi bỏ dòng bản quyền cuối trang và các dòng điều hướng đầu trang hoặc thẻ tên ảnh). Bài *Đề yếu* do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị tổng toản và Lục Phí Trì tổng hiệu đề **tháng 9 năm Càn Long thứ 44 (1779)**.
 
@@ -20,12 +20,12 @@ Ghi rõ sự phân chia *8 quyển phác thảo* so với *14 quyển thực t�
 
 Trong bài *Thư ý* đề năm **Càn Long Bính Tý (1756)**, Vương Thực nhớ lại chặng đường gần năm mươi năm nghiên cứu *Chu–Trình–Trương–Thiệu–Chu*:
 - Thời trẻ ông dành hơn **hai mươi năm** nghiền ngẫm *Chính Mông* của Trương Tải (*Hoành Cừ*), ngộ ra ba tầng nghĩa của *Thái Hư* gắn liền *Thái Hòa* và *Thần Hóa*.
-- Sau gần **ba mươi năm** bận rộn việc quan, lúc an nhàn ruộng vườn ông mới quay lại đọc trọn *Hoàng Cực Kinh Thế*. Trước đó ông chỉ có bản trích yếu của **Thái Nguyên Định** (*Tây Sơn*). Khi tìm được bản *toàn văn* của **Hoàng Kỷ** (*Việt Châu*), ông phát hiện Hoàng Kỷ tự ý cắt giảm và **lược bỏ toàn bộ các đồ hình Tiên Thiên** ở đầu sách.
+- Sau gần **ba mươi năm** bận rộn việc quan, lúc an nhàn ruộng vườn ông mới quay lại đọc trọn *Hoàng Cực Kinh Thế*. Trước đó ông chỉ có bản trích yếu của **Thái Nguyên Định** (*Tây Sơn*). Khi tìm được bản *toàn văn* của **Hoàng Kỳ** (*Việt Châu*), ông phát hiện Hoàng Kỳ tự ý cắt giảm và **lược bỏ toàn bộ các đồ hình Tiên Thiên** ở đầu sách.
 - Vương Thực phản biện sắc bén: các thiên *Nguyên hội vận thế* và *Thanh âm xướng họa* ví như **Thượng–Hạ kinh của Chu Dịch**, còn *Quan Vật thập nhị thiên* ví như **Hệ Từ**. **Có thuyết mà không có đồ thì thuyết ấy bàn về việc gì.**
 
 Vì vậy phương pháp hiệu đính của Vương Thực gồm ba bước kỷ luật chặt chẽ:
 - Đặt trọn bộ **18 đồ hình** của *Tây Sơn*, *bổ lục* và *tân phụ* lên đầu sách làm Quyển thủ.
-- Lọc bỏ phần gán ghép quẻ vào thiên *Thanh âm* mà Hoàng Kỷ cho là xuất phát từ *Chúc thị linh* (không thuộc nguyên bản Thiệu Ung).
+- Lọc bỏ phần gán ghép quẻ vào thiên *Thanh âm* mà *Đề yếu* chép Hoàng Kỳ cho là xuất phát từ *Chúc thị Kiềm* (của Chúc Bí; chính văn Quyển 4 dẫn tên *Hoàng Thụy Tiết*).
 - Lấy chính lời tự giải của Thiệu Ung trong *Nội thiên* và *Ngoại thiên* để giải nghĩa cho nhau thay vì phụ họa mù quáng các lời bàn tán bên ngoài.
 
 ---
@@ -44,7 +44,7 @@ Bài **Lệ ngôn** và **Đề yếu** dựng lại trọn vẹn **bốn chặn
 
 Về **3.840 đồ Thanh âm**, Vương Thực giải thích rõ cơ chế nhân: gồm đủ chữ có âm, có chữ và các ký hiệu ô trống/đen trắng của *vô tự vô thanh*, mỗi đồ đặt **32 chữ**, nhân 4 thanh (*Bình, Thượng, Khứ, Nhập*) thành **960 × 4 = 3.840 đồ**.
 
-Ngoài ra, *Đề yếu* khen công khảo đính tinh cần của Vương Thực ở những chi tiết lịch sử rất nhỏ — ví dụ tại *Ngọ hội lục thế chi Tỵ*, chú thích của Hoàng Kỷ bỏ sót việc ghi sự kiện *Tần đoạt quyền Tuyên Thái hậu*, Vương Thực đã bổ lục lại cho đủ. Tuy *Đề yếu* giữ thái độ chừng mực (*tuy chưa chắc đạt hết bản chỉ, nhưng từ Tống trở lại nhà chú sách này không nhiều*), bộ sách vẫn được đánh giá cao vì khả năng tham khảo khảo chứng.
+Ngoài ra, *Đề yếu* khen công khảo đính tinh cần của Vương Thực ở những chi tiết lịch sử rất nhỏ — ví dụ tại *Ngọ hội lục thế chi Tỵ*, chú thích của Hoàng Kỳ bỏ sót việc ghi sự kiện *Tần đoạt quyền Tuyên Thái hậu*, Vương Thực đã bổ lục lại cho đủ. Tuy *Đề yếu* giữ thái độ chừng mực (*tuy chưa chắc đạt hết bản chỉ, nhưng từ Tống trở lại nhà chú sách này không nhiều*), bộ sách vẫn được đánh giá cao vì khả năng tham khảo khảo chứng.
 
 ---
 
@@ -55,11 +55,11 @@ Ngoài ra, *Đề yếu* khen công khảo đính tinh cần của Vương Thự
 
 **Quyển thủ Thượng (9.823 chữ — Lý luận tổng cương và 6 đồ đầu):**
 - Mở đầu bằng **Tổng luận** (dẫn lời Trình Tử về mạch truyền Tăng Tử – Tử Tư – Mạnh Tử) và **Ức thuyết phụ**.
-- Loạt 6 đồ Tiên Thiên: *Phục Hy thủy họa Bát quái đồ*, *Phục Hy Bát quái trùng vi Lục thập tứ quái đồ*, *Phục Hy Bát quái phương vị đồ*, *Phục Hy Lục thập tứ quái phương vị đồ*, *Dương cửu Âm lục dụng số đồ* (phụ *Bát quái Âm Dương hào số đồ*) và *Kinh Thế Diễn Dịch Bát quái đồ*.
+- Loạt 6 đồ Tiên Thiên: *Phục Hy thủy hoạch Bát quái đồ*, *Phục Hy Bát quái trùng vi Lục thập tứ quái đồ*, *Phục Hy Bát quái phương vị đồ*, *Phục Hy Lục thập tứ quái phương vị đồ*, *Dương cửu Âm lục dụng số đồ* (phụ *Bát quái Âm Dương hào số đồ*) và *Kinh Thế Diễn Dịch Bát quái đồ*.
 
 **Quyển thủ Hạ (17.619 chữ — Các đồ số thời gian và đồ bổ lục):**
 - Bốn đồ trụ cột của *Kinh Thế*: *Thiên địa Tứ tượng đồ* (*Thái Dương Càn Nhật Thử Tính*, *Thái Âm Đoài Nguyệt Hàn Tình*), *Lục thập tứ quái chi số đồ*, *Thiên địa thủy chung chi số đồ*, và *Nhất nguyên tiêu trưởng chi số đồ* (phụ *Nguyên hội vận thế niên nguyệt nhật thời chi số đồ*).
-- Loạt **bổ lục** và **tân phụ** để khép kín vòng đọc: *Hà Đồ Lạc Thư chi đồ*, *Văn Vương Bát quái thứ tự phương vị đồ*, *Lục thập tứ quái thác tổng đồ*, *Lục thập quái biến Tam bách lục thập quái đồ* (phụ *Lục thập Giáp Tý đồ*) và *Đại tiểu vận chi số đồ*.
+- Loạt **bổ lục** và **tân phụ** để khép kín vòng đọc: *Hà Đồ Lạc Thư chi đồ*, *Văn Vương Bát quái thứ tự phương vị đồ*, *Lục thập tứ quái thác tông đồ*, *Lục thập quái biến Tam bách lục thập quái đồ* (phụ *Lục thập Giáp Tý đồ*) và *Đại tiểu vận chi số đồ*.
 
 Nhờ dồn toàn bộ đồ số lên hai quyển thủ trước khi bước vào văn bản, người đọc có sẵn bản đồ trực quan khi lần qua bốn quyển số học kế tiếp.
 
@@ -71,9 +71,9 @@ Nhờ dồn toàn bộ đồ số lên hai quyển thủ trước khi bước v�
 Bốn quyển đầu chính văn trình bày **hệ tọa độ thời gian vĩ mô** và **bảng âm vận vũ trụ** theo cách nhìn của Thiệu Ung:
 
 - **Quyển 1 — Dĩ Nguyên kinh Hội (4.745 chữ):** Mở đầu bằng khảo chứng xuất xứ hai chữ **Hoàng Cực** từ *Hồng Phạm* (*kiến dụng Hoàng Cực*), *Chu Lễ* và *Kinh Thi*. Vương Thực phản biện lối giải cũ cứ dịch *hoàng* là *đại*, *cực* là *trung* (*đại trung*), mà chốt nghĩa gốc: **Hoàng là Vua** (*Quân*), **Cực là bậc Chí cực của đức**. Sau đó là trọn 12 hội (*nhất chi thập nhị*) từ Tý đến Hợi.
-- **Quyển 2 — Dĩ Hội kinh Vận (18.097 chữ):** Dẫn lời Hoàng Kỷ chỉ ra nhịp **khai vật – bế vật** của một *Nguyên*: tăng từ *Tý trung Đông chí* đến *Dần trung Kinh trập* (**tinh Kỷ thứ 76 thì khai vật**); giảm từ *Ngọ trung Hạ chí* đến *Tuất trung Lập đông* (**tinh Mậu thứ 315 thì bế vật**).
-- **Quyển 3 — Dĩ Vận kinh Thế (9.095 chữ):** Dẫn Hoàng Kỷ phân tích **quẻ vận 6 biến nhân đôi với thế thành 360** (*chính số của Thiên địa*), tổng 360 để hàm chứa thể của *Nguyên*, kiêm 2 thế nhân 6 để phát dụng của *Vận*. *(Ghi chú văn bản: dòng tiêu đề trang đầu bản số hóa chép nhầm chữ Hoàng thành Tinh cực kinh thế thư giải.)*
-- **Quyển 4 — Thanh âm xướng họa (11.579 chữ):** Nối liền bảng *Tứ tượng Thiên địa chi số*: **Chính thanh** gồm bốn bậc *Bình – Thượng – Khứ – Nhập* ứng *Nhật – Nguyệt – Tinh – Thần*; **Chính âm** gồm bốn bậc *Khai – Phát – Thu – Bế* ứng *Thủy – Hỏa – Thổ – Thạch*. Đây là phần Vương Thực gọt bỏ sạch các quẻ gán ghép của *Chúc thị linh* để trả lại hình dáng ban đầu.
+- **Quyển 2 — Dĩ Hội kinh Vận (18.097 chữ):** Dẫn lời Hoàng Kỳ chỉ ra nhịp **khai vật – bế vật** của một *Nguyên*: tăng từ *Tý trung Đông chí* đến *Dần trung Kinh trập* (**tinh Kỷ thứ 76 thì khai vật**; bản gốc có chỗ in nhầm chữ Kỷ thành Tỵ); giảm từ *Ngọ trung Hạ chí* đến *Tuất trung Lập đông* (**tinh Mậu thứ 315 thì bế vật**).
+- **Quyển 3 — Dĩ Vận kinh Thế (9.095 chữ):** Dẫn Hoàng Kỳ phân tích **quẻ vận 6 biến nhân đôi với thế thành 360** (*chính số của Thiên địa*), tổng 360 để hàm chứa thể của *Nguyên*, kiêm 2 thế nhân 6 để phát dụng của *Vận*. *(Ghi chú văn bản: dòng tiêu đề trang đầu bản số hóa chép nhầm chữ Hoàng thành Tinh cực kinh thế thư giải.)*
+- **Quyển 4 — Thanh âm xướng họa (11.579 chữ):** Nối liền bảng *Tứ tượng Thiên địa chi số*: **Chính thanh** gồm bốn bậc *Bình – Thượng – Khứ – Nhập* ứng *Nhật – Nguyệt – Tinh – Thần*; **Chính âm** gồm bốn bậc *Khai – Phát – Thu – Bế* ứng *Thủy – Hỏa – Thổ – Thạch*. Đây là phần Vương Thực gọt bỏ sạch các quẻ gán ghép của *Chúc thị Kiềm* (mà chính văn Quyển 4 ghi là do *Hoàng Thụy Tiết* dẫn vào) để trả lại hình dáng ban đầu.
 
 ---
 
@@ -82,10 +82,10 @@ Bốn quyển đầu chính văn trình bày **hệ tọa độ thời gian vĩ 
 
 Bốn quyển tiếp theo tương ứng phần *triết học gốc* mà Vương Thực ví như *Hệ Từ* của bộ sách (*Nội thiên* 12 thiên cùng phụ lục của con trai Thiệu Ung):
 
-- **Quyển 5 — Nội thiên 1 đến 4 (16.248 chữ):** Dẫn lời Hoàng Kỷ ví *Nội thiên* như *Hệ Từ* của *Dịch*. Bốn thiên đầu mở rộng lý luận thống hợp toàn bộ một *Nguyên* và trình tự tiến hóa từ vật chất đến nhận thức (*Thánh nhân sở dĩ năng nhất vạn vật*).
+- **Quyển 5 — Nội thiên 1 đến 4 (16.248 chữ):** Dẫn lời Hoàng Kỳ ví *Nội thiên* như *Hệ Từ* của *Dịch*. Bốn thiên đầu mở rộng lý luận thống hợp toàn bộ một *Nguyên* và trình tự tiến hóa từ vật chất đến nhận thức (*Thánh nhân sở dĩ năng nhất vạn vật*).
 - **Quyển 6 — Nội thiên 5 và 6 (9.539 chữ):** Nổi bật với **tứ bậc trị thế của Đế vương**: dùng *đạo* để *hóa* là **Hoàng**, dùng *đức* để *giáo* là **Đế**, dùng *công* để *khuyến* là **Vương**, dùng *lực* để *suất* là **Bá** (*Đạo, Đức, Công, Lực* ứng với bốn trạng thái văn minh cổ đại).
 - **Quyển 7 — Nội thiên 7 đến 10 (13.071 chữ):** Mở đầu bằng câu nói của Khổng Tử về Nghiêu Thuấn (*thùy y thường nhi thiên hạ trị*) và Thang Vũ (*thuận hồ thiên nhi ứng hồ nhân*) để quy nạp toàn bộ lý do hưng vong thay đổi triều đại từ cổ tới kim (*dĩ đức đế dã, dĩ công diệc đế dã*).
-- **Quyển 8 — Nội thiên 11 và 12 kèm Hệ thuật (11.394 chữ):** Đi sâu vào **thể số và dụng số** của Tứ tượng: *Thái Dương, Thiếu Dương, Thiếu Âm, Thái Âm* đều mang **thể số 10** (*giống Thiên can*); trong khi *Thái Âm, Thiếu Âm, Thái Dương, Thiếu Cương, Thiếu Nhu, Thái Nhu* có cặp **10 và 12** (*Thái Dương/Thiếu Dương/Thiếu Cương/Thái Cương đều 10; Thái Âm/Thiếu Âm/Thiếu Nhu/Thái Nhu đều 12*). Cuối quyển đính kèm bài **Hệ thuật** của **Thiệu Bá Ôn** bảo lưu mạch truyền gia đình.
+- **Quyển 8 — Nội thiên 11 và 12 kèm Hệ thuật (11.394 chữ):** Đi sâu vào **thể số và dụng số** của Tứ tượng theo đúng nguyên văn: *Thái Dương 10, Thái Âm 12, Thiếu Dương 10, Thiếu Âm 12, Thiếu Cương 10, Thiếu Nhu 12, Thái Cương 10, Thái Nhu 12* (tức nhóm **Dương và Cương** đều mang thể số **10**, nhóm **Âm và Nhu** đều mang thể số **12**). Cuối quyển đính kèm bài **Hệ thuật** của **Thiệu Bá Ôn** bảo lưu mạch truyền gia đình.
 
 ---
 
@@ -98,11 +98,13 @@ Nửa sau bộ sách (Quyển 9 đến Quyển 14) chú giải **12 thiên Ngo�
 
 Trước khi bước vào *Ngoại thiên 1*, Vương Thực lập bài **Ngoại thiên Ức thuyết** tháo gỡ bốn chỗ dễ hiểu lầm khi các đoạn sách chéo nghĩa nhau:
 - **Trục thứ nhất — Nghĩa Càn Khôn Khảm Ly:** Phân biệt rõ **vị trí Tiên Thiên** (*Càn Khôn định trên dưới, Khảm Ly liệt tả hữu*) với **vị trí Hậu Thiên** (*đặt Càn Khôn ở chỗ vô dụng, chuyển Khảm Ly vào chính vị*). Không nắm ranh giới hai đồ này thì mọi câu bàn quẻ đều mâu thuẫn.
-- Ba trục còn lại lần lượt đối chiếu các phát biểu đan xen giữa **thể và dụng**, **Tứ tượng và Bát quái**, cùng **số tự nhiên của Trời Đất** với **số biến hóa của vạn vật**.
+- **Trục thứ hai — Nghĩa Chấn Tốn:** Đối chiếu ý nghĩa biến hóa và vị trí phối hợp của cặp quẻ *Chấn – Tốn*.
+- **Trục thứ ba — Số Trời Đất đặt tên từ 1 đến 10:** Khảo sát nguyên lý gọi tên *tự nhất chí thập Thiên Địa sở danh chi số*.
+- **Trục thứ tư — Số thể dụng của Trời Đất:** Phân định rõ *Thiên Địa thể dụng chi số* trong các đoạn sách đối chiếu lẫn nhau.
 
 # Quyển 10 và Quyển 11 (Ngoại thiên 2 đến 6)
 
-- **Quyển 10 — Ngoại thiên 2 và 3 (13.152 chữ):** Hoàng Kỷ đặt tên *Ngoại thiên 2* là **Tiên Thiên tượng số**. Vương Thực chốt lại ba thành phần trong thiên: *quái vị*, *quái nghĩa*, *quái chi phản dịch và bất dịch* cùng *quái số*, luôn soi ngược về ba đồ ở Quyển thủ (*Bát quái phương vị*, *Lục thập tứ quái phương vị*, *Kinh Thế Diễn Dịch*).
+- **Quyển 10 — Ngoại thiên 2 và 3 (13.152 chữ):** Hoàng Kỳ đặt tên *Ngoại thiên 2* là **Tiên Thiên tượng số**. Vương Thực chốt lại ba thành phần trong thiên: *quái vị*, *quái nghĩa*, *quái chi phản dịch và bất dịch* cùng *quái số*, luôn soi ngược về ba đồ ở Quyển thủ (*Bát quái phương vị*, *Lục thập tứ quái phương vị*, *Kinh Thế Diễn Dịch*).
 - **Quyển 11 — Ngoại thiên 4 đến 6 (14.541 chữ):** *Ngoại thiên 4* (15 tiết) mang tiêu đề **Tiên Thiên phương viên quái số**, tập trung phân tích **Phương đồ** (*hình vuông*), số của *lục tử* (sáu quẻ con), qua hình vuông – tròn để soi tỏ tỷ lệ **thể và dụng** của Trời Đất.
 
 ---
@@ -125,13 +127,13 @@ Chính sự xuyên suốt từ **mệnh đề triết học** xuống **hệ s�
 
 Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trích thẳng từ nguyên văn *Hoàng Cực Kinh Thế Thư Giải* (Vương Thực, 1756):
 
-| Thuật ngữ (âm Hán Việt) | Quyển / vị trí xuất hiện | Nghĩa gốc theo Vương Thực và Hoàng Kỷ | Ghi chú đối chiếu học thuật |
+| Thuật ngữ (âm Hán Việt) | Quyển / vị trí xuất hiện | Nghĩa gốc theo Vương Thực và Hoàng Kỳ | Ghi chú đối chiếu học thuật |
 | --- | --- | --- | --- |
 | Hoàng Cực | Quyển 1 | Khảo từ *Hồng Phạm*: Hoàng là Vua, Cực là bậc chí cực của đức | Bác lối chú cũ gộp thành chữ *đại trung* |
 | Khai vật và Bế vật | Quyển 2 | Khai ở tinh Kỷ thứ 76 (Dần trung Kinh trập); Bế ở tinh Mậu thứ 315 (Tuất trung Lập đông) | Tương ứng chu kỳ thức tỉnh và thu tàng của một *Nguyên* |
 | Chính số 360 | Quyển 3 | Quẻ vận 6 biến nhân đôi với thế thành 360 | Thể của Nguyên nằm ở Vận; dụng của Vận nằm ở Thế |
 | Thanh âm xướng họa | Quyển 4, 14 | Chính thanh (Bình Thượng Khứ Nhập) và Chính âm (Khai Phát Thu Bế) | Có 960 đồ cho mỗi thanh, tổng cộng 3.840 đồ |
-| Chúc thị linh | Mục lục, Quyển 4 | Hệ thống gán quẻ phụ vào bảng thanh âm hậu thế | Vương Thực gọt bỏ theo nhận xét của Hoàng Kỷ |
+| Chúc thị Kiềm | Mục lục, Quyển 4 | Hệ thống gán quẻ phụ vào bảng thanh âm của Chúc Bí | Vương Thực gọt bỏ theo nhận xét *Đề yếu* (Hoàng Kỳ) và Q.4 (*Hoàng Thụy Tiết*) |
 | Đạo Đức Công Lực | Quyển 6 | Bốn cách trị thiên hạ tương ứng Hoàng, Đế, Vương, Bá | Lập chuẩn đánh giá lịch sử chính trị cổ đại |
 | Thể số 10 và 12 | Quyển 8 | Nhóm Thái–Thiếu Dương–Cương mang số 10; nhóm Âm–Nhu mang số 12 | Khung ghép cặp Thiên can (10) và Địa chi (12) |
 | Hệ thuật | Phụ cuối Quyển 8 | Tác phẩm của con trai là Thiệu Bá Ôn thuật lại gốc sách | Căn cứ phân 12 quyển nguyên thủy |
@@ -159,7 +161,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 1 | 4.745 chữ | *Dĩ Nguyên kinh Hội* 1–12; khảo chứng hai chữ *Hoàng Cực* |
 | Quyển 2 | 18.097 chữ | *Dĩ Hội kinh Vận* 1–12; mốc khai vật (76) và bế vật (315) |
 | Quyển 3 | 9.095 chữ | *Dĩ Vận kinh Thế* 1–10; chính số 360 (*trang gốc đánh nhầm Hoàng thành Tinh*) |
-| Quyển 4 | 11.579 chữ | *Thanh âm xướng họa* 1–16; lược bỏ quẻ phụ *Chúc thị linh* |
+| Quyển 4 | 11.579 chữ | *Thanh âm xướng họa* 1–16; lược bỏ quẻ phụ *Chúc thị Kiềm* |
 | Quyển 5 | 16.248 chữ | *Quan Vật Nội thiên* 1–4 |
 | Quyển 6 | 9.539 chữ | *Quan Vật Nội thiên* 5–6 (*Đạo Đức Công Lực*) |
 | Quyển 7 | 13.071 chữ | *Quan Vật Nội thiên* 7–10 (*Nghiêu Thuấn – Thang Vũ*) |
@@ -174,4 +176,4 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 
 # Đánh giá biện chứng và giá trị tra cứu
 
-So với các bản trích đoạn ngắn lẻ tẻ của *Hoàng Cực Kinh Thế*, bộ *Thư Giải* năm 1756 của Vương Thực tạo nên **bộ bản đồ toàn cảnh** quý giá nhờ ba ưu điểm: giữ trọn 18 đồ hình nền, dám cắt bỏ tạp phụ hậu thế và luôn trích minh bạch xuất xứ từng chú thích (Hoàng Kỷ, Thái Nguyên Định, Thiệu Bá Ôn, Triệu Chấn, Từ Tất Đạt). Đặt tác phẩm lên kệ *Hà Lạc, Hoàng Cực & Thiết Bản* giúp người nghiên cứu nối liền trực tiếp *Nội–Ngoại thiên* với *lịch pháp 360* và *ngữ âm học cổ đại*.
+So với các bản trích đoạn ngắn lẻ tẻ của *Hoàng Cực Kinh Thế*, bộ *Thư Giải* năm 1756 của Vương Thực tạo nên **bộ bản đồ toàn cảnh** quý giá nhờ ba ưu điểm: giữ trọn 18 đồ hình nền, dám cắt bỏ tạp phụ hậu thế và luôn trích minh bạch xuất xứ từng chú thích (Hoàng Kỳ, Hoàng Thụy Tiết, Thái Nguyên Định, Thiệu Bá Ôn, Triệu Chấn, Từ Tất Đạt). Đặt tác phẩm lên kệ *Hà Lạc, Hoàng Cực & Thiết Bản* giúp người nghiên cứu nối liền trực tiếp *Nội–Ngoại thiên* với *lịch pháp 360* và *ngữ âm học cổ đại*.

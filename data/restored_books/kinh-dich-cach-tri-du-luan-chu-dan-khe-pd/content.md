@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Cách Trí Dư Luận — Tứ Khố Toàn Thư (Trọn Bộ 1 Quyển, 1347)
 
-Cách Trí Dư Luận là kiệt tác đặt nền tảng cho **Tư Âm phái** (Bổ Âm phái) của y học Kim–Nguyên, do danh y **Chu Chấn Hanh** (tên tự *Ngạn Tu*, người Kim Hoa, hậu thế tôn gọi **Chu Đan Khê**) trước tác. Sách được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại. Toàn bộ văn bản số hóa đạt **22.661 chữ Hán thuộc dải chuẩn** (sau khi loại dòng bản quyền cuối trang và các dòng thanh điều hướng đầu trang).
+Cách Trí Dư Luận là kiệt tác đặt nền tảng cho **Tư Âm phái** (Bổ Âm phái) của y học Kim–Nguyên, do danh y **Chu Chấn Hanh** (tên tự *Ngạn Tu*, người Kim Hoa, hậu thế tôn gọi **Chu Đan Khê**) trước tác. Sách được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại. Toàn bộ văn bản số hóa đạt **22.653 chữ Hán thuộc dải chuẩn** (sau khi loại dòng điều hướng đầu tệp, thanh điều hướng và dòng bản quyền cuối trang).
 
 Bài **Nguyên tự** do danh nho **Tống Liêm** (người Kim Hoa) viết đề **ngày Đông chí tháng 11 năm Chí Chính thứ 7 (1347)** tại núi Đông Minh, Phổ Dương, xác lập chắc chắn mốc niên đại **1347** cho tác phẩm. Như vậy, cùng với *Tố Vấn Huyền Cơ Nguyên Bệnh Thức* (Lưu Hoàn Tố) và *Tỳ Vị Luận* (Lý Đông Viên), ba đại trụ cột của y học Kim–Nguyên đã hiện diện trọn vẹn trong kho sách cổ *Đông y Vận khí*.
 
@@ -74,11 +74,11 @@ Chu Chấn Hanh gom nhiều thiên luận ngắn để rèn **tư duy chẩn đo
 
 Loạt thiên giữa sách đi sâu vào những chứng nội – ngoại khoa phổ biến bậc nhất trong thực tiễn:
 
-- **Thống Phong Luận & Khai Ngược Luận:** Giải mã nguyên nhân đau khớp (*thống phong*) gắn chặt với đàm, huyết ứ, thấp nhiệt và suy thận; phân tích cơn sốt rét cách nhật (*giai ngược*) theo lộ trình tà phục và khí huyết.
+- **Thống Phong Luận & Giai Ngược Luận:** Giải mã nguyên nhân đau khớp (*thống phong*) gắn chặt với đàm, huyết ứ, thấp nhiệt và suy thận; phân tích cơn sốt rét cách nhật (*giai ngược*) theo lộ trình tà phục và khí huyết.
 - **Cổ Trướng Luận:** Phê phán thói lạm dụng thuốc tả nước mãnh liệt ở bụng trướng phù (*cổ trướng*), chỉ ra căn nguyên sâu là tỳ mất vận hóa, thấp nhiệt giao tranh và khí trệ huyết ứ.
 - **Sán Khí Luận & Tì Ước Hoàn Luận:** Lý giải chứng thoát vị đau tinh hoàn (*sán khí*) liên hệ kinh Can và hàn thấp uất nhiệt; bình luận đúng chỉ định và giới hạn của *Tì Ước hoàn*.
 - **Ung Thư Đương Phân Kinh Lạc Luận:** Nhấn mạnh mụn nhọt lở lớn (*ung thư*) không thể chỉ dùng chung một phương tả hỏa, mà bắt buộc **phân rõ đường kinh lạc** phát sinh để dùng thuốc dẫn kinh chính xác.
-- **Đảo Thương Luận (Phép tẩy rửa đường tiêu hóa):** Luận giải phương pháp đặc thù của Chu Đan Khê dùng nước thịt bò nạc cô đặc làm sạch đàm tích lâu năm trong trường vị (nhưng chỉ áp dụng cực kỳ thận trọng trên người đủ sức chịu đựng).
+- **Đảo Thương Luận (Phép tẩy rửa đường tiêu hóa):** Luận giải phương pháp đặc thù của Chu Đan Khê dùng **nước thịt bò đực vàng béo** cô đặc (mua mười đến hai mươi cân) làm sạch đàm tích lâu năm trong trường vị (nhưng chỉ áp dụng cực kỳ thận trọng trên người đủ sức chịu đựng).
 - **Chính khí dưỡng sinh — Như Đạm Luận, Thuần Tửu Nghi Lãnh Ẩm Luận & Thạch Cao Luận:** Dặn người bệnh ăn nhạt dưỡng vị (*Như đạm*), rượu nồng nên uống nguội để giảm tính hỏa bốc lên trên, và biện chứng dùng vị *Thạch cao* thanh dương minh khí nhiệt chứ không kiêng sợ mù quáng.
 
 ---
@@ -90,13 +90,13 @@ Chu Chấn Hanh dành trọn một cụm bài rất nhân văn cho **người gi
 
 - **Dưỡng Lão Luận:** Hướng dẫn phép dưỡng sinh và thuốc men riêng cho người cao tuổi (khi âm huyết và tinh khí suy dần, kỵ đại công đại tả và tiết chế cao lương mỹ vị).
 - **Từ Ấu Luận:** Khuyên cách nuôi dạy trẻ nhỏ tránh ăn quá no, quá béo ngọt hoặc ủ quá nóng sinh đàm nhiệt kinh phong.
-- **Sáu thiên Phụ khoa cốt lõi:**
+- **Bảy thiên Phụ khoa cốt lõi:**
 - *Thụ Thai Luận* (điều kiện thụ thai âm dương điều hòa).
 - *Thai Tự Đọa Luận* (nguyên nhân sẩy thai tự nhiên liên hệ khí huyết và nội nhiệt).
-- *Nan Sản Luận* và *Nan Sản Bào Tổn Lâm Lịch Luận* (xử trí khó sinh và tổn thương đường tiểu sau sinh).
+- *Nan Sản Luận* và *Nan Sản Bào Tổn Lâm Lịch Luận* (hai thiên riêng về xử trí khó sinh và tổn thương đường tiểu sau sinh).
 - *Thai Phụ Chuyển Bào Bệnh Luận* (chứng bí tiểu khi mang thai do tử cung chèn ép — cách nâng khí khai thông rất tinh tế).
 - *Nhũ Ngạnh Luận* (chứng cương cứng sưng đau tuyến vú).
-- *Kinh Thủy Hoặc Tử Hoặc Hắc Luận* (giải thích kinh nguyệt sẫm tím hay đen gắn với huyết nhiệt, huyết ứ hay khí trệ).
+- *Kinh Thủy Hoặc Tử Hoặc Hắc Luận* (nằm ở cụm tạp bệnh phía sau nhưng gắn trực tiếp phụ khoa — giải thích kinh nguyệt sẫm tím hay đen gắn với huyết nhiệt, huyết ứ hay khí trệ).
 
 - **Tả Đại Thuận Nam Hữu Đại Thuận Nữ Luận & Tần Quế Hoàn Luận:** Soi rõ khác biệt mạch tượng nam nữ (liên hệ khí huyết trái phải) và cảnh báo thói lạm dụng thuốc nóng *Tần Quế hoàn* gây tổn thương âm huyết.
 
@@ -108,7 +108,7 @@ Chu Chấn Hanh dành trọn một cụm bài rất nhân văn cho **người gi
 Thiên khép lại toàn bộ *Cách Trí Dư Luận* là **Trương Tử Hòa Công Kích Chú Luận** — một bài học lịch sử y học sâu sắc về **sự trưởng thành qua tự phản tỉnh**:
 
 - **Hồi đầu mê phép công kích:** Chu Chấn Hanh thành thật kể lúc mới đọc sách *Trương Tử Hòa* (thủ lĩnh Công Hạ phái với ba phép *Hãn – Thổ – Hạ*), ông tưởng trọn bộ y pháp chỉ gói gọn trong ba phép đánh đuổi tà khí.
-- **Chuyển hóa nhờ đọc lại Nội Kinh và phương Đông Viên:** Ông chợt hiểu tà khí xâm nhập được là vì **chính khí vốn đã hư**, bệnh mới không giống bệnh cũ. Ví như **dỡ nhà cũ lắp nhà mới** (*sách cựu ốc thấu tân ốc*), vật liệu vốn không khớp nhau nếu thiếu bàn tay người thợ giỏi. Ông nhớ lại lời **Hứa Học Sĩ** (*Thích Vi Luận*): *Ta đọc sách Trọng Cảnh, dùng phép Trọng Cảnh, nhưng chưa từng câu nệ giữ cứng phương Trọng Cảnh — thế mới là đắc tâm Trọng Cảnh*.
+- **Chuyển hóa nhờ đọc lại Nội Kinh và phương Đông Viên:** Ông chợt hiểu tà khí xâm nhập được là vì **chính khí vốn đã hư**, bệnh mới không giống bệnh cũ. Ví như **dỡ nhà cũ lắp nhà mới** (*sách cựu ốc thấu tân ốc* — **lời La Tri Đệ giảng lại cho ông**), vật liệu vốn không khớp nhau nếu thiếu bàn tay người thợ giỏi. Ông nhớ lại lời **Hứa Học Sĩ** (*Thích Vi Luận*): *Ta đọc sách Trọng Cảnh, dùng phép Trọng Cảnh, nhưng chưa từng câu nệ giữ cứng phương Trọng Cảnh — thế mới là đắc tâm Trọng Cảnh*.
 - **Bài học chính trị – y đạo chốt sách:** Chép lại phương của **Lý Đông Viên**, Chu Chấn Hanh ví thầy thuốc chữa bệnh giống **Hán Cao Tổ sau bạo chính nhà Tần** và **Chu Vũ Vương sau nhà Thương**: sau cơn hủy hoại tàn khốc phải **phát tiền phát thóc và ban ba điều ước pháp** thì con người kiệt sức mới hồi phục được.
 
 Câu kết cuối cùng của sách gói trọn tinh thần cả đời Chu Đan Khê: **Âm dễ hao, Dương dễ vượng; công kích phải xét kỹ càng, chính khí phải hết sức bảo hộ** (*Âm dịch phạp, Dương dịch kháng, công kích nghi tường thẩm, chính khí tu bảo hộ*).
@@ -140,15 +140,15 @@ Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trích thẳng 
 ---
 
 <!-- page 10 -->
-# Bản đồ toàn bộ cấu trúc Cách Trí Dư Luận (1347 — 22.661 chữ Hán)
+# Bản đồ toàn bộ cấu trúc Cách Trí Dư Luận (1347 — 22.653 chữ Hán)
 
-Toàn bộ tác phẩm gói gọn trong **1 quyển** thuộc *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Y gia loại), dung lượng **22.661 chữ Hán thuộc dải chuẩn** (sau khi cắt dòng bản quyền cuối trang và khung điều hướng đầu trang). Bảng dưới đây phân rõ trình tự các nhóm thiên đúng nguyên bản:
+Toàn bộ tác phẩm gói gọn trong **1 quyển** thuộc *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Y gia loại), dung lượng **22.653 chữ Hán thuộc dải chuẩn** (sau khi cắt dòng điều hướng đầu tệp, thanh điều hướng và dòng bản quyền cuối trang). Bảng dưới đây đánh số theo **dòng đã lọc bỏ dòng trống, ký tự ẩn và thanh điều hướng/bản quyền** (tổng 1.153 dòng trước dòng tên sách cuối):
 
-| Nhóm mục | Phạm vi dòng bản số hóa | Các thiên luận tiêu biểu theo đúng thứ tự nguyên văn |
+| Nhóm mục | Phạm vi dòng (đã lọc) | Các thiên luận tiêu biểu theo đúng thứ tự nguyên văn |
 | --- | --- | --- |
-| Đề yếu (1781) | Dòng 1–23 | Khảo chứng họ tên, thụ học Hứa Khiêm và La Tri Đệ, dẫn Tôn Nhất Khuê và Đới Lương |
-| Nguyên tự (1347) | Dòng 24–56 | Tống Liêm thuật phả hệ Lưu–Trương–Lý, mười lần gõ cửa cầu La Tri Đệ, đề Chí Chính 7 (1347) |
-| Khối châm ngôn và nền tảng | Dòng 57–148 | *Ẩm thực sắc dục châm tự*, *Ẩm thực châm*, *Sắc dục châm*, *Dương hữu dư Âm bất túc*, *Trị bệnh tất cầu kỳ bản* |
+| Đề yếu (1781) | Dòng 1–22 | Khảo chứng họ tên, thụ học Hứa Khiêm và La Tri Đệ, dẫn Tôn Nhất Khuê và Đới Lương |
+| Nguyên tự (1347) | Dòng 23–55 | Tống Liêm thuật phả hệ Lưu–Trương–Lý, mười lần gõ cửa cầu La Tri Đệ, đề Chí Chính 7 (1347) |
+| Khối châm ngôn và nền tảng | Dòng 56–148 | *Ẩm thực sắc dục châm tự*, *Ẩm thực châm*, *Sắc dục châm*, *Dương hữu dư Âm bất túc*, *Trị bệnh tất cầu kỳ bản* |
 | Khối mạch – dưỡng sinh – thời bệnh | Dòng 149–440 | *Sáp mạch*, *Dưỡng lão*, *Từ ấu*, *Hạ nguyệt phục âm*, *Đậu sang*, *Thống phong*, *Giai ngược* |
 | Khối chẩn đoán và giả chứng | Dòng 441–525 | *Quan hình sắc sát mạch*, *Bất thủ cấm kỵ*, *Hư đàm tự tà sùng*, *Diện tỵ đắc lãnh tắc hắc* |
 | Khối phụ khoa và mạch vị | Dòng 526–657 | *Thai tự đọa*, *Nan sản*, *Chuyển bào*, *Nhũ ngạnh*, *Thụ thai*, *Nhân nghinh khí khẩu*, *Xuân tuyên*, *Thuần tửu* |

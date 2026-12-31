@@ -177,9 +177,9 @@ def test_w70_domain_accuracy_and_scholarly_notes() -> None:
         "18 đồ hình",
         "3.840 đồ",
         "209.256",
-        "Hoàng Kỷ",
+        "Hoàng Kỳ",
         "Thiệu Bá Ôn",
-        "Chúc thị linh",
+        "Chúc thị Kiềm",
         "Dịch ngoại biệt truyền",
     ):
         assert req in hj, f"Missing marker in Huangji Shujie: {req}"
@@ -199,7 +199,7 @@ def test_w70_domain_accuracy_and_scholarly_notes() -> None:
         "Dương thường hữu dư, Âm thường bất túc",
         "Tướng hỏa",
         "Trương Tử Hòa",
-        "22.661",
+        "22.653",
     ):
         assert req in gz, f"Missing marker in Gezhi Yulun: {req}"
     assert "Vương Thực" in hj_m and "Chu Chấn Hanh" in gz_m
