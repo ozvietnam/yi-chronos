@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Ba mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 20 cặp đối thoại Đông–Tây trên 40 ấn phẩm cổ điển (lưới cân xứng 2×15).
+// Ba mươi sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 23 cặp đối thoại Đông–Tây trên 46 ấn phẩm cổ điển (lưới cân xứng 2×18).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -283,7 +283,7 @@ const QUESTIONS = [
     answer: false,
     sourceVi: "Mạnh Tử · Tận Tâm Thượng",
     explainVi:
-      "Không. Mạnh Tử nêu rõ 'cư di khí, dưỡng di thể' — môi trường sống nuôi đổi khí chất, ăn ngủ điều độ nuôi đổi thể trạng, còn lòng chân thành tự tỏa ra nét mặt ('túy nhiên kiến ư diện').",
+      "Không. Mạnh Tử nêu rõ 'cư di khí, dưỡng di thể' — môi trường sống nuôi đổi khí chất, ăn ngủ điều độ nuôi đổi thể trạng, còn lòng chân thành tự tỏa ra nét mặt ('túy nhiên hiện ư diện').",
   },
   {
     id: "marcus-nep-nghi-nhuom-than-thai",
