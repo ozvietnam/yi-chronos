@@ -1034,7 +1034,7 @@ async function runDuyen() {
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
     const d = await r.json();
-    if (d.error) derr.value = d.error; else dres.value = d;
+    if (!r.ok || d.error) derr.value = typeof d.detail === "string" ? d.detail : (d.error || "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."); else dres.value = d;
   } catch (e) { derr.value = "Lỗi kết nối, thử lại."; } finally { dloading.value = false; }
 }
 

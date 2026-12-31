@@ -260,8 +260,9 @@ def timeline_luu_nguyet_nam(
     for m in months:
         by_year = {}
         for yc in year_chi_list:
-            # Chỉ lấy chi (last word nếu format "Bính Ngọ")
-            chi_only = yc.split()[-1] if " " in yc else yc
+            # Chỉ lấy chi (last word nếu format "Bính Ngọ"), chống IndexError với chuỗi rỗng/khoảng trắng
+            parts = (yc or "").split()
+            chi_only = parts[-1] if parts else ""
             try:
                 now = NowInfo(
                     year_chi=chi_only, lunar_month=m,

@@ -3,7 +3,7 @@ from __future__ import annotations
 import unicodedata
 from typing import Literal
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ConfigDict, field_validator
 
 
 def normalize_gender_nfc(v: object) -> object:
@@ -28,6 +28,8 @@ class CalculateRequest(BaseModel):
 
 
 class PersonalProfileRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     birth_datetime_local: str
     timezone: str
     location_ref: str | None = None
