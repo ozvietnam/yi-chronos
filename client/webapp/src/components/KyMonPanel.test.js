@@ -165,3 +165,80 @@ it("hiển thị lưu ý thực chứng 240 tiết khí, Sách Bổ vs Trí Nhu�
   expect(note.textContent).toContain("8,94%");
   expect(note.textContent).toContain("5,93×");
 });
+
+it("sao chép tóm tắt bàn Kỳ Môn không kèm câu hỏi riêng tư, có aria-live và báo lỗi khi từ chối clipboard", async () => {
+  const origClip = navigator.clipboard;
+  const copied = [];
+  try {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+    });
+    vi.stubGlobal("fetch", vi.fn((url, o) => {
+      goi.push([String(url), o?.body ? JSON.parse(o.body) : null]);
+      if (String(url) === "/api/ky-mon/cast") {
+        return tra({
+          ky_mon_state: {
+            tiet_khi_vn: "Lập Xuân",
+            bai_cuc: { duong_am: "Dương", cuc_so: 8, nguyen: "Thượng nguyên" },
+            tu_tru: {
+              year: { can: { vn: "Đinh" }, chi: { vn: "Mùi" } },
+              month: { can: { vn: "Nhâm" }, chi: { vn: "Dần" } },
+              day: { can: { vn: "Giáp" }, chi: { vn: "Thìn" } },
+              hour: { can: { vn: "Mậu" }, chi: { vn: "Thìn" } },
+            },
+            task_analysis: {
+              task_label: "Xuất hành",
+              huong_tot: [{ cung: "Khảm", direction: "Bắc", score: 4, reasons: [] }],
+              huong_tranh: [{ cung: "Ly", direction: "Nam", score: -3, reasons: [] }],
+              cach_cuc_relevant: [],
+              note: "Tham khảo.",
+            },
+          },
+        });
+      }
+      return tra({});
+    }));
+
+    await dung();
+    const qInput = host.querySelector('.km-form input[type="text"], .km-form textarea');
+    expect(qInput).toBeTruthy();
+    qInput.value = "Câu hỏi riêng tư không được lộ";
+    qInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    const castBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("An cục KMDG"));
+    expect(castBtn).toBeTruthy();
+    castBtn.click();
+    await cho();
+
+    const copyBtn = host.querySelector('[data-test="km-copy-btn"]');
+    expect(copyBtn).toBeTruthy();
+    copyBtn.click();
+    await cho();
+
+    expect(copied.length).toBe(1);
+    expect(copied[0]).toContain("Tiết khí: Lập Xuân");
+    expect(copied[0]).toContain("Dương 8 — Thượng nguyên");
+    expect(copied[0]).toContain("Khảm (Bắc)");
+    expect(copied[0]).toContain("Ly (Nam)");
+    expect(copied[0]).toContain("kinhdich.online");
+    expect(copied[0]).not.toContain("Câu hỏi riêng tư không được lộ");
+    const status = host.querySelector('[data-test="km-copy-status"]');
+    expect(status?.getAttribute("role")).toBe("status");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn(async () => { throw new Error("denied"); }) },
+    });
+    copyBtn.click();
+    await cho();
+    expect(host.querySelector('[data-test="km-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
+
+    castBtn.click();
+    await cho();
+    expect(host.querySelector('[data-test="km-copy-status"]')).toBeNull();
+  } finally {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+  }
+});
