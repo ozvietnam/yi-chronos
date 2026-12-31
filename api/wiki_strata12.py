@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import logging
 import re
@@ -83,14 +84,33 @@ def _strip_editorial_parens(text: str) -> str:
 _SKIP_CLEAN_KEYS = {
     "slug", "cts_urn", "source_url", "primary_source_url", "source_license_spdx", "school",
     "axis_id", "rendered_svg", "url", "id", "epistemic_tier", "id_code",
+    "citation_id", "claim_id", "edge_id", "from_claim_id", "to_claim_id",
+    "source_urn", "node_type", "claim_type", "relation", "kind",
+    "card_id", "pack_id", "monograph_slug", "root_relation", "root_principle_id",
+    "topic_id", "school_id", "layer_id",
+}
+_DROP_PUBLIC_KEYS = {"replaces_legacy_atom_ids"}
+_SVG_SCHEMA_LABELS_VI = {
+    "FORCE_VECTOR_FIELD": "Sơ đồ lực tương tác",
+    "PHASE_WAVE_12": "Sơ đồ nhịp 12 pha",
+    "CONTAINER_BOUNDARY": "Sơ đồ ranh giới",
+    "BALANCE_FULCRUM": "Sơ đồ cân đòn",
+    "OBSERVER_MIRROR": "Sơ đồ gương phản chiếu",
+    "ROOT_BRANCH_FLOW": "Sơ đồ gốc – ngọn",
 }
 
 
 def _clean_public_overview_text(text: str) -> str:
-    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine khỏi văn bản công khai."""
+    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/PR/engine/mã enum khỏi văn bản công khai."""
     s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
     s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
     s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
+    s = s.replace("xem liên kết gốc tại primary_source_url", "xem liên kết gốc ở phần nguồn tư liệu")
+    s = s.replace("primary_source_url", "nguồn gốc tư liệu")
+    s = s.replace("(DUNG_SINH_THE)", "").replace("DUNG_SINH_THE", "Dụng sinh Thể")
+    s = s.replace("NGUYEN_VAN", "nguyên văn")
+    s = s.replace("(TT_161)", "").replace("TT_161", "bản 161 ô rõ")
+    s = s.replace("bản TT_162", "bản 162 ô").replace("TT_162", "bản 162 ô")
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
@@ -106,7 +126,45 @@ def _clean_public_overview_text(text: str) -> str:
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"(?<=\S)\s+([.,;:])", r"\1", s)
     s = re.sub(r"(?<![.\d])\.\.(?![.\d])", ".", s)
+    if "·" in s:
+        s = " · ".join(p.strip() for p in s.split("·") if p.strip())
     return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+def _clean_public_svg(svg: str) -> str:
+    """Làm sạch nội dung trong thẻ <text> của SVG theo thời gian tuyến tính O(n)."""
+    out: list[str] = []
+    pos = 0
+    n = len(svg)
+    while pos < n:
+        start = svg.find("<text", pos)
+        if start == -1:
+            out.append(svg[pos:])
+            break
+        after_tag = start + 5
+        if after_tag < n and svg[after_tag] not in " \t\n\r>":
+            out.append(svg[pos:after_tag])
+            pos = after_tag
+            continue
+        gt = svg.find(">", after_tag)
+        if gt == -1:
+            out.append(svg[pos:])
+            break
+        end = svg.find("</text>", gt + 1)
+        if end == -1:
+            out.append(svg[pos:])
+            break
+        raw_txt = html.unescape(svg[gt + 1 : end])
+        if raw_txt.endswith(" · 0-LLM SVG"):
+            prefix = raw_txt[: -len(" · 0-LLM SVG")].strip()
+            cleaned = f"{_SVG_SCHEMA_LABELS_VI.get(prefix, 'Sơ đồ cấu trúc')} · dựng tự động"
+        else:
+            cleaned = _clean_public_overview_text(raw_txt)
+        out.append(svg[pos : gt + 1])
+        out.append(html.escape(cleaned, quote=True))
+        out.append("</text>")
+        pos = end + len("</text>")
+    return "".join(out)
 
 
 def _clean_public_obj(obj: Any) -> Any:
@@ -116,8 +174,13 @@ def _clean_public_obj(obj: Any) -> Any:
         return [_clean_public_obj(v) for v in obj]
     if isinstance(obj, dict):
         return {
-            k: (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
+            k: (
+                _clean_public_svg(v)
+                if k == "rendered_svg" and isinstance(v, str)
+                else (v if k in _SKIP_CLEAN_KEYS else _clean_public_obj(v))
+            )
             for k, v in obj.items()
+            if k not in _DROP_PUBLIC_KEYS
         }
     return obj
 
@@ -298,7 +361,12 @@ def get_wiki_12_tang_adr0002_polyphonic(
     """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo nguyên tắc đọc đồng dạng (0-LLM)."""
     payload = list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
-    return payload
+    if not isinstance(payload, dict):
+        return payload
+    cleaned = _clean_public_obj(payload)
+    if "policy" in payload:
+        cleaned["policy"] = payload["policy"]
+    return cleaned
 
 
 @router.get("/adr0002/tan-bien-guard")
@@ -436,7 +504,7 @@ def get_wiki_12_tang_debate_graph(slug: str, response: Response) -> dict[str, An
     if graph is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
     response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
-    return graph
+    return _clean_public_obj(graph)
 
 
 @router.get("/monographs/{slug}/export-pdf")
