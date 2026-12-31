@@ -827,11 +827,15 @@ def progressed_chart(
 def progressed_moon_timeline(
     birth_at: str,
     span_years: int = 90,
+    response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, object]:
     """Progressed Moon's sign across a lifespan."""
     birth_dt = _parse_birth_utc(birth_at)
     span_years = _require_span_years(span_years)
     phases = _call_astro(compute_progressed_moon_timeline, birth_dt, span_years=span_years)
+    # Phép tính tất định JPL DE440s; chỉ lưu đệm ở trình duyệt (private) vì query có birth_at.
+    if response is not None:
+        response.headers["Cache-Control"] = "private, max-age=86400"
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
