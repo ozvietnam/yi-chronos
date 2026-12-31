@@ -102,10 +102,23 @@ async function load() {
   } catch (err) {
     const raw = String(err?.message || err || "");
     const status = err?.status || Number(/^HTTP\s+(\d{3})\b/.exec(raw)?.[1] || 0);
-    if (status === 429 || status === 401 || status === 402 || status === 403 || status >= 500 || !raw || raw.includes("{")) {
+    if (!status || status >= 500 || status === 401 || status === 402 || status === 403 || status === 429) {
       errorMsg.value = loiDeHieu(status || 0);
     } else {
-      errorMsg.value = raw;
+      let detail = "";
+      const jIdx = raw.indexOf("{");
+      if (jIdx !== -1) {
+        try {
+          const parsed = JSON.parse(raw.slice(jIdx));
+          if (typeof parsed?.detail === "string") detail = parsed.detail;
+          else if (typeof parsed?.message === "string") detail = parsed.message;
+        } catch {
+          detail = "";
+        }
+      } else {
+        detail = raw.replace(/^HTTP\s+\d{3}:\s*/, "").trim();
+      }
+      errorMsg.value = loiDeHieu(status, detail);
     }
   } finally {
     loading.value = false;

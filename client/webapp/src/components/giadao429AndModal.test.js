@@ -51,6 +51,35 @@ describe("Gia đạo 429, hồ sơ mặc định & trợ năng modal UserBadge",
     app.unmount();
   });
 
+  it("FamilySystemPanel giữ nguyên thông báo tiếng Việt hợp lệ ở lỗi 422 JSON và ẩn lỗi dev khi mất mạng", async () => {
+    const err422 = new Error('HTTP 422: {"detail":"Ngày giờ sinh không hợp lệ."}');
+    err422.status = 422;
+    postFamilyResonance.mockRejectedValueOnce(err422);
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(FamilySystemPanel);
+    app.mount(host);
+    await flush();
+    host.querySelector('input[type="text"]').value = "An";
+    host.querySelector('input[type="text"]').dispatchEvent(new Event("input"));
+    host.querySelector('input[type="number"]').value = "1995";
+    host.querySelector('input[type="number"]').dispatchEvent(new Event("input"));
+    await flush();
+    host.querySelector(".apply-btn").click();
+    await flush();
+    expect(host.textContent).toContain("Ngày giờ sinh không hợp lệ.");
+    expect(host.textContent).not.toContain("HTTP 422");
+
+    postFamilyResonance.mockRejectedValueOnce(
+      new Error("TypeError: Failed to fetch. Backend cần chạy tại http://127.0.0.1:8000 (vd: ./scripts/dev-up.sh)"),
+    );
+    host.querySelector(".apply-btn").click();
+    await flush();
+    expect(host.textContent).toContain("Máy chủ đang bận hoặc mạng bị rớt");
+    expect(host.textContent).not.toContain("dev-up.sh");
+    app.unmount();
+  });
+
   it("loadProfilesState khởi tạo nhãn rỗng thay vì 'Hồ sơ mẫu (cần điền)'", () => {
     const state = loadProfilesState();
     expect(state.profiles[0].label).toBe("");
