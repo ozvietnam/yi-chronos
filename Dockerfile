@@ -167,6 +167,7 @@ COPY \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
+    data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     ./embedded_data/published/
 # Nhóm PDF tường minh 3/3 (22 tệp, 0 glob)
 COPY \
