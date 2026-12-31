@@ -23,7 +23,7 @@ import {
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import { isAuthenticated, sessionToken } from "../stores/authStore.js";
-import { muiCua } from "../lib/dongHo.js";
+import { resolvePersonTimezone } from "../lib/dongHo.js";
 
 const emit = defineEmits(["open-page"]);
 
@@ -105,11 +105,7 @@ const savedList = ref([]);
 const personKey = computed(() => activePerson.value?.person_key || activePerson.value?.id || "self");
 const personName = computed(() => (activePerson.value ? personLabel(activePerson.value) : "Bản thân"));
 const birthDatetime = computed(() => activePerson.value?.birth_datetime_local || "");
-const timezone = computed(() => {
-  const fromProfile = activePerson.value?.timezone;
-  if (fromProfile && fromProfile !== "Asia/Ho_Chi_Minh") return fromProfile;
-  return muiCua(birthDatetime.value);
-});
+const timezone = computed(() => resolvePersonTimezone(activePerson.value, birthDatetime.value));
 const gender = computed(() => activePerson.value?.gender || "nam");
 const hasBirth = computed(() => Boolean(birthDatetime.value));
 
