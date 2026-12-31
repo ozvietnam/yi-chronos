@@ -5921,7 +5921,12 @@ def yi_wiki_glossary_tuvi_full() -> dict:
 
 
 @app.get("/api/yi-wiki/search")
-def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20) -> dict:
+def yi_wiki_search(
+    q: str,
+    request: Request,
+    response: Response,
+    limit: int = Query(default=20, ge=1, le=100),
+) -> dict:
     """Full-text search wiki concepts + passages (FTS5 bm25 — #18 Phase 1).
 
     Upgrades the old LIKE substring search to ranked FTS5. Raw `passages` excerpts
@@ -5936,11 +5941,13 @@ def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20
     q = (q or "").strip()
     if len(q) < 2:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
-                "message": "query too short (min 2 chars)"}
+                "message": "Từ khóa quá ngắn (tối thiểu 2 ký tự)."}
     try:
         from engine.yi_wiki.store import filter_public_concepts, get_store
         store = get_store()
-        concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
+        # Lấy dư trước khi lọc bản quyền để limit nhỏ (2/5) không bị rớt sạch kết quả hợp lệ.
+        fetch_limit = min(max(limit * 10, 200), 1000)
+        concepts = filter_public_concepts(store.search_concepts(q, limit=fetch_limit))[:limit]
         # Chỉ chủ trang mới nhận nguyên văn passages từ wiki.sqlite3 (tránh rò sách ngoài PD).
         passages = store.search_passages_hybrid(q, limit=6) if is_owner else []
     except Exception:  # noqa: BLE001
@@ -6076,10 +6083,14 @@ def yi_wiki_list_passages(request: Request, response: Response,
 
 
 @app.get("/api/yi-wiki/concepts")
-def yi_wiki_list_concepts(response: Response) -> dict:
+def yi_wiki_list_concepts(
+    response: Response,
+    limit: int = Query(default=5000, ge=1, le=5000),
+) -> dict:
     from engine.yi_wiki import get_store
     response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
-    return {"status": "ok", "concepts": get_store().list_concepts(public_only=True)}
+    concepts = get_store().list_concepts(public_only=True)[:limit]
+    return {"status": "ok", "concepts": concepts}
 
 
 @app.get("/api/yi-wiki/case-studies")
