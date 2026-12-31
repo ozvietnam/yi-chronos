@@ -1,0 +1,103 @@
+{
+  "dot": 24,
+  "scope": "Tỷ lệ nền chính xác Lục Xung/Hợp/Hại/Tam Hợp/Tam Hội/Tự Hình, Ngũ Hợp Thiên Can & Thuần Dương/Âm trên 518.400 bộ",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn54_branch_relations": {
+    "n_tuples": 20736,
+    "charts_per_tuple": 25,
+    "total_charts": 518400,
+    "luc_xung_any": {
+      "tuples": 8364,
+      "charts": 209100,
+      "pct": 40.34
+    },
+    "luc_xung_adjacent": {
+      "tuples": 4764,
+      "charts": 119100,
+      "pct": 22.97
+    },
+    "luc_hop_any": {
+      "tuples": 8364,
+      "charts": 209100,
+      "pct": 40.34
+    },
+    "luc_hop_adjacent": {
+      "tuples": 4764,
+      "charts": 119100,
+      "pct": 22.97
+    },
+    "both_xung_and_hop": {
+      "tuples": 3384,
+      "charts": 84600,
+      "pct": 16.32
+    },
+    "luc_hai_any": {
+      "tuples": 8364,
+      "charts": 209100,
+      "pct": 40.34
+    },
+    "tam_hop_full3": {
+      "tuples": 1008,
+      "charts": 25200,
+      "pct": 4.86
+    },
+    "tam_hoi_full3": {
+      "tuples": 1008,
+      "charts": 25200,
+      "pct": 4.86
+    },
+    "tu_hinh": {
+      "tuples": 3048,
+      "charts": 76200,
+      "pct": 14.7
+    },
+    "no_xung_and_no_hai": {
+      "tuples": 7392,
+      "charts": 184800,
+      "pct": 35.65
+    },
+    "all_4_distinct": {
+      "tuples": 11880,
+      "charts": 297000,
+      "pct": 57.29
+    },
+    "distinct_branch_counts": {
+      "1": 12,
+      "2": 924,
+      "3": 7920,
+      "4": 11880
+    },
+    "distinct_branch_pcts": {
+      "1": 0.06,
+      "2": 4.46,
+      "3": 38.19,
+      "4": 57.29
+    }
+  },
+  "tn55_stem_hop_and_polarity": {
+    "total_charts": 518400,
+    "ngu_hop_any": {
+      "charts": 239976,
+      "pct": 46.29
+    },
+    "ngu_hop_adjacent": {
+      "charts": 140472,
+      "pct": 27.1
+    },
+    "naive_uniform_ngu_hop_pct": 46.86,
+    "thuan_duong_4_stems": {
+      "charts": 32400,
+      "pct": 6.25
+    },
+    "thuan_am_4_stems": {
+      "charts": 32400,
+      "pct": 6.25
+    },
+    "thuan_cuc_combined": {
+      "charts": 64800,
+      "pct": 12.5
+    },
+    "expected_uniform_thuan_cuc_pct": 12.5
+  }
+}
