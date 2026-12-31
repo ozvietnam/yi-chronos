@@ -4560,18 +4560,28 @@ def yi_lexicon_current_week() -> dict:
 # ─── Restored Books Library — phục chế sách Việt qua OCR/MarkItDown ───
 # Anh đọc trực tiếp trên live — content.md đã embedded vào image
 
+def _is_owner_request(request: Request) -> bool:
+    from api.auth import get_current_user
+
+    user = get_current_user(request)
+    return bool(user and user.get("role") == "owner")
+
+
 @app.get("/api/library/restored-books/list")
-def yi_library_restored_books_list(response: Response) -> dict:
-    """List all restored books (Tứ Trụ, Tử Vi, Chu Dịch Việt) đã phục chế."""
+def yi_library_restored_books_list(request: Request, response: Response) -> dict:
+    """List restored books (khách chỉ thấy PUBLIC-DOMAIN; chủ trang thấy toàn kho)."""
     from engine.yi_library.restored_books import list_books
-    books = list_books()
+
+    is_owner = _is_owner_request(request)
+    books = list_books(public_only=not is_owner)
     # Group by category
     by_category: dict[str, list] = {}
     for b in books:
         by_category.setdefault(b["category"], []).append(b)
     total_chars = sum(b["chars"] for b in books)
     total_pages = sum(b["total_pages"] for b in books)
-    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "public, max-age=300, stale-while-revalidate=600"
     return {
         "status": "ok",
         "total_books": len(books),
@@ -4583,10 +4593,15 @@ def yi_library_restored_books_list(response: Response) -> dict:
 
 
 @app.get("/api/library/restored-books/{book_id}/content")
-def yi_library_restored_book_content(book_id: str, page: int | None = None) -> dict:
-    """Get full markdown content of a restored book, hoặc 1 page cụ thể."""
+def yi_library_restored_book_content(book_id: str, request: Request, page: int | None = None) -> dict:
+    """Get full markdown content of a restored book (403 nếu non-PD với khách)."""
     from engine.yi_library.restored_books import get_book_content
-    return get_book_content(book_id, page=page)
+
+    is_owner = _is_owner_request(request)
+    try:
+        return get_book_content(book_id, page=page, public_only=not is_owner)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 @app.get("/api/library/restored-books/{book_id}/export-pdf")
@@ -4615,10 +4630,12 @@ def yi_library_restored_book_export_pdf(book_id: str):
 
 
 @app.get("/api/library/restored-books/search")
-def yi_library_restored_books_search(q: str, max_results: int = 30) -> dict:
-    """Full-text search across all restored books. Returns snippets with context."""
+def yi_library_restored_books_search(q: str, request: Request, max_results: int = 30) -> dict:
+    """Full-text search across restored books (khách chỉ tìm trong kho PUBLIC-DOMAIN)."""
     from engine.yi_library.restored_books import search_books
-    hits = search_books(q, max_results=max_results)
+
+    is_owner = _is_owner_request(request)
+    hits = search_books(q, max_results=max_results, public_only=not is_owner)
     return {
         "status": "ok",
         "query": q,
