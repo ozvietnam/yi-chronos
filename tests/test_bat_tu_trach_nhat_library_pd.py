@@ -71,6 +71,7 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
         doc = fitz.open(stream=r_pdf.content, filetype="pdf")
         file_uris: list[str] = []
         last_resort: list[str] = []
+        forbidden_fonts: list[str] = []
         raw_h4: list[int] = []
         for pno, p in enumerate(doc):
             if "#### " in p.get_text():
@@ -79,10 +80,16 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
                 if str(l.get("uri") or "").startswith("file://"):
                     file_uris.append(f"p{pno + 1}:{l.get('uri')}")
             for f in p.get_fonts():
-                if "LastResort" in str(f[3]):
-                    last_resort.append(f"p{pno + 1}:{f[3]}")
+                fname = str(f[3])
+                if "LastResort" in fname:
+                    last_resort.append(f"p{pno + 1}:{fname}")
+                if bid == "trach-nhat-xong-dat-tet-2027" and any(
+                    bad in fname for bad in ("Times-New-Roman", "Courier", "Menlo")
+                ):
+                    forbidden_fonts.append(f"p{pno + 1}:{fname}")
         assert file_uris == [], (bid, file_uris[:5])
         assert last_resort == [], (bid, last_resort[:5])
+        assert forbidden_fonts == [], (bid, forbidden_fonts[:5])
         assert raw_h4 == [], (bid, raw_h4[:5])
 
     # Đợt 78 & Đợt 90: Cẩm nang Tết 2027 phải có Phần 6 (Kỳ Môn + Dạ Tý) và Phần 7 (Lập Xuân + Phi Tinh 36 năm + Thần Số 11/2)

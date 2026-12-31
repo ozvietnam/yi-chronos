@@ -43,6 +43,30 @@ describe("Đợt 227 — đồng bộ lùi giờ 1943–1975 (ADR-0040) trên Gi
     }
   });
 
+  it("GiaDaoPanel.runTen không chèn khóa timezone cho ngày sinh sau 1975", async () => {
+    const goi = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
+      goi.push({ url: String(url), body: opt.body ? JSON.parse(opt.body) : null });
+      return { ok: true, status: 200, json: async () => ({ dung_than: "hỏa" }) };
+    }));
+
+    const { default: GiaDaoPanel } = await import("./GiaDaoPanel.vue");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(GiaDaoPanel);
+    const vm = app.mount(host);
+    try {
+      vm.$.setupState.cbirth = "1995-08-20T09:15";
+      await vm.$.setupState.runTen();
+      const hit = goi.find((g) => g.url === "/api/tu-vi/dat-ten");
+      expect(hit?.body).toMatchObject({ birth_con: "1995-08-20T09:15" });
+      expect("timezone" in (hit?.body || {})).toBe(false);
+    } finally {
+      app.unmount();
+      host.remove();
+    }
+  });
+
   it("TuVi3LayerPanel.loadThienLuong gửi kèm prop timezone Etc/GMT-8", async () => {
     const goi = [];
     vi.stubGlobal("fetch", vi.fn(async (url, opt = {}) => {
