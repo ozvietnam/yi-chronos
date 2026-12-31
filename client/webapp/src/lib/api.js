@@ -117,7 +117,9 @@ async function request(path, options = {}) {
     } catch {
       /* plain text body */
     }
-    throw new Error(`HTTP ${response.status}: ${detail}`);
+    const err = new Error(`HTTP ${response.status}: ${detail}`);
+    err.status = response.status;
+    throw err;
   }
   if (!text) return {};
   try {
