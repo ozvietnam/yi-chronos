@@ -173,10 +173,18 @@ def test_w49_domain_accuracy_and_scholarly_notes() -> None:
         "Lạn Phủ Tú Châm",
         "Chước Hỏa Đại Minh",
         "Động Nguyên Kinh",
+        "Hạn tịnh chư sát",
+        "Nhất Tinh Triều Hậu",
+        "Chẩn Thủy (8° Thìn)",
+        "Án nguyên bản khuyết Tý cung",
+        "Nhàn cung",
+        "sinh giờ Tý lúc Mặt Trời đóng tại Giác 0 độ",
         "15 độ",
         "Từ Điển 4 Cột",
     ):
         assert req in zq, f"Missing marker in XingmingZongkuo: {req}"
+    for bad_zq in ("Hạn tinh chư sát", "Chủy – Bích – Chẩn* ở Tỵ", "thiêu Thủy mệnh", "Tử Sĩ / Mệnh", "Hạn cung nhàn cực"):
+        assert bad_zq not in zq, f"Forbidden regression in XingmingZongkuo: {bad_zq}"
 
     sy = (_ROOT / "data" / "restored_books" / "tu-vi-tinh-menh-to-nguyen-trinh-hy-thanh-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -189,6 +197,13 @@ def test_w49_domain_accuracy_and_scholarly_notes() -> None:
         "Hàn Dũ",
         "Chính Khí Quả Lão",
         "Hóa Khí Thiên Quan",
+        "Tỉnh 25°",
+        "Trú Sinh",
+        "Nhân Bàn",
+        "Huyết Nhận",
+        "Triền Tiết Cư Sân",
+        "Cầm Đường Nội Ngoại Đài",
+        "Cung chủ du nhân gia",
         "72 ngày",
         "Chân Ca La",
         "A Tăng Kỳ",
@@ -198,3 +213,14 @@ def test_w49_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in sy, f"Missing marker in XingmingSuyuan: {req}"
+    for bad_sy in (
+        "Chú Sinh",
+        "Bàn Nhân",
+        "Thổ Cư Sân",
+        "Cầm Đài Nội Ngoại",
+        "Cung chủ do nhân gia",
+        "Tinh 25°",
+        "Thủy phiêu Bạch Dương)**",
+        "Thủy ở Mão sợ Kim Thủy",
+    ):
+        assert bad_sy not in sy, f"Forbidden regression in XingmingSuyuan: {bad_sy}"
