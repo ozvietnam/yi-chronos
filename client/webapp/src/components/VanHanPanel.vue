@@ -44,8 +44,8 @@ const leapNote = ref("");
 const arc = ref(null);
 const arcLoading = ref(false);
 const arcBuoc = ref("dai_van");   // "dai_van" (cả đời theo tuổi) | "thang" | "nam"
-const arcTuNam = ref(2026);
-const arcDenNam = ref(2030);
+const arcTuNam = ref(year.value);
+const arcDenNam = ref(year.value + 4);
 const arcSel = ref(null);         // mốc đang rê chuột (hiện dòng "đọc")
 
 const TANG_TABS = [
@@ -173,7 +173,12 @@ async function loadMonthsOverview() {
 
 watch([tang, year, month, tuan, day, cycle], () => { if (open.value) loadBlock(); });
 watch([tang, year], () => { if (open.value) loadMonthsOverview(); });
-watch([birthVal, () => muiCua(birthVal.value)], () => { if (open.value) { loadMonthsOverview(); loadBlock(); } });
+watch([birthVal, () => muiCua(birthVal.value)], () => {
+  if (!open.value) return;
+  loadMonthsOverview();
+  loadBlock();
+  if (tang.value === "life_arc") loadArc();
+});
 watch([arcBuoc, arcTuNam, arcDenNam], () => { if (open.value && tang.value === "life_arc") loadArc(); });
 
 function today() {
