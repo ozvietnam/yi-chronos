@@ -144,6 +144,26 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert "ngũ tạng" in b5_idx["monographs"][9]["summary_vi"].lower()
     _walk(b5_idx, path="nhan-tuong-nhan-luan-dai-thong-phu-pd")
 
+    # Kiểm riêng ấn phẩm thứ 6 (Ngọc Quản Chiếu Thần Cục — Khâm Định Tứ Khố Toàn Thư)
+    b6 = BOOKS_ROOT / "nhan-tuong-ngoc-quan-chieu-than-cuc-pd"
+    b6_man = json.loads((b6 / "manifest.json").read_text(encoding="utf-8"))
+    b6_idx = json.loads((b6 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b6_md = (b6 / "content.md").read_text(encoding="utf-8")
+    assert b6_man["public_domain"] is True
+    assert b6_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert len(b6_man["sources_http_200"]) == 3
+    assert b6_idx["schema"] == "strata12-v1"
+    assert b6_idx["monograph_count"] == 12
+    assert len(b6_idx["monographs"]) == 12
+    assert len({m["slug"] for m in b6_idx["monographs"]}) == 12
+    assert "Hình < Khí < Thần < Tâm" in b6_md
+    assert "không gán nhãn con vật" in b6_idx["monographs"][10]["epistemic_stop_boundary_vi"].lower()
+    assert b6_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 12
+    _walk(b6_idx, path="nhan-tuong-ngoc-quan-chieu-than-cuc-pd")
+    b6_pdf = ROOT / b6_man["published_pdf"]
+    assert b6_pdf.is_file() and b6_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b6_pdf.read_bytes()) == b6_man["pdf_bytes"]
+
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
     expected = (

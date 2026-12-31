@@ -524,7 +524,7 @@ describe("NhanTuongPanel", () => {
 
     // Đủ 5 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(5);
+    expect(pdfLinks.length).toBe(6);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
