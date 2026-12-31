@@ -62,7 +62,67 @@ _COMPOUND_RULE_ID_RE = re.compile(r"\b[a-z]{2,4}-(?:w0[1-9]-)?rule-\d+\b", re.IG
 _ORD_ID_RE = re.compile(r"\bORD-[A-Z0-9-]+\b")
 _RULE_ID_RE = re.compile(r"\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\(?PR\s*#\d+\)?", re.IGNORECASE)
-_ENGINE_PATH_RE = re.compile(r"(?<![:/a-zA-Z0-9_.-])(?:engine|data|docs)/[a-zA-Z0-9_/\-.]+")
+_ENGINE_PATH_RE = re.compile(
+    r"urn:yi:repo:[a-zA-Z0-9_/\-.]+(?::L\d+(?:-L\d+)?)?|(?<![/a-zA-Z0-9_.-])(?:engine|data|docs|scripts)/[a-zA-Z0-9_/\-.]+(?::L\d+(?:-L\d+)?)?"
+)
+_STANDALONE_FILE_RE = re.compile(r"(?<![a-zA-Z0-9_-])[a-zA-Z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b")
+_SO_LIEU_ID_RE = re.compile(r"\bso-lieu-[a-z0-9-]+\b", re.IGNORECASE)
+_CAP_CONST_RE = re.compile(r"\b_CAP_[A-Z0-9_]+\b")
+_CAP_BACH_RE = re.compile(r"\b_cap_bach\b")
+_PUBLIC_INTERNAL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("& Khung ADR-0002", "& Khung đối chiếu đa nguồn"),
+    ("yi-tu-vi", "nhóm nghiên cứu Tử Vi"),
+    ("yi-bat-tu", "nhóm nghiên cứu Bát Tự"),
+    ("xem liên kết gốc tại primary_source_url", "xem liên kết gốc ở phần nguồn tư liệu"),
+    ("primary_source_url", "nguồn gốc tư liệu"),
+    ("(DUNG_SINH_THE)", ""),
+    ("DUNG_SINH_THE", "Dụng sinh Thể"),
+    ("(TT_161)", ""),
+    ("bản TT_161", "bản 161 ô rõ"),
+    ("TT_161", "bản 161 ô rõ"),
+    ("bản TT_162", "bản 162 ô"),
+    ("TT_162", "bản 162 ô"),
+    ("(0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE)", "(tái lập tự động bằng Python thuần)"),
+    ("(TIER_A_DERIVABLE, 0-LLM)", ""),
+    ("TIER_A_DERIVABLE", "suy diễn toán học kiểm chứng được"),
+    ("0-LLM", "tự động không dùng AI"),
+    ("Đông Y W01 Nội Kinh", "Đông Y Nội Kinh"),
+    ("Đông Y W02 Nội Kinh", "Đông Y Nội Kinh"),
+    ("Đông Y W03 Nội Kinh", "Đông Y Nội Kinh"),
+    ("Đông Y đợt biên soạn Nội Kinh", "Đông Y Nội Kinh"),
+    ("từ W01..W09", "từ kho tư liệu"),
+    ("gói W01..W09", "kho tư liệu"),
+    ("tinh_thai_at_nien_gia", "phép tính Thái Ất niên gia"),
+    ("Khi lo_la_rui_ro_cap_bach=true:", "Khi có rủi ro cấp bách:"),
+    ("lo_la_rui_ro_cap_bach", "rủi ro cấp bách"),
+    ("_CAP_DONG_CUNG", "ngưỡng đồng cung"),
+    ("cast_ha_lac", "phép lập quẻ Hà Lạc"),
+    ("cast_luc_hao", "phép gieo Lục Hào"),
+    ("qm_cast", "phép lập quẻ Kỳ Môn"),
+    ("lap_thiet_ban_so", "phép lập Thiết Bản số"),
+    ("odd_numbers", "số lẻ"),
+    ("even_numbers", "số chẵn"),
+    ("tien_reduced", "số Tiên Thiên thu gọn"),
+    ("so_khac_8x12", "bảng 8×12"),
+    ("tieu_khac_10x12", "bảng 10×12"),
+    ("bat_dong_mau_canh_nham", "bất đồng mẫu Canh/Nhâm"),
+    ("audit_6_schools_lab", "bộ kiểm chứng 6 môn"),
+    ("khop_la", "hệ khớp lá số"),
+    ("metaphor_not_proof", "ẩn dụ tham khảo, không phải bằng chứng"),
+    ("utf16_code_unit_index", "vị trí ký tự"),
+    ("source_quote_zh", "nguyên văn chữ Hán"),
+    ("cts_urn", "mã trích dẫn cổ thư"),
+    ("card_id", "mã thẻ"),
+    ("trả None", "để trống"),
+    ("p_Fisher", "giá trị p kiểm định"),
+    ("p_Bonf", "giá trị p hiệu chỉnh"),
+    ("Bonferroni", "hiệu chỉnh đa kiểm định"),
+    ("AUROC", "độ phân biệt"),
+    ("MDE=", "mức hiệu ứng tối thiểu "),
+    ("Z_12", "vòng 12 chi"),
+    ("Z_5", "vòng ngũ hành"),
+    ("urn:yi:repo:", ""),
+)
 _EDITORIAL_PAREN_OPEN_RE = re.compile(
     r"\(\s*(?:Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc|Kế thừa nguyên văn)",
     re.IGNORECASE,
@@ -92,7 +152,7 @@ _SKIP_CLEAN_KEYS = {
     "citation_id", "claim_id", "edge_id", "from_claim_id", "to_claim_id",
     "source_urn", "node_type", "claim_type", "relation", "kind",
     "card_id", "pack_id", "monograph_slug", "root_relation", "root_principle_id",
-    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh",
+    "topic_id", "school_id", "layer_id", "work_package_id", "source_quote_zh", "unless_reversal_ast",
 }
 _DROP_PUBLIC_KEYS = {"replaces_legacy_atom_ids"}
 _SVG_SCHEMA_LABELS_VI = {
@@ -106,26 +166,25 @@ _SVG_SCHEMA_LABELS_VI = {
 
 
 def _clean_public_overview_text(text: str) -> str:
-    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/ORD-*/PR/engine/mã enum khỏi văn bản công khai."""
-    s = text.replace("& Khung ADR-0002", "& Khung đối chiếu đa nguồn")
-    s = s.replace("yi-tu-vi", "nhóm nghiên cứu Tử Vi").replace("yi-bat-tu", "nhóm nghiên cứu Bát Tự")
+    """Làm sạch mã nội bộ ADR/W0x/W-STRATA/rule-*/ORD-*/PR/engine/.py/.md/mã enum khỏi văn bản công khai."""
+    s = text
     s = re.sub(r"yi-chronos", "hệ thống", s, flags=re.IGNORECASE)
-    s = s.replace("xem liên kết gốc tại primary_source_url", "xem liên kết gốc ở phần nguồn tư liệu")
-    s = s.replace("primary_source_url", "nguồn gốc tư liệu")
-    s = s.replace("(DUNG_SINH_THE)", "").replace("DUNG_SINH_THE", "Dụng sinh Thể")
     s = re.sub(r"\b(nguyên văn)\s+NGUYEN_VAN\b", r"\1", s, flags=re.IGNORECASE)
     s = s.replace("NGUYEN_VAN", "nguyên văn")
-    s = s.replace("(TT_161)", "").replace("bản TT_161", "bản 161 ô rõ").replace("TT_161", "bản 161 ô rõ")
-    s = s.replace("bản TT_162", "bản 162 ô").replace("TT_162", "bản 162 ô")
-    s = s.replace("(0-LLM, tái lập hoàn toàn bằng Python thuần, TIER_A_DERIVABLE)", "(tái lập tự động bằng Python thuần)")
-    s = s.replace("(TIER_A_DERIVABLE, 0-LLM)", "")
-    s = s.replace("TIER_A_DERIVABLE", "suy diễn toán học kiểm chứng được")
-    s = s.replace("0-LLM", "tự động không dùng AI")
+    # Sửa đường dẫn & tên tệp .py/.md trước khi thay từ đơn để không để lại tiền tố lửng
+    s = _ENGINE_PATH_RE.sub("", s)
+    if ".py" in s or ".md" in s:
+        s = _STANDALONE_FILE_RE.sub("", s)
+    s = _SO_LIEU_ID_RE.sub("hồ sơ số liệu nội bộ", s)
+    s = _CAP_CONST_RE.sub("ngưỡng cấu hình", s)
+    s = _CAP_BACH_RE.sub("cấp bách", s)
+    for old, new in _PUBLIC_INTERNAL_REPLACEMENTS:
+        if old in s:
+            s = s.replace(old, new)
     s = _ADR_INLINE_RE.sub("theo chuẩn đa trường phái", s)
     s = _ADR_REF_RE.sub("", s)
     s = _ADR_WORD_RE.sub("chuẩn học thuật", s)
     s = _PR_REF_RE.sub("", s)
-    s = _ENGINE_PATH_RE.sub("", s)
     s = _COMPOUND_RULE_ID_RE.sub("", s)
     s = _ORD_ID_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
@@ -137,6 +196,33 @@ def _clean_public_overview_text(text: str) -> str:
     s = re.sub(r"\(\s*,\s*", "(", s)
     s = re.sub(r"\(\s*\)", "", s)
     s = re.sub(r"(?<=\S)\s+([.,;:])", r"\1", s)
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    s = s.replace("Đông Y đợt biên soạn Nội Kinh", "Đông Y Nội Kinh")
+    s = s.replace("vòng vòng 12 chi", "vòng 12 chi")
+    s = s.replace("bất đồng mẫu Canh/Nhâm=true", "có bất đồng mẫu Canh/Nhâm")
+    s = s.replace("khi bất đồng mẫu Canh/Nhâm", "khi có bất đồng mẫu Canh/Nhâm")
+    s = s.replace("trong engine.", "trong bộ tính toán.")
+    s = s.replace("bản engine hiện ghi rõ", "bộ tính toán hiện ghi rõ")
+    s = s.replace("trong engine lịch pháp", "trong bộ tính toán lịch pháp")
+    s = s.replace("do_sang_toan_thu_zh.json", "tư liệu đối chiếu độ sáng")
+    s = s.replace("so-di-ban-toan-thu-101.json", "sổ dị bản Toàn Thư (101 ca)")
+    s = s.replace("toan_thu_q3.json", "Tử Vi Đẩu Số Toàn Thư (Quyển 3)")
+    s = s.replace("tan_bien_cung.json", "bảng cung số Tân Biên")
+    s = s.replace("wiki.sqlite3", "kho điều văn")
+    if "ma=" in s:
+        s = re.sub(r"\bma=\d+,\s*", "", s)
+    s = s.replace("hồ sơ số liệu nội bộ/2/3.json", "hồ sơ số liệu thực chứng")
+    s = s.replace("hồ sơ số liệu nội bộ.json", "hồ sơ số liệu thực chứng")
+    s = s.replace("bảng khảo sát 22 tệp sách ở", "bảng khảo sát 22 tệp sách tham chiếu.")
+    s = s.replace("5 bảng PHAI trong (riêng Tân", "5 bảng phái (riêng Tân")
+    s = s.replace("23 cặp ngưỡng cấu hình trong.", "23 cặp ngưỡng cấu hình.")
+    s = s.replace("hệ khớp lá số.ngưỡng cấu hình", "hệ khớp lá số (ngưỡng cấu hình)")
+    s = s.replace("Kiểm tra bằng và", "Kiểm tra tự động.")
+    s = s.replace("theo và hồ sơ số liệu thực chứng", "theo hồ sơ số liệu thực chứng")
+    s = s.replace("qua và hồ sơ số liệu thực chứng", "qua hồ sơ số liệu thực chứng")
+    s = s.replace("và kiểm chứng.", "và kiểm chứng tự động.")
+    s = s.replace("(nhóm nghiên cứu Bát Tự &.", "(nhóm nghiên cứu Bát Tự).")
+    s = s.replace("trực tiếp tại.", "trực tiếp tại kho đối chiếu nội bộ.")
     s = re.sub(r"(?<![.\d])\.\.(?![.\d])", ".", s)
     if "·" in s:
         s = " · ".join(p.strip() for p in s.split("·") if p.strip())

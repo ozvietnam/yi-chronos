@@ -6091,32 +6091,31 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
     với chữ 七杀 và Tử Bình với chữ 七殺), pass `school` để ưu tiên school đó.
     """
     from engine.yi_wiki import get_store
-    from engine.yi_wiki.store import _dec
+    from engine.yi_wiki.store import _dec, resolve_public_concept_name
     s = get_store()
+    lookup_names: list[str] = [name]
+    alias_raw = resolve_public_concept_name(name)
+    if alias_raw != name and alias_raw not in lookup_names:
+        lookup_names.append(alias_raw)
+    if name.strip() and not name.strip().casefold().endswith(" dataset"):
+        ds_name = f"{name} dataset"
+        if ds_name not in lookup_names:
+            lookup_names.append(ds_name)
     with s._conn() as conn:
         row = None
-        if school:
-            row = conn.execute(
-                "SELECT * FROM concept_index WHERE canonical_vi=? AND school=? ORDER BY concept_id LIMIT 1",
-                (name, school),
-            ).fetchone()
-        if row is None:
-            row = conn.execute(
-                "SELECT * FROM concept_index WHERE canonical_vi=? ORDER BY concept_id LIMIT 1",
-                (name,),
-            ).fetchone()
-        if row is None and name.strip() and not name.strip().casefold().endswith(" dataset"):
-            dataset_name = f"{name} dataset"
+        for cand in lookup_names:
             if school:
                 row = conn.execute(
                     "SELECT * FROM concept_index WHERE canonical_vi=? AND school=? ORDER BY concept_id LIMIT 1",
-                    (dataset_name, school),
+                    (cand, school),
                 ).fetchone()
             if row is None:
                 row = conn.execute(
                     "SELECT * FROM concept_index WHERE canonical_vi=? ORDER BY concept_id LIMIT 1",
-                    (dataset_name,),
+                    (cand,),
                 ).fetchone()
+            if row is not None:
+                break
     if not row:
         return {"status": "not_found"}
     from engine.yi_wiki.store import filter_public_concepts

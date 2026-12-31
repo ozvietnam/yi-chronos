@@ -43,7 +43,7 @@ const LICENSE_LABEL = {
   "PUBLIC-DOMAIN": "Tư liệu công cộng",
 };
 
-const INTERNAL_TOKEN_RE = /\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN)\b/i;
+const INTERNAL_TOKEN_RE = /(?:urn:yi:repo:|\b(?:ADR-\d+|rule-[a-z0-9-]+|W\d{2}|PUBLIC-DOMAIN|_CAP_[A-Z0-9_]+)\b|(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)\b)/i;
 
 function formatRole(raw) {
   const s = String(raw || "").trim();
@@ -73,6 +73,11 @@ function cleanClauseTokens(text) {
     .replace(/trong W\d{2}\.\.W\d{2}/gi, "trong kho tư liệu")
     .replace(/\bW\d{2}\.\.W\d{2}\b/gi, "kho tư liệu")
     .replace(/\bW\d{2}\b/gi, "")
+    .replace(/(?:urn:yi:repo:|(?<![/a-z0-9_.-]))(?:engine|data|docs|scripts)\/[a-z0-9_/.-]+(?::L\d+(?:-L\d+)?)?/gi, "")
+    .replace(/urn:yi:repo:[a-z0-9_/.-]*(?::L\d+(?:-L\d+)?)?/gi, "")
+    .replace(/(?<![a-z0-9_-])[a-z0-9_-]+\.(?:py|md)(?::L\d+(?:-L\d+)?)?\b/gi, "")
+    .replace(/\b_CAP_[A-Z0-9_]+\b/g, "ngưỡng cấu hình")
+    .replace(/\btrả None\b/g, "để trống")
     .replace(/ {2,}/g, " ")
     .replace(/ ([:;,.])/g, "$1")
     .replace(/\( /g, "(")
