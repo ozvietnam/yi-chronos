@@ -50,6 +50,9 @@ describe("FourCycleKhiSac — 4 chu kỳ động Khí Sắc (Băng Giám ch.7)",
     const src = fs.readFileSync(path.resolve(__dirname, "FourCycleKhiSac.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(src).toContain("prefers-reduced-motion: reduce");
+    expect(src).toMatch(/\.fc-tab\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/\.fc-phase\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toContain(":focus-visible");
 
     app.unmount();
     host.remove();

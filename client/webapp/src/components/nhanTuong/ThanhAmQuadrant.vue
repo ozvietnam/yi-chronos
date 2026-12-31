@@ -317,7 +317,11 @@ function applyPreset(preset) {
   gap: 6px;
 }
 .taq-chip {
-  padding: 5px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
@@ -510,5 +514,12 @@ function applyPreset(preset) {
   font-size: 0.71rem;
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
+}
+@media (prefers-reduced-motion: reduce) {
+  .taq-dot,
+  .taq-halo,
+  .taq-wave-path {
+    transition: none;
+  }
 }
 </style>

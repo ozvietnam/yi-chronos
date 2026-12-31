@@ -70,6 +70,10 @@ describe("ThanhAmQuadrant", () => {
     expect(host.textContent).toContain("Số đo vừa xong · Thanh 32 · Âm 79");
     expect(host.textContent).toContain("Nhẹ tiếng & Lắng sâu");
 
+    const src = readFileSync(resolve(__dirname, "ThanhAmQuadrant.vue"), "utf-8");
+    expect(src).toMatch(/\.taq-chip\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toContain("prefers-reduced-motion: reduce");
+
     app.unmount();
     host.remove();
   });
