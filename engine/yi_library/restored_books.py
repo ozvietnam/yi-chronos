@@ -225,6 +225,7 @@ BOOK_TITLES = {
     "nhan-tuong-nhan-luan-dai-thong-phu-pd": "Nhân Luân Đại Thống Phú — Khâm Định Tứ Khố Toàn Thư (Trương Hành Giản & Tiết Diên Niên)",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Ngọc Quản Chiếu Thần Cục — Khâm Định Tứ Khố Toàn Thư (Tống Tề Khưu · Kỷ Quân đề yếu)",
     "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nguyệt Ba Đỗng Trung Ký — Khâm Định Tứ Khố Toàn Thư (Chín thiên cổ · Kỷ Quân đề yếu)",
+    "nhan-tuong-darwin-bieu-cam-1872-pd": "Biểu cảm Cảm xúc ở Người — Charles Darwin (1872 / ấn bản 1899 · Gutenberg #1227)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -299,6 +300,7 @@ BOOK_CATEGORIES = {
     "nhan-tuong-nhan-luan-dai-thong-phu-pd": "Nhân Tướng Học",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Nhân Tướng Học",
     "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nhân Tướng Học",
+    "nhan-tuong-darwin-bieu-cam-1872-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
