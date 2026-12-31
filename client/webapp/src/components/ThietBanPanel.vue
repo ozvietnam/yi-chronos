@@ -6,6 +6,13 @@ import { muiDangNhap } from "../lib/dongHo.js";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import GioDongHo from "./GioDongHo.vue";
 
+const NGUON_PHU_MAU_LABEL = {
+  hien: "chính văn",
+  phuc_than: "phục thần",
+};
+function formatNguonPhuMau(val) {
+  return NGUON_PHU_MAU_LABEL[val] || val || "chính văn";
+}
 const now = new Date();
 const hai = (n) => String(n ?? "").padStart(2, "0");
 const defaultBirth = `${now.getFullYear()}-${hai(now.getMonth() + 1)}-${hai(now.getDate())}T08:30`;
@@ -360,7 +367,7 @@ async function runSearch() {
         </div>
       </div>
       <p v-else-if="lapSo.ban_menh?.ghi_chu" class="tb-muted">{{ lapSo.ban_menh.ghi_chu }}</p>
-      <p v-if="lapSo.ban_menh?.paradigm" class="tb-muted">{{ lapSo.ban_menh.paradigm }}</p>
+      <p v-if="lapSo.ban_menh?.nguyen_tac || lapSo.ban_menh?.paradigm" class="tb-muted">{{ lapSo.ban_menh.nguyen_tac || lapSo.ban_menh.paradigm }}</p>
       <details class="tb-raw-toggle">
         <summary>Xem dữ liệu gốc (dành cho đối chiếu kỹ thuật)</summary>
         <pre class="tb-json">{{ JSON.stringify(lapSo.ban_menh, null, 2) }}</pre>
@@ -370,7 +377,7 @@ async function runSearch() {
     <div v-if="activeTab === 'kao-khac' && kaoKhac" class="tb-result">
       <h3>Kết quả Khảo Khắc (考刻)</h3>
       <p><strong>Trụ năm:</strong> {{ kaoKhac.nam_tru }} · <strong>Quẻ:</strong> {{ kaoKhac.que }} · <strong>Trạng thái:</strong> {{ kaoKhac.ket_qua }}</p>
-      <p v-if="kaoKhac.sinh_tieu_du_doan"><strong>Hào Phụ Mẫu dự đoán:</strong> {{ kaoKhac.sinh_tieu_du_doan }} ({{ kaoKhac.nguon_phu_mau }})</p>
+      <p v-if="kaoKhac.sinh_tieu_du_doan"><strong>Hào Phụ Mẫu dự đoán:</strong> {{ kaoKhac.sinh_tieu_du_doan }} ({{ formatNguonPhuMau(kaoKhac.nguon_phu_mau) }})</p>
       <div v-if="kaoKhac.cha || kaoKhac.me" class="tb-dv-list">
         <div v-if="kaoKhac.cha" class="tb-dv-item">
           <span class="tb-dv-tag">Cha</span>
@@ -399,6 +406,7 @@ async function runSearch() {
           <span class="tb-dv-tag">{{ q.tru }} · {{ q.que }}</span>
           <div class="tb-dv-body">
             <div v-if="q.vi" class="tb-dv-vi">{{ q.vi }}</div>
+            <div v-else class="tb-muted">Bản dịch tiếng Việt đang chờ đối chiếu — tạm hiển thị nguyên văn Hán tự.</div>
             <div v-if="q.dieu_van" :class="q.vi ? 'tb-dv-orig' : 'tb-zh'">{{ q.dieu_van }}</div>
           </div>
           <span v-if="q.so != null" class="tb-dv-num">#{{ q.so }}</span>

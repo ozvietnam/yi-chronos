@@ -24,7 +24,7 @@ beforeEach(() => {
         ket_qua: "khớp",
         sinh_tieu_du_doan: "蛇 (Rắn)",
         nguon_phu_mau: "hien",
-        adr_0002_note: "Ghi chú ADR-0002",
+        adr_0002_note: "Lưu ý học thuật: sơ khắc chưa dò ±khắc.",
       });
     }
     if (String(url).startsWith("/api/thiet-ban/verse/")) {
@@ -245,4 +245,46 @@ it("đồng bộ ngày giờ sinh từ activeBirthDatetime, Việt hóa huy hi�
     expect(src).toContain(`"${ch}"`);
   }
   vi.doUnmock("../stores/userDataStore.js");
+});
+
+it("Ca 304d: hiển thị nhãn Việt cho nguon_phu_mau và ghi chú chờ dịch khi thiếu vi", async () => {
+  vi.stubGlobal("fetch", vi.fn((url) => {
+    if (String(url).startsWith("/api/gio-sinh/doi-gio")) {
+      return tra({ tru: 0, can_hoi: false, lua_chon: [], khac: [], lap_la: "1988-06-05T23:30" });
+    }
+    if (String(url) === "/api/thiet-ban/stats") return tra({ total: 12009 });
+    if (String(url) === "/api/thiet-ban/kao-khac") {
+      return tra({
+        nam_tru: "Mậu Thìn",
+        que: "Thiên Thủy Tụng",
+        ket_qua: "khớp",
+        sinh_tieu_du_doan: "龙 (Rồng)",
+        nguon_phu_mau: "hien",
+        adr_0002_note: "Lưu ý học thuật: ở sơ khắc chưa dò ±khắc.",
+      });
+    }
+    if (String(url) === "/api/thiet-ban/bat-quai-gia-tac") {
+      return tra({
+        quai: [{ tru: "năm", que: "Tiết", so: 1353, dieu_van: "深谋远虑，多作敢为。", vi: null }],
+      });
+    }
+    return tra({});
+  }));
+
+  await mountPanel();
+  const tabs = Array.from(host.querySelectorAll("button"));
+  tabs.find((b) => b.textContent.includes("Khảo Khắc"))?.click();
+  await cho();
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  expect(host.textContent).toContain("(chính văn)");
+  expect(host.textContent).not.toContain("(hien)");
+  expect(host.textContent).not.toContain("ADR-0002");
+
+  const tabs2 = Array.from(host.querySelectorAll("button"));
+  tabs2.find((b) => b.textContent.includes("Bát Quái Gia Tắc"))?.click();
+  await cho();
+  host.querySelector("button.tb-run-btn")?.click();
+  await cho();
+  expect(host.textContent).toContain("Bản dịch tiếng Việt đang chờ đối chiếu");
 });

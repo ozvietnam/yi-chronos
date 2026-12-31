@@ -95,7 +95,7 @@ def _flu(mat_so: int) -> str | None:
 
 
 _ADR0002_KHAO_KHAC_NOTE = (
-    "Ghi chú ADR-0002: ở sơ khắc (đơn nhất trụ năm, chưa dò ±khắc), bốn chi "
+    "Lưu ý học thuật: ở sơ khắc (đơn nhất trụ năm, chưa dò ±khắc), bốn chi "
     "Dần/Mão/Thân/Dậu thường không xuất hiện từ hào hiện — thuộc bước dò sâu ±khắc."
 )
 
@@ -125,8 +125,8 @@ def kao_khac_cha_me(year_can: str, year_chi: str) -> dict:
                "vi": f"Mẹ sinh năm {ZODIAC[pm]} mới hợp.",
                "dieu_van_corpus": _flu(ms)},
         "adr_0002_note": _ADR0002_KHAO_KHAC_NOTE,
-        "_phap": "乾坤流度数法 (考刻 初刻). 男命khớp 乾(cha) trước, 女命khớp 坤(mẹ) trước. "
-                 "Câu CHUẨN tái dựng theo pattern sách (vùng 条文 này thiếu trong scan).",
+        "_phap": "乾坤流度数法 (考刻 初刻). 男命 khớp 乾(cha) trước, 女命 khớp 坤(mẹ) trước. "
+                 "Câu chuẩn tái dựng theo khuôn sách (phần điều văn này khuyết trong bản chụp).",
     }
 
 
