@@ -15,7 +15,7 @@ Toán Học Thược là kiệt tác **đồ chú giải toàn bộ Cửu Chươ
 # Quyển 1 (11.071 chữ): Phương điền Thượng — Hình phẳng đường thẳng
 
 Phần mở đầu *Phương điền* (**10.222 chữ Hán** chính văn + **849 chữ Hán** *Phàm lệ*, tổng **11.071 chữ / 804 dòng**) chuyên về **hình phẳng tạo bởi đường thẳng** (*Phương điền thượng, trực tuyến loại*), gồm **57 điều tắc (ngũ thập thất tắc)**:
-- **Hệ thống ký hiệu hình học (Phàm lệ 14 điều, 74 dòng — dài nhất 6 quyển):** Ngay điều 1, Đỗ Tri Canh quy định dùng **Thiên can (Giáp, Ất, Bính, Đinh)** để đánh dấu đỉnh và cạnh; hết dùng sang **Địa chi (Tý, Sửu)**, hết nữa dùng **tên quẻ (Càn, Khôn)**! Để tránh nhầm lẫn góc chung, ông đặt hẳn quy tắc đọc **ba chữ liên tiếp** (*ví dụ góc Dần Quý Sửu*), lấy chữ giữa làm đỉnh góc. Điều 2 định nghĩa rạch ròi *phương hình, trực hình, tượng mục hình (hình bình hành), tà phương hình*.
+- **Hệ thống ký hiệu hình học (Phàm lệ 14 điều, 74 dòng — dài nhất 6 quyển):** Ngay điều 1, Đỗ Tri Canh quy định dùng **Thiên can (Giáp, Ất, Bính, Đinh)** để đánh dấu đỉnh và cạnh; hết dùng sang **Địa chi (Tý, Sửu)**, hết nữa dùng **tên quẻ (Càn, Khôn)**! Để tránh nhầm lẫn góc chung, ông đặt hẳn quy tắc đọc **ba chữ liên tiếp** (*ví dụ góc Dần Quý Sửu*), lấy chữ giữa làm đỉnh góc. Điều 2 định nghĩa rạch ròi *phương hình, trực hình, tượng mục hình (hình thoi hoặc hình bình hành), tà phương hình*.
 - **Kết nối thẳng với hình học phương Tây:** Trong 57 tắc đo diện tích và chia hình (*ruộng mẫu, chữ nhật, vuông, tam giác, hình thang, hình bình hành gắn nhãn Tây pháp* ở điều 8), tác giả lồng luôn **khai căn bậc hai** (*khai bình phương*, điều 10), tìm đường chéo và **cắt góc tam giác vuông trong hình chữ nhật – hình thang** (điều 37–57).
 - **Kỷ luật chứng minh từng bước:** Dưới mỗi bài toán, Đỗ Tri Canh luôn đặt rõ đồ hình bên cạnh phép giải rồi mới cắt ghép chuyển về hình chữ nhật hoặc tam giác quen thuộc, khiến người mới học tự kiểm tra được ngay từng bước mà không cần học vẹt khẩu quyết.
 
@@ -45,9 +45,9 @@ Phần sau của *Phương điền* (**10.862 chữ Hán** chính văn + **245 c
 <!-- page 5 -->
 # Quyển 4 (12.297 chữ): Thiếu quảng — Hình khối ba chiều (Quyển lớn nhất)
 
-Đây là **quyển dày nhất trong trọn bộ 6 quyển** (**11.811 chữ Hán** chính văn + **486 chữ Hán** *Phàm lệ*, tổng **12.297 chữ / 847 dòng**), mang tên chương **Thiếu quảng** nhưng thực chất xây dựng **trọn vẹn hình học không gian ba chiều (hệ Thể)** qua **48 điều tắc**:
+Đây là **quyển dày nhất trong trọn bộ 6 quyển** (**11.811 chữ Hán** chính văn + **486 chữ Hán** *Phàm lệ*, tổng **12.297 chữ / 847 dòng**), mang tên chương **Thiếu quảng** nhưng thực chất xây dựng **trọn vẹn hình học không gian ba chiều (hệ Thể)** với **mục lục 49 điều tắc** (*chính văn số hóa dừng giữa điều 48, thiếu điều 49*):
 - **Từ điển hình khối ngay trong Phàm lệ:** Điều 1 định nghĩa *diện (trên)* và *để (đưới)* có dài rộng không dày mỏng nên diện tích là *bình tích*. Điều 3 phân loại rành mạch: *lập phương, phương thể, trực thể (hình hộp chữ nhật), tiệm đổ (lăng trụ tam giác vuông), sô nghiêu (hình mái nhà), chùy thể (hình chóp)*, **hỗn thể (hình cầu tròn và bầu dục)** và *duệ tích (hình nêm)*.
-- **Tổng hợp hình học Đông – Tây trong 48 điều tắc:** Từ *lập phương* (1), *trực thể* (2), *tiệm đổ* (3), *sô nghiêu* (4), các lăng trụ **5, 6, 8, 9, 12 cạnh** (6–7), đến *trụ tròn* (8), *hình bầu dục Tăng 9*, *cung tên Tăng 10*, *hình chóp* (11), và nổi bật nhất là **điều 13 gắn nhãn Tây pháp: tính thể tích quả cầu tròn bằng hai cách** (*hỗn viên cầu tích nhị pháp*).
+- **Tổng hợp hình học Đông – Tây trong 49 điều mục lục (đọc tới điều 48):** Từ *lập phương* (1), *trực thể* (2), *tiệm đổ* (3), *sô nghiêu* (4), các lăng trụ **5, 6, 8, 9, 12 cạnh** (6–7), đến *trụ tròn* (8), *hình bầu dục Tăng 9*, *cung tên Tăng 10*, *hình chóp* (11), và nổi bật nhất là **điều 13 gắn nhãn Tây pháp: tính thể tích quả cầu tròn bằng hai cách** (*hỗn viên cầu tích nhị pháp*). Ghi chú văn bản học: chính văn bản số hóa dừng ngang giữa điều 48 (*lục quy chi đắc bát thập*), khuyết đoạn cuối và điều 49 (*tam giác duệ diện đôi cầu tích*).
 - **Kết nối với thuật toán công trình:** Cách gọi tên rạch ròi từng khối lăng trụ và chóp ở đây chính là kho từ điển trực tiếp để sang *Quyển 5 — Thương công*, Đỗ Tri Canh giải quyết ngay bài toán đê đập chỉ bằng một câu trích ngược *xem Quyển 4 điều 17*.
 
 ---
@@ -60,8 +60,8 @@ Phần ứng dụng lớn này được *Tứ Khố* chia cực kỳ quy củ th
 | Phân mục trong Quyển 5 | Chương Cửu Chương | Quy mô bản số hóa | Nội dung và ví dụ tiêu biểu |
 | --- | --- | --- | --- |
 | *Thượng chi Thượng* | *Thương công* (8 tắc) | 1.223 chữ / 85 dòng | Đắp đê động thổ dài **7.200 thước** (*trên 8, dưới 30, cao 40*) = **5.472.000 thước khối**; mỗi phu 8 thước/ngày cần **684.000 phu** |
-| *Thượng chi Hạ* | *Quân thâu* | 1.633 chữ / 98 dòng | Ba hộ *Giáp 80 mẫu, Ất 60 mẫu, Bính 40 mẫu* chia **360 ngày sai dịch** theo tỷ lệ ruộng |
-| *Hạ chi Thượng* | *Doanh nục* (9 tắc) | 3.102 chữ / 202 dòng | Góp mua chung: *góp 7 lượng dư 6 lượng; góp 5 lượng vừa đủ* — nhân chéo ra **giá vật 30 lượng**, **3 người** |
+| *Thượng chi Hạ* | *Quân thâu* (7 tắc) | 1.633 chữ / 98 dòng | Ba hộ *Giáp 80 mẫu, Ất 60 mẫu, Bính 40 mẫu* chia **360 ngày sai dịch** theo tỷ lệ ruộng |
+| *Hạ chi Thượng* | *Doanh nục* (8 tắc) | 3.102 chữ / 202 dòng | Góp mua chung: *góp 7 lượng dư 6 lượng; góp 5 lượng vừa đủ* — *vật thực 30 chia hiệu 2* ra **giá vật 15 lượng**, **3 người** |
 | *Hạ chi Hạ* | *Phương trình* (9 tắc) | 5.291 chữ / 335 dòng | Hệ tuyến tính **nhị sắc trở lên** khử ẩn có đối dấu âm – dương |
 
 - **Quy luật giao hoán phân số trong Phàm lệ Quyển 5:** Đỗ Tri Canh chứng minh bằng ví dụ cụ thể *Giáp = 12, Ất = 3/4 của Giáp (9), Bính = 2/3 của Giáp (8)* thì *Bính × Ất = 72 = Ất × Bính*, làm nền trực quan cho phép **khử ẩn hai phương trình** ở *Hạ chi Hạ* (*3 thạch lúa + 2 thạch đậu = 8 lượng 2 tiền 4 phân; 4 thạch lúa + 5 thạch đậu = 12 lượng 2 tiền; trừ chéo còn 7 thạch đậu = 3,64 lượng, suy ra đậu 5 tiền 2 phân mỗi thạch*).
@@ -102,7 +102,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ toán học nòng cốt tr�
 | *Phương điền Thượng* (57 tắc) | Quyển 1 (11.071 chữ) | Đo diện tích hình thẳng (*trực tuyến*), gồm *Tây pháp* | Khai căn bậc hai và cắt góc tam giác vuông |
 | *Phương điền Hạ* (40 tắc) | Quyển 2 (11.107 chữ) | Hình tròn và vành khuyên (*khúc tuyến*), có mục *Tăng* | Giải ngược diện tích, chu vi và độ rộng vành |
 | *Túc bố* và *Suy phân* (18 tắc) | Q.3 *Thượng – Hạ* (8.551 chữ) | Mua bán đổi gạo (*35 thạch*) và chia bậc thang (*121,175 lượng*) | Kèm *Phụ lục Phân pháp* (40/3 và rút gọn 42/98) |
-| *Tiệm đổ* và *Sô nghiêu* | Q.4 *Phàm lệ*, điều 3 | Lăng trụ tam giác vuông và hình mái nhà ba chiều | Nằm trong **48 điều tắc** khối đặc (*Quyển dày nhất*) |
+| *Tiệm đổ* và *Sô nghiêu* | Q.4 *Phàm lệ*, điều 3 | Lăng trụ tam giác vuông và hình mái nhà ba chiều | Nằm trong **49 điều mục lục** (*bản số hóa dừng giữa điều 48*) |
 | *Hỗn viên cầu tích* (*Tây pháp*) | Q.4, điều 13 | Tính thể tích quả cầu tròn bằng hai cách | Khối 3D nâng cao cùng hình bầu dục và cung tên |
 | *Thương công* (*đê 7.200 thước*) | Q.5 *Thượng chi Thượng* | Đắp đê **5.472.000 thước khối**, tính ra **684.000 phu** | Kết nối thẳng với phép tính khối lượng Quyển 4 |
 | *Nhị sắc phương trình* | Q.5 *Hạ chi Hạ*, điều 1 | Khử cột lúa hai phương trình: *đậu = 5 tiền 2 phân* | Mở đầu 9 điều tắc hệ tuyến tính âm dương |
@@ -121,7 +121,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 1 (*Phàm lệ + 57 tắc*) | 11.071 chữ | 804 dòng | *Phương điền Thượng* — đường thẳng (*Phàm lệ* 849/74; chính văn 10.222/730) |
 | Quyển 2 (*Phàm lệ + 40 tắc*) | 11.107 chữ | 724 dòng | *Phương điền Hạ* — đường cong tròn và vành (*Phàm lệ* 245/26; chính văn 10.862/698) |
 | Quyển 3 (*5 tệp nhỏ*) | 10.344 chữ | 711 dòng | *Mục lục* (405/59), *Phàm lệ* (597/41), *Túc bố* (2.932/216), *Suy phân* (5.619/340), *Phụ Phân pháp* (791/55) |
-| Quyển 4 (*Phàm lệ + 48 tắc*) | 12.297 chữ | 847 dòng | *Thiếu quảng* — hình khối 3D (*Phàm lệ* 486/43; chính văn 11.811/804 — quyển lớn nhất) |
+| Quyển 4 (*Phàm lệ + mục lục 49 tắc*) | 12.297 chữ | 847 dòng | *Thiếu quảng* — hình khối 3D (*Phàm lệ* 486/43; chính văn 11.811/804 — dừng giữa điều 48) |
 | Quyển 5 (*6 tệp nhỏ*) | 11.915 chữ | 791 dòng | *Mục lục* (316/43), *Phàm lệ* (350/28), *Thương công* (1.223/85), *Quân thâu* (1.633/98), *Doanh nục* (3.102/202), *Phương trình* (5.291/335) |
 | Quyển 6 (*Phàm lệ + 40 tắc*) | 8.744 chữ | 667 dòng | *Câu cổ* (*Phàm lệ* 266/25; chính văn 8.478/642) |
 | **Tổng cộng** | **65.732 chữ** | **4.561 dòng** | **Trọn bộ 6 quyển Đồ chú Cửu Chương theo Tuyến – Diện – Thể** |
