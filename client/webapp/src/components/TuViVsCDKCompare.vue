@@ -50,10 +50,16 @@ async function loadCharts() {
       : muiCua(birth);
     // TVĐS cast: only accept birth_datetime_local direct (no person_key)
     const tuviPayload = { birth_datetime_local: birth, timezone, gender };
-    // CDK cast + eval: accept person_key OR birth
-    const cdkPayload = person.person_key
-      ? { person_key: person.person_key }
-      : { birth_datetime_local: birth, gender, timezone, name: person.name || 'Người' };
+    // CDK cast + eval: ưu tiên kèm birth_datetime_local + timezone để khách không bị 401 và ăn ngay muiCua phiên
+    const cdkPayload = birth
+      ? {
+          birth_datetime_local: birth,
+          gender,
+          timezone,
+          name: person.name || 'Người',
+          ...(person.person_key ? { person_key: person.person_key } : {}),
+        }
+      : { person_key: person.person_key };
     const tuviOpts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(tuviPayload) };
     const cdkOpts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(cdkPayload) };
     const [tuviResp, cdkResp, evalResp] = await Promise.all([
