@@ -24,7 +24,7 @@ def test_tam_thuc_tong_hop_manifest_and_pdf() -> None:
 
     for tok in ("$", "***", "ADR-", "Iron Rule", "PUBLIC-DOMAIN", "dân số", "/Users/", "/private/",
                 "strata12_ratchet", "W-STRATA-", "wiki.sqlite3", "ghi_chu_phap", "_thiep_hai_depth",
-                ".py", ".json", ".vue", "tỷ lệ nền (tỷ lệ nền)", "bản bản", "ẤТ"):
+                ".py", ".json", ".vue", "tỷ lệ nền (tỷ lệ nền)", "bản bản", "chiều xét chiều xét", " :", "ẤТ"):
         assert tok not in content, f"Rò chuỗi nội bộ trong content.md: {tok}"
     for i, ln in enumerate(content.splitlines(), 1):
         s = re.sub(r"`[^`]*`", "", ln)

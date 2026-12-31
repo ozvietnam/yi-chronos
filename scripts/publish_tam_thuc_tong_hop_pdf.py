@@ -26,7 +26,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v1.0
 
 Ấn bản này hợp nhất **2 chuyên khảo thực chứng** của *Viện Nghiên Cứu Thực Chứng · YI-Chronos* về hai cổ môn lịch số trong **Tam Thức**: **Đại Lục Nhâm** (*720* khóa, toàn không gian *8.640* bàn, *10* nhánh của *9 Tông Môn*) và **Thái Ất Thần Số** (*72* cục, trọn kỷ nguyên *360* năm *1864–2223* kèm ảnh chụp năm *2026 Bính Ngọ* và *2027 Đinh Mùi*), đồng thời nối mạch tổng quan sang *Thiết Bản Thần Số* (*18.767* điều văn, *60/60* trụ năm *Khảo Khắc*).
 
-> **Lưu ý cập nhật sau kiểm toán gốc:** Sau các bản vá chuẩn hóa chữ Việt tổ hợp (`NFD`) và biến thể `'Tị' → 'Tỵ'` trên toàn bộ động cơ Tam Thức, phép lập bàn Đại Lục Nhâm đã nhận sạch mọi biến thể nhập tay mà không bỏ sót Địa Chi *Tỵ*; giao diện web cũng đã hiển thị minh bạch tỷ lệ nền `720 → 623` và `360 = 5 × 72`.
+> **Lưu ý cập nhật sau kiểm toán gốc:** Sau các bản vá chuẩn hóa chữ Việt tổ hợp (`NFD`) và biến thể `'Tị' → 'Tỵ'` trên toàn bộ động cơ Tam Thức, phép lập bàn Đại Lục Nhâm đã nhận sạch mọi biến thể nhập tay mà không bỏ sót Địa Chi *Tỵ*; giao diện web cũng đã hiển thị minh bạch tỷ lệ nền `720 → 623` và `360 = 5×72`.
 
 ## Bốn phát hiện trụ cột
 
@@ -146,22 +146,30 @@ def _clean_reader_pass(md: str) -> str:
         if "Tất cả SVG" in ln and "image_schema" in ln:
             continue
         for src_tok, dst_tok in (
+            (" (`ADR-0002`)", ""),
             ("(`ADR-0002`)", ""),
+            (" (`engine/tam_thuc/dai_luc_nham.py`)", ""),
             ("(`engine/tam_thuc/dai_luc_nham.py`)", ""),
+            (" (`engine/tam_thuc/thai_at.py`)", ""),
             ("(`engine/tam_thuc/thai_at.py`)", ""),
             ("(`ThietBanPanel.vue` + `api/thiet_ban_tam_thuc_routes.py`)", "(giao diện Thiết Bản trên web)"),
             ("`engine/tam_thuc/`", "bộ tính Tam Thức"),
             ("`wiki.sqlite3` (chỉ-đọc `?mode=ro`)", "kho tư liệu cổ tịch (chỉ đọc)"),
-            ("`so_truyen_invariant_all_12_nguyet_tuong = true`", "bất biến hoàn toàn trên cả 12/12 Nguyệt Tướng"),
+            ("(`so_truyen_invariant_all_12_nguyet_tuong = true`)", "(đúng cho mọi *Nguyệt Tướng*)"),
+            ("`so_truyen_invariant_all_12_nguyet_tuong = true`", "đúng cho mọi *Nguyệt Tướng*"),
             ("`period_72_exact = true`", "lặp đúng sau 72 năm"),
             ("`period_24_exact = true`", "lặp đúng theo chu kỳ 24 năm"),
             ("`period_360_sync_with_60_hoa_giap = true`", "đồng bộ trọn 360 năm với 60 Hoa Giáp"),
+            ("**`exact_5x_72 = true`:**", "**Bội số chính xác `5 × 72`:**"),
             ("`exact_5x_72 = true`", "lặp chính xác gấp 5 lần chu kỳ 72 cục"),
+            ("chiều xét `_thiep_hai_depth` cho `thuong_khac_ha`", "chiều xét *thượng khắc hạ* trong *Thiệp Hại*"),
             ("`_thiep_hai_depth` cho `thuong_khac_ha`", "chiều xét *thượng khắc hạ* trong *Thiệp Hại*"),
+            (" (`ghi_chu_phap`)", ""),
             ("(`ghi_chu_phap`)", ""),
             ("`lcm(72, 60) = 360`", "bội chung nhỏ nhất của 72 và 60 là 360"),
             ("`cuc_72 = 37`", "cục 37"),
             ("`cuc_72 = 1`", "cục 1"),
+            ("**`thiet-ban-than-so-tujie`:**", "**Bản Đồ Giải:**"),
             ("`thiet-ban-than-so-tujie`", "bản Đồ Giải"),
             ("**`thiet-ban-than-so`:**", "**Thiết Bản Thần Số (bản chính):**"),
             ("`thiet-ban-than-so`", "Thiết Bản Thần Số (bản chính)"),
@@ -173,6 +181,9 @@ def _clean_reader_pass(md: str) -> str:
             ln = ln.replace(src_tok, dst_tok)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|vue|sqlite3)\b", r"\1", ln)
         ln = ln.replace("tỷ lệ nền (tỷ lệ nền)", "tỷ lệ nền")
+        ln = ln.replace("chiều xét chiều xét", "chiều xét")
+        ln = ln.replace(" :", ":")
+        ln = ln.replace("  —", " —")
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)
         cleaned_lines.append(ln)
 
