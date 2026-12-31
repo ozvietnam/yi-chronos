@@ -145,5 +145,5 @@ def kao_khac_khung(known_facts: dict | None = None) -> dict:
 NOT_IMPLEMENTED = (
     "Số điều văn cuối = base ± 秘数 → tra bảng 纳卦 8 集 (sách Anh CÓ chứa, page_idx 16+). "
     "Thiếu: (1) giá trị 秘数 từng loại (mọi nguồn TQ GIẤU), (2) ≥1 cặp kiểm (bát tự→số đã biết) "
-    "để validate. KHÔNG bịa số đóng đinh lên đời người. Xem docs/design/THIET-BAN-KHOI-SO.md."
+    "để đối chiếu. KHÔNG bịa số đóng đinh lên đời người. Xem docs/design/THIET-BAN-KHOI-SO.md."
 )
