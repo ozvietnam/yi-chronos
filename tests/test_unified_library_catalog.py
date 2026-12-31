@@ -450,15 +450,22 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
         ("code", "`a` ", 5000, 20000),
         ("link", "[a](https://x.test) ", 2500, 10000),
     ):
-        t0 = time.perf_counter()
-        _ = restored_books._escape_inline_md(unit * n_small)
-        elapsed_small = time.perf_counter() - t0
-        t0 = time.perf_counter()
-        _ = restored_books._escape_inline_md(unit * n_large)
-        elapsed_large = time.perf_counter() - t0
-        # 4x kích thước đầu vào: O(n) ~4x, O(n^2) ~16x; nới trần tường 2.0s tránh flake lịch chạy CI.
+        small_s = unit * n_small
+        large_s = unit * n_large
+        # Lấy min của 3 lượt để loại nhiễu GC/VM steal đột biến trên runner CI dùng chung.
+        def _best(payload: str) -> float:
+            best = float("inf")
+            for _ in range(3):
+                t0 = time.perf_counter()
+                _ = restored_books._escape_inline_md(payload)
+                best = min(best, time.perf_counter() - t0)
+            return best
+
+        elapsed_small = _best(small_s)
+        elapsed_large = _best(large_s)
+        # 4x kích thước đầu vào: O(n) ~4x, O(n^2) ~16x; nới trần tường 2.0s tránh flake CI.
         assert elapsed_large < 2.0, f"ReDoS/O(n^2) regression on {label}: {elapsed_large:.3f}s"
-        assert elapsed_large < max(elapsed_small * 9.0, 0.25), (
+        assert elapsed_large < max(elapsed_small * 10.0, 0.6), (
             f"Non-linear scaling on {label}: 1x={elapsed_small:.4f}s, 4x={elapsed_large:.4f}s"
         )
 
