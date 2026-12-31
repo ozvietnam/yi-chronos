@@ -32,8 +32,16 @@ def test_phu_the_hygiene_va_toan_canh_1728() -> None:
     assert hy["files_count"] == 7
     assert hy["total_self_harm_hits"] == 0
     assert hy["pair_combo_map_len"] == 24
-    assert hy["pair_combo_map_duplicated_exact"] is True
+    assert hy["pair_combo_map_shared_identity"] is True
+    assert hy["pair_combo_map_def_count_nen"] == 1
+    assert hy["pair_combo_map_def_count_trong_cung"] == 0
     assert tc["sample_total"] == 1728
     assert tc["total_rules_evaluated_seen"] == [56]
     assert sum(tc["overall_distribution"].values()) == 1728
     assert tc["rule_keys_counts"] == {"v2": 9, "v3": 34, "v4": 13}
+    assert tc["tu_tham_count"] == 0
+    mp = tc["multi_day_probe"]
+    assert mp["sample_total"] == 3360
+    assert mp["tu_tham_count"] == 32
+    assert mp["de_ngoai_tinh_fired_count"] == 11
+    assert "dễ ngoại tình" in mp["repro_case_ket_luan"]

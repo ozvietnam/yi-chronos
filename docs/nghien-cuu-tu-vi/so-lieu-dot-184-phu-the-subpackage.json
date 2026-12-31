@@ -6,7 +6,9 @@
     "total_lines": 4429,
     "total_self_harm_hits": 0,
     "pair_combo_map_len": 24,
-    "pair_combo_map_duplicated_exact": true,
+    "pair_combo_map_shared_identity": true,
+    "pair_combo_map_def_count_nen": 1,
+    "pair_combo_map_def_count_trong_cung": 0,
     "dieu_kien_counts": {
       "always_apply": 63,
       "gender_male_keys": 9,
@@ -19,49 +21,56 @@
         "bytes": 1038,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": false
       },
       "cung_lien_quan.py": {
         "lines": 305,
         "bytes": 16179,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": false
       },
       "dieu_kien.py": {
         "lines": 678,
         "bytes": 33325,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": false
       },
       "lien_cung.py": {
         "lines": 2016,
         "bytes": 87564,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": false
       },
       "nen.py": {
         "lines": 402,
         "bytes": 15436,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": true
+        "has_iron_rule_prose": true,
+        "has_iron_rule_key": true
       },
       "toan_canh.py": {
         "lines": 629,
         "bytes": 26478,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": false,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": false
       },
       "trong_cung.py": {
         "lines": 386,
         "bytes": 15688,
         "self_harm_hits": 0,
         "has_de_ngoai_tinh": true,
-        "has_iron_rule": false
+        "has_iron_rule_prose": false,
+        "has_iron_rule_key": true
       }
     }
   },
@@ -84,7 +93,16 @@
     "avg_rules_detected": 3.8756,
     "avg_score_cat": 1.8617,
     "avg_score_hung": 2.0139,
+    "tu_tham_count": 0,
     "de_ngoai_tinh_fired_count": 0,
-    "de_ngoai_tinh_fired_pct": 0.0
+    "de_ngoai_tinh_fired_pct": 0.0,
+    "multi_day_probe": {
+      "sample_total": 3360,
+      "sample_scope": "10_hoa_giap_dau_x_4_thang_x_7_ngay_x_12_gio_nam",
+      "tu_tham_count": 32,
+      "de_ngoai_tinh_fired_count": 11,
+      "de_ngoai_tinh_pct_of_tu_tham": 34.375,
+      "repro_case_ket_luan": "⚠ THIÊN DỤC TÌNH — trước hôn nhân nhiều sóng gió, sau dễ ngoại tình"
+    }
   }
 }
