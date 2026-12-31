@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-mengzi-tan-tam-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Tận Tâm Thượng (Mạnh Tử) về dưỡng tâm tỏa ra diện mạo, quan sát qua dòng hành động, môi trường nuôi đổi khí sắc và lựa chọn mỗi buổi sáng.",
+  "monographs": [
+    {
+      "slug": "jinxin-01-ton-tam-duong-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ tâm để nuôi gốc vững vàng",
+      "title_zh": "盡心上 · 存心養性",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "存其心，養其性，所以事天也",
+      "summary_vi": "Nền tảng cho toàn bộ hệ thống Hình < Khí < Thần < Tâm: giữ được sự tỉnh táo nơi tâm và chăm bồi bản chất thiện lành là gốc rễ bền lâu nhất (Thần cốt — 神骨 vững nên không chao đảo trước biến động).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dùng câu chữ cổ để tự soi nếp sống, không gắn hai chữ định mệnh vào ngoại hình cố định.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    },
+    {
+      "slug": "jinxin-02-phan-than-nhi-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tự soi lòng chân thành là niềm vui",
+      "title_zh": "盡心上 · 反身而誠",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "反身而誠，樂莫大焉",
+      "summary_vi": "Không phải sự tán dương bên ngoài, mà cảm giác nhẹ dạ khi quay lại tự xét thấy mình sống chân thành mới đem lại niềm vui bền lâu. Sự nhất quán ấy tự khắc làm ánh mắt và nét mặt dễ gần (Tình thái — 情態 an hòa).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi khi định đánh giá ai qua vẻ mặt, thử dừng lại một nhịp để xem mình hiểu bối cảnh của họ tới đâu.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    },
+    {
+      "slug": "jinxin-03-tuy-nhien-hien-dien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nếp sống hiền hòa tỏa ra diện mạo",
+      "title_zh": "盡心上 · 睟然見於面",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其生色也，睟然見於面、盎於背",
+      "summary_vi": "Câu kinh điển nhất về liên hệ Tâm → Thần → Khí → Hình: khi phẩm chất tốt đẹp lắng sâu trong tâm, nó tự nhiên hiện lên sắc mặt trong sáng, lưng vai vững chãi và cử chỉ thư thái không cần lời nói. Đối chiếu Marcus Aurelius (#46): tâm trí nhuộm màu cho thần thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khí sắc rạng rỡ không đến từ gồng ép cười xã giao; nó theo sau giấc ngủ đủ và tâm thái bình yên.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    },
+    {
+      "slug": "jinxin-04-quan-thuy-huu-thuat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Muốn xem dòng nước phải nhìn gợn sóng",
+      "title_zh": "盡心上 · 觀水有術",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "觀水有術，必觀其瀾",
+      "summary_vi": "Lời nhắc phương pháp quan sát rất khoa học: đừng kết luận từ một vũng nước tĩnh đứng yên; hãy nhìn cách nó chảy qua từng ghềnh đá — nghĩa là quan sát con người qua quá trình hành động và phản hồi dài ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh vội vàng kết luận tính cách qua một bức ảnh đơn lẻ chụp trong ánh sáng hay góc máy bất lợi.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    },
+    {
+      "slug": "jinxin-05-cu-di-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Môi trường sống nuôi đổi khí sắc",
+      "title_zh": "盡心上 · 居移氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "居移氣，養移體",
+      "summary_vi": "Phát hiện xã hội học vượt thời đại của Mạnh Tử: nơi ở, bạn bè, ánh sáng, nhịp làm việc làm thay đổi khí chất; còn cách ăn ngủ nuôi đổi thể trạng (Âm chủ liễm — 音主斂 cũng chịu ảnh hưởng từ không gian sống). Khí sắc hoàn toàn có thể đổi thay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Muốn đổi thần thái, dọn gọn góc làm việc và điều chỉnh giờ ngủ luôn nhanh và thực tế hơn mọi mẹo bề mặt.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    },
+    {
+      "slug": "jinxin-06-ke-minh-nhi-khoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lựa chọn nhỏ mỗi buổi sáng",
+      "title_zh": "盡心上 · 雞鳴而起",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2637007",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "雞鳴而起，孳孳為善者",
+      "summary_vi": "Lời khép giàu hy vọng cho cặp 23: ranh giới giữa người đáng tin và người ích kỷ không nằm trên xương mặt, mà nằm ngay ở điều mỗi người chăm chú làm từ lúc thức dậy sáng nay (Tâm & Ngôn hành tối thượng).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Tận Tâm Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, môi trường sinh hoạt và sự chân thành trong hành vi — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: bắt đầu buổi sáng bằng 5 phút mở cửa đón sáng tự nhiên và viết một việc tử tế sẽ làm.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Tận Tâm Thượng",
+        "foundational_axioms_vi": "Nhân nghĩa bám rễ trong tâm tự nhiên tỏa ra sắc mặt và tứ chi; hoàn cảnh sinh hoạt và thói quen nuôi dưỡng khí chất lâu dài.",
+        "polemical_target_vi": "Cách tách rời vẻ ngoài khỏi sự tu dưỡng bên trong hoặc coi khí sắc là bất biến suốt đời."
+      }
+    }
+  ]
+}
