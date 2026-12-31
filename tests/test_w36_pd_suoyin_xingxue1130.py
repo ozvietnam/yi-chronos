@@ -202,6 +202,7 @@ def test_w36_domain_accuracy_and_scholarly_notes() -> None:
         "Phần Thỉ Chi Nha",
         "cung Tý",
         "Động Vi",
+        "kim thỉ bạch",
         "Miếu Vượng",
         "Tam Minh Nhất Ám",
         "Nhị Minh Tam Ám",
@@ -209,5 +210,5 @@ def test_w36_domain_accuracy_and_scholarly_notes() -> None:
         "Thai Nguyên",
     ):
         assert req in xx, f"Missing marker in Xingxue1130: {req}"
-    for stale in ("Trần Hiền Sĩ", "Kim Trầm Thủy", "Phẩn Thỉ", "Định Quang Duệ"):
+    for stale in ("Trần Hiền Sĩ", "Kim Trầm Thủy", "Phẩn Thỉ", "Định Quang Duệ", "Nhu (Dương trung Âm):** Kim", "Cương (Âm trung Dương):** Hỏa Thổ"):
         assert stale not in xx, f"Stale error in Xingxue1130: {stale}"
