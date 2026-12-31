@@ -1,4 +1,4 @@
-# Báo cáo 37 — Nghiệm thu mốc **26/26 ấn phẩm** (`13` Á Đông + `13` Phương Tây) & chuỗi Đợt 138–143
+# Báo cáo 37 — Nghiệm thu mốc **26/26 ấn phẩm** (`13` Á Đông + `13` Phương Tây) & chuỗi Đợt 137–145
 
 > **Nguyên tắc nền tảng:** `Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`. Toàn bộ **26** ấn phẩm PDF là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`).
 
@@ -26,7 +26,7 @@
 | 138 | `#1107` (`8c7b58161`) | Thêm **vòng thở SVG đồng bộ 4–4–6** (`prefers-reduced-motion`, tương phản WCAG AA/AAA 3 theme) trong `VoiceBreathGuide.vue`. |
 | 139 | `#1108` (`440464704`) | Biên soạn & nhúng tường minh **ấn phẩm #25 *Luận Ngữ · Thái Bá Đệ Bát*** (`8 tr A5`, `331.832 B`, `6` chương). |
 | 140 | `#1109` (`f014fbd95`) | Biên soạn & nhúng tường minh **ấn phẩm #26 *Edward W. Scripture (1902)*** (`8 tr A5`, `200.819 B`, `6` chương; đã vá dấu `'` đóng OCR ở `scripture-05` và chú thích Nhóm 3/3 = 30 tệp). |
-| 141 | `#1122` | Nối trọn **`26/26` (`13Đ + 13T · 411 tr A5 · 12.725.439 B · 209 chương`)** và **13 cặp Đông–Tây** vào API, thư viện, giao diện và chia sẻ. |
+| 141 | `#1122` (`ea54c4c8d`) | Nối trọn **`26/26` (`13Đ + 13T · 411 tr A5 · 12.725.439 B · 209 chương`)** và **13 cặp Đông–Tây** vào API, thư viện, giao diện và chia sẻ. |
 | 142 | `#1111` (`ff4c2d0b2`) | Nâng `MythCheckQuiz.vue` `14 → 16` câu (lưới cân xứng `2×8`) phủ kín 13 cặp Đông–Tây (*Luận Ngữ* & *Scripture 1902*). |
 | 143 | `#1112` (`137c6c434`) | Thêm **đĩa vòng tròn 4 cung SVG tương tác** (hở sáng 8px, đồng bộ 2 chiều `aria-pressed`) trong `FourCycleKhiSac.vue`. |
 | 145 | `#1115` (`3b3f56a60`) | Biên soạn & nhúng tường minh **ấn phẩm #28 *Angelo Mosso (1896) · Sinh Lý Cảm Xúc*** (`8 tr A5`, `199.048 B`, `6` chương; sẵn sàng ghép cặp #14 cùng `#1116`). |
