@@ -1,13 +1,13 @@
 <!-- page 1 -->
 # Táng Pháp Đảo Trượng — Tứ Khố Toàn Thư (Trọn Bộ Chính Văn & Phụ Lục)
 
-Táng Pháp Đảo Trượng là trước tác kinh điển thuộc phái Hình Pháp trong địa lý phong thủy cổ truyền, được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thuật số loại, quyển 808 bản Văn Uyên Các. Đề tựa văn bản gốc chép tên soạn giả là **Dương Quân Tùng** đời Đường. Toàn bộ văn bản lưu giữ khoảng năm nghìn năm trăm chữ Hán thuần (chính xác 5.496 chữ không tính phần đầu và dòng bản quyền chung của trang số hóa).
+Táng Pháp Đảo Trượng là trước tác kinh điển thuộc phái Hình Pháp trong địa lý phong thủy cổ truyền, được từ **một thiên duy nhất** thuộc *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thuật số loại, tập 0808 bản Văn Uyên Các. Đề tựa văn bản gốc chép tên soạn giả là **Dương Quân Tùng** đời Đường. Toàn bộ văn bản lưu giữ khoảng năm nghìn năm trăm chữ Hán thuần (chính xác 5.483 chữ thuộc phần chính văn nếu trừ phần đầu trang và dòng bản quyền chung, hoặc khoảng 5.500 chữ kể cả các chữ hiếm mở rộng).
 
 Dù dung lượng cô đọng, tác phẩm giữ vai trò bản lề chuyển tiếp từ lý thuyết tầm long (*Hám Long Kinh*, *Nghi Long Kinh*) sang thực hành định huyệt và đặt huyệt. Các mục lục chính đi liền mạch theo thứ tự từ trừu tượng xuống thao tác: **Nhận Thái Cực**, **Phân Lưỡng Nghi**, **Cầu Tứ Tượng**, **Bội Bát Quái**, **Đảo Trượng Thập Nhị Pháp** và phụ lục **Nhị Thập Tứ Sa Táng Pháp**.
 
 # Bối cảnh học thuật và tính nhất quán văn bản
 
-Trong các bản in lưu hành hậu thế, *Táng Pháp Đảo Trượng* thường gắn liền với *Hám Long Kinh* như lời chú giải trực tiếp về điểm huyệt. Bản *Tứ Khố Toàn Thư* quyển 808 mở đầu ngay bằng dòng tham chiếu sang *Hám Long Kinh* rồi đi thẳng vào phần chính văn, không kèm lời *Đề yếu* riêng ở đầu trang.
+Trong các bản in lưu hành hậu thế, *Táng Pháp Đảo Trượng* thường gắn liền với *Hám Long Kinh* như lời chú giải trực tiếp về điểm huyệt. Bản *Tứ Khố Toàn Thư* tập 0808 mở đầu ngay bằng dòng tham chiếu sang *Hám Long Kinh* rồi đi thẳng vào phần chính văn, không kèm lời *Đề yếu* riêng ở đầu trang.
 
 Khi đọc sát nguyên văn *Tứ Khố*, người nghiên cứu cần lưu ý **hai điểm sai lệch nhỏ nội tại** của bản chép cổ để không suy diễn vượt văn bản:
 - Ở đoạn tổng cương mục *Bội Bát Quái*, bốn tượng gồm **Mạch, Tức, Quật, Đột** được nêu tổng cộng mười lăm tên phép (Mạch 4, Quật 4, Đột 4, riêng Tức chỉ liệt kê 3 phép *Trảm, Tiệt, Trụy*). Tuy nhiên ở phần giảng giải chi tiết ngay sau đó, tác giả trình bày đủ **16 phép** khi bổ sung thêm phép **Điếu** nằm giữa *Tiệt* và *Trụy*.
@@ -100,12 +100,12 @@ Nhóm thứ tư ứng với **Bình địa Âm long** mang hình thái *Đột* 
 <!-- page 6 -->
 # Đảo Trượng Thập Nhị Pháp: Mười một trượng pháp thực tế trong Tứ Khố
 
-Sau phần mười sáu phép của *Bội Bát Quái*, sách chuyển sang phần cốt lõi mang đúng tên tác phẩm: **Đảo Trượng Thập Nhị Pháp**. Như đã ghi chú ở trang 1, tiêu đề chép mười hai pháp nhưng chính văn bản *Tứ Khố* quyển 808 trình bày **mười một trượng pháp** có tên riêng. Toàn bộ đều xoay quanh nghệ thuật điều chỉnh góc đón, độ cao và độ sâu để **chế ngự sát khí** thành sinh khí:
+Sau phần mười sáu phép của *Bội Bát Quái*, sách chuyển sang phần cốt lõi mang đúng tên tác phẩm: **Đảo Trượng Thập Nhị Pháp**. Như đã ghi chú ở trang 1, tiêu đề chép mười hai pháp nhưng chính văn bản *Tứ Khố* tập 0808 trình bày **mười một trượng pháp** có tên riêng. Toàn bộ đều xoay quanh nghệ thuật điều chỉnh góc đón, độ cao và độ sâu để **chế ngự sát khí** thành sinh khí:
 
 | Trượng pháp | Điều kiện long mạch và hình thế | Cách hạ trượng và mục tiêu trị sát |
 | --- | --- | --- |
 | Thuận trượng | Mạch hoãn, rơi chính giữa, thế mềm mại | Thụ chính (còn gọi *tràng huyệt*); kỵ đầu quan tài đâm thẳng làm tan khí |
-| Nghịch trượng | Mạch gấp, xông thẳng, khí thế hùng cường | Tìm lệch sang bên, dùng nhiêu giảm chuyển hóa để tránh sát (*tỷ sát*) |
+| Nghịch trượng | Mạch gấp, xông thẳng, khí thế hùng cường | Tìm lệch sang bên, dùng nhiêu giảm chuyển hóa để tránh sát (*tỵ sát*) |
 | Súc trượng | Mạch rất gấp, bốn núi cao ôm, bản sơn thấp mạch ngắn | Đào mở bách hội trên đỉnh, che đậy sát khí (*giáng sát*), đòi đủ tứ thú và chân thủy |
 | Ly trượng | Mạch rất gấp nhưng xổ xuống bình dương | Hư niêm từ xa, đắp đất nổi mộ cao (*thoát sát*), cần nét cỏ rắn hoặc ổ trũng nhỏ |
 | Mạt trượng | Hình úp mặt no, giống nhũ béo hoặc kim trơn | Khai kim lấy nước, táng chìm đoan chính (*táng sát*), chớ nhầm với thế Thiên Cương cứng |
@@ -131,7 +131,7 @@ Mười hai phép đầu tiên gồm:
 - **Đả khai**: Thế Thái Dương ngoan kim không gợn sóng, phải đào mở khoáng sâu làm ổ trũng rồi treo quan tài ở chỗ tụ ấm áp (*khai kim thủ thủy*), phát chậm nhưng bền lâu.
 - **Huyền quan**: Mạch gấp không hoãn, huyệt kết bùn sâu. Đào tới đất thật rồi xây khoáng lớn gạch đá, dựng **bốn trụ đá** treo quan tài, trước mở ao vàng tháo nước tam cát.
 - **Lũy phần**: Trên gấp dưới chậm tạo thế trụy mạch, đất bằng sinh gò có đá bên trong không được đục phá, chỉ mở kim tỉnh nông trong lớp đất phù rồi đắp thành nấm mộ.
-- **Đại tiểu oản lam**: Long có tình đầu cao huyệt lệch. Bên hông dựng tròn kim có thịt mềm (*thử nhục*) là đại oản thiên thụ; gục rồi lại dựng tiểu kim nhìn minh đường là tiểu oản chính thụ. Chớ đào quá sâu.
+- **Đại tiểu oan lam**: Long có tình đầu cao huyệt lệch. Bên hông dựng tròn kim có thịt mềm (*thử nhục*) là đại oan thiên thụ; gục rồi lại dựng tiểu kim nhìn minh đường là tiểu oan chính thụ. Chớ đào quá sâu.
 - **Mã liệp phong**: Gò cao có hốc, trong hốc có đột. Từ trước huyệt đào luồn vào dưới đột mà an huyệt, đắp mộ dáng bờm ngựa không dùng gạch đá lấn phạm đột.
 - **Hồi long cố tổ**: Long thế gấp cứng qua hạp quay đầu nhìn lại tổ sơn. Khuyến cáo nâng huyệt cao, đào kim tỉnh sâu (tục gọi *hoàng kim đăng thủy mộ đăng sa*).
 - **Kỵ long**: Tận cùng long thần có u cục kề sát tiền sa làm khí lộ không tụ. Phải **lùi lại đặt cao** trên sống lưng mạch (*thảo xà hôi tuyến*) và đắp bù minh đường.
@@ -147,7 +147,7 @@ Mười hai phép đầu tiên gồm:
 Mười hai phép còn lại xử lý các hình thế huyệt khó, thiếu khuyết hoặc dị thường mà người thiếu kinh nghiệm rất dễ bỏ lỡ hoặc phạm kỵ:
 - **Đảm ao**: Long đi ngang ngã hạ mạch có thế thắt lưng ong (*phong yêu*) tựa hai đầu tài tinh. Thẳng tiến đặt huyệt ở chỗ *ngưỡng chưởng*, đào không quá sâu, **chỉ nuốt một phần ba quan tài**.
 - **Bão nhi**: Trên gấp dưới hoãn, tiền án đẹp nhưng long hổ phía trước ép sát. Huyệt xuyên ngang lưng long hổ, đón dòng nước hợp ngang như dáng người bế con.
-- **Thôn hạ**: Long thẳng xổ rồi khuỷu tay ngoặt đón huyệt. Đặt nuốt vào trong để tụ chân khí. Dù thế cao, táng xong còn đắp thêm một **gò đất rỗng phía trước** (*hư điền*) làm ứng thác.
+- **Thôn hạ**: Long thẳng xổ rồi khuỷu tay ngoặt đón huyệt. Đặt nuốt vào trong để tụ chân khí. Dù thế cao, táng xong còn đắp thêm một **gò đất rỗng phía trước** (*hư huân*) làm ứng thác.
 - **Thổ táng**: Thế hạ như giọt sương rơi trên cỏ, hễ làm rách hạt sương là chân khí tản. Chỉ được bám dấu mở kim tỉnh nhỏ, xây gạch thành thấp.
 - **Phù táng**: Long vào thấp phẳng, kẹp hai bên cao, bên trong có ổ cong che kín bốn nước tám gió. Mở kim tỉnh nông đặt chính quan tài, thêm đất khách đắp dày nối hơi ấm.
 - **Trầm táng**: Long cao mà hộ thấp, sinh khí chìm sâu. Đặt thấp ngang dưới hai tay hộ, mở giếng **nuốt một phần ba quan tài**, nện chặt bốn bên chống tám hướng gió lay động.
@@ -163,7 +163,7 @@ Mười hai phép còn lại xử lý các hình thế huyệt khó, thiếu khu
 <!-- page 9 -->
 # Từ điển thuật ngữ 4 cột trích nguyên bản Tứ Khố
 
-Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trực tiếp từ nguyên văn *Táng Pháp Đảo Trượng* quyển 808 bản Văn Uyên Các (không chen giải thích ngoại lai):
+Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trực tiếp từ nguyên văn *Táng Pháp Đảo Trượng* tập 0808 bản Văn Uyên Các (không chen giải thích ngoại lai):
 
 | Thuật ngữ (âm Hán Việt) | Chức năng phân loại | Nguyên lý ngắn từ nguyên bản | Ghi chú phản chứng / áp dụng |
 | --- | --- | --- | --- |
@@ -185,9 +185,9 @@ Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trực tiếp t
 ---
 
 <!-- page 10 -->
-# Bản đồ toàn bộ cấu trúc Táng Pháp Đảo Trượng (Tứ Khố quyển 808)
+# Bản đồ toàn bộ cấu trúc Táng Pháp Đảo Trượng (Tứ Khố tập 0808)
 
-Tác phẩm không chia thành nhiều quyển mà gộp trong **1 thiên duy nhất** thuộc tập 0808 *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Thuật số loại), nằm ngay sau nhóm sách địa lý *Hám Long Kinh* và *Nghi Long Kinh*. Toàn văn trải qua 11 lá trang ảnh gốc (từ lá 288a đến 328b theo ký hiệu đánh số phân đoạn của bản số hóa), dung lượng **5.496 chữ Hán thuần** không kể dòng bản quyền chung.
+Tác phẩm không chia thành nhiều quyển mà gộp trong **1 thiên duy nhất** thuộc tập 0808 *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Thuật số loại), nằm ngay sau nhóm sách địa lý *Hám Long Kinh* và *Nghi Long Kinh*. Toàn văn trải qua 11 lá trang ảnh gốc (từ lá 288a đến 328b theo ký hiệu đánh số phân đoạn của bản số hóa), dung lượng **5.483 chữ Hán thuần chính văn** (không kể tiêu đề trang và dòng bản quyền chung; khoảng 5.500 chữ nếu tính cả các chữ hiếm mở rộng).
 
 | Thứ tự mục | Tên mục nguyên bản | Số đơn vị kỹ thuật | Lưu ý đối chiếu văn bản |
 | --- | --- | --- | --- |

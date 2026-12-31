@@ -179,7 +179,7 @@ def test_w68_domain_accuracy_and_scholarly_notes() -> None:
         "11 trượng pháp",
         "Huyền Vũ chủy dài",
         "Khiên cung",
-        "5.496",
+        "5.483",
         "sâu không quá năm",
     ):
         assert req in dz, f"Missing marker in Daozhang: {req}"

@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Thất Chính Thôi Bộ — Tứ Khố Toàn Thư (Trọn Bộ 7 Quyển, 1477)
 
-Thất Chính Thôi Bộ là bộ lịch toán thiên văn đặc biệt của triều Minh, do Phó giám Khâm thiên giám Nam Kinh **Bối Lâm** tu tập và san khắc vào **mùa thu năm Thành Hóa thứ 13 (1477)**, thu lục tại *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại, quyển 786 bản Văn Uyên Các. Đây chính là bản dịch Hán toán nguyên gốc của bộ **Hồi Hồi lịch pháp** (*Mã Sa Y Hách* cùng truyền thống lịch Tây Vực).
+Thất Chính Thôi Bộ là bộ lịch toán thiên văn đặc biệt của triều Minh, do Phó giám Khâm thiên giám Nam Kinh **Bối Lâm** tu tập và san khắc vào **mùa thu năm Thành Hóa thứ 13 (1477)**, thu lục tại *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại, tập 0786 bản Văn Uyên Các. Đây chính là bản dịch Hán toán nguyên gốc của bộ **Hồi Hồi lịch pháp** (*Mã Sa Y Hách* cùng truyền thống lịch Tây Vực).
 
 Bộ sách gồm **7 quyển** kèm bài *Đề yếu* đề tháng 3 năm Càn Long thứ 46 (1781) do Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị tổng toản và Lục Phí Trì tổng hiệu. Trong bản số hóa Văn Uyên Các hiện hành:
 - **Quyển 1** chứa trọn vẹn toàn bộ văn bản thuật toán và quy tắc tính toán (**12.778 chữ Hán thuần** không kể khung bản quyền chung).
@@ -90,7 +90,7 @@ Hệ thống đếm theo chu kỳ 7 ngày này được dùng xuyên suốt đ�
 
 Mục **Thích nhuận pháp** trong Quyển 1 đưa ra ba công thức số nguyên rành mạch, tách biệt rõ ràng giữa nhuận dương (cung phân), nhuận âm (nguyệt phân) và **tháng nhuận âm dương Trung Hoa**:
 
-- **Cầu cung phân nhuận nhật:** Lấy *Tây Vực tuế tiền tích niên* (trừ 1) nhân **159**, cộng **15**, chia **128**. Nếu số dư từ **96 trở lên** thì năm đó cung phân có ngày nhuận (thêm 1 ngày vào cung Song Ngư thành 31 ngày). Thương số cộng 5 chia 7 lấy dư chính là thứ *Thất diệu* ngày đầu cung Bạch Dương. Tỷ lệ **159 phần 128** tương ứng khoảng 31 ngày nhuận trong 128 năm (rất sát độ dài năm chí tuyến thực tế ~365,24219 ngày).
+- **Cầu cung phân nhuận nhật:** Lấy *Tây Vực tuế tiền tích niên* (trừ 1) nhân **159**, cộng **15**, chia **128**. Nếu số dư **trên 96** (*tại cửu thập lục chi thượng*, đối lập dưới 96) thì năm đó cung phân có ngày nhuận (thêm 1 ngày vào cung Song Ngư thành 31 ngày). Thương số cộng 5 chia 7 lấy dư chính là thứ *Thất diệu* ngày đầu cung Bạch Dương. Tỷ lệ **159 phần 128** tương ứng khoảng 31 ngày nhuận trong 128 năm (rất sát độ dài năm chí tuyến thực tế ~365,24219 ngày).
 - **Cầu nguyệt phân nhuận nhật:** Lấy *Tây Vực tuế tiền tích niên* (trừ 1) nhân **131**, cộng **194**, chia **30**. Nếu số dư từ **18 trở lên** thì năm đó nguyệt phân có ngày nhuận (thêm 1 ngày vào tháng 12 thành tháng đủ 30 ngày, năm 355 ngày). Thương số chia 7 lấy dư là thứ *Thất diệu* ngày đầu tháng 1. Tỷ lệ **11 ngày nhuận trong 30 năm** là chu kỳ nhuận kinh điển của lịch Hồi Giáo.
 - **Cầu Trung Quốc nhuận nguyệt:** Để đối chiếu với lịch *Đại Thống*, sách lấy năm **Chí Nguyên Giáp Tý (1264)** làm gốc (cách năm Hồng Vũ Giáp Tý 1384 đúng **121 toán**). Trừ 1 toán, cộng **137**, nhân **123**, cộng **10**, chia **334**. Nếu số dư từ **211 trở lên** thì năm đó lịch Trung Hoa có tháng nhuận. Lấy 334 trừ số dư, nhân **4** rồi chia **41**, kết quả chỉ ra đúng tháng nhuận (1 là tháng Giêng, 2 là tháng Hai).
 
@@ -130,7 +130,7 @@ Sách ghi ba vận tốc trung bình mỗi ngày đêm rất chính xác:
 - Gia bội tương ly độ (hai lần góc ly giác giữa Trăng và Trời): **24 độ 22 phút 53 giây 22 vi**.
 - Bản luân hành độ (góc ngoại luân): **13 độ 3 phút 54 giây** (lũy tiến làm tròn 13 độ 4 phút).
 
-Từ hai bảng *đệ nhất gia giảm* (cho ra **đệ nhất gia giảm sai** và **tỷ phu phân**) và *đệ nhị gia giảm* (cho ra **đệ nhị gia giảm sai** và **viễn cận độ**), lịch quan tính thêm **phiếm sai** để hợp thành **gia giảm định sai**. Cung 0–5 thì cộng, cung 6–11 thì trừ vào bản luân định độ, cuối cùng ra đúng kinh độ thực của Mặt Trăng.
+Từ hai bảng *đệ nhất gia giảm* (cho ra **đệ nhất gia giảm sai** và **tỷ phu phân**) và *đệ nhị gia giảm* (cho ra **đệ nhị gia giảm sai** và **viễn cận độ**), lịch quan tính thêm **phiếm sai** để hợp thành **gia giảm định sai**. Xét theo *bản luân hành định độ*: **cung 0–5 là trừ** (*giảm sai*), **cung 6–11 là cộng** (*gia sai*), rồi cộng hoặc trừ **gia giảm định sai** vào **Thái Âm trung tâm hành độ** ngày đó để ra đúng kinh độ thực của Mặt Trăng.
 
 ---
 
@@ -187,12 +187,12 @@ Về phương vị nhật thực: nếu thực từ 8–9 phần hoặc thực k
 
 Ở phần **Thôi nguyệt thực pháp**, phương vị diễn ra ngược chiều với nhật thực: khi thực ký thì sơ khuy **chính Đông**, phục viên **chính Tây**; khi không thực ký, nếu vĩ độ Mặt Trăng phía Nam Hoàng đạo thì sơ khuy Đông Bắc – thực thậm chính Bắc – phục viên Tây Bắc; nếu phía Bắc Hoàng đạo thì sơ khuy Đông Nam – thực thậm chính Nam – phục viên Tây Nam.
 
-Tiếp đó sách cung cấp bảng quy tắc nhân chia bậc đơn vị **tương thừa định số** và **tương trừ định số** (độ nhân phút ra phút, phút nhân phút ra giây, giây nhân giây ra tiêm; độ chia độ, phút chia phút, giây chia giây đủ pháp ra độ) để lịch quan tránh nhầm hàng bậc khi tính toán thủ công không có ký hiệu thập phân hiện đại.
+Tiếp đó sách cung cấp bảng quy tắc nhân chia bậc đơn vị **tương thừa định số** và **tương trừ định số** (độ nhân phút ra phút, phút nhân phút ra giây, giây nhân giây ra tiêm; độ chia phút đủ pháp ra phút, độ chia giây đủ pháp ra giây, độ chia vi đủ pháp ra vi, phút chia phút đủ pháp ra độ, giây chia giây đủ pháp ra độ) để lịch quan tránh nhầm hàng bậc khi tính toán thủ công không có ký hiệu thập phân hiện đại.
 
 # Phép tính thời điểm mọc lặn, đới thực và canh điểm
 
 - **Giờ nhật xuất và nhật nhập:** Từ tổng *trú thời* chia đôi ra *bán trú thời*. Lấy 12 giờ trừ bán trú thời ra giờ mọc; cộng bán trú thời vào 12 giờ ra giờ lặn.
-- **Đới thực phân:** Lấy chênh lệch giữa giờ mọc (hoặc lặn) với *thực thậm định thời* làm *đới thực sai*; đem nhân với *thực thậm định phân* quy giây rồi chia cho *thời sai* quy giây để ra phần bị che lúc mọc hoặc lặn.
+- **Đới thực phân:** Lấy chênh lệch giữa giờ mọc (hoặc lặn) với *thực thậm định thời* làm *đới thực sai*; đem nhân với *thực thậm định phân* quy giây rồi chia cho *thời sai* quy giây để ra **đới thực phân**, sau đó lấy **thực thậm định phân trừ đới thực phân** mới ra phần thực sự bị che nhìn thấy lúc mọc hoặc lặn (*đới thực sở kiến chi phân*).
 - **Nguyệt thực canh điểm:** Cộng thêm **72 phút** vào *trú thời* để tính **thần hôn thời** (chạng vạng sáng tối); lấy 24 giờ trừ thần hôn thời ra **dạ thời**. Chia dạ thời làm **5 phần** gọi là *canh pháp*, chia tiếp *canh pháp* làm **5 phần** gọi là *điểm pháp*. Nhờ đó xác định chính xác từng thời điểm sơ khuy, thực thậm và phục viên ứng với **canh mấy, điểm mấy** trong đêm.
 
 Ở cuối Quyển 1, Bối Lâm khép lại bằng lời tự bạt năm **Thành Hóa thứ 13 (1477)** khẳng định ý nguyện khắc ván lưu truyền tại giám đài để khỏi mai một chân truyền.
@@ -202,7 +202,7 @@ Tiếp đó sách cung cấp bảng quy tắc nhân chia bậc đơn vị **tư�
 <!-- page 9 -->
 # Từ điển thuật ngữ 4 cột trích nguyên bản Tứ Khố
 
-Bảng dưới đây đối chiếu 14 thuật ngữ lịch toán nòng cốt trích thẳng từ *Thất Chính Thôi Bộ* quyển 786 bản Văn Uyên Các:
+Bảng dưới đây đối chiếu 14 thuật ngữ lịch toán nòng cốt trích thẳng từ *Thất Chính Thôi Bộ* tập 0786 bản Văn Uyên Các:
 
 | Thuật ngữ (âm Hán Việt) | Nhóm kỹ thuật | Định nghĩa trực tiếp theo nguyên văn | Hằng số hoặc quy tắc gắn kèm |
 | --- | --- | --- | --- |
@@ -224,20 +224,20 @@ Bảng dưới đây đối chiếu 14 thuật ngữ lịch toán nòng cốt tr
 ---
 
 <!-- page 10 -->
-# Bản đồ toàn bộ 7 quyển Thất Chính Thôi Bộ (Tứ Khố quyển 786)
+# Bản đồ toàn bộ 7 quyển Thất Chính Thôi Bộ (Tứ Khố tập 0786)
 
-Dưới đây là cấu trúc chính xác của trọn bộ 7 quyển kèm *Đề yếu* đối chiếu trực tiếp trên bản số hóa *Văn Uyên Các Tứ Khố Toàn Thư* tập 0786 (khác với các sách văn luận, Quyển 2–7 là **lập thành biểu** lưu dưới dạng ảnh trang sách gốc nên văn bản chữ chỉ còn mục lục tiêu đề bảng):
+Dưới đây là cấu trúc chính xác của trọn bộ 7 quyển kèm *Đề yếu* đối chiếu trực tiếp trên bản số hóa *Văn Uyên Các Tứ Khố Toàn Thư* tập 0786 (khác với các sách văn luận, Quyển 2–7 là **lập thành biểu** lưu dưới dạng ảnh trang sách gốc nên văn bản chữ chỉ còn mục lục tiêu đề bảng; số chữ dưới đây đếm thống nhất **sau khi bỏ dòng bản quyền công cộng và siêu dữ liệu tên trang ảnh**):
 
 | Quyển | Thành phần chính | Dung lượng chữ thuần hiện có | Ghi chú trung thực về bản số hóa |
 | --- | --- | --- | --- |
-| Đề yếu | Khảo chứng nguồn gốc Hồi Hồi lịch, bác niên đại 1385 của Bối Lâm, dẫn Mai Văn Đỉnh | 616 chữ | Đề tháng 3 năm Càn Long thứ 46 (1781) |
+| Đề yếu | Khảo chứng nguồn gốc Hồi Hồi lịch, bác niên đại 1385 của Bối Lâm, dẫn Mai Văn Đỉnh | 580 chữ | Đề tháng 3 năm Càn Long thứ 46 (1781) |
 | Quyển 1 | Toàn bộ thuật toán: dụng số, 12 cung/tháng, 7 diệu, 3 phép nhuận, kinh vĩ độ, nhật nguyệt thực, canh điểm, bạt 1477 | 12.778 chữ | Văn bản thuật toán trọn vẹn 100 phần trăm |
-| Quyển 2 | Bảng trung hành Mặt Trời–Ngũ Tinh, Mặt Trăng, gia giảm Mặt Trời, khởi đầu gia giảm 1 Mặt Trăng | 224 chữ (mục lục bảng) | Số liệu bảng nằm trong trang ảnh gốc; có chú cộng 1°30′ cho Sao Thổ |
-| Quyển 3 | Bảng gia giảm 1–2 Mặt Trăng và bảng gia giảm 1–2 Sao Thổ | 220 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
-| Quyển 4 | Bảng gia giảm 1–2 Sao Mộc và bảng gia giảm 1–2 Sao Hỏa | 228 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
-| Quyển 5 | Bảng gia giảm 1–2 Sao Kim, Sao Thủy và khởi đầu vĩ độ Bắc Nam Mặt Trăng | 248 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
-| Quyển 6 | Bảng vĩ độ Ngũ Tinh, sáng tối Mặt Trăng, phục kiến/thuận thoái lưu và kinh vĩ sao nội ngoại tượng | 336 chữ (mục lục bảng) | Ghi chiếu trang 409–437 tập 0786 |
-| Quyển 7 | Bảng giờ lăng phạm Mặt Trăng, đồ hình nhập túc kèm quy tắc *Thôi nguyệt dữ ngũ tinh nhập túc pháp*, bảng giao thực và Tây Vực trú dạ thời | 261 chữ (gồm đoạn quy tắc ngắn) | Ghi chiếu trang 440–451 tập 0786 |
+| Quyển 2 | Bảng trung hành Mặt Trời–Ngũ Tinh, Mặt Trăng, gia giảm Mặt Trời, khởi đầu gia giảm 1 Mặt Trăng | 188 chữ (mục lục bảng) | Số liệu bảng nằm trong trang ảnh gốc; có chú cộng 1°30′ cho Sao Thổ |
+| Quyển 3 | Bảng gia giảm 1–2 Mặt Trăng và bảng gia giảm 1–2 Sao Thổ | 184 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
+| Quyển 4 | Bảng gia giảm 1–2 Sao Mộc và bảng gia giảm 1–2 Sao Hỏa | 192 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
+| Quyển 5 | Bảng gia giảm 1–2 Sao Kim, Sao Thủy và khởi đầu vĩ độ Bắc Nam Mặt Trăng | 212 chữ (mục lục bảng) | Toàn bộ là bảng lập thành lưu dạng ảnh |
+| Quyển 6 | Bảng vĩ độ Ngũ Tinh, sáng tối Mặt Trăng, phục kiến/thuận thoái lưu và kinh vĩ sao nội ngoại tượng | 202 chữ (mục lục bảng) | Ghi chiếu trang 409–437 tập 0786 |
+| Quyển 7 | Bảng giờ lăng phạm Mặt Trăng, đồ hình nhập túc kèm quy tắc *Thôi nguyệt dữ ngũ tinh nhập túc pháp*, bảng giao thực và Tây Vực trú dạ thời | 159 chữ (gồm đoạn quy tắc ngắn) | Ghi chiếu trang 440–451 tập 0786 |
 
 # Đánh giá biện chứng và vị trí trong kho Lịch Pháp
 
