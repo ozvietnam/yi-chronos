@@ -174,6 +174,24 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
 
       expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
       expect(host.innerHTML).not.toContain("javascript:");
+      // Kiểm đủ 5 nút lọc trụ cột (Mọi trụ cột · Khuôn mặt · Bàn tay · Vân tay · Thanh âm)
+      const pillarBtns = [...host.querySelectorAll("button.cm-pillar-chip")];
+      expect(pillarBtns).toHaveLength(5);
+      const faceBtn = pillarBtns.find((b) => b.textContent.includes("Khuôn mặt"));
+      expect(faceBtn.textContent).toContain("(2)");
+      faceBtn.click();
+      await nextTick();
+      expect(faceBtn.getAttribute("aria-pressed")).toBe("true");
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
+      const voiceBtn = pillarBtns.find((b) => b.textContent.includes("Thanh âm"));
+      expect(voiceBtn.textContent).toContain("(0)");
+      voiceBtn.click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(0);
+      expect(host.textContent).toContain("Không có chương sách khớp bộ lọc hiện tại.");
+      pillarBtns[0].click();
+      await nextTick();
+
       const tayBtn = [...host.querySelectorAll(".cm-chip")].find((b) => b.textContent.includes("Phương Tây"));
       tayBtn.click();
       await nextTick();
