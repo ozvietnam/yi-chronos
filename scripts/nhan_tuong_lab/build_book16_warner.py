@@ -200,6 +200,7 @@ def main() -> int:
             f"**Lưu ý đọc phản biện:** {crit_vi}",
             "",
         ])
+        assert quote_en.endswith("."), f"Câu trích chưa kết thúc bằng dấu chấm ở {slug}"
         monographs.append({
             "slug": slug,
             "kind": "CLASSICAL_CHAPTER",
@@ -208,7 +209,7 @@ def main() -> int:
             "title_zh": title_en,
             "primary_source_url": SRC_URL,
             "source_license_spdx": "PUBLIC-DOMAIN",
-            "source_quote_zh": quote_en[:420],
+            "source_quote_zh": quote_en,
             "summary_vi": re.sub(r"[*`]", "", guide_vi),
             "epistemic_stop_boundary_vi": f"{STOP_BOUNDARY} {crit_vi}",
             "author_context": AUTHOR_CTX,
