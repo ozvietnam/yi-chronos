@@ -253,7 +253,7 @@ tr { break-inside: avoid; }
 th,td { border:1px solid #d8d0c0; padding:.10em .19em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; }
 em { color:#446690; } strong { color:#ba4d00; }
-code { background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
+code { font-family: "Courier New", "Arial Unicode MS", monospace; background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { page-break-before: avoid; }
 #TOC ul { list-style:none; padding-left:1em; } #TOC > ul { padding-left:0; }
@@ -657,13 +657,16 @@ def _build_empirical_part10_section() -> list[str]:
         "Theo bảng 10 Thiên Can truyền thống, **8 hướng không xuất hiện đều nhau**: "
         f"*Hỷ Thần* chỉ đi qua **{hy_n_dirs}/8 hướng** (quanh năm **0,00%** ở {', '.join(hy_missing)}), "
         f"còn *Tài Thần* đi qua **{tai_n_dirs}/8 hướng** (**0,00%** ở {', '.join(tai_missing)}). "
+        "Lưu ý dị bản: *Hỷ Thần* theo *Hiệp Kỷ Biện Phương Thư*; *Tài Thần* dùng dị bản *Lịch Vạn Sự* Việt Nam "
+        "(theo *Ngọc Hạp Ký* Hán, *Tài Thần* chỉ đi 5/8 hướng — Giáp/Ất Đông Bắc, Bính/Đinh Tây Nam, Mậu/Kỷ Chính Bắc, "
+        "Canh/Tân Chính Đông, Nhâm/Quý Chính Nam — nên hướng Đông Bắc không phải 0%). "
         f"Vì vậy gia chủ mong xuất hành đúng hướng vắng trên bảng ngày nên ưu tiên xem thêm **Bát Trạch / Kỳ Môn** hoặc chọn giờ Hoàng Đạo sạch cờ. "
-        f"Trong **{_vn_int(d60['n_days'])} ngày đầu xuân (từ 06/02/2027)** và trọn **{_vn_int(d27['n_days'])} ngày năm 2027**, "
+        f"Trong **{_vn_int(d60['n_days'])} ngày đầu xuân (từ 06/02/2027, đúng 1 vòng 60 Hoa Giáp)** và trọn **{_vn_int(d27['n_days'])} ngày năm 2027**, "
         f"*Hạc Thần* lên trời (không cản mặt đất) lần lượt **{d60['hac_in_heaven_days']}/{d60['n_days']} ngày ({_vn_pct(d60['hac_in_heaven_pct'])})** "
         f"và **{d27['hac_in_heaven_days']}/{d27['n_days']} ngày ({_vn_pct(d27['hac_in_heaven_pct'])})**; "
         f"khi xuống mặt đất, *Hạc Thần* trùng đúng hướng *Hỷ* hoặc *Tài Thần* **{d60['overlap_any_days']}/{d60['n_days']} ngày ({_vn_pct(d60['overlap_any_pct'])})** "
         f"và **{d27['overlap_any_days']}/{d27['n_days']} ngày ({_vn_pct(d27['overlap_any_pct'])})** — "
-        f"mọi ngày đụng độ đều có ghi chú nhắc riêng ({d27['overlap_note_present_days']}/{d27['overlap_any_days']} ngày = **100,00%**):",
+        f"mọi ngày đụng độ đều có ghi chú nhắc riêng ({d60['overlap_note_present_days']}/{d60['overlap_any_days']} và {d27['overlap_note_present_days']}/{d27['overlap_any_days']} ngày = **100,00%**):",
         "",
         "| Hướng | Hỷ Thần (60 ngày / 2027) | Tài Thần (60 ngày / 2027) | Hạc Thần (60 ngày / 2027) |",
         "|---|---:|---:|---:|",
