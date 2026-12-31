@@ -603,4 +603,67 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(tcNote).toContain("văn hóa");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện lưu ý thực chứng Điều hầu (518.400 bộ, mùa Hạ/Đông, lá cực vượng >=80%)", async () => {
+    const baseNote = host.querySelector('[data-test="dieu-hau-base-rate-note"]')?.textContent || "";
+    expect(baseNote).toContain("518.400");
+    expect(baseNote).toContain("120 ô");
+    expect(baseNote).toContain("98,02%");
+    expect(baseNote).toContain("101 ô");
+    expect(baseNote).toContain("33,89%");
+    expect(baseNote).toContain("43,51%");
+    expect(baseNote).toContain("35,81%");
+    expect(baseNote).toContain("29,39%");
+    expect(baseNote).toContain("0,97");
+    expect(baseNote).toContain("0,91");
+    expect(baseNote).toContain("15/40");
+    expect(baseNote).toContain("37,50%");
+    expect(baseNote).not.toContain("Lưu ý lá cực vượng");
+    expect(baseNote).not.toContain("Lưu ý mùa Hạ");
+    expect(baseNote).not.toContain("Lưu ý mùa Đông");
+
+    const mountWith = async (pheMinh, thang) => {
+      const cloned = structuredClone(MAU.bat_tu_state);
+      cloned.ngu_hanh.day_master_assessment.ty_le_phe_minh = pheMinh;
+      cloned.dung_than.dieu_hau.thang = thang;
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+        const payload = String(url).endsWith("/api/bat-tu/cast")
+          ? { bat_tu_state: cloned }
+          : (duong ? DUONG[duong]() : {});
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const txt = h.querySelector('[data-test="dieu-hau-base-rate-note"]')?.textContent || "";
+      a.unmount();
+      h.remove();
+      return txt;
+    };
+
+    const extremeSummer = await mountWith(84.2, 5);
+    expect(extremeSummer).toContain("Lưu ý lá cực vượng");
+    expect(extremeSummer).toContain("84,2%");
+    expect(extremeSummer).toContain("30/36");
+    expect(extremeSummer).toContain("83,33%");
+    expect(extremeSummer).toContain("Lưu ý mùa Hạ");
+    expect(extremeSummer).toContain("+14,12 điểm %");
+    expect(extremeSummer).toContain("26,67%");
+    expect(extremeSummer).toContain("3,20 lần");
+
+    const winter = await mountWith(50.3, 11);
+    expect(winter).not.toContain("Lưu ý lá cực vượng");
+    expect(winter).toContain("Lưu ý mùa Đông");
+    expect(winter).toContain("+6,42 điểm %");
+    expect(winter).toContain("16,67%");
+    expect(winter).toContain("2,00 lần");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });

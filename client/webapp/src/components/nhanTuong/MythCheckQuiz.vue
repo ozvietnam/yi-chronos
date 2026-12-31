@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
+// Sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -36,6 +36,22 @@ const QUESTIONS = [
     explainVi:
       "Không. Cổ học xếp Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành; sắc mặt đổi liên tục theo ngày, tháng, mùa và giấc ngủ.",
   },
+  {
+    id: "nu-cuoi-duchenne",
+    prompt: "Có thể kết luận chắc chắn nụ cười là 'giả tạo' chỉ từ nếp nhăn quanh mắt trên một tấm ảnh tĩnh không?",
+    answer: false,
+    sourceVi: "G.-B. Duchenne de Boulogne (1862)",
+    explainVi:
+      "Không. Duchenne mô tả nụ cười trọn vẹn thường phối hợp cả khóe môi lẫn cơ quanh mắt, nhưng nhiều người vẫn chủ động co cơ mắt khi chụp ảnh hoặc cười lịch sự — không thể phán xét lòng người từ một nếp nhăn.",
+  },
+  {
+    id: "ty-le-ngon-2d4d",
+    prompt: "Ngón áp út dài hơn ngón trỏ có chắc chắn phân biệt được tính cách hay giới tính của từng người không?",
+    answer: false,
+    sourceVi: "Hönekopp & Watson (2010), Am. J. Hum. Biol.",
+    explainVi:
+      "Không. Hai đường cong tỷ lệ ngón trỏ/áp út chồng lấp tới 81,8%–86,1%; chưa kể sai số khi tự đo bằng thước hay ảnh chụp khiến con số này không dùng để dán nhãn cá nhân.",
+  },
 ];
 
 const answers = reactive({});
@@ -55,10 +71,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 4 hiểu lầm thường gặp về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 6 hiểu lầm thường gặp về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 4 hiểu lầm thường gặp (30 giây)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 6 hiểu lầm thường gặp (60 giây)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
