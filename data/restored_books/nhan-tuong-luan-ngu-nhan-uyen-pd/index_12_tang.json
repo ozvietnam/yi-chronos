@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-nhan-uyen-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Nhan Uyên Đệ Thập Nhị (Luận Ngữ) về Tứ Vật, nói thận trọng, nội tâm an tĩnh, nguồn gốc Sát ngôn quan sắc và lấy yêu người làm gốc.",
+  "monographs": [
+    {
+      "slug": "yanyuan-01-tu-vat-nhin-nghe-noi-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tứ Vật: tự lọc ánh nhìn, lắng nghe, lời nói và cử chỉ",
+      "title_zh": "十二之一 · 非禮勿視",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "非禮勿視，非禮勿聽，非禮勿言，非禮勿動",
+      "summary_vi": "Thiên Nhan Uyên mở đầu bằng bốn cửa ngõ của Tình thái: mắt nhìn, tai nghe, miệng nói và thân cử động. Khi chủ động giữ cả bốn cửa ngõ trong sự tôn trọng, phong thái người đối diện tự nhiên gọn gàng và dễ mến mà không cần tô vẽ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đây là bài tập tự rèn nội tâm, không phải chuẩn mực để soi xét hay trách móc người khác.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    },
+    {
+      "slug": "yanyuan-02-loi-noi-than-trong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Người biết nghĩ sâu thường thận trọng khi cất lời",
+      "title_zh": "十二之三 · 仁者其言也訒",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "仁者，其言也訒",
+      "summary_vi": "Cốt lõi của Âm chủ liễm (音主斂) được đúc kết chỉ trong năm chữ: vì làm được điều tử tế không dễ nên lời nói cũng chín chắn và giữ chừng mực (nhận). Ngược lại, lời hứa vội vã dễ làm phai niềm tin dài lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói chậm hoặc ít lời có thể đang suy nghĩ kỹ chứ không hề thiếu nhiệt tình hay năng lực.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    },
+    {
+      "slug": "yanyuan-03-noi-tinh-bat-cuu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Tự soi không thấy thẹn thì nét mặt tự nhiên an tĩnh",
+      "title_zh": "十二之四 · 內省不疚",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "內省不疚，夫何憂何懼",
+      "summary_vi": "Sự an ổn của ánh mắt và Thần cốt bắt nguồn từ lương tâm nhẹ nhõm (nội tỉnh bất cứu), chứ không phải từ việc che giấu cảm xúc. Khi không có điều khuất tất trong lòng, hơi thở sâu và nét mặt trở nên bình thản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lo lắng thoáng qua vì áp lực công việc hay thiếu ngủ không đồng nghĩa với tâm bất an hay sai trái.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    },
+    {
+      "slug": "yanyuan-04-sang-suot-truoc-loi-kich",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sáng suốt không bị cuốn bởi lời thổi phồng và sắc mặt khẩn trương",
+      "title_zh": "十二之六 · 浸潤之譖",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "浸潤之譖，膚受之愬，不行焉，可謂明也已矣",
+      "summary_vi": "Một người được xem là sáng suốt (minh) khi giữ được đầu óc tỉnh táo trước hai kiểu tác động: lời nói nhỏ giọt kéo dài (tẩm nhuận chi trấm) và những màn kích động gấp gáp đánh thẳng vào cảm giác (phu thụ chi tố).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lắng nghe người gặp khó khăn vẫn cần lòng cảm thông đi kèm kiểm chứng bình tĩnh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    },
+    {
+      "slug": "yanyuan-05-sat-ngon-quan-sac-chan-chinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nguồn gốc 'sát ngôn quan sắc': phân biệt Đạt thật và Văn giả",
+      "title_zh": "十二之二十 · 察言而觀色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "質直而好義，察言而觀色，慮以下人",
+      "summary_vi": "Đây chính là đoạn gốc nổi tiếng của thành ngữ Sát ngôn quan sắc: bậc thực sự đạt luôn thẳng thắn, trọng điều đúng, tinh ý lắng nghe lời nói và sắc diện để biết khiêm nhường người khác — đối lập hẳn với hạng giả tạo sắc thủ nhân nhi hành vi (làm vẻ nhân từ nhưng việc làm lại trái ngược).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không bao giờ dùng biểu cảm nhất thời để kết luận một người là giả tạo hay trung thực.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    },
+    {
+      "slug": "yanyuan-06-yeu-nguoi-va-hieu-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Gốc của mọi phép quan sát vẫn là yêu người và hiểu người",
+      "title_zh": "十二之二十二 · 愛人知人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969984",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "愛人",
+      "summary_vi": "Phàn Trì hỏi về nhân và trí, Khổng Tử gói gọn chỉ trong hai cặp chữ: ái nhân (yêu thương con người) và tri nhân (hiểu đúng năng lực từng người qua việc làm). Mọi lớp quan sát Tâm & Ngôn hành đều chỉ có nghĩa khi đi cùng lòng tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Nhan Uyên Đệ Thập Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát ánh nhìn, lời nói thận trọng và sự nhất quán giữa vẻ mặt với hành động — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bản dịch dùng cho nghiên cứu văn hóa và tự soi thói quen; tuyệt đối không phán định số phận.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Nhan Uyên Đệ Thập Nhị)",
+        "foundational_axioms_vi": "Cội nguồn của thành ngữ 'sát ngôn quan sắc' không nhằm đoán mò vận mệnh mà nhấn mạnh sự ngay thẳng (chất trực), lắng nghe lời nói – sắc mặt để thấu hiểu và tránh vẻ bề ngoài giả tạo (sắc thủ nhân nhi hành vi).",
+        "polemical_target_vi": "Vẻ mặt đạo mạo tách rời việc làm thật và thói nói dễ dãi trước khi suy xét kỹ."
+      }
+    }
+  ]
+}
