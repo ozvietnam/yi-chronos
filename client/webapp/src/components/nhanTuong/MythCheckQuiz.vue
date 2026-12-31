@@ -1,7 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
+// Mười câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín 10 cặp đối thoại Đông–Tây trên 20 ấn phẩm cổ điển.
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -68,6 +69,22 @@ const QUESTIONS = [
     explainVi:
       "Không. Nhân Vật Chí khuyên kiểm chứng qua hành vi dài hạn thay vì ấn tượng thoáng qua; y học lâm sàng cũng nhấn mạnh nét mặt nghỉ chịu ảnh hưởng lớn bởi sự mỏi cơ và hoàn cảnh nhất thời.",
   },
+  {
+    id: "nhan-nguoi-qua-viec-nho",
+    prompt: "Người khéo ăn nói, tươi cười lúc thuận lợi có chắc chắn giữ được chữ tín khi gặp việc khó không?",
+    answer: false,
+    sourceVi: "Đại Đái Lễ Ký · Văn Vương Quan Nhân",
+    explainVi:
+      "Không. Văn Vương Quan Nhân khuyên quan sát hành vi dài hạn trong hoàn cảnh thật (lúc thiếu thốn, khi được tin cậy, cách giữ lời hứa nhỏ), vì vẻ ngoài và lời nói hoa mỹ dễ che lấp trong khoảnh khắc.",
+  },
+  {
+    id: "thoi-quen-doi-khi-sac",
+    prompt: "Rèn thói quen nhỏ lặp đi lặp lại mỗi ngày có thể cải thiện sự tự chủ và phong thái biểu cảm dần theo thời gian không?",
+    answer: true,
+    sourceVi: "Alexander Bain (1859) · Cảm Xúc & Tự Chủ",
+    explainVi:
+      "Đúng. Bain chỉ ra thói quen và sự tự chủ không phải bẩm sinh bất biến mà hình thành qua khởi đầu rõ ràng và lặp lại đều đặn — tương đồng trực tiếp với tinh thần 'Tâm chuyển Tướng' của cổ học Á Đông.",
+  },
 ];
 
 const answers = reactive({});
@@ -87,10 +104,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 8 hiểu lầm thường gặp về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 10 hiểu lầm thường gặp về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 8 hiểu lầm thường gặp (60 giây)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 10 hiểu lầm thường gặp (90 giây)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
