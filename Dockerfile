@@ -189,6 +189,7 @@ COPY \
     data/published/tieu-thi-dich-lam-v1.0.pdf \
     data/published/toan-thu-q4-phu-thi-v1.0.pdf \
     data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf \
+    data/published/tu-dien-luc-thu-hu-tu-song-ngu-v1.0.pdf \
     data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf \
     data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf \
     data/published/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf \
