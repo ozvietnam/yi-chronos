@@ -585,7 +585,9 @@ def _birth_key_normalized(rec: Mapping[str, Any]) -> tuple[str, int, str]:
     tz = str(rec.get("timezone") or "Asia/Ho_Chi_Minh").strip()
     birth_place = str(rec.get("birth_place") or "").strip() or None
     zi_conv = str(rec.get("zi_convention") or "auto").strip().lower()
-    raw_g = str(rec.get("gender") or "").strip().lower()
+    import unicodedata
+
+    raw_g = unicodedata.normalize("NFC", str(rec.get("gender") or "")).strip().lower()
     gender = "nữ" if raw_g in ("nữ", "nu", "female", "f") else ("nam" if raw_g in ("nam", "male", "m") else raw_g)
     if not bdt:
         return ("", -1, gender)

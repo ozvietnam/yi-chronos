@@ -571,7 +571,9 @@ async def hop_hon(inp: HopHonInput) -> dict:
     from engine.tu_vi.hop_hon import phan_tich_hop_hon
 
     def _gc(g):
-        return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
+        import unicodedata
+        s = unicodedata.normalize("NFC", str(g or "")).strip().lower()
+        return "nữ" if s in ("nữ", "nu", "f", "female") else "nam"
 
     g1, g2 = _gc(inp.gender1), _gc(inp.gender2)
     try:
@@ -611,7 +613,8 @@ class ThienLuongInput(BaseModel):
 async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
     """Góc nhìn phái Thiên Lương (đọc tuổi trước sao, Thái Tuế chủ đạo). Song song Trần Đoàn/Trung Châu."""
     from engine.tu_vi.thien_luong import luan_thien_luong
-    g = "nữ" if inp.gender in ("nữ", "nu", "F", "f") else "nam"
+    import unicodedata
+    g = "nữ" if unicodedata.normalize("NFC", str(inp.gender or "")).strip().lower() in ("nữ", "nu", "f", "female") else "nam"
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
@@ -632,7 +635,8 @@ class CungSauInput(BaseModel):
 async def cung_sau_endpoint(inp: CungSauInput) -> dict:
     """Đọc sâu cung Phúc Đức và Nô Bộc từ cổ tịch kèm góc nhìn dân gian Việt (có ghi rõ nguồn)."""
     from engine.tu_vi.cung_sau import doc_phuc_duc, doc_no_boc
-    g = "nữ" if inp.gender in ("nữ", "nu", "F", "f") else "nam"
+    import unicodedata
+    g = "nữ" if unicodedata.normalize("NFC", str(inp.gender or "")).strip().lower() in ("nữ", "nu", "f", "female") else "nam"
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
@@ -657,7 +661,8 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     from datetime import datetime
     from engine.tu_vi.duyen import (chan_dung_nua_kia, duyen_ca_nhan, dao_hoa_van, tuoi_hop)
 
-    g = "nữ" if inp.gender in ("nữ", "nu", "F", "f") else "nam"
+    import unicodedata
+    g = "nữ" if unicodedata.normalize("NFC", str(inp.gender or "")).strip().lower() in ("nữ", "nu", "f", "female") else "nam"
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
@@ -694,7 +699,9 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     from engine.tu_vi.gia_dao import gia_quy_an_o, nam_sinh_con
 
     def _gc(g):
-        return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
+        import unicodedata
+        s = unicodedata.normalize("NFC", str(g or "")).strip().lower()
+        return "nữ" if s in ("nữ", "nu", "f", "female") else "nam"
     g1, g2 = _gc(inp.gender1), _gc(inp.gender2)
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
@@ -756,7 +763,9 @@ async def luan_con(inp: LuanConInput) -> dict:
     from engine.tu_vi.hop_hon import _pillars_list, CAN_NH
 
     def _gc(g):
-        return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
+        import unicodedata
+        s = unicodedata.normalize("NFC", str(g or "")).strip().lower()
+        return "nữ" if s in ("nữ", "nu", "f", "female") else "nam"
 
     def _nhat_chu_hanh(birth, mui):
         """Hành nhật chủ từ ngày sinh (giờ tuỳ chọn → mặc định 12:00, day pillar ổn định)."""
@@ -833,7 +842,9 @@ async def _so_sanh_duyen_core(inp: SoSanhInput) -> dict:
     from engine.tu_vi.hop_hon import phan_tich_hop_hon
 
     def _gc(g):
-        return "nữ" if g in ("nữ", "nu", "F", "f") else "nam"
+        import unicodedata
+        s = unicodedata.normalize("NFC", str(g or "")).strip().lower()
+        return "nữ" if s in ("nữ", "nu", "f", "female") else "nam"
 
     async def _prep(p):
         g = _gc(p.gender)

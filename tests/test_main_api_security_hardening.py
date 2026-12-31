@@ -362,6 +362,150 @@ def test_yi_publishing_internal_get_routes_require_owner() -> None:
         assert resp.status_code not in (401, 403), f"{public_path} unexpectedly blocked ({resp.status_code})"
 
 
+def test_ca311_unicode_nfd_gender_matches_nfc() -> None:
+    """Ca 311: 'nữ' dạng NFD (macOS/iOS copy) phải đồng nhất với NFC trên toàn bộ schema và helper."""
+    import unicodedata
+
+    import api.phong_thuy_routes as pt_routes
+    import api.schemas as schemas_mod
+    import api.trang_hoi_tu_routes as tht_routes
+    import api.tu_vi_routes as tv_routes
+    from engine.cross_paradigm.phan_bien_ket_qua_user import _birth_key_normalized
+    from engine.cross_paradigm.trang_hoi_tu import _norm_gender as tht_norm_gender
+    from engine.yi_wiki.life_overview import _gioi
+
+    nu_nfc = "nữ"
+    nu_nfd = unicodedata.normalize("NFD", nu_nfc)
+    assert nu_nfd != nu_nfc
+
+    assert schemas_mod.normalize_gender_nfc(nu_nfd) == nu_nfc
+    assert main_mod._chuan_hoa_gioi_tinh_ha_lac(nu_nfd) == nu_nfc
+    assert pt_routes._validate_gender(nu_nfd) == nu_nfc
+    assert tht_routes._validate_gender(nu_nfd) == nu_nfc
+    assert _gioi(nu_nfd) == nu_nfc
+    assert tht_norm_gender(nu_nfd) == nu_nfc
+    assert _birth_key_normalized({"gender": nu_nfd})[2] == nu_nfc
+
+    assert schemas_mod.LienHoaCastRequest(question_text="Q", number_right_hand=2, number_left_hand=3, gender=nu_nfd).gender == nu_nfc
+    assert schemas_mod.BatTuCastRequest(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd).gender == nu_nfc
+    assert schemas_mod.BatTuKhongGioSinhRequest(birth_date="1992-05-10", gender=nu_nfd).gender == nu_nfc
+    assert schemas_mod.HaLacCastRequest(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd).gender == nu_nfc
+    assert schemas_mod.TuViCastRequest(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd).gender == nu_nfc
+    assert tv_routes.TuViVanHanRequest(birth_datetime_local="1992-05-10T10:30", tang="life_arc", gender=nu_nfd).gender == nu_nfc
+    assert tv_routes._AnalyzeRequest(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd).gender == nu_nfc
+
+    # Kiểm thử HTTP đầu cuối cho các route Tử Vi / Bát Tự / Hà Lạc / Liên Hoa
+    r_lh_nfc = client.post("/api/lien-hoa/cast", json={"question_text": "Hỏi việc", "number_right_hand": 2, "number_left_hand": 3, "gender": nu_nfc})
+    r_lh_nfd = client.post("/api/lien-hoa/cast", json={"question_text": "Hỏi việc", "number_right_hand": 2, "number_left_hand": 3, "gender": nu_nfd})
+    assert r_lh_nfc.status_code == 200 and r_lh_nfd.status_code == 200
+    assert r_lh_nfd.json() == r_lh_nfc.json()
+
+    main_mod.app.dependency_overrides[main_mod.require_caller] = lambda: {"kind": "user", "user_id": 1, "role": "user"}
+    try:
+        r_bt_nfc = client.post("/api/bat-tu/cast", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+        r_bt_nfd = client.post("/api/bat-tu/cast", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+        assert r_bt_nfc.status_code == 200 and r_bt_nfd.status_code == 200
+        assert r_bt_nfd.json() == r_bt_nfc.json()
+
+        r_hl_nfc = client.post("/api/ha-lac/cast", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+        r_hl_nfd = client.post("/api/ha-lac/cast", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+        assert r_hl_nfc.status_code == 200 and r_hl_nfd.status_code == 200
+        assert r_hl_nfd.json() == r_hl_nfc.json()
+    finally:
+        main_mod.app.dependency_overrides.pop(main_mod.require_caller, None)
+
+    # Xác nhận các tuyến từng sót ở audit V1 (bat-tu/*, dong-y/*, gio-sinh/tim) và helper engine
+    from engine.bat_tu.cast import cast_bat_tu
+    from engine.ha_lac.cast import cast_ha_lac
+    from engine.phong_thuy.bat_trach import evaluate_bat_trach
+
+    assert cast_bat_tu(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd)["tu_tru"] == cast_bat_tu(birth_datetime_local="1992-05-10T10:30", gender=nu_nfc)["tu_tru"]
+    assert cast_ha_lac(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd) == cast_ha_lac(birth_datetime_local="1992-05-10T10:30", gender=nu_nfc)
+    assert evaluate_bat_trach(1992, nu_nfd, 180.0) == evaluate_bat_trach(1992, nu_nfc, 180.0)
+
+    r_lg_nfc = client.post("/api/bat-tu/luan-giai", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+    r_lg_nfd = client.post("/api/bat-tu/luan-giai", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+    assert r_lg_nfc.status_code == 200 and r_lg_nfd.status_code == 200
+    assert r_lg_nfd.json()["bat_tu_state"] == r_lg_nfc.json()["bat_tu_state"]
+
+    r_cns_nfc = client.post("/api/dong-y/cau-noi-suc-khoe", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+    r_cns_nfd = client.post("/api/dong-y/cau-noi-suc-khoe", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+    assert r_cns_nfc.status_code == 200 and r_cns_nfd.status_code == 200
+    assert r_cns_nfc.json().get("status") == "ok"
+    assert r_cns_nfd.json() == r_cns_nfc.json()
+
+    r_gs_nfc = client.post("/api/gio-sinh/tim", json={"ngay": "1992-05-10", "gioi": nu_nfc})
+    r_gs_nfd = client.post("/api/gio-sinh/tim", json={"ngay": "1992-05-10", "gioi": nu_nfd})
+    assert r_gs_nfc.status_code == 200 and r_gs_nfd.status_code == 200
+    assert r_gs_nfd.json() == r_gs_nfc.json()
+
+    main_mod.app.dependency_overrides[main_mod.require_caller] = lambda: {"kind": "user", "user_id": 1, "role": "user"}
+    try:
+        r_cmp_nfc = client.post("/api/bat-tu/compatibility", json={"person_a_birth": "1990-05-15T10:30", "person_b_birth": "1992-05-10T10:30", "person_a_gender": "nam", "person_b_gender": nu_nfc})
+        r_cmp_nfd = client.post("/api/bat-tu/compatibility", json={"person_a_birth": "1990-05-15T10:30", "person_b_birth": "1992-05-10T10:30", "person_a_gender": "nam", "person_b_gender": nu_nfd})
+        assert r_cmp_nfc.status_code == 200 and r_cmp_nfd.status_code == 200
+        assert r_cmp_nfd.json()["compatibility"] == r_cmp_nfc.json()["compatibility"]
+    finally:
+        main_mod.app.dependency_overrides.pop(main_mod.require_caller, None)
+
+
+def test_ca311_unicode_nfd_chi_and_luu_van_422() -> None:
+    """Ca 311: 'Tỵ' NFD / 'Tị' / 'Tí' chuẩn hóa sạch; địa chi sai ở luu-van/snapshot trả 422 thay vì 500."""
+    import unicodedata
+
+    from engine.yi_wiki.cast import chuan_chi
+
+    ty_nfd = unicodedata.normalize("NFD", "Tỵ")
+    ti_nfc = "Tị"
+    ti_nfd = unicodedata.normalize("NFD", "Tị")
+    assert chuan_chi(ty_nfd) == "Tỵ"
+    assert chuan_chi(ti_nfc) == "Tỵ"
+    assert chuan_chi(ti_nfd) == "Tỵ"
+    assert chuan_chi(unicodedata.normalize("NFD", "Tý")) == "Tý"
+    assert chuan_chi("Tí") == "Tý"
+
+    base = client.post("/api/yi-wiki/cast/niennguyetnhatthoi", json={"year_chi": "Tỵ", "month": 5, "day": 10, "hour_chi": "Tỵ"})
+    assert base.status_code == 200
+    for variant in (ty_nfd, ti_nfc, ti_nfd):
+        res = client.post("/api/yi-wiki/cast/niennguyetnhatthoi", json={"year_chi": variant, "month": 5, "day": 10, "hour_chi": variant})
+        assert res.status_code == 200, f"{variant!r} failed: {res.status_code} {res.text}"
+        assert res.json()["chinh_quai"] == base.json()["chinh_quai"]
+        assert res.json()["moving_line"] == base.json()["moving_line"]
+
+        ri = client.post("/api/yi-wiki/interpret", json={"year_chi": variant, "month": 5, "day": 10, "hour_chi": variant})
+        assert ri.status_code == 200
+
+    lv_base = client.post("/api/yi-wiki/luu-van/snapshot", json={"birth_year_chi": "Tỵ", "birth_lunar_month": 5, "birth_lunar_day": 10, "birth_hour_chi": "Tỵ", "now_solar": "2026-12-31 12:00"})
+    lv_var = client.post("/api/yi-wiki/luu-van/snapshot", json={"birth_year_chi": ty_nfd, "birth_lunar_month": 5, "birth_lunar_day": 10, "birth_hour_chi": ti_nfd, "now_solar": "2026-12-31 12:00"})
+    assert lv_base.status_code == 200 and lv_var.status_code == 200
+    assert lv_var.json()["input"] == lv_base.json()["input"]
+    assert lv_var.json()["vong_1_khoi_sinh"] == lv_base.json()["vong_1_khoi_sinh"]
+    assert lv_var.json()["vong_7_cong_huong"] == lv_base.json()["vong_7_cong_huong"]
+
+    no_raise_client = TestClient(main_mod.app, raise_server_exceptions=False)
+    lv_bad = no_raise_client.post("/api/yi-wiki/luu-van/snapshot", json={"birth_year_chi": "KhongTonTai", "birth_lunar_month": 5, "birth_lunar_day": 10, "birth_hour_chi": "Tý"})
+    assert lv_bad.status_code == 422
+
+
+def test_ca311_auth_before_422_on_10_routes() -> None:
+    """Ca 311: 10 tuyến nhạy cảm bắt buộc trả 401 trước khi Pydantic kiểm body 422."""
+    routes = (
+        "/api/email/resend/key",
+        "/api/yi-hermes/persons",
+        "/api/yi-hermes/persons/p1/layer",
+        "/api/yi-hermes/persons/p1/notes",
+        "/api/yi-hermes/relationships",
+        "/api/wallet/redeem",
+        "/api/yi-hermes/memory/u1/facts",
+        "/api/yi-hermes/memory/u1/summaries",
+        "/api/yi-hermes/dyad/analyze",
+        "/api/user/publications/share",
+    )
+    for path in routes:
+        resp = client.post(path, json={})
+        assert resp.status_code == 401, f"{path} expected 401 before 422, got {resp.status_code}"
+
+
 def test_310_auth_before_422_and_all_tuvi_cache_and_filter() -> None:
     from unittest.mock import patch
 

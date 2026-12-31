@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from engine.yi_wiki.cast import (
     CHI_NUMBER,
+    chuan_chi,
     CastResult,
     Hexagram,
     QUE_NUMBER_TO_NAME,
@@ -174,10 +175,14 @@ def cast_que_cong_huong(birth: BirthInfo, now: NowInfo) -> CastResult:
     Đây là "giao thoa số" giữa Anh và Vũ trụ — không phải thật quẻ
     nào trong vòng 1-6, mà là kết quả phép cộng paradigm.
     """
-    b_y = CHI_NUMBER[birth.year_chi]
-    b_h = CHI_NUMBER[birth.hour_chi]
-    n_y = CHI_NUMBER[now.year_chi]
-    n_h = CHI_NUMBER[now.hour_chi]
+    by = chuan_chi(birth.year_chi)
+    bh = chuan_chi(birth.hour_chi)
+    ny = chuan_chi(now.year_chi)
+    nh = chuan_chi(now.hour_chi)
+    b_y = CHI_NUMBER[by]
+    b_h = CHI_NUMBER[bh]
+    n_y = CHI_NUMBER[ny]
+    n_h = CHI_NUMBER[nh]
 
     # Tổng số cộng hưởng
     sum_birth = b_y + birth.lunar_month + birth.lunar_day
@@ -203,9 +208,9 @@ def cast_que_cong_huong(birth: BirthInfo, now: NowInfo) -> CastResult:
     ho, _ = ho_quai_cua(chinh, bien)
 
     trace = [
-        f"Cộng hưởng paradigm Tam Tài (Anh × Vũ trụ)",
-        f"Sinh: {birth.year_chi}({b_y}) + {birth.lunar_month}T + {birth.lunar_day}D + {birth.hour_chi}({b_h}) = {sum_birth + b_h}",
-        f"Hiện tại: {now.year_chi}({n_y}) + {now.lunar_month}T + {now.lunar_day}D + {now.hour_chi}({n_h}) = {sum_now + n_h}",
+        "Cộng hưởng paradigm Tam Tài (Anh × Vũ trụ)",
+        f"Sinh: {by}({b_y}) + {birth.lunar_month}T + {birth.lunar_day}D + {bh}({b_h}) = {sum_birth + b_h}",
+        f"Hiện tại: {ny}({n_y}) + {now.lunar_month}T + {now.lunar_day}D + {nh}({n_h}) = {sum_now + n_h}",
         f"Upper = ({sum_birth} + {sum_now}) mod 8 = {upper_total} mod 8 = {upper_num} → {upper_que}",
         f"Lower = ({upper_total} + {b_h} + {n_h}) mod 8 = {lower_total} mod 8 = {lower_num} → {lower_que}",
         f"Động hào = {lower_total} mod 6 = {moving}",
@@ -538,6 +543,26 @@ Trong nhật ký Phase 2 sắp tới, anh gắn việc thực vào → sau N th�
     }
 
 
+def chuan_hoa_birth_now(birth: BirthInfo, now: NowInfo) -> tuple[BirthInfo, NowInfo]:
+    """Chuẩn hóa 4 địa chi về NFC (ánh xạ 'Tị'→'Tỵ', 'Tí'→'Tý') và từ chối chi lạ."""
+    b_y = chuan_chi(birth.year_chi)
+    b_h = chuan_chi(birth.hour_chi)
+    n_y = chuan_chi(now.year_chi)
+    n_h = chuan_chi(now.hour_chi)
+    for label, val in (
+        ("birth.year_chi", b_y),
+        ("birth.hour_chi", b_h),
+        ("now.year_chi", n_y),
+        ("now.hour_chi", n_h),
+    ):
+        if val not in CHI_NUMBER:
+            raise ValueError(f"Địa chi không hợp lệ ở {label}")
+    return (
+        BirthInfo(year_chi=b_y, lunar_month=birth.lunar_month, lunar_day=birth.lunar_day, hour_chi=b_h),
+        NowInfo(year_chi=n_y, lunar_month=now.lunar_month, lunar_day=now.lunar_day, hour_chi=n_h),
+    )
+
+
 def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
     """Snapshot 7 vòng + giao thoa giữa các vòng.
 
@@ -555,6 +580,8 @@ def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
         }
     """
     from engine.yi_wiki.giao_thoa import giao_thoa_2_quẻ
+
+    birth, now = chuan_hoa_birth_now(birth, now)
 
     vong_1 = cast_que_khoi_sinh(birth)
     vong_2 = cast_luu_nien(birth, now.year_chi)

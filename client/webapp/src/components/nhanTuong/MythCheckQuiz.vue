@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Mười câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín 10 cặp đối thoại Đông–Tây trên 20 ấn phẩm cổ điển.
+// Mười hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín 11 cặp đối thoại Đông–Tây trên 22 ấn phẩm cổ điển (lưới cân xứng 2×6).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -85,6 +85,22 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Bain chỉ ra thói quen và sự tự chủ không phải bẩm sinh bất biến mà hình thành qua khởi đầu rõ ràng và lặp lại đều đặn — tương đồng trực tiếp với tinh thần 'Tâm chuyển Tướng' của cổ học Á Đông.",
   },
+  {
+    id: "noi-tam-va-hinh-hai",
+    prompt: "Sự điềm tĩnh nội tâm và cách cư xử nhất quán có thể tạo thiện cảm bền vững hơn hẳn đường nét gương mặt bẩm sinh không?",
+    answer: true,
+    sourceVi: "Trang Tử · Đức Sung Phù",
+    explainVi:
+      "Đúng. Đức Sung Phù nhấn mạnh khi đức hạnh và năng lực trưởng thành rõ rệt, ấn tượng về hình hài bề ngoài tự nhiên lùi xuống thứ yếu; không ai soi được mình trên dòng nước đang chảy.",
+  },
+  {
+    id: "mot-co-mat-don-le",
+    prompt: "Chỉ nhìn chuyển động của một cơ mặt đơn lẻ trên ảnh tĩnh có thể kết luận chắc chắn nhân cách trọn đời của một người không?",
+    answer: false,
+    sourceVi: "Théodule Ribot (1897) · Tâm Lý Học Cảm Xúc",
+    explainVi:
+      "Không. Ribot chỉ ra nhân cách thật được xác định bởi tính thống nhất và sự bền vững qua thời gian — không thể cắt rời một cơ mặt hay một khoảnh khắc ngắn khỏi bối cảnh sống toàn diện.",
+  },
 ];
 
 const answers = reactive({});
@@ -104,10 +120,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 10 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 12 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 10 câu về Nhân Tướng Học (90 giây)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 12 câu về Nhân Tướng Học (2 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
