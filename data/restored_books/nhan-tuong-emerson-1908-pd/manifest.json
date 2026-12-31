@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-emerson-1908-pd",
+  "title_vi": "Emerson · Phong Thái",
+  "title_orig": "The Conduct of Life (Ralph Waldo Emerson, 1908)",
+  "author": "Ralph Waldo Emerson (1908 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-emerson-1908-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/conductoflifenat00emer"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 270101,
+  "chars": 5415
+}
