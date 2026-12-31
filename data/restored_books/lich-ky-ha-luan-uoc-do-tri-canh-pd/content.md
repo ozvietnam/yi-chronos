@@ -1,11 +1,11 @@
 <!-- page 1 -->
 # Kỷ Hà Luận Ước — Tứ Khố Toàn Thư (Trọn Bộ 7 Quyển, 6 Quyển Chính + Quyển Mạt)
 
-Kỷ Hà Luận Ước là công trình **tinh giản và hệ thống hóa kiệt tác hình học Euclid** do danh sĩ đầu đời Thanh **Đỗ Tri Canh** (người Chá Thành; *Đề yếu* sách này ghi tự *Lâm Phủ*, hiệu *Bá Cù*; bài *Nguyên tự* của *Ngô Học Hạo* gọi là *Đỗ tử Đoan Phủ*; còn *Đề yếu Toán Học Thược* Đợt 79 ghi tự *Đoan Bá*) biên soạn. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Toán thư chi thuộc*), bản Văn Uyên Các gồm *Đề yếu* (tháng 9 năm Càn Long thứ 46, **1781**), hai bài *Nguyên tự*, **6 quyển chính** (kèm *Chi thủ*) và **Quyển Mạt** (*Tăng đề*), tổng cộng **44.626 chữ Hán thuộc dải chuẩn** (**4.274 dòng** theo bộ lọc nhất quán trên 15 tệp thực, đã loại tệp chuyển hướng trùng).
+Kỷ Hà Luận Ước là công trình **tinh giản và hệ thống hóa kiệt tác hình học Euclid** do danh sĩ đầu đời Thanh **Đỗ Tri Canh** (người Chá Thành; *Đề yếu* sách này ghi tự *Lâm Phủ*, hiệu *Bá Cù*; bài *Nguyên tự* của *Ngô Học Hạo* gọi là *Đỗ tử Đoan Phủ*; còn *Đề yếu Toán Học Thược* Đợt 79 ghi tự *Đoan Bá*) biên soạn. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Toán thư chi thuộc*), bản Văn Uyên Các gồm *Đề yếu* (tháng 9 năm Càn Long thứ 46, **1781**), hai bài *Nguyên tự*, **6 quyển chính** (kèm *Chi thủ*) và **Quyển Mạt** (*Tăng đề* và *Hậu phụ*), tổng cộng **44.621 chữ Hán thuộc dải chuẩn** (**4.272 dòng** theo bộ lọc nhất quán trên 15 tệp thực, đã loại tệp chuyển hướng trùng).
 
 # Cuộc đối thoại táo bạo với lời răn của Từ Quang Khải
 
-- **Bốn không cần và bốn không thể (Đề yếu, 9/1781, 313 chữ / 26 dòng):** Ngay đầu *Kỷ Hà Nguyên Bản* (Đợt 78), *Từ Quang Khải* từng đặt lời răn nghiêm khắc: sách có **bốn không cần** (*không cần nghi, không cần đoán, không cần thử, không cần sửa*) và **bốn không thể** (*muốn tách không được, muốn bác không được, muốn bớt không được, muốn đảo trước sau không được*). Vậy mà Đỗ Tri Canh vẫn dám cắt gọt cô đọng hơn một nửa dung lượng!
+- **Bốn không cần và bốn không thể (Đề yếu, 9/1781, 310 chữ / 25 dòng):** Ngay đầu *Kỷ Hà Nguyên Bản* (Đợt 78), *Từ Quang Khải* từng đặt lời răn nghiêm khắc: sách có **bốn không cần** (*không cần nghi, không cần đoán, không cần thử, không cần sửa*) và **bốn không thể** (*muốn tách không được, muốn bác không được, muốn bớt không được, muốn đảo trước sau không được*). Vậy mà Đỗ Tri Canh vẫn dám cắt gọt cô đọng hơn một nửa dung lượng!
 - **Lời bênh vực sắc sảo của Tứ Khố và Mai Văn Đỉnh:** Ban biên soạn trả lời đầy tỉnh táo: ngay cả bản gốc 15 quyển *Euclid – Clavius*, chính Từ Quang Khải cũng chỉ chọn dịch **6 quyển trước**; người đọc cổ thư *mỗi người tự có tâm đắc riêng*. Đặc biệt bậc thầy lịch toán **Mai Văn Đỉnh** (*tác giả Kỷ Hà trích yếu*) cũng rút gọn tương tự và thẳng thắn khen sách của Đỗ Tri Canh là **túc dĩ tương chứng** (*đủ sức đối chiếu kiểm chứng lẫn nhau*).
 
 ---
@@ -32,8 +32,8 @@ Tệp *Nguyên tự* (**1.410 chữ Hán**, **69 dòng**) ghép liền **hai bà
 | Quyển 4 (*Đa giác nội – ngoại tiếp*) | 6.620 chữ / 399 dòng | **3.088 chữ / 320 dòng** | Giảm **53,4%** chữ |
 | Quyển 5 (*Lý thuyết tỷ lệ*) | 18.032 chữ / 1.099 dòng | **7.211 chữ / 717 dòng** | Giảm **60,0%** chữ |
 | Quyển 6 (*Hình đồng dạng*) | 28.914 chữ / 1.705 dòng | **8.715 chữ / 751 dòng** | Giảm **69,9%** chữ |
-| *Quyển Mạt* (*Tăng đề mới*) | *nằm xen trong 6 quyển* | **5.591 chữ / 543 dòng** | Gom riêng **15 + 10** đề |
-| **Tổng trọn bộ (kể cả tựa & Đề yếu)** | **95.779 chữ / 5.845 dòng** | **44.626 chữ / 4.274 dòng** | **Giảm 53,4% toàn bộ** |
+| *Quyển Mạt* (*Tăng đề & Hậu phụ*) | *nằm xen trong 6 quyển* | **5.589 chữ / 542 dòng** | Gồm *1 + 15 Tăng đề* và **10 điều Hậu phụ** của Đỗ Tri Canh |
+| **Tổng trọn bộ (kể cả tựa & Đề yếu)** | **95.779 chữ / 5.845 dòng** | **44.621 chữ / 4.272 dòng** | **Giảm 53,4% toàn bộ** |
 
 Con số **giảm 69,9% ở Quyển 6** và **60,0% ở Quyển 5** đặc biệt ấn tượng: đây chính là hai quyển trừu tượng và dài dòng nhất khiến người học đời Thanh dễ nản lòng nhất!
 
@@ -64,18 +64,18 @@ Hai quyển giữa (**9.352 chữ Hán**, **903 dòng**) xử lý trọn vẹn *
 
 Hai quyển cuối phần chính văn (**15.926 chữ Hán**, **1.468 dòng**) là nơi tài biên tập **nén chữ sắc lẹm** của Đỗ Tri Canh tỏa sáng rực rỡ nhất:
 - **Quyển 5 — Lý thuyết tỷ lệ Eudoxus (7.211 chữ / 717 dòng):** Phần *Chi thủ* dài **2.064 chữ / 191 dòng** (*gọn bằng đúng 1/3 bản gốc 6.248 chữ!*), chính văn **5.147 chữ / 526 dòng**. Ngay đề 1 giải thích thẳng *bội tỷ lệ* của nhiều cặp đại lượng cùng nhân lên đồng đều mà không lặp lại những đoạn diễn giải dài dòng gây rối mắt.
-- **Quyển 6 — Hình đồng dạng và tỷ lệ diện tích (8.715 chữ / 751 dòng):** Gồm *Chi thủ* (**885 chữ / 62 dòng**) và chính văn (**7.830 chữ / 689 dòng** — **chỉ còn 30,1% độ dài bản gốc 1607!**). Đề 1 chốt ngay nguyên lý sống còn của trắc địa và thiên văn: *hai tam giác hay hình chữ nhật cùng chiều cao thì tỷ lệ diện tích đúng bằng tỷ lệ hai đáy*.
+- **Quyển 6 — Hình đồng dạng và tỷ lệ diện tích (8.715 chữ / 751 dòng — chỉ còn 30,1% độ dài bản gốc 1607!):** Gồm *Chi thủ* (**885 chữ / 62 dòng**) và chính văn (**7.830 chữ / 689 dòng**). Đề 1 chốt ngay nguyên lý sống còn của trắc địa và thiên văn: *hai tam giác hay hình chữ nhật cùng chiều cao thì tỷ lệ diện tích đúng bằng tỷ lệ hai đáy*.
 - **Vì sao Đỗ Tri Canh dám cắt mạnh tay nhất ở Quyển 6:** Với người học thực hành lịch pháp, *công trình đắp đê* và *đo chiều cao*, điều họ cần là nhìn thấy **cầu nối tỷ lệ giữa cạnh và diện tích** thật nhanh chứ không bị chìm trong hàng trang lặp lại các trường hợp phụ.
 
 ---
 
 <!-- page 7 -->
-# Quyển Mạt (5.591 chữ): Kho báu 15 Tăng đề và 10 điều của Đinh thị – Lợi thị
+# Quyển Mạt (5.589 chữ): 15 Tăng đề Clavius – Ricci và 10 điều Hậu phụ của Đỗ Tri Canh
 
-Khác hẳn bản *1607* để phụ đề xen rải rác, Đỗ Tri Canh lập hẳn một **Quyển Mạt** độc lập (**5.591 chữ Hán**, **543 dòng**) để gom **những định đề mở rộng cực hay về hình có tỷ lệ** (*mà Clavius — Đinh tiên sinh — lưu ý 6 quyển đầu Euclid còn thiếu!*):
+Khác hẳn bản *1607* để phụ đề xen rải rác, Đỗ Tri Canh lập hẳn một **Quyển Mạt** độc lập (**5.589 chữ Hán**, **542 dòng**) để gom **những định đề mở rộng cực hay về hình có tỷ lệ** (*mà Clavius — Đinh tiên sinh — lưu ý 6 quyển đầu Euclid còn thiếu!*) cùng phần đồ luận tự soạn riêng:
 - **Tăng đề mở đầu:** *Hai hình tròn có tỷ lệ diện tích bằng tỷ lệ bình phương đường kính* (*diện tích tròn tỷ lệ với kính tái gia* — lời chú *Lợi thị* dẫn *Đinh tiên sinh* rằng 6 quyển đầu Euclid nghiên cứu nhiều về tỷ lệ đường thẳng mà chưa kịp bàn sâu tỷ lệ mặt phẳng).
 - **15 Tăng đề đánh số (Nhất đến Thập ngũ tăng đề):** Từ *cắt bớt một phần diện tích hình đa giác giữ nguyên dạng* (1), *tìm hình liên tỷ lệ / đoạn tỷ lệ / trung suất* (2–4), *chia một hình thành hai hình đồng dạng* (5–6), *gộp hai hình thành một hình đồng dạng* (7), **tích hai đoạn cắt nhau trong đường tròn** (8) và **cát tuyến – tiếp tuyến từ một điểm ngoài đường tròn** (9), đến *định lý chia song song trong hình bình hành / đường chéo tứ giác* (11–12), *cắt diện tích từ một điểm trên cạnh tam giác* (13), *đổi hình tương tự* (14) và **dựng hình vuông nội tiếp trong mọi tam giác** (15)!
-- **Mười điều cuối sách (dòng 344):** Ghi chú rạch ròi **Đinh thị Lợi thị chi tăng đề dã, kế thập điều** (*10 định đề mở rộng của Clavius và Matteo Ricci*) — giữ nguyên nguồn gốc học thuật minh bạch không hề nhận vơ công sức của người đi trước. Chẳng hạn ở *tăng đề 8* (*hai dây cung cắt nhau trong đường tròn*), phần *Luận* chốt gọn trong một dòng rằng *tích hai đoạn của dây này bằng tích hai đoạn của dây kia*; còn ở *tăng đề 9* (*từ một điểm ngoài đường tròn kẻ hai cát tuyến hoặc một tiếp tuyến*), định lý tích cát tuyến bằng bình phương tiếp tuyến được phát biểu sáng rõ không một chữ thừa.
+- **Mười điều Hậu phụ tự soạn ở cuối sách (dòng 337–528):** Ghi chú rạch ròi **Canh tự vi đồ luận phụ chi quyển mạt, xưng Hậu phụ giả dĩ biệt ư Đinh thị Lợi thị chi tăng đề dã, kế thập điều** — tức chính **Đỗ Tri Canh tự viết 10 điều Hậu phụ** (*Nhất phụ* đến *Thập phụ*: 6 bài dựng tam giác vuông câu cổ và cạnh vuông từ hai yếu tố đã biết, 1 bài hình bình hành đẳng giác, 2 bài phân chia trung – mạt và 1 bài dựng đường song song đáy tam giác bằng đoạn cho trước), **đặt tên Hậu phụ cốt để phân biệt rõ với các Tăng đề của Đinh thị (Clavius) và Lợi thị (Matteo Ricci)**. Chẳng hạn ở *tăng đề 8* (*hai dây cung cắt nhau trong đường tròn*), phần *Luận* chốt gọn trong một dòng rằng *tích hai đoạn của dây này bằng tích hai đoạn của dây kia*; còn ở *tăng đề 9* (*từ một điểm ngoài đường tròn kẻ hai cát tuyến hoặc một tiếp tuyến*), định lý **tích cát tuyến toàn phần với đoạn ngoài đường tròn bằng bình phương tiếp tuyến** được phát biểu sáng rõ không một chữ thừa.
 
 ---
 
@@ -87,7 +87,7 @@ Với **Kỷ Hà Luận Ước** (Đợt 81), *kinhdich.online* chính thức s�
 | Tác phẩm trong kho | Tác giả / niên đại | Quy mô | Vai trò trong hành trình học tập |
 | --- | --- | --- | --- |
 | *Kỷ Hà Nguyên Bản* (Đợt 78) | Euclid / Lợi Mã Đậu – Từ Quang Khải (**1607**) | 95.779 chữ | **Bản đầy đủ gốc:** tiên đề & chứng minh chặt chẽ |
-| **Kỷ Hà Luận Ước** (Đợt 81) | **Đỗ Tri Canh** (**cuối thập niên 1690**) | **44.626 chữ** | **Bản rút gọn (giảm 53,4%):** dễ đọc, gom riêng *15 + 10 Tăng đề* |
+| **Kỷ Hà Luận Ước** (Đợt 81) | **Đỗ Tri Canh** (**cuối thập niên 1690**) | **44.621 chữ** | **Bản rút gọn (giảm 53,4%):** dễ đọc, gom riêng *15 Tăng đề + 10 Hậu phụ* |
 | *Toán Học Thược* (Đợt 79) | Đỗ Tri Canh (*6 quyển*) | 65.732 chữ | **Ứng dụng thực chiến:** đem *Tuyến – Diện – Thể* đồ chú *Cửu Chương* |
 
 Bức tranh này cũng phản chiếu đúng **tư tưởng biên tập thông minh** cho mọi thời đại: bản đầy đủ (*Kỷ Hà Nguyên Bản*) dùng để **tra cứu chứng minh tận gốc**, còn bản tinh giản (*Kỷ Hà Luận Ước*) dùng để **nhập môn nhanh và phổ cập đại chúng** — *vừa giữ đúng chân lý, vừa giải phóng người học khỏi gánh nặng rườm rà*. Nhờ song hành cả ba đầu sách Đợt 78, 79 và 81, người đọc hiện đại có thể đi trọn một vòng khép kín: khởi đầu từ *Tiên đề gốc 1607* (*Kỷ Hà Nguyên Bản*), tinh lọc qua *bản rút gọn* (*Kỷ Hà Luận Ước*), rồi bước thẳng sang *ứng dụng đo ruộng, khối đặc và tam giác vuông* (*Toán Học Thược*).
@@ -109,21 +109,21 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | Mốc *hơn 90 năm sau 1607* | *Nguyên tự* (*Đỗ Tri Canh*) | Viết khoảng cuối thập niên 1690 dưới triều Khang Hy | Phá thế bế tắc *người học lưa thưa* do sách quá dài |
 | *Giải lược luận, đề lược giải* | *Nguyên tự* (*Đỗ Tri Canh*) | Giải đủ thì cắt luận, đề rõ thì cắt giải | Nguyên tắc nén 53,4% chữ mà không mất mạch chứng minh |
 | *Tỷ lệ diện tích cùng chiều cao* | Quyển 6, đề 1 | Hình cùng chiều cao thì diện tích tỷ lệ với đáy | Nền móng cho đo đạc và bài toán *Phương điền* |
-| *Quyển Mạt* (5.591 chữ) | Quyển 7 cuối sách | Gom riêng các định đề bổ sung về hình có tỷ lệ | Do *Clavius* lưu ý 6 quyển Euclid đầu còn thiếu |
+| *Quyển Mạt* (5.589 chữ) | Quyển 7 cuối sách | Gom riêng các định đề bổ sung về hình có tỷ lệ | *1 + 15 Tăng đề* của *Đinh – Lợi* và *10 Hậu phụ* tự soạn |
 | *Tăng đề mở đầu* | Quyển Mạt, dòng 20 | Diện tích hai hình tròn tỷ lệ bình phương đường kính | Bước nối thẳng sang hình học diện tích cong |
 | *15 Tăng đề* (*Nhất – Thập ngũ*) | Quyển Mạt, d.32–301 | Từ cắt/gộp hình đồng dạng đến dựng hình vuông nội tiếp | Gồm cả cát tuyến – tiếp tuyến và đường chéo tứ giác |
-| *Đinh thị Lợi thị tăng đề* | Quyển Mạt, dòng 344 | Đúng **10 điều** phụ thêm cuối sách | Ghi rõ nguồn *Clavius – Matteo Ricci*, không nhận vơ |
+| *Hậu phụ* của *Đỗ Tri Canh* | Quyển Mạt, d.337–528 | Đúng **10 điều** đồ luận do chính Đỗ Tri Canh tự soạn | Đặt tên *Hậu phụ* để phân biệt với *Tăng đề Đinh – Lợi* |
 
 ---
 
 <!-- page 10 -->
-# Bản đồ trọn bộ 7 quyển Kỷ Hà Luận Ước (44.626 chữ Hán)
+# Bản đồ trọn bộ 7 quyển Kỷ Hà Luận Ước (44.621 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*15 tệp thực, bỏ tệp chuyển hướng trùng, dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang*), tổng cộng **44.626 chữ** (**4.274 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*15 tệp thực, bỏ tệp chuyển hướng trùng, dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang*), tổng cộng **44.621 chữ** (**4.272 dòng**):
 
 | Phần / Quyển | Số chữ Hán | Số dòng | So sánh & nội dung nguyên bản |
 | --- | --- | --- | --- |
-| *Đề yếu* (tháng **9/1781**) | 313 chữ | 26 dòng | Phản biện *Tứ bất tất*, dẫn *Mai Văn Đỉnh* (*túc dĩ tương chứng*) |
+| *Đề yếu* (tháng **9/1781**) | 310 chữ | 25 dòng | Phản biện *Tứ bất tất*, dẫn *Mai Văn Đỉnh* (*túc dĩ tương chứng*) |
 | *Nguyên tự* (2 bài tựa) | 1.410 chữ | 69 dòng | *Ngô Học Hạo* (*Lý – Hình – Số*) và *Đỗ Tri Canh* (*hơn 90 năm sau 1607*) |
 | Quyển 1 (*Chi thủ + chính văn*) | 8.603 chữ | 953 dòng | *1.569/200* + *7.034/753* (giảm **52,8%** so với *Kỷ Hà Nguyên Bản*) |
 | Quyển 2 (*Chi thủ + chính văn*) | 3.431 chữ | 312 dòng | *220/16* + *3.211/296* (giảm **53,1%**; đại số cắt ghép) |
@@ -131,11 +131,11 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 4 (*Chi thủ + chính văn*) | 3.088 chữ | 320 dòng | *202/17* + *2.886/303* (giảm **53,4%**; đa giác nội – ngoại tiếp) |
 | Quyển 5 (*Chi thủ + chính văn*) | 7.211 chữ | 717 dòng | *2.064/191* + *5.147/526* (giảm **60,0%**; lý thuyết tỷ lệ) |
 | Quyển 6 (*Chi thủ + chính văn*) | 8.715 chữ | 751 dòng | *885/62* + *7.830/689* (giảm **69,9%**; hình đồng dạng) |
-| Quyển Mạt (*Tăng đề*) | 5.591 chữ | 543 dòng | *1 tăng đề mở đầu + 15 tăng đề đánh số + 10 điều Đinh – Lợi* |
-| **Tổng cộng** | **44.626 chữ** | **4.274 dòng** | **Giảm 53,4% so với 95.779 chữ bản 1607 (nền Toán Học Thược)** |
+| Quyển Mạt (*Tăng đề & Hậu phụ*) | 5.589 chữ | 542 dòng | *1 tăng đề mở đầu + 15 tăng đề Đinh – Lợi + 10 điều Hậu phụ Đỗ Tri Canh* |
+| **Tổng cộng** | **44.621 chữ** | **4.272 dòng** | **Giảm 53,4% so với 95.779 chữ bản 1607 (nền Toán Học Thược)** |
 
 # Ghi chú khép lại
 
-Khác biệt với truyền thống lịch toán Trung Hoa trước thời *Thời Hiến lịch*, *Kỷ Hà Luận Ước* cho thấy cách tiếp nhận tri thức quốc tế trưởng thành nhất: **đọc kỹ bản gốc, giữ trọn cấu trúc logic, minh bạch xuất xứ từng bổ sung (Đinh thị – Lợi thị), rồi cô đọng sắc sảo để đại chúng dễ học** — biến một kiệt tác hàn lâm nghìn trang thành cuốn sách nhập môn sáng rõ qua nhiều thế hệ.
+Khác biệt với truyền thống lịch toán Trung Hoa trước thời *Thời Hiến lịch*, *Kỷ Hà Luận Ước* cho thấy cách tiếp nhận tri thức quốc tế trưởng thành nhất: **đọc kỹ bản gốc, giữ trọn cấu trúc logic, minh bạch xuất xứ từng bổ sung (Tăng đề của Đinh – Lợi tách bạch khỏi Hậu phụ của chính Đỗ Tri Canh), rồi cô đọng sắc sảo để đại chúng dễ học** — biến một kiệt tác hàn lâm nghìn trang thành cuốn sách nhập môn sáng rõ qua nhiều thế hệ.
 
-- **Bài học biên tập học thuật cho người hiện đại:** Hai bài tựa của *Ngô Học Hạo* và *Đỗ Tri Canh* đều chỉ ra một chân lý chưa bao giờ cũ: một công trình dù vĩ đại đến đâu (*như 15 quyển Euclid – Clavius hay 95.779 chữ bản dịch 1607*), nếu lời giải quá dài dòng khiến người đọc mỏi mệt thì sức lan tỏa vẫn bị thu hẹp. Rút gọn đúng cách (*giải lược luận, đề lược giải*) và minh bạch từng định đề bổ sung (*Quyển Mạt*) chính là cầu nối đưa tri thức đỉnh cao về với cộng đồng.
+- **Bài học biên tập học thuật cho người hiện đại:** Hai bài tựa của *Ngô Học Hạo* và *Đỗ Tri Canh* đều chỉ ra một chân lý chưa bao giờ cũ: một công trình dù vĩ đại đến đâu (*như 15 quyển Euclid – Clavius hay 95.779 chữ bản dịch 1607*), nếu lời giải quá dài dòng khiến người đọc mỏi mệt thì sức lan tỏa vẫn bị thu hẹp. Rút gọn đúng cách (*giải lược luận, đề lược giải*) và minh bạch phần tự soạn (*10 điều Hậu phụ trong Quyển Mạt*) chính là cầu nối đưa tri thức đỉnh cao về với cộng đồng.

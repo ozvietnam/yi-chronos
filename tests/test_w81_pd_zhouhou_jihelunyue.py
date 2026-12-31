@@ -197,14 +197,15 @@ def test_w81_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "Đỗ Tri Canh",
-        "44.626",
-        "4.274",
+        "44.621",
+        "4.272",
         "Ngô Học Hạo",
         "Lý – Hình – Số",
         "53,4%",
         "69,9%",
         "Quyển Mạt",
         "10 điều",
+        "Hậu phụ",
         "túc dĩ tương chứng",
     ):
         assert req in jh, f"Missing marker in Jihe Lunyue: {req}"

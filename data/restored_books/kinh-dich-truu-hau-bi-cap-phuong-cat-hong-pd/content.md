@@ -30,7 +30,7 @@ Hai quyển đầu (**18.615 chữ Hán**, **1.215 dòng**) gom **15 thiên cấ
 | Quyển 1 | **11 thiên** (*thứ 1–11*) | **8.321 chữ / 553 dòng** | *Tốt trung ác tử* (1), *Thi quyết* (2), *Khách ngỗ* (3), *Quỷ kích* (4), *Yểm mỵ* (5), *Ngũ thi* (6), *Thi chú* (7), *Tốt tâm thống* (8), *Tốt phúc thống* (9), *Tâm phúc câu thống* (10), *Tâm phúc phiền mãn* (11) |
 | Quyển 2 | **4 thiên** (*thứ 12–15*) | **10.294 chữ / 662 dòng** | *Hoắc loạn chư cấp* (12), *Thương hàn thời khí ôn bệnh* (13), *Lao phục sau bệnh thời khí* (14), *Chướng khí dịch lệ ôn độc* (15) |
 
-Ở *thiên 12 (Hoắc loạn)*, sách ghi phép **đo kích thước vùng nhân trung để châm cứu hồi sức khẩn cấp**, rất thực tế khi thời xưa không có dịch truyền hay xe cấp cứu. Sang *thiên 13–15*, các bài thuốc *thời khí – ôn bệnh – chướng khí* cung cấp tư liệu quý cho việc nghiên cứu lịch sử **dịch tễ học cổ đại Đông Á** trước thời *Ngô Hựu Khả* và *Diệp Thiên Sĩ*.
+Ở *thiên 12 (Hoắc loạn)*, sách ghi phép **đo kích thước vùng nhân trung để cứu hồi sức khẩn cấp**, rất thực tế khi thời xưa không có dịch truyền hay xe cấp cứu. Sang *thiên 13–15*, các bài thuốc *thời khí – ôn bệnh – chướng khí* cung cấp tư liệu quý cho việc nghiên cứu lịch sử **dịch tễ học cổ đại Đông Á** trước thời *Ngô Hựu Khả* và *Diệp Thiên Sĩ*.
 
 ---
 
@@ -39,7 +39,7 @@ Hai quyển đầu (**18.615 chữ Hán**, **1.215 dòng**) gom **15 thiên cấ
 
 Trong bộ sách, Quyển 3 là **quyển dày nhất trong toàn bộ 8 quyển** (**13.996 chữ Hán**, **894 dòng**), bao gồm **9 thiên** từ *thứ 16* đến *thứ 24* (*sốt rét, điên cuồng, trúng phong cấp, câm do phong, cước khí, ngộ độc ngũ thạch tán, ho suyễn, phù thũng mặt người*).
 
-- **Câu văn làm rúng động y học thế kỷ XXI (thiên 16, dòng 12):** Trong mục *Trị hàn nhiệt chư ngược phương đệ thập lục*, ngay sau phương *thử phụ – đậu xị*, nguyên văn chép vỏn vẹn **15 chữ Hán bất hủ**: *Hựu phương: thanh hao nhất ốc, dĩ thủy nhị thăng, tí giảo thủ trấp, tận phục chi* (lại một phương: **Thanh hao một nắm, ngâm trong hai thăng nước, vắt lấy nước cốt, uống hết**!).
+- **Câu văn làm rúng động y học thế kỷ XXI (thiên 16, dòng 12):** Trong mục *Trị hàn nhiệt chư ngược phương đệ thập lục*, ngay sau phương *thử phụ – đậu xị*, nguyên văn chép trọn câu **17 chữ Hán bất hủ** (*15 chữ nếu không kể hai chữ dẫn Hựu phương*): *Hựu phương: thanh hao nhất ốc, dĩ thủy nhị thăng, tí giảo thủ trấp, tận phục chi* (lại một phương: **Thanh hao một nắm, ngâm trong hai thăng nước, vắt lấy nước cốt, uống hết**!).
 - **Vì sao câu văn này đặc biệt đối với khoa học hiện đại:** Đa số phương thang Đông y đều **đun sắc sôi ở 100 độ C**, nhưng hợp chất *artemisinin* trong cây thanh hao rất dễ phân hủy khi gặp nhiệt cao. Chính chi tiết **ngâm nước lạnh rồi vắt nước sống (tí giảo thủ trấp)** ở *Trửu Hậu Bị Cấp Phương* đã gợi mở bước đột phá chiết xuất bằng dung môi nhiệt độ thấp cho nhà khoa học **Đồ U U** (*giải Nobel Y sinh học năm 2015*), cứu sống hàng triệu bệnh nhân sốt rét trên toàn thế giới!
 - **Bối cảnh thực chứng ngay trong cùng thiên 16:** Ngoài *thanh hao*, thiên này còn ghi các phương dùng *thường sơn, tri mẫu, miết giáp, hoàng liên, phụ tử* trị *ôn ngược* và *chướng ngược*, cộng cả phương dân gian dùng *tỏi một nhánh* nướng than trắng nghiền uống.
 
@@ -60,7 +60,7 @@ Nửa giữa bộ sách là Quyển 4 (**12.649 chữ Hán**, **845 dòng**) g�
 
 Hai quyển tiếp theo (**18.648 chữ Hán**, **1.404 dòng**) bao quát **ung nhọt ngoại khoa, ngũ quan và tai nạn sinh hoạt**:
 - **Quyển 5 (10.478 chữ, 787 dòng — 5 thiên còn đánh số):** Chuyên trị *Ung thư đố nhũ độc thũng* (36, áp-xe lưng và viêm tuyến vú), *Tràng ung Phế ung* (37, áp-xe ruột và phổi), rồi **nhảy thẳng qua số 38–39 bị khuyết** sang *Lại bì mao biến hắc* (40, bệnh phong), *Trùng thử chư lậu* (41, tràng nhạc – rò) và *Âm thũng đồi noãn* (42).
-- **Quyển 6 (8.170 chữ, 617 dòng — 7 thiên thứ 43–49):** Gồm *đau mắt đỏ, mờ mắt, chấn thương nhãn cầu* (43 — có nhắc *Hoa Đà cấm phương* và phương nhỏ sữa mẹ trị chảy nước mắt lạnh), *điếc đột ngột* (44), *côn trùng dị vật chui vào tai* (45), *nghẹn ăn* (46), *hóc xương và dị vật* (47), *nuốt nhầm đồ vật* (48) và *chăm sóc da mặt, hói tóc, mùi cơ thể* (49).
+- **Quyển 6 (8.170 chữ, 617 dòng — 7 thiên thứ 43–49):** Gồm *đau mắt đỏ, mờ mắt, chấn thương nhãn cầu* (43 — có nhắc *Hoa Đà cấm phương* và *Nhũ trấp tiễn phương*: lấy sữa mẹ ngâm qua đêm với hoàng liên, nhuy nhân, can khương rồi đun lửa nhỏ lấy nước bôi khóe mắt trị chảy nước mắt lạnh, ngứa đỏ), *điếc đột ngột* (44), *côn trùng dị vật chui vào tai* (45), *nghẹn ăn* (46), *hóc xương và dị vật* (47), *nuốt nhầm đồ vật* (48) và *chăm sóc da mặt, hói tóc, mùi cơ thể* (49).
 - **Tinh thần gần gũi đời thường:** Không chỉ trị đại bệnh, Quyển 6 còn dạy từng mẹo xử trí những tai nạn nhỏ cực phổ biến trong mọi gia đình xưa (*hóc xương cá, côn trùng chui tai*), giữ trọn lời hứa *giản yếu dị đắc* của *Cát Hồng*. Dù chỉ liệt kê phương không bàn dài dòng (*hữu phương vô luận*), cách xếp mục rành mạch từ cấp cứu nặng đến tai nạn vặt khiến người không rành y lý vẫn tra ra ngay đúng bệnh cảnh mình gặp.
 
 ---
@@ -69,7 +69,7 @@ Hai quyển tiếp theo (**18.648 chữ Hán**, **1.404 dòng**) bao quát **ung
 # Quyển 7 (10.473 chữ): Thú dữ cắn, bệnh dại và giải độc cấp cứu
 
 Đậm chất độc chất học nhất là Quyển 7 (**10.473 chữ Hán**, **802 dòng**) là **tập cẩm nang độc chất học và phòng dịch cổ đại dày đặc nhất**, gom đúng **19 thiên** (*từ thứ 50 đến thứ 68*):
-- **Cấp cứu chó dại cắn (thiên 51 — Trị tốt hữu khuyển phàm sở giảo độc phương):** Gồm nhiều chi tiết lịch sử y học nổi tiếng: *(1)* lập tức **hút sạch máu độc** tại vết cắn, sau đó **cứu ngải 10 mồi ngay vết thương rồi mỗi ngày cứu thêm 1 mồi cho đủ 100 mồi** (lời chú của *Diêu* dặn thêm kiêng uống rượu); *(2)* theo dõi chu kỳ phát bệnh rất chặt: **7 ngày phát một lần, qua 21 ngày (tam thất nhật) tạm thoát nguy, phải qua đủ 100 ngày mới thật sự an toàn**; *(3)* kiêng kỵ tuyệt đối thịt chó, nhộng tằm và thức ăn sống; *(4)* đáng chú ý nhất về mặt lịch sử ý tưởng là phương *giết chính con chó cắn lấy não đắp lên vết thương* để ngừa tái phát (*tiền đề thô sơ nhưng rõ nét của tư duy dĩ độc trị độc trước kỷ nguyên vắc-xin dại*, dù **tuyệt đối cấm áp dụng ngày nay**!).
+- **Cấp cứu chó dại cắn (thiên 51 — Trị tốt hữu chế khuyển phàm sở giảo độc phương):** Gồm nhiều chi tiết lịch sử y học nổi tiếng: *(1)* lập tức **hút sạch máu độc** tại vết cắn, sau đó **cứu ngải 10 mồi ngay vết thương rồi mỗi ngày cứu thêm 1 mồi cho đủ 100 mồi** (lời chú của *Diêu* dặn thêm kiêng uống rượu); *(2)* theo dõi chu kỳ phát bệnh rất chặt: **7 ngày phát một lần, qua 21 ngày (tam thất nhật) tạm thoát nguy, phải qua đủ 100 ngày mới thật sự an toàn**; *(3)* kiêng kỵ tuyệt đối thịt chó, nhộng tằm và thức ăn sống; *(4)* đáng chú ý nhất về mặt lịch sử ý tưởng là phương *giết chính con chó cắn lấy não đắp lên vết thương* để ngừa tái phát (*tiền đề thô sơ nhưng rõ nét của tư duy dĩ độc trị độc trước kỷ nguyên vắc-xin dại*, dù **tuyệt đối cấm áp dụng ngày nay**!).
 - **18 thiên độc chất và côn trùng khác (thiên 50, 52–68):** *Hùm gấu cắn* (50), *nhái – rắn lục – rắn độc* (53–55), *rết – nhện – bọ cạp – ong* (56–59), *trùng cổ* (60), *khê độc – xạ công – sa sắt* (61–63, bệnh truyền nhiễm vùng ẩm nhiệt phương Nam), *quá liều và trúng độc thuốc* (64–65), *ngộ độc thực phẩm và phòng tránh* (66–67) cùng *say rượu nặng* (68). Đáng chú ý trong cùng thiên 51 về chó dại còn có các phương *địa du tán* bôi và uống, *phèn đá (phàn thạch)* rắc băng kín miệng vết cắn để vết thương khỏi hoại, và *nước củ kiệu (giới trấp)* uống mỗi ngày ba lần.
 
 ---
@@ -78,8 +78,8 @@ Hai quyển tiếp theo (**18.648 chữ Hán**, **1.404 dòng**) bao quát **ung
 # Quyển 8 (4.211 chữ): Kho cao đơn dự phòng và thú y lục súc
 
 Quyển cuối cùng (**4.211 chữ Hán**, **261 dòng**) ngắn gọn nhưng chứa đúng **2 thiên đặc biệt** (*thứ 69 và 70*) khép lại trọn bộ cẩm nang:
-- **Thiên 69 — Trị bách bệnh bị cấp hoàn tán cao chư yếu phương:** Gom các bài thuốc **cao, hoàn, tán đóng sẵn** để mang theo đường xa hoặc cất trong nhà phòng biến cố (*như Bùi thị ngũ độc thần cao, Thương Ngô đạo sĩ Trần nguyên cao, Mãng thảo cao trị phong thấp*).
-- **Thiên 70 — Trị ngưu mã lục súc thủy cốc dịch lệ chư bệnh phương:** Chuyển hẳn sang **thú y cổ truyền** bảo vệ trâu ngựa – tài sản sống còn của nông dân thời xưa: *lịch cho ngựa uống nước giờ Dần và Ngọ*, *phép cho ngựa ăn muối định kỳ 7 ngày*, *hạt đại ma trị ho và xơ lông*, *vỏ cây xư (xu) trộn dầu mè trị ghẻ lở*.
+- **Thiên 69 — Trị bách bệnh bị cấp hoàn tán cao chư yếu phương:** Gom các bài thuốc **cao, hoàn, tán đóng sẵn** để mang theo đường xa hoặc cất trong nhà phòng biến cố (*như Bùi thị ngũ độc thần cao, Thương Ngô đạo sĩ Trần nguyên cao, Mãng thảo cao trị các chứng tặc phong thũng tý, phong nhập ngũ tạng hoảng hốt*).
+- **Thiên 70 — Trị ngưu mã lục súc thủy cốc dịch lệ chư bệnh phương:** Chuyển hẳn sang **thú y cổ truyền** bảo vệ trâu ngựa – tài sản sống còn của nông dân thời xưa: *lịch cho ngựa uống nước giờ Dần và Ngọ*, *phép cho ngựa ăn muối định kỳ 7 ngày*, *hạt đại ma trị ho và xơ lông*, *mạt rễ cây xư (xu) trộn dầu mè trị ghẻ lở*.
 
 Ghép cạnh *Ngoại Khoa Tinh Nghĩa* (Đợt 76), *Y Kinh Tố Hồi Tập* (Đợt 78) và *Đồng Nhân Châm Cứu Kinh* (Đợt 80), *Trửu Hậu Bị Cấp Phương* đưa kho Đông y *kinhdich.online* lùi sâu về tận **thế kỷ IV (Đông Tấn)** — hoàn thiện bức tranh lịch sử từ *y học cấp cứu thực chiến* đến *giải phẫu huyệt vị* và *phản biện học thuật*.
 
