@@ -35,7 +35,7 @@ Ngự Định Nguyệt Lệnh Tập Yếu là **bộ bách khoa thời lệnh, l
 # Cấu trúc 8 mục phân loại thống nhất và 24 quyển Toàn Thư
 
 - **Khuôn mẫu biên tập nhất quán:** Mỗi quyển tháng (*Q.5–7, Q.9–11, Q.14–16, Q.18–20*) đều phân thành **8 mục chuẩn mực** như đồng hồ thiên văn: **Thiên đạo** (khí tiết, tinh tú, luật lữ), **Tiết tự** (lễ tết), **Nhật thứ** (chuyện lịch sử từng ngày trong tháng), **Chính điển** (chế độ triều đình), **Dân dụng** (canh nông, dưỡng sinh), **Vật hậu** (chim thú cỏ cây), **Chiêm nghiệm** (phong vũ nông tang cổ nhân), và **Tạp kỷ** (văn chương giai thoại).
-- **Khối Quyển 1–3 làm trục xương sống (104.331 chữ / 3.529 dòng, 18,5%):** *Quyển 1* (*Tuế lệnh thượng*: Thiên đạo, Chính điển, Dân dụng — **51.366 chữ**) mở đầu bằng **Nguyên Hanh Lợi Trinh**, **Tứ thời bất thắc**, **Thất nhật lai phục**, **Tài thành phụ tướng** và **Thụ thì** trong *Kinh Thư*. *Quyển 2* (*Tuế lệnh hạ*: Vật hậu, Chiêm nghiệm, Tạp kỷ — **25.972 chữ / 882 dòng**). *Quyển 3* (*Mỗi nguyệt lệnh* — **26.993 chữ / 1.026 dòng**) thu gọn **7 mục** lặp đều mỗi tháng (*trừ Tiết tự*).
+- **Khối Quyển 1–3 làm trục xương sống (104.331 chữ / 3.529 dòng, 18,5%):** *Quyển 1* (*Tuế lệnh thượng*: Thiên đạo, Chính điển, Dân dụng — **51.366 chữ**) mở đầu bằng **Nguyên Hanh Lợi Trinh**, **Tứ thời bất thắc**, **Thất nhật lai phục**, **Tài thành phụ tướng** (*Kinh Dịch*) và **Thụ thì** (*Kinh Thư*). *Quyển 2* (*Tuế lệnh hạ*: Vật hậu, Chiêm nghiệm, Tạp kỷ — **25.972 chữ / 882 dòng**). *Quyển 3* (*Mỗi nguyệt lệnh* — **26.993 chữ / 1.026 dòng**) thu gọn **7 mục** lặp đều mỗi tháng (*trừ Tiết tự*).
 - **Sự phân biệt rạch ròi giữa hai chữ Nguyên và Tăng:** Ngay trong từng điều mục, sách gắn nhãn đầu đoạn cực kỳ khoa học: **Nguyên** là trích từ bản gốc cổ (*Kinh Lễ, Kinh Thư, Kinh Dịch, Tả truyện*); **Tăng** là phần triều Khang Hy bổ sung từ *sử truyện, Lã Lãm, Chu Tử ngữ lục, Tống thư, Ngọc Hải, Nhật Tri Lục*. Cách đánh dấu nguồn gốc giúp người đọc kiểm chứng ngay lớp cổ và lớp mới.
 
 # Trọng tâm thiên văn trong Quyển thủ (d.44–80)
@@ -86,7 +86,7 @@ Ngự Định Nguyệt Lệnh Tập Yếu là **bộ bách khoa thời lệnh, l
 <!-- page 7 -->
 # Quyển 22–23: Trú Dạ Lệnh — Ngày và Đêm (46.299 chữ / 1.564 dòng)
 
-- **Quyển 22 (Trú dạ lệnh thượng — 25.280 chữ / 869 dòng):** Quy tụ 5 mục (*Thiên đạo* d.4, *Chính điển* d.138, *Dân dụng* d.365, *Vật hậu* d.577, *Chiêm nghiệm* d.752). Mở đầu bằng phép tính **chu vi thiên thể và nhịp thở con người** trích từ *Ngọc Hải* (d.5–8): *trời xoay một ngày một đêm đi hơn chín mươi vạn dặm; người hít thở một hơi gọi là một tức thì trời đã đi hơn tám mươi dặm; một ngày đêm con người có* **13.000 tức** *(hơn mười ba nghìn hơi thở)*.
+- **Quyển 22 (Trú dạ lệnh thượng — 25.280 chữ / 869 dòng):** Quy tụ 5 mục (*Thiên đạo* d.4, *Chính điển* d.138, *Dân dụng* d.365, *Vật hậu* d.577, *Chiêm nghiệm* d.752). Mở đầu bằng phép tính **chu vi thiên thể và nhịp thở con người** trích từ *Ngọc Hải* (d.5–8): *trời xoay một ngày một đêm đi hơn chín mươi vạn dặm; người hít thở một hơi gọi là một tức thì trời đã đi hơn tám mươi dặm; một ngày đêm con người có* **hơn 13.000 tức** *(hơn mười ba nghìn hơi thở)*.
 - **Triết lý sáng – tối trong Kinh Dịch (Q.22 d.9–13):** Dẫn *Cương nhu giả trú dạ chi tượng dã* và lời chú của **Ngu Phiên** (*Chu Dịch Tập Giải*): *ban ngày dương chiếu vạn vật cứng mạnh, ban đêm âm thấm vạn vật nhu mềm*; dẫn thêm *Chính Mông* của **Trương Tải** bàn *thông hồ trú dạ chi đạo* là thấu suốt cả cõi sáng (dương) và cõi tối (âm).
 - **Quyển 23 (Trú dạ lệnh hạ — 21.019 chữ / 695 dòng):** Chuyên về **Tạp kỷ** đời sống ngày đêm, khởi đầu bằng điển cố *Tín túc* (d.5–6: *nghỉ một đêm gọi là túc, hai đêm gọi là tín*), *Bốc trú* trong *Tả truyện* và *Thuyết Uyển* (d.7–9: *Yến Tử* từ chối uống rượu tiếp khi trời tối vì giữ lễ tiết *bốc kỳ nhật vị bốc kỳ dạ*), *Trung túc* và chiến thuật *Đa cổ quân thanh* (d.10–13: *nhiều trống đều tiếng để đánh úp quân Sở lúc đêm*). Hai quyển này ghép lại thành bức tranh hoàn chỉnh về **nhịp sinh học, lễ tiết tiệc tùng và quân sự cổ đại** quanh trục ngày đêm.
 
@@ -96,9 +96,9 @@ Ngự Định Nguyệt Lệnh Tập Yếu là **bộ bách khoa thời lệnh, l
 # Quyển 24: Thời Khắc Lệnh — Tranh luận 100 khắc và 96 khắc (18.227 chữ / 563 dòng)
 
 - **Trọng tâm lịch pháp đắt giá nhất toàn thư:** *Thời khắc lệnh* đủ **6 mục** (*Thiên đạo* d.4, *Chính điển* d.111, *Dân dụng* d.256, *Vật hậu* d.307, *Chiêm nghiệm* d.380, *Tạp kỷ* d.427), ghi chép trực diện cuộc chuyển giao đo thời gian lớn nhất lịch sử thiên văn Á Đông.
-- **Hệ cổ Bách khắc (100 khắc mỗi ngày đêm, Q.24 d.5–12):** Theo *Lễ Ký* và *Lậu khắc kinh*, một ngày đêm chia **100 khắc** (*mỗi khắc 60 phân, tổng 6.000 phân*). Chia cho 12 giờ thì mỗi giờ được **500 phân** tức **8 khắc lẻ 20 phân** (*chia 8 khắc thành sơ 4 khắc, chính 4 khắc; 20 phân lẻ tách đôi thành sơ sơ 10 phân và chính sơ 10 phân*). Sách ghi thêm phép chia lẻ cũ (*tám giờ 8 khắc = 64 khắc, bốn giờ Thìn Tuất Sửu Mùi 9 khắc = 36 khắc*, d.9–10) và nêu lỗi sai ở cách hiểu *Tý Ngọ 10 khắc* (d.15–18).
+- **Hệ cổ Bách khắc (100 khắc mỗi ngày đêm, Q.24 d.5–12):** Theo *Lễ Ký* và *Lậu khắc kinh*, một ngày đêm chia **100 khắc**; dẫn thêm *Lãi Hải Tập* (d.11–12) quy đổi *mỗi khắc 60 phân, tổng 6.000 phân*. Chia cho 12 giờ thì mỗi giờ được **500 phân** tức **8 khắc lẻ 20 phân** (*chia 8 khắc thành sơ 4 khắc, chính 4 khắc; 20 phân lẻ tách đôi thành sơ sơ 10 phân và chính sơ 10 phân*). Sách ghi thêm phép chia lẻ cũ (*tám giờ 8 khắc = 64 khắc, bốn giờ Thìn Tuất Sửu Mùi 9 khắc = 36 khắc*, d.9–10) và nêu lỗi sai ở cách hiểu *Tý Ngọ 10 khắc* (d.15–18).
 - **Hệ 96 khắc (mỗi giờ chẵn 8 đại khắc, Q.24 d.13–15, d.64–65, d.101):** Sách đối chiếu nguồn từ thời **Lương Vũ Đế năm Thiên Giám thứ 6 (507)** trong *Tùy thư Thiên văn chí* và phép của **Triệu Duyên Đốc** (Triệu Hữu Khâm): bỏ số lẻ khó chia để mỗi ngày đêm tròn **96 đại khắc** (*12 × 8 = 96*), bốn khắc dư đổi thành *240 phân* chia đều cho 12 giờ (*mỗi giờ thêm 20 phân tiểu khắc*). Chính chuẩn **96 khắc** này (*1 khắc = 15 phút hiện đại*) là nền tảng hợp thức hóa đồng hồ cơ học và *Thời Hiến lịch* sau này.
-- **Thập thì trong Tả truyện và chuyển sang 12 giờ chi (Q.24 d.19–23):** Dẫn *Cố Viêm Vũ* (*Nhật Tri Lục*) đối chiếu mười mốc cổ (*Dạ bán = Tý, Kê minh = Sửu, Bình đán = Dần, Nhật xuất = Mão, Thực thì = Thìn, Ngung trung = Tỵ, Nhật trung = Ngọ, Nhật điệt = Mùi, Bô thì = Thân*), giúp người đọc hiện đại ánh xạ chính xác mốc giờ trong sử liệu cổ.
+- **Thập thì trong Tả truyện và chuyển sang 12 giờ chi (Q.24 d.19–23):** Dẫn *Cố Viêm Vũ* (*Nhật Tri Lục*) đối chiếu mười mốc cổ sang đủ 12 giờ chi (*Dạ bán = Tý, Kê minh = Sửu, Bình đán = Dần, Nhật xuất = Mão, Thực thì = Thìn, Ngung trung = Tỵ, Nhật trung = Ngọ, Nhật điệt = Mùi, Bô thì = Thân, Nhật nhập = Dậu, Hoàng hôn = Tuất, Nhân định = Hợi*), giúp người đọc hiện đại ánh xạ chính xác mốc giờ trong sử liệu cổ.
 
 ---
 
@@ -110,7 +110,7 @@ Ngự Định Nguyệt Lệnh Tập Yếu là **bộ bách khoa thời lệnh, l
 - **Thổ vượng lệnh:** Tên riêng của *Quyển 12*, ghi 18 ngày cuối mỗi mùa (*72 ngày một năm*) khi hành Thổ ký vượng. (*Q.12 d.7–10*)
 - **Quy dư:** Phép gom phần ngày lẻ thừa giữa năm dương lịch (*~365,24 ngày*) và 12 tháng âm lịch để lập tháng nhuận. (*Q.21 d.8–10*)
 - **Bách khắc và 96 khắc:** Hai chế độ chia ngày đêm cổ truyền (*1 khắc 14,4 phút* theo 100 khắc so với *1 khắc 15 phút* theo 96 đại khắc). (*Q.24 d.5–15, d.64–65*)
-- **Dạ Tý:** Khoảng nửa giờ trước chính ngọ đêm (*sau giờ Hợi, trước giờ Tý chính*); sách chỉ rõ lý giải *có sơ khắc mà không có chính khắc*. (*Q.24 d.16–18*)
+- **Dạ Tý:** Khoảng nửa giờ trước nửa đêm (*sau giờ Hợi, trước giờ Tý chính*); sách chỉ rõ lý giải *có sơ khắc mà không có chính khắc*. (*Q.24 d.16–18*)
 
 # Bảng thống kê trọn bộ 30 tệp Tứ Khố (565.317 chữ / 19.784 dòng)
 
