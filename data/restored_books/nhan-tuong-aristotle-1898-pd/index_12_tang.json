@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-aristotle-1898-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Nicomachean Ethics (Aristotle, F. H. Peters dịch 1898) về nguyên lý quan sát dài hạn, rèn thói quen, chừng mực đúng lúc và lựa chọn có cân nhắc.",
+  "monographs": [
+    {
+      "slug": "aristotle-01-mot-canh-en-chua-lam-mua-xuan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Một cánh én chưa thể làm nên mùa xuân",
+      "title_zh": "Book I · Ch. 7 — One swallow",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "one swallow or one fine day does not make a spring",
+      "summary_vi": "Đây là lời phản biện sắc bén nhất cho mọi lối xem tướng vội vàng qua một bức ảnh: cũng như một ngày đẹp trời không đại diện cả mùa xuân, một khung hình đơn lẻ không đủ để nhận xét Khí sắc hay tính nết dài hạn của một con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Luôn kiểm chứng lại ấn tượng đầu tiên qua nhiều buổi gặp ở các bối cảnh khác nhau.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    },
+    {
+      "slug": "aristotle-02-thoi-quen-tu-viec-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Con người trở nên ngay thẳng nhờ làm việc ngay thẳng",
+      "title_zh": "Book II · Ch. 1 — Doing just acts",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "by doing just acts we become just",
+      "summary_vi": "Aristotle chỉ ra phẩm chất không tự nhiên khắc sẵn trên gương mặt lúc sinh ra mà được rèn qua hành động lặp lại. Từng thói quen nhỏ hằng ngày dần tạo nên Tình thái (情態) chững chạc và đáng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không có đặc điểm bẩm sinh nào ngăn cản việc rèn thói quen tử tế mới ngay hôm nay.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    },
+    {
+      "slug": "aristotle-03-dung-luc-dung-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Chừng mực là đúng lúc, đúng việc, đúng cách",
+      "title_zh": "Book II · Ch. 9 — Right time and manner",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "at the right time, with the right object, and in the right manner",
+      "summary_vi": "Bày tỏ cảm xúc hay góp ý không cần né tránh tuyệt đối mà cốt ở sự tinh tế: đúng thời điểm, đúng mục đích và đúng thái độ. Nguyên tắc này đồng hành cùng Âm chủ liễm (音主斂) — giữ giọng điệu chừng mực phù hợp hoàn cảnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc mạnh không xấu; điều cần rèn là cách bộc lộ bình tĩnh và đúng thời điểm.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    },
+    {
+      "slug": "aristotle-04-diem-tinh-o-khoang-giua",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Điểm cân bằng là trạng thái trung dung tích cực",
+      "title_zh": "Book II · Ch. 6 — Middle state",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a moderation or middle state",
+      "summary_vi": "Trung dung của Aristotle không phải sự yếu đuối nước đôi mà là điểm vững vàng giữa hai thái cực quá đà và thiếu hụt — gần gũi trực tiếp với nguyên lý bổ thiếu tiết dư của Băng Giám và nền tảng Thần cốt (神骨) Á Đông.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mức cân bằng của mỗi người không giống hệt nhau; tránh áp một khuôn cứng cho tất cả.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    },
+    {
+      "slug": "aristotle-05-nhanh-trong-viec-tinh-o-truoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Bình tĩnh trước khi bước vào hành động quyết liệt",
+      "title_zh": "Book III · Ch. 7 — Quiet beforehand",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "keen in action, but quiet enough beforehand",
+      "summary_vi": "Người có bản lĩnh không ồn ào phô trương trước lúc bắt tay làm việc; họ giữ tâm lắng và hơi thở đều để suy tính sáng suốt, rồi dứt khoát khi hành động — khớp hoàn toàn với tiên hành kỳ ngôn trong Luận Ngữ · Vi Chính.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự ít nói trước cuộc họp không bao giờ đồng nghĩa với thiếu quyết đoán hay thiếu năng lực.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    },
+    {
+      "slug": "aristotle-06-phat-sinh-tu-su-can-nhac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đức tính là thói quen lựa chọn có cân nhắc",
+      "title_zh": "Book VI · Ch. 2 — Habit of choice",
+      "primary_source_url": "https://archive.org/details/nicomacheanethicfh00aris",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "moral virtue is a habit or formed faculty of choice or purpose",
+      "summary_vi": "Khép lại bản dịch chọn lọc, Aristotle đặt tự do lựa chọn ở vị trí trung tâm: phẩm chất đích thực hình thành từ chuỗi quyết định tỉnh táo được cân nhắc mỗi ngày — khẳng định lần nữa rằng diện mạo không quyết định con người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học đạo đức cổ đại phạm vi công cộng (Aristotle, F. H. Peters dịch 1898, Internet Archive). Chỉ dùng để tự quán sát thói quen dài hạn, tính chừng mực và sự nhất quán giữa suy ngẫm với việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi dữ liệu quan sát chỉ dùng để tự soi lựa chọn hiện tại, không phán số phận cố định.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK IV TCN), bản dịch Anh văn F. H. Peters (1898 · Internet Archive)",
+        "authors_vi": "Aristotle (The Nicomachean Ethics)",
+        "foundational_axioms_vi": "Một khoảnh khắc ngắn không tạo nên bản chất; phẩm chất tốt lớn lên nhờ thói quen làm đúng đều đặn đúng lúc, đúng cách.",
+        "polemical_target_vi": "Phán xét một đời người qua một ngày nắng đẹp hay một nét biểu cảm thoáng qua."
+      }
+    }
+  ]
+}

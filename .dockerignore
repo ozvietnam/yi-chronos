@@ -74,6 +74,8 @@ data/
 !data/restored_books/nhan-tuong-cicero-1892-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-hoc-ky-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-quintilian-1903-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-luan-ngu-vi-chinh-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-aristotle-1898-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-duong-khi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-hippocrates-1849-pd/index_12_tang.json
@@ -216,6 +218,7 @@ data/published/*
 !data/published/nghi-long-kinh-thap-van-v1.0.pdf
 !data/published/ngu-hanh-dai-nghia-v1.0.pdf
 !data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf
+!data/published/nhan-tuong-aristotle-1898-v1.0.pdf
 !data/published/nhan-tuong-bacon-1909-v1.0.pdf
 !data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf
 !data/published/nhan-tuong-carpenter-1881-v1.0.pdf
@@ -243,6 +246,7 @@ data/published/*
 !data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf
+!data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf
 !data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
 !data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf
