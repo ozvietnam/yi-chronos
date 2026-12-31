@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (53 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (54 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -191,6 +191,7 @@ COPY \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf \
+    data/published/nhan-tuong-mengzi-cao-tu-v1.0.pdf \
     data/published/nhan-tuong-mengzi-duong-khi-v1.0.pdf \
     data/published/nhan-tuong-mengzi-tan-tam-v1.0.pdf \
     data/published/nhan-tuong-montaigne-1877-v1.0.pdf \
@@ -200,7 +201,7 @@ COPY \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (37 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (38 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -214,6 +215,7 @@ COPY \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \
+    data/published/nhan-tuong-william-james-1900-v1.0.pdf \
     data/published/nhan-tuong-wundt-1902-v1.0.pdf \
     data/published/phong-thuy-thoi-quan-thien-v1.0.pdf \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \

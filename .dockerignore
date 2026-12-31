@@ -38,6 +38,7 @@ data/
 !data/restored_books/nhan-tuong-le-ky-nhac-ky-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mantegazza-1890-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-william-james-1890-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-william-james-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-francis-warner-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-helmholtz-1895-pd/index_12_tang.json
@@ -78,6 +79,7 @@ data/
 !data/restored_books/nhan-tuong-aristotle-1898-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-duong-khi-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-mengzi-cao-tu-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-hippocrates-1849-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
@@ -253,6 +255,7 @@ data/published/*
 !data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
 !data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf
 !data/published/nhan-tuong-montaigne-1877-v1.0.pdf
+!data/published/nhan-tuong-mengzi-cao-tu-v1.0.pdf
 !data/published/nhan-tuong-mengzi-duong-khi-v1.0.pdf
 !data/published/nhan-tuong-mengzi-tan-tam-v1.0.pdf
 !data/published/nhan-tuong-mosso-1896-v1.0.pdf
@@ -272,6 +275,7 @@ data/published/*
 !data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf
 !data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
+!data/published/nhan-tuong-william-james-1900-v1.0.pdf
 !data/published/nhan-tuong-wundt-1902-v1.0.pdf
 !data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
 !data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf

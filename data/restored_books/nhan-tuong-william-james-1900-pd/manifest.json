@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-william-james-1900-pd",
+  "title_vi": "James · Thư Giãn 1900",
+  "title_orig": "Talks to Teachers on Psychology (William James, 1900)",
+  "author": "William James (1900 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-william-james-1900-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/talkstoteachers08jamegoog"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 267787,
+  "chars": 5437
+}
