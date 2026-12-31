@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Ba mươi sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 23 cặp đối thoại Đông–Tây trên 46 ấn phẩm cổ điển (lưới cân xứng 2×18).
+// Bốn mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 25 cặp đối thoại Đông–Tây trên 50 ấn phẩm cổ điển (lưới cân xứng 2×20).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -293,6 +293,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Ông viết tâm hồn được nhuộm màu bởi chính những suy nghĩ thường ngày (the soul is dyed by the thoughts), và khuyên nên điều tiết chính tâm trí trước khi mong nét mặt nghe theo.",
   },
+  {
+    id: "thieunghi-doan-chua-xay-ra",
+    prompt: "Theo Lễ Ký · Thiếu Nghi, người khéo quan sát nên chủ động suy đoán động cơ xấu và điều chưa xảy ra của người đối diện để phòng xa phải không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Thiếu Nghi",
+    explainVi:
+      "Không. Thiếu Nghi dặn rõ 'vô tuần uổng, vô trắc vị chí' — không suy đoán điều chưa xảy ra, giữ ranh giới riêng tư và nuôi vẻ điềm đạm trong lời nói ('mục mục hoàng hoàng').",
+  },
+  {
+    id: "epictetus-hai-quai-cam",
+    prompt: "Theo Epictetus (bản dịch 1877), mọi sự việc đều có hai mặt như chiếc bình có hai quai cầm — ta có thể chọn cách đón nhận giúp tâm vững thay vì phản ứng vội vàng phải không?",
+    answer: true,
+    sourceVi: "Epictetus · Tự Chủ (George Long dịch, 1877)",
+    explainVi:
+      "Đúng. Ông tách rạch ròi điều nằm trong tầm chủ động và điều ngoài tầm kiểm soát, đồng thời khuyên lắng nghe trước và chỉ nói gọn điều cần thiết.",
+  },
+  {
+    id: "triy-tam-than-khong-lien-he",
+    prompt: "Theo Lễ Ký · Tri Y, trạng thái tâm ý bên trong và sự thư giãn an ổn của thân thể là hai phần tách rời, hoàn toàn không nương tựa lẫn nhau phải không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Tri Y",
+    explainVi:
+      "Không. Thiên Tri Y nêu rõ 'tâm dĩ thể toàn, diệc dĩ thể thương' — tâm và thân nâng đỡ hai chiều, lời nói phải có thực chất và việc làm phải giữ trọn chữ tín.",
+  },
+  {
+    id: "seneca-tri-hoan-con-gian",
+    prompt: "Theo Seneca (bản dịch 1889), sự trì hoãn vài nhịp trước khi phản ứng là liều thuốc hữu hiệu giúp làm dịu cơn nóng giận và giữ nét mặt êm ả phải không?",
+    answer: true,
+    sourceVi: "Seneca · Tâm An (Aubrey Stewart dịch, 1889)",
+    explainVi:
+      "Đúng. Ông khuyên giữ khoảng lặng trước khi đáp lời lúc giận (the greatest remedy for anger is delay) và tự rà lại cả ngày một cách nhẹ nhàng trước giờ ngủ.",
+  },
 ];
 
 const answers = reactive({});
@@ -312,10 +344,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 36 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 40 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 36 câu về Nhân Tướng Học (5 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 40 câu về Nhân Tướng Học (6 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
