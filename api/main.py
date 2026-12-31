@@ -6068,6 +6068,18 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
                 "SELECT * FROM concept_index WHERE canonical_vi=? ORDER BY concept_id LIMIT 1",
                 (name,),
             ).fetchone()
+        if row is None:
+            dataset_name = f"{name} dataset"
+            if school:
+                row = conn.execute(
+                    "SELECT * FROM concept_index WHERE canonical_vi=? AND school=? ORDER BY concept_id LIMIT 1",
+                    (dataset_name, school),
+                ).fetchone()
+            if row is None:
+                row = conn.execute(
+                    "SELECT * FROM concept_index WHERE canonical_vi=? ORDER BY concept_id LIMIT 1",
+                    (dataset_name,),
+                ).fetchone()
     if not row:
         return {"status": "not_found"}
     from engine.yi_wiki.store import filter_public_concepts
