@@ -26,25 +26,25 @@ from engine.db import session_scope
 # Feature catalog — single source of truth
 FEATURE_CATALOG = {
     "tu_vi_phe_menh_sau": {
-        "name_vi": "Luận giải sâu Tử Vi (DeepSeek Pro)",
+        "name_vi": "Luận giải sâu Tử Vi (10 bước Trần Đoàn)",
         "name_zh": "紫微深度论命",
-        "description": "Phê mệnh sâu dùng DeepSeek V4 Pro — 10 sections theo 10 bước Trần Đoàn, ~30-40k chars Việt thuần.",
+        "description": "Bài luận chuyên sâu 10 phần theo 10 bước Trần Đoàn, đối chiếu cổ thư và trình bày tiếng Việt thuần.",
         "tier_required": "vip1",
         "cost_estimate_usd": 0.05,
         "approx_duration_sec": 60,
     },
     "tu_vi_cdk_luan_cung": {
-        "name_vi": "Luận giải cung Chiếu Đởm Kinh (DeepSeek V4 Pro)",
+        "name_vi": "Luận giải sâu từng cung Chiếu Đởm Kinh",
         "name_zh": "照胆经宫位深度解读",
-        "description": "Luận sâu 1 cung CDK (5 sections Việt thuần) — bản chất cung, sao đóng, quan hệ với Mệnh, áp dụng đời sống, lời khuyên. DeepSeek V4 Pro, ~60-90s, tự lưu wiki.",
+        "description": "Luận sâu 1 cung gồm 5 phần tiếng Việt thuần — bản chất cung, sao đóng, quan hệ với Mệnh, ứng dụng đời sống và lời khuyên tham khảo.",
         "tier_required": "vip1",
         "cost_estimate_usd": 0.02,
         "approx_duration_sec": 75,
     },
     "hermes_council": {
-        "name_vi": "Hội Đồng Hermes — tư vấn phản biện đa phái",
+        "name_vi": "Hội Đồng Phản Biện Đa Phái",
         "name_zh": "赫尔墨斯议会",
-        "description": "Triệu tập 2-5 sage (mỗi trường phái 1 sage) đọc độc lập + arbiter tổng hợp đồng thuận/mâu thuẫn. Đa chiều, có trích dẫn, không phán quyết thay (mệnh-là-động-từ).",
+        "description": "Đối chiếu 2–5 góc nhìn trường phái độc lập kèm tổng hợp điểm đồng thuận và khác biệt, có trích dẫn nguồn tham khảo.",
         "tier_required": "vip1",
         "cost_estimate_usd": 0.08,
         "approx_duration_sec": 90,
@@ -56,8 +56,16 @@ FEATURE_CATALOG = {
 
 
 def list_features() -> list[dict]:
-    """List all features in catalog."""
+    """List all features in catalog (dùng nội bộ/admin)."""
     return [{"feature_id": k, **v} for k, v in FEATURE_CATALOG.items()]
+
+
+def list_features_public() -> list[dict]:
+    """Danh mục tính năng công khai (ẩn chi phí vận hành nội bộ)."""
+    return [
+        {"feature_id": k, **{fk: fv for fk, fv in v.items() if fk != "cost_estimate_usd"}}
+        for k, v in FEATURE_CATALOG.items()
+    ]
 
 
 def check_access(user_id: int, feature_id: str) -> dict:

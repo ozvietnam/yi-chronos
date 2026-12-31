@@ -134,7 +134,7 @@ const summaryByLucThan = computed(() => {
     <p class="lh-note">
       Nhập 2 con số từ tay <b>Phải</b> và tay <b>Trái</b> (rút chân hương, đếm lá, hoặc viết 10 số rồi bốc).
       Hệ thống tự sinh <b>Bản Quái Kiện</b> với 5, 9 hoặc 13 <b>Không thời sự</b> liên hoàn —
-      mỗi không thời chứa Chánh + Hổ + Biến quái + 6 lục thân tag.
+      mỗi không thời chứa Chánh + Hổ + Biến quái + 6 nhãn lục thân.
       <br />
       Khác Mai Hoa Niên-Nguyệt-Nhật-Thời (tự động theo giờ), Liên Hoa cần bạn chủ động đưa số tâm ý.
     </p>
@@ -191,7 +191,7 @@ const summaryByLucThan = computed(() => {
           </div>
         </div>
         <div class="sum-cell">
-          <span>TA quái tiên đề</span>
+          <span>Quẻ Chủ tiên đề</span>
           <strong>{{ data.ta_reference_trigram }} <em>({{ data.ta_reference_element }})</em></strong>
         </div>
         <div class="sum-cell">
@@ -364,9 +364,9 @@ const summaryByLucThan = computed(() => {
             </div>
 
             <div class="kt-meta">
-              <span><b>TA quái KTS này:</b> {{ kt.ta_trigram }}</span>
-              <span><b>SỰ quái KTS này:</b> {{ kt.su_trigram }}</span>
-              <span><b>Side động:</b> {{ kt.su_side === 'upper' ? 'thượng' : 'hạ' }}</span>
+              <span><b>Quẻ Chủ không–thời này:</b> {{ kt.ta_trigram }}</span>
+              <span><b>Quẻ Ứng không–thời này:</b> {{ kt.su_trigram }}</span>
+              <span><b>Quẻ động:</b> {{ kt.su_side === 'upper' ? 'thượng' : 'hạ' }}</span>
             </div>
 
             <div v-if="kt_narrative_by_index[kt.index]" class="kt-narrative">

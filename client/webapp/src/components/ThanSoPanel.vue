@@ -966,7 +966,7 @@ const ARC = {
           href="/api/library/restored-books/balliett-philosophy-of-numbers/export-pdf"
           target="_blank"
           rel="noopener noreferrer"
-        >PDF: Philosophy of Numbers — Balliett (EN)</a>
+        >PDF: Triết Học Về Các Con Số — Balliett (bản tiếng Anh)</a>
       </div>
     </div>
   </div>
