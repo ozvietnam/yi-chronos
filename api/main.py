@@ -1663,9 +1663,20 @@ def personal_profile(request: PersonalProfileRequest) -> dict[str, object]:
     # Guard: guest / chưa có active person → birth rỗng → tránh 500 (fromisoformat '')
     if not (request.birth_datetime_local or "").strip():
         return {"error": "no_birth", "message": "Chưa có dữ liệu sinh thần để tính cộng hưởng cá nhân."}
-    profile = BirthProfile(**request.model_dump())
-    personal_vector = build_personal_vector(profile)
-    universe = build_universe_snapshot(timezone_name=request.timezone)
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from api.schemas import normalize_gender_nfc
+
+    if request.gender_optional is not None and str(request.gender_optional).strip():
+        g_norm = normalize_gender_nfc(request.gender_optional)
+        if g_norm not in ("nam", "nữ"):
+            raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
+    try:
+        ZoneInfo(doi_gio.mui_hien_tai(request.timezone))
+        profile = BirthProfile(**request.model_dump())
+        personal_vector = build_personal_vector(profile)
+        universe = build_universe_snapshot(timezone_name=request.timezone)
+    except (ValueError, KeyError, TypeError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     sync_score = calculate_sync_score(personal_vector, universe["scores"])
     user_id = f"user_{uuid4().hex}"
     store_json("user_profile", "user_id", {**request.model_dump(), **personal_vector}, ALGORITHM_VERSION, key=user_id)
@@ -2136,6 +2147,10 @@ def bat_tu_compatible_years(request: CompatibleYearsRequest) -> dict[str, object
     from engine.algo_version import algo_version
     from engine.bat_tu.gieo_duyen import PARADIGM_GUARD, compatible_years
 
+    if not (1800 <= request.birth_year <= 2200):
+        raise HTTPException(status_code=422, detail="Năm sinh phải nằm trong khoảng 1800–2200.")
+    if request.gender is not None and request.gender.strip() and request.gender not in ("nam", "nữ"):
+        raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
     items = compatible_years(request.birth_year, request.gender,
                              span=request.span, top=request.top)
     return {
@@ -2594,22 +2609,22 @@ def bat_tu_luan_giai_soi_nhieu_sach(request: HaLacCastRequest) -> dict[str, obje
 @app.get("/api/bat-tu/glossary")
 def bat_tu_glossary_list() -> dict[str, object]:
     """List tất cả thuật ngữ Bát Tự trong glossary (paradigm 'Ấn Tỷ ánh sáng')."""
-    from engine.bat_tu.concept_glossary import GLOSSARY
+    from engine.bat_tu.concept_glossary import GLOSSARY, public_concept_dict
     return {
         "count": len(GLOSSARY),
-        "concepts": [cd.to_dict() for cd in GLOSSARY.values()],
+        "concepts": [public_concept_dict(cd) for cd in GLOSSARY.values()],
     }
 
 
 @app.get("/api/bat-tu/glossary/{key}")
 def bat_tu_glossary_lookup(key: str) -> dict[str, object]:
     """Lookup 1 thuật ngữ → full definition + trích sách + render markdown."""
-    from engine.bat_tu.concept_glossary import glossary_explain, render_concept_markdown
+    from engine.bat_tu.concept_glossary import glossary_explain, public_concept_dict, render_concept_markdown
     cd = glossary_explain(key, depth="full")
     if not cd:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy thuật ngữ '{key}'")
     return {
-        "concept": cd,
+        "concept": public_concept_dict(cd),
         "markdown": render_concept_markdown(key),
     }
 
@@ -4641,7 +4656,7 @@ def yi_lexicon_create_concept(req: LexiconConceptCreateRequest, request: Request
     return {"status": "ok", "concept": c.to_dict()}
 
 
-@app.get("/api/yi-lexicon/concepts")
+@app.get("/api/yi-lexicon/concepts", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_search_concepts(q: str, schools: str | None = None, limit: int = 20) -> dict:
     """Search concepts (FTS5). `schools` is comma-separated filter."""
     from engine.yi_lexicon import search_concepts
@@ -4650,7 +4665,7 @@ def yi_lexicon_search_concepts(q: str, schools: str | None = None, limit: int = 
     return {"status": "ok", "results": [c.to_dict() for c in hits]}
 
 
-@app.get("/api/yi-lexicon/concepts/{concept_id}")
+@app.get("/api/yi-lexicon/concepts/{concept_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_get_concept(concept_id: int) -> dict:
     from engine.yi_lexicon import get_concept, mappings_for
     c = get_concept(concept_id=concept_id)
@@ -4672,7 +4687,7 @@ def yi_lexicon_add_mapping(req: LexiconMappingCreateRequest, request: Request) -
     return {"status": "ok", "mapping": m.to_dict()}
 
 
-@app.get("/api/yi-lexicon/reverse-lookup")
+@app.get("/api/yi-lexicon/reverse-lookup", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_reverse_lookup(dim_type: str, dim_value: str, limit: int = 50) -> dict:
     """Find concepts that map to (dim_type, dim_value). E.g. 'what concepts → mộc?'"""
     from engine.yi_lexicon import reverse_lookup_concepts
@@ -6900,15 +6915,18 @@ def yi_wiki_luu_van_timeline(req: TimelineRequest, request: Request) -> dict:
     birth_solar = _resolve_birth_solar(request, req.birth_solar, req.timezone)
     if not birth_solar:
         raise HTTPException(400, "Không có birth_solar")
-    bs = parse_solar_string(birth_solar)
-    bl = solar_to_lunar(bs)
-    birth = BirthInfo(
-        year_chi=bl.year_chi, lunar_month=bl.lunar_month,
-        lunar_day=bl.lunar_day, hour_chi=bl.hour_chi,
-    )
-    data = timeline_luu_nguyet_nam(
-        birth, year_chi_list=req.year_chi_list, months=req.months,
-    )
+    try:
+        bs = parse_solar_string(birth_solar)
+        bl = solar_to_lunar(bs)
+        birth = BirthInfo(
+            year_chi=bl.year_chi, lunar_month=bl.lunar_month,
+            lunar_day=bl.lunar_day, hour_chi=bl.hour_chi,
+        )
+        data = timeline_luu_nguyet_nam(
+            birth, year_chi_list=req.year_chi_list, months=req.months,
+        )
+    except (ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày sinh hoặc danh sách năm không hợp lệ.") from exc
     return {"status": "ok", **data}
 
 

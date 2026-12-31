@@ -78,7 +78,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         han_viet_explained="Chính = đúng cách, hợp lễ. Ấn = ấn tín mẹ trao.",
         trich_sach=[
             {
-                "sach": "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa)",
+                "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
                 "noi_dung": (
                     "Can Dương Nhật Chủ gặp can âm khác sinh ra tôi là Chính Ấn, là mẹ đẻ. "
                     "Chính Ấn nói chung là cát thần."
@@ -102,7 +102,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa)",
+                "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
                 "noi_dung": (
                     "Thiên Ấn nói chung là hung thần. Thiên Ấn gặp thực thân thì "
                     "sẽ cướp đoạt nên gọi là Kiêu Thần."
@@ -144,7 +144,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         han_viet_explained="**Kiếp (劫)** = cướp. **Tài (财)** = tiền của. Đồng đạo nhưng có thể cướp Tài.",
         trich_sach=[
             {
-                "sach": "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa)",
+                "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
                 "noi_dung": (
                     "Can Âm gặp tôi Dương, can Dương gặp tôi Âm là Kiếp Tài; "
                     "can âm gặp tôi Âm, can dương gặp tôi Dương là Ngang Vai (Tỷ Kiên)."
@@ -213,7 +213,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Dự đoán Tứ Trụ (Thiệu Vĩ Hoa)",
+                "sach": "Tư liệu nghiên cứu Tứ Trụ (đối chiếu cổ điển)",
                 "noi_dung": (
                     "Nhật Can yếu mà thực thương mạnh thì Chính Ấn chống lại thương, thực."
                 ),
@@ -405,7 +405,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Dự đoán theo Tứ trụ (Thiệu Vĩ Hoa), tr. 34",
+                "sach": "Tư liệu nghiên cứu Tứ Trụ, tr. 34",
                 "noi_dung": (
                     "Thứ tự của chúng là: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh, tử, mộ, "
                     "tuyệt, thai, dưỡng. Mười hai giai đoạn đó biểu thị trạng thái của ngũ hành thể hiện trong "
@@ -458,7 +458,7 @@ GLOSSARY: dict[str, ConceptDef] = {
             "(chỉ số trung tâm để xét mọi quan hệ ngũ hành xung quanh)."
         ),
         han_viet_explained="**Nhật (日)** = ngày. **Chủ (主)** = chủ.",
-        related_concepts=["day_master", "tứ_trụ"],
+        related_concepts=["tứ_trụ"],
     ),
 
     "thiên_nguyên_khí": ConceptDef(
@@ -793,7 +793,7 @@ GLOSSARY: dict[str, ConceptDef] = {
         ),
         trich_sach=[
             {
-                "sach": "Hoàng Tuấn (Lý Thuyết Tượng Số) p37",
+                "sach": "Tư liệu lý thuyết tượng số (tham khảo)",
                 "noi_dung": (
                     "Số là xác suất, không phải định mệnh. Đức năng thắng số — "
                     "hành động đạo đức của con người có thể đổi được số."
@@ -818,6 +818,18 @@ def glossary_explain(key: str, depth: str = "full") -> dict | None:
             "nghia": cd.nghia_co_ban,
         }
     return cd.to_dict()
+
+
+def public_concept_dict(item: ConceptDef | dict) -> dict:
+    """Bản công khai của thuật ngữ Bát Tự: ẩn khóa nội bộ và bỏ ký hiệu Markdown `**`."""
+    d = item.to_dict() if isinstance(item, ConceptDef) else dict(item)
+    d.pop("case_diengiai_fn", None)
+    d.pop("iron_rule_link", None)
+    if isinstance(d.get("han_viet_explained"), str):
+        d["han_viet_explained"] = d["han_viet_explained"].replace("**", "")
+    if isinstance(d.get("related_concepts"), list):
+        d["related_concepts"] = [k for k in d["related_concepts"] if k != "day_master"]
+    return d
 
 
 def render_concept_markdown(key: str) -> str:

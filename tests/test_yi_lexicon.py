@@ -283,7 +283,7 @@ def test_api_concept_crud(as_owner):
     assert len(r3.json()["mappings"]) == 1
 
 
-def test_api_reverse_lookup():
+def test_api_reverse_lookup(as_owner):
     from fastapi.testclient import TestClient
     from api.main import app
 
@@ -306,6 +306,9 @@ def test_api_lexicon_and_research_require_owner_guest_and_user(monkeypatch):
     client = TestClient(app)
     guarded = [
         ("POST", "/api/yi-lexicon/concepts", {"canonical_vi": "x", "concept_type": "object", "schools": ["common"]}),
+        ("GET", "/api/yi-lexicon/concepts?q=am", None),
+        ("GET", "/api/yi-lexicon/concepts/1", None),
+        ("GET", "/api/yi-lexicon/reverse-lookup?dim_type=tu_vi&dim_value=tu_vi", None),
         ("POST", "/api/yi-lexicon/mappings", {"concept_id": 1, "dim_type": "ngu_hanh", "dim_value": "kim"}),
         ("POST", "/api/yi-lexicon/interpret", {"text": "test"}),
         ("POST", "/api/yi-lexicon/corpora", {"name": "c", "file_path": "/none", "school": "mai_hoa"}),
@@ -381,6 +384,13 @@ def test_api_lexicon_concepts_and_research_run_reject_401_before_422(monkeypatch
     for path in routes:
         resp = client.post(path, json={})
         assert resp.status_code == 401, f"guest empty POST {path} got {resp.status_code}"
+    for get_path in (
+        "/api/yi-lexicon/concepts",
+        "/api/yi-lexicon/concepts/1",
+        "/api/yi-lexicon/reverse-lookup",
+    ):
+        resp = client.get(get_path)
+        assert resp.status_code == 401, f"guest GET {get_path} got {resp.status_code}"
 
     monkeypatch.setattr(
         auth,
@@ -391,3 +401,10 @@ def test_api_lexicon_concepts_and_research_run_reject_401_before_422(monkeypatch
     for path in routes:
         resp = client.post(path, json={})
         assert resp.status_code == 403, f"user empty POST {path} got {resp.status_code}"
+    for get_path in (
+        "/api/yi-lexicon/concepts",
+        "/api/yi-lexicon/concepts/1",
+        "/api/yi-lexicon/reverse-lookup",
+    ):
+        resp = client.get(get_path)
+        assert resp.status_code == 403, f"user GET {get_path} got {resp.status_code}"

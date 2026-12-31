@@ -222,7 +222,7 @@ async function runNha() {
       })),
     });
     const d = await r.json();
-    if (d.error) err.value = d.error; else nha.value = d;
+    if (!r.ok || d.error) err.value = d.detail || d.error || "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."; else nha.value = d;
   } catch (e) { err.value = "Lỗi kết nối."; } finally { loading.value = false; }
 }
 
@@ -235,7 +235,7 @@ async function runTen() {
       body: JSON.stringify(kemMui({ birth_con: cbirth.value })),
     });
     const d = await r.json();
-    if (d.error) terr.value = d.error; else ten.value = d;
+    if (!r.ok || d.error) terr.value = d.detail || d.error || "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."; else ten.value = d;
   } catch (e) { terr.value = "Lỗi kết nối."; } finally { tloading.value = false; }
 }
 </script>

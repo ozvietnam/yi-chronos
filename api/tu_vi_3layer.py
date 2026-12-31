@@ -623,9 +623,12 @@ async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
-    except Exception:
+    except Exception as exc:
         logger.exception("thien_luong: lỗi lập lá số")
-        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        ) from exc
     ls = base["la_so_input"]
     return luan_thien_luong(ls.get("can"), ls.get("chi"), ls.get("menh_palace"), ls.get("than_palace"))
 
@@ -674,9 +677,12 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception:
+    except Exception as exc:
         logger.exception("duyen: lỗi lập lá số")
-        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        ) from exc
     ls = base["la_so_input"]
     by = ls.get("birth_year") or int(inp.birth[:4])
     nam_xem = datetime.now().year
@@ -714,9 +720,12 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception:
+    except Exception as exc:
         logger.exception("gia_dao: lỗi lập lá số")
-        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        ) from exc
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
     nam_xem = datetime.now().year
     # năm sinh con: tính cho người NỮ (mẹ); nếu không có nữ → người 1
@@ -746,9 +755,12 @@ async def dat_ten(inp: DatTenInput) -> dict:
     from engine.tu_vi.gia_dao import dat_ten_con
     try:
         pillars = extract_tu_tru(inp.birth_con, inp.timezone)
-    except Exception:
+    except Exception as exc:
         logger.exception("dat_ten: lỗi lập Bát Tự bé")
-        return {"error": "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        ) from exc
     return dat_ten_con(pillars)
 
 
