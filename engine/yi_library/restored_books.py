@@ -234,6 +234,8 @@ BOOK_TITLES = {
     "nhan-tuong-duchenne-1862-pd": "Cơ chế Biểu cảm — G.-B. Duchenne de Boulogne (1862 · Internet Archive)",
     "nhan-tuong-nhan-vat-chi-pd": "Nhân Vật Chí — Lưu Thiệu (~240 CN · Wikisource)",
     "nhan-tuong-francis-warner-1885-pd": "Tư thế & Ba Tầng Mặt — Francis Warner (1885 · Internet Archive)",
+    "nhan-tuong-le-ky-nhac-ky-pd": "Lễ Ký · Nhạc Ký — Thanh Âm & Dưỡng Tâm (~TK I TCN · Wikisource)",
+    "nhan-tuong-helmholtz-1895-pd": "Khoa Học Thanh Âm — Hermann von Helmholtz (1895 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -317,6 +319,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-duchenne-1862-pd": "Nhân Tướng Học",
     "nhan-tuong-nhan-vat-chi-pd": "Nhân Tướng Học",
     "nhan-tuong-francis-warner-1885-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-nhac-ky-pd": "Nhân Tướng Học",
+    "nhan-tuong-helmholtz-1895-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

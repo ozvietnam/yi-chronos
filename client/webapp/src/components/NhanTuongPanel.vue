@@ -1746,10 +1746,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 16 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 18 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
               <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
@@ -1813,6 +1813,14 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-francis-warner-1885-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Francis Warner (1885)</span>
               <span class="nt-pdf-sub">9 tr A5 · Tư thế nghỉ, ba tầng mặt ngang &amp; ánh nhìn</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-le-ky-nhac-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Lễ Ký · Nhạc Ký (~TK I TCN)</span>
+              <span class="nt-pdf-sub">8 tr A5 · Sáu sắc thái giọng, hơi thở &amp; dưỡng tâm</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-helmholtz-1895-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Helmholtz (1895)</span>
+              <span class="nt-pdf-sub">8 tr A5 · Cộng hưởng khoang miệng, khàn giọng &amp; hòa thanh</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">

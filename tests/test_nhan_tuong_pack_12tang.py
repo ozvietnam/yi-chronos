@@ -331,8 +331,13 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b14_pdf.is_file() and b14_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b14_pdf.read_bytes()) == b14_man["pdf_bytes"]
 
-    # Kiểm ấn phẩm #15 (Lưu Thiệu — Nhân Vật Chí ~240 CN) và #16 (Francis Warner 1885)
-    for bid, lang in (("nhan-tuong-nhan-vat-chi-pd", "zh"), ("nhan-tuong-francis-warner-1885-pd", "en")):
+    # Kiểm ấn phẩm #15 (Lưu Thiệu — Nhân Vật Chí), #16 (Francis Warner 1885), #17 (Lễ Ký Nhạc Ký) và #18 (Helmholtz 1895)
+    for bid, lang, exp_pages in (
+        ("nhan-tuong-nhan-vat-chi-pd", "zh", 9),
+        ("nhan-tuong-francis-warner-1885-pd", "en", 9),
+        ("nhan-tuong-le-ky-nhac-ky-pd", "zh", 8),
+        ("nhan-tuong-helmholtz-1895-pd", "en", 8),
+    ):
         bd = BOOKS_ROOT / bid
         bm = json.loads((bd / "manifest.json").read_text(encoding="utf-8"))
         bi = json.loads((bd / "index_12_tang.json").read_text(encoding="utf-8"))
@@ -340,7 +345,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
         assert bm["public_domain"] is True
         assert bm["source_license_spdx"] == "PUBLIC-DOMAIN"
         assert bm["language_orig"] == lang
-        assert bm["total_pages"] == bm["pdf_pages"] == 9
+        assert bm["total_pages"] == bm["pdf_pages"] == exp_pages
         assert bi["schema"] == "strata12-v1"
         assert bi["monograph_count"] == len(bi["monographs"]) == 6
         assert len({m["slug"] for m in bi["monographs"]}) == 6
