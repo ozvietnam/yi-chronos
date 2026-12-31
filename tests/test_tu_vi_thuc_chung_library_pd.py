@@ -61,7 +61,8 @@ def test_tu_vi_thuc_chung_live_on_library_with_clean_pdf_export() -> None:
 
     client = TestClient(app)
     resp = client.get(f"/api/library/restored-books/{bid}/export-pdf")
+    assert meta["title"] == "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)"
     assert resp.status_code == 200, resp.text[:300]
     assert resp.headers.get("content-type", "").startswith("application/pdf")
     assert resp.content[:5] == b"%PDF-"
-    assert len(resp.content) > 40_000
+    assert resp.content == (_ROOT / "data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf").read_bytes()

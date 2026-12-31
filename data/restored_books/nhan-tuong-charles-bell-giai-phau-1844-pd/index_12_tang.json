@@ -1,0 +1,152 @@
+{
+  "book_id": "nhan-tuong-charles-bell-giai-phau-1844-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 8,
+  "editorial_filter_note": "Tuyển lọc giải phẫu cơ mặt, hô hấp, tuần hoàn bề mặt và mỹ học; loại bỏ hoàn toàn nhận định lỗi thời thế kỷ XIX về hộp sọ và sắc tộc.",
+  "monographs": [
+    {
+      "slug": "bell-01-respiration-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hô hấp: Nhạc cụ gốc của mọi biểu cảm",
+      "title_zh": "Essay VIII · Apparatus of Respiration",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In fear or in grief, the movements of the nostrils, the uncontrollable tremor of the lips, the convulsions of the neck and chest, and the audible sobbing, prove that the influence of the mind extends over the organs of respiration; so that the difference is slight between the action of the frame in a paroxysm of the passions and in the agony of a drowning man.",
+      "summary_vi": "Trước Darwin gần ba mươi năm, bác sĩ giải phẫu Charles Bell đã nêu phát hiện nền tảng: **cảm xúc vận hành trực tiếp qua bộ máy hô hấp**. Từ cánh mũi phập phồng, run môi đến tiếng nấc hay hơi thở dài đều dùng chung đường thần kinh với sự hít thở — nối thẳng khoa học thế kỷ XIX với trục *Khí* và *Thanh âm* trong cổ thư Á Đông.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Rung giọng hay thở gấp chỉ phản ánh cường độ cảm xúc hoặc mệt thể lực ngay thời điểm đó — không mang ý nghĩa dự báo vận hạn.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-02-blushing-surface",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đỏ mặt & mạng lưới mạch máu bề mặt",
+      "title_zh": "Essay III · Blushing and Surface Circulation",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Blushing is too sudden and too partial to be traced to the heart's action. That it is a provision for expression may be inferred from the colour extending only to the surface of the face, neck, and breast, the parts most exposed. It is not acquired; it is from the beginning.",
+      "summary_vi": "Bell chỉ ra đỏ mặt diễn ra quá nhanh và quá cục bộ (chỉ vùng mặt, cổ và ngực trên) nên không thể giải thích giản đơn bằng nhịp tim đập mạnh. Ông coi đây là cơ chế biểu cảm tự nhiên bẩm sinh của con người khi đối diện tình huống xã hội — mở đường cho nghiên cứu đỏ mặt của Darwin (1872).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Tuyệt đối không dùng sắc đỏ hay tái trên vùng má để suy đoán bệnh lý tim mạch hoặc đánh giá lòng trung thực.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-03-corrugator-brow",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cơ nhăn mày & ấn tượng tập trung tư duy",
+      "title_zh": "Essay IV · The Corrugator Supercilii Muscle",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The most remarkable muscle of the human face is the corrugator supercilii (d, fig. p. 92), arising from the frontal bone, near its union with the nasal bones, and inserted into the skin of the eyebrow; it knits the eyebrows with an energetic effect, which unaccountably, but irresistibly, conveys the idea of mind.",
+      "summary_vi": "Một trong những cơ nhỏ đặc biệt nhất trên mặt người là *corrugator supercilii* (cơ cau mày), bám vào xương trán ngay trên sống mũi. Chỉ một co nhẹ của cặp cơ mảnh này cũng lập tức truyền tải ấn tượng **suy tư sâu sắc** — đối kháng trực tiếp với cơ trán nâng mày khi ngạc nhiên hoặc mở mắt đón ánh sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Đường rãnh dọc giữa hai mày (hay bị dân gian gắn nhãn nặng nề) thực chất thường chỉ là dấu vết vận động cơ *corrugator* tích tụ theo năm tháng.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-04-eye-movement",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhãn cầu & giới hạn khi đọc ánh mắt",
+      "title_zh": "Essay IV · Expression of the Human Eye",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the apparent agony indicated by this direction of the eyes, in fainting or the approach of death, is the effect of encroaching insensibility — of objects impressed on the nerve of vision being no longer perceived.",
+      "summary_vi": "Bell thận trọng chỉ rõ những chuyển động mắt trông như đau đớn cực độ khi ngất xỉu thực ra chỉ là **hệ quả sinh lý khi dây thần kinh thị giác tạm ngừng tiếp nhận**. Đó là bài học quý giá nhắc ta tách bạch hoàn toàn hiện tượng giải phẫu học khỏi sự phán xét cảm tính hoặc huyền bí hóa ánh mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Bản hiện đại tuyệt đối không gán nhãn đạo đức xấu hay yểu thọ cho bất kỳ dáng mắt hay tỷ lệ tròng trắng bẩm sinh nào.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-05-mouth-speech",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Vùng miệng: Sứ mệnh của ngôn ngữ & biểu cảm",
+      "title_zh": "Essay I · Human Voice and Speech",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "And so must we consider the different functions of the mouth. In brutes, it is for prehension, tearing, and mastication; in man, its more distinguishable office is speech and expression.",
+      "summary_vi": "So sánh với các loài khác, Bell nhấn mạnh bước tiến đặc biệt nhất ở khuôn mặt người: **vùng miệng không chỉ để ăn mà còn để phát âm, đối thoại và bày tỏ sự dịu dàng**. Vì vậy, khi nhìn phần hạ đình (môi và cằm), giá trị cao nhất nằm ở cách ta cất lời rõ ràng và tử tế chứ không nằm ở kích thước khuôn hàm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Mọi nhãn gán đẹp – xấu hay sang – hèn lên khuôn miệng hoặc cằm đều đi ngược tinh thần tôn trọng sự đa dạng hình thái con người.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-06-orbicularis-angles",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cơ vòng môi & khóe miệng",
+      "title_zh": "Essay IV · Muscles Depressing the Angles of the Mouth",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In ourselves, when these muscles draw upon the orbicularis, and disclose the angular teeth, a painful and bitter expression is the effect. But before we can speak correctly on this subject, we must pursue the description of the remaining muscles.",
+      "summary_vi": "Bell mô tả cơ vòng môi (*orbicularis oris*) như một hệ thống dây kéo cân bằng: khi nhóm cơ hạ khóe miệng thắng thế, vẻ mặt lập tức trĩu nặng dù người đó có thể đang bình thường hoặc mệt mỏi sau một ngày dài làm việc. Cơ chế này giải thích rõ tính tạm thời của biểu cảm vùng miệng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Một số người có cấu trúc khóe miệng hơi xuôi bẩm sinh — điều đó hoàn toàn không phản ánh tâm tính bi quan hay kém thân thiện.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-07-heart-lungs-control",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 7 · Tự chủ cảm xúc & giới hạn của ý chí",
+      "title_zh": "Essay VIII · Heart, Lungs and Outward Restraint",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Over such motions of the body the mind has an unequal control. By a strong effort the outward tokens may be restrained, at least in regard to the general bearing of the body; but who, while suffering, can retain the natural fulness of his features, or the healthful colour of his cheek, the unembarrassed respiration and clearness of the natural voice?",
+      "summary_vi": "Bell đưa ra nhận xét cực kỳ tinh tế: bằng ý chí mạnh mẽ, con người có thể **giữ tư thế ngay ngắn và kìm nén phần nào nét mặt**, nhưng luồng hơi từ tim và phổi vẫn để lộ trạng thái căng thẳng thật sự. Điều đó cho thấy sự bình tĩnh bền vững đến từ **rèn thói quen và hơi thở**, chứ không phải gồng cứng nét mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Đây không phải mẹo *phát hiện nói dối* — không có dấu hiệu cơ thể đơn lẻ nào chứng minh ai đang nói thật hay nói dối.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    },
+    {
+      "slug": "bell-08-anatomy-ideal",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 8 · Giải phẫu, nghệ thuật & tôn trọng vẻ đẹp đa dạng",
+      "title_zh": "Essay IX · Anatomy and the Ideal in Art",
+      "primary_source_url": "https://archive.org/details/anatomyphilosoph00bell",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Were I to attempt a definition of the ideal in the representation of the body, or of the head and face, I should adopt, as the most harmless to the sculptor or painter, that which has been given by Cicognara.",
+      "summary_vi": "Khép lại tác phẩm dành cho giới họa sĩ và điêu khắc, Bell mượn định nghĩa khiêm tốn của nhà mỹ học Cicognara về *vẻ đẹp lý tưởng*: đó chỉ là quy ước tạo hình trong nghệ thuật, chứ **không phải thước đo phẩm giá con người ngoài đời thực**. Đây là điểm gặp gỡ đẹp giữa mỹ học giải phẫu phương Tây và chữ *Chỉnh* hài hòa riêng từng thể trạng trong *Băng Giám*.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân. Toàn bộ bản trích lược bỏ hoàn toàn các đoạn suy luận về hộp sọ hay phân loại sắc tộc thế kỷ XIX, chỉ giữ lại di sản giải phẫu cơ mặt – hô hấp – mỹ học có giá trị lâu dài.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (bản thứ ba 1844, ấn bản London 1893, Internet Archive)",
+        "authors_vi": "Sir Charles Bell (1774–1842) — bác sĩ giải phẫu & thần kinh học",
+        "foundational_axioms_vi": "Bộ máy hô hấp và mạng lưới cơ mặt mảnh là nhạc cụ sinh lý trực tiếp phát đi biểu cảm con người.",
+        "polemical_target_vi": "Sự tách rời giữa mô tả nét mặt bề ngoài với giải phẫu cơ bắp, hơi thở và bối cảnh tỉnh táo của cơ thể."
+      }
+    }
+  ]
+}

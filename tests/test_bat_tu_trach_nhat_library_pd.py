@@ -92,6 +92,8 @@ def test_bat_tu_and_trach_nhat_live_on_library_with_clean_pdf_export() -> None:
         "## Phần 7", "04/02/2027", "08:45:59", "29 Chạp", "55,56%", "47,22%", "10,38%", "0/55.152", "25,20%",
         "## Phần 8", "354 ngày", "2028-01-26", "107/354", "30,23%", "0,967", "91,67%",
         "## Phần 9", "525.600 phút", "19,61%", "94,0025", "79,90%", "55.152 ngày", "50,01%", "0,004",
+        "## Phần 10", "3.653 ngày", "82,20%", "81,25%", "5/8 hướng", "7/8 hướng", "27,12%", "23,45%",
+        "83/83 ngày = **100,00%**", "Đông Bắc",
     ):
         assert token in tet_md, f"Thiếu nội dung Phần 6/7 trong cẩm nang Tết 2027: {token!r}"
     assert "giờ Tý đêm 30" not in tet_md, "Năm 2027 tháng Chạp thiếu (29 ngày), không có đêm 30!"
