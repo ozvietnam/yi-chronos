@@ -6,7 +6,9 @@ from datetime import datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from api.schemas import normalize_gender_nfc
 
 from api.service_auth import optional_caller, rate_limit_caller
 
@@ -27,6 +29,8 @@ class TimGioIn(BaseModel):
     mien: Literal["bac", "nam"] | None = None
     biet: BietGi = BietGi()
     tra_loi: dict[str, str] | None = None          # None: mới hỏi; {}: chấm với những câu đã trả lời
+
+    _norm_gioi = field_validator("gioi", mode="before")(normalize_gender_nfc)
 
 
 def _han_muc(caller: dict = Depends(optional_caller)) -> None:

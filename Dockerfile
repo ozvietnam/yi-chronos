@@ -133,20 +133,23 @@ COPY \
     data/published/hoai-nam-tu-tu-thien-v1.0.pdf \
     data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf \
     data/published/hoang-de-81-nan-kinh-v1.0.pdf \
+    data/published/hoang-de-am-phu-kinh-giang-nghia-v1.0.pdf \
     data/published/hoang-de-noi-kinh-linh-khu-v1.0.pdf \
     data/published/hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf \
     data/published/hoang-de-trach-kinh-v1.0.pdf \
     data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf \
     data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf \
+    data/published/huyen-vi-con-so-westcott-1911-v1.0.pdf \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (20 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (25 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
     data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf \
     data/published/linh-ky-kinh-125-que-v1.0.pdf \
+    data/published/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop-v1.0.pdf \
     data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf \
     data/published/luc-nham-dai-toan-quyen-1-2-v1.0.pdf \
     data/published/luc-nham-dai-toan-quyen-3-4-v1.0.pdf \
@@ -167,8 +170,9 @@ COPY \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
+    data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (22 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (28 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -180,6 +184,7 @@ COPY \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \
     data/published/quy-coc-tu-toan-ban-v1.0.pdf \
     data/published/so-tay-phep-an-tu-vi-v1.0.pdf \
+    data/published/tam-thuc-thuc-chung-tong-hop-v1.0.pdf \
     data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf \
     data/published/thai-huyen-kinh-81-thu-v1.0.pdf \
     data/published/than-so-thuc-chung-tong-hop-v1.0.pdf \

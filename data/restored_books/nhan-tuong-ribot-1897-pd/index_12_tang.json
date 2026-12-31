@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-ribot-1897-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Psychology of the Emotions (Théodule Ribot, 1897) về lịch sử nghiên cứu biểu cảm, giới hạn cơ mặt đơn lẻ, sự đồng cảm, nhân cách thống nhất và vai trò dẫn đường của cảm xúc.",
+  "monographs": [
+    {
+      "slug": "ribot-01-history-of-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Từ quan sát đến thực nghiệm",
+      "title_zh": "Expression · Historical Review",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Lavater with his rare talent of personal observation, and those of Charles Bell by a more objective method.",
+      "summary_vi": "Ribot khâu nối trọn vẹn bốn cột mốc phương Tây trong kệ sách này: từ quan sát cá nhân của Lavater (1817), giải phẫu hô hấp của Charles Bell (1844), điện sinh lý cơ mặt của Duchenne (1862) đến Mantegazza (1890) và Darwin (1872). Mỗi bước tiến đều chuyển từ ấn tượng cảm tính sang phép đo khách quan hơn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Dùng công nghệ đo đạc chỉ để tham khảo khách quan hơn, không thay thế lắng nghe và trải nghiệm sống thật.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    },
+    {
+      "slug": "ribot-02-limits-single-muscle",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Phê phán thuyết cơ mặt đơn lẻ",
+      "title_zh": "Expression · Limits of Duchenne",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "In spite of the somewhat artificial nature of the experiments, and the too sweeping character of the conclusions, this was a great step in advance.",
+      "summary_vi": "Ribot khen ngợi bước tiến của Duchenne nhưng cũng nhắc rõ tính nhân tạo của thí nghiệm kích từng cơ mặt rời rạc và những kết luận quá khái quát. Nét mặt con người trong đời sống luôn chuyển động thành một tổng thể hòa quyện cùng hơi thở, giọng nói và hoàn cảnh — hệt tinh thần đọc toàn cục trong Băng Giám và Trang Tử.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Đừng bao giờ tách một khung hình chớp mắt hay nhíu mày ra khỏi ngữ cảnh để đánh giá tính cách một người.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    },
+    {
+      "slug": "ribot-03-sympathy-and-bain",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Đồng cảm là cầu nối cảm xúc",
+      "title_zh": "Part II · Sympathy & Tender Emotions",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the tendency of an individual to enter into the active or emotional states of others, these states being revealed by certain media of expression.",
+      "summary_vi": "Dẫn lại định nghĩa của Alexander Bain (1859) (#20), Ribot xem sự đồng cảm (sympathy) là năng lực tự nhiên giúp ta cộng hưởng với trạng thái hoạt động và cảm xúc của người khác. Ánh mắt dịu dàng, nụ cười sẻ chia và giọng nói ấm áp thực chất là phương tiện kết nối con người, không phải bảng mã để chấm điểm sang hèn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Mục tiêu cao nhất của việc học quan sát biểu cảm là tăng lòng thấu cảm, không phải tìm lỗi hay phòng thủ quá mức.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    },
+    {
+      "slug": "ribot-04-unity-and-stability",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Hai dấu hiệu của nhân cách bền vững",
+      "title_zh": "Chapter XII · Normal Characters",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the temperate come under our definition of character as complying with its two fundamental conditions, unity and stability",
+      "summary_vi": "Bước sang chương Nhân cách bình thường, Ribot đề ra hai tiêu chuẩn rõ ràng thay thế hẳn mọi hình tướng tĩnh: tính thống nhất (unity) và sự bền vững (stability). Người điềm đạm, điều hòa (temperate) giữ được sự nhất quán giữa suy nghĩ, lời nói và hành động qua nhiều hoàn cảnh — vang vọng trực tiếp lý tưởng Tài toàn, đức bất hình trong Trang Tử · Đức Sung Phù (#21).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Không có một khuôn mặt nào bảo đảm nhân cách; chỉ có thói quen nhất quán và bền bỉ mới định hình uy tín dài lâu.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    },
+    {
+      "slug": "ribot-05-concrete-psychology",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nhìn con người trong bức tranh tổng thể",
+      "title_zh": "Chapter XII · Synthetic View",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "analytic and abstract psychology has as its indispensable complement a synthetic and concrete psychology.",
+      "summary_vi": "Ribot nhắc giới khoa học rằng việc mổ xẻ từng mảnh rời rạc (tâm lý phân tích) luôn cần đi đôi với cái nhìn tổng hợp gắn chặt con người thật đang sống. Đây là lý do viện đọc tướng phải xếp các chỉ số tỷ lệ gương mặt, chỉ tay hay vân tay ở bậc thấp nhất và luôn mở rộng sang bối cảnh sống, lời nói và nếp sinh hoạt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Hãy cảnh giác trước bất kỳ ứng dụng nào chỉ dựa vào một bức ảnh tĩnh mà dám đưa ra bản mô tả nhân cách trọn đời.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    },
+    {
+      "slug": "ribot-06-affective-root",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Cảm xúc dẫn đường cho hành động",
+      "title_zh": "Conclusion · Place of Feelings",
+      "primary_source_url": "https://archive.org/details/psychologyofemot00ribouoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the foundation of the affective life is appetite or its contrary",
+      "summary_vi": "Khép lại cuốn sách ở lời kết luận, Ribot khẳng định nền gốc của đời sống tình cảm là xu hướng hướng tới hoặc tránh né — tức là hành động hay tạm dừng hành động. Đối chiếu với câu Không để yêu ghét tự làm hại thân tâm của Trang Tử (#21), tự chủ cảm xúc chính là chọn đúng nhịp bước cho đời mình mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Théodule Ribot, 1897, Internet Archive). Chỉ dùng để tự quan sát đời sống cảm xúc, sự đồng cảm và tính nhất quán của nhân cách — không thay thế chẩn đoán y khoa hay tâm lý lâm sàng, không dán nhãn định mệnh từ ngoại hình. Thực hành 7 ngày: trước khi phản ứng vội vì bực bội hay ham muốn nhất thời, tự hỏi bước này có đưa mình gần mục tiêu dài hạn không.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (1897 · Contemporary Science Series · Internet Archive)",
+        "authors_vi": "Théodule Armand Ribot (1839–1916) — nhà tâm lý học người Pháp",
+        "foundational_axioms_vi": "Cảm xúc và xu hướng hành động là nền gốc của đời sống tâm lý; nhân cách thật được đo bằng tính thống nhất và sự bền vững qua thời gian chứ không phải nét mặt tức thời.",
+        "polemical_target_vi": "Cách cắt rời một cơ mặt hay một biểu cảm ngắn ngủi để vội vã suy đoán toàn bộ nhân cách của một con người."
+      }
+    }
+  ]
+}

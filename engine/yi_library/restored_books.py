@@ -238,6 +238,8 @@ BOOK_TITLES = {
     "nhan-tuong-helmholtz-1895-pd": "Khoa Học Thanh Âm — Hermann von Helmholtz (1895 · Internet Archive)",
     "nhan-tuong-van-vuong-quan-nhan-pd": "Đại Đái Lễ Ký · Văn Vương Quan Nhân — Lục Trưng & Chữ Tín (Wikisource)",
     "nhan-tuong-alexander-bain-1859-pd": "Cảm Xúc & Tự Chủ — Alexander Bain (1859 · Internet Archive)",
+    "nhan-tuong-trang-tu-duc-sung-phu-pd": "Trang Tử · Đức Sung Phù — Nội Tâm & Chống Kỳ Thị Ngoại Hình (Wikisource)",
+    "nhan-tuong-ribot-1897-pd": "Tâm Lý Học Cảm Xúc — Théodule Ribot (1897 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -325,6 +327,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-helmholtz-1895-pd": "Nhân Tướng Học",
     "nhan-tuong-van-vuong-quan-nhan-pd": "Nhân Tướng Học",
     "nhan-tuong-alexander-bain-1859-pd": "Nhân Tướng Học",
+    "nhan-tuong-trang-tu-duc-sung-phu-pd": "Nhân Tướng Học",
+    "nhan-tuong-ribot-1897-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

@@ -98,7 +98,9 @@ def _nam_nay() -> int:
 
 
 def _gioi(gender: str) -> str:
-    return "nữ" if str(gender or "").strip().lower() in ("nữ", "nu", "female", "f") else "nam"
+    import unicodedata
+    s = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
+    return "nữ" if s in ("nữ", "nu", "female", "f") else "nam"
 
 
 def _dung_than(bt: dict) -> dict:

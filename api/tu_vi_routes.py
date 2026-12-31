@@ -19,9 +19,9 @@ from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
-from api.schemas import TuViCastRequest
+from api.schemas import TuViCastRequest, normalize_gender_nfc
 from api.service_auth import require_caller, rate_limit_caller  # (#34 dual-auth)
 from core.config import ALGORITHM_VERSION
 
@@ -202,6 +202,8 @@ class TuViVanHanRequest(BaseModel):
     tu_nam: Optional[int] = None        # life_arc từ năm
     den_nam: Optional[int] = None       # life_arc đến năm
     buoc: str = "thang"                 # life_arc: "thang" | "nam"
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @router.post("/van-han")
@@ -570,6 +572,8 @@ class _AnalyzeRequest(BaseModel):
     force: bool = False  # bypass cache
     tu_hoa_phai: Optional[str] = None   # bảng Tứ Hóa khách chọn; chỉ bài đọc sâu và đọc theo chủ đề dùng
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
     """Resolve Person from request — either person_key (user_persons) or direct.
@@ -586,15 +590,16 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         bdt = req.birth_datetime_local.strip()
         _validate_iso_datetime(bdt)
         tz_name = _validate_timezone(req.timezone)
+        g_norm = normalize_gender_nfc(req.gender)
         from engine.tu_vi.analyzer import _chu_ky
         # Khách chưa đăng nhập không có chỗ lưu riêng: đặt khoá theo chính lá số, nếu không hai khách cùng khoá "self"
         # sẽ nhận bài của nhau.
-        khach = f"khach_{_chu_ky(bdt, req.gender, tz_name)}" if uid is None else None
+        khach = f"khach_{_chu_ky(bdt, g_norm, tz_name)}" if uid is None else None
         return Person(
             person_key=khach or req.person_key or f"adhoc_{int(time.time())}",
             name=req.name or "Người",
             birth_datetime_local=bdt,
-            gender=req.gender,
+            gender=g_norm,
             timezone=tz_name,
             user_id=uid,
         )
@@ -632,7 +637,7 @@ def _resolve_person_from_request(req: _AnalyzeRequest, request: Request):
         return Person(
             person_key=req.person_key,
             name=row[0],
-            gender=row[1] or "nam",
+            gender=normalize_gender_nfc(row[1] or "nam"),
             birth_datetime_local=row[2] or "",
             timezone=_validate_timezone(row[3] or "Asia/Ho_Chi_Minh"),
             user_id=uid,
@@ -708,7 +713,7 @@ def yi_tuvi_analyze_get(person_key: str, kind: str, request: Request) -> dict:
                              (uid, person_key)).fetchone()
         finally:
             db.close()
-        ky = _chu_ky(row[0], row[1], row[2]) if row and row[0] else None
+        ky = _chu_ky(row[0], normalize_gender_nfc(row[1]), row[2]) if row and row[0] else None
     cached = _cache_load(person_key, kind, uid, ky)
     if cached:
         return {"status": "ok", "cached": True, "kind": kind, **cached}
@@ -786,7 +791,8 @@ def yi_tuvi_cung_phu_the_bac_phai(req: _AnalyzeRequest, request: Request) -> dic
     la_so = analyzer.la_so
 
     # Pass gender để personalize filter gender-conditional paradigm
-    gender = (person.gender or "nam").lower().strip()
+    import unicodedata
+    gender = unicodedata.normalize("NFC", str(person.gender or "nam")).lower().strip()
     if gender not in ("nam", "nu", "nữ"):
         gender = "nam"
     result = chiem_phu_the(la_so, gender=gender)
