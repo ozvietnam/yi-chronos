@@ -47,8 +47,15 @@ def test_than_so_pdf_and_manifest_clean():
         "62,96%",
         "40,37",
         "1.320",
+        "0,2762",
+        "0,1275",
+        "0,8522",
+        "0,6638",
     ):
         assert marker in full, marker
+
+    for stale in ("0,2768", "0,1280", "0,8525", "0,6630", "Zero-PII", "role_matched", "system_label_vi", "karmic_lessons", "hidden_passion"):
+        assert stale not in full, stale
 
     manifest = json.loads((BOOK_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["public_domain"] is True

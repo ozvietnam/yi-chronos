@@ -16,7 +16,7 @@
 | Chuyên đề | Số đo thực chứng tiêu biểu | Ý nghĩa cho người đọc |
 | --- | --- | --- |
 | **1. Bất đồng Pytago vs Chaldean** | **`108 / 120` (`90,00%`)** tên cho *Số Sứ Mệnh* khác nhau | Hai hệ ra kết quả khác nhau `9/10` lần — phải ghi rõ trường phái khi đọc. |
-| **2. Chống ảo giác Barnum (Jaccard)** | 9 nguyên mẫu **`1..9`**: **`mean = 0,1357`**; `role_matched`: **`0,2768`** (`< 0,45` đạt) | Nội dung phân biệt rõ từng con số; tách riêng phần trùng lặp tự nhiên của tập số. |
+| **2. Chống ảo giác Barnum (Jaccard)** | 9 nguyên mẫu **`1..9`**: **`mean = 0,1357`**; theo từng vai trò (13 mục): **`0,2762`** (`< 0,45` đạt) | Nội dung phân biệt rõ từng con số; tách riêng phần trùng lặp tự nhiên của tập số. |
 | **3. Số chủ `11/22/33` & nghịch lý `33`** | **`7.320 / 73.049` (`10,02%`)** ngày có số chủ; cộng gộp thô **`0`** ngày `33`, lệch **`11,30%`** | Trung bình `1` trong `10` ngày sinh mang số chủ; bắt buộc nêu rõ cách cộng. |
 | **4. Ma trận tương hợp `81⁴` & số `4`** | TB **`71,20 / 100`** (`88,51%` từ *Cần quan sát* trở lên); số `4/22` chỉ **`62,96%`** (`−11,11` điểm %) | Mức `~70–74` là mặt bằng thống kê thông thường, không phải “hợp hiếm”. |
 | **5. Định lý `P3 ≠ 33` & tam giác `C3`** | **`0 / 1.320`** bộ `(m, d, y)` sinh `P3 = 33`; `C3 = 1` gấp **`40,37×`** số `8` (lý thuyết `48,00×`) | `30,77%` gặp số chủ ở Đỉnh Vận; `35,44%` gặp Thử Thách `0` ít nhất 1 lần. |
@@ -34,24 +34,24 @@
 
 - **Mở rộng nền tỷ lệ hệ thống:** nâng từ `188/188` lên **`217/217`** chuyên khảo (`15` trường phái, `0` ô thiếu số đo: hiếm `20`, thường gặp `114`, phổ biến nền `83`).
 
-## 1. Số Đo Thực Nghiệm Thật (`3.652` ngày `1970–1979` · `120` tên tổ hợp Zero-PII)
+## 1. Số Đo Thực Nghiệm Thật (`3.652` ngày `1970–1979` · `120` tên tổ hợp ẩn danh)
 
 | Chỉ số kiểm định | Số đo | Wilson 95% | Đánh giá khoa học (chuẩn kiểm định) |
 |---|---|---|---|
-| Master Number (`11/22/33`) | `385 / 3.652` | **`10,54%`** `[9,59% – 11,58%]` | **`thuong_gap`** — cứ ~9 người có 1 người, không phải "rất hiếm" |
-| Karmic Debt (`13/14/16/19`) | `870 / 3.652` | **`23,82%`** `[22,47% – 25,23%]` | **`thuong_gap`** — gần 1/4 mẫu ngày kiểm |
+| Master Number (`11/22/33`) | `385 / 3.652` | **`10,54%`** `[9,59% – 11,58%]` | **thường gặp** — cứ ~9 người có 1 người, không phải "rất hiếm" |
+| Karmic Debt (`13/14/16/19`) | `870 / 3.652` | **`23,82%`** `[22,47% – 25,23%]` | **thường gặp** — gần 1/4 mẫu ngày kiểm |
 | Lệch giữa Decoz Method A & shortcut ngày sinh | `902 / 3.652` | **`24,70%`** `[23,33% – 26,12%]` | Sai lệch lớn khi web/app cộng gộp sai công thức |
-| Shortcut che mất Karmic Debt trung gian | `791 / 3.652` | **`21,66%`** `[20,35% – 23,02%]` | Cần hiển thị vết tính `steps` minh bạch |
+| Shortcut che mất Karmic Debt trung gian | `791 / 3.652` | **`21,66%`** `[20,35% – 23,02%]` | Cần hiển thị vết tính minh bạch |
 | **Bất đồng Pythagorean vs Chaldean (Expression)** | `108 / 120` | **`90,00%`** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi nhãn trường phái |
 | Lệch Decoz tách họ–đệm–tên vs cộng phẳng | `13 / 120` | **`10,83%`** `[6,44% – 17,66%]` | Giữ chuẩn Decoz tách phần |
-| Trùng lặp token `reading` JSON (tên cố định, 9 ngày đủ `LP 1..9`) | `36` cặp | **`mean = 0,8645` (`max = 1,0`)** | Sau Đợt 7: `0,9574 → 0,8645`; `string_values_only`: `0,9538 → 0,8525` (cảnh báo độ trùng cao); `varied_names`: `0,7955 → 0,6630` |
-| **Độ phân biệt 9 nguyên mẫu `1..9` (`single_number_1_to_9_jaccard`)** | `36` cặp | **`mean = 0,1357` (`max = 0,1848`)** | **`< 0,45` ĐẠT**; cả 12 số (`1..9, 11, 22, 33`): **`0,1280` (`max = 0,2083`)** |
-| **Trung bình `role_matched` 9 hồ sơ khác nhau (`13` vai trò)** | `36` cặp/vai | **`mean = 0,2768`** | **`< 0,45` ĐẠT** (đạt ngưỡng phân biệt); có gắn `system_label_vi` |
+| Trùng lặp token bản đọc kết quả (tên cố định, 9 ngày đủ `LP 1..9`) | `36` cặp | **`mean = 0,8645` (`max = 1,0`)** | Sau Đợt 7: `0,9574 → 0,8645`; chỉ xét chuỗi văn bản: `0,9538 → 0,8522` (cảnh báo độ trùng cao); 9 tên khác nhau: `0,7955 → 0,6638` |
+| **Độ phân biệt 9 nguyên mẫu `1..9` (độ tương đồng từng cặp số đơn 1–9)** | `36` cặp | **`mean = 0,1357` (`max = 0,1848`)** | **`< 0,45` ĐẠT**; cả 12 số (`1..9, 11, 22, 33`, `66` cặp): **`0,1275` (`max = 0,2083`)** |
+| **Trung bình ghép đúng cùng vai trò 9 hồ sơ khác nhau (`13` vai trò)** | `36` cặp/vai | **`mean = 0,2762`** | **`< 0,45` ĐẠT** (đạt ngưỡng phân biệt); có gắn nhãn tên trường phái tiếng Việt |
 
 ## 2. Giải Thích Trung Thực Độ Trùng `Jaccard` & Giới Hạn Còn Lại
-- Đợt 7 rút gọn chế độ mô tả gọn cho `karmic_lessons`, `hidden_passion`, `bridges`; lược lặp văn bản thừa ở `plain_summary` (vẫn giữ `master_note` trên `bullets` và lược bỏ từ ngữ tiên tri cứng ở gợi ý chu kỳ); và gắn `system` + `system_label_vi` (`Pythagorean` ghi rõ công thức Decoz riêng với nền `Balliett ~1908`; `Chaldean` ghi rõ `Cheiro 1926 PD` chỉ áp cho số tên, Đường Đời & Chu kỳ giữ Pythagorean).
-- **Lý do đáy trùng tập giá trị (`sample_core_value_set_jaccard`):** 6 số cốt lõi rút **CÓ hoàn lại** từ `{1..9}` (có thể dính `11/22/33`); trên 9 hồ sơ mẫu (`kích thước tập = [6, 5, 5, 5, 5, 5, 5, 3, 4]`), Jaccard thuần tập giá trị đã là **`0,3345` (`max = 0,6667`)**.
-- **Chi tiết `13` vai trò trên 9 hồ sơ khác nhau (`varied_names`):** `attitude 0,1343 (max 0,1719)` · `personal_year 0,1343 (max 0,1719)` · `core.birthday 0,1401 (max 0,1846)` · `core.life_path 0,1487 (max 0,1846)` · `hidden_passion 0,1963 (max 1,0)` · `core.expression 0,2120 (max 1,0)` · `core.maturity 0,2122 (max 1,0)` · `core.soul_urge 0,2172 (max 1,0)` · `core.personality 0,2340 (max 1,0)` · `karmic_debts 0,2710 (max 0,9512)` · `karmic_lessons 0,3625 (max 0,7778)` · `plain_summary 0,5764 (max 0,7801)` · **`bridges 0,7593 (max 1,0)`** *(6 vai trò có `max = 1,0` khi 2 hồ sơ trùng đúng cùng 1 số; riêng `bridges` trên tên cố định tăng `0,5934 → 0,6603` vì chế độ mô tả gọn cắt bớt từ đặc trưng nhưng giữ nguyên `name_vi` lặp)*.
+- Đợt 7 chuyển sang chế độ mô tả gọn cho bài học kèm, đam mê ẩn, số cầu nối; lược lặp văn bản thừa ở tóm tắt chung (vẫn giữ ghi chú số chủ trên các gạch đầu dòng và lược bỏ từ ngữ tiên tri cứng ở gợi ý chu kỳ); và gắn trường hệ phái + nhãn tên trường phái tiếng Việt (`Pythagorean` ghi rõ công thức Decoz riêng với nền `Balliett ~1908`; `Chaldean` ghi rõ `Cheiro 1926 PD` chỉ áp cho số tên, Đường Đời & Chu kỳ giữ Pythagorean).
+- **Lý do đáy trùng tập giá trị (độ trùng tập 6 số cốt lõi trên mẫu):** 6 số cốt lõi rút **CÓ hoàn lại** từ `{1..9}` (có thể dính `11/22/33`); trên 9 hồ sơ mẫu (`kích thước tập = [6, 5, 5, 5, 5, 5, 5, 3, 4]`), Jaccard thuần tập giá trị đã là **`0,3345` (`max = 0,6667`)**.
+- **Chi tiết `13` vai trò trên 9 hồ sơ khác nhau:** `số thái độ 0,1335 (max 0,1652)` · `năm cá nhân 0,1335 (max 0,1652)` · `ngày sinh cốt lõi 0,1394 (max 0,1810)` · `đường đời 0,1480 (max 0,1810)` · `đam mê ẩn 0,1963 (max 1,0)` · `sứ mệnh 0,2120 (max 1,0)` · `trưởng thành 0,2107 (max 1,0)` · `nội tâm 0,2157 (max 1,0)` · `tính cách bên ngoài 0,2326 (max 1,0)` · `nợ nghiệp 0,2710 (max 0,9512)` · `bài học kèm 0,3625 (max 0,7778)` · `tóm tắt chung 0,5764 (max 0,7801)` · **`số cầu nối 0,7593 (max 1,0)`** *(6 vai trò có `max = 1,0` khi 2 hồ sơ trùng đúng cùng 1 số; riêng số cầu nối trên tên cố định tăng `0,5934 → 0,6603` vì chế độ mô tả gọn cắt bớt từ đặc trưng nhưng giữ nguyên tên tiếng Việt lặp)*.
 
 > *Bản quyền:* Tư liệu nền `PUBLIC-DOMAIN` (*Balliett ~1908* & *Cheiro 1926*); công thức Decoz hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, `0` LLM trả phí.
 
