@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Mười sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 13 cặp đối thoại Đông–Tây trên 26 ấn phẩm cổ điển (lưới cân xứng 2×8).
+// Mười tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 14 cặp đối thoại Đông–Tây trên 28 ấn phẩm cổ điển (lưới cân xứng 2×9).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -133,6 +133,22 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Thử nghiệm của Scripture ghi nhận sự trễ nhịp gắn chặt với mệt mỏi, đồng thời khoảng nghỉ tự nhiên giữa các âm tiết là một phần thiết yếu giúp lời nói sáng rõ và dễ nghe.",
   },
+  {
+    id: "cuu-dung-o-nha",
+    prompt: "Theo cổ học Á Đông, khi ở nhà nghỉ ngơi riêng tư vẫn bắt buộc phải giữ khuôn dáng nghiêm trang cứng nhắc như ngoài triều đình không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Ngọc Tảo (Cửu dung)",
+    explainVi:
+      "Không. Thiên Ngọc Tảo phân biệt rất rõ: nơi lễ nghi giữ Cửu dung ngay ngắn, còn lúc ở nhà riêng tư lại khuyên giữ vẻ 'ôn ôn' (ôn hòa, thả lỏng ấm áp) để cơ thể và tinh thần được nghỉ ngơi thật sự.",
+  },
+  {
+    id: "vi-mach-da-mat",
+    prompt: "Có phải vi mạch máu dưới da mặt nhạy cảm hơn nhiều vùng khác nên sắc mặt dễ đỏ hoặc tái đi chỉ trong vài giây khi cảm xúc biến động không?",
+    answer: true,
+    sourceVi: "Angelo Mosso (1896) · Sinh Lý Cảm Xúc",
+    explainVi:
+      "Đúng. Mosso đo thực nghiệm cho thấy hệ mạch da mặt phản ứng cực nhanh với nhiệt độ, vận động và xúc động — vì vậy một tấm ảnh tái nhợt hay đỏ ửng nhất thời không bao giờ kết luận được sức khỏe hay vận mệnh dài hạn.",
+  },
 ];
 
 const answers = reactive({});
@@ -152,10 +168,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 16 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 18 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 16 câu về Nhân Tướng Học (2 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 18 câu về Nhân Tướng Học (2 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
