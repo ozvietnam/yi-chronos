@@ -258,6 +258,19 @@ const active = computed(
   flex-wrap: wrap;
   gap: 6px;
 }
+@media (max-width: 640px) {
+  .ewb-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+  }
+  .ewb-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
 .ewb-tab {
   min-height: 44px;
   padding: 0 12px;
