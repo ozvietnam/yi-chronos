@@ -111,7 +111,7 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
-# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 34 ấn phẩm PDF công cộng (~22,1 MB; tránh ổ gắn ngoài data/ che mất)
+# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 55 ấn phẩm PDF công cộng (~25,67 MB; tránh ổ gắn ngoài data/ che mất)
 # Mỗi PDF đặt một dòng COPY riêng để các viện (Tử Vi, Bát Tự, Nhân Tướng…) thêm sách không bị xung đột dòng đơn.
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
@@ -124,9 +124,11 @@ COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/publishe
 COPY data/published/chu-dich-tham-dong-khe-v1.0.pdf ./embedded_data/published/
 COPY data/published/dao-tang-tu-vi-dau-so-v1.0.pdf ./embedded_data/published/
 COPY data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf ./embedded_data/published/
+COPY data/published/hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoai-nam-tu-tu-thien-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-de-81-nan-kinh-v1.0.pdf ./embedded_data/published/
+COPY data/published/hoang-de-noi-kinh-linh-khu-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-de-trach-kinh-v1.0.pdf ./embedded_data/published/
 COPY data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf ./embedded_data/published/
 COPY data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf ./embedded_data/published/
@@ -134,6 +136,7 @@ COPY data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf ./embedded_data/publ
 COPY data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf ./embedded_data/published/
 COPY data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf ./embedded_data/published/
+COPY data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf ./embedded_data/published/
 COPY data/published/linh-ky-kinh-125-que-v1.0.pdf ./embedded_data/published/
 COPY data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf ./embedded_data/published/
 COPY data/published/nghi-long-kinh-thap-van-v1.0.pdf ./embedded_data/published/
