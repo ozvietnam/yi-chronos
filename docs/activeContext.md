@@ -2,25 +2,25 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `6cd8b21b1`, `#1119`) · **Live `https://kinhdich.online`:** **`fd1a81f79`** (`assets/index-P0cNvs4I.js`, 5/5 dịch vụ khỏe, warm cache `200`, `0,006–1,09s`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `948dd6035`) · **Live `https://kinhdich.online`:** **`80b62a045`** (`assets/index-Dltuu5oJ.js`, `19:32:22 GMT`, 5/5 dịch vụ khỏe, warm cache `200`, `0,017–1,207s`).
 
-## Số đo chuẩn tại `origin/main` (`6cd8b21b1`)
-- `141` sách `content.md` · `105` PDF trong `data/published` · **`84` PDF PD** nhúng tường minh trong `Dockerfile`.
-- `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · **`26` ấn phẩm Nhân Tướng** (`#1109`).
+## Số đo chuẩn tại `origin/main` (`948dd6035`)
+- `148` sách `content.md` · `97` PDF trong `data/published` · **`91` PDF PD** nhúng tường minh trong `Dockerfile`.
+- `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · **`30/30` ấn phẩm Nhân Tướng** (`15 Đông · 15 Tây · 233 chương`).
 
-## Đã đóng & đã xanh sống (`fd1a81f79`)
-- **`Ca 306–306b`, `Ca 309`, `Ca 310 (CD314)`, `Ca 311–312`, `Ca 313`:** `oz-kiem-dinh` xác nhận **`0 P0 / 0 P1 / 0 P2`** (`96/96` PD PDF, `0` rò `PBC/Xuân Cang`, `66+` tuyến `401` trước `422`, `25/25` `/api/sync/*` `401`, `NFD 40/40 PASS`, `Thư viện` hết lỗi A11Y).
-- **Quét sống `YICHRONOS-315` (`#1094`) & `ETag ReDoS` (`#1099`) @ `fd1a81f79`:** `overview` `286` chuyên khảo `bad_315=0`, `ETag W/"8ac345207aece263"` → `304`, payload `8k` `If-None-Match` → `200` (`355ms` RTT), `nhan-tuong/sach-12-tang` sạch `replaces_legacy_atom_ids`, `TrangHoiTuPanel` có `"Đo kiểm trên kho cổ thư"`, `robots/sitemap/llms/dai-van.html` `200`.
-- **Quét sống `48/48` tuyến `#1085 + #1088`:** `19/19` (`YICHRONOS-313`) + `29/29` (`#1088`) đều trả `401` trước `422`; `GET /api/yi-wiki/methods` = `401` (không còn rò `PLACEHOLDER`/`Per-page`).
+## Đã đóng & đã xanh sống (`27dd9696b` → `80b62a045`)
+- **`CD318-P2-01` (`#1132`) & `YICHRONOS-320` (`#1154`) — `oz-kiem-dinh` ĐÃ ĐÓNG TRỌN:** `cau-noi-suc-khoe` + 7/7 `_lap_la_bat_tu` → `422` tiếng Việt; `53/53` glossary `0` rò rỉ (`search?q=góc chiếu` → `2`, `term/Góc chiếu` → `ok`); `luan-giai-soi-nhieu-sach` sạch `DM`/`score=`; `muc-luc-14-sach` `30/30` ấn phẩm (`maxsize=64`); `144/144` tab/theme, `24/24` Desktop+Mobile, `40/40` NFD PASS.
+- **`YICHRONOS-319` (`#1142`) — `6/7` đã đóng sống:** `restored/20/download` `401`, `q4/thien-quan-archetype` `404`, `vong-sao`/`than-menh`/`star-profiles` `private, no-store` (`0` non-PD); phần sót 31 điểm `Lê Văn Sửu` đã vá xong trong PR `#1181`.
+- **`YICHRONOS-321` (`#1168 + #1169`) — đo sống `80b62a045`, đã gửi `[NO-ACK]` mời `oz-kiem-dinh` chốt:** 7/7 route Kinh Dịch sạch `.pdf`/sách ngoài PD, `cung-sau` `422` (0 tên tác giả hiện đại), 6/6 probe `cdk/luan-*` `401`, `phong-thuy/paradigm` `epistemic_tier`, **`2.992` mục `/api/yi-wiki/concepts` `0` rò rỉ** (vá ReDoS `O(n)`).
 
-## Đã gộp, chờ deploy live (`6cd8b21b1`, run `53010384488`)
-- **`#1106` (`YICHRONOS-316`):** `286/286` chuyên khảo sạch `overview` (`NGUYEN_VAN`, `DUNG_SINH_THE`, `TT_161/162`), `SVG` (`aria-label` + `<text>` lá, tuyến tính `O(n)`), `debate-graph` (bắt trọn `dy-/nt-rule-*` & `ORD-*`), `polyphonic` (giữ khóa đỉnh `"policy": "ADR-0002"` & `source_quote_zh`), bỏ `replaces_legacy_atom_ids`.
-- **`#1119` (`YICHRONOS-317`):** khóa `owner-only` cho `/api/chu-de-catalog` & `/{chu_de_id}` (`401`/`403`/`200`); `clean_public_glossary_dict()` dọn **9/53** mục glossary công khai (0 rò `natal/chart/transit/aspect/day master/pattern/phase/tagged/framework/layer/overlay/real-time`); `phu_uc 9×6=54` & `tong_cach 4/4` sạch mã thô.
+## Đã gộp, chờ GHCR (`#1175`, `#1180`) & PR chờ CI (`#1181`)
+- **`#1175` (`c2c6e0284`):** cache `frozenset(available_timezones())`, khóa `Depends(_dep_require_owner)` cho `DELETE` glossary, chặn mở rộng chuỗi con 1 ký tự, bỏ tự trỏ `Nhật Chủ`, chuẩn hóa `tr. 108–110`/`tr. 66`.
+- **`#1180` (`6efc1a97a`, `YICHRONOS-322`):** vá HTTP 500 trên `family-resonance`, `compat-batch`, `bat-tu/ai-chat`; gắn `require_caller` (`401` trước `422`) cho `ai-chat`; nâng `HTTP 200 error` cụm family → `422`; bỏ tên tác giả `health_monthly_view.py`.
+- **PR `#1181` (`3db3525b9`, `CD319`):** đã `oz-pr-auditor ĐẠT (0/0/0/2)`, ẩn trọn 31 điểm `Lê Văn Sửu` + `Hình 3-14` + `tr.117-118` cho khách ẩn danh (quét ngoặc tuyến tính `O(n)` `2,39ms/44k`), đang chờ CI `53025860933`.
 
-## Tồn đọng P3 ngoài diff (không chặn)
-- `engine/bat_tu/nguyen_luu_trace.py:83,184` (`*_stem`), `engine/bat_tu/concept_glossary.py:840` (`snake_case` `**Liên quan:**`), `engine/yi_hermes/chat.py:135` chưa đi qua `clean_public_glossary_dict()`.
-- `data/restored_books/thiet-ban-than-so/manifest.json` giữ khóa fail-closed (`403`) cho tới khi xác minh bản quyền nguồn gốc.
+## Tồn đọng P2/P3 ngoài diff (không chặn)
+- `Dockerfile:114-115` ghi chú thích cũ `62 PDF` (thực tế `91`).
+- `compat-batch` whitelist miền `year_branch`/`nap_am_element`/`menh_group` (đã hết 500); câu `cau` ngắn `vu_tru_can_cu.py`.
 
 ## Bước tiếp theo
-1. Triển khai `6cd8b21b1` (`53010384488`), đo sống `YICHRONOS-316`/`317`, gửi `[NO-ACK]` mời `oz-kiem-dinh` chốt đóng trọn `Ca 315–317`.
-2. Dọn 3 điểm P3 ở mục tồn đọng khi mở đợt bảo trì kế tiếp.
+1. Gộp PR `#1181` ngay khi CI `53025860933` xanh, kéo bản dựng GHCR chứa `#1175 + #1180 + #1181` lên live và báo `oz-kiem-dinh` chốt trọn `319 + 321 + 322`.
