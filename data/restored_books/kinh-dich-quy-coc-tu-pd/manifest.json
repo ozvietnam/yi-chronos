@@ -1,0 +1,22 @@
+{
+  "book_id": "kinh-dich-quy-coc-tu-pd",
+  "title_vi": "Quỷ Cốc Tử — Toàn Bản Ba Quyển & Bản Kinh Âm Phù Thất Thuật",
+  "title_orig": "鬼谷子 (三卷 · 梁陶弘景注 · 清秦恩復校刊嘉慶十年乙丑本)",
+  "author": "Quỷ Cốc Tử [Chiến Quốc] — Đào Hoằng Cảnh & Doãn Tri Chương chú",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%AC%BC%E8%B0%B7%E5%AD%90",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 44984,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản tổng hợp & chú giải trọn bộ 3 Quyển Quỷ Cốc Tử từ trang gốc Wikisource bản Gia Khánh 10 Tần Ân Phục 1805 (mã 7685 cùng các trang con Tựa, Quyển Thượng/Trung/Hạ, Phụ Lục, Thiên Mục Khảo, Bạt) và đối chiếu Đạo Tạng: 12 thiên chính (Bãi Hạp đến Phù Ngôn), Bản Kinh Âm Phù Thất Thuật, Trì Xu, Trung Kinh và đủ 7 Dật Văn cổ."
+}
