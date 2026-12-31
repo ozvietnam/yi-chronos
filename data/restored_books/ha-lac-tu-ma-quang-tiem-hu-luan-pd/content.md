@@ -30,7 +30,7 @@ Về lịch sử văn bản, ngay phần phụ lục sau bản ảnh sao Tống 
 <!-- page 2 -->
 ## Tiềm Hư Phát Vi Luận (Trương Đôn Thực): Đối Chiếu Tam Hệ Dịch · Thái Huyền · Tiềm Hư
 
-Trước khi bước vào từng quẻ trong *Tiềm Hư*, Trương Đôn Thực viết một bộ bình giảng súc tích gồm tám thiên (*Tổng Luận · Nguyên Dĩ Chuẩn Dịch · Khí Luận · Thể Luận · Tính Luận · Danh Luận · Biến Luận · Hành Luận · Mệnh Luận · Chiêm Luận*), chứng minh vì sao Tư Mã Quang phải mất ba mươi năm nghiên cứu *Thái Huyền* rồi mới tạo ra *Tiềm Hư*: vì *Kinh Dịch* như bầu trời cao thẳm khó với, *Thái Huyền* là bậc thang lên trời, còn *Tiềm Hư* nối nhịp bằng chính 55 số Sinh Thành Hà Đồ để phàm nhân nương theo 55 nết tu dưỡng mỗi ngày mà thông đạt thiên đạo.
+Trước khi bước vào từng quẻ trong *Tiềm Hư*, Trương Đôn Thực viết một bộ bình giảng súc tích gồm mười mục (*Tổng Luận · Nguyên Dĩ Chuẩn Dịch · Khí Luận · Thể Luận · Tính Luận · Danh Luận · Biến Luận · Hành Luận · Mệnh Luận · Chiêm Luận*), chứng minh vì sao Tư Mã Quang phải mất ba mươi năm nghiên cứu *Thái Huyền* rồi mới tạo ra *Tiềm Hư*: vì *Kinh Dịch* như bầu trời cao thẳm khó với, *Thái Huyền* là bậc thang lên trời, còn *Tiềm Hư* nối nhịp bằng chính 55 số Sinh Thành Hà Đồ để phàm nhân nương theo 55 nết tu dưỡng mỗi ngày mà thông đạt thiên đạo.
 
 ### Bảng Đối Chiếu Toán Học Ba Hệ Cổ Điển (Phát Vi Luận)
 
@@ -230,12 +230,12 @@ Cả ba kiệt tác Tượng Số độc lập khỏi hệ Bát Quái thông th�
 | Thập Thuần · Giáng Phối | Shíchún · Jiàngpèi | Thập Thuần · Giáng Phối | Cấu trúc xếp 55 tên của Tư Mã Quang: 10 cặp thuần khí Sinh–Thành đầu bảng rồi lần lượt giáng cấp ghép đối xứng đến hết |
 | Hư Ngũ Dụng Thất Thập | Xū wǔ yòng qīshí | Hư Ngũ Dụng Thất Thập | Phép bốc 75 thẻ cỏ thi (5 × 5 × 3) bỏ riêng 5 thẻ tượng Hư vô cực, dùng 70 thẻ chia 10 định Tên và chia 7 lấy Biến |
 | Hiển · U (Âm Dương Phản Chiêm) | Xiǎn · Yōu | Hiển · U | Hai chiều giải đoán Mệnh Đồ của *Tiềm Hư*: quẻ Dương đọc thuận bảng Hiển, quẻ Âm đọc đảo ngược toàn bộ Cát–Hung theo bảng U |
-| Tiên Chủ Hậu Khách | Xiān zhǔ hòu kè | Chủ Trước · Khách Trước | Luật phân định Âm Dương: Tả Chủ nhỏ hơn hoặc bằng Hữu Khách thì Dương, Tả Chủ lớn hơn Hữu Khách là Khách lấn Chủ (Âm) |
+| Tiên Chủ Hậu Khách | Xiān zhǔ hòu kè | Chủ Trước · Khách Trước | Luật phân định Âm Dương: Tả Chủ nhỏ hơn Hữu Khách thì Dương (hoặc đồng số ở 5 quẻ Sinh Thuần 1–1 đến 5–5); Tả Chủ lớn hơn Hữu Khách là Khách lấn Chủ (Âm, kèm 5 quẻ Thành Thuần 6–6 đến 10–10) |
 | Lục Bất Phệ | Liù bù shì | Lục Bất Phệ | Sáu điều răn cấm gieo quẻ: không tin, không nghi, không chính, không thuận, không thanh khiết, không chân thành đều không bốc |
 | Dưỡng · Giáo · Trị | Yǎng · Jiào · Zhì | Dưỡng · Giáo · Trị | Tam cương lãnh đạo do Tư Mã Quang lập: nuôi dân sinh tồn, dạy dân sáng lý, lập pháp trị yên — mất một món thì công danh tan rã |
 | Bùi · Tề · Dư | Póu · Qí · Yú | Bùi · Tề · Dư | Bùi là khí tụ thành vật; Tề là Trung Thổ bao quán vạn vật không đặt vị riêng; Dư là phần kết nạp số ngày thừa để tròn vòng tuế lịch |
 | Ngưỡng · Phủ · Thiên · Địa | Yǎng · Fǔ · Tiān · Dì | Ngưỡng · Phủ · Thiên · Địa | Bốn chữ cổ văn và trữu văn ghi trong *Thích Âm* bản *Tứ Bộ Tùng San*: *Ngưỡng* là nhìn lên, *Phủ* là cúi xuống, *Thiên · Địa* là Trời Đất |
-| Phát Vi Luận | Fāwēi Lùn | Phát Vi Luận | Bộ tám thiên giảng giải cấu trúc *Tiềm Hư* do Trương Đôn Thực (đời Tống) soạn, đối chiếu xuyên suốt *Chu Dịch – Thái Huyền – Tiềm Hư* |
+| Phát Vi Luận | Fāwēi Lùn | Phát Vi Luận | Tổng tập mười mục giảng giải cấu trúc *Tiềm Hư* do Trương Đôn Thực (đời Tống) soạn, đối chiếu xuyên suốt *Chu Dịch – Thái Huyền – Tiềm Hư* |
 
 ### Ghi Chú Minh Bạch Về Nguồn Gốc Công Cộng & Hiệu Đính Văn Bản
 
