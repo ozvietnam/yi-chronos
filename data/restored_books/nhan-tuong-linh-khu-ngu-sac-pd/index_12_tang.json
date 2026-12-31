@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-linh-khu-ngu-sac-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Chỉ tuyển 6 đoạn nền tảng về Ngũ Quan, Minh Đường–Khuyết–Đình, Thần & hơi thở êm chậm, ngũ âm cổ và lý tưởng quân bình âm dương; không trích các nhãn dán tính cách tiêu cực hay chẩn đoán bệnh lý.",
+  "monographs": [
+    {
+      "slug": "linh-khu-01-ngu-duyet-ngu-su",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 1 · Ngũ Duyệt Ngũ Sử: Ngũ quan & nhịp mùa",
+      "title_zh": "五閱五使第三十七（節選）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529474",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "五官者，五藏之閱也。 黃帝曰：願聞其所出，令可為常。 歧伯曰：脈出於氣口，色見於明堂，五色更出，以應五時，各如其常，經氣入藏，必當治裏。",
+      "summary_vi": "Đây là đoạn văn đặt nền móng cho toàn bộ truyền thống vọng chẩn và Khí sắc Á Đông: ngũ quan là nơi quan sát năm tạng, còn sắc diện biến đổi luân phiên theo năm mùa (ngũ sắc canh xuất, dĩ ứng ngũ thời). Khái niệm này giúp hiểu vì sao các sách tướng đời sau (Băng Giám ch.7, Ma Y) luôn nhắc người xem sắc mặt phải đặt vào bối cảnh thời tiết và sinh hoạt thay vì soi một tấm ảnh đơn lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Tuyệt đối không dùng sắc mặt trên ảnh điện thoại để tự chẩn đoán bệnh nội tạng; khi có triệu chứng cơ thể cần đi khám bác sĩ chuyên khoa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    },
+    {
+      "slug": "linh-khu-02-ngu-quan-tuong-ung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 2 · Phân biệt Ngũ Quan cổ điển",
+      "title_zh": "五閱五使第三十七（五官）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529474",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "鼻者，肺之官也。目者，肝之官也。口脣者，脾之官也。舌者，心之官也。耳者，腎之官也。",
+      "summary_vi": "Linh Khu định nghĩa rõ năm cơ quan trên mặt theo hệ quy chiếu ngũ hành cổ điển: mũi ứng phế (hô hấp), mắt ứng can, môi miệng ứng tỳ, lưỡi ứng tâm, tai ứng thận. Về mặt lịch sử văn hóa, bảng tương ứng này là nguồn gốc trực tiếp để các tác phẩm thời Tống – Minh – Thanh (Ma Y, Nhân Luân, Ngọc Quản) phát triển ngôn ngữ mô tả Ngũ Quan.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Mối liên hệ *ngũ quan – ngũ tạng* là hệ mô hình y học cổ truyền, không thay thế xét nghiệm hay hình ảnh học y khoa hiện đại.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    },
+    {
+      "slug": "linh-khu-03-minh-duong-khuyet-dinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 3 · Truy nguyên Minh Đường, Khuyết, Đình, Phiên, Tế",
+      "title_zh": "五色第四十九（部位）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "明堂者，鼻也。闕者，眉間也。庭者，顏也。蕃者頰側也。蔽者，耳門也。",
+      "summary_vi": "Năm danh từ xuất hiện dày đặc trong Ma Y Thần Tướng, Ngọc Quản Chiếu Thần Cục và Nguyệt Ba Đỗng Trung Ký thực chất có cội nguồn ngay tại thiên Ngũ Sắc của Linh Khu: Minh Đường là mũi, Khuyết là khoảng giữa hai lông mày, Đình là vùng trán, Phiên là hai bên má, Tế là vùng trước tai. Nắm rõ từ nguyên này giúp người đọc phân biệt ngay lời văn y lý gốc với phần thêu dệt bói toán đời sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Mọi câu sách cổ nhắc tới *thọ trung bách tuế* (sống trăm tuổi) chỉ là lối viết hình tượng ca tụng sự điều độ — tuyệt đối không phải tiên đoán tuổi thọ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    },
+    {
+      "slug": "linh-khu-04-thien-nien-than-hoi-tho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 4 · Thiên Niên: Thế nào là Thần & hơi thở êm chậm?",
+      "title_zh": "天年第五十四（節選）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529476",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "歧伯曰：血氣已和，營衛已通，五藏已成，神氣舍心，魂魄畢具，乃成為人。",
+      "summary_vi": "Trước khi bàn bất kỳ đường nét nào, Linh Khu định nghĩa Thần một cách giản dị mà sâu sắc: khi khí huyết hòa thuận, thân tâm phối hợp thông suốt, tinh thần lắng yên trong tâm. Cũng ngay trong thiên này, tác giả nhấn mạnh dấu hiệu thực tiễn của sự bền bỉ là hơi thở êm và chậm (hô hấp vi từ) — hoàn toàn trùng khớp với bài tập thở chậm 5 giây trên giao diện hiện đại.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Phần bàn về giai đoạn mười năm cuộc đời trong thiên *Thiên Niên* phản ánh quan niệm sinh học cổ đại; không suy diễn thành số mệnh từng người.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    },
+    {
+      "slug": "linh-khu-05-ngu-hanh-ngu-am",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 5 · Âm Dương 25 Người: Đọc như hệ ẩn dụ ngũ âm cổ",
+      "title_zh": "陰陽二十五人第六十四（木形節選）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529477",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "木形之人，比於上角，似於蒼帝，其為人，蒼色，小頭，長面，大肩背，直身，小手，足好，有才，勞心，少力，多憂，勞於事。",
+      "summary_vi": "Thiên Âm Dương Nhị Thập Ngũ Nhân chia con người thành năm dáng lớn gắn với ngũ hành và ngũ âm (Giác – Chủy – Cung – Thương – Vũ). Trong góc nhìn nhân học lịch sử, đây là một trong những nỗ lực sớm nhất ở Á Đông nhằm liên kết vóc dáng, giọng nói và nhịp sinh hoạt — giống cách phương Tây cổ dùng bốn khí chất (temperaments). Bản đọc hiện đại giữ lại giá trị ngôn ngữ học, gạt bỏ lối gắn chặt tính cách vào dáng người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Tâm lý học hiện đại không công nhận việc suy đoán năng lực, cảm xúc hay sức bền từ hình dáng đầu, mặt hay bàn tay.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    },
+    {
+      "slug": "linh-khu-06-am-duong-hoa-binh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Thiên 6 · Thông Thiên: Lý tưởng Quân bình Âm Dương",
+      "title_zh": "通天第七十二（和平之人）",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=1529478",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "陰陽和平之人，居處安靜，無為懼懼，無為欣欣，婉然從物，或與不爭，與時變化，尊則謙謙，譚而不治，是謂至治。",
+      "summary_vi": "Khép lại năm thiên gốc Linh Khu là chân dung người có âm dương quân bình: sống yên tĩnh, không hoảng sợ quá mức, không phấn khích quá đà, uyển chuyển thuận theo hoàn cảnh, biết nhường nhịn và khiêm tốn ngay cả lúc ở vị trí cao. Đây là minh chứng đẹp nhất cho trục Tâm & Ngôn hành đứng trên cùng của tháp Hình < Khí < Thần < Tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu y học & triết học cổ đại phạm vi công cộng (Hoàng Đế Nội Kinh — Linh Khu), trình bày nhằm truy nguyên thuật ngữ Minh Đường, Khuyết, Đình, Ngũ Quan và Khí Sắc. Tuyệt đối không dùng sắc mặt để tự chẩn đoán bệnh, không dự báo tuổi thọ và không dán nhãn tính cách cố định. Bản đọc chủ động không trích dẫn bốn nhóm thái cực kia để gán nhãn đạo đức xấu (như *tham* hay *giả dối*) cho bất kỳ con người cụ thể nào.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc – Hán (truyền bản cổ điển trên Wikisource, phạm vi công cộng)",
+        "authors_vi": "Ẩn danh / học phái y lý cổ đại (đối thoại Hoàng Đế – Kỳ Bá – Lôi Công – Thiếu Sư)",
+        "foundational_axioms_vi": "Ngũ quan phản ánh nhịp mùa và khí huyết bên trong; sự cân bằng âm dương và hơi thở êm chậm là gốc của thần thái bền vững.",
+        "polemical_target_vi": "Thói quen soi riêng một vùng nét mặt tĩnh tách rời bối cảnh mùa, giấc ngủ, hơi thở và nếp sống điều độ."
+      }
+    }
+  ]
+}
