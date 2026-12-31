@@ -1,0 +1,152 @@
+{
+  "book_id": "nhan-tuong-mantegazza-1890-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 8,
+  "editorial_filter_note": "Chỉ tuyển 8 chương biểu cảm khoa học cốt lõi (Ch. I/Preface, IV, VI, VII, IX, XVI, XIX, XX). Loại bỏ hoàn toàn Ch. XVIII (chủng tộc), Ch. XXI–XXIII (phán xét đạo đức/trí tuệ từ mặt tĩnh) và Phụ lục.",
+  "monographs": [
+    {
+      "slug": "mantegazza-01-science-vs-guesswork",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tách quan sát thực chứng khỏi phỏng đoán",
+      "title_zh": "Preface · Scientific Method After Darwin",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I have set myself the task of separating, once for all, positive observations from the number of bad guesses, ingenious conjectures, which have hitherto encumbered the path of these studies. My wish has been to render to science that which is due to science, and to imagination that which is due to imagination.",
+      "summary_vi": "Mở đầu chuyên khảo 1890, bác sĩ thần kinh Paolo Mantegazza tuyên bố rõ ranh giới: trả cho khoa học phần thuộc về khoa học, trả cho trí tưởng tượng phần thuộc về trí tưởng tượng. Ông tiếp nối trực tiếp Charles Darwin (1872) và sàng lọc khỏi ngành nghiên cứu biểu cảm những phỏng đoán thiếu căn cứ tích tụ suốt nhiều thế kỷ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Mọi chương mang định kiến thế kỷ XIX về chủng tộc hay phán xét đạo đức/trí tuệ từ mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục) đều bị loại khỏi ấn phẩm này.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-02-wrinkles-habits",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nếp nhăn: Dấu vết của thời gian, thói quen & dinh dưỡng",
+      "title_zh": "Chapter IV · Wrinkles and Muscular Repetition",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Wrinkles are folds or furrows, more or less deep, which form in the skin as an effect of time, or by the repeated action of certain muscular contractions, or, lastly, in consequence of defective nutrition.",
+      "summary_vi": "Mantegazza phân tích ba nguyên nhân vật lý tạo nên nếp nhăn: tuổi tác, sự co cơ lặp đi lặp lại, và dinh dưỡng kém. Góc nhìn sinh lý học này giải thích thẳng thắn vì sao người thường xuyên ngủ muộn, căng mắt hay nhăn trán sớm hằn rãnh sâu — hoàn toàn không phải dấu hiệu vận hạn bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Tuyệt đối không dùng số lượng hay hướng nếp nhăn trên trán để dự báo tuổi thọ, biến cố gia đình hay đường công danh.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-03-alphabet-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bảng chữ cái của biểu cảm",
+      "title_zh": "Chapter VI · The Alphabet of Expression",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The expression of emotion is one of those centrifugal energies which arise from those great transformers of force which we call nerve centres. A given quantity of movement from without in the form of light, of heat, of sound, is transformed into emotion or thought, which, taking a centrifugal direction, gives place to muscular movements.",
+      "summary_vi": "Mantegazza đề xuất hình dung hệ thống biểu cảm như một bảng chữ cái sinh học: tín hiệu bên ngoài (ánh sáng, âm thanh, hơi nóng) đi vào trung tâm thần kinh, chuyển thành cảm xúc rồi tỏa ra ngoài qua cơ mặt, tiếng nói và cử chỉ. Ý tưởng này đi trước gần một thế kỷ so với hệ mã hóa từng đơn vị cơ mặt của Ekman & Friesen (1978).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Khác với ngôn ngữ có ngữ pháp rõ ràng, biểu cảm cơ mặt luôn mơ hồ nếu thiếu bối cảnh đối thoại thực tế.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-04-darwinian-laws",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Rà soát ba quy luật biểu cảm của Darwin",
+      "title_zh": "Chapter VII · The Darwinian Laws of Expression",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I call the first law of Darwin the principle of the association of useful attitudes. Certain complex expressions are directly or indirectly advantageous in certain conditions of the nerve centres.",
+      "summary_vi": "Mantegazza vừa ca ngợi công trình của Darwin, vừa đặt lại câu hỏi phản biện: ba nguyên lý của Darwin giải thích tốt nền tảng tiến hóa, nhưng trong đời sống thường ngày, con người biểu cảm linh hoạt hơn nhiều do giáo dục, phép lịch sự và thói quen nghề nghiệp. Đọc phản biện lẫn nhau giúp giữ tư duy khoa học tỉnh táo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Bản thân Mantegazza nhắc độc giả không coi bất kỳ khung lý thuyết đơn lẻ nào là chân lý đóng kín.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-05-quiet-pleasure-smile",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Niềm vui bình dị & độ sáng nhẹ của ánh mắt",
+      "title_zh": "Chapter IX · The Expression of Pleasure",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "This pleasure is expressed by an expansive smile; by a permanent tonicity of the muscles of the face and slight brightness of the eyes. It is the face of children in good health; it is the joyous expression of a brave man who is well.",
+      "summary_vi": "Thay vì chỉ mô tả tiếng cười lớn ồn ào, Mantegazza chú ý tới sự thư thái đều đặn: nụ cười nở nhẹ, độ săn vừa phải của cơ mặt và ánh sáng dịu trong mắt. Mô tả này gặp gỡ đáng kinh ngạc với khái niệm hòa khí và thần định trong Băng Giám — đều xem sự dễ chịu bên trong là nguồn sáng bền bỉ nhất của diện mạo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Một gương mặt nghiêm nghị không cười chưa bao giờ là bằng chứng của tính cách khó gần hay thiếu thiện chí.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-06-expression-of-thought",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Biểu cảm của sự tập trung & tư duy",
+      "title_zh": "Chapter XVI · The Expression of Thought",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "When thought is not accompanied by pleasure or by pain, by any feeling or emotion, the expression characteristic of it is but slightly marked and very concentric. Still this does not prevent the labour of the brain possessing a genuine expression proper to itself.",
+      "summary_vi": "Khi suy nghĩ thuần túy không pha lẫn vui buồn dữ dội, biểu cảm trở nên rất khẽ và hướng vào trong (concentric). Vì vậy, quan sát bề ngoài dễ nhầm người đang tập trung cao độ với người lạnh lùng hay cau có — một lời nhắc thiết thực khi nhìn ảnh tĩnh chụp lúc làm việc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Cũng không thể nhìn vầng trán cao hay hẹp mà kết luận ai thông minh hay kém cỏi — đó là sai lầm lịch sử đã bị khoa học bác bỏ.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-07-moderators-disturbers",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 7 · Yếu tố điều tiết & làm nhiễu biểu cảm",
+      "title_zh": "Chapter XIX · Moderators and Disturbers of Expression",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus we may maintain that in expression simple emotions are most rare, and that generally we have before us a resultant of different and opposite forces in equilibrium and mutually modifying each other.",
+      "summary_vi": "Đây là chương sắc bén nhất của toàn sách: Mantegazza khẳng định cảm xúc đơn lẻ cực kỳ hiếm gặp — thứ ta nhìn thấy trên mặt luôn là hợp lực của nhiều trạng thái đan xen và kìm chế lẫn nhau (mệt mỏi, ánh sáng, phép lịch sự, ý chí tự chủ). Bởi vậy, việc bóc tách một nét mặt lẻ để kết luận con người là sai ngay từ phương pháp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Chương này cung cấp bằng chứng trực tiếp phản bác các dịch vụ *AI đọc tâm lý từ ảnh chân dung một lần* thiếu bối cảnh.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    },
+    {
+      "slug": "mantegazza-08-immobile-face-paradox",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 8 · Nghịch lý khuôn mặt bất động",
+      "title_zh": "Chapter XX · Strength of an Emotion",
+      "primary_source_url": "https://archive.org/details/physiognomyexpre00mantuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "An almost immobile face scarcely expresses anything; a very mobile face may express a great emotion; an entirely immobile face may express an emotion carried to its highest point. \"I did not weep: within I grew to stone.\" A verse that all remember, and which shows that our great poet was also a profound observer.",
+      "summary_vi": "Mantegazza kết nối thơ ca và sinh lý học bằng một nghịch lý đáng nhớ: khuôn mặt hầu như không động đậy có thể là sự thản nhiên bình thường — nhưng cũng có thể là cảm xúc cực mạnh bị nén chặt ('Trong lòng hóa đá'). Điều đó trùng khớp kỳ lạ với câu cảnh báo của Tâm Tướng Thiên: không bao giờ được lấy sự yên lặng bề mặt để đoán chắc nội tâm bên dưới.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm lịch sử phạm vi công cộng (Paolo Mantegazza, 1890), tiếp nối Charles Darwin (1872) để tách quan sát thực nghiệm khỏi suy đoán cảm tính. Ấn phẩm chủ động loại bỏ các chương phân loại chủng tộc và phán xét đạo đức/trí tuệ từ gương mặt tĩnh (Ch. XVIII, XXI–XXIII, Phụ lục); không chẩn đoán y khoa, không bói vận mệnh và không lưu trữ ảnh cá nhân. Ấn phẩm chủ động khép lại ở Ch. XX — gạt bỏ hoàn toàn Ch. XXI–XXIII về lối chấm điểm đạo đức hay trí thông minh bằng khuôn mặt của thế kỷ XIX.",
+      "author_context": {
+        "era_vi": "Cuối thế kỷ XIX (bản dịch tiếng Anh London 1890, Walter Scott, Internet Archive)",
+        "authors_vi": "Paolo Mantegazza (1831–1910) — bác sĩ thần kinh & nhà nhân học Ý",
+        "foundational_axioms_vi": "Biểu cảm là kết quả cân bằng giữa nhiều lực cơ và tâm lý đối lập, cần tách quan sát khoa học khỏi phỏng đoán.",
+        "polemical_target_vi": "Thuật bói tướng tinh tú cổ, lối diễn giải giản đơn một nét mặt lẻ và thói quen đồng nhất nét mặt tĩnh với đạo đức."
+      }
+    }
+  ]
+}

@@ -217,6 +217,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert len({m["slug"] for m in b9_idx["monographs"]}) == 8
     for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
         assert bad not in b9_md.lower(), f"b9 còn sót {bad!r}"
+        assert bad not in json.dumps(b9_idx, ensure_ascii=False).lower(), f"b9_idx còn sót {bad!r}"
     assert b9_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 8
     _walk(b9_idx, path="nhan-tuong-charles-bell-giai-phau-1844-pd")
     b9_pdf = ROOT / b9_man["published_pdf"]
@@ -237,11 +238,98 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert len({m["slug"] for m in b10_idx["monographs"]}) == 6
     for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
         assert bad not in b10_md.lower(), f"b10 còn sót {bad!r}"
+        assert bad not in json.dumps(b10_idx, ensure_ascii=False).lower(), f"b10_idx còn sót {bad!r}"
     assert b10_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
     _walk(b10_idx, path="nhan-tuong-lavater-pocket-1817-pd")
     b10_pdf = ROOT / b10_man["published_pdf"]
     assert b10_pdf.is_file() and b10_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b10_pdf.read_bytes()) == b10_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm khoa học thứ 11 (Paolo Mantegazza 1890 / Internet Archive)
+    b11 = BOOKS_ROOT / "nhan-tuong-mantegazza-1890-pd"
+    b11_man = json.loads((b11 / "manifest.json").read_text(encoding="utf-8"))
+    b11_idx = json.loads((b11 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b11_md = (b11 / "content.md").read_text(encoding="utf-8")
+    assert b11_man["public_domain"] is True
+    assert b11_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b11_man["language_orig"] == "en"
+    assert b11_idx["schema"] == "strata12-v1"
+    assert b11_idx["monograph_count"] == 8
+    assert len(b11_idx["monographs"]) == 8
+    assert len({m["slug"] for m in b11_idx["monographs"]}) == 8
+    for bad in ("negro", "kafir", "kaffir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b11_md.lower(), f"b11 còn sót {bad!r}"
+        assert bad not in json.dumps(b11_idx, ensure_ascii=False).lower(), f"b11_idx còn sót {bad!r}"
+    assert b11_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 8
+    _walk(b11_idx, path="nhan-tuong-mantegazza-1890-pd")
+    b11_pdf = ROOT / b11_man["published_pdf"]
+    assert b11_pdf.is_file() and b11_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b11_pdf.read_bytes()) == b11_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm cổ học thứ 12 (Hoàng Đế Nội Kinh — Linh Khu / Wikisource)
+    b12 = BOOKS_ROOT / "nhan-tuong-linh-khu-ngu-sac-pd"
+    b12_man = json.loads((b12 / "manifest.json").read_text(encoding="utf-8"))
+    b12_idx = json.loads((b12 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b12_md = (b12 / "content.md").read_text(encoding="utf-8")
+    assert b12_man["public_domain"] is True
+    assert b12_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b12_man["language_orig"] == "zh"
+    assert b12_idx["schema"] == "strata12-v1"
+    assert b12_idx["monograph_count"] == 6
+    assert len(b12_idx["monographs"]) == 6
+    assert len({m["slug"] for m in b12_idx["monographs"]}) == 6
+    assert "không thay thế xét nghiệm" in b12_md.lower()
+    assert b12_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
+    _walk(b12_idx, path="nhan-tuong-linh-khu-ngu-sac-pd")
+    b12_pdf = ROOT / b12_man["published_pdf"]
+    assert b12_pdf.is_file() and b12_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b12_pdf.read_bytes()) == b12_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm tâm lý học thứ 13 (William James 1890 / Gutenberg #57634)
+    b13 = BOOKS_ROOT / "nhan-tuong-william-james-1890-pd"
+    b13_man = json.loads((b13 / "manifest.json").read_text(encoding="utf-8"))
+    b13_idx = json.loads((b13 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b13_md = (b13 / "content.md").read_text(encoding="utf-8")
+    assert b13_man["public_domain"] is True
+    assert b13_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b13_man["language_orig"] == "en"
+    assert b13_man["total_pages"] == b13_man["pdf_pages"] == 9
+    assert b13_idx["schema"] == "strata12-v1"
+    assert b13_idx["monograph_count"] == 6
+    assert len(b13_idx["monographs"]) == 6
+    assert len({m["slug"] for m in b13_idx["monographs"]}) == 6
+    for bad in ("negro", "kafir", "kaffir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b13_md.lower(), f"b13 còn sót {bad!r}"
+        assert bad not in json.dumps(b13_idx, ensure_ascii=False).lower(), f"b13_idx còn sót {bad!r}"
+    assert "cannon–bard 1927" in b13_md.lower()
+    assert b13_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
+    _walk(b13_idx, path="nhan-tuong-william-james-1890-pd")
+    b13_pdf = ROOT / b13_man["published_pdf"]
+    assert b13_pdf.is_file() and b13_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b13_pdf.read_bytes()) == b13_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm giải phẫu thực nghiệm thứ 14 (Duchenne de Boulogne 1862 / Archive.org)
+    b14 = BOOKS_ROOT / "nhan-tuong-duchenne-1862-pd"
+    b14_man = json.loads((b14 / "manifest.json").read_text(encoding="utf-8"))
+    b14_idx = json.loads((b14 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b14_md = (b14 / "content.md").read_text(encoding="utf-8")
+    assert b14_man["public_domain"] is True
+    assert b14_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b14_man["language_orig"] == "fr"
+    assert b14_man["total_pages"] == b14_man["pdf_pages"] == 9
+    assert b14_idx["schema"] == "strata12-v1"
+    assert b14_idx["monograph_count"] == 6
+    assert len(b14_idx["monographs"]) == 6
+    assert len({m["slug"] for m in b14_idx["monographs"]}) == 6
+    for bad in ("negro", "kafir", "kaffir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b14_md.lower(), f"b14 còn sót {bad!r}"
+        assert bad not in json.dumps(b14_idx, ensure_ascii=False).lower(), f"b14_idx còn sót {bad!r}"
+    assert "nụ cười duchenne" in b14_md.lower()
+    assert b14_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
+    _walk(b14_idx, path="nhan-tuong-duchenne-1862-pd")
+    b14_pdf = ROOT / b14_man["published_pdf"]
+    assert b14_pdf.is_file() and b14_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b14_pdf.read_bytes()) == b14_man["pdf_bytes"]
 
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():

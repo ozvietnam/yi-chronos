@@ -524,20 +524,23 @@ def test_reflow_and_quality_gate_on_pr149_live_fixtures(tmp_path: Path, caplog):
     test_store.add_book(book_id="q3-first5", title_vi="Mai Hoa thử 5 trang", language="zh")
     test_jobs = jobs_mod.JobsStore(project_root=tmp_path)
     orig_store, orig_jobs, orig_mineru = bs_mod.get_store, jobs_mod.get_default_store, api_main.MINERU_OUTPUT_ROOT
+    from unittest.mock import patch
+
     try:
         bs_mod.get_store = lambda: test_store
         jobs_mod.get_default_store = lambda: test_jobs
         api_main.MINERU_OUTPUT_ROOT = tmp_path / "no_mineru"
         client = TestClient(api_main.app)
-        all_resp = client.get("/api/yi-publishing/books")
-        assert all_resp.status_code == 200
-        rows = all_resp.json()["books"]
-        by_id = {b["book_id"]: b["is_test_fragment"] for b in rows}
-        assert by_id == {"tuvidauso-zh": False, "q3-first5": True}
-        assert all("has_dich_lai" in b and "dich_lai_pages_count" in b for b in rows)
-        filtered = client.get("/api/yi-publishing/books?hide_test=true")
-        assert filtered.status_code == 200
-        assert [b["book_id"] for b in filtered.json()["books"]] == ["tuvidauso-zh"]
+        with patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}):
+            all_resp = client.get("/api/yi-publishing/books")
+            assert all_resp.status_code == 200
+            rows = all_resp.json()["books"]
+            by_id = {b["book_id"]: b["is_test_fragment"] for b in rows}
+            assert by_id == {"tuvidauso-zh": False, "q3-first5": True}
+            assert all("has_dich_lai" in b and "dich_lai_pages_count" in b for b in rows)
+            filtered = client.get("/api/yi-publishing/books?hide_test=true")
+            assert filtered.status_code == 200
+            assert [b["book_id"] for b in filtered.json()["books"]] == ["tuvidauso-zh"]
     finally:
         bs_mod.get_store, jobs_mod.get_default_store, api_main.MINERU_OUTPUT_ROOT = orig_store, orig_jobs, orig_mineru
 

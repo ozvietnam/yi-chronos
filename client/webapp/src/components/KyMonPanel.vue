@@ -761,7 +761,7 @@ const catHungClass = (label) => {
 <style scoped>
 .ky-mon-panel { width: 100%; min-width: 0; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 16px; color: var(--read-text); overflow-wrap: break-word; }
 .km-header h2 { margin: 0; font-size: 1.6rem; font-family: var(--font-display); color: var(--read-heading); }
-.km-zh { font-size: 1.1rem; color: var(--read-han); opacity: 0.9; margin-left: 8px; }
+.km-zh { font-size: 1.1rem; color: var(--read-han); opacity: 0.9; margin-left: 8px; white-space: nowrap; display: inline-block; }
 .km-subtitle { margin: 8px 0 4px; color: var(--read-text-soft); line-height: 1.5; }
 .km-attrib { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--read-text-dim); font-style: normal; }
 .km-paradigm { margin: 4px 0 16px; font-size: 0.9rem; color: var(--read-text-dim); line-height: 1.5; }

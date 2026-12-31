@@ -65,7 +65,7 @@ STOP_BOUNDARY = (
 
 AUTHOR_CTX = {
     "era_vi": "Thế kỷ XVI–XIX (bản New York 1817, Project Gutenberg #57030)",
-    "authors_vi": "Johann Caspar Lavater (1741–1801) & Giambattista della Porta (1535–1615)",
+    "authors_vi": "Johann Caspar Lavater (1741–1801), Giambattista della Porta (1535–1615) & trích dẫn Johann Gottfried Herder (1744–1803, trong Lời tựa)",
     "foundational_axioms_vi": "Nhân tướng châu Âu xưa mượn ẩn dụ thiên nhiên và hình thú để mô tả gương mặt — đọc phản biện để thấy giới hạn của định kiến ngoại hình.",
     "polemical_target_vi": "Ngộ nhận coi mọi phép quy nạp từ dáng mũi hay đường mặt tĩnh là khoa học tất định.",
 }
@@ -89,6 +89,7 @@ def _extract_verbatim(body: str, needle: str, max_chars: int = 340) -> str:
     if ms and ms[-1].end() >= 80:
         cut = cut[: ms[-1].end()].strip()
     assert len(cut) >= 80, f"Trích đoạn quá ngắn ({len(cut)}): {needle!r}"
+    assert cut[0].isupper(), f"Trích đoạn bị cắt đầu câu ({cut[:40]!r}): {needle!r}"
     assert cut[-1] in ".!?", f"Trích đoạn bị cắt giữa câu ({cut[-25:]!r}): {needle!r}"
     return cut
 
@@ -164,9 +165,9 @@ def main() -> int:
         (
             "lavater-02-forehead-metaphor",
             "Chương 2 · Vùng trán: Từ mỹ từ văn học đến giải phẫu cơ",
-            "Lavater · On the Forehead",
+            "Herder (dẫn trong Preface) · On the Forehead",
             _extract_verbatim(body, "I can conceive no spectator to whom the forehead can appear uninteresting.", 260),
-            "Lavater ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động. Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.",
+            "Triết gia Đức Johann Gottfried Herder (được Lavater dẫn trong Lời tựa bản 1817) ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động (câu liền kề sau đoạn trích). Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.",
             [
                 ("Forehead", "Vùng trán (*Thượng đình*)", "Tương đương *Nam Nhạc* trong *Nhân Luân Phú*", "Vùng dễ lộ nếp nhăn mỏi mắt hoặc thói quen suy tư"),
                 ("Thought into act", "Ý nghĩ hóa hành động", "Gần câu *hành vi nhất quán* ở tầng Tâm", "Hành động thật nằm ở việc làm bền bỉ, không ở độ cao trán"),
@@ -177,9 +178,9 @@ def main() -> int:
         (
             "lavater-03-nose-mountain",
             "Chương 3 · Sống mũi: Cùng ẩn dụ 'Ngọn núi' Đông – Tây",
-            "Lavater · The Nose as a Mountain",
+            "Herder (dẫn trong Preface) · The Nose as a Mountain",
             _extract_verbatim(body, "The nose imparts solidity and unity to the whole countenance.", 240),
-            "Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **Lavater ở Thụy Sĩ gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.",
+            "Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **triết gia Đức Johann Gottfried Herder (được trích trong Lời tựa bản 1817) gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.",
             [
                 ("Mountain metaphor", "Ẩn dụ ngọn núi", "Song song hoàn hảo với *Trung Nhạc (Tung Sơn)*", "Ngôn ngữ hình tượng giúp dễ quan sát bố cục tổng thể"),
                 ("Solidity & unity", "Tính vững & thống nhất", "Khớp *cân đối Tam Đình* trong *Ma Y*", "Không đo đơn lẻ mũi khi bỏ qua toàn bộ khuôn mặt"),
@@ -190,7 +191,7 @@ def main() -> int:
         (
             "lavater-04-eyes-windows",
             "Chương 4 · Đôi mắt: 'Cửa sổ tâm hồn' & giới hạn tĩnh",
-            "Lavater · Eyes as Windows of the Soul",
+            "Herder (dẫn trong Preface) · Eyes as Windows of the Soul",
             _extract_verbatim(body, "The eyes, considered only as tangible objects, are by their form the windows of the soul", 210),
             "Câu nói nổi tiếng *đôi mắt là cửa sổ tâm hồn* bắt nhịp rất đẹp với *Băng Giám* chương 1 (*Thần tàng ư mục* — ánh mắt là nơi lắng của thần khí). Tuy nhiên, khoa học hiện đại nhắc rõ: mắt chỉ truyền tải cảm giác tỉnh táo hay mệt mỏi **theo từng thời điểm**, không hé lộ đạo đức hay vận mệnh cố định.",
             [
@@ -203,15 +204,15 @@ def main() -> int:
         (
             "lavater-05-words-mind",
             "Chương 5 · Lời nói là bức tranh của tâm",
-            "Lavater · Words Are the Pictures of the Mind",
+            "Herder (dẫn trong Preface) · Words Are the Pictures of the Mind",
             _extract_verbatim(body, "Words are the pictures of the mind.", 145),
-            "Lại thêm một câu danh ngôn xuyên lục địa: **Lavater viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.",
+            "Lại thêm một câu danh ngôn xuyên lục địa: **Herder (được trích trong Lời tựa bản 1817) viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.",
             [
                 ("Words as pictures", "Lời nói phản ánh tâm", "Khớp từng chữ với *Ngôn giả tâm chi thanh*", "Ngôn từ rõ ràng, tôn trọng cho thấy tư duy mạch lạc"),
                 ("Host by the portal", "Xem cửa hiểu chủ", "Gần *Xuất Nạp Quan* trong nhân tướng cổ", "Khác biệt ở cách dùng lời lâu dài, không ở độ dày môi"),
                 ("Endearing friendship", "Tình bằng hữu chân thành", "Tầng *Tâm & Ngôn hành* đứng đầu 4 bậc", "Quan sát sự giữ lời hứa quan trọng gấp bội mọi nét mặt"),
             ],
-            "Đoạn gốc ngay sau có câu ẩn dụ khá chủ quan về chiếc cằm — bản biên tập cố ý dừng lại ở *Lời nói là bức tranh của tâm* và phản biện mọi định kiến về môi/cằm.",
+            "Chính tả gốc bản 1817 viết \"flaggon\" [sic] (hiện nay: flagon). Đoạn gốc ngay sau ba câu trích có nhận định chủ quan về chiếc cằm — bản biên tập dừng lại trước đoạn đó và phản biện mọi định kiến về môi/cằm.",
         ),
         (
             "lavater-06-porta-animal-critique",

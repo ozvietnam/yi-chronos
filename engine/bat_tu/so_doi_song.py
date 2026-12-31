@@ -2059,6 +2059,20 @@ def _(b):
 
 # Câu khớp với quá nhiều lá thì không giúp người đọc phân biệt lá mình với lá khác: xếp riêng.
 MOC_CAU_RONG = 35.0
+# Bảy cụm câu nằm CÙNG MỤC nhưng dùng điều kiện lá số giống hệt nhau (kiểm chứng ở Chuyên khảo 29):
+# giữ nguyên mọi câu sách để đối chiếu trích dẫn, đồng thời đánh dấu để phép đếm không gây hiểu nhầm là bằng chứng độc lập.
+NHOM_DIEU_KIEN_CUNG_MUC: dict[str, tuple[str, ...]] = {
+    "tc_tai_nhieu_than_nhuoc": ("tc_nam_tai_nhieu_than_nhuoc", "tc_tai_vuong_than_nhuoc"),
+    "tv_tai_nhieu_than_nhuoc": ("tv_tai_nhieu_can_an", "tv_tai_nhieu_nha_cua", "tv_tai_nhieu_van_ti_kiep"),
+    "tc_thuong_quan_lo": ("tc_thuong_quan_kieu", "tc_thuong_quan_tai_nghe"),
+    "bt_hoa_khac_kim": ("bt_hoa_khac_kim", "bt_kim_yeu_hoa_vuong"),
+    "tc_thuy_dung_dau": ("tc_thuy_nhieu", "tc_thuy_vuong"),
+    "tc_khoi_cuong": ("tc_khoi_cuong", "tc_khoi_cuong_qua_doan"),
+    "cd_sat_an_cung_lo": ("cd_sat_an_deu_co", "cd_sat_an_tuong_sinh"),
+}
+_MA_NHOM_CUNG_MUC: dict[str, str] = {
+    ma: nhom for nhom, ds in NHOM_DIEU_KIEN_CUNG_MUC.items() for ma in ds
+}
 CAC_MUC = ("hon_nhan", "cha_me", "to_nghiep", "anh_em", "con_cai", "tai_van", "quan_van", "cong_danh", "benh_tat",
            "tinh_cach", "muoi_than_tru", "nam_han")
 
@@ -2083,6 +2097,13 @@ def xet_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None) -> list[dict
                    "name": f"{TEN_LOAI[l.loai]} (tr. {l.trang})",
                    "narrative": f"«{l.cau}» {vi_sao}" + (
                        "" if l.chia_nhom or ty_le is None else f" Khoảng {_phan_tram(ty_le)} lá số có dấu hiệu này.")})
+    ma_khop = {x["ma"] for x in ra}
+    for x in ra:
+        nhom = _MA_NHOM_CUNG_MUC.get(x["ma"])
+        if nhom:
+            x["cung_dieu_kien_voi"] = [m for m in NHOM_DIEU_KIEN_CUNG_MUC[nhom] if m != x["ma"] and m in ma_khop]
+        else:
+            x["cung_dieu_kien_voi"] = []
     return ra
 
 
@@ -2090,7 +2111,11 @@ TEN_LOAI = {"khen": "Sách khen", "dan": "Sách dặn dè chừng", "ta": "Sách
 
 
 def _phan_tram(x: float) -> str:
-    return (f"{x:.0f}" if x >= 10 else f"{x:.1f}".replace(".", ",")) + "%"
+    if x >= 10:
+        return f"{x:.0f}%"
+    if 0 < x < 1:
+        return f"{x:.2f}".replace(".", ",") + "%"
+    return f"{x:.1f}".replace(".", ",") + "%"
 
 
 def goi_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None, ten_chuong: str = "") -> dict:
@@ -2129,6 +2154,9 @@ def goi_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None, ten_chuong: 
     chinh = [x for x in khop if not x["rong"]]
     khen = sum(x["loai"] == "khen" for x in chinh)
     dan = sum(x["loai"] == "dan" for x in chinh)
+    so_nhom_doc_lap = len({_MA_NHOM_CUNG_MUC.get(x["ma"], x["ma"]) for x in chinh})
+    so_trung = len(chinh) - so_nhom_doc_lap
+    gom_nhom = f" ({len(chinh)} câu trên tương ứng {so_nhom_doc_lap} điều kiện gốc khác nhau.)" if so_trung > 0 else ""
     return {
         "cach_doc_thu_hai": doc_hai,
         "loi_sach": chinh,
@@ -2136,9 +2164,12 @@ def goi_muc(state: dict, muc: str, boi_canh: BoiCanh | None = None, ten_chuong: 
         "tom_dem": {
             "so_khen": khen, "so_dan": dan, "so_ta": len(chinh) - khen - dan,
             "so_cau_trong_so": sum(1 for l in SO if l.muc == muc),
+            "so_nhom_doc_lap": so_nhom_doc_lap,
+            "so_cau_trung_dieu_kien": so_trung,
             "narrative": (
                 f"Sổ có {sum(1 for l in SO if l.muc == muc)} câu của {ten_chuong or 'chương này'} mà máy xét được. "
-                f"Lá này khớp {khen} câu sách khen, {dan} câu sách dặn dè chừng và {len(chinh) - khen - dan} câu mô tả. "
+                f"Lá này khớp {khen} câu sách khen, {dan} câu sách dặn dè chừng và {len(chinh) - khen - dan} câu mô tả."
+                f"{gom_nhom} "
                 "Đây là phép đếm, không phải lời kết luận."),
         },
     }

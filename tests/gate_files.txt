@@ -3,6 +3,7 @@ tests/test_admin_hermes.py
 tests/test_admin_xu.py
 tests/test_analyzer_luu_nguyet.py
 tests/test_api_sky.py
+tests/test_atomization_workbench.py
 tests/test_auth_forgot_password.py
 tests/test_auth_hardening.py
 tests/test_auth_persona_gate.py
@@ -301,6 +302,7 @@ tests/test_w17_pd_thuonghan_hoainam.py
 tests/test_w18_pd_hongpham_ngochap.py
 tests/test_w19_pd_quycoc_nguhanh.py
 tests/test_w21_pd_yinfu_westcott.py
+tests/test_w27_pd_meihua3_cuiguanpian.py
 tests/test_w3b_pd_masterworks_6books.py
 tests/test_w6_pd_linhky_luocle.py
 tests/test_w7_pd_lyhutrung_lacluctu.py

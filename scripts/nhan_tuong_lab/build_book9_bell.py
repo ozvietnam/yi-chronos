@@ -75,6 +75,8 @@ def _extract_clean(text: str, needle: str, end_sentence_chars: int = 380) -> str
     # Làm sạch tối thiểu lỗi OCR rõ ràng (`tlie` -> `the`, `heart s` -> `heart's`, dấu khoảng trắng trước `:;.,`)
     for old, new in (
         ("heart s action", "heart's action"),
+        ("consola) tory", "consolatory"),
+        ("(d, fig. p. 92), ", ""),
         ("tlie ", "the "),
         ("Derceived", "perceived"),
         ("df death", "of death"),
@@ -102,6 +104,7 @@ def _extract_clean(text: str, needle: str, end_sentence_chars: int = 380) -> str
         if next_end:
             cut = seg[: end_sentence_chars + next_end.end()].strip()
     assert len(cut) >= 100, f"Đoạn trích quá ngắn ({len(cut)}): {needle!r}"
+    assert cut[0].isupper(), f"Đoạn trích bị cắt đầu câu ({cut[:40]!r}): {needle!r}"
     return cut
 
 
@@ -183,7 +186,7 @@ def main() -> int:
         (
             "bell-03-corrugator-brow",
             "Chương 3 · Cơ nhăn mày & ấn tượng tập trung tư duy",
-            "Essay IV · The Corrugator Supercilii Muscle",
+            "Essay V · The Corrugator Supercilii Muscle",
             _extract_clean(txt, "The most remarkable muscle of the human face is the corrugator", 330),
             "Một trong những cơ nhỏ đặc biệt nhất trên mặt người là *corrugator supercilii* (cơ cau mày), bám vào xương trán ngay trên sống mũi. Chỉ một co nhẹ của cặp cơ mảnh này cũng lập tức truyền tải ấn tượng **suy tư sâu sắc** — đối kháng trực tiếp với cơ trán nâng mày khi ngạc nhiên hoặc mở mắt đón ánh sáng.",
             [
@@ -197,7 +200,7 @@ def main() -> int:
             "bell-04-eye-movement",
             "Chương 4 · Nhãn cầu & giới hạn khi đọc ánh mắt",
             "Essay IV · Expression of the Human Eye",
-            _extract_clean(txt, "the apparent agony indicated by this direction of the eyes", 250),
+            _extract_clean(txt, "It is so far consola) tory to reflect", 300),
             "Bell thận trọng chỉ rõ những chuyển động mắt trông như đau đớn cực độ khi ngất xỉu thực ra chỉ là **hệ quả sinh lý khi dây thần kinh thị giác tạm ngừng tiếp nhận**. Đó là bài học quý giá nhắc ta tách bạch hoàn toàn hiện tượng giải phẫu học khỏi sự phán xét cảm tính hoặc huyền bí hóa ánh mắt.",
             [
                 ("White of the eye", "Phần tròng trắng", "Thường được sách xưa ví von nhiều dạng mắt", "Mức lộ tròng trắng phụ thuộc góc nhìn, mí bẩm sinh và độ mỏi"),
@@ -209,7 +212,7 @@ def main() -> int:
         (
             "bell-05-mouth-speech",
             "Chương 5 · Vùng miệng: Sứ mệnh của ngôn ngữ & biểu cảm",
-            "Essay I · Human Voice and Speech",
+            "Essay II · Human Voice and Speech",
             _extract_clean(txt, "And so must we consider the different functions of the mouth", 240),
             "So sánh với các loài khác, Bell nhấn mạnh bước tiến đặc biệt nhất ở khuôn mặt người: **vùng miệng không chỉ để ăn mà còn để phát âm, đối thoại và bày tỏ sự dịu dàng**. Vì vậy, khi nhìn phần hạ đình (môi và cằm), giá trị cao nhất nằm ở cách ta cất lời rõ ràng và tử tế chứ không nằm ở kích thước khuôn hàm.",
             [
@@ -235,7 +238,7 @@ def main() -> int:
         (
             "bell-07-heart-lungs-control",
             "Chương 7 · Tự chủ cảm xúc & giới hạn của ý chí",
-            "Essay VIII · Heart, Lungs and Outward Restraint",
+            "Essay III · Heart, Lungs and Outward Restraint",
             _extract_clean(txt, "Over such motions of the body the mind has an unequal control", 280),
             "Bell đưa ra nhận xét cực kỳ tinh tế: bằng ý chí mạnh mẽ, con người có thể **giữ tư thế ngay ngắn và kìm nén phần nào nét mặt**, nhưng luồng hơi từ tim và phổi vẫn để lộ trạng thái căng thẳng thật sự. Điều đó cho thấy sự bình tĩnh bền vững đến từ **rèn thói quen và hơi thở**, chứ không phải gồng cứng nét mặt.",
             [
@@ -294,7 +297,7 @@ def main() -> int:
             "title_zh": title_en,
             "primary_source_url": SRC_URL,
             "source_license_spdx": "PUBLIC-DOMAIN",
-            "source_quote_zh": en_quote[:380],
+            "source_quote_zh": en_quote,
             "summary_vi": guide_vi,
             "epistemic_stop_boundary_vi": f"{STOP_BOUNDARY} {note_vi}",
             "author_context": AUTHOR_CTX,
@@ -364,6 +367,12 @@ def main() -> int:
         "editorial_filter_note": "Tuyển lọc giải phẫu cơ mặt, hô hấp, tuần hoàn bề mặt và mỹ học; loại bỏ hoàn toàn nhận định lỗi thời thế kỷ XIX về hộp sọ và sắc tộc.",
         "monographs": monos,
     }
+    idx_prose = " ".join(
+        f"{m['title_vi']} {m['title_zh']} {m['source_quote_zh']} {m['summary_vi']} {m['epistemic_stop_boundary_vi']}"
+        for m in monos
+    ).lower()
+    for bad in FORBIDDEN_IN_PROSE:
+        assert bad.lower() not in idx_prose, f"index_12_tang.json còn lọt chuỗi cấm {bad!r}"
     idx_text = json.dumps(idx, ensure_ascii=False, indent=2) + "\n"
     (BOOK_DIR / "index_12_tang.json").write_text(idx_text, encoding="utf-8")
 

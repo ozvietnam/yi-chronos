@@ -1,0 +1,205 @@
+{
+  "dot": 23,
+  "scope": "Đối chiếu Khuyết Ngũ Hành (8 chữ gốc vs có cộng Tàng Can 30°) & tỷ lệ nền Tuần Không Vong trên 518.400 bộ",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn52_surface_vs_tang_can": {
+    "total_charts": 518400,
+    "surface_has_all_5_count": 158468,
+    "surface_has_all_5_pct": 30.57,
+    "surface_missing_any_count": 359932,
+    "surface_missing_any_pct": 69.43,
+    "full_has_all_5_count": 421383,
+    "full_has_all_5_pct": 81.29,
+    "full_missing_any_count": 97017,
+    "full_missing_any_pct": 18.71,
+    "surface_missing_but_full_complete_count": 262915,
+    "surface_missing_but_full_complete_pct_of_total": 50.72,
+    "false_missing_pct_among_surface_missing": 73.05,
+    "surface_n_missing_dist": {
+      "0": 158468,
+      "1": 271481,
+      "2": 84030,
+      "3": 4400,
+      "4": 21
+    },
+    "full_n_missing_dist": {
+      "0": 421383,
+      "1": 92757,
+      "2": 4150,
+      "3": 110
+    },
+    "full_n_missing_pcts": {
+      "0": 81.29,
+      "1": 17.89,
+      "2": 0.8,
+      "3": 0.02
+    },
+    "by_element": {
+      "kim": {
+        "surface_missing_count": 105600,
+        "surface_missing_pct": 20.37,
+        "full_missing_count": 25120,
+        "full_missing_pct": 4.85,
+        "rescued_by_tang_can_count": 80480,
+        "rescued_pct_of_surface_missing": 76.21
+      },
+      "mộc": {
+        "surface_missing_count": 105600,
+        "surface_missing_pct": 20.37,
+        "full_missing_count": 25905,
+        "full_missing_pct": 5.0,
+        "rescued_by_tang_can_count": 79695,
+        "rescued_pct_of_surface_missing": 75.47
+      },
+      "thủy": {
+        "surface_missing_count": 102400,
+        "surface_missing_pct": 19.75,
+        "full_missing_count": 24649,
+        "full_missing_pct": 4.75,
+        "rescued_by_tang_can_count": 77751,
+        "rescued_pct_of_surface_missing": 75.93
+      },
+      "hỏa": {
+        "surface_missing_count": 99225,
+        "surface_missing_pct": 19.14,
+        "full_missing_count": 23409,
+        "full_missing_pct": 4.52,
+        "rescued_by_tang_can_count": 75816,
+        "rescued_pct_of_surface_missing": 76.41
+      },
+      "thổ": {
+        "surface_missing_count": 40000,
+        "surface_missing_pct": 7.72,
+        "full_missing_count": 2304,
+        "full_missing_pct": 0.44,
+        "rescued_by_tang_can_count": 37696,
+        "rescued_pct_of_surface_missing": 94.24
+      }
+    },
+    "branch_hidden_element_count": {
+      "Tý": [
+        "thủy"
+      ],
+      "Sửu": [
+        "kim",
+        "thổ",
+        "thủy"
+      ],
+      "Dần": [
+        "hỏa",
+        "mộc",
+        "thổ"
+      ],
+      "Mão": [
+        "mộc"
+      ],
+      "Thìn": [
+        "mộc",
+        "thổ",
+        "thủy"
+      ],
+      "Tỵ": [
+        "hỏa",
+        "kim",
+        "thổ"
+      ],
+      "Ngọ": [
+        "hỏa",
+        "thổ"
+      ],
+      "Mùi": [
+        "hỏa",
+        "mộc",
+        "thổ"
+      ],
+      "Thân": [
+        "kim",
+        "thổ",
+        "thủy"
+      ],
+      "Dậu": [
+        "kim"
+      ],
+      "Tuất": [
+        "hỏa",
+        "kim",
+        "thổ"
+      ],
+      "Hợi": [
+        "mộc",
+        "thủy"
+      ]
+    },
+    "full_tho_missing_zero_reason": "Không có hành Thổ trong Tàng Can ở Tý/Mão/Dậu/Hợi, nhưng cả 4 chi Thổ + Dần/Tỵ/Ngọ/Thân đều chứa Thổ (8/12 chi)."
+  },
+  "tn53_tuan_khong_vong": {
+    "total_charts": 518400,
+    "weeks": [
+      {
+        "week_head": "Giáp Tý",
+        "khong_vong_branches": [
+          "Tuất",
+          "Hợi"
+        ]
+      },
+      {
+        "week_head": "Giáp Tuất",
+        "khong_vong_branches": [
+          "Thân",
+          "Dậu"
+        ]
+      },
+      {
+        "week_head": "Giáp Thân",
+        "khong_vong_branches": [
+          "Ngọ",
+          "Mùi"
+        ]
+      },
+      {
+        "week_head": "Giáp Ngọ",
+        "khong_vong_branches": [
+          "Thìn",
+          "Tỵ"
+        ]
+      },
+      {
+        "week_head": "Giáp Thìn",
+        "khong_vong_branches": [
+          "Dần",
+          "Mão"
+        ]
+      },
+      {
+        "week_head": "Giáp Dần",
+        "khong_vong_branches": [
+          "Tý",
+          "Sửu"
+        ]
+      }
+    ],
+    "hit_year_count": 86400,
+    "hit_year_pct": 16.67,
+    "hit_month_count": 86400,
+    "hit_month_pct": 16.67,
+    "hit_hour_count": 86400,
+    "hit_hour_pct": 16.67,
+    "hit_count_dist": {
+      "0": 300000,
+      "1": 180000,
+      "2": 36000,
+      "3": 2400
+    },
+    "hit_count_pcts": {
+      "0": 57.87,
+      "1": 34.72,
+      "2": 6.94,
+      "3": 0.46
+    },
+    "hit_at_least_1_count": 218400,
+    "hit_at_least_1_pct": 42.13,
+    "independent_baseline_any_pct": 42.13,
+    "matches_independent_baseline": true
+  }
+}

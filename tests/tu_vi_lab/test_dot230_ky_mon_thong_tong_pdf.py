@@ -1,0 +1,76 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import fitz
+
+ROOT = Path(__file__).resolve().parents[2]
+BOOK_ID = "ky-mon-don-giap-thong-tong-yen-ba-pd"
+REL_PDF = "data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf"
+_CJK_RE = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U0003134a\U0001d300-\U0001d35f]"
+)
+
+
+def test_dot230_ky_mon_thong_tong_pdf_quality() -> None:
+    manifest = json.loads((ROOT / "data/restored_books" / BOOK_ID / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["public_domain"] is True
+    assert manifest["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert manifest["published_pdf"] == REL_PDF
+
+    pdf_path = ROOT / REL_PDF
+    assert pdf_path.is_file()
+    assert pdf_path.stat().st_size > 85_000
+
+    doc = fitz.open(pdf_path)
+    assert len(doc) == 11
+    full_text_parts: list[str] = []
+    fonts_used: set[str] = set()
+    for idx, page in enumerate(doc, 1):
+        assert 590 <= page.rect.width <= 600
+        assert 838 <= page.rect.height <= 846
+        text = page.get_text("text")
+        full_text_parts.append(text)
+        for f in page.get_fonts():
+            fonts_used.add(f[3])
+        if idx >= 3:
+            max_blk_w = max(
+                (b[2] - b[0] for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()),
+                default=0.0,
+            )
+            assert max_blk_w >= 500.0, f"Trang {idx} bị bó hẹp: {max_blk_w}"
+            assert len(text.strip()) >= 2000, f"Trang {idx} quá thưa: {len(text.strip())}"
+
+        for bl in page.get_text("dict")["blocks"]:
+            for ln in bl.get("lines", []):
+                spans = ln["spans"]
+                for left, right in zip(spans, spans[1:]):
+                    if (
+                        "Bold" in left["font"]
+                        and "Bold" not in right["font"]
+                        and not left["text"].endswith(" ")
+                        and right["text"]
+                        and not right["text"][0].isspace()
+                        and right["text"][0] not in ",.;:!?)"
+                        and right["text"][0] not in "→↔"
+                    ):
+                        assert right["bbox"][0] - left["bbox"][2] >= 1.5, (
+                            f"Trang {idx} dính chữ sau in đậm: {left['text']!r} | {right['text']!r}"
+                        )
+
+    full_text = "\n".join(full_text_parts)
+    assert not any("LastResort" in fn or "Times" in fn for fn in fonts_used)
+    assert not _CJK_RE.search(full_text), "Không để chữ Hán trên bản PDF thuần Việt (test_w14)"
+    for forbidden in (r"\*", r":\s*-\s+", r"<->", r" -> ", r"==", r"<!--", r"`", r"founder|engine/|iron.?rule|192\.168\.|/Users/", r"\ufffd"):
+        assert not re.search(forbidden, full_text, flags=re.I), f"Còn vết {forbidden} trong PDF"
+
+    for heading in (
+        "Kỳ Môn Độn Giáp Thống Tông",
+        "Yên Ba Điếu Tẩu Ca",
+        "Siêu Thần",
+        "Huyền Cơ Phú",
+        "Trực Phù",
+    ):
+        assert heading in full_text

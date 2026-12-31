@@ -82,3 +82,56 @@ def test_passage_and_author_sanitizers_strip_ca304_dev_notes() -> None:
     assert not _BAD_DEV_RE.search(cleaned), cleaned
     author_bio = clean_public_concept_note("Tác giả cổ học. Paradigm KHOA HỌC + Cross-link engine YI-Chronos.")
     assert not _BAD_DEV_RE.search(author_bio), author_bio
+
+
+def test_passage_sanitizer_strips_ca304e_ngo_tat_to_dev_notes() -> None:
+    sample = (
+        "# Quẻ 2 — Khôn 坤\n"
+        "Khí Âm mới sinh ở dưới, hãy còn rất nhỏ.\n"
+        "→ **Cross-ref**: Đây là gốc của BƯỚC 3 NGOẠI ỨNG trong Mai Hoa (engine `interpret.py`). Khi user gieo quẻ.\n"
+        "- Phê mệnh DeepSeek V4 Pro mới em chỉnh tone về Việt thuần = Bạch Bí.\n"
+        "### Mai Hoa Sage SOUL refactor 2026-05-18 (v0.14)\n"
+        "- Anh chọn em (Claude) làm đồng tác giả 2026-05-18.\n"
+        "- Em \"quan vật\" (audit `/api/yi-hermes/*` endpoints) → trace ra leak founder data.\n"
+        "> — Em (Claude), 2026-05-27, học trò Thiệu Khang Tiết, đi với Anh.\n"
+        "Giữ lại nguyên văn Lời Kinh sạch."
+    )
+    cleaned = clean_public_passage_text(sample)
+    assert "Khí Âm mới sinh ở dưới, hãy còn rất nhỏ." in cleaned
+    assert "Giữ lại nguyên văn Lời Kinh sạch." in cleaned
+    for tok in ("interpret.py", "DeepSeek", "SOUL", "refactor", "Claude", "/api/", "founder", "em chỉnh tone", "user"):
+        assert tok.lower() not in cleaned.lower(), f"Còn rò {tok}: {cleaned}"
+
+
+def test_concept_and_author_sanitizers_preserve_valid_history_and_terms() -> None:
+    assert clean_public_concept_note("Đường — đồng tác giả Thôi Bối Đồ.") == "Đường — đồng tác giả Thôi Bối Đồ."
+    assert (
+        clean_public_concept_note("Đồng tác giả + biên tập 'Dự đoán theo Tứ trụ' với Thiệu Vĩ Hoa.")
+        == "Đồng tác giả + biên tập 'Dự đoán theo Tứ trụ' với Thiệu Vĩ Hoa."
+    )
+    trolley = "_Hiện đại_: Đưa case study mơ hồ về đạo đức (kiểu trolley problem) → xem họ ưu tiên giá trị nào."
+    assert clean_public_concept_note(trolley) == trolley
+    assert clean_public_concept_note("Phase 1/12. Trường Sinh.") == "Phase 1/12. Trường Sinh."
+
+
+def test_restored_books_has_no_en_suffix_in_titles_or_categories() -> None:
+    res = client.get("/api/library/restored-books/list")
+    assert res.status_code == 200
+    books = res.json()["books"]
+    for b in books:
+        assert "(EN)" not in str(b.get("title") or ""), b
+        assert "(EN)" not in str(b.get("category") or ""), b
+        assert "(EN)" not in str(b.get("subject_label") or ""), b
+
+
+def test_chan_dung_get_hides_raw_chuan_phai_value_error() -> None:
+    from unittest.mock import patch
+
+    with (
+        patch("api.auth.require_user", return_value={"user_id": 1, "role": "user"}),
+        patch("engine.hermes_service._resolve_entry", return_value=(1, {"birth_iso": "1990-01-01T08:00"})),
+    ):
+        res = client.get("/api/chan-dung", params={"person_key": "self", "tu_hoa_phai": "SECRET_RAW_PHAI"})
+    assert res.status_code == 422
+    assert "SECRET_RAW_PHAI" not in res.text
+    assert res.json()["detail"] == "Phái Tứ Hóa không hợp lệ."

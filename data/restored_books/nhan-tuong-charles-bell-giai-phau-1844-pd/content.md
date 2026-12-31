@@ -41,9 +41,9 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân.
 
 ## Chương 3 · Cơ nhăn mày & ấn tượng tập trung tư duy
-- **Nguyên đề:** `Essay IV · The Corrugator Supercilii Muscle` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
+- **Nguyên đề:** `Essay V · The Corrugator Supercilii Muscle` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
 
-> The most remarkable muscle of the human face is the corrugator supercilii (d, fig. p. 92), arising from the frontal bone, near its union with the nasal bones, and inserted into the skin of the eyebrow; it knits the eyebrows with an energetic effect, which unaccountably, but irresistibly, conveys the idea of mind.
+> The most remarkable muscle of the human face is the corrugator supercilii arising from the frontal bone, near its union with the nasal bones, and inserted into the skin of the eyebrow; it knits the eyebrows with an energetic effect, which unaccountably, but irresistibly, conveys the idea of mind.
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Một trong những cơ nhỏ đặc biệt nhất trên mặt người là *corrugator supercilii* (cơ cau mày), bám vào xương trán ngay trên sống mũi. Chỉ một co nhẹ của cặp cơ mảnh này cũng lập tức truyền tải ấn tượng **suy tư sâu sắc** — đối kháng trực tiếp với cơ trán nâng mày khi ngạc nhiên hoặc mở mắt đón ánh sáng.
 
@@ -61,7 +61,7 @@
 ## Chương 4 · Nhãn cầu & giới hạn khi đọc ánh mắt
 - **Nguyên đề:** `Essay IV · Expression of the Human Eye` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
 
-> the apparent agony indicated by this direction of the eyes, in fainting or the approach of death, is the effect of encroaching insensibility — of objects impressed on the nerve of vision being no longer perceived.
+> It is so far consolatory to reflect, that the apparent agony indicated by this direction of the eyes, in fainting or the approach of death, is the effect of encroaching insensibility — of objects impressed on the nerve of vision being no longer perceived.
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Bell thận trọng chỉ rõ những chuyển động mắt trông như đau đớn cực độ khi ngất xỉu thực ra chỉ là **hệ quả sinh lý khi dây thần kinh thị giác tạm ngừng tiếp nhận**. Đó là bài học quý giá nhắc ta tách bạch hoàn toàn hiện tượng giải phẫu học khỏi sự phán xét cảm tính hoặc huyền bí hóa ánh mắt.
 
@@ -77,7 +77,7 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân.
 
 ## Chương 5 · Vùng miệng: Sứ mệnh của ngôn ngữ & biểu cảm
-- **Nguyên đề:** `Essay I · Human Voice and Speech` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
+- **Nguyên đề:** `Essay II · Human Voice and Speech` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
 
 > And so must we consider the different functions of the mouth. In brutes, it is for prehension, tearing, and mastication; in man, its more distinguishable office is speech and expression.
 
@@ -113,7 +113,7 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tác phẩm giải phẫu học lịch sử phạm vi công cộng (Sir Charles Bell, bản 1844 / in lại 1893), làm rõ cơ chế cơ mặt – hô hấp – tuần hoàn đằng sau biểu cảm nhất thời; không thay thế chẩn đoán y khoa, không đoán vận mệnh hay đạo đức từ ngoại hình bẩm sinh và không lưu ảnh cá nhân.
 
 ## Chương 7 · Tự chủ cảm xúc & giới hạn của ý chí
-- **Nguyên đề:** `Essay VIII · Heart, Lungs and Outward Restraint` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
+- **Nguyên đề:** `Essay III · Heart, Lungs and Outward Restraint` · **Nguồn đối chiếu:** https://archive.org/details/anatomyphilosoph00bell
 
 > Over such motions of the body the mind has an unequal control. By a strong effort the outward tokens may be restrained, at least in regard to the general bearing of the body; but who, while suffering, can retain the natural fulness of his features, or the healthful colour of his cheek, the unembarrassed respiration and clearness of the natural voice?
 
