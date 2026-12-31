@@ -31,9 +31,12 @@ def test_tinh_duyen_lien_mon_manifest_and_pdf() -> None:
         "bảng bảng", "hàm hàm", "hàm bộ", " :", "  —", "PR ", "the_line", "ung_line",
         "fallback", "caller", "comment", "FALLBACK_USER", "ValueError", "cast_luc_hao",
         "luc_than_of", "nam_que", "`*đồng tham", "`*dị tham", "`*một phía", "toàn bộ toàn bộ",
-        "toán tử ba ngôi",
+        "toán tử ba ngôi", "P1 mở:", "Giữ nguyên ở đợt kiểm định này để không làm vỡ",
+        "tức là chỉ tra theo", "ghi chú chờ kiểm cũ", "Pythagorean",
     ):
         assert tok not in content, f"Rò chuỗi nội bộ trong content.md: {tok}"
+    # Khóa danh sách đánh số mục 3 tách khỏi đoạn mở đầu để Pandoc dựng <ol><li>
+    assert "nền tảng:\n\n1. **Đồng bộ" in content
     for i, ln in enumerate(content.splitlines(), 1):
         s = re.sub(r"`[^`]*`", "", ln)
         assert s.count("`") == 0, f"Dấu backtick lẻ ở dòng {i}"

@@ -259,6 +259,13 @@ def _clean_reader_pass(md: str) -> str:
             ("`doi_gio`", "cổng quy đổi giờ chung"),
             ("`ADR-0040`", "quy ước lùi giờ 1943–1975"),
             ("ADR-0040", "quy ước lùi giờ 1943–1975"),
+            ("Giữ nguyên ở PR này để không làm vỡ hợp đồng đầu ra v1 hiện tại (bộ kiểm thử Lục Hào). Cần 1 PR riêng khi đội sản phẩm đồng bộ lược đồ (schema) đầu ra Lục Hào.", "Tại kỳ đo gốc được giữ nguyên để bảo toàn tương thích ngược; nay vị trí Thế–Ứng đã được nối trực tiếp từ phép Kinh Phòng trên bản vận hành chính thức."),
+            ("**P1 mở:**", "**P1 tại kỳ đo gốc (nay đã nối):**"),
+            ("`64` cặp `(P, T)` × `2` giới", "`64` cặp số gieo `(P, T)` — tay phải/tay trái — × `2` giới"),
+            ("Master `11/22/33`, Pythagorean/Chaldean", "Số chủ `11/22/33`, hai bảng Pytago và Chaldean"),
+            ("Expression có dấu", "Biểu đạt có dấu"),
+            ("Master `11/22/33`", "Số chủ `11/22/33`"),
+            ("Pythagorean `26` chữ", "Pytago `26` chữ"),
             (" (lược đồ (schema))", ""),
             ("lược đồ (schema)", "cấu trúc dữ liệu"),
             ("`lược đồ`", "cấu trúc dữ liệu"),
@@ -272,7 +279,6 @@ def _clean_reader_pass(md: str) -> str:
             ("ĐÃ DỌN", "đã dọn"),
             ("ĐÃ BỔ SUNG", "đã bổ sung"),
             ("CÒN MỞ (chưa sửa trong PR này)", "ghi nhận tại kỳ đo 29/12/2026 (nay đã nối xong)"),
-            ("Giữ nguyên ở PR này để không làm vỡ hợp đồng đầu ra v1 hiện tại (bộ kiểm thử Lục Hào). Cần 1 PR riêng khi đội sản phẩm đồng bộ lược đồ (schema) đầu ra Lục Hào.", "Tại kỳ đo gốc được giữ nguyên để bảo toàn tương thích ngược; nay vị trí Thế–Ứng đã được nối trực tiếp từ phép Kinh Phòng trên bản vận hành chính thức."),
             ("Cùng PR này đã khóa thêm 2 bất biến nền tảng trước khi mở khóa thu tiền:", "Cùng đợt kiểm định đã khóa thêm 2 bất biến nền tảng:"),
             ("`tuổi mụ = 38`", "tuổi mụ 38"),
             (" (dòng `223`)", ""),
@@ -307,7 +313,7 @@ def _clean_reader_pass(md: str) -> str:
             ("nhánh ternary chết dòng `451`", "nhánh luôn cùng giá trị ở phiên bản cũ"),
             ("hàm tính Lục Thân trùng", "hàm tính Lục Thân bị lặp"),
             ("**hàm tính Lục Thân:**", "**Hàm tính Lục Thân:**"),
-            ("comment ghi chú chờ kiểm cũ", "ghi chú chờ kiểm cũ"),
+            ("comment ghi chú chờ kiểm cũ", "ghi chú cũ"),
             ("caller cũ", "nơi gọi cũ"),
             ("Trạng thái trạng thái khóa sạch bản quyền", "Trạng thái khóa sạch bản quyền"),
             ("để `fallback`", "để mặc định"),
@@ -332,30 +338,29 @@ def _clean_reader_pass(md: str) -> str:
             ("bộ bộ ", "bộ "),
             ("bảng bảng ", "bảng "),
             ("hàm hàm ", "hàm "),
+            ("Giữ nguyên ở đợt kiểm định này để không làm vỡ hợp đồng đầu ra v1 hiện tại (bộ kiểm thử Lục Hào). Cần một đợt cập nhật riêng khi đội sản phẩm đồng bộ cấu trúc dữ liệu đầu ra Lục Hào.", "Tại kỳ đo gốc được giữ nguyên để bảo toàn tương thích ngược; nay vị trí Thế–Ứng đã được nối trực tiếp từ phép Kinh Phòng trên bản vận hành chính thức."),
+            ("gọi bảng tra theo 10 Thiên Can, tức là chỉ tra theo **10 Thiên Can**", "chỉ tra theo **10 Thiên Can**"),
+            ("vào bảng hằng Lục Hào tính trực tiếp công thức tìm chi đầu tuần Giáp, trả hai chi cuối cùng của tuần Giáp", "vào bảng hằng Lục Hào để tính trực tiếp chi đầu tuần Giáp rồi lấy hai chi cuối cùng của tuần đó"),
+            ("có ánh xạ sai ở comment ghi chú chờ kiểm cũ", "có ánh xạ sai ở ghi chú cũ"),
+            ("Phân Bố Tỷ Lệ Nền bộ chấm cặp", "Phân Bố Tỷ Lệ Nền Bộ Chấm Cặp"),
+            ("- bộ chấm cặp sau vá giao hoán", "- Bộ chấm cặp sau vá giao hoán"),
             ("bộ chấm cặp bộ chấm cặp", "bộ chấm cặp"),
-            ("*đồng tham* ", "*đồng tham* "),
             ("2. **quy ước", "2. **Quy ước"),
             ("| bộ chấm cặp", "| Bộ chấm cặp"),
             ("| bộ Hôn nhân song phái", "| Hôn nhân song phái"),
             ("| điểm (A, B) lệch điểm (B, A)", "| Điểm (A, B) lệch điểm (B, A)"),
             ("`api/`, `core/`, `engine/`", "tầng tính toán"),
             ("toàn bộ toàn bộ ", "toàn bộ "),
-            ("2025-07-30 09:00", "2025-07-30 09:00"),
-            ("1990-01-20 10:00", "1990-01-20 10:00"),
         ):
             ln = ln.replace(src_p, dst_p)
-        # Sửa **text** nếu lỡ chứa *
-        ln = re.sub(r"\*\*([^*]+)\*\*", lambda m: m.group(0), ln)
         ln = ln.replace("  ", " ") if not ln.startswith("  ") else ln
-        # Chặn trường hợp '*đồng tham*' bị bọc đôi do 2 lượt replace
-        ln = ln.replace("**", "**").replace("**đồng tham**", "**đồng tham**")
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)
-    # Bảo đảm dòng trống trước danh sách gạch đầu dòng để Pandoc xuất <ul> đúng
+    # Bảo đảm dòng trống trước danh sách gạch đầu dòng và đánh số để Pandoc xuất <ul>/<ol> đúng
     final_lines: list[str] = []
     for ln in out.splitlines():
-        if final_lines and re.match(r"^\s*[-*]\s+", ln):
+        if final_lines and re.match(r"^\s*(?:[-*]|\d+\.)\s+", ln):
             prev = final_lines[-1]
             if prev.strip() and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", prev):
                 final_lines.append("")

@@ -41,7 +41,7 @@
 | Hôn nhân song phái mục `8` (*Con cái*) gắn *đồng tham* | `111 / 200` *(dù `5/200` rỗng vế Tử Vi!)* | **`106 / 200`** (`5/200` báo trung thực *một phía*, *dị tham* 89) | Xóa `5` ca đồng thuận ảo |
 | Hôn nhân song phái mục `12` (*Định khắc giờ sinh*) gắn *dị tham* / *đồng tham* | *dị tham* 143 · *đồng tham* 57 *(dù `147/200` rỗng vế Tử Vi!)* | *dị tham* 6 · *đồng tham* 47 (`147/200` báo *một phía*) | Chấm dứt kết luận chéo khi thiếu văn bản vế đối ứng |
 
-## 2. Phân Bố Tỷ Lệ Nền bộ chấm cặp (`600` lá)
+## 2. Phân Bố Tỷ Lệ Nền Bộ Chấm Cặp (`600` lá)
 
 - **Nữ (`300` lá):** `L1: 135 (45,0%)` · `L2: 37 (12,3%)` · `L3: 125 (41,7%)` · `L4: 3 (1,0%)` · `L5: 0 (0,0%)`.
   - Nguyên nhân `L3` chiếm `41,7%` ở nữ (so với `29,7%` ở nam): cờ Thê/Quan vượng có chế hóa (`88` nữ vs `45` nam), cờ sao cương biến hãm (`29` nữ vs `33` nam), nhóm hạ từ L4 qua đối chiếu chéo (`14` nữ vs `17` nam).
@@ -55,7 +55,7 @@
 
 | 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở | 3. Lỗi đã diệt / Mê lầm bỏ |
 | --- | --- | --- |
-| - bộ chấm cặp sau vá giao hoán `100%` (`0/10.000` lệch).<br>- `L4+L5` thấp (`1%` nữ / `2%` nam), không bị lạm phát.<br>- Đối chiếu chéo hạ cấp hoạt động đúng (`31/600 = 5,17%`). | - Kiểm chứng ngoại mẫu vì sao cờ Thê/Quan vượng có chế hóa lệch giới (`88` nữ vs `45` nam) và cân nhắc bổ sung vế Tử Vi cho mục `5, 6, 12` để giảm *một phía* (`62,5%–93,5%`).<br>- Mục `9` (*Cha mẹ/anh em*) vẫn 200/200 *đồng tham* do cả hai phái hầu như luôn trả *thuận* nền — cần đo độ nhạy bằng tín hiệu lục thân riêng. | - **Đã khắc phục:** bất đối xứng chế độ xét trung cung (`25,13%` cặp).<br>- **Đã giảm mô tả chung chung:** cờ giáp ranh `77,17% → 35,67%`.<br>- **Đã khắc phục:** *đồng tham* / *dị tham* ảo trên văn bản dự phòng rỗng ở mục `5, 6, 8, 12` và nhánh luôn cùng giá trị ở phiên bản cũ. |
+| - Bộ chấm cặp sau vá giao hoán `100%` (`0/10.000` lệch).<br>- `L4+L5` thấp (`1%` nữ / `2%` nam), không bị lạm phát.<br>- Đối chiếu chéo hạ cấp hoạt động đúng (`31/600 = 5,17%`). | - Kiểm chứng ngoại mẫu vì sao cờ Thê/Quan vượng có chế hóa lệch giới (`88` nữ vs `45` nam) và cân nhắc bổ sung vế Tử Vi cho mục `5, 6, 12` để giảm *một phía* (`62,5%–93,5%`).<br>- Mục `9` (*Cha mẹ/anh em*) vẫn 200/200 *đồng tham* do cả hai phái hầu như luôn trả *thuận* nền — cần đo độ nhạy bằng tín hiệu lục thân riêng. | - **Đã khắc phục:** bất đối xứng chế độ xét trung cung (`25,13%` cặp).<br>- **Đã giảm mô tả chung chung:** cờ giáp ranh `77,17% → 35,67%`.<br>- **Đã khắc phục:** *đồng tham* / *dị tham* ảo trên văn bản dự phòng rỗng ở mục `5, 6, 8, 12` và nhánh luôn cùng giá trị ở phiên bản cũ. |
 
 
 
@@ -71,11 +71,11 @@
 
 | Môn | Không gian quét | Kết quả kiểm chứng | Lỗi / Phát hiện chính |
 |---|---|---|---|
-| **1. Lục Hào** | `64` quẻ × `8` cung × `60` Hoa Giáp | `8` cung × `8` quẻ cân bằng (`64/64` Nạp Giáp đủ 6 hào, `64/64` \|Thế−Ứng\|=3, `64/64` Phục thần bù đủ 5 Lục Thân). **Tuần Không:** `10/60 → 60/60`. **Hàm tính Lục Thân:** `1` định nghĩa. | **P0 đã vá:** Tuần Không sai `50/60` ngày.<br>**P1 đã dọn:** xóa hàm tính Lục Thân bị lặp.<br>**P1 mở:** bộ gieo Lục Hào gán cứng hào Thế = 3, hào Ứng = 6. |
+| **1. Lục Hào** | `64` quẻ × `8` cung × `60` Hoa Giáp | `8` cung × `8` quẻ cân bằng (`64/64` Nạp Giáp đủ 6 hào, `64/64` \|Thế−Ứng\|=3, `64/64` Phục thần bù đủ 5 Lục Thân). **Tuần Không:** `10/60 → 60/60`. **Hàm tính Lục Thân:** `1` định nghĩa. | **P0 đã vá:** Tuần Không sai `50/60` ngày.<br>**P1 đã dọn:** xóa hàm tính Lục Thân bị lặp.<br>**P1 tại kỳ đo gốc (nay đã nối):** bộ gieo Lục Hào gán cứng hào Thế = 3, hào Ứng = 6. |
 | **2. Mai Hoa** | `8×8 = 64` cặp Thể–Dụng; `64×6 = 384` trạng thái Hỗ/Biến | Đối xứng ngược Thể–Dụng: **`64/64`**. Khớp chéo Hỗ/Biến giữa 2 động cơ: **`384/384`**. Càn/Khôn mượn Hỗ từ Biến: **`12/12`**. Tháng 6 nhuận 2025-07-30 09:00: **`đạt`** (`Ất Tỵ`, tháng `6` nhuận, ngày `6`, giờ `Tỵ`). | Không phát hiện lỗi P0/P1. |
 | **3. Hoàng Cực** | `129.600` năm (`-67016` → hết chu kỳ 1 Nguyên) | Bất biến phân cấp Nguyên–Hội–Vận–Thế: **`129.600/129.600`** năm (`12` Hội, `360` Vận, `4.320` Thế). Mốc neo năm `304` CN = Thế `2245`, Vận `188`, Hội `7`, năm `1` trong Thế: **`đạt`**. Ngoài biên Nguyên ném lỗi biên ngoài chu kỳ: **`đạt`**. Biên trung thực quẻ năm Hoàng Cực `1988–2019`: **`32/32` trả trống**, cờ nghi ngờ lệch sách ở `2043–2044`: **`đạt`**. | **Ghi chú:** bộ quẻ năm Hoàng Cực giữ đúng biên trung thực, không suy ngoại. |
-| **4. Liên Hoa** | `64` cặp `(P, T)` × `2` giới = **`128`** bộ | Tất định (lặp lại cho kết quả y hệt): **`128/128`**. Ngũ hành tham chiếu Quẻ Chủ: **`128/128`**. Gắn nhãn Lục Thân Không Thời: **`128/128`**. Số lượng Không Thời quan sát: `[5, 9, 13]`. | Không phát hiện lỗi P0/P1. |
-| **5. Thần Số** | Chuẩn hóa tên Việt, Master `11/22/33`, Pythagorean/Chaldean, bản quyền Campbell `1931` | Chuẩn hóa dấu (`Đ → D`): **`3/3`**. Bất biến chỉ số Expression có dấu đối không dấu: **`3/3`**. Giữ/rút Master `11/22/33`: **`đạt`** (`[11,22,33]` / `[2,4,6]`). Pythagorean `26` chữ (`1..9`) & Chaldean `26` chữ (`1..8`, không có `9`): **`đạt`**. Rào chắn bản quyền Campbell `1931` (khóa sạch bản quyền): **`có`**, rò nguyên văn dài (`>220` ký tự): **`0`**. | Không phát hiện lỗi P0/P1; giữ nguyên khoá Campbell `1931`. |
+| **4. Liên Hoa** | `64` cặp số gieo `(P, T)` — tay phải/tay trái — × `2` giới = **`128`** bộ | Tất định (lặp lại cho kết quả y hệt): **`128/128`**. Ngũ hành tham chiếu Quẻ Chủ: **`128/128`**. Gắn nhãn Lục Thân Không Thời: **`128/128`**. Số lượng Không Thời quan sát: `[5, 9, 13]`. | Không phát hiện lỗi P0/P1. |
+| **5. Thần Số** | Chuẩn hóa tên Việt, Số chủ `11/22/33`, hai bảng Pytago và Chaldean, bản quyền Campbell `1931` | Chuẩn hóa dấu (`Đ → D`): **`3/3`**. Bất biến chỉ số Biểu đạt có dấu đối không dấu: **`3/3`**. Giữ/rút Số chủ `11/22/33`: **`đạt`** (`[11,22,33]` / `[2,4,6]`). Pytago `26` chữ (`1..9`) & Chaldean `26` chữ (`1..8`, không có `9`): **`đạt`**. Rào chắn bản quyền Campbell `1931` (khóa sạch bản quyền): **`có`**, rò nguyên văn dài (`>220` ký tự): **`0`**. | Không phát hiện lỗi P0/P1; giữ nguyên khoá Campbell `1931`. |
 | **6. Đông Y** | `60/60` Hoa Giáp (Ngũ Vận & Lục Khí theo *Tố Vấn*) | Ngũ Vận hợp hóa hợp lệ: **`60/60`**. Thái Quá (can dương): **`30/60`**. Bất Cập (can âm): **`30/60`**. Đối xung cặp chi `+6 mod 12` cùng Tư Thiên: **`60/60`**. Phép đối hợp (*involution* — áp 2 lần trở về chính nó) Tư Thiên đối Tại Tuyền `+3 mod 6`: **`60/60`**. | **P1 đã bổ sung:** thêm phép phân loại vận khí năm và 3 trường mặc định Thái Quá/Bất Cập, Tư Thiên và Tại Tuyền trên kết quả Ngũ Vận Lục Khí (tương thích ngược 100%). |
 
 ---
@@ -83,16 +83,16 @@
 ## 2. Chi tiết các lỗi đã vá và phát hiện còn mở
 
 ### 2.1. P0 đã sửa — Tuần Không (旬空) Lục Hào chỉ đúng `10/60` ngày
-- **Nguyên nhân gốc:** bộ gieo quẻ Lục Hào gọi bảng tra theo 10 Thiên Can, tức là chỉ tra theo **10 Thiên Can** thay vì **6 Tuần Giáp trong 60 Hoa Giáp**.
+- **Nguyên nhân gốc:** bộ gieo quẻ Lục Hào chỉ tra theo **10 Thiên Can** thay vì **6 Tuần Giáp trong 60 Hoa Giáp**.
 - **Hậu quả trước bản vá:** Chỉ khớp `10/60` (`16,67%`) ngày Hoa Giáp; **`50/60` (`83,33%`) ngày sai cặp Tuần Không**, và cặp **`(Tý, Sửu)`** (Tuần Giáp Dần) không bao giờ xuất hiện.
-- **Bản vá (không phá hợp đồng cũ):** Thêm phép tính Tuần Không đủ 60 Hoa Giáp vào bảng hằng Lục Hào tính trực tiếp công thức tìm chi đầu tuần Giáp, trả hai chi cuối cùng của tuần Giáp → khớp **`60/60`**. Giữ nguyên bảng Tuần Không theo Thiên Can cũ để không phá nơi gọi cũ trong mô-đun gieo quẻ cũ.
+- **Bản vá (không phá hợp đồng cũ):** Thêm phép tính Tuần Không đủ 60 Hoa Giáp vào bảng hằng Lục Hào để tính trực tiếp chi đầu tuần Giáp rồi lấy hai chi cuối cùng của tuần đó → khớp **`60/60`**. Giữ nguyên bảng Tuần Không theo Thiên Can cũ để không phá nơi gọi cũ trong mô-đun gieo quẻ cũ.
 
 ### 2.2. P1 đã dọn — Trùng lặp hàm tính Lục Thân trong bảng Kinh Phòng
-- Đã xóa định nghĩa chết đầu tiên (bản nháp có ánh xạ sai ở ghi chú chờ kiểm cũ), chỉ giữ lại **1** định nghĩa chuẩn Kinh Phòng duy nhất.
+- Đã xóa định nghĩa chết đầu tiên (bản nháp có ánh xạ sai ở ghi chú cũ), chỉ giữ lại **1** định nghĩa chuẩn Kinh Phòng duy nhất.
 
 ### 2.3. P1 ghi nhận tại kỳ đo 29/12/2026 (nay đã nối xong) — bộ gieo Lục Hào gán cứng hào Thế = 3, hào Ứng = 6
 - Trong bộ gieo quẻ Lục Hào, vị trí hào Thế và hào Ứng đang bị gán cứng thay vì rút từ vị trí Thế–Ứng từ phép Kinh Phòng.
-- Giữ nguyên ở đợt kiểm định này để không làm vỡ hợp đồng đầu ra v1 hiện tại (bộ kiểm thử Lục Hào). Cần một đợt cập nhật riêng khi đội sản phẩm đồng bộ cấu trúc dữ liệu đầu ra Lục Hào.
+- Tại kỳ đo gốc được giữ nguyên để bảo toàn tương thích ngược; nay vị trí Thế–Ứng đã được nối trực tiếp từ phép Kinh Phòng trên bản vận hành chính thức.
 
 ### 2.4. P1 đã bổ sung — Thiếu phân loại Thái Quá / Bất Cập & Tư Thiên / Tại Tuyền trong Đông Y
 - Đã thêm phép phân loại vận khí năm và 3 trường tương thích ngược trên kết quả Ngũ Vận Lục Khí (Thái Quá/Bất Cập, Tư Thiên và Tại Tuyền) khớp quy luật *Hoàng Đế Nội Kinh — Tố Vấn (Thiên Nguyên Kỷ Đại Luận)*:
@@ -109,6 +109,7 @@
 ## 3. Đồng bộ nền tảng đi kèm (Tuổi mụ âm lịch & quy ước lùi giờ 1943–1975)
 
 Cùng đợt kiểm định đã khóa thêm 2 bất biến nền tảng:
+
 1. **Đồng bộ năm âm lịch và tuổi mụ trên 10 tệp**: xóa toàn bộ kiểu cắt thẳng 4 số năm dương lịch và xóa giá trị mặc định cứng `1988`; giữ nhánh an toàn cho chuỗi 4 chữ số. Người sinh trước Tết (1990-01-20 10:00, năm âm `1989` Kỷ Tỵ) xem trong năm âm `2026` Bính Ngọ đều ra **tuổi mụ 38** nhất quán.
 2. **Quy ước lùi giờ 1943–1975 trên bộ Vũ trụ hiện tại:** Mọi tra cứu múi giờ động đi qua cổng quy đổi giờ chung; quét toàn bộ tầng tính toán còn **`0`** lời gọi khởi tạo múi giờ trực tiếp ngoài cổng quy đổi giờ chung.
 
