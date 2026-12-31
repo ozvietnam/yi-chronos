@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-van-vuong-quan-nhan-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Văn Vương Quan Nhân (Đại Đái Lễ Ký) về sáu phép quan sát, nhìn người trong hoàn cảnh thật, thanh khí, ngũ sắc cảm xúc và giữ trọn lời hứa nhỏ.",
+  "monographs": [
+    {
+      "slug": "wwgr-01-luc-trung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Sáu phép quan sát (Lục Trưng)",
+      "title_zh": "文王官人 · 六徵總綱",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一曰觀誠，二曰考志，三曰視中，四曰觀色，五曰觀隱，六曰揆德。",
+      "summary_vi": "Ngay đầu thiên, Văn Vương Quan Nhân đặt ra sáu bước quan sát theo trình tự: xem sự chân thành (Quan thành), xét chí hướng qua hành động (Khảo chí), lắng nghe giọng nói và điều cốt lõi (Thị trung), nhìn sắc thái cảm xúc nhất thời (Quan sắc), nhận ra mặt ẩn sau lời hoa mỹ (Quan ẩn) và cuối cùng đo đức hạnh (Quỹ đức). Không một bước nào dựa vào dáng xương tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Dùng sáu bước này như khung tự rà bản thân mỗi tháng thay vì chấm điểm người khác trong một buổi gặp.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    },
+    {
+      "slug": "wwgr-02-nhan-nguoi-theo-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Quan sát trong hoàn cảnh thật",
+      "title_zh": "文王官人 · 因方以觀",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "貧窮者，觀其有德守也；嬖寵者，觀其不驕奢也；隱約者，觀其不懾懼也。",
+      "summary_vi": "Một thước đo cực kỳ thực tế: không ai bộc lộ rõ bản lĩnh khi mọi thứ đều thuận lợi. Khi thiếu thốn xem họ có giữ nguyên tắc không; khi được ưu ái xem họ có khiêm nhường không; khi ở thế khó xem họ có bình tĩnh không. Đặt cạnh khoa học hiện đại, hành vi dưới áp lực đáng tin hơn hẳn một bức chân dung chỉn chu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Nhớ rằng điều kiện sống thay đổi rất nhanh; hoàn cảnh hôm nay chỉ là phép rèn luyện chứ không phải định mệnh trọn đời.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    },
+    {
+      "slug": "wwgr-03-thanh-khi-va-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thanh âm đi liền nội tâm & hơi thở",
+      "title_zh": "文王官人 · 以聲處氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "誠在其中，此見於外，以其見占其隱，以其細占其大，以其聲處其氣。",
+      "summary_vi": "Câu nối trực tiếp với Lễ Ký · Nhạc Ký (#17) và Helmholtz 1895 (#18): lắng nghe giọng nói (Thanh) để hiểu nhịp hơi (Khí), nhìn việc nhỏ để thấy thói quen lớn. Cổ văn còn phân biệt bốn kiểu giọng rõ ràng: khoe khoang nghe tản mác, chân thành nghe êm thuận, nóng nảy nghe thô gắt, bao dung nghe ấm áp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Một ngày mệt hay thiếu ngủ cũng khiến giọng khàn hoặc gấp; luôn kiểm tra sức khỏe và giấc ngủ trước khi suy luận tâm trạng.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    },
+    {
+      "slug": "wwgr-04-ngu-sac-cam-xuc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Năm sắc thái cảm xúc tức thời",
+      "title_zh": "文王官人 · 觀色篇",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "喜色由然以生，怒色拂然以侮，欲色嘔然以偷，懼色薄然以下，憂悲之色纍然而靜。",
+      "summary_vi": "Văn Vương Quan Nhân mô tả năm sắc diện cảm xúc phổ quát tương đồng rất sớm với Charles Darwin (1872) và Alexander Bain (1859): vui thì tươi tắn dâng lên; giận thì căng gắt; ham muốn vội vã dễ mất tự nhiên; sợ hãi thu mình; buồn lo lắng xuống yên lặng. Đây là Khí sắc (氣色) biến động từng giờ, không bao giờ là dấu ấn số phận.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Nhận ra dấu hiệu căng hay buồn ở chính mình là tín hiệu nên dừng lại nghỉ ngơi, không phải điềm báo tốt hay xấu.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    },
+    {
+      "slug": "wwgr-05-chan-nguy-an-giau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giả tạo dễ lộ khi kéo dài",
+      "title_zh": "文王官人 · 觀隱篇",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "生民有靈陽，人有多隱其情，飾其僞，以賴於物，以攻其名也。",
+      "summary_vi": "Lời nhắc tỉnh táo cho người đọc hiện đại: con người có thể tô vẽ vẻ ngoài, nụ cười hay lời nói hoa mỹ trong khoảnh khắc, nhưng thói quen dài hạn luôn bộc lộ sự thật. Vì thế Hình < Khí < Thần < Tâm đặt tâm và ngôn hành lên đỉnh cao nhất để tránh bị dẫn dắt bởi hình ảnh bề mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Đừng bao giờ tin các công cụ đọc ảnh đơn lẻ hứa hẹn phát hiện nói dối; ngay cả cổ nhân đã khẳng định phải quan sát bền bỉ qua nhiều việc.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    },
+    {
+      "slug": "wwgr-06-ngon-hanh-nhat-quan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lời nhỏ giữ tín & rèn nếp sống",
+      "title_zh": "文王官人 · 順信與微言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14100257",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "微忽之言，久而可復，幽間之行，獨而不克，行其亡如其存，曰順信者也。",
+      "summary_vi": "Khép lại cuốn sách là tiêu chuẩn đẹp đẽ nhất của nhân cách: lời hứa nhỏ vẫn giữ trọn về lâu dài, việc làm lúc không ai thấy vẫn ngay ngắn như lúc đông người. Đặt cạnh Alexander Bain (1859) về sự hình thành thói quen và tự chủ, mọi khí chất tốt đẹp đều bắt đầu từ việc giữ từng lời hứa nhỏ mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu nhân quan học cổ điển phạm vi công cộng (Đại Đái Lễ Ký · Văn Vương Quan Nhân, zh.wikisource.org). Chỉ dùng để tự phản tư tính nhất quán giữa lời nói, cảm xúc và hành vi theo hoàn cảnh — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay dán nhãn một người từ lần gặp đầu. Thực hành 7 ngày: chọn đúng một lời hứa rất nhỏ mỗi sáng (ngủ đúng giờ, trả lời đúng hẹn, nói lời nhẹ nhàng) và giữ trọn đến tối.",
+      "author_context": {
+        "era_vi": "Thời Tiền Tần – Tây Hán (~TK III–I TCN · zh.wikisource.org)",
+        "authors_vi": "Đại Đái Lễ Ký · Văn Vương Quan Nhân (大戴禮記·文王官人)",
+        "foundational_axioms_vi": "Nhìn người theo sáu phép quan sát (Lục Trưng), kết hợp hoàn cảnh sống, giọng nói, ngũ sắc cảm xúc và hành vi đã kiểm chứng lâu dài.",
+        "polemical_target_vi": "Thói tin hình tướng cố định hoặc ấn tượng ban đầu tách rời khỏi bối cảnh, lời hứa và ứng xử thực tế lúc khó khăn."
+      }
+    }
+  ]
+}

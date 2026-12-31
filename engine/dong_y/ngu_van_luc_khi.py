@@ -20,6 +20,7 @@ LÊ VĂN SỬU định lượng (chương 3, bảng 3-3):
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict
+import unicodedata
 
 
 # ─── NGŨ VẬN — hợp hóa theo can năm ──────────────────────────────────────────
@@ -174,15 +175,20 @@ LUC_DAM: dict[str, dict] = {
 # Tý–Ngọ ↔ Mão–Dậu, Sửu–Mùi ↔ Thìn–Tuất, Dần–Thân ↔ Tỵ–Hợi (+3 mod 6; và +6 mod 12 cùng cặp Tư Thiên).
 _YANG_STEMS = {"Giáp", "Bính", "Mậu", "Canh", "Nhâm"}
 _CHI_ORDER = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_CAN_NORM = {unicodedata.normalize("NFC", k).casefold(): k for k in NGU_VAN}
+_CHI_NORM = {unicodedata.normalize("NFC", c).casefold(): c for c in _CHI_ORDER}
+_CHI_NORM["tị"] = "Tỵ"
 
 
 def phan_loai_van_khi_nam(can_nam: str, chi_nam: str) -> dict:
     """Tính Thái Quá / Bất Cập theo âm dương Thiên Can và cặp Tư Thiên ↔ Tại Tuyền theo Địa Chi."""
-    thai_qua_bat_cap = "Thái Quá" if can_nam in _YANG_STEMS else ("Bất Cập" if can_nam in NGU_VAN else "")
-    if chi_nam not in _CHI_ORDER:
+    can_key = _CAN_NORM.get(unicodedata.normalize("NFC", can_nam or "").strip().casefold(), can_nam)
+    chi_key = _CHI_NORM.get(unicodedata.normalize("NFC", chi_nam or "").strip().casefold(), chi_nam)
+    thai_qua_bat_cap = "Thái Quá" if can_key in _YANG_STEMS else ("Bất Cập" if can_key in NGU_VAN else "")
+    if chi_key not in _CHI_ORDER:
         return {"thai_qua_bat_cap": thai_qua_bat_cap, "tu_thien": "", "tai_tuyen": ""}
-    bi = _CHI_ORDER.index(chi_nam)
-    tu_thien = LUC_KHI[chi_nam]["name"]
+    bi = _CHI_ORDER.index(chi_key)
+    tu_thien = LUC_KHI[chi_key]["name"]
     tai_tuyen = LUC_KHI[_CHI_ORDER[(bi + 3) % 12]]["name"]
     return {"thai_qua_bat_cap": thai_qua_bat_cap, "tu_thien": tu_thien, "tai_tuyen": tai_tuyen}
 

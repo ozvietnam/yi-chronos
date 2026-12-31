@@ -173,6 +173,7 @@ COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
+    data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \
     data/published/phong-thuy-thoi-quan-thien-v1.0.pdf \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \

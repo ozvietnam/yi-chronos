@@ -41,6 +41,7 @@ data/
 !data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-francis-warner-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-helmholtz-1895-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-van-vuong-quan-nhan-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-alexander-bain-1859-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
@@ -194,6 +195,7 @@ data/published/*
 !data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
 !data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
+!data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
 !data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
 !data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf
