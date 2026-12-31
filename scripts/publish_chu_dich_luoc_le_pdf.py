@@ -18,12 +18,12 @@ BOOK_ID = "kinh-dich-chu-dich-luoc-le-vuong-bat-pd"
 REL_PDF = "data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf"
 
 CSS = """
-@page { size: A4; margin: 1.32cm 1.15cm 1.48cm 1.15cm;
-  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.3pt; } }
+@page { size: A4; margin: 1.2cm 1.12cm 1.32cm 1.12cm;
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.2pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
-  color:#2b2b2b; line-height:1.45; font-size:8.5pt; text-align:left; }
+  color:#2b2b2b; line-height:1.39; font-size:8.15pt; text-align:left; }
 h1 { color:#ba4d00; font-size:13.4pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.16em; margin:.95em 0 .4em; break-after: avoid; }
 h2 { color:#806000; font-size:10.8pt; border-bottom:1px solid #e6b843;
@@ -64,6 +64,13 @@ def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
     txt = re.sub(r"\n-{3,}\s*\n+(?=#{1,3} )", "\n\n", txt)
     txt = txt.replace(" -> ", " → ")
+    # Bỏ dấu in nghiêng lồng nhau bên trong trích dẫn > *...* để Pandoc không xuất '*' thô
+    fixed_lines: list[str] = []
+    for ln in txt.splitlines():
+        if re.match(r"^>\s+\*[^*]", ln) and ln.rstrip().endswith("*"):
+            ln = re.sub(r"\*\(([^)]+)\)\*", r"(\1)", ln)
+        fixed_lines.append(ln)
+    txt = "\n".join(fixed_lines)
     out: list[str] = []
     for ln in txt.splitlines():
         if (

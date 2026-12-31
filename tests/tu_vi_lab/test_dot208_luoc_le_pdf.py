@@ -24,7 +24,8 @@ def test_chu_dich_luoc_le_pdf_clean_full_width() -> None:
     assert _PDF_PATH.read_bytes()[:5] == b"%PDF-"
 
     doc = fitz.open(_PDF_PATH)
-    assert 6 <= len(doc) <= 15
+    assert 6 <= len(doc) <= 8
+    assert len(doc[-1].get_text("text").strip()) >= 1200, "Trang cuối quá thưa"
 
     all_text_parts: list[str] = []
     for i, page in enumerate(doc, 1):
@@ -49,5 +50,5 @@ def test_chu_dich_luoc_le_pdf_clean_full_width() -> None:
             assert chr(cp) not in txt, f"Trang {i} chứa ký tự lỗi U+{cp:04X}"
 
     full_txt = "\n".join(all_text_parts)
-    for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*\*", r"==", r":\s*-\s+"):
+    for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
