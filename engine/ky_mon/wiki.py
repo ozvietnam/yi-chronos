@@ -240,7 +240,7 @@ WIKI = {
         "Thiên Tâm": {
             "zh": "天心", "ngu_hanh": "Kim", "cat_hung": "đại cát",
             "tinh_chat": "Tiên nhân cho thuốc quý (đại cát)",
-            "viec_thuan": "VẠN SỰ MAY MẮN — chữa bệnh NHANH CHÓNG, luyện tập sức khỏe, kinh doanh, di dời, xây mồ mả",
+            "viec_thuan": "Cổ thư xem là thuận cho chăm sóc sức khỏe, nghỉ ngơi, kinh doanh, di dời (biểu tượng cổ, không thay thế tư vấn y tế)",
             "mua_hop": "Đông/Thu may; Xuân/Hạ xấu",
             "desc": "Đàm Liên: 'Thiên Tâm gặp được tiên nhân cho thuốc quý, làm ăn buôn bán mang về nhiều lợi lộc.' (Biểu tượng cổ mang tính tham khảo văn hóa, không thay thế thăm khám hay tư vấn y tế.)",
         },
@@ -437,7 +437,7 @@ WIKI = {
     # ─── Phương pháp an cục KMDG ───
     "phuong_phap_an_cuc": {
         "overview": "KMDG có 4 hệ thời gian (theo Đàm Liên): niên gia / nguyệt gia / nhật gia / thời gia. Mỗi hệ có cách xác định Nguyên + cục số khác nhau.",
-        "ky_mon_thoi_gia": "60 đơn vị (60 giờ) = 1 nguyên. Phổ biến nhất, library kinqimen support full.",
+        "ky_mon_thoi_gia": "60 đơn vị (60 giờ) = 1 nguyên. Phổ biến nhất, hệ thống hiện hỗ trợ đầy đủ.",
         "ky_mon_nguyet_gia": {
             "desc": "60 tháng (5 năm) = 1 nguyên",
             "rule_thuong_nguyen": "Niên can Giáp/Kỷ + niên chi Tứ Mạnh (Dần Thân Tỵ Hợi) → năm Giáp Tý Thượng Nguyên → cung Khảm số 1",
@@ -528,7 +528,7 @@ WIKI = {
         "1080": "Practical: 4320 ÷ 4 (trùng lặp 4 lần/năm) = 1080 bố cục thực dụng",
         "72": "Canon: 24 tiết khí × 3 nguyên (Thượng/Trung/Hạ) = 72 bố cục",
         "18_dia_ban": "Địa Bàn cố định: 72 ÷ 4 = 18 cục (9 Dương Độn + 9 Âm Độn). Trích Yên Ba Chước Du Ca: 'Chế ra thời gian 1800 giờ, Thái Công chia 72, đến Hán Trương Tử Phòng tiết giảm còn 18 cục'",
-        "implication": "Khi cast, kinqimen library xử lý đủ 4320 case. UI hiển thị 1 cục (1 bố cục cụ thể của thời điểm). Wiki + UI tooltip cho user hiểu 18 cục gốc.",
+        "implication": "Khi lập bàn, hệ thống xử lý đủ 4.320 tổ hợp và hiển thị 1 bố cục cụ thể của thời điểm, kèm chú giải 18 cục gốc.",
     },
 
     # ─── Tiết vs Trung Khí (Đàm Liên Chương II page 55) ───
