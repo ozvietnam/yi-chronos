@@ -344,11 +344,22 @@ _TU_TU_CON_NUOI_RE = re.compile(
 _ZW_RE = re.compile(r"[\u200b\u200c\u200d\u00ad]")
 
 
-def _safety_forms(chu: str) -> tuple[str, str]:
+def _safety_forms_all(chu: str) -> tuple[str, ...]:
+    """Các dạng chuẩn hóa chống lách kết hợp đồng thời ký tự ẩn (`ZW`/`SHY`) và dấu `_`/`*`."""
     raw = unicodedata.normalize("NFC", chu or "")
-    joined = _TU_TU_CON_NUOI_RE.sub(" ", _ZW_RE.sub("", raw).replace("*", "").replace("_", ""))
-    spaced = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw))
-    return joined, spaced
+    de_zw = _ZW_RE.sub("", raw)
+    candidates = (
+        de_zw.replace("*", "").replace("_", ""),
+        re.sub(r"[\u200b\u200c\u200d\u00ad*_\s]+", " ", raw),
+        re.sub(r"[\s_]+", " ", de_zw.replace("*", "")),
+        re.sub(r"[\s*]+", " ", de_zw.replace("_", "")),
+    )
+    return tuple(_TU_TU_CON_NUOI_RE.sub(" ", c) for c in candidates)
+
+
+def _safety_forms(chu: str) -> tuple[str, str]:
+    forms = _safety_forms_all(chu)
+    return forms[0], forms[1]
 
 
 def _norm_safety_text(chu: str) -> str:
@@ -357,8 +368,7 @@ def _norm_safety_text(chu: str) -> str:
 
 def co_benh_nang(chu: str) -> bool:
     """Lời đoán bệnh nặng / tai họa thân thể: vẫn hiện nguyên văn ở phần trích sách, nhưng không đưa cho máy viết kể lại."""
-    joined, spaced = _safety_forms(chu)
-    return bool(_BENH_NANG_RE.search(joined) or _BENH_NANG_RE.search(spaced))
+    return any(_BENH_NANG_RE.search(form) for form in _safety_forms_all(chu))
 
 
 def loi_sach(a: dict, tran: int = 320) -> str:

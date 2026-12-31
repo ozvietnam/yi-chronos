@@ -49,10 +49,9 @@ _NANG = re.compile(r"(?<!\w)(chết|tử vong|chết yểu|yểu|tù|tù tội|g
                    r"tham ô|trộm|trộm cắp|trộm cướp|gian phi|gian trá|hèn hạ|hèn kém|ngu đần|ngu dại|bần cùng|bần hàn|bần tiện)(?!\w)", re.I)
 def co_nang(chu: str) -> bool:
     """Kiểm câu quá nặng sau khi chuẩn hoá NFC, xoá ký tự ẩn và xử lý dấu */_."""
-    from engine.tu_vi.cross_school import _safety_forms
+    from engine.tu_vi.cross_school import _safety_forms_all
 
-    joined, spaced = _safety_forms(chu)
-    return bool(_NANG.search(joined) or _NANG.search(spaced))
+    return any(_NANG.search(form) for form in _safety_forms_all(chu))
 
 
 _SANG = re.compile(r"(?<!\w)(miếu|vượng|đắc địa)(?!\w)", re.I)
