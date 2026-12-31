@@ -89,7 +89,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 
 | Thuật ngữ (âm Hán Việt) | Quyển / vị trí | Định nghĩa trực tiếp từ nguyên văn | Ghi chú học thuật – đối chiếu |
 | --- | --- | --- | --- |
-| *Sửa sai bản in đời Minh* | *Đề yếu* (07/1781), d.20–24 | Minh khắc đặt ngược *Ngoại thiên* trước *Nội thiên* | Khôi phục từ *Vĩnh Lạc Đại Điển* |
+| *Sửa sai bản in đời Minh* | *Đề yếu* (07/1781), d.24–26 | Minh khắc đặt ngược *Ngoại thiên* trước *Nội thiên* | Khôi phục từ *Vĩnh Lạc Đại Điển* |
 | *Khuyết 3 tiết, hơn 100 chữ* | *Nguyên tự*, d.14–16 | Bổ sung phần khuyết và sửa thoát ngộ *Ngoại thiên* | Gợi ý học *Tiên Thiên* từ *Ngoại thiên* trước |
 | *Thể 4, Dụng 3, Bất dụng 1* | Quyển 1, d.22–24 | *1 vô thể* (Tự nhiên), *1 bất dụng* (Đạo), *3 dụng* (Tam tài) | Xương sống toán học khối *Số* |
 | *Càn 1 – Đại Hữu 360* | Quyển 2, d.16 | *Năm hào Càn chia làm Đại Hữu ứng 360* | Mở đầu *Thượng chi trung* |
