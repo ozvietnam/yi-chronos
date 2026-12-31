@@ -7,6 +7,7 @@ Mỗi quái Hậu Thiên tương ứng đúng 1 vector 3-bit `(Thượng, Trung,
 """
 from __future__ import annotations
 
+import unicodedata
 from typing import Any
 
 from engine.bat_tu.gieo_duyen import cung_phi
@@ -41,16 +42,21 @@ DU_NIEN_BY_XOR: dict[int, dict[str, str]] = {
 }
 
 
+_QUAI_NORM = {unicodedata.normalize("NFC", q).casefold(): q for q in QUAI_BITS}
+
+
 def du_nien_star(menh_quai: str, direction_quai: str) -> dict[str, str]:
     """Tính sao Du Niên bằng phép XOR 3-bit $\\mathbb{Z}_2^3$ (giao hoán & tự nghịch đảo)."""
-    if menh_quai not in QUAI_BITS or direction_quai not in QUAI_BITS:
+    m_key = _QUAI_NORM.get(unicodedata.normalize("NFC", menh_quai or "").strip().casefold(), menh_quai)
+    d_key = _QUAI_NORM.get(unicodedata.normalize("NFC", direction_quai or "").strip().casefold(), direction_quai)
+    if m_key not in QUAI_BITS or d_key not in QUAI_BITS:
         raise ValueError(f"Quái không hợp lệ: {menh_quai!r}, {direction_quai!r}")
-    mask = QUAI_BITS[menh_quai] ^ QUAI_BITS[direction_quai]
+    mask = QUAI_BITS[m_key] ^ QUAI_BITS[d_key]
     info = DU_NIEN_BY_XOR[mask]
     return {
-        "menh_quai": menh_quai,
-        "direction_quai": direction_quai,
-        "phuong_vi": DIRECTION_VI_BY_QUAI[direction_quai],
+        "menh_quai": m_key,
+        "direction_quai": d_key,
+        "phuong_vi": DIRECTION_VI_BY_QUAI[d_key],
         "xor_mask": f"{mask:03b}",
         **info,
     }

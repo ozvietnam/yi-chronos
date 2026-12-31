@@ -14,7 +14,7 @@ Quét trọn `60` Hoa Giáp × `12` giờ trên cả `12` *Nguyệt Tướng*:
 1. **Bất biến Nguyệt Tướng:** phân bố `12` Địa Chi ở *Sơ Truyền* **giống hệt nhau trên cả `12/12` Nguyệt Tướng** (`so_truyen_invariant_all_12_nguyet_tuong = true`).
 2. **Độ bội va chạm `(Tứ Khóa, Tam Truyền)`:** `720` khóa danh nghĩa nén về **`623`** chữ ký phân biệt:
    - **`526`** chữ ký xuất hiện đúng **`1`** lần (`73,06%` không gian khóa).
-   - **`97`** chữ ký xuất hiện đúng **`2`** lần (`13,47%` bị trùng cặp; **`0`** bộ ba trở lên; `526 + 2 × 97 = 720`).
+   - **`97`** chữ ký xuất hiện đúng **`2`** lần (`13,47%` cặp dư; tương ứng **`194/720 = 26,94%`** khóa thuộc cặp trùng; **`0`** bộ ba trở lên; `526 + 2 × 97 = 720`).
 3. **Thiên lệch phân bố `12` Địa Chi ở cả `3` tầng Tam Truyền:**
 
 | Bậc *Tam Truyền* | Chi cao nhất | Chi thấp nhất | Tỷ số `Max / Min` |
