@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-thieu-nghi-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Thiếu Nghi (Lễ Ký) về tôn trọng riêng tư, giữ nét mặt điềm hòa, không đoán trước chuyện chưa tới và vẻ đẹp ngôn từ.",
+  "monographs": [
+    {
+      "slug": "shaoyi-01-khong-soi-khong-cot",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tôn trọng khoảng riêng tư",
+      "title_zh": "少儀 · 不窺密不戲色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不窺密，不旁狎，不道舊故，不戲色",
+      "summary_vi": "Bốn ranh giới ứng xử hiện đại đến bất ngờ: không dò xét bí mật người khác, không suồng sã quá trớn, không nhắc lại lỗi cũ, không biểu lộ vẻ mặt trêu cợt (Tình thái — 情態 chừng mực nuôi lòng tin).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi quan sát khuôn mặt chỉ nên dùng để hiểu chính mình, không dùng làm cớ soi xét người đối diện.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    },
+    {
+      "slug": "shaoyi-02-bat-nghi-tai-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng tự tạo nghi kỵ bằng thái độ",
+      "title_zh": "少儀 · 不疑在躬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不疑在躬",
+      "summary_vi": "Bốn chữ ngắn gọn nhắc người giao tiếp sống rõ ràng để ánh mắt và cử chỉ không gợi nghi ngại vô cớ (Thần cốt — 神骨 minh bạch). Sự thẳng thắn giảm bớt hàng loạt hiểu lầm không cần thiết.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sáng sủa không đồng nghĩa với phô bày hết mọi thứ; chỉ cần nhất quán giữa lời nói và việc làm.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    },
+    {
+      "slug": "shaoyi-03-khach-khu-chu-cung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gặp gỡ lấy sự tôn trọng làm gốc",
+      "title_zh": "少儀 · 賓客主恭",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "賓客主恭，祭祀主敬",
+      "summary_vi": "Khi đón tiếp bạn bè hay đối tác, điều cốt lõi không phải nghi thức cầu kỳ mà là thái độ lắng nghe cung kính và ấm áp. Lòng tôn trọng thật tự làm dịu cả giọng nói lẫn đường nét quanh mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Một ánh nhìn dịu kèm nụ cười nhẹ tự nhiên luôn tạo thiện cảm bền hơn dáng vẻ cầu kỳ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    },
+    {
+      "slug": "shaoyi-04-khong-doan-chuyen-chua-toi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Không suy đoán điều chưa xảy ra",
+      "title_zh": "少儀 · 毋測未至",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋循枉，毋測未至",
+      "summary_vi": "Lời nhắc đắt giá nối thẳng tinh thần thực chứng hiện đại: không bám mãi sai lầm cũ và không đoán bừa chuyện chưa đến. Đối chiếu Epictetus (#48): chỉ dồn sức vào điều nằm trong tầm chủ động của mình hôm nay.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đúng tinh thần khoa học: mọi dự báo về con người từ nét mặt tĩnh đều vượt quá bằng chứng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    },
+    {
+      "slug": "shaoyi-05-y-duc-du-nghe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dựa vào đạo đức, trau dồi kỹ năng",
+      "title_zh": "少儀 · 士依於德",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "士依於德，游於藝",
+      "summary_vi": "Cấu trúc phát triển lành mạnh: lấy phẩm hạnh làm trục giữ thăng bằng (Tâm), còn tay nghề và nghệ thuật là nơi rèn luyện mỗi ngày. Không phải đường nét bẩm sinh mà năng lực và sự tử tế mới định hình giá trị.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Kỹ năng được mài giũa mỗi ngày luôn tạo ra phong thái tự tin mà không cần gồng vẻ ngoài.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    },
+    {
+      "slug": "shaoyi-06-ve-dep-ngon-ngu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Vẻ đẹp ngôn từ nằm ở sự điềm đạm",
+      "title_zh": "少儀 · 言語之美",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117415",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言語之美，穆穆皇皇",
+      "summary_vi": "Lời khép trang trọng cho cặp 24: tiếng nói đẹp nhất không phải to tiếng hay hoa mỹ mà là rõ ràng, điềm đạm và đầy chừng mực (Âm chủ liễm — 音主斂). Nghe một câu nhẹ nhàng mà vững vàng ai cũng thấy an tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Thiếu Nghi, zh.wikisource.org). Chỉ dùng để tự quán sát nếp ứng xử tôn trọng, lời nói rõ ràng và thái độ không suy đoán vội — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: trước mỗi câu trả lời quan trọng, dừng nhẹ một nhịp thở để lời rõ và dịu hơn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Thiếu Nghi (禮記·少儀)",
+        "foundational_axioms_vi": "Sự lịch thiệp nhỏ hằng ngày — không soi đời tư, giữ nét mặt chừng mực, không đoán chuyện chưa tới — tạo nên phong thái đáng tin.",
+        "polemical_target_vi": "Thói soi mói chi tiết riêng tư, bông đùa quá trớn hoặc suy đoán tương lai không căn cứ."
+      }
+    }
+  ]
+}

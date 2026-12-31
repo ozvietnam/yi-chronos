@@ -111,8 +111,8 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
-# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 104 ấn phẩm PDF công cộng (tránh ổ gắn ngoài data/ che mất)
-# Nhúng tường minh 104 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
+# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 106 ấn phẩm PDF công cộng (tránh ổ gắn ngoài data/ che mất)
+# Nhúng tường minh 106 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
 # Riêng nhan-tuong-linh-khu-ngu-sac-v1.0.pdf giữ dòng COPY đơn để tương thích tests/test_nhan_tuong_tiet_khi_khi_sac.py.
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (45 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (47 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -165,6 +165,7 @@ COPY \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
     data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf \
     data/published/nhan-tuong-duchenne-1862-v1.0.pdf \
+    data/published/nhan-tuong-epictetus-1877-v1.0.pdf \
     data/published/nhan-tuong-francis-warner-1885-v1.0.pdf \
     data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
     data/published/nhan-tuong-hippocrates-1849-v1.0.pdf \
@@ -177,6 +178,7 @@ COPY \
     data/published/nhan-tuong-le-ky-khuc-le-v1.0.pdf \
     data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf \
     data/published/nhan-tuong-le-ky-trung-dung-v1.0.pdf \
+    data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
