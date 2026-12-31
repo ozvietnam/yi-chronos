@@ -592,6 +592,8 @@ async function runXongDat() {
         <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
         <br />
         <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · Hoàng Đạo sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc, theo dị bản Lịch Vạn Sự); Hạc Thần trùng phương Hỷ/Tài 23,33% chu kỳ 60 Hoa Giáp (23,45% năm 2027) — khi xem chi tiết ngày, hệ thống nhắc song song.</span>
+        <br />
+        <span class="pt-muted" data-test="tet-150y-base-rate">Riêng Mùng 1 Tết (150 năm 1901–2050): tỷ lệ có cờ kỵ thấp hơn 4,33 lần so với cả năm 2027 (chỉ 13/150 = 8,67% mang cờ Nguyệt Phá so với 37,57%; sạch cờ 91,33% so với 62,43%; Hoàng Đạo sạch cờ 77/150 = 51,33%); giai đoạn 2024–2031 là chuỗi duy nhất 8 năm liên tiếp đều Rất thuận theo tiêu chí Xuất hành (đồng hạng chuỗi Hoàng Đạo sạch cờ 1901–1908).</span>
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
@@ -775,6 +777,9 @@ async function runXongDat() {
       <p class="pt-muted pt-xd-symmetry" data-test="xong-dat-symmetry-note">
         Đối chiếu toàn bộ 3.600 cặp Hoa Giáp năm Đinh Mùi 2027: điểm trung bình đồng đều 0,967 ở cả 12/12 tuổi gia chủ; riêng tuổi Mùi không xung 275/300 (91,67%), 11 tuổi khác 250/300 (83,33%).
       </p>
+      <p class="pt-muted pt-xd-symmetry" data-test="xong-dat-216k-note">
+        Quét trọn 60 năm Hoa Giáp (216.000 bộ ba): tỷ lệ không xung luôn 84,03%, còn nhóm ưu tiên cao dao động 482–568/3.600 (13,39%–15,78%). Năm 2027: Nhâm Ngọ hợp ưu tiên cao với 48/60 (80,00%) tuổi chủ; trong 548 cặp ưu tiên cao có 38 cặp khách Tuất hình Mùi (3 bộ Tam Hình Sửu–Mùi–Tuất) và 21 cặp phạm Trực Thái Tuế Mùi.
+      </p>
 
       <div v-if="xdResult" class="pt-results">
         <p class="pt-reconcile">
@@ -826,6 +831,11 @@ async function runXongDat() {
           target="_blank"
           rel="noopener noreferrer"
         >PDF: Trạch Nhật &amp; Xông Đất Tết 2027</a>
+        <a
+          href="/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Tổng tập Phong Thủy Thực Chứng v1.0 (7 tr A4)</a>
       </div>
     </div>
   </section>

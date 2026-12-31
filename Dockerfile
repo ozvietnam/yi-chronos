@@ -172,13 +172,16 @@ COPY \
     data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \
     data/published/phong-thuy-thoi-quan-thien-v1.0.pdf \
+    data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \
     data/published/quy-coc-tu-toan-ban-v1.0.pdf \
     data/published/so-tay-phep-an-tu-vi-v1.0.pdf \
     data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf \
     data/published/thai-huyen-kinh-81-thu-v1.0.pdf \
+    data/published/than-so-thuc-chung-tong-hop-v1.0.pdf \
     data/published/thanh-nang-tang-thu-v1.0.pdf \
     data/published/thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf \
     data/published/thien-ngoc-kinh-tu-kho-v1.0.pdf \
+    data/published/thiet-ban-ky-mon-thuc-chung-tong-hop-v1.0.pdf \
     data/published/thuong-han-luan-luc-kinh-v1.0.pdf \
     data/published/tiem-hu-phat-vi-luan-v1.0.pdf \
     data/published/tieu-thi-dich-lam-v1.0.pdf \

@@ -375,7 +375,7 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
     }
 
 
-_CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
+_CURATED_16_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
     ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
     ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
@@ -383,6 +383,7 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-nguyet-ba-dong-trung-ky-pd", "dong", "Nguyệt Ba Đỗng Trung Ký"),
     ("nhan-tuong-nhan-luan-dai-thong-phu-pd", "dong", "Nhân Luân Đại Thống Phú"),
     ("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu", "dong", "Thiết Quan Đao · Hứa Phụ"),
+    ("nhan-tuong-nhan-vat-chi-pd", "dong", "Nhân Vật Chí (~240 CN)"),
     ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
     ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
@@ -390,6 +391,7 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-mantegazza-1890-pd", "tay", "Paolo Mantegazza (1890)"),
     ("nhan-tuong-william-james-1890-pd", "tay", "William James (1890)"),
     ("nhan-tuong-duchenne-1862-pd", "tay", "G.-B. Duchenne (1862)"),
+    ("nhan-tuong-francis-warner-1885-pd", "tay", "Francis Warner (1885)"),
 )
 
 
@@ -455,7 +457,7 @@ def nhan_tuong_muc_luc_14_sach(
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
-    """Trả mục lục các chương song ngữ từ danh sách tường minh 14 bộ sách cổ (7 Đông · 7 Tây)."""
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 16 bộ sách cổ (8 Đông · 8 Tây; giữ URL cũ tương thích ngược)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
@@ -463,7 +465,7 @@ def nhan_tuong_muc_luc_14_sach(
     kw = (keyword or "").strip().lower()
     target_book = (book_id or "").strip()
 
-    for bid, trad, label_vi in _CURATED_14_BOOKS:
+    for bid, trad, label_vi in _CURATED_16_BOOKS:
         path = _resolve_book_index_path(bid)
         if path is None:
             continue
