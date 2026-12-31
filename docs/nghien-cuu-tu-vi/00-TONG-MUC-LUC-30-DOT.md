@@ -290,9 +290,9 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 ---
 
-## 11. Mốc `233` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+24` PR `#783..#865` sau mốc `209`)
+## 11. Mốc `234` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+25` PR `#783..#867` sau mốc `209`)
 
-> **Quy ước kiểm đếm:** `209` (Mục 10) `+ 24` PR chuỗi `yi-tu-vi` đã gộp (`#783, #787, #796, #797, #803, #808, #809, #813, #815, #817, #824, #826, #831, #834, #840, #842, #845, #847, #849, #851, #855, #856, #857, #865`; ghi chú `#843` được hợp nhất vào PR đồng nghiệp `#832` @ `f5ab6ca9`) `= 233` PR đã gộp; **`79`** chuyên khảo (`01..79`); **`38`** ấn phẩm PDF A4 mới (`20` từ Mục 10 — đã lên `366` trang sau khi `#856` thêm `+3` trang để chuẩn hóa bìa/phân trang `+ 18` mới `212` trang = **`578` trang A4** đo live bằng PyMuPDF trên `origin/main` @ `68de641dc`). Riêng bộ `tests/test_w*.py` khi bật `fitz` đã sạch **`67/67`** nhờ `#832` (*Hồng Phạm*), `#855` (*Tiềm Hư*), và `#856` (*Trương Quả*, *Tinh Học Đại Thành* Q1–3 & Q4–10).
+> **Quy ước kiểm đếm:** `209` (Mục 10) `+ 25` PR chuỗi `yi-tu-vi` đã gộp (`#783, #787, #796, #797, #803, #808, #809, #813, #815, #817, #824, #826, #831, #834, #840, #842, #845, #847, #849, #851, #855, #856, #857, #865, #867`; ghi chú `#843` được hợp nhất vào PR đồng nghiệp `#832` @ `f5ab6ca9`) `= 234` PR đã gộp; **`79`** chuyên khảo (`01..79`); **`38`** ấn phẩm PDF A4 mới (`20` từ Mục 10 — đã lên `366` trang sau khi `#856` thêm `+3` trang để chuẩn hóa bìa/phân trang `+ 18` mới `212` trang = **`578` trang A4** đo live bằng PyMuPDF trên `origin/main` @ `b9399434f`). Riêng bộ `tests/test_w*.py` khi bật `fitz` đã sạch **`67/67`** nhờ `#832` (*Hồng Phạm*), `#855` (*Tiềm Hư*), và `#856` (*Trương Quả*, *Tinh Học Đại Thành* Q1–3 & Q4–10).
 
 ### 11.1. `18` ấn phẩm PDF A4 mới bổ sung (`212` trang · nâng tổng lên `38` PDF / `578` trang)
 
@@ -317,7 +317,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 | 37 | `hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf` | 19 | `670.702 B` | `#857` (`a75eb270`) |
 | 38 | `hiep-ky-than-sat-nghi-ky-v1.0.pdf` | 24 | `210.081 B` | `#865` (`68de641d`) |
 
-### 11.2. `6` PR hạ tầng Docker, mục lục & sửa PDF thuần Việt (`#783..#856`)
+### 11.2. `7` PR hạ tầng Docker, mục lục & sửa PDF thuần Việt (`#783..#867`)
 
 - `#783` (Đợt 210 R2, `a456dbfe`): tách mỗi PDF `1` dòng `COPY` riêng trong `Dockerfile` (`34` PDF).
 - `#803` (Đợt 215, `3ef902c4`): cập nhật Tổng Mục Lục mốc `209` PR, `79` chuyên khảo & `20` PDF A4 mới.
@@ -325,8 +325,9 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `#840` (Đợt 225, `39d76130`): nhúng thêm `6` PDF (`#808/#809/#815/#817/#824/#826`) lên `47` PDF công cộng (`25,36 MB`). *(Sau đó `#814` của viện đồng nghiệp gỡ hẳn glob `nhan-tuong-*.pdf` lên `49/49`, rồi `#863` nâng `bat-tu` lên `v11.0` ở mốc `52` PDF.)*
 - `#855` (Đợt 232, `873b39ff`): bỏ chữ Hán trên bìa *Tiềm Hư Luận* (`11` trang, `108.473 B`, `0` CJK, xanh `test_w16`).
 - `#856` (Đợt 233, `0042e569`): bìa thuần Việt, bỏ `Times New Roman` và đẩy *Tinh Học Đại Thành Q4–10* đủ `10` trang (`test_w10/w12/w13` xanh `6/6`).
+- `#867` (Đợt 236, `b9399434`): nhúng tường minh thêm `3` PDF (`#849/#851/#857`) lên **`55/55` PDF công cộng (`26.914.785 B = 25,67 MiB`)**.
 
 ### 11.3. Chốt giữ khóa & hàng đợi cuối năm
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | scanned=134 | violations=0`).
-- `4` ấn phẩm PD cuối của cụm Lục Nhâm / Đông Y (*Lục Nhâm Q1–2, Q3–4, Q5–6*, *Tố Vấn Ngũ Vận Lục Khí*) và PR Docker `55/55` PDF (`#867`, `#871`–`#874`) đang mở chờ kiểm toán & CI hoàn tất.
+- `4` ấn phẩm PD cuối của cụm Lục Nhâm / Đông Y (*Lục Nhâm Q1–2, Q3–4, Q5–6*, *Tố Vấn Ngũ Vận Lục Khí*, `#871`–`#874`) đang mở chờ kiểm toán & CI hoàn tất.
 

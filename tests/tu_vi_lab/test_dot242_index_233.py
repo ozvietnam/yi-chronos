@@ -30,8 +30,9 @@ _NEW_18 = (
 
 def test_dot242_master_index_233_matches_live_pdfs() -> None:
     text = INDEX_PATH.read_text(encoding="utf-8")
-    assert "## 11. Mốc `233` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
+    assert "## 11. Mốc `234` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
     assert "`578` trang A4" in text
+    assert "55/55" in text
     assert "locked_clean | scanned=134 | violations=0" in text
 
     total_pages = 0
