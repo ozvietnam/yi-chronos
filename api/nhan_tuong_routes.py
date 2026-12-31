@@ -373,3 +373,112 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
         "hierarchy_order": "Hình < Khí < Thần < Tâm",
         "cross_ref_t0_tnow": build_cross_ref_t0_tnow(req.t0_profile, dm_res, face_res),
     }
+
+
+_CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
+    ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
+    ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
+    ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
+    ("nhan-tuong-ngoc-quan-chieu-than-cuc-pd", "dong", "Ngọc Quản Chiếu Thần Cục"),
+    ("nhan-tuong-nguyet-ba-dong-trung-ky-pd", "dong", "Nguyệt Ba Đỗng Trung Ký"),
+    ("nhan-tuong-nhan-luan-dai-thong-phu-pd", "dong", "Nhân Luân Đại Thống Phú"),
+    ("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu", "dong", "Thiết Quan Đao · Hứa Phụ"),
+    ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Cheiro & Francis Galton (1892)"),
+    ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
+    ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
+    ("nhan-tuong-lavater-pocket-1817-pd", "tay", "The Pocket Lavater (1817)"),
+    ("nhan-tuong-mantegazza-1890-pd", "tay", "Paolo Mantegazza (1890)"),
+    ("nhan-tuong-william-james-1890-pd", "tay", "William James (1890)"),
+    ("nhan-tuong-duchenne-1862-pd", "tay", "G.-B. Duchenne (1862)"),
+)
+
+
+def _clean_reader_vi(val: Any) -> str:
+    text = str(val or "")
+    for old, new in (
+        (" (Cheirognomy)", ""),
+        ("Cheirognomy", "dáng bàn tay"),
+        (" (Cheiromancy: Tâm/Trí/Sinh đạo)", " (Tâm/Trí/Sinh đạo)"),
+        (" (Cheiromancy)", ""),
+        ("Cheiromancy", "chỉ tay"),
+        ("FACS", "mã hóa cơ mặt"),
+    ):
+        text = text.replace(old, new)
+    return text
+
+
+def _resolve_book_index_path(book_id: str) -> Path | None:
+    for base in (_REPO_ROOT / "data" / "restored_books", _REPO_ROOT / "embedded_data" / "restored_books"):
+        cand = base / book_id / "index_12_tang.json"
+        if cand.is_file():
+            return cand
+    return None
+
+
+@lru_cache(maxsize=24)
+def _load_book_index_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    del mtime_ns  # dùng để tự vô hiệu cache khi tệp mục lục đổi trên đĩa
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
+
+
+@router.get("/muc-luc-14-sach", dependencies=[Depends(_han_muc)])
+def nhan_tuong_muc_luc_14_sach(
+    response: Response,
+    tradition: str = Query("all", pattern="^(all|dong|tay)$"),
+    book_id: str | None = Query(None, max_length=80),
+    keyword: str | None = Query(None, max_length=80),
+) -> dict[str, Any]:
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 14 bộ sách cổ (7 Đông · 7 Tây)."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    books_meta: list[dict[str, Any]] = []
+    chapters: list[dict[str, Any]] = []
+    kw = (keyword or "").strip().lower()
+    target_book = (book_id or "").strip()
+
+    for bid, trad, label_vi in _CURATED_14_BOOKS:
+        path = _resolve_book_index_path(bid)
+        if path is None:
+            continue
+        data = _load_book_index_cached(str(path), path.stat().st_mtime_ns)
+        monos = data.get("monographs") or []
+        books_meta.append(
+            {
+                "book_id": bid,
+                "tradition": trad,
+                "label_vi": label_vi,
+                "chapter_count": len(monos),
+                "pdf_url": f"/api/library/restored-books/{bid}/export-pdf",
+            }
+        )
+        if tradition != "all" and trad != tradition:
+            continue
+        if target_book and bid != target_book:
+            continue
+        for m in monos:
+            item = {
+                "book_id": bid,
+                "tradition": trad,
+                "book_label_vi": label_vi,
+                "slug": str(m.get("slug") or ""),
+                "title_vi": _clean_reader_vi(m.get("title_vi")),
+                "title_zh": _clean_reader_vi(m.get("title_zh")),
+                "source_quote_zh": str(m.get("source_quote_zh") or ""),
+                "summary_vi": _clean_reader_vi(m.get("summary_vi")),
+                "primary_source_url": str(m.get("primary_source_url") or ""),
+                "pdf_url": f"/api/library/restored-books/{bid}/export-pdf",
+            }
+            if kw:
+                hay = f"{item['book_label_vi']} {item['title_vi']} {item['title_zh']} {item['source_quote_zh']} {item['summary_vi']}".lower()
+                if kw not in hay:
+                    continue
+            chapters.append(item)
+
+    return {
+        "total_books": len(books_meta),
+        "dong_books": sum(1 for b in books_meta if b["tradition"] == "dong"),
+        "tay_books": sum(1 for b in books_meta if b["tradition"] == "tay"),
+        "total_chapters_all": sum(b["chapter_count"] for b in books_meta),
+        "filtered_chapters": len(chapters),
+        "books": books_meta,
+        "chapters": chapters,
+    }
