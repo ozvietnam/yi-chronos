@@ -595,7 +595,93 @@ def _build_empirical_part9_section() -> list[str]:
         f"{_vn_pct(t39['hoang_dao_vs_flagged_ky']['flagged_rate_on_hac_dao_pct'])}), "
         f"với 28 Tú (χ² = {_vn_f(t39['hoang_dao_vs_28tu_cat']['chi2_df1'], 3)}) và "
         f"với 12 Trực (χ² = {_vn_f(t39['hoang_dao_vs_12_truc']['chi2_df11'], 2)}) — "
-        "do hai vòng tất định mod 12 / mod 28 lệch pha đều.",
+        "riêng hai vòng 28 Tú và 12 Trực lệch pha tuần hoàn đều so với Hoàng Đạo (mod 12 và mod 28).",
+        "",
+    ])
+    return lines
+
+
+def _build_empirical_part10_section() -> list[str]:
+    d17 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-17.json").read_text(encoding="utf-8"))
+    p27 = d17["tn40_purposes_2027"]
+    p10 = d17["tn40_purposes_10y"]
+    d60 = d17["tn41_directions_60d"]
+    d27 = d17["tn41_directions_2027"]
+
+    def _vn_f(v: float, nd: int = 2) -> str:
+        return f"{v:.{nd}f}".replace(".", ",")
+
+    all_8_dirs = (
+        "Chính Bắc", "Đông Bắc", "Chính Đông", "Đông Nam",
+        "Chính Nam", "Tây Nam", "Chính Tây", "Tây Bắc",
+    )
+    hy_missing = [d for d in all_8_dirs if d not in d27["hy_than_counts"]]
+    tai_missing = [d for d in all_8_dirs if d not in d27["tai_than_counts"]]
+    hy_n_dirs = len(d27["hy_than_counts"])
+    tai_n_dirs = len(d27["tai_than_counts"])
+
+    lines = [
+        "## Phần 10 — Tỷ Lệ Nền 3 Mục Đích Tết & Bất Đối Xứng 8 Hướng Hỷ – Tài – Hạc",
+        "",
+        "### 10.1. Phân tầng 3 mục đích dịp Tết (năm Đinh Mùi 2027 & nền 10 năm 2020–2029)",
+        "",
+        f"Đo toàn bộ **{_vn_int(p27['n_days'])} ngày âm lịch năm 2027** và **{_vn_int(p10['n_days'])} ngày dương lịch (2020–2029)** "
+        "cho thấy nhãn *Nên cân nhắc / ưu tiên gọn nhẹ* giữ tỷ lệ cố định "
+        f"**{_vn_pct(p27['purposes']['xuat_hanh']['tier_pcts']['can_nhac'])}** (2027) và "
+        f"**{_vn_pct(p10['purposes']['xuat_hanh']['tier_pcts']['can_nhac'])}** (10 năm) do cùng dùng tập cờ kỵ nền. "
+        f"Cả 3 mục đích đồng thuận cùng phân tầng ở **{_vn_int(p27['tier_agree_all3_count'])}/{_vn_int(p27['n_days'])} ngày ({_vn_pct(p27['tier_agree_all3_pct'])})** "
+        f"trong năm 2027 và **{_vn_int(p10['tier_agree_all3_count'])}/{_vn_int(p10['n_days'])} ngày ({_vn_pct(p10['tier_agree_all3_pct'])})** trong 10 năm "
+        f"(riêng *Khai trương* và *Mở hàng* trùng **{_vn_pct(p27['tier_agree_khai_truong_mo_hang_pct'])}** / **{_vn_pct(p10['tier_agree_khai_truong_mo_hang_pct'])}**):",
+        "",
+        "| Mục đích | Rất thuận 2027 | Thuận 2027 | Bình hòa 2027 | Cân nhắc 2027 | Rất thuận 10 năm | Sạch cờ & Rất thuận (2027 / 10 năm) | Điểm TB (2027 / 10 năm) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for key in ("xuat_hanh", "khai_truong", "mo_hang"):
+        r27 = p27["purposes"][key]
+        r10 = p10["purposes"][key]
+        lines.append(
+            f"| {r27['label_vi']} | "
+            f"{r27['tier_counts']['rat_thuan']} ({_vn_pct(r27['tier_pcts']['rat_thuan'])}) | "
+            f"{r27['tier_counts']['thuan']} ({_vn_pct(r27['tier_pcts']['thuan'])}) | "
+            f"{r27['tier_counts']['binh_hoa']} ({_vn_pct(r27['tier_pcts']['binh_hoa'])}) | "
+            f"{r27['tier_counts']['can_nhac']} ({_vn_pct(r27['tier_pcts']['can_nhac'])}) | "
+            f"{_vn_pct(r10['tier_pcts']['rat_thuan'])} | "
+            f"{_vn_pct(r27['clean_hd_rat_thuan_pct'])} / {_vn_pct(r10['clean_hd_rat_thuan_pct'])} | "
+            f"{_vn_f(r27['score_mean'], 4)} / {_vn_f(r10['score_mean'], 4)} |"
+        )
+
+    lines.extend([
+        "",
+        "### 10.2. Bất đối xứng 8 hướng & đụng độ Hạc Thần với Hỷ – Tài Thần",
+        "",
+        "Theo bảng 10 Thiên Can truyền thống, **8 hướng không xuất hiện đều nhau**: "
+        f"*Hỷ Thần* chỉ đi qua **{hy_n_dirs}/8 hướng** (quanh năm **0,00%** ở {', '.join(hy_missing)}), "
+        f"còn *Tài Thần* đi qua **{tai_n_dirs}/8 hướng** (**0,00%** ở {', '.join(tai_missing)}). "
+        f"Vì vậy gia chủ mong xuất hành đúng hướng vắng trên bảng ngày nên ưu tiên xem thêm **Bát Trạch / Kỳ Môn** hoặc chọn giờ Hoàng Đạo sạch cờ. "
+        f"Trong **{_vn_int(d60['n_days'])} ngày đầu xuân (từ 06/02/2027)** và trọn **{_vn_int(d27['n_days'])} ngày năm 2027**, "
+        f"*Hạc Thần* lên trời (không cản mặt đất) lần lượt **{d60['hac_in_heaven_days']}/{d60['n_days']} ngày ({_vn_pct(d60['hac_in_heaven_pct'])})** "
+        f"và **{d27['hac_in_heaven_days']}/{d27['n_days']} ngày ({_vn_pct(d27['hac_in_heaven_pct'])})**; "
+        f"khi xuống mặt đất, *Hạc Thần* trùng đúng hướng *Hỷ* hoặc *Tài Thần* **{d60['overlap_any_days']}/{d60['n_days']} ngày ({_vn_pct(d60['overlap_any_pct'])})** "
+        f"và **{d27['overlap_any_days']}/{d27['n_days']} ngày ({_vn_pct(d27['overlap_any_pct'])})** — "
+        f"mọi ngày đụng độ đều có ghi chú nhắc riêng ({d27['overlap_note_present_days']}/{d27['overlap_any_days']} ngày = **100,00%**):",
+        "",
+        "| Hướng | Hỷ Thần (60 ngày / 2027) | Tài Thần (60 ngày / 2027) | Hạc Thần (60 ngày / 2027) |",
+        "|---|---:|---:|---:|",
+    ])
+    for dname in all_8_dirs:
+        lines.append(
+            f"| {dname} | "
+            f"{d60['hy_than_counts'].get(dname, 0)} / {d27['hy_than_counts'].get(dname, 0)} | "
+            f"{d60['tai_than_counts'].get(dname, 0)} / {d27['tai_than_counts'].get(dname, 0)} | "
+            f"{d60['hac_than_counts'].get(dname, 0)} / {d27['hac_than_counts'].get(dname, 0)} |"
+        )
+    lines.extend([
+        f"| Tại Thiên (lên trời) | 0 / 0 | 0 / 0 | {d60['hac_in_heaven_days']} / {d27['hac_in_heaven_days']} |",
+        "",
+        f"> *Lưu ý thực hành:* Trong năm 2027 có **{d27['overlap_hy_days']} ngày ({_vn_pct(d27['overlap_hy_pct'])})** *Hạc* trùng *Hỷ*, "
+        f"**{d27['overlap_tai_days']} ngày ({_vn_pct(d27['overlap_tai_pct'])})** *Hạc* trùng *Tài*, và "
+        f"**{d27['overlap_both_same_days']} ngày** trùng cả hai cùng lúc ({d60['overlap_both_same_days']} ngày trong 60 ngày đầu xuân). "
+        "Khi gặp ngày này, nên né đi đúng hướng *Hạc* nếu có lựa chọn khác, không cần hoảng sợ vì tỷ lệ xảy ra tự nhiên là gần 1/4 số ngày.",
         "",
     ])
     return lines
@@ -611,6 +697,7 @@ def main() -> int:
     full_parts.extend(_build_2027_empirical_part7_section())
     full_parts.extend(_build_full_year_2027_part8_section())
     full_parts.extend(_build_empirical_part9_section())
+    full_parts.extend(_build_empirical_part10_section())
     if appendix:
         full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
@@ -620,7 +707,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang 30 ngày Giêng 2027 + 60/60 tuổi xông đất + 8 Cung Phi + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân/Phi Tinh/Thần Số + Phần 8 Toàn cảnh 354 ngày + Phần 9 Giờ Mặt Trời thật/Đổi giờ 1943–1975/Nền 151 năm + PDF v1.0 A4)"
+        "6/6 (Cẩm nang 30 ngày Giêng 2027 + 60/60 tuổi xông đất + 8 Cung Phi + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân/Phi Tinh/Thần Số + Phần 8 Toàn cảnh 354 ngày + Phần 9 Giờ Mặt Trời thật/Đổi giờ 1943–1975/Nền 151 năm + Phần 10 Tỷ lệ nền 3 mục đích & Hỷ-Tài-Hạc + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

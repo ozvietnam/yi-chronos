@@ -346,7 +346,37 @@ Trên **12.053 ngày (1943–1975)**, đồng hồ pháp định miền Nam ch�
 
 ### 9.4. Đối chiếu năm Đinh Mùi 2027 với nền Trạch Nhật 151 năm (55.152 ngày)
 
-Quét trọn **1900–2050 (55.152 ngày)** cho thấy năm Đinh Mùi 2027 hoàn toàn bình thường, không hề hiếm ngày lành: Hoàng Đạo **50,01%** vs 2027 **50,56%** (z = +0,211), có cờ kỵ **38,06%** vs 2027 **37,57%** (z = -0,191), Hoàng Đạo sạch cờ **30,98%** vs 2027 **30,23%** (z = -0,306). Điểm tổng hợp trung bình 151 năm là **-0,1744** và nhãn *Thuận lợi (tham khảo)* chỉ chiếm **12,60%**. Ba vòng lịch độc lập rõ rệt: Hoàng Đạo với cờ kỵ (χ² = 0,004, có cờ 38,05% vs 38,08%), với 28 Tú (χ² = 0,000) và với 12 Trực (χ² = 0,21) — do hai vòng tất định mod 12 / mod 28 lệch pha đều.
+Quét trọn **1900–2050 (55.152 ngày)** cho thấy năm Đinh Mùi 2027 hoàn toàn bình thường, không hề hiếm ngày lành: Hoàng Đạo **50,01%** vs 2027 **50,56%** (z = +0,211), có cờ kỵ **38,06%** vs 2027 **37,57%** (z = -0,191), Hoàng Đạo sạch cờ **30,98%** vs 2027 **30,23%** (z = -0,306). Điểm tổng hợp trung bình 151 năm là **-0,1744** và nhãn *Thuận lợi (tham khảo)* chỉ chiếm **12,60%**. Ba vòng lịch độc lập rõ rệt: Hoàng Đạo với cờ kỵ (χ² = 0,004, có cờ 38,05% vs 38,08%), với 28 Tú (χ² = 0,000) và với 12 Trực (χ² = 0,21) — riêng hai vòng 28 Tú và 12 Trực lệch pha tuần hoàn đều so với Hoàng Đạo (mod 12 và mod 28).
+
+## Phần 10 — Tỷ Lệ Nền 3 Mục Đích Tết & Bất Đối Xứng 8 Hướng Hỷ – Tài – Hạc
+
+### 10.1. Phân tầng 3 mục đích dịp Tết (năm Đinh Mùi 2027 & nền 10 năm 2020–2029)
+
+Đo toàn bộ **354 ngày âm lịch năm 2027** và **3.653 ngày dương lịch (2020–2029)** cho thấy nhãn *Nên cân nhắc / ưu tiên gọn nhẹ* giữ tỷ lệ cố định **37,57%** (2027) và **37,94%** (10 năm) do cùng dùng tập cờ kỵ nền. Cả 3 mục đích đồng thuận cùng phân tầng ở **291/354 ngày (82,20%)** trong năm 2027 và **2.968/3.653 ngày (81,25%)** trong 10 năm (riêng *Khai trương* và *Mở hàng* trùng **90,68%** / **89,71%**):
+
+| Mục đích | Rất thuận 2027 | Thuận 2027 | Bình hòa 2027 | Cân nhắc 2027 | Rất thuận 10 năm | Sạch cờ & Rất thuận (2027 / 10 năm) | Điểm TB (2027 / 10 năm) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Xuất hành đầu xuân | 92 (25,99%) | 48 (13,56%) | 81 (22,88%) | 133 (37,57%) | 23,84% | 16,38% / 16,94% | 0,3588 / 0,3340 |
+| Khai trương đầu năm | 79 (22,32%) | 44 (12,43%) | 98 (27,68%) | 133 (37,57%) | 19,98% | 14,97% / 14,18% | 0,0367 / 0,0022 |
+| Mở hàng lấy vía | 74 (20,90%) | 63 (17,80%) | 84 (23,73%) | 133 (37,57%) | 19,60% | 14,69% / 13,85% | 0,1836 / 0,1686 |
+
+### 10.2. Bất đối xứng 8 hướng & đụng độ Hạc Thần với Hỷ – Tài Thần
+
+Theo bảng 10 Thiên Can truyền thống, **8 hướng không xuất hiện đều nhau**: *Hỷ Thần* chỉ đi qua **5/8 hướng** (quanh năm **0,00%** ở Chính Bắc, Chính Đông, Chính Tây), còn *Tài Thần* đi qua **7/8 hướng** (**0,00%** ở Đông Bắc). Vì vậy gia chủ mong xuất hành đúng hướng vắng trên bảng ngày nên ưu tiên xem thêm **Bát Trạch / Kỳ Môn** hoặc chọn giờ Hoàng Đạo sạch cờ. Trong **60 ngày đầu xuân (từ 06/02/2027)** và trọn **354 ngày năm 2027**, *Hạc Thần* lên trời (không cản mặt đất) lần lượt **16/60 ngày (26,67%)** và **96/354 ngày (27,12%)**; khi xuống mặt đất, *Hạc Thần* trùng đúng hướng *Hỷ* hoặc *Tài Thần* **14/60 ngày (23,33%)** và **83/354 ngày (23,45%)** — mọi ngày đụng độ đều có ghi chú nhắc riêng (83/83 ngày = **100,00%**):
+
+| Hướng | Hỷ Thần (60 ngày / 2027) | Tài Thần (60 ngày / 2027) | Hạc Thần (60 ngày / 2027) |
+|---|---:|---:|---:|
+| Chính Bắc | 0 / 0 | 6 / 36 | 5 / 30 |
+| Đông Bắc | 12 / 71 | 0 / 0 | 6 / 31 |
+| Chính Đông | 0 / 0 | 12 / 72 | 5 / 29 |
+| Đông Nam | 12 / 71 | 12 / 70 | 6 / 36 |
+| Chính Nam | 12 / 71 | 6 / 36 | 5 / 30 |
+| Tây Nam | 12 / 71 | 12 / 70 | 6 / 36 |
+| Chính Tây | 0 / 0 | 6 / 35 | 5 / 30 |
+| Tây Bắc | 12 / 70 | 6 / 35 | 6 / 36 |
+| Tại Thiên (lên trời) | 0 / 0 | 0 / 0 | 16 / 96 |
+
+> *Lưu ý thực hành:* Trong năm 2027 có **41 ngày (11,58%)** *Hạc* trùng *Hỷ*, **48 ngày (13,56%)** *Hạc* trùng *Tài*, và **6 ngày** trùng cả hai cùng lúc (1 ngày trong 60 ngày đầu xuân). Khi gặp ngày này, nên né đi đúng hướng *Hạc* nếu có lựa chọn khác, không cần hoảng sợ vì tỷ lệ xảy ra tự nhiên là gần 1/4 số ngày.
 
 ## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
 
