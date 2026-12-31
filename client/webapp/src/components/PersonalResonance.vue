@@ -145,7 +145,7 @@ async function runCompareBasic() {
         <label class="profile-picker">
           <span>Hồ sơ</span>
           <select :value="activeProfileId" @change="onProfileSelect">
-            <option v-for="p in profiles" :key="p.id" :value="p.id">{{ p.label }}</option>
+            <option v-for="p in profiles" :key="p.id" :value="p.id">{{ p.label || "Hồ sơ mới" }}</option>
           </select>
         </label>
         <button class="outline-button profile-new" type="button" @click="createProfile">
