@@ -31,6 +31,10 @@ def test_tet_150y_matches_saved_json_and_invariants():
     assert s["hac_in_heaven"]["count"] == 42
     assert s["hac_overlap_hy_tai"]["count"] == 34
     assert s["longest_clean_hd_streak"] == {"length": 8, "start_year": 1901, "end_year": 1908}
+    assert s["tied_longest_clean_hd_streaks"] == [
+        {"length": 8, "start_year": 1901, "end_year": 1908},
+        {"length": 8, "start_year": 2024, "end_year": 2031},
+    ]
 
     assert live["flag_counts"] == {"Nguyệt Phá": 13}
     assert len(live["flagged_years"]) == 13
@@ -39,7 +43,10 @@ def test_tet_150y_matches_saved_json_and_invariants():
     suu_count = sum(1 for r in live["flagged_years"] if r["solar_month_branch"] == "Sửu")
     assert (dan_count, suu_count) == (8, 5)
 
-    w = {r["year"]: r for r in live["window_2025_2035"]}
-    assert all(w[y]["is_hoang_dao"] and not w[y]["flags_ky"] for y in range(2025, 2032))
+    w = {r["year"]: r for r in live["window_2024_2035"]}
+    assert all(
+        w[y]["is_hoang_dao"] and not w[y]["flags_ky"] and w[y]["label_vi"] == "Rất thuận (tham khảo)"
+        for y in range(2024, 2032)
+    )
     assert w[2027]["day_pillar"] == "Bính Thìn"
     assert w[2027]["hac_overlap"] is True

@@ -7,9 +7,9 @@
 ## 1. Bốn phát hiện định lượng chính
 
 1. **Mùng 1 Tết sạch cờ gấp `4,33×` ngày thường:** trong `150` năm (`1901–2050`), chỉ có **`13 / 150` (`8,67%`)** ngày Mùng 1 Tết mang cờ kỵ truyền thống, so với **`37,57%`** của ngày thường cả năm (tỷ lệ năm `2027`). Do đó, **`51,33%` (`77/150`)** Mùng 1 Tết đạt **Hoàng Đạo sạch cờ**, cao gấp **`1,66×`** tỷ lệ nền `151` năm của cả năm (`30,98%`).
-2. **Định lý duy nhất *Nguyệt Phá*:** toàn bộ `13` ngày Mùng 1 Tết mang cờ kỵ đều **100% là *Nguyệt Phá* (*Trực Phá*)** — không có bất kỳ ngày nào dính *Tam Nương* (`{3, 7, 13, 18, 22, 27}`), *Nguyệt Kỵ* (`{5, 14, 23}`) hay *Dương Công Kỵ Nhật* (tháng Giêng ngày `13`). Vì *Trực Phá* luôn trùng *Hắc Đạo* (*Thiên Lao* hoặc *Huyền Vũ*), số ngày vừa *Hoàng Đạo* vừa có cờ kỵ bằng **`0 / 150`**.
-3. **Chuỗi `7` năm liên tiếp `2025–2031` đều đạt *Rất thuận*:** chuỗi *Hoàng Đạo sạch cờ* dài nhất trong `150` năm là **`8` năm (`1901–1908`)**; giai đoạn hiện tại **`2025–2031`** đạt **`7` năm liên tiếp** (*Mậu Tuất → Quý Hợi*), toàn bộ mang nhãn *Rất thuận (tham khảo)*.
-4. **Cân bằng *Hạc Thần* gần như trùng nền chu kỳ 60 Hoa Giáp:** có **`42 / 150` (`28,00%`)** năm *Hạc Thần tại thiên* và **`34 / 150` (`22,67%`)** năm *Hạc Thần* trùng phương *Hỷ/Tài* (tương đương nền `23,33%` của chu kỳ `60` Hoa Giáp).
+2. **Định lý duy nhất Nguyệt Phá:** toàn bộ `13` ngày Mùng 1 Tết mang cờ kỵ đều **100% là Nguyệt Phá (Trực Phá)** — không có bất kỳ ngày nào dính *Tam Nương* (`{3, 7, 13, 18, 22, 27}`), *Nguyệt Kỵ* (`{5, 14, 23}`) hay *Dương Công Kỵ Nhật* (tháng Giêng ngày `13`). Vì với Mùng 1 Tết (chỉ rơi vào tháng tiết *Dần* hoặc *Sửu*), *Trực Phá* luôn trùng *Hắc Đạo* (*Thiên Lao* hoặc *Huyền Vũ* — lưu ý trên cả 12 tháng trong năm có 6/12 tháng *Trực Phá* là *Hoàng Đạo*), số ngày Mùng 1 Tết vừa *Hoàng Đạo* vừa có cờ kỵ bằng **`0 / 150`**.
+3. **Chuỗi `8` năm liên tiếp `2024–2031` đồng hạng kỷ lục:** hai chuỗi *Hoàng Đạo sạch cờ* dài nhất trong `150` năm cùng đạt **`8` năm liên tiếp** là **`1901–1908`** (`7/8` năm *Rất thuận*, riêng `1907` *Thuận lợi*) và **`2024–2031`** (*Giáp Thìn → Quý Hợi*, cả **`8/8`** năm đều *Rất thuận (tham khảo)*).
+4. **Cân bằng Hạc Thần sát nền chu kỳ 60 Hoa Giáp:** có **`42 / 150` (`28,00%`)** năm *Hạc Thần tại thiên* (so với nền `16/60 = 26,67%`) và **`34 / 150` (`22,67%`)** năm *Hạc Thần* trùng phương *Hỷ/Tài* (so với nền `14/60 = 23,33%`).
 
 ---
 
@@ -20,8 +20,8 @@
 | *Hoàng Đạo* (sạch cờ) | `77` | `51,33%` | Gấp **`1,66×`** (`30,98%`) |
 | Có cờ kỵ truyền thống (*100% Nguyệt Phá*) | `13` | `8,67%` | Thấp hơn **`4,33×`** (`37,57%`) |
 | *Hoàng Đạo* **và** có cờ kỵ | `0` | `0,00%` | Triệt tiêu tuyệt đối do cấu trúc lịch |
-| *Hạc Thần* tại thiên | `42` | `28,00%` | Sát nền chu kỳ `60` ngày |
-| *Hạc Thần* trùng phương *Hỷ/Tài* | `34` | `22,67%` | Sát nền `23,33%` |
+| *Hạc Thần* tại thiên | `42` | `28,00%` | Sát nền `26,67%` (`16/60`) |
+| *Hạc Thần* trùng phương *Hỷ/Tài* | `34` | `22,67%` | Sát nền `23,33%` (`14/60`) |
 
 - **Phân bố nhãn tổng hợp:** *Rất thuận (tham khảo)* **`59`**, *Bình hòa* **`50`**, *Thuận lợi (tham khảo)* **`28`**, *Nên cân nhắc / ưu tiên gọn nhẹ* **`13`**.
 - **Phân bố 12 Trực:** *Khai* `17`, *Mãn* `15`, *Chấp / Kiến / Nguy / Phá* mỗi trực `13`, *Định / Bình* `12`, *Bế / Trừ* `11`, *Thành / Thu* `10`.
@@ -29,10 +29,11 @@
 
 ---
 
-## 3. Giai đoạn thực tiễn `2025–2035` (`11` cái Tết gần nhất)
+## 3. Giai đoạn thực tiễn `2024–2035` (`12` cái Tết quanh hiện tại)
 
 | Năm Tết | Dương lịch | Trụ ngày | Trực | Hoàng/Hắc Đạo | Cờ kỵ | Hỷ / Tài Thần | Hạc Thần | Đánh giá |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `2024` | `2024-02-10` | Giáp Thìn | Mãn | Kim Quỹ (HĐ) | Không | ĐB / ĐN | Tại thiên | Rất thuận (tham khảo) |
 | `2025` | `2025-01-29` | Mậu Tuất | Thu | Thanh Long (HĐ) | Không | ĐN / Bắc | Tại thiên | Rất thuận (tham khảo) |
 | `2026` | `2026-02-17` | Nhâm Tuất | Thành | Tư Mệnh (HĐ) | Không | Nam / Tây | Hạ giới | Rất thuận (tham khảo) |
 | `2027` | `2027-02-06` | Bính Thìn | Mãn | Kim Quỹ (HĐ) | Không | TN / Đông | Trùng Hỷ/Tài | Rất thuận (tham khảo) |
@@ -49,7 +50,7 @@
 
 ## 4. Toàn bộ `13` năm Mùng 1 Tết mang cờ *Nguyệt Phá* (`1901–2050`)
 
-Mọi năm đều rơi vào đúng 2 cặp đối xung tiết khí: **`8` năm ngày *Thân* trong tháng *Dần*** (*Thiên Lao*: `1920, 1923, 1953, 1983, 1986, 2016, 2043, 2046`) và **`5` năm ngày *Mùi* trong tháng *Sửu*** (*Huyền Vũ*: `1946, 1949, 1979, 2009, 2012` — khi Mùng 1 Tết đến trước tiết *Lập Xuân*).
+Mọi năm đều rơi vào đúng 2 cặp đối xung tiết khí: **`8` năm ngày Thân trong tháng Dần** (*Thiên Lao*: `1920, 1923, 1953, 1983, 1986, 2016, 2043, 2046`) và **`5` năm ngày Mùi trong tháng Sửu** (*Huyền Vũ*: `1946, 1949, 1979, 2009, 2012` — khi Mùng 1 Tết đến trước tiết *Lập Xuân*).
 
 | Năm | Dương lịch | Trụ ngày | Tháng tiết | Hoàng/Hắc Đạo | Cờ kỵ |
 | --- | --- | --- | --- | --- | --- |
@@ -71,5 +72,5 @@ Mọi năm đều rơi vào đúng 2 cặp đối xung tiết khí: **`8` năm n
 
 ## 5. Ý nghĩa cho người dùng đón Tết
 
-- Khi thấy năm **2027 (Đinh Mùi)** hay các năm liền kề `2025–2031` đều hiện **“Rất thuận (tham khảo)”**, cần hiểu đây là **hệ quả tự nhiên của toán lịch** (Mùng 1 tránh trọn *Tam Nương*, *Nguyệt Kỵ*, *Dương Công Kỵ Nhật*), không phải dấu hiệu “năm hiếm trăm năm có một”.
+- Khi thấy năm **2027 (Đinh Mùi)** hay cả chuỗi `8` năm **`2024–2031`** đều hiện **“Rất thuận (tham khảo)”**, cần hiểu đây là **hệ quả tự nhiên của toán lịch** (Mùng 1 tránh trọn *Tam Nương*, *Nguyệt Kỵ*, *Dương Công Kỵ Nhật*), đồng hạng với kỷ lục `1901–1908`.
 - Riêng các năm *Nguyệt Phá* (`2043, 2046` tới đây), đây chỉ là quy ước truyền thống nhắc giữ nhịp nhẹ nhàng và an toàn di chuyển, không mang nghĩa dự báo vận rủi.

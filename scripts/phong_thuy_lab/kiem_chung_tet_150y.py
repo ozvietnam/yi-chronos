@@ -36,11 +36,12 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
     label_counts: Counter[str] = Counter()
     hoang_hac_counts: Counter[str] = Counter()
     flagged_years: list[dict[str, Any]] = []
-    window_2025_2035: list[dict[str, Any]] = []
+    window_2024_2035: list[dict[str, Any]] = []
 
     cur_streak = 0
     cur_start: int | None = None
-    best_streak = {"length": 0, "start_year": None, "end_year": None}
+    best_len = 0
+    all_clean_streaks: list[dict[str, int]] = []
 
     for y in range(start_year, end_year + 1):
         iso = _find_lunar_new_year_date(y)
@@ -75,13 +76,17 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
             if cur_streak == 0:
                 cur_start = y
             cur_streak += 1
-            if cur_streak > best_streak["length"]:
-                best_streak = {
-                    "length": cur_streak,
-                    "start_year": cur_start,
-                    "end_year": y,
-                }
+            if cur_streak > best_len:
+                best_len = cur_streak
+            if y == end_year:
+                all_clean_streaks.append(
+                    {"length": cur_streak, "start_year": cur_start, "end_year": y}
+                )
         else:
+            if cur_streak > 0 and cur_start is not None:
+                all_clean_streaks.append(
+                    {"length": cur_streak, "start_year": cur_start, "end_year": y - 1}
+                )
             cur_streak = 0
             cur_start = None
 
@@ -94,8 +99,8 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
         hoang_hac_counts[tn["hoang_hac"]["ten"]] += 1
         label_counts[ev["label_vi"]] += 1
 
-        if 2025 <= y <= 2035:
-            window_2025_2035.append(
+        if 2024 <= y <= 2035:
+            window_2024_2035.append(
                 {
                     "year": y,
                     "solar_date": iso,
@@ -112,6 +117,9 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
                 }
             )
 
+    tied_longest = [s for s in all_clean_streaks if s["length"] == best_len]
+    best_streak = tied_longest[0]
+
     payload = {
         "dot": 171,
         "experiments": ["TET150"],
@@ -127,6 +135,7 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
             "hac_in_heaven": {"count": hac_heaven_count, "pct": _pct(hac_heaven_count, total)},
             "hac_overlap_hy_tai": {"count": hac_overlap_count, "pct": _pct(hac_overlap_count, total)},
             "longest_clean_hd_streak": best_streak,
+            "tied_longest_clean_hd_streaks": tied_longest,
         },
         "comparison_vs_baseline": {
             "normal_year_2027_flagged_pct": 37.57,
@@ -139,7 +148,7 @@ def run_all(*, write: bool = False) -> dict[str, Any]:
         "hoang_hac_distribution": dict(hoang_hac_counts.most_common()),
         "label_distribution": dict(label_counts),
         "flagged_years": flagged_years,
-        "window_2025_2035": window_2025_2035,
+        "window_2024_2035": window_2024_2035,
     }
     if write:
         OUT_PATH.write_text(
