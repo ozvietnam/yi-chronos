@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-tri-y-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Tri Y (Lễ Ký) về tâm–thân tương trợ, lời nói có thực chất, chỉ hứa điều làm được và cẩn trọng trong giao tiếp.",
+  "monographs": [
+    {
+      "slug": "ziyi-01-tam-an-than-an",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tâm yên lòng thuận, thân tự an",
+      "title_zh": "緇衣 · 心好身安",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心好之，身必安之",
+      "summary_vi": "Một quy luật tâm–thân giản dị mà sâu sắc: khi trong lòng thật sự thuận thảo và yêu điều lành, cơ thể tự thả lỏng và dáng vẻ trở nên an ổn (Tình thái — 情態 không gồng ép). Đối chiếu Seneca (#50): tâm an sinh thần sắc êm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi khi thấy dáng ngồi gồng cứng, hỏi lại xem tâm trí có đang quá tải hay vội vã không.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    },
+    {
+      "slug": "ziyi-02-tam-the-tuong-ho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tâm và thân nương tựa hai chiều",
+      "title_zh": "緇衣 · 心以體全",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心以體全，亦以體傷",
+      "summary_vi": "Cổ thư nói rõ quan hệ hai chiều: tâm trí lành mạnh nhờ cơ thể được ngủ nghỉ đủ, và cũng suy giảm khi cơ thể bị bào mòn bởi thức khuya, căng thẳng kéo dài. Không nên tách rời thần sắc khỏi sức sống hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không xét nét hay gán nhãn buồn phiền lên gương mặt của người đang mệt vì thiếu ngủ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    },
+    {
+      "slug": "ziyi-03-ngon-huu-vat-hanh-huu-cach",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Lời có thực chất, việc có chuẩn mực",
+      "title_zh": "緇衣 · 言有物",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言有物而行有格也",
+      "summary_vi": "Thước đo cao nhất của Ngôn hành: lời nói phải có căn cứ thực tế rõ ràng, còn việc làm giữ nguyên tắc nhất quán (Thần cốt — 神骨 vững chắc). Đó mới là lý do người đối diện thấy tin cậy bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đúng tinh thần thực chứng: luôn phân biệt rõ điều đã kiểm chứng và điều chỉ là giả thuyết văn hóa.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    },
+    {
+      "slug": "ziyi-04-khong-noi-dieu-khong-lam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chỉ nói điều có thể thực hành",
+      "title_zh": "緇衣 · 可言可行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "可言也，不可行，君子弗言也",
+      "summary_vi": "Lời nhắc thẳng thắn chống thói hứa suông: điều nói nghe hay mà không thể làm thật thì người đĩnh đạc sẽ không nói. Ít hứa nhưng giữ trọn lời giúp giọng nói tự nhiên điềm tĩnh (Âm chủ liễm — 音主斂).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trong rèn thói quen 7 ngày, chọn mục tiêu nhỏ làm được ngay luôn tốt hơn lời tuyên bố lớn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    },
+    {
+      "slug": "ziyi-05-nghi-den-hau-qua-loi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Cân nhắc điểm cuối trước khi cất lời",
+      "title_zh": "緇衣 · 慎言稽行",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "言必慮其所終，而行必稽其所敝",
+      "summary_vi": "Trước khi buông một lời nhận xét về ngoại hình ai, hãy nghĩ xem câu nói đó sẽ đi về đâu và có gây tổn thương vô ích không. Cách cẩn trọng ấy bảo vệ cả người nghe lẫn sự bình an của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét dựa trên ảnh chụp tĩnh đều có sai số lớn — hãy thận trọng khi nói về người khác.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    },
+    {
+      "slug": "ziyi-06-can-ngon-kinh-nghi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giữ trọn lời nói và phong thái",
+      "title_zh": "緇衣 · 慎爾出話",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2346904",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "慎爾出話，敬爾威儀",
+      "summary_vi": "Tám chữ khép trọn chuỗi ấn phẩm phía Á Đông (#49): giữ gìn từng lời thốt ra và tôn trọng phong thái sống hằng ngày — mở sang Seneca (#50) để khép trọn cột mốc 50 sách (25 Đông + 25 Tây).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Tri Y, zh.wikisource.org). Chỉ dùng để tự quán sát mối liên hệ giữa an tâm và dáng nghỉ, lời nói có cơ sở và sự nhất quán ngôn–hành — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi buổi sáng giữ một khoảng lặng 3 phút trước khi mở điện thoại và nói câu đầu tiên.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Tri Y (禮記·緇衣)",
+        "foundational_axioms_vi": "Tâm có an thì thân mới vững; lời nói có thực chất và hành động có chuẩn mực mới dựng được lòng tin lâu bền.",
+        "polemical_target_vi": "Lời nói rỗng thiếu việc làm thực tế hoặc sự bất nhất giữa cảm xúc bên trong và dáng vẻ trình diễn."
+      }
+    }
+  ]
+}
