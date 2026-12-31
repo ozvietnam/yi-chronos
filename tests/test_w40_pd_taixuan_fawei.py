@@ -171,9 +171,29 @@ def test_w40_domain_accuracy_and_scholarly_notes() -> None:
         "Hư Tam",
         "Kỳ · Doanh",
         "Bát Điều Vị Thông",
+        "Dĩ tam số chi",
+        "(Vị trí Thủ - 1) nhân 9 + Vị trí Tán",
+        "Tống Trung – Lục Tích",
+        "Vương Bàng và Lâm Hy Dật",
+        "Chu Hy",
+        "nhân ba thành 9 bậc",
+        "Hồn Khí Quy Thiên",
+        "Cơ Thiện Ác",
+        "Hiên–Nhàn",
+        "Tự Quái Chu Dịch",
         "Từ Điển 4 Cột",
     ):
         assert req in tx, f"Missing marker in TaixuanBenzhi: {req}"
+    for bad_tx in (
+        "rút hết số chẵn",
+        "nhân 9 trừ 2 chia đôi",
+        "Vương Bảng",
+        "Thất Khí Quy Thiên",
+        "Kỷ Thiện Ác",
+        "tự tự Chu Dịch",
+        "Châu, Hàm, Đề",
+    ):
+        assert bad_tx not in tx, f"Stale regression in TaixuanBenzhi: {bad_tx}"
 
     fw = (_ROOT / "data" / "restored_books" / "phong-thuy-phat-vi-luan-thai-nguyen-dinh-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -190,8 +210,18 @@ def test_w40_domain_accuracy_and_scholarly_notes() -> None:
         "Âm Tỏa Dương Quan",
         "Dương Tỏa Âm Quan",
         "Tam Phân Tam Hợp",
+        "Bốn Cặp Đối Chiếu Nhanh Phù – Trầm",
+        "nghiên xuy sửu hảo",
+        "Tăng Văn Địch",
         "Nguyên Cảm Ứng",
         "Âm Địa Hảo Bất Như Tâm Địa Hảo",
         "Từ Điển 4 Cột",
     ):
         assert req in fw, f"Missing marker in Faweilun: {req}"
+    for bad_fw in (
+        "Năm Cặp Đối Chiếu",
+        "Tằng Văn Xuyên",
+        "nghiên si sửu hảo",
+        "tâm bất thiện thì có gặp minh sư cũng vô ích",
+    ):
+        assert bad_fw not in fw, f"Stale regression in Faweilun: {bad_fw}"

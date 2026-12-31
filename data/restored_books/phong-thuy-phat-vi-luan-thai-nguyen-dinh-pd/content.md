@@ -67,7 +67,7 @@ Rồng đi ngàn dặm chung quy chỉ tụ về **một chiếc chiếu đất*
 ### 11. Phù Trầm Luận (Phép Soi Mạch Đất Giống Thầy Thuốc Bắt Mạch)
 Thái Nguyên Định sánh địa sư xem mạch Phù–Trầm với y gia bắt mạch Âm–Dương cho người bệnh:
 - **Định Nghĩa Miệng Mạch Theo Bầu Trời & Mặt Đất:** **Tam Âm tòng Thiên sinh** *(Âm gốc ở Dương)* nên dáng **trên nhỏ dưới to, cửa ra nhọn (Khẩu Tiêm) → Mạch nổi bề mặt gọi là PHÙ**! Ngược lại **Tam Dương tòng Địa xuất** *(Dương gốc ở Âm)* nên dáng **trên to dưới nhỏ, cửa ra tròn (Khẩu Viên) → Mạch thu vào trong gọi là TRẦM**!
-- **Năm Cặp Đối Chiếu Nhanh Phù – Trầm:** **Nhọn = Phù / Tròn = Trầm** · **Lồi (Đột) = Phù / Lõm (Ao) = Trầm** · **Nhỏ mảnh (Vi Tế) = Phù / Thô nặng (Thô Trọng) = Trầm** · **Xung quanh cao mà giữa thấp = Phù** · **Xung quanh thấp mà giữa cao = Trầm**!
+- **Bốn Cặp Đối Chiếu Nhanh Phù – Trầm:** **Nhọn = Phù / Tròn = Trầm** · **Lồi (Đột) = Phù / Lõm (Ao) = Trầm** · **Nhỏ mảnh (Vi Tế) = Phù / Thô nặng (Thô Trọng) = Trầm** · **Xung quanh cao mà giữa thấp = Phù / Xung quanh thấp mà giữa cao = Trầm**!
 
 ---
 
@@ -92,7 +92,7 @@ Thái Nguyên Định sánh địa sư xem mạch Phù–Trầm với y gia bắ
 ## 7. Nhóm Lệ Cuối (Thiên 14–16) — Xu Tỵ · Tài Thành & Đỉnh Cao «Nguyên Cảm Ứng»
 
 ### 14. Xu Tỵ Thiên & 15. Tài Thành Thiên (Tránh Hung Đón Cát & Bàn Tay Con Người Hoàn Thiện Tạo Hóa)
-- **Sai Một Tấc Đổi Toàn Cục (Xu Tỵ):** Giống đời người khó tránh thiện ác lẫn lộn, núi sông thiên nhiên không tránh khỏi vài chỗ tạp khí thô xấu (*nghiên si sửu hảo phân nhiên tiền trần*). Địa sư tinh anh nhìn thấy trong khoảng **một vài thước dịch chuyển** đã đổi góc độ từ xấu thành đẹp, từ thiếu thốn bên Trái thành đầy đặn bên Phải!
+- **Sai Một Tấc Đổi Toàn Cục (Xu Tỵ):** Giống đời người khó tránh thiện ác lẫn lộn, núi sông thiên nhiên không tránh khỏi vài chỗ tạp khí thô xấu (*nghiên xuy sửu hảo phân nhiên tiền trần*). Địa sư tinh anh nhìn thấy trong khoảng **một vài thước dịch chuyển** đã đổi góc độ từ xấu thành đẹp, từ thiếu thốn bên Trái thành đầy đặn bên Phải *(lưu ý bản Tứ Khố ghi thiếu câu chốt cuối đoạn so với bản Địa Lý Đại Toàn)*!
 - **Tài Thành — Đoạt Thần Công Cải Thiên Mệnh:** Người mà thiếu Trời thì chẳng nương tựa nổi, Trời mà thiếu Người thì chẳng hoàn thành hết được! Sinh khí kết tụ là phần của **Trời (Tự Nhiên)**, còn **tỉa gọt chỗ thừa, đắp bù chỗ thiếu** (*tổn cao ích hạ, tiệt trường bổ đoản*) là phần của **Người (Đương Nhiên)**! Bậc thánh sư biết làm trọn cái *Đương Nhiên* mà **không hề làm tổn hại cái Tự Nhiên** — trái hẳn lũ thầy địa lý quê mùa chỉ nệ cứng tự nhiên rồi bất lực trước mọi khiếm khuyết!
 
 ### 16. Nguyên Cảm Ứng Thiên («Âm Địa Hảo Bất Như Tâm Địa Hảo»)
@@ -105,9 +105,9 @@ Thái Nguyên Định sánh địa sư xem mạch Phù–Trầm với y gia bắ
 
 Sánh vai cùng các trước tác *Táng Thư · Hám Long Kinh · Nghi Long Kinh · Thôi Quan Thiên · Thanh Nang Áo Ngữ · Trạch Kinh* đã có trong Thư viện Cổ tịch Công cộng:
 
-| Trục giá trị | Đường – Ngũ Đại (*Dương Quân Tùng · Tằng Văn Xuyên*) | Táng Thư (*Quách Phác · Tấn*) | Phát Vi Luận *(Thái Nguyên Định · Tống)* |
+| Trục giá trị | Đường – Ngũ Đại (*Dương Quân Tùng · Tăng Văn Địch*) | Táng Thư (*Quách Phác · Tấn*) | Phát Vi Luận *(Thái Nguyên Định · Tống)* |
 | :--- | :--- | :--- | :--- |
-| Trọng tâm lý thuyết | **Tầm Long · Điểm Huyệt · Bát Trạch · Thất Chính Cửu Tinh** chi tiết hình thế & lý khí | Khai sáng khái niệm **Tàng Phong Tụ Khí · Thừa Sinh Khí · Tứ Thế Tam Cương** | Quy toàn bộ thuật xem đất thành **14 Lệ Biện Chứng Âm Dương + Tâm Học Cảm Ứng** |
+| Trọng tâm lý thuyết | **Tầm Long · Điểm Huyệt · Tam Hợp Hình Thế & Thanh Nang Tự · Cửu Tinh Lý Khí Cống Châu** | Khai sáng khái niệm **Tàng Phong Tụ Khí · Thừa Sinh Khí · Tứ Thế Tam Cương** | Quy toàn bộ thuật xem đất thành **14 Lệ Biện Chứng Âm Dương + Tâm Học Cảm Ứng** |
 | Thái độ với Lý Khí máy móc | Có dùng *Quái Lệ · Bạch Pháp* trong một số ca | Ít đề cập đồ số phương vị phức tạp | **Phản đối mạnh** dùng quái lệ Bạch pháp đo tấc thước; trọng *Mạch Phù–Trầm thực địa* |
 | Ngôn ngữ diễn đạt | Giàu khẩu quyết ca phú *(36 Quỷ Hình, Bảy Mươi Hai Long)* | Cổ súc, cô đọng như kinh văn | Rành mạch như luận án *Tống Nho* (đối sánh trực tiếp Y học bắt mạch & Nho lý) |
 | Đóng góp riêng cho người đọc | Thực hành chọn huyệt & long mạch theo từng hình thù | Kinh thánh nền tảng giải thích «Khí» | Kim chỉ nam giữ **thước đo triết học** chống rơi vào mê tín khi đọc Địa lý |
@@ -123,7 +123,7 @@ Khái quát hóa các điểm cảnh báo thực chiến thẳng thắn nhất c
 - **3. Đặt Huyệt Theo Sức Mạch Sai Cân Bằng (Cường Hạ Cường · Nhược Hạ Nhược):** Thấy long mạch hùng cường lại cứ đè ngay chỗ dốc gấp mà táng (gãy mạch tuyệt tự), gặp mạch yếu lại đặt ở nơi tản mạn rộng thênh (lạnh lẽo suy vi)!
 - **4. Quên Tầm Nhìn Vài Dặm Nên Đảo Lộn Thuận – Nghịch:** Chỉ đứng lẩn quẩn cạnh miệng huyệt đo la bàn vài bước mà không định hình dòng nước phát nguồn – tụ chảy từ xa vài dặm!
 - **5. Tin Mù Quáng Vào «Ngũ Tinh – Bạch Pháp Đo Độ Sâu»:** Lấy con số cẩm nang cố định áp cho mọi gò đất, quên kiểm chứng *Khẩu Tiêm / Khẩu Viên · Hà Tu Giới Hợp* trên nền đất thực.
-- **6. Đổ Mọi Giàu Nghèo Lên Huyệt Mả Mà Quên «Tâm Địa»:** Thiên 15 nhắc đanh thép: **tâm bất thiện thì có gặp minh sư cũng vô ích** — *Tài Thành* bắt đầu từ bàn tay người sống biết sửa cái tâm và giữ đạo hiếu!
+- **6. Đổ Mọi Giàu Nghèo Lên Huyệt Mả Mà Quên «Tâm Địa»:** Thiên **16 (Nguyên Cảm Ứng Thiên)** cảnh báo đanh thép: **Tâm là chủ của Khí, Khí là dấu chứng của Đức** — hễ không tích đức tu Tâm Địa mà chỉ chạy theo Âm Địa thì hiếm kẻ không làm lụy tổ tiên; đồng thời Thiên **15 (Tài Thành Thiên)** răn địa sư biết tôn trọng *Tự Nhiên* mà khéo làm tròn *Đương Nhiên*!
 
 ---
 
@@ -137,6 +137,7 @@ Khái quát hóa các điểm cảnh báo thực chiến thẳng thắn nhất c
 | Âm Tỏa Dương Quan | Phép khóa dòng nước qua cung Long–Hổ | *Long tiên đáo* đặt huyệt bên Trái (làm Quan) bắt nước bên Phải qua cung khóa chặt lại (và ngược lại) | Kiểm tra thế thủy bọc chân long, tránh mất sinh khí vì thiếu nước giao khóa |
 | Tam Phân Tam Hợp | Ba cấp chia và hội tụ của mạch nước – đất | **Huyệt hậu/tiền** (*Tiểu Minh Đường*) → **Long Hổ giao** (*Nội Minh Đường*) → **Tổ Long đại hội** (*Đại/Ngoại Minh Đường*) | Phân biệt rõ từng vòng Minh Đường gần–xa khi đánh giá địa thế |
 | Tài Thành & Nguyên Cảm Ứng | Bàn tay chỉnh sửa địa hình & đạo đức lòng người | *Tổn cao ích hạ* vừa hợp *Đương Nhiên* vừa giữ *Tự Nhiên*; đồng thời lấy **Tâm Địa** làm gốc chiêu cảm cát địa | Kết hợp **Hình Thế Tự Nhiên + Kỹ Thuật Cân Chỉnh + Nhân Tâm Đạo Đức** |
+
 
 ### Chuẩn Khảo Chứng Bản Văn & Phạm Vi Trách Nhiệm
 - **Trung thực nguyên bản Tứ Khố 1781:** Ấn bản tóm lược đầy đủ toàn bộ **Đề Yếu**, **thiên gốc Cương Nhu**, **14 lệ khai triển** *(từ Động Tĩnh qua Xu Tỵ đến Tài Thành)* và thiên **Nguyên Cảm Ứng** kết thúc sách *Phát Vi Luận* (trọn 16 thiên), giữ rõ nghi vấn ghi tên tác giả giữa **Thái Nguyên Định** với thân phụ **Thái Mục Đường (Thái Phát)** trong *Địa Lý Đại Toàn*.
