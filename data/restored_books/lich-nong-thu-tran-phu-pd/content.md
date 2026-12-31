@@ -5,7 +5,7 @@ Nông Thư của **Trần Phu** (*tự hiệu Tây Sơn ẩn cư Toàn Chân T�
 
 # Ba cuộc tranh luận văn bản học gay gắt ngay trong Đề yếu (d.3–34)
 
-- **Chữa đúng chữ tên tác giả bị ba đời chép nhầm (d.3–8):** *Tống sử Nghệ văn chí* ghi đúng **Trần Phu** (*chữ cổ gần nghĩa trải rộng*), nhưng *Trực Trai thư lục giải đề* của *Trần Chấn Tôn* chép nhầm thành *Trần Bằng* (*do mặt chữ gần giống!*), còn *Vĩnh Lạc Đại Điển* đổi chữ cổ sang chữ mới là *Trần Phu* (*phổ biến thời Minh*). *Đề yếu* dẫn lời chú của *Nhan Sư Cổ* trong *Hán thư Giao tự ca* để chốt lại nguyên danh **Trần Phu**.
+- **Chữa đúng chữ tên tác giả bị ba đời chép nhầm (d.3–8):** *Tống sử Nghệ văn chí* ghi đúng **Trần Phu** (*chữ cổ gần nghĩa trải rộng*), nhưng *Trực Trai thư lục giải đề* của *Trần Chấn Tôn* chép nhầm thành *Trần Bằng* (*do mặt chữ gần giống!*), còn *Vĩnh Lạc Đại Điển* đổi chữ cổ sang chữ kim đồng âm vẫn đọc là *Trần Phu* (*phổ biến thời Minh*). *Đề yếu* dẫn lời chú của *Nhan Sư Cổ* trong *Hán thư Giao tự ca* để chốt lại nguyên danh **Trần Phu**.
 - **Cuộc đụng độ nảy lửa với Tề Dân Yếu Thuật (d.20–26):** Ngay trong *Tự tự* (*d.13*), cụ ông 74 tuổi Trần Phu tự tin chê thẳng **Tề Dân Yếu Thuật** (*Giả Tư Hiệp*, Đợt 100) và *Tứ Thời Toản Yếu* là *vu sơ bất thích dụng* (*nói suông xa rời thực tế*). Ngược lại, quan biên soạn *Tứ Khố* bênh vực *Giả Tư Hiệp* rất gắt: chê sách *Trần Phu* **dẫn kinh sử nhiều mà thực sự ít, thua xa Tề Dân Yếu Thuật** (*thù bất tự lượng!*), song vẫn giữ lại để phòng một nhà!
 - **Mâu thuẫn tên tác giả phụ lục Tàm thư (Đề yếu d.27–28 so với Tàm thư d.7):** *Đề yếu* xác nhận quyển cuối **Tàm thư** do **Tần Trạm** (*tự Xử Độ, người Cao Bưu, con của Tần Quan*) soạn — **nhưng ngay trên đầu tệp Tàm thư** (*d.7*) **bản số hóa lại đề trắng ra là Tần Quan** (*người cha*) **soạn**! Đây là một điểm dị biệt nội bộ rõ nét cần lưu ý khi tra cứu.
 
@@ -64,7 +64,7 @@ Nông Thư của **Trần Phu** (*tự hiệu Tây Sơn ẩn cư Toàn Chân T�
 # Từ điển thuật ngữ Nông học — Văn bản học (Trần Phu)
 
 - **Tài lực chi nghi:** Nguyên tắc mở đầu *Quyển thượng*: cân đối quy mô đất canh tác với sức lao động và nguồn vốn thực tế của gia đình.
-- **Trần Phu / Trần Bằng / Trần Phô (dị tự):** Chữ cổ trong bản khắc gốc là *Phu*, bị *Thư lục giải đề* đọc nhầm thành *Bằng* và *Vĩnh Lạc Đại Điển* đổi thành chữ thông dụng hơn (*Đề yếu d.3–8*).
+- **Trần Phu / Trần Bằng (dị tự):** Chữ cổ trong bản khắc gốc là *Phu*, bị *Thư lục giải đề* chép nhầm mặt chữ thành *Bằng* (cũng đọc *Bàng*), còn *Vĩnh Lạc Đại Điển* đổi sang chữ kim đồng âm vẫn đọc là *Trần Phu* (*Đề yếu d.3–8*).
 - **Nghi Chân khuyến nông văn:** Bài văn khuyến khích nông nghiệp do thái thú *Hồng Hưng Tổ* đính kèm cuối bản khắc đầu năm *1149* (*Hậu tự d.10*).
 - **Như Thị Am Toàn Chân Tử:** Biệt hiệu tuổi già của *Trần Phu* khi viết *Hậu bạt* ngày mồng 1 Tết năm *1154* để bảo vệ nguyên văn trước việc bị sửa chữ (*Hậu bạt d.9–10*).
 - **Tàm thư (Tần Quan / Tần Trạm):** Chuyên khảo nuôi tằm gắn phụ lục cuối *Nông Thư*, ghi chép kinh nghiệm trực tiếp từ người vợ giỏi nghề tằm (*d.8*).
@@ -143,7 +143,7 @@ Nông Thư của **Trần Phu** (*tự hiệu Tây Sơn ẩn cư Toàn Chân T�
 
 # Ghi chú minh bạch về bộ lọc dòng sạch (8 tệp Nông Thư)
 
-- **Quy ước đếm đồng nhất 13.463 chữ / 712 dòng:** Toàn bộ bảng số liệu trên được đếm từ 8 tệp nguồn sau khi bỏ khoảng trắng ẩn, dòng tiêu đề đầu có tên sách trong 12 dòng đầu, mũi tên điều hướng, số trang, ký hiệu chỉnh sửa và thông báo bản quyền cuối trang, bỏ tiêu đề đầu có tên sách trong 12 dòng đầu, giữ dòng Khâm Định Tứ Khố Toàn Thư và tên quyển cuối tệp.
+- **Quy ước đếm đồng nhất 13.463 chữ / 712 dòng:** Toàn bộ bảng số liệu trên được đếm từ 8 tệp nguồn sau khi bỏ khoảng trắng ẩn, dòng tiêu đề đầu có tên sách trong 12 dòng đầu, mũi tên điều hướng, số trang, ký hiệu chỉnh sửa và thông báo bản quyền cuối trang, giữ dòng Khâm Định Tứ Khố Toàn Thư và tên quyển cuối tệp.
 
 # Ghi chú ứng dụng học thuật
 
