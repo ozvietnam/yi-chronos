@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-import fitz
+import re
 from pathlib import Path
+
+import fitz
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX_PATH = ROOT / "docs/nghien-cuu-tu-vi/00-TONG-MUC-LUC-30-DOT.md"
 
-_NEW_18 = (
+_NEW_19 = (
     ("hoang-de-trach-kinh-v1.0.pdf", 10),
     ("ham-long-kinh-duong-quan-tung-v1.0.pdf", 10),
     ("hoang-de-81-nan-kinh-v1.0.pdf", 12),
@@ -25,18 +27,19 @@ _NEW_18 = (
     ("hoang-de-noi-kinh-linh-khu-v1.0.pdf", 12),
     ("hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf", 19),
     ("hiep-ky-than-sat-nghi-ky-v1.0.pdf", 24),
+    ("luc-nham-dai-toan-quyen-3-4-v1.0.pdf", 11),
 )
 
 
-def test_dot242_master_index_233_matches_live_pdfs() -> None:
+def test_dot242_master_index_235_matches_live_pdfs() -> None:
     text = INDEX_PATH.read_text(encoding="utf-8")
-    assert "## 11. Mốc `234` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
-    assert "`578` trang A4" in text
+    assert "## 11. Mốc `235` PR, `79` Chuyên Khảo & `39` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
+    assert "`589` trang A4" in text
     assert "55/55" in text
     assert "locked_clean | scanned=134 | violations=0" in text
 
     total_pages = 0
-    for fn, exp_pages in _NEW_18:
+    for fn, exp_pages in _NEW_19:
         assert fn in text, f"Thiếu {fn} trong Mục 11"
         p = ROOT / "data/published" / fn
         assert p.is_file(), fn
@@ -45,4 +48,10 @@ def test_dot242_master_index_233_matches_live_pdfs() -> None:
             total_pages += len(doc)
         size_dot = f"{p.stat().st_size:,}".replace(",", ".")
         assert f"{size_dot} B" in text, f"Sai dung lượng {fn}: cần {size_dot} B"
-    assert total_pages == 212
+    assert total_pages == 223
+
+    df_names = sorted(re.findall(r"data/published/([^ ]+\.pdf)", (ROOT / "Dockerfile").read_text(encoding="utf-8")))
+    assert len(df_names) == 55
+    docker_bytes = sum((ROOT / "data/published" / n).stat().st_size for n in df_names)
+    docker_dot = f"{docker_bytes:,}".replace(",", ".")
+    assert f"{docker_dot} B" in text, f"Sai tổng byte Docker 55/55: cần {docker_dot} B"
