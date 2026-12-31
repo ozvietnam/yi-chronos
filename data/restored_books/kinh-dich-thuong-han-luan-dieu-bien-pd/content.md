@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Thương Hàn Luận Điều Biện — Tứ Khố Toàn Thư (8 Quyển Chính & 3 Quyển Phụ)
 
-Thương Hàn Luận Điều Biện là **cột mốc mở đầu trường phái Khảo đính Thẻ giản** (*Thác giản phái*) đối với di thư Trương Trọng Cảnh, do danh y cuối đời Minh **Phương Hữu Chấp** (tự *Trung Hành*, hiệu *Cửu Sơn sơn nhân*, người *Hấp huyện*, *Tân An*) dốc hơn **20 năm** biên soạn và khắc in năm **Vạn Lịch Nhâm Thìn (1592)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại, bản Văn Uyên Các gồm *Đề yếu* (tháng **5 năm Càn Long thứ 45, 1780**), *Tiền tự* (**03/1589**), *Hậu tự* (**Đông chí 1591**), *Dẫn* (**tháng 10 năm 1593**), trọn **8 quyển chính** và **3 quyển phụ** (*Bản thảo sao, Hoặc vấn, Chí thư*) (**15 tệp số hóa riêng biệt**), đạt **115.767 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**4.729 dòng** theo bộ lọc đồng nhất trên cả 15 tệp, giữ tiêu đề chạy).
+Thương Hàn Luận Điều Biện là **cột mốc mở đầu trường phái Khảo đính Thẻ giản** (*Thác giản phái*) đối với di thư Trương Trọng Cảnh, do danh y cuối đời Minh **Phương Hữu Chấp** (tự *Trung Hành*, hiệu *Cửu Sơn sơn nhân*, người *Hấp huyện*, *Tân An*) dốc hơn **20 năm** biên soạn và khắc in năm **Vạn Lịch Nhâm Thìn (1592)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại, bản Văn Uyên Các gồm *Đề yếu* (tháng **5 năm Càn Long thứ 45, 1780**), *Tiền tự* (**03/1589**), *Hậu tự* (**Đông chí 1591**), *Dẫn* (**tháng 10 năm 1593**), trọn **8 quyển chính** và **3 quyển phụ** (*Bản thảo sao, Hoặc vấn, Chí thư*) (**15 tệp số hóa riêng biệt**), đạt **115.767 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**4.729 dòng** theo bộ lọc đồng nhất trên cả 15 tệp: bỏ dòng tiêu đề trang và điều hướng đầu tệp, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển).
 
 # Vụ án học thuật thế kỷ XVII giữa Phương Hữu Chấp và Dụ Gia Ngôn (Đề yếu 05/1780)
 
@@ -32,7 +32,7 @@ Ba văn bản đầu sách hé mở trọn tâm thế của **Phương Hữu Ch�
 | *Quyển 3 — Thái dương hạ (#3)* | **Vinh vệ câu trúng phong hàn** (*cả hai cùng bị*) | **38 điều / 18 phương** | **9.027 / 372** |
 
 - **Triết lý Tam cương (d.8–21 mỗi quyển):** *Vệ* và *Vinh* là hai cửa ngõ đầu tiên đón gió lạnh ở kinh *Thái dương*. Gió hại *Vệ* lập **Quế chi** (*Thượng thiên*); lạnh hại *Vinh* lập **Ma hoàng** (*Trung thiên*); cả *Vệ* lẫn *Vinh* cùng trúng phong hàn lập **Đại thanh long** (*Hạ thiên*). Tổng cộng riêng *Thái dương* đã chiếm **161 điều và 70 phương** — quá nửa toàn bộ 113 phương của sáu quyển chính.
-- **Phân biệt chữ Phong và chữ Hàn trong Thương Hàn (Q.1 d.11–21, Q.2 d.10–20):** Tại Quyển 1, ông vạch rạch ròi chữ *trúng phong* ở đây là gió của *phong – hàn – thử – thấp* chứ khác hẳn *trúng phong nội thương/bán thân bất toại* trong phương thư hậu thế (*ông khen đời sau chỉ Lý Minh Chi nhận ra chỗ khác nhau này*). Ông cũng phê phán thẳng bản cũ xếp thiên này ở thứ 5 dưới cả *Biện mạch* lẫn *Thương hàn lệ*, nên phải khôi phục lại đầu sách. Tới Quyển 2 (*d.19–20*), điều 1 định chuẩn kinh điển của *Thương hàn*: dù đã phát nhiệt hay chưa phát nhiệt, tất yếu phải *sợ lạnh, đau mình, buồn nôn, mạch âm dương đều khẩn*.
+- **Phân biệt chữ Phong và chữ Hàn trong Thương Hàn (Q.1 d.10–21, Q.2 d.10–20):** Tại Quyển 1, ông vạch rạch ròi chữ *trúng phong* ở đây là gió của *phong – hàn – thử – thấp* chứ khác hẳn *trúng phong nội thương/bán thân bất toại* trong phương thư hậu thế (*ông khen đời sau chỉ Lý Minh Chi nhận ra chỗ khác nhau này*). Ông cũng phê phán thẳng bản cũ xếp thiên này ở thứ 5 dưới cả *Biện mạch* lẫn *Thương hàn lệ*, nên phải khôi phục lại đầu sách. Tới Quyển 2 (*d.19–20*), điều 1 định chuẩn kinh điển của *Thương hàn*: dù đã phát nhiệt hay chưa phát nhiệt, tất yếu phải *sợ lạnh, đau mình, buồn nôn, mạch âm dương đều khẩn*.
 
 ---
 
@@ -106,7 +106,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *8 thiên Hãn – Thổ – Hạ* | Quyển 8, d.8–295 | Các thiên *khả / bất khả* và *xử lý biến chứng sau trị* | Chuẩn mực an toàn cấm trị bậy trong cấp cứu |
 | *91 vị trong Bản thảo sao* | Quyển 9, d.9–20 | Rút từ **1.746 vị** xuống đúng **91 vị** cho 113 phương | Tách *quế chi* (cành nhẹ) khỏi *thân quế* (vỏ dày) |
 | *Thái dương như biên cương* | Quyển 10, d.42 | Ba bệnh phong – hàn – hợp bệnh như *ba toán giặc* | Trích từ **46 câu hỏi đáp** trong *Hoặc vấn* |
-| *Âm đọc Truyền – Chuyển* | Quyển 10, d.46–53 | Hai chữ đều đọc âm *chuyển*, khác *thất truyền* tạng phủ | Chỉnh lại hiểu lầm ngữ nghĩa cổ văn |
+| *Âm đọc Truyền – Chuyển* | Quyển 10, d.46–56 | Hai chữ đều đọc âm *chuyển*, khác *thất truyền* tạng phủ | Chỉnh lại hiểu lầm ngữ nghĩa cổ văn |
 | *Chí thư — nỗi đau 5 con* | Quyển 11, d.8–20 | Phản đối chẩn nhầm bệnh *Chí* thành *Kinh phong* | Gom luận thuyết *Tố Vấn, Kim Quỹ, Thương Hàn* |
 
 ---
@@ -114,7 +114,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 <!-- page 10 -->
 # Bản đồ trọn bộ 15 tệp Thương Hàn Luận Điều Biện (115.767 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc đồng nhất (*giữ tiêu đề chạy cả 15 tệp, bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và phần bản quyền cuối trang; các chỉ mục dòng d.xxx tính theo dòng thô*), tổng cộng **115.767 chữ** (**4.729 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc đồng nhất (*bỏ dòng tiêu đề trang và điều hướng đầu tệp, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển, bỏ dòng trống, ký hiệu chỉnh sửa, dòng tổng toản và phần bản quyền cuối trang; các chỉ mục dòng d.xxx tính theo dòng thô*), tổng cộng **115.767 chữ** (**4.729 dòng**):
 
 | Tệp / Quyển | Số chữ Hán | Số dòng | Phạm vi nội dung chính |
 | --- | --- | --- | --- |

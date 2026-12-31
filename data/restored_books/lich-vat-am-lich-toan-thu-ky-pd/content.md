@@ -67,7 +67,7 @@ Phần chính của **62 tác phẩm lịch học** (*d.52–786*) bắt đầu 
 # Từ Giao thực, Nhật quỹ, Đồng hồ tới Khí cụ đo sao (d.306–786)
 
 Nửa sau khối **62 sách lịch học** chứng minh Mai Văn Đỉnh không chỉ là học giả bàn giấy mà còn là **kỹ sư thiết kế khí cụ thiên văn thực thụ**:
-- **Địa cầu và Nhật – Nguyệt thực (d.306–554):** *Phân thiên độ lý* (*d.306*: bản đồ sai lệch bắc – nam – đông – tây khắp các tỉnh và Mông Cổ), *Thất chính tế thảo bổ chú (3 quyển)*, *Lịch học nghi vấn (3 quyển, đã khắc tiến trình — d.324)*, *Giao thực mông cầu đính bổ* (*d.346–411*, phát hiện quy tắc tính trên *Nghi tượng chí* năm Giáp Dần 1674 khác *mông cầu* gốc), *Hỏa vĩ bản pháp đồ thuyết* (*d.468*: giải gốc phép Đệ Cốc sửa sai *Lịch thư*), *Thượng tam tinh quỹ tích thành nhiễu nhật viên tượng* (*d.489*: **mô hình 3 hành tinh ngoài quay quanh Mặt Trời**), *Hỗn cái thông hiến đồ thuyết đính bổ* (*d.526*), *Thất thập nhị hậu thái dương vĩ độ* (*d.549*), và *Lục hải châm kinh* (*d.554* — *Lý sai tiệp pháp* dùng cho hàng hải lẫn lục địa).
+- **Địa cầu và Nhật – Nguyệt thực (d.306–554):** *Phân thiên độ lý* (*d.306*: bản đồ sai lệch bắc – nam – đông – tây khắp các tỉnh và Mông Cổ), *Thất chính tế thảo bổ chú (3 quyển)*, *Lịch học nghi vấn (3 quyển, đã khắc tiến trình — d.324)*, *Giao thực mông cầu đính bổ* (*d.346–410*, phát hiện quy tắc tính trên *Nghi tượng chí* năm Giáp Dần 1674 khác *mông cầu* gốc), *Hỏa vĩ bản pháp đồ thuyết* (*d.468*: giải gốc phép Đệ Cốc sửa sai *Lịch thư*), *Thượng tam tinh quỹ tích thành nhiễu nhật viên tượng* (*d.489*: **mô hình 3 hành tinh ngoài quay quanh Mặt Trời**), *Hỗn cái thông hiến đồ thuyết đính bổ* (*d.526*), *Thất thập nhị hậu thái dương vĩ độ* (*d.549*), và *Lục hải châm kinh* (*d.554* — *Lý sai tiệp pháp* dùng cho hàng hải lẫn lục địa).
 - **Khí cụ cơ khí và đồng hồ (d.590–700):** Nổi bật nhất là *Trắc khí khảo (2 quyển)*, **Tự minh chung thuyết** (*d.607* — giải thích đồng hồ cơ tự điểm chuông phương Tây), *Hồ lậu khảo* (*đồng hồ nước*), *Nhật quỹ bị khảo (3 quyển)*, *Xích đạo đề quỹ thuyết*, *Vật Am quỹ nhật khí*, *Toàn cơ xích giải*, cùng bộ bốn bản thiết kế mang thương hiệu riêng **Vật Am**: *Trắc vọng nghi thức, Ngưỡng quan nghi thức, Hỗn cái tân thức* và *Nguyệt đạo nghi thức*.
 - **Kỷ niệm tiến trình Lịch học nghi vấn (d.324–344):** Mục này ghi rõ đại thần **An Khê** (*Lý Quang Địa*) gợi ý Mai Văn Đỉnh mô phỏng thể lệ **Cách Tượng Tân Thư** của *Triệu Hữu Khâm* đời Nguyên (*Đợt 63*) để viết sách dễ hiểu cho giới nho sĩ khỏi ngại ngần. Mùa hè năm *Tân Mùi (1691)*, mỗi khi bãi triều ông Lý lại vội hỏi hôm nay viết xong bài nào rồi tự tay chấm đọc; tới mùa hè năm *Nhâm Ngọ (1702)*, ông dâng sách và được **ngự bút trực tiếp phê duyệt**.
 - **Cứu vãn di sản Quan Tướng Đài (d.770–783):** Tại *Cổ lịch liệt tinh cự độ khảo*, ông xúc động khi biết các quyển sao của *Quách Thủ Kính* trong sử cũ thất truyền, nay có tư liệu mới để đối chiếu cùng hằng tinh Tây phương — khép lại bằng dòng chốt *d.784–786*: **trên đây là 62 sách lịch học, trong đó 7 bộ đã khắc**.
@@ -79,7 +79,7 @@ Nửa sau khối **62 sách lịch học** chứng minh Mai Văn Đỉnh không 
 
 Mở màn phần **26 tác phẩm toán học** (*d.787–1095*) bằng bài **Trung Tây toán học thông tự lệ** (*d.787–795*), Mai Văn Đỉnh tuyên bố một câu đáng treo ở mọi thư viện khoa học: **Lý chỉ cầu cái đúng, việc chỉ cầu thích dụng — việc gì phải phân biệt Trung hay Tây.** Dẫu vậy, *không chịu tìm hiểu cả hai từ gốc rễ thì toán học mãi không thể trọn vẹn*.
 - **Bốn phép tính nền tảng và Lượng giác (d.796–896):** Gồm **Vật Am trù toán (7 quyển, đã khắc)**, **Bút toán (5 quyển, đã khắc)**, **Độ toán (2 quyển)** (*bổ sung quyển tỷ lệ quy bị thất lạc trong Lịch thư*), *Tỷ lệ số giải (4 quyển)*, và **Tam giác pháp cử yếu (5 quyển, đã khắc tiến trình — d.859–871)** (*ghi rõ phải thông câu cổ trước rồi mới bàn tam giác*).
-- **Bảo vệ vị thế đại số cổ đại** (*Phương trình luận*, d.874–887): Trong 6 quyển đã khắc (*suy nghĩ ròng gần 20 năm để giải thông thiên thứ tám của Cửu Chương Toán Thuật*), ông thẳng thắn chỉ ra **thuật Tây phương có tá suy hỗ trưng nhưng thiếu hẳn hệ doanh nữu – phương trình cổ điển Trung Hoa** (*lưu ý ngay cả Đồng Văn Toán Chỉ ở Đợt 76 cũng không tự giấu điều này*). Ngay sau đó (*d.888–896*), ông soạn *Kỷ hà trích yếu (3 quyển)* vì thấy bản gốc quá đồ sộ khiến học trò bỏ cuộc, còn *Kỷ hà ước của Phương Vị Bá* lại quá vắn tắt (*nối sang Kỷ Hà Luận Ước, Đợt 81*).
+- **Bảo vệ vị thế đại số cổ đại** (*Phương trình luận*, d.874–887): Trong 6 quyển đã khắc (*suy nghĩ ròng gần 20 năm để giải thông thiên thứ tám của Cửu Chương Toán Thuật*), ông thẳng thắn chỉ ra **thuật Tây phương có tá suy hỗ trưng nhưng thiếu hẳn hệ doanh nữu – phương trình cổ điển Trung Hoa** (*lưu ý ngay cả Đồng Văn Toán Chỉ ở Đợt 76 cũng không tự giấu điều này*). Ngay sau đó (*d.888–896*), ông soạn *Kỷ hà trích yếu (3 quyển)* vì thấy bản gốc quá đồ sộ khiến học trò bỏ cuộc, còn *Kỷ hà ước của Phương Vị Bá* lại quá vắn tắt (*nối sang phụ lục của Số Độ Diễn, Đợt 82*), đồng thời dẫn thêm **Đỗ Tri Canh** (*tự Đoan Phủ, người Giá Thành*) có *Kỷ hà luận ước* (*d.895*, đối chiếu *Kỷ Hà Luận Ước*, Đợt 81).
 
 ---
 
@@ -90,7 +90,7 @@ Nửa sau **26 sách toán học** chứa ba điểm nhấn cực kỳ độc đ
 - **Kỷ hà bổ biên (4 quyển, đã khắc — d.954–956):** *Thiên học sơ hàm* chỉ in 6 quyển *Kỷ Hà Nguyên Bản* về mặt phẳng (*Đợt 78*); Mai Văn Đỉnh viết thêm **4 quyển bổ biên về hình học không gian**, rồi nối tiếp với **Hồ tam giác cử yếu (5 quyển, đã khắc — d.999–1009)** (*lượng giác cầu*), **Hoàn trung thử xích (5 quyển, đã khắc)**, **Tiềm đổ trắc lượng (2 quyển, đã khắc)** và *Dùng câu cổ giải căn nguyên Kỷ Hà Nguyên Bản* (*d.1050*).
 - **Bí mật phép Gia giảm đại thừa trừ trong Hoàn trung thử xích (d.1013–1027):** *Sùng Trinh lịch thư* chỉ nêu tên phép **gia giảm đại thừa trừ** (*đổi phép nhân chia lượng giác phức tạp thành phép cộng trừ đơn giản*) mà giấu phần giải thích. Mai Văn Đỉnh trăn trở hàng chục năm mới tự giải thông trọn bộ các bước *sơ số, thứ số, giáp số, ất số*, đồng thời khen con trai **Dĩ Yến** (*nhi Dĩ Yến*) đọc sách nghìn dặm gửi thư hỏi đúng mấu chốt từ *Hằng tinh lịch chỉ*.
 - **Cổ toán khí khảo — Thời điểm ra đời của bàn tính gảy** (*d.1080–1084*): Trước thói quen đời sau tưởng *bàn tính gảy (chu bàn)* là đồ cổ thời Thượng cổ, Mai Văn Đỉnh đính chính dứt khoát: **người xưa dùng thẻ tre** (*trù sách*) **nên gọi là trì trù; còn chiếc bàn tính gảy thực ra mới xuất hiện vào khoảng cuối Nguyên đầu Minh — thiết kế cực kỳ khéo léo, tiếc thay thất lạc tên người sáng chế**.
-- **Toán học tinh sà — Lời dặn hai cháu nội (d.1085–1093):** Kết thúc toàn bộ mục lục bằng cuốn sách nhập môn chỉ cần **3 ngày thông cộng trừ nhân chia**, kèm **6 đồ hình câu cổ – khai phương** vẽ riêng cho **hai cháu nội là Cốc Thành và Can Thành** (*chính Mai Cốc Thành sau này đồng biên soạn bộ Số Lý Tinh Uẩn đồ sộ*). Dòng kết *d.1094–1095*: **trên đây là 26 sách toán học, trong đó 7 bộ đã khắc**.
+- **Toán học tinh tra — Lời dặn hai cháu nội (d.1085–1093):** Kết thúc toàn bộ mục lục bằng cuốn sách nhập môn chỉ cần **3 ngày thông cộng trừ nhân chia**, kèm **6 đồ hình câu cổ – khai phương** vẽ riêng cho **hai cháu nội là Cốc Thành và Can Thành** (*chính Mai Cốc Thành sau này đồng biên soạn bộ Số Lý Tinh Uẩn đồ sộ*). Dòng kết *d.1094–1095*: **trên đây là 26 sách toán học, trong đó 7 bộ đã khắc**.
 
 ---
 
@@ -104,7 +104,8 @@ Nửa sau **26 sách toán học** chứa ba điểm nhấn cực kỳ độc đ
 | *Mục Ni Các / Tiết Phượng Tộ — Thiên bộ chân nguyên* | *Thiên Bộ Chân Nguyên* (Đợt 72) |
 | *Đồng Văn Toán Chỉ* (*phương trình đối lập tá suy*) | *Đồng Văn Toán Chỉ* (Đợt 76) |
 | *Kỷ Hà Nguyên Bản* (*6 quyển mặt phẳng*) | *Kỷ Hà Nguyên Bản* (Đợt 78) |
-| *Phương Vị Bá — Kỷ hà ước* | *Kỷ Hà Luận Ước* (Đợt 81) |
+| *Phương Vị Bá — Kỷ hà ước* (*d.892*) | *Số Độ Diễn* — phụ lục *Kỷ hà ước* (Đợt 82) |
+| *Đỗ Tri Canh — Kỷ hà luận ước* (*d.895*) | *Kỷ Hà Luận Ước* (Đợt 81) |
 | *Phương Trung Thông — Yết Phương vấn đáp* | *Số Độ Diễn* (Đợt 82) |
 | *Em trai Mai Văn Mịch* (*d.54*) | *Trung Tây Kinh Tinh Đồng Dị Khảo* (Đợt 87) |
 
@@ -128,7 +129,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *Trung Tây toán học thông* | *d.787–795* | *Lý cầu cái đúng, việc cầu thích dụng* | Xóa bỏ định kiến bài ngoại hay sùng ngoại |
 | *Phương trình đối lập Tá suy* | *d.874–887* | Chỉ ra thuật Tây thiếu *doanh nữu – phương trình* | Nhắc minh bạch đến *Đồng Văn Toán Chỉ* (Đợt 76) |
 | *Chu bàn cuối Nguyên đầu Minh* | *d.1080–1084* | Cổ nhân dùng *trù sách*; *bàn tính gảy* là sáng tạo mới | Tiếc nuối vì thất truyền tên người chế tạo |
-| *Toán học tinh sà — Cốc Thành* | *d.1085–1093* | Vẽ 6 hình câu cổ dạy hai cháu *Cốc Thành, Can Thành* | Tiền thân cho bộ *Số Lý Tinh Uẩn* đời Khang Hy |
+| *Toán học tinh tra — Cốc Thành* | *d.1085–1093* | Vẽ 6 hình câu cổ dạy hai cháu *Cốc Thành, Can Thành* | Tiền thân cho bộ *Số Lý Tinh Uẩn* đời Khang Hy |
 
 ---
 
