@@ -32,7 +32,7 @@ Về lịch sử văn bản, ngay phần phụ lục sau bản ảnh sao Tống 
 
 Trước khi bước vào từng quẻ trong *Tiềm Hư*, Trương Đôn Thực viết một bộ bình giảng súc tích gồm tám thiên (*Tổng Luận · Nguyên Dĩ Chuẩn Dịch · Khí Luận · Thể Luận · Tính Luận · Danh Luận · Biến Luận · Hành Luận · Mệnh Luận · Chiêm Luận*), chứng minh vì sao Tư Mã Quang phải mất ba mươi năm nghiên cứu *Thái Huyền* rồi mới tạo ra *Tiềm Hư*: vì *Kinh Dịch* như bầu trời cao thẳm khó với, *Thái Huyền* là bậc thang lên trời, còn *Tiềm Hư* nối nhịp bằng chính 55 số Sinh Thành Hà Đồ để phàm nhân nương theo 55 nết tu dưỡng mỗi ngày mà thông đạt thiên đạo.
 
-### Bảng Đối Chiếu Toán Học Ba Hệ Cổ Điển (*Phát Vi Luận*)
+### Bảng Đối Chiếu Toán Học Ba Hệ Cổ Điển (Phát Vi Luận)
 
 | Hạng mục đối chiếu | *Chu Dịch* (Phục Hy – Chu Công) | *Thái Huyền Kinh* (Dương Hùng) | *Tiềm Hư* (Tư Mã Quang) |
 | :--- | :--- | :--- | :--- |
@@ -50,24 +50,24 @@ Trước khi bước vào từng quẻ trong *Tiềm Hư*, Trương Đôn Thực
 - **Khí Đồ (Ngũ Hành Sinh Thành Khởi Nguyên):** Đất trời có 5 số Sinh mang sẵn một âm một dương (*1 Thủy tại Bắc Khảm gọi Nguyên, 2 Hỏa tại Nam Ly gọi Huỳnh, 3 Mộc tại Đông Chấn gọi Bản, 4 Kim tại Tây Đoài gọi Quáng, 5 Thổ ở giữa gọi Cơ*); riêng Thổ phân trị bốn góc giúp mộc sinh, hỏa vượng, kim thành, thủy chứa nên 1+5 thành 6 (Ủy), 2+5 thành 7 (Diệm), 3+5 thành 8 (Mạt), 4+5 thành 9 (Nhận), 5+5 thành 10. Tổng Sinh (15) cộng Thành (40) đúng bằng 55.
 - **Thể Đồ (10 Bậc Tôn Ti Trật Tự):** Tả làm Chủ, Hữu làm Khách; Trên là Tôn, Dưới là Ty. Bậc 1 tượng Vua (*Vương*) trái phải thuần 1 không có kẻ sánh trên; bậc 2 *Công* trái thuần 2 hoặc phụng 1; bậc 3 *Nhạc*, bậc 4 *Mục*, bậc 5 *Suất* dùng 5 số Sinh làm nền trị thiên hạ. Từ bậc 6 *Hầu* đến bậc 10 *Thứ Nhân* dùng 5 số Thành, trong đó hạng thấp chỉ phụng sự cấp cận trên theo luật **Khanh khuất 1, Đại Phu khuất 2, Sĩ khuất 3, Thứ Nhân khuất 4** (*càng ở bậc dưới càng giữ phận thuần phục để trên dưới như tay sai ngón, không mắc họa đuôi to khó vẫy*).
 - **Tính Đồ (Thuần Chính & Giáng Phối Tương Sinh Tương Khắc):** Mở đầu lập **10 Thuần** (*Thủy, Hỏa, Mộc, Kim, Thổ sinh thành tự ghép*), kế đến **Giáng Nhất** (cách 1 ngôi ghép cặp), **Giáng Nhị**, **Giáng Tam**, **Giáng Tứ**, cuối cùng **Ngũ Phối** (chính cặp Sinh – Thành ghép chung) vừa khít 55 tên không ngoài hai lẽ *tương sinh để nối tiếp bốn mùa* và *tương khắc để làm nên sáu phủ hữu ích*.
-- **Danh Đồ & 28 Tú – 12 Luật Lữ:** Phân bố 55 tên vào vòng 365 độ 1/4: Bắc 1–6 từ *Mẫn đến Muội* có 11 tên thuộc Thủy (ứng Đẩu đến Bích); Đông 3–8 từ *Dung đến Tiền* có 11 tên thuộc Mộc (ứng Giác đến Cơ); Nam 2–7 từ *Xuẩn đến Khảo* có 11 tên thuộc Hỏa (ứng Tỉnh đến Chẩn); Tây 4–9 từ *Đồ đến Nghệ* có 11 tên thuộc Kim (ứng Khuê đến Sâm). Còn Thổ chia làm năm vị ở bốn góc giao mùa: *Chiêu* (Thổ ở Sửu), *Khước · Dung · Thỏa* (ba Thổ ở Thìn), *Phạm* (Thổ ở Mùi), *Tích · Dục · Thanh · Hưng · Phô* (năm Thổ ở Tuất), riêng **Tề** ở Trung Thổ ví như sao Bắc Cực định trục trời đất. Kết nối cùng **12 Luật Lữ sinh 60 Điệu × 7 Biến = 420 âm** (rút 52 tên dùng nhân sự thành **364 biến ứng 364 ngày**, cộng Nguyên và Dư lấp đầy một năm!).
+- **Danh Đồ & 28 Tú – 12 Luật Lữ:** Phân bố 55 tên vào vòng 365 độ 1/4: Bắc 1–6 từ *Mẫn đến Muội* có 11 tên thuộc Thủy (ứng Đẩu đến Bích); Đông 3–8 từ *Dung đến Tiền* có 11 tên thuộc Mộc (ứng Giác đến Cơ); Nam 2–7 từ *Xuẩn đến Khảo* có 11 tên thuộc Hỏa (ứng Tỉnh đến Chẩn); Tây 4–9 từ *Đồ đến Nghệ* có 11 tên thuộc Kim (ứng Khuê đến Sâm). Còn Thổ chia ở bốn góc giao mùa: *Chiêu* (1 Thổ ở Sửu), *Khước · Dung · Thỏa* (3 Thổ ở Thìn), *Phạm* (1 Thổ ở Mùi), *Tích · Dục · Thanh · Hưng · Phô* (5 Thổ ở Tuất) thành 10 vị, cộng riêng **Tề** ở Trung Thổ ví như sao Bắc Cực định trục trời đất thành 11 tên. Kết nối cùng **12 Luật Lữ × 7 Biến = 84 Điệu** làm gốc ngũ thanh, rồi mở rộng ra **60 Luật Toàn Cung × 7 Biến** trong *Tiềm Hư* rút 52 danh có biến thành **364 biến ứng 364 ngày**, cộng Nguyên và Dư lấp đầy một năm.
 
 ---
 
 <!-- page 3 -->
-## Nghi Thức Gieo Quẻ *Tiềm Hư* & Lời Giảng Cương Lĩnh (Nguyên · Bùi · Tề)
+## Nghi Thức Gieo Quẻ Tiềm Hư & Lời Giảng Cương Lĩnh (Nguyên · Bùi · Tề)
 
-### Phép Gieo 75 Sách (*Hư Số Thất Thập Ngũ · Dụng Thất Thập*)
+### Phép Gieo 75 Sách (Hư Số Thất Thập Ngũ · Dụng Thất Thập)
 
 Không giống *Chu Dịch* bốc bốn ngón chia 49 sách hay *Thái Huyền* đếm 3 cho 33 sách, Tư Mã Quang lập một quy trình bốc toán hoàn toàn dùng hệ thập phân và thất phân dựa trên Ngũ Hành × Tam Tài (5 × 5 × 3 = 75):
 
 1. **Tâm cảnh trước khi bốc:** Sáu điều tuyệt đối **không bốc**: *Không tin không bốc, không nghi không bốc, không chính không bốc, không thuận không bốc, không thanh khiết không bốc, không chân thành không bốc* (*Bất tín bất phệ, bất nghi bất phệ, bất chính bất phệ, bất thuận bất phệ, bất quyên bất phệ, bất thành bất phệ*).
 2. **Rút bỏ 5 thẻ lập Thể Danh:** Lấy trọn 75 sách, gác lại 5 sách (tượng *Hư kỳ ngũ* để giữ gốc Ngũ Hành không dụng), cầm 70 sách trong tay chia đôi ngẫu nhiên; lấy một thẻ bên trái cài sang bên phải, rồi lần lượt đếm nhóm bên trái bằng **10** (nếu chẵn tròn coi là 10) để xem số dư đầu tiên (**Tả Chủ**); dồn gom lại 70 sách lần nữa, chia đôi cài một thẻ rồi đếm nhóm bên phải bằng **10** lấy số dư thứ hai (**Hữu Khách**).
-3. **Định Âm Dương Quẻ Danh:** Ghép đôi hai số dư (Tả Chủ, Hữu Khách) để tra bảng 55 Tên. Nếu **Tả ≤ Hữu** (*Tiên Chủ Hậu Khách* hay *Sinh Thuần* 1–1, 2–2, 3–3, 4–4, 5–5) thì quẻ thuộc **Dương**; nếu **Tả > Hữu** (*Tiên Khách Hậu Chủ* hay *Thành Thuần* 6–6, 7–7, 8–8, 9–9, 10–10) thì quẻ thuộc **Âm**. Lưu ý ba vị **Nguyên · Tề · Dư** không có Biến nên không chiêm hào động.
+3. **Định Âm Dương Quẻ Danh:** Ghép đôi hai số dư (Tả Chủ, Hữu Khách) để tra bảng 55 Tên. Nếu **Tả < Hữu** (*Tiên Chủ Hậu Khách*) thì quẻ thuộc **Dương**; nếu **Tả > Hữu** (*Tiên Khách Hậu Chủ*) thì quẻ thuộc **Âm**. Riêng 10 quẻ đồng số không thể chia Chủ–Khách trực tiếp, *Chiêm Luận* định rõ quy ước: năm quẻ **Sinh Thuần** (1–1 Nguyên, 2–2 Xuẩn, 3–3 Dung, 4–4 Đồ, 5–5 Tề) gác phải đếm trái như quẻ **Dương**; còn năm quẻ **Thành Thuần** (6–6 Tạo, 7–7 Khảo, 8–8 Tiền, 9–9 Nghệ, 10–10 Tích) gác trái đếm phải như quẻ **Âm**. Lưu ý ba vị **Nguyên · Tề · Dư** không có Biến nên không chiêm hào động.
 4. **Định Thất Biến (1 Sơ · 2 đến 6 Hào Chiếm · 7 Thượng):** Sau khi biết tên quẻ và tính Âm Dương, gom lại 70 sách chia một lần nữa: **Dương thì gác phải đếm trái bằng 7; Âm thì gác trái đếm phải bằng 7**. Phần dư từ 1 đến 7 chính là hào Biến của quẻ ấy (gặp *Sơ* và *Thượng* là gốc khởi và kết thúc nên không lấy làm hào chiêm chính, chủ yếu xét từ Nhị đến Lục).
-5. **Đọc Luật Hiển – U:** Mở bảng **Mệnh Đồ** xét năm đẳng cấp *Cát · Hung · Tang · Bĩ · Bình*. Nếu là quẻ **Dương** thì đọc thuận theo **Hiển** (nguyên văn Mệnh Đồ: ví dụ Bùi-Lục ghi Cát thì là Cát, Bùi-Tam ghi Hung thì là Hung); nếu là quẻ **Âm** thì đọc đảo theo **U** (trái ngược hẳn bảng Hiển: Hung hóa Cát, Tang hóa Tạng, Bĩ hóa Cát, duy *Bình* vẫn giữ nguyên!). Khi xét Tam Hạn *Thủy – Trung – Chung* của sự việc thì lấy **Thể trước (Tả)** làm Thủy, **Thể sau (Hữu)** làm Trung, và **Biến (7)** làm Chung.
+5. **Đọc Luật Hiển – U:** Mở bảng **Mệnh Đồ** xét năm đẳng cấp **Cát · Hung · Tạng · Bĩ · Bình** (*Tạng* là tốt lành, *Bĩ* là xấu/bế tắc). Nếu là quẻ **Dương** thì đọc thuận theo **Hiển** (nguyên văn Mệnh Đồ: ví dụ Bùi-Lục ghi Cát thì là Cát, Bùi-Tam ghi Hung thì là Hung); nếu là quẻ **Âm** thì đọc đảo ngược theo **U** (**Cát ↔ Hung**, **Tạng ↔ Bĩ**, duy **Bình** giữ nguyên!). Khi xét Tam Hạn *Thủy – Trung – Chung* của sự việc thì lấy **Thể trước (Tả)** làm Thủy, **Thể sau (Hữu)** làm Trung, và **Biến (7)** làm Chung.
 
-### Tam Trụ Đầu Thiên & Mở Đầu 5 Hình Vận (*Nguyên · Bùi*)
+### Tam Trụ Đầu Thiên & Mở Đầu 5 Hình Vận (Nguyên · Bùi)
 
 - **Nguyên (1–0 / Tượng Thủy Khí Mới Sinh):** *Nguyên là sự bắt đầu vậy. Nửa đêm là nguyên của ngày; mồng một là nguyên của tháng; Đông Chí là nguyên của năm; hiếu học là nguyên của trí; dốc sức hành đạo là nguyên của đạo đức; dùng đúng người là nguyên của trị loạn.* Tư Mã Quang khắc lời răn duy nhất cho *Nguyên*: *Cẩn trọng ngay lúc nhấc gót chân bước đầu — sai một ly đi ngàn dặm; cơ máy nằm ngay lúc đặt tên lên cung nỏ!*
 - **Lời răn Vua Bề Trên (Quân Đạo Tam Cụ):** Người đứng đầu chỉ xoay quanh ba việc **Dưỡng (nuôi), Giáo (dạy), Trị (sắp xếp kỷ cương)**; nuôi được dân thì dân dựa vào để sống, dạy được dân thì dân sáng lý, trị được dân thì yên ổn; thiếu Dưỡng dân ly tán, có Dưỡng thiếu Giáo dân hỗn loạn, có Giáo thiếu Trị dân ngang ngược chống đối.
@@ -83,7 +83,7 @@ Không giống *Chu Dịch* bốc bốn ngón chia 49 sách hay *Thái Huyền* 
 ---
 
 <!-- page 4 -->
-## Tầng 2 — *Tính Chi Phân* (Nhu · Cương · Ung · Muội · Chiêu) & Tầng 3 — *Động Chi Quan* (Dung · Ngôn · Lự · Linh · Địch)
+## Tầng 2 — Tính Chi Phân (Nhu · Cương · Ung · Muội · Chiêu) & Tầng 3 — Động Chi Quan (Dung · Ngôn · Lự · Linh · Địch)
 
 ### Tầng 2 — Ngũ Tính Đời Người: Từ Mềm Dẻo Đến Sáng Tỏ
 
@@ -100,12 +100,12 @@ Tư Mã Quang không xem Nhu hay Cương là một chiều tốt xấu mà đặ
 - **Quẻ 8 — Dung (Dung Mạo & Nghi Lễ):** Kẻ giữ dung mạo đều đặn lâu ngày hóa tự nhiên; kẻ đầu tóc bù xù ngồi xổm khinh mạn thật khó coi; rửa mặt sạch không tô vẽ giả tạo giữ nguyên chất phác; *mặc áo gấm có lớp vải thô phủ ngoài* để giữ vẻ đẹp bên trong không khoe mẽ; *như ngọc khuê ngọc chương* vừa ôn hòa vừa trang nghiêm; *áo viền đỏ lót tía* mặc lâu tất rách lộ lớp trong; *cây cao rũ cành cho bầu leo* tượng bậc tôn quý biết hạ mình nâng đỡ kẻ dưới.
 - **Quẻ 9 — Ngôn (Lời Nói):** Miệng bình túi đựng dùng để nhận vào; *lời nói của người câm là kẻ thù của thóc gạo* (ý nói không thể bỏ lời nói chân chính nhưng cũng chớ ba hoa); người không hiểu ta dù biếu vàng cũng sinh nghi; không đóng chặt then miệng tai họa tràn ngập trời; *Ngũ* giữ lời thường cẩn trọng đi đôi với việc làm; *Lục* nói đúng thời khiến trên dưới đều được lợi; *Thượng* lời tự đức hạnh không cần gượng nghĩ mà thành khuôn mẫu muôn đời.
 - **Quẻ 10 — Lự (Suy Xét):** Sai một hào ly ở đầu mũi tên thì tên bay chẳng đuổi kịp; nhìn ngang ngàn dặm ngoái lại trăm đời; làm trong nguồn gốc, nắm then chốt đất trời; *Nhớ chuyện Lý Lâm Phủ phòng trăng*: bề ngoài cười vui tiễn khách mà trong lòng ngầm hại người (Lự biến vào âm mưu hiểm độc tự chuốc vạ vào mình); thần trí ra vào từ trời xuống bụi trần; lo mưu lợi quên ăn mất ngủ là tâm tư con buôn hạn hẹp; đỉnh cao *Thượng* là Khổng Tử tùy tâm sở dục không vượt khuôn phép (*Tòng tâm bất du củ*).
-- **Quẻ 11 — Linh (Lắng Nghe) & Quẻ 12 — Địch (Quan Sát):** Nghe điều đức mới là thính, chẳng thà giả điếc (*với mũ rủ tua ngọc che tai để không nghe lời nịnh nhỏ mà thông suốt bốn phương như vua Thuấn*); lời ngọt lọt tai làm đắm chìm dưới vực, lời đắng chói tai lại lợi thân; nghe kiến đấu ngoài giường là tâm chạy theo điều nhỏ nhặt. Sang *Địch*, Tư Mã Quang lấy ngay chuyện *Hạng Vũ* và *Lưu Bang* hay *Ngu Thuấn* (hình dáng giống nhau mà tâm địa khác hẳn nhau), khuyên người đời đừng bị sắc phấn bên ngoài đậy hố cạm bẫy đánh lừa; xe lao va trục tự bịt mắt trên đường bằng còn lật; hổ nhìn chăm chú mà tâm sâu thẳm; thấy *đũa ngà hộp sơn* mà biết trước họa suy vong của nhà Thương, mắt Ly Lâu nhìn vật nhỏ như vật lớn, và 12 tua ngọc mũ cổ thiên tử rủ trước mắt chính là để *che bớt thị hiếu tư riêng mà nhìn thiên hạ bình đẳng một lòng*.
+- **Quẻ 11 — Linh (Lắng Nghe) & Quẻ 12 — Địch (Quan Sát):** Nghe điều đức mới là thính, chẳng thà giả điếc (*với mũ rủ tua ngọc che tai để không nghe lời nịnh nhỏ mà thông suốt bốn phương như vua Thuấn*); lời ngọt lọt tai làm đắm chìm dưới vực, lời đắng chói tai lại lợi thân; nghe kiến đấu ngoài giường là tâm chạy theo điều nhỏ nhặt. Sang *Địch*, Tư Mã Quang lấy ngay chuyện *Hạng Vũ (Hạng Sở)* và *Ngu Thuấn (Diêu Ngu)* (hình dáng hai con ngươi giống nhau mà tâm địa khác hẳn nhau), khuyên người đời đừng bị sắc phấn bên ngoài đậy hố cạm bẫy đánh lừa; xe lao va trục tự bịt mắt trên đường bằng còn lật; hổ nhìn chăm chú mà tâm sâu thẳm; thấy *đũa ngà hộp sơn* mà biết trước họa suy vong của nhà Thương, mắt Ly Lâu nhìn vật nhỏ như vật lớn, và 12 tua ngọc mũ cổ thiên tử rủ trước mắt chính là để *che bớt thị hiếu tư riêng mà nhìn thiên hạ bình đẳng một lòng*.
 
 ---
 
 <!-- page 5 -->
-## Tầng 4 — *Tình Chi Tuất* (Do · Tê · Đắc · Ly · Đam) & Tầng 5 — *Sự Chi Biến* (Tiền · Khước · Dung · Thỏa · Xuẩn)
+## Tầng 4 — Tình Chi Tuất (Do · Tê · Đắc · Ly · Đam) & Tầng 5 — Sự Chi Biến (Tiền · Khước · Dung · Thỏa · Xuẩn)
 
 ### Tầng 4 — Năm Tình Cảm Gốc: Lý Do Thất Tình Chỉ Giữ Năm Tên
 
@@ -127,7 +127,7 @@ Trong phần dẫn của quẻ **Đam (Trạm — Vui Lạc)**, Tư Mã Quang t�
 ---
 
 <!-- page 6 -->
-## Tầng 6 — *Đức Chi Đồ* (Nhẫn · Nghi · Thầm · Triết · Giác) & Tầng 7 — *Gia Chi Cương* (Đặc · Ngẫu · Nặc · Tục · Khảo)
+## Tầng 6 — Đức Chi Đồ (Nhẫn · Nghi · Thầm · Triết · Giác) & Tầng 7 — Gia Chi Cương (Đặc · Ngẫu · Nặc · Tục · Khảo)
 
 ### Tầng 6 — Năm Phẩm Đức Nhân Sinh (Nhân · Nghĩa · Tín · Trí · Lễ)
 
@@ -146,7 +146,7 @@ Trong phần dẫn của quẻ **Đam (Trạm — Vui Lạc)**, Tư Mã Quang t�
 ---
 
 <!-- page 7 -->
-## Tầng 8 — *Quốc Chi Kỷ* (Phạm · Đồ · Sửu · Lệ · Lâm) & Tầng 9 — *Chính Chi Vụ* (Nhân · Chuẩn · Tư · Tân · Nhung)
+## Tầng 8 — Quốc Chi Kỷ (Phạm · Đồ · Sửu · Lệ · Lâm) & Tầng 9 — Chính Chi Vụ (Nhân · Chuẩn · Tư · Tân · Nhung)
 
 ### Tầng 8 — Năm Rường Cột Quốc Gia (Thầy · Trò · Bạn · Bề Tôi · Vua)
 
@@ -159,13 +159,13 @@ Trong phần dẫn của quẻ **Đam (Trạm — Vui Lạc)**, Tư Mã Quang t�
 
 - **Quẻ 38 — Nhân (Tế Tự & Đạo Hiếu Gốc):** Chó sói còn biết tế thú, rái cá còn biết tế cá trước khi ăn — huống chi con người quên tổ tiên! Kẻ bảo tổ tiên vô tri, trời cao lừa được thì sao còn làm lễ tế. Không sa vào lễ tiết xa hoa mà giữ chữ *Thành*: *sừng bò nhỏ bằng kén tằm, bát sành bình bầu hồ lô dâng lên mà Thượng Đế vẫn hưởng*; học chẳng phải để cầu bổng lộc, tế chẳng phải để cầu phúc riêng — giống như quả cây tới mùa tự chín.
 - **Quẻ 39 — Chuẩn (Pháp Luật & Kỷ Cương):** Cỏ độc mới nảy nhổ ngay chẳng khó, đốm lửa mới lóe một bình nước dập tắt ngay; kẻ mù vung liềm cắt lẫn cỏ thơm lan huệ với ngải dại; lưới thưa thả lọt cá lớn kình nghê mà lại trói chặt cá con tép nhỏ (*chế tiểu thất đại*); thau nước đầy hơi nghiêng tất tràn, ngọn đuốc sân phải tiếp củi luôn mới không tắt sáng; **Xua ruồi khỏi mâm cơm không làm vấy bẩn thức ăn — đuổi đi là vừa, chớ đuổi quá xa cùng đường khiến giặc hóa liều!**
-- **Quẻ 40 — Tư (Tài Chính & Sinh Kế):** *Chính sự Bát Chính trong Hồng Phạm đặt Thực – Hóa lên hàng đầu; trong bốn hạng dân của Thiên Tử thì Nông và Thương chiếm một nửa.* Y phục tiền hàng vừa là nguồn nuôi sống vừa là ổ sinh tranh giành oán giận; **Cha mặc đơn sơ con no ấm chẳng bằng cha mặc áo rách để dân không đói rét** (câu Hán *Tử doanh phụ đơn* — giữ nguồn dân giàu trước); trọng Nông khinh Thương, khơi thông đầu nguồn ngọn chảy trên dưới cùng lợi; núi trọc đầm cạn hôm nay cười mai khóc; giàu sang kiểu Bộc Dương hoặc Tùy Hầu tùy người đức hay tham mà nên hay đổ; *tầng Thượng* giữ nếp cần kiệm thành phong tục khiến cả nước chẳng ai cùng quẫn.
+- **Quẻ 40 — Tư (Tài Chính & Sinh Kế):** *Chính sự Bát Chính trong Hồng Phạm đặt Thực – Hóa lên hàng đầu; trong bốn hạng dân của Thiên Tử thì Nông và Thương chiếm một nửa.* Y phục tiền hàng vừa là nguồn nuôi sống vừa là ổ sinh tranh giành oán giận; **Con gầy cha đơn bạc nhưng chăm nhau hậu đãi dân nên không lo đói rét** (câu Hán *Tử luy phụ đơn, bất ưu cơ hàn* — giữ nguồn dân giàu trước); trọng Nông khinh Thương, khơi thông đầu nguồn ngọn chảy trên dưới cùng lợi; núi trọc đầm cạn hôm nay cười mai khóc; giàu sang kiểu Bộc Dương hoặc Tùy Hầu tùy người đức hay tham mà nên hay đổ; *tầng Thượng* giữ nếp cần kiệm thành phong tục khiến cả nước chẳng ai cùng quẫn.
 - **Quẻ 41 — Tân (Ngoại Giao Khách Quý) & Quẻ 42 — Nhung (Binh Bị Tự Vệ):** Khách chọn chủ có lễ mới thân; lấp đường đóng cửa không giao thiệp thì lúc bốn láng giềng kéo đánh chẳng ai cứu; trọng lễ nghĩa khinh lễ vật thì người xa đều tìm đến; Tần Thủy Hoàng tựa kiếm ép chư hầu sang tây — *mặt phục mà lòng lìa*. Sang **Nhung**: trời sinh ngũ tài kim mộc thủy hỏa thổ không thể bỏ binh bị một ngày, múa mộc múa rìu giữ hòa mà vẫn đeo kiếm phòng thân, ruộng tỉnh điền gửi phép đóng quân bày trận; lưỡi kiếm bén trong tay vẫn chẳng dám uống rượu say buông lỏng (*Thượng* lại cảnh báo ngay lúc thu gươm cất tên chính là lúc mối lo hoạn nạn có thể âm thầm nảy mầm nếu quên phòng bị!).
 
 ---
 
 <!-- page 8 -->
-## Tầng 10 — *Công Chi Cụ* (Học · Nghệ · Tích · Dục · Thanh) & Tầng 11 — *Nghiệp Chi Trứ* (Hưng · Phô · Mẫn · Tạo · Long)
+## Tầng 10 — Công Chi Cụ (Học · Nghệ · Tích · Dục · Thanh) & Tầng 11 — Nghiệp Chi Trứ (Hưng · Phô · Mẫn · Tạo · Long)
 
 ### Tầng 10 — Năm Công Cụ Thành Nghiệp (Giáo Hóa · Trị Lý · Công Lao · Nuôi Dưỡng · Danh Tiếng)
 
@@ -174,7 +174,7 @@ Trong phần dẫn của quẻ **Đam (Trạm — Vui Lạc)**, Tư Mã Quang t�
 - **Quẻ 45 — Tích (Công Trạng):** *Việc không thấy công lấy gì làm kết! Cầu học chẳng cốt nhớ nhiều mà lấy thành đạo làm công; dùng binh chẳng cốt thắng nhiều trận mà lấy dẹp yên loạn làm công.* Bày hạt thóc trước mùa xuân tuy nhọc mà chẳng nảy mầm, biết nhẫn chờ thời tưởng chậm mà hóa mau; vua tôi đế vương chỉ chăm an dân chẳng cầu kỳ công; *Hạng Vũ thắng mỗi ngày rồi vong, Hán Cao Tổ thua nhiều trận rồi làm vua (Thiên hạ ở chỗ giỏi giữ cái kết)*; *Thượng* xét Hán Tuyên Đế hiệu quả hành chính vượt Hán Văn Đế nhưng làm phai nhạt chất thuần hậu của thời đầu (*Nhật ly ngã thuần — đằm sâu vị trị đạo*).
 - **Quẻ 46 — Dục (Nuôi Dưỡng) & Quẻ 47 — Thanh (Thanh Danh):** Đưa nước giếng trong để người gần xa múc chẳng cạn; cắt cỏ nuôi bò vàng lấy sức cày bừa thu lúa; nhìn trẻ đói khóc chỉ xoa mép thương suông chẳng cho ăn chẳng khác gì cười nhạo; mẹ nhả cơm mớm con mẹ gầy con béo mà lòng mẹ vui sướng (*tổn trên ích dưới*); tháo lưới thả chim én chim sẻ tự nuôi nhau đừng quấy nhiễu; mở kho chuyển thóc mà đông hát tây khóc vẫn chưa rải đều được như phép *Tỉnh điền quân bình* cuối cùng. Sang **Thanh** (bản điện tử mã 166073 dừng trọn vẹn ở hào *Thượng* của quẻ *Thanh*): *Không có thực chất thì tiếng không vang, không có tiếng tăm thì người không biết — tiếng vang mà đức lớn mới là chỗ kết thúc trọn vẹn*. Rung chuông khánh hay giấu mình tránh tiếng cú mèo; ve núp dưới lá kêu ran lại gọi chim dữ đến bắt; gió từ hang trống tự vang thành tiếng ngân chẳng cần cầu xin; con ma hú trên xà nhà chẳng có hình thật không ai thèm tin; cuối cùng **Kim thanh ngọc chấn thủy chung duy lệnh** (tiếng vàng nhịp ngọc trọn trước sau chỉ một điều lành).
 
-### Tầng 11 — Năm Vị Trí Đuôi Khuyết Lời Đoán Ở Bản Điện Tử Nhưng Còn Trong Bản Tùng San (*Hưng · Phô · Mẫn · Tạo · Long*) và *Tán · Tề · Dư*
+### Tầng 11 — Năm Vị Trí Đuôi Khuyết Lời Đoán Ở Bản Điện Tử Nhưng Còn Trong Bản Tùng San (Hưng · Phô · Mẫn · Tạo · Long) và Tán · Tề · Dư
 
 Bản sao điện tử từ khóa chính mã 166073 khuyết đoạn lời đoán sáu quẻ biến cuối là **Hưng, Phô, Mẫn, Tạo, Long** (thuộc *Nghiệp chi trứ*) và **Tán** (thuộc *Hình chi vận*), cùng hai quẻ vô biến **Tề** và **Dư**; tuy nhiên bản ảnh sao Tống *Tứ Bộ Tùng San (mã 858440)* vẫn bảo toàn nguyên vẹn bảng **Thể Số 5 Nét** quy đổi các cấp bậc của cả sáu quẻ này (giữ nguyên ghi chép hai dãy số Hưng và Tán trùng 5 · 4 · 3 · 6 · 2 trong bản khắc số hóa Tùng San):
 
@@ -194,9 +194,9 @@ Ghi chú minh bạch trên giúp người đọc hiểu rành mạch lý do *Ti�
 ---
 
 <!-- page 9 -->
-## Ứng Dụng Biện Chứng *Tiềm Hư* & Cầu Nối Liên Môn Với *Thái Huyền*, *Hoàng Cực Kinh Thế* Và *Thiết Bản*
+## Ứng Dụng Biện Chứng Tiềm Hư & Cầu Nối Liên Môn Với Thái Huyền, Hoàng Cực Kinh Thế Và Thiết Bản
 
-### So Sánh Tam Thư Tượng Số Hán – Tống (*Thái Huyền · Tiềm Hư · Hoàng Cực Kinh Thế*)
+### So Sánh Tam Thư Tượng Số Hán – Tống (Thái Huyền · Tiềm Hư · Hoàng Cực Kinh Thế)
 
 Cả ba kiệt tác Tượng Số độc lập khỏi hệ Bát Quái thông thường đều đặt mục tiêu tìm **một cấu trúc toán học khép kín đồng bộ được Thiên Tượng (năm 365 ngày 1/4), Nhân Đạo (tu dưỡng – trị quốc) và Đạo Dịch (biến hóa không ngừng)**:
 
@@ -208,7 +208,7 @@ Cả ba kiệt tác Tượng Số độc lập khỏi hệ Bát Quái thông th�
 | **Phép Gieo Sách & Đọc Kết Quả** | 33 sách chia 3 (lấy *Phùng* Dương thuận · Âm nghịch) | 70 sách chia 10 lập cặp Chủ–Khách, rồi chia 7 lấy Biến (**Hiển · U**) | Mai Hoa số năm tháng ngày giờ · Âm Thanh Xướng Họa Luật Lữ |
 | **Độ phù hợp khi đọc vận hạn & nhân sự** | Xuất sắc khi xem thứ bậc gia tộc, chức vị, tiến thoái từng bước ngày giờ | Vượt trội khi chẩn **tâm lý – hành vi – tổ chức đội ngũ (Thầy · Trò · Bạn · Vua · Tôi · Tài chính · Pháp chế)** | Bao quát đại chu kỳ hưng phế lịch sử, tính khí chất âm thanh và quy mô lớn |
 
-### Bốn Nguyên Tắc Vận Dụng Thực Chiến Của *Tiềm Hư*
+### Bốn Nguyên Tắc Vận Dụng Thực Chiến Của Tiềm Hư
 
 1. **Nguyên tắc Đảo Cực Hiển – U (Âm Dương Đối Xứng):** Trong cùng một tên hành (như *Cường, Ung, Tiến, Dục*), kết quả cát hung **không đứng cố định** mà đảo ngược hoàn toàn nếu bộ thẻ bốc ra rơi vào thế *Tả > Hữu* (Khách lấn Chủ, tức Âm). Cùng một hành động tốt đẹp (tạo phúc, thưởng hậu, thăng chức) khi đúng chủ vị (Dương Hiển) thì đại cát; nhưng khi bị khách thế lấn át hoặc làm trái vị (Âm U) thì lập tức chuyển hóa thành họa hoạn. Quy luật này khớp kỳ lạ với phép xem *Dụng Thần Hỉ Kỵ chuyển hóa theo Vượng Suy* trong Bát Tự và Tử Vi!
 2. **Nguyên tắc Không Chiêm Sơ – Thượng (Thủ Vĩ Vô Chiêm):** *Tiềm Hư* loại hẳn ba quẻ *Nguyên, Tề, Dư* khỏi biến hào và giữ trạng thái *không dùng làm hào đoán chính* đối với nét **Sơ** (chưa thành hình) và nét **Thượng** (đã định xong không còn xoay chuyển). Thực hành quản trị và dự báo hiện đại cũng vậy: mọi kế hoạch khi chưa khởi hình hoặc khi sự việc đã an bài ở thế cùng cực đều chẳng phải lúc đặt cược thay đổi, chỉ từ bước Nhị đến Lục mới là khoảng sinh động có thể hóa giải!
@@ -218,9 +218,9 @@ Cả ba kiệt tác Tượng Số độc lập khỏi hệ Bát Quái thông th�
 ---
 
 <!-- page 10 -->
-## Từ Điển Thuật Ngữ 4 Cột & Ghi Chú Toàn Bản *Tiềm Hư*
+## Từ Điển Thuật Ngữ 4 Cột & Ghi Chú Toàn Bản Tiềm Hư
 
-### Từ Điển Cổ Thư 4 Cột (*Tiềm Hư · Phát Vi Luận*)
+### Từ Điển Cổ Thư 4 Cột (Tiềm Hư · Phát Vi Luận)
 
 | Thuật ngữ cổ (*Tiềm Hư*) | Hán-Việt & Âm đọc Pinyin | Việt ngắn | Giải nghĩa chuyên sâu (*Hà Lạc · Dịch Lý · Nhân Sự Cổ Học*) |
 | :--- | :--- | :--- | :--- |

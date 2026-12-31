@@ -3,7 +3,7 @@
 Gia vị (phái mỏng) → câu hỏi → user trả lời Đúng/Chưa/Không + kể trải nghiệm.
 Lưu lại để: (1) validate lá số, (2) học khẩu vị user, (3) món sau nấu chính xác hơn.
 
-⚠ PRIVACY (Iron Rule + memory privacy_auth_persons_gate): đây là DỮ LIỆU CÁ NHÂN.
+⚠ RIÊNG TƯ: đây là DỮ LIỆU CÁ NHÂN.
 Mọi đọc/ghi PHẢI gắn user_id và endpoint PHẢI gate self-or-owner — không lộ chéo.
 DB riêng, gitignored.
 """

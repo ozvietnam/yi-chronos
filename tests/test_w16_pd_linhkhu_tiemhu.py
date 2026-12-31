@@ -23,7 +23,7 @@ _DEV_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
-_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page|TODO|FIXME|vs|mod)\b")
+_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Foot|Hand|Chapter|Page|TODO|FIXME|vs|mod)\b")
 _SAFETY_RE = re.compile(
     r"(?<!\w)(?:tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống)(?!\w)",
     re.IGNORECASE,
@@ -102,10 +102,13 @@ def test_w16_pd_linhkhu_and_tiemhu() -> None:
             rendered = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s_md)
             rendered = re.sub(r"(^|[^*])\*([^*\n]+)\*(?!\*)", r"\1<em>\2</em>", rendered)
             assert "*" not in rendered, (bid, lno, rendered)
+            assert not re.search(r"<strong>[^<]*\s</strong>", rendered), (bid, lno, rendered)
+            assert "<strong></strong>" not in rendered, (bid, lno, rendered)
             rep_p = re.search(r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", ln, re.IGNORECASE)
             assert rep_p is None, (bid, lno, rep_p.group(0))
             s = ln.strip()
             if s.startswith("#"):
+                assert "*" not in s, (bid, lno, s)
                 seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
             for m in _HOAGIAP_RE.finditer(ln):
                 stem, br = m.group(1), m.group(2)
@@ -158,6 +161,14 @@ def test_w16_linhkhu_and_tiemhu_domain_markers() -> None:
         "16 trượng 2 thước",
         "810 trượng",
         "13.500 hơi thở",
+        "Túc Thiếu Dương",
+        "2 trượng 1 thước",
+        "6 trượng 4 tấc 4 phân",
+        "Năm sắc chuẩn đoán (Ngũ Sắc)",
+        "Ngũ Nghi phối sắc tạng",
+        "Động Du (Thiên 62) & Ngũ Vị Luận (Thiên 63)",
+        "Hành Châm (Thiên 67), Thượng Cách (Thiên 68), Ưu Khuể Vô Ngôn (Thiên 69) & Hàn Nhiệt Bệnh (Thiên 70)",
+        "Thích Tiết Chân Tà (Thiên 75)",
         "Thượng tiêu như vụ, Trung tiêu như ẩu, Hạ tiêu như độc",
         "Ngũ Thập Cửu Thích",
         "25 mẫu hình nhân tướng",
@@ -183,6 +194,12 @@ def test_w16_linhkhu_and_tiemhu_domain_markers() -> None:
         "Hư Số Thất Thập Ngũ, Dùng Bảy Mươi",
         "Lục Bất Phệ",
         "Dương Hiển – Âm U",
+        "Cát · Hung · Tạng · Bĩ · Bình",
+        "Sinh Thuần",
+        "Thành Thuần",
+        "84 Điệu",
+        "Hạng Vũ (Hạng Sở) và Ngu Thuấn (Diêu Ngu)",
+        "Tử luy phụ đơn",
         "Dưỡng (nuôi), Giáo (dạy), Trị (sắp xếp kỷ cương)",
         "Khanh khuất 1, Đại Phu khuất 2, Sĩ khuất 3, Thứ Nhân khuất 4",
         "Tứ Bộ Tùng San (mã 858440)",

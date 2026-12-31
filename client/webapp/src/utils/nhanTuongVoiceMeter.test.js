@@ -87,9 +87,10 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     expect(pcm.every((v) => v === 0)).toBe(true);
   });
 
-  it("measureMicrophone5s vẫn dừng micro và đóng AudioContext khi khởi tạo lỗi hoặc bị hủy", async () => {
+  it("measureMicrophone5s vẫn dừng micro và đóng AudioContext khi khởi tạo nút xử lý lỗi", async () => {
     const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
     const stopSpy = { called: 0 };
+    const closeSpy = { called: 0 };
     const origNav = globalThis.navigator;
     const origWin = globalThis.window;
     Object.defineProperty(globalThis, "navigator", {
@@ -105,9 +106,16 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {
-        AudioContext: class BrokenCtx {
+        AudioContext: class BrokenNodeCtx {
           constructor() {
+            this.state = "running";
+            this.sampleRate = 16000;
+          }
+          createMediaStreamSource() {
             throw new Error("Không khởi tạo được âm thanh");
+          }
+          async close() {
+            closeSpy.called += 1;
           }
         },
       },
@@ -115,6 +123,7 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     try {
       await expect(measureMicrophone5s({ durationMs: 200 })).rejects.toThrow("Không khởi tạo được âm thanh");
       expect(stopSpy.called).toBe(1);
+      expect(closeSpy.called).toBe(1);
     } finally {
       Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
       Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
@@ -238,5 +247,49 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
     expect(res.amScore).toBeGreaterThanOrEqual(60);
     expect(res.suggestedAmDuAm).toBe("thu_gon_deu");
     expect(pcm.every((v) => v === 0)).toBe(true);
+  });
+
+  it("khởi tạo và gọi resume AudioContext trước getUserMedia (chuẩn iOS Safari) và vẫn đóng ctx khi bị từ chối micro", async () => {
+    const origNav = globalThis.navigator;
+    const origWin = globalThis.window;
+    const events = [];
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        mediaDevices: {
+          getUserMedia: async () => {
+            events.push("getUserMedia");
+            throw new Error("PermissionDenied");
+          },
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class OrderCtx {
+          constructor() {
+            this.state = "suspended";
+            this.sampleRate = 16000;
+            events.push("newAudioCtx");
+          }
+          async resume() {
+            events.push("resume");
+            this.state = "running";
+          }
+          async close() {
+            events.push("close");
+          }
+        },
+      },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      await expect(measureMicrophone5s({ durationMs: 120 })).rejects.toThrow("PermissionDenied");
+      expect(events).toEqual(["newAudioCtx", "resume", "getUserMedia", "close"]);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
   });
 });
