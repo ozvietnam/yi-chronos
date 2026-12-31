@@ -16,6 +16,7 @@ là vòng Thái Tuế, cung Thân và các đại vận đã qua: sách nói có
 from __future__ import annotations
 
 import math
+import unicodedata
 from datetime import date, datetime, timedelta
 
 from core import doi_gio
@@ -769,10 +770,18 @@ def _cham(ung_vien: list[dict], gioi: str, cau_hoi: list[dict], tra_loi: dict, d
     return {"muc": muc, "dau": dau["ma"], "con_lai": con_lai, "xep_hang": xep, "so_cau_co_tin": co_tin}
 
 
+def _chuan_gioi(gioi: str) -> str:
+    if not isinstance(gioi, str):
+        raise ValueError("gioi phải là 'nam' hoặc 'nữ'")
+    g = unicodedata.normalize("NFC", gioi).strip().casefold()
+    if g not in ("nam", "nữ"):
+        raise ValueError("gioi phải là 'nam' hoặc 'nữ'")
+    return g
+
+
 def _chuan_bi(ngay: str, gioi: str, mien: str | None, biet: dict | None) -> tuple[dict | None, list[dict], list[dict], list[dict]]:
     """Việc chung của một lượt: lời giải thích đổi giờ đồng hồ, các giờ ứng viên (còn đủ nét riêng), dấu hiệu dùng được, câu hỏi."""
-    if gioi not in ("nam", "nữ"):
-        raise ValueError("gioi phải là 'nam' hoặc 'nữ'")
+    gioi = _chuan_gioi(gioi)
     try:
         d = date.fromisoformat(ngay)
     except (TypeError, ValueError):
@@ -803,6 +812,7 @@ def tim(*, ngay: str, gioi: str, mien: str | None = None, biet: dict | None = No
         | {"kieu": "luc", "luc": "ga_gay"}                    chỉ nghe kể theo việc trong ngày
         | {"kieu": "khong"}                                   không biết gì
     """
+    gioi = _chuan_gioi(gioi)
     doi, ung_vien, dau_hieu, cau_hoi = _chuan_bi(ngay, gioi, mien, biet)
     ket_qua = _cham(ung_vien, gioi, cau_hoi, tra_loi or {}, dau_hieu) if (tra_loi is not None or len(ung_vien) == 1) else None
     con_nho = _tuoi_am(ung_vien) < _TUOI_TU_XET

@@ -13,6 +13,8 @@ Quy ước binary (core.hexagram): 6 ký tự TOP-DOWN = upper(3)+lower(3); hào
 """
 from __future__ import annotations
 
+import unicodedata
+
 from core.hexagram import flip_line, get_hexagram_by_binary
 
 # 先天八卦数 (mod-8) → quái → bits top-down (khớp core.TRIGRAM_BITS)
@@ -120,7 +122,8 @@ def roll_bat_quai_lan(birth_dt: str, gender: str = "nam",
     yc = p["year"]["stem"]
     year = nam_lap_xuan(gio_lap_la(chuan, timezone))
     yang = CAN.index(yc) % 2 == 0   # CAN (khoi_so) là tên Việt; yc cũng Việt
-    is_male = gender in ("nam", "男", "M", "m")
+    g_norm = unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else ""
+    is_male = g_norm in ("nam", "男", "m")
     nam_so = nam_so_bql(year, TAI_HUYEN_CAN[yc], TAI_HUYEN_CHI[p["year"]["branch"]], yang, is_male)
     r = roll_8(base["binary"], base["base_seq"], nam_so)
     return {"base": base, "birth_year_lap_xuan": year, "nguyen": nguyen_cua_nam(year), "nam_so": nam_so, **r,
