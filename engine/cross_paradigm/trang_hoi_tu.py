@@ -152,7 +152,8 @@ def _canon_element(raw: Any) -> Optional[str]:
 
 
 def _norm_gender(gender: str) -> str:
-    return "nữ" if str(gender or "").strip().lower() in ("nữ", "nu", "female", "f") else "nam"
+    import unicodedata
+    return "nữ" if unicodedata.normalize("NFC", str(gender or "")).strip().lower() in ("nữ", "nu", "female", "f") else "nam"
 
 
 def _resolve_zi_convention(zi_convention: str) -> tuple[str, str]:

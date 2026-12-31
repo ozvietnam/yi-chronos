@@ -1,8 +1,21 @@
 from __future__ import annotations
 
+import unicodedata
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
+
+
+def normalize_gender_nfc(v: object) -> object:
+    """Chuẩn hóa giới tính về Unicode NFC ('nam' | 'nữ') tránh lỗi copy từ macOS/PDF."""
+    if isinstance(v, str):
+        s = unicodedata.normalize("NFC", v).strip().lower()
+        if s in ("nam", "m", "male"):
+            return "nam"
+        if s in ("nữ", "nu", "f", "female"):
+            return "nữ"
+        return unicodedata.normalize("NFC", v).strip()
+    return v
 
 
 class InteractionSignalRequest(BaseModel):
@@ -77,6 +90,8 @@ class LienHoaCastRequest(BaseModel):
     number_left_hand: int
     gender: Literal["nam", "nữ"] = "nam"
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuCastRequest(BaseModel):
     birth_datetime_local: str
@@ -86,6 +101,8 @@ class BatTuCastRequest(BaseModel):
     birth_province: str | None = None
     birth_longitude: float | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuKhongGioSinhRequest(BaseModel):
     birth_date: str
@@ -94,11 +111,15 @@ class BatTuKhongGioSinhRequest(BaseModel):
     include_late_ty_2330: bool = False
     include_ha_lac: bool = True
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class HaLacCastRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: Literal["nam", "nữ"] = "nam"
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 class KyMonCastRequest(BaseModel):
@@ -388,6 +409,8 @@ class TuViCastRequest(BaseModel):
     # True-solar-time correction (#35, optional, backward-compatible).
     birth_province: str | None = None
     birth_longitude: float | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 # ── Birth Hour Quiz v2 schemas ─────────────────────────────────────────

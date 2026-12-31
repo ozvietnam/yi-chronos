@@ -155,7 +155,8 @@ def run_tinh_duyen(uid: int, person: dict) -> dict[str, Any]:
     gender = person.get("gender") or "nữ"
     tz = person.get("timezone") or "Asia/Ho_Chi_Minh"
     sig = f"tinh_duyen:{_dau_gio(person)}:{gender}"
-    note = None if (gender or "").strip().lower() in ("nữ", "nu", "female", "f", "") \
+    import unicodedata
+    note = None if unicodedata.normalize("NFC", str(gender or "")).strip().lower() in ("nữ", "nu", "female", "f", "") \
         else "Engine tối ưu cho NỮ mệnh — kết quả với giới tính khác chỉ tham khảo."
     out = _charge_and_run(
         uid, "cross_paradigm_tinh_duyen", sig,

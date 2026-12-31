@@ -43,6 +43,17 @@ CHI_NUMBER = {
     "Thìn": 5, "Tỵ": 6, "Ngọ": 7, "Mùi": 8,
     "Thân": 9, "Dậu": 10, "Tuất": 11, "Hợi": 12,
 }
+_CHI_BY_NORM = {k.lower(): k for k in CHI_NUMBER}
+_CHI_BY_NORM["tị"] = "Tỵ"
+_CHI_BY_NORM["tí"] = "Tý"
+
+
+def chuan_chi(chi: str) -> str:
+    """Chuẩn hóa địa chi về Unicode NFC và ánh xạ biến thể chính tả 'Tị'→'Tỵ', 'Tí'→'Tý'."""
+    import unicodedata
+
+    norm = unicodedata.normalize("NFC", str(chi or "")).strip()
+    return _CHI_BY_NORM.get(norm.lower(), norm)
 
 
 @dataclass
@@ -159,6 +170,8 @@ def cast_by_time(
 
     Returns: CastResult với chính + biến + hỗ quái + động hào.
     """
+    year_chi = chuan_chi(year_chi)
+    hour_chi = chuan_chi(hour_chi)
     y = CHI_NUMBER[year_chi]
     m = month
     d = day

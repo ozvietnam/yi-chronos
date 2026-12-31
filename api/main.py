@@ -1464,7 +1464,9 @@ def _parse_required_local_datetime(value: str | None, tz_name: str) -> datetime:
 
 
 def _chuan_hoa_gioi_tinh_ha_lac(raw: str | None) -> str:
-    val = str(raw or "").strip().lower()
+    import unicodedata
+
+    val = unicodedata.normalize("NFC", str(raw or "")).strip().lower()
     if val == "nam":
         return "nam"
     if val in ("nữ", "nu"):
@@ -3221,7 +3223,19 @@ def email_resend_status(http_request: Request) -> dict:
     return {"status": "ok", "configured": is_configured()}
 
 
-@app.post("/api/email/resend/key")
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
+    import api.auth
+    return api.auth.require_user(request)
+
+
+@app.post("/api/email/resend/key", dependencies=[Depends(_dep_require_owner)])
 def email_resend_set_key(req: AiProviderKeyRequest, http_request: Request) -> dict:
     """Lưu Resend API key (data/service_keys.json, gitignored, chmod 600). Owner-only."""
     from api.auth import require_owner
@@ -3782,7 +3796,7 @@ class PromoRedeemRequest(BaseModel):
     code: str
 
 
-@app.post("/api/wallet/redeem")
+@app.post("/api/wallet/redeem", dependencies=[Depends(_dep_require_user)])
 def wallet_redeem(req: PromoRedeemRequest, http_request: Request) -> dict:
     """User nhập MÃ QUÀ → cộng xu qua ví trung tâm (AppChat đọc số dư chung → tự đồng bộ).
     Login required. 1 lần/user theo cấu hình mã."""
@@ -4081,7 +4095,7 @@ def yi_hermes_memory_list_facts(user_id: str, request: Request, category: str | 
     }
 
 
-@app.post("/api/yi-hermes/memory/{user_id}/facts")
+@app.post("/api/yi-hermes/memory/{user_id}/facts", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_add_fact(user_id: str, req: YiHermesFactAddRequest, request: Request) -> dict:
     """Add a fact about user. Self-or-owner only."""
     from engine.yi_hermes import add_fact
@@ -4122,7 +4136,7 @@ def yi_hermes_memory_list_summaries(user_id: str, request: Request, limit: int =
     }
 
 
-@app.post("/api/yi-hermes/memory/{user_id}/summaries")
+@app.post("/api/yi-hermes/memory/{user_id}/summaries", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_add_summary(user_id: str, req: YiHermesSummaryAddRequest, request: Request) -> dict:
     from engine.yi_hermes import add_summary
 
@@ -4303,7 +4317,7 @@ def yi_hermes_context_summary_for(soul_key: str, http_request: Request) -> dict:
 # users (each end-user has their own `user_persons` namespace via /api/auth/my).
 
 
-@app.post("/api/yi-hermes/persons")
+@app.post("/api/yi-hermes/persons", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_create_person(req: PersonCreateRequest, request: Request) -> dict:
     """Create a new Person profile (owner-only — anh's social graph)."""
     from api.auth import require_owner
@@ -4357,7 +4371,7 @@ def yi_hermes_update_person(person_id: str, req: PersonUpdateRequest, request: R
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.post("/api/yi-hermes/persons/{person_id}/layer")
+@app.post("/api/yi-hermes/persons/{person_id}/layer", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_update_layer(person_id: str, req: PersonLayerUpdateRequest, request: Request) -> dict:
     """Merge `patch` into the named layer of person (career/health/physiognomy/...). Owner-only."""
     from api.auth import require_owner
@@ -4370,7 +4384,7 @@ def yi_hermes_update_layer(person_id: str, req: PersonLayerUpdateRequest, reques
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.post("/api/yi-hermes/persons/{person_id}/notes")
+@app.post("/api/yi-hermes/persons/{person_id}/notes", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_add_person_note(person_id: str, req: PersonNoteRequest, request: Request) -> dict:
     from api.auth import require_owner
     from engine.yi_hermes.persons import add_note
@@ -4422,7 +4436,7 @@ def yi_hermes_delete_person(person_id: str, request: Request) -> dict:
 # ─── Relationships ────────────────────────────────────────────────────────
 
 
-@app.post("/api/yi-hermes/relationships")
+@app.post("/api/yi-hermes/relationships", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_add_relationship(req: RelationshipCreateRequest, request: Request) -> dict:
     """Owner-only: relationships are anh's personal social graph."""
     from api.auth import require_owner
@@ -4478,18 +4492,6 @@ def yi_hermes_network(founder_id: str, request: Request) -> dict:
 
 
 # ─── YI-Lexicon endpoints ───────────────────────────────────────────────────
-
-
-def _dep_require_owner(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
-    import api.auth
-    return api.auth.require_owner(request)
-
-
-def _dep_require_user(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
-    import api.auth
-    return api.auth.require_user(request)
 
 
 _PUBLIC_WORK_INTERNAL_NOTE_RE = _re.compile(
@@ -5688,7 +5690,7 @@ def yi_research_apply_catalog(job_id: str, request: Request) -> dict:
 from pathlib import Path  # ensure Path import (used in get_report)
 
 
-@app.post("/api/yi-hermes/dyad/analyze")
+@app.post("/api/yi-hermes/dyad/analyze", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_dyad_analyze(req: DyadAnalysisRequest, http_request: Request) -> dict:
     """Compute cosmology compatibility between 2 persons. Login required.
 
@@ -6577,7 +6579,13 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     # Now: từ solar string (override) hoặc server time
     now, now_lunar_info = _now_solar_to_nowinfo(req.now_solar)
 
-    snapshot = quan_sat_luu_van(birth, now)
+    try:
+        snapshot = quan_sat_luu_van(birth, now)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
+        ) from exc
 
     # Thêm thông tin lịch song song (âm + dương)
     snapshot["calendars"] = {
@@ -6826,7 +6834,13 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller
     now = NowInfo(year_chi=nl.year_chi, lunar_month=nl.lunar_month,
                  lunar_day=nl.lunar_day, hour_chi=nl.hour_chi)
 
-    snapshot = quan_sat_luu_van(birth, now)
+    try:
+        snapshot = quan_sat_luu_van(birth, now)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
+        ) from exc
 
     # Build prompt — đầy đủ paradigm + cá nhân hóa
     vong_summary = []
@@ -9061,7 +9075,7 @@ class _ShareCreateRequest(BaseModel):
     note: Optional[str] = None
 
 
-@app.post("/api/user/publications/share")
+@app.post("/api/user/publications/share", dependencies=[Depends(_dep_require_user)])
 def yi_user_publication_share(req: _ShareCreateRequest, request: Request) -> dict:
     """Tạo share token cho publication."""
     from api.auth import get_current_user

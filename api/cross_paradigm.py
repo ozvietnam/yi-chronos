@@ -205,7 +205,8 @@ def hoi_tu_mot_trang_self(req: HoiTuMotTrangRequest,
         )
     bdt = str(person["birth_datetime_local"]).strip()
     tz_name = str(person.get("timezone") or "Asia/Ho_Chi_Minh").strip()
-    raw_gender = str(person.get("gender") or "nam").strip().lower()
+    import unicodedata
+    raw_gender = unicodedata.normalize("NFC", str(person.get("gender") or "nam")).strip().lower()
     if raw_gender in ("nam", "male", "m"):
         gender = "nam"
     elif raw_gender in ("nữ", "nu", "female", "f"):
