@@ -1810,16 +1810,21 @@ def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
     from engine.than_so import cast_than_so
 
     birth_date = _require_iso_date(request.birth_date)
-    if request.target_day is not None and request.target_month is not None:
+    if request.target_day is not None:
         import calendar as _cal
-        from datetime import datetime as _dt_ts
+        from datetime import date as _date_ts
 
-        chk_year = request.target_year if request.target_year is not None else _dt_ts.now(timezone.utc).year
-        max_day = _cal.monthrange(chk_year, request.target_month)[1]
+        if request.as_of is not None and str(request.as_of).strip():
+            as_of_dt = _date_ts.fromisoformat(_require_iso_date(request.as_of, "Ngày mốc"))
+        else:
+            as_of_dt = _date_ts.today()
+        chk_year = request.target_year if request.target_year is not None else as_of_dt.year
+        chk_month = request.target_month if request.target_month is not None else as_of_dt.month
+        max_day = _cal.monthrange(chk_year, chk_month)[1]
         if request.target_day > max_day:
             raise HTTPException(
                 status_code=422,
-                detail=f"Ngày mục tiêu không hợp lệ (tháng {request.target_month}/{chk_year} chỉ có {max_day} ngày).",
+                detail=f"Ngày mục tiêu không hợp lệ (tháng {chk_month}/{chk_year} chỉ có {max_day} ngày).",
             )
     try:
         return cast_than_so(

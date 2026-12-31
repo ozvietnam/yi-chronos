@@ -954,7 +954,7 @@ def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
     a = get_archetype(hour, khac)
     if not a:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy hình mẫu cho ({hour}, {khac}).")
-    return {"status": "ok", "archetype": a}
+    return _sanitize_q4_public({"status": "ok", "archetype": a})
 
 
 _Q4_DROP_KEYS = frozenset({
@@ -962,7 +962,8 @@ _Q4_DROP_KEYS = frozenset({
     "star_name_reconciliation_2026_06_23",
     "note_2026_06_23",
 })
-_Q4_PAGE_LINE_RE = re.compile(r"\s*\((?:Q4\s+)?p\d{3,4}(?:[-–]p\d{3,4})?(?:\s+r\d{3}(?:[-–][lr]\d{3})?)?\)", re.IGNORECASE)
+_Q4_PAGE_LINE_RE = re.compile(r"[ \t]{0,4}\((?:Q4\s+)?p\d{3,4}(?:[-–]p\d{3,4})?(?:\s+r\d{3}(?:[-–][lr]\d{3})?)?\)", re.IGNORECASE)
+_Q4_BARE_REF_RE = re.compile(r"\bQ4\s+p\d{3,4}(?:\s+r\d{3}(?:[-–][lr]\d{3})?)?\s*[—–-]*\s*", re.IGNORECASE)
 _Q4_SOURCE_LABEL = "Tử Vi Đẩu Số Toàn Thư — Quyển 4"
 _Q4_WARNING_CONVENTION_VI = (
     "Lưu ý học thuật: Chiếu Đởm Kinh dùng quy ước âm – dương đảo so với chính thống "
@@ -970,8 +971,20 @@ _Q4_WARNING_CONVENTION_VI = (
 )
 
 
+def _clean_q4_str(s: str) -> str:
+    out = _Q4_PAGE_LINE_RE.sub("", s) if "(" in s else s
+    if "Q4" in out or "q4" in out:
+        out = _Q4_BARE_REF_RE.sub("", out)
+    out = out.replace("Mismatch (", "Lệch cực (")
+    out = out.replace("(default)", "(mặc định)")
+    out = out.replace("— psych safety alert", "").strip()
+    return out
+
+
 def _sanitize_q4_public(obj):
     """Làm sạch nhật ký nhập liệu/mã trang/khóa đối soát nội bộ khỏi các tuyến công khai /api/tu-vi/q4/*."""
+    if isinstance(obj, str):
+        return _clean_q4_str(obj)
     if isinstance(obj, list):
         return [_sanitize_q4_public(v) for v in obj]
     if isinstance(obj, dict):
@@ -981,15 +994,12 @@ def _sanitize_q4_public(obj):
                 continue
             if k in ("source", "source_ref") and isinstance(v, str):
                 out[k] = _Q4_SOURCE_LABEL
+            elif k == "source_refs" and isinstance(v, list):
+                out[k] = [_Q4_SOURCE_LABEL if isinstance(x, str) else _sanitize_q4_public(x) for x in v]
             elif k == "warning_convention" and isinstance(v, str):
                 out[k] = _Q4_WARNING_CONVENTION_VI
             elif k == "source_book" and isinstance(v, str):
                 out[k] = v.replace("trong Q4", "trong Quyển 4")
-            elif isinstance(v, str):
-                s = _Q4_PAGE_LINE_RE.sub("", v)
-                s = s.replace("Mismatch (", "Lệch cực (")
-                s = s.replace("— psych safety alert", "").strip()
-                out[k] = s
             else:
                 out[k] = _sanitize_q4_public(v)
         return out
@@ -1030,7 +1040,7 @@ def yi_tuvi_chieu_dom_cast(req: _AnalyzeRequest, request: Request) -> dict:
         hour_branch=hour_branch,
         gender=person.gender,
     )
-    return {"status": "ok", **result}
+    return _sanitize_q4_public({"status": "ok", **result})
 
 
 # ─── Cung Phu Thê — Bắc phái Trung Châu (Vương Đình Chi) ────────────────────

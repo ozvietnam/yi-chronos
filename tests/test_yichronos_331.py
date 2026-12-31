@@ -53,10 +53,19 @@ def test_than_so_target_date_bounds_422() -> None:
         {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_year": -1, "target_month": 13, "target_day": 32},
         {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_year": 2026, "target_month": 2, "target_day": 29},
         {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_year": 2026, "target_month": 4, "target_day": 31},
+        {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_day": 31, "as_of": "2026-04-01"},
+        {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_day": 31, "as_of": "2026-02-01"},
         {"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_year": 99999},
     ):
         r = c.post("/api/than-so/cast", json=bad)
         assert r.status_code == 422, (bad, r.status_code, r.text)
+
+    # Năm nhuận theo as_of khi target_year=None phải hợp lệ
+    r_leap_as_of = c.post(
+        "/api/than-so/cast",
+        json={"name": "Nguyen Van A", "birth_date": "1990-05-15", "target_month": 2, "target_day": 29, "as_of": "2024-02-01"},
+    )
+    assert r_leap_as_of.status_code == 200, r_leap_as_of.text
 
     for yr in (-1, 99999):
         r = c.post(
@@ -84,19 +93,29 @@ def test_tu_vi_q4_public_endpoints_clean() -> None:
         "/api/tu-vi/q4/chieu-dom-kinh-phi-tinh",
         "/api/tu-vi/q4/nhap-cot-tien-kinh",
         "/api/tu-vi/q4/chieu-dom-kinh-cach-cuc",
+        "/api/tu-vi/q4/thien-quan-archetype/T%C3%BD/trung",
     ):
         r = c.get(path)
         assert r.status_code == 200
         for tok in _Q4_FORBIDDEN:
             assert tok not in r.text, f"{path} còn rò {tok!r}"
+        assert "(default)" not in r.text and "p0268" not in r.text
 
-    r_eval = c.post(
-        "/api/tu-vi/q4/cdk/eval-cach-cuc",
-        json={"birth_datetime_local": "1990-05-15T10:30", "gender": "nam"},
-    )
-    assert r_eval.status_code == 200
-    for tok in _Q4_FORBIDDEN:
-        assert tok not in r_eval.text, f"eval-cach-cuc còn rò {tok!r}"
+    for path in ("/api/tu-vi/q4/cdk/eval-cach-cuc", "/api/tu-vi/q4/chieu-dom-kinh/cast"):
+        r_post = c.post(
+            path,
+            json={"birth_datetime_local": "1990-05-15T10:30", "gender": "nam"},
+        )
+        assert r_post.status_code == 200
+        for tok in _Q4_FORBIDDEN:
+            assert tok not in r_post.text, f"{path} còn rò {tok!r}"
+        assert "p0272" not in r_post.text
+
+    import time
+    from api.tu_vi_routes import _sanitize_q4_public
+    t0 = time.perf_counter()
+    res = _sanitize_q4_public({"d": [" " * 40000 + "(Q4 p0271)", "x"]})
+    assert "p0271" not in res["d"][0] and (time.perf_counter() - t0) * 1000 < 100.0
 
     # Giữ nguyên warning_convention tiếng Việt cho ChieuDomKinhPanel.vue
     d_pt = c.get("/api/tu-vi/q4/chieu-dom-kinh-phi-tinh").json()
