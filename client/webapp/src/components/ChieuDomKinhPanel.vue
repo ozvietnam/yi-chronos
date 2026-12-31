@@ -13,6 +13,21 @@ function resolvePersonTimezone(person) {
   return tz && tz !== "Asia/Ho_Chi_Minh" ? tz : muiCua(person?.birth_datetime_local);
 }
 
+function buildCdkPersonPayload(person) {
+  if (!person) return null;
+  if (person.birth_datetime_local) {
+    const genderText = String(person.gender || person.gender_optional || "nam").toLowerCase();
+    return {
+      birth_datetime_local: person.birth_datetime_local,
+      gender: genderText.includes("nữ") || genderText.includes("nu") ? "nữ" : "nam",
+      timezone: resolvePersonTimezone(person),
+      name: person.name || person.label || "Người",
+      ...(person.person_key ? { person_key: person.person_key } : {}),
+    };
+  }
+  return person.person_key ? { person_key: person.person_key } : null;
+}
+
 const cdkChart = ref(null);
 const phiTinh18 = ref(null);
 const phiTinhCards = ref([]);
@@ -408,17 +423,7 @@ async function loadAll() {
   loading.value = true;
   error.value = "";
   const person = activePerson.value;
-  const genderText = String(person?.gender || person?.gender_optional || "nam").toLowerCase();
-  const chartPayload = person?.person_key
-    ? { person_key: person.person_key }
-    : person?.birth_datetime_local
-      ? {
-          birth_datetime_local: person.birth_datetime_local,
-          timezone: resolvePersonTimezone(person),
-          gender: genderText.includes("nữ") || genderText.includes("nu") ? "nữ" : "nam",
-          name: person.name || person.label || "Người",
-        }
-      : null;
+  const chartPayload = buildCdkPersonPayload(person);
   try {
     const [chart, phi, cards, cach, ncot, cachEval] = await Promise.all([
       chartPayload ? fetchJsonOrNull("/api/tu-vi/q4/chieu-dom-kinh/cast", {
@@ -456,12 +461,12 @@ const noiTamCached = ref(false);   // bản đã lưu → xem lại miễn phí
 // Chỉ DÒ bản nội tâm đã lưu (peek) → tự hiện khi mở panel; KHÔNG sinh mới, KHÔNG trừ xu.
 // Anh 2026-07-31: "đã luận rồi thì phải tìm được kết quả cũ, sao còn bắt bấm lại?"
 async function tryLoadCachedNoiTam() {
-  const person = activePerson.value;
-  if (!person?.person_key && !person?.birth_datetime_local) return;
+  const base = buildCdkPersonPayload(activePerson.value);
+  if (!base) return;
   try {
     const resp = await fetch("/api/tu-vi/q4/cdk/luan-noi-tam", {
       method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include",
-      body: JSON.stringify({ person_key: person.person_key, peek: true }),
+      body: JSON.stringify({ ...base, peek: true }),
     });
     const data = await resp.json();
     if (data.status === "ok" && data.luan) {
@@ -472,18 +477,7 @@ async function tryLoadCachedNoiTam() {
 }
 
 async function loadNoiTam() {
-  const person = activePerson.value;
-  const genderText = String(person?.gender || person?.gender_optional || "nam").toLowerCase();
-  const chartPayload = person?.person_key
-    ? { person_key: person.person_key }
-    : person?.birth_datetime_local
-      ? {
-          birth_datetime_local: person.birth_datetime_local,
-          timezone: resolvePersonTimezone(person),
-          gender: genderText.includes("nữ") || genderText.includes("nu") ? "nữ" : "nam",
-          name: person.name || person.label || "Người",
-        }
-      : null;
+  const chartPayload = buildCdkPersonPayload(activePerson.value);
   if (!chartPayload) { noiTamError.value = "Chưa chọn người hoặc thiếu giờ sinh để luận."; return; }
   noiTamLoading.value = true; noiTamError.value = ""; noiTamLuan.value = ""; noiTamCached.value = false;
   try {
@@ -550,20 +544,10 @@ function renderWithTooltips(text) {
 // Auto-load bulk cache 12 cung khi mount (populate cdkDeepInterp instant cho drawer)
 async function tryLoadCachedBulk12Cung() {
   const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(person);
+  if (!base) return;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force: false,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force: false, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-toan-bo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -787,21 +771,10 @@ const cdkLuuNienLoading = ref(false);
 const cdkLuuNienError = ref(null);
 
 async function tryLoadCachedLuuNien() {
-  const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(activePerson.value);
+  if (!base) return;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force: false,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force: false, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-luu-nien', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -817,23 +790,12 @@ async function tryLoadCachedLuuNien() {
 }
 
 async function loadLuuNien(force = false) {
-  const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(activePerson.value);
+  if (!base) return;
   cdkLuuNienLoading.value = true;
   cdkLuuNienError.value = null;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-luu-nien', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -886,21 +848,10 @@ function selectLuuNien(yearMeta) {
 
 // Auto-load cached Đại Hạn nếu có (chạy free, GET endpoint)
 async function tryLoadCachedDaiHan() {
-  const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(activePerson.value);
+  if (!base) return;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force: false,  // chỉ load cache, không gen mới
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force: false, ...base };  // chỉ load cache, không gen mới
     // Check cache trước qua HEAD-like: gọi với force=false, nếu cache có thì instant
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-dai-han', {
       method: 'POST',
@@ -917,23 +868,12 @@ async function tryLoadCachedDaiHan() {
 }
 
 async function loadDaiHan(force = false) {
-  const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(activePerson.value);
+  if (!base) return;
   cdkDaiHanLoading.value = true;
   cdkDaiHanError.value = null;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-dai-han', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -999,22 +939,12 @@ const currentDaiHanBranch = computed(() => {
 
 async function loadDeepInterpAll(force = false) {
   const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(person);
+  if (!base) return;
   cdkBulkLoading.value = true;
   cdkBulkError.value = null;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      force,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { force, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-toan-bo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1071,25 +1001,15 @@ async function loadDeepInterpAll(force = false) {
 // Legacy per-cung loader (giữ cho force-regen 1 cung)
 async function loadDeepInterp(branch, force = false) {
   const person = activePerson.value;
-  if (!person?.birth_datetime_local && !person?.person_key) return;
+  const base = buildCdkPersonPayload(person);
+  if (!base) return;
   const key = `${person.person_key || person.birth_datetime_local}_${branch}`;
   if (!cdkDeepInterp.value[key]) cdkDeepInterp.value[key] = { loading: false, data: null, error: null };
   const slot = cdkDeepInterp.value[key];
   slot.loading = true;
   slot.error = null;
   try {
-    const genderText = String(person?.gender || 'nam').toLowerCase();
-    const payload = {
-      branch, force,
-      ...(person.person_key
-        ? { person_key: person.person_key }
-        : {
-            birth_datetime_local: person.birth_datetime_local,
-            gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: resolvePersonTimezone(person),
-            name: person.name || 'Người',
-          }),
-    };
+    const payload = { branch, force, ...base };
     const resp = await fetch('/api/tu-vi/q4/cdk/luan-cung', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
