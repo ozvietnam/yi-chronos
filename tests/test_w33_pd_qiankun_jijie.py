@@ -156,7 +156,7 @@ def test_w33_domain_accuracy_and_scholarly_notes() -> None:
         "Dương 30 · Âm 34",
         "29 Quẻ Số Lệ",
         "Khôn Nguyên Thập Tính",
-        "Nữ Oa thị Địa Mẫu Kinh",
+        "Nữ Oa Thị Địa Mẫu Kinh",
         "Lô Hôi Kinh",
         "Thương Sinh",
         "Phạm Khâm",
