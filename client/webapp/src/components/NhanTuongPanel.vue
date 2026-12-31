@@ -24,6 +24,7 @@ import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
 import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
+import VoiceReadingPrompts from "./nhanTuong/VoiceReadingPrompts.vue";
 import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 
 const props = defineProps({
@@ -1346,6 +1347,7 @@ onBeforeUnmount(() => {
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
       <div v-show="activeChannel === 'demeanor'" class="nt-panel">
+        <VoiceReadingPrompts />
         <div class="nt-voice-bar">
           <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
             {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
@@ -1469,6 +1471,7 @@ onBeforeUnmount(() => {
               <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự (chế độ ảnh)" /></label>
             </div>
           </div>
+          <VoiceReadingPrompts />
           <div class="nt-voice-bar">
             <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
               {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
