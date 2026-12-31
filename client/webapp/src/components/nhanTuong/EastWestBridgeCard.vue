@@ -98,7 +98,7 @@ const BRIDGES = [
     id: "resonance",
     short: "Thanh âm & Hòa điệu",
     eastSource: "Lễ Ký · Nhạc Ký (~TK I TCN)",
-    eastQuote: "“Sáu sắc thái giọng buồn, vui, giận, kính, ái đều không phải bản tính bẩm sinh, mà do hoàn cảnh lay động.”",
+    eastQuote: "“Sáu sắc thái giọng buồn, vui, mừng, giận, kính, ái đều không phải bản tính bẩm sinh, mà do hoàn cảnh lay động.”",
     eastView: "Nối thẳng độ êm của giọng nói với sự tĩnh tại nội tâm; khẳng định khí huyết không đóng khung vĩnh viễn và có thể tự dưỡng bằng nhịp thở – tác phong.",
     westSource: "Hermann von Helmholtz (1895 · Dịch: Ellis)",
     westQuote: "“Hòa thanh là dòng âm liên tục, êm dịu; nghịch thanh là các xung âm cắt nhau thành nhịp gắt. Khàn giọng do niêm mạc thanh quản, không phải số phận.”",
