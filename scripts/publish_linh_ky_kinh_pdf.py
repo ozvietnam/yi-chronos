@@ -31,14 +31,15 @@ h2 { color:#806000; font-size:10.4pt; border-bottom:1px solid #e6b843;
 h3 { color:#806000; font-size:9.1pt; margin:.58em 0 .2em; break-after: avoid; }
 blockquote { border-left:3.5px solid #d9a449; background:#fff9e3;
   padding:.36em .64em; margin:.46em 0; color:#5a4a2a; }
-ul, ol { margin:.28em 0 .42em 1.25em; padding:0; }
-li { margin:.14em 0; }
+ul { margin:.28em 0 .42em 1.25em; padding:0; }
+ol { list-style: none; margin:.28em 0 .42em 0; padding:0; }
+li { margin:.16em 0; }
 table { border-collapse:collapse; width:100%; margin:.48em 0; font-size:7.3pt; table-layout: fixed; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 th, td { border:1px solid #d8d0c0; padding:.2em .26em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; font-weight:bold; }
-em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
+em { color:#446690; font-style:italic; } strong { color:#ba4d00; } strong + em { margin-left:.18em; }
 code { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Arial Unicode MS", sans-serif;
   background:#f4efe6; padding:.03em .12em; border-radius:2px; font-size:7.5pt; }
 hr { border:none; border-top:1px solid #e0d4b8; margin:.6em 0; }

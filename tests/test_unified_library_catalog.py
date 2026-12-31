@@ -239,15 +239,58 @@ def test_w01_source_id_dedup_only_merges_when_school_tags_overlap(tmp_path):
 
 
 def test_api_content_exposes_catalog_metadata_and_lexicon():
-    r = TestClient(app).get("/api/library/restored-books/trich-thien-tuy-binh-chu-nham-thiet-tieu/content")
+    r = TestClient(app).get("/api/library/restored-books/bat-tu-lac-luc-tu-tam-menh-tieu-tuc-phu-pd/content")
     assert r.status_code == 200
     body = r.json()
     assert body["status"] == "ok"
     assert body["subject_id"] == "bat_tu"
+    assert body["public_domain"] is True
+    assert body["source_license_spdx"] == "PUBLIC-DOMAIN"
     assert body["maturity_rung"] in unified_catalog.MATURITY_RUNGS
     assert isinstance(body["source_quality_rank"], int)
     assert isinstance(body["lexicon_4cot"], list)
     assert isinstance(body["homonym_warnings"], list)
+
+
+def test_copyright_wall_blocks_non_pd_books_for_guests(monkeypatch):
+    import api.auth as auth_mod
+
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: None)
+    client = TestClient(app)
+    non_pd_ids = [
+        "du-doan-tu-tru-thieu-vy-hoa",
+        "kinh-dich-tron-bo-ngo-tat-to",
+        "tu-vi-dau-so-toan-thu-vu-tai-luc",
+        "trich-thien-tuy-binh-chu-nham-thiet-tieu",
+        "campbell-your-days-are-numbered",
+    ]
+    for bid in non_pd_ids:
+        r = client.get(f"/api/library/restored-books/{bid}/content")
+        assert r.status_code == 403, f"Non-PD {bid} phải trả 403 cho khách, nhận {r.status_code}"
+
+    # /list chỉ trả sách PUBLIC-DOMAIN cho khách
+    lst = client.get("/api/library/restored-books/list").json()
+    assert lst["books"]
+    assert all(b["public_domain"] is True and b["source_license_spdx"] == "PUBLIC-DOMAIN" for b in lst["books"])
+    assert not any(b["book_id"] in non_pd_ids for b in lst["books"])
+
+    # /search không xả trích đoạn từ sách non-PD cho khách
+    srch = client.get("/api/library/restored-books/search?q=Th%C3%A1i%20Tu%E1%BA%BF&max_results=30").json()
+    pd_ids = {b["book_id"] for b in lst["books"]}
+    assert all(h["book_id"] in pd_ids for h in srch["hits"])
+    srch_tvh = client.get("/api/library/restored-books/search?q=Thi%E1%BB%87u%20V%C4%A9%20Hoa&max_results=30").json()
+    assert all(h["book_id"] in pd_ids for h in srch_tvh["hits"])
+    assert not any(h["book_id"] in non_pd_ids for h in srch_tvh["hits"])
+    assert client.get("/api/library/restored-books/search?q=Sachvui.Com&max_results=10").json()["hits"] == []
+
+    # Chủ trang vẫn đọc được toàn kho (gồm cả nhánh doc_gg có đủ public_domain & source_license_spdx)
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: {"user_id": 1, "role": "owner"})
+    r_own = client.get("/api/library/restored-books/trich-thien-tuy-binh-chu-nham-thiet-tieu/content")
+    assert r_own.status_code == 200
+    b_own = r_own.json()
+    assert "public_domain" in b_own and b_own["public_domain"] is False
+    assert "source_license_spdx" in b_own
+    assert client.get("/api/library/restored-books/list").json()["total_books"] > len(lst["books"])
 
 
 def test_path_traversal_and_invalid_page_are_blocked(tmp_path, monkeypatch):
