@@ -491,4 +491,64 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect((await mountWith("2027-02-06T00:10:00", { year: 2027, month: 1, day: 1 }, "Lập xuân", "Đinh Mùi")).txt).toBeNull();
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện lưu ý động Hỏa–Thổ / Âm can cho Vòng Trường Sinh và thực chứng tuổi khởi vận", async () => {
+    const mountWithStem = async (stem) => {
+      vi.resetModules();
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const u = String(url);
+        if (u.endsWith("/api/bat-tu/cast")) {
+          const body = {
+            bat_tu_state: {
+              ...MAU.bat_tu_state,
+              truong_sinh: {
+                ...MAU.bat_tu_state.truong_sinh,
+                day_master_stem: stem,
+                truong_sinh_start_branch: stem === "Kỷ" ? "Dậu" : (stem === "Ất" ? "Ngọ" : "Hợi"),
+              },
+            },
+          };
+          return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                   json: async () => body, text: async () => JSON.stringify(body) };
+        }
+        const duong = Object.keys(DUONG).find((d) => u.endsWith(d));
+        const payload = duong ? DUONG[duong]() : {};
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const out = {
+        tho: h.querySelector('[data-test="truong-sinh-tho-note"]')?.textContent || null,
+        am: h.querySelector('[data-test="truong-sinh-am-note"]')?.textContent || null,
+        mc: h.querySelector('[data-test="khoi-van-mcnemar-note"]')?.textContent || null,
+      };
+      a.unmount();
+      h.remove();
+      return out;
+    };
+    const ky = await mountWithStem("Kỷ");
+    expect(ky.tho).toContain("Hỏa–Thổ đồng cung");
+    expect(ky.tho).toContain("12/12");
+    expect(ky.am).toBeNull();
+    expect(ky.mc).toContain("37/55");
+    expect(ky.mc).toContain("48/55");
+    expect(ky.mc).toContain("0,019");
+    expect(ky.mc).toContain("31,28%");
+    const at = await mountWithStem("Ất");
+    expect(at.tho).toBeNull();
+    expect(at.am).toContain("0,00%–1,20%");
+    expect(at.am).toContain("46,65%");
+    const giap = await mountWithStem("Giáp");
+    expect(giap.tho).toBeNull();
+    expect(giap.am).toBeNull();
+    expect(giap.mc).toContain("11 tuổi");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
