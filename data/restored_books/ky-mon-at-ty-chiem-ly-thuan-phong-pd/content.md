@@ -25,7 +25,7 @@ Toàn thư được đặt tên là **«Ất Tỵ Chiêm»** theo phép tính *T
 - **Quyển 1–3 (Thiên 1–21):** Thiên Tượng · Thiên Số · Thiên Chiếm · Nhật & Nhật Thực · Nguyệt Đạo · Nguyệt Vận · Nguyệt Thực · Phân Dã · Chiêm Lệ · Nhật Thìn · Chiêm Kỳ · Tu Đức · **Thiên 20 Biện Hoặc** *(nguyên bản thời cổ khuyết mất cả thiên này)* · Sử Tư.
 - **Quyển 4–6 (Thiên 22–39):** Tổng luận Ngũ Tinh · Tinh Cung · Tuế Tinh (Mộc) · Huỳnh Hoặc (Hỏa) · Điền Tinh (Thổ) · Thái Bạch (Kim) · Thìn Tinh (Thủy) vào Nhị Thập Bát Tú và Trung Ngoại Cung.
 - **Quyển 7–9 (Thiên 40–67):** Lưu Tinh · Khách Tinh · Tuệ Bột · Tạp Tinh Yêu Tinh · Khí Hậu · Vân Chiếm · Vọng Khí Đế Vương · Tướng Quân · Quân Thắng Bại · Thành Thắng Đồ Thành · Phục Binh · Bạo Binh · Chiến Trận · Đồ Mưu · Cát Hung · Cửu Thổ Dị Khí · Vân Khí nhập Tú & Cung.
-- **Quyển 10 (Thiên 68–100):** Hậu Phong 33 thiên — lưu ý nguyên bản cổ đánh số **trùng «Đệ Thất Thập Cửu (Thiên 79)» cho cả hai thiên liền nhau** (*Âm Dương Lục Tình Ngũ Âm Lập Thành* và *Ngũ Âm Hình Đức Nhật Thần Sở Thuộc Lập Thành*), nối thẳng sang *Thiên 80* cho đến *Thiên 100 Tạp Chiếm Vương Hầu Công Khanh Nhị Thiên Thạch Xuất Nhập*.
+- **Quyển 10 (Thiên 68–100):** Hậu Phong **33 số hiệu** *(tức 34 thiên thực tế)* — lưu ý nguyên bản cổ đánh số **trùng «Đệ Thất Thập Cửu (Thiên 79)» cho cả hai thiên liền nhau** (*Âm Dương Lục Tình Ngũ Âm Lập Thành* và *Ngũ Âm Hình Đức Nhật Thần Sở Thuộc Lập Thành*), nối thẳng sang *Thiên 80* cho đến *Thiên 100 Tạp Chiếm Vương Hầu Công Khanh Nhị Thiên Thạch Xuất Nhập*.
 
 ---
 
@@ -39,10 +39,10 @@ Sáu thiên mở đầu **Quyển 1** kết hợp giữa **thiên văn học th�
 - **Thiên 2 (Thiên Số) — Hiệu Đính Tuế Sai Năm Trinh Quán 3 Kỷ Sửu (629):**
 - Dẫn học thuyết **Vương Phiên** đời Ngô (*Chu thiên 365 độ 145,5/582; Bắc Cực cao 36 độ; Thượng Quy 72 độ quanh Bắc Cực; Hạ Quy 72 độ quanh Nam Cực; Trung Quy Xích Đạo; khoảng cách 1 độ = 1.406 dặm 124 bước 6 tấc 4 phân*).
 - Lý Thuần Phong đối chiếu lịch *Càn Tượng* với đo đạc thật năm **629 (Trinh Quán thứ 3 Kỷ Sửu)**: điểm **Đông Chí** đã dịch từ Đẩu 21 độ sang **Đẩu 12 độ**; **Hạ Chí** từ Tỉnh 24 sang **Tỉnh 15 độ**; **Xuân Phân** Khuê 7 độ; **Thu Phân** Chẩn 15 độ — **trung bình hơn 60 năm sai lệch 1 độ!**
-- Ông công bố phép chế **Hỗn Thiên Du Nghi** gồm *6 vòng đồng sắt lồng ghép 2 nhỏ 4 lớn* kèm ống ngắm dài 8 thước đường kính lỗ 1 tấc, và lập **Ất Tỵ Nguyên Lịch Thuật** thống nhất mẫu số **Nhật Độ Pháp = 1.340** *(Chu thiên = 365 độ 341/1340)*, chỉ trích *Trương Trụ Huyền* và *Phó Nhân Quân* về độ lệch khắc lậu Xuân Thu Phân (*50,5 khắc ngày / 49,5 khắc đêm*).
+- Ông công bố phép chế **Hỗn Thiên Du Nghi** gồm *6 vòng đồng sắt lồng ghép 2 nhỏ 4 lớn* kèm ống ngắm dài 8 thước đường kính lỗ 1 tấc, và lập **Ất Tỵ Nguyên Lịch Thuật** thống nhất mẫu số **Nhật Độ Pháp = 1.340** *(Chu thiên = 365 độ 341/1340)*, đồng thời dẫn chứng *Tượng Lịch* của *Trương Trụ Huyền* và lịch *Phó Nhân Quân* để xác nhận thực đo Xuân Thu Phân (**50,5 khắc ngày / 49,5 khắc đêm**), chứng minh giao điểm Hoàng–Xích Đạo nằm hơi chếch về phía Bắc hướng Mão–Dậu!
 - **Thiên 3 (Thiên Chiếm):** Dẫn *Hoàng Đế · Vu Hàm · Thạch · Cam · Kinh Phòng* bàn trời nứt (Dương bất túc như năm Hiếu Huệ thứ 2), mưa côn trùng, mưa thịt, mưa lông, mưa đá tiếng *Thiên Cổ* (năm Tống Tương Công đánh Hoằng), và dẫn chuyện mắt thấy năm *Nhân Thọ thứ 4 Giáp Tý* đời Tùy ở Thiểm Châu trời mưa hoa vàng bạc khiến kẻ nịnh tâu điềm lành mà sau sinh loạn Dương Lượng.
 - **Thiên 4 (Nhật Chiếm) & Bảng Bóng Khuê · 12 Ống Luật:** Lập bảng chuẩn **24 Tiết Khí** từ *Đông Chí bóng dài 1 trượng 3 thước (Huỳnh Chung 9 tấc)* đến *Hạ Chí bóng 1 thước 5 tấc (Nhuy Tân 6 tấc 26/81)*, kết hợp phép *chôn 12 ống trúc tro lau phủ lụa (Hậu Khí)* và chê trách thẳng thừng hai sử quan đương triều là **Phó Nhân Quân · Tiết Di** ngồi ăn lương mà không đo bóng luật!
-- **Thiên 5 (Nhật Nguyệt Bàng Khí) & Thiên 6 (Nhật Thực):** Phân loại **14 hình khí cạnh Mặt Trời Mặt Trăng**: *1. Quán · 2. Đới · 3. Nhĩ · 4. Bão · 5. Bối · 6. Quyết · 7. Trực · 8. Giao · 9. Đề · 10. Anh Nữu Thừa Lý · 11. Vận · 12. Phụ · 13. Kích · 14. Cách*; giải thích *Bạc Thực* (âm khí ép Mặt Trời không vào ngày Sóc), chứng minh cảm ứng tự nhiên bằng **Dương Toại (gương đồng lấy lửa) · Phương Chư (gương lấy sương nước) · Gió Đông dậy rượu tràn**, và quy định lễ *đánh trống linh đài mặc áo thâm đeo Xích Trích* trợ Dương khi Nhật thực.
+- **Thiên 5 (Nhật Nguyệt Bàng Khí) & Thiên 6 (Nhật Thực):** Phân loại **14 hình khí cạnh Mặt Trời Mặt Trăng**: *1. Quán · 2. Đới · 3. Nhĩ · 4. Bão · 5. Bối · 6. Quyết · 7. Trực · 8. Giao · 9. Đề · 10. Anh Nữu Thừa Lý · 11. Vận · 12. Phụ · 13. Kích · 14. Cách*; giải thích *Bạc Thực* (âm khí ép Mặt Trời không vào ngày Sóc), chứng minh cảm ứng tự nhiên bằng **Dương Toại (gương đồng lấy lửa) · Phương Chư (gương lấy sương nước) · Gió Đông dậy rượu tràn**, và quy định lễ *đánh trống linh đài mặc tố phục (áo trắng giản lễ) đeo Xích Trích* trợ Dương khi Nhật thực.
 
 ---
 
@@ -67,7 +67,7 @@ Sáu thiên mở đầu **Quyển 1** kết hợp giữa **thiên văn học th�
 
 <!-- page 4 -->
 
-## Quyển 3 (Thiên 15–21) · 12 Thứ Phân Dã, 34 Thuật Ngữ Chiêm Lệ & Đạo Đức Sử Quan
+## Quyển 3 (Thiên 15–21) · 12 Thứ Phân Dã, 62 Thuật Ngữ Chiêm Lệ & Đạo Đức Sử Quan
 
 **Quyển 3** là xương sống **phương pháp luận** nối thiên văn cổ sang chiêm biến địa lý và tu dưỡng người làm sử quan:
 
@@ -88,10 +88,10 @@ Sáu thiên mở đầu **Quyển 1** kết hợp giữa **thiên văn học th�
 | **Thuần Hỏa (Ngọ)** | **Liễu · Tinh · Trương** | Liễu 9 → Trương 16 | Liễu 5 / Liễu 3 | **Chu** *(Tam Hà)* |
 | **Thuần Vĩ (Tỵ)** | **Dực · Chẩn** | Trương 17 → Chẩn 11 | Trương 13 / Trương 12 | **Sở** *(Kinh Châu)* |
 
-- **Thiên 16 (Chiêm Lệ) — Định Nghĩa Chuẩn 34 Thuật Ngữ Quan Sát Thiên Văn:** Phân ranh giới tuyệt đối rành mạch tránh lẫn lộn của người học sau:
-- **Nhật Nguyệt:** *Thực (ăn khuyết có giao đạo) · Bạc (sát không giao đạo) · Đấu (rời lại hợp) · Hôn · Minh · Tinh Nguyệt Đồng Quang · Tinh Nguyệt Tương Thực*.
-- **Vận Động & Tương Tác Hành Tinh:** *Biến · Động · Mang (tia nhọn) · Giác (sừng dài hơn Mang) · Hỷ · Nộ · Nghịch (đi Tây) · Thuận (đi Đông) · Trì · Tật · Xuất · Nhập · Hợp (cùng một tú hòa hợp) · Hội (nghịch thuận gặp nhau) · Tụ (từ 3 sao trở lên) · Tòng · Ly · Tỉ · Doanh (vượt xá) · Súc (lùi xá) · Xá (đi chậm trong tú) · Túc (đi thẳng qua) · Cư (cát tinh đậu lại sáng nhuận) · Lưu (hung tinh dừng tác loạn)*.
-- **Khoảng Cách Phạm Xâm:** **Kinh Thiên** *(Thái Bạch sáng giữa Ngọ)*; **Thủ** *(ở cạnh giữ lâu)*; **Trung**; **Thừa** *(từ trên đè xuống)*; **Phạm** *(dưới 7 tấc, riêng Kim + Trăng tính 1 thước)*; **Xâm** *(lớn ép nhỏ)*; **Lăng** *(nhỏ phạm lớn)*; **Để · Xúc · Kinh · Lịch · Quán · Thích · Ma · Mỹ · Yểm · Câu · Tị · Tẫn Mẫu**.
+- **Thiên 16 (Chiêm Lệ) — Định Nghĩa Chuẩn 62 Định Nghĩa Thuật Ngữ** *(7 Nhật Nguyệt · 12 Liệt Tú & Cung Quan · 43 Vận Động & Phạm Xâm)*: Phân ranh giới tuyệt đối rành mạch tránh lẫn lộn của người học sau:
+- **Nhật Nguyệt (7):** *Thực (ăn khuyết có giao đạo) · Bạc (sát không giao đạo) · Đấu (rời lại hợp) · Hôn · Minh · Tinh Nguyệt Đồng Quang · Tinh Nguyệt Tương Thực*.
+- **Liệt Tú · Ngũ Vĩ & Cung Quan (12):** *Biến · Động · Mang (tia nhọn) · Giác (sừng dài hơn Mang) · Hỷ · Nộ · Đại · Tiểu · Tồn · Vong* và *Sơ Sách (tán rời) · Hợp Tụ (tập hợp bức bách)*.
+- **Vận Động · Trạng Thái & Khoảng Cách Phạm Xâm (43 định nghĩa):** *Nghịch (đi Tây) · Thuận (đi Đông) · Trì · Tật · Bình Hành · Xuất · Nhập · Hợp (cùng một tú hòa hợp) · Hội (nghịch thuận gặp nhau) · Tụ (từ 3 sao trở lên) · Tòng · Ly · Tỷ (dời chỗ) · Doanh (vượt xá) · Súc (lùi xá) · Xá (đi chậm trong tú) · Túc (đi thẳng qua) · Cư (cát tinh đậu lại sáng nhuận) · Lưu (hung tinh dừng tác loạn)* · **Thủ** *(ở cạnh giữ lâu)* · **Kinh Thiên** *(Thái Bạch sáng giữa Ngọ)* · **Trung** *(tương xứng gây hại)* · **Thừa** *(từ trên đè xuống)* · **Phạm** *(dưới 7 tấc, riêng Kim + Trăng tính 1 thước)* · **Xâm** *(lớn ép nhỏ)* · **Lăng** *(nhỏ phạm lớn)* · **Để · Xúc · Kinh · Lịch · Quán · Thích · Ma · Mỹ · Yểm · Đấu · Đồng · Hoàn · Nhiễu · Đái · Câu · Dĩ · Tẫn Mẫu**.
 - **Thiên 17–21 (Nhật Thìn · Chiêm Kỳ · Tu Đức · Biện Hoặc · Sử Tư):** Phối 10 Can và 12 Chi thành mã địa giới (*như Tỉ Thần · Bì Táo giải đúng việc cùng ứng*); định kỳ ứng theo Hành Vượng/Khắc (*Giáp Ất 120 · Bính Đinh 80 · Mậu Kỷ 60 · Canh Tân 40 · Nhâm Quý 20 ngày*); khẳng định cốt lõi **«Nhật biến Tu Đức · Nguyệt biến Giảm Hình · Tinh biến Kết Hòa»**; ghi nhận **Thiên 20 Biện Hoặc nguyên bản đã thất lạc**; và Thiên 21 hạ bút kết án nặng nề **Viên Sung** nhà Tùy trộm văn hiến, bức hại thuật sĩ, khiến nhà Tùy mất ngôi!
 
 ---
@@ -215,7 +215,7 @@ Chặng kết thúc **Quyển 10** từ **Thiên 79 thứ hai** tới **Thiên 1
 | **Thìn · Mùi** | **Gian Tà** | Cuối Thủy cùng Mộc *(lệch)* | Gian dối, tật bệnh, lừa gạt, âm tư |
 | **Sửu · Tuất** | **Công Chính** | Kim cứng Hỏa sáng *(đoan chính)* | Báo oán thù, can gián thẳng thắn, khởi binh |
 
-- **Thiên 80–81 (Lục Tình Phong Điểu Gia Thì & Bát Phương Bạo Phong):** Phép phối tiếng chim hót giờ *Vượng · Tướng · Hưu · Phế · Tù · Tử* với 6 Tình ngày; và bảng **Bát Phong 45 Ngày** (*Quảng Mạc Bắc Khảm · Điều Phong Đông Bắc Cấn · Minh Thứ Đông Chấn · Thanh Minh Đông Nam Tốn · Cảnh Phong Nam Ly · Lương Phong Tây Nam Khôn · Xương Hạp Tây Đoài · Bất Chu Tây Bắc Càn*), xét kỹ **Tứ Thủy (Lập Xuân · Xuân Phân · Lập Hạ · Hạ Chí · Lập Thu · Thu Phân · Lập Đông · Đông Chí)** và **Bát Nghịch Phong** *(gió thổi thẳng từ quẻ đối xung tới, như Lập Hạ Tốn thổi từ Càn là Nhất Nghịch, Xuân Phân Chấn thổi từ Đoài là Bát Nghịch báo thích khách!)*.
+- **Thiên 80–81 (Lục Tình Phong Điểu Gia Thì & Bát Phương Bạo Phong):** Phép phối tiếng chim hót giờ *Vượng · Tướng · Hưu · Phế · Tù · Tử* với 6 Tình ngày; và bảng **Bát Phong 45 Ngày** (*Quảng Mạc Bắc Khảm · Điều Phong Đông Bắc Cấn · Minh Thứ Đông Chấn · Thanh Minh Đông Nam Tốn · Cảnh Phong Nam Ly · Lương Phong Tây Nam Khôn · Xương Hạp Tây Đoài · Bất Chu Tây Bắc Càn*), xét kỹ **Bát Tiết** *(Tứ Lập và Tứ Phân Chí: Lập Xuân · Xuân Phân · Lập Hạ · Hạ Chí · Lập Thu · Thu Phân · Lập Đông · Đông Chí)* và **Bát Nghịch Phong** *(gió thổi thẳng từ quẻ đối xung tới, như Lập Hạ Tốn thổi từ Càn là Nhất Nghịch, Xuân Phân Chấn thổi từ Đoài là Bát Nghịch báo thích khách!)*.
 - **Thiên 82–87 (Cung Trạch, Ngũ Nhạc Chi Âm, Giải Binh, Hãm Thành & Khách Chủ):** Định vị gia đình trong trạch khi có gió xoáy *(Tây đường = Cha, Đông đường = Mẹ, Thềm = Trưởng nam, Bếp Giếng = Nô tỳ)*; **Ngũ Nhạc chi Âm** (*Dần Mão Đông Nhạc · Tỵ Ngọ Nam Nhạc* thổi đủ 3 ngày gãy cây bay cát mới ứng lớn); **Nguyên tắc Khách – Chủ**: *Nhật Thìn là Khách · Giờ Gia Thì là Chủ*, *động trước là Khách · đứng yên là Chủ*, Vượng Tướng thắng Tù Tử!
 - **Thiên 88–100 (Bảng Quân Thần 4 Mùa & Mười Ba Thiên Ứng Dụng Cuối Sách):**
 - Lập **bảng phân Can Chi đại diện Triều Đình 4 mùa** *(như Mùa Xuân: Giáp=Thiên Tử · Dần=Hoàng Hậu · Mão=Thái Tử · Bính=Tư Đồ · Tỵ=Tư Không · Ngọ=Thái Úy · Mùi=Cửu Khanh · Sửu=Đại Tướng Quân)*.

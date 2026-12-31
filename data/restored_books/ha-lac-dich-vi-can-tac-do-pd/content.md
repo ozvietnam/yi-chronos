@@ -2,14 +2,14 @@
 
 # Dịch Vĩ · Càn Tạc Độ Toàn Tập — Trịnh Huyền Chú (Tứ Khố Toàn Thư)
 
-**Nguyên tác:** *Khâm Định Tứ Khố Toàn Thư · Chu Dịch Càn Tạc Độ (Quyển Thượng & Quyển Hạ)* · **Chú giải cổ điển:** Trịnh Huyền (*Khang Thành*, 127–200 đời Đông Hán) · **Thẩm định dị bản:** Tiền Thúc Bảo (*Kỷ Đích Đường*, Khâm Định Tứ Khố 0053) · **Thể loại:** Hà Lạc Tượng Số · Kinh Dịch Thất Vĩ & Thái Ất Cửu Cung Học
+**Nguyên tác:** *Khâm Định Tứ Khố Toàn Thư · Chu Dịch Càn Tạc Độ (Quyển Thượng & Quyển Hạ)* · **Chú giải cổ điển:** Trịnh Huyền (*Khang Thành*, 127–200 đời Đông Hán) · **Thẩm định dị bản:** Tiền Thúc Bảo (bản nhà họ Tiền đời Minh) · **Thể loại:** Hà Lạc Tượng Số · Kinh Dịch Thất Vĩ & Thái Ất Cửu Cung Học
 
 ## Vị Trí Của Càn Tạc Độ Trong Thất Vĩ & Khảo Chứng Bản Khắc Tứ Khố
 
 Trong bảy bộ **Dịch Vĩ** cổ truyền đời Hán (*Càn Tạc Độ · Kê Lãm Đồ · Biện Chung Bị · Thông Quái Nghiệm · Càn Nguyên Tự Chế Ký · Thị Loại Mưu · Khôn Linh Đồ*), **Chu Dịch Càn Tạc Độ** giữ ngôi vị mở đầu (*Càn* là cửa mở đạo Trời, *Tạc* là khơi thông đường mạch, *Độ* là khuôn phép đo lường):
 
 - **Truyền bản từ Khổng Tử sang Dịch Vĩ Hán đại:** Sách mượn lời Khổng Tử giảng giải đạo tượng số của Phục Hy dựng **Bát Quái**, Văn Vương diễn **Chu Dịch** và hệ thống **Thập Dực**, rồi qua lời chú của đại nho **Trịnh Huyền** biến thành cầu nối trực tiếp sang các môn *Quái Khí · Thái Ất Cửu Cung · Nạp Âm · Lịch Số Tứ Phân* và *Nhân Tướng Thánh Vương*.
-- **Tính trung thực của bản khắc Tứ Khố 0053:** Sử quan Tứ Khố Toàn Thư đối chiếu bản sao *Vĩnh Lạc Đại Điển* với **bản nhà họ Tiền (Tiền bản — Tiền Thúc Bảo)**, ghi rõ từng chỗ khuyết chữ nguyên thủy (*ví dụ 2 chữ và 9 ô chú giải khuyết tại bậc thứ tư trong Lục Vị*), phát hiện chỗ xô lệch thẻ tre (*Thác giản*) tại Quyển Thượng *(khiến hai đoạn bình giải Khí Âm ẩn và dịch biến 1 → 7 từng bị dời nhầm vị trí)* cùng lời hiệu đính của Trịnh Huyền ở Quyển Hạ, giúp học giả ngày nay phân biệt rạch ròi chính văn cổ và lời chỉnh lý đời Hán.
+- **Tính trung thực của bản khắc Tứ Khố:** Sử quan Tứ Khố Toàn Thư đối chiếu bản sao *Vĩnh Lạc Đại Điển* với **bản nhà họ Tiền (Tiền bản — Tiền Thúc Bảo đời Minh)**, ghi rõ từng chỗ khuyết chữ nguyên thủy (*ví dụ 2 chữ và 9 ô chú giải khuyết tại bậc thứ tư trong Lục Vị*), phát hiện chỗ xô lệch thẻ tre (*Thác giản*) tại Quyển Thượng *(khiến hai đoạn bình giải Khí Âm ẩn và dịch biến 1 → 7 từng bị dời nhầm vị trí)* cùng lời hiệu đính của Trịnh Huyền ở Quyển Hạ, giúp học giả ngày nay phân biệt rạch ròi chính văn cổ và lời chỉnh lý đời Hán.
 
 ## Ba Nghĩa Của Chữ «Dịch» (Dịch Tam Nghĩa) Theo Càn Tạc Độ
 
@@ -27,12 +27,12 @@ Mở đầu Quyển Thượng, Khổng Tử giải thích danh xưng **«Dịch�
 
 Mạch kiến trúc **Kinh Thế và Tượng Số** trong Quyển Thượng mở đầu bằng câu hỏi vì sao Phục Hy vạch **Bát Quái** để chế ngự thiên hạ: bởi *Âm Dương* là nguồn sinh hóa, lấy *Ngũ Khí* làm chất liệu, và giao cho **8 quẻ đơn chia đều vòng năm 360 ngày** làm nhịp vận hành:
 
-- **Bát Quái Phân Phối Tám Phương & Tiết Tháng (45 Ngày Mỗi Quái):** Trịnh Huyền chú rõ *8 quẻ trị tám phương, mỗi quẻ nắm 45 ngày, nhân 8 thành 360 ngày tròn một tuế* theo hệ số thứ tự cổ:
-- **Chấn** số **2** · **Tốn** số **4** · **Ly** số **5** · **Khôn** số **6** · **Đoài** số **8** · **Càn** số **10** · **Khảm** số **11** · **Cấn** số **12**.
+- **Bát Quái Phân Phối Tám Phương & Tháng Âm Lịch (45 Ngày Mỗi Quái):** Chính văn Khổng Tử dạy rõ *một tuế 360 ngày, 8 quẻ trị tám phương, mỗi quẻ nắm 45 ngày*, sắp xếp theo **vị trí tháng Âm lịch** tương ứng:
+- **Chấn** *(tháng 2)* · **Tốn** *(tháng 4)* · **Ly** *(tháng 5)* · **Khôn** *(tháng 6)* · **Đoài** *(tháng 8)* · **Càn** *(tháng 10)* · **Khảm** *(tháng 11)* · **Cấn** *(tháng 12)*.
 - **Nhịp Tiệm Chuyển Bốn Quẻ Góc (Tứ Duy):** **Cấn** khởi tiệm ở *Tháng Giêng*, **Tốn** tiệm ở *Tháng Ba*, **Khôn** tiệm ở *Tháng Bảy*, **Càn** tiệm ở *Tháng Chín* — giữ bốn mốc chuyển mùa Đông sang Xuân, Xuân sang Hạ, Hạ sang Thu, Thu sang Đông!
-- **Quy Luật Dương Thủy Ở Hợi Hình Sửu — Âm Thủy Ở Tỵ Hình Mùi:**
-- **Càn thuộc Tây Bắc (Hợi · Tuất):** Dương thủy sinh từ phương Bắc Hợi, hình tại Sửu, hợp khí Tây Bắc Càn để nuôi vạn vật nảy sinh trong sương lạnh.
-- **Khôn thuộc Tây Nam (Thân · Mùi):** Âm thủy khởi từ phương Tỵ, hình tại Mùi, hợp khí Tây Nam Khôn để thu liễm thành quả mùa Hạ sang Thu.
+- **Quy Luật Dương Khởi Thủy Ở Hợi Hình Sửu — Âm Khởi Thủy Ở Tỵ Hình Mùi:**
+- **Càn thuộc Tây Bắc (Hợi · Tuất):** Khí Dương **khởi thủy** *(bắt đầu)* tại **Hợi**, sinh tại Tý, thành **hình tại Sửu**, giữ ngôi chủ khởi ở Tây Bắc.
+- **Khôn thuộc Tây Nam (Thân · Mùi):** Khí Âm **khởi thủy** *(bắt đầu)* tại **Tỵ**, sinh tại Ngọ, thành **hình tại Mùi**, giữ đức bề tôi khiêm nhu đứng đúng ngôi chính hình ở Tây Nam.
 - **Bát Quái Phối Ngũ Khí & Ngũ Thường (Đạo Đức Trong Không Gian):** Càn Tạc Độ gắn chặt từng quẻ đơn với **Ngũ Thường** của Nho gia qua trung gian **Ngũ Phương & Ngũ Khí**:
 
 | Quẻ / Phương | Hành & Khí | Đức Ngũ Thường | Cơ Chế Vận Hành Theo Chú Giải Trịnh Huyền |
@@ -85,7 +85,7 @@ Nửa sau **Quyển Thượng** chuyển trọng tâm từ vũ trụ luận sang
 - **Khảo Sử Chu Dịch Trong Càn Tạc Độ (Ký Tế · Đế Ất · Chu Phất – Xích Phất):**
 - **Ký Tế Cửu Tam:** *Cao Tông phạt Quỷ Phương tam niên khắc chi* — khen vua Ân Cao Tông (Vũ Đinh) đánh dẹp bền bỉ.
 - **Thái Cửu Ngũ & Quy Muội Lục Ngũ («Đế Ất quy muội»):** Càn Tạc Độ khẳng định **Đế Ất ở đây chính là vua Thành Thang** (đời Ân chất phác đặt tên con theo Can ngày sinh là ngày Ất, không kỵ trùng tên ông cha như đời Chu nên *Thượng Thư* có đến **6 đời vua nhà Ân cùng gọi Đế Ất** mà không hại gì).
-- **Khốn Cửu Nhị («Chu Phất phương lai») & Cửu Ngũ («Khốn vu Xích Phất»):** Chú rõ **Chu Phất** là đai phục tế tự của *Chư hầu · Đại phu*, còn **Xích Phất** là đai phục của *Thiên Tử* — phân định ranh giới lễ nghi trong quẻ Khốn!
+- **Khốn Cửu Nhị («Chu Phất phương lai») & Cửu Ngũ («Khốn vu Xích Phất»):** Chú rõ **Chu Phất** là đai phục của *Thiên Tử · Tam Công · Cửu Khanh* *(Văn Vương có đức Đại Nhân ở hào Cửu Nhị sắp nhận mệnh hưng Chu)*, còn **Xích Phất** là đai phục ban cho *Chư hầu · Đại phu* *(hào Cửu Ngũ ví Văn Vương còn ở ngôi Chư hầu chịu ách Trụ Vương)* — phân định ranh giới lễ nghi và thứ bậc trong quẻ Khốn!
 
 ---
 
@@ -100,7 +100,7 @@ Mở đầu **Quyển Hạ**, **Chu Dịch Càn Tạc Độ** trình bày đoạ
 - **Chiều Âm Hành (Khởi Từ Chính Nam Ly Ở Hạ Chí Ngọ):** Ly (**9**) → Cấn (**8**) → Đoài (**7**) → Càn (**6**) → *hồi nghỉ ở Trung Ương (**5**)* → Tốn (**4**) → Chấn (**3**) → Khôn (**2**) → Khảm (**1**).
 - **Cơ Sở Của Số 15 Trong Chú Giải Trịnh Huyền:**
 - Đặt theo Lạc Thư Cửu Cung, hai cung đối diện cộng hai đầu luôn bằng **10**, đi qua Trung Ương **5** thành tổng **15**: hàng ngang trên *(4 + 9 + 2 = 15)*, hàng giữa *(3 + 5 + 7 = 15)*, hàng dưới *(8 + 1 + 6 = 15)*, ba cột dọc và hai đường chéo *đều tròn 15*.
-- Trong chú giải đặc sắc tại đoạn này, **Trịnh Huyền** ví lộ trình **6 + 8 + 7 + 9** và các cặp số như sự nối tiếp cha mẹ con cái trong gia đạo (*Khảm sinh dưỡng · Khôn nối · Chấn trưởng · Tốn từ họ khác về làm dâu · Càn dạy · Đoài – Cấn hợp hóa*), giải thích tại sao **Ngũ Âm · Lục Luật · Thất Túc** đều từ **Thái Ất Cửu Cung** mà phát sinh!
+- Trong chú giải đặc sắc tại đoạn này, **Trịnh Huyền** đối chiếu các cung **Càn (6) → Đoài (7) → Cấn (8) → Ly (9)** *(tương sinh qua hai cặp số đối chiếu 6 · 8 · 7 · 9)* ví như sự nối tiếp cha mẹ con cái trong gia đạo (*Khảm sinh dưỡng · Khôn nối · Chấn trưởng · Tốn từ họ khác về làm dâu · Càn dạy · Đoài – Cấn hợp hóa*), giải thích tại sao **Ngũ Âm · Lục Luật · Thất Túc** đều từ **Thái Ất Cửu Cung** mà phát sinh!
 
 | Vị Trí Cung | Số Lạc Thư | Quái Vị | Hành Dương (Khởi Tý) | Hành Âm (Khởi Ngọ) |
 | :--- | :---: | :--- | :--- | :--- |
@@ -148,7 +148,7 @@ Chặng giữa **Quyển Hạ** ghi chép phép **Lịch Pháp Tứ Phân Lịch
 - **Hào đương Nguyệt:** **3.609.600 tháng** *(trong đó có 107.520 tháng nhuận)* chia 384 hào = đúng **9.400 chu kỳ** *(bản khắc cổ ghi sót số tại câu cuối chữ nhật, phép chia 3.609.600 ÷ 384 = 9.400 kiểm chứng rành mạch)*!
 - **Chiết đương Nhật:** **106.594.560 ngày** chia 11.520 chiết = đúng **9.253 chu kỳ**!
 - **Định Mốc Lịch Sử Chu Văn Vương Thụ Mệnh:** Bản kinh ghi từ *Thiên Nguyên* tích đến lúc **Tây Bá Xương (Chu Văn Vương) thụ Lạc Thư** là **2.759.280 năm**, đúng vào **năm thứ 29 của Bộ Mậu Ngọ** (*khi đó mới đánh Sùng Hầu · dựng Linh Đài · cải chính sóc · xưng vương hiệu*).
-- **Tam Thống Sắc Rồng Rắn (Long Xà Xích · Hắc · Bạch Chính):** Cuối phần lịch, sách nêu phép **31.920 năm Dịch Tính 32 Kỷ** *(dị bản ghi 42 Quỹ)* và hệ thống ba màu Chính Sóc thay triều (*Long Xà Xích Chính · Hắc Chính · Bạch Chính* — ứng với *Xích Phủ · Hắc Phủ · Bạch Phủ* của ba nhà Hạ · Ân · Chu!).
+- **Tam Thống Sắc Đầu Rồng Rắn (Nhân · Địa · Thiên Chính):** Cuối phần lịch, sách nêu phép **31.920 năm Dịch Tính 32 Kỷ** *(dị bản ghi 42 Quỹ)* và điềm rồng rắn đổi sắc đầu ứng ba chính sóc thay triều (**Đầu Đen là Nhân Chính · Đầu Trắng là Địa Chính · Đầu Đỏ là Thiên Chính**)!
 
 ---
 
@@ -186,7 +186,7 @@ Phép dự báo **tai ương thời đại (Thủy · Hạn · Binh · Cơ)** v�
 | **Nhâm · Quý** | **Thủy (Lũ Lụt)** | Thủy tai tràn bờ, sạt lở đê điều |
 
 - **Điềm Lành Sông Hoàng Hà · Sông Lạc & Thần Xà Khi Thánh Nhân Xuất Thế:**
-- **Hà Thanh Tam Nhật (Hoàng Hà trong 3 ngày):** Trước đổi màu **Xanh** *(3 ngày)* → **Đỏ** *(4 ngày)* → **Đen** → **Vàng**; tiếp theo nước sông Lạc ấm lên 9 ngày (*Lạc Thủy Ôn Cửu Nhật*) và *Thần Xà xuất hiện đổi đủ 4 sắc Xanh · Đỏ · Đen · Vàng trong 2 ngày* — báo điềm bậc Thánh Nhân ra đời chấn hưng văn hóa!
+- **Hà Thanh Tam Nhật (Hoàng Hà trong 3 ngày → Xanh 4 ngày → Đỏ · Đen · Vàng mỗi sắc 3 ngày):** Theo *Càn Tạc Độ*, khi thánh vương trị bình thì nước **Hoàng Hà trong 3 ngày**, đổi **Xanh 4 ngày**, rồi lần lượt chuyển **Đỏ 3 ngày · Đen 3 ngày · Vàng 3 ngày** mới hiện Hà Đồ; tiếp theo **nước sông Lạc ấm lên 9 ngày rồi sau 5 ngày biến đủ 5 sắc huyền hoàng** (*Lạc Thủy Ôn Cửu Nhật*) và **Thần Xà không sừng xuất hiện trong nước đổi sắc mỗi chặng 2 ngày** (**Trong 2 ngày · Trắng 2 ngày · Đỏ 2 ngày · Đen 2 ngày · Vàng 2 ngày**) — báo điềm bậc Thánh Nhân ra đời tiếp nhận Hà Đồ Lạc Thư!
 - **Học Thuyết Ngũ Đức Chung Thủy (Mỗi Đức 304 Năm × 5 = 1.520 Năm = 1 Bộ Thủ):** Khác với *Trâu Diễn* bàn Ngũ Đức tương khắc chung chung, **Càn Tạc Độ** quy thành chu kỳ toán học chính xác **304 năm (= 4 Kỷ 76 năm)** cho mỗi Đức, cộng **111.036 ngày** chia **60 Giáp dư 36 ngày** — cứ mỗi Đức tiến 36 ngày trong vòng Lục Thập Hoa Giáp, đủ năm Đức tròn **1.520 năm (= 1 Bộ Thủ)**:
 - **Giáp Tý:** Khởi **Mộc Đức** (hành mùa Xuân).
 - **Canh Tý:** Chuyển **Kim Đức** (hành mùa Thu).
@@ -213,7 +213,7 @@ Trang kết thúc của **Chu Dịch Càn Tạc Độ** mở ra hai di sản hi�
 | **Quẻ Quải (Tháng 3)** | **Thăng Cốt · Lý Văn** | Xương sống dâng thẳng, đường vân chân lạ *(tướng Hậu Tắc)* |
 | **Quẻ Cấu (Tháng 5)** | **Nhĩ Tam Lậu · Túc Lý Vương** | Ba lỗ tai hay vành tai thông suốt, gót chân có chữ Vương |
 | **Quẻ Độn (Tháng 6)** | **Nhật Giác Liên Lý** | Hai xương Nhật Giác nối liền nhau thanh tú |
-| **Quẻ Bĩ (Tháng 7)** | **Nhị Hiếu Văn** | Đường văn tốt đẹp đôi tầng trên lòng tay hay thân |
+| **Quẻ Bĩ (Tháng 7)** | **Nhị Hảo Văn** | Đường văn tốt đẹp đôi tầng trên lòng tay hay thân |
 | **Quẻ Quan (Tháng 8)** | **Xuất Chuẩn Hổ** | Sống mũi cao thẳng như hổ phục nhìn xa |
 | **Quẻ Bác (Tháng 9)** | **Trùng Đồng Minh Lịch Nguyên** | Hai con ngươi đôi (*Trùng Đồng* như Đế Thuấn), thông suốt lịch số |
 
