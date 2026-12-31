@@ -197,8 +197,8 @@ def test_w91_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "Hoàng Tông Hy",
-        "61.187",
-        "3.542",
+        "61.075",
+        "3.528",
         "Thất tượng chính thống",
         "Tứ ngụy tượng",
         "Thương Long",
