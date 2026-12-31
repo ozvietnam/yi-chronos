@@ -1,8 +1,8 @@
-# 19 — Nghiệm thu mốc 56 PR `decisions/0051`: 5/5 PDF nhúng A5 (202 trang) & 4/4 sơ đồ SVG sạch tràn chữ
+# 19 — Nghiệm thu mốc 57 PR `decisions/0051`: 5/5 PDF nhúng A5 (202 trang) & 4/4 sơ đồ SVG sạch tràn chữ
 
 **Cập nhật:** 31/12/2026 · **Nền tảng:** `decisions/0049` (chỉ cổ bản trước năm 1912) · `decisions/0051` (Chủ Sản Phẩm Viện Nhân Tướng Thực Chứng).
 
-## 1. Bảng 8 Pull Request đã gộp nối tiếp sau mốc 48 (`#622 → #642`, nâng tổng lên **56 PR** `decisions/0051`)
+## 1. Bảng 8 Pull Request đã gộp sau `#622` (mốc 48): `#632 → #642` (nâng tổng lên **56 PR** `decisions/0051`)
 
 | Đợt | PR | Mã gộp | Nội dung | Kiểm chứng |
 |---|---|---|---|---|
@@ -17,15 +17,15 @@
 
 *(Đang chờ CI xanh trên bản đã kiểm toán `ĐẠT`: `#644` — gia cố `X-Content-Type-Options: nosniff` và `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'` cho `/api/nhan-tuong/svg/{kind}` và 3 cổng `POST`.)*
 
-## 2. Tổng kiểm kê 5/5 ấn phẩm PDF A5 nhúng sẵn trong Docker (**202 trang · 4.748.161 B**)
+## 2. Tổng kiểm kê 5/5 ấn phẩm PDF A5 nhúng sẵn (**202 trang · 4.748.161 B · 65 chuyên khảo `index_12_tang.json`**)
 
 | # | Ấn phẩm | Tệp nhúng (`data/published/`) | Trang A5 | Dung lượng | `index_12_tang.json` |
 |---|---|---|---|---|---|
-| 1 | *Băng Giám · Tâm Tướng · Tuân Tử* | `nhan-tuong-bang-giam-co-dien-v1.0.pdf` | 34 | 1.454.885 B | Có (`11` mục) |
-| 2 | *Ma Y · Toàn Biên · Thái Thanh* | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | 78 | 1.479.730 B | Có (`6` chương) |
-| 3 | *Nhân Luân Đại Thống Phú (Tứ Khố)* | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | 34 | 472.766 B | Có (`10` phần nguyên văn `oldid=762464/762468`) |
-| 4 | *Thiết Quan Đao & Hứa Phụ* | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | 28 | 1.083.386 B | Có (`20` mục) |
-| 5 | *Cheiro & Galton (1892)* | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | 28 | 257.394 B | Có (`13` chương + 3 kiểm định) |
+| 1 | *Băng Giám · Tâm Tướng · Tuân Tử* | `nhan-tuong-bang-giam-co-dien-v1.0.pdf` | 34 | 1.454.885 B | Có (`10` chuyên khảo) |
+| 2 | *Ma Y · Toàn Biên · Thái Thanh* | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | 78 | 1.479.730 B | Có (`7` chuyên khảo) |
+| 3 | *Nhân Luân Đại Thống Phú (Tứ Khố)* | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | 34 | 472.766 B | Có (`10` chuyên khảo nguyên văn `oldid=762464/762468`) |
+| 4 | *Thiết Quan Đao & Hứa Phụ* | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | 28 | 1.083.386 B | Có (`20` chuyên khảo) |
+| 5 | *Cheiro & Galton (1892)* | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | 28 | 257.394 B | Có (`18` chuyên khảo: `2` gốc + `13` Galton + `3` kiểm định) |
 
 ## 3. Ghi chú kỹ thuật phát hiện & xử lý
 - Cả 4 sơ đồ giải phẫu SVG (`tam-dinh-ngu-quan.svg`, `thap-hinh-khi-than-tam.svg`, `long-ban-tay-cheiro.svg`, `ba-ho-van-tay-galton.svg`) đã được kiểm trực tiếp bằng ảnh render WeasyPrint: **0 tràn viền, 0 chồng chữ, 0 màu tím AI, 0 mã máy nội bộ**.
