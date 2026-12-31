@@ -6001,7 +6001,6 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
         return {"status": "not_found"}
     d = cleaned[0]
     d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
-    d["mentioned_in_passages"] = _dec(d["mentioned_in_passages"], [])
     return {"status": "ok", "concept": d}
 
 

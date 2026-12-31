@@ -240,6 +240,41 @@ def test_yi_wiki_cau_chu_case_studies_and_concepts_sanitized() -> None:
     assert [c["concept_id"] for c in filtered] == [1]
     assert "mentioned_in_passages" not in filtered[0]
 
+    # Kiểm tích hợp đường HTTP /api/yi-wiki/concepts/by-name (không được KeyError 500 sau khi pop mentioned_in_passages).
+    fake_by_name_conn = MagicMock()
+    fake_by_name_conn.execute.return_value.fetchone.return_value = {
+        "concept_id": 1,
+        "canonical_vi": "Quẻ Càn",
+        "aliases": '["Càn vi Thiên"]',
+        "short_note": "Thuần dương.",
+        "mentioned_in_passages": '["thieu-khang-tiet-tq:p1"]',
+    }
+
+    @contextmanager
+    def _fake_bn_cm():
+        yield fake_by_name_conn
+
+    fake_bn_store = MagicMock()
+    fake_bn_store._conn = _fake_bn_cm
+    with patch("engine.yi_wiki.get_store", return_value=fake_bn_store):
+        rbn = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Quẻ Càn"})
+    assert rbn.status_code == 200
+    assert rbn.json()["status"] == "ok"
+    assert rbn.json()["concept"]["aliases"] == ["Càn vi Thiên"]
+    assert "mentioned_in_passages" not in rbn.json()["concept"]
+
+    fake_by_name_conn.execute.return_value.fetchone.return_value = {
+        "concept_id": 2630,
+        "canonical_vi": "Câu chú 1",
+        "aliases": "[]",
+        "short_note": "★ DI NGÔN: 'Gió không gãy.'",
+        "mentioned_in_passages": "[]",
+    }
+    with patch("engine.yi_wiki.get_store", return_value=fake_bn_store):
+        rbn_priv = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Câu chú 1"})
+    assert rbn_priv.status_code == 200
+    assert rbn_priv.json() == {"status": "not_found"}
+
     fake_conn = MagicMock()
     fake_conn.execute.return_value.fetchall.return_value = [
         {"case_id": 1, "inputs_recorded": "{}", "source_book": "Mai Hoa Dịch Số (VN) trang 64-66"},
