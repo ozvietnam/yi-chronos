@@ -9,6 +9,9 @@ import fitz
 ROOT = Path(__file__).resolve().parents[2]
 BOOK_ID = "ky-mon-luc-nham-dai-toan-quyen-1-2-pd"
 REL_PDF = "data/published/luc-nham-dai-toan-quyen-1-2-v1.0.pdf"
+_CJK_RE = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U0003134a\U0001d300-\U0001d35f]"
+)
 
 
 def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
@@ -22,7 +25,7 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
     assert pdf_path.stat().st_size > 150_000
 
     doc = fitz.open(pdf_path)
-    assert len(doc) == 36
+    assert len(doc) == 34
     full_text_parts: list[str] = []
     fonts_used: set[str] = set()
     for idx, page in enumerate(doc, 1):
@@ -32,12 +35,12 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
         full_text_parts.append(text)
         for f in page.get_fonts():
             fonts_used.add(f[3])
-        if idx >= 4:
+        if idx >= 3:
             max_blk_w = max(
                 (b[2] - b[0] for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()),
                 default=0.0,
             )
-            assert max_blk_w >= (380.0 if idx == 8 else 500.0), f"Trang {idx} bị bó hẹp: {max_blk_w}"
+            assert max_blk_w >= (380.0 if idx == 7 else 500.0), f"Trang {idx} bị bó hẹp: {max_blk_w}"
             assert len(text.strip()) >= 1500, f"Trang {idx} quá thưa: {len(text.strip())}"
 
         for bl in page.get_text("rawdict")["blocks"]:
@@ -59,6 +62,7 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
 
     full_text = "\n".join(full_text_parts)
     assert not any("LastResort" in fn or "Times" in fn or "PingFang" in fn for fn in fonts_used)
+    assert not _CJK_RE.search(full_text), "Không để chữ Hán trên bản PDF thuần Việt"
     for forbidden in (
         r"\*",
         r":\s*-\s+",

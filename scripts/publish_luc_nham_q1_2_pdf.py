@@ -23,7 +23,7 @@ CSS = """
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
-  color:#2b2b2b; line-height:1.39; font-size:8.18pt; text-align:left; }
+  color:#2b2b2b; line-height:1.37; font-size:8.12pt; text-align:left; }
 h1 { color:#ba4d00; font-size:12.4pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.13em; margin:.74em 0 .26em; break-after: avoid; }
 h2 { color:#806000; font-size:9.9pt; border-bottom:1px solid #e6b843;
@@ -44,7 +44,7 @@ code { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothi
 hr { border:none; border-top:1px solid #e0d4b8; margin:.48em 0; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { color:#ba4d00; font-size:13.2pt; border-bottom:2px solid #ba4d00; }
-#TOC ul { list-style:none; padding-left:1em; line-height:1.22; font-size:7.35pt; }
+#TOC ul { list-style:none; padding-left:1em; line-height:1.06; font-size:6.55pt; }
 #TOC > ul { padding-left:0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:1.0em; padding-top:.44em; border-top:1px solid #d9c89a;
@@ -76,6 +76,9 @@ def _clean_md(raw: str) -> str:
     txt = re.sub(r":\*\*([^\s*])", r":** \1", txt)
     fixed_lines: list[str] = []
     for ln in txt.splitlines():
+        m_h3 = re.match(r"^###\s+(.+)$", ln)
+        if m_h3 and len(m_h3.group(1)) > 110:
+            ln = m_h3.group(1)
         if (re.match(r"^>\s+\*[^*]", ln) and ln.rstrip().endswith("*")) or re.search(
             r"(?<!\*)\*[^*\n]+\*\([^)\n]+\)\*[^*\n]*\*(?!\*)", ln
         ):
