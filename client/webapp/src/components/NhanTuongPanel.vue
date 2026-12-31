@@ -31,6 +31,7 @@ import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
 import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
 import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
 import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
+import { PDF_CATALOG } from "./nhanTuong/pdfCatalog.js";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -43,6 +44,18 @@ const tietKhiError = ref("");
 const monographsList = ref([]);
 const monographsLoading = ref(false);
 const monographsError = ref("");
+const pdfTradition = ref("all");
+const pdfQuery = ref("");
+const pdfEastCount = computed(() => PDF_CATALOG.filter((b) => b.tradition === "dong").length);
+const pdfWestCount = computed(() => PDF_CATALOG.filter((b) => b.tradition === "tay").length);
+const filteredPdfCatalog = computed(() => {
+  const q = pdfQuery.value.trim().toLowerCase();
+  return PDF_CATALOG.filter((b) => {
+    if (pdfTradition.value !== "all" && b.tradition !== pdfTradition.value) return false;
+    if (!q) return true;
+    return `${b.title} ${b.sub}`.toLowerCase().includes(q);
+  });
+});
 const copyStatus = ref("");
 let copyResetTimer = null;
 
@@ -1751,154 +1764,61 @@ onBeforeUnmount(() => {
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
             (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Văn Vương Quan Nhân · Trang Tử Đức Sung Phù · Mạnh Tử Ly Lâu Thượng · Luận Ngữ Thái Bá · Lễ Ký Ngọc Tảo · Quản Tử Nội Nghiệp · Tuân Tử Tu Thân · Hoài Nam Tử Tinh Thần · Lễ Ký Trung Dung · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895 · Alexander Bain 1859 · Théodule Ribot 1897 · James Sully 1902 · Edward Scripture 1902 · Angelo Mosso 1896 · Edward Titchener 1896 · William B. Carpenter 1881 · Charles S. Sherrington 1906 · Wilhelm Wundt 1902).
-            Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
+            Xem đủ {{ PDF_CATALOG.length }} bộ sách (269 chương) cùng 36 chuyên khảo chọn lọc tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 36 ấn phẩm PDF cổ điển">
-            <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
-              <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
-              <span class="nt-pdf-sub">34 tr A5 · Song ngữ Hán–Việt &amp; 11 mục phản biện</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Ma Y · Toàn Biên · Thái Thanh</span>
-              <span class="nt-pdf-sub">78 tr A5 · Song ngữ 6 chương kèm Thủy Kính Tập</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Ngọc Quản Chiếu Thần Cục</span>
-              <span class="nt-pdf-sub">27 tr A5 · Song ngữ 12 chương Tứ Khố Toàn Thư</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-nguyet-ba-dong-trung-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Nguyệt Ba Đỗng Trung Ký</span>
-              <span class="nt-pdf-sub">13 tr A5 · Cửu Thành, Thanh Âm &amp; Bảy tấc mặt</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
-              <span class="nt-pdf-sub">34 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>
-              <span class="nt-pdf-sub">28 tr A5 · Tuyển tập đạo đức &amp; 20 mục từ điển</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Cheiro &amp; Galton (1892)</span>
-              <span class="nt-pdf-sub">28 tr A5 · 13 chương vân tay &amp; 3 kiểm định hiện đại</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Charles Darwin (1872)</span>
-              <span class="nt-pdf-sub">13 tr A5 · Song ngữ Anh–Việt đối chiếu Đông–Tây</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-charles-bell-giai-phau-1844-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Charles Bell (1844)</span>
-              <span class="nt-pdf-sub">11 tr A5 · Giải phẫu cơ mặt, hô hấp &amp; mỹ học</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-lavater-pocket-1817-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Pocket Lavater (1817)</span>
-              <span class="nt-pdf-sub">9 tr A5 · Đọc phản biện ẩn dụ châu Âu cổ</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-mantegazza-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Paolo Mantegazza (1890)</span>
-              <span class="nt-pdf-sub">11 tr A5 · Bảng chữ cái biểu cảm &amp; yếu tố làm nhiễu</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-william-james-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">William James (1890)</span>
-              <span class="nt-pdf-sub">9 tr A5 · Phản hồi cơ thể – tư thế – giọng nói &amp; cảm xúc</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-duchenne-1862-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Duchenne de Boulogne (1862)</span>
-              <span class="nt-pdf-sub">9 tr A5 · Song ngữ Pháp–Việt · Nụ cười bằng mắt &amp; 4 cơ biểu cảm</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-nhan-vat-chi-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Nhân Vật Chí (~240 CN)</span>
-              <span class="nt-pdf-sub">9 tr A5 · Chín dấu hiệu, bảy sai lầm &amp; năm phép thử hành vi</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-francis-warner-1885-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Francis Warner (1885)</span>
-              <span class="nt-pdf-sub">9 tr A5 · Tư thế nghỉ, ba tầng mặt ngang &amp; ánh nhìn</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-le-ky-nhac-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Lễ Ký · Nhạc Ký (~TK I TCN)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Sáu sắc thái giọng, hơi thở &amp; dưỡng tâm</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-helmholtz-1895-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Helmholtz (1895)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Cộng hưởng khoang miệng, khàn giọng &amp; hòa thanh</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-van-vuong-quan-nhan-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Văn Vương Quan Nhân (Đại Đái)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Lục Trưng, hoàn cảnh thật &amp; giữ lời hứa nhỏ</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-alexander-bain-1859-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Alexander Bain (1859)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Biểu cảm cơ thể, tự chủ &amp; hình thành thói quen</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-trang-tu-duc-sung-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Trang Tử · Đức Sung Phù</span>
-              <span class="nt-pdf-sub">8 tr A5 · Nước tĩnh, đức bất hình &amp; vượt qua định kiến ngoại hình</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-ribot-1897-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Théodule Ribot (1897)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Đồng cảm, tổng hợp biểu cảm &amp; nhân cách bền vững</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-manh-tu-ly-lau-thuong-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Mạnh Tử · Ly Lâu Thượng</span>
-              <span class="nt-pdf-sub">8 tr A5 · Ánh mắt, nụ cười, chí thành &amp; tự soi lại mình</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-james-sully-1902-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">James Sully (1902)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Ánh mắt sáng, cơ hoành &amp; tiếng cười căng thẳng</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-luan-ngu-thai-ba-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Luận Ngữ · Thái Bá</span>
-              <span class="nt-pdf-sub">8 tr A5 · Dung mạo, sắc diện, thanh khí &amp; chữ tín</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-scripture-1902-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Edward Scripture (1902)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Hơi thở bụng–ngực, âm sắc, nhịp nghỉ &amp; mệt mỏi</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-le-ky-ngoc-tao-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Lễ Ký · Ngọc Tảo</span>
-              <span class="nt-pdf-sub">8 tr A5 · Cửu dung, ở nhà ôn hòa &amp; ngọc sắc</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-mosso-1896-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Angelo Mosso (1896)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Vi mạch da mặt, hơi thở, ánh mắt &amp; giấc ngủ</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-quan-tu-noi-nghiep-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Quản Tử · Nội Nghiệp</span>
-              <span class="nt-pdf-sub">8 tr A5 · Dáng ngay, định tâm, hơi thở &amp; sắc diện an hòa</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-titchener-1896-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Edward Titchener (1896)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Ánh mắt theo chú ý, mạch–thở &amp; nhịp cảm xúc</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-tuan-tu-tu-than-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Tuân Tử · Tu Thân</span>
-              <span class="nt-pdf-sub">8 tr A5 · Trị khí, dưỡng tâm &amp; tích lũy thói quen</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-carpenter-1881-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">William B. Carpenter (1881)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Giới hạn ảnh phẳng &amp; trí nhớ biểu cảm</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-hoai-nam-tu-tinh-than-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Hoài Nam Tử · Tinh Thần</span>
-              <span class="nt-pdf-sub">8 tr A5 · Tâm làm chủ, dưỡng thần &amp; biết nghỉ đúng lúc</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-sherrington-1906-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Charles S. Sherrington (1906)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Cân bằng động, phản xạ cơ &amp; quãng nghỉ hồi phục</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-le-ky-trung-dung-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Lễ Ký · Trung Dung</span>
-              <span class="nt-pdf-sub">8 tr A5 · Thận độc, Trung–Hòa &amp; phong thái chân thành</span>
-            </a>
-            <a href="/api/library/restored-books/nhan-tuong-wundt-1902-pd/export-pdf" target="_blank" rel="noopener noreferrer">
-              <span class="nt-pdf-title">Wilhelm Wundt (1902)</span>
-              <span class="nt-pdf-sub">8 tr A5 · Ba trục cảm xúc, ngưỡng biểu cảm &amp; phản hồi cơ</span>
+          <div class="nt-pdf-toolbar" role="search" aria-label="Lọc kệ ấn phẩm PDF">
+            <div class="nt-pdf-chips" role="group" aria-label="Lọc theo truyền thống">
+              <button
+                type="button"
+                class="nt-pdf-chip"
+                :class="{ 'is-active': pdfTradition === 'all' }"
+                :aria-pressed="pdfTradition === 'all'"
+                @click="pdfTradition = 'all'"
+              >
+                Tất cả ({{ PDF_CATALOG.length }})
+              </button>
+              <button
+                type="button"
+                class="nt-pdf-chip"
+                :class="{ 'is-active': pdfTradition === 'dong' }"
+                :aria-pressed="pdfTradition === 'dong'"
+                @click="pdfTradition = 'dong'"
+              >
+                Á Đông ({{ pdfEastCount }})
+              </button>
+              <button
+                type="button"
+                class="nt-pdf-chip"
+                :class="{ 'is-active': pdfTradition === 'tay' }"
+                :aria-pressed="pdfTradition === 'tay'"
+                @click="pdfTradition = 'tay'"
+              >
+                Phương Tây ({{ pdfWestCount }})
+              </button>
+            </div>
+            <input
+              v-model="pdfQuery"
+              type="search"
+              class="nt-pdf-search"
+              placeholder="Tìm tên sách, tác giả hoặc chủ đề…"
+              aria-label="Tìm trong kệ ấn phẩm PDF"
+            />
+          </div>
+          <div class="nt-pdf-quicklinks" :aria-label="`Tải nhanh ${PDF_CATALOG.length} ấn phẩm PDF cổ điển`">
+            <a
+              v-for="book in filteredPdfCatalog"
+              :key="book.id"
+              :href="`/api/library/restored-books/${book.id}/export-pdf`"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="nt-pdf-title">{{ book.title }}</span>
+              <span class="nt-pdf-sub">{{ book.sub }}</span>
             </a>
           </div>
+          <p v-if="!filteredPdfCatalog.length" class="nt-muted" style="margin: 6px 0 0;">
+            Chưa có ấn phẩm nào khớp từ khóa “{{ pdfQuery }}”.
+          </p>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
             <summary>Tra cứu nhanh 36 chuyên khảo cổ tịch (trích dẫn &amp; nguồn gốc)</summary>
             <p v-if="monographsLoading" class="nt-muted" style="margin: 6px 0 0;">Đang tải 36 chuyên khảo cổ tịch…</p>
@@ -2049,7 +1969,44 @@ onBeforeUnmount(() => {
 .nt-inline-toggle { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); cursor: pointer; }
 .svg-nhac-dot { fill: var(--read-vermilion-text, #f27e68); stroke: var(--read-surface, #1c1611); stroke-width: 1; }
 .svg-nhac-lbl { font-size: 8.5px; font-weight: 600; fill: var(--read-han, #e8be5a); }
-.nt-pdf-quicklinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; }
+.nt-pdf-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.nt-pdf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nt-pdf-chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nt-pdf-chip:focus-visible,
+.nt-pdf-search:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.nt-pdf-chip.is-active {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.14));
+  color: var(--read-heading, #f3e6c8);
+}
+.nt-pdf-search {
+  flex: 1 1 200px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  font-size: 0.82rem;
+}
+.nt-pdf-quicklinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
 .nt-pdf-quicklinks a {
   display: flex;
   flex-direction: column;
