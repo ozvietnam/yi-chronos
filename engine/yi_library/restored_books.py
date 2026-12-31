@@ -897,21 +897,19 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
 
 def _clean_search_snippet(raw: str) -> str:
-    """Loại bỏ chú thích HTML còn sót & ký tự Markdown thô khỏi trích đoạn tìm kiếm."""
+    """Loại bỏ chú thích HTML & ký tự Markdown thô (O(n), giữ nguyên văn có dấu '-->' thường)."""
     import re as _re
 
     s = _strip_html_comments(raw)
-    end_c = s.find("-->")
-    open_c = s.find("<!--")
-    if end_c != -1 and (open_c == -1 or end_c < open_c):
-        s = s[end_c + 3 :]
-    s = _re.sub(r"(?m)^\s*[-*_]{3,}\s*$", " ", s)
-    s = _re.sub(r"(?m)^\s*#{1,6}\s+", " ", s)
-    s = _re.sub(r"(?m)^\s*>\s?", " ", s)
-    s = _re.sub(r"\s+", " ", s)
-    s = _re.sub(r"(?:^|\s)-{3,}(?=\s|$)", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*[-*_]{3,}[ \t]*$", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*#{1,6}[ \t]+", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*>+[ \t]*", " ", s)
+    s = _re.sub(r"(?m)^[ \t]*\*[ \t]+", " ", s)
+    s = _re.sub(r"\|(?:[ \t]*:?-{2,}:?[ \t]*\|)+", " ", s)
+    s = _re.sub(r"[ \t]+", " ", s.replace("\n", " "))
+    s = _re.sub(r"(?:^|\s)\|?[ \t]*:?-{3,}:?[ \t]*\|?(?=\s|$)", " ", s)
     s = _re.sub(r"(?:^|\s)#{1,6}(?=\s|$)", " ", s)
-    s = s.replace("**", "").replace("__", "").replace("`", "")
+    s = s.replace("**", "").replace("__", "").replace("`", "").replace("*", "").replace("|", " ")
     return _re.sub(r"\s+", " ", s).strip()
 
 
