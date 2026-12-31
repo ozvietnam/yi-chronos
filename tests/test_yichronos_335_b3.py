@@ -16,7 +16,9 @@ from engine.phong_thuy.tet_xuat_hanh import gieo_que_dau_xuan
 _CLIENT = TestClient(app, raise_server_exceptions=False)
 _FORBIDDEN_MODERN = ("Chữa bệnh theo Chu Dịch", "Lý Ngọc Sơn", "Lý Kiện Dân")
 _FORBIDDEN_TB = ("Trung Châu Cổ Tịch Xuất Bản Xã", "NhâmNgọ", "CanhNgọ", "#9", "#10")
-_SIMPLIFIED_RE = re.compile(r"[运数则后卦条纹兑干时历]")
+_SIMPLIFIED_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+_SPACED_CAN_CHI_RE = re.compile(r"^\S+ \S+$")
+_SPACED_BAT_TU_RE = re.compile(r"^\S+(?: \S+){7}$")
 
 
 def test_dong_y_engines_free_of_modern_book_attribution() -> None:
@@ -38,13 +40,17 @@ def test_tet_xuat_hanh_note_has_no_markdown_stars() -> None:
 def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None:
     base = {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"}
     for ep in (
-        "dai-van-so",
-        "tien-hau-thien",
-        "tien-hau-thien-thu-so",
-        "quai-trung",
-        "luc-hao-can-chi",
-        "luu-nien-so",
+        "kao-khac",
         "bat-quai-gia-tac",
+        "dai-van-so",
+        "luu-nien-so",
+        "truoc-sau-que",
+        "tien-hau-thien",
+        "luc-hao-can-chi",
+        "tien-hau-thien-thu-so",
+        "nhat-chu-hoa-que",
+        "thap-nhi-tich",
+        "quai-trung",
         "nguyen-hoi-van-the",
     ):
         r = _CLIENT.post(f"/api/thiet-ban/{ep}", json=base)
@@ -57,8 +63,10 @@ def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None
         assert not _SIMPLIFIED_RE.search(method_val), method_val
         if "_phap" in data:
             assert not _SIMPLIFIED_RE.search(str(data["_phap"])), data["_phap"]
+        if "bat_tu" in data:
+            assert _SPACED_BAT_TU_RE.match(str(data["bat_tu"])), data["bat_tu"]
 
     dv = _CLIENT.post("/api/thiet-ban/dai-van-so", json=base).json()["dai_van"]
-    assert dv and " " in dv[0]["van"]
+    assert dv and all(_SPACED_CAN_CHI_RE.match(x["van"]) for x in dv)
     ln = _CLIENT.post("/api/thiet-ban/luu-nien-so", json=base).json()["luu_nien"]
-    assert ln and " " in ln[0]["can_chi"]
+    assert ln and all(_SPACED_CAN_CHI_RE.match(x["can_chi"]) for x in ln)
