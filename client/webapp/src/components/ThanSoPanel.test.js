@@ -312,6 +312,11 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
         target: "_blank",
         rel: "noopener noreferrer",
       },
+      {
+        href: "/api/library/restored-books/than-so-thuc-chung-tong-hop/export-pdf",
+        target: "_blank",
+        rel: "noopener noreferrer",
+      },
     ]);
     expect(host.innerHTML).not.toContain("cheiro-book-of-numbers/export-pdf");
     expect(host.innerHTML).not.toContain("campbell-your-days-are-numbered/export-pdf");
