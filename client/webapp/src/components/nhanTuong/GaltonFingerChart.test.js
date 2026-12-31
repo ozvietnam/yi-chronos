@@ -35,6 +35,42 @@ describe("GaltonFingerChart — Bảng I gốc (1892, N=5.000 ngón tay)", () =>
     host.remove();
   });
 
+  it("lọc nhấn mạnh từng họ vân (Núi/Móc/Xoáy) kèm thống kê cao nhất – thấp nhất từng bàn tay", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(GaltonFingerChart);
+    app.mount(host);
+    await nextTick();
+
+    const filters = [...host.querySelectorAll("button.gf-filter")];
+    expect(filters).toHaveLength(4);
+    expect(filters[0].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".gf-summary")).toBeNull();
+
+    // Bấm Núi (6,5%) trên Tay Phải
+    filters[1].click();
+    await nextTick();
+    expect(filters[1].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("Tay Phải · Núi: trung bình 6,0%");
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("cao nhất Ngón Trỏ (17%)");
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("thấp nhất Ngón Út (1%)");
+
+    // Chuyển sang Tay Trái vẫn giữ bộ lọc Núi và tính lại đúng (35/5 = 7,0%)
+    const leftBtn = [...host.querySelectorAll("button.gf-tab")].find((b) => b.textContent.includes("Tay Trái"));
+    leftBtn.click();
+    await nextTick();
+    expect(host.querySelector(".gf-summary")?.textContent).toContain("Tay Trái · Núi: trung bình 7,0%");
+
+    // Bấm lại nút đang chọn để quay về Tất cả
+    filters[1].click();
+    await nextTick();
+    expect(filters[0].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".gf-summary")).toBeNull();
+
+    app.unmount();
+    host.remove();
+  });
+
   it("tổng 10 ngón tay trong mã nguồn khớp tuyệt đối tổng 500 phải + 500 trái và 6,5/67,5/26,0%", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "GaltonFingerChart.vue"), "utf-8");
     const matches = [...src.matchAll(/arch:\s*(\d+),\s*loop:\s*(\d+),\s*whorl:\s*(\d+)/g)];

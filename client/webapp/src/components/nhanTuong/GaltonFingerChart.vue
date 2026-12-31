@@ -28,12 +28,14 @@ const GALTON_TABLE_I = {
 };
 
 const PATTERN_META = {
-  arch: { name: "Núi", color: "var(--read-han, #e8be5a)" },
-  loop: { name: "Móc", color: "var(--read-jade, #6fa388)" },
-  whorl: { name: "Xoáy", color: "var(--read-vermilion, #b8321f)" },
+  arch: { name: "Núi", color: "var(--read-han, #e8be5a)", totalLabel: "6,5%" },
+  loop: { name: "Móc", color: "var(--read-jade, #6fa388)", totalLabel: "67,5%" },
+  whorl: { name: "Xoáy", color: "var(--read-vermilion, #b8321f)", totalLabel: "26,0%" },
 };
 
+const PATTERN_KEYS = ["arch", "loop", "whorl"];
 const activeHand = ref("right");
+const focusPattern = ref("all");
 
 const rows = computed(() =>
   GALTON_TABLE_I[activeHand.value].map((d) => {
@@ -47,6 +49,28 @@ const rows = computed(() =>
     };
   }),
 );
+
+function segmentOpacity(row, key) {
+  if (focusPattern.value !== "all") return focusPattern.value === key ? 0.96 : 0.2;
+  return row.picked && row.picked !== key ? 0.35 : 0.92;
+}
+
+function toggleFocus(key) {
+  focusPattern.value = focusPattern.value === key ? "all" : key;
+}
+
+const focusSummary = computed(() => {
+  const key = focusPattern.value;
+  if (key === "all") return "";
+  const list = GALTON_TABLE_I[activeHand.value];
+  const sum = list.reduce((acc, row) => acc + row[key], 0);
+  const avg = (sum / list.length).toFixed(1).replace(".", ",");
+  const sorted = [...list].sort((a, b) => b[key] - a[key]);
+  const hi = sorted[0];
+  const lo = sorted[sorted.length - 1];
+  const handName = activeHand.value === "right" ? "Tay Phải" : "Tay Trái";
+  return `${handName} · ${PATTERN_META[key].name}: trung bình ${avg}% · cao nhất ${hi.label} (${hi[key]}%) · thấp nhất ${lo.label} (${lo[key]}%).`;
+});
 </script>
 
 <template>
@@ -72,24 +96,43 @@ const rows = computed(() =>
           Tay Trái
         </button>
       </div>
-      <div class="gf-legend" aria-hidden="true">
-        <span><i class="gf-dot" style="background: var(--read-han, #e8be5a)" />Núi</span>
-        <span><i class="gf-dot" style="background: var(--read-jade, #6fa388)" />Móc</span>
-        <span><i class="gf-dot" style="background: var(--read-vermilion, #b8321f)" />Xoáy</span>
+      <div class="gf-legend" role="group" aria-label="Nhấn mạnh một họ vân tay">
+        <button
+          type="button"
+          :class="['gf-filter', { 'is-active': focusPattern === 'all' }]"
+          :aria-pressed="focusPattern === 'all'"
+          @click="focusPattern = 'all'"
+        >
+          Tất cả
+        </button>
+        <button
+          v-for="key in PATTERN_KEYS"
+          :key="key"
+          type="button"
+          :class="['gf-filter', { 'is-active': focusPattern === key }]"
+          :aria-pressed="focusPattern === key"
+          @click="toggleFocus(key)"
+        >
+          <i class="gf-dot" :style="{ background: PATTERN_META[key].color }" aria-hidden="true" />
+          {{ PATTERN_META[key].name }} ({{ PATTERN_META[key].totalLabel }})
+        </button>
       </div>
     </div>
+
+    <p v-if="focusSummary" class="gf-summary" role="status" aria-live="polite">{{ focusSummary }}</p>
 
     <ul class="gf-list">
       <li v-for="r in rows" :key="r.key" class="gf-row">
         <div class="gf-row-head">
           <span class="gf-finger">{{ r.label }}</span>
-          <span v-if="r.picked" class="gf-pick">Bạn chọn: {{ r.pickedLabel }} · {{ r.pickedPct }}%</span>
+          <span v-if="r.picked && focusPattern === 'all'" class="gf-pick">Bạn chọn: {{ r.pickedLabel }} · {{ r.pickedPct }}%</span>
+          <span v-else-if="focusPattern !== 'all'" class="gf-pick">{{ PATTERN_META[focusPattern].name }}: {{ r[focusPattern] }}%</span>
           <span v-else class="gf-nums">{{ r.arch }}% / {{ r.loop }}% / {{ r.whorl }}%</span>
         </div>
         <svg class="gf-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="0" y="0" :width="r.arch" height="10" fill="var(--read-han, #e8be5a)" :opacity="r.picked && r.picked !== 'arch' ? 0.35 : 0.92" />
-          <rect :x="r.arch" y="0" :width="r.loop" height="10" fill="var(--read-jade, #6fa388)" :opacity="r.picked && r.picked !== 'loop' ? 0.35 : 0.92" />
-          <rect :x="r.arch + r.loop" y="0" :width="r.whorl" height="10" fill="var(--read-vermilion, #b8321f)" :opacity="r.picked && r.picked !== 'whorl' ? 0.35 : 0.92" />
+          <rect x="0" y="0" :width="r.arch" height="10" fill="var(--read-han, #e8be5a)" :opacity="segmentOpacity(r, 'arch')" />
+          <rect :x="r.arch" y="0" :width="r.loop" height="10" fill="var(--read-jade, #6fa388)" :opacity="segmentOpacity(r, 'loop')" />
+          <rect :x="r.arch + r.loop" y="0" :width="r.whorl" height="10" fill="var(--read-vermilion, #b8321f)" :opacity="segmentOpacity(r, 'whorl')" />
         </svg>
       </li>
     </ul>
@@ -137,12 +180,43 @@ const rows = computed(() =>
 }
 .gf-legend {
   display: flex;
-  gap: 10px;
-  font-size: 0.76rem;
-  color: var(--read-text-dim, #bfa98b);
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.gf-legend span { display: inline-flex; align-items: center; gap: 4px; }
-.gf-dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+.gf-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.gf-filter:focus-visible,
+.gf-tab:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.gf-filter.is-active {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-heading, #f3e6c8);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  font-weight: 600;
+}
+.gf-summary {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--read-surface, #1c1611);
+  border-left: 2px solid var(--read-han, #e8be5a);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.gf-dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; flex-shrink: 0; }
 .gf-list {
   list-style: none;
   margin: 0;
