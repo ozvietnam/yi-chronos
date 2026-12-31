@@ -227,7 +227,8 @@ BOOK_TITLES = {
     "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nguyệt Ba Đỗng Trung Ký — Khâm Định Tứ Khố Toàn Thư (Chín thiên cổ · Kỷ Quân đề yếu)",
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Biểu cảm Cảm xúc ở Người — Charles Darwin (1872 / ấn bản 1899 · Gutenberg #1227)",
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
-    "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater & Porta, 1817 · Gutenberg #57030)",
+    "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
+    "nhan-tuong-mantegazza-1890-pd": "Sinh lý và Biểu cảm — Paolo Mantegazza (1890 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
