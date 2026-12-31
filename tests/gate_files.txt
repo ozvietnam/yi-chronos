@@ -78,6 +78,9 @@ tests/test_display.py
 tests/test_doc_sach_gg.py
 tests/test_doc_sau_nen.py
 tests/test_doi_chieu_dieu_van.py
+tests/test_dot177_p2_cleanup.py
+tests/test_dot177_than_so_pdf_route.py
+tests/test_dot178_tu_vi_pdf_route.py
 tests/test_dot20_dong_y_and_gate_dir.py
 tests/test_dot21_hoi_tu_clash_and_dedup.py
 tests/test_dot23_tiet_khi_dy_clean.py
@@ -216,6 +219,7 @@ tests/test_solar_arc.py
 tests/test_spa_containment.py
 tests/test_sqlite_tune.py
 tests/test_startup_db_race.py
+tests/test_static_catalog_cache_headers.py
 tests/test_static_delivery.py
 tests/test_stepclock_tool.py
 tests/test_strata12_diamond_api.py
