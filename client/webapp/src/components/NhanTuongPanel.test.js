@@ -842,4 +842,14 @@ describe("NhanTuongPanel", () => {
       `${habitSteps.length - 1}/${habitSteps.length}`,
     );
   });
+
+  it("gắn ngăn SelfieDistanceLens mặc định đóng và giữ nhãn nút chính gọn 4 tầng", async () => {
+    await mountPanel();
+    const drawer = host.querySelector(".nt-selfie-drawer");
+    expect(drawer).not.toBeNull();
+    expect(drawer.open).toBe(false);
+    expect(drawer.textContent).toContain("Vì sao ảnh chụp gần làm lệch tỷ lệ mũi?");
+    const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
+    expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
+  });
 });
