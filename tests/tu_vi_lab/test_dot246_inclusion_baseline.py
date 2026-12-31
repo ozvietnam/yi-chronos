@@ -105,10 +105,19 @@ def test_edge_validation_guards_dot248() -> None:
     bad_obs = {d: (-1 if d == 1 else 10) for d in mod.DIGITS}
     with pytest.raises(ValueError, match="không được âm"):
         mod.chi_square_goodness_of_fit(bad_obs, u9)
+    # Ca âm triệt tiêu dương (tổng = 0) vẫn phải báo đúng lỗi số âm.
+    bad_cancel_obs = {d: (-10 if d == 1 else (10 if d == 2 else 0)) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.chi_square_goodness_of_fit(bad_cancel_obs, u9)
 
     q_zero = {d: (0.0 if d == 9 else 1.0 / 8.0) for d in mod.DIGITS}
     with pytest.raises(ValueError, match="D_KL"):
         mod.kl_divergence_nats(u9, q_zero)
+    p_neg = {d: (-0.1 if d == 1 else 1.1 / 8.0) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.kl_divergence_nats(p_neg, u9)
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.kl_divergence_nats(u9, p_neg)
 
     bad_neg_p = {d: (-0.1 if d == 1 else 1.1 / 8.0) for d in mod.DIGITS}
     with pytest.raises(ValueError, match="không được âm"):
@@ -118,7 +127,6 @@ def test_edge_validation_guards_dot248() -> None:
     with pytest.raises(ValueError, match="Tổng digit_probs"):
         mod.simulate_naive_flag_rates(bad_sum_p, length=5, trials=10, seed=1)
 
-    # Xác nhận mô hình tie-inclusive: với mảng đồng đều dài 1 chữ, chỉ 1 số đạt max nên tổng = 1,0;
-    # nhưng với tên dài hơn có thể đồng hạng khiến tổng dominant_rate_by_digit >= 1,0.
+    # Xác nhận mô hình tie-inclusive: tổng dominant_rate_by_digit > 1,0 do đồng hạng (1.765 ở seed=7).
     mc = mod.simulate_naive_flag_rates(u9, length=9, trials=200, seed=7)
-    assert sum(mc["dominant_rate_by_digit"].values()) >= 1.0
+    assert sum(mc["dominant_rate_by_digit"].values()) > 1.0

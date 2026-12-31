@@ -236,6 +236,10 @@ def chi_square_goodness_of_fit(
     expected_probs: Mapping[int, float],
 ) -> dict[str, object]:
     """Kiểm định độ phù hợp chi-bình phương trên 9 chữ số ``1..9``."""
+    obs_vals = {d: float(observed.get(d, 0)) for d in DIGITS}
+    for d in DIGITS:
+        if obs_vals[d] < 0.0:
+            raise ValueError(f"Số quan sát của chữ số {d} không được âm (nhận {obs_vals[d]}).")
     n = sum(int(observed.get(d, 0)) for d in DIGITS)
     if n <= 0:
         raise ValueError("Tổng quan sát phải > 0.")
@@ -245,9 +249,7 @@ def chi_square_goodness_of_fit(
     chi2 = 0.0
     residuals: dict[str, float] = {}
     for d in DIGITS:
-        obs = float(observed.get(d, 0))
-        if obs < 0.0:
-            raise ValueError(f"Số quan sát của chữ số {d} không được âm (nhận {obs}).")
+        obs = obs_vals[d]
         exp = n * float(expected_probs[d])
         if exp <= 0.0:
             raise ValueError(f"Xác suất kỳ vọng của chữ số {d} phải > 0.")
