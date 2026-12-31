@@ -51,3 +51,8 @@ def test_nan_kinh_81_pdf_clean_full_width() -> None:
     full_txt = "\n".join(all_text_parts)
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*", r"==", r":\s*-\s+", r"<->"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
+    # Khóa hồi quy #797: bìa tr.1 không được chứa chữ Hán (khớp test_w14_pd_nankinh_kymon.py:131)
+    assert not re.search(r"[\u4e00-\u9fff]", all_text_parts[0]), "Bìa trang 1 còn chữ Hán làm đỏ test_w14"
+    # Khóa chống WeasyPrint 68.1 reset <ol start="N"> về 1. ở các mục nối tiếp
+    for wrong_seq in (r"1\.\s+Đệ\s+15", r"1\.\s+Đệ\s+16", r"1\.\s+Đệ\s+31", r"1\.\s+Đệ\s+43", r"1\.\s+Đệ\s+57", r"1\.\s+Đệ\s+63", r"1\.\s+Đệ\s+70"):
+        assert not re.search(wrong_seq, full_txt), f"WeasyPrint reset đánh số về 1.: {wrong_seq}"
