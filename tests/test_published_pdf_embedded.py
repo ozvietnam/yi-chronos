@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 61 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 62 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -54,6 +54,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "nhan-tuong-william-james-1890-v1.0.pdf",
+    "phong-thuy-thoi-quan-thien-v1.0.pdf",
     "quy-coc-tu-toan-ban-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
@@ -115,24 +116,26 @@ def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
         if len(parts) < 2 or parts[0].upper() != "COPY":
             continue
         rest = parts[1].strip()
-        # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=...
+        # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=... trước cả dạng shell và JSON
+        while rest.startswith("--"):
+            _, _, rest = rest.partition(" ")
+            rest = rest.lstrip()
         tokens: list[str]
         if rest.startswith("["):
             parsed = json.loads(rest)
             assert isinstance(parsed, list) and len(parsed) >= 2, line
             tokens = [str(x) for x in parsed]
         else:
-            raw_tokens = rest.split()
-            tokens = [t for t in raw_tokens if not t.startswith("--")]
+            tokens = rest.split()
         if len(tokens) < 2:
             continue
         sources = tokens[:-1]
         dest_norm = _normalize_docker_dest(tokens[-1])
         for src in sources:
             src_norm = _normalize_docker_dest(src)
-            if src_norm.startswith("data/published"):
+            if src_norm == "data/published" or src_norm.startswith("data/published/"):
                 assert "*" not in src and "?" not in src and "[" not in src, src
-                if dest_norm == "embedded_data/published":
+                if dest_norm == "embedded_data/published" or dest_norm.startswith("embedded_data/published/"):
                     found.append(src_norm.removeprefix("data/published/"))
     return found
 
@@ -163,12 +166,14 @@ def test_extract_embedded_pdf_copies_edge_cases() -> None:
             "  data/published/a.pdf \\",
             "  ./data/published/b.pdf \\",
             "  embedded_data/published//",
-            'COPY ["data/published/c.pdf", "./embedded_data/published"]',
+            'COPY --chown=app:app ["data/published/c.pdf", "./embedded_data/published"]',
+            "COPY data/published/e.pdf ./embedded_data/published/e.pdf",
+            "COPY data/published-backup/*.pdf ./embedded_data/other/",
             "COPY data/published/d.pdf ./embedded_data/other/",
         ]
     )
-    assert _extract_embedded_pdf_copies(sample) == ["a.pdf", "b.pdf", "c.pdf"]
-    assert _count_stage2_layers(sample) == 3
+    assert _extract_embedded_pdf_copies(sample) == ["a.pdf", "b.pdf", "c.pdf", "e.pdf"]
+    assert _count_stage2_layers(sample) == 5
     with pytest.raises(AssertionError):
         _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/published/")
     with pytest.raises(AssertionError):
@@ -179,7 +184,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 61
+    assert len(_EXPECTED_PDFS) == 62
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore
