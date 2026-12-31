@@ -24,6 +24,7 @@ import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
 import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
+import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1160,6 +1161,10 @@ onBeforeUnmount(() => {
                 <li><strong>Cách chụp chuẩn:</strong> Đặt máy cách mặt khoảng <strong>1,5 m</strong> ngang tầm mắt, ánh sáng ban ngày đều hai bên.</li>
               </ul>
             </details>
+            <details class="nt-mini-details nt-ngunhac-drawer">
+              <summary>Bản đồ tương tác: Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân)</summary>
+              <NguNhacTuDocGuide />
+            </details>
           </div>
         </div>
       </div>
@@ -1675,7 +1680,7 @@ onBeforeUnmount(() => {
             </a>
             <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
-              <span class="nt-pdf-sub">Tứ Khố Toàn Thư · 10 phần Cốt Pháp &amp; Khí Sắc</span>
+              <span class="nt-pdf-sub">34 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>

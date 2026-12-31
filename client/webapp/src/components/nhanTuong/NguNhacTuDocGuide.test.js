@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import fs from "node:fs";
+import path from "node:path";
+import NguNhacTuDocGuide from "./NguNhacTuDocGuide.vue";
+
+describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Luân Đại Thống Phú)", () => {
+  it("chuyển đúng 3 thẻ, bấm nút trên sơ đồ đổi giải nghĩa và sạch mã máy / tím AI", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(NguNhacTuDocGuide);
+    app.mount(host);
+    await nextTick();
+
+    expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
+    const tabs = [...host.querySelectorAll("button.nn-tab")];
+    expect(tabs.length).toBe(3);
+
+    // Mặc định Ngũ Nhạc: 5 điểm
+    expect(host.querySelectorAll(".nn-node").length).toBe(5);
+    expect(host.textContent).toContain("Nam Nhạc (Hành Sơn)");
+
+    // Chọn Mũi (Trung Nhạc)
+    [...host.querySelectorAll("button.nn-pill")].find((b) => b.textContent.trim() === "Mũi").click();
+    await nextTick();
+    expect(host.textContent).toContain("Trung Nhạc (Tung Sơn)");
+
+    // Chuyển Tứ Độc: 4 điểm
+    tabs[1].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nn-node").length).toBe(4);
+    expect(host.textContent).toContain("Hoài (Sông Hoài)");
+    [...host.querySelectorAll("button.nn-pill")].find((b) => b.textContent.trim() === "Miệng").click();
+    await nextTick();
+    expect(host.textContent).toContain("Hà (Hoàng Hà)");
+
+    // Chuyển Ngũ Thanh: 5 thẻ âm sắc
+    tabs[2].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nn-thanh-card").length).toBe(5);
+    expect(host.textContent).toContain("Thổ · Cung");
+    expect(host.textContent).toContain("Thủy · Vũ");
+
+    expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
+
+    const src = fs.readFileSync(path.resolve(__dirname, "NguNhacTuDocGuide.vue"), "utf-8");
+    expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+
+    app.unmount();
+    host.remove();
+  });
+});

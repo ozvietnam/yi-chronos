@@ -1,0 +1,430 @@
+<script setup>
+import { computed, ref } from "vue";
+
+// Trích gọn và diễn giải đạo đức từ Nhân Luân Đại Thống Phú · Phần 4
+// (Khâm Định Tứ Khố Toàn Thư — Trương Hành Giản & Tiết Diên Niên, tư liệu công cộng).
+// Tuyệt đối không phán sang hèn/tuổi thọ từ nét mặt tĩnh; ưu tiên tự quán sát nếp sống & ngôn hành.
+
+const NGU_NHAC = [
+  {
+    id: "nam",
+    label: "Trán",
+    peak: "Nam Nhạc (Hành Sơn)",
+    cx: 120,
+    cy: 62,
+    classic: "Cổ thư ví trán như ngọn núi phía Nam tròn đều, tượng trưng cho tầm nhìn mở và sự điềm tĩnh khi suy xét.",
+    practice: "Chú ý xem bạn có thường cau trán vì thiếu ngủ hoặc nhìn màn hình quá lâu; thư giãn vùng trán giúp ánh mắt sáng hơn.",
+  },
+  {
+    id: "dong",
+    label: "Quyền trái",
+    peak: "Đông Nhạc (Thái Sơn)",
+    cx: 68,
+    cy: 138,
+    classic: "Gò má trái được ví với Thái Sơn vững chãi, đi cặp cân xứng với bên phải chứ không xét một bên rời rạc.",
+    practice: "Khi lắng nghe người đối diện, giữ cơ mặt thả lỏng và đầu ngay ngắn giúp nét giao tiếp ấm áp, đáng tin.",
+  },
+  {
+    id: "trung",
+    label: "Mũi",
+    peak: "Trung Nhạc (Tung Sơn)",
+    cx: 120,
+    cy: 136,
+    classic: "Sống mũi đứng ở trục giữa như Tung Sơn làm điểm cân bằng giữa bốn ngọn núi còn lại.",
+    practice: "Không đo tỷ lệ mũi từ ảnh chụp cận (~30 cm vì góc kính làm rộng hơn khoảng ~30%); luôn quan sát trong tổng thể khuôn mặt.",
+  },
+  {
+    id: "tay",
+    label: "Quyền phải",
+    peak: "Tây Nhạc (Hoa Sơn)",
+    cx: 172,
+    cy: 138,
+    classic: "Gò má phải được ví với Hoa Sơn, phối hợp cùng Đông Nhạc giữ thế cân đối hai bên.",
+    practice: "Nhai đều hai bên và giữ tư thế cổ vai cân đối giúp gương mặt hài hòa hơn qua thời gian dài.",
+  },
+  {
+    id: "bac",
+    label: "Cằm",
+    peak: "Bắc Nhạc (Hằng Sơn)",
+    cx: 120,
+    cy: 212,
+    classic: "Cằm ví với Hằng Sơn hướng lên ôm đỡ toàn bộ ngũ quan phía trên, tượng trưng cho sự bền bỉ hậu vận.",
+    practice: "Tư thế ngồi thẳng, không cúi gằm hay rụt cằm giữ cho đường cổ và giọng nói thoát vang, rõ chữ hơn.",
+  },
+];
+
+const TU_DOC = [
+  {
+    id: "giang",
+    label: "Tai",
+    river: "Giang (Trường Giang)",
+    cx: 38,
+    cy: 130,
+    classic: "Cổ thư ví đôi tai với sông Giang sâu rộng — nhấn mạnh năng lực thu nhận, lắng nghe chậm rãi.",
+    practice: "Lắng nghe trọn câu trước khi đáp lại tạo nên khí chất vững vàng hơn bất kỳ hình dáng vành tai nào.",
+  },
+  {
+    id: "hoai",
+    label: "Mắt",
+    river: "Hoài (Sông Hoài)",
+    cx: 90,
+    cy: 108,
+    classic: "Đôi mắt ví với sông Hoài trong sáng — Băng Giám và Nhân Luân đều xếp ánh mắt (Thần) trên hình dáng tĩnh.",
+    practice: "Cho mắt nghỉ đều mỗi 20 phút làm việc gần và ngủ đủ giấc để ánh nhìn tĩnh tại, không đục mỏi.",
+  },
+  {
+    id: "te",
+    label: "Mũi",
+    river: "Tế (Sông Tế)",
+    cx: 120,
+    cy: 142,
+    classic: "Mũi ví với sông Tế thông suốt — tượng trưng cho đường hô hấp điều hòa và nhịp sống nhịp nhàng.",
+    practice: "Hít thở sâu đều bằng mũi theo nhịp 4–4–6 giúp ổn định sắc diện và làm dịu căng thẳng ngay tức thì.",
+  },
+  {
+    id: "ha",
+    label: "Miệng",
+    river: "Hà (Hoàng Hà)",
+    cx: 120,
+    cy: 184,
+    classic: "Miệng ví với sông Hà — cửa xuất nạp lời nói, nhắc người đọc giữ lời chừng mực và chân thật.",
+    practice: "Nói rõ ràng, tốc độ vừa phải và giảm lời vội vã lúc nóng giận — đó là gốc của 'Khẩu đức' cổ điển.",
+  },
+];
+
+const NGU_THANH = [
+  {
+    id: "tho",
+    hanh: "Thổ · Cung",
+    tone: "Trầm, dày, ấm vang",
+    note: "Như tiếng vang chậm rãi từ khoang bụng, tạo cảm giác bình tĩnh và vững tâm khi đối thoại.",
+  },
+  {
+    id: "moc",
+    hanh: "Mộc · Giác",
+    tone: "Thoáng, cao, đều đặn",
+    note: "Tiếng tròn thoát sáng rõ chữ, tránh gắt hay đứt khúc khi trình bày ý dài.",
+  },
+  {
+    id: "hoa",
+    hanh: "Hỏa · Chủy",
+    tone: "Sáng, linh hoạt, rõ nhịp",
+    note: "Cần tiết chế để không trở nên gấp gáp, rát giọng hay lấn át người nghe.",
+  },
+  {
+    id: "kim",
+    hanh: "Kim · Thương",
+    tone: "Rắn rỏi, giòn, không khàn",
+    note: "Giữ độ ấm cổ họng và uống đủ nước để giọng sáng nhưng không khô chói.",
+  },
+  {
+    id: "thuy",
+    hanh: "Thủy · Vũ",
+    tone: "Trong trẻo, tròn mượt, liền mạch",
+    note: "Tránh nói quá nhỏ hoặc hụt hơi cuối câu; luyện thở đều để lời nối nhau nhẹ nhàng.",
+  },
+];
+
+const mode = ref("nhac");
+const activeNhacId = ref("nam");
+const activeDocId = ref("hoai");
+
+const activeNodes = computed(() => (mode.value === "nhac" ? NGU_NHAC : TU_DOC));
+const activeItem = computed(() => {
+  if (mode.value === "nhac") {
+    return NGU_NHAC.find((n) => n.id === activeNhacId.value) || NGU_NHAC[0];
+  }
+  return TU_DOC.find((n) => n.id === activeDocId.value) || TU_DOC[0];
+});
+
+function selectNode(id) {
+  if (mode.value === "nhac") activeNhacId.value = id;
+  else activeDocId.value = id;
+}
+function isSelected(id) {
+  return mode.value === "nhac" ? activeNhacId.value === id : activeDocId.value === id;
+}
+</script>
+
+<template>
+  <section class="nn-wrap" role="region" aria-label="Bản đồ Ngũ Nhạc, Tứ Độc và Ngũ Thanh theo Nhân Luân Đại Thống Phú">
+    <div class="nn-head">
+      <strong class="nn-title">Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân Đại Thống Phú)</strong>
+      <span class="nn-sub">Phần 4 · Khâm Định Tứ Khố Toàn Thư</span>
+    </div>
+
+    <div class="nn-tabs" role="tablist" aria-label="Chọn hệ quy chiếu cổ điển">
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="mode === 'nhac'"
+        :class="['nn-tab', { 'is-active': mode === 'nhac' }]"
+        @click="mode = 'nhac'"
+      >Ngũ Nhạc (5 núi)</button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="mode === 'doc'"
+        :class="['nn-tab', { 'is-active': mode === 'doc' }]"
+        @click="mode = 'doc'"
+      >Tứ Độc (4 sông)</button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="mode === 'thanh'"
+        :class="['nn-tab', { 'is-active': mode === 'thanh' }]"
+        @click="mode = 'thanh'"
+      >Ngũ Thanh (5 âm)</button>
+    </div>
+
+    <div v-if="mode !== 'thanh'" class="nn-grid">
+      <svg
+        viewBox="0 0 240 250"
+        class="nn-map"
+        role="img"
+        :aria-label="mode === 'nhac' ? 'Sơ đồ 5 vùng Ngũ Nhạc trên gương mặt' : 'Sơ đồ 4 vùng Tứ Độc trên gương mặt'"
+      >
+        <ellipse cx="120" cy="128" rx="76" ry="102" class="nn-face" />
+        <ellipse cx="38" cy="130" rx="10" ry="26" class="nn-ear" />
+        <ellipse cx="202" cy="130" rx="10" ry="26" class="nn-ear" />
+        <path d="M 74 108 Q 90 98 106 108 Q 90 116 74 108 Z" class="nn-feature" />
+        <path d="M 134 108 Q 150 98 166 108 Q 150 116 134 108 Z" class="nn-feature" />
+        <path d="M 120 108 L 116 150 Q 120 156 124 150" class="nn-feature-line" />
+        <path d="M 96 184 Q 120 176 144 184 Q 120 192 96 184 Z" class="nn-feature" />
+
+        <g
+          v-for="node in activeNodes"
+          :key="node.id"
+          class="nn-node"
+          role="button"
+          tabindex="0"
+          :aria-label="node.label + ': ' + (mode === 'nhac' ? node.peak : node.river)"
+          @click="selectNode(node.id)"
+          @keydown.enter.prevent="selectNode(node.id)"
+          @keydown.space.prevent="selectNode(node.id)"
+        >
+          <circle
+            :cx="node.cx"
+            :cy="node.cy"
+            :r="isSelected(node.id) ? 14 : 10"
+            :class="['nn-dot', { 'is-selected': isSelected(node.id) }]"
+          />
+          <text
+            :x="node.cx"
+            :y="node.cy + 3.5"
+            text-anchor="middle"
+            :class="['nn-dot-txt', { 'is-selected': isSelected(node.id) }]"
+          >{{ node.label.slice(0, 1) }}</text>
+        </g>
+      </svg>
+
+      <div class="nn-detail">
+        <div class="nn-pills">
+          <button
+            v-for="node in activeNodes"
+            :key="node.id"
+            type="button"
+            :class="['nn-pill', { 'is-active': isSelected(node.id) }]"
+            @click="selectNode(node.id)"
+          >{{ node.label }}</button>
+        </div>
+        <strong class="nn-detail-title">{{ mode === "nhac" ? activeItem.peak : activeItem.river }}</strong>
+        <p class="nn-detail-text">{{ activeItem.classic }}</p>
+        <p class="nn-detail-practice"><strong>Gợi ý tự quán sát:</strong> {{ activeItem.practice }}</p>
+      </div>
+    </div>
+
+    <div v-else class="nn-thanh-grid">
+      <article v-for="t in NGU_THANH" :key="t.id" class="nn-thanh-card">
+        <strong>{{ t.hanh }}</strong>
+        <span class="nn-thanh-tone">{{ t.tone }}</span>
+        <p>{{ t.note }}</p>
+      </article>
+    </div>
+
+    <p class="nn-note">
+      Cách đọc hiện đại: Ngũ Nhạc, Tứ Độc và Ngũ Thanh là ngôn ngữ ẩn dụ về sự cân đối tổng thể —
+      không dùng để đánh giá đẹp xấu, giàu nghèo hay tuổi thọ bẩm sinh.
+    </p>
+  </section>
+</template>
+
+<style scoped>
+.nn-wrap {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nn-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nn-title {
+  font-size: 0.84rem;
+  color: var(--read-han, #e8be5a);
+}
+.nn-sub {
+  font-size: 0.75rem;
+  color: var(--read-text-dim, #bfa98b);
+}
+.nn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nn-tab {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nn-tab.is-active {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-heading, #f3e6c8);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+}
+.nn-grid {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+@media (max-width: 560px) {
+  .nn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nn-map {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+}
+.nn-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: var(--read-surface, #1c1611);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+}
+.nn-face,
+.nn-ear {
+  fill: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  stroke: var(--read-border, rgba(232, 190, 90, 0.35));
+  stroke-width: 1.4;
+}
+.nn-feature,
+.nn-feature-line {
+  fill: none;
+  stroke: var(--read-text-dim, #bfa98b);
+  stroke-width: 1.3;
+}
+.nn-node {
+  cursor: pointer;
+  outline: none;
+}
+.nn-dot {
+  fill: var(--read-surface, #1c1611);
+  stroke: var(--read-han, #e8be5a);
+  stroke-width: 1.8;
+}
+.nn-dot.is-selected {
+  fill: var(--read-han, #e8be5a);
+  stroke: var(--read-heading, #f3e6c8);
+  stroke-width: 2;
+}
+.nn-dot-txt {
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--read-heading, #f3e6c8);
+  pointer-events: none;
+}
+.nn-dot-txt.is-selected {
+  fill: var(--read-bg-soft, #16110d);
+}
+.nn-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nn-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.nn-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.nn-pill.is-active {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-heading, #f3e6c8);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  font-weight: 600;
+}
+.nn-detail-title {
+  font-size: 0.84rem;
+  color: var(--read-heading, #f3e6c8);
+}
+.nn-detail-text,
+.nn-detail-practice {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.nn-detail-practice strong {
+  color: var(--read-han, #e8be5a);
+}
+.nn-thanh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+.nn-thanh-card {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nn-thanh-card strong {
+  font-size: 0.8rem;
+  color: var(--read-han, #e8be5a);
+}
+.nn-thanh-tone {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--read-heading, #f3e6c8);
+}
+.nn-thanh-card p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--read-text-dim, #bfa98b);
+}
+.nn-note {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.42;
+  color: var(--read-text-dim, #bfa98b);
+}
+</style>
