@@ -5,7 +5,7 @@
 **Cập nhật:** 2027-01-01 (`origin/main` @ `6cd8b21b1`, `#1119`) · **Live `https://kinhdich.online`:** **`fd1a81f79`** (`assets/index-P0cNvs4I.js`, 5/5 dịch vụ khỏe, warm cache `200`, `0,006–1,09s`).
 
 ## Số đo chuẩn tại `origin/main` (`6cd8b21b1`)
-- `141` sách `content.md` · `105` PDF trong `data/published` · **`83` PDF PD** nhúng tường minh trong `Dockerfile`.
+- `141` sách `content.md` · `105` PDF trong `data/published` · **`84` PDF PD** nhúng tường minh trong `Dockerfile`.
 - `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · **`26` ấn phẩm Nhân Tướng** (`#1109`).
 
 ## Đã đóng & đã xanh sống (`fd1a81f79`)
@@ -18,7 +18,7 @@
 - **`#1119` (`YICHRONOS-317`):** khóa `owner-only` cho `/api/chu-de-catalog` & `/{chu_de_id}` (`401`/`403`/`200`); `clean_public_glossary_dict()` dọn **9/53** mục glossary công khai (0 rò `natal/chart/transit/aspect/day master/pattern/phase/tagged/framework/layer/overlay/real-time`); `phu_uc 9×6=54` & `tong_cach 4/4` sạch mã thô.
 
 ## Tồn đọng P3 ngoài diff (không chặn)
-- `engine/bat_tu/nguyen_luu_trace.py:183` (`*_stem`), `engine/bat_tu/concept_glossary.py:840` (`snake_case` `**Liên quan:**`), `engine/yi_hermes/chat.py:135` chưa đi qua `clean_public_glossary_dict()`.
+- `engine/bat_tu/nguyen_luu_trace.py:83,184` (`*_stem`), `engine/bat_tu/concept_glossary.py:840` (`snake_case` `**Liên quan:**`), `engine/yi_hermes/chat.py:135` chưa đi qua `clean_public_glossary_dict()`.
 - `data/restored_books/thiet-ban-than-so/manifest.json` giữ khóa fail-closed (`403`) cho tới khi xác minh bản quyền nguồn gốc.
 
 ## Bước tiếp theo
