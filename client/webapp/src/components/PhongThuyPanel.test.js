@@ -155,6 +155,12 @@ it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ
   expect(host.textContent).toContain("Đại Hải Thủy");
   expect(host.textContent).toContain("84,03%");
   expect(host.textContent).toContain("15,22%");
+  const note216k = host.querySelector('[data-test="xong-dat-216k-note"]');
+  expect(note216k?.textContent).toContain("216.000 bộ ba");
+  expect(note216k?.textContent).toContain("Nhâm Ngọ");
+  expect(note216k?.textContent).toContain("48/60");
+  expect(note216k?.textContent).toContain("38 cặp khách Tuất hình Mùi");
+  expect(note216k?.textContent).toContain("21 cặp phạm Trực Thái Tuế Mùi");
 });
 
 it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông báo khi không có tuổi khách", async () => {

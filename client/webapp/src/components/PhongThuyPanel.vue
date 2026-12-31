@@ -777,6 +777,9 @@ async function runXongDat() {
       <p class="pt-muted pt-xd-symmetry" data-test="xong-dat-symmetry-note">
         Đối chiếu toàn bộ 3.600 cặp Hoa Giáp năm Đinh Mùi 2027: điểm trung bình đồng đều 0,967 ở cả 12/12 tuổi gia chủ; riêng tuổi Mùi không xung 275/300 (91,67%), 11 tuổi khác 250/300 (83,33%).
       </p>
+      <p class="pt-muted pt-xd-symmetry" data-test="xong-dat-216k-note">
+        Quét trọn 60 năm Hoa Giáp (216.000 bộ ba): tỷ lệ không xung luôn 84,03%, còn nhóm ưu tiên cao dao động 482–568/3.600 (13,39%–15,78%). Năm 2027: Nhâm Ngọ hợp ưu tiên cao với 48/60 (80,00%) tuổi chủ; trong 548 cặp ưu tiên cao có 38 cặp khách Tuất hình Mùi (3 bộ Tam Hình Sửu–Mùi–Tuất) và 21 cặp phạm Trực Thái Tuế Mùi.
+      </p>
 
       <div v-if="xdResult" class="pt-results">
         <p class="pt-reconcile">
