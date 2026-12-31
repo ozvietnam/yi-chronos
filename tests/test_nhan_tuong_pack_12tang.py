@@ -331,7 +331,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b14_pdf.is_file() and b14_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b14_pdf.read_bytes()) == b14_man["pdf_bytes"]
 
-    # Kiểm ấn phẩm #15–#36 (Nhân Vật Chí, Warner, Nhạc Ký, Helmholtz, Văn Vương Quan Nhân, Bain, Trang Tử, Ribot, Mạnh Tử, Sully, Luận Ngữ, Scripture, Ngọc Tảo, Mosso, Quản Tử, Titchener, Tuân Tử, Carpenter, Hoài Nam Tử, Sherrington, Trung Dung, Wundt)
+    # Kiểm ấn phẩm #15–#40 (Nhân Vật Chí, Warner, Nhạc Ký, Helmholtz, Văn Vương Quan Nhân, Bain, Trang Tử, Ribot, Mạnh Tử, Sully, Luận Ngữ, Scripture, Ngọc Tảo, Mosso, Quản Tử, Titchener, Tuân Tử, Carpenter, Hoài Nam Tử, Sherrington, Trung Dung, Wundt, Đại Học, Jastrow, Mạnh Tử Dưỡng Khí, Hippocrates)
     for bid, lang, exp_pages in (
         ("nhan-tuong-nhan-vat-chi-pd", "zh", 9),
         ("nhan-tuong-francis-warner-1885-pd", "en", 9),
@@ -355,6 +355,10 @@ def test_hai_bo_sach_phuc_dung_day_du():
         ("nhan-tuong-sherrington-1906-pd", "en", 8),
         ("nhan-tuong-le-ky-trung-dung-pd", "zh", 8),
         ("nhan-tuong-wundt-1902-pd", "en", 8),
+        ("nhan-tuong-le-ky-dai-hoc-pd", "zh", 8),
+        ("nhan-tuong-jastrow-1900-pd", "en", 8),
+        ("nhan-tuong-mengzi-duong-khi-pd", "zh", 8),
+        ("nhan-tuong-hippocrates-1849-pd", "en", 8),
     ):
         bd = BOOKS_ROOT / bid
         bm = json.loads((bd / "manifest.json").read_text(encoding="utf-8"))

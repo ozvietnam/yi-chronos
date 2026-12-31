@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
-  it("chuyển đúng 18 cặp phủ kín 36 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
+  it("chuyển đúng 20 cặp phủ kín 40 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(EastWestBridgeCard);
@@ -13,7 +13,7 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
 
     const tabs = [...host.querySelectorAll("button.ewb-tab")];
-    expect(tabs).toHaveLength(18);
+    expect(tabs).toHaveLength(20);
     expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.textContent).toContain("Darwin (1872 · Ch.VI)");
     expect(host.textContent).toContain("Rãnh mũi–má");
@@ -102,6 +102,16 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
     expect(host.textContent).toContain("Lễ Ký · Trung Dung");
     expect(host.textContent).toContain("Wilhelm Wundt (Leipzig, 1902)");
+
+    tabs[18].click();
+    await nextTick();
+    expect(host.textContent).toContain("Lễ Ký · Đại Học");
+    expect(host.textContent).toContain("Joseph Jastrow (Wisconsin, 1900)");
+
+    tabs[19].click();
+    await nextTick();
+    expect(host.textContent).toContain("Mạnh Tử · Dưỡng Khí");
+    expect(host.textContent).toContain("Hippocrates (Adams dịch, 1849)");
 
     expect(host.textContent).not.toMatch(
       /t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|FACS/,

@@ -254,6 +254,10 @@ BOOK_TITLES = {
     "nhan-tuong-sherrington-1906-pd": "Thần Kinh Tích Hợp — Charles S. Sherrington (1906 · Internet Archive)",
     "nhan-tuong-le-ky-trung-dung-pd": "Lễ Ký · Trung Dung — Thận Độc & Trung Hòa (Wikisource)",
     "nhan-tuong-wundt-1902-pd": "Tâm Lý Học Cảm Xúc — Wilhelm Wundt (1902 · Internet Archive)",
+    "nhan-tuong-le-ky-dai-hoc-pd": "Lễ Ký · Đại Học — Định Tĩnh, Thành Tâm & Nhật Nhật Tân (Wikisource)",
+    "nhan-tuong-jastrow-1900-pd": "Thực Chứng & Hoài Nghi — Joseph Jastrow (1900 · Internet Archive)",
+    "nhan-tuong-mengzi-duong-khi-pd": "Mạnh Tử · Dưỡng Khí & Bất Động Tâm — Công Tôn Sửu Thượng (Wikisource)",
+    "nhan-tuong-hippocrates-1849-pd": "Hippocrates · Khí Sắc — Francis Adams dịch (1849 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -357,6 +361,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-sherrington-1906-pd": "Nhân Tướng Học",
     "nhan-tuong-le-ky-trung-dung-pd": "Nhân Tướng Học",
     "nhan-tuong-wundt-1902-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-dai-hoc-pd": "Nhân Tướng Học",
+    "nhan-tuong-jastrow-1900-pd": "Nhân Tướng Học",
+    "nhan-tuong-mengzi-duong-khi-pd": "Nhân Tướng Học",
+    "nhan-tuong-hippocrates-1849-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

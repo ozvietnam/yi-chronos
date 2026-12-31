@@ -204,6 +204,28 @@ const BRIDGES = [
     westView: "Đưa ra khung quan sát đa chiều của cảm xúc và cho thấy trạng thái cơ thể tương tác hai chiều với tâm trí.",
     action: "Trước khi phản hồi trong lúc nóng vội, dừng hai nhịp thở êm để giọng nói và cơ mặt dịu về mức hài hòa.",
   },
+  {
+    id: "bias-check",
+    short: "Tĩnh tâm & Kiểm chứng",
+    eastSource: "Lễ Ký · Đại Học",
+    eastQuote: "“Biết dừng thì định, định rồi mới yên; còn tâm phân tán thì nhìn thẳng cũng chẳng thấy, nghe cũng bỏ sót.”",
+    eastView: "Nhắc người quan sát giữ tâm sáng trước khi nhận xét, lấy sự nhất quán từ bên trong và đổi mới mỗi ngày làm gốc.",
+    westSource: "Joseph Jastrow (Wisconsin, 1900)",
+    westQuote: "“Ngộ nhận nảy sinh từ cả quan sát thiếu rõ lẫn lập luận lỗi; ánh sáng mờ làm nét chủ quan của người nhìn dễ nổi lên.”",
+    westView: "Giải thích cách thói quen diễn giải sẵn có tạo ảo giác và giúp kiểm chứng các câu chuyện truyền miệng thiếu căn cứ.",
+    action: "Trước khi tin bất kỳ lời nhận xét nào về ảnh chụp, dừng 10 giây kiểm tra ánh sáng, góc máy và định kiến cá nhân.",
+  },
+  {
+    id: "vitality-baseline",
+    short: "Dưỡng khí & Đường nền",
+    eastSource: "Mạnh Tử · Dưỡng Khí",
+    eastQuote: "“Ý chí dẫn đường cho khí, khí làm đầy cơ thể; giữ chí ngay và đừng nóng vội gượng ép như nhổ lúa kéo lên.”",
+    eastView: "Xây dựng sự điềm tĩnh nội lực và bốn mầm thiện trong hành vi bền bỉ theo thời gian thay cho mẹo gồng vẻ ngoài.",
+    westSource: "Hippocrates (Adams dịch, 1849)",
+    westQuote: "“Tiêu chí tốt nhất là diện mạo giống chính vẻ khỏe mạnh thường ngày của người đó; xét mùa và giấc ngủ trước khi nhận xét.”",
+    westView: "Gắn quan sát với bối cảnh thời tiết, nhịp thở êm ái, dáng nghỉ tự nhiên và đường nền riêng của từng cá nhân.",
+    action: "Mỗi tối dành 5 phút đối chiếu hơi thở, giấc ngủ và cảm giác thư giãn vai gáy của chính mình so với hôm qua.",
+  },
 ];
 
 const selectedId = ref("fold");
