@@ -1750,10 +1750,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Văn Vương Quan Nhân · Trang Tử Đức Sung Phù · Mạnh Tử Ly Lâu Thượng · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895 · Alexander Bain 1859 · Théodule Ribot 1897 · James Sully 1902).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Văn Vương Quan Nhân · Trang Tử Đức Sung Phù · Mạnh Tử Ly Lâu Thượng · Luận Ngữ Thái Bá · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895 · Alexander Bain 1859 · Théodule Ribot 1897 · James Sully 1902 · Edward Scripture 1902).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 24 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 26 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
               <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
@@ -1849,6 +1849,14 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-james-sully-1902-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">James Sully (1902)</span>
               <span class="nt-pdf-sub">8 tr A5 · Ánh mắt sáng, cơ hoành &amp; tiếng cười căng thẳng</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-luan-ngu-thai-ba-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Luận Ngữ · Thái Bá</span>
+              <span class="nt-pdf-sub">8 tr A5 · Dung mạo, sắc diện, thanh khí &amp; chữ tín</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-scripture-1902-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Edward Scripture (1902)</span>
+              <span class="nt-pdf-sub">8 tr A5 · Hơi thở bụng–ngực, âm sắc, nhịp nghỉ &amp; mệt mỏi</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
