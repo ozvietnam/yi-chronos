@@ -126,7 +126,7 @@ Theo **Chu Mục Đôn** điểm danh được **32 nhà**, cộng **Chu Di Tôn
 ---
 
 <!-- page 9 -->
-## 10. Quyển 15–17 (Hệ Từ Hạ · Thuyết Quái · Tự Quái · Tạp Quái) & Từ Điển 4 Cột
+## 10. Quyển 15–17 (Hệ Từ Hạ · Thuyết Quái · Tự Quái · Tạp Quái)
 
 ### Quyển 15–16 · Hệ Từ Hạ — Vọng Nguyệt Minh, Hầu Quả & Sáu Loại Ngôn Từ
 - **Tuân Sảng & Ngu Phiên:** *Tuân Sảng* chứng Khảm Nguyệt đến ngày rằm (**ngày 15**) đứng đối xung Ly Nhật bèn sáng tròn cực đại *(Nhật Nguyệt chi đạo trinh minh)*. *Ngu Phiên* phân định **6 loại lời nói của người** ứng với 6 quẻ con: **Khảm** *(kẻ phản bội lời nói hổ thẹn — Từ Tàm)* · **Ly** *(lòng nghi ngờ lời nói chia nhánh — Từ Chi)* · **Cấn** *(người lành lời nói ít — Từ Quả)* · **Chấn** *(người nóng vội lời nói nhiều — Từ Đa)* · **Đoài** *(kẻ khoe thiện lời nói trôi nổi — Từ Du)* · **Tốn** *(người mất tiết tháo lời nói khuất khúc — Từ Khuất)*.
@@ -136,7 +136,10 @@ Theo **Chu Mục Đôn** điểm danh được **32 nhà**, cộng **Chu Di Tôn
 - **Vật Số Cửu Gia Dịch & Ngu Phiên Bát Quái Dật Tượng:** *Cửu Gia Dịch* tính tuổi thai và kỳ hạn loài vật theo Bát Quái: **Tốn là gà** *(2 × 9 = 18 → 18 ngày ấp nở gà con)*; **Khảm là lợn** *(6 × 9 = 54 → mang thai 4 tháng)*; **Cấn là chó** *(3 × 7 × 9 = 63 · số 3 chủ Đẩu, Đẩu xoay 13 thời → chó 13 ngày mở mắt, tính gần Khuê tinh sợ nước chỉ liếm)*. **Ngu Phiên** đính chính các chữ đọc nhầm cổ bản ở Thuyết Quái: **Chấn** dùng *Mang* *(sắc xanh Đông)* chứ không phải Long; **Cấn** dùng *Câu* *(chỉ uốn duỗi khống chế)* chứ không phải Cẩu; **Đoài** dùng *Cao* *(nữ tì ngôi thấp)* chứ không phải Dương; đồng thời bổ sung trọn hệ **Dật Tượng** cho cả 8 quẻ!
 - **Tự Quái & Tạp Quái (Can Bảo Tổng Kết Chu Kỳ Tam Đại):** **Tạp Quái** đảo trật tự cặp 2 quẻ rồi kết đột ngột từ *Đại Quá → Cấu → Quải* để báo *Đạo Phi Thường Đạo*, với bình luận của **Can Bảo**: nhà **Hạ** chuộng *Trung* *(tệ thành dã)* → nhà **Ân** sửa bằng *Kính* *(tệ thành quỷ)* → nhà **Chu** sửa bằng *Văn* *(tệ thành bạc)*, Khổng Tử trả lời Nhan Hồi lấy *thời Hạ · xe Ân · mão Chu* làm phép *Cùng tắc Biến · Thông tắc Cửu* muôn đời bất dịch.
 
-### Từ Điển 4 Cột & Tuyên Bố Khảo Dị Tứ Khố
+---
+
+<!-- page 10 -->
+## 11. Từ Điển 4 Cột & Tuyên Bố Khảo Dị Tứ Khố
 | Từ khóa | Nghĩa phổ thông | Nghĩa chuyên môn trong Chu Dịch Tập Giải | Phân biệt trường phái và dị bản |
 | :--- | :--- | :--- | :--- |
 | Bàng Thông *(Ngu Phiên)* | Thông suốt rộng rãi | Đổi toàn bộ 6 hào của một quẻ sang âm/dương đối lập để gọi tượng ẩn như Thái ↔ Bĩ hay Phục ↔ Cấu | Phép riêng trọng tâm của Ngu Phiên, khác với lối Phục Hào hay Quái Đảo của Kinh Phòng |
