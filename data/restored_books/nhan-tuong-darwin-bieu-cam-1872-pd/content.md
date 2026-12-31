@@ -25,7 +25,7 @@
 ## Chương 2 · Nguyên lý 2: Đối lập trạng thái & cử chỉ
 - **Nguyên đề:** `Chapter II · The Principle of Antithesis` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/1227
 
-> II. The principle of Antithesis.—Certain states of the mind lead to certain habitual actions, which are of service, as under our first principle. Now when a directly opposite state of mind is induced, there is a strong and involuntary tendency to the performance of movements of a directly opposite nature, though these are of no use; and such movements are in some cases highly expressive. III.
+> II. The principle of Antithesis.—Certain states of the mind lead to certain habitual actions, which are of service, as under our first principle. Now when a directly opposite state of mind is induced, there is a strong and involuntary tendency to the performance of movements of a directly opposite nature, though these are of no use; and such movements are in some cases highly expressive.
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Khi tâm trí chuyển sang trạng thái hoàn toàn ngược lại, cơ thể có xu hướng vô thức thực hiện chuỗi cử động đối nghịch (như đang co vai phòng thủ chuyển sang buông lỏng tay mở rộng khi yên tâm). Quan sát độ mở – khép của tư thế giúp nhận ra người đối diện đang thấy an toàn hay căng thẳng ngay lúc đó.
 
@@ -97,7 +97,7 @@
 ## Chương 6 · Tiếng cười, hơi thở & độ sáng ánh mắt
 - **Nguyên đề:** `Chapter VIII · Joy, Laughter & Diaphragm Breathing` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/1227
 
-> The sound of laughter is produced by a deep inspiration followed by short, interrupted, spasmodic contractions of the chest, and especially of the diaphragm. Hence we hear of “laughter holding both his sides.” From the shaking of the body, the head nods to and fro. The lower jaw often quivers up and down, as is likewise the case with some species of baboons, when they are much pleased. Moderate Laughter and Smiling.
+> The sound of laughter is produced by a deep inspiration followed by short, interrupted, spasmodic contractions of the chest, and especially of the diaphragm. Hence we hear of “laughter holding both his sides.” From the shaking of the body, the head nods to and fro. The lower jaw often quivers up and down, as is likewise the case with some species of baboons, when they are much pleased.
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Không chỉ quan sát gương mặt, Darwin mô tả tiếng cười bằng **cơ chế hô hấp thực thụ**: một nhịp hít sâu rồi từng đợt co nhịp nhàng ở lồng ngực và cơ hoành. Niềm vui tự nhiên làm cả nhịp thở, thanh âm lẫn nếp cơ quanh mắt đồng bộ — rất gần với cách *Băng Giám* chương 6 nghe *Thanh* và *Âm* cùng hơi thở.
 
@@ -115,7 +115,7 @@
 ## Chương 7 · Cau mày suy tư & sự khiêm tốn khoa học
 - **Nguyên đề:** `Chapter IX · Reflection, Frowning & Honest Method` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/1227
 
-> Men of all races frown when they are in any way perplexed in thought, as I infer from the answers which I have received to my queries; but I framed them badly, confounding absorbed meditation with perplexed reflecti
+> Men of all races frown when they are in any way perplexed in thought, as I infer from the answers which I have received to my queries; but I framed them badly, confounding absorbed meditation with perplexed reflection.
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Nét cau mày không hề đồng nghĩa với tức giận: con người ở mọi nền văn hóa đều nhíu mày khi đang **tập trung gỡ một câu hỏi khó**. Đáng quý hơn, ngay giữa sách, Darwin công khai thừa nhận mình *đã đặt câu hỏi khảo sát chưa chuẩn* — một tấm gương sáng của tư duy thực chứng khi biết tự nhận sai số.
 
