@@ -11,6 +11,7 @@ import { computed, ref, watch } from "vue";
 import { ArrowRight } from "lucide-vue-next";
 
 import { chupLuc } from "../../lib/api";
+import { muiCua } from "../../lib/dongHo.js";
 import { activePerson } from "../../stores/userDataStore.js";
 import ChiemNghiem from "./ChiemNghiem.vue";
 import QueHinh from "./QueHinh.vue";
@@ -120,7 +121,10 @@ async function chupLucSinh() {
   if (!at) return;
   dangChupSinh.value = true;
   try {
-    const kq = await chupLuc({ at, timezone: nguoi.timezone || "Asia/Ho_Chi_Minh" });
+    const timezone = nguoi.timezone && nguoi.timezone !== "Asia/Ho_Chi_Minh"
+      ? nguoi.timezone
+      : muiCua(at);
+    const kq = await chupLuc({ at, timezone });
     if (lan === lanGoi) sinh.value = kq; // đổi người giữa chừng thì bỏ câu trả lời về trễ
   } catch {
     if (lan === lanGoi) loiSinh.value = "Chưa tính được bầu trời lúc sinh. Bạn thử bấm Làm mới.";
@@ -129,7 +133,12 @@ async function chupLucSinh() {
   }
 }
 watch(
-  () => [activePerson.value?.person_key ?? activePerson.value?.id, activePerson.value?.birth_datetime_local, activePerson.value?.timezone],
+  () => [
+    activePerson.value?.person_key ?? activePerson.value?.id,
+    activePerson.value?.birth_datetime_local,
+    activePerson.value?.timezone,
+    muiCua(activePerson.value?.birth_datetime_local),
+  ],
   chupLucSinh,
   { immediate: true },
 );

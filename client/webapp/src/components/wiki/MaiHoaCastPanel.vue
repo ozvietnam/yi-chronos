@@ -273,6 +273,17 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
         <p v-for="k in cauChu.keys" :key="k.id"><b>{{ k.name }}</b>, {{ k.when.charAt(0).toLowerCase() + k.when.slice(1) }}: {{ k.action }}</p>
       </template>
     </details>
+
+    <div class="mh-pdf-box" data-test="mai-hoa-pdf-box" aria-label="Ấn phẩm PDF thực chứng Lục Hào, Mai Hoa và Liên Hoa">
+      <span class="mh-pdf-label">Ấn phẩm nghiên cứu mở (4 chuyên khảo · 7 trang A4):</span>
+      <a
+        class="mh-pdf-link"
+        data-test="mai-hoa-pdf-link"
+        href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Lục Hào · Mai Hoa · Liên Hoa Thực Chứng v1.0</a>
+    </div>
   </div>
 </template>
 
@@ -311,5 +322,13 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh-tuong b { display: block; color: var(--read-heading); }
 .mh-tuong i { font-style: normal; color: var(--read-text-dim); }
 .mh-goc { margin-top: 18px; }
+.mh-pdf-box {
+  margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border);
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center;
+  font-size: calc(14px * var(--reading-scale)); color: var(--read-text-dim);
+}
+.mh-pdf-label { font-weight: 600; color: var(--read-text-dim); }
+.mh-pdf-link { color: var(--read-link); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px) { .mh-form { grid-template-columns: minmax(0, 1fr); } .mh-nut .chinh, .mh-lien .chinh { width: 100%; } }
 </style>
