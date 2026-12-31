@@ -8,7 +8,7 @@
 
 > 毋不敬，儼若思，安定辭
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Câu mở đầu gói trọn thứ bậc *Hình < Khí < Thần < Tâm*: **giữ lòng tôn trọng làm gốc, nét mặt tự tĩnh nghiêm như đang suy ngẫm, lời nói an ổn rõ ràng**. Không cần gồng giả vẻ uy nghiêm; chính sự chú tâm làm dịu cả giọng nói lẫn ánh nhìn.
+**Dẫn đọc & Dịch ý tiếng Việt:** Câu mở đầu gói trọn thứ bậc *Hình < Khí < Thần < Tâm*: **giữ lòng tôn trọng làm gốc, nét mặt tự tĩnh nghiêm như đang suy ngẫm, lời nói an ổn rõ ràng** (soi chiếu *Tình thái* — 情態, và *Thần cốt* — 神骨 trong truyền thống Băng Giám). Không cần gồng giả vẻ uy nghiêm; chính sự chú tâm làm dịu cả giọng nói lẫn ánh nhìn.
 
 **Từ điển 4 cột**
 
@@ -44,7 +44,7 @@
 
 > 將上堂，聲必揚
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Một chỉ dẫn giao tiếp tinh tế: **khi sắp bước vào phòng đông người, báo hiệu bằng giọng nói sáng rõ** để không làm ai giật mình; vào rồi giữ ánh mắt ôn hòa thay vì nhìn chằm chằm soi xét người khác.
+**Dẫn đọc & Dịch ý tiếng Việt:** Một chỉ dẫn giao tiếp tinh tế: **khi sắp bước vào phòng đông người, báo hiệu bằng giọng nói sáng rõ** để không làm ai giật mình (nhịp mở–khép gọn như *Âm chủ liễm* — 音主斂); vào rồi giữ ánh mắt ôn hòa thay vì nhìn chằm chằm soi xét người khác.
 
 **Từ điển 4 cột**
 
