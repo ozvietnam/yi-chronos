@@ -2598,6 +2598,9 @@ class MonthlyHealthRequest(BaseModel):
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
+_AVAILABLE_TIMEZONES: frozenset[str] = frozenset(available_timezones())
+
+
 @app.post("/api/dong-y/cau-noi-suc-khoe")
 def dong_y_cau_noi_suc_khoe(request: MonthlyHealthRequest) -> dict[str, object]:
     """CẦU NỐI sức khỏe HAI MẮT: Tử Vi (CÁI GÌ — tạng/bệnh đích danh) × Bát Tự/Đông y
@@ -2606,7 +2609,7 @@ def dong_y_cau_noi_suc_khoe(request: MonthlyHealthRequest) -> dict[str, object]:
     from engine.dong_y.cau_noi_suc_khoe import cau_noi_suc_khoe
     try:
         tz = _normalize_timezone(request.timezone)
-        if tz not in available_timezones():
+        if tz not in _AVAILABLE_TIMEZONES:
             raise ZoneInfoNotFoundError(tz)
         return cau_noi_suc_khoe(
             birth_datetime_local=request.birth_datetime_local, gender=request.gender,
@@ -4091,7 +4094,7 @@ def yi_hermes_glossary_upsert(term_vi: str, req: YiHermesGlossaryUpsertRequest, 
     return {"status": "ok", "term": term.to_dict()}
 
 
-@app.delete("/api/yi-hermes/glossary/term/{term_vi}")
+@app.delete("/api/yi-hermes/glossary/term/{term_vi}", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_glossary_delete(term_vi: str, http_request: Request) -> dict:
     """Delete glossary term. Owner-only."""
     from api.auth import require_owner

@@ -47,3 +47,27 @@ def test_glossary_lookup_and_highlight_still_work() -> None:
     hits = auto_highlight_text("Lá này xét Nhật Chủ và Tòng Cách để chọn Dụng Thần.")
     keys = {h["key"] for h in hits}
     assert {"nhật_chủ", "tòng_cách", "dụng_thần"}.issubset(keys)
+    # Không tự trỏ chính nó trong **Liên quan:**
+    md = render_concept_markdown("nhật_chủ")
+    assert "**Liên quan:**" in md
+    rel_line = next(ln for ln in md.splitlines() if ln.startswith("**Liên quan:**"))
+    assert "Nhật Chủ" not in rel_line, rel_line
+    assert "Tứ Trụ" in rel_line, rel_line
+
+
+def test_p3_polish_tz_cache_short_query_and_delete_auth() -> None:
+    from fastapi.testclient import TestClient
+    import api.main as main_mod
+    from engine.yi_hermes.glossary import expand_public_glossary_queries
+    from engine.tu_vi.ngu_hanh_nen import sinh_khac_che_hoa_payload
+    from engine.tu_vi.do_hinh_co import do_hinh_payload
+
+    assert isinstance(main_mod._AVAILABLE_TIMEZONES, frozenset)
+    assert "Asia/Ho_Chi_Minh" in main_mod._AVAILABLE_TIMEZONES
+    assert expand_public_glossary_queries("i") == ["i"]
+    assert "Aspect" in expand_public_glossary_queries("góc")
+    assert "p108-110" not in sinh_khac_che_hoa_payload()["nguon"]
+    assert "tr. 108–110" in sinh_khac_che_hoa_payload()["nguon"]
+    assert "tr.66" not in repr(do_hinh_payload())
+    r_del = TestClient(main_mod.app).delete("/api/yi-hermes/glossary/term/Aspect")
+    assert r_del.status_code == 401, (r_del.status_code, r_del.text)

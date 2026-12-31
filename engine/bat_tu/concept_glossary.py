@@ -838,15 +838,22 @@ def render_concept_markdown(key: str) -> str:
             lines.append(f"> — **{ts['sach']}**{dong_str}\n")
     if cd.related_concepts:
         _RELATED_ALIAS_VI = {"day_master": "Nhật Chủ"}
-        rel_labels = [
-            (
+        self_label = cd.ten_han_viet.split(" (")[0].strip().casefold()
+        rel_labels: list[str] = []
+        seen_rel: set[str] = set()
+        for k in cd.related_concepts:
+            lbl = (
                 GLOSSARY[k].ten_han_viet.split(" (")[0]
                 if k in GLOSSARY
                 else _RELATED_ALIAS_VI.get(k, k.replace("_", " ").title())
             )
-            for k in cd.related_concepts
-        ]
-        lines.append(f"**Liên quan:** {', '.join(rel_labels)}\n")
+            lbl_cf = lbl.strip().casefold()
+            if lbl_cf == self_label or lbl_cf in seen_rel:
+                continue
+            seen_rel.add(lbl_cf)
+            rel_labels.append(lbl)
+        if rel_labels:
+            lines.append(f"**Liên quan:** {', '.join(rel_labels)}\n")
     if cd.iron_rule_link:
         lines.append(f"🪷 _{cd.iron_rule_link}_\n")
     return "\n".join(lines)
