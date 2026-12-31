@@ -7,6 +7,11 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../../stores/userDataStore.js";
 import { kemMui } from "../../lib/dongHo.js";
+import {
+  buildAuspiciousDaySummary,
+  downloadAuspiciousDayIcs,
+  downloadAuspiciousMonthIcs,
+} from "../../lib/auspiciousIcsExport.js";
 
 // Mặc định là tháng tới: người ta xem lịch cho việc sắp làm.
 const _nay = new Date();
@@ -18,6 +23,8 @@ const loading = ref(false);
 const error = ref("");
 const chiHoangDao = ref(false);
 const ngayMo = ref(null);
+const icsStatus = ref("");
+const ctStatus = ref("");
 
 let _lastSynced = null;
 function syncBirthFromActive(force) {
@@ -52,6 +59,8 @@ async function compute() {
   error.value = "";
   result.value = null;
   ngayMo.value = null;
+  icsStatus.value = "";
+  ctStatus.value = "";
   try {
     const birth_iso = `${form.value.birth_date}T${String(form.value.birth_hour).padStart(2, "0")}:00:00`;
     const r = await fetch("/api/yi-wiki/auspicious-day", {
@@ -74,6 +83,43 @@ const cacNgay = computed(() => {
   return chiHoangDao.value ? ds.filter((d) => d.than.loai === "hoàng đạo" && !d.ky_tuoi) : ds;
 });
 const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
+
+watch(chiHoangDao, () => { icsStatus.value = ""; });
+watch(ngayMo, () => { ctStatus.value = ""; });
+
+function xuatLichThang() {
+  if (!cacNgay.value.length || !result.value) return;
+  try {
+    const label = `Lịch ngày ${result.value.target}${chiHoangDao.value ? " (hoàng đạo)" : ""}`;
+    const safeTarget = String(result.value.target || "").replace("/", "-");
+    const info = downloadAuspiciousMonthIcs(cacNgay.value, result.value.tuoi, label, `lich-ngay-${safeTarget || "thang"}.ics`);
+    icsStatus.value = `Đã tải ${cacNgay.value.length} ngày (${info.filename}).`;
+  } catch {
+    icsStatus.value = "Chưa xuất được tệp .ics.";
+  }
+}
+
+function xuatGioNgay(day) {
+  if (!day || !result.value) return;
+  try {
+    const info = downloadAuspiciousDayIcs(day, result.value.tuoi);
+    ctStatus.value = `Đã tải giờ hoàng đạo (${info.filename}).`;
+  } catch {
+    ctStatus.value = "Chưa xuất được tệp .ics cho ngày này.";
+  }
+}
+
+async function saoChepNgay(day) {
+  if (!day || !result.value) return;
+  const text = buildAuspiciousDaySummary(day, result.value.tuoi);
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    ctStatus.value = "Đã sao chép tóm tắt ngày (không kèm ngày sinh).";
+  } catch {
+    ctStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
 </script>
 
 <template>
@@ -123,7 +169,17 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
       </section>
 
       <section class="ln-khoi">
-        <label class="ln-loc"><input v-model="chiHoangDao" type="checkbox" /> Chỉ hiện ngày hoàng đạo không kỵ tuổi ({{ result.dem.hoang_dao_khong_ky }} ngày)</label>
+        <div class="ln-loc-bar">
+          <label class="ln-loc"><input v-model="chiHoangDao" type="checkbox" /> Chỉ hiện ngày hoàng đạo không kỵ tuổi ({{ result.dem.hoang_dao_khong_ky }} ngày)</label>
+          <button
+            type="button"
+            class="ln-nut ln-nut-nho ln-nut-phu"
+            data-test="auspicious-month-ics-btn"
+            :disabled="!cacNgay.length"
+            @click="xuatLichThang"
+          >Xuất {{ cacNgay.length }} ngày (.ics)</button>
+          <span v-if="icsStatus" class="ln-nho" role="status" aria-live="polite" data-test="auspicious-month-ics-status">{{ icsStatus }}</span>
+        </div>
         <table class="ln-bang">
           <thead>
             <tr><th>Dương lịch</th><th>Âm lịch</th><th>Can chi ngày</th><th>Thần của ngày</th><th>Giờ hoàng đạo</th></tr>
@@ -144,6 +200,21 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
                     <span v-for="(g, i) in d.gio_hoang_dao" :key="g.chi">{{ i ? " · " : "" }}{{ g.chi }} ({{ g.gio }}, {{ g.than }})</span>.
                   </p>
                   <p v-if="d.ky_tuoi">Ngày {{ d.can }} {{ d.chi }} nằm trong bốn ngày bảng tr. {{ result.tuoi.trang }} ghi cho tuổi {{ result.tuoi.can }} {{ result.tuoi.chi }}.</p>
+                  <div class="ln-ct-actions">
+                    <button
+                      type="button"
+                      class="ln-nut ln-nut-nho ln-nut-phu"
+                      data-test="auspicious-day-ics-btn"
+                      @click.stop="xuatGioNgay(d)"
+                    >Lưu giờ hoàng đạo (.ics)</button>
+                    <button
+                      type="button"
+                      class="ln-nut ln-nut-nho ln-nut-phu"
+                      data-test="auspicious-day-copy-btn"
+                      @click.stop="saoChepNgay(d)"
+                    >Sao chép tóm tắt ngày</button>
+                    <span v-if="ctStatus" class="ln-nho" role="status" aria-live="polite" data-test="auspicious-day-status">{{ ctStatus }}</span>
+                  </div>
                 </td>
               </tr>
             </template>
@@ -192,7 +263,10 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 .ln-loi { color: var(--read-vermilion-text); font-size: 0.9rem; }
 .ln-khoi { margin-bottom: 1.15rem; }
 .ln-khoi h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-size: 1.05rem; color: var(--read-heading); }
-.ln-loc { display: flex; gap: 0.45rem; align-items: center; font-size: 0.9rem; margin-bottom: 0.55rem; color: var(--read-text-soft); }
+.ln-loc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem; }
+.ln-loc { display: flex; gap: 0.45rem; align-items: center; font-size: 0.9rem; color: var(--read-text-soft); }
+.ln-nut-nho { min-height: 36px; padding: 0.3rem 0.75rem; font-size: 0.84rem; font-weight: 600; }
+.ln-ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.45rem; }
 .ln-loc input { width: auto; min-height: 0; margin: 0; accent-color: var(--read-rule); }
 .ln-bang { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .ln-bang th, .ln-bang td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--read-border); vertical-align: top; }
