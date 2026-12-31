@@ -392,6 +392,18 @@ def test_escape_inline_md_is_linear_on_unclosed_brackets_and_preserves_urls():
     assert "<table>" not in not_table
 
 
+def test_markdown_to_safe_pdf_html_renders_horizontal_rules():
+    md = "Đoạn đầu\n---\nĐoạn hai\n\n***\n\n- - -\n\n___\n\n--- không phải kẻ ngang\n--"
+    html_out = restored_books._markdown_to_safe_pdf_html("T", "S", md)
+    assert html_out.count("<hr />") == 4
+    assert "<p>---</p>" not in html_out
+    assert "<p>***</p>" not in html_out
+    assert "<p>___</p>" not in html_out
+    assert "--- không phải kẻ ngang" in html_out
+    assert "--" in html_out
+    assert "hr {" in html_out
+
+
 def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
     import time
 
