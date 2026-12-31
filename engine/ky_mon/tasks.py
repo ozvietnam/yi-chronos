@@ -22,7 +22,7 @@ TASK_PROFILES = {
         "avoid_tinh": ["蓬", "芮", "沖", "英"],
         "avoid_than": ["蛇", "雀"],
         "avoid_cach_cuc": ["Hình Cách", "Phục Can Cách", "Bạch Hổ Xương Cuồng", "Chu Tước Đầu Giang", "Ngũ Bất Ngộ"],
-        "note": "Đàm Liên: Hưu (sum họp) + Sinh + Thiên Nhậm + Lục Hợp = cát. Tránh Thiên Xung 'kết hôn gặp tai họa', Thiên Anh 'không nên kết hôn'.",
+        "note": "Đàm Liên: Hưu (sum họp) + Sinh + Thiên Nhậm + Lục Hợp = cát. Tránh Thiên Xung và Thiên Anh (cổ thư xếp bất lợi cho cưới hỏi).",
     },
     "Khởi nghiệp": {
         "label": "Khởi nghiệp / Kinh doanh / Cầu tài",
@@ -33,7 +33,7 @@ TASK_PROFILES = {
         "avoid_mon": ["死", "驚"],
         "avoid_tinh": ["蓬", "芮", "柱"],   # +Thiên Trụ (Đàm Liên: kinh doanh lập tức gặp xấu)
         "avoid_cach_cuc": ["Hình Cách", "Phục Ngâm (Tinh/Môn)", "Thanh Long Đào Tẩu", "Bột Cách", "Ngũ Bất Ngộ"],
-        "note": "Đàm Liên: Thiên Cầm + Thiên Nhậm 'kinh doanh thuận lợi'; Thiên Tâm 'làm ăn buôn bán nhiều lợi lộc'. Tránh Thiên Trụ (Đàm Liên: 'làm kinh doanh LẬP TỨC GẶP XẤU').",
+        "note": "Đàm Liên: Thiên Cầm + Thiên Nhậm 'kinh doanh thuận lợi'; Thiên Tâm 'làm ăn buôn bán nhiều lợi lộc'. Tránh Thiên Trụ (Đàm Liên xếp nhóm tiểu hung, khuyên thận trọng khi kinh doanh).",
     },
     "Đi xa": {
         "label": "Đi xa / Xuất hành",
@@ -58,7 +58,7 @@ TASK_PROFILES = {
         "avoid_mon": ["死"],
         "avoid_tinh": ["英"],   # Đàm Liên dứt khoát: Thiên Anh KHÔNG cầu danh
         "avoid_cach_cuc": ["Phục Ngâm (Tinh/Môn)", "Ngũ Bất Ngộ"],
-        "note": "Đàm Liên (page 41): 'Thiên Phụ rất dễ thăng quan tiến chức'. Đại Giả 'gặp quý nhân dâng kế'. Tam Kỳ đắc Lộc 'thăng quan cầu tài'. Tránh Thiên Anh (Đàm Liên: 'SAO XẤU, cầu danh KHÔNG kết quả').",
+        "note": "Đàm Liên (trang 41): 'Thiên Phụ rất dễ thăng quan tiến chức'. Đại Giả 'gặp quý nhân dâng kế'. Tam Kỳ đắc Lộc 'thăng quan cầu tài'. Tránh Thiên Anh (Đàm Liên xếp nhóm tiểu hung, khuyên thận trọng khi cầu danh).",
     },
     "Học tập": {
         "label": "Học tập / Thi cử",
