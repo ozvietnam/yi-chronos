@@ -1,0 +1,145 @@
+{
+  "schema_version": "dot204_tam_thuc_dot2_v1",
+  "dai_luc_nham_720": {
+    "total_khoa": 720,
+    "unique_signatures": 623,
+    "collision_count": 97,
+    "collision_pct": 13.47,
+    "signature_multiplicity": {
+      "1": 526,
+      "2": 97
+    },
+    "so_truyen_invariant_all_12_nguyet_tuong": true,
+    "so_truyen": {
+      "counts": {
+        "Tý": 66,
+        "Sửu": 54,
+        "Dần": 70,
+        "Mão": 61,
+        "Thìn": 56,
+        "Tỵ": 84,
+        "Ngọ": 57,
+        "Mùi": 46,
+        "Thân": 59,
+        "Dậu": 50,
+        "Tuất": 49,
+        "Hợi": 68
+      },
+      "max": {
+        "chi": "Tỵ",
+        "count": 84,
+        "pct": 11.67
+      },
+      "min": {
+        "chi": "Mùi",
+        "count": 46,
+        "pct": 6.39
+      },
+      "ratio": 1.8261
+    },
+    "trung_truyen": {
+      "counts": {
+        "Tý": 44,
+        "Sửu": 65,
+        "Dần": 58,
+        "Mão": 51,
+        "Thìn": 30,
+        "Tỵ": 74,
+        "Ngọ": 45,
+        "Mùi": 44,
+        "Thân": 78,
+        "Dậu": 55,
+        "Tuất": 74,
+        "Hợi": 102
+      },
+      "max": {
+        "chi": "Hợi",
+        "count": 102
+      },
+      "min": {
+        "chi": "Thìn",
+        "count": 30
+      },
+      "ratio": 3.4
+    },
+    "mat_truyen": {
+      "counts": {
+        "Tý": 57,
+        "Sửu": 55,
+        "Dần": 95,
+        "Mão": 60,
+        "Thìn": 52,
+        "Tỵ": 72,
+        "Ngọ": 49,
+        "Mùi": 57,
+        "Thân": 78,
+        "Dậu": 38,
+        "Tuất": 56,
+        "Hợi": 51
+      },
+      "max": {
+        "chi": "Dần",
+        "count": 95
+      },
+      "min": {
+        "chi": "Dậu",
+        "count": 38
+      },
+      "ratio": 2.5
+    }
+  },
+  "thai_at_360": {
+    "range": [
+      1864,
+      2223
+    ],
+    "total_years": 360,
+    "distinct_cuc_72": 72,
+    "balanced_45_years_per_palace": true,
+    "period_72_exact": true,
+    "tuong_quan_72": {
+      "Chủ > Khách": 36,
+      "Khách > Chủ": 31,
+      "Chủ = Khách (hòa)": 5
+    },
+    "tuong_quan_360": {
+      "Chủ > Khách": 180,
+      "Khách > Chủ": 155,
+      "Chủ = Khách (hòa)": 25
+    },
+    "tuong_quan_360_pct": {
+      "Chủ > Khách": 50.0,
+      "Khách > Chủ": 43.06,
+      "Chủ = Khách (hòa)": 6.94
+    },
+    "chu_loai_360": {
+      "Đoản toán (nhịp trung bình)": 185,
+      "Trường toán (nhịp kéo dài / biến động rộng)": 95,
+      "Đơn toán (trạng thái gọn / tĩnh)": 80
+    },
+    "khach_loai_360": {
+      "Đoản toán (nhịp trung bình)": 225,
+      "Đơn toán (trạng thái gọn / tĩnh)": 75,
+      "Trường toán (nhịp kéo dài / biến động rộng)": 60
+    },
+    "exact_5x_72": true,
+    "snapshot_2027": {
+      "can_chi_nam": "Đinh Mùi",
+      "cuc_72": 56,
+      "nguyen_5": "Nhâm Tý Nguyên",
+      "thai_at_cung": 3,
+      "thai_at_ten": "Cấn (艮)",
+      "thai_at_huong": "Đông Bắc",
+      "van_xuong_than": "Dậu",
+      "van_xuong_cung": 6,
+      "ke_than_than": "Mùi",
+      "ke_than_cung": 7,
+      "thuy_kich_than": "Ngọ",
+      "thuy_kich_cung": 2,
+      "chu_toan": 13,
+      "khach_toan": 9,
+      "dinh_toan": 22,
+      "tuong_quan": "Chủ > Khách"
+    }
+  }
+}
