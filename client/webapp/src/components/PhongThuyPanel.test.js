@@ -390,10 +390,15 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,33%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,45%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("theo dị bản Lịch Vạn Sự");
-  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("1901–2050");
-  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("8,67%");
-  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("51,33%");
-  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("2024–2031");
+  const tet150Text = host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent || "";
+  expect(tet150Text).toContain("1901–2050");
+  expect(tet150Text).toContain("có cờ kỵ thấp hơn 4,33 lần");
+  expect(tet150Text).not.toContain("sạch cờ gấp 4,33");
+  expect(tet150Text).toContain("8,67%");
+  expect(tet150Text).toContain("91,33%");
+  expect(tet150Text).toContain("51,33%");
+  expect(tet150Text).toContain("2024–2031");
+  expect(tet150Text).toContain("theo tiêu chí Xuất hành");
 
   host.querySelector(".pt-btn-tet-pv").click();
   await flush();
