@@ -240,6 +240,8 @@ BOOK_TITLES = {
     "nhan-tuong-alexander-bain-1859-pd": "Cảm Xúc & Tự Chủ — Alexander Bain (1859 · Internet Archive)",
     "nhan-tuong-trang-tu-duc-sung-phu-pd": "Trang Tử · Đức Sung Phù — Nội Tâm & Chống Kỳ Thị Ngoại Hình (Wikisource)",
     "nhan-tuong-ribot-1897-pd": "Tâm Lý Học Cảm Xúc — Théodule Ribot (1897 · Internet Archive)",
+    "nhan-tuong-manh-tu-ly-lau-thuong-pd": "Mạnh Tử · Ly Lâu Thượng — Ánh Mắt, Nụ Cười & Tự Soi Mình (Wikisource)",
+    "nhan-tuong-james-sully-1902-pd": "Tâm Lý Học Tiếng Cười — James Sully (1902 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -329,6 +331,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-alexander-bain-1859-pd": "Nhân Tướng Học",
     "nhan-tuong-trang-tu-duc-sung-phu-pd": "Nhân Tướng Học",
     "nhan-tuong-ribot-1897-pd": "Nhân Tướng Học",
+    "nhan-tuong-manh-tu-ly-lau-thuong-pd": "Nhân Tướng Học",
+    "nhan-tuong-james-sully-1902-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
