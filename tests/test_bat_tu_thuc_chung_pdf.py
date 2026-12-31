@@ -68,9 +68,11 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
             if uri.startswith("file://"):
                 file_uris.append(f"p{pno + 1}:{uri}")
         for font in page.get_fonts():
-            if "LastResort" in str(font[3]):
-                last_resort_fonts.append(f"p{pno + 1}:{font[3]}")
-            assert "Menlo" not in str(font[3]), f"p{pno + 1} still embeds Menlo: {font[3]}"
+            fname = str(font[3])
+            if "LastResort" in fname:
+                last_resort_fonts.append(f"p{pno + 1}:{fname}")
+            for bad_font in ("Menlo", "Times-New-Roman", "Georgia", "Courier"):
+                assert bad_font not in fname, f"p{pno + 1} still embeds {bad_font}: {fname}"
         max_x1 = max((b[2] for b in page.get_text("blocks")), default=0.0)
         if max_x1 > page.rect.width - 28.0:
             overflows.append((pno + 1, round(max_x1, 1), round(page.rect.width, 1)))
