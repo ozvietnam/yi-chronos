@@ -216,14 +216,18 @@ def test_w45_domain_accuracy_and_scholarly_notes() -> None:
     assert "Quái Nhất" not in tb
     assert "Lý Tâm Truyện" not in tb
     assert "70 Hành" not in tb
+    assert "4.392 thù" in tb
+    assert "180 lượng = 4.392" not in tb
 
     for req in (
         "thuần giữ số 8",
         "Hạp Trâm",
         "Dương Sách 432 + 560 = **992**",
         "Ích · Phệ Hạp",
+        "còn *Trình Quýnh* vừa bác thuyết giải",
     ):
         assert req in gz, f"Missing corrected GZ marker: {req}"
     assert "Hạp Tán" not in gz
     assert "Tùng · Thệ Hạp" not in gz
     assert "(Giải thích trong Chính Nghĩa:)" not in gz
+    assert "vào *Dịch Âm*, và phản bác *Lưu Vũ Tích*, chứ *Trình Quýnh*" not in gz
