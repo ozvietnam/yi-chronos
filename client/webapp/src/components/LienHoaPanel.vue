@@ -191,7 +191,7 @@ const summaryByLucThan = computed(() => {
           </div>
         </div>
         <div class="sum-cell">
-          <span>TA quái tiên đề</span>
+          <span>Quẻ Chủ tiên đề</span>
           <strong>{{ data.ta_reference_trigram }} <em>({{ data.ta_reference_element }})</em></strong>
         </div>
         <div class="sum-cell">
