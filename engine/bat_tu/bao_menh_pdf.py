@@ -364,7 +364,7 @@ def _compose_luu_nien_section(luu_nien: dict) -> str:
     parts.append('<h3>Dấu hiệu «năm hạn» sách kê</h3>')
     parts.append(f'<p>{_safe_text(luu_nien.get("nam_han_ghi_chu", ""))}</p>')
     for h in luu_nien.get("nam_han") or []:
-        tr_label = f'tr. {_safe_text(h["trang"])}' if h.get("trang") else "Nguyên lý Hà Lạc"
+        tr_label = f'tr. {_safe_text(h["trang"])}' if h.get("trang") else "Dấu hiệu lưu niên theo Tứ Trụ"
         parts.append(f'<div class="section-block"><b>{tr_label}</b><br>«{_safe_text(h["cau"])}»<br>'
                      f'{_safe_text(h["vi_sao"])}</div>')
 

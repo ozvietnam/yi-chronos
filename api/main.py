@@ -2625,23 +2625,25 @@ def bat_tu_luan_giai_soi_nhieu_sach(request: HaLacCastRequest) -> dict[str, obje
 def bat_tu_glossary_list() -> dict[str, object]:
     """List tất cả thuật ngữ Bát Tự trong glossary (paradigm 'Ấn Tỷ ánh sáng')."""
     from engine.bat_tu.concept_glossary import GLOSSARY, public_concept_dict
-    return {
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
+    return sanitize_bat_tu_public({
         "count": len(GLOSSARY),
         "concepts": [public_concept_dict(cd) for cd in GLOSSARY.values()],
-    }
+    })
 
 
 @app.get("/api/bat-tu/glossary/{key}")
 def bat_tu_glossary_lookup(key: str) -> dict[str, object]:
     """Lookup 1 thuật ngữ → full definition + trích sách + render markdown."""
     from engine.bat_tu.concept_glossary import glossary_explain, public_concept_dict, render_concept_markdown
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     cd = glossary_explain(key, depth="full")
     if not cd:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy thuật ngữ '{key}'")
-    return {
+    return sanitize_bat_tu_public({
         "concept": public_concept_dict(cd),
         "markdown": render_concept_markdown(key),
-    }
+    })
 
 
 class DongYRequest(BaseModel):
