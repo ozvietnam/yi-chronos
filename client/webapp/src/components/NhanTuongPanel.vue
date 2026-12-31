@@ -1451,8 +1451,10 @@ onBeforeUnmount(() => {
       <div class="nt-t0-box">
         <label class="nt-inline-check">
           <input v-model="form.enableT0" type="checkbox" />
-          Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
-          <span v-if="currentProfileName" class="nt-muted">({{ currentProfileName }})</span>
+          <span class="nt-inline-check-text">
+            Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
+            <span v-if="currentProfileName" class="nt-muted nt-profile-tag">({{ currentProfileName }})</span>
+          </span>
         </label>
         <div v-if="form.enableT0" class="nt-grid-3 nt-t0-fields">
           <label>
@@ -1481,8 +1483,10 @@ onBeforeUnmount(() => {
           <div class="nt-t0-box">
             <label class="nt-inline-check">
               <input v-model="form.enableT0" type="checkbox" />
-              Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
-              <span v-if="currentProfileName" class="nt-muted">({{ currentProfileName }})</span>
+              <span class="nt-inline-check-text">
+                Đối chiếu thêm với hồ sơ Tử Vi / Bát Tự ngày sinh
+                <span v-if="currentProfileName" class="nt-muted nt-profile-tag">({{ currentProfileName }})</span>
+              </span>
             </label>
             <div v-if="form.enableT0" class="nt-grid-3 nt-t0-fields">
               <label>
@@ -2093,7 +2097,10 @@ onBeforeUnmount(() => {
 .nt-chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .nt-field-label, .nt-hint, .nt-muted { font-size: 0.82rem; color: var(--read-text-dim, #bfa98b); margin: 0; }
 .nt-check-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
-.nt-inline-check { display: inline-flex; gap: 8px; align-items: center; font-size: 0.86rem; }
+.nt-inline-check { display: inline-flex; gap: 8px; align-items: flex-start; font-size: 0.86rem; line-height: 1.4; }
+.nt-inline-check input[type="checkbox"] { flex-shrink: 0; margin-top: 3px; }
+.nt-inline-check-text { display: inline; }
+.nt-profile-tag { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 .nt-t0-fields { margin-top: 10px; }
 .nt-alert-vermilion {
   background: var(--read-vermilion-soft, rgba(184, 50, 31, 0.16));
