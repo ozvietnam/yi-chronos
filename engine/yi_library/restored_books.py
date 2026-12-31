@@ -229,7 +229,7 @@ BOOK_TITLES = {
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
     "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater & Porta, 1817 · Gutenberg #57030)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 17 Chuyên Khảo (v7.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",

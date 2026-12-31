@@ -725,7 +725,9 @@ export function thanSoReportPdf({
   }).then(async (r) => {
     if (!r.ok) {
       const text = await r.text().catch(() => "");
-      throw new Error(text || `HTTP ${r.status}`);
+      const err = new Error(text || `HTTP ${r.status}`);
+      err.status = r.status;
+      throw err;
     }
     const blob = await r.blob();
     return URL.createObjectURL(blob);
@@ -786,7 +788,9 @@ export function thanSoCompatibilityPdf({
   }).then(async (r) => {
     if (!r.ok) {
       const text = await r.text().catch(() => "");
-      throw new Error(text || `HTTP ${r.status}`);
+      const err = new Error(text || `HTTP ${r.status}`);
+      err.status = r.status;
+      throw err;
     }
     const blob = await r.blob();
     return URL.createObjectURL(blob);
