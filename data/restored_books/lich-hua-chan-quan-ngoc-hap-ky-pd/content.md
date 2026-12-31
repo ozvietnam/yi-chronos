@@ -74,7 +74,7 @@ Mỗi đời người xoay vòng theo **9 Ngôi Sao Cửu Diệu** (*Thái Dươ
 
 2. **Bốn Bộ Lọc Cấm Kỵ Tuyệt Đối Ở Mọi Thời Đại:**
 
-- **Thập Ác Đại Bại (10 Ngày Không Có Lộc — Thập Can Vô Lộc):** Hễ Lộc của Can Năm rơi vào tuần Không Vong (như tuần Giáp Thìn thì Giáp Lộc ở Dần và Ất Lộc ở Mão đều trống không nên mất gốc dưỡng mệnh!): **Giáp Thìn, Ất Tỵ, Nhâm Thân, Bính Thân, Đinh Hợi, Canh Thìn, Mậu Tuất, Quý Hợi, Tân Tỵ, Kỷ Sửu** ứng theo tháng năm (*Giáp Kỷ năm kỵ 3 Mậu Tuất, 7 Quý Hợi, 10 Bính Thân, 12 Đinh Hợi; Ất Canh năm kỵ 4 Nhâm Thân, 9 Ất Tỵ; Bính Tân năm kỵ 3 Tân Tỵ, 9 Canh Thìn, 10 Giáp Thìn; Mậu Quý năm kỵ 6 Kỷ Sửu; Đinh Nhâm năm không kỵ*).
+- **Thập Ác Đại Bại (10 Ngày Không Có Lộc — Thập Can Vô Lộc):** Hễ Lộc của **Can Ngày** rơi vào tuần Không Vong (như ngày Giáp Thìn, Ất Tỵ trong tuần Giáp Thìn thì Giáp Lộc ở Dần và Ất Lộc ở Mão đều trống không nên mất gốc dưỡng mệnh!), phối theo tháng năm kỵ (**Giáp Thìn, Ất Tỵ, Nhâm Thân, Bính Thân, Đinh Hợi, Canh Thìn, Mậu Tuất, Quý Hợi, Tân Tỵ, Kỷ Sửu**: *Giáp Kỷ năm kỵ 3 Mậu Tuất, 7 Quý Hợi, 10 Bính Thân, 12 Đinh Hợi; Ất Canh năm kỵ 4 Nhâm Thân, 9 Ất Tỵ; Bính Tân năm kỵ 3 Tân Tỵ, 9 Canh Thìn, 10 Giáp Thìn; Mậu Quý năm kỵ 6 Kỷ Sửu; Đinh Nhâm năm không kỵ*).
 - **Dương Công 13 Kỵ Nhật (Đầu Khẩu Quyết Dân Gian):** *Tháng 1 ngày 13 · Tháng 2 ngày 11 · Tháng 3 ngày 9 · Tháng 4 ngày 7 · Tháng 5 ngày 5 · Tháng 6 ngày 2 (nhiều bản dân gian ghi 6/3) · Tháng 7 ngày 1 và 29 · Tháng 8 ngày 27 · Tháng 9 ngày 25 · Tháng 10 ngày 23 · Tháng 11 ngày 21 · Tháng 12 ngày 19* — kỵ làm việc lớn.
 - **Nguyệt Kỵ (Mùng 5 · 14 · 23) & Tứ Bất Tường (4 · 7 · 16 · 19 · 28):** Ba ngày 5 · 14 · 23 (*ứng Cửu Cung Hà Lạc 5 Trung Cung nhập Hoàng Cực*) mọi việc nên dè chừng.
 - **Tứ Ly Tứ Tuyệt (4 ngày trước Xuân Phân, Thu Phân, Hạ Chí, Đông Chí là Ly; 4 ngày trước Lập Xuân, Lập Hạ, Lập Thu, Lập Đông là Tuyệt):** Lúc khí tiết chuyển giao gãy gánh tuyệt đối kỵ xuất hành, nhậm chức, cưới gả, nhập trạch.
@@ -139,22 +139,22 @@ Khẩu quyết **Bành Tổ Bách Kỵ** ghép chặt hai lớp **Can Chi Ngày*
 
 | Thiên Can Ngày | Hướng **Hỷ Thần** | Hướng **Phúc Thần** | Hướng **Tài Thần** | **Quý Nhân Ban Ngày (Mão–Thân)** | **Quý Nhân Ban Đêm (Dậu–Dần)** | **Ngũ Quỷ Phá Bại (Tránh)** |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Giáp** | **Cấn** (Đông Bắc) | **Đông Nam** | **Đông Bắc** | **Mùi** (Dê) | **Ngọ** *(theo ca Giáp Ngọ Mậu Canh Dương)* | Đông Nam |
+| **Giáp** | **Cấn** (Đông Bắc) | **Đông Nam** | **Đông Bắc** | **Mùi** (Dê) | **Sửu** (Trâu) | Đông Nam |
 | **Ất** | **Càn** (Tây Bắc) | **Đông Nam** | **Đông Bắc** | **Thân** (Khỉ) | **Tý** (Chuột) | **Thìn** |
 | **Bính** | **Khôn** (Tây Nam) | **Chính Đông** | **Tây Nam** | **Dậu** (Gà) | **Hợi** (Lợn) | Chính Bắc |
 | **Đinh** | **Ly** (Chính Nam) | **Chính Đông** | **Tây Nam** | **Hợi** (Lợn) | **Dậu** (Gà) | Tây Bắc |
-| **Mậu** | **Tốn** (Đông Nam) | **Chính Bắc** | **Chính Bắc** | **Ngọ** *(theo ca Giáp Dương Mậu Canh Ngọ)* | **Mùi** (Dê) | Tây Nam |
+| **Mậu** | **Tốn** (Đông Nam) | **Chính Bắc** | **Chính Bắc** | **Sửu** (Trâu) | **Mùi** (Dê) | Tây Nam |
 | **Kỷ** | **Cấn** (Đông Bắc) | **Chính Nam** | **Chính Bắc** | **Tý** (Chuột) | **Thân** (Khỉ) | Đông Nam |
-| **Canh** | **Càn** (Tây Bắc) | **Khôn** (Tây Nam) | **Chính Đông** | **Ngọ** (Ngựa) | **Mùi** (Dê) | **Thìn** |
+| **Canh** | **Càn** (Tây Bắc) | **Khôn** (Tây Nam) | **Chính Đông** | **Sửu** (Trâu) | **Mùi** (Dê) | **Thìn** |
 | **Tân** | **Khôn** (Tây Nam) | **Khôn** (Tây Nam) | **Chính Đông** | **Dần** (Hổ) | **Ngọ** (Ngựa) | Chính Bắc |
 | **Nhâm** | **Ly** (Chính Nam) | **Càn** (Tây Bắc) | **Chính Nam** | **Mão** (Thỏ) | **Tỵ** (Rắn) | Tây Bắc |
 | **Quý** | **Tốn** (Đông Nam) | **Chính Tây** | **Chính Nam** | **Tỵ** (Rắn) | **Mão** (Thỏ) | Tây Nam |
 
-*(Chú thích minh bạch: Trong Khởi Nhật Quý Nhân Ca, bản Ngọc Hạp viết Giáp Dương Mậu Canh Ngọ và bản Khởi Dạ Quý Nhân Ca viết Giáp Ngọ Mậu Canh Dương; trong khi bảng Chu Dịch Bát Quái chung viết Giáp Mậu kiêm Ngưu Dương — giữ đúng nguyên lời ca của Ngọc Hạp để đối chiếu khác biệt giữa hai phái!)*
+*(Chú thích hiệu đính bản văn: Chuẩn cổ pháp trong chính sách ghi Giáp Mậu Canh kiêm Ngưu Dương — tức Giáp Đêm = Sửu, Mậu Ngày = Sửu, Canh Ngày = Sửu. Đoạn bài ca Khởi Nhật/Khởi Dạ trên bản số hóa công cộng nhận dạng mặt chữ nhầm chữ Ngưu thành Ngọ ở ba vị trí trên nên bảng được hiệu đính về đúng chữ Sửu.)*
 
 ### 3. Lục Đức (Thiên Đức · Nguyệt Đức · Tuế Đức & Ba Đức Hợp) + Thiên Ân · Nguyệt Ân · Thiên Xá · Mẫu Thương
 
-- **Thiên Đức Theo 12 Tháng (Chính Đinh nhị Khôn cung):** Tháng 1 **Đinh**, 2 **Thân** (*cung Khôn*), 3 **Nhâm**, 4 **Tân**, 5 **Hợi** (*cung Càn*), 6 **Giáp**, 7 **Quý**, 8 **Dần** (*cung Cấn*), 9 **Bính**, 10 **Ất**, 11 **Tỵ** (*cung Tốn*), 12 **Canh**. **Thiên Đức Hợp** là ngôi Can/Chi lục hợp với Thiên Đức (*1 Nhâm, 2 Tỵ, 3 Đinh, 4 Bính, 5 Dần, 6 Kỷ/Ất, 7 Mậu, 8 Hợi, 9 Tân, 10 Canh, 11 Thân, 12 Ất*).
+- **Thiên Đức Theo 12 Tháng (Chính Đinh nhị Khôn cung):** Tháng 1 **Đinh**, 2 **Thân** (*cung Khôn*), 3 **Nhâm**, 4 **Tân**, 5 **Hợi** (*cung Càn*), 6 **Giáp**, 7 **Quý**, 8 **Dần** (*cung Cấn*), 9 **Bính**, 10 **Ất**, 11 **Tỵ** (*cung Tốn*), 12 **Canh**. **Thiên Đức Hợp** là ngôi Can/Chi lục hợp với Thiên Đức (*1 Nhâm, 2 Tỵ, 3 Đinh, 4 Bính, 5 Dần, 6 Kỷ [do Giáp–Kỷ hợp Thổ; bản số hóa nhận nhầm mặt chữ Kỷ thành Ất], 7 Mậu, 8 Hợi, 9 Tân, 10 Canh, 11 Thân, 12 Ất*).
 - **Nguyệt Đức & Nguyệt Đức Hợp:** Khởi từ Tam Hợp Vượng của tháng: Tháng 1·5·9 là **Bính** (hợp Tân); Tháng 2·6·10 là **Giáp** (chữ Giáp đôi lúc khắc nhầm chữ Thân ở đoạn khởi Thiên Nguyệt Đức, nhưng ở bài ca **Nguyệt Đức Ca** viết đúng *Hợi Mão Mùi cục Giáp vượng thời*, tức 2·6·10 là **Giáp**, hợp Kỷ); Tháng 3·7·11 là **Nhâm** (hợp Đinh); Tháng 4·8·12 là **Canh** (hợp Ất).
 - **Tuế Đức & Tuế Đức Hợp:** Năm **Giáp, Bính, Mậu, Canh, Nhâm** lấy chính Thiên Can năm làm **Tuế Đức**; năm Âm (*Kỷ, Tân, Quý, Ất, Đinh*) lấy ngôi Ngũ Hợp làm Tuế Đức và cùng cặp hợp (*Giáp cùng Kỷ · Ất cùng Canh · Bính cùng Tân · Đinh cùng Nhâm · Mậu cùng Quý*) thành **Tuế Đức Hợp**.
 - **Thiên Ân (15 ngày quý):** *Giáp Tý, Ất Sửu, Bính Dần, Đinh Mão, Mậu Thìn; Kỷ Mão, Canh Thìn, Tân Tỵ, Nhâm Ngọ, Quý Mùi; Kỷ Dậu, Canh Tuất, Tân Hợi, Nhâm Tý, Quý Sửu*.
@@ -267,7 +267,7 @@ Xây dựng hay khởi sự theo trục **Năm — Tháng — Phương Vị** b�
 
 | Sát Lớn Niên – Nguyệt | Cách Khởi Theo *Ngọc Hạp Ký* | Hướng Cấm Động Thổ / Tu Tạo | Cách Xử Lý & Hạn Mức |
 | --- | --- | --- | --- |
-| **Kim Thần Thất Sát (Theo Can Năm)** | Giáp Kỷ: Ngọ Mùi · Ất Canh: Thìn Tỵ · Bính Tân: Tý Sửu Dần Mão *(bản cổ gõ thiếu chữ Sửu thành Tý Mão ở đoạn 966 nhưng phần Kỵ đúng 4 chi)* · Đinh Nhâm: Tuất Hợi · Mậu Quý: Thân Dậu | Cả phương vị lẫn ngày cùng tên đều phải thận trọng | Dễ phát hỏa hay tổn thương bất ngờ nếu thiếu cát thần chế giải |
+| **Kim Thần Thất Sát (Theo Can Năm)** | Giáp Kỷ: Ngọ Mùi · Ất Canh: Thìn Tỵ · Bính Tân: Tý Sửu Dần Mão *(bản cổ in thiếu Sửu ở năm Tân thành Tý Mão Dần Mão nhưng phần Kỵ đủ 4 chi)* · Đinh Nhâm: Tuất Hợi *(bản cổ in nhầm chữ Mậu đứng trước Hợi thay Tuất Hợi)* · Mậu Quý: Thân Dậu | Cả phương vị lẫn ngày cùng tên đều phải thận trọng | Dễ phát hỏa hay tổn thương bất ngờ nếu thiếu cát thần chế giải |
 | **Tàm Quan · Tàm Mệnh** | Hợi Tý Sửu (Mùi · Giáp) · Dần Mão Thìn (Tuất · Hợi) · Tỵ Ngọ Mùi (Sửu · Dần) · Thân Dậu Tuất (Thìn · Tỵ) | Liên quan nhà cửa nuôi tằm và gia đạo | Chú trọng giữ sạch khu vực canh tác và bếp núc |
 | **Niên Chi Ngũ Quỷ** | Năm Dần ở Dần, năm Thân ở Thân rồi mỗi năm đi nghịch một cung (*Tý Thìn · Sửu Mão · Dần Dần · Mão Sửu · Thìn Tý · Tỵ Hợi · Ngọ Tuất · Mùi Dậu · Thân Thân · Dậu Mùi · Tuất Ngọ · Hợi Tỵ*) | Kỵ trùng phương hướng năm làm việc nặng | Phải chọn ngày Tam Bạch hoặc Lục Đức áp chế |
 | **Thái Tuế Xuất Du** | Giáp Tý Đông Du → Kỷ Tỵ hoàn vị · Bính Tý Nam → Tân Tỵ · Mậu Tý Trung → Quý Tỵ · Canh Tý Tây → Ất Tỵ · Nhâm Tý Bắc → Đinh Tỵ | Ngày thần đi tuần cho phép tu sửa khẩn cấp gọn lẹ | **Bắt buộc hoàn công trước ngày Thần Hoàn Vị** |
@@ -305,7 +305,7 @@ Phần cuối cùng của *Ngọc Hạp Ký* (*Tạp Chiêm Thiên*) chuyển t�
 | --- | --- | --- | --- |
 | Ngọc Hạp Thông Thư | Yùxiá Tōngshū | Sổ Hộp Ngọc Thông Thư | Bộ sách tập hợp lịch chọn ngày, sao hạn Cửu Diệu, 28 Tú, Thần Sát, Bát Trạch và Chiêm Thời Tiết phổ thông nhất Đông Á |
 | Hoàng Đạo · Hắc Đạo | Huángdào · Hēidào | Ngày Giờ Lành & Dữ | Nhóm 6 Trực (*Trừ Nguy Định Chấp Thành Khai*) và 6 Thần Giờ (*Thanh Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh*) thuận khí hóa |
-| Thập Ác Đại Bại | Shíè Dàbài | Mười Ngày Không Lộc | Mười ngày Can Năm rơi vào tuần Không Vong làm Thiên Can mất chỗ Lộc đứng (*Giáp Thìn · Ất Tỵ · Nhâm Thân · Bính Thân · Đinh Hợi · Canh Thìn · Mậu Tuất · Quý Hợi · Tân Tỵ · Kỷ Sửu*) |
+| Thập Ác Đại Bại | Shíè Dàbài | Mười Ngày Không Lộc | Mười ngày Can Ngày rơi vào tuần Không Vong làm Thiên Can ngày mất chỗ Lộc đứng (*Giáp Thìn · Ất Tỵ · Nhâm Thân · Bính Thân · Đinh Hợi · Canh Thìn · Mậu Tuất · Quý Hợi · Tân Tỵ · Kỷ Sửu*), kỵ phối thêm theo tháng năm |
 | Bành Tổ Bách Kỵ | Péngzǔ Bǎijì | Trăm Điều Răn Bành Tổ | Khẩu quyết ghép 10 Thiên Can, 12 Địa Chi và 12 Trực Kiến Trừ chỉ định việc nên kiêng mỗi ngày để bảo toàn tài lộc sức khỏe |
 | Kim Phù Cửu Tinh | Jīnfú Jiǔxīng | Chín Sao Sách Kim Phù | Chín sao luân chuyển 60 ngày Giáp Tý theo mùa Mạnh/Trọng/Quý; chỉ **Sát Cống, Trực Tinh, Nhân Chuyên** hóa giải được bách hung |
 | Tam Nguyên Tử Bạch | Sānyuán Zǐbái | Chín Sao Cửu Cung Lạc Thư | Chu kỳ 9 sao (1 Bạch, 2 Hắc, 3 Bích, 4 Lục, 5 Hoàng, 6 Bạch, 7 Xích, 8 Bạch, 9 Tử) bay qua 9 cung theo năm, tháng, ngày và giờ |
