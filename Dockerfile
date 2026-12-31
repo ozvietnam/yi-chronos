@@ -124,10 +124,14 @@ COPY data/published/chieu-dom-nhap-cot-q4-v1.0.pdf ./embedded_data/published/
 COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/published/
 COPY data/published/chu-dich-tham-dong-khe-v1.0.pdf ./embedded_data/published/
 COPY data/published/dao-tang-tu-vi-dau-so-v1.0.pdf ./embedded_data/published/
+COPY data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf ./embedded_data/published/
+COPY data/published/hoang-de-81-nan-kinh-v1.0.pdf ./embedded_data/published/
+COPY data/published/hoang-de-trach-kinh-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf ./embedded_data/published/
+COPY data/published/linh-ky-kinh-125-que-v1.0.pdf ./embedded_data/published/
 COPY data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf ./embedded_data/published/
 COPY data/published/so-tay-phep-an-tu-vi-v1.0.pdf ./embedded_data/published/
 COPY data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf ./embedded_data/published/
