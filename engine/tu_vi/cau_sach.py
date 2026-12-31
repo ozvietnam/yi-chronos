@@ -95,14 +95,43 @@ def _loi_quet(x: str) -> bool:
     return bool(_QUET.search(x)) or x.count("“") != x.count("”") or any(sum(c in _DAU_THANH for c in unicodedata.normalize("NFD", t)) > 1 for t in re.findall(r"\w+", x))
 
 
-def _trai_do_sang(van: str, sao: str, chi: str) -> bool:
-    """Câu chỉ nói cho lúc sao tối (hoặc chỉ cho lúc sao sáng) mà trên lá thì ngược lại."""
+def _sach_duy_nhat(nguon: list[str] | None) -> str | None:
+    """Nếu câu chỉ trích từ đúng một cuốn có bảng độ sáng riêng thì trả tên bảng đó."""
+    if not nguon:
+        return None
+    s = " ".join(nguon).lower()
+    co_tt = "toàn thư" in s
+    co_tb = "tân biên" in s
+    co_tc = "trung châu" in s
+    if co_tt and not co_tb and not co_tc:
+        return "toan_thu"
+    if co_tc and not co_tb and not co_tt:
+        return "trung_chau"
+    return None
+
+
+def _trai_do_sang(van: str, sao: str, chi: str, nguon: list[str] | None = None) -> bool:
+    """Câu chỉ nói cho lúc sao tối (hoặc chỉ cho lúc sao sáng) mà trên lá thì ngược lại.
+
+    Nếu câu trích duy nhất từ *Toàn Thư* hoặc *Trung Châu*, đối chiếu theo đúng bảng sách đó;
+    phân loại 'bất đắc' / 'hãm' / 'lạc' trước 'đắc' để tránh nhận nhầm chuỗi con.
+    """
     sang, toi = bool(_SANG.search(van)), bool(_TOI.search(van))
     if sang == toi:
         return False
-    from engine.tu_vi.mieu_vuong_ham import level_at
-    muc = (level_at(sao, CHI_VN[IDX_TO_CHI.index(chi)]) or "").lower()
-    return (sang and "hãm" in muc) or (toi and any(m in muc for m in ("miếu", "vượng", "đắc")))
+    from engine.tu_vi.mieu_vuong_ham import level_at, muc_theo_sach, muc_toan_thu_co_bu
+    chi_vn = CHI_VN[IDX_TO_CHI.index(chi)]
+    sach = _sach_duy_nhat(nguon)
+    if sach == "toan_thu":
+        raw = muc_toan_thu_co_bu(sao, chi_vn)
+    elif sach == "trung_chau":
+        raw = muc_theo_sach(sao, chi_vn, "trung_chau")
+    else:
+        raw = level_at(sao, chi_vn)
+    muc = (raw or "").lower()
+    la_toi = any(m in muc for m in ("bất đắc", "hãm", "lạc"))
+    la_sang = (not la_toi) and any(m in muc for m in ("miếu", "vượng", "đắc"))
+    return (sang and la_toi) or (toi and la_sang)
 
 
 def _hoa_khong_co(van: str, tu_hoa: dict[str, str]) -> bool:
@@ -168,7 +197,7 @@ def _tu_cung(cung: dict | None, loc: re.Pattern | None = None, tu_hoa: dict[str,
         van = x["nguyen_van"] or ""
         if not x["la_loi_sach"] or x["chua_chac"] or x["benh_nang"] or x["muon"] or co_nang(van) or _loi_quet(van) or _KE_RIENG.search(van):
             continue
-        if not (loc or x["chinh"]) or _trai_do_sang(van, x["sao"], cung["chi"]) or _hoa_khong_co(van, tu_hoa or {}):
+        if not (loc or x["chinh"]) or _trai_do_sang(van, x["sao"], cung["chi"], x.get("nguon")) or _hoa_khong_co(van, tu_hoa or {}):
             continue
         if _lac_de(van, cung["sao"]) or sum(t in _TIENG_VIET for t in re.findall(r"\w+", van.lower())) < 2:
             continue
