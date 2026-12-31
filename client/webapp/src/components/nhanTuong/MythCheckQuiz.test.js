@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import MythCheckQuiz from "./MythCheckQuiz.vue";
 
-describe("MythCheckQuiz — tự kiểm nhanh 40 câu Nhân Tướng Học", () => {
+describe("MythCheckQuiz — tự kiểm nhanh 50 câu Nhân Tướng Học", () => {
   it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
@@ -13,8 +13,8 @@ describe("MythCheckQuiz — tự kiểm nhanh 40 câu Nhân Tướng Học", () 
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".mq-item").length).toBe(40);
-    expect(host.textContent).toContain("0/40");
+    expect(host.querySelectorAll(".mq-item").length).toBe(50);
+    expect(host.textContent).toContain("0/50");
 
     // Câu 1 chọn "Không đúng" (chính xác)
     const items = host.querySelectorAll(".mq-item");
@@ -95,10 +95,21 @@ describe("MythCheckQuiz — tự kiểm nhanh 40 câu Nhân Tướng Học", () 
     items[38].querySelectorAll("button.mq-btn")[1].click();
     // Câu 40 (Seneca 1889) chọn "Đúng" (chính xác)
     items[39].querySelectorAll("button.mq-btn")[0].click();
+    // Câu 41–50 (cặp #26–#30)
+    items[40].querySelectorAll("button.mq-btn")[1].click();
+    items[41].querySelectorAll("button.mq-btn")[0].click();
+    items[42].querySelectorAll("button.mq-btn")[1].click();
+    items[43].querySelectorAll("button.mq-btn")[0].click();
+    items[44].querySelectorAll("button.mq-btn")[1].click();
+    items[45].querySelectorAll("button.mq-btn")[0].click();
+    items[46].querySelectorAll("button.mq-btn")[1].click();
+    items[47].querySelectorAll("button.mq-btn")[0].click();
+    items[48].querySelectorAll("button.mq-btn")[1].click();
+    items[49].querySelectorAll("button.mq-btn")[0].click();
     await nextTick();
 
-    expect(host.textContent).toContain("39/40");
-    expect(host.textContent).toContain("Đúng 38/39");
+    expect(host.textContent).toContain("49/50");
+    expect(host.textContent).toContain("Đúng 48/49");
     expect(host.textContent).toContain("Chính xác.");
     expect(host.textContent).toContain("Chưa chính xác.");
     expect(host.textContent).toContain("Núi 6,5%, Móc 67,5%, Xoáy 26,0%");
@@ -139,6 +150,16 @@ describe("MythCheckQuiz — tự kiểm nhanh 40 câu Nhân Tướng Học", () 
     expect(host.textContent).toContain("Epictetus · Tự Chủ");
     expect(host.textContent).toContain("Lễ Ký · Tri Y");
     expect(host.textContent).toContain("Seneca · Tâm An");
+    expect(host.textContent).toContain("Lễ Ký · Nho Hạnh");
+    expect(host.textContent).toContain("Cicero · Phong Thái");
+    expect(host.textContent).toContain("Lễ Ký · Học Ký");
+    expect(host.textContent).toContain("Quintilian · Cử Chỉ");
+    expect(host.textContent).toContain("Luận Ngữ · Vi Chính Đệ Nhị");
+    expect(host.textContent).toContain("Aristotle · Đạo Đức & Thói Quen");
+    expect(host.textContent).toContain("Mạnh Tử · Cáo Tử Thượng");
+    expect(host.textContent).toContain("William James · Thư Giãn Tâm Thân");
+    expect(host.textContent).toContain("Luận Ngữ · Học Nhi Đệ Nhất");
+    expect(host.textContent).toContain("Emerson · Phong Thái");
     expect(host.textContent).toContain("buồn, vui, mừng, giận, kính, ái");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
     expect(host.textContent).not.toMatch(/\*[^*\s][^*]*\*/);
@@ -146,7 +167,7 @@ describe("MythCheckQuiz — tự kiểm nhanh 40 câu Nhân Tướng Học", () 
     // Đặt lại
     host.querySelector("button.mq-reset").click();
     await nextTick();
-    expect(host.textContent).toContain("0/40");
+    expect(host.textContent).toContain("0/50");
 
     const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);

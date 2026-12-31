@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Bốn mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 25 cặp đối thoại Đông–Tây trên 50 ấn phẩm cổ điển (lưới cân xứng 2×20).
+// Năm mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 30 cặp đối thoại Đông–Tây trên 60 ấn phẩm cổ điển (lưới cân xứng 2×25).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -325,6 +325,86 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Ông khuyên giữ khoảng lặng trước khi đáp lời lúc giận (the greatest remedy for anger is delay) và tự rà lại cả ngày một cách nhẹ nhàng trước giờ ngủ.",
   },
+  {
+    id: "nhohanh-ao-dong-phuc-cung",
+    prompt: "Theo Lễ Ký · Nho Hạnh, có phải người có học luôn phải mặc đúng một kiểu áo cố định để phân biệt phẩm chất với người khác không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Nho Hạnh",
+    explainVi:
+      "Không. Nho Hạnh chép rõ 'quân tử chi học dã bác, kỳ phục dã hương' — ăn mặc giản dị hợp nơi ở và lấy chữ tín, lòng ôn lương làm gốc thay vì nhãn mác bề ngoài.",
+  },
+  {
+    id: "cicero-nhip-buoc-va-giong-noi",
+    prompt: "Theo Cicero (bản dịch 1892), giữ nhịp bước vừa phải và giọng nói rõ êm không gồng giúp hơi thở đều và giao tiếp thân thiện hơn phải không?",
+    answer: true,
+    sourceVi: "Cicero · Phong Thái (Cyrus R. Edmonds dịch, 1892)",
+    explainVi:
+      "Đúng. Cicero khuyên tránh lê bước nặng nề lẫn vội vã thở gấp, rèn giọng rõ không gắng sức và nhường lượt lắng nghe công bằng trong đối thoại.",
+  },
+  {
+    id: "hocky-go-ep-hieu-nhanh",
+    prompt: "Theo Lễ Ký · Học Ký, học tập liên tục không nghỉ và gò ép thật mạnh có phải cách giúp thần sắc sáng lâu và nhớ sâu nhất không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Học Ký",
+    explainVi:
+      "Không. Học Ký nhắc rõ 'đạo nhi phất khiên' (dẫn đường không gò ép), phải xen kẽ giờ nghỉ phục hồi và chờ người nghe trọn vẹn như chờ tiếng chuông ngân hết.",
+  },
+  {
+    id: "quintilian-nghi-ngoi-hoi-phuc",
+    prompt: "Theo Quintilian (bản dịch 1903), không sức lực nào chịu được lao động liên tục thiếu nghỉ ngơi, và khoảng nghỉ đúng mực giúp tinh thần sáng khoái hơn phải không?",
+    answer: true,
+    sourceVi: "Quintilian · Cử Chỉ (J. S. Watson dịch, 1903)",
+    explainVi:
+      "Đúng. Ông nhấn mạnh nghỉ ngơi điều độ giúp hồi phục sinh lực, giữ tự chủ và tạo sự hài hòa tự nhiên giữa bàn tay, dáng đứng và ánh mắt.",
+  },
+  {
+    id: "vichinh-mot-khoanh-khac-du-xet-nguoi",
+    prompt: "Theo Luận Ngữ · Vi Chính, chỉ cần nhìn việc làm trong một buổi ngắn là đã đủ kết luận trọn vẹn bản chất của một con người phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Vi Chính Đệ Nhị",
+    explainVi:
+      "Không. Khổng Tử đặt ba tầng quan sát dài hạn: 'thị kỳ sở dĩ, quan kỳ sở do, sát kỳ sở an' — nhìn việc, dõi đường đi và xem điều họ thấy an lòng qua thời gian.",
+  },
+  {
+    id: "aristotle-mot-canh-en",
+    prompt: "Theo Aristotle (bản dịch 1898), cũng như một cánh én chưa làm nên mùa xuân, một ngày hay một khoảnh khắc ngắn không đủ đánh giá trọn vẹn con người phải không?",
+    answer: true,
+    sourceVi: "Aristotle · Đạo Đức & Thói Quen (F. H. Peters dịch, 1898)",
+    explainVi:
+      "Đúng. Aristotle khẳng định con người trở nên ngay thẳng nhờ lặp lại việc ngay thẳng đều đặn đúng lúc, đúng cách thay vì một biểu cảm thoáng qua.",
+  },
+  {
+    id: "caotu-phoi-mot-ngay-lanh-muoi-ngay",
+    prompt: "Theo Mạnh Tử · Cáo Tử Thượng, chỉ cần rèn thói quen một ngày thật gắng rồi bỏ bẵng mười ngày vẫn dễ nuôi giữ được khí sắc bền vững phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Cáo Tử Thượng",
+    explainVi:
+      "Không. Mạnh Tử nêu rõ 'nhất nhật bạo chi, thập nhật hàn chi' — một ngày phơi mười ngày lạnh không nảy mầm nổi; khí sắc buổi sớm nương vào giấc nghỉ và rèn đều mỗi ngày.",
+  },
+  {
+    id: "james1900-thu-gian-giam-cang",
+    prompt: "Theo William James (1900), thói quen thư giãn cơ bắp và tâm trí cùng bài luyện nhỏ mỗi ngày giúp giảm căng thẳng quá mức trên nét mặt phải không?",
+    answer: true,
+    sourceVi: "William James · Thư Giãn Tâm Thân (1900)",
+    explainVi:
+      "Đúng. Ông cảnh báo tình trạng căng thẳng, vội vã và gồng biểu cảm kéo dài làm hao sức nhanh, đồng thời khuyên giữ sức tự chủ qua thói quen nhỏ hằng ngày.",
+  },
+  {
+    id: "hocnhi-xao-ngon-lenh-sac",
+    prompt: "Theo Luận Ngữ · Học Nhi, lời nói càng hoa mỹ và vẻ mặt càng tươi cười lấy lòng thì càng chắc chắn là người giàu lòng nhân hậu phải không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Học Nhi Đệ Nhất",
+    explainVi:
+      "Không. Học Nhi nhắc ngay 'xảo ngôn lệnh sắc, tiển hỹ nhân' — đề cao sự trung thực, thói quen ba lần tự soi mỗi ngày và năm đức ôn–lương–cung–kiệm–nhượng.",
+  },
+  {
+    id: "emerson-gieo-niem-vui",
+    prompt: "Theo Emerson (1908), ước muốn chân thành mang lại niềm vui thay vì nỗi đau cho người quanh mình giúp khí sắc, dáng vẻ và cử chỉ trở nên tươi sáng tự nhiên phải không?",
+    answer: true,
+    sourceVi: "Ralph Waldo Emerson · Phong Thái (1908)",
+    explainVi:
+      "Đúng. Emerson viết chẳng có cách tô điểm diện mạo nào đẹp hơn lòng tử tế (no beautifier of complexion like the wish to scatter joy), và giữ trọn lời nói điềm tĩnh.",
+  },
 ];
 
 const answers = reactive({});
@@ -344,10 +424,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 40 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 50 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 40 câu về Nhân Tướng Học (6 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 50 câu về Nhân Tướng Học (7 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
