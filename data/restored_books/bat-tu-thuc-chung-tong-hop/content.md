@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 13 Chuyên Khảo (v5.0)
+# Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 13 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh và trọn năm âm lịch Đinh Mùi 2027 (354 ngày & 3.600 cặp xông đất).
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 16 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân và Trạch Nhật 151 năm.
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 13 Đợt (`TN1–TN33`, `52` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 16 Đợt (`TN1–TN39`, `64` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -36,10 +36,13 @@
 | **Đợt 11** | `TN27–TN29`: Bát Trạch Cung Phi (`1900–2050`), Phi Tinh `2027` (`Cửu Tử` nhập Trung Cung) & tỷ lệ nền `8` hướng chu kỳ `36` năm | 11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 12** | `TN30–TN31`: Đối sánh `3` công thức Đường Đời (`mod 9` bất biến) & phân bố nền Thần Số `1900–2050` (`55.152` ngày) | 12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 13** | `TN32–TN33`: Toàn cảnh `354` ngày năm âm lịch Đinh Mùi `2027` (`107` Hoàng Đạo sạch) & đối xứng `3.600` cặp xông đất | 13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 14** | `TN34–TN35`: Giờ Mặt Trời thật (`525.600` phút `2027`, `6` mốc VN) & lịch sử đổi giờ `1943–1975` (`12.053` ngày) | 14-GIO-MAT-TROI-THAT-6-MOC-VA-LICH-SU-DOI-GIO-1943-1975.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 15** | `TN36–TN37`: `51` kỳ Lập Xuân `2000–2050` qua `6` mốc VN & độ dài `4` mùa Kepler (`50` chu kỳ) | 15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 16** | `TN38–TN39`: Tỷ lệ nền Trạch Nhật Hiệp Kỷ `151` năm (`55.152` ngày) & `3` kiểm định độc lập `χ²` | 16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN33` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN39` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -56,6 +59,9 @@
 | **Bát Trạch × Phi Tinh 2027 (Đợt 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
 | **Thần Số `1900–2050` (Đợt 12, `55.152` ngày):** `0/55.152` lệch số đơn `1..9` (`mod 9` bất biến); `20,90%` lệch ít nhất `1` cách tắt đều do Số Chủ `11/22/33`; `33` *Decoz A* chiếm `0,61%` (`339` ngày); `C3 = 1` tới `25,95%` vs `C3 = 8` chỉ `0,62%` | Hiển thị nền **`25,20%`** cạnh nhãn *Bài học kèm* (`13/14/16/19`) và nền `C3` trên báo cáo web | Tưởng «*Bài học kèm* là hiếm» (`25,20%` dân số!) hoặc «cộng ngang 8 chữ số cho đúng số `33`» (`1.708` vs `110` ngày, lệch `15,5×`) |
 | **Toàn cảnh Đinh Mùi `2027` (Đợt 13):** `354` ngày (`6` đủ / `6` thiếu, `0` nhuận, kết `29` Chạp `2028-01-25`), `107/354 = 30,23%` Hoàng Đạo sạch cờ (`7–11`/tháng); mọi `12/12` con giáp có điểm xông đất TB bằng nhau **`0,967`**, tuổi *Mùi* sạch xung `91,67%` | Bổ sung lịch `12` ngày sạch nổi bật theo tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ «khó chọn ngày lành» (`30,23%` Hoàng Đạo sạch!) hoặc «có tuổi ít khách xông đất hợp» (`10,33%–19,00%` *Ưu tiên cao* ở mọi chi) |
+| **Giờ Mặt Trời thật & đổi giờ `1943–1975` (Đợt 14):** `EoT −14,60..+16,45` phút làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ; miền Nam `1943–1975` có `79,90%` ngày chạy sớm (quên lùi lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác bảng sách cổ miền Nam | Hiện cảnh báo động trên giao diện Bát Tự cho hồ sơ `1943–1975` và nơi sinh sát ranh giờ lẻ | Coi giờ đồng hồ `UTC+7` chính xác đều toàn quốc hoặc giữ nguyên giờ trên giấy giai đoạn `1943–1975` |
+| **`51` kỳ Lập Xuân `2000–2050` & `4` mùa Kepler (Đợt 15):** trước Tết `25/51` (`49,02%`), trùng Tết `1/51`, sau Tết `25/51` (`49,02%`); Đà Nẵng `0/51` lật Chi giờ vs Điện Biên `10/51` (`19,61%`); `2` ca `EoT` lệch `1` phút (`2004` Phú Yên, `2025` Hà Nội); Hạ `94,0025` vs Đông `88,6605` ngày (`+5,3420` ngày / `+6,03%`) | Cân nhắc nâng cấp hàm `EoT` sang NOAA/Meeus liên tục cho các ca sát ranh `±1` phút | Nghĩ «Tết luôn trước Lập Xuân» hoặc «`4` mùa chia đều `25%` mỗi mùa» |
+| **Trạch Nhật Hiệp Kỷ `151` năm (Đợt 16, `55.152` ngày):** Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, sạch cờ `30,98%`, *Thuận lợi* `12,60%`, điểm TB `−0,1744`; Đinh Mùi `2027` bình thường (`∣z∣ <= 0,31`); Hoàng Đạo độc lập với cờ kỵ (`χ² = 0,004`), `28 Tú` (`χ² = 0,000`), `12 Trực` (`χ² = 0,21`) | Không cần ghép giả các vòng lịch rời rạc; luôn hiển thị tách lớp kèm tỷ lệ nền | Tưởng «ngày Hoàng Đạo tự tránh Tam Nương / chắc gặp sao Cát» hoặc «`2027` đặc biệt ít ngày lành» |
 
 ---
 
@@ -940,8 +946,8 @@ Với `1.000` hồ sơ Nam sinh ngẫu nhiên trong khung **`23:00–23:59`** (`
 | Đổi hành Dụng thần (`dung_than_element`) | **`64,70%`** | **`65,20%`** | ~2/3 lá sinh giờ `23h` đổi hẳn Dụng thần |
 | **Lật nhãn tương hợp (`overall.label`)** | **`60,78%`** | **`59,92%`** | **~6/10 cặp đổi kết luận** chỉ vì chọn quy ước `23h` |
 | Nhảy `>= 2` bậc nhãn | **`16,68%`** | **`16,24%`** | ~1/6 cặp nhảy xa (vd. *rất thuận* ↔ *trung bình*) |
-| Độ lệch điểm tuyệt đối TB (`|Δscore|`) | **`2,243`** | **`2,229`** | Biến thiên lớn so với miền `-6..+11` |
-| Độ lệch điểm cực đại (`max |Δscore|`) | **`11`** | **`12`** | Có cặp đảo chiều gần trọn thang điểm |
+| Độ lệch điểm tuyệt đối TB (`∣Δscore∣`) | **`2,243`** | **`2,229`** | Biến thiên lớn so với miền `-6..+11` |
+| Độ lệch điểm cực đại (`max ∣Δscore∣`) | **`11`** | **`12`** | Có cặp đảo chiều gần trọn thang điểm |
 
 **5 kiểu lật nhãn nhiều nhất (`seed=2027`, trên `10.000` cặp):**
 1. `trung bình <-> thuận`: `1.097` cặp
@@ -1339,3 +1345,200 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 |:--- |:--- |:--- |
 | Năm Đinh Mùi `2027` có **`354` ngày** (`6` đủ / `6` thiếu, `0` nhuận, kết thúc `29` Chạp ngày `2028-01-25`) và **`107` ngày Hoàng Đạo sạch cờ (`30,23%`)** | Có thể bổ sung lịch tóm tắt `12` ngày nổi bật nhất theo từng tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ rằng «cả năm khó tìm ngày lành» (thực tế mỗi tháng đều có **`7–11`** ngày Hoàng Đạo sạch cờ!) |
 | Mọi `12/12` con giáp gia chủ có **điểm xông đất trung bình bằng hệt nhau (`0,967`)**; tuổi *Mùi* có **`91,67%`** khách sạch xung nhờ trùng chi năm | Dùng bảng đối xứng khi tư vấn gia đình có nhiều thế hệ tránh hiểu nhầm có tuổi «khắc cả làng» | Tưởng rằng «năm `2027` chỉ một vài tuổi có khách xông đất đẹp» (tỷ lệ *Ưu tiên cao* đạt `10,33%–19,00%` ở mọi chi!) |
+
+## Chuyên khảo 14 — Giờ Mặt Trời Thật 2027 & Lịch Sử Đổi Giờ 1943–1975
+
+- **Mã thí nghiệm:** `TN34–TN35` · **Dữ liệu gốc:** bộ dữ liệu kiểm chứng (`6.187 B`, SHA-256: `8e5e82dd23825951dbaf07c723e6b454944301cf247e060b3e70f7be38cd7021`)
+- **Phạm vi:** `0` dữ liệu cá nhân, `0` gọi mô hình ngôn ngữ lớn trả phí, tái lập 100% từ mã nguồn thiên văn và bảng múi giờ công cộng của YI-Chronos (bộ dữ liệu kiểm chứng, bộ dữ liệu kiểm chứng).
+
+### Tóm tắt kết quả cốt lõi
+
+1. **Giờ Mặt Trời Thật không phải chuyện "chỉnh vài phút cho đẹp":** trong năm 2027 (`525.600` phút), riêng **Phương trình thời gian** (độ lệch do quỹ đạo elip và độ nghiêng trục Trái Đất) dao động từ **`-14,60` phút** (`2027-02-13`) đến **`+16,45` phút** (`2027-10-30`), đủ làm **`6,03%`** số phút trong năm ngay tại kinh tuyến chuẩn `105°E` đổi canh giờ. Tại **Phú Yên** (`109,30°E`), độ lệch tổng hợp lên tới **`+34` phút**, khiến **`14,34%`** số phút trong năm đổi Chi giờ và **`1,20%`** số phút đổi ranh ngày dương/mốc `23:00` Tý sớm.
+2. **Tại thời điểm Lập Xuân Đinh Mùi (`2027-02-04 08:45:59`), cả `6/6` mốc Việt Nam đều giữ nguyên giờ Thìn:** do Phương trình thời gian đầu tháng 2 âm mạnh (`-14,08` phút), giờ Mặt Trời thật lùi lại ở hầu hết các tỉnh (chỉ cộng `+3` phút ở Phú Yên → `08:48:59`, vẫn cách ranh giờ Tỵ `09:00` đúng `11` phút).
+3. **Lịch sử đổi giờ Việt Nam `1943–1975` (`12.053` ngày) tạo sai số lớn gấp nhiều lần kinh độ:** ở **miền Nam**, **`9.630/12.053` (`79,90%`)** số ngày đồng hồ pháp định chạy sớm `+1` hoặc `+2` tiếng (nếu quên quy đổi, trung bình **`40,66%`** khung giờ bị lệch `1` cung canh); ở **miền Bắc**, **`3.715/12.053` (`30,82%`)** số ngày chạy sớm (`16,12%` khung giờ bị lệch). Có **`5.915` ngày (`49,07%`)** hai miền dùng múi giờ khác nhau, và **`636` ngày (`5,28%`)** ở miền Nam sổ múi giờ quốc tế khác với bảng sách cổ.
+
+---
+
+### Thí nghiệm `TN34` — Giờ Mặt Trời Thật trên `525.600` phút năm 2027
+
+### 1) Độ lệch Phương trình thời gian & kiểm chứng sai số xấp xỉ
+- Công thức xấp xỉ 3 số hạng trong hệ thống (bộ dữ liệu kiểm chứng):
+  - Cực tiểu năm 2027: **`-14,60` phút** (`2027-02-13`).
+  - Cực đại năm 2027: **`+16,45` phút** (`2027-10-30`).
+  - Đúng ngày Lập Xuân (`2027-02-04`): **`-14,08` phút**.
+  - Đúng Mùng 1 Tết (`2027-02-06`): **`-14,28` phút**.
+- So với công thức chuẩn NOAA/Meeus (5 số hạng):
+  - Sai lệch tuyệt đối trung bình cả năm: **`0,45` phút**.
+  - Sai lệch tuyệt đối tối đa: **`1,16` phút** (`2027-12-27`).
+  - Ý nghĩa thực tiễn: đủ tin cậy cho đại đa số giờ sinh (canh `120` phút), nhưng với trường hợp sinh sát ranh `±1–2` phút, hệ thống cần nhắc người dùng kiểm tra sai số đồng hồ và ghi chú ranh giờ kép.
+
+### 2) Bảng đối chiếu 6 mốc kinh độ dọc Việt Nam (đã kiểm chéo vòng lặp từng phút ở `6/6` mốc)
+
+| Địa danh | Kinh độ (°E) | Lệch kinh độ (phút) | Biên độ tổng (phút) | Trung bình `∣lệch∣` (phút) | Đổi Chi giờ (phút / `%`) | Đổi ranh `00:00` / `23:00` (`%`) | Lập Xuân `08:45:59` → TST | Đổi sang Tỵ? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Điện Biên | `103,02` | `-7,92` | `-23.. +9` | `10,21` | `44.700` (`8,50%`) | `3.725` (`0,71%`) | `08:23:59` (`-22p`) | Không |
+| Kinh tuyến chuẩn `105°E` | `105,00` | `0,00` | `-15.. +16` | `7,24` | `31.692` (`6,03%`) | `2.641` (`0,50%`) | `08:31:59` (`-14p`) | Không |
+| Hà Nội | `105,85` | `+3,40` | `-11.. +20` | `7,53` | `32.964` (`6,27%`) | `2.747` (`0,52%`) | `08:34:59` (`-11p`) | Không |
+| TP.HCM | `106,70` | `+6,80` | `-8.. +23` | `8,86` | `38.796` (`7,38%`) | `3.233` (`0,62%`) | `08:38:59` (`-7p`) | Không |
+| Đà Nẵng | `108,22` | `+12,88` | `-2.. +29` | `13,09` | `57.336` (`10,91%`) | `4.778` (`0,91%`) | `08:44:59` (`-1p`) | Không |
+| Phú Yên | `109,30` | `+17,20` | `+3.. +34` | `17,21` | `75.372` (`14,34%`) | `6.281` (`1,20%`) | `08:48:59` (`+3p`) | Không |
+
+*(Ghi chú: trong cả `6/6` mốc, vòng lặp đối chiếu trực tiếp đủ `1.440` phút ở ngày cực tiểu và ngày cực đại đều khớp chính xác công thức ranh canh giờ — `đã đối chiếu chéo vòng lặp từng phút`. Ở Mùng 1 Tết `2027-02-06`, độ lệch tổng hợp lần lượt là `-22`, `-14`, `-11`, `-7`, `-1`, `+3` phút.)*
+
+---
+
+### Thí nghiệm `TN35` — Lịch sử đổi giờ Việt Nam `1943–1975` (`12.053` ngày)
+
+| Chỉ tiêu (`1943-01-01..1975-12-31`) | Miền Bắc | Miền Nam |
+|---|---:|---:|
+| Ngày giữ đúng `UTC+7` (`tru = 0`) | `8.338` | `2.423` |
+| Ngày chạy sớm `+1` tiếng (`tru = 1`) | `3.544` | `9.459` |
+| Ngày chạy sớm `+2` tiếng (`tru = 2`) | `171` | `171` |
+| Tổng ngày bị ảnh hưởng (`tru ≥ 1`) | **`3.715` (`30,82%`)** | **`9.630` (`79,90%`)** |
+| Ngày chưa chắc chắn (đa khả năng: vùng Pháp/kháng chiến, mốc chuyển tiếp, hoặc `tzdb` vs sách cổ) | `3.364` (`27,91%`) | `3.376` (`28,01%`) |
+| Tỷ lệ khung giờ bị lệch 1 cung nếu quên lùi giờ | **`16,12%`** | **`40,66%`** |
+
+- **Hai miền khác nhau về múi giờ:** **`5.915 / 12.053` ngày (`49,07%`)**, tập trung từ giai đoạn `1954–1975` — chứng minh việc hỏi tỉnh sinh (miền Bắc hay miền Nam theo vĩ tuyến 17) là bắt buộc cho mọi hồ sơ `1943–1975`.
+- **Cấu trúc các ngày chưa chắc chắn (`not chac`):** `2.740` ngày phân vùng Pháp kiểm soát vs kháng chiến (`1947-04-01..1954-09-30`), cộng `31` ngày chưa rõ mốc chuyển tiếp miền Bắc (`10/1954`), và `636` ngày (`17 + 576 + 43 = 5,28%`) khác biệt giữa sổ múi giờ quốc tế với bảng sách cổ miền Nam (`3.364 = 17 + 576 + 2.740 + 31`; `3.376 = 17 + 576 + 2.740 + 43`).
+- **Mâu thuẫn giữa sổ múi giờ quốc tế và bảng sách cổ (*Tử Vi Hàm Số* / Vô Long) ở miền Nam:** **`636 / 12.053` ngày (`5,28%`)** — chứng minh thiết kế ghi rõ `khac` để đối chiếu song song hai giờ (thay vì đoán một) là quyết định đúng đắn về mặt phương pháp.
+
+---
+
+### Bảng phân loại 3 cột
+
+| 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở đợt sau (kèm điều kiện bác bỏ) | 3. Ngộ nhận cần tránh |
+|---|---|---|
+| Phương trình thời gian tại Việt Nam năm 2027 lệch `-14,60..+16,45` phút, làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ. | Đo thực nghiệm xem công thức NOAA/Meeus thay cho xấp xỉ 3 số hạng có cải thiện đáng kể tỷ lệ phân loại giờ ranh `< 2` phút (bác bỏ nếu tỷ lệ đổi Chi giờ toàn năm khác `< 0,05%`). | Cho rằng dùng chung giờ đồng hồ `UTC+7` cho cả Điện Biên lẫn Phú Yên không ảnh hưởng Chi giờ (thực tế biên độ tối đa chênh nhau tới **`25,12` phút** kinh độ). |
+| Lập Xuân `2027-02-04 08:45:59` giữ nguyên giờ Thìn ở cả `6/6` mốc kinh độ Việt Nam. | Đánh giá ảnh hưởng đồng hồ địa phương trên bảng các năm có Lập Xuân rơi sát phút `:50–:59` của giờ lẻ (`2020–2050`). | Tưởng rằng Lập Xuân 2027 rơi vào giờ Tỵ ở miền Trung/Nam Trung Bộ (thực tế `EoT = -14,08` phút kéo lùi về `08:44:59` ở Đà Nẵng và `08:48:59` ở Phú Yên). |
+| `1943–1975`: miền Nam có `79,90%` ngày chạy sớm (quên lùi làm lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác sách cổ. | Không mở thêm giả thuyết dữ liệu cá nhân; tiếp tục giữ bắt buộc lớp quy đổi giờ lịch sử chuẩn học thuật trích dẫn minh bạch ở mọi cổng lập lá. | Coi mọi ngày sinh `1943–1975` dùng thẳng giờ trên giấy là chính xác, hoặc tự ý chọn 1 nguồn duy nhất trong `5,28%` ngày còn bất đồng giữa `tzdb` và sách cổ. |
+
+## Chuyên khảo 15 — 51 Kỳ Lập Xuân (2000–2050) & 4 Mùa Kepler
+
+- **Mã thí nghiệm:** `TN36–TN37` · **Dữ liệu gốc:** bộ dữ liệu kiểm chứng (`7.198 B`, SHA-256: `3183a741f629dc2c9761ae9a78058fb83ccc1c0fecdae070e118937011c24c76`)
+- **Phạm vi:** `0` dữ liệu cá nhân, `0` gọi mô hình ngôn ngữ lớn trả phí, tái lập 100% từ mã nguồn thiên văn và âm lịch công cộng (bộ tính tiết khí, bộ dữ liệu kiểm chứng, bộ dữ liệu kiểm chứng).
+
+### Tóm tắt kết quả cốt lõi
+
+1. **Trong `51` năm (`2000–2050`), Lập Xuân chia đối xứng quanh Tết Nguyên Đán:** **`25` năm (`49,02%`)** Lập Xuân đến trước Tết, **`1` năm** trùng đúng ngày Tết, và **`25` năm (`49,02%`)** đến sau Tết (chênh lệch `Tết − Lập Xuân` nằm trong `[-13, +15]` ngày).
+2. **Đà Nẵng là điểm cân bằng bất ngờ vào dịp Lập Xuân, còn Điện Biên dễ lệch nhất:** vì Phương trình thời gian (`EoT`) đầu tháng 2 khoảng `-14` phút triệt tiêu gần trọn độ lệch kinh độ `+12,88` phút của Đà Nẵng, **`0/51` (`0,00%`)** năm Lập Xuân ở Đà Nẵng bị đổi Chi giờ, trong khi **Điện Biên** bị đổi **`10/51` (`19,61%`)** năm (và năm **`2042`** đổi cả ngày dương). Tính gộp cả `6` mốc, **`11/51`** năm có ít nhất `1` mốc bị lật Chi giờ Lập Xuân.
+3. **So sánh `EoT` xấp xỉ 3 số hạng với Spencer (1971) / NOAA và đối chiếu lại bằng Meeus Eq. 28.3:** công thức **Spencer (1971) / NOAA** (tính theo phút làm tròn nguyên) cho `2` ca lật Chi giờ (`2004` Phú Yên `+3` → `+4` phút, `2025` Hà Nội `-11` → `-10` phút); tuy nhiên khi kiểm định lại bằng **Meeus Eq. 28.3 thật**, **`2004` Phú Yên KHÔNG lật** (`EoT = -13,8975`, tổng `+3,3025` → `+3` phút, `18:59:30`, vẫn **Dậu**), còn **`2025` Hà Nội** chỉ lật do làm tròn phút nguyên (`-10,5539` → `-11` vs `-10,4516` → `-10`; tính giây thực **`20:59:45`** vẫn **Tuất** — **`0/306`** ca lật theo giây thực).
+4. **Đo `50` chu kỳ trọn (`2000–2049`), mùa Hạ dài hơn mùa Đông `5,3420` ngày (`+6,03%`):** tổng năm nhiệt đới trung bình đúng **`365,2425`** ngày, bác bỏ giả định chia đều `25%` mỗi mùa trong mọi kiểm định tỷ lệ nền Bát Tự.
+
+---
+
+### Thí nghiệm `TN36` — `51` kỳ Lập Xuân (`2000–2050`) qua `6` mốc kinh độ Việt Nam
+
+### 1) Phân bố Lập Xuân so với Mùng 1 Tết
+- **Lập Xuân trước Tết:** **`25/51`** (`49,02%`).
+- **Lập Xuân trùng đúng ngày Tết:** **`1/51`**.
+- **Lập Xuân sau Tết:** **`25/51`** (`49,02%`).
+- **Khoảng chênh `Tết − Lập Xuân`:** **`-13` ngày** đến **`+15` ngày**.
+
+### 2) Tỷ lệ năm Lập Xuân bị lật Chi giờ / ngày dương khi đổi sang Giờ Mặt Trời Thật
+
+| Địa danh | Kinh độ (°E) | Số năm lật Chi giờ (`/51`) | Tỷ lệ | Số năm lật ngày dương | Năm tiêu biểu |
+|---|---:|---:|---:|---:|---|
+| Điện Biên | `103,02` | **`10`** | `19,61%` | `1` (`2042`) | `2003` (Mùi→Ngọ), `2013` (Tý→Hợi), `2014` (Mão→Dần) |
+| Kinh tuyến chuẩn `105°E` | `105,00` | **`8`** | `15,69%` | `1` (`2042`) | `2003` (Mùi→Ngọ), `2013` (Tý→Hợi), `2014` (Mão→Dần) |
+| Hà Nội | `105,85` | **`6`** | `11,76%` | `0` | `2003` (Mùi→Ngọ), `2014` (Mão→Dần), `2025` (Hợi→Tuất) |
+| TP.HCM | `106,70` | **`5`** | `9,80%` | `0` | `2003` (Mùi→Ngọ), `2014` (Mão→Dần), `2026` (Dần→Sửu) |
+| Đà Nẵng | `108,22` | **`0`** | `0,00%` | `0` | — (cân bằng `EoT ≈ -14p` vs kinh độ `+12,88p`) |
+| Phú Yên | `109,30` | **`1`** | `1,96%` | `0` | `2015` (Tỵ→Ngọ, `10:58:26 → 11:01:26`) |
+
+### 3) Kiểm định ngược sai số `EoT` (xấp xỉ 3 số hạng vs Spencer 1971 / NOAA & Meeus Eq. 28.3)
+Trong `51` năm × `6` mốc = `306` phép thử Lập Xuân, công thức **Spencer (1971) / NOAA** (làm tròn phút nguyên) cho đúng **`2` trường hợp** lệch làm tròn `1` phút:
+- **`2004` · Phú Yên** (`2004-02-04 18:56:12 UTC+7`): công thức hiện hành **`+3` phút (Dậu)** vs Spencer/NOAA **`+4` phút (Tuất)**.
+- **`2025` · Hà Nội** (`2025-02-03 21:10:13 UTC+7`): công thức hiện hành **`-11` phút (Tuất)** vs Spencer/NOAA **`-10` phút (Hợi)**.
+
+**Đính chính đối chiếu Meeus *Astronomical Algorithms* Eq. 28.3** (kiểm định `1992-10-13T00:00Z = +13,711` phút):
+- **`2004` · Phú Yên:** `EoT = -13,8975`, tổng `+3,3025` → làm tròn **`+3` phút** (`18:59:30`), **vẫn Dậu (không lật)**.
+- **`2025` · Hà Nội:** `EoT = -13,8516`, tổng `-10,4516` → làm tròn **`-10` phút** (Hợi), nhưng tính giây thực **`20:59:45` vẫn Tuất**.
+- Tổng hợp cả `306` ca dưới Meeus Eq. 28.3: **`1/306`** lật khi làm tròn phút nguyên, **`0/306`** lật khi tính giây thực.
+
+---
+
+### Thí nghiệm `TN37` — Độ dài `4` mùa thiên văn (`50` chu kỳ trọn `2000–2049`, Định luật Kepler 2)
+
+| Mùa thiên văn | Ranh tiết khí | Trung bình (ngày) | Ngắn nhất (ngày) | Dài nhất (ngày) | Tỷ trọng trong năm |
+|---|---|---:|---:|---:|---:|
+| **Xuân** | Lập Xuân → Lập Hạ | `90,6554` | `90,6317` | `90,6778` | `24,82%` |
+| **Hạ** | Lập Hạ → Lập Thu | **`94,0025`** | `93,9898` | `94,0119` | **`25,74%`** |
+| **Thu** | Lập Thu → Lập Đông | `91,9242` | `91,9021` | `91,9455` | `25,17%` |
+| **Đông** | Lập Đông → Lập Xuân sau | **`88,6605`** | `88,6503` | `88,6704` | **`24,27%`** |
+| **Tổng cộng** | Năm nhiệt đới | **`365,2425`** | — | — | `100,00%` |
+
+- **Hạ − Đông:** **`+5,3420` ngày** (mùa Hạ dài hơn mùa Đông **`+6,03%`**), do Trái Đất chuyển động chậm hơn gần điểm viễn nhật (mùa Hạ Bắc bán cầu) và nhanh hơn gần điểm cận nhật (mùa Đông Bắc bán cầu).
+
+---
+
+### Bảng phân loại 3 cột
+
+| 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở đợt sau (kèm điều kiện bác bỏ) | 3. Ngộ nhận cần tránh |
+|---|---|---|
+| `2000–2050`: Lập Xuân trước Tết `25/51` (`49,02%`), trùng Tết `1/51` (`2038`), sau Tết `25/51` (`49,02%`). | Kiểm định nâng cấp hàm `EoT` trong sản phẩm sang Meeus Eq. 28.3 và giữ độ chính xác giây thực khi sát ranh giờ. | Nghĩ rằng «Tết luôn trước Lập Xuân» hoặc «giao Lập Xuân chỉ đổi ở `1` giờ thống nhất cho cả nước». |
+| `11/51` năm có ít nhất `1` mốc Việt Nam lật Chi giờ Lập Xuân khi bật Giờ Mặt Trời Thật; Đà Nẵng `0/51` vs Điện Biên `10/51` (`19,61%`). | Lập bảng cảnh báo năm/giờ ranh `±15` phút ngay trên giao diện xem lá số cho sinh nhật sát Lập Xuân. | Đồng nhất chuỗi Spencer (1971) / NOAA với Meeus hoặc bỏ qua hiệu ứng làm tròn phút nguyên (`2004` Phú Yên không lật dưới Meeus; `0/306` lật theo giây thực). |
+| `50` chu kỳ `2000–2049`: Hạ `94,0025` ngày vs Đông `88,6605` ngày (dài hơn `5,3420` ngày, **`+6,03%`**), tổng năm `365,2425` ngày. | Giữ hiệu chỉnh mùa không đều trong mọi phép kiểm tỷ lệ nền Chi tháng/Ngũ hành. | Giả định `4` mùa bằng nhau `25%/25%/25%/25%` khi tính xác suất nền Bát Tự. |
+
+## Chuyên khảo 16 — Trạch Nhật Hiệp Kỷ 151 Năm (55.152 Ngày) & 3 Kiểm Định Độc Lập
+
+- **Mã thí nghiệm:** `TN38–TN39` · **Dữ liệu gốc:** bộ dữ liệu kiểm chứng (`3.800 B`, SHA-256: `c3c82d5e5916c874899a727ae07daea50f85a74eb26f1bde7d2b93af77ed2e4f`)
+- **Phạm vi:** `0` dữ liệu cá nhân, `0` gọi mô hình ngôn ngữ lớn trả phí, tái lập 100% từ mã nguồn Trạch Nhật công cộng (bộ dữ liệu kiểm chứng).
+
+### Tóm tắt kết quả cốt lõi
+
+1. **Tỷ lệ nền chính xác trên toàn bộ `151` năm (`1900–2050`, `55.152` ngày):** **`Hoàng Đạo` = `50,01%` (`27.579`)**, **có cờ kỵ = `38,06%` (`20.993`)**, **`Hoàng Đạo sạch cờ` = `30,98%` (`17.085`)**, trong đó điểm dương = `24,11%` (`13.296`). Điểm tổng hợp có trung bình hơi âm **`-0,1744`** (biên độ `[-6, +3]`), với nhãn *Thuận lợi (tham khảo)* chỉ chiếm **`6.951/55.152` (`12,60%`)**.
+2. **Năm Đinh Mùi `2027` (`354` ngày) hoàn toàn bình thường về lịch Trạch Nhật:** đối chiếu với nền `151` năm cho **`z = +0,211`** (Hoàng Đạo `50,56%`), **`z = -0,191`** (cờ kỵ `37,57%`), **`z = -0,306`** (Hoàng Đạo sạch cờ `30,23%`). Không có bất kỳ dấu hiệu «năm xấu khác thường» nào (`|z| <= 0,31`).
+3. **Ba lớp chọn ngày (`Hoàng Đạo`, `cờ kỵ`, `28 Tú`, `12 Trực`) độc lập thống kê gần như tuyệt đối trên `55.152` ngày:**
+   - `Hoàng Đạo` vs `cờ kỵ`: `38,05%` vs `38,08%` (**`χ² = 0,004`**, `df = 1`, `φ = -0,0003`).
+   - `Hoàng Đạo` vs `28 Tú` (`cat`): **`50,00%` vs `50,00%`** (**`χ² = 0,000`**, `df = 1`, `φ = 0,0000`).
+   - `Hoàng Đạo` vs `12 Trực`: **`χ² = 0,21`** (`df = 11`), mọi Trực nằm sát **`49,85%..50,14%`**.
+
+---
+
+### Thí nghiệm `TN38` — Tỷ lệ nền `151` năm (`1900–2050`, `55.152` ngày)
+
+| Chỉ tiêu | Số ngày (`/55.152`) | Tỷ lệ |
+|---|---:|---:|
+| Ngày **Hoàng Đạo** | `27.579` | **`50,01%`** |
+| Ngày có ít nhất `1` **cờ kỵ truyền thống** | `20.993` | **`38,06%`** |
+| — *Tam Nương* | `11.206` | `20,32%` |
+| — *Nguyệt Kỵ* | `5.603` | `10,16%` |
+| — *Nguyệt Phá* | `4.589` | `8,32%` |
+| — *Dương Công Kỵ Nhật* | `2.024` | `3,67%` |
+| Ngày **Hoàng Đạo sạch cờ** | `17.085` | **`30,98%`** |
+| Ngày **Hoàng Đạo sạch cờ** và `summary_score > 0` | `13.296` | `24,11%` |
+| `28 Tú` phân loại `cat` / `luu_y` | `27.576` / `27.576` | `50,00%` / `50,00%` |
+| `12 Trực` (cực tiểu *Phá* → cực đại *Khai / Định*) | `4.589..4.601` | `~8,33%`/Trực |
+
+### Phân bố điểm & nhãn tổng hợp (`summary_score ∈ [-6, +3]`, trung bình **`-0,1744`**)
+- Điểm dương: **`38,62%`** · Điểm `0`: **`18,95%`** · Điểm âm: **`42,43%`**.
+- Nhãn *Thuận lợi (tham khảo)*: **`6.951` (`12,60%`)** · *Bình hòa*: **`27.208` (`49,33%`)** · *Nên cân nhắc / ưu tiên việc gọn nhẹ*: **`20.993` (`38,06%`)**.
+
+### Đối chiếu năm âm lịch Đinh Mùi `2027` (`354` ngày, Chuyên khảo 13) vs nền `151` năm
+
+| Chỉ tiêu | Nền `151` năm | Đinh Mùi `2027` | Độ lệch chuẩn hóa `z` |
+|---|---:|---:|---:|
+| Hoàng Đạo | `50,01%` | `50,56%` | **`+0,211`** |
+| Có cờ kỵ | `38,06%` | `37,57%` | **`-0,191`** |
+| Hoàng Đạo sạch cờ | `30,98%` | `30,23%` | **`-0,306`** |
+
+---
+
+### Thí nghiệm `TN39` — Kiểm định độc lập thống kê (`χ²`) trên `55.152` ngày
+
+| Cặp yếu tố | Bảng đếm / Tỷ lệ so sánh | `χ²` | Bậc tự do | Hệ số `φ` | Kết luận |
+|---|---|---:|---:|---:|---|
+| `Hoàng Đạo` × `Cờ kỵ` | Có cờ trên Hoàng Đạo: **`38,05%`** vs Hắc Đạo: **`38,08%`** | **`0,004`** | `1` | `-0,0003` | Độc lập |
+| `Hoàng Đạo` × `28 Tú (cat)` | *Cát* trên Hoàng Đạo: **`50,00%`** vs Hắc Đạo: **`50,00%`** | **`0,000`** | `1` | `0,0000` | Độc lập tuyệt đối |
+| `Hoàng Đạo` × `12 Trực` | Mọi Trực từ *Bế* **`49,85%`** đến *Chấp* **`50,14%`** | **`0,21`** | `11` | — | Độc lập |
+
+*(Chú thích bảng `2×2`: `[Hắc sạch, Hắc cờ, Hoàng sạch, Hoàng cờ] = [17.074, 10.499, 17.085, 10.494]`; `[Hắc lưu ý, Hắc cát, Hoàng lưu ý, Hoàng cát] = [13.787, 13.786, 13.789, 13.790]`. Giá trị `χ²` sát `0` với `28 Tú` và `12 Trực` phản ánh sự triệt tiêu đại số giữa hai vòng tất định lệch pha đều mod `12` / mod `28`, không phải ngẫu nhiên lấy mẫu.)*
+
+---
+
+### Bảng phân loại 3 cột
+
+| 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở đợt sau (kèm điều kiện bác bỏ) | 3. Ngộ nhận cần tránh |
+|---|---|---|
+| Nền `151` năm (`55.152` ngày): Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, Hoàng Đạo sạch cờ `30,98%`, nhãn *Thuận lợi* `12,60%`, điểm TB `-0,1744`. | Đánh giá tỷ lệ nền riêng cho từng mục đích (*cưới hỏi*, *khai trương*, *động thổ*) xem quy tắc lọc có quá chặt (`< 5%`) hay không. | Nghĩ rằng «năm Đinh Mùi 2027 đặc biệt hiếm ngày lành» (`∣z∣ <= 0,31` so với nền `151` năm). |
+| `Hoàng Đạo` hoàn toàn độc lập với `cờ kỵ` (`χ² = 0,004`), `28 Tú` (`χ² = 0,000`) và `12 Trực` (`χ² = 0,21`). | Không cần tìm mối liên hệ nội tại giữa `3` vòng lịch rời rạc; giữ nguyên hiển thị tách biệt từng lớp kèm tỷ lệ nền trên giao diện. | Tưởng rằng «chọn ngày Hoàng Đạo là tự động tránh được Tam Nương/Nguyệt Kỵ hoặc chắc chắn gặp sao Cát» (`38,05%` vẫn dính cờ kỵ, `50%` vẫn gặp sao *lưu ý*). |

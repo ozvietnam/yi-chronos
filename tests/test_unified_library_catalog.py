@@ -403,6 +403,7 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
         "nhan-tuong-ma-y-toan-bien-thai-thanh",
         "nhan-tuong-nhan-luan-dai-thong-phu-pd",
+        "nhan-tuong-ngoc-quan-chieu-than-cuc-pd",
     ):
         body = restored_books.get_book_content(slug)
         assert body["status"] == "ok"
@@ -414,6 +415,7 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
     expected_pdfs = {
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
         "nhan-tuong-ma-y-toan-bien-thai-thanh": "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
+        "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
         "nhan-tuong-nhan-luan-dai-thong-phu-pd": "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
         "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
         "nhan-tuong-tay-phuong-cheiro-galton": "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",

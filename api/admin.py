@@ -867,8 +867,9 @@ def admin_bulk_action(req: BulkActionRequest, request: Request) -> dict:
                 results.append({"user_id": uid, "status": "ok", "deleted": r.get("deleted_paths", [])})
         except HTTPException as e:
             results.append({"user_id": uid, "status": "error", "detail": e.detail})
-        except Exception as e:
-            results.append({"user_id": uid, "status": "error", "detail": str(e)})
+        except Exception:
+            logger.exception("Lỗi thao tác hàng loạt quản trị action=%s user_id=%s", req.action, uid)
+            results.append({"user_id": uid, "status": "error", "detail": "Không thể thực hiện thao tác cho người dùng này."})
 
     _record_audit("admin_bulk_action", actor_user_id=actor["user_id"], request=request,
                   details={"action": req.action, "count": len(req.user_ids), "results": results})

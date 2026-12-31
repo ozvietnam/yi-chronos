@@ -1,0 +1,22 @@
+{
+  "book_id": "phong-thuy-thanh-nang-thien-ngoc-kinh-pd",
+  "title_vi": "Thiên Ngọc Kinh (Tứ Khố Toàn Thư 4 Quyển) & Cương Lĩnh Tam Kinh Thanh Nang",
+  "title_orig": "青囊經 · 青囊序 · 青囊奧語 · 欽定四庫全書天玉經 (卷一至三 · 外編)",
+  "author": "Dương Quân Tùng · Tăng Văn Xán (Đường) · Tưởng Đại Hồng & Ngô Công chú",
+  "school": "phong_thuy",
+  "subject_id": "lich_phong_thuy",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E7%8E%89%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 54317,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Thiên Ngọc Kinh Tứ Khố Toàn Thư Quyển 1–3 cùng Quyển 4 Ngoại Biên (Wikisource mã 258472–258476) kèm phần dẫn nhập cương lĩnh ba kinh Thanh Nang Kinh (1145490), Thanh Nang Tự (189463) và Thanh Nang Áo Ngữ (59133): Tam Quái Nhị Phụ Mẫu 48 Cục, Chính Thần Sơn · Linh Thần Thủy, Tiến Thoái Thần (14/10), Tự Khố vs Tá Khố, Tứ Long Chiết Thủy 4 Phòng, Tứ Kinh Ngũ Hành 24 Sơn, Bát Sát Hoàng Tuyền và Cứu Bần Hoàng Tuyền; giữ nguyên 2 dấu khuyết chữ ở Quyển 1, 2 chỗ khuyết đoạn cuối Quyển 4 Ngoại Biên và hai dị thuyết chiều nước Q3/Q4."
+}

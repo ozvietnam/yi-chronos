@@ -121,6 +121,15 @@ _INLINE_CLEAN_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"cặp bộ tính tương hợp"), "cặp hàm tương hợp"),
     (re.compile(r"Mô-đun bộ xét hợp cách Hà Lạc"), "Bộ xét hợp cách Hà Lạc"),
     (re.compile(r"so-lieu-dot-\*\.json"), "bộ số liệu thực chứng"),
+    (re.compile(r"docs/nghien-cuu-bat-tu/so-lieu-dot-\d+\.json"), "bộ số liệu thực chứng"),
+    (re.compile(r"so-lieu-dot-\d+\.json"), "bộ số liệu thực chứng"),
+    (re.compile(r"core/true_solar_time\.py"), "bộ tính Giờ Mặt Trời thật"),
+    (re.compile(r"core/doi_gio\.py"), "bộ quy đổi giờ lịch sử"),
+    (re.compile(r"core/tiet_khi\.py"), "bộ tính tiết khí"),
+    (re.compile(r"core/lunar_calendar\.py"), "bộ lịch âm dương"),
+    (re.compile(r"engine/phong_thuy/trach_nhat\.py"), "bộ tính Trạch Nhật"),
+    (re.compile(r"\bminute_loop_cross_check_ok\s*=\s*true\b"), "đã đối chiếu chéo vòng lặp từng phút"),
+    (re.compile(r"\bADR-0040\b"), "quy chuẩn đổi giờ lịch sử"),
     (re.compile(r"hệ\s+mô-đun kiểm chứng Bát Tự"), "mô-đun kiểm chứng Bát Tự"),
     (re.compile(r"bộ dữ liệu kiểm chứng\s*(?:→|->)\s*bộ dữ liệu kiểm chứng"), "bộ số liệu thực chứng"),
     (re.compile(r"hệ hệ thống đối soát"), "bộ kiểm chứng"),
@@ -285,11 +294,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 13 Chuyên Khảo (v5.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 13 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, độ mỏng manh Barnum, kiểm mù giờ sinh, Bát Tự Hà Lạc, giờ Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh và trọn năm âm lịch Đinh Mùi 2027 (354 ngày & 3.600 cặp xông đất).",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v5.0.pdf",
+            description="Tổng hợp 16 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân và Trạch Nhật 151 năm.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v6.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -305,6 +314,9 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/11-BAT-TRACH-PHI-TINH-2027-VA-TY-LE-NEN-8-HUONG.md", "Chuyên khảo 11 — Bát Trạch Cung Phi, Phi Tinh 2027 & Tỷ Lệ Nền 8 Hướng"),
                 ("docs/nghien-cuu-bat-tu/12-THAN-SO-3-CONG-THUC-VA-TY-LE-NEN-1900-2050.md", "Chuyên khảo 12 — Thần Số Học 1900–2050: 3 Công Thức & Phân Bố Nền"),
                 ("docs/nghien-cuu-bat-tu/13-TOAN-CANH-NAM-DINH-MUI-2027-354-NGAY-VA-3600-CAP-XONG-DAT.md", "Chuyên khảo 13 — Toàn Cảnh 354 Ngày Đinh Mùi 2027 & 3.600 Cặp Xông Đất"),
+                ("docs/nghien-cuu-bat-tu/14-GIO-MAT-TROI-THAT-6-MOC-VA-LICH-SU-DOI-GIO-1943-1975.md", "Chuyên khảo 14 — Giờ Mặt Trời Thật 2027 & Lịch Sử Đổi Giờ 1943–1975"),
+                ("docs/nghien-cuu-bat-tu/15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md", "Chuyên khảo 15 — 51 Kỳ Lập Xuân (2000–2050) & 4 Mùa Kepler"),
+                ("docs/nghien-cuu-bat-tu/16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md", "Chuyên khảo 16 — Trạch Nhật Hiệp Kỷ 151 Năm (55.152 Ngày) & 3 Kiểm Định Độc Lập"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:

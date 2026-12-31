@@ -690,6 +690,7 @@ h2:first-of-type {{ page-break-before: avoid; }}
 h3 {{ font-size: 10pt; color: #7a581c; margin: 10pt 0 4pt; page-break-after: avoid; }}
 blockquote {{ border-left: 2.5pt solid #c9a14a; background: #fbf4e4; padding: 5pt 8pt; margin: 5pt 0; color: #332a20; font-size: 8.6pt; }}
 table {{ border-collapse: collapse; width: 100%; margin: 6pt 0 9pt; font-size: 7.8pt; }}
+tr {{ page-break-inside: avoid; break-inside: avoid; }}
 th, td {{ border: 0.5pt solid #d8caa8; padding: 3.5pt 4.5pt; text-align: left; vertical-align: top; }}
 th {{ background: #f3e8cf; color: #634614; }}
 ul, ol {{ padding-left: 15pt; margin: 4pt 0; }}

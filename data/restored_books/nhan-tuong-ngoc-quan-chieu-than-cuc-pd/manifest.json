@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-ngoc-quan-chieu-than-cuc-pd",
+  "title_vi": "Ngọc Quản Chiếu Thần Cục (Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "欽定四庫全書 · 玉管照神局 (提要 · 卷上 · 卷中)",
+  "author": "Tương truyền Tống Tề Khưu (Nam Đường) · Kỷ Quân đề yếu (Thanh)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=661392",
+    "https://zh.wikisource.org/w/index.php?oldid=789010",
+    "https://zh.wikisource.org/w/index.php?oldid=789012"
+  ],
+  "monograph_count": 12,
+  "total_pages": 27,
+  "pdf_bytes": 1359830,
+  "chars": 21625
+}
