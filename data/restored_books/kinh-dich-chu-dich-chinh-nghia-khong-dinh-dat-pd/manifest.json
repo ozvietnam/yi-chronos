@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-chu-dich-chinh-nghia-khong-dinh-dat-pd",
+  "title_vi": "Chu Dịch Chính Nghĩa (Thập Tam Kinh Chú Sớ — 10 Quyển)",
+  "title_orig": "周易正義 (十三經注疏本)",
+  "author": "Vương Bật · Hàn Khang Bá chú; Khổng Dĩnh Đạt sớ (Ngụy · Tấn · Đường)",
+  "year": 653,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dich_hoc",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%AD%A3%E7%BE%A9",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 28812,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Chu Dịch Chính Nghĩa (Thập Tam Kinh Chú Sớ — Vương Bật, Hàn Khang Bá chú; Khổng Dĩnh Đạt sớ): Tứ Khố Đề Yếu, Cố Di / Mẫn Khang Chi, Thiên đản luận điểm, Thượng Hạ Kinh (Càn Khôn Thái Phục Đại Quá Ích Ký Tế Vị Tế), Hệ Từ Đại Diễn Tứ Doanh 18 biến, Thập Tam Quẻ chế khí, Tham Thiên Lưỡng Địa, Tự Quái Lục Môn, Tạp Quái và Từ điển 4 cột. Kho PD kinh_dich / dich_hoc."
+}

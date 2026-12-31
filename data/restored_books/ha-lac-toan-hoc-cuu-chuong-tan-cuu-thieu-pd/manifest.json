@@ -1,0 +1,24 @@
+{
+  "book_id": "ha-lac-toan-hoc-cuu-chuong-tan-cuu-thieu-pd",
+  "title_vi": "Toán Học Cửu Chương (Tứ Khố Toàn Thư — 18 Quyển)",
+  "title_orig": "數學九章 (四庫全書本)",
+  "author": "Tần Cửu Thiều (Lỗ Quận, Nam Tống; Thuần Hựu 7 — 1247)",
+  "year": 1784,
+  "subject_id": "ha_lac_hoang_cuc",
+  "subject": "ha_lac_hoang_cuc",
+  "school": "ha_lac",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%95%B8%E5%AD%B8%E4%B9%9D%E7%AB%A0_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 30281,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Toán Học Cửu Chương (18 quyển — Tần Cửu Thiều, Nam Tống 1247, Tứ Khố Toàn Thư Tử Bộ VI): Đề Yếu Càn Long 49, Lập Thiên Nguyên Nhất và Tá Căn Phương, 9 loại x 2 quyển = 81 đề toán (Đại Diễn Cầu Nhất Thuật & Thi Quái Phát Vi 50/49, Khai Hy Lịch & Trắc Vũ Tuyết, Tam Tà Cầu Tích, Câu Cổ Trọng Sai, Phục Ấp Tu Phú & Quan Hội, Thanh Đài Thành Trúc, Quân Lữ & Lũy Thu Khố Bản) kèm hiệu đính Tứ Khố Án và Từ điển 4 cột. Kho PD ha_lac_hoang_cuc / ha_lac."
+}
