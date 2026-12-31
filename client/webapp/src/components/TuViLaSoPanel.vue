@@ -333,7 +333,7 @@ function formatSolarDateTime(iso) {
         href="/api/library/restored-books/tu-vi-dau-so-toan-thu-viet/export-pdf"
         target="_blank"
         rel="noopener noreferrer"
-      >PDF: Tử Vi Đẩu Số Toàn Thư — La Hồng Tiên (Hán-Việt, 242 tr)</a>
+      >PDF: Tử Vi Đẩu Số Toàn Thư — La Hồng Tiên (Hán cổ &amp; Hán-Việt, 242 tr)</a>
     </div>
 
   </section>
