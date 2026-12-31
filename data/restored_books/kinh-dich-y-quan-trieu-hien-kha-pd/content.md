@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Y Quán — Triệu Hiến Khả (6 Quyển, Minh Triều — Nguồn Công Cộng)
 
-Y Quán là **tuyên ngôn sắc bén bậc nhất của trường phái Ôn bổ — Mệnh môn cuối đời Minh**, do danh y đất *Ninh Ba (Nghiệp Huyện)* **Triệu Hiến Khả** (*biểu tự Dưỡng Quỳ, hiệu Y Vô Tướng, sống vào khoảng 1573–1644*) trước tác. Đây chính là **tác phẩm nổi tiếng từng được Tứ Khố Đề yếu của Tiết Thị Y Án (Đợt 114 đang mở) nhắc đích danh** khi bàn về sự chuyển hóa từ tư tưởng *Tiết Lập Trai* sang lối trị bách bệnh bằng *Lục vị / Bát vị hoàn* và lý thuyết **Mệnh môn thủy hỏa**. Bộ nguồn số hóa công cộng hiện tại gồm **6 tệp toàn bích** (*từ Quyển 1 đến Quyển 6, lưu ý đây là bản số hóa phổ thông có chữ Hán giản thể và phồn thể xen kẽ, không phải bản Văn Uyên Các Tứ Khố*), đạt **65.048 chữ / 593 dòng sạch** (*lọc chuẩn*), **65.034 chữ / 587 dòng sạch** (*sau khi bỏ chữ Mục lục thừa và chú thích điều hướng cuối trang*) và **64.892 chữ / 549 dòng** (*nếu tách riêng 38 dòng tiêu đề mục lục đánh số đầu mỗi quyển*).
+Y Quán là **tuyên ngôn sắc bén bậc nhất của trường phái Ôn bổ — Mệnh môn cuối đời Minh**, do danh y đất *Ninh Ba (Cần Huyện)* **Triệu Hiến Khả** (*biểu tự Dưỡng Quỳ, hiệu Y Vô Tướng, sống vào khoảng 1573–1644*) trước tác. Đây chính là **tác phẩm nổi tiếng từng được Tứ Khố Đề yếu của Tiết Thị Y Án (Đợt 114 đang mở) nhắc đích danh** khi bàn về sự chuyển hóa từ tư tưởng *Tiết Lập Trai* sang lối trị bách bệnh bằng *Lục vị / Bát vị hoàn* và lý thuyết **Mệnh môn thủy hỏa**. Bộ nguồn số hóa công cộng hiện tại gồm **6 tệp toàn bích** (*từ Quyển 1 đến Quyển 6, lưu ý đây là bản số hóa phổ thông có chữ Hán giản thể và phồn thể xen kẽ, không phải bản Văn Uyên Các Tứ Khố*), đạt **65.048 chữ / 593 dòng sạch** (*lọc chuẩn*), **65.034 chữ / 587 dòng sạch** (*sau khi bỏ chữ Mục lục thừa và chú thích điều hướng cuối trang*) và **64.892 chữ / 549 dòng** (*nếu tách riêng 38 dòng tiêu đề mục lục đánh số đầu mỗi quyển*).
 
 ## Ba ý tưởng táo bạo khiến Y Quán chấn động giới y học Minh — Thanh
 - **Đặt Mệnh môn thủy hỏa làm mặt trời nhỏ của cơ thể:** Từ *Thận* (**370 lượt**, *vượt xa mọi cơ quan khác!*), *Thủy hỏa* (**51 lượt**), *Mệnh môn* (**44 lượt**) và *Tương hỏa* (**56 lượt**), *Triệu Hiến Khả* giải thích toàn bộ bệnh nội — ngoại — phụ — ngũ quan quanh trục *hư hỏa bốc lên hay chân thủy khô kiệt*.
@@ -67,7 +67,7 @@ Hai quyển cuối biến lý thuyết **Thận — Mệnh môn — Tỳ vị** 
 - **Thận:** **370 lượt** (*392 lượt gốc*) — **áp đảo tuyệt đối** (*gấp 5,36 lần Tỳ vị 69!*), xác nhận danh xưng *học thuyết lấy Thận — Mệnh môn làm trung tâm*.
 - **Uất:** **124 lượt** (*139 lượt gốc; 123 khi bỏ mục lục*); **Âm hư:** **82 lượt** (*83 gốc*); **Tỳ vị:** **69 lượt** (*70 gốc*); **Tương hỏa:** **56 lượt** (*58 gốc; 55 khi bỏ mục lục*); **Thủy hỏa:** **51 lượt** (*50 khi bỏ mục lục*); **Mệnh môn:** **44 lượt** (*48 gốc*); **Dương hư:** **35 lượt** (*36 gốc*); **Khí huyết:** **28 lượt**; **Vô hình chi hỏa:** **9 lượt** (*10 gốc*).
 - **Bốn bài thuốc dẫn đầu:** **Bát vị (địa hoàng) hoàn** (**54**, *55 gốc; 53 bỏ mục lục, 59 nếu tính cả thang*), **Bổ trung ích khí** (**46**, *47 gốc; 45 bỏ mục lục*), **Lục vị (địa hoàng) hoàn** (**21**, *24 nếu tính cả thang*), **Tiêu dao tán** (**15**).
-- **Chân dung tiền nhân được trích dẫn (mở rộng đủ tên tự):** **Đông Viên / Lý Cảo / Minh Chi** (**67**; *riêng chữ Đông Viên 55*), **Trọng Cảnh** (**48**, *49 gốc*), **Đan Khê / Chấn Hanh / Ngạn Tu** (**35**; *riêng chữ Đan Khê 32*), **Nội kinh** (**33**; *32 bỏ mục lục*), **Hà Gian / Thủ Chân** (**19**), **Tiết thị / Lập Trai** (**13**), **Tố vấn / Linh khu** (**8**), **Tử Hòa / Đới Nhân** (**7**), **Vương Tiết Trai / Vương Luân** (**6**).
+- **Chân dung tiền nhân được trích dẫn (đã loại nhiễu đồng hình chữ minh chi):** **Đông Viên** (**55** — *đã loại 13 lượt đồng hình chữ minh chi không chỉ Lý Cảo*), **Trọng Cảnh** (**48**, *49 gốc*), **Đan Khê / Chấn Hanh / Ngạn Tu** (**35**; *riêng chữ Đan Khê 32*), **Nội kinh** (**33**; *32 bỏ mục lục*), **Hà Gian / Thủ Chân** (**19**), **Tiết thị / Lập Trai** (**13**, *18 nếu cộng thêm Tiết Tân Phủ, Tiết án và Tiết viết*), **Tố vấn / Linh khu** (**8**), **Tử Hòa / Đới Nhân** (**7**), **Vương Tiết Trai / Vương Luân** (**6**, *11 nếu cộng 5 lượt gọi tắt Tiết Trai*).
 
 ---
 
@@ -116,7 +116,7 @@ Hai quyển cuối biến lý thuyết **Thận — Mệnh môn — Tỳ vị** 
 
 | Thuật ngữ hoặc tác gia | Số lượt (gộp nối tiếp 4 ký tự) | Ghi chú vai trò |
 | --- | ---: | --- |
-| *Đông Viên / Lý Cảo / Minh Chi* | 67 | Bậc tiền nhân được nhắc nhiều nhất sách (riêng Đông Viên 55) |
+| *Đông Viên* | 55 | Bậc tiền nhân được nhắc nhiều nhất sách (loại 13 nhiễu đồng hình) |
 | *Trọng Cảnh* | 48 | Đối trọng cổ điển đứng sát Đông Viên |
 | *Đan Khê / Chấn Hanh / Ngạn Tu* | 35 | Đối tượng vừa kế thừa vừa phản biện (riêng Đan Khê 32) |
 | *Nội kinh* | 33 | Gốc lý luận Thập nhị quan và Ngũ uất (32 bỏ mục lục) |
@@ -142,12 +142,12 @@ Hai quyển cuối biến lý thuyết **Thận — Mệnh môn — Tỳ vị** 
 
 | Học giả hoặc kinh điển | Lượt gốc | Lượt gộp nối tiếp (4 ký tự) | Mối liên hệ với hệ thống của Triệu Hiến Khả |
 | --- | ---: | ---: | --- |
-| *Lý Đông Viên / Lý Cảo / Minh Chi* | 67 | 67 | Cột trụ thứ nhất qua *Bổ trung ích khí (46)* (riêng Đông Viên 55) |
+| *Lý Đông Viên* | 55 | 55 | Cột trụ thứ nhất qua *Bổ trung ích khí (46)* |
 | *Trương Trọng Cảnh* | 49 | 48 | Cơ sở dùng *Bát vị hoàn* từ *Kim quỹ* |
 | *Chu Đan Khê / Chấn Hanh / Ngạn Tu* | 35 | 35 | Vừa kế thừa *Tương hỏa*, vừa phản biện hàn lương (riêng Đan Khê 32) |
 | *Nội kinh* | 33 | 33 | Nền *Thập nhị quan* và *Ngũ uất phát đạt* (32 bỏ mục lục) |
 | *Lưu Hà Gian / Thủ Chân* | 19 | 19 | Đối trọng hỏa nhiệt cần tách với long lôi hỏa |
-| *Tiết Kỷ / Tiết Lập Trai* | 13 | 13 | Cầu nối trực tiếp từ *Tiết Thị Y Án* (*Đợt 114 đang mở*) |
+| *Tiết Kỷ / Tiết Lập Trai* | 13 | 13 | Cầu nối từ *Tiết Thị Y Án* (18 nếu cộng Tân Phủ, Tiết án, Tiết viết) |
 
 ## Bảng đối chiếu 7 chỉ số khi giữ hay bỏ 38 dòng mục lục đánh số đầu mỗi quyển
 

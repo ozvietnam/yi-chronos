@@ -15,7 +15,7 @@ Chu Dịch Truyện Nghĩa Hợp Đính là **đại công trình dung hợp hai
 Bài *Ngự chế tự* (*401 chữ / 22 dòng*) là một bằng chứng hiếm có về vị trí đặc biệt của **Chu Thức** trong học thuật đầu — giữa thời Thanh:
 
 - **Vị thế nối tiếp Ngự toản Chu Dịch Chiết Trung:** Nhắc thẳng *Thánh tổ Nhân hoàng đế* (*Khang Hy*) soạn *Chiết Trung* lấy *Trình — Chu* làm then chốt; *Chu Thức* là thầy giảng cũ trong kinh diên, tinh thông *Nghi lễ, Tiểu Đái ký* mà viết thêm bộ *Hợp đính* cực kỳ hàm súc.
-- **Lời khen nổi tiếng về văn phong (d.14–16):** *Giản nhi đương, bác nhi bất chi, câu thâm thám trắc nhi bất tạc* — **gọn mà trúng, rộng mà không dàn trải, đào sâu mà không gượng ép**.
+- **Lời khen nổi tiếng về văn phong (d.14–16):** *Giản nhi đương, bác nhi bất chi, câu thâm thám trách nhi bất tạc* — **gọn mà trúng, rộng mà không dàn trải, đào sâu mà không gượng ép**.
 - **Chi tiết lịch sử xuất bản (d.16–22):** *Chu Thức* không kịp tự in lúc còn sống; ông trao bản thảo cho học trò cũ là *Tổng đốc Lưỡng Quảng Ngạc Di Đạt* khắc in dâng lên vào năm *Càn Long Đinh Tỵ (1737)*. Ghi chú cuối tệp xác nhận bài tựa này không nằm trong *Ngự chế văn sơ tập* mà được giữ lại từ bản in gốc!
 
 ---
@@ -24,7 +24,7 @@ Bài *Ngự chế tự* (*401 chữ / 22 dòng*) là một bằng chứng hiếm
 # Quyển 1 (4.215 chữ / 126 dòng): Mười mục Đồ nghĩa không cần rườm rà
 Đúng tinh thần *dừng ở giảng nghĩa chứ không đẻ thêm đồ hình rối mắt*, *Quyển 1* mở đầu bộ sách bằng đúng **10 mục lý luận gốc**:
 
-- **Nền tảng số và đối xứng:** *Hà Đồ* và *Lạc Thư* (*nhắc gộp 17 lượt trên toàn bộ 12 quyển, 21 lượt gốc*).
+- **Nền tảng số và đối xứng:** *Hà Đồ* và *Lạc Thư* (*nhắc gộp 18 lượt trên toàn bộ 12 quyển, 22 lượt gốc khi tính cả 1 dị tự chữ đồ ở Quyển 12*).
 - **Nguyên tắc vận hành quái tượng:** *Tham ngũ thác tổng* — cách xét biến đổi giữa các hào và cặp quẻ.
 - **Chuỗi đồ hình Tiên — Hậu thiên:** *Tiểu hoành đồ viên đồ, Đại hoành đồ, Phương đồ, Hậu thiên viên đồ* và *Đại viên đồ*.
 - **Hai công cụ chiêm đoán kinh điển:** *Quái biến đồ* và *Thi sách chi số* (*phép tính cỏ thi*).
@@ -49,8 +49,8 @@ Quét trực tiếp trên **12 quyển chính văn** (*147.536 chữ Hán sạch
 - **Chu Hy / Bản nghĩa:** **370 lượt** (*371 lượt gốc*) — **gấp gần 2,82 lần Trình Di**, cho thấy dù tên sách là *Hợp đính*, trụ nghiêng thực tế vẫn nghiêng mạnh về *Bản nghĩa* (*nhất là trong thuyết quái biến từ Cấu — Phục!*).
 - **Trình tử / Trình truyện / Y Xuyên:** **131 lượt** — giữ vai trò đối trọng nghĩa lý lớn thứ hai toàn bộ sách.
 - **Hai trục khái niệm lớn:** **Âm dương** **120 lượt** (*121 lượt gốc*) và **Càn Khôn** **92 lượt** (*96 lượt gốc*).
-- **Các công cụ tượng số:** **Quái biến** **23 lượt**, **Thái cực** **23 lượt** (*24 lượt gốc*), **Hà Đồ / Lạc Thư** **17 lượt** (*21 lượt gốc*), **Hỗ thể / Hỗ quái** **4 lượt**, **Nạp giáp / Phi phục** **0 lượt** (*được nhắc ở Đề yếu nhưng không xuất hiện trực tiếp trong 12 quyển*).
-- **Học giả đối chiếu ngoài Trình — Chu (đã quét đủ biến thể gọi tắt):** *Khổng Dĩnh Đạt / Khổng thị / Khổng sớ* (**21**), *Hồ thị* (**19**, *trong đó ghi đích danh Vân Phong 3 lần và 16 lần gọi tắt Hồ thị*), *Thái thị* (**12**, *gồm 2 Thái Thanh, 1 Thái Uyên và 9 gọi tắt Thái thị*), *Vương Bật / Vương thị / Vương chú* (**12**), *Tô thị / Đông Pha* (**6**), *Lai Tri Đức / Quái tổng* (**4**).
+- **Các công cụ tượng số:** **Quái biến** **23 lượt**, **Thái cực** **23 lượt** (*24 lượt gốc*), **Hà Đồ / Lạc Thư** **18 lượt** (*22 lượt gốc gồm 1 dị tự ở Q.12*), **Hỗ thể / Hỗ quái** **4 lượt**, **Nạp giáp / Phi phục** **0 lượt** (*được nhắc ở Đề yếu nhưng không xuất hiện trực tiếp trong 12 quyển*).
+- **Học giả đối chiếu ngoài Trình — Chu (đã quét đủ biến thể gọi tắt):** *Khổng Dĩnh Đạt / Khổng thị / Khổng sớ* (**21**), *Hồ thị / Hồ Vân Phong* (**20**, *gồm 3 Hồ thị Bỉnh Văn, 2 Hồ thị Vân Phong, 1 Hồ Vân Phong, 1 Dư Can Hồ thị đời Minh và 13 gọi tắt Hồ thị*), *Thái thị* (**17** *nếu tính đủ 4 Thái Hư Trai và 1 Thái Bá Tĩnh; 12 nếu chỉ đếm chữ Thái thị*), *Vương Bật / Vương thị / Vương chú* (**12**), *Tô thị / Đông Pha* (**6**), *Lai Tri Đức / Quái tổng* (**4**).
 
 ---
 
@@ -59,7 +59,7 @@ Quét trực tiếp trên **12 quyển chính văn** (*147.536 chữ Hán sạch
 - **Không cực đoan như phái bỏ tượng của Vương Bật:** *Đề yếu d.11–16* trích lời *Chu Thức* khẳng định cả *sấm, gió, núi, đầm, ngựa Càn, trâu Khôn, rồng Chấn, gà Tốn* lẫn *cương nhu thượng hạ ứng tỉ thừa thừa* đều là **Tượng**!
 - **Không cực đoan như phái vẽ hàng nghìn đồ hình Tống — Nguyên:** Giữ gọn **Quyển 1** ở đúng *10 mục giảng nghĩa*, giải thích tại sao *Chu Hy* chọn từng đồ chứ không phô bày mê hồn trận đồ thức.
 - **Không cực đoan phủ nhận quái biến hay phủ nhận hỗ thể:** Dù *Trình tử* nói mọi quẻ đều từ *Càn Khôn* mà tới, *Chu Thức* xét khớp *Thoán truyện* rồi **nghiêng về thuyết một âm một dương từ Cấu — Phục của Chu Hy** (*23 lượt Quái biến*).
-- **Định rõ ranh giới với Lai Tri Đức:** Chỉ ghi nhận **4 lượt** *Lai thị / Quái tổng* trong 12 quyển, và trong *Đề yếu d.18–19* bác thẳng tên gọi *quái tổng* vì cổ nhân đã nói rõ nghĩa *phản dịch* từ lâu!
+- **Định rõ ranh giới với Lai Tri Đức:** Chỉ ghi nhận **4 lượt** *Lai thị / Quái tổng* trong 12 quyển, và trong *Đề yếu d.19–20* bác thẳng tên gọi *quái tổng* vì cổ nhân đã nói rõ nghĩa *phản dịch* từ lâu!
 
 ---
 
@@ -109,9 +109,9 @@ Cùng với *Chu Dịch Thiển Thuật* (*Trần Mộng Lôi, Đợt 115*) và 
 | *Quái biến* | 23 | Theo hướng Cấu — Phục của Chu Hy |
 | *Thái cực* | 23 | Gốc chung trước phân hóa lưỡng nghi |
 | *Khổng Dĩnh Đạt / Khổng thị / Khổng sớ* | 21 | Dẫn chứng cổ sớ Đường học đáng tin cậy |
-| *Hồ thị (Vân Phong 3, gọi tắt 16)* | 19 | Tiếng nói bổ trợ quan trọng từ Nguyên nho |
-| *Hà Đồ / Lạc Thư* | 17 | Tóm gọn chủ yếu trong Quyển 1 Đồ nghĩa |
-| *Thái thị (Thái Thanh 2, Thái Uyên 1)* | 12 | Đối chiếu chú giải Minh học chọn lọc |
+| *Hồ thị / Hồ Vân Phong (Nguyên — Minh)* | 20 | 3 Bỉnh Văn, 3 Vân Phong, 1 Dư Can (Minh), 13 gọi tắt |
+| *Hà Đồ / Lạc Thư (gồm 1 dị tự Q.12)* | 18 | Tóm gọn chủ yếu trong Quyển 1 Đồ nghĩa (22 gốc) |
+| *Thái thị (Tống — Minh, mở rộng tên tự)* | 17 | 12 chữ Thái thị cộng 4 Hư Trai và 1 Bá Tĩnh |
 | *Vương Bật / Vương thị / Vương chú* | 12 | Gọi trực tiếp nhưng giữ tinh thần không bỏ tượng |
 | *Tô thị / Đông Pha* | 6 | Nhận xét nhân sự sắc bén khi hợp mạch |
 
@@ -165,7 +165,7 @@ Cùng với *Chu Dịch Thiển Thuật* (*Trần Mộng Lôi, Đợt 115*) và 
 - **Tầng 1 — Tiền văn và Q.1 (5.216 chữ):** Đọc *Đề yếu*, *Ngự chế tự 1737* và 10 mục *Đồ nghĩa* để nắm vững ranh giới giữa *Lý*, *Tượng* và *Số* mà không bị cuốn vào hàng nghìn đồ thức đời *Tống — Nguyên*.
 - **Tầng 2 — Chính kinh 64 quẻ (Q.2–Q.9 — 102.342 chữ):** Theo dõi cách *Chu Thức* giải từng quẻ bằng văn phong cực kỳ cô đọng (*chỉ trung bình gần 1.600 chữ cho trọn một quẻ gồm cả lời Kinh lẫn Truyện!*), so sánh ngay chỗ *Trình truyện* và *Bản nghĩa* bất đồng.
 - **Tầng 3 — Thập dực (Q.10–Q.12 — 40.979 chữ):** Dành thời gian đọc kỹ *Quyển 10 (Hệ từ thượng, 19.394 chữ)* — quyển dày nhất toàn bộ sách, nơi kết tinh sâu nhất triết lý **Tượng sinh Lý** của *Chu Thức*.
-- **Nhắc lại kỷ luật đọc phản biện:** Khi gặp các trích dẫn *Khổng Dĩnh Đạt / Khổng thị (21)*, *Hồ thị (19)*, *Thái thị (12)* hay *Vương Bật / Vương chú (12)*, hãy kiểm chứng xem *Chu Thức* chọn theo thuyết ấy vì bám sát *Thoán truyện* hay để dung hòa mạch *Trình — Chu*.
+- **Nhắc lại kỷ luật đọc phản biện:** Khi gặp các trích dẫn *Khổng Dĩnh Đạt / Khổng thị (21)*, *Hồ thị / Hồ Vân Phong (20)*, *Thái thị mở rộng (17)* hay *Vương Bật / Vương chú (12)*, hãy kiểm chứng xem *Chu Thức* chọn theo thuyết ấy vì bám sát *Thoán truyện* hay để dung hòa mạch *Trình — Chu*.
 - **Bảng đối chiếu song song 2 phép đếm (giữ chân trang và tách chân trang):**
 
 | Phạm vi tệp | Giữ 12 chân trang quyển | Đã tách trọn 12/12 chân trang |
