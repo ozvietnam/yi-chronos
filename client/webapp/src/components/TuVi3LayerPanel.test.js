@@ -110,4 +110,42 @@ describe('TuVi3LayerPanel', () => {
     thaTre(); await new Promise((r) => setTimeout(r, 20)); await nextTick()
     expect(el.textContent).not.toContain('ĐÀO SÂU MỤC MỘT')
   })
+
+  it('đồng bộ nhoMui 1943–1975 trên _birthBody (from-birth, narrative) lẫn Thiên Lương và giữ Asia/Tokyo', async () => {
+    const { nhoMui } = await import('../lib/dongHo.js')
+    const goi = []
+    vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+      goi.push([String(u), o?.body ? JSON.parse(o.body) : null])
+      return new Response(JSON.stringify(String(u).includes('from-birth') ? KQ : { narrative: 'OK' }), { status: 200 })
+    }))
+    const el = document.createElement('div')
+    const app = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1970-06-15T01:30', gender: 'nam' }) })
+    app.mount(el)
+    dang.push(app)
+    try {
+      await vi.waitFor(() => expect(goi.some(([u]) => u.includes('/from-birth'))).toBe(true))
+      goi.length = 0
+      nhoMui('1970-06-15T01:30', 'Etc/GMT-8')
+      await vi.waitFor(() => expect(goi.some(([u]) => u.endsWith('/narrative'))).toBe(true))
+      for (const ep of ['/api/tu-vi/3-layer/from-birth', '/api/tu-vi/3-layer/narrative', '/api/tu-vi/thien-luong']) {
+        const hit = goi.find(([u]) => u === ep)
+        expect(hit?.[1]?.timezone, ep).toBe('Etc/GMT-8')
+      }
+
+      const goi2 = []
+      vi.stubGlobal('fetch', vi.fn(async (u, o) => {
+        goi2.push([String(u), o?.body ? JSON.parse(o.body) : null])
+        return new Response(JSON.stringify(String(u).includes('from-birth') ? KQ : { narrative: 'OK' }), { status: 200 })
+      }))
+      const el2 = document.createElement('div')
+      const app2 = createApp({ render: () => h(TuVi3LayerPanel, { birthDatetimeLocal: '1970-06-15T01:30', gender: 'nam', timezone: 'Asia/Tokyo' }) })
+      app2.mount(el2)
+      dang.push(app2)
+      await vi.waitFor(() => expect(goi2.some(([u]) => u.endsWith('/narrative'))).toBe(true))
+      expect(goi2.find(([u]) => u === '/api/tu-vi/3-layer/from-birth')?.[1]?.timezone).toBe('Asia/Tokyo')
+      expect(goi2.find(([u]) => u === '/api/tu-vi/thien-luong')?.[1]?.timezone).toBe('Asia/Tokyo')
+    } finally {
+      nhoMui('1970-06-15T01:30', '')
+    }
+  })
 })
