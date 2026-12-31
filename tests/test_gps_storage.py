@@ -40,7 +40,7 @@ def isolated_db():
         pass
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def make_gps():
     """Factory that returns a GPSDay for a given offset of days from today."""
     from engine.gps_engine import compute_gps_day
