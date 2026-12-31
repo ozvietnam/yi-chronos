@@ -14,10 +14,28 @@ Seed: data/seeds/thieu_vi_hoa_paradigm.json
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 
 _SEED_PATH = Path(__file__).resolve().parents[2] / "data" / "seeds" / "thieu_vi_hoa_paradigm.json"
 _CACHE: dict | None = None
+
+_DU_HON_SHORT_NAMES = (
+    "Tấn", "Đại Quá", "Trung Phu", "Nhu",
+    "Minh Di", "Tụng", "Di", "Tiểu Quá",
+)
+_QUY_HON_SHORT_NAMES = (
+    "Đại Hữu", "Tùy", "Tiệm", "Tỷ",
+    "Sư", "Đồng Nhân", "Cổ", "Quy Muội",
+)
+
+
+def _chuan_hoa_ten_que(ten: str) -> str:
+    """Chuẩn hóa NFC, gộp khoảng trắng thừa, bỏ tiền tố 'quẻ ' và chuyển chữ thường."""
+    s = " ".join(unicodedata.normalize("NFC", ten).split()).casefold()
+    if s.startswith("quẻ "):
+        s = s[4:].strip()
+    return s
 
 
 def _load() -> dict:
@@ -29,13 +47,27 @@ def _load() -> dict:
 
 
 def is_du_hon(que_name: str) -> bool:
-    """Check quẻ có thuộc 8 quẻ Du Hồn không."""
-    return que_name in _load()["du_hon_quy_hon"]["du_hon"]["8_que_du_hon"]
+    """Kiểm tra quẻ có thuộc 8 quẻ Du Hồn (nhận cả tên đầy đủ, tên ngắn core.hexagram, Unicode NFD)."""
+    if not que_name:
+        return False
+    norm = _chuan_hoa_ten_que(que_name)
+    valid = {
+        _chuan_hoa_ten_que(n)
+        for n in (*_load()["du_hon_quy_hon"]["du_hon"]["8_que_du_hon"], *_DU_HON_SHORT_NAMES)
+    }
+    return norm in valid
 
 
 def is_quy_hon(que_name: str) -> bool:
-    """Check quẻ có thuộc 8 quẻ Quy Hồn không."""
-    return que_name in _load()["du_hon_quy_hon"]["quy_hon"]["8_que_quy_hon"]
+    """Kiểm tra quẻ có thuộc 8 quẻ Quy Hồn (nhận cả tên đầy đủ, tên ngắn core.hexagram, Unicode NFD)."""
+    if not que_name:
+        return False
+    norm = _chuan_hoa_ten_que(que_name)
+    valid = {
+        _chuan_hoa_ten_que(n)
+        for n in (*_load()["du_hon_quy_hon"]["quy_hon"]["8_que_quy_hon"], *_QUY_HON_SHORT_NAMES)
+    }
+    return norm in valid
 
 
 def get_du_hon_meaning() -> dict:

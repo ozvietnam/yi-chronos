@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import math
 import time
 from collections import Counter
 from datetime import datetime
@@ -466,13 +467,17 @@ def build_trang_hoi_tu(
         dt_el = short["dung_than_element"]
         mua_el = _canon_element((bt_raw.get("dung_than") or {}).get("climate_dung_than"))
         pct = short["self_party_pct"]
-        is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool)
+        is_pct = isinstance(pct, (int, float)) and not isinstance(pct, bool) and math.isfinite(pct)
         adr0042_active = is_pct and pct >= 80.0
         adr0042_weak_zone = is_pct and pct < 40.0
-        direction = (
-            "can_bang"
-            if is_pct and 40.0 <= pct <= 55.0
-            else ("can_tiet_giam" if is_pct and pct > 55.0 else "can_boi_duong")
+        direction: Optional[str] = (
+            None
+            if not is_pct
+            else (
+                "can_bang"
+                if 40.0 <= pct <= 55.0
+                else ("can_tiet_giam" if pct > 55.0 else "can_boi_duong")
+            )
         )
         facts = extract_bat_tu_facts(bt_raw)
         citations_by_school["bat_tu"] = _pull_citations("bat_tu", facts, limit=4)
@@ -480,8 +485,9 @@ def build_trang_hoi_tu(
             elements_seen.append(dt_el)
         if dm_el:
             elements_seen.append(dm_el)
-        directions.append(direction)
-        direction_schools.append("bat_tu")
+        if direction is not None:
+            directions.append(direction)
+            direction_schools.append("bat_tu")
         return {
             **short,
             "dm_element": dm_el,
@@ -994,8 +1000,20 @@ def build_trang_hoi_tu(
         el for el, cnt in sorted(el_counts.items(), key=lambda kv: (-kv[1], _ELEMENTS_ORDER.index(kv[0])))
         if cnt >= 2
     ]
+    concordance_tied = False
+    concordance_tied_directions: list[str] = []
+    concordance_tie_note_vi: Optional[str] = None
     if directions:
-        dom_dir, dom_cnt = Counter(directions).most_common(1)[0]
+        dir_counts = Counter(directions)
+        dom_dir, dom_cnt = dir_counts.most_common(1)[0]
+        tied_dirs = sorted(d for d, c in dir_counts.items() if c == dom_cnt)
+        if len(tied_dirs) > 1:
+            concordance_tied = True
+            concordance_tied_directions = tied_dirs
+            concordance_tie_note_vi = (
+                "Các môn đang hòa phiếu — giữ song song nhiều góc nhìn, "
+                "không tự chọn một trường phái."
+            )
         concordance_pct = round(100.0 * dom_cnt / len(directions), 1)
     else:
         dom_dir, concordance_pct = "can_bang", 0.0
@@ -1055,7 +1073,13 @@ def build_trang_hoi_tu(
             "cach_dung": "Xem hành nào thiếu hơn trong từng giai đoạn thực tế để điều tiết sinh hoạt.",
         })
 
-    if bt_sum and tv_sum and bt_sum["direction"] != tv_sum["direction"]:
+    if (
+        bt_sum
+        and tv_sum
+        and bt_sum["direction"] is not None
+        and tv_sum["direction"] is not None
+        and bt_sum["direction"] != tv_sum["direction"]
+    ):
         divergences.append({
             "chu_de": "Nhịp năng lượng nền (Bát Tự ↔ Tử Vi)",
             "goc_nhin_a": f"Bát Tự: {bt_sum['summary_vi']}",
@@ -1210,6 +1234,8 @@ def build_trang_hoi_tu(
 
     # ── Kiểm tra ngôn ngữ sạch bói toán trên toàn bộ văn bản tổng hợp ──
     texts_to_check: list[str] = [PARADIGM_GUARD, conv_note_vi, tempo_map[dom_dir]]
+    if concordance_tie_note_vi:
+        texts_to_check.append(concordance_tie_note_vi)
     for d in domains.values():
         texts_to_check.append(d["summary_vi"])
     for dv in divergences:
@@ -1251,6 +1277,9 @@ def build_trang_hoi_tu(
             "concordance_pct": concordance_pct,
             "concordance_denominator": len(directions),
             "concordance_basis_schools": direction_schools,
+            "concordance_tied": concordance_tied,
+            "concordance_tied_directions": concordance_tied_directions,
+            "concordance_tie_note_vi": concordance_tie_note_vi,
             "dominant_tempo_vi": tempo_map[dom_dir],
             "resonant_elements": resonant_elements,
             "axes_active": axes_active,

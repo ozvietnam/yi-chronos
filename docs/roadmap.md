@@ -2,32 +2,30 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-31 (`origin/main` @ `b23024dc7`) · **Live `https://kinhdich.online`:** **ĐẠT ĐÓNG `Ca 304–304f`** (`index-4fJdZUh6.js`, `0 P0 / 0 P1 / 0 P2 / 0 P3`!) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` chống chạy trùng.
+**Cập nhật:** 2026-12-31 (`origin/main` @ `cd68e7465`) · **Live `https://kinhdich.online`:** **`65be296b5`** (`deploy.yml 52936608750`, `index-DFoqw4zR.js`, `index-D8JrPM86.css`) — **đã vá trọn `Ca 306–306b`** (`P1-02/03`, `P2-01..05`), chờ `oz-kiem-dinh` chốt đóng.
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái đo thật (`b23024dc7`) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`cd68e7465`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`119` sách có `content.md` (`74` chuẩn `PUBLIC-DOMAIN`, `45` non-PD)** · **`59` PDF PD** (`#867` nhúng tường minh **`55/55`** vào Docker, bỏ hoàn toàn glob, `0` non-PD) · Bát Tự `v10.0` (`#848`) & **`v11.0`** (`#863`, `94` tr, `tu_bad=[]`, `0` dấu `*`) · *Ngọc Hạp Ký* (`#854`) & *Thương Hàn Luận* (`#859`) sạch `/ToUnicode` Pinyin · *Hiệp Kỷ Q.3–4* (`#865`), *Lục Nhâm Q.3–4* (`#871`) | Vá `/ToUnicode` Pinyin hậu gộp `#851` (*Linh Khu*) & `#855` (*Tiềm Hư Luận*); mở PR Docker tường minh `55 → 58+` (`#861`, `#865`, `#871`, `#872`); **giữ `#873` (*Ngũ Vận Lục Khí*) ngoài Docker** tới khi sửa `content.md` P1 | `#848`, `#854`, `#859`, `#861`, `#863`, `#865`, `#867`, `#871` |
-| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `79` chuyên khảo (`#803`) · **Bát Tự:** `32` chuyên khảo đánh số (`01..32`, `#868` Ch. `31` + `#869` Ch. `32`) · **Nhân Tướng:** `27` báo cáo đánh số (`01..27`, `#861` ấn phẩm `#14` Duchenne, `#860` Hoa tay) · **Bàn duyệt Atoms:** mở mù **`72.364/72.364`**, sạch tím AI (`#781`) | Đóng băng sửa lỗi dữ liệu *Mantegazza* / *William James* (`4→5`) và PR `#870` (gỡ xung đột `#867`); tái kiểm `#874`, `#875`, `#876` | `#781`, `#816`, `#825`, `#850`, `#860`, `#861`, `#868`, `#869` |
-| **3. Bảo mật Bản quyền & Live `kinhdich.online`** | **Vách bản quyền sống ĐẠT (`ok: true`):** `73/73` PD, **`0` non-PD lộ** (giảm `43 → 0`), `403` + `private, no-store` + `Vary` (`#801`, `#807`, `#833`, `#811`) · **ĐẠT ĐÓNG `Ca 304–304f`:** `12-mon 10/10`, `24-tab 24/24` Desktop & Mobile, `144/144` ma trận | Kéo bản dựng GHCR mới (`>= 73ce1d5a1`) lên live để phủ `#854` (*Ngọc Hạp Ký* `118.491 B`), `#859` (*Thương Hàn Luận* `110.776 B`) & `#867` (`55/55` PDF) | `index-4fJdZUh6.js`, `#801`, `#807`, `#811`, `#833`, `#814`, `#867` |
-| **4. Kiểm định & Hạ tầng (`319` cổng)** | **`tests/gate_files.txt = 319`** · Quét `/ToUnicode` toàn bộ `75` PDF tracked xác nhận chỉ còn `#851` & `#855` (ngoài bộ lịch sử `v1–v7`) bị vỡ caron | Sửa `test_dot215_index_209.py` (`366` vs `363` do `#856`); khóa kiểm `/ToUnicode` cho các PDF mới; theo dõi `#779/#791/#792/#820/#828/#837/#846/#870` | `#814`, `#832`, `#854`, `#859`, `#867` |
+| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`119` sách `content.md`** · **`82` PDF** trong `data/published` · **`62/62` PDF PD** nhúng tường minh zero-glob trong `Dockerfile` (`#901`, `#913`, `35` layer Stage 2) · Bát Tự `v14.0` (`#926`, `37` ch, `114` tr) · *Thôi Quan Thiên* (`#903`, `98.572 B`), *William James 1890* (`#900`, `298.911 B`) | Xử lý các PR Wave/PDF còn mở (`#941–#945` và các PR Wave 20–35 đang chặn P1); bỏ `Times-New-Roman` còn sót trong `publish_bat_tu_thuc_chung_pdf.py` | `#900`, `#901`, `#903`, `#906`, `#913`, `#926` |
+| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `84` chuyên khảo đánh số · **Bát Tự:** `40` chuyên khảo đánh số (`#922`, `#932` đồng bộ `dot 37` + `30` lỗi ruff) · **Nhân Tướng:** `30` báo cáo đánh số · **Bàn duyệt Atoms:** mở mù `72.364/72.364` | Tách/vá lỗi P1 học thuật còn tồn ở Ch.33–36 nếu chưa đóng; kiểm toán `#944` (`v15.0`, `40` ch) | `#902`, `#904`, `#916`, `#922`, `#932`, `#939` |
+| **3. Bảo mật Bản quyền & Live `kinhdich.online`** | **Live `65be296b5`:** `dev_leaks=0` (`#908`), `13/13` GET `/api/yi-publishing/*` → `401` (`#894`), `8/8` tuyến GPS/feedback/lục-hào → `401` (`#909`), `4/4` POST `require_caller` `GieoDuyenPanel` (`#933`) → `401` (`duyen`/`hop-hon` `422`), `--hanh-tho` paper `#7a4c0f` & `.hc-sel >= 120px` (`#925`), Kỳ Môn `.km-insight-num` & `.km-cell-num` `#fff` (`#928`) | Chờ `oz-kiem-dinh` tái kiểm live `65be296b5` đóng trọn `Ca 306–306b` (ma trận 144 ô + `Gieo Duyên` khách `0` lỗi console) | `index-DFoqw4zR.js`, `#894`, `#908`, `#909`, `#925`, `#928`, `#933` |
+| **4. Kiểm định & Hạ tầng (`320` cổng)** | **`tests/gate_files.txt = 320`** · `test_dot_37` xanh trở lại sau `#932` (`5.000/5.000` kiểm đồng nhất) · `others.map(kemMui)` crash đã vá (`#908`) · `test_gps_storage.py` hết trùng ngày cả 365 ngày (`#909`) | Chạy lại kiểm sau khi `#944` / các PR Wave mới hoàn tất; cân nhắc gộp `PATH_NHUOC_THIEU_TRO` vào `ALL_PATHS` | `#908`, `#909`, `#912`, `#916`, `#922`, `#932` |
 
 ## 📚 Khoá bản quyền cứng
 
 - Giữ khóa *Campbell 1931* tới hết `2027-01-01`, giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
-- `45/119` sách non-PD khóa cứng ở tầng API (`401/403`) và **0** tệp non-PD trong `Dockerfile` / `.dockerignore`.
+- Sách non-PD khóa cứng ở tầng API (`401/403`), **0** tệp non-PD trong `Dockerfile`.
 
-## ✅ Chặng đã khép (`#814–#871` & Ca 304–304f)
-- [x] **Đạt đóng `Ca 304–304f`** trên `https://kinhdich.online` (`index-4fJdZUh6.js`, `0 P0/P1/P2/P3`).
-- [x] **Vách bản quyền & Docker zero-glob:** `#811`, `#814`, `#833`, `#867` (`55/55` PDF tường minh, bỏ glob).
-- [x] **Sửa P1 `/ToUnicode` Pinyin & Toán học:** `#816`, `#825`, `#832` (`#815` + `#843`), `#835` (`<hr />`), `#848`, `#850`, `#854`, `#859`.
-- [x] **Ấn phẩm & Chuyên khảo:** `#821`, `#824`, `#826`, `#827`, `#829`, `#830`, `#834`, `#860`, `#861`, `#863`, `#865`, `#868`, `#869`, `#871`.
+## ✅ Chặng đã khép (`#894–#933` & Live `65be296b5`)
+- [x] **Đạt đóng `Ca 304–304f`** (`index-4fJdZUh6.js`, `0 P0/P1/P2/P3`).
+- [x] **Vá trọn `Ca 306–306b` trên live `65be296b5`:** `#894` (`P2-01`), `#908` (`P1-02`/`P2-02` + crash `others.map(kemMui)`), `#909` (`P1-03`), `#925` (`P2-03`), `#928` (`P2-04` + `.km-cell-num`), `#933` (`P2-05` đủ 4 nút `require_caller`).
+- [x] **Docker & Học thuật Bát Tự / Cổ tịch:** `#900`, `#901`, `#903`, `#906`, `#912` (`+36.111` bộ Bát Tự `'Tỷ Kiên'`), `#913` (`62/62` PDF), `#916`, `#922` (`17.465+3.723` bộ ngũ hành), `#932` (`dot 37` + `30` ruff).
 
-## 🟢 0 mục chờ CEO (đã đóng băng toàn bộ ngày 30/12/2026)
+## 🟢 0 mục chờ CEO
 
 ## ⏭️ Việc tiếp theo
-1. **Gộp ngay khi CI xanh:** PR vá `/ToUnicode` Pinyin **`#851` (*Linh Khu*) + `#855` (*Tiềm Hư Luận*)**, và **`#872`** (*Lục Nhâm Q.5–6*, đã `ĐẠT`).
-2. **Mở PR Docker tường minh `55 → 58+`** (`#861`, `#865`, `#871`, `#872` — **loại trừ `#873`** cho tới khi sửa xong P1 trong `content.md`).
-3. **Kéo GHCR mới (`>= 73ce1d5a1`) lên `https://kinhdich.online`**, xác nhận `ngoc-hap-ky` (`118.491 B`) & `thuong-han-luan` (`110.776 B`).
-4. **Hậu kiểm & chặn lỗi:** sửa P1 `content.md` của **`#873`** (`岐伯 → Khổng Tử ×5`, trùng heading, nhãn bản nháp, cắt 478 ký tự); giữ chặn `#779/#791/#792/#820/#828/#837/#846/#870`; xử lý P2 `#835` (vòng `<ul>` bỏ `- - -`, cache PDF `"v2|"→"v3|"`).
+1. Nhận xác nhận đóng `Ca 306–306b` từ `oz-kiem-dinh` trên live `65be296b5` (`index-DFoqw4zR.js`).
+2. Rà/vá P1 các PR Wave 20–35 đang chặn (`#779`, `#791`, `#792`, `#820`, `#828`, `#837`, `#846`, `#880`, `#889`, `#898`, `#914`, `#923`, `#930`, `#934`, `#942`).
+3. Kiểm toán & dọn dẹp `#941`, `#943`, `#944` (`v15.0`), `#945` và rà soát `Times-New-Roman` trong `scripts/publish_bat_tu_thuc_chung_pdf.py:73`.
