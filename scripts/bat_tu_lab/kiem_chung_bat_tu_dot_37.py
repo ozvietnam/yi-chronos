@@ -3,9 +3,9 @@
 Kiểm toán thực chứng `2` mô-đun còn lại chưa soát sách (`phu_uc_route`, `nguyen_luu_trace`):
 - TN81: Quét **CHÍNH XÁC** toàn bộ **`518.400` bộ Bát Tự hợp lệ** (kèm kiểm đồng nhất `200/200`
   với gọi trực tiếp `route_phu_uc` & `trace_nguyen_luu`):
-  1. `phu_uc_route` (`8` lộ trình): tỷ lệ `nhược` / `vượng` / `trung_hòa`, phân bố `8` lộ trình,
-     số bộ rơi vào nhánh mặc định `PATH_NHUOC_TAI_KHAC_AN` dù `tai <= 2,0` (thậm chí `tai == 0`),
-     và tỷ lệ trùng lặp phần tử trong `dung_than_elements` / `ky_than_elements` (vd `["mộc", "mộc"]`).
+  1. `phu_uc_route` (`9` lộ trình định tuyến sau `#917`: `8` trong `ALL_PATHS` + nhánh dự phòng trung tính
+     `PATH_NHUOC_THIEU_TRO`): tỷ lệ `nhược` / `vượng` / `trung_hòa`, phân bố `9` lộ trình, số bộ rơi vào
+     `PATH_NHUOC_THIEU_TRO` dù `tai <= 2,0` (thậm chí `tai == 0`), và tỷ lệ trùng lặp phần tử (`0%` sau `#917`+`#922`).
   2. `nguyen_luu_trace`: phân bố điểm `cat_hung_score` (`8.5 / 7.0 / 5.0 / 4.0`), độ dài chuỗi
      `luu_chain` (`1..5`), tỷ lệ tắc mạch (`blocked_el`), và tỷ lệ `diem_dich_la_hi_than`.
 - TN82: Đối chiếu ngoại bộ trên **`386` / `219` dòng *Trích Thiên Tủy*** và trọn **`61` lá
@@ -42,11 +42,13 @@ from engine.bat_tu.phu_uc_route import (
     PATH_NHUOC_QUAN_VUONG,
     PATH_NHUOC_TAI_KHAC_AN,
     PATH_NHUOC_TAI_NHIEU_AN_MANH,
+    PATH_NHUOC_THIEU_TRO,
     PATH_NHUOC_THUC_THUONG_TIET,
     PATH_TRUNG_HOA,
     PATH_VUONG_AN_DANG_TIET,
     PATH_VUONG_TAI_QUAN_LO,
     PATH_VUONG_TY_KIEP_NHIEU,
+    resolve_thap_than_element,
     route_phu_uc,
 )
 from engine.bat_tu.thong_can import THONG_CAN_TABLE
@@ -82,20 +84,10 @@ def _pillars_full(p_raw: dict[str, dict[str, str]]) -> dict[str, dict[str, Any]]
     }
 
 
-def _resolve_path_els(path: dict, rel: dict[str, str], field: str) -> list[str]:
-    out = []
-    for tok in path[field]:
-        if "Tỷ" in tok or "Kiếp" in tok:
-            out.append(rel["tỷ"])
-        elif "Ấn" in tok or "Kiêu" in tok:
-            out.append(rel["ấn"])
-        elif "Tài" in tok:
-            out.append(rel["tài"])
-        elif "Quan" in tok or "Sát" in tok:
-            out.append(rel["quan_sát"])
-        elif "Thực" in tok or "Thương" in tok:
-            out.append(rel["thực_thương"])
-    return out
+def _resolve_dedup_path_els(path: dict, dm_el: str, field: str) -> list[str]:
+    """Dùng chung resolve_thap_than_element & khử trùng giống route_phu_uc()."""
+    raw = [resolve_thap_than_element(tok, dm_el) for tok in path[field]]
+    return list(dict.fromkeys(e for e in raw if e))
 
 
 def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
@@ -143,34 +135,43 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
         tc_score_tbl.append(tuple(row))
 
     # Precompute dung/ky element sets (as int bitmasks & has_dup flags) per (dm_el_i, path_idx)
-    # Path indices 0..7
+    # Path indices 0..8 (bao gồm nhánh dự phòng trung tính PATH_NHUOC_THIEU_TRO từ #917)
     paths_list = (
         PATH_NHUOC_QUAN_VUONG,       # 0
         PATH_NHUOC_TAI_KHAC_AN,      # 1
-        PATH_NHUOC_TAI_NHIEU_AN_MANH,# 2
+        PATH_NHUOC_TAI_NHIEU_AN_MANH,  # 2
         PATH_NHUOC_THUC_THUONG_TIET, # 3
         PATH_VUONG_AN_DANG_TIET,     # 4
         PATH_VUONG_TY_KIEP_NHIEU,    # 5
         PATH_VUONG_TAI_QUAN_LO,      # 6
         PATH_TRUNG_HOA,              # 7
+        PATH_NHUOC_THIEU_TRO,        # 8
     )
     path_ids = tuple(p["path_id"] for p in paths_list)
     dung_mask_tbl = []
+    ky_mask_tbl = []
     dung_dup_tbl = []
     ky_dup_tbl = []
-    for ei, el in enumerate(FIVE_ELEMENTS):
-        rel = ELEMENT_RELATION[el]
-        dm_l = []; dd_l = []; kd_l = []
+    for _ei, el in enumerate(FIVE_ELEMENTS):
+        dm_l = []
+        km_l = []
+        dd_l = []
+        kd_l = []
         for p in paths_list:
-            de = _resolve_path_els(p, rel, "dung_than")
-            ke = _resolve_path_els(p, rel, "ky_than")
+            de = _resolve_dedup_path_els(p, el, "dung_than")
+            ke = _resolve_dedup_path_els(p, el, "ky_than")
             m = 0
             for x in de:
                 m |= (1 << _EL_IDX[x])
+            km = 0
+            for x in ke:
+                km |= (1 << _EL_IDX[x])
             dm_l.append(m)
+            km_l.append(km)
             dd_l.append(1 if len(de) != len(set(de)) else 0)
             kd_l.append(1 if len(ke) != len(set(ke)) else 0)
         dung_mask_tbl.append(tuple(dm_l))
+        ky_mask_tbl.append(tuple(km_l))
         dung_dup_tbl.append(tuple(dd_l))
         ky_dup_tbl.append(tuple(kd_l))
 
@@ -193,24 +194,34 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
     # Precompute 720 (year, month) & 72 (day, hour) per ds
     ym_data = []
     for ys, yb in year_pairs:
-        y_se = stem_el_i[ys]; y_be = branch_el_i[yb]
+        y_se = stem_el_i[ys]
+        y_be = branch_el_i[yb]
         yc = [0, 0, 0, 0, 0]
-        yc[y_se] += 1; yc[y_be] += 1
+        yc[y_se] += 1
+        yc[y_be] += 1
         for ms, mb in month_by_ys[ys]:
-            m_se = stem_el_i[ms]; m_be = branch_el_i[mb]
-            c = list(yc); c[m_se] += 1; c[m_be] += 1
+            m_se = stem_el_i[ms]
+            m_be = branch_el_i[mb]
+            c = list(yc)
+            c[m_se] += 1
+            c[m_be] += 1
             ym_data.append((ys, yb, ms, mb, y_se, y_be, m_se, m_be, c[0], c[1], c[2], c[3], c[4]))
     assert len(ym_data) == 720
 
     dh_by_ds: dict[int, list[tuple]] = {ds: [] for ds in range(10)}
     for ds, db in day_pairs:
-        d_se = stem_el_i[ds]; d_be = branch_el_i[db]
+        d_se = stem_el_i[ds]
+        d_be = branch_el_i[db]
         dc = [0, 0, 0, 0, 0]
-        dc[d_se] += 1; dc[d_be] += 1
+        dc[d_se] += 1
+        dc[d_be] += 1
         t_d = tc_score_tbl[ds][db]
         for hs, hb in hour_by_ds[ds]:
-            h_se = stem_el_i[hs]; h_be = branch_el_i[hb]
-            c = list(dc); c[h_se] += 1; c[h_be] += 1
+            h_se = stem_el_i[hs]
+            h_be = branch_el_i[hb]
+            c = list(dc)
+            c[h_se] += 1
+            c[h_be] += 1
             dh_by_ds[ds].append((db, hs, hb, d_se, d_be, h_se, h_be, t_d + tc_score_tbl[ds][hb], c[0], c[1], c[2], c[3], c[4]))
     assert sum(len(v) for v in dh_by_ds.values()) == 720
 
@@ -244,14 +255,18 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
         ym_rows = []
         for (ys, yb, ms, mb, y_se, y_be, m_se, m_be, c0, c1, c2, c3, c4) in ym_data:
             p = [0.0, 0.0, 0.0, 0.0, 0.0]
-            p[lut[y_se]] += 1.0; p[lut[m_se]] += 1.0
-            p[lut[y_be]] += 0.7; p[lut[m_be]] += 0.7
+            p[lut[y_se]] += 1.0
+            p[lut[m_se]] += 1.0
+            p[lut[y_be]] += 0.7
+            p[lut[m_be]] += 0.7
             ym_rows.append((t_row[yb] + t_row[mb], p[0], p[1], p[2], p[3], p[4], c0, c1, c2, c3, c4))
 
         dh_rows = []
         for (db, hs, hb, d_se, d_be, h_se, h_be, t_dh, c0, c1, c2, c3, c4) in dh_by_ds[ds]:
             p = [0.0, 0.0, 0.0, 0.0, 0.0]
-            p[lut[h_se]] += 1.0; p[lut[d_be]] += 0.7; p[lut[h_be]] += 0.7
+            p[lut[h_se]] += 1.0
+            p[lut[d_be]] += 0.7
+            p[lut[h_be]] += 0.7
             dh_rows.append((t_dh, p[0], p[1], p[2], p[3], p[4], c0, c1, c2, c3, c4))
 
         for (y_tc, yp0, yp1, yp2, yp3, yp4, yc0, yc1, yc2, yc3, yc4) in ym_rows:
@@ -286,7 +301,7 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
                     elif thuc > 1.5:
                         pi = 3
                     else:
-                        pi = 1
+                        pi = 8  # PATH_NHUOC_THIEU_TRO (nhánh dự phòng trung tính sau #917)
                         fallback_tai_le2 += 1
                         if tai == 0.0:
                             fallback_tai_zero += 1
@@ -319,10 +334,18 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
                 # stable argmax over ("mộc","hỏa","thổ","kim","thủy")
                 ng = n0
                 best_v = ec[n0]
-                if ec[n1] > best_v: ng = n1; best_v = ec[n1]
-                if ec[n2] > best_v: ng = n2; best_v = ec[n2]
-                if ec[n3] > best_v: ng = n3; best_v = ec[n3]
-                if ec[n4] > best_v: ng = n4; best_v = ec[n4]
+                if ec[n1] > best_v:
+                    ng = n1
+                    best_v = ec[n1]
+                if ec[n2] > best_v:
+                    ng = n2
+                    best_v = ec[n2]
+                if ec[n3] > best_v:
+                    ng = n3
+                    best_v = ec[n3]
+                if ec[n4] > best_v:
+                    ng = n4
+                    best_v = ec[n4]
 
                 cur = ng
                 clen = 1
@@ -398,22 +421,59 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
         for b_i in (yb, mb, db, hb):
             fp[lut[branch_el_i[b_i]]] += 0.7
         tai, quan, thuc, an, ty = fp
-        pho = an + ty; kt = tai + quan + thuc; tot_s = tc + pho * 1.2
+        pho = an + ty
+        kt = tai + quan + thuc
+        tot_s = tc + pho * 1.2
         f_st = "nhược" if (tot_s < 3.0 or tc < 1.0 or (kt > pho + 2.0 and tc < 4.0)) else ("vượng" if (tot_s > 7.0 and pho > kt) else "trung_hòa")
         assert pu.strength_tag == f_st
+        if f_st == "nhược":
+            f_pi = 0 if (quan > 2.0 and quan >= tai) else ((1 if an < 1.0 else 2) if tai > 2.0 else (3 if thuc > 1.5 else 8))
+        elif f_st == "vượng":
+            f_pi = 4 if an > 2.5 else (5 if (ty > 2.5 and (tai + quan) < 1.5) else 6)
+        else:
+            f_pi = 7
+        assert pu.path_id == path_ids[f_pi]
+        dm_set = {FIVE_ELEMENTS[i] for i in range(5) if dung_mask_tbl[d_el][f_pi] & (1 << i)}
+        km_set = {FIVE_ELEMENTS[i] for i in range(5) if ky_mask_tbl[d_el][f_pi] & (1 << i)}
+        assert set(pu.dung_than_elements) == dm_set
+        assert set(pu.ky_than_elements) == km_set
+        assert len(pu.dung_than_elements) == len(set(pu.dung_than_elements))
+        assert len(pu.ky_than_elements) == len(set(pu.ky_than_elements))
         # Recompute nl
         ec = [0, 0, 0, 0, 0]
-        for s_i in (ys, ms, ds, hs): ec[stem_el_i[s_i]] += 1
-        for b_i in (yb, mb, db, hb): ec[branch_el_i[b_i]] += 1
+        for s_i in (ys, ms, ds, hs):
+            ec[stem_el_i[s_i]] += 1
+        for b_i in (yb, mb, db, hb):
+            ec[branch_el_i[b_i]] += 1
         ng = max(nl_order_idx, key=lambda i: ec[i])
         assert nl.nguyen_element == FIVE_ELEMENTS[ng]
-        cur = ng; cl = 1
+        cur = ng
+        cl = 1
+        f_blocked = False
         for _k in range(5):
             nxt = _SHENG_I[cur]
-            if nxt == ng or ec[nxt] == 0:
+            if nxt == ng or cl >= 5:
                 break
-            cur = nxt; cl += 1
+            if ec[nxt] > 0:
+                cur = nxt
+                cl += 1
+            else:
+                f_blocked = True
+                break
         assert len(nl.luu_chain) == cl and nl.diem_dich == FIVE_ELEMENTS[cur]
+        t_m_cuong, t_m_tai, t_m_sat, t_m_vuong = tong_masks[d_el]
+        if an + ty >= 4.5 and an >= 2.0 and ty >= 2.0 and kt <= 2.0:
+            f_hi_mask = t_m_cuong
+        elif tc < 1.5 and tai >= 3.5 and tai > quan and an < 1.5:
+            f_hi_mask = t_m_tai
+        elif tc < 1.5 and quan >= 3.5 and quan > tai and an < 2.0:
+            f_hi_mask = t_m_sat
+        elif ty >= 3.5 and tai < 1.0 and quan < 1.0 and an < 2.5:
+            f_hi_mask = t_m_vuong
+        else:
+            f_hi_mask = dung_mask_tbl[d_el][f_pi]
+        f_sc = 8.5 if (f_hi_mask & (1 << cur)) else (7.0 if cur == d_el else (4.0 if f_blocked else 5.0))
+        assert nl.cat_hung_score == f_sc
 
     return {
         "total_charts": total,
@@ -427,17 +487,20 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
                 path_ids[i]: {"count": pu_path[i], "pct": _pct(pu_path[i], total)}
                 for i in range(len(path_ids))
             },
-            "fallback_nhuoc_tai_khac_an_when_tai_le_2": {
+            "fallback_nhuoc_thieu_tro": {
                 "count": fallback_tai_le2,
                 "pct_of_all": _pct(fallback_tai_le2, total),
                 "tai_exactly_zero_count": fallback_tai_zero,
                 "tai_exactly_zero_pct_of_all": _pct(fallback_tai_zero, total),
+                "note": "Đã tách sang PATH_NHUOC_THIEU_TRO từ #917 (không còn gán nhầm vào NHƯỢC_TÀI_TRÙNG_ĐIỆP_ẤN_BỊ_KHẮC).",
             },
             "duplicate_elements_bug": {
                 "dung_than_has_dup": {"count": dung_dup_cnt, "pct": _pct(dung_dup_cnt, total)},
                 "ky_than_has_dup": {"count": ky_dup_cnt, "pct": _pct(ky_dup_cnt, total)},
+                "note": "Đã khử trùng từ #917 và dùng chung resolve_thap_than_element() từ #922.",
             },
             "n_paths_defined": len(ALL_PATHS),
+            "n_paths_routed": len(paths_list),
         },
         "nguyen_luu_trace": {
             "score_distribution": {
@@ -458,7 +521,7 @@ def _enumerate_518400_phu_uc_nl() -> dict[str, Any]:
                 {"pattern": k, "count": v, "pct": _pct(v, total)}
                 for k, v in nl_pat.most_common(6)
             ],
-            "docstring_hygiene_note": "Chú thích đầu nguyen_luu_trace.py còn ghi 4 trụ ví dụ cá nhân (nên thay bằng ví dụ cổ thư công cộng ở PR dọn vệ sinh riêng).",
+            "docstring_hygiene_note": "Đã dọn ví dụ cá nhân trong chú thích đầu nguyen_luu_trace.py từ #917 (chỉ còn ví dụ giả lập tổng quát).",
         },
         "parity_checked_charts": 200,
     }
