@@ -1717,10 +1717,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
+            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 6 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 7 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
               <span class="nt-pdf-sub">Song ngữ Hán–Việt · 11 mục dẫn đọc &amp; phản biện</span>
@@ -1732,6 +1732,10 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Ngọc Quản Chiếu Thần Cục</span>
               <span class="nt-pdf-sub">27 tr A5 · Song ngữ 12 chương Tứ Khố Toàn Thư</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-nguyet-ba-dong-trung-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Nguyệt Ba Đỗng Trung Ký</span>
+              <span class="nt-pdf-sub">13 tr A5 · Cửu Thành, Thanh Âm &amp; Bảy tấc mặt</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
