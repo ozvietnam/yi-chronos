@@ -857,6 +857,10 @@ describe("NhanTuongPanel", () => {
     expect(whorlDrawer).not.toBeNull();
     expect(whorlDrawer.open).toBe(false);
     expect(whorlDrawer.textContent).toContain("27,35%");
+    const thanhAmDrawer = host.querySelector(".nt-thanh-am-drawer");
+    expect(thanhAmDrawer).not.toBeNull();
+    expect(thanhAmDrawer.open).toBe(false);
+    expect(thanhAmDrawer.textContent).toContain("Bản đồ Thanh × Âm");
     const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
     expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
   });

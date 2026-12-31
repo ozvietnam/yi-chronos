@@ -30,6 +30,7 @@ import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
 import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
 import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
 import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
+import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1389,6 +1390,14 @@ onBeforeUnmount(() => {
           <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
           <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
         </div>
+        <details class="nt-mini-details nt-thanh-am-drawer">
+          <summary>Bản đồ Thanh × Âm: luyện lực phát &amp; độ lắng cuối câu (Băng Giám, ch. 6)</summary>
+          <ThanhAmQuadrant
+            :thanh-score="voiceMetrics?.thanhScore ?? null"
+            :am-score="voiceMetrics?.amScore ?? null"
+            :has-live-measure="Boolean(voiceMetrics)"
+          />
+        </details>
         <div class="nt-grid-3">
           <label>
             Giọng nói hiện tại
