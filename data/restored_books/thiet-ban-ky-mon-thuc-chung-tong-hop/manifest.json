@@ -1,0 +1,15 @@
+{
+  "book_id": "thiet-ban-ky-mon-thuc-chung-tong-hop",
+  "title_vi": "Thiết Bản Thần Số & Kỳ Môn Độn Giáp — Tổng Tập Thực Chứng (v1.0)",
+  "author": "Viện Nghiên Cứu Thực Chứng · YI-Chronos",
+  "year": 2026,
+  "school": "thiet_ban",
+  "language_orig": "vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+  "paradigm": "Thực chứng tất định trên 18.767 điều văn Thiết Bản, 60 Hoa Giáp Khảo Khắc, 1.080 cục Kỳ Môn & lịch thiên văn JPL DE440s — không tiên tri cứng.",
+  "bytes_utf8": 33804,
+  "published_pdf": "data/published/thiet-ban-ky-mon-thuc-chung-tong-hop-v1.0.pdf"
+}
