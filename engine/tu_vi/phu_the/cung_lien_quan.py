@@ -220,12 +220,12 @@ def build_cross_reference(
         if "Văn Khúc" in (ps["phu_tinh"] or []) and _has_hoa(la_so, "Văn Khúc", "Kỵ"):
             canh_bao_cross.append(
                 "⚠ Văn Khúc Hóa Kỵ tại Phúc Đức → sách Trung Châu §5.3: "
-                "rắc rối tình cảm cross-bind Phu Thê (đặc biệt nữ mệnh)"
+                "rắc rối tình cảm liên cung Phu Thê (đặc biệt nữ mệnh)"
             )
         if {"Địa Không", "Địa Kiếp"} & set(ps["sat_tinh"]):
             canh_bao_cross.append(
                 "⚠ Có Địa Không/Kiếp tại Phúc Đức → sách: đả kích tinh thần, "
-                "tâm lý hôn nhân bị ảnh hưởng (cross-bind Phu Thê)"
+                "tâm lý hôn nhân bị ảnh hưởng (liên cung Phu Thê)"
             )
 
         out["cung_phuc_duc"] = {
@@ -240,7 +240,7 @@ def build_cross_reference(
             "canh_bao_cross": canh_bao_cross,
             "note": (
                 "Phúc Đức = đạo lý hôn nhân + tâm lý + phước báu vợ chồng. "
-                "Sách Trung Châu §5.3.6 nói: 'Phúc Đức × Phu Thê là cặp cross-bind "
+                "Sách Trung Châu §5.3.6 nói: 'Phúc Đức × Phu Thê là cặp liên cung "
                 "QUAN TRỌNG NHẤT' — phải xem kèm KHÔNG được bỏ."
             ),
         }
