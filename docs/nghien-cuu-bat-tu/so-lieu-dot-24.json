@@ -85,7 +85,10 @@
       "charts": 140472,
       "pct": 27.1
     },
-    "naive_uniform_ngu_hop_pct": 46.86,
+    "iid_uniform_4_stems_count": 4630,
+    "iid_uniform_4_stems_pct": 46.3,
+    "pair_independence_approx_pct": 46.86,
+    "shift_vs_iid_pp": -0.01,
     "thuan_duong_4_stems": {
       "charts": 32400,
       "pct": 6.25
