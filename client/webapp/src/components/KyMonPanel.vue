@@ -701,7 +701,7 @@ const catHungClass = (label) => {
           <span class="km-source-note">{{ wiki.source_book.restoration_status }}</span>
         </p>
         <p class="km-source-paradigm">
-          <em>{{ wiki.source_book.paradigm_alignment }}</em>
+          <em>{{ wiki.source_book.goc_nhin_dong_dieu }}</em>
         </p>
       </div>
 

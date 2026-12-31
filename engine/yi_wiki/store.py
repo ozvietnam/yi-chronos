@@ -222,6 +222,10 @@ def _dec(s, default=None):
 
 _STRICT_DEV_TRIGGERS = (
     "iron rule",
+    "bookflow",
+    "master-apprentice",
+    "q3 v1.12",
+    "not-final",
     "cross-link",
     "commit message",
     "founder_",
@@ -396,6 +400,10 @@ def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
                 continue
         if isinstance(row.get("topic"), str) and _has_dev_trigger(row["topic"]):
             row["topic"] = clean_public_passage_text(row["topic"])
+        if isinstance(row.get("summary_50w"), str) and _has_dev_trigger(row["summary_50w"]):
+            row["summary_50w"] = clean_public_passage_text(row["summary_50w"])
+        if row.get("concepts_mentioned") is not None:
+            row["concepts_mentioned"] = _clean_json_str_list(row["concepts_mentioned"])
         out.append(row)
         if len(out) >= limit:
             break

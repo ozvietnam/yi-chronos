@@ -540,7 +540,10 @@ def active_ruleset() -> dict[str, str]:
 
 @app.post("/calculate")
 def calculate(request: CalculateRequest) -> dict[str, object]:
-    state = calculate_chronos_state(request.datetime_local, request.timezone)
+    try:
+        state = calculate_chronos_state(request.datetime_local, request.timezone)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không hợp lệ.")
     yi = _derive_hexagram_state(state)
     hexagram = yi["hexagram"]
     transformed = yi["transformed_hexagram"]
@@ -1245,7 +1248,10 @@ def yi_narrative(
     timezone: str = "Asia/Ho_Chi_Minh",
 ) -> dict[str, object]:
     """6-hexagram timeline narrative for the given moment (Mai Hoa NNTT)."""
-    state = calculate_chronos_state(datetime_local, timezone)
+    try:
+        state = calculate_chronos_state(datetime_local, timezone)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không hợp lệ.")
     n = build_narrative(state)
     return {
         "timezone": timezone,
@@ -2953,7 +2959,18 @@ def ky_mon_wiki() -> dict[str, object]:
     """Return full KMDG wiki — categories: cung, mon, tinh, than, structure, to_su."""
     from engine.ky_mon import WIKI
 
-    return {"status": "ok", "wiki": WIKI}
+    def _clean_kmdg(obj):
+        if isinstance(obj, dict):
+            out = {}
+            for k, v in obj.items():
+                nk = "goc_nhin" if k == "paradigm" else ("goc_nhin_dong_dieu" if k == "paradigm_alignment" else k)
+                out[nk] = _clean_kmdg(v)
+            return out
+        if isinstance(obj, list):
+            return [_clean_kmdg(x) for x in obj]
+        return obj
+
+    return {"status": "ok", "wiki": _clean_kmdg(WIKI)}
 
 
 @app.get("/api/ky-mon/tasks")
@@ -5649,6 +5666,7 @@ def yi_wiki_list_authors() -> dict:
     """List toàn bộ Author trong lineage 5-tier."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import _clean_json_str_list, clean_public_concept_note
     s = get_store()
     authors = s.list_authors()
     out = []
@@ -5662,9 +5680,9 @@ def yi_wiki_list_authors() -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
-            "foundational_axioms": a.foundational_axioms,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
         })
     return {"status": "ok", "authors": out}
 
@@ -5674,10 +5692,12 @@ def yi_wiki_get_author(author_id: int) -> dict:
     """Detail 1 author + works + methods + passages."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
     s = get_store()
     a = s.get_author(author_id)
     if not a:
         return {"status": "error", "message": "author not found"}
+    p_rows = s.list_passages(author_id=author_id)
     return {
         "status": "ok",
         "author": {
@@ -5689,21 +5709,31 @@ def yi_wiki_get_author(author_id: int) -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
-            "foundational_axioms": a.foundational_axioms,
-            "hermeneutic_style": a.hermeneutic_style,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
+            "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
         },
-        "works": s.list_works(author_id),
+        "works": [
+            {**w, "notes": clean_public_concept_note(w.get("notes"))}
+            if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+            for w in s.list_works(author_id)
+        ],
         "methods": s.list_methods(author_id),
-        "passages": s.list_passages(author_id=author_id),
+        "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
 
 
 @app.get("/api/yi-wiki/works")
 def yi_wiki_list_works(author_id: int | None = None) -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "works": get_store().list_works(author_id)}
+    from engine.yi_wiki.store import clean_public_concept_note
+    works = [
+        {**w, "notes": clean_public_concept_note(w.get("notes"))}
+        if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+        for w in get_store().list_works(author_id)
+    ]
+    return {"status": "ok", "works": works}
 
 
 @app.get("/api/yi-wiki/methods")
@@ -5716,9 +5746,9 @@ def yi_wiki_list_methods(author_id: int | None = None) -> dict:
 def yi_wiki_list_passages(author_id: int | None = None,
                           corpus_id: str | None = None) -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok",
-            "passages": get_store().list_passages(author_id=author_id,
-                                                   corpus_id=corpus_id)}
+    from engine.yi_wiki.store import _clean_public_passage_rows
+    p_rows = get_store().list_passages(author_id=author_id, corpus_id=corpus_id)
+    return {"status": "ok", "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows))}
 
 
 @app.get("/api/yi-wiki/concepts")
@@ -6902,6 +6932,7 @@ def yi_wiki_lineage() -> dict:
     """Group authors theo tier để render lineage tree."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import clean_public_concept_note
     s = get_store()
     authors = s.list_authors()
     groups: dict[int, list[dict]] = {i: [] for i in range(6)}
@@ -6913,8 +6944,8 @@ def yi_wiki_lineage() -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
         })
     return {
         "status": "ok",
@@ -8666,13 +8697,18 @@ def yi_user_my_vip(request: Request) -> dict:
     from api.auth import get_current_user
     from engine.subscriptions import list_user_subscriptions, list_features
     user = get_current_user(request)
+    is_admin = bool(user and user.get("role") in ("owner", "admin"))
+    catalog = [
+        f if is_admin else {k: v for k, v in f.items() if k != "cost_estimate_usd"}
+        for f in list_features()
+    ]
     if not user:
-        return {"status": "ok", "subscriptions": [], "catalog": list_features(), "user_role": None}
+        return {"status": "ok", "subscriptions": [], "catalog": catalog, "user_role": None}
     subs = list_user_subscriptions(user["user_id"])
     return {
         "status": "ok",
         "subscriptions": subs,
-        "catalog": list_features(),
+        "catalog": catalog,
         "user_role": user.get("role"),
         "user_id": user.get("user_id"),
     }
