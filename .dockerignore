@@ -124,7 +124,7 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 55 ấn phẩm PDF công cộng (~25,67 MB, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 59 ấn phẩm PDF công cộng (~25,87 MB, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/balliett-philosophy-of-numbers-v2.0.pdf
@@ -136,6 +136,7 @@ data/published/*
 !data/published/dao-tang-tu-vi-dau-so-v1.0.pdf
 !data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf
 !data/published/hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf
+!data/published/hiep-ky-than-sat-nghi-ky-v1.0.pdf
 !data/published/hoai-nam-tu-tu-thien-v1.0.pdf
 !data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf
 !data/published/hoang-de-81-nan-kinh-v1.0.pdf
@@ -150,12 +151,15 @@ data/published/*
 !data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf
 !data/published/linh-ky-kinh-125-que-v1.0.pdf
 !data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf
+!data/published/luc-nham-dai-toan-quyen-3-4-v1.0.pdf
+!data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf
 !data/published/nghi-long-kinh-thap-van-v1.0.pdf
 !data/published/ngu-hanh-dai-nghia-v1.0.pdf
 !data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf
 !data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
 !data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf
 !data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf
+!data/published/nhan-tuong-duchenne-1862-v1.0.pdf
 !data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
 !data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
