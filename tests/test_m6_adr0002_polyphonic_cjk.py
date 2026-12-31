@@ -118,7 +118,17 @@ def test_adr0002_tan_bien_guard_missing_file_is_safe(tmp_path: Path):
 
 def test_cjk_search_unified_with_sqlite_and_campbell_block(tmp_path: Path):
     db = _make_sample_wiki_db(tmp_path / "wiki.sqlite3")
-    res = cjk_search.search_cjk_unified("用神", limit=10, db_path=db)
+    # Mặc định fail-closed: không mở passages/tabular_verses khi không truyền include_private_passages=True.
+    res_pub = cjk_search.search_cjk_unified("用神", limit=10, db_path=db)
+    assert res_pub["sources_available"] == {
+        "lexicon_4col": True,
+        "passages": False,
+        "tabular_verses": False,
+    }
+    assert res_pub["counts"]["passages"] == 0
+    assert res_pub["counts"]["tabular_verses"] == 0
+
+    res = cjk_search.search_cjk_unified("用神", limit=10, db_path=db, include_private_passages=True)
     assert res["is_cjk"] is True
     assert res["sources_available"] == {
         "lexicon_4col": True,
@@ -132,9 +142,26 @@ def test_cjk_search_unified_with_sqlite_and_campbell_block(tmp_path: Path):
     assert "your-days-are-numbered" not in dumped
 
 
+def test_cjk_search_blocks_campbell_in_real_lexicon_fields(monkeypatch, tmp_path: Path):
+    monkeypatch.setattr(
+        cjk_search,
+        "search_lexicon_4col",
+        lambda **_kw: {
+            "items": [
+                {"han_co": "數", "viet_han_viet": "Số", "viet_giai_nghia": "Hợp lệ PD"},
+                {"han_co": "占", "viet_giai_nghia": "Trích Campbell 1931"},
+                {"han_co": "命", "false_friend_vi": "your-days-are-numbered"},
+                {"han_co": "卜", "source_origin": "campbell-archive"},
+            ]
+        },
+    )
+    res = cjk_search.search_cjk_unified("數", limit=10, db_path=tmp_path / "missing.sqlite3")
+    assert [x["han_co"] for x in res["lexicon_items"]] == ["數"]
+
+
 def test_cjk_search_graceful_without_db_and_sql_injection_safe(tmp_path: Path):
     missing_db = tmp_path / "nonexistent.sqlite3"
-    res = cjk_search.search_cjk_unified("用神", limit=5, db_path=missing_db)
+    res = cjk_search.search_cjk_unified("用神", limit=5, db_path=missing_db, include_private_passages=True)
     assert res["sources_available"]["lexicon_4col"] is True
     assert res["sources_available"]["passages"] is False
     assert res["sources_available"]["tabular_verses"] is False
@@ -142,7 +169,7 @@ def test_cjk_search_graceful_without_db_and_sql_injection_safe(tmp_path: Path):
     assert res["counts"]["tabular_verses"] == 0
 
     db = _make_sample_wiki_db(tmp_path / "wiki2.sqlite3")
-    inj = cjk_search.search_cjk_unified("' OR 1=1 --", limit=5, db_path=db)
+    inj = cjk_search.search_cjk_unified("' OR 1=1 --", limit=5, db_path=db, include_private_passages=True)
     assert inj["counts"]["passages"] == 0
     assert inj["counts"]["tabular_verses"] == 0
 
@@ -173,7 +200,7 @@ def test_cjk_search_cleans_iron_rule_and_paradigm_in_passages(tmp_path: Path):
     conn.commit()
     conn.close()
 
-    res = cjk_search.search_cjk_unified("Mông", limit=10, db_path=db)
+    res = cjk_search.search_cjk_unified("Mông", limit=10, db_path=db, include_private_passages=True)
     assert res["counts"]["passages"] == 1
     p = res["passages"][0]
     assert "Iron Rule" not in p["excerpt_zh"]
@@ -181,12 +208,12 @@ def test_cjk_search_cleans_iron_rule_and_paradigm_in_passages(tmp_path: Path):
     assert "Master-Apprentice" not in p["excerpt_zh"]
     assert "Quẻ Mông." in p["excerpt_zh"]
 
-    res2 = cjk_search.search_cjk_unified("paradigm", limit=10, db_path=db)
+    res2 = cjk_search.search_cjk_unified("paradigm", limit=10, db_path=db, include_private_passages=True)
     assert res2["counts"]["passages"] == 2
     assert all("paradigm" not in row["excerpt_zh"].lower() for row in res2["passages"])
     assert any("— Trình Di" in row["excerpt_zh"] for row in res2["passages"])
 
-    res3 = cjk_search.search_cjk_unified("Iron Rule", limit=10, db_path=db)
+    res3 = cjk_search.search_cjk_unified("Iron Rule", limit=10, db_path=db, include_private_passages=True)
     assert res3["counts"]["passages"] == 1
     assert "Iron Rule" not in res3["passages"][0]["excerpt_zh"]
 
@@ -277,10 +304,32 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert r_guard.status_code == 200
     assert r_guard.json()["benh_nang_count"] == 103
 
-    r_cjk = client.get("/api/wiki-12-tang/cjk-search?q=用神&limit=5")
+    # Khách ẩn danh, user thường, hoặc lỗi xác thực đều fail-closed (0 passages / 0 tabular_verses).
+    from unittest.mock import patch
+
+    for auth_patch in (
+        patch("api.auth.get_current_user", return_value=None),
+        patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}),
+        patch("api.auth.get_current_user", side_effect=RuntimeError("auth down")),
+    ):
+        with auth_patch:
+            r_pub = client.get("/api/wiki-12-tang/cjk-search?q=用神&limit=5")
+        assert r_pub.status_code == 200
+        body = r_pub.json()
+        assert body["passages"] == [] and body["tabular_verses"] == []
+        assert body["counts"]["passages"] == 0 and body["counts"]["tabular_verses"] == 0
+        assert body["sources_available"]["passages"] is False
+        assert body["sources_available"]["tabular_verses"] is False
+        assert r_pub.headers.get("cache-control") == "private, no-store"
+        assert "Cookie" in (r_pub.headers.get("vary") or "")
+
+    with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+        r_cjk = client.get("/api/wiki-12-tang/cjk-search?q=用神&limit=5")
     assert r_cjk.status_code == 200
     assert r_cjk.json()["counts"]["passages"] == 1
     assert r_cjk.json()["counts"]["tabular_verses"] == 2
+    assert r_cjk.headers.get("cache-control") == "private, no-store"
+    assert "Cookie" in (r_cjk.headers.get("vary") or "")
 
     r_funnel = client.get("/api/admin/buoc/report?so_ngay=30")
     assert r_funnel.status_code == 200

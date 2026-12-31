@@ -603,4 +603,130 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(tcNote).toContain("văn hóa");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện lưu ý đối chiếu Điều hầu trung thực (tách TVH/CTBG, đủ mức nền & câu rào văn bản cổ)", async () => {
+    const baseNote = host.querySelector('[data-test="dieu-hau-base-rate-note"]')?.textContent || "";
+    expect(baseNote).toContain("518.400");
+    expect(baseNote).toContain("120 ô bảng Thiệu Vĩ Hoa");
+    expect(baseNote).toContain("55,45%");
+    expect(baseNote).toContain("98,02%");
+    expect(baseNote).toContain("436.320");
+    expect(baseNote).toContain("+0,62 điểm %");
+    expect(baseNote).toContain("+0,67 điểm %");
+    expect(baseNote).toContain("chưa phải bằng chứng nhân quả đời thực");
+    expect(baseNote).toContain("15/40 (37,50%)");
+    expect(baseNote).toContain("5/29");
+    expect(baseNote).toContain("17,24%");
+    expect(baseNote).not.toContain("tỷ số chênh 0,97");
+    expect(baseNote).not.toContain("p = 0,91");
+    expect(baseNote).not.toContain("Lưu ý lá cực vượng");
+    expect(baseNote).not.toContain("Lưu ý mùa Hạ");
+    expect(baseNote).not.toContain("Lưu ý mùa Đông");
+
+    const mountWith = async (pheMinh, thang) => {
+      const cloned = structuredClone(MAU.bat_tu_state);
+      cloned.ngu_hanh.day_master_assessment.ty_le_phe_minh = pheMinh;
+      cloned.dung_than.dieu_hau.thang = thang;
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+        const payload = String(url).endsWith("/api/bat-tu/cast")
+          ? { bat_tu_state: cloned }
+          : (duong ? DUONG[duong]() : {});
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const txt = h.querySelector('[data-test="dieu-hau-base-rate-note"]')?.textContent || "";
+      a.unmount();
+      h.remove();
+      return txt;
+    };
+
+    const extremeSummer = await mountWith(80.0, 4);
+    expect(extremeSummer).toContain("Lưu ý lá cực vượng");
+    expect(extremeSummer).toContain("80,0%");
+    expect(extremeSummer).toContain("60,00%");
+    expect(extremeSummer).toContain("69,41%");
+    expect(extremeSummer).toContain("Lưu ý mùa Hạ");
+    expect(extremeSummer).toContain("+14,12 điểm %");
+    expect(extremeSummer).toContain("8,33% ngẫu nhiên");
+
+    const winter = await mountWith(50.3, 10);
+    expect(winter).not.toContain("Lưu ý lá cực vượng");
+    expect(winter).toContain("Lưu ý mùa Đông");
+    expect(winter).toContain("+6,42 điểm %");
+    expect(winter).toContain("8,33% ngẫu nhiên");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
+
+  it("hiện lưu ý thực chứng Cách đặc biệt (4,83%) và chỗ sách để ngỏ (46,97%) đúng điều kiện", async () => {
+    const mountWith = async (patch) => {
+      const cloned = structuredClone(MAU.bat_tu_state);
+      Object.assign(cloned, patch(cloned));
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+        const payload = String(url).endsWith("/api/bat-tu/cast")
+          ? { bat_tu_state: cloned }
+          : (duong ? DUONG[duong]() : {});
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const res = {
+        sp: h.querySelector('[data-test="special-pattern-base-rate-note"]')?.textContent || "",
+        oc: h.querySelector('[data-test="cach-cuc-open-choice-note"]')?.textContent || "",
+      };
+      a.unmount();
+      h.remove();
+      return res;
+    };
+
+    const clean = await mountWith((c) => ({
+      extreme_pattern: null,
+      cach_cuc: { ...c.cach_cuc, thau: true, cung_lo: [] },
+    }));
+    expect(clean.sp).toBe("");
+    expect(clean.oc).toBe("");
+
+    const special = await mountWith((c) => ({
+      extreme_pattern: {
+        name: "Cách tòng tài",
+        essence: "Thử nghiệm cách đặc biệt.",
+        ten_khac: [],
+        nguon: "Thiệu Vĩ Hoa, tr. 373",
+        dieu_kien: [],
+        notes: "",
+      },
+      cach_cuc: { ...c.cach_cuc, thau: false, cung_lo: [] },
+    }));
+    expect(special.sp).toContain("7,87%");
+    expect(special.sp).toContain("1,73%");
+    expect(special.sp).toContain("2.296 / 47.490");
+    expect(special.sp).toContain("4,83%");
+    expect(special.oc).toContain("46,97%");
+    expect(special.oc).toContain("40,83%");
+    expect(special.oc).toContain("6,14%");
+
+    const cungLo = await mountWith((c) => ({
+      extreme_pattern: null,
+      cach_cuc: { ...c.cach_cuc, thau: true, cung_lo: [{ can: "Ất", cach: "Thiên Tài" }] },
+    }));
+    expect(cungLo.sp).toBe("");
+    expect(cungLo.oc).toContain("46,97%");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });

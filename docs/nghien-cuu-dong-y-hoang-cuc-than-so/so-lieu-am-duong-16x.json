@@ -1,0 +1,77 @@
+{
+  "schema_version": "dot196_am_duong_16x_v1",
+  "branch_temperature_partition": {
+    "warm_count_of_12": 8,
+    "cool_count_of_12": 4,
+    "warm_share_pct": 66.67,
+    "cool_share_pct": 33.33,
+    "warm_branches": [
+      "Sửu",
+      "Dần",
+      "Mão",
+      "Thìn",
+      "Tỵ",
+      "Ngọ",
+      "Mùi",
+      "Tuất"
+    ],
+    "cool_branches": [
+      "Tý",
+      "Thân",
+      "Dậu",
+      "Hợi"
+    ],
+    "includes_moc_in_warm": true
+  },
+  "nhiet_han_20736": {
+    "total_combos": 20736,
+    "counts": {
+      "cân bằng": 16384,
+      "thiên nhiệt (nóng)": 4096,
+      "thiên hàn (lạnh)": 256
+    },
+    "shares_pct": {
+      "cân bằng": 79.01,
+      "thiên nhiệt (nóng)": 19.75,
+      "thiên hàn (lạnh)": 1.23
+    },
+    "diff_distribution": {
+      "-4": 256,
+      "-2": 2048,
+      "0": 6144,
+      "2": 8192,
+      "4": 4096
+    },
+    "nhiet_over_han_ratio": 16.0,
+    "ignores_heavenly_stems": true
+  },
+  "am_duong_60_cycle_parity": {
+    "hoa_giap_same_parity_of_60": 60,
+    "valid_parity_patterns": 16,
+    "am_duong_pairs": {
+      "0-8": 1,
+      "2-6": 4,
+      "4-4": 6,
+      "6-2": 4,
+      "8-0": 1
+    },
+    "counts": {
+      "cân bằng": 6,
+      "thiên dương (dương thắng)": 5,
+      "thiên âm (âm thắng)": 5
+    },
+    "shares_pct": {
+      "cân bằng": 37.5,
+      "thiên dương (dương thắng)": 31.25,
+      "thiên âm (âm thắng)": 31.25
+    },
+    "biased_total_of_16": 10,
+    "biased_share_pct": 62.5,
+    "balanced_share_pct": 37.5
+  },
+  "summary_checks": {
+    "nhiet_pct": 19.75,
+    "han_pct": 1.23,
+    "can_bang_pct": 79.01
+  }
+}

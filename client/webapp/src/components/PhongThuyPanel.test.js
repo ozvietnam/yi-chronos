@@ -155,6 +155,12 @@ it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ
   expect(host.textContent).toContain("Đại Hải Thủy");
   expect(host.textContent).toContain("84,03%");
   expect(host.textContent).toContain("15,22%");
+  const note216k = host.querySelector('[data-test="xong-dat-216k-note"]');
+  expect(note216k?.textContent).toContain("216.000 bộ ba");
+  expect(note216k?.textContent).toContain("Nhâm Ngọ");
+  expect(note216k?.textContent).toContain("48/60");
+  expect(note216k?.textContent).toContain("38 cặp khách Tuất hình Mùi");
+  expect(note216k?.textContent).toContain("21 cặp phạm Trực Thái Tuế Mùi");
 });
 
 it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông báo khi không có tuổi khách", async () => {
@@ -167,6 +173,11 @@ it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông 
   expect(links).toEqual([
     {
       href: "/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
+    {
+      href: "/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf",
       target: "_blank",
       rel: "noopener noreferrer",
     },
@@ -390,14 +401,25 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,33%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,45%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("theo dị bản Lịch Vạn Sự");
+  const tet150Text = host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent || "";
+  expect(tet150Text).toContain("1901–2050");
+  expect(tet150Text).toContain("có cờ kỵ thấp hơn 4,33 lần");
+  expect(tet150Text).not.toContain("sạch cờ gấp 4,33");
+  expect(tet150Text).toContain("8,67%");
+  expect(tet150Text).toContain("91,33%");
+  expect(tet150Text).toContain("51,33%");
+  expect(tet150Text).toContain("2024–2031");
+  expect(tet150Text).toContain("theo tiêu chí Xuất hành");
 
   host.querySelector(".pt-btn-tet-pv").click();
   await flush();
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).not.toContain("*Hiệp Kỷ");
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Hiệp Kỷ Biện Phương Thư");
   expect(host.querySelector('[data-test="cung-phi-base-rate"]')?.textContent).toContain("55,56%");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("180 năm 1864–2043");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("47,22%");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("Tây Bắc");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("3 lần Nhị Ngũ giao gia");
 
   const xdTab = Array.from(host.querySelectorAll(".pt-tab")).find((el) => el.textContent.includes("Xông Đất"));
   expect(xdTab).toBeTruthy();
@@ -430,4 +452,11 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(note).toContain("10,00%");
   expect(note).toContain("31,37%");
   expect(note).toContain("5,75%");
+  expect(host.querySelector('a[href="/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf"]')?.textContent).toContain("Phong Thủy Thực Chứng v1.0");
+  const ptNote = host.querySelector('[data-test="duong-trach-phi-tinh-base-rate"]')?.textContent || "";
+  expect(ptNote).toContain("1864–2043");
+  expect(ptNote).toContain("2.160 đồ bàn tháng");
+  expect(ptNote).toContain("55,56%");
+  expect(ptNote).toContain("44,44%");
+  expect(ptNote).toContain("22,64%");
 });
