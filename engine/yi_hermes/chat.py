@@ -178,17 +178,33 @@ def _try_glossary_lookup(text: str) -> str | None:
     return None
 
 
+_MODULE_LABELS_VI: dict[str, str] = {
+    "bat_tu": "Bát Tự",
+    "tu_vi": "Tử Vi",
+    "luc_hao": "Lục Hào",
+    "ha_lac": "Hà Lạc",
+    "mai_hoa": "Mai Hoa",
+    "lien_hoa": "Liên Hoa",
+    "western": "Chiêm tinh Tây phương",
+    "shared": "Thuật ngữ chung",
+}
+
+
 def _format_term(term) -> str:
-    out = f"**{term.term_vi}**"
-    if term.term_zh:
-        out += f" ({term.term_zh})"
-    out += f" — *{term.module}*\n\n"
-    out += f"{term.short_def}\n\n"
-    out += f"{term.long_def}"
-    if term.example:
-        out += f"\n\n**Ví dụ:** {term.example}"
-    if term.see_also:
-        out += f"\n\n**Liên quan:** {', '.join(term.see_also)}"
+    from .glossary import clean_public_glossary_dict
+
+    d = clean_public_glossary_dict(term.to_dict())
+    module_label = _MODULE_LABELS_VI.get(d.get("module") or "", str(d.get("module") or ""))
+    out = f"**{d['term_vi']}**"
+    if d.get("term_zh"):
+        out += f" ({d['term_zh']})"
+    out += f" — *{module_label}*\n\n"
+    out += f"{d['short_def']}\n\n"
+    out += f"{d['long_def']}"
+    if d.get("example"):
+        out += f"\n\n**Ví dụ:** {d['example']}"
+    if d.get("see_also"):
+        out += f"\n\n**Liên quan:** {', '.join(d['see_also'])}"
     return out
 
 
