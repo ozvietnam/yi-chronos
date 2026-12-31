@@ -1,4 +1,4 @@
-"""Wave 44 — Quan Vat Ngoai Thien Dien Nghia 9Q (SKQS 807) & Luc Nham Dai Toan Q7-12 (SKQS 808)."""
+"""Wave 44 — Quan Vat Ngoai Thien Dien Nghia 9Q (SKQS 804) & Luc Nham Dai Toan Q7-12 (SKQS 808)."""
 from __future__ import annotations
 
 import json
@@ -229,6 +229,21 @@ def test_w44_domain_accuracy_and_scholarly_notes() -> None:
         "cung Trường Sinh của Nhật Can",
     ):
         assert req in lr, f"Missing corrected LR marker: {req}"
+    assert "Tập 804" in json.loads(
+        (_ROOT / "data" / "restored_books" / "ha-lac-quan-vat-ngoai-thien-dien-nghia-pd" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )["author"]
+    assert "807" not in json.loads(
+        (_ROOT / "data" / "restored_books" / "ha-lac-quan-vat-ngoai-thien-dien-nghia-pd" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )["author"]
+    assert "Tập 808" in json.loads(
+        (_ROOT / "data" / "restored_books" / "ky-mon-luc-nham-dai-toan-quyen-7-12-pd" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )["author"]
     assert "Thân·Dậu gặp Đinh Mã" not in lr
     assert "cách Thái Tuế trước 1 chi" not in lr
     assert "Thoái Khí" not in lr
