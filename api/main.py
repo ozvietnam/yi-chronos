@@ -4705,11 +4705,23 @@ def yi_library_restored_book_export_pdf(book_id: str):
     try:
         rendered = render_restored_book_pdf(book_id)
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=403,
+            detail=str(exc),
+            headers=_PRIVATE_VARY_HEADERS,
+        ) from exc
     except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+            headers={"Cache-Control": "no-store"},
+        ) from exc
     if rendered is None:
-        raise HTTPException(status_code=404, detail=f"Không tìm thấy sách: {book_id}")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy sách: {book_id}",
+            headers={"Cache-Control": "no-store"},
+        )
     pdf_bytes, filename = rendered
     return Response(
         content=pdf_bytes,
@@ -4717,6 +4729,7 @@ def yi_library_restored_book_export_pdf(book_id: str):
         headers={
             "Content-Disposition": f'attachment; filename="{filename}"',
             "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
         },
     )
 
