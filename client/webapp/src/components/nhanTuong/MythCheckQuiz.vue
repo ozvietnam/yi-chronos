@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Hai mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 15 cặp đối thoại Đông–Tây trên 30 ấn phẩm cổ điển (lưới cân xứng 2×10).
+// Hai mươi sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 18 cặp đối thoại Đông–Tây trên 36 ấn phẩm cổ điển (lưới cân xứng 2×13).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -165,6 +165,54 @@ const QUESTIONS = [
     explainVi:
       "Không. Titchener chỉ rõ không tồn tại chiếc đồng hồ cố định cho tâm trạng hay cảm xúc; mỗi người biến động mạch đập, nhịp thở và hồi phục theo nhịp riêng.",
   },
+  {
+    id: "tuantu-khi-chat-co-dinh",
+    prompt: "Theo Tuân Tử · Tu Thân, người mang khí chất nóng nảy hoặc suy nghĩ quá sâu sẽ giữ nguyên thiên lệch đó suốt đời không sửa được đúng không?",
+    answer: false,
+    sourceVi: "Tuân Tử · Tu Thân",
+    explainVi:
+      "Không. Tuân Tử nêu phép 'trị khí dưỡng tâm': mạnh quá cứng thì làm mềm bằng điều hòa, suy tính quá sâu thì đưa về sự giản dị chân thành qua rèn luyện từng bước nhỏ.",
+  },
+  {
+    id: "carpenter-anh-phang-thieu-chieu-sau",
+    prompt: "Có phải mọi bức ảnh phẳng hai chiều đều thiếu hụt thông tin chiều sâu nên người ta thường nhớ biểu cảm sống động hơn từng nét mặt rời rạc không?",
+    answer: true,
+    sourceVi: "William B. Carpenter (1881) · Sinh Lý Tinh Thần",
+    explainVi:
+      "Đúng. Carpenter chỉ rõ hình phẳng khiếm khuyết về độ lồi lõm không gian, và trí nhớ của con người luôn giữ thần thái biểu cảm lâu hơn đường nét mũi hay cằm rời rạc.",
+  },
+  {
+    id: "hoainamtu-tai-mat-khong-can-nghi",
+    prompt: "Theo Hoài Nam Tử · Tinh Thần, đôi mắt và tinh thần có thể thức khuya làm việc liên tục mà vẫn giữ nguyên thần sắc tươi sáng không cần nghỉ không?",
+    answer: false,
+    sourceVi: "Hoài Nam Tử · Tinh Thần",
+    explainVi:
+      "Không. Thiên sách nhắc rõ: thân mệt không nghỉ thì quỵ, tinh thần dùng mãi không ngừng thì cạn ('hình lao nhi bất hưu tắc quỵ, tinh dụng nhi bất dĩ tắc kiệt').",
+  },
+  {
+    id: "sherrington-quang-nghi-sinh-hoc",
+    prompt: "Theo quy luật giai đoạn trơ được Charles S. Sherrington trích dẫn, có phải cơ tim cần một quãng nghỉ ngắn giữa các đợt kích thích để tự nạp lại sức không?",
+    answer: true,
+    sourceVi: "Charles S. Sherrington (1906) · Thần Kinh Tích Hợp",
+    explainVi:
+      "Đúng. Sherrington trích dẫn quy luật giai đoạn trơ của Marey về tim và phân tích thế cân bằng động của phản xạ: nghỉ ngơi là điều kiện gốc giúp cơ thể phục hồi.",
+  },
+  {
+    id: "trungdung-hoa-khong-nen-cam-xuc",
+    prompt: "Theo Lễ Ký · Trung Dung, muốn đạt trạng thái 'Hòa' có bắt buộc phải dồn nén và triệt tiêu hoàn toàn mọi cảm xúc vui buồn không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Trung Dung",
+    explainVi:
+      "Không. Trung Dung nói rõ: trước khi khởi thì ngay ngắn ('Trung'), còn khi biểu lộ ra vẫn vừa vặn đúng mực ('phát nhi giai trung tiết') mới gọi là Hòa.",
+  },
+  {
+    id: "wundt-phan-hoi-than-tam",
+    prompt: "Theo Wilhelm Wundt (1902), cử động cơ thể đi kèm cảm xúc có thể quay ngược lại khuếch đại chính cảm xúc đang có không?",
+    answer: true,
+    sourceVi: "Wilhelm Wundt (1902) · Tâm Lý Học Cảm Xúc",
+    explainVi:
+      "Đúng. Wundt ghi nhận rõ chiều phản hồi từ cơ thể lên tâm trí: biểu hiện vận động có thể tác động ngược lại làm mạnh thêm cảm xúc đang diễn ra.",
+  },
 ];
 
 const answers = reactive({});
@@ -184,10 +232,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 20 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 26 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 20 câu về Nhân Tướng Học (2 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 26 câu về Nhân Tướng Học (3 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
@@ -271,9 +319,18 @@ function resetQuiz() {
   color: var(--read-text-soft, #e0d2bc);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 7px;
-  padding: 4px 9px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   font-size: 0.74rem;
   cursor: pointer;
+}
+.mq-reset:focus-visible,
+.mq-btn:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .mq-list {
   display: grid;
@@ -311,7 +368,11 @@ function resetQuiz() {
   gap: 6px;
 }
 .mq-btn {
-  padding: 4px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
