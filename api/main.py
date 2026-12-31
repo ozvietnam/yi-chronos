@@ -5903,7 +5903,7 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
             if is_owner
             else [_sanitize_public_work_row(w) if isinstance(w, dict) else w for w in s.list_works(author_id)]
         ),
-        "methods": s.list_methods(author_id),
+        "methods": s.list_methods(author_id) if is_owner else [],
         "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
 
@@ -5921,9 +5921,12 @@ def yi_wiki_list_works(request: Request, response: Response, author_id: int | No
     return {"status": "ok", "works": works}
 
 
-@app.get("/api/yi-wiki/methods")
-def yi_wiki_list_methods(author_id: int | None = None) -> dict:
+@app.get("/api/yi-wiki/methods", dependencies=[Depends(_dep_require_owner)])
+def yi_wiki_list_methods(response: Response, author_id: int | None = None) -> dict:
+    """Ghi chú phương pháp nội bộ (chứa trích nguồn & nhật ký học tập); chỉ trả cho chủ trang."""
     from engine.yi_wiki import get_store
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = "private, no-store"
     return {"status": "ok", "methods": get_store().list_methods(author_id)}
 
 

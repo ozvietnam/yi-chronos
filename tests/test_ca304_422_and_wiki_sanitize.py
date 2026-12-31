@@ -219,3 +219,43 @@ def test_309_yi_wiki_works_and_guest_no_store() -> None:
     for resp in (ra, rp):
         assert resp.headers.get("cache-control") == "private, no-store"
         assert "Cookie" in (resp.headers.get("vary") or "")
+
+
+def test_yi_wiki_methods_owner_only_fail_closed() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock, patch
+
+    fake_methods = [
+        {"method_id": 398, "notes": "Di ngôn Thầy đêm Lạng Sơn", "source_passages": '["thieu-khang-tiet-tq:p1"]'},
+    ]
+    fake_author = SimpleNamespace(
+        author_id=1, name_vi="A", name_zh="甲", tier_in_lineage=1, era="X",
+        birth_year=None, death_year=None, worldview_school="", bio_summary="",
+        foundational_axioms="[]", hermeneutic_style="",
+    )
+    fake_store = MagicMock()
+    fake_store.list_methods.return_value = fake_methods
+    fake_store.list_works.return_value = []
+    fake_store.list_passages.return_value = []
+    fake_store.get_author.return_value = fake_author
+
+    with patch("engine.yi_wiki.get_store", return_value=fake_store):
+        with patch("api.auth.get_current_user", return_value=None):
+            rm_guest = client.get("/api/yi-wiki/methods")
+            ra_guest = client.get("/api/yi-wiki/authors/1")
+        with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
+            rm_user = client.get("/api/yi-wiki/methods")
+            ra_user = client.get("/api/yi-wiki/authors/1")
+        with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+            rm_owner = client.get("/api/yi-wiki/methods")
+            ra_owner = client.get("/api/yi-wiki/authors/1")
+
+    assert rm_guest.status_code == 401
+    assert rm_user.status_code == 403
+    assert ra_guest.status_code == 200 and ra_guest.json()["methods"] == []
+    assert ra_user.status_code == 200 and ra_user.json()["methods"] == []
+    assert "Lạng Sơn" not in ra_guest.text and "thieu-khang-tiet-tq" not in ra_guest.text
+    assert rm_owner.status_code == 200 and len(rm_owner.json()["methods"]) == 1
+    assert rm_owner.headers.get("cache-control") == "private, no-store"
+    assert "Cookie" in (rm_owner.headers.get("vary") or "")
+    assert ra_owner.status_code == 200 and len(ra_owner.json()["methods"]) == 1
