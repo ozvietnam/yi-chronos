@@ -885,18 +885,19 @@ def solar_arc_hits(
 @app.get("/api/eclipses")
 def eclipses_api(
     birth_at: str,
-    response: Response,
     lat: float | None = None,
     lon: float | None = None,
     span_years: int = 90,
     only_activated: bool = True,
+    response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, object]:
     """Solar/lunar eclipses + activation against natal points."""
     birth_dt = _parse_birth_utc(birth_at)
     span_years = _require_span_years(span_years)
     es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
     # Phép tính tất định JPL DE440s; chỉ lưu đệm ở trình duyệt (private) vì query có birth_at.
-    response.headers["Cache-Control"] = "private, max-age=86400"
+    if response is not None:
+        response.headers["Cache-Control"] = "private, max-age=86400"
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -8365,14 +8366,17 @@ def yi_publishing_phu_thai_vi(response: Response) -> dict:
         return {"status": "error", "message": "Layer 3 not generated yet"}
     try:
         data = json.loads(layer3_path.read_text())
-        response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
-        return {
+        if not isinstance(data, dict):
+            raise ValueError("Layer 3 JSON must be an object")
+        payload = {
             "status": "ok",
             "source": data.get("source"),
             "model": data.get("model"),
             "passages": data.get("passages", []),
             "count": len(data.get("passages", [])),
         }
+        response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
+        return payload
     except Exception:  # noqa: BLE001
         logger.exception("yi_publishing_phu_thai_vi failed")
         response.headers["Cache-Control"] = "no-store"

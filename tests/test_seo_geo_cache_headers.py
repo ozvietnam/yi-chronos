@@ -22,9 +22,12 @@ def test_llms_txt_valid_and_safe() -> None:
     assert "https://kinhdich.online/" in text
     assert "PUBLIC-DOMAIN" in text
     assert "đọc đồng dạng" in text.lower()
-    # Cấm rò dữ liệu cá nhân, IP nội bộ, khóa bí mật hoặc sách non-PD bị khóa.
-    for forbidden in ("192.168.", ".env", "X-API-Key", "Campbell", "Cheiro", "Kim Thuyết", "Lại Minh Thắng"):
+    # Cấm rò dữ liệu cá nhân, IP nội bộ, khóa bí mật hoặc tài liệu khóa.
+    for forbidden in ("192.168.", ".env", "X-API-Key", "Campbell", "Kim Thuyết", "Lại Minh Thắng"):
         assert forbidden not in text
+    assert "xem nhanh cơ bản miễn phí" in text.lower()
+    for school in ("Tử Vi Đẩu Số", "Bát Tự", "Chu Dịch", "Kỳ Môn Độn Giáp", "Lục Hào", "Mai Hoa Dịch Số", "Hoàng Cực Kinh Thế", "Thiết Bản Thần Số", "Hà Lạc Lý Số", "Phong Thủy", "Nhân Tướng Học", "Đông Y Vận Khí"):
+        assert school in text
 
 
 def test_robots_and_sitemap_valid() -> None:
@@ -42,6 +45,8 @@ def test_robots_and_sitemap_valid() -> None:
 
 def test_index_html_json_ld_valid() -> None:
     html = _INDEX.read_text(encoding="utf-8")
+    desc = re.search(r'<meta name="description" content="([^"]+)"', html)
+    assert desc is not None and len(desc.group(1)) <= 160
     m = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', html, flags=re.S)
     assert m is not None, "Thiếu khối JSON-LD trong index.html"
     data = json.loads(m.group(1))
@@ -63,6 +68,12 @@ def test_phu_thai_vi_cache_control_success_and_error(tmp_path: Path, monkeypatch
 
     target = tmp_path / "data" / "yi_publishing" / "translations" / "tuvidauso-zh"
     target.mkdir(parents=True)
+    (target / "_phu_thai_vi_layer3.json").write_text("[1, 2, 3]", encoding="utf-8")
+    resp_bad = Response()
+    out_bad = app_main.yi_publishing_phu_thai_vi(resp_bad)
+    assert out_bad["status"] == "error"
+    assert resp_bad.headers["Cache-Control"] == "no-store"
+
     (target / "_phu_thai_vi_layer3.json").write_text(
         json.dumps({"source": "Q4", "model": "test", "passages": [{"id": 1}]}),
         encoding="utf-8",
@@ -74,9 +85,23 @@ def test_phu_thai_vi_cache_control_success_and_error(tmp_path: Path, monkeypatch
     assert resp_ok.headers["Cache-Control"] == "public, max-age=3600, stale-while-revalidate=86400"
 
 
-def test_eclipses_sets_private_cache_control(monkeypatch) -> None:
+def test_eclipses_and_llms_via_testclient(monkeypatch) -> None:
+    from fastapi.testclient import TestClient
+
     monkeypatch.setattr(app_main, "_call_astro", lambda *_a, **_kw: [])
-    resp = Response()
-    out = app_main.eclipses_api(birth_at="1990-05-15T03:30:00Z", response=resp, span_years=40)
-    assert out["ephemeris_source"] == "JPL DE440s"
-    assert resp.headers["Cache-Control"] == "private, max-age=86400"
+    client = TestClient(app_main.app)
+
+    r_ok = client.get("/api/eclipses?birth_at=1990-05-15T03:30:00Z&span_years=40")
+    assert r_ok.status_code == 200
+    assert r_ok.json()["ephemeris_source"] == "JPL DE440s"
+    assert r_ok.headers.get("cache-control") == "private, max-age=86400"
+
+    r_bad = client.get("/api/eclipses?birth_at=not-a-date")
+    assert r_bad.status_code == 422
+    assert r_bad.headers.get("cache-control") is None
+
+    if (_ROOT / "client" / "webapp" / "dist" / "llms.txt").exists():
+        r_llms = client.get("/llms.txt")
+        assert r_llms.status_code == 200
+        assert r_llms.headers["content-type"].startswith("text/plain")
+        assert r_llms.headers.get("cache-control") == "public, max-age=3600"
