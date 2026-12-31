@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
@@ -33,7 +33,18 @@ from api.auth import (
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/admin", tags=["admin"])
+
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ để monkeypatch api.auth.require_owner vẫn có hiệu lực trước Pydantic 422.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+router = APIRouter(
+    prefix="/api/admin",
+    tags=["admin"],
+    dependencies=[Depends(_dep_require_owner)],
+)
 
 _PROJECT_ROOT = Path(os.environ.get("YI_PROJECT_ROOT", Path(__file__).resolve().parents[1]))
 CACHE_ROOT = _PROJECT_ROOT / "data" / "yi_publishing" / "analysis_cache"
