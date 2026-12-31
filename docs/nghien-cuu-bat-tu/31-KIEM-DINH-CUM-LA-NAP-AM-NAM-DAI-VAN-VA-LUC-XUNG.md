@@ -28,8 +28,8 @@
   - *Năm khắc Vận:* `13/36` (`36,11%`)
   - Hai chiều tương khắc đối xứng gần sát nhau (`36,11%` và `38,89%`), đều thấp hơn cả ba nhóm không khắc (`50,00%–62,79%`).
 - **Loại các dòng chứa từ mất mát (`亡/死/卒/不禄`):**
-  - Toàn bộ `199` dòng còn `145`: `27/50` (`54,00%`) vs `69/95` (`72,63%`), chênh **`−18,63` điểm `%`**, `Fisher p = 0,027907`.
-  - Riêng nhánh không *Lục Xung* (`110` dòng): `21/39` (`53,85%`) vs `55/71` (`77,46%`), chênh **`−23,62` điểm `%`**, `Fisher p = 0,016925`.
+  - Toàn bộ `199` dòng còn `145`: `27/50` (`54,00%`) vs `69/95` (`72,63%`), chênh **`−18,63` điểm `%`**, `Fisher p thô = 0,027907` *(chưa hiệu chỉnh đa kiểm định)*.
+  - Riêng nhánh không *Lục Xung* (`110` dòng): `21/39` (`53,85%`) vs `55/71` (`77,46%`), chênh **`−23,62` điểm `%`**, `Fisher p thô = 0,016925` *(chưa hiệu chỉnh đa kiểm định)*.
 
 ### 1.3. Điểm gãy quan trọng: kiểm định dấu **NỘI LÁ** sụp về `50/50`!
 
@@ -68,7 +68,7 @@ Thay vì trừ điểm gấp đôi, hai cờ hoạt động giống **cổng HO�
 | `269` dòng · Chỉ *Nạp Âm Năm – Đại Vận* | `0,5265` | `0,6869` | `55,02%` |
 | `269` dòng · Kết hợp cả hai | `0,5548` | `0,6892` | `54,65%` |
 
-*(Ghi chú: ở mô hình `2` biến trên `199` dòng, mức tăng độ chính xác từ `51,26%` lên `62,81%` phản ánh sự phân tách giữa ô sạch `0,0` (`62,92%`) và ba ô có cờ (`35,29%–38,18%`), nhưng biên độ `AUROC = 0,5722` vẫn còn khiêm tốn và chưa tái lập được ở phép thử nội lá.)*
+*(Ghi chú: ở mô hình `2` biến trên `199` dòng, hồi quy logistic `L2` vẫn có dạng cộng tính — dự báo ở ô `(1,1)` thấp hơn thực tế `35,29%`; mức tăng độ chính xác từ `51,26%` lên `62,81%` xảy ra vì ngưỡng cắt `0,5` rơi giữa ô sạch `(0,0)` (`62,92%`) và ba ô có cờ (`35,29%–38,18%`), nhưng biên độ `AUROC = 0,5722` vẫn khiêm tốn và chưa tái lập được ở phép thử nội lá.)*
 
 ---
 

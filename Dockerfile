@@ -117,7 +117,7 @@ RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedde
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
 COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf ./embedded_data/published/
-COPY data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf ./embedded_data/published/
+COPY data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf ./embedded_data/published/
 COPY data/published/cach-cuc-toan-thu-q1-v1.0.pdf ./embedded_data/published/
 COPY data/published/chieu-dom-nhap-cot-q4-v1.0.pdf ./embedded_data/published/
 COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/published/
