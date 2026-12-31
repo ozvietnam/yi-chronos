@@ -198,7 +198,7 @@ def test_w95_domain_accuracy_and_scholarly_notes() -> None:
         "99.165",
         "7.525",
         "1741",
-        "Liêu Xứng",
+        "Liêu Xưng",
         "Khảo dị cổ bản",
         "Ý Thị bốc",
         "32 đồ",
