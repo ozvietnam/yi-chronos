@@ -41,8 +41,8 @@ CSS = """
 @page { size: A4; margin: 1.5cm 1.3cm 1.65cm 1.3cm;
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
-body { font-family: "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.45; font-size:9.6pt; text-align:left; }
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+  color:#2b2b2b; line-height:1.46; font-size:8.6pt; text-align:left; }
 h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.18em; margin:1.15em 0 .45em; break-after: avoid; }
 h1:first-of-type { margin-top: .2em; }
@@ -68,8 +68,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.85em 0; }
 #TOC > ul { padding-left:0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:1.1em; padding-top:.5em; border-top:1px solid #d9c89a;
-  font-size:8.6pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
-.arrow-sym { font-family: "Apple Symbols", "Arial Unicode MS", sans-serif; font-weight: normal; }
+  font-size:8.0pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
+.arrow-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
 """
 
 

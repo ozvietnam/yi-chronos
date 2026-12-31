@@ -48,9 +48,16 @@ def test_pd_star_pdf_valid_clean_and_wired(book_id: str, rel_pdf: str, _subtitle
         assert phrase in txt, f"{book_id} thiếu cụm tiếng Việt {phrase!r} (kiểm ToUnicode)"
     assert not _LEAK_RE.findall(txt), f"{book_id} còn rò: {_LEAK_RE.findall(txt)[:5]}"
     assert not re.findall(r"\*\*[A-Za-zÀ-ỹ]", txt), f"{book_id} còn dấu ** thô"
-    pages = [p.strip() for p in txt.split("\x0c") if p.strip()]
+    pages = [p.strip() for p in txt.split("\x0c")]
+    if pages and pages[-1] == "":
+        pages.pop()
     short_pages = [(i + 1, len(p)) for i, p in enumerate(pages[2:], start=2) if len(p) < 250]
     assert not short_pages, f"{book_id} còn trang trống/mồ côi (<250 ký tự): {short_pages}"
+    fitz = pytest.importorskip("fitz")
+    with fitz.open(pdf) as doc:
+        ftxt = "\n".join(pg.get_text("text") for pg in doc)
+    bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x25CC, 0xFFFD)]
+    assert not bad, f"{book_id} lỗi ký tự/glyph sau mũi tên: {bad[:8]}"
 
     client = TestClient(app)
     resp = client.get(f"/api/library/restored-books/{book_id}/export-pdf")
