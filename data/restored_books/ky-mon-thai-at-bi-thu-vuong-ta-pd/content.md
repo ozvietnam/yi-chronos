@@ -243,7 +243,7 @@ Phần **Định Chủ Khách Thắng Phụ Âm Cục Thất Thập Nhị Cục*
 * **Âm Cục 69** *(Nhâm Thân · Giáp Thân · Bính Thân · Mậu Thân · Canh Thân)* — **Thái Ất Cung 2:** Thiên Mục **Địa Chủ**; Chủ Toán 24 dài hòa, Đại 4 phát, Tham 2 tù; Khách Toán 16 bất hòa đoản; Kế Thần **Tý**. **Chủ thắng:** xuất **Chính Đông** trận **Duệ**, cờ **Đỏ**, phục binh **Tỵ Ngọ Mùi**.
 * **Âm Cục 70** *(Quý Dậu · Ất Dậu · Đinh Dậu · Kỷ Dậu · Tân Dậu)* — **Thái Ất Cung 1:** Thiên Mục **Dương Đức**; Chủ Toán 10 toán dài, Đại 2 phát *(chép 2 dù 10 dư 0, đối chiếu thực hành)*; Khách Toán 28 đoản; Kế Thần **Hợi**. **Chủ thắng:** xuất **Chính Nam** trận **Viên**, cờ **Vàng**, phục binh **Tuất Hợi**.
 * **Âm Cục 71** *(Giáp Tuất · Bính Tuất · Mậu Tuất · Canh Tuất · Nhâm Tuất)* — **Thái Ất Cung 1:** Thiên Mục **Hòa Đức**; Chủ Toán 31, Đại 1 Khách hiệp tù, Tham 3 phát; Khách Toán 16, Đại 6 ngoại bức, Tham 8 Chủ hiệp; Kế Thần **Tuất**. **Chủ Khách đều bất lợi**.
-* **Âm Cục 72** *(Ất Hợi · Đinh Hợi · Kỷ Hợi · Tân Hợi · Quý Hợi)* — **Thái Ất Cung 1:** Thiên Mục **Hòa Đức**; Chủ Toán 31, Đại 1 tù, Tham 3 phát; Khách Toán 25 Đỗ; Kế Thần **Dậu**. **Chủ thắng hay Hòa Thủ:** thực chất cả Chủ lẫn Khách đều bất lợi, nên cố thủ.
+* **Âm Cục 72** *(Ất Hợi · Đinh Hợi · Kỷ Hợi · Tân Hợi · Quý Hợi)* — **Thái Ất Cung 1:** Thiên Mục **Hòa Đức**; Chủ Toán 31, Đại 1 tù, Tham 3 phát; Khách Toán 25 Đỗ; Kế Thần **Dậu**. **Chủ Khách đều bất lợi:** hai bên cùng bế tắc, nên cố thủ *(chủ nghe giặc phòng Đông Bắc, khách nghe giặc phòng Chính Nam)*.
 
 ---
 
@@ -257,7 +257,7 @@ Phần **Định Chủ Khách Thắng Phụ Âm Cục Thất Thập Nhị Cục*
 
 * **Thập Lục Cung Gian Chi Thần:** Bố trí trên 12 Chi và 4 Duy *(Càn · Khôn · Cấn · Tốn)* tổng cộng 16 vị, nhưng bản in kho mở chỉ chép 15 vị *(khuyết vị Càn — Âm Đức, vốn vẫn xuất hiện rõ tại Dương Cục 4, 5, 22, 23, 58, 59 và Âm Cục 13, 31, 48, 49, 67)*:
 - **Tý:** Địa Chủ; **Sửu:** Dương Đức; **Cấn:** Hòa Đức; **Dần:** Lữ Thân; **Mão:** Cao Tùng; **Thìn:** Thái Dương;
-- **Tốn:** Thái Quýnh *(bản gốc chép chữ Quýnh/Quýnh hỏa)*; **Tỵ:** Đại Thần; **Ngọ:** Đại Uy; **Mùi:** Thiên Đạo; **Khôn:** Đại Vũ; **Thân:** Vũ Đức;
+- **Tốn:** Thái Quýnh *(bản gốc chép Thái Quýnh, chữ Quýnh thuộc bộ Hỏa)*; **Tỵ:** Đại Thần; **Ngọ:** Đại Uy; **Mùi:** Thiên Đạo; **Khôn:** Đại Vũ; **Thân:** Vũ Đức;
 - **Dậu:** Thái Thốc; **Tuất:** Âm Chủ; **Hợi:** Đại Nghĩa; và cung **Càn** hoàn chỉnh bảng 16 thần là **Âm Đức**.
 * **Mười tám sao Thái Ất chư tinh:** **Văn Xương · Chủ Đại Tướng · Chủ Tham Tướng · Thủy Kích · Khách Đại Tướng · Khách Tham Tướng · Kế Thần · Định Kế Tướng · Kế Tham Tướng · Ngũ Phúc · Đại Du · Quân Cơ · Thần Cơ · Dân Cơ · Tứ Thần · Thiên Ất · Địa Ất · Trực Phù · Phi Phù** *(tính cả Định Kế Đại Tướng, bản gốc liệt kê 18–19 danh hiệu)*.
 

@@ -15,7 +15,7 @@ Bản cổ tịch công cộng đang lưu giữ trọn vẹn **năm bài Tựa g
 - **Dịch tiền hữu Dịch:** *Long Đồ* của Trần Hy Di *(Hi Di tiên sinh)*;
 - **Dịch trung hữu Dịch:** *Thập Lục Hỗ Quái* nằm ở các hào giữa;
 - **Dịch hậu hữu Dịch:** *Dịch Lâm* của Tiêu Cống *(Tiêu Diên Thọ)* và phép bói *Hỏa Châu Lâm* hậu thế.
-  Ông dẫn lời Chu Tử *(Chu Đôn Di)*: *«Thánh nhân chi tinh, hoạch quái dĩ thị; Thánh nhân chi uẩn, nhân quái dĩ phát»* để chứng minh **Tinh** và **Uẩn** của Đồ Thư – Quái Hoạch là một gốc không hai: *«đồ đôi năm làm mười để tỏ cái Thường [Hà Đồ], giấu mười trong chín để thông cái Biến [Lạc Thư]»*.
+Ông dẫn lời Chu Tử *(Chu Đôn Di)*: *«Thánh nhân chi tinh, hoạch quái dĩ thị; Thánh nhân chi uẩn, nhân quái dĩ phát»* để chứng minh **Tinh** và **Uẩn** của Đồ Thư – Quái Hoạch là một gốc không hai: *«đồ đôi năm làm mười để tỏ cái Thường [Hà Đồ], giấu mười trong chín để thông cái Biến [Lạc Thư]»*.
 * **Bài Tựa thứ 5 — Phương Xương Cảo** *(hiệu Hà Phong, người Tân An, Thành Tâm Đường)*: Khắc bản giúp Hoàng Vân Phủ sau năm Giáp Ngọ *(1774)* đọc sách tại Uẩn Chân Thư Ốc. *(Chú ý khảo bản: niên khoản cuối bài Tựa in mất một chữ thành «Càn Long tứ tuế ư Chiên Mông Hiệp Kháp Đồ nguyệt» — vì Chiên Mông Hiệp Kháp đúng là năm Ất Mùi (1775), nối ngay sau năm Giáp Ngọ [1774] vừa nhắc ở đoạn trên, nên niên hiệu đúng là Càn Long thứ 40 Ất Mùi 1775)*.
 
 ## II. Luận Gốc Hà Đồ – Lạc Thư & Khảo Chứng Thư Tịch
@@ -84,7 +84,7 @@ Sau khi dựng Tuyến Hà Đồ, Giang Vĩnh bước sang mục **Thông Luận
 * **Nghĩa đích thực của hai chữ «Ngũ Vị»:**
 - Cả **Trương Tử** *(Trương Tải · Hoành Cừ)* và **Chu Hy** đều hiểu: **Tương Đắc** là cặp **1–2, 3–4, 5–6, 7–8, 9–10** *(Âm Dương cơ ngẫu kề nhau theo thứ tự sinh thành, như anh em nối bước)*; **Hữu Hợp** là cặp **1–6 Thủy · 2–7 Hỏa · 3–8 Mộc · 4–9 Kim · 5–10 Thổ** *(số Sinh + 5 thành số Thành, như vợ chồng phối ngẫu)*.
 - Củng cố thêm bằng sử liệu **Tiền Hán Luật Lịch Chí** (*«Thiên chi trung số 5 vi thanh, Địa chi trung số 6 vi luật»*) và **Đường Nhất Hành Lịch Bản Nghị** (*hợp 1·2 định Cương Nhu, hợp 5·6 định Luật Lịch, hợp 9·10 định Nhuận Dư → 5 âm tư Nhật, 6 luật tư Thần*).
-- **Bác bỏ thuyết của Cung Hoán** *(Củng thị)*: Cung Hoán ngờ 1·2·3·4 chưa có dụng nên đổi *Tương Đắc* thành thứ tự bốn phương 1·3·7·9 và 2·4·6·8. Giang Vĩnh vặn lại: 2·4·6·8 liền mạch bốn phương, nhưng từ 3 sang 7 phải nhảy qua trung ương 5, làm sao bốn phương có thể gán làm năm vị nếu bỏ mất trung cung **Thổ 5**. Hơn nữa **10 Thiên Can** chính là bản sao nhân sự của 10 số Hà Đồ: *Giáp Ất, Bính Đinh, Mậu Kỷ, Canh Tân, Nhâm Quý* nối nhau là **Tương Đắc**; *Giáp Kỷ, Ất Canh, Bính Tân, Đinh Nhâm, Mậu Quý* hóa hợp là **Hữu Hợp**.
+- **Bác bỏ thuyết của Cung Hoán** *(Cung thị)*: Cung Hoán ngờ 1·2·3·4 chưa có dụng nên đổi *Tương Đắc* thành thứ tự bốn phương 1·3·7·9 và 2·4·6·8. Giang Vĩnh vặn lại: 2·4·6·8 liền mạch bốn phương, nhưng từ 3 sang 7 phải nhảy qua trung ương 5, làm sao bốn phương có thể gán làm năm vị nếu bỏ mất trung cung **Thổ 5**. Hơn nữa **10 Thiên Can** chính là bản sao nhân sự của 10 số Hà Đồ: *Giáp Ất, Bính Đinh, Mậu Kỷ, Canh Tân, Nhâm Quý* nối nhau là **Tương Đắc**; *Giáp Kỷ, Ất Canh, Bính Tân, Đinh Nhâm, Mậu Quý* hóa hợp là **Hữu Hợp**.
 * **Đánh giá câu «Sở dĩ thành biến hóa nhi hành quỷ thần»:**
 - *Bản Nghĩa* gắn *«1 biến sinh Thủy, 2 hóa thành chi»* là gò bó; Giang Vĩnh tán đồng **Khổng Sớ** *(Khổng Dĩnh Đạt)* giải gọn là dương cơ âm ngẫu làm thành sự biến hóa và thi hành công dụng thần diệu khôn lường *(Chữ Quỷ Thần ở đây là thần diệu, không buộc phải đóng khung ở khuất/thân vãng/lai)*.
 
