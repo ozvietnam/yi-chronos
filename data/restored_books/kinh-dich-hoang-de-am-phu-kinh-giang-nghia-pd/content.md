@@ -2,7 +2,7 @@
 
 # Hoàng Đế Âm Phù Kinh Giảng Nghĩa
 
-**Niên đại bản gốc:** Tống Bảo Khánh năm thứ 2–3 (1226–1227) · **Soạn giả:** Vân Phong Tán Nhân Hạ Nguyên Đỉnh (tự Tông Vũ, hiệu Đấu Thành) · **Bài Tựa:** Lâu Phưởng (1226) · **Nguồn văn bản:** Bản Tứ Khố Toàn Thư (Tử bộ · Đạo gia loại) · **Thể loại:** Chu Dịch — Khí Cơ & Đạo Gia Tu Thân
+**Niên đại bản gốc:** Tống Bảo Khánh năm thứ 2–3 (1226–1227) · **Soạn giả:** Vân Phong Tán Nhân Hạ Nguyên Đỉnh (tự Tông Vũ, người Đấu Thành / Vĩnh Gia) · **Bài Tựa:** Lâu Phưởng (1226) · **Nguồn văn bản:** Bản Tứ Khố Toàn Thư (Tử bộ · Đạo gia loại) · **Thể loại:** Chu Dịch — Khí Cơ & Đạo Gia Tu Thân
 
 ---
 
@@ -89,7 +89,7 @@ Hạ Nguyên Đỉnh nhận xét thấm thía: chữ *ký nghi* và *ký an* tro
 
 Ăn uống dưỡng thân sai thời tất hại, đúng thời bách hài mới điều hòa; phép luyện khí cũng có thời thái hái (*thái dược hữu thời*). Trong vận hành trời đất, bầu trời có 365 độ 1 phần 4; Mặt Trời mỗi ngày đêm đi 1 độ (1 năm đủ một chu thiên), Mặt Trăng đi hơn 12 độ (1 tháng đủ một chu thiên), do nhanh chậm giao nhau mà định rõ tháng đủ tháng thiếu. Thân người thu năm thành tháng, thu tháng thành ngày, giao hòa Ô Thố Long Hổ trong giây lát mà xuất Thần Minh.
 
-Về câu *Kỳ đạo cơ dã, thiên hạ mạc năng kiến, mạc năng tri*: máy trời vận hành kín đáo như kẻ trộm lấy ngầm lúc nửa đêm (*Dạ bán phụ nhi xu*), đến khi phát động như lẫy nỏ trương sẵn. Quân tử đắc cơ ấy để **Cố Cùng** (chẳng riêng chịu nghèo, mà xem phú quý như mây nổi, giữ lòng thanh đạm); tiểu nhân đắc cơ ấy lại **Khinh Mệnh** (say đắm thanh sắc, rượu chè, tranh tài khí).
+Về câu *Kỳ đạo cơ dã, thiên hạ mạc năng kiến, mạc năng tri*: máy trời vận hành kín đáo như kẻ trộm lấy ngầm lúc nửa đêm (*Dạ bán phụ chi nhi khứ*), đến khi phát động như lẫy nỏ trương sẵn. Quân tử đắc cơ ấy để **Cố Cùng** (chẳng riêng chịu nghèo, mà xem phú quý như mây nổi, giữ lòng thanh đạm); tiểu nhân đắc cơ ấy lại **Khinh Mệnh** (say đắm thanh sắc, rượu chè, tranh tài khí).
 
 ---
 
@@ -149,7 +149,7 @@ Quyển bốn (*Hoàng Đế Âm Phù Kinh Giảng Nghĩa Đồ Thuyết quyển
 - **Mục 1 · Nội Ngoại Tam Quan Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên văn dẫn)*: Dẫn lời *Thùy năng xuất bất do hộ*. Trong có Tam Quan lấy Tính làm chủ, Thần Khí làm tông (thường thu về trong, không để tán ra ngoài). Ngoài có Tam Quan lấy Miệng làm trục xoay, Tai Mắt làm chốt khóa — hợp trọn câu *Cửu khiếu chi tà tại hồ tam yếu* và bảy bậc tiến đức trong Mạnh Tử (*Thiện → Tín → Đại → Hóa Thánh → Bất khả tri chi Thần*).
 - **Mục 2 · Nhật Nguyệt Thánh Công Đồ** *(khuyết bản vẽ gốc, giữ nguyên văn dẫn)*: Mặt Trời là Chân Hỏa (ứng Đông Nam, sinh bởi Mộc, ứng Xuân Hạ), Mặt Trăng là Chân Thủy (ứng Tây Bắc, trưởng bởi Kim, túc thu muôn vật). Lấy Hỏa của Nhật làm số Hai, Thủy của Nguyệt làm số Một; nửa tháng thượng huyền (15 ngày đầu) quẻ Khôn biến Chấn sang Đoài thành Càn viên mãn; nửa tháng hạ huyền (15 ngày sau) Càn tổn thành Tốn sang Cấn trở về Khôn giao hợp.
 - **Mục 3 · Kỳ Khí Vạn Tượng Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên lời bình)*: Nhấn mạnh thân người là một Kỳ Khí chứa trọn Nhị Nghi, Tam Quang, Tứ Tượng, Ngũ Hành, Bát Quái, Cửu Cung, Thập Can, Thập Nhất Diệu, Thập Nhị Chi, Nhị Thập Tứ Khí và Chu Thiên Lục Thập Giáp Tý — không tìm ngoài thân.
-- **Mục 4 · Tam Giáo Quy Nhất Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên giai thoại đối đáp)*: Ghi lại chuyện Vân Phong gặp Thiền sư Mông Am Thông Lão hỏi tông chỉ *Pháp thân tức hư không*. Khi Thông Lão nói đói gọi ăn bánh canh, Hạ Nguyên Đỉnh chất vấn chuyện đói no sạch dơ giữa hư không khiến sư lặng thinh, rồi dẫn ngữ lục Hòa thượng Trí Nhàn và Nam Tuyền (trong *Tuyết Đậu Ngữ Lục*) để chứng Nho-Thích-Đạo vốn đồng một bản lai diện mục, chỉ khác áo màu ngoài thân.
+- **Mục 4 · Tam Giáo Quy Nhất Đồ Thuyết** *(khuyết bản vẽ gốc, giữ nguyên giai thoại đối đáp)*: Ghi lại chuyện Vân Phong gặp Thiền sư Mông Am Thông Lão hỏi tông chỉ *Pháp thân tức hư không*. Khi Thông Lão nói đói gọi ăn bánh canh, Hạ Nguyên Đỉnh chất vấn chuyện đói no sạch dơ giữa hư không khiến sư lặng thinh, rồi dẫn ngữ lục Hòa thượng Trí Vấn và Nam Tuyền (trong *Tuyết Đậu Ngữ Lục*) để chứng Nho-Thích-Đạo vốn đồng một bản lai diện mục, chỉ khác áo màu ngoài thân.
 - **Mục 5 · Tiên Thiên Hậu Thiên Đồ Thuyết** *(khuyết hai đồ gốc, giữ nguyên văn dẫn)*: Trước khi phân Thái Cực là Tiên Thiên (lẻ là số 1, quẻ Càn thuần Dương); khi phân tách một thành hai là Hậu Thiên (chẵn là số 2, quẻ Khôn thuần Âm). Tu đạo quy nguyên là chuyển Hậu Thiên hợp về Tiên Thiên.
 - **Mục 6 · Thượng Hạ Thước Kiều Đồ Thuyết (còn gọi Khúc Giang Ô Kiều)** *(khuyết hình vẽ, giữ nguyên lời giải)*: Dẫn từ *Thấm Viên Xuân* của Lữ Động Tân (*Khúc Giang thượng, nguyệt hoa oánh tịnh, hữu cá ô phi*). Trong mặt trời có quạ ba chân thuộc Dậu Kim (hồn Dương trong Kim Tây phương), nối thông mạch khí qua cả hạ kiều và thượng kiều mới thông suốt.
 - **Mục 7 · Thất Thập Nhị Hậu Đồ Thuyết** *(khuyết bản vẽ, giữ nguyên lời giải)*: Dẫn *Nguyên Thủy Bí Ngôn*: Hỏa bốc lên lấy **số 7** sinh Thần, Thủy chảy xuống lấy **số 6** hóa Tinh; 7 và 6 hợp số 13. Trời có **36 hậu Dương** sinh Hỏa, Đất có **36 hậu Âm** sinh Thủy, gộp thành **72 Hậu** tròn một Chu Thiên.

@@ -100,11 +100,11 @@ Triết gia Theon xứ Smyrna định nghĩa Đơn Nhất là gốc và nguyên 
 
 ### 2 · Nhị Nguyên (Dyad) — Giao điểm lưỡng cực & Phân tách
 
-Là số đầu tiên rời khỏi tính thống nhất của Đơn Nhất, Nhị Nguyên vừa đại diện cho **Mẹ Vũ Trụ** (bên cạnh Đơn Nhất là Cha), vừa là biểu tượng của *Bất định, Phân rẽ, Đối lập, Bất hòa* (một đường thẳng hai đầu, hai trụ đối xứng trước Đền Thờ — Jachin và Boaz). Bởi vậy sử liệu chép người Do Thái không ban lời khen *Trời thấy là tốt lành* vào ngày sáng thế thứ Hai (như đã khen ở các ngày khác) vì Nhị Nguyên khởi sinh sự chia tách. Dẫu vậy, thiếu Nhị Nguyên thì Đơn Nhất mãi ẩn tàng không thể hiển lộ vạn vật.
+Là số đầu tiên rời khỏi tính thống nhất của Đơn Nhất, Nhị Nguyên vừa đại diện cho **Mẹ Vũ Trụ** (bên cạnh Đơn Nhất là Cha), vừa là biểu tượng của *Bất định, Phân rẽ, Đối lập, Bất hòa* (một đường thẳng hai đầu, hai trụ đối xứng trước Đền Thờ — Jachin và Boaz). Dẫu vậy, thiếu Nhị Nguyên thì Đơn Nhất mãi ẩn tàng không thể hiển lộ vạn vật.
 
 ### 3 · Tam Nguyên (Triad) & Số 3,5 (Ba rưỡi)
 
-Tam Nguyên là số đầu tiên có **Khởi đầu — Trung gian — Kết thúc** hoàn chỉnh nên được xem là **con số thực thụ đầu tiên** hình thành hình khối mặt phẳng (tam giác là đa giác đơn giản nhất). Phái Pythagoras tôn xưng Tam Nguyên là *Hòa Âm*, *Hôn Nhân*, *Hòa Bình*, *Tiết Độ*; tương ứng **Tam Tài Thiên — Địa — Nhân**, ba bộ lạc Rome thuở lập quốc (*Ramnes, Titienses, Luceres*), bộ ba *Brahma — Vishnu — Shiva* (Ấn Độ), *Osiris — Isis — Horus* (Ai Cập), ba yếu tố Luyện Kim (*Lưu Huỳnh — Thủy Ngân — Muối*), cùng khảo luận trực tiếp về **Kinh Dịch Trung Hoa** và **Bát Quái (Phục Hy)** gồm tám quẻ ba vạch (*khien, tui, li, chan, sien, khan, kan, kwan*), hệ thống **64 quẻ**, hai đồ hình **Hà Đồ** (*River Horse*) và **Lạc Thư** (*Writing of Lo*), phối hợp Dương (25 — tổng số lẻ đến 9) với Âm (30 — tổng số chẵn đến 10).
+Tam Nguyên là số đầu tiên có **Khởi đầu — Trung gian — Kết thúc** hoàn chỉnh nên được xem là **con số thực thụ đầu tiên** hình thành mặt phẳng (tam giác là đa giác đơn giản nhất). Phái Pythagoras tôn xưng Tam Nguyên là *Hòa Âm*, *Hôn Nhân*, *Hòa Bình*, *Tiết Độ*; tương ứng **Tam Tài Thiên — Địa — Nhân**, ba người dựng thành Rome (*Romulus · Camillus · Caius Marius*), bộ ba *Brahma — Vishnu — Shiva* (Ấn Độ), *Osiris — Isis — Horus* (Ai Cập), cùng khảo luận trực tiếp về **Kinh Dịch Trung Hoa** và **Bát Quái (Phục Hy)** gồm tám quẻ ba vạch (*khien, tui, li, chan, sien, khan, kan, kwan*), hệ thống **64 quẻ**, hai đồ hình **Hà Đồ** (*River Horse*) và **Lạc Thư** (*Writing of Lo*), phối hợp Dương (25 — tổng số lẻ đến 9) với Âm (30 — tổng số chẵn đến 10).
 
 Xen giữa 3 và 4, Westcott lập riêng một mục ngắn về số **3,5 (Ba năm rưỡi — nửa của Bảy)**: ứng với 42 tháng hoặc 1.260 ngày (theo lịch chuẩn 360 ngày/năm, tức 3,5 × 360 = 1.260), xuất hiện dày đặc trong *Sách Đa-ni-en* và *Khải Huyền* như chu kỳ thử thách trước khi chuyển nhịp chu kỳ mới.
 
@@ -133,7 +133,7 @@ Sinh từ cộng của số lẻ đầu tiên đúng nghĩa (3) với số chẵ
 
 ### 6 · Lục Nguyên (Hexad) — Số Hoàn Hảo Đầu Tiên & Lục Giác Vĩ Mô
 
-Là tích 2 × 3 (số *lưỡng tính* đầu tiên) và **Số Hoàn Hảo đầu tiên** (1 + 2 + 3 = 6), tượng trưng cho **Hòa Hợp Sáng Thế** (6 ngày tạo dựng vũ trụ theo Cựu Ước, 6 hướng không gian: Đông–Tây–Nam–Bắc–Trên–Dưới, dấu ấn *Hai Tam Giác Lồng Nhau* — Ấn Vua Solomon cân bằng Hỏa hướng lên và Thủy hướng xuống). Trong truyền thuyết Do Thái, con Sư tử và con Rắn đều có 6 tên gọi trong kinh sách; đồng thời dưới góc nhìn đạo đức, 6 là số của **lao nhọc và thử thách** (*6 ngày lao động hái Manna*, ngày thứ Sáu và giờ thứ Sáu thử thách). Ở Ai Cập cổ từng tồn tại hội đồng Tư Tế Tối Cao gồm 6 vị trưởng lão.
+Là tích 2 × 3 (số *lưỡng tính* đầu tiên) và **Số Hoàn Hảo đầu tiên** (1 + 2 + 3 = 6), tượng trưng cho **Hòa Hợp Sáng Thế** (6 ngày tạo dựng vũ trụ theo Cựu Ước, 6 hướng không gian: Đông–Tây–Nam–Bắc–Trên–Dưới, dấu ấn *Hai Tam Giác Lồng Nhau* — Khiên Vua David (*Shield of David / Hexalpha*, phân biệt rõ với ngôi sao năm cánh *Pentalpha* ở mục 5 mới là Ấn Vua Solomon) cân bằng Hỏa hướng lên và Thủy hướng xuống). Trong truyền thuyết Do Thái, con Sư tử và con Rắn đều có 6 tên gọi trong kinh sách; đồng thời dưới góc nhìn đạo đức, 6 là số của **lao nhọc và thử thách** (*6 ngày lao động hái Manna*, ngày thứ Sáu và giờ thứ Sáu thử thách). Ở Ai Cập cổ từng tồn tại hội đồng Tư Tế Tối Cao gồm 6 vị trưởng lão.
 
 ### 7 · Thất Nguyên (Heptad) — Độc Lập, Bảy Hành Tinh & Nhịp Bảy Ngày
 
@@ -141,7 +141,7 @@ Nicomachus gọi Số Bảy là **Trinh Nữ / Nữ Thần Minerva (Athena)**: t
 
 Trong y học cổ và chiêm tinh học:
 - Phái Pythagoras lý giải thai kỳ **7 tháng** và **9 tháng** nuôi sống được nhờ hòa hợp được chẵn-lẻ (4+3=7, 5+4=9), còn thai **8 tháng** chỉ tách thành hai số cùng tính (4+4 hay 5+3).
-- Thầy thuốc Hy Lạp theo dõi **ngày thứ 7** như **ngày khủng hoảng định đoạt** của cơn sốt cấp tính; Hippocrates chia đời người thành **7 giai đoạn** (gắn chu kỳ **7 năm** đổi mới cơ thể); lịch sử các truyền thống đều có bảy kỳ quan, bảy hiền nhân Hy Lạp (*Thales, Solon, Bias, Chilon, Cleobulus, Pittacus, Periander*), bảy linh mạch *Chakras* / nguyên lý *Ấn Độ* và **Chu kỳ 7 ngày trong tuần** gắn bảy thiên thể.
+- Thầy thuốc Hy Lạp theo dõi **ngày thứ 7** như **ngày khủng hoảng định đoạt** của cơn sốt cấp tính; Hippocrates chia đời người thành **7 giai đoạn** (gắn chu kỳ **7 năm** đổi mới cơ thể); lịch sử các truyền thống đều có bảy kỳ quan, bảy hiền nhân Hy Lạp (*Thales, Solon, Bias, Chilon, Cleobulus, Pittacus, Periander*), bảy nguyên lý cấu thành con người (*Thất Nguyên Lý*) và 7 *Tatwas* Ấn Độ và **Chu kỳ 7 ngày trong tuần** gắn bảy thiên thể.
 
 ---
 
@@ -151,11 +151,11 @@ Trong y học cổ và chiêm tinh học:
 
 ### 8 · Bát Nguyên (Ogdoad) — Lập Phương Đầu Tiên & Hài Hòa Âm Giai
 
-Là **lập phương đầu tiên** (2 × 2 × 2 = 8), vừa chia đôi liên tục thành 4 → 2 → 1 nên đại diện cho **Bền Vững — Bất Biến — Đền Bù Công Chính** (*luật tương xứng*). Bát Âm trên nốt thứ tám của dãy nhạc lý khép trọn một quãng tám hòa điệu. Trong thần thoại và huyền học: tám vị thần nguyên thủy Ai Cập ở Hermopolis, tám người thoát nạn Đại Hồng Thủy trên thuyền Nô-ê, ngày thứ tám lập giao ước cắt bì ở Israel, cùng lời dẫn nguồn Hán học của G. Schlegel về **Bát Âm** (*Pah-yin*) — tám âm thanh nhạc khí cổ Trung Hoa.
+Là **lập phương đầu tiên** (2 × 2 × 2 = 8), vừa chia đôi liên tục thành 4 → 2 → 1 nên đại diện cho **Bền Vững — Bất Biến — Đền Bù Công Chính** (*luật tương xứng*). Bát Âm trên nốt thứ tám của dãy nhạc lý khép trọn một quãng tám hòa điệu. Trong thần thoại và huyền học: tám vị thần *Cabiri* ở Samothrace, tám người thoát nạn Đại Hồng Thủy trên thuyền Nô-ê, ngày thứ tám lập giao ước cắt bì ở Israel, cùng lời dẫn nguồn Hán học của G. Schlegel về **Bát Âm** (*Pah-yin*) — tám âm thanh nhạc khí cổ Trung Hoa.
 
 ### 9 · Cửu Nguyên (Ennead) — Cực Hạn Chữ Số Đơn & Bình Phương Lẻ Đầu Tiên
 
-Là **bình phương của số lẻ đầu tiên** (3 × 3 = 9), chặng cuối trước khi bước sang vòng chu kỳ mới của Thập Nguyên — nên gọi là **Chân Trời** (*Horizon*) và **Đại Dương** (*Oceanus*) bao bọc mọi chữ số đơn. Số 9 mang tính chất toán học kỳ lạ: mọi bội số của 9 cộng tổng các chữ số lại **luôn thu về 9** (9 × 2 = 18 → 1+8 = 9; 9 × 12 = 108 → 1+0+8 = 9), ví như Chân Lý đứng vững dù xoay chiều nào; tổng các chữ số 1+2+3+4+5+6+7+8+9 = 45 → 4+5 = 9. Gắn liền **Chín Nàng Thơ Hy Lạp (9 Muses)**, **9 bậc Thiên Thần** theo Dionysius, chu kỳ thai **9 tháng**, cửu tầng địa ngục-thiên giới, và lời khuyên kiêng kỵ số 81 (9 × 9, *đại hạn*) ở tuổi già cổ đại.
+Là **bình phương của số lẻ đầu tiên** (3 × 3 = 9), chặng cuối trước khi bước sang vòng chu kỳ mới của Thập Nguyên — nên gọi là **Chân Trời** (*Horizon*) và **Đại Dương** (*Oceanus*) bao bọc mọi chữ số đơn. Số 9 mang tính chất toán học kỳ lạ: mọi bội số của 9 cộng tổng các chữ số lại **luôn thu về 9** (9 × 2 = 18 → 1+8 = 9; 9 × 12 = 108 → 1+0+8 = 9), ví như Chân Lý đứng vững dù xoay chiều nào; tổng các chữ số 1+2+3+4+5+6+7+8+9 = 45 → 4+5 = 9. Gắn liền **Chín Nàng Thơ Hy Lạp (9 Muses)**, **9 bậc Thiên Thần** theo *Gregory* (năm 381, *Homily 34*), chu kỳ thai **9 tháng**, chín bậc quỷ giới tại *Sheol* (theo *John Heydon*), và lời khuyên kiêng kỵ số 81 (9 × 9, *đại hạn*) ở tuổi già cổ đại.
 
 ### 10 · Thập Nguyên (Decad) — Viên Mãn Vũ Trụ (*Panteleia / Kosmos*)
 
@@ -171,7 +171,7 @@ Toàn bộ truyền thống Do Thái và Ai Cập đặt trên nền Số Mườ
 
 ### 11 · Số Mười Một — Bất Toàn Vượt Ngưỡng
 
-Đứng ngay sau viên mãn của Thập Nguyên 10 mà chưa tới trật tự chu kỳ mới của 12, Số 11 thường mang sắc thái **dư thừa, phi quy chuẩn hay cảnh tỉnh**: mười một tông đồ còn lại sau khi Giu-đa lìa nhóm; mười một ngày chênh lệch giữa dương lịch và âm lịch; giờ thứ mười một trong dụ ngôn vườn nho; mười một màn trướng lông dê trên Đền Tạm. Người Ai Cập cổ ví 11 là bước vượt ranh giới chuẩn mực.
+Đứng ngay sau viên mãn của Thập Nguyên 10 mà chưa tới trật tự chu kỳ mới của 12, Số 11 thường mang sắc thái **dư thừa, phi quy chuẩn hay cảnh tỉnh**: mười một tông đồ còn lại sau khi Giu-đa lìa nhóm; giờ thứ mười một trong dụ ngôn vườn nho; 11 *Averse Sephiroth*, 11 thứ hương liệu của Rabbi Jochanan. Người Ai Cập cổ ví 11 là bước vượt ranh giới chuẩn mực.
 
 ### 12 · Thập Nhị (12) — Chu Kỳ Thời Gian, Chiêm Tinh & Đối Chiếu Đa Văn Minh
 
@@ -206,11 +206,11 @@ Westcott **bác bỏ thành kiến** coi 13 là điềm gở bản chất: nỗi
 
 ### Hệ ẩn dụ số trong tiếng Phạn & Chu kỳ Tuế Sai
 
-Dẫn nhà nhân học Edward B. Tylor, Westcott ghi nhận người Ấn Độ cổ thay thế các số thấp bằng hình tượng tự nhiên rất giàu tính thơ: 1 là *Trăng* hay *Đất*; 2 là *mắt, cánh, tay* có đôi; 3 là *ba dạng lửa hay ba đức tính (Guna)*; 4 là *tứ Vệ Đà, tứ đại dương*; 6 là *sáu mùa*; 7 là *bảy hiền giả hay bảy nguyên âm*; 12 là *Mặt Trời, Hoàng Đạo*; 20 là *mười ngón tay cộng mười ngón chân*. Ở tầng thiên văn, Westcott liệt kê **Định luật Bode** (lấy dãy 0, 3, 6, 12, 24, 48, 96, 192 cộng thêm 4 thành 4, 7, 10, 16, 28, 52, 100, 196 phản ánh khoảng cách tương đối các hành tinh từ Thủy tinh tới Thiên Vương tinh, với ô 28 là vành đai tiểu hành tinh) và **Đại Chu Kỳ Tuế Sai (Platonic Year)** dài xấp xỉ **25.816 đến 25.920 năm**, khiến điểm Xuân Phân dịch chuyển lùi 1 cung Hoàng Đạo mỗi **2.160 năm** (từ chòm Kim Ngưu sang Bạch Dương và nay tiến vào Song Ngư dù chiêm tinh vẫn giữ quy ước gọi cung Xuân Phân đầu tiên là Bạch Dương).
+Dẫn nhà nhân học Edward B. Tylor, Westcott ghi nhận người Ấn Độ cổ thay thế các số thấp bằng hình tượng tự nhiên rất giàu tính thơ: 1 là *Trăng* hay *Đất*; 2 là *mắt, cánh, tay* có đôi; 3 là *ba dạng lửa hay ba đức tính (Guna)*; 4 là *tứ Vệ Đà, tứ đại dương*; 6 là *sáu mùa*; 7 là *bảy hiền giả hay bảy nguyên âm*; 12 là *Mặt Trời, Hoàng Đạo*; 20 là *hai mươi móng tay chân (nails of hands and feet)*. Ở tầng thiên văn, Westcott liệt kê **Định luật Bode** (lấy dãy 0, 3, 6, 12, 24, 48, 96, 192 cộng thêm 4 thành 4, 7, 10, 16, 28, 52, 100, 196 phản ánh khoảng cách tương đối các hành tinh từ Thủy tinh tới Thiên Vương tinh, với ô 28 là vành đai tiểu hành tinh) và **Đại Chu Kỳ Tuế Sai (Platonic Year)** dài xấp xỉ **25.816 đến 25.920 năm**, khiến điểm Xuân Phân dịch chuyển lùi 1 cung Hoàng Đạo mỗi **2.160 năm** (từ chòm Kim Ngưu sang Bạch Dương và nay tiến vào Song Ngư dù chiêm tinh vẫn giữ quy ước gọi cung Xuân Phân đầu tiên là Bạch Dương).
 
 ### Số Cao Hơn, Chu Kỳ Lịch Sử & Số Sách Khải Huyền
 
-- **Chuỗi số cao hơn tiêu biểu (14–6.000+):** 14 khúc thi thể Osiris, 14 sách Nguỵ Thư Hy Lạp, ba nhịp 14 đời gia phả trong Phúc Âm Ma-thi-ơ và ngày thứ 14 cơn sốt; 16 là *Hạnh Phúc* (số lá Hoàng Gia trong bộ Tarot); 17 bị người Ai Cập và phái Pythagoras kiêng kỵ gọi là *Antiphraxis (Ách Tắc)* vì đứng xen giữa bình phương 16 (4×4) và hình chữ nhật 18 (3×6), lại là ngày rằm âm lịch liên quan truyền thuyết Osiris (theo Plutarch); 25 là chu kỳ Ai Cập Apis; 40 ngày thử thách hoặc thanh lọc; 50 năm *Ân Xá*; 70 trưởng lão; 120 năm hầm mộ Rosicrucian đóng kín từ 1484 đến 1604; 365 ngày năm dương lịch; 432.000 năm của *Kali Yuga* (với năm 1911 ứng năm thứ 5.013 khởi đầu từ tháng Hai năm 3.102 TCN); và 6.000 năm phân chia kỷ nguyên thế giới (*2.000 năm Hỗn Mang + 2.000 năm Luật Pháp + 2.000 năm thời Đấng Cứu Thế*).
+- **Chuỗi số cao hơn tiêu biểu (14–6.000+):** 14 khúc thi thể Osiris, 14 sách Nguỵ Thư Hy Lạp, ba nhịp 14 đời gia phả trong Phúc Âm Ma-thi-ơ và ngày thứ 14 cơn sốt; 16 là *Hạnh Phúc* (số lá Hoàng Gia trong bộ Tarot); 17 bị người Ai Cập và phái Pythagoras kiêng kỵ gọi là *Antiphraxis (Ách Tắc)* vì đứng xen giữa bình phương 16 (4×4) và hình chữ nhật 18 (3×6), lại là ngày rằm âm lịch liên quan truyền thuyết Osiris (theo Plutarch); 26 là số danh hiệu Jehovah (*IHVH*); 40 ngày thử thách hoặc thanh lọc; **50 Cổng của Binah** (*Gates of Binah*); **70** là số của *Sod*, 70 quốc gia, 70 ngôn ngữ và 70 năm lưu đày (*Hội đồng Sanhedrin gồm 71 vị và 120 Elders*); 120 năm hầm mộ Rosicrucian đóng kín từ 1484 đến 1604; 365 ngày năm dương lịch; 432.000 năm của *Kali Yuga* (với năm 1911 ứng năm thứ 5.013 khởi đầu từ tháng Hai năm 3.102 TCN); và 6.000 năm phân chia kỷ nguyên thế giới (*2.000 năm Hỗn Mang + 2.000 năm Luật Pháp + 2.000 năm thời Đấng Cứu Thế*).
 - **Bảng tổng kết các con số Sách Khải Huyền:** Nêu cấu trúc chặt chẽ qua các bộ **2** (*2 nhân chứng, 2 chân đèn*), **3,5** (*ba ngày rưỡi*), **4** (*bốn góc đất, bốn sinh vật sống đầy mắt có sáu cánh — Westcott chú thích từ Beasts nên dịch là sinh vật sống, bốn kỵ sĩ trắng-đỏ-xám-đen*), **7** (*7 Hội Thánh, 7 chân đèn, 7 ngôi sao, 7 ấn, 7 kèn, 7 sấm, 7 bát thịnh nộ, 7 thần linh trước Ngai*), **10** (*10 sừng, 10 vương miện*), **12** (*12 chi tộc Israel, 12 sứ đồ, 12 cổng Thành Jerusalem Mới*), và **666** (*tượng trưng con thú có hai sừng*).
 
 ---
