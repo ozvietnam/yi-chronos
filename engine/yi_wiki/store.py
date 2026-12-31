@@ -244,62 +244,50 @@ _STRICT_DEV_TRIGGERS = (
     "chủ đề catalog",
     "project lexicon",
     "paradigm",
-    "interpret.py",
     "deepseek v4 pro",
-    "em chỉnh tone",
-    "em (claude)",
-    "soul.md",
-    "case_studies.json",
-    "privacy audit",
-    "privacy fix",
-    "privacy by design",
-    "commit message",
     "q4 phê mệnh",
     "q4 features",
     "q3 wiki",
-    "multi-school respect",
-    "conflict mappings",
     "pr approved",
     "ticket linked",
     "over-engineer",
-    "log mọi action",
-    "học trò thiệu khang tiết",
+    "privacy audit",
+    "privacy fix",
+    "privacy by design",
 )
 # Các từ/cụm chỉ lọc ở đường `passages` (tránh cắt nhầm bảng `concept_index` / `authors` / `works`,
 # ví dụ "Viên Thiên Cương — đồng tác giả Thôi Bối Đồ", "trolley problem", "Phase 1/12." Vòng Trường Sinh).
 _PASSAGE_ONLY_DEV_RE = re.compile(
     r"(?:"
-    r"interpret\.py|safety_check\.py|\bengine/|\bapi/|/api/|"
+    r"interpret\.py|safety_check\.py|\bengine\b|\bapi\b|/api/|"
     r"deepseek|qwen-vl|em\s*\(claude\)|claude\)|"
-    r"\brefactor\b|\bsoul\.md\b|\bcase_studies\.json\b|"
-    r"\bllm\b|\bprompt\b|\buser\b|"
+    r"\brefactor\b|\bsoul\b|\bcase_studies\.json\b|"
+    r"\bllm\b|\bprompt\b|\buser\b|\buserbadge\b|ceo@ngantin\.vn|@ngantin\.vn|"
     r"em\s+chỉnh\s+tone|anh\s*\+\s*em|em\s+đại\s+đồng|"
     r"anh\s+chọn\s+em|em\s+báo\s+\+\s*fix|em\s*\+\s*anh|"
-    r"privacy\s+(?:audit|fix|by\s+design|chân\s+thành|bằng|:)|"
-    r"code\s+review|postmortem|bịa\s+code|hot-fix|trị\s+bug|"
-    r"cưỡng\s+cầu\s+fix|bug\s+(?:do|recurring|nhỏ)|"
-    r"production\s+bug|trong\s+production|deploy\s+live|"
-    r"gitignore|pre-prod|double-test|cross-check|"
-    r"bị\s+troll|key\s*\(user|wiki\s*\+\s*sage|sage\s+mai\s+hoa|sage\s+tử\s+vi|"
-    r"em\s+\"nuôi\"|mỗi\s+phiên\s+múc\s+nước|q3\s+tr\.186|q4\s+phase\s+a|"
-    r"phase\s+a\b|soul\s+32k|soul\s+lộn\s+xộn|canonical\s+trình\s+di|"
-    r"session\s*=|feature\s+mới|open-source\s+contributor|project\s+dài\s+hơi|"
-    r"v4\s+pro|v4\s+luận|v1\.12|v3\.0|v0\.14|kept_all|engine\s+output|"
-    r"engine\s+luận\s+sâu|engine\s+stuck|engine\s+nhắc|engine\s+nên|"
-    r"engine\s+\"tới\"|engine\s+lên|engine\s+không|engine\s+ngộ|"
-    r"engine\s+phải|engine\s+v[123]|engine\s+sage|lửa\s+llm|"
+    r"em\s+đã\s+(?:encode|thay\s+đổi|\"chinh\")|em\s+xác\s+nhận|em\s+vá|em\s+\"nuôi\"|em\s+\"quan\s+vật\"|"
+    r"\bprivacy\b|\bincident\b|\bdeploy\b|\bdebug\b|\baudit\b|"
+    r"\bpatch\b|\bwire\b|\blegacy\b|\bbug\b|\bsage\b|\bengineer\b|"
+    r"code\s+review|postmortem|bịa\s+code|hot-fix|hot\s+feature|"
+    r"cưỡng\s+cầu\s+fix|retry-loop|fix\s+root\s+cause|đổi\s+ui|"
+    r"external_omen|phe_menh_sau|task\s+#\d+|gitignore|pre-prod|double-test|cross-check|"
+    r"bị\s+troll|key\s*\(user|multi-sage|key-on-call|\bpager\b|"
+    r"mỗi\s+phiên\s+múc\s+nước|q3\s+tr\.186|q4\s+phase\s+a|q4\s+12\s+engines|"
+    r"phase\s+a\b|canonical\s+trình\s+di|session\s*=|feature\s+mới|"
+    r"open-source|open\s+source|bureaucracy|portfolio|peter\s+principle|"
+    r"project\s+dài\s+hơi|v4\s+pro|v4\s+luận|v1\.12|v3\.0|v0\.14|kept_all|"
     r"output\s+llm|output\s+tiểu\s+quá|output\s+cái\s+user|output\s+đẹp|"
     r"output\s+có\s+chất|output\s+có\s+vui|output\s+filter|"
     r"log\s+mọi\s+action|input\s+không\s+chính|hallucination|"
     r"đồng\s+tác\s+giả\"\s*2026|tập\s+như\s+giác|nịnh\s+sếp|"
-    r"database\s+tụ|không\s+cần\s+marketing|không\s+marketing|debug\s+v1\.12|"
+    r"database\s+tụ|không\s+cần\s+marketing|không\s+marketing|"
     r"multi-school\s+respect|conflict\s+mappings|psychological\s+safety|"
-    r"chống\s+spam|không\s+retry|engineer\s+fix|engineer\s+nịnh|engineer\s+khó|"
-    r"founder\s+pivot|founder\s+data|founder\b|advisor\s+đồng\s+ý|"
-    r"bớt\s+data\s+thu\s+thập|bớt\s+llm|giếng\s+bùn\s*=\s*soul|"
-    r"audit\s+endpoints|em\s+\"quan\s+vật\"|nhảy\s+phase|"
+    r"chống\s+spam|không\s+retry|founder\b|advisor\s+đồng\s+ý|"
+    r"bớt\s+data\s+thu\s+thập|bớt\s+llm|nhảy\s+phase|"
     r"thông\s+báo\s+ngay\s+cho\s+user|học\s+trò\s+thiệu\s+khang\s+tiết|"
-    r"kẻ\s+cắt\s+cỏ\s+kiếm\s+củi.*user|feedback\s+user"
+    r"kẻ\s+cắt\s+cỏ\s+kiếm\s+củi.*user|feedback\s+user|"
+    r"áp\s+dụng\s+modern|áp\s+dụng\s+engineering|"
+    r"đầu\s+tư\s+(?:mạnh\s+ở\s+)?core|promote\b|code\s+rác|code\s+cũ"
     r")",
     re.IGNORECASE,
 )
@@ -462,9 +450,9 @@ def _clean_public_passage_rows(rows: list[dict], limit: int) -> list[dict]:
             row["raw_text"] = clean_public_passage_text(raw_text)
             if not row["raw_text"].strip():
                 continue
-        if isinstance(row.get("topic"), str) and _has_dev_trigger(row["topic"]):
+        if isinstance(row.get("topic"), str) and _has_passage_dev_trigger(row["topic"]):
             row["topic"] = clean_public_passage_text(row["topic"])
-        if isinstance(row.get("summary_50w"), str) and _has_dev_trigger(row["summary_50w"]):
+        if isinstance(row.get("summary_50w"), str) and _has_passage_dev_trigger(row["summary_50w"]):
             row["summary_50w"] = clean_public_passage_text(row["summary_50w"])
         if row.get("concepts_mentioned") is not None:
             row["concepts_mentioned"] = _clean_json_str_list(row["concepts_mentioned"])
