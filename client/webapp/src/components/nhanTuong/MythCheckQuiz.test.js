@@ -111,6 +111,7 @@ describe("MythCheckQuiz — tự kiểm nhanh 30 câu Nhân Tướng Học", () 
     expect(host.textContent).toContain("Hippocrates");
     expect(host.textContent).toContain("buồn, vui, mừng, giận, kính, ái");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
+    expect(host.textContent).not.toMatch(/\*[^*\s][^*]*\*/);
 
     // Đặt lại
     host.querySelector("button.mq-reset").click();

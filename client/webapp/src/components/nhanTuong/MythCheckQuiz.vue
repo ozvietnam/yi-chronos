@@ -235,15 +235,15 @@ const QUESTIONS = [
     answer: false,
     sourceVi: "Mạnh Tử · Công Tôn Sửu Thượng",
     explainVi:
-      "Không. Mạnh Tử ví sự nôn nóng gượng ép như người nhổ lúa kéo lên ('trợ trưởng giả, át miêu giả dã'); nuôi dưỡng nội lực và thần sắc luôn cần thời gian tự nhiên.",
+      "Không. Mạnh Tử ví sự nôn nóng gượng ép như người nhổ lúa kéo lên ('trợ chi trưởng giả, át miêu giả dã'); nuôi dưỡng nội lực và thần sắc luôn cần thời gian tự nhiên.",
   },
   {
     id: "hippocrates-so-voi-chinh-nen-minh",
-    prompt: "Trong tác phẩm Dự liệu, Hippocrates khuyên nên so khuôn mặt với chính vẻ thường ngày khỏe mạnh của người ấy thay vì chấm điểm đẹp–xấu đồng loạt phải không?",
+    prompt: "Trong sách Tiên lượng, Hippocrates khuyên nên so khuôn mặt với chính vẻ thường ngày khỏe mạnh của người ấy thay vì chấm điểm đẹp–xấu đồng loạt phải không?",
     answer: true,
     sourceVi: "Hippocrates · Khí Sắc (Adams dịch, 1849)",
     explainVi:
-      "Đúng. Bản dịch 1849 ghi rõ tiêu chí tốt nhất là diện mạo 'giống như chính nó khi khỏe mạnh' (*if like itself*), đồng thời cần hỏi giấc ngủ và bữa ăn trước khi kết luận.",
+      "Đúng. Bản dịch 1849 ghi rõ tiêu chí tốt nhất là diện mạo 'giống như chính nó khi khỏe mạnh' (if like itself), đồng thời cần hỏi giấc ngủ và bữa ăn trước khi kết luận.",
   },
 ];
 
