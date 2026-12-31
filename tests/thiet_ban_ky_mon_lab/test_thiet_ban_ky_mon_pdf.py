@@ -59,3 +59,18 @@ def test_thiet_ban_ky_mon_pdf_and_manifest_clean():
     assert "***" not in content_txt
     assert content_txt.endswith("\n") and not content_txt.endswith("\n\n")
     assert "log₂ 518.400 = 18,9837" in content_txt
+    for stale in (
+        "age_marks_raw",
+        "NGU_AM_MAP",
+        "lap_thiet_ban_so",
+        "detect_cach_cuc",
+        "cross_ref_tu_vi",
+        "composite_score",
+        "death_year",
+        "hex_simple",
+        "roadmap.md",
+        "_flu",
+        "if thien_can",
+    ):
+        assert stale not in full, stale
+        assert stale not in content_txt, stale

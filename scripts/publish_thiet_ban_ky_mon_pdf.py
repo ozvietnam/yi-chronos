@@ -154,6 +154,67 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("`lap_so.py`", "phân hệ lập số")
         ln = ln.replace("`van_nien.py`", "phân hệ vận niên")
         ln = ln.replace("`dia_can == \"戊\"`", "kiểm đúng thiên can địa bàn 戊")
+        ln = ln.replace(" *(gần số `4.361` trong `roadmap.md`)*", " *(gần mốc `4.361` trong lộ trình cũ)*")
+        ln = ln.replace("bộ lọc `_flu`", "bộ lọc dấu hiệu rò rỉ")
+        ln = ln.replace("Trong `detect_cach_cuc`, điều kiện đang viết:", "Ở hàm nhận diện cách cục ban đầu, điều kiện đã bắt cả 6 thiên can địa bàn `戊, 己, 庚, 辛, 壬, 癸` khi thiên bàn gặp `丙` (lỗi đã được vá trên bản mới):")
+        for _src_tok, _dst_tok in (
+            ("`age_marks_raw`", "cột nhãn tuổi gốc"),
+            ("`seq_confidence`", "mức tin cậy đánh số"),
+            ("`NGU_AM_MAP`", "bảng Ngũ Âm"),
+            ("`lap_thiet_ban_so`", "hàm lập số"),
+            ("`ban_menh_dieu_van`", "bảng điều văn bản mệnh"),
+            ("`basic_so`", "chỉ số cơ sở"),
+            ("`kao_khac_cha_me`", "phép khảo khắc cha mẹ"),
+            ("`zh_regex_age`", "mẫu tuổi chữ Hán trực tiếp"),
+            ("`death_year <= 2015`", "năm mất ≤ 2015"),
+            ("`peak_year`", "năm đỉnh cao"),
+            ("`adverse_year`", "năm biến cố"),
+            ("`tabular_verses`", "bảng điều văn"),
+            ("`interpret_personal_chart(state)`", "hàm đọc bàn cá nhân"),
+            ("`cross_ref_tu_vi`", "mục đối chiếu Tử Vi"),
+            ("`cross_ref_bat_tu`", "mục đối chiếu Bát Tự"),
+            ("`cross_ref_kinh_dich`", "mục đối chiếu Kinh Dịch"),
+            ("`dai_van_cycle`", "mục đại vận"),
+            ("`4_truc_resonance`", "mục cộng hưởng 4 trục"),
+            ("`fingerprint_summary`", "mục tóm tắt dấu vân bàn"),
+            ("`tri_phu_cung`", "cung Trị Phù"),
+            ("`bai_cuc_birth`", "bài cục gốc"),
+            ("`tam_dai_cat_tinh`", "ba sao cát lớn"),
+            ("`than_ratio`", "tỷ lệ thần"),
+            ("`truc_dong_hop_luc`", "trực động hợp lực"),
+            ("`tu_thien_anh`", "tứ thiên anh"),
+            ("`sinh_thien_bong`", "sinh thiên bồng"),
+            ("`nhat_ky_thuong_mon`", "nhật kỳ thương môn"),
+            ("`trung_cung_quy_doi`", "quy đổi trung cung"),
+            ("`hinh_cach`", "hình cách"),
+            ("`dinh_huu_tam`", "đinh hữu tam"),
+            ("`mean_diff` (`peak - adverse`)", "chênh trung bình (đỉnh − biến cố)"),
+            ("`composite_score`", "điểm tổng hợp"),
+            ("`tri_phu_mon_score`", "điểm Môn tại cung Trị Phù"),
+            ("`ky_at_cat_mon`", "số Tam Kỳ rơi 3 Cát Môn"),
+            ("`cach_cuc_clean_score`", "điểm cách cục sạch"),
+            ("`pan_minute`", "phút chuyển cục"),
+            ("`hex_simple`", "bảng đơn giản dự phòng"),
+            ("`zh == ''`", "chữ Hán trống"),
+            ("`mineru-only`", "nguồn quét tự động"),
+            ("`uncertain-qwen`", "câu cần soát thêm"),
+            ("`di-ban`", "dị bản"),
+            ("`sach-de-trong`", "sách để trống"),
+            ("`vi-tri-1`", "vị trí 1"),
+            ("`vi-tri-2`", "vị trí 2"),
+            ("`anchored`", "đã neo số"),
+            ("`counted`", "đếm nối tiếp"),
+            ("`NGU_AM_MAP[(3,4)] == NGU_AM_MAP[(11,12)]`", "bảng Ngũ Âm trùng hàng `(3,4)` và `(11,12)`"),
+            ("`pan_minute()` (*Khắc Gia Kỳ Môn*)", "*Khắc Gia Kỳ Môn*"),
+            ("`gpan()` (*Kim Hàm Ngọc Kính*)", "*Kim Hàm Ngọc Kính*"),
+            ("`hour == 23`", "giờ Tý muộn `23h`"),
+            ("`roadmap.md`", "lộ trình cũ"),
+            ("roadmap.md", "lộ trình cũ"),
+            ("NGU_AM_MAP", "bảng Ngũ Âm"),
+            ("pan_minute", "Khắc Gia Kỳ Môn"),
+            ("| - bộ tính tiết khí", "| - Bộ tính tiết khí"),
+        ):
+            ln = ln.replace(_src_tok, _dst_tok)
         ln = ln.replace("(nhờ `ADR-0039` đã thống nhất `kinqimen` về bộ tính tiết khí)", "(đã thống nhất toàn hệ thống về cùng một bộ tính tiết khí)")
         ln = ln.replace("dữ liệu mẫu `1988`", "dữ liệu mẫu cứng nội bộ")
         ln = ln.replace("lá mẫu `1988`", "mẫu cứng nội bộ")
@@ -173,6 +234,13 @@ def _clean_reader_pass(md: str) -> str:
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)
+    # Loại bỏ đoạn code Python mẫu trong mục 2.1 để thân thiện với độc giả
+    out = re.sub(
+        r"```python\n.*?if thien_can == \"丙\".*?\n```\n?",
+        "",
+        out,
+        flags=re.DOTALL,
+    )
     # Thêm dòng trống trước danh sách Markdown để tránh Pandoc dính chữ thành `*` thô
     final_lines: list[str] = []
     for ln in out.splitlines():
