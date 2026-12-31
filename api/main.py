@@ -7105,14 +7105,16 @@ UPLOAD_TEMP_ROOT = PUBLISHING_PROJECT_ROOT / "tmp_uploads"
 
 
 @app.get("/api/yi-publishing/books")
-def yi_publishing_books(hide_test: bool = False) -> dict:
-    """List all books from books_store, merged with MinerU output detection.
+def yi_publishing_books(request: Request, hide_test: bool = False) -> dict:
+    """List all books from books_store, merged with MinerU output detection. Owner-only.
 
     Returns enhanced fields: cover_url, progress, stage, active_job_id, is_test_fragment.
     Set `hide_test=true` to omit obvious smoke-test slices (e.g. `q3-first5`, `q3-pages6-15`).
     For books found in MinerU output but not in books_store, auto-register
     a stub entry (migration backward-compat).
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
     from engine.yi_publishing.five_layer_page import dich_lai_stats
     from engine.yi_publishing.jobs import get_default_store as get_jobs_store
@@ -7227,8 +7229,10 @@ def _resolve_book_content(book_id: str) -> Optional[dict]:
 
 
 @app.get("/api/yi-publishing/books/{book_id}/pages")
-def yi_publishing_pages(book_id: str) -> dict:
-    """List pages with region count + types for a book."""
+def yi_publishing_pages(book_id: str, request: Request) -> dict:
+    """List pages with region count + types for a book. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": f"Book not found: {book_id}"}
@@ -7306,12 +7310,14 @@ def _build_lines_for_block(block: dict, region_id: str) -> list[dict]:
 
 
 @app.get("/api/yi-publishing/pages/{book_id}/{page_num}")
-def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
-    """Get layout JSON for a specific page (1-indexed).
+def yi_publishing_page_layout(book_id: str, page_num: int, request: Request) -> dict:
+    """Get layout JSON for a specific page (1-indexed). Owner-only.
 
     Reads MinerU middle.json (line-level structure preserved).
     Merges with stored translations per region/line.
     """
+    from api.auth import require_owner
+    require_owner(request)
     middle_path = _find_middle_json(book_id)
     if not middle_path:
         return {"status": "error", "message": f"Book middle.json not found: {book_id}"}
@@ -7416,8 +7422,10 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
 
 
 @app.get("/api/yi-publishing/pages/{book_id}/{page_num}/image")
-def yi_publishing_page_image(book_id: str, page_num: int):
-    """Return page image (PNG rendered from origin PDF)."""
+def yi_publishing_page_image(book_id: str, page_num: int, request: Request):
+    """Return page image (PNG rendered from origin PDF). Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
@@ -7464,8 +7472,10 @@ def yi_publishing_page_image(book_id: str, page_num: int):
 
 
 @app.get("/api/yi-publishing/images/{book_id}/{filename}")
-def yi_publishing_extracted_image(book_id: str, filename: str):
-    """Return extracted image (from MinerU images/ folder)."""
+def yi_publishing_extracted_image(book_id: str, filename: str, request: Request):
+    """Return extracted image (from MinerU images/ folder). Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     info = _resolve_book_content(book_id)
     if not info:
         return {"status": "error", "message": "Book not found"}
@@ -7608,8 +7618,10 @@ def yi_publishing_redraw_region(
 
 
 @app.get("/api/yi-publishing/redrawn/{book_id}/{filename}")
-def yi_publishing_redrawn_image(book_id: str, filename: str):
-    """Serve redrawn PNG."""
+def yi_publishing_redrawn_image(book_id: str, filename: str, request: Request):
+    """Serve redrawn PNG. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     img_path = _safe_child_path(REDRAWN_ROOT, book_id, filename)
     if img_path is None or not img_path.is_file():
         return {"status": "error", "message": "Not found"}
@@ -7617,8 +7629,10 @@ def yi_publishing_redrawn_image(book_id: str, filename: str):
 
 
 @app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn")
-def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str) -> dict:
-    """List all redrawn versions for a region."""
+def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str, request: Request) -> dict:
+    """List all redrawn versions for a region. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     if page_num < 1 or not _safe_path_segment(region_id):
         return {"status": "ok", "versions": []}
     book_dir = _safe_child_path(REDRAWN_ROOT, book_id)
@@ -7868,7 +7882,7 @@ def yi_publishing_auto_translate_page(
     require_owner(request)
     from engine.yi_publishing.translator import translate_page_lines
 
-    layout_resp = yi_publishing_page_layout(book_id, page_num)
+    layout_resp = yi_publishing_page_layout(book_id, page_num, request)
     if layout_resp.get("status") != "ok":
         return layout_resp
 
@@ -8061,8 +8075,10 @@ def yi_publishing_auto_translate_page(
 
 
 @app.get("/api/yi-publishing/translator/status")
-def yi_publishing_translator_status() -> dict:
-    """Report which providers are configured for the translator."""
+def yi_publishing_translator_status(request: Request) -> dict:
+    """Report which providers are configured for the translator. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.translator import has_paid_fallback, PAID_TRANSLATION_MODELS, FREE_TRANSLATION_MODELS
     return {
         "status": "ok",
@@ -8433,8 +8449,10 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
 
 
 @app.get("/api/yi-publishing/uploads/{temp_id}/cover")
-def yi_publishing_upload_cover(temp_id: str):
-    """Serve temp cover during upload wizard."""
+def yi_publishing_upload_cover(temp_id: str, request: Request):
+    """Serve temp cover during upload wizard. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     if not _safe_path_segment(temp_id):
         raise HTTPException(status_code=404, detail="Cover not found")
     p = _safe_child_path(UPLOAD_TEMP_ROOT, f"{temp_id}-cover.jpg")
@@ -8504,8 +8522,10 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
 
 
 @app.get("/api/yi-publishing/books/{book_id}/cover")
-def yi_publishing_book_cover(book_id: str):
-    """Serve cover JPEG. Falls back to placeholder if missing."""
+def yi_publishing_book_cover(book_id: str, request: Request):
+    """Serve cover JPEG. Falls back to placeholder if missing. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
 
     if not _safe_path_segment(book_id):
@@ -8676,11 +8696,13 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
 
 
 @app.get("/api/yi-publishing/books/{book_id}/plan")
-def yi_publishing_get_plan(book_id: str) -> dict:
-    """Get onboarding plan artifacts (profile + TOC + OCR config) for a book.
+def yi_publishing_get_plan(book_id: str, request: Request) -> dict:
+    """Get onboarding plan artifacts (profile + TOC + OCR config) for a book. Owner-only.
 
     Returns 404 if book hasn't been onboarded yet.
     """
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.books_store import get_store
 
     store = get_store()
@@ -8775,11 +8797,14 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
 
 @app.get("/api/yi-publishing/jobs")
 def yi_publishing_list_jobs(
+    request: Request,
     active: bool = False,
     book_id: Optional[str] = None,
     limit: int = 50,
 ) -> dict:
-    """List jobs (newest first). Optional filters."""
+    """List jobs (newest first). Optional filters. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.jobs import get_default_store
 
     jobs_store = get_default_store()
@@ -8788,8 +8813,10 @@ def yi_publishing_list_jobs(
 
 
 @app.get("/api/yi-publishing/jobs/{job_id}")
-def yi_publishing_get_job(job_id: str) -> dict:
-    """Single job status."""
+def yi_publishing_get_job(job_id: str, request: Request) -> dict:
+    """Single job status. Owner-only."""
+    from api.auth import require_owner
+    require_owner(request)
     from engine.yi_publishing.jobs import get_default_store
 
     jobs_store = get_default_store()
