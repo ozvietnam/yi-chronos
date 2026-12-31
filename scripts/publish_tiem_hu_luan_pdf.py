@@ -53,8 +53,17 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.68em 0; }
 """
 
 
+def _fix_ol_start(html: str) -> str:
+    """Bù lỗi WeasyPrint 68.1 bỏ qua thuộc tính start='N' trên thẻ <ol>."""
+    return re.sub(
+        r'<ol([^>]*\bstart="(\d+)"[^>]*)>',
+        lambda m: f'<ol{m.group(1)} style="counter-reset: list-item {int(m.group(2)) - 1};">',
+        html,
+    )
+
+
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -63,12 +72,12 @@ def _blocked_url_fetcher(url: str, *args, **kwargs):
 def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
     txt = re.sub(r"\n-{3,}\s*\n+(?=#{1,3} )", "\n\n", txt)
-    txt = txt.replace(" -> ", " → ")
+    txt = txt.replace(" <-> ", " ↔ ").replace(" -> ", " → ")
     out: list[str] = []
     for ln in txt.splitlines():
         if (
             out
-            and re.match(r"^\s*[-*]\s+", ln)
+            and re.match(r"^\s*(?:[-*]|\d+\.)\s+", ln)
             and out[-1].strip()
             and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1])
         ):
@@ -86,19 +95,18 @@ def main() -> int:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {BOOK_ID}")
 
     title = manifest["title_vi"].replace('"', "'")
-    title_orig = manifest.get("title_orig", "").replace('"', "'")
     author = manifest.get("author", "Tư Mã Quang · Trương Đôn Thực (Tống)").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig} — Hệ Số Lý Ngũ Hành & 55 Hành Tống Nho (Phạm Vi Công Cộng)"\n'
+        'subtitle: "Bắc Tống – Nam Tống · Tứ Bộ Tùng San — Hệ Số Lý Ngũ Hành & 55 Hành (Phạm Vi Công Cộng)"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
         'toc-title: "Mục lục"\n'
         "---\n\n"
         "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản phục dựng từ *Tiềm Hư & Tiềm Hư Phát Vi Luận* "
-        "thuộc **phạm vi công cộng** (`PUBLIC-DOMAIN`, Bắc–Nam Tống). Hệ thống số lý cơ số 5 (Ngũ Hành) "
+        "thuộc **phạm vi công cộng** (Bắc–Nam Tống). Hệ thống số lý cơ số 5 (Ngũ Hành) "
         "của Tư Mã Quang được trình bày trung thực như di sản tư tưởng và tổ hợp cổ điển nối tiếp *Thái Huyền Kinh*.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
@@ -126,6 +134,7 @@ def main() -> int:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
+        html_text = _fix_ol_start(html_text)
         html_text = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', html_text)
         html_path.write_text(html_text, encoding="utf-8")
 

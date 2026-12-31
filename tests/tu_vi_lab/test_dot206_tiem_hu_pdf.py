@@ -13,6 +13,9 @@ _BOOK_ID = "ha-lac-tu-ma-quang-tiem-hu-luan-pd"
 _PDF_PATH = _ROOT / "data/published/tiem-hu-phat-vi-luan-v1.0.pdf"
 _MANIFEST_PATH = _ROOT / "data/restored_books" / _BOOK_ID / "manifest.json"
 _BAD_CPS = (0x0B09, 0x0A71, 0x07A1, 0x082F, 0x25CC, 0xFFFD, 0xFE0E, 0xFE0F)
+_CJK_RE = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U0003134a\U0001d300-\U0001d35f]"
+)
 
 
 def test_tiem_hu_luan_pdf_clean_full_width() -> None:
@@ -45,9 +48,11 @@ def test_tiem_hu_luan_pdf_clean_full_width() -> None:
                 for sp in ln.get("spans", []):
                     assert "LastResort" not in sp["font"], f"Trang {i} dùng LastResort: {sp['text'][:20]}"
                     assert "Times" not in sp["font"], f"Trang {i} dùng Times: {sp['font']}"
+                    assert "PingFang" not in sp["font"], f"Trang {i} dùng PingFang: {sp['font']}"
         for cp in _BAD_CPS:
             assert chr(cp) not in txt, f"Trang {i} chứa ký tự lỗi U+{cp:04X}"
 
     full_txt = "\n".join(all_text_parts)
+    assert not _CJK_RE.search(full_txt), "Không để chữ Hán trên bản PDF thuần Việt (test_w16)"
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*\*", r"==", r":\s*-\s+"):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
