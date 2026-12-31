@@ -82,7 +82,7 @@ Sang **Quyển 6**, Vạn Dân Anh hệ thống hóa hoàn chỉnh phép đặt 
 * **Thứ Tự Mười Hai Vị Chuẩn Trong Tổng Quy Thập Nhị Vị Luận (Quyển 6):** Phối hợp hệ thống *Lan Giá Kinh* và *Điện Giá Kinh* cho từng cung *(Thiên Trụ · Thiên Bảo · Thiên Ngọc · Thiên Phú · Thiên Cô · Bộc Mã · Thiên Đối · Sát Nạn · Cận Cường · Quan Lộc Cường tinh · Phúc Thọ tinh · cung Tướng Mạo phối xét cùng cung 6 và cung 8)*, định vị chính xác từng cung một không sai sót:
 * **1 Mệnh Cung · 2 Tài Bạch · 3 Huynh Đệ** *(Nhàn Cực)* · **4 Điền Trạch · 5 Nam Nữ** *(Tử Tức)* · **6 Nô Bộc · 7 Phu Thê · 8 Tật Ách · 9 Thiên Di · 10 Quan Lộc · 11 Phúc Đức · 12 Tướng Mạo.**
 * Đặc biệt thiên **Tái Luận Tướng Mạo và Nô Bộc lưỡng vị** tách rạch ròi **Cung 6 Nô Bộc** *(quản tôi tớ, cộng sự, cấp dưới)* với **Cung 8 Tật Ách** *(bệnh tật, tai ách)* và **Cung 12 Tướng Mạo** *(khí sắc, hình hài, ấn tượng bên ngoài — kế sát ngay trước cung Mệnh)*.
-* **Tinh Hoa Cầm Đường Thập Nhị Vị Luận (Quyển 6):** Luận sao **phi nhập qua từng cung** trong 12 vị: Mệnh ưa Quan–Phúc–Điền–Tài kỵ Không Vong–Đích Phá–Lưu Hà–Kiếp Sát; **Tật Ách là cung Bát Sát** tối kỵ Hỏa vô chế; **Nô Bộc** kỵ tú Quỷ; **Thiên Di** kỵ sao Bột; **Tướng Mạo là cung Nhược** kỵ Quan–Phúc–Điền–Tài lạc hãm trái vị, chuộng Nhật Nguyệt và Kim Mộc Thủy thanh tú hợp cách.
+* **Tinh Hoa Cầm Đường Thập Nhị Vị Luận (Quyển 6):** Luận sao **phi nhập qua từng cung** trong 12 vị: Mệnh ưa Quan–Phúc–Điền–Tài kỵ Không Vong–Đích Phá–Lưu Hà–Kiếp Sát; **Tật Ách là cung Bát Sát** tối kỵ Hỏa vô chế; **Nô Bộc** kỵ tú Quỷ; **Thiên Di** kỵ sao Bột; **Tướng Mạo là cung Nhược** kỵ Thân–Mệnh–Quan–Phúc–Điền–Tài lạc hãm trái vị, chuộng Thái Dương và Kim Mộc Thủy thanh tú hợp cách.
 
 <!-- page 6 -->
 
