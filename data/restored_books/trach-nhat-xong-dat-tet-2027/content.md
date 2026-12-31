@@ -269,11 +269,11 @@ Trong giai đoạn 2020-2030, có **5/11 năm** tiết *Lập Xuân* đến trư
 
 Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`), mỗi trong 10 Thiên Can xuất hiện đúng 3 lần (16/30 ngày Hoàng Đạo, 11/30 ngày có cờ kỵ); kiểm định độc lập giữa ngũ hành ngày và Hoàng Đạo cho χ² = 1,875, p = 0,7587 (không có bằng chứng hành nào ưu thế hơn).
 
-### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 36 năm (47,22%)
+### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 180 năm (47,22%)
 
 - **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) và 5 → *Cấn* (nữ) khóa cứng **5/9 (55,56%)** năm sinh thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* (quét 1900-2050: nam 84/151, nữ 85/151).
 - **Năm Đinh Mùi 2027 (sao 9 Cửu Tử nhập Trung Cung, Vận 9):** có **4/8** hướng mang cờ cảnh báo (Bắc, Tây, Tây Nam, Đông Bắc). Nhóm *Đông Tứ* còn **12/16** cặp hướng hợp sạch cờ (3/4 hướng mỗi quái), trong khi *Tây Tứ* chỉ còn **4/16** (1/4, duy nhất *Tây Bắc*). Có đúng **3 lần** *Nhị Ngũ giao gia* (tháng tiết khí 3, 9, 12).
-- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ đủ 36 năm (2020-2055), mọi năm đều có từ **3/8 đến 5/8** hướng mang cờ cảnh báo (trung bình **3,78/8 = 47,22%**). Không có năm nào sạch cả 8/8 hướng — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.
+- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ Đại Tam Nguyên **180 năm (1864–2043, 2.160 đồ bàn tháng)** lẫn chu kỳ con 36 năm (2020-2055), mọi năm và tháng đều có từ **3/8 đến 5/8** hướng mang cờ cảnh báo (trung bình **3,78/8 = 47,22%**, **0/2.160** đồ bàn sạch cả 8/8 hướng; riêng hướng **Tây Bắc (Càn)** chịu cờ nhiều nhất: **1.200/2.160 = 55,56%**). Cả **180/180** năm đều có 1–3 lần *Nhị Ngũ giao gia* — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.
 
 ### 7.3. Thần Số Học năm 2027 (Số Chủ 11/2) & phân bố nền 1900–2050
 
