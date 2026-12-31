@@ -974,7 +974,7 @@ const ARC = {
 
     <div class="ts-pdf-box" aria-label="Ấn phẩm PDF tư liệu công cộng">
       <p class="ts-pdf-note">
-        Tư liệu gốc phạm vi công cộng (bản phục chế trọn 36 chương, có thể tải trực tiếp dạng PDF):
+        Ấn phẩm phạm vi công cộng (sách gốc Balliett 36 chương và Tổng tập thực chứng v1.0, tải trực tiếp dạng PDF):
       </p>
       <div class="ts-pdf-quicklinks">
         <a
