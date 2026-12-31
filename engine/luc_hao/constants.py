@@ -5,6 +5,8 @@ Pure data — no logic. Importing this module is cheap.
 
 from __future__ import annotations
 
+import unicodedata
+
 
 EARTHLY_BRANCHES = (
     "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -147,6 +149,26 @@ _STEM_INDEX = {
     "Kỷ": 5, "Canh": 6, "Tân": 7, "Nhâm": 8, "Quý": 9,
 }
 
+_STEM_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", s).casefold(): s for s in _STEM_INDEX
+}
+_BRANCH_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", b).casefold(): b for b in EARTHLY_BRANCHES
+}
+_BRANCH_NORM_MAP["tị"] = "Tỵ"
+
+
+def _norm_stem(raw: str) -> str:
+    if not isinstance(raw, str):
+        return raw
+    return _STEM_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw)
+
+
+def _norm_branch(raw: str) -> str:
+    if not isinstance(raw, str):
+        return raw
+    return _BRANCH_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw)
+
 
 def void_branches_for_day_pillar(day_stem: str, day_branch: str) -> tuple[str, str]:
     """Tuần Không (旬空 / 空亡) đúng chuẩn 60 Hoa Giáp theo 6 tuần Giáp.
@@ -155,6 +177,8 @@ def void_branches_for_day_pillar(day_stem: str, day_branch: str) -> tuple[str, s
     với `chi_dau_tuan = (chi_idx - can_idx) % 12`.
     (Bảng cũ chỉ tra theo Thiên Can nên chỉ khớp 10/60 ngày và thiếu hẳn Tuần Không Tý–Sửu.)
     """
+    day_stem = _norm_stem(day_stem)
+    day_branch = _norm_branch(day_branch)
     if day_stem not in _STEM_INDEX or day_branch not in EARTHLY_BRANCHES:
         return VOID_BRANCHES_BY_DAY_STEM.get(day_stem, ())
     xun_head_branch = (EARTHLY_BRANCHES.index(day_branch) - _STEM_INDEX[day_stem]) % 12
