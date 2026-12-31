@@ -186,4 +186,21 @@ describe("TrangChu", () => {
     expect(host.querySelector("[role=alert]").textContent).toContain("chọn nam hay nữ");
     window.history.replaceState({}, "", "/");
   });
+
+  it("hiện dải Cẩm nang Tết Đinh Mùi 2027 với nút mở Phong Thủy và liên kết PDF an toàn", () => {
+    const banner = host.querySelector('[data-test="tet-2027-banner"]');
+    expect(banner?.textContent).toContain("06/02/2027");
+    const pdf = host.querySelector('[data-test="tet-2027-pdf-link"]');
+    expect(pdf?.getAttribute("href")).toBe("/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf");
+    expect(pdf?.getAttribute("target")).toBe("_blank");
+    expect(pdf?.getAttribute("rel")).toBe("noopener noreferrer");
+    const btn = host.querySelector('[data-test="tet-2027-open-phong-thuy"]');
+    expect(btn?.textContent).toContain("Xuất Hành & Xông Đất");
+    const seen = [];
+    const onTab = (e) => seen.push(e.detail);
+    window.addEventListener("yi-nav-tab", onTab);
+    btn.click();
+    window.removeEventListener("yi-nav-tab", onTab);
+    expect(seen).toEqual(["phong-thuy"]);
+  });
 });
