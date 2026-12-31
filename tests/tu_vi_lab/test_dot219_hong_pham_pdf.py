@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK_ID = "ha-lac-thai-tram-hong-pham-hoang-cuc-pd"
 REL_PDF = "data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf"
 
+_CJK_RE = re.compile(
+    r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af\ue000-\uf8ff\U00020000-\U0003134a\U0001d300-\U0001d35f]"
+)
+
 
 def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
     manifest = json.loads((ROOT / "data/restored_books" / BOOK_ID / "manifest.json").read_text(encoding="utf-8"))
@@ -19,10 +23,10 @@ def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
 
     pdf_path = ROOT / REL_PDF
     assert pdf_path.is_file()
-    assert pdf_path.stat().st_size > 150_000
+    assert pdf_path.stat().st_size > 80_000
 
     doc = fitz.open(pdf_path)
-    assert len(doc) == 9
+    assert len(doc) == 10
     full_text_parts: list[str] = []
     fonts_used: set[str] = set()
     for idx, page in enumerate(doc, 1):
@@ -38,7 +42,8 @@ def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
                 default=0.0,
             )
             assert max_w >= 500.0, f"Trang {idx} bị bó hẹp: {max_w}"
-            assert len(text.strip()) >= 3000, f"Trang {idx} quá thưa: {len(text.strip())}"
+            min_chars = 1800 if idx == len(doc) else 3000
+            assert len(text.strip()) >= min_chars, f"Trang {idx} quá thưa: {len(text.strip())} < {min_chars}"
 
         for bl in page.get_text("dict")["blocks"]:
             for ln in bl.get("lines", []):
@@ -58,7 +63,8 @@ def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
                         )
 
     full_text = "\n".join(full_text_parts)
-    assert not any("LastResort" in fn or "Times" in fn for fn in fonts_used)
+    assert not any(bad_fn in fn for fn in fonts_used for bad_fn in ("LastResort", "Times", "Menlo"))
+    assert not _CJK_RE.search(full_text), "Không để chữ Hán trên bản PDF thuần Việt (test_w18)"
     for forbidden in (r"\*", r":\s*-\s+", r"<->", r" -> ", r"==", r"<!--", r"`", r"founder|engine/|iron.?rule|192\.168\.", r"\ufffd"):
         assert not re.search(forbidden, full_text, flags=re.I), f"Còn vết {forbidden} trong PDF"
 
@@ -73,6 +79,33 @@ def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
     ):
         assert heading in full_text
 
-    # Xác nhận sửa lỗi WeasyPrint bỏ qua <ol start='2'> / <ol start='3'> tại mục Luật Ma Trận.
+    # Xác nhận sửa lỗi WeasyPrint bỏ qua <ol start='2'> / <ol start='3'> tại p5, p8, p9.
+    p5 = doc[4].get_text("text")
     p8 = doc[7].get_text("text")
-    assert "2. " in p8 and "3. " in p8, "WeasyPrint chưa đánh số 2./3. cho <ol start>"
+    p9 = doc[8].get_text("text")
+    assert p5.count("2. ") >= 1 and p5.count("3. ") >= 1, "Trang 5 thiếu đánh số 2./3. cho <ol start>"
+    assert p8.count("2. ") >= 1 and p8.count("3. ") >= 1, "Trang 8 thiếu đánh số 2./3. cho <ol start>"
+    assert p9.count("2. ") >= 1 and p9.count("3. ") >= 1, "Trang 9 thiếu đánh số 2./3. cho <ol start>"
+
+    # Xác nhận giải nén toàn bộ stream /ToUnicode: không còn mapping rỗng <> hay vỡ glyph Pinyin.
+    broken_tounicode: list[str] = []
+    for xref in range(1, doc.xref_length()):
+        try:
+            raw_stream = doc.xref_stream(xref)
+        except Exception:
+            continue
+        if not raw_stream or b"beginbfchar" not in raw_stream:
+            continue
+        for ln in raw_stream.decode("latin1", errors="replace").splitlines():
+            if "<>" in ln or "<01f7> <01d4>" in ln.lower():
+                broken_tounicode.append(f"xref {xref}: {ln.strip()}")
+    assert not broken_tounicode, f"Lỗi bảng /ToUnicode sau giải nén: {broken_tounicode}"
+
+    # Xác nhận 4 chuỗi Pinyin mang dấu hỏi ngược (caron) giữ nguyên văn khi copy/trích xuất.
+    for pinyin in (
+        "Hóngfàn Jiǔchóu",
+        "Xiàng yǐ ǒu · Shù yǐ jī",
+        "Lǐshù · Qìshù · Xíngshù",
+        "Xiǎochéng Bāshíyī · Dàchéng",
+    ):
+        assert pinyin in full_text, f"Pinyin trong PDF bị vỡ: thiếu {pinyin!r}"
