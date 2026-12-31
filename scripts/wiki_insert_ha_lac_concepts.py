@@ -125,12 +125,12 @@ def main():
 
         # Inject key paradigm/rule/case_study
         for k, v in paradigm.items():
-            if k.startswith(("key_paradigm", "key_rule", "case_study", "cross_link", "thien_co_dat_si")):
+            if k.startswith(("goc_nhin", "key_paradigm", "key_rule", "case_study", "cross_link", "thien_co_dat_si")):
                 parts.append(v)
 
         short_note = "\n\n".join(parts)[:4000]  # cap để tránh quá lớn
 
-        aliases = json.dumps([quai_name, paradigm.get("paradigm_keyword", "")], ensure_ascii=False)
+        aliases = json.dumps([quai_name, paradigm.get("tu_khoa_cot_loi") or paradigm.get("paradigm_keyword", "")], ensure_ascii=False)
 
         cur.execute(
             "INSERT INTO concept_index (canonical_vi, canonical_zh, aliases, "

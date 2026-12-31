@@ -23,7 +23,7 @@ from __future__ import annotations
 
 
 # 64 THỜI — paradigm guidance per quẻ.
-# Schema: {quẻ_name: {bản_chất, nên_thế_nào, paradigm_keyword, source_lines}}
+# Schema: {quẻ_name: {bản_chất, nên_thế_nào, tu_khoa_cot_loi, source_lines}}
 # Bắt đầu với các quẻ đã đọc (vòng 4-5) + framework cho 59 quẻ còn lại.
 THOI_QUE_TABLE: dict[str, dict] = {
     "Càn": {
