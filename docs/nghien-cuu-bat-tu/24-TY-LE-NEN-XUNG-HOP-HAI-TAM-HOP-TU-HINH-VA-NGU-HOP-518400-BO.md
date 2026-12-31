@@ -44,7 +44,7 @@ Hai kiểm chứng tỷ lệ nền trực diện chống ảo giác *"cấu trú
 | *Thuần Âm* (`4` trụ cùng Âm) | `32.400` | `6,25%` | `6,25%` |
 | **Gộp *Thuần Dương* hoặc *Thuần Âm*** | **`64.800`** | **`12,50%`** | `12,50%` |
 
-*(So với nền chính xác `4` Thiên can độc lập đều `4.630/10.000 = 46,3000%`, ràng buộc *Ngũ Hổ Độn × Ngũ Thử Độn* chỉ tạo mức lệch cực nhỏ **`−0,0083` điểm `%` (`−0,01` điểm `%`)** — không phải `−0,56` điểm `%` như khi dùng xấp xỉ sai `1 − 0,9⁶ = 46,8559%` vốn bỏ qua tương quan chung đỉnh. Cả hai quy tắc giữ nguyên tỷ lệ cùng cực `50%` và ánh xạ các cặp Ngũ Hợp khác cực lên cùng chu kỳ `12` can; riêng cực tính âm/dương của `4` trụ vẫn độc lập `1/8 = 12,50%`.)*
+*(So với nền chính xác `4` Thiên can độc lập đều `4.630/10.000 = 46,3000%`, ràng buộc Ngũ Hổ Độn × Ngũ Thử Độn chỉ tạo mức lệch cực nhỏ **`−0,0083` điểm `%` (`−0,01` điểm `%`)** — không phải `−0,56` điểm `%` như khi dùng xấp xỉ sai `1 − 0,9⁶ = 46,8559%` vốn bỏ qua tương quan chung đỉnh. Cả hai quy tắc giữ nguyên tỷ lệ cùng cực `50%` và ánh xạ các cặp Ngũ Hợp khác cực lên cùng chu kỳ `12` can; riêng cực tính âm/dương của `4` trụ vẫn độc lập `1/8 = 12,50%`.)*
 
 ---
 
