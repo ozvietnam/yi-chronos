@@ -238,14 +238,41 @@ def get_wiki_12_tang_tan_bien_guard() -> dict[str, Any]:
     return get_tan_bien_benh_nang_guard()
 
 
+_PRIVATE_VARY_HEADERS = {
+    "Vary": "Cookie, Authorization, X-Session-Token",
+    "Cache-Control": "private, no-store",
+}
+
+
+def _is_owner_safe(request: Request) -> bool:
+    """Kiểm fail-closed quyền chủ trang (`role == 'owner'`), khớp `api/main.py`."""
+    try:
+        from api.auth import get_current_user
+
+        user = get_current_user(request)
+        return isinstance(user, dict) and user.get("role") == "owner"
+    except Exception:
+        return False
+
+
 @router.get("/cjk-search")
 def search_wiki_12_tang_cjk(
+    request: Request,
+    response: Response,
     q: str = Query(default="", max_length=120),
     school: str = Query(default="", max_length=40),
     limit: int = 20,
 ) -> dict[str, Any]:
-    """Tìm Hán tự GĐ 2 xuyên từ điển 4 cột PUBLIC-DOMAIN, bảng `passages` và `tabular_verses` (0-LLM)."""
-    return search_cjk_unified(query=q, school=school, limit=limit)
+    """Tìm Hán tự GĐ 2: khách chỉ nhận từ điển 4 cột PUBLIC-DOMAIN; `passages`/`tabular_verses` khóa cứng `owner-only`."""
+    is_owner = _is_owner_safe(request)
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = _PRIVATE_VARY_HEADERS["Cache-Control"]
+    return search_cjk_unified(
+        query=q,
+        school=school,
+        limit=limit,
+        include_private_passages=is_owner,
+    )
 
 
 @router.post("/simulate-route")
