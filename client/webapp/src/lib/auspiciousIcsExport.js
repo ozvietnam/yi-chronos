@@ -87,6 +87,13 @@ function safeStampDate(nowDate) {
   return nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
 }
 
+const TET_2027_MILESTONE =
+  "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027.";
+
+function tet2027MilestoneNote(isoDate) {
+  return String(isoDate || "").trim().startsWith("2027-02-") ? TET_2027_MILESTONE : "";
+}
+
 function buildDayNotice(day, tuoi) {
   if (!day?.ky_tuoi) return "";
   if (tuoi?.can && tuoi?.chi) {
@@ -144,6 +151,7 @@ export function buildAuspiciousDayIcs(day, tuoi = null, nowDate = new Date()) {
       wrapsMidnight ? "Ghi chú giờ: khung giờ đi qua nửa đêm sang sáng ngày hôm sau (giờ VN UTC+07:00)." : "",
       quote,
       kyNotice,
+      tet2027MilestoneNote(isoDate),
       "Nguồn: «Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính). Chỉ tham khảo truyền thống, không xếp hạng.",
     ].filter(Boolean);
 
@@ -211,6 +219,7 @@ export function buildAuspiciousMonthIcs(days, tuoi = null, label = "Lịch ngày
       d.than?.cau ? `Lời sách: «${d.than.cau}» (tr. ${d.than.trang || "?"})` : "",
       gioList ? `Giờ hoàng đạo: ${gioList}` : "",
       buildDayNotice(d, tuoi),
+      tet2027MilestoneNote(d.date),
       "Nguồn: «Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính). Chỉ chép lại lời sách, không chấm điểm hay xếp hạng.",
     ].filter(Boolean);
 
@@ -251,6 +260,7 @@ export function buildAuspiciousDaySummary(day, tuoi = null) {
     gioText ? `Giờ hoàng đạo: ${gioText}` : "",
     day.than?.cau ? `Lời sách (tr. ${day.than.trang || "?"}): «${day.than.cau}»` : "",
     buildDayNotice(day, tuoi),
+    tet2027MilestoneNote(day.date),
     "Nguồn: «Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính) tại kinhdich.online — chỉ tham khảo truyền thống, không xếp hạng.",
   ].filter(Boolean);
   return lines.join("\n");
