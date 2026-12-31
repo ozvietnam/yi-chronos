@@ -522,7 +522,7 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 36 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
+    // Đủ 36 liên kết tải PDF công cộng trong phần tài liệu, có bộ lọc Đông/Tây & ô tìm kiếm
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
     expect(pdfLinks.length).toBe(36);
     for (const a of pdfLinks) {
@@ -530,6 +530,29 @@ describe("NhanTuongPanel", () => {
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
       expect(a.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN/);
     }
+    const filterChips = [...host.querySelectorAll("button.nt-pdf-chip")];
+    expect(filterChips.length).toBe(3);
+    filterChips[1].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(18);
+    filterChips[2].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(18);
+    const searchInput = host.querySelector("input.nt-pdf-search");
+    searchInput.value = "Wundt";
+    searchInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(1);
+    searchInput.value = "khong-ton-tai-xyz";
+    searchInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(0);
+    expect(host.textContent).toContain("Chưa có ấn phẩm nào khớp từ khóa");
+    searchInput.value = "";
+    searchInput.dispatchEvent(new Event("input"));
+    filterChips[0].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nt-pdf-quicklinks a").length).toBe(36);
 
     // Thẻ giải thích khoa học Đợt 6 gọn trong details, sạch mã máy
     const proof = host.querySelector(".nt-science-proof");

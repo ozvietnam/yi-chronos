@@ -1,0 +1,219 @@
+// Danh mục tường minh 36 ấn phẩm PDF cổ điển công cộng (18 Á Đông · 18 Phương Tây).
+export const PDF_CATALOG = [
+  {
+    "id": "nhan-tuong-linh-khu-ngu-sac-pd",
+    "tradition": "dong",
+    "title": "Linh Khu · Ngũ Quan & Khí Sắc",
+    "sub": "9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan & Quân bình"
+  },
+  {
+    "id": "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
+    "tradition": "dong",
+    "title": "Băng Giám · Tâm Tướng · Tuân Tử",
+    "sub": "34 tr A5 · Song ngữ Hán–Việt & 11 mục phản biện"
+  },
+  {
+    "id": "nhan-tuong-ma-y-toan-bien-thai-thanh",
+    "tradition": "dong",
+    "title": "Ma Y · Toàn Biên · Thái Thanh",
+    "sub": "78 tr A5 · Song ngữ 6 chương kèm Thủy Kính Tập"
+  },
+  {
+    "id": "nhan-tuong-ngoc-quan-chieu-than-cuc-pd",
+    "tradition": "dong",
+    "title": "Ngọc Quản Chiếu Thần Cục",
+    "sub": "27 tr A5 · Song ngữ 12 chương Tứ Khố Toàn Thư"
+  },
+  {
+    "id": "nhan-tuong-nguyet-ba-dong-trung-ky-pd",
+    "tradition": "dong",
+    "title": "Nguyệt Ba Đỗng Trung Ký",
+    "sub": "13 tr A5 · Cửu Thành, Thanh Âm & Bảy tấc mặt"
+  },
+  {
+    "id": "nhan-tuong-nhan-luan-dai-thong-phu-pd",
+    "tradition": "dong",
+    "title": "Nhân Luân Đại Thống Phú",
+    "sub": "34 tr A5 · 10 phần & 3 lưu ý đọc phản biện"
+  },
+  {
+    "id": "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu",
+    "tradition": "dong",
+    "title": "Thiết Quan Đao & Hứa Phụ",
+    "sub": "28 tr A5 · Tuyển tập đạo đức & 20 mục từ điển"
+  },
+  {
+    "id": "nhan-tuong-tay-phuong-cheiro-galton",
+    "tradition": "tay",
+    "title": "Cheiro & Galton (1892)",
+    "sub": "28 tr A5 · 13 chương vân tay & 3 kiểm định hiện đại"
+  },
+  {
+    "id": "nhan-tuong-darwin-bieu-cam-1872-pd",
+    "tradition": "tay",
+    "title": "Charles Darwin (1872)",
+    "sub": "13 tr A5 · Song ngữ Anh–Việt đối chiếu Đông–Tây"
+  },
+  {
+    "id": "nhan-tuong-charles-bell-giai-phau-1844-pd",
+    "tradition": "tay",
+    "title": "Charles Bell (1844)",
+    "sub": "11 tr A5 · Giải phẫu cơ mặt, hô hấp & mỹ học"
+  },
+  {
+    "id": "nhan-tuong-lavater-pocket-1817-pd",
+    "tradition": "tay",
+    "title": "Pocket Lavater (1817)",
+    "sub": "9 tr A5 · Đọc phản biện ẩn dụ châu Âu cổ"
+  },
+  {
+    "id": "nhan-tuong-mantegazza-1890-pd",
+    "tradition": "tay",
+    "title": "Paolo Mantegazza (1890)",
+    "sub": "11 tr A5 · Bảng chữ cái biểu cảm & yếu tố làm nhiễu"
+  },
+  {
+    "id": "nhan-tuong-william-james-1890-pd",
+    "tradition": "tay",
+    "title": "William James (1890)",
+    "sub": "9 tr A5 · Phản hồi cơ thể – tư thế – giọng nói & cảm xúc"
+  },
+  {
+    "id": "nhan-tuong-duchenne-1862-pd",
+    "tradition": "tay",
+    "title": "Duchenne de Boulogne (1862)",
+    "sub": "9 tr A5 · Song ngữ Pháp–Việt · Nụ cười bằng mắt & 4 cơ biểu cảm"
+  },
+  {
+    "id": "nhan-tuong-nhan-vat-chi-pd",
+    "tradition": "dong",
+    "title": "Nhân Vật Chí (~240 CN)",
+    "sub": "9 tr A5 · Chín dấu hiệu, bảy sai lầm & năm phép thử hành vi"
+  },
+  {
+    "id": "nhan-tuong-francis-warner-1885-pd",
+    "tradition": "tay",
+    "title": "Francis Warner (1885)",
+    "sub": "9 tr A5 · Tư thế nghỉ, ba tầng mặt ngang & ánh nhìn"
+  },
+  {
+    "id": "nhan-tuong-le-ky-nhac-ky-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Nhạc Ký (~TK I TCN)",
+    "sub": "8 tr A5 · Sáu sắc thái giọng, hơi thở & dưỡng tâm"
+  },
+  {
+    "id": "nhan-tuong-helmholtz-1895-pd",
+    "tradition": "tay",
+    "title": "Helmholtz (1895)",
+    "sub": "8 tr A5 · Cộng hưởng khoang miệng, khàn giọng & hòa thanh"
+  },
+  {
+    "id": "nhan-tuong-van-vuong-quan-nhan-pd",
+    "tradition": "dong",
+    "title": "Văn Vương Quan Nhân (Đại Đái)",
+    "sub": "8 tr A5 · Lục Trưng, hoàn cảnh thật & giữ lời hứa nhỏ"
+  },
+  {
+    "id": "nhan-tuong-alexander-bain-1859-pd",
+    "tradition": "tay",
+    "title": "Alexander Bain (1859)",
+    "sub": "8 tr A5 · Biểu cảm cơ thể, tự chủ & hình thành thói quen"
+  },
+  {
+    "id": "nhan-tuong-trang-tu-duc-sung-phu-pd",
+    "tradition": "dong",
+    "title": "Trang Tử · Đức Sung Phù",
+    "sub": "8 tr A5 · Nước tĩnh, đức bất hình & vượt qua định kiến ngoại hình"
+  },
+  {
+    "id": "nhan-tuong-ribot-1897-pd",
+    "tradition": "tay",
+    "title": "Théodule Ribot (1897)",
+    "sub": "8 tr A5 · Đồng cảm, tổng hợp biểu cảm & nhân cách bền vững"
+  },
+  {
+    "id": "nhan-tuong-manh-tu-ly-lau-thuong-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Ly Lâu Thượng",
+    "sub": "8 tr A5 · Ánh mắt, nụ cười, chí thành & tự soi lại mình"
+  },
+  {
+    "id": "nhan-tuong-james-sully-1902-pd",
+    "tradition": "tay",
+    "title": "James Sully (1902)",
+    "sub": "8 tr A5 · Ánh mắt sáng, cơ hoành & tiếng cười căng thẳng"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-thai-ba-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Thái Bá",
+    "sub": "8 tr A5 · Dung mạo, sắc diện, thanh khí & chữ tín"
+  },
+  {
+    "id": "nhan-tuong-scripture-1902-pd",
+    "tradition": "tay",
+    "title": "Edward Scripture (1902)",
+    "sub": "8 tr A5 · Hơi thở bụng–ngực, âm sắc, nhịp nghỉ & mệt mỏi"
+  },
+  {
+    "id": "nhan-tuong-le-ky-ngoc-tao-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Ngọc Tảo",
+    "sub": "8 tr A5 · Cửu dung, ở nhà ôn hòa & ngọc sắc"
+  },
+  {
+    "id": "nhan-tuong-mosso-1896-pd",
+    "tradition": "tay",
+    "title": "Angelo Mosso (1896)",
+    "sub": "8 tr A5 · Vi mạch da mặt, hơi thở, ánh mắt & giấc ngủ"
+  },
+  {
+    "id": "nhan-tuong-quan-tu-noi-nghiep-pd",
+    "tradition": "dong",
+    "title": "Quản Tử · Nội Nghiệp",
+    "sub": "8 tr A5 · Dáng ngay, định tâm, hơi thở & sắc diện an hòa"
+  },
+  {
+    "id": "nhan-tuong-titchener-1896-pd",
+    "tradition": "tay",
+    "title": "Edward Titchener (1896)",
+    "sub": "8 tr A5 · Ánh mắt theo chú ý, mạch–thở & nhịp cảm xúc"
+  },
+  {
+    "id": "nhan-tuong-tuan-tu-tu-than-pd",
+    "tradition": "dong",
+    "title": "Tuân Tử · Tu Thân",
+    "sub": "8 tr A5 · Trị khí, dưỡng tâm & tích lũy thói quen"
+  },
+  {
+    "id": "nhan-tuong-carpenter-1881-pd",
+    "tradition": "tay",
+    "title": "William B. Carpenter (1881)",
+    "sub": "8 tr A5 · Giới hạn ảnh phẳng & trí nhớ biểu cảm"
+  },
+  {
+    "id": "nhan-tuong-hoai-nam-tu-tinh-than-pd",
+    "tradition": "dong",
+    "title": "Hoài Nam Tử · Tinh Thần",
+    "sub": "8 tr A5 · Tâm làm chủ, dưỡng thần & biết nghỉ đúng lúc"
+  },
+  {
+    "id": "nhan-tuong-sherrington-1906-pd",
+    "tradition": "tay",
+    "title": "Charles S. Sherrington (1906)",
+    "sub": "8 tr A5 · Cân bằng động, phản xạ cơ & quãng nghỉ hồi phục"
+  },
+  {
+    "id": "nhan-tuong-le-ky-trung-dung-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Trung Dung",
+    "sub": "8 tr A5 · Thận độc, Trung–Hòa & phong thái chân thành"
+  },
+  {
+    "id": "nhan-tuong-wundt-1902-pd",
+    "tradition": "tay",
+    "title": "Wilhelm Wundt (1902)",
+    "sub": "8 tr A5 · Ba trục cảm xúc, ngưỡng biểu cảm & phản hồi cơ"
+  }
+];
