@@ -365,6 +365,10 @@ def test_hai_bo_sach_phuc_dung_day_du():
         ("nhan-tuong-bacon-1909-pd", "en", 8),
         ("nhan-tuong-mengzi-tan-tam-pd", "zh", 8),
         ("nhan-tuong-marcus-aurelius-1876-pd", "en", 8),
+        ("nhan-tuong-le-ky-thieu-nghi-pd", "zh", 8),
+        ("nhan-tuong-epictetus-1877-pd", "en", 8),
+        ("nhan-tuong-le-ky-tri-y-pd", "zh", 8),
+        ("nhan-tuong-seneca-1889-pd", "en", 8),
     ):
         bd = BOOKS_ROOT / bid
         bm = json.loads((bd / "manifest.json").read_text(encoding="utf-8"))

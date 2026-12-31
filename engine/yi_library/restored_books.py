@@ -264,6 +264,10 @@ BOOK_TITLES = {
     "nhan-tuong-bacon-1909-pd": "Francis Bacon · Hài Hòa & Thói Quen (Harvard Classics, 1909 · Internet Archive)",
     "nhan-tuong-mengzi-tan-tam-pd": "Mạnh Tử · Tận Tâm Thượng — Dưỡng Tâm & Cư Di Khí (Wikisource)",
     "nhan-tuong-marcus-aurelius-1876-pd": "Marcus Aurelius · Suy Tưởng (George Long dịch, 1876 · Internet Archive)",
+    "nhan-tuong-le-ky-thieu-nghi-pd": "Lễ Ký · Thiếu Nghi — Kính Trọng & Ngôn Từ Điềm Đạm (Wikisource)",
+    "nhan-tuong-epictetus-1877-pd": "Epictetus · Tự Chủ (George Long dịch, 1877 · Internet Archive)",
+    "nhan-tuong-le-ky-tri-y-pd": "Lễ Ký · Tri Y — Tâm Thân Tương Tựa & Tín Thực (Wikisource)",
+    "nhan-tuong-seneca-1889-pd": "Seneca · Tâm An — Trì Hoãn Cơn Giận & Tự Rà (Aubrey Stewart dịch, 1889 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -377,6 +381,10 @@ BOOK_CATEGORIES = {
     "nhan-tuong-bacon-1909-pd": "Nhân Tướng Học",
     "nhan-tuong-mengzi-tan-tam-pd": "Nhân Tướng Học",
     "nhan-tuong-marcus-aurelius-1876-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-thieu-nghi-pd": "Nhân Tướng Học",
+    "nhan-tuong-epictetus-1877-pd": "Nhân Tướng Học",
+    "nhan-tuong-le-ky-tri-y-pd": "Nhân Tướng Học",
+    "nhan-tuong-seneca-1889-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
