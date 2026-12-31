@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
-import { downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
+import { buildTetScanShareText, downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
 import { activePerson } from "../stores/userDataStore.js";
 
 const activeTab = ref("duong_trach");
@@ -50,6 +50,7 @@ const dtResult = ref(null);
 const tnResult = ref(null);
 const tetResult = ref(null);
 const tetScanItems = ref([]);
+const tetScanCopyStatus = ref("");
 const tetPhongViResult = ref(null);
 const tetQueResult = ref(null);
 const xdResult = ref(null);
@@ -94,6 +95,7 @@ watch(
   () => [tetForm.value.purpose, tetForm.value.birth_year],
   () => {
     tetScanItems.value = [];
+  tetScanCopyStatus.value = "";
     tetResult.value = null;
   },
 );
@@ -216,6 +218,7 @@ async function runTetScan10Days() {
   loading.value = true;
   error.value = "";
   tetScanItems.value = [];
+  tetScanCopyStatus.value = "";
   try {
     const results = await Promise.all(
       TET_2027_DATES.map(async (targetDate) => {
@@ -309,6 +312,22 @@ function exportTetScanIcs() {
   }
 }
 
+async function copyTetScanSummary() {
+  const txt = buildTetScanShareText(tetScanItems.value);
+  if (!txt) return;
+  tetScanCopyStatus.value = "";
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(txt);
+      tetScanCopyStatus.value = "Đã sao chép tóm tắt lịch Tết để gửi gia đình.";
+    } else {
+      tetScanCopyStatus.value = "Trình duyệt không hỗ trợ sao chép tự động.";
+    }
+  } catch {
+    tetScanCopyStatus.value = "Không sao chép được — vui lòng chọn văn bản thủ công.";
+  }
+}
+
 async function runXongDat() {
   loading.value = true;
   error.value = "";
@@ -356,6 +375,7 @@ function buildXongDatShareText(res) {
 async function copyXongDatSummary() {
   const txt = buildXongDatShareText(xdResult.value);
   if (!txt) return;
+  xdCopyStatus.value = "";
   try {
     if (navigator?.clipboard?.writeText) {
       await navigator.clipboard.writeText(txt);
@@ -679,6 +699,21 @@ async function copyXongDatSummary() {
           >
             Xuất cả {{ tetScanItems.length }} ngày (.ics)
           </button>
+          <button
+            type="button"
+            class="pt-tab"
+            data-test="tet-scan-copy-btn"
+            @click="copyTetScanSummary"
+          >
+            Sao chép tóm tắt {{ tetScanItems.length }} ngày
+          </button>
+          <span
+            v-if="tetScanCopyStatus"
+            class="pt-muted"
+            role="status"
+            aria-live="polite"
+            data-test="tet-scan-copy-status"
+          >{{ tetScanCopyStatus }}</span>
         </div>
         <div class="pt-table-wrap">
           <table class="pt-table">

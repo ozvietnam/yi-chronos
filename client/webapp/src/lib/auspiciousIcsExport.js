@@ -2,7 +2,9 @@
 // Thuần trình duyệt (0 gọi máy chủ, 0 lưu/xuất ngày sinh hay định danh cá nhân), giờ Việt Nam UTC+07:00 chuẩn.
 // Giữ đúng nguyên tắc ADR-0037 (bổ sung 20): không chấm điểm, không xếp hạng ngày.
 
-import { foldIcsLine, escapeIcsText, formatUtcStamp } from "./tetIcsExport.js";
+import { foldIcsLine, escapeIcsText, formatUtcStamp, TET_2027_MILESTONE } from "./tetIcsExport.js";
+
+export { TET_2027_MILESTONE };
 
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 
@@ -86,9 +88,6 @@ function formatDayNextCompact(isoDate) {
 function safeStampDate(nowDate) {
   return nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
 }
-
-export const TET_2027_MILESTONE =
-  "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027.";
 
 function tet2027MilestoneNote(isoDate) {
   return String(isoDate || "").trim().startsWith("2027-02-") ? TET_2027_MILESTONE : "";

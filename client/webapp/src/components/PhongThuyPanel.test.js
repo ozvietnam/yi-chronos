@@ -550,3 +550,50 @@ it("tự đồng bộ năm sinh/giới tính từ hồ sơ đang chọn và sao 
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
   }
 });
+
+it("nút sao chép tóm tắt 10 ngày Tết xuất đúng văn bản không PII và có aria-live", async () => {
+  const origClip = navigator.clipboard;
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  vi.stubGlobal("fetch", vi.fn(async (url) => {
+    const m = /target_date=([^&]+)/.exec(String(url));
+    const body = {
+      date: m ? decodeURIComponent(m[1]) : "2027-02-06",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      lunar: { label: "Mùng 1/1" },
+      can_chi: { day: "Nhâm Dần" },
+      truc: { ten: "Mãn", hop: "Xuất hành" },
+      hoang_hac: { is_hoang_dao: true, ten: "Kim Quỹ" },
+      flags_ky: [],
+      label_vi: "Rất thuận",
+      directions: { hy_than: "Nam", tai_than: "Tây", hac_than: { in_heaven: false, direction_vi: "Tây" } },
+      auspicious_hours: [],
+    };
+    return { ok: true, status: 200, json: async () => body };
+  }));
+  try {
+    await mountPanel();
+    const tetTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Tết"));
+    tetTab.click();
+    await flush();
+    const scanBtn = host.querySelector(".pt-btn-scan10");
+    expect(scanBtn).toBeTruthy();
+    scanBtn.click();
+    await flush();
+    const copyBtn = host.querySelector('[data-test="tet-scan-copy-btn"]');
+    expect(copyBtn).toBeTruthy();
+    copyBtn.click();
+    await flush();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const copied = writeText.mock.calls[0][0];
+    expect(copied).toContain("Lịch Xuất hành đầu xuân (10 ngày");
+    expect(copied).toContain("Mùng 1 Tết 06/02/2027");
+    expect(copied).toContain("Lập Xuân 04/02/2027 08:45:59");
+    const status = host.querySelector('[data-test="tet-scan-copy-status"]');
+    expect(status?.textContent).toContain("Đã sao chép");
+    expect(status?.getAttribute("role")).toBe("status");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+  } finally {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+  }
+});

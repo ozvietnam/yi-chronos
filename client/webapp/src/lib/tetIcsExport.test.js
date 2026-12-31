@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTetDayIcs, buildTetMultiDayIcs, escapeIcsText, foldIcsLine, formatUtcStamp } from "./tetIcsExport.js";
+import { buildTetDayIcs, buildTetMultiDayIcs, buildTetScanShareText, escapeIcsText, foldIcsLine, formatUtcStamp, TET_2027_MILESTONE } from "./tetIcsExport.js";
 
 describe("tetIcsExport (RFC 5545)", () => {
   it("thoát ký tự đặc biệt theo chuẩn RFC 5545", () => {
@@ -137,5 +137,32 @@ describe("tetIcsExport (RFC 5545)", () => {
       "tet-20270207-allday@kinhdich.online",
     ]);
     expect(() => buildTetMultiDayIcs([])).toThrow();
+  });
+
+  it("buildTetScanShareText thống nhất TET_2027_MILESTONE, loại trùng và không rò dữ liệu cá nhân", () => {
+    const day1 = {
+      date: " 2027-02-06 ",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      lunar: { label: "Mùng 1/1" },
+      can_chi: { day: "Nhâm Dần" },
+      label_vi: "Rất thuận",
+      directions: { hy_than: "Nam", tai_than: "Tây", hac_than: { in_heaven: false, direction_vi: "Tây" } },
+      host_birth_datetime_local: "1992-08-15T09:00",
+    };
+    const day2 = {
+      date: "2027-02-07",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      directions: { hy_than: "Đông Nam", hac_than: { in_heaven: true } },
+    };
+    const text = buildTetScanShareText([day2, day1, { ...day1, date: "2027-02-06" }]);
+    expect(text).toContain("Lịch Xuất hành đầu xuân (2 ngày");
+    expect(text).toContain("- 2027-02-06 (Âm Mùng 1/1) · Nhâm Dần · Rất thuận · Hỷ Nam / Tài Tây / Hạc Tây");
+    expect(text).toContain("Hạc trên trời");
+    expect(text).toContain(TET_2027_MILESTONE);
+    expect(text).toContain("Mùng 1 Tết 06/02/2027");
+    expect(text).not.toContain("1992-08-15");
+    expect(buildTetScanShareText([])).toBe("");
+    const dayIcs = buildTetDayIcs(day1).replace(/\r\n[ \t]/g, "");
+    expect(dayIcs).toContain(TET_2027_MILESTONE);
   });
 });
