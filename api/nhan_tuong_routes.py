@@ -236,25 +236,19 @@ def nhan_tuong_sach_12_tang(
                     continue
                 seen_slugs.add(slug)
                 projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
-                for text_key in ("title_vi", "summary_vi"):
+                for text_key in ("title_vi", "summary_vi", "source_quote_zh"):
                     if isinstance(projected.get(text_key), str):
-                        val = projected[text_key]
-                        for old, new in (
-                            ("A/L/W", "Núi / Móc / Xoáy"),
-                            ("Arch (6,5%), Loop (67,5%), Whorl (26,0%)", "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)"),
-                            (" (Cheirognomy)", ""),
-                            (" (Cheiromancy: Tâm/Trí/Sinh đạo)", " (Tâm/Trí/Sinh đạo)"),
-                            (" (Cheiromancy)", ""),
-                        ):
-                            val = val.replace(old, new)
-                        projected[text_key] = val
+                        if text_key == "source_quote_zh":
+                            projected[text_key] = _clean_reader_quote(projected[text_key], max_len=2000)
+                        else:
+                            projected[text_key] = _clean_reader_vi(projected[text_key])
                 monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
     else:
         data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
-        monos = list(data.get("monographs") or ())
-        cards = list(data.get("rule_cards") or ())
+        monos = _sanitize_reader_obj(list(data.get("monographs") or ()))
+        cards = _sanitize_reader_obj(list(data.get("rule_cards") or ()))
         pack_id = data.get("pack_id")
 
     if keyword and keyword.strip():
@@ -375,7 +369,7 @@ def nhan_tuong_doi_chieu_t0(req: DoiChieuT0Request, response: Response) -> dict[
     }
 
 
-_CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
+_CURATED_16_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-linh-khu-ngu-sac-pd", "dong", "Linh Khu · Ngũ Quan & Khí Sắc"),
     ("nhan-tuong-bang-giam-tam-tuong-tuan-tu", "dong", "Băng Giám · Tâm Tướng · Tuân Tử"),
     ("nhan-tuong-ma-y-toan-bien-thai-thanh", "dong", "Ma Y · Thần Tướng · Thái Thanh"),
@@ -383,6 +377,7 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-nguyet-ba-dong-trung-ky-pd", "dong", "Nguyệt Ba Đỗng Trung Ký"),
     ("nhan-tuong-nhan-luan-dai-thong-phu-pd", "dong", "Nhân Luân Đại Thống Phú"),
     ("nhan-tuong-than-tuong-thiet-quan-dao-hua-phu", "dong", "Thiết Quan Đao · Hứa Phụ"),
+    ("nhan-tuong-nhan-vat-chi-pd", "dong", "Nhân Vật Chí (~240 CN)"),
     ("nhan-tuong-tay-phuong-cheiro-galton", "tay", "Galton (1892) · Cheiro (1900)"),
     ("nhan-tuong-darwin-bieu-cam-1872-pd", "tay", "Charles Darwin (1872)"),
     ("nhan-tuong-charles-bell-giai-phau-1844-pd", "tay", "Charles Bell (1844)"),
@@ -390,6 +385,7 @@ _CURATED_14_BOOKS: tuple[tuple[str, str, str], ...] = (
     ("nhan-tuong-mantegazza-1890-pd", "tay", "Paolo Mantegazza (1890)"),
     ("nhan-tuong-william-james-1890-pd", "tay", "William James (1890)"),
     ("nhan-tuong-duchenne-1862-pd", "tay", "G.-B. Duchenne (1862)"),
+    ("nhan-tuong-francis-warner-1885-pd", "tay", "Francis Warner (1885)"),
 )
 
 
@@ -399,19 +395,69 @@ _ARCHAIC_SLUR_RE = re.compile(
 )
 
 
+_SKIP_SANITIZE_KEYS: frozenset[str] = frozenset({
+    "slug",
+    "monograph_slug",
+    "card_id",
+    "cts_urn",
+    "source_urn",
+    "primary_source_url",
+    "source_url",
+    "id",
+    "au",
+    "pack_id",
+    "school",
+    "source_license_spdx",
+    "license",
+})
+
+
 def _clean_reader_vi(val: Any) -> str:
     text = str(val or "")
     for pat, repl in (
+        (r"Arch\s*\(6,5%\),\s*Loop\s*\(67,5%\),\s*Whorl\s*\(26,0%\)", "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)"),
+        (r"\bA/L/W\b", "Núi / Móc / Xoáy"),
+        (r"\s*\(FACS trung tính\)", " (ít biến đổi cơ mặt)"),
+        (r"\bFACS trung tính\b", "ít biến đổi cơ mặt"),
+        (r"\s*\(FACS\)", ""),
+        (r"\bFACS/ảnh tĩnh\b", "biểu cảm cơ mặt hoặc ảnh tĩnh"),
+        (r"Hệ mã chuyển động cơ mặt\s+FACS", "Hệ mã chuyển động cơ mặt"),
+        (r"\bFACS\b", "mã hóa cơ mặt"),
+        (r"Cheirognomy\s*\(dáng tay\)", "Dáng bàn tay"),
+        (r"Cheiromancy\s*\(chỉ tay\)", "Đường chỉ tay"),
+        (r"^Cheirognomy$", "Dáng bàn tay"),
+        (r"^Cheiromancy$", "Đường chỉ tay"),
         (r"\s*\(Cheirognomy\)", ""),
+        (r"\bCheirognomy\b", "Dáng bàn tay"),
         (r"\bcheirognomy\b", "dáng bàn tay"),
         (r"\s*\(Cheiromancy:\s*Tâm/Trí/Sinh đạo\)", " (Tâm/Trí/Sinh đạo)"),
         (r"\s*\(Cheiromancy\)", ""),
+        (r"\bCheiromancy\b", "Chỉ tay"),
         (r"\bcheiromancy\b", "chỉ tay"),
-        (r"Hệ mã chuyển động cơ mặt\s+FACS", "Hệ mã chuyển động cơ mặt"),
-        (r"\bFACS\b", "mã hóa cơ mặt"),
     ):
-        text = re.sub(pat, repl, text, flags=re.IGNORECASE)
+        text = re.sub(pat, repl, text)
     return text
+
+
+def _sanitize_reader_obj(val: Any) -> Any:
+    if isinstance(val, str):
+        return _clean_reader_vi(val)
+    if isinstance(val, list):
+        return [_sanitize_reader_obj(item) for item in val]
+    if isinstance(val, dict):
+        return {
+            k: (
+                v
+                if k in _SKIP_SANITIZE_KEYS
+                else (
+                    _clean_reader_quote(v, max_len=2000)
+                    if k == "source_quote_zh" and isinstance(v, str)
+                    else _sanitize_reader_obj(v)
+                )
+            )
+            for k, v in val.items()
+        }
+    return val
 
 
 def _clean_reader_quote(val: Any, max_len: int = 420) -> str:
@@ -420,6 +466,12 @@ def _clean_reader_quote(val: Any, max_len: int = 420) -> str:
         return ""
     if _ARCHAIC_SLUR_RE.search(raw):
         return "[Trích đoạn gốc thế kỷ XIX chứa thuật ngữ phân loại cũ — xem phản biện khoa học trong phần tóm tắt và liên kết nguồn.]"
+    if re.search(r"the twin sciences of cheirognomy and cheiromancy", raw, flags=re.IGNORECASE):
+        return (
+            "Hai nhánh song song: xem dáng bàn tay và xem đường chỉ tay. "
+            "Nhánh thứ nhất bàn về hình dạng bàn tay, ngón tay và ảnh hưởng di truyền; "
+            "nhánh thứ hai bàn về các đường nét trong lòng bàn tay."
+        )
     text = re.sub(r"_([^_\n]+)_", r"\1", raw)
     text = _clean_reader_vi(text)
     if len(text) > max_len:
@@ -449,7 +501,7 @@ def nhan_tuong_muc_luc_14_sach(
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
-    """Trả mục lục các chương song ngữ từ danh sách tường minh 14 bộ sách cổ (7 Đông · 7 Tây)."""
+    """Trả mục lục các chương song ngữ từ danh sách tường minh 16 bộ sách cổ (8 Đông · 8 Tây; giữ URL cũ tương thích ngược)."""
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Cache-Control"] = "public, max-age=300"
     books_meta: list[dict[str, Any]] = []
@@ -457,7 +509,7 @@ def nhan_tuong_muc_luc_14_sach(
     kw = (keyword or "").strip().lower()
     target_book = (book_id or "").strip()
 
-    for bid, trad, label_vi in _CURATED_14_BOOKS:
+    for bid, trad, label_vi in _CURATED_16_BOOKS:
         path = _resolve_book_index_path(bid)
         if path is None:
             continue

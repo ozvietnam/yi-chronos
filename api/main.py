@@ -96,6 +96,7 @@ from engine.gps_storage import (
     DuplicatePredictionError,
     FeedbackTooEarlyError,
     GpsDisabledError,
+    PredictionAccessError,
     PredictionLogError,
     compute_accuracy_stats,
     list_predictions,
@@ -888,11 +889,15 @@ def eclipses_api(
     lon: float | None = None,
     span_years: int = 90,
     only_activated: bool = True,
+    response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, object]:
     """Solar/lunar eclipses + activation against natal points."""
     birth_dt = _parse_birth_utc(birth_at)
     span_years = _require_span_years(span_years)
     es = _call_astro(compute_eclipses, birth_dt, lat=lat, lon=lon, span_years=span_years, only_activated=only_activated)
+    # Phép tính tất định JPL DE440s; chỉ lưu đệm ở trình duyệt (private) vì query có birth_at.
+    if response is not None:
+        response.headers["Cache-Control"] = "private, max-age=86400"
     return {
         "birth_utc": birth_dt.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "span_years": span_years,
@@ -972,7 +977,7 @@ def gps_day(
 
 
 @app.post("/api/gps-pre-register")
-def gps_pre_register(payload: dict) -> dict[str, object]:
+def gps_pre_register(payload: dict, caller: dict = Depends(require_caller)) -> dict[str, object]:
     """Pre-register every trigger of a future GPS day as immutable predictions.
 
     payload: { birth_datetime_local, target_date, timezone, min_score }
@@ -992,7 +997,7 @@ def gps_pre_register(payload: dict) -> dict[str, object]:
     except (TypeError, ValueError, KeyError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh, ngày đích hoặc múi giờ không hợp lệ.") from exc
     try:
-        receipts = register_predictions(gps)
+        receipts = register_predictions(gps, owner_user_id=str(caller["user_id"]))
     except GpsDisabledError as e:
         return {"status": "gps_disabled", "message": str(e), "runtime_mode": gps.runtime_mode}
     except BackDatingError as e:
@@ -1010,14 +1015,25 @@ def gps_pre_register(payload: dict) -> dict[str, object]:
 
 
 @app.get("/api/gps-predictions")
-def gps_predictions(profile_hash: str, status: str | None = None, limit: int = 200) -> dict[str, object]:
-    """List immutable predictions for a profile."""
-    rows = list_predictions(profile_hash, status=status, limit=limit)
+def gps_predictions(
+    profile_hash: str,
+    status: str | None = None,
+    limit: int = 200,
+    caller: dict = Depends(require_caller),
+) -> dict[str, object]:
+    """List immutable predictions for a profile (scoped to caller)."""
+    rows = list_predictions(
+        profile_hash,
+        status=status,
+        limit=limit,
+        owner_user_id=str(caller["user_id"]),
+        is_owner=bool(caller.get("is_owner")),
+    )
     return {"profile_hash": profile_hash, "count": len(rows), "predictions": rows}
 
 
 @app.post("/api/gps-prediction-feedback")
-def gps_prediction_feedback(payload: dict) -> dict[str, object]:
+def gps_prediction_feedback(payload: dict, caller: dict = Depends(require_caller)) -> dict[str, object]:
     """Submit feedback for an expired prediction.
 
     payload: { prediction_id, response_enum, confidence_enum, actual_outcome }
@@ -1029,7 +1045,16 @@ def gps_prediction_feedback(payload: dict) -> dict[str, object]:
     if not prediction_id or not response_enum:
         return {"status": "error", "message": "prediction_id and response_enum required"}
     try:
-        receipt = submit_feedback(prediction_id, response_enum, confidence_enum, actual_outcome)
+        receipt = submit_feedback(
+            prediction_id,
+            response_enum,
+            confidence_enum,
+            actual_outcome,
+            owner_user_id=str(caller["user_id"]),
+            is_owner=bool(caller.get("is_owner")),
+        )
+    except PredictionAccessError as e:
+        raise HTTPException(status_code=403, detail=str(e)) from e
     except FeedbackTooEarlyError as e:
         return {"status": "too_early", "message": str(e)}
     except PredictionLogError as e:
@@ -1040,9 +1065,13 @@ def gps_prediction_feedback(payload: dict) -> dict[str, object]:
 
 
 @app.get("/api/gps-accuracy")
-def gps_accuracy(profile_hash: str) -> dict[str, object]:
-    """Rolling accuracy metrics for a profile's GPS predictions."""
-    return compute_accuracy_stats(profile_hash)
+def gps_accuracy(profile_hash: str, caller: dict = Depends(require_caller)) -> dict[str, object]:
+    """Rolling accuracy metrics for a profile's GPS predictions (scoped to caller)."""
+    return compute_accuracy_stats(
+        profile_hash,
+        owner_user_id=str(caller["user_id"]),
+        is_owner=bool(caller.get("is_owner")),
+    )
 
 
 def _normalize_timezone(raw: object) -> str:
@@ -1182,7 +1211,7 @@ def gps_day_with_family(payload: dict) -> dict[str, object]:
 
 
 @app.post("/api/gps-pre-register-with-family")
-def gps_pre_register_with_family(payload: dict) -> dict[str, object]:
+def gps_pre_register_with_family(payload: dict, caller: dict = Depends(require_caller)) -> dict[str, object]:
     """Pre-register predictions for a future date — family-aware variant."""
     from datetime import date as _date
 
@@ -1204,7 +1233,7 @@ def gps_pre_register_with_family(payload: dict) -> dict[str, object]:
     except (TypeError, ValueError, KeyError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Thông số ngày giờ, múi giờ hoặc điểm tối thiểu không hợp lệ.") from exc
     try:
-        receipts = register_predictions(gps)
+        receipts = register_predictions(gps, owner_user_id=str(caller["user_id"]))
     except GpsDisabledError as e:
         return {"status": "gps_disabled", "message": str(e), "runtime_mode": gps.runtime_mode}
     except BackDatingError as e:
@@ -1652,8 +1681,12 @@ def personal_profile(request: PersonalProfileRequest) -> dict[str, object]:
 
 
 @app.post("/api/feedback")
-def feedback(request: FeedbackRequest) -> dict[str, object]:
-    payload = {**request.model_dump(), "algorithm_version": ALGORITHM_VERSION}
+def feedback(request: FeedbackRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
+    payload = {
+        **request.model_dump(),
+        "user_id": str(caller["user_id"]),
+        "algorithm_version": ALGORITHM_VERSION,
+    }
     feedback_id = store_json("feedback_event", "feedback_id", payload, ALGORITHM_VERSION, key=f"f_{uuid4().hex}")
     return {"status": "stored", "feedback_id": feedback_id, "algorithm_version": ALGORITHM_VERSION}
 
@@ -1677,8 +1710,9 @@ def luc_hao_cast(request: LucHaoCastRequest, caller: dict = Depends(require_call
 
 
 @app.post("/api/luc-hao/save-case")
-def luc_hao_save_case(request: LucHaoSaveCaseRequest) -> dict[str, object]:
+def luc_hao_save_case(request: LucHaoSaveCaseRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
     payload = {
+        "user_id": str(caller["user_id"]),
         "question_text": request.question_text,
         "timezone": request.timezone,
         "luc_hao_state": request.luc_hao_state,
@@ -1690,9 +1724,10 @@ def luc_hao_save_case(request: LucHaoSaveCaseRequest) -> dict[str, object]:
 
 
 @app.post("/api/luc-hao/feedback")
-def luc_hao_feedback(request: LucHaoFeedbackRequest) -> dict[str, object]:
+def luc_hao_feedback(request: LucHaoFeedbackRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
     payload = {
         **request.model_dump(),
+        "user_id": str(caller["user_id"]),
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
     }
     feedback_id = store_json("luc_hao_feedback", "feedback_id", payload, ALGORITHM_VERSION, key=f"lf_{uuid4().hex}")
@@ -4670,11 +4705,23 @@ def yi_library_restored_book_export_pdf(book_id: str):
     try:
         rendered = render_restored_book_pdf(book_id)
     except PermissionError as exc:
-        raise HTTPException(status_code=403, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=403,
+            detail=str(exc),
+            headers=_PRIVATE_VARY_HEADERS,
+        ) from exc
     except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+            headers={"Cache-Control": "no-store"},
+        ) from exc
     if rendered is None:
-        raise HTTPException(status_code=404, detail=f"Không tìm thấy sách: {book_id}")
+        raise HTTPException(
+            status_code=404,
+            detail=f"Không tìm thấy sách: {book_id}",
+            headers={"Cache-Control": "no-store"},
+        )
     pdf_bytes, filename = rendered
     return Response(
         content=pdf_bytes,
@@ -4682,6 +4729,7 @@ def yi_library_restored_book_export_pdf(book_id: str):
         headers={
             "Content-Disposition": f'attachment; filename="{filename}"',
             "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
         },
     )
 
@@ -8319,7 +8367,7 @@ def yi_publishing_save_line_translation(
 
 
 @app.get("/api/yi-publishing/phu/phu-thai-vi")
-def yi_publishing_phu_thai_vi() -> dict:
+def yi_publishing_phu_thai_vi(response: Response) -> dict:
     """Return Phú Thái Vi 3-layer (hanviet + luangiai + giaithichdande).
     
     Source: Q4 Tử Vi Đẩu Số Toàn Thư, Trần Đoàn (p16-17).
@@ -8327,18 +8375,24 @@ def yi_publishing_phu_thai_vi() -> dict:
     """
     layer3_path = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "translations" / "tuvidauso-zh" / "_phu_thai_vi_layer3.json"
     if not layer3_path.exists():
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Layer 3 not generated yet"}
     try:
         data = json.loads(layer3_path.read_text())
-        return {
+        if not isinstance(data, dict):
+            raise ValueError("Layer 3 JSON must be an object")
+        payload = {
             "status": "ok",
             "source": data.get("source"),
             "model": data.get("model"),
             "passages": data.get("passages", []),
             "count": len(data.get("passages", [])),
         }
+        response.headers["Cache-Control"] = "public, max-age=3600, stale-while-revalidate=86400"
+        return payload
     except Exception:  # noqa: BLE001
         logger.exception("yi_publishing_phu_thai_vi failed")
+        response.headers["Cache-Control"] = "no-store"
         return {"status": "error", "message": "Failed to load passage data"}
 
 

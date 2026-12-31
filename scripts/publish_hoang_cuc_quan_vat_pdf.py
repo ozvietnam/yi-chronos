@@ -55,7 +55,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.68em 0; }
 
 
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lstrip().lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -63,6 +63,7 @@ def _blocked_url_fetcher(url: str, *args, **kwargs):
 
 def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
+    txt = txt.replace(" <-> ", " ↔ ").replace(" -> ", " → ")
     txt = re.sub(r"^==\s*([^=\n]{1,60}?)\s*==\s*$", r"**\1**", txt, flags=re.M)
     txt = re.sub(r"==\s*([^=\n]{1,60}?)\s*==", r"«\1»", txt)
     lines = txt.splitlines()
@@ -112,7 +113,7 @@ def main() -> int:
         'toc-title: "Mục lục"\n'
         "---\n\n"
         "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản song ngữ Hán–Việt phục dựng từ *Hoàng Cực Kinh Thế — "
-        "Quan Vật Nội Ngoại Thiên* thuộc **phạm vi công cộng** (`PUBLIC-DOMAIN`, Bắc Tống). Tư tưởng số lý "
+        "Quan Vật Nội Ngoại Thiên* thuộc **phạm vi công cộng** (thời Bắc Tống). Tư tưởng số lý "
         "Thiệu Ung được bảo lưu trung thực như di sản triết học — tổ hợp cổ điển phục vụ nghiên cứu đối chiếu học thuật.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
@@ -140,7 +141,10 @@ def main() -> int:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = re.sub(r"↔[\ufe0e\ufe0f]?", '<span class="arrow-sym">↔</span>', html_text)
+        head_part, sep, body_part = html_text.partition("<body")
+        if sep:
+            body_part = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', body_part)
+            html_text = head_part + sep + body_part
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML

@@ -637,7 +637,7 @@ def luan_hon_nhan_song_phai(*, bat_tu_state: dict, la_so: dict) -> dict[str, Any
 
     return {
         "method_id": "hon_nhan_song_phai_v1",
-        "paradigm": "Đọc đồng dạng, KHÔNG predict. Bát Tự=THỂ, Tử Vi=DỤNG; mệnh là động từ.",
+        "paradigm": "Đọc đồng dạng, không đoán định số phận. Bát Tự là THỂ, Tử Vi là DỤNG; mệnh là cách vận hành.",
         "khia_canh": khia_canh,
         "paradigm_ok": all_paradigm_ok,
         "engine_errors": engine_errors,

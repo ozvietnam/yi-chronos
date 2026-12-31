@@ -142,7 +142,7 @@ def test_van_trong_van_and_gps_bad_inputs_return_422() -> None:
     r6 = _CLIENT.post("/api/gps-day-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"})
     assert r6.status_code == 422, r6.text
     r7 = _CLIENT.post("/api/gps-pre-register-with-family", json={"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"})
-    assert r7.status_code == 422, r7.text
+    assert r7.status_code == 401, r7.text
     r_ok = _CLIENT.get("/api/van-trong-van", params={"birth_datetime_local": "1990-05-15T08:30", "start_date": "2026-12-31", "span_days": 3})
     assert r_ok.status_code == 200, r_ok.text
     # Kiểm tra các biên P1/P2 từ kiểm toán V1 (#574)
@@ -198,10 +198,10 @@ def test_qa303e_12_endpoints_bad_date_return_422() -> None:
         ),
         ("/api/bat-tu/luan-giai-soi-nhieu-sach", {"birth_datetime_local": "bad"}),
         ("/api/bat-tu/luan-giai-soi-nhieu-sach", {"birth_datetime_local": "1990-05-15T08:30", "timezone": "Mars/Phobos"}),
-        ("/api/gps-pre-register", {"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"}),
     ):
         r = _CLIENT.post(path, json=payload)
         assert r.status_code == 422, (path, payload, r.status_code, r.text)
+    assert _CLIENT.post("/api/gps-pre-register", json={"birth_datetime_local": "1990-05-15T08:30", "target_date": "bad"}).status_code == 401
     # Biên OverflowError / EphemerisRangeError / DoS count / span_years / at_age (#589 V2)
     for path, params in (
         ("/api/transit-hits", {"birth_at": "9999-12-31T23:59-07:00"}),
