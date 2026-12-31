@@ -2,16 +2,16 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-31 trưa (`origin/main` @ `fca27fec` + `#760`/`#762`/`#765`) · **Live:** `7b3d8acd5` (`/assets/index-COjUBhU8.js`) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` bỏ chạy trùng `push`/`PR` (`#251`).
+**Cập nhật:** 2026-12-31 trưa (`origin/main` @ `16593980f`) · **Live:** `7b3d8acd5` (`/assets/index-COjUBhU8.js`) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` bỏ chạy trùng `push`/`PR` (`#251`).
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
 | Cột đích | Trạng thái hiện tại (2026-12-31 trưa) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`114` thư mục sách** (`68` manifest `PUBLIC-DOMAIN`) · **`38` PDF** trong `data/published/` (**`26` nhúng Docker**, `19,76 MB`, `#756`) · gồm `10` ấn phẩm Nhân Tướng (`#733` vá *Darwin* `423.898 B`), *Thuyết Văn* (`#739`), *Kinh Truyện* (`#746`), *Thái Ất* (`#749`), *Tham Đồng Khế* (`#760`), *Thái Huyền* (`#762`) | Gộp `#763`/`#770` (xóa `Menlo`/`SŲửu` Tết 2027, thêm dị bản *Ngọc Hạp Ký*, sửa bullet `153/153` Thái Ất & 6 script), trả nợ `#736` (`Menlo` Bát Tự v7.0), `#743`/`#747` (Bell/Herder), `#754` (*Lục Nhâm* `20/36` & Ngũ Hợp) | `#697`, `#709`, `#724`, `#725`, `#733`, `#739`, `#744`, `#746`, `#756`, `#760`, `#762` |
-| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `80` tệp (`79` chuyên khảo) · **Bát Tự:** Ch. `17–21` (`#727`, `#750`, `#751`, `#761`, `#765`) · **Nhân Tướng:** `21` báo cáo (`#737`, `#767` Ch. `23` đang chờ CI) · **Phong Thủy:** gợi ý độ lệch từ La bàn 24 Sơn (`#757`) | Đóng `#758` (`Ca 304e`: sạch `64/64` đoạn dev `ngo_tat_to` gồm email/commit nội bộ, bỏ nhãn `(EN)`), nối 10/10 Nhân Tướng (`#759` chờ errata `#743`/`#747`), thêm gợi ý góc chụp Ward 2018 (`#764`) | `#721`, `#722`, `#727`, `#735`, `#737`, `#740`, `#750`, `#751`, `#753`, `#757`, `#761`, `#765` |
+| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`113` thư mục sách** (`114` gồm `by-school/`; `68` manifest `PUBLIC-DOMAIN`) · **`40` PDF** trong `data/published/` (**`26` nhúng Docker**, `19,76 MB`, `#756`) · gồm `10` ấn phẩm Nhân Tướng (`#733` vá *Darwin* `423.898 B`), *Thuyết Văn* (`#739`), *Kinh Truyện* (`#746`), *Thái Ất* (`#749`), *Tham Đồng Khế* (`#760`), *Thái Huyền* (`#762`) | Gộp `#763`/`#770` (xóa `Menlo`/`SŲửu` Tết 2027, thêm dị bản *Ngọc Hạp Ký*, sửa bullet `153/153` Thái Ất & 6 script), trả nợ `#736` (`Menlo` Bát Tự v7.0), `#743`/`#747` (Bell/Herder), `#754` (*Lục Nhâm* `20/36` & Ngũ Hợp) | `#697`, `#709`, `#724`, `#725`, `#733`, `#739`, `#744`, `#746`, `#756`, `#760`, `#762` |
+| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `80` tệp (`79` chuyên khảo) · **Bát Tự:** Ch. `17–21` (`#727`, `#750`, `#751`, `#761`, `#765`) · **Nhân Tướng:** `21` báo cáo (`#737`, `#767` Ch. `23` chờ CI) · **Phong Thủy:** gợi ý độ lệch từ (`#757`) · **Ward 2018:** mô phỏng SVG (`#764`) | Đóng `#758` (`Ca 304e`: sạch `64/64` đoạn dev `ngo_tat_to` gồm email/commit nội bộ, bỏ nhãn `(EN)`), nối 10/10 Nhân Tướng (`#759` chờ errata `#743`/`#747`), nâng cấp Bàn duyệt Atoms | `#721`, `#722`, `#727`, `#735`, `#737`, `#740`, `#750`, `#751`, `#753`, `#757`, `#761`, `#764`, `#765` |
 | **3. Live `kinhdich.online`** | **`7b3d8acd5` healthy** (`index-COjUBhU8.js`): `105` sách/`62` PD, `overview` `200`, *Darwin* `423.898 B`, `thiet-ban/stats` sạch `mineru/qwen`, `kao-khac` sạch `ADR-0002`/`(hien)`, `Ca 304b/c` đã lên live | Chờ GHCR mới nhất (`#756` + `#757` + `#761`...) rồi kéo lên VPS; gộp `#768` (`/api/yi-diep-sequence` `HTTP 422`) & `#758` (`Ca 304e`), mời tái kiểm đóng trọn `Ca 304` | `#726`, `#729`, `#735`, `#738`, `#740`, `#752`, `#768` |
-| **4. Kiểm định & Hạ tầng (`317` cổng)** | **`tests/gate_files.txt = 317`**, **`EXPECTED_FILES = 317`** (`#697` `315` → `#709` `316` → `#724` `317`) · `pytest.importorskip("scipy")` sửa sạch `8/8` lỗi collection CI (`#745`, `#752`) | Gộp `#723` V5 (Wave 18 → `EXPECTED_FILES = 318`), dọn `lien_cung.py`/`trong_cung.py`/`validate` (`#769`) & `hoa_giai.py` (`#766`) | `#697`, `#709`, `#724`, `#741`, `#745`, `#752`, `#756` |
+| **4. Kiểm định & Hạ tầng (`317` cổng)** | **`tests/gate_files.txt = 317`**, **`EXPECTED_FILES = 317`** (`#697` `315` → `#709` `316` → `#724` `317`) · `pytest.importorskip("scipy")` sửa sạch `8/8` lỗi collection CI (`#745`, `#752`) · f-string `hoa_giai.py` (`#766`) | Gộp `#723` V5 (Wave 18 → `EXPECTED_FILES = 318`), dọn `lien_cung.py`/`trong_cung.py`/`validate` (`#769`) | `#697`, `#709`, `#724`, `#741`, `#745`, `#752`, `#756`, `#766` |
 
 ## 📚 Kho ấn phẩm & khóa bản quyền
 
@@ -27,6 +27,6 @@
 ## 🟢 0 mục chờ CEO (đã đóng băng toàn bộ ngày 30/12/2026)
 
 ## ⏭️ Việc tiếp theo
-1. Gộp cuốn chiếu nhóm đã `ĐẠT` khi CI xanh: **`#755 V2`**, **`#763`**, **`#764`**, **`#766`**, **`#767`**, **`#768`**, **`#769`**, **`#770`**, **`#723 V5`** (`318`), và **`#758 V4`** (`Ca 304e`).
+1. Gộp cuốn chiếu nhóm đã `ĐẠT` khi CI xanh: **`#755 V2`**, **`#763`**, **`#767`**, **`#768`**, **`#769`**, **`#770`**, **`#723 V5`** (`318`), và **`#758 V5`** (`Ca 304e`).
 2. Chặn gộp tới khi sửa sạch: **`#736`** (bỏ `"Menlo"` & tái xuất Bát Tự v7.0), **`#754`** (*Lục Nhâm* `20/36` & Ngũ Hợp), **`#759`** (bổ sung errata `#743`/`#747`).
 3. Dọn nợ học thuật tồn đọng trên `main`: `#715` (PDF Tử Vi v2.0 `snake_case` + chuyên khảo `58` bullet), `#743` (Bell `Essay` + Ch.4), `#747` (Herder Ch.2–5).
