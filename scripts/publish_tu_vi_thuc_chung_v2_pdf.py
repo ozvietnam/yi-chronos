@@ -31,7 +31,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 | Trụ cột nghiên cứu | Số đo thực chứng tiêu biểu | Ý nghĩa đọc lá số |
 | --- | --- | --- |
 | **1. Đại số phép an & phân phối Cục** | Công thức đóng `Tử Vi(d, c)` khớp `150/150` cặp; `144` khuôn; `χ² = 30.136,32`, `max/min = 2,43×` (`2.016–4.896` lá/khuôn) | `21/134` cách cục méo `≥ 20%` chỉ do phép chia Cục (`2–6`), không phải vì sao hiếm tự nhiên; `6/6` cách cục *bất khả thi* đúng bằng `0 / 518.400`. |
-| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *Tân Biên* khớp **`56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt kiểm định Bonferroni trên cả 3 sách. |
+| **2. Độ sáng 3 sách lớn & tam sao thất bản** | *Toàn Thư Hán* ↔ *Tân Biên* **khớp chính xác `54/161`** (`33,54%`); **lệch nhóm sáng–tối `56/161`** (`34,78%`, loại `7` ô khuyết; `59/168` = `35,12%` khi tính đủ `168` ô có bổ sung lời quyển 2), **`14` đảo cực** trên `161` ô chung (`17` trên `168` ô khi tính đủ `7` ô bổ sung) | Luận miếu–vượng–hãm phải ghi rõ *theo sách nào*; chỉ quy luật đối cung `+6` (12 sao trừ Nhật/Nguyệt) vượt kiểm định Bonferroni trên cả 3 sách. |
 | **3. Tứ Hóa & 26 sách đối chiếu** | Đồng thuận tuyệt đối ở **`6/10` can** (`Giáp, Ất, Bính, Đinh, Kỷ, Quý`); phân hóa rõ ở **`4/10` can** (`Mậu`, `Canh 13 vs 7`, `Tân 4 dị bản`, `Nhâm 11 vs 10`) | Khi đọc lưu niên hay bản mệnh các năm Mậu/Canh/Tân/Nhâm, phải công bố hệ phái Tứ Hóa đang dùng thay vì gộp chung. |
 | **4. Định lý chẵn–lẻ tam hợp Lộc Tồn** | `30/120` (`25%`) trên bảng hình thức `10×12`, nhưng chỉ **`12/60` (`20%`)** trên `60` Hoa Giáp hợp lệ | Có đúng `6` thiên can (`Bính, Đinh, Mậu, Kỷ, Nhâm, Quý`) đạt **`0/6`** tuyệt đối do tính chẵn–lẻ cung tam hợp Lộc Tồn lệch năm sinh. |
 | **5. Thiên văn, Dạ Tý & 114 lá mẫu Q4** | Kiểm chứng `JPL DE440s`, song lá giờ Dạ Tý (`23:00–00:00`) theo giờ Mặt Trời `6` tỉnh Việt Nam; đối chiếu sử liệu `34` nhân vật có năm sinh rõ trong `Q4` | Trong `34` nhân vật đối chiếu chính sử, có `5` khớp đủ Can–Chi năm sinh, `3` chỉ khớp năm, `21` sai lệch hẳn, `4` chưa xác định được và `1` nhân vật hư cấu (*Điêu Thuyền*). |
@@ -49,7 +49,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v2.0
 
 ## Bảng phân loại 3 nhóm kết luận dành cho độc giả
 
-1. **Tính được chắc chắn (tất định toán học):** công thức đóng an Tử Vi (`150/150`), `144` khuôn cung, tỷ lệ `21/134` cách cục méo do phép chia Cục, `6/6` cách cục *bất khả thi* = `0`, định lý chẵn–lẻ tam hợp Lộc Tồn `12/60`, và độ phân kỳ `56/161` giữa *Toàn Thư Hán* với *Tân Biên*.
+1. **Tính được chắc chắn (tất định toán học):** công thức đóng an Tử Vi (`150/150`), `144` khuôn cung, tỷ lệ `21/134` cách cục méo do phép chia Cục, `6/6` cách cục *bất khả thi* = `0`, định lý chẵn–lẻ tam hợp Lộc Tồn `12/60`, và độ phân kỳ giữa *Toàn Thư Hán* với *Tân Biên* (khớp chính xác `54/161`, lệch nhóm sáng–tối `56/161`).
 2. **Giả thuyết mở (cần thêm sử liệu hoặc thí nghiệm mù):** hiệu quả thực nghiệm của các nhánh phân kỳ Tứ Hóa (`Mậu/Canh/Tân/Nhâm`), trọng số định lượng giữa chính tinh và phụ tinh trong cùng cung, và ranh giới ứng dụng của giờ Dạ Tý so với giờ Tý sớm/muộn.
 3. **Nên gạt bỏ khỏi luận giải nghiêm túc:** ẩn dụ vật lý giả khoa học không có phép đo kiểm, lỗi in/chép sách không đối chiếu dị bản, câu phú phán định cực đoan theo kiểu hiệu ứng Barnum, và mọi nhận định bỏ qua tỷ lệ nền của phép chia Cục.
 
@@ -141,6 +141,7 @@ _REL_LINK_RE = re.compile(r"\[([^\]]+)\]\((?!https?://|mailto:|#)([^)]+)\)")
 _TABLE_RE = re.compile(r"<table\b[^>]*>.*?</table>", re.DOTALL | re.IGNORECASE)
 _DROP_SECTION_PREFIXES = (
     "## 3. Khuyến nghị",
+    "## 3. Trạng thái khuyến nghị",
     "## 4. Khuyến nghị",
     "## 4. Tái lập",
     "## Lệnh tái lập",
@@ -151,8 +152,10 @@ _DROP_SECTION_PREFIXES = (
 _DROP_LINE_RE = re.compile(
     r"^\s*(?:>\s*\*\*(?:Dữ liệu tái lập|Số liệu gốc|Kính gửi|Người báo cáo|Ngày hoàn tất|Kỷ luật tái lập|Người viết|Dữ liệu nguồn)\b"
     r"|>\s*Dữ liệu tái lập:"
+    r"|>\s*Đính chính hậu\s*`?#\d+"
     r"|>\s*-\s*\*\*Mã nguồn tái lập\b"
     r"|Mọi số liệu trích trực tiếp từ\s*`?so-lieu-"
+    r"|.*\(Lịch sử sửa lỗi\)"
     r"|.*PYTHONPATH=.*|.*pytest\s+tests/"
     r"|.*`?doc_tien_trinh\.py:165,226`?"
     r"|.*`?sqlite3\.connect`?.*)",
@@ -249,9 +252,25 @@ def _ensure_blank_before_lists(md: str) -> str:
     return "\n".join(out)
 
 
+def _strip_mermaid_blocks(md: str) -> str:
+    """Loại bỏ khối mã ```mermaid``` vì WeasyPrint không chạy JS dựng biểu đồ."""
+    out: list[str] = []
+    in_mermaid = False
+    for ln in md.splitlines():
+        if re.match(r"^\s*```\s*mermaid\b", ln, re.I):
+            in_mermaid = True
+            continue
+        if in_mermaid:
+            if ln.lstrip().startswith("```"):
+                in_mermaid = False
+            continue
+        out.append(ln)
+    return "\n".join(out)
+
+
 def _clean_reader_single_pass(md: str) -> str:
     """Bộ làm sạch một lượt duy nhất dành cho độc giả (tuyệt đối không chèn vết cơ học lặp từ)."""
-    out = _drop_sections(_strip_relative_links(_strip_first_h1(md)))
+    out = _drop_sections(_strip_mermaid_blocks(_strip_relative_links(_strip_first_h1(md))))
 
     # 1. Xóa các dòng vận hành thuần nội bộ (lệnh chạy, docstring audit, sqlite)
     kept: list[str] = []
@@ -326,14 +345,42 @@ def _clean_reader_single_pass(md: str) -> str:
     out = out.replace("`trong_cung.py:19`", "tệp luận trong cung")
     out = out.replace("`t\\u200bự_s*át`", "biến thể chèn ký tự ẩn")
     out = out.replace("t\u200bự_s*át", "biến thể chèn ký tự ẩn")
+    out = re.sub(r"chỉ-đọc\s*\(`?\?mode=ro`?\)", "chỉ đọc", out, flags=re.I)
     out = out.replace("`?mode=ro`", "chế độ chỉ đọc")
     out = out.replace("?mode=ro", "chế độ chỉ đọc")
+    out = re.sub(r"chỉ-đọc\s+chế độ\s+chỉ\s+đọc", "chế độ chỉ đọc", out, flags=re.I)
     out = re.sub(r"`?wiki\.sqlite3(?:\s*chế độ chỉ đọc)?`?", "kho tư liệu cổ tịch (chỉ đọc)", out)
     out = re.sub(r"`?(?:engine|scripts|tests|docs|data|core|api|client)/[A-Za-z0-9_./:-]+`?", "tư liệu thực chứng", out)
+    out = re.sub(r"tư liệu thực chứng\s+và\s+tư liệu thực chứng", "các tư liệu thực chứng", out, flags=re.I)
     out = re.sub(r"`?paradigm/`?\s*\+\s*`?phu_the/`?", "hai phân hệ khung nền và Phu Thê", out)
     out = re.sub(r"\bparadigm/", "phân hệ khung nền ", out)
     out = re.sub(r"`?phu_the/`?", "phân hệ Phu Thê", out)
     out = re.sub(r"\b([a-z0-9_-]+)\.(?:py|vue|json|md)(?::[0-9,\-–]+)?\b", r"\1", out, flags=re.I)
+    out = out.replace("`loi_quyen_2.bu`", "phần lời bổ sung quyển 2")
+    out = out.replace("loi_quyen_2.bu", "phần lời bổ sung quyển 2")
+    out = out.replace("`da_thanh_adr_0002`", "quy ước dị bản đếm Hỏa–Linh")
+    out = out.replace("da_thanh_adr_0002", "quy ước dị bản đếm Hỏa–Linh")
+    out = out.replace("`embedded_data`", "kho dữ liệu nhúng")
+    out = out.replace("embedded_data", "kho dữ liệu nhúng")
+    out = out.replace("`cross_school._safety_forms_all()`", "bộ lọc an toàn văn bản")
+    out = out.replace("`cross_school._safety_forms()`", "bộ lọc an toàn văn bản")
+    out = out.replace("cross_school._safety_forms_all()", "bộ lọc an toàn văn bản")
+    out = out.replace("cross_school._safety_forms()", "bộ lọc an toàn văn bản")
+    out = out.replace("`mieu_vuong_ham`", "bảng độ sáng")
+    out = out.replace("mieu_vuong_ham", "bảng độ sáng")
+    out = out.replace("`hoa_ky.o_la_goc()`", "hàm xét Hóa Kỵ lá gốc")
+    out = out.replace("hoa_ky.o_la_goc()", "hàm xét Hóa Kỵ lá gốc")
+    out = out.replace("`measure_jaccard_diversity`", "chỉ số đa dạng Jaccard")
+    out = out.replace("measure_jaccard_diversity", "chỉ số đa dạng Jaccard")
+    out = out.replace("`toan_canh.quy_luat_phu_the()`", "tổ hợp 56 quy luật Phu Thê")
+    out = out.replace("toan_canh.quy_luat_phu_the()", "tổ hợp 56 quy luật Phu Thê")
+    out = out.replace("`panorama_hon_nhan.overall`", "kết luận tổng quan hôn nhân")
+    out = out.replace("panorama_hon_nhan.overall", "kết luận tổng quan hôn nhân")
+    out = out.replace("`ALWAYS_APPLY`", "quy tắc chung")
+    out = out.replace("ALWAYS_APPLY", "quy tắc chung")
+    out = out.replace("`GENDER_MALE_KEYS`", "quy tắc riêng nam")
+    out = out.replace("GENDER_MALE_KEYS", "quy tắc riêng nam")
+    out = out.replace("tệp nền gốc là định nghĩa duy nhất", "Tệp nền gốc là định nghĩa duy nhất")
     out = re.sub(r"mô-đun\s+mô-đun", "mô-đun", out, flags=re.I)
     out = re.sub(r"kho\s+kho", "kho", out, flags=re.I)
 
@@ -347,11 +394,17 @@ def _clean_reader_single_pass(md: str) -> str:
     out = re.sub(r"\b(?:Iron\s+Rules?(?:\s+#?\d+(?:/#?\d+)*)?|ADR-\d*)\b", "nguyên tắc kiểm chứng", out, flags=re.I)
     out = re.sub(r"\b(?:t_now|t_0|t_query|founder_verified|iron_rule(?:_warning|_disclaimer|_note)?)\b", "nhãn nội bộ", out, flags=re.I)
     out = re.sub(r"\bW2-07\b", "kiểm định mù", out)
+    out = re.sub(r"`?kiểm định mù`?\s*\|\s*Kiểm\s+mù", "Kiểm định mù | ", out, flags=re.I)
     out = re.sub(r"`?kiểm định mù`?\s+Kiểm\s+mù", "Kiểm định mù", out, flags=re.I)
+    out = re.sub(r"Kiểm định mù đôi\s+kiểm định mù", "Kiểm định mù đôi", out, flags=re.I)
     out = re.sub(r"\*\*`?kiểm định mù`?\s*Kiểm mù\b", "**Kiểm định mù", out, flags=re.I)
-    out = re.sub(r"`?#(\d{1,3})`?", r"mẫu \1", out)
+    out = re.sub(r"\s*\(và đã vá\s+`?co_nang\(\)`?\s+ở\s+`?#\d+`?\)", "", out)
+    out = re.sub(r"trạng thái sau\s*`?#\d+`?", "phân tích cấu trúc", out, flags=re.I)
+    out = re.sub(r"(?:ở|tại)\s*`?#\d{3,4}`?", "", out)
+    out = re.sub(r"`?#(\d{1,2}|1[0-1]\d)`?(?!\d)", r"mẫu \1", out)
     out = re.sub(r"\(\s*#\d{3,4}\s*\)", "", out)
-    out = re.sub(r"#\d{3,4}\b", "", out)
+    out = re.sub(r"`?#\d{3,4}`?", "", out)
+    out = re.sub(r"\bĐợt\s+\d+(?:[–-]\d+)?\b", "lần kiểm chứng", out)
     out = re.sub(r"\b(?:ai-memory|Florence\s+Campbell\s+1931|Campbell\s+1931|prvchat|worktree|yi-wt-[a-z0-9-]+)\b", "kho lưu trữ", out, flags=re.I)
     out = re.sub(r"`?agy/[A-Za-z0-9._/-]+`?", "", out)
     out = re.sub(r"`?origin/main(?:\s*@\s*[0-9a-f]+)?`?", "nhánh chính", out)
@@ -371,6 +424,14 @@ def _clean_reader_single_pass(md: str) -> str:
         ln = re.sub(r"\s+đã gộp\b", " đã hoàn tất", ln, flags=re.I)
         ln = re.sub(r"nhãn nội bộ\s*/\s*nhãn nội bộ", "nhãn nội bộ", ln)
         ln = ln.replace("bắn sống trên đường khách", "xuất hiện trong bản luận giải cũ (đã được điều chỉnh cân bằng ở bản kế tiếp)")
+        ln = ln.replace("bắn sống ở", "xuất hiện ở")
+        ln = ln.replace("tự sát", "từ ngữ nhạy cảm")
+        ln = ln.replace("tựsát", "từ ngữ nhạy cảm")
+        ln = re.sub(r"nhãn nội bộ\s*/\s*nhãn nội bộ", "nhãn nội bộ", ln)
+        ln = ln.replace("`nhãn nội bộ`", "nhãn kỹ thuật")
+        ln = ln.replace("nhãn nội bộ", "nhãn kỹ thuật")
+        ln = ln.replace("⚠ ", "")
+        ln = re.sub(r"mẫu\s+(?:4|6|8|9)(?:/mẫu\s+(?:4|6|8|9))+", "các nguyên tắc cốt lõi", ln)
         ln = ln.replace("`\"dễ ngoại tình\"`", "`\"sóng gió tình cảm\"`")
         ln = ln.replace('"dễ ngoại tình"', '"sóng gió tình cảm"')
         ln = ln.replace("dễ ngoại tình", "sóng gió tình cảm")

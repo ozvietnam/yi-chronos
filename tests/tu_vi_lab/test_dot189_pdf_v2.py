@@ -34,7 +34,9 @@ _LEAK_CHECKS: tuple[tuple[str, str], ...] = (
     ("raw_TeX", r"\\bmod|\\binom|\\qquad|\\bigl|\\bigr|\\frac"),
     ("file_uri", r"file:///"),
     ("worktree_word", r"yi-wt-|worktree"),
-    ("mech_artifacts", r"đã gộp|bộ dữ liệu kiểm chứng|bài kiểm định lịch sử|dữ liệu kiểm chứng|mô-đun mô-đun|kho kho|kiểm định mù Kiểm mù|nhãn nội bộ\s*/\s*nhãn nội bộ|phục dựngbản"),
+    ("mech_artifacts", r"đã gộp|bộ dữ liệu kiểm chứng|bài kiểm định lịch sử|dữ liệu kiểm chứng|mô-đun mô-đun|kho kho|kiểm định mù\s+Kiểm mù|Kiểm định mù đôi\s+kiểm định mù|tư liệu thực chứng\s+và\s+tư liệu thực chứng|chỉ-đọc\s+chế độ chỉ đọc|nhãn nội bộ\s*/\s*nhãn nội bộ|phục dựngbản"),
+    ("factual_56_161", r"khớp\s+\**`?56/161"),
+    ("r3_tokens", r"da_thanh_adr_0002|embedded_data|tự\s*sát|Trạng thái khuyến nghị|mẫu 68[34]|<br\s*/?>"),
     ("sensitive_phrase", r"dễ ngoại tình"),
 )
 _PDF_ONLY_CHECKS: tuple[tuple[str, str], ...] = (
@@ -68,10 +70,16 @@ def test_source_markdown_clean_before_render() -> None:
     assert not odd_lines, f"Còn dòng lẻ dấu backtick: {odd_lines[:5]}"
 
 
+def _extract_pdf_text(pdf: Path) -> str:
+    if shutil.which("pdftotext") is not None:
+        return subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+    fitz = pytest.importorskip("fitz")
+    with fitz.open(pdf) as doc:
+        return "\x0c".join(page.get_text("text") for page in doc)
+
+
 def test_pdf_v2_clean_reader_text_and_unicode() -> None:
-    if shutil.which("pdftotext") is None:
-        pytest.skip("pdftotext không có sẵn trong môi trường này")
-    txt = subprocess.check_output(["pdftotext", str(PDF), "-"], text=True)
+    txt = _extract_pdf_text(PDF)
     assert len(txt) > 100_000
     assert "TỬ VI THỰC CHỨNG" in txt
     # Bảo toàn bảng ánh xạ ToUnicode CMap tiếng Việt (không vỡ dấu thành 'Tân Bi n' / 'kiêủm')
