@@ -107,6 +107,12 @@ describe("MythCheckQuiz — tự kiểm nhanh 26 câu Nhân Tướng Học", () 
 
     const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toMatch(/\.mq-reset\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/\.mq-btn\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/:focus-visible/);
+    expect(src).toContain("hình lao nhi bất hưu tắc quỵ");
+    expect(src).toContain("cơ tim");
+    expect(src).toContain("khuếch đại chính cảm xúc");
 
     app.unmount();
     host.remove();

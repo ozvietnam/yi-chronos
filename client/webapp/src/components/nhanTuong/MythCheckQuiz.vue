@@ -187,15 +187,15 @@ const QUESTIONS = [
     answer: false,
     sourceVi: "Hoài Nam Tử · Tinh Thần",
     explainVi:
-      "Không. Thiên sách nhắc rõ: thân mệt không nghỉ thì quỵ, tinh thần dùng mãi không ngừng thì cạn ('hình lao bất hưu tắc quỵ, tinh dụng bất dĩ tắc kiệt').",
+      "Không. Thiên sách nhắc rõ: thân mệt không nghỉ thì quỵ, tinh thần dùng mãi không ngừng thì cạn ('hình lao nhi bất hưu tắc quỵ, tinh dụng nhi bất dĩ tắc kiệt').",
   },
   {
     id: "sherrington-quang-nghi-sinh-hoc",
-    prompt: "Có phải cả nhịp tim lẫn phản xạ thần kinh đều cần một quãng nghỉ ngắn để tự nạp lại sức giữa các đợt phản ứng không?",
+    prompt: "Theo quy luật giai đoạn trơ được Charles S. Sherrington trích dẫn, có phải cơ tim cần một quãng nghỉ ngắn giữa các đợt kích thích để tự nạp lại sức không?",
     answer: true,
     sourceVi: "Charles S. Sherrington (1906) · Thần Kinh Tích Hợp",
     explainVi:
-      "Đúng. Sherrington nhấn mạnh quy luật giai đoạn trơ và thế cân bằng động: nghỉ ngơi hợp lý là yêu cầu gốc của sinh học để hệ thần kinh và tư thế phục hồi.",
+      "Đúng. Sherrington trích dẫn quy luật giai đoạn trơ của Marey về tim và phân tích thế cân bằng động của phản xạ: nghỉ ngơi là điều kiện gốc giúp cơ thể phục hồi.",
   },
   {
     id: "trungdung-hoa-khong-nen-cam-xuc",
@@ -207,11 +207,11 @@ const QUESTIONS = [
   },
   {
     id: "wundt-phan-hoi-than-tam",
-    prompt: "Có phải tư thế, cơ mặt và nhịp thở không chỉ phản ánh cảm xúc mà còn tác động ngược lại làm dịu hoặc khuếch đại cảm xúc đang có không?",
+    prompt: "Theo Wilhelm Wundt (1902), cử động cơ thể đi kèm cảm xúc có thể quay ngược lại khuếch đại chính cảm xúc đang có không?",
     answer: true,
     sourceVi: "Wilhelm Wundt (1902) · Tâm Lý Học Cảm Xúc",
     explainVi:
-      "Đúng. Wundt ghi nhận rõ tính hai chiều của biểu hiện cơ thể: thả lỏng vai, dịu cơ hàm và thở chậm góp phần làm lắng dần căng thẳng từ bên trong.",
+      "Đúng. Wundt ghi nhận rõ chiều phản hồi từ cơ thể lên tâm trí: biểu hiện vận động có thể tác động ngược lại làm mạnh thêm cảm xúc đang diễn ra.",
   },
 ];
 
@@ -319,9 +319,18 @@ function resetQuiz() {
   color: var(--read-text-soft, #e0d2bc);
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 7px;
-  padding: 4px 9px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   font-size: 0.74rem;
   cursor: pointer;
+}
+.mq-reset:focus-visible,
+.mq-btn:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .mq-list {
   display: grid;
@@ -359,7 +368,11 @@ function resetQuiz() {
   gap: 6px;
 }
 .mq-btn {
-  padding: 4px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 7px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
