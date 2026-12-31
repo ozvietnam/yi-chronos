@@ -23,11 +23,11 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân.
 
 ## Chương 2 · Vùng trán: Từ mỹ từ văn học đến giải phẫu cơ
-- **Nguyên đề:** `Lavater · On the Forehead` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
+- **Nguyên đề:** `Herder (dẫn trong Preface) · On the Forehead` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
 
 > I can conceive no spectator to whom the forehead can appear uninteresting. Here all the graces revel, or all the Cyclops thunder! Nature has left it bare, that, by it, the countenance may be enlightened or darkened.
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Lavater ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động. Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.
+**Dẫn đọc & Dịch ý tiếng Việt:** Triết gia Đức Johann Gottfried Herder (được Lavater dẫn trong Lời tựa bản 1817) ca ngợi vùng trán bằng văn chương lãng mạn thế kỷ XVIII (*nơi sự duyên dáng hay sấm sét tụ hội*), coi đó là nơi ý nghĩ hóa thành hành động (câu liền kề sau đoạn trích). Khi đặt cạnh **Charles Bell (1844)**, ta thấy sự thật giản dị hơn nhiều: vầng trán chỉ biến đổi vì cơ trán và cơ cau mày hoạt động theo ánh sáng, giấc ngủ và độ tập trung.
 
 ### Từ điển 4 cột (Châu Âu cổ ↔ Á Đông ↔ Thực chứng)
 | Khái niệm gốc | Nghĩa Việt | Song song Á Đông | Phản biện hiện đại |
@@ -41,11 +41,11 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân.
 
 ## Chương 3 · Sống mũi: Cùng ẩn dụ 'Ngọn núi' Đông – Tây
-- **Nguyên đề:** `Lavater · The Nose as a Mountain` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
+- **Nguyên đề:** `Herder (dẫn trong Preface) · The Nose as a Mountain` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
 
 > The nose imparts solidity and unity to the whole countenance. It is the mountain that shelters the fair vales beneath.
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **Lavater ở Thụy Sĩ gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.
+**Dẫn đọc & Dịch ý tiếng Việt:** Một trùng hợp văn hóa kỳ thú giữa hai nửa địa cầu: **triết gia Đức Johann Gottfried Herder (được trích trong Lời tựa bản 1817) gọi sống mũi là 'ngọn núi chở che những thung lũng bên dưới'**, gần như trùng khít ẩn dụ ***Trung Nhạc Tung Sơn*** trong *Nhân Luân Đại Thống Phú* của Trung Hoa! Điều đó chứng minh cả hai nền văn hóa đều mượn địa lý để ghi nhớ trục giữa khuôn mặt.
 
 ### Từ điển 4 cột (Châu Âu cổ ↔ Á Đông ↔ Thực chứng)
 | Khái niệm gốc | Nghĩa Việt | Song song Á Đông | Phản biện hiện đại |
@@ -59,7 +59,7 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân.
 
 ## Chương 4 · Đôi mắt: 'Cửa sổ tâm hồn' & giới hạn tĩnh
-- **Nguyên đề:** `Lavater · Eyes as Windows of the Soul` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
+- **Nguyên đề:** `Herder (dẫn trong Preface) · Eyes as Windows of the Soul` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
 
 > The eyes, considered only as tangible objects, are by their form the windows of the soul, the fountains of light and life. Mere feeling would discover that their size and globular shape are not unmeaning.
 
@@ -77,11 +77,11 @@
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân.
 
 ## Chương 5 · Lời nói là bức tranh của tâm
-- **Nguyên đề:** `Lavater · Words Are the Pictures of the Mind` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
+- **Nguyên đề:** `Herder (dẫn trong Preface) · Words Are the Pictures of the Mind` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/57030
 
 > Words are the pictures of the mind. We judge of the host by the portal. He holds the flaggon of truth, of love, and endearing friendship.
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Lại thêm một câu danh ngôn xuyên lục địa: **Lavater viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.
+**Dẫn đọc & Dịch ý tiếng Việt:** Lại thêm một câu danh ngôn xuyên lục địa: **Herder (được trích trong Lời tựa bản 1817) viết 'Lời nói là bức tranh của tâm'**, vang vọng đúng câu ***Ngôn giả tâm chi thanh*** trong *Nguyệt Ba Đỗng Trung Ký*! Rốt cuộc, cả phương Đông lẫn phương Tây đều quay về cùng một kết luận khôn ngoan: **muốn hiểu một người, hãy lắng nghe lời nói và nhìn việc làm thật**.
 
 ### Từ điển 4 cột (Châu Âu cổ ↔ Á Đông ↔ Thực chứng)
 | Khái niệm gốc | Nghĩa Việt | Song song Á Đông | Phản biện hiện đại |
@@ -90,7 +90,7 @@
 | Host by the portal | Xem cửa hiểu chủ | Gần *Xuất Nạp Quan* trong nhân tướng cổ | Khác biệt ở cách dùng lời lâu dài, không ở độ dày môi |
 | Endearing friendship | Tình bằng hữu chân thành | Tầng *Tâm & Ngôn hành* đứng đầu 4 bậc | Quan sát sự giữ lời hứa quan trọng gấp bội mọi nét mặt |
 
-**Lưu ý đọc phản biện:** Đoạn gốc ngay sau có câu ẩn dụ khá chủ quan về chiếc cằm — bản biên tập cố ý dừng lại ở *Lời nói là bức tranh của tâm* và phản biện mọi định kiến về môi/cằm.
+**Lưu ý đọc phản biện:** Chính tả gốc bản 1817 viết "flaggon" [sic] (hiện nay: flagon). Đoạn gốc ngay sau ba câu trích có nhận định chủ quan về chiếc cằm — bản biên tập dừng lại trước đoạn đó và phản biện mọi định kiến về môi/cằm.
 
 **Giới hạn nhận thức:** Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử châu Âu phạm vi công cộng (Lavater & Porta, bản 1817, đọc kèm phản biện hiện đại); không coi nhận định hình thái cố định xưa là khoa học, không chấm điểm đẹp–xấu, không đoán tính cách/đạo đức/tuổi thọ từ gương mặt tĩnh và không lưu ảnh cá nhân.
 
