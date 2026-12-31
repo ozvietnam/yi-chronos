@@ -219,7 +219,6 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("hệ phép bảng phẳng", "hai phép bảng phẳng")
         ln = ln.replace("phép lồng thế (phép lồng thế)", "phép lồng thế")
         ln = ln.replace("Hệ Quả Chẵn–Lẻ tỷ lệ Âm/Dương:", "Hệ Quả Chẵn–Lẻ Tỷ Lệ Âm/Dương:")
-        ln = ln.replace("Độ lệch âm–dương", "Độ lệch âm–dương")
         ln = ln.replace("| độ lệch âm–dương |", "| Độ lệch âm–dương |")
         ln = ln.replace("↔", " đối ")
         ln = ln.replace("ĐÃ DIỆT:", "Đã khắc phục:")

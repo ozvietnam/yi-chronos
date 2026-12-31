@@ -765,7 +765,7 @@ const catHungClass = (label) => {
     </section>
 
     <div class="km-pdf-box" aria-label="Ấn phẩm PDF thực chứng Thiết Bản và Kỳ Môn">
-      <span class="km-pdf-note">Nghiên cứu công cộng (4 chuyên khảo · 10 trang A4):</span>
+      <span class="km-pdf-note">Ấn phẩm nghiên cứu mở (4 chuyên khảo · 10 trang A4):</span>
       <a
         class="km-pdf-link"
         href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"

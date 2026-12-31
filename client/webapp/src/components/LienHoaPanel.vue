@@ -426,7 +426,7 @@ const summaryByLucThan = computed(() => {
     />
 
     <div class="lh-pdf-box" aria-label="Ấn phẩm PDF thực chứng Lục Hào, Mai Hoa và Liên Hoa">
-      <span class="lh-pdf-label">Nghiên cứu công cộng (4 chuyên khảo · 7 trang A4):</span>
+      <span class="lh-pdf-label">Ấn phẩm nghiên cứu mở (4 chuyên khảo · 7 trang A4):</span>
       <a
         class="lh-pdf-link"
         href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"
