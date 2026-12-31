@@ -1177,6 +1177,7 @@ def test_api_compare_basic_asks_nasa_for_the_birth_moment(api, monkeypatch):
     assert response.status_code == 200, response.text
     starts = {parse_qs(urlsplit(url).query)["START_TIME"][0] for url in urls}
     assert starts == {"'1988-Jun-05 16:30'"}          # 23:30 giờ Việt Nam = 16:30 UTC
+    assert len(urls) == 1 and parse_qs(urlsplit(urls[0]).query)["COMMAND"] == ["399"]
     assert "NASA/JPL Horizons" in response.json()["report_markdown"]
     assert not jpl.CACHE_PATH.exists()                # ngày sinh không được ghi vào tệp đệm "bây giờ"
 
