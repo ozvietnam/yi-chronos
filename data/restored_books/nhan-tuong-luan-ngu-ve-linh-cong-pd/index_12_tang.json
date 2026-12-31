@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-ve-linh-cong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Vệ Linh Công Đệ Thập Ngũ (Luận Ngữ) về tự soi, không xét người qua lời hay, công tâm và kiểm chứng độc lập khỏi đám đông.",
+  "monographs": [
+    {
+      "slug": "weilinggong-01-tu-tim-o-minh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trước khi nhìn người hãy tự soi lại chính mình",
+      "title_zh": "十五之二十 · 君子求諸己",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子求諸己，小人求諸人",
+      "summary_vi": "Câu nói sáu chữ đặt lại hướng của mọi phép quan sát: thay vì vội vàng đánh giá người khác qua ánh mắt hay giọng điệu, hãy quay về kiểm tra nếp nghỉ ngơi, Thần cốt và cách ứng xử của chính mình trước.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự soi giúp tỉnh táo và nhẹ nhõm hơn, không phải tự đổ lỗi cho mọi chuyện xung quanh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    },
+    {
+      "slug": "weilinggong-02-vung-nhung-khong-tranh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Trang nghiêm mà không gây gổ, hòa hợp mà không bè phái",
+      "title_zh": "十五之二一 · 矜而不爭",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子矜而不爭，群而不黨",
+      "summary_vi": "Mô tả rõ nét nhất về Tình thái cân bằng: tự trọng giữ nếp đứng đắn nhưng không gồng căng tranh thắng; hòa đồng cùng tập thể nhưng vẫn giữ nhận định độc lập.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đánh đồng sự dứt khoát điềm tĩnh với thái độ xa cách hay lạnh nhạt.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    },
+    {
+      "slug": "weilinggong-03-khong-xet-nguoi-qua-loi-hay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Không đề cao người chỉ nhờ lời hay, không bỏ lẽ phải vì vẻ ngoài",
+      "title_zh": "十五之二二 · 不以言擧人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子不以言擧人，不以人廢言",
+      "summary_vi": "Lời nhắc cốt lõi bảo vệ Âm chủ liễm (音主斂): giọng nói trôi chảy, khéo léo chưa chắc đi kèm năng lực thật; ngược lại, người nói mộc mạc hay ít lợi thế ngoại hình vẫn có thể giữ lời khuyên sáng suốt nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tài ăn nói là một kỹ năng tốt khi đi cùng sự trung thực và hành động nhất quán.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    },
+    {
+      "slug": "weilinggong-04-chu-thu-trong-giao-tiep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Một chữ đi suốt đời: đặt mình vào vị trí người đối diện",
+      "title_zh": "十五之二三 · 己所不欲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "其恕乎！己所不欲，勿施於人",
+      "summary_vi": "Chuẩn đạo đức cao nhất cho mọi công cụ đọc gương mặt hay giọng nói: điều gì chính ta không muốn bị người khác phán xét vội vàng qua một tấm ảnh, đừng bao giờ áp đặt điều đó lên ai.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm thông đi cùng ranh giới rõ ràng — không dán nhãn định mệnh dưới bất kỳ lý do nào.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    },
+    {
+      "slug": "weilinggong-05-co-thu-nghiem-moi-khen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Khen ai cũng phải dựa trên bằng chứng đã trải nghiệm",
+      "title_zh": "十五之二四 · 如有所譽者",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "吾之於人也，誰毀誰譽？如有所譽者，其有所試矣",
+      "summary_vi": "Đây chính là tinh thần thực chứng sớm bậc nhất trong lịch sử Á Đông: Khổng Tử từ chối khen chê cảm tính; bất kỳ nhận xét nào cũng phải có sự kiểm chứng qua thời gian và công việc cụ thể — vượt hẳn lối phán xét Khí sắc thoáng qua.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không bao giờ suy đoán tương lai, sức khỏe hay đạo đức từ một khung hình đơn lẻ.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    },
+    {
+      "slug": "weilinggong-06-kiem-tra-lai-du-luan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Đám đông cùng khen hay cùng chê vẫn phải tự kiểm lại",
+      "title_zh": "十五之二七 · 眾惡必察",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969985",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "眾惡之，必察焉；眾好之，必察焉",
+      "summary_vi": "Lời khép tuyệt đẹp nối liền sang Blaise Pascal (#66): đừng để hào quang tập thể hay lời đồn làm mờ mắt. Dù cả đám đông đều tán thưởng hay đều chê trách một người, người tỉnh táo vẫn luôn tự kiểm tra lại bằng mắt mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vệ Linh Công Đệ Thập Ngũ, zh.wikisource.org). Chỉ dùng để tự soi bản thân, rèn tinh thần kiểm chứng thực tế và chống thiên kiến đám đông — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bản dịch dùng cho nghiên cứu văn hóa và tự rèn tư duy phản biện; không thay chẩn đoán y khoa.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vệ Linh Công Đệ Thập Ngũ)",
+        "foundational_axioms_vi": "Không vội đề cao ai vì lời hay, không bỏ sự thật vì địa vị người nói; mọi lời khen chê đều phải thử nghiệm bằng việc làm và quan sát độc lập khỏi dư luận đám đông.",
+        "polemical_target_vi": "Thiên kiến lời nói hoa mỹ, thói đổ lỗi cho người ngoài và tâm lý a dua theo số đông."
+      }
+    }
+  ]
+}

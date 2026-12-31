@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (59 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (61 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -161,6 +161,7 @@ COPY \
     data/published/nhan-tuong-aristotle-1898-v1.0.pdf \
     data/published/nhan-tuong-bacon-1909-v1.0.pdf \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
+    data/published/nhan-tuong-blaise-pascal-1888-v1.0.pdf \
     data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
@@ -191,6 +192,7 @@ COPY \
     data/published/nhan-tuong-luan-ngu-nhan-uyen-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \

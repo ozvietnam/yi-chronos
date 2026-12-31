@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-ve-linh-cong-pd",
+  "title_vi": "Luận Ngữ · Vệ Linh Công",
+  "title_orig": "論語·衞靈公第十五 (Analects — Wei Ling Gong)",
+  "author": "Luận Ngữ (Kinh điển Nho gia · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-ve-linh-cong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=12969985"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 338949,
+  "chars": 5014
+}
