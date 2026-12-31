@@ -538,3 +538,4 @@ GET /api/yi-wiki/search
 GET /api/yi-wiki/stats
 GET /api/yi-wiki/works
 POST /calculate
+GET /figures/{corpus_id}/figures/{filename}
