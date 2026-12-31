@@ -177,8 +177,8 @@ def test_w94_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "Trương Lý",
-        "29.499",
-        "1.517",
+        "29.101",
+        "1.479",
         "1357",
         "1364",
         "Đạo Tạng",
@@ -196,8 +196,8 @@ def test_w94_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "Trương Giới Tân",
-        "34.084",
-        "1.734",
+        "33.904",
+        "1.716",
         "Y Dịch đồng nguyên",
         "Hậu khí biện nghi",
         "Cầu Chính Lục",

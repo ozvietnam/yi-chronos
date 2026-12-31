@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Loại Kinh Phụ Dực — Trương Giới Tân (4 Quyển, Tứ Khố Toàn Thư)
 
-Loại Kinh Phụ Dực là **bộ chuyên luận triết học Y – Dịch, Nhạc luật, Mệnh môn và Châm cứu phú bất hủ của đại danh y đời Minh Trương Giới Tân** (hiệu *Cảnh Nhạc*, tác giả bộ *Loại Kinh* và *Cảnh Nhạc Toàn Thư*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư* (*Văn Uyên Các*), gồm trọn **4 quyển chuyên biệt** (**4 tệp số hóa riêng biệt**: *Y Dịch*, *Luật Nguyên*, *Cầu Chính Lục*, *Phụ Châm Cứu Chư Phú*), đạt **34.084 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**1.734 dòng** theo bộ lọc đồng nhất trên cả 4 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, điều hướng và dòng số trang, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển).
+Loại Kinh Phụ Dực là **bộ chuyên luận triết học Y – Dịch, Nhạc luật, Mệnh môn và Châm cứu phú bất hủ của đại danh y đời Minh Trương Giới Tân** (hiệu *Cảnh Nhạc*, tác giả bộ *Loại Kinh* và *Cảnh Nhạc Toàn Thư*). Thu lục trong *Khâm Định Tứ Khố Toàn Thư* (*Văn Uyên Các*), gồm trọn **4 quyển chuyên biệt** (**4 tệp số hóa riêng biệt**: *Y Dịch*, *Luật Nguyên*, *Cầu Chính Lục*, *Phụ Châm Cứu Chư Phú*), đạt **33.904 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**1.716 dòng** theo bộ lọc đồng nhất trên cả 4 tệp: bỏ ký tự khoảng trắng ẩn, dòng tiêu đề trang, điều hướng, dòng số trang và phần bản quyền cuối trang, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển).
 
 # Tuyên ngôn nền tảng: Y Dịch đồng nguyên (Quyển 1, d.54–105)
 
@@ -11,9 +11,9 @@ Loại Kinh Phụ Dực là **bộ chuyên luận triết học Y – Dịch, Nh
 ---
 
 <!-- page 2 -->
-# Quyển 1 (7.892 chữ / 387 dòng): Y Dịch và Quái khí phương ngung luận
+# Quyển 1 (7.848 chữ / 383 dòng): Y Dịch và Quái khí phương ngung luận
 
-**Quyển 1** (**7.892 chữ Hán**, **387 dòng**) đặt nền móng vũ trụ quan cho toàn bộ y học **Cảnh Nhạc**:
+**Quyển 1** (**7.848 chữ Hán**, **383 dòng**) đặt nền móng vũ trụ quan cho toàn bộ y học **Cảnh Nhạc**:
 - **Đồ – Thư và phân đôi tự nhiên của Thiệu Tử (d.22–40):** Mở đầu bằng *Hà đồ 1–6 dưới, 2–7 trên, 3–8 trái, 4–9 phải, 5–10 giữa*; *Lạc thư đội 9 đạp 1, trái 3 phải 7, 2–4 vai, 6–8 chân, 5 giữa*; nối thẳng lời *Thiệu Ung* (*1 chia 2, 2 chia 4, 4 chia 8 tới 64 quẻ*) và các thiên *Thuyết quái* (*thiên địa định vị, sơn trạch thông khí, lôi phong tương bạc, thủy hỏa bất tương xạ*).
 - **Trái tim bài Y Dịch nghĩa (d.54–105):** Liên kết chặt chẽ *11.520 sách ứng vạn vật*, *Vô cực mà Thái cực*, dẫn lời *Thiệu Khang Tiết* (*tư lự chưa khởi, quỷ thần chưa biết; chẳng do ta thì còn do ai*), khẳng định một niệm mới manh nha đã chạm tới khí, thần theo khí hiện thông cảm khắp trời đất.
 - **Quái khí phương ngung luận (d.434–500):** Một bài luận khảo chứng địa lý – thời gian sắc sảo: giải thích vì sao **Sóc phương / U đô** (*chính Bắc, Tý trung*) được *Nghiêu điển* gọi là *Sóc Dịch* (*bỏ cũ đổi mới*), dựng đủ **4 chính – 12 cung – 24 hướng**, so sánh tận gốc *Tiên thiên* (*Càn Nam Khôn Bắc, dương Nam âm Bắc*) với *Hậu thiên* (*Khảm Bắc Ly Nam, dương Bắc âm Nam — Càn lui về Tây Bắc, Khôn ký Tây Nam, 3 con trai theo cha ở dưới, 3 con gái theo mẹ hướng trước*), rồi chiếu thẳng vào bản đồ **13 tỉnh** thời Minh (*d.500: thiên tượng và dư đồ cổ kim nhất trí*).
@@ -21,9 +21,9 @@ Loại Kinh Phụ Dực là **bộ chuyên luận triết học Y – Dịch, Nh
 ---
 
 <!-- page 3 -->
-# Quyển 2 (9.745 chữ / 515 dòng): Luật Nguyên và Phản biện thổi tro hậu khí
+# Quyển 2 (9.699 chữ / 510 dòng): Luật Nguyên và Phản biện thổi tro hậu khí
 
-**Quyển 2** (**9.745 chữ Hán**, **515 dòng — dày nhì toàn thư**) chứng minh tầm vóc bác học của Trương Cảnh Nhạc về **nhạc luật cổ và vật lý âm học**:
+**Quyển 2** (**9.699 chữ Hán**, **510 dòng — dày nhì toàn thư**) chứng minh tầm vóc bác học của Trương Cảnh Nhạc về **nhạc luật cổ và vật lý âm học**:
 - **Luật giải và Ngũ âm cách bát tương sinh (d.22–48):** Nêu rành mạch tính chất vật lý của **5 bậc âm**: *Cung* (*dài nhất, thấp nhất, đục nhất*), *Chủy* (*Cung sinh, ngắn hơn, cao hơn, thanh hơn*), *Thương*, *Vũ* (*ngắn nhất, cao nhất, thanh nhất*), và *Giốc* (*nằm giữa dài ngắn cao thấp*). Giải quy luật **luật dài hạ sinh luật ngắn (xoay trái cách 8), luật ngắn thượng sinh luật dài (xoay phải cách 6)**.
 - **Biện thử — Phân biệt 3 kiểu xếp hạt kê đo ống Hoàng chung (d.98–242):** So sánh thẳng thắn ba truyền thống cổ: *hoành thử* (*theo Sử ký Luật thư của Tư Mã Thiên, d.237*), *tà thử* (*theo Luật chuẩn của Kinh Phòng và Hậu Hán chí, d.242*), và *túng thử* (*xếp dọc*) đều được khảo đối cẩn trọng để khớp ống chuẩn *Hoàng chung* (*d.98*).
 - **Nhất luật sinh ngũ âm, Luật lữ phu thê mẫu tử và Luật quản (d.256–396):** Tổng hợp hệ thống lý thuyết ghép đôi âm dương trong 12 ống luật lữ, giúp người học hiểu nhịp điệu sinh khí bốn mùa.
@@ -32,9 +32,9 @@ Loại Kinh Phụ Dực là **bộ chuyên luận triết học Y – Dịch, Nh
 ---
 
 <!-- page 4 -->
-# Quyển 3 (9.930 chữ — Dày nhất toàn thư): Cầu Chính Lục và Phản biện Hà Gian – Đan Khê
+# Quyển 3 (9.884 chữ — Dày nhất toàn thư): Cầu Chính Lục và Phản biện Hà Gian – Đan Khê
 
-Quyển đồ sộ nhất và làm nên tên tuổi muôn đời của **Trương Cảnh Nhạc** chính là **Quyển 3 — Cầu Chính Lục** (**9.930 chữ Hán**, **505 dòng**), nơi ông mở cuộc **cách mạng học thuật lớn nhất nền Đông y thời Minh**:
+Quyển đồ sộ nhất và làm nên tên tuổi muôn đời của **Trương Cảnh Nhạc** chính là **Quyển 3 — Cầu Chính Lục** (**9.884 chữ Hán**, **500 dòng**), nơi ông mở cuộc **cách mạng học thuật lớn nhất nền Đông y thời Minh**:
 - **Tam tiêu – Bao lạc – Mệnh môn biện đồng Tử cung huyết thất (d.20–40):** Trương Cảnh Nhạc dũng cảm phê bình thẳng **Nạn thứ 25 của Nạn Kinh** (*cho rằng Tâm chủ và Tam tiêu đều có tên mà không có hình*) — một quan niệm ông bảo đã *gây mê hoặc suốt 3.000 năm*! Ông khẳng định: **tên đặt theo hình; nếu không có hình thì lời Nội kinh thành rỗng không sao**. Tam tiêu là *tổng ty của ngũ tạng lục phủ*, còn *Mệnh môn* là gốc thủy hỏa nguyên khí (*tử cung – huyết thất*) gắn liền sinh mệnh.
 - **Đại bảo luận (d.211–225):** Chốt công thức triết lý y sinh cô đọng: *Thể của âm dương là Càn – Khôn, dụng là Thủy – Hỏa, hóa là Hình – Khí*; **Tiên thiên nhân khí hóa hình (dương sinh âm), Hậu thiên nhân hình hóa khí (âm sinh dương)** — *hình là tinh/thủy, thần là khí/hỏa*; **âm bình dương bí tinh thần nãi trị, âm dương ly quyết tinh khí nãi tuyệt**.
 - **Chân âm luận (d.342–375) — Phản biện thẳng Lưu Hà Gian (Đợt 69) và Chu Đan Khê (Đợt 70):** Đây là **đoạn luận chiến nổi tiếng bậc nhất lịch sử Đông y**: ông chỉ ra **bệnh âm hư chiếm tới 8–9 phần 10**, và mổ xẻ gốc rễ sai lầm thời đại: từ khi **Lưu Hà Gian** nêu thuyết *chủ hỏa* (*Đợt 69*) rồi **Chu Đan Khê** lấy **khổ hàn làm phép bổ âm** (*Đợt 70*), thiên hạ chạy theo không dứt — trong khi thực tế **thực nhiệt chỉ 3–4 phần 10, hư hỏa tới 6–7 phần 10!** (*d.359–360*). *Nhiệt chứng hiển lộ dễ thấy, hàn chứng ẩn vi khó nhận*, nên lạm dụng khổ hàn đã *hại người không kể xiết* (*d.372–374*).
@@ -52,15 +52,15 @@ Ngay sau khi dẫn **Lão Tử** (*biết hùng giữ mái*) và **Thiệu Ung**
 ---
 
 <!-- page 6 -->
-# Quyển 4 (6.517 chữ / 327 dòng): Tuyển tập 8 bài ca – phú – quyết châm cứu kinh điển
+# Quyển 4 (6.473 chữ / 323 dòng): Tuyển tập ca – phú – quyết châm cứu kinh điển
 
-Khép lại tác phẩm là **Quyển 4 — Phụ Châm Cứu Chư Phú** (**6.517 chữ Hán**, **327 dòng**), một **tủ sách cầm tay quý báu** tập hợp trọn vẹn **8 bài phú và bí quyết châm cứu truyền đời**:
+Khép lại tác phẩm là **Quyển 4 — Phụ Châm Cứu Chư Phú** (**6.473 chữ Hán**, **323 dòng**), một **tủ sách cầm tay quý báu** tập hợp loạt bài phú và bí quyết châm cứu truyền đời:
 - **1. Thiên nguyên Thái ất ca (d.20–127):** Khẩu quyết châm cứu *Thần Ứng Kinh*: làm ấm kim trong miệng, quan sát phù trầm, *âm bệnh dùng dương, dương bệnh dùng âm*, **đợi khí tới như vẫy đuôi rồng** (*khí chí như bãi độc long vĩ*), kèm cặp huyệt thực dụng (*Thái uyên – Liệt khuyết, Hợp cốc – Thái xung, Túc tam lý, Toàn cơ, Âm lăng tuyền – Thừa sơn, Đại chùy – Trường cường*).
 - **2. Tiêu u phú (d.128–211):** Tuyệt tác *Châm kinh chỉ nam* của **Đậu Hán Khanh**, nền tảng lý luận đắc khí và thủ pháp bổ tả: dặn rõ *xuân hạ gầy châm nông, thu đông béo châm sâu*, *từ Vân môn tới Kỳ môn*, phân định khí huyết nhiều ít của 12 kinh, và miêu tả cảm giác đắc khí tuyệt mỹ (*d.141–143*): **khí đã tới như cá đớp mồi câu nổi chìm; khí chưa tới như ngồi thảnh thơi giữa nhà u tĩnh; khí tới nhanh thì hiệu quả nhanh, khí tới chậm thì khó trị**.
 - **3. Thông huyền chỉ yếu phú (d.212–249):** Trích từ *Vệ sinh bảo giám*, ngắn gọn hàm súc.
 - **4. Linh quang phú (d.250–273) & 5. Tịch Hoằng phú (d.274–327):** Trích từ *Châm cứu đại toàn*, tóm lược đường đi kinh lạc và huyệt chủ trị sắc nét.
 - **6. Bách chứng phú (d.328–387):** Cẩm nang phối huyệt theo từng chứng bệnh (*xong nêu nguyên nhân liền chỉ rõ huyệt đạo*).
-- **7. Trường Tang quân Thiên tinh bí quyết (d.388–410) & 8. Bách lục bất ly thập nhất quyết (d.411+):** Khép trọn hệ thống ca quyết cổ. *(Lưu ý: phần châm cứu học thuật chỉ phục vụ nghiên cứu lịch sử y học cổ truyền, không tự ý thực hành tại nhà.)*
+- **7. Trường Tang quân Thiên tinh bí quyết (d.388–402), Tứ tổng huyệt (d.403–404), Thiên kim thập nhất huyệt (d.407–411, câu Bách lục bất ly thập nhất quyết) & Mã Đan Dương Thiên tinh thập nhị huyệt (d.412–418 — bản Tứ Khố khắc chữ Thiên thành Yêu):** Khép trọn hệ thống ca quyết cổ. *(Lưu ý: phần châm cứu học thuật chỉ phục vụ nghiên cứu lịch sử y học cổ truyền, không tự ý thực hành tại nhà.)*
 
 ---
 
@@ -111,17 +111,17 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 ---
 
 <!-- page 10 -->
-# Bản đồ trọn bộ 4 quyển Loại Kinh Phụ Dực (34.084 chữ Hán)
+# Bản đồ trọn bộ 4 quyển Loại Kinh Phụ Dực (33.904 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** từng quyển trên bản số hóa Văn Uyên Các theo cùng bộ lọc đồng nhất (*bỏ ký tự khoảng trắng ẩn, bỏ dòng tiêu đề trang, điều hướng và dòng số trang đầu/giữa tệp, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển, bỏ dòng trống, ký hiệu chỉnh sửa và phần bản quyền cuối trang; các chỉ mục dòng d.xxx tính theo dòng thô*), tổng cộng **34.084 chữ** (**1.734 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** từng quyển trên bản số hóa Văn Uyên Các theo cùng bộ lọc đồng nhất (*bỏ ký tự khoảng trắng ẩn, bỏ dòng tiêu đề trang, điều hướng, dòng số trang và phần bản quyền cuối trang, giữ tiêu đề chạy Tứ Khố đầu/cuối mỗi quyển, bỏ dòng trống và ký hiệu chỉnh sửa; các chỉ mục dòng d.xxx tính theo dòng thô*), tổng cộng **33.904 chữ** (**1.716 dòng**):
 
 | Quyển / Chuyên đề | Số chữ Hán | Số dòng | Phạm vi nội dung chính |
 | --- | --- | --- | --- |
-| *Quyển 1 — Y Dịch* | 7.892 chữ | 387 dòng | *Đồ – Thư, Y Dịch nghĩa, Quái khí phương ngung luận* |
-| *Quyển 2 — Luật Nguyên* | 9.745 chữ | **515 dòng** | *Ngũ âm, Biện thử 3 kiểu, Hậu khí biện nghi* |
-| *Quyển 3 — Cầu Chính Lục* | **9.930 chữ** | 505 dòng | **Dày nhất:** *Tam tiêu – Mệnh môn, Đại bảo, Chân âm, Nhị quy hoàn, 12 tạng mạch* |
-| *Quyển 4 — Phụ Châm Cứu Chư Phú* | 6.517 chữ | 327 dòng | *8 bài: Thiên nguyên Thái ất, Tiêu u, Thông huyền, Linh quang, Tịch Hoằng, Bách chứng* |
-| **Tổng cộng (4 quyển)** | **34.084 chữ** | **1.734 dòng** | **Tác phẩm đỉnh cao Y – Dịch – Luật – Châm đời Minh** |
+| *Quyển 1 — Y Dịch* | 7.848 chữ | 383 dòng | *Đồ – Thư, Y Dịch nghĩa, Quái khí phương ngung luận* |
+| *Quyển 2 — Luật Nguyên* | 9.699 chữ | **510 dòng** | *Ngũ âm, Biện thử 3 kiểu, Hậu khí biện nghi* |
+| *Quyển 3 — Cầu Chính Lục* | **9.884 chữ** | 500 dòng | **Dày nhất:** *Tam tiêu – Mệnh môn, Đại bảo, Chân âm, Nhị quy hoàn, 12 tạng mạch* |
+| *Quyển 4 — Phụ Châm Cứu Chư Phú* | 6.473 chữ | 323 dòng | *Thiên nguyên Thái ất, Tiêu u, Thông huyền, Linh quang, Tịch Hoằng, Bách chứng, Tứ tổng, Thiên kim, Mã Đan Dương* |
+| **Tổng cộng (4 quyển)** | **33.904 chữ** | **1.716 dòng** | **Tác phẩm đỉnh cao Y – Dịch – Luật – Châm đời Minh** |
 
 # Ghi chú ứng dụng học thuật
 
