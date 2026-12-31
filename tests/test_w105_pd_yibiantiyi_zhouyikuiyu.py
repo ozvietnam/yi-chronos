@@ -37,8 +37,8 @@ _BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
 _HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
 
 _EXPECTED_W105 = {
-    "hoang-cuc-dich-bien-the-nghia-do-ket-pd": ("ha_lac_hoang_cuc", "ha_lac_hoang_cuc", "ha_lac_hoang_cuc", 10),
-    "hoang-cuc-chu-dich-khuy-du-trinh-cuong-trung-pd": ("ha_lac_hoang_cuc", "ha_lac_hoang_cuc", "ha_lac_hoang_cuc", 10),
+    "hoang-cuc-dich-bien-the-nghia-do-ket-pd": ("ha_lac_hoang_cuc", "ha_lac_hoang_cuc", "ha_lac", 10),
+    "hoang-cuc-chu-dich-khuy-du-trinh-cuong-trung-pd": ("ha_lac_hoang_cuc", "ha_lac_hoang_cuc", "ha_lac", 10),
 }
 
 
