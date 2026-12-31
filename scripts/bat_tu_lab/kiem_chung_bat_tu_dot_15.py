@@ -2,7 +2,8 @@
 """Đợt 100 — Chuyên khảo 15 (TN36–TN37):
 - TN36: Kiểm định 51 kỳ Lập Xuân (2000–2050) — tương quan Lập Xuân vs Mùng 1 Tết,
   tỷ lệ lật Chi giờ & lật ngày dương khi đổi sang Giờ Mặt Trời Thật tại 6 mốc kinh độ VN,
-  và kiểm định ngược sai số công thức EoT repo vs NOAA/Meeus.
+  và kiểm định ngược sai số công thức EoT hiện hành vs Spencer (1971) / NOAA
+  (lưu ý: không phải Meeus Eq. 28.3; xem đính chính Meeus trong báo cáo Chuyên khảo 15).
 - TN37: Đo độ dài 4 mùa thiên văn (50 chu kỳ trọn 2000–2049, 200 khoảng mùa) theo
   Định luật Kepler 2 từ core/tiet_khi.py (Lập Xuân/Hạ/Thu/Đông).
 
@@ -44,8 +45,14 @@ def _chi_index(hour: int) -> int:
 
 
 def _noaa_eot_minutes(dt: datetime) -> float:
-    n = dt.timetuple().tm_yday
-    gamma = 2.0 * math.pi / 365.0 * (n - 1 + (dt.hour - 12) / 24.0)
+    """Xấp xỉ chuỗi Fourier 5 số hạng Spencer (1971) / NOAA (không phải Meeus Eq. 28.3)."""
+    if dt.tzinfo is None:
+        raise ValueError("dt must be timezone-aware for UTC conversion")
+    dt_utc = dt.astimezone(timezone.utc)
+    days_in_year = 366.0 if (dt_utc.year % 4 == 0 and (dt_utc.year % 100 != 0 or dt_utc.year % 400 == 0)) else 365.0
+    n = dt_utc.timetuple().tm_yday
+    hour_frac = dt_utc.hour + (dt_utc.minute + dt_utc.second / 60.0) / 60.0
+    gamma = 2.0 * math.pi / days_in_year * (n - 1 + (hour_frac - 12.0) / 24.0)
     return 229.18 * (
         0.000075
         + 0.001868 * math.cos(gamma)
@@ -88,7 +95,7 @@ def run_tn36_lap_xuan_51y() -> dict[str, Any]:
         civil_chi = _chi_index(lx_dt.hour)
         for key, label, lon in _SITES:
             off_repo = round(solar_offset_minutes(lon, lx_dt))
-            off_noaa = round((lon - VN_CIVIL_MERIDIAN) * 4.0 + _noaa_eot_minutes(lx_dt))
+            off_noaa = round((lon - VN_CIVIL_MERIDIAN) * 4.0 + _noaa_eot_minutes(terms[LAP_XUAN]))
             tst_repo = lx_dt + timedelta(minutes=off_repo)
             tst_noaa = lx_dt + timedelta(minutes=off_noaa)
             chi_repo = _chi_index(tst_repo.hour)

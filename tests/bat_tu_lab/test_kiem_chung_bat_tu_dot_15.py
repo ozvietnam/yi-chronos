@@ -6,7 +6,12 @@ import hashlib
 import json
 from pathlib import Path
 
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
 from scripts.bat_tu_lab.kiem_chung_bat_tu_dot_15 import (
+    _noaa_eot_minutes,
     run_tn36_lap_xuan_51y,
     run_tn37_four_seasons_kepler,
 )
@@ -62,5 +67,23 @@ def test_dot15_doc_matches_json_sha_and_key_figures() -> None:
         "365,2425",
         "5,3420",
         "+6,03%",
+        "Spencer (1971) / NOAA",
+        "Meeus",
+        "13,711",
+        "-13,8975",
+        "-13,8516",
+        "0/306",
+        "2038",
     ):
         assert token in doc, token
+
+
+def test_noaa_eot_requires_aware_datetime_and_converts_utc() -> None:
+    dt_utc = datetime(2004, 2, 4, 11, 56, 12, tzinfo=timezone.utc)
+    dt_vn = dt_utc.astimezone(timezone(timedelta(hours=7)))
+    dt_cn = dt_utc.astimezone(timezone(timedelta(hours=8)))
+    assert abs(_noaa_eot_minutes(dt_utc) - _noaa_eot_minutes(dt_vn)) < 1e-12
+    assert abs(_noaa_eot_minutes(dt_utc) - _noaa_eot_minutes(dt_cn)) < 1e-12
+    assert -13.62 < _noaa_eot_minutes(dt_utc) < -13.58
+    with pytest.raises(ValueError, match="timezone-aware"):
+        _noaa_eot_minutes(dt_vn.replace(tzinfo=None))
