@@ -238,23 +238,19 @@ def nhan_tuong_sach_12_tang(
                 projected = {k: m.get(k, "") for k in _PUBLIC_MONO_FIELDS}
                 for text_key in ("title_vi", "summary_vi"):
                     if isinstance(projected.get(text_key), str):
-                        val = projected[text_key]
-                        for old, new in (
-                            ("A/L/W", "Núi / Móc / Xoáy"),
-                            ("Arch (6,5%), Loop (67,5%), Whorl (26,0%)", "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)"),
-                            (" (Cheirognomy)", ""),
-                            (" (Cheiromancy: Tâm/Trí/Sinh đạo)", " (Tâm/Trí/Sinh đạo)"),
-                            (" (Cheiromancy)", ""),
-                        ):
-                            val = val.replace(old, new)
+                        val = _clean_reader_vi(projected[text_key])
+                        val = val.replace("A/L/W", "Núi / Móc / Xoáy").replace(
+                            "Arch (6,5%), Loop (67,5%), Whorl (26,0%)",
+                            "Núi (6,5%), Móc (67,5%), Xoáy (26,0%)",
+                        )
                         projected[text_key] = val
                 monos.append(projected)
         cards: list[dict[str, Any]] = []
         pack_id = "nhan-tuong-36-all"
     else:
         data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
-        monos = list(data.get("monographs") or ())
-        cards = list(data.get("rule_cards") or ())
+        monos = _sanitize_reader_obj(list(data.get("monographs") or ()))
+        cards = _sanitize_reader_obj(list(data.get("rule_cards") or ()))
         pack_id = data.get("pack_id")
 
     if keyword and keyword.strip():
@@ -401,19 +397,58 @@ _ARCHAIC_SLUR_RE = re.compile(
 )
 
 
+_SKIP_SANITIZE_KEYS: frozenset[str] = frozenset({
+    "slug",
+    "monograph_slug",
+    "card_id",
+    "cts_urn",
+    "primary_source_url",
+    "source_url",
+    "id",
+    "au",
+    "pack_id",
+    "school",
+    "source_license_spdx",
+    "license",
+})
+
+
 def _clean_reader_vi(val: Any) -> str:
     text = str(val or "")
     for pat, repl in (
+        (r"\s*\(FACS trung tính\)", " (ít biến đổi cơ mặt)"),
+        (r"\bFACS trung tính\b", "ít biến đổi cơ mặt"),
+        (r"\s*\(FACS\)", ""),
+        (r"\bFACS/ảnh tĩnh\b", "biểu cảm cơ mặt hoặc ảnh tĩnh"),
+        (r"Hệ mã chuyển động cơ mặt\s+FACS", "Hệ mã chuyển động cơ mặt"),
+        (r"\bFACS\b", "mã hóa cơ mặt"),
+        (r"Cheirognomy\s*\(dáng tay\)", "Dáng bàn tay"),
+        (r"Cheiromancy\s*\(chỉ tay\)", "Đường chỉ tay"),
+        (r"^Cheirognomy$", "Dáng bàn tay"),
+        (r"^Cheiromancy$", "Đường chỉ tay"),
         (r"\s*\(Cheirognomy\)", ""),
+        (r"\bCheirognomy\b", "Dáng bàn tay"),
         (r"\bcheirognomy\b", "dáng bàn tay"),
         (r"\s*\(Cheiromancy:\s*Tâm/Trí/Sinh đạo\)", " (Tâm/Trí/Sinh đạo)"),
         (r"\s*\(Cheiromancy\)", ""),
+        (r"\bCheiromancy\b", "Chỉ tay"),
         (r"\bcheiromancy\b", "chỉ tay"),
-        (r"Hệ mã chuyển động cơ mặt\s+FACS", "Hệ mã chuyển động cơ mặt"),
-        (r"\bFACS\b", "mã hóa cơ mặt"),
     ):
-        text = re.sub(pat, repl, text, flags=re.IGNORECASE)
+        text = re.sub(pat, repl, text)
     return text
+
+
+def _sanitize_reader_obj(val: Any) -> Any:
+    if isinstance(val, str):
+        return _clean_reader_vi(val)
+    if isinstance(val, list):
+        return [_sanitize_reader_obj(item) for item in val]
+    if isinstance(val, dict):
+        return {
+            k: (v if k in _SKIP_SANITIZE_KEYS else _sanitize_reader_obj(v))
+            for k, v in val.items()
+        }
+    return val
 
 
 def _clean_reader_quote(val: Any, max_len: int = 420) -> str:
