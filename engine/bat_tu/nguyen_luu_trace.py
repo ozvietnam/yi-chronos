@@ -182,9 +182,20 @@ def trace_nguyen_luu(tu_tru: dict, hi_than_elements: list[str] | None = None) ->
         score = 5.0
 
     # 8. Narrative
+    _POS_LABEL_VI = {
+        "year_stem": "Can năm",
+        "month_stem": "Can tháng",
+        "day_stem": "Can ngày",
+        "hour_stem": "Can giờ",
+        "year_branch": "Chi năm",
+        "month_branch": "Chi tháng",
+        "day_branch": "Chi ngày",
+        "hour_branch": "Chi giờ",
+    }
+    pos_vi = ", ".join(_POS_LABEL_VI.get(p, p.replace("_", " ")) for p in nguyen_pos)
     chain_str = " → ".join([e.title() for e in chain])
     parts = [
-        f"**Nguyên (vượng nhất):** {nguyen.title()} (ở {len(nguyen_pos)} vị trí: {', '.join(nguyen_pos)})",
+        f"**Nguyên (vượng nhất):** {nguyen.title()} (ở {len(nguyen_pos)} vị trí: {pos_vi})",
         f"**Dòng chảy:** {chain_str}",
         f"**Điểm đích:** {diem_dich.title()}"
         + (" = Nhật chủ" if diem_dich_la_dm else "")

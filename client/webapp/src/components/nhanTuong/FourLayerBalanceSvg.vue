@@ -14,7 +14,7 @@ const rows = computed(() => [
     label: "4. Tâm & Nếp sống",
     status: "Đòn bẩy cao nhất",
     width: 240,
-    color: "#c94633",
+    color: "var(--read-vermilion-text, #f27e68)",
     muted: false,
   },
   {
@@ -26,7 +26,7 @@ const rows = computed(() => [
         ? "Định tĩnh rõ rệt"
         : "Trọng tâm quan sát",
     width: props.sleepDeprived ? 148 : 204,
-    color: "#2f6f68",
+    color: "var(--read-jade, #6fa388)",
     muted: props.sleepDeprived,
   },
   {
@@ -36,7 +36,7 @@ const rows = computed(() => [
       ? "Tạm gác do ánh sáng"
       : "Biến thiên theo mùa",
     width: props.lowLight ? 92 : 148,
-    color: "#b08942",
+    color: "var(--read-han, #e8be5a)",
     muted: props.lowLight,
   },
   {
@@ -46,7 +46,7 @@ const rows = computed(() => [
       ? "Tạm khóa do góc gần"
       : "Xếp sau Tâm–Thần–Khí",
     width: props.selfieBlocked ? 48 : 88,
-    color: "#8c8375",
+    color: "var(--read-text-dim, #bfa98b)",
     muted: props.selfieBlocked,
   },
 ]);
@@ -72,7 +72,7 @@ const rows = computed(() => [
             :width="r.width"
             height="12"
             :fill="r.color"
-            :opacity="r.muted ? 0.36 : 0.9"
+            :opacity="r.muted ? 0.36 : 1"
           />
         </svg>
       </li>
@@ -87,9 +87,9 @@ const rows = computed(() => [
 .fl-wrap {
   margin: 12px 0;
   padding: 12px 14px;
-  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.35));
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 12px;
-  background: var(--read-surface, #fbf6ec);
+  background: var(--read-surface, #1c1611);
 }
 .fl-list {
   list-style: none;
@@ -112,19 +112,19 @@ const rows = computed(() => [
   gap: 2px 8px;
 }
 .fl-label {
-  color: var(--read-text, #1f1b16);
+  color: var(--read-text, #f0e6d5);
   font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.3;
 }
 .fl-status {
-  color: var(--read-text-soft, #433221);
+  color: var(--read-text-soft, #e0d2bc);
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.3;
 }
 .fl-status.is-muted {
-  color: var(--read-text-dim, #5b4d3c);
+  color: var(--read-text-dim, #bfa98b);
 }
 .fl-bar-svg {
   width: 100%;
@@ -134,13 +134,13 @@ const rows = computed(() => [
   overflow: hidden;
 }
 .fl-track {
-  fill: var(--read-border, rgba(176, 137, 66, 0.2));
+  fill: var(--read-border, rgba(232, 190, 90, 0.21));
   opacity: 0.45;
 }
 .fl-caption {
   margin-top: 10px;
   font-size: 0.8rem;
-  color: var(--read-text-dim, #5b4d3c);
+  color: var(--read-text-dim, #bfa98b);
   line-height: 1.4;
 }
 </style>
