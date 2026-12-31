@@ -673,7 +673,7 @@ const doiGio1943Note = computed(() => {
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
         Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»
-        <template v-if="batTuData.nguon_bon_tru.trang">(tr. {{ batTuData.nguon_bon_tru.trang }}). </template>Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
+        <template v-if="batTuData.nguon_bon_tru.trang">(tr. {{ batTuData.nguon_bon_tru.trang }})</template>. Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
       </p>
       <div class="pillar-grid">
         <article v-for="p in orderedPillars" :key="p.position"
@@ -1074,7 +1074,7 @@ const doiGio1943Note = computed(() => {
           <p v-for="d in batTuData.dong_dang_sach" :key="d.y" class="tn-narr">
             <b>{{ d.y }}.</b>
             <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
-            <span v-for="(c, ci) in d.noi_khac" :key="c.sach + (c.trang ?? ci)" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
+            <span v-for="(c, ci) in d.noi_khac" :key="c.sach + (c.trang || ci)" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
           </p>
         </details>
         <details v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">

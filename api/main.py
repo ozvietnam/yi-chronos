@@ -637,7 +637,10 @@ def calculate(request: CalculateRequest) -> dict[str, object]:
 
 
 @app.get("/api/universe-now")
-def universe_now(lat: float | None = None, lon: float | None = None) -> dict[str, object]:
+def universe_now(
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
+) -> dict[str, object]:
     payload = build_universe_snapshot()
     payload["sky"] = calculate_sky_chart(lat=lat, lon=lon).to_dict()
     co_noi = lat is not None and lon is not None
@@ -778,8 +781,8 @@ def _require_span_years(span_years: int) -> int:
 @app.get("/api/transit-hits")
 def transit_hits(
     birth_at: str,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     span_years: int = 90,
 ) -> dict[str, object]:
     """Compute transit hits from slow planets to natal personal points.
@@ -805,8 +808,8 @@ def transit_hits(
 def progressed_chart(
     birth_at: str,
     at_age: float,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
 ) -> dict[str, object]:
     """Secondary progression chart at given age (1 day = 1 year)."""
     import math as _math
@@ -849,8 +852,8 @@ def lunar_returns(
     birth_at: str,
     from_at: str | None = None,
     count: int = 12,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
 ) -> dict[str, object]:
     """Next `count` lunar returns starting at or after `from_at` (default now)."""
     birth_dt = _parse_birth_utc(birth_at)
@@ -870,8 +873,8 @@ def lunar_returns(
 @app.get("/api/solar-arc-hits")
 def solar_arc_hits(
     birth_at: str,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     span_years: int = 90,
 ) -> dict[str, object]:
     """Solar arc directions: arc'd planet aspects to natal points."""
@@ -915,8 +918,8 @@ def eclipses_api(
 @app.get("/api/solar-returns")
 def solar_returns(
     birth_at: str,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     span_years: int = 90,
 ) -> dict[str, object]:
     """Compute exact Solar Return moments + chart for each year of life."""
@@ -1986,9 +1989,10 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
         if _is_gender_error(exc):
             raise HTTPException(status_code=422, detail="Giới tính chỉ nhận 'nam' hoặc 'nữ'.") from exc
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     return {
         "algorithm_version": ALGORITHM_VERSION,
-        "bat_tu_state": result,
+        "bat_tu_state": sanitize_bat_tu_public(result),
     }
 
 
@@ -2385,11 +2389,12 @@ def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depe
             "label_changed": changed,
             "note_vi": note_vi,
         }
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     return {
         "algorithm_version": ALGORITHM_VERSION,
-        "chart_a": chart_a,
-        "chart_b": chart_b,
-        "compatibility": result,
+        "chart_a": sanitize_bat_tu_public(chart_a),
+        "chart_b": sanitize_bat_tu_public(chart_b),
+        "compatibility": sanitize_bat_tu_public(result),
     }
 
 
@@ -2567,9 +2572,10 @@ def ha_lac_cast(request: HaLacCastRequest, caller: dict = Depends(require_caller
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     return {
         "algorithm_version": ALGORITHM_VERSION,
-        "ha_lac_state": result,
+        "ha_lac_state": sanitize_bat_tu_public(result),
     }
 
 
@@ -6472,7 +6478,15 @@ class LifeOverviewRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     spouse_timezone: str | None = None
 
-    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+    @field_validator("gender", mode="before")
+    @classmethod
+    def _validate_gender(cls, v: object) -> str:
+        g = normalize_gender_nfc(v)
+        if g == "nam":
+            return "nam"
+        if g in ("nữ", "nu"):
+            return "nữ"
+        raise ValueError("Giới tính chỉ nhận 'nam' hoặc 'nữ'.")
 
 
 @app.post("/api/yi-wiki/life-overview")

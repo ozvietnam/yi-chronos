@@ -576,7 +576,7 @@ def search_wiki_12_tang_cjk(
 
 
 @router.post("/simulate-route")
-def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request) -> dict[str, Any]:
+def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request, response: Response) -> dict[str, Any]:
     """Chạy thử định tuyến 3 bậc (`1 câu mới vào — 1 câu cũ nghỉ`) với dữ kiện giả lập (0-LLM)."""
     if len(payload.facts) > 24:
         raise HTTPException(status_code=400, detail="Quá nhiều trường dữ kiện (tối đa 24).")
@@ -584,6 +584,8 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest, request: Request)
         raise HTTPException(status_code=400, detail="Dữ kiện giả lập vượt giới hạn kích thước (4 KB).")
     if payload.school not in SCHOOL_PROJECTION_REGISTRY:
         raise HTTPException(status_code=404, detail=f"Trường phái không hợp lệ: {payload.school}")
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = _PRIVATE_VARY_HEADERS["Cache-Control"]
     cards = load_all_published_cards(school=payload.school)
     legacy_atoms = [
         {
