@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-vi-chinh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Vi Chính Đệ Nhị (Luận Ngữ) về sắc mặt ôn hòa, quan sát ba tầng dài hạn, làm trước nói sau, khiêm tốn nhận giới hạn và giữ chữ tín.",
+  "monographs": [
+    {
+      "slug": "weizheng-01-sac-mat-on-hoa-la-kho-nhat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ sắc mặt dịu dàng là việc khó nhất",
+      "title_zh": "二之九 · 色難",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "色難",
+      "summary_vi": "Khi Tử Hạ hỏi về lòng hiếu thảo, Khổng Tử gói gọn trong hai chữ Sắc nan: làm việc vất vả hay dọn cơm ngon còn dễ, khó nhất là giữ được ánh mắt và Tình thái (情態) dịu ấm, không cáu gắt khi ở cạnh người thân mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gương mặt mệt mỏi lúc thiếu ngủ khác hẳn thái độ thiếu tôn trọng; hãy hỏi han trước khi kết luận.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    },
+    {
+      "slug": "weizheng-02-ba-tang-quan-sat-dai-han",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ba tầng quan sát hành vi qua thời gian",
+      "title_zh": "二之十一 · 視所以觀所由",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "視其所以，觀其所由，察其所安",
+      "summary_vi": "Câu nói cốt lõi bậc nhất của cổ học Á Đông về cách hiểu người: nhìn việc đang làm (dữ liệu trước mắt), theo dõi con đường dẫn đến việc ấy (quá trình), và nhận ra điều khiến người ấy an lòng (xu hướng lâu dài). Tuyệt đối không dừng ở ảnh tĩnh đơn lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không một thuật toán ảnh hay công thức nét mặt nào thay thế được ba bước quan sát hành vi thật.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    },
+    {
+      "slug": "weizheng-03-lam-truoc-noi-sau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Làm trước rồi mới nói theo sau",
+      "title_zh": "二之十四 · 先行其言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "先行其言，而後從之",
+      "summary_vi": "Người đáng tin thực hiện xong phần việc rồi mới mở lời chia sẻ gọn gàng. Tinh thần này nối thẳng sang Âm chủ liễm (音主斂): giảm bớt lời hứa suông để âm lượng và lời nói luôn bám sát kết quả thực tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói ít chưa chắc thiếu ý tưởng; hãy nhìn hiệu quả công việc thật qua thời gian.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    },
+    {
+      "slug": "weizheng-04-hoc-di-doi-voi-nghi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Học mà không suy ngẫm thì dễ mơ hồ",
+      "title_zh": "二之十六 · 學而不思",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "學而不思則罔，思而不學則殆",
+      "summary_vi": "Đọc sách cổ hay học phương pháp quan sát mà chỉ chép thuộc không phản biện thì rơi vào mơ hồ; ngược lại tự suy đoán mà không đối chiếu dữ liệu gốc lại dễ liều lĩnh. Cần luôn cân bằng giữa tư liệu kiểm chứng và tự tư duy độc lập.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi đọc mọi chỉ số tỷ lệ hay cổ thư, luôn giữ thói quen kiểm tra nguồn và bối cảnh.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    },
+    {
+      "slug": "weizheng-05-biet-noi-biet-khong-biet-noi-khong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Biết nói biết, chưa biết nhận chưa biết",
+      "title_zh": "二之十八 · 知之為知之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "知之爲知之，不知爲不知，是知也",
+      "summary_vi": "Đây chính là tuyên ngôn về sự khiêm tốn khoa học từ hơn hai nghìn năm trước: rành rọt giữa điều đo được chắc chắn và điều chưa đủ căn cứ để kết luận — đúng nguyên tắc không gán nhãn số phận hay bệnh tật từ hình ảnh bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi câu trả lời liên quan y khoa hoặc tương lai cá nhân đều phải thẳng thắn đặt ngoài phạm vi.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    },
+    {
+      "slug": "weizheng-06-chu-tin-nhu-chot-xe",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không chữ tín thì khó đi đường dài",
+      "title_zh": "二之二十二 · 人而無信",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969979",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人而無信，不知其可也",
+      "summary_vi": "Khổng Tử ví người thiếu chữ tín như chiếc xe lớn không chốt càng, xe nhỏ không chốt ách — không thể lăn bánh bền bỉ. Tầng Tâm & Ngôn hành luôn đứng cao nhất trong thứ bậc Hình < Khí < Thần < Tâm vì chữ tín mới là động lực đưa con người đi xa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Vi Chính Đệ Nhị, zh.wikisource.org). Chỉ dùng để tự quán sát hành vi qua thời gian dài, giữ sắc mặt ôn hòa và sự nhất quán lời nói–việc làm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng bất kỳ đặc điểm hình dáng nào để nghi ngờ trước lòng thành thật của người khác.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Vi Chính Đệ Nhị)",
+        "foundational_axioms_vi": "Nhìn người phải theo cả việc làm, động cơ và điều họ thật sự an lòng qua thời gian; giữ sắc mặt ôn hòa khó hơn mọi công việc tay chân.",
+        "polemical_target_vi": "Kết luận vội vàng về nhân cách qua một nét mặt thoáng qua hay lời nói chưa đi kèm việc làm."
+      }
+    }
+  ]
+}
