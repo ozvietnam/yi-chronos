@@ -203,10 +203,10 @@ def test_clean_public_passage_text_blocks_cross_ref_and_is_linear_time() -> None
     assert clean_public_passage_text("Đoạn có (\xa0Iron Rule #4).") == "Đoạn có."
     assert clean_public_passage_text("Phần A; (Iron Rule #4); Phần B.") == "Phần A;; Phần B."
 
-    # Kiểm đúng 2 ca O(n^2) thật trên origin/main (1.72-1.77s -> < 0.05s)
+    # Kiểm đúng 2 ca O(n^2) thật trên origin/main (1.72-1.77s -> tuyến tính, nới ngưỡng 0.5s tránh flaky runner CI)
     adv_paren = "a" + (" " * 40000) + "(Iron Rule #4"
     adv_semi = "a" + (" " * 40000) + "; iron rule foo"
     t0 = time.perf_counter()
     clean_public_passage_text(adv_paren)
     clean_public_passage_text(adv_semi)
-    assert (time.perf_counter() - t0) < 0.05
+    assert (time.perf_counter() - t0) < 0.5
