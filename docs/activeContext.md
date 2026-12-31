@@ -11,7 +11,7 @@
 ## Hàng đợi PR đang mở (cuối buổi sáng 31/12)
 - **Đã `ĐẠT`, chờ CI xanh để gộp (`6` PR):** `#810` (vá `test_w14` `#797` + *Hám Long* `#796`), `#811` (P0 `/figures` + `passages`/`authors`), `#814` (Docker `40/40` tường minh, bỏ glob), `#816` (đính chính `#802` `46,30%` / `−0,01` điểm %), `#819` (`9.099.894 B` `#803`), `#821` (Ch. `25` *Trích Thiên Tủy*).
 - **Đang tái kiểm / kiểm toán:** `#758` (`ĐẠT V6 @ 83a05fec`, chờ tái kiểm delta `2968ebd3` `1,52 ms`), `#824`, `#825`.
-- **Đang chặn gộp (`CHƯA ĐẠT`):** `#779`, `#791`, `#792` (Wave 20–22), `#805` (P2 tên *Mantegazza*), `#815` (P1 Pinyin tr.9), `#817` (P1 `test_w15`), `#818` (P1 toán `#802` `v9.0`), `#820` (Pháp 82/18), `#823` (P2 đếm `4→5` tr.8).
+- **Đang chặn gộp (`CHƯA ĐẠT`):** `#779`, `#791`, `#792` (Wave 20–22), `#815` (P1 Pinyin tr.9), `#817` (P1 `test_w15`), `#818` (P1 toán `#802` `v9.0`), `#820` (Pháp 82/18), `#823` (P2 đếm `4→5` tr.8). *(Riêng `#805` đã `ĐẠT` @ `360c522c` kèm P2 tên *Mantegazza*, chờ gỡ xung đột `#814`.)*
 
 ## Lỗi nền trên `main` đã có PR vá sẵn
 - **`#797` gãy `test_w14_pd_nankinh_kymon.py:131`** → **PR `#810` (`ĐẠT`)**.
