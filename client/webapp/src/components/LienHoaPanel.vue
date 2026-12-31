@@ -262,6 +262,17 @@ const summaryByLucThan = computed(() => {
           </div>
         </div>
 
+        <p class="lh-base-rate-note" data-test="lien-hoa-base-rate-note">
+          <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Hổ quái</em> tạo thiên lệch
+          <code>6,20×</code> (Thê Tài + Quan Quỷ chiếm <code>64,58%</code>, Phụ Mẫu + Tử Tôn chỉ <code>10,42%</code>),
+          và phân bố 10 lĩnh vực dưới đây <strong>giống hệt ở cả nam và nữ</strong> — riêng Hôn nhân gắn
+          <em>“Bất thành / bất thường”</em> ở <code>101/192 (52,60%)</code>, Con cái gắn
+          <em>“Hiếm con / muộn con”</em> ở <code>62/192 (32,29%)</code>, Học vấn gắn
+          <em>“Học vấn hạn chế”</em> ở <code>62/192 (32,29%)</code>, Sức khỏe gắn
+          <em>“Bệnh nặng, ít cơ may”</em> ở <code>28/192 (14,58%)</code>. Đây là đặc tính hình học của cổ pháp
+          để tham khảo, không phải kết luận định mệnh cá nhân.
+        </p>
+
         <div class="domain-grid">
           <div v-for="reading in data.luan_su.domain_readings" :key="reading.domain"
             class="domain-card" :data-domain="reading.domain">
@@ -425,6 +436,27 @@ const summaryByLucThan = computed(() => {
   padding-left: 12px; margin: 0; line-height: 1.6;
 }
 .lh-note b { color: var(--read-heading, #f5e6b1); }
+
+.lh-base-rate-note {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--read-text-soft);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-border-strong);
+  border-radius: 6px;
+}
+.lh-base-rate-note b,
+.lh-base-rate-note strong { color: var(--read-heading); }
+.lh-base-rate-note code {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--read-cite-bg);
+  color: var(--read-text);
+  font-size: 12px;
+}
 
 .lh-form {
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;

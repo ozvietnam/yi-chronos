@@ -677,7 +677,7 @@ function downloadMarkdown() {
           </li>
         </ul>
         <p class="lh-base-rate" data-test="luc-hao-phuc-than-base-rate">
-          Tỷ lệ nền 64 quẻ Bát Cung: 68,75% (44/64) quẻ khuyết ít nhất 1 Lục Thân trước khi tìm Phục Thần (32 khuyết 1, 12 khuyết 2; Tử Tôn và Thê Tài cùng vắng 25,00%). Cả 8/8 quẻ thuần cung đủ 5/5 nên Phục Thần luôn khôi phục trọn 64/64 quẻ.
+          Tỷ lệ nền 64 quẻ Bát Cung: 68,75% (44/64) quẻ khuyết ít nhất 1 Lục Thân trước khi tìm Phục Thần (32 khuyết 1, 12 khuyết 2; Tử Tôn và Thê Tài mỗi loại vắng 25,00%). Cả 8/8 quẻ thuần cung đủ 5/5 nên Phục Thần luôn khôi phục trọn 64/64 quẻ.
         </p>
       </div>
     </template>
