@@ -76,7 +76,7 @@ Kết thúc **Quyển Thượng**, kinh văn đặt ra bộ **chuẩn đo lườ
 
 ## Quyển Hạ (Phần 1) · Bát Quái Trị 8 Tiết (45 Ngày), Phương Vị – Sắc Khí & Biến Đổi Xuất Tả / Hữu
 
-Mở đầu **Quyển Hạ**, **Thông Quái Nghiệm** định chuẩn năm tròn 365 ngày chia cho **Bát Quái trị 8 tiết trọng yếu** *(mỗi quẻ ~45 ngày)*; kiểm nghiệm vào **ngày mùng 8 tháng Tám Âm lịch** lúc khí Âm bình ổn: *thấy trước kỳ gọi là **Tiến**, thấy sau kỳ gọi là **Thoái**, lệch sang phải gọi là **Xuất Hữu**, lệch sang trái gọi là **Xuất Tả**, không hiện gọi là **Bất Chí** (ứng tai họa vào cung đối xung)!*
+Mở đầu **Quyển Hạ**, **Thông Quái Nghiệm** định chuẩn năm tròn 365 ngày chia cho **Bát Quái trị 8 tiết trọng yếu** *(mỗi quẻ ~45 ngày)*; kiểm nghiệm vào **ngày mùng 8 tháng Tám Âm lịch** lúc khí Âm bình ổn: *thấy trước kỳ gọi là* **Tiến**, *thấy sau kỳ gọi là* **Thoái**, *lệch sang phải gọi là* **Xuất Hữu**, *lệch sang trái gọi là* **Xuất Tả**, *không hiện gọi là* **Bất Chí** *(ứng tai họa vào cung đối xung)!*
 
 | Quẻ & Phương | Tiết Trị & Thời Khắc | Sắc Chính Khí | Xuất Hữu (Lệch Phải) | Xuất Tả (Lệch Trái) | Bất Chí (Ứng Đối Xung) & Thoái Vị |
 | :--- | :--- | :--- | :--- | :--- | :--- |
