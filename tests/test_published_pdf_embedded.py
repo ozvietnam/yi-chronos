@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 34 ấn phẩm PDF công cộng (10 Nhân Tướng + 24 PDF tên tường minh) vào Docker."""
+"""Khóa nhúng đủ 38 ấn phẩm PDF công cộng (10 Nhân Tướng + 28 PDF tên tường minh) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -27,10 +27,14 @@ _EXPECTED_PDFS = (
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
     "chu-dich-tham-dong-khe-v1.0.pdf",
     "dao-tang-tu-vi-dau-so-v1.0.pdf",
+    "ham-long-kinh-duong-quan-tung-v1.0.pdf",
     "hoang-cuc-kinh-the-quan-vat-v1.0.pdf",
+    "hoang-de-81-nan-kinh-v1.0.pdf",
+    "hoang-de-trach-kinh-v1.0.pdf",
     "kinh-dich-kinh-truyen-thich-tu-v1.0.pdf",
     "kinh-dich-thuyet-van-giai-tu-v1.0.pdf",
     "kinh-thi-dich-truyen-bat-cung-v1.0.pdf",
+    "linh-ky-kinh-125-que-v1.0.pdf",
     "luc-nham-chi-nam-dai-toan-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
@@ -47,11 +51,11 @@ _EXPECTED_PDFS = (
 )
 
 
-def test_thirty_four_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_thirty_eight_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 34
+    assert len(_EXPECTED_PDFS) == 38
     for name in _EXPECTED_PDFS:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name
