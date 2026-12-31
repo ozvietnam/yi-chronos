@@ -54,11 +54,11 @@ Phần nửa sau Quyển Thượng (từ *Hồn tượng đồ thuyết* ở dò
 <!-- page 5 -->
 # Quyển Trung: Vì sao Mặt Trời lớn hơn Trái Đất, Trái Đất lớn hơn Mặt Trăng
 
-Quyển Trung (**3.651 chữ Hán**, **198 dòng**) giải đáp trực tiếp câu hỏi gây tranh cãi nhất từ Quyển Thượng: *mắt thường thấy Mặt Trời và Mặt Trăng chỉ lớn bằng đáy cái chum, cớ sao lại khẳng định Mặt Trời lớn hơn Trái Đất hơn 160 lần còn Trái Đất lớn hơn Mặt Trăng 39 lần.*
+Quyển Trung (**3.651 chữ Hán**, **198 dòng**) giải đáp trực tiếp câu hỏi gây tranh cãi nhất từ Quyển Thượng: *mắt thường thấy Mặt Trời và Mặt Trăng chỉ lớn bằng đáy cái chum, cớ sao lại khẳng định Mặt Trời lớn hơn Trái Đất 160 lần còn Trái Đất lớn hơn Mặt Trăng 39 lần.*
 
 - **Ba lớp con số về tầng trời (dòng 13–14):** *Xét theo tinh tú có 9 trùng; suy theo hằng chuyển có 11 trùng; tính tiến thoái nhanh chậm ẩn hiện có 38 đoan.* Muốn đo trời trước phải đo đất làm bậc thang (*địa vi lượng thiên chi giai*).
 - **Tam giác đo cự ly Mặt Trăng (dòng 19–30):** Lập tam giác giữa tâm Trái Đất (*Mậu*), điểm đứng quan sát trên mặt đất (*Giáp*) và tâm Mặt Trăng (*Kỷ*). Khi biết bán kính Trái Đất và hai góc đáy thì giải được góc thứ ba, tính ra cự ly tâm đất tới trăng **482.522 dư lý** (*nhắc lại đúng số liệu Quyển Thượng*), rồi dùng **quy luật thể tích tỷ lệ lập phương đường kính** (*định lý 18 quyển 12*, *tam gia chi tỷ lệ*) để suy ra tỷ lệ lớn nhỏ ba thiên thể.
-- **Dẫn lại phép đo của Đa La Mưu thị (Ptolemy):** Trích nguyên phép dùng nhật nguyệt thực để suy kích thước quả cầu, rồi soạn **Sáu đề thị chiếu** (*Thị chiếu pháp lục đề*) dễ hiểu — mở đầu bằng *Đề 1: vật càng xa mắt nhìn càng nhỏ* (góc nhìn hai cạnh tam giác thu hẹp). Đáng chú ý là Quyển Trung dùng con số làm tròn (**Mặt Trời > 160 lần Trái Đất; Trái Đất > 39 lần Mặt Trăng**) cho gọn lời giảng so với số lẻ chính xác ở Quyển Thượng (**165 lần và 3 phần 8**; **38 lần và 1 phần 3**).
+- **Dẫn lại phép đo của Đa La Mưu thị (Ptolemy):** Trích nguyên phép dùng nhật nguyệt thực để suy kích thước quả cầu, rồi soạn **Sáu đề thị chiếu** (*Thị chiếu pháp lục đề*) dễ hiểu — mở đầu bằng *Đề 1: vật càng xa mắt nhìn càng nhỏ* (góc nhìn hai cạnh tam giác thu hẹp). Đáng chú ý là Quyển Trung dùng con số làm tròn của nguyên văn (**Mặt Trời 160 lần Trái Đất; Trái Đất 39 lần Mặt Trăng**) cho gọn lời giảng so với số lẻ chính xác ở Quyển Thượng (**165 lần và 3 phần 8**; **38 lần và 1 phần 3**).
 
 ---
 
@@ -73,12 +73,12 @@ Nửa sau Quyển Trung (dòng 100–198) là **tuyệt phẩm vật lý quang h
 ---
 
 <!-- page 7 -->
-# Quyển Hạ: Dung giác đồ nghĩa và định lý đẳng chu
+# Quyển Hạ: Dung giảo đồ nghĩa và định lý đẳng chu
 
-Quyển Hạ chiếm gần nửa dung lượng toàn sách (**8.733 chữ Hán**, **472 dòng**), mở đầu bằng thiên **Dung giác đồ nghĩa** (*Ý nghĩa của đồ hình dung chứa và so sánh*). Đây là văn bản **hình học đẳng chu** (*so sánh diện tích – thể tích các hình có cùng chu vi*) sớm nhất và hệ thống nhất bằng chữ Hán đầu thế kỷ XVII.
+Quyển Hạ chiếm gần nửa dung lượng toàn sách (**8.733 chữ Hán**, **472 dòng**), mở đầu bằng thiên **Dung giảo đồ nghĩa** (*Ý nghĩa của đồ hình dung chứa và so sánh*). Đây là văn bản **hình học đẳng chu** (*so sánh diện tích – thể tích các hình có cùng chu vi*) sớm nhất và hệ thống nhất bằng chữ Hán đầu thế kỷ XVII.
 
 - **Nguyên lý cốt lõi (dòng 5–15):** Mọi vật có toàn thể nhưng mắt chỉ thấy mặt; mặt do biên giới tạo thành (*biên tuyến*). **Với cùng một chu vi bằng nhau, hình có nhiều cạnh hơn luôn chứa diện tích lớn hơn hình ít cạnh hơn**; trong các hình cùng số cạnh thì hình đều cạnh (*đẳng độ*) lớn hơn hình lệch cạnh. Đỉnh điểm là **hình tròn** (*hồn viên*): chia theo chu thiên thì tương đương **hình đa giác đều 360 cạnh** (hoặc vô biên cạnh), nên **hình tròn là hình bao chứa lớn nhất**.
-- **Từ năm giới thuyết đến mười tám định lý (Đề 1–18):** Sách dựng chặt chẽ **5 giới thuyết** (*Đẳng chu hình, Hữu pháp hình, Cầu các hình tâm, Cầu hình diện, Cầu hình thể*) rồi chứng minh nối tiếp **18 định lý hình học**. Mạch chứng minh tiến theo ba nấc rất dễ theo dõi: *bước đầu (Đề 1–5)* lập công thức diện tích tam giác, lục giác đều và quy đổi hình tròn sang hình chữ nhật có cạnh bằng bán kính và nửa chu vi (*Đề 4*); *bước giữa (Đề 6–13)* chứng minh đa giác đều nhiều cạnh luôn chứa diện tích lớn hơn hình ít cạnh đồng chu (*Đề 6*) và đỉnh cao là **hình tròn lớn hơn mọi đa giác đều đồng chu (Đề 13)**; *bước cuối (Đề 14–18)* chuyển từ mặt phẳng sang hình khối ba chiều, kết thúc bằng **Đề 18** (*hình khối cầu luôn lớn hơn hình nón đồng chu diện tích bề mặt*).
+- **Từ năm giới thuyết đến mười tám định lý (Đề 1–18):** Sách dựng chặt chẽ **5 giới thuyết** (*Đẳng chu hình, Hữu pháp hình, Cầu các hình tâm, Cầu hình diện, Cầu hình thể*) rồi chứng minh nối tiếp **18 định lý hình học**. Mạch chứng minh tiến theo ba nấc rất dễ theo dõi: *bước đầu (Đề 1–5)* lập công thức diện tích tam giác, lục giác đều và quy đổi hình tròn sang hình chữ nhật có cạnh bằng bán kính và nửa chu vi (*Đề 4*); *bước giữa (Đề 6–13)* chứng minh đa giác đều nhiều cạnh luôn chứa diện tích lớn hơn hình ít cạnh đồng chu (*Đề 6*) và đỉnh cao là **hình tròn lớn hơn mọi đa giác đều đồng chu (Đề 13)**; *bước cuối (Đề 14–18)* chuyển từ mặt phẳng sang hình khối ba chiều, kết thúc bằng **Đề 18** (*hình khối cầu luôn lớn hơn khối tròn xoay đa diện đều ngoại tiếp mặt cầu có 8, 12, 16, 20, 24, 28 mặt cùng diện tích bề mặt*).
 - **Ý nghĩa triết học gắn với tên sách:** Ngay đoạn mở đầu (dòng 13–14), Lợi Mã Đậu biến một định lý toán học khô khan thành câu triết ngôn đẹp đẽ: *vạn hình càng nhiều cạnh càng lớn, nên Tạo vật sinh Trời, Trời chuộng hình tròn, tròn nên không gì không dung chứa*. Nhờ đó Quyển Hạ (*hình học đẳng chu*) gắn liền hữu cơ với hai quyển đầu (*thiên văn hình cầu*), lý giải tại sao bầu trời và Trái Đất đều mang dáng cầu tròn hoàn mỹ.
 
 ---
@@ -115,8 +115,8 @@ Bảng dưới đây đối chiếu 12 thuật ngữ thiên văn – hình học
 | Đa La Mưu thị | Quyển Trung, dòng 34 | Nhà thiên văn *Ptolemy* dùng nhật nguyệt thực đo kích thước thiên thể | Phản ánh truyền thống thiên văn cổ phương Tây |
 | Thị chiếu pháp lục đề | Quyển Trung, dòng 39–48 | Sáu đề quang học góc nhìn giải thích vật xa trông nhỏ | Phá ngờ *Mặt Trời và trăng trông bằng đáy chum* |
 | Ánh mông (thí nghiệm bát nước) | Quyển Trung, dòng 142–145 | Đồng tiền ở đáy bát rỗng bị khuất, đổ nước đầy tự hiện | Giải thích hiện tượng *nguyệt thực lúc Mão – Dậu* |
-| Dung giác đồ nghĩa | Quyển Hạ, đầu quyển | So sánh dung tích các hình phẳng và hình khối cùng chu vi | Đặt nền cho *Ngự chế Số Lý Tinh Uẩn* thời Thanh |
-| Đề 13 và Đề 18 | Quyển Hạ, dòng 341, 441 | Hình tròn lớn nhất trong mặt phẳng; khối cầu lớn hơn nón đồng chu | Khép lại trọn bộ 18 định lý chứng minh chặt chẽ |
+| Dung giảo đồ nghĩa | Quyển Hạ, đầu quyển | So sánh dung tích các hình phẳng và hình khối cùng chu vi | Đặt nền cho *Ngự chế Số Lý Tinh Uẩn* thời Thanh |
+| Đề 13 và Đề 18 | Quyển Hạ, dòng 341, 441 | Hình tròn lớn nhất trong mặt phẳng; khối cầu lớn hơn khối đa diện đều ngoại tiếp đồng chu | Khép lại trọn bộ 18 định lý chứng minh chặt chẽ |
 
 ---
 
@@ -130,7 +130,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | *Đề yếu* (tháng 9/1781) | 348 chữ | 25 dòng | Khẳng định vị thế mở đầu *tân pháp*, liên hệ *Số Lý Tinh Uẩn*, nhắc Chu Tải Dục, Hình Vân Lộ, Từ Quang Khải |
 | Quyển Thượng | 5.754 chữ | 281 dòng | *Thiên địa hồn nghi thuyết*, chu vi 90.000 lý, *Đại Lãng Phong*, *Ngũ đới*, bảng **9 trùng thiên**, tỷ lệ thể tích (dòng 96 ghi *hạ khuyết*), *Tứ đại nguyên hành* |
 | Quyển Trung | 3.651 chữ | 198 dòng | Cự ly trăng 482.522 dư lý, *tam gia chi tỷ lệ*, *Đa La Mưu thị*, *Thị chiếu lục đề*, nhật nguyệt thực và **thí nghiệm đồng tiền trong bát nước** |
-| Quyển Hạ | 8.733 chữ | 472 dòng | *Dung giác đồ nghĩa*: **5 giới thuyết + 18 định lý hình học đẳng chu** từ tam giác đến hình tròn (360 cạnh) và khối cầu (*Đề 18*) |
+| Quyển Hạ | 8.733 chữ | 472 dòng | *Dung giảo đồ nghĩa*: **5 giới thuyết + 18 định lý hình học đẳng chu** từ tam giác đến hình tròn (360 cạnh) và khối cầu (*Đề 18*) |
 | **Tổng cộng** | **18.486 chữ** | **976 dòng** | **Trọn bộ 3 quyển thiên văn – hình học cầu mở đường Đông–Tây giao hội** |
 
 # Ghi chú văn bản học trung thực

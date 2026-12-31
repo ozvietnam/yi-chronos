@@ -200,7 +200,7 @@ def test_w74_domain_accuracy_and_scholarly_notes() -> None:
         "165 lần và 3 phần 8",
         "Đa La Mưu thị",
         "đồng tiền ở đáy cái bát rỗng",
-        "Dung giác đồ nghĩa",
+        "Dung giảo đồ nghĩa",
         "hạ khuyết",
     ):
         assert req in qk, f"Missing marker in Qiankun: {req}"

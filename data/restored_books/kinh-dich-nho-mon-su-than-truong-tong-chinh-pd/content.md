@@ -55,7 +55,7 @@ Trong bộ sách này, Quyển 3 (**14.817 chữ Hán**, **725 dòng**, bài **2
 - **Bài 25 — Ho phân theo sáu khí, đừng trói chặt vào mỗi chữ hàn.**
 - **Bài 26 — Cửu khí cảm tật cánh tương vi trị diễn:** Khai triển biến hóa của **sáu khí chính** (*phong ôn hòa, nhiệt ấm áp, hỏa rực sáng, thấp ẩm đầy, táo thanh cứng, hàn thu tàng*) cùng **chín trạng thái tình chí – khí hóa** dùng nhau để hóa giải lẫn nhau (*lấy vui thắng buồn, lấy giận thắng lo, vân vân*).
 - **Bài 27 — Tam tiêu quy về Hỏa:** Dẫn hình ảnh **quẻ Ly thuộc Hỏa làm khô vạn vật**, khẳng định chứng khát nhiều (*tam tiêu / tiêu khát*) phải xét từ Hỏa mà luận trị.
-- **Bài 28 — Trùng bệnh gốc bởi thấp nhiệt:** Nối lại thuyết *cửu trùng tam si* của Sào thị nhưng quy gọn nguyên nhân phát sinh vào thấp nhiệt.
+- **Bài 28 — Trùng bệnh gốc bởi thấp nhiệt:** Nối lại thuyết *cửu trùng tam nặc* của Sào thị (*nguyên văn chép dị thể của nặc — chứng sâu ăn loét*) nhưng quy gọn nguyên nhân phát sinh vào thấp nhiệt.
 - **Bài 29 và 30 — Bổ luận và Thủy giải:** Khép lại 30 thiên lý luận nền bằng việc định nghĩa lại cách *bồi dưỡng bằng ăn uống tự nhiên sau khi sạch tà*, không đồng nhất *Bổ* với việc nhồi sâm nhung quế phụ.
 
 ---
@@ -87,7 +87,7 @@ Ba quyển 6, 7 và 8 lưu giữ **bộ sưu tập bệnh án nổi tiếng bậ
 Cụm ba quyển giữa nối liền kinh nghiệm ngoài dự tính với lý luận lục khí:
 - **Quyển 9 (2.706 chữ Hán, 155 dòng — Tạp ký cửu môn):** Ghi chép **chín nhóm ca bệnh đặc biệt**, ngay mở đầu là truyện đứa trẻ 7–8 tuổi ở thôn Trương Bản bị ho gầy yếu mùa hè: cha bé sợ thuốc thổ làm con mệt nên do dự, tình cờ một lần uống rượu bị **trúng phép thổ bất đắc dĩ** (*ngộ trung dũng pháp*) lại ói sạch đàm nhiệt mà khỏi hẳn.
 - **Quyển 10 (4.823 chữ Hán, 332 dòng):** Phân tích rành mạch **nhóm nguyên nhân nội thương** (*đói no lao dật*) và phân đôi **khí động hóa hình ở trong** (*tích tụ, trưng hà, lựu khí, anh, kết hạch, cuồng mậu giản*) so với **khí động hóa hình ở ngoài** (*ung thũng, sang dương, giới tiển, thư*).
-- **Quyển 11 (11.025 chữ Hán, 613 dòng):** Triển khai quy mô lớn các thiên **Phong luận** (*bát tà bên ngoài kết hợp hỷ nộ bên trong*, nhắc *khắt pháp* hắt hơi cùng đạo lý với phép thổ) và **Hỏa nhiệt nhị môn** (*Thông Giải hoàn, Hiển Nhân hoàn*), làm cầu nối giữa **Hàn lương phái của Lưu Hà Gian** với **Công hạ phái của Trương Tử Hòa**.
+- **Quyển 11 (11.025 chữ Hán, 613 dòng):** Triển khai quy mô lớn các thiên **Phong luận** (*bát tà bên ngoài kết hợp hỷ nộ bên trong*, nhắc *đế pháp* tức phép gây hắt hơi cùng đạo lý với phép thổ) và **Hỏa nhiệt nhị môn** (*Thông Giải hoàn, Hiển Nhân hoàn*), làm cầu nối giữa **Hàn lương phái của Lưu Hà Gian** với **Công hạ phái của Trương Tử Hòa**.
 
 ---
 
@@ -98,7 +98,7 @@ Bốn quyển cuối hoàn thiện toàn bộ công cụ thực hành của *Nho
 - **Quyển 12 (8.648 chữ Hán, 774 dòng — Tập hợp phương tễ theo Tam pháp):** Mở đầu bằng **Thổ tễ** với bài **Tam Thánh tán** (*Phòng phong 3 lạng, Qua đế 3 lạng, Lê lô gia giảm*), tiếp đến các bài hãn và hạ trứ danh như **Song Giải tán**, **Phòng Phong Thông Thánh tán**, **Hoàng Liên Giải Độc thang** và *Cát Căn tán* giải độc rượu.
 - **Quyển 13 (6.119 chữ Hán, 316 dòng — Lưu Hà Gian Tam Tiêu Luận):** Điểm đặc biệt đáng trân trọng của bản *Tứ Khố*: toàn quyển dành để **in lại trọn vẹn Tam Tiêu Luận của Lưu Hà Gian** (với lời chú rõ: *vì sách này trước đây chưa lưu hành rộng, sợ bị thất truyền nên khắc in kèm vào đây*). Tác phẩm nối liền *Lục vị trời đất* trong *Dịch* với *Lục vị thân người* từ đầu đến chân và từ Phế đến Thận.
 - **Quyển 14 (3.710 chữ Hán, 254 dòng — Chẩn đoán tử sinh và 12 kinh thủy hỏa):** Gồm *Biển Thước Hoa Đà sát thanh sắc định tử sinh quyết yếu* và *Biện thập nhị kinh thủy hỏa phân trị pháp*, kèm các câu ca quyết chẩn đoán tiên lượng sống chết (*nhớ câu: tinh thần không giữ, tiếng khàn, vạch chỉ áo mê sảng*).
-- **Quyển 15 (14.246 chữ Hán, 1.086 dòng — Ngoại khoa sang dương):** Tập hợp dày đặc các bài thuốc đắp bôi trị *lâu cô sang, xà thương, ác sang* (*Bồ công anh giã đắp, Thiên niên thạch hồi, Thiến căn thiêu hôi, Xá sàng tử*) cùng phương trị *tiện ung*.
+- **Quyển 15 (14.246 chữ Hán, 1.086 dòng — Ngoại khoa sang dương):** Tập hợp dày đặc các bài thuốc đắp bôi trị *lâu cô sang, xà thương, ác sang* (*Bồ công anh giã đắp, Thiên niên thạch khôi, Thiến căn thiêu khôi, Xà sàng tử*) cùng phương trị *tiện ung*.
 
 ---
 
