@@ -25,22 +25,22 @@ const PILLARS = [
   {
     id: "face",
     label: "Khuôn mặt",
-    re: /mặt|trán|mày|mắt|mũi|má|cằm|tam đình|ngũ quan|ngũ nhạc|khí sắc|nụ cười|tư thế|mí mắt|nhãn cầu|biểu cảm/i,
+    re: /(?:^|[^\p{L}])(?:mặt|trán|mày|mắt|mũi|má|cằm|tam đình|ngũ quan|ngũ nhạc|khí sắc|nụ cười|tư thế|mí mắt|nhãn cầu|biểu cảm)(?=$|[^\p{L}])/iu,
   },
   {
     id: "palm",
     label: "Bàn tay",
-    re: /bàn tay|chỉ tay|lòng bàn tay|tâm đạo|trí đạo|sinh đạo|ngón tay|dáng tay|thủ hình|chưởng/i,
+    re: /(?:^|[^\p{L}])(?:bàn tay|chỉ tay|lòng bàn tay|tâm đạo|trí đạo|sinh đạo|ngón tay|dáng tay|thủ hình|chưởng)(?=$|[^\p{L}])/iu,
   },
   {
     id: "finger",
     label: "Vân tay",
-    re: /vân tay|hoa tay|galton|vân núi|vân móc|vân xoáy|5\.000 ngón/i,
+    re: /(?:^|[^\p{L}])(?:vân tay|hoa tay|galton|vân núi|vân móc|vân xoáy|5\.000 ngón)(?=$|[^\p{L}])/iu,
   },
   {
     id: "voice",
     label: "Thanh âm",
-    re: /thanh âm|giọng nói|giọng khàn|khàn giọng|hơi thở|dây thanh|thanh quản|hòa thanh|nhạc ký|helmholtz|hài âm|cao độ|âm sắc|khoang miệng|ngũ âm/i,
+    re: /(?:^|[^\p{L}])(?:thanh âm|giọng nói|giọng khàn|khàn giọng|hơi thở|dây thanh|thanh quản|hòa thanh|nhạc ký|helmholtz|hài âm|cao độ|âm sắc|khoang miệng|ngũ âm)(?=$|[^\p{L}])/iu,
   },
 ];
 
@@ -143,7 +143,9 @@ function chapterHaystack(c) {
 function pillarMatches(c, pillarId) {
   const pillar = PILLARS.find((p) => p.id === pillarId);
   if (!pillar || !pillar.re) return true;
-  return pillar.re.test(chapterHaystack(c));
+  // Không ghép `book_label_vi` để tránh nhãn sách chung (vd. "Galton · Cheiro") kéo nhầm chương khác trụ cột.
+  const body = `${c.title_vi || ""} ${c.title_zh || ""} ${c.source_quote_zh || ""} ${c.summary_vi || ""}`;
+  return pillar.re.test(body);
 }
 
 function pillarCount(pillarId) {

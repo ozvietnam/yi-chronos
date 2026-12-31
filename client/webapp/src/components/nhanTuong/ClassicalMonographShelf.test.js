@@ -122,13 +122,14 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     globalThis.fetch = async () => ({
       ok: true,
       json: async () => ({
-        total_books: 2,
+        total_books: 3,
         dong_books: 1,
-        tay_books: 1,
-        total_chapters_all: 2,
+        tay_books: 2,
+        total_chapters_all: 3,
         books: [
           { book_id: "nhan-tuong-linh-khu-ngu-sac-pd", tradition: "dong", label_vi: "Linh Khu", chapter_count: 1 },
           { book_id: "nhan-tuong-duchenne-1862-pd", tradition: "tay", label_vi: "Duchenne (1862)", chapter_count: 1 },
+          { book_id: "nhan-tuong-tay-phuong-cheiro-galton", tradition: "tay", label_vi: "Galton (1892) · Cheiro (1900)", chapter_count: 1 },
         ],
         chapters: [
           {
@@ -155,6 +156,18 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
             primary_source_url: "https://archive.org/details/b2491941x_0001",
             pdf_url: "javascript:alert(1)",
           },
+          {
+            book_id: "nhan-tuong-tay-phuong-cheiro-galton",
+            tradition: "tay",
+            book_label_vi: "Galton (1892) · Cheiro (1900)",
+            slug: "ch-01",
+            title_vi: "Thư giãn cổ và giọng ấm",
+            title_zh: "Voice Test",
+            source_quote_zh: "",
+            summary_vi: "Mở hàm thoải mái, tránh gồng máy móc để thanh âm đều.",
+            primary_source_url: "https://archive.org/details/cheiroslanguageo00hamo",
+            pdf_url: "/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf",
+          },
         ],
       }),
     });
@@ -172,9 +185,10 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
       await new Promise((r) => setTimeout(r, 0));
       await nextTick();
 
-      expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(3);
       expect(host.innerHTML).not.toContain("javascript:");
-      // Kiểm đủ 5 nút lọc trụ cột (Mọi trụ cột · Khuôn mặt · Bàn tay · Vân tay · Thanh âm)
+      // Kiểm đủ 5 nút lọc trụ cột + chống dương tính giả ("thoải mái"/"máy"/"tránh" không khớp "má"/"trán",
+      // nhãn "Galton · Cheiro" không kéo chương khác vào "Vân tay")
       const pillarBtns = [...host.querySelectorAll("button.cm-pillar-chip")];
       expect(pillarBtns).toHaveLength(5);
       const faceBtn = pillarBtns.find((b) => b.textContent.includes("Khuôn mặt"));
@@ -183,9 +197,16 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
       await nextTick();
       expect(faceBtn.getAttribute("aria-pressed")).toBe("true");
       expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
+      const fingerBtn = pillarBtns.find((b) => b.textContent.includes("Vân tay"));
+      expect(fingerBtn.textContent).toContain("(0)");
       const voiceBtn = pillarBtns.find((b) => b.textContent.includes("Thanh âm"));
-      expect(voiceBtn.textContent).toContain("(0)");
+      expect(voiceBtn.textContent).toContain("(1)");
       voiceBtn.click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(1);
+      expect(host.textContent).toContain("Thư giãn cổ và giọng ấm");
+      const palmBtn = pillarBtns.find((b) => b.textContent.includes("Bàn tay"));
+      palmBtn.click();
       await nextTick();
       expect(host.querySelectorAll(".cm-book-item").length).toBe(0);
       expect(host.textContent).toContain("Không có chương sách khớp bộ lọc hiện tại.");
@@ -195,7 +216,7 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
       const tayBtn = [...host.querySelectorAll(".cm-chip")].find((b) => b.textContent.includes("Phương Tây"));
       tayBtn.click();
       await nextTick();
-      expect(host.querySelectorAll(".cm-book-item").length).toBe(1);
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
       expect(host.textContent).toContain("Duchenne (1862)");
 
       app.unmount();
