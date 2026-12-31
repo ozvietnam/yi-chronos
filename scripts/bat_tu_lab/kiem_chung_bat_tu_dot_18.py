@@ -312,7 +312,7 @@ def _run_tn43() -> dict[str, Any]:
     }
 
 
-def run_all() -> dict[str, Any]:
+def run_all(*, write: bool = False) -> dict[str, Any]:
     data = {
         "dot": 18,
         "scope": "Độ dài 12 Tiết Kepler (2000–2049), quét tuổi khởi vận 2027 (8.760 lượt) và kiểm định McNemar 55 lá sách",
@@ -322,13 +322,14 @@ def run_all() -> dict[str, Any]:
         "tn42_scan_2027": _scan_2027_starting_age(2027),
         "tn43_textbook_55": _run_tn43(),
     }
-    _OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    _OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if write:
+        _OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+        _OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return data
 
 
 if __name__ == "__main__":
-    res = run_all()
+    res = run_all(write=True)
     print(json.dumps({
         "mean_gap_days": res["tn42_tiet_50y"]["mean_gap_days"],
         "max_starting_age_gap_months": res["tn42_tiet_50y"]["max_starting_age_gap_months"],

@@ -12,8 +12,12 @@ _JSON = _ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-18.json"
 
 
 def test_dot18_json_reproducible_and_invariants() -> None:
-    expected = json.loads(_JSON.read_text(encoding="utf-8"))
+    before_bytes = _JSON.read_bytes()
+    before_mtime_ns = _JSON.stat().st_mtime_ns
+    expected = json.loads(before_bytes.decode("utf-8"))
     actual = run_all()
+    assert _JSON.read_bytes() == before_bytes
+    assert _JSON.stat().st_mtime_ns == before_mtime_ns
     assert actual == expected
     assert actual["zero_pii"] is True
     assert actual["zero_llm"] is True
