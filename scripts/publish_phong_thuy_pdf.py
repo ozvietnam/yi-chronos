@@ -127,8 +127,8 @@ def _clean_reader_pass(md: str) -> str:
             "(`core.tiet_khi`, `core.chronos._chi_thang_cua_ngay_lich`, `core.chronos._lunar_via_sxtwl`, `core.doi_gio` `ADR-0040`)",
             "(bộ tính tiết khí, lịch âm dương và quy ước đổi giờ chuẩn)",
         )
-        ln = ln.replace("`engine/yi_wiki/packs/pack_bat_tu.json` (`W-STRATA-01`)", "kho quy luật Bát Tự (tầng trích dẫn gốc)")
-        ln = ln.replace("`engine/yi_wiki/packs/pack_chiem_su_tq.json` (`W-STRATA-03`)", "kho quy luật Chiêm Sự (tầng trích dẫn gốc)")
+        ln = ln.replace("`engine/yi_wiki/packs/pack_bat_tu.json` (`W-STRATA-01`)", "Kho quy luật Bát Tự (tầng trích dẫn gốc)")
+        ln = ln.replace("`engine/yi_wiki/packs/pack_chiem_su_tq.json` (`W-STRATA-03`)", "Kho quy luật Chiêm Sự (tầng trích dẫn gốc)")
         ln = ln.replace("đáy dịch `7°` khỏi chính Tây", "đáy dịch `7°` khỏi đỉnh nắng Tây `265°`")
         ln = ln.replace("`265°` (`5,8`)", "`265°` (`5,8`, lệch `12°` khỏi chính Tây `270°`)")
         ln = ln.replace("khi quên hiệu chỉnh độ lệch từ `δ`", "khi quên hiệu chỉnh độ lệch từ `δ` (`|δ| ≤ 15°`)")
@@ -136,6 +136,36 @@ def _clean_reader_pass(md: str) -> str:
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|sqlite3)\b", r"\1", ln)
         ln = ln.replace("engine/", "hệ thống ")
+        for _src_tok, _dst_tok in (
+            ("(`TIER_A_DERIVABLE`)", "(tầng suy dẫn tất yếu)"),
+            ("(`TIER_A`)", "(tầng chứng minh)"),
+            ("(`TIER_C`)", "(tầng quy ước truyền thống)"),
+            ("(`strata12_ratchet --strict`)", "(cổng kiểm định 12 tầng)"),
+            ("`source_quote_zh`, `source_rule_id`, `source_wave`, `primary_source_url`", "nguyên văn chữ Hán, mã quy luật gốc, đợt trích xuất và liên kết nguồn gốc"),
+            ("`source_rule_id`", "mã quy luật gốc"),
+            ("`image_schema`", "sơ đồ hình học"),
+            ("tổng gói `W-STRATA-01`", "tổng gói Bát Tự"),
+            ("tổng gói `W-STRATA-03`", "tổng gói Chiêm Sự"),
+            ("`strata12-ratchet --strict`", "Cổng kiểm định 12 tầng"),
+            ("`W-STRATA-01`", "gói Bát Tự"),
+            ("`W-STRATA-03`", "gói Chiêm Sự"),
+            ("`D_4`", "D₄"),
+            ("`Z_2^3`", "Z₂³"),
+            ("D_4", "D₄"),
+            ("Z_2^3", "Z₂³"),
+            ("TIER_A_DERIVABLE", "tầng suy dẫn tất yếu"),
+            ("TIER_A", "tầng chứng minh"),
+            ("TIER_C", "tầng quy ước truyền thống"),
+            ("W-STRATA-01", "gói Bát Tự"),
+            ("W-STRATA-03", "gói Chiêm Sự"),
+            ("strata12_ratchet --strict", "cổng kiểm định 12 tầng"),
+            ("image_schema", "sơ đồ hình học"),
+            ("source_quote_zh", "nguyên văn chữ Hán"),
+            ("source_rule_id", "mã quy luật gốc"),
+            ("source_wave", "đợt trích xuất"),
+            ("primary_source_url", "liên kết nguồn gốc"),
+        ):
+            ln = ln.replace(_src_tok, _dst_tok)
         cleaned_lines.append(ln)
 
     out = "\n".join(cleaned_lines)

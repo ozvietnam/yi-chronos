@@ -34,12 +34,12 @@
 
 > **Phương pháp:** Tái lập xác định từ công thức toán học, vật lý khí hậu và lịch thiên văn chuẩn (phạm vi công cộng).
 
-## 1. Bốn Phát Hiện Toán Học & Vật Lý Kiến Trúc (`TIER_A_DERIVABLE`)
+## 1. Bốn Phát Hiện Toán Học & Vật Lý Kiến Trúc (tầng suy dẫn tất yếu)
 
 | Hạng mục kiểm chứng | Kết quả đo thực tế | Ý nghĩa khoa học |
 | --- | --- | --- |
-| Ma phương Lạc Thư `3×3` (duyệt cạn `9! = 362.880` hoán vị) | Chỉ có đúng **`8`** ma phương bình thường; mọi hàng/cột/chéo = **`15`**, `det = 360` | Duy nhất sai khác nhóm quay/lật nhị diện `D_4`; không có phép "bí truyền" nào khác |
-| Bát Trạch Minh Cảnh `8×8` Du Niên | **`64 / 64`** ô khớp hoàn toàn phép **XOR 3-bit (`Z_2^3`)**; **`0`** lỗi đối xứng; **tất cả `8/8` quái** có đúng `4` cát / `4` hung | Xác suất nền ngẫu nhiên trúng hướng Cát luôn đúng **`50,00%`** (`4/8`) |
+| Ma phương Lạc Thư `3×3` (duyệt cạn `9! = 362.880` hoán vị) | Chỉ có đúng **`8`** ma phương bình thường; mọi hàng/cột/chéo = **`15`**, `det = 360` | Duy nhất sai khác nhóm quay/lật nhị diện D₄; không có phép "bí truyền" nào khác |
+| Bát Trạch Minh Cảnh `8×8` Du Niên | **`64 / 64`** ô khớp hoàn toàn phép **XOR 3-bit (Z₂³)**; **`0`** lỗi đối xứng; **tất cả `8/8` quái** có đúng `4` cát / `4` hung | Xác suất nền ngẫu nhiên trúng hướng Cát luôn đúng **`50,00%`** (`4/8`) |
 | La bàn `24` sơn (`720` mẫu bước `0,5°` phủ trọn `360°`) | Chính hướng `408 (56,67%)` · Kiêm hướng `±3°`: `256 (35,56%)` · Đại Không Vong `±1,5°`: `56 (7,78%)` | Sai số la bàn từ thực địa (`2°–3°`, lệch từ VN `~0,5°–1,5°`) rất dễ nhảy sơn gần ranh |
 | Quỹ đạo Mặt Trời & gió mùa Việt Nam (`21,03°N` Hà Nội vs `10,82°N` TP.HCM) | **Hà Nội:** Hạ chí `87,59°` (lệch Bắc), Đông chí `45,53°` (Nam), Xuân phân `68,16°`. **Điểm khí hậu:** Đông Nam `135° = 90,0`, Nam `180° = 69,9`, Tây `270° = 6,7` | Chứng minh định lượng vì sao *"tọa Bắc hướng Nam / Đông Nam"* ưu việt và hướng Tây chịu tải nhiệt nắng chiều cao nhất |
 
@@ -55,17 +55,17 @@
   - **Nhị Thập Bát Tú:** `183` cát vs `182` lưu ý (`50,1% / 49,9%`).
   - **12 Kiến Trừ (`Trực`):** phân bố đều `29–33` ngày mỗi Trực trong năm.
 
-## 3. Nâng Cấp Phủ Đủ 12 Tầng Bát Tự & Chiêm Sự (`strata12_ratchet --strict`)
+## 3. Nâng Cấp Phủ Đủ 12 Tầng Bát Tự & Chiêm Sự (cổng kiểm định 12 tầng)
 
-- **kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc `source_quote_zh`, `source_rule_id`, `source_wave`, `primary_source_url` cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng **`rule-tsuh-09`** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, `PUBLIC-DOMAIN`) → **`23` chuyên khảo / `23` thẻ** (tổng gói `W-STRATA-01`: **`24`**).
-- **kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + AST + SVG `image_schema`** đào sâu 4 quy luật lõi sẵn có (`rule-lh-02`, `rule-dich-01`, `rule-km-01`, `rule-cd-01` → `89` thẻ phủ `83` `source_rule_id` duy nhất, `16` chuyên khảo; tổng gói `W-STRATA-03`: **`20` / `93` thẻ**).
-- **Cổng giữ đích:** `strata12-ratchet --strict` → **`ĐẠT | packs=9 | diamond=140/140 | cards=202 | schools=12/12`**.
+- **Kho quy luật Bát Tự (tầng trích dẫn gốc):** bổ sung trích dẫn gốc nguyên văn chữ Hán, mã quy luật gốc, đợt trích xuất và liên kết nguồn gốc cho đủ `21` thẻ quy luật cũ + biên dịch mới trọn vẹn 12 tầng **`rule-tsuh-09`** (*Nhật Chủ – Nguyệt Lệnh Đề Cương – Trung Hòa*, `Uyên Hải Tử Bình`, `PUBLIC-DOMAIN`) → **`23` chuyên khảo / `23` thẻ** (tổng gói Bát Tự: **`24`**).
+- **Kho quy luật Chiêm Sự (tầng trích dẫn gốc):** bổ sung **`4` chuyên khảo sâu 12 tầng + AST + SVG sơ đồ hình học** đào sâu 4 quy luật lõi sẵn có (`rule-lh-02`, `rule-dich-01`, `rule-km-01`, `rule-cd-01` → `89` thẻ phủ `83` mã quy luật gốc duy nhất, `16` chuyên khảo; tổng gói Chiêm Sự: **`20` / `93` thẻ**).
+- **Cổng giữ đích:** Cổng kiểm định 12 tầng → **`ĐẠT | packs=9 | diamond=140/140 | cards=202 | schools=12/12`**.
 
 ## 4. Bảng Phân Loại 3 Cột
 
-| 1. Đã chứng minh chắc chắn (`TIER_A`) | 2. Quy ước truyền thống tham khảo (`TIER_C`) | 3. Mê lầm / ngộ nhận cần tránh |
+| 1. Đã chứng minh chắc chắn (tầng chứng minh) | 2. Quy ước truyền thống tham khảo (tầng quy ước truyền thống) | 3. Mê lầm / ngộ nhận cần tránh |
 | --- | --- | --- |
-| - Lạc Thư duy nhất (`8` ma phương `D_4`, tổng `15`, `det=360`).<br>- Bát Trạch `8×8` là nhóm XOR `Z_2^3` (`50%` cát).<br>- Hà Nội hướng Nam/Đông Nam tối ưu bức xạ & gió mùa; hướng Tây tải nhiệt cao (`6,7/100`). | - Cửu Cung Phi Tinh theo Vận/Niên/Nguyệt.<br>- Du Niên 8 sao phối phương vị.<br>- 12 Kiến Trừ, 12 Thần Hoàng/Hắc Đạo, 28 Tú (*Hiệp Kỷ Biện Phương Thư*). | - Hoảng sợ vì *Tam Nương + Nguyệt Kỵ* dù riêng hai cờ này đã chiếm **`~30%`** mỗi tháng (`38,63%` cả năm khi cộng Nguyệt Phá & Dương Công).<br>- Đặt niềm tin tuyệt đối vào kim la bàn cầm tay sát cốt thép mà không kiểm tra độ lệch từ / ranh `Không Vong`.<br>- Bóp méo vật lý khí hậu để chạy theo nhãn hướng Cát (`TIER_C`). |
+| - Lạc Thư duy nhất (`8` ma phương D₄, tổng `15`, `det=360`).<br>- Bát Trạch `8×8` là nhóm XOR Z₂³ (`50%` cát).<br>- Hà Nội hướng Nam/Đông Nam tối ưu bức xạ & gió mùa; hướng Tây tải nhiệt cao (`6,7/100`). | - Cửu Cung Phi Tinh theo Vận/Niên/Nguyệt.<br>- Du Niên 8 sao phối phương vị.<br>- 12 Kiến Trừ, 12 Thần Hoàng/Hắc Đạo, 28 Tú (*Hiệp Kỷ Biện Phương Thư*). | - Hoảng sợ vì *Tam Nương + Nguyệt Kỵ* dù riêng hai cờ này đã chiếm **`~30%`** mỗi tháng (`38,63%` cả năm khi cộng Nguyệt Phá & Dương Công).<br>- Đặt niềm tin tuyệt đối vào kim la bàn cầm tay sát cốt thép mà không kiểm tra độ lệch từ / ranh `Không Vong`.<br>- Bóp méo vật lý khí hậu để chạy theo nhãn hướng Cát (tầng quy ước truyền thống). |
 
 
 # Chương 2 — Giải Phẫu Đại Tam Nguyên 180 Năm Phi Tinh & Nhị Ngũ Giao Gia
