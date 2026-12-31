@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from "vue";
+import { foldVi } from "./foldVi.js";
 
 const props = defineProps({
   monographs: {
@@ -164,11 +165,11 @@ function parseInlineMarkdown(raw, bold = false, italic = false) {
 }
 
 const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase();
+  const q = foldVi(query.value);
   return props.monographs.filter((m) => {
     if (activeGroup.value !== "all" && groupOf(m.slug) !== activeGroup.value) return false;
     if (!q) return true;
-    const hay = `${m.title_vi || ""} ${m.title_zh || ""} ${m.summary_vi || ""} ${m.source_quote_zh || ""}`.toLowerCase();
+    const hay = foldVi(`${m.title_vi || ""} ${m.title_zh || ""} ${m.summary_vi || ""} ${m.source_quote_zh || ""}`);
     return hay.includes(q);
   });
 });
@@ -207,13 +208,13 @@ function pillarCount(pillarId) {
 
 const filteredChapters = computed(() => {
   const all = bookData.value?.chapters || [];
-  const q = bookQuery.value.trim().toLowerCase();
+  const q = foldVi(bookQuery.value);
   return all.filter((c) => {
     if (bookTradition.value !== "all" && c.tradition !== bookTradition.value) return false;
     if (selectedBookId.value && c.book_id !== selectedBookId.value) return false;
     if (!pillarMatches(c, bookPillar.value)) return false;
     if (!q) return true;
-    return chapterHaystack(c).toLowerCase().includes(q);
+    return foldVi(chapterHaystack(c)).includes(q);
   });
 });
 
