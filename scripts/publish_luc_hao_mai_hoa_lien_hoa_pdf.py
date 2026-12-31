@@ -32,7 +32,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v1.0
 
 | Chuyên đề | Số đo thực chứng tiêu biểu | Ý nghĩa cho người đọc |
 | --- | --- | --- |
-| **1. Vá lỗi P0 gieo 3 đồng xu Lục Hào** | Trước vá: `0,0%` hào động, chỉ `2/64` quẻ; sau vá `SHA-256`: `12,51% : 37,52% : 37,45% : 12,52%` (`82,83%` động, `64/64` quẻ) | Khôi phục trọn động lực biến hào và khớp `500/500` Kinh Phòng Nạp Giáp. |
+| **1. Vá lỗi nghiêm trọng gieo 3 đồng xu Lục Hào** | Trước vá: `0,0%` hào động, chỉ `2/64` quẻ; sau vá `SHA-256`: `12,51% : 37,52% : 37,45% : 12,52%` (`82,83%` động, `64/64` quẻ) | Khôi phục trọn động lực biến hào và khớp `500/500` Kinh Phòng Nạp Giáp. |
 | **2. Đồng đều chi vs lệch Lục Thân** | `12/12` Địa Chi đều tuyệt đối (`32/384`, `χ² = 0,0000`); nhưng *Huynh Đệ* `92` gấp **`1,59×`** *Tử Tôn* `58` | *Thế/Ứng* chuẩn không trùng (`0/64`), nhưng cần đọc kèm *Phục Thần* (`44/64 = 68,75%` quẻ thiếu ít nhất `1` Lục Thân). |
 | **3. Tỷ lệ nền Tuần Không (`3.840` bàn)** | Ít nhất `1` hào gặp Không **`79,69%`** (`3.060/3.840`); *Thế* hoặc *Ứng* gặp Không **`16,67%`** mỗi loại; cả hai **`2,08%`** | Gặp *Tuần Không* là nền cấu trúc bình thường, không phải dấu hiệu hiếm hay đặc biệt xấu. |
 | **4. Định lý hút Hỗ Quái & `7/16` Du/Quy Hồn** | `64 → 16 → 4` (`2` điểm bất động *Khôn/Kiền* + `1` chu trình *Ký Tế ↔ Vị Tế*); vá `7/16` quẻ *Du/Quy Hồn* sai | Mai Hoa có độ nghiêng tích cực nền **`60,94%`** (`234/384`), gấp `3,00×` nhãn *HUNG* (`20,31%`). |
@@ -169,11 +169,20 @@ def _clean_reader_pass(md: str) -> str:
             ("(`LienHoaPanel.vue`)", "(giao diện Liên Hoa trên web)"),
             ("`luan_su.py` / `luan_su_deeper.py`", "bộ câu luận sự Liên Hoa"),
             ("`jingfang.py`", "quy tắc Bát Cung Kinh Phòng"),
+            ("ứng kỳ `timing.py`", "bộ ứng kỳ"),
             ("`timing.py`", "bộ ứng kỳ"),
             ("`cast_luc_hao()`", "bộ gieo Lục Hào"),
             ("`cast_lien_hoa(...)`", "bộ gieo Liên Hoa"),
             ("`la_que_ngang_nhau()`", "phép nhận diện quẻ ngang nhau"),
             ("`QUE_NGANG_NHAU`", "bảng quẻ ngang nhau"),
+            (" (`ls.marriage`)", ""),
+            (" (`ls.wealth`)", ""),
+            (" (`ls.health`)", ""),
+            (" (`ls.travel`)", ""),
+            (" (`lsd.children`)", ""),
+            (" (`lsd.study`)", ""),
+            (" (`lsd.career`)", ""),
+            (" (`lsd.lawsuit`)", ""),
             ("`ls.marriage`", "mục Hôn nhân"),
             ("`ls.wealth`", "mục Tài lộc"),
             ("`ls.health`", "mục Sức khỏe"),
@@ -185,6 +194,7 @@ def _clean_reader_pass(md: str) -> str:
             ("`both_ta`", "điều kiện cả hai cùng mang nhãn chủ"),
             ("`PUBLIC-DOMAIN`", "phạm vi công cộng"),
             ("`0-LLM`", "không dùng mô hình sinh chữ"),
+            ("**tỷ lệ nền** (`base rate`)", "**tỷ lệ nền**"),
             ("(`base rate`)", "(tỷ lệ nền)"),
             ("`ADR-0040`", "quy ước đổi giờ lịch sử"),
             ("`LCG % 2`", "bộ sinh số giả ngẫu nhiên cũ"),
@@ -202,12 +212,15 @@ def _clean_reader_pass(md: str) -> str:
             ("`if menh_lt == \"TA\" and truoc_menh == \"TA\":`", "nếu cả cung Mệnh lẫn cung trước Mệnh đều mang nhãn chủ:"),
             ("`truoc_menh`", "cung trước Mệnh"),
             ("`menh_lt`", "cung Mệnh"),
+            ("cùng phía `ta_side`", "cùng phía chủ"),
             ("`ta_side`", "phía chủ"),
             ("`luan_su_deeper`", "nhóm mở rộng"),
             ("`luan_su`", "nhóm cơ bản"),
             ("(P + T) ≡ initial_hao (mod 2)", "(P + T) cùng chẵn–lẻ với hào khởi đầu"),
             ("(upper_num + lower_num) % 2 == hao % 2", "(Thượng + Hạ) cùng chẵn–lẻ với hào động"),
             ("**chu kỳ đúng `2`**", "**chu kỳ đúng 2**"),
+            ("`mai_hoa_env.py`", "bộ lịch Mai Hoa"),
+            ("mai_hoa_env.py", "bộ lịch Mai Hoa"),
             ("`mai_hoa_env`", "bộ lịch Mai Hoa"),
             ("mai_hoa_env", "bộ lịch Mai Hoa"),
             ("day_branch", "chi ngày"),
@@ -216,6 +229,10 @@ def _clean_reader_pass(md: str) -> str:
         ):
             ln = ln.replace(src_tok, dst_tok)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|vue)\b", r"\1", ln)
+        ln = ln.replace("tỷ lệ nền (tỷ lệ nền)", "tỷ lệ nền")
+        ln = ln.replace("cùng phía phía chủ", "cùng phía chủ")
+        ln = ln.replace("ứng kỳ bộ ứng kỳ", "bộ ứng kỳ")
+        ln = ln.replace("bộ sinh bộ sinh", "bộ sinh")
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)
         ln = ln.replace("**LỖI P0:**", "**Lỗi nghiêm trọng (đã xử lý):**")
         ln = ln.replace("**ĐÃ DIỆT P0:**", "**Đã khắc phục (nghiêm trọng):**")

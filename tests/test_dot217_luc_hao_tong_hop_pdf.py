@@ -23,8 +23,9 @@ def test_luc_hao_tong_hop_manifest_and_pdf() -> None:
     assert PDF_PATH.exists() and PDF_PATH.stat().st_size > 100_000
 
     for tok in ("$", "***", "ADR-", "Iron Rule", "PUBLIC-DOMAIN", "dân số", "/Users/", "/private/",
-                "day_branch", "mai_hoa_env", "truoc_menh", "ta_side", "number_right_hand", "luan_su_deeper"):
-        assert tok not in content, f"Rò chuỗi nội bộ trong content.md: {tok}"
+                "day_branch", "mai_hoa_env", "truoc_menh", "ta_side", "number_right_hand", "luan_su_deeper",
+                ".py", ".json", ".vue", "lỗi P0", "tỷ lệ nền (tỷ lệ nền)", "phía phía", "ứng kỳ bộ ứng kỳ", "bộ sinh bộ sinh", "(mục "):
+        assert tok not in content, f"Rò chuỗi nội bộ/lặp từ trong content.md: {tok}"
     for i, ln in enumerate(content.splitlines(), 1):
         s = re.sub(r"`[^`]*`", "", ln)
         assert s.count("`") == 0, f"Dấu backtick lẻ ở dòng {i}"

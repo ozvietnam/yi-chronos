@@ -10,7 +10,7 @@
 
 | Chuyên đề | Số đo thực chứng tiêu biểu | Ý nghĩa cho người đọc |
 | --- | --- | --- |
-| **1. Vá lỗi P0 gieo 3 đồng xu Lục Hào** | Trước vá: `0,0%` hào động, chỉ `2/64` quẻ; sau vá `SHA-256`: `12,51% : 37,52% : 37,45% : 12,52%` (`82,83%` động, `64/64` quẻ) | Khôi phục trọn động lực biến hào và khớp `500/500` Kinh Phòng Nạp Giáp. |
+| **1. Vá lỗi nghiêm trọng gieo 3 đồng xu Lục Hào** | Trước vá: `0,0%` hào động, chỉ `2/64` quẻ; sau vá `SHA-256`: `12,51% : 37,52% : 37,45% : 12,52%` (`82,83%` động, `64/64` quẻ) | Khôi phục trọn động lực biến hào và khớp `500/500` Kinh Phòng Nạp Giáp. |
 | **2. Đồng đều chi vs lệch Lục Thân** | `12/12` Địa Chi đều tuyệt đối (`32/384`, `χ² = 0,0000`); nhưng *Huynh Đệ* `92` gấp **`1,59×`** *Tử Tôn* `58` | *Thế/Ứng* chuẩn không trùng (`0/64`), nhưng cần đọc kèm *Phục Thần* (`44/64 = 68,75%` quẻ thiếu ít nhất `1` Lục Thân). |
 | **3. Tỷ lệ nền Tuần Không (`3.840` bàn)** | Ít nhất `1` hào gặp Không **`79,69%`** (`3.060/3.840`); *Thế* hoặc *Ứng* gặp Không **`16,67%`** mỗi loại; cả hai **`2,08%`** | Gặp *Tuần Không* là nền cấu trúc bình thường, không phải dấu hiệu hiếm hay đặc biệt xấu. |
 | **4. Định lý hút Hỗ Quái & `7/16` Du/Quy Hồn** | `64 → 16 → 4` (`2` điểm bất động *Khôn/Kiền* + `1` chu trình *Ký Tế ↔ Vị Tế*); vá `7/16` quẻ *Du/Quy Hồn* sai | Mai Hoa có độ nghiêng tích cực nền **`60,94%`** (`234/384`), gấp `3,00×` nhãn *HUNG* (`20,31%`). |
@@ -43,12 +43,12 @@
 | Sai lệch `Thế/Ứng` gán cứng `(3, 6)` | **`48 / 64` quẻ (`75,00%`)** | **`0 / 64`** (`500/500` khớp Kinh Phòng) | Nối vị trí *Thế / Ứng* Kinh Phòng |
 | `Nạp Giáp` & `Lục thân` trên danh sách 6 hào | Gắn theo chi ngày | **`500 / 500` khớp Kinh Phòng** | Đủ thiên can, địa chi, ngũ hành và lục thân theo hành cung |
 
-- **Gốc lỗi nghiêm trọng đã diệt:** bộ gieo 3 đồng xu cũ dùng phép lấy bit chẵn–lẻ thấp nhất trên bộ sinh bộ sinh số cũ theo mô-đun 2³² (định lý Knuth: bit thấp nhất luôn có **chu kỳ đúng 2** `0,1,0,1,...`), khiến 3 đồng xu luôn cộng thành `7` hoặc `8` — **triệt tiêu 100% hào động và khóa chết 62/64 quẻ trên trang thật!**
+- **Gốc lỗi nghiêm trọng đã diệt:** bộ gieo 3 đồng xu cũ dùng phép lấy bit chẵn–lẻ thấp nhất trên bộ sinh số cũ theo mô-đun 2³² (định lý Knuth: bit thấp nhất luôn có **chu kỳ đúng 2** `0,1,0,1,...`), khiến 3 đồng xu luôn cộng thành `7` hoặc `8` — **triệt tiêu 100% hào động và khóa chết 62/64 quẻ trên trang thật!**
 
 ## 2. Mai Hoa & Liên Hoa
 
 - **Mai Hoa (bộ lịch Mai Hoa và bảng Thể–Dụng):**
-  - Chuyển `bộ lịch Mai Hoa.py` sang năm **Lập Xuân (mốc Lập Xuân)** + tháng/ngày **âm lịch thống nhất qua lịch âm thiên văn thống nhất** (tự cuộn +1 ngày ở giờ Tý sớm `23:00–23:59`, đi qua quy tắc đổi giờ lịch sử).
+  - Chuyển bộ lịch Mai Hoa sang năm **Lập Xuân (mốc Lập Xuân)** + tháng/ngày **âm lịch thống nhất qua lịch âm thiên văn thống nhất** (tự cuộn +1 ngày ở giờ Tý sớm `23:00–23:59`, đi qua quy tắc đổi giờ lịch sử).
   - Sửa lỗi gõ OCR `"Bốc"` → **`"Bác"`** (*Sơn Địa Bác*, Cấn/Khôn = Thổ/Thổ) trong bảng quẻ ngang nhau (`14` quẻ ngang nhau trên `64` cặp `8×8`: Ngang nhau `14`, Dụng khắc Thể `13`, Thể khắc Dụng `13`, Thể sinh Dụng `12`, Dụng sinh Thể `12`).
 - **Liên Hoa (bộ lập chuỗi Liên Hoa):**
   - Ràng buộc chẵn-lẻ `(P + T) cùng chẵn–lẻ với hào khởi đầu` giới hạn đúng **`192`** cấu hình khả thi (phân bố đều tuyệt đối: số đợt: 1 đợt (64), 2 đợt (64), 3 đợt (64), số không–thời sự: 5 (64), 9 (64), 13 (64)), **`192 / 192 = 100,00%`** hoàn thành chuỗi độn.
@@ -57,7 +57,7 @@
 
 | 1. Đã chứng minh chắc chắn | 2. Giả thuyết mở | 3. Lỗi đã diệt / Mê lầm bỏ |
 | --- | --- | --- |
-| - `SHA-256` khôi phục chuẩn `3:3:1:1` (`±0,00055`), `64/64` quẻ chính, `4.096/4.096` khả thi.<br>- Kinh Phòng `Thế/Ứng` & `Nạp Giáp` khớp `500/500`.<br>- Liên Hoa cân bằng tuyệt đối `64/64/64` trên `192` đầu vào. | - Kiểm định mù `N = 100` câu hỏi/sự kiện có mốc thời gian thật cho ứng kỳ bộ ứng kỳ (`H0`: không vượt ngẫu nhiên). | - **Đã khắc phục (nghiêm trọng):** bộ sinh số giả ngẫu nhiên cũ chu kỳ `2` (`2/64` quẻ, `0%` hào động).<br>- **Đã khắc phục (quan trọng):** gán cứng `Thế=3/Ứng=6` (`75%` sai) & chi ngày thay `Nạp Giáp`.<br>- **ĐÃ SỬA:** `"Bốc" → "Bác"` & lịch dương → âm lịch Lập Xuân `bộ lịch Mai Hoa.py`. |
+| - `SHA-256` khôi phục chuẩn `3:3:1:1` (`±0,00055`), `64/64` quẻ chính, `4.096/4.096` khả thi.<br>- Kinh Phòng `Thế/Ứng` & `Nạp Giáp` khớp `500/500`.<br>- Liên Hoa cân bằng tuyệt đối `64/64/64` trên `192` đầu vào. | - Kiểm định mù `N = 100` câu hỏi/sự kiện có mốc thời gian thật cho bộ ứng kỳ (`H0`: không vượt ngẫu nhiên). | - **Đã khắc phục (nghiêm trọng):** bộ sinh số giả ngẫu nhiên cũ chu kỳ `2` (`2/64` quẻ, `0%` hào động).<br>- **Đã khắc phục (quan trọng):** gán cứng `Thế=3/Ứng=6` (`75%` sai) & chi ngày thay `Nạp Giáp`.<br>- **ĐÃ SỬA:** `"Bốc" → "Bác"` & lịch dương → âm lịch Lập Xuân bộ lịch Mai Hoa. |
 
 
 
@@ -162,7 +162,7 @@ Lấy `H(b₅b₄b₃b₂b₁b₀) = b₄b₃b₂b₃b₂b₁`:
 
 - **Kỳ đo thực nghiệm:** `12/2026`
 - **Phương pháp:** Tái lập tất định 100% từ lưới số gieo tay và các bộ số liệu thực nghiệm.
-- **Ranh giới nhận thức:** Báo cáo chỉ đo các **bất biến toán học nội tại**, **nhánh mã chết**, và **tỷ lệ nền** (tỷ lệ nền) của động cơ bộ tính Liên Hoa đang gắn trên giao diện Liên Hoa trên web; tuyệt đối không coi đây là bằng chứng thực nghiệm ngoài đời.
+- **Ranh giới nhận thức:** Báo cáo chỉ đo các **bất biến toán học nội tại**, **nhánh mã chết**, và **tỷ lệ nền** của động cơ bộ tính Liên Hoa đang gắn trên giao diện Liên Hoa trên web; tuyệt đối không coi đây là bằng chứng thực nghiệm ngoài đời.
 
 ---
 
@@ -183,7 +183,7 @@ Trong nhánh luận sự hôn nhân, nhánh:
 
 - nếu cả cung Mệnh lẫn cung trước Mệnh đều mang nhãn chủ: trả nhãn `"Độc thân / tu hành"`.
 
-Tuy nhiên quy tắc gán nhãn không–thời sự **chỉ gán `"TA"`** cho nửa *Hổ Quái* cùng phía phía chủ. Nửa đối diện (cung trước Mệnh) **không bao giờ mang nhãn `"TA"`** (`0/192` gieo tay và `0/384` toán học), nên nhánh `"Độc thân / tu hành"` xuất hiện **`0` lần** trên cả hai giới `nam` / `nữ`.
+Tuy nhiên quy tắc gán nhãn không–thời sự **chỉ gán `"TA"`** cho nửa *Hổ Quái* cùng phía chủ. Nửa đối diện (cung trước Mệnh) **không bao giờ mang nhãn `"TA"`** (`0/192` gieo tay và `0/384` toán học), nên nhánh `"Độc thân / tu hành"` xuất hiện **`0` lần** trên cả hai giới `nam` / `nữ`.
 
 ---
 
@@ -209,16 +209,16 @@ Toàn bộ `10` lĩnh vực (`6` mục nhóm cơ bản + `4` mục nhóm mở r�
 
 | Lĩnh vực | Nhãn xuất hiện nhiều / đáng chú ý | Số lượng / `192` | Tỷ lệ |
 | --- | --- | ---: | ---: |
-| **Hôn nhân (mục Hôn nhân)** | `Bất thành / bất thường` | **`101`** | **`52,60%`** |
-| **Hôn nhân (mục Hôn nhân)** | `Thành — hợp cách` / `có sự bất ngờ` | `62` / `29` | `32,29%` / `15,10%` |
-| **Tài lộc (mục Tài lộc)** | `Có thu nhập nhưng có hao` | **`100`** | **`52,08%`** |
-| **Tài lộc (mục Tài lộc)** | `Hao nhiều` + `Hao tổn / khốn cùng` | `18 + 14 = 32` | `16,67%` |
-| **Con cái (mục Con cái)** | `Hiếm con / muộn con` | **`62`** | **`32,29%`** |
-| **Học vấn (mục Học vấn)** | `Học vấn hạn chế` / `Trung bình` / `Tốt` | `62` / `84` / `46` | `32,29%` / `43,75%` / `23,96%` |
-| **Sức khỏe (mục Sức khỏe)** | `Bệnh nặng, ít cơ may` / `Trung tính` | **`28`** / `147` | **`14,58%`** / `76,56%` |
-| **Xuất hành (mục Xuất hành)** | `Hiểm nguy` / `An toàn` / `Có lợi có hại` | `44` / `44` / `86` | `22,92%` / `22,92%` / `44,79%` |
-| **Sự nghiệp (mục Sự nghiệp)** | `Bình thường` / `Cùng tốt` | `104` / `28` | `54,17%` / `14,58%` |
-| **Kiện tụng (mục Kiện tụng)** | `Có thể có kiện, quý nhân hỗ trợ` / `Rủi ro` | `86` / `28` | `44,79%` / `14,58%` |
+| **Hôn nhân** | `Bất thành / bất thường` | **`101`** | **`52,60%`** |
+| **Hôn nhân** | `Thành — hợp cách` / `có sự bất ngờ` | `62` / `29` | `32,29%` / `15,10%` |
+| **Tài lộc** | `Có thu nhập nhưng có hao` | **`100`** | **`52,08%`** |
+| **Tài lộc** | `Hao nhiều` + `Hao tổn / khốn cùng` | `18 + 14 = 32` | `16,67%` |
+| **Con cái** | `Hiếm con / muộn con` | **`62`** | **`32,29%`** |
+| **Học vấn** | `Học vấn hạn chế` / `Trung bình` / `Tốt` | `62` / `84` / `46` | `32,29%` / `43,75%` / `23,96%` |
+| **Sức khỏe** | `Bệnh nặng, ít cơ may` / `Trung tính` | **`28`** / `147` | **`14,58%`** / `76,56%` |
+| **Xuất hành** | `Hiểm nguy` / `An toàn` / `Có lợi có hại` | `44` / `44` / `86` | `22,92%` / `22,92%` / `44,79%` |
+| **Sự nghiệp** | `Bình thường` / `Cùng tốt` | `104` / `28` | `54,17%` / `14,58%` |
+| **Kiện tụng** | `Có thể có kiện, quý nhân hỗ trợ` / `Rủi ro` | `86` / `28` | `44,79%` / `14,58%` |
 
 ---
 
