@@ -41,7 +41,7 @@ Nửa sau **Chương 1** kết nối thao tác **Sơ Tứ (đếm 4)** với **h
 - **Cơ Chế Giải Phẫu Bàn Tay Khi «Quy Kỳ Ư Lặc»:**
 - *Thuyết Văn Giải Tự* giảng *Sơ* là đếm mà giữ trong tay; theo lệ *Nhân Đạo Thượng Hữu (tay phải chủ dùng)*, tay phải đếm từng bó 4 của phần trái trước, nhét số dư 1 đến 4 vào kẽ giữa **ngón áp út và ngón giữa bàn tay trái** (*Lặc — như đá có mạch khía*), rồi mới cầm bó phải đếm 4 và nhét dư vào kẽ giữa **ngón giữa và ngón trỏ** (*Tái Lặc*). Nếu lười chỉ đếm một tay trái rồi đoán tay phải thì phạm luật thiếu Tái Lặc!
 - **Giải Phương Trình «Ngũ Tuế Tái Nhuận» (Vì Sao 1 Biến Lại Ví 5 Năm Hai Tháng Nhuận):**
-- Lịch cổ tính 1 năm tiết khí là **365 ngày + 235/940 ngày** (365,25 ngày), còn 12 tháng âm lịch *(Tuế Sóc)* chỉ có **354 ngày + 348/940 ngày** → mỗi năm dư ra **10 ngày + 827/940 ngày** *(mỗi tháng dư 852 phần kém một chút)*.
+- Lịch cổ tính 1 năm tiết khí là **365 ngày + 235/940 ngày** (365,25 ngày), còn 12 tháng âm lịch *(Tuế Sóc)* chỉ có **354 ngày + 348/940 ngày** → mỗi năm dư ra **10 ngày + 827/940 ngày** *(10.227 / 12 = 852,25 phần — tức mỗi tháng dư 852 phần hơn một chút)*.
 - Sau **32 tháng + 4/7 tháng**, phần dư tích lũy đúng **29 ngày + 499/940 ngày** (*một tháng hợp sóc*) thành **1 Nhuận**; qua thêm 32 + 4/7 tháng nữa (tổng 65 + 1/7 tháng) thành **Nhuận thứ hai**!
 - Tính trọn **1 Chương (19 năm)** khớp lại ngày Đông Chí trùng Sóc: có **7 lần nhuận** đặt vào năm **3 · 6 · 9 · 11 · 14 · 17 · 19** — trong đó **5 lần cách 3 năm** và **2 lần cách 2 năm** *(tức tại năm thứ 11 và 19 ứng đúng hai lần nhuận dồn trong 5 năm = Ngũ Tuế Tái Nhuận)*!
 - Một **Biến** gồm **5 bước (1 Quải + 2 Lặc + 2 Sơ)** ứng đúng chuỗi **1 Tuế → 2 Tuế → 3 Tuế (Nhuận 1) → 4 Tuế → 5 Tuế (Nhuận 2 = Tái Nhuận)**! Sau khi kết thúc đủ *Tứ Doanh* thành 1 Biến, lại gom phần chính còn lại làm biến kế (**Tái Lặc nhi hậu Quải**), đi trọn **18 Biến** thành 6 hào **4.096 Quẻ Biến**!
@@ -144,7 +144,7 @@ Kết thúc bộ **Phệ Tông**, Triệu Nhữ Môi lập bản **Phệ Tông T
 | **Gốc Số 50 (Đại Diễn)** | Diễn từ **5 → 10 (Tiểu Diễn) → 50 (Đại Diễn)**; khác **Tích 55** & **Vạn Vật 11.520** | Nhóm cộng trừ gượng *55−5*, lấy tuổi *100 năm chia đôi* (*Trần Đoàn*), hay *48+2* |
 | **Vì Sao Dùng 49 Cây** | Chỉ **49** mới cho đủ **12 (9) · 4 (6) · 20 (7) · 28 (8)**; dùng 50 mất hẳn số 6! | Nhóm tự bịa cây 1 là *Bắc Thần / Thái Cực* trong khi chia mù không nhận ra cây 1 |
 | **Thao Tác Quải & Tái Lặc** | Đủ **Tứ Doanh** ở cả 3 biến (*Phân Nhị · Quải Nhất · Sơ Tứ · Quy Kỳ Ư Lặc*) | **Quách Ung / Trình Đại Xương** bỏ Quải biến 2–3 làm 6 tụt xuống 1/64 (27:27:9:1) |
-| **Tỷ Lệ Âm Dương Cỏ Thi** | Giữ tự nhiên **12 : 4 : 20 : 28** *(Dương 32 = Âm 32; Lão 16, Thiếu 48; 11.520 sách)* | **Dương Trung Phụ** ép về 8 : 8 : 24 : 24 bằng cách bỏ Quải Nhất và chế kỳ 1-2 |
+| **Tỷ Lệ Âm Dương Cỏ Thi** | Giữ tự nhiên **12 : 4 : 20 : 28** *(Dương 32 = Âm 32; Lão 16, Thiếu 48; 11.520 sách)* | **Dương Trung Phụ** ép về 8 : 8 : 24 : 24 bằng cách dùng 49 cây nhưng đảo thứ tự Quải Lặc và chế kỳ 1-2 |
 | **Ký Hiệu & Số Quẻ** | **9–6–7–8** định **Hào**, vẽ **Bản Quái + Chi Quái** để đọc Hỗ Thể & Thoán Từ | **Hỏa Châu Lâm** vẽ 1 quẻ ném tiền *□ ✕ — --*; **Lâm Chí** chốt quẻ khi mới xong 1 biến |
 | **Chuẩn Đoán Tả Truyện** | Dùng Thoán, Hào, Tượng, Trinh Hối linh hoạt theo ngữ cảnh; hiểu đúng **Đắc Bát / Giai Bát** | Công thức 7 tầng cứng nhắc của **Sa Tùy Trình Quýnh** và **Dịch Số Đại Lược** |
 

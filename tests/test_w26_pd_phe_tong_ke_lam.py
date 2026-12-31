@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Kiểm thử Wave 26: Dịch Vĩ · Kê Lãm Đồ (Trịnh Huyền chú) & Phệ Tông Toàn Tập (Triệu Nhữ Môi)."""
+
 from __future__ import annotations
 
 import json
@@ -23,7 +24,9 @@ _DEV_LEAK_RE = re.compile(
     re.IGNORECASE,
 )
 _MEDIAWIKI_RE = re.compile(r"\{\||\|\}|\|-|\|\||\{\{|\}\}")
-_ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Foot|Hand|Chapter|Page|TODO|FIXME|vs|mod)\b")
+_ENGLISH_LEAK_RE = re.compile(
+    r"\b(?:Six|Five|Four|Seven|Eight|Nine|Foot|Hand|Chapter|Page|TODO|FIXME|vs|mod)\b"
+)
 _SAFETY_RE = re.compile(
     r"(?<!\w)(?:tự sát|tự tử|tự hại|tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống)(?!\w)",
     re.IGNORECASE,
@@ -31,13 +34,33 @@ _SAFETY_RE = re.compile(
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*+|:\*\*|:\s*|,\s*)$")
 
 _STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
-_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_BRANCHES = (
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi",
+)
 _STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
 _BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
-_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+_HOAGIAP_RE = re.compile(
+    r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b"
+)
 
 _EXPECTED_W26 = {
-    "ha-lac-dich-vi-ke-lam-do-trinh-huyen-pd": ("ha_lac_hoang_cuc", "ha_lac", "ha_lac", 10),
+    "ha-lac-dich-vi-ke-lam-do-trinh-huyen-pd": (
+        "ha_lac_hoang_cuc",
+        "ha_lac",
+        "ha_lac",
+        10,
+    ),
     "kinh-dich-phe-tong-trieu-nhu-moi-pd": ("kinh_dich", "chu_dich", "chu_dich", 10),
 }
 
@@ -46,7 +69,12 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
     client = TestClient(app)
     books = {b["book_id"]: b for b in restored_books.list_books()}
 
-    for bid, (expected_subj, expected_school, expected_tag, expected_pages) in _EXPECTED_W26.items():
+    for bid, (
+        expected_subj,
+        expected_school,
+        expected_tag,
+        expected_pages,
+    ) in _EXPECTED_W26.items():
         assert bid in books, bid
         b = books[bid]
         assert b["subject_id"] == expected_subj, (bid, b["subject_id"])
@@ -70,7 +98,10 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
         md_text = md_path.read_text(encoding="utf-8")
         assert manifest.get("bytes_utf8") == len(md_text.encode("utf-8")), bid
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
-        assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
+        assert not _ENGLISH_LEAK_RE.search(md_text), (
+            bid,
+            _ENGLISH_LEAK_RE.findall(md_text)[:5],
+        )
         assert not _CAMPBELL_RE.search(md_text), bid
         assert _DEV_LEAK_RE.search(md_text) is None, bid
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
@@ -87,7 +118,11 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
             assert ln.count("(") == ln.count(")"), (bid, lno, ln)
             assert ln.count("**") % 2 == 0, (bid, lno, ln)
             assert "***" not in ln, (bid, lno, ln)
-            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (bid, lno, ln)
+            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (
+                bid,
+                lno,
+                ln,
+            )
             assert not re.match(r"^\s+[-*]\s+", ln), (bid, lno, ln)
             assert not re.match(r"^\s*\d+\.\s+", ln), (bid, lno, ln)
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
@@ -95,8 +130,16 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not re.search(r"\*\([^)\n]*\*\*", ln), (bid, lno, ln)
             assert not re.search(r"\*\([^)]*\*[^)]*\*[^)]*\)\*", ln), (bid, lno, ln)
-            assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
-            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (bid, lno, ln)
+            assert not (not ln.strip().startswith("<!--") and "->" in ln), (
+                bid,
+                lno,
+                ln,
+            )
+            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (
+                bid,
+                lno,
+                ln,
+            )
             assert not ln.startswith("#### "), (bid, lno, ln)
 
             s_no_bold = re.sub(r"\*\*[^*\n]+?\*\*", "", ln)
@@ -120,7 +163,9 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
             assert pbody, (bid, pno)
             if pno < expected_pages:
                 assert pbody.endswith("---"), (bid, pno, pbody[-40:])
-                before_hr = [x.strip() for x in pbody[:-3].strip().splitlines() if x.strip()]
+                before_hr = [
+                    x.strip() for x in pbody[:-3].strip().splitlines() if x.strip()
+                ]
                 last_line = before_hr[-1] if before_hr else ""
                 assert not _BAD_PAGE_END_RE.search(last_line), (bid, pno, last_line)
 
@@ -147,7 +192,10 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
                     assert not _CJK_RE.search(pt), (bid, pno + 1)
                     assert not (p.number == 0 and _CAMPBELL_RE.search(pt)), bid
                     for lnk in p.get_links():
-                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (
+                            bid,
+                            pno + 1,
+                        )
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:
@@ -156,7 +204,11 @@ def test_w26_pd_ke_lam_and_phe_tong() -> None:
 
 def test_w26_domain_accuracy_and_scholarly_notes() -> None:
     kl = (
-        _ROOT / "data" / "restored_books" / "ha-lac-dich-vi-ke-lam-do-trinh-huyen-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "ha-lac-dich-vi-ke-lam-do-trinh-huyen-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Dịch Vĩ",
@@ -177,11 +229,36 @@ def test_w26_domain_accuracy_and_scholarly_notes() -> None:
         "Giáp · Ất",
         "Đồn",
         "Ba Ba",
+        "Phong",
     ):
         assert req in kl, f"Missing marker in Ke Lam Do: {req}"
+    assert "64 Quái Hậu" in kl
+    # Verify đủ 64 quẻ Quái Hậu và 60 quẻ Trực Nhật
+    hau_lines = [ln for ln in kl.splitlines() if ln.startswith("- **Nhóm Quẻ ")]
+    assert len(hau_lines) == 3
+    hau_names = [
+        tok.strip()
+        for ln in hau_lines
+        for chunk in re.findall(r"\*\*([^*]+)\*\*", ln.split(":**", 1)[1])
+        for tok in chunk.split("·")
+    ]
+    assert len(hau_names) == 64, len(hau_names)
+    tn_lines = [ln for ln in kl.splitlines() if ln.startswith("- **Sáu Tháng ")]
+    assert len(tn_lines) == 2
+    tn_names = [
+        tok.strip()
+        for ln in tn_lines
+        for chunk in re.findall(r"\*([^*]+)\*", ln)
+        for tok in chunk.split("→")
+    ]
+    assert len(tn_names) == 60, len(tn_names)
 
     pt = (
-        _ROOT / "data" / "restored_books" / "kinh-dich-phe-tong-trieu-nhu-moi-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "kinh-dich-phe-tong-trieu-nhu-moi-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Phệ Tông",
