@@ -1538,6 +1538,11 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             )
         return res_payload
 
+    if not (1850 <= local_dt.year <= 2149):
+        raise HTTPException(
+            status_code=422,
+            detail="Ngày âm lịch phải nằm trong khoảng năm 1850–2149.",
+        )
     try:
         day, month, year = lunar_to_solar(
             local_dt.day,
@@ -1547,7 +1552,10 @@ def calendar_convert(request: CalendarConvertRequest) -> dict[str, object]:
             tz_offset_hours,
         )
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        msg = str(exc)
+        if "Invalid lunar leap month" in msg:
+            msg = "Tháng này không phải tháng nhuận của năm âm lịch đã chọn."
+        raise HTTPException(status_code=400, detail=msg) from exc
     converted = datetime(year, month, day, local_dt.hour, local_dt.minute, local_dt.second, tzinfo=zone)
     return {
         "source_calendar": "lunar",
@@ -6097,13 +6105,15 @@ def yi_wiki_search(
 
 
 @app.get("/api/yi-wiki/authors")
-def yi_wiki_list_authors() -> dict:
+def yi_wiki_list_authors(limit: int | None = Query(default=None, ge=1, le=200)) -> dict:
     """List toàn bộ Author trong lineage 5-tier."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
     from engine.yi_wiki.store import _clean_json_str_list, clean_public_concept_note
     s = get_store()
     authors = s.list_authors()
+    if limit is not None:
+        authors = authors[:limit]
     out = []
     for a in authors:
         out.append({
