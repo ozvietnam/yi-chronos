@@ -178,33 +178,42 @@ def test_309_owner_only_lexicon_and_nhat_ky_auth_before_422() -> None:
 
 
 def test_309_yi_wiki_works_and_guest_no_store() -> None:
+    from types import SimpleNamespace
     from unittest.mock import MagicMock, patch
 
-    fake_store = MagicMock()
-    fake_store.list_works.return_value = [
+    fake_works = [
         {"work_id": 2, "corpus_id": None, "notes": "CHỜ ANH TÌM. Cosmology + chu kỳ vũ trụ."},
         {"work_id": 6, "corpus_id": "thieu-khang-tiet-tq", "notes": "Bản TQ — Thang Hành Dịch biên soạn, 321 pages, 500 tranh."},
         {"work_id": 9, "corpus_id": "bat-tu-ha-lac-hoc-nang", "notes": "608 trang, NXB Saigon 1974."},
+        {"work_id": 18, "corpus_id": "tu_vi_tianji", "notes": "1848 trích nguyên lời; harvest Renhuai123/ziwei-doushu 2026-11-06; CC-BY-NC (phi thương mại)."},
     ]
+    fake_author = SimpleNamespace(
+        author_id=1, name_vi="A", name_zh="甲", tier_in_lineage=1, era="X",
+        birth_year=None, death_year=None, worldview_school="", bio_summary="",
+        foundational_axioms="[]", hermeneutic_style="",
+    )
+    fake_store = MagicMock()
+    fake_store.list_works.return_value = fake_works
+    fake_store.list_methods.return_value = []
     fake_store.search_concepts.return_value = []
-    fake_store.get_author.return_value = None
+    fake_store.get_author.return_value = fake_author
     with (
         patch("engine.yi_wiki.get_store", return_value=fake_store),
         patch("api.auth.get_current_user", return_value=None),
     ):
         rw = client.get("/api/yi-wiki/works")
         rs = client.get("/api/yi-wiki/search?q=tu")
-        ra = client.get("/api/yi-wiki/authors/999999")
+        ra = client.get("/api/yi-wiki/authors/1")
         rp = client.get("/api/yi-wiki/passages")
-    assert rw.status_code == 200
+    assert rw.status_code == 200 and ra.status_code == 200
     assert rw.headers.get("cache-control") == "private, no-store"
-    assert "CHỜ ANH TÌM" not in rw.text
-    assert "thieu-khang-tiet-tq" not in rw.text
-    assert "bat-tu-ha-lac-hoc-nang" not in rw.text
-    assert "Bản TQ" not in rw.text
-    assert all(w["corpus_id"] is None for w in rw.json()["works"])
-    assert "608 trang, NXB Saigon 1974." in rw.json()["works"][2]["notes"]
-    assert "Cosmology + chu kỳ vũ trụ." in rw.json()["works"][0]["notes"]
+    for body_text, works_list in ((rw.text, rw.json()["works"]), (ra.text, ra.json()["works"])):
+        for bad in ("CHỜ ANH TÌM", "thieu-khang-tiet-tq", "bat-tu-ha-lac-hoc-nang", "tu_vi_tianji", "Bản TQ", "Renhuai123", "harvest", "CC-BY-NC"):
+            assert bad not in body_text, bad
+        assert all(w["corpus_id"] is None for w in works_list)
+        assert "608 trang, NXB Saigon 1974." in works_list[2]["notes"]
+        assert "Cosmology + chu kỳ vũ trụ." in works_list[0]["notes"]
+        assert "1848 trích nguyên lời" in works_list[3]["notes"]
     for resp in (rs, ra, rp):
         assert resp.headers.get("cache-control") == "private, no-store"
         assert "Cookie" in (resp.headers.get("vary") or "")

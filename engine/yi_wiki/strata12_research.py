@@ -625,7 +625,7 @@ _COPYRIGHT_LOCK_NOTE_RE = re.compile(
 def _strip_copyright_lock_sentences(text: str) -> str:
     if not text or not _COPYRIGHT_LOCK_NOTE_RE.search(text):
         return text
-    parts = re.split(r"(?<=[.!?;。！？；])\s+", text.strip())
+    parts = re.split(r"(?<=[.!?;])\s+|(?<=[。！？；])\s*", text.strip())
     kept = [p for p in parts if not _COPYRIGHT_LOCK_NOTE_RE.search(p)]
     return " ".join(kept).strip()
 
@@ -635,11 +635,19 @@ def _sanitize_public_lexicon_entries(entries: list[dict[str, Any]]) -> list[dict
     for raw in entries:
         if any(
             _COPYRIGHT_LOCK_NOTE_RE.search(str(raw.get(k) or ""))
-            for k in ("han_co", "han_co_gian", "source_origin", "source_urn", "source_quote_zh")
+            for k in ("id", "han_co", "han_co_gian", "source_origin", "source_urn", "source_quote_zh")
         ):
             continue
         row = dict(raw)
-        for field in ("false_friend_vi", "viet_giai_nghia", "modern_bridge_vi", "thuan_viet_ngan"):
+        for field in (
+            "false_friend_vi",
+            "false_friend_zh",
+            "viet_giai_nghia",
+            "viet_han_viet",
+            "han_thuong",
+            "modern_bridge_vi",
+            "thuan_viet_ngan",
+        ):
             val = row.get(field)
             if isinstance(val, str) and _COPYRIGHT_LOCK_NOTE_RE.search(val):
                 row[field] = _strip_copyright_lock_sentences(val)

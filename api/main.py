@@ -4496,7 +4496,9 @@ _PUBLIC_WORK_INTERNAL_NOTE_RE = _re.compile(
     r"(?:CHỜ\s+ANH\s+TÌM\.?|Đã\s+restored\s+\d+/\d+\s+trang\.?|"
     r"Bản\s+TQ\s*[—-][^\n]*|64\s+quẻ\s+đã\s+deep[^\n]*|"
     r"Sách\s+chính\s+cho\s+engine[^\n]*|\(\s*school\s+[^)]+\)|"
-    r"\d+\s+pages?,\s*\d+\s+tranh\.?)",
+    r"\d+\s+pages?,\s*\d+\s+tranh\.?|"
+    r";?\s*harvest\s+[^\n;]+;?|"
+    r";?\s*CC-BY-NC[^\n;]*\.?)",
     _re.IGNORECASE,
 )
 
@@ -4509,6 +4511,8 @@ def _sanitize_public_work_row(w: dict) -> dict:
     notes = out.get("notes")
     if isinstance(notes, str):
         cleaned = _PUBLIC_WORK_INTERNAL_NOTE_RE.sub(" ", notes)
+        cleaned = _re.sub(r"\s*;\s*(?:;\s*)*", "; ", cleaned)
+        cleaned = _re.sub(r"^[\s;.,]+|[\s;]+$", "", cleaned)
         cleaned = _re.sub(r"\s{2,}", " ", cleaned).strip()
         out["notes"] = clean_public_concept_note(cleaned)
     return out
@@ -5894,11 +5898,11 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
             "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
             "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
         },
-        "works": [
-            {**w, "notes": clean_public_concept_note(w.get("notes"))}
-            if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
-            for w in s.list_works(author_id)
-        ],
+        "works": (
+            s.list_works(author_id)
+            if is_owner
+            else [_sanitize_public_work_row(w) if isinstance(w, dict) else w for w in s.list_works(author_id)]
+        ),
         "methods": s.list_methods(author_id),
         "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
