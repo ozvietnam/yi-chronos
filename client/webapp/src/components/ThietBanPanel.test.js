@@ -292,3 +292,23 @@ it("Ca 304d: hiển thị nhãn Việt cho nguon_phu_mau và ghi chú chờ dị
   expect(pdfLink?.getAttribute("target")).toBe("_blank");
   expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 });
+
+it("hiển thị lưu ý tỷ lệ nền thực chứng cho Lập Số và Khảo Khắc 60 Hoa Giáp", async () => {
+  await mountPanel();
+  const lapSoNote = host.querySelector('[data-test="thiet-ban-lap-so-base-rate"]');
+  expect(lapSoNote).toBeTruthy();
+  expect(lapSoNote.textContent).toContain("750");
+  expect(lapSoNote.textContent).toContain("1.500");
+  expect(lapSoNote.textContent).toContain("88,89%");
+  expect(lapSoNote.textContent).toContain("11,11%");
+
+  host.querySelectorAll(".tb-tabs button")[1].click();
+  await cho();
+  const kkNote = host.querySelector('[data-test="thiet-ban-kao-khac-base-rate"]');
+  expect(kkNote).toBeTruthy();
+  expect(kkNote.textContent).toContain("27/64");
+  expect(kkNote.textContent).toContain("42,19%");
+  expect(kkNote.textContent).toContain("50,00%");
+  expect(kkNote.textContent).toContain("15,97%");
+  expect(kkNote.textContent).toContain("6,25%");
+});
