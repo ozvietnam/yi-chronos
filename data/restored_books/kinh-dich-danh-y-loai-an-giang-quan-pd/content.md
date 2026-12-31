@@ -6,8 +6,8 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 # Bốn bàn tay nối tiếp tạo nên kiệt tác lâm sàng 295.995 chữ
 - **Đời 1 — Giang Quán (hoàn tất bản thảo 1549):** Vì bản thân đau ốm nên bỏ nghiệp khoa cử theo học y thuật, đọc hơn trăm bộ sách cấm phương và liệt truyện, chép tay suốt 20 năm (*Bạt d.2–4*). Ông không chỉ chép lại mà còn **dũng cảm phản biện cả danh y**: ở môn *Thương hàn* chê *Hứa Thúc Vi* dùng *Đại sài hồ thang* mạo hiểm, ở môn *Chuyển bào* nghi ngờ cách *Chu Đan Khê* tả bà đỡ đỡ thai lên (*Đề yếu d.225–231*).
 - **Đời 2 — Giang Ứng Túc (hoàn tất năm 1591):** Sau khi cha mất chưa kịp khắc in, ông theo chú làm *Bố chính sứ* tới *Vân Nam*, rồi du lịch khắp *Ngô, Việt, Tề, Sở, Yên, Triệu* thu thập thêm án hay, gom luôn **bệnh án thật của cha và của chính mình** đặt cuối mỗi mục, mất **19 năm qua 5 lần chép** mới xong (*Bạt d.6–9*).
-- **Đời 3 — Ngụy Chi Tú (bộ phê chú đời Thanh):** Danh y *Tiền Đường* (**biểu tự Ngọc Hoành**, tác giả *Tục Danh Y Loại Án*) viết trực tiếp **184 lượt phê chú** trong 12 quyển (*12 lượt xưng Tú án và 172 lượt xưng Tú án/án — ghi tắt bằng chữ đồng âm*).
-- **Đời 4 — Bảo Đình Bác (nhà tàng thư khắc in lại tại Hấp huyện):** Để lại **35 lượt khảo đính** (*32 lượt Bác án và 3 lượt biến tự*), nổi bật ngay trong *Mục lục d.183* khi phê thẳng rằng **năm mục gần cuối quyển 12 (d.211–215, trước Tỳ phong, Cam tích, Tẩu mã nha cam)** (*dị chứng, bỏng lửa, vết thương dao gươm, kỵ ăn, đan độc, trúng độc*) thực chất ghép nhầm vào phần *Tiểu nhi chứng*!
+- **Đời 3 — Ngụy Chi Tú (bộ phê chú đời Thanh):** Danh y *Tiền Đường* (**biểu tự Ngọc Hoành**, tác giả *Tục Danh Y Loại Án*) viết trực tiếp **184 lượt phê chú** trong 12 quyển (*12 lượt ghi Tú án theo nghĩa hồ sơ bệnh án và 172 lượt ghi Tú án theo nghĩa khảo xét*).
+- **Đời 4 — Bảo Đình Bác (nhà tàng thư khắc in lại tại Hấp huyện):** Để lại **35 lượt khảo đính** (*32 lượt Bác án và 3 lượt biến tự*), nổi bật ngay trong *Mục lục d.183* khi phê thẳng rằng **năm mục gần cuối quyển 12 (d.211–215, trước Tỳ phong, Cam tích, Tẩu mã nha cam)** (*dị chứng, bỏng lửa và vết thương dao gươm, kỵ ăn, đan độc, trúng độc*) thực chất ghép nhầm vào phần *Tiểu nhi chứng*!
 
 ---
 
@@ -28,10 +28,10 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 - *Uông Thạch Sơn* (*Thạch Sơn*): **64 lượt** — đại diện phái *Ôn bổ* cùng thời.
 - *La Khiêm Phủ* (*Khiêm Phủ*): **41 lượt** — học trò xuất sắc nhất của *Lý Đông Viên*.
 - *Tiết Lập Trai* (*Lập Trai*): **38 lượt** — danh y chuyên trị nội ngoại khoa đầu thế kỷ 16.
-- *Biển Thước* (*Tần Việt Nhân*): **37 lượt** — tổ sư y án thời Chiến Quốc.
+- *Biển Thước* (*Tần Việt Nhân*): **38 lượt** (*37 lượt gọi Biển Thước, 1 lượt gọi Tần Việt Nhân ở Q.10 d.1343*) — tổ sư y án thời Chiến Quốc.
 - *Trương Tử Hòa* (*Tử Hòa*): **31 lượt** — đại diện phái *Công hạ*.
-- *Hoạt Bá Nhân* (*Hoạt Thọ*): **26 lượt**.
-- Các bậc tiền bối khác: *Tiền Ất / Tiền Trọng Dương* **15 lượt**, *Thuần Vu Ý / Thương Công* **14 lượt**, *Hoa Đà* **14 lượt**, *Hứa Thúc Vi* **13 lượt**, *Tôn Tư Mạo / Tôn Chân Nhân* **7 lượt**, *Lưu Hà Gian* **4 lượt**, *Hứa Dận Tông* **2 lượt**.
+- *Hoạt Bá Nhân* (*Hoạt Thọ*): **26 lượt** gọi đủ họ tên (*nếu tính thêm dạng gọi tắt không kèm họ thì tổng tới 38 lượt*).
+- Các bậc tiền bối khác: *Tiền Ất / Tiền Trọng Dương* **15 lượt**, *Thuần Vu Ý / Thương Công* **14 lượt**, *Hoa Đà* **14 lượt**, *Hứa Thúc Vi* **13 lượt** (*lưu ý Q.1 d.565 ghi chú bản cũ in nhầm án Đan Khê thành Hứa Học Sĩ*), *Tôn Tư Mạo / Tôn Chân Nhân* **7 lượt**, *Lưu Hà Gian* **4 lượt**, *Hứa Dận Tông* **2 lượt**.
 - **Nhận định từ số liệu:** Bộ sách giữ đúng thế cân bằng giữa **Kim — Nguyên tứ đại gia** (*Đan Khê 122, Đông Viên 84, Tử Hòa 31, Hà Gian 4*), **Hán — Tống kinh điển** (*Trọng Cảnh 89, Tiền Ất 15, Hứa Thúc Vi 13*), và **thế hệ Minh mới** (*Thạch Sơn 64, Lập Trai 38*) — chứ không độc tôn một môn phái.
 
 ---
@@ -60,7 +60,7 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 - **So sánh hai dạng đại điển y học cổ:**
 - *Thế Y Đắc Hiệu Phương (Nguy Diệc Lâm, 1339, 291.705 chữ, Đợt 104):* Tổ chức theo **chuyên khoa và bài thuốc gia truyền** (*5 đời họ Nguy, 280 tiểu mục*), nổi bật về gây mê *ma dược* và chấn thương chỉnh hình *Q.18*.
 - *Danh Y Loại Án (Giang Quán, 1549–1591, 295.995 chữ, Đợt 107):* Tổ chức theo **bệnh chứng và ca bệnh thực chứng có tranh biện chéo** (*205 môn, 184 lượt phê Ngụy Chi Tú, 35 lượt đính chính Bảo Đình Bác*).
-- **Chênh lệch dung lượng cực thú vị:** Hai bộ sách đại diện cho hai đỉnh cao thực hành *Nguyên* và *Minh* có dung lượng gần như ngang ngửa nhau (*291.705 chữ* và *295.995 chữ*), tạo nên cặp song sinh **Lý phương (Thế Y Đắc Hiệu Phương) — Bệnh án phản biện (Danh Y Loại Án)** cực kỳ giá trị trên kệ dong_y_van_khi.
+- **Chênh lệch dung lượng cực thú vị:** Hai bộ sách đại diện cho hai đỉnh cao thực hành *Nguyên* và *Minh* có dung lượng gần như ngang ngửa nhau (*291.705 chữ* và *295.995 chữ*), tạo nên cặp song sinh **Lý phương (Thế Y Đắc Hiệu Phương) — Bệnh án phản biện (Danh Y Loại Án)** cực kỳ giá trị trên kệ *Đông y Vận khí*.
 
 ---
 
@@ -73,9 +73,9 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 | *Phi phong / Loại phong* | Bệnh có dáng trúng phong nhưng gốc nội hỏa khí | *Q.1 d.5–7 (Tú án)* | Tránh chẩn đoán sai chỉ dựa vào triệu chứng bề ngoài |
 | *Triệu Quát độc phụ thư* | Chỉ thuộc sách cũ không biết ứng biến | *Bạt 1591 d.15–16* | Cảnh báo việc sao chép phác đồ cứng nhắc thiếu cá thể hóa |
 | *Xuân Thu thường sự bất thư* | Chuyện thường tình không ghi vào sử | *Thuật bổ d.25–26* | Chỉ lưu ca bệnh có dữ liệu mạch, phương và kết quả kiểm chứng |
-| *Tú án / Tú ấn* | Lời bình của *Ngụy Chi Tú* đời Thanh | *184 lượt trong Q.1–12* | Lớp phản biện thế hệ sau ngay trong cùng một bộ sách |
+| *Tú án (hai mặt chữ đồng âm)* | Lời bình của *Ngụy Chi Tú* đời Thanh | *184 lượt trong Q.1–12* | Lớp phản biện thế hệ sau ngay trong cùng một bộ sách |
 | *Thẩm sát bệnh cơ* | Xét kỹ gốc rễ biến hóa của bệnh trước khi lập phương | *Q.1–12 xuyên suốt biện chứng* | Phản biện nguyên nhân thay vì chỉ chữa triệu chứng |
-| *Bác ấn / Bác án* | Lời khảo đính của nhà khắc in *Bảo Đình Bác* | *35 lượt + Mục lục d.183* | Tách bạch sai sót biên tập mục lục khỏi nội dung y học |
+| *Bác án (hai mặt chữ đồng âm)* | Lời khảo đính của nhà khắc in *Bảo Đình Bác* | *35 lượt + Mục lục d.183* | Tách bạch sai sót biên tập mục lục khỏi nội dung y học |
 
 ---
 
@@ -89,7 +89,7 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 | *Quyển 02* | 25.308 | 1.301 | *9 môn: Nội thương, mệnh môn, thử, thấp, hỏa, uất, y giới* |
 | *Quyển 03* | 26.252 | 1.373 | *14 môn: Đàm, quyết, khái thấu, suyễn, ngược, kỳ chứng* |
 | *Quyển 04* | 22.827 | 1.199 | *9 môn: Hoắc loạn, tả, lỵ, ẩu thổ, ế cách, bĩ mãn, thũng trướng* |
-| *Quyển 05* | 19.704 | 1.051 | *13 môn: Trưng hà, tích khối, hư tổn, lao sài, hãn, ma mộc* |
+| *Quyển 05* | 19.704 | 1.051 | *13 môn: Trưng hà, tích khối, hư tổn, lao sái, hãn, ma mộc* |
 | *Quyển 06* | 21.683 | 1.134 | *17 môn: Thủ phong, tâm tỳ/phúc/yêu/hiếp thống, cước khí, sán, bất mỵ* |
 | *Quyển 07* | 22.082 | 1.209 | *21 môn: Trùng, háo, ngũ quan, hóc xương, nuốt dị vật, rắn cắn* |
 | *Quyển 08* | 25.182 | 1.336 | *15 môn: Huyết chứng, trĩ, thoát giang, thống phong, nuy, giản, điên cuồng* |
@@ -129,9 +129,9 @@ Danh Y Loại Án là **bộ tổng tập bệnh án lâm sàng lớn đầu ti�
 | --- | --- | --- | --- |
 | *Quyển 1* | *11 môn* | *Trung phong, thương hàn, ôn dịch, đại đầu thiên hành* | *Mở đầu bằng Hứa Dận Tông và Hứa Thúc Vi* |
 | *Quyển 2* | *9 môn* | *Nội thương, mệnh môn hỏa suy, thử, thấp, hỏa, uất, y giới* | *Có riêng mục Di dưỡng và Y giới (đạo đức nghề y)* |
-| *Quyển 3* | *14 môn* | *Đàm, quyết, khái thấu, suyễn, ngược, dị chứng* | *Bao gồm cả người teo nhỏ, lớn vọt, hóa nước* |
+| *Quyển 3* | *14 môn* | *Đàm, quyết, khái thấu, suyễn, ngược, kỳ chứng* | *Bao gồm cả người teo nhỏ, lớn vọt, hóa nước* |
 | *Quyển 4* | *9 môn* | *Hoắc loạn, tả, lỵ, ẩu thổ, ế cách, bĩ mãn, thũng trướng* | *Trọng tâm hệ tiêu hóa và khí cơ trung tiêu* |
-| *Quyển 5* | *13 môn* | *Trưng hà, tích khối, hư tổn, lao sài, hãn, di tinh, ma mộc* | *Đối chiếu bổ thổ của Đông Viên và tư âm Đan Khê* |
+| *Quyển 5* | *13 môn* | *Trưng hà, tích khối, hư tổn, lao sái, hãn, di tinh, ma mộc* | *Đối chiếu bổ thổ của Đông Viên và tư âm Đan Khê* |
 | *Quyển 6* | *17 môn* | *Thủ phong, các chứng đau, hạc tất phong, cước khí, sán, bất mỵ, đa mộng* | *Mở rộng từ đau đầu tới giấc ngủ* |
 | *Quyển 7* | *21 môn* | *Chư trùng, háo, ngũ quan, hóc xương, nuốt nhầm kim khí/rết, rắn cắn* | *Số môn lớn thứ ba toàn sách* |
 | *Quyển 8* | *15 môn* | *Huyết chứng, trĩ, thoát giang, tiền âm, thống phong, nuy, giản, điên cuồng* | *Giao thoa huyết bệnh và thần chí* |

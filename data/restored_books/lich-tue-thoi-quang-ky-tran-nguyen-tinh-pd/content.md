@@ -12,7 +12,7 @@ Tuế Thời Quảng Ký là **bách khoa tiết tự và lịch tục bốn mù
 <!-- page 2 -->
 # Hai bài tựa Nam Tống — Chu Giám và Lưu Thuần
 - **Tựa của Chu Giám (Tân An, 16 dòng):** Khẳng định *Kinh Sở tuế thời ký* hay nhưng hẹp vùng (*thất chi câu*), còn *Tần Đường tuế thời ký* tuy nhiều nhưng chưa đủ (*vị chi bị*). *Trần Nguyên Tĩnh* (*người từng soạn bộ Bác Văn Tam Lục lưu hành rộng rãi*, *d.13*) gom kinh truyện tới dã sử, *ngẩng xét thiên thời, cúi nghiệm nhân sự*, bao quát mà không rườm, tao nhã mà không thô tục (*d.10–14*).
-- **Hậu tự của Lưu Thuần (biểu tự Quân Tích, giám môn Hòa tế cục, 16 dòng):** Tiết lộ nơi ẩn cư của tác giả dưới chân núi *Quy Phong*, bên vịnh *Mai Khê* (*d.5*). Ông nhấn mạnh sách chắt lọc tinh hoa của cửu lưu bách gia, phụ thêm *Sơn kinh, Hải đồ, Thần lục, Quái điệp*, lấp chỗ sót của *Bạch Cư Dị, Khổng Thiếp* và nối tiếp phần chưa trọn của *Án Thù, Tăng Củng* (*d.6–9*). Với sĩ phu đương thời, đây là kho tư liệu quý vừa giúp viết thư từ giao tế, vừa gợi cảm hứng vịnh cảnh bốn mùa (*sách không phụ người, chỉ có người phụ sách*, *d.14*).
+- **Hậu tự của Lưu Thuần (biểu tự Quân Tích, giám môn Hòa tế cục, 16 dòng):** Tiết lộ nơi ẩn cư của tác giả dưới chân núi *Quy Phong*, bên vịnh *Mai Khê* (*d.5*). Ông nhấn mạnh sách chắt lọc tinh hoa của cửu lưu bách gia, phụ thêm *Sơn kinh, Hải đồ, Thần lục, Quái điệp*, lấp chỗ sót của *Bạch Cư Dị, Khổng Thiếp* và nối tiếp phần chưa trọn của *Yến Thù, Tăng Củng* (*d.6–9*). Với sĩ phu đương thời, đây là kho tư liệu quý vừa giúp viết thư từ giao tế, vừa gợi cảm hứng vịnh cảnh bốn mùa (*sách không phụ người, chỉ có người phụ sách*, *d.14*).
 - **Mốc niên đại xác thực (Đề yếu d.6–8):** *Tống sử* không chép tên sách, song qua việc *Chu Giám* (*sau làm tới Hồ Quảng tổng lĩnh*) đích thân viết tựa cho tác giả, *Đề yếu* khẳng định chắc chắn *Trần Nguyên Tĩnh* hoạt động dưới triều **Tống Lý Tông (1225–1264)**.
 
 ---
@@ -23,8 +23,8 @@ Tuế Thời Quảng Ký là **bách khoa tiết tự và lịch tục bốn mù
 - *Nguyệt lệnh* (*Lễ ký*): **33 lượt** — xương sống chi phối từng tháng về vị trí mặt trời, sao chập tối, sao rạng sáng, luật ống sáo, vật hậu và chính lệnh bốn mùa.
 - *Hiếu kinh vĩ*: **12 lượt** (đủ 12 tháng, giải thích cách cán sao Bắc Đẩu xoay từng 15 ngày sinh ra 24 tiết khí!).
 - *Tam thống lịch*: **12 lượt** (đủ 12 tháng, định nghĩa rạch ròi đâu là *tiết khí* và đâu là *trung khí* của từng tháng).
-- *Toản yếu*: **12 lượt** (đủ 12 tháng, liệt kê tên gọi cổ theo mùa như *Trọng thương, Quý thương*).
-- *Đề yếu lục*: **11 lượt** (nêu biệt danh tao nhã của tháng như **Quế nguyệt** cho tháng Tám ở *Q.3*).
+- *Toản yếu* (*Lương Nguyên Đế*): **10 lượt** (thiếu hai tháng cực chí là *Tháng Năm* và *Tháng Mười một*, liệt kê tên gọi cổ như *Trọng thương, Quý thương*), cộng **2 lượt** *Tứ thời toản yếu* (*Q.2 d.86 và d.300*, sách nông nghiệp khác).
+- *Đề yếu lục*: **11 lượt** (gồm **3 lượt** nêu biệt danh tháng là *Lan nguyệt, Quế nguyệt, Cúc nguyệt* ở *Q.3* và **8 lượt** điển cố cùng thời tiết).
 - Các nguồn cổ khác: *Lễ ký* **8 lượt**, *Hoài Nam Tử* **7 lượt**, *Phong thổ ký* **5 lượt**, *Hán thư* **2 lượt**, *Đường thư* **2 lượt**, *Quản Tử* **2 lượt**, *Thi Tử* **2 lượt**, *Thái Huyền kinh* **2 lượt**, *Nhĩ Nhã* **1 lượt**, *Tục Tề hài ký* **1 lượt**, *Ngọc chúc bảo điển* **1 lượt**, *Tứ dân nguyệt lệnh* **1 lượt** và *Lã thị Xuân Thu* **1 lượt**.
 - **Nhận xét đối chiếu với Đề yếu (d.15–17):** *Đề yếu* chê sách trích sót nhiều ở *Nhĩ Nhã* và *Hoài Nam Tử*. Kiểm đếm trực tiếp xác nhận nhận xét này có cơ sở: *Nhĩ Nhã* quả thực chỉ xuất hiện **1 lượt**, còn *Hoài Nam Tử* có **7 lượt** — khá ít so với vai trò bách khoa thiên văn của bộ sách ấy.
 
@@ -42,7 +42,7 @@ Tuế Thời Quảng Ký là **bách khoa tiết tự và lịch tục bốn mù
 # Quyển 2 — Mùa Hạ: Dương khí cực thịnh và đỉnh dài của sách (4.428 chữ / 305 dòng)
 - **Tệp dày nhất trong 4 quyển chính văn:** Chiếm **27,5 phần trăm** toàn bộ 7 tệp (*4.428 / 16.078 chữ*), tương ứng nhận xét **Hạ lệnh 50 điều** của *Đề yếu*.
 - **Định nghĩa mùa Hạ đa tầng (Q.2 d.4–6):** Dẫn *Lễ ký Hương ẩm tửu nghĩa* (*phương Nam gọi là Hạ, mang nghĩa giả — nuôi dưỡng lớn lên, thuộc đức Nhân*), *Thái Huyền kinh* (*vạn vật vươn dài sửa sang*), và *Đổng Trọng Thư* luận khí dương.
-- **Chuỗi thiên tượng tháng Tư đến tháng Sáu (Q.2 d.60–66):** Ghi trọn vị trí mặt trời tại *chòm Liễu*, sao *Hỏa* chập tối giữa trời, sao *Khuê* rạng sáng, ống sáo *Lâm chung*, và các vật hậu nổi tiếng của *Quý hạ*: *gió ấm bắt đầu thổi, dế đứng trong vách, chim ưng học vồ mồi, cỏ mục hóa đom đóm, đất ẩm oi nồng, mưa rào giăng khắp*.
+- **Chuỗi thiên tượng tháng Tư đến tháng Sáu (Q.2 d.14, d.40, d.63–66):** Sau *Tháng Tư* (*d.14*) và *Tháng Năm* (*d.40*, cảnh báo hành lệnh sai mùa ở *d.60–62*), riêng *Quý hạ Tháng Sáu* (*d.63–66*) ghi trọn vị trí mặt trời tại *chòm Liễu*, sao *Hỏa* chập tối giữa trời, sao *Khuê* rạng sáng, ống sáo *Lâm chung*, và các vật hậu nổi tiếng của *Quý hạ*: *gió ấm bắt đầu thổi, dế đứng trong vách, chim ưng học vồ mồi, cỏ mục hóa đom đóm, đất ẩm oi nồng, mưa rào giăng khắp*.
 
 ---
 
@@ -106,12 +106,12 @@ Tuế Thời Quảng Ký là **bách khoa tiết tự và lịch tục bốn mù
 
 | Tháng | Vị trí mặt trời và sao chập tối | Sao rạng sáng | Luật ống sáo | Biệt danh theo Toản yếu và Đề yếu lục |
 | --- | --- | --- | --- | --- |
-| *Tháng Giêng (Mạnh xuân)* | *Doanh thất, Sâm trung* | *Vĩ trung* | *Thái thốc* | *Mạnh dương, Mạnh trâu, Thượng xuân* |
+| *Tháng Giêng (Mạnh xuân)* | *Doanh thất, Sâm trung* | *Vĩ trung* | *Thái thốc* | *Mạnh dương, Mạnh tưu, Thượng xuân* |
 | *Tháng Hai (Trọng xuân)* | *Khuê, Hồ trung* | *Kiến tinh trung* | *Giáp chung* | *Trọng dương, Lệnh nguyệt* |
 | *Tháng Ba (Quý xuân)* | *Vị, Thất tinh trung* | *Khiên ngưu trung* | *Cô tẩy* | *Mộ xuân, Mạt xuân, Vãn xuân* |
 | *Tháng Tư (Mạnh hạ)* | *Tất, Dực trung* | *Vụ nữ trung* | *Trọng lữ* | *Thủ hạ, Duy hạ* |
 | *Tháng Năm (Trọng hạ)* | *Đông Tỉnh, Cang trung* | *Nguy trung* | *Nhuy tân* | *Không ghi tên Toản yếu ở đầu mục* |
-| *Tháng Sáu (Quý hạ)* | *Liễu, Hỏa trung* | *Khuê trung* | *Lâm chung* | *Tự thử* |
+| *Tháng Sáu (Quý hạ)* | *Liễu, Hỏa trung* | *Khuê trung* | *Lâm chung* | *Tổ thử* |
 | *Tháng Bảy (Mạnh thu)* | *Dực, Kiến tinh trung* | *Tất trung* | *Di tắc* | *Lan nguyệt, Thủ thu, Thượng thu, Triệu thu* |
 | *Tháng Tám (Trọng thu)* | *Giác, Khiên ngưu trung* | *Chủy huề trung* | *Nam lữ* | *Quế nguyệt, Trọng thương* |
 | *Tháng Chín (Quý thu)* | *Phòng, Hư trung* | *Liễu trung* | *Vô xạ* | *Cúc nguyệt, Mộ thu, Quý thương, Sương thần* |
