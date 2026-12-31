@@ -64,11 +64,11 @@ Cách xếp *Đàm ẩm – Lao – Táo – Lỵ – Phụ nhân* phản ánh r
 <!-- page 7 -->
 # Quyển 12, 13, 14 và 15: Bổ dưỡng, Chư thống, Ngũ quan, Nhi khoa và Tạp bệnh
 
-Bốn quyển cuối (**11.658 chữ Hán**, **2.594 dòng**) khép lại trọn bộ **17 môn** (*theo cách tính của Đề yếu*):
-- **Quyển 12 (2.945 chữ / 593 dòng — Bổ dưỡng môn):** Quy tụ các phương ôn hòa bồi bổ — đồng thời là nơi *Đề yếu* chỉ ra ba phương mang dấu *tân tăng*: *Chử thực tử hoàn* (dòng 518), *Bổ trung hoàn* (dòng 541) và *Tất trừng gia hoàn* (dòng 566).
+Bốn quyển cuối (**11.658 chữ Hán**, **2.594 dòng**) khép lại trọn bộ **18 môn thực tế** (*16 tên trong Đề yếu cộng Táo môn Q.10 và Ngược môn Q.13; lưu ý Đề yếu viết chung là 17 môn*):
+- **Quyển 12 (2.945 chữ / 593 dòng — Bổ dưỡng môn):** Quy tụ các phương ôn hòa bồi bổ — đồng thời là nơi *Đề yếu* dẫn ba phương được nói mang dấu *tân tăng*: *Thần tiên Chử thực hoàn* (dòng 511, vị thuốc đầu *chử thực tử* ở dòng 518), *Bổ trung hoàn* (dòng 541) và *Tất trừng gia hoàn* (dòng 566); lưu ý bản số hóa hiện hành ở Quyển 12 không in nhãn *tân bổ* hay *tân tăng* ngay dưới tên phương.
 - **Quyển 13 (2.819 chữ / 555 dòng):** Chia làm **ba môn nhỏ**: **Chư thống môn** (*đau nhức toàn thân*), **Trĩ môn** (*dòng 251 — trĩ lậu*) và **Ngược môn** (*dòng 426 — sốt rét*).
 - **Quyển 14 (3.192 chữ / 782 dòng):** Gồm **Nhãn mục môn** (*mở đầu — bệnh mắt*) và **Tiểu nhi môn** (*dòng 439 — nhi khoa*).
-- **Quyển 15 (2.702 chữ / 664 dòng — Tạp bệnh môn):** Khép lại toàn bộ 15 quyển bằng các chứng tạp bệnh còn lại khó xếp vào 16 nhóm trên.
+- **Quyển 15 (2.702 chữ / 664 dòng — Tạp bệnh môn):** Khép lại toàn bộ 15 quyển bằng các chứng tạp bệnh còn lại khó xếp vào 17 nhóm trên.
 
 ---
 
@@ -80,7 +80,7 @@ Khi đặt **Tuyên Minh Phương Luận (Đợt 82)** cạnh trọn bộ tác p
 | Tác phẩm trong kho | Tác giả / trường phái | Vai trò trong phả hệ y học |
 | --- | --- | --- |
 | *Tố Vấn Huyền Cơ Nguyên Bệnh Thức* (Đợt 69) | Lưu Hoàn Tố (*Hà Gian — Hàn lương*) | **Lý luận gốc:** *lục khí chủ hỏa*, 19 điều bệnh cơ |
-| **Tuyên Minh Phương Luận** (Đợt 82) | **Lưu Hoàn Tố** (*15 quyển, 17 môn*) | **Phương tễ đối ứng:** 61 chứng *Nội Kinh*, đa dụng lương tễ |
+| **Tuyên Minh Phương Luận** (Đợt 82) | **Lưu Hoàn Tố** (*15 quyển, 18 môn thực tế*) | **Phương tễ đối ứng:** 61 chứng *Nội Kinh*, đa dụng lương tễ |
 | *Nho Môn Sự Thân* (Đợt 74) | Trương Tòng Chính (*Công hạ*) | Nối mạch Hà Gian sang *Hãn – Thổ – Hạ* |
 | *Tỳ Vị Luận* (Đợt 69) & *Nội Ngoại Thương* (Đợt 73) | Lý Đông Viên (*Bổ Thổ*) | Cân bằng lại xu hướng lạnh quá mức của Hà Gian |
 | *Cách Trí Dư Luận* (Đợt 70) & *Cục Phương Phát Huy* (Đợt 73) | Chu Đan Khê (*Tư âm*) | Hòa giải *Hàn lương – Bổ Thổ* bằng tư âm giáng hỏa |
@@ -99,14 +99,14 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *Hà Gian lục thư* | *Đề yếu* (10/1781) | Tùng thư in *Tuyên minh luận* phình từ 3 lên 15 quyển | Nguyên gốc chỉ 3 quyển hơn 10 vạn chữ |
 | *Đa dụng lương tễ* | *Đề yếu* (10/1781) | Khuynh hướng dùng nhiều thuốc mát lạnh trừ hỏa nhiệt | *Đề yếu* nhắc *bất vô lưu tệ* nếu dùng một chiều |
 | *Tín hương thập phương thanh kim cao* | Quyển 7, d.723 & 771 | Bài thuốc không chú *tân tăng* nhưng dẫn *Quán Đỉnh pháp vương* | Bằng chứng thép có phương Nguyên – Minh lọt vào |
-| *Chư chứng môn* (61 chứng) | Quyển 1 và Quyển 2 | 61 chứng *Nội Kinh* ghép phương chủ trị *Trương Trọng Cảnh* | Mở đầu toàn bộ cấu trúc 17 môn lâm sàng |
-| *Bạc hà bạch đàn / Cúc diệp thang* | Quyển 3, d.797 & 847 | Hai phương *tân tăng* trị phong đầu mắt mờ | *Đề yếu* ghi nhầm là ở *Quyển 2* |
+| *Chư chứng môn* (61 chứng) | Quyển 1 và Quyển 2 | 61 chứng *Nội Kinh* ghép phương chủ trị *Trương Trọng Cảnh* | Mở đầu toàn bộ cấu trúc 18 môn thực tế (*Đề yếu ghi 17*) |
+| *Bạc hà bạch đàn / Cúc diệp thang* | Quyển 3, d.797 & 847 | *Bạc hà* ghi *tân bổ*, *Cúc diệp* không nhãn | *Đề yếu* ghi nhầm là ở *Quyển 2* và gọi *tân tăng* |
 | *Nhiệt luận* (nhầm tiêu đề *Phong luận*) | Quyển 4, đầu quyển | Giải thích *thương hàn hóa nhiệt* và kiêng ăn thịt lúc đỡ | Lỗi tiêu đề nhỏ trên bản số hóa Văn Uyên Các |
 | *Thương hàn tổng luận* | Quyển 5 (2.894/261) | Quyển có mật độ nghị luận dài nhất toàn sách | Đối thoại trực tiếp với *Vương Lý* (Đợt 78) |
 | *Đề đương thang* | Quyển 6, đầu quyển | Trị *súc huyết hạ tiêu* bụng cứng, phát cuồng | Đại diện nhóm phương công hạ phá ứ cấp tính |
 | *Thái âm Thấp thổ* (*Tích tụ*) | Quyển 7, đầu quyển | Gốc khí Tỳ Vị sinh *tích (bất tán)* và *tụ (bất hóa)* | Nối mạch sang học thuyết *Bổ Thổ* của Đông Viên |
 | *Mộc thấp môn* (lỗi chép) | Quyển 8, đầu quyển | Tiêu đề chép nhầm của *Thủy thấp môn* | Quyển ngắn nhất trọn bộ (1.942 chữ / 490 dòng) |
-| *Tân tăng* ở *Bổ dưỡng môn* | Quyển 12, d.518–566 | Ba phương *Chử thực tử, Bổ trung, Tất trừng gia hoàn* | Cho thấy sách được bồi đắp dần qua nhiều đời |
+| *Tân tăng* ở *Bổ dưỡng môn* | Quyển 12, d.511–566 | *Thần tiên Chử thực, Bổ trung, Tất trừng gia hoàn* | *Đề yếu* nêu dấu *tân tăng*; bản số hóa không in nhãn |
 | *Cảnh báo an toàn y học* | Ghi chú đọc sách cổ | *Chính trị dữ phản trị* cần thầy thuốc hiện đại lượng định | Tuyệt đối không tự ý kê đơn theo phương cổ |
 
 ---
@@ -114,7 +114,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 <!-- page 10 -->
 # Bản đồ trọn bộ 15 quyển Tuyên Minh Phương Luận (49.003 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang*), tổng cộng **49.003 chữ** (**10.558 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang; các chỉ mục dòng d.xxx trong bài tính theo dòng thô của tệp bản số hóa*), tổng cộng **49.003 chữ** (**10.558 dòng**):
 
 | Phần / Quyển | Số chữ Hán | Số dòng | Môn / nội dung thực tế |
 | --- | --- | --- | --- |

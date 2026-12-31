@@ -89,7 +89,7 @@ Ba tệp cuối cùng (**35.775 chữ Hán**, **2.234 dòng**) kết thúc hoàn
 ---
 
 <!-- page 8 -->
-# Đặt trọn bộ tam kiệt toán học thế kỷ XVII cạnh nhau
+# Đặt trọn bộ năm kiệt tác toán học thế kỷ XVII cạnh nhau
 
 Với **Số Độ Diễn (Đợt 82)**, cụm **Toán học – Hình học – Thiên văn** trong kho *kinhdich.online* nay quy tụ đầy đủ **tất cả các tác phẩm lớn được Tứ Khố đối chiếu trực tiếp lẫn nhau**:
 
@@ -130,7 +130,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 <!-- page 10 -->
 # Bản đồ trọn bộ 27 tệp Số Độ Diễn (195.032 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng cụm quyển trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang*), tổng cộng **195.032 chữ** (**16.929 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng cụm quyển trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang; các chỉ mục dòng d.xxx trong bài tính theo dòng thô của tệp bản số hóa*), tổng cộng **195.032 chữ** (**16.929 dòng**):
 
 | Cụm quyển / tệp | Số chữ Hán | Số dòng | Chi tiết từng quyển nguyên bản |
 | --- | --- | --- | --- |
