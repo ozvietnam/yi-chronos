@@ -20,6 +20,30 @@ const GROUPS = [
   { id: "phuong-tay", label: "Cheiro · Galton" },
 ];
 
+const PILLARS = [
+  { id: "all", label: "Mọi trụ cột", re: null },
+  {
+    id: "face",
+    label: "Khuôn mặt",
+    re: /(?:^|[^\p{L}])(?:mặt|trán|mày|mắt|mũi|má|cằm|tam đình|ngũ quan|ngũ nhạc|khí sắc|nụ cười|tư thế|mí mắt|nhãn cầu|biểu cảm)(?=$|[^\p{L}])/iu,
+  },
+  {
+    id: "palm",
+    label: "Bàn tay",
+    re: /(?:^|[^\p{L}])(?:bàn tay|chỉ tay|lòng bàn tay|tâm đạo|trí đạo|sinh đạo|ngón tay|dáng tay|thủ hình|chưởng)(?=$|[^\p{L}])/iu,
+  },
+  {
+    id: "finger",
+    label: "Vân tay",
+    re: /(?:^|[^\p{L}])(?:vân tay|hoa tay|galton|vân núi|vân móc|vân xoáy|5\.000 ngón)(?=$|[^\p{L}])/iu,
+  },
+  {
+    id: "voice",
+    label: "Thanh âm",
+    re: /(?:^|[^\p{L}])(?:thanh âm|giọng nói|giọng khàn|khàn giọng|hơi thở|dây thanh|thanh quản|hòa thanh|nhạc ký|helmholtz|hài âm|cao độ|âm sắc|khoang miệng|ngũ âm)(?=$|[^\p{L}])/iu,
+  },
+];
+
 const viewMode = ref("core");
 const activeGroup = ref("all");
 const query = ref("");
@@ -29,6 +53,7 @@ const bookData = ref(null);
 const bookLoading = ref(false);
 const bookError = ref("");
 const bookTradition = ref("all");
+const bookPillar = ref("all");
 const selectedBookId = ref("");
 const bookQuery = ref("");
 
@@ -111,15 +136,36 @@ const bookOptions = computed(() => {
   return books.filter((b) => b.tradition === bookTradition.value);
 });
 
+function chapterHaystack(c) {
+  return `${c.book_label_vi || ""} ${c.title_vi || ""} ${c.title_zh || ""} ${c.source_quote_zh || ""} ${c.summary_vi || ""}`;
+}
+
+function pillarMatches(c, pillarId) {
+  const pillar = PILLARS.find((p) => p.id === pillarId);
+  if (!pillar || !pillar.re) return true;
+  // Không ghép `book_label_vi` để tránh nhãn sách chung (vd. "Galton · Cheiro") kéo nhầm chương khác trụ cột.
+  const body = `${c.title_vi || ""} ${c.title_zh || ""} ${c.source_quote_zh || ""} ${c.summary_vi || ""}`;
+  return pillar.re.test(body);
+}
+
+function pillarCount(pillarId) {
+  const all = bookData.value?.chapters || [];
+  return all.filter((c) => {
+    if (bookTradition.value !== "all" && c.tradition !== bookTradition.value) return false;
+    if (selectedBookId.value && c.book_id !== selectedBookId.value) return false;
+    return pillarMatches(c, pillarId);
+  }).length;
+}
+
 const filteredChapters = computed(() => {
   const all = bookData.value?.chapters || [];
   const q = bookQuery.value.trim().toLowerCase();
   return all.filter((c) => {
     if (bookTradition.value !== "all" && c.tradition !== bookTradition.value) return false;
     if (selectedBookId.value && c.book_id !== selectedBookId.value) return false;
+    if (!pillarMatches(c, bookPillar.value)) return false;
     if (!q) return true;
-    const hay = `${c.book_label_vi || ""} ${c.title_vi || ""} ${c.title_zh || ""} ${c.source_quote_zh || ""} ${c.summary_vi || ""}`.toLowerCase();
-    return hay.includes(q);
+    return chapterHaystack(c).toLowerCase().includes(q);
   });
 });
 
@@ -233,6 +279,19 @@ function setTradition(trad) {
               @click="setTradition('tay')"
             >
               Phương Tây ({{ bookData.tay_books }})
+            </button>
+          </div>
+          <div class="cm-chips" role="group" aria-label="Lọc nhanh theo 4 trụ cột quan sát">
+            <button
+              v-for="p in PILLARS"
+              :key="p.id"
+              type="button"
+              class="cm-chip cm-pillar-chip"
+              :class="{ 'is-active': bookPillar === p.id }"
+              :aria-pressed="bookPillar === p.id"
+              @click="bookPillar = p.id"
+            >
+              {{ p.label }} ({{ pillarCount(p.id) }})
             </button>
           </div>
           <div class="cm-book-filter-row">
