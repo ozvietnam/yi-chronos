@@ -20,12 +20,21 @@ const LUC_THAN_COLOR = {
 };
 
 const LUC_THAN_LABEL = {
-  TA: "TA",
+  TA: "Quẻ Chủ",
   H: "Huynh Đệ",
   P: "Phụ Mẫu",
   C: "Tử Tôn",
   Q: "Quan Quỷ",
   T: "Thê Tài",
+};
+
+const LUC_THAN_SHORT = {
+  TA: "Quẻ Chủ",
+  H: "Huynh",
+  P: "Phụ",
+  C: "Tử",
+  Q: "Quan",
+  T: "Tài",
 };
 
 const DOMAIN_ICON = {
@@ -208,7 +217,7 @@ const summaryByLucThan = computed(() => {
         <div class="sum-cell">
           <span>Hoàn thành</span>
           <strong :style="{ color: data.completed ? '#5ab07a' : '#d65a4a' }">
-            {{ data.completed ? "✓ TA giành lại chủ sự" : "✗ Chưa hoàn thành" }}
+            {{ data.completed ? "✓ Quẻ Chủ giành lại chủ sự" : "✗ Chưa hoàn thành" }}
           </strong>
         </div>
       </div>
@@ -234,7 +243,7 @@ const summaryByLucThan = computed(() => {
           </div>
           <div class="luan-meta">
             <div class="luan-cell">
-              <span>Mệnh cung TA (Hổ quái Tiên đề)</span>
+              <span>Mệnh cung Quẻ Chủ (Hổ quái Tiên đề)</span>
               <strong :style="{ color: LUC_THAN_COLOR[data.luan_su.menh_cung_lt] }">
                 {{ data.luan_su.menh_cung_lt_name }}
               </strong>
@@ -324,11 +333,11 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[0].element] }">
                     <b>thượng</b> {{ kt.tagged[0].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[0].luc_than] }">[{{ kt.tagged[0].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[0].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[0].luc_than] || kt.tagged[0].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[1].element] }">
                     <b>hạ</b> {{ kt.tagged[1].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[1].luc_than] }">[{{ kt.tagged[1].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[1].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[1].luc_than] || kt.tagged[1].luc_than }}]</em>
                   </span>
                 </div>
               </div>
@@ -341,14 +350,14 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[2].element] }">
                     <b>thượng</b> {{ kt.tagged[2].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[2].luc_than] }">[{{ kt.tagged[2].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[2].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[2].luc_than] || kt.tagged[2].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[3].element] }">
                     <b>hạ</b> {{ kt.tagged[3].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[3].luc_than] }">[{{ kt.tagged[3].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[3].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[3].luc_than] || kt.tagged[3].luc_than }}]</em>
                   </span>
                 </div>
-                <div class="menh-tag">★ Mệnh cung TA ở {{ kt.menh_cung_side === 'upper' ? 'thượng' : 'hạ' }}</div>
+                <div class="menh-tag">★ Mệnh cung Quẻ Chủ ở {{ kt.menh_cung_side === 'upper' ? 'thượng' : 'hạ' }}</div>
               </div>
 
               <div class="quai-block clickable" @click.stop="openHexagram(kt.bien.king_wen_index)" title="Mở chi tiết quẻ">
@@ -359,11 +368,11 @@ const summaryByLucThan = computed(() => {
                 <div class="quai-trigrams">
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[4].element] }">
                     <b>thượng</b> {{ kt.tagged[4].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[4].luc_than] }">[{{ kt.tagged[4].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[4].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[4].luc_than] || kt.tagged[4].luc_than }}]</em>
                   </span>
                   <span :style="{ color: ELEMENT_COLOR[kt.tagged[5].element] }">
                     <b>hạ</b> {{ kt.tagged[5].trigram }}
-                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[5].luc_than] }">[{{ kt.tagged[5].luc_than }}]</em>
+                    <em :style="{ color: LUC_THAN_COLOR[kt.tagged[5].luc_than] }">[{{ LUC_THAN_SHORT[kt.tagged[5].luc_than] || kt.tagged[5].luc_than }}]</em>
                   </span>
                 </div>
               </div>

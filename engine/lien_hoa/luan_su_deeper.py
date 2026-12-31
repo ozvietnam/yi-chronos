@@ -52,7 +52,7 @@ def _kts_role_label(index: int, dot_count: int) -> str:
     cycle = (index - 2) // 4 + 1
     phase_in_cycle = ["Vào", "Trung", "Cuối", "Thoát"][offset]
     if cycle > dot_count:
-        return f"Phụ thêm — KTS {index}"
+        return f"Phụ thêm — không–thời sự {index}"
     return f"Đợt {cycle} — {phase_in_cycle}"
 
 

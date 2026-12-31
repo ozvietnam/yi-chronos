@@ -72,6 +72,17 @@ class DomainReading:
         return asdict(self)
 
 
+_DISPLAY_LT = {**LUC_THAN_NAMES, "TA": "Quẻ Chủ"}
+
+
+def _lt_display(code: str) -> str:
+    return _DISPLAY_LT.get(code, code)
+
+
+def _dang_display(dang: str) -> str:
+    return "/".join(_lt_display(part) for part in dang.split("/"))
+
+
 def interpret_marriage(spread: dict) -> DomainReading:
     """Hôn nhân — sách p.37-38."""
     gender = spread.get("gender", "nam")
@@ -84,9 +95,9 @@ def interpret_marriage(spread: dict) -> DomainReading:
     counter_name = LUC_THAN_NAMES[expected]
 
     evidence: list[str] = []
-    evidence.append(f"Mệnh cung TA: {LUC_THAN_NAMES.get(menh_lt, menh_lt)}")
+    evidence.append(f"Mệnh cung Quẻ Chủ: {_lt_display(menh_lt)}")
     if truoc_menh != menh_lt:
-        evidence.append(f"Trước Mệnh cung: {LUC_THAN_NAMES.get(truoc_menh, truoc_menh)}")
+        evidence.append(f"Trước Mệnh cung: {_lt_display(truoc_menh)}")
 
     if menh_lt == "TA" and truoc_menh == "TA":
         return DomainReading(
@@ -94,7 +105,7 @@ def interpret_marriage(spread: dict) -> DomainReading:
             domain_vi="Hôn nhân",
             verdict="Độc thân / tu hành",
             explanation=(
-                "Mệnh cung trong-ngoài chỉ TA với TA — tượng độc thân, làm sư / làm ni, phải đạo. "
+                "Mệnh cung trong–ngoài đều quy về Quẻ Chủ — tượng độc thân, tu hành hoặc sống một mình. "
                 "Sách trang 38."
             ),
             evidence=evidence,
@@ -106,8 +117,8 @@ def interpret_marriage(spread: dict) -> DomainReading:
             verdict="Thành — hợp cách",
             explanation=(
                 f"{expected_name} cư Mệnh — đúng lý {('Nam có vợ' if gender == 'nam' else 'Nữ có chồng')}. "
-                "Sách trang 37: 'Lý Nam trưởng thành đã có vợ thì TÀI phải CƯ MỆNH TA NAM' / "
-                "'Lý gái lớn đã có chồng thì QUAN phải CƯ MỆNH TA NỮ'."
+                "Sách trang 37: 'Lý nam trưởng thành đã có vợ thì Tài cư mệnh Quẻ Chủ (nam)' / "
+                "'Lý nữ trưởng thành đã có chồng thì Quan cư mệnh Quẻ Chủ (nữ)'."
             ),
             evidence=evidence,
         )
@@ -195,10 +206,11 @@ def interpret_wealth(spread: dict) -> DomainReading:
 
 
 def interpret_house(spread: dict) -> DomainReading:
-    """Nhà cửa — sách p.50-53. Dạng P/TA = mặt đường, Q/TA = ngõ hẻm."""
+    """Nhà cửa — sách p.50-53. Dạng Phụ/Quẻ Chủ = mặt đường, Quan/Quẻ Chủ = ngõ hẻm."""
     tien_de = spread["khong_thoi"][0]
     dang = chanh_dang_of(tien_de)
-    evidence = [f"Dạng Chánh quái Tiên đề: {dang}"]
+    dang_vi = _dang_display(dang)
+    evidence = [f"Dạng Chánh quái Tiên đề: {dang_vi}"]
 
     if dang == "TA/P":
         return DomainReading(
@@ -206,7 +218,7 @@ def interpret_house(spread: dict) -> DomainReading:
             domain_vi="Nhà cửa",
             verdict="Nhà mặt đường",
             explanation=(
-                "Dạng P/TA → TA có nhà ở mặt đường. Nếu P vượng thì đường lớn, sầm uất. Sách p.50."
+                "Dạng Phụ Mẫu / Quẻ Chủ → nhà ở mặt đường. Nếu Phụ Mẫu vượng thì đường lớn, sầm uất. Sách trang 50."
             ),
             evidence=evidence,
         )
@@ -214,25 +226,25 @@ def interpret_house(spread: dict) -> DomainReading:
         return DomainReading(
             domain="house",
             domain_vi="Nhà cửa",
-            verdict="Nhà trong ngõ hẽm",
+            verdict="Nhà trong ngõ hẻm",
             explanation=(
-                "Dạng Q/TA → TA có nhà trong hẻm. Nếu Q vượng thì đường nhỏ thêm nhỏ. Sách p.50."
+                "Dạng Quan Quỷ / Quẻ Chủ → nhà trong hẻm. Nếu Quan Quỷ vượng thì đường nhỏ thêm nhỏ. Sách trang 50."
             ),
             evidence=evidence,
         )
-    # Nếu Tiên đề không cho biết, scan các KTS TA khác để tìm dạng P/TA.
+    # Nếu Tiên đề không cho biết, scan các không–thời sự Quẻ Chủ khác để tìm dạng Phụ/Quẻ Chủ.
     for kt in spread["khong_thoi"]:
         if kt["chu_su"] == "TA" and kt["index"] > 1:
             sub_dang = chanh_dang_of(kt)
             if sub_dang == "TA/P":
-                evidence.append(f"KTS {kt['index']} ({kt['label']}) có dạng P/TA")
+                evidence.append(f"Không–thời sự {kt['index']} ({kt['label']}) có dạng Phụ Mẫu / Quẻ Chủ")
                 return DomainReading(
                     domain="house",
                     domain_vi="Nhà cửa",
                     verdict="Có giai đoạn nhà mặt đường",
                     explanation=(
-                        f"Tiên đề chưa rõ, nhưng KTS {kt['index']} ({kt['label']}) "
-                        "có dạng P/TA → giai đoạn này TA có nhà mặt đường. Sách p.51-52."
+                        f"Tiên đề chưa rõ, nhưng không–thời sự {kt['index']} ({kt['label']}) "
+                        "có dạng Phụ Mẫu / Quẻ Chủ → giai đoạn này có nhà mặt đường. Sách trang 51–52."
                     ),
                     evidence=evidence,
                 )
@@ -241,8 +253,8 @@ def interpret_house(spread: dict) -> DomainReading:
         domain_vi="Nhà cửa",
         verdict="Chưa rõ vị trí",
         explanation=(
-            f"Tiên đề dạng {dang} — chưa cho biết mặt đường hay ngõ hẽm. "
-            "Cần xét thêm các KTS TA khác trong chuỗi."
+            f"Tiên đề dạng {dang_vi} — chưa cho biết mặt đường hay ngõ hẻm. "
+            "Cần xét thêm các không–thời sự Quẻ Chủ khác trong chuỗi."
         ),
         evidence=evidence,
     )
@@ -259,7 +271,7 @@ def interpret_health(spread: dict) -> DomainReading:
     evidence = [
         f"Chủ sự Quan (Q, bệnh/tai): {q}",
         f"Chủ sự Phụ (P, quý nhân/thuốc): {p}",
-        f"Mệnh cung TA: {LUC_THAN_NAMES.get(menh_lt, menh_lt)}",
+        f"Mệnh cung Quẻ Chủ: {_lt_display(menh_lt)}",
     ]
 
     if q >= 2 and menh_lt == "P":
@@ -294,7 +306,7 @@ def interpret_health(spread: dict) -> DomainReading:
             domain="health",
             domain_vi="Sức khỏe",
             verdict="Bình ổn",
-            explanation="Không có Quan + Mệnh có Phụ hoặc TA — tình trạng sức khỏe ổn.",
+            explanation="Không có Quan Quỷ + Mệnh cung có Phụ Mẫu hoặc Quẻ Chủ — tình trạng sức khỏe ổn.",
             evidence=evidence,
         )
     return DomainReading(
@@ -312,8 +324,8 @@ def interpret_life_arc(spread: dict) -> DomainReading:
     kt_count = spread["khong_thoi_count"]
     ta_kts = [kt for kt in spread["khong_thoi"] if kt["chu_su"] == "TA"]
     evidence = [
-        f"{dot} đợt độn → {kt_count} không thời sự",
-        f"Có {len(ta_kts)} KTS với chủ sự TA (tại KTS số {[k['index'] for k in ta_kts]})",
+        f"{dot} đợt độn → {kt_count} không–thời sự",
+        f"Có {len(ta_kts)} không–thời sự với chủ sự Quẻ Chủ (tại bước {[k['index'] for k in ta_kts]})",
     ]
 
     if dot == 1:
@@ -322,8 +334,8 @@ def interpret_life_arc(spread: dict) -> DomainReading:
             domain_vi="Vận đời",
             verdict="Ổn định / ít biến",
             explanation=(
-                "Hào động 3 hoặc 6 → 1 đợt độn → TA bất biến nhanh — "
-                "'người sang sang mãi, người bần bần cùng hoài' (sách p.54). "
+                "Hào động 3 hoặc 6 → 1 đợt độn → Quẻ Chủ ổn định nhanh — "
+                "'người sang sang mãi, người bần bần cùng hoài' (sách trang 54). "
                 "Cuộc đời ít thay đổi vận lớn."
             ),
             evidence=evidence,
@@ -334,7 +346,7 @@ def interpret_life_arc(spread: dict) -> DomainReading:
             domain_vi="Vận đời",
             verdict="Có biến giữa đời",
             explanation=(
-                "Hào động 1 hoặc 4 → 2 đợt độn → TA có biến đổi đáng kể giữa giai đoạn 1 và 2."
+                "Hào động 1 hoặc 4 → 2 đợt độn → Quẻ Chủ có biến đổi đáng kể giữa giai đoạn 1 và 2."
             ),
             evidence=evidence,
         )
@@ -343,8 +355,8 @@ def interpret_life_arc(spread: dict) -> DomainReading:
         domain_vi="Vận đời",
         verdict="Nhiều thăng trầm",
         explanation=(
-            "Hào động 2 hoặc 5 → 3 đợt độn → 13 không thời, 'nhiều đa đoan đưa đẩy TA thăng trầm' "
-            "(sách p.54). Cuộc đời có nhiều giai đoạn biến chuyển lớn."
+            "Hào động 2 hoặc 5 → 3 đợt độn → 13 không–thời sự, 'nhiều đa đoan đưa đẩy Quẻ Chủ thăng trầm' "
+            "(sách trang 54). Cuộc đời có nhiều giai đoạn biến chuyển lớn."
         ),
         evidence=evidence,
     )
@@ -357,16 +369,16 @@ def interpret_travel_safety(spread: dict) -> DomainReading:
 
     evidence = []
     for kt in q_kts:
-        evidence.append(f"KTS {kt['index']} ({kt['label']}): Quan cư — phương hại")
+        evidence.append(f"Không–thời sự {kt['index']} ({kt['label']}): Quan cư — phương hại")
     for kt in p_kts:
-        evidence.append(f"KTS {kt['index']} ({kt['label']}): Phụ cư — phương lợi")
+        evidence.append(f"Không–thời sự {kt['index']} ({kt['label']}): Phụ cư — phương lợi")
 
     if not q_kts and p_kts:
         return DomainReading(
             domain="travel",
             domain_vi="Xuất hành",
             verdict="An toàn",
-            explanation="Không có Quan, có Phụ — đường đi thuận lợi, gặp quý nhân.",
+            explanation="Không có Quan Quỷ, có Phụ Mẫu — đường đi thuận lợi, gặp quý nhân.",
             evidence=evidence,
         )
     if q_kts and not p_kts:
@@ -375,7 +387,7 @@ def interpret_travel_safety(spread: dict) -> DomainReading:
             domain_vi="Xuất hành",
             verdict="Hiểm nguy",
             explanation=(
-                f"Có {len(q_kts)} KTS Quan cư — TA nhập vào những phương này dễ gặp hại. Sách p.56."
+                f"Có {len(q_kts)} không–thời sự Quan Quỷ — Quẻ Chủ nhập vào những phương này dễ gặp hại. Sách trang 56."
             ),
             evidence=evidence,
         )
@@ -383,10 +395,10 @@ def interpret_travel_safety(spread: dict) -> DomainReading:
         return DomainReading(
             domain="travel",
             domain_vi="Xuất hành",
-            verdict="Có lợi có hại — tránh phương Q",
+            verdict="Có lợi có hại — tránh phương Quan Quỷ",
             explanation=(
-                f"{len(q_kts)} KTS Quan + {len(p_kts)} KTS Phụ — đi về phương P thì lợi, "
-                "đi về phương Q thì gặp hại."
+                f"{len(q_kts)} không–thời sự Quan Quỷ + {len(p_kts)} không–thời sự Phụ Mẫu — "
+                "đi về phương Phụ Mẫu thì lợi, đi về phương Quan Quỷ thì gặp hại."
             ),
             evidence=evidence,
         )
@@ -440,10 +452,10 @@ def luan_su(spread: dict) -> LuanSu:
     # Composed summary — 2-3 sentences.
     gender_phrase = "Nam" if spread.get("gender") == "nam" else "Nữ"
     summary_parts = [
-        f"{gender_phrase}, quẻ Tiên đề {tien_de['chanh']['name_vi']} dạng {chanh_dang}, "
-        f"Mệnh cung TA có {LUC_THAN_NAMES.get(menh_lt, menh_lt)} cư.",
-        f"Tổng {spread['khong_thoi_count']} không thời, phân bố chủ sự: "
-        + ", ".join(f"{LUC_THAN_NAMES.get(k, k)}={v}" for k, v in counts.items() if v > 0)
+        f"{gender_phrase}, quẻ Tiên đề {tien_de['chanh']['name_vi']} dạng {_dang_display(chanh_dang)}, "
+        f"Mệnh cung Quẻ Chủ có {_lt_display(menh_lt)} cư.",
+        f"Tổng {spread['khong_thoi_count']} không–thời sự, phân bố chủ sự: "
+        + ", ".join(f"{_lt_display(k)}={v}" for k, v in counts.items() if v > 0)
         + ".",
         f"Vận đời {readings[0].verdict.lower()}, tài lộc {readings[1].verdict.lower()}, "
         f"hôn nhân {readings[2].verdict.lower()}.",
@@ -453,7 +465,7 @@ def luan_su(spread: dict) -> LuanSu:
     return LuanSu(
         chu_su_counts=counts,
         menh_cung_lt=menh_lt,
-        menh_cung_lt_name=LUC_THAN_NAMES.get(menh_lt, menh_lt),
+        menh_cung_lt_name=_lt_display(menh_lt),
         chanh_dang_tien_de=chanh_dang,
         domain_readings=readings,
         composed_summary=composed,
