@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import EastWestBridgeCard from "./EastWestBridgeCard.vue";
 
 describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
-  it("chuyển đúng 14 cặp phủ kín 28 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
+  it("chuyển đúng 15 cặp phủ kín 30 bộ sách Đông–Tây, không rò mã máy hay tím AI", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(EastWestBridgeCard);
@@ -13,7 +13,7 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
 
     const tabs = [...host.querySelectorAll("button.ewb-tab")];
-    expect(tabs).toHaveLength(14);
+    expect(tabs).toHaveLength(15);
     expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
     expect(host.textContent).toContain("Darwin (1872 · Ch.VI)");
     expect(host.textContent).toContain("Rãnh mũi–má");
@@ -82,6 +82,11 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     await nextTick();
     expect(host.textContent).toContain("Lễ Ký · Ngọc Tảo (Cửu dung)");
     expect(host.textContent).toContain("Angelo Mosso (Turin / London, 1896)");
+
+    tabs[14].click();
+    await nextTick();
+    expect(host.textContent).toContain("Quản Tử · Nội Nghiệp");
+    expect(host.textContent).toContain("Edward B. Titchener (Cornell, 1896)");
 
     expect(host.textContent).not.toMatch(
       /t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|FACS/,

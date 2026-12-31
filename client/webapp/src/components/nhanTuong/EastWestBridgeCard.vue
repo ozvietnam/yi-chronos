@@ -160,6 +160,17 @@ const BRIDGES = [
     westView: "Giải thích co mạch khi giật mình, mối liên hệ gần gũi giữa mắt và thần kinh, cùng ảnh hưởng của giấc ngủ tới hơi thở.",
     action: "Mỗi sáng thả lỏng vai 30 giây, nhìn ngang dịu nhẹ và thở chậm 3 nhịp để sắc mặt và ánh mắt phục hồi tự nhiên.",
   },
+  {
+    id: "attention-poise",
+    short: "Định tâm & Chú ý",
+    eastSource: "Quản Tử · Nội Nghiệp",
+    eastQuote: "“Dáng không ngay thì đức chẳng tụ; lòng chẳng tĩnh thì tâm khó an. Nội lực vững như suối nguồn thì diện mạo tự an hòa.”",
+    eastView: "Dọn bớt xao nhãng, ngồi đứng ngay ngắn để hơi thở điều hòa và giác quan cùng nét mặt dịu lại tự nhiên.",
+    westSource: "Edward B. Titchener (Cornell, 1896)",
+    westQuote: "“Mỗi cảm xúc đều đi kèm thay đổi đồng thời về mạch đập, nhịp thở, lưu lượng và trương lực cơ; không có khung giờ cố định cho tâm trạng.”",
+    westView: "Chỉ ra ánh mắt tự hướng theo sự chú ý và mỗi người phục hồi cảm xúc với nhịp riêng, tránh gồng căng hay dán nhãn cứng.",
+    action: "Khi xao nhãng, buông tay khỏi bàn phím 20 giây, giữ lưng thẳng thoải mái và đặt mắt ở một điểm tĩnh để tâm trí lắng lại.",
+  },
 ];
 
 const selectedId = ref("fold");
