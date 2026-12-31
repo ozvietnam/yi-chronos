@@ -1,0 +1,255 @@
+{
+  "dot": 31,
+  "scope": "Kiểm định cụm lá (chart-level permutation MC=20.000, cluster bootstrap B=10.000, CMH, paired sign test nội lá, 5 hướng sinh khắc, loại từ mất mát & 5-fold GroupKFold) cho Nạp Âm Năm–Đại Vận vs Lục Xung trên 269/199/144 dòng đủ trụ Can–Chi Trích Thiên Tủy",
+  "zero_pii": true,
+  "zero_llm": true,
+  "seed": 20261231,
+  "mc_perms": 20000,
+  "boot_b": 10000,
+  "tn69_cluster_robust_nap_am": {
+    "chart_perm_all_269": {
+      "n_charts": 173,
+      "n_rows": 269,
+      "fav_1": 48,
+      "n_1": 103,
+      "pct_1": 46.6,
+      "fav_0": 101,
+      "n_0": 166,
+      "pct_0": 60.84,
+      "diff_pp": -14.24,
+      "mc_chart_perm_p": 0.030298,
+      "bonf_p": 0.090895,
+      "significant_bonf_005": false
+    },
+    "chart_perm_single_199": {
+      "n_charts": 145,
+      "n_rows": 199,
+      "fav_1": 27,
+      "n_1": 72,
+      "pct_1": 37.5,
+      "fav_0": 70,
+      "n_0": 127,
+      "pct_0": 55.12,
+      "diff_pp": -17.62,
+      "mc_chart_perm_p": 0.028049,
+      "bonf_p": 0.084146,
+      "significant_bonf_005": false
+    },
+    "chart_perm_no_xung_144": {
+      "n_charts": 118,
+      "n_rows": 144,
+      "fav_1": 21,
+      "n_1": 55,
+      "pct_1": 38.18,
+      "fav_0": 56,
+      "n_0": 89,
+      "pct_0": 62.92,
+      "diff_pp": -24.74,
+      "mc_chart_perm_p": 0.0064,
+      "bonf_p": 0.019199,
+      "significant_bonf_005": true
+    },
+    "bootstrap_na_all_269": {
+      "n_charts": 173,
+      "obs_diff_pp": -14.24,
+      "ci95_low_pp": -27.0,
+      "ci95_high_pp": -1.1,
+      "boot_p_two_sided": 0.0326
+    },
+    "bootstrap_na_single_199": {
+      "n_charts": 145,
+      "obs_diff_pp": -17.62,
+      "ci95_low_pp": -32.46,
+      "ci95_high_pp": -2.31,
+      "boot_p_two_sided": 0.0248
+    },
+    "bootstrap_na_no_xung_144": {
+      "n_charts": 118,
+      "obs_diff_pp": -24.74,
+      "ci95_low_pp": -41.1,
+      "ci95_high_pp": -7.65,
+      "boot_p_two_sided": 0.0044
+    },
+    "bootstrap_xung_single_199": {
+      "n_charts": 145,
+      "obs_diff_pp": -17.11,
+      "ci95_low_pp": -31.62,
+      "ci95_high_pp": -1.66,
+      "boot_p_two_sided": 0.0272
+    },
+    "paired_sign_na_all_269": {
+      "n_mixed_charts": 42,
+      "win_no_khac": 17,
+      "win_khac": 17,
+      "ties": 8,
+      "mean_paired_diff_pp": 0.0,
+      "sign_p_two_sided": 1.0
+    },
+    "paired_sign_na_single_199": {
+      "n_mixed_charts": 18,
+      "win_no_khac": 5,
+      "win_khac": 6,
+      "ties": 7,
+      "mean_paired_diff_pp": -0.93,
+      "sign_p_two_sided": 1.0
+    },
+    "paired_sign_na_no_xung_144": {
+      "n_mixed_charts": 8,
+      "win_no_khac": 2,
+      "win_khac": 3,
+      "ties": 3,
+      "mean_paired_diff_pp": -2.08,
+      "sign_p_two_sided": 1.0
+    },
+    "paired_sign_xung_single_199": {
+      "n_mixed_charts": 25,
+      "win_no_khac": 8,
+      "win_khac": 3,
+      "ties": 14,
+      "mean_paired_diff_pp": -20.0,
+      "sign_p_two_sided": 0.226562
+    },
+    "cmh_na_stratified_by_xung_199": {
+      "chi2": 6.5411,
+      "or_mh": 0.4638,
+      "p_two_sided": 0.010541
+    },
+    "direction_5way_single_199": {
+      "ty_hoa": {
+        "fav": 22,
+        "n": 44,
+        "pct": 50.0
+      },
+      "nam_sinh_van": {
+        "fav": 27,
+        "n": 43,
+        "pct": 62.79
+      },
+      "van_sinh_nam": {
+        "fav": 21,
+        "n": 40,
+        "pct": 52.5
+      },
+      "nam_khac_van": {
+        "fav": 13,
+        "n": 36,
+        "pct": 36.11
+      },
+      "van_khac_nam": {
+        "fav": 14,
+        "n": 36,
+        "pct": 38.89
+      }
+    },
+    "no_death_single_199": {
+      "fav_1": 27,
+      "n_1": 50,
+      "pct_1": 54.0,
+      "fav_0": 69,
+      "n_0": 95,
+      "pct_0": 72.63,
+      "diff_pp": -18.63,
+      "fisher_p": 0.027907
+    },
+    "no_death_no_xung": {
+      "fav_1": 21,
+      "n_1": 39,
+      "pct_1": 53.85,
+      "fav_0": 55,
+      "n_0": 71,
+      "pct_0": 77.46,
+      "diff_pp": -23.62,
+      "fisher_p": 0.016925
+    }
+  },
+  "tn70_group_kfold_comparison": {
+    "single_199": {
+      "xung_only": {
+        "features": [
+          "xung_any"
+        ],
+        "n_charts": 145,
+        "n_rows": 199,
+        "auroc": 0.5102,
+        "log_loss": 0.6897,
+        "accuracy_pct": 51.26
+      },
+      "na_year_van_khac": {
+        "features": [
+          "na_y_khac"
+        ],
+        "n_charts": 145,
+        "n_rows": 199,
+        "auroc": 0.5172,
+        "log_loss": 0.6912,
+        "accuracy_pct": 51.26
+      },
+      "xung_plus_na": {
+        "features": [
+          "xung_any",
+          "na_y_khac"
+        ],
+        "n_charts": 145,
+        "n_rows": 199,
+        "auroc": 0.5722,
+        "log_loss": 0.6816,
+        "accuracy_pct": 62.81
+      }
+    },
+    "all_269": {
+      "xung_only": {
+        "features": [
+          "xung_any"
+        ],
+        "n_charts": 173,
+        "n_rows": 269,
+        "auroc": 0.4775,
+        "log_loss": 0.6936,
+        "accuracy_pct": 53.9
+      },
+      "na_year_van_khac": {
+        "features": [
+          "na_y_khac"
+        ],
+        "n_charts": 173,
+        "n_rows": 269,
+        "auroc": 0.5265,
+        "log_loss": 0.6869,
+        "accuracy_pct": 55.02
+      },
+      "xung_plus_na": {
+        "features": [
+          "xung_any",
+          "na_y_khac"
+        ],
+        "n_charts": 173,
+        "n_rows": 269,
+        "auroc": 0.5548,
+        "log_loss": 0.6892,
+        "accuracy_pct": 54.65
+      }
+    },
+    "interaction_2x2_single_199": {
+      "xung=0_na=0": {
+        "fav": 56,
+        "n": 89,
+        "pct": 62.92
+      },
+      "xung=0_na=1": {
+        "fav": 21,
+        "n": 55,
+        "pct": 38.18
+      },
+      "xung=1_na=0": {
+        "fav": 14,
+        "n": 38,
+        "pct": 36.84
+      },
+      "xung=1_na=1": {
+        "fav": 6,
+        "n": 17,
+        "pct": 35.29
+      }
+    }
+  }
+}

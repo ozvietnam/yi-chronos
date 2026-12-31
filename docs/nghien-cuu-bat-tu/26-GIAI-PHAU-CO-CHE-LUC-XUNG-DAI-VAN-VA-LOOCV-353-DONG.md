@@ -1,6 +1,6 @@
 # Chuyên khảo 26 — Giải Phẫu Cơ Chế Tín Hiệu *Lục Xung Đại Vận* & Kiểm Chứng Ngoài Mẫu Trên *Trích Thiên Tủy*
 
-> **Đợt 129 (`TN59–TN60`)** · Nối tiếp phát hiện `van_xung` ở Chuyên khảo 25 trên `353` dòng có Địa chi Đại Vận (`209` lá; riêng vận đơn chi là **`283` dòng / `193` lá**) · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Kiểm chứng ngoài mẫu cả `5-fold` theo cụm lá lẫn bỏ từng lá một (*Leave-One-Chart-Out*), **chỉ mô tả quy ước bình chú cổ điển** (*Trích Thiên Tủy Xiển Vi*, không đồng nhất nhân quả đời thực).
+> **Đợt 129 (`TN59–TN60`)** · Nối tiếp phát hiện *Lục Xung Đại Vận* ở Chuyên khảo 25 trên `353` dòng có Địa chi Đại Vận (`209` lá; riêng vận đơn chi là **`283` dòng / `193` lá**) · **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Kiểm chứng ngoài mẫu cả `5-fold` theo cụm lá lẫn bỏ từng lá một (*Leave-One-Chart-Out*), **chỉ mô tả quy ước bình chú cổ điển** (*Trích Thiên Tủy Xiển Vi*, không đồng nhất nhân quả đời thực).
 
 ---
 
@@ -10,7 +10,7 @@ Sau khi Chuyên khảo 25 thấy *Đại Vận Lục Xung* với bản mệnh l�
 
 1. **Có phải do nhiễu cường độ lá số?** Phân tầng theo `3` vùng phe mình (`< 40%`, `40–80%`, `>= 80%`) bằng kiểm định `Cochran–Mantel–Haenszel` (*CMH*).
 2. **Nhóm *Tứ Khố* (*Thìn–Tuất, Sửu–Mùi*) có thật sự tốt lên nhờ *"xung khai mộ khố"* không?** So sánh `3` nhóm và đủ `6` cặp *Lục Xung*.
-3. **Quan niệm *"xung khứ Kỵ thần thì tốt"* có đúng trên văn bản này không?** Đối chiếu cả phép cân bằng *Phù ức* lẫn nhãn *Dụng thần* gốc của Nhậm Thiết Tiều (`85` dòng khớp trực tiếp).
+3. **Quan niệm *"xung khứ Kỵ thần thì tốt"* có đúng trên văn bản này không?** Đối chiếu cả phép cân bằng *Phù ức* lẫn nhãn *Dụng thần* gốc của Nhậm Thiết Tiều (`85/386` dòng khớp, tức `80/353` dòng có Địa chi).
 4. **Một luật siêu đơn giản *«tránh Lục Xung»* so với *Phù ức* và ngưỡng lật `80%` thì thắng hay thua khi kiểm ngoài mẫu?**
 
 ---
@@ -71,7 +71,7 @@ Cả **`6/6` cặp *Lục Xung*** trên vận đơn chi đều nằm dưới `37
 | Chỉ *Phù ức* | `49,58%` / `0,4765` / `0,6972` / `0,2520` | `53,00%` / `0,4931` / `0,6926` / `0,2497` |
 | Kết hợp *Lục Xung* + *Phù ức* | `59,21%` / `0,5527` / `0,6864` / `0,2465` | `60,78%` / **`0,6216`** / `0,6583` / `0,2328` |
 
-*(Cảnh báo phương pháp đo: khi bỏ đúng `1` lá mỗi lượt trên đặc trưng nhị phân đơn lẻ, `AUROC` bị đảo hạng giả tạo xuống `0,3452` / `0,3644` do tâm phân bố lớp bị lệch ngược — vì vậy bảng chính dùng `5-fold` theo cụm lá kết hợp `Log-Loss` và `Brier`; giá trị `AUROC` trong mẫu của *Lục Xung* là `0,5842` và `0,6252`.)*
+*(Cảnh báo phương pháp đo: khi bỏ đúng `1` lá mỗi lượt trên đặc trưng nhị phân đơn lẻ, `AUROC` bị đảo hạng giả tạo xuống `0,3452` / `0,3644` do tâm phân bố lớp bị lệch ngược — vì vậy bảng chính dùng `5-fold` theo cụm lá kết hợp `Log-Loss` và `Brier`; giá trị `AUROC` trong mẫu của Lục Xung là `0,5842` và `0,6252`.)*
 
 ---
 

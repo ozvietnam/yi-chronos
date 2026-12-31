@@ -44,7 +44,7 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
 # Be Vietnam Pro + Helvetica Neue .arrow-sym đảm bảo ToUnicode tiếng Việt và glyph `↔` sạch 100%.
 CSS = """
 @page { size: A4; margin: 1.4cm 1.2cm 1.55cm 1.2cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.3pt; } }
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.3pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
@@ -79,7 +79,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.75em 0; }
 
 
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lstrip().lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -123,8 +123,8 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         "lang: vi\n"
         'toc-title: "Mục lục"\n'
         "---\n\n"
-        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Văn bản phục dựng và khảo chứng thuộc **phạm vi công cộng** "
-        "(`PUBLIC-DOMAIN`). Mọi quy luật và câu phú cổ truyền được lưu giữ trung thực như **kinh nghiệm cổ nhân** "
+        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Văn bản phục dựng và khảo chứng thuộc **phạm vi công cộng**. "
+        "Mọi quy luật và câu phú cổ truyền được lưu giữ trung thực như **kinh nghiệm cổ nhân** "
         "phục vụ nghiên cứu văn bản học và toán học tổ hợp — không dùng để phán định số phận cứng.\n\n"
     )
     body = _clean_md(_strip_first_h1((book_dir / "content.md").read_text(encoding="utf-8")))
@@ -152,7 +152,10 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = re.sub(r"↔[\ufe0e\ufe0f]?", '<span class="arrow-sym">↔</span>', html_text)
+        head_part, sep, body_part = html_text.partition("<body")
+        if sep:
+            body_part = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', body_part)
+            html_text = head_part + sep + body_part
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML

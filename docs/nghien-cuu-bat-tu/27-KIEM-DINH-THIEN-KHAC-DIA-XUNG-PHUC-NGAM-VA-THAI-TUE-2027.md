@@ -6,7 +6,7 @@
 
 ## 1. Kết quả `TN61` — Các tín hiệu *"nặng ký"* truyền miệng đều không qua `Bonferroni m = 5`
 
-> **Định lý đồng nhất cực tính (phát hiện phụ):** Trong vòng `60` Hoa Giáp hợp lệ, mọi trụ đều có *Thiên can* và *Địa chi* cùng cực (cùng dương hoặc cùng âm), và mọi cặp *Lục Xung* cũng nối hai chi cùng cực. Vì thế, khi đã có *Lục Xung* địa chi, điều kiện *«khắc can cùng cực»* và *«khắc can bất kỳ»* là **trùng khít 100%** (trên cả `269` dòng sách cổ lẫn `518.400` bộ hợp lệ).
+> **Định lý đồng nhất cực tính (phát hiện phụ):** Trong vòng `60` Hoa Giáp hợp lệ, mọi trụ đều có *Thiên can* và *Địa chi* cùng cực (cùng dương hoặc cùng âm), và mọi cặp *Lục Xung* cũng nối hai chi cùng cực. Vì thế, khi đã có *Lục Xung* địa chi, điều kiện *«khắc can cùng cực»* và *«khắc can bất kỳ»* (khắc `2` chiều) là **trùng khít 100%** (trên cả `269` dòng sách cổ lẫn `518.400` bộ hợp lệ).
 
 ### 1.1. `5` phép thử chính trên lời bình vận (`Monte Carlo = 20.000`, `m = 5`)
 
@@ -23,7 +23,7 @@
 Chỉ xét riêng các dòng đủ trụ Can–Chi **đang có *Lục Xung***:
 
 - **Toàn bộ (`90` dòng):** *Thiên Khắc Địa Xung* **`31/60` (`51,67%`)** vs chỉ xung địa chi **`15/30` (`50,00%`)** — chênh **`+1,67` điểm `%`**, `Fisher p = 1,000000`.
-- **Vận đơn chi (`55` dòng):** *Thiên Khắc Địa Xung* **`9/32` (`28,12%`)** vs chỉ xung địa chi **`11/23` (`47,83%`)** — chênh **`−19,70` điểm `%`**, `Fisher p = 0,163024` *(chưa đủ lực thống kê để tách khỏi tín hiệu *Lục Xung* đơn thuần ở Chuyên khảo 25–26)*.
+- **Vận đơn chi (`55` dòng):** *Thiên Khắc Địa Xung* **`9/32` (`28,12%`)** vs chỉ xung địa chi **`11/23` (`47,83%`)** — chênh **`−19,70` điểm `%`**, `Fisher p = 0,163024` *(chưa đủ lực thống kê để tách khỏi tín hiệu Lục Xung đơn thuần ở Chuyên khảo 25–26)*.
 
 ---
 
@@ -43,7 +43,7 @@ Năm **Đinh Mùi `2027`** có chi xung **`Sửu`**, chi hại **`Tý`**, và ha
 | *Hình* (`Sửu/Tuất`) hoặc *Xung/Hại* (`Sửu/Tý`) | `16,67%` | `268.400` | **`51,77%`** | `1 − (10/12)⁴` |
 | **Gộp *Trực / Xung / Hại / Hình*** (`4` chi) | **`33,33%`** (`1/3`) | **`416.000`** | **`80,25%`** (`4/5`) | `1 − (8/12)⁴` |
 
-*(Ghi chú: riêng nhãn *Trực/Xung/Hại* chỉ lấy ở trụ Năm đã trúng **`1/4` dân số**; tính thêm *Hình* (`Tuất`) lên **`33,33%`**, tức cứ **`3` người Việt có `1` người** mang nhãn *"phạm Thái Tuế"* theo tuổi! Nếu quét cả `4` trụ thì tới **`4/5` (`80,25%`)** lá số đều có ít nhất `1` trụ dính `Mùi/Sửu/Tý/Tuất`.)*
+*(Ghi chú: riêng nhãn Trực/Xung/Hại chỉ lấy ở trụ Năm đã trúng **`1/4` dân số**; tính thêm Hình (`Tuất`) lên **`33,33%`**, tức cứ **`3` người Việt có `1` người** mang nhãn "phạm Thái Tuế" theo tuổi! Nếu quét cả `4` trụ thì tới **`4/5` (`80,25%`)** lá số đều có ít nhất `1` trụ dính `Mùi/Sửu/Tý/Tuất`.)*
 
 ### 2.2. Kiểm chứng tính bất biến trên cả `60` Hoa Giáp
 

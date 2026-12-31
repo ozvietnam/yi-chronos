@@ -207,6 +207,7 @@ GET /api/lunar-returns
 GET /api/natal-universe
 POST /api/nhan-tuong/doi-chieu-t0
 GET /api/nhan-tuong/meta
+GET /api/nhan-tuong/muc-luc-14-sach
 POST /api/nhan-tuong/phan-tich
 POST /api/nhan-tuong/phan-tich-anh
 GET /api/nhan-tuong/sach-12-tang
