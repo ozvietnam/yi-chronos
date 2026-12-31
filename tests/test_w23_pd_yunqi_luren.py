@@ -187,10 +187,18 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
         "Tam Hư",
         "Thủy bất cập",
         "Đắc Thủ Giả Sinh",
+        "Thốn tại Nam · Xích tại Bắc",
+        "Thốn tại Bắc · Xích tại Nam",
+        "Đại nhi Phù",
+        "Đoản nhi Sáp",
+        "Đại nhi Trường",
+        "Xuân Huyền · Hạ Hồng · Thu Mao · Đông Thạch",
     ):
         assert req in sw, f"Missing marker in Suwen Yunqi: {req}"
     assert "Mậu Tuất Thổ" not in sw
     assert "Lao Cung / Ngư Tế" not in sw
+    assert "Thiên Hình · Vận Lâm Thiên · Thuận Hóa · Tiểu Nghịch · Bất Hòa" not in sw
+    assert "Tế / Thực / Hư" not in sw
 
     lr = (
         _ROOT / "data" / "restored_books" / "ky-mon-luc-nham-dai-toan-quyen-7-12-pd" / "content.md"
@@ -230,8 +238,17 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
         "Thụ Hổ Khắc Thần",
         "Chế Quỷ Lương Y",
         "Hợp Trung Phạm Sát",
+        "Định Chương",
+        "Tăng Môn",
+        "Trung truyền và Mạt truyền đều rơi Tuần Không",
+        "Độc Túc quái",
+        "Khảo Sơ Thời",
+        "Thiên Tâm · Hồi Hoàn",
+        "Dĩ Hung Chế Hung",
     ):
         assert req in lr, f"Missing marker in Luren Q7-12: {req}"
     assert "Dương thần dẫn trước Quý Nhân" not in lr
     assert "lấy nhầm Thiệp Hại thay cho Tặc Khắc" not in lr
     assert "Kỷ nhật lấy Ngọ thượng" not in lr
+    for bad in ("Cổn Chương", "Chính Thời", "Tản Băng Bão Dương", "Áp Sát", "Áp sát", "Thất Linh", "Đảo Hồi", "cầu mưa", "Đính Ngoa", "Quán Nguyệt", "Hồ Hoàn", "Tùy Thời"):
+        assert bad not in lr, f"Unexpected stale marker in Luren Q7-12: {bad}"
