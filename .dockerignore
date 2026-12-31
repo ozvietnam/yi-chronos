@@ -23,6 +23,20 @@ data/
 !data/restored_books/
 !data/restored_books/**/content.md
 !data/restored_books/**/manifest.json
+!data/restored_books/nhan-tuong-linh-khu-ngu-sac-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/index_12_tang.json
+!data/restored_books/nhan-tuong-ma-y-toan-bien-thai-thanh/index_12_tang.json
+!data/restored_books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-nguyet-ba-dong-trung-ky-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-nhan-luan-dai-thong-phu-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/index_12_tang.json
+!data/restored_books/nhan-tuong-tay-phuong-cheiro-galton/index_12_tang.json
+!data/restored_books/nhan-tuong-darwin-bieu-cam-1872-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-charles-bell-giai-phau-1844-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-lavater-pocket-1817-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-mantegazza-1890-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-william-james-1890-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
 # Seed JSON — paradigm engines load runtime (cung Phu Thê, Mai Hoa, Bát Tự...)

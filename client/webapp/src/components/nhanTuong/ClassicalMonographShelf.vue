@@ -6,6 +6,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  apiBase: {
+    type: String,
+    default: "/api/nhan-tuong",
+  },
 });
 
 const GROUPS = [
@@ -16,8 +20,33 @@ const GROUPS = [
   { id: "phuong-tay", label: "Cheiro · Galton" },
 ];
 
+const viewMode = ref("core");
 const activeGroup = ref("all");
 const query = ref("");
+
+// Mục lục toàn bộ chương sách cổ Đông – Tây (tải lười khi bấm sang thẻ thứ hai).
+const bookData = ref(null);
+const bookLoading = ref(false);
+const bookError = ref("");
+const bookTradition = ref("all");
+const selectedBookId = ref("");
+const bookQuery = ref("");
+
+async function openBookIndex() {
+  viewMode.value = "books";
+  if (bookData.value || bookLoading.value) return;
+  bookLoading.value = true;
+  bookError.value = "";
+  try {
+    const res = await fetch(`${props.apiBase}/muc-luc-14-sach`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    bookData.value = await res.json();
+  } catch {
+    bookError.value = "Chưa tải được mục lục sách cổ lúc này.";
+  } finally {
+    bookLoading.value = false;
+  }
+}
 
 function groupOf(slug) {
   const s = String(slug || "");
@@ -56,6 +85,11 @@ function safeHttpsUrl(raw) {
   }
 }
 
+function safePdfPath(raw) {
+  const s = String(raw || "").trim();
+  return /^\/api\/library\/restored-books\/[a-z0-9-]+\/export-pdf$/.test(s) ? s : "";
+}
+
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase();
   return props.monographs.filter((m) => {
@@ -70,54 +104,188 @@ function groupCount(id) {
   if (id === "all") return props.monographs.length;
   return props.monographs.filter((m) => groupOf(m.slug) === id).length;
 }
+
+const bookOptions = computed(() => {
+  const books = bookData.value?.books || [];
+  if (bookTradition.value === "all") return books;
+  return books.filter((b) => b.tradition === bookTradition.value);
+});
+
+const filteredChapters = computed(() => {
+  const all = bookData.value?.chapters || [];
+  const q = bookQuery.value.trim().toLowerCase();
+  return all.filter((c) => {
+    if (bookTradition.value !== "all" && c.tradition !== bookTradition.value) return false;
+    if (selectedBookId.value && c.book_id !== selectedBookId.value) return false;
+    if (!q) return true;
+    const hay = `${c.book_label_vi || ""} ${c.title_vi || ""} ${c.title_zh || ""} ${c.source_quote_zh || ""} ${c.summary_vi || ""}`.toLowerCase();
+    return hay.includes(q);
+  });
+});
+
+function setTradition(trad) {
+  bookTradition.value = trad;
+  selectedBookId.value = "";
+}
 </script>
 
 <template>
   <section class="cm-wrap" role="region" aria-label="Tra cứu nhanh các chuyên khảo cổ tịch Nhân Tướng">
-    <div class="cm-controls">
-      <div class="cm-chips" role="tablist" aria-label="Lọc chuyên khảo theo bộ sách">
-        <button
-          v-for="g in GROUPS"
-          :key="g.id"
-          type="button"
-          role="tab"
-          :aria-selected="activeGroup === g.id"
-          :class="['cm-chip', { 'is-active': activeGroup === g.id }]"
-          @click="activeGroup = g.id"
-        >
-          {{ g.label }} ({{ groupCount(g.id) }})
-        </button>
-      </div>
-      <input
-        v-model="query"
-        type="search"
-        class="cm-search"
-        placeholder="Tìm từ khóa (vd: thanh âm, ánh mắt, Galton…)"
-        aria-label="Tìm trong chuyên khảo cổ tịch"
-      />
+    <div class="cm-mode-row" role="tablist" aria-label="Chế độ tra cứu thư viện">
+      <button
+        type="button"
+        role="tab"
+        class="cm-mode-btn"
+        :class="{ 'is-active': viewMode === 'core' }"
+        :aria-selected="viewMode === 'core'"
+        @click="viewMode = 'core'"
+      >
+        Chuyên khảo chọn lọc ({{ monographs.length }})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="cm-mode-btn cm-mode-books"
+        :class="{ 'is-active': viewMode === 'books' }"
+        :aria-selected="viewMode === 'books'"
+        @click="openBookIndex"
+      >
+        Mục lục sách cổ (Đông · Tây)
+      </button>
     </div>
 
-    <p v-if="!filtered.length" class="cm-empty">Không có chuyên khảo khớp từ khóa hiện tại.</p>
-
-    <ul v-else class="cm-list">
-      <li v-for="m in filtered" :key="m.slug" class="cm-item">
-        <div class="cm-item-head">
-          <strong class="cm-title">{{ m.title_vi }}</strong>
-          <span v-if="m.title_zh" class="cm-zh">{{ m.title_zh }}</span>
+    <template v-if="viewMode === 'core'">
+      <div class="cm-controls">
+        <div class="cm-chips" role="tablist" aria-label="Lọc chuyên khảo theo bộ sách">
+          <button
+            v-for="g in GROUPS"
+            :key="g.id"
+            type="button"
+            role="tab"
+            :aria-selected="activeGroup === g.id"
+            :class="['cm-chip', { 'is-active': activeGroup === g.id }]"
+            @click="activeGroup = g.id"
+          >
+            {{ g.label }} ({{ groupCount(g.id) }})
+          </button>
         </div>
-        <blockquote v-if="m.source_quote_zh" class="cm-quote">{{ m.source_quote_zh }}</blockquote>
-        <p v-if="m.summary_vi" class="cm-summary">{{ m.summary_vi }}</p>
-        <a
-          v-if="safeHttpsUrl(m.primary_source_url)"
-          :href="safeHttpsUrl(m.primary_source_url)"
-          class="cm-src"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Xem nguyên bản công cộng ↗
-        </a>
-      </li>
-    </ul>
+        <input
+          v-model="query"
+          type="search"
+          class="cm-search"
+          placeholder="Tìm từ khóa (vd: thanh âm, ánh mắt, Galton…)"
+          aria-label="Tìm trong chuyên khảo cổ tịch"
+        />
+      </div>
+
+      <p v-if="!filtered.length" class="cm-empty">Không có chuyên khảo khớp từ khóa hiện tại.</p>
+
+      <ul v-else class="cm-list">
+        <li v-for="m in filtered" :key="m.slug" class="cm-item">
+          <div class="cm-item-head">
+            <strong class="cm-title">{{ m.title_vi }}</strong>
+            <span v-if="m.title_zh" class="cm-zh">{{ m.title_zh }}</span>
+          </div>
+          <blockquote v-if="m.source_quote_zh" class="cm-quote">{{ m.source_quote_zh }}</blockquote>
+          <p v-if="m.summary_vi" class="cm-summary">{{ m.summary_vi }}</p>
+          <a
+            v-if="safeHttpsUrl(m.primary_source_url)"
+            :href="safeHttpsUrl(m.primary_source_url)"
+            class="cm-src"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Xem nguyên bản công cộng ↗
+          </a>
+        </li>
+      </ul>
+    </template>
+
+    <template v-else>
+      <p v-if="bookLoading" class="cm-empty">Đang tải mục lục toàn bộ sách cổ Đông – Tây…</p>
+      <p v-else-if="bookError" class="cm-empty">{{ bookError }}</p>
+      <template v-else-if="bookData">
+        <div class="cm-controls">
+          <div class="cm-chips" role="group" aria-label="Lọc truyền thống Đông hoặc Tây">
+            <button
+              type="button"
+              class="cm-chip"
+              :class="{ 'is-active': bookTradition === 'all' }"
+              :aria-pressed="bookTradition === 'all'"
+              @click="setTradition('all')"
+            >
+              Tất cả ({{ bookData.total_books }} bộ · {{ bookData.total_chapters_all }} chương)
+            </button>
+            <button
+              type="button"
+              class="cm-chip"
+              :class="{ 'is-active': bookTradition === 'dong' }"
+              :aria-pressed="bookTradition === 'dong'"
+              @click="setTradition('dong')"
+            >
+              Á Đông ({{ bookData.dong_books }})
+            </button>
+            <button
+              type="button"
+              class="cm-chip"
+              :class="{ 'is-active': bookTradition === 'tay' }"
+              :aria-pressed="bookTradition === 'tay'"
+              @click="setTradition('tay')"
+            >
+              Phương Tây ({{ bookData.tay_books }})
+            </button>
+          </div>
+          <div class="cm-book-filter-row">
+            <select v-model="selectedBookId" class="cm-select" aria-label="Chọn bộ sách cổ">
+              <option value="">Tất cả bộ sách trong nhóm</option>
+              <option v-for="b in bookOptions" :key="b.book_id" :value="b.book_id">
+                {{ b.label_vi }} ({{ b.chapter_count }} chương)
+              </option>
+            </select>
+            <input
+              v-model="bookQuery"
+              type="search"
+              class="cm-search"
+              placeholder="Tìm chương (vd: nụ cười, khí sắc, Duchenne, ánh mắt…)"
+              aria-label="Tìm trong mục lục chương sách cổ"
+            />
+          </div>
+        </div>
+
+        <p v-if="!filteredChapters.length" class="cm-empty">Không có chương sách khớp bộ lọc hiện tại.</p>
+        <ul v-else class="cm-list">
+          <li v-for="ch in filteredChapters" :key="`${ch.book_id}-${ch.slug}`" class="cm-item cm-book-item">
+            <div class="cm-item-head">
+              <span class="cm-book-tag">{{ ch.book_label_vi }}</span>
+              <strong class="cm-title">{{ ch.title_vi }}</strong>
+              <span v-if="ch.title_zh" class="cm-zh">{{ ch.title_zh }}</span>
+            </div>
+            <blockquote v-if="ch.source_quote_zh" class="cm-quote">{{ ch.source_quote_zh }}</blockquote>
+            <p v-if="ch.summary_vi" class="cm-summary">{{ ch.summary_vi }}</p>
+            <div class="cm-links">
+              <a
+                v-if="safePdfPath(ch.pdf_url)"
+                :href="safePdfPath(ch.pdf_url)"
+                class="cm-src"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tải sách PDF ↗
+              </a>
+              <a
+                v-if="safeHttpsUrl(ch.primary_source_url)"
+                :href="safeHttpsUrl(ch.primary_source_url)"
+                class="cm-src is-muted"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xem nguyên bản ↗
+              </a>
+            </div>
+          </li>
+        </ul>
+      </template>
+    </template>
   </section>
 </template>
 
@@ -128,10 +296,47 @@ function groupCount(id) {
   flex-direction: column;
   gap: 10px;
 }
+.cm-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cm-mode-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cm-mode-btn:focus-visible,
+.cm-chip:focus-visible,
+.cm-select:focus-visible,
+.cm-search:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.cm-mode-btn.is-active {
+  border-color: var(--read-han, #e8be5a);
+  color: var(--read-heading, #fffaf0);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+}
 .cm-controls {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.cm-book-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 6px;
+}
+@media (max-width: 520px) {
+  .cm-book-filter-row {
+    grid-template-columns: 1fr;
+  }
 }
 .cm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-chip {
@@ -149,6 +354,7 @@ function groupCount(id) {
   color: var(--read-heading, #f3e6c8);
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
 }
+.cm-select,
 .cm-search {
   width: 100%;
   box-sizing: border-box;
@@ -183,6 +389,12 @@ function groupCount(id) {
   flex-direction: column;
   gap: 2px;
 }
+.cm-book-tag {
+  align-self: flex-start;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--read-jade, #6fa388);
+}
 .cm-title { font-size: 0.82rem; color: var(--read-heading, #f3e6c8); line-height: 1.35; }
 .cm-zh { font-size: 0.75rem; color: var(--read-text-dim, #bfa98b); }
 .cm-quote {
@@ -200,12 +412,20 @@ function groupCount(id) {
   line-height: 1.42;
   color: var(--read-text-soft, #e0d2bc);
 }
+.cm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .cm-src {
   align-self: flex-start;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--read-han, #e8be5a);
   text-decoration: none;
+}
+.cm-src.is-muted {
+  color: var(--read-text-dim, #bfa98b);
 }
 .cm-empty { margin: 0; font-size: 0.8rem; color: var(--read-text-dim, #bfa98b); }
 </style>
