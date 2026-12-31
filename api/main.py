@@ -5801,8 +5801,8 @@ def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20
     remain publicly searchable.
     """
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
-    response.headers["Cache-Control"] = "private, no-store"
     is_owner = _is_owner_safe(request)
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
 
     q = (q or "").strip()
     if len(q) < 2:
@@ -5912,8 +5912,8 @@ def yi_wiki_get_author(author_id: int, request: Request, response: Response) -> 
 def yi_wiki_list_works(request: Request, response: Response, author_id: int | None = None) -> dict:
     from engine.yi_wiki import get_store
     response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
-    response.headers["Cache-Control"] = "private, no-store"
     is_owner = _is_owner_safe(request)
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
     rows = get_store().list_works(author_id)
     if is_owner:
         return {"status": "ok", "works": rows}

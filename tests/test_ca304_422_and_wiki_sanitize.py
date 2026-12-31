@@ -206,7 +206,7 @@ def test_309_yi_wiki_works_and_guest_no_store() -> None:
         ra = client.get("/api/yi-wiki/authors/1")
         rp = client.get("/api/yi-wiki/passages")
     assert rw.status_code == 200 and ra.status_code == 200
-    assert rw.headers.get("cache-control") == "private, no-store"
+    assert rw.headers.get("cache-control") == "no-store"
     for body_text, works_list in ((rw.text, rw.json()["works"]), (ra.text, ra.json()["works"])):
         for bad in ("CHỜ ANH TÌM", "thieu-khang-tiet-tq", "bat-tu-ha-lac-hoc-nang", "tu_vi_tianji", "Bản TQ", "Renhuai123", "harvest", "CC-BY-NC"):
             assert bad not in body_text, bad
@@ -214,6 +214,8 @@ def test_309_yi_wiki_works_and_guest_no_store() -> None:
         assert "608 trang, NXB Saigon 1974." in works_list[2]["notes"]
         assert "Cosmology + chu kỳ vũ trụ." in works_list[0]["notes"]
         assert "1848 trích nguyên lời" in works_list[3]["notes"]
-    for resp in (rs, ra, rp):
+    assert rs.headers.get("cache-control") == "no-store"
+    assert "Cookie" in (rs.headers.get("vary") or "")
+    for resp in (ra, rp):
         assert resp.headers.get("cache-control") == "private, no-store"
         assert "Cookie" in (resp.headers.get("vary") or "")
