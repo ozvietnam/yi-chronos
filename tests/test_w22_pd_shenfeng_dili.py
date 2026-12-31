@@ -90,6 +90,11 @@ def test_w22_pd_shenfeng_and_dili() -> None:
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not re.search(r"\*\([^)\n]*\*\*", ln), (bid, lno, ln)
+            no_bold = re.sub(r"^\*\s+", "", ln.strip())
+            no_bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", no_bold)
+            rendered = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", no_bold)
+            assert "*" not in rendered, (bid, lno, ln)
+            assert not re.search(r"</i>\([^)]*\)<i>", rendered), (bid, lno, ln)
             assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
             assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (bid, lno, ln)
             assert not ln.startswith("#### "), (bid, lno, ln)
@@ -175,8 +180,15 @@ def test_w22_domain_accuracy_and_scholarly_notes() -> None:
         "Thần Thú Bát Pháp",
         "Bệnh Nguyên Phú",
         "Bạch Đế",
+        "Tân Mùi · Ất Mùi · Đinh Mùi · Tân Hợi",
+        "5 Dương Can",
+        "Lục Dương nhật can",
+        "Trường Sinh tại Tỵ",
+        "Vị Kinh Luận",
     ):
         assert req in sf, f"Missing marker in Shenfeng Tongkao: {req}"
+    assert "6 Dương Can" not in sf
+    assert "6 Âm Can" not in sf
 
     dl = (
         _ROOT / "data" / "restored_books" / "phong-thuy-dia-ly-bien-chinh-truc-giai-pd" / "content.md"
@@ -199,6 +211,7 @@ def test_w22_domain_accuracy_and_scholarly_notes() -> None:
         "Thành Môn",
         "Ngự Nhai",
         "Nhất Hạnh",
+        "Cang Ngưu Lâu Quỷ",
         "chưa có thân bài văn bản",
     ):
         assert req in dl, f"Missing marker in Dili Bianzheng: {req}"
