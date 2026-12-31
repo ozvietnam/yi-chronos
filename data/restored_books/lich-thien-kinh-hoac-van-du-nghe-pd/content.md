@@ -6,7 +6,7 @@ Thiên Kinh Hoặc Vấn là **bộ bách khoa hỏi – đáp thiên văn và k
 # Câu triết lý khoa học bất hủ của Tứ Khố Đề yếu (11/1782)
 
 - **Bác bỏ hoàn toàn thuật chiêm bói (Đề yếu, 406 chữ / 26 dòng):** Tác phẩm giải đáp sáng sủa từ *tượng trời đất, vận hành nhật nguyệt tinh thần, nhật nguyệt thực, sóc vọng trễ sớm* đến *gió, mây, sấm, chớp, mưa, sương, mù, cầu vồng* — **đặc biệt kiên quyết loại bỏ sạch mọi phép chiêm nghiệm bói toán** (*chí ư chiêm nghiệm chi thuật, tắc tất bình bất ngôn, vưu vi thâm thức*).
-- **Ba hạng người làm lịch theo Ban Cổ (Đề yếu, d.12–19):** *Đề yếu* dẫn *Hán thư Luật lịch chí* rằng trị lịch phải kiêm chọn đủ ba hạng người để bổ sung lẫn nhau: **dòng dõi chuyên môn** (*quen phép cũ*), **nho gia thông kinh** (*rõ nghĩa xưa*), và **người tinh toán** (*nắm số chuẩn*). Từ đó *Đề yếu* đính chính hiểu lầm quanh cặp khái niệm *lịch lý – lịch số* của *Thiệu Tử*: đó chỉ là *biết điều đương nhiên* và *biết vì sao như vậy*, chứ tuyệt không phải ngoài con số lại tồn tại một thứ *lý* tách rời.
+- **Ba hạng người làm lịch theo Ban Cổ (Đề yếu, d.13–19):** *Đề yếu* dẫn *Hán thư Luật lịch chí* rằng trị lịch phải kiêm chọn đủ ba hạng người để bổ sung lẫn nhau: **dòng dõi chuyên môn** (*quen phép cũ*), **nho gia thông kinh** (*rõ nghĩa xưa*), và **người tinh toán** (*nắm số chuẩn*). Từ đó *Đề yếu* đính chính hiểu lầm quanh cặp khái niệm *lịch lý – lịch số* của *Thiệu Tử*: đó chỉ là *biết điều đương nhiên* và *biết vì sao như vậy*, chứ tuyệt không phải ngoài con số lại tồn tại một thứ *lý* tách rời.
 - **Trên đời không có số ngoài lý, cũng không có lý ngoài số:** *Đề yếu* phê phán thẳng lối nói suông tách rời *lịch lý* khỏi *lịch số* (như việc *Tôn Thừa Trạch* trong *Xuân minh mộng dư lục* quy toàn bộ công lao *Thụ thời lịch* cho lý thuyết của *Hứa Hành*, hay sớ Lễ bộ năm *Sùng Trinh 14* định bỏ đo đạc để bàn suông nguồn gốc lịch). Tứ Khố chốt lại câu nói **rúng động lịch sử khoa học Đông Á**: **thiên hạ vô lý ngoại chi số, diệc vô số ngoại chi lý** (*nếu chỉ nói suông thiên đạo thì vì sao nhà Tống suốt 300 năm đổi lịch tới 18 lần vẫn chẳng định nổi, phải đợi đến Quách Thủ Kính mới làm xong Thụ thời lịch*).
 
 ---
@@ -49,7 +49,7 @@ Toàn bộ **Quyển 3** (**12.155 chữ Hán**, **657 dòng** — **quyển dà
 | Cuối Minh (*Vạn Lịch* – Minh mạt) | *Lợi Tây Thái (Lợi Mã Đậu)* / *Hùng Lương Nhụ* / *Phương Mật Chi* | **68 năm 8 tháng** (*1 phân 50 giây*/năm) / **67 năm** / **hơn 60 năm** |
 
 - **Chuỗi mốc thực chứng điểm Đông chí lùi dần (d.33–45):** Du Nghệ còn truy ngược lịch sử điểm Đông chí qua hơn 3.000 năm: từ *Đế Nghiêu Giáp Thần* ở *Hư 7 độ*, *Hạ Bất Giáng Ất Mùi* lùi sang *Nữ 11 độ*, *Thương Vũ Ất Bính Dần* ở *Ngưu 7 độ*, *Chu Giản Vương Đinh Hợi* ở *Đẩu 23 độ*, *Hán Thái Sơ Đinh Sửu* ở *Đẩu 20 độ*, *Đường Khai Nguyên Giáp Tý* ở *Đẩu 10 độ*, tới *Nguyên Chí Chính Tân Tỵ* lùi sang *Cơ 10 độ*. Nhờ nhìn chuỗi dữ liệu thực chứng dài này, *Tứ Khố* khen Du Nghệ vượt hẳn đám nho sĩ chỉ biết nói suông.
-- **Bí ẩn sao Chủy và sao Sâm đổi chỗ (d.326–345):** Câu hỏi #6 và #7 giải đáp vì sao **sao Chủy** thời thượng cổ đo 3 độ, giảm dần qua các đời tới thời Du Nghệ đã *lấn vào sao Sâm 24 phân*, khiến **trên xích đạo suốt 200 năm gần đó thành Sâm trước Chủy sau**. Nguyên nhân không phải sao chạy loạn, mà bởi **hằng tinh quay quanh cực Hoàng đạo** (*trên Hoàng đạo thì Sâm vẫn sau Chủy muôn đời*), còn dây chiếu từ *cực Xích đạo* giao cắt xiên góc tạo ra sự đổi thứ tự biểu kiến.
+- **Bí ẩn sao Chủy và sao Sâm đổi chỗ (d.326–361):** Câu hỏi #6 (*d.326–341*) và #7 (*d.342–361*) giải đáp vì sao **sao Chủy** thời thượng cổ đo 3 độ, giảm dần qua các đời tới thời Du Nghệ đã *lấn vào sao Sâm 24 phân*, khiến **trên xích đạo suốt 200 năm gần đó thành Sâm trước Chủy sau**. Nguyên nhân không phải sao chạy loạn, mà bởi **hằng tinh quay quanh cực Hoàng đạo** (*trên Hoàng đạo thì Sâm vẫn sau Chủy muôn đời*), còn dây chiếu từ *cực Xích đạo* giao cắt xiên góc tạo ra sự đổi thứ tự biểu kiến.
 
 ---
 
@@ -106,8 +106,8 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | Thuật ngữ (âm Hán Việt) | Quyển / vị trí | Định nghĩa trực tiếp từ nguyên văn | Ghi chú học thuật – đối chiếu |
 | --- | --- | --- | --- |
 | *Du Nghệ* (*Tử Lục*) | *Đề yếu* (11/1782) | Học giả *Kiến Ninh (Mân Trung)* đầu đời Thanh | Sách gồm tiền – hậu tập; *Tứ Khố* thu **4Q tiền tập** |
-| *Chiêm nghiệm chi thuật tất bình* | *Đề yếu*, d.11–12 | Loại bỏ hoàn toàn mọi phép bói toán chiêm nghiệm | Đánh dấu bước chuyển sang thiên văn tự nhiên học |
-| *Vô lý ngoại chi số* | *Đề yếu*, d.21–24 | Không có số ngoài lý, không có lý ngoài số | Dẫn **nhà Tống 300 năm đổi lịch 18 lần** đối chứng |
+| *Chiêm nghiệm chi thuật tất bình* | *Đề yếu*, d.13 | Loại bỏ hoàn toàn mọi phép bói toán chiêm nghiệm | Đánh dấu bước chuyển sang thiên văn tự nhiên học |
+| *Vô lý ngoại chi số* | *Đề yếu*, d.24–27 | Không có số ngoài lý, không có lý ngoài số | Dẫn **nhà Tống 300 năm đổi lịch 18 lần** đối chứng |
 | *Hỗn luân nhất khí* | Quyển 1, d.9–14 | Chia tầng trời cốt để *dễ khởi điểm đo đạc* | Sao lùi (*nghịch hành*) thực chất chỉ là *đi tới* |
 | *Hỗn nghi như tượng, Bình nghi như tranh* | Quyển 1, d.19–22 | Dẫn *Lý Chấn Chi* giải thích phép chiếu 3D sang 2D | Lý do sách phải tách *mặt cầu* thành nhiều bản đồ |
 | *Túc để tương đối* | Quyển 2, d.15–20 | Người ở hai phía quả đất tròn đứng ngược gót chân | *Bên này mùa xuân thì bên kia mùa thu, ngày dài/đêm dài* |
