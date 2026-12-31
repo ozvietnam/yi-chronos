@@ -444,16 +444,23 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
     bomb_out = restored_books._escape_inline_md(bomb)
     assert len(bomb_out) < len(bomb) * 3
 
-    for label, sample in (
-        ("italic", "*a " * 40000),
-        ("bold", "**a " * 20000),
-        ("code", "`a` " * 20000),
-        ("link", "[a](https://x.test) " * 10000),
+    for label, unit, n_small, n_large in (
+        ("italic", "*a ", 10000, 40000),
+        ("bold", "**a ", 5000, 20000),
+        ("code", "`a` ", 5000, 20000),
+        ("link", "[a](https://x.test) ", 2500, 10000),
     ):
         t0 = time.perf_counter()
-        _ = restored_books._escape_inline_md(sample)
-        elapsed = time.perf_counter() - t0
-        assert elapsed < 0.5, f"ReDoS/O(n^2) regression on {label}: {elapsed:.3f}s"
+        _ = restored_books._escape_inline_md(unit * n_small)
+        elapsed_small = time.perf_counter() - t0
+        t0 = time.perf_counter()
+        _ = restored_books._escape_inline_md(unit * n_large)
+        elapsed_large = time.perf_counter() - t0
+        # 4x kích thước đầu vào: O(n) ~4x, O(n^2) ~16x; nới trần tường 2.0s tránh flake lịch chạy CI.
+        assert elapsed_large < 2.0, f"ReDoS/O(n^2) regression on {label}: {elapsed_large:.3f}s"
+        assert elapsed_large < max(elapsed_small * 9.0, 0.25), (
+            f"Non-linear scaling on {label}: 1x={elapsed_small:.4f}s, 4x={elapsed_large:.4f}s"
+        )
 
 
 def test_all_sixteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
