@@ -887,6 +887,21 @@ const doiGio1943Note = computed(() => {
             Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}» (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})
           </p>
         </details>
+        <p class="dv-note" v-if="batTuData.dung_than.dieu_hau" data-test="dieu-hau-base-rate-note">
+          <template v-if="Number(batTuData.ngu_hanh?.day_master_assessment?.ty_le_phe_minh ?? 0) >= 80">
+            <strong>Lưu ý lá cực vượng (phe mình {{ Number(batTuData.ngu_hanh.day_master_assessment.ty_le_phe_minh).toFixed(1).replace('.', ',') }}%, từ 80% trở lên):</strong>
+            trên 36 lá cực vượng cổ thư Trích Thiên Tủy, 30/36 (83,33%) có bảng Điều hầu ngược phe mình; nên thận trọng khi áp cứng bảng này.
+          </template>
+          <template v-if="[4, 5, 6].includes(batTuData.dung_than.dieu_hau.thang)">
+            <strong>Lưu ý mùa Hạ:</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 43,51% (so với 29,39% ngẫu nhiên, +14,12 điểm %) và xung chi tháng lên 26,67% (gấp 3,20 lần).
+          </template>
+          <template v-else-if="[10, 11, 12].includes(batTuData.dung_than.dieu_hau.thang)">
+            <strong>Lưu ý mùa Đông:</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 35,81% (so với 29,39% ngẫu nhiên, +6,42 điểm %) và xung chi tháng lên 16,67% (gấp 2,00 lần).
+          </template>
+          <em>Thực chứng trên 518.400 bộ hợp lệ &amp; 120 ô bảng cổ (khớp 98,02% ít nhất một can với 101 ô Cùng Thông Bảo Giám): chọn địa chi thuộc hành Điều hầu chính đẩy xác suất xung ít nhất 1 trụ lên 33,89% (Mùa Hạ 43,51%, Mùa Đông 35,81% so với 29,39% ngẫu nhiên). Khi bỏ nhóm cực vượng (từ 80%) và tách riêng yếu tố Lục Xung trên cổ thư Trích Thiên Tủy, hiệu ứng Điều hầu bằng trung tính (tỷ số chênh 0,97, p = 0,91) — không phải cứ làm ngược bảng là tốt. Trên 40 lá mẫu Thiệu Vĩ Hoa, 15/40 (37,50%) có hành Điều hầu chính ngược phe Phù ức.</em>
+        </p>
       </div>
 
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->
