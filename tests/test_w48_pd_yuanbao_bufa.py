@@ -165,6 +165,10 @@ def test_w48_domain_accuracy_and_scholarly_notes() -> None:
         "Tô Nguyên Minh",
         "Lý Giang",
         "Trương Hành Thành",
+        "Sáng Nghiệp Khởi Cư Chú",
+        "Hoảng · Mãng · Mạc · Mặc",
+        "ngôi Lục Ngũ",
+        "Tưu mưu",
         "36 cọng",
         "576",
         "14 biến",
@@ -175,6 +179,8 @@ def test_w48_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in yb, f"Missing marker in Yuanbao: {req}"
+    for bad_yb in ("Cửu Ngũ", "Nghệ Tổ Thực Lục", "Mặc · Thìn", "Tuấn mưu", "Lôi Phong · Sơn Trạch", " sang "):
+        assert bad_yb not in yb, f"Forbidden regression in Yuanbao: {bad_yb}"
 
     bf = (_ROOT / "data" / "restored_books" / "mai-hoa-boc-phap-tuong-khao-ho-hu-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -182,15 +188,23 @@ def test_w48_domain_accuracy_and_scholarly_notes() -> None:
     for req in (
         "Bốc Pháp Tường Khảo",
         "Hồ Hú",
+        "Thương Hiểu",
+        "Trí Mặc",
         "Linh Thuộc",
         "Thiên Lý Lộ",
         "Tam Nhất Hoàn",
         "Ngọc Linh Bí Bản",
         "Yêu Kim",
         "Đâu Tài",
+        "Mưu cầu nên ngừng",
+        "Bệnh già nguy khóc",
+        "Hồng Nhuận (to rộng đầy khí lực",
         "Giáp Ty",
         "Hồng Phạm Ngũ Hình",
         "Hóa Long",
         "Từ Điển 4 Cột",
     ):
         assert req in bf, f"Missing marker in BufaXiangkao: {req}"
+    for bad_bf in ("Tử Chu", "Đầu Thấp Chân Đứng", "Chân Phất", "đỏ nhuận", "· Vịnh"):
+        assert bad_bf not in bf, f"Forbidden regression in BufaXiangkao: {bad_bf}"
+    assert "Chân Rũ sang" not in bf and "Mộc sang Thẳng" not in bf, "Broken 'sang' replacement in BufaXiangkao"

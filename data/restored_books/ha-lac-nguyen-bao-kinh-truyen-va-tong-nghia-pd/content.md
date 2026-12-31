@@ -4,11 +4,11 @@
 
 **Nguyên tác:** *Nguyên Bao Kinh Truyện* (5 quyển · Tống bản, hợp lưu *Nguyên Bao Số Tổng Nghĩa* 2 quyển của Trương Hành Thành) — Văn Uyên Các Tứ Khố Toàn Thư · Tử Bộ · Thuật Số Loại Nhất · Toán Học Chi Thuộc (Tập 803).
 **Tác giả & Chuỗi truyền thừa Bốn Triều đại:**
-- **Vệ Nguyên Tung (Bắc Chu):** Người Thành Đô đất Ích Châu; tinh thông Âm Dương Lịch Toán, dâng sách được Bắc Chu ban tước *Trì Tiết Thục Quận Công* (*Tứ Khố Đề Yếu* khảo xét *Bắc Sử Nghệ Thuật Truyện* và *Tùy Chí*, làm rõ từng soạn *Tề Tam Giáo Luận* 7 quyển, từng là sa môn trước khi cải đạo rồi bị sử nhà Đường chê chuyện sấm vĩ ở *Nghệ Tổ Thực Lục*).
+- **Vệ Nguyên Tung (Bắc Chu):** Người Thành Đô đất Ích Châu; tinh thông Âm Dương Lịch Toán, dâng sách được Bắc Chu ban tước *Trì Tiết Thục Quận Công* (*Tứ Khố Đề Yếu* khảo xét *Bắc Sử Nghệ Thuật Truyện* và *Tùy Chí*, làm rõ từng soạn *Tề Tam Giáo Luận* 7 quyển, từng là sa môn trước khi cải đạo rồi bị *Ôn Đại Nhã* chép chuyện tạo đồng dao sấm ngữ trong *Sáng Nghiệp Khởi Cư Chú* để Bùi Tịch dẫn khuyên tiến).
 - **Tô Nguyên Minh (Đường):** Quốc tử giám / Bí thư thiếu giám đất Vũ Công, bỏ công gột rửa câu chữ cổ quái để viết phần **Truyện** giảng rõ đạo quân tử, đạo trị quốc thời loạn.
 - **Lý Giang (Đường) & Vi Hán Khanh (Tống):** Lý Giang viết lời **Chú** chú giải huấn hỗ sát nghĩa từng quẻ; Vi Hán Khanh người Lâm Cùng biên soạn phần **Thích Âm** (do bản Mao Tấn bỏ sót tên nhưng hậu duệ Trương Quang đã xác nhận).
 - **Trương Hành Thành (Nam Tống):** Năm Thiệu Hưng Canh Thìn (1160) viết **Nguyên Bao Số Tổng Nghĩa (2 quyển)** nối *Tiên Thiên Đồ Thiệu Ung* với *Hỏa Châu Lâm Kinh Phòng* để giải mã trọn vẹn số học đằng sau *Nguyên Bao*.
-**Văn hiến Tứ Khố:** Tổng toản Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị hoàn thành hiệu đính tháng 10 năm Càn Long 46 (1781), thuật lại câu chuyện *Dương Tiếp* năm Đại Quan Canh Dần nhận được bản Bí Các do *Trương Thăng (Cảnh Sơ)* truyền qua *Dương Nguyên Tố* sau hơn năm trăm năm ẩn tích.
+**Văn hiến Tứ Khố:** Tổng toản Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị hoàn thành hiệu đính tháng 10 năm Càn Long 46 (1781), thuật lại câu chuyện *Dương Tiếp* năm Đại Quan Canh Dần (1110) nhận được bản Bí Các do *Dương Nguyên Tố* (Nội Hàn) truyền ra trước rồi được tiến sĩ *Trương Thăng (tự Cảnh Sơ)* mang trao cho để khắc bản lưu truyền sau hơn năm trăm năm ẩn tích.
 
 ## Tôn Chỉ Mở Sách: Bao Là Chứa (Tàng) & Quy Tàng Đầu Khôn
 
@@ -50,14 +50,14 @@ Năm quyển chính văn (*Thái Âm Đệ Nhất* cho tới *Vận Thi Đệ C�
 ## Quyển 1 — Thái Âm Khôn Cung & Lý Hòa Phúc Tướng Y
 
 - **Mở đầu sách bằng vòng xoay Trị – Loạn:** Câu đầu *Truyện* trích minh triết cổ điển (*Họa hề phúc sở ỷ, phúc hề họa sở phục*) và lời Đổng Trọng Thư (*Kẻ mừng ở trong nhà thì kẻ viếng đã đứng ngoài cửa* — được phúc sinh kiêu thì họa tới, gặp họa biết kính cẩn thì phúc về).
-- **Quẻ Khôn (Hoang · Mãng · Mặc · Thìn):** Tả bốn mùa của Đất mẹ (Xuân nở · Hạ tốt · Thu rụng · Đông ẩn), *tĩnh mà không táo, mộc mạc không tô điểm*.
-- **Quẻ Lâm (Ngọc Thư Ấn Thụ):** Khôn làm vải vóc (dây thao), Đoài làm kim khí (ấn tín) sang bậc minh vương chia ấn thụ, *dùng hòa duyệt mà trị thiên hạ*.
+- **Quẻ Khôn (Hoảng · Mãng · Mạc · Mặc):** Tả bốn mùa của Đất mẹ (Xuân ấm nở · Hạ tốt tươi · Thu rụng lá · Đông ẩn tàng), *tĩnh mà không táo, mộc mạc không tô điểm*.
+- **Quẻ Lâm (Ngọc Thư Ấn Thụ):** Khôn làm vải vóc (dây thao), Đoài làm kim khí (ấn tín), giúp bậc minh vương chia ban ấn thụ, *dùng hòa duyệt mà trị thiên hạ*.
 - **Quẻ Thái (Địa Bình Thiên Thành):** Khí âm dương giao thông, đuổi gian nịnh gần hiền tài, trên dưới đồng lòng.
-- **Quẻ Đại Tráng (Cảnh Báo Vua Yếu Tôi Mạnh):** Lý Giang bình cực sắc về 4 hào Dương dưới ép một hào Âm ngôi Cửu Ngũ: từ Sơ tới Tứ là Sĩ sang Đại Phu sang Khanh sang Chư Hầu đều nắm Cương phụng sự, duy Vua ở Ngũ giữ Nhu ngự dưới — nếu không giữ chính và uy thì tai họa khó lường!
+- **Quẻ Đại Tráng (Cảnh Báo Vua Yếu Tôi Mạnh):** Lý Giang bình cực sắc về thế 4 hào Dương dưới ép một ngôi Vua Nhu ở trên: từ Sơ tới Tứ lần lượt là Sĩ, Đại Phu, Khanh, Chư Hầu đều nắm Cương phụng sự, duy Vua ở **ngôi Lục Ngũ** (hào Âm) giữ Nhu ngự dưới — nếu không giữ chính và uy thì tai họa khó lường!
 
 ## Quyển 2–4 — Sáu Cung Giữa & Phép Dùng Từ Cổ Tự
 
-- **Đoài – Cấn (Quyển 2 — Chân Mưu · Khẩu Khí · Lễ Nhạc):** Quẻ *Đoài* tả bốn bậc ngôn luận của chính trị (*Tuấn mưu để hỏi · Cáo thù để đáp · Ngạc trực để can · Dao âu để vui lòng dân*); lấy *Lôi Phong · Sơn Trạch* làm chuẩn hình phạt và giáo hóa.
+- **Đoài – Cấn (Quyển 2 — Ngôn Luận · Sơn Trạch · Tiệm Tiến):** Quẻ *Đoài* tả bốn bậc ngôn luận của chính trị (*Tưu mưu để hỏi · Cáo thù để đáp · Ngạc trực để can · Dao âu để vui lòng dân*); nêu phép *Sơn Trạch thông khí* (quẻ Hàm) và *Lôi Trạch chính đạo phu phụ* (quẻ Quy Muội) làm chuẩn mực trị gia và giáo hóa.
 - **Ly – Khảm (Quyển 3 — Ánh Sáng Và Hiểm Nguy):** Quẻ *Ly* dùng loạt chữ lửa cổ kính mô tả bốn tầng chiếu sáng (*nhiệt liệt của lửa · rực rỡ của đuốc · đảo mắt trông quanh · ánh dương khắp cõi*), lấy đó làm gương cho minh quân soi tỏ thiên hạ.
 - **Tốn – Chấn (Quyển 4 — Vi Tế Và Rúng Động):** Quẻ *Tốn* bắt đầu bằng *Thúc yêu u* (khởi từ cực nhỏ bé) rồi lớn thành *Tốt phiêu hưu* (bão gió mạnh bẻ đá bứng cây) — bài học phòng họa từ lúc vừa manh nha!
 
@@ -91,7 +91,7 @@ Thiên kết *Thuyết Nguyên Đệ Thập* nâng *Nguyên Bao* thành triết 
 
 ## Phổ Hệ Luân Chuyển Văn – Chất Qua Tám Đời Cổ Đại
 
-Tô Nguyên Minh và Lý Giang vạch rành mạch quỹ đạo đổi màu lễ nhạc chính sóc từ cổ chí kim (*Bác chỗ Văn quá hóa siểm nịnh sang lấy Chất sửa; Chất quá hóa quê mùa sang lấy Văn sửa*, như *Khoan để cứu Mãnh, Mãnh để cứu Khoan*):
+Tô Nguyên Minh và Lý Giang vạch rành mạch quỹ đạo đổi màu lễ nhạc chính sóc từ cổ chí kim (*Bác chỗ Văn quá hóa siểm nịnh để lấy Chất sửa; Chất quá hóa quê mùa để lấy Văn sửa*, như *Khoan để cứu Mãnh, Mãnh để cứu Khoan*):
 
 | Thời đại kế thừa | Quẻ tượng / Đường lối chủ đạo | Tính chất lịch sử (*Văn đối Chất*) | Gốc sách bói & Số sách đặc trưng |
 | :--- | :--- | :--- | :--- |
@@ -117,7 +117,7 @@ Trương Hành Thành giải quyết sự khác biệt giữa phép biến *Hỗ
 | Hệ thống biến quẻ | Cơ chế chuyển biến từng bước | Số bước quay về bản quẻ | Bản chất Toán – Triết học |
 | :--- | :--- | :--- | :--- |
 | **Chu Dịch (Chủ Hào)** | Từ Khôn/Càn biến thẳng 6 hào âm dương đổi hết (*Càn thành Khôn · Khôn thành Càn*, không giữ gốc) | **6 biến giao + 6 biến phản = 12 biến** | Chủ **Khí (Vô nhất giả)**: thông suốt ngày đêm nhưng mất dấu bản cung |
-| **Nguyên Bao (Chủ Quẻ)** | **Hào Thượng giữ làm Thế hào bất biến**; 5 hào dưới biến sang Du Hồn (tại hào 4) sang Quy Hồn (tại bản thể) | **7 biến quy hồn + 7 biến phản = 14 biến** | Chủ **Hình (Hữu nhất giả)**: hình theo khí về hư nhưng vẫn **giữ 1 hào chủ không mất gốc** |
+| **Nguyên Bao (Chủ Quẻ)** | **Hào Thượng giữ làm Thế hào bất biến**; 5 hào dưới biến qua Du Hồn (tại hào 4) rồi Quy Hồn (tại bản thể) | **7 biến quy hồn + 7 biến phản = 14 biến** | Chủ **Hình (Hữu nhất giả)**: hình theo khí về hư nhưng vẫn **giữ 1 hào chủ không mất gốc** |
 | **Tiên Thiên Đồ (Trần – Thiệu)** | Trời Tròn (vận hành): 6 biến = 32 Âm / 32 Dương; Đất Vuông (sinh vật): 1 quẻ biến 7 | **Tồn Tượng 12 · Tồn Quẻ 6 · Tồn Hào 1** | Bao trùm cả *Chu Dịch* (lấy *Tự Quái*) lẫn *Hỏa Châu Lâm* (lấy *Thuyết Quái*) |
 
 **Gốc sinh số bất đối xứng:** Trong *Chu Dịch*, lấy Tý (Sơ Cửu Phục) lên Tỵ (Thượng Cửu Càn) là **Số Trưởng** (Khí sinh từ Tý); ngược lại trong *Nguyên Bao*, từ Nhất Thế Cấu tới Ngũ Thế Bác là **Số Tiêu** (Hình rút từ Ngọ). Bởi giữ **hào Thượng không biến** (*Tồn hào chi nhất dĩ nhất vi nhất*), *Nguyên Bao* biến tới Hào Ngũ thì quay đầu vào Hào Tư (Hồn) mà không trượt thành Càn hay Khôn thuần!
@@ -151,8 +151,8 @@ Tổng các số vạch của 8 quẻ gấp đôi (6 × trị số gốc):
 
 ## Kết Nối Kỳ Diệu Với Đại Diễn Và Tiên Thiên Hoàng Cực
 
-- **Cả 8 Cung (64 Quẻ):** Nhân **8** lần lên từ 8 quẻ đơn sang **Tổng Quái Số = 360 × 8 = 2.880**; **Tổng Quy Kỳ = 216 × 8 = 1.728**; **Tổng Tồn Bản (24 × 6 × 64) = 9.216** — trùng khớp hoàn toàn với số sách trừ 4 chính quẻ Càn Khôn Khảm Ly trong 512 quẻ của Đại Diễn!
-- **Tỷ lệ 16 phần của Địa Thể:** Đem 2.880 + 1.728 = 4.608 (16 × 288): **Quái Số chiếm 10 phần = 2.880** (ứng *Ly Hiển Nhân* sang nhân **30** bằng **86.400** số Khai Vật); **Quy Kỳ chiếm 6 phần = 1.728**, tách 5 phần thành **1.440** (nhân **30** bằng **43.200** số Bế Vật) và **1 phần = 288** để làm số Nhuận (nhân **30** bằng **8.640**)! Mọi hằng số của Thiệu Ung trong *Hoàng Cực Kinh Thế* đều bằng **đúng 30 lần hằng số của Nguyên Bao**!
+- **Cả 8 Cung (64 Quẻ):** Nhân **8** lần lên từ 8 quẻ đơn thành **Tổng Quái Số = 360 × 8 = 2.880**; **Tổng Quy Kỳ = 216 × 8 = 1.728**; **Tổng Tồn Bản (24 × 6 × 64) = 9.216** — trùng khớp hoàn toàn với số sách trừ 4 chính quẻ Càn Khôn Khảm Ly trong 512 quẻ của Đại Diễn!
+- **Tỷ lệ 16 phần của Địa Thể:** Đem 2.880 + 1.728 = 4.608 (16 × 288): **Quái Số chiếm 10 phần = 2.880** (ứng *Ly Hiển Nhân*, nhân **30** thành **86.400** số Khai Vật); **Quy Kỳ chiếm 6 phần = 1.728**, tách 5 phần thành **1.440** (nhân **30** thành **43.200** số Bế Vật) và **1 phần = 288** để làm số Nhuận (nhân **30** thành **8.640**)! Mọi hằng số của Thiệu Ung trong *Hoàng Cực Kinh Thế* đều bằng **đúng 30 lần hằng số của Nguyên Bao**!
 
 ---
 
@@ -164,8 +164,8 @@ Phần sau của *Nguyên Bao Số Tổng Nghĩa Quyển 2* kết nối trực t
 
 ## Đối Chiếu Tổng 1 đến 8 (36) Với Tổng Ngũ Hành 1 đến 10 (55)
 
-- **Từ 36 đến 55 (Số Vật Nhuận = 19):** Tổng các số thứ tự Bát Quái 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36 (mỗi lượt gieo 1 vạch khớp với đơn quái; 2 lượt thành **72** khớp với trùng quái). Tổng Ngũ Hành Sinh Thành = **55**. Lấy 55 - 36 = 19 sang chính là **Số Vật Nhuận (Chương pháp 19 năm 7 nhuận)**!
-- **Từ 72 đến 55 (Số Khí Vận = 17):** Khi ghép đôi hai quẻ thành **72**, quẻ lại thừa hơn Ngũ Hành 72 - 55 = 17 sang chính là **Số Khí Vận**!
+- **Từ 36 đến 55 (Số Vật Nhuận = 19):** Tổng các số thứ tự Bát Quái 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36 (mỗi lượt gieo 1 vạch khớp với đơn quái; 2 lượt thành **72** khớp với trùng quái). Tổng Ngũ Hành Sinh Thành = **55**. Lấy 55 - 36 = 19, đó chính là **Số Vật Nhuận (Chương pháp 19 năm 7 nhuận)**!
+- **Từ 72 đến 55 (Số Khí Vận = 17):** Khi ghép đôi hai quẻ thành **72**, quẻ lại thừa hơn Ngũ Hành 72 - 55 = 17, đó chính là **Số Khí Vận**!
 - **Quy Bát Quái về Ngũ Hành để định Cát Hung:** Trương Hành Thành quy gọn 8 quẻ về Ngũ Hành của Hậu Thiên: **Càn – Đoài = Kim**, **Khôn – Cấn = Thổ**, **Chấn – Tốn = Mộc**, **Khảm = Thủy**, **Ly = Hỏa** — từ đây phân biệt:
 - *Chu Dịch (Đại Diễn)* dùng cả **7, 8, 9, 6** là Thái Cực vận hành Bát Quái theo **Thiên Địa chi số** (tức 50 dùng 49, điệp 4).
 - *Nguyên Bao* chỉ dùng thuần **9 và 6** (nền tảng từ 6 × 6, điệp 3, lưu 24) nên là **Bát Quái tự dụng cho Nhân Vật chi số** (chuyên hóa giải thân phận và vận mệnh con người trong thế giới hữu hình).
@@ -183,7 +183,7 @@ Nhờ phần bổ giải *Tổng Nghĩa* của Trương Hành Thành, bộ *Nguy
 | **Gốc Tam Dịch truyền thống** | Chu Dịch (Thượng Văn · Khởi Càn) | Liên Sơn (Hạ · Khởi Cấn / Dần) | **Quy Tàng (Thương · Khởi Khôn)** |
 | **Hệ đối ứng trực tiếp** | Tự Quái & Thập Dực | *Kinh Phòng — Mạnh Hỷ Quái Khí Đồ* | **Hỏa Châu Lâm (Bát Cung Thế Ứng)** |
 | **Số cỏ thi & Cách điệp** | 50 dùng **49** (Hư 1 · Quải 1 · Điệp 4) | 36 dùng **33** (Hư 3 · Quải 1 · Điệp 4) | **36 toàn phần** (Thái Nhất 36 · Lưu 24 · Điệp 3) |
-| **Độ dài vòng biến** | **12 biến** (Hỗ quái mất bản thể) | 81 Thủ × 9 Tán = **729 tán** | **14 biến** (Hào Thượng bất biến sang Giữ bản cung) |
+| **Độ dài vòng biến** | **12 biến** (Hỗ quái mất bản thể) | 81 Thủ × 9 Tán = **729 tán** | **14 biến** (Hào Thượng bất biến để giữ bản cung) |
 | **Tỷ số với Hoàng Cực Kinh Thế** | 512 quẻ giữ 4 chính quẻ = 9.216 | Mỗi 9 phần chia 2 Thủ (4,5 ngày) | **Đúng bằng 1/30 hằng số Tiên Thiên** (2.880×30=86.400, 1.440×30=43.200) |
 
 ---
@@ -199,7 +199,7 @@ Tổng hợp các thuật ngữ văn bản học, Bát Cung và toán học *Th�
 | **Bao Giả Tàng Dã** | *Bao giả Tàng dã · Định dã* | Chữ *Bao* vừa có nghĩa **chứa đựng** vạn tượng cát hung, vừa là **Định (đứng vững)** trước biến động | Nêu tôn chỉ *Chí Nhân bất chiêm* ở Quyển 5 |
 | **Thượng Chất Phản Văn** | *Văn tệ tắc tòng vu chất* | Dùng sự thuần phác mộc mạc (Khôn) để chữa tệ xa hoa giả dối (Càn quá độ) | Căn cứ để Vệ Nguyên Tung chọn *Quy Tàng* làm trục |
 | **Thiếu Tiên Trường Hậu** | *Tiên Thiếu nhi hậu Trường* | Thứ tự Bát Cung *Nguyên Bao*: Khôn–Càn, Đoài–Cấn, Ly–Khảm, Tốn–Chấn | Đối lập thứ tự Chấn–Tốn đi đầu của *Chu Dịch* |
-| **Thất Biến Quy Hồn (14 Biến)** | *Thượng hào bất biến · Thập tứ biến* | Hào Thượng làm Thế hào không đổi; biến qua 5 thế sang Du–Quy Hồn mất 7 biến, 7 biến nữa phản bản | Khác *Chu Dịch* 12 biến vốn không giữ gốc bản quẻ |
+| **Thất Biến Quy Hồn (14 Biến)** | *Thượng hào bất biến · Thập tứ biến* | Hào Thượng làm Thế hào không đổi; biến qua 5 thế rồi vào Du–Quy Hồn mất 7 biến, 7 biến nữa phản bản | Khác *Chu Dịch* 12 biến vốn không giữ gốc bản quẻ |
 | **Cực Thái Âm 36 Sách** | *Bao dụng tam thập lục sách* | Lấy 6 × 6 = 36 (Thái Âm Lục Lục) đối ứng với 7 × 7 = 49 (Thiếu Dương Thất Thất) | Tượng trưng cho Đạo Đất Tĩnh và Nhân Vật Chi Số |
 | **Điệp Tam Lưu Nhị Thập Tứ** | *Dĩ tam điệp chi · Thường tồn nhị thập tứ* | Đếm 3 một lượt, giữ nguyên 24 cọng cố định hai tay (24 khí của Khôn), chỉ tính 12 cọng biến 9–6 | Làm sạch kỹ thuật đếm từ 36 mà không Quải Nhất hay Hư Tam |
 | **Bát Quái Tổng 576** | *Quái 360 + Quy Kỳ 216 = 576* | Tổng Hào Số (360) và Quy Kỳ Số (216) trên 8 Quẻ Độc Nhân Đôi | Nhân 8 cho 64 quẻ được 4.608, khớp 16 phân của Địa Thể |
