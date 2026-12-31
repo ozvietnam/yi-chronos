@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-montaigne-1877-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ chương XII tập III Of Physiognomy (Michel de Montaigne, bản dịch Charles Cotton 1877) về chống định kiến ngoại hình và đề cao giáo dục, hành động thật.",
+  "monographs": [
+    {
+      "slug": "montaigne-01-authority-opinions",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cảnh giác định kiến truyền miệng",
+      "title_zh": "Book III · Ch. XII (Authority & Trust)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Almost all the opinions we have are taken on authority and trust",
+      "summary_vi": "Câu mở đầu chương Of Physiognomy nhắc rằng phần lớn nhận xét ta lặp lại hằng ngày thực ra chỉ mượn từ lời đồn hoặc uy tín người trước. Khi nhìn một gương mặt, bước đầu tiên luôn là tự hỏi: nhận định này do ta thấy hay do ta đã nghe sẵn?",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Hãy coi mọi lời mô tả khuôn mặt là giả thuyết văn hóa cần đối chiếu thực tế, không phải chân lý.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "montaigne-02-quiet-simplicity",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Con mắt sáng thấy nét giản dị",
+      "title_zh": "Book III · Ch. XII (Concealed Beauty)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "they have a delicate and concealed beauty, such as requires a clear and purified sight to discover its secret light.",
+      "summary_vi": "Montaigne chỉ ra rằng sự chân thành bình dị dễ bị bỏ sót bởi cái nhìn vội vàng và ồn ào. Phải giữ tâm trong sáng, không bị thu hút bởi vẻ phô trương, ta mới nhận ra sức ấm thầm của sự ngay thẳng (Tình thái — 情態 tự nhiên trong tiếp xúc).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Đối chiếu Khúc Lễ (#41): lòng tôn trọng chân thật tạo nên ánh mắt dịu và vẻ dễ gần hơn mọi kỹ xảo.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "montaigne-03-ease-within",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Sự an nhiên bắt đầu từ bên trong",
+      "title_zh": "Book III · Ch. XII (Socrates & Nature)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We need little doctrine to live at our ease ; and Socrates teaches us, that this is in us, and the way how to find it, and the manner how to use it.",
+      "summary_vi": "Mượn hình ảnh Socrates, Montaigne khuyên đừng chạy theo lý thuyết rườm rà để ép vẻ ngoài thành hoàn hảo. Sự ung dung đã có sẵn trong nhịp sống biết đủ, nghỉ ngơi hợp lý và đối xử chân thành với chính mình (Thần cốt — 神骨 ở bên trong).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Một thói quen nhỏ làm đều mỗi ngày luôn giúp bạn vững vàng hơn hàng chục khẩu hiệu phức tạp.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "montaigne-04-actions-beyond-face",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tách vẻ bề ngoài khỏi hành động thật",
+      "title_zh": "Book III · Ch. XII (Face vs Actions)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "my house, and my friendliness with my neighbours, presented me with one face ; my life and my actions with another.",
+      "summary_vi": "Trong thời biến động, chính Montaigne chứng kiến lời đồn tạo ra một khuôn mặt hoàn toàn khác với nếp sống và việc làm hằng ngày của ông. Bởi vậy, phẩm chất con người chỉ sáng rõ qua chuỗi hành động dài lâu (Tâm & Ngôn hành).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Không vội tin hay nghi ngờ một ai chỉ từ bức ảnh tĩnh hoặc nhận xét thoáng qua ở buổi gặp đầu.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "montaigne-05-no-spot-judgment",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng xét người qua vết nám hay nét gồ",
+      "title_zh": "Book III · Ch. XII (Complexion & Features)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "by the complexion, a spot, a rugged countenance, for some reasons often wholly inexplicable, in members nevertheless of good symmetry and perfect.",
+      "summary_vi": "Một lời phản biện rất hiện đại từ thế kỷ XVI: con người hay gán định kiến chỉ vì nước da, một vết chấm nhỏ hay nét mặt góc cạnh, dù chẳng hề có lý do xác đáng nào. Ngoại hình bẩm sinh không nói lên trí tuệ hay lương thiện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Chống kỳ thị ngoại hình: mọi nhận xét về đặc điểm bẩm sinh cố định đều thiếu cơ sở nhân văn lẫn khoa học.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    },
+    {
+      "slug": "montaigne-06-education-shapes-soul",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Giáo dục và tự rèn đổi thay nhân cách",
+      "title_zh": "Book III · Ch. XII (Socrates & Education)",
+      "primary_source_url": "https://archive.org/details/essaysofmontaign03mont",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "every shoe well made, shows the shape of the foot within. As Socrates said of his, it betrayed equal ugliness in his soul, had he not corrected it by education",
+      "summary_vi": "Câu khép đắt giá cho cặp 21: nhắc lại giai thoại Socrates tự nhận gương mặt mình kém duyên nhưng đã tự sửa tâm tính nhờ học hỏi và rèn luyện. Đối chiếu Khúc Lễ (#41): tu thân giữ lời luôn mạnh hơn xuất phát điểm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Montaigne, bản dịch Charles Cotton 1877, Internet Archive). Chỉ dùng để tự phản biện định kiến ngoại hình, trân trọng vẻ giản dị chân thành và vai trò của rèn luyện — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ khuôn mặt. Thực hành 7 ngày: tạm gác mọi lời phán xét ngoại hình để ghi nhận một việc tử tế của người quanh mình.",
+      "author_context": {
+        "era_vi": "Pháp TK XVI (1580), bản dịch Anh văn Charles Cotton (London, 1877 · Internet Archive)",
+        "authors_vi": "Michel de Montaigne (Essays, Book III, Chapter XII: Of Physiognomy)",
+        "foundational_axioms_vi": "Hầu hết định kiến đến từ việc tin theo lời truyền miệng; vẻ ngoài không quyết định phẩm hạnh, còn rèn luyện mới nuôi dưỡng nhân cách.",
+        "polemical_target_vi": "Thói đánh giá vội vàng qua nét da, dấu vết ngoại hình hoặc những câu chuyện gắn nhãn thiếu kiểm chứng."
+      }
+    }
+  ]
+}

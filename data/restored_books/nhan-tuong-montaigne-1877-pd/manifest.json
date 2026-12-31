@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-montaigne-1877-pd",
+  "title_vi": "Montaigne · Diện Mạo",
+  "title_orig": "Essays of Montaigne, Book III, Ch. XII: Of Physiognomy (1580 / 1877)",
+  "author": "Michel de Montaigne · Charles Cotton dịch (1877 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-montaigne-1877-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/essaysofmontaign03mont"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 241566,
+  "chars": 6714
+}
