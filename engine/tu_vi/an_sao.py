@@ -957,6 +957,8 @@ def cast_la_so(
     `tu_hoa_phai`: chọn bảng Tứ Hóa theo phái (`tu_hoa_phai.PHAI`). Bỏ trống = bảng mặc định, đầu ra không
     đổi khoá nào; có chọn thì lá số mang thêm khoá `tu_hoa_phai` để vận hạn, lưu trú dùng cùng một bảng.
     """
+    import unicodedata
+    gender = unicodedata.normalize("NFC", str(gender)).strip().lower()
     if gender not in ("nam", "nữ"):
         raise ValueError(f"gender must be 'nam' or 'nữ', got {gender!r}")
 
