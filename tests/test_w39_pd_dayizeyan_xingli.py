@@ -173,9 +173,22 @@ def test_w39_domain_accuracy_and_scholarly_notes() -> None:
         "Kiện · Thuận · Động · Nhập · Hãm · Lệ · Chỉ · Duyệt",
         "Nhân tâm duy nguy",
         "Càn Dị – Khôn Giản",
+        "Quái Vị (phương vị Bát Quái Hậu Thiên)",
+        "Tiến Lôi",
+        "Tê Vu Cửu Lăng",
+        "Vị Tế (Khảm hạ Ly thượng)",
+        "Lục Ngũ Nhu đắc trung",
         "Từ Điển 4 Cột",
     ):
         assert req in dy, f"Missing marker in Dayizeyan: {req}"
+    for bad_dy in (
+        "nạp âm phương vị",
+        "Tấn Lôi",
+        "Tễ Vu Cửu Lăng",
+        "cùng hiện diện trong Thư viện Cổ tịch Công cộng",
+        "Huệ Đống 1781",
+    ):
+        assert bad_dy not in dy, f"Stale regression in Dayizeyan: {bad_dy}"
 
     xl = (_ROOT / "data" / "restored_books" / "lich-tinh-lich-khao-nguyen-khang-hy-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -189,6 +202,12 @@ def test_w39_domain_accuracy_and_scholarly_notes() -> None:
         "Tam Nguyên Niên Cửu Tinh",
         "180 năm",
         "Mông Ảnh",
+        "Bính Dần",
+        "đồng hành cùng Lục Nghi",
+        "Câu Long Cộng Công",
+        "56 Hạng Việc Chính",
+        "Thiên Y · Thiên Hậu · Thiên Vu · Phổ Hộ",
+        "Công – Bích – Hầu – Đại Phu – Khanh",
         "Âm Dương Bất Tương",
         "Chu Đường",
         "Minh Phệ Nhật",
@@ -198,3 +217,13 @@ def test_w39_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in xl, f"Missing marker in Xingli: {req}"
+    for bad_xl in (
+        "khởi Giáp Dần từ Can Năm",
+        "đối đầu Lục Nghi",
+        "Câu Long Công Công",
+        "29 Hạng Việc",
+        "29 mục nghi kỵ",
+        "Thiên Y · Thiên Hậu · Giải Thần",
+        "Công→Thượng Khanh",
+    ):
+        assert bad_xl not in xl, f"Stale regression in Xingli: {bad_xl}"

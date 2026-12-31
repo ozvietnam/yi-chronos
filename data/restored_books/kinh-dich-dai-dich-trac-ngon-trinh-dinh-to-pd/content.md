@@ -5,7 +5,7 @@ Nguyên bản công cộng hiệu khảo theo Khâm Định Tứ Khố Toàn Th�
 
 ## 1. Khảo Đính Tứ Khố Đề Yếu (Tháng 4 Năm Càn Long 46 — 1781) & Hai Bài Tựa Gốc
 - **Cơ duyên 10 năm gọt giũa 36 quyển:** Năm Nhâm Tuất (1742), **Phương Bao** từ triều về Nam khởi xướng soạn bộ *Ngũ Kinh Tập Giải* theo **Sáu Điều Mục Lục** và giao riêng phần Kinh Dịch cho **Trình Đình Tộ** — người từng nghiền ngẫm soạn *Dịch Thông*. Theo *Lệ Dư* của môn nhân **Ngọc Sinh**, bản thảo gốc vốn dài hơn **50 quyển**; lúc khắc in, thầy trò đãi lọc nghiêm khắc **bỏ 3 đến 4 phần** rườm rà lý thuyết Tống–Nguyên để còn đúng **36 quyển** tinh gọn, ưu tiên gìn giữ lời chú ít ỏi còn sót của các kinh sư **Hán–Đường** và lọc kỹ các thuyết sai ở **Hạ Kinh**.
-- **Nhận định sắc sảo của Uông Do Đôn & Quán Viên Tứ Khố:** **Uông Do Đôn (Tùng Tuyền)** nhận xét tuy sách nhiều chỗ khác *Trình Truyện* và *Chu Dịch Bản Nghĩa* nhưng đều khởi từ nguyên tắc **dĩ kinh giải kinh** chứ không khinh mạn cổ nhân; tổng toản **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** khẳng định **Đại Dịch Trạch Ngôn** lấy *Nghĩa Lý làm gốc*, gạt bỏ tường tận Tượng Số gượng ép và các lệ cũ *Thặng (cưỡi) · Thừa (đội) · Tỷ · Ứng · Dương âm vị kỳ ngẫu*.
+- **Nhận định sắc sảo của Uông Do Đôn & Quán Viên Tứ Khố:** **Uông Do Đôn (Tùng Tuyền)** nhận xét tuy sách nhiều chỗ khác *Trình Truyện* và *Chu Dịch Bản Nghĩa* nhưng đều khởi từ nguyên tắc **dĩ kinh giải kinh** chứ không khinh mạn cổ nhân; tổng toản **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** khẳng định **Đại Dịch Trạch Ngôn** lấy *Nghĩa Lý làm gốc*, gạt bỏ tường tận Tượng Số gượng ép và các lệ cũ *Thặng (cưỡi) · Thừa (đội) · Tỷ · Ứng · Dương vị lẻ Âm vị chẵn*.
 
 ---
 
@@ -43,7 +43,7 @@ Trong phần **Lệ Lược (Luận Cầu Dịch Chi Tỷ Lệ)**, Trình Đình
 
 ### Quyển 2 · Khôn — Bác Thuyết Tách «Lợi» Khỏi «Tẫn Mã Chi Trinh»
 - **Thuần Nhất Phẩm Tính «Thuận»:** Ở phần *Chính Nghĩa*, **Du Diễm (Thạch Giản)** giải sáng tỏ: bầy ngựa phương Bắc cứ 10 con cái theo 1 con đực không lạc bầy ấy là *Tẫn Mã chi Trinh*. **Trình Đình Tộ** gạt thẳng mọi lời chú bảo quẻ Khôn đôi khi mang tính «Kiện»: **Càn Kiện – Khôn Thuận** là bản thể bất dịch không được trộn lẫn!
-- **Phê Phán Hai Lỗi Tách Chữ Của Tiền Nho:** **Trình Tử** cắt rời chữ *Lợi* khỏi *Tẫn Mã chi Trinh* khiến Khôn bị khuyết đức; cả Trình lẫn Chu đều tách *«Chủ Lợi»* thành hai chữ mang nghĩa *Khôn làm chủ việc lợi vật*, trái văn mạch **«Tiên mê hậu đắc chủ, lợi»** theo trọn *Tập Giải*, *Chú Sớ* và *Chiết Trung*! Về *Tây Nam đắc bằng · Đông Bắc táng bằng*, họ Trình liệt thuyết nạp âm phương vị của **Thôi Cảnh** vào *Tồn Nghi* vì nếu Tây Nam vốn thuộc Âm thì đáng lẽ phải *Tiên mê*, sao kinh văn lại khen *Đắc bằng* được!
+- **Phê Phán Hai Lỗi Tách Chữ Của Tiền Nho:** **Trình Tử** cắt rời chữ *Lợi* khỏi *Tẫn Mã chi Trinh* khiến Khôn bị khuyết đức; cả Trình lẫn Chu đều tách *«Chủ Lợi»* thành hai chữ mang nghĩa *Khôn làm chủ việc lợi vật*, trái văn mạch **«Tiên mê hậu đắc chủ, lợi»** theo trọn *Tập Giải*, *Chú Sớ* và *Chiết Trung*! Về *Tây Nam đắc bằng · Đông Bắc táng bằng*, họ Trình liệt thuyết **Quái Vị (phương vị Bát Quái Hậu Thiên)** của **Thôi Cảnh** vào *Tồn Nghi* vì nếu Tây Nam vốn thuộc Âm thì đáng lẽ phải *Tiên mê*, sao kinh văn lại khen *Đắc bằng* được!
 
 ---
 
@@ -68,8 +68,8 @@ Trong phần **Lệ Lược (Luận Cầu Dịch Chi Tỷ Lệ)**, Trình Đình
 - **Giải Pháp Thuần Nội – Ngoại Quái Của Trình Đình Tộ:** Trong **Kiển (Cấn hạ Khảm thượng)**, hai hào Âm của **Khảm** là đất hiểm **Đông Bắc** cần tránh, còn hào **Cửu Ngũ Thiên Đức** sáng ở giữa là **Tây Nam (Vãng Đắc Trung)**! Người khôn biết nương Cấn dừng lại để giữ Thiên Đức nơi tâm chẳng phạm hiểm nguy, ấy mới trọn vẹn đại dụng của quẻ Kiển — khớp trọn ý **Chiết Trung** phê lối tìm Tượng Khôn/Khảm/Cấn kiểu *tạc trí*.
 
 ### Quyển 27 · Chấn — Định Nghĩa Lại «Sách Sách · Ách Ách» & Quái Lục Nhị
-- **Sợ Hãi Chính Là Gốc Của Đạo Tâm:** **Chiết Trung** đồng ý với **Hạng An Thế** rằng *Khủng cụ tu tỉnh* tự thân đã là **Tấn Lôi** chứ không phải đợi sét đánh bên tai mới biết sợ. Trình Đình Tộ phê bình lối hiểu *Ách Ách* là tiếng cười sảng khoái hoặc tự nhiên như không: chữ *Ách Ách* thực ra mang ý **thu liễm giữ phép tắc**, bởi *Sách Sách* giữ lòng khỏi buông lung, *Ách Ách* giữ thân khỏi phóng túng!
-- **Biện Chính Mới Mẻ Cho Chấn Lục Nhị («Ức Táng Bối Tễ Vu Cửu Lăng»):** Dứt khoát bác bỏ lời chú cũ cho Lục Nhị *bị Sơ Cửu lấn át phải trèo núi tránh nạn*! Ở quẻ Chấn, hào **Dương (Cửu Sơ · Cửu Tứ)** là **Đạo Tâm động**, hào **Âm (Lục Nhị)** là **Nhân Tâm động** (*Nhân tâm duy nguy*)! *Bối* ví với Dương Đức quý báu, *Cửu Lăng* là chốn hiểm tối nghịch Dương: Lục Nhị cưỡi trên Cửu Sơ mà chẳng thấy Dương tức tự đánh mất *Bối*, nhưng hễ lặng yên không đuổi theo dục vọng thì chẳng bao lâu *(Thất nhật đắc)* tự khắc hồi phục được Đạo Tâm!
+- **Sợ Hãi Chính Là Gốc Của Đạo Tâm:** **Chiết Trung** đồng ý với **Hạng An Thế** rằng *Khủng cụ tu tỉnh* tự thân đã là **Tiến Lôi** chứ không phải đợi sét đánh bên tai mới biết sợ. Trình Đình Tộ phê bình lối hiểu *Ách Ách* là tiếng cười sảng khoái hoặc tự nhiên như không: chữ *Ách Ách* thực ra mang ý **thu liễm giữ phép tắc**, bởi *Sách Sách* giữ lòng khỏi buông lung, *Ách Ách* giữ thân khỏi phóng túng!
+- **Biện Chính Mới Mẻ Cho Chấn Lục Nhị («Ức Táng Bối Tê Vu Cửu Lăng»):** Dứt khoát bác bỏ lời chú cũ cho Lục Nhị *bị Sơ Cửu lấn át phải trèo núi tránh nạn*! Ở quẻ Chấn, hào **Dương (Cửu Sơ · Cửu Tứ)** là **Đạo Tâm động**, hào **Âm (Lục Nhị)** là **Nhân Tâm động** (*Nhân tâm duy nguy*)! *Bối* ví với Dương Đức quý báu, *Cửu Lăng* là chốn hiểm tối nghịch Dương: Lục Nhị cưỡi trên Cửu Sơ mà chẳng thấy Dương tức tự đánh mất *Bối*, nhưng hễ lặng yên không đuổi theo dục vọng thì chẳng bao lâu *(Thất nhật đắc)* tự khắc hồi phục được Đạo Tâm!
 
 ---
 
@@ -77,7 +77,7 @@ Trong phần **Lệ Lược (Luận Cầu Dịch Chi Tỷ Lệ)**, Trình Đình
 ## 7. Quyển 33 & 35 — Ký Tế & Hệ Từ Hạ (Định Luật «Nhu Đắc Trung» & Phản Đồ Thức Trần–Thiệu)
 
 ### Quyển 33 · Ký Tế — Quy Luật Hạ Quái Chủ Đạo Trong Lục Thập Tứ Quái
-- **Vì Sao «Ký Tế Hanh Tiểu · Sơ Cát Nhu Đắc Trung»:** Phản bác lệ thô cho hào Ngũ bao giờ cũng tôn quý hơn hào Nhị: ở **Ký Tế (Ly hạ Khảm thượng)** và **Vị Tế**, **Cương Nhu chính vị** (Khảm Dương thượng · Ly Âm hạ) khiến hai chữ **Sơ Cát** chỉ thẳng **Lục Nhị Nhu Đắc Trung**, còn *Chung chỉ tắc loạn* cảnh báo thói ngừng tu tỉnh khi công việc vừa thành (mở đường cho ngoại quái Khảm hiểm dâng lên như *Lương thị Thạch Môn* chỉ ra)!
+- **Vì Sao «Ký Tế Hanh Tiểu · Sơ Cát Nhu Đắc Trung» (Phân Biệt Rạch Ròi Với Vị Tế):** Phản bác lệ thô cho hào Ngũ bao giờ cũng tôn quý hơn hào Nhị: ở **Ký Tế (Ly hạ Khảm thượng)**, 6 hào đều **chính vị và vị đương** (Khảm Dương thượng · Ly Âm hạ) nên chữ **Sơ Cát** chỉ thẳng **Lục Nhị Nhu Đắc Trung** ở Nội Quái, còn *Chung chỉ tắc loạn* cảnh báo thói ngừng tu tỉnh khi công việc vừa thành (mở đường cho ngoại quái Khảm hiểm dâng lên như *Lương thị Thạch Môn* chỉ ra). Ngược hẳn lại, **Vị Tế (Khảm hạ Ly thượng)** cả **6 hào đều bất đương vị** nên không có *Sơ Cát*, dù vẫn lấy **Cương Nhu trung chính** mà chuyển chủ đạo sang hào **Lục Ngũ Nhu đắc trung** ở Ngoại Quái *(như Tiết Trai Thái thị chỉ rõ: Ký Tế chuộng Lục Nhị Nội Quái, Vị Tế chuộng Lục Ngũ Ngoại Quái)*!
 - **Mở Rộng Sang Lục Nhị «Phụ Táng Kỳ Phất»:** Phản đối thuyết *Bản Nghĩa* nói Lục Nhị muốn tiến nhưng bị **Cửu Ngũ không chịu hạ hiền** làm mất màn che xe! Nếu cả Cửu Ngũ hiền minh lẫn Lục Nhị trung chính còn nghi kỵ nhau thì sao gọi *Ký Tế* được! Chính sự **an phận nhu thuận không vội tự chạy trước** (*Vật trục thất nhật đắc*) mới là tinh thần *Trung Đạo* của Lục Nhị!
 
 ### Quyển 35 · Hệ Từ Hạ — Quét Sạch Thuyết «Tiên Thiên Bát Quái 1–8» Vào Kinh Văn
@@ -101,9 +101,9 @@ Trong phần **Lệ Lược (Luận Cầu Dịch Chi Tỷ Lệ)**, Trình Đình
 <!-- page 9 -->
 ## 9. Đối Chiếu Học Thuật: «Đại Dịch Trạch Ngôn» Trong Toàn Cảnh Dịch Học Thanh – Tống
 
-Đặt tác phẩm 36 quyển của **Trình Đình Tộ** vào tương quan trực tiếp với ba bộ sách nền tảng khác cùng hiện diện trong Thư viện Cổ tịch Công cộng:
+Đặt tác phẩm 36 quyển của **Trình Đình Tộ** vào tương quan trực tiếp với ba bộ Dịch học kinh điển tiêu biểu của truyền thống **Tống – Thanh**:
 
-| Chiều kích khảo cứu | Đại Dịch Trạch Ngôn *(Thanh · Trình Đình Tộ 1752)* | Chu Dịch Bản Nghĩa *(Tống · Chu Hy 1177)* | Dịch Hán Học *(Thanh · Huệ Đống 1781)* | Ngự Toản Chu Dịch Chiết Trung *(Thanh 1715)* |
+| Chiều kích khảo cứu | Đại Dịch Trạch Ngôn *(Thanh · Trình Đình Tộ 1752)* | Chu Dịch Bản Nghĩa *(Tống · Chu Hy 1177)* | Dịch Hán Học *(Thanh · Huệ Đống 1697–1758)* | Ngự Toản Chu Dịch Chiết Trung *(Thanh 1715)* |
 | :--- | :--- | :--- | :--- | :--- |
 | Lập trường cốt lõi | **Thuần Nghĩa Lý**, dĩ kinh giải kinh, phá chấp lệ | Hợp **Chiêm Phệ – Nghĩa Lý**, giữ Đồ Thư – Phục Hy | Phục dựng **Tượng Số Ngũ Gia Hán Dịch** | Tổng hợp trung dung **Trình – Chu** & chư gia |
 | Thái độ với Hà Đồ · Tiên Thiên | Xếp *Tiên Thiên 1–8* vào **Tồn Dị**; chỉ nhận 8 đức *Thuyết Quái* | Đặt *Cửu Đồ* lên đầu sách, tôn thuyết **Thiệu Ung** | Bác sạch *Hà–Lạc · Tiên Thiên Tống* là đồ Đạo gia | Đặt đầu sách nhưng chừa đất cho biện chứng |
