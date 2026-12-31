@@ -16,6 +16,8 @@ Paradigm (Iron Rule #6/#8 — đọc đồng dạng, KHÔNG tiên tri): điểm 
 """
 from __future__ import annotations
 
+import unicodedata
+
 from .compatibility import (
     HOP_CAN,
     NAP_AM_MAP,
@@ -211,7 +213,7 @@ def cung_phi(
     """
     year = effective_can_chi_year(year_or_birth, birth_datetime_local, timezone)
     s = _digit_root(year)
-    is_female = str(gender).strip().lower() in {"nữ", "nu", "female", "f"}
+    is_female = unicodedata.normalize("NFC", str(gender or "")).strip().casefold() in {"nữ", "nu", "female", "f"}
     raw_cung = (s + 4) if is_female else (11 - s)
     raw_cung = _wrap_1_9(raw_cung)
     cung = raw_cung
