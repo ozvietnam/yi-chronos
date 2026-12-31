@@ -460,3 +460,37 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(ptNote).toContain("44,44%");
   expect(ptNote).toContain("22,64%");
 });
+
+it("bảng quét 10 ngày Tết hiện nút xuất gói .ics và cảnh báo trùng hướng Hạc Thần", async () => {
+  await mountPanel();
+  const tetTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Tết"));
+  expect(tetTab).toBeTruthy();
+  tetTab.click();
+  await flush();
+
+  vi.stubGlobal("fetch", vi.fn(() => okJson({
+    date: "2027-02-06",
+    purpose_label_vi: "Xuất hành",
+    label_vi: "Rất thuận",
+    lunar: { label: "01/01" },
+    can_chi: { day: "Bính Thìn", year: "Đinh Mùi" },
+    truc: { ten: "Mãn", hop: "Xuất hành" },
+    hoang_hac: { is_hoang_dao: true, ten: "Kim Quỹ" },
+    flags_ky: [],
+    directions: {
+      hy_than: "Tây Nam",
+      tai_than: "Chính Đông",
+      hac_than: { in_heaven: false, direction_vi: "Chính Đông", gua_vi: "Chấn" },
+      hac_than_overlap_note_vi: "Hạc Thần đóng trùng phương Tài Thần.",
+    },
+    auspicious_hours: [{ branch: "Dần", time_range: "03:00–04:59", than: "Kim Quỹ" }],
+  })));
+  const scanBtn = host.querySelector(".pt-btn-scan10");
+  expect(scanBtn).toBeTruthy();
+  scanBtn.click();
+  await flush();
+  const btnIcs = host.querySelector('[data-test="tet-scan-ics-btn"]');
+  expect(btnIcs).toBeTruthy();
+  expect(btnIcs?.textContent).toContain("ngày (.ics)");
+  expect(host.querySelector('[data-test="scan-overlap-warn"]')?.textContent).toContain("Trùng Hỷ/Tài");
+});

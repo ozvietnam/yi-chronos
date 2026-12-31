@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTetDayIcs, escapeIcsText, foldIcsLine, formatUtcStamp } from "./tetIcsExport.js";
+import { buildTetDayIcs, buildTetMultiDayIcs, escapeIcsText, foldIcsLine, formatUtcStamp } from "./tetIcsExport.js";
 
 describe("tetIcsExport (RFC 5545)", () => {
   it("thoát ký tự đặc biệt theo chuẩn RFC 5545", () => {
@@ -92,5 +92,50 @@ describe("tetIcsExport (RFC 5545)", () => {
     });
     expect(ics).toContain("DTSTART;VALUE=DATE:20270207");
     expect(ics).toContain("DTEND;VALUE=DATE:20270208");
+  });
+
+  it("ghi rõ lưu ý Hạc Thần trùng hướng (không lặp tiền tố Lưu ý) và mốc thiên văn Đinh Mùi 2027", () => {
+    const ics = buildTetDayIcs({
+      date: "2027-02-06",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      label_vi: "Rất thuận",
+      directions: {
+        hy_than: "Tây Nam",
+        tai_than: "Chính Đông",
+        hac_than: { in_heaven: false, direction_vi: "Chính Đông", gua_vi: "Chấn" },
+        hac_than_overlap_note_vi: "Lưu ý: Hạc Thần đóng trùng phương Tài Thần — cần cân nhắc.",
+      },
+      auspicious_hours: [{ branch: "Dần", time_range: "03:00–04:59", than: "Minh Đường" }],
+    });
+    const unfolded = ics.replace(/\r\n[ \t]/g, "");
+    expect(unfolded).toContain("Lưu ý: Hạc Thần đóng trùng phương Tài Thần");
+    expect(unfolded).not.toContain("Lưu ý trùng hướng: Lưu ý:");
+    expect(unfolded).toContain("Lập Xuân 04/02/2027 08:45:59");
+    expect(unfolded).toContain("29 Chạp là 05/02/2027");
+  });
+
+  it("buildTetMultiDayIcs gộp nhiều ngày, trim trước khi sort, loại trùng ngày và từ chối danh sách rỗng", () => {
+    const d1 = {
+      date: " 2027-02-06 ",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      auspicious_hours: [
+        { branch: "Tý", time_range: "23:00–00:59", than: "Thanh Long" },
+        { branch: "Dần", time_range: "03:00–04:59", than: "Minh Đường" },
+      ],
+    };
+    const d2 = {
+      date: "2027-02-07",
+      purpose_label_vi: "Xuất hành đầu xuân",
+      auspicious_hours: [],
+    };
+    const ics = buildTetMultiDayIcs([d2, d1, { ...d1, date: "2027-02-06" }]);
+    const unfolded = ics.replace(/\r\n[ \t]/g, "");
+    const uids = [...unfolded.matchAll(/^UID:(.+)$/gm)].map((m) => m[1]);
+    expect(uids).toEqual([
+      "tet-20270206-0@kinhdich.online",
+      "tet-20270206-1@kinhdich.online",
+      "tet-20270207-allday@kinhdich.online",
+    ]);
+    expect(() => buildTetMultiDayIcs([])).toThrow();
   });
 });

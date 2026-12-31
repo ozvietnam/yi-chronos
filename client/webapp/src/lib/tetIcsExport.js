@@ -66,12 +66,11 @@ function parseHourRange(timeRange) {
   return { sh, sm, eh, em };
 }
 
-export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:00Z")) {
+function _buildTetDayEvents(tetResult, stamp) {
   if (!tetResult?.date) throw new Error("Thiếu ngày để xuất lịch .ics");
   const isoDate = String(tetResult.date).trim();
   // Kiểm tra tính hợp lệ của ngày trước khi tạo sự kiện
   vnLocalToUtc(isoDate, 0, 0);
-  const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
   const purpose = tetResult.purpose_label_vi || "Xuất hành đầu xuân";
   const lunar = tetResult.lunar?.label || "";
   const dayCc = tetResult.can_chi?.day || "";
@@ -81,6 +80,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
   const hac = hacObj
     ? (hacObj.in_heaven ? "Trên trời (bình hòa)" : `${hacObj.direction_vi} (${hacObj.gua_vi})`)
     : "";
+  const overlapNote = String(tetResult.directions?.hac_than_overlap_note_vi || "").trim();
 
   const baseDescLines = [
     `${purpose} — Ngày ${isoDate}${lunar ? ` (Âm ${lunar})` : ""}${dayCc ? ` · ${dayCc}` : ""}`,
@@ -88,27 +88,20 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
     hy ? `Hỷ Thần: ${hy}` : "",
     tai ? `Tài Thần: ${tai}` : "",
     hac ? `Hạc Thần: ${hac}` : "",
+    overlapNote ? (overlapNote.startsWith("Lưu ý") ? overlapNote : `Lưu ý trùng hướng: ${overlapNote}`) : "",
+    isoDate.startsWith("2027-") ? "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30)." : "",
     "Đối chiếu Kỳ Môn (Sách Bổ vs Đặt Nhuận): Mùng 1–7 đồng thuận 100%; tính chung 10 ngày đầu Tết phân kỳ cục 26,67% (32/120) / hướng 23,33% (28/120).",
     "Gợi ý tham khảo theo lịch truyền thống, không phải lời khẳng định tương lai.",
   ].filter(Boolean);
   const desc = escapeIcsText(baseDescLines.join("\n"));
-  const stamp = formatUtcStamp(stampDate);
   const hours = Array.isArray(tetResult.auspicious_hours) ? tetResult.auspicious_hours : [];
-
-  const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//YI-Chronos//Tet Dinh Mui 2027//VI",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    `X-WR-CALNAME:${escapeIcsText(`Xuất hành Tết ${isoDate}`)}`,
-  ];
+  const events = [];
 
   if (hours.length === 0) {
     const dayCompact = isoDate.replace(/-/g, "");
     const nextDay = new Date(vnLocalToUtc(isoDate, 12, 0).getTime() + 24 * 60 * 60 * 1000);
     const nextCompact = `${nextDay.getUTCFullYear()}${pad2(nextDay.getUTCMonth() + 1)}${pad2(nextDay.getUTCDate())}`;
-    lines.push(
+    events.push(
       "BEGIN:VEVENT",
       `UID:tet-${dayCompact}-allday@kinhdich.online`,
       `DTSTAMP:${stamp}`,
@@ -127,7 +120,7 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
       let endUtc = vnLocalToUtc(isoDate, parsed.eh, parsed.em);
       if (parsed.em === 59) endUtc = new Date(endUtc.getTime() + 60 * 1000);
       if (endUtc <= startUtc) endUtc = new Date(endUtc.getTime() + 24 * 60 * 60 * 1000);
-      lines.push(
+      events.push(
         "BEGIN:VEVENT",
         `UID:tet-${isoDate.replace(/-/g, "")}-${idx}@kinhdich.online`,
         `DTSTAMP:${stamp}`,
@@ -139,16 +132,66 @@ export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:0
       );
     });
   }
+  return events;
+}
 
+export function buildTetDayIcs(tetResult, nowDate = new Date("2026-12-31T00:00:00Z")) {
+  if (!tetResult?.date) throw new Error("Thiếu ngày để xuất lịch .ics");
+  const isoDate = String(tetResult.date).trim();
+  const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
+  const stamp = formatUtcStamp(stampDate);
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//YI-Chronos//Tet Dinh Mui 2027//VI",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${escapeIcsText(`Xuất hành Tết ${isoDate}`)}`,
+    ..._buildTetDayEvents(tetResult, stamp),
+    "END:VCALENDAR",
+  ];
+  const folded = lines.flatMap((line) => foldIcsLine(line, 75));
+  return `${folded.join("\r\n")}\r\n`;
+}
+
+export function buildTetMultiDayIcs(
+  tetResults,
+  nowDate = new Date("2026-12-31T00:00:00Z"),
+  calName = "Lịch Xuất hành Tết Đinh Mùi 2027",
+) {
+  const valid = (Array.isArray(tetResults) ? tetResults : []).filter((item) => item && item.date);
+  if (valid.length === 0) throw new Error("Chưa có ngày nào để xuất lịch .ics");
+  const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
+  const stamp = formatUtcStamp(stampDate);
+  const seen = new Set();
+  const sorted = valid
+    .map((item) => ({ ...item, date: String(item.date).trim() }))
+    .filter((item) => item.date)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .filter((item) => {
+      if (seen.has(item.date)) return false;
+      seen.add(item.date);
+      return true;
+    });
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//YI-Chronos//Tet Dinh Mui 2027//VI",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${escapeIcsText(calName)}`,
+  ];
+  for (const item of sorted) {
+    lines.push(..._buildTetDayEvents(item, stamp));
+  }
   lines.push("END:VCALENDAR");
   const folded = lines.flatMap((line) => foldIcsLine(line, 75));
   return `${folded.join("\r\n")}\r\n`;
 }
 
-export function downloadTetDayIcs(tetResult) {
-  const ics = buildTetDayIcs(tetResult, new Date());
-  const safeDate = String(tetResult.date || "").replace(/[^0-9-]/g, "");
-  const filename = `xuat-hanh-tet-${safeDate || "2027"}.ics`;
+function _triggerIcsDownload(ics, filename) {
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -159,4 +202,16 @@ export function downloadTetDayIcs(tetResult) {
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return { filename, bytes: blob.size };
+}
+
+export function downloadTetDayIcs(tetResult) {
+  const ics = buildTetDayIcs(tetResult, new Date());
+  const safeDate = String(tetResult.date || "").replace(/[^0-9-]/g, "");
+  return _triggerIcsDownload(ics, `xuat-hanh-tet-${safeDate || "2027"}.ics`);
+}
+
+export function downloadTetMultiDayIcs(tetResults, filename = "xuat-hanh-tet-2027-tron-goi.ics") {
+  const ics = buildTetMultiDayIcs(tetResults, new Date());
+  const safeName = String(filename || "xuat-hanh-tet-2027-tron-goi.ics").replace(/[^a-zA-Z0-9._-]/g, "-");
+  return _triggerIcsDownload(ics, safeName.endsWith(".ics") ? safeName : `${safeName}.ics`);
 }

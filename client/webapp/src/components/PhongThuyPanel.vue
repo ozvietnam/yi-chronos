@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
-import { downloadTetDayIcs } from "../lib/tetIcsExport.js";
+import { downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
 
 const activeTab = ref("duong_trach");
 const form = ref({
@@ -267,6 +267,15 @@ function exportTetDayIcs() {
     downloadTetDayIcs(tetResult.value);
   } catch (e) {
     error.value = e?.message || "Không thể xuất tệp lịch .ics.";
+  }
+}
+
+function exportTetScanIcs() {
+  if (!tetScanItems.value.length) return;
+  try {
+    downloadTetMultiDayIcs(tetScanItems.value, `xuat-hanh-tet-${tetScanItems.value[0].date}-${tetScanItems.value.length}ngay.ics`);
+  } catch (e) {
+    error.value = e?.message || "Không thể xuất gói lịch .ics.";
   }
 }
 
@@ -597,6 +606,16 @@ async function runXongDat() {
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
+        <div class="pt-actions pt-scan-actions">
+          <button
+            type="button"
+            class="pt-tab pt-btn-tet-ics"
+            data-test="tet-scan-ics-btn"
+            @click="exportTetScanIcs"
+          >
+            Xuất cả {{ tetScanItems.length }} ngày (.ics)
+          </button>
+        </div>
         <div class="pt-table-wrap">
           <table class="pt-table">
             <thead>
@@ -630,6 +649,8 @@ async function runXongDat() {
                   Hỷ: {{ it.directions?.hy_than }}<br />
                   Tài: {{ it.directions?.tai_than }}<template v-if="it.directions?.hac_than"><br />
                   Hạc: {{ it.directions.hac_than.in_heaven ? "Trên trời" : it.directions.hac_than.direction_vi }}</template>
+                  <template v-if="it.directions?.hac_than_overlap_note_vi"><br />
+                  <span class="pt-cell-flags" data-test="scan-overlap-warn">Trùng Hỷ/Tài</span></template>
                 </td>
                 <td>
                   <button type="button" class="pt-tab" @click="selectScannedTetDay(it)">Xem giờ</button>
@@ -1006,6 +1027,7 @@ async function runXongDat() {
 }
 .pt-pdf-note { margin: 0; font-size: 0.84rem; color: var(--read-text-dim, #bfa98b); }
 .pt-pdf-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pt-scan-actions { margin-bottom: 8px; }
 .pt-pdf-quicklinks a {
   display: inline-flex;
   align-items: center;
