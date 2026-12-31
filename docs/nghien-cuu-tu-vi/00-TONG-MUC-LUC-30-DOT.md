@@ -287,3 +287,46 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 10.3. Ghi chú bản quyền & mở rộng kế tiếp
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean`, `0` vi phạm).
 - Đã tách dòng `Dockerfile` mỗi PDF `1` dòng `COPY` (`#783`) và gộp `Hoàng Đế Trạch Kinh` (`#787`), `Hám Long Kinh` (`#796`), `81 Nạn Kinh` (`#797`); tiếp tục hoàn tất các PDF & vá nối tiếp.
+
+---
+
+## 11. Mốc `233` PR, `79` Chuyên Khảo & `38` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+24` PR `#783..#865` sau mốc `209`)
+
+> **Quy ước kiểm đếm:** `209` (Mục 10) `+ 24` PR chuỗi `yi-tu-vi` đã gộp (`#783, #787, #796, #797, #803, #808, #809, #813, #815, #817, #824, #826, #831, #834, #840, #842, #845, #847, #849, #851, #855, #856, #857, #865`; ghi chú `#843` được hợp nhất vào PR đồng nghiệp `#832` @ `f5ab6ca9`) `= 233` PR đã gộp; **`79`** chuyên khảo (`01..79`); **`38`** ấn phẩm PDF A4 mới (`20` từ Mục 10 — đã lên `366` trang sau khi `#856` thêm `+3` trang để chuẩn hóa bìa/phân trang `+ 18` mới `212` trang = **`578` trang A4** đo live bằng PyMuPDF trên `origin/main` @ `68de641dc`). Riêng bộ `tests/test_w*.py` khi bật `fitz` đã sạch **`67/67`** nhờ `#832` (*Hồng Phạm*), `#855` (*Tiềm Hư*), và `#856` (*Trương Quả*, *Tinh Học Đại Thành* Q1–3 & Q4–10).
+
+### 11.1. `18` ấn phẩm PDF A4 mới bổ sung (`212` trang · nâng tổng lên `38` PDF / `578` trang)
+
+| STT | Tệp PDF (`data/published/`) | Trang | Dung lượng | PR gộp |
+| ---: | --- | ---: | ---: | --- |
+| 21 | `hoang-de-trach-kinh-v1.0.pdf` | 10 | `188.595 B` | `#787` (`5783eba7`) |
+| 22 | `ham-long-kinh-duong-quan-tung-v1.0.pdf` | 10 | `190.671 B` | `#796` (`d43eb3ca`) |
+| 23 | `hoang-de-81-nan-kinh-v1.0.pdf` | 12 | `115.009 B` | `#797` (`0d4192b1`) |
+| 24 | `thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf` | 6 | `144.606 B` | `#808` (`d0443401`) |
+| 25 | `nghi-long-kinh-thap-van-v1.0.pdf` | 6 | `163.359 B` | `#809` (`69367c4c`) |
+| 26 | `hong-pham-hoang-cuc-noi-thien-v1.0.pdf` | 10 | `109.455 B` | `#815` / `#832` (`f5ab6ca9`) |
+| 27 | `thien-ngoc-kinh-tu-kho-v1.0.pdf` | 11 | `114.856 B` | `#817` (`baba25aa`) |
+| 28 | `ky-mon-don-giap-dien-nghia-v1.0.pdf` | 9 | `228.832 B` | `#824` (`5a1b0eea`) |
+| 29 | `thanh-nang-tang-thu-v1.0.pdf` | 18 | `209.664 B` | `#826` (`0fcfad8c`) |
+| 30 | `ngu-hanh-dai-nghia-v1.0.pdf` | 10 | `109.105 B` | `#831` (`80912c98`) |
+| 31 | `quy-coc-tu-toan-ban-v1.0.pdf` | 10 | `97.268 B` | `#834` (`d5614b58`) |
+| 32 | `hua-chan-quan-ngoc-hap-ky-v1.0.pdf` | 12 | `110.578 B` | `#842` (`51e0ad33`) |
+| 33 | `hoai-nam-tu-tu-thien-v1.0.pdf` | 12 | `119.356 B` | `#845` (`b93298e6`) |
+| 34 | `thuong-han-luan-luc-kinh-v1.0.pdf` | 10 | `102.856 B` | `#847` (`67dc01e1`) |
+| 35 | `ky-mon-thong-tong-yen-ba-v1.0.pdf` | 11 | `108.112 B` | `#849` (`f1bcf340`) |
+| 36 | `hoang-de-noi-kinh-linh-khu-v1.0.pdf` | 12 | `117.094 B` | `#851` (`8a215b39`) |
+| 37 | `hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf` | 19 | `670.702 B` | `#857` (`a75eb270`) |
+| 38 | `hiep-ky-than-sat-nghi-ky-v1.0.pdf` | 24 | `210.081 B` | `#865` (`68de641d`) |
+
+### 11.2. `6` PR hạ tầng Docker, mục lục & sửa PDF thuần Việt (`#783..#856`)
+
+- `#783` (Đợt 210 R2, `a456dbfe`): tách mỗi PDF `1` dòng `COPY` riêng trong `Dockerfile` (`34` PDF).
+- `#803` (Đợt 215, `3ef902c4`): cập nhật Tổng Mục Lục mốc `209` PR, `79` chuyên khảo & `20` PDF A4 mới.
+- `#813` (Đợt 218, `c69cb6ef`): nhúng thêm `4` PDF (`#787/#789/#796/#797`) lên `40` PDF công cộng (`24,01 MB`).
+- `#840` (Đợt 225, `39d76130`): nhúng thêm `6` PDF (`#808/#809/#815/#817/#824/#826`) lên `47` PDF công cộng (`25,36 MB`). *(Sau đó `#814` của viện đồng nghiệp gỡ hẳn glob `nhan-tuong-*.pdf` lên `49/49`, rồi `#863` nâng `bat-tu` lên `v11.0` ở mốc `52` PDF.)*
+- `#855` (Đợt 232, `873b39ff`): bỏ chữ Hán trên bìa *Tiềm Hư Luận* (`11` trang, `108.473 B`, `0` CJK, xanh `test_w16`).
+- `#856` (Đợt 233, `0042e569`): bìa thuần Việt, bỏ `Times New Roman` và đẩy *Tinh Học Đại Thành Q4–10* đủ `10` trang (`test_w10/w12/w13` xanh `6/6`).
+
+### 11.3. Chốt giữ khóa & hàng đợi cuối năm
+- *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | scanned=134 | violations=0`).
+- `4` ấn phẩm PD cuối của cụm Lục Nhâm / Đông Y (*Lục Nhâm Q1–2, Q3–4, Q5–6*, *Tố Vấn Ngũ Vận Lục Khí*) và PR Docker `55/55` PDF (`#867`, `#871`–`#874`) đang mở chờ kiểm toán & CI hoàn tất.
+
