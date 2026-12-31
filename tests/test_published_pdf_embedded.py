@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 21 ấn phẩm PDF công cộng (8 Nhân Tướng + 13 PDF tên tường minh) vào Docker."""
+"""Khóa nhúng đủ 26 ấn phẩm PDF công cộng (10 Nhân Tướng + 16 PDF tên tường minh) vào Docker."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,8 +11,10 @@ from engine.yi_library import restored_books
 _ROOT = Path(__file__).resolve().parents[1]
 _EXPECTED_PDFS = (
     "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
+    "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
     "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
     "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
+    "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
     "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
@@ -31,19 +33,22 @@ _EXPECTED_PDFS = (
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "toan-thu-q4-phu-thi-v1.0.pdf",
+    "kinh-dich-thuyet-van-giai-tu-v1.0.pdf",
+    "kinh-dich-kinh-truyen-thich-tu-v1.0.pdf",
+    "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
 )
 
 
-def test_twenty_one_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def test_twenty_six_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 21
+    assert len(_EXPECTED_PDFS) == 26
     for name in _EXPECTED_PDFS:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name
         assert pdf_path.read_bytes()[:5] == b"%PDF-", name
-    for name in _EXPECTED_PDFS[8:]:
+    for name in _EXPECTED_PDFS[10:]:
         assert f"!data/published/{name}" in dockerignore, name
         assert name in dockerfile, name
     assert "COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/" in dockerfile
