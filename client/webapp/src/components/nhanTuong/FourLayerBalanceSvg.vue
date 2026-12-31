@@ -14,7 +14,7 @@ const rows = computed(() => [
     label: "4. Tâm & Nếp sống",
     status: "Đòn bẩy cao nhất",
     width: 240,
-    color: "#c94633",
+    color: "var(--read-vermilion, #b8321f)",
     muted: false,
   },
   {
@@ -26,7 +26,7 @@ const rows = computed(() => [
         ? "Định tĩnh rõ rệt"
         : "Trọng tâm quan sát",
     width: props.sleepDeprived ? 148 : 204,
-    color: "#2f6f68",
+    color: "var(--read-jade, #6fa388)",
     muted: props.sleepDeprived,
   },
   {
@@ -36,7 +36,7 @@ const rows = computed(() => [
       ? "Tạm gác do ánh sáng"
       : "Biến thiên theo mùa",
     width: props.lowLight ? 92 : 148,
-    color: "#b08942",
+    color: "var(--read-han, #e8be5a)",
     muted: props.lowLight,
   },
   {
@@ -46,7 +46,7 @@ const rows = computed(() => [
       ? "Tạm khóa do góc gần"
       : "Xếp sau Tâm–Thần–Khí",
     width: props.selfieBlocked ? 48 : 88,
-    color: "#8c8375",
+    color: "var(--read-text-dim, #bfa98b)",
     muted: props.selfieBlocked,
   },
 ]);

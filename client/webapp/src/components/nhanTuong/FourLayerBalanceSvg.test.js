@@ -32,6 +32,10 @@ describe("FourLayerBalanceSvg", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "FourLayerBalanceSvg.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
     expect(src).not.toContain("--read-line");
+    expect(src).toContain("var(--read-vermilion");
+    expect(src).toContain("var(--read-jade");
+    expect(src).toContain("var(--read-han");
+    expect(src).toContain("var(--read-text-dim");
 
     app.unmount();
     host.remove();
