@@ -183,6 +183,7 @@ def _clean_reader_pass(md: str) -> str:
             ("`c60_step=31`", "bước nhảy 31"),
             ("`_BANG_2020`", "bảng phẳng 2020"),
             ("`khoi_so`", "phép lồng thế"),
+            ("hệ `flat` và `nested` (`khoi_so`)", "hai phép bảng phẳng và lồng thế"),
             ("`flat` và `nested`", "phép bảng phẳng và phép lồng thế"),
             ("`polarity` / `symptoms`", "nhãn cực tính / triệu chứng cũ"),
             ("`polarity/symptoms → kieu/loi_sach`", "tên trường cũ sang kiểu / lời sách"),
@@ -207,6 +208,9 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("chú thích chú thích", "chú thích")
         ln = ln.replace("mã chạy tại phép tính", "mã chạy thực tế")
         ln = ln.replace("chú thích mã nguồn cũ:", "chú thích cũ:")
+        ln = ln.replace("phép lồng thế (phép lồng thế)", "phép lồng thế")
+        ln = ln.replace("ĐÃ DIỆT:", "Đã khắc phục:")
+        ln = ln.replace("ĐÃ SỬA:", "Đã sửa:")
         ln = ln.replace(" :", ":")
         ln = ln.replace("  —", " —")
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)

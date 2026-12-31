@@ -24,7 +24,7 @@ def test_dong_y_hoang_cuc_manifest_and_pdf() -> None:
 
     for tok in ("$", "***", "ADR-", "Iron Rule", "PUBLIC-DOMAIN", "dân số", "/Users/", "/private/",
                 ".py", ".json", ".vue", "nhiet_c", "han_c", "am_count", "duong_count", "c60_step",
-                "tỷ lệ nền (tỷ lệ nền)", "sức khỏe sức khỏe", "chú thích chú thích", "base rate", " :", "  —"):
+                "tỷ lệ nền (tỷ lệ nền)", "sức khỏe sức khỏe", "chú thích chú thích", "phép lồng thế (phép lồng thế)", "base rate", " :", "  —"):
         assert tok not in content, f"Rò chuỗi nội bộ trong content.md: {tok}"
     for i, ln in enumerate(content.splitlines(), 1):
         s = re.sub(r"`[^`]*`", "", ln)
