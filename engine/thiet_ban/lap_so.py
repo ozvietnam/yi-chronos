@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import unicodedata
 from pathlib import Path
 
 from engine.bat_tu.tu_tru import extract_tu_tru
@@ -146,6 +147,11 @@ def _thoi_van(hour_nayin: str) -> int:
     return NGU_HANH_IDX[hour_nayin] + 1
 
 
+def _is_male_gender(gender: str) -> bool:
+    g_norm = unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else ""
+    return g_norm in ("nam", "男", "m")
+
+
 def _zh_pillar(p: dict) -> str:
     return VI2CAN[p["stem"]] + VI2CHI[p["branch"]]
 
@@ -201,7 +207,7 @@ def lap_thiet_ban_so(birth_dt: str, gender: str,
     s = day_life + time_luck
     # ④ 考刻 (初刻/正刻)
     yang_year = year_can in "甲丙戊庚壬"
-    g = "男" if gender in ("nam", "男", "M", "m") else "女"
+    g = "男" if _is_male_gender(gender) else "女"
     nhom = "阳男阴女" if (g == "男") == yang_year else "阴男阳女"
     # 阳男阴女: >6 初刻, ≤6 正刻 | 阴男阳女: ngược lại
     khac = ("初刻" if s > 6 else "正刻") if nhom == "阳男阴女" else ("正刻" if s > 6 else "初刻")
@@ -289,7 +295,7 @@ def luu_nien_chain(birth_dt: str, gender: str, max_age: int = 80,
     year_gan, year_chi = year_zh[0], year_zh[1]
 
     bg = _TAM_HOP.get(year_chi)
-    g = "男" if gender in ("nam", "男", "M", "m") else "女"
+    g = "男" if _is_male_gender(gender) else "女"
     start = (T.get("ln_start_zhigroup_gender") or {}).get(f"{bg}|{g}")
     raw_seq = (T.get("ln_seq_cong_gan") or {}).get(f"{cong}|{year_gan}")
     if not start or not raw_seq or len(raw_seq) < 12:

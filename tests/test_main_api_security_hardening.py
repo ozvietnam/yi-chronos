@@ -360,3 +360,57 @@ def test_yi_publishing_internal_get_routes_require_owner() -> None:
     ):
         resp = no_raise_client.get(public_path)
         assert resp.status_code not in (401, 403), f"{public_path} unexpectedly blocked ({resp.status_code})"
+
+
+def test_310_auth_before_422_and_all_tuvi_cache_and_filter() -> None:
+    from unittest.mock import patch
+
+    from engine.yi_wiki.store import filter_public_concepts
+
+    client = TestClient(main_mod.app)
+    with patch("api.auth.get_current_user", return_value=None):
+        for path in (
+            "/api/yi-lexicon/restored/not_an_int/plan",
+            "/api/yi-lexicon/library/books/not_an_int",
+            "/api/yi-lexicon/library/classify/not_an_int",
+        ):
+            assert client.get(path).status_code == 401, path
+        for path in (
+            "/api/yi-lexicon/mappings", "/api/yi-lexicon/interpret", "/api/yi-lexicon/corpora",
+            "/api/yi-lexicon/ingest", "/api/yi-lexicon/distill", "/api/yi-lexicon/distill-queue/1/resolve",
+            "/api/yi-lexicon/library/analyze", "/api/yi-lexicon/schools", "/api/yi-lexicon/restore",
+            "/api/yi-lexicon/restored/plan", "/api/yi-lexicon/restored/plan/advance",
+            "/api/yi-lexicon/restored/plan/batch", "/api/yi-lexicon/restored/plan/note",
+            "/api/yi-publishing/wiki/concepts", "/api/yi-publishing/books/finalize",
+            "/api/yi-publishing/books/upload", "/api/yi-publishing/books/1/auto-batch",
+            "/api/yi-publishing/books/1/jobs/ocr",
+            "/api/admin/promo/codes", "/api/admin/subscriptions/grant", "/api/admin/users/bulk",
+            "/api/admin/hermes/commander/ask", "/api/admin/hermes/evolve/1/review",
+        ):
+            assert client.post(path, json={}).status_code == 401, path
+        for path in (
+            "/api/yi-publishing/regions/1/1/1/translation",
+            "/api/yi-publishing/regions/1/1/1/lines/1/translation",
+            "/api/admin/hermes/sage/tuvi/soul",
+        ):
+            assert client.put(path, json={}).status_code == 401, path
+        assert client.delete("/api/yi-wiki/nhat-ky/delete/not_an_int").status_code == 401
+        assert client.patch("/api/admin/users/not_an_int", json={}).status_code == 401
+
+    cleaned = filter_public_concepts([
+        {"concept_id": 1, "canonical_vi": "Tử Vi", "short_note": "Đế tinh.", "corpora": "a", "first_seen_corpus": "bat-tu-thieu-vi-hoa"},
+        {"concept_id": 2, "canonical_vi": "Key", "short_note": "Tâm pháp/routing key cho quẻ 62 Tiểu Quá"},
+        {"concept_id": 3, "canonical_vi": "Hà Lạc", "short_note": "_Nguồn: Xuân Cang (PBC phụ chú)_"},
+        {"concept_id": 4, "canonical_vi": "Sách 2", "short_note": "Sách số 2 của Thầy. Bản hiện đại Thang Hành Dịch."},
+        {"concept_id": 5, "canonical_vi": "Sách TQ", "short_note": "Biên soạn bản TQ hiện đại."},
+    ])
+    assert [c["concept_id"] for c in cleaned] == [1]
+    assert "corpora" not in cleaned[0] and "first_seen_corpus" not in cleaned[0]
+
+    for pub_url in (
+        "/api/yi-publishing/wiki/search?q=",
+        "/api/yi-wiki/concepts",
+    ):
+        r = client.get(pub_url)
+        assert r.status_code == 200
+        assert r.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600", pub_url

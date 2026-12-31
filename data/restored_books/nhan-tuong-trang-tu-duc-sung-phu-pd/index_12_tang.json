@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-trang-tu-duc-sung-phu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Đức Sung Phù (Trang Tử · Nội Thiên) về mặt nước tĩnh, nhìn con người bên trong hình hài, điều quý hơn thể xác, đức bất hình và giữ cân bằng cảm xúc.",
+  "monographs": [
+    {
+      "slug": "zz-01-chi-thuy",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tấm gương nước tĩnh (Chỉ Thủy)",
+      "title_zh": "德充符 · 王駘與止水",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人莫鑑於流水，而鑑於止水。唯止，能止衆止。",
+      "summary_vi": "Trang Tử mở đầu thiên Đức Sung Phù bằng hình ảnh bậc thầy Vương Đài — người mang khiếm khuyết thân thể nhưng học trò theo học đông không kém Khổng Tử. Bí quyết nằm ở câu không ai soi gương trên dòng nước đang chảy, mà soi trên mặt nước tĩnh. Một tâm trí bình lặng mới giúp ta nhìn rõ mình và người mà không bị định kiến cuốn trôi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Trước khi quan sát gương mặt hay giọng nói của bất kỳ ai, hãy kiểm tra xem chính tâm trí mình đang tĩnh hay vội vàng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    },
+    {
+      "slug": "zz-02-hinh-hai-chi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đừng tìm nhau ngoài hình hài",
+      "title_zh": "德充符 · 申徒嘉與子產",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今子與我遊於形骸之內，而子索我於形骸之外，不亦過乎？",
+      "summary_vi": "Tử Sản giữ chức chấp chính nhưng vẫn coi thường bạn đồng môn Thân Đồ Gia vì ngoại hình không trọn vẹn. Câu đáp của Thân Đồ Gia là tuyên ngôn chống kỳ thị ngoại hình mạnh mẽ bậc nhất cổ học Á Đông: chúng ta đang cùng rèn luyện bên trong tâm tính (hình hài chi nội), sao lại đi đo nhau ở lớp vỏ bên ngoài (hình hài chi ngoại)?",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Mọi phân tích tướng học chân chính đều dừng lại trước phẩm giá con người; tuyệt đối không dùng ngoại hình để xếp hạng cao thấp.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    },
+    {
+      "slug": "zz-03-ton-tuc-gia-ton",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Điều quý hơn đôi chân",
+      "title_zh": "德充符 · 叔山無趾",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "今吾來也，猶有尊足者存，吾是以務全之也。",
+      "summary_vi": "Thúc Sơn Vô Chỉ từng phạm sai lầm thời trẻ khiến mất bàn chân, nhưng ông vẫn lặn lội đến học đạo vì tin rằng trong mình vẫn còn điều cao quý hơn hình thể — đó là trí tuệ, lòng cầu tiến và đức hạnh (tôn túc giả tồn). Sai lầm quá khứ hay giới hạn cơ thể không bao giờ đóng lại con đường hoàn thiện nhân cách.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Thay vì lo lắng về những nét bẩm sinh không đổi được, hãy tập trung bồi đắp kỹ năng, sức khỏe và sự tử tế hằng ngày.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    },
+    {
+      "slug": "zz-04-duc-bat-hinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Yêu sự sống bên trong",
+      "title_zh": "德充符 · 哀駘它與才全",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "所愛其母者，非愛其形也，愛使其形者也。",
+      "summary_vi": "Dùng hình ảnh đàn heo con rời mẹ khi mẹ không còn hơi ấm, Trang Tử nhấn mạnh: điều khiến ta thương quý một người không phải lớp vỏ hình dáng, mà là sinh lực và tấm lòng làm cho hình dáng ấy sống động. Đây chính là cầu nối trực tiếp sang Théodule Ribot (1897) khi tâm lý học hiện đại xếp cảm xúc và nhân cách lên trên vẻ ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Thứ tạo nên thiện cảm bền vững là sự hiện diện chân thành, không phải đường nét gương mặt theo một khuôn mẫu thẩm mỹ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    },
+    {
+      "slug": "zz-05-hinh-huu-so-vong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đức sáng thì hình hài lui lại",
+      "title_zh": "德充符 · 德有所長",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故德有所長，而形有所忘。人不忘其所忘，而忘其所不忘，此謂誠忘。",
+      "summary_vi": "Câu kết tinh của cả thiên sách: khi đức hạnh và năng lực đủ lớn mạnh, người đối diện sẽ tự nhiên quên đi khiếm khuyết bề ngoài. Trang Tử đảo ngược thói quen sai lầm của số đông: thứ cần bỏ qua (ngoại hình) thì lại cứ nhớ mãi, còn thứ không được phép quên (lòng tin, đạo lý) thì lại dễ lãng quên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Khi đọc bất kỳ biểu đồ hay chỉ số nào về tướng diện, hãy tự hỏi: mình đang nhớ điều cốt lõi hay chỉ bị giữ lại ở vỏ ngoài?",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    },
+    {
+      "slug": "zz-06-bat-di-hao-o",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không để yêu ghét tự làm tổn thương",
+      "title_zh": "德充符 · 莊惠之辯",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117688",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "吾所謂无情者，言人之不以好惡內傷其身，常因自然，而不益生也。",
+      "summary_vi": "Khép lại cuốn sách, Huệ Tử hiểu nhầm “vô tình” là lạnh lùng không có cảm xúc. Trang Tử giải thích rất ấm áp: “vô tình” là không để cơn yêu ghét cực đoan tự làm hại thân tâm mình. Đặt cạnh Alexander Bain (1859) và Théodule Ribot (1897), giữ nhịp cảm xúc điều hòa chính là cách bảo vệ cả sức khỏe lẫn phong thái tự nhiên nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Trang Tử · Đức Sung Phù, zh.wikisource.org). Tác phẩm nhấn mạnh phẩm chất nội tâm, sự điềm tĩnh và lòng tôn trọng người khác biệt về ngoại hình — không dùng để đoán vận mệnh giàu nghèo, bệnh tật hay chấm điểm con người từ hình hài bẩm sinh. Thực hành 7 ngày: khi gặp điều khiến mình bực hoặc quá hưng phấn, chậm lại ba nhịp thở trước khi trả lời hay quyết định.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Trang Tử (莊子 · Nội Thiên · Đức Sung Phù第五)",
+        "foundational_axioms_vi": "Khi nội tâm an tĩnh và đức hạnh tròn đầy, vẻ ngoài bẩm sinh trở nên thứ yếu; không ai soi được mình qua dòng nước chảy xiết.",
+        "polemical_target_vi": "Định kiến đánh giá giá trị, trí tuệ hay nhân cách con người bằng hình hài bên ngoài hoặc khiếm khuyết cơ thể."
+      }
+    }
+  ]
+}

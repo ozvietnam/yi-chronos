@@ -115,6 +115,54 @@ function safePdfPath(raw) {
   return /^\/api\/library\/restored-books\/[a-z0-9-]+\/export-pdf$/.test(s) ? s : "";
 }
 
+// Tách ký hiệu nhấn mạnh **...**, *...*, ***...*** thành mảnh văn bản an toàn (không dùng v-html).
+function parseInlineMarkdown(raw, bold = false, italic = false) {
+  const s = String(raw || "");
+  if (!s) return [];
+  const out = [];
+  let i = 0;
+  let buf = "";
+  const flush = () => {
+    if (buf) {
+      out.push({ text: buf, bold, italic });
+      buf = "";
+    }
+  };
+  while (i < s.length) {
+    if (s.startsWith("***", i) && !bold && !italic) {
+      const end = s.indexOf("***", i + 3);
+      if (end > i + 3) {
+        flush();
+        out.push(...parseInlineMarkdown(s.slice(i + 3, end), true, true));
+        i = end + 3;
+        continue;
+      }
+    }
+    if (s.startsWith("**", i) && !bold) {
+      const end = s.indexOf("**", i + 2);
+      if (end > i + 2) {
+        flush();
+        out.push(...parseInlineMarkdown(s.slice(i + 2, end), true, italic));
+        i = end + 2;
+        continue;
+      }
+    }
+    if (s[i] === "*" && !italic) {
+      const end = s.indexOf("*", i + 1);
+      if (end > i + 1 && s[i + 1] !== " " && s[end - 1] !== " ") {
+        flush();
+        out.push(...parseInlineMarkdown(s.slice(i + 1, end), bold, true));
+        i = end + 1;
+        continue;
+      }
+    }
+    buf += s[i];
+    i += 1;
+  }
+  flush();
+  return out;
+}
+
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase();
   return props.monographs.filter((m) => {
@@ -233,7 +281,14 @@ function setTradition(trad) {
             <span v-if="m.title_zh" class="cm-zh">{{ m.title_zh }}</span>
           </div>
           <blockquote v-if="m.source_quote_zh" class="cm-quote">{{ m.source_quote_zh }}</blockquote>
-          <p v-if="m.summary_vi" class="cm-summary">{{ m.summary_vi }}</p>
+          <p v-if="m.summary_vi" class="cm-summary">
+            <template v-for="(seg, si) in parseInlineMarkdown(m.summary_vi)" :key="si">
+              <strong v-if="seg.bold && seg.italic"><em>{{ seg.text }}</em></strong>
+              <strong v-else-if="seg.bold">{{ seg.text }}</strong>
+              <em v-else-if="seg.italic">{{ seg.text }}</em>
+              <template v-else>{{ seg.text }}</template>
+            </template>
+          </p>
           <a
             v-if="safeHttpsUrl(m.primary_source_url)"
             :href="safeHttpsUrl(m.primary_source_url)"
@@ -320,7 +375,14 @@ function setTradition(trad) {
               <span v-if="ch.title_zh" class="cm-zh">{{ ch.title_zh }}</span>
             </div>
             <blockquote v-if="ch.source_quote_zh" class="cm-quote">{{ ch.source_quote_zh }}</blockquote>
-            <p v-if="ch.summary_vi" class="cm-summary">{{ ch.summary_vi }}</p>
+            <p v-if="ch.summary_vi" class="cm-summary">
+              <template v-for="(seg, si) in parseInlineMarkdown(ch.summary_vi)" :key="si">
+                <strong v-if="seg.bold && seg.italic"><em>{{ seg.text }}</em></strong>
+                <strong v-else-if="seg.bold">{{ seg.text }}</strong>
+                <em v-else-if="seg.italic">{{ seg.text }}</em>
+                <template v-else>{{ seg.text }}</template>
+              </template>
+            </p>
             <div class="cm-links">
               <a
                 v-if="safePdfPath(ch.pdf_url)"

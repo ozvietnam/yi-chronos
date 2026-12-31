@@ -3824,6 +3824,18 @@ class _CommanderReq(BaseModel):
     question: str
 
 
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
+    import api.auth
+    return api.auth.require_user(request)
+
+
 @app.get("/api/admin/hermes/roster")
 def admin_hermes_roster(request: Request) -> dict:
     from api.auth import require_owner
@@ -3832,7 +3844,7 @@ def admin_hermes_roster(request: Request) -> dict:
     return {"status": "ok", "roster": get_roster()}
 
 
-@app.post("/api/admin/hermes/sage/{tag}/toggle")
+@app.post("/api/admin/hermes/sage/{tag}/toggle", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_toggle(tag: str, request: Request) -> dict:
     from api.auth import require_owner
     from engine import admin_hermes as ah
@@ -3844,7 +3856,7 @@ def admin_hermes_toggle(tag: str, request: Request) -> dict:
     return {"status": "ok", "tag": tag, "enabled": new_state}
 
 
-@app.get("/api/admin/hermes/sage/{tag}/soul")
+@app.get("/api/admin/hermes/sage/{tag}/soul", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_get_soul(tag: str, request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -3856,7 +3868,7 @@ def admin_hermes_get_soul(tag: str, request: Request) -> dict:
         raise HTTPException(status_code=404, detail=f"unknown sage/prompt: {tag}")
 
 
-@app.put("/api/admin/hermes/sage/{tag}/soul")
+@app.put("/api/admin/hermes/sage/{tag}/soul", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_set_soul(tag: str, req: _SoulEditReq, request: Request) -> dict:
     from api.auth import require_owner
     from engine.ai import prompt_store as ps
@@ -3871,7 +3883,7 @@ def admin_hermes_set_soul(tag: str, req: _SoulEditReq, request: Request) -> dict
     return {"status": "ok", "tag": tag, "size": len(req.content)}
 
 
-@app.get("/api/admin/hermes/evolve/pending")
+@app.get("/api/admin/hermes/evolve/pending", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_evolve_pending(request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -3879,7 +3891,7 @@ def admin_hermes_evolve_pending(request: Request) -> dict:
     return {"status": "ok", "pending": evolve_gate.list_pending(limit=100)}
 
 
-@app.post("/api/admin/hermes/evolve/{proposal_id}/review")
+@app.post("/api/admin/hermes/evolve/{proposal_id}/review", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_evolve_review(proposal_id: int, req: _EvolveReviewReq,
                                request: Request) -> dict:
     from api.auth import require_owner
@@ -3908,7 +3920,7 @@ def admin_hermes_audit_log(request: Request) -> dict:
     return {"status": "ok", "audit": list_audit(limit=100)}
 
 
-@app.post("/api/admin/hermes/commander/ask")
+@app.post("/api/admin/hermes/commander/ask", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_commander(req: _CommanderReq, request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -3921,7 +3933,7 @@ class _MasterReviewReq(BaseModel):
     tags: Optional[list[str]] = None
 
 
-@app.post("/api/admin/hermes/master-review")
+@app.post("/api/admin/hermes/master-review", dependencies=[Depends(_dep_require_owner)])
 def admin_hermes_master_review(req: _MasterReviewReq, request: Request) -> dict:
     """Hermes Chúa: rà soát công việc + giao mỗi sage con TỰ ĐÁNH GIÁ sản phẩm (owner-only).
 
@@ -4480,18 +4492,6 @@ def yi_hermes_network(founder_id: str, request: Request) -> dict:
 # ─── YI-Lexicon endpoints ───────────────────────────────────────────────────
 
 
-def _dep_require_owner(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
-    import api.auth
-    return api.auth.require_owner(request)
-
-
-def _dep_require_user(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
-    import api.auth
-    return api.auth.require_user(request)
-
-
 _PUBLIC_WORK_INTERNAL_NOTE_RE = _re.compile(
     r"(?:CHỜ\s+ANH\s+TÌM\.?|Đã\s+restored\s+\d+/\d+\s+trang\.?|"
     r"Bản\s+TQ\s*[—-][^\n]*|64\s+quẻ\s+đã\s+deep[^\n]*|"
@@ -4555,7 +4555,7 @@ def yi_lexicon_get_concept(concept_id: int) -> dict:
     }
 
 
-@app.post("/api/yi-lexicon/mappings")
+@app.post("/api/yi-lexicon/mappings", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_add_mapping(req: LexiconMappingCreateRequest, request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -4572,7 +4572,7 @@ def yi_lexicon_reverse_lookup(dim_type: str, dim_value: str, limit: int = 50) ->
     return {"status": "ok", "results": [c.to_dict() for c in hits]}
 
 
-@app.post("/api/yi-lexicon/interpret")
+@app.post("/api/yi-lexicon/interpret", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_interpret(req: LexiconInterpretRequest, request: Request) -> dict:
     """Parse free-text observation → symbolic context (cho LLM prompt enrichment)."""
     from api.auth import require_owner
@@ -4582,7 +4582,7 @@ def yi_lexicon_interpret(req: LexiconInterpretRequest, request: Request) -> dict
     return {"status": "ok", "context": ctx.to_dict()}
 
 
-@app.post("/api/yi-lexicon/corpora")
+@app.post("/api/yi-lexicon/corpora", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_register_corpus(req: LexiconCorpusRegisterRequest, request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -4591,7 +4591,7 @@ def yi_lexicon_register_corpus(req: LexiconCorpusRegisterRequest, request: Reque
     return {"status": "ok", "corpus_id": cid}
 
 
-@app.get("/api/yi-lexicon/corpora")
+@app.get("/api/yi-lexicon/corpora", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_list_corpora(request: Request) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -4599,7 +4599,7 @@ def yi_lexicon_list_corpora(request: Request) -> dict:
     return {"status": "ok", "corpora": [c.to_dict() for c in list_corpora()]}
 
 
-@app.post("/api/yi-lexicon/ingest")
+@app.post("/api/yi-lexicon/ingest", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_ingest(req: LexiconIngestRequest, request: Request) -> dict:
     """Read corpus + LLM extract concepts/mappings + YOLO auto-merge."""
     from api.auth import require_owner
@@ -4609,7 +4609,7 @@ def yi_lexicon_ingest(req: LexiconIngestRequest, request: Request) -> dict:
     return {"status": "ok", "result": result.__dict__}
 
 
-@app.post("/api/yi-lexicon/distill")
+@app.post("/api/yi-lexicon/distill", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_distill(req: LexiconDistillRequest, request: Request) -> dict:
     """Distill knowledge from a completed council session."""
     from api.auth import require_owner
@@ -4619,7 +4619,7 @@ def yi_lexicon_distill(req: LexiconDistillRequest, request: Request) -> dict:
     return {"status": "ok", "result": result.__dict__}
 
 
-@app.get("/api/yi-lexicon/distill-queue")
+@app.get("/api/yi-lexicon/distill-queue", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_distill_queue(request: Request, status: str | None = None, limit: int = 100) -> dict:
     from api.auth import require_owner
     require_owner(request)
@@ -4628,7 +4628,7 @@ def yi_lexicon_distill_queue(request: Request, status: str | None = None, limit:
     return {"status": "ok", "items": [i.to_dict() for i in items]}
 
 
-@app.post("/api/yi-lexicon/distill-queue/{item_id}/resolve")
+@app.post("/api/yi-lexicon/distill-queue/{item_id}/resolve", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_resolve_distill(item_id: int, req: LexiconResolveItemRequest, request: Request) -> dict:
     """Duyệt distill item — vòng YOLO khép: approve → verify mappings,
     reject → rollback (gỡ mapping/concept đã auto-merge khỏi lexicon)."""
@@ -4835,7 +4835,7 @@ def yi_lexicon_library_stats(
     return {"status": "ok", "stats": library_stats(tier=tier, status=status, school=school)}
 
 
-@app.get("/api/yi-lexicon/library/books/{corpus_id}")
+@app.get("/api/yi-lexicon/library/books/{corpus_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_book(corpus_id: int, request: Request) -> dict:
     """Single book detail."""
     from api.auth import require_owner
@@ -4858,7 +4858,7 @@ class LibraryUpdateRequest(BaseModel):
     pages_ingested: int | None = None
 
 
-@app.patch("/api/yi-lexicon/library/books/{corpus_id}")
+@app.patch("/api/yi-lexicon/library/books/{corpus_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_update_book(corpus_id: int, req: LibraryUpdateRequest, request: Request) -> dict:
     """Anh edits book metadata (tier / status / schools / notes)."""
     from api.auth import require_owner
@@ -4881,7 +4881,7 @@ class LibrarianAnalyzeRequest(BaseModel):
     register: bool = True  # auto-add to corpora
 
 
-@app.post("/api/yi-lexicon/library/analyze")
+@app.post("/api/yi-lexicon/library/analyze", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest, request: Request) -> dict:
     """Run Thủ thư analysis on a PDF.
 
@@ -4904,7 +4904,7 @@ def yi_lexicon_library_analyze(req: LibrarianAnalyzeRequest, request: Request) -
     return out
 
 
-@app.post("/api/yi-lexicon/library/scan-text-layers")
+@app.post("/api/yi-lexicon/library/scan-text-layers", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_scan_text_layers(request: Request, only_unprobed: bool = False) -> dict:
     """Probe text layer của tất cả PDFs trong thư viện. Phân loại:
     - text_layer (chars/page ≥ 200) → restore qua MarkItDown (1300x faster)
@@ -4923,7 +4923,7 @@ def yi_lexicon_scan_text_layers(request: Request, only_unprobed: bool = False) -
     return {"status": "ok", **result}
 
 
-@app.get("/api/yi-lexicon/library/classify/{corpus_id}")
+@app.get("/api/yi-lexicon/library/classify/{corpus_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_classify_one(corpus_id: int, request: Request) -> dict:
     """Probe + classify text layer cho 1 sách. Live (không cache)."""
     from api.auth import require_owner
@@ -4944,7 +4944,7 @@ def yi_lexicon_classify_one(corpus_id: int, request: Request) -> dict:
             "name": c.name, "classification": info}
 
 
-@app.post("/api/yi-lexicon/library/sync")
+@app.post("/api/yi-lexicon/library/sync", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_sync(request: Request, skip_llm: bool = True) -> dict:
     """Scan `thư viện sách/` and sync all PDFs into corpora table.
 
@@ -4958,7 +4958,7 @@ def yi_lexicon_library_sync(request: Request, skip_llm: bool = True) -> dict:
     return {"status": "ok", **result}
 
 
-@app.get("/api/yi-lexicon/library/scan")
+@app.get("/api/yi-lexicon/library/scan", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_library_scan(request: Request, skip_llm: bool = True, limit: int | None = None) -> dict:
     """Dry-run discovery: walk thư viện/ and return proposals WITHOUT persisting."""
     from api.auth import require_owner
@@ -4968,7 +4968,7 @@ def yi_lexicon_library_scan(request: Request, skip_llm: bool = True, limit: int 
     return {"status": "ok", "count": len(proposals), "proposals": proposals}
 
 
-@app.get("/api/yi-lexicon/schools")
+@app.get("/api/yi-lexicon/schools", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_schools() -> dict:
     """List all registered schools (extensible — anh có thể thêm trường phái mới)."""
     from engine.yi_lexicon.librarian import list_schools
@@ -4981,7 +4981,7 @@ class AddSchoolRequest(BaseModel):
     color: str = "#94a3b8"
 
 
-@app.post("/api/yi-lexicon/schools")
+@app.post("/api/yi-lexicon/schools", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_add_school(req: AddSchoolRequest, request: Request) -> dict:
     """Register a new school dynamically."""
     from api.auth import require_owner
@@ -5003,7 +5003,7 @@ class RestoreRequest(BaseModel):
     dpi: int = 240
 
 
-@app.post("/api/yi-lexicon/restore")
+@app.post("/api/yi-lexicon/restore", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restore(req: RestoreRequest, request: Request) -> dict:
     """Trigger restoration pipeline for a book.
 
@@ -5234,7 +5234,7 @@ class FigureUpdateRequest(BaseModel):
     description: str | None = None
 
 
-@app.patch("/api/yi-lexicon/restored/{corpus_id}/figures/{figure_id}")
+@app.patch("/api/yi-lexicon/restored/{corpus_id}/figures/{figure_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_update_figure(corpus_id: int, figure_id: str,
                               req: FigureUpdateRequest, request: Request) -> dict:
     """Update figure status / paste SVG redraw."""
@@ -5410,7 +5410,7 @@ def yi_lexicon_restored_download(corpus_id: int, fmt: str = "md"):
     )
 
 
-@app.get("/api/yi-lexicon/restore/nightly/queue")
+@app.get("/api/yi-lexicon/restore/nightly/queue", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_nightly_queue(request: Request, tier: str | None = None) -> dict:
     """Preview the queue cho nightly batch — sách nào sẽ được phục chế theo thứ tự."""
     from api.auth import require_owner
@@ -5437,7 +5437,7 @@ def yi_lexicon_nightly_queue(request: Request, tier: str | None = None) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/plan")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/plan", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_get_plan(corpus_id: int, request: Request) -> dict:
     """Get the restoration plan for a book. Returns markdown + JSON state."""
     from api.auth import require_owner
@@ -5461,7 +5461,7 @@ class CreatePlanRequest(BaseModel):
     sample_pages: list[int] | None = None
 
 
-@app.post("/api/yi-lexicon/restored/plan")
+@app.post("/api/yi-lexicon/restored/plan", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_create_plan(req: CreatePlanRequest, request: Request) -> dict:
     """Lập (hoặc làm mới) kế hoạch phục chế cho 1 cuốn.
 
@@ -5487,7 +5487,7 @@ class AdvancePhaseRequest(BaseModel):
     to_phase: int  # 1, 2, hoặc 3
 
 
-@app.post("/api/yi-lexicon/restored/plan/advance")
+@app.post("/api/yi-lexicon/restored/plan/advance", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_advance_phase(req: AdvancePhaseRequest, request: Request) -> dict:
     """Move plan to next phase. Chỉ anh quyết định khi thực sự xong phase trước."""
     from api.auth import require_owner
@@ -5510,7 +5510,7 @@ class MarkBatchRequest(BaseModel):
     notes: str = ""
 
 
-@app.post("/api/yi-lexicon/restored/plan/batch")
+@app.post("/api/yi-lexicon/restored/plan/batch", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_mark_batch(req: MarkBatchRequest, request: Request) -> dict:
     """Update one Phase 1 batch's status (manual or after pipeline run)."""
     from api.auth import require_owner
@@ -5537,7 +5537,7 @@ class AppendNoteRequest(BaseModel):
     target: str = "general"  # 'general' | 'phase2' | 'phase3'
 
 
-@app.post("/api/yi-lexicon/restored/plan/note")
+@app.post("/api/yi-lexicon/restored/plan/note", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_append_plan_note(req: AppendNoteRequest, request: Request) -> dict:
     """Append a note to the plan (overall or per-phase)."""
     from api.auth import require_owner
@@ -5557,7 +5557,7 @@ def yi_lexicon_append_plan_note(req: AppendNoteRequest, request: Request) -> dic
     return {"status": "ok", "plan": plan.to_dict()}
 
 
-@app.get("/api/yi-lexicon/restore/ollama-status")
+@app.get("/api/yi-lexicon/restore/ollama-status", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_ollama_status(request: Request) -> dict:
     """Check Ollama server + list installed models. UI hiển thị anh có cài chưa."""
     from api.auth import require_owner
@@ -5947,8 +5947,9 @@ def yi_wiki_list_passages(request: Request, response: Response,
 
 
 @app.get("/api/yi-wiki/concepts")
-def yi_wiki_list_concepts() -> dict:
+def yi_wiki_list_concepts(response: Response) -> dict:
     from engine.yi_wiki import get_store
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
     return {"status": "ok", "concepts": get_store().list_concepts(public_only=True)}
 
 
@@ -6743,7 +6744,7 @@ def yi_wiki_nhat_ky_update_outcome(entry_id: int, req: NhatKyUpdateOutcomeReques
     return {"status": "ok", "entry": entry_to_dict(updated)}
 
 
-@app.delete("/api/yi-wiki/nhat-ky/delete/{entry_id}")
+@app.delete("/api/yi-wiki/nhat-ky/delete/{entry_id}", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_delete(entry_id: int, request: Request) -> dict:
     """Delete diary entry. Login required."""
     from api.auth import require_user
@@ -7320,7 +7321,7 @@ def _resolve_book_content(book_id: str) -> Optional[dict]:
     return None
 
 
-@app.get("/api/yi-publishing/books/{book_id}/pages")
+@app.get("/api/yi-publishing/books/{book_id}/pages", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_pages(book_id: str, request: Request) -> dict:
     """List pages with region count + types for a book. Owner-only."""
     from api.auth import require_owner
@@ -7593,7 +7594,7 @@ class LineTranslationSaveRequest(BaseModel):
     notes: list[str] = []
 
 
-@app.put("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/translation")
+@app.put("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/translation", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_save_translation(
     book_id: str, page_num: int, region_id: str,
     req: TranslationSaveRequest, request: Request,
@@ -7645,7 +7646,7 @@ class RedrawRequest(BaseModel):
     seed: int | None = None
 
 
-@app.post("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redraw")
+@app.post("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redraw", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_redraw_region(
     book_id: str, page_num: int, region_id: str, req: RedrawRequest, request: Request,
 ) -> dict:
@@ -7720,7 +7721,7 @@ def yi_publishing_redrawn_image(book_id: str, filename: str, request: Request):
     return FileResponse(img_path, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
 
 
-@app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn")
+@app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str, request: Request) -> dict:
     """List all redrawn versions for a region. Owner-only."""
     from api.auth import require_owner
@@ -7807,21 +7808,15 @@ def yi_publishing_wiki_lookup(zh: str = "", vi: str = "") -> dict:
 
 
 @app.get("/api/yi-publishing/wiki/all-tuvi")
-def yi_publishing_wiki_all_tuvi() -> dict:
-    """Trả về danh sách thuật ngữ Tử Vi đầy đủ phục vụ tô sáng và tra cứu chú giải nhanh trên trang."""
+def yi_publishing_wiki_all_tuvi(response: Response) -> dict:
+    """Trả về danh sách thuật ngữ Tử Vi phục vụ tô sáng và tra cứu chú giải nhanh trên trang."""
     import sqlite3
     con = sqlite3.connect(YI_WIKI_DB)
     cur = con.cursor()
-    # Concepts with id >= 3818 (Tử Vi era) OR keywords liên quan
     cur.execute("""
         SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note
         FROM concept_index
-        WHERE concept_id >= 3818
-           OR canonical_vi LIKE '%Tử Vi%'
-           OR canonical_vi LIKE '%Mệnh%'
-           OR canonical_vi LIKE '%Cung %'
-           OR canonical_zh LIKE '%紫微%'
-           OR canonical_zh LIKE '%斗数%'
+        WHERE school IN ('tu_vi', 'tu-vi', 'mai_hoa+tu_vi')
         ORDER BY length(canonical_vi) DESC
     """)
     rows = cur.fetchall()
@@ -7834,6 +7829,7 @@ def yi_publishing_wiki_all_tuvi() -> dict:
             for r in rows
         ]
     )
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
     return {
         "status": "ok",
         "count": len(concepts),
@@ -7842,16 +7838,17 @@ def yi_publishing_wiki_all_tuvi() -> dict:
 
 
 @app.get("/api/yi-publishing/wiki/search")
-def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
+def yi_publishing_wiki_search(response: Response, q: str = "", limit: int = 20) -> dict:
     """Full-text search wiki concepts (autocomplete)."""
     import sqlite3
+    response.headers["Cache-Control"] = "public, max-age=300, stale-while-revalidate=600"
     if not q.strip():
         return {"status": "ok", "matches": []}
     con = sqlite3.connect(YI_WIKI_DB)
     cur = con.cursor()
     like = f"%{q}%"
     cur.execute("""
-        SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note, category, school, corpora
+        SELECT concept_id, canonical_vi, canonical_zh, aliases, short_note, category, school
         FROM concept_index
         WHERE canonical_vi LIKE ? OR canonical_zh LIKE ? OR aliases LIKE ?
         ORDER BY
@@ -7876,7 +7873,6 @@ def yi_publishing_wiki_search(q: str = "", limit: int = 20) -> dict:
                 "short_note": r[4],
                 "category": r[5],
                 "school": r[6],
-                "corpora": r[7],
             }
             for r in rows
         ]
@@ -7898,7 +7894,7 @@ class WikiAddConceptRequest(BaseModel):
     page_num: Optional[int] = None
 
 
-@app.post("/api/yi-publishing/wiki/concepts")
+@app.post("/api/yi-publishing/wiki/concepts", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_wiki_add(req: WikiAddConceptRequest, request: Request) -> dict:
     """Add new concept caught during translation. Owner-only.
 
@@ -8192,7 +8188,7 @@ class AutoBatchRequest(BaseModel):
     luangiai_mode: bool = False    # 2-layer: produce hanviet + luangiai per line
 
 
-@app.post("/api/yi-publishing/books/{book_id}/auto-batch")
+@app.post("/api/yi-publishing/books/{book_id}/auto-batch", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Request) -> dict:
     """Auto-translate pages [start_page..end_page] sequentially. Owner-only.
 
@@ -8365,7 +8361,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
     }
 
 
-@app.put("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/lines/{line_id}/translation")
+@app.put("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/lines/{line_id}/translation", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_save_line_translation(
     book_id: str, page_num: int, region_id: str, line_id: str,
     req: LineTranslationSaveRequest, request: Request,
@@ -8485,7 +8481,7 @@ class SubmitOcrRequest(BaseModel):
     formula_enable: bool = True  # False for Hán cổ multi-col (avoid false LaTeX)
 
 
-@app.post("/api/yi-publishing/books/upload")
+@app.post("/api/yi-publishing/books/upload", dependencies=[Depends(_dep_require_owner)])
 async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...)) -> dict:
     """Step 1: save uploaded PDF to temp folder, extract trang-1 cover + metadata. Owner-only.
 
@@ -8559,7 +8555,7 @@ def yi_publishing_upload_cover(temp_id: str, request: Request):
     return FileResponse(p, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
 
 
-@app.post("/api/yi-publishing/books/finalize")
+@app.post("/api/yi-publishing/books/finalize", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> dict:
     """Step 3: move temp PDF + cover to permanent location, add to books_store. Owner-only."""
     from api.auth import require_owner
@@ -8619,7 +8615,7 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
     return {"status": "ok", "book": book}
 
 
-@app.get("/api/yi-publishing/books/{book_id}/cover")
+@app.get("/api/yi-publishing/books/{book_id}/cover", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_book_cover(book_id: str, request: Request):
     """Serve cover JPEG. Falls back to placeholder if missing. Owner-only."""
     from api.auth import require_owner
@@ -8644,7 +8640,7 @@ def yi_publishing_book_cover(book_id: str, request: Request):
     raise HTTPException(status_code=404, detail="Cover not found")
 
 
-@app.put("/api/yi-publishing/books/{book_id}/cover")
+@app.put("/api/yi-publishing/books/{book_id}/cover", dependencies=[Depends(_dep_require_owner)])
 async def yi_publishing_upload_custom_cover(book_id: str, request: Request, file: UploadFile = File(...)) -> dict:
     """Override book cover with user upload (image/* accepted, normalized to JPEG). Owner-only."""
     from api.auth import require_owner
@@ -8683,7 +8679,7 @@ async def yi_publishing_upload_custom_cover(book_id: str, request: Request, file
     return {"status": "ok", "book": updated}
 
 
-@app.patch("/api/yi-publishing/books/{book_id}")
+@app.patch("/api/yi-publishing/books/{book_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_update_book_metadata(book_id: str, req: UpdateBookRequest, request: Request) -> dict:
     """Update book metadata. Only non-null fields are applied. Owner-only."""
     from api.auth import require_owner
@@ -8706,7 +8702,7 @@ def yi_publishing_update_book_metadata(book_id: str, req: UpdateBookRequest, req
     return {"status": "ok", "book": updated}
 
 
-@app.delete("/api/yi-publishing/books/{book_id}")
+@app.delete("/api/yi-publishing/books/{book_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_delete_book(book_id: str, request: Request) -> dict:
     """Soft delete: sets deleted=true. PDF + cover remain on disk. Owner-only."""
     from api.auth import require_owner
@@ -8719,7 +8715,7 @@ def yi_publishing_delete_book(book_id: str, request: Request) -> dict:
     return {"status": "ok", "book_id": book_id, "deleted": True}
 
 
-@app.post("/api/yi-publishing/books/{book_id}/recompute-progress")
+@app.post("/api/yi-publishing/books/{book_id}/recompute-progress", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_recompute_progress(book_id: str, request: Request) -> dict:
     """Force progress recompute by scanning MinerU + translations folder. Owner-only."""
     from api.auth import require_owner
@@ -8746,7 +8742,7 @@ class SubmitOnboardRequest(BaseModel):
     skip_thumbnails: bool = False
 
 
-@app.post("/api/yi-publishing/books/{book_id}/onboard")
+@app.post("/api/yi-publishing/books/{book_id}/onboard", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, request: Request) -> dict:
     """Trigger Smart Onboarding Pipeline (page split → profile → TOC → plan). Owner-only.
 
@@ -8793,7 +8789,7 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
     return {"status": "ok", "job": job}
 
 
-@app.get("/api/yi-publishing/books/{book_id}/plan")
+@app.get("/api/yi-publishing/books/{book_id}/plan", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_get_plan(book_id: str, request: Request) -> dict:
     """Get onboarding plan artifacts (profile + TOC + OCR config) for a book. Owner-only.
 
@@ -8851,7 +8847,7 @@ def yi_publishing_get_plan(book_id: str, request: Request) -> dict:
 # ─── Jobs (OCR queue) ────────────────────────────────────────────────────────
 
 
-@app.post("/api/yi-publishing/books/{book_id}/jobs/ocr")
+@app.post("/api/yi-publishing/books/{book_id}/jobs/ocr", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: Request) -> dict:
     """Trigger MinerU OCR job. Rejects if another OCR job is already active. Owner-only."""
     from api.auth import require_owner
@@ -8924,7 +8920,7 @@ def yi_publishing_get_job(job_id: str, request: Request) -> dict:
     return {"status": "ok", "job": job}
 
 
-@app.delete("/api/yi-publishing/jobs/{job_id}")
+@app.delete("/api/yi-publishing/jobs/{job_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_cancel_job(job_id: str, request: Request) -> dict:
     """Cancel job. Cooperative — current chunk finishes first. Owner-only."""
     from api.auth import require_owner
@@ -9163,7 +9159,7 @@ class _GrantSubRequest(BaseModel):
     notes: Optional[str] = None
 
 
-@app.post("/api/admin/subscriptions/grant")
+@app.post("/api/admin/subscriptions/grant", dependencies=[Depends(_dep_require_owner)])
 def yi_admin_grant_subscription(req: _GrantSubRequest, request: Request) -> dict:
     """Admin: grant or update a subscription."""
     from api.auth import get_current_user
@@ -9184,7 +9180,7 @@ def yi_admin_grant_subscription(req: _GrantSubRequest, request: Request) -> dict
     return {"status": "ok" if result["ok"] else "error", **result}
 
 
-@app.post("/api/admin/subscriptions/revoke")
+@app.post("/api/admin/subscriptions/revoke", dependencies=[Depends(_dep_require_owner)])
 def yi_admin_revoke_subscription(req: dict, request: Request) -> dict:
     """Admin: revoke (disable) a subscription."""
     from api.auth import get_current_user

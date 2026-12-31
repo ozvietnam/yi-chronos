@@ -105,6 +105,17 @@ const BRIDGES = [
     westView: "Vật lý âm học chứng minh độ vang, âm sắc và độ khàn bắt nguồn từ dao động dây thanh, cộng hưởng khoang miệng và sức khỏe sinh lý tạm thời.",
     action: "Khi cần trò chuyện căng thẳng, dừng 2 giây, thả lỏng hàm và thở đều — giọng tự ấm hơn mà không cần gồng cổ.",
   },
+  {
+    id: "habits",
+    short: "Thói quen & Tự chủ",
+    eastSource: "Đại Đái Lễ Ký · Văn Vương Quan Nhân",
+    eastQuote: "“Lời nói nhỏ bé vẫn giữ trọn về lâu dài, việc làm lúc vắng người vẫn ngay ngắn như lúc đông người.”",
+    eastView: "Sáu phép quan sát (Lục Trưng) ưu tiên sự chân thành trong hoàn cảnh khó khăn, sắc diện cảm xúc nhất thời và chữ tín bền bỉ hơn mọi vẻ ngoài tĩnh.",
+    westSource: "Alexander Bain (London, 1859)",
+    westQuote: "“Thói quen bền vững cần cả khởi đầu rõ ràng lẫn sự lặp lại đều đặn; nhân cách lớn dần qua từng lần tự chủ nhỏ.”",
+    westView: "Tâm lý học hành vi thế kỷ XIX xác nhận cảm xúc có thể không lộ hết trên gương mặt tĩnh, và khí chất đổi rõ rệt khi rèn thói quen mỗi ngày.",
+    action: "Chọn một lời hứa rất nhỏ sáng nay và giữ trọn đến tối — đó là nền tảng thật nhất của Tâm chuyển Tướng.",
+  },
 ];
 
 const selectedId = ref("fold");

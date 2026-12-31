@@ -10,6 +10,8 @@ Tháng tính theo tiết lệnh: tháng giêng là tháng Dần, tháng mười 
 """
 from __future__ import annotations
 
+import unicodedata
+
 NGUON = "Thiệu Vĩ Hoa, «Dự đoán theo Tứ trụ», tr. 391–397"
 LOI_TAC_GIA = ("tôi xin giới thiệu bảng dụng thần điều hầu do một độc giả tặng tôi vào hồi tháng 3 năm 1991 "
                "khi tôi giảng bài ở Xingapo để độc giả tham khảo. Rất đáng tiếc là tôi đã quên không hỏi "
@@ -142,8 +144,22 @@ BANG_DIEU_HAU: dict[tuple[str, int], tuple[tuple[str, ...], str, int]] = {
 }
 
 
+_STEM_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", s).casefold(): s
+    for s in ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
+}
+_BRANCH_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", b).casefold(): b for b in CHI_CUA_THANG
+}
+_BRANCH_NORM_MAP["tị"] = "Tỵ"
+
+
 def tra_dieu_hau(can_ngay: str, chi_thang: str) -> dict | None:
     """Ô của bảng cho can ngày và chi tháng; None nếu không có."""
+    if not isinstance(can_ngay, str) or not isinstance(chi_thang, str):
+        return None
+    can_ngay = _STEM_NORM_MAP.get(unicodedata.normalize("NFC", can_ngay).strip().casefold(), can_ngay)
+    chi_thang = _BRANCH_NORM_MAP.get(unicodedata.normalize("NFC", chi_thang).strip().casefold(), chi_thang)
     if chi_thang not in CHI_CUA_THANG:
         return None
     thang = CHI_CUA_THANG.index(chi_thang) + 1
