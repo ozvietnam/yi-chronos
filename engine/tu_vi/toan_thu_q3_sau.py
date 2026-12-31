@@ -7,20 +7,15 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from pathlib import Path
 
+from engine.tu_vi._data_path import resolve_tu_vi_data
 from engine.tu_vi.khop_la import IDX_TO_CHI
 from engine.tu_vi.la_so_input_builder import CAN_VI_TO_CANON
 from engine.tu_vi.nguyet_do import La, doc_dieu_kien
 from engine.tu_vi.toan_thu_q3 import CORPUS, _ke, doc_bang
 from engine.tu_vi.viet_names import vi_chi
 
-_ROOT = Path(__file__).resolve().parents[2]
-_TEP_CANDIDATES = (
-    _ROOT / "embedded_data" / "tu_vi" / "toan_thu_q3_sau.json",
-    _ROOT / "data" / "tu_vi" / "toan_thu_q3_sau.json",
-)
-TEP = next((p for p in _TEP_CANDIDATES if p.exists()), _TEP_CANDIDATES[-1])
+TEP = resolve_tu_vi_data("toan_thu_q3_sau.json")
 _TEN_CAN = {v: k for k, v in CAN_VI_TO_CANON.items()}
 
 

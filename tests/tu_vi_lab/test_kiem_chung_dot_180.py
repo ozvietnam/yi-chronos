@@ -29,7 +29,12 @@ def test_chinh_tinh_va_data_path() -> None:
     snap = _snap()
     ct = k180.audit_chinh_tinh()
     dp = k180.audit_data_path()
-    assert ct == snap["chinh_tinh"]
+    assert {k: v for k, v in ct.items() if k != "code_hygiene"} == {
+        k: v for k, v in snap["chinh_tinh"].items() if k != "code_hygiene"
+    }
+    # Sau Đợt 185: đã gỡ import pathlib.Path thừa
+    assert ct["code_hygiene"]["has_path_import"] is False
+    assert ct["code_hygiene"]["uses_resolve_tu_vi_data"] is True
     assert dp == snap["data_path"]
     assert ct["stars_count"] == 14
     assert ct["empty_lac_dia_count"] == 12
@@ -43,9 +48,13 @@ def test_toan_thu_q1_q3_sau_va_tan_bien() -> None:
     q1 = k180.audit_toan_thu_q1()
     q3 = k180.audit_toan_thu_q3_sau()
     tb = k180.audit_tan_bien()
-    assert q1 == snap["toan_thu_q1"]
-    assert q3 == snap["toan_thu_q3_sau"]
-    assert tb == snap["tan_bien"]
+    for live, saved in ((q1, snap["toan_thu_q1"]), (q3, snap["toan_thu_q3_sau"]), (tb, snap["tan_bien"])):
+        assert {k: v for k, v in live.items() if k != "code_hygiene"} == {
+            k: v for k, v in saved.items() if k != "code_hygiene"
+        }
+        # Sau Đợt 185: gỡ Path thừa và dùng chung resolve_tu_vi_data
+        assert live["code_hygiene"]["has_path_import"] is False
+        assert live["code_hygiene"]["uses_resolve_tu_vi_data"] is True
     assert q1["y_count"] == 289
     assert q1["has_trich_count"] == 289
     assert q1["self_harm_hits_count"] == 0
