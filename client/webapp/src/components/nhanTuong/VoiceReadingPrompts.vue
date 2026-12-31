@@ -224,7 +224,7 @@ const waveBars = computed(() =>
 }
 .vrp-bar.is-rest {
   fill: var(--read-han, #e8be5a);
-  fill-opacity: 0.7;
+  fill-opacity: 0.85;
 }
 .vrp-cadence-lbls {
   display: flex;
