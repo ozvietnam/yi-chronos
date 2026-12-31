@@ -80,7 +80,7 @@ def _lt_display(code: str) -> str:
 
 
 def _dang_display(dang: str) -> str:
-    return "/".join(_lt_display(part) for part in dang.split("/"))
+    return " / ".join(_lt_display(part) for part in dang.split("/"))
 
 
 def interpret_marriage(spread: dict) -> DomainReading:
@@ -280,8 +280,8 @@ def interpret_health(spread: dict) -> DomainReading:
             domain_vi="Sức khỏe",
             verdict="Có bệnh nhưng qua khỏi",
             explanation=(
-                f"{q} không thời Quan (bệnh/tai) nhưng P cư Mệnh — sách p.49: "
-                "'trường hợp bệnh khốn mà Mệnh được P cư thì nguy khốn ắt qua'."
+                f"{q} không–thời sự Quan Quỷ (bệnh/tai) nhưng Phụ Mẫu cư Mệnh — sách trang 49: "
+                "'trường hợp bệnh khốn mà Mệnh được Phụ Mẫu cư thì nguy khốn ắt qua'."
             ),
             evidence=evidence,
         )
@@ -290,7 +290,7 @@ def interpret_health(spread: dict) -> DomainReading:
             domain="health",
             domain_vi="Sức khỏe",
             verdict="Bệnh nặng, ít cơ may",
-            explanation=f"{q} không thời Quan + không có Phụ Mẫu hỗ trợ → tình trạng nguy.",
+            explanation=f"{q} không–thời sự Quan Quỷ + không có Phụ Mẫu hỗ trợ → tình trạng nguy.",
             evidence=evidence,
         )
     if menh_lt == "C":
@@ -298,7 +298,7 @@ def interpret_health(spread: dict) -> DomainReading:
             domain="health",
             domain_vi="Sức khỏe",
             verdict="Hao sức",
-            explanation="Tử cư Mệnh — sách p.48: 'không lợi cho sức khỏe, không lợi kinh doanh'.",
+            explanation="Tử Tôn cư Mệnh — sách trang 48: 'không lợi cho sức khỏe, không lợi kinh doanh'.",
             evidence=evidence,
         )
     if q == 0 and (menh_lt == "P" or menh_lt == "TA"):

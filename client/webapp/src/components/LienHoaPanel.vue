@@ -28,6 +28,13 @@ const LUC_THAN_LABEL = {
   T: "Thê Tài",
 };
 
+function formatChanhDang(dang) {
+  return String(dang || "")
+    .split("/")
+    .map((code) => LUC_THAN_LABEL[code] || code)
+    .join(" / ");
+}
+
 const LUC_THAN_SHORT = {
   TA: "Quẻ Chủ",
   H: "Huynh",
@@ -250,7 +257,7 @@ const summaryByLucThan = computed(() => {
             </div>
             <div class="luan-cell">
               <span>Dạng Chánh quái Tiên đề</span>
-              <strong>{{ data.luan_su.chanh_dang_tien_de }}</strong>
+              <strong>{{ formatChanhDang(data.luan_su.chanh_dang_tien_de) }}</strong>
             </div>
           </div>
         </div>

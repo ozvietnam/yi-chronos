@@ -15,9 +15,9 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from .constants import LUC_THAN_NAMES
 from .luan_su import (
     DomainReading,
+    _lt_display,
     chu_su_distribution,
 )
 
@@ -82,14 +82,14 @@ def per_kts_narrative(spread: dict) -> list[dict]:
     for i, kt in enumerate(kts_list):
         role = _kts_role_label(kt["index"], dot_count)
         chu_su = kt["chu_su"]
-        chu_su_full = LUC_THAN_NAMES.get(chu_su, chu_su)
+        chu_su_full = _lt_display(chu_su)
         phase_meaning = _phase_meaning(role, chu_su, chu_su_full)
 
         # Transition: compare with next KTS if exists.
         transition = ""
         if i + 1 < len(kts_list):
             next_kt = kts_list[i + 1]
-            next_chu_su = LUC_THAN_NAMES.get(next_kt["chu_su"], next_kt["chu_su"])
+            next_chu_su = _lt_display(next_kt["chu_su"])
             if next_chu_su != chu_su_full:
                 transition = f"Chuyển sang {next_chu_su}."
             else:
@@ -258,7 +258,7 @@ def interpret_career(spread: dict) -> DomainReading:
     return DomainReading(
         domain="career", domain_vi="Sự nghiệp",
         verdict="Bình thường",
-        explanation=f"Q={q}, T={t} → sự nghiệp ở mức trung bình.",
+        explanation=f"Quan Quỷ={q}, Thê Tài={t} → sự nghiệp ở mức trung bình.",
         evidence=evidence,
     )
 
