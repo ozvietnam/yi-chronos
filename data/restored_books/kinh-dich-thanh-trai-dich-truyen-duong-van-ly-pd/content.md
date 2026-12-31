@@ -58,7 +58,7 @@ Trong lịch sử Dịch học nhà Tống, **Thành Trai Dịch Truyện** là 
 | Khía Cạnh Quẻ Truân | Điển Cố Lịch Sử Chứng Minh Của Dương Vạn Lý (Q.2) | Luận Điểm Dịch Lý Rút Ra |
 | :--- | :--- | :--- |
 | **Thoán Từ 3 Đức (Chính · Nhẫn · Trợ)** | **Hán Cao Tổ:** (1) Bỏ hà pháp Tần, phát tang **Nghĩa Đế** (*Lợi Trinh*); (2) Nhịn nhục lui về Thục Hán không tranh Quan Trung (*Vật Dụng Hữu Du Vãng*); (3) Hội Cố Lăng cắt đất *Tề – Lương* phong **Hàn Tín – Bành Việt** (*Lợi Kiến Hầu*) | Trị loạn cần đủ ba trụ: Chính danh, Không vội nóng, Biết chia quyền dựng chư hầu phụ trợ |
-| **Sơ Cửu** | **Giả Lâm** nối hòa **Lý Bảo Chân – Vương Vũ Tuấn** đánh tan *Chu Thao* giữ yên nhà Đường dù không tước vị; đối lập **Lưu Côn** có tước vị mà mất viện trợ *Vương Tuấn – Y Lư* để mất U Tịnh | Tế nạn dựa ở *Chí* (*chí hành chính*) chứ không câu nệ chức vị hẹp; *Lục Tam Thừa Bạch Bô* (**Quách Lâm Tông · Quản Ấu An**) biết lui không cầu vinh |
+| **Sơ Cửu** | **Giả Lâm** nối hòa **Lý Bảo Chân – Vương Vũ Tuấn** đánh tan *Chu Thao* giữ yên nhà Đường dù không tước vị; đối lập **Lưu Côn** có tước vị mà mất viện trợ *Vương Tuấn – Y Lư* để mất U Tịnh | Tế nạn dựa ở *Chí* (*chí hành chính*) chứ không câu nệ chức vị hẹp; *Lục Tam Tức lộc vô ngu* (**Quách Lâm Tông · Quản Ấu An**) biết lui không cầu vinh |
 | **Lục Nhị (Thập Niên Nãi Tự)** | **Vương Đạo** phò Tấn Nguyên – Minh Đế trước *Vương Đôn*; **Tạ An** đập tan mưu giết thích khách và khéo hoãn Cửu Tích của *Hoàn Ôn* | Khi thiếu tài cương quyết như *Thuấn (Tứ Hung), Chu Công (Quản Sái), Khổng Tử (Thiếu Chính Mão)*, bậc nhu thần phải lấy *Kiên Nhẫn Chờ Thế* phá gian thần |
 | **Cửu Ngũ (Truân Kỳ Cao)** | **Đường Văn Tông** có *Lý Huấn – Trịnh Chú* bên mình (6-4 yếu), *Vương Nhai – Giả Túc* làm tể tướng (6-3, 6-2 yếu), còn **Bùi Độ – Lý Đức Dụ** ở xa (Sơ Cửu) nên Vua mạnh mà tôi yếu như thuyền không chèo, *đuổi rắn gặp hổ* | *Đại trinh tắc hung* vì Vua thiếu bậc trọng thần bên cạnh; Thượng Lục *Khấp huyết liên như* ứng với thảm kịch **Đường Hy Tông · Đường Chiêu Tông** |
 
@@ -80,13 +80,13 @@ Trong lịch sử Dịch học nhà Tống, **Thành Trai Dịch Truyện** là 
 Đi sâu vào nhóm bốn quẻ chuyển trục Thượng Kinh (**Di · Đại Quá · Tập Khảm · Ly**) trong **Quyển 8**, Dương Vạn Lý dùng hàng loạt điển cố sinh tử để phân tích **Nghệ Thuật Dưỡng Sinh · Chống Sụp Đổ & Thoát Vây Hiểm Họa**:
 
 - **Quẻ Di — Đạo Dưỡng Chính & Hai Bi Kịch Phất Kinh (Lục Nhị – Lục Tam):**
-- *Đại Tượng Thận Ngôn Ngữ Tiết Ẩm Thực:* Cẩn trọng lời nói không phải làm kẻ câm nín (*khác với việc giữ Quát nang khi cần can gián đến chết*), tiết chế ăn uống không phải khổ hạnh gượng gạo (*như Bá Di hái rau Vi chứ chẳng thèm thịt rừng Trụ Vương*).
+- *Đại Tượng Thận Ngôn Ngữ Tiết Ẩm Thực:* Cẩn trọng lời nói không phải làm kẻ câm nín (*khi cần can gián đến chết chứ chẳng bắt chước thói Quát nang*), tiết chế ăn uống không phải khổ hạnh gượng gạo (*như Bá Di hái rau Vi chứ chẳng thèm thịt rừng Trụ Vương*).
 - *Lục Nhị Chinh Hung:* Chỉ bậc nửa chính nửa tà, thấy Sơ Cửu có đức lẫn Thượng Cửu có lộc mà hai lòng chạy theo không chính ứng — dẫn gương **Ngô Khởi** theo học Tăng Tử rồi giết vợ cầu quan bỏ mẹ, và **Lý Tư** theo học Tuân Khanh rồi đốt sách diệt tông!
 - *Lục Tam Phất Di:* Tiểu nhân thuần túy phá bỏ phép dưỡng chính tranh lộc như nhóm **Tám Tư Mã** đời Đường (**Lữ Ôn chết ở Hành Châu, Liễu Tông Nguyên chết ở Liễu Châu**).
 - *Lục Tứ – Lục Ngũ:* **Chu Công hạ mình tới nhà tranh** giữ lòng hổ thị mà không tham (*Vệ Thanh · Tiết Tuyên*), còn **Thành Vương** nương vào thái sư Chu Công an vị ngồi yên không vượt sông mà thiên hạ thái bình.
 - **Quẻ Đại Quá — Nghệ Thuật Chống Nhà Đổ (Cửu Tam Thất Bại và Cửu Tứ Đống Long):**
 - *Cửu Nhị Khô Dương Sinh Đề:* **Tiêu Hà** tiến cử *Hàn Tín*, **Đặng Vũ** tiến cử *Khấu Tuân* — đại thần cúi xuống nắm tay người hiền tài trẻ tuổi ở hào Sơ giúp dựng lại xà nóc sắp gãy.
-- *Cửu Tam Đống Nạo Hung:* Chỉ người chính trực nhưng **hăng hái quá mức** khiến sà nhà gãy nhanh hơn — **Trần Phồn · Đậu Vũ** mưu tru diệt hoạn quan mà dùng sức quá gắt tự chuốc họa Đảng Cố!
+- *Cửu Tam Đống Nạo Hung:* Chỉ người chính trực nhưng **hăng hái quá mức** khiến xà nhà gãy nhanh hơn — **Trần Phồn · Đậu Vũ** mưu tru diệt hoạn quan mà dùng sức quá gắt tự chuốc họa Đảng Cố!
 - *Cửu Tứ Đống Long Cát:* Dương cư Âm vừa đủ độ uốn dẻo lại nắm vật liệu rường cột nên nâng nổi đại cục — Hán bèn bãi *Vi Hiền · Xa Thiên Thu* để dùng **Bính Cát – Ngụy Tương**, Đường bãi *Trương Thuyết · Lư Tàng Dụng* dùng **Diêu Sùng – Tống Cảnh**, rồi bãi *Tuần Du · Chấp Nghị* (*Trịnh Tuần Du · Vi Chấp Nghị*) dùng **Đỗ Hoàng Thường** để trung hưng rực rỡ!
 - *Cửu Ngũ Lão Phụ & Thượng Lục Quá Thiệp:* Bác thẳng sớ Khổng Dĩnh Đạt – Dương Thời gán **Long Phùng – Tỷ Can** vào hào âm Lão phụ/Diệt đảnh (*hai vị trung thần đó há lại là hạng âm nhu như* **Công Diễn – Công Vi · Tào Sảng · Lý Huấn – Trịnh Chú** *sao được!*).
 - **Quẻ Tập Khảm & Quẻ Ly — Lỗi Rớt Chữ «Khảm» & Nỗi Buồn Bùi Độ – Văn Tông:**
