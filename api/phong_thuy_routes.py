@@ -7,7 +7,7 @@ toán học Lạc Thư, góc 24 sơn) và `TIER_C_HERITAGE_CONSENSUS` (Bát Tr�
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -28,6 +28,20 @@ def _validate_tz(timezone: str) -> ZoneInfo:
         return ZoneInfo(doi_gio.mui_hien_tai(timezone))
     except (ZoneInfoNotFoundError, ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {timezone!r}") from exc
+
+
+def _format_param_error_vi(exc: Exception) -> str:
+    msg = str(exc)
+    low = msg.lower()
+    if (
+        "must be in range" in low
+        or "invalid isoformat" in low
+        or "day is out of range" in low
+        or "month must be in" in low
+        or "year " in low
+    ):
+        return "Ngày không hợp lệ (ví dụ ngày 29/02 chỉ có ở năm nhuận; vui lòng dùng định dạng YYYY-MM-DD)."
+    return f"Tham số không hợp lệ: {msg}"
 
 
 def _validate_gender(gender: str) -> str:
@@ -138,6 +152,7 @@ def phong_thuy_duong_trach(
 @router.get("/trach-nhat")
 def phong_thuy_trach_nhat(
     start_date: Optional[str] = Query(default=None),
+    start: Optional[str] = Query(default=None, description="Bí danh của start_date (YYYY-MM-DD)"),
     days: int = Query(14, ge=1, le=60),
     timezone: str = Query("Asia/Ho_Chi_Minh"),
     birth_year: Optional[int] = Query(None, ge=1900, le=2100),
@@ -148,11 +163,20 @@ def phong_thuy_trach_nhat(
     from engine.phong_thuy import scan_trach_nhat_range
 
     tz = _validate_tz(timezone)
-    eff_start = start_date if start_date is not None else datetime.now(tz).date().isoformat()
+    if start_date is not None and start is not None and start_date.strip() != start.strip():
+        raise HTTPException(status_code=422, detail="Vui lòng chỉ truyền một trong hai tham số start_date hoặc start.")
+    raw_start = start_date if start_date is not None else start
+    if raw_start is not None:
+        try:
+            eff_start = date.fromisoformat(raw_start.strip()).isoformat()
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
+    else:
+        eff_start = datetime.now(tz).date().isoformat()
     try:
         res = scan_trach_nhat_range(eff_start, days, timezone=timezone, birth_year=birth_year)
     except (ValueError, KeyError) as exc:
-        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+        raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
     return {"status": "ok", **res}
 
 
@@ -172,7 +196,7 @@ def phong_thuy_tet_xuat_hanh(
     try:
         res = evaluate_tet_day(target_date, purpose=purpose, timezone=timezone, birth_year=birth_year)
     except (ValueError, KeyError) as exc:
-        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+        raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
     return {"status": "ok", **res}
 
 
@@ -192,7 +216,7 @@ def phong_thuy_tet_que_dau_xuan(
     try:
         res = gieo_que_dau_xuan(target_date, hour_branch, topic_vi=topic_vi, timezone=timezone)
     except (ValueError, KeyError) as exc:
-        raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
+        raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
     return {"status": "ok", **res}
 
 

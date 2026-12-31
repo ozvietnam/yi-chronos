@@ -994,6 +994,9 @@ class WikiStore:
                         corpus_id: Optional[str] = None) -> list[dict]:
         """Rank passages by FTS5 bm25 (un-deads the restored-book corpus). Returns
         the matched passage rows (best first). Empty query → []."""
+        limit = int(limit)
+        if limit <= 0:
+            return []
         match = self._fts_query(query)
         if not match:
             return []
@@ -1021,6 +1024,9 @@ class WikiStore:
 
     def search_concepts(self, query: str, limit: int = 20) -> list[dict]:
         """Rank concepts by FTS5 bm25 (replaces LIKE substring search)."""
+        limit = int(limit)
+        if limit <= 0:
+            return []
         match = self._fts_query(query)
         if not match:
             return []
