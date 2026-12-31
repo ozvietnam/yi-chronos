@@ -58,8 +58,9 @@ def test_loi_thi_bao_loi_khong_lo_ruot_may():
     from fastapi.testclient import TestClient
     from api.main import app
     khach = TestClient(app)
-    d_lo = khach.post("/api/yi-wiki/life-overview", json={"birth_iso": "T08:00:00"}).json()
-    assert d_lo["status"] == "error" and set(d_lo) == {"status", "message"} and d_lo["message"].startswith("Chưa")
+    r_lo = khach.post("/api/yi-wiki/life-overview", json={"birth_iso": "T08:00:00"})
+    d_lo = r_lo.json()
+    assert r_lo.status_code == 422 and set(d_lo) == {"detail"} and isinstance(d_lo["detail"], str) and d_lo["detail"].startswith("Chưa")
     r_ad = khach.post("/api/yi-wiki/auspicious-day", json={"birth_iso": "T08:00:00", "target_year": 2027, "target_month": 1})
     d_ad = r_ad.json()
     assert r_ad.status_code == 422 and set(d_ad) == {"detail"} and isinstance(d_ad["detail"], str) and d_ad["detail"].startswith("Chưa")

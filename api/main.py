@@ -693,8 +693,8 @@ def vu_tru_luc(request: LucRequest) -> dict[str, object]:
 
 @app.get("/api/sky-now")
 def sky_now(
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     at: str | None = None,
 ) -> dict[str, object]:
     """Western astrology state of the sky.
@@ -890,8 +890,8 @@ def solar_arc_hits(
 @app.get("/api/eclipses")
 def eclipses_api(
     birth_at: str,
-    lat: float | None = None,
-    lon: float | None = None,
+    lat: float | None = Query(default=None, ge=-90.0, le=90.0),
+    lon: float | None = Query(default=None, ge=-180.0, le=180.0),
     span_years: int = 90,
     only_activated: bool = True,
     response: Response = None,  # type: ignore[assignment]
@@ -6478,6 +6478,7 @@ class LifeOverviewRequest(BaseModel):
 @app.post("/api/yi-wiki/life-overview")
 def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
     """Báo cáo Bát Tự và Hà Lạc của một người (mở cho khách, không gọi máy viết)."""
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     from engine.yi_wiki.life_overview import generate_life_overview
     try:
         r = generate_life_overview(
@@ -6485,10 +6486,19 @@ def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
             spouse_birth_iso=req.spouse_birth_iso, spouse_name=req.spouse_name,
             timezone=req.timezone, spouse_timezone=req.spouse_timezone,
         )
-        return {"status": "ok", **r}
-    except Exception:
+        return {"status": "ok", **sanitize_bat_tu_public(r)}
+    except (ValueError, OverflowError, ZoneInfoNotFoundError, KeyError, TypeError) as exc:
+        logging.getLogger("yi.life_overview").warning("đầu vào life-overview không hợp lệ: %s", str(exc)[:160])
+        raise HTTPException(
+            status_code=422,
+            detail="Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại.",
+        ) from exc
+    except Exception as exc:
         logging.getLogger("yi.life_overview").exception("không lập được báo cáo Bát Tự")
-        return {"status": "error", "message": "Chưa lập được báo cáo. Bạn kiểm tra lại ngày giờ sinh rồi thử lại."}
+        raise HTTPException(
+            status_code=500,
+            detail="Chưa lập được báo cáo lúc này. Bạn vui lòng thử lại sau.",
+        ) from exc
 
 
 class MarriageCompatRequest(BaseModel):
