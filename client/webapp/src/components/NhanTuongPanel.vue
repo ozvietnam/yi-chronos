@@ -1722,7 +1722,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <details class="nt-mini-details nt-quiz-drawer">
-          <summary>Tự kiểm nhanh: 8 hiểu lầm thường gặp về Nhân Tướng Học (60 giây)</summary>
+          <summary>Tự kiểm nhanh: 10 câu về Nhân Tướng Học (90 giây)</summary>
           <MythCheckQuiz />
         </details>
       </section>

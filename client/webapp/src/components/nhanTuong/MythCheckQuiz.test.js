@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import MythCheckQuiz from "./MythCheckQuiz.vue";
 
-describe("MythCheckQuiz — tự kiểm nhanh 8 hiểu lầm Nhân Tướng Học", () => {
+describe("MythCheckQuiz — tự kiểm nhanh 10 hiểu lầm Nhân Tướng Học", () => {
   it("chấm đúng điểm, hiện giải thích có nguồn kiểm chứng và đặt lại được", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
@@ -13,8 +13,8 @@ describe("MythCheckQuiz — tự kiểm nhanh 8 hiểu lầm Nhân Tướng Họ
     await nextTick();
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
-    expect(host.querySelectorAll(".mq-item").length).toBe(8);
-    expect(host.textContent).toContain("0/8");
+    expect(host.querySelectorAll(".mq-item").length).toBe(10);
+    expect(host.textContent).toContain("0/10");
 
     // Câu 1 chọn "Không đúng" (chính xác)
     const items = host.querySelectorAll(".mq-item");
@@ -31,10 +31,14 @@ describe("MythCheckQuiz — tự kiểm nhanh 8 hiểu lầm Nhân Tướng Họ
     items[6].querySelectorAll("button.mq-btn")[1].click();
     // Câu 8 (Nhân Vật Chí & Warner 1885) chọn "Không đúng" (chính xác)
     items[7].querySelectorAll("button.mq-btn")[1].click();
+    // Câu 9 (Văn Vương Quan Nhân) chọn "Không đúng" (chính xác)
+    items[8].querySelectorAll("button.mq-btn")[1].click();
+    // Câu 10 (Alexander Bain 1859) chọn "Đúng" (chính xác)
+    items[9].querySelectorAll("button.mq-btn")[0].click();
     await nextTick();
 
-    expect(host.textContent).toContain("7/8");
-    expect(host.textContent).toContain("Đúng 6/7");
+    expect(host.textContent).toContain("9/10");
+    expect(host.textContent).toContain("Đúng 8/9");
     expect(host.textContent).toContain("Chính xác.");
     expect(host.textContent).toContain("Chưa chính xác.");
     expect(host.textContent).toContain("Núi 6,5%, Móc 67,5%, Xoáy 26,0%");
@@ -43,13 +47,15 @@ describe("MythCheckQuiz — tự kiểm nhanh 8 hiểu lầm Nhân Tướng Họ
     expect(host.textContent).toContain("81,8%–86,1%");
     expect(host.textContent).toContain("Helmholtz (1895)");
     expect(host.textContent).toContain("Francis Warner (1885)");
+    expect(host.textContent).toContain("Văn Vương Quan Nhân");
+    expect(host.textContent).toContain("Alexander Bain (1859)");
     expect(host.textContent).toContain("buồn, vui, mừng, giận, kính, ái");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
 
     // Đặt lại
     host.querySelector("button.mq-reset").click();
     await nextTick();
-    expect(host.textContent).toContain("0/8");
+    expect(host.textContent).toContain("0/10");
 
     const src = fs.readFileSync(path.resolve(__dirname, "MythCheckQuiz.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
