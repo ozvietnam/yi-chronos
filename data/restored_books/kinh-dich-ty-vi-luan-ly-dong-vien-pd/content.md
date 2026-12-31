@@ -66,7 +66,7 @@ Chính từ đó sinh câu châm ngôn nổi tiếng: **Mùa đông không dùng
 <!-- page 4 -->
 # Quyển Trung: Học thuyết Âm Hỏa và Bổ Trung Ích Khí thang
 
-Quyển Trung (10.848 chữ Hán thuần) là **trái tim thực hành** của *Tỳ Vị Luận*. Mở đầu bằng *Khí Vận Suy Vượng Đồ Thuyết* chia rõ nhóm thuốc *bổ hạ hãm* trước (*Hoàng kỳ, Nhân sâm, Cam thảo, Đương quy thân, Sài hồ, Thăng ma* — vị cay ngọt phát tán trợ mùa xuân hạ) và nhóm *tả hỏa hình* sau (*Cam thảo sao tử, Hoàng cầm, Hồng hoa* — đắng lạnh tả hỏa trong phế và huyết).
+Quyển Trung (10.848 chữ Hán thuần) là **trái tim thực hành** của *Tỳ Vị Luận*. Mở đầu bằng *Khí Vận Suy Vượng Đồ Thuyết* chia rõ nhóm thuốc *bổ hạ hãm* trước (*Hoàng kỳ, Nhân sâm, Cam thảo, Đương quy thân, Sài hồ, Thăng ma* — vị cay ngọt phát tán trợ mùa xuân hạ) và nhóm *tả hỏa hình* sau (*Cam thảo tiêu tử* ngọt lạnh, *Hoàng cầm* đắng lạnh và *Hồng hoa* tả hỏa trong phế và huyết).
 
 # Ẩm Thực Lao Quyện Sở Thương Thủy Vi Nhiệt Trung Luận
 
@@ -100,7 +100,7 @@ Cách sắc rất cụ thể: sắc 2 chén nước còn 1 chén, bỏ bã uốn
 Nửa sau Quyển Trung mở rộng phép tùy thời gia giảm và phê phán mạnh tay các lối chữa thô bạo:
 - **Tỳ Vị Hư Nhược Tùy Thời Vi Bệnh Tùy Bệnh Chế Phương:** Dạy cách điều chỉnh bài gốc theo bốn mùa nóng lạnh ẩm khô, nêu thêm *Trừ Phong Thấp Khương Hoạt thang* và *Điều Trung Ích Khí thang*.
 - **Trưởng Hạ Thấp Nhiệt Vị Khốn Du Thậm Dụng Thanh Thử Ích Khí thang luận:** Mùa *trưởng hạ* (cuối hè) ẩm nóng bức bối dễ làm dạ dày khốn đốn nhất, nên lập **Thanh Thử Ích Khí thang** vừa ích khí thăng dương vừa giải thử lợi thấp.
-- **Trường Tích Hạ Huyết Luận:** Dùng *Lương Huyết Địa Hoàng thang* phối hợp *Bổ Tỳ Vị Tả Âm Hỏa Thăng Dương thang* để vừa chỉ huyết vừa giữ nguyên khí.
+- **Trường Phích Hạ Huyết Luận:** Dùng *Lương Huyết Địa Hoàng thang* phối hợp *Bổ Tỳ Vị Tả Âm Hỏa Thăng Dương thang* để vừa chỉ huyết vừa giữ nguyên khí.
 - **Tỳ Vị Hư Bất Khả Vọng Dụng Thổ Dược Luận:** Nghiêm cấm thói lạm dụng phép gây nôn (*thổ pháp*) cho người tỳ vị hư nhược, vì càng nôn thì thanh khí càng cạn và sinh khí càng tụt xuống.
 - **An Dưỡng Tâm Thần Điều Trị Tỳ Vị Luận & Vị Khí Hạ Lưu Ngũ Tạng Khí Giai Loạn Luận:** Chỉ rõ mối liên thông hai chiều giữa **tâm thần bất an** và **vị khí hạ lưu** khiến năm tạng rối loạn đan xen nhau sinh nhiều chứng khó đoán, chốt lại bằng *Thăng Dương Trừ Thấp Phòng Phong thang*.
 
@@ -129,7 +129,7 @@ Phần giữa Quyển Hạ là kho tàng phương tễ lâm sàng rất rộng, 
 - **Nhóm thăng thanh – trị đầu mặt và phát hỏa:** *Thanh Thần Ích Khí thang*, *Bán Hạ Bạch Truật Thiên Ma thang* (trị đàm thấp đau đầu chóng mặt), *Nhân Sâm Thược Dược thang*, *Ma Hoàng Nhân Sâm Thược Dược thang* (bàn phân biệt dùng Ma Hoàng ngoại cảm so với nội thương thổ huyết), *Thăng Dương Tán Hỏa thang* (nổi tiếng trị uất hỏa tay chân nóng rát), *An Vị thang*, *Thanh Vị tán*, *Thanh Dương thang*, *Vị Phong thang*.
 - **Nhóm trừ thấp tự hãn và bồi vị:** *Điều Vệ thang* (trong thiên *Dương minh bệnh thấp thắng tự hãn luận*), *Trợ Dương Hòa Huyết Bổ Khí thang* (trong thiên *Thấp nhiệt thành nuy Phế Kim thụ tà luận*), *Thăng Dương thang*, *Thăng Dương Trừ Thấp thang*, *Ích Vị thang*, *Sinh Khương Hòa Trung thang*, *Cường Vị thang*, *Ôn Vị thang*, *Hòa Trung hoàn*, *Hoắc Hương An Vị tán*, *Dị Công tán*.
 - **Nhóm giải rượu – tiêu thực tích** (*Ẩm Thực Thương Tỳ Luận*): *Ngũ Linh tán*, *Cát Hoa Giải Tỉnh thang* (giải say rượu thương tỳ), *Chỉ Truật hoàn* và loạt biến phương *Quất Bì Chỉ Truật hoàn*, *Bán Hạ Chỉ Truật hoàn*, *Mộc Hương Can Khương Chỉ Thực hoàn*, *Mộc Hương Nhân Sâm Sinh Khương Chỉ Truật hoàn*, *Giao Thái hoàn*, *Tam Lăng Tiêu Tích hoàn*, *Thần Bảo hoàn*, *Quyên Ẩm Chỉ Thực hoàn*, *Cảm Ứng hoàn*, *Thần Ứng hoàn*.
-- **Nhóm hạ huyết – nhuận tràng – điều khí cuối quyển:** *Bạch Truật An Vị tán*, *Đương Quy Hòa Huyết tán*, *Ha Lê Lặc hoàn*, *Tam Hoàng hoàn*, *Gia Giảm Bình Vị tán*, *Tán Trệ Khí thang*, *Thông U thang* (khai u thông tiện), *Nhuận Trường hoàn*, *Đạo Khí Trừ Táo thang*, *Đinh Hương Chu Du thang*, *Thảo Đậu Khấu hoàn* và *Thần Thánh Phục Khí thang*.
+- **Nhóm hạ huyết – nhuận tràng – điều khí cuối quyển:** *Bạch Truật An Vị tán*, *Đương Quy Hòa Huyết tán*, *Ha Lê Lặc hoàn*, *Tam Hoàng hoàn*, *Gia Giảm Bình Vị tán*, *Tán Trệ Khí thang*, *Thông U thang* (khai u thông tiện), *Nhuận Trường hoàn*, *Đạo Khí Trừ Táo thang*, *Đinh Hương Thù Du thang*, *Thảo Đậu Khấu hoàn* và *Thần Thánh Phục Khí thang*.
 
 Chính mật độ phương tễ đa dạng này chứng minh Lý Cảo là một nhà lâm sàng dày dạn thực tiễn chứ không chỉ dừng ở một công thức duy nhất.
 
@@ -141,7 +141,7 @@ Chính mật độ phương tễ đa dạng này chứng minh Lý Cảo là mộ
 Điều khiến *Tỳ Vị Luận* chạm tới chiều sâu nhân văn vượt lên khỏi sách thuốc thông thường là **những lời dặn dò dưỡng sinh đầy xúc động ở trang cuối Quyển Hạ**, được chính Lý Cảo viết khi tuổi đã cao (**sáu mươi lăm tuổi** — *tàn khu lục thập hữu ngũ*):
 
 - **Điều hòa sinh hoạt thường nhật:** Khí đoản khi ở nhà cao ẩm lạnh phải xông ấm; khi ở phòng kín nóng bức thì ra đón nắng gió; đêm ngủ bất an vì chăn dày nóng bí thì bỏ bớt lau mồ hôi, vì lạnh thì đắp thêm; đói khó ngủ thì ăn nhẹ, no khó ngủ thì đi đứng thong thả; gặp thời tiết đổi gió phải ngừa trước, lấy **giữ ấm, tránh gió lạnh, ít nói, ít lao lực** làm đầu.
-- **Thiên Viễn Dục (Tránh xa dục vọng):** Mở đầu bằng câu phản vấn kinh điển: *Danh với thân cái nào thân thiết hơn, thân với của cái nào nặng hơn, lấy ngọc châu Tùy Hầu bắn con sẻ nghìn trượng hẳn thiên hạ cười chê*. Ở tuổi 65, mắt tai mờ dần, trăm mạch sục sôi, hễ giao tiếp nhân sự nhiều thì bệnh càng tăng. Ông khuyên sống **an đạm, ít nghĩ, ít muốn, bớt lời để dưỡng khí, chớ lao lực quá mức để dưỡng hình, hư tâm để giữ thần**.
+- **Thiên Viễn Dục (Tránh xa dục vọng):** Mở đầu bằng câu phản vấn kinh điển: *Danh với thân cái nào thân thiết hơn, thân với của cái nào nặng hơn, lấy ngọc châu Tùy Hầu bắn con sẻ nghìn nhận hẳn thiên hạ cười chê*. Ở tuổi 65, mắt tai mờ dần, trăm mạch sục sôi, hễ giao tiếp nhân sự nhiều thì bệnh càng tăng. Ông khuyên sống **an đạm, ít nghĩ, ít muốn, bớt lời để dưỡng khí, chớ lao lực quá mức để dưỡng hình, hư tâm để giữ thần**.
 - **Thiên Tỉnh Ngôn Châm (Lời răn bớt nói):** Khép trọn bộ sách bằng ba bậc tinh–khí–thần cô đọng: **Khí là tổ của Thần, Tinh là con của Khí, Khí là gốc rễ của tinh thần**. Tích khí thành tinh, tích tinh toàn thần; bản thân người phàm chưa đạt cảnh giới thiên thần của bậc hữu đạo thì **cốt yếu nhất là phải biết bớt nói** (*thiết nghi tỉnh ngôn nhi dĩ*).
 
 ---
@@ -180,7 +180,7 @@ Bảng dưới đây đối chiếu chính xác cấu trúc và dung lượng **
 | Đề yếu (1780) | 285 chữ | Đánh giá *Bổ Thổ*, dẫn Tôn Nhất Khuê, nhắc La Thiên Ích (*Khiêm Phụ*) | Đề tháng 9 năm Càn Long thứ 45 (1780) |
 | Nguyên tự (1249) | 276 chữ | Nguyên Hiếu Vấn (*Di Sơn*) kể biến cố Nhâm Thìn 1232 làm gần triệu người mất | Đề rằm tháng 7 năm Kỷ Dậu (1249) |
 | Quyển Thượng | 9.980 chữ | *Hư Thực Truyền Biến*, *Tạng Khí Pháp Thời đồ*, *Thắng Suy*, *Bổ Tỳ Vị Tả Âm Hỏa*, *Thăng Dương Ích Vị*, *Dụng Dược Nghi Cấm* | Đủ 4 điều cấm: Thời, Kinh, Bệnh, Dược |
-| Quyển Trung | 10.848 chữ | *Khí Vận Suy Vượng*, *Ẩm Thực Lao Quyện* (*Bổ Trung Ích Khí thang*), *Thanh Thử Ích Khí*, *Trường Tích Hạ Huyết*, *Vọng Dụng Thổ Dược*, *An Dưỡng Tâm Thần* | Trung tâm lý luận *Âm hỏa* |
+| Quyển Trung | 10.848 chữ | *Khí Vận Suy Vượng*, *Ẩm Thực Lao Quyện* (*Bổ Trung Ích Khí thang*), *Thanh Thử Ích Khí*, *Trường Phích Hạ Huyết*, *Vọng Dụng Thổ Dược*, *An Dưỡng Tâm Thần* | Trung tâm lý luận *Âm hỏa* |
 | Quyển Hạ | 13.945 chữ | *Đại Tiểu Trường thuộc Vị*, *Cửu Khiếu*, *Hốt Phì Hốt Sấu*, *Thọ Yểu*, *Thăng Giáng Phù Trầm*, loạt hơn 40 phương thang hoàn tán, *Viễn Dục*, *Tỉnh Ngôn Châm* | Không có bài *Hậu tự* La Thiên Ích dù *Đề yếu* có nhắc |
 | **Tổng cộng** | **35.334 chữ** | Trọn bộ 3 quyển kèm Đề yếu và Nguyên tự | Tương ứng bản Văn Uyên Các tập 0745 |
 

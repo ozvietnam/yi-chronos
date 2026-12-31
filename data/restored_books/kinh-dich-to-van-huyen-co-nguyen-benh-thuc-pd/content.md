@@ -3,7 +3,7 @@
 
 Tố Vấn Huyền Cơ Nguyên Bệnh Thức là kiệt tác đặt nền móng cho **Hàn Lương phái** trong bốn trường phái lớn thời Kim–Nguyên, do **Lưu Hoàn Tố** (tên tự *Thủ Chân*, người Hà Gian) biên soạn. Tác phẩm được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại, tập 0744 bản Văn Uyên Các (trong *Đề yếu* tránh tên húy vua Khang Hy nên chép là *Nguyên Cơ* thay cho *Huyền Cơ*). Toàn văn gồm **24.107 chữ Hán thuộc dải chuẩn** (sau khi cắt dòng bản quyền cuối trang, còn bao gồm vài chục chữ thanh điều hướng đầu trang; khoảng 24.100 chữ chính văn thuần).
 
-Nền tảng học thuật của sách dựa thẳng vào thiên **Tố Vấn · Chí chân yếu đại luận**, nơi bàn sâu quy luật thịnh suy thắng phục của **Ngũ vận Lục khí** và đính kèm **bệnh cơ mười chín điều** (*bệnh cơ thập cửu điều*). Tác giả không ghi niên đại cụ thể ở cuối bài *Tự tự*, nên hồ sơ thư viện giữ trường năm ở trạng thái chưa xác định.
+Nền tảng học thuật của sách dựa thẳng vào thiên **Tố Vấn · Chí chân yếu đại luận**, nơi bàn sâu quy luật thịnh suy thắng phục của **Ngũ vận Lục khí** và đính kèm **bệnh cơ mười chín điều** (*bệnh cơ thập cửu điều*). Tác giả không ghi niên đại cụ thể ở cuối bài *Nguyên tự*, nên hồ sơ thư viện giữ trường năm ở trạng thái chưa xác định.
 
 # Cân bằng học thuật từ lời Tứ Khố Đề yếu (tháng 10 năm Càn Long thứ 46, 1781)
 
@@ -65,9 +65,9 @@ Nguyên văn: *Các chứng bạo, cường trực, chi thống, nhuyễn lệ, 
 
 # Nhiệt loại (Thủ Thiếu Âm Quân Hỏa)
 
-Đây là phần phân tích **rất dài và phong phú** trong tác phẩm (từ dòng 237 đến dòng 674 bản số hóa), bao quát hàng loạt triệu chứng thường bị thầy thuốc khác quy nhầm sang *hàn* hoặc *đàm*:
+Đây là phần phân tích **rất dài và phong phú** trong tác phẩm (từ dòng 237 đến dòng 675 sau khi lược bỏ dòng trống và phần bản quyền cuối trang), bao quát hàng loạt triệu chứng thường bị thầy thuốc khác quy nhầm sang *hàn* hoặc *đàm*:
 - **Nhóm tiêu hóa – bài tiết:** suyễn, nôn, ợ chua, tiêu chảy ào ạt (*bạo chú*), mót rặn (*hạ bách*), chuột rút (*chuyển cân*), nước tiểu đục, bụng trướng căng như trống (*cổ chi như cổ*).
-- **Nhóm huyết – bì – thần:** ung thư dương chẩn, bướu kết hạch, hoắc loạn, mờ mắt uất, nghẹt mũi chảy máu cam (*cừu nục*), xuất huyết trên dưới, lâm bế, mình nóng rét run (*thân nhiệt ố hàn*), kinh hoặc cười khóc nói sảng (*chiêm vọng*).
+- **Nhóm huyết – bì – thần:** ung thư dương chẩn (mụn nhọt mủ độc cổ truyền), bướu kết hạch, hoắc loạn, mờ mắt uất, nghẹt mũi chảy máu cam (*cừu nục*), xuất huyết trên dưới, lâm bế, mình nóng rét run (*thân nhiệt ố hàn*), kinh hoặc cười khóc nói sảng (*chiêm vọng*).
 
 Điểm chói sáng ở mục *Nhiệt loại* là lý giải **mót rặn đau rát và tiêu chảy chua hôi**: tất cả thuộc **táo nhiệt** thiêu đốt đường ruột. Riêng chứng *chiến lật* (rét run lập cập) hay *chuyển cân* (vọp bẻ), Lưu Hoàn Tố đều chứng minh đó là do **dương khí uất phật ở trong** làm nhiệt khô gân hoặc không ra tới ngoài da, không nên máy móc cho thuốc ôn nóng.
 
@@ -86,10 +86,10 @@ Nguyên văn: *Các chứng co cứng (kính cường trực), tích ẩm, bĩ c
 
 # Hỏa loại (Thiếu Dương Tướng Hỏa)
 
-Đây là phần **dài nhất toàn sách** (từ dòng 692 đến dòng 1090 bản số hóa), giải trọn chứng nhiệt uất nội hỏa cực mạnh:
+Đây là phần **dài nhất toàn sách** (từ dòng 693 đến dòng 1091 sau khi lược bỏ dòng trống), giải trọn chứng nhiệt uất nội hỏa cực mạnh:
 - **Nguyên văn bao quát:** nhiệt mê man co giật (*mậu xí*), đột ngột mất tiếng (*bạo âm*), tối tăm mù mờ, bồn chồn cuồng loạn (*táo nhiễu cuồng việt*), chửi mắng kinh hãi, phù đau nhức mỏi, khí nghịch xông lên, rét run như mất thần thủ (*cấm lật như tang thần thủ*), hắt hơi nôn ọe, lở hầu họng, ù điếc tai, nôn tràn nuốt không xuống, mắt mờ, tiêu chảy vọt, **bạo bệnh bạo tử** đều thuộc về **Hỏa**.
-- **Quy luật tả thực và trị phản:** Lưu Hoàn Tố chốt phương pháp trị theo tam âm tam dương tạng phủ: thực thì tả *bản hóa*, hư thì bổ *tương sinh*; đồng thời nêu câu đại pháp nổi tiếng **con của ta có thể chế được quỷ** (*ngã tử năng chế quỷ*).
-- **Chống máy móc phân chia Đông–Tây:** Cuối mục *Hỏa loại*, tác giả phê bình người đọc chỉ nhớ tên tạng phủ mà không phân biệt Lục khí, vơ đũa cả nắm mọi chứng *phong* phải chữa ôn hay mọi chứng *giả lạnh* là chân hàn.
+- **Quy luật tả thực và trị phản:** Lưu Hoàn Tố chốt phương pháp trị theo tam âm tam dương tạng phủ: **thực thì tả chữ bản hóa, suy thì tả chữ khắc mình** (*thắng kỷ*) **để giết quỷ tặc**; đồng thời đối với lục khí – kinh lạc thì **bổ bằng bản hóa, tả bằng khí tương phản**, kèm câu đại pháp nổi tiếng **con của ta có thể chế được quỷ** (*ngã tử năng chế quỷ*).
+- **Chống máy móc chỉ nhớ tạng phủ:** Cuối mục *Hỏa loại*, tác giả phê bình người đọc **chỉ xét tạng phủ mà không phân biệt Lục khí**, vơ đũa cả nắm mọi chứng *phong* phải chữa ôn hay mọi chứng *giả lạnh* là chân hàn.
 
 ---
 
@@ -167,19 +167,19 @@ Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trích thẳng 
 <!-- page 10 -->
 # Bản đồ toàn bộ cấu trúc Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Tứ Khố tập 0744)
 
-Tác phẩm gọn trong **1 quyển duy nhất** thuộc *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Y gia loại, tập 0744), dung lượng thực đo **24.107 chữ Hán thuộc dải chuẩn** (sau khi cắt đoạn bản quyền cuối trang; khoảng 24.100 chữ chính văn thuần không kể thanh điều hướng đầu trang). Bảng dưới đây phân rõ từng phần đúng theo thứ tự nguyên bản:
+Tác phẩm gọn trong **1 quyển duy nhất** thuộc *Văn Uyên Các Tứ Khố Toàn Thư* (Tử bộ, Y gia loại, tập 0744), dung lượng thực đo **24.107 chữ Hán thuộc dải chuẩn** (sau khi cắt đoạn bản quyền cuối trang; khoảng 24.100 chữ chính văn thuần không kể thanh điều hướng đầu trang). Bảng dưới đây đánh số dòng (tính từ 1) sau khi lược bỏ toàn bộ dòng trống và đoạn bản quyền cuối trang (tổng 1.275 dòng; chính văn kết ở dòng 1.274, dòng 1.275 là tên sách):
 
-| Thứ tự phần | Tiêu đề nguyên bản | Phạm vi dòng bản số hóa | Nội dung trọng tâm |
+| Thứ tự phần | Tiêu đề nguyên bản | Phạm vi dòng (bỏ dòng trống) | Nội dung trọng tâm |
 | --- | --- | --- | --- |
-| 1 | Đề yếu (1781) | Dòng 4–30 | Khảo chứng họ tên, quê quán Hà Gian, tránh húy đổi *Huyền* thành *Nguyên*, bình luận cân bằng giữa Lưu Hoàn Tố và Trương Giới Tân |
-| 2 | Nguyên tự của Lưu Hoàn Tố | Dòng 31–178 | Dẫn Tam Phần Ngũ Điển, kể tên *Yếu Chỉ Luận*, *Tuyên Minh Luận*, chốt con số 277 chữ, trích *Dịch* và *Lão Tử* |
-| 3 | Ngũ vận chủ bệnh | Dòng 183–225 | Năm điều gắn với Can Mộc, Tâm Hỏa, Tỳ Thổ, Phế Kim và Thận Thủy |
-| 4 | Lục khí — Phong loại | Dòng 227–235 | Quyết Âm Phong Mộc; chứng co cứng cân cơ và quy luật phong thậm kiêm táo |
-| 5 | Lục khí — Nhiệt loại | Dòng 236–674 | Thủ Thiếu Âm Quân Hỏa; đoạn luận dày về nôn, ợ chua, bạo chú, hạ bách, cổ trướng, xuất huyết, chiến lật |
-| 6 | Lục khí — Thấp loại | Dòng 675–691 | Túc Thái Âm Thấp Thổ; phân biệt nhu kính và cương kính, phù thũng nhão như bùn |
-| 7 | Lục khí — Hỏa loại | Dòng 692–1090 | Thiếu Dương Tướng Hỏa (phần dài nhất); cuồng việt, bạo âm, bạo tử, *ngã tử năng chế quỷ* |
-| 8 | Lục khí — Táo loại | Dòng 1091–1124 | Dương Minh Táo Kim; khô sáp, nứt nẻ, giải thích chứng tê bì do thiếu tân dịch |
-| 9 | Lục khí — Hàn loại và Kết luận | Dòng 1125–1275 | Túc Thái Dương Hàn Thủy (*dịch trong lạnh*); chốt đạo lý Tiêu – Bản và Nghịch – Tòng |
+| 1 | Đề yếu (1781) | Dòng 5–31 | Khảo chứng họ tên, quê quán Hà Gian, tránh húy đổi *Huyền* thành *Nguyên*, bình luận cân bằng giữa Lưu Hoàn Tố và Trương Giới Tân |
+| 2 | Nguyên tự của Lưu Hoàn Tố | Dòng 32–183 | Dẫn Tam Phần Ngũ Điển, kể tên *Yếu Chỉ Luận*, *Tuyên Minh Luận*, chốt con số 277 chữ, trích *Dịch* và *Lão Tử* |
+| 3 | Ngũ vận chủ bệnh | Dòng 184–227 | Năm điều gắn với Can Mộc, Tâm Hỏa, Tỳ Thổ, Phế Kim và Thận Thủy |
+| 4 | Lục khí — Phong loại | Dòng 228–236 | Quyết Âm Phong Mộc; chứng co cứng cân cơ và quy luật phong thậm kiêm táo |
+| 5 | Lục khí — Nhiệt loại | Dòng 237–675 | Thủ Thiếu Âm Quân Hỏa; đoạn luận dày về nôn, ợ chua, bạo chú, hạ bách, cổ trướng, xuất huyết, chiến lật |
+| 6 | Lục khí — Thấp loại | Dòng 676–692 | Túc Thái Âm Thấp Thổ; phân biệt nhu kính và cương kính, phù thũng nhão như bùn |
+| 7 | Lục khí — Hỏa loại | Dòng 693–1091 | Thiếu Dương Tướng Hỏa (phần dài nhất); cuồng việt, bạo âm, bạo tử, *ngã tử năng chế quỷ* |
+| 8 | Lục khí — Táo loại | Dòng 1092–1125 | Dương Minh Táo Kim; khô sáp, nứt nẻ, giải thích chứng tê bì do thiếu tân dịch |
+| 9 | Lục khí — Hàn loại và Kết luận | Dòng 1126–1275 | Túc Thái Dương Hàn Thủy (*dịch trong lạnh*); chốt đạo lý Tiêu – Bản và Nghịch – Tòng |
 
 # Đánh giá biện chứng và mối nối với Tỳ Vị Luận
 
