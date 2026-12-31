@@ -32,6 +32,12 @@ _SAFETY_RE = re.compile(
 )
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*+|:\*\*|:\s*|,\s*)$")
 
+_STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
+_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
+_BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
+_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+
 _EXPECTED_W38 = {
     "kinh-dich-dich-tuong-y-ngon-thai-uyen-pd": ("kinh_dich", "chu_dich", "chu_dich", 10),
     "ky-mon-cam-tinh-dich-kien-tri-ban-ly-pd": ("ky_mon_thai_at", "ky_mon", "ky_mon", 10),
@@ -101,6 +107,9 @@ def test_w38_pd_yixiang_and_qinxing() -> None:
             s_no_bold = re.sub(r"\*\*[^*\n]+?\*\*", "", ln)
             s_strip = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", "", s_no_bold)
             assert "*" not in s_strip, (bid, lno, ln)
+            for m_hg in _HOAGIAP_RE.finditer(ln):
+                si, bi = _STEM_IDX[m_hg.group(1)], _BRANCH_IDX[m_hg.group(2)]
+                assert (si % 2) == (bi % 2), (bid, lno, m_hg.group(0))
             s = ln.strip()
             if s.startswith("#"):
                 seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
@@ -169,9 +178,14 @@ def test_w38_domain_accuracy_and_scholarly_notes() -> None:
         "48 cọng",
         "Tham Ngũ",
         "Thác",
+        "Ly giao Khảm",
+        "Khảm giao Ly",
+        "Tây Sơn – Kiến Dương",
         "Từ Điển 4 Cột",
     ):
         assert req in yx, f"Missing marker in YixiangYiyan: {req}"
+    for stale in ("Tốn dương bọc Âm", "Bình Dương – Kiến An"):
+        assert stale not in yx, f"Stale error in YixiangYiyan: {stale}"
 
     qx = (_ROOT / "data" / "restored_books" / "ky-mon-cam-tinh-dich-kien-tri-ban-ly-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -183,6 +197,14 @@ def test_w38_domain_accuracy_and_scholarly_notes() -> None:
         "Cầm Độn Đại Toàn",
         "Đẩu Mộc Giải",
         "con Cua",
+        "Tỉnh Mộc Hãn",
+        "Thổ Lạc",
+        "Tỵ Hợi",
+        "Tỉnh Mùi",
+        "Phòng Dậu",
+        "Hỏa khởi Tinh",
+        "Hỏa Đê",
+        "Kỷ Sửu",
         "Phiên Cầm",
         "Đảo Tướng",
         "15 Tiến Tinh",
@@ -195,3 +217,5 @@ def test_w38_domain_accuracy_and_scholarly_notes() -> None:
         "Lục Hợp Cầm Tinh Quý Nhân",
     ):
         assert req in qx, f"Missing marker in QinxingYijian: {req}"
+    for stale in ("Chẩn hoặc Dực", "Hỏa Hư hoặc Đê", "Kỷ Hợi", "Tỉnh Vị", "Phỏng Dậu"):
+        assert stale not in qx, f"Stale error in QinxingYijian: {stale}"
