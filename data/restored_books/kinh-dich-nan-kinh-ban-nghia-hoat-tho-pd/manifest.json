@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-nan-kinh-ban-nghia-hoat-tho-pd",
+  "title_vi": "Nạn Kinh Bản Nghĩa (Tứ Khố Toàn Thư — 2 Quyển Thượng Hạ)",
+  "title_orig": "難經本義 (四庫全書本)",
+  "author": "Hoạt Thọ (tên tự Bá Nhân, hiệu Anh Ninh Sinh; đời Nguyên, 1361)",
+  "year": 1361,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9B%A3%E7%B6%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 33721,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Nạn Kinh Bản Nghĩa (Hoạt Thọ, bài tựa Chí Chính Tân Sửu 1361, Tứ Khố 1781): 4 mục đầu sách không nhập quyển số (Phàm lệ, Vựng khảo 11 nhà chú, Khuyết ngộ tổng loại, Đồ thuyết), Quyển Thượng (Nạn 1–30: Độc thủ Thốn khẩu, thúc pháp 3–6–9–12 hạt đậu, 16 trượng 2 thước, Kỳ kinh bát mạch, Dinh Vệ) và Quyển Hạ (Nạn 31–81: Tam tiêu, Thận–Mệnh môn, Thất xung môn, Bát hội huyệt, Ngũ tà, Tích tụ, Tứ chẩn, Tả Nam bổ Bắc, Thượng công trị vị bệnh, Thực thực hư hư). Kho PD kinh_dich / dong_y_van_khi."
+}
