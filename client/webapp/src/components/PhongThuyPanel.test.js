@@ -382,6 +382,10 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   await flush();
   expect(host.querySelector(".pt-btn-tet-ics")?.textContent).toContain("Thêm vào lịch (.ics)");
 
+  expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("354 ngày âm lịch");
+  expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("29 Chạp");
+  expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("30,23%");
+
   host.querySelector(".pt-btn-tet-pv").click();
   await flush();
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).not.toContain("*Hiệp Kỷ");
@@ -389,4 +393,11 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="cung-phi-base-rate"]')?.textContent).toContain("55,56%");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("47,22%");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("Tây Bắc");
+
+  const xdTab = Array.from(host.querySelectorAll(".pt-tab")).find((el) => el.textContent.includes("Xông Đất"));
+  expect(xdTab).toBeTruthy();
+  xdTab.click();
+  await flush();
+  expect(host.querySelector('[data-test="xong-dat-symmetry-note"]')?.textContent).toContain("0,967");
+  expect(host.querySelector('[data-test="xong-dat-symmetry-note"]')?.textContent).toContain("91,67%");
 });
