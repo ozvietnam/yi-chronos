@@ -217,7 +217,8 @@ export function buildTetScanShareText(tetResults) {
     if (item.directions?.hy_than) dirs.push(`Hỷ ${item.directions.hy_than}`);
     if (item.directions?.tai_than) dirs.push(`Tài ${item.directions.tai_than}`);
     const hac = item.directions?.hac_than;
-    if (hac) dirs.push(hac.in_heaven ? "Hạc trên trời" : `Hạc ${hac.direction_vi}`);
+    if (hac?.in_heaven) dirs.push("Hạc trên trời");
+    else if (hac?.direction_vi) dirs.push(`Hạc ${hac.direction_vi}`);
     lines.push(`- ${item.date}${lunar}${cc}${label}${dirs.length ? ` · ${dirs.join(" / ")}` : ""}`);
   }
   lines.push("");
