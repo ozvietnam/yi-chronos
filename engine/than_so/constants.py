@@ -15,8 +15,7 @@ from .paths import than_so_master_dir
 
 METHOD_ID = "than_so_pythagoras_chaldean_v1"
 SOURCE_REF = (
-    "Pythagorean numerology (Decoz/Juno Jordan standard) + Chaldean (Cheiro). "
-    "Đối chiếu chéo nhiều nguồn — xem docs/design/than-sohoc-pythagoras-tham-nhuan.md"
+    "Hệ số học Pythagoras (chuẩn cổ điển) và Chaldean — đối chiếu chéo nhiều nguồn học thuật."
 )
 
 MASTER_NUMBERS = (11, 22, 33)

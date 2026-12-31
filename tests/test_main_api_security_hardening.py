@@ -414,3 +414,73 @@ def test_310_auth_before_422_and_all_tuvi_cache_and_filter() -> None:
         r = client.get(pub_url)
         assert r.status_code == 200
         assert r.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600", pub_url
+
+
+def test_312_redteam_paths_and_sync_auth(monkeypatch) -> None:
+    """Ca 312: khóa auth-trước-422 cho /api/sync & yi-hermes, xóa đường dẫn nội bộ/non-PD trên API công khai."""
+    from unittest.mock import patch
+
+    from engine.tu_vi.phu_the.nen import chiem_phu_the
+
+    # 1) /api/yi-hermes/modules & 6 tuyến yi-hermes/* trả 401 trước 422
+    with patch("api.auth.get_current_user", return_value=None):
+        assert client.get("/api/yi-hermes/modules").status_code == 401
+        assert client.post("/api/yi-hermes/chat", json={}).status_code == 401
+        assert client.put("/api/yi-hermes/glossary/term/test", json={}).status_code == 401
+        assert client.delete("/api/yi-hermes/memory/facts/not_an_int").status_code == 401
+        assert client.get("/api/yi-hermes/memory/u1/search").status_code == 401
+        assert client.put("/api/yi-hermes/context/manifest", json={}).status_code == 401
+        assert client.put("/api/yi-hermes/context/founder", json={}).status_code == 401
+
+    # 2) /api/sync/* chặn 503/401 trước Pydantic 422
+    sync_probes = (
+        ("POST", "/api/sync/upsert-from-firebase", {}),
+        ("POST", "/api/sync/persons", {}),
+        ("POST", "/api/sync/castings", {}),
+        ("POST", "/api/sync/wallet/grant", {}),
+        ("POST", "/api/sync/hon-nhan-song-phai", {}),
+    )
+    monkeypatch.delenv("YI_SYNC_API_KEY", raising=False)
+    for method, path, body in sync_probes:
+        r503 = client.request(method, path, json=body)
+        assert r503.status_code == 503, f"{path} expected 503 before 422, got {r503.status_code}"
+    monkeypatch.setenv("YI_SYNC_API_KEY", "test-sync-key-312")
+    for method, path, body in sync_probes:
+        r401 = client.request(method, path, json=body, headers={"X-API-Key": "wrong"})
+        assert r401.status_code == 401, f"{path} expected 401 before 422, got {r401.status_code}"
+
+    # 3) Bắc phái Phu Thê không lộ đường dẫn sách non-PD trung-chau-tu-vi-dau-so-2
+    sample_ls = {"palaces": [{"name": "Phu Thê", "branch": "Tý", "branch_index": 0, "stars": [{"name": "Tử Vi", "type": "chinh"}]}]}
+    pt_out = chiem_phu_the(sample_ls)
+    pt_text = str(pt_out)
+    assert "trung-chau-tu-vi-dau-so-2" not in pt_text
+    assert "data/restored_books/" not in pt_text
+    assert "source_file" not in pt_text
+
+    # 4) Thần số không lộ docs/design/ hay data/than_so/
+    r_ts = client.post("/api/than-so/cast", json={"name": "Nguyen Van A", "birth_date": "1990-05-15"})
+    assert r_ts.status_code == 200
+    assert "docs/design/" not in r_ts.text
+    assert "data/than_so/" not in r_ts.text
+    assert '"spec"' not in r_ts.text and '"journal"' not in r_ts.text
+
+    # 5) wiki-12-tang/overview & adr0002/tan-bien-guard sạch đường dẫn nội bộ & nhãn ADR-0002
+    r_ov = client.get("/api/wiki-12-tang/overview")
+    assert r_ov.status_code == 200
+    assert "data/tu_vi/" not in r_ov.text and "docs/design/" not in r_ov.text
+    r_gd = client.get("/api/wiki-12-tang/adr0002/tan-bien-guard")
+    assert r_gd.status_code == 200
+    gd_json = r_gd.json()
+    assert "source_file" not in gd_json
+    assert gd_json.get("policy") != "ADR-0002"
+
+    # 6) trang_hoi_tu không trả cts_urn nội bộ urn:yi:repo:...
+    import engine.cross_paradigm.trang_hoi_tu as tht_mod
+
+    with (
+        patch.object(tht_mod, "_cached_cards_by_school", return_value={"tu_vi": ({"card_id": "c1", "cts_urn": "urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55", "active_statement_vi": "Thiên Cơ chủ biến động mềm."},)}),
+        patch("engine.yi_wiki.strata12.route_progressive_reading", return_value={"tier1_cards": [{"card_id": "c1", "cts_urn": "urn:yi:repo:docs/design/TU-HOA-THEO-SACH.md:L21-L55", "active_statement_vi": "Thiên Cơ chủ biến động mềm."}]}),
+    ):
+        cits = tht_mod._pull_citations("tu_vi", {}, limit=3)
+    assert len(cits) == 1
+    assert cits[0]["cts_urn"] is None

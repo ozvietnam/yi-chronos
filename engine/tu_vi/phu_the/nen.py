@@ -265,7 +265,12 @@ def chiem_phu_the(
         # Vị trí cụ thể — personalize: filter conditional keys
         vi_tri = star_data.get("vi_tri", {})
         if pair_key and pair_key in vi_tri:
-            vi_tri_data = vi_tri[pair_key]
+            raw_vi_tri = vi_tri[pair_key]
+            vi_tri_data = dict(raw_vi_tri) if isinstance(raw_vi_tri, dict) else raw_vi_tri
+            if isinstance(vi_tri_data, dict):
+                src_v = str(vi_tri_data.get("source") or "")
+                if "data/restored_books/" in src_v or "trung-chau-tu-vi-dau-so-2" in src_v:
+                    vi_tri_data["source"] = "Trung Châu Tử Vi Đẩu Số — tư liệu đối chiếu học thuật"
             try:
                 from .dieu_kien import personalize_vi_tri_paradigm
                 personalized = personalize_vi_tri_paradigm(
@@ -282,7 +287,6 @@ def chiem_phu_the(
                 "citation": {
                     "book": "Trung Châu Tử Vi Đẩu Số 2 — Vương Đình Chi",
                     "section": f"§5.3 · Chính tinh {star} tại {branch}",
-                    "source_file": "data/restored_books/trung-chau-tu-vi-dau-so-2/content.md",
                 },
             }
 
@@ -334,7 +338,12 @@ def chiem_phu_the(
         ),
         "thay_to_su": seed.get("_meta", {}).get("thay_to_su", []),
         "school": paradigm_school,
-        "source": seed.get("_meta", {}).get("source", ""),
+        "source": (
+            "Tổng hợp trường phái Bắc phái Trung Châu (Vương Đình Chi)"
+            if "data/restored_books/" in str(seed.get("_meta", {}).get("source", ""))
+            or "trung-chau-tu-vi-dau-so-2" in str(seed.get("_meta", {}).get("source", ""))
+            else seed.get("_meta", {}).get("source", "")
+        ),
     }
 
 

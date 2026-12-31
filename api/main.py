@@ -3555,7 +3555,19 @@ def ai_council_critique_resolve(
 # ─── YI-Hermes endpoints (separate namespace from user's Mac Hermes) ────────
 
 
-@app.post("/api/yi-hermes/chat")
+def _dep_require_owner(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
+    import api.auth
+    return api.auth.require_owner(request)
+
+
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
+    import api.auth
+    return api.auth.require_user(request)
+
+
+@app.post("/api/yi-hermes/chat", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_chat(req: YiHermesChatRequest, http_request: Request) -> dict:
     """Send a message to YI-Hermes — multi-turn chat. Login required."""
     from api.auth import require_user
@@ -3824,18 +3836,6 @@ class _CommanderReq(BaseModel):
     question: str
 
 
-def _dep_require_owner(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_owner (vd fixture as_owner) có hiệu lực.
-    import api.auth
-    return api.auth.require_owner(request)
-
-
-def _dep_require_user(request: Request) -> dict:
-    # Import cục bộ module để monkeypatch api.auth.require_user có hiệu lực trước kiểm tra Pydantic.
-    import api.auth
-    return api.auth.require_user(request)
-
-
 @app.get("/api/admin/hermes/roster")
 def admin_hermes_roster(request: Request) -> dict:
     from api.auth import require_owner
@@ -3945,7 +3945,7 @@ def admin_hermes_master_review(req: _MasterReviewReq, request: Request) -> dict:
                                              tags=req.tags, max_workers=8)}
 
 
-@app.get("/api/yi-hermes/modules")
+@app.get("/api/yi-hermes/modules", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_modules() -> dict:
     """List all modules YI-Hermes knows about."""
     from engine.yi_hermes import get_librarian
@@ -4000,7 +4000,7 @@ def yi_hermes_glossary_get(term_vi: str) -> dict:
     return {"status": "ok", "term": t.to_dict()}
 
 
-@app.put("/api/yi-hermes/glossary/term/{term_vi}")
+@app.put("/api/yi-hermes/glossary/term/{term_vi}", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_glossary_upsert(term_vi: str, req: YiHermesGlossaryUpsertRequest, http_request: Request) -> dict:
     """Add or update a glossary term. Owner-only."""
     from api.auth import require_owner
@@ -4109,7 +4109,7 @@ def yi_hermes_memory_add_fact(user_id: str, req: YiHermesFactAddRequest, request
     return {"status": "ok", "fact_id": fact_id}
 
 
-@app.delete("/api/yi-hermes/memory/facts/{fact_id}")
+@app.delete("/api/yi-hermes/memory/facts/{fact_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_memory_delete_fact(fact_id: int, request: Request) -> dict:
     """Delete a memory fact. Owner-only (we don't have fact→user mapping
     cheaply here; restrict to owner)."""
@@ -4148,7 +4148,7 @@ def yi_hermes_memory_add_summary(user_id: str, req: YiHermesSummaryAddRequest, r
     return {"status": "ok", "summary_id": sid}
 
 
-@app.get("/api/yi-hermes/memory/{user_id}/search")
+@app.get("/api/yi-hermes/memory/{user_id}/search", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_search(user_id: str, q: str, request: Request, limit: int = 5) -> dict:
     """FTS search past summaries. Self-or-owner only."""
     from engine.yi_hermes import search_summaries
@@ -4222,7 +4222,7 @@ def yi_hermes_get_manifest(request: Request) -> dict:
     }
 
 
-@app.put("/api/yi-hermes/context/manifest")
+@app.put("/api/yi-hermes/context/manifest", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_update_manifest(req: YiHermesContentUpdateRequest, request: Request) -> dict:
     """Overwrite project manifest. Hermes reloads automatically. Owner-only —
     previously anyone could PUT and wipe the project manifest file."""
@@ -4259,7 +4259,7 @@ def yi_hermes_get_founder(request: Request) -> dict:
     }
 
 
-@app.put("/api/yi-hermes/context/founder")
+@app.put("/api/yi-hermes/context/founder", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_update_founder(req: YiHermesContentUpdateRequest, request: Request) -> dict:
     """Overwrite founder profile. Hermes reloads automatically.
 
