@@ -64,11 +64,13 @@ data/
 !data/restored_books/nhan-tuong-le-ky-khuc-le-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-montaigne-1877-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-luan-ngu-huong-dang-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-luan-ngu-hoc-nhi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-bacon-1909-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-tan-tam-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-marcus-aurelius-1876-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-thieu-nghi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-epictetus-1877-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-emerson-1908-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-tri-y-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-seneca-1889-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-nho-hanh-pd/index_12_tang.json
@@ -229,6 +231,7 @@ data/published/*
 !data/published/nhan-tuong-cicero-1892-v1.0.pdf
 !data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf
 !data/published/nhan-tuong-duchenne-1862-v1.0.pdf
+!data/published/nhan-tuong-emerson-1908-v1.0.pdf
 !data/published/nhan-tuong-epictetus-1877-v1.0.pdf
 !data/published/nhan-tuong-francis-warner-1885-v1.0.pdf
 !data/published/nhan-tuong-helmholtz-1895-v1.0.pdf
@@ -246,6 +249,7 @@ data/published/*
 !data/published/nhan-tuong-le-ky-trung-dung-v1.0.pdf
 !data/published/nhan-tuong-le-ky-tri-y-v1.0.pdf
 !data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf
+!data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf
 !data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-hoc-nhi-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Học Nhi Đệ Nhất (Luận Ngữ) về cảnh giác lời khéo sắc giả, tự soi mỗi ngày, năm đức ôn–lương–cung–kiệm–nhượng và không vội đánh giá người khác.",
+  "monographs": [
+    {
+      "slug": "xueer-01-hoc-va-thuc-hanh-deu-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Học và ôn luyện thường xuyên sinh niềm vui nhẹ",
+      "title_zh": "一之一 · 學而時習之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "學而時習之",
+      "summary_vi": "Câu mở đầu trọn bộ Luận Ngữ không bàn quyền thế hay ngoại hình mà nói về niềm vui lắng dịu khi thực hành đều đặn điều đã học. Sự an ổn ấy lan tỏa tự nhiên ra ánh mắt và Khí sắc mà chẳng cần gồng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét qua ảnh tĩnh đều bỏ lỡ quá trình rèn giũa bền bỉ đằng sau con người ấy.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "xueer-02-loi-kheo-ve-mat-lam-bo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Lời nói hoa mỹ và nét mặt lấy lòng dễ che tâm thật",
+      "title_zh": "一之三 · 巧言令色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "巧言令色，鮮矣仁",
+      "summary_vi": "Đây là lời cảnh báo ngắn gọn nhất chống lại lối chấm điểm dựa trên nụ cười khéo hay giọng nói ngọt. Khi đánh giá người qua Âm chủ liễm (音主斂), điều cần lắng nghe là sự trung thực giản dị thay vì nét mặt trình diễn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ngược lại, người ít cười hoặc vụng nói không hề đồng nghĩa với thiếu lòng nhân hậu.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "xueer-03-ba-lan-tu-soi-moi-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mỗi ngày ba lần tự soi lại chính mình",
+      "title_zh": "一之四 · 吾日三省吾身",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "吾日三省吾身",
+      "summary_vi": "Tăng Tử giữ thói quen tự rà cuối ngày trên ba trục: làm việc cho người có tận tâm chưa, giao tiếp bạn bè có giữ tín chưa và điều học được đã thực hành chưa — đưa trọng tâm quan sát về tầng Tâm & Ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tự soi để sửa nhẹ nhàng từng việc nhỏ, tuyệt đối không biến thành tự trách căng thẳng.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "xueer-04-diem-dam-giu-tin-va-sua-loi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Vững vàng, trọng chữ tín và sẵn sàng sửa sai",
+      "title_zh": "一之八 · 君子不重則不威",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子不重則不威",
+      "summary_vi": "Bản lĩnh vững vàng (trọng) nuôi dưỡng Thần cốt (神骨) điềm đạm đáng tin. Thiên sách cũng nhắc ngay sau đó: lấy trung tín làm gốc và có lỗi thì đừng ngại sửa — sự cởi mở chỉnh mình mới là vẻ đẹp bền lâu nhất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự trầm tĩnh không phải lạnh lùng; luôn giữ lòng ấm áp khi giao tiếp cùng người quanh mình.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "xueer-05-nam-duc-tao-phong-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Năm đức ôn–lương–cung–kiệm–nhượng",
+      "title_zh": "一之十 · 溫良恭儉讓",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "溫、良、恭、儉、讓",
+      "summary_vi": "Học trò mô tả phong thái của Khổng Tử không bằng dáng mũi hay vầng trán mà bằng đúng năm nét Tình thái (情態): dịu ấm, chân thành, tôn trọng, tiết độ và nhường nhịn — chất liệu cốt lõi giúp mọi cuộc gặp trở nên dễ chịu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không ép buộc ai rập khuôn cùng một cách biểu lộ; năm đức có thể hiện ra ở nhiều sắc thái.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    },
+    {
+      "slug": "xueer-06-lo-minh-nhin-voi-nguoi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Không lo người chưa hiểu mình, chỉ lo mình nhìn vội người",
+      "title_zh": "一之十六 · 患不知人",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12807585",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "不患人之不己知，患不知人也",
+      "summary_vi": "Lời khép lại thiên đầu tiên cũng khép trọn cột mốc 60 ấn phẩm: đừng nóng lòng đòi người khác phải đánh giá đúng mình ngay từ cái nhìn đầu; hãy rèn sự kiên nhẫn và khiêm tốn để khỏi phán xét vội người bên cạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Học Nhi Đệ Nhất, zh.wikisource.org). Chỉ dùng để tự soi mỗi ngày, nuôi năm đức ôn–lương–cung–kiệm–nhượng và giữ sự trung thực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi bài đọc cổ học chỉ mang tính tự tham khảo văn hóa, không dùng để định đoạt số phận.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (~TK VI–V TCN · zh.wikisource.org)",
+        "authors_vi": "Khổng Tử & môn đệ (Luận Ngữ · Thiên Học Nhi Đệ Nhất)",
+        "foundational_axioms_vi": "Lời hoa mỹ và vẻ mặt làm bộ không thay thế được lòng chân thành; năm đức ôn–lương–cung–kiệm–nhượng và thói quen tự soi mỗi ngày dựng nên phong thái bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ ngoài khéo léo hoặc vội vàng trách người khi chưa hiểu rõ."
+      }
+    }
+  ]
+}

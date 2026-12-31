@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-emerson-1908-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Conduct of Life (Ralph Waldo Emerson, 1908) về ánh mắt giao tiếp, làm chủ lời nói, sức mạnh tĩnh lặng và lòng tử tế làm sáng khí sắc.",
+  "monographs": [
+    {
+      "slug": "emerson-01-anh-mat-doi-thoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Đôi mắt trò chuyện nhiều không kém lời nói",
+      "title_zh": "Behavior — Eyes converse",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The eyes of men converse as much as their tongues",
+      "summary_vi": "Emerson nhận xét ánh mắt có một ngôn ngữ chung không cần từ điển — nhưng chính vì ánh mắt phản chiếu nhanh cảm xúc thoáng qua nên cần lắng nghe trong bối cảnh trò chuyện trọn vẹn thay vì cắt lấy một khoảnh khắc đơn lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng một cái liếc mắt thoáng qua để kết luận gian dối hay thái độ ác ý.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    },
+    {
+      "slug": "emerson-02-lam-chu-loi-noi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Làm chủ trọn vẹn lời nói của chính mình",
+      "title_zh": "Behavior — King over your word",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "king over your word",
+      "summary_vi": "Nối liền với lời dạy chủ trung tín của Luận Ngữ · Học Nhi, Emerson nhắc người trưởng thành cần làm chủ phát ngôn — không dễ dãi hứa suông, không buông lời vội vàng. Đây là nền tảng Âm chủ liễm (音主斂) giữ uy tín dài lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói thẳng giản dị đáng quý hơn nhiều so với lời khen ngọt thiếu hành động.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    },
+    {
+      "slug": "emerson-03-suc-manh-trong-tinh-lang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Mọi cử chỉ vững vàng đều toát sức mạnh đang nghỉ",
+      "title_zh": "Behavior — Power at rest",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "every gesture and action shall indicate power at rest",
+      "summary_vi": "Sự chững chạc thật sự không nằm ở cử động ồn ào hay nét mặt căng thẳng mà ở cảm giác bình yên tích lũy bên trong — đúng bản chất Thần cốt (神骨) khi tâm vững và vai thả lỏng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không đồng nhất sự ít biểu cảm hay trầm tính bẩm sinh với sự lạnh lùng.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    },
+    {
+      "slug": "emerson-04-uoc-muon-gieo-niem-vui",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Không gì làm sáng khí sắc bằng ước muốn gieo niềm vui",
+      "title_zh": "Behavior — Beautifier of complexion",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "There is no beautifier of complexion, or form, or behaviour, like the wish to scatter joy and not pain around us.",
+      "summary_vi": "Đây là câu kết tinh đẹp bậc nhất của toàn bộ chuỗi 60 ấn phẩm Đông–Tây: chẳng có phép tô điểm nào làm tươi sáng khí sắc, dáng vẻ và cử chỉ bằng mong muốn chân thành mang lại niềm vui thay vì nỗi đau cho người quanh mình — đúng tinh thần Tâm chuyển Tướng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lòng tử tế vẫn cần đi kèm ranh giới rõ ràng và sự tôn trọng chính sức khỏe của bản thân.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    },
+    {
+      "slug": "emerson-05-le-do-la-cach-song-vui",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lễ độ là cách làm việc thuận hòa lặp thành thói quen",
+      "title_zh": "Behavior — Happy ways",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Manners are the happy ways of doing things",
+      "summary_vi": "Với Emerson, phép lịch sự không phải mặt nạ hình thức mà là những cách cư xử dịu dàng giúp sinh hoạt chung bớt va chạm — từng cử chỉ nhỏ lặp lại lâu ngày hóa thành nếp sống nhẹ nhàng và bền vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Phép lịch sự khác hẳn sự khép nép giả tạo; sự chân thật vẫn luôn đứng trên hình thức.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    },
+    {
+      "slug": "emerson-06-guong-mat-sang-tu-tri-tue",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Gương mặt tươi sáng và tỉnh táo là quả ngọt của rèn luyện",
+      "title_zh": "Behavior — End of culture",
+      "primary_source_url": "https://archive.org/details/conductoflifenat00emer",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A cheerful, intelligent face is the end of culture",
+      "summary_vi": "Khép lại cột mốc 60 ấn phẩm (30 Đông · 30 Tây), câu viết của Emerson nối trọn vòng tròn từ Linh Khu đến tâm lý học hiện đại: vẻ sáng sủa đáng mến không phải món quà định mệnh lúc sinh ra mà là kết quả tự nhiên của học hỏi, rèn luyện và lòng nhân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học văn hóa phạm vi công cộng (Ralph Waldo Emerson, bản in 1908, Internet Archive). Chỉ dùng để tự quán sát nếp ứng xử dịu dàng, giữ trọn lời hứa và nuôi lòng tử tế — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bản đọc này chỉ phục vụ nghiên cứu văn hóa và tự quán sát; không phán số mệnh hay bệnh tật.",
+      "author_context": {
+        "era_vi": "Mỹ thế kỷ XIX (bản in London, 1908 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Ralph Waldo Emerson (The Conduct of Life — Behavior)",
+        "foundational_axioms_vi": "Ánh mắt và nếp ứng xử nói lên nhiều điều hơn lời hoa mỹ; không gì làm sáng khí sắc bằng ước muốn gieo niềm vui cho người quanh mình.",
+        "polemical_target_vi": "Vẻ đẹp trau chuốt bề mặt tách rời lòng chân thành và sự giữ lời."
+      }
+    }
+  ]
+}
