@@ -5,6 +5,8 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+import pytest
+
 from engine.than_so.name_calculator import letter_value
 from scripts.tu_vi_lab import kiem_dinh_bang_tan_suat_1_9 as mod
 
@@ -96,3 +98,35 @@ def test_build_baseline_report_on_repo_corpus_and_monte_carlo_determinism() -> N
     md = mod.format_markdown(r1)
     assert "| 5 | ENW |" in md
     assert "cỡ mẫu tối thiểu" in md
+
+
+def test_edge_validation_guards_dot248() -> None:
+    u9 = mod.uniform_1_9_probs()
+    bad_obs = {d: (-1 if d == 1 else 10) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.chi_square_goodness_of_fit(bad_obs, u9)
+    # Ca âm triệt tiêu dương (tổng = 0) vẫn phải báo đúng lỗi số âm.
+    bad_cancel_obs = {d: (-10 if d == 1 else (10 if d == 2 else 0)) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.chi_square_goodness_of_fit(bad_cancel_obs, u9)
+
+    q_zero = {d: (0.0 if d == 9 else 1.0 / 8.0) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="D_KL"):
+        mod.kl_divergence_nats(u9, q_zero)
+    p_neg = {d: (-0.1 if d == 1 else 1.1 / 8.0) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.kl_divergence_nats(p_neg, u9)
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.kl_divergence_nats(u9, p_neg)
+
+    bad_neg_p = {d: (-0.1 if d == 1 else 1.1 / 8.0) for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="không được âm"):
+        mod.simulate_naive_flag_rates(bad_neg_p, length=5, trials=10, seed=1)
+
+    bad_sum_p = {d: 0.2 for d in mod.DIGITS}
+    with pytest.raises(ValueError, match="Tổng digit_probs"):
+        mod.simulate_naive_flag_rates(bad_sum_p, length=5, trials=10, seed=1)
+
+    # Xác nhận mô hình tie-inclusive: tổng dominant_rate_by_digit > 1,0 do đồng hạng (1.765 ở seed=7).
+    mc = mod.simulate_naive_flag_rates(u9, length=9, trials=200, seed=7)
+    assert sum(mc["dominant_rate_by_digit"].values()) > 1.0

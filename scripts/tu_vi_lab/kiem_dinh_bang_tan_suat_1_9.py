@@ -236,6 +236,10 @@ def chi_square_goodness_of_fit(
     expected_probs: Mapping[int, float],
 ) -> dict[str, object]:
     """Kiểm định độ phù hợp chi-bình phương trên 9 chữ số ``1..9``."""
+    obs_vals = {d: float(observed.get(d, 0)) for d in DIGITS}
+    for d in DIGITS:
+        if obs_vals[d] < 0.0:
+            raise ValueError(f"Số quan sát của chữ số {d} không được âm (nhận {obs_vals[d]}).")
     n = sum(int(observed.get(d, 0)) for d in DIGITS)
     if n <= 0:
         raise ValueError("Tổng quan sát phải > 0.")
@@ -245,7 +249,7 @@ def chi_square_goodness_of_fit(
     chi2 = 0.0
     residuals: dict[str, float] = {}
     for d in DIGITS:
-        obs = float(observed.get(d, 0))
+        obs = obs_vals[d]
         exp = n * float(expected_probs[d])
         if exp <= 0.0:
             raise ValueError(f"Xác suất kỳ vọng của chữ số {d} phải > 0.")
@@ -270,7 +274,13 @@ def kl_divergence_nats(p: Mapping[int, float], q: Mapping[int, float]) -> float:
     """Phân kỳ Kullback–Leibler D_KL(p || q) tính bằng nats."""
     total = 0.0
     for d in DIGITS:
+        if p[d] < 0.0 or q[d] < 0.0:
+            raise ValueError(f"Xác suất tại chữ số {d} không được âm.")
         if p[d] > 0.0:
+            if q[d] <= 0.0:
+                raise ValueError(
+                    f"Không xác định D_KL khi p[{d}] > 0 nhưng q[{d}] == 0."
+                )
             total += p[d] * math.log(p[d] / q[d])
     return total
 
@@ -279,7 +289,7 @@ def min_sample_size_for_alpha_05(
     actual_probs: Mapping[int, float],
     null_probs: Mapping[int, float],
 ) -> int | None:
-    """Cỡ mẫu tối thiểu N để giá trị chi-bình phương kỳ vọng >= 15,5073 (df=8, alpha=0,05)."""
+    """Cỡ mẫu tối thiểu N để tham số lệch tâm lambda = chi2(N*p, N*q) >= 15,5073 (df=8, alpha=0,05)."""
     effect = sum(
         (actual_probs[d] - null_probs[d]) ** 2 / null_probs[d] for d in DIGITS
     )
@@ -294,9 +304,20 @@ def simulate_naive_flag_rates(
     trials: int = 5000,
     seed: int = 20270101,
 ) -> dict[str, object]:
-    """Mô phỏng tên ngẫu nhiên thuần xác suất để đo tỷ lệ cờ 'thiếu'/'trội' giả so với L/9."""
+    """Mô phỏng tên ngẫu nhiên thuần xác suất để đo tỷ lệ cờ 'thiếu'/'trội' giả so với L/9.
+
+    Ghi chú: ``dominant_rate_by_digit`` tính cả trường hợp đồng hạng cao nhất
+    (``cnt == max_c``) nên tổng xác suất qua 9 chữ số có thể vượt 100%.
+    """
     if length <= 0 or trials <= 0:
         raise ValueError("length và trials phải > 0.")
+    for d in DIGITS:
+        p_d = float(digit_probs[d])
+        if p_d < 0.0:
+            raise ValueError(f"Xác suất chữ số {d} không được âm (nhận {p_d}).")
+    total_p = sum(float(digit_probs[d]) for d in DIGITS)
+    if not math.isclose(total_p, 1.0, rel_tol=1e-9, abs_tol=1e-9):
+        raise ValueError(f"Tổng digit_probs phải = 1,0 (nhận {total_p}).")
     rng = random.Random(seed)
     cdf: list[float] = []
     acc = 0.0
