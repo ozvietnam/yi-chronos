@@ -63,8 +63,10 @@ def test_sanitize_public_text_strips_real_leak_templates() -> None:
 
 
 def test_star_profiles_and_ngu_hanh_nen_clean() -> None:
+    from fastapi import Request, Response
+
     assert not [s for s in _walk_strings(vong_sinh_khac()) if FORBIDDEN.search(s)]
-    data = tu_vi_star_profiles()
+    data = tu_vi_star_profiles(Request(scope={"type": "http", "headers": []}), Response())
     hits = [s for s in _walk_strings(data) if FORBIDDEN.search(s)]
     assert not hits, f"star-profiles còn rò: {hits[:5]}"
 

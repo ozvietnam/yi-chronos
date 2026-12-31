@@ -71,10 +71,10 @@ def doc_phuc_duc(ls: dict) -> dict:
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,
         "goc_dan_gian_viet": {
-            "noi_dung": "Phú nôm VN (Tử Vi Áo Bí – Việt Viêm Tử) cho rằng cung Phúc Đức liên hệ PHẦN MỘ ông cha "
-                        "(phúc ấm tổ tiên, phong thủy mộ phần). Vũ Tài Lục lưu ý: Trần Đoàn (Toàn Thư) KHÔNG nói "
-                        "tới liên hệ này — nên xem là góc dân gian Việt bổ sung, không phải gốc cổ.",
-            "nguon": "Việt Viêm Tử – Tử Vi Áo Bí, tr.86 (góc nhìn dân gian Việt)",
+            "noi_dung": "Một số dị bản phú nôm dân gian Việt liên hệ cung Phúc Đức với phần mộ tổ tiên "
+                        "(phúc ấm, phong thủy mộ phần). Bản cổ văn Tử Vi Đẩu Số Toàn Thư KHÔNG nêu "
+                        "liên hệ này — chỉ nên xem là góc nhìn dân gian bổ sung, không phải gốc cổ.",
+            "nguon": "Phú nôm dân gian Việt — cung Phúc Đức (góc nhìn dân gian Việt, ngoài gốc Toàn Thư)",
         },
         "paradigm": "Đọc đồng dạng, không đoán định. Phúc Đức = nơi quan sát phúc phận và đức tổ tiên, để tu dưỡng, không phán giàu nghèo.",
     }
@@ -92,10 +92,10 @@ def doc_no_boc(ls: dict) -> dict:
         "chi": chi, "chinh_tinh": [_SAO_VI.get(s, s) for s in sao],
         "luan_co_van": luan,
         "goc_dan_gian_viet": {
-            "noi_dung": "Phú nôm VN cho rằng cung Nô Bộc liên quan cả cuộc sống LỨA ĐÔI: Đào Hồng/Phụ Bật ở Nô → "
-                        "chính thê thứ thiếp; Hóa Quyền ở Nô → vợ lẽ cướp quyền chính thê. Toàn Thư KHÔNG nói liên "
-                        "quan này — góc dân gian Việt bổ sung.",
-            "nguon": "Phú nôm tiền nhân Việt, tr.89 (góc nhìn dân gian Việt)",
+            "noi_dung": "Một số dị bản phú nôm dân gian Việt liên hệ cung Nô Bộc với chuyện lứa đôi "
+                        "(Đào Hồng/Phụ Bật, Hóa Quyền). Bản cổ văn Tử Vi Đẩu Số Toàn Thư KHÔNG nêu liên "
+                        "quan này — chỉ nên xem là góc nhìn dân gian bổ sung.",
+            "nguon": "Phú nôm dân gian Việt — cung Nô Bộc (góc nhìn dân gian Việt, ngoài gốc Toàn Thư)",
         },
         "paradigm": "Đọc đồng dạng, không đoán định. Nô Bộc = quan sát quan hệ bạn bè, cộng sự và đối tác (theo góc dân gian Việt: cả lứa đôi) để ứng xử, không phán định.",
     }

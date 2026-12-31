@@ -199,7 +199,10 @@ const verdictVi = computed(() => {
   gap: 5px;
 }
 .fre-chip {
-  padding: 4px 9px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);

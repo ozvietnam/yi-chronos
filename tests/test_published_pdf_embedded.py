@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 82 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 94 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -46,6 +46,7 @@ _EXPECTED_PDFS = (
     "ngu-hanh-dai-nghia-v1.0.pdf",
     "nhan-tuong-alexander-bain-1859-v1.0.pdf",
     "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
+    "nhan-tuong-carpenter-1881-v1.0.pdf",
     "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
     "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
     "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
@@ -57,6 +58,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
     "nhan-tuong-le-ky-nhac-ky-v1.0.pdf",
     "nhan-tuong-le-ky-ngoc-tao-v1.0.pdf",
+    "nhan-tuong-le-ky-trung-dung-v1.0.pdf",
     "nhan-tuong-luan-ngu-thai-ba-v1.0.pdf",
     "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
@@ -70,6 +72,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf",
     "nhan-tuong-ribot-1897-v1.0.pdf",
     "nhan-tuong-scripture-1902-v1.0.pdf",
+    "nhan-tuong-sherrington-1906-v1.0.pdf",
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "nhan-tuong-titchener-1896-v1.0.pdf",
     "nhan-tuong-trang-tu-duc-sung-phu-v1.0.pdf",
@@ -217,7 +220,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 91
+    assert len(_EXPECTED_PDFS) == 94
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore

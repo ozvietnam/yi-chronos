@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-carpenter-1881-pd",
+  "title_vi": "William B. Carpenter (1881) · Sinh Lý Tinh Thần",
+  "title_orig": "Principles of Mental Physiology (London, 1881)",
+  "author": "William Benjamin Carpenter (1813–1885 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-carpenter-1881-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/b28068026"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 197275,
+  "chars": 6889
+}
