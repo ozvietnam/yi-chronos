@@ -260,6 +260,28 @@ const BRIDGES = [
     westView: "Trở về khoảng lặng nội tâm qua hai nhịp thở êm, giữ vững trước sóng ồn và xét giá trị thật xuyên qua lớp vỏ.",
     action: "Mỗi sáng mở cửa đón ánh sáng tự nhiên 5 phút và chọn một suy nghĩ xây dựng để nuôi suốt buổi đầu ngày.",
   },
+  {
+    id: "restraint-speech",
+    short: "Điềm đạm & Tự chủ",
+    eastSource: "Lễ Ký · Thiếu Nghi",
+    eastQuote: "“Không suy đoán điều chưa xảy ra; vẻ đẹp của lời nói nằm ở sự điềm đạm, ngay ngắn và tôn trọng ranh giới.”",
+    eastView: "Đừng tự gieo nghi kỵ bằng thái độ phòng thủ, cũng tránh soi chuyện riêng tư hay bới lại lỗi cũ khi giao tiếp.",
+    westSource: "Epictetus (Long dịch, 1877)",
+    westQuote: "“Có những việc nằm trong tầm chủ động của ta và có những việc không; hãy giữ im lặng lắng nghe và chỉ nói gọn điều cần thiết.”",
+    westView: "Nhận diện lỗi nhỏ để lòng nhẹ nhõm, rèn thói quen qua việc đều đặn mỗi ngày và cầm sự việc bằng quai chịu được.",
+    action: "Khi gặp chuyện bất ý, tách riêng một việc nằm trong tay mình rồi dành hai nhịp lắng nghe trước khi trả lời ngắn gọn.",
+  },
+  {
+    id: "calm-delay",
+    short: "Tâm thân & Khoảng lặng",
+    eastSource: "Lễ Ký · Tri Y",
+    eastQuote: "“Lòng thuận tâm yên thì thân tự an; tâm và thân nương tựa hai chiều, lời nói phải có thực chất và cân nhắc điểm cuối.”",
+    eastView: "Giữ trọn lời hứa và phong thái đĩnh đạc là cách nuôi dưỡng song song cả nội tâm lẫn sức bền cơ thể.",
+    westSource: "Seneca (Stewart dịch, 1889)",
+    westQuote: "“Liều thuốc lớn nhất cho cơn giận là sự trì hoãn; hãy giữ nét mặt êm ả trước ồn ào và tự rà lại cả ngày trước giờ ngủ.”",
+    westView: "Luân phiên giữa tĩnh lặng và giao tiếp lành mạnh để tìm lại sự yên ổn bên trong thay vì chạy theo biến động ngoài.",
+    action: "Mỗi tối trước khi ngủ, dành hai phút rà lại một câu nói cần giữ mềm hơn và thả lỏng vai trước khi khép mắt.",
+  },
 ];
 
 const selectedId = ref("fold");

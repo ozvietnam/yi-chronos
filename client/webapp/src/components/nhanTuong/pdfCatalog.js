@@ -1,4 +1,4 @@
-// Danh mục tường minh 46 ấn phẩm PDF cổ điển công cộng (23 Á Đông · 23 Phương Tây).
+// Danh mục tường minh 50 ấn phẩm PDF cổ điển công cộng (25 Á Đông · 25 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -275,5 +275,29 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Marcus Aurelius (1876)",
     "sub": "8 tr A5 · Nếp nghĩ nhuộm thần thái & chỉnh tâm trước mặt"
+  },
+  {
+    "id": "nhan-tuong-le-ky-thieu-nghi-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Thiếu Nghi",
+    "sub": "8 tr A5 · Không suy đoán điều chưa tới & lời nói điềm đạm"
+  },
+  {
+    "id": "nhan-tuong-epictetus-1877-pd",
+    "tradition": "tay",
+    "title": "Epictetus · Tự Chủ (1877)",
+    "sub": "8 tr A5 · Rạch ròi tầm chủ động, lắng nghe & nói gọn"
+  },
+  {
+    "id": "nhan-tuong-le-ky-tri-y-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Tri Y",
+    "sub": "8 tr A5 · Tâm thân nương tựa hai chiều & lời có thực chất"
+  },
+  {
+    "id": "nhan-tuong-seneca-1889-pd",
+    "tradition": "tay",
+    "title": "Seneca · Tâm An (1889)",
+    "sub": "8 tr A5 · Trì hoãn cơn giận, giữ nét êm & tự rà cuối ngày"
   }
 ];
