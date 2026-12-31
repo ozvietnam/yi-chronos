@@ -149,6 +149,17 @@ const BRIDGES = [
     westView: "Đo thực nghiệm hai kiểu thở bụng–ngực, âm sắc đa tầng và ảnh hưởng của mệt mỏi tới nhịp phát âm.",
     action: "Trước cuộc trò chuyện quan trọng, dừng một nhịp thở bụng chậm và chừa khoảng lặng ngắn giữa các ý để lời nói sáng rõ.",
   },
+  {
+    id: "nine-demeanors-physiology",
+    short: "Cửu dung & Sinh lý cảm xúc",
+    eastSource: "Lễ Ký · Ngọc Tảo (Cửu dung)",
+    eastQuote: "“Chân vững, tay cung kính, mắt đoan chính, miệng nghỉ êm, giọng tĩnh, đầu ngay, hơi nghiêm, đứng đĩnh, sắc trang — ở nhà ôn hòa.”",
+    eastView: "Rèn tác phong theo lựa chọn tự thân và giữ sắc diện dịu trong như ngọc nhờ giấc ngủ và hơi thở đầy đặn.",
+    westSource: "Angelo Mosso (Turin / London, 1896)",
+    westQuote: "“Vi mạch da mặt nhạy hơn bất kỳ vùng nào khác; cảm xúc phản chiếu rõ nhất trên cả cơ mặt lẫn nhịp thở.”",
+    westView: "Giải thích co mạch khi giật mình, mối liên hệ gần gũi giữa mắt và thần kinh, cùng ảnh hưởng của giấc ngủ tới hơi thở.",
+    action: "Mỗi sáng thả lỏng vai 30 giây, nhìn ngang dịu nhẹ và thở chậm 3 nhịp để sắc mặt và ánh mắt phục hồi tự nhiên.",
+  },
 ];
 
 const selectedId = ref("fold");
