@@ -252,8 +252,8 @@ def sinh_khac_che_hoa_payload() -> dict:
         "khac": [[h, KHAC[h]] for h in _VONG_HANH],
         "che_hoa": [che_hoa(h, KHAC[h]) for h in _VONG_HANH],
         "than": NGU_HANH_THAN,
-        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, p108-110 "
-                 "(khớp 'Thần bí dịch tinh tượng' NXB Nhân dân Quảng Tây tr.117-118)",
+        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, tr. 108–110 "
+                 "(khớp 'Thần bí dịch tinh tượng' NXB Nhân dân Quảng Tây tr. 117–118)",
     }
 
 
