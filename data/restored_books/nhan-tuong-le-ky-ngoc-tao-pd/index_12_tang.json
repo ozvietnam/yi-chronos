@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-ngoc-tao-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Ngọc Tảo (Lễ Ký) về Cửu dung (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt), sự ôn hòa khi ở nhà, dáng đứng không nịnh bợ và ngọc sắc.",
+  "monographs": [
+    {
+      "slug": "yuzao-01-cuu-dung-tay-chan-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Chân, tay và ánh mắt đoan chính",
+      "title_zh": "玉藻 · 足容重・手容恭・目容端",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "足容重，手容恭，目容端",
+      "summary_vi": "Ba phép mở đầu trong Cửu dung kinh điển của Lễ Ký: bước chân vững vàng không hấp tấp, bàn tay gọn gàng tôn trọng, ánh mắt điềm tĩnh ngay ngắn. Đây là bản hướng dẫn quan sát cử chỉ cơ thể (Hình động) sớm và cô đọng bậc nhất của văn hóa Á Đông.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Đây là chuẩn rèn tác phong theo lựa chọn cá nhân, tuyệt đối không dùng để kỳ thị người có dáng đi hay cử chỉ khác biệt.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    },
+    {
+      "slug": "yuzao-02-mieng-tieng-dau",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Miệng nghỉ êm, giọng tĩnh và đầu ngay",
+      "title_zh": "玉藻 · 口容止・聲容静・頭容直",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "口容止，聲容静，頭容直",
+      "summary_vi": "Ba phép kế tiếp nối thẳng sang kênh Thanh âm và tư thế chụp ảnh chuẩn: miệng khép nghỉ thoải mái, giọng nói trong tĩnh không ồn ào gắt gỏng, đầu cổ giữ thẳng tự nhiên. Khi nối sang Mosso (1896) (#28), tư thế đầu cổ thả lỏng giúp hơi thở xuống sâu và cơ mặt bớt căng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Khi nghỉ ngơi hoặc quay video, nhớ giữ điện thoại ngang tầm mắt 1,5 m để tránh góc nghiêng làm méo tỷ lệ mặt.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    },
+    {
+      "slug": "yuzao-03-khi-dung-sac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hơi thở, dáng đứng và sắc mặt",
+      "title_zh": "玉藻 · 氣容肅・立容德・色容莊",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "氣容肅，立容德，色容莊",
+      "summary_vi": "Ba phép khép lại Cửu dung quy tụ trọn ba tầng Khí · Thần · Tâm: hơi thở gọn đều không hổn hển, dáng đứng hiền hòa đĩnh đạc, sắc diện chừng mực. Nhịp thở sâu chính là cầu nối sinh lý trực tiếp sang bài tập thở 4–4–6 và các thí nghiệm hô hấp của Angelo Mosso (1896) (#28).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Sắc mặt thay đổi liên tục theo ánh sáng phòng, nhiệt độ và giấc ngủ; không đánh đồng sắc diện nhợt nhất thời với sự thiếu tự tin.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    },
+    {
+      "slug": "yuzao-04-o-nha-on-hoa",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Ở nơi riêng tư vẫn giữ sự ôn hòa",
+      "title_zh": "玉藻 · 燕居告温温",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "燕居告温温",
+      "summary_vi": "Một nét tinh tế tránh lối gồng mình cứng nhắc: khi trở về không gian riêng tư thân quen, Ngọc Tảo khuyên giữ vẻ ôn hòa ấm áp chứ không cần gồng theo khuôn lễ. Đối chiếu cùng Mosso (1896) (#28), sự thư giãn tự nhiên giúp mạch máu và cơ mặt phục hồi hoàn toàn sau giờ căng thẳng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Con người cần không gian để thả lỏng tự nhiên — đừng áp khuôn dáng nghiêm trang lên mọi bức ảnh đời thường.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    },
+    {
+      "slug": "yuzao-05-co-the-trong-boi-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dáng đứng ngay ngắn nhưng biết linh hoạt",
+      "title_zh": "玉藻 · 立容辨卑・頭頸必中",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "立容辨卑，毋讇，頭頸必中",
+      "summary_vi": "Câu nhắc cực kỳ hiện đại về phẩm giá và sự cân bằng: khi gặp bậc lớn hơn, có thể nhường bước khiêm nhường nhưng không nịnh bợ cúi rạp, đầu và cổ vẫn giữ ngay chính. Giữ tư thế ngay ngắn không chỉ giúp hơi thở thông thoáng mà còn giữ trọn sự tôn trọng lẫn nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Mỗi nền văn hóa có cách bày tỏ sự tôn trọng khác nhau qua ánh mắt và dáng đứng — luôn đọc kèm bối cảnh văn hóa.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    },
+    {
+      "slug": "yuzao-06-ngoc-sac-tinh-tai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sắc diện ấm sáng từ hơi thở đủ đầy",
+      "title_zh": "玉藻 · 山立・時行・玉色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12723542",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "山立，時行，盛氣顛實揚休，玉色",
+      "summary_vi": "Hình ảnh khép lại thật đẹp cho cả cặp sách thứ 14 (28/28 ấn phẩm): đứng vững như núi, bước đúng thời điểm, hơi thở đầy đặn sáng ấm nên sắc mặt dịu trong như ngọc. Hai bờ Đông–Tây gặp nhau rõ ràng: Ngọc sắc không phải mỹ phẩm hay dáng mũi bẩm sinh, mà là dấu ấn của giấc ngủ, hô hấp và tâm thế vững vàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lễ điển Á Đông phạm vi công cộng (Lễ Ký · Ngọc Tảo, zh.wikisource.org). Chỉ dùng để tự rèn tư thế, ánh mắt nghỉ ngơi, nhịp thở và sự điềm đạm khi giao tiếp — không dùng để đánh giá nhân phẩm, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một ảnh tĩnh. Thực hành 7 ngày: mỗi sáng đứng thả lỏng vai 30 giây, mắt nhìn ngang dịu nhẹ và thở chậm đều 3 nhịp trước khi bắt đầu ngày mới.",
+      "author_context": {
+        "era_vi": "Thời Tiên Tần – Tây Hán (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký (禮記 · Thiên Ngọc Tảo)",
+        "foundational_axioms_vi": "Chín phép giữ dung mạo (chân, tay, mắt, miệng, giọng, đầu, hơi thở, dáng đứng, sắc mặt) đều rèn được từ sự tỉnh thức hằng ngày.",
+        "polemical_target_vi": "Sự đóng cứng một tư thế lễ nghi mà quên mất bối cảnh sống và lòng ôn hòa tự nhiên khi ở nhà hay trò chuyện."
+      }
+    }
+  ]
+}
