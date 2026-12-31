@@ -29,12 +29,37 @@ def test_calculate_and_yi_narrative_return_422_on_bad_input() -> None:
 
 
 def test_my_vip_features_hides_cost_when_unauthenticated() -> None:
+    from unittest.mock import patch
+
     res = client.get("/api/user/my-vip-features")
     assert res.status_code == 200
     catalog = res.json()["catalog"]
     assert catalog
     for item in catalog:
         assert "cost_estimate_usd" not in item
+
+    with (
+        patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}),
+        patch("engine.subscriptions.list_user_subscriptions", return_value=[]),
+    ):
+        res_owner = client.get("/api/user/my-vip-features")
+    assert res_owner.status_code == 200
+    assert all("cost_estimate_usd" in item for item in res_owner.json()["catalog"])
+
+
+def test_yi_wiki_works_sanitizes_notes() -> None:
+    from unittest.mock import MagicMock, patch
+
+    fake_store = MagicMock()
+    fake_store.list_works.return_value = [
+        {"work_id": 9, "notes": "Tài liệu gốc cho engine `engine/ha_lac/` trong YI-CHRONOS. 608 trang, NXB Saigon 1974."}
+    ]
+    with patch("engine.yi_wiki.get_store", return_value=fake_store):
+        res = client.get("/api/yi-wiki/works")
+    assert res.status_code == 200
+    notes = res.json()["works"][0]["notes"]
+    assert "608 trang, NXB Saigon 1974." in notes
+    assert not _BAD_DEV_RE.search(notes), notes
 
 
 def test_ky_mon_wiki_has_no_paradigm_key_or_token() -> None:

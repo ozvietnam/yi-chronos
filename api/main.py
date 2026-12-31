@@ -540,7 +540,6 @@ def active_ruleset() -> dict[str, str]:
 
 @app.post("/calculate")
 def calculate(request: CalculateRequest) -> dict[str, object]:
-    from zoneinfo import ZoneInfoNotFoundError
     try:
         state = calculate_chronos_state(request.datetime_local, request.timezone)
     except (ValueError, ZoneInfoNotFoundError, OverflowError):
@@ -1249,7 +1248,6 @@ def yi_narrative(
     timezone: str = "Asia/Ho_Chi_Minh",
 ) -> dict[str, object]:
     """6-hexagram timeline narrative for the given moment (Mai Hoa NNTT)."""
-    from zoneinfo import ZoneInfoNotFoundError
     try:
         state = calculate_chronos_state(datetime_local, timezone)
     except (ValueError, ZoneInfoNotFoundError, OverflowError):
@@ -5698,7 +5696,11 @@ def yi_wiki_get_author(author_id: int) -> dict:
             "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
             "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
         },
-        "works": s.list_works(author_id),
+        "works": [
+            {**w, "notes": clean_public_concept_note(w.get("notes"))}
+            if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+            for w in s.list_works(author_id)
+        ],
         "methods": s.list_methods(author_id),
         "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
@@ -5707,7 +5709,13 @@ def yi_wiki_get_author(author_id: int) -> dict:
 @app.get("/api/yi-wiki/works")
 def yi_wiki_list_works(author_id: int | None = None) -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "works": get_store().list_works(author_id)}
+    from engine.yi_wiki.store import clean_public_concept_note
+    works = [
+        {**w, "notes": clean_public_concept_note(w.get("notes"))}
+        if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+        for w in get_store().list_works(author_id)
+    ]
+    return {"status": "ok", "works": works}
 
 
 @app.get("/api/yi-wiki/methods")
