@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-scripture-1902-pd",
+  "title_vi": "Edward Scripture (1902) · Ngữ Âm Thực Nghiệm",
+  "title_orig": "The Elements of Experimental Phonetics (1902)",
+  "author": "Edward Wheeler Scripture (1864–1945 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-scripture-1902-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/elementsofexperi00scriuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 200815,
+  "chars": 7699
+}

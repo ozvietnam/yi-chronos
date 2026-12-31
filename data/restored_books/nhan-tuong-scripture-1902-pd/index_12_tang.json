@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-scripture-1902-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ The Elements of Experimental Phonetics (Edward W. Scripture, 1902) về hai kiểu thở bụng–ngực, ngữ điệu cảm xúc, âm sắc, giai điệu lời nói, nhịp nghỉ và tác động của mệt mỏi.",
+  "monographs": [
+    {
+      "slug": "scripture-01-two-types-breathing",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Hai kiểu hô hấp bụng và ngực",
+      "title_zh": "Part III · Respiratory Types",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "According to the preponderance of the diaphragm movement or the rib movement two types of breathing are distinguished, the abdominal and the costal.",
+      "summary_vi": "Scripture phân tách rõ kiểu thở bụng (ưu tiên cơ hoành) và kiểu thở ngực (ưu tiên xương sườn) trong thực nghiệm nói và hát. Khi vai thả lỏng và hơi thở xuống bụng sâu hơn, luồng hơi ổn định giúp giọng phát ra tròn rõ — đây đúng là nền sinh lý cho bài tập nhịp thở 4–4–6 và lời dạy xuất từ khí trong Luận Ngữ (#25).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Kiểu thở có thể thay đổi theo tư thế ngồi, quần áo bó sát hoặc lúc hồi hộp; không bao giờ đánh đồng nhịp thở gấp nhất thời với tính cách nóng nảy.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    },
+    {
+      "slug": "scripture-02-organic-vs-speech",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Thanh âm cảm xúc và lời nói có chủ đích",
+      "title_zh": "Part III · Origin of Vocal Movements",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the movements connected with organic life, such as breathing, coughing, crying from pain, laughing, and various forms of intonation connected directly with the emotions ; the latter originate the specific movements required in speech.",
+      "summary_vi": "Tác giả phân biệt hai lớp vận động thanh quản: lớp sinh học gắn trực tiếp cảm xúc (nhịp thở, tiếng cười, tiếng khóc, ngữ điệu tự phát) và lớp phát âm có chủ đích của ngôn ngữ. Đặt cạnh Băng Giám ch.6 và Luận Ngữ · Thái Bá (#25), cách phân lớp này giúp người nghe tách bạch cảm xúc tức thời khỏi nội dung lời nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Một tiếng ho khan hay giọng hơi khàn chỉ là tín hiệu thể chất tạm thời, không mang bất kỳ ý nghĩa đạo đức hay số mệnh nào.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    },
+    {
+      "slug": "scripture-03-timbre-complexity",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Âm sắc giọng nói là tổ hợp tinh vi",
+      "title_zh": "Part I · Voice Quality & Timbre",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Tones from the voice differ not only in timbre but also in other ways ; the puffs have very complicated forms.",
+      "summary_vi": "Tiếp nối Helmholtz (1895) (#18), Scripture chứng minh bằng bản ghi thực nghiệm rằng giọng người không thể rút gọn thành một con số cao hay trầm đơn lẻ. Mỗi luồng hơi bật qua dây thanh mang hình thái cộng hưởng phức tạp — lý giải vì sao đôi tai người có thể nhận ra độ ấm, độ trong và sự mệt mỏi của người thân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Thiết bị ghi âm điện thoại, tiếng ồn phòng và khoảng cách micro đều làm méo âm sắc rất mạnh — luôn xét điều kiện ghi trước khi nhận xét.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    },
+    {
+      "slug": "scripture-04-melody-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giai điệu giọng trầm đều và cảm xúc",
+      "title_zh": "Chapter XXXII · Melody of Speech",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The curves in Plates XII and XIII indicate a very low and even melody of speech that is varied at times for emotional expression.",
+      "summary_vi": "Bằng đồ thị đường cong cao độ thực tế, Scripture ghi nhận lời nói điềm tĩnh thường giữ một giai điệu trầm và đều đặn, chỉ nhấn biến ở vài khoảnh khắc cảm xúc thật. Đối chiếu sang Luận Ngữ (#25), đó chính là dáng vẻ của xuất từ khí, tư viễn bỉ bội — rõ ràng, êm ái và không gào gắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Người có giọng cao bẩm sinh vẫn truyền đạt rất điềm tĩnh nếu nhịp nói thong thả và biết ngắt nghỉ hợp lý.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    },
+    {
+      "slug": "scripture-05-pause-rhythm",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nhịp nghỉ là một phần của lời nói",
+      "title_zh": "Chapter XXXIII · Rhythm of Sound and Pause",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The result is a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm.",
+      "summary_vi": "Một góc nhìn tinh tế hiếm thấy trong sách cổ: giữa các âm tiết, khoảng lặng cũng tạo nên nhịp điệu lắng nghe trọn vẹn. Khi nói quá liền mạch không nghỉ, hơi ngắn dần và người nghe dễ mệt; giữ một nhịp dừng tự nhiên giúp cả người nói lẫn người nghe cùng thoải mái — đúng tinh thần thành ư nhạc (#25).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Khoảng dừng chậm khi trò chuyện thường là lúc người nói đang suy nghĩ cẩn thận, không nên vội coi là ấp úng hay thiếu tự tin.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    },
+    {
+      "slug": "scripture-06-fatigue-timing",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mệt mỏi làm trễ nhịp phát âm",
+      "title_zh": "Part IV · Rhythm & Fatigue",
+      "primary_source_url": "https://archive.org/details/elementsofexperi00scriuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Anticipations are more frequent with the young ; postponements occur mainly with the old and because of fatigue, rarely in energetic speaking.",
+      "summary_vi": "Thử nghiệm về thời điểm phát âm cho thấy sự trễ nhịp xuất hiện rõ rệt khi cơ thể mệt mỏi chứ không chỉ phản ánh năng lực hay thái độ. Khép lại cặp đôi thứ 13 (26/26 ấn phẩm: 13 Đông · 13 Tây), cả Luận Ngữ lẫn Scripture (1902) đều chỉ về một quy tắc vàng: chăm giấc ngủ, nhịp thở và khoảng nghỉ trước khi nghe hay nói điều quan trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu ngữ âm học thực nghiệm lịch sử phạm vi công cộng (Edward W. Scripture, 1902, Internet Archive). Chỉ dùng để hiểu cơ chế hơi thở, âm sắc, cao độ, nhịp nghỉ và sự mệt mỏi trong giọng nói — không thay thế chẩn đoán tai–mũi–họng hay tâm lý lâm sàng, không kết tội cảm xúc từ một đoạn thu ngắn. Thực hành 7 ngày: uống đủ nước ấm, dừng thở chậm 3 nhịp giữa buổi làm việc chiều và hạn chế kết luận khi mình hoặc người nghe đang mệt.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (New York · Yale, 1902 · Internet Archive)",
+        "authors_vi": "Edward Wheeler Scripture (1864–1945) — nhà thực nghiệm ngữ âm & tâm lý học",
+        "foundational_axioms_vi": "Giọng nói là chuyển động phối hợp giữa hơi thở bụng–ngực, dây thanh, cộng hưởng và trạng thái thần kinh — mọi biến thiên đều đo được bằng thực nghiệm.",
+        "polemical_target_vi": "Thói nghe giọng vội vàng rồi suy diễn tính cách cố định mà bỏ qua nhịp thở, âm vang và sự mệt mỏi tạm thời."
+      }
+    }
+  ]
+}
