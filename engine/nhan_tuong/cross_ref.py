@@ -74,7 +74,7 @@ def evaluate_strata12_cards(facts: dict[str, Any]) -> list[dict[str, Any]]:
     raw_cards = routed.get("tier1_cards") or []
     result: list[dict[str, Any]] = []
     for raw in raw_cards:
-        item = dict(raw)
+        item = {k: v for k, v in raw.items() if k != "replaces_legacy_atom_ids"}
         cid = str(item.get("card_id") or "")
         meta = _CLASSIC_FRIENDLY_META.get(cid)
         item["title_vi"] = meta[0] if meta else "Cổ tịch đối chiếu"

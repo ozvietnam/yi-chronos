@@ -43,7 +43,7 @@ const MOCK_REPORT = {
           card_id: "BT-01",
           school: "bat_tu",
           cts_urn: "urn:yi:bat-tu:01",
-          epistemic_tier: "TIER_B",
+          epistemic_tier: "TIER_B_MEASURED_CORPUS",
           statement_vi: "Giữ gốc vững trước khi phát.",
           is_reversed: false,
         },

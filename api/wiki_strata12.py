@@ -57,6 +57,10 @@ _WAVE_ID_RE = re.compile(r"\bW-STRATA(?:-\d+)?\b|\bW0[1-9](?:\.\.W0[1-9])?\b", r
 _RULE_ID_RE = re.compile(r"\s*\(\s*rule-[a-z0-9-]+(?:\.\.\d+)?\s*\)|\brule-[a-z0-9-]+(?:\.\.\d+)?\b", re.IGNORECASE)
 _PR_REF_RE = re.compile(r"\s*\(?PR\s*#\d+\)?", re.IGNORECASE)
 _ENGINE_PATH_RE = re.compile(r"(?<![:/a-zA-Z0-9_.-])(?:engine|data|docs)/[a-zA-Z0-9_/\-.]+")
+_EDITORIAL_PAREN_RE = re.compile(
+    r"\s*\(\s*(?:Chuyên khảo sâu 12 tầng mở rộng từ quy luật gốc|Kế thừa nguyên văn)[^)]*\)",
+    re.IGNORECASE,
+)
 _SKIP_CLEAN_KEYS = {
     "slug", "cts_urn", "source_url", "primary_source_url", "source_license_spdx", "school",
     "axis_id", "rendered_svg", "url", "id", "epistemic_tier", "id_code",
@@ -75,6 +79,9 @@ def _clean_public_overview_text(text: str) -> str:
     s = _ENGINE_PATH_RE.sub("", s)
     s = _RULE_ID_RE.sub("", s)
     s = _WAVE_ID_RE.sub("đợt biên soạn", s)
+    s = _EDITORIAL_PAREN_RE.sub("", s)
+    s = re.sub(r"`\s*`", "", s)
+    s = re.sub(r"\bPUBLIC-DOMAIN\b", "tư liệu công cộng", s, flags=re.IGNORECASE)
     s = re.sub(r",\s*\)", ")", s)
     s = re.sub(r"\(\s*,", "(", s)
     s = re.sub(r"\(\s*\)", "", s)

@@ -248,7 +248,12 @@ def nhan_tuong_sach_12_tang(
     else:
         data = _load_pack_cached(str(_PACK_PATH), _PACK_PATH.stat().st_mtime_ns)
         monos = _sanitize_reader_obj(list(data.get("monographs") or ()))
-        cards = _sanitize_reader_obj(list(data.get("rule_cards") or ()))
+        raw_cards = _sanitize_reader_obj(list(data.get("rule_cards") or ()))
+        cards = [
+            {k: v for k, v in c.items() if k != "replaces_legacy_atom_ids"}
+            if isinstance(c, dict) else c
+            for c in raw_cards
+        ]
         pack_id = data.get("pack_id")
 
     if keyword and keyword.strip():

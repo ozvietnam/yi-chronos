@@ -304,6 +304,12 @@ def test_api_routes_m6_and_m7_preflight(tmp_path: Path, monkeypatch):
     assert r_guard.status_code == 200
     assert r_guard.json()["benh_nang_count"] == 103
 
+    r_ov = client.get("/api/wiki-12-tang/overview")
+    assert r_ov.status_code == 200
+    for mono in r_ov.json().get("monographs", []):
+        sv = str(mono.get("summary_vi") or "")
+        assert "``" not in sv and "PUBLIC-DOMAIN" not in sv, (mono.get("slug"), sv)
+
     # Khách ẩn danh, user thường, hoặc lỗi xác thực đều fail-closed (0 passages / 0 tabular_verses).
     from unittest.mock import patch
 

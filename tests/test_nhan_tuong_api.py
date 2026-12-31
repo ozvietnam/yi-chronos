@@ -235,8 +235,9 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     _walk_core(cd["monographs"])
     _walk_core(cd["rule_cards"])
     core_blob = " || ".join(core_texts)
-    for bad in ("FACS", "Cheirognomy", "Cheiromancy", "cheirognomy", "cheiromancy", "A/L/W", "t_now", "Iron Rule", "Zero-Storage", "vector PII", "card-nt-", "card-nhan-tuong-", "the twin sciences of dáng bàn tay"):
+    for bad in ("FACS", "Cheirognomy", "Cheiromancy", "cheirognomy", "cheiromancy", "A/L/W", "t_now", "Iron Rule", "Zero-Storage", "vector PII", "card-nt-", "card-nhan-tuong-", "the twin sciences of dáng bàn tay", "legacy-nhantuong-"):
         assert bad not in core_blob, f"scope=core còn lọt {bad!r}"
+    assert all("replaces_legacy_atom_ids" not in c for c in cd["rule_cards"])
     assert source_urns and all(" " not in u for u in source_urns), f"source_urn bị hỏng: {source_urns}"
     assert any("cheirognomy" in u for u in source_urns)
     # Đảm bảo không đột biến cache gốc & giữ đúng từ khóa tiếng Việt sạch
