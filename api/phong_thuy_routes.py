@@ -7,6 +7,7 @@ toán học Lạc Thư, góc 24 sơn) và `TIER_C_HERITAGE_CONSENSUS` (Bát Tr�
 """
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -30,6 +31,9 @@ def _validate_tz(timezone: str) -> ZoneInfo:
         raise HTTPException(status_code=422, detail=f"Múi giờ không hợp lệ: {timezone!r}") from exc
 
 
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
 def _format_param_error_vi(exc: Exception) -> str:
     msg = str(exc)
     low = msg.lower()
@@ -38,7 +42,8 @@ def _format_param_error_vi(exc: Exception) -> str:
         or "invalid isoformat" in low
         or "day is out of range" in low
         or "month must be in" in low
-        or "year " in low
+        or "year must be in" in low
+        or "date value out of range" in low
     ):
         return "Ngày không hợp lệ (ví dụ ngày 29/02 chỉ có ở năm nhuận; vui lòng dùng định dạng YYYY-MM-DD)."
     return f"Tham số không hợp lệ: {msg}"
@@ -167,8 +172,14 @@ def phong_thuy_trach_nhat(
         raise HTTPException(status_code=422, detail="Vui lòng chỉ truyền một trong hai tham số start_date hoặc start.")
     raw_start = start_date if start_date is not None else start
     if raw_start is not None:
+        cleaned_start = raw_start.strip()
+        if not _ISO_DATE_RE.fullmatch(cleaned_start):
+            raise HTTPException(
+                status_code=422,
+                detail="Ngày không hợp lệ (vui lòng dùng đúng định dạng YYYY-MM-DD).",
+            )
         try:
-            eff_start = date.fromisoformat(raw_start.strip()).isoformat()
+            eff_start = date.fromisoformat(cleaned_start).isoformat()
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=_format_param_error_vi(exc)) from exc
     else:

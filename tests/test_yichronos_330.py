@@ -111,3 +111,21 @@ def test_invalid_leap_day_errors_in_vietnamese() -> None:
     assert r_dln.status_code == 400
     assert "must be in range" not in r_dln.text
     assert "Ngày giờ không hợp lệ" in r_dln.json()["detail"]
+
+    for bad_dt in ("2027-02-06T25:00", "2027-02-06T10:60", "9999-12-31T23:59"):
+        r_bad = c.post("/api/tam-thuc-thiet-ban/dai-luc-nham/lap", json={"datetime_local": bad_dt})
+        assert r_bad.status_code == 400, (bad_dt, r_bad.status_code, r_bad.text)
+        assert "must be in" not in r_bad.text and "out of range" not in r_bad.text
+        assert "Ngày giờ không hợp lệ" in r_bad.json()["detail"]
+
+    for bad_fmt in ("20270206", "2027-W05-1", "   "):
+        r_fmt = c.get("/api/phong-thuy/trach-nhat", params={"start": bad_fmt, "days": 3})
+        assert r_fmt.status_code == 422, (bad_fmt, r_fmt.status_code, r_fmt.text)
+        assert "Ngày không hợp lệ" in r_fmt.json()["detail"]
+
+    from api.phong_thuy_routes import _format_param_error_vi
+    from api.thiet_ban_tam_thuc_routes import _format_dln_error_vi
+
+    assert "birth_year must be >= 1900" in _format_param_error_vi(ValueError("birth_year must be >= 1900"))
+    assert "birth_year must be >= 1900" in _format_dln_error_vi(ValueError("birth_year must be >= 1900"))
+    assert _format_dln_error_vi(ValueError("No time zone found with key Invalid/Zone")) == "Múi giờ không hợp lệ."

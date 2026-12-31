@@ -98,13 +98,19 @@ def _format_dln_error_vi(exc: Exception) -> str:
         return "Múi giờ không hợp lệ."
     msg = str(exc)
     low = msg.lower()
+    if "no time zone found" in low:
+        return "Múi giờ không hợp lệ."
     if (
-        "must be in range" in low
+        isinstance(exc, OverflowError)
+        or "must be in range" in low
         or "invalid isoformat" in low
         or "day is out of range" in low
         or "month must be in" in low
-        or "no time zone found" in low
-        or "year " in low
+        or "year must be in" in low
+        or "hour must be in" in low
+        or "minute must be in" in low
+        or "second must be in" in low
+        or "date value out of range" in low
     ):
         return "Ngày giờ không hợp lệ (ví dụ ngày 29/02 chỉ có ở năm nhuận; dùng định dạng YYYY-MM-DDTHH:MM)."
     return msg
@@ -116,7 +122,7 @@ def dai_luc_nham_lap(req: DaiLucNhamReq, caller: dict = Depends(optional_caller)
     if req.datetime_local:
         try:
             res = cast_dai_luc_nham_from_datetime(req.datetime_local, req.timezone)
-        except (ValueError, ZoneInfoNotFoundError) as exc:
+        except (ValueError, ZoneInfoNotFoundError, OverflowError) as exc:
             raise HTTPException(status_code=400, detail=_format_dln_error_vi(exc)) from exc
         return {"status": "ok", "source": DAI_LUC_NHAM_SOURCE, **res}
 
