@@ -74,3 +74,20 @@ def test_dot226_ngoc_hap_ky_pdf_quality() -> None:
         "Bát Trạch",
     ):
         assert heading in full_text
+
+    # Xác nhận giải nén toàn bộ stream /ToUnicode: không còn mapping rỗng <> hay vỡ glyph Pinyin.
+    broken_tounicode: list[str] = []
+    for xref in range(1, doc.xref_length()):
+        try:
+            raw_stream = doc.xref_stream(xref)
+        except Exception:
+            continue
+        if not raw_stream or b"beginbfchar" not in raw_stream:
+            continue
+        for ln in raw_stream.decode("latin1", errors="replace").splitlines():
+            if "<>" in ln or "<01f7> <01d4>" in ln.lower() or "<01f7> <01d0>" in ln.lower():
+                broken_tounicode.append(f"xref {xref}: {ln.strip()}")
+    assert not broken_tounicode, f"Lỗi bảng /ToUnicode sau giải nén: {broken_tounicode}"
+
+    for pinyin in ("Péngzǔ Bǎijì", "Jīnfú Jiǔxīng", "Sānyuán Zǐbái", "Liùdé Jiěxiōng"):
+        assert pinyin in full_text, f"Pinyin trong PDF bị vỡ: thiếu {pinyin!r}"

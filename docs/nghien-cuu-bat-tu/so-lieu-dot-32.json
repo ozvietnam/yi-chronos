@@ -1,0 +1,380 @@
+{
+  "dot": 32,
+  "scope": "Kiểm toán thiên lệch độ dài ghi chép Đại Vận (n_full, n_moc, tỷ lệ từ mất mát), CMH phân tầng theo độ dài, tính đồng nhất 5 hành Nạp Âm, leave-one-element-out và thứ tự lời bình trên 386 dòng Trích Thiên Tủy",
+  "zero_pii": true,
+  "zero_llm": true,
+  "seed": 20261231,
+  "mc_perms": 20000,
+  "tn71_truncation_and_length_bias": {
+    "n_rows": 386,
+    "by_n_full": {
+      "0": {
+        "n": 117,
+        "fav": 51,
+        "fav_pct": 43.59,
+        "death": 39,
+        "death_pct": 33.33
+      },
+      "1": {
+        "n": 199,
+        "fav": 97,
+        "fav_pct": 48.74,
+        "death": 54,
+        "death_pct": 27.14
+      },
+      "2": {
+        "n": 67,
+        "fav": 49,
+        "fav_pct": 73.13,
+        "death": 2,
+        "death_pct": 2.99
+      },
+      "3": {
+        "n": 3,
+        "fav": 3,
+        "fav_pct": 100.0,
+        "death": 0,
+        "death_pct": 0.0
+      }
+    },
+    "by_n_moc": {
+      "1": {
+        "n": 316,
+        "fav": 148,
+        "fav_pct": 46.84,
+        "death": 93,
+        "death_pct": 29.43
+      },
+      "2": {
+        "n": 66,
+        "fav": 48,
+        "fav_pct": 72.73,
+        "death": 2,
+        "death_pct": 3.03
+      },
+      "3+": {
+        "n": 4,
+        "fav": 4,
+        "fav_pct": 100.0,
+        "death": 0,
+        "death_pct": 0.0
+      }
+    },
+    "by_token_kind": {
+      "chi_co_thien_can": {
+        "n": 33,
+        "fav": 14,
+        "fav_pct": 42.42,
+        "death": 10,
+        "death_pct": 30.3
+      },
+      "chi_co_dia_chi": {
+        "n": 84,
+        "fav": 37,
+        "fav_pct": 44.05,
+        "death": 29,
+        "death_pct": 34.52
+      },
+      "co_tru_day_du": {
+        "n": 269,
+        "fav": 149,
+        "fav_pct": 55.39,
+        "death": 56,
+        "death_pct": 20.82
+      }
+    },
+    "trend_n_full_vs_fav": {
+      "spearman_r": 0.1871,
+      "asymptotic_p": 0.000219,
+      "mc_p_two_sided": 0.0004
+    },
+    "trend_n_full_vs_death": {
+      "spearman_r": -0.2171,
+      "asymptotic_p": 1.7e-05,
+      "mc_p_two_sided": 5e-05
+    },
+    "trend_n_moc_vs_fav": {
+      "spearman_r": 0.214,
+      "asymptotic_p": 2.2e-05,
+      "mc_p_two_sided": 5e-05
+    },
+    "n_full_ge2_vs_le1_fav": {
+      "fav_1": 52,
+      "n_1": 70,
+      "pct_1": 74.29,
+      "fav_0": 148,
+      "n_0": 316,
+      "pct_0": 46.84,
+      "fisher_p": 3.4e-05
+    },
+    "cmh_xung_353_strat_n_full": {
+      "chi2": 16.3657,
+      "or_mh": 0.3866,
+      "p_two_sided": 5.2e-05
+    },
+    "cmh_xung_353_strat_n_moc": {
+      "chi2": 17.9496,
+      "or_mh": 0.3592,
+      "p_two_sided": 2.3e-05
+    },
+    "cmh_na_269_strat_n_full": {
+      "chi2": 6.8858,
+      "or_mh": 0.5002,
+      "p_two_sided": 0.008688
+    },
+    "cmh_na_269_strat_n_moc": {
+      "chi2": 7.0051,
+      "or_mh": 0.4963,
+      "p_two_sided": 0.008128
+    },
+    "xung_by_n_full": {
+      "0": {
+        "fav_1": 4,
+        "n_1": 33,
+        "pct_1": 12.12,
+        "fav_0": 33,
+        "n_0": 51,
+        "pct_0": 64.71,
+        "diff_pp": -52.58,
+        "fisher_p": 2e-06
+      },
+      "1": {
+        "fav_1": 20,
+        "n_1": 55,
+        "pct_1": 36.36,
+        "fav_0": 77,
+        "n_0": 144,
+        "pct_0": 53.47,
+        "diff_pp": -17.11,
+        "fisher_p": 0.03909
+      },
+      "2": {
+        "fav_1": 26,
+        "n_1": 35,
+        "pct_1": 74.29,
+        "fav_0": 26,
+        "n_0": 35,
+        "pct_0": 74.29,
+        "diff_pp": 0.0,
+        "fisher_p": 1.0
+      }
+    },
+    "na_by_n_full": {
+      "1": {
+        "fav_1": 27,
+        "n_1": 72,
+        "pct_1": 37.5,
+        "fav_0": 70,
+        "n_0": 127,
+        "pct_0": 55.12,
+        "diff_pp": -17.62,
+        "fisher_p": 0.018743
+      },
+      "2": {
+        "fav_1": 21,
+        "n_1": 31,
+        "pct_1": 67.74,
+        "fav_0": 31,
+        "n_0": 39,
+        "pct_0": 79.49,
+        "diff_pp": -11.75,
+        "fisher_p": 0.285476
+      }
+    }
+  },
+  "tn72_element_and_order_sensitivity": {
+    "year_nap_am_386": {
+      "by_element": {
+        "mộc": {
+          "fav": 51,
+          "n": 110,
+          "pct": 46.36
+        },
+        "hỏa": {
+          "fav": 23,
+          "n": 49,
+          "pct": 46.94
+        },
+        "thổ": {
+          "fav": 33,
+          "n": 63,
+          "pct": 52.38
+        },
+        "kim": {
+          "fav": 49,
+          "n": 91,
+          "pct": 53.85
+        },
+        "thủy": {
+          "fav": 44,
+          "n": 73,
+          "pct": 60.27
+        }
+      },
+      "chi2": 4.0265,
+      "p_value": 0.402428
+    },
+    "day_nap_am_386": {
+      "by_element": {
+        "mộc": {
+          "fav": 48,
+          "n": 87,
+          "pct": 55.17
+        },
+        "hỏa": {
+          "fav": 42,
+          "n": 81,
+          "pct": 51.85
+        },
+        "thổ": {
+          "fav": 20,
+          "n": 51,
+          "pct": 39.22
+        },
+        "kim": {
+          "fav": 33,
+          "n": 59,
+          "pct": 55.93
+        },
+        "thủy": {
+          "fav": 57,
+          "n": 108,
+          "pct": 52.78
+        }
+      },
+      "chi2": 4.0761,
+      "p_value": 0.395801
+    },
+    "leave_one_year_element_out_199": {
+      "bo_mộc": {
+        "fav_1": 19,
+        "n_1": 49,
+        "pct_1": 38.78,
+        "fav_0": 49,
+        "n_0": 89,
+        "pct_0": 55.06,
+        "diff_pp": -16.28,
+        "fisher_p": 0.077053
+      },
+      "bo_hỏa": {
+        "fav_1": 23,
+        "n_1": 61,
+        "pct_1": 37.7,
+        "fav_0": 64,
+        "n_0": 114,
+        "pct_0": 56.14,
+        "diff_pp": -18.44,
+        "fisher_p": 0.026189
+      },
+      "bo_thổ": {
+        "fav_1": 25,
+        "n_1": 58,
+        "pct_1": 43.1,
+        "fav_0": 62,
+        "n_0": 109,
+        "pct_0": 56.88,
+        "diff_pp": -13.78,
+        "fisher_p": 0.104877
+      },
+      "bo_kim": {
+        "fav_1": 23,
+        "n_1": 59,
+        "pct_1": 38.98,
+        "fav_0": 47,
+        "n_0": 89,
+        "pct_0": 52.81,
+        "diff_pp": -13.83,
+        "fisher_p": 0.130117
+      },
+      "bo_thủy": {
+        "fav_1": 18,
+        "n_1": 61,
+        "pct_1": 29.51,
+        "fav_0": 58,
+        "n_0": 107,
+        "pct_0": 54.21,
+        "diff_pp": -24.7,
+        "fisher_p": 0.002234
+      }
+    },
+    "multi_70_na_any_vs_first": {
+      "any_full_pillar": {
+        "fav_1": 21,
+        "n_1": 31,
+        "pct_1": 67.74,
+        "fav_0": 31,
+        "n_0": 39,
+        "pct_0": 79.49,
+        "diff_pp": -11.75,
+        "fisher_p": 0.285476
+      },
+      "first_full_pillar_only": {
+        "fav_1": 18,
+        "n_1": 25,
+        "pct_1": 72.0,
+        "fav_0": 34,
+        "n_0": 45,
+        "pct_0": 75.56,
+        "diff_pp": -3.56,
+        "fisher_p": 0.78042
+      }
+    },
+    "multi_70_xung_any_vs_first": {
+      "any_branch": {
+        "fav_1": 26,
+        "n_1": 35,
+        "pct_1": 74.29,
+        "fav_0": 26,
+        "n_0": 35,
+        "pct_0": 74.29,
+        "diff_pp": 0.0,
+        "fisher_p": 1.0
+      },
+      "first_branch_only": {
+        "fav_1": 13,
+        "n_1": 18,
+        "pct_1": 72.22,
+        "fav_0": 39,
+        "n_0": 52,
+        "pct_0": 75.0,
+        "diff_pp": -2.78,
+        "fisher_p": 1.0
+      }
+    },
+    "entry_order_386": {
+      "first_entry_per_chart": {
+        "n": 219,
+        "fav": 131,
+        "pct": 59.82
+      },
+      "later_entries_per_chart": {
+        "n": 167,
+        "fav": 69,
+        "pct": 41.32
+      },
+      "fisher_p": 0.00033
+    },
+    "entry_order_first_219_only": {
+      "xung_in_branch_rows": {
+        "fav_1": 28,
+        "n_1": 58,
+        "pct_1": 48.28,
+        "fav_0": 96,
+        "n_0": 144,
+        "pct_0": 66.67,
+        "diff_pp": -18.39,
+        "fisher_p": 0.017202
+      },
+      "na_in_single_199": {
+        "fav_1": 18,
+        "n_1": 36,
+        "pct_1": 50.0,
+        "fav_0": 45,
+        "n_0": 73,
+        "pct_0": 61.64,
+        "diff_pp": -11.64,
+        "fisher_p": 0.303825
+      }
+    }
+  }
+}
