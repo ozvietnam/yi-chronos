@@ -263,7 +263,7 @@ const summaryByLucThan = computed(() => {
         </div>
 
         <p class="lh-base-rate-note" data-test="lien-hoa-base-rate-note">
-          <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Hổ quái</em> tạo thiên lệch
+          <b>Lưu ý tỷ lệ nền cấu trúc (192 trạng thái gieo tay):</b> phép trích <em>Mệnh cung</em> từ <em>Hổ quái</em> tạo thiên lệch
           <code>6,20×</code> (Thê Tài + Quan Quỷ chiếm <code>64,58%</code>, Phụ Mẫu + Tử Tôn chỉ <code>10,42%</code>),
           và phân bố 10 lĩnh vực dưới đây <strong>giống hệt ở cả nam và nữ</strong> — riêng Hôn nhân gắn
           <em>“Bất thành / bất thường”</em> ở <code>101/192 (52,60%)</code>, Con cái gắn

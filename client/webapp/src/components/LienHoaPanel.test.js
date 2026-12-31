@@ -109,6 +109,7 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     const note = host.querySelector('[data-test="lien-hoa-base-rate-note"]');
     expect(note).not.toBeNull();
     expect(note.textContent).toContain("192 trạng thái gieo tay");
+    expect(note.textContent).toContain("Mệnh cung từ Hổ quái");
     expect(note.textContent).toContain("6,20×");
     expect(note.textContent).toContain("64,58%");
     expect(note.textContent).toContain("101/192 (52,60%)");

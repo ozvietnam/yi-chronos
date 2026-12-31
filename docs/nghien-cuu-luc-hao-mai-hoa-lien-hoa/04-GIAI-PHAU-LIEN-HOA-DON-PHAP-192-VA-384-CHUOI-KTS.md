@@ -20,11 +20,11 @@ Quét trọn lưới **`24 × 24 = 576`** cặp số `(number_right_hand, number
 
 ## 2. Nhánh Chết `"Độc thân / tu hành"` (`0/192` & `0/384`)
 
-Trong `engine/lien_hoa/luan_su.py:100`, nhánh:
+Trong `engine/lien_hoa/luan_su.py:103`, nhánh:
 
 - `if menh_lt == "TA" and truoc_menh == "TA":` trả nhãn `"Độc thân / tu hành"`.
 
-Tuy nhiên `engine/lien_hoa/khong_thoi.py:124-129` **chỉ gán `"TA"`** cho nửa *Hổ Quái* cùng phía `ta_side`. Nửa đối diện (`truoc_menh`) **không bao giờ mang nhãn `"TA"`** (`0/192` gieo tay và `0/384` toán học), nên nhánh `"Độc thân / tu hành"` xuất hiện **`0` lần** trên cả hai giới `nam` / `nữ`.
+Tuy nhiên `engine/lien_hoa/khong_thoi.py:124-135` **chỉ gán `"TA"`** cho nửa *Hổ Quái* cùng phía `ta_side`. Nửa đối diện (`truoc_menh`) **không bao giờ mang nhãn `"TA"`** (`0/192` gieo tay và `0/384` toán học), nên nhánh `"Độc thân / tu hành"` xuất hiện **`0` lần** trên cả hai giới `nam` / `nữ`.
 
 ---
 
