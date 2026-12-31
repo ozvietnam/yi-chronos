@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Mười hai câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín 11 cặp đối thoại Đông–Tây trên 22 ấn phẩm cổ điển (lưới cân xứng 2×6).
+// Mười bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 12 cặp đối thoại Đông–Tây trên 24 ấn phẩm cổ điển (lưới cân xứng 2×7).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -101,6 +101,22 @@ const QUESTIONS = [
     explainVi:
       "Không. Ribot chỉ ra nhân cách thật được xác định bởi tính thống nhất và sự bền vững qua thời gian — không thể cắt rời một cơ mặt hay một khoảnh khắc ngắn khỏi bối cảnh sống toàn diện.",
   },
+  {
+    id: "giong-cuoi-va-su-ton-trong",
+    prompt: "Một giọng nói êm tai kèm nụ cười lịch sự có đủ chứng minh sự tôn trọng và khiêm nhường thật sự của một người không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Ly Lâu Thượng (~TK IV TCN)",
+    explainVi:
+      "Không. Mạnh Tử nhắc rõ 'thanh âm tiếu mạo' dễ dàn dựng trong ngắn hạn; muốn kiểm chứng sự tôn trọng cần nhìn cách hành xử bền bỉ và quay về tự soi lại chính mình.",
+  },
+  {
+    id: "tieng-cuoi-cang-thang",
+    prompt: "Trong một số tình huống căng thẳng cao độ hoặc vừa giật mình, con người có thể bật cười dù không hề thấy vui không?",
+    answer: true,
+    sourceVi: "James Sully (1902) · Tâm Lý Học Tiếng Cười",
+    explainVi:
+      "Đúng. Sully mô tả rõ 'tiếng cười thần kinh' xảy ra như phản xạ giải tỏa áp lực sau lúc sợ hãi hoặc lo lắng — vì vậy luôn cần lắng nghe bối cảnh thay vì vội đánh giá người đang cười là vô tâm.",
+  },
 ];
 
 const answers = reactive({});
@@ -120,10 +136,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 12 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 14 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 12 câu về Nhân Tướng Học (2 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 14 câu về Nhân Tướng Học (2 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
