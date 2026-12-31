@@ -168,5 +168,49 @@ describe("lib/api.js loiDeHieu formatting", () => {
       status: 500,
       message: expect.stringContaining("Máy chủ đang bận"),
     });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 401,
+        text: async () => '{"detail":"Authentication required"}',
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
+    ).rejects.toMatchObject({
+      status: 401,
+      message: expect.stringContaining("cần tài khoản"),
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        text: async () => '{"detail":[{"loc":["body","birth_date"],"msg":"bad"}]}',
+      })),
+    );
+    await expect(
+      thanSoCompatibilityPdf({
+        nameA: "A",
+        birthDateA: "bad",
+        nameB: "B",
+        birthDateB: "1992-01-01",
+      }),
+    ).rejects.not.toThrow(/\[object Object\]|birth_date|\{/);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 502,
+        text: async () => "<html>Bad Gateway</html>",
+      })),
+    );
+    await expect(
+      thanSoReportPdf({ name: "A", birthDate: "1990-05-15" }),
+    ).rejects.not.toThrow(/<html>|Bad Gateway/);
   });
 });

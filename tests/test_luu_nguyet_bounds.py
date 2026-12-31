@@ -18,14 +18,20 @@ _CLIENT = TestClient(app, raise_server_exceptions=False)
         {"at": "1990-05-15T10:30:00", "lat": 999},
         {"at": "1990-05-15T10:30:00", "lat": -91},
         {"at": "1990-05-15T10:30:00", "lon": 181},
+        {"at": "1990-05-15T10:30:00", "tz_hours": -13},
         {"at": "1990-05-15T10:30:00", "tz_hours": 99},
-        {"at": "1990-05-15T10:30:00", "year_start": 1800},
-        {"at": "1990-05-15T10:30:00", "year_end": 2200},
+        {"at": "1990-05-15T10:30:00", "year_start": 1849},
+        {"at": "1990-05-15T10:30:00", "year_end": 2150},
     ],
 )
 def test_tu_vi_luu_nguyet_rejects_out_of_range_params(params: dict) -> None:
     r = _CLIENT.get("/api/tu-vi/luu-nguyet", params=params)
     assert r.status_code == 422, f"{params} -> {r.status_code}: {r.text}"
+
+
+def test_tu_vi_luu_nguyet_happy_path_200() -> None:
+    r = _CLIENT.get("/api/tu-vi/luu-nguyet", params={"at": "1990-05-15T10:30:00"})
+    assert r.status_code == 200, r.text
 
 
 def test_gieo_duyen_and_bac_phai_label_clean() -> None:

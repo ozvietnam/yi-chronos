@@ -99,9 +99,9 @@ def tu_vi_luu_nguyet(
     at: str,
     lat: float = Query(21.03, ge=-90.0, le=90.0),
     lon: float = Query(105.85, ge=-180.0, le=180.0),
-    tz_hours: float = Query(7.0, ge=-14.0, le=14.0),
-    year_start: int = Query(2026, ge=1900, le=2100),
-    year_end: int = Query(2031, ge=1900, le=2100),
+    tz_hours: float = Query(7.0, ge=-12.0, le=14.0),
+    year_start: int = Query(2026, ge=1850, le=2149),
+    year_end: int = Query(2031, ge=1850, le=2149),
     mui: str | None = None,
 ) -> dict[str, object]:
     """NHỊP THÁNG (lưu nguyệt) đa-năm: mỗi tháng âm, Tứ Hóa tháng rọi cung chức nào.
