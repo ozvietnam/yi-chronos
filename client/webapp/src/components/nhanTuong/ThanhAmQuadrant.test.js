@@ -35,6 +35,11 @@ describe("ThanhAmQuadrant", () => {
     await nextTick();
     expect(host.textContent).toContain("Lực rõ · Cuối câu vội");
     expect(host.textContent).toContain("Thanh 82 · Âm 30");
+    expect(host.textContent).toContain("Helmholtz (1895) × Nhạc Ký");
+    expect(host.textContent).toContain("Nhịp gắt");
+    const waveD = host.querySelector(".taq-wave-path")?.getAttribute("d") || "";
+    expect(waveD.startsWith("M8,")).toBe(true);
+    expect(waveD.split("L").length).toBeGreaterThan(50);
 
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|RMS|F0|PCM|RAM|\bHz\b/);
     const src = readFileSync(resolve(__dirname, "ThanhAmQuadrant.vue"), "utf-8").toLowerCase();
