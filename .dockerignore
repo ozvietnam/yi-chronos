@@ -35,6 +35,7 @@ data/
 !data/restored_books/nhan-tuong-darwin-bieu-cam-1872-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-charles-bell-giai-phau-1844-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-lavater-pocket-1817-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-le-ky-nhac-ky-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mantegazza-1890-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-william-james-1890-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
@@ -180,6 +181,7 @@ data/published/*
 !data/published/nhan-tuong-duchenne-1862-v1.0.pdf
 !data/published/nhan-tuong-francis-warner-1885-v1.0.pdf
 !data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
+!data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf
 !data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
 !data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
 !data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
