@@ -111,6 +111,8 @@ def test_w111_pd_shulijingyun_and_xinfasuanshu() -> None:
             html_ln = restored_books._apply_emphasis_linear(re.sub(r"^\*\s+", "", ln))
             assert "*" not in html_ln, (bid, lno, html_ln)
             assert not re.search(r"<em>(?:(?!</em>).)*<strong>", html_ln), (bid, lno, html_ln)
+            assert not re.search(r"<strong>(?:(?!</strong>).)*<strong>", html_ln), (bid, lno, html_ln)
+            assert not re.search(r"<em>(?:(?!</em>).)*<em>", html_ln), (bid, lno, html_ln)
             assert not re.search(r"<strong>(?:(?!</strong>).)*<em>", html_ln), (bid, lno, html_ln)
             assert html_ln.count("<em>") == html_ln.count("</em>"), (bid, lno, html_ln)
             assert html_ln.count("<strong>") == html_ln.count("</strong>"), (bid, lno, html_ln)
@@ -176,7 +178,7 @@ def test_w111_domain_accuracy_and_scholarly_notes() -> None:
         assert req in sl, req
     xf = (_ROOT / "data" / "restored_books" / "lich-tan-phap-toan-thu-tu-quang-khai-pd" / "content.md").read_text(encoding="utf-8")
     xf_m = (_ROOT / "data" / "restored_books" / "lich-tan-phap-toan-thu-tu-quang-khai-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("677.669", "41.352", "1.621", "1.502", "562", "522", "466", "Đệ Cốc", "Từ Quang Khải", "Ca Bạch Ni"):
+    for req in ("677.669", "41.352", "1.621", "1.502", "562", "522", "466", "Đệ Cốc", "Từ Quang Khải", "Ca Bạch Ni", "Cốc Bạch Ni", "14 lượt", "13.290", "55"):
         assert req in xf, req
     assert "Khang Hy" in sl_m and "Từ Quang Khải" in xf_m
     assert "ha_lac_hoang_cuc" not in sl and "lich_phong_thuy" not in xf

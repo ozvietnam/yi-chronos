@@ -1,20 +1,20 @@
 <!-- page 1 -->
 # Ngự Chế Số Lý Tinh Uẩn — Khang Hy (48 Tệp Hiện Có, Tứ Khố Toàn Thư)
 
-Ngự Chế Số Lý Tinh Uẩn là **bộ đại bách khoa toán học Đông — Tây hợp nhất quy mô lớn nhất thời Thanh**, phần thứ hai trong bộ *Luật Lịch Uyên Nguyên* biên soạn năm **Khang Hy thứ 52 (1713)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 6, Thiên văn toán pháp loại (*Toán thư chi thuộc, bản Văn Uyên Các*), *Đề yếu* **tháng 9 âm lịch năm Càn Long thứ 46 (1781)**. Kho văn bản số hóa hiện có gồm **48 tệp duy nhất** (*1 tệp Đề yếu, đủ 5 quyển Thượng biên, đủ 40 quyển Hạ biên và 2 tệp Biểu*), đạt **631.373 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**43.965 dòng sạch** theo bộ lọc đồng nhất trên cả 48 tệp: bỏ ký tự khoảng trắng ẩn, số trang, mũi tên điều hướng, ký hiệu chỉnh sửa, thông báo bản quyền cuối trang và tiêu đề đầu có tên sách trong 12 dòng đầu; giữ dòng *Khâm Định Tứ Khố Toàn Thư* và tên quyển cuối tệp).
+Ngự Chế Số Lý Tinh Uẩn là **bộ đại bách khoa toán học Đông — Tây hợp nhất quy mô lớn nhất thời Thanh**, phần thứ hai trong bộ *Luật Lịch Uyên Nguyên* biên soạn năm **Khang Hy thứ 52 (1713)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 6, Thiên văn toán pháp loại (*Toán thư chi thuộc, bản Văn Uyên Các*), *Đề yếu* **tháng 9 âm lịch năm Càn Long thứ 46 (1781)**. Kho văn bản số hóa hiện có gồm **48 tệp duy nhất** (*1 tệp Đề yếu, đủ 5 quyển Thượng biên, đủ 40 quyển Hạ biên và 2 tệp Biểu*), đạt **631.373 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**43.965 dòng sạch** theo bộ lọc đồng nhất trên cả 48 tệp: bỏ ký tự khoảng trắng ẩn, số trang, mũi tên điều hướng, ký hiệu chỉnh sửa, thông báo bản quyền cuối trang và tiêu đề đầu có tên sách trong 12 dòng đầu; giữ dòng *Khâm Định Tứ Khố Toàn Thư* ở 47 tệp chính văn — riêng *Đề yếu* lọc dòng đầu chứa tên sách — và giữ tên quyển cuối tệp).
 
 ## Lưu ý thư tịch quan trọng: 48 tệp hiện có đối chiếu 53 quyển trong Đề yếu
-- **Cấu trúc đầy đủ theo Đề yếu (d.4–11):** Toàn thư nguyên gốc có **53 quyển**, gồm *Thượng biên 5 quyển (Lập cương minh thể)*, *Hạ biên 40 quyển (Phân điều trí dụng)* và *Biểu 8 quyển* (*Bát tuyến biểu, Đối số xiển vi biểu, Đối số biểu, Bát tuyến đối số biểu*).
+- **Cấu trúc đầy đủ theo Đề yếu (d.3–10):** Toàn thư nguyên gốc có **53 quyển**, gồm *Thượng biên 5 quyển (Lập cương minh thể)*, *Hạ biên 40 quyển (Phân điều trí dụng)* và *Biểu 8 quyển* (*Bát tuyến biểu, Đối số xiển vi biểu, Đối số biểu, Bát tuyến đối số biểu*).
 - **Hiện trạng bản số hóa (48 tệp):** Đã bảo lưu **trọn vẹn 45 quyển lý thuyết và thực hành** (*đủ Thượng biên Q.1–5 và Hạ biên Q.1–40*), riêng phần *Biểu 8 quyển* hiện chỉ có **2 tệp** (*Biểu quyển 1 thượng — Bát tuyến biểu thuyết*, và *Biểu quyển 6 chi 5 — Định suất đối số biểu thuyết*). Việc ghi rõ phần khuyết giúp độc giả kiểm chứng đúng phạm vi đọc trước khi tra bảng tra số.
 - **Mạch liên thông với kệ Hà Lạc — Hoàng Cực:** Mở đầu ngay từ *Thượng biên quyển 1*, sách đặt **Số lý bản nguyên, Hà Đồ, Lạc Thư** làm gốc của hình học và đại số — nối thẳng khái niệm **Thể số** (*con số cấu trúc nền tảng*) và **Dụng số** (*năng lực tính toán thực thi*) từ cổ học vào toán học hiện đại thế kỷ 18.
 
 ---
 
 <!-- page 2 -->
-# Phát hiện khảo chứng đặc sắc: Lỗi đảo số Pi trong Đề yếu (d.22)
+# Phát hiện khảo chứng đặc sắc: Lỗi đảo số Pi trong Đề yếu (d.21)
 Khi đối chiếu trực tiếp phần *Đề yếu* với chính văn *Hạ biên* và *Biểu*, ta bắt gặp một **ví dụ kinh điển về tầm quan trọng của việc kiểm chứng nguồn gốc**:
 
-- **Con số trong Đề yếu (d.20–23):** Sau khi nhắc tỷ lệ cổ *đường kính 1 chu vi 3* (*kính nhất vi tam*), *Tổ Xung Chi* dùng hình lục giác nội tiếp và *Triệu Hữu Khâm* dùng hình tứ giác nội tiếp, *Đề yếu d.22* in tỷ lệ chu vi trên đường kính là **3,14159625** (*đảo nhầm hai chữ số 2 và 6!*).
+- **Con số trong Đề yếu (d.19–22):** Sau khi nhắc tỷ lệ cổ *đường kính 1 chu vi 3* (*kính nhất vi tam*), *Tổ Xung Chi* dùng hình lục giác nội tiếp và *Triệu Hữu Khâm* dùng hình tứ giác nội tiếp, *Đề yếu d.21* in tỷ lệ chu vi trên đường kính là **3,14159625** (*đảo nhầm hai chữ số 2 và 6!*).
 - **Con số chuẩn xác trong chính văn:**
 - *Hạ biên quyển 15 (Mặt phẳng)* lặp **4 lần** trị số chuẩn **3,141592653 dư** (*chính xác tới 9 chữ số thập phân!*).
 - *Hạ biên quyển 20 (Khúc tuyến hình)* lặp **8 lần** trị số **3,14159265**.
@@ -40,7 +40,7 @@ Năm quyển *Thượng biên* đóng vai trò nền tảng tiên đề và lý 
 Bốn mươi quyển *Hạ biên* được chia gọn thành **năm bộ** theo đúng thứ tự chiều không gian từ **0 chiều đến 3 chiều** và công cụ tính toán nâng cao:
 
 - **Thủ bộ (Hạ biên Q.1–2, 2 quyển):** *Đo lường quyền hành* và phép số học căn bản (*mở đầu Q.1 bằng đơn vị đo độ dài, dung tích, trọng lượng*).
-- **Tuyến bộ (Hạ biên Q.3–10, 8 quyển):** Bài toán một chiều về đường thẳng — mở đầu *chính tỷ lệ (Q.3)*, tiến tới **phương trình tuyến tính nhiều ẩn (Q.10)** mà *Đề yếu d.12–19* hết lời khen ngợi vì rút gọn phép *phương trình* cũ rườm rà thành đúng **bốn mẫu chuẩn**: *Hòa số, Giảo số, Hòa giảo kiêm dụng, Hòa giảo giao biến*.
+- **Tuyến bộ (Hạ biên Q.3–10, 8 quyển):** Bài toán một chiều về đường thẳng — mở đầu *chính tỷ lệ (Q.3)*, tiến tới **phương trình tuyến tính nhiều ẩn (Q.10)** mà *Đề yếu d.11–18* hết lời khen ngợi vì rút gọn phép *phương trình* cũ rườm rà thành đúng **bốn mẫu chuẩn**: *Hòa số, Giảo số, Hòa giảo kiêm dụng, Hòa giảo giao biến*.
 - **Diện bộ (Hạ biên Q.11–22, 12 quyển):** Bài toán hai chiều về mặt phẳng — từ *bình phương (Q.11)*, *tam giác vuông (Câu cổ)*, **hình đường cong (Khúc tuyến hình, Q.20)** với giá trị Pi **3,14159265** đến phép giải *cung tên (hồ thỉ)* và lượng giác phẳng.
 - **Thể bộ (Hạ biên Q.23–30, 8 quyển):** Bài toán ba chiều về thể tích — từ *lập phương (Q.23)* đến **tỷ lệ trọng lượng các khối vật chất (Q.30: Các thể quyền độ tỷ lệ)**.
 - **Mạt bộ (Hạ biên Q.31–40, 10 quyển):** Đỉnh cao đại số và công cụ — **Tá căn phương tỷ lệ (Q.31, tức đại số ẩn x)**, *đối số* và kết thúc ở **Tỷ lệ quy giải (Q.40, thước tỷ lệ compa tính nhanh mọi đường tròn, lượng giác và nhật quỹ)**.
@@ -56,17 +56,17 @@ Quét trực tiếp trên **47 tệp không gồm Đề yếu** (*chuẩn hóa d
 - *Câu cổ* (tam giác vuông / định lý Pythagore): **1.413 lượt**.
 - *Kỷ hà* (hình học): **992 lượt**.
 - *Khai phương* (khai căn bậc hai, bậc ba): **401 lượt**.
-- *Chính huyền / Chính thiết* (sin / tan lượng giác): **197 lượt**.
+- *Chính thiết* (tan lượng giác): **197 lượt** (*mặt chữ chính huyền là 0 do kiêng húy triều Thanh bỏ chữ huyền, bản gốc dùng chính tuyến 23 lượt*).
 - *Hồ thỉ* (cung tên tính góc cung): **69 lượt**; *Đối số* (logarit): **52 lượt**; *Bát tuyến* (8 hàm lượng giác): **52 lượt**; *Phương trình*: **50 lượt**; *Cát viên* (phép chia tròn tính Pi): **32 lượt**; *Toán pháp*: **16 lượt**; *Tá căn phương* (đại số ẩn số): **13 lượt**.
 - **Nhóm cổ học Hà Lạc và danh nhân lịch sử:**
-- *Thiên can / Địa chi / Giáp tý*: **48 lượt** (*gắn liền với hệ thống đếm và quy đổi lịch số*).
+- *Thiên can / Địa chi*: **2 lượt** (*trong Thượng biên Q.1; riêng 46 lượt chuỗi Giáp Tý đều là nhãn điểm, cung và đoạn thẳng hình học như cung Giáp Tý, không phải can chi lịch pháp*).
 - *Chu Bễ*: **10 lượt**; *Lạc Thư*: **8 lượt**; *Hà Đồ*: **7 lượt**; *Âm dương*: **6 lượt**; *Cửu chương*: **6 lượt**; *Ngũ hành*: **4 lượt**; *Thái cực*: **2 lượt**; *Bát quái*: **1 lượt**.
 - *Tổ Xung Chi*: **3 lượt**; *Triệu Hữu Khâm*: **1 lượt**; *Lưu Huy*: **0 lượt** (*một chi tiết thú vị cho thấy mạch trích lịch sử hình học tròn trong sách nhấn vào Tổ Xung Chi và Triệu Hữu Khâm hơn Lưu Huy!*).
 
 ---
 
 <!-- page 6 -->
-# Cách cải cách phép Phương trình trong Hạ biên Q.10 (khớp Đề yếu d.12–19)
+# Cách cải cách phép Phương trình trong Hạ biên Q.10 (khớp Đề yếu d.11–18)
 Một đóng góp thực tiễn rất lớn của *Số Lý Tinh Uẩn* là **giải phóng người học khỏi mớ quy tắc chắp vá** trong *phép phương trình* truyền thống:
 
 - **Hạn chế của lối dạy cũ:** Xếp riêng *hai sắc* một phép, *ba sắc* một phép, *bốn — năm sắc* một phép khiến ví dụ này không chuyển sang bài toán kia được, cộng thêm lối quy ước *âm dương gia giảm* dễ sai dấu.
@@ -82,7 +82,7 @@ Một đóng góp thực tiễn rất lớn của *Số Lý Tinh Uẩn* là **gi
 - **Hai tệp Biểu mở đầu (4.463 chữ / 281 dòng):**
 - *Biểu quyển 1 thượng (Bát tuyến biểu thuyết):* Phê bình bảng phương Tây cũ đặt bán kính **100.000** (*thập vạn*) chưa đủ mịn cho giây cung nhỏ (*miểu vi*), nên nâng độ chính xác tính bảng lên cao hơn!
 - *Biểu quyển 6 chi 5 (Định suất đối số biểu thuyết):* Tổng hợp logarit của các hằng số tỷ lệ diện tích — thể tích (trong đó có **3,14159265** chuẩn xác!).
-- **Tỷ lệ quy giải (Hạ biên Q.40 — dùng thước đo thay phép tính):** *Đề yếu d.43* ghi nhận đây là bước nhảy vọt về công cụ kỹ thuật: chỉ cần mở compa trên **thước chia phân viên, chính tuyến, chính thiết, chính cát và giả số xích** (*thước logarit trượt cơ học!*) là tìm ra đáp án tức thì ngoài thực địa.
+- **Tỷ lệ quy giải (Hạ biên Q.40 — dùng thước đo thay phép tính):** *Đề yếu d.42* ghi nhận đây là bước nhảy vọt về công cụ kỹ thuật: chỉ cần mở compa trên **thước chia phân viên, chính tuyến, chính thiết, chính cát và giả số xích** (*thước logarit trượt cơ học!*) là tìm ra đáp án tức thì ngoài thực địa.
 
 ---
 
@@ -107,7 +107,7 @@ Một đóng góp thực tiễn rất lớn của *Số Lý Tinh Uẩn* là **gi
 <!-- page 9 -->
 # Soi chiếu Ngự Chế Số Lý Tinh Uẩn với Tân Pháp Toán Thư (Đợt 111) và kệ cổ học
 - **Đặt cạnh Tân Pháp Toán Thư (Đợt 111, 105 tệp, 677.669 chữ):** *Tân Pháp Toán Thư* (cuối Minh) dồn sức vào **lịch pháp thiên văn thực chiến** (*nhật thực, nguyệt thực, tinh tú, giao hội ngũ tinh*). *Số Lý Tinh Uẩn* (năm 1713) chắt lọc toàn bộ **nền tảng toán học thuần túy** (*tỷ lệ, đại số, hình học, logarit*) đứng đằng sau mọi phép tính lịch ấy!
-- **Ghép thành bộ đôi **1.309.042 chữ Hán sạch / 85.317 dòng** của Đợt 111:** Một bên trả lời *vì sao thiên thể vận hành theo độ số ấy*, một bên cung cấp *công cụ giải toán và bảng tra chính xác đến 9 chữ số thập phân*.
+- **Ghép thành bộ đôi 1.309.042 chữ Hán sạch / 85.317 dòng của Đợt 111:** Một bên trả lời *vì sao thiên thể vận hành theo độ số ấy*, một bên cung cấp *công cụ giải toán và bảng tra chính xác đến 9 chữ số thập phân*.
 - **Cân bằng học thuật trên kệ Hà Lạc — Hoàng Cực:** Thay vì chỉ đọc *Hà Đồ — Lạc Thư* như biểu tượng triết lý tĩnh, *Số Lý Tinh Uẩn* cho thấy truyền thống **Thể số — Dụng số** đã hòa nhịp tự nhiên với toán học hình học và đại số toàn cầu ngay từ đầu thế kỷ 18.
 - **Một chi tiết đáng suy ngẫm:** Trong 47 tệp chính văn, *Tổ Xung Chi* xuất hiện **3 lượt**, *Triệu Hữu Khâm* **1 lượt**, còn *Lưu Huy* **0 lượt** — phản ánh góc nhìn biên tập riêng của nhóm toán gia triều *Khang Hy* đối chiếu với *Đề yếu* vốn nhắc nhiều đến truyền thống *Cắt viên*.
 
@@ -116,7 +116,7 @@ Một đóng góp thực tiễn rất lớn của *Số Lý Tinh Uẩn* là **gi
 <!-- page 10 -->
 # Năm nguyên tắc đọc và vận dụng Ngự Chế Số Lý Tinh Uẩn
 - **Nguyên tắc 1 — Khởi đọc từ Thượng biên Q.1 và Q.5:** Để nắm trọn mạch nối giữa *Số lý bản nguyên (Hà Đồ, Lạc Thư, Chu Bễ)* và nguyên lý *Toán pháp* trước khi bước vào 40 quyển thực hành.
-- **Nguyên tắc 2 — Luôn đối chiếu trị số toán học trực tiếp trong chính văn:** Ghi nhớ bài học đảo số *Pi* (**3,14159625** trong *Đề yếu d.22* đối chiếu **3,14159265** chuẩn xác trong *Hạ biên Q.15, Q.20* và *Biểu*).
+- **Nguyên tắc 2 — Luôn đối chiếu trị số toán học trực tiếp trong chính văn:** Ghi nhớ bài học đảo số *Pi* (**3,14159625** trong *Đề yếu d.21* đối chiếu **3,14159265** chuẩn xác trong *Hạ biên Q.15, Q.20* và *Biểu*).
 - **Nguyên tắc 3 — Học cách tổng quát hóa ở Hạ biên Q.10 (Phương trình):** Bốn mẫu *Hòa số, Giảo số, Hòa giảo kiêm dụng, Hòa giảo giao biến* là bài học lớn về tư duy thiết kế quy trình giải toán tái sử dụng.
 - **Nguyên tắc 4 — Nắm rõ giới hạn của 2 tệp Biểu hiện có:** Khi cần tra bảng lượng giác hoặc bảng logarit đủ 8 quyển, biết trước bản số hóa này mới lưu phần thuyết minh đầu (*Biểu 1 thượng* và *Biểu 6 chi 5*).
 - **Nguyên tắc 5 — Kết nối ngược về Tân Pháp Toán Thư:** Sau khi quen với *tỷ lệ (1.931 lượt)*, *câu cổ (1.413 lượt)* và *bát tuyến (52 lượt)*, mở ngay *Tân Pháp Toán Thư* để xem toán học vận hành sống động trên bầu trời thật.
@@ -151,14 +151,14 @@ Một đóng góp thực tiễn rất lớn của *Số Lý Tinh Uẩn* là **gi
 | *Câu cổ* | 1.413 | Tam giác vuông dùng đo khoảng cách và cắt tròn |
 | *Kỷ hà* | 992 | Hệ thống chứng minh hình học chặt chẽ |
 | *Khai phương* | 401 | Giải căn bậc hai và bậc ba phục vụ đo diện thể |
-| *Chính huyền / Chính thiết* | 197 | Lượng giác ứng dụng đo góc và thiên văn |
+| *Chính thiết* | 197 | Hàm tan lượng giác (*kiêng húy bỏ chữ huyền*) |
 | *Hồ thỉ* | 69 | Phép nối giữa đường cung tròn và dây cung |
 | *Đối số* | 52 | Hàm logarit giúp biến phép nhân thành phép cộng |
 | *Bát tuyến* | 52 | Tám hàm lượng giác cơ sở của bảng tra số |
 | *Phương trình* | 50 | Cải cách về bốn mẫu Hòa — Giảo tại Hạ biên quyển 10 |
 | *Cát viên* | 32 | Thuật toán chia đa giác tính hằng số Pi |
 
-- **Ghi chú đối chiếu:** Bảng trên phản ánh đúng các từ khóa đã chuẩn hóa dị tự trên **47 tệp không gồm Đề yếu**. Bốn trị số *Pi* chuẩn (**3,14159265**) xuất hiện **4 lần** ở *Hạ biên Q.15*, **8 lần** ở *Hạ biên Q.20* và **1 lần** ở *Biểu quyển 6 chi 5*, đối chiếu rõ với lỗi đảo chữ số **3,14159625** trong *Đề yếu d.22*.
+- **Ghi chú đối chiếu:** Bảng trên phản ánh đúng các từ khóa đã chuẩn hóa dị tự trên **47 tệp không gồm Đề yếu**. Trị số *Pi* chuẩn (**3,14159265**) xuất hiện **4 lần** ở *Hạ biên Q.15*, **8 lần** ở *Hạ biên Q.20* và **1 lần** ở *Biểu quyển 6 chi 5*, đối chiếu rõ với lỗi đảo chữ số **3,14159625** trong *Đề yếu d.21*.
 
 ## Tóm tắt định vị học thuật
 - **Tác phẩm:** *Ngự Chế Số Lý Tinh Uẩn* (nguyên gốc 53 quyển; bản số hóa hiện có **48 tệp** đủ Thượng biên Q.1–5 và Hạ biên Q.1–40).

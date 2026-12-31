@@ -15,7 +15,7 @@ Tân Pháp Toán Thư là **bộ đại bách khoa thiên văn lịch pháp Đô
 
 - **Khủng hoảng sai lệch của lịch cũ:** Từ sau đời *Thành Hóa*, lịch pháp *Đại Thống* ngày càng lệch xa bầu trời thật. Quan giữ đài lịch cố thủ theo lối cũ, còn *Chu Tử Ngu* kiến nghị dùng học giả phương Tây (*Long Hoa Dân, Đặng Ngọc Hàm*) hiệu chỉnh thì bị đình trệ suốt nhiều năm.
 - **Bước ngoặt nhật thực năm Sùng Trinh thứ 2 (1629):** Lịch cũ **tính sai ngày giờ nhật thực**. Bộ Lễ lập tức xin mở *Lịch cục*, giao **Từ Quang Khải** đứng đầu! Khi *Từ Quang Khải* lâm bệnh qua đời, **Lý Thiên Kinh** (*146 lượt xuất hiện trong 100 quyển!*) tiếp tục hoàn thiện và dâng đủ lịch thư cùng nghi khí.
-- **Cuộc đối đầu với Ngụy Văn Khôi (38 lượt trong 100 quyển):** Một học giả áo vải ở *Mãn Thành* là *Ngụy Văn Khôi* soạn *Lịch nguyên, Lịch trắc* phản bác tân pháp. *Từ Quang Khải* viết ngay thiên **Học lịch tiểu biện** (*lưu nguyên văn trong Q.15, 13.303 chữ!*) phản biện thẳng thừng khiến lập luận cũ bị bác bỏ.
+- **Cuộc đối đầu với Ngụy Văn Khôi (38 lượt trong 100 quyển):** Một học giả áo vải ở *Mãn Thành* là *Ngụy Văn Khôi* soạn *Lịch nguyên, Lịch trắc* phản bác tân pháp. *Từ Quang Khải* viết ngay thiên **Học lịch tiểu biện** (*lưu nguyên văn trong Q.15, 13.290 chữ; tiêu đề chính văn ghi Học toán tiểu biện!*) phản biện thẳng thừng khiến lập luận cũ bị bác bỏ.
 - **Nghịch lý chính trị cuối triều Minh:** Dù lập hai cục đo thử suốt nhiều năm và ai cũng thấy tân pháp chính xác hơn hẳn, sự kìm kẹp phe cánh khiến *nhà Minh không kịp ban hành* — mãi sang đầu nhà *Thanh*, **Thang Nhược Vọng** gom lại bản thảo, bổ sung *Lịch pháp tây truyền* và *Tân pháp biểu dị* thành bộ *100 quyển* này.
 
 ---
@@ -59,7 +59,7 @@ Quét trực tiếp trên **100 quyển chính văn** (*không tính 5 tệp ti�
 - *Đại Thống / Thụ Thời*: **192 lượt** (*đối chiếu trực tiếp hai bộ lịch Minh — Nguyên!*).
 - *Bạch đạo*: **95 lượt**; *Kính viễn vọng*: **75 lượt**; *Bát tuyến*: **49 lượt**; *Tuế sai*: **29 lượt**; *Hỗn thiên nghi*: **26 lượt**; *Địa viên* (*mô hình Trái Đất hình cầu*): **4 lượt**.
 - **Nhân vật lịch sử Đông — Tây hiện diện ngay trong chính văn:**
-- *Lý Thiên Kinh*: **146 lượt**; *Đa Lộc Mỗ (Ptolemy)*: **145 lượt**; *Đệ Cốc (Tycho Brahe)*: **138 lượt**; *Thang Nhược Vọng*: **93 lượt**; *La Nhã Các*: **67 lượt**; *Từ Quang Khải*: **63 lượt**; *Ngụy Văn Khôi*: **38 lượt**; *Quách Thủ Kính*: **34 lượt**; *Lý Chi Tảo*: **10 lượt**; *Đặng Ngọc Hàm*: **9 lượt**; *Ca Bạch Ni (Copernicus, chép bằng dị tự chữ Ca hoặc Địa)*: **9 lượt**; *Tổ Xung Chi*: **8 lượt**; *Lợi Mã Đậu (Matteo Ricci)*: **6 lượt**; *Long Hoa Dân*: **3 lượt**.
+- *Lý Thiên Kinh*: **146 lượt**; *Đa Lộc Mỗ (Ptolemy)*: **145 lượt** (*chưa tính 9 lượt biến âm hiếm là Đa La Mỗ 7, Đa Lặc Mỗ 1 và Đa Lục Mỗ 1*); *Đệ Cốc (Tycho Brahe)*: **138 lượt**; *Thang Nhược Vọng*: **93 lượt**; *La Nhã Các*: **67 lượt**; *Từ Quang Khải*: **55 lượt** (*54 lượt trong chính văn, cộng 1 dòng tiêu đề chữ dị thể ở Q.95*); *Ngụy Văn Khôi*: **38 lượt**; *Quách Thủ Kính*: **34 lượt**; *Lý Chi Tảo*: **10 lượt**; *Đặng Ngọc Hàm*: **9 lượt**; *Ca Bạch Ni / Cốc Bạch Ni (Copernicus, 9 chữ Ca + 5 chữ Cốc)*: **14 lượt**; *Tổ Xung Chi*: **8 lượt**; *Lợi Mã Đậu (Matteo Ricci)*: **6 lượt**; *Long Hoa Dân*: **3 lượt**.
 
 ---
 
@@ -68,7 +68,7 @@ Quét trực tiếp trên **100 quyển chính văn** (*không tính 5 tệp ti�
 Bảng đếm nhân danh trong *Tân Pháp Toán Thư* vẽ lại cực kỳ chuẩn xác **bức tranh tri thức thế kỷ 17 tại Bắc Kinh**:
 
 - **Trọng tâm đặt ở mô hình Tycho Brahe (Đệ Cốc, 138 lượt) và Ptolemy (Đa Lộc Mỗ, 145 lượt):** Hai cái tên này chiếm áp đảo vì hệ *Sùng Trinh Lịch Thư* áp dụng mô hình **địa tĩnh lai ghép của Tycho Brahe** (*Mặt Trăng và Mặt Trời quay quanh Trái Đất, còn 5 hành tinh quay quanh Mặt Trời*) để vừa chính xác khi tính nhật nguyệt thực vừa dễ dung hòa với quan niệm cổ truyền.
-- **Sự có mặt kín đáo nhưng thật của Copernicus (9 lượt bằng dị tự):** Nếu quét đúng một mặt chữ hiện đại sẽ tưởng *0 lượt*, nhưng khi quét đủ dị tự Tứ Khố ta tìm thấy **9 lượt** nhắc tới *Copernicus* — chứng minh thông tin về mô hình nhật tâm đã đặt chân tới *Trung Hoa* ngay từ thế kỷ 17!
+- **Sự có mặt kín đáo nhưng thật của Copernicus (14 lượt bằng dị tự):** Nếu quét đúng một mặt chữ hiện đại sẽ tưởng *0 lượt*, nhưng khi quét đủ dị tự Tứ Khố ta tìm thấy **14 lượt** nhắc tới *Copernicus* (*9 lượt Ca Bạch Ni và 5 lượt Cốc Bạch Ni*) — chứng minh thông tin về mô hình nhật tâm đã đặt chân tới *Trung Hoa* ngay từ thế kỷ 17!
 - **Bối cảnh kính viễn vọng (75 lượt):** Kính viễn vọng (*viễn kính*) xuất hiện dày đặc như công cụ **kiểm nghiệm thực địa** chứ không còn là món đồ lạ hiếu kỳ.
 - **Tinh thần khoa học ở Giao thực lịch chỉ Q.7 (Q.70, 12.892 chữ):** Tuyên ngôn bất hủ mở đầu quyển: *tính thực mà không đo thực thì lấy gì kiểm chứng phép mình — không cưỡng ép bầu trời thì cũng tự lừa mình*!
 
@@ -87,7 +87,7 @@ Bộ sách mở màn bằng **5 tệp tiền văn** (*2.240 chữ / 124 dòng*):
 **Các quyển thực chiến đáng đọc nhất trong 100 quyển:**
 - **Q.1 (Duyên khởi nhất, 12.629 chữ):** Sắc lệnh mở cục sửa lịch giao cho *Từ Quang Khải*.
 - **Q.5 (Duyên khởi ngũ, 11.999 chữ):** Sớ tấu của *Lý Thiên Kinh* ngày 20 tháng 8 năm *Sùng Trinh thứ 8 (1635)* báo cáo đối chứng nguyệt thực.
-- **Q.15 (Học lịch tiểu biện, 13.303 chữ):** Văn bản phản biện trực diện của *Từ Quang Khải* trước *Ngụy Văn Khôi*.
+- **Q.15 (Học lịch / Học toán tiểu biện, 13.290 chữ):** Văn bản phản biện trực diện của *Từ Quang Khải* trước *Ngụy Văn Khôi*.
 - **Q.30 (Nguyệt ly lịch chỉ Q.3, 11.695 chữ):** Luận thuyết *tam hoàn tỷ lệ* xác định kích thước tương đối Mặt Trời — Mặt Trăng — Trái Đất.
 - **Q.70 (Giao thực lịch chỉ Q.7, 12.892 chữ):** Thực nghiệm đo phần che khuất nhật thực tại thực địa.
 - **Q.100 (Tân pháp biểu dị hạ, 6.596 chữ):** Tổng kết so sánh giữa phép lịch mới và phép lịch cũ đầu đời *Thanh*.
@@ -104,7 +104,7 @@ Bộ sách mở màn bằng **5 tệp tiền văn** (*2.240 chữ / 124 dòng*):
 | Quyển 21 đến Quyển 40 | 20 | 148.603 | 9.619 | Nhật triền, Nguyệt ly (Tam hoàn tỷ lệ), đầu Ngũ vĩ |
 | Quyển 41 đến Quyển 60 | 20 | 77.856 | 4.862 | Ngũ vĩ lịch chỉ và biểu, Hằng tinh (gồm 8 tệp bảng ngắn) |
 | Quyển 61 đến Quyển 80 | 20 | 112.109 | 6.467 | Giao thực lịch chỉ và biểu, đo đạc thực nghiệm nhật thực |
-| Quyển 81 đến Quyển 100 | 20 | 143.197 | 9.671 | Đo lường toàn nghĩa (Q.90–95) và Tân pháp biểu dị (Q.100) |
+| Quyển 81 đến Quyển 100 | 20 | 143.197 | 9.671 | Đo lường toàn nghĩa (Q.87–96) và Tân pháp biểu dị (Q.100) |
 | **Tổng cộng toàn bộ sách** | **105** | **677.669** | **41.352** | **105 tệp duy nhất (91 quyển dày, 9 quyển bảng lược số)** |
 
 - **Ghi chú kiểm toán minh bạch:** Sáu dòng phân nhóm cộng khớp chính xác **105 tệp**, **677.669 chữ Hán thuộc dải chuẩn** và **41.352 dòng sạch**. Trong cụm *Q.21–40* có **1 quyển** (*Q.35*) và cụm *Q.41–60* có **8 quyển** (*Q.46, Q.48, Q.50, Q.51, Q.52, Q.54, Q.59, Q.60*) chỉ lưu tiêu đề hoặc thuyết minh ngắn của bảng thiên văn.
@@ -124,7 +124,7 @@ Bộ sách mở màn bằng **5 tệp tiền văn** (*2.240 chữ / 124 dòng*):
 - **Nguyên tắc 1 — Đừng bỏ qua 9 quyển bảng ngắn:** Biết trước các quyển bảng *Q.35, Q.46, Q.48, Q.50–52, Q.54, Q.59–60* trên bản số hóa chỉ còn khung đề mục để dồn thời gian vào **91 quyển lý luận và thực nghiệm**.
 - **Nguyên tắc 2 — Khai thác Q.70 Giao thực lịch chỉ như chuẩn kiểm chứng:** Triết lý *tính phải đi đôi với đo thật* là thước đo vàng cho mọi ngành dự báo và lịch số.
 - **Nguyên tắc 3 — Theo dõi câu chuyện tranh luận qua Q.1, Q.5, Q.15:** Bộ ba này cho thấy khoa học phát triển qua **thực nghiệm công khai**, đối chiếu dự đoán với thiên tượng thật chứ không qua quyền lực hay danh tiếng.
-- **Nguyên tắc 4 — Đọc tên phương Tây qua lăng kính dị tự Tứ Khố:** Nhớ đối chiếu cả *Ca Bạch Ni / Địa Bạch Ni (Copernicus, 9 lượt)*, *Đệ Cốc (Tycho Brahe, 138 lượt)* và *Đa Lộc Mỗ (Ptolemy, 145 lượt)*.
+- **Nguyên tắc 4 — Đọc tên phương Tây qua lăng kính dị tự Tứ Khố:** Nhớ đối chiếu cả *Ca Bạch Ni / Cốc Bạch Ni (Copernicus, 14 lượt)*, *Đệ Cốc (Tycho Brahe, 138 lượt)* và *Đa Lộc Mỗ (Ptolemy, 145 lượt)*.
 - **Nguyên tắc 5 — Kết hợp đọc Tiết khí — Trung khí (264 lượt) để chuẩn hóa lịch âm:** Nắm chắc ranh giới *Hoàng đạo — Xích đạo — Bạch đạo* là nền tảng khoa học vững chắc nhất cho mọi phép tính *Lịch pháp*.
 
 
