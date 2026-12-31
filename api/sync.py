@@ -22,7 +22,7 @@ import sqlite3
 import time
 from typing import Optional
 
-from fastapi import APIRouter, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import AliasChoices, BaseModel, Field, model_validator
@@ -30,10 +30,6 @@ from sqlalchemy import text
 
 from api import auth as _auth
 from engine.db import database_url, is_postgres, session_scope
-
-router = APIRouter(prefix="/api/sync", tags=["sync"])
-logger = logging.getLogger(__name__)
-
 
 # ─── service-to-service auth ────────────────────────────────────────────────
 
@@ -52,6 +48,20 @@ def _require_service_key(x_api_key: Optional[str]) -> None:
         )
     if not x_api_key or not secrets.compare_digest(x_api_key, expected):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid service key")
+
+
+def _dep_require_service_key(
+    x_api_key: Optional[str] = Header(default=None, alias="X-API-Key"),
+) -> None:
+    _require_service_key(x_api_key)
+
+
+router = APIRouter(
+    prefix="/api/sync",
+    tags=["sync"],
+    dependencies=[Depends(_dep_require_service_key)],
+)
+logger = logging.getLogger(__name__)
 
 
 # ─── schema ensure (driver-aware) ───────────────────────────────────────────

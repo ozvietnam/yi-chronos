@@ -443,7 +443,6 @@ def compose_deep_reading(
         "principle_ids": [p["id"] for p in _principles().get("principles") or []],
         "reading_steps": _principles().get("reading_steps") or [],
         "forbid": _principles().get("forbid_user_facing") or [],
-        "journal": "docs/design/than-so-thu-vien-tham-nhuan.md",
     }
     if birth_day is not None and birth_month is not None and birth_year is not None:
         layers["cheiro_birth_layers"] = _cheiro_birth_layers(birth_day, birth_month, birth_year)
