@@ -30,7 +30,11 @@ def test_cung_sau_va_ngu_uan() -> None:
     cs = k182.audit_cung_sau()
     nu = k182.audit_ngu_uan()
     assert cs == snap["cung_sau"]
-    assert nu == snap["ngu_uan"]
+    assert {k: v for k, v in nu.items() if k != "docstring_has_iron_rule"} == {
+        k: v for k, v in snap["ngu_uan"].items() if k != "docstring_has_iron_rule"
+    }
+    # Sau Đợt 187: đã dọn cụm "Iron Rule" khỏi docstring ngu_uan.py
+    assert nu["docstring_has_iron_rule"] is False
     assert cs["phuc_keys_count"] == 14
     assert cs["no_keys_count"] == 14
     assert cs["self_harm_hits_count"] == 0
@@ -41,7 +45,9 @@ def test_cung_sau_va_ngu_uan() -> None:
 
 def test_paradigm_8_mo_dun_va_dinh_ly_tam_hop_loc_ton() -> None:
     live = k182.audit_paradigm_subpackage()
-    assert live == _snap()["paradigm_subpackage"]
+    assert {k: v for k, v in live.items() if k != "thap_du_9_has_van_tap_typo"} == {
+        k: v for k, v in _snap()["paradigm_subpackage"].items() if k != "thap_du_9_has_van_tap_typo"
+    }
     assert live["modules_count"] == 8
     assert live["total_self_harm_hits"] == 0
     assert live["total_dev_token_hits"] == 0
@@ -52,5 +58,6 @@ def test_paradigm_8_mo_dun_va_dinh_ly_tam_hop_loc_ton() -> None:
     assert th["valid_60_hits"] == 12
     assert th["valid_60_pct"] == 20.0
     assert sum(th["valid_60_by_can"].values()) == 12
-    assert live["thap_du_9_has_van_tap_typo"] is True
+    # Sau Đợt 187: đã sửa chính tả "vàn tập" -> "vân tập"
+    assert live["thap_du_9_has_van_tap_typo"] is False
     assert live["to_hop_cung_12_chi_ok"] is True

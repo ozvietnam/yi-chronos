@@ -10,7 +10,7 @@ Khung phân tích: mỗi chính tinh / cung soi qua 5 lớp Ngũ Uẩn (Phật h
 Nguồn dữ liệu: ``data/yi_wiki/tuvibonba_ngu_uan.json`` (build bởi
 ``scripts/tuvibonba_import.py`` từ corpus 98 video Tử Vi Bôn Ba).
 
-Đạo đức luận giải (Iron Rule #4/#6/#8 + Tử Vi Bôn Ba):
+Đạo đức luận giải (nguyên tắc đọc đồng dạng, Tử Vi Bôn Ba):
   - Lá số là BẢN ĐỒ, không phải bản án. Sao không tốt không xấu —
     miếu/hãm chỉ là ĐỘ KHÓ của bài học.
   - Luận đoán nào khiến người đọc sợ hãi và tê liệt hành động là luận

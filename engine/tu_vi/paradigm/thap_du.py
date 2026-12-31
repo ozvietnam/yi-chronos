@@ -12,7 +12,7 @@
 | 6 | Tam hợp hung | tả hữu thụ địch — địch 2 bên |
 | 7 | Lân phương cát | lưỡng lân tương phù — hàng xóm phù |
 | 8 | Lân phương hung | lưỡng nan tương vũ — hàng xóm hại |
-| 9 | Cả 4 cát | thiên tường vàn tập — mây ngũ sắc |
+| 9 | Cả 4 cát | thiên tường vân tập — mây ngũ sắc |
 | 10 | Cả 4 hung | tứ diện sở ca — vây 4 phía |
 
 Nguồn: tdts.S1.Q43-Q52
@@ -28,7 +28,7 @@ THAP_DU_NAMES: dict[int, str] = {
     6:  "Tả hữu thụ địch (địch 2 bên đánh tới)",
     7:  "Lưỡng lân tương phù (2 hàng xóm phù trợ)",
     8:  "Lưỡng nan tương vũ (2 hàng xóm mưu hại)",
-    9:  "Thiên tường vàn tập (mây ngũ sắc chầu)",
+    9:  "Thiên tường vân tập (mây ngũ sắc chầu)",
     10: "Tứ diện sở ca (vây 4 phía không thoát)",
 }
 
