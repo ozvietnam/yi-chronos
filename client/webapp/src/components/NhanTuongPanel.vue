@@ -29,6 +29,7 @@ import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
 import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
 import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
+import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1357,6 +1358,10 @@ onBeforeUnmount(() => {
         <details class="nt-mini-details nt-galton-drawer">
           <summary>So sánh theo phân bố chuẩn Galton 1892 (5.000 ngón tay)</summary>
           <GaltonFingerChart :fingers="form.fingerprint.fingers" />
+        </details>
+        <details class="nt-mini-details nt-whorl-odds-drawer">
+          <summary>Có mấy hoa tay là hiếm? Giải mã lời đồn bằng Galton (1892)</summary>
+          <WhorlOddsExplorer />
         </details>
       </div>
 

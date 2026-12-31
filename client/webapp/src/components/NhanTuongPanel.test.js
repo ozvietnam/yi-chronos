@@ -853,6 +853,10 @@ describe("NhanTuongPanel", () => {
     expect(fingerDrawer).not.toBeNull();
     expect(fingerDrawer.open).toBe(false);
     expect(fingerDrawer.textContent).toContain("84,15%");
+    const whorlDrawer = host.querySelector(".nt-whorl-odds-drawer");
+    expect(whorlDrawer).not.toBeNull();
+    expect(whorlDrawer.open).toBe(false);
+    expect(whorlDrawer.textContent).toContain("27,35%");
     const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
     expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
   });
