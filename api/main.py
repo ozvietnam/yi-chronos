@@ -6357,6 +6357,47 @@ class AuspiciousDayRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
+import re as _auspicious_re
+
+_AUSPICIOUS_TR_RE = _auspicious_re.compile(r",?[ \t]*tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", _auspicious_re.IGNORECASE)
+_AUSPICIOUS_EMPTY_PAREN_RE = _auspicious_re.compile(r"\([ \t]*\)")
+_AUSPICIOUS_PUNCT_SPACE_RE = _auspicious_re.compile(r"(?<=\S)[ \t]+([.,;:])")
+_AUSPICIOUS_MULTI_SPACE_RE = _auspicious_re.compile(r"[ \t]{2,}")
+_AUSPICIOUS_DROP_KEYS = frozenset({"trang", "trang_cau"})
+
+
+def _clean_auspicious_public(obj: object) -> object:
+    """Làm sạch phản hồi công khai lịch ngày: bỏ tên sách/tác giả hiện đại, số trang và trích nguyên văn."""
+    if isinstance(obj, str):
+        s = obj
+        for old, new in (
+            ("«Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính)", "Lịch pháp cổ truyền (vòng 12 thần Thanh Long)"),
+            ("Hoàng Tuấn, «Nguyên lý chọn ngày theo lịch can chi»", "Đối chiếu lịch pháp can chi cổ truyền"),
+            ("Nguyễn Văn Chính", "lịch pháp cổ truyền"),
+            ("Hoàng Tuấn", "đối chiếu cổ truyền"),
+            ("Ví dụ ở tr. 8 (", "Một ví dụ cổ ("),
+        ):
+            if old in s:
+                s = s.replace(old, new)
+        s = _AUSPICIOUS_TR_RE.sub("", s)
+        s = _AUSPICIOUS_EMPTY_PAREN_RE.sub("", s)
+        s = _AUSPICIOUS_PUNCT_SPACE_RE.sub(r"\1", s)
+        return _AUSPICIOUS_MULTI_SPACE_RE.sub(" ", s).strip()
+    if isinstance(obj, list):
+        return [_clean_auspicious_public(x) for x in obj]
+    if isinstance(obj, dict):
+        out: dict[str, object] = {}
+        for k, v in obj.items():
+            if k in _AUSPICIOUS_DROP_KEYS:
+                continue
+            if k == "cau" and isinstance(v, str):
+                out[k] = "Quy tắc tra cứu lịch pháp cổ truyền theo can chi và vòng 12 thần."
+            else:
+                out[k] = _clean_auspicious_public(v)
+        return out
+    return obj
+
+
 @app.post("/api/yi-wiki/auspicious-day")
 def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
     """Lịch ngày của một tháng theo sách: hoàng đạo, hắc đạo, giờ hoàng đạo, ngày sách dặn tuổi ấy tránh.
@@ -6371,30 +6412,7 @@ def yi_wiki_auspicious_day(req: AuspiciousDayRequest) -> dict:
             status_code=422,
             detail="Chưa lập được lịch tháng. Bạn kiểm tra lại ngày giờ sinh và tháng cần xem.",
         ) from exc
-
-    import re as _re
-
-    def _clean_auspicious(obj):
-        if isinstance(obj, str):
-            s = obj
-            for old, new in (
-                ("«Chọn việc theo lịch âm» (hiệu đính Nguyễn Văn Chính)", "Lịch pháp cổ truyền (vòng 12 thần Thanh Long)"),
-                ("Hoàng Tuấn, «Nguyên lý chọn ngày theo lịch can chi»", "Đối chiếu lịch pháp can chi cổ truyền"),
-                ("Nguyễn Văn Chính", "lịch pháp cổ truyền"),
-                ("Hoàng Tuấn", "đối chiếu cổ truyền"),
-            ):
-                if old in s:
-                    s = s.replace(old, new)
-            s = _re.sub(r",?[ \t]*tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", "", s, flags=_re.IGNORECASE)
-            s = _re.sub(r"\([ \t]*\)", "", s)
-            return _re.sub(r"[ \t]{2,}", " ", s).strip()
-        if isinstance(obj, list):
-            return [_clean_auspicious(x) for x in obj]
-        if isinstance(obj, dict):
-            return {k: _clean_auspicious(v) for k, v in obj.items()}
-        return obj
-
-    return {"status": "ok", **_clean_auspicious(r)}
+    return {"status": "ok", **_clean_auspicious_public(r)}
 
 
 class LifeOverviewRequest(BaseModel):

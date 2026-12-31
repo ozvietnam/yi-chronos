@@ -151,14 +151,15 @@ def sanitize_ky_mon_public(obj: Any) -> Any:
             if k == "source_book" and isinstance(v, dict):
                 sb: dict[str, Any] = {}
                 for sk, sv in v.items():
-                    if sk == "restoration_path":
+                    if sk in ("restoration_path", "publisher", "pages"):
                         continue
                     nsk = _KEY_RENAMES.get(sk, sk)
-                    sb[nsk] = (
-                        "Tổng hợp cổ thư Kỳ Môn"
-                        if sk == "author"
-                        else sanitize_ky_mon_public(sv)
-                    )
+                    if sk == "author":
+                        sb[nsk] = "Tổng hợp cổ thư Kỳ Môn"
+                    elif sk == "restoration_status" and isinstance(sv, str):
+                        sb[nsk] = sanitize_ky_mon_public(sv).replace("(bìa, lời nói đầu và)", "(bìa và lời nói đầu)")
+                    else:
+                        sb[nsk] = sanitize_ky_mon_public(sv)
                 out[nk] = sb
             else:
                 out[nk] = sanitize_ky_mon_public(v)

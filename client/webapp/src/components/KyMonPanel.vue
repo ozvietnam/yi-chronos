@@ -750,8 +750,7 @@ const catHungClass = (label) => {
       <div v-if="wiki?.source_book" class="km-source-card">
         <h4>📚 Tài liệu đối chiếu</h4>
         <p>
-          <strong>{{ wiki.source_book.title }}</strong> — {{ wiki.source_book.author }}, {{ wiki.source_book.publisher }}.
-          {{ wiki.source_book.pages }} trang.
+          <strong>{{ wiki.source_book.title }}</strong> — {{ wiki.source_book.author }}<template v-if="wiki.source_book.publisher">, {{ wiki.source_book.publisher }}</template><template v-if="wiki.source_book.pages">. {{ wiki.source_book.pages }} trang</template>.
           <span class="km-source-note">{{ wiki.source_book.restoration_status }}</span>
         </p>
         <p class="km-source-paradigm">

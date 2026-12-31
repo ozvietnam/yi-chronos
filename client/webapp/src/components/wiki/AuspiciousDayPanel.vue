@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Lịch ngày của một tháng theo sách «Chọn việc theo lịch âm»: mỗi ngày thuộc thần hoàng đạo hay hắc đạo nào,
+ * Lịch ngày của một tháng theo lịch pháp cổ truyền: mỗi ngày thuộc thần hoàng đạo hay hắc đạo nào,
  * giờ hoàng đạo, và ngày nào sách dặn tuổi của người xem nên tránh. Không chấm điểm, không xếp hạng.
  * Ngày sinh lấy từ hồ sơ đang xem; chưa có hồ sơ thì nhập tại chỗ.
  */
@@ -161,8 +161,8 @@ async function saoChepNgay(day) {
       <section class="ln-khoi">
         <h3>Tuổi {{ result.tuoi.can }} {{ result.tuoi.chi }} (năm âm lịch {{ result.tuoi.nam_am_lich }})</h3>
         <p>
-          Sách viết: «{{ result.tuoi.cau }}» (tr. {{ result.tuoi.trang_cau }}). Bảng «những ngày kỵ cho các tuổi»
-          (tr. {{ result.tuoi.trang }}) ghi cho tuổi này bốn ngày: <b>{{ result.tuoi.ngay_ky.join(", ") }}</b>.
+          Sách viết: «{{ result.tuoi.cau }}»<template v-if="result.tuoi.trang_cau"> (tr. {{ result.tuoi.trang_cau }})</template>. Bảng «những ngày kỵ cho các tuổi»<template v-if="result.tuoi.trang">
+          (tr. {{ result.tuoi.trang }})</template> ghi cho tuổi này bốn ngày: <b>{{ result.tuoi.ngay_ky.join(", ") }}</b>.
         </p>
         <p v-if="result.tuoi.in_sai" class="ln-nho">{{ result.tuoi.in_sai }}</p>
         <p>
@@ -198,11 +198,11 @@ async function saoChepNgay(day) {
               </tr>
               <tr v-if="ngayMo === d.date" class="ln-chi-tiet">
                 <td colspan="5">
-                  <p>Sách ghi về {{ d.than.ten }} {{ d.than.loai }}: «{{ d.than.cau }}» (tr. {{ d.than.trang }})</p>
+                  <p>Sách ghi về {{ d.than.ten }} {{ d.than.loai }}: «{{ d.than.cau }}»<template v-if="d.than.trang"> (tr. {{ d.than.trang }})</template></p>
                   <p>Giờ hoàng đạo của ngày {{ d.chi }}:
                     <span v-for="(g, i) in d.gio_hoang_dao" :key="g.chi">{{ i ? " · " : "" }}{{ g.chi }} ({{ g.gio }}, {{ g.than }})</span>.
                   </p>
-                  <p v-if="d.ky_tuoi">Ngày {{ d.can }} {{ d.chi }} nằm trong bốn ngày bảng tr. {{ result.tuoi.trang }} ghi cho tuổi {{ result.tuoi.can }} {{ result.tuoi.chi }}.</p>
+                  <p v-if="d.ky_tuoi">Ngày {{ d.can }} {{ d.chi }} nằm trong bốn ngày<template v-if="result.tuoi.trang"> bảng tr. {{ result.tuoi.trang }}</template><template v-else> kỵ</template> ghi cho tuổi {{ result.tuoi.can }} {{ result.tuoi.chi }}.</p>
                   <div class="ln-ct-actions">
                     <button
                       type="button"
@@ -228,10 +228,10 @@ async function saoChepNgay(day) {
 
       <section class="ln-khoi ln-nguon">
         <h3>Sách tính thế nào</h3>
-        <p>Ngày: «{{ result.cach_tinh.ngay.cau }}» (tr. {{ result.cach_tinh.ngay.trang }}); các tháng sau khởi ở Dần, Thìn, Ngọ, Thân, Tuất. Từ ngày Thanh long đi thuận mười hai chi: {{ result.vong.map((v) => v.ten).join(" → ") }}.</p>
-        <p>Giờ: «{{ result.cach_tinh.gio.cau }}» (tr. {{ result.cach_tinh.gio.trang }}).</p>
-        <p>Về hắc đạo, sách dặn: «{{ result.cach_tinh.hac_dao.cau }}» (tr. {{ result.cach_tinh.hac_dao.trang }})</p>
-        <p>{{ result.doi_chieu.giong }} Tác giả sách ấy nhận xét về cả phép này: «{{ result.doi_chieu.cau }}» ({{ result.doi_chieu.sach }}, tr. {{ result.doi_chieu.trang }}).</p>
+        <p>Ngày: «{{ result.cach_tinh.ngay.cau }}»<template v-if="result.cach_tinh.ngay.trang"> (tr. {{ result.cach_tinh.ngay.trang }})</template>; các tháng sau khởi ở Dần, Thìn, Ngọ, Thân, Tuất. Từ ngày Thanh long đi thuận mười hai chi: {{ result.vong.map((v) => v.ten).join(" → ") }}.</p>
+        <p>Giờ: «{{ result.cach_tinh.gio.cau }}»<template v-if="result.cach_tinh.gio.trang"> (tr. {{ result.cach_tinh.gio.trang }})</template>.</p>
+        <p>Về hắc đạo, sách dặn: «{{ result.cach_tinh.hac_dao.cau }}»<template v-if="result.cach_tinh.hac_dao.trang"> (tr. {{ result.cach_tinh.hac_dao.trang }})</template></p>
+        <p>{{ result.doi_chieu.giong }} Nhận xét chung về cả phép này: «{{ result.doi_chieu.cau }}» ({{ result.doi_chieu.sach }}<template v-if="result.doi_chieu.trang">, tr. {{ result.doi_chieu.trang }}</template>).</p>
         <p class="ln-nho">{{ result.cho_sach_lech }}</p>
         <p class="ln-nho">{{ result.quy_uoc }}</p>
         <p class="ln-nho">Nguồn: {{ result.nguon }}. {{ result.ghi_chu }}</p>
