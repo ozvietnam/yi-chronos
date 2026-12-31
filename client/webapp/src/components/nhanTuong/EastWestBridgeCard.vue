@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from "vue";
+import { foldVi } from "./foldVi.js";
 
 // Bảng đối chiếu tương tác Đông – Tây giữa cổ thư Nhân Tướng (phạm vi công cộng)
 // và các công trình khoa học biểu cảm – sinh trắc nền tảng trước năm 1912.
@@ -229,9 +230,37 @@ const BRIDGES = [
 ];
 
 const selectedId = ref("fold");
-const active = computed(
-  () => BRIDGES.find((b) => b.id === selectedId.value) || BRIDGES[0],
+const query = ref("");
+
+const filteredBridges = computed(() => {
+  const q = foldVi(query.value.trim());
+  if (!q) return BRIDGES;
+  return BRIDGES.filter((b) =>
+    foldVi(`${b.short} ${b.eastSource} ${b.westSource} ${b.eastView} ${b.westView}`).includes(q),
+  );
+});
+
+const activeIndex = computed(() => {
+  const list = filteredBridges.value;
+  if (!list.length) return -1;
+  const idx = list.findIndex((b) => b.id === selectedId.value);
+  return idx >= 0 ? idx : 0;
+});
+
+const active = computed(() =>
+  activeIndex.value >= 0 ? filteredBridges.value[activeIndex.value] : null,
 );
+
+function stepBridge(delta) {
+  const list = filteredBridges.value;
+  if (list.length < 2) return;
+  const next = (activeIndex.value + delta + list.length) % list.length;
+  selectedId.value = list[next].id;
+}
+
+function clearQuery() {
+  query.value = "";
+}
 </script>
 
 <template>
@@ -244,14 +273,55 @@ const active = computed(
         </svg>
         <h4 class="ewb-title">Đối chiếu Đông – Tây: Cổ thư gặp Khoa học</h4>
       </div>
+      <div class="ewb-toolbar">
+        <input
+          v-model="query"
+          type="search"
+          class="ewb-search"
+          placeholder="Tìm tác giả hoặc chủ đề (vd: dai hoc, Hippocrates)…"
+          aria-label="Tìm cặp đối chiếu Đông Tây"
+        />
+        <button
+          v-if="query.trim()"
+          type="button"
+          class="ewb-nav-btn"
+          aria-label="Xóa từ khóa tìm kiếm"
+          @click="clearQuery"
+        >
+          Xóa
+        </button>
+        <div class="ewb-pager" role="group" aria-label="Chuyển cặp trước hoặc sau">
+          <button
+            type="button"
+            class="ewb-nav-btn"
+            :disabled="filteredBridges.length < 2"
+            aria-label="Cặp trước"
+            @click="stepBridge(-1)"
+          >
+            ‹
+          </button>
+          <span class="ewb-counter" aria-live="polite">
+            {{ active ? `${activeIndex + 1}/${filteredBridges.length}` : "0/0" }}
+          </span>
+          <button
+            type="button"
+            class="ewb-nav-btn"
+            :disabled="filteredBridges.length < 2"
+            aria-label="Cặp sau"
+            @click="stepBridge(1)"
+          >
+            ›
+          </button>
+        </div>
+      </div>
       <div class="ewb-tabs" role="group" aria-label="Chọn cặp đối chiếu">
         <button
-          v-for="item in BRIDGES"
+          v-for="item in filteredBridges"
           :key="item.id"
           type="button"
           class="ewb-tab"
-          :class="{ 'is-active': selectedId === item.id }"
-          :aria-pressed="selectedId === item.id"
+          :class="{ 'is-active': active && active.id === item.id }"
+          :aria-pressed="Boolean(active && active.id === item.id)"
           @click="selectedId = item.id"
         >
           {{ item.short }}
@@ -259,22 +329,25 @@ const active = computed(
       </div>
     </div>
 
-    <div class="ewb-grid">
-      <article class="ewb-col ewb-east">
-        <span class="ewb-badge">Á Đông · {{ active.eastSource }}</span>
-        <p class="ewb-quote">{{ active.eastQuote }}</p>
-        <p class="ewb-body">{{ active.eastView }}</p>
-      </article>
-      <article class="ewb-col ewb-west">
-        <span class="ewb-badge ewb-badge-west">Thực chứng · {{ active.westSource }}</span>
-        <p class="ewb-quote">{{ active.westQuote }}</p>
-        <p class="ewb-body">{{ active.westView }}</p>
-      </article>
-    </div>
+    <template v-if="active">
+      <div class="ewb-grid">
+        <article class="ewb-col ewb-east">
+          <span class="ewb-badge">Á Đông · {{ active.eastSource }}</span>
+          <p class="ewb-quote">{{ active.eastQuote }}</p>
+          <p class="ewb-body">{{ active.eastView }}</p>
+        </article>
+        <article class="ewb-col ewb-west">
+          <span class="ewb-badge ewb-badge-west">Thực chứng · {{ active.westSource }}</span>
+          <p class="ewb-quote">{{ active.westQuote }}</p>
+          <p class="ewb-body">{{ active.westView }}</p>
+        </article>
+      </div>
 
-    <p class="ewb-action">
-      <strong>Tự quán sát hôm nay:</strong> {{ active.action }}
-    </p>
+      <p class="ewb-action">
+        <strong>Tự quán sát hôm nay:</strong> {{ active.action }}
+      </p>
+    </template>
+    <p v-else class="ewb-empty">Không tìm thấy cặp đối chiếu phù hợp với “{{ query.trim() }}”.</p>
   </section>
 </template>
 
@@ -307,6 +380,68 @@ const active = computed(
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--read-heading, #f3e6c8);
+}
+.ewb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ewb-search {
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text, #f0e6d5);
+  font-size: 0.8rem;
+}
+.ewb-search::placeholder {
+  color: var(--read-text-dim, #bfa98b);
+}
+.ewb-search:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.ewb-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ewb-nav-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.25));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-heading, #f3e6c8);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.ewb-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ewb-nav-btn:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.ewb-counter {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--read-text-dim, #bfa98b);
+}
+.ewb-empty {
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px dashed var(--read-border, rgba(232, 190, 90, 0.25));
+  font-size: 0.8rem;
+  color: var(--read-text-dim, #bfa98b);
 }
 .ewb-tabs {
   display: flex;
