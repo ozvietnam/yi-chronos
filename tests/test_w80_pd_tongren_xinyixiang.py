@@ -177,8 +177,8 @@ def test_w80_domain_accuracy_and_scholarly_notes() -> None:
     ).read_text(encoding="utf-8")
     for req in (
         "1027",
-        "14.524",
-        "1.017",
+        "14.436",
+        "973",
         "Vương Duy Nhất",
         "290 huyệt",
         "Thần đình",
@@ -197,8 +197,8 @@ def test_w80_domain_accuracy_and_scholarly_notes() -> None:
     for req in (
         "Tô Tụng",
         "Hàn Công Liêm",
-        "13.581",
-        "942",
+        "13.717",
+        "935",
         "478",
         "35 độ thiếu nhược",
         "8 tầng bánh xe",

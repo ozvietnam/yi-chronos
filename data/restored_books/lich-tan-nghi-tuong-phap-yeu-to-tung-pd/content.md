@@ -1,11 +1,11 @@
 <!-- page 1 -->
 # Tân Nghi Tượng Pháp Yếu — Tứ Khố Toàn Thư (Trọn Bộ 3 Quyển, 1086–1092)
 
-Tân Nghi Tượng Pháp Yếu là **kiệt tác cơ khí thiên văn học vĩ đại bậc nhất thời Bắc Tống** của tể tướng – nhà bác học **Tô Tụng** (tên tự *Tử Dung*, quê Nam An, dời cư Đan Đồ; tiến sĩ năm Khánh Lịch thứ 2, chức *Hữu bộc xạ kiêm Trung thư môn hạ thị lang*, tước *Triệu quận công*). Sách ghi chép trọn vẹn bản thiết kế **Thủy vận nghi tượng đài** — tháp đồng hồ thiên văn chạy bằng sức nước với cơ cấu bộ thoát *Thiên hành* lừng danh lịch sử thế giới. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Thôi bộ chi thuộc*), bản Văn Uyên Các gồm *Ngự đề* (**1775**), *Đề yếu* (**10/1781**) và **3 quyển Thượng – Trung – Hạ** (**60 bức đồ hình**), đạt **13.581 chữ Hán thuộc dải chuẩn** (**942 dòng** theo bộ lọc nhất quán).
+Tân Nghi Tượng Pháp Yếu là **kiệt tác cơ khí thiên văn học vĩ đại bậc nhất thời Bắc Tống** của tể tướng – nhà bác học **Tô Tụng** (tên tự *Tử Dung*, quê Nam An, dời cư Đan Đồ; tiến sĩ năm Khánh Lịch thứ 2, chức *Hữu bộc xạ kiêm Trung thư môn hạ thị lang*, tước *Triệu quận công*). Sách ghi chép trọn vẹn bản thiết kế **Thủy vận nghi tượng đài** — tháp đồng hồ thiên văn chạy bằng sức nước với cơ cấu bộ thoát *Thiên hành* lừng danh lịch sử thế giới. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Thôi bộ chi thuộc*), bản Văn Uyên Các gồm *Ngự đề* (**1775**), *Đề yếu* (**10/1781**) và **3 quyển Thượng – Trung – Hạ** (**60 bức đồ hình**), đạt **13.717 chữ Hán thuộc dải chuẩn** (**935 dòng** theo bộ lọc nhất quán).
 
 # Hai bậc kỳ tài và cuộc hồi sinh kỳ diệu của 60 bức đồ cổ
 
-- **Dấu mốc năm tháng trong Tiến nghi tượng trạng và Đề yếu (10/1781):** Theo *Tiến nghi tượng trạng* mở đầu Quyển Thượng, tháng 11 mùa đông năm **Nguyên Hựu nguyên niên (1086)** triều đình hạ chiếu xét lại hai cỗ *hỗn nghi* cũ – mới (*Chí Đạo – Hoàng Hựu* và *Hy Ninh*). Ngày 16 tháng 8 năm thứ 2 (**1087**), Tô Tụng được duyệt lập cục chế tạo; ông tiến cử Lại bộ lệnh sử **Hàn Công Liêm** (giỏi cơ khí khéo léo) cùng cục sinh **Viên Duy Cơ**, **Vương Duẫn Chi**, **Miêu Cảnh**, **Trương Đoan**, **Lưu Trọng Cảnh**, **Hầu Vĩnh Hòa**, **Vu Thang Thần**, **Doãn Thanh**. Tháng 5 năm thứ 3 (**1088**) xong mẫu gỗ nhỏ, tháng 12 cùng năm hoàn tất **mẫu gỗ lớn**. *Đề yếu* ghi sách còn được gọi là *Thiệu Thánh nghi tượng pháp yếu* (*vì hoàn chỉnh vào đầu niên hiệu Thiệu Thánh*).
+- **Dấu mốc năm tháng trong Tiến nghi tượng trạng và Đề yếu (10/1781):** Theo *Tiến nghi tượng trạng* mở đầu Quyển Thượng, tháng 11 mùa đông năm **Nguyên Hựu nguyên niên (1086)** triều đình hạ chiếu xét lại hai cỗ *hỗn nghi* cũ – mới (*Chí Đạo – Hoàng Hựu* và *Hy Ninh*). Ngày 16 tháng 8 năm thứ 2 (**1087**), Tô Tụng được duyệt lập cục chế tạo; ông tiến cử Lại bộ lệnh sử **Hàn Công Liêm** (giỏi cơ khí khéo léo) cùng quan giám tạo chuyên trách **Vương Duẫn Chi**, ba cục sinh **Viên Duy Cơ**, **Miêu Cảnh**, **Trương Đoan**, tiết cấp **Lưu Trọng Cảnh**, học sinh **Hầu Vĩnh Hòa**, **Vu Thang Thần** và đô tác nhân viên **Doãn Thanh**. Tháng 5 năm thứ 3 (**1088**) xong mẫu gỗ nhỏ, tháng 12 cùng năm hoàn tất **mẫu gỗ lớn**. *Đề yếu* ghi sách còn được gọi là *Thiệu Thánh nghi tượng pháp yếu* (*vì hoàn chỉnh vào đầu niên hiệu Thiệu Thánh*).
 - **Hành trình sống sót thần kỳ của bản vẽ:** Sau Nam Tống sách hiếm dần. Ngày 9 tháng 9 năm **Càn Đạo Nhâm Thần (1172)**, **Thi Nguyên Chi** (*tự Đức Sơ*) khắc lại tại *Tọa Khiếu trai* ở Tam Cù, đối chiếu bản khác bổ sung thêm **4 bức đồ cuối sách** (*Thiên vận luân* cùng ba đồ cuối) và các chú thích *nhất bản*. Tới đời Minh, **Tiền Tăng** (*Độc thư mẫn cầu ký*) tự tay đồ vẽ lại suốt nhiều tháng **không lệch một sợi tóc**, khiến bản thảo đẹp ngang bản in Tống!
 
 ---
@@ -13,7 +13,7 @@ Tân Nghi Tượng Pháp Yếu là **kiệt tác cơ khí thiên văn học vĩ 
 <!-- page 2 -->
 # Ngự đề Càn Long (1775) và ba loại khí cụ quan trắc cổ đại
 
-Trước *Đề yếu*, bản Văn Uyên Các đặt bài thơ **Ngự đề Tân Nghi Tượng Pháp Yếu** (**99 chữ Hán, 11 dòng**, đề đầu xuân năm **Càn Long Ất Vị, 1775**), ngợi khen công lao Tô Tụng khôi phục khí cụ thiên văn từng thất truyền từ đời Lương (*hữu kinh hữu vĩ thuật tiền nghiệm, cụ thuyết cụ đồ kỳ hậu thùy*).
+Trước *Đề yếu*, bản Văn Uyên Các đặt bài thơ **Ngự đề Tân Nghi Tượng Pháp Yếu** (**71 chữ Hán, 6 dòng**, đề đầu xuân năm **Càn Long Ất Vị, 1775**), ngợi khen công lao Tô Tụng khôi phục khí cụ thiên văn từng thất truyền từ đời Lương (*hữu kinh hữu vĩ thuật tiền nghiệm, cụ thuyết cụ đồ kỳ hậu thùy*).
 
 Trong **Tiến nghi tượng trạng** (Quyển Thượng), Tô Tụng phân tích rõ ràng **ba khí cụ thiên văn cổ truyền** thường bị người đời đánh đồng:
 - **Hỗn thiên nghi (chạy bằng máy giấu bên trong):** Theo mẫu *Trương Hành* đời Hán và *Đồng hỗn thủy vận đời Khai Nguyên*, có cơ cấu xoay ẩn bên trong tự chuyển theo kinh độ ngày và sao để quan sát hàn thử tiến thoái.
@@ -23,9 +23,9 @@ Trong **Tiến nghi tượng trạng** (Quyển Thượng), Tô Tụng phân tí
 ---
 
 <!-- page 3 -->
-# Quyển Thượng (5.209 chữ): 17 đồ hình cấu tạo Hỗn nghi
+# Quyển Thượng (5.253 chữ): 17 đồ hình cấu tạo Hỗn nghi
 
-Quyển Thượng (**5.209 chữ Hán**, **302 dòng**) mở bằng *Tiến nghi tượng trạng* rồi mô tả chi tiết **17 bức đồ hình** của cỗ **Hỗn nghi** đặt trên tầng cao nhất của đài:
+Quyển Thượng (**5.253 chữ Hán**, **305 dòng**) mở bằng *Tiến nghi tượng trạng* rồi mô tả chi tiết **17 bức đồ hình** của cỗ **Hỗn nghi** đặt trên tầng cao nhất của đài:
 
 | Nhóm bộ phận | Tên đồ hình trong 17 đồ Quyển Thượng | Chức năng quan trắc thiên văn |
 | --- | --- | --- |
@@ -40,9 +40,9 @@ Quyển Thượng (**5.209 chữ Hán**, **302 dòng**) mở bằng *Tiến nghi
 ---
 
 <!-- page 4 -->
-# Quyển Trung (2.883 chữ): 18 đồ hình Hỗn tượng và 478 răng Xích đạo
+# Quyển Trung (2.927 chữ): 18 đồ hình Hỗn tượng và 478 răng Xích đạo
 
-Quyển Trung (**2.883 chữ Hán**, **231 dòng**) dành trọn cho cỗ **Hỗn tượng** đặt ở tầng giữa (*bên trong nhà kín, giúp người xem ở trong nhà vẫn đọc được bầu trời bên ngoài*), gồm **18 bức đồ hình**:
+Quyển Trung (**2.927 chữ Hán**, **229 dòng**) dành trọn cho cỗ **Hỗn tượng** đặt ở tầng giữa (*bên trong nhà kín, giúp người xem ở trong nhà vẫn đọc được bầu trời bên ngoài*), gồm **18 bức đồ hình**:
 - **Thông số kỹ thuật cực chuẩn của quả cầu Hỗn tượng:** Đặt trong tủ gỗ *Địa quỹ*, trục xuyên Bắc – Nam đi qua *Thiên kinh*: **cực Bắc nhô cao khỏi mặt tủ 35 độ thiếu nhược** (*chính là vĩ độ kinh đô Biện Kinh thời Bắc Tống!*), **cực Nam chìm xuống dưới 35 độ thiếu nhược**. Ngay trên đường Xích đạo đục **478 chiếc răng cưa (Xích đạo nha cự tứ bách thất thập bát nha)** để ăn khớp với *Thiên luân* bên dưới, xoay mượt theo tốc độ bầu trời!
 - **Bộ 5 bản đồ sao toàn thiên:** Gồm *Tử Vi viên tinh đồ*, *Đông Bắc phương trung ngoại quan tinh đồ*, *Tây Nam phương trung ngoại quan tinh đồ*, *Bắc cực tinh đồ* và *Nam cực tinh đồ* — ghi lại trọn bộ **28 tú** và hệ sao tam gia theo góc nhìn khoa học.
 - **Bộ 8 bức đồ Tứ thời hôn hiểu trung tinh đồ:** Lần lượt vẽ rõ vị trí sao qua kinh tuyến lúc **chập tối (hôn)** và **rạng sáng (hiểu)** của đủ **bốn mốc tiết khí lớn**: *Xuân phân, Hạ chí, Thu phân và Đông chí* — giúp lịch quan kiểm chứng ngay độ lệch tuế sai và giờ mọc – lặn của mặt trời.
@@ -50,9 +50,9 @@ Quyển Trung (**2.883 chữ Hán**, **231 dòng**) dành trọn cho cỗ **Hỗ
 ---
 
 <!-- page 5 -->
-# Quyển Hạ (4.752 chữ): Thủy vận nghi tượng đài và 8 tầng bánh xe
+# Quyển Hạ (4.865 chữ): Thủy vận nghi tượng đài và 8 tầng bánh xe
 
-Quyển Hạ (**4.752 chữ Hán**, **344 dòng**) mô tả **25 bức đồ hình** — chính là **trái tim cơ khí huyền thoại** khiến giới sử học khoa học thế giới gọi đài của Tô Tụng là **tổ tiên của đồng hồ cơ khí hiện đại**:
+Quyển Hạ (**4.865 chữ Hán**, **354 dòng**) mô tả **25 bức đồ hình** — chính là **trái tim cơ khí huyền thoại** khiến giới sử học khoa học thế giới gọi đài của Tô Tụng là **tổ tiên của đồng hồ cơ khí hiện đại**:
 
 | Tầng bánh xe (*Trú dạ cơ luân bát trùng*) | Tên nguyên bản | Nhiệm vụ báo giờ – truyền động |
 | --- | --- | --- |
@@ -65,17 +65,18 @@ Quyển Hạ (**4.752 chữ Hán**, **344 dòng**) mô tả **25 bức đồ hì
 | Tầng 7 | *Dạ lậu canh trù tư thần luân* | Đẩy tượng gỗ báo *canh trù* ban đêm |
 | Tầng 8 (*dưới cùng*) | *Dạ lậu tiễn luân* | Quay vòng thẻ nước đo khắc đêm |
 
-Cả 8 tầng cùng gắn trên một **trục cơ luân duy nhất** và che kín bên ngoài bởi **Mộc các 5 tầng nửa hở (ngũ tầng bán tọa mộc các)**: tầng 1 *trái lắc chuông, phải gióng trống nhỏ, giữa đánh trống lớn*; tầng 2 *báo Sơ – Chính*; tầng 3 *báo khắc*; tầng 4 *đánh chiêng đêm*; tầng 5 *báo canh trù đêm*!
+Cả 8 tầng cùng gắn trên một **trục cơ luân duy nhất** và che kín bên ngoài bởi **Mộc các 5 tầng nửa hở (ngũ tầng bán tọa mộc các)**: tầng 1 *trái lắc chuông nhỏ (áo đỏ), giữa đánh trống (áo xanh lục), phải gõ chuông (áo tím)*; tầng 2 *báo Sơ – Chính*; tầng 3 *báo khắc*; tầng 4 *đánh chiêng đêm*; tầng 5 *báo canh trù đêm*!
 
 ---
 
 <!-- page 6 -->
 # Quyển Hạ (tiếp): Khu luân 36 gàu nước và bộ thoát Thiên hành
 
-Năng lượng vận hành cả tòa đài 3 tầng — từ *Hỗn nghi* trên đỉnh, *Hỗn tượng* ở giữa đến *Mộc các 5 tầng* bên dưới — không hề dùng sức người hay quả tạ, mà dựa hoàn toàn vào **hai phát minh cơ khí kiệt xuất**:
+Năng lượng vận hành cả tòa đài 3 tầng — từ *Hỗn nghi* trên đỉnh, *Hỗn tượng* ở giữa đến *Mộc các 5 tầng* bên dưới — không cần sức người quay máy đo giờ (*riêng guồng nâng nước tuần hoàn Hà xa có người quay tay, còn bộ thoát Thiên hành dùng quả đối trọng Thiên quyền*), dựa vào **hai phát minh cơ khí kiệt xuất**:
 - **Bánh xe nước Khu luân (36 gàu / 72 nan, bản biệt ghi 48 gàu / 96 nan):** Nằm phía Bắc 8 tầng bánh xe, ghép **72 nan làm 36 hộc (hồng)**, kẹp giữ **36 gàu hứng nước (thụ thủy hồ)** bằng ba vành (*tam võng*) trên một **trục sắt nằm ngang (Thiết khu trục)**. Trục nam dẫn xuống *Địa cốc* quay *Thiên trụ*, truyền lực lên cả *Hỗn tượng* lẫn *Hỗn nghi*!
-- **Bộ thoát khóa – nhả Thiên hành (escapement sớm bậc nhất thế giới):** Đặt ngay trên *Khu luân*, gồm *Thiết quan trục*, *Đà phong*, *Thiên quyền* (quả đối trọng), *Thiên quan*, *Thiên điều* (cần khóa gầu) và *Thiên hành quan thiệt* (lưỡi gạt gầu). Khi một gàu nước đầy đúng trọng lượng, nó thắng đối trọng *Thiên quyền* làm gạt mở *Thiên quan*, bánh xe quay đúng **một nấc** rồi lập tức bị khóa lại chờ gàu kế tiếp — **chia thời gian thành những nhịp tích tắc đều đặn suốt ngày đêm**!
-- **Chu trình tuần hoàn nước khép kín:** *Thiên trì* chảy qua *Bình thủy hồ* (giữ mực áp suất không đổi) đổ vào gàu *Khu luân*, nước rơi xuống *Thoái thủy hồ*, chảy qua lỗ bắc vào *Thăng thủy hạ hồ*, rồi **bánh xe nâng nước trên – dưới (Thăng thủy thượng hạ luân) cùng Hà xa** guồng nước ngược lên máng *Thiên hà*, đổ trả lại vào *Thiên trì* (**tuần hoàn vô tận**).
+- **Thông số bánh răng chuẩn xác (Quyển Hạ, dòng 146–175):** Vành *Thiên luân* đường kính **3 thước 8 thốn** có đúng **600 răng cưa**; vành *Bát nha cơ luân* và *Trú thì chung cổ luân* đều có đường kính **6 thước 7 thốn** với **600 răng** ăn khớp theo tỷ lệ **6 răng = 1 khắc, 50 răng = 1 thì, 600 răng = 12 thì (100 khắc)**; *Thì sơ chính tư thần luân* gắn đủ **24 tượng gỗ Tư thần** (**12** báo giờ *Sơ*, **12** báo giờ *Chính*).
+- **Bộ thoát khóa – nhả Thiên hành (escapement sớm bậc nhất thế giới):** Đặt ngay trên *Khu luân*, gồm *Thiết quan trục*, *Đà phong*, *Thiên quyền* (quả đối trọng), *Thiên quan*, *Thiên điều* (khớp nối thiết hạc tất) và *Thiên hành quan thiệt* (lưỡi gạt), phối hợp cùng càng giữ gầu *Cách xoa* và chốt khóa *Tả hữu thiên tỏa*. Khi một gàu nước đầy đúng trọng lượng, nó thắng đối trọng *Thiên quyền* làm gạt mở *Thiên quan*, bánh xe quay đúng **một nấc** rồi lập tức bị khóa lại chờ gàu kế tiếp — **chia thời gian thành những nhịp tích tắc đều đặn suốt ngày đêm**!
+- **Chu trình tuần hoàn nước khép kín:** *Thiên trì* chảy qua *Bình thủy hồ* (giữ mực áp suất không đổi) đổ vào gàu *Khu luân*, nước rơi xuống *Thoái thủy hồ*, chảy qua lỗ bắc vào *Thăng thủy hạ hồ*, rồi **bánh xe nâng nước trên – dưới (đường kính 5 thước 6 thốn) (Thăng thủy thượng hạ luân) cùng Hà xa** guồng nước ngược lên máng *Thiên hà*, đổ trả lại vào *Thiên trì* (**tuần hoàn vô tận**).
 
 ---
 
@@ -128,18 +129,18 @@ Bảng dưới đây đối chiếu 12 thuật ngữ cơ khí thiên văn nòng 
 ---
 
 <!-- page 10 -->
-# Bản đồ trọn bộ 3 quyển Tân Nghi Tượng Pháp Yếu (13.581 chữ Hán)
+# Bản đồ trọn bộ 3 quyển Tân Nghi Tượng Pháp Yếu (13.717 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa và bản quyền cuối trang*), tổng cộng **13.581 chữ** (**942 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và toàn bộ phần bản quyền cuối trang*), tổng cộng **13.717 chữ** (**935 dòng**):
 
 | Phần / Quyển | Số chữ Hán | Số dòng | Nội dung nguyên bản theo Tứ Khố |
 | --- | --- | --- | --- |
-| *Ngự đề* (xuân **1775**) | 99 chữ | 11 dòng | Thơ đề của Càn Long (*Ất Vị*), ca ngợi phục hưng *Hỗn nghi* |
-| *Đề yếu* (tháng **10/1781**) | 638 chữ | 54 dòng | Tiểu sử Tô Tụng, *Hàn Công Liêm*, *Viên Duy Cơ*, bản **1172** và *Tiền Tăng* |
-| Quyển Thượng (*17 đồ*) | 5.209 chữ | 302 dòng | *Tiến nghi tượng trạng* (**1086–1088**), 3 khí cụ cổ, cấu tạo *Hỗn nghi* |
-| Quyển Trung (*18 đồ*) | 2.883 chữ | 231 dòng | *Hỗn tượng* (**35 độ**, **478 răng**), 5 bản đồ sao, 8 đồ trung tinh tứ thời |
-| Quyển Hạ (*25 đồ*) | 4.752 chữ | 344 dòng | *Thủy vận đài*, **8 tầng bánh xe**, *Mộc các 5 tầng*, *Khu luân*, **Thiên hành**, *Hà xa*, *Khuê biểu* |
-| **Tổng cộng** | **13.581 chữ** | **942 dòng** | **Trọn bộ 60 bức đồ tháp đồng hồ thiên văn Bắc Tống** |
+| *Ngự đề* (xuân **1775**) | 71 chữ | 6 dòng | Thơ đề của Càn Long (*Ất Vị*), ca ngợi phục hưng *Hỗn nghi* |
+| *Đề yếu* (tháng **10/1781**) | 601 chữ | 41 dòng | Tiểu sử Tô Tụng, *Hàn Công Liêm*, *Viên Duy Cơ*, bản **1172** và *Tiền Tăng* |
+| Quyển Thượng (*17 đồ*) | 5.253 chữ | 305 dòng | *Tiến nghi tượng trạng* (**1086–1088**), 3 khí cụ cổ, cấu tạo *Hỗn nghi* |
+| Quyển Trung (*18 đồ*) | 2.927 chữ | 229 dòng | *Hỗn tượng* (**35 độ**, **478 răng**), 5 bản đồ sao, 8 đồ trung tinh tứ thời |
+| Quyển Hạ (*25 đồ*) | 4.865 chữ | 354 dòng | *Thủy vận đài*, **8 tầng bánh xe**, *Mộc các 5 tầng*, *Khu luân*, **Thiên hành**, *Hà xa*, *Khuê biểu* |
+| **Tổng cộng** | **13.717 chữ** | **935 dòng** | **Trọn bộ 60 bức đồ tháp đồng hồ thiên văn Bắc Tống** |
 
 # Ghi chú khép lại
 
