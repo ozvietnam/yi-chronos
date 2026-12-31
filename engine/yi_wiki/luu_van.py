@@ -543,6 +543,26 @@ Trong nhật ký Phase 2 sắp tới, anh gắn việc thực vào → sau N th�
     }
 
 
+def chuan_hoa_birth_now(birth: BirthInfo, now: NowInfo) -> tuple[BirthInfo, NowInfo]:
+    """Chuẩn hóa 4 địa chi về NFC (ánh xạ 'Tị'→'Tỵ', 'Tí'→'Tý') và từ chối chi lạ."""
+    b_y = chuan_chi(birth.year_chi)
+    b_h = chuan_chi(birth.hour_chi)
+    n_y = chuan_chi(now.year_chi)
+    n_h = chuan_chi(now.hour_chi)
+    for label, val in (
+        ("birth.year_chi", b_y),
+        ("birth.hour_chi", b_h),
+        ("now.year_chi", n_y),
+        ("now.hour_chi", n_h),
+    ):
+        if val not in CHI_NUMBER:
+            raise ValueError(f"Địa chi không hợp lệ ở {label}")
+    return (
+        BirthInfo(year_chi=b_y, lunar_month=birth.lunar_month, lunar_day=birth.lunar_day, hour_chi=b_h),
+        NowInfo(year_chi=n_y, lunar_month=now.lunar_month, lunar_day=now.lunar_day, hour_chi=n_h),
+    )
+
+
 def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
     """Snapshot 7 vòng + giao thoa giữa các vòng.
 
@@ -560,6 +580,8 @@ def quan_sat_luu_van(birth: BirthInfo, now: NowInfo) -> dict:
         }
     """
     from engine.yi_wiki.giao_thoa import giao_thoa_2_quẻ
+
+    birth, now = chuan_hoa_birth_now(birth, now)
 
     vong_1 = cast_que_khoi_sinh(birth)
     vong_2 = cast_luu_nien(birth, now.year_chi)

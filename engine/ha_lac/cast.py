@@ -168,7 +168,9 @@ def cast_ha_lac(
     birth_hour_known: bool = True,
 ) -> dict:
     """Compute Bát Tự Hà Lạc from a birth datetime."""
-    norm_gender = str(gender).strip().lower()
+    import unicodedata
+
+    norm_gender = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
     if norm_gender in ("nam", "male", "m"):
         gender = "nam"
     elif norm_gender in ("nữ", "nu", "female", "f"):

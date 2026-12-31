@@ -98,7 +98,9 @@ def evaluate_bat_trach(
     trung_cung_mode: str = "classical",
 ) -> dict[str, Any]:
     """Đánh giá tương hợp hướng nhà (`facing_deg`) theo Cung Phi Bát Trạch của gia chủ."""
-    gender_norm = str(gender).strip().lower()
+    import unicodedata
+
+    gender_norm = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
     if gender_norm not in _VALID_GENDERS:
         raise ValueError(f"Giới tính không hợp lệ: {gender!r}")
     cung = cung_phi(year_or_birth, gender_norm, trung_cung_mode=trung_cung_mode)

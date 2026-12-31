@@ -77,6 +77,9 @@ def cast_bat_tu(
     `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1954–1975 đồng hồ hai miền chạy khác nhau, biết miền thì mới lùi
     đúng khi `timezone` chưa nói (ADR-0040).
     """
+    import unicodedata
+
+    gender = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 

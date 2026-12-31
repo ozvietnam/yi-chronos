@@ -414,16 +414,39 @@ def test_ca311_unicode_nfd_gender_matches_nfc() -> None:
     finally:
         main_mod.app.dependency_overrides.pop(main_mod.require_caller, None)
 
-    r_hh_nfc = client.post("/api/tu-vi/hop-hon", json={
-        "birth1": "1990-05-15T10:30", "gender1": "nam",
-        "birth2": "1992-05-10T10:30", "gender2": nu_nfc,
-    })
-    r_hh_nfd = client.post("/api/tu-vi/hop-hon", json={
-        "birth1": "1990-05-15T10:30", "gender1": "nam",
-        "birth2": "1992-05-10T10:30", "gender2": nu_nfd,
-    })
-    assert r_hh_nfc.status_code == 200 and r_hh_nfd.status_code == 200
-    assert r_hh_nfd.json() == r_hh_nfc.json()
+    # Xác nhận các tuyến từng sót ở audit V1 (bat-tu/*, dong-y/*, gio-sinh/tim) và helper engine
+    from engine.bat_tu.cast import cast_bat_tu
+    from engine.ha_lac.cast import cast_ha_lac
+    from engine.phong_thuy.bat_trach import evaluate_bat_trach
+
+    assert cast_bat_tu(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd)["tu_tru"] == cast_bat_tu(birth_datetime_local="1992-05-10T10:30", gender=nu_nfc)["tu_tru"]
+    assert cast_ha_lac(birth_datetime_local="1992-05-10T10:30", gender=nu_nfd) == cast_ha_lac(birth_datetime_local="1992-05-10T10:30", gender=nu_nfc)
+    assert evaluate_bat_trach(1992, nu_nfd, 180.0) == evaluate_bat_trach(1992, nu_nfc, 180.0)
+
+    r_lg_nfc = client.post("/api/bat-tu/luan-giai", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+    r_lg_nfd = client.post("/api/bat-tu/luan-giai", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+    assert r_lg_nfc.status_code == 200 and r_lg_nfd.status_code == 200
+    assert r_lg_nfd.json()["bat_tu_state"] == r_lg_nfc.json()["bat_tu_state"]
+
+    r_cns_nfc = client.post("/api/dong-y/cau-noi-suc-khoe", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfc})
+    r_cns_nfd = client.post("/api/dong-y/cau-noi-suc-khoe", json={"birth_datetime_local": "1992-05-10T10:30", "gender": nu_nfd})
+    assert r_cns_nfc.status_code == 200 and r_cns_nfd.status_code == 200
+    assert r_cns_nfc.json().get("status") == "ok"
+    assert r_cns_nfd.json() == r_cns_nfc.json()
+
+    r_gs_nfc = client.post("/api/gio-sinh/tim", json={"ngay": "1992-05-10", "gioi": nu_nfc})
+    r_gs_nfd = client.post("/api/gio-sinh/tim", json={"ngay": "1992-05-10", "gioi": nu_nfd})
+    assert r_gs_nfc.status_code == 200 and r_gs_nfd.status_code == 200
+    assert r_gs_nfd.json() == r_gs_nfc.json()
+
+    main_mod.app.dependency_overrides[main_mod.require_caller] = lambda: {"kind": "user", "user_id": 1, "role": "user"}
+    try:
+        r_cmp_nfc = client.post("/api/bat-tu/compatibility", json={"person_a_birth": "1990-05-15T10:30", "person_b_birth": "1992-05-10T10:30", "person_a_gender": "nam", "person_b_gender": nu_nfc})
+        r_cmp_nfd = client.post("/api/bat-tu/compatibility", json={"person_a_birth": "1990-05-15T10:30", "person_b_birth": "1992-05-10T10:30", "person_a_gender": "nam", "person_b_gender": nu_nfd})
+        assert r_cmp_nfc.status_code == 200 and r_cmp_nfd.status_code == 200
+        assert r_cmp_nfd.json()["compatibility"] == r_cmp_nfc.json()["compatibility"]
+    finally:
+        main_mod.app.dependency_overrides.pop(main_mod.require_caller, None)
 
 
 def test_ca311_unicode_nfd_chi_and_luu_van_422() -> None:
@@ -455,6 +478,7 @@ def test_ca311_unicode_nfd_chi_and_luu_van_422() -> None:
     lv_base = client.post("/api/yi-wiki/luu-van/snapshot", json={"birth_year_chi": "Tỵ", "birth_lunar_month": 5, "birth_lunar_day": 10, "birth_hour_chi": "Tỵ", "now_solar": "2026-12-31 12:00"})
     lv_var = client.post("/api/yi-wiki/luu-van/snapshot", json={"birth_year_chi": ty_nfd, "birth_lunar_month": 5, "birth_lunar_day": 10, "birth_hour_chi": ti_nfd, "now_solar": "2026-12-31 12:00"})
     assert lv_base.status_code == 200 and lv_var.status_code == 200
+    assert lv_var.json()["input"] == lv_base.json()["input"]
     assert lv_var.json()["vong_1_khoi_sinh"] == lv_base.json()["vong_1_khoi_sinh"]
     assert lv_var.json()["vong_7_cong_huong"] == lv_base.json()["vong_7_cong_huong"]
 

@@ -12,9 +12,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import FastAPI, Request, Response, HTTPException, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from api.schemas import (
+    normalize_gender_nfc,
     CalculateRequest,
     CalendarConvertRequest,
     CompareBasicRequest,
@@ -1955,6 +1956,8 @@ class BatTuLuanGiaiRequest(BaseModel):
     birth_province: str | None = None
     birth_longitude: float | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuLuuNienRequest(BaseModel):
     birth_datetime_local: str
@@ -1967,6 +1970,8 @@ class BatTuLuuNienRequest(BaseModel):
     birth_province: str | None = None
     birth_longitude: float | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class BatTuLifeDomainRequest(BaseModel):
     """Generic request for Hôn nhân / Sự nghiệp endpoints."""
@@ -1976,6 +1981,8 @@ class BatTuLifeDomainRequest(BaseModel):
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
     birth_longitude: float | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 def _lap_la_bat_tu(request) -> dict:
@@ -2067,12 +2074,16 @@ class GieoDuyenProfileRequest(BaseModel):
     birth_year: int
     gender: str = "nam"
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class CompatibleYearsRequest(BaseModel):
     birth_year: int
     gender: Optional[str] = None
     span: int = 10
     top: int = 6
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 class MarriageYearsRequest(BaseModel):
@@ -2082,6 +2093,8 @@ class MarriageYearsRequest(BaseModel):
     from_year: Optional[int] = None
     count: int = 3
     scan: int = 6
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 class CompatBatchRequest(BaseModel):
@@ -2212,6 +2225,8 @@ class BatTuCompatibilityRequest(BaseModel):
     person_b_timezone: str | None = None
     relationship_type: str = "spouse"
 
+    _norm_gender = field_validator("person_a_gender", "person_b_gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/compatibility")
 def bat_tu_compatibility(request: BatTuCompatibilityRequest, caller: dict = Depends(require_caller)) -> dict[str, object]:
@@ -2301,6 +2316,8 @@ class BatTuBaoMenhPDFRequest(BaseModel):
     gender: str = "nam"
     current_age: int | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/bao-menh-pdf")
 def bat_tu_bao_menh_pdf(request: BatTuBaoMenhPDFRequest):
@@ -2371,6 +2388,8 @@ class BatTuAIChatRequest(BaseModel):
     history: list[dict] | None = None
     provider_preferred: list[str] | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/bat-tu/ai-chat")
 def bat_tu_ai_chat(request: BatTuAIChatRequest) -> dict[str, object]:
@@ -2404,6 +2423,8 @@ class HaLacLuanGiaiRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/ha-lac/luan-giai")
@@ -2555,12 +2576,16 @@ class DongYRequest(BaseModel):
     gender: str = "nam"
     chan_thuong: str = ""
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 class MonthlyHealthRequest(BaseModel):
     birth_datetime_local: str
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     year: int = 2026
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/dong-y/cau-noi-suc-khoe")
@@ -2601,6 +2626,8 @@ class WeeklyPlanRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     start_date: str | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/dong-y/ha-lac-tat-ach")
@@ -2850,6 +2877,8 @@ class SucKhoeSauRequest(BaseModel):
     gender: str = "nam"
     chan_thuong: str = ""
     current_age: int | None = None
+
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
 
 @app.post("/api/bat-tu/suc-khoe-sau")
@@ -6244,6 +6273,8 @@ class LifeOverviewRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     spouse_timezone: str | None = None
 
+    _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
+
 
 @app.post("/api/yi-wiki/life-overview")
 def yi_wiki_life_overview(req: LifeOverviewRequest) -> dict:
@@ -6537,7 +6568,7 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     Authentication-aware: nếu `auto_load_user=True` + user đăng nhập → tự load
     birth từ profile DB. Guest user phải cấp `birth_solar`.
     """
-    from engine.yi_wiki.luu_van import BirthInfo, quan_sat_luu_van
+    from engine.yi_wiki.luu_van import BirthInfo, chuan_hoa_birth_now, quan_sat_luu_van
 
     # Cấp 1: auto-load birth từ user profile (nếu logged in)
     birth: BirthInfo | None = None
@@ -6580,12 +6611,13 @@ def yi_wiki_luu_van_snapshot(req: LuuVanSnapshotRequest, request: Request) -> di
     now, now_lunar_info = _now_solar_to_nowinfo(req.now_solar)
 
     try:
-        snapshot = quan_sat_luu_van(birth, now)
-    except (KeyError, ValueError) as exc:
+        birth, now = chuan_hoa_birth_now(birth, now)
+    except ValueError as exc:
         raise HTTPException(
             status_code=422,
             detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
         ) from exc
+    snapshot = quan_sat_luu_van(birth, now)
 
     # Thêm thông tin lịch song song (âm + dương)
     snapshot["calendars"] = {
@@ -6807,7 +6839,7 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller
     Output: narrative ~1500 chars, paradigm Iron Rule #4 (đọc đồng dạng).
     """
     from engine.yi_wiki.luu_van import (
-        BirthInfo, NowInfo, quan_sat_luu_van,
+        BirthInfo, NowInfo, chuan_hoa_birth_now, quan_sat_luu_van,
     )
     from engine.yi_wiki.lich_conversion import parse_solar_string, solar_to_lunar
     from engine.yi_wiki.luan_sau_kinhdich import call_llm_luan_sau
@@ -6835,12 +6867,13 @@ def yi_wiki_luu_van_llm_tong_doc(req: LuuVanLLMRequest, request: Request, caller
                  lunar_day=nl.lunar_day, hour_chi=nl.hour_chi)
 
     try:
-        snapshot = quan_sat_luu_van(birth, now)
-    except (KeyError, ValueError) as exc:
+        birth, now = chuan_hoa_birth_now(birth, now)
+    except ValueError as exc:
         raise HTTPException(
             status_code=422,
             detail="Địa chi hoặc thông tin ngày giờ không hợp lệ.",
         ) from exc
+    snapshot = quan_sat_luu_van(birth, now)
 
     # Build prompt — đầy đủ paradigm + cá nhân hóa
     vong_summary = []

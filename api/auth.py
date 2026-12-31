@@ -993,8 +993,8 @@ def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
     user đang đăng nhập. Sau này login lại không phải nhập lại birth_datetime.
     """
     user = require_user(request)
-    from api.schemas import normalize_gender_nfc
-    gender_norm = normalize_gender_nfc(req.gender)
+    import unicodedata
+    gender_norm = unicodedata.normalize("NFC", str(req.gender or "")).strip().lower()
     if gender_norm not in ("nam", "nữ"):
         raise HTTPException(400, "gender phải là 'nam' hoặc 'nữ'")
     req = req.model_copy(update={"gender": gender_norm})
