@@ -5,6 +5,8 @@ Public function: cast_bat_tu(birth_datetime_local, timezone='Asia/Ho_Chi_Minh', 
 
 from __future__ import annotations
 
+import unicodedata
+
 from .cach_cuc import classify_cach_cuc, nhan_cach_dac_biet
 from .constants import PILLAR_DOMAIN_NGUON, THAP_THAN_MEANING, THAP_THAN_SHORT
 from .dai_van import build_dai_van_chart
@@ -77,6 +79,7 @@ def cast_bat_tu(
     `birth_mien` ('bac' | 'nam', lấy từ tỉnh sinh): 1954–1975 đồng hồ hai miền chạy khác nhau, biết miền thì mới lùi
     đúng khi `timezone` chưa nói (ADR-0040).
     """
+    gender = unicodedata.normalize("NFC", gender or "").strip().casefold()
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 
