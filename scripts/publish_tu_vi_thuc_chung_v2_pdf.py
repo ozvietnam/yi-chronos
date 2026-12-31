@@ -409,7 +409,7 @@ def _clean_reader_single_pass(md: str) -> str:
     out = out.replace("bảng độ sáng.level_at()", "hàm tra độ sáng mặc định")
     out = out.replace("`o_la_goc()`", "hàm xét Hóa Kỵ lá gốc")
     out = out.replace("o_la_goc()", "hàm xét Hóa Kỵ lá gốc")
-    out = out.replace("import trực tiếp chung đối tượng", "dùng chung cùng một bảng dữ liệu")
+    out = re.sub(r"\*{0,2}import trực tiếp\*{0,2}\s+chung đối tượng", "dùng chung cùng một bảng dữ liệu", out)
     out = out.replace("tệp nền gốc là định nghĩa duy nhất", "Tệp nền gốc là định nghĩa duy nhất")
     out = re.sub(r"mô-đun\s+mô-đun", "mô-đun", out, flags=re.I)
     out = re.sub(r"kho\s+kho", "kho", out, flags=re.I)
