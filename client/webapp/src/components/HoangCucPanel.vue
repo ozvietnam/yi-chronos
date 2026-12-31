@@ -7,8 +7,11 @@ import { loiDeHieu } from "../lib/loiDeHieu.js";
 
 function _hcError(e) {
   if (e?.status) return loiDeHieu(e.status, e.message);
+  if (e instanceof SyntaxError || e instanceof TypeError || e?.name === "AbortError") {
+    return loiDeHieu(0);
+  }
   const msg = String(e?.message || e || "");
-  if (e?.name === "AbortError" || /failed to fetch|networkerror|load failed/i.test(msg)) {
+  if (/failed to fetch|networkerror|load failed/i.test(msg)) {
     return loiDeHieu(0);
   }
   return msg || loiDeHieu(0);
@@ -18,6 +21,13 @@ function _throwHttp(status, detail) {
   const err = new Error(loiDeHieu(status, detail));
   err.status = status;
   throw err;
+}
+
+async function _fetchJson(url, opts) {
+  const r = await fetch(url, opts);
+  const d = await r.json().catch(() => null);
+  if (!r.ok) _throwHttp(r.status, d?.detail || d?.message);
+  return d && typeof d === "object" ? d : {};
 }
 
 // ── Thời cuộc Nguyên-Hội-Vận-Thế ─────────────────────────────────────────
@@ -84,17 +94,17 @@ async function locate() {
   lifeMarks.value = [];
   copyStatus.value = "";
   try {
-    const r = await fetch(`/api/hoang-cuc/the-cuc?year=${year.value}&atoms=true`);
-    const d = await r.json();
-    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail);
+    const d = await _fetchJson(`/api/hoang-cuc/the-cuc?year=${year.value}&atoms=true`);
+    if (d.status !== "ok") _throwHttp(200, d.detail || "Lỗi định vị");
     viTri.value = d.vi_tri;
     namQue.value = d.nam_que || null;
     atoms.value = d.atoms_lien_quan || [];
     // overlay đời: các thế từ năm sinh → năm sinh + 90
     if (birthYear.value) {
-      const tl = await fetch(`/api/hoang-cuc/timeline?start=${birthYear.value}&end=${Number(birthYear.value) + 90}`);
-      const td = await tl.json();
-      if (tl.ok && td.status === "ok") lifeMarks.value = td.marks || [];
+      try {
+        const td = await _fetchJson(`/api/hoang-cuc/timeline?start=${birthYear.value}&end=${Number(birthYear.value) + 90}`);
+        if (td.status === "ok") lifeMarks.value = td.marks || [];
+      } catch { /* timeline là lớp phụ — lỗi không xóa kết quả định vị chính */ }
     }
   } catch (e) {
     errViTri.value = _hcError(e);
@@ -120,9 +130,7 @@ async function traSo() {
   tbErr.value = "";
   tbResults.value = [];
   try {
-    const r = await fetch(`/api/thiet-ban/verse/${tbSeq.value}`);
-    const d = await r.json();
-    if (!r.ok) _throwHttp(r.status, d.detail || "Không tìm thấy");
+    const d = await _fetchJson(`/api/thiet-ban/verse/${tbSeq.value}`);
     tbVerse.value = d.verse;
   } catch (e) {
     tbErr.value = _hcError(e);
@@ -138,9 +146,7 @@ async function timKiem() {
   tbErr.value = "";
   tbVerse.value = null;
   try {
-    const r = await fetch(`/api/thiet-ban/search?q=${encodeURIComponent(tbQuery.value)}`);
-    const d = await r.json();
-    if (!r.ok) _throwHttp(r.status, d.detail || "Lỗi tìm kiếm");
+    const d = await _fetchJson(`/api/thiet-ban/search?q=${encodeURIComponent(tbQuery.value)}`);
     tbResults.value = d.results || [];
     tbMode.value = d.mode;
   } catch (e) {
@@ -169,12 +175,11 @@ async function lapSo() {
   if (!tbBirth.value) { tbLapErr.value = "Cần ngày + giờ sinh."; return; }
   tbLapLoading.value = true; tbLapErr.value = ""; tbLap.value = null;
   try {
-    const r = await fetch("/api/thiet-ban/lap-so", {
+    const d = await _fetchJson("/api/thiet-ban/lap-so", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value, max_age: tbMaxAge.value })),
     });
-    const d = await r.json();
-    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail || "Lỗi lập số");
+    if (d.status !== "ok") _throwHttp(200, d.detail || "Lỗi lập số");
     tbLap.value = d;
   } catch (e) {
     tbLapErr.value = _hcError(e);
@@ -199,15 +204,15 @@ async function daPhep() {
     const opt = { method: "POST", headers: hdr, body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value })) };
     const optG = { method: "POST", headers: hdr, body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value })) };
     const [qt, nh, gt, ts, tht, nc, tn, tts, lh] = await Promise.all([
-      fetch("/api/thiet-ban/quai-trung", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/nguyen-hoi-van-the", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/bat-quai-gia-tac", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/truoc-sau-que", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/tien-hau-thien", optG).then((r) => r.json()),
-      fetch("/api/thiet-ban/nhat-chu-hoa-que", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/thap-nhi-tich", opt).then((r) => r.json()),
-      fetch("/api/thiet-ban/tien-hau-thien-thu-so", optG).then((r) => r.json()),
-      fetch("/api/thiet-ban/luc-hao-can-chi", optG).then((r) => r.json()),
+      _fetchJson("/api/thiet-ban/quai-trung", opt),
+      _fetchJson("/api/thiet-ban/nguyen-hoi-van-the", opt),
+      _fetchJson("/api/thiet-ban/bat-quai-gia-tac", opt),
+      _fetchJson("/api/thiet-ban/truoc-sau-que", opt),
+      _fetchJson("/api/thiet-ban/tien-hau-thien", optG),
+      _fetchJson("/api/thiet-ban/nhat-chu-hoa-que", opt),
+      _fetchJson("/api/thiet-ban/thap-nhi-tich", opt),
+      _fetchJson("/api/thiet-ban/tien-hau-thien-thu-so", optG),
+      _fetchJson("/api/thiet-ban/luc-hao-can-chi", optG),
     ]);
     tbMulti.value = { quai_trung: qt, nguyen_hoi: nh, gia_tac: gt, truoc_sau: ts, tien_hau: tht, nhat_chu: nc, thap_nhi: tn, tien_hau_so: tts, luc_hao: lh };
   } catch (e) { tbLapErr.value = _hcError(e); }
@@ -218,15 +223,14 @@ async function kaoKhac() {
   if (!tbBirth.value) { tbLapErr.value = "Cần ngày + giờ sinh."; return; }
   tbMultiLoading.value = true; tbLapErr.value = ""; tbKaoKhac.value = null;
   try {
-    const r = await fetch("/api/thiet-ban/kao-khac", {
+    const d = await _fetchJson("/api/thiet-ban/kao-khac", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemMui({
         birth_datetime_local: tbBirth.value,
         cha_chi: tbChaChi.value || null, me_chi: tbMeChi.value || null,
       })),
     });
-    const d = await r.json();
-    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail || "Lỗi khảo khắc");
+    if (d.status !== "ok") _throwHttp(200, d.detail || "Lỗi khảo khắc");
     tbKaoKhac.value = d;
   } catch (e) { tbLapErr.value = _hcError(e); }
   finally { tbMultiLoading.value = false; }
@@ -244,10 +248,10 @@ async function vanNien() {
   try {
     const hdr = { "Content-Type": "application/json" };
     const [dv, ln] = await Promise.all([
-      fetch("/api/thiet-ban/dai-van-so", { method: "POST", headers: hdr,
-        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value })) }).then((r) => r.json()),
-      fetch("/api/thiet-ban/luu-nien-so", { method: "POST", headers: hdr,
-        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, from_age: tbLuuNienAge.value, to_age: tbLuuNienAge.value + 9 })) }).then((r) => r.json()),
+      _fetchJson("/api/thiet-ban/dai-van-so", { method: "POST", headers: hdr,
+        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value })) }),
+      _fetchJson("/api/thiet-ban/luu-nien-so", { method: "POST", headers: hdr,
+        body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, from_age: tbLuuNienAge.value, to_age: tbLuuNienAge.value + 9 })) }),
     ]);
     tbVanNien.value = { dai_van: dv, luu_nien: ln };
   } catch (e) { tbLapErr.value = _hcError(e); }
@@ -271,12 +275,10 @@ async function dichDieuVan() {
   if (!items.length) { tbDichErr.value = "Chưa có điều văn để dịch (bấm Vận niên trước)."; return; }
   tbDichLoading.value = true; tbDichErr.value = "";
   try {
-    const r = await fetch("/api/thiet-ban/luan-dieu-van", {
+    const d = await _fetchJson("/api/thiet-ban/luan-dieu-van", {
       method: "POST", headers: { "Content-Type": "application/json" },
       credentials: "include", body: JSON.stringify({ items }),
     });
-    const d = await r.json();
-    if (!r.ok) { tbDichErr.value = loiDeHieu(r.status, d.detail); return; }
     tbDich.value = { ...tbDich.value, ...(d.luan || {}) };
     if (d.error) tbDichErr.value = d.error;          // provider lỗi → báo rõ, không im lặng
   } catch (e) { tbDichErr.value = _hcError(e); }

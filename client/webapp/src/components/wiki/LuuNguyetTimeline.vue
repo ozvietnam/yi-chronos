@@ -78,15 +78,29 @@ async function openCellDetail(cell, year, month) {
   try {
     // Lookup quẻ number from upper/lower
     const r1 = await fetch("/api/yi-wiki/kinh-dich/list");
-    const d1 = await r1.json();
-    const found = (d1.hexagrams || []).find(
+    const d1 = await r1.json().catch(() => null);
+    if (!r1.ok) {
+      const err = new Error(loiDeHieu(r1.status, d1?.detail));
+      err.status = r1.status;
+      throw err;
+    }
+    const found = (d1?.hexagrams || []).find(
       h => h.upper === cell.chinh_upper && h.lower === cell.chinh_lower
     );
     if (!found) throw new Error("Không tìm thấy quẻ");
     const r2 = await fetch(`/api/yi-wiki/kinh-dich/que/${found.number}`);
-    drawerHexagram.value = await r2.json();
+    const d2 = await r2.json().catch(() => null);
+    if (!r2.ok) {
+      const err = new Error(loiDeHieu(r2.status, d2?.detail));
+      err.status = r2.status;
+      throw err;
+    }
+    drawerHexagram.value = d2 || {};
   } catch (e) {
-    drawerHexagram.value = { error: String(e.message || e) };
+    const msg = e?.status
+      ? e.message
+      : (e?.message === "Không tìm thấy quẻ" ? e.message : loiDeHieu(0));
+    drawerHexagram.value = { error: msg };
   }
 }
 
