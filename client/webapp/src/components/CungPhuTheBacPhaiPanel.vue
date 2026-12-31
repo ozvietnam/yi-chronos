@@ -437,7 +437,7 @@ function mieuHamLine(reading) {
         <ul class="partner-traits-list">
           <li v-for="(t, i) in partnerTraits.traits" :key="'pt-'+i" :class="'trait-cat-' + t.category">
             <span class="trait-cat-badge">{{ t.category.replace('_', ' ') }}</span>
-            <span class="trait-text">{{ t.trait }}</span>
+            <span v-if="t.trait" class="trait-text">{{ t.trait }}</span>
             <span v-if="t.warning" class="trait-warning">⚠ {{ t.warning }}</span>
             <span class="trait-source">📚 {{ t.source }}</span>
           </li>

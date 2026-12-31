@@ -12,7 +12,7 @@ Output: build_partner_traits(la_so, gender) → list[dict]
     "source": "Trung Châu Q2 §5.3.1 p569",
   }
 
-Paradigm gender-aware: nam mệnh xem vợ; nữ mệnh xem chồng.
+Cách đọc phân biệt giới: nam mệnh xem vợ; nữ mệnh xem chồng.
 """
 from __future__ import annotations
 from typing import Any
@@ -438,7 +438,7 @@ THIEN_DONG_TRAITS = {
             "source": "Trung Châu Q2 §5.1.10 p534",
         },
     ],
-    "Thiên Đồng+Thiên Lương_4_10": [
+    "Thiên Đồng+Thiên Lương_2_8": [
         {
             "category": "tính_cách",
             "trait": "Bạn đời ÔN HÒA, có khí nho nhã. Đồng = phúc + Lương = ấm = phối hợp dịu dàng",
@@ -761,7 +761,9 @@ def _match_traits_key(key: str, chinh_tinh: list[str], branch_idx: int | None) -
     """
     parts = key.split("_")
     if "single" in parts:
-        # "Sao_idx_single"
+        # "Sao_idx_single" — chỉ khớp khi cung có đúng 1 chính tinh (độc tọa)
+        if len(chinh_tinh) != 1:
+            return False
         star = parts[0]
         idx_str = parts[1] if len(parts) >= 3 else "X"
         if not any(star in s for s in chinh_tinh):
@@ -791,7 +793,7 @@ def _match_traits_key(key: str, chinh_tinh: list[str], branch_idx: int | None) -
 
 
 def build_partner_traits(la_so: dict, gender: str = "nam") -> dict[str, Any]:
-    """Build paradigm "Đặc điểm Bạn Đời" từ sao chính diệu cung Phu Thê.
+    """Tổng hợp đặc điểm bạn đời từ sao chính diệu cung Phu Thê.
 
     Returns:
         {
@@ -832,9 +834,10 @@ def build_partner_traits(la_so: dict, gender: str = "nam") -> dict[str, Any]:
                     # Append a flat copy
                     item = {
                         "category": trait.get("category", "khác"),
-                        "trait": trait.get("trait", ""),
                         "source": trait.get("source", "Trung Châu Q2"),
                     }
+                    if trait.get("trait"):
+                        item["trait"] = trait["trait"]
                     if trait.get("warning"):
                         item["warning"] = trait["warning"]
                     traits.append(item)
