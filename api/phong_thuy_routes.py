@@ -57,13 +57,17 @@ def _validate_gender(gender: str) -> str:
     return norm
 
 
+def _current_year_vn() -> int:
+    return max(2026, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year)
+
+
 class DuongTrachRequest(BaseModel):
     facing_deg: float = Field(..., ge=0.0, lt=360.0, description="Góc hướng mặt tiền (Bắc=0°, thuận kim đồng hồ)")
     birth_year: Optional[int] = Field(default=1988, ge=1900, le=2100)
     birth_datetime_local: Optional[str] = Field(default=None, description="ISO nếu muốn xét chính xác Lập Xuân")
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
-    survey_year: int = Field(default=2026, ge=1864, le=2100)
+    survey_year: int = Field(default_factory=_current_year_vn, ge=1864, le=2100)
     solar_month_index: int = Field(default=1, ge=1, le=12)
     lat_deg: float = Field(default=21.03, ge=-60.0, le=60.0)
     lon_deg: float = Field(default=105.85, ge=-180.0, le=180.0)
@@ -109,7 +113,7 @@ def phong_thuy_phi_tinh(
     """Bàn Cửu Cung Phi Tinh theo năm & tháng tiết khí trên ma phương Lạc Thư 3×3."""
     from engine.phong_thuy import phi_tinh_chart
 
-    target_year = max(2026, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).year) if year is None else year
+    target_year = _current_year_vn() if year is None else year
     return {"status": "ok", **phi_tinh_chart(target_year, solar_month)}
 
 
