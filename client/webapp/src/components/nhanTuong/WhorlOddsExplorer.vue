@@ -77,6 +77,20 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
       </button>
     </div>
 
+    <label class="woe-slider-row">
+      <span class="woe-slider-lbl">
+        Trượt chọn nhanh trên điện thoại: <strong>{{ selectedK }} hoa tay</strong>
+      </span>
+      <input
+        v-model.number="selectedK"
+        type="range"
+        min="0"
+        max="10"
+        step="1"
+        aria-label="Thanh trượt chọn số hoa tay từ 0 đến 10"
+      />
+    </label>
+
     <div class="woe-kpis">
       <div class="woe-kpi">
         <span class="woe-kpi-lbl">Mức phổ biến nhất (mốc lý thuyết)</span>
@@ -142,12 +156,31 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 2px 0;
+  min-height: 88px;
+  padding: 5px 0 4px;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
   color: var(--read-text-dim, #bfa98b);
   cursor: pointer;
+}
+.woe-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.woe-slider-lbl {
+  font-size: 0.74rem;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.woe-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--read-han, #e8be5a);
+}
+.woe-slider-row input[type="range"]:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .woe-col:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
