@@ -88,7 +88,7 @@ function _buildTetDayEvents(tetResult, stamp) {
     hy ? `Hỷ Thần: ${hy}` : "",
     tai ? `Tài Thần: ${tai}` : "",
     hac ? `Hạc Thần: ${hac}` : "",
-    overlapNote ? `Lưu ý trùng hướng: ${overlapNote}` : "",
+    overlapNote ? (overlapNote.startsWith("Lưu ý") ? overlapNote : `Lưu ý trùng hướng: ${overlapNote}`) : "",
     isoDate.startsWith("2027-") ? "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30)." : "",
     "Đối chiếu Kỳ Môn (Sách Bổ vs Đặt Nhuận): Mùng 1–7 đồng thuận 100%; tính chung 10 ngày đầu Tết phân kỳ cục 26,67% (32/120) / hướng 23,33% (28/120).",
     "Gợi ý tham khảo theo lịch truyền thống, không phải lời khẳng định tương lai.",
@@ -165,12 +165,13 @@ export function buildTetMultiDayIcs(
   const stampDate = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
   const stamp = formatUtcStamp(stampDate);
   const seen = new Set();
-  const sorted = [...valid]
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+  const sorted = valid
+    .map((item) => ({ ...item, date: String(item.date).trim() }))
+    .filter((item) => item.date)
+    .sort((a, b) => a.date.localeCompare(b.date))
     .filter((item) => {
-      const d = String(item.date).trim();
-      if (seen.has(d)) return false;
-      seen.add(d);
+      if (seen.has(item.date)) return false;
+      seen.add(item.date);
       return true;
     });
 

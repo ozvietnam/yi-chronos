@@ -606,7 +606,7 @@ async function runXongDat() {
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
-        <div class="pt-actions" style="margin-bottom: 8px;">
+        <div class="pt-actions pt-scan-actions">
           <button
             type="button"
             class="pt-tab pt-btn-tet-ics"
@@ -1027,6 +1027,7 @@ async function runXongDat() {
 }
 .pt-pdf-note { margin: 0; font-size: 0.84rem; color: var(--read-text-dim, #bfa98b); }
 .pt-pdf-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pt-scan-actions { margin-bottom: 8px; }
 .pt-pdf-quicklinks a {
   display: inline-flex;
   align-items: center;
