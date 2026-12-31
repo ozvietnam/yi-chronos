@@ -517,7 +517,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
       </details>
     </template>
     <div class="hp-pdf-box" aria-label="Ấn phẩm PDF thực chứng Đông Y và Hoàng Cực">
-      <span class="hp-pdf-label">Nghiên cứu công cộng (2 chuyên khảo · 4 trang A4):</span>
+      <span class="hp-pdf-label">Ấn phẩm nghiên cứu mở (2 chuyên khảo · 4 trang A4):</span>
       <a
         class="hp-pdf-link"
         href="/api/library/restored-books/dong-y-hoang-cuc-thuc-chung-tong-hop/export-pdf"

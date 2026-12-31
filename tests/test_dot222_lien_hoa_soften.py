@@ -59,6 +59,15 @@ def test_lien_hoa_192_reachable_softened_prose_and_no_contradiction() -> None:
                 assert "Hôn nhân (Bất thành / bất thường)" not in (
                     strength_part if "Hôn nhân (Bất thành / bất thường)" in weakness_part else ""
                 )
+                assert "Rủi ro kiện tụng, không có quan bảo hộ" not in strength_part
+                has_lawsuit_risk = any(
+                    r["domain"] == "lawsuit" and r["verdict"] == "Rủi ro kiện tụng, không có quan bảo hộ"
+                    for r in all_readings
+                )
+                if has_lawsuit_risk and len(
+                    [r for r in all_readings if any(k in r["verdict"].lower() for k in ("hao", "nguy", "kém", "thất", "bất thành", "khốn", "hiểm", "bệnh nặng", "hạn chế", "hiếm", "rủi ro"))]
+                ) <= 3:
+                    assert "Rủi ro kiện tụng, không có quan bảo hộ" in weakness_part
 
     assert checked == 384
     assert seen_marriage == 202

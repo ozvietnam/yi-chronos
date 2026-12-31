@@ -519,16 +519,20 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
             copy["tags_json"] = _clean_json_str_list(copy["tags_json"])
         if "aliases" in copy:
             copy["aliases"] = _clean_json_str_list(copy["aliases"])
-        note_low = f"{copy.get('short_note') or ''}\n{copy.get('note') or ''}".lower()
-        if any(
-            bad in note_low
-            for bad in (
-                "tâm pháp/routing key",
-                "pbc phụ chú",
-                "xuân cang (pbc",
-                "biên soạn bản tq hiện đại",
-                "sách số 2 của thầy",
-                "bản hiện đại thang hành dịch",
+        if str(copy.get("school") or "").strip().lower() == "ha-lac-xuan-cang":
+            continue
+        blob_all = f"{copy.get('canonical_vi') or ''}\n{copy.get('vi') or ''}\n{copy.get('aliases') or ''}\n{copy.get('short_note') or ''}\n{copy.get('note') or ''}".lower()
+        if (
+            re.search(r"\bpbc\b", blob_all)
+            or "xuân cang" in blob_all
+            or any(
+                bad in blob_all
+                for bad in (
+                    "tâm pháp/routing key",
+                    "biên soạn bản tq hiện đại",
+                    "sách số 2 của thầy",
+                    "bản hiện đại thang hành dịch",
+                )
             )
         ):
             continue

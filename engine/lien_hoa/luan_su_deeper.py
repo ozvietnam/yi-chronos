@@ -293,7 +293,7 @@ def composed_synthesis(spread: dict, domain_readings: list[dict]) -> str:
         r for r in domain_readings
         if any(
             kw in r["verdict"].lower()
-            for kw in ("hao", "nguy", "kém", "thất", "bất thành", "khốn", "hiểm", "bệnh nặng", "hạn chế", "hiếm")
+            for kw in ("hao", "nguy", "kém", "thất", "bất thành", "khốn", "hiểm", "bệnh nặng", "hạn chế", "hiếm", "rủi ro")
         )
     ]
     challenging_domains = {r["domain"] for r in challenging}
