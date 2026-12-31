@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-bacon-1909-pd",
+  "title_vi": "Bacon · Hài Hòa",
+  "title_orig": "Essays, Civil and Moral (Francis Bacon, 1625 / 1909)",
+  "author": "Francis Bacon · Harvard Classics (1909 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-bacon-1909-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/harvardclassices0003fran"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 243265,
+  "chars": 6049
+}

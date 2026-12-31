@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-huong-dang-pd",
+  "title_vi": "Luận Ngữ · Hương Đảng",
+  "title_orig": "論語·鄉黨第十 (Analects — Xiangdang)",
+  "author": "Luận Ngữ (Kinh điển Nho gia · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=11118092"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 311351,
+  "chars": 5497
+}
