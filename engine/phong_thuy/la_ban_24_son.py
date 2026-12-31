@@ -69,6 +69,12 @@ def normalize_deg(deg: float) -> float:
     return float(deg) % 360.0
 
 
+def _round_deg(deg: float) -> float:
+    """Làm tròn 2 chữ số thập phân và gói 360.0 về 0.0 để luôn nằm trong [0.0, 360.0)."""
+    r = round(normalize_deg(deg), 2)
+    return 0.0 if r >= 360.0 else r
+
+
 def _angular_dist(a: float, b: float) -> float:
     d = abs(normalize_deg(a) - normalize_deg(b))
     return min(d, 360.0 - d)
@@ -124,9 +130,9 @@ def la_ban_lookup(deg: float, *, magnetic_declination_deg: float = 0.0) -> dict[
         boundary_note = f"Nằm gọn trong chính hướng {ten} (lệch tâm {offset_in_son:+.2f}°)."
 
     return {
-        "input_deg": round(raw_deg, 2),
+        "input_deg": _round_deg(raw_deg),
         "magnetic_declination_deg": round(magnetic_declination_deg, 2),
-        "true_north_deg": round(true_deg, 2),
+        "true_north_deg": _round_deg(true_deg),
         "index": idx,
         "son": ten,
         "han": han,
@@ -135,11 +141,11 @@ def la_ban_lookup(deg: float, *, magnetic_declination_deg: float = 0.0) -> dict[
         "hanh": hanh,
         "tam_nguyen_long": nguyen_long,
         "loai": loai,
-        "center_deg": round(center, 2),
-        "range_deg": [round(start, 2), round(end, 2)],
+        "center_deg": _round_deg(center),
+        "range_deg": [_round_deg(start), _round_deg(end)],
         "offset_from_center_deg": round(offset_in_son, 2),
         "toa": {
-            "deg": round(normalize_deg(true_deg + 180.0), 2),
+            "deg": _round_deg(true_deg + 180.0),
             "son": toa_ten,
             "han": toa_han,
             "quai": toa_quai,

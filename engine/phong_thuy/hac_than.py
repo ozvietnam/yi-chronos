@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import date, datetime
+import unicodedata
 from typing import Any
 
 from core import doi_gio
@@ -99,16 +100,28 @@ def _build_table() -> tuple[dict[str, HacThanEntry], dict[str, HacThanEntry]]:
     return by_zh, by_vi
 
 
+def _normalize_pillar_vi(raw: str) -> str:
+    """Chuẩn hóa trụ ngày tiếng Việt (NFC, gộp khoảng trắng, chữ thường, 'Tị' -> 'Tỵ')."""
+    parts = unicodedata.normalize("NFC", raw or "").split()
+    if len(parts) == 2 and parts[1].casefold() == "tị":
+        parts[1] = "tỵ"
+    return " ".join(parts).casefold()
+
+
 HAC_THAN_BY_ZH, HAC_THAN_BY_VI = _build_table()
+_HAC_THAN_BY_VI_NORM: dict[str, HacThanEntry] = {
+    _normalize_pillar_vi(k): v for k, v in HAC_THAN_BY_VI.items()
+}
 
 
 def lookup_hac_than(day_pillar: str) -> HacThanEntry:
-    """Tra *Hạc Thần* theo trụ ngày Hoa Giáp (nhận cả `'Bính Thìn'` lẫn `'丙辰'`)."""
-    key = (day_pillar or "").strip()
-    if key in HAC_THAN_BY_VI:
-        return HAC_THAN_BY_VI[key]
-    if key in HAC_THAN_BY_ZH:
-        return HAC_THAN_BY_ZH[key]
+    """Tra *Hạc Thần* theo trụ ngày Hoa Giáp (nhận `'Bính Thìn'`, NFD, `'Ất Tị'` hoặc `'丙辰'`)."""
+    key_zh = unicodedata.normalize("NFC", day_pillar or "").strip()
+    if key_zh in HAC_THAN_BY_ZH:
+        return HAC_THAN_BY_ZH[key_zh]
+    key_vi = _normalize_pillar_vi(day_pillar)
+    if key_vi in _HAC_THAN_BY_VI_NORM:
+        return _HAC_THAN_BY_VI_NORM[key_vi]
     raise ValueError(f"Trụ ngày không thuộc 60 Hoa Giáp: '{day_pillar}'")
 
 
