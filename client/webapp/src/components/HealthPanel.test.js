@@ -99,5 +99,9 @@ describe("HealthPanel — ghi chú tỷ lệ nền Âm Dương Cân Bằng (Đ�
     expect(note.textContent).toContain("1,23%");
     expect(note.textContent).toContain("62,50%");
     expect(note.textContent).toContain("37,50%");
+    const pdfLink = host.querySelector('a[href="/api/library/restored-books/dong-y-hoang-cuc-thuc-chung-tong-hop/export-pdf"]');
+    expect(pdfLink?.textContent).toContain("Đông Y · Sức Khỏe · Hoàng Cực Thực Chứng v1.0");
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
   });
 });

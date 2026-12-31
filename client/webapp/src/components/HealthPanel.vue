@@ -516,6 +516,15 @@ const sk = computed(() => data.value?.suc_khoe_sau);
         <div class="hp-md" v-html="renderMd(data.markdown)"></div>
       </details>
     </template>
+    <div class="hp-pdf-box" aria-label="Ấn phẩm PDF thực chứng Đông Y và Hoàng Cực">
+      <span class="hp-pdf-label">Nghiên cứu công cộng (2 chuyên khảo · 4 trang A4):</span>
+      <a
+        class="hp-pdf-link"
+        href="/api/library/restored-books/dong-y-hoang-cuc-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Đông Y · Sức Khỏe · Hoàng Cực Thực Chứng v1.0</a>
+    </div>
   </section>
 </template>
 
@@ -783,5 +792,24 @@ const sk = computed(() => data.value?.suc_khoe_sau);
   color: var(--read-heading);
   border: 1px solid var(--read-jade);
   box-shadow: none;
+}
+.hp-pdf-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-surface-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.hp-pdf-label { color: var(--read-text-dim); font-size: 0.82rem; }
+.hp-pdf-link {
+  color: var(--read-han);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>
