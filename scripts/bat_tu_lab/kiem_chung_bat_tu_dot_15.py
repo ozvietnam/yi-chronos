@@ -46,7 +46,9 @@ def _chi_index(hour: int) -> int:
 
 def _noaa_eot_minutes(dt: datetime) -> float:
     """Xấp xỉ chuỗi Fourier 5 số hạng Spencer (1971) / NOAA (không phải Meeus Eq. 28.3)."""
-    dt_utc = dt.astimezone(timezone.utc) if dt.tzinfo is not None else dt
+    if dt.tzinfo is None:
+        raise ValueError("dt must be timezone-aware for UTC conversion")
+    dt_utc = dt.astimezone(timezone.utc)
     days_in_year = 366.0 if (dt_utc.year % 4 == 0 and (dt_utc.year % 100 != 0 or dt_utc.year % 400 == 0)) else 365.0
     n = dt_utc.timetuple().tm_yday
     hour_frac = dt_utc.hour + (dt_utc.minute + dt_utc.second / 60.0) / 60.0
@@ -93,7 +95,7 @@ def run_tn36_lap_xuan_51y() -> dict[str, Any]:
         civil_chi = _chi_index(lx_dt.hour)
         for key, label, lon in _SITES:
             off_repo = round(solar_offset_minutes(lon, lx_dt))
-            off_noaa = round((lon - VN_CIVIL_MERIDIAN) * 4.0 + _noaa_eot_minutes(lx_dt))
+            off_noaa = round((lon - VN_CIVIL_MERIDIAN) * 4.0 + _noaa_eot_minutes(terms[LAP_XUAN]))
             tst_repo = lx_dt + timedelta(minutes=off_repo)
             tst_noaa = lx_dt + timedelta(minutes=off_noaa)
             chi_repo = _chi_index(tst_repo.hour)
