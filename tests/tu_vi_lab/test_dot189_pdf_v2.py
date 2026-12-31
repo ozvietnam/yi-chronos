@@ -8,9 +8,38 @@ from pathlib import Path
 
 import pytest
 
+from scripts import publish_tu_vi_thuc_chung_v2_pdf as pub
+
 ROOT = Path(__file__).resolve().parents[2]
 PDF = ROOT / "data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf"
 SCRIPT = ROOT / "scripts/publish_tu_vi_thuc_chung_v2_pdf.py"
+
+_LEAK_CHECKS: tuple[tuple[str, str], ...] = (
+    ("PR_num", r"\bPR\s*#\d+|\bPR\b"),
+    ("hash_PR", r"#\d{3,4}\b"),
+    ("Iron_Rule", r"Iron\s+Rule|Iron\s*#\d"),
+    ("ADR", r"ADR-\d*"),
+    ("t_var", r"\bt_(?:now|0|query)\b"),
+    ("founder", r"\bfounder\b|founder_verified"),
+    ("anh_thang", r"(?:anh|CEO)\s*Thắng"),
+    ("ai_memory", r"ai-memory"),
+    ("wiki_sqlite", r"wiki\.sqlite3|\?mode=ro|sqlite3\.connect"),
+    ("campbell", r"Florence\s+Campbell|Campbell\s+1931"),
+    ("file_ext", r"\.(?:vue|py|json|md)\b"),
+    ("raw_html", r"<(?:img|script|strong)\b|&lt;img"),
+    ("internal_dirs", r"paradigm/|phu_the/|01-GIAI-PHAU"),
+    ("Users_path", r"/Users/"),
+    ("private_tmp", r"private/tmp"),
+    ("IP_192", r"192\.168\."),
+    ("raw_TeX", r"\\bmod|\\binom|\\qquad|\\bigl|\\bigr|\\frac"),
+    ("file_uri", r"file:///"),
+    ("worktree_word", r"yi-wt-|worktree"),
+    ("mech_artifacts", r"đã gộp|bộ dữ liệu kiểm chứng|bài kiểm định lịch sử|dữ liệu kiểm chứng|mô-đun mô-đun|kho kho|kiểm định mù Kiểm mù|nhãn nội bộ\s*/\s*nhãn nội bộ|phục dựngbản"),
+    ("sensitive_phrase", r"dễ ngoại tình"),
+)
+_PDF_ONLY_CHECKS: tuple[tuple[str, str], ...] = (
+    ("literal_bold", r"\*\*[A-Za-zÀ-ỹ]"),
+)
 
 
 def test_pdf_v2_exists_and_valid_header() -> None:
@@ -21,34 +50,35 @@ def test_pdf_v2_exists_and_valid_header() -> None:
     assert len(raw) > 500_000
 
 
-def test_pdf_v2_clean_reader_text() -> None:
+def test_source_markdown_clean_before_render() -> None:
+    md = pub._build_markdown()
+    assert "Đồng thuận tuyệt đối ở **`6/10` can** (`Giáp, Ất, Bính, Đinh, Kỷ, Quý`)" in md
+    for label, pat in _LEAK_CHECKS:
+        hits = re.findall(pat, md, re.I)
+        assert not hits, f"Markdown trước render còn rò {label}: {hits[:5]}"
+    # Kiểm không còn dòng nào bị lẻ dấu backtick (bỏ qua khối ```code```)
+    in_fence = False
+    odd_lines: list[tuple[int, str]] = []
+    for idx, ln in enumerate(md.splitlines(), 1):
+        if ln.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and ln.count("`") % 2 != 0:
+            odd_lines.append((idx, ln[:80]))
+    assert not odd_lines, f"Còn dòng lẻ dấu backtick: {odd_lines[:5]}"
+
+
+def test_pdf_v2_clean_reader_text_and_unicode() -> None:
     if shutil.which("pdftotext") is None:
         pytest.skip("pdftotext không có sẵn trong môi trường này")
     txt = subprocess.check_output(["pdftotext", str(PDF), "-"], text=True)
     assert len(txt) > 100_000
     assert "TỬ VI THỰC CHỨNG" in txt
+    # Bảo toàn bảng ánh xạ ToUnicode CMap tiếng Việt (không vỡ dấu thành 'Tân Bi n' / 'kiêủm')
+    for phrase in ("Tân Biên", "Đầy đủ", "kiểm chứng", "đối chiếu", "phương pháp"):
+        assert phrase in txt, f"Vỡ dấu tiếng Việt trong ToUnicode PDF (thiếu {phrase!r})"
     assert len(re.findall(r"[\u4e00-\u9fff]+", txt)) >= 50
-    for label, pat in (
-        ("PR_num", r"\bPR\s*#\d+|\bPR\b"),
-        ("hash_PR", r"#\d{3,4}\b"),
-        ("Iron_Rule", r"Iron\s+Rule|Iron\s*#\d"),
-        ("ADR", r"ADR-\d*"),
-        ("t_var", r"\bt_(?:now|0|query)\b"),
-        ("founder", r"\bfounder\b|founder_verified"),
-        ("anh_thang", r"(?:anh|CEO)\s*Thắng"),
-        ("ai_memory", r"ai-memory"),
-        ("wiki_sqlite", r"wiki\.sqlite3"),
-        ("campbell", r"Florence\s+Campbell|Campbell\s+1931"),
-        ("file_ext", r"\.(?:vue|py|json|md)\b"),
-        ("raw_html", r"<(?:img|script)\b"),
-        ("Users_path", r"/Users/"),
-        ("private_tmp", r"private/tmp"),
-        ("IP_192", r"192\.168\."),
-        ("raw_TeX", r"\\bmod|\\binom|\\qquad|\\bigl|\\bigr|\\frac"),
-        ("file_uri", r"file:///"),
-        ("worktree_word", r"yi-wt-|worktree"),
-        ("mech_da_gop", r"đã gộp|bộ dữ liệu kiểm chứng|bài kiểm định lịch sử"),
-    ):
+    for label, pat in _LEAK_CHECKS + _PDF_ONLY_CHECKS:
         hits = re.findall(pat, txt, re.I)
         assert not hits, f"PDF còn rò {label}: {hits[:5]}"
 
