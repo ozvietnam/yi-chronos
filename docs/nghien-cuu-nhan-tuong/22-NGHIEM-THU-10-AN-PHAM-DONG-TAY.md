@@ -28,6 +28,11 @@
 | **Tổng** | **10/10 ấn phẩm PDF A5 nhúng sẵn** | **6 cổ thư Á Đông · 3 khoa học · 1 phản biện** | **275** | **8.004.052** | **111** |
 
 > Số đo byte của *Charles Darwin (1872)* cập nhật theo bản đã sửa cắt câu ở PR `#733` (`7b9835015`: `423.898 B`).
+>
+> **Đính chính hậu gộp `#782` (đóng trọn lỗi học thuật `#743` & `#747`):**
+> - *Sir Charles Bell (1844)* (`#743`): sửa số `Essay` Ch.3 (`IV→V`), Ch.5 (`I→II`), Ch.7 (`VIII→III`), khôi phục trọn đầu câu Ch.4 (`"It is so far consolatory to reflect..."`), dung lượng mới **`363.953 B`** (`11` tr. A5).
+> - *The Pocket Lavater (1817)* (`#747`): quy kết đúng Ch.2–5 cho **Johann Gottfried Herder** (được Lavater trích trong *Preface*, chữ ký `--HERDER.`), sửa ghi chú `"flaggon" [sic]` & ranh dừng Ch.5, dung lượng mới **`315.393 B`** (`9` tr. A5).
+> - Đã gộp thêm ấn phẩm #11 *Paolo Mantegazza (1890)* (`#785`, `11` tr. A5, `354.706 B`, `8` chuyên khảo) — tổng hiện hành trên `main`: **11/11 ấn phẩm (`286` tr., `8.359.564 B`, `119` chuyên khảo)**.
 
 ## 3. Trạng thái bản sống & việc kế tiếp
 

@@ -2,7 +2,7 @@
 
 > **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
 
-## 1. Bộ 10 ấn phẩm PDF A5 nhúng sẵn (`275` trang · `8.004.052 B` · `111` chuyên khảo)
+## 1. Bộ 11 ấn phẩm PDF A5 nhúng sẵn (`286` trang · `8.359.564 B` · `119` chuyên khảo)
 
 | # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
 |---:|---|---|---:|---:|---|---:|
@@ -14,8 +14,9 @@
 | 6 | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | *Thiết Quan Đao & Hứa Phụ* | 28 | 1.083.396 | `nhan-tuong-than-tuong-thiet-quan-dao-hua-phu` | 20 |
 | 7 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | *Cheiro (1900) & Galton (1892)* | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
 | 8 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.898 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |
-| 9 | `nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf` | *Sir Charles Bell (1844 / 1893 · Internet Archive)* | 11 | 363.951 | `nhan-tuong-charles-bell-giai-phau-1844-pd` | 8 |
-| 10 | `nhan-tuong-lavater-pocket-1817-v1.0.pdf` | *Lavater & Porta (1817 · Gutenberg #57030)* | 9 | 314.589 | `nhan-tuong-lavater-pocket-1817-pd` | 6 |
+| 9 | `nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf` | *Sir Charles Bell (1844 / 1893 · Internet Archive)* | 11 | 363.953 | `nhan-tuong-charles-bell-giai-phau-1844-pd` | 8 |
+| 10 | `nhan-tuong-lavater-pocket-1817-v1.0.pdf` | *Lavater, Herder & Porta (1817 · Gutenberg #57030)* | 9 | 315.393 | `nhan-tuong-lavater-pocket-1817-pd` | 6 |
+| 11 | `nhan-tuong-mantegazza-1890-v1.0.pdf` | *Paolo Mantegazza (1890 · Internet Archive)* | 11 | 354.706 | `nhan-tuong-mantegazza-1890-pd` | 8 |
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
 
