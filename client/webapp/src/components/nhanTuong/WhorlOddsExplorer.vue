@@ -102,7 +102,7 @@ const activeNote = computed(() => FOLK_NOTE[selectedK.value] || FOLK_NOTE[2]);
       </div>
     </div>
 
-    <p class="woe-note">{{ activeNote }}</p>
+    <p class="woe-note" role="status" aria-live="polite">{{ activeNote }}</p>
     <p class="woe-foot">
       Tính từ tỷ lệ vân xoáy 26,0% trong khảo sát 5.000 ngón tay của Francis Galton (<em>Finger Prints</em>, 1892) — giả định 10 ngón độc lập làm mốc tham chiếu (thực tế các ngón cùng một người có tương quan di truyền nên tỷ lệ 9–10 hoa tay ngoài đời cao hơn). Galton kết luận: <em>“Không tìm thấy dấu hiệu tính khí, nhân cách hay năng lực trong hoa tay.”</em>
     </p>

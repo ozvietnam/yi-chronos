@@ -34,6 +34,7 @@ describe("SelfieDistanceLens — Mô phỏng méo góc chụp Ward (2018)", () =
     await nextTick();
     expect(host.textContent).toContain("Đang méo phối cảnh");
     expect(host.textContent).toContain("50 cm");
+    expect(host.querySelector(".sdl-note")?.getAttribute("aria-live")).toBe("polite");
 
     expect(host.textContent).not.toMatch(
       /t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|FACS/,
