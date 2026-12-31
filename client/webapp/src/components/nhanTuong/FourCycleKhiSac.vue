@@ -150,7 +150,7 @@ const QUAD_ARCS = [
       </div>
     </div>
 
-    <p class="fc-practice" role="status" aria-live="polite">{{ activeCycle.practiceVi }}</p>
+    <p class="fc-practice" aria-live="polite">{{ activeCycle.practiceVi }}</p>
   </section>
 </template>
 

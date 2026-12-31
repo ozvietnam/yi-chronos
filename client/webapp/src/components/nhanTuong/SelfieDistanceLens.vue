@@ -165,7 +165,7 @@ const activePoint = computed(() => {
       </div>
     </div>
 
-    <p class="sdl-note" role="status" aria-live="polite">{{ verdictVi }}</p>
+    <p class="sdl-note" aria-live="polite">{{ verdictVi }}</p>
     <p class="sdl-foot">
       Mô phỏng quang học lỗ kim hiệu chuẩn 1 điểm theo Ward và cộng sự (2018), <em>JAMA Facial Plastic Surgery</em> (chụp 30 cm so với chuẩn 1,5 m) — không thay thế phép đo quang trắc đa điểm.
     </p>
