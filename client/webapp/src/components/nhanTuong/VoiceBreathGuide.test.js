@@ -20,22 +20,32 @@ describe("VoiceBreathGuide — luyện nhịp thở 3 bước 4–4–6", () => 
 
     expect(host.querySelector(".vb-wrap")?.classList.contains("is-suggested")).toBe(true);
     expect(host.textContent).toContain("hơi ngắn ở cuối câu");
+    expect(host.querySelector(".vb-ring-svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(host.querySelector(".vb-ring-box")?.classList.contains("phase-idle")).toBe(true);
+    expect(host.querySelector(".vb-ring-num")?.textContent.trim()).toBe("4·4·6");
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|RAM/);
 
     // Bắt đầu
     host.querySelector(".vb-btn-primary").click();
     await nextTick();
     expect(host.textContent).toContain("Hít vào chậm · còn 4 giây");
+    expect(host.querySelector(".vb-ring-box")?.classList.contains("phase-inhale")).toBe(true);
+    expect(host.querySelector(".vb-ring-num")?.textContent.trim()).toBe("4");
+    expect(host.querySelector(".vb-ring-label")?.textContent.trim()).toBe("Hít vào");
 
     // Qua 4s -> Giữ hơi êm
     vi.advanceTimersByTime(4000);
     await nextTick();
     expect(host.textContent).toContain("Giữ hơi êm · còn 4 giây");
+    expect(host.querySelector(".vb-ring-box")?.classList.contains("phase-hold")).toBe(true);
+    expect(host.querySelector(".vb-ring-label")?.textContent.trim()).toBe("Giữ hơi");
 
     // Qua 4s -> Thở ra dài
     vi.advanceTimersByTime(4000);
     await nextTick();
     expect(host.textContent).toContain("Thở ra dài · còn 6 giây");
+    expect(host.querySelector(".vb-ring-box")?.classList.contains("phase-exhale")).toBe(true);
+    expect(host.querySelector(".vb-ring-label")?.textContent.trim()).toBe("Thở ra");
 
     // Qua 6s -> hoàn thành 1 vòng
     vi.advanceTimersByTime(6000);
@@ -43,12 +53,15 @@ describe("VoiceBreathGuide — luyện nhịp thở 3 bước 4–4–6", () => 
     host.querySelector(".vb-btn-primary").click(); // Tạm dừng
     await nextTick();
     expect(host.textContent).toContain("Đã hoàn thành 1 vòng thở êm.");
+    expect(host.querySelector(".vb-ring-box")?.classList.contains("phase-idle")).toBe(true);
+    expect(host.querySelector(".vb-ring-label")?.textContent.trim()).toBe("1 vòng");
 
     // Đặt lại
     const btns = [...host.querySelectorAll("button.vb-btn")];
     btns.find((b) => b.textContent.includes("Đặt lại")).click();
     await nextTick();
     expect(host.textContent).toContain("Chưa chạy");
+    expect(host.querySelector(".vb-ring-label")?.textContent.trim()).toBe("Sẵn sàng");
 
     // Kiểm tra dọn timer khi unmount
     host.querySelector(".vb-btn-primary").click();
@@ -60,5 +73,6 @@ describe("VoiceBreathGuide — luyện nhịp thở 3 bước 4–4–6", () => 
 
     const src = fs.readFileSync(path.resolve(__dirname, "VoiceBreathGuide.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toContain("prefers-reduced-motion: reduce");
   });
 });
