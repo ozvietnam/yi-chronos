@@ -227,13 +227,13 @@ def main() -> int:
                 "Smooth the brow, brighten the eye, contract the dorsal",
                 "gradually thaw!",
             ),
-            "Đây là câu thực hành đắt giá nhất của toàn sách: **thả lỏng vầng trán, mở sáng ánh mắt, dựng thẳng sống lưng, nói giọng ấm rõ và trao một lời khen chân thành — lòng người dần ấm trở lại**. Cả 4 hành động nhỏ ấy khớp hoàn hảo với **Lộ trình tự rèn 7 ngày** trên `kinhdich.online`, khép trọn vòng nối Đông–Tây: **Tâm chuyển Tướng, Tướng dưỡng lại Tâm**.",
+            "Đây là câu thực hành đắt giá nhất của toàn sách: **thả lỏng vầng trán, mở sáng ánh mắt, dựng thẳng sống lưng, nói giọng ấm rõ và trao một lời khen chân thành — lòng người dần ấm trở lại**. Cả 5 hành động nhỏ ấy khớp hoàn hảo với **Lộ trình tự rèn 7 ngày** trên `kinhdich.online`, khép trọn vòng nối Đông–Tây: **Tâm chuyển Tướng, Tướng dưỡng lại Tâm**.",
             [
                 ("Smooth the brow", "Thả lỏng vùng trán & cơ cau mày", "Làm dịu *Ấn đường* (cơ *corrugator* — *Bell 1844*)", "Gợi ý thực hành mỗi khi làm việc trước màn hình lâu"),
                 ("Brighten the eye", "Đánh thức sự tỉnh táo ở ánh mắt", "Tầng *Thần* trong tháp 4 bậc", "Nghỉ mắt 20 giây sau mỗi 20 phút nhìn gần"),
                 ("Speak in a major key", "Nói giọng sáng rõ, ấm áp", "Khớp *Thanh sáng* & *Lời nói hòa nhã*", "Mở đầu cuộc trò chuyện bằng một nhận xét tử tế thật lòng"),
             ],
-            "Giá trị lớn nhất của bộ 13 ấn phẩm nằm ở thói quen nhỏ thực hành được hôm nay — không phải ở việc gán nhãn vĩnh viễn cho ngoại hình.",
+            "Giá trị lớn nhất của bộ 14 ấn phẩm nằm ở thói quen nhỏ thực hành được hôm nay — không phải ở việc gán nhãn vĩnh viễn cho ngoại hình.",
         ),
     ]
 

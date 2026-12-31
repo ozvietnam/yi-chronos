@@ -40,6 +40,7 @@ tests/test_buoc_di.py
 tests/test_c1_luc_hao_mai_hoa_lien_hoa.py
 tests/test_c2_tinh_duyen_lien_mon.py
 tests/test_c3_dong_y_hoang_cuc_than_so.py
+tests/test_ca306_p2_06_lien_hoa_copy.py
 tests/test_cach_cuc_sach.py
 tests/test_campbell_1931_gate.py
 tests/test_catalog_sync.py
@@ -205,6 +206,7 @@ tests/test_returns.py
 tests/test_route_inventory.py
 tests/test_runtime_mode.py
 tests/test_sage_model_nonreasoning.py
+tests/test_seo_geo_cache_headers.py
 tests/test_service_auth.py
 tests/test_settings_and_figures.py
 tests/test_signup_validation.py

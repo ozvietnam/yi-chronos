@@ -8,10 +8,10 @@
 
 ### 1.1. *Cùng Thông Bảo Giám* (`101` ô) vs `BANG_DIEU_HAU` (`120` ô)
 
-- **Độ phủ & trùng khớp:** *Cùng Thông Bảo Giám* thiếu **`19` ô** so với `BANG_DIEU_HAU` (đáng chú ý thiếu tới `9/12` tháng của can *Kỷ* — từ tháng `4` đến `12`, và `4` tháng *Mậu*). Trong `101` ô chung:
+- **Độ phủ & trùng khớp:** *Cùng Thông Bảo Giám* thiếu **`19` ô** so với `BANG_DIEU_HAU`: *Kỷ* thiếu `9` tháng (`4–12`), *Đinh* thiếu `5` tháng (`6, 8, 9, 10, 12`), *Mậu* thiếu `4` tháng (`1, 2, 11, 12`), và *Ất* thiếu `1` tháng (`12`). Trong `101` ô chung:
   - Trùng ít nhất `1` can: **`99/101` (`98,02%`)**.
   - Trùng đúng **can đầu tiên**: chỉ **`56/101` (`55,45%`)**; trùng **hành đầu tiên**: **`57/101` (`56,44%`)**.
-- **Nghịch lý lặp lại y hệt trên bản gốc *Cùng Thông Bảo Giám* (`353` dòng phủ được):**
+- **Nghịch lý lặp lại y hệt trên bản gốc *Cùng Thông Bảo Giám* (`353/386` dòng thuộc `101` ô phủ — khác tập `353` dòng có *Địa chi*):**
   - Toàn tập phủ: `91/205` (`44,39%`) vs `90/148` (`60,81%`), **`−16,42` điểm `%`**, `Fisher p thô = 0,002550`.
   - **Dải cân bằng `40%–80%`:** `58/103` (`56,31%`) vs `44/76` (`57,89%`), **`−1,58` điểm `%`**, `Fisher p = 0,879253` (hoàn toàn phẳng!).
   - **Dải cực vượng `>= 80%`:** `10/42` (`23,81%`) vs `21/32` (`65,62%`), **`−41,82` điểm `%`**, `Fisher p thô = 0,000390`.
@@ -24,7 +24,7 @@
 | **Toàn bộ `518.400` bộ** | **`33,89%`** | **`29,39%`** | **`+4,49`** *(tính trên số chưa làm tròn)* |
 | **Mùa Hạ** | **`43,51%`** | `29,39%` | **`+14,12`** |
 | **Mùa Đông** | **`35,81%`** | `29,39%` | **`+6,42`** |
-| Mùa Xuân | `29,28%` | `29,39%` | `−0,12` |
+| Mùa Xuân | `29,28%` | `29,39%` | `−0,12` *(tính trên số chưa làm tròn)* |
 | Mùa Thu | `26,94%` | `29,39%` | `−2,45` |
 
 Chỉ từ toán tổ hợp thuần túy (chưa đụng tới bất kỳ lời bình nào!), chọn một *Địa chi* thuộc hành *Điều hầu* chính vào mùa Hạ làm **tăng xác suất xung ít nhất `1` trong `4` trụ bản mệnh thêm `+14,12` điểm `%` (`43,51%` vs `29,39%`)**, mùa Đông tăng **`+6,42` điểm `%` (`35,81%` vs `29,39%`)**.
@@ -48,7 +48,7 @@ Chỉ từ toán tổ hợp thuần túy (chưa đụng tới bất kỳ lời b
 | `202` câu đầu · *Không Xung + Tòng `>= 80%`* *(thăm dò)* | `0,5506` | `0,6621` | **`65,84%`** |
 | `202` câu đầu · *Không Xung + Điều hầu* *(âm)* | **`0,5767`** | **`0,6577`** | `65,35%` |
 
-*(Cần lưu ý: ngưỡng nền lớp đa số trên `202` câu đầu là `61,39%`; cả `Phù ức` và `Tòng >= 80%` đơn lẻ đều đạt `61,39%` chủ yếu do dự báo nhãn đa số. Ngay cả tổ hợp `2` biến tốt nhất ngoài mẫu cũng chỉ đạt `AUROC = 0,55–0,58` — mức cải thiện rất khiêm tốn trên sách cổ và hoàn toàn chưa chứng minh khả năng dự đoán đời sống thật.)*
+*(Cần lưu ý: ngưỡng nền lớp đa số trên `202` câu đầu là `61,39%`; cả «Phù ức» và «Tòng >= 80%» đơn lẻ đều đạt `61,39%` chủ yếu do dự báo nhãn đa số. Riêng mô hình «Không Xung + Điều hầu (âm)» học được trọng số âm cho Điều hầu ngay trong các phần huấn luyện trên Trích Thiên Tủy — phần lớn do nhóm cực vượng `>= 80%` kéo xuống — nên chỉ có giá trị mô tả trần trong bộ sách cổ này. Ngay cả tổ hợp `2` biến tốt nhất ngoài mẫu cũng chỉ đạt `AUROC = 0,55–0,58` — mức cải thiện rất khiêm tốn và hoàn toàn chưa chứng minh khả năng dự đoán đời sống thật.)*
 
 ---
 
