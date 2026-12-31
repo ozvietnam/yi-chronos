@@ -8,6 +8,7 @@ import { computed, ref } from "vue";
 const NGU_NHAC = [
   {
     id: "nam",
+    short: "N",
     label: "Trán",
     peak: "Nam Nhạc (Hành Sơn)",
     cx: 120,
@@ -17,6 +18,7 @@ const NGU_NHAC = [
   },
   {
     id: "dong",
+    short: "Đ",
     label: "Quyền trái",
     peak: "Đông Nhạc (Thái Sơn)",
     cx: 68,
@@ -26,6 +28,7 @@ const NGU_NHAC = [
   },
   {
     id: "trung",
+    short: "Tr",
     label: "Mũi",
     peak: "Trung Nhạc (Tung Sơn)",
     cx: 120,
@@ -35,6 +38,7 @@ const NGU_NHAC = [
   },
   {
     id: "tay",
+    short: "T",
     label: "Quyền phải",
     peak: "Tây Nhạc (Hoa Sơn)",
     cx: 172,
@@ -44,6 +48,7 @@ const NGU_NHAC = [
   },
   {
     id: "bac",
+    short: "B",
     label: "Cằm",
     peak: "Bắc Nhạc (Hằng Sơn)",
     cx: 120,
@@ -56,6 +61,7 @@ const NGU_NHAC = [
 const TU_DOC = [
   {
     id: "giang",
+    short: "Gi",
     label: "Tai",
     river: "Giang (Trường Giang)",
     cx: 38,
@@ -65,6 +71,7 @@ const TU_DOC = [
   },
   {
     id: "hoai",
+    short: "Ho",
     label: "Mắt",
     river: "Hoài (Sông Hoài)",
     cx: 90,
@@ -74,6 +81,7 @@ const TU_DOC = [
   },
   {
     id: "te",
+    short: "Tế",
     label: "Mũi",
     river: "Tế (Sông Tế)",
     cx: 120,
@@ -83,6 +91,7 @@ const TU_DOC = [
   },
   {
     id: "ha",
+    short: "Hà",
     label: "Miệng",
     river: "Hà (Hoàng Hà)",
     cx: 120,
@@ -181,7 +190,7 @@ function isSelected(id) {
       <svg
         viewBox="0 0 240 250"
         class="nn-map"
-        role="img"
+        role="group"
         :aria-label="mode === 'nhac' ? 'Sơ đồ 5 vùng Ngũ Nhạc trên gương mặt' : 'Sơ đồ 4 vùng Tứ Độc trên gương mặt'"
       >
         <ellipse cx="120" cy="128" rx="76" ry="102" class="nn-face" />
@@ -214,7 +223,7 @@ function isSelected(id) {
             :y="node.cy + 3.5"
             text-anchor="middle"
             :class="['nn-dot-txt', { 'is-selected': isSelected(node.id) }]"
-          >{{ node.label.slice(0, 1) }}</text>
+          >{{ node.short }}</text>
         </g>
       </svg>
 
@@ -333,6 +342,10 @@ function isSelected(id) {
 .nn-node {
   cursor: pointer;
   outline: none;
+}
+.nn-node:focus-visible .nn-dot {
+  stroke: var(--read-heading, #f3e6c8);
+  stroke-width: 3;
 }
 .nn-dot {
   fill: var(--read-surface, #1c1611);

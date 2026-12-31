@@ -241,6 +241,29 @@ async function applyDemoPersona(persona) {
 }
 const errorMsg = ref("");
 const report = ref(null);
+const completedHabits = ref([]);
+watch(report, () => {
+  completedHabits.value = [];
+});
+function isHabitDone(slot) {
+  return completedHabits.value.includes(slot);
+}
+function toggleHabit(slot) {
+  if (completedHabits.value.includes(slot)) {
+    completedHabits.value = completedHabits.value.filter((s) => s !== slot);
+  } else {
+    completedHabits.value = [...completedHabits.value, slot];
+  }
+}
+const habitTotal = computed(() => report.value?.portrait_synthesis?.seven_day_plan?.length || 0);
+const habitDoneCount = computed(() => {
+  const plan = report.value?.portrait_synthesis?.seven_day_plan;
+  if (!Array.isArray(plan)) return 0;
+  return plan.filter((s) => completedHabits.value.includes(s.slot)).length;
+});
+const habitProgressPct = computed(() =>
+  habitTotal.value > 0 ? Math.round((habitDoneCount.value / habitTotal.value) * 100) : 0,
+);
 const tamDinhTouched = ref(false);
 
 const cameraOpen = ref(false);
@@ -1631,10 +1654,35 @@ onBeforeUnmount(() => {
           />
           <FourCycleKhiSac />
         </details>
-        <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-grid">
-          <div v-for="step in report.portrait_synthesis.seven_day_plan" :key="step.slot" class="nt-plan-step">
-            <span class="nt-plan-slot">{{ step.slot }}</span>
-            <p>{{ step.action_vi }}</p>
+        <div v-if="report.portrait_synthesis?.seven_day_plan?.length" class="nt-plan-wrap">
+          <div class="nt-plan-progress-row" role="status" aria-live="polite">
+            <span class="nt-plan-progress-txt">
+              <template v-if="habitDoneCount === habitTotal">
+                Hoàn tất {{ habitDoneCount }}/{{ habitTotal }} nhịp hôm nay — duy trì đều 7 ngày!
+              </template>
+              <template v-else>
+                Tự rèn hôm nay: <strong>{{ habitDoneCount }}/{{ habitTotal }}</strong> nhịp (chạm từng thẻ để đánh dấu)
+              </template>
+            </span>
+            <span class="nt-plan-bar" aria-hidden="true">
+              <span class="nt-plan-bar-fill" :style="{ width: habitProgressPct + '%' }" />
+            </span>
+          </div>
+          <div class="nt-plan-grid">
+            <button
+              v-for="step in report.portrait_synthesis.seven_day_plan"
+              :key="step.slot"
+              type="button"
+              :aria-pressed="isHabitDone(step.slot)"
+              :class="['nt-plan-step', { 'is-done': isHabitDone(step.slot) }]"
+              @click="toggleHabit(step.slot)"
+            >
+              <span class="nt-plan-step-head">
+                <span class="nt-plan-slot">{{ step.slot }}</span>
+                <span class="nt-plan-check">{{ isHabitDone(step.slot) ? "Đã thử ✓" : "Chưa đánh dấu" }}</span>
+              </span>
+              <p>{{ step.action_vi }}</p>
+            </button>
           </div>
         </div>
         <details class="nt-mini-details nt-quiz-drawer">
@@ -2027,11 +2075,35 @@ onBeforeUnmount(() => {
 .nt-classic-item { padding: 10px; border-radius: 8px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.16)); }
 .nt-classic-item strong { font-size: 0.85rem; color: var(--read-han, #e8be5a); }
 .nt-classic-item p { margin: 4px 0 0; font-size: 0.84rem; color: var(--read-text-soft, #e0d2bc); line-height: 1.4; }
-.nt-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.nt-plan-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.nt-plan-progress-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--read-text-soft, #e0d2bc); }
+.nt-plan-bar { height: 4px; border-radius: 999px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.2)); overflow: hidden; }
+.nt-plan-bar-fill { display: block; height: 100%; background: var(--read-jade-soft, #9ecbb3); transition: width 0.2s ease; }
+.nt-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 640px) { .nt-plan-grid { grid-template-columns: 1fr; } }
-.nt-plan-step { padding: 10px; border-radius: 8px; background: var(--read-bg-soft, #16110d); border: 1px solid var(--read-border, rgba(232, 190, 90, 0.2)); }
+.nt-plan-step {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--read-bg-soft, #16110d);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.2));
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nt-plan-step:focus-visible { outline: 2px solid var(--read-han, #e8be5a); outline-offset: 2px; }
+.nt-plan-step.is-done {
+  border-color: var(--read-jade-soft, #9ecbb3);
+  background: var(--read-surface, #1c1611);
+}
+.nt-plan-step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
 .nt-plan-slot { font-size: 0.78rem; font-weight: 700; color: var(--read-jade-soft, #9ecbb3); text-transform: uppercase; }
-.nt-plan-step p { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.4; }
+.nt-plan-check { font-size: 0.72rem; color: var(--read-text-dim, #bfa98b); white-space: nowrap; }
+.nt-plan-step.is-done .nt-plan-check { color: var(--read-han, #e8be5a); font-weight: 600; }
+.nt-plan-step p { margin: 0; font-size: 0.84rem; line-height: 1.4; }
 .nt-plan-extra { margin-top: 6px; color: var(--read-text-soft, #e0d2bc); }
 .nt-tech-audit {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));

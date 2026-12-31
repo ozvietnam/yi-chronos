@@ -821,5 +821,25 @@ describe("NhanTuongPanel", () => {
     expect(quizDrawer).not.toBeNull();
     expect(quizDrawer.open).toBe(false);
     expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(4);
+
+    // Đánh dấu tự rèn 7 ngày ngay trong bộ nhớ tạm (không lưu đĩa)
+    const habitSteps = [...host.querySelectorAll("button.nt-plan-step")];
+    expect(habitSteps.length).toBeGreaterThanOrEqual(1);
+    expect(habitSteps[0].getAttribute("aria-pressed")).toBe("false");
+    expect(host.querySelector(".nt-plan-progress-txt").textContent).toContain(`0/${habitSteps.length}`);
+    for (const btn of habitSteps) {
+      btn.click();
+    }
+    await nextTick();
+    expect(habitSteps[0].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".nt-plan-progress-txt").textContent).toContain(
+      `Hoàn tất ${habitSteps.length}/${habitSteps.length}`,
+    );
+    habitSteps[0].click();
+    await nextTick();
+    expect(habitSteps[0].getAttribute("aria-pressed")).toBe("false");
+    expect(host.querySelector(".nt-plan-progress-txt").textContent).toContain(
+      `${habitSteps.length - 1}/${habitSteps.length}`,
+    );
   });
 });

@@ -821,8 +821,12 @@ def admin_view_user_pdf(user_id: int, request: Request):
 
     _record_audit("admin_view_pdf", user_id=user_id, actor_user_id=actor["user_id"],
                   target_email=target_email, request=request)
-    return FileResponse(str(pdf_path), media_type="application/pdf",
-                        filename=f"admin-bao-cao-uid{user_id}.pdf")
+    return FileResponse(
+        str(pdf_path),
+        media_type="application/pdf",
+        filename=f"admin-bao-cao-uid{user_id}.pdf",
+        headers={"X-Content-Type-Options": "nosniff"},
+    )
 
 
 # ─── 12. Bulk action ─────────────────────────────────────────────────────────
@@ -943,5 +947,8 @@ def admin_export_csv(request: Request):
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Content-Type-Options": "nosniff",
+        },
     )
