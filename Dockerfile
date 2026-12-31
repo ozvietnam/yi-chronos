@@ -159,6 +159,7 @@ COPY \
     data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf \
     data/published/nhan-tuong-duchenne-1862-v1.0.pdf \
     data/published/nhan-tuong-francis-warner-1885-v1.0.pdf \
+    data/published/nhan-tuong-helmholtz-1895-v1.0.pdf \
     data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
     data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
