@@ -1,0 +1,23 @@
+{
+  "book_id": "kinh-dich-canh-nhac-toan-thu-truong-gioi-tan-pd",
+  "title_vi": "Cảnh Nhạc Toàn Thư (Tứ Khố Toàn Thư — 64 Quyển)",
+  "author_vi": "Trương Giới Tân (1563–1640, tự Hội Khanh, hiệu Cảnh Nhạc, đời Minh)",
+  "era_vi": "Cuối đời Minh (1563–1640; Đề yếu 07/1778)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Tử bộ 5, Y gia loại, 66 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Cảnh Nhạc Toàn Thư (Văn Uyên Các Tứ Khố Toàn Thư, Đề yếu 07/1778, 66 tệp, tổng 854.255 chữ Hán thuộc dải chuẩn kể cả chữ Hán mở rộng / 51.043 dòng sạch): Truyền trung lục, Mạch thần chương, Thương hàn điển, Tạp chứng mô 28Q, 4 chuyên khoa, Bản thảo chính 300 vị, Tân – Cổ phương bát trận và cảnh báo an toàn y khoa đầy đủ. Kho PD kinh_dich / dong_y_van_khi.",
+  "bytes_utf8": 20947
+}
