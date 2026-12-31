@@ -180,7 +180,7 @@ def gom_chu_de_sau(chu_de: str, la_so_input: dict, three_layer: dict,
             schs = cv.get("schools") or {}
             # chỉ giữ 2 trụ, kèm xuất xứ
             tru_views = []
-            for code in TRU_CHINH:
+            for code in sorted(TRU_CHINH):
                 atoms = schs.get(code) or []
                 for a in atoms:
                     if a.get("khop_la") == "chua_ro" or not sat_la(a, la, CHI_RING.index(chi) if chi in CHI_RING else None):
@@ -248,7 +248,7 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
             cv = luan_sao_cung(star, cung, limit_per_school=3, chi=chi,
                                gender=gender, same_stars=same, tu_chinh_stars=tc, la=la)
             schs = cv.get("schools") or {}
-            for code in GIA_VI:
+            for code in sorted(GIA_VI):
                 for a in (schs.get(code) or []):  # 1 atom sạch/phái/sao — lọc trước khi cắt
                     aid = a.get("atom_id")
                     if aid in seen:

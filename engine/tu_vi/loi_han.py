@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from pathlib import Path
 
 from engine.tu_vi._data_path import resolve_tu_vi_data
 
@@ -65,12 +64,14 @@ def cho_khoi(la_so: dict, gender: str, birth: str, i: int, tang: str) -> dict[st
     """Phần `loi_sach`, `loi_sach_nang` cho một khối vận hạn: [{sao, loi, nguon}]."""
     from engine.tinh_hoa.trinh_bay import TEN_NGAN
     from engine.tu_vi import toan_thu_q3_sau
-    from engine.tu_vi.from_birth import nam_am_lich, tuoi_mu
+    from engine.tu_vi.from_birth import nam_am_lich, nam_am_lich_hien_tai, tuoi_mu
     from engine.tu_vi.la_so_input_builder import build_la_so_input
     from engine.tu_vi.viet_names import vi_star
     _bstr = str(birth).strip()
-    _by = int(_bstr) if (len(_bstr) == 4 and _bstr.isdigit()) else nam_am_lich(_bstr)
-    la = La(build_la_so_input(la_so, gender, birth_year=_by, age_mu=tuoi_mu(birth)))
+    _is_year_only = len(_bstr) == 4 and _bstr.isdigit()
+    _by = int(_bstr) if _is_year_only else nam_am_lich(_bstr)
+    _age_mu = (nam_am_lich_hien_tai() - _by + 1) if _is_year_only else tuoi_mu(birth)
+    la = La(build_la_so_input(la_so, gender, birth_year=_by, age_mu=_age_mu))
     ra: dict[str, list[dict]] = {"loi_sach": [], "loi_sach_nang": []}
     loi = cac_loi(la, i)
     if tang == "luu_nien":              # bảng theo chi của năm: nói thẳng về năm ấy nên đứng đầu
