@@ -2,25 +2,28 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `7a3311fcf`) · **Live `https://kinhdich.online`:** **`8759e09f8`** (`assets/index-D5T7kfuH.js`, `20:01Z`, 5/5 dịch vụ khỏe, warm cache `200`, `0,008–2,240s`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `e11971df9`) · **Live `https://kinhdich.online`:** **`d4cb2a587`** (`assets/index-DqhpEhZZ.js`, `21:47:52Z`, GHCR `sha256:ba6e4447...`, 5/5 dịch vụ khỏe, warm cache `200`).
 
-## Số đo chuẩn tại `origin/main` (`7a3311fcf`)
-- `151` sách `content.md` · `100` PDF trong `data/published` · **`94` PDF PD** (`40,11 MiB / 42.060.962 B`) nhúng tường minh trong `Dockerfile`.
-- `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · Mục lục API Nhân Tướng **`30` ấn phẩm** (`15 Đông · 15 Tây`; kho PDF đã tới `#36` Wundt 1902).
+## Số đo chuẩn tại `origin/main` (`3bc43313f`)
+- `157` sách `content.md` · `106` PDF trong `data/published` · **`100` PDF PD** nhúng tường minh trong `Dockerfile`.
+- `tests/gate_files.txt = 329` (`EXPECTED_FILES=329`) · **`286` chuyên khảo 12 phái / 16 trường phái** · Nhân Tướng **`40/40` ấn phẩm** (`20 Đông · 20 Tây · 293 chương`, PDF tới `#42`).
 
-## Đã live & đã gửi kiểm định (`8759e09f8`, `assets/index-D5T7kfuH.js`)
-- **`#1175` (5 điểm P3):** `DELETE /api/yi-hermes/glossary/term/Aspect` **`401`**, `glossary/search?q=i` không mở rộng `Aspect`, `bat-tu/glossary/nhật_chủ` `**Liên quan:** Tứ Trụ` (hết tự trỏ).
-- **`#1180` (`YICHRONOS-322`):** `family-resonance` (`[]`/thiếu `birth_year`/`birth_year="bad"`/`wedding_timezone="Bad/Zone"`) → **`422`**; `gps-day-with-family`/`van-trong-van-with-family` `{}` → **`422`**; `gps-pre-register-with-family` & `bat-tu/ai-chat` → **`401`**; `compat-batch` `anchor={}` → **`422`**; `dong-y/monthly-health` sạch tác giả hiện đại.
-- **`#1181` (`CD319` 31 điểm Lê Văn Sửu):** `/api/tu-vi/{cuc-list,do-hinh-co,star-profiles}` `200`, `private, no-store` + `Vary`, `0` Lê Văn Sửu / `Hình 3-14` / `tr.117-118` / `Bảng 4-`, giữ `Dương Kế Châu` & `Tuệ Tĩnh`.
-- Đã gửi `[NO-ACK]` (`01a2cdb3-7b5e-7c02-a301-ebb55a21848a`) sang `oz/oz-kiem-dinh` mời chốt đóng trọn `319 + 322 + #1175`.
+## Đã đóng & đã live (`d4cb2a587`, `assets/index-DqhpEhZZ.js`)
+- **`YICHRONOS-324` & `325`:** `oz-kiem-dinh` đã chốt đóng trọn (`Ca 329`, `CvErKsW4`).
+- **`#1213` (`326`):** `ky-mon/{wiki,combo-patterns,element-deep/mon/Khai}` sạch `Đàm Liên`/`publisher`/`pages`; `element-deep/{star/Khai,than/Bạch Hổ}` **`404`**; **4/4 PDF live** `pdftotext hits=[]`.
+- **`#1218` (`327`):** `gio-sinh/{doi-gio,tim}` `200 hits=[]`; `auspicious-day` lỗi → **`422`**, `ok` sạch; `hexagram-by-slug` & `hexagram-interpretation-v2` → **`404`**; `KyMonPanel-DG9514E4.js` `hits=[]`.
+- **`#1227` (`328`) + `#1228` (P3):** `openapi.json` & biên `compatible-years`/`marriage-years` **`422`** (5/5); `tu-vi-full` `Source:=False, TVDSTT=False`; `overview` & chuyên khảo P3 sạch (`0` `pytest`/`mach_cau`/`Sổ sổ`); `gieo_duyen` hết `..`/`. ;`.
+- Đã gửi `[NO-ACK]` (`01a2ce16-9773-7e20-9ccf-ee0bfe399a85`) mời `oz-kiem-dinh` chốt đóng `326 + 327 + 328`.
 
-## Đã gộp, đang dựng GHCR (`deploy.yml 53031789913` @ `7a3311fcf`)
-- **`#1196` (`d18a13c5d`):** đồng bộ chú thích `Dockerfile:114-115` (`62` → `94 PDF PD`, `40,11 MiB / 42.060.962 B`) & `luan-noi-tam` trả `422` khi lỗi lập lá số.
-- **`#1192` (`7a3311fcf`, `YICHRONOS-324`):** vá ReDoS lookbehind (Python `< 9ms`, JS `< 1ms`), khôi phục round-trip `/api/yi-wiki/concepts/by-name` cho đủ 4 mục Hoàng Tuấn (`9148/9149/9150/9152`), dọn sạch `.py/.md/.json/sqlite3/urn:yi:repo:` trên `286/286` chuyên khảo (`hits=0`, `ht_leaks=0`).
+## Đang chờ lên live / hoàn tất CI
+- **PR `#1234` (đã gộp `3bc43313f`):** Việt hóa dùng chung `Source:` (69), `TVDSTT` (31), `tùy combination.` (1), `Q.1/Q.2` (21), `pXX` đơn/dải `p72-78` (26) trong `engine/yi_wiki/store.py` (`EXPECTED_FILES=329`).
+- **PR `#1236` (đã gộp `e11971df9`, `YICHRONOS-330`):** chặn `LIMIT -5/0/quá biên` (`422`), lấy dư trước khi lọc `yi-wiki/search`, `trach-nhat` nhận `start` + siết `YYYY-MM-DD`, Việt hóa lỗi ngày/giờ/múi giờ & bắt `OverflowError` (`dai-luc-nham/lap`).
 
-## Tồn đọng P3 ngoài diff (đang xử lý / đợt sau)
-- 3 điểm P3 câu văn từ kiểm toán `#1192` (`Vòng vòng ngũ hành`, `TN21`, `đợt biên soạn )` + `pytest 24/24 EXIT=0`) xử lý ngay trong PR đồng bộ này.
-- Đợt sau: siết whitelist miền giá trị `compat-batch` và câu `cau` ngắn `vu_tru_can_cu.py`.
+## Điểm tối ưu hiệu năng vừa đo trên live (`DqhpEhZZ`)
+- `GET /api/planet-positions`: **`5,10s`** (`3.267 B`) · `GET /api/progressed-moon-timeline`: **`6,92s`** (`5.483 B`) — chuẩn bị tối ưu bộ đệm.
+- `robots.txt` (`200`, `85 B`) & `sitemap.xml` (`200`, `435 B`) đã xanh.
 
 ## Bước tiếp theo
-1. Khi `deploy.yml 53031789913` xanh → kéo `7a3311fcf` lên live, đo sống `YICHRONOS-324` (`overview`, chuyên khảo, `concepts`, `by-name` 4/4) và gửi `[NO-ACK]` chốt đóng `324`.
+1. Khóa `tests/test_yichronos_330.py` vào `tests/gate_files.txt` (`329 → 330`).
+2. Tối ưu tốc độ `planet-positions` & `progressed-moon-timeline`.
+3. Kéo bản dựng GHCR `e11971df9` (gồm `#1234 + #1236`) lên live & mời `oz-kiem-dinh` chốt đóng `330`.
