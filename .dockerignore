@@ -41,6 +41,7 @@ data/
 !data/restored_books/nhan-tuong-duchenne-1862-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-francis-warner-1885-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-helmholtz-1895-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-alexander-bain-1859-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
 # Seed JSON — paradigm engines load runtime (cung Phu Thê, Mai Hoa, Bát Tự...)
@@ -175,6 +176,7 @@ data/published/*
 !data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf
 !data/published/nghi-long-kinh-thap-van-v1.0.pdf
 !data/published/ngu-hanh-dai-nghia-v1.0.pdf
+!data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf
 !data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf
 !data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
 !data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf

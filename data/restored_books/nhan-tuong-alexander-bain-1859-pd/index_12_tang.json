@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-alexander-bain-1859-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi của Alexander Bain (1859) về quy luật lan tỏa cảm xúc, giới hạn đọc gương mặt, học cách đồng cảm, tự chủ, hình thành thói quen và bồi đắp nhân cách.",
+  "monographs": [
+    {
+      "slug": "bain-01-law-of-diffusion",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Cảm xúc lan tỏa ra toàn cơ thể",
+      "title_zh": "Part I · Law of Diffusion",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "According as an impression is accompanied with Feeling, the aroused currents diffuse themselves freely over the brain, leading to a general agitation of the moving organs, as well as affecting the viscera.",
+      "summary_vi": "Bain đề xuất Quy luật Lan tỏa: mọi xúc cảm mạnh đều truyền đồng thời sang cơ mặt, tay chân, hơi thở và nội tạng. Đối chiếu với Văn Vương Quan Nhân (#19) và Linh Khu (#1), đây chính là gốc rễ vì sao Khí sắc (氣色) thay đổi cả diện mạo lẫn dáng đi chứ không gói gọn ở một đường nét lẻ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Vì cả cơ thể cùng rung động theo cảm xúc, hãy nhìn tổng thể cử chỉ và sức khỏe thay vì soi riêng một nếp nhăn.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    },
+    {
+      "slug": "bain-02-limits-of-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Giới hạn biểu lộ trên cơ mặt",
+      "title_zh": "Part I · Limitations of Diffusion",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A certain degree of emotional excitement is possible without the full and proper display, but not without the tendency in that direction.",
+      "summary_vi": "Một lưu ý khoa học đáng quý ngay từ năm 1859: cảm xúc bên trong không phải lúc nào cũng hiện đủ ra khuôn mặt. Người giữ kín biểu cảm vẫn có thể đang rất xúc động hoặc suy tư sâu — khớp hoàn toàn với lời cảnh báo của Tâm Tướng Thiên và Văn Vương Quan Nhân rằng không thể đoán lòng người chỉ từ nét mặt tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Không kết luận một người lạnh nhạt hay thiếu thiện chí chỉ vì họ ít lộ biểu cảm trên gương mặt.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    },
+    {
+      "slug": "bain-03-interpreting-countenance",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cách con người học đọc nét mặt",
+      "title_zh": "Part I · Sympathy & Countenance",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Only by this circuitous method can we interpret changes of the countenance and complexion — the crimson blush, the pallor, the brightening or the suffusion.",
+      "summary_vi": "Bain giải thích rằng chúng ta hiểu đỏ mặt, tái mặt hay ánh mắt sáng lên không phải nhờ bẩm sinh biết xem tướng, mà nhờ học qua trải nghiệm và sự đồng cảm khi sống cùng người khác. Bởi vậy, muốn quan sát đúng một người, phải hiểu thói quen biểu lộ riêng của họ trong nhiều bối cảnh khác nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Mỗi gia đình và nền văn hóa có mức biểu lộ cảm xúc khác nhau; tránh áp một khuôn mẫu duy nhất cho mọi người.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    },
+    {
+      "slug": "bain-04-self-control-strength",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Sức mạnh của sự tự chủ",
+      "title_zh": "Part I · Self-Control",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Thus it is, that what is termed self-control, prudential restraint, moral strength, consists in the intellectual permanency of the volitional element of our feelings.",
+      "summary_vi": "Tâm điểm tư tưởng thực chứng: sức mạnh tự chủ không phải bẩm sinh lạnh lùng, mà là khả năng giữ vững mục tiêu dài hạn trước cảm xúc nhất thời. Khi biết tạm dừng, hít thở sâu và nhớ điều quan trọng nhất với mình, khí sắc và phong thái dần trở nên điềm đạm, vững vàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Tự chủ là kỹ năng rèn được qua từng quyết định nhỏ, không phải món quà chỉ dành cho một vài kiểu người.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    },
+    {
+      "slug": "bain-05-growth-of-habit",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Rèn thói quen qua lặp lại đều đặn",
+      "title_zh": "Part II · Growth of Habit",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is admitted that repetition sustained for a length of time is a sine qua non; there is not the same adequate recognition of the need of an initiative, so strong and so well managed.",
+      "summary_vi": "Hai trụ cột tạo nên thói quen bền vững theo Bain: khởi đầu rõ ràng và lặp lại đủ lâu. Đây chính là cơ chế tâm lý hiện đại đằng sau triết lý Tâm chuyển Tướng và Lộ trình tự rèn 7 ngày của Viện Nhân Tướng: từng hành động nhỏ mỗi ngày tạo nên phong thái tự nhiên lâu dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Đừng đặt mục tiêu quá lớn ngay hôm nay; chỉ cần giữ một thói quen 5 phút liên tục trong 7 ngày đầu tiên.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    },
+    {
+      "slug": "bain-06-moral-habits-character",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Nhân cách được bồi đắp từng trận nhỏ",
+      "title_zh": "Part II · Moral Habits",
+      "primary_source_url": "https://archive.org/details/emotionsandwill02baingoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The peculiarity of the moral habits, contradistinguishing them from the intellectual acquisitions, is the presence of two hostile powers, one to be gradually raised into the ascendant over the other.",
+      "summary_vi": "Đoạn kết khép lại trọn vẹn 20 ấn phẩm Đông–Tây: rèn nhân cách là nâng dần thói quen tốt lên trên sự trì hoãn hoặc nóng nảy từng bước một. Không có số phận nào khóa cứng bạn ở hôm qua — đúng tinh thần Mệnh là động từ và lời dạy giữ lời hứa nhỏ trong Văn Vương Quan Nhân (#19).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học hành vi lịch sử phạm vi công cộng (Alexander Bain, London 1859, Internet Archive). Chỉ dùng để tự quan sát cảm xúc, thói quen và rèn sự tự chủ mỗi ngày — không thay thế tư vấn y khoa hay tâm lý lâm sàng, không phán định mệnh cố định. Ghi nhận lại mỗi lần bạn chọn bình tĩnh thay vì phản ứng vội: đó chính là bằng chứng sống rõ nhất của sự trưởng thành.",
+      "author_context": {
+        "era_vi": "Thế kỷ XIX (London, 1859 · Internet Archive)",
+        "authors_vi": "Alexander Bain (1818–1903) — nhà tâm lý học và triết gia người Scotland",
+        "foundational_axioms_vi": "Cảm xúc lan tỏa ra toàn cơ thể và nét mặt theo từng khoảnh khắc; ngược lại, thói quen đạo đức và sự tự chủ được bồi đắp từng bước qua lặp lại có ý thức.",
+        "polemical_target_vi": "Thói tin tính khí và diện mạo là số phận bất biến, phủ nhận vai trò của môi trường, kỷ luật bản thân và sự lặp lại hằng ngày."
+      }
+    }
+  ]
+}

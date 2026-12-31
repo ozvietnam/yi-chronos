@@ -153,6 +153,7 @@ COPY \
     data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf \
     data/published/nghi-long-kinh-thap-van-v1.0.pdf \
     data/published/ngu-hanh-dai-nghia-v1.0.pdf \
+    data/published/nhan-tuong-alexander-bain-1859-v1.0.pdf \
     data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
