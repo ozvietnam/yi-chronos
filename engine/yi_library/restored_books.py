@@ -231,8 +231,9 @@ BOOK_TITLES = {
     "nhan-tuong-mantegazza-1890-pd": "Sinh lý và Biểu cảm — Paolo Mantegazza (1890 · Internet Archive)",
     "nhan-tuong-linh-khu-ngu-sac-pd": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình (Hoàng Đế Nội Kinh · Wikisource)",
     "nhan-tuong-william-james-1890-pd": "Cảm xúc & Cơ thể — William James (1890 · Gutenberg #57634)",
+    "nhan-tuong-duchenne-1862-pd": "Cơ chế Biểu cảm — G.-B. Duchenne de Boulogne (1862 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 30 Chuyên Khảo (v11.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 33 Chuyên Khảo (v12.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
@@ -311,6 +312,7 @@ BOOK_CATEGORIES = {
     "nhan-tuong-mantegazza-1890-pd": "Nhân Tướng Học",
     "nhan-tuong-linh-khu-ngu-sac-pd": "Nhân Tướng Học",
     "nhan-tuong-william-james-1890-pd": "Nhân Tướng Học",
+    "nhan-tuong-duchenne-1862-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
@@ -775,7 +777,11 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         if line.startswith("- ") or line.startswith("* "):
             items: list[str] = []
-            while i < len(lines) and (lines[i].startswith("- ") or lines[i].startswith("* ")):
+            while (
+                i < len(lines)
+                and (lines[i].startswith("- ") or lines[i].startswith("* "))
+                and not _is_md_hr(lines[i])
+            ):
                 items.append(f"<li>{_escape_inline_md(lines[i][2:].strip())}</li>")
                 i += 1
             blocks.append(f"<ul>{''.join(items)}</ul>")
@@ -883,7 +889,7 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
 
     md_text = content_path.read_text(encoding="utf-8")
     digest = hashlib.sha256(
-        f"v2|{title}|{author}|{md_text}".encode("utf-8")
+        f"v3|{title}|{author}|{md_text}".encode("utf-8")
     ).hexdigest()[:16]
 
     cache_dir = Path(tempfile.gettempdir()) / "yi_restored_pdf_cache"
