@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-seneca-1889-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Minor Dialogues (Seneca, Aubrey Stewart dịch 1889) về trì hoãn nóng giận, giữ nét mặt êm, cân bằng nghỉ ngơi và tự rà cuối ngày.",
+  "monographs": [
+    {
+      "slug": "seneca-01-delay-remedy",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trì hoãn là liều thuốc cho giận",
+      "title_zh": "On Anger · II.29",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The greatest remedy for anger is delay",
+      "summary_vi": "Một câu khuyên ngắn mà quý hơn ngàn trang sách: khi cảm thấy mặt nóng lên và giọng muốn cao hơn, hãy dừng lại một nhịp. Khoảng dừng giúp tâm lý lấy lại sự sáng suốt thay vì bộc phát (Âm chủ liễm — 音主斂).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đối chiếu Lễ Ký · Tri Y (#49): cân nhắc điểm cuối trước khi thốt lời tránh tổn thương vô ích.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    },
+    {
+      "slug": "seneca-02-calm-countenance",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Giữ nét mặt êm trước ồn ào",
+      "title_zh": "On Firmness · V",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "always retain the same calm, undisturbed expression of countenance",
+      "summary_vi": "Khi trong lòng hiểu rõ giá trị của mình và không so đo vụn vặt, ánh mắt và cơ mặt tự nhiên ở trạng thái ổn định ngay cả lúc gặp nghịch ý (Tình thái — 情態 bền vững).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Bình tĩnh không phải kìm nén; vẫn cứ nói rõ quan điểm nhưng bằng giọng điềm đạm.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    },
+    {
+      "slug": "seneca-03-solitude-and-society",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cân bằng tĩnh lặng và giao tiếp",
+      "title_zh": "On Peace of Mind · XVII",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "our lives alternately in solitude and among throngs of people",
+      "summary_vi": "Seneca chỉ ra nhịp sống rất khỏe cho tinh thần: xen kẽ giữa giờ trò chuyện ấm áp cùng cộng đồng và giờ yên tĩnh một mình để tái tạo sức lực. Nhịp đóng–mở đều đặn giữ ánh mắt sáng và giọng ấm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lịch làm việc thiếu quãng nghỉ riêng thường khiến sắc diện sẫm mệt rõ rệt sau vài ngày.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    },
+    {
+      "slug": "seneca-04-review-the-day",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Tự rà lại cả ngày trước giờ ngủ",
+      "title_zh": "On Anger · III.36",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "I pass the whole day in review before myself",
+      "summary_vi": "Thói quen nổi tiếng nhất của Seneca: mỗi tối khi tắt đèn, ôn lại nhẹ nhàng lời mình đã nói và việc mình đã làm trong ngày (Thần cốt — 神骨 minh bạch). Tâm được dọn sạch giúp giấc ngủ sâu hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Rà lại để học hỏi chứ không tự trách mình quá khắt khe trước khi bước vào giấc ngủ.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    },
+    {
+      "slug": "seneca-05-tranquillity-within",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Tìm sự yên ổn từ bên trong",
+      "title_zh": "On Peace of Mind · II",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "tranquillity undisturbed by either public or private troubles.",
+      "summary_vi": "Đích đến của Tâm trong cả truyền thống Đông lẫn Tây là sự bình an không phụ thuộc vào lời đồn hay thăng trầm ngoài kia. Từ đó, dáng đi, hơi thở và nét mặt mới thư thái bền vững.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi lời khuyên giữ thần thái đẹp đều quay về hai trụ cột: ngủ đủ và giữ tâm yên.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    },
+    {
+      "slug": "seneca-06-life-long-enough",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Thời gian đủ dài cho điều đáng quý",
+      "title_zh": "On the Shortness of Life · I",
+      "primary_source_url": "https://archive.org/details/minordialoguesto00seneuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "life is long enough to carry out the most important projects",
+      "summary_vi": "Lời khép rực rỡ cho CỘT MỐC 50 ẤN PHẨM (25 Á Đông + 25 Phương Tây): đừng phí sức chạy theo nỗi lo ngoại hình bề mặt hay lời phán xét thiếu căn cứ — cuộc đời đủ dài để vun đắp trí tuệ, sức khỏe và lòng tử tế.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Seneca, Aubrey Stewart dịch 1889, Internet Archive). Chỉ dùng để tự điều tiết nóng giận, cân bằng giờ nghỉ–làm và rèn thói quen tự rà mỗi tối — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: dành 5 phút mỗi tối ôn lại một việc tử tế và ngủ đúng giờ hơn hôm qua 15 phút.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~TK I CN), bản dịch Anh văn Aubrey Stewart (London, 1889 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Lucius Annaeus Seneca (Minor Dialogues: On Anger, On Peace of Mind, On the Shortness of Life)",
+        "foundational_axioms_vi": "Trì hoãn phản ứng lúc nóng giận giúp giữ tâm sáng; xen kẽ tĩnh lặng và giao tiếp cùng thói quen tự rà mỗi tối nuôi thần sắc bình an.",
+        "polemical_target_vi": "Phản ứng bộc phát nhất thời hoặc làm việc không quãng nghỉ khiến tâm trí kiệt sức."
+      }
+    }
+  ]
+}
