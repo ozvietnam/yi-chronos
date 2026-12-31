@@ -76,8 +76,9 @@ describe("Đợt 260 — mặc định năm động 2027+ trên tuviPersonStore,
         goi.length = 0;
         nhoMui("1970-06-15T01:30", "Etc/GMT-7");
         await flush();
-        const arcCall = goi.find((g) => g.body?.tang === "life_arc");
-        expect(arcCall?.body).toMatchObject({
+        const arcCalls = goi.filter((g) => g.body?.tang === "life_arc");
+        expect(arcCalls).toHaveLength(1);
+        expect(arcCalls[0]?.body).toMatchObject({
           tu_nam: 2027,
           den_nam: 2031,
           timezone: "Etc/GMT-7",

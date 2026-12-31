@@ -68,7 +68,7 @@ def hoang_cuc_nam_que(year: int = Query(...)) -> dict:
 
 @router.get("/nam-que-strip.svg")
 def hoang_cuc_nam_que_strip(birth: int = Query(..., ge=1900, le=2103),
-                            now: Optional[int] = Query(None)) -> Response:
+                            now: Optional[int] = Query(None, ge=1900, le=2200)) -> Response:
     """SVG dải năm-quẻ cá nhân hoá theo năm sinh (đánh dấu năm `now`, mặc định năm hiện hành VN)."""
     target_now = _current_year_vn() if now is None else now
     svg = nam_que_strip_svg(birth, target_now)
@@ -81,7 +81,7 @@ def hoang_cuc_nam_que_strip(birth: int = Query(..., ge=1900, le=2103),
 
 @router.get("/do-nam.svg")
 def hoang_cuc_do_nam(birth: str = Query(..., description="YYYY-MM-DD HH:MM"),
-                     gender: str = Query("nam"), year: Optional[int] = Query(None),
+                     gender: str = Query("nam"), year: Optional[int] = Query(None, ge=1864, le=2100),
                      timezone: str = Query("Asia/Ho_Chi_Minh")) -> Response:
     """ĐỒ NĂM — lá số lưu niên (3 lớp: năm-quẻ + Đại Vận + tứ hóa năm). SVG."""
     from engine.tu_vi.do_nam_svg import do_nam_svg

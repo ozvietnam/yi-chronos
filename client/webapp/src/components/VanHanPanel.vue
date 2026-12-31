@@ -176,8 +176,8 @@ watch([tang, year], () => { if (open.value) loadMonthsOverview(); });
 watch([birthVal, () => muiCua(birthVal.value)], () => {
   if (!open.value) return;
   loadMonthsOverview();
-  loadBlock();
   if (tang.value === "life_arc") loadArc();
+  else loadBlock();
 });
 watch([arcBuoc, arcTuNam, arcDenNam], () => { if (open.value && tang.value === "life_arc") loadArc(); });
 
