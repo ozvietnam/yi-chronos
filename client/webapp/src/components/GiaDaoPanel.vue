@@ -232,7 +232,7 @@ async function runTen() {
   try {
     const r = await fetch("/api/tu-vi/dat-ten", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ birth_con: cbirth.value }),
+      body: JSON.stringify(kemMui({ birth_con: cbirth.value })),
     });
     const d = await r.json();
     if (d.error) terr.value = d.error; else ten.value = d;
