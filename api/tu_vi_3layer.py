@@ -20,6 +20,7 @@ Built 2026-06-10 Phase C.
 """
 from __future__ import annotations
 
+import logging
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -30,6 +31,7 @@ from engine.atomization.output_filler_v2 import render_3_layer
 from api.service_auth import optional_caller, rate_limit_caller, require_caller
 
 router = APIRouter(prefix="/api/tu-vi", tags=["tu-vi-3layer"])
+logger = logging.getLogger(__name__)
 
 # P0 security (review 2026-06-21): route gọi LLM / tính nặng (render_from_birth ×N)
 # PHẢI gate require_caller (đồng bộ /api/tu-vi/cast vốn đã gate) + rate-limit — chặn
@@ -462,9 +464,10 @@ async def chu_de_sau_from_birth(birth: ChuDeBirthInput, request: Request,
     try:
         result = await run_in_threadpool(generate_chu_de_sau_narrative, cd, ls_in, force=birth.force,
                                            feedback=_load_feedback(request))
-    except Exception as e:
-        # LLM rỗng/timeout → trả lỗi mềm cho UI (KHÔNG để 500 vỡ trang)
-        return {"error": f"Thầy đang bận, chưa luận sâu được — anh thử lại sau giây lát. ({e})",
+    except Exception:
+        # LLM rỗng/timeout → trả lỗi mềm cho UI (KHÔNG để 500 vỡ trang, không lộ ngoại lệ gốc)
+        logger.exception("chu_de_sau thất bại cho slug=%s", cd["slug"])
+        return {"error": "Chưa luận sâu được lúc này, vui lòng thử lại sau giây lát.",
                 "slug": cd["slug"], "ten": cd["ten"], "icon": cd["icon"]}
     return {
         "slug": cd["slug"], "ten": cd["ten"], "icon": cd["icon"],
@@ -561,8 +564,9 @@ async def hop_hon(inp: HopHonInput) -> dict:
         p2 = extract_tu_tru(inp.birth2, inp.mui2)
         q1 = cast_ha_lac(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1).get("tien_thien_quai")
         q2 = cast_ha_lac(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2).get("tien_thien_quai")
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số: {e}"}
+    except Exception:
+        logger.exception("hop_hon: lỗi lập lá số")
+        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     kq = phan_tich_hop_hon(ls1, p1, q1, ls2, p2, q2, ten1=inp.ten1, ten2=inp.ten2)
     # Món: năm hợp cưới (đào hoa vận cặp)
@@ -591,8 +595,9 @@ async def thien_luong_endpoint(inp: ThienLuongInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số: {e}"}
+    except Exception:
+        logger.exception("thien_luong: lỗi lập lá số")
+        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls = base["la_so_input"]
     return luan_thien_luong(ls.get("can"), ls.get("chi"), ls.get("menh_palace"), ls.get("than_palace"))
 
@@ -611,8 +616,9 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số: {e}"}
+    except Exception:
+        logger.exception("phuc_duc_no_boc: lỗi lập lá số")
+        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls = base["la_so_input"]
     return {"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)}
 
@@ -635,8 +641,9 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
     try:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số: {e}"}
+    except Exception:
+        logger.exception("cung_sau: lỗi lập lá số")
+        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls = base["la_so_input"]
     by = ls.get("birth_year") or int(inp.birth[:4])
     nam_xem = datetime.now().year
@@ -672,8 +679,9 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
     try:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số: {e}"}
+    except Exception:
+        logger.exception("tuong_tac_gia_dinh: lỗi lập lá số")
+        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
     nam_xem = datetime.now().year
     # năm sinh con: tính cho người NỮ (mẹ); nếu không có nữ → người 1
@@ -703,8 +711,9 @@ async def dat_ten(inp: DatTenInput) -> dict:
     from engine.tu_vi.gia_dao import dat_ten_con
     try:
         pillars = extract_tu_tru(inp.birth_con, inp.timezone)
-    except Exception as e:
-        return {"error": f"Lỗi lập Bát Tự bé: {e}"}
+    except Exception:
+        logger.exception("dat_ten_con: lỗi lập Bát Tự bé")
+        return {"error": "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     return dat_ten_con(pillars)
 
 
@@ -747,8 +756,9 @@ async def luan_con(inp: LuanConInput) -> dict:
             birth_datetime_local=inp.birth_con, timezone=inp.timezone, gender=_gc(inp.gender_con)))
         child_ls = base["la_so_input"]
         child_pillars = extract_tu_tru(inp.birth_con, inp.timezone)
-    except Exception as e:
-        return {"error": f"Lỗi lập lá số bé: {e}"}
+    except Exception:
+        logger.exception("hop_con_cha_me: lỗi lập lá số bé")
+        return {"error": "Không lập được lá số cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     parents = []
     if inp.bo_birth:
@@ -789,8 +799,9 @@ async def duyen_tho(inp: DuyenInput,
         return base
     try:
         out = await run_in_threadpool(generate_duyen_narrative, base)
-    except Exception as e:
-        return {"error": f"Lỗi sinh lời: {e}"}
+    except Exception:
+        logger.exception("duyen_narrative: lỗi sinh lời")
+        return {"error": "Chưa tạo được bài đọc lúc này, vui lòng thử lại sau giây lát."}
     return out
 
 
@@ -814,8 +825,9 @@ async def _so_sanh_duyen_core(inp: SoSanhInput) -> dict:
 
     try:
         mls, mp, mq = await _prep(inp.me)
-    except Exception as e:
-        return {"error": f"Lỗi lá số của bạn: {e}"}
+    except Exception:
+        logger.exception("chon_nguoi: lỗi lập lá số của bạn")
+        return {"error": "Không lập được lá số của bạn, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     ket_qua = []
     for i, o in enumerate(inp.others[:8]):
