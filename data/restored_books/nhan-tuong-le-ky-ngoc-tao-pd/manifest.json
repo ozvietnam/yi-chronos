@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-le-ky-ngoc-tao-pd",
+  "title_vi": "Lễ Ký · Ngọc Tảo (Cửu Dung)",
+  "title_orig": "禮記·玉藻 (Book of Rites — Yu Zao)",
+  "author": "Lễ Ký (Tiên Tần – Tây Hán · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=12723542"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 299887,
+  "chars": 6059
+}
