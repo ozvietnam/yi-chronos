@@ -21,8 +21,13 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime
+import unicodedata
 
 from .constants import EARTHLY_BRANCHES, HEAVENLY_STEMS, STEM_POLARITY
+
+_STEM_NORM = {unicodedata.normalize("NFC", s).casefold(): s for s in HEAVENLY_STEMS}
+_MALE_GENDERS = frozenset({"nam", "male", "m"})
+_FEMALE_GENDERS = frozenset({"nữ", "nu", "female", "f"})
 
 
 # 60-jiazi cycle (Thiên Can + Địa Chi pairs)
@@ -59,8 +64,10 @@ def determine_direction(year_stem: str, gender: str) -> int:
     - Âm nam (yin year + male) → backward
     - Dương nữ (yang year + female) → backward
     """
-    year_is_yang = STEM_POLARITY[year_stem] == "dương"
-    if (year_is_yang and gender == "nam") or (not year_is_yang and gender == "nữ"):
+    stem_key = _STEM_NORM.get(unicodedata.normalize("NFC", year_stem or "").strip().casefold(), year_stem)
+    g_key = unicodedata.normalize("NFC", gender or "").strip().casefold()
+    year_is_yang = STEM_POLARITY[stem_key] == "dương"
+    if (year_is_yang and g_key in _MALE_GENDERS) or (not year_is_yang and g_key in _FEMALE_GENDERS):
         return +1
     return -1
 
