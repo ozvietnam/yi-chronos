@@ -898,6 +898,12 @@ const doiGio1943Note = computed(() => {
         Sách kê mười hai giai đoạn theo thứ tự: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh,
         tử, mộ, tuyệt, thai, dưỡng (tr. 34).
       </p>
+      <p class="dv-note" v-if="['Mậu', 'Kỷ'].includes(batTuData.truong_sinh.day_master_stem)" data-test="truong-sinh-tho-note">
+        <em>Lưu ý trường phái: trang đang dùng quy ước Hỏa–Thổ đồng cung (Mậu khởi Dần, Kỷ khởi Dậu). Theo nhánh Thủy–Thổ đồng cung (Mậu khởi Thân, Kỷ khởi Mão), cả 12/12 trụ Mậu/Kỷ tự tọa đều đảo dấu giai đoạn.</em>
+      </p>
+      <p class="dv-note" v-if="['Ất', 'Đinh', 'Quý'].includes(batTuData.truong_sinh.day_master_stem)" data-test="truong-sinh-am-note">
+        <em>Lưu ý thực chứng: với âm can đi nghịch (nhất là Ất, Đinh, Quý), vòng 12 giai đoạn gần như không bám lực Tàng Can 30° theo mùa (hệ số xác định 0,00%–1,20%, so với 46,65% ở dương can); nên ưu tiên đọc lệnh tháng và Tàng Can.</em>
+      </p>
 
       <!-- ── Nạp âm, thai nguyên, cung mệnh (chương 5 và 8 của sách) ─────────── -->
       <template v-if="batTuData.lay_cung">
@@ -1029,6 +1035,9 @@ const doiGio1943Note = computed(() => {
         <em>{{ batTuData.dai_van.starting_age_note }}</em>
       </p>
       <p class="ts-hai-cach" v-if="batTuData.dai_van.khoi_van_dem_hai_dau?.narrative" data-test="khoi-van-hai-dau">{{ batTuData.dai_van.khoi_van_dem_hai_dau.narrative }}</p>
+      <p class="dv-note" data-test="khoi-van-mcnemar-note">
+        <em>Thực chứng hai lối đếm: trên 55 lá sách, đếm trọn giờ khớp 37/55 (67,27%) còn đếm cả hai đầu khớp 48/55 (87,27%, kiểm định đối xứng p = 0,019). Quét năm 2027 (8.760 lượt) có 31,28% chênh đúng 1 tuổi; riêng lối cả hai đầu có 0,94% ca mùa Hạ chạm mốc 11 tuổi.</em>
+      </p>
     </template>
 
     <!-- ── Hà Lạc results ──────────────────────────────────────────── -->

@@ -1,6 +1,6 @@
-# Bát Tự Thực Chứng — Tổng Tập 17 Chuyên Khảo (v7.0)
+# Bát Tự Thực Chứng — Tổng Tập 21 Chuyên Khảo (v8.0)
 
-> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 17 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm và 3 mục đích Tết / Hỷ–Tài–Hạc.
+> **Viện Bát Tự Thực Chứng · YI-Chronos** · Ấn bản thực chứng tự chủ (phạm vi công cộng, YI-Chronos, 12/2026). Tổng hợp 21 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ và Vòng Trường Sinh 12 cung.
 
 ## Tổng Quan Phương Pháp Luận
 
@@ -19,7 +19,7 @@
 
 ---
 
-### 2. Danh mục trọn bộ 17 Đợt (`TN1–TN41`, `68` tạo phẩm + mục lục này)
+### 2. Danh mục trọn bộ 21 Đợt (`TN1–TN49`, `84` tạo phẩm + mục lục này)
 
 | Đợt | Thí nghiệm | Báo cáo | Số liệu JSON | Kịch bản tái lập | Kiểm thử (`bộ kiểm thử`) |
 |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -40,10 +40,14 @@
 | **Đợt 15** | `TN36–TN37`: `51` kỳ Lập Xuân `2000–2050` qua `6` mốc VN & độ dài `4` mùa Kepler (`50` chu kỳ) | 15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 16** | `TN38–TN39`: Tỷ lệ nền Trạch Nhật Hiệp Kỷ `151` năm (`55.152` ngày) & `3` kiểm định độc lập `χ²` | 16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 | **Đợt 17** | `TN40–TN41`: Tỷ lệ nền `3` mục đích Tết (`10` năm, `3.653` ngày) & bất đối xứng `8` hướng *Hỷ–Tài–Hạc* | 17-TY-LE-NEN-3-MUC-DICH-TET-VA-BAT-DOI-XUNG-8-HUONG-HY-TAI-HAC.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 18** | `TN42–TN43`: Độ dài `12` Tiết Kepler (`2000–2049`, `600` khoảng), tuổi khởi vận `2027` (`8.760` lượt) & kiểm định McNemar `55` lá sách | 18-KEPLER-12-TIET-TUOI-KHOI-VAN-VA-KIEM-DINH-MCNEMAR-55-LA.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 19** | `TN44–TN45`: Hình học `360°` La bàn `24` Sơn (`36.000` điểm), độ lệch từ VN & nhiễu Gauss la bàn (`20.000` mẫu/mức) | 19-LA-BAN-24-SON-360-DO-VA-XAC-SUAT-NHAY-SON-DO-TU-THIEN.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 20** | `TN46–TN47`: Vật lý kiến trúc `360°` tại `3` vĩ độ VN & đối chiếu trực diện *Đông Tứ* vs *Tây Tứ Mệnh* | 20-VAT-LY-KIEN-TRUC-360-DO-VA-CHENH-LECH-DONG-TU-TAY-TU.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
+| **Đợt 21** | `TN48–TN49`: Đại số *Vòng Trường Sinh `12` cung*, tương quan *Tàng Can `30°`* & đảo pha *Hỏa–Thổ* vs *Thủy–Thổ* | 21-VONG-TRUONG-SINH-12-CUNG-TUONG-QUAN-TANG-CAN-VA-MAU-THUAN-THO.md | bộ số liệu thực chứng | kịch bản đo thực chứng | bộ kiểm thử tự động |
 
 ---
 
-### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN41` (chuẩn học thuật trích dẫn minh bạch)
+### 3. Bảng tổng kết 3 cột toàn chuỗi `TN1–TN49` (chuẩn học thuật trích dẫn minh bạch)
 
 | 🟢 1. Đã chứng minh chắc chắn | 🟡 2. Giả thuyết mở (cần mẫu lớn hơn) | 🔴 3. Bị bác bỏ / Lỗi mã / Ảo giác tỷ lệ nền (`Barnum`) |
 |:--- |:--- |:--- |
@@ -60,10 +64,14 @@
 | **Bát Trạch × Phi Tinh 2027 (Đợt 11):** `8` ma phương `3×3`, nhóm `Z₂³` (`0` lỗi / `64` cặp); quy ước Trung Cung `5` khóa cứng **`5/9 = 55,56%`** Tây Tứ (`1900–2050`: nam `55,63%`, nữ `56,29%`); năm `2027` (`Cửu Tử`) Đông Tứ còn `12/16` hướng *Cát* sạch vs Tây Tứ `4/16`, `3` lần *Nhị Ngũ giao gia* | Gắn tỷ lệ nền **`47,22%`** (`3–5/8` hướng luôn có cờ trong chu kỳ `36` năm) cạnh bảng Phi Tinh trên web | Tưởng rằng «Tây/Đông Tứ chia `50/50`» hoặc «có năm sạch cả `8/8` hướng» (chu kỳ `lcm(9,12)=36` năm luôn có `3–5/8` hướng gắn cờ, trung bình **`3,7778/8 = 47,22%`**) |
 | **Thần Số `1900–2050` (Đợt 12, `55.152` ngày):** `0/55.152` lệch số đơn `1..9` (`mod 9` bất biến); `20,90%` lệch ít nhất `1` cách tắt đều do Số Chủ `11/22/33`; `33` *Decoz A* chiếm `0,61%` (`339` ngày); `C3 = 1` tới `25,95%` vs `C3 = 8` chỉ `0,62%` | Hiển thị nền **`25,20%`** cạnh nhãn *Bài học kèm* (`13/14/16/19`) và nền `C3` trên báo cáo web | Tưởng «*Bài học kèm* là hiếm» (`25,20%` dân số!) hoặc «cộng ngang 8 chữ số cho đúng số `33`» (`1.708` vs `110` ngày, lệch `15,5×`) |
 | **Toàn cảnh Đinh Mùi `2027` (Đợt 13):** `354` ngày (`6` đủ / `6` thiếu, `0` nhuận, kết `29` Chạp `2028-01-25`), `107/354 = 30,23%` Hoàng Đạo sạch cờ (`7–11`/tháng); mọi `12/12` con giáp có điểm xông đất TB bằng nhau **`0,967`**, tuổi *Mùi* sạch xung `91,67%` | Bổ sung lịch `12` ngày sạch nổi bật theo tháng âm lịch `2027` lên trang Trạch Nhật | Nghĩ «khó chọn ngày lành» (`30,23%` Hoàng Đạo sạch!) hoặc «có tuổi ít khách xông đất hợp» (`10,33%–19,00%` *Ưu tiên cao* ở mọi chi) |
-| **Giờ Mặt Trời thật & đổi giờ `1943–1975` (Đợt 14):** `EoT −14,60..+16,45` phút làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ; miền Nam `1943–1975` có `79,90%` ngày chạy sớm (quên lùi lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác bảng sách cổ miền Nam | Hiện cảnh báo động trên giao diện Bát Tự cho hồ sơ `1943–1975` và nơi sinh sát ranh giờ lẻ | Coi giờ đồng hồ `UTC+7` chính xác đều toàn quốc hoặc giữ nguyên giờ trên giấy giai đoạn `1943–1975` |
-| **`51` kỳ Lập Xuân `2000–2050` & `4` mùa Kepler (Đợt 15):** trước Tết `25/51` (`49,02%`), trùng Tết `1/51`, sau Tết `25/51` (`49,02%`); Đà Nẵng `0/51` lật Chi giờ vs Điện Biên `10/51` (`19,61%`); `2` ca `EoT` lệch `1` phút (`2004` Phú Yên, `2025` Hà Nội); Hạ `94,0025` vs Đông `88,6605` ngày (`+5,3420` ngày / `+6,03%`) | Cân nhắc nâng cấp hàm `EoT` sang NOAA/Meeus liên tục cho các ca sát ranh `±1` phút | Nghĩ «Tết luôn trước Lập Xuân» hoặc «`4` mùa chia đều `25%` mỗi mùa» |
+| **Giờ Mặt Trời thật & đổi giờ `1943–1975` (Đợt 14):** `EoT −14,60..+16,45` phút làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ; miền Nam `1943–1975` có `79,90%` ngày chạy sớm (quên lùi lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày sổ múi giờ quốc tế khác bảng sách cổ miền Nam | Hiện cảnh báo động trên giao diện Bát Tự cho hồ sơ `1943–1975` và nơi sinh sát ranh giờ lẻ | Coi giờ đồng hồ `UTC+7` chính xác đều toàn quốc hoặc giữ nguyên giờ trên giấy giai đoạn `1943–1975` |
+| **`51` kỳ Lập Xuân `2000–2050` & `4` mùa Kepler (Đợt 15):** trước Tết `25/51` (`49,02%`), trùng Tết `1/51`, sau Tết `25/51` (`49,02%`); Đà Nẵng `0/51` lật Chi giờ vs Điện Biên `10/51` (`19,61%`); dưới phương trình chuẩn Meeus Eq. 28.3 chỉ `1/306` ca lật khi làm tròn phút (`0/306` liên tục); Hạ `94,0025` vs Đông `88,6605` ngày (`+5,3420` ngày / `+6,03%`) | Tiếp tục giữ phương trình thời gian liên tục cho các ca sát ranh `±1` phút | Nghĩ «Tết luôn trước Lập Xuân» hoặc «`4` mùa chia đều `25%` mỗi mùa» |
 | **Trạch Nhật Hiệp Kỷ `151` năm (Đợt 16, `55.152` ngày):** Hoàng Đạo `50,01%`, có cờ kỵ `38,06%`, sạch cờ `30,98%`, *Thuận lợi* `12,60%`, điểm TB `−0,1744`; Đinh Mùi `2027` bình thường (`∣z∣ <= 0,31`); Hoàng Đạo độc lập với cờ kỵ (`χ² = 0,004`), `28 Tú` (`χ² = 0,000`), `12 Trực` (`χ² = 0,21`) | Không cần ghép giả các vòng lịch rời rạc; luôn hiển thị tách lớp kèm tỷ lệ nền | Tưởng «ngày Hoàng Đạo tự tránh Tam Nương / chắc gặp sao Cát» hoặc «`2027` đặc biệt ít ngày lành» |
 | **`3` mục đích Tết & *Hỷ–Tài–Hạc* (Đợt 17):** *Rất thuận* `19,60%–23,84%` (`10` năm), trùng bậc cả `3` là `81,25%` (*Khai trương* vs *Mở hàng* `89,71%`); *Hỷ Thần* chỉ `5/8` hướng (`0%` Bắc/Tây/Đông), *Tài Thần* `7/8` hướng (`0%` Đông Bắc); *Hạc Thần* đụng độ `23,33%–23,45%` (`83/83` có cảnh báo) | Hiện ghi chú nền `5/8` / `7/8` / `23,45%` ngay trên màn hình phương vị Tết | Tưởng «*Hỷ Thần* và *Tài Thần* chia đều `12,5%` cho `8` hướng» hoặc «*Mở hàng* và *Khai trương* chọn ngày khác hẳn nhau» |
+| **`12` Tiết Kepler & tuổi khởi vận `55` lá (Đợt 18):** tháng Ngọ `31,4250` d vs Tý `29,4696` d (`+1,9554` d / `+7,80` tháng khởi vận); `2027` (`8.760` lượt) có `31,28%` lệch `1` tuổi, `0,94%` (`82`) ca lối cả hai đầu chạm `11` tuổi; McNemar `55` lá **`p = 0,019211` (`4` vs `15`)** | Cân nhắc kẹp trần `min(10,...)` đồng bộ hoặc ghi chú rõ mốc `11` tuổi ở lối đếm cả hai đầu | Nghĩ «mọi tháng cùng trần `10` tuổi» hoặc coi tuổi khởi vận chính xác tuyệt đối tới từng ngày |
+| **La bàn `24` Sơn `360°` & từ thiên (Đợt 19):** `40,00%` (`144°`) thuộc vùng cờ (*Kiêm hướng* `33,33%`, *Đại Không Vong* `6,67%`); đối xứng `180° 100%`; Hà Nội `−1,5°` nhảy `10,00%` Sơn; Gauss `σ = 3°` nhảy `31,37%` vùng cờ vs `5,75%` chính hướng | Đã gắn gợi ý độ lệch từ Việt Nam & tỷ lệ nền `40,00%` lên giao diện Dương Trạch | Coi nhà dính *Kiêm hướng* là hiếm hoặc tin tuyệt đối `1` lần đo la bàn điện thoại sát ranh `15°` |
+| **Vật lý kiến trúc `360°` & *Đông/Tây Tứ* (Đợt 20):** cả `3/3` thành phố VN đón nắng Hạ chí từ **phía Bắc** (`77,38°–87,59°`); trong mô hình tham chiếu, *Đông Tứ* vượt *Tây Tứ* **`+40,36..+41,84` điểm** (*Tây Tứ* **`0,00%`** *Thuận khí hậu*) | Hiệu chỉnh thêm trọng số nhiệt ẩm khí tượng Việt Nam nhiều năm | Áp cứng hướng *Tây/Tây Nam* theo mệnh mà bỏ lam chắn nắng, kính cản nhiệt và thông gió chéo |
+| ***Vòng Trường Sinh `12` cung* (Đợt 21):** Dương Can khớp *Tàng Can `30°`* (`R² = 46,65%`) nhưng Âm Can nghịch hành tụt `10,6×` xuống **`4,42%`** (*Ất `0,00%`*, *Đinh `0,44%`*, *Quý `1,20%`*); *Hỏa–Thổ* vs *Thủy–Thổ* đảo dấu **`12/12` (`100%`)** trụ *Mậu/Kỷ* tự tọa | Kiểm ngoài mẫu xem bỏ nghịch hành Âm Can có cải thiện dự đoán trên `386` lời bình vận hay không | Dùng thẳng điểm *Trường Sinh* nghịch hành thay *Tàng Can* ở *Ất, Đinh, Quý* hoặc coi nhãn *Mậu/Kỷ* bất biến giữa hai dòng sách |
 
 ---
 
@@ -1397,7 +1405,7 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 | Ngày chạy sớm `+1` tiếng (`tru = 1`) | `3.544` | `9.459` |
 | Ngày chạy sớm `+2` tiếng (`tru = 2`) | `171` | `171` |
 | Tổng ngày bị ảnh hưởng (`tru ≥ 1`) | **`3.715` (`30,82%`)** | **`9.630` (`79,90%`)** |
-| Ngày chưa chắc chắn (đa khả năng: vùng Pháp/kháng chiến, mốc chuyển tiếp, hoặc `tzdb` vs sách cổ) | `3.364` (`27,91%`) | `3.376` (`28,01%`) |
+| Ngày chưa chắc chắn (đa khả năng: vùng Pháp/kháng chiến, mốc chuyển tiếp, hoặc sổ múi giờ quốc tế vs sách cổ) | `3.364` (`27,91%`) | `3.376` (`28,01%`) |
 | Tỷ lệ khung giờ bị lệch 1 cung nếu quên lùi giờ | **`16,12%`** | **`40,66%`** |
 
 - **Hai miền khác nhau về múi giờ:** **`5.915 / 12.053` ngày (`49,07%`)**, tập trung từ giai đoạn `1954–1975` — chứng minh việc hỏi tỉnh sinh (miền Bắc hay miền Nam theo vĩ tuyến 17) là bắt buộc cho mọi hồ sơ `1943–1975`.
@@ -1412,7 +1420,7 @@ Do `lcm(9, 12) = 36`, toàn bộ tổ hợp *(Niên tinh × Địa chi năm)* l�
 |---|---|---|
 | Phương trình thời gian tại Việt Nam năm 2027 lệch `-14,60..+16,45` phút, làm `6,03%` số phút ở `105°E` và `14,34%` ở Phú Yên đổi Chi giờ. | Đo thực nghiệm xem công thức NOAA/Meeus thay cho xấp xỉ 3 số hạng có cải thiện đáng kể tỷ lệ phân loại giờ ranh `< 2` phút (bác bỏ nếu tỷ lệ đổi Chi giờ toàn năm khác `< 0,05%`). | Cho rằng dùng chung giờ đồng hồ `UTC+7` cho cả Điện Biên lẫn Phú Yên không ảnh hưởng Chi giờ (thực tế biên độ tối đa chênh nhau tới **`25,12` phút** kinh độ). |
 | Lập Xuân `2027-02-04 08:45:59` giữ nguyên giờ Thìn ở cả `6/6` mốc kinh độ Việt Nam. | Đánh giá ảnh hưởng đồng hồ địa phương trên bảng các năm có Lập Xuân rơi sát phút `:50–:59` của giờ lẻ (`2020–2050`). | Tưởng rằng Lập Xuân 2027 rơi vào giờ Tỵ ở miền Trung/Nam Trung Bộ (thực tế `EoT = -14,08` phút kéo lùi về `08:44:59` ở Đà Nẵng và `08:48:59` ở Phú Yên). |
-| `1943–1975`: miền Nam có `79,90%` ngày chạy sớm (quên lùi làm lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày `tzdb` khác sách cổ. | Không mở thêm giả thuyết dữ liệu cá nhân; tiếp tục giữ bắt buộc lớp quy đổi giờ lịch sử chuẩn học thuật trích dẫn minh bạch ở mọi cổng lập lá. | Coi mọi ngày sinh `1943–1975` dùng thẳng giờ trên giấy là chính xác, hoặc tự ý chọn 1 nguồn duy nhất trong `5,28%` ngày còn bất đồng giữa `tzdb` và sách cổ. |
+| `1943–1975`: miền Nam có `79,90%` ngày chạy sớm (quên lùi làm lệch `40,66%` khung giờ), `49,07%` ngày hai miền khác giờ, `5,28%` ngày sổ múi giờ quốc tế khác sách cổ. | Không mở thêm giả thuyết dữ liệu cá nhân; tiếp tục giữ bắt buộc lớp quy đổi giờ lịch sử chuẩn học thuật trích dẫn minh bạch ở mọi cổng lập lá. | Coi mọi ngày sinh `1943–1975` dùng thẳng giờ trên giấy là chính xác, hoặc tự ý chọn 1 nguồn duy nhất trong `5,28%` ngày còn bất đồng giữa sổ múi giờ quốc tế và sách cổ. |
 
 ## Chuyên khảo 15 — 51 Kỳ Lập Xuân (2000–2050) & 4 Mùa Kepler
 
@@ -1606,3 +1614,310 @@ Trong `51` năm × `6` mốc = `306` phép thử Lập Xuân, công thức **Spe
 |---|---|---|
 | Cả `3` mục đích Tết đều có **`19,60%–23,84%`** ngày *Rất thuận* (`10` năm), trùng bậc **`81,25%`**, *Nên cân nhắc* cố định **`37,94%`**. | Kiểm thêm xem người dùng có hiểu nhầm tỷ lệ *Rất thuận* `~20–26%` là «ngày hiếm» nếu giao diện chưa ghi chú nền. | Nghĩ rằng «chọn ngày *Mở hàng* và *Khai trương* sẽ cho bảng hoàn toàn khác nhau» (thực tế trùng **`89,71%–90,68%`**). |
 | *Hỷ Thần* chỉ có **`5/8`** hướng (`0%` ở Bắc/Tây/Đông), *Tài Thần* chỉ có **`7/8`** hướng (`0%` ở Đông Bắc); *Hạc Thần* đụng độ *Hỷ/Tài* **`23,33%–23,45%`** số ngày. | Bổ sung chú thích nền ngay trên màn hình phương vị Tết để giải thích vì sao có hướng không bao giờ là *Hỷ Thần* hay *Tài Thần*. | Tưởng rằng «*Hỷ Thần* và *Tài Thần* chia đều `12,5%` cho `8` hướng» hoặc «*Hạc Thần* hiếm khi trùng phương xuất hành» (gần `1/4` số ngày bị trùng). |
+
+## Chuyên khảo 18 — 12 Tiết Kepler, Tuổi Khởi Đại Vận & Kiểm Định McNemar 55 Lá
+
+> **Đợt 114 (`TN42–TN43`)** · Thực chứng thiên văn **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100% từ lịch thiên văn `sxtwl` và bộ hàm tuổi khởi đại vận hiện hành.
+
+---
+
+### 1. Mục tiêu & phương pháp
+
+Ba câu hỏi thực chứng chưa từng được đo đầy đủ trong chuyên ngành Bát Tự:
+
+1. **(`TN42a`) Định luật Kepler 2 ảnh hưởng đến tuổi khởi đại vận tối đa như thế nào?** Đo trọn **`50` năm (`2000–2049`, `600` khoảng liên tiếp giữa `12` Tiết mở đầu tháng)** — *Lập xuân* qua *Kinh trập*, …, đến *Tiểu hàn* về *Lập xuân* — để tìm biên độ thực tế của phép quy đổi *"3 ngày = 1 tuổi, 1 ngày = 4 tháng, 1 canh giờ = 10 ngày"*.
+2. **(`TN42b`) Hai lối đếm tuổi khởi vận lệch nhau bao nhiêu và có hở trần `10` tuổi hay không?** Quét toàn bộ năm **`2027` (`365` ngày × `12` mốc giữa canh giờ `00:00, 02:00, …, 22:00` × `2` chiều thuận/nghịch = `8.760` lượt, múi giờ `Asia/Ho_Chi_Minh`)**, đối chiếu lối đếm **trọn giờ** (tr. 277) với lối đếm **cả hai đầu** (tr. 120).
+3. **(`TN43`) Trên `55` lá ví dụ in sẵn tuổi khởi vận của Thiệu Vĩ Hoa, chênh lệch `37/55` vs `48/55` có ý nghĩa thống kê không, và có nhạy với múi giờ Việt Nam vs Bắc Kinh không?** Chạy **kiểm định chính xác McNemar hai phía** (phép thử nhị thức trên các cặp hai lối cho kết quả khác nhau) dưới cả hai múi giờ Việt Nam (kèm quy đổi lịch sử) và Bắc Kinh (`UTC+8`).
+
+---
+
+### 2. Kết quả `TN42a` — Độ dài `12` Tiết trên `50` năm (`2000–2049`, `600` khoảng)
+
+Tổng độ dài trung bình cả `12` tháng tiết khí là **`365,2426` ngày/năm** (khớp năm nhiệt đới). Do quỹ đạo elip của Trái Đất (đi chậm ở viễn điểm mùa Hạ, đi nhanh ở cận điểm mùa Đông):
+
+- **Tháng dài nhất:** **Ngọ** (*Mang chủng → Tiểu thử*) trung bình **`31,4250` ngày** (cực đại **`31,4288` ngày** → tuổi khởi vận chưa làm tròn **`10,4763`**, chi tiết **`10` tuổi `5` tháng `21` ngày = `125,70` tháng**).
+- **Tháng ngắn nhất:** **Tý** (*Đại tuyết → Tiểu hàn*) trung bình **`29,4696` ngày** (cực tiểu **`29,4658` ngày**, cực đại **`29,4731` ngày** → chi tiết **`9` tuổi `9` tháng `27` ngày = `117,90` tháng**).
+- **Biên độ mùa Hạ − mùa Đông:** **`+1,9554` ngày (`+6,64%`)**, tạo chênh lệch **`+7,80` tháng** (`~0,65` năm) về tuổi khởi đại vận tối đa. Có **`8/12` tháng** (*Mão → Tuất*) vượt mốc **`10,00` tuổi** theo phép chia chính xác, riêng **`4` tháng** (*Dần, Hợi, Tý, Sửu*) luôn dưới **`10,00` tuổi**.
+
+| Tháng | Chi | Khoảng Tiết | Cực tiểu (ngày) | Trung bình (ngày) | Cực đại (ngày) | Cực đại / 3 | Cực đại chi tiết (tuổi–tháng–ngày) | Tổng tháng |
+|---:|---|---|---:|---:|---:|---:|---|---:|
+| 1 | Dần | Lập xuân → Kinh trập | `29,7408` | `29,7466` | `29,7525` | `9,9175` | `9–11–0` | `119,00` |
+| 2 | Mão | Kinh trập → Thanh minh | `30,1855` | `30,1943` | `30,2027` | `10,0676` | `10–0–24` | `120,80` |
+| 3 | Thìn | Thanh minh → Lập hạ | `30,7054` | `30,7145` | `30,7225` | `10,2408` | `10–2–27` | `122,90` |
+| 4 | Tỵ | Lập hạ → Mang chủng | `31,1605` | `31,1678` | `31,1745` | `10,3915` | `10–4–21` | `124,70` |
+| 5 | Ngọ | Mang chủng → Tiểu thử | `31,4202` | `31,4250` | `31,4288` | `10,4763` | `10–5–21` | `125,70` |
+| 6 | Mùi | Tiểu thử → Lập thu | `31,4049` | `31,4097` | `31,4135` | `10,4712` | `10–5–20` | `125,67` |
+| 7 | Thân | Lập thu → Bạch lộ | `31,1193` | `31,1262` | `31,1335` | `10,3778` | `10–4–16` | `124,53` |
+| 8 | Dậu | Bạch lộ → Hàn lộ | `30,6503` | `30,6586` | `30,6663` | `10,2221` | `10–2–20` | `122,67` |
+| 9 | Tuất | Hàn lộ → Lập đông | `30,1313` | `30,1394` | `30,1482` | `10,0494` | `10–0–18` | `120,60` |
+| 10 | Hợi | Lập đông → Đại tuyết | `29,7007` | `29,7069` | `29,7141` | `9,9047` | `9–10–26` | `118,87` |
+| 11 | Tý | Đại tuyết → Tiểu hàn | `29,4658` | `29,4696` | `29,4731` | `9,8244` | `9–9–27` | `117,90` |
+| 12 | Sửu | Tiểu hàn → Lập xuân | `29,4804` | `29,4840` | `29,4865` | `9,8288` | `9–9–28` | `117,93` |
+
+---
+
+### 3. Kết quả `TN42b` — Quét năm `2027` (`8.760` lượt) & bất đối xứng trần `10` tuổi
+
+| Chỉ số đo trên `8.760` lượt năm `2027` | Số lượt | Tỷ lệ |
+|---|---:|---:|
+| Làm tròn thô ra `0` được nâng lên `1` tuổi (sát giờ giao tiết) | `432` | `4,93%` |
+| Làm tròn thô `>= 11` bị cắt xuống `10` tuổi (đếm trọn giờ) | `0` | `0,00%` |
+| **Lối đếm cả hai đầu vọt lên `11` tuổi (chưa kẹp trần `10`)** | **`82`** | **`0,94%`** |
+| Hai lối đếm cho hai tuổi khác nhau (`chênh = +1` tuổi) | **`2.740`** | **`31,28%`** |
+| — Chiều thuận (`4.380` lượt) | `1.468` | `33,52%` |
+| — Chiều nghịch (`4.380` lượt) | `1.272` | `29,04%` |
+| Hai lối đếm trùng nhau (`chênh = 0` tuổi) | `6.020` | `68,72%` |
+
+**Phát hiện kỹ thuật đáng lưu ý:**
+
+- Với lối **trọn giờ**, **`0/8.760`** ca vượt `10` tuổi vì ngưỡng làm tròn `11` cần `31,50` ngày — lớn hơn cực đại thiên văn hiện tại (`31,4288` ngày). Do đó phân bố tuổi `3..9` phẳng gần như tuyệt đối (`861–864` lượt/tuổi), riêng tuổi **`1`** dồn **`1.296` lượt** (vì gộp cả `432` ca làm tròn `0` nâng lên `1`) và tuổi **`10`** chỉ có **`558` lượt**.
+- Ngược lại, lối **cả hai đầu** cộng thêm `1` ngày lịch nên có thể chạm `32` ngày ở các tháng mùa Hạ (`>= 31,50` ngày) và **nhảy lên `11` tuổi (`82/8.760 = 0,94%`)** vì chưa kẹp trần `10` tuổi như nhánh chính (phân bố: tuổi `1` là `1.008`, tuổi `10` là `770`, tuổi `11` là **`82`**).
+- Tỷ lệ bất đồng theo tháng dương lịch dao động từ **`21,67%`** (tháng `9`, `156/720`) đến **`37,90%`** (tháng `1`, `282/744`), tùy pha giữa giờ giao tiết với mốc nửa đêm dương lịch.
+
+---
+
+### 4. Kết quả `TN43` — Kiểm định chính xác McNemar trên `55` lá sách in sẵn
+
+Đối chiếu toàn bộ `55` lá ví dụ công khai trong sách Thiệu Vĩ Hoa dưới hai cấu hình múi giờ: Việt Nam (có quy đổi giờ lịch sử) và Bắc Kinh (`UTC+8`). Kết quả **khớp tuyệt đối giữa hai múi giờ (`0/55` ca lệch tuổi trọn giờ, `0/55` ca lệch tuổi cả hai đầu, `0/55` ca đổi chiều vận)** và khớp nguyên vẹn mốc nền của kho.
+
+| Lối đếm | Khớp đúng tuổi sách in | Khớp sai số `∣dự đoán − sách∣ <= 1` năm | Sai số tuyệt đối TB (`MAE`, năm) | Cặp bất đồng thắng |
+|---|---:|---:|---:|---:|
+| Đếm trọn giờ (tr. 277) | `37/55` (`67,27%`) | `54/55` (`98,18%`) | `0,4727` | `4` |
+| Đếm cả hai đầu (tr. 120) | **`48/55` (`87,27%`)** | `54/55` (`98,18%`) | **`0,2727`** | **`15`** |
+
+- Phân rã `55` lá: cả hai cùng đúng **`33`**, chỉ trọn giờ đúng **`4`**, chỉ cả hai đầu đúng **`15`**, cả hai cùng sai **`3`**. Tổng cặp bất đồng giữa hai lối là **`19/55` (`34,55%`)**.
+- **Kiểm định chính xác McNemar hai phía (`4` vs `15`, `n = 19`):** **`p = 0,019211` (`< 0,05`)**. Có bằng chứng thống kê rõ ràng rằng các ví dụ in trong sách thiên về lối đếm **bao gồm cả ngày đầu lẫn ngày cuối** (tr. 120), bất chấp chính cuốn sách ghi quy tắc thành văn ở tr. 277 là đếm trọn đủ giờ.
+
+---
+
+### 5. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Quỹ đạo elip Kepler làm tháng **Ngọ** (`31,4250` ngày) dài hơn tháng **Tý** (`29,4696` ngày) đúng **`+1,9554` ngày (`+6,64%`)**, kéo tuổi khởi vận cực đại chênh **`+7,80` tháng** | Cân nhắc kẹp trần đồng bộ `min(10,...)` hoặc ghi chú rõ mốc `11` tuổi ở `82/8.760` (`0,94%`) ca mùa Hạ của lối đếm cả hai đầu (trong PR kỹ thuật riêng) | Cho rằng mọi tháng đều có tuổi khởi vận tối đa `10` tuổi tròn như nhau hoặc quy kết lối đếm cả hai đầu là *"sai hoàn toàn"* so với bản in sách |
+| Năm `2027`, hai lối đếm lệch đúng `+1` tuổi ở **`2.740/8.760` (`31,28%`)** lượt; `0/8.760` ca trọn giờ vượt `10` tuổi nhưng `82/8.760` (`0,94%`) ca cả hai đầu vọt lên `11` tuổi | Kiểm chứng thêm trên tập ví dụ từ *Trích Thiên Tủy* hoặc các bản in khác để xem tỷ lệ ưu tiên đếm cả hai đầu có lặp lại ngoài sách Thiệu Vĩ Hoa hay không | Diễn giải **`p = 0,019211`** như bằng chứng thiên văn rằng đếm cả hai đầu *"đúng hơn"* — thực chất nó chỉ chứng minh **bất nhất nội tại** giữa quy tắc văn bản và ví dụ in tay trong sách |
+| Trên `55` lá sách, McNemar hai phía bác bỏ giả thuyết cân bằng giữa hai lối (`4` vs `15`, **`p = 0,019211`**), và đổi múi giờ Việt Nam ↔ Bắc Kinh cho **`0/55`** sai khác | — | Coi tuổi khởi đại vận là một ngày ranh giới tuyệt đối chính xác từng giờ (trong khi sai số quy ước đã là **`1` năm** ở `31,28%–34,55%` số trường hợp) |
+
+## Chuyên khảo 19 — La Bàn 24 Sơn 360° & Xác Suất Nhảy Sơn Do Từ Thiên
+
+> **Đợt 115 (`TN44–TN45`)** · Thực chứng hình học & mô phỏng **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100% (`seed = 42`, bước lưới `0,01°`).
+
+---
+
+### 1. Mục tiêu & phương pháp
+
+Hai câu hỏi thực tiễn cho người xem hướng nhà và bố trí không gian đón Tết trên La bàn 24 Sơn:
+
+1. **(`TN44`) Tỷ lệ nền thật của nhãn *Kiêm hướng* và *Đại Không Vong* trên trọn vòng `360°` là bao nhiêu?** Quét `36.000` điểm cách đều `0,01°`, đối chiếu với giá trị giải tích chính xác, kiểm tra đối xứng `Tọa = Hướng + 180°` và phân bố Ngũ hành / Tam Nguyên Long / loại ký hiệu của `24` sơn.
+2. **(`TN45`) Không hiệu chỉnh độ lệch từ địa phương tại Việt Nam hoặc tự đo bằng la bàn điện thoại dễ làm *nhảy Sơn* (khác `15°`) và *nhảy Cung Quái* (khác `45°`) tới mức nào?** Tính song song cả kịch bản dịch chuyển cố định theo độ lệch từ (`−0,5°` đến `−5,0°`) lẫn mô phỏng **Monte Carlo** (`20.000` mẫu/mức với nhiễu Gauss `σ = 1°, 2°, 3°, 5°`, cố định hạt giống `42`).
+
+---
+
+### 2. Kết quả `TN44` — Hình học `360°` (`36.000` điểm) & cấu trúc `24` sơn
+
+Với nửa dải cảnh báo **Kiêm hướng `±3,0°`** quanh mỗi ranh `15°` và **Đại Không Vong `±1,5°`** quanh `8` ranh cung Bát Quái `45°`:
+
+| Trạng thái phương vị | Số điểm / `36.000` | Tỷ lệ lưới | Góc giải tích | Tỷ lệ giải tích |
+|---|---:|---:|---:|---:|
+| Chính hướng | `21.576` | `59,93%` | `216,0°` | `60,00%` |
+| Kiêm hướng (riêng, ngoài Đại Không Vong) | `12.016` | `33,38%` | `120,0°` | `33,33%` |
+| Đại Không Vong | `2.408` | `6,69%` | `24,0°` | `6,67%` |
+| **Tổng vùng gắn cờ ranh giới** | **`14.424`** | **`40,07%`** | **`144,0°`** | **`40,00%`** |
+
+*(Ghi chú sai số rời rạc hóa: bước `0,01°` đóng biên `≤ 1,5°` và `≥ 4,5°` lệch so với độ dài giải tích liên tục: *Đại Không Vong* `+8` điểm [`2.408` vs `2.400`, 8 ranh cung × `+1`], *Kiêm hướng (riêng)* `+16` điểm [`12.016` vs `12.000`, 16 ranh sơn thường đóng 2 đầu], tổng vùng gắn cờ `+24` điểm [`14.424` vs `14.400`], và *Chính hướng* `−24` điểm [`21.576` vs `21.600`].)*
+
+**Đối xứng & bất đối xứng nội tại của `24` sơn:**
+
+- **Đối xứng `Tọa = Hướng + 180°`:** khớp **`100,00%`** ở cả nhãn trạng thái ranh giới lẫn *Tam Nguyên Long*.
+- **Cân bằng tuyệt đối:** *Tam Nguyên Long* chia đều **`8` Nhân / `8` Thiên / `8` Địa**; ký hiệu gồm **`12` Địa Chi, `8` Thiên Can, `4` Quái Duy**.
+- **Bất đối xứng Ngũ hành:** **`Thổ 6`**, **`Kim 5`**, **`Mộc 5`**, **`Hỏa 4`**, **`Thủy 4`** (không phải `4,8` đều mỗi hành).
+- **Đồng nhất hành trong `8` cung Bát Quái:** chỉ **`4/8` cung chính hướng** (*Khảm* thủy, *Chấn* mộc, *Ly* hỏa, *Đoài* kim) đồng nhất một hành; **`4/8` cung góc** pha `2–3` hành (*Cấn*: mộc/thổ; *Khôn*: kim/thổ; *Tốn*: hỏa/mộc/thổ; *Càn*: kim/thổ/thủy).
+
+---
+
+### 3. Kết quả `TN45` — Độ nhạy nhảy Sơn (`24`) và nhảy Cung Quái (`8`)
+
+### 3.1. Dịch chuyển cố định do độ lệch từ địa phương (`36.000` điểm)
+
+| Kịch bản / địa danh | Độ lệch từ | Nhảy Sơn / `36.000` | Tỷ lệ lưới (giải tích) | Nhảy Quái / `36.000` | Tỷ lệ lưới (giải tích) |
+|---|---:|---:|---:|---:|---:|
+| TP.HCM | `−0,5°` | `1.200` | `3,33%` (`3,33%`) | `400` | `1,11%` (`1,11%`) |
+| Đà Nẵng | `−1,0°` | `2.400` | `6,67%` (`6,67%`) | `800` | `2,22%` (`2,22%`) |
+| Hà Nội | `−1,5°` | `3.600` | **`10,00%`** (`10,00%`) | `1.200` | `3,33%` (`3,33%`) |
+| Cao Bằng / Lạng Sơn | `−2,0°` | `4.800` | **`13,33%`** (`13,33%`) | `1.600` | `4,44%` (`4,44%`) |
+| Tham chiếu lệch `3°` | `−3,0°` | `7.200` | `20,00%` (`20,00%`) | `2.400` | `6,67%` (`6,67%`) |
+| Tham chiếu lệch `5°` | `−5,0°` | `12.000` | `33,33%` (`33,33%`) | `4.000` | `11,11%` (`11,11%`) |
+
+### 3.2. Nhiễu ngẫu nhiên Gauss khi đo thực địa (`20.000` mẫu/mức, hạt giống `42`)
+
+| Độ lệch chuẩn `σ` | Nhảy Sơn (mô phỏng / lý thuyết) | Nhảy Quái (mô phỏng / lý thuyết) | Nhảy Sơn khi ở vùng gắn cờ | Nhảy Sơn khi ở chính hướng |
+|---:|---:|---:|---:|---:|
+| `1,0°` | `5,30%` / `5,32%` (`1.061`) | `1,83%` / `1,77%` (`366`) | **`13,29%`** | **`0,01%`** |
+| `2,0°` | `10,40%` / `10,64%` (`2.080`) | `3,60%` / `3,55%` (`720`) | **`23,83%`** | **`1,32%`** |
+| `3,0°` | **`15,95%`** / `15,96%` (`3.189`) | `5,50%` / `5,32%` (`1.099`) | **`31,37%`** | **`5,75%`** |
+| `5,0°` | **`26,47%`** / `26,60%` (`5.294`) | `8,65%` / `8,87%` (`1.730`) | **`39,32%`** | **`17,76%`** |
+
+*(Xấp xỉ lý thuyết khi đuôi phân bố nhỏ: `√(2/π) · σ / W` với `W = 15°` cho Sơn và `W = 45°` cho Cung Quái.)*
+
+---
+
+### 4. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Đúng **`40,00%`** (`144°/360°`, lưới `40,07%`) vòng La bàn 24 Sơn nằm trong vùng *Kiêm hướng* hoặc *Đại Không Vong*; đối xứng `Tọa–Hướng` và `Tam Nguyên Long` (`8/8/8`) đạt **`100,00%`** | Tích hợp nhắc quy đổi độ lệch từ theo vùng địa lý khi người dùng nhập góc la bàn điện thoại ở Việt Nam | Tưởng rằng nhà dính *Kiêm hướng* là *"hiếm gặp"* — thực tế cứ `10` hướng ngẫu nhiên có `4` hướng rơi vào vùng cảnh báo |
+| Tại Hà Nội (`−1,5°`), quên trừ độ lệch từ làm **`10,00%`** hướng nhà nhảy Sơn và **`3,33%`** nhảy Cung Quái; ở `σ = 3°`, vùng gắn cờ nhảy Sơn **`31,37%`** so với chính hướng **`5,75%`** | Khi có dữ liệu trắc địa chuẩn, kiểm định sai số thực tế của la bàn điện thoại trong nhà bê tông cốt thép Việt Nam | Tin tuyệt đối một lần đo la bàn điện thoại sát ranh `15°` mà không đối chiếu bản đồ địa chính / góc Bắc thiên văn |
+| Chỉ **`4/8`** cung Bát Quái chính hướng đồng nhất Ngũ hành; **`Thổ 6`**, `Kim/Mộc 5`, `Hỏa/Thủy 4` | — | Coi cả `3` sơn trong một cung góc (*Tốn*, *Càn*, *Cấn*, *Khôn*) đều mang cùng một Ngũ hành |
+
+## Chuyên khảo 20 — Vật Lý Kiến Trúc 360° & Chênh Lệch Đông Tứ vs Tây Tứ
+
+> **Đợt 117 (`TN46–TN47`)** · Phân tích hình học Mặt Trời, mô hình khí hậu tham chiếu và đại số đối xứng **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100%.
+
+---
+
+### 1. Mục tiêu & phương pháp
+
+Hai câu hỏi thực tiễn khi đối chiếu **kinh nghiệm nắng – gió** với **hướng hợp mệnh theo Bát Trạch** tại Việt Nam:
+
+1. **(`TN46`) Đường cong điểm khí hậu `360°` khác nhau ra sao giữa Hà Nội (`21,03°N`), Đà Nẵng (`16,05°N`) và TP.HCM (`10,82°N`)?** Quét nguyên vòng `360°` (bước `1°`) bằng mô hình bức xạ – gió mùa tham chiếu của kho để đo góc cực trị, tỷ lệ `3` phân hạng (*Thuận khí hậu `>= 70`*, *Trung bình `48–69,9`*, *Chịu tải cao `< 48`*), độ cao Mặt Trời `4` tiết cực trị và độ xuyên nắng mùa Đông.
+2. **(`TN47`) Nếu áp cứng `4` hướng *Cát* của *Đông Tứ Mệnh* so với *Tây Tứ Mệnh*, mức chênh lệch vi khí hậu mô hình lớn tới đâu?** Kiểm chứng trước tính đóng đối xứng của nhóm **`64/64`** cặp *Du Niên* (phép `XOR 3` bit), sau đó tính trung bình điểm khí hậu của toàn bộ `180°` hướng *Cát* ở mỗi nhóm tại cả `3` thành phố.
+
+*(Ghi chú trung thực phương pháp: điểm khí hậu `0–100` là **hàm chấm tham chiếu dựa trên góc nắng và gió mùa điển hình**, **không phải** số đo điện năng điều hòa `kWh` thực tế trong công trình.)*
+
+---
+
+### 2. Kết quả `TN46` — Quét `360°` & hình học Mặt Trời `4` tiết tại `3` thành phố
+
+| Thành phố (vĩ độ) | TB `360°` | Tốt nhất | Tệ nhất | Biên độ | Thuận khí hậu (`>= 70`) | Trung bình (`48–69,9`) | Chịu tải cao (`< 48`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hà Nội (`21,03°N`) | `44,99` | `135°` (`90,0`) | `258°` (`5,3`) | `84,7` | `84` (`23,33%`) | `53` (`14,72%`) | `223` (`61,94%`) |
+| Đà Nẵng (`16,05°N`) | `47,26` | `135°` (`90,0`) | `258°` (`5,3`) | `84,7` | `92` (`25,56%`) | `55` (`15,28%`) | `213` (`59,17%`) |
+| TP.HCM (`10,82°N`) | `49,64` | `135°` (`90,0`) | `258°` (`5,3`) | `84,7` | `103` (`28,61%`) | `115` (`31,94%`) | `142` (`39,44%`) |
+
+**Độ cao Mặt Trời đúng ngọ `4` tiết cực trị (mọi thành phố Việt Nam đều `< 23,44°N`):**
+
+| Thành phố | Xuân phân (`20/03`) | **Hạ chí (`21/06`)** | Thu phân (`22/09`) | Đông chí (`21/12`) | Nắng Đông chí vào sâu / `1 m` cửa (mái `0,45`) | Tỷ lệ vươn mái Hạ chí |
+|---|---:|---:|---:|---:|---:|---:|
+| Hà Nội | `68,16°` (Nam) | **`87,59°` (Bắc)** | `68,36°` (Nam) | `45,53°` (Nam) | **`0,53 m`** | `0,04` |
+| Đà Nẵng | `73,14°` (Nam) | **`82,61°` (Bắc)** | `73,34°` (Nam) | `50,51°` (Nam) | `0,37 m` | `0,13` |
+| TP.HCM | `78,37°` (Nam) | **`77,38°` (Bắc)** | `78,57°` (Nam) | `55,74°` (Nam) | `0,23 m` | `0,22` |
+
+Điểm vật lý đáng chú ý nhất: vào đúng ngọ **Hạ chí (`21/06`)**, cả **`3/3`** thành phố đều đón Mặt Trời từ **phía Bắc** (như tại TP.HCM chỉ còn `77,38°`, cần mái hiên phía Bắc tỷ lệ `0,22` mới che hết nắng đứng), ngược lại mùa Đông ở Hà Nội nắng xuyên sâu gấp `2,3×` so với TP.HCM (`0,53 m` vs `0,23 m`).
+
+---
+
+### 3. Kết quả `TN47` — Đối chiếu `Đông Tứ Mệnh` vs `Tây Tứ Mệnh` (`Bát Trạch`)
+
+Phép `XOR 3` bit trên `64/64` cặp *Du Niên* có **`0`** lỗi đối xứng; mọi `8/8` Cung Phi đều chia đúng **`4` Cát / `4` Hung (`50,00%`)**, tạo `2` nhóm cố định:
+
+- **Đông Tứ Mệnh** (*Khảm, Ly, Chấn, Tốn*): `4` hướng Cát = **`{Bắc, Đông, Đông Nam, Nam}`**.
+- **Tây Tứ Mệnh** (*Càn, Khôn, Cấn, Đoài*): `4` hướng Cát = **`{Đông Bắc, Tây Nam, Tây, Tây Bắc}`**.
+
+### Điểm khí hậu từng cung (trung bình dải `45°` / tại tâm cung)
+
+| Cung (Nhóm) | Phương vị | Hà Nội | Đà Nẵng | TP.HCM | Tải nắng chiều | Gió mát ĐN |
+|---|---|---:|---:|---:|---:|---:|
+| Tốn (Đông Tứ) | Đông Nam (`135°`) | `86,14` / `90,0` | `86,84` / `90,0` | `87,56` / `90,0` | `0,0` | `100,0` |
+| Ly (Đông Tứ) | Nam (`180°`) | `67,31` / `69,9` | `67,31` / `69,9` | `67,31` / `69,9` | `3,3` | `70,7` |
+| Chấn (Đông Tứ) | Đông (`90°`) | `66,29` / `66,6` | `71,20` / `71,6` | `76,35` / `76,9` | `0,0` | `70,7` |
+| Khảm (Đông Tứ) | Bắc (`0°`) | `40,96` / `41,8` | `45,86` / `46,9` | `51,02` / `52,2` | `0,0` | `0,0` |
+| Cấn (Tây Tứ) | Đông Bắc (`45°`) | `40,25` / `36,4` | `47,18` / `43,5` | `54,47` / `51,0` | `0,0` | `0,0` |
+| Càn (Tây Tứ) | Tây Bắc (`315°`) | `30,80` / `33,4` | `31,50` / `33,4` | `32,22` / `33,4` | `53,9` | `0,0` |
+| Khôn (Tây Tứ) | Tây Nam (`225°`) | `19,85` / `15,4` | `19,85` / `15,4` | `19,85` / `15,4` | `68,9` | `0,0` |
+| Đoài (Tây Tứ) | Tây (`270°`) | **`8,34` / `6,7`** | **`8,34` / `6,7`** | **`8,34` / `6,7`** | **`99,5`** | `0,0` |
+
+### Chênh lệch tổng hợp giữa `2` nhóm `180°` hướng *Cát*
+
+| Thành phố | Đông Tứ (TB dải / tâm) | Tây Tứ (TB dải / tâm) | Chênh lệch (Đông − Tây) | Dải đạt *Thuận khí hậu* (`>= 70`) | Tâm đạt `>= 70` (trên `4` cung) |
+|---|---:|---:|---:|---:|---:|
+| Hà Nội | `65,17` / `67,08` | `24,81` / `22,97` | **`+40,36` / `+44,10`** | **`46,67%` vs `0,00%`** | `1/4` vs `0/4` |
+| Đà Nẵng | `67,80` / `69,60` | `26,72` / `24,75` | **`+41,08` / `+44,85`** | **`51,11%` vs `0,00%`** | `2/4` vs `0/4` |
+| TP.HCM | `70,56` / `72,25` | `28,72` / `26,62` | **`+41,84` / `+45,62`** | **`57,22%` vs `0,00%`** | `2/4` vs `0/4` |
+
+Kết luận sắc nét: toàn bộ `3` hướng nóng/gió bất lợi nhất trong mô hình (*Tây*, *Tây Nam*, *Tây Bắc*) cộng thêm gió mùa lạnh *Đông Bắc* đều rơi đúng vào tập *Cát* của **Tây Tứ Mệnh** — khiến **`0,00%`** trong `180°` hướng *Cát* của nhóm này đạt chuẩn *Thuận khí hậu* ở cả `3` miền Việt Nam!
+
+---
+
+### 4. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Trong mô hình vật lý tham chiếu, **`Đông Tứ`** vượt **`Tây Tứ`** tới **`+40,36..+41,84` điểm** (dải `45°`) và **`+44,10..+45,62` điểm** (tâm cung); *Tây Tứ* đạt **`0,00%`** *Thuận khí hậu* trên cả `3` vĩ độ | Hiệu chỉnh trọng số gió lạnh và bức xạ mái bằng dữ liệu nhiệt ẩm khí tượng Việt Nam nhiều năm để kiểm độ bền của biên độ chênh `+40` điểm | Áp cứng *"phải quay cửa về hướng Tây/Tây Nam cho hợp Tây Tứ Mệnh"* mà không bổ sung lam chắn nắng, kính cản nhiệt và thông gió chéo |
+| Tại cả **`3/3`** thành phố Việt Nam (`< 23,44°N`), đúng ngọ Hạ chí Mặt Trời nằm ở **phía Bắc** (`77,38°–87,59°`) | Khi tư vấn bố trí nhà/căn hộ trên web, hiển thị song song hướng nắng Hạ chí phía Bắc và lời khuyên che nắng chiều `258°` | Nghĩ rằng ở Việt Nam mùa hè chỉ cần che nắng mặt Nam, hoặc coi mô hình chấm tham chiếu này thay thế được phép đo vi khí hậu thực địa |
+| Nhóm `64/64` cặp *Du Niên* đối xứng tuyệt đối (`0` lỗi), mỗi cung đều có đúng **`4` Cát / `4` Hung (`50,00%`)** | — | Tưởng rằng `Đông Tứ` và `Tây Tứ` tương đương nhau về chất lượng nắng – gió thực tế ở miền khí hậu nhiệt đới gió mùa Việt Nam |
+
+## Chuyên khảo 21 — Vòng Trường Sinh 12 Cung, Tàng Can 30° & Đảo Pha Thổ
+
+> **Đợt 118 (`TN48–TN49`)** · Giải phẫu đại số và tương quan thống kê **0 dữ liệu cá nhân** · **0 mô hình ngôn ngữ trả phí** · Tái lập tất định 100% trên toàn bộ `10 × 12 = 120` ô *Can × Chi* và `60` Hoa Giáp.
+
+---
+
+### 1. Mục tiêu & phương pháp
+
+Hai kiểm định trực diện đối với **Vòng Trường Sinh 12 cung** trong thực hành Bát Tự:
+
+1. **(`TN48`) Thang điểm Vòng Trường Sinh (`+4` đến `−4`) có thực sự phản ánh lực trợ giúp mùa vụ của bảng *Tàng Can `30°`* hay không?** Tính hệ số tương quan **Pearson `r`** và hệ số xác định **`R²`** trên đủ `120` ô *Thiên Can × Địa Chi*, tách riêng `5` Dương Can (đi thuận) và `5` Âm Can (đi nghịch theo quy ước *"Âm tử Dương sinh"*). Điểm trợ lực *Tàng Can* cộng `+1` cho hành đồng loại / sinh nhật chủ và trừ `−1` cho hành khắc / sinh xuất / bị khắc.
+2. **(`TN49`) Bất đồng trường phái giữa *Hỏa–Thổ đồng cung* (`Mậu → Dần, Kỷ → Dậu`) và *Thủy–Thổ đồng cung* (`Mậu → Thân, Kỷ → Mão`) làm đảo ngược kết luận tới mức nào?** Quét cả `120` ô *Can × Chi* lẫn `12` trụ *Mậu/Kỷ* trong `60` Hoa Giáp tự tọa.
+
+---
+
+### 2. Kết quả `TN48` — Hình học `12` cung & sụp đổ tương quan ở Âm Can
+
+### 2.1. Tính chất đại số của thang `12` giai đoạn
+
+- **Không đối xứng quanh `0`:** tổng `12` điểm là **`+3`**, trung bình **`+0,2500`** (`6` giai đoạn dương, `1` bằng `0` là *Suy*, `5` giai đoạn âm).
+- **Không có đỉnh *Đế Vượng* ở *Tứ Khố*:** trên `10` Thiên Can, **`0/10`** can đạt *Đế Vượng* ở `Thìn, Tuất, Sửu, Mùi` (chỉ có *Mộ* dồn đủ `10/10` lượt: *Sửu `3`, Tuất `3`, Thìn `2`, Mùi `2`*). Đúng **`5/10`** *Dương Can* đạt *Đế Vượng* tại *Tứ Chính* (*Tý, Ngọ, Mão, Dậu*), còn `5/10` *Âm Can* lại đạt *Đế Vượng* tại *Tứ Trường Sinh* (*Dần, Tỵ, Thân, Hợi*).
+- **Tỷ lệ nền trên `60` Hoa Giáp tự tọa (nhật trụ):** `30` trụ dương (`50,00%`), `4` trụ bằng `0`, `26` trụ âm; điểm trung bình **`+0,3667`**. Riêng hai nhãn nhạy cảm **Mộ** (`6`) và **Tuyệt** (`4`) chiếm **`10/60 = 16,67%`** — trung bình gần `1/6` số trụ tự nhiên.
+
+### 2.2. Tương quan *Vòng Trường Sinh* vs *Tàng Can `30°`*
+
+| Nhóm / Thiên Can | Âm / Dương | Hành | Khởi *Trường Sinh* | `Pearson r` | **`R²`** |
+|---|---|---|---|---:|---:|
+| **Toàn bộ `120` ô** | — | — | — | `+0,4466` | `19,95%` |
+| **Gộp `5` Dương Can (`60` ô)** | Dương (thuận) | — | — | **`+0,6830`** | **`46,65%`** |
+| **Gộp `5` Âm Can (`60` ô)** | Âm (nghịch) | — | — | **`+0,2103`** | **`4,42%`** |
+| Giáp | Dương | Mộc | Hợi | `+0,7512` | `56,43%` |
+| Canh | Dương | Kim | Tỵ | `+0,7167` | `51,37%` |
+| Nhâm | Dương | Thủy | Thân | `+0,6866` | `47,14%` |
+| Bính | Dương | Hỏa | Dần | `+0,6423` | `41,25%` |
+| Mậu | Dương | Thổ | Dần | `+0,6318` | `39,92%` |
+| Kỷ | Âm | Thổ | Dậu | `+0,5346` | `28,58%` |
+| Tân | Âm | Kim | Tý | `+0,4977` | `24,77%` |
+| Quý | Âm | Thủy | Mão | **`+0,1094`** | **`1,20%`** |
+| Ất | Âm | Mộc | Ngọ | **`+0,0064`** | **`0,00%`** |
+| Đinh | Âm | Hỏa | Dậu | **`−0,0664`** | **`0,44%`** |
+
+Phát hiện nổi bật: mọi **`5/5` Dương Can** đều giải thích tốt lực *Tàng Can `30°`* (`R² = 39,92%–56,43%`), nhưng khi áp quy ước nghịch hành *"Âm tử Dương sinh"*, hệ số xác định của nhóm Âm Can **rơi `10,6×`** (từ `46,65%` xuống **`4,42%`**) — đặc biệt **Ất (`0,00%`)**, **Đinh (`0,44%`)** và **Quý (`1,20%`)** gần như mất hoàn toàn liên hệ với mùa vụ thực!
+
+---
+
+### 3. Kết quả `TN49` — Đảo pha `180°` giữa *Hỏa–Thổ* và *Thủy–Thổ đồng cung*
+
+- Trên toàn bộ `120` ô *Can × Chi*, đổi quy ước Thổ làm thay đổi đúng **`24/120` (`20,00%`)** ô (toàn bộ `Mậu` và `Kỷ`), trượt chính xác **`6` bước (`mod 12`)** tức đối xung **`180°`**.
+- Có **`20/24` (`83,33%`)** ô *Thổ* bị **đảo dấu điểm (`+ ↔ −`)**, biên độ lệch cực đại **`∣Δ∣ = 7`** điểm (giữa *Đế Vượng `+4`* và *Thai `−1`*, *Trường Sinh `+3`* và *Bệnh `−2`*, *Quan Đới `+2`* và *Mộ `−1`*, hay *Lâm Quan* và *Tuyệt* lệch cực đại `7` điểm trên các ô ngoài tự tọa).
+- Riêng trên **`12` trụ *Mậu/Kỷ* trong `60` Hoa Giáp tự tọa**, **`12/12` (`100,00%`)** bị đảo dấu hoàn toàn:
+
+| Trụ | *Hỏa–Thổ đồng cung* (điểm) | *Thủy–Thổ đồng cung* (điểm) | Đảo dấu |
+|---|---|---|---:|
+| Mậu Thìn | Quan Đới (`+2`) | Mộ (`−1`) | Có |
+| Kỷ Tỵ | Đế Vượng (`+4`) | Thai (`−1`) | Có |
+| Mậu Dần | Trường Sinh (`+3`) | Bệnh (`−2`) | Có |
+| Kỷ Mão | Bệnh (`−2`) | Trường Sinh (`+3`) | Có |
+| Mậu Tý | Thai (`−1`) | Đế Vượng (`+4`) | Có |
+| Kỷ Sửu | Mộ (`−1`) | Quan Đới (`+2`) | Có |
+| Mậu Tuất | Mộ (`−1`) | Quan Đới (`+2`) | Có |
+| Kỷ Hợi | Thai (`−1`) | Đế Vượng (`+4`) | Có |
+| Mậu Thân | Bệnh (`−2`) | Trường Sinh (`+3`) | Có |
+| Kỷ Dậu | Trường Sinh (`+3`) | Bệnh (`−2`) | Có |
+| Mậu Ngọ | Đế Vượng (`+4`) | Thai (`−1`) | Có |
+| Kỷ Mùi | Quan Đới (`+2`) | Mộ (`−1`) | Có |
+
+---
+
+### 4. Bảng phân loại 3 cột
+
+| Đã chứng minh chắc chắn | Giả thuyết mở / việc tiếp theo | Mê lầm / điểm cần tránh |
+|---|---|---|
+| Ở **`5/5` Dương Can**, *Vòng Trường Sinh* khớp mạnh với *Tàng Can `30°`* (`r = +0,6830`, `R² = 46,65%`); nhưng ở **`Âm Can`** tụt `10,6×` xuống **`R² = 4,42%`** (*Ất `0,00%`*, *Đinh `0,44%`*, *Quý `1,20%`*) | Kiểm chứng ngoài mẫu xem tách riêng *trường sinh dương hành* (bỏ nghịch hành Âm Can) có cải thiện độ chính xác trên `386` lời bình vận cổ điển hay không | Dùng thẳng điểm *Vòng Trường Sinh* nghịch hành thay cho phân tích lệnh tháng và *Tàng Can* khi xét độ vượng nhật chủ *Ất, Đinh, Quý* |
+| Đổi *Hỏa–Thổ* sang *Thủy–Thổ đồng cung* trượt đúng `6` bước ở **`24/120` (`20,00%`)** ô, đảo dấu **`20/24` (`83,33%`)** ô và **`12/12` (`100,00%`)** trụ *Mậu/Kỷ* tự tọa (`∣Δ∣` tối đa `7`) | Ghi rõ quy ước *Hỏa–Thổ* đang dùng trên giao diện chi tiết *Vòng Trường Sinh* đối với hồ sơ nhật chủ *Mậu, Kỷ* | Trình bày nhãn *Đế Vượng / Thai / Mộ / Tuyệt* của nhật chủ *Mậu, Kỷ* như sự thật bất biến khi hai dòng sách cổ đang đảo dấu `100%` |
+| Trên `60` Hoa Giáp tự tọa, **`10/60` (`16,67%`)** trụ tự nhiên mang *Mộ* hoặc *Tuyệt*; **`0/10`** can đạt *Đế Vượng* ở *Tứ Khố* | — | Đồng nhất nhãn chữ *Mộ / Tuyệt* với kết luận xấu tuyệt đối hay coi đó là tình trạng hiếm gặp |

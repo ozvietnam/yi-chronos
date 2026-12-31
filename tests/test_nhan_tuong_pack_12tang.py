@@ -203,6 +203,46 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b8_pdf.is_file() and b8_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b8_pdf.read_bytes()) == b8_man["pdf_bytes"]
 
+    # Kiểm riêng ấn phẩm giải phẫu thứ 9 (Sir Charles Bell 1844 / Internet Archive)
+    b9 = BOOKS_ROOT / "nhan-tuong-charles-bell-giai-phau-1844-pd"
+    b9_man = json.loads((b9 / "manifest.json").read_text(encoding="utf-8"))
+    b9_idx = json.loads((b9 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b9_md = (b9 / "content.md").read_text(encoding="utf-8")
+    assert b9_man["public_domain"] is True
+    assert b9_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b9_man["language_orig"] == "en"
+    assert b9_idx["schema"] == "strata12-v1"
+    assert b9_idx["monograph_count"] == 8
+    assert len(b9_idx["monographs"]) == 8
+    assert len({m["slug"] for m in b9_idx["monographs"]}) == 8
+    for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b9_md.lower(), f"b9 còn sót {bad!r}"
+    assert b9_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 8
+    _walk(b9_idx, path="nhan-tuong-charles-bell-giai-phau-1844-pd")
+    b9_pdf = ROOT / b9_man["published_pdf"]
+    assert b9_pdf.is_file() and b9_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b9_pdf.read_bytes()) == b9_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm phản biện thứ 10 (The Pocket Lavater 1817 / Gutenberg #57030)
+    b10 = BOOKS_ROOT / "nhan-tuong-lavater-pocket-1817-pd"
+    b10_man = json.loads((b10 / "manifest.json").read_text(encoding="utf-8"))
+    b10_idx = json.loads((b10 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b10_md = (b10 / "content.md").read_text(encoding="utf-8")
+    assert b10_man["public_domain"] is True
+    assert b10_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b10_man["language_orig"] == "en"
+    assert b10_idx["schema"] == "strata12-v1"
+    assert b10_idx["monograph_count"] == 6
+    assert len(b10_idx["monographs"]) == 6
+    assert len({m["slug"] for m in b10_idx["monographs"]}) == 6
+    for bad in ("negro", "kafir", "hindoo", "savage", "primitive", "lunatic", "idiot", "hottentot"):
+        assert bad not in b10_md.lower(), f"b10 còn sót {bad!r}"
+    assert b10_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 6
+    _walk(b10_idx, path="nhan-tuong-lavater-pocket-1817-pd")
+    b10_pdf = ROOT / b10_man["published_pdf"]
+    assert b10_pdf.is_file() and b10_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b10_pdf.read_bytes()) == b10_man["pdf_bytes"]
+
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
     expected = (
