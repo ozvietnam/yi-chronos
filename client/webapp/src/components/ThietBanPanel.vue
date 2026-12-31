@@ -449,7 +449,7 @@ async function runSearch() {
     </ul>
 
     <div class="tb-pdf-box" aria-label="Ấn phẩm PDF thực chứng Thiết Bản và Kỳ Môn">
-      <span class="tb-muted">Nghiên cứu công cộng (4 chuyên khảo · 10 trang A4):</span>
+      <span class="tb-muted">Ấn phẩm nghiên cứu mở (4 chuyên khảo · 10 trang A4):</span>
       <a
         class="tb-pdf-link"
         href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"

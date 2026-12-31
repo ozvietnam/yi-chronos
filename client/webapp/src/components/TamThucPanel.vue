@@ -198,7 +198,7 @@ async function runThaiAt() {
     <p v-if="error" class="tt-error" role="alert">{{ error }}</p>
 
     <div class="tt-pdf-box" aria-label="Ấn phẩm PDF thực chứng Tam Thức">
-      <span class="tt-muted">Nghiên cứu công cộng (2 chuyên khảo · 4 trang A4):</span>
+      <span class="tt-muted">Ấn phẩm nghiên cứu mở (2 chuyên khảo · 4 trang A4):</span>
       <a
         class="tt-pdf-link"
         href="/api/library/restored-books/tam-thuc-thuc-chung-tong-hop/export-pdf"
