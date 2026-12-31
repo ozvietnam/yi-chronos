@@ -228,7 +228,7 @@ BOOK_TITLES = {
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Biểu cảm Cảm xúc ở Người — Charles Darwin (1872 / ấn bản 1899 · Gutenberg #1227)",
     "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
     "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater, Herder & Porta, 1817 · Gutenberg #57030)",
-    "nhan-tuong-mantegazza-1890-pd": "Sinh lý và Biểu cảm — Paolo Mantegazza (1890 · Internet Archive)",
+    "nhan-tuong-mantegazza-1890-pd": "Biểu cảm & Thực chứng — Paolo Mantegazza (1890 · Internet Archive)",
     "nhan-tuong-linh-khu-ngu-sac-pd": "Linh Khu — Ngũ Quan, Khí Sắc & Quân Bình (Hoàng Đế Nội Kinh · Wikisource)",
     "nhan-tuong-william-james-1890-pd": "Cảm xúc & Cơ thể — William James (1890 · Gutenberg #57634)",
     "nhan-tuong-duchenne-1862-pd": "Cơ chế Biểu cảm — G.-B. Duchenne de Boulogne (1862 · Internet Archive)",
