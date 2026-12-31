@@ -4,13 +4,19 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
+import pytest
 from fastapi.testclient import TestClient
 
 import api.auth as auth_mod
 from api.main import app
 from core.config import runtime_mode_banner
 from engine.gps_engine import ACTION_TEMPLATES, compute_gps_day
-from engine.gps_storage import register_predictions, submit_feedback
+from engine.gps_storage import (
+    PredictionAccessError,
+    list_predictions,
+    register_predictions,
+    submit_feedback,
+)
 from engine.personal_quai import compute_natal_hexagram
 
 _CLIENT = TestClient(app)
@@ -109,12 +115,36 @@ def test_gps_owner_isolation_blocks_idor(monkeypatch) -> None:
     assert pred_id in owner_ids
     assert legacy_receipts[0]["prediction_id"] in owner_ids
 
-    # Direct storage helper still enforces non-owner access failure cleanly
-    try:
+    # Direct storage helper enforces non-owner access failure & limit<=0 cleanly
+    with pytest.raises(PredictionAccessError):
         submit_feedback(pred_id, "matched", owner_user_id="202", is_owner=False)
-        raise AssertionError("Expected PredictionAccessError")
-    except Exception as exc:
-        assert "quyền" in str(exc).lower()
+    assert list_predictions(profile_hash, limit=0, owner_user_id="101", is_owner=False) == []
+    assert list_predictions(profile_hash, limit=-5, owner_user_id="101", is_owner=False) == []
+
+    # Real past prediction with feedback by User A stays invisible to User B in /api/gps-accuracy
+    from sqlalchemy import update
+    from data.database import engine, gps_prediction
+
+    past_day = (date.today() - timedelta(days=2)).isoformat()
+    with engine.begin() as conn:
+        conn.execute(
+            update(gps_prediction)
+            .where(gps_prediction.c.prediction_id == pred_id)
+            .values(for_date=past_day)
+        )
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda request: user_a)
+    fb_a = _CLIENT.post(
+        "/api/gps-prediction-feedback",
+        json={"prediction_id": pred_id, "response_enum": "matched"},
+    )
+    assert fb_a.status_code == 200 and fb_a.json()["status"] == "stored"
+    assert _CLIENT.get("/api/gps-accuracy", params={"profile_hash": profile_hash}).json()["total_feedback"] == 1
+
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda request: user_b)
+    assert _CLIENT.get("/api/gps-accuracy", params={"profile_hash": profile_hash}).json()["total_feedback"] == 0
+
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda request: owner)
+    assert _CLIENT.get("/api/gps-accuracy", params={"profile_hash": profile_hash}).json()["total_feedback"] == 1
 
 
 def test_gps_vietnamese_copy_clean() -> None:
@@ -151,3 +181,6 @@ def test_gps_vietnamese_copy_clean() -> None:
                 low = text.lower()
                 for bad in bad_terms:
                     assert bad not in low, (domain, band, bad, text)
+    natal = compute_natal_hexagram("1992-03-11T09:15:00", "Asia/Ho_Chi_Minh")
+    gps = compute_gps_day(natal, date.today() + timedelta(days=3), "Asia/Ho_Chi_Minh", min_score_for_trigger=40)
+    assert "score " not in gps.composed_summary.lower()

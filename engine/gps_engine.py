@@ -203,7 +203,7 @@ def _compose_summary(day_quai: str, top_trigger: Trigger | None) -> str:
     return (
         f"Quẻ ngày {day_quai}. Cửa sổ kích hoạt mạnh nhất rơi vào "
         f"giờ {top_trigger.hour_branch} ({top_trigger.hour_midpoint:02d}h) — "
-        f"miền {top_trigger.domain_vi.lower()}, score {top_trigger.score}."
+        f"mảng {top_trigger.domain_vi.lower()}, điểm {top_trigger.score}."
     )
 
 

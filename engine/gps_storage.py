@@ -56,8 +56,10 @@ def _row_owned_by(payload_json: str, owner_user_id: str | None, is_owner: bool) 
         parsed = json.loads(payload_json or "{}")
     except (TypeError, ValueError):
         return False
+    if not isinstance(parsed, dict):
+        return False
     row_owner = parsed.get("owner_user_id")
-    if row_owner is None:
+    if row_owner is None or not str(row_owner).strip():
         return False
     return str(row_owner) == str(owner_user_id)
 
@@ -164,12 +166,15 @@ def list_predictions(
 ) -> list[dict[str, Any]]:
     """List predictions for a profile, newest first (scoped by owner when provided)."""
     init_db()
+    if limit <= 0:
+        return []
+    safe_limit = min(limit, 500)
     stmt = select(gps_prediction).where(gps_prediction.c.profile_hash == profile_hash)
     if status:
         stmt = stmt.where(gps_prediction.c.status == status)
     stmt = stmt.order_by(gps_prediction.c.for_date.desc())
     if owner_user_id is None or is_owner:
-        stmt = stmt.limit(limit)
+        stmt = stmt.limit(safe_limit)
 
     out: list[dict[str, Any]] = []
     with engine.begin() as conn:
@@ -192,7 +197,7 @@ def list_predictions(
                     "algorithm_version": row.algorithm_version,
                 }
             )
-            if len(out) >= limit:
+            if len(out) >= safe_limit:
                 break
     return out
 
