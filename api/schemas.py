@@ -7,14 +7,9 @@ from pydantic import BaseModel, field_validator
 
 
 def normalize_gender_nfc(v: object) -> object:
-    """Chuẩn hóa giới tính về Unicode NFC ('nam' | 'nữ') tránh lỗi copy từ macOS/PDF."""
+    """Chuẩn hóa giới tính về Unicode NFC chữ thường (tránh lỗi copy từ macOS/iOS mà không nới alias mới)."""
     if isinstance(v, str):
-        s = unicodedata.normalize("NFC", v).strip().lower()
-        if s in ("nam", "m", "male"):
-            return "nam"
-        if s in ("nữ", "nu", "f", "female"):
-            return "nữ"
-        return unicodedata.normalize("NFC", v).strip()
+        return unicodedata.normalize("NFC", v).strip().lower()
     return v
 
 
