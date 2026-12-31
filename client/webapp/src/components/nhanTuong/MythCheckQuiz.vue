@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Mười bốn câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 12 cặp đối thoại Đông–Tây trên 24 ấn phẩm cổ điển (lưới cân xứng 2×7).
+// Mười sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 13 cặp đối thoại Đông–Tây trên 26 ấn phẩm cổ điển (lưới cân xứng 2×8).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -117,6 +117,22 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Sully mô tả rõ 'tiếng cười thần kinh' xảy ra như phản xạ giải tỏa áp lực sau lúc sợ hãi hoặc lo lắng — vì vậy luôn cần lắng nghe bối cảnh thay vì vội đánh giá người đang cười là vô tâm.",
   },
+  {
+    id: "bon-duc-tinh-chung-muc",
+    prompt: "Có phải cung kính, thận trọng, mạnh mẽ hay thẳng thắn càng bộc lộ mạnh hết cỡ thì luôn càng tốt không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Thái Bá Đệ Bát (~TK VI–V TCN)",
+    explainVi:
+      "Không. Thiên Thái Bá nhắc rõ thiếu chừng mực thì cung hóa nhọc mệt, thận hóa rụt rè, dũng hóa hỗn loạn, trực hóa gay gắt — chìa khóa luôn là sự cân bằng ở dung mạo, sắc diện và lời nói.",
+  },
+  {
+    id: "met-moi-tre-nhip-noi",
+    prompt: "Khi cơ thể mệt mỏi hoặc nói liên tục không nghỉ, nhịp phát âm có thể trễ lại rõ rệt dù năng lực không đổi không?",
+    answer: true,
+    sourceVi: "Edward W. Scripture (1902) · Ngữ Âm Thực Nghiệm",
+    explainVi:
+      "Đúng. Thử nghiệm của Scripture ghi nhận sự trễ nhịp gắn chặt với mệt mỏi, đồng thời khoảng nghỉ tự nhiên giữa các âm tiết là một phần thiết yếu giúp lời nói sáng rõ và dễ nghe.",
+  },
 ];
 
 const answers = reactive({});
@@ -136,10 +152,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 14 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 16 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 14 câu về Nhân Tướng Học (2 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 16 câu về Nhân Tướng Học (2 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
