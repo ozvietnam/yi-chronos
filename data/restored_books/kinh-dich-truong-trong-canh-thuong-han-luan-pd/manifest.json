@@ -1,0 +1,22 @@
+{
+  "book_id": "kinh-dich-truong-trong-canh-thuong-han-luan-pd",
+  "title_vi": "Thương Hàn Luận — Trọn 10 Quyển · 22 Thiên · 397 Pháp · Lục Kinh Biện Chứng (Trương Trọng Cảnh)",
+  "title_orig": "傷寒論 (宋林億校定十卷二十二篇本 · 附四庫全書提要)",
+  "author": "Trương Cơ [Trương Trọng Cảnh] (Đông Hán), Vương Thúc Hòa biên (Tây Tấn), Lâm Ức hiệu đính (Bắc Tống)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E5%82%B7%E5%AF%92%E8%AB%96",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 52838,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng trọn bộ 10 Quyển · 22 Thiên · 397 Pháp · 112/113 Phương của Thương Hàn Luận từ nguyên văn Tống bản Lâm Ức hiệu đính (nguồn công cộng Wikisource mã 16611) đối chiếu Tứ Khố Toàn Thư Đề Yếu (mã 11688519/11688520): Biện Mạch & Bình Mạch Pháp (Q1), Thương Hàn Lệ & Kính Thấp Yết (Q2), Biện Chứng Luận Trị Lục Kinh (Thái Dương Thượng–Trung–Hạ Q2–4, Dương Minh & Thiếu Dương Q5, Thái Âm · Thiếu Âm · Quyết Âm Q6), Hoắc Loạn · Âm Dương Dịch · Sai Hậu Lao Phục & 8 Thiên Cấm/Nghi Hãn Thổ Hạ (Q7–10), kèm bảng Lục Kinh Khai–Hạp–Xu và 6 Thời Điểm Dục Giải Thời."
+}

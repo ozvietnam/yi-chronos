@@ -1,0 +1,22 @@
+{
+  "book_id": "kinh-dich-hoai-nam-tu-thien-van-dia-hinh-pd",
+  "title_vi": "Hoài Nam Tử — Thiên Văn · Địa Hình · Thời Tắc · Tinh Thần Huấn (Lưu An)",
+  "title_orig": "淮南子 (天文訓 · 墬形訓 · 時則訓 · 精神訓 四篇全)",
+  "author": "Lưu An [Hoài Nam Vương] & Môn Khách (Tây Hán)",
+  "school": "chu_dich",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B7%AE%E5%8D%97%E5%AD%90",
+  "pages": 12,
+  "total_pages": 12,
+  "page_range": [
+    1,
+    12
+  ],
+  "bytes_utf8": 65234,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng trọn bộ 4 thiên trụ cột của Hoài Nam Tử (Tây Hán, nguồn công cộng Wikisource mã 35624 · 51506 · 35625 · 54763): Thiên Văn Huấn (Quyển 3 — 9 Dã, 28 Tú cộng 365,25 độ, Ngũ Tinh, Bát Phong 45 ngày, 24 Tiết Khí, 12 Luật Lữ từ Hoàng Chung 81 tới Ứng Chung 42, 12 Tuế Danh Thái Âm & 12 Kiến Trừ), Địa Hình Huấn (Quyển 4 — Cửu Châu, Cửu Sơn, Cửu Tắc, Cửu Tẩu, Bát Đĩnh–Bát Hoành–Bát Cực, Cửu Cửu 81 sinh trưởng, Ngũ Phương Nhân Tướng & Ngũ Hành Tráng–Lão–Sinh–Tù–Tử), Thời Tắc Huấn (Quyển 5 — 12 Nguyệt Lệnh, Lục Hợp cảm ứng & Lục Độ), và Tinh Thần Huấn (Quyển 7 — 10 tháng thành thai, 366 khớp, Tinh Khí Thần & tề sinh tử)."
+}
