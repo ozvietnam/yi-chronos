@@ -41,7 +41,7 @@ def test_vong_sao_db_opens_special_path_read_only(tmp_path: Path) -> None:
         with patch.object(vong_sao, "_WIKI_DB", str(db)):
             conn = vong_sao._db()
             assert conn is not None
-            with pytest.raises(sqlite3.OperationalError):
+            with pytest.raises(sqlite3.OperationalError, match="readonly"):
                 conn.execute("CREATE TABLE forbidden (x INT)")
             assert conn.execute("SELECT canonical_vi FROM concept_index").fetchone() == ("Tử Vi",)
             conn.close()
@@ -95,7 +95,7 @@ def test_bo_phu_tinh_atoms_for_bo_reads_special_path_ro(tmp_path: Path) -> None:
     # Xác nhận trực tiếp URI ?mode=ro chặn ghi
     ro_con = sqlite3.connect(seen[0][0], uri=True)
     try:
-        with pytest.raises(sqlite3.OperationalError):
+        with pytest.raises(sqlite3.OperationalError, match="readonly"):
             ro_con.execute("CREATE TABLE forbidden (x INT)")
     finally:
         ro_con.close()

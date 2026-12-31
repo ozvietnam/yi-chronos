@@ -104,7 +104,7 @@ def _grounded_block(birth: str, gender: str, cung_vi: str) -> tuple[str, int]:
             return "", 0
         o = cau_sach.IDX_TO_CHI.index(cung["chi"])
         cau = [(x["sao"], y) for x in _cau_dung_duoc(cung, la_so.get("tu_hoa") or {})
-               if (y := bien_tap.loc_y(x["nguyen_van"], la, cung=cung_vi, o=o, sao=x["sao"]))][:SO_CAU]
+               if (y := bien_tap.loc_y(x["nguyen_van"], la, nguon=x.get("nguon"), cung=cung_vi, o=o, sao=x["sao"]))][:SO_CAU]
         them = _bo_sung(birth, gender, cung_vi, la, o, {sao for sao, _ in cau})[:SO_SAO_PHU]
         chu = bien_tap.chu_cua_sao(cung["sao"], cung["cung"])
     except Exception as e:  # kho nguồn chưa đồng bộ hay lỗi: thà hoàn xu
