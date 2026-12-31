@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-khuc-le-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Khúc Lễ Thượng (Lễ Ký) về thần thái tĩnh, tư thế đứng ngồi điều độ, giọng đáp rõ ràng, ánh mắt ôn hòa và giữ trọn lời hứa.",
+  "monographs": [
+    {
+      "slug": "khuc-le-01-an-dinh-tu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thần tĩnh và lời nói chắc chắn",
+      "title_zh": "曲禮上 · 毋不敬",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋不敬，儼若思，安定辭",
+      "summary_vi": "Câu mở đầu gói trọn thứ bậc Hình < Khí < Thần < Tâm: giữ lòng tôn trọng làm gốc, nét mặt tự tĩnh nghiêm như đang suy ngẫm, lời nói an ổn rõ ràng. Không cần gồng giả vẻ uy nghiêm; chính sự chú tâm làm dịu cả giọng nói lẫn ánh nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Lấy sự chân thành và lắng nghe làm gốc, không chấm điểm dáng vẻ trang trọng bề ngoài.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    },
+    {
+      "slug": "khuc-le-02-toa-nhu-thi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ngồi vững chãi, đứng ngay ngắn",
+      "title_zh": "曲禮上 · 坐如尸",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "坐如尸，立如齊",
+      "summary_vi": "Hai chuẩn mực tư thế đời thường: ngồi vững trên hai điểm tựa, đứng cân đối hai bàn chân. Tư thế thông thoáng giúp lồng ngực mở tự nhiên, hơi thở sâu hơn và giảm hẳn cảm giác mỏi cổ vai sau giờ làm dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi thể trạng khác nhau có điểm nghỉ riêng; tư thế tốt là tư thế vững và dễ thở chứ không cứng nhắc.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    },
+    {
+      "slug": "khuc-le-03-thanh-am-anh-mat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Bước lên sáng tiếng, vào cửa dịu mắt",
+      "title_zh": "曲禮上 · 聲揚視下",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "將上堂，聲必揚",
+      "summary_vi": "Một chỉ dẫn giao tiếp tinh tế: khi sắp bước vào phòng đông người, báo hiệu bằng giọng nói sáng rõ để không làm ai giật mình; vào rồi giữ ánh mắt ôn hòa thay vì nhìn chằm chằm soi xét người khác.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giọng vang ấm tùy khoảng cách phòng; không dùng âm lượng lớn để lấn át hay áp đặt cuộc trò chuyện.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    },
+    {
+      "slug": "khuc-le-04-bon-dieu-tranh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Bốn thói quen làm mờ thần thái",
+      "title_zh": "曲禮上 · 毋噭應",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "毋側聽，毋噭應，毋淫視，毋怠荒",
+      "summary_vi": "Bốn phản xạ cần tự nhận ra trong giao tiếp: không ghé tai nghe lén, không đáp gắt gỏng lớn tiếng, không liếc nhìn xao nhãng, không buông thả dáng vẻ. Đối chiếu Montaigne (#42): vẻ giản dị thẳng thắn luôn đáng tin hơn sự phô trương.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mệt mỏi có thể khiến ánh mắt chậm lại; hãy nghỉ ngơi thay vì tự gán nhãn xấu cho bản thân.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    },
+    {
+      "slug": "khuc-le-05-bon-tu-the-thuong-ngay",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đi đứng ngồi nằm điều độ",
+      "title_zh": "曲禮上 · 遊毋倨",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "遊毋倨，立毋跛，坐毋箕，寢毋伏",
+      "summary_vi": "Bốn nhắc nhở cụ thể cho sinh hoạt hằng ngày: đi thong thả không hếch mặt kiêu căng, đứng không nghiêng vẹo dồn lực một chân, ngồi không duỗi bừa thiếu gọn gàng, nằm nghỉ không úp sấp gây tức thở.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Các lưu ý này giúp chăm sóc cột sống và hơi thở hằng ngày, không phải quy tắc chấm điểm sang hèn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    },
+    {
+      "slug": "khuc-le-06-tu-than-tien-ngon",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Sửa mình giữ lời là gốc thiện hạnh",
+      "title_zh": "曲禮上 · 脩身踐言",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117081",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "脩身踐言，謂之善行",
+      "summary_vi": "Câu khép hoàn hảo cho cặp 21: mọi nghi thức đứng ngồi hay giọng điệu rốt cuộc đều quy về việc rèn mình và giữ trọn lời hứa (Tâm & Ngôn hành tối thượng). Không có vẻ ngoài nào thuyết phục hơn sự nhất quán bền bỉ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Khúc Lễ Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp đứng–ngồi, ánh mắt lắng nghe, giọng đáp rõ ràng và sự nhất quán lời nói — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi ngày chọn một cuộc hẹn giữ đúng giờ và một lời hứa nhỏ làm trọn vẹn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Khúc Lễ Thượng (禮記·曲禮上)",
+        "foundational_axioms_vi": "Nếp đứng ngồi vững vàng, ánh mắt tĩnh và lời nói rõ ấm bắt nguồn từ lòng tôn trọng người đối diện.",
+        "polemical_target_vi": "Sự buông thả nhất thời trong dáng vẻ, lối đáp gắt gỏng hoặc thói xét người chỉ qua ấn tượng bề mặt."
+      }
+    }
+  ]
+}
