@@ -1,0 +1,316 @@
+{
+  "dot": 40,
+  "wave": "Đợt 160",
+  "experiments": [
+    "TN87",
+    "TN88"
+  ],
+  "zero_pii": true,
+  "zero_llm": true,
+  "total_charts": 518400,
+  "tn87_benh_thuoc_518400": {
+    "grades": {
+      "quý": {
+        "count": 117477,
+        "pct": 22.66
+      },
+      "trung_bình": {
+        "count": 939,
+        "pct": 0.18
+      },
+      "khó_đoán": {
+        "count": 357902,
+        "pct": 69.04
+      },
+      "rất_hung": {
+        "count": 42082,
+        "pct": 8.12
+      }
+    },
+    "benh_count_per_chart": {
+      "0": {
+        "count": 357902,
+        "pct": 69.04
+      },
+      "1": {
+        "count": 135980,
+        "pct": 26.23
+      },
+      "2": {
+        "count": 20718,
+        "pct": 4.0
+      },
+      "3": {
+        "count": 3800,
+        "pct": 0.73
+      }
+    },
+    "by_benh": {
+      "Nguyên Lưu tắc mạch": {
+        "count": 119575,
+        "pct": 23.07,
+        "co_thuoc": 99523,
+        "co_thuoc_pct_of_benh": 83.23
+      },
+      "Hư Phù (Nhật chủ không có gốc)": {
+        "count": 45915,
+        "pct": 8.86,
+        "co_thuoc": 32241,
+        "co_thuoc_pct_of_benh": 70.22
+      },
+      "Tài nhiều khắc Ấn": {
+        "count": 9693,
+        "pct": 1.87,
+        "co_thuoc": 3500,
+        "co_thuoc_pct_of_benh": 36.11
+      },
+      "Quan Sát vượng + Ấn vô lực": {
+        "count": 8255,
+        "pct": 1.59,
+        "co_thuoc": 5132,
+        "co_thuoc_pct_of_benh": 62.17
+      },
+      "Tỷ Kiếp đoạt Tài": {
+        "count": 5378,
+        "pct": 1.04,
+        "co_thuoc": 1126,
+        "co_thuoc_pct_of_benh": 20.94
+      }
+    },
+    "ttt_all_386": {
+      "n_rows": 386,
+      "by_grade": {
+        "quý": {
+          "fav": 45,
+          "n": 88,
+          "pct": 51.14
+        },
+        "trung_bình": {
+          "fav": 2,
+          "n": 3,
+          "pct": 66.67
+        },
+        "khó_đoán": {
+          "fav": 137,
+          "n": 262,
+          "pct": 52.29
+        },
+        "rất_hung": {
+          "fav": 16,
+          "n": 33,
+          "pct": 48.48
+        }
+      },
+      "grade_chi2_p": 0.929403,
+      "quy_vs_rest": {
+        "fav_quy": 45,
+        "n_quy": 88,
+        "pct_quy": 51.14,
+        "fav_rest": 155,
+        "n_rest": 298,
+        "pct_rest": 52.01,
+        "diff_pp": -0.88,
+        "fisher_p": 0.903865
+      },
+      "by_benh": {
+        "Hư Phù (Nhật chủ không có gốc)": {
+          "fav_1": 20,
+          "n_1": 34,
+          "pct_1": 58.82,
+          "fav_0": 180,
+          "n_0": 352,
+          "pct_0": 51.14,
+          "fisher_p": 0.473192
+        },
+        "Nguyên Lưu tắc mạch": {
+          "fav_1": 43,
+          "n_1": 91,
+          "pct_1": 47.25,
+          "fav_0": 157,
+          "n_0": 295,
+          "pct_0": 53.22,
+          "fisher_p": 0.338751
+        },
+        "Quan Sát vượng + Ấn vô lực": {
+          "fav_1": 8,
+          "n_1": 11,
+          "pct_1": 72.73,
+          "fav_0": 192,
+          "n_0": 375,
+          "pct_0": 51.2,
+          "fisher_p": 0.223263
+        },
+        "Tài nhiều khắc Ấn": {
+          "fav_1": 1,
+          "n_1": 1,
+          "pct_1": 100.0,
+          "fav_0": 199,
+          "n_0": 385,
+          "pct_0": 51.69,
+          "fisher_p": 1.0
+        },
+        "Tỷ Kiếp đoạt Tài": {
+          "fav_1": 5,
+          "n_1": 9,
+          "pct_1": 55.56,
+          "fav_0": 195,
+          "n_0": 377,
+          "pct_0": 51.72,
+          "fisher_p": 1.0
+        }
+      }
+    },
+    "ttt_first_219": {
+      "n_rows": 219,
+      "by_grade": {
+        "quý": {
+          "fav": 26,
+          "n": 51,
+          "pct": 50.98
+        },
+        "trung_bình": {
+          "fav": 1,
+          "n": 1,
+          "pct": 100.0
+        },
+        "khó_đoán": {
+          "fav": 91,
+          "n": 149,
+          "pct": 61.07
+        },
+        "rất_hung": {
+          "fav": 13,
+          "n": 18,
+          "pct": 72.22
+        }
+      },
+      "grade_chi2_p": 0.310667,
+      "quy_vs_rest": {
+        "fav_quy": 26,
+        "n_quy": 51,
+        "pct_quy": 50.98,
+        "fav_rest": 105,
+        "n_rest": 168,
+        "pct_rest": 62.5,
+        "diff_pp": -11.52,
+        "fisher_p": 0.146578
+      },
+      "by_benh": {
+        "Hư Phù (Nhật chủ không có gốc)": {
+          "fav_1": 12,
+          "n_1": 17,
+          "pct_1": 70.59,
+          "fav_0": 119,
+          "n_0": 202,
+          "pct_0": 58.91,
+          "fisher_p": 0.443771
+        },
+        "Nguyên Lưu tắc mạch": {
+          "fav_1": 29,
+          "n_1": 53,
+          "pct_1": 54.72,
+          "fav_0": 102,
+          "n_0": 166,
+          "pct_0": 61.45,
+          "fisher_p": 0.422808
+        },
+        "Quan Sát vượng + Ấn vô lực": {
+          "fav_1": 5,
+          "n_1": 6,
+          "pct_1": 83.33,
+          "fav_0": 126,
+          "n_0": 213,
+          "pct_0": 59.15,
+          "fisher_p": 0.405377
+        },
+        "Tài nhiều khắc Ấn": {
+          "fav_1": 1,
+          "n_1": 1,
+          "pct_1": 100.0,
+          "fav_0": 130,
+          "n_0": 218,
+          "pct_0": 59.63,
+          "fisher_p": 1.0
+        },
+        "Tỷ Kiếp đoạt Tài": {
+          "fav_1": 3,
+          "n_1": 5,
+          "pct_1": 60.0,
+          "fav_0": 128,
+          "n_0": 214,
+          "pct_0": 59.81,
+          "fisher_p": 1.0
+        }
+      }
+    }
+  },
+  "tn88_compatibility_exact_static": {
+    "nap_am_3600": {
+      "total": 3600,
+      "counts": {
+        "lành": {
+          "count": 1440,
+          "pct": 40.0
+        },
+        "trung-lành": {
+          "count": 720,
+          "pct": 20.0
+        },
+        "căng": {
+          "count": 1440,
+          "pct": 40.0
+        }
+      },
+      "mean_score_delta": 0.4
+    },
+    "day_master_100": {
+      "total": 100,
+      "counts": {
+        "hop_can": {
+          "count": 10,
+          "pct": 10.0
+        },
+        "lành": {
+          "count": 40,
+          "pct": 40.0
+        },
+        "trung-lành": {
+          "count": 20,
+          "pct": 20.0
+        },
+        "căng": {
+          "count": 30,
+          "pct": 30.0
+        }
+      },
+      "mean_score_delta": 0.4
+    },
+    "cung_phoi_144": {
+      "total": 144,
+      "score_delta_counts": {
+        "-4": {
+          "count": 6,
+          "pct": 4.17
+        },
+        "-2": {
+          "count": 22,
+          "pct": 15.28
+        },
+        "0": {
+          "count": 82,
+          "pct": 56.94
+        },
+        "2": {
+          "count": 34,
+          "pct": 23.61
+        }
+      },
+      "mean_score_delta": 0.0
+    },
+    "static_3_layer_expected_score": 0.8,
+    "non_negative_extra_layers_range": [
+      0,
+      4
+    ]
+  }
+}
