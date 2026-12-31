@@ -17,10 +17,25 @@ describe("FourCycleKhiSac — 4 chu kỳ động Khí Sắc (Băng Giám ch.7)",
     expect(tabs.length).toBe(4);
     expect(host.textContent).toContain("早透、晝滿、晚停、暮靜");
     expect(host.querySelectorAll(".fc-phase").length).toBe(4);
+    expect(host.querySelectorAll(".fc-dial-arc").length).toBe(4);
+    expect(host.querySelector(".fc-dial-svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(host.querySelector(".fc-dial-step")?.textContent.trim()).toBe("1/4");
+    expect(host.querySelector(".fc-dial-name")?.textContent.trim()).toBe("Sáng");
 
+    // Chọn pha 3 (Chiều) bằng thẻ nút -> vòng quay đồng bộ 3/4
+    const dayPhases = [...host.querySelectorAll("button.fc-phase")];
+    dayPhases[2].click();
+    await nextTick();
+    expect(dayPhases[2].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".fc-dial-step")?.textContent.trim()).toBe("3/4");
+    expect(host.querySelector(".fc-dial-name")?.textContent.trim()).toBe("Chiều");
+
+    // Đổi chu kỳ -> tự đưa vòng quay về pha 1/4
     tabs.find((t) => t.textContent.includes("Nhịp tháng")).click();
     await nextTick();
     expect(host.textContent).toContain("朔後森發，望後隱躍");
+    expect(host.querySelector(".fc-dial-step")?.textContent.trim()).toBe("1/4");
+    expect(host.querySelector(".fc-dial-name")?.textContent.trim()).toBe("Đầu tháng");
 
     tabs.find((t) => t.textContent.includes("Nhịp năm")).click();
     await nextTick();
@@ -34,6 +49,7 @@ describe("FourCycleKhiSac — 4 chu kỳ động Khí Sắc (Băng Giám ch.7)",
 
     const src = fs.readFileSync(path.resolve(__dirname, "FourCycleKhiSac.vue"), "utf-8");
     expect(src.toLowerCase()).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);
+    expect(src).toContain("prefers-reduced-motion: reduce");
 
     app.unmount();
     host.remove();
