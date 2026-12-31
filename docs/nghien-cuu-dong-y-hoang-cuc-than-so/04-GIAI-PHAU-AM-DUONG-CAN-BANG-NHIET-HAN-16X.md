@@ -11,7 +11,7 @@
 
 Hàm `evaluate_am_duong_can_bang(...)` **bỏ qua toàn bộ `4` Thiên Can** khi chấm nóng/lạnh (`ignores_heavenly_stems = true`) và chỉ đếm `4` Địa Chi qua bảng `ELEMENT_NHIET_HAN`:
 
-- **Nhóm ấm/nóng (`nhiệt` + `ôn` = `8/12` chi, `66,67%`):** `Tỵ`, `Ngọ` (*Hỏa* — `nhiệt`), `Sửu`, `Thìn`, `Mùi`, `Tuất` (*Thổ* — `ôn`), và **`Dần`, `Mão` (*Mộc* — `ôn`)**. *(Lưu ý lệch chú thích mã nguồn: `engine/dong_y/am_duong_can_bang.py:46` ghi `# Số element nhiệt (hỏa + thổ)`, nhưng mã chạy tại dòng `82` gộp thêm cả `mộc` vào `nhiet_c`.)*
+- **Nhóm ấm/nóng (`nhiệt` + `ôn` = `8/12` chi, `66,67%`):** `Tỵ`, `Ngọ` (*Hỏa* — `nhiệt`), `Sửu`, `Thìn`, `Mùi`, `Tuất` (*Thổ* — `ôn`), và **`Dần`, `Mão` (Mộc — `ôn`)**. *(Lưu ý lệch chú thích mã nguồn: `engine/dong_y/am_duong_can_bang.py:46` ghi `# Số element nhiệt (hỏa + thổ)`, nhưng mã chạy tại dòng `82` gộp thêm cả `mộc` vào `nhiet_c`.)*
 - **Nhóm mát/lạnh (`hàn` + `lương` = `4/12` chi, `33,33%`):** `Tý`, `Hợi` (*Thủy* — `hàn`) và `Thân`, `Dậu` (*Kim* — `lương`).
 
 Với ngưỡng `abs(nhiet_c - han_c) <= 2` (`engine/dong_y/am_duong_can_bang.py:94`) trên tổng `nhiet_c + han_c = 4`:
