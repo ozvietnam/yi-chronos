@@ -579,6 +579,8 @@ async function runXongDat() {
         <strong>Toàn cảnh Đinh Mùi 2027:</strong> 354 ngày âm lịch (6 tháng đủ, 6 tháng thiếu, không nhuận) · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027 · kết thúc 25/01/2028 · Lập Xuân 04/02/2027 08:45:59 (trước Tết 2 ngày).
         <br />
         <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
+        <br />
+        <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc); 23,45% số ngày Hạc Thần trùng phương Hỷ/Tài — hệ thống luôn nhắc song song.</span>
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">

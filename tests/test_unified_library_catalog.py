@@ -395,7 +395,7 @@ def test_escape_inline_md_supports_italic_bold_code_and_stays_linear():
         assert elapsed < 0.5, f"ReDoS/O(n^2) regression on {label}: {elapsed:.3f}s"
 
 
-def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
+def test_all_eight_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
     forbidden = ("t_now", "Iron Rule", "Zero-Storage", "PUBLIC-DOMAIN", "ADR-", "PII")
     for slug in (
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu",
@@ -404,6 +404,8 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-ma-y-toan-bien-thai-thanh",
         "nhan-tuong-nhan-luan-dai-thong-phu-pd",
         "nhan-tuong-ngoc-quan-chieu-than-cuc-pd",
+        "nhan-tuong-nguyet-ba-dong-trung-ky-pd",
+        "nhan-tuong-darwin-bieu-cam-1872-pd",
     ):
         body = restored_books.get_book_content(slug)
         assert body["status"] == "ok"
@@ -416,9 +418,11 @@ def test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-bang-giam-tam-tuong-tuan-tu": "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
         "nhan-tuong-ma-y-toan-bien-thai-thanh": "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
         "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
+        "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
         "nhan-tuong-nhan-luan-dai-thong-phu-pd": "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
         "nhan-tuong-than-tuong-thiet-quan-dao-hua-phu": "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
         "nhan-tuong-tay-phuong-cheiro-galton": "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
+        "nhan-tuong-darwin-bieu-cam-1872-pd": "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
     }
     for slug, pdf_name in expected_pdfs.items():
         pdf_r = client.get(f"/api/library/restored-books/{slug}/export-pdf")

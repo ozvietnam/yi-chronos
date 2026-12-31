@@ -385,6 +385,8 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("354 ngày âm lịch");
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("29 Chạp");
   expect(host.querySelector('[data-test="tet2027-year-summary"]')?.textContent).toContain("30,23%");
+  expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("55.152 ngày");
+  expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,45%");
 
   host.querySelector(".pt-btn-tet-pv").click();
   await flush();

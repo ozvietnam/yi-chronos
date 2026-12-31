@@ -7,8 +7,8 @@ Paradigm: data/seeds/tuvi_cung_phu_the_trung_chau.json
 Source: data/restored_books/trung-chau-tu-vi-dau-so-2/content.md section 5.3
 School: Bắc phái Trung Châu — Vương Đình Chi
 
-Iron Rule #6 (Tử Vi đồng dạng, không predict):
-- KHÔNG trả lời "anh/chị sẽ ly hôn" — paradigm chỉ phản chiếu khuynh hướng
+Nguyên tắc đọc đồng dạng (không dự đoán cứng):
+- KHÔNG trả lời "anh/chị sẽ ly hôn" — góc nhìn chỉ phản chiếu khuynh hướng
 - Vẫn cần xem KÈM Thái Dương/Thái Âm miếu hãm + cung Mệnh + Phúc Đức + đại vận
 """
 from __future__ import annotations

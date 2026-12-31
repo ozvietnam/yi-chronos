@@ -10,5 +10,6 @@
   "extractor": "lop_chu",
   "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
   "paradigm": "Hợp tuyển phú thi Quyển 4 Toàn Thư (tr. 257–278 & 287–296, không trùng 279–286/297–299) kèm kiểm đếm sắc thái từ khóa rời nhau — không tiên tri cứng.",
-  "bytes_utf8": 111872
+  "bytes_utf8": 111872,
+  "published_pdf": "data/published/toan-thu-q4-phu-thi-v1.0.pdf"
 }

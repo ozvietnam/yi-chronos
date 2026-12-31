@@ -245,7 +245,13 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     card_texts = [
         str(c.get(f) or "")
         for c in dp.get("strata12_cards_matched", [])
-        for f in ("title_vi", "active_statement_vi", "why_root_vi")
+        for f in (
+            "title_vi",
+            "active_statement_vi",
+            "reversed_statement_vi",
+            "epistemic_stop_boundary_vi",
+            "why_root_vi",
+        )
     ]
     note_texts = [
         str(dp["channels"]["face"]["facs_observation"].get("note_vi") or ""),
