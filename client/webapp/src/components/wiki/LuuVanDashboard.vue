@@ -37,7 +37,7 @@ const VONG_ORDER = [
   { key: "vong_3_luu_nguyet", color: "var(--hanh-thuy)", label: "3. Lưu Nguyệt" },
   { key: "vong_4_luu_nhat", color: "var(--read-han)", label: "4. Lưu Nhật" },
   { key: "vong_5_luu_thoi", color: "var(--read-vermilion-text)", label: "5. Lưu Thời" },
-  { key: "vong_6_vu_tru", color: "var(--read-text-faint)", label: "6. Vũ trụ" },
+  { key: "vong_6_vu_tru", color: "var(--read-text-dim)", label: "6. Vũ trụ" },
   { key: "vong_7_cong_huong", color: "var(--read-vermilion-text)", label: "7. Cộng hưởng" },
 ];
 

@@ -208,20 +208,20 @@ function isToday(d) {
             <ul class="notes">
               <li v-for="(n, i) in d.day_compatibility.notes" :key="i">{{ n }}</li>
             </ul>
-            <h6>12 giờ — score từng giờ</h6>
+            <h6>12 giờ — điểm từng giờ</h6>
             <div class="hour-grid">
               <div v-for="slot in d.all_hour_scores" :key="slot.branch"
                 class="hour-cell"
                 :class="{ best: slot.branch === d.best_hour_branch }"
-                :style="{ background: scoreColor(slot.score) + '33' }">
+                :style="{ background: `color-mix(in srgb, ${scoreColor(slot.score)} 12%, transparent)` }">
                 <span class="hb">{{ slot.branch }}</span>
                 <span class="ht">{{ slot.midpoint_hour }}h</span>
-                <span class="hs" :style="{ color: scoreColor(slot.score) }">{{ slot.score }}</span>
+                <span class="hs" :style="{ color: 'var(--read-heading)' }">{{ slot.score }}</span>
               </div>
             </div>
 
             <template v-if="d.family_overlay && d.family_overlay.length">
-              <h6>Gia đình overlay (chi vs ngày)</h6>
+              <h6>Ảnh hưởng gia đình (chi theo ngày)</h6>
               <ul class="family-overlay">
                 <li v-for="o in d.family_overlay" :key="o.member_name"
                   :class="{ pos: o.score > 0, neg: o.score < 0 }">
