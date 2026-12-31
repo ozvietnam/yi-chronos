@@ -393,6 +393,7 @@ async function runXongDat() {
         <label>
           Độ lệch từ thiên văn (°)
           <input v-model.number="form.magnetic_declination_deg" type="number" min="-30" max="30" step="0.1" />
+          <span class="pt-muted" data-test="la-ban-declination-ref">Gợi ý: TP.HCM −0,5° · Đà Nẵng −1,0° · Hà Nội −1,5° · Biên giới Bắc −2,0°</span>
         </label>
       </div>
 
@@ -423,6 +424,10 @@ async function runXongDat() {
             </div>
             <p><strong>Sơn {{ dtResult.la_ban.son }} ({{ dtResult.la_ban.han }})</strong> · Cung {{ dtResult.la_ban.quai }} ({{ dtResult.la_ban.phuong_vi }})</p>
             <p class="pt-muted">{{ dtResult.la_ban.boundary_note }}</p>
+            <p class="pt-muted" data-test="la-ban-base-rate-note">
+              Thực nghiệm hình học 360°: 40,00% vòng la bàn (144°) nằm vùng Kiêm hướng (33,33%) hoặc Đại Không Vong (6,67%) — nên hoàn toàn thường gặp.
+              Tại Hà Nội (−1,5°), quên trừ độ lệch từ làm 10,00% hướng nhà đổi Sơn; nếu đo sai lệch ±3°, vùng sát ranh đổi Sơn tới 31,37% (so với 5,75% ở chính hướng).
+            </p>
           </article>
 
           <article class="pt-card">
