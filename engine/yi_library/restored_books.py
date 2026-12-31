@@ -386,8 +386,14 @@ def _extract_book_meta(manifest: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def list_books() -> list[dict[str, Any]]:
-    """List all restored books with metadata."""
+def is_public_domain_manifest(manifest: dict[str, Any]) -> bool:
+    """Xác nhận sách thật sự thuộc phạm vi công cộng (khớp luật /export-pdf & PR #781)."""
+    spdx = str(manifest.get("source_license_spdx") or "").strip().upper()
+    return bool(manifest.get("public_domain") is True and spdx == "PUBLIC-DOMAIN")
+
+
+def list_books(public_only: bool = False) -> list[dict[str, Any]]:
+    """List restored books with metadata (chỉ PUBLIC-DOMAIN khi public_only=True)."""
     root = _resolve_library_root()
     if not root.exists():
         return []
@@ -421,7 +427,9 @@ def list_books() -> list[dict[str, Any]]:
 
         school_hint = manifest.get("school") if isinstance(manifest.get("school"), str) else None
         subj = resolve_subject(bid, school_hint=school_hint)
-        is_pd = bool(manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN")
+        is_pd = is_public_domain_manifest(manifest)
+        if public_only and not is_pd:
+            continue
         license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
         maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
         is_ref_stub = subj["subject_id"] == REFERENCE_SUBJECT_ID
@@ -453,8 +461,8 @@ def list_books() -> list[dict[str, Any]]:
     return books
 
 
-def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
-    """Get full content of a book, or just 1 page if specified."""
+def get_book_content(book_id: str, page: int | None = None, public_only: bool = False) -> dict[str, Any]:
+    """Get full content of a book, or just 1 page if specified (chặn PermissionError nếu non-PD khi public_only=True)."""
     if page is not None and (isinstance(page, bool) or not isinstance(page, int) or page < 1):
         return {"status": "not_found", "reason": f"Invalid page {page}"}
     root = _resolve_library_root()
@@ -466,6 +474,10 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
         return {"status": "not_found", "reason": f"No content.md for {book_id}"}
 
     manifest = _read_manifest(book_dir)
+    is_pd = is_public_domain_manifest(manifest)
+    if public_only and not is_pd:
+        raise PermissionError("Chỉ cho phép đọc toàn văn sách thuộc phạm vi công cộng (Public Domain).")
+    license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
     extractor = _base_extractor(manifest)
     quality_rank = resolve_extractor_rank(extractor)
     upgraded = False
@@ -501,6 +513,8 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
                     "extractor": extractor,
                     "source_quality_rank": quality_rank,
                     "upgraded_from_doc_gg": upgraded,
+                    "public_domain": is_pd,
+                    "source_license_spdx": license_spdx,
                     "content_md": md,
                     "chars": len(md),
                     "lexicon_4cot": lex["terms"],
@@ -510,8 +524,6 @@ def get_book_content(book_id: str, page: int | None = None) -> dict[str, Any]:
                     res["page"] = page
                 return res
 
-    is_pd = bool(manifest.get("public_domain") is True and manifest.get("source_license_spdx") == "PUBLIC-DOMAIN")
-    license_spdx = manifest.get("source_license_spdx") if isinstance(manifest.get("source_license_spdx"), str) else None
     maturity_rung, maturity_label = resolve_maturity(quality_rank, is_published=is_pd)
 
     if page:
@@ -896,14 +908,14 @@ def render_restored_book_pdf(book_id: str) -> tuple[bytes, str] | None:
     return pdf_bytes, filename
 
 
-def search_books(query: str, max_results: int = 50) -> list[dict[str, Any]]:
+def search_books(query: str, max_results: int = 50, public_only: bool = False) -> list[dict[str, Any]]:
     """Full-text search across all books. Returns snippets with context."""
     if not query or len(query.strip()) < 2:
         return []
     q = query.strip().lower()
     root = _resolve_library_root()
     results = []
-    for book in list_books():
+    for book in list_books(public_only=public_only):
         bid = book["book_id"]
         content_path = root / bid / "content.md"
         if not content_path.exists():
