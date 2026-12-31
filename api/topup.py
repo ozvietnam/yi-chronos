@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
@@ -60,7 +60,13 @@ def topup_config() -> dict:
     return topup.public_config()
 
 
-@router.post("/api/topup/orders")
+def _dep_require_user(request: Request) -> dict:
+    # Import cục bộ để monkeypatch api.auth.require_user vẫn ăn trước kiểm tra Pydantic 422.
+    import api.auth
+    return api.auth.require_user(request)
+
+
+@router.post("/api/topup/orders", dependencies=[Depends(_dep_require_user)])
 def topup_create_order(req: CreateTopupOrderRequest, http_request: Request) -> dict:
     from api.auth import require_user
     user = require_user(http_request)

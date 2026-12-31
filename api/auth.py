@@ -40,7 +40,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError as _SAIntegrityError
 
@@ -987,7 +987,15 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
     }
 
 
-@router.post("/setup-profile")
+def _dep_require_user(request: Request) -> dict:
+    return require_user(request)
+
+
+def _dep_require_owner(request: Request) -> dict:
+    return require_owner(request)
+
+
+@router.post("/setup-profile", dependencies=[Depends(_dep_require_user)])
 def setup_profile(req: SetupProfileRequest, request: Request) -> dict:
     """Onboarding 1-shot: tạo (hoặc update) row 'self' trong user_persons cho
     user đang đăng nhập. Sau này login lại không phải nhập lại birth_datetime.
@@ -1108,7 +1116,7 @@ def list_users(request: Request) -> dict:
     return {"status": "ok", "users": users, "count": len(users)}
 
 
-@router.post("/change-password")
+@router.post("/change-password", dependencies=[Depends(_dep_require_user)])
 def change_password(req: ChangePasswordRequest, request: Request) -> dict:
     user = require_user(request)
     if len(req.new_password) < 8:
@@ -1273,7 +1281,7 @@ def reset_password(req: ResetPasswordRequest, request: Request) -> dict:
     return {"status": "ok", "message": "Mật khẩu đã được đặt lại. Vui lòng đăng nhập lại."}
 
 
-@router.post("/switch-person")
+@router.post("/switch-person", dependencies=[Depends(_dep_require_owner)])
 def switch_person(req: SwitchPersonRequest, request: Request) -> dict:
     """Đổi person đang xem sang một người trong founder-network — OWNER ONLY.
 
@@ -1398,7 +1406,7 @@ def list_my_persons(request: Request) -> dict:
     return {"status": "ok", "persons": [dict(zip(cols, r)) for r in rows]}
 
 
-@router.post("/my/persons")
+@router.post("/my/persons", dependencies=[Depends(_dep_require_user)])
 def add_my_person(req: UserPersonCreate, request: Request) -> dict:
     user = require_user(request)
     if req.relationship not in PERSON_RELATIONSHIPS:
@@ -1427,7 +1435,7 @@ def add_my_person(req: UserPersonCreate, request: Request) -> dict:
     return {"status": "ok", "id": new_id}
 
 
-@router.patch("/my/persons/{person_id}")
+@router.patch("/my/persons/{person_id}", dependencies=[Depends(_dep_require_user)])
 def update_my_person(person_id: int, req: UserPersonUpdate, request: Request) -> dict:
     user = require_user(request)
     fields = {k: v for k, v in req.model_dump(exclude_unset=True).items() if v is not None}
@@ -1451,7 +1459,7 @@ def update_my_person(person_id: int, req: UserPersonUpdate, request: Request) ->
     return {"status": "ok", "updated": cur.rowcount}
 
 
-@router.delete("/my/persons/{person_id}")
+@router.delete("/my/persons/{person_id}", dependencies=[Depends(_dep_require_user)])
 def delete_my_person(person_id: int, request: Request) -> dict:
     user = require_user(request)
     db = _connect()
@@ -1466,7 +1474,7 @@ def delete_my_person(person_id: int, request: Request) -> dict:
     return {"status": "ok", "deleted": cur.rowcount}
 
 
-@router.post("/my/castings")
+@router.post("/my/castings", dependencies=[Depends(_dep_require_user)])
 def save_casting(req: CastingSave, request: Request) -> dict:
     """Save một lần gieo quẻ vào history user."""
     import json as _json
@@ -1535,7 +1543,7 @@ def list_castings(request: Request, method: Optional[str] = None,
     return {"status": "ok", "castings": items, "count": len(items)}
 
 
-@router.delete("/my/castings/{casting_id}")
+@router.delete("/my/castings/{casting_id}", dependencies=[Depends(_dep_require_user)])
 def delete_casting(casting_id: int, request: Request) -> dict:
     user = require_user(request)
     db = _connect()
@@ -1550,7 +1558,7 @@ def delete_casting(casting_id: int, request: Request) -> dict:
     return {"status": "ok", "deleted": cur.rowcount}
 
 
-@router.post("/my/favorites")
+@router.post("/my/favorites", dependencies=[Depends(_dep_require_user)])
 def save_favorite(req: FavoriteSave, request: Request) -> dict:
     """Save 1 mục favorite (ngày tốt, xem tuổi vợ chồng, ...)."""
     import json as _json
@@ -1602,7 +1610,7 @@ def list_favorites(request: Request, kind: Optional[str] = None) -> dict:
     return {"status": "ok", "favorites": items, "count": len(items)}
 
 
-@router.delete("/my/favorites/{fav_id}")
+@router.delete("/my/favorites/{fav_id}", dependencies=[Depends(_dep_require_user)])
 def delete_favorite(fav_id: int, request: Request) -> dict:
     user = require_user(request)
     db = _connect()

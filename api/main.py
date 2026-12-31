@@ -3632,7 +3632,7 @@ class HermesAskRequest(BaseModel):
     person_key: str = "self"
 
 
-@app.post("/api/hermes/ask")
+@app.post("/api/hermes/ask", dependencies=[Depends(_dep_require_user)])
 def hermes_ask(req: HermesAskRequest, http_request: Request) -> dict:
     """H6.0 — trả lời nhanh 1-sage cho USER WEB đang đăng nhập (đồng bộ, trả ngay).
     Đi qua run_quick: rào phạm vi → gate (gói/free) → ngân sách → 1 sage → post-filter →
@@ -3649,7 +3649,7 @@ class HermesCouncilRequest(BaseModel):
     agents: Optional[list[str]] = None   # tag sage user CHỌN; None = Trọng tài tự định tuyến
 
 
-@app.post("/api/hermes/council")
+@app.post("/api/hermes/council", dependencies=[Depends(_dep_require_user)])
 def hermes_council_ask(req: HermesCouncilRequest, http_request: Request) -> dict:
     """Trang Hỏi Hermes — HỎI HỘI ĐỒNG đa-sage cho người đang xem (login).
     run_council: rào phạm vi → gate (gói/free/xu) → ngân sách → council (chọn sage tùy chọn) →
@@ -3661,7 +3661,7 @@ def hermes_council_ask(req: HermesCouncilRequest, http_request: Request) -> dict
                        user_id=user["user_id"], explicit_agents=req.agents)
 
 
-@app.post("/api/hermes/council/enqueue")
+@app.post("/api/hermes/council/enqueue", dependencies=[Depends(_dep_require_user)])
 def hermes_council_enqueue(req: HermesCouncilRequest, http_request: Request) -> dict:
     """Hỏi Hermes ASYNC — luận SÂU chạy NGẦM (3 vòng Socratic, nhiều phút). Enqueue → job_id;
     frontend poll /job/{id} tới khi xong (KHÔNG timeout như gọi sync). Rào phạm vi chạy ngay
@@ -6753,7 +6753,7 @@ def yi_wiki_nhat_ky_list(request: Request, limit: int = 100) -> dict:
     }
 
 
-@app.get("/api/yi-wiki/nhat-ky/get/{entry_id}")
+@app.get("/api/yi-wiki/nhat-ky/get/{entry_id}", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_get(entry_id: int, request: Request) -> dict:
     """Get single diary entry. Login required."""
     from api.auth import require_user
@@ -9029,7 +9029,7 @@ def yi_user_publications_list(request: Request, person_key: str = "") -> dict:
     }
 
 
-@app.get("/api/user/publications/{pub_id}")
+@app.get("/api/user/publications/{pub_id}", dependencies=[Depends(_dep_require_user)])
 def yi_user_publication_detail(pub_id: int, request: Request) -> dict:
     """Detail single publication (must be owner)."""
     from api.auth import get_current_user
@@ -9045,7 +9045,7 @@ def yi_user_publication_detail(pub_id: int, request: Request) -> dict:
     return {"status": "ok", "publication": pub}
 
 
-@app.get("/api/user/publications/{pub_id}/file/{fmt}")
+@app.get("/api/user/publications/{pub_id}/file/{fmt}", dependencies=[Depends(_dep_require_user)])
 def yi_user_publication_file(pub_id: int, fmt: str, request: Request):
     """Download/serve a publication file (pdf/docx/md/json). Auth-gated."""
     from api.auth import get_current_user
@@ -9086,7 +9086,7 @@ def yi_user_publication_file(pub_id: int, fmt: str, request: Request):
     )
 
 
-@app.post("/api/user/publications/{pub_id}/archive")
+@app.post("/api/user/publications/{pub_id}/archive", dependencies=[Depends(_dep_require_user)])
 def yi_user_publication_archive(pub_id: int, request: Request) -> dict:
     """Archive a publication (soft-delete from listing, files preserved)."""
     from api.auth import get_current_user
@@ -9135,7 +9135,7 @@ def yi_user_my_shares(request: Request) -> dict:
     return {"status": "ok", "shares": list_user_shares(user["user_id"])}
 
 
-@app.delete("/api/user/publications/shares/{share_id}")
+@app.delete("/api/user/publications/shares/{share_id}", dependencies=[Depends(_dep_require_user)])
 def yi_user_share_revoke(share_id: int, request: Request) -> dict:
     """Revoke a share token."""
     from api.auth import get_current_user
