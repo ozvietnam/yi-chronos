@@ -271,7 +271,7 @@ Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`),
 
 ### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 36 năm (47,22%)
 
-- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) và 5 → *Cấn* (nữ) khóa cứng **5/9 (55,56%)** dân số thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* (quét 1900-2050: nam 84/151, nữ 85/151).
+- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) và 5 → *Cấn* (nữ) khóa cứng **5/9 (55,56%)** năm sinh thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* (quét 1900-2050: nam 84/151, nữ 85/151).
 - **Năm Đinh Mùi 2027 (sao 9 Cửu Tử nhập Trung Cung, Vận 9):** có **4/8** hướng mang cờ cảnh báo (Bắc, Tây, Tây Nam, Đông Bắc). Nhóm *Đông Tứ* còn **12/16** cặp hướng hợp sạch cờ (3/4 hướng mỗi quái), trong khi *Tây Tứ* chỉ còn **4/16** (1/4, duy nhất *Tây Bắc*). Có đúng **3 lần** *Nhị Ngũ giao gia* (tháng tiết khí 3, 9, 12).
 - **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ đủ 36 năm (2020-2055), mọi năm đều có từ **3/8 đến 5/8** hướng mang cờ cảnh báo (trung bình **3,78/8 = 47,22%**). Không có năm nào sạch cả 8/8 hướng — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.
 
@@ -387,18 +387,18 @@ Theo bảng 10 Thiên Can truyền thống, **8 hướng không xuất hiện đ
 | Chỉ số kiểm định | Số đo | Khoảng tin cậy Wilson 95% | Đánh giá thực tế |
 |---|---|---|---|
 | Số Chủ (11/22/33) | 385 / 3.652 | **10,54%** `[9,59% – 11,58%]` | **Thường gặp** — cứ ~9 người có 1 người, không phải "rất hiếm" |
-| Nợ Nghiệp (13/14/16/19) | 870 / 3.652 | **23,82%** `[22,47% – 25,23%]` | **Thường gặp** — gần 1/4 dân số |
+| Nợ Nghiệp (13/14/16/19) | 870 / 3.652 | **23,82%** `[22,47% – 25,23%]` | **Thường gặp** — gần 1/4 mẫu ngày kiểm |
 | Lệch giữa công thức tách phần (Decoz) & cách cộng tắt | 902 / 3.652 | **24,70%** `[23,33% – 26,12%]` | Sai lệch lớn khi trang web cộng gộp sai công thức |
 | Cách cộng tắt che mất Nợ Nghiệp trung gian | 791 / 3.652 | **21,66%** `[20,35% – 23,02%]` | Cần hiển thị rõ từng bước cộng để bạn đọc tự kiểm |
 | **Bất đồng giữa hệ Pytago và Chaldean (Số Sứ Mệnh)** | 108 / 120 | **90,00%** `[83,33% – 94,19%]` | **Hai hệ ra số khác nhau 9/10 lần** — bắt buộc ghi rõ trường phái |
 | Lệch cách tách họ–đệm–tên (Decoz) so với cộng phẳng | 13 / 120 | **10,83%** `[6,44% – 17,66%]` | Giữ chuẩn tách họ, đệm, tên riêng biệt |
-| Trùng lặp từ ngữ giữa các bản luận (cùng 1 tên, 9 ngày đủ Đường Đời 1–9) | 36 cặp | **trung bình 0,8645** (cao nhất 1,0) | Sau tối ưu chống lặp: giảm từ 0,9574 xuống 0,8645; nếu chỉ xét tập câu chữ: 0,9538 xuống 0,8525 (ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật); trên nhóm 9 tên khác nhau: 0,7955 xuống 0,6630 |
-| **Độ phân biệt giữa 9 số đơn 1–9** | 36 cặp | **trung bình 0,1357** (cao nhất 0,1848) | **Đạt (< 0,45)**; xét đủ cả 12 số (1–9, 11, 22, 33): trung bình 0,1280 (cao nhất 0,2083) |
-| **Trung bình ghép cặp cùng mục đọc trên 9 hồ sơ khác nhau (13 mục)** | 36 cặp/mục | **trung bình 0,2768** | **Đạt (< 0,45)**, không vượt ngưỡng cảnh báo 0,65; có ghi rõ tên trường phái tiếng Việt |
+| Trùng lặp từ ngữ giữa các bản luận (cùng 1 tên, 9 ngày đủ Đường Đời 1–9) | 36 cặp | **trung bình 0,8645** (cao nhất 1,0) | Sau tối ưu chống lặp: giảm từ 0,9574 xuống 0,8645; nếu chỉ xét tập câu chữ: 0,9538 xuống 0,8522 (ngưỡng cảnh báo trùng lặp > 0,65 vẫn bật); trên nhóm 9 tên khác nhau: 0,7955 xuống 0,6638 |
+| **Độ phân biệt giữa 9 số đơn 1–9** | 36 cặp | **trung bình 0,1357** (cao nhất 0,1848) | **Đạt (< 0,45)**; xét đủ cả 12 số (1–9, 11, 22, 33; 66 cặp): trung bình 0,1275 (cao nhất 0,2083) |
+| **Trung bình ghép cặp cùng mục đọc trên 9 hồ sơ khác nhau (13 mục)** | 36 cặp/mục | **trung bình 0,2762** | **Đạt (< 0,45)**, không vượt ngưỡng cảnh báo 0,65; có ghi rõ tên trường phái tiếng Việt |
 
 ### 2. Giải Thích Trung Thực Mức Trùng Từ Ngữ & Giới Hạn Còn Lại
 - Bản biên tập đã rút gọn phần mô tả cho **Bài Học Còn Thiếu**, **Đam Mê Ẩn** và **Số Cầu Nối**; lược bớt câu lặp ở phần tóm tắt lời thường (vẫn giữ ghi chú Số Chủ trên từng ý và bỏ cách diễn đạt mang nghĩa "tiên đoán" ở gợi ý chu kỳ); đồng thời gắn nhãn trường phái tiếng Việt rõ ràng (*Pytago* ghi chú rõ công thức Decoz riêng so với nền Balliett ~1908; *Chaldean* theo tư liệu Cheiro 1926 phạm vi công cộng chỉ áp cho các số tính từ tên, còn Đường Đời và Chu kỳ giữ hệ Pytago).
 - **Lý do vẫn còn độ trùng nền của 6 số cốt lõi:** sáu số này đều rút **có lặp lại** từ tập 1–9 (đôi khi kèm 11/22/33); trên 9 hồ sơ mẫu (mỗi hồ sơ có 3–6 số khác nhau), mức trùng lặp thuần giữa hai tập giá trị đã là **0,3345** (cao nhất 0,6667).
-- **Chi tiết mức trùng từ ngữ của 13 mục đọc (nhóm 9 tên khác nhau):** Số Thái Độ 0,1343 (cao nhất 0,1719) · Năm Cá Nhân 0,1343 (cao nhất 0,1719) · Số Ngày Sinh 0,1401 (cao nhất 0,1846) · Số Đường Đời 0,1487 (cao nhất 0,1846) · Đam Mê Ẩn 0,1963 (cao nhất 1,0) · Số Biểu Đạt (Sứ Mệnh) 0,2120 (cao nhất 1,0) · Số Trưởng Thành 0,2122 (cao nhất 1,0) · Số Linh Hồn 0,2172 (cao nhất 1,0) · Số Nhân Cách 0,2340 (cao nhất 1,0) · Nợ Nghiệp 0,2710 (cao nhất 0,9512) · Bài Học Còn Thiếu 0,3625 (cao nhất 0,7778) · Tóm tắt lời thường 0,5764 (cao nhất 0,7801) · **Số Cầu Nối 0,7593 (cao nhất 1,0)** *(6 mục đạt mức cao nhất 1,0 khi hai hồ sơ trùng đúng cùng 1 con số; riêng Số Cầu Nối trên cùng một tên tăng từ 0,5934 lên 0,6603 vì bản rút gọn lược bớt từ mô tả riêng nhưng vẫn giữ phần tên tiếng Việt lặp lại)*.
+- **Chi tiết mức trùng từ ngữ của 13 mục đọc (nhóm 9 tên khác nhau):** Số Thái Độ 0,1335 (cao nhất 0,1652) · Năm Cá Nhân 0,1335 (cao nhất 0,1652) · Số Ngày Sinh 0,1394 (cao nhất 0,1810) · Số Đường Đời 0,1480 (cao nhất 0,1810) · Đam Mê Ẩn 0,1963 (cao nhất 1,0) · Số Biểu Đạt (Sứ Mệnh) 0,2120 (cao nhất 1,0) · Số Trưởng Thành 0,2107 (cao nhất 1,0) · Số Linh Hồn 0,2157 (cao nhất 1,0) · Số Nhân Cách 0,2326 (cao nhất 1,0) · Nợ Nghiệp 0,2710 (cao nhất 0,9512) · Bài Học Còn Thiếu 0,3625 (cao nhất 0,7778) · Tóm tắt lời thường 0,5764 (cao nhất 0,7801) · **Số Cầu Nối 0,7593 (cao nhất 1,0)** *(6 mục đạt mức cao nhất 1,0 khi hai hồ sơ trùng đúng cùng 1 con số; riêng Số Cầu Nối trên cùng một tên tăng từ 0,5934 lên 0,6603 vì bản rút gọn lược bớt từ mô tả riêng nhưng vẫn giữ phần tên tiếng Việt lặp lại)*.
 
 > *Bản quyền:* Tư liệu nền phạm vi công cộng (*Balliett ~1908* & *Cheiro 1926*); công thức Decoz hiện đại được ghi chú tách bạch rõ. Không dữ liệu cá nhân thật, không dùng mô hình ngôn ngữ trả phí.

@@ -417,7 +417,7 @@ def _build_2027_empirical_part7_section() -> list[str]:
         "",
         f"- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) "
         f"và 5 → *Cấn* (nữ) khóa cứng **5/9 ({_vn_pct(t27['exact_9_year_cycle_2020_2028']['nam']['tay_pct'])})** "
-        f"dân số thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* "
+        f"năm sinh thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* "
         f"(quét {t27['range']}: nam {t27['by_gender']['nam']['tay_tu_count']}/{t27['by_gender']['nam']['n_years']}, "
         f"nữ {t27['by_gender']['nữ']['tay_tu_count']}/{t27['by_gender']['nữ']['n_years']}).",
         f"- **Năm Đinh Mùi 2027 (sao {t28['year_center_star']} Cửu Tử nhập Trung Cung, Vận {t28['van']}):** "
