@@ -1,0 +1,20 @@
+{
+  "book_id": "kinh-dich-to-van-nhap-thuc-van-khi-luan-ao-pd",
+  "title_vi": "Tố Vấn Nhập Thức Vận Khí Luận Áo (Kèm Tố Vấn Di Thiên — Lưu Ôn Thư)",
+  "title_orig": "素問入式運氣論奧（四庫全書本 · 附黃帝內經素問遺篇）",
+  "author": "Lưu Ôn Thư (Triều Tống, tự viết năm Nguyên Phù Kỷ Mão 1099)",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%B4%A0%E5%95%8F%E5%85%A5%E5%BC%8F%E9%81%8B%E6%B0%A3%E8%AB%96%E5%A5%A7_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "bytes_utf8": 33090,
+  "language": "vi"
+}
