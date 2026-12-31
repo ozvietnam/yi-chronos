@@ -225,4 +225,39 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
       globalThis.fetch = origFetch;
     }
   });
+
+  it("chuyển sạch ký hiệu **đậm**, *nghiêng*, ***cả hai*** và lồng nhau sang HTML an toàn (không v-html, không lộ dấu *)", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(ClassicalMonographShelf, {
+      monographs: [
+        {
+          slug: "nhan-tuong-lavater-test",
+          title_vi: "Lavater 1817 (thử định dạng)",
+          title_zh: "",
+          source_quote_zh: "",
+          summary_vi:
+            "Đoạn **chữ đậm** và *chữ nghiêng*, kèm ***vừa đậm vừa nghiêng*** và **lồng *Ngọc Quản* bên trong**. Giữ an toàn <img src=x onerror=1>.",
+          primary_source_url: "https://archive.org/details/pocketlavater00lava",
+        },
+      ],
+    });
+    app.mount(host);
+    await nextTick();
+
+    const p = host.querySelector(".cm-summary");
+    expect(p).not.toBeNull();
+    expect(p.textContent).not.toContain("*");
+    expect(p.querySelector("strong")?.textContent).toBe("chữ đậm");
+    expect(p.querySelector("em")?.textContent).toBe("chữ nghiêng");
+    expect(p.querySelector("strong em")?.textContent).toBe("vừa đậm vừa nghiêng");
+    const nestedEm = [...p.querySelectorAll("strong em")].find((el) => el.textContent === "Ngọc Quản");
+    expect(nestedEm).toBeTruthy();
+    // Không render HTML sống (chống XSS)
+    expect(p.querySelector("img")).toBeNull();
+    expect(p.textContent).toContain("<img src=x onerror=1>");
+
+    app.unmount();
+    host.remove();
+  });
 });
