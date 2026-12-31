@@ -6,7 +6,7 @@
 
 - **Báo cáo `27` (`#858`):** Xác minh trực tiếp `13/13` tệp PDF sống `HTTP 200` khớp chính xác từng byte (`9.088.760 B`).
 - **Thẻ `WhorlOddsExplorer.vue` (`#860`):** Biểu đồ cột tương tác `0 → 10` hoa tay tính từ tỷ lệ chuẩn Galton (1892, `N = 5.000`, vân xoáy `26,0%`), tương phản WCAG AA `>= 6,08:1` cả 3 giao diện (`sepia`, `dark`, `paper`), gắn mặc định đóng dưới Kênh (c).
-- **Ấn phẩm #14 — *G.-B. Duchenne de Boulogne (1862)* (`#861`, nối ở Đợt 95):** Song ngữ Pháp–Việt `6` chương (`9` tr A5 · `301.549 B` · `6` chuyên khảo), ghi nhận tường minh vào `Dockerfile`, `.dockerignore` (tuyệt đối không dùng glob `nhan-tuong-*.pdf`), `tests/test_published_pdf_embedded.py` (`53` PDF Docker).
+- **Ấn phẩm #14 — *G.-B. Duchenne de Boulogne (1862)* (`#861`, nối ở `#870` `47226fc49`):** Song ngữ Pháp–Việt `6` chương (`9` tr A5 · `301.549 B` · `6` chuyên khảo), ghi nhận tường minh vào `Dockerfile`, `.dockerignore` (tuyệt đối không dùng glob `nhan-tuong-*.pdf`), `tests/test_published_pdf_embedded.py` (nâng lên `59` PDF Docker sau `#885`).
 
 ## 2. Bằng chứng nghiệm thu trực tiếp `https://kinhdich.online` (`390×844`, `no-cache`)
 

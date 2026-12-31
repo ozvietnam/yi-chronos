@@ -38,10 +38,10 @@ def test_muc_luc_14_sach_khop_dockerignore_va_sach_thuat_ngu():
     assert resp.status_code == 200
     assert resp.headers.get("x-content-type-options") == "nosniff"
     body = resp.json()
-    assert body["total_books"] >= 13
+    assert body["total_books"] == 14
     assert body["dong_books"] == 7
-    assert body["tay_books"] >= 6
-    assert body["total_chapters_all"] >= 131
+    assert body["tay_books"] == 7
+    assert body["total_chapters_all"] == 137
     assert body["filtered_chapters"] == body["total_chapters_all"]
 
     for ch in body["chapters"]:
