@@ -32,13 +32,13 @@ const loading = ref(false);
 const error = ref("");
 
 const VONG_ORDER = [
-  { key: "vong_1_khoi_sinh", color: "var(--hanh-tho)", label: "1. Khởi Sinh" },
+  { key: "vong_1_khoi_sinh", color: "var(--read-han)", label: "1. Khởi Sinh" },
   { key: "vong_2_luu_nien", color: "var(--hanh-moc)", label: "2. Lưu Niên" },
   { key: "vong_3_luu_nguyet", color: "var(--hanh-thuy)", label: "3. Lưu Nguyệt" },
   { key: "vong_4_luu_nhat", color: "var(--read-han)", label: "4. Lưu Nhật" },
   { key: "vong_5_luu_thoi", color: "var(--read-vermilion-text)", label: "5. Lưu Thời" },
   { key: "vong_6_vu_tru", color: "var(--read-text-faint)", label: "6. Vũ trụ" },
-  { key: "vong_7_cong_huong", color: "var(--read-vermilion)", label: "7. Cộng hưởng" },
+  { key: "vong_7_cong_huong", color: "var(--read-vermilion-text)", label: "7. Cộng hưởng" },
 ];
 
 const RELATION_COLOR = {
@@ -580,7 +580,7 @@ useActivePersonBirth(birthSolar, { onReady: loadSnapshot });
 .pattern-card.sev-high { background: var(--read-vermilion-soft); border-color: var(--read-red); }
 .pattern-card.sev-medium { background: var(--read-cite-bg); border-color: var(--read-han); }
 .pattern-card.sev-low { background: var(--read-note-bg); border-color: var(--read-green); }
-.p-label { font-weight: 600; color: var(--read-han); font-size: 0.92rem; margin-bottom: 0.2rem; }
+.p-label { font-weight: 600; color: var(--read-heading); font-size: 0.92rem; margin-bottom: 0.2rem; }
 .p-detail { color: var(--read-text-soft); font-size: 0.82rem; line-height: 1.5; }
 
 /* V1 — LLM section */

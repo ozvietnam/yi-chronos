@@ -13,7 +13,11 @@ const TRIGRAM_ELEMENT = {
   "Tốn": "mộc", "Khảm": "thủy", "Cấn": "thổ", "Khôn": "thổ"
 };
 const ELEMENT_COLOR = {
-  kim: "#c0a878", hỏa: "#d65a4a", mộc: "#5ab07a", thủy: "#3a6cb0", thổ: "#9a7b4a"
+  kim: "var(--hanh-kim)",
+  hỏa: "var(--read-vermilion-text)",
+  mộc: "var(--hanh-moc)",
+  thủy: "var(--hanh-thuy)",
+  thổ: "var(--read-han)",
 };
 
 const inputBirth = ref("");
@@ -75,11 +79,11 @@ async function load() {
 }
 
 function scoreColor(score) {
-  if (score >= 80) return "#5ab07a";
-  if (score >= 65) return "#9adfe5";
-  if (score >= 50) return "#e8c95a";
-  if (score >= 35) return "#d68a4a";
-  return "#d65a4a";
+  if (score >= 80) return "var(--hanh-moc)";
+  if (score >= 65) return "var(--hanh-thuy)";
+  if (score >= 50) return "var(--read-han)";
+  if (score >= 35) return "var(--hanh-tho)";
+  return "var(--read-vermilion-text)";
 }
 
 function scoreLabel(score) {
@@ -179,7 +183,7 @@ function isToday(d) {
               {{ d.final_score_with_family ?? d.day_compatibility.final_score }}
               <small v-if="d.final_score_with_family !== null && d.final_score_with_family !== undefined"
                 :title="`Cá nhân ${d.day_compatibility.final_score}, gia đình ${d.family_avg_score >= 0 ? '+' : ''}${d.family_avg_score}`">
-                ({{ d.day_compatibility.final_score }}<span :style="{ color: d.family_avg_score >= 0 ? '#5ab07a' : '#d65a4a' }">
+                ({{ d.day_compatibility.final_score }}<span :style="{ color: d.family_avg_score >= 0 ? 'var(--read-jade-soft)' : 'var(--read-vermilion-text)' }">
                   {{ d.family_avg_score >= 0 ? '+' : '' }}{{ d.family_avg_score }}fam</span>)
               </small>
             </span>
