@@ -259,7 +259,10 @@ const active = computed(
   gap: 6px;
 }
 .ewb-tab {
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 999px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-bg-soft, #16110d);
