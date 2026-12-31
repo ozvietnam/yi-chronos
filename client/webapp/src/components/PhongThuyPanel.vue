@@ -575,6 +575,11 @@ async function runXongDat() {
       <p class="pt-muted pt-tet-km-note">
         Đối chiếu hai phái Kỳ Môn dịp Tết Đinh Mùi 2027 (Sách Bổ và Đặt Nhuận): Mùng 1–7 đồng thuận 100%; tính chung cả 10 ngày đầu Tết phân kỳ cục 26,67% (32/120) / hướng 23,33% (28/120), tập trung vào Mùng 8–10.
       </p>
+      <div class="pt-tet-overview" data-test="tet2027-year-summary">
+        <strong>Toàn cảnh Đinh Mùi 2027:</strong> 354 ngày âm lịch (6 tháng đủ, 6 tháng thiếu, không nhuận) · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027 · kết thúc 25/01/2028 · Lập Xuân 04/02/2027 08:45:59 (trước Tết 2 ngày).
+        <br />
+        <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
+      </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
         <div class="pt-table-wrap">
@@ -754,6 +759,9 @@ async function runXongDat() {
           {{ loading ? "Đang tính..." : "Gợi ý tuổi Xông Đất" }}
         </button>
       </div>
+      <p class="pt-muted pt-xd-symmetry" data-test="xong-dat-symmetry-note">
+        Đối chiếu toàn bộ 3.600 cặp Hoa Giáp năm Đinh Mùi 2027: điểm trung bình đồng đều 0,967 ở cả 12/12 tuổi gia chủ; riêng tuổi Mùi không xung 275/300 (91,67%), 11 tuổi khác 250/300 (83,33%).
+      </p>
 
       <div v-if="xdResult" class="pt-results">
         <p class="pt-reconcile">
@@ -954,6 +962,17 @@ async function runXongDat() {
 .pt-btn-tet-pv,
 .pt-btn-tet-que { margin-left: 8px; }
 .pt-tet-km-note { margin-top: 8px; }
+.pt-tet-overview {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--read-rule, #d9a944);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.10));
+  color: var(--read-text, #f0e6d5);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.pt-xd-symmetry { margin-top: 8px; }
 .pt-scan10-active { background: var(--read-cite-bg, rgba(232, 190, 90, 0.12)); }
 .pt-pdf-box {
   margin-top: 14px;
