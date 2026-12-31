@@ -561,6 +561,11 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(note).toContain("19,75%");
     expect(note).toContain("19,14%");
     expect(note).toContain("7,72%");
+    expect(note).toContain("18,71%");
+    expect(note).toContain("81,29%");
+    expect(note).toContain("73,05%");
+    expect(note).toContain("0,44%");
+    expect(note).toContain("42,13%");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });
