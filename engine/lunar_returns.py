@@ -27,9 +27,14 @@ def _signed_diff(a: float, b: float) -> float:
 
 
 def _bisect_to_target(eph, ts, body_key: str, target: float, t_low: datetime, t_high: datetime, max_iter: int = 50) -> datetime:
+    from skyfield.framelib import ecliptic_frame
+
+    earth = eph["earth"]
+    body = eph[body_key]
+
     def diff_at(dt: datetime) -> float:
-        lon, _ = _ecliptic_longitude(eph, body_key, ts.from_datetime(dt))
-        return _signed_diff(lon, target)
+        _, lon_ang, _ = earth.at(ts.from_datetime(dt)).observe(body).apparent().frame_latlon(ecliptic_frame)
+        return _signed_diff(float(lon_ang.degrees) % 360.0, target)
 
     lo, hi = t_low, t_high
     d_lo = diff_at(lo)

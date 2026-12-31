@@ -324,14 +324,47 @@ def calculate_sky_chart(
     - dt_utc: datetime in UTC; defaults to now.
     - lat/lon: observer coordinates in degrees; if both provided, ASC/MC are computed.
     """
+    from datetime import timedelta
+    from skyfield.framelib import ecliptic_frame
+
     if dt_utc is None:
         dt_utc = datetime.now(tz=timezone.utc)
     if dt_utc.tzinfo is None:
         dt_utc = dt_utc.replace(tzinfo=timezone.utc)
 
     eph, ts = _load_ephemeris()
+    # Tính vị trí Trái Đất đúng 1 lần cho cả 3 mốc (dt, dt-12h, dt+12h) thay vì lặp 30 lần.
+    times = ts.from_datetimes(
+        [dt_utc, dt_utc - timedelta(hours=12), dt_utc + timedelta(hours=12)]
+    )
+    earth_at = eph["earth"].at(times)
 
-    body_objs = [_make_body(eph, ts, name, dt_utc) for name in bodies]
+    body_objs: list[SkyBody] = []
+    for name in bodies:
+        body_key = BODY_EPHEMERIS_KEYS[name]
+        b_lat, b_lon, _ = (
+            earth_at.observe(eph[body_key]).apparent().frame_latlon(ecliptic_frame)
+        )
+        lons_deg = b_lon.degrees
+        lon_now = float(lons_deg[0]) % 360.0
+        lat_now = float(b_lat.degrees[0])
+        lon_minus = float(lons_deg[1]) % 360.0
+        lon_plus = float(lons_deg[2]) % 360.0
+        speed = (lon_plus - lon_minus + 540.0) % 360.0 - 180.0
+        sign, sign_deg = _longitude_to_sign(lon_now)
+        is_retro = speed < 0 and name not in ("sun", "moon")
+        body_objs.append(
+            SkyBody(
+                name=name,
+                ecliptic_longitude=round(lon_now, 4),
+                ecliptic_latitude=round(lat_now, 4),
+                sign=sign,
+                sign_degree=round(sign_deg, 4),
+                is_retrograde=bool(is_retro),
+                speed_deg_per_day=round(speed, 4),
+                dignity=_dignity(name, sign),
+            )
+        )
     aspects = _detect_aspects(body_objs)
 
     sun = next((b for b in body_objs if b.name == "sun"), None)
