@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK_ID = "kinh-dich-thuyet-van-giai-tu-15-quyen-540-bo-thu"
 REL_PDF = "data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf"
 
-# Be Vietnam Pro + PingFang SC + Helvetica Neue .arrow-sym: bảo toàn ToUnicode Việt/Hán và xóa U+FE0E.
+# Be Vietnam Pro + PingFang SC + Plangothic P1/P2 (OFL-1.1, CJK Ext-B/C) + Helvetica Neue .arrow-sym.
 CSS = """
 @page { size: A4; margin: 1.32cm 1.15cm 1.48cm 1.15cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.3pt; } }
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.3pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
   color:#2b2b2b; line-height:1.43; font-size:8.1pt; text-align:left; }
 h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.18em; margin:.95em 0 .42em; break-after: avoid; }
@@ -40,7 +40,7 @@ tr { break-inside: avoid; page-break-inside: avoid; }
 th, td { border:1px solid #d8d0c0; padding:.22em .28em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; font-weight:bold; }
 em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
-code { font-family: "Be Vietnam Pro", "PingFang SC", "Arial Unicode MS", sans-serif;
+code { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Arial Unicode MS", sans-serif;
   background:#f4efe6; padding:.03em .12em; border-radius:2px; font-size:7.4pt; }
 hr { border:none; border-top:1px solid #e0d4b8; margin:.68em 0; }
 #TOC { page-break-before: always; page-break-after: always; }

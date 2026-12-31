@@ -53,8 +53,20 @@ def test_thuyet_van_pdf_valid_clean_bilingual_and_served() -> None:
     assert not short_pages, f"Còn trang trống/mồ côi (<250 ký tự): {short_pages}"
 
     fitz = pytest.importorskip("fitz")
+    fonts_seen: set[str] = set()
     with fitz.open(pdf) as doc:
         ftxt = "\n".join(pg.get_text("text") for pg in doc)
+        for pg in doc:
+            for b in pg.get_text("dict")["blocks"]:
+                for ln in b.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        fonts_seen.add(sp["font"])
+    assert not any("LastResort" in f for f in fonts_seen), f"Còn phông LastResort fallback: {fonts_seen}"
+    src_md = (ROOT / "data/restored_books" / BOOK_ID / "content.md").read_text(encoding="utf-8")
+    src_ext = set(re.findall(r"[\U00020000-\U0002EBEF]", src_md))
+    pdf_ext = set(re.findall(r"[\U00020000-\U0002EBEF]", ftxt))
+    missing_ext = sorted(src_ext - pdf_ext)
+    assert not missing_ext, f"Thiếu {len(missing_ext)}/{len(src_ext)} chữ Hán Ext-B/C: {[hex(ord(c)) for c in missing_ext[:10]]}"
     bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x082F, 0x25CC, 0xFFFD, 0xFE0E, 0xFE0F)]
     assert not bad, f"Lỗi ký tự/glyph sau mũi tên: {bad[:8]}"
 
