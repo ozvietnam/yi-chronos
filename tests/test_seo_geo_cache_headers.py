@@ -105,3 +105,21 @@ def test_eclipses_and_llms_via_testclient(monkeypatch) -> None:
         assert r_llms.status_code == 200
         assert r_llms.headers["content-type"].startswith("text/plain")
         assert r_llms.headers.get("cache-control") == "public, max-age=3600"
+
+
+def test_dai_van_html_seo_and_contrast() -> None:
+    html = (_PUBLIC / "dai-van.html").read_text(encoding="utf-8")
+    assert '<link rel="canonical" href="https://kinhdich.online/dai-van.html"/>' in html
+    assert '<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>' in html
+    assert 'poster="/art/bich-hoa-dai-van.webp"' in html
+    assert (_PUBLIC / "art" / "bich-hoa-dai-van.webp").exists()
+    desc = re.search(r'<meta name="description" content="([^"]+)"', html)
+    assert desc is not None and len(desc.group(1)) <= 160
+    m = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', html, flags=re.S)
+    assert m is not None
+    data = json.loads(m.group(1))
+    assert data["@type"] == "WebPage"
+    assert data["url"] == "https://kinhdich.online/dai-van.html"
+    for bad in ("Times New Roman", "AI-driven", "Engine kiểm chứng", "color:#5a6670"):
+        assert bad not in html
+    assert 'href="/"' in html
