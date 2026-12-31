@@ -1,9 +1,19 @@
 // useWiki — fetch wrappers cho /api/yi-wiki/*
+import { sessionToken } from "../stores/authStore.js";
 
 const BASE = "/api/yi-wiki";
 
+function _authHeaders(extra = {}) {
+  const h = { Accept: "application/json", ...extra };
+  if (sessionToken.value) h["X-Session-Token"] = sessionToken.value;
+  return h;
+}
+
 async function _get(path) {
-  const r = await fetch(BASE + path);
+  const r = await fetch(BASE + path, {
+    headers: _authHeaders(),
+    credentials: "include",
+  });
   if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
   const d = await r.json();
   if (d.status !== "ok") throw new Error(d.message || "wiki API error");

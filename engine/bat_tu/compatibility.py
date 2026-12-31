@@ -25,6 +25,8 @@ Algorithm:
 
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import (
     ELEMENT_CONTROLS,
     ELEMENT_GENERATES,
@@ -256,10 +258,19 @@ def _ngu_hanh_dynamics(counts_a: dict, counts_b: dict, dung_a: str, dung_b: str)
     }
 
 
+def _norm_gender_pair(raw: str) -> str:
+    g = unicodedata.normalize("NFC", str(raw or "")).strip().casefold()
+    if g in {"nam", "male", "m"}:
+        return "nam"
+    if g in {"nữ", "nu", "female", "f"}:
+        return "nữ"
+    return g
+
+
 def _spouse_check(chart_a: dict, chart_b: dict) -> dict | None:
     """Spouse-specific check (only when gender pair = nam + nữ)."""
-    a_gender = chart_a.get("gender", "")
-    b_gender = chart_b.get("gender", "")
+    a_gender = _norm_gender_pair(chart_a.get("gender", ""))
+    b_gender = _norm_gender_pair(chart_b.get("gender", ""))
     if {a_gender, b_gender} != {"nam", "nữ"}:
         return None
     nam = chart_a if a_gender == "nam" else chart_b

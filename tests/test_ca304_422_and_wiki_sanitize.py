@@ -221,6 +221,84 @@ def test_309_yi_wiki_works_and_guest_no_store() -> None:
         assert "Cookie" in (resp.headers.get("vary") or "")
 
 
+def test_yi_wiki_cau_chu_case_studies_and_concepts_sanitized() -> None:
+    from contextlib import contextmanager
+    from unittest.mock import MagicMock, patch
+
+    from engine.yi_wiki.store import filter_public_concepts
+
+    rc = client.get("/api/yi-wiki/cau-chu")
+    assert rc.status_code == 200
+    assert "Lạng Sơn" not in rc.text and "Di ngôn" not in rc.text
+    assert rc.json()["cau_chu"][0]["source"] == "Chu Dịch — quẻ Tốn ☴"
+
+    filtered = filter_public_concepts([
+        {"concept_id": 1, "canonical_vi": "Quẻ Càn", "short_note": "Thuần dương.", "mentioned_in_passages": '["thieu-khang-tiet-tq:p1"]'},
+        {"concept_id": 2630, "canonical_vi": "Câu chú 1", "short_note": "★ DI NGÔN: 'Gió không gãy. Gió bao quanh.' — Niệm khi bị ép."},
+        {"concept_id": 2633, "canonical_vi": "Sóng", "short_note": "★ Câu mở Thầy đêm Lạng Sơn. Nguyên tắc đứng đúng vị trí."},
+    ])
+    assert [c["concept_id"] for c in filtered] == [1]
+    assert "mentioned_in_passages" not in filtered[0]
+
+    # Kiểm tích hợp đường HTTP /api/yi-wiki/concepts/by-name (không được KeyError 500 sau khi pop mentioned_in_passages).
+    fake_by_name_conn = MagicMock()
+    fake_by_name_conn.execute.return_value.fetchone.return_value = {
+        "concept_id": 1,
+        "canonical_vi": "Quẻ Càn",
+        "aliases": '["Càn vi Thiên"]',
+        "short_note": "Thuần dương.",
+        "mentioned_in_passages": '["thieu-khang-tiet-tq:p1"]',
+    }
+
+    @contextmanager
+    def _fake_bn_cm():
+        yield fake_by_name_conn
+
+    fake_bn_store = MagicMock()
+    fake_bn_store._conn = _fake_bn_cm
+    with patch("engine.yi_wiki.get_store", return_value=fake_bn_store):
+        rbn = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Quẻ Càn"})
+    assert rbn.status_code == 200
+    assert rbn.json()["status"] == "ok"
+    assert rbn.json()["concept"]["aliases"] == ["Càn vi Thiên"]
+    assert "mentioned_in_passages" not in rbn.json()["concept"]
+
+    fake_by_name_conn.execute.return_value.fetchone.return_value = {
+        "concept_id": 2630,
+        "canonical_vi": "Câu chú 1",
+        "aliases": "[]",
+        "short_note": "★ DI NGÔN: 'Gió không gãy.'",
+        "mentioned_in_passages": "[]",
+    }
+    with patch("engine.yi_wiki.get_store", return_value=fake_bn_store):
+        rbn_priv = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Câu chú 1"})
+    assert rbn_priv.status_code == 200
+    assert rbn_priv.json() == {"status": "not_found"}
+
+    fake_conn = MagicMock()
+    fake_conn.execute.return_value.fetchall.return_value = [
+        {"case_id": 1, "inputs_recorded": "{}", "source_book": "Mai Hoa Dịch Số (VN) trang 64-66"},
+        {"case_id": 2, "inputs_recorded": "{}", "source_book": "thieu-khang-tiet-tq:p19"},
+    ]
+
+    @contextmanager
+    def _fake_cm():
+        yield fake_conn
+
+    fake_store = MagicMock()
+    fake_store._conn = _fake_cm
+    with patch("engine.yi_wiki.get_store", return_value=fake_store):
+        with patch("api.auth.get_current_user", return_value=None):
+            r_guest = client.get("/api/yi-wiki/case-studies")
+        with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+            r_owner = client.get("/api/yi-wiki/case-studies")
+    assert r_guest.status_code == 200 and r_guest.headers.get("cache-control") == "no-store"
+    assert [c["source_book"] for c in r_guest.json()["case_studies"]] == ["Mai Hoa Dịch Số (VN) trang 64-66", ""]
+    assert "thieu-khang-tiet-tq" not in r_guest.text
+    assert r_owner.status_code == 200 and r_owner.headers.get("cache-control") == "private, no-store"
+    assert r_owner.json()["case_studies"][1]["source_book"] == "thieu-khang-tiet-tq:p19"
+
+
 def test_yi_wiki_methods_owner_only_fail_closed() -> None:
     from types import SimpleNamespace
     from unittest.mock import MagicMock, patch

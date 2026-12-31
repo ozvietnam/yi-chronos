@@ -5953,9 +5953,12 @@ def yi_wiki_list_concepts() -> dict:
 
 
 @app.get("/api/yi-wiki/case-studies")
-def yi_wiki_list_cases() -> dict:
+def yi_wiki_list_cases(request: Request, response: Response) -> dict:
     from engine.yi_wiki import get_store
     from engine.yi_wiki.store import _dec
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    is_owner = _is_owner_safe(request)
+    response.headers["Cache-Control"] = "private, no-store" if is_owner else "no-store"
     s = get_store()
     with s._conn() as conn:
         rows = conn.execute(
@@ -5965,6 +5968,8 @@ def yi_wiki_list_cases() -> dict:
     for r in rows:
         d = dict(r)
         d["inputs_recorded"] = _dec(d["inputs_recorded"], {})
+        if not is_owner and isinstance(d.get("source_book"), str) and "thieu-khang-tiet-tq" in d["source_book"]:
+            d["source_book"] = ""
         out.append(d)
     return {"status": "ok", "case_studies": out}
 
@@ -5999,7 +6004,6 @@ def yi_wiki_concept_by_name(name: str, school: str | None = None) -> dict:
         return {"status": "not_found"}
     d = cleaned[0]
     d["aliases"] = _dec(d["aliases"], []) if isinstance(d.get("aliases"), str) else (d.get("aliases") or [])
-    d["mentioned_in_passages"] = _dec(d["mentioned_in_passages"], [])
     return {"status": "ok", "concept": d}
 
 
@@ -6296,10 +6300,7 @@ def yi_wiki_marriage_compat(req: MarriageCompatRequest, caller: dict = Depends(r
 
 @app.get("/api/yi-wiki/cau-chu")
 def yi_wiki_cau_chu() -> dict:
-    """⭐ 3 câu chú Thầy gửi đệ tử đêm Lạng Sơn — niệm khi tâm loạn.
-
-    Dùng cho UI hiện tooltip / overlay khi gặp tình huống căng.
-    """
+    """3 câu tâm pháp tĩnh tâm theo Chu Dịch & Mai Hoa Dịch Số cho UI."""
     return {
         "status": "ok",
         "cau_chu": [
@@ -6308,7 +6309,7 @@ def yi_wiki_cau_chu() -> dict:
                 "trigger": "khi bị ép",
                 "icon": "🌀",
                 "text": "Gió không gãy. Gió bao quanh.",
-                "source": "Di ngôn Thầy đêm Lạng Sơn 2026-05-16",
+                "source": "Chu Dịch — quẻ Tốn ☴",
                 "principle": "Tốn ☴ thuận — mềm thắng cứng",
             },
             {
