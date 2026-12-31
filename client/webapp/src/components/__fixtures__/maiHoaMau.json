@@ -4,98 +4,79 @@
   "intents": [
    {
     "key": "general",
-    "label": "Hỏi chung, chưa rõ loại việc",
-    "trang": 286
+    "label": "Hỏi chung, chưa rõ loại việc"
    },
    {
     "key": "nhan_su",
-    "label": "Việc với người khác",
-    "trang": 287
+    "label": "Việc với người khác"
    },
    {
     "key": "cau_tai",
-    "label": "Tiền bạc",
-    "trang": 289
+    "label": "Tiền bạc"
    },
    {
     "key": "giao_dich",
-    "label": "Mua bán, giao dịch",
-    "trang": 289
+    "label": "Mua bán, giao dịch"
    },
    {
     "key": "muu_cau",
-    "label": "Việc đang tính làm",
-    "trang": 288
+    "label": "Việc đang tính làm"
    },
    {
     "key": "cau_danh",
-    "label": "Công danh, chức vụ",
-    "trang": 288
+    "label": "Công danh, chức vụ"
    },
    {
     "key": "hon_nhan",
-    "label": "Cưới hỏi",
-    "trang": 288
+    "label": "Cưới hỏi"
    },
    {
     "key": "gia_trach",
-    "label": "Chuyện trong nhà",
-    "trang": 288
+    "label": "Chuyện trong nhà"
    },
    {
     "key": "oc_xa",
-    "label": "Mua nhà, chọn chỗ ở",
-    "trang": 288
+    "label": "Mua nhà, chọn chỗ ở"
    },
    {
     "key": "xuat_hanh",
-    "label": "Đi xa",
-    "trang": 289
+    "label": "Đi xa"
    },
    {
     "key": "hanh_nhan",
-    "label": "Người đi xa bao giờ về",
-    "trang": 289
+    "label": "Người đi xa bao giờ về"
    },
    {
     "key": "yet_kien",
-    "label": "Đi gặp ai đó",
-    "trang": 289
+    "label": "Đi gặp ai đó"
    },
    {
     "key": "that_vat",
-    "label": "Tìm đồ mất",
-    "trang": 289
+    "label": "Tìm đồ mất"
    },
    {
     "key": "quan_tung",
-    "label": "Kiện tụng",
-    "trang": 290
+    "label": "Kiện tụng"
    },
    {
     "key": "benh_tat",
-    "label": "Bệnh",
-    "trang": 289
+    "label": "Bệnh"
    },
    {
     "key": "sinh_san",
-    "label": "Sinh nở",
-    "trang": 288
+    "label": "Sinh nở"
    },
    {
     "key": "am_thuc",
-    "label": "Ăn uống, tiệc tùng",
-    "trang": 288
+    "label": "Ăn uống, tiệc tùng"
    },
    {
     "key": "thien_thoi",
-    "label": "Mưa nắng",
-    "trang": 287
+    "label": "Mưa nắng"
    },
    {
     "key": "phan_mo",
-    "label": "Mồ mả",
-    "trang": 290
+    "label": "Mồ mả"
    }
   ],
   "ung": [

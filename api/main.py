@@ -1785,9 +1785,9 @@ class ThanSoCastRequest(BaseModel):
     system: str = "pythagorean"  # 'pythagorean' | 'chaldean'
     include_chaldean: bool = True
     include_dong_phuong: bool = False
-    target_year: int | None = None
-    target_month: int | None = None
-    target_day: int | None = None
+    target_year: int | None = Field(default=None, ge=1900, le=2100)
+    target_month: int | None = Field(default=None, ge=1, le=12)
+    target_day: int | None = Field(default=None, ge=1, le=31)
     current_name: str | None = None
     name_order: str = "vn"  # 'vn' | 'western'
     as_of: str | None = None  # 'YYYY-MM-DD'
@@ -1814,6 +1814,22 @@ def than_so_cast(request: ThanSoCastRequest) -> dict[str, object]:
     from engine.than_so import cast_than_so
 
     birth_date = _require_iso_date(request.birth_date)
+    if request.target_day is not None:
+        import calendar as _cal
+        from datetime import date as _date_ts
+
+        if request.as_of is not None and str(request.as_of).strip():
+            as_of_dt = _date_ts.fromisoformat(_require_iso_date(request.as_of, "Ngày mốc"))
+        else:
+            as_of_dt = _date_ts.today()
+        chk_year = request.target_year if request.target_year is not None else as_of_dt.year
+        chk_month = request.target_month if request.target_month is not None else as_of_dt.month
+        max_day = _cal.monthrange(chk_year, chk_month)[1]
+        if request.target_day > max_day:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Ngày mục tiêu không hợp lệ (tháng {chk_month}/{chk_year} chỉ có {max_day} ngày).",
+            )
     try:
         return cast_than_so(
             name=request.name,
@@ -1845,7 +1861,7 @@ class ThanSoPdfRequest(BaseModel):
     birth_date: str
     current_name: str | None = None
     name_order: str = "vn"
-    target_year: int | None = None
+    target_year: int | None = Field(default=None, ge=1900, le=2100)
 
 
 @app.post("/api/than-so/report-pdf")
@@ -1885,7 +1901,7 @@ class ThanSoCompatRequest(BaseModel):
     name_order_a: str = "vn"
     name_order_b: str = "vn"
     relationship_type: str = "partner"  # spouse|partner|family|colleague|friend
-    target_year: int | None = None
+    target_year: int | None = Field(default=None, ge=1900, le=2100)
 
 
 @app.post("/api/than-so/compatibility")
@@ -6276,7 +6292,7 @@ class MaiHoaInterpretRequest(MaiHoaGieo):
 def yi_wiki_intents() -> dict:
     """Các loại việc và các điều nghe thấy mà sách Mai Hoa có kê, cho màn hình gieo quẻ."""
     from engine.yi_wiki.mai_hoa_sach import cac_ung, cac_viec
-    return {"status": "ok", "intents": [{"key": v["ma"], "label": v["ten"], "trang": v["trang"]} for v in cac_viec()],
+    return {"status": "ok", "intents": [{"key": v["ma"], "label": v["ten"]} for v in cac_viec()],
             "ung": [{"key": u["ma"], "nhom": u["nhom"], "label": u["ten"]} for u in cac_ung()]}
 
 
@@ -6520,7 +6536,7 @@ def yi_wiki_cau_chu() -> dict:
                 "trigger": "khi muốn phản ứng ngay",
                 "icon": "🌊",
                 "text": "Tâm bản tĩnh. Niệm khởi từ tĩnh. Tĩnh ba nhịp trước khi đáp.",
-                "source": "Mai Hoa Dịch Số trang 200",
+                "source": "Mai Hoa Dịch Số",
                 "principle": "Tâm pháp gieo quẻ — tĩnh là gốc",
             },
             {
@@ -6528,7 +6544,7 @@ def yi_wiki_cau_chu() -> dict:
                 "trigger": "khi không biết quyết gì",
                 "icon": "🪷",
                 "text": "Vạn vật bị ư ngã. Quẻ là gương, tâm là gốc.",
-                "source": "Ngoạn Pháp Mai Hoa trang 38",
+                "source": "Ngoạn Pháp Mai Hoa",
                 "principle": "Tiên Thiên Tâm Pháp — vạn vật trong ta",
             },
         ],

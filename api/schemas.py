@@ -3,7 +3,7 @@ from __future__ import annotations
 import unicodedata
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 def normalize_gender_nfc(v: object) -> object:
@@ -83,8 +83,8 @@ class LucHaoFeedbackRequest(BaseModel):
 
 class LienHoaCastRequest(BaseModel):
     question_text: str
-    number_right_hand: int
-    number_left_hand: int
+    number_right_hand: int = Field(..., ge=1, le=9999)
+    number_left_hand: int = Field(..., ge=1, le=9999)
     gender: Literal["nam", "nữ"] = "nam"
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
