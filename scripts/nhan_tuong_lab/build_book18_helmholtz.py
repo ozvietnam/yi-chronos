@@ -100,7 +100,7 @@ def main() -> int:
             "perfectly undisturbed, uniform sound",
             "Helmholtz mở đầu bằng ranh giới vật lý rất rõ: **âm thanh trong sáng** (giống giọng nói vững hơi) đến tai như một dòng đều đặn, không bị vỡ nhịp; còn **tạp âm** là dao động rối loạn, không chu kỳ. Khi soi chiếu với *Nhạc Ký* (ấn phẩm #17) và *Băng Giám ch.6*, độ “trong” của Thanh chính là tính đều đặn ổn định của luồng hơi — thứ hoàn toàn rèn được.",
             [
-                ("musical tone", "periodic motion", "Thanh thuần", "Âm thanh đều đặn nhờ dao động có chu kỳ ổn định"),
+                ("musical tone", "periodic motion", "Thanh trọc · 清濁", "Trong hay đục của âm thanh theo chu kỳ dao động"),
                 ("noise", "non-periodic", "Tạp âm", "Âm thô ráp, đứt quãng do dao động thiếu ổn định"),
                 ("uniform sound", "undisturbed", "Âm lực đều", "Độ vang liên tục, không rung giật hay hụt hơi"),
             ],
@@ -154,7 +154,7 @@ def main() -> int:
             "Part I · Larynx and Hoarseness",
             "When the mucous membrane of the larynx is affected with catarrh, the laryngoscope sometimes shows little flakes of mucus in the glottis. When these are too great they disturb the motion of the vibrating chords and make them irregular, causing the tone to become unequal, jarring, or hoarse.",
             "little flakes of mucus in the glottis",
-            "Bằng chứng phản biện định mệnh thẳng thắn nhất thế kỷ XIX: **giọng khàn, đứt quãng hay thô ráp** thường chỉ do niêm mạc thanh quản khô, viêm nhẹ, thiếu ngủ hoặc nói nhiều — làm rung động dây thanh mất đều tạm thời. Nếu ai nghe tiếng khàn rồi phán vận hạn xấu thì hoàn toàn trái cả khoa học lẫn tinh thần *Nhạc Ký*.",
+            "Bằng chứng phản biện định mệnh thẳng thắn nhất thế kỷ XIX: **giọng khàn, đứt quãng hay thô ráp** thường chỉ do niêm mạc thanh quản khô, viêm nhẹ, thiếu ngủ hoặc nói nhiều — làm rung động dây thanh mất đều tạm thời. Nếu ai nghe tiếng khàn rồi phán vận hạn xấu thì hoàn toàn trái cả khoa học lẫn tinh thần *Nhạc Ký* — cũng như **Khí sắc** (氣色), thanh âm biến đổi theo thể trạng từng ngày.",
             [
                 ("larynx", "voice box", "Thanh quản", "Cơ quan chứa dây thanh, rất nhạy với giấc ngủ và độ ẩm"),
                 ("glottis", "vocal slit", "Thanh môn", "Khe giữa hai dây thanh điều tiết luồng hơi"),

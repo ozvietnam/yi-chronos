@@ -14,7 +14,7 @@
 
 | Thuật ngữ gốc | Bình giải gốc | Hán Việt / Đối chiếu | Giải nghĩa hiện đại |
 | --- | --- | --- | --- |
-| musical tone | periodic motion | Thanh thuần | Âm thanh đều đặn nhờ dao động có chu kỳ ổn định |
+| musical tone | periodic motion | Thanh trọc · 清濁 | Trong hay đục của âm thanh theo chu kỳ dao động |
 | noise | non-periodic | Tạp âm | Âm thô ráp, đứt quãng do dao động thiếu ổn định |
 | uniform sound | undisturbed | Âm lực đều | Độ vang liên tục, không rung giật hay hụt hơi |
 
@@ -80,7 +80,7 @@
 
 > When the mucous membrane of the larynx is affected with catarrh, the laryngoscope sometimes shows little flakes of mucus in the glottis. When these are too great they disturb the motion of the vibrating chords and make them irregular, causing the tone to become unequal, jarring, or hoarse.
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Bằng chứng phản biện định mệnh thẳng thắn nhất thế kỷ XIX: **giọng khàn, đứt quãng hay thô ráp** thường chỉ do niêm mạc thanh quản khô, viêm nhẹ, thiếu ngủ hoặc nói nhiều — làm rung động dây thanh mất đều tạm thời. Nếu ai nghe tiếng khàn rồi phán vận hạn xấu thì hoàn toàn trái cả khoa học lẫn tinh thần *Nhạc Ký*.
+**Dẫn đọc & Dịch ý tiếng Việt:** Bằng chứng phản biện định mệnh thẳng thắn nhất thế kỷ XIX: **giọng khàn, đứt quãng hay thô ráp** thường chỉ do niêm mạc thanh quản khô, viêm nhẹ, thiếu ngủ hoặc nói nhiều — làm rung động dây thanh mất đều tạm thời. Nếu ai nghe tiếng khàn rồi phán vận hạn xấu thì hoàn toàn trái cả khoa học lẫn tinh thần *Nhạc Ký* — cũng như **Khí sắc** (氣色), thanh âm biến đổi theo thể trạng từng ngày.
 
 **Từ điển 4 cột**
 
