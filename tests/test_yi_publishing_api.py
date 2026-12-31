@@ -352,3 +352,40 @@ def test_cancel_job_endpoint(isolated_api: TestClient):
         isolated_api, j["job_id"], target=("cancelled", "done"), timeout=5
     )
     assert final["status"] == "cancelled"
+
+
+def test_auto_batch_passes_request_to_auto_translate(isolated_api: TestClient, monkeypatch):
+    """Đảm bảo yi_publishing_auto_batch truyền đủ tham số request (chống TypeError ở dòng 8125/8181)."""
+    from fastapi import Request
+
+    from api import main as api_main
+
+    seen: list[tuple[int, bool]] = []
+
+    def fake_translate(book_id: str, page_num: int, req, request: Request) -> dict:
+        assert isinstance(request, Request)
+        seen.append((page_num, req.overwrite))
+        if not req.overwrite:
+            return {
+                "status": "ok",
+                "provider": "free-chain",
+                "total_lines_attempted": 2,
+                "total_lines_translated": 2,
+                "quality": {"error_count": 1, "warn_count": 0, "fit_score": 50.0},
+            }
+        return {
+            "status": "ok",
+            "provider": "deepseek-native",
+            "total_lines_attempted": 2,
+            "total_lines_translated": 2,
+            "quality": {"error_count": 0, "warn_count": 0, "fit_score": 100.0},
+        }
+
+    monkeypatch.setattr(api_main, "yi_publishing_auto_translate_page", fake_translate)
+    r = isolated_api.post(
+        "/api/yi-publishing/books/demo/auto-batch",
+        json={"start_page": 1, "end_page": 1, "allow_paid_fallback": True, "delay_seconds": 0},
+    )
+    assert r.status_code == 200, r.text
+    assert seen == [(1, False), (1, True)]
+    assert r.json()["status"] == "ok"
