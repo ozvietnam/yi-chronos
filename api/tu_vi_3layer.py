@@ -617,7 +617,7 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
     except Exception:
-        logger.exception("phuc_duc_no_boc: lỗi lập lá số")
+        logger.exception("cung_sau: lỗi lập lá số")
         return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls = base["la_so_input"]
     return {"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)}
@@ -642,7 +642,7 @@ async def duyen_ca_nhan_endpoint(inp: DuyenInput) -> dict:
         base = await render_from_birth(BirthInput(
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g, tu_hoa_phai=inp.tu_hoa_phai))
     except Exception:
-        logger.exception("cung_sau: lỗi lập lá số")
+        logger.exception("duyen: lỗi lập lá số")
         return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls = base["la_so_input"]
     by = ls.get("birth_year") or int(inp.birth[:4])
@@ -680,7 +680,7 @@ async def gia_dao(inp: GiaDaoInput) -> dict:
         b1 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth1, timezone=inp.mui1, gender=g1, tu_hoa_phai=inp.tu_hoa_phai))
         b2 = await render_from_birth(BirthInput(birth_datetime_local=inp.birth2, timezone=inp.mui2, gender=g2, tu_hoa_phai=inp.tu_hoa_phai))
     except Exception:
-        logger.exception("tuong_tac_gia_dinh: lỗi lập lá số")
+        logger.exception("gia_dao: lỗi lập lá số")
         return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     ls1, ls2 = b1["la_so_input"], b2["la_so_input"]
     nam_xem = datetime.now().year
@@ -712,7 +712,7 @@ async def dat_ten(inp: DatTenInput) -> dict:
     try:
         pillars = extract_tu_tru(inp.birth_con, inp.timezone)
     except Exception:
-        logger.exception("dat_ten_con: lỗi lập Bát Tự bé")
+        logger.exception("dat_ten: lỗi lập Bát Tự bé")
         return {"error": "Không lập được Bát Tự cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
     return dat_ten_con(pillars)
 
@@ -757,7 +757,7 @@ async def luan_con(inp: LuanConInput) -> dict:
         child_ls = base["la_so_input"]
         child_pillars = extract_tu_tru(inp.birth_con, inp.timezone)
     except Exception:
-        logger.exception("hop_con_cha_me: lỗi lập lá số bé")
+        logger.exception("luan_con: lỗi lập lá số bé")
         return {"error": "Không lập được lá số cho bé, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     parents = []
@@ -826,7 +826,7 @@ async def _so_sanh_duyen_core(inp: SoSanhInput) -> dict:
     try:
         mls, mp, mq = await _prep(inp.me)
     except Exception:
-        logger.exception("chon_nguoi: lỗi lập lá số của bạn")
+        logger.exception("so_sanh_duyen: lỗi lập lá số của bạn")
         return {"error": "Không lập được lá số của bạn, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
 
     ket_qua = []
