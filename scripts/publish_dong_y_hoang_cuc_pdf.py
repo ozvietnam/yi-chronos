@@ -142,16 +142,19 @@ def _clean_reader_pass(md: str) -> str:
         for src_tok, dst_tok in (
             ("; khóa chặt `Iron Rule #8/#9`", ""),
             (" + `Iron Rule #8/#9`", ""),
-            ("`ngu_van_luc_khi.cross_dm_element`", "phép đối chiếu hành Ngũ Vận Lục Khí"),
-            ("`bat_tu/suc_khoe.tang_phu_warnings`", "cảnh báo tạng phủ Bát Tự"),
-            ("`cau_noi_suc_khoe.py`", "bộ nối sức khỏe Đông Y"),
-            ("`hoang_cuc/nam_que.py` vs `khoi_so.year_que_method`", "hai phép tính quẻ năm Hoàng Cực"),
+            ("`ngu_van_luc_khi.cross_dm_element`", "Đối chiếu hành Ngũ Vận Lục Khí"),
+            ("`bat_tu/suc_khoe.tang_phu_warnings`", "Cảnh báo tạng phủ Bát Tự"),
+            ("`cau_noi_suc_khoe.py`", "Bộ nối sức khỏe Đông Y"),
+            ("`hoang_cuc/nam_que.py` vs `khoi_so.year_que_method`", "Hai phép tính quẻ năm Hoàng Cực"),
             ("`khoi_so.year_que_method`", "phép lồng thế Hoàng Cực"),
-            ("`than_so/method_audit.py`", "bộ kiểm phương pháp Thần Số"),
+            ("`than_so/method_audit.py`", "Bộ kiểm phương pháp Thần Số"),
+            ("của hàm `engine/dong_y/am_duong_can_bang.py`", "của bộ cân bằng Âm Dương"),
+            ("Hàm `evaluate_am_duong_can_bang(...)`", "Bộ cân bằng Âm Dương"),
             ("`evaluate_am_duong_can_bang(...)`", "bộ cân bằng Âm Dương"),
-            ("`engine/dong_y/am_duong_can_bang.py:46`", "chú thích mã nguồn cũ"),
+            ("`engine/dong_y/am_duong_can_bang.py:46`", "chú thích cũ"),
             ("`engine/dong_y/am_duong_can_bang.py:94`", "quy tắc ngưỡng cũ"),
             ("`engine/dong_y/am_duong_can_bang.py`", "bộ cân bằng Âm Dương"),
+            ("Tư Thiên ↔ Tại Tuyền", "Tư Thiên đối Tại Tuyền"),
             (" (`ignores_heavenly_stems = true`)", ""),
             ("`ignores_heavenly_stems = true`", "bỏ qua 4 Thiên Can"),
             (" (`hoa_giap_same_parity_of_60 = 60`)", ""),
@@ -173,6 +176,7 @@ def _clean_reader_pass(md: str) -> str:
             ("`cross_dm_element`", "phép đối chiếu hành Ngũ Vận"),
             ("`suc_khoe`", "sức khỏe Bát Tự"),
             ("`batTuMau`", "dữ liệu mẫu giao diện"),
+            ("**`karmic_debt`", "**Nợ nghiệp"),
             ("`karmic_debt`", "nợ nghiệp"),
             ("`digit_string`", "cộng chuỗi chữ số"),
             ("`unit_sum`", "cộng gộp đơn vị"),
@@ -208,7 +212,16 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("chú thích chú thích", "chú thích")
         ln = ln.replace("mã chạy tại phép tính", "mã chạy thực tế")
         ln = ln.replace("chú thích mã nguồn cũ:", "chú thích cũ:")
+        ln = ln.replace("Lưu ý lệch chú thích mã nguồn: chú thích cũ ghi", "Lưu ý chú thích cũ ghi")
+        ln = ln.replace("bảng bảng ", "bảng ")
+        ln = ln.replace("hàm bộ cân bằng", "bộ cân bằng")
+        ln = ln.replace("Hàm bộ cân bằng", "Bộ cân bằng")
+        ln = ln.replace("hệ phép bảng phẳng", "hai phép bảng phẳng")
         ln = ln.replace("phép lồng thế (phép lồng thế)", "phép lồng thế")
+        ln = ln.replace("Hệ Quả Chẵn–Lẻ tỷ lệ Âm/Dương:", "Hệ Quả Chẵn–Lẻ Tỷ Lệ Âm/Dương:")
+        ln = ln.replace("Độ lệch âm–dương", "Độ lệch âm–dương")
+        ln = ln.replace("| độ lệch âm–dương |", "| Độ lệch âm–dương |")
+        ln = ln.replace("↔", " đối ")
         ln = ln.replace("ĐÃ DIỆT:", "Đã khắc phục:")
         ln = ln.replace("ĐÃ SỬA:", "Đã sửa:")
         ln = ln.replace(" :", ":")
