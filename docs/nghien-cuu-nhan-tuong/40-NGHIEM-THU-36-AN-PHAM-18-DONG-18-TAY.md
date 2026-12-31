@@ -12,7 +12,7 @@
 | Tổng chương chuyên khảo | 233 | **269** | +36 chương |
 | Cặp đối chiếu Đông–Tây | 15 | **18** (`EastWestBridgeCard.vue`) | +3 cặp |
 | Câu tự kiểm nhanh (`MythCheckQuiz.vue`) | 20 (`2×10`) | **26 (`2×13`, nút chạm `44px`)** | +6 câu |
-| Tổng PDF nhúng tường minh trong `Dockerfile` | 91 | **95** (gồm sẵn **#37**) | +4 PDF |
+| Tổng PDF nhúng tường minh trong `Dockerfile` | 89 | **95** (gồm sẵn **#37**) | +6 PDF |
 
 - **Đã xác minh trực tuyến sớm (`https://kinhdich.online`):** **`34` PDF khớp từng byte** (`30/30` bộ cũ = `13.735.586 B` cùng `#31` *Tuân Tử* `336.567 B`, `#32` *Carpenter 1881* `197.275 B`, `#33` *Hoài Nam Tử* `318.524 B`, `#35` *Trung Dung* `313.932 B`). Bộ `#34`, `#36`, `#37` cùng gói nối `36/36` sẽ lên sống ở lượt triển khai kế tiếp.
 
