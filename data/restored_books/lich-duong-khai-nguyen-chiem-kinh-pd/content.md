@@ -8,7 +8,7 @@
 
 Trong kho tàng thuật số và khoa học cổ điển Á Đông, **Đường Khai Nguyên Chiêm Kinh** giữ vị thế độc tôn về **cả cổ sử thiên văn Trung Hoa lẫn cầu nối toán – thiên văn Ấn Độ**:
 
-- **Huyền thoại phát lộ năm Vạn Lịch Đinh Tỵ (1617):** Trong lời bạt cuối sách, đạo sĩ **Ấp Nguyên Đạo Nhân Trịnh Nhất Hi** *(đời Minh)* ghi lại sự kiện lạ: sau hàng trăm năm tưởng đã thất truyền gần hết, bộ kỳ thư 120 quyển này bỗng xuất hiện ngay **trong bụng một pho tượng Phật cổ** khi người ta tu sửa tượng! Chư Nho triều Minh và Thanh nhận ra đây chính là kho cổ thư mà Thái Sử nhà Đường **Cù Đàm Tất Đạt** *(dòng dõi thiên văn gia gốc Ấn Độ định cư tại Trường An suốt bốn đời)* đã tập hợp theo chiếu chỉ của Đường Huyền Tông.
+- **Huyền thoại phát lộ năm Vạn Lịch Đinh Tỵ (1617):** Trong lời tựa cuối mục lục, đạo sĩ **Ấp Nguyên Đạo Nhân** *(người em được anh là Minh Triết ghi lời thuật lại)* phát hiện trọn bộ kỳ thư 120 quyển này ngay **trong bụng một pho tượng Phật cổ** khi thếp vàng sửa tượng; sau đó **Trương Nhất Hy** *(tự Chất Tiên Phủ, người Cổ Tuyên)* chép lại tại Vu Giang vào năm Mậu Tý và viết lời thức. Chư Nho triều Minh và Thanh nhận ra đây chính là kho cổ thư mà Thái Sử nhà Đường **Cù Đàm Tất Đạt** *(dòng dõi thiên văn gia gốc Ấn Độ định cư tại Trường An suốt bốn đời)* đã tập hợp theo chiếu chỉ của Đường Huyền Tông.
 - **Giám định của Khâm Định Tứ Khố Toàn Thư (Quyển Đề Yếu):** Các sử quan **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** đối chiếu *Đường Thư · Nghệ Văn Chí* thấy bản gốc Cù Đàm Tất Đạt là **110 quyển**, phần **Quyển 111–120** về sau người đời ghép tiếp để đủ **120 quyển**, song toàn thư vẫn bảo tồn ba báu vật không bộ sách nào khác có đủ:
 - **Bảo tồn 70–80 phần trăm toàn bộ 81 thiên Vĩ Thư cổ** *(Dịch Vĩ · Thư Vĩ · Thi Vĩ · Lễ Vĩ · Xuân Thu Vĩ · Hiếu Kinh Vĩ · Hà Đồ · Lạc Thư)* đã bị đốt sạch từ đời Tùy Đường!
 - **Bảo toàn nguyên văn hai bộ đại lịch đời Đường:** Trọn bộ **Lân Đức Lịch** (của Lý Thuần Phong) ở **Quyển 103** và **bản dịch Hán duy nhất còn lại của bộ Thiên Trúc Cửu Chấp Lịch Kinh** *(do chính Cù Đàm Tất Đạt dịch năm Khai Nguyên thứ 6 — 718)* ở **Quyển 104**, cùng bảng hằng số hơn **30 bộ lịch cổ kim** từ Hoàng Đế tới nhà Đường ở **Quyển 105**!
@@ -20,7 +20,7 @@ Trong kho tàng thuật số và khoa học cổ điển Á Đông, **Đường 
 | **Quyển 1–2** | *Thiên Thể Hồn Tông · Luận Thiên* | So sánh **Lục Gia Vũ Trụ Luận**, hình học **Vương Phiên · Tổ Hằng · Lưu Trác · Lương Vũ Đế** |
 | **Quyển 3–4** | *Thiên Chiếm · Địa Chiếm* | Vũ trụ luận **Bàn Cổ 18.000 năm**, các điềm Trời/Đất từ **Kinh Phòng · Hà Đồ · Hồng Phạm · Thái Huyền** |
 | **Quyển 5–10** | *Nhật Chiếm* *(6 quyển)* | Tên hiệu, hành độ, **Thổ Khuê Dương Thành**, nhật thực, nhật vựng, nhật biến 5 sắc |
-| **Quyển 11–17** | *Nguyệt Chiếm* *(7 quyển)* | Tốc độ **13° 25,5/67 ngày**, **Thiệu / Trắc Nặc**, Bạch Đạo · Cửu Đạo, nguyệt thực & nguyệt phạm 28 Tú |
+| **Quyển 11–17** | *Nguyệt Chiếm* *(7 quyển)* | Tốc độ **13° 25,5/67 ngày**, **Thiểu/Thiệu & Trắc Nặc**, Bạch Đạo · Cửu Đạo, nguyệt thực & nguyệt phạm 28 Tú |
 | **Quyển 18–63** | *Ngũ Tinh & 28 Tú & Tam Viên* *(46 quyển)* | Tuế · Huỳnh Hoặc · Trấn · Thái Bạch · Thần Tinh, **Ngũ Trọng Thủ**, trung ngoại quan & Nhị Thập Bát Tú |
 | **Quyển 64–90** | *Phân Dã · Tinh Biến · Vân Khí* | Đối chiếu **5 hệ 12 Thứ Phân Dã**, **Giao Chỉ · Cửu Chân · Nhật Nam**, Thụy/Yêu/Khách/Lưu tinh |
 | **Quyển 91–102** | *Phong Chiếm · Vũ Trạch · Bát Trận* | **Phong Hầu Lý Thuần Phong**, Can/Chi Hình Đức Mộ, **Ngũ Âm Lục Thuộc Na-Giáp**, sấm mưa sương giá |
@@ -33,7 +33,7 @@ Trong kho tàng thuật số và khoa học cổ điển Á Đông, **Đường 
 
 ## Quyển 1–2 (Phần 1) · Lục Gia Vũ Trụ Luận, Trương Hành «Linh Hiến» & Số Pi Của Vương Phiên – Tổ Hằng
 
-Hai quyển mở đầu **Khai Nguyên Chiêm Kinh** là **tổng tập thiên văn học lý thuyết Lục Triều – Tùy Đường** quý báu nhất còn sót lại, đặt lên bàn cân các học thuyết **Hồn Thiên · Cái Thiên · Tuyên Dạ · Hiên Thiên · An Thiên · Khung Thiên**:
+Hai quyển mở đầu **Khai Nguyên Chiêm Kinh** là **tổng tập thiên văn học lý thuyết Lục Triều – Tùy Đường** quý báu nhất còn sót lại, đặt lên bàn cân các học thuyết **Hồn Thiên · Cái Thiên · Tuyên Dạ · Hân Thiên · An Thiên · Khung Thiên**:
 
 - **Hồn Thiên đối chiếu Cái Thiên & Tuyên Dạ:**
 - **Cái Thiên** *(Chu Bễ Toán Kinh)* ví Trời như *xe lọng tròn (viên cái)* và Đất như *chậu úp (phúc bàn)* đều giữa cao ngoài thấp, nhật nguyệt không lặn xuống đất mà chỉ xoay xa gần; **Dương Hùng** lập luận nếu dựng **thủy chuẩn trên đỉnh núi cao** nhìn xuống vẫn thấy Mặt Trời mọc **bên dưới đường thăng bằng**, khiến thuyết Cái Thiên phá sản!
@@ -62,7 +62,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 - **Lương Vũ Đế** phản biện tinh tế: **Ngũ Tinh** có khoảng cách thay đổi quanh Mặt Trời mà không khuyết như Trăng chứng tỏ Thái Âm và Tinh Tú vốn có ánh sáng dịu riêng khác Mặt Trời; đồng thời **Lưu Trí** khẳng định *Hỏa ngoại chiếu · Thủy nội cảnh*, lúc hòa thuận thì trăng giao điểm chẳng ăn mất Mặt Trời.
 - **2. Luận Văn Lịch Sử Của Lưu Trác (Hoàng Cực Lịch · Thời Tùy) & Bằng Chứng «Giao · Ái Chi Châu Biểu Bắc Vô Cảnh»:**
 - Trong bản dâng **Hoàng Cực Lịch** (năm 600–604), đại toán gia **Lưu Trác** kịch liệt bác bỏ tín điều cổ điển *một tấc bóng khuê chênh 1.000 dặm* *(Chu Lễ · Trương Hành · Trịnh Huyền)* bằng cứ liệu thực nghiệm trực tiếp tại miền Bắc Việt Nam:
-> **Thậm chí ngày nay tại các châu Giao và Ái (Giao Chỉ · Ái Châu), phía Bắc cột biểu chẳng còn bóng! Đếm đường đi đâu tới một vạn năm ngàn dặm; đi quá về Nam khỏi vùng Mặt Trời trên đỉnh đầu — rõ ràng mỗi tấc bóng ứng một ngàn dặm không phải sai số thật!**
+> **Thậm chí ngày nay tại các châu Giao và Ái (Giao Chỉ · Ái Châu), phía Bắc cột biểu chẳng còn bóng! Đếm đường đi tính chẳng tới một vạn dặm (10.000 dặm); đi quá về Nam khỏi vùng Mặt Trời trên đỉnh đầu — rõ ràng mỗi tấc bóng ứng một ngàn dặm không phải sai số thật!**
 - Từ phát hiện tại **Giao Châu · Ái Châu** này, Lưu Trác kiến nghị triều đình cử thợ thủy công và nhà toán học căng dây đo chuẩn mấy trăm dặm vùng đồng bằng Hà Nam Bắc, đồng bộ đồng hồ nước ở hai tiết Chí – Phân để tìm tỷ lệ cong Trái Đất chân xác *(nhưng bị triều Tùy bỏ qua không dùng — cho tới 120 năm sau mới được Tăng Nhất Hành và Nam Cung Thuyết thực hiện vào năm Khai Nguyên 12–13!)*.
 - **3. Vũ Trụ Quan Phật – Nho Dung Hợp Của Lương Vũ Đế & Trường Phái Ngũ Đạo Của Trương Đông:** Lương Vũ Đế dẫn tích **Kim Cương Sơn (Thiết Vi Sơn)** ngoài Tứ Đại Hải và **Hắc Sơn** phía Bắc che ánh nắng mùa Đông, sai Học sĩ Thượng Lâm Quán **Ngu Kịch · Nghê Huy Nhân** tính đúng góc mọc lặn Mặt Trời *(Xuân Thu Phân Mão/Dậu ±15°, Đông Chí lấn Thìn 9°, Hạ Chí lấn Dần 9°)*; còn **Trương Đông** làm sáng tỏ **Nhật hữu Tam Đạo** *(trong · giữa · ngoài Hoàng Đạo)* và **Nguyệt hữu Cửu Hành** *(Thanh 2 Đông · Xích 2 Nam · Bạch 2 Tây · Hắc 2 Bắc + Hoàng Đạo)*.
 
@@ -76,10 +76,10 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 
 - **Từ Chỉnh · Tam Ngũ Lịch Kỷ — Khởi Nguyên 18.000 Năm Của Bàn Cổ (Quyển 3):**
 - Trước khi Trời Đất tách bạch còn là hỗn độn như trứng gà, **Bàn Cổ** sinh ở trong đó **18.000 năm**. Mỗi ngày Bàn Cổ **biến hóa chín lần**, thần linh hơn Trời và thánh trí hơn Đất: **Trời mỗi ngày cao thêm 1 trượng, Đất mỗi ngày dày thêm 1 trượng, Bàn Cổ mỗi ngày lớn thêm 1 trượng** — trải đủ **18.000 năm** thì Trời cao tột cùng, Đất sâu tột cùng, Bàn Cổ lớn tột cùng, sau mới có Tam Hoàng!
-- Phối **Chín Trời** *(Thái Huyền): Trung · Tiện · Tòng · Canh · Túy · Khuếch · Hàm · Trầm · Thành*; và **Chín Phương Sao** *(Khảo Linh Diệu): Trung Ương Câu Thiên (Giác Kháng Đê) · Đông Thương Thiên (Phòng Tâm Vĩ) · Đông Bắc Biến Thiên (Cơ Đẩu Ngưu) · Bắc Huyền Thiên (Nữ Hư Nguy Thất) · Tây Bắc U Thiên (Bích Khuê Lâu) · Tây Hạo Thiên (Vị Mão Tất) · Tây Nam Chu Thiên (Chủy Sâm Tỉnh) · Nam Viêm Thiên (Quỷ Liễu Tinh) · Đông Nam Dương Thiên (Trương Dực Chẩn)*.
+- Phối **Chín Trời** *(Thái Huyền): Trung · Tiện · Thuận · Canh · Túy · Khuếch · Hàm · Trầm · Thành*; và **Chín Phương Sao** *(Khảo Linh Diệu): Trung Ương Câu Thiên (Giác Kháng Đê) · Đông Thương Thiên (Phòng Tâm Vĩ) · Đông Bắc Biến Thiên (Cơ Đẩu Ngưu) · Bắc Huyền Thiên (Nữ Hư Nguy Thất) · Tây Bắc U Thiên (Bích Khuê Lâu) · Tây Hạo Thiên (Vị Mão Tất) · Tây Nam Chu Thiên (Chủy Sâm Tỉnh) · Nam Viêm Thiên (Quỷ Liễu Tinh) · Đông Nam Dương Thiên (Trương Dực Chẩn)*.
 - **Tổng Hợp Thiên Chiếm (Quyển 3) & Địa Chiếm (Quyển 4):**
-- **Quyển 3:** Phân tích điềm báo qua *Thiên Liệt · Thiên Minh* *(gồm án sử năm Ý Hy nguyên niên nhà Tấn)*, *Mưa Cầm Thú · Mưa Trùng Cá Ba Ba · Mưa Xương Thịt Mỡ · Mưa Tước Tích (Cam Lộ trắng / Tước Tích vàng) · Mưa Thủy Ngân · Mưa Huyết (Kinh Phòng · Sử Ký Tần Hiến Công 18 năm mưa vàng) · Mưa Lông Vũ · Mưa Kim Thiết Tiền · Mưa Đá Nước Đá · Mưa Đất Tro · Mưa Ngũ Cốc Thảo Mộc · Mưa Mực · Mưa Lửa*.
-- **Quyển 4 (Địa Chiếm):** Nêu kích thước Địa đại cổ điển *(Hà Đồ Quát Địa Tượng 3.600 trục; Lã Thị Xuân Thu bốn bể dài rộng 597.000 × 1.000; Hoài Nam Tử Đại Chương – Thụ Hợi đo 233.500 dặm 75 bước)*; giải **Địa Động** bằng nguyên lý **Quốc Ngữ — Bá Dương Phủ giải Tam Xuyên Chấn năm Chu U Vương thứ 2** *(dương phục dưới âm, âm ép không bốc lên nổi nên nguồn sông tắc, núi sụp, mất nước không quá 10 năm)*, kèm **Địa Tích · Địa Hãm · Địa Nhiên · Địa Minh · Địa Sinh Mao · Địa Ẩu Huyết · Địa Xuất Quang · Địa Tự Xuất Tuyền · Địa Tự Trường · Địa Sinh Thạch Cốc**.
+- **Quyển 3:** Phân tích điềm báo qua *Thiên Liệt · Thiên Minh* *(gồm án sử năm Nghĩa Hy nguyên niên nhà Tấn)*, *Mưa Cầm Thú · Mưa Trùng Cá Ba Ba · Mưa Xương Thịt Mỡ · Mưa Tước Tích (Cam Lộ trắng / Tước Tích vàng) · Mưa Thủy Ngân · Mưa Huyết (Kinh Phòng · Sử Ký Tần Hiến Công 18 năm mưa vàng) · Mưa Lông Vũ · Mưa Kim Thiết Tiền · Mưa Đá Nước Đá · Mưa Đất Tro · Mưa Ngũ Cốc Thảo Mộc · Mưa Mực · Mưa Lửa*.
+- **Quyển 4 (Địa Chiếm):** Nêu kích thước Địa đại cổ điển *(Hà Đồ Quát Địa Tượng 3.600 trục; Lã Thị Xuân Thu bốn bể Đông Tây dài rộng 597.000 dặm, Nam Bắc cũng 597.000 dặm; Hoài Nam Tử Đại Chương – Thụ Hợi đo 233.500 dặm 75 bước)*; giải **Địa Động** bằng nguyên lý **Quốc Ngữ — Bá Dương Phủ giải Tam Xuyên Chấn năm Chu U Vương thứ 2** *(dương phục dưới âm, âm ép không bốc lên nổi nên nguồn sông tắc, núi sụp, mất nước không quá 10 năm)*, kèm **Địa Tích · Địa Hãm · Địa Nhiên · Địa Minh · Địa Sinh Mao · Địa Ẩu Huyết · Địa Xuất Quang · Địa Tự Xuất Tuyền · Địa Tự Trường · Địa Sinh Thạch Cốc**.
 
 ---
 
@@ -93,7 +93,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 - Dẫn *Trương Hành Linh Hiến* *(hỏa ngoại chiếu)*, *Hà Đồ*, *Lạc Thư* *(Đường hoàng đạo qua 28 Tú từ Ngưu tới Đẩu)*, *Hoài Nam Tử* *(4 tháng Tý Ngọ Mão Dậu = Nhị Thằng · Sửu Dần Thìn Tỵ Mùi Thân Tuất Hợi = Tứ Câu · Đông Bắc Báo Đức Chi Duy)*.
 - Dẫn *Nam Việt Chí*: **Tại vùng cực Nam, đứng biểu tháng Năm nhìn thấy bóng ngả ngược về phía Nam**, khớp với quan sát **Dương Thành** bóng Hạ Chí đúng **1 thước 5 tấc** trên biểu **8 thước**.
 - **Quyển 11 (Nguyệt Chiếm Một) — Hằng Số Lân Đức Lịch Của Mặt Trăng:**
-- Khác với giá trị thập phân đời Tống (13,37°), **Quyển 11 Khai Nguyên Chiêm Kinh** lưu nguyên văn phân số của **Lân Đức Lịch**: tốc độ bình quân Mặt Trăng là **13 độ 25,5/67 mỗi ngày**, chu kỳ cận điểm **27 ngày 743/1.340**, và tháng giao hội **Hợp Sóc = 29 ngày 711/1.340** *(Tổng Pháp 1.340 — chuẩn gần 29,530597 ngày!)*, một năm thường đi 13 vòng, năm nhuận đi 14 vòng quanh Trời; định nghĩa rành mạch **Thiệu** *(mảnh trăng cuối tháng thấy sớm phương Tây)* và **Trắc Nặc** *(trăng đầu tháng sớm hiện phương Đông)*.
+- Khác với giá trị thập phân đời Tống (13,37°), **Quyển 11 Khai Nguyên Chiêm Kinh** lưu nguyên văn phân số của **Lân Đức Lịch**: tốc độ bình quân Mặt Trăng là **13 độ 25,5/67 mỗi ngày**, chu kỳ cận điểm **27 ngày 743/1.340**, và tháng giao hội **Hợp Sóc = 29 ngày 711/1.340** *(Tổng Pháp 1.340 — chuẩn gần 29,530597 ngày!)*, một năm thường đi 13 vòng, năm nhuận đi 14 vòng quanh Trời; định nghĩa rành mạch **Thiểu/Thiệu** *(chữ Nguyệt ghép Thiệu, mảnh trăng cuối tháng thấy sớm phương Tây)* và **Trắc Nặc** *(trăng đầu tháng sớm hiện phương Đông)*.
 - **Quyển 18–19 (Ngũ Tinh Một & Hai) — «Ngũ Trọng Thủ» & Ngũ Tinh Tụ Hội:**
 - Đặt ngưỡng **7 tấc** để luận phạm *(nguy trong 20–60 ngày nếu lưu thủ không đi)*.
 - Phân giải quy luật **Ngũ Tinh nhập 28 Tú cùng Hành (Ngũ Trọng Thủ & Tương Sinh / Tương Khắc)** theo **Vu Hàm**:
@@ -114,26 +114,26 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 
 ## Quyển 64 · Đối Chiếu 5 Hệ «12 Thứ Phân Dã» Cổ & Địa Danh Việt Nam (Giao Chỉ · Cửu Chân · Nhật Nam)
 
-**Quyển 64** *(Phân Dã Lược Lệ)* có tầm quan trọng đặc biệt đối với người nghiên cứu Việt Nam cổ sử và Thuật Số Phương Đông: thay vì chép theo một bản duy nhất, **Cù Đàm Tất Đạt** đặt cạnh nhau **năm bản Phân Dã cổ điển** *(Hoàng Phủ Mật Đế Vương Thế Kỷ · Hán Thư Đình Kiên/Lưu Hướng · Phí Trực · Thái Ung Nguyệt Lệnh · Vị Ương Cảnh Sơ)*, đồng thời chỉ định rõ **ba quận Giao Chỉ · Cửu Chân · Nhật Nam**!
+**Quyển 64** *(Phân Dã Lược Lệ)* có tầm quan trọng đặc biệt đối với người nghiên cứu Việt Nam cổ sử và Thuật Số Phương Đông: ở chính văn mô tả khoảng độ 12 Thứ *(tương ứng với hệ Hán Thư của Ban Cố, tự Mạnh Kiên)*, **Cù Đàm Tất Đạt** chú dẫn song song khoảng độ của **Phí Trực** *(Chu Dịch Phân Dã)* và **Thái Ung** *(Nguyệt Lệnh Chương Cú)*, kèm biệt danh của **Hoàng Phủ Mật** *(Đế Vương Thế Kỷ)* cùng phạm vi châu quận trong **Vị Ương Phân Dã**, đồng thời chỉ định rõ **ba quận Giao Chỉ · Cửu Chân · Nhật Nam**!
 
-- **Bảng Đối Chiếu 5 Trường Phái Khởi Điểm 12 Thứ (Quyển 64):**
+- **Bảng Đối Chiếu 3 Hệ Khoảng Độ & Địa Giới 12 Thứ (Quyển 64):**
 
-| Thứ & Địa Chi | Đế Vương Thế Kỷ *(Hoàng Phủ Mật)* | Hán Thư *(Đình Kiên / Lưu Hướng)* | Phí Trực *(Hán)* | Thái Ung *(Nguyệt Lệnh)* | Vị Ương *(Cảnh Sơ · Tam Quốc)* | Nước & Châu Chủ *(Có Việt Nam Cổ)* |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tinh Kỷ** *(Sửu)* | **Đẩu 11° → Nữ 7°** | Đẩu 12° → Tu Nữ 7° | Đẩu 10° → Nữ 5° | Đẩu 6° → Tu Nữ 2° | Đẩu 12° → Nữ 7° | **Ngô Việt · Dương Châu (Giao Chỉ · Cửu Chân · Nhật Nam)** |
-| **Huyền Hiêu** *(Tý)* | **Nữ 7° → Nguy 15°** | Nữ 8° → Nguy 15° | Nữ 6° → Nguy 12° | Nữ 2° → Nguy 10° | Nữ 7° → Nguy 16° | **Tề · Thanh Châu** |
-| **Tư Tý** *(Hợi)* | **Nguy 16° → Khuê 4°** | Nguy 16° → Khuê 4° | Nguy 14° → Lâu | Nguy 10° → Bích 8° | Nguy 16° → Khuê 4° | **Vệ · Tinh Châu** |
-| **Giáng Lâu** *(Tuất)* | **Khuê 5° → Vị 6°** | Khuê 5° → Vị 6° | Lâu → Vị | Bích 8° → Vị 1° | Khuê 4° → Vị 6° | **Lỗ · Từ Châu** |
-| **Đại Lương** *(Dậu)* | **Vị 7° → Tất 11°** | Vị 7° → Tất 11° | Vị 1° → Tất 8° | Vị 1° → Tất 6° | Vị 6° → Tất 11° | **Triệu · Ký Châu** |
-| **Thực Thầm** *(Thân)* | **Tất 12° → Tỉnh 15°** | Tất 12° → Tỉnh 15° | Tất 9° → Tỉnh 12° | Tất 6° → Tỉnh 10° | Tất 11° → Tỉnh 15° | **Tấn (Ngụy) · Ích Châu** |
-| **Thuần Thủ** *(Mùi)* | **Tỉnh 16° → Liễu 8°** | Tỉnh 16° → Liễu 8° | Tỉnh 12° → Liễu 5° | Tỉnh 10° → Liễu 3° | Tỉnh 15° → Liễu 8° | **Tần · Ung Châu** |
-| **Thuần Hỏa** *(Ngọ)* | **Liễu 9° → Trương 16°** | Liễu 9° → Trương 17° | Liễu 5° → Trương 15° | Liễu 3° → Trương 12° | Liễu 8° → Trương 16° | **Chu · Tam Hà** |
-| **Thuần Vĩ** *(Tỵ)* | **Trương 18° → Chẩn 11°** | Trương 18° → Chẩn 11° | Trương 15° → Chẩn 7° | Trương 12° → Chẩn 6° | Trương 16° → Chẩn 10° | **Sở · Kinh Châu** |
-| **Thọ Tinh** *(Thìn)* | **Chẩn 12° → Đê 4°** | Chẩn 12° → Đê 4° | Chẩn 7° → Đê 1° | Chẩn 6° → Kháng 8° | Chẩn 10° → Đê 4° | **Trịnh · Duyện Châu** |
-| **Đại Hỏa** *(Mão)* | **Đê 5° → Vĩ 9°** | Đê 5° → Vĩ 9° | Đê 1° → Vĩ 8° | Kháng 8° → Vĩ 4° | Đê 4° → Vĩ 8° | **Tống · Dự Châu** |
-| **Tích Mộc** *(Dần)* | **Vĩ 10° → Đẩu 10°** | Vĩ 10° → Đẩu 11° | Vĩ 8° → Đẩu 10° | Vĩ 4° → Đẩu 6° | Vĩ 8° → Đẩu 11° | **Yên · U Châu** |
+| Thứ & Địa Chi | Chính Văn Q.64 *(Tương Ứng Hán Thư)* | Phí Trực *(Chu Dịch Phân Dã)* | Thái Ung *(Nguyệt Lệnh · Thái Thị)* | Nước · Châu & Dẫn Chứng Bổ Sung *(Q.64)* |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tinh Kỷ** *(Sửu)* | **Đẩu 12° → Tu Nữ 7°** | **Đẩu 10° → Nữ 5°** | **Nam Đẩu 6° → Tu Nữ 2°** | **Ngô Việt · Dương Châu (Giao Chỉ · Cửu Chân · Nhật Nam)** · Hoàng Phủ Mật · Vị Ương (*Ngưu Đẩu*) |
+| **Huyền Hiêu** *(Tý)* | **Nữ 8° → Nguy 15°** | **Nữ 6° → Nguy 13°** | **Tu Nữ 2° → Nguy 10°** | **Tề · Thanh Châu** · Vị Ương (*Hư Nguy*) |
+| **Tư Tý** *(Hợi)* | **Nguy 16° → Khuê 4°** | **Nguy 14° → Khuê 1°** | **Nguy 10° → Đông Bích 8°** | **Vệ · Tinh Châu** · Vị Ương (*Doanh Thất Đông Bích*) |
+| **Giáng Lâu** *(Tuất)* | **Khuê 5° → Vị 6°** | **Khuê 2° → Vị 3°** | *(Q.64 không chép mục Thái thị)* | **Lỗ · Từ Châu** · Vị Ương (*Khuê Lâu*) |
+| **Đại Lương** *(Dậu)* | **Vị 7° → Tất 11°** | **Vị 4° → Tất 8°** | **Vị 1° → Tất 2°** | **Triệu · Ký Châu** · Vị Ương (*Mão Tất / Sâm Phạt*) |
+| **Thực Thầm** *(Thân)* | **Tất 12° → Đông Tỉnh 15°** | **Tất 9° → Đông Tỉnh 11°** | **Tất 6° → Đông Tỉnh 10°** | **Tấn (Ngụy) · Ích Châu** · Vị Ương (*Vị Mão Tất*) |
+| **Thuần Thủ** *(Mùi)* | **Đông Tỉnh 16° → Liễu 8°** | **Đông Tỉnh 12° → Liễu 4°** | **Đông Tỉnh 10° → Liễu 4°** | **Tần · Ung Châu** · Vị Ương (*Đông Tỉnh Dư Quỷ*) |
+| **Thuần Hỏa** *(Ngọ)* | **Liễu 9° → Trương 17°** | **Liễu 5° → Trương 12°** | **Liễu 3° → Trương 12°** | **Chu · Tam Hà** · Vị Ương (*Liễu Tinh Trương*) |
+| **Thuần Vĩ** *(Tỵ)* | **Trương 18° → Chẩn 11°** | **Trương 13° → Chẩn 6°** | **Dực 12° → Chẩn 6°** | **Sở · Kinh Châu** · Vị Ương (*Dực Chẩn*) |
+| **Thọ Tinh** *(Thìn)* | **Chẩn 12° → Đê 4°** | **Chẩn 7° → Đê 11°** | **Chẩn 6° → Kháng 8°** | **Trịnh · Duyện Châu** · Vị Ương (*Giác Kháng*) |
+| **Đại Hỏa** *(Mão)* | **Đê 5° → Vĩ 9°** | **Đê 11° → Vĩ 8°** | **Kháng 8° → Vĩ 4°** | **Tống · Dự Châu** · Vị Ương (*Phòng Tâm*) |
+| **Tích Mộc** *(Dần)* | **Vĩ 10° → Nam Đẩu 11°** | **Vĩ 9° → Nam Đẩu 9°** | **Vĩ 4° → Nam Đẩu 6°** | **Yên · U Châu** · Vị Ương (*Vĩ Cơ*) |
 
-- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng · **Giao Chỉ · Cửu Chân · Nhật Nam**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*.
+- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng · **Giao Chỉ · Cửu Chân · Nhật Nam**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*. *(Lưu ý biên tập: ở mục Tinh Kỷ chính văn Q.64, chữ đầu hàng `Dương Châu` có tự dạng Tứ Khố khuyết mã chữ SK, đọc chuẩn là Dương Châu).*
 
 ---
 
@@ -147,13 +147,13 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 - **Thiết bị:** Đài cao **24 thước** trên gò trống thoáng bốn bề, dựng sào **5 trượng** *(hoặc 3 trượng 5 thước)* buộc **lông gà 5–8 lạng** dài 3–4 thước, hoặc cắm **mâm Tam Túc Ô** ngậm hoa.
 - **Chuẩn hóa từ vựng cổ:** Thu gom cụm chữ rườm rà xưa thành đúng **8 nhóm thuật ngữ chuẩn**: *Nộ Phong* (bốc mái bẻ cây bay đá) · *Loạn Phong* (đổi chiều 3 lần một ngày) · *Bạo Phong* (nắng bỗng nổi gió tắt đột ngột) · *Phiêu Phong* (rung cành xào xạc) · *Bột Phong* (cuốn bụi mù mịt) · *Hồi Phong* (xoáy ốc như sừng dê từ trên xuống hay từ dưới lên) · *Hòa Phong* (mát lành yên ổn) · *Mải Ế* (tối sầm lạnh khắc).
 - **Hệ Thống Can/Chi Đức · Hình · Xung · Ngũ Mộ & Na-Giáp Ngũ Âm 6 Thuộc (Quyển 91):**
-- **Can Hình (5 cặp thẳng):** *Giáp hình Mậu · Ất hình Kỷ · Bính hình Canh · Đinh hình Tân · Mậu hình Nhâm · Kỷ hình Quý · Canh hình Giáp · Tân hình Ất · Nhâm hình Bính · Quý hình Đinh*.
+- **Can Hình (10 quan hệ có hướng):** *Giáp hình Mậu · Ất hình Kỷ · Bính hình Canh · Đinh hình Tân · Mậu hình Nhâm · Kỷ hình Quý · Canh hình Giáp · Tân hình Ất · Nhâm hình Bính · Quý hình Đinh*.
 - **Chi Hình (Tam Hình · Hình Thượng / Hình Hạ):** *Tý Mão hình nhau* · *Sửu hình Tuất (hạ) Mùi (thượng)* · *Dần hình Tỵ (hạ) Thân (thượng)* · *Thìn Ngọ Dậu Hợi tự hình* *(Hình Hạ họa nông, Hình Thượng họa sâu, Tự Hình kiêm cả trên dưới họa càng sâu)*.
 - **Ngũ Mộ:** *Hợi Mão Mùi (Mộc) mộ ở Mùi · Dần Ngọ Tuất (Hỏa) mộ ở Tuất · Thân Tý Thìn (Thủy) mộ ở Hợi (thủy khố đặc thù theo cổ pháp Phong Giác!) · Tỵ Dậu Sửu (Kim) mộ ở Sửu · Thổ mộ ở Thìn*.
 - **Ngũ Âm – Lục Thuộc Na-Giáp Bát Quái (Quỷ Cốc / Kinh Phòng — Lệch So Với Hậu Thế Ở Càn/Khôn):**
 - *1 Ngôn = Cung · 3 Ngôn = Chủy · 5 Ngôn = Vũ · 7 Ngôn = Thương · 9 Ngôn = Giác*.
 - **Càn chủ Giáp Tý Nhâm Ngọ** · **Khôn chủ Ất Mùi Quý Sửu** · **Chấn chủ Canh Tý Canh Ngọ** · **Tốn chủ Tân Sửu Tân Mùi** · **Khảm chủ Mậu Dần Mậu Thân** *(bản Tứ Khố khắc nhầm Mậu Giáp thay cho Mậu Thân)* · **Ly chủ Kỷ Mão Kỷ Dậu** · **Cấn chủ Bính Thìn Bính Tuất** · **Đoài chủ Đinh Tỵ Đinh Hợi**!
-- **Lý Tiên Sinh giải phân Âm/Dương Ngũ Âm theo Luật Sinh:** *Từ Ngọ đến Tỵ sinh bởi Âm Luật nên gọi Dương* *(Tý Dương Cung · Dần Dương Chủy · Mão Dương Vũ · Thìn Dương Thương · Tỵ Dương Giác)*; *từ Ngọ đến Hợi sinh bởi Dương Luật nên gọi Âm* *(Ngọ Âm Cung · Mùi Thân Âm Chủy · Dậu Âm Vũ · Tuất Âm Thương · Hợi Âm Giác)*, từ đó suy ra trọn bảng **25 cặp Ngũ Âm Tương Động** *(Cung động Vũ · Chủy động Thương · Giác động Cung)* và quy tắc **Chủ–Khách: Nạp Âm của Nhật Thìn làm Khách, Thời Thìn & Phương Gió Tới làm Chủ**!
+- **Lý Tiên Sinh giải phân Âm/Dương Ngũ Âm theo Luật Sinh:** *Từ Tý đến Tỵ sinh bởi Âm Luật nên gọi Dương* *(Tý Dương Cung · Sửu Dương Chủy · Dần Dương Chủy · Mão Dương Vũ · Thìn Dương Thương · Tỵ Dương Giác; chú ý bản in Quyển 91 khắc Tý thành Ngọ ở câu dẫn)*; *từ Ngọ đến Hợi sinh bởi Dương Luật nên gọi Âm* *(Ngọ Âm Cung · Mùi Thân Âm Chủy · Dậu Âm Vũ · Tuất Âm Thương · Hợi Âm Giác)*, từ đó suy ra trọn bảng **25 cặp Ngũ Âm Tương Động** *(Cung động Vũ · Chủy động Thương · Giác động Cung)* và quy tắc **Chủ–Khách: Nạp Âm của Nhật Thìn làm Khách, Thời Thìn & Phương Gió Tới làm Chủ**!
 
 ---
 
@@ -165,7 +165,7 @@ Trong *Cựu Đường Thư · Tân Đường Thư*, **Lân Đức Lịch** *(do
 
 - **Hằng Số Lõi Của Lân Đức Nghi Pháp (Quyển 103):**
 - **Mốc tính đến Lân Đức nguyên niên (664) & Khai Nguyên 2 (714):** Từ Thượng Nguyên Giáp Tý đến Lân Đức nguyên niên Giáp Tý (664) tích niên là **269.880 năm**; đến Đại Đường Khai Nguyên năm thứ 2 Giáp Dần (714) tích niên là **269.930 năm** *(chênh đúng 50 năm)*, **Tổng Pháp = 1.340** *(ghép Nhật Pháp, Độ Pháp và Thìn Pháp chung một mẫu số 1.340 gọn nhẹ!)*.
-- **Thông số chủ chốt trong Quyển 103:** Chương Tuế = **39.571** · Chương Nguyệt = **489.428** · Bán Tổng = **670** · Chương Nhuận = **14.576** · Thìn Suất = **335** · Lịch Chu = **443.077** · Tuần Chu = **60** · Thường Sóc (**Nguyệt Pháp**) = **29 ngày dư 711** · **Huyền Pháp** = **7 ngày dư 512 (kỳ 9)** · **Khí Pháp** = **15 ngày dư 292 (kỳ 10)** · **Cận Điểm (Lịch Pháp)** = **27 ngày dư 743 (kỳ 1)** · Phục Phân Huỳnh Hoặc *(chiều thấy phục 256 ngày / sáng thấy phục 327 ngày, cự Nhật lúc sơ kiến 17 độ)*, đi biến tốc theo 24 tiết khí từ Đông Chí giảm 27 ngày đến Lập Hạ tăng trở lại!
+- **Thông số chủ chốt trong Quyển 103:** Chương Tuế = **39.571** · Chương Nguyệt = **489.428** · Bán Tổng = **670** · Chương Nhuận = **14.576** · Thìn Suất = **335** · Lịch Chu = **443.077** · Tuần Chu = **60** · Thường Sóc (**Nguyệt Pháp**) = **29 ngày dư 711** · **Huyền Pháp** = **7 ngày dư 512 (kỳ 9)** · **Khí Pháp** = **15 ngày dư 292 (kỳ 10)** · **Cận Điểm (Lịch Pháp)** = **27 ngày dư 743 (kỳ 1)** · Phục Phân **Thái Bạch** *(Kim tinh, chu kỳ 583 ngày 1.229 dư: chiều thấy phục 256 ngày / sáng thấy phục 327 ngày)* · còn **Huỳnh Hoặc** *(Hỏa tinh, cự Nhật lúc sơ kiến 17 độ)* tăng từ Vũ Thủy–Cốc Vũ tới **+27 ngày**, từ **Lập Hạ trở đi mỗi ngày giảm 198 phân**!
 - **So Sánh Tích Niên & Mẫu Số Của 30+ Bộ Lịch Cổ Kim (Quyển 105):**
 
 | Bộ Lịch & Tác Giả | Thượng Nguyên & Tích Niên Tới Khai Nguyên 2 (714) | Mẫu Số & Hằng Số Đáng Chú Ý |
@@ -177,7 +177,7 @@ Trong *Cựu Đường Thư · Tân Đường Thư*, **Lân Đức Lịch** *(do
 | **Nguyên Gia Lịch** *(Hà Thừa Thiên · Lưu Tống)* | Thượng Nguyên Canh Thìn: **5.974 năm** | Chương Tuế 19 · Nhuận 7 · Nhật Pháp 952 · Độ Pháp 304 · Vũ Thủy Thất 2° |
 | **Chính Quang Lịch** *(Trương Long Tường · Bắc Ngụy)* | Thượng Nguyên Nhâm Tý: **167.942 năm** | Chương Tuế 505 · Nhuận 186 · Nhật Pháp 74.952 |
 | **Càn Tượng Lịch** *(Lưu Hồng · Đông Ngô)* | Thượng Nguyên Kỷ Sửu: **7.885 năm** | Lần đầu đưa biến tốc chậm nhanh của Mặt Trăng vào lịch pháp |
-| **Cảnh Sơ / Tam Thống / Tứ Phân** *(Ngụy – Hán)* | Liệt kê từ Hoàng Đế tới Hán Tứ Phân | Phân biệt *Bồi Pháp 76 · Bồi Nguyệt 940 · Chương Tuế 19* |
+| **Hậu Hán Tứ Phân Lịch · Tam Thống · Cảnh Sơ** *(Q.105)* | Liệt kê từ Hoàng Đế tới Hán–Ngụy | Hậu Hán Tứ Phân dùng **Bộ Pháp 76 · Bộ Nguyệt 940 · Chương Pháp 19** |
 
 ---
 
@@ -197,7 +197,7 @@ Trong *Cựu Đường Thư · Tân Đường Thư*, **Lân Đức Lịch** *(do
 - **27 Tú** *(Khởi Lâu kết Khuê · Bỏ Ngưu Tú)*: Mỗi Tú chia đều **800 phân** (13°20'); riêng **Ngưu Tú** chỉ dùng riêng lúc cát tường chứ không đưa vào vòng chia đều *27 × 800 = 21.600'*!
 - **Thất Diệu Trực Nhật (Thứ Tự Hành Tinh Ấn Độ):** Đem tích ngày trừ 60 khởi **Canh Thân** được Can Chi, còn trừ 7 tính thứ tự tuần **7 ngày Thất Diệu**: 1 = Huỳnh Hoặc (Hỏa) · 2 = Thần Tinh (Thủy) · 3 = Tuế Tinh (Mộc) · 4 = Thái Bạch (Kim) · 5 = Trấn Tinh (Thổ) *(cùng Mặt Trời · Mặt Trăng đủ 7 ngày)*.
 - **Bảng Hàm Sin 6 Bậc Của Mặt Trời & Mặt Trăng** *(Đoạn Pháp bước 15°, 2 đoạn = 1 Tướng = 30°, tổng 6 đoạn = 90° = 3 Tướng)*:
-- **6 Bậc Sin Mặt Trời (Đoạn 1 đến 6):** **35 · 32 · 27 · 22 · 13 · 5** *(tổng 134, ứng giá trị sin từ 15 độ tới 90 độ với bán kính quy chuẩn độ dài cung 900 chia đoạn!)*; **1–5 Tướng gọi là Cổ Thủ (Giảm/Tổn)**, **6–11 Tướng gọi là Xứng Thủ (Tăng/Ích)**.
+- **6 Bậc Sin Mặt Trời (Đoạn 1 đến 6):** **35 · 32 · 27 · 22 · 13 · 5** *(tổng 134, ứng giá trị sin từ 15 độ tới 90 độ với bán kính quy chuẩn độ dài cung 900 chia đoạn!)*; **0–5 Tướng gọi là Cổ Thủ (Giảm/Tổn)**, **6–11 Tướng gọi là Xứng Thủ (Tăng/Ích)**.
 - **6 Bậc Sin Mặt Trăng (Đoạn 1 đến 6):** **77 · 70/71 · 61 · 47 · 30 · 10** *(bản khắc Tứ Khố ghi Thất Thập/Nhất ở bậc 2; đối chiếu toán lượng giác tương ứng ~300 phút cực đại của phương trình tâm Mặt Trăng!)*.
 
 ---
@@ -210,9 +210,9 @@ Nửa sau **Quyển 104** giải hoàn chỉnh bài toán **nhật thực · ngu
 
 - **Bảng Nguyệt Gian Lượng Mệnh 24 Đoạn (Mỗi Đoạn 3°45', 8 Đoạn = 1 Tướng 30°, 24 Đoạn = 3 Tướng 90°):**
 - Chia cung 90° ra **24 khoảng mịn** *(3°45' mỗi bậc)* với giá trị gia tăng từ **225 (đoạn 1) → 183 (đoạn 10) → 93 (đoạn 18) → 7 (đoạn 24)**, tổng tích lũy đạt **3.438** *(đúng chính xác hằng số bán kính thiên cầu R = 3.438' nổi tiếng của Aryabhata trong toán thiên văn Ấn Độ — 21.600 / (2 × 3,1416) ≈ 3.437,75!)*.
-- Cùng phép tính **Độ dài Ngày / Đêm (60 khắc)** qua độ **Cự Tuyền / Nhật Xích (Bắc Hài · Xích Đạo)**, tính **Mặt Trăng lâm 27 Tú (Tú Khắc · Tú Đoạn)**, và tính **Nguyệt Vực (Bột Dạ)** tốc độ góc Mặt Trăng mỗi ngày đêm để suy **Tiết Khắc · Tiết Đoạn · Quân Phân**.
+- Cùng phép tính **Độ dài Ngày / Đêm (60 khắc = 3.600 phân)** trong *Suy Trú Khắc cập Dạ Khắc Chương* qua bảng 3 đoạn (**Khắc Đoạn Tam: 160 · 132 · 54**), tính **Mặt Trăng lâm 27 Tú (Tú Khắc · Tú Đoạn)**, và tính **Nguyệt Vực (Bột Dạ)** tốc độ góc Mặt Trăng mỗi ngày đêm để suy **Tiết Khắc · Tiết Đoạn · Quân Phân**.
 - **Phương Trình A Tu La (La Hầu — Tiết Điểm Giao Đạo Nghịch Hành):**
-> **Thôi A Tu Chương:** *«Xưa dịch là Phong hay Thần Thực, tiếng Phạn gọi là **La Hầu**; kinh Phật chép **La Hầu A Tu La Vương** chính là vị thần linh này! Hà Đồ gọi là Ám Hư gặp Trăng thì trăng thực, gặp sao thì sao tắt cũng là nó. Các tinh tú khác đều thuận hành qua 28 Tú, duy **A Tu La lại đi ngược vòng 28 Tú** để che khuất Mặt Trời và Mặt Trăng tạo ra giao thực!»*
+> **Suy A Tu Chương:** *«Xưa dịch là Phong hay Thần Thực, tiếng Phạn gọi là **La Hầu**; kinh Phật chép **La Hầu A Tu La Vương** chính là vị thần linh này! Hà Đồ gọi là Ám Hư gặp Trăng thì trăng thực, gặp sao thì sao tắt cũng là nó. Các tinh tú khác đều thuận hành qua 28 Tú, duy **A Tu La lại đi ngược vòng 28 Tú** để che khuất Mặt Trời và Mặt Trăng tạo ra giao thực!»*
 - **Chu kỳ nút giao đạo Mặt Trăng (Chuyển Vận Ngược):** Dùng Tích Nhật chia cho **6.794 ngày** *(~18,60 năm Mặt Trời — khớp kỳ lạ với chu kỳ thoái điểm 18,61 năm của thiên văn hiện đại!)*, lấy phần dư nhân 12 chia 6.794 ra Tướng, nhân **30** *(bản Tứ Khố ghi Thập Tam [13] là lỗi đảo chữ của Tam Thập [30])* ra Độ, nhân 60 ra Phút, rồi lấy **5 Tướng 24 Độ 40 Phút trừ ngược** để ra vị trí La Hầu (A Tu Vị) tức thời!
 - **Hạn Giới Giao Thực & Bạch Bác Xoa / Hắc Bác Xoa:**
 - Mỗi tháng Ấn Lịch chia hai **Bác Xoa (cánh trăng)**: mùng 1 tới rằm là **Bạch Bác Xoa**, từ 16 tới cuối tháng là **Hắc Bác Xoa**.

@@ -10,15 +10,15 @@
 
 - **Từ đại tác phẩm Bắc Chu của Dữu Quý Tài:** Theo *Tùy Thư · Kinh Tịch Chí*, nguyên bản *Linh Đài Bí Uyển* của **Dữu Quý Tài** đồ sộ tới **115 quyển** *(Chu Thư bản truyện chép là 110 quyển)*. Dưới triều Bắc Tống niên hiệu **Nguyên Phong** (trước khi cải cách quan chế đổi *Tư Thiên Giám* thành *Thái Sử Cục*), triều đình hạ chiếu cho đội ngũ thiên văn quan tinh nhuệ san định lại thành **15 quyển** mang đậm thực chứng đo đạc đời Tống.
 - **Bốn vị đại quan đồng hiệu đính (hàm cuối mục lục):** *Biên Tu Quan Tư Thiên Giám Thừa Quản Câu Trắc Nghiệm Hồn Nghi Khắc Lậu* **Vu Đại Cát**, *Tư Thiên Trung Quan Chính Quyền Phán Tư Thiên Giám* **Đinh Tuân**, *Đồng Khán Tường Quan Phụng Nghị Lang Khinh Xa Đô Úy* **Âu Dương Phát** *(tự Bá Hòa, trưởng tử của danh sĩ Âu Dương Tu)*, và *Khán Tường Quan Hàn Lâm Học Sĩ · Quyền Phán Thượng Thư Lại Bộ · Đề Cử Tư Thiên Giám Công Sự* **Vương An Lễ** *(tự Hòa Phủ, em ruột Vương An Thạch — người soạn bộ Thiên Văn Thư 16 quyển)*.
-- **Định vị học thuật qua lời bình Tứ Khố Đề Yếu, Tiền Tăng & Chu Di Tôn:** **Tiền Tăng** (*Độc Thư Mẫn Cầu Ký*) khen ngợi sách khảo hạch tinh xác chẳng phải làm cẩu thả; **Chu Di Tôn** ví bản san gọt còn 15 quyển như *cất rượu bỏ nước cốt mà giữ phần bã* so với nguyên trứ hơn trăm quyển. Tuy nhiên, **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** (khâm định tháng 10 năm Càn Long thứ 46 — 1781) nhấn mạnh: các bộ sử thiên văn lớn đời Tống như *Càn Tượng Tân Thư · Đại Tống Thiên Văn Thư · Thiên Kinh Tinh Sử* đều thất truyền sạch, nay toàn cõi chỉ còn **Nghi Tượng Pháp Yếu** (Tô Tụng) chép chế độ Hồn Nghi và **Linh Đài Bí Uyển** chép trọn phép quan trắc chiêm hậu của Nhật Quan!
+* **Định vị học thuật qua lời bình Tứ Khố Đề Yếu, Tiền Tăng & Chu Di Tôn:** **Tiền Tăng** (*Độc Thư Mẫn Cầu Ký*) khen ngợi sách khảo hạch tinh xác chẳng phải làm cẩu thả; **Chu Di Tôn** ví bản san gọt còn 15 quyển như *cất rượu bỏ nước cốt mà giữ phần bã* so với nguyên trứ hơn trăm quyển. Tuy nhiên, **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** (khâm định tháng 10 năm Càn Long thứ 46 — 1781) nhấn mạnh: các bộ sử thiên văn lớn đời Tống như *Càn Tượng Tân Thư · Đại Tống Thiên Văn Thư · Thiên Kinh Tinh Sử* đều thất truyền sạch, nay toàn cõi chỉ còn **Nghi Tượng Pháp Yếu** (Tô Tụng) chép chế độ Hồn Nghi và **Linh Đài Bí Uyển** chép trọn phép quan trắc chiêm hậu của Nhật Quan!
 
 ## Cấu Trúc Toàn Bộ 15 Quyển Linh Đài Bí Uyển
 
 | Quyển | Chủ Đề Trọng Tâm | Đóng Góp Nền Tảng Cho Tử Vi, Tinh Chiêm & Lịch Pháp |
 | :--- | :--- | :--- |
-| **Quyển 1** | *Bộ Thiên Ca Tinh Đồ · Chiêm Lệ · Tinh Tổng* | Toàn văn **Bộ Thiên Ca** Tam Viên 28 Tú; 25+ thuật ngữ quan sát sao; độ lệch Bắc Cực của **Lương Tổ Cảnh** & **Hoàng Hựu** |
+| **Quyển 1** | *Bộ Thiên Ca Tinh Đồ · Chiêm Lệ · Tinh Tổng* | Toàn văn **Bộ Thiên Ca** Tam Viên 28 Tú; 25+ thuật ngữ quan sát sao; độ lệch Bắc Cực của **Lương Tổ Cảnh Thước** & **Hoàng Hựu** |
 | **Quyển 2** | *28 Tú Trung Ngoại Quan Tinh Tượng* | Hệ thống toàn bộ chòm sao chính – phụ 4 phương Đông · Bắc · Tây · Nam (gốc danh xưng Đế Tinh · Phủ Tướng · Sát Phá Tham) |
-| **Quyển 3** | *12 Thứ Phân Dã & Thổ Khuê Trắc Ảnh* | Bản đồ phân dã theo **10 Đạo Nhất Hành** nối xuống phủ châu Bắc Tống; **Thổ Khuê Dương Thành 1,5 thước** & 3 bàn Lương Tổ Cảnh |
+| **Quyển 3** | *12 Thứ Phân Dã & Thổ Khuê Trắc Ảnh* | Bản đồ phân dã theo **10 Đạo Nhất Hành** nối xuống phủ châu Bắc Tống; **Thổ Khuê Dương Thành 1,5 thước** & 3 bàn Lương Tổ Cảnh Thước |
 | **Quyển 4** | *Khí · Hậu Khí · Vụ · Hồng Nghê* | 8 hạng khí quân quốc (*Đế Vương đến Đồ Mưu*), cự ly 3.000 đến 100 dặm, kết nối **Cửu Cung Phân Dã & Ngày Lục Nhâm** |
 | **Quyển 5** | *Phong Chiếm Toàn Thư* | Sào 5 trượng · lông gà 8 lạng · mâm **Tam Túc Ô**, 8 thang gió, **Bát Quái Bát Phong**, **Ngũ Âm · Lục Tình & Gió Xoáy** |
 | **Quyển 6–8** | *Thiên · Địa · Thái Dương · Thái Âm* | Điềm Trời/Đất, **10 Huy Khí Chu Lễ**, tốc độ Mặt Trăng **13,37°/ngày**, **Bạch Đạo ±6°**, *Thiệu / Trắc Nặc* & **Ám Hư** |
@@ -36,9 +36,9 @@
 Mở đầu **Quyển 1**, *Linh Đài Bí Uyển* giữ lại trọn vẹn bài ca kinh điển **Bộ Thiên Ca** giúp người học thiên văn và thuật số thuộc nằm lòng cấu trúc bầu trời chia ba tường thành lớn (**Tam Viên**) cùng **Nhị Thập Bát Tú**, đồng thời định nghĩa chuẩn mực quan sát từng chuyển động của tinh tú:
 
 - **Tử Vi Viên (Trung Nguyên Bắc Cực Tử Vi Cung):** *Thái Ất · Thiên Ất* canh cổng Nam, 15 ngôi **Tả Hữu Doanh Vệ** *(Thượng Tể · Thiếu Úy · Thiếu Tể · Thượng Phụ · Thiếu Phụ · Thượng Vệ · Thiếu Vệ · Thượng Thừa đối xứng hai bên, ngoài cổng Đông có Đại Tán Phủ và Thiếu Thừa)*, bên trong có **Bắc Cực 5 sao** *(ngôi thứ 2 là Đế Tọa, thứ 3 Thứ Tử, thứ 1 Thái Tử, thứ 4 Hậu Cung, thứ 5 Thiên Xu)*, *Tứ Phụ*, *Câu Trần 6 sao* ôm *Thiên Hoàng Đại Đế*, *Lục Giáp*, *Ngũ Đế Nội Tọa*, *Hoa Cái + Cương 16 sao*, *Thiên Trù · Nội Giai · Bát Cốc · Thiên Bàng*, đối diện *Văn Xương 6 sao* bán nguyệt trên đầu Đẩu, *Thiên Lao · Thái Tôn · Tam Sư · Thiên Tướng · Thái Dương Thủ · Thế Tinh · Tam Công · Huyền Qua · Thiên Lý*, cùng **Bắc Đẩu 7 sao + Phụ Tinh** *(Xu · Tuyền · Cơ · Quyền · Hành · Khai Dương · Dao Quang)*.
-- **Thái Vi Viên (Thượng Nguyên Thiên Đình) & Thiên Thị Viên (Hạ Nguyên):** *Thái Vi* đặt *Đoan Môn* ở giữa hai sao *Tả/Hữu Chấp Pháp* *(Đình Úy và Ngự Sử Đại Phu)*, gồm 10 ngôi Tướng Tướng hai bên, bên trong là **Ngũ Đế Tọa** *(Hoàng Đế Hàm Xu Nữu trung tâm, bốn Đế Đông Nam Tây Bắc chầu quanh)*, *Hạnh Thần · Thái Tử · Tòng Quan · Yết Giả · Tam Công · Cửu Khanh · Ngũ Chư Hầu · Tứ Hiên Bình · Lang Vị 15 sao · Thường Trần 7 sao*, ngoài cổng có *Minh Đường · Linh Đài · Thiếu Vi · Trường Viên · Tam Đài*. *Thiên Thị* gồm hai bức tường **22 sao**, bên trong có *Đế Tọa · Hậu Tinh · Hoạn Giả · Tông Chính · Tông Nhân · Tông Tinh · Thị Lâu · Xa Tứ · Bạch Độ · Đồ Tứ · Đấu Hộc · Liệt Tứ*, phía Bắc nối **Quán Sách 9 sao · Thất Công · Thiên Kỷ · Nữ Sàng**.
+- **Thái Vi Viên (Thượng Nguyên Thiên Đình) & Thiên Thị Viên (Hạ Nguyên):** *Thái Vi* đặt *Đoan Môn* ở giữa hai sao *Tả/Hữu Chấp Pháp* *(Đình Úy và Ngự Sử Đại Phu)*, gồm 10 ngôi Phiên Thần *(Thượng/Thứ Văn Tướng và Thượng/Thứ Võ Tướng hai bên)*, bên trong là **Ngũ Đế Tọa** *(Hoàng Đế Hàm Xu Nữu trung tâm, bốn Đế Đông Nam Tây Bắc chầu quanh)*, *Hạnh Thần · Thái Tử · Tòng Quan · Yết Giả · Tam Công · Cửu Khanh · Ngũ Chư Hầu · Tứ Hiên Bình · Lang Vị 15 sao · Thường Trần 7 sao*, ngoài cổng có *Minh Đường · Linh Đài · Thiếu Vi · Trường Viên · Tam Đài*. *Thiên Thị* gồm hai bức tường **22 sao**, bên trong có *Đế Tọa · Hầu Tinh · Hoạn Giả · Tông Chính · Tông Nhân · Tông Tinh · Thị Lâu · Xa Tứ · Bạch Độ · Đồ Tứ · Đấu Hộc · Liệt Tứ*, phía Bắc nối **Quán Sách 9 sao · Thất Công · Thiên Kỷ · Nữ Sàng**.
 - **Hệ Thuật Ngữ Quan Sát Biến Động Thiên Tượng (Chiêm Lệ):** *Động* (thân sáng rung), *Mang* (tua nhọn đâm ra), *Giác* (sừng dài nhọn), *Hỷ* (sắc nhuận), *Nộ* (sáng rực dữ dội), *Sơ / Tựu Tụ* (tản xa hay tụ gần), *Tồn* (giữ đúng ngôi), *Đại / Tiểu* (nở to hay thu nhỏ), *Vong* (khuất bóng), *Xuất / Nhập* (đi ra hoặc đi vào), *Xá / Hợp / Ly / Tỷ* (cùng đóng một tú, hợp quang hay rời xa), *Doanh / Súc* (vượt độ hay lùi độ), *Cư / Lưu* (dừng chậm hay đứng hẳn), *Trung · Lịch · Quán · Thích · Ma · Bức · Yểm · Hoàn · Nhiễu · Lăng · Câu Kỷ* (đi tới rồi giật lùi tạo nét gấp chữ Kỷ!), **Phạm** (cách nhau trong **7 tấc** mà tia sáng chạm nhau), *Thừa* (từ trên ép xuống), *Đấu · Xúc · Để · Xâm · Bạc · Thủ · Thực (Tập)*.
-- **Tinh Tổng & Kết Quả Đo Điểm Cực Mới Đời Tống:** Bắc Cực xưa coi sao *Nữu Tinh* là tâm bất động của trời, nhưng dùng **Hồn Nghi** đo đạc thực tế phát hiện Nữu Tinh vẫn quay thành vòng nhỏ quanh Bắc Thiên Cực thật: **Lương Tổ Cảnh (Tổ Kính Thước)** đo lệch **1 độ dư**, tới thời Bắc Tống niên hiệu **Hoàng Hựu (1049–1053)** đo lại còn chính xác hơn ở mức **1 độ thiếu cường** *(nguyên nhân sâu xa là hiện tượng tuế sai trục Trái Đất)*.
+- **Tinh Tổng & Kết Quả Đo Điểm Cực Mới Đời Tống:** Bắc Cực xưa coi sao *Nữu Tinh* là tâm bất động của trời, nhưng dùng **Hồn Nghi** đo đạc thực tế phát hiện Nữu Tinh vẫn quay thành vòng nhỏ quanh Bắc Thiên Cực thật: **Lương Tổ Cảnh Thước** đo lệch **1 độ dư**, tới thời Bắc Tống niên hiệu **Hoàng Hựu (1049–1053)** đo lại còn chính xác hơn ở mức **1 độ thiếu cường** *(nguyên nhân sâu xa là hiện tượng tuế sai trục Trái Đất)*.
 
 ---
 
@@ -75,22 +75,22 @@ Toàn bộ **Quyển 2** sắp xếp có hệ thống bốn phương **Đông Ph
 
 | Thứ & Địa Chi | Khoảng 28 Tú | Cổ Quốc & Địa Phủ Bắc Tống Tiêu Biểu |
 | :--- | :--- | :--- |
-| **Tinh Kỷ** *(Sửu)* | **Đẩu 11° ngoại tới Nữ 7° nội** | **Ngô Việt · Dương Châu:** *Lư Châu · Dương Châu · Lưỡng Chiết (Tô Tú Hồ Thường Nhuận Minh Việt Xứ Ôn Cù Vụ) · Giang Tây · Phúc Kiến · Quảng Đông (Ngô Đồng · Huệ · Lôi) · Hải Nam (Quỳnh · Đan · Vạn)* |
-| **Huyền Hiêu** *(Tý)* | **Nữ 7° ngoại tới Nguy 16° nội** | **Tề · Thanh Châu:** *Đăng · Lai · Tế Âm · Tân · Lệ · Đức · Bác* |
+| **Tinh Kỷ** *(Sửu)* | **Đẩu 11° ngoại tới Nữ 7° nội** | **Ngô Việt · Dương Châu:** *Lư Châu · Thư Châu · Hào Châu · Hòa · Trừ · Dương · Sở · Thái · Thông · Vô Vi · Lưỡng Chiết (Tô Tú Hồ Thường Nhuận Minh Việt Xứ Ôn Cù Vụ) · Giang Tây · Phúc Kiến · Quảng Đông (Ngô · Đồng · Huệ · Lôi) · Hải Nam (Quỳnh · Đan · Vạn)* |
+| **Huyền Hiêu** *(Tý)* | **Nữ 7° ngoại tới Nguy 16° nội** | **Tề · Thanh Châu:** *Đăng · Lai · Tế Âm · Bân · Đệ · Đức · Bác* |
 | **Tư Tý** *(Hợi)* | **Nguy 16° ngoại tới Khuê 4° nội** | **Vệ · Tinh Châu:** *Khai Phong (Bạch Mã) · Đại Danh · Vệ · Bộc · Tào* |
-| **Giáng Lâu** *(Tuất)* | **Khuê 4° ngoại tới Vị 6° nội** | **Lỗ · Từ Châu:** *Duyện · Nghi · Hoài Hải · Tứ Dương · Lợi Quốc* |
-| **Đại Lương** *(Dậu)* | **Vị 6° ngoại tới Tất 11° nội** | **Triệu · Ký Châu:** *Ngụy Quận · Trung Sơn · Chân Định · Đại Quận · Nhạn Môn · Vân Trung · Định Tương* |
-| **Thực Thầm** *(Thân)* | **Tất 11° ngoại tới Tỉnh 10° nội** | **Tấn · Ích Châu:** *Thái Nguyên · Hà Trung · Tấn · Giáng · Giải · Trạch · Liêu · Hân · Đại Đồng · Tây Hạ Đông biên* |
-| **Thuần Thủ** *(Mùi)* | **Tỉnh 15° ngoại tới Liễu 8° nội** | **Tần · Ung Châu:** *Tam Phụ · Bắc Địa · Thượng Quận · An Định · Ba Thục · Hán Trung · Kiền Vi · Việt Tích* |
-| **Thuần Hỏa** *(Ngọ)* | **Liễu 8° ngoại tới Trương 16° nội** | **Chu · Tam Hà (Dự Châu):** *Lạc Dương · Đông Đô · Hà Nam · Thiểm · Quắc* |
-| **Thuần Vĩ** *(Tỵ)* | **Trương 16° ngoại tới Chẩn 10° nội** | **Sở · Kinh Châu:** *Nam Dương · Giang Lăng · Giang Hạ · Hành Dương · Trường Sa · Quế Dương · Vũ Lăng* |
-| **Thọ Tinh** *(Thìn)* | **Chẩn 10° ngoại tới Đê 4° nội** | **Trịnh · Duyện Châu:** *Khai Phong · Trần Lưu · Nhữ Nam · Dĩnh Xuyên · Thái · Hoài Dương* |
-| **Đại Hỏa** *(Mão)* | **Đê 4° ngoại tới Vĩ 8° nội** | **Tống · Dự Châu:** *Lương Quốc · Bái · Sở · Từ · Biện* |
-| **Tích Mộc** *(Dần)* | **Vĩ 8° ngoại tới Đẩu 11° nội** | **Yên · U Châu:** *Vũ Dương · Ngư Dương · Hữu Bắc Bình · Liêu Tây · Liêu Đông · Triều Tiên* |
+| **Giáng Lâu** *(Tuất)* | **Khuê 4° ngoại tới Vị 6° nội** | **Lỗ · Từ Châu (Cổ):** *Đông Bình · Duyện · Nghi · Hoài Hải · Tứ Dương · Lợi Quốc (thuộc Tào)* |
+| **Đại Lương** *(Dậu)* | **Vị 6° ngoại tới Tất 11° nội** | **Triệu · Ký Châu:** *Ngụy Quận · Thanh Hà · Tín · Trung Sơn · Chân Định · Đại Quận · Nhạn Môn · Vân Trung · Định Tương* |
+| **Thực Thầm** *(Thân)* | **Tất 11° ngoại tới Tỉnh 10° nội** | **Tấn · Ích Châu:** *Thái Nguyên · Hà Trung · Tấn · Giáng · Giải · Trạch · Liêu · Hân · Thấp · Lam · Thạch · Đại Đồng · Vũ Thắng · Hỏa Sơn · Bảo Đức · Đại Liêu tây thiên · Hạ Quốc chi đông* |
+| **Thuần Thủ** *(Mùi)* | **Tỉnh 15° ngoại tới Liễu 8° nội** | **Tần · Ung Châu:** *Vĩnh Hưng · Phượng Tường · Lũng · Tỉnh · Đan · Đồng · Hoa · Diệu · Diên · Phu · Hoàn · Khánh · Kính · Thành · Giai · Mân · Tứ Xuyên (Thành Đô · Hưng Nguyên · Gia · Lô · Phù · Kiềm · Hợp · Quỳ · Vạn · Long · Văn · Hưng · Lợi · Ba · Lãng · Vân Tỉnh · Đại Ninh) · Tây Hạ chi tây · Tây Nam Di (Vân · Điền Nam)* |
+| **Thuần Hỏa** *(Ngọ)* | **Liễu 8° ngoại tới Trương 16° nội** | **Chu · Tam Hà (Dự Châu):** *Hà Đông chi phân · Hà Nam · Hứa · Nhữ · Dụ · Đặng · Quang · Thiểm · Tín Dương · Tân Trịnh* |
+| **Thuần Vĩ** *(Tỵ)* | **Trương 16° ngoại tới Chẩn 12° nội** | **Sở · Kinh Châu:** *Tương Dương · Kỳ · Hoàng · Lễ · Đàm · Nhạc · Ngạc · Thần · Nguyên · Miện · Tĩnh · Quế · Đạo · Sâm · Liên · Quy · Hiệp · Tượng · Dung · Tầm · Quý · Tân · Khâm · Liêm · Động Di · Lạc Mạc* |
+| **Thọ Tinh** *(Thìn)* | **Chẩn 12° ngoại tới Đê 4° nội** | **Trịnh · Duyện Châu:** *Khai Phong · Trần Lưu · Phong Khâu · Dĩnh · Trần · Thái · Quang · Hoàng · Thọ Châu tây giới* |
+| **Đại Hỏa** *(Mão)* | **Đê 4° ngoại tới Vĩ 9° nội** | **Tống · Dự Châu:** *Khai Phong chi đông · Bạc · Thọ chi đông giới · Từ · Tế · Tào · Đan* |
+| **Tích Mộc** *(Dần)* | **Vĩ 9° ngoại tới Đẩu 11° nội** | **Yên · U Châu:** *Bắc Bình · Quảng Tín · An · Kiền · Vĩnh Tĩnh · Bảo Định · Thuận An · Bảo · Hùng · Mạc · Bá · Đại Liêu đông thiên · Cao Ly (Triều Tiên · Tam Hàn)* |
 
-- **Thực Nghiệm Đo Bóng Thổ Khuê & Trắc Nghiệm Bốn Hướng Của Lương Tổ Cảnh:**
+- **Thực Nghiệm Đo Bóng Thổ Khuê & Trắc Nghiệm Bốn Hướng Của Lương Tổ Cảnh Thước:**
 - *Chu Lễ · Địa Quan* lập **Thổ Khuê dài 1 thước 5 tấc** dựng giữa **Dương Thành (Hà Nam)**: trưa **Hạ Chí bóng 1 thước 5 tấc 8 phân**, trưa **Đông Chí bóng 1 trượng 3 thước 1 tấc 4 phân**, trưa **Xuân Thu Phân bóng 7 thước 3 tấc 6 phân** *(quy ước thô cổ truyền: lệch Nam/Bắc 1.000 dặm bóng chênh 1 tấc; lệch Đông/Tây 1.000 dặm bóng lệch sớm/muộn)*.
-- Sách chép **Lương Tổ Cảnh** kế thừa pháp *Trương Hành · Vương Phiên* đem **ba cây biểu kiểm thử tại cùng Dương Thành ở hướng Đông – Tây – Nam – Bắc** lúc Hạ Chí để hiệu chuẩn kinh độ thực ngoài hai điểm Chí và Phân! *(Ghi chú rõ: bản Tứ Khố ở bảng 12 Thứ có khe hở nhỏ giữa Tỉnh 10° ở Thực Thầm và Tỉnh 15° ở Thuần Thủ đúng như nguyên văn chép lại).*
+- Sách chép **Lương Tổ Cảnh Thước** kế thừa pháp *Trương Hành · Vương Phiên* đem **ba cây biểu kiểm thử tại cùng Dương Thành ở hướng Đông – Tây – Nam – Bắc** lúc Hạ Chí để hiệu chuẩn kinh độ thực ngoài hai điểm Chí và Phân! *(Ghi chú rõ: bản Tứ Khố ở bảng 12 Thứ có khe hở nhỏ giữa Tỉnh 10° ở Thực Thầm và Tỉnh 15° ở Thuần Thủ đúng như nguyên văn chép lại).*
 
 ---
 
@@ -123,10 +123,10 @@ Toàn bộ **Quyển 2** sắp xếp có hệ thống bốn phương **Đông Ph
 **Quyển 5** giải thích nguồn gốc thuật *Phong Giác*: chữ **Giác (Góc)** vừa chỉ **4 phương 4 ngung (tám góc trời đất)**, vừa chỉ thanh âm **Giác** thuộc hành **Mộc / quẻ Tốn / sao Cơ** trong Ngũ Âm:
 
 - **Hai Thiết Bị Chuẩn Quan Trắc Gió:**
-- **Sào Lông Gà (Hành quân):** Trên đất bằng cao rộng dựng sào **5 trượng** *(cổ pháp phương Tốn dựng 3 trượng 5 thước)*, buộc túm **lông gà nặng 8 lạng** *(hoặc 5 lạng)* kẹp dây dài 3–4 thước cho thổi ngang là xem.
+- **Sào Lông Gà (Hành quân):** Trên đất bằng cao rộng dựng sào **5 trượng** *(cổ pháp phương Tốn dựng 3 trượng 5 thước)*, buộc túm **lông gà nặng 8 lạng** *(hoặc 5 lạng)* kẹp dây dài ước **4 thước** cho thổi ngang là xem.
 - **Mâm Tam Túc Ô (Thường trực tại đài):** Đỉnh sào đặt mâm đồng có tượng **Quạ Ba Chân** *(2 chân nối trên đứng ngoài, 1 chân buộc dưới xoay trong)*, miệng quạ ngậm bông hoa xoay theo chiều gió tới.
 - **Bảng Quy Định Sức Gió 8 Thang & Cự Ly Ứng Ngũ Âm:**
-- *Theo lực gió thổi:* Động lá = **10 dặm** · Rung cành nhỏ = **100 dặm** · Lắc nhánh = **200 dặm** · Gãy cành nhỏ = **400 dặm** · Gãy cành lớn = **500 dặm** · Bay cát lăn đá = **1.000 dặm** · Bật gốc đại thụ = **1.500 dặm** *(liên tục 7 ngày 7 đêm thì khắp thiên hạ)*.
+- *Theo lực gió thổi:* Động lá = **10 dặm** · Rung cành nhỏ = **100 dặm** · Lắc nhánh = **200 dặm** · Thương chi *(hư hại nhánh nhỏ)* = **300 dặm** · Gãy cành nhỏ = **400 dặm** · Gãy cành lớn = **500 dặm** · Bay cát lăn đá = **1.000 dặm** · Bật gốc đại thụ = **1.500 dặm** *(liên tục 7 ngày 7 đêm thì khắp thiên hạ)*.
 - *Theo cự ly Ngũ Âm (Gần / Trung / Xa):* **Cung (10 / 100 / 1.000)** · **Thương (9 / 90 / 900)** · **Giác (8 / 80 / 800)** · **Chủy (7 / 70 / 700)** · **Vũ (6 / 60 / 600 dặm)**.
 - **Bát Quái Bát Phong & Chính Sóc Bát Phong & Dụng Sự Nội Bát Phong:**
 - Tám tiết có **Vượng Phong** thổi đúng phương và **Nghịch Phong** thổi từ phương xung: *Lập Xuân Cấn — Điều Phong* · *Xuân Phân Chấn — Minh Thứ Phong* · *Lập Hạ Tốn — Thanh Minh Phong* · *Hạ Chí Ly — Cảnh Phong* · *Lập Thu Khôn — Lương Phong* · *Thu Phân Đoài — Xương Hạp Phong* · *Lập Đông Càn — Bất Chu Phong* · *Đông Chí Khảm — Quảng Mạc Phong*.
@@ -134,7 +134,7 @@ Toàn bộ **Quyển 2** sắp xếp có hệ thống bốn phương **Đông Ph
 - **Ngũ Âm – Lục Tình – Quán Phong Sát Tướng & Chiến Trận Chủ Khách:**
 - *Quan sát tướng địch qua tiếng gió:* Tiếng ầm vang như sấm bò rống (**Cung Phong** — tướng khoan hòa giữ tín), tiếng leng keng chuông khánh (**Thương Phong** — tướng uy mãnh hiếu sát), tiếng rì rào bi ai như ngàn người gọi (**Giác Phong** — tướng nhân hậu khó dối), tiếng rít như ngựa phi lửa reo (**Chủy Phong** — tướng mãnh liệt khó đương), tiếng ào ạt như sóng vỗ (**Vũ Phong** — tướng tham bạo gian tà).
 - *Bảng Lục Tình (12 Chi theo Ngũ Hành sinh vượng):* **Thân Tý = Tham Lang** *(Thủy Bắc phương)* · **Hợi Mão = Âm Tặc** *(Mộc Đông phương)* · **Dần Ngọ = Liêm Trinh** *(Hỏa Nam phương)* · **Tỵ Dậu = Khoan Đại** *(Kim Tây phương)* · **Thìn Mùi = Gian Tà** *(Thượng phương Thủy Mộc cùng cực)* · **Sửu Tuất = Công Chính** *(Hạ phương Kim Hỏa cùng cực)*! *(Ghi chú khảo chứng: bản Tứ Khố Quyển 5 khắc nhầm mấy nét đơn như Dần Thiên cho Dần Ngọ, Canh Ngọ cho Dần Ngọ, Kỷ Dậu cho Tỵ Dậu — người dùng đối chiếu bảng chuẩn Lục Nhâm sẽ nhận ra ngay lỗi tự dạng này.)*
-- *Gió xoáy cung đình & đường đi:* Xác định vị trí người trong nhà từ **Đông đường (Tử Tôn) · Tây đường (Phụ Mẫu) · Bắc đường (Tổ) · Trung đường (Láng Giềng) · Tỉnh Táo (Phụ Nữ) · Mã Khẩu (Nô Bộc) · Môn (Tân Khách)**, phân rõ **Bát Nạn Phong** khi dựng trại và **6 thế gió thủy tai / hỏa tai**.
+- *Gió xoáy cung đình & đường đi:* Xác định vị trí người trong nhà từ **Đông đường (Tử Tôn) · Tây đường (Phụ Mẫu) · Bắc đường (Tổ) · Trung đường (Láng Giềng) · Tỉnh Táo (Phụ Nữ) · Mã Cứu (Bộc Lệ) · Môn (Tân Khách)**, phân rõ **Bát Nạn Phong** khi dựng trại và **6 thế gió thủy tai / hỏa tai**.
 
 ---
 
@@ -149,9 +149,9 @@ Ba quyển **6, 7, 8** chuyển từ khí tượng mặt đất lên quỹ đạ
 - **Chu kỳ biểu kiến Mặt Trời trên Hoàng Đạo:** Mỗi ngày đêm đi đông 1 độ, đủ **365 ngày có dư**. Tại **Đông Chí** Mặt Trời đi ngoài Xích Đạo **24 độ**, cách Bắc Cực **115 độ thiếu cường**, đạt vận tốc **cực nhanh (hơn 1 độ/ngày)**, qua **89 ngày yếu** tới **Xuân Phân** *(cách Bắc Cực 91° thiếu cường)*; tại **Hạ Chí** đi trong Xích Đạo **24 độ**, cách Bắc Cực **67 độ thiếu cường**, đạt vận tốc **cực chậm**, qua **94 ngày yếu** tới **Thu Phân**; sự chênh bất cập khỏi chu thiên sinh ra khái niệm **Tuế Sai**!
 - **10 Huy Khí theo Chu Lễ:** *Tẩm · Tượng · Giám · Huệ · Ám · Mộng · Di · Tự · Tễ · Tưởng*; và bảng phân biệt quầng sáng quanh Mặt Trời: **Bão** (vòng vàng ôm = đại cát), **Đới / Đái** (đặt ngang trên đầu = thăng tước), **Nhị** (chấm hai tai = hòa giải), **Bối** (quay lưng ra ngoài = phản bội), **Quyết** (đứt nhánh hình chữ Sơn = bại), **Đề** (cong như bánh xe = nội/ngoại phản), **Quán / Tương Giao**, kèm **28 Tú Nhật Vựng**!
 - **Quyển 8 (Thái Âm — Tốc Độ 13,37°/Ngày, Bạch Đạo 9 Đạo & Ám Hư):**
-- **Số liệu chuyển động cực chuẩn của Mặt Trăng:** Tốc độ bình quân mỗi ngày là **13 độ 37/100** *(13°37')*; từ sơ sinh đi chậm **12 độ vi cường**, tăng tới **14 độ đại nhược** vào ngày thứ 13, rồi lại chậm xuống 12° vi nhược hết một vòng Cận Điểm trong **27,5 ngày cường**; chu kỳ hợp sóc trung bình quy đổi theo thông suất **200.000 phân kỳ = 5.306 ngày** *(gần 29,53 ngày giữa 2 kỳ Sóc!)*.
+- **Số liệu chuyển động cực chuẩn của Mặt Trăng:** Tốc độ bình quân mỗi ngày là **13 độ 37/100** *(13°37')*; từ sơ sinh đi chậm **12 độ vi cường**, tăng tới **14 độ đại nhược** khi qua khoảng **13 ngày** trong chu kỳ Cận Điểm (~27,5 ngày), rồi lại chậm xuống 12° vi nhược hết một vòng Cận Điểm trong **27,5 ngày cường**; chu kỳ hợp sóc trung bình quy đổi theo thông suất **200.000 phân kỳ = 5.306 ngày** *(gần 29,53 ngày giữa 2 kỳ Sóc!)*.
 - **Bạch Đạo & Cửu Đạo:** Quỹ đạo Mặt Trăng (**Bạch Đạo**) cắt nghiêng Hoàng Đạo **không quá ±6 độ** *(xuất ngoài = Dương / Biểu, nhập trong = Âm / Lý)*, hợp thành **8 đường theo 4 mùa** (Xuân 2 Thanh Đạo · Hạ 2 Xích Đạo · Thu 2 Bạch Đạo · Đông 2 Hắc Đạo); từ giao điểm đi một vòng ngoài/trong mất **13,5 ngày mỗi nửa**, mỗi vòng **thoái giao điểm gần 1 độ rưỡi yếu**.
-- **Thiệu (trăng cuối tháng thấy phương Tây) & Trắc Nặc (mùng 1 thấy phương Đông) & Ám Hư:** Hiện sớm phương Tây là **Thiệu** *(trăng đi quá nhanh = vua chậm trễ tôi kiêu)*, hiện phương Đông là **Trắc Nặc** *(trăng đi quá chậm = vua nghiêm khắc tôi sợ)*; còn **Nguyệt Thực** xảy ra khi trăng tròn đi đúng **Ám Hư** (vùng bóng tối đối xung với Mặt Trời), đậm nhạt tùy sâu nông Hoàng Đạo!
+- **Thiểu/Thiệu (trăng cuối tháng thấy phương Tây) & Trắc Nặc (mùng 1 thấy phương Đông) & Ám Hư:** Hiện sớm phương Tây là **Thiểu/Thiệu** *(trăng đi quá nhanh = vua chậm trễ tôi kiêu; bản Tứ Khố Linh Đài Q.8 khắc tự dạng thành Phỉ, đối chiếu Khai Nguyên Chiêm Kinh là chữ Thiểu)*; hiện phương Đông là **Trắc Nặc** *(trăng đi quá chậm = vua nghiêm khắc tôi sợ)*; còn **Nguyệt Thực** xảy ra khi trăng tròn đi đúng **Ám Hư** (vùng bóng tối đối xung với Mặt Trời), đậm nhạt tùy sâu nông Hoàng Đạo!
 
 ---
 
@@ -165,11 +165,11 @@ Ba quyển **6, 7, 8** chuyển từ khí tượng mặt đất lên quỹ đạ
 
 | Hành Tinh & Tinh Tượng | Phục Hợp Trước/Sau Mặt Trời | Thuận / Lưu / Nghịch Đích Thực | Chu Kỳ Hội Hợp Trọn Vòng (*Phục Kiến Nhất Chung*) |
 | :--- | :--- | :--- | :--- |
-| **Tuế Tinh (Mộc)** *Đông · Nhân · Tướng* | Hợp phục 16 ngày 80p, rời Mặt Trời 13° sáng thấy | Thuận 212d (18°12'), Lưu 24d, Nghịch 46d64p (5°18'), rồi Lưu & Thuận 112d (18°30') | **398 ngày 18 phân** *(hành 13°63' cộng cự ly)* |
+| **Tuế Tinh (Mộc)** *Đông · Nhân · Tướng* | Hợp phục 16 ngày 80p, rời Mặt Trời 13° sáng thấy | Thuận 212d (18°12'), Lưu 24d, Nghịch 46d64p (5°18') đối Nhật, tiếp Nghịch 46d66p (5°18'), Lưu 24d, Thuận 112d (18°30') | **398 ngày 18 phân** *(hành 13°63' cộng cự ly)* |
 | **Huỳnh Hoặc (Hỏa)** *Nam · Lễ · Chấp Pháp* | Hợp phục 69 ngày (49°), rời 20° sáng thấy | Thuận 278d (60°55'), Lưu 13d, Nghịch 28d96p × 2 (8°21' × 2), Lưu 33d, Thuận 228d (63°05') | **779 ngày 91 phân** *(tổng 414°66')* |
 | **Trấn Tinh (Thổ)** *Trung · Tín · Nữ Hậu* | Hợp phục 18 ngày 34p (2°34'), rời 16° sáng thấy | Thuận 84d (4°78'), Lưu 36d88p, Nghịch 50d70p (3°58'), Lưu 36d, Thuận 84d78p | **378 ngày 08 phân** *(tổng 12°83')* |
 | **Thái Bạch (Kim)** *Tây · Nghĩa · Đại Tướng Quân* | Hợp phục 38,5 ngày (49°50'), rời 10° chiều thấy | Chiều Thuận 299d (252°), Lưu 8d, Nghịch 10d95p + 5d, sáng Nghịch 5d + 10d95p, Lưu 28d, Thuận 329,5d (250°) | **583 ngày 90 phân** *(tổng 583°90')* |
-| **Thần Tinh (Thủy)** *Bắc · Trí · Đình Úy* | Hợp phục 16 ngày 30p, rời 14° chiều thấy | Chiều Thuận 36d (36°), Lưu 30d, Nghịch 13d94p (8°06'), rồi Nghịch 12d14p, Lưu sáng 21°, Thuận 26d (36°) | **115 ngày 88 phân** *(tổng 115°88')* |
+| **Thần Tinh (Thủy)** *Bắc · Trí · Đình Úy* | Hợp phục 16 ngày 30p, rời 14° chiều thấy | Chiều Thuận 36d (36°), Lưu 30d, Nghịch 13d94p (8°06'), tiếp Nghịch 12d14p, Lưu sáng cự Nhật 21° thấy phương Đông 3 ngày mới thuận, Thuận 26d (36°) | **115 ngày 88 phân** *(tổng 115°88')* |
 
 - **Luật «3 Dương Kinh Thiên» đối chiếu «2 Âm Bất Kinh Thiên» & Ngũ Trọng – Tương Phạm:**
 - **Mộc · Hỏa · Thổ (3 sao Dương):** Đi chậm hơn Mặt Trời nên ban đêm có thể đi qua đỉnh trời (**Kinh Thiên**), đại diện ngoại bang và điềm nghịch hành vốn là thường lệ.
@@ -186,7 +186,7 @@ Ba quyển **6, 7, 8** chuyển từ khí tượng mặt đất lên quỹ đạ
 **Quyển 10** bước vào phần giá trị thực chứng nhất đời Bắc Tống: thay vì chỉ nói chiêm tượng chung chung, Vương An Lễ và Tư Thiên Giám gắn **tọa độ Cực Kinh – Cực Vĩ (Khứ Cực Độ cách Bắc Cực và Nhập Tú Độ bước vào 28 Tú) theo cuộc đo đạc niên hiệu Hoàng Hựu (1049–1053)** cho toàn bộ **Tam Viên** và **Bắc Đẩu**:
 
 - **Trọng Tâm Bắc Cực & Tử Vi Viên (Định Vị Từ Cực Bắc Trở Xuống):**
-- **Bắc Cực Nữu Tinh:** *Lương Tổ Cảnh đo cách tâm bất động 1 độ dư; Hoàng Hựu đo **1 độ thiếu cường**; Thái Tử **15°** nhập **Tâm 3°**.*
+- **Bắc Cực Nữu Tinh:** *Lương Tổ Cảnh Thước đo cách tâm bất động 1 độ dư; Hoàng Hựu đo **1 độ thiếu cường**; Thái Tử **15°** nhập **Tâm 3°**.*
 - **Tứ Phụ (4°) · Câu Trần (6,5° nhập Bích 5°) · Thiên Hoàng Đại Đế (8,5° nhập Thất 11°) · Ngũ Đế Nội Tọa (12,5° nhập Thất 1°) · Hoa Cái (26° nhập Lâu 4°) · Lục Giáp (15° nhập Khuê 4°) · Nữ Ngự (13,5° nhập Ngưu 1°) · Thiên Trụ (13,5° nhập Nguy sơ) · Âm Đức (19,5° nhập Phòng 2°) · Đại Lý (23,5° nhập Tâm 5°) · Thiên Sàng (22,5° nhập Đê 2,5°).**
 - **15 Sao Phiên Vệ Tử Vi Viên:** *Tả Xu (27,5° Phòng 1°) · Thượng Tể (28° Vĩ 1°) · Thiếu Tể (26° Vĩ 4°) · Thượng Bật (33° Cơ sơ) · Thiếu Bật (18° Đẩu 12°) · Tả Thượng Vệ (15,5° Nữ 7°) · Tả Thiếu Vệ (15,5° Chẩn 5°) · Thượng Phụ (15,5° Dực 4,5°) · Thiếu Phụ (16,5° Liễu 4°) · Hữu Thượng Vệ (19,5° Sâm 8°) · Hữu Thiếu Vệ (18,5° Mão 9°) · Thiếu Thượng Thừa (20° Vị 0,5°).*
 - **Thiên Ất (20,5° nhập Kháng 1°) · Thái Ất (21° nhập Kháng 0,5°) · Truyền Xá (28,5° Vị 5°) · Các Đạo (48° Khuê 4,5°) · Sách Tinh (33,5° Bích 5°) · Văn Xương (34,5° Liễu 2,5°) · Thiên Lao (28° Trương 6°) · Thái Dương Thủ (55° Dực 10°).**
@@ -194,16 +194,16 @@ Ba quyển **6, 7, 8** chuyển từ khí tượng mặt đất lên quỹ đạ
 
 | Ngôi Bắc Đẩu & Phụ | Khứ Cực Độ (*Cách Bắc Cực*) | Nhập Tú Độ (*Tọa Độ 28 Tú*) | Biểu Trưng Thiên Văn & Pháp Lệnh |
 | :--- | :--- | :--- | :--- |
-| **1 · Thiên Xu** *(Tham Lang)* | **23°** | Nhập **Trương 10°** | Khởi đầu Đẩu Khôi · *Âm hình Nữ Chủ* · chủ Nhật/Sở |
-| **2 · Thiên Tuyền** *(Cự Môn)* | **29°** | Nhập **Trương 10°** | *Kim Tinh* · tai biến · chủ Lương; khéo sửa cung điện |
-| **3 · Thiên Cơ** *(Lộc Tồn)* | **31°** | Nhập **Dực 11°** | *Chủ Hỏa / Ngô* · răn việc bạo ngược dân |
-| **4 · Thiên Quyền** *(Văn Khúc)* | **27°** | Nhập **Chẩn sơ độ** | *Chủ Thủy / Phạt Vô Đạo* · răn sai thời lệnh |
-| **5 · Ngọc Hành** *(Liêm Trinh)* | **28°** | Nhập **Chẩn 11°** | *Chủ Thổ / Triệu* · giữ hòa âm nhạc |
-| **6 · Khai Dương** *(Vũ Khúc)* | **30°** | Nhập **Giác 2,5°** | *Chủ Thổ / Yên · Thiên Thương* · răn hình ngục khắc nghiệt |
-| **7 · Dao Quang** *(Phá Quân)* | **35°** | Nhập **Giác 9°** | *Ứng Tinh · Chủ Tề* · răn thích đông quân |
-| **8 · Phụ Tinh** *(Tả Phụ)* | **30°** | Nhập **Giác 2,5°** | Cận kề Khai Dương · *Tướng Phụ Tề* · tối kỵ sáng ngang Đẩu |
+| **1 · Thiên Xu** *(Tham Lang)* | **23°** | Nhập **Trương 10°** | *Chính Tinh · Dương Đức Thiên Tử* · chủ Nhật / **Tần** |
+| **2 · Thiên Tuyền** *(Cự Môn)* | **29°** | Nhập **Trương 10°** | *Pháp Tinh · Âm Hình Nữ Chủ* · chủ Nguyệt / **Sở** |
+| **3 · Thiên Cơ** *(Lộc Tồn)* | **31°** | Nhập **Dực 11°** | *Kim Tinh · Nhân Chủ Họa Hại* · chủ Hỏa / **Lương** |
+| **4 · Thiên Quyền** *(Văn Khúc)* | **27°** | Nhập **Chẩn sơ độ** | *Phạt Vô Đạo* · chủ Thủy / **Ngô** · răn sai thời lệnh |
+| **5 · Ngọc Hành** *(Liêm Trinh)* | **28°** | Nhập **Chẩn 11°** | *Sát Tinh · Trung Ương Âm* · chủ Thổ / **Triệu** · giữ hòa âm nhạc |
+| **6 · Khai Dương** *(Vũ Khúc)* | **30°** | Nhập **Giác 2,5°** | *Nguy Tinh · Chủ Luật & Thiên Thương* · chủ Thổ / **Yên** |
+| **7 · Dao Quang** *(Phá Quân)* | **35°** | Nhập **Giác 9°** | *Bộ Tinh · Ứng Tinh vi Lữ* · răn thích đông quân |
+| **8 · Phụ Tinh** *(Tả Phụ)* | **30°** | Nhập **Giác 2,5°** | Phụ Khai Dương · *Thành Tướng · Chủ Tề* · tối kỵ sáng ngang Đẩu |
 
-- **Thái Vi Viên & Thiên Thị Viên:** *Thái Vi* hai bờ 10 sao nhập *Dực 1°–12°* và *Chẩn 0,5°–14°* *(Ngũ Đế Tọa 71° nhập Dực 11° · Thái Tử 66,5° Dực 11,5° · Linh Đài 80,5° Dực sơ · Minh Đường 90° Dực 4,5° · Tam Đài Thượng 39,5° Liễu 2° / Trung 43° Trương 2° / Hạ 52° Dực 2°)*. *Thiên Thị Viên* trải **22 nước** từ *Đê – Phòng – Tâm – Vĩ – Cơ – Đẩu* *(Tần 76° Đê 12,5° đến Ngô Việt 78° Đẩu 9°)*, trọng tâm là **Đế Tọa (75° nhập Vĩ 10°) · Hậu Tinh (78,5° nhập Vĩ 16°) · Quán Sách (60,5° Đê 3,5°) · Thất Công (44,5° Đê sơ)**.
+- **Thái Vi Viên & Thiên Thị Viên:** *Thái Vi* hai bờ 10 sao nhập *Dực 1°–12°* và *Chẩn 0,5°–14°* *(Ngũ Đế Tọa 71° nhập Dực 11° · Thái Tử 66,5° Dực 11,5° · Linh Đài 80,5° Dực sơ · Minh Đường 90° Dực 4,5° · Tam Đài Thượng 39,5° Liễu 2° / Trung 43° Trương 2° / Hạ 52° Dực 2°)*. *Thiên Thị Viên* trải **22 nước** từ *Đê – Phòng – Tâm – Vĩ – Cơ – Đẩu* *(Tần 76° Đê 12,5° đến Ngô Việt 78° Đẩu 9°)*, trọng tâm là **Đế Tọa (75° nhập Vĩ 10°) · Hầu Tinh (78,5° nhập Vĩ 16°) · Quán Sách (60,5° Đê 3,5°) · Thất Công (44,5° Đê sơ)**.
 
 ---
 
@@ -224,5 +224,5 @@ Năm quyển cuối hoàn tất bộ tổng đồ **28 Tú bốn phương (Q.11�
 
 - **Quyển 15 · 6 Thụy Tinh, 39 Yêu Tinh Kinh Phòng, 17 Tạp Yêu, 5 Khách Tinh & Lưu Tinh:**
 - **6 Thụy Tinh** *(lành — nước đại thịnh mới xuất hiện)*: **Cảnh Tinh** *(hình bán nguyệt, hoặc 3 sao vàng đỏ xanh hợp thành)* · **Chu Bá** *(vàng nhuận không tia)* · **Hàm Dự** · **Cách Trạch** · **Quy Tà** · **Thiên Bảo** *(như sao băng có tiếng như đuốc rơi đất khiến gà rừng gáy)*.
-- **Yêu Tinh (Hung — đoạn mở đầu ghi 35 tòa Kinh Phòng nhưng chia theo Ngũ Tinh liệt kê đủ 39 tên):** *Mộc tinh 7 sao* *(Thiên Bàng · Thiên Thương · Thiên Hoạt · Thiên Xung · Quốc Hoàng · Phản Đăng · Thương Tuệ)*, *Hỏa tinh 6 sao* *(Kỳ Đán · Xi Vưu · Kỳ Minh · Tư Nguy · Thiên Sàm · Xích Tuệ)*, *Thổ tinh 9 sao* *(Ngũ Tàn · Lục Tặc · Ngục Hán · Đại Bí · Chiêu Tinh · Phất Tinh · Tuần Thủy · Hệ Cữu · Hoàng Tuệ)*, *Kim tinh 9 sao* *(Thiên Xử · Thiên Phụ · Phục Hư · Đại Bại · Tư Gian · Thiên Cẩu · Thiên Tàn · Tốt Khởi · Bạch Tuệ)*, *Thủy tinh 8 sao* *(Thiên Tại · Bị Nữ · Phất Xu · Diệt Bảo · Nhiễu Duy · Giá Lý · Đại Cựu · Hắc Tuệ)*, kèm **Tuệ Tinh / Bội Tinh / Trường Tinh** và **17 Tạp Yêu** *(Thiên Phong · Chúc Tinh · Bồng Tinh · Trường Canh · Điền Tinh · Địa Tạng Tàng Quang · Lão Tử và nhiều tên khác)*.
+- **Yêu Tinh (Hung — đoạn mở đầu ghi 35 tòa Kinh Phòng nhưng chia theo Ngũ Tinh liệt kê đủ 39 tên):** *Mộc tinh 7 sao* *(Thiên Bàng · Thiên Thương · Thiên Hoạt · Thiên Xung · Quốc Hoàng · Phản Đăng · Thương Tuệ)*, *Hỏa tinh 6 sao* *(Kỳ Đán · Xi Vưu · Kỳ Minh · Tư Nguy · Thiên Sàm · Xích Tuệ)*, *Thổ tinh 9 sao* *(Ngũ Tàn · Lục Tặc · Ngục Hán · Đại Bí · Chiêu Tinh · Phất Tinh · Tuần Thủy · Hệ Cữu · Hoàng Tuệ)*, *Kim tinh 9 sao* *(Thiên Xử · Thiên Phụ · Phục Hư · Đại Bại · Tư Gian · Thiên Cẩu · Thiên Tàn · Tốt Khởi · Bạch Tuệ)*, *Thủy tinh 8 sao* *(Thiên Tại · Bị Nữ · Phất Xu · Diệt Bảo · Nhiễu Duyên · Giá Lý · Đại Cựu · Hắc Tuệ)*, kèm **Tuệ Tinh / Bội Tinh / Trường Tinh** và **17 Tạp Yêu** *(Thiên Phong · Chúc Tinh · Bồng Tinh · Trường Canh · Điền Tinh · Địa Duy Tàng Quang · Lão Tử và nhiều tên khác)*.
 - **5 Khách Tinh** *(Chu Bá · Lão Hình · Bồng Nhứ · Quốc Hoàng · Ôn Tinh)* và **Lưu Tinh 4 dạng**: từ trên xuống là **Lưu**, từ dưới lên là **Phi**, rơi xuống đất là **Trụy**, sao lớn mất dấu là **Bôn** *(kết trọn 15 Quyển Linh Đài Bí Uyển của Tư Thiên Giám Bắc Tống)*!
