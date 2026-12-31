@@ -25,6 +25,25 @@ const DOMAIN_COLOR = {
   creative:  "#d65a4a",
 };
 
+const DOMAIN_LABEL_VI = {
+  decision:  "Quyết định",
+  work:      "Công việc",
+  finance:   "Tiền bạc",
+  relations: "Quan hệ",
+  health:    "Sức khỏe",
+  creative:  "Sáng tạo",
+};
+
+function runtimeModeLabel(mode) {
+  if (mode === "PRODUCTION") return "Chính thức";
+  return "Thử nghiệm";
+}
+
+function isAuthError(err) {
+  const msg = err instanceof Error ? err.message : String(err || "");
+  return err?.status === 401 || /\bHTTP 401\b/i.test(msg) || /Authentication required/i.test(msg);
+}
+
 const inputBirth = ref("");
 
 // MỘT NGUỒN: ngày sinh lấy từ hồ sơ tài khoản đang chọn; đổi profile → tự cập nhật + chạy lại.
@@ -117,7 +136,9 @@ async function preRegister() {
       registerStatus.value = `Trạng thái: ${result.status}`;
     }
   } catch (err) {
-    errorMsg.value = err?.message || String(err);
+    errorMsg.value = isAuthError(err)
+      ? "Bạn cần đăng nhập để khóa dự đoán và xem nhật ký đối chiếu."
+      : (err?.message || String(err));
   } finally {
     loading.value = false;
   }
@@ -131,7 +152,9 @@ async function refreshPredictions(profileHash) {
     const a = await getGpsAccuracy({ profileHash });
     accuracy.value = a;
   } catch (err) {
-    errorMsg.value = err?.message || String(err);
+    errorMsg.value = isAuthError(err)
+      ? "Bạn cần đăng nhập để xem các gợi ý đã khóa."
+      : (err?.message || String(err));
   }
 }
 
@@ -161,7 +184,9 @@ async function submitFeedback(predictionId, responseEnum) {
       registerStatus.value = `${r.status}: ${r.message}`;
     }
   } catch (err) {
-    errorMsg.value = err?.message || String(err);
+    errorMsg.value = isAuthError(err)
+      ? "Bạn cần đăng nhập để chấm đối chiếu dự đoán."
+      : (err?.message || String(err));
   }
 }
 
@@ -178,7 +203,7 @@ function isPast(forDate) {
     </div>
 
     <div v-if="gpsDay && gpsDay.runtime_mode" class="experimental-banner">
-      <strong>{{ gpsDay.runtime_mode.mode }}:</strong>
+      <strong>{{ runtimeModeLabel(gpsDay.runtime_mode.mode) }}:</strong>
       {{ gpsDay.runtime_mode.message }}
     </div>
 
@@ -258,7 +283,6 @@ function isPast(forDate) {
               · cá nhân {{ t.personal_only_score }} → gộp {{ t.score }}
             </span>
           </div>
-          <div class="t-rule">quy tắc: <code>{{ t.rule_id }}</code></div>
         </li>
       </ul>
     </template>
@@ -290,7 +314,7 @@ function isPast(forDate) {
             :class="{ done: p.status === 'feedback_received' }">
             <div class="p-head">
               <span class="p-hour">{{ p.for_hour_branch }}</span>
-              <span class="p-domain" :style="{ color: DOMAIN_COLOR[p.domain] }">{{ p.domain }}</span>
+              <span class="p-domain" :style="{ color: DOMAIN_COLOR[p.domain] }">{{ DOMAIN_LABEL_VI[p.domain] || p.domain }}</span>
               <span class="p-score">{{ p.score }}</span>
               <span class="p-status">{{ p.status === 'feedback_received' ? 'đã chấm' : 'chờ đối chiếu' }}</span>
             </div>

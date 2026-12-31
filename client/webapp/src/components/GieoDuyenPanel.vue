@@ -915,8 +915,16 @@ async function runDuyenTho() {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
-    const d = await r.json();
-    dtho.value = d.narrative || ("Lỗi: " + (d.error || "thử lại"));
+    if (r.status === 401) {
+      dtho.value = "Bạn cần đăng nhập để nghe lời tâm tình về duyên của bạn.";
+      return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
+      return;
+    }
+    dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
   } catch (e) { dtho.value = "Lỗi kết nối."; } finally { dthoLoading.value = false; }
 }
 

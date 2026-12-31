@@ -1752,6 +1752,12 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
 }
 
 @media (max-width: 640px) {
+  .workspace-editorial .main-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 4px;
+    padding: 4px 10px 6px;
+  }
   .workspace-editorial .topbar-v2 {
     display: flex;
     flex-wrap: nowrap;

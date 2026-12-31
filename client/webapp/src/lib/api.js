@@ -16,11 +16,13 @@ function normalizeApiBase(raw) {
 const API_BASE = normalizeApiBase((import.meta.env.VITE_API_BASE || "").trim());
 
 export function getApiBaseDisplay() {
+  if (!import.meta.env.DEV) return "";
   return API_BASE || "(để trống VITE_API_BASE → gọi /api… qua Vite proxy)";
 }
 
-/** Hướng xử lý khi :8000 bị app khác chiếm hoặc proxy trỏ nhầm. */
+/** Hướng xử lý khi :8000 bị app khác chiếm hoặc proxy trỏ nhầm (chỉ hiện ở môi trường dev). */
 export function portMismatchSetupHint() {
+  if (!import.meta.env.DEV) return "";
   return [
     "• Xem process nào đang nghe cổng:  lsof -nP -iTCP:8000 -sTCP:LISTEN",
     "• Hoặc chạy YI-CHRONOS trên cổng khác (ví dụ 8010):",
@@ -103,11 +105,14 @@ async function request(path, options = {}) {
       ...options,
     });
   } catch (err) {
-    const name = err?.name || "NetworkError";
-    const message = err?.message || String(err);
-    throw new Error(
-      `${name}: ${message}. URL: ${url || path}. Backend cần chạy tại http://127.0.0.1:8000 (vd: ./scripts/dev-up.sh) hoặc đặt VITE_API_BASE đúng.`,
-    );
+    if (import.meta.env.DEV) {
+      const name = err?.name || "NetworkError";
+      const message = err?.message || String(err);
+      throw new Error(
+        `${name}: ${message}. URL: ${url || path}. Backend cần chạy tại http://127.0.0.1:8000 (vd: ./scripts/dev-up.sh) hoặc đặt VITE_API_BASE đúng.`,
+      );
+    }
+    throw new Error("Không kết nối được tới máy chủ. Vui lòng thử lại sau ít phút.");
   }
   const text = await response.text();
   if (!response.ok) {
@@ -433,11 +438,22 @@ export async function castLucHao(payload) {
   }
 }
 
-/** Gợi ý tiếng Việt khi call Lục Hào thất bại (404 thường do sai process trên cổng đích). */
-export function lucHaoFailureHint(originalError) {
+/** Gợi ý tiếng Việt khi gọi Lục Hào thất bại (tuyệt đối không lộ lệnh dev/header trên bản chạy thật). */
+export function lucHaoFailureHint(originalError, isDev = import.meta.env.DEV) {
   const msg = originalError instanceof Error ? originalError.message : String(originalError || "");
+  if (originalError?.status === 401 || /\bHTTP 401\b/i.test(msg) || /Authentication required/i.test(msg)) {
+    return "Bạn cần đăng nhập để gieo quẻ Lục Hào và lưu hồ sơ.";
+  }
+  if (!isDev) {
+    if (/Failed to fetch|Load failed|NetworkError|ECONNREFUSED|Network request failed/i.test(msg)) {
+      return "Hiện chưa kết nối được để luận quẻ Lục Hào. Vui lòng kiểm tra mạng và thử lại sau.";
+    }
+    return "Hiện chưa luận được quẻ Lục Hào. Vui lòng thử gieo lại sau ít phút.";
+  }
   const head = "Không gọi được API Lục Hào. Kiểm tra backend rồi gieo lại.";
-  const baseLine = `\n\nĐịa chỉ API: ${getApiBaseDisplay()}\n\n${portMismatchSetupHint()}`;
+  const hint = portMismatchSetupHint();
+  const base = getApiBaseDisplay();
+  const baseLine = hint ? `\n\nĐịa chỉ API: ${base}\n\n${hint}` : "";
   if (/HTTP 404\b/.test(msg)) {
     return `${head}\n${msg}\n\nGợi ý (404): Cổng backend đích không có route YI-CHRONOS — thường do process khác đã chiếm cổng (thường :8000) hoặc VITE_API_BASE / VITE_DEV_PROXY_TARGET trỏ nhầm.\nChạy đúng app từ thư mục gốc repo:\n  source .venv/bin/activate && python -m uvicorn api.main:app --host 127.0.0.1 --port 8000${baseLine}`;
   }

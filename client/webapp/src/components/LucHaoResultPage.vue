@@ -100,7 +100,10 @@ async function onSaveCase() {
     savedCaseId.value = response.case_id;
     saveStatus.value = `Đã lưu hồ sơ: ${response.case_id}`;
   } catch (error) {
-    saveError.value = "Không lưu được hồ sơ nghiệm. Kiểm tra backend rồi thử lại.";
+    const msg = error instanceof Error ? error.message : String(error || "");
+    saveError.value = error?.status === 401 || /\bHTTP 401\b/i.test(msg)
+      ? "Bạn cần đăng nhập để lưu hồ sơ nghiệm."
+      : "Không lưu được hồ sơ nghiệm. Vui lòng thử lại sau.";
   }
 }
 
@@ -126,7 +129,10 @@ async function onSubmitFeedback() {
     const response = await submitLucHaoFeedback(payload);
     feedbackStatus.value = `Đã lưu phản hồi: ${response.feedback_id}`;
   } catch (error) {
-    feedbackError.value = "Không lưu được phản hồi hậu nghiệm.";
+    const msg = error instanceof Error ? error.message : String(error || "");
+    feedbackError.value = error?.status === 401 || /\bHTTP 401\b/i.test(msg)
+      ? "Bạn cần đăng nhập để gửi phản hồi hậu nghiệm."
+      : "Không lưu được phản hồi hậu nghiệm.";
   }
 }
 
