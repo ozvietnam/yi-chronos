@@ -489,6 +489,13 @@ const lapXuanTruocTetNote = computed(() => {
   }
   return null;
 });
+
+const doiGio1943Note = computed(() => {
+  const data = batTuData.value;
+  const solarYear = Number(String(data?.birth_datetime_local || "").slice(0, 4));
+  if (!Number.isFinite(solarYear) || solarYear < 1943 || solarYear > 1975) return null;
+  return { solarYear };
+});
 </script>
 
 <template>
@@ -589,6 +596,24 @@ const lapXuanTruocTetNote = computed(() => {
           Khi đối chiếu với lá số theo năm âm lịch, tên năm can chi sẽ lệch nhau 1 năm.
         </p>
       </div>
+      <div
+        v-if="doiGio1943Note"
+        class="dt-doc-hai bt-da-ty-note bt-doi-gio-note"
+        data-test="battu-doi-gio-note"
+      >
+        <p class="ts-hai-cach">
+          <strong>Lưu ý đổi giờ lịch sử ({{ doiGio1943Note.solarYear }}).</strong>
+          Trong giai đoạn 1943–1975, đồng hồ Việt Nam có nhiều đợt chạy sớm +1 đến +2 giờ (miền Nam
+          79,90% số ngày, miền Bắc 30,82%; 49,07% ngày hai miền khác giờ và 5,28% ngày sổ múi giờ
+          quốc tế lệch bảng sách cổ). Hãy chọn đúng tỉnh sinh (Bắc hay Nam vĩ tuyến 17) để hệ thống
+          đối chiếu giờ lịch sử.
+        </p>
+      </div>
+      <p class="bt-solar-note" data-test="battu-solar-note">
+        Giờ Mặt Trời thật tại Việt Nam lệch −23 đến +34 phút so với UTC+7 tuỳ kinh độ và mùa (dịp
+        Lập Xuân 2000–2050: Điện Biên lật Chi giờ 10/51 năm = 19,61%, Đà Nẵng 0/51 năm = 0,00%) —
+        nên chọn đúng nơi sinh nếu giờ sinh sát ranh canh giờ lẻ.
+      </p>
 
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
@@ -2002,6 +2027,13 @@ const lapXuanTruocTetNote = computed(() => {
   line-height: 1.7;
 }
 .bt-note b { color: var(--read-heading); }
+
+.bt-solar-note {
+  font-size: calc(13px * var(--reading-scale));
+  color: var(--read-text-dim);
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
 
 .bt-paradigm-note {
   font-size: calc(15px * var(--reading-scale));
