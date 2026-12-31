@@ -16,6 +16,7 @@ Sổ KHÔNG chép các câu thuộc mấy loại sau (kê ở `CAU_DE_LAI`, ch�
 """
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 from typing import Callable
 
@@ -128,7 +129,9 @@ class BoiCanh:
     def __init__(self, state: dict):
         p = state["tu_tru"]["pillars"]
         self.state = state
-        self.gioi = "nữ" if str(state.get("gender", "nam")).lower() in ("nữ", "nu", "female", "f") else "nam"
+        raw_gender = state.get("gender", "nam")
+        norm_gender = unicodedata.normalize("NFC", raw_gender).strip().casefold() if isinstance(raw_gender, str) else ""
+        self.gioi = "nữ" if norm_gender in ("nữ", "nu", "female", "f") else "nam"
         self.can = {t: p[t]["stem"] for t in CAC_TRU}
         self.chi = {t: p[t]["branch"] for t in CAC_TRU}
         self.nc = self.can["day"]

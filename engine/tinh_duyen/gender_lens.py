@@ -33,6 +33,8 @@ nhưng KHÔNG BAO GIỜ phán 'tái hôn / khắc chồng' cho nam (term_map đ�
 """
 from __future__ import annotations
 
+import unicodedata
+
 import re
 from typing import Optional
 
@@ -62,7 +64,7 @@ _FEMALE_TOKENS = {"nu", "nữ", "female", "f", "woman", "gái", "girl", "bà", "
 
 def norm_gender(gender: Optional[str]) -> str:
     """Chuẩn hoá về 'nam' / 'nu'. Mặc định (None/lạ) → 'nu' (flagship)."""
-    g = (gender or "").strip().lower()
+    g = unicodedata.normalize("NFC", gender or "").strip().casefold()
     if g in _MALE_TOKENS:
         return "nam"
     return "nu"

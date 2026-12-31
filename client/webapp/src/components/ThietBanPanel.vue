@@ -303,6 +303,21 @@ async function runSearch() {
 
       <GioDongHo :sinh="birthInput" chi-nho />
 
+      <p v-if="activeTab === 'lap-so'" class="tb-base-rate" data-test="thiet-ban-lap-so-base-rate">
+        <b>Lưu ý tỷ lệ nền (Lập Số):</b> bảng gốc có <code>750</code> mã Bản Mệnh (<code>181–930</code>) và
+        <code>1.500</code> ô Sơ/Chính Khắc (<code>1.499</code> ô nguyên bản + <code>1</code> ô bù đối xứng
+        <code>正刻|700 → 遁</code>; <code>749/749</code> cặp đảo 6 hào). Có <code>256/288</code> (<code>88,89%</code>)
+        nhóm độ lệch đủ 4 hạng mục (<code>32/288 = 11,11%</code> thiếu: tài năng <code>18</code>, tài vận
+        <code>8</code>, huynh đệ <code>6</code>).
+      </p>
+      <p v-else-if="activeTab === 'kao-khac'" class="tb-base-rate" data-test="thiet-ban-kao-khac-base-rate">
+        <b>Lưu ý tỷ lệ nền (60 Hoa Giáp):</b> Khảo Khắc chỉ sinh <code>27/64</code> (<code>42,19%</code>) quẻ
+        (hạ quái <code>4/8</code>: Cấn <code>25</code>, Khôn <code>12</code>, Càn <code>12</code>, Tốn <code>11</code>;
+        vắng Chấn/Khảm/Đoài/Ly). Tuổi gợi ý tập trung ở Tỵ <code>12</code>, Ngọ <code>9</code>, Hợi <code>9</code>
+        (<code>30/60 = 50,00%</code>) và vắng Dần/Thân/Dậu (<code>0/60</code>); mức trùng ngẫu nhiên với cha hoặc mẹ
+        là <code>15,97%</code> (<code>9/144 = 6,25%</code> cặp cha–mẹ đều trượt).
+      </p>
+
       <div class="tb-actions">
         <button v-if="activeTab === 'lap-so'" type="button" class="btn-primary tb-run-btn" :disabled="loading" @click="runLapSo">
           {{ loading ? "Đang tính..." : "Lập số Thiết Bản" }}
@@ -620,6 +635,17 @@ async function runSearch() {
 }
 .tb-zh { font-size: 1.02rem; color: var(--read-han); }
 .tb-muted { color: var(--read-text-dim); font-size: 0.82rem; }
+.tb-base-rate {
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  color: var(--read-text-soft);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  margin: 10px 0 0;
+}
+.tb-base-rate code { font-family: inherit; font-weight: 600; color: var(--read-text); }
 .tb-list { padding-left: 18px; font-size: 0.88rem; color: var(--read-text-soft); display: flex; flex-direction: column; gap: 6px; }
 .tb-pdf-box {
   margin-top: 14px;

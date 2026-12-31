@@ -522,9 +522,9 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 18 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
+    // Đủ 20 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(18);
+    expect(pdfLinks.length).toBe(20);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
@@ -816,11 +816,11 @@ describe("NhanTuongPanel", () => {
     expect(tkDrawer.textContent).toContain("Bốn chu kỳ động của Khí Sắc");
     expect(tkDrawer.textContent).toContain("早透、晝滿、晚停、暮靜");
 
-    // Ngăn câu đố 8 hiểu lầm mặc định đóng, đủ 8 câu
+    // Ngăn 10 câu tự kiểm mặc định đóng, đủ 10 câu
     const quizDrawer = host.querySelector(".nt-quiz-drawer");
     expect(quizDrawer).not.toBeNull();
     expect(quizDrawer.open).toBe(false);
-    expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(8);
+    expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(10);
 
     // Đánh dấu tự rèn 7 ngày ngay trong bộ nhớ tạm (không lưu đĩa)
     const habitSteps = [...host.querySelectorAll("button.nt-plan-step")];

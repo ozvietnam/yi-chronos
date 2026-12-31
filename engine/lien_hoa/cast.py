@@ -7,6 +7,7 @@ bản quái kiện with 5 / 9 / 13 không thời sự.
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 
 from .constants import METHOD_ID, SOURCE_REF, TRIGRAM_ELEMENT
@@ -68,6 +69,7 @@ def cast_lien_hoa(
     """
     if number_right_hand < 1 or number_left_hand < 1:
         raise ValueError("Both P and T must be ≥ 1")
+    gender = unicodedata.normalize("NFC", gender or "").strip().casefold()
     if gender not in ("nam", "nữ"):
         raise ValueError("gender must be 'nam' or 'nữ'")
 

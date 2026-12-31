@@ -9,6 +9,7 @@ Rules (Xuân Cang, «Tám chữ Hà Lạc», tr. 31–32):
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import asdict, dataclass
 
 from core.hexagram import get_hexagram_by_binary
@@ -58,6 +59,10 @@ def nguyen_cua_nam(nam_can_chi: int) -> int:
     return ((nam_can_chi - NAM_DAU_THUONG_NGUYEN) % 180) // 60
 
 
+def _norm_gender(gender: str) -> str:
+    return unicodedata.normalize("NFC", gender).strip().casefold() if isinstance(gender, str) else ""
+
+
 def que_cua_so_5(nguyen: int, gender: str, year_is_yang: bool) -> str:
     """Luật Tam nguyên cho mã số 5 (tr. 32).
 
@@ -65,7 +70,7 @@ def que_cua_so_5(nguyen: int, gender: str, year_is_yang: bool) -> str:
     Sinh vào Hạ nguyên, không kể tuổi Âm Dương, Nam là Ly. Nữ là Đoài.
     Sinh vào Trung nguyên: Dương Nam, Âm nữ là Cấn; Dương Nữ, Âm Nam là Khôn.»
     """
-    nam = gender == "nam"
+    nam = _norm_gender(gender) == "nam"
     if nguyen == 0:
         return "Cấn" if nam else "Khôn"
     if nguyen == 2:
@@ -78,8 +83,9 @@ def number_to_trigram(n: int, *, nguyen: int | None, gender: str, year_is_yang: 
     if n == 5:
         if nguyen is None:
             raise ValueError("Mã số 5 cần biết năm sinh thuộc nguyên nào (Luật Tam nguyên, tr. 32)")
-        que = que_cua_so_5(nguyen, gender, year_is_yang)
-        tuoi = ("dương " if year_is_yang else "âm ") + gender
+        g = _norm_gender(gender)
+        que = que_cua_so_5(nguyen, g, year_is_yang)
+        tuoi = ("dương " if year_is_yang else "âm ") + g
         notes.append(
             f"Mã số 5 không ứng với quẻ nào trong bảng, nên lấy quẻ theo Luật Tam nguyên: sinh vào {TEN_NGUYEN[nguyen]}, "
             f"{tuoi}, lấy quẻ {que} (Xuân Cang, «Tám chữ Hà Lạc», tr. {TRANG_TAM_NGUYEN})."
@@ -102,11 +108,12 @@ def assemble_tien_thien(
     `nguyen` (0, 1, 2 = Thượng, Trung, Hạ nguyên) chỉ cần khi có mã số 5.
     """
     notes: list[str] = []
+    g = _norm_gender(gender)
     year_is_yang = year_stem in YANG_STEMS
-    doi = dict(nguyen=nguyen, gender=gender, year_is_yang=year_is_yang, notes=notes)
+    doi = dict(nguyen=nguyen, gender=g, year_is_yang=year_is_yang, notes=notes)
 
     # Dương nam, âm nữ: trị số Dương ở hàng trên (quẻ thượng); âm nam, dương nữ: trị số Âm ở hàng trên (tr. 31).
-    if (year_is_yang and gender == "nam") or (not year_is_yang and gender == "nữ"):
+    if (year_is_yang and g == "nam") or (not year_is_yang and g == "nữ"):
         upper_source = "thien"
         upper_trigram = number_to_trigram(pools_tien_reduced, **doi)
         lower_trigram = number_to_trigram(pools_dia_reduced, **doi)

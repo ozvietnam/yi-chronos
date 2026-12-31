@@ -12,6 +12,8 @@ câu đoán sinh trai hay gái, câu về mẹ kế và cha mẹ tái hôn (`so_
 
 from __future__ import annotations
 
+import unicodedata
+
 from .so_doi_song import SACH, TEN_TRU, BoiCanh, goi_muc
 from .thap_than import thap_than_of
 
@@ -83,7 +85,9 @@ def analyze_luc_than(bat_tu_state: dict) -> dict:
     """Kê sao và cung của từng người thân theo sách, cùng chỗ đứng của sao ấy trong lá."""
     if "tu_tru" not in bat_tu_state:
         raise ValueError("bat_tu_state must contain 'tu_tru' key")
-    gender = bat_tu_state.get("gender", "nam")
+    raw_gender = bat_tu_state.get("gender", "nam")
+    norm_gender = unicodedata.normalize("NFC", raw_gender).strip().casefold() if isinstance(raw_gender, str) else ""
+    gender = norm_gender if norm_gender in ("nam", "nữ") else raw_gender
     pillars = bat_tu_state["tu_tru"]["pillars"]
     nc = bat_tu_state["tu_tru"]["day_master"]["stem"]
 
