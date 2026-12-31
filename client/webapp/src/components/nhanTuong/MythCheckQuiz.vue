@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Mười tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 14 cặp đối thoại Đông–Tây trên 28 ấn phẩm cổ điển (lưới cân xứng 2×9).
+// Hai mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 15 cặp đối thoại Đông–Tây trên 30 ấn phẩm cổ điển (lưới cân xứng 2×10).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
