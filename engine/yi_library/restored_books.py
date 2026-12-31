@@ -670,31 +670,44 @@ def _is_md_table_sep(line: str) -> bool:
     return bool(_re.fullmatch(_TABLE_SEP_RE, line.strip()))
 
 
+def _strip_html_comments(text: str) -> str:
+    """Loại bỏ chú thích HTML <!-- ... --> theo vòng lặp tuyến tính O(n)."""
+    out: list[str] = []
+    pos = 0
+    prev_comment_at_sol = False
+    while True:
+        start = text.find("<!--", pos)
+        if start == -1:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        at_sol = (
+            start == 0
+            or text[start - 1] == "\n"
+            or (start == pos and prev_comment_at_sol)
+        )
+        end = text.find("-->", start + 4)
+        if end == -1:
+            break
+        pos = end + 3
+        if at_sol:
+            while pos < len(text) and text[pos] in (" ", "\t"):
+                pos += 1
+        prev_comment_at_sol = at_sol
+    return "".join(out)
+
+
 def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
     import html as _html
 
     blocks: list[str] = []
-    lines = md_text.splitlines()
+    lines = _strip_html_comments(md_text).splitlines()
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
-        stripped = line.strip()
-        if not stripped:
+        if not line.strip():
             i += 1
             continue
-        if stripped.startswith("<!--"):
-            if "-->" in stripped:
-                rest = stripped.split("-->", 1)[1].strip()
-                if not rest:
-                    i += 1
-                    continue
-                line = rest
-            else:
-                i += 1
-                while i < len(lines) and "-->" not in lines[i]:
-                    i += 1
-                i += 1
-                continue
         if line.startswith("# "):
             blocks.append(f"<h1>{_escape_inline_md(line[2:].strip())}</h1>")
             i += 1
@@ -735,7 +748,7 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         para_lines = [line.strip()]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ", "<!--")):
+        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ")):
             para_lines.append(lines[i].strip())
             i += 1
         blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")
