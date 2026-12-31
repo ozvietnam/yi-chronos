@@ -1,0 +1,308 @@
+{
+  "dot": 174,
+  "chuyen_khao": 75,
+  "hoa_ky_vs_books": {
+    "total_cells": 168,
+    "o_van_han_both_mieu_count": 22,
+    "o_van_han_tan_bien_only_mieu_count": 18,
+    "o_van_han_toan_thu_only_mieu_count": 26,
+    "o_van_han_mismatch_total": 44,
+    "o_van_han_mismatch_pct": 26.1905,
+    "o_van_han_tan_bien_only_mieu": [
+      {
+        "sao": "Liêm Trinh",
+        "chi": "Thìn",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Liêm Trinh",
+        "chi": "Tuất",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Sửu",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Mão",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Thìn",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Tuất",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Ngọ",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Thân",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Thiên Đồng",
+        "chi": "Dần",
+        "toan_thu": "lợi"
+      },
+      {
+        "sao": "Thiên Đồng",
+        "chi": "Thân",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Tỵ",
+        "toan_thu": null
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Ngọ",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thái Âm",
+        "chi": "Dậu",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thái Âm",
+        "chi": "Tuất",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Tý",
+        "toan_thu": null
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Ngọ",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Tử Vi",
+        "chi": "Tỵ",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Tử Vi",
+        "chi": "Thân",
+        "toan_thu": "vượng"
+      }
+    ],
+    "o_van_han_toan_thu_only_mieu": [
+      {
+        "sao": "Cự Môn",
+        "chi": "Dần",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Cự Môn",
+        "chi": "Thân",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Liêm Trinh",
+        "chi": "Thân",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Thìn",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Tuất",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Tý",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Ngọ",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Tý",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Dần",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Mão",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Sửu",
+        "tan_bien": "bình"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Thìn",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Mùi",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Phủ",
+        "chi": "Tuất",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Tướng",
+        "chi": "Tý",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thiên Tướng",
+        "chi": "Sửu",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Đồng",
+        "chi": "Mão",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Đồng",
+        "chi": "Tỵ",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thiên Đồng",
+        "chi": "Hợi",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Mão",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thái Âm",
+        "chi": "Tý",
+        "tan_bien": "vượng"
+      },
+      {
+        "sao": "Thái Âm",
+        "chi": "Sửu",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Sửu",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Tuất",
+        "tan_bien": "hãm"
+      },
+      {
+        "sao": "Tử Vi",
+        "chi": "Sửu",
+        "tan_bien": "đắc"
+      },
+      {
+        "sao": "Tử Vi",
+        "chi": "Mùi",
+        "tan_bien": "đắc"
+      }
+    ],
+    "o_la_goc_ham_diffs": [
+      {
+        "sao": "Thái Dương",
+        "chi": "Thân",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Dậu",
+        "tan_bien": "hãm",
+        "toan_thu": "bình"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Tuất",
+        "tan_bien": "hãm",
+        "toan_thu": "bất đắc"
+      },
+      {
+        "sao": "Thái Âm",
+        "chi": "Ngọ",
+        "tan_bien": "hãm",
+        "toan_thu": "bất đắc"
+      }
+    ],
+    "thai_duong_ty_by_book": {
+      "toan_thu": null,
+      "tan_bien": "miếu",
+      "trung_chau": "vượng"
+    },
+    "liem_trinh_hoi_by_book": {
+      "toan_thu": "hãm",
+      "tan_bien": "hãm",
+      "trung_chau": "hãm"
+    }
+  },
+  "mieu_vuong_ham": {
+    "hai_sach_giong_nhau": [
+      54,
+      161
+    ],
+    "vs_default_table": {
+      "toan_thu": {
+        "giong": 54,
+        "khac": 107,
+        "khong_ghi": 7,
+        "dao_sang_toi_count": 14
+      },
+      "tan_bien": {
+        "giong": 168,
+        "khac": 0,
+        "khong_ghi": 0,
+        "dao_sang_toi_count": 0
+      },
+      "trung_chau": {
+        "giong": 61,
+        "khac": 107,
+        "khong_ghi": 0,
+        "dao_sang_toi_count": 11
+      }
+    },
+    "palace_weight_tiers_count": 6,
+    "palace_weight_unique_palaces": 12,
+    "cli_mentions_founder": true
+  },
+  "deep_reading_pdf": {
+    "labels_count": 25,
+    "escapes_script_tag": true,
+    "escapes_img_tag": true,
+    "renders_safe_strong": true,
+    "docstring_mentions_iron_rules": true
+  }
+}
