@@ -1,6 +1,6 @@
 <!-- page 1 -->
 
-# Kỳ Môn Độn Giáp Thống Tông & Yên Ba Điếu Tẩu Ca — Phần 1: Đề Yếu, Nguyên Lưu & Trọn Bài Yên Ba Điếu Tẩu Ca
+# Kỳ Môn Độn Giáp Thống Tông & Yên Ba Điếu Tẩu Ca — Phần 1: Đề Yếu, Nguyên Lưu & Tóm Lược Yên Ba Điếu Tẩu Ca
 
 **Nguồn gốc & Giá trị kinh điển:** Phần này hợp nhất hai văn bản công cộng gối đầu giường của môn **Kỳ Môn Độn Giáp**: thứ nhất là *Yên Ba Điếu Tẩu Ca* *(bài ca thất ngôn cổ điển khởi nguồn từ đời Tống, qua bản hiệu chú của La Thông đời Minh)* — bản cương lĩnh ngắn gọn nhất thâu tóm phép xoay Thiên · Địa · Nhân Bàn; thứ hai là *Kỳ Môn Độn Giáp Thống Tông* *(tuyển trọn Quyển 1–3 Lý Pháp Khởi Lệ Khắc Ứng và Quyển 10–12 Huyền Cơ Phú Thượng · Trung · Hạ; bản nguồn Wikisource ghi lược Quyển 4–9 liệt biểu 18 cục)*.
 
@@ -9,7 +9,7 @@
 * **Vì sao gọi là Độn Giáp:** *Giáp* là chúa tể chí tôn trong Thập Can, thích Thổ sinh dưỡng và kỵ Canh Kim khắc hại; vì thế Giáp phải **ẩn mình (Độn) dưới Lục Nghi** *(Mậu · Kỷ · Canh · Tân · Nhâm · Quý)*, lấy **Ất** làm đồng khí hòa giải với Canh và dùng **Bính · Đinh** làm con cháu chế hỏa khắc kim, lập thế chân vạc giữ vững Giáp Mộc.
 * **Diễn tiến truyền thừa:** Tương truyền khởi từ Hoàng Đế trên *Cửu Cung* và *Lạc Thư* *(Đội 9 đạp 1, trái 3 phải 7, 2–4 làm vai, 6–8 làm chân, 5 ở giữa)*; Phong Hậu chia **4.320 giờ** năm chia thành **1.080 định cục** *(540 Dương, 540 Âm)*; Khương Thái Công gộp thành **72 hoạt cục** theo 72 hậu; Trương Lương rút gọn còn **18 hoạt cục** *(9 Dương · 9 Âm)*. Đời Tống có *Phù Ứng Kinh* của Dương Duy Đức; đời Minh lưu hành ba dòng Lý Thị, Lâm Thị và Đào Chân Nhân cùng phép chọn ngày *Tạo Trạch Tam Bạch*.
 
-## II. Trọn Bài Yên Ba Điếu Tẩu Ca (Tống Tác · Minh La Thông Bản)
+## II. Tóm Lược Yên Ba Điếu Tẩu Ca Theo 5 Nhóm Chủ Đề (Tống Tác · Minh La Thông Bản)
 
 1. **Tổng cương 18 Cục, Trực Phù – Trực Sử & Tam Kỳ Lục Nghi:**
 **Âm Dương thuận nghịch diệu nan cùng · Nhị chí hoàn hương nhất cửu cung:** Đông Chí dương sinh khởi Dương Độn thuận từ Khảm 1; Hạ Chí âm sinh khởi Âm Độn nghịch từ Ly 9. Trước hết bày Cửu Cung dọc ngang đều **15** *(Lạc Thư)*, chia Bát Quái làm Bát Tiết, **một khí thống ba nguyên (15 ngày = 3 nguyên, 5 ngày đổi 1 nguyên)** lấy *Tiếp Khí Siêu Thần* làm chuẩn tắc.
@@ -19,7 +19,7 @@
 * **Ngọc Nữ Thủ Môn:** khi **Tam Kỳ du Lục Nghi** *(Giáp Kỷ giờ Bính · Ất Canh giờ Tân · Bính Tân giờ Ất · Đinh Nhâm giờ Kỷ · Mậu Quý giờ Nhâm — Trực Sử gặp Địa Đinh)* thì cực lợi cho việc hòa hợp riêng tư kín đáo.
 3. **Thiên Tam Môn · Địa Tứ Hộ · Địa Tư Môn · Thái Xung Thiên Mã & Du Tam Tị Ngũ:**
 * **Thiên Tam Môn** *(cửa trời để kín đáo xuất hành)*: *Thái Xung · Tiểu Cát · Tòng Khôi*. **Địa Tứ Hộ**: *Trừ · Định · Nguy · Khai*. **Địa Tư Môn**: *Lục Hợp · Thái Âm · Thái Thường*. Có thêm *Thái Xung Thiên Mã* thì dẫu gặp cấp nạn giữa đường cũng có lối thoát an toàn. Giữ chắc quy tắc **Du Tam Tị Ngũ**: **3 là Sinh Khí, 5 là Tử Khí**.
-4. **Ngũ Đại Hung Tượng Cần Tránh Ngay:**
+4. **Các Hung Tượng Lớn Cần Tránh Ngay (6 Khái Niệm):**
 * **Phục Ngâm:** sao Trực Phù hay cửa Trực Sử rơi lại đúng bản cung *(Thiên Bồng đè Thiên Bồng, Sinh đè Sinh)*. **Phản Ngâm:** sao hoặc cửa bay sang cung đối xung *(Thiên Bồng tới Thiên Anh)*. Dẫu gặp Hung Tú được Kỳ Môn cũng khó dụng.
 * **Lục Nghi Kích Hình:** *Giáp Tý Mậu tại Chấn 3 · Giáp Tuất Kỷ tại Khôn 2 · Giáp Thân Canh tại Cấn 8 · Giáp Dần Quý tại Tốn 4 · Giáp Thìn Nhâm tại Tốn 4 · Giáp Ngọ Tân tại Ly 9*.
 * **Tam Kỳ Nhập Mộ & Thời Can Nhập Mộ:** **Bính** Hỏa mộ tại Tuất *(Càn 6)*, **Ất** Mộc mộ tại Mùi *(Khôn 2)*, **Đinh** Hỏa mộ tại Sửu *(Cấn 8)*; Thời Can kỵ *Mậu Tuất · Nhâm Thìn · Quý Mùi · Đinh Sửu · Bính Tuất · Ất Mùi*.
@@ -44,7 +44,7 @@
 | **Đại Hàn · Xuân Phân / Đại Thử · Thu Phân** | Thượng 3 · Trung 9 · Hạ 6 | Thượng 7 · Trung 1 · Hạ 4 |
 | **Lập Xuân / Lập Thu** | Thượng 8 · Trung 5 · Hạ 2 | Thượng 2 · Trung 5 · Hạ 8 |
 | **Vũ Thủy / Xử Thử** | Thượng 9 · Trung 6 · Hạ 3 | Thượng 1 · Trung 4 · Hạ 7 |
-| **Thanh Minh · Lập Hạ / Sương Giáng · Tiểu Tuyết** | Thượng 4 · Trung 1 · Hạ 7 *(Thanh Minh · Lập Hạ)* · Thượng 5 · Trung 2 · Hạ 8 *(Cốc Vũ · Tiểu Mãn)* | Thượng 5 · Trung 8 · Hạ 2 *(Sương Giáng · Tiểu Tuyết)* · Thượng 6 · Trung 9 · Hạ 3 *(Lập Đông · Hàn Lộ)* |
+| **Thanh Minh · Cốc Vũ · Lập Hạ · Tiểu Mãn / Hàn Lộ · Sương Giáng · Lập Đông · Tiểu Tuyết** | Thượng 4 · Trung 1 · Hạ 7 *(Thanh Minh · Lập Hạ)* · Thượng 5 · Trung 2 · Hạ 8 *(Cốc Vũ · Tiểu Mãn)* | Thượng 5 · Trung 8 · Hạ 2 *(Sương Giáng · Tiểu Tuyết)* · Thượng 6 · Trung 9 · Hạ 3 *(Lập Đông · Hàn Lộ)* |
 | **Mang Chủng / Đại Tuyết** | Thượng 6 · Trung 3 · Hạ 9 | Thượng 4 · Trung 7 · Hạ 1 |
 
 * **Chính Thụ · Siêu Thần · Tiếp Khí · Trí Nhuận (Dẫn Chứng Khang Hy 56–58):** Phù Đầu là bốn ngày **Giáp Tý · Kỷ Mão · Giáp Ngọ · Kỷ Dậu** *(Thượng Nguyên)*. Nếu Tiết Khí trùng đúng ngày Phù Đầu là **Chính Thụ**. Nếu Phù Đầu tới trước Tiết Khí *(1–9 ngày)* gọi là **Siêu Thần** — dùng trước tiết sắp tới; nếu Tiết Khí tới trước Phù Đầu gọi là **Tiếp Khí** — tiếp tục giữ tiết cũ chờ ngày Phù Đầu mới chuyển. Khi Siêu Thần vượt quá **9–11 ngày** thì chỉ được **đặt Nhuận tại Mang Chủng (trước Hạ Chí) hoặc Đại Tuyết (trước Đông Chí)**: ví dụ năm **Khang Hy 57 Mậu Tuất**, Hạ Chí rơi vào **24/05 Nhâm Thân**, trong khi ngày **16/05 Giáp Tý** đã siêu quá 9 ngày → phải lấy 16/05 đến 01/06 làm **Mang Chủng Nhuận Kỳ 15 ngày**, để tới **02/06 Kỷ Mão** mới tiếp Hạ Chí Thượng Cục; sang năm **Khang Hy 58 Kỷ Hợi** ngày **23/06 Lập Thu** đúng ngày **Giáp Tý** trở lại **Chính Thụ**.
@@ -251,6 +251,6 @@
 
 ## II. Bản Đồ Đối Chiếu Đầy Đủ Nguồn Gốc Công Cộng
 
-* **Văn bản thứ nhất — Yên Ba Điếu Tẩu Ca:** 113 dòng thơ thất ngôn trọn vẹn từ bản công cộng trên Wikisource *(mã trang 769095, bản La Thông đời Minh hiệu chỉnh từ nguyên tác đời Tống)*, giữ nguyên các dị bản đối chiếu cổ điển.
+* **Văn bản thứ nhất — Yên Ba Điếu Tẩu Ca:** tóm lược theo 5 nhóm chủ đề từ toàn bài **111 câu thơ thất ngôn** trên Wikisource *(mã trang 769095, bản La Thông đời Minh hiệu chỉnh từ nguyên tác đời Tống)*.
 * **Văn bản thứ hai — Kỳ Môn Độn Giáp Thống Tông:** 12 Quyển từ nguồn công cộng Wikisource *(mã trang 795604)* — trình bày trọn vẹn **Quyển 1** *(Nguyên Lưu · Phàm Lệ · Tổng Phú · Khởi Lệ · Siêu Tiếp Trí Nhuận · 40 Cách)*, **Quyển 2** *(Diệu Bí Quyết · Bàn Niên/Nguyệt/Nhật/Thời · Tam Kỳ Hỷ Nộ · Loại Thần 8 Quái/9 Tinh/8 Thần)*, **Quyển 3** *(Thập Can/Địa Chi Loại Thần · Chủ Khách Binh Sự · Diễn Quái · Khắc Ứng)* và **Quyển 10–12** *Huyền Cơ Phú Thượng · Trung · Hạ* *(bảng 8 Thần × 8 Môn, Phiên Biến Âm Thần · Ám Dư Khí, Chiêm Vật Xạ Phú, Bản Mệnh Lục Thân, Trạch Nhật Thái Tuế)*.
 * **Trung thực biên khảo:** Như ghi chú ở đầu mục lục Quyển 4–9 trong bản Wikisource, hai phần *Dương Cục 1–9* *(Quyển 4–6)* và *Âm Cục 1–9* *(Quyển 7–9)* được ghi lược; ngoài ra tại Quyển 10 có **4** mục bị khuyết một phần hoặc toàn phần ở bản nguồn *(gồm 2 mục khuyết trọn cả bài phú lẫn chú giải là Thái Âm × Cảnh và Cửu Địa × Thương; và 2 mục chỉ khuyết bài phú cổ nhưng vẫn còn nguyên phần chú giải văn xuôi là Thái Âm × Tử và Cửu Địa × Đỗ)* — toàn bộ đều ghi nhận trung thực nguyên trạng chứ không tự ý bổ khuyết ngoài nguyên văn.
