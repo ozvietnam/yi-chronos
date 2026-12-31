@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Kiểm thử Wave 32: Bí Truyền Đoạn Dịch Quỷ Linh Kinh & Dịch Học Tượng Số Luận 6Q (PUBLIC-DOMAIN)."""
+
 from __future__ import annotations
 
 import json
@@ -33,14 +34,39 @@ _SAFETY_RE = re.compile(
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*+|:\*\*|:\s*|,\s*)$")
 
 _STEMS = ("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
-_BRANCHES = ("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
+_BRANCHES = (
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi",
+)
 _STEM_IDX = {s: i for i, s in enumerate(_STEMS)}
 _BRANCH_IDX = {b: i for i, b in enumerate(_BRANCHES)}
-_HOAGIAP_RE = re.compile(r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b")
+_HOAGIAP_RE = re.compile(
+    r"\b(" + "|".join(_STEMS) + r")\s+(" + "|".join(_BRANCHES) + r")\b"
+)
 
 _EXPECTED_W32 = {
-    "luc-hao-bi-truyen-doan-dich-quy-linh-kinh-pd": ("mai_hoa_luc_hao", "luc_hao", "luc_hao", 10),
-    "ha-lac-dich-hoc-tuong-so-luan-hoang-tong-hy-pd": ("ha_lac_hoang_cuc", "ha_lac", "ha_lac", 10),
+    "luc-hao-bi-truyen-doan-dich-quy-linh-kinh-pd": (
+        "mai_hoa_luc_hao",
+        "luc_hao",
+        "luc_hao",
+        10,
+    ),
+    "ha-lac-dich-hoc-tuong-so-luan-hoang-tong-hy-pd": (
+        "ha_lac_hoang_cuc",
+        "ha_lac",
+        "ha_lac",
+        10,
+    ),
 }
 
 
@@ -48,7 +74,12 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
     client = TestClient(app)
     books = {b["book_id"]: b for b in restored_books.list_books()}
 
-    for bid, (expected_subj, expected_school, expected_tag, expected_pages) in _EXPECTED_W32.items():
+    for bid, (
+        expected_subj,
+        expected_school,
+        expected_tag,
+        expected_pages,
+    ) in _EXPECTED_W32.items():
         assert bid in books, bid
         b = books[bid]
         assert b["subject_id"] == expected_subj, (bid, b["subject_id"])
@@ -72,9 +103,15 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
         md_text = md_path.read_text(encoding="utf-8")
         assert manifest.get("bytes_utf8") == len(md_text.encode("utf-8")), bid
         assert not _CJK_RE.search(md_text), (bid, _CJK_RE.findall(md_text)[:5])
-        assert not _ENGLISH_LEAK_RE.search(md_text), (bid, _ENGLISH_LEAK_RE.findall(md_text)[:5])
+        assert not _ENGLISH_LEAK_RE.search(md_text), (
+            bid,
+            _ENGLISH_LEAK_RE.findall(md_text)[:5],
+        )
         assert not _CAMPBELL_RE.search(md_text), bid
-        assert _DEV_LEAK_RE.search(md_text) is None, (bid, _DEV_LEAK_RE.findall(md_text)[:5])
+        assert _DEV_LEAK_RE.search(md_text) is None, (
+            bid,
+            _DEV_LEAK_RE.findall(md_text)[:5],
+        )
         assert _MEDIAWIKI_RE.search(md_text) is None, bid
         assert _SAFETY_RE.search(md_text) is None, bid
         assert "?" not in md_text, bid
@@ -92,7 +129,11 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
             assert ln.count("(") == ln.count(")"), (bid, lno, ln)
             assert ln.count("**") % 2 == 0, (bid, lno, ln)
             assert "***" not in ln, (bid, lno, ln)
-            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (bid, lno, ln)
+            assert re.sub(r"^\*\s+", "", ln).replace("**", "").count("*") % 2 == 0, (
+                bid,
+                lno,
+                ln,
+            )
             assert not re.match(r"^\s+[-*]\s+", ln), (bid, lno, ln)
             assert not re.match(r"^\s*\d+\.\s+", ln), (bid, lno, ln)
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
@@ -100,19 +141,35 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not re.search(r"\*\([^)\n]*\*\*", ln), (bid, lno, ln)
             assert not re.search(r"\*\([^)]*\*[^)]*\*[^)]*\)\*", ln), (bid, lno, ln)
-            assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
-            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (bid, lno, ln)
+            assert not (not ln.strip().startswith("<!--") and "->" in ln), (
+                bid,
+                lno,
+                ln,
+            )
+            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (
+                bid,
+                lno,
+                ln,
+            )
             assert not ln.startswith("#### "), (bid, lno, ln)
             s_md = re.sub(r"^[-*→]\s+", "", ln.strip())
             s_md = re.sub(r"^#{1,6}\s+", "", s_md)
             s_md = re.sub(r"^>\s?", "", s_md)
             rendered = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s_md)
-            rendered = re.sub(r"(^|[^*])\*([^*\n]+)\*(?!\*)", r"\1<em>\2</em>", rendered)
+            rendered = re.sub(
+                r"(^|[^*])\*([^*\n]+)\*(?!\*)", r"\1<em>\2</em>", rendered
+            )
             assert "*" not in rendered, (bid, lno, rendered)
-            assert not re.search(r"<strong>[^<]*\s</strong>", rendered), (bid, lno, rendered)
+            assert not re.search(r"<strong>[^<]*\s</strong>", rendered), (
+                bid,
+                lno,
+                rendered,
+            )
             assert "<strong></strong>" not in rendered, (bid, lno, rendered)
             rep_p = re.search(
-                r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)", ln, re.IGNORECASE
+                r"\b([A-Za-zÀ-ỹ]{2,}(?:\s+[A-Za-zÀ-ỹ]{2,}){0,3})\s*\(\1\)",
+                ln,
+                re.IGNORECASE,
             )
             assert rep_p is None, (bid, lno, rep_p.group(0))
             s = ln.strip()
@@ -121,7 +178,13 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
                 seen_hdrs[s] = seen_hdrs.get(s, 0) + 1
             for m in _HOAGIAP_RE.finditer(ln):
                 stem, br = m.group(1), m.group(2)
-                assert _STEM_IDX[stem] % 2 == _BRANCH_IDX[br] % 2, (bid, lno, stem, br, ln[:100])
+                assert _STEM_IDX[stem] % 2 == _BRANCH_IDX[br] % 2, (
+                    bid,
+                    lno,
+                    stem,
+                    br,
+                    ln[:100],
+                )
         assert {h: c for h, c in seen_hdrs.items() if c > 1} == {}, (bid, seen_hdrs)
 
         for seg in md_text.split("<!-- page ")[1:]:
@@ -149,11 +212,22 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
                 assert doc.page_count >= expected_pages, (bid, doc.page_count)
                 for pno, p in enumerate(doc):
                     txt = p.get_text()
-                    assert not _CJK_RE.search(txt), (bid, pno + 1, _CJK_RE.findall(txt)[:5])
+                    assert not _CJK_RE.search(txt), (
+                        bid,
+                        pno + 1,
+                        _CJK_RE.findall(txt)[:5],
+                    )
                     assert "#### " not in txt, (bid, pno + 1)
-                    assert "*" not in txt, (bid, pno + 1, [ln for ln in txt.splitlines() if "*" in ln][:3])
+                    assert "*" not in txt, (
+                        bid,
+                        pno + 1,
+                        [ln for ln in txt.splitlines() if "*" in ln][:3],
+                    )
                     for lnk in p.get_links():
-                        assert not str(lnk.get("uri") or "").startswith("file://"), (bid, pno + 1)
+                        assert not str(lnk.get("uri") or "").startswith("file://"), (
+                            bid,
+                            pno + 1,
+                        )
                     for f in p.get_fonts():
                         assert "LastResort" not in str(f[3]), (bid, pno + 1, f[3])
             finally:
@@ -162,7 +236,11 @@ def test_w32_pd_guiling_and_xiangshulun() -> None:
 
 def test_w32_guiling_and_xiangshulun_domain_markers() -> None:
     gl = (
-        _ROOT / "data" / "restored_books" / "luc-hao-bi-truyen-doan-dich-quy-linh-kinh-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "luc-hao-bi-truyen-doan-dich-quy-linh-kinh-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Quỷ Đảm Kinh Luận Bát Quái Hào Đoán",
@@ -172,16 +250,23 @@ def test_w32_guiling_and_xiangshulun_domain_markers() -> None:
         "12 Nguyệt Tướng",
         "Thắng Quang",
         "20 bài thơ",
+        "21 bài ca 7 chữ",
         "29 bài hiện tồn",
         "Thanh Long nhập Thổ Quỷ",
         "Nhập Môn Lai Thính Đoán",
+        "Kỷ Mùi",
+        "Kỷ Tỵ",
     ):
         assert req in gl, req
-    for forbidden in ("tự sát", "tự ải", "Sái ", "SKchar"):
+    for forbidden in ("tự sát", "tự ải", "Sái ", "SKchar", "và nhiều tên khác", "  "):
         assert forbidden not in gl, forbidden
 
     xs = (
-        _ROOT / "data" / "restored_books" / "ha-lac-dich-hoc-tuong-so-luan-hoang-tong-hy-pd" / "content.md"
+        _ROOT
+        / "data"
+        / "restored_books"
+        / "ha-lac-dich-hoc-tuong-so-luan-hoang-tong-hy-pd"
+        / "content.md"
     ).read_text(encoding="utf-8")
     for req in (
         "Hoàng Tông Hy",
@@ -198,8 +283,17 @@ def test_w32_guiling_and_xiangshulun_domain_markers() -> None:
         "11.520",
         "10.155.589",
         "Kỷ Sửu 1589",
+        "Vũ Thủy 9–6–3",
         "Hưu Môn",
     ):
         assert req in xs, req
-    for forbidden in ("tự sát", "Sái ", "Khưu Môn"):
+    for forbidden in (
+        "tự sát",
+        "Sái ",
+        "Khưu Môn",
+        "và nhiều tên khác",
+        "= 960. Không:",
+        "Tam Bách Sáu Mươi Lục Quẻ",
+        "  ",
+    ):
         assert forbidden not in xs, forbidden
