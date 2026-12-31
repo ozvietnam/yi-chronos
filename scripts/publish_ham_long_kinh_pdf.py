@@ -74,7 +74,7 @@ def _clean_md(raw: str) -> str:
     for ln in txt.splitlines():
         if (
             out
-            and re.match(r"^\s*[-*]\s+", ln)
+            and re.match(r"^\s*(?:[-*]|\d+\.)\s+", ln)
             and out[-1].strip()
             and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1])
         ):
@@ -104,7 +104,7 @@ def main() -> int:
         'toc-title: "Mục lục"\n'
         "---\n\n"
         "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản phục dựng từ *Hám Long Kinh* thuộc "
-        "**phạm vi công cộng** (`PUBLIC-DOMAIN`, đời Đường). Hệ thống Cửu Tinh Bắc Đẩu (*Tham Lang* → *Hữu Bật* "
+        "**phạm vi công cộng** (đời Đường). Hệ thống Cửu Tinh Bắc Đẩu (*Tham Lang* → *Hữu Bật* "
         "— trùng danh hiệu tinh bàn Tử Vi) và phép hình thế được giữ trung thực phục vụ nghiên cứu cổ học đối chiếu.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))

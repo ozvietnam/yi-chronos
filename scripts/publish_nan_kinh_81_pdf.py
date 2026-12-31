@@ -74,7 +74,7 @@ def _clean_md(raw: str) -> str:
     for ln in txt.splitlines():
         if (
             out
-            and re.match(r"^\s*[-*]\s+", ln)
+            and re.match(r"^\s*(?:[-*]|\d+\.)\s+", ln)
             and out[-1].strip()
             and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1])
         ):
@@ -92,19 +92,18 @@ def main() -> int:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {BOOK_ID}")
 
     title = manifest["title_vi"].replace('"', "'")
-    title_orig = (manifest.get("title_orig") or "黃帝八十一難經").replace('"', "'")
     author = manifest.get("author", "Tần Việt Nhân [Biển Thước] (Chiến Quốc – Tần Hán)").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig} — Ngũ Vận Lục Khí, Kinh Lạc & Mạch Học Cổ Điển (Phạm Vi Công Cộng)"\n'
+        'subtitle: "Lược Dịch & Tổng Hợp Trọn 81 Nạn — Ngũ Vận Lục Khí, Kinh Lạc & Mạch Học Cổ Điển (Phạm Vi Công Cộng)"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
         'toc-title: "Mục lục"\n'
         "---\n\n"
-        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản phục dựng từ *Hoàng Đế Bát Thập Nhất Nạn Kinh* "
-        "thuộc **phạm vi công cộng** (`PUBLIC-DOMAIN`). Trọn 81 vấn đáp về sinh lý, kinh lạc và mạch chẩn được "
+        "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản phục dựng (lược dịch, tổng hợp) từ *Hoàng Đế Bát Thập Nhất Nạn Kinh* "
+        "thuộc **phạm vi công cộng**. Trọn 81 vấn đáp về sinh lý, kinh lạc và mạch chẩn được "
         "bảo lưu như di sản Đông y — Ngũ Vận Lục Khí cổ điển phục vụ tra cứu học thuật, không thay thế tư vấn y khoa hiện đại.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
@@ -133,6 +132,12 @@ def main() -> int:
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
         html_text = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', html_text)
+        # WeasyPrint 68.1 bỏ qua <ol start="N"> — gắn counter-reset để giữ số thứ tự liên tục
+        html_text = re.sub(
+            r'<ol\b([^>]*?)\bstart="(\d+)"([^>]*)>',
+            lambda m: f'<ol{m.group(1)}start="{m.group(2)}"{m.group(3)} style="counter-reset: list-item {int(m.group(2)) - 1};">',
+            html_text,
+        )
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML
