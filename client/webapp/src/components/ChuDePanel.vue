@@ -50,7 +50,7 @@ async function pick(slug) {
       }))),
     }).then((r) => r.json());
     if (cuaLuot !== luot) return;
-    if (d.status !== "ok") throw new Error(d.message || "Không đọc được");
+    if (d.status !== "ok") throw new Error(d.detail || d.message || "Không đọc được");
     blk.value = d;
   } catch (e) {
     if (cuaLuot === luot) err.value = String(e.message || e);

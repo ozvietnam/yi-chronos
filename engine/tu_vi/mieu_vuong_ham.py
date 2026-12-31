@@ -155,7 +155,7 @@ def chart_strength(la_so: dict) -> dict:
         "verdict": verdict,
         "strongest": strongest,
         "weakest": weakest,
-        "palace_weights_source": "Q4 p0276 (Phase A Batch 4)",
+        "palace_weights_source": "Tử Vi Đẩu Số Toàn Thư (quyển 4)",
     }
 
 
