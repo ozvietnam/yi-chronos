@@ -53,11 +53,14 @@ def test_luc_nham_chi_nam_pdf_clean_full_width_and_ext_cjk() -> None:
     for ch in ext_src:
         assert ch in full_txt, f"Thiếu ký tự CJK mở rộng U+{ord(ch):04X}"
 
-    # Kiểm độ rộng trình bày trang nội dung đầu (trang 3)
-    blocks = doc[2].get_text("blocks")
-    span_w = max(b[2] for b in blocks) - min(b[0] for b in blocks)
-    assert span_w >= 500.0, f"Khổ nội dung bị hẹp: {span_w:.1f} pt"
+    # Kiểm độ rộng trình bày tất cả trang nội dung (trang 3..N)
+    for idx in range(2, len(doc)):
+        blocks = doc[idx].get_text("blocks")
+        span_w = max(b[2] for b in blocks) - min(b[0] for b in blocks)
+        assert span_w >= 500.0, f"Trang {idx + 1} khổ nội dung bị hẹp: {span_w:.1f} pt"
 
     # Không rò thuật ngữ nội bộ / markdown thô / dấu == wiki
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*\*", r"=="):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
+    # Khóa chống dẹt danh sách `**Điểm cốt lõi:**` -> `- ...`
+    assert "Điểm cốt lõi: -" not in full_txt, "Danh sách Điểm cốt lõi bị dẹt thành đoạn văn"
