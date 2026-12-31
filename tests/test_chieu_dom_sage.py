@@ -76,4 +76,18 @@ def test_luan_noi_tam_endpoint(monkeypatch, tmp_path, as_owner):
     r2 = c.post("/api/tu-vi/q4/cdk/luan-noi-tam",
                 json={"birth_datetime_local": "1990-03-14T08:30:00", "timezone": "Asia/Ho_Chi_Minh", "gender": "nam", "force": True}).json()
     assert r2["status"] == "error" and "không trừ xu" in r2["message"]
+
+    # Khi lập lá số CĐK thất bại → trả HTTP 422 (không trả HTTP 200 kèm status=error).
+    from engine.tu_vi import from_birth
+
+    def _boom(**_kw):
+        raise ValueError("invalid birth")
+
+    monkeypatch.setattr(from_birth, "cast_chieu_dom_from_birth", _boom)
+    r3 = c.post(
+        "/api/tu-vi/q4/cdk/luan-noi-tam",
+        json={"birth_datetime_local": "1991-04-02T09:00:00", "timezone": "Asia/Ho_Chi_Minh", "gender": "nam", "force": True},
+    )
+    assert r3.status_code == 422, r3.text
+    assert "Không lập được lá số Chiếu Đởm Kinh" in r3.json()["detail"]
     get_engine.cache_clear()
