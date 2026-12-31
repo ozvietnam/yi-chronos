@@ -22,7 +22,7 @@ Trong kho tàng thuật số và khoa học cổ điển Á Đông, **Đường 
 | **Quyển 5–10** | *Nhật Chiếm* *(6 quyển)* | Tên hiệu, hành độ, **Thổ Khuê Dương Thành**, nhật thực, nhật vựng, nhật biến 5 sắc |
 | **Quyển 11–17** | *Nguyệt Chiếm* *(7 quyển)* | Tốc độ **13° 25,5/67 ngày**, **Thiểu/Thiệu & Trắc Nặc**, Bạch Đạo · Cửu Đạo, nguyệt thực & nguyệt phạm 28 Tú |
 | **Quyển 18–63** | *Ngũ Tinh & 28 Tú & Tam Viên* *(46 quyển)* | Tuế · Huỳnh Hoặc · Trấn · Thái Bạch · Thần Tinh, **Ngũ Trọng Thủ**, trung ngoại quan & Nhị Thập Bát Tú |
-| **Quyển 64–90** | *Phân Dã · Tinh Biến · Vân Khí* | Đối chiếu **5 hệ 12 Thứ Phân Dã**, **Giao Chỉ · Cửu Chân · Nhật Nam**, Thụy/Yêu/Khách/Lưu tinh |
+| **Quyển 64–90** | *Phân Dã · Tinh Biến · Vân Khí* | Đối chiếu **3 hệ khoảng độ & địa giới 12 Thứ Phân Dã**, **Giao Chỉ · Cửu Chân · Nhật Nam**, Thụy/Yêu/Khách/Lưu tinh |
 | **Quyển 91–102** | *Phong Chiếm · Vũ Trạch · Bát Trận* | **Phong Hầu Lý Thuần Phong**, Can/Chi Hình Đức Mộ, **Ngũ Âm Lục Thuộc Na-Giáp**, sấm mưa sương giá |
 | **Quyển 103–105** | *Lân Đức Lịch · Cửu Chấp Lịch · Cổ Kim Lịch* | Tam đại tàng kinh Lịch Pháp: **Lý Thuần Phong · Thiên Trúc Số 0 + Lượng Giác Sin + A Tu La · 30+ Lịch Cổ** |
 | **Quyển 106–120** | *Tinh Đồ · Vật Hậu & Tạp Chiếm* | Đồ sao, nhân vật, **Long Ngư Trùng Xà · Thảo Mộc · Cầm Thú Chiếm** *(bản hoàn chỉnh 120 quyển)* |
@@ -112,7 +112,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 
 <!-- page 6 -->
 
-## Quyển 64 · Đối Chiếu 5 Hệ «12 Thứ Phân Dã» Cổ & Địa Danh Việt Nam (Giao Chỉ · Cửu Chân · Nhật Nam)
+## Quyển 64 · Đối Chiếu 3 Hệ Khoảng Độ & Địa Giới «12 Thứ Phân Dã» Cổ & Địa Danh Việt Nam (Giao Chỉ · Cửu Chân · Nhật Nam)
 
 **Quyển 64** *(Phân Dã Lược Lệ)* có tầm quan trọng đặc biệt đối với người nghiên cứu Việt Nam cổ sử và Thuật Số Phương Đông: ở chính văn mô tả khoảng độ 12 Thứ *(tương ứng với hệ Hán Thư của Ban Cố, tự Mạnh Kiên)*, **Cù Đàm Tất Đạt** chú dẫn song song khoảng độ của **Phí Trực** *(Chu Dịch Phân Dã)* và **Thái Ung** *(Nguyệt Lệnh Chương Cú)*, kèm biệt danh của **Hoàng Phủ Mật** *(Đế Vương Thế Kỷ)* cùng phạm vi châu quận trong **Vị Ương Phân Dã**, đồng thời chỉ định rõ **ba quận Giao Chỉ · Cửu Chân · Nhật Nam**!
 
@@ -124,7 +124,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 | **Huyền Hiêu** *(Tý)* | **Nữ 8° → Nguy 15°** | **Nữ 6° → Nguy 13°** | **Tu Nữ 2° → Nguy 10°** | **Tề · Thanh Châu** · Vị Ương (*Hư Nguy*) |
 | **Tư Tý** *(Hợi)* | **Nguy 16° → Khuê 4°** | **Nguy 14° → Khuê 1°** | **Nguy 10° → Đông Bích 8°** | **Vệ · Tinh Châu** · Vị Ương (*Doanh Thất Đông Bích*) |
 | **Giáng Lâu** *(Tuất)* | **Khuê 5° → Vị 6°** | **Khuê 2° → Vị 3°** | *(Q.64 không chép mục Thái thị)* | **Lỗ · Từ Châu** · Vị Ương (*Khuê Lâu*) |
-| **Đại Lương** *(Dậu)* | **Vị 7° → Tất 11°** | **Vị 4° → Tất 8°** | **Vị 1° → Tất 2°** | **Triệu · Ký Châu** · Vị Ương (*Mão Tất / Sâm Phạt*) |
+| **Đại Lương** *(Dậu)* | **Vị 7° → Tất 11°** | **Vị 4° → Tất 8°** | **Vị 1° → Tất 2°** | **Triệu · Ký Châu** · Vị Ương (*Sâm Phạt*) |
 | **Thực Thầm** *(Thân)* | **Tất 12° → Đông Tỉnh 15°** | **Tất 9° → Đông Tỉnh 11°** | **Tất 6° → Đông Tỉnh 10°** | **Tấn (Ngụy) · Ích Châu** · Vị Ương (*Vị Mão Tất*) |
 | **Thuần Thủ** *(Mùi)* | **Đông Tỉnh 16° → Liễu 8°** | **Đông Tỉnh 12° → Liễu 4°** | **Đông Tỉnh 10° → Liễu 4°** | **Tần · Ung Châu** · Vị Ương (*Đông Tỉnh Dư Quỷ*) |
 | **Thuần Hỏa** *(Ngọ)* | **Liễu 9° → Trương 17°** | **Liễu 5° → Trương 12°** | **Liễu 3° → Trương 12°** | **Chu · Tam Hà** · Vị Ương (*Liễu Tinh Trương*) |
