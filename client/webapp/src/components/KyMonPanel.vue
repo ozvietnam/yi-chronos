@@ -372,7 +372,7 @@ const catHungClass = (label) => {
       <p class="km-subtitle">
         <em>"KMDG là sự kết hợp dung hoà sâu sắc giữa đa tư duy, cái lập thể và sự vận động,
         giữa thời gian, không gian và những con số."</em>
-        <span class="km-attrib">— Đàm Liên, "Kỳ Môn Độn Giáp", NXB Thời Đại</span>
+        <span class="km-attrib">— Tổng hợp cổ thư Kỳ Môn Độn Giáp</span>
       </p>
       <p class="km-paradigm">
         <em>Phương vị KMDG là <strong>tương đối, không tuyệt đối</strong> (tùy trung tâm).
@@ -384,7 +384,7 @@ const catHungClass = (label) => {
     <section class="km-art-hero" aria-label="Mỹ thuật Kỳ Môn Độn Giáp">
       <img :src="KY_MON_BOARD_IMAGE" alt="Bàn lệnh cửu cung Kỳ Môn Độn Giáp" loading="lazy" decoding="async" />
       <div class="km-art-copy">
-        <span class="km-art-kicker">Đàm Liên · cửu cung · thời-không</span>
+        <span class="km-art-kicker">Cửu cung · Bát môn · thời-không</span>
         <h3>Bàn lệnh Kỳ Môn</h3>
         <p>Cửu cung mở trận, Môn dẫn hành động, Tinh định khí, Thần giữ thế. Một khoảnh khắc được đặt vào bàn để quan sát hướng vận động của thời-không.</p>
       </div>
@@ -398,12 +398,12 @@ const catHungClass = (label) => {
       Một việc xem một lần, không băn khoăn không lập bàn.
     </div>
 
-    <!-- 📜 Đàm Liên luận lá số sinh — feature CỐT từ deep-read pages 36-50 -->
+    <!-- 📜 Luận lá số sinh theo cổ thư Kỳ Môn -->
     <section class="km-personal">
       <div class="km-personal-header">
-        <h3>Luận lá số sinh theo Đàm Liên</h3>
+        <h3>Luận lá số sinh theo cổ thư</h3>
         <p class="km-personal-sub">
-          Đối chiếu sách Đàm Liên Chương I phần IV–V (tr. 36–50)
+          Đối chiếu quy thức cổ truyền Kỳ Môn Độn Giáp
           <template v-if="personalBirth">
             với bàn sinh của bạn (<span class="mono">{{ personalBirth.year }}-{{ String(personalBirth.month).padStart(2,'0') }}-{{ String(personalBirth.day).padStart(2,'0') }} {{ String(personalBirth.hour).padStart(2,'0') }}:{{ String(personalBirth.minute).padStart(2,'0') }}</span>).
           </template>
@@ -414,7 +414,7 @@ const catHungClass = (label) => {
         </p>
         <button type="button" @click="readPersonalChart" :disabled="personalLoading"
                 class="btn-primary km-personal-btn">
-          {{ personalLoading ? "Đang luận…" : "Đọc lá số theo Đàm Liên" }}
+          {{ personalLoading ? "Đang luận…" : "Đọc lá số theo cổ thư" }}
         </button>
         <p v-if="personalError" class="km-error">⚠️ {{ personalError }}</p>
       </div>
@@ -455,7 +455,7 @@ const catHungClass = (label) => {
           </div>
 
           <blockquote class="km-insight-quote">
-            <strong>📜 Đàm Liên:</strong>
+            <strong>📜 Cổ thư Kỳ Môn:</strong>
             <p>{{ ins.dam_lien_quote }}</p>
           </blockquote>
 
@@ -472,7 +472,7 @@ const catHungClass = (label) => {
 
         <p class="km-personal-footer">
           <em>Đây là cách <strong>quan sát hoàn cảnh hiện tại</strong> — không đoán trước tương lai
-          cát hung. Phần này dùng sách Đàm Liên làm nguồn chính; các trường phái khác có thể luận khác.</em>
+          cát hung. Phần này dùng quy thức cổ truyền làm nguồn chính; các trường phái khác có thể luận khác.</em>
         </p>
       </div>
     </section>
@@ -533,7 +533,7 @@ const catHungClass = (label) => {
         </button>
         <span v-if="copyStatus" class="km-copy-status" role="status" aria-live="polite" data-test="km-copy-status">{{ copyStatus }}</span>
       </div>
-      <!-- 🎯 HERO INSIGHT CARD — Task-oriented analysis (Đàm Liên paradigm) -->
+      <!-- 🎯 HERO INSIGHT CARD — Task-oriented analysis -->
       <div v-if="state.task_analysis" class="km-hero">
         <h3 class="km-hero-title">
           🎯 Bàn này nói gì cho việc <span class="km-hero-task">"{{ state.task_analysis.task_label }}"</span>?
@@ -750,10 +750,9 @@ const catHungClass = (label) => {
       </ul>
 
       <div v-if="wiki?.source_book" class="km-source-card">
-        <h4>📚 Sách reference</h4>
+        <h4>📚 Tài liệu đối chiếu</h4>
         <p>
-          <strong>{{ wiki.source_book.title }}</strong> — {{ wiki.source_book.author }}, {{ wiki.source_book.publisher }}.
-          {{ wiki.source_book.pages }} trang.
+          <strong>{{ wiki.source_book.title }}</strong> — {{ wiki.source_book.author }}<template v-if="wiki.source_book.publisher">, {{ wiki.source_book.publisher }}</template><template v-if="wiki.source_book.pages">. {{ wiki.source_book.pages }} trang</template>.
           <span class="km-source-note">{{ wiki.source_book.restoration_status }}</span>
         </p>
         <p class="km-source-paradigm">
@@ -939,7 +938,7 @@ const catHungClass = (label) => {
 .km-paradigm-banner strong { color: var(--read-heading); }
 .km-paradigm-banner em { color: var(--read-han); font-style: italic; }
 
-/* Personal Reading section — Đàm Liên luận lá số sinh */
+/* Personal Reading section — Luận lá số sinh theo cổ thư */
 .km-personal {
   background: var(--read-surface);
   border: 1px solid var(--read-border-strong); border-radius: 10px;
