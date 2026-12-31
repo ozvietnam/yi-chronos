@@ -20,7 +20,9 @@ import math
 import numpy as np
 import pytest
 
-from scripts.tu_vi_lab import kiem_chung_dot_3 as kc3
+pytest.importorskip("scipy")
+
+from scripts.tu_vi_lab import kiem_chung_dot_3 as kc3  # noqa: E402
 
 
 def test_w2_07_blind_protocol_separates_signal_from_noise():
