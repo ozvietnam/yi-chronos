@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-william-james-1900-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Talks to Teachers on Psychology (William James, 1900) về thư giãn tâm–thân, tránh căng quá mức, tư thế mở và rèn thói quen nhỏ mỗi ngày.",
+  "monographs": [
+    {
+      "slug": "james1900-01-thu-gian-tam-va-co",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Thói quen thư giãn cả tâm trí lẫn cơ bắp",
+      "title_zh": "Ch. VIII — Habit of relaxation",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The habit of mental and muscular relaxation",
+      "summary_vi": "William James xem khả năng buông lỏng đúng lúc là một kỹ năng cần rèn giống như luyện sức bền. Khi vai và cơ hàm được thả lỏng, Khí sắc tự nhiên dịu lại và ánh mắt bớt căng mỏi sau những giờ làm việc tập trung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thả lỏng không phải lười biếng; đó là nền sinh lý giúp giữ sự sáng suốt bền lâu.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    },
+    {
+      "slug": "james1900-02-ngoi-vung-nhin-sang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Tư thế mở và ánh nhìn dịu nâng đỡ tinh thần",
+      "title_zh": "The Gospel of Relaxation — Cheerfulness",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the sovereign voluntary path to cheerfulness, if our spontaneous cheerfulness be lost, is to sit up cheerfully, to look round cheerfully, and to act and speak as if cheerfulness were already there",
+      "summary_vi": "Khuyên về cách vượt qua lúc uể oải, James gợi ý một hành động nhỏ có thể làm ngay: ngồi ngay ngắn nhẹ nhàng, nhìn quanh cởi mở và nói chuyện ấm áp. Đây là biểu hiện gần gũi với Tình thái (情態) khi thân và tâm hỗ trợ lẫn nhau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không ép bản thân cười gượng khi đang buồn; chỉ giữ tư thế dễ thở và đối xử dịu với mình.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    },
+    {
+      "slug": "james1900-03-canh-bao-cang-thang-qua-muc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Căng thẳng và gồng biểu cảm kéo dài làm hao sức",
+      "title_zh": "The Gospel of Relaxation — Over-tension",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "this ceaseless over-tension, over-motion, and over-expression",
+      "summary_vi": "James gọi tên ba thói quen khiến con người nhanh kiệt sức: căng quá mức, chuyển động quá vội và biểu lộ quá gồng. Khi giảm bớt cả ba yếu tố này, Thần cốt (神骨) tự nhiên vững vàng và trầm tĩnh hơn hẳn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Nét mặt nhăn hay vội vàng nhất thời không bao giờ đại diện cho tính cách bẩm sinh.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    },
+    {
+      "slug": "james1900-04-duy-tri-bai-luyen-nho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Giữ sức bền ý chí bằng bài luyện nhỏ mỗi ngày",
+      "title_zh": "Ch. VIII — Little exercise every day",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "effort alive in you by a little gratuitous exercise every day",
+      "summary_vi": "Giống hệt lời nhắc một ngày phơi mười ngày lạnh của Mạnh Tử, James khuyên mỗi ngày nên tự rèn một việc nhỏ gọn để giữ sức chủ động không bị nguội. Thói quen bền vững từ đó định hình nên phong thái vững chãi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chọn một thói quen rất nhỏ vừa sức thay vì ép mình thay đổi toàn bộ sau một đêm.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    },
+    {
+      "slug": "james1900-05-ren-su-tu-chu-deu-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Luôn giữ năng lực tự chủ được rèn luyện",
+      "title_zh": "Ch. VIII — Fifth maxim",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "keep the faculty of effort trained",
+      "summary_vi": "Trong quy tắc thứ năm về rèn thói quen, James nhấn mạnh việc tập giữ sự tỉnh táo và lựa chọn đúng ngay cả trong việc nhỏ — nhờ vậy giọng nói và hành vi giữ được độ Âm chủ liễm (音主斂) ổn định lúc gặp tình huống bất ngờ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi người có ngưỡng chịu tải riêng; lắng nghe giới hạn cơ thể là một phần của tự chủ.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    },
+    {
+      "slug": "james1900-06-cu-xu-thien-cam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Bắt đầu sự thiện cảm từ hành động tử tế cụ thể",
+      "title_zh": "The Gospel of Relaxation — Feel kindly",
+      "primary_source_url": "https://archive.org/details/talkstoteachers08jamegoog",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in order to feel kindly toward a person",
+      "summary_vi": "Thay vì chờ đợi cảm xúc tự nhiên hoàn hảo rồi mới mỉm cười hoặc nói lời dễ nghe, James gợi ý bắt đầu từ một hành động tử tế nhỏ. Khi cách cư xử mềm lại, định kiến trong tâm cũng tan dần và giao tiếp trở nên sáng trong.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực hành phạm vi công cộng (William James, H. Holt 1900, Internet Archive). Chỉ dùng để tự quan sát thói quen thư giãn cơ mặt, nhịp rèn nhỏ mỗi ngày và sự điềm tĩnh — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuyệt đối không dùng lời khuyên tâm lý này để bao biện cho hành vi thiếu tôn trọng ranh giới.",
+      "author_context": {
+        "era_vi": "Mỹ cuối TK XIX (H. Holt, 1900 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "William James (Talks to Teachers on Psychology & The Gospel of Relaxation)",
+        "foundational_axioms_vi": "Thư giãn cơ bắp và tâm trí giúp giải tỏa căng thẳng biểu cảm; thói quen vững lên nhờ bài luyện nhỏ lặp lại hằng ngày.",
+        "polemical_target_vi": "Căng thẳng quá mức kéo dài và thói gồng cứng nét mặt khiến thân–tâm mệt mỏi."
+      }
+    }
+  ]
+}

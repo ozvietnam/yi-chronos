@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-mengzi-cao-tu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Cáo Tử Thượng (Mạnh Tử) về bình đán chi khí, rèn thói quen đều đặn, đặt suy ngẫm lên trên kích thích ngoài và thu tâm tán loạn.",
+  "monographs": [
+    {
+      "slug": "gaozi-01-binh-dan-chi-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khí sắc buổi sớm nương vào giấc nghỉ đêm",
+      "title_zh": "告子上 · 平旦之氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "平旦之氣",
+      "summary_vi": "Mạnh Tử gọi khí trong lành lúc mới thức dậy là bình đán chi khí — thứ được hồi phục lặng lẽ suốt đêm nghỉ ngơi. Ánh mắt sáng rõ hay mệt mỏi đều phản ánh trực tiếp chất lượng giấc ngủ hôm trước chứ không phải số phận bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi đối chiếu ảnh mặt, luôn kiểm tra thời điểm chụp trong ngày và giờ giấc ngủ đêm qua.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    },
+    {
+      "slug": "gaozi-02-thoi-quen-can-deu-dan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Một ngày phơi nắng, mười ngày lạnh buốt",
+      "title_zh": "告子上 · 一日暴之",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "一日暴之，十日寒之",
+      "summary_vi": "Dù hạt giống tốt đến đâu, phơi ấm một ngày rồi bỏ lạnh mười ngày cũng không nảy mầm nổi. Rèn Tình thái (情態) và giọng điệu điềm tĩnh luôn cần những bước nhỏ lặp lại mỗi ngày thay vì nỗ lực ngắt quãng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không vội thất vọng nếu một hai ngày căng thẳng khiến gương mặt kém tươi hơn thường lệ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    },
+    {
+      "slug": "gaozi-03-giu-tam-thi-con",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nắm giữ thì còn, buông lơi thì tán",
+      "title_zh": "告子上 · 操則存",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "操則存，舍則亡",
+      "summary_vi": "Mạnh Tử nhắc lại lời Khổng Tử về sự chú tâm: nhẹ nhàng giữ ý niệm tỉnh táo thì tâm an ở lại, còn buông theo xao nhãng thì dễ mất hướng. Đây là gốc nuôi dưỡng Thần cốt (神骨) tự tại qua từng cuộc gặp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giữ chú tâm khác hẳn căng thẳng; hãy thả lỏng cơ hàm và vai khi quan sát chính mình.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    },
+    {
+      "slug": "gaozi-04-dung-suy-ngam-dan-cam-giac",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Phần suy ngẫm đứng trước kích thích ngoài",
+      "title_zh": "告子上 · 心之官則思",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "心之官則思",
+      "summary_vi": "Các giác quan bề mặt dễ bị lôi kéo theo ánh sáng, tiếng ồn hay cảm xúc nhất thời, còn khả năng suy ngẫm tỉnh táo của tâm trí giúp dừng lại cân nhắc trước khi phản ứng. Đây chính là lý do Tâm luôn đứng trên Hình trong thứ bậc quan sát.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cảm xúc mạnh trước một bức ảnh chưa bao giờ đủ thay thế dữ kiện kiểm chứng khách quan.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    },
+    {
+      "slug": "gaozi-05-lap-cho-lon-truoc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Dựng vững cái lớn thì cái nhỏ không lấn",
+      "title_zh": "告子上 · 先立乎其大者",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "先立乎其大者",
+      "summary_vi": "Khi nếp sống ngay ngắn, giấc ngủ ổn định và lời nói giữ mực Âm chủ liễm (音主斂) đã vững, những khuyết điểm nhỏ về ngoại hình hay nét lệch nhẹ tự nhiên không còn chi phối ấn tượng chung của người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng dồn lo lắng vào một nét nhỏ rời rạc trên khuôn mặt hay bàn tay.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    },
+    {
+      "slug": "gaozi-06-tim-lai-su-an-tinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ý nghĩa việc học là thu lại tâm phân tán",
+      "title_zh": "告子上 · 求其放心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=12969975",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "學問之道無他，求其放心而已矣",
+      "summary_vi": "Cả thiên sách đọng lại ở lời nhắc mộc mạc: học hỏi và tự rèn cốt để kéo tâm trí đang tán loạn trở về với hơi thở và công việc trước mắt. Khi lòng gom lại êm ả, dáng ngồi, ánh mắt và giọng nói tự nhiên sáng lên.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Cáo Tử Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát giấc ngủ buổi sớm, nhịp rèn thói quen đều đặn và sự tĩnh tâm — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi bài đọc cổ tịch chỉ nhằm gợi mở tự rèn nhẹ nhàng, không thay thế chăm sóc sức khỏe.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (Thiên Cáo Tử Thượng)",
+        "foundational_axioms_vi": "Khí buổi sớm trong trẻo nhờ giấc nghỉ đêm; rèn thói quen cần đều đặn, đặt phần tâm trí suy ngẫm lên trước kích thích bên ngoài.",
+        "polemical_target_vi": "Phán xét khí sắc khi thiếu nghỉ ngơi hay nóng vội mong thay đổi ngay sau một ngày."
+      }
+    }
+  ]
+}
