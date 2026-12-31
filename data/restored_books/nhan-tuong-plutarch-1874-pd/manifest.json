@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-plutarch-1874-pd",
+  "title_vi": "Plutarch · Bình Thản & Dịu Nộ",
+  "title_orig": "Plutarch's Morals, Vol. I (Goodwin, 1874)",
+  "author": "Plutarch (bản hiệu đính W. W. Goodwin, 1874 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-plutarch-1874-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/plutarchsmoralst01plutuoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 269550,
+  "chars": 5747
+}

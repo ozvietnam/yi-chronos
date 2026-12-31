@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (56 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (57 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -187,6 +187,7 @@ COPY \
     data/published/nhan-tuong-le-ky-thieu-nghi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-hoc-nhi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-huong-dang-v1.0.pdf \
+    data/published/nhan-tuong-luan-ngu-quy-thi-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-thai-ba-v1.0.pdf \
     data/published/nhan-tuong-luan-ngu-vi-chinh-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
@@ -203,10 +204,11 @@ COPY \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (38 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (39 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
+    data/published/nhan-tuong-plutarch-1874-v1.0.pdf \
     data/published/nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf \
     data/published/nhan-tuong-quintilian-1903-v1.0.pdf \
     data/published/nhan-tuong-seneca-1889-v1.0.pdf \
