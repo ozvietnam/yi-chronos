@@ -15,6 +15,8 @@ như vậy thì `ghi_chu` ghi rõ. Câu trích so lại với chữ của trang 
 """
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import EARTHLY_BRANCHES, STEM_POLARITY
 from .luc_than import mo_ta_sao
 from .luu_nien import LUC_HAI
@@ -111,12 +113,17 @@ DONG_DANG = [
 ]
 
 
+def _norm_gender(gioi: str) -> str:
+    return unicodedata.normalize("NFC", gioi).strip().casefold() if isinstance(gioi, str) else ""
+
+
 def dong_dang(gioi: str) -> list[dict]:
     """Điều các sách cùng nói, hợp với lá của giới ấy (ADR-0019: đứng trước phần nói khác)."""
+    g = _norm_gender(gioi)
     def _c(x):
         return {"sach": x[0], "cau": x[1], "trang": x[2]}
     return [{"y": y, "cac_cau": [_c(c) for c in cau], "noi_khac": [_c(c) for c in khac]}
-            for y, cau, khac, cua in DONG_DANG if cua in (None, gioi)]
+            for y, cau, khac, cua in DONG_DANG if cua in (None, g)]
 
 
 def moi_cau_trich() -> list[tuple[str, str, int]]:
@@ -209,7 +216,7 @@ def _sao_nguoi_than(pillars: dict, gender: str, dung_than_hanh: str | None) -> l
         "sach_khac": _ve("cha_khac", f"Cha và mẹ đều xem ở ấn, và ở trụ năm, trụ tháng (tr. 117): {_sao(pillars, nc, an)}."),
         "ghi_chu": f"Cùng trong sách ấy, phần nguyên chú lại đi với sách làm chuẩn: {_loi('cha_chu')}.",
     }]
-    if gender == "nam":
+    if _norm_gender(gender) == "nam":
         ra.append({
             "ma": "sao_con_la_nam",
             "tieu_de": "Sao nào là con, trong lá của nam",
