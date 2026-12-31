@@ -16,7 +16,7 @@ Bản cổ tịch công cộng đang lưu giữ trọn vẹn **năm bài Tựa g
 - **Dịch trung hữu Dịch:** *Thập Lục Hỗ Quái* nằm ở các hào giữa;
 - **Dịch hậu hữu Dịch:** *Dịch Lâm* của Tiêu Cống *(Tiêu Diên Thọ)* và phép bói *Hỏa Châu Lâm* hậu thế.
   Ông dẫn lời Chu Tử *(Chu Đôn Di)*: *«Thánh nhân chi tinh, hoạch quái dĩ thị; Thánh nhân chi uẩn, nhân quái dĩ phát»* để chứng minh **Tinh** và **Uẩn** của Đồ Thư – Quái Hoạch là một gốc không hai: *«đồ đôi năm làm mười để tỏ cái Thường [Hà Đồ], giấu mười trong chín để thông cái Biến [Lạc Thư]»*.
-* **Bài Tựa thứ 5 — Phương Xương Cảo** *(hiệu Hà Phong, người Tân An, Thành Tâm Đường)*: Khắc bản giúp Hoàng Vân Phủ sau năm Giáp Ngọ *(1774)* đọc sách tại Uẩn Chân Thư Ốc. *(Chú ý khảo bản: niên khoản cuối bài Tựa in mất một chữ thành «Càn Long tứ tuế ư Chiên Mông Hiệp Hiệp Đồ nguyệt» — vì Chiên Mông Hiệp Hiệp đúng là năm Ất Mùi (1775), nối ngay sau năm Giáp Ngọ [1774] vừa nhắc ở đoạn trên, nên niên hiệu đúng là Càn Long thứ 40 Ất Mùi 1775)*.
+* **Bài Tựa thứ 5 — Phương Xương Cảo** *(hiệu Hà Phong, người Tân An, Thành Tâm Đường)*: Khắc bản giúp Hoàng Vân Phủ sau năm Giáp Ngọ *(1774)* đọc sách tại Uẩn Chân Thư Ốc. *(Chú ý khảo bản: niên khoản cuối bài Tựa in mất một chữ thành «Càn Long tứ tuế ư Chiên Mông Hiệp Kháp Đồ nguyệt» — vì Chiên Mông Hiệp Kháp đúng là năm Ất Mùi (1775), nối ngay sau năm Giáp Ngọ [1774] vừa nhắc ở đoạn trên, nên niên hiệu đúng là Càn Long thứ 40 Ất Mùi 1775)*.
 
 ## II. Luận Gốc Hà Đồ – Lạc Thư & Khảo Chứng Thư Tịch
 
@@ -195,7 +195,7 @@ Sách vở đời Tống đồng loạt chia **Tiên Thiên là quẻ của Ph�
 * **Tính bổ khuyết song hành của Hai Đồ Hình:** Trong Hậu Thiên Bát Quái (*«Đế xuất hồ Chấn, Tề hồ Tốn, Tương kiến hồ Ly, Trí dịch hồ Khôn, Duyệt ngôn hồ Đoài, Chiến hồ Càn, Lao hồ Khảm, Thành ngôn hồ Cấn»*), Khổng Tử giải thích khi thì theo phương vị, khi theo mùa tiết, khi theo đức tính hay tượng vật để mở lối cho người sau tự suy rộng.
 * **Tổng hợp tinh hoa của Thiệu Ung và Ngự Toản Chiết Trung:**
 - **Tiên Thiên:** lấy **Đông Nam làm Dương phương**, **Tây Bắc làm Âm phương** *(Dương nghi cư Tả/Đông Nam, Âm nghi cư Hữu/Tây Bắc)*; nhưng khi ghép trùng quái để nói Phục Thiên Địa Tâm vẫn khởi từ phương Bắc *(quẻ Phục ở Đông Chí)*.
-- **Hậu Thiên:** lấy **Bắc – Đông làm Dương phương** *(Khảm · Cấn · Chấn đều là Dương quẻ)*, lấy **Nam – Tây làm Âm phương** *(Tốn · Ly · Đoài cùng Khôn đều là Âm quẻ)*, lấy **Càn thống ba con trai ở Đông Bắc**, **Khôn thống ba con gái ở Tây Nam**; nhưng khi gieo thành bốn mùa lại khởi từ phương Đông *(Chấn Xuân sinh)*.
+- **Hậu Thiên:** lấy **Bắc – Đông làm Dương phương** *(Khảm · Cấn · Chấn đều là Dương quẻ)*, lấy **Nam – Tây làm Âm phương** *(Tốn · Ly · Đoài cùng Khôn đều là Âm quẻ)*, lấy **Càn (cung Tây Bắc) thống ba con trai ở Đông Bắc**, **Khôn (cung Tây Nam) thống ba con gái**, nhưng khi gieo thành bốn mùa lại khởi từ phương Đông *(Chấn Xuân sinh)*.
 - **Vì sao nói Dương cư đầu-cuối còn Âm ở giữa:** Năm bắt đầu từ Chấn *(Đông)*, đi qua **Tốn · Ly · Khôn · Đoài** *(Âm phù trợ Dương ở quãng giữa)*, đến **Càn** *(Tây Bắc — Đại Thủy không làm đầu)* làm khâu chuyển tiếp, rồi qua **Khảm** *(Bắc)* tới **Cấn** *(Đông Bắc — chung thủy vạn vật)*! Toàn bộ công trạng bốn mùa khép lại ở Đất Mẹ **Khôn** (*«Vô thành nhi đại hữu chung»*) nhưng bản chất dương cương chủ trì từ đầu tới cuối.
 
 ## III. Phản Bác Sai Lầm Coi Càn Khôn Ở Góc Tây Bắc – Tây Nam Là «Thoái Hưu Vô Dụng»
