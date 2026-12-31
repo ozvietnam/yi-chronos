@@ -80,14 +80,14 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("79-KIEM-TOAN-PHU-THE-SUBPACKAGE-56-LUAT.md", "Chương 19 — Toàn Cảnh 56 Quy Luật Phu Thê & Khép Kín Kiểm Toán"),
 )
 
-# Dùng Times New Roman + Courier New để bảo toàn 100% bảng ánh xạ ToUnicode CMap tiếng Việt khi sao chép/tìm kiếm.
+# Dùng Be Vietnam Pro + Courier New để bảo toàn 100% ToUnicode CMap tiếng Việt và ký tự `↔` (tránh lỗi U+0B09/◌ của Times New Roman/Apple Symbols).
 CSS = """
 @page { size: A4; margin: 1.32cm 1.15cm 1.48cm 1.15cm;
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.3pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.42; font-size:9.1pt; text-align:left; }
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+  color:#2b2b2b; line-height:1.42; font-size:8.0pt; text-align:left; }
 h1 { color:#ba4d00; font-size:14.2pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.18em; margin:.85em 0 .45em; page-break-before: always; break-after: avoid; }
 h1:first-of-type { page-break-before: avoid; }
@@ -110,10 +110,11 @@ th { background:#fff3d6; color:#806000; font-weight:bold; }
 .wide-table th, .wide-table td { padding:.2em .22em; overflow-wrap: break-word; }
 .wide-table td code, .wide-table th code { font-size:6.4pt; white-space:normal; overflow-wrap: anywhere; }
 em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
-code { font-family: "Courier New", "PingFang SC", "Arial Unicode MS", monospace;
-  background:#f4efe6; padding:.03em .14em; border-radius:2px; font-size:7.5pt;
+code { font-family: "Be Vietnam Pro", "PingFang SC", "Arial Unicode MS", sans-serif;
+  background:#f4efe6; padding:.04em .18em; border-radius:2px; font-size:7.4pt;
   overflow-wrap: anywhere; }
 pre { background:#f4efe6; padding:.45em .65em; border-radius:3px; font-size:7.1pt;
+  font-family: "Courier New", "PingFang SC", "Arial Unicode MS", monospace;
   white-space:pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
 hr { border:none; border-top:1px solid #e0d4b8; margin:.72em 0; }
 #TOC { page-break-before: always; page-break-after: always; }
@@ -122,8 +123,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.72em 0; }
 #TOC > ul { padding-left:0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:.9em; padding-top:.45em; border-top:1px solid #d9c89a;
-  font-size:8.1pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
-.arrow-sym { font-family: "Apple Symbols", "Arial Unicode MS", sans-serif; font-weight: normal; }
+  font-size:7.5pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
+.arrow-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
 """
 
 COVER = """---
@@ -380,6 +381,28 @@ def _clean_reader_single_pass(md: str) -> str:
     out = out.replace("ALWAYS_APPLY", "quy tắc chung")
     out = out.replace("`GENDER_MALE_KEYS`", "quy tắc riêng nam")
     out = out.replace("GENDER_MALE_KEYS", "quy tắc riêng nam")
+    out = out.replace("`GENDER_FEMALE_KEYS`", "quy tắc riêng nữ")
+    out = out.replace("GENDER_FEMALE_KEYS", "quy tắc riêng nữ")
+    out = out.replace("`_LABEL_MAP`", "bảng nhãn diễn giải")
+    out = out.replace("_LABEL_MAP", "bảng nhãn diễn giải")
+    out = out.replace("`_PAIR_COMBO_MAP`", "bảng cặp sao")
+    out = out.replace("_PAIR_COMBO_MAP", "bảng cặp sao")
+    out = out.replace("`tu_tham_count = 0`", "không có ca Tử–Tham")
+    out = out.replace("tu_tham_count", "số ca Tử–Tham")
+    out = out.replace("`avg_score_hung = 2,0139`", "điểm cảnh báo trung bình `2,0139`")
+    out = out.replace("`avg_score_cat = 1,8617`", "điểm thuận lợi trung bình `1,8617`")
+    out = out.replace("avg_score_hung", "điểm cảnh báo trung bình")
+    out = out.replace("avg_score_cat", "điểm thuận lợi trung bình")
+    out = out.replace("`__init__`", "tệp khởi tạo")
+    out = out.replace("__init__", "tệp khởi tạo")
+    out = out.replace("kết luận tổng quan hôn nhân", "tổng quan hôn nhân")
+    out = out.replace("Phân bố kết luận tổng quan hôn nhân", "Phân bố tổng quan hôn nhân")
+    out = out.replace("trước hôn nhân nhiều sóng gió, sau sóng gió tình cảm", "tình cảm nhiều biến động trước và sau hôn nhân")
+    out = out.replace("kiểm toán chỉ-đọc mã nguồn", "đối soát số liệu nền")
+    out = out.replace("chỉ-đọc kho tư liệu cổ tịch (chỉ đọc)", "kho tư liệu cổ tịch (chỉ đọc)")
+    out = out.replace("vẫn bắn `2.962` cách giả", "vẫn tạo ra `2.962` cách giả")
+    out = out.replace("vẫn bắn 2.962 cách giả", "vẫn tạo ra 2.962 cách giả")
+    out = out.replace("bắn thông điệp dẫn Toàn Thư", "trích thông điệp dẫn Toàn Thư")
     out = out.replace("tệp nền gốc là định nghĩa duy nhất", "Tệp nền gốc là định nghĩa duy nhất")
     out = re.sub(r"mô-đun\s+mô-đun", "mô-đun", out, flags=re.I)
     out = re.sub(r"kho\s+kho", "kho", out, flags=re.I)
@@ -396,7 +419,7 @@ def _clean_reader_single_pass(md: str) -> str:
     out = re.sub(r"\bW2-07\b", "kiểm định mù", out)
     out = re.sub(r"`?kiểm định mù`?\s*\|\s*Kiểm\s+mù", "Kiểm định mù | ", out, flags=re.I)
     out = re.sub(r"`?kiểm định mù`?\s+Kiểm\s+mù", "Kiểm định mù", out, flags=re.I)
-    out = re.sub(r"Kiểm định mù đôi\s+kiểm định mù", "Kiểm định mù đôi", out, flags=re.I)
+    out = re.sub(r"Kiểm định mù đôi\s+`?kiểm định mù`?", "Kiểm định mù đôi", out, flags=re.I)
     out = re.sub(r"\*\*`?kiểm định mù`?\s*Kiểm mù\b", "**Kiểm định mù", out, flags=re.I)
     out = re.sub(r"\s*\(và đã vá\s+`?co_nang\(\)`?\s+ở\s+`?#\d+`?\)", "", out)
     out = re.sub(r"trạng thái sau\s*`?#\d+`?", "phân tích cấu trúc", out, flags=re.I)
