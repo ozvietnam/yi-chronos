@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Khâm Định Lục Nhâm Đại Toàn (Quyển 7–12) — Khóa Kinh Kết · Tất Pháp Phú & Thập Nhị Cung Phân Dã
 
-Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Thư* (*Tử Bộ · Thuật Số Loại · Chiêm Bốc Chi Thuộc · Quyển 808*): sáu quyển hạ bán bộ **Lục Nhâm Đại Toàn** *(từ Quyển 7 đến Quyển 12, nối trực tiếp với Quyển 1–6 đã phục dựng)*, bảo lưu **Tứ Khố Đề Yếu (Tháng 9 Năm Càn Long 46 — 1781)**, **Khóa Kinh 4–5 (Q.7–8)**, trọn vẹn **100 câu Tất Pháp Phú của Lăng Phúc Chi (Q.9–10)** và **12 Cung Thiên Văn Phân Dã toàn quốc (Q.11–12)**.
+Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Thư* (*Tử Bộ · Thuật Số Loại · Chiêm Bốc Chi Thuộc · Tập 808*): sáu quyển hạ bán bộ **Lục Nhâm Đại Toàn** *(từ Quyển 7 đến Quyển 12, nối trực tiếp với Quyển 1–6 đã phục dựng)*, bảo lưu **Tứ Khố Đề Yếu (Tháng 9 Năm Càn Long 46 — 1781)**, **Khóa Kinh 4–5 (Q.7–8)**, trọn vẹn **100 câu Tất Pháp Phú của Lăng Phúc Chi (Q.9–10)** và **12 Cung Thiên Văn Phân Dã toàn quốc (Q.11–12)**.
 
 ## 1. Khảo Đính Tứ Khố Đề Yếu (1781) & Đính Chính «Thiên Ất Quý Nhân»
 - **Nguồn gốc cổ xưa của Tam Thức & Lục Nhâm trong sử sách:** Tổng toản **Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị** xét bản khắc đời Minh của *Hoài Khánh phủ Thôi quan Quách Tái Lai* (gồm 12 quyển — khác với tên *Viên Tường Lục Nhâm Đại Toàn 33 quyển* trong Minh Sử). Bác bỏ huyền thoại từ Hoàng Đế Huyền Nữ nhưng khẳng định **Tam Thức (Thái Ất · Độn Giáp · Lục Nhâm)** lấy Ngũ Hành khởi Thủy (**Nhâm** là âm hàm dương, thành số **6**), có nguồn gốc cổ tối thiểu từ thời Hán (*Ngô Việt Xuân Thu* chép Ngũ Viên·Phạm Lãi dùng Tứ Thuật Kê Minh·Nhật Xuất·Nhật Ánh·Ngu Trung; *Việt Tuyệt Thư* chép Công Tôn Thánh; *Quốc Ngữ* chép Linh Châu Cưu đối thất luật). *Tùy Chí* 2 nhà → *Đường Chí* 6 nhà → *Tống Chí* 30 nhà → *Tiêu Hoành Kinh Tịch Chí* lên tới 83 nhà! Sách gom trọn tinh hoa *Từ Đạo Phù Tâm Kính · Tưởng Nhật Tân Khai Vân Quan Nguyệt Ca · Lăng Phúc Chi Tất Pháp Phú · Ngũ Biến Trung Hoàng Kinh*.
@@ -20,7 +20,7 @@ Phần Quyển 7 mở đầu nhóm Khóa Kinh cảnh báo mất cân bằng Âm�
 - *Độ Ách (Tam Thượng Hạ Tặc · 4 Tặc Khắc) & Vô Lộc Tuyệt Tự:* Tứ Khóa có 3 Thượng Khắc Hạ gọi *Ấu Độ Ách* (như ngày Giáp Tý giờ Sửu tướng Thân), có 3 Hạ Tặc Thượng gọi *Trưởng Độ Ách*; toàn bộ **Tứ Thượng Khắc Hạ gọi Vô Lộc** (bề trên không dung kẻ dưới, động tất tĩnh), toàn bộ **Tứ Hạ Tặc Thượng gọi Tuyệt Tự** (kẻ dưới phạm thượng, tĩnh tất động, có thần sinh cứu vẫn giải được)!
 - **Nhị Phiền (Thiên Phiền · Địa Phiền) · Thiên Họa · Thiên Ngục · Thiên Khấu · La Võng · Long Chiến · Tử Kỳ:**
 - *Thiên Địa Nhị Phiền:* *Nhật Tú* (Mặt Trời đóng cung) lâm Tứ Trọng Tý Ngọ Mão Dậu lại gặp Đẩu Cương (Thìn) hệ Sửu Mùi là **Thiên Phiền** (khắc nam); *Nguyệt Tú* lâm Tứ Trọng + Đẩu Cương hệ Sửu Mùi là **Địa Phiền** (khắc nữ); cả hai cùng phạm là **Thiên Địa Nhị Phiền**.
-- *Thiên Họa (ngày Tứ Lập gặp Can Chi hôm qua = Tứ Tuyệt), Thiên Ngục (Tù Tử + Mộ phát dụng kèm Đẩu Cương Thìn buộc Nhật Bản), Thiên Khấu (4 ngày Tứ Ly gặp Nguyệt Tú gia Ly Thìn), Thiên La Địa Võng (Thiên La = thần trước Nhật 1 vị; Địa Võng = đối xung Thiên La hoặc thần trước Thìn 1 vị), Tam Âm · Long Chiến (Mão Dậu làm Môn Hộ, Mão xung Dậu chiến không ngừng) & Tử Kỳ (Đẩu Cương Thìn hệ Âm/Dương Nhật Thìn phát dụng)!*
+- *Thiên Họa (ngày Tứ Lập gặp Can Chi hôm qua = Tứ Tuyệt), Thiên Ngục (Tù Tử + Mộ phát dụng kèm Đẩu Cương Thìn buộc Nhật Bản [tức cung Trường Sinh của Nhật Can]), Thiên Khấu (4 ngày Tứ Ly gặp Nguyệt Tú gia Ly Thìn), Thiên La Địa Võng (Thiên La = thần trước Nhật 1 vị; Địa Võng = đối xung Thiên La hoặc thần trước Thìn 1 vị), Tam Âm · Long Chiến (Mão Dậu làm Môn Hộ, Mão xung Dậu chiến không ngừng) & Tử Kỳ (Đẩu Cương Thìn hệ Âm/Dương Nhật Thìn phát dụng)!*
 
 ---
 
@@ -57,7 +57,7 @@ Mỗi câu bảy chữ cô đọng một khóa phép Lục Nhâm chính thống 
 
 ### Nhóm 2 · Giao Dịch, Tài Lộc, Hôn Nhân & Tai Ách (Câu 11–50)
 - **11–18. Quỷ Tặc & Tuần Không Hai Chiều:** **Chúng Quỷ tuy hiện toàn bất úy** (nếu có Tử Tôn/Chế); *Quỷ tặc đương thời bất úy kỵ*; **Truyền Tài Đại Vượng phản Tài khuy** (vì Tài vượng sinh Quỷ hoặc thân nhược không kham); **Tiến Như Không Vong nên thoái lui · Cước Đạp Không Vong (đất dưới chân rỗng) tiến lên lại rất hay**!
-- **19–30. Sinh Sản & Tài–Quỷ Hai Chiều:** **Thai Tài Sinh Khí = Vợ có thai**; **Thai Tài Tử Khí = tổn thai**; **Giao Xa Tương Hợp** (bên này hợp bên kia) giao thiệp buôn bán đại lợi; **Kim Nhật phùng Đinh (Thân·Dậu gặp Đinh Mã) = hung họa động**, **Thủy Nhật phùng Đinh (Hợi·Tý gặp Đinh) = Tài động**; **Truyền Tài hóa Quỷ** chớ tìm tài, **Truyền Quỷ hóa Tài** tuy có lợi nhưng kèm hiểm họa!
+- **19–30. Sinh Sản & Tài–Quỷ Hai Chiều:** **Thai Tài Sinh Khí = Vợ có thai**; **Thai Tài Tử Khí = tổn thai**; **Giao Xa Tương Hợp** (bên này hợp bên kia) giao thiệp buôn bán đại lợi; **Kim Nhật phùng Đinh (ngày Can Canh·Tân gặp Lục Đinh thần trong Tuần) = hung họa động**, **Thủy Nhật phùng Đinh (ngày Can Nhâm·Quý gặp Lục Đinh trong Tuần) = Tài động**; **Truyền Tài hóa Quỷ** chớ tìm tài, **Truyền Quỷ hóa Tài** tuy có lợi nhưng kèm hiểm họa!
 - **31–50. Môi Giới, Thưa Kiện & Hai Quý Nhân:** **Tam Truyền Đệ Sinh = có người tiến cử**; **Thái Dương (Nguyệt Tướng) chiếu Huyền Vũ** tiện bắt trộm; **Thiên Hậu + Lục Hợp** bói cưới tự thành không cần ông mai; **Hại Quý** (*lẽ phải bị xử oan*) & **Khóa Truyền đều Quý** lại hóa không nơi nương tựa (nhiều thầy thối ma); **Nhị Quý đều Không** là tin mừng hão huyền!
 
 ---
@@ -66,15 +66,15 @@ Mỗi câu bảy chữ cô đọng một khóa phép Lục Nhâm chính thống 
 ## 5. Quyển 10 · «Tất Pháp Phú (Hạ — Câu 51 Đến Câu 100)» & Bí Mật «Thập Ác Đại Bại»
 
 ### Nhóm 3 · Sát Tượng Nặng, Sinh Mạng & Gia Trạch (Câu 51–80)
-- **51–58. Thiên Môn · Quỷ Hộ & Thiên La:** **Khôi (Tuất) độ Thiên Môn (Hợi)** trăm việc cách trở; ngược lại **Cương (Thìn) tắc Quỷ Hộ (Dần)** (*nhất là ngày Giáp Mậu Canh Trú Quý đăng Hợi*) thành **Thần Tàng Sát Một** (*6 Thần Đằng Xà Tý · Chu Tước Quý–Sửu · Câu Trần Mão · Thiên Không Tỵ · Bạch Hổ Ngọ · Huyền Vũ Thân ẩn mình và 4 Mộ Sát Thìn–Tuất–Sửu–Mùi chìm vào 4 Ngung → vạn quỷ nấp hết, mưu việc bí mật cực kỳ hanh thông!*). **Lưỡng Xà Giáp Mộ (Bính Tuất → Tuất gia Tỵ, Trú Dạ thừa Xà)** Thiệu tiên sinh ví *ôm đá sa xuống nước*; **Hổ Thị Phùng Hổ** gặp tới 3–4 Hổ một khóa; **Can trên gặp Can trước 1 vị / Chi trên gặp Chi trước 1 vị** là *Thiên La Địa Võng*; **Hoa Cái đồng thời là Mộ của Can phủ Can (như Thìn gia Nhâm, Mùi gia Ất)** làm người u tối hàm oan; ngược lại **Thái Dương (Nguyệt Tướng) xạ Trạch** sáng bừng sinh quý tử không sợ Tuần Không!
-- **61–72. Chết Chóc, Bệnh Tật & Mồ Mả:** **Can thừa Mộ Hổ** (*6 Tân ngày Sửu gia Tuất*) chớ bói bệnh vì rất nguy; **Chi thừa Mộ Hổ** (*Ất Hợi / Bính Tý*) trong nhà có *Phục Thi* hoặc có tang; **Chế Quỷ chi vị tức Lương Y** (nơi khắc Quỷ là thầy thuốc hay!); **Bệnh Phù (cách Thái Tuế trước 1 chi) khắc Trạch** cả nhà ốm; **Tang Môn (+2) Điếu Khách (-2) toàn phùng** mặc áo tang!
+- **51–58. Thiên Môn · Quỷ Hộ & Thiên La:** **Khôi (Tuất) độ Thiên Môn (Hợi)** trăm việc cách trở; ngược lại **Cương (Thìn) tắc Quỷ Hộ (Dần)** (*nhất là ngày Giáp Mậu Canh Trú Quý đăng Hợi*) thành **Thần Tàng Sát Một** (*6 Thần Đằng Xà Tý · Chu Tước Quý–Sửu · Câu Trần Mão · Thiên Không Tỵ · Bạch Hổ Ngọ · Huyền Vũ Thân ẩn mình và 4 Mộ Sát Thìn–Tuất–Sửu–Mùi chìm vào 4 Ngung → vạn quỷ nấp hết, mưu việc bí mật cực kỳ hanh thông!*). **Lưỡng Xà Giáp Mộ (Bính Tuất → Tuất gia Tỵ, Trú Dạ thừa Xà)** Thiệu tiên sinh ví *ôm đá sa xuống nước*; **Hổ Thị Phùng Hổ** gặp tới 3–4 Hổ một khóa; **Can trên gặp 1 Địa Chi phía trước ký cung của Can / Chi trên gặp 1 Địa Chi phía trước nó** là *Thiên La Địa Võng*; **Hoa Cái đồng thời là Mộ của Can phủ Can (như Thìn gia Nhâm, Mùi gia Ất)** làm người u tối hàm oan; ngược lại **Thái Dương (Nguyệt Tướng) xạ Trạch** sáng bừng sinh quý tử không sợ Tuần Không!
+- **61–72. Chết Chóc, Bệnh Tật & Mồ Mả:** **Can thừa Mộ Hổ** (*6 Tân ngày Sửu gia Tuất*) chớ bói bệnh vì rất nguy; **Chi thừa Mộ Hổ** (*Ất Hợi / Bính Tý*) trong nhà có *Phục Thi* hoặc có tang; **Chế Quỷ chi vị tức Lương Y** (nơi khắc Quỷ là thầy thuốc hay!); **Bệnh Phù (Thái Tuế năm trước = lùi 1 Chi, vị trí -1) khắc Trạch** cả nhà ốm; **Tang Môn (+2) Điếu Khách (-2) toàn phùng** mặc áo tang!
 
 ### Nhóm 4 · Động Tĩnh, Chẩn Đoán Theo Tuần & Kết Quả Biện Chứng (Câu 73–100)
 - **81–94. Tam Lục Hợp Có Họa · Hỉ Cụ Không Vong:** *Vạn sự hỉ hân Tam Lục Hợp*, nhưng **Hợp chúng phạm Sát chẳng khác thuốc độc trong mật ong (Mật Trung Tỳ)**! **Nhâm Tín Đinh Mã** (Đinh Thần + Thiên Mã) tất động chuyển, **Lai Khứ đều Không** chẳng dời đi đâu nổi! **Hổ lâm Can Quỷ họa đến rất nhanh · Long gia Sinh Khí cát đến rất chậm**! **Hỉ Cụ Không Vong** là chìa khóa vàng (cát sợ Không hóa hão, hung gặp Không hóa giải!).
 - **96. Phép Tách Sạch «6 Tuần Không Vong» & Chân Tướng «Thập Ác Đại Bại Nhật»:**
 - Kê đầy đủ **6 Tuần (Giáp Tý Tuất–Hợi · Giáp Tuất Thân–Dậu · Giáp Thân Ngọ–Mùi · Giáp Ngọ Thìn–Tỵ · Giáp Thìn Dần–Mão · Giáp Dần Tý–Sửu)** chỉ rõ từng ngày **Tài Không (hết lương)**, **Quỷ Không (giặc trốn)**, **Cứu Không (mưu sách vụng)**, **Lộc Không**, **Trú/Dạ Quý Không**!
 - Chứng minh toán học ngày **Thập Ác Đại Bại** (*Giáp Thìn · Ất Tỵ · Nhâm Thân · Bính Thân · Đinh Hợi · Canh Thìn · Mậu Tuất · Quý Hợi · Tân Tỵ · Kỷ Sửu*): **tất cả 10 ngày này đều có Lộc Thần của Thiên Can rơi vào chính Tuần Không của mình!**
-- **97–100. Bốn Luật Phẩm Hạnh Của Bậc Thầy Cao Thủ:** (97) Dụng Thần không hiện vẫn đoán theo Thần Loại (*Huyền Vũ + Thoái Khí*); (98) **Phân Chiêm Hiện Loại Vật Ngôn Chi** (bói cầu tài dù thấy Bạch Hổ lâm Dần báo gãy xà nhà cũng **cấm nói lan sang chuyện nhà cửa**!); (99) **Thường Lưu Bất Ứng Phùng Cát Tượng** (người thường không có chức tước mà bói gặp toàn Cát Khóa Chú Ấn Long Đức hóa ra **dễ vào công đường hầu tòa**!); (100) **Dĩ Tai Hung Triệu Phản Vô Nghi** (đang bệnh/kiện mà gặp Thiên Họa Thiên Ngục chính là điềm **xóa án xuất ngục kết thúc họa!**).
+- **97–100. Bốn Luật Phẩm Hạnh Của Bậc Thầy Cao Thủ:** (97) Khi bói mất đồ dù Huyền Vũ, Thoát Khí và Nhật Quỷ không ở 6 chỗ, vẫn căn cứ Thần Loại để đoán phương hướng màu sắc; (98) **Phân Chiêm Hiện Loại Vật Ngôn Chi** (bói cầu tài dù thấy Bạch Hổ lâm Dần báo gãy xà nhà cũng **cấm nói lan sang chuyện nhà cửa**!); (99) **Thường Lưu Bất Ứng Phùng Cát Tượng** (người thường không có chức tước mà bói gặp toàn Cát Khóa Chú Ấn Long Đức hóa ra **dễ vào công đường hầu tòa**!); (100) **Dĩ Tai Hung Triệu Phản Vô Nghi** (đang bệnh/kiện mà gặp Thiên Họa Thiên Ngục chính là điềm **xóa án xuất ngục kết thúc họa!**).
 
 ---
 
@@ -84,7 +84,7 @@ Mỗi câu bảy chữ cô đọng một khóa phép Lục Nhâm chính thống 
 ### Nguyên Lý Chia 27 Sơ Độ (32 Phân/Độ) + 338 Chính Độ = 365° 8/32
 Khác với bảng làm tròn thông thường, **Quyển 11** trình bày chuẩn lịch toán để định **Nguyệt Tướng** chính xác theo kinh tuyến Mặt Trời thật:
 - **27 Sơ Độ (từ Hư Sơ đến Nữ) + 338 Chính Độ:** Bắt đầu từ **Lập Xuân (Hư sơ độ)** cộng đủ **28 Tú (riêng sao Chủy gắn phụ theo sao Sâm nên chỉ tính 27 Sơ Độ!)**: *Hư 8 · Nguy 15 · Thất 17 · Bích 9 · Khuê 17 · Lâu 11 · Vị 15 · Mão 10 · Tất 15 · Sâm 9 (gồm Chủy) · Tỉnh 30 · Quỷ 2 · Liễu 12 · Tinh 5 · Trương 17 · Dực 19 · Chẩn 17 · Giác 12 · Cang 8 · Đê 15 · Phòng 5 · Tâm 6 · Vĩ 17 · Cơ 9 · Đẩu 22 · Ngưu 6 · Nữ 10* = **338 chính độ + 27 sơ độ (= 1° mỗi sơ độ) = 365 độ**!
-- **Phần dư 1/4 Độ (32 phân chia 4 = 8 phân):** *Mỗi độ chia thành 32 phân* (nên 1/4 độ = đúng **8 phân** — Sơ Độ hết 32 phân sang 33 bắt đầu Chính Độ 1°); vậy **1 năm chu thiên chuẩn là 365 độ + 8 phân (1 độ + 1/4° xấp xỉ 1 ngày)**!
+- **Phần dư 1/4 Độ (32 phân chia 4 = 8 phân):** *Mỗi độ chia thành 32 phân* (nên 1/4 độ = đúng **8 phân** — Sơ Độ hết 32 phân sang 33 bắt đầu Chính Độ 1°); vậy **1 năm chu thiên chuẩn là 365 độ + 8 phân (1/4 độ = 8/32 độ, mỗi ngày Mặt Trời đi hơn 1°)**!
 
 ### Bảng 12 Cung «Thái Dương Quá Cung» (Quyết Định Nguyệt Tướng Chính Xác)
 | Tiết Khí Khởi Chuyển *(Trước Tiết Chính 1–10 Ngày)* | Cung Địa Chi (Nguyệt Tướng) | Vào Tại Độ Sao (28 Tú) | Số Ngày Ở Trong Cung |
@@ -116,7 +116,7 @@ Dựa theo bài ca **Giác Cang Đê nhất tổng tại Thìn** (*trọn 12 cun
 | **Ngọ (Liễu·Tinh·Trương)** · *Liễu 3° → Trương 14°* | **Chu · Tam Hà** | Lạc Dương (Hà Nam phủ), Nam Dương phủ | Tâm trục Nam–Bắc giữa Trung Nguyên |
 | **Mùi (Tỉnh·Quỷ)** · *Tỉnh 8° → Liễu 2°* | **Tần** | Thiểm Tây (Tây An·Diên An), Tứ Xuyên, toàn bộ **Vân Nam** & một phần **Quý Châu** | Tại Vân Nam chép **An Nam Trưởng Quan Ty · Lão Qua · Bát Bách Đại Điện** |
 | **Thân (Chủy·Sâm)** · *Tất 6° → Tỉnh 7°* | **Tấn · Tinh Châu** | Thái Nguyên, Bình Dương, Lộ An, Phần Châu (Sơn Tây) | Phía Nam tới sông Phần & Thái Hành |
-| **Dậu (Vị·Mão·Tất)** · *Vị 3° → Tất 6°* | **Triệu · Ký Châu** | Chân Định, Thuận Đức, Đại Đồng, Từ Châu (Bắc Trực Lệ · Bắc Sơn Tây) | Giáp biên ải Nhạn Môn Quan |
+| **Dậu (Vị·Mão·Tất)** · *Vị 3° → Tất 6°* | **Triệu · Ký Châu** | Chân Định, Thuận Đức (Bắc Trực Lệ), Đại Đồng (Bắc Sơn Tây), Từ Châu thuộc phủ Chương Đức (tỉnh Hà Nam) | Giáp biên ải Nhạn Môn Quan |
 | **Tuất (Khuê·Lâu)** · *Khuê 1° → Vị 2°* | **Lỗ · Duyện Châu** | Duyện Châu (Khúc Phụ), Nghi Châu, Hoài An (Bì·Túc Thiên) | Quê hương Khổng Tử & hạ lưu Tứ–Hoài |
 | **Hợi (Thất·Bích)** · *Nguy 12° → Khuê sơ* | **Vệ · Hà Bắc** | Vệ Huy, Chương Đức, Đại Danh, Đông Bình, Lâm Thanh | Lưu vực Hoàng Hà cổ vùng Vệ–Tấn |
 | **Tý (Nữ·Hư·Nguy)** · *Nữ 2° → Nguy 11°* | **Tề · Thanh Châu** | Tế Nam, Thanh Châu, Đăng Châu, Lai Châu (Sơn Đông) | Phía Đông tới bán đảo Sơn Đông |
@@ -131,7 +131,7 @@ Dựa theo bài ca **Giác Cang Đê nhất tổng tại Thìn** (*trọn 12 cun
 <!-- page 8 -->
 ## 8. Hoàn Thiện Bức Tranh Trọn Bộ 12 Quyển «Khâm Định Lục Nhâm Đại Toàn»
 
-Khi ghép **Quyển 7–12** vào cạnh **Quyển 1–6** đã phục dựng sẵn trong Thư viện Cổ tịch, toàn bộ kiến trúc 12 quyển *Văn Uyên Các Tứ Khố Toàn Thư Quyển 808* hiện ra liền mạch hoàn hảo:
+Khi ghép **Quyển 7–12** vào cạnh **Quyển 1–6** đã phục dựng sẵn trong Thư viện Cổ tịch, toàn bộ kiến trúc 12 quyển *Văn Uyên Các Tứ Khố Toàn Thư Tập 808* hiện ra liền mạch hoàn hảo:
 
 | Cụm quyển trong bộ 12 Quyển | Nội dung trọng tâm | Vai trò trong dây chuyền luận đoán Lục Nhâm |
 | :--- | :--- | :--- |
@@ -157,7 +157,7 @@ Tổng hợp năm bài học thực chiến giá trị nhất cho người nghi�
 ---
 
 <!-- page 10 -->
-## 10. Từ Điển 4 Cột «Lục Nhâm Đại Toàn Q.7–12» & Chuẩn Bảo Toàn Tứ Khố Quyển 808
+## 10. Từ Điển 4 Cột «Lục Nhâm Đại Toàn Q.7–12» & Chuẩn Bảo Toàn Tứ Khố Tập 808
 
 | Thuật ngữ gốc | Nghĩa phổ thông | Nghĩa chuyên môn trong Lục Nhâm Đại Toàn Q.7–12 | Giá trị đối chiếu Kinh Dịch – Tam Thức |
 | :--- | :--- | :--- | :--- |
@@ -168,6 +168,6 @@ Tổng hợp năm bài học thực chiến giá trị nhất cho người nghi�
 | **Thái Dương Quá Cung (27 Sơ Độ)** | Phép xác định sao Tướng chuyển cung mỗi tháng | Chu thiên 338 Chính Độ + 27 Sơ Độ + 8/32 Phân = 365 1/4° (**Chủy gắn theo Sâm**); đổi Tướng từ ngày trước Khí | Hiệu chuẩn đầu vào chính xác nhất cho Thiên Bàn 12 Nguyệt Tướng |
 | **Khảo Đính Quý Nhân 1781** *(Kỷ Quân)* | Đính chính bảng Thiên Ất trong Đề Yếu Tứ Khố | Bác sai lầm Tào Chấn Khuê (*Trú Sửu Dạ Mùi*) bằng *Tinh Lịch Khảo Nguyên* + cổ ca *Ngũ Viên / Phạm Lãi* | Liên thông *Lục Nhâm Đại Toàn* thẳng sang *Ngự Định Tinh Lịch Khảo Nguyên* |
 
-### Chuẩn Bảo Toàn Văn Uyên Các Tứ Khố Quyển 808 (Trọn Mạch Q.7–12)
+### Chuẩn Bảo Toàn Văn Uyên Các Tứ Khố Tập 808 (Trọn Mạch Q.7–12)
 - **Khép kín hoàn toàn 12/12 Quyển Lục Nhâm Đại Toàn:** Cùng với ba tập Quyển 1–2, Quyển 3–4 và Quyển 5–6 đã có, tập Quyển 7–12 hoàn tất **100 phần trăm nguyên bản 12 quyển Tứ Khố**, không bỏ sót một câu nào trong *100 điều Tất Pháp Phú*, *24 cách Gián Truyền*, *6 Tuần Không*, *27 Sơ Độ Quá Cung* hay *Đề Yếu Kỷ Quân 1781*.
 - **Liên kết chặt chẽ Tam Thức – Thiên Văn:** Là cầu nối thiết yếu giữa **Khóa Thức Lục Nhâm**, **Hoàng Đạo 28 Tú** (*Chu Bễ · Tinh Lịch Khảo Nguyên*) và **Chọn Ngày Trạch Nhật** (*Hiệp Kỷ Biện Phương Thư*) trong Thư viện Cổ tịch Công cộng!

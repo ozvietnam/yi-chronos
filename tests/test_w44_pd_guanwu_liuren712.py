@@ -204,3 +204,31 @@ def test_w44_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in lr, f"Missing marker in LiuRen712: {req}"
+
+    for req in (
+        "Tập 804",
+        "56 quẻ đảo ngược (= 28 cặp)",
+        "36 quẻ đại biểu",
+        "bất lụy ư vật",
+        "Lạc Hạ Hoành",
+        "tinh tú chia 10 phần sáng dùng 7",
+        "Mặt Trời chia 12 phần dùng 7",
+    ):
+        assert req in gw, f"Missing corrected GW marker: {req}"
+    assert "Tứ Khố Q.807" not in gw
+    assert "56 cặp đảo ngược" not in gw
+    assert "vô lụy bởi thực vật" not in gw
+
+    for req in (
+        "Tập 808",
+        "Can Canh·Tân",
+        "Can Nhâm·Quý",
+        "lùi 1 Chi, vị trí -1",
+        "Thoát Khí",
+        "tỉnh Hà Nam",
+        "cung Trường Sinh của Nhật Can",
+    ):
+        assert req in lr, f"Missing corrected LR marker: {req}"
+    assert "Thân·Dậu gặp Đinh Mã" not in lr
+    assert "cách Thái Tuế trước 1 chi" not in lr
+    assert "Thoái Khí" not in lr
