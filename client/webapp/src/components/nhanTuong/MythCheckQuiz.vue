@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Hai mươi sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 18 cặp đối thoại Đông–Tây trên 36 ấn phẩm cổ điển (lưới cân xứng 2×13).
+// Ba mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 20 cặp đối thoại Đông–Tây trên 40 ấn phẩm cổ điển (lưới cân xứng 2×15).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -213,6 +213,38 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Wundt ghi nhận rõ chiều phản hồi từ cơ thể lên tâm trí: biểu hiện vận động có thể tác động ngược lại làm mạnh thêm cảm xúc đang diễn ra.",
   },
+  {
+    id: "daxue-phan-tam-khong-anh-huong",
+    prompt: "Theo Lễ Ký · Đại Học, khi đầu óc đang phân tâm lo lắng thì mắt nhìn thẳng vẫn nhận diện đầy đủ sự thật bên ngoài phải không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Đại Học",
+    explainVi:
+      "Không. Thiên Đại Học chép rõ: 'tâm bất tại yên, thị nhi bất kiến, thính nhi bất văn' — tâm xao nhãng hay mang định kiến khiến người nhìn bỏ sót bối cảnh thực.",
+  },
+  {
+    id: "jastrow-dieu-kien-mo-chu-quan",
+    prompt: "Theo Joseph Jastrow (1900), khi ánh sáng mờ hoặc quan sát vội trong điều kiện kém, ấn tượng chủ quan của người nhìn có dễ lấn át dữ kiện thật không?",
+    answer: true,
+    sourceVi: "Joseph Jastrow (1900) · Thực Chứng & Hoài Nghi",
+    explainVi:
+      "Đúng. Jastrow chỉ rõ khi ấn tượng mơ hồ hay thiếu sáng, yếu tố chủ quan sẽ nổi lên hàng đầu — do đó ảnh ngược sáng không đủ cơ sở nhận xét khí sắc.",
+  },
+  {
+    id: "mengzi-ep-guong-mau-thay-doi",
+    prompt: "Theo Mạnh Tử · Công Tôn Sửu Thượng, nóng vội ép cơ thể gượng cười hoặc giữ dáng căng cứng có giúp khí sắc tốt nhanh và bền hơn không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Công Tôn Sửu Thượng",
+    explainVi:
+      "Không. Mạnh Tử ví sự nôn nóng gượng ép như người nhổ lúa kéo lên ('trợ chi trưởng giả, át miêu giả dã'); nuôi dưỡng nội lực và thần sắc luôn cần thời gian tự nhiên.",
+  },
+  {
+    id: "hippocrates-so-voi-chinh-nen-minh",
+    prompt: "Trong sách Tiên lượng, Hippocrates khuyên nên so khuôn mặt với chính vẻ thường ngày khỏe mạnh của người ấy thay vì chấm điểm đẹp–xấu đồng loạt phải không?",
+    answer: true,
+    sourceVi: "Hippocrates · Khí Sắc (Adams dịch, 1849)",
+    explainVi:
+      "Đúng. Bản dịch 1849 ghi rõ tiêu chí tốt nhất là diện mạo 'giống như chính nó khi khỏe mạnh' (if like itself), đồng thời cần hỏi giấc ngủ và bữa ăn trước khi kết luận.",
+  },
 ];
 
 const answers = reactive({});
@@ -232,10 +264,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 26 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 30 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 26 câu về Nhân Tướng Học (3 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 30 câu về Nhân Tướng Học (4 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
