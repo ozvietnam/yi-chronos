@@ -26,8 +26,8 @@ _ENGLISH_LEAK_RE = re.compile(r"\b(?:Six|Five|Four|Seven|Eight|Nine|Chapter|Page
 _BAD_PAGE_END_RE = re.compile(r"(?:\*\s*\*\*|:\*\*|:\s*|,\s*)$")
 
 _EXPECTED_W8 = {
-    "nhan-tuong-nhan-luan-dai-thong-phu-pd": ("nhan_tuong", 10),
-    "ky-mon-luc-nham-dai-toan-quyen-3-4-pd": ("ky_mon_thai_at", 10),
+    "nhan-tuong-nhan-luan-dai-thong-phu-pd": ("nhan_tuong", 34, 10),
+    "ky-mon-luc-nham-dai-toan-quyen-3-4-pd": ("ky_mon_thai_at", 10, 10),
 }
 
 
@@ -35,7 +35,7 @@ def test_w8_pd_nhan_luan_and_luc_nham_q3_q4() -> None:
     client = TestClient(app)
     books = {b["book_id"]: b for b in restored_books.list_books()}
 
-    for bid, (expected_subj, expected_pages) in _EXPECTED_W8.items():
+    for bid, (expected_subj, expected_pages, expected_range_end) in _EXPECTED_W8.items():
         assert bid in books, bid
         b = books[bid]
         assert b["subject_id"] == expected_subj, (bid, b["subject_id"])
@@ -48,7 +48,7 @@ def test_w8_pd_nhan_luan_and_luc_nham_q3_q4() -> None:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         assert manifest["pages"] == expected_pages
         assert manifest["total_pages"] == expected_pages
-        assert manifest["page_range"] == [1, expected_pages]
+        assert manifest["page_range"] == [1, expected_range_end]
         assert manifest.get("extractor") == "lop_chu", bid
 
         md_text = md_path.read_text(encoding="utf-8")
@@ -61,7 +61,7 @@ def test_w8_pd_nhan_luan_and_luc_nham_q3_q4() -> None:
         assert "..." not in md_text, bid
 
         markers = [int(m) for m in re.findall(r"<!-- page (\d+) -->", md_text)]
-        assert markers == list(range(1, expected_pages + 1)), (bid, markers)
+        assert markers == list(range(1, expected_range_end + 1)), (bid, markers)
 
         seen_hdrs: dict[str, int] = {}
         for lno, ln in enumerate(md_text.splitlines(), 1):

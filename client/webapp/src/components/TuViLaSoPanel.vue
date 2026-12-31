@@ -323,6 +323,19 @@ function formatSolarDateTime(iso) {
       </div>
     </Teleport>
 
+    <div class="tvls-pdf-quicklinks" aria-label="Tải nhanh ấn phẩm PDF Tử Vi phạm vi công cộng">
+      <a
+        href="/api/library/restored-books/tu-vi-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Tử Vi Thực Chứng v2.0 (50 tr A4)</a>
+      <a
+        href="/api/library/restored-books/tu-vi-dau-so-toan-thu-viet/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tử Vi Đẩu Số Toàn Thư — La Hồng Tiên (Hán cổ &amp; Hán-Việt, 242 tr)</a>
+    </div>
+
   </section>
 </template>
 
@@ -461,8 +474,33 @@ function formatSolarDateTime(iso) {
 
 /* LỚP bung — <details> */
 
+.tvls-pdf-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--read-border);
+}
+.tvls-pdf-quicklinks a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border-strong, var(--read-border));
+  background: var(--read-cite-bg);
+  color: var(--read-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tvls-pdf-quicklinks a:hover,
+.tvls-pdf-quicklinks a:focus-visible {
+  background: var(--read-overlay-hover);
+}
+
 @media (max-width: 640px) {
   .tvls-form { grid-template-columns: 1fr; }
+  .tvls-pdf-quicklinks a { min-height: 44px; }
 }
 </style>
 

@@ -119,8 +119,8 @@ def classify_van_tue(van_stem: str, van_branch: str, tue_stem: str, tue_branch: 
             "label": f"Vận-Tuế hợp ({van_stem}+{tue_stem} hóa {hop_el.title()})",
             "narrative": (
                 f"**HÒA**: Vận {van_stem} + Tuế {tue_stem} = Ngũ Hợp Can hóa {hop_el.title()}. "
-                "Theo Nhậm Thị: hợp mà có Thiên Hóa thì hỉ Kim cát; hợp mà không hội = hợp trói, "
-                "không quan tâm Nhật Chủ → có thể không cát."
+                "Theo Nhậm Thị: hợp hóa thành Hỉ thần thì cát; hợp mà không hóa là hợp trói, "
+                "ít hỗ trợ trực tiếp cho Nhật chủ nên thường chưa thật sự cát."
             ),
         })
 

@@ -263,20 +263,10 @@ def _detect_tong(thong_can_score: float, pressure: dict) -> tuple[bool, str, str
 
 
 def _resolve_element(thap_than: str, day_master_element: str) -> str:
-    """Resolve Thập Thần → element."""
-    from .phu_uc_route import ELEMENT_RELATION
-    rel = ELEMENT_RELATION.get(day_master_element, {})
-    if "Tỷ" in thap_than or "Kiếp" in thap_than:
-        return rel.get("tỷ", "")
-    elif "Ấn" in thap_than or "Kiêu" in thap_than:
-        return rel.get("ấn", "")
-    elif "Tài" in thap_than:
-        return rel.get("tài", "")
-    elif "Quan" in thap_than or "Sát" in thap_than:
-        return rel.get("quan_sát", "")
-    elif "Thực" in thap_than or "Thương" in thap_than:
-        return rel.get("thực_thương", "")
-    return ""
+    """Resolve Thập Thần → element (dùng chung helper chuẩn với phu_uc_route)."""
+    from .phu_uc_route import resolve_thap_than_element
+
+    return resolve_thap_than_element(thap_than, day_master_element)
 
 
 def route_tong_cach(tu_tru: dict) -> TongResult:

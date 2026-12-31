@@ -334,3 +334,33 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | violations=0`, `scanned=137` tại `c2f631cde`).
 - Ấn phẩm PD cuối của cụm Lục Nhâm (*Lục Nhâm Q1–2*, `#874`), chuyên khảo 80 sẵn sàng Campbell 1931 (`#878`), và bản vá 5 chữ Hán lẻ *Lục Nhâm Chỉ Nam* (`#881`) đang mở chờ kiểm toán & CI hoàn tất.
 
+---
+
+## 12. Mốc `248` PR, `81` Chuyên Khảo & `43` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+11` PR `#874..#910` sau mốc `237`)
+
+> **Quy ước kiểm đếm:** `237` (Mục 11) `+ 11` PR chuỗi `yi-tu-vi` đã gộp (`#874, #876, #878, #881, #888, #893, #901, #902, #903, #906, #910`) `= 248` PR đã gộp; **`81`** chuyên khảo (`01..81`, chưa kể chính tệp mục lục `00-`); **`43`** ấn phẩm PDF A4 mới (`621` trang từ Mục 11 `+ 34 + 12 =` **`667` trang A4**, **`12.556.628 B` = `11,97 MiB`** đo live bằng PyMuPDF trên `origin/main @ add076862`). *(Ghi chú các bản vá anh em liên quan: `#883 @ 366c29eba` Pinyin *Linh Khu*/*Tiềm Hư*, `#885 @ 539a283b4` Docker `59/59`, `#890 @ 28a7ce845` làm sạch *Lục Nhâm Q.1–2*, `#892 @ 32e53d4a3` làm sạch *Ngũ Vận Lục Khí*, `#896 @ 3b09ca9e8` đồng bộ `test_dot215`, `#887 @ 3eed0140c` & `#905 @ 54eaef78a` nâng `bat-tu` `v12 → v13`.)*
+
+### 12.1. `2` ấn phẩm PDF A4 mới bổ sung (`46` trang · nâng tổng lên `43` PDF / `667` trang)
+
+| STT | Tệp PDF (`data/published/`) | Trang | Dung lượng (hiện hành) | PR gộp |
+| ---: | --- | ---: | ---: | --- |
+| 42 | `luc-nham-dai-toan-quyen-1-2-v1.0.pdf` | 34 | `207.820 B` | `#874` (`2eb933414`) / `#890` (`28a7ce845`) |
+| 43 | `phong-thuy-thoi-quan-thien-v1.0.pdf` | 12 | `95.044 B` | `#903` (`d10bc464d`) |
+
+### 12.2. `2` chuyên khảo mới (`80–81`) & `7` PR hạ tầng / kiểm định / làm sạch PDF (`#876..#910`)
+
+- `#876` (Đợt 242, `e28683cf6`): cập nhật Tổng Mục Lục Mục 11 mốc `237` PR, `79` chuyên khảo & `41` PDF (`621` trang).
+- `#878` (Đợt 244, `ab31cbc45`): **Chuyên khảo 80** — quy trình 6 bước sẵn sàng mở khóa *Florence Campbell 1931* đúng mốc `2027-01-01T00:00:00Z` (0 trích dẫn nguyên văn).
+- `#881` (Đợt 243, `e41a92fb2`): chuyển `5` dòng (`8` chuỗi chữ Hán lẻ) trong đoạn Việt của *Lục Nhâm Chỉ Nam* sang Hán-Việt (`24p`, `730.861 B`), xanh `test_kinh_truyen`.
+- `#888` (Đợt 245, `c384dc64d`): nhúng tường minh `2` PDF cuối (`#873/#874`) lên **`61/61` PDF công cộng** trong Docker.
+- `#893` (Đợt 246, `9f0905a92`): công cụ thống kê thuần số học `scripts/tu_vi_lab/kiem_dinh_bang_tan_suat_1_9.py` đo thiên lệch bảng tần suất `1–9` (không dùng dữ liệu cá nhân hay sách đang khóa).
+- `#901` (Đợt 247, `8d9b20286`): gom `60` lệnh `COPY` PDF đơn thành `3` khối `COPY` đa tệp (`1` đơn + `3` đa tệp = `4` lệnh `COPY`, `0` glob), kéo **Stage 2 từ `92 → 35` layer (`-57` layer)**.
+- `#902` (Đợt 248, `3e278e981`): **Chuyên khảo 81** — kết quả thực nghiệm thiên lệch ngôn ngữ bảng `1–9` (điểm bất động `82` tệp / `173.009` chữ cái tiếng Việt vs tiếng Anh Lewand 2000 vs `uniform_az_26` vs `uniform_1_9`) và đóng trọn `4` P3 của `#893`.
+- `#906` (Đợt 250, `3de3b30e3`): xóa phông `Times-New-Roman` chân trang & nhãn `PUBLIC-DOMAIN` trên `4` PDF Tử Vi (`cach-cuc-q1`: `342.055 B`, `chieu-dom-q4`: `280.287 B`, `so-tay-phep-an`: `212.818 B`, `toan-thu-q4`: `266.418 B`).
+- `#910` (Đợt 251, `e7f5a1c94`): dọn `23` mũi tên ASCII thô (`3 + 16 + 4` trên `17` dòng trích xuất) & nhãn `PUBLIC-DOMAIN` trên `3` PDF cổ điển (`hoang-cuc-quan-vat`: `295.261 B`, `thai-at-kim-kinh`: `477.622 B`, `kinh-thi-dich-truyen`: `177.534 B`).
+
+### 12.3. Dung lượng cập nhật sau bản vá anh em & trạng thái hàng đợi
+- Các tệp Mục 11 đã được làm sạch bởi PR anh em: `hoang-de-noi-kinh-linh-khu-v1.0.pdf` (`12p`, `125.034 B`, `#883`), `tiem-hu-phat-vi-luan-v1.0.pdf` (`11p`, `116.285 B`, `#883`), `hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf` (`22p`, `450.041 B`, `#892`).
+- *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | violations=0`).
+- **PR `#913`** (Đợt 252, nhúng `phong-thuy-thoi-quan-thien-v1.0.pdf` lên **`62/62` PDF công cộng**: `28.116.699 B` tại `#905` `54eaef78a`, hoặc `28.118.717 B` / `26,82 MiB` trên `add076862` sau `#900` `+2.018 B`; giữ **`35` layer Stage 2**) đã qua kiểm toán độc lập R2 nội bộ và đang chờ CI xanh (chưa tính vào tổng `248` cho tới khi gộp xong).
+

@@ -4,8 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import NguNhacTuDocGuide from "./NguNhacTuDocGuide.vue";
 
-describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Luân Đại Thống Phú)", () => {
-  it("chuyển đúng 3 thẻ, bấm nút trên sơ đồ đổi giải nghĩa và sạch mã máy / tím AI", async () => {
+describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc, Ngũ Thanh & Ba tầng Warner (1885)", () => {
+  it("chuyển đúng 4 thẻ, bấm nút/vùng trên sơ đồ đổi giải nghĩa và sạch mã máy / tím AI", async () => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const app = createApp(NguNhacTuDocGuide);
@@ -14,7 +14,7 @@ describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Lu�
 
     expect(host.querySelector("section")?.getAttribute("role")).toBe("region");
     const tabs = [...host.querySelectorAll("button.nn-tab")];
-    expect(tabs.length).toBe(3);
+    expect(tabs.length).toBe(4);
 
     // Mặc định Ngũ Nhạc: 5 điểm, role="group", ký hiệu viết tắt không trùng nhau
     expect(host.querySelector("svg.nn-map")?.getAttribute("role")).toBe("group");
@@ -45,6 +45,15 @@ describe("NguNhacTuDocGuide — Ngũ Nhạc, Tứ Độc & Ngũ Thanh (Nhân Lu�
     expect(host.querySelectorAll(".nn-thanh-card").length).toBe(5);
     expect(host.textContent).toContain("Thổ · Cung");
     expect(host.textContent).toContain("Thủy · Vũ");
+
+    // Chuyển Ba tầng (1885): 3 vùng ngang Tam Đình ↔ Francis Warner
+    tabs[3].click();
+    await nextTick();
+    expect(host.querySelectorAll(".nn-zone-band").length).toBe(3);
+    expect(host.textContent).toContain("Thượng đình ↔ Vùng trán trên (Warner, 1885)");
+    [...host.querySelectorAll("button.nn-pill")].find((b) => b.textContent.trim() === "Trung tầng").click();
+    await nextTick();
+    expect(host.textContent).toContain("Trung đình ↔ Quanh mắt & sống mũi (Warner, 1885)");
 
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W/);
 
