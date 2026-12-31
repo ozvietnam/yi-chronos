@@ -29,10 +29,14 @@ def test_cau_sach_va_co_nang() -> None:
     live = k178.audit_cau_sach()
     assert live == _snap()["cau_sach"]
     assert live["brightness_cells_checked"] == 168
-    assert live["tan_bien_vs_toan_thu_bucket_diffs"] == 63
-    assert live["sang_vs_ham_or_bat_dac_inversions_count"] == 14
+    assert live["toan_thu_none_cells_count"] == 7
+    assert live["comparable_cells_161"] == 161
+    assert live["tan_bien_vs_toan_thu_bucket_diffs_161"] == 56
+    assert live["sang_vs_ham_or_bat_dac_inversions_161_count"] == 14
+    assert live["tan_bien_vs_toan_thu_nhom_diffs_168_bu"] == 59
+    assert live["sang_vs_toi_inversions_168_bu_count"] == 17
     assert live["co_nang_probes"]["plain_tu_sat"] is True
-    assert live["co_nang_probes"]["zw_plus_punct_tu_sat"] is False
+    assert live["co_nang_probes"]["zw_plus_punct_tu_sat"] is True
 
 
 def test_chieu_dom_kinh_1728_va_19_sao() -> None:
@@ -54,4 +58,4 @@ def test_cach_cuc_sach_va_from_birth() -> None:
     assert cc_live["sample_total"] == 1728
     assert fb_live["hour_branch_uniform_2_each"] is True
     assert fb_live["cast_la_so_has_early_zi"] is True
-    assert fb_live["cast_chieu_dom_has_early_zi"] is False
+    assert fb_live["cast_chieu_dom_has_early_zi"] is True
