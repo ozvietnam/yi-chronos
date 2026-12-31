@@ -10,7 +10,7 @@ Ngay hai câu mở đầu **Tự**, Phương Thực Tôn đặt trọn tôn ch�
 Về lập trường khảo chứng, *Tứ Khố Đề Yếu* khen sách **thuần thực hơn nhiều nhà** (*giảo chư gia vi thuần thực hỹ*), lấy hào tượng làm chính không nói suông. Ông có một **lập luận chính xác** và một **lập luận hơi xa** cùng song song rất đáng đọc:
 
 - **Lập luận đúng (bác thuyết Văn Vương tự viết hết Hào từ):** dẫn *Tùy Thượng Lục* (*vương dụng hưởng vu Tây Sơn*), *Thăng Lục Tứ* (*vương dụng hưởng vu Kỳ Sơn*), *Minh Di Thoán* (*Văn Vương dĩ chi*), *Cách Thoán* (*Thang Vũ cách mệnh*) — nếu Văn Vương diễn Dịch trong ngục Dữu Lý thì làm sao tự xưng *Vương* trước lúc truy phong và biết trước chuyện Võ Vương (*Thang Vũ*)!
-- **Lập luận bị Tứ Khố bác (bác Chu Công viết Hào từ):** ông dẫn chữ *Công* ở *Đại Hữu Cửu Tam*, *Giải Thượng Lục*, *Tiểu Quá Lục Ngũ* (*công dụng hưởng, công dụng xạ chuẩn, công dặc*) rồi kết luận không phải Chu Công viết — nhưng Tứ Khố chỉ ra chữ *Công* trong kinh văn nói chung bậc công khanh chứ không chỉ riêng Chu Công. *(Lưu ý nhỏ trong Đề yếu: câu Tùy Tây Sơn nằm ở hào Thượng Lục như Tự viết, Đề yếu lỡ chép nhầm Thượng Cửu; và Đại Hữu là Cửu Tam, Đề yếu chép nhầm Lục Tam).*
+- **Lập luận bị Tứ Khố bác (bác Chu Công viết Hào từ):** ông dẫn chữ *Công* ở *Đại Hữu Cửu Tam*, *Giải Thượng Lục*, *Tiểu Quá Lục Ngũ* (*công dụng hưởng, công dụng xạ chuẩn, công dặc*) rồi kết luận không phải Chu Công viết — nhưng Tứ Khố chỉ ra chữ *Công* trong kinh văn nói chung bậc công khanh chứ không chỉ riêng Chu Công. *(Lưu ý nhỏ trong Đề yếu: câu Tùy Tây Sơn nằm ở hào Thượng Lục như Tự viết, Đề yếu lỡ chép nhầm Thượng Cửu; và Đại Hữu là Cửu Tam, Đề yếu và một dòng đầu Hậu tự chép nhầm Lục Tam trước khi Hậu tự ghi đúng Cửu Tam).*
 
 ---
 <!-- page 2 -->
@@ -77,15 +77,15 @@ Năm quyển cuối cùng (Quyển 17–21) hoàn tất toàn bộ **Thập Dự
 
 - **Quyển 17 — Hệ Từ Thượng Truyện** (hơn 10.000 chữ): mở đầu từ *Thiên tôn địa ti* qua *Đại Diễn* đến hết thiên thượng.
 - **Quyển 18 — Hệ Từ Hạ Truyện** (hơn 8.300 chữ): mở đầu nhấn mạnh nối mạch với Hạ kinh (*Hạ thiên thủy vu Hàm Hằng, phu phụ chi đạo thị nhân chi tình*) rồi đi sâu vào các phép biến thông lập chế khí vật.
-- **Quyển 19 — Thuyết Quái Truyện** (6.507 chữ): dẫn *Sớ* Khổng Dĩnh Đạt giải thích *u tán vu thần minh nhi sinh thi*, định vị Bát Quái và tượng vạn vật. (Đính chính đối chiếu: *Tứ Khố Đề Yếu* kể nhầm thứ tự *Tự–Thuyết–Tạp*, bản gốc chính văn là **Thuyết Quái ở Quyển 19**).
-- **Quyển 20 — Tự Quái Truyện** (1.499 chữ): đi gọn qua mạch nhân quả 64 quẻ do Văn Vương sắp xếp.
-- **Quyển 21 — Tạp Quái Truyện** (1.420 chữ): đối chiếu cặp quẻ trái nghĩa theo ý biên soạn riêng của Khổng Tử (*dĩ ý thác tạp nhi đối biện*).
+- **Quyển 19 — Thuyết Quái Truyện** (khoảng 6.400 chữ): dẫn *Sớ* Khổng Dĩnh Đạt giải thích *u tán vu thần minh nhi sinh thi*, định vị Bát Quái và tượng vạn vật. (Đính chính đối chiếu: *Tứ Khố Đề Yếu* kể nhầm thứ tự *Tự–Thuyết–Tạp*, bản gốc chính văn là **Thuyết Quái ở Quyển 19**).
+- **Quyển 20 — Tự Quái Truyện** (khoảng 1.400 chữ): đi gọn qua mạch nhân quả 64 quẻ do Văn Vương sắp xếp.
+- **Quyển 21 — Tạp Quái Truyện** (khoảng 1.330 chữ): đối chiếu cặp quẻ trái nghĩa theo ý biên soạn riêng của Khổng Tử (*dĩ ý thác tạp nhi đối biện*).
 
 ---
 <!-- page 8 -->
-# Hậu tự: Bảy quy luật linh hoạt của Tượng hào — Không gò ép một khuôn duy nhất
+# Hậu tự: Năm quy luật linh hoạt của Tượng hào — Không gò ép một khuôn duy nhất
 
-Bài **Hậu tự** dài gần 3.000 chữ ở cuối bộ sách là **một kho báu phương pháp đọc hào từ Kinh Dịch** — nhắc nhở người học **tuyệt đối không máy móc đóng khung hào tượng vào một quy tắc duy nhất!** Phương Thực Tôn trích dẫn nguyên văn hàng loạt ví dụ từ chính kinh văn để chứng minh **7 ngoại lệ sáng tạo**:
+Bài **Hậu tự** dài gần 3.000 chữ ở cuối bộ sách là **một kho báu phương pháp đọc hào từ Kinh Dịch** — nhắc nhở người học **tuyệt đối không máy móc đóng khung hào tượng vào một quy tắc duy nhất!** Phương Thực Tôn trích dẫn nguyên văn hàng loạt ví dụ từ chính kinh văn để chứng minh **5 ngoại lệ sáng tạo**:
 
 - **1. Một hào gom tận bảy hình tượng:** quẻ **Khuê Thượng Cửu** (*Khuê cô, kiến thỉ phụ đồ, tái quỷ nhất xa, tiên trương chi hồ, hậu thuyết chi hồ, phỉ khấu hôn cấu, vãng ngộ vũ tắc cát*).
 - **2. Hào hoàn toàn không dùng tượng vật:** *Tụng Cửu Ngũ* (*Tụng nguyên cát*), *Hằng Cửu Nhị* (*hối vong*), *Đại Tráng Cửu Nhị* (*trinh cát*), *Giải Sơ Lục* (*vô cữu*), *Vô Vọng Sơ Cửu* (*vô vọng vãng cát*).
@@ -124,7 +124,7 @@ Toàn bộ cấu trúc **Tông Sơn Độc Chu Dịch** (Phương Thực Tôn, *
 - **Thượng kinh (8 quyển: Quyển 1–8, trọn 30 quẻ):** *Quyển 1* Càn, Khôn (2 quẻ); *Quyển 2* Truân, Mông, Nhu, Tụng (4 quẻ); *Quyển 3* Sư, Tỷ, Tiểu Súc, Lý (4 quẻ); *Quyển 4* Thái, Bĩ, Đồng Nhân, Đại Hữu (4 quẻ); *Quyển 5* Khiêm, Dự, Tùy, Cổ (4 quẻ); *Quyển 6* Lâm, Quán, Phệ Hạp, Bí (4 quẻ); *Quyển 7* Bác, Phục, Vô Vọng, Đại Súc (4 quẻ); *Quyển 8* Di, Đại Quá, Khảm, Ly (4 quẻ).
 - **Hạ kinh (8 quyển: Quyển 9–16, trọn 34 quẻ):** *Quyển 9* Hàm, Hằng, Độn, Đại Tráng (4 quẻ); *Quyển 10* Tấn, Minh Di, Gia Nhân, Khuê (4 quẻ); *Quyển 11* Kiển, Giải, Tổn, Ích (4 quẻ); *Quyển 12* Quải, Cấu, Tụy, Thăng (4 quẻ); *Quyển 13* Khốn, Tỉnh, Cách, Đỉnh (4 quẻ); *Quyển 14* Chấn, Cấn, Tiệm, Quy Muội (4 quẻ); *Quyển 15* Phong, Lữ, Tốn, Đoài (4 quẻ); *Quyển 16* Hoán, Tiết, Trung Phu, Tiểu Quá, Ký Tế, Vị Tế (6 quẻ).
 - **Thập Dực (5 quyển: Quyển 17–21 — đúng thứ tự bản Văn Uyên Các):** *Quyển 17* Hệ Từ Thượng Truyện; *Quyển 18* Hệ Từ Hạ Truyện; *Quyển 19* Thuyết Quái Truyện; *Quyển 20* Tự Quái Truyện; *Quyển 21* Tạp Quái Truyện.
-- **Cuối sách:** *Hậu tự* (tổng kết 7 quy luật linh hoạt của tượng hào, so sánh *Nhị–Tứ, Tam–Ngũ* và lời *Y Xuyên*).
+- **Cuối sách:** *Hậu tự* (tổng kết 5 quy luật linh hoạt của tượng hào, so sánh *Nhị–Tứ, Tam–Ngũ* và lời *Y Xuyên*).
 
 *(Lưu ý văn bản: Tứ Khố Đề Yếu kể nhầm thứ tự Tự–Thuyết–Tạp; bản chính văn SKQS xếp đúng Thuyết Quái Q.19, Tự Quái Q.20, Tạp Quái Q.21. Trong chính văn có dùng xen hai chữ phồn/dị thể tên tác giả).*
 
