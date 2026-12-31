@@ -23,7 +23,7 @@ Trung Tây Kinh Tinh Đồng Dị Khảo là **bảng đối chiếu song ngữ 
 
 Tệp **Trung Tây Kinh Tinh Đồng Dị Khảo** (*2.474 chữ Hán, 106 dòng*) chứa **9 quy tắc biên soạn chuẩn mực** (*Phát phàm cửu tắc*), xứng danh giáo trình **thiên văn học so sánh thế kỷ XVII**:
 - **Ví von kinh điển mở đầu (d.7–11):** *Muốn chỉnh* **thất chính** *(Mặt Trời, Mặt Trăng, 5 hành tinh) phải định trước* **hằng tinh** *—* **thất chính giống như đoàn xe chạy trạm, hằng tinh là tấm địa đồ; thất chính như quân cờ đang đi, hằng tinh là bàn cờ.** *Vì thế sách chuyên xét sự đồng dị về tên và số lượng giữa hai truyền thống Đông – Tây.*
-- **Chuỗi đo đạc lịch sử Tây phương (d.20–26):** Sách ghi rõ bốn lần đo lớn được *Sùng Trinh lịch thư* dẫn lại: **Cổ Cốc Lão** thời *Chu Noãn Vương Bính Dần*, **Đệ Cốc** (*Tycho Brahe*) năm *Vạn Lịch Ất Dậu* (**1585**), **Thang Nhược Vọng** năm *Sùng Trinh Mậu Thìn* (**1628**), và **Nam Hoài Nhân** trong *Nghi tượng chí* năm *Khang Hy Nhâm Tý* (**1672**). Riêng *Hồi Hồi lịch lập thành* chỉ có kinh – vĩ hoàng đạo của 278 sao mà thiếu hẳn tọa độ xích đạo (*d.51–52*); bản *Thông chí thiên văn lược* của *Trịnh Tiều* (*Giáp Tê*) cũng được nêu để đối chiếu danh mục Hán – Tấn (*d.46*).
+- **Chuỗi đo đạc lịch sử Tây phương (d.20–26):** Sách ghi rõ **năm lần đo** được *Sùng Trinh lịch thư* dẫn lại cùng lần hiệu đính thứ sáu của *Nam Hoài Nhân*: **Cổ Địa Mạt** (*Timocharis*, thời *Chu Noãn Vương Bính Dần*), **Đa Lộc Mỗ** (*Ptolemy*, thời *Hán Vĩnh Hòa Mậu Dần*), **Ni Cốc Lão** (*Copernicus*, năm *Minh Gia Tĩnh Ất Dậu* **1525**), **Đệ Cốc** (*Tycho Brahe*, năm *Vạn Lịch Ất Dậu* **1585**), **Thang Nhược Vọng** (*Schall von Bell*, năm *Sùng Trinh Mậu Thìn* **1628**), và **Nam Hoài Nhân** (*Verbiest*) trong *Nghi tượng chí* năm *Khang Hy Nhâm Tý* (**1672**). Riêng *Hồi Hồi lịch lập thành* chỉ có kinh – vĩ hoàng đạo của 278 sao mà thiếu hẳn tọa độ xích đạo (*d.51–52*); bản *Thông chí thiên văn lược* của *Trịnh Tiều* (*Giáp Tê*) cũng được nêu để đối chiếu danh mục Hán – Tấn (*d.46*).
 - **Bốn mốc đo đếm vĩ đại của hai nền thiên văn (d.14–43):**
 
 | Nền thiên văn / Tác giả | Mốc niên đại | Tổng số chòm / sao ghi nhận |
@@ -34,8 +34,8 @@ Tệp **Trung Tây Kinh Tinh Đồng Dị Khảo** (*2.474 chữ Hán, 106 dòng
 | *Thái Tây cổ trắc* (*Ptolemy*) | Cổ đại | **1.022 sao** (*Bắc 360 + Trung 346 + Nam 316*) |
 | *Nam Hoài Nhân — Nghi Tượng Chí* | *Khang Hy Nhâm Tý* (**1672**) | **1.878 sao** (*Hạng 1: 16; H.2: 68; H.3: 208; H.4: 512; H.5: 342; H.6: 732*) |
 
-- **Hệ thống nhãn chuẩn hóa 4 mức (d.93–99):** Mọi mục sao trong *Quyển Thượng – Hạ* được dán nhãn rạch ròi: **Tây kỷ tinh** (*cùng tên khác số*), **Tây ngoại tăng kỷ tinh** (*sao phụ gần kề ngoài chính số*), **Cổ vô** (*Tây có ta chưa ghi*), **Tây vô** (*ta có Tây không ghi*), và **Tây biểu vô** (*có trên đồ hình nhưng thiếu trong bảng số*).
-- **Liên kết trực tiếp với Đợt 86 — Du Nghệ (d.111–115):** Ngay dưới ghi chú *tuế sai*, tác giả đặt đối chiếu hai phép tính chu kỳ tiến động điểm phân: theo *toàn lịch* từ *Sùng Trinh Quý Vị* về *Đế Nghiêu Giáp Thần* (**3.920 năm**, lệch **58 độ**) suy ra **68 năm 7 tháng 13 ngày 3 canh** lệch 1 độ (*~25.100+ năm trọn vòng*), đối lập với **Du Tử Lục** (*Du Nghệ — Thiên Kinh Hoặc Vấn, Đợt 86*) tính từ *Đế Khốc Giáp Tý* (**4.020 năm**, lệch **57 độ**) ra **70 năm 6 tháng** lệch 1 độ (*25.735 năm trọn vòng*).
+- **Hệ thống 5 nhãn chuẩn hóa (d.93–99):** Mọi mục sao trong *Quyển Thượng – Hạ* được dán nhãn rạch ròi: **Tây kỷ tinh** (*cùng tên khác số*), **Tây ngoại tăng kỷ tinh** (*sao phụ gần kề ngoài chính số*), **Cổ vô** (*Tây có ta chưa ghi*), **Tây vô** (*ta có Tây không ghi*), và **Tây biểu vô** (*có trên đồ hình nhưng thiếu trong bảng số*).
+- **Liên kết trực tiếp với Đợt 86 — Du Nghệ (d.111–115):** Ngay dưới ghi chú *tuế sai*, tác giả đặt đối chiếu hai phép tính chu kỳ tiến động điểm phân: theo *toàn lịch* từ *Sùng Trinh Quý Vị* về *Đế Nghiêu Giáp Thần* (**3.920 năm**, lệch **58 độ**) suy ra **68 năm 7 tháng 13 ngày 3 thời** lệch 1 độ (*khoảng hơn 25.100 năm trọn vòng*), đối lập với **Du Tử Lục** (*Du Nghệ — Thiên Kinh Hoặc Vấn, Đợt 86*) tính từ *Đế Khốc Giáp Tý* (**4.020 năm**, lệch **57 độ**) ra **70 năm 6 tháng** lệch 1 độ (*25.735 năm trọn vòng*).
 
 ---
 
@@ -43,7 +43,7 @@ Tệp **Trung Tây Kinh Tinh Đồng Dị Khảo** (*2.474 chữ Hán, 106 dòng
 # Quyển Thượng (2.783 chữ): Tam viên — Tử Vi, Thái Vi và Thiên Thị
 
 **Quyển Thượng** (**2.783 chữ Hán**, **202 dòng**) đối chiếu trọn **Tam viên** (*ba khu cung đình trên trời* — trung tâm của cổ thiên văn Á Đông) theo đúng trật tự *Bộ Thiên Ca*, kèm nguyên văn cả **Cổ ca** lẫn **Tây ca**:
-- **Tử Vi viên (d.8–114):** Mở đầu từ bộ bốn sao hoàng gia (*Đế tinh, Thứ tử, Thái tử, Hậu cung*) và **Thiên xu** (*Tây gọi Bắc cực, tăng 1 sao*), **Tứ phụ** (*Tăng 1 sao*), rồi liệt kê đầy đủ *Tả viên* (*Tả xu, Thượng tể, Thiếu tể, Thượng phụ, Thiếu phụ, Thượng vệ, Thiếu vệ, Thiếu thừa*) và *Hữu viên* (*Hữu xu, Thiếu úy, Thượng phụ, Thiếu phụ, Thượng vệ, Thiếu vệ, Thượng thừa*). Đáng chú ý sao **Tán phủ** được chú rõ là **Tây vô** (*không có ở danh mục Tây*). Sau bảng đối chiếu là cả bài *Cổ ca* (*Bắc Đẩu chi tinh thất tú minh*) và *Tây ca* (*Viên cao tiên luận cực xuất địa*).
+- **Tử Vi viên (d.8–114):** Mở đầu từ bộ bốn sao hoàng gia (*Đế tinh, Thứ tử, Thái tử, Hậu cung*) và **Thiên xu** (*Tây gọi Bắc cực, tăng 1 sao*), **Tứ phụ** (*Tăng 1 sao*), rồi liệt kê đầy đủ *Tả viên* (*Tả xu, Thượng tể, Thiếu tể, Thượng phụ, Thiếu phụ, Thượng vệ, Thiếu vệ, Thiếu thừa*) và *Hữu viên* (*Hữu xu, Thiếu úy, Thượng phụ, Thiếu phụ, Thượng vệ, Thiếu vệ, Thượng thừa*). Đáng chú ý sao **Tán phủ** được chú rõ là **Tây vô** (*không có ở danh mục Tây*). Sau bảng đối chiếu là cả bài *Cổ ca* (mở đầu *Trung nguyên Bắc cực Tử Vi cung* ở *d.47*, kết thúc với cụm *Bắc Đẩu chi tinh thất tú minh* ở *d.73*) và *Tây ca* (*Viên cao tiên luận cực xuất địa*).
 - **Thái Vi viên (d.115–167):** Gồm *Hữu chấp pháp* (*Tây viên*), *Thượng tướng* (*Đông thượng tướng*), *Thượng tương* (*Đông thượng tương*) và *Tả chấp pháp* (*Đông viên*), *Ngũ đế tọa*, *Hổ bôn*, *Thiếu vi*, *Trường viên* (*4 sao mờ*), *Linh đài* (*3 điểm*). Từng chòm đều tách rõ chỗ Tây phương đổi tên hoặc gộp khác (*như Thượng thai gồm 2 sao, Tây tăng thêm 1 sao ghép về phía sao Trương*).
 - **Thiên Thị viên (d.168–233):** Gồm **22 ngôi tường rào** mang tên các nước cổ (*Hàn, Ngụy, Sở, Lương, Ba, Thục, Tần, Chu, Nam Hải, Tống, Yên và các chư hầu khác*), cùng *Đẩu 5 sao*, *Hộc 4 sao*, *Quán sách 9 sao* — giữ song song nguyên bản hai bài ca giúp người học nhận diện tức thì khi nhìn bản đồ sao hiện đại hay cổ thư.
 
@@ -63,12 +63,12 @@ Tệp **Trung Tây Kinh Tinh Đồng Dị Khảo** (*2.474 chữ Hán, 106 dòng
 <!-- page 6 -->
 # Đột phá lịch sử: 18 chòm sao Nam Cực và bài Bổ ca cuối Quyển Hạ
 
-Viên ngọc quý nhất trong toàn bộ **Trung Tây Kinh Tinh Đồng Dị Khảo** nằm ở 29 dòng cuối **Quyển Hạ** (**d.569–597**) — mục **Nam cực chư tinh cứ Lịch thư cập Nghi tượng chí**:
+Viên ngọc quý nhất trong toàn bộ **Trung Tây Kinh Tinh Đồng Dị Khảo** nằm ở **26 dòng thô** cuối **Quyển Hạ** (**d.569–594**) — mục **Nam cực chư tinh cứ Lịch thư cập Nghi tượng chí**:
 - **Bầu trời Nam bán cầu lần đầu vào Tứ Khố:** Do vĩ độ quan sát của Trung Hoa cổ đại (*24 đến 42 độ Bắc*, ghi tại *Phát phàm d.61*), người xưa chỉ thấy được tới cách Nam cực chừng 23 độ trở lên. Mai Văn Mịch khẳng định không thể cố chấp giấu kín những vùng trời mắt thường đã thấy ở hải trình phương Nam (*d.64–66*), bèn **tập hợp trọn 18 chòm sao Nam Cực** (**116 chính tinh + 3 tăng tinh = 119 sao**):
 
 | Nhóm chòm sao Nam Cực | Số sao (Chính + Tăng) | Nhóm chòm sao Nam Cực | Số sao (Chính + Tăng) |
 | --- | --- | --- | --- |
-| *Điểu Uế* (Mỏ chim) | **7 sao** | *Hải Thạch* | **5 sao** |
+| *Điểu Huế* (Mỏ chim) | **7 sao** | *Hải Thạch* | **5 sao** |
 | *Hạc* | **12 sao** | *Hải Sơn* | **6 sao** |
 | *Khổng Tước* | **18 sao** | *Giáp Bạch* | **3 sao** |
 | *Dị Tước* | **12 sao** | *Phụ Bạch* | **1 + 1 tăng** |
@@ -78,7 +78,7 @@ Viên ngọc quý nhất trong toàn bộ **Trung Tây Kinh Tinh Đồng Dị Kh
 | *Tiểu Đẩu* | **9 sao** | *Xà Phúc* (Bụng rắn) | **4 sao** |
 | *Nam Thuyền* | **5 sao** | *Xà Vĩ* (Đuôi rắn) | **7 sao** |
 
-- **Sáng tác riêng bài Bổ ca (d.581–594):** Vì *Kinh Thiên Cai* của *Lợi Mã Đậu* còn bỏ sót vùng trời này, Mai Văn Mịch tự tay làm **bài ca 7 chữ (thất ngôn)** giúp người học thuộc lòng vị trí từ *Điểu Uế dưới Bích – Khuê* tới *Thập Tự Giá tận cùng Dực – Chẩn* (*tổng 116 sao chính và 3 sao tăng, riêng Nam Thuyền ghi tả hữu 11 sao ở dòng ca d.589*).
+- **Sáng tác riêng bài Bổ ca (d.581–594):** Vì *Kinh Thiên Cai* của *Lợi Mã Đậu* còn bỏ sót vùng trời này, Mai Văn Mịch tự tay làm **bài ca 7 chữ (thất ngôn)** giúp người học thuộc lòng vị trí từ *Điểu Huế dưới Bích – Khuê* tới *Thập Tự Giá tận cùng Dực – Chẩn* (*tổng 116 sao chính và 3 sao tăng, riêng Nam Thuyền ghi tả hữu 11 sao ở dòng ca d.589*).
 - **Lối hành trình 5 năm hoàn thiện bản thảo (Nguyên tự, d.15–17):** Bản thảo đầu hình thành năm *Mậu Thìn (1688)* – *Kỷ Tỵ (1689)*; khi anh trai *Mai Văn Đỉnh* lên kinh sư suốt 5 năm rồi về núi năm *Quý Dậu (1693)*, em trai *Nhĩ Tố* đã mang ra bản chép sạch hiệu đính kỹ lưỡng để đề tựa trung thu *Giáp Tuất (1694)*.
 
 ---
@@ -111,8 +111,8 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *Nghi Tượng Chí* (*Nam Hoài Nhân*) | *Phát phàm*, d.25–29 | Lập năm **1672**, đo **1.878 sao** chia 6 hạng | So với **1.022 sao** cổ Tây và **1.484 sao** của *Trần Trác* |
 | *Thất chính – Hằng tinh* | *Phát phàm*, d.8–9 | *Xe chạy trạm – địa đồ; quân cờ – bàn cờ* | Phải định hằng tinh trước mới tính nổi 7 hành tinh |
 | *Đeo kính viết chữ khải* | *Bạt* (1698), d.12 | *Từ Dụng Tích* kể cảnh *Mai Văn Mịch* miệt mài viết | Minh chứng tinh thần khảo cứu tỉ mỉ không ngừng |
-| *Nhãn chuẩn 4 mức* | *Phát phàm*, d.93–99 | *Tây kỷ tinh, Tây ngoại tăng, Cổ vô, Tây vô, Tây biểu vô* | Khuôn mẫu đối chiếu danh mục song ngữ rõ ràng |
-| *Tương chiếu Du Tử Lục* | *Phát phàm*, d.114–115 | So sánh tuế sai **68y7m** với **Du Nghệ 70y6m** | Kết nối trực tiếp sang *Thiên Kinh Hoặc Vấn* (Đợt 86) |
+| *5 nhãn chuẩn hóa* | *Phát phàm*, d.93–99 | *Tây kỷ tinh, Tây ngoại tăng, Cổ vô, Tây vô, Tây biểu vô* | Khuôn mẫu đối chiếu danh mục song ngữ rõ ràng |
+| *Tương chiếu Du Tử Lục* | *Phát phàm*, d.114–115 | So sánh tuế sai **68 năm 7 tháng** với **Du Nghệ 70 năm 6 tháng** | Kết nối trực tiếp sang *Thiên Kinh Hoặc Vấn* (Đợt 86) |
 | *Ba viên Quyển Thượng* | Quyển Thượng, d.8–233 | *Tử Vi, Thái Vi, Thiên Thị* kèm *Cổ ca* và *Tây ca* | Nêu rõ *Tán phủ* (*Tây vô*) và *Bắc cực* (*Thiên xu*) |
 | *Chòm sao Ba Tư (11 sao)* | Quyển Hạ, d.170 | Thuộc tú *Ngưu*: *cổ vô, Tây 11 sao, ca vô* | Dấu ấn giao lưu thiên văn Liên Á – Âu |
 | *Đảo vị Chủy – Sâm* | Quyển Hạ, tú *Chủy – Sâm* | *Chủy: Tây tự tại Sâm hậu; Sâm: Tây tự tại Chủy tiền* | Hệ quả tiến động lệch hai cực Hoàng – Xích |
@@ -130,7 +130,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | --- | --- | --- | --- |
 | *Đề yếu* (tháng **11/1781**) | 374 chữ | 24 dòng | Nêu *Bộ Thiên Ca, Kinh Thiên Cai, Nghi Tượng Chí* |
 | *Nguyên tự* (**1694**, *Vật Am*) | 1.746 chữ | 82 dòng | Hoàn cảnh 1688–1689, anh em *Mai Văn Đỉnh – Văn Mịch* |
-| *Phát phàm cửu tắc* (**1689**) | 2.474 chữ | 106 dòng | *1.484 / 1.022 / 1.878 sao*, nhãn 4 mức, tọa độ phủ trấn, *Du Tử Lục* |
+| *Phát phàm cửu tắc* (**1689**) | 2.474 chữ | 106 dòng | *1.484 / 1.022 / 1.878 sao*, 5 nhãn, tọa độ phủ trấn, *Du Tử Lục* |
 | *Quyển Thượng* (*Tam viên*) | 2.783 chữ | 202 dòng | *Tử Vi, Thái Vi, Thiên Thị* kèm *Cổ ca* và *Tây ca* |
 | *Quyển Hạ* (*28 tú & Nam Cực*) | 6.868 chữ | 527 dòng | *28 tú* 4 phương + **18 chòm sao Nam Cực (119 sao)** + *Bổ ca* |
 | *Bạt* (**1698**, *Từ Dụng Tích*) | 529 chữ | 26 dòng | Chân dung đeo kính viết chữ khải, *Lý Quang Địa* khen ngợi |
