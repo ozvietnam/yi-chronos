@@ -29,6 +29,7 @@ data/
 !data/restored_books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-nguyet-ba-dong-trung-ky-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-nhan-luan-dai-thong-phu-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-nhan-vat-chi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/index_12_tang.json
 !data/restored_books/nhan-tuong-tay-phuong-cheiro-galton/index_12_tang.json
 !data/restored_books/nhan-tuong-darwin-bieu-cam-1872-pd/index_12_tang.json
@@ -183,6 +184,7 @@ data/published/*
 !data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf
 !data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf
 !data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
+!data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
 !data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
