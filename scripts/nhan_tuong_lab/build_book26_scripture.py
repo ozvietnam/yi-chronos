@@ -156,8 +156,8 @@ def main() -> int:
             "scripture-05-pause-rhythm",
             "Chương 5 · Nhịp nghỉ là một phần của lời nói",
             "Chapter XXXIII · Rhythm of Sound and Pause",
-            "The result is a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm.",
-            "a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm.",
+            "The result is a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm. '",
+            "a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm. '",
             "Một góc nhìn tinh tế hiếm thấy trong sách cổ: **giữa các âm tiết, khoảng lặng cũng tạo nên nhịp điệu lắng nghe trọn vẹn**. Khi nói quá liền mạch không nghỉ, hơi ngắn dần và người nghe dễ mệt; giữ một nhịp dừng tự nhiên giúp cả người nói lẫn người nghe cùng thoải mái — đúng tinh thần *thành ư nhạc* (#25).",
             [
                 ("sound and pause", "speech alternation", "Thanh tịnh", "Sự xen kẽ hài hòa giữa âm thanh và khoảng lắng"),

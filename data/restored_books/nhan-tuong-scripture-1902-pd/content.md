@@ -78,7 +78,7 @@
 
 *Nguyên mục:* Chapter XXXIII · Rhythm of Sound and Pause · Nguồn: https://archive.org/details/elementsofexperi00scriuoft
 
-> The result is a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm.
+> The result is a ' rhythm of sound and pause, ' or, more briefly, a ' pause rhythm. '
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Một góc nhìn tinh tế hiếm thấy trong sách cổ: **giữa các âm tiết, khoảng lặng cũng tạo nên nhịp điệu lắng nghe trọn vẹn**. Khi nói quá liền mạch không nghỉ, hơi ngắn dần và người nghe dễ mệt; giữ một nhịp dừng tự nhiên giúp cả người nói lẫn người nghe cùng thoải mái — đúng tinh thần *thành ư nhạc* (#25).
 
