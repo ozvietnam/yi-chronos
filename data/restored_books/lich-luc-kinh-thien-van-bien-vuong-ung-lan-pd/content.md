@@ -23,7 +23,7 @@ Thường người ta vẫn cho rằng phép thiên văn cổ đại thời Tam 
 <!-- page 3 -->
 # Quyển Thượng — Phần 1: Thiên văn trong Chu Dịch (dòng 9–487)
 
-Phần mở màn của **Quyển Thượng** (**26.549 chữ Hán**, **1.347 dòng**) dành gần **480 dòng đầu** (**khoảng 35,5% quyển**) cho **Kinh Dịch** — giải thích vì sao *tư duy quan sát thiên tượng* là cội rễ của toàn bộ 64 quẻ:
+Phần mở màn của **Quyển Thượng** (**26.549 chữ Hán**, **1.347 dòng sạch / 1.518 dòng thô**) dành **479 dòng thô đầu** (**khoảng 31,6% quyển**) cho **Kinh Dịch** — giải thích vì sao *tư duy quan sát thiên tượng* là cội rễ của toàn bộ 64 quẻ:
 - **Từ Thiên hành kiện đến quẻ tượng thiên văn (dòng 10–25):** Ngay mục mở đầu *Thiên hành kiện*, sách trích liên hoàn *Hồ thị, Trình thị, Chu thị* và *Thiệu tử* (*Thiệu Ung*): **nam cực chìm dưới đất 36 độ, bắc cực nhô trên đất 36 độ**, trong một ngày đêm trời quay **hơn 90 vạn dặm** (*người hít thở 13.600 hơi một ngày đêm, mỗi hơi thở trời đã đi hơn 80 dặm!*). Còn *Chu tử* giảng cực gọn: *trời chỉ có một, nói trời vận hành tức hôm nay quay một vòng, ngày mai lại quay một vòng giống tượng trùng Càn, chẳng phải chí kiện thì sao làm nổi*.
 - **Từ Hà Đồ – Lạc Thư đến khái niệm Thời – Lịch:** Tập hợp các đoạn *Hệ Từ, Thoán Truyện, Tượng Truyện* nhấn mạnh câu *Quan hồ thiên văn dĩ sát thì biến* (*xem thiên văn mà xét biến đổi của thời lệnh*) và *Trạch Hỏa Cách: quân tử dĩ trị lịch minh thì* (*đặt lịch làm sáng rõ bốn mùa*) — chứng minh **lập lịch và hiệu đính tiết khí** từng được Nho gia coi là **nhiệm vụ đạo đức và trị quốc tối thượng**.
 - **Liên kết thẳng sang các kho Đợt trước:** Đọc mục *Dịch* ở đây soi sáng ngược lại *Chu Dịch Khẩu Nghĩa* (*Hồ Viện*), *Trịnh thị Chu Dịch* (cùng tác giả *Vương Ứng Lân*!) và *Hoàng Cực Kinh Thế* (*Thiệu Ung*) đã nạp trên *kinhdich.online*.
@@ -31,9 +31,9 @@ Phần mở màn của **Quyển Thượng** (**26.549 chữ Hán**, **1.347 dò
 ---
 
 <!-- page 4 -->
-# Quyển Thượng — Phần 2: Thượng Thư và Nghiêu điển Tứ trung tinh (dòng 488–1347)
+# Quyển Thượng — Phần 2: Thượng Thư và Nghiêu điển Tứ trung tinh (dòng 488–1518)
 
-Chiếm gần **hai phần ba sau** của Quyển Thượng (**dòng 488–1347**, hơn 850 dòng) là phần **Thượng Thư**, trung tâm rực sáng là **Nghiêu điển** và **Hồng Phạm**:
+Chiếm hơn **hai phần ba sau** của Quyển Thượng (**dòng thô 488–1518**) là phần **Thượng Thư**, trung tâm rực sáng là **Nghiêu điển** và **Hồng Phạm**:
 - **Tứ trung tinh và phép Tuế sai theo Kỷ nguyên lịch (dòng 488–505):** Mở đầu mục *Thư* là *Nghiêu lịch tượng đồ* và *Lịch pháp sở khởi* đối chiếu *Càn Tạc Độ*, *Hoàng Cực Kinh Thế* và *Hoàng Phủ Mật* (*tác giả Châm Cứu Giáp Ất Kinh cùng Đợt 84!*): từ *Phục Hy tiên thiên Giáp Dần* tích **1.814 kỷ** tới **Đế Nghiêu sinh năm Kỷ Sửu, 16 tuổi lên ngôi năm Giáp Thìn, 21 năm sau gặp năm Giáp Tý diễn kỷ lập lịch**, bấy giờ **Đông Chí nằm ở độ 1 sao Hư**! Kế đó là mục **Tuế sai pháp** ghi số đo cực kỳ chính xác của *Kỷ nguyên lịch* (**mẫu độ = 10.000 phân**): **tuế chu 365 độ 2.436 phân**, **chu thiên 365 độ 2.564 phân**, suy ra **tuế sai = 128 phân mỗi năm**! Nhờ vậy từ *diễn kỷ* tới *Khai Nguyên Giáp Tý*, Đông Chí lùi về *độ 10 sao Đẩu* (**lùi 38 độ 4.128 phân**); tới *Càn Đức Giáp Tý* lùi tiếp về *độ 6 sao Đẩu* (**lùi hơn 41 độ**)! Cùng với bốn sao trung tinh (*Điểu, Hỏa, Hư, Mão*), nguyên lý **366 ngày một năm** và **dùng tháng nhuận định bốn mùa** hiện lên sắc nét không một chi tiết mơ hồ.
 - **Thất chính ngọc hành và Ngũ kỷ (Hồng Phạm):** Thảo luận thiết bị **Tuyền cơ ngọc hành** (*hỗn thiên nghi cổ đại*) để kiểm chứng vận hành của *nhật, nguyệt và ngũ tinh*, rồi nối liền **Hồng Phạm Ngũ Kỷ** (*tuế, nguyệt, nhật, tinh thần, lịch số*) với khí tượng bốn mùa — đối thoại trực tiếp với *Hồng Phạm Hoàng Cực* (Đợt 18) và *Khai Nguyên Chiêm Kinh* (*Cù Đàm Tất Đạt*).
 
@@ -46,15 +46,15 @@ Bước sang **Quyển Hạ** (**26.838 chữ Hán**, **1.381 dòng** — quyể
 - **Mở đầu mục Thi — Tam ngũ Sâm Mão (dòng 7–25):** *Mao thị* giải rõ *tam* là sao Tâm (*3 sao thuộc Thiên vương / Đại thần*), *ngũ* là sao Chủy / Liễu (*tranh luận 5 sao trong Nguyên mệnh bao hay 8 sao trong Thiên văn chí và Tinh kinh!*), cùng hai chòm *Sâm – Phạt* (*3 sao thẳng hàng + 3 sao Phạt nối liền + 4 sao vai vế*) và *Mão – Lưu*.
 - **Bài thơ Thất nguyệt (U phong):** Liệt kê **cả lịch âm nhà Chu và lịch Hạ song hành** (*thất nguyệt lưu hỏa, cửu nguyệt thụ y*), giải thích vì sao *sao Tâm (Đại Hỏa)* đi về Tây lúc chớm thu — cung cấp mốc **lệch điểm phân (tuế sai)** quý giá bậc nhất khi đặt cạnh *Nghiêu điển*!
 - **Bài thơ Thập nguyệt chi giao (Tiểu nhã):** Ghi nhận **hiện tượng nhật thực và nguyệt thực cổ đại nổi tiếng nhất Trung Hoa** (*thập nguyệt chi giao, sóc nhật tân mão, nhật hữu thực chi*) — dấu mốc thiên văn học đã được các nhà thiên văn hiện đại dùng để kiểm định niên đại Tây Chu (*năm 776 trước Công nguyên theo một số học giả, hoặc tranh luận đời U Vương*)!
-- **Tinh tú dân gian trong Kinh Thi:** Phân tích *Định chi phương trung* (*sao Doanh Thất định hướng dựng cung điện*), *Sâm – Thương*, *Ngưu – Nữ*, *Khải minh – Trường canh* (*sao Kim buổi sáng và buổi chiều*) — cho thấy thiên văn từng thấm sâu vào từng nếp nhà, mùa cày và hôn lễ cổ đại.
+- **Tinh tú dân gian trong Kinh Thi:** Phân tích *Định chi phương trung* (*sao Doanh Thất định hướng dựng cung điện*), *Sâm – Phạt*, *Ngưu – Nữ*, *Khải minh – Trường canh* (*sao Kim buổi sáng và buổi chiều*) — cho thấy thiên văn từng thấm sâu vào từng nếp nhà, mùa cày và hôn lễ cổ đại.
 
 ---
 
 <!-- page 6 -->
 # Quyển Hạ — Phần 2: Chu Lễ, Bảo Chương thị và Phép Thổ khuê (dòng 277–866)
 
-Phần **dày nhất trong Quyển Hạ** (**590 dòng**, chiếm gần **43% Quyển Hạ**) là **Chu Lễ** (*dòng 277–866*):
-- **Các chức quan thiên văn triều đình và phép Khuê cảnh (dòng 277–300):** Khảo cứu rạch ròi vai trò của *Đại tư đồ*, *Phùng tương thị* (*giữ mười hai tuế, mười hai nguyệt, mười hai thần, hai mươi tám tú và lịch pháp định thời*) và *Bảo chương thị* (*quan sát biến dị nhật thực, sao chổi, phân dã 12 châu và phong chiêm*). Ngay dòng 279–300, *Trịnh Tư Nông* và *Trịnh Khang Thành* giảng cực kỹ **phép đo Thổ khuê 1 thước 5 thốn** đặt dưới **cọc 8 thước trưa Hạ Chí** tại **Dĩnh Xuyên Dương Thành** (*Địa trung*): cứ **cách 1.000 dặm thì bóng nắng chênh 1 thốn** (*thiên lý nhi sai nhất thốn*, nửa quãng 3 vạn dặm là 1 vạn 5 nghìn dặm)!
+Phần **dày nhất trong Quyển Hạ** (**590 dòng thô**, chiếm **37,9% tổng 1.557 dòng thô Quyển Hạ**) là **Chu Lễ** (*dòng 277–866*):
+- **Các chức quan thiên văn triều đình và phép Khuê cảnh (dòng 277–300):** Khảo cứu rạch ròi vai trò của *Phùng tương thị* (*giữ mười hai tuế, mười hai nguyệt, mười hai thần, hai mươi tám tú và lịch pháp định thời*) và *Bảo chương thị* (*quan sát biến dị nhật thực, sao chổi, phân dã 12 châu và phong chiêm*), có nhắc tới *Đại tư đồ* trong lời sớ dòng 349 (*tán Đại tư đồ cầu địa trung*). Ngay dòng 279–300, *Trịnh Tư Nông* và *Trịnh Khang Thành* giảng cực kỹ **phép đo Thổ khuê 1 thước 5 thốn** đặt dưới **cọc 8 thước trưa Hạ Chí** tại **Dĩnh Xuyên Dương Thành** (*Địa trung*): cứ **cách 1.000 dặm thì bóng nắng chênh 1 thốn** (*thiên lý nhi sai nhất thốn*, nửa quãng 3 vạn dặm là 1 vạn 5 nghìn dặm)!
 - **Kết nối sang hệ thống Trắc lượng thế kỷ XVII:** Đặt cạnh *Trắc Lượng Pháp Nghĩa* (Đợt 75), *Biểu Độ Thuyết* (Đợt 79) và *Số Độ Diễn* (Đợt 82), thấy rõ sợi chỉ đỏ xuyên suốt hơn 2.000 năm **từ cây gậy Thổ khuê thời Chu tới thước lượng giác hiện đại**.
 
 ---
@@ -70,11 +70,11 @@ Cụm tiếp theo (**370 dòng**) gom **Lễ Ký** (*dòng 867–1038*) và thi�
 ---
 
 <!-- page 8 -->
-# Quyển Hạ — Phần 4: Xuân Thu và Lịch sử nhật thực cổ (dòng 1237–1381)
+# Quyển Hạ — Phần 4: Xuân Thu và Lịch sử nhật thực cổ (dòng 1237–1557)
 
-Khép lại trọn bộ **2 quyển** là phần **Xuân Thu** (*dòng 1237–1381*, **145 dòng** cuối):
+Khép lại trọn bộ **2 quyển** là phần **Xuân Thu** (*dòng thô 1237–1557*, **321 dòng thô** cuối):
 - **Nguyên niên và Xuân vương chính nguyệt (dòng 1237–1255):** Mở đầu mục *Xuân Thu* bằng lời *Hồ thị* và *Trình thị* nối thẳng **Càn nguyên – Khôn nguyên của Kinh Dịch** với **năm nguyên niên của nhà vua** (*tôn thiên thời, thừa vương chính*): giải thích rõ **tháng Giêng nhà Chu là tháng Tý (tháng 11 âm lịch), không phải mùa xuân thực**, đặt chữ *Xuân* lên trước cốt để lập nghĩa kính thuận thời trời!
-- **Kỷ lục nhật thực liên tục và phản biện mê tín:** Tổng hợp **17 lượt dẫn nhật thực** trong *Xuân Thu – Tả truyện*, thận trọng đặt giải thích cũ cạnh phản biện tỉnh táo của **Đỗ Dự** và **Khổng Dĩnh Đạt** — nhấn mạnh **nhật nguyệt giao hội là quy luật thiên văn tất yếu**, dù bậc cai trị vẫn mượn biến dị để tự phản tỉnh sửa mình.
+- **Kỷ lục 36 lần nhật thực và cuộc tranh luận về lịch pháp (dòng 1336–1386):** *Kinh Xuân Thu* ghi **36 lần nhật thực** (*Xuân Thu nhật thực tam thập lục*; *Chính nghĩa* d.1376–1377 tính cả *Tả truyện* suốt 255 năm, 3.154 tháng là **37 lần**); *Trầm thị* dẫn **Đường Nhất Hành** tính trúng **27 lần**, còn **Vệ Phác** đời Tống tính trúng **35 lần** (duy *Trang công năm 18 tháng 3* không hợp phép thực!). Đặc biệt mục *Xuân Thu* dẫn **Đại Diễn lịch nghị phê phán Đỗ Dự** (*đặt tháng nhuận gần hơn 10 tháng, xa hơn 70 tháng — Đỗ Dự sở thậm mậu dã*), còn chính **Hồ thị** (d.1383–1386) mới nêu nguyên lý sắc bén: **sự vận hành nhật thực có thường độ, là tai biến nhưng không phải quái dị!** (*Riêng lời Đỗ Dự và Khổng Dĩnh Đạt được trích trước đó nằm ở mục Kinh Thi, dòng 209–212.*)
 - **Mảnh ghép hoàn hảo cùng hệ thống Tứ Khố Thiên văn trên kho:** Ghép cạnh *Cách Tượng Tân Thư* (*Triệu Hữu Khâm*), *Thiên Văn Lược* (Đợt 79) và *Tân Nghi Tượng Pháp Yếu* (*Tô Tùng*, Đợt 80), *Lục Kinh Thiên Văn Biên* hoàn thiện **tuyến lịch sử 3.000 năm: từ thiên văn Lục kinh → hỗn thiên nghi Bắc Tống → trắc lượng Minh – Thanh**.
 
 ---
@@ -109,8 +109,8 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Phần / Quyển | Số chữ Hán | Số dòng | Phạm vi kinh văn thực tế |
 | --- | --- | --- | --- |
 | *Đề yếu* (tháng **6/1781**) | 421 chữ | 27 dòng | Khảo *tuế sai*, *lý sai*, *Tống sử 6Q so với 2Q*, bản *1340* |
-| Quyển Thượng (*Dịch + Thư*) | 26.549 chữ | 1.347 dòng | *Chu Dịch* (d.9–487) và *Thượng Thư* (d.488–1347) |
-| Quyển Hạ (*Thi + Tam lễ + Xuân Thu*) | 26.838 chữ | 1.381 dòng | Thực tế đặt *Thi* ở đầu (d.7–276), *Chu Lễ* (d.277–866), *Lễ Ký* (d.867–1038), *Nguyệt lệnh* (d.1039–1236), *Xuân Thu* (d.1237–1381) |
+| Quyển Thượng (*Dịch + Thư*) | 26.549 chữ | 1.347 dòng | *Chu Dịch* (d.9–487) và *Thượng Thư* (d.488–1518 dòng thô) |
+| Quyển Hạ (*Thi + Tam lễ + Xuân Thu*) | 26.838 chữ | 1.381 dòng | Thực tế đặt *Thi* ở đầu (d.7–276), *Chu Lễ* (d.277–866), *Lễ Ký* (d.867–1038), *Nguyệt lệnh* (d.1039–1236), *Xuân Thu* (d.1237–1557 dòng thô) |
 | **Tổng cộng (3 tệp)** | **53.808 chữ** | **2.755 dòng** | **Bách khoa thiên văn – lịch pháp Lục kinh chuẩn mực nhất Nam Tống** |
 
 # Ghi chú ứng dụng học thuật

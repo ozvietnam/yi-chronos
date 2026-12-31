@@ -47,8 +47,8 @@ Nếu *Quyển 1–2* là bản đồ mạch máu – kinh lạc, thì **Quyển
 
 Ba quyển giữa (**30.134 chữ Hán**, **1.730 dòng**) khép lại phần **lý thuyết nền và kỹ thuật an toàn** trước khi bước sang trị bệnh lâm sàng:
 - **Quyển 4 (8.502 chữ / 501 dòng — Bệnh hình mạch chẩn):** Phân loại **tam bộ cửu hậu**, **ngũ tạng mạch chứng**, *màu sắc – âm thanh – mạch tượng* để phân biệt **hư – thực, hàn – nhiệt, thuận – nghịch**.
-- **Quyển 5 (10.504 chữ / 598 dòng — Châm cứu cấm kỵ và Thích pháp):** Mở đầu bằng hai thiên *Châm cứu cấm kỵ đệ nhất Thượng – Hạ*, kế đến *Cửu châm cửu biến thập nhị tiết ngũ thích ngũ tà đệ nhị*, *Mậu thích đệ tam*, *Châm đạo đệ tứ* và *Châm đạo chung thủy đệ ngũ*, quy tụ **quy chuẩn an toàn châm cứu** gồm các huyệt **cấm châm hoặc cấm cứu** (*như vùng động mạch lớn, mắt, rốn, huyệt nguy hiểm trên thai phụ*), quy định *mùa – giờ – trạng thái say/no/đói/mệt* và **biện pháp xử lý khi bị vựng châm (choáng ngất)**.
-- **Quyển 6 (11.128 chữ / 631 dòng — Bát mạch giao hội, Thời lệnh và Thủ pháp bổ tả):** Chuyên sâu các nguyên lý **bổ tả hư thực**, phép ứng thời khí **xuân hạ thu đông**, quy tắc **nghênh tùy – hô hấp – tật từ** và sự khác biệt trong *tá châm ở bì, mạch, nhục, cân, cốt*.
+- **Quyển 5 (10.504 chữ / 598 dòng — Châm cứu cấm kỵ và Thích pháp):** Mở đầu bằng hai thiên *Châm cứu cấm kỵ đệ nhất Thượng – Hạ*, kế đến *Cửu châm cửu biến thập nhị tiết ngũ thích ngũ tà đệ nhị*, *Mậu thích đệ tam*, *Châm đạo đệ tứ*, *Châm đạo chung thủy đệ ngũ*, *Châm đạo tự nhiên nghịch thuận đệ lục* và *Châm đạo ngoại sủy tung hợp đệ thất*, quy tụ **quy chuẩn an toàn châm cứu** gồm các huyệt **cấm châm hoặc cấm cứu** (*như cảnh báo Thạch môn nữ tử cấm bất khả cứu ở dòng 155, và châm đại mạch khe hõm làm người ngã ngất sắc mặt biến đổi ở dòng 108*), cùng phép phối *cửu châm – thập nhị tiết*.
+- **Quyển 6 (11.128 chữ / 631 dòng — Bát chính, Hư thực, Mộng mị và Ngũ tạng truyền bệnh):** Khai mở bằng *Bát chính bát hư bát phong đại luận đệ nhất*, *Nghịch thuận bệnh bản mạt hình chí đại luận đệ nhị*, *Ngũ tạng lục phủ hư thực đại luận đệ tam*, *Tứ thời tặc phong tà khí đại luận đệ ngũ*, *Chính tà tập nội sinh mộng đại luận đệ bát* (*dòng 426 — giải thích giấc mộng theo tà khí xâm nhập!*), *Ngũ vị sở nghi ngũ tạng sinh bệnh đại luận đệ cửu*, *Ngũ tạng truyền bệnh đại luận đệ thập* (*dòng 551!*), *Thọ yểu hình chẩn đại luận đệ thập nhất* và *Hình khí thịnh suy đại luận đệ thập nhị*. (*Ghi chú:* *Kỳ kinh bát mạch* thực tế nằm ở *Quyển 2, dòng 396*.)
 
 Nhìn chung, **Quyển 4–6** đặt **an toàn và chẩn đoán đúng** lên trước mọi thủ thuật — đồng điệu trọn vẹn với chuẩn mực đạo đức y khoa hiện đại.
 
@@ -58,9 +58,9 @@ Nhìn chung, **Quyển 4–6** đặt **an toàn và chẩn đoán đúng** lên
 # Quyển 7 đến Quyển 9: Ngoại cảm, Thương hàn, Nội khoa tạng phủ (26.146 chữ)
 
 Từ **Quyển 7** trở đi, sách bước thẳng vào **nửa lâm sàng đối chứng trị liệu** (*mỗi bệnh chỉ rõ đường kinh liên quan và danh sách huyệt chủ trị cụ thể*):
-- **Quyển 7 (11.528 chữ / 648 dòng — Lục kinh thụ bệnh, Thương hàn và Nhiệt bệnh):** Quyển dày thứ tư toàn sách — mở đầu bằng *Lục kinh thụ bệnh phát thương hàn nhiệt bệnh đệ nhất* chia đủ **Thượng – Trung – Hạ**, nêu cụ thể đường hướng trị nhiệt bệnh theo *châm thứ nhất* và *59 huyệt thích nhiệt*, phân rạch theo **Thái dương, Dương minh, Thiếu dương, Thái âm, Thiếu âm, Quyết âm**, kèm *ngược tật (sốt rét)*, *hàn nhiệt* và *ngũ tạng truyền bệnh*.
-- **Quyển 8 (6.939 chữ / 379 dòng — Bệnh của ngũ tạng và tâm lý):** Gom các chứng **khái thấu (ho), suyễn, tâm thống, phiền mãn, buồn vui – sợ hãi – hay quên – mất ngủ** do rối loạn khí huyết ngũ tạng.
-- **Quyển 9 (7.679 chữ / 446 dòng — Bệnh vùng đầu – ngực – bụng và tiêu hóa):** Trị *đầu thống, hoa mắt, đau ngực sườn, vị quản thống, phúc trướng, ẩu thổ, hoàng đản (vàng da)* và *đau đại tiểu trường*.
+- **Quyển 7 (11.528 chữ / 648 dòng — Lục kinh thụ bệnh, Thương hàn và Tam ngược):** Quyển dày thứ tư toàn sách — mở đầu bằng *Lục kinh thụ bệnh phát thương hàn nhiệt bệnh đệ nhất* chia đủ **Thượng – Trung – Hạ**, nêu cụ thể đường hướng trị nhiệt bệnh theo *châm thứ nhất* và *59 huyệt thích nhiệt*, tiếp đến *Túc Dương minh mạch bệnh phát nhiệt cuồng tẩu đệ nhị*, *Âm suy phát nhiệt quyết dương suy phát hàn quyết đệ tam*, *Thái dương trúng phong phát chí đệ tứ* và *Âm dương tương di phát tam ngược đệ ngũ*.
+- **Quyển 8 (6.939 chữ / 379 dòng — Hàn nhiệt, Bôn đồn, Trướng và Thủy thũng):** Gồm trọn 6 thiên: *Ngũ tạng truyền bệnh phát hàn nhiệt đệ nhất Thượng – Hạ* (*nối tiếp Q.6 thiên 10!*), *Bôn đồn đệ nhị*, *Ngũ tạng lục phủ trướng đệ tam*, *Thủy phu trướng cổ trướng trường đàm thạch hà đệ tứ* và *Thận phong phát phong thủy diện phụ thũng đệ ngũ*.
+- **Quyển 9 (7.679 chữ / 446 dòng — Hô hấp, Ngũ tạng, Nhị tiện, Sán khí và Trĩ):** Gom các chứng *Khái nghịch thượng khí đệ tam* (ho suyễn, d.83), *Can thụ bệnh hung hiếp mãn thống đệ tứ*, *Tỳ thụ bệnh tứ chi bất dụng đệ lục*, *Phúc trướng trường minh đoản khí đệ thất*, *Thận tiểu trường yêu thống đệ bát*, *Bất đắc tiểu tiện đệ cửu*, *Bất đắc đại tiểu tiện đệ thập* (d.433), *Đồi sán di nịch lung đệ thập nhất* (d.439) và *Hạ bộ trĩ thoát giang đệ thập nhị* (d.494).
 
 ---
 
@@ -68,9 +68,9 @@ Từ **Quyển 7** trở đi, sách bước thẳng vào **nửa lâm sàng đ�
 # Quyển 10 đến Quyển 12: Tý, Nuy, Ngoại khoa, Phụ khoa và Nhi khoa (19.818 chữ)
 
 Ba quyển cuối (**19.818 chữ Hán**, **1.108 dòng**) hoàn thiện trọn bộ **128 thiên thực tế** quét sạch mọi chuyên khoa đời sống:
-- **Quyển 10 (6.591 chữ / 361 dòng — Âm dương thụ bệnh, Tý, Nuy, Quyết và Điên cuồng):** *Âm thụ bệnh phát tý* và *Dương thụ bệnh phát tý* (*đều chia Thượng – Hạ*), *chứng nuy (liệt nhão)*, *trúng phong bán thân bất toại*, *quyết nghịch*, *động kinh – điên giản – cuồng* và *giải thích giấc mộng theo thịnh suy âm dương*.
-- **Quyển 11 (6.415 chữ / 361 dòng — Ngắn nhất toàn bộ 12 quyển!):** Chuyên về **tiểu tiện – đại tiện, kiết lỵ, trĩ lậu, sán khí, thủy thũng, cước khí, tiêu khát** và **bệnh ngoại khoa ung nhọt**.
-- **Quyển 12 (6.812 chữ / 386 dòng — Ngũ quan, Phụ nhân và Tiểu nhi):** Khép lại toàn bộ 12 quyển bằng các thiên thực chiến rất cụ thể (*Quên và dễ đói đệ nhất; Khách khí ở vùng Yếm gây câm không nói đệ nhị; Hơi thở có tiếng và suyễn đệ tam; Mạch Túc Thái dương – Dương minh – Thủ Thiếu dương động phát bệnh mắt đệ tứ; Bệnh tai đệ ngũ; Bệnh miệng răng đệ lục*), nối sang **kinh nguyệt – thai sản – hậu sản** và **nhi khoa** (*thực tiễn không kém Phụ Nhân Đại Toàn Lương Phương Đợt 83*).
+- **Quyển 10 (6.591 chữ / 361 dòng — Âm dương thụ bệnh, Tý, Phong và Câu luyên):** Mở đầu bằng *Âm thụ bệnh phát tý đệ nhất Thượng*, tiếp đến *Dương thụ bệnh phát phong đệ nhị Thượng – Hạ* (*lưu ý dị bản: Đề yếu ghi Dương thụ bệnh phát tý, nhưng chính văn d.140 và d.239 chép phát phong!*), *Bát hư thụ bệnh phát câu luyên đệ tam*, *Thống kiên tự bạt đệ ngũ* và *Thủy tương bất tiêu phát ẩm đệ lục*.
+- **Quyển 11 (6.415 chữ / 361 dòng — Ngắn nhất toàn bộ 12 quyển!):** Gồm đủ 9 thiên cấp và mạn nặng: *Mạch đại đệ nhất*, *Dương quyết đại kinh phát cuồng giản đệ nhị* (*điên giản – cuồng, d.12!*), *Thi quyết đệ tam*, *Hoắc loạn thổ hạ đệ tứ*, *Đường tiết hạ lỵ đệ ngũ*, *Ngũ khí dật phát tiêu khát hoàng đản đệ lục* (*vàng da, d.152!*), *Băng trung ứ huyết ẩu huyết thóa huyết đệ thất*, *Nội ung đệ bát* và *Ung thư phong thành phát lệ tẩm dâm đệ cửu*.
+- **Quyển 12 (6.812 chữ / 386 dòng — Ngũ quan, Hay quên, Mất ngủ, Phụ nhân và Tiểu nhi):** Khép lại toàn bộ 12 quyển bằng các thiên thực chiến cụ thể (*Quên và dễ đói đệ nhất; Khách khí ở vùng Yếm gây câm không nói đệ nhị; Hơi thở có tiếng và suyễn đệ tam; Bệnh mắt đệ tứ; Bệnh tai đệ ngũ; Bệnh miệng răng đệ lục; Huyết dật phát nục đệ thất; Hầu tý yết thống đệ bát; Lưu anh đệ cửu*), nối sang *Phụ nhân tạp bệnh đệ thập* (d.333) và *Tiểu nhi tạp bệnh đệ thập nhị* (d.410 — ghi *đệ thập nhất*).
 
 ---
 
@@ -104,9 +104,9 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *Lớp chú nhóm Lâm Ức* | *Đề yếu* (Tống) | Dẫn *Thái tố, Thiên kim, Vương Băng, Đồng nhân đồ* | Phản ánh sự bổ sung hiệu chính đời Bắc Tống (*Đợt 80*) |
 | *Minh đường khổng huyệt* | *Đề yếu* / Q.3 | Bộ sách huyệt cổ đã thất truyền từ Tùy – Đường | Chỉ còn giữ lại tinh yếu nhờ *Châm Cứu Giáp Ất Kinh* |
 | *Cốt độ* (tỷ lệ xương) | Quyển 2 | Đo tỷ lệ chiều dài xương từng người để định huyệt | Nguyên lý chuẩn hóa tránh lệ thuộc thước cứng |
-| *Châm cứu cấm kỵ* | Quyển 5 | Danh mục huyệt cấm châm, cấm cứu và xử trí vựng châm | Quy chuẩn an toàn thực hành từ thế kỷ III |
-| *Lục kinh thụ bệnh* | Quyển 7 | Chia *Thượng – Trung – Hạ* theo 6 kinh *Thương hàn* | Nối liền lý luận *Trương Trọng Cảnh* với huyệt vị |
-| *Tý – Nuy – Quyết – Điên cuồng* | Quyển 10 | Tách *Âm thụ tý / Dương thụ tý* và giải mộng âm dương | Chuyên sâu thần kinh – tâm thần học cổ đại |
+| *Châm cứu cấm kỵ* | Quyển 5, d.108 & 155 | Danh mục huyệt cấm châm/cứu (*Thạch môn*) và cảnh báo ngã ngất | Quy chuẩn an toàn thực hành từ thế kỷ III |
+| *Lục kinh thụ bệnh* | Quyển 7, d.8–317 | Chia *Thượng – Trung – Hạ* theo 6 kinh *Thương hàn* và *59 huyệt* | Kèm *cuồng tẩu, hàn nhiệt quyết, tam ngược* |
+| *Dị bản Dương tý so với Dương phong* | Quyển 10, d.140 & 239 | *Đề yếu* ghi *phát tý*, chính văn ghi *Dương thụ bệnh phát phong* | Đối chiếu kỹ bản *Tứ Khố* tránh đọc sót thiên |
 | *Chuyên khoa Ngũ quan – Phụ – Nhi* | Quyển 12 | Mắt, tai, mũi, họng, phụ sản và trẻ nhỏ | Đóng trọn bộ 128 thiên lâm sàng thực chiến |
 
 ---
@@ -124,14 +124,14 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 2 (*Kinh lạc, Cốt độ*) | 11.719 chữ | 679 dòng | *12 kinh chính, Kỳ kinh bát mạch, 15 lạc mạch, Cốt độ* |
 | Quyển 3 (*Huyệt vị giải phẫu*) | 15.470 chữ | 1.098 dòng | **Dày nhất trọn bộ:** từ điển huyệt toàn thân chuẩn hóa |
 | Quyển 4 (*Bệnh hình, Mạch chẩn*) | 8.502 chữ | 501 dòng | *Tam bộ cửu hậu, Ngũ tạng mạch chứng* |
-| Quyển 5 (*Cấm kỵ & Thích pháp*) | 10.504 chữ | 598 dòng | Huyệt cấm châm/cứu, quy tắc an toàn và *vựng châm* |
-| Quyển 6 (*Bổ tả & Thời khí*) | 11.128 chữ | 631 dòng | *Bát mạch giao hội, thủ pháp bổ tả theo bốn mùa* |
-| Quyển 7 (*Lục kinh, Thương hàn*) | 11.528 chữ | 648 dòng | *Nhiệt bệnh, ngược tật, ngũ tạng truyền bệnh* |
-| Quyển 8 (*Ngũ tạng nội khoa*) | 6.939 chữ | 379 dòng | *Ho, suyễn, tâm thống, phiền mãn, mất ngủ, hay quên* |
-| Quyển 9 (*Đầu ngực bụng, Tiêu hóa*) | 7.679 chữ | 446 dòng | *Đau đầu, vị quản, phúc trướng, hoàng đản* |
-| Quyển 10 (*Tý, Nuy, Thần kinh*) | 6.591 chữ | 361 dòng | *Âm/Dương tý, trúng phong, động kinh, giải mộng* |
-| Quyển 11 (*Nhị tiện & Ngoại khoa*) | 6.415 chữ | 361 dòng | **Ngắn nhất trọn bộ:** *lỵ, trĩ, thủy thũng, ung nhọt* |
-| Quyển 12 (*Ngũ quan, Phụ, Nhi*) | 6.812 chữ | 386 dòng | *Mắt tai mũi họng, sản phụ khoa và nhi khoa* |
+| Quyển 5 (*Cấm kỵ & Thích pháp*) | 10.504 chữ | 598 dòng | Huyệt cấm châm/cứu (*Thạch môn*), *Cửu châm*, *Mậu thích*, *Châm đạo* |
+| Quyển 6 (*Bát chính, Mộng, Truyền bệnh*) | 11.128 chữ | 631 dòng | *Bát phong, Chính tà sinh mộng (d.426), Ngũ tạng truyền bệnh (d.551)* |
+| Quyển 7 (*Lục kinh, Thương hàn*) | 11.528 chữ | 648 dòng | *Nhiệt bệnh (59 huyệt), cuồng tẩu, hàn nhiệt quyết, tam ngược* |
+| Quyển 8 (*Hàn nhiệt, Bôn đồn, Trướng*) | 6.939 chữ | 379 dòng | *Ngũ tạng truyền bệnh hàn nhiệt, bôn đồn, trướng, thận phong* |
+| Quyển 9 (*Ho, Ngũ tạng, Nhị tiện, Trĩ*) | 7.679 chữ | 446 dòng | *Khái nghịch, bụng ngực, bất đắc đại tiểu tiện, đồi sán, trĩ* |
+| Quyển 10 (*Âm tý, Dương phong, Câu luyên*) | 6.591 chữ | 361 dòng | *Dị bản phát tý / phát phong, bát hư câu luyên, thống kiên* |
+| Quyển 11 (*Cuồng giản, Hoàng đản, Ung thư*) | 6.415 chữ | 361 dòng | **Ngắn nhất trọn bộ:** *mạch đại, điên giản, hoắc loạn, lỵ, tiêu khát, nội ung* |
+| Quyển 12 (*Ngũ quan, Phụ, Nhi*) | 6.812 chữ | 386 dòng | *Hay quên, câm, mắt tai mũi họng, phụ nhân (d.333) và nhi khoa (d.410)* |
 | **Tổng cộng (14 tệp)** | **117.733 chữ** | **6.942 dòng** | **Kinh điển châm cứu hệ thống sớm nhất còn tồn tại** |
 
 # Ghi chú an toàn y khoa
