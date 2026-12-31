@@ -26,7 +26,7 @@ Khác với *Trung — Hạ quyển* chuyên phân loại từng vị thuốc, *
 
 - **Đông Viên Dược loại pháp tượng và Dụng dược tâm pháp:** Khai mở *thăng giáng phù trầm bổ tả pháp*, *tiêu bản âm dương luận* và bảng *chính khí vị năm phương* (*Đông Tây Nam Bắc Trung*).
 - **Chế phương chi pháp và Quân thần tá sứ pháp:** Quy định nguyên tắc kết hợp vị chủ bệnh (*quân*) với các vị *thần, tá, sứ* theo đúng cơ chế **Thẩm sát bệnh cơ**.
-- **Bộ tứ nguyên tắc kinh điển được Đề yếu nhắc rõ (d.4–5):** **Ngũ nghi** (*bốn mùa năm tạng theo ngũ vị*), **Ngũ thương** (*năm điều kỵ vị*), **Thất phương** (*Đại, Tiểu, Hoãn, Cấp, Kỳ, Ngẫu, Phục*) và **Thập tễ** (*Tuyên, Thông, Bổ, Tiết, Khinh, Trọng, Hoạt, Sáp, Táo, Thấp*).
+- **Bộ tứ nguyên tắc kinh điển được Đề yếu nhắc rõ (d.4–5):** **Ngũ nghi** (*bốn mùa năm tạng theo ngũ vị*), **Ngũ thương** (*năm điều kỵ vị*), **Thất phương** (*Đại, Tiểu, Hoãn, Cấp, Kỳ, Ngẫu, Phục*) và **Thập tễ** (*Tuyên, Thông, Bổ, Tả, Khinh, Trọng, Hoạt, Sáp, Táo, Thấp — bản Tứ Khố in chữ Tả kèm ghi chú thêm Hàn và Nhiệt của Vương Hảo Cổ*).
 - **Mẹo dùng thuốc sống động:** Đề mục *Cổ nhân phục dược hoạt pháp* nhấn mạnh người chữa bệnh phải linh hoạt liều lượng, giờ uống và cách sắc thay vì rập khuôn chết!
 
 ---
@@ -36,17 +36,17 @@ Khác với *Trung — Hạ quyển* chuyên phân loại từng vị thuốc, *
 Hai quyển sau chiếm tới **81,3% dung lượng chính văn** (*34.321 / 42.236 chữ*) và chính là sáng tạo đặc sắc nhất của **Vương Hảo Cổ**:
 
 - **Gắn thẳng vị thuốc vào Tam âm — Tam dương và 12 kinh lạc:** Thay vì chỉ phân theo nguồn gốc *cây cỏ / khoáng vật / côn trùng*, *Thang Dịch Bản Thảo* xếp thuốc theo **chủ trị kinh mạch** và **lập trường quân — thần — tá — sứ**!
-- **Cấu trúc chuẩn 3 lớp dưới mỗi vị thuốc:** *Trước nêu Khí* (**1.001 lượt chữ Khí** sau gộp nối tiếp 4 ký tự!), *sau nêu Vị* (**537 lượt chữ Vị**), *tiếp nêu nhập kinh nào*, rồi mới trích ba thẻ **Tượng (90) — Tâm (81) — Trân (101)**.
+- **Cấu trúc chuẩn 3 lớp dưới mỗi vị thuốc:** *Trước nêu Khí* (**1.001 lượt chữ Khí** sau gộp mốc đầu ≤ 4 ký tự!), *sau nêu Vị* (**537 lượt chữ Vị**), *tiếp nêu nhập kinh nào*, rồi mới trích ba thẻ **Tượng (90) — Tâm (81) — Trân (101)**.
 - **Mức độ dày đặc của 6 kinh mạch trong 3 quyển:** Dẫn đầu là **Thiếu âm** (**78 lượt**), kế sát là **Dương minh** (**72**) và **Thái âm** (**72**), rồi **Thái dương** (**61**), **Quyết âm** (**38**), **Thiếu dương** (**25**)!
 
 ---
 
 <!-- page 5 -->
 # Bản đồ định lượng ba quyển chính văn (tách 3/3 chân trang)
-Quét trực tiếp trên **3 quyển chính văn** (*42.236 chữ Hán sạch / 3.045 dòng sau tách trọn 3/3 chân trang, gộp liền nối tiếp tối đa 4 ký tự*):
+Quét trực tiếp trên **3 quyển chính văn** (*42.236 chữ Hán sạch / 3.045 dòng sau tách trọn 3/3 chân trang, gộp theo mốc đầu không nối chuỗi với khoảng cách tối đa 4 ký tự*):
 
-- **Ba thẻ trích dẫn trụ cột (272 lượt cộng gộp!):** **Trân vân / viết** (*Trân châu nang — Khiết Cổ*) dẫn đầu với **101 lượt**, kế đến **Tượng vân / viết** (*Dược loại pháp tượng — Đông Viên*) **90 lượt**, và **Tâm vân / viết** (*Dụng dược tâm pháp — Đông Viên*) **81 lượt**!
-- **Bậc tiền nhân được gọi tên trực tiếp:** **Trương Trọng Cảnh** đứng đầu tuyệt đối (**81 lượt** — *khẳng định đúng lời Nguyên tự xem Trọng Cảnh là tổ muôn phương!*), vượt xa **Bản kinh** (**38**), **Đông Viên** (**28**), **Hải Tạng / Hảo Cổ** (**14**), **Nội kinh / Tố vấn / Linh khu** (**8**), **Tôn Chân Nhân / Thiên kim** (**6**), **Khiết Cổ** (**3** — *tên hiệu gọi thẳng, bên cạnh 101 thẻ Trân!*), **Đào Hoằng Cảnh** (**2**) và **Hà Gian / Thủ Chân** (**0**).
+- **Ba thẻ trích dẫn trụ cột (272 lượt cộng gộp!):** **Trân vân / viết** (*Trân châu nang — Khiết Cổ*) dẫn đầu với **101 lượt**, kế đến **Tượng vân / viết** (*Dược loại pháp tượng — Đông Viên*) **90 lượt** (*còn 1 lượt Tượng vị*), và **Tâm vân / viết** (*Dụng dược tâm pháp — Đông Viên*) **81 lượt**!
+- **Bậc tiền nhân được gọi tên trực tiếp:** **Trương Trọng Cảnh** đứng đầu tuyệt đối (**81 lượt** — *khẳng định đúng lời Nguyên tự xem Trọng Cảnh là tổ muôn phương!*), vượt xa **Bản kinh** (**38**), **Đông Viên** (**28**), **Hải Tạng / Hảo Cổ** (**14**), **Nội kinh / Tố vấn / Linh khu** (**8**), **Tôn Chân Nhân / Thiên kim** (**6**), **Đào Hoằng Cảnh / Đào Ẩn Cư** (**4**, *gộp đủ 2 dị tự chữ ẩn*), **Khiết Cổ** (**3** — *tên hiệu gọi thẳng, bên cạnh 101 thẻ Trân!*) và **Hà Gian / Thủ Chân** (**0**).
 - **Trục thuộc tính dược học:** Chữ **Khí** (**1.001** sau gộp, *1.079 gốc*) gần gấp **1,86 lần** chữ **Vị** (**537**, *557 gốc*) — phơi bày đặc điểm trọng *khí hóa thăng giáng* hơn là vị giác đơn thuần!
 
 ---
@@ -90,7 +90,7 @@ Nhìn qua con số thô sẽ rất dễ hiểu nhầm nếu không biết **hệ
 <!-- page 9 -->
 # Bảng đối chiếu 3 thẻ trích dẫn, 6 kinh mạch và 6 nguồn chính trong 3 quyển
 
-| Hạng mục đo trực tiếp | Lượt gốc | Lượt gộp nối tiếp (4 ký tự) | Ý nghĩa học thuật |
+| Hạng mục đo trực tiếp | Lượt gốc | Lượt gộp mốc đầu (≤ 4 ký tự) | Ý nghĩa học thuật |
 | --- | ---: | ---: | --- |
 | *Thẻ Trân (Trân châu nang — Khiết Cổ)* | 101 | 101 | Quy chiếu trực tiếp từ sư tổ Trương Nguyên Tố |
 | *Thẻ Tượng (Dược loại pháp tượng — Đông Viên)* | 90 | 90 | Phân loại theo khí vị, thăng giáng, hình tượng |
@@ -105,7 +105,7 @@ Nhìn qua con số thô sẽ rất dễ hiểu nhầm nếu không biết **hệ
 | *Đông Viên (tên gọi thẳng)* | 28 | 28 | Cộng thêm 171 thẻ Tượng/Tâm thành 199 lượt |
 | *Thiếu dương (kinh)* | 25 | 25 | Đứng thứ sáu trong chu kỳ lục kinh |
 
-- **Ghi chú biên khảo:** Số liệu được quét sau khi tách trọn **3/3 chân trang tên quyển cuối tệp**; *Hải Tạng / Hảo Cổ* **14**, *Nội kinh / Tố vấn / Linh khu* **8**, *Tôn Chân Nhân / Thiên kim* **6**, *Khiết Cổ* tên thẳng **3**, *Đào Hoằng Cảnh* **2**, *Hà Gian / Thủ Chân* **0**.
+- **Ghi chú biên khảo:** Số liệu được quét sau khi tách trọn **3/3 chân trang tên quyển cuối tệp** (*riêng Đề yếu bỏ dòng tổng hiệu cuối tệp 7 chữ nên còn 312/21*); *Hải Tạng / Hảo Cổ* **14**, *Nội kinh / Tố vấn / Linh khu* **8**, *Tôn Chân Nhân / Thiên kim* **6**, *Đào Hoằng Cảnh / Đào Ẩn Cư* **4** (*gộp đủ 2 dị tự chữ ẩn*), *Khiết Cổ* tên thẳng **3**, *Hà Gian / Thủ Chân* **0**.
 
 ---
 
@@ -149,14 +149,14 @@ Nhìn qua con số thô sẽ rất dễ hiểu nhầm nếu không biết **hệ
 | Tên bộ bản thảo | Số tệp | Chữ Hán sạch | Dòng sạch | Trục tổ chức đặc trưng |
 | --- | ---: | ---: | ---: | --- |
 | *Thang Dịch Bản Thảo* (Đợt 117) | 5 | 42.988 | 3.088 | *Quy kinh lục kinh* + 3 thẻ *Trân / Tượng / Tâm* |
-| *Chứng Loại Bản Thảo* (Đợt 108 đang mở) | 34 | 658.160 | 23.998 | Tập hợp nguyên văn dược thư *Đường — Tống* |
+| *Chứng Loại Bản Thảo* (Đợt 108 đang mở) | 32 | 658.160 | 23.998 | Tập hợp nguyên văn dược thư *Đường — Tống* |
 | *Bản Thảo Cương Mục* (Đợt 112 đang mở) | 104 | 1.433.993 | 91.405 | Hệ sinh học *16 bộ 62 loại* toàn diện thời *Minh* |
 
 ## Ghi chú phương pháp tra cứu kết hợp Quyển Thượng và hai quyển Trung — Hạ
 - **Bước 1 — Đọc kỹ bốn trụ lập phương ở Quyển Thượng (7.915 chữ):** Nắm gọn *Ngũ nghi* (bốn mùa năm tạng theo năm vị), *Ngũ thương* (năm điều kỵ vị), *Thất phương* (bảy quy mô đơn thuốc) và *Thập tễ* (mười hướng tác dụng dược lý).
 - **Bước 2 — Ghép cặp Khí và Vị với từng kinh trong Trung — Hạ (34.321 chữ):** Khi đọc mỗi vị thuốc, kiểm tra lần lượt **Khí (1.001) → Vị (537) → Nhập kinh** rồi mới xem ghi chú thực nghiệm dưới ba thẻ **Trân (101), Tượng (90), Tâm (81)** — cách đọc này giúp nhớ sâu hơn hẳn việc học thuộc lòng danh sách công dụng rời rạc!
-- **Bước 3 — Đối chiếu linh hoạt lời răn của Đề yếu (d.16–18):** Trường hợp vị *Hoàng liên* được *Đề yếu* nêu đích danh nhắc rằng công năng thuốc có thể thay đổi theo quan sát lâm sàng qua từng thời kỳ — đúng tinh thần **Thẩm sát bệnh cơ** dựa trên chứng nghiệm thực tế thay vì trích dẫn câu cổ một cách máy móc.
-- **Bước 4 — Khảo sát thêm tên các bậc y sư Đường — Tống ở Nguyên tự:** Chuỗi tên *Vương Thúc Hòa, Cát Hồng, Tôn Tư Mạc, Phạm Uông, Hồ Trị, Chu Phụng Nghị, Vương Triều Phụng, Tiền Trọng Dương, Thành Vô Dĩ, Trần Vô Trạch* được *Vương Hảo Cổ* liệt kê ngay đầu sách để xác nhận cả *Đường* lẫn *Tống* đều biến hóa từ nguồn *Trương Trọng Cảnh*!
+- **Bước 3 — Đối chiếu linh hoạt lời răn của Đề yếu (d.16–17):** Trường hợp vị *Hoàng liên* được *Đề yếu* nêu đích danh nhắc rằng công năng thuốc có thể thay đổi theo quan sát lâm sàng qua từng thời kỳ — đúng tinh thần **Thẩm sát bệnh cơ** dựa trên chứng nghiệm thực tế thay vì trích dẫn câu cổ một cách máy móc.
+- **Bước 4 — Khảo sát thêm tên các bậc y sư Đường — Tống ở Nguyên tự:** Chuỗi tên *Vương Thúc Hòa, Cát Hồng, Tôn Tư Mạc, Phạm Uông, Hồ Trị (Hồ Hiệp), Chu Phụng Nghị, Vương Triều Phụng, Tiền Trọng Dương, Thành Vô Dĩ (Thành Vô Kỷ), Trần Vô Trạch* được *Vương Hảo Cổ* liệt kê ngay đầu sách để xác nhận cả *Đường* lẫn *Tống* đều biến hóa từ nguồn *Trương Trọng Cảnh*!
 
 ## Tóm tắt định vị học thuật
 - **Tác phẩm:** *Thang Dịch Bản Thảo* (3 quyển *Tứ Khố Toàn Thư*, 5 tệp số hóa).

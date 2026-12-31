@@ -144,6 +144,7 @@ def test_w117_pd_zhouyixingiangyi_and_tangyebencao() -> None:
         r_c = client.get(f"/api/library/restored-books/{bid}/content")
         assert r_c.status_code == 200, (bid, r_c.text)
         assert r_c.json().get("content_md") == md_text, bid
+        assert len(r_c.json().get("lexicon_4cot") or []) >= 1, bid
 
         r_pdf = client.get(f"/api/library/restored-books/{bid}/export-pdf")
         assert r_pdf.status_code == 200, (bid, r_pdf.text)
@@ -174,12 +175,14 @@ def test_w117_pd_zhouyixingiangyi_and_tangyebencao() -> None:
 def test_w117_domain_accuracy_and_scholarly_notes() -> None:
     xg = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-tan-giang-nghia-canh-nam-trong-pd" / "content.md").read_text(encoding="utf-8")
     xg_m = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-tan-giang-nghia-canh-nam-trong-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("70.806", "3.871", "Cảnh Nam Trọng", "49 quẻ", "487", "298", "265", "164"):
+    for req in ("70.806", "3.871", "Cảnh Nam Trọng", "51 quẻ", "487", "298", "265", "164"):
         assert req in xg, req
+    assert "49 quẻ" not in xg
     ty = (_ROOT / "data" / "restored_books" / "kinh-dich-thang-dich-ban-thao-vuong-hao-co-pd" / "content.md").read_text(encoding="utf-8")
     ty_m = (_ROOT / "data" / "restored_books" / "kinh-dich-thang-dich-ban-thao-vuong-hao-co-pd" / "manifest.json").read_text(encoding="utf-8")
     for req in ("42.988", "3.088", "Vương Hảo Cổ", "101", "90", "81", "1.001", "537", "Thẩm sát bệnh cơ"):
         assert req in ty, req
+    assert "| 32 | 658.160 |" in ty and "| 34 | 658.160 |" not in ty
     assert "Cảnh Nam Trọng" in xg_m and "Vương Hảo Cổ" in ty_m
     assert "ha_lac_hoang_cuc" not in ty and "dong_y_van_khi" not in xg
     assert ".txt" not in xg and ".txt" not in ty
