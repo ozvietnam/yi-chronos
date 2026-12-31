@@ -551,4 +551,16 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(giap.mc).toContain("11 tuổi");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện tỷ lệ nền Khuyết Ngũ Hành (518.400 lá) dưới bảng Ngũ hành theo số độ", () => {
+    const note = host.querySelector('[data-test="ngu-hanh-base-rate-note"]')?.textContent || "";
+    expect(note).toContain("518.400");
+    expect(note).toContain("69,43%");
+    expect(note).toContain("30,57%");
+    expect(note).toContain("20,37%");
+    expect(note).toContain("19,75%");
+    expect(note).toContain("19,14%");
+    expect(note).toContain("7,72%");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });
