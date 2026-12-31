@@ -1823,15 +1823,18 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
     from engine.bat_tu import cast_bat_tu
     from core.true_solar_time import province_mien, resolve_longitude
 
-    result = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(
-            birth_longitude=request.birth_longitude, birth_province=request.birth_province
-        ),
-        birth_mien=province_mien(request.birth_province),
-    )
+    try:
+        result = cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(
+                birth_longitude=request.birth_longitude, birth_province=request.birth_province
+            ),
+            birth_mien=province_mien(request.birth_province),
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": result,
@@ -1876,13 +1879,16 @@ def _lap_la_bat_tu(request) -> dict:
     from engine.bat_tu import cast_bat_tu
 
     tinh = getattr(request, "birth_province", None)
-    return cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
-        birth_mien=province_mien(tinh),
-    )
+    try:
+        return cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
+            birth_mien=province_mien(tinh),
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
 
 
 @app.post("/api/bat-tu/luan-giai")
@@ -2011,10 +2017,13 @@ def bat_tu_marriage_years(request: MarriageYearsRequest) -> dict[str, object]:
     from engine.algo_version import algo_version
     from engine.bat_tu.gieo_duyen import PARADIGM_GUARD, marriage_years
 
-    items = marriage_years(
-        request.birth_datetime_local, request.gender, request.timezone,
-        from_year=request.from_year, count=request.count, scan=request.scan,
-    )
+    try:
+        items = marriage_years(
+            request.birth_datetime_local, request.gender, request.timezone,
+            from_year=request.from_year, count=request.count, scan=request.scan,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algo_version": algo_version("marriage_years"),
         "paradigm_guard": PARADIGM_GUARD,
@@ -2521,12 +2530,15 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
 def dong_y_synthesis(request: MonthlyHealthRequest) -> dict[str, object]:
     """Health Synthesis — báo cáo tổng hợp 4 trường phái."""
     from engine.dong_y.health_synthesis import build_health_synthesis, render_synthesis_markdown
-    result = build_health_synthesis(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        current_year=request.year,
-    )
+    try:
+        result = build_health_synthesis(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            current_year=request.year,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
@@ -2547,12 +2559,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
     vn_tz = timezone(timedelta(hours=7))
     today_str = request.start_date or datetime.now(vn_tz).strftime("%Y-%m-%d")
 
-    weekly = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=today_str,
-    )
+    try:
+        weekly = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=today_str,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     today_data = weekly.days[0] if weekly.days else None
 
     return {
@@ -2568,12 +2583,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
 def dong_y_weekly_plan(request: WeeklyPlanRequest) -> dict[str, object]:
     """Lịch dưỡng sinh 7 ngày cá nhân hóa."""
     from engine.dong_y.weekly_planner import build_weekly_plan, render_weekly_markdown
-    result = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=request.start_date,
-    )
+    try:
+        result = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=request.start_date,
+        )
+    except (ValueError, KeyError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
