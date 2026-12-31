@@ -7,7 +7,7 @@
 import { ref, onMounted, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { kemMui } from "../lib/dongHo.js";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
 const cycles = ref([]);
@@ -72,7 +72,7 @@ async function genLuan(ci) {
 
 function litHoa(blk) { return (blk?.tu_hoa_van || []).filter((h) => !h.cung.startsWith("(")); }
 
-watch(tuviPersonBirth, loadOverview);
+watch([tuviPersonBirth, () => muiCua(tuviPersonBirth.value)], loadOverview);
 onMounted(loadOverview);
 </script>
 

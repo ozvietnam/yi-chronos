@@ -10,7 +10,7 @@
 import { computed, ref, watch } from "vue";
 import { tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { kemMui } from "../lib/dongHo.js";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
 // Ngày sinh: ưu tiên props (chart VỪA AN SAO ở panel cha) → fallback store (người đang chọn).
@@ -25,8 +25,9 @@ const genderVal = computed(() => props.gender || tuviPersonGender.value || "nam"
 
 const open = ref(false);
 const tang = ref("luu_nguyet");   // default tháng — đúng trọng tâm Anh cần
-const year = ref(2026);
-const month = ref(1);
+const _nay = new Date();
+const year = ref(Math.max(2026, _nay.getFullYear()));
+const month = ref(_nay.getFullYear() >= 2026 ? _nay.getMonth() + 1 : 1);
 const tuan = ref(1);
 const day = ref(1);
 const cycle = ref(1);
@@ -172,6 +173,7 @@ async function loadMonthsOverview() {
 
 watch([tang, year, month, tuan, day, cycle], () => { if (open.value) loadBlock(); });
 watch([tang, year], () => { if (open.value) loadMonthsOverview(); });
+watch([birthVal, () => muiCua(birthVal.value)], () => { if (open.value) { loadMonthsOverview(); loadBlock(); } });
 watch([arcBuoc, arcTuNam, arcDenNam], () => { if (open.value && tang.value === "life_arc") loadArc(); });
 
 function today() {
