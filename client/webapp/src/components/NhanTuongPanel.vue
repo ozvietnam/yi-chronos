@@ -1727,17 +1727,21 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · The Pocket Lavater 1817).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · The Pocket Lavater 1817 · Paolo Mantegazza 1890).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 10 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 12 ấn phẩm PDF cổ điển">
+            <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
+              <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
+            </a>
             <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
-              <span class="nt-pdf-sub">Song ngữ Hán–Việt · 11 mục dẫn đọc &amp; phản biện</span>
+              <span class="nt-pdf-sub">34 tr A5 · Song ngữ Hán–Việt &amp; 11 mục phản biện</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Ma Y · Toàn Biên · Thái Thanh</span>
-              <span class="nt-pdf-sub">Song ngữ 6 chương · kèm Thủy Kính Tập</span>
+              <span class="nt-pdf-sub">78 tr A5 · Song ngữ 6 chương kèm Thủy Kính Tập</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Ngọc Quản Chiếu Thần Cục</span>
@@ -1749,15 +1753,15 @@ onBeforeUnmount(() => {
             </a>
             <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
-              <span class="nt-pdf-sub">34 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
+              <span class="nt-pdf-sub">10 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>
-              <span class="nt-pdf-sub">Tuyển tập đạo đức · 20 mục dẫn đọc &amp; từ điển</span>
+              <span class="nt-pdf-sub">28 tr A5 · Tuyển tập đạo đức &amp; 20 mục từ điển</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Cheiro &amp; Galton (1892)</span>
-              <span class="nt-pdf-sub">13 chương vân tay tiếng Việt &amp; 3 kiểm định hiện đại</span>
+              <span class="nt-pdf-sub">28 tr A5 · 13 chương vân tay &amp; 3 kiểm định hiện đại</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Charles Darwin (1872)</span>
@@ -1770,6 +1774,10 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-lavater-pocket-1817-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Pocket Lavater (1817)</span>
               <span class="nt-pdf-sub">9 tr A5 · Đọc phản biện ẩn dụ châu Âu cổ</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-mantegazza-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Paolo Mantegazza (1890)</span>
+              <span class="nt-pdf-sub">11 tr A5 · Bảng chữ cái biểu cảm &amp; yếu tố làm nhiễu</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
