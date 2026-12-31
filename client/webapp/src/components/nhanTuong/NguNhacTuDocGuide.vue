@@ -134,24 +134,66 @@ const NGU_THANH = [
   },
 ];
 
+const BA_TANG_WARNER = [
+  {
+    id: "thuong",
+    label: "Thượng tầng",
+    peak: "Thượng đình ↔ Vùng trán trên (Warner, 1885)",
+    y: 26,
+    h: 66,
+    classic: "Cổ học gọi là Thượng đình (trên lông mày). Bác sĩ Francis Warner (London, 1885) tách riêng vùng này bằng mép giấy ngang để quan sát cơ trán khi chú ý, suy nghĩ hoặc nheo mắt vì ánh sáng gắt.",
+    practice: "Khi thấy trán nhăn giữa giờ làm việc, hãy kiểm tra độ chói màn hình và thả lỏng chân mày trước khi nghĩ mình đang căng thẳng.",
+  },
+  {
+    id: "trung",
+    label: "Trung tầng",
+    peak: "Trung đình ↔ Quanh mắt & sống mũi (Warner, 1885)",
+    y: 92,
+    h: 62,
+    classic: "Cổ học gọi là Trung đình (mắt và mũi). Warner lưu ý phải tách rõ nhãn cầu với mí mắt và cung mày: cảm giác 'mắt mệt' hay 'mắt sáng' phần lớn do độ mở mí và ánh sáng xung quanh.",
+    practice: "Nghỉ mắt 20 giây mỗi 20 phút nhìn gần; tránh dùng ảnh chụp cận khoảng 30 cm để so tỷ lệ mũi vì góc kính gây méo phối cảnh.",
+  },
+  {
+    id: "ha",
+    label: "Hạ tầng",
+    peak: "Hạ đình ↔ Má, cánh mũi & miệng (Warner, 1885)",
+    y: 154,
+    h: 76,
+    classic: "Cổ học gọi là Hạ đình (từ dưới hốc mắt xuống cằm). Warner theo dõi chuyển động má, khóe miệng và hơi thở — không dùng độ dài hay dáng cằm để chia giai đoạn giàu nghèo.",
+    practice: "Thả lỏng cơ hàm, giữ lưng thẳng và nói chậm cuối câu giúp toàn bộ nửa dưới gương mặt dịu mở tự nhiên.",
+  },
+];
+
 const mode = ref("nhac");
 const activeNhacId = ref("nam");
 const activeDocId = ref("hoai");
+const activeZoneId = ref("thuong");
 
-const activeNodes = computed(() => (mode.value === "nhac" ? NGU_NHAC : TU_DOC));
+const activeNodes = computed(() => {
+  if (mode.value === "nhac") return NGU_NHAC;
+  if (mode.value === "doc") return TU_DOC;
+  if (mode.value === "tang") return BA_TANG_WARNER;
+  return [];
+});
 const activeItem = computed(() => {
   if (mode.value === "nhac") {
     return NGU_NHAC.find((n) => n.id === activeNhacId.value) || NGU_NHAC[0];
   }
-  return TU_DOC.find((n) => n.id === activeDocId.value) || TU_DOC[0];
+  if (mode.value === "doc") {
+    return TU_DOC.find((n) => n.id === activeDocId.value) || TU_DOC[0];
+  }
+  return BA_TANG_WARNER.find((z) => z.id === activeZoneId.value) || BA_TANG_WARNER[0];
 });
 
 function selectNode(id) {
   if (mode.value === "nhac") activeNhacId.value = id;
-  else activeDocId.value = id;
+  else if (mode.value === "doc") activeDocId.value = id;
+  else if (mode.value === "tang") activeZoneId.value = id;
 }
 function isSelected(id) {
-  return mode.value === "nhac" ? activeNhacId.value === id : activeDocId.value === id;
+  if (mode.value === "nhac") return activeNhacId.value === id;
+  if (mode.value === "doc") return activeDocId.value === id;
+  return activeZoneId.value === id;
 }
 </script>
 
@@ -184,6 +226,13 @@ function isSelected(id) {
         :class="['nn-tab', { 'is-active': mode === 'thanh' }]"
         @click="mode = 'thanh'"
       >Ngũ Thanh (5 âm)</button>
+      <button
+        type="button"
+        role="tab"
+        :aria-selected="mode === 'tang'"
+        :class="['nn-tab', { 'is-active': mode === 'tang' }]"
+        @click="mode = 'tang'"
+      >Ba tầng (1885)</button>
     </div>
 
     <div v-if="mode !== 'thanh'" class="nn-grid">
@@ -191,7 +240,13 @@ function isSelected(id) {
         viewBox="0 0 240 250"
         class="nn-map"
         role="group"
-        :aria-label="mode === 'nhac' ? 'Sơ đồ 5 vùng Ngũ Nhạc trên gương mặt' : 'Sơ đồ 4 vùng Tứ Độc trên gương mặt'"
+        :aria-label="
+          mode === 'nhac'
+            ? 'Sơ đồ 5 vùng Ngũ Nhạc trên gương mặt'
+            : mode === 'doc'
+              ? 'Sơ đồ 4 vùng Tứ Độc trên gương mặt'
+              : 'Sơ đồ 3 tầng ngang đối chiếu Tam Đình và Francis Warner 1885'
+        "
       >
         <ellipse cx="120" cy="128" rx="76" ry="102" class="nn-face" />
         <ellipse cx="38" cy="130" rx="10" ry="26" class="nn-ear" />
@@ -201,30 +256,59 @@ function isSelected(id) {
         <path d="M 120 108 L 116 150 Q 120 156 124 150" class="nn-feature-line" />
         <path d="M 96 184 Q 120 176 144 184 Q 120 192 96 184 Z" class="nn-feature" />
 
-        <g
-          v-for="node in activeNodes"
-          :key="node.id"
-          class="nn-node"
-          role="button"
-          tabindex="0"
-          :aria-label="node.label + ': ' + (mode === 'nhac' ? node.peak : node.river)"
-          @click="selectNode(node.id)"
-          @keydown.enter.prevent="selectNode(node.id)"
-          @keydown.space.prevent="selectNode(node.id)"
-        >
-          <circle
-            :cx="node.cx"
-            :cy="node.cy"
-            :r="isSelected(node.id) ? 14 : 10"
-            :class="['nn-dot', { 'is-selected': isSelected(node.id) }]"
-          />
-          <text
-            :x="node.cx"
-            :y="node.cy + 3.5"
-            text-anchor="middle"
-            :class="['nn-dot-txt', { 'is-selected': isSelected(node.id) }]"
-          >{{ node.short }}</text>
-        </g>
+        <template v-if="mode === 'tang'">
+          <g
+            v-for="z in BA_TANG_WARNER"
+            :key="z.id"
+            class="nn-node nn-zone-group"
+            role="button"
+            tabindex="0"
+            :aria-label="z.peak"
+            @click="selectNode(z.id)"
+            @keydown.enter.prevent="selectNode(z.id)"
+            @keydown.space.prevent="selectNode(z.id)"
+          >
+            <rect
+              x="24"
+              :y="z.y"
+              width="192"
+              :height="z.h"
+              rx="4"
+              :class="['nn-zone-band', { 'is-selected': isSelected(z.id) }]"
+            />
+            <text
+              x="30"
+              :y="z.y + 14"
+              :class="['nn-zone-txt', { 'is-selected': isSelected(z.id) }]"
+            >{{ z.label }}</text>
+          </g>
+        </template>
+        <template v-else>
+          <g
+            v-for="node in activeNodes"
+            :key="node.id"
+            class="nn-node"
+            role="button"
+            tabindex="0"
+            :aria-label="node.label + ': ' + (mode === 'nhac' ? node.peak : node.river)"
+            @click="selectNode(node.id)"
+            @keydown.enter.prevent="selectNode(node.id)"
+            @keydown.space.prevent="selectNode(node.id)"
+          >
+            <circle
+              :cx="node.cx"
+              :cy="node.cy"
+              :r="isSelected(node.id) ? 14 : 10"
+              :class="['nn-dot', { 'is-selected': isSelected(node.id) }]"
+            />
+            <text
+              :x="node.cx"
+              :y="node.cy + 3.5"
+              text-anchor="middle"
+              :class="['nn-dot-txt', { 'is-selected': isSelected(node.id) }]"
+            >{{ node.short }}</text>
+          </g>
+        </template>
       </svg>
 
       <div class="nn-detail">
@@ -237,7 +321,7 @@ function isSelected(id) {
             @click="selectNode(node.id)"
           >{{ node.label }}</button>
         </div>
-        <strong class="nn-detail-title">{{ mode === "nhac" ? activeItem.peak : activeItem.river }}</strong>
+        <strong class="nn-detail-title">{{ mode === "doc" ? activeItem.river : activeItem.peak }}</strong>
         <p class="nn-detail-text">{{ activeItem.classic }}</p>
         <p class="nn-detail-practice"><strong>Gợi ý tự quán sát:</strong> {{ activeItem.practice }}</p>
       </div>
@@ -433,6 +517,32 @@ function isSelected(id) {
   font-size: 0.74rem;
   line-height: 1.42;
   color: var(--read-text-dim, #bfa98b);
+}
+.nn-zone-band {
+  fill: transparent;
+  stroke: var(--read-border-strong, rgba(232, 190, 90, 0.44));
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.nn-zone-band.is-selected {
+  fill: rgba(111, 163, 136, 0.16);
+  stroke: var(--read-han, #e8be5a);
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+.nn-zone-txt {
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--read-text-dim, #bfa98b);
+}
+.nn-zone-txt.is-selected {
+  fill: var(--read-heading, #fffaf0);
+}
+.nn-node:focus-visible,
+.nn-pill:focus-visible,
+.nn-tab:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
 }
 .nn-note {
   margin: 0;
