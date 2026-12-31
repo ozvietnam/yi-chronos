@@ -212,10 +212,36 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     for bad in ("A/L/W", "FACS trung tính", "t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "ADR-", "PUBLIC-DOMAIN", "ORD-", "sha256="):
         assert bad not in meta_blob, f"/api/nhan-tuong/meta còn lọt {bad!r}"
 
-    # scope=core mặc định vẫn trả đúng 19 chuyên khảo
+    # scope=core mặc định vẫn trả đúng 19 chuyên khảo và sạch thuật ngữ FACS/Cheirognomy/Cheiromancy/A/L/W ở mọi trường hiển thị
     rc = client.get("/api/nhan-tuong/sach-12-tang?limit=40")
     assert rc.status_code == 200
-    assert rc.json()["total_monographs"] == 19
+    cd = rc.json()
+    assert cd["total_monographs"] == 19
+    skip_keys = {"slug", "monograph_slug", "card_id", "cts_urn", "source_urn", "primary_source_url", "source_url", "id", "au", "pack_id", "school", "source_license_spdx", "license"}
+    core_texts = []
+    source_urns = []
+    def _walk_core(obj):
+        if isinstance(obj, str):
+            core_texts.append(obj)
+        elif isinstance(obj, list):
+            for x in obj:
+                _walk_core(x)
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if k == "source_urn" and isinstance(v, str):
+                    source_urns.append(v)
+                if k not in skip_keys:
+                    _walk_core(v)
+    _walk_core(cd["monographs"])
+    _walk_core(cd["rule_cards"])
+    core_blob = " || ".join(core_texts)
+    for bad in ("FACS", "Cheirognomy", "Cheiromancy", "cheirognomy", "cheiromancy", "A/L/W", "t_now", "Iron Rule", "Zero-Storage", "vector PII", "card-nt-", "card-nhan-tuong-", "the twin sciences of dáng bàn tay"):
+        assert bad not in core_blob, f"scope=core còn lọt {bad!r}"
+    assert source_urns and all(" " not in u for u in source_urns), f"source_urn bị hỏng: {source_urns}"
+    assert any("cheirognomy" in u for u in source_urns)
+    # Đảm bảo không đột biến cache gốc & giữ đúng từ khóa tiếng Việt sạch
+    assert "Dáng bàn tay" in core_blob and "Đường chỉ tay" in core_blob
+    assert "Hai nhánh song song: xem dáng bàn tay và xem đường chỉ tay." in core_blob
 
     # scope=all trả đủ 36 chuyên khảo Nhân Tướng, lọc sạch trường nguồn nội bộ (không ORD-/sha256=/t_now)
     ra = client.get("/api/nhan-tuong/sach-12-tang?scope=all&limit=40")

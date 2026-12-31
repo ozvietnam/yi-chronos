@@ -68,16 +68,16 @@ def runtime_mode_banner() -> dict[str, object]:
         return {
             "mode": "EXPERIMENTAL",
             "message": (
-                "Đầu ra GPS đang ở chế độ thử nghiệm cá nhân (single-user). "
-                "Mọi prediction được lưu pre-registered, không sửa được sau khi xảy ra. "
-                "Không phải lời tiên tri công khai."
+                "Nhịp giờ đang ở chế độ thử nghiệm cá nhân. "
+                "Mọi gợi ý sau khi khóa sẽ không sửa lại được để đối chiếu trung thực. "
+                "Đây không phải lời tiên tri công khai."
             ),
             "community_release": COMMUNITY_RELEASE,
             "profile_locked": LOCKED_PROFILE_HASH is not None,
         }
     return {
         "mode": "PRODUCTION",
-        "message": "Output đã qua giai đoạn validation.",
+        "message": "Nhịp giờ đã qua giai đoạn kiểm định.",
         "community_release": COMMUNITY_RELEASE,
         "profile_locked": LOCKED_PROFILE_HASH is not None,
     }
