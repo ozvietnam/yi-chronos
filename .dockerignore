@@ -138,11 +138,11 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 59 ấn phẩm PDF công cộng (~25,87 MB, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 61 ấn phẩm PDF công cộng (~26,59 MiB / 27.884.147 B, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/balliett-philosophy-of-numbers-v2.0.pdf
-!data/published/bat-tu-thuc-chung-tong-hop-v11.0.pdf
+!data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf
 !data/published/cach-cuc-toan-thu-q1-v1.0.pdf
 !data/published/chieu-dom-nhap-cot-q4-v1.0.pdf
 !data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf
@@ -155,6 +155,7 @@ data/published/*
 !data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf
 !data/published/hoang-de-81-nan-kinh-v1.0.pdf
 !data/published/hoang-de-noi-kinh-linh-khu-v1.0.pdf
+!data/published/hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf
 !data/published/hoang-de-trach-kinh-v1.0.pdf
 !data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf
 !data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf
@@ -165,6 +166,7 @@ data/published/*
 !data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf
 !data/published/linh-ky-kinh-125-que-v1.0.pdf
 !data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf
+!data/published/luc-nham-dai-toan-quyen-1-2-v1.0.pdf
 !data/published/luc-nham-dai-toan-quyen-3-4-v1.0.pdf
 !data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf
 !data/published/nghi-long-kinh-thap-van-v1.0.pdf

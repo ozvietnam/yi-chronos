@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Kết quả `TN73` — Đấu trường `4` quy tắc trên `6` lát cắt sạch cụm & phân tầng `n_full`
+## 1. Kết quả `TN73` — Đấu trường `4` quy tắc trên `7` lát cắt sạch cụm & phân tầng `n_full`
 
 ### 1.1. Tỷ lệ dự đoán đúng trên từng lát cắt
 
@@ -23,7 +23,7 @@
 - ***Không Lục Xung* vs *Phù ức*:**
   - `branch_353`: `102` vs `79` (`p = 0,101733`).
   - `first_202` (sạch cụm): `61` vs `46` (`p = 0,175640`; *riêng phép thử thuận–nghịch nội tại của Lục Xung trên `first_202` đạt `66,67%` vs `48,28%`, `−18,39` điểm `%`, `Fisher p = 0,017202`*).
-  - **`n_full = 0` (`84` dòng chỉ có *Địa chi*):** **`30` vs `13` (`p = 0,013718`)** — *Lục Xung* thắng vượt trội!
+  - **`n_full = 0` (`84` dòng chỉ có *Địa chi*):** **`30` vs `13` (`p thô = 0,013718`, chưa hiệu chỉnh đa kiểm định qua `7` lát cắt; lưu ý tầng này chứa `34,52%` từ mất mát từ Chuyên khảo 32)** — *Lục Xung* thắng vượt trội!
   - `n_full = 1` (`199` dòng): `55` vs `39` (`p = 0,121371`).
   - `n_full >= 2` (`70` dòng đa trụ): `17` vs `27` (`p = 0,174171`, *Phù ức* nhỉnh hơn nhưng không đạt ý nghĩa thống kê).
 - ***Tòng `>= 80%`* vs *Phù ức*:**
@@ -34,7 +34,7 @@
   - `all_386` (mọi can): **`42,49%`** (`44,15%` vs `59,09%`, **`−14,94` điểm `%`**, `Fisher p thô = 0,004275`).
   - `first_219` (sạch cụm, mọi can): **`41,10%`** (`50,94%` vs `68,14%`, **`−17,20` điểm `%`**, `Fisher p thô = 0,012881`).
   - `first_202` (sạch cụm, can đầu): **`40,59%`** (`52,63%` vs `66,67%`, `−14,04` điểm `%`, `p thô = 0,053408`).
-  - *Giải thích thận trọng:* phép tra thô chỉ kiểm hành trội của vận có trùng can điều hầu trong bảng Thiệu Vĩ Hoa hay không; kết quả ngược dấu **chỉ chứng minh cách tra đơn giản này không khớp lối bình của Nhậm Thiết Tiều** (chính Thiệu Vĩ Hoa cũng ghi rõ bảng này do bạn đọc tặng, chưa rõ xuất xứ), **tuyệt đối không** hiểu là *"cứ đi ngược Điều hầu là tốt"*.
+  - *Giải thích thận trọng:* phép tra thô chỉ kiểm hành trội của vận (phá hòa cố định theo thứ tự *Mộc, Hỏa, Thổ, Kim, Thủy*) có trùng can điều hầu trong bảng Thiệu Vĩ Hoa hay không (`1–5` can tùy ô); kết quả ngược dấu **chỉ chứng minh cách tra đơn giản này không khớp lối bình của Nhậm Thiết Tiều** (chính Thiệu Vĩ Hoa cũng ghi rõ bảng này do bạn đọc tặng, chưa rõ xuất xứ), **tuyệt đối không** hiểu là *"cứ đi ngược Điều hầu là tốt"*.
 
 ---
 

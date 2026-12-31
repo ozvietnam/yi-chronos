@@ -8122,7 +8122,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
         last_err = None
         for attempt in range(req.retry_on_429 + 1):
             try:
-                result = yi_publishing_auto_translate_page(book_id, page_num, sub_req)
+                result = yi_publishing_auto_translate_page(book_id, page_num, sub_req, request)
                 msg = result.get("message", "") if result.get("status") == "error" else ""
                 if result.get("rate_limited") or "429" in (msg or "") or "rate" in (msg or "").lower():
                     last_err = msg or "Translation rate limited (429)"
@@ -8178,7 +8178,7 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
                 luangiai_mode=req.luangiai_mode,
             )
             try:
-                paid_result = yi_publishing_auto_translate_page(book_id, page_num, paid_req)
+                paid_result = yi_publishing_auto_translate_page(book_id, page_num, paid_req, request)
                 if paid_result.get("status") == "ok":
                     paid_qc = paid_result.get("quality", {}) or {}
                     paid_err = paid_qc.get("error_count", 0)
