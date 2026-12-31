@@ -171,6 +171,55 @@ def test_public_and_publishing_endpoints_mask_raw_exceptions(tmp_path: Path) -> 
         assert sentinel not in res_recompute.json()["detail"]
 
 
+def test_yi_wiki_search_hides_raw_passages_from_non_owners() -> None:
+    calls = {"passages": 0}
+
+    def fake_concepts(_q: str, limit: int = 20):
+        return [{"canonical_vi": "Tứ Trụ", "canonical_zh": "四柱", "short_note": "Định nghĩa công khai"}]
+
+    def fake_passages(_q: str, limit: int = 6):
+        calls["passages"] += 1
+        return [{"corpus_id": "du-doan-tu-tru-thieu-vy-hoa", "topic": "Tr. 1", "raw_text": "SECRET_BOOK_TEXT"}]
+
+    fake_store = SimpleNamespace(search_concepts=fake_concepts, search_passages_hybrid=fake_passages)
+    with patch("engine.yi_wiki.store.get_store", return_value=fake_store):
+        # 1) Khách chưa đăng nhập: chỉ trả concepts, passages rỗng, không gọi search_passages_hybrid
+        with patch("api.auth.get_current_user", return_value=None):
+            r_guest = client.get("/api/yi-wiki/search?q=tu%20tru")
+        assert r_guest.status_code == 200
+        body_g = r_guest.json()
+        assert body_g["results"] and body_g["passages"] == []
+        assert "SECRET_BOOK_TEXT" not in r_guest.text
+        assert calls["passages"] == 0
+        vary_g = r_guest.headers.get("vary", "")
+        assert all(tok in vary_g for tok in ("Cookie", "Authorization", "X-Session-Token"))
+
+        # 2) User thường: vẫn chặn passages
+        with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
+            r_user = client.get("/api/yi-wiki/search?q=tu%20tru")
+        assert r_user.status_code == 200
+        assert r_user.json()["passages"] == []
+        assert calls["passages"] == 0
+
+        # 3) Lỗi xác thực: fail-closed (chặn passages)
+        with patch("api.auth.get_current_user", side_effect=RuntimeError("auth down")):
+            r_err = client.get("/api/yi-wiki/search?q=tu%20tru")
+        assert r_err.status_code == 200
+        assert r_err.json()["passages"] == []
+        assert calls["passages"] == 0
+
+        # 4) Owner: xem đủ passages + Cache-Control private, no-store
+        with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+            r_owner = client.get("/api/yi-wiki/search?q=tu%20tru")
+        assert r_owner.status_code == 200
+        body_o = r_owner.json()
+        assert len(body_o["passages"]) == 1
+        assert calls["passages"] == 1
+        assert r_owner.headers.get("cache-control") == "private, no-store"
+        vary_o = r_owner.headers.get("vary", "")
+        assert all(tok in vary_o for tok in ("Cookie", "Authorization", "X-Session-Token"))
+
+
 def test_page_image_blocks_cached_png_symlink_and_middle_json_escape(tmp_path: Path) -> None:
     secret = tmp_path / "ext_secret.txt"
     secret.write_text("EXT_SECRET_CONTENT", encoding="utf-8")
