@@ -28,6 +28,32 @@ def _load_data() -> dict:
     return json.loads(DATA_PATH.read_text())
 
 
+_KHAC_PHU_MAU_VI: dict[str | None, str] = {
+    None: "Chưa ghi rõ trong bản in cổ",
+    "(không rõ — bất đắc lực)": "Chưa ghi rõ (cổ văn nhận xét bất đắc lực)",
+    "tiên_khắc_mẫu": "Theo cổ văn: thiên hướng sớm vất vả với mẹ (chỉ tham khảo)",
+    "tiên_khắc_phụ": "Theo cổ văn: thiên hướng sớm vất vả với cha (chỉ tham khảo)",
+    "tiên_khắc_vô (= mẹ?)": "Bản in cổ mờ, chưa xác định rõ nghĩa",
+    "vô_khắc_phá": "Không khắc phá",
+}
+
+
+def _format_public_archetype(raw: dict) -> dict:
+    """Chuẩn hóa nhãn hiển thị từ bản số hóa thô (giữ nguyên JSON gốc để đối chiếu)."""
+    cung = str(raw.get("cung_name") or "").strip()
+    if not cung or "chưa định danh" in cung.lower() or "unnamed" in cung.lower():
+        cung = "Chưa định danh rõ trong bản in cổ"
+    kpm_raw = raw.get("khac_phu_mau")
+    kpm = _KHAC_PHU_MAU_VI.get(kpm_raw, str(kpm_raw) if kpm_raw is not None else "Chưa ghi rõ trong bản in cổ")
+    return {
+        **raw,
+        "cung_name": cung,
+        "khac_phu_mau": kpm,
+        "iron_rule_note": "Đây là hình mẫu tham chiếu chung theo giờ-khắc, không thay thế lá số Tử Vi đầy đủ. Bạn đọc có thể không trùng khớp hoàn toàn.",
+        "paradigm_note": "Nguyên tắc đọc đồng dạng (Quyển 4): 'Bất khả chấp nhất' — 18 sao vận chuyển tùy người biến thông.",
+    }
+
+
 def get_archetype(hour: str, khac: str) -> dict | None:
     """Get archetype for (hour, khac) pair.
 
@@ -44,11 +70,7 @@ def get_archetype(hour: str, khac: str) -> dict | None:
     data = _load_data()
     for a in data.get("archetypes", []):
         if a.get("hour") == hour and a.get("khac") == khac:
-            return {
-                **a,
-                "iron_rule_note": "Đây là hình mẫu tham chiếu chung theo giờ-khắc, không thay thế lá số Tử Vi đầy đủ. Bạn đọc có thể không trùng khớp hoàn toàn.",
-                "paradigm_note": "Nguyên tắc đọc đồng dạng (Quyển 4): 'Bất khả chấp nhất' — 18 sao vận chuyển tùy người biến thông.",
-            }
+            return _format_public_archetype(a)
     return None
 
 

@@ -249,12 +249,12 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
                                gender=gender, same_stars=same, tu_chinh_stars=tc, la=la)
             schs = cv.get("schools") or {}
             for code in GIA_VI:
-                for a in (schs.get(code) or [])[:1]:  # 1 atom/phái/sao — đủ làm câu hỏi
+                for a in (schs.get(code) or []):  # 1 atom sạch/phái/sao — lọc trước khi cắt
                     aid = a.get("atom_id")
                     if aid in seen:
                         continue
                     vt = a.get("viet_thuan") or a.get("source_quote")
-                    if not vt:
+                    if not vt or co_benh_nang(vt):
                         continue
                     seen.add(aid)
                     _, pmeta = code_to_corpus.get(code, (None, {}))
@@ -266,6 +266,7 @@ def gom_gia_vi(chu_de: str, la_so_input: dict, three_layer: dict,
                     })
                     if len(out) >= max_cau:
                         return out
+                    break
     return out
 
 

@@ -173,10 +173,11 @@ def test_sau_the_sach_neu_ma_khong_the_co(mau):
 
 # ── lời cho khách ──
 def test_loi_doc_co_loi_sach_dieu_kien_va_khong_doan(mau):
+    from engine.tu_vi.ngu_uan import sanitize_public_text
     for _, ket in mau[:800]:
         for k in ket:
             s = S.loi_doc(k)
-            assert k["vi"] in s and k["dieu_kien"] in s and k["la_nay"] in s
+            assert sanitize_public_text(k["vi"]) in s and k["dieu_kien"] in s and k["la_nay"] in s
             assert not re.search(r"\b(anh|chị|bạn) sẽ\b", s, re.I)
             assert ("không phải điều sẽ xảy ra" in s) == k["nang"]
 

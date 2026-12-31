@@ -4,8 +4,8 @@
   <text x="380" y="42" text-anchor="middle" font-family="serif" font-size="20" font-weight="700" fill="#1f1b16">Giải phẫu Tam Đình &amp; Ngũ Quan (hiện tại)</text>
   <text x="380" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#574a3c">Chuẩn đọc đồng dạng: Hình &lt; Khí &lt; Thần &lt; Tâm · Không lưu ảnh hay dữ liệu sinh trắc</text>
   <!-- Khuôn mặt trực diện (chuẩn 1,5 m) -->
-  <g transform="translate(80, 92)">
-    <text x="150" y="0" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#2f6f68">Ảnh chân dung chuẩn (~1,5 m) — tỷ lệ ít méo</text>
+  <g transform="translate(52, 92)">
+    <text x="150" y="0" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#2f6f68">Ảnh chân dung chuẩn (~1,5 m) — tỷ lệ ít méo</text>
     <ellipse cx="150" cy="182" rx="108" ry="142" fill="#fbf6ec" stroke="#1f1b16" stroke-width="2"/>
     <!-- 2 đường chia Tam Đình -->
     <line x1="26" y1="40" x2="274" y2="40" stroke="#c94633" stroke-width="1.2" stroke-dasharray="5,4"/>
@@ -40,23 +40,23 @@
   </g>
 
   <!-- Bảng chú giải Ngũ Quan & Cảnh báo Selfie Ward 2018 -->
-  <g transform="translate(410, 96)">
-    <rect x="0" y="0" width="318" height="196" fill="#efe4cc" stroke="#c9b896" stroke-width="1.2" rx="8"/>
-    <text x="16" y="26" font-family="serif" font-size="14" font-weight="700" fill="#1f1b16">Ngũ Quan (五官) — cấu trúc quan sát</text>
-    <text x="16" y="52" font-family="sans-serif" font-size="12" fill="#1f1b16">1. Tai (Thái Thính Quan): thu nhận, lắng nghe</text>
-    <text x="16" y="76" font-family="sans-serif" font-size="12" fill="#1f1b16">2. Mày (Bảo Thọ Quan): khí sắc &amp; đường nét cơ trán</text>
-    <text x="16" y="100" font-family="sans-serif" font-size="12" fill="#2f6f68" font-weight="600">3. Mắt (Giám Sát Quan): trọng tâm Thần (Băng Giám)</text>
-    <text x="16" y="124" font-family="sans-serif" font-size="12" fill="#1f1b16">4. Mũi (Thẩm Biện Quan): trục giữa, dễ méo khi chụp gần</text>
-    <text x="16" y="148" font-family="sans-serif" font-size="12" fill="#1f1b16">5. Miệng (Xuất Nạp Quan): ngôn hành &amp; biểu cảm FACS</text>
-    <text x="16" y="176" font-family="sans-serif" font-size="11" fill="#574a3c">Lưu ý: Băng Giám xếp Thần (ánh mắt) trên Hình tĩnh.</text>
+  <g transform="translate(360, 96)">
+    <rect x="0" y="0" width="372" height="196" fill="#efe4cc" stroke="#c9b896" stroke-width="1.2" rx="8"/>
+    <text x="14" y="26" font-family="serif" font-size="13.5" font-weight="700" fill="#1f1b16">Ngũ Quan (五官) — cấu trúc quan sát</text>
+    <text x="14" y="52" font-family="sans-serif" font-size="10.8" fill="#1f1b16">1. Tai (Thái Thính Quan): thu nhận, lắng nghe</text>
+    <text x="14" y="76" font-family="sans-serif" font-size="10.8" fill="#1f1b16">2. Mày (Bảo Thọ Quan): khí sắc &amp; nét cơ trán</text>
+    <text x="14" y="100" font-family="sans-serif" font-size="10.8" fill="#2f6f68" font-weight="600">3. Mắt (Giám Sát Quan): trọng tâm Thần (Băng Giám)</text>
+    <text x="14" y="124" font-family="sans-serif" font-size="10.8" fill="#1f1b16">4. Mũi (Thẩm Biện Quan): trục giữa, dễ méo khi gần</text>
+    <text x="14" y="148" font-family="sans-serif" font-size="10.8" fill="#1f1b16">5. Miệng (Xuất Nạp Quan): ngôn hành &amp; biểu cảm</text>
+    <text x="14" y="176" font-family="sans-serif" font-size="10.2" fill="#574a3c">Lưu ý: Băng Giám xếp Thần (ánh mắt) trên Hình tĩnh.</text>
 
-    <rect x="0" y="212" width="318" height="130" fill="#fbf0ec" stroke="#c94633" stroke-width="1.3" rx="8"/>
-    <text x="16" y="236" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#c94633">Cảnh báo méo góc chụp selfie (Ward et al., 2018)</text>
-    <rect x="16" y="252" width="120" height="16" fill="#2f6f68" rx="4"/>
-    <text x="146" y="264" font-family="sans-serif" font-size="11.5" fill="#1f1b16">1,5 m (chuẩn): mũi ~100%</text>
-    <rect x="16" y="278" width="156" height="16" fill="#c94633" rx="4"/>
-    <text x="182" y="290" font-family="sans-serif" font-size="11.5" fill="#1f1b16">30 cm (selfie): rộng +~30%</text>
-    <text x="16" y="318" font-family="sans-serif" font-size="11" fill="#574a3c">JAMA Facial Plastic Surgery 2018: không đo tỷ lệ mũi</text>
-    <text x="16" y="332" font-family="sans-serif" font-size="11" fill="#574a3c">hay khuôn mặt tĩnh từ ảnh chụp cận tay duỗi ~30 cm.</text>
+    <rect x="0" y="212" width="372" height="130" fill="#fbf0ec" stroke="#c94633" stroke-width="1.3" rx="8"/>
+    <text x="14" y="236" font-family="sans-serif" font-size="11.2" font-weight="700" fill="#c94633">Cảnh báo méo góc chụp selfie (Ward et al., 2018)</text>
+    <rect x="14" y="252" width="110" height="16" fill="#2f6f68" rx="4"/>
+    <text x="134" y="264" font-family="sans-serif" font-size="10.6" fill="#1f1b16">1,5 m (chuẩn): mũi ~100%</text>
+    <rect x="14" y="278" width="143" height="16" fill="#c94633" rx="4"/>
+    <text x="167" y="290" font-family="sans-serif" font-size="10.6" fill="#1f1b16">30 cm (selfie): rộng +~30%</text>
+    <text x="14" y="317" font-family="sans-serif" font-size="10" fill="#574a3c">JAMA Facial Plastic Surgery 2018: không đo tỷ lệ mũi</text>
+    <text x="14" y="331" font-family="sans-serif" font-size="10" fill="#574a3c">hay mặt tĩnh từ ảnh chụp cận tay duỗi ~30 cm.</text>
   </g>
 </svg>

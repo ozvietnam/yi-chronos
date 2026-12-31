@@ -58,6 +58,21 @@ def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
     return {str(r[1]) for r in rows}
 
 
+_COMMENTATOR_PARADIGM_RE = re.compile(
+    r"([—–-]\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung)(?:\s*\+\s*(?:Trình Di|Chu Hy|Vương Bật|Thiệu Ung))?)\s+paradigms?\b",
+    re.IGNORECASE,
+)
+
+
+def _clean_passage_excerpt(text: Any) -> str:
+    from engine.yi_wiki.store import clean_public_concept_note
+
+    raw = str(text or "").strip()
+    if not raw:
+        return ""
+    return clean_public_concept_note(_COMMENTATOR_PARADIGM_RE.sub(r"\1", raw))
+
+
 def _is_blocked_campbell(*values: Any) -> bool:
     return any(_CAMPBELL_RE.search(str(v or "")) for v in values)
 
@@ -104,7 +119,10 @@ def _search_passages(
     for r in rows:
         if _is_blocked_campbell(r["book_ref"], r["text_raw"], r["vi_raw"]):
             continue
-        snippet = str(r["text_raw"] or "").strip()
+        snippet = _clean_passage_excerpt(r["text_raw"])
+        vi_clean = _clean_passage_excerpt(r["vi_raw"])
+        if not snippet and not vi_clean:
+            continue
         if len(snippet) > 320:
             snippet = snippet[:317] + "…"
         hits.append(
@@ -114,7 +132,7 @@ def _search_passages(
                 "book_corpus_id": str(r["book_ref"] or ""),
                 "page_pdf": r["page_ref"],
                 "excerpt_zh": snippet,
-                "excerpt_vi": str(r["vi_raw"] or "").strip()[:320],
+                "excerpt_vi": vi_clean[:320],
             }
         )
         if len(hits) >= limit:

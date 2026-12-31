@@ -244,10 +244,11 @@ THEO_KHOP_LA = {"tai_am_giap_an": "tai_am", "hinh_ky_giap_an": "hinh_ky"}
 def cach_theo_sach(la_so: dict) -> list[dict]:
     """Các cách theo điều kiện của sách, dạng dùng chung với `match_named_cach_cucs`. la_so: lá số thô từ `an_sao`."""
     from .cach_cuc_sach import SACH, do_hiem, ghep, loi_doc
+    from .ngu_uan import sanitize_public_text
     cu = {ma: next(c for c in load_named_cach_cucs() if c["slug"] == slug) for slug, ma in THEO_SACH.items()}
     return [{"slug": k["ma"], "ten": k["ten"], "loai": "trung_tinh" if k["loai"] == "trung" else k["loai"], "dieu_kien": k["dieu_kien"],
              "aliases": (cu.get(k["ma"]) or {}).get("aliases") or [], "tag": (cu.get(k["ma"]) or {}).get("slug"),
-             "loi_sach": k["vi"], "loi_doc": loi_doc(k), "do_hiem": do_hiem(k["tan_suat"]), "nguon": f"{SACH}, trang {k['trang_in']}",
+             "loi_sach": sanitize_public_text(str(k["vi"])), "loi_doc": loi_doc(k), "do_hiem": do_hiem(k["tan_suat"]), "nguon": f"{SACH}, trang {k['trang_in']}",
              "bi_pha": k["bi_pha"], "o_cung": k["o_cung"]} for k in ghep(la_so)]
 
 

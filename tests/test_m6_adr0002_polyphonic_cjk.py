@@ -147,6 +147,50 @@ def test_cjk_search_graceful_without_db_and_sql_injection_safe(tmp_path: Path):
     assert inj["counts"]["tabular_verses"] == 0
 
 
+def test_cjk_search_cleans_iron_rule_and_paradigm_in_passages(tmp_path: Path):
+    import sqlite3
+
+    db = tmp_path / "dirty.sqlite3"
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "CREATE TABLE passages (passage_id INTEGER PRIMARY KEY, corpus_id TEXT, page_start INTEGER, raw_text TEXT)"
+    )
+    conn.execute(
+        "INSERT INTO passages VALUES (1, 'kinh-dich-tron-bo-ngo-tat-to', 4, ?)",
+        (
+            'Quẻ Mông. **Quẻ tâm pháp gốc của Master-Apprentice paradigm**. '
+            'Gốc của Iron Rule #4 quy tắc TÂM. "Mông" = mờ tối.',
+        ),
+    )
+    conn.execute(
+        "INSERT INTO passages VALUES (2, 'kinh-dich-tron-bo-ngo-tat-to', 60, ?)",
+        ("Mọi sự phải có đốt — Trình Di paradigm",),
+    )
+    conn.execute(
+        "INSERT INTO passages VALUES (3, 'kinh-dich-tron-bo-ngo-tat-to', 99, ?)",
+        ("Iron Rule #4 only.",),
+    )
+    conn.commit()
+    conn.close()
+
+    res = cjk_search.search_cjk_unified("Mông", limit=10, db_path=db)
+    assert res["counts"]["passages"] == 1
+    p = res["passages"][0]
+    assert "Iron Rule" not in p["excerpt_zh"]
+    assert "paradigm" not in p["excerpt_zh"].lower()
+    assert "Master-Apprentice" not in p["excerpt_zh"]
+    assert "Quẻ Mông." in p["excerpt_zh"]
+
+    res2 = cjk_search.search_cjk_unified("paradigm", limit=10, db_path=db)
+    assert res2["counts"]["passages"] == 2
+    assert all("paradigm" not in row["excerpt_zh"].lower() for row in res2["passages"])
+    assert any("— Trình Di" in row["excerpt_zh"] for row in res2["passages"])
+
+    res3 = cjk_search.search_cjk_unified("Iron Rule", limit=10, db_path=db)
+    assert res3["counts"]["passages"] == 1
+    assert "Iron Rule" not in res3["passages"][0]["excerpt_zh"]
+
+
 def test_export_thiet_ban_gpu_batch_and_age_audit(tmp_path: Path):
     db = _make_sample_wiki_db(tmp_path / "tb.sqlite3")
     out_jsonl = tmp_path / "batch.jsonl"

@@ -360,6 +360,96 @@ def _build_ky_mon_da_ty_section() -> list[str]:
     return lines
 
 
+def _build_2027_empirical_part7_section() -> list[str]:
+    from datetime import datetime, timedelta, timezone
+
+    d10 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-10.json").read_text(encoding="utf-8"))
+    d11 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-11.json").read_text(encoding="utf-8"))
+    d12 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-12.json").read_text(encoding="utf-8"))
+
+    lx_block = d10["lap_xuan_vs_tet_2020_2030"]
+    lx27 = lx_block["year_2027"]
+    lx27_vn = datetime.fromisoformat(lx27["lap_xuan_iso"]).astimezone(timezone(timedelta(hours=7)))
+    lx27_str = lx27_vn.strftime("%d/%m/%Y %H:%M:%S")
+    nc = d10["nhat_chu_thang_gieng_2027"]
+    ts27 = d10["than_so_2027"]
+    ts27_bd = ts27["hidden_master_breakdown_366"]
+
+    t27 = d11["tn27_bat_trach_symmetry"]
+    t28 = d11["tn28_phi_tinh_2027_overlap"]
+    t29 = d11["tn29_36_year_warning_base_rate"]
+
+    t30 = d12["tn30_method_divergence"]
+    t31 = d12["tn31_base_rates"]
+    c3 = t31["challenges_0_to_8"]["C3"]
+    c3_012_pct = (c3["0"]["count"] + c3["1"]["count"] + c3["2"]["count"]) * 100.0 / d12["n_days"]
+
+    lines = [
+        "## Phần 7 — Giao Thời Lập Xuân 2027, Tỷ Lệ Nền Phi Tinh 36 Năm & Thần Số Học Năm Thế Giới",
+        "",
+        "### 7.1. Lập Xuân 2027 đến sớm hơn Mùng 1 Tết 2 ngày (lưu ý sinh đầu tháng 2/2027)",
+        "",
+        f"Trong giai đoạn {lx_block['years']}, có **{lx_block['lap_xuan_before_tet_count']}/{lx_block['n_years']} năm** "
+        f"tiết *Lập Xuân* đến trước Mùng 1 Tết âm lịch. Riêng năm **2027**, *Lập Xuân* rơi vào "
+        f"**{lx27_str}** (giờ Việt Nam, UTC+7), sớm hơn Mùng 1 Tết **2027-02-06** đúng "
+        f"**+{lx27['tet_minus_lap_xuan_days']} ngày**. Do đó, khoảng từ sau {lx27_vn.strftime('%H:%M:%S')} ngày "
+        f"04/02/2027 đến hết ngày 05/02/2027 (trước giờ Tý đêm Giao thừa — 29 Chạp; tháng Chạp năm Bính Ngọ 2026 "
+        f"là tháng thiếu 29 ngày, không có đêm 30 Tết), âm lịch vẫn thuộc tháng Chạp năm 2026 "
+        f"(*Bính Ngọ*) nhưng trụ năm Bát Tự đã chuyển sang **Đinh Mùi**.",
+        "",
+        "| Năm | Tiết Lập Xuân (giờ VN) | Mùng 1 Tết | Chênh lệch (Tết − Lập Xuân) |",
+        "|---|---|---|---|",
+    ]
+    for r in lx_block["rows"]:
+        r_vn = datetime.fromisoformat(r["lap_xuan_iso"]).astimezone(timezone(timedelta(hours=7))).strftime("%d/%m/%Y %H:%M")
+        gap = r["tet_minus_lap_xuan_days"]
+        gap_txt = f"+{gap} ngày (Lập Xuân trước)" if gap > 0 else f"{gap} ngày"
+        lines.append(f"| {r['year']} | {r_vn} | {r['tet_date']} | {gap_txt} |")
+
+    lines.extend([
+        "",
+        f"Trong 30 ngày Tháng Giêng Đinh Mùi 2027 (`2027-02-06` đến `2027-03-07`), mỗi trong 10 Thiên Can xuất hiện "
+        f"đúng 3 lần ({nc['n_hoang_dao']}/30 ngày Hoàng Đạo, {nc['n_flagged_ky']}/30 ngày có cờ kỵ); "
+        f"kiểm định độc lập giữa ngũ hành ngày và Hoàng Đạo cho χ² = {str(nc['element_vs_hoang_dao_chi2_df4']).replace('.', ',')}, "
+        f"p = {str(nc['element_vs_hoang_dao_p_approx']).replace('.', ',')} (không có bằng chứng hành nào ưu thế hơn).",
+        "",
+        "### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 36 năm (47,22%)",
+        "",
+        f"- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) "
+        f"và 5 → *Cấn* (nữ) khóa cứng **5/9 ({_vn_pct(t27['exact_9_year_cycle_2020_2028']['nam']['tay_pct'])})** "
+        f"dân số thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* "
+        f"(quét {t27['range']}: nam {t27['by_gender']['nam']['tay_tu_count']}/{t27['by_gender']['nam']['n_years']}, "
+        f"nữ {t27['by_gender']['nữ']['tay_tu_count']}/{t27['by_gender']['nữ']['n_years']}).",
+        f"- **Năm Đinh Mùi 2027 (sao {t28['year_center_star']} Cửu Tử nhập Trung Cung, Vận {t28['van']}):** "
+        f"có **{t28['flagged_dirs_count_of_8']}/8** hướng mang cờ cảnh báo ({', '.join(t28['flagged_dirs'])}). "
+        f"Nhóm *Đông Tứ* còn **{t28['dong_tu_clean_cat_of_16']}/16** cặp hướng hợp sạch cờ (3/4 hướng mỗi quái), "
+        f"trong khi *Tây Tứ* chỉ còn **{t28['tay_tu_clean_cat_of_16']}/16** (1/4, duy nhất *Tây Bắc*). "
+        f"Có đúng **{t28['nhi_ngu_giao_gia_2027_count']} lần** *Nhị Ngũ giao gia* (tháng tiết khí 3, 9, 12).",
+        f"- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ đủ {t29['cycle_len_lcm_9_12']} năm "
+        f"({t29['years']}), mọi năm đều có từ **{t29['min_flagged_of_8']}/8 đến {t29['max_flagged_of_8']}/8** hướng mang cờ cảnh báo "
+        f"(trung bình **{str(round(t29['mean_flagged_of_8'], 2)).replace('.', ',')}/8 = {_vn_pct(t29['mean_flagged_pct'])}**). "
+        f"Không có năm nào sạch cả 8/8 hướng — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.",
+        "",
+        "### 7.3. Thần Số Học năm 2027 (Số Chủ 11/2) & phân bố nền 1900–2050",
+        "",
+        f"- **Năm thế giới 2027 (2 + 0 + 2 + 7 = 11):** Nếu giữ Số Chủ 11/22/33 ở bước cuối năm cá nhân, có "
+        f"**{ts27['hidden_master_count_366']}/{ts27['n_month_day_combos']} ({_vn_pct(ts27['hidden_master_pct_366'])})** "
+        f"tổ hợp ngày–tháng sinh (gồm {ts27_bd['11']} ngày 11, {ts27_bd['22']} ngày 22, {ts27_bd['33']} ngày 33) đạt Số Chủ thay vì số đơn "
+        f"(trên thế kỷ 1900–1999: {_vn_int(ts27['century_1900_1999_hidden_master_count'])}/{_vn_int(ts27['century_1900_1999_n'])} = "
+        f"{_vn_pct(ts27['century_1900_1999_hidden_master_pct'])}).",
+        f"- **Đối sánh 3 công thức Đường Đời trên {_vn_int(d12['n_days'])} ngày ({d12['range']}):** "
+        f"số đơn 1..9 **lệch {t30['diff_single_digit_mod9_count']}/{_vn_int(d12['n_days'])} (0,00%)** do đồng dư mô-đun 9; "
+        f"toàn bộ **{_vn_pct(t30['diff_any_pct'])}** khác biệt giữa chuẩn *Decoz cách A* và 2 cách tính tắt đều do Số Chủ 11/22/33 "
+        f"(cộng ngang đổi 6 thành 33 ở {_vn_int(t30['decoz_vs_digit_string_top_pairs']['6 vs 33'])} ngày so với "
+        f"{t30['decoz_vs_digit_string_top_pairs']['33 vs 6']} ngày chiều ngược lại).",
+        f"- **Chống ảo giác hiếm-giả:** *Bài học kèm* (13/14/16/19) theo *Decoz cách A* xuất hiện ở "
+        f"**{_vn_pct(t30['karmic_decoz_any_pct'])}** ({_vn_int(t30['karmic_decoz_any_count'])}/{_vn_int(d12['n_days'])}) ngày sinh; "
+        f"*Thử thách chính* số 1 chiếm **{_vn_pct(c3['1']['pct'])}**, nhóm 0/1/2 chiếm **{_vn_pct(c3_012_pct)}**, còn số 8 chỉ **{_vn_pct(c3['8']['pct'])}**.",
+        "",
+    ])
+    return lines
+
+
 def main() -> int:
     base, appendix = _split_base_and_appendix()
     full_parts = [base, ""]
@@ -367,6 +457,7 @@ def main() -> int:
     full_parts.extend(_build_60_hoa_giap_xong_dat_table())
     full_parts.extend(_build_bat_trach_phi_tinh_table())
     full_parts.extend(_build_ky_mon_da_ty_section())
+    full_parts.extend(_build_2027_empirical_part7_section())
     if appendix:
         full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
@@ -376,7 +467,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi & tra nhanh 1964–2023 + Phần 6 Kỳ Môn hai phái & giờ Dạ Tý + PDF v1.0 A4)"
+        "6/6 (Cẩm nang 30 ngày Giêng 2027 + bảng 60/60 tuổi xông đất + 8 Cung Phi 1964–2023 + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân, Phi Tinh 36 năm & Thần Số 11/2 + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
