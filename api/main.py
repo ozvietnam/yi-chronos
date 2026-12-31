@@ -5186,9 +5186,13 @@ def yi_lexicon_restored_download(corpus_id: int, fmt: str = "md"):
         target = root / "content.md"
         if not target.exists():
             return JSONResponse(status_code=404, content={"status": "error", "message": "content.md missing"})
+        import re as _re
+        safe_slug = _re.sub(r"[^A-Za-z0-9._-]+", "_", (manifest.book_slug or "book")).strip("._-")[:64] or "book"
         return FileResponse(
-            str(target), media_type="text/markdown",
-            filename=f"{manifest.book_slug}.md",
+            str(target),
+            media_type="text/markdown",
+            filename=f"{safe_slug}.md",
+            headers={"X-Content-Type-Options": "nosniff"},
         )
     return JSONResponse(
         status_code=400, content={"status": "error", "message": f"unsupported fmt: {fmt}"}
@@ -8588,18 +8592,20 @@ def yi_user_publication_file(pub_id: int, fmt: str, request: Request):
         raise HTTPException(404, f"Format '{fmt}' not available. Available: {list(formats.keys())}")
     file_path = PROJECT_ROOT / pub["file_dir"] / formats[fmt]
     if not file_path.exists():
-        raise HTTPException(404, f"File missing on disk: {file_path}")
+        raise HTTPException(404, "File missing on disk")
     mime_map = {
         "pdf": "application/pdf",
         "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         "md": "text/markdown; charset=utf-8",
         "json": "application/json",
     }
-    safe_title = pub["title"].replace(" ", "_").replace("—", "-")
+    import re as _re
+    safe_title = _re.sub(r"[^A-Za-z0-9._-]+", "_", (pub.get("title") or "publication").replace("—", "-")).strip("._-")[:64] or "publication"
     return FileResponse(
         str(file_path),
         media_type=mime_map.get(fmt, "application/octet-stream"),
         filename=f"{safe_title}.{fmt}",
+        headers={"X-Content-Type-Options": "nosniff"},
     )
 
 
@@ -8684,11 +8690,13 @@ def yi_share_resolve(token: str):
     if not file_path.exists():
         return JSONResponse({"status": "error", "message": "File không tồn tại"}, status_code=404)
     mime_map = {"pdf": "application/pdf", "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
-    safe_title = (info["title"] or "shared").replace(" ", "_").replace("—", "-")
+    import re as _re
+    safe_title = _re.sub(r"[^A-Za-z0-9._-]+", "_", (info["title"] or "shared").replace("—", "-")).strip("._-")[:64] or "shared"
     return FileResponse(
         str(file_path),
         media_type=mime_map[fmt],
         filename=f"{safe_title}.{fmt}",
+        headers={"X-Content-Type-Options": "nosniff"},
     )
 
 
