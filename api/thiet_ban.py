@@ -33,8 +33,9 @@ def thiet_ban_lap_so(req: LapSoRequest) -> dict:
     try:
         ban_menh = lap_thiet_ban_so(req.birth_datetime_local, req.gender, req.timezone)
         luu_nien = luu_nien_chain(req.birth_datetime_local, req.gender, req.max_age, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi lập số: {e}")
+    except Exception:
+        logger.exception("Lỗi lập số Thiết Bản")
+        raise HTTPException(status_code=400, detail="Không thể lập số Thiết Bản, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": METHOD_ID, "source": SOURCE_REF,
             "ban_menh": ban_menh, "luu_nien": luu_nien}
 
@@ -55,8 +56,9 @@ def thiet_ban_kao_khac(req: KaoKhacRequest) -> dict:
     from engine.thiet_ban.kao_khac import kao_khac_from_birth
     try:
         r = kao_khac_from_birth(req.birth_datetime_local, req.cha_chi, req.me_chi, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 考刻: {e}")
+    except Exception:
+        logger.exception("Lỗi khảo khắc Thiết Bản")
+        raise HTTPException(status_code=400, detail="Không thể khảo khắc, vui lòng kiểm tra ngày giờ sinh, múi giờ và chi cha mẹ.")
     return {"status": "ok", "method": "考时定刻·乾坤流度数法", "source": SOURCE_REF, **r}
 
 
@@ -72,8 +74,9 @@ def thiet_ban_bat_quai_gia_tac(req: BirthOnlyRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import bat_quai_gia_tac
     try:
         r = bat_quai_gia_tac(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 八卦加则: {e}")
+    except Exception:
+        logger.exception("Lỗi Bát Quái Gia Tắc")
+        raise HTTPException(status_code=400, detail="Không thể tính Bát Quái Gia Tắc, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "八卦加则法", "source": SOURCE_REF, **r}
 
 
@@ -83,8 +86,9 @@ def thiet_ban_dai_van(req: LapSoRequest) -> dict:
     from engine.thiet_ban.van_nien import dai_van_thu_so
     try:
         r = dai_van_thu_so(req.birth_datetime_local, req.gender, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 大运取数: {e}")
+    except Exception:
+        logger.exception("Lỗi Đại Vận Thủ Số")
+        raise HTTPException(status_code=400, detail="Không thể tính Đại Vận Thủ Số, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "大运取数法", "source": SOURCE_REF, **r}
 
 
@@ -101,8 +105,9 @@ def thiet_ban_luu_nien_so(req: LuuNienSoRequest) -> dict:
     from engine.thiet_ban.van_nien import luu_nien_thu_so
     try:
         r = luu_nien_thu_so(req.birth_datetime_local, req.from_age, req.to_age, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 流年取数: {e}")
+    except Exception:
+        logger.exception("Lỗi Lưu Niên Thủ Số")
+        raise HTTPException(status_code=400, detail="Không thể tính Lưu Niên Thủ Số, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "流年取数法", "source": SOURCE_REF, **r}
 
 
@@ -144,8 +149,9 @@ def thiet_ban_truoc_sau(req: BirthOnlyRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import truoc_sau_que
     try:
         r = truoc_sau_que(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 前后卦: {e}")
+    except Exception:
+        logger.exception("Lỗi Tiền Hậu Quái")
+        raise HTTPException(status_code=400, detail="Không thể tính Tiền Hậu Quái, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "前后卦取数法", "source": SOURCE_REF, **r}
 
 
@@ -156,8 +162,9 @@ def thiet_ban_tien_hau_thien(req: LapSoRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import tien_hau_thien_gia_tac
     try:
         r = tien_hau_thien_gia_tac(req.birth_datetime_local, req.gender, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 先后天卦: {e}")
+    except Exception:
+        logger.exception("Lỗi Tiên Hậu Thiên Quái")
+        raise HTTPException(status_code=400, detail="Không thể tính Tiên Hậu Thiên Quái, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "先后天卦八卦加则法", "source": SOURCE_REF, **r}
 
 
@@ -168,8 +175,9 @@ def thiet_ban_luc_hao_can_chi(req: LapSoRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import luc_hao_can_chi_thu_so
     try:
         r = luc_hao_can_chi_thu_so(req.birth_datetime_local, req.gender, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 六爻干支和数: {e}")
+    except Exception:
+        logger.exception("Lỗi Lục Hào Can Chi Hòa Số")
+        raise HTTPException(status_code=400, detail="Không thể tính Lục Hào Can Chi Hòa Số, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "六爻干支和数法", "source": SOURCE_REF, **r}
 
 
@@ -180,8 +188,9 @@ def thiet_ban_tien_hau_thu_so(req: LapSoRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import tien_hau_thien_thu_so
     try:
         r = tien_hau_thien_thu_so(req.birth_datetime_local, req.gender, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 先后天卦取数: {e}")
+    except Exception:
+        logger.exception("Lỗi Tiên Hậu Thiên Thủ Số")
+        raise HTTPException(status_code=400, detail="Không thể tính Tiên Hậu Thiên Thủ Số, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "先后天卦取数法", "source": SOURCE_REF, **r}
 
 
@@ -191,8 +200,9 @@ def thiet_ban_nhat_chu(req: BirthOnlyRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import nhat_chu_hoa_que
     try:
         r = nhat_chu_hoa_que(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 日主化卦: {e}")
+    except Exception:
+        logger.exception("Lỗi Nhật Chủ Hóa Quái")
+        raise HTTPException(status_code=400, detail="Không thể tính Nhật Chủ Hóa Quái, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "日主化卦取数法", "source": SOURCE_REF, **r}
 
 
@@ -202,8 +212,9 @@ def thiet_ban_thap_nhi_tich(req: BirthOnlyRequest) -> dict:
     from engine.thiet_ban.bat_quai_gia_tac import thap_nhi_tich_hoa_que
     try:
         r = thap_nhi_tich_hoa_que(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 十二辟卦: {e}")
+    except Exception:
+        logger.exception("Lỗi Thập Nhị Tích Quái")
+        raise HTTPException(status_code=400, detail="Không thể tính Thập Nhị Tích Quái, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "十二辟卦化卦取数", "source": SOURCE_REF, **r}
 
 
@@ -213,8 +224,9 @@ def thiet_ban_quai_trung(req: BirthOnlyRequest) -> dict:
     from engine.thiet_ban.bat_quai_lan import quai_trung_thu_so
     try:
         rows = quai_trung_thu_so(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 卦中取数: {e}")
+    except Exception:
+        logger.exception("Lỗi Quái Trung Thủ Số")
+        raise HTTPException(status_code=400, detail="Không thể tính Quái Trung Thủ Số, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "卦中取数法 (太玄)", "source": SOURCE_REF, "dieu_van": rows}
 
 
@@ -232,8 +244,9 @@ def thiet_ban_nguyen_hoi(req: NguyenHoiRequest) -> dict:
     from engine.thiet_ban.nguyen_hoi_van_the import nguyen_hoi_van_the
     try:
         r = nguyen_hoi_van_the(req.birth_datetime_local, req.timezone)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi 元会运世: {e}")
+    except Exception:
+        logger.exception("Lỗi Nguyên Hội Vận Thế")
+        raise HTTPException(status_code=400, detail="Không thể tính Nguyên Hội Vận Thế, vui lòng kiểm tra ngày giờ sinh và múi giờ.")
     return {"status": "ok", "method": "元会运世法(一)", "source": SOURCE_REF, **r}
 
 
