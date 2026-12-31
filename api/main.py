@@ -4883,7 +4883,7 @@ def _load_book_manifest(corpus_id: int):
         return c, None
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_overview(corpus_id: int) -> dict:
     """Manifest summary for a restored book: TOC, page count, wikilink count."""
     corpus, manifest = _load_book_manifest(corpus_id)
@@ -4920,7 +4920,7 @@ def yi_lexicon_restored_overview(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/page/{page_no}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/page/{page_no}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_page(
     corpus_id: int,
     page_no: int,
@@ -4978,7 +4978,7 @@ def yi_lexicon_restored_page(
     return out
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/translation-status")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/translation-status", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_translation_status(corpus_id: int) -> dict:
     """Báo cáo tiến độ dịch sang tiếng Việt: bao nhiêu trang đã có bản dịch."""
     from pathlib import Path as _P
@@ -5006,7 +5006,7 @@ def yi_lexicon_translation_status(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/figure/{figure_id}")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/figure/{figure_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_figure(corpus_id: int, figure_id: str):
     """Serve a restored figure PNG. Returns FileResponse or 404."""
     from fastapi.responses import FileResponse
@@ -5025,7 +5025,7 @@ def yi_lexicon_restored_figure(corpus_id: int, figure_id: str):
     return FileResponse(str(target), media_type="image/png")
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/figures")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/figures", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_figures(corpus_id: int, status: str | None = None) -> dict:
     """Danh sách figures (extracted + detected) trong sách.
 
@@ -5094,7 +5094,7 @@ def yi_lexicon_update_figure(corpus_id: int, figure_id: str,
     }}
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/hashtags")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/hashtags", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_hashtags(corpus_id: int) -> dict:
     """Aggregated hashtag cloud: tag → list of pages mentioning it."""
     _, manifest = _load_book_manifest(corpus_id)
@@ -5110,7 +5110,7 @@ def yi_lexicon_restored_hashtags(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/persons")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/persons", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_persons(corpus_id: int) -> dict:
     """Aggregated NER: persons mentioned → pages."""
     _, manifest = _load_book_manifest(corpus_id)
@@ -5126,7 +5126,7 @@ def yi_lexicon_restored_persons(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/search")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/search", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_search(
     corpus_id: int,
     hashtag: str | None = None,
@@ -5180,7 +5180,7 @@ def yi_lexicon_restored_search(
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/wikilinks")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/wikilinks", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_wikilinks(corpus_id: int) -> dict:
     """All wikilinks in this book + page anchors. Powers 'concept → trang' navigation."""
     corpus, manifest = _load_book_manifest(corpus_id)
@@ -5622,13 +5622,25 @@ def yi_wiki_glossary_tuvi_full() -> dict:
 
 
 @app.get("/api/yi-wiki/search")
-def yi_wiki_search(q: str, limit: int = 20) -> dict:
+def yi_wiki_search(q: str, request: Request, response: Response, limit: int = 20) -> dict:
     """Full-text search wiki concepts + passages (FTS5 bm25 — #18 Phase 1).
 
-    Upgrades the old LIKE substring search to ranked FTS5, and surfaces matching
-    `passages` (intact text excerpts from restored books) which were previously a
-    'dead corpus' — never returned by any retrieval path.
+    Upgrades the old LIKE substring search to ranked FTS5. Raw `passages` excerpts
+    from `wiki.sqlite3` include non-public-domain reference books, so they are
+    restricted strictly to `role == "owner"` (fail-closed) while glossary concepts
+    remain publicly searchable.
     """
+    response.headers["Vary"] = "Cookie, Authorization, X-Session-Token"
+    is_owner = False
+    try:
+        from api.auth import get_current_user
+        user = get_current_user(request)
+        is_owner = isinstance(user, dict) and user.get("role") == "owner"
+    except Exception:  # noqa: BLE001
+        is_owner = False
+    if is_owner:
+        response.headers["Cache-Control"] = "private, no-store"
+
     q = (q or "").strip()
     if len(q) < 2:
         return {"status": "ok", "results": [], "passages": [], "count": 0,
@@ -5637,8 +5649,8 @@ def yi_wiki_search(q: str, limit: int = 20) -> dict:
         from engine.yi_wiki.store import filter_public_concepts, get_store
         store = get_store()
         concepts = filter_public_concepts(store.search_concepts(q, limit=limit))
-        # Hybrid (FTS5 + vector RRF) where an embedder is available; FTS5-only otherwise.
-        passages = store.search_passages_hybrid(q, limit=6)
+        # Chỉ chủ trang mới nhận nguyên văn passages từ wiki.sqlite3 (tránh rò sách ngoài PD).
+        passages = store.search_passages_hybrid(q, limit=6) if is_owner else []
     except Exception:  # noqa: BLE001
         logger.exception("yi_wiki_search failed")
         return {"status": "error", "message": "Không thể tra cứu từ điển lúc này. Vui lòng thử lại sau."}
