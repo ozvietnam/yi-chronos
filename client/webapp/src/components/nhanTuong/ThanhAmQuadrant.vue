@@ -96,6 +96,34 @@ const activeId = computed(() => {
 
 const activeQuadrant = computed(() => QUADRANTS[activeId.value]);
 
+// Minh họa đường sóng liên tục (hòa thanh) hay ngắt nhịp (gắt/mỏng hơi) theo Helmholtz (1895, Phần II)
+// và Nhạc Ký — thuần mô phỏng minh họa trên trình duyệt, không thu âm hay lưu dữ liệu.
+const wavePath = computed(() => {
+  const amp = 4 + (localThanh.value / 100) * 12;
+  const smoothness = localAm.value / 100; // 1 = êm liên tục, 0 = gắt xung nhịp
+  const ripple = (1 - smoothness) * 0.45;
+  const steps = 64;
+  const pts = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const x = +(8 + t * 304).toFixed(1);
+    // Đuôi âm thu gọn dần mượt mà khi điểm Âm cao; vấp nhịp rõ hơn khi điểm Âm thấp.
+    const env = Math.sin(Math.PI * t) * (0.55 + 0.45 * smoothness * (1 - 0.35 * t));
+    const core = Math.sin(t * Math.PI * 10);
+    const beat = Math.sin(t * Math.PI * 26) * ripple;
+    const y = +(23 - (core + beat) * amp * env).toFixed(1);
+    pts.push(`${i === 0 ? "M" : "L"}${x},${y}`);
+  }
+  return pts.join(" ");
+});
+
+const waveCaption = computed(() => {
+  if (localAm.value >= SPLIT_AM) {
+    return "Dòng dao động liền mạch, đuôi câu thu êm — tương đồng mô tả hòa thanh (Helmholtz, 1895) và âm hòa (Nhạc Ký).";
+  }
+  return "Nhịp dao động gắt và hụt nhanh hơn — nhắc nhả chậm nửa nhịp, uống nước ấm và thả lỏng hàm trước câu mới.";
+});
+
 // Hệ tọa độ SVG: khung vẽ plot x=[46..306] (rộng 260), y=[18..178] (cao 160).
 const PLOT_X = 46;
 const PLOT_Y = 18;
@@ -211,6 +239,20 @@ function applyPreset(preset) {
           aria-label="Điều chỉnh điểm Âm từ 0 đến 100"
         />
       </label>
+    </div>
+
+    <div class="taq-wave-box" role="img" :aria-label="`Đường sóng minh họa cho Thanh ${localThanh} và Âm ${localAm}`">
+      <div class="taq-wave-head">
+        <span>Minh họa độ liền mạch · Helmholtz (1895) × Nhạc Ký</span>
+        <span class="taq-wave-tag" :class="localAm >= SPLIT_AM ? 'is-smooth' : 'is-pulse'">
+          {{ localAm >= SPLIT_AM ? "Dòng êm" : "Nhịp gắt" }}
+        </span>
+      </div>
+      <svg class="taq-wave-svg" viewBox="0 0 320 46" width="100%" height="46" aria-hidden="true">
+        <line x1="8" y1="23" x2="312" y2="23" class="taq-wave-axis" />
+        <path :d="wavePath" class="taq-wave-path" :class="localAm >= SPLIT_AM ? 'is-smooth' : 'is-pulse'" />
+      </svg>
+      <p class="taq-wave-cap">{{ waveCaption }}</p>
     </div>
 
     <div class="taq-reading">
@@ -412,6 +454,56 @@ function applyPreset(preset) {
 }
 .taq-classic {
   color: var(--read-text-dim, #bfa98b);
+}
+.taq-wave-box {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.taq-wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.69rem;
+  color: var(--read-text-dim, #bfa98b);
+}
+.taq-wave-tag {
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: var(--read-jade, #6fa388);
+}
+.taq-wave-tag.is-pulse {
+  color: var(--read-vermilion-text, #f27e68);
+}
+.taq-wave-svg {
+  display: block;
+}
+.taq-wave-axis {
+  stroke: var(--read-border, rgba(232, 190, 90, 0.21));
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.taq-wave-path {
+  fill: none;
+  stroke: var(--read-jade, #6fa388);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.taq-wave-path.is-pulse {
+  stroke: var(--read-vermilion-text, #f27e68);
+}
+.taq-wave-cap {
+  margin: 0;
+  font-size: 0.69rem;
+  line-height: 1.35;
+  color: var(--read-text-soft, #e0d2bc);
 }
 .taq-foot {
   margin: 0;
