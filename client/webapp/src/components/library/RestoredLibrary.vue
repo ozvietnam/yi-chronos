@@ -472,8 +472,12 @@ watch(search, () => {
           <h4>{{ cat }}</h4>
           <ul>
             <li v-for="b in books_in_cat" :key="b.book_id"
+                role="button"
+                tabindex="0"
                 :class="{ active: selectedBookId === b.book_id }"
-                @click="openBook(b.book_id)">
+                @click="openBook(b.book_id)"
+                @keydown.enter.prevent="openBook(b.book_id)"
+                @keydown.space.prevent="openBook(b.book_id)">
               <div class="book-title">{{ b.title }}</div>
               <small v-if="b.author || b.title_orig" class="book-submeta">
                 {{ [b.title_orig, b.author].filter(Boolean).join(" · ") }}
@@ -489,7 +493,7 @@ watch(search, () => {
       </aside>
 
       <!-- Khung đọc sách -->
-      <main ref="mainRef" class="rlib-main reading-pane">
+      <section ref="mainRef" class="rlib-main reading-pane" aria-label="Nội dung sách">
         <div v-if="!selectedBookId" class="empty-state">
           ← Chọn 1 sách bên trái để bắt đầu đọc
         </div>
@@ -556,7 +560,7 @@ watch(search, () => {
             <button @click="nextChunk" :disabled="chunkIdx === totalChunks - 1">Sau →</button>
           </div>
         </div>
-      </main>
+      </section>
     </div>
   </div>
 </template>

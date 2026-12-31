@@ -634,3 +634,45 @@ def test_312_redteam_paths_and_sync_auth(monkeypatch) -> None:
         cits = tht_mod._pull_citations("tu_vi", {}, limit=3)
     assert len(cits) == 1
     assert cits[0]["cts_urn"] is None
+
+
+def test_313_auth19_and_cd314_pbc_xuan_cang_filter() -> None:
+    """Ca 313 + CD314-P1-01: 19 tuyến auth/topup/user trả 401 trước 422, lọc sạch PBC/Xuân Cang ở filter_public_concepts."""
+    from unittest.mock import patch
+
+    from engine.yi_wiki.store import filter_public_concepts
+
+    with patch("api.auth.get_current_user", return_value=None):
+        auth_401_probes = (
+            ("POST", "/api/auth/setup-profile", {}),
+            ("POST", "/api/auth/change-password", {}),
+            ("POST", "/api/auth/switch-person", {}),
+            ("POST", "/api/auth/my/persons", {}),
+            ("PATCH", "/api/auth/my/persons/not_an_int", {}),
+            ("DELETE", "/api/auth/my/persons/not_an_int", None),
+            ("POST", "/api/auth/my/castings", {}),
+            ("DELETE", "/api/auth/my/castings/not_an_int", None),
+            ("POST", "/api/auth/my/favorites", {}),
+            ("DELETE", "/api/auth/my/favorites/not_an_int", None),
+            ("POST", "/api/hermes/ask", {}),
+            ("POST", "/api/hermes/council", {}),
+            ("POST", "/api/hermes/council/enqueue", {}),
+            ("GET", "/api/yi-wiki/nhat-ky/get/not_an_int", None),
+            ("GET", "/api/user/publications/not_an_int", None),
+            ("GET", "/api/user/publications/not_an_int/file/pdf", None),
+            ("POST", "/api/user/publications/not_an_int/archive", {}),
+            ("DELETE", "/api/user/publications/shares/not_an_int", None),
+            ("POST", "/api/topup/orders", {}),
+        )
+        for method, path, body in auth_401_probes:
+            r = client.request(method, path, json=body) if body is not None else client.request(method, path)
+            assert r.status_code == 401, f"{method} {path} expected 401 before 422, got {r.status_code}"
+
+    cleaned = filter_public_concepts([
+        {"concept_id": 1, "school": "ha_lac", "canonical_vi": "Quẻ Càn", "short_note": "Cương kiện."},
+        {"concept_id": 9113, "school": "ha_lac", "canonical_vi": "Case study Hà Lạc — Bĩ hào tổng — PBC bình tổng quan Thái-Bĩ", "short_note": "_Nguồn: Xuân Cang p.128-129 (PBC tổng quan)_"},
+        {"concept_id": 9070, "school": "ha_lac", "canonical_vi": "Quẻ Hà Lạc — Bác", "short_note": "**PBC bình quẻ Bác**"},
+        {"concept_id": 9140, "school": "ha-lac-xuan-cang", "canonical_vi": "Case study Phần Ba — Tản Đà", "short_note": "Nội dung."},
+        {"concept_id": 9999, "school": "tu_vi", "canonical_vi": "Bí danh", "aliases": '["Xuân Cang chú"]', "short_note": "Bình thường."},
+    ])
+    assert [c["concept_id"] for c in cleaned] == [1]
