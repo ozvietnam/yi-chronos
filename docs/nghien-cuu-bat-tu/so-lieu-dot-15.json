@@ -1,0 +1,297 @@
+{
+  "dot": 15,
+  "scope": "51 kỳ Lập Xuân (2000–2050) qua 6 mốc kinh độ VN & độ dài 4 mùa Kepler (50 chu kỳ)",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn36_lap_xuan_51y": {
+    "range": "2000–2050",
+    "n_years": 51,
+    "lap_xuan_before_tet_count": 25,
+    "lap_xuan_before_tet_pct": 49.02,
+    "lap_xuan_same_day_tet_count": 1,
+    "lap_xuan_after_tet_count": 25,
+    "lap_xuan_after_tet_pct": 49.02,
+    "tet_minus_lap_xuan_days_min": -13,
+    "tet_minus_lap_xuan_days_max": 15,
+    "any_site_chi_flip_years_count": 11,
+    "any_site_chi_flip_years": [
+      2003,
+      2013,
+      2014,
+      2015,
+      2025,
+      2026,
+      2036,
+      2037,
+      2038,
+      2047,
+      2048
+    ],
+    "noaa_vs_repo_chi_flip_count": 2,
+    "noaa_vs_repo_chi_flips": [
+      {
+        "year": 2004,
+        "site": "Phú Yên",
+        "civil": "2004-02-04 18:56:12",
+        "off_repo": 3,
+        "off_noaa": 4,
+        "chi_repo": "Dậu",
+        "chi_noaa": "Tuất"
+      },
+      {
+        "year": 2025,
+        "site": "Hà Nội",
+        "civil": "2025-02-03 21:10:13",
+        "off_repo": -11,
+        "off_noaa": -10,
+        "chi_repo": "Tuất",
+        "chi_noaa": "Hợi"
+      }
+    ],
+    "sites": [
+      {
+        "key": "dien_bien",
+        "label": "Điện Biên",
+        "longitude_e": 103.02,
+        "chi_flip_count": 10,
+        "chi_flip_pct": 19.61,
+        "chi_flip_years": [
+          2003,
+          2013,
+          2014,
+          2025,
+          2026,
+          2036,
+          2037,
+          2038,
+          2047,
+          2048
+        ],
+        "day_flip_count": 1,
+        "day_flip_years": [
+          2042
+        ],
+        "examples": [
+          {
+            "year": 2003,
+            "civil": "2003-02-04 13:05:19",
+            "tst": "2003-02-04 12:43:19",
+            "civil_chi": "Mùi",
+            "tst_chi": "Ngọ",
+            "offset_min": -22
+          },
+          {
+            "year": 2013,
+            "civil": "2013-02-03 23:13:24",
+            "tst": "2013-02-03 22:51:24",
+            "civil_chi": "Tý",
+            "tst_chi": "Hợi",
+            "offset_min": -22
+          },
+          {
+            "year": 2014,
+            "civil": "2014-02-04 05:03:15",
+            "tst": "2014-02-04 04:41:15",
+            "civil_chi": "Mão",
+            "tst_chi": "Dần",
+            "offset_min": -22
+          }
+        ]
+      },
+      {
+        "key": "meridian_105",
+        "label": "105°E",
+        "longitude_e": 105.0,
+        "chi_flip_count": 8,
+        "chi_flip_pct": 15.69,
+        "chi_flip_years": [
+          2003,
+          2013,
+          2014,
+          2025,
+          2026,
+          2037,
+          2038,
+          2048
+        ],
+        "day_flip_count": 1,
+        "day_flip_years": [
+          2042
+        ],
+        "examples": [
+          {
+            "year": 2003,
+            "civil": "2003-02-04 13:05:19",
+            "tst": "2003-02-04 12:51:19",
+            "civil_chi": "Mùi",
+            "tst_chi": "Ngọ",
+            "offset_min": -14
+          },
+          {
+            "year": 2013,
+            "civil": "2013-02-03 23:13:24",
+            "tst": "2013-02-03 22:59:24",
+            "civil_chi": "Tý",
+            "tst_chi": "Hợi",
+            "offset_min": -14
+          },
+          {
+            "year": 2014,
+            "civil": "2014-02-04 05:03:15",
+            "tst": "2014-02-04 04:49:15",
+            "civil_chi": "Mão",
+            "tst_chi": "Dần",
+            "offset_min": -14
+          }
+        ]
+      },
+      {
+        "key": "ha_noi",
+        "label": "Hà Nội",
+        "longitude_e": 105.85,
+        "chi_flip_count": 6,
+        "chi_flip_pct": 11.76,
+        "chi_flip_years": [
+          2003,
+          2014,
+          2025,
+          2026,
+          2038,
+          2048
+        ],
+        "day_flip_count": 0,
+        "day_flip_years": [],
+        "examples": [
+          {
+            "year": 2003,
+            "civil": "2003-02-04 13:05:19",
+            "tst": "2003-02-04 12:54:19",
+            "civil_chi": "Mùi",
+            "tst_chi": "Ngọ",
+            "offset_min": -11
+          },
+          {
+            "year": 2014,
+            "civil": "2014-02-04 05:03:15",
+            "tst": "2014-02-04 04:52:15",
+            "civil_chi": "Mão",
+            "tst_chi": "Dần",
+            "offset_min": -11
+          },
+          {
+            "year": 2025,
+            "civil": "2025-02-03 21:10:13",
+            "tst": "2025-02-03 20:59:13",
+            "civil_chi": "Hợi",
+            "tst_chi": "Tuất",
+            "offset_min": -11
+          }
+        ]
+      },
+      {
+        "key": "tp_hcm",
+        "label": "TP.HCM",
+        "longitude_e": 106.7,
+        "chi_flip_count": 5,
+        "chi_flip_pct": 9.8,
+        "chi_flip_years": [
+          2003,
+          2014,
+          2026,
+          2038,
+          2048
+        ],
+        "day_flip_count": 0,
+        "day_flip_years": [],
+        "examples": [
+          {
+            "year": 2003,
+            "civil": "2003-02-04 13:05:19",
+            "tst": "2003-02-04 12:58:19",
+            "civil_chi": "Mùi",
+            "tst_chi": "Ngọ",
+            "offset_min": -7
+          },
+          {
+            "year": 2014,
+            "civil": "2014-02-04 05:03:15",
+            "tst": "2014-02-04 04:56:15",
+            "civil_chi": "Mão",
+            "tst_chi": "Dần",
+            "offset_min": -7
+          },
+          {
+            "year": 2026,
+            "civil": "2026-02-04 03:01:51",
+            "tst": "2026-02-04 02:54:51",
+            "civil_chi": "Dần",
+            "tst_chi": "Sửu",
+            "offset_min": -7
+          }
+        ]
+      },
+      {
+        "key": "da_nang",
+        "label": "Đà Nẵng",
+        "longitude_e": 108.22,
+        "chi_flip_count": 0,
+        "chi_flip_pct": 0.0,
+        "chi_flip_years": [],
+        "day_flip_count": 0,
+        "day_flip_years": [],
+        "examples": []
+      },
+      {
+        "key": "phu_yen",
+        "label": "Phú Yên",
+        "longitude_e": 109.3,
+        "chi_flip_count": 1,
+        "chi_flip_pct": 1.96,
+        "chi_flip_years": [
+          2015
+        ],
+        "day_flip_count": 0,
+        "day_flip_years": [],
+        "examples": [
+          {
+            "year": 2015,
+            "civil": "2015-02-04 10:58:26",
+            "tst": "2015-02-04 11:01:26",
+            "civil_chi": "Tỵ",
+            "tst_chi": "Ngọ",
+            "offset_min": 3
+          }
+        ]
+      }
+    ]
+  },
+  "tn37_four_seasons_kepler": {
+    "range": "2000–2049",
+    "n_cycles": 50,
+    "seasons": {
+      "xuan": {
+        "mean_days": 90.6554,
+        "min_days": 90.6317,
+        "max_days": 90.6778
+      },
+      "ha": {
+        "mean_days": 94.0025,
+        "min_days": 93.9898,
+        "max_days": 94.0119
+      },
+      "thu": {
+        "mean_days": 91.9242,
+        "min_days": 91.9021,
+        "max_days": 91.9455
+      },
+      "dong": {
+        "mean_days": 88.6605,
+        "min_days": 88.6503,
+        "max_days": 88.6704
+      }
+    },
+    "mean_tropical_year_days": 365.2425,
+    "summer_minus_winter_days": 5.342,
+    "summer_longer_than_winter_pct": 6.03
+  }
+}
