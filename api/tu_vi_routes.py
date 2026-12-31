@@ -957,13 +957,52 @@ def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
     return {"status": "ok", "archetype": a}
 
 
+_Q4_DROP_KEYS = frozenset({
+    "engine_notes",
+    "star_name_reconciliation_2026_06_23",
+    "note_2026_06_23",
+})
+_Q4_PAGE_LINE_RE = re.compile(r"\s*\((?:Q4\s+)?p\d{3,4}(?:[-–]p\d{3,4})?(?:\s+r\d{3}(?:[-–][lr]\d{3})?)?\)", re.IGNORECASE)
+_Q4_SOURCE_LABEL = "Tử Vi Đẩu Số Toàn Thư — Quyển 4"
+_Q4_WARNING_CONVENTION_VI = (
+    "Lưu ý học thuật: Chiếu Đởm Kinh dùng quy ước âm – dương đảo so với chính thống "
+    "(Giáp, Bính, Mậu, Canh, Nhâm là ÂM; trong khi chính thống coi là DƯƠNG)."
+)
+
+
+def _sanitize_q4_public(obj):
+    """Làm sạch nhật ký nhập liệu/mã trang/khóa đối soát nội bộ khỏi các tuyến công khai /api/tu-vi/q4/*."""
+    if isinstance(obj, list):
+        return [_sanitize_q4_public(v) for v in obj]
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k in _Q4_DROP_KEYS or k.startswith("note_2026_"):
+                continue
+            if k in ("source", "source_ref") and isinstance(v, str):
+                out[k] = _Q4_SOURCE_LABEL
+            elif k == "warning_convention" and isinstance(v, str):
+                out[k] = _Q4_WARNING_CONVENTION_VI
+            elif k == "source_book" and isinstance(v, str):
+                out[k] = v.replace("trong Q4", "trong Quyển 4")
+            elif isinstance(v, str):
+                s = _Q4_PAGE_LINE_RE.sub("", v)
+                s = s.replace("Mismatch (", "Lệch cực (")
+                s = s.replace("— psych safety alert", "").strip()
+                out[k] = s
+            else:
+                out[k] = _sanitize_q4_public(v)
+        return out
+    return obj
+
+
 @router.get("/q4/chieu-dom-kinh-phi-tinh")
 def yi_tuvi_chieu_dom_phi_tinh() -> dict:
     """Cấu trúc 18 Phi Tinh (Chiếu Đởm Kinh — góc nhìn khác dòng chính thống)."""
     import json
     from pathlib import Path
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_18_phi_tinh.json"
-    return {"status": "ok", **json.loads(p.read_text())}
+    return _sanitize_q4_public({"status": "ok", **json.loads(p.read_text())})
 
 
 @router.post("/q4/chieu-dom-kinh/cast")
@@ -1290,7 +1329,7 @@ def yi_tuvi_cdk_eval_cach_cuc(req: _AnalyzeRequest, request: Request) -> dict:
         lunar_month=thang_an_sao(int(m_str), int(_d), chronos.almanac.lunar_is_leap_month),
         hour_branch=hour_branch, gender=person.gender,
     )
-    return evaluate_cdk_cach_cuc(chart, hour_branch)
+    return _sanitize_q4_public(evaluate_cdk_cach_cuc(chart, hour_branch))
 
 
 @router.post("/q4/cdk/luan-luu-nien")
@@ -1364,7 +1403,7 @@ def yi_tuvi_nhap_cot_tien() -> dict:
     import json
     from pathlib import Path
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/nhap_cot_tien_kinh_tong_doan.json"
-    return {"status": "ok", **json.loads(p.read_text())}
+    return _sanitize_q4_public({"status": "ok", **json.loads(p.read_text())})
 
 
 @router.get("/q4/chieu-dom-kinh-cach-cuc")
@@ -1373,7 +1412,7 @@ def yi_tuvi_chieu_dom_cach_cuc() -> dict:
     import json
     from pathlib import Path
     p = Path(__file__).resolve().parents[1] / "data/tu_vi/chieu_dom_kinh_cach_cuc.json"
-    return {"status": "ok", **json.loads(p.read_text())}
+    return _sanitize_q4_public({"status": "ok", **json.loads(p.read_text())})
 
 def _nguoi_doc_sau(person_key: Optional[str], request: Request, tu_hoa_phai: Optional[str] = None):
     """(tài khoản, hồ sơ đã lưu của chính tài khoản ấy). Bài viết ở nền nên phải gắn với một hồ sơ để còn quay lại tìm."""
