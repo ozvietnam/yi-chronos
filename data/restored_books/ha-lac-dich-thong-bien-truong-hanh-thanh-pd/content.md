@@ -4,7 +4,7 @@
 Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Thư* (*Tử Bộ · Thuật Số Loại · Số Học Chi Thuộc · Tập 804*): trọn bộ **40 quyển Dịch Thông Biến** *(kèm Tứ Khố Đề Yếu Tháng 9 Năm Càn Long 46 — 1781 và Nguyên Tự)* của danh nho **Trương Hành Thành** *(người Lâm Cùng đất Thục đời Nam Tống)* — pho đại từ điển toán học Dịch số giải mã toàn vẹn **14 Tiên Thiên Đồ của Trần Đoàn · Thiệu Ung**.
 
 ## 1. Khảo Đính Tứ Khố Đề Yếu (1781) & Nguyên Tự Về Bức Tranh «14 Đồ – 3 Hệ Số»
-- **Chẩn đoán nguồn truyền thừa & tên sách của Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị:** Trong tập sách *Thất Dịch*, Trương Hành Thành tự mình kể khi ở đất Thục ông nhận được từ nhà một vị quan lại **14 Tiên Thiên Đồ của Thiệu Ung (Khang Tiết)** vốn truyền từ **Trần Đoàn → Mục Tu → Thiệu Ung**. Dù *Lý Tâm Truyện* chê phần tính cân nặng ngũ tạng hơi gò bó và *Chúc Bí* nhận xét vừa có chỗ phát minh rực rỡ vừa có chỗ lan man, các học giả từ *Viên Khu · Tiết Quý Tuyên* công kích mãi vẫn không thể phủ nhận tính hệ thống tự khép kín của nó! Văn Uyên Các đối chiếu bản khắc Tống, bản chép tay nhà **Phí Hoằng** (đề tên *Hoàng Cực Kinh Thế Thông Biến*) và **Vĩnh Lạc Đại Điển** (đề *Dịch Thông Biến*, bản cổ hơn) để phục dựng trọn 40 quyển.
+- **Chẩn đoán nguồn truyền thừa & tên sách của Kỷ Quân · Lục Tích Hùng · Tôn Sĩ Nghị:** Đề Yếu Tứ Khố xếp sách này vào một trong 7 trước tác Dịch (*Thất Dịch*), thuật lại chuyện ông tìm được tại nhà một viên lại bị tịch biên tài sản ở đất Thục **14 Tiên Thiên Đồ của Thiệu Ung (Khang Tiết)** vốn truyền từ **Trần Đoàn → Mục Tu → Thiệu Ung**. Dù *Lý Tâm Truyền* chê phần tính cân nặng ngũ tạng hơi gò bó và *Chúc Bí* nhận xét vừa có chỗ phát minh rực rỡ vừa có chỗ lan man, các học giả từ *Viên Xu · Tiết Quý Tuyên* công kích mãi vẫn không thể phủ nhận tính hệ thống tự khép kín của nó! Văn Uyên Các đối chiếu bản khắc Tống, bản chép tay nhà **Phí Hoằng** (đề tên *Hoàng Cực Kinh Thế Thông Biến*) và **Vĩnh Lạc Đại Điển** (đề *Dịch Thông Biến*, bản cổ hơn) để phục dựng trọn 40 quyển.
 - **Ba cặp đồ cốt tử trong «Nguyên Tự»:** Trương Hành Thành xác nhận toàn bộ học thuyết Thiệu Ung gom vào **Tượng (Giao Thái Đồ)** và **Số (Ký Tế Đồ)**, điều phối qua trung tâm **Quái Khí Đồ**:
 - **Giao Thái Đồ (Số Thiên Vận Hành):** Thể cực ở **129.600** (= 360 × 360), Dụng ở **86.400** (ứng *Nguyên–Hội–Vận–Thế* trong *Quan Vật*, quy về 1 đồ **Tứ Tượng Vận Hành**).
 - **Ký Tế Đồ (Số Vật Biến Hóa):** Thể cực ở **122.880**, Dụng ở **34.048** (ứng *Nhật Nguyệt Tinh Thần · Thủy Hỏa Thổ Thạch · Thanh Âm Luật Lữ*, quy về **8 Đồ Bát Quái Biến Hóa**).
@@ -16,7 +16,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 ## 2. Quyển 1–3 · «Hữu Cực Đồ», «Phân Lưỡng Đồ» & Hệ Thống «Tượng 384 – Vị 576»
 
 ### Năm Đồ Mở Đầu & Sự Phản Biện Nguồn «Long Đồ» Ngụy Tạo (Q.1)
-- **Năm Đồ Nền Tảng Của 14 Tiên Thiên Đồ:** **(1) Hữu Cực Đồ** (tức *Tiên Thiên Đồ*: 128 quẻ / 768 hào gồm Tròn + Vuông); **(2) Phân Lưỡng Đồ** (hai khí mới tách chưa hợp — có Số có Vị nhưng chưa có Quẻ có Hào; tác giả vạch rõ cái gọi là *Long Đồ Trần Đoàn* lưu hành ở đời thực chất đánh tráo đồ chưa hợp *Phân Lưỡng* và đồ đã hợp *Ký Tế* thành ngụy thuyết!); **(3) Giao Thái Đồ** (Càn Khôn giao ở Xuân Phân mở vật vận hành); **(4) Ký Tế Đồ** (Khảm Ly giao qua 4 vị sinh vật); **(5) Quái Nhất Đồ** (256 quẻ × 6 hào = **1.536 hào**, mang linh khí Thái Cực xuống nhân loại!). Kèm chú thích lịch sử của Tứ Khố: nguyên bản Tống tránh húy Tống Cao Tông nên viết chữ **Cấu** thành **Ngộ**, nay hiệu đính trả lại nguyên chữ **Cấu**.
+- **Năm Đồ Nền Tảng Của 14 Tiên Thiên Đồ:** **(1) Hữu Cực Đồ** (tức *Tiên Thiên Đồ*: 128 quẻ / 768 hào gồm Tròn + Vuông); **(2) Phân Lưỡng Đồ** (hai khí mới tách chưa hợp — có Số có Vị nhưng chưa có Quẻ có Hào; tác giả vạch rõ cái gọi là *Long Đồ Trần Đoàn* lưu hành ở đời thực chất đánh tráo đồ chưa hợp *Phân Lưỡng* và đồ đã hợp *Ký Tế* thành ngụy thuyết!); **(3) Giao Thái Đồ** (Càn Khôn giao ở Xuân Phân mở vật vận hành); **(4) Ký Tế Đồ** (Khảm Ly giao qua 4 vị sinh vật); **(5) Quải Nhất Đồ** (256 quẻ × 6 hào = **1.536 hào**, mang linh khí Thái Cực xuống nhân loại!). Kèm chú thích lịch sử của Tứ Khố: nguyên bản Tống tránh húy Tống Cao Tông nên viết chữ **Cấu** thành **Ngộ**, nay hiệu đính trả lại nguyên chữ **Cấu**.
 
 ### Phân Giải Toán Học Từ 384 Hào Tượng Đồ Đến 576 Số Vị Đồ (Q.1–3)
 | Hạng mục toán số | Giá trị gốc trong *Tượng Đồ* (Hào = Thiên) | Giá trị gốc trong *Vị Đồ* (Số = Địa) | Hệ quả *Điền Số (Khấu Trừ Thời–Vật)* |
@@ -32,7 +32,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 
 ### Đếm Khiếu Cơ Thể Theo Số 7–9 & Cân Lượng Ngũ Tạng (Q.4–7)
 - **Bát Quái Tương Biến Trong Khung Chế Định (Q.4–6):** **Càn Khôn** 7 biến (= 14); **Cấn Đoài** 6 biến (= 12); **Khảm Ly** 5 biến (= 10); **Chấn Tốn** 4 biến (= 8); qua đó giải thích vì sao Mặt Trời dừng ở 7 phần ngày, Mặt Trăng dừng ở 12 tháng, Nhật–Nguyệt hợp 10 ngày Tuần, và Đất dùng 8 phương! Trong *Tiên Thiên Phương Đồ*, 8 Chính Quái bất biến đối chiếu 56 Dụng Quái chia làm hai nửa kinh vĩ giao nhau đúng 8 tầng biến.
-- **Cận Thủ Chư Thân Số (Q.7 — Nguồn Nhận Xét Của Tứ Khố Đề Yếu):** Tác giả khảo 9 khiếu theo quẻ *Thái* & *Phục / Cấu*: trên đầu có **7 khiếu** (mắt 2, tai 2, mũi 2, miệng 1 — cộng thêm lưỡi 2 ẩn khiếu thành **Thượng 9 khiếu**), dưới thân có **3 khiếu** (cộng rốn *Tề* có hình mà không thông → 13 khiếu Nhuận số, dùng thực **Thượng 7 Hạ 2 = 9** tương ứng 7 Thiên Luật và 2 Biến Địa Lữ). Ông còn tính cân lượng tạng phủ (*Gan 4 cân 4 lượng · Tâm 12 lượng · Tỳ 2 cân 3 lượng · Phế 3 cân 3 lượng · Thận 1 cân 1 lượng*, toàn bộ ngũ tạng lục phủ 160 lượng 5 thù; dạ dày rộng 1 thước 5 tấc, dài 2 thước 6 tấc) và phân **Tâm–Tỳ–Cốt–Tủy** vào Dương Cương trên, **Đởm–Thận–Nhục–Huyết** vào Âm Nhu dưới!
+- **Cận Thủ Chư Thân Số (Q.7 — Nguồn Nhận Xét Của Tứ Khố Đề Yếu):** Tác giả khảo 9 khiếu theo quẻ *Thái* & *Phục / Cấu*: trên đầu có **7 khiếu** (mắt 2, tai 2, mũi 2, miệng 1 — cộng thêm lưỡi 2 ẩn khiếu thành **Thượng 9 khiếu**), dưới thân có **3 khiếu** (cộng rốn *Tề* có hình mà không thông → 13 khiếu Nhuận số, dùng thực **Thượng 7 Hạ 2 = 9** tương ứng 7 Thiên Luật và 2 Biến Địa Lữ). Ông còn tính cân lượng tạng phủ (*Gan 4 cân 4 lượng · Tâm 12 lượng · Tỳ 2 cân 3 lượng · Phế 3 cân 3 lượng · Thận 1 cân 1 lượng*, riêng **Ngũ Tạng** cộng **183 lượng** (*tức một nửa của 366 ngày, ước tròn 180 lượng = 4.392 thù*), còn toàn bộ **Lục Phủ** cộng đúng **160 lượng 5 thù** (*Đởm 3 lượng 3 thù · Vị 46 · Tiểu Trường 46 · Đại Trường 44 · Bàng Quang 9 lượng 2 thù · Giang Môn 12*); dạ dày rộng 1 thước 5 tấc, dài 2 thước 6 tấc) và phân **Tâm–Tỳ–Cốt–Tủy** vào Dương Cương trên, **Đởm–Thận–Nhục–Huyết** vào Âm Nhu dưới!
 
 ### Bốn Bộ Kinh Dịch Trong Lịch Sử & Đối Đầu Toán Học «271 – 49» (Q.8–9)
 - **Tiên Hậu Thiên Dịch Tông Chỉ (Q.8):** Phục Hy vẽ 8 quẻ vốn đủ bốn nghĩa, sau chia thành bốn nhánh: **Hạ (Liên Sơn)** = *Thiên Dịch* (tức **Thái Huyền** của Dương Hùng, khí khởi Tý thấy ở Dần); **Thương (Quy Tàng)** = *Địa Dịch* (tức **Tiềm Hư** của Tư Mã Quang); **Văn Vương (Chu Dịch)** = *Nhân Dịch* (lần đầu có kinh từ); và **Thiệu Ung (Hoàng Cực)** = **Tiên Thiên Dịch** (tổng hợp cả ba!).
@@ -53,7 +53,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 
 ### Hệ Phân Tầng 16 Vị · «Vạn Tượng Vị Nhiên Đồ» & Quái Khí 138.240 (Q.13–16)
 - **Nguyên Hội Vận Thế (Q.11 & Q.13):** Trời dùng 3 tầng (*Nguyên–Hội–Vận*) chừa tầng **Thế** cho Đất hành sự; trong đồ *Vạn Tượng Vị Nhiên*, bốn mốc mở–đóng đóng đúng **Nguyên chi Thế = Tỵ · Hội chi Thế = Thân · Vận chi Thế = Hợi · Thế chi Thế = Dần** (trùng bốn góc *Dần Thân Tỵ Hợi*).
-- **Giải Tích Đồ 256 Quẻ Trong «Quái Khí Đồ» (Q.14–16):** Toàn đồ gồm **256 quẻ = 1.536 hào**, mỗi hào trị **90 năm** (tổng **138.240** = 384 × 360). Khi ứng vào 1 năm 4 mùa: mỗi mùa dùng **60 quẻ chính** (= 240 quẻ → 360 ngày × 4 hào/ngày = 1.440 hào), còn **16 quẻ dư (96 hào)** chia 4 mùa mỗi mùa **4 quẻ = 24 hào** dùng làm **nhuận tại đầu mỗi trong 24 Tiết Khí** (chỉ 144 hào đầu-tiết dùng gối tiếp)!
+- **Giải Tích Đồ 256 Quẻ Trong «Quái Khí Đồ» (Q.14–16):** Toàn đồ gồm **256 quẻ = 1.536 hào**, mỗi hào trị **90 năm** (tổng **138.240** = 384 × 360). Khi ứng vào 1 năm 4 mùa: mỗi mùa dùng **60 quẻ chính** (= 240 quẻ → 360 ngày × 4 hào/ngày = 1.440 hào), còn **16 quẻ dư (96 hào)** chia 4 mùa mỗi mùa **4 quẻ = 24 hào** dùng làm **nhuận tại đầu mỗi trong 24 Tiết Khí** (*tổng 24 Tiết × 4 hào gối thêm ở đầu mỗi Tiết = đúng 96 hào*)!
 
 ---
 
@@ -83,10 +83,10 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 - **Tiên Thiên Tạo Vật Đồ & Bát Quái Phân 16 Đẳng Số (Q.22–23):** Quy đổi song song trục **Càn (1 → 10 → 100 → 1.000)** và **Khôn**:
 - *Hệ Thiên–Địa:* Nguyên–Hội–Vận–Thế ứng với Tuế–Nguyệt–Nhật–Thìn và Thủy–Hỏa–Thổ–Thạch.
 - *Hệ Nhân Văn & Đạo Thống:* **Hoàng (Dịch · Đạo · Nhân · Sĩ · Phi · Tính · Sinh · Hóa) — Đế (Thư · Đức · Lễ · Nông · Tẩu · Tình · Trưởng · Giáo) — Vương (Thi · Công · Nghĩa · Công · Thảo · Hình · Thu · Khuyến) — Bá (Xuân Thu · Lực · Trí · Thương · Mộc · Thể · Tàng · Suất)**!
-- **25 Hạng Mục «Đại Vận Phân Số» Trong Q.24:** Tính từ cặp nhỏ nhất **Thế Chi Thế Chi Thế Chi Thế (900 × 900 = 810.000)** qua **1.555.200 giây (miểu) một năm** (*4.320 miểu một ngày = 96 khắc thực, trừ 4 diệt một khắc trên tổng 4.500 miểu/ngày*), phân loại chính xác thành 25 hạng tỷ lệ: 5 hạng bằng Thiên số, 5 hạng gấp rưỡi Thiên, 5 hạng gấp rưỡi Thiên–Địa, 5 hạng nửa Thiên–Địa, 10 hạng nửa Thiên–Địa dư 1/24 (gồm 5×5 cấu trúc chuẩn)!
+- **25 Hạng Mục «Đại Vận Phân Số» Trong Q.24:** Tính từ cặp nhỏ nhất **Thế Chi Thế Chi Thế Chi Thế (900 × 900 = 810.000)** qua **1.555.200 giây (miểu) một năm** (*4.320 miểu một ngày = 96 khắc thực, trừ 4 khắc diệt một gồm 180 miểu trên tổng 4.500 miểu/ngày*), phân loại chính xác thành **25 hạng tỷ lệ** gồm 4 nhóm (**5 + 5 + 5 + 10 = 25**): **5 hạng** bằng Thiên số, **5 hạng** gấp rưỡi Thiên, **5 hạng** gấp rưỡi Thiên–Địa, và **10 hạng** bằng nửa Thiên–Địa dư thêm 1/24!
 
 ### Phép Chứng Minh Ba Bậc «Thiên 1 · Địa 12 · Nhân 360» (Q.25–28)
-- **Tiên Thiên Đồ Số (129.600) đối chiếu Quái Khí Đồ Số (138.240) (Q.25):** Giải thích cực rõ vì sao **Thiên (dùng 60 quẻ = 360 hào) nhân 360 = 129.600**, trong khi **Địa (dùng đủ 64 quẻ = 384 hào) nhân 360 = 138.240** (chia 16 vị mỗi vị 8.640 — chính bằng **Động Thực Dụng Số + 256**)!
+- **Tiên Thiên Đồ Số (129.600) đối chiếu Quái Khí Đồ Số (138.240) (Q.25):** Giải thích cực rõ vì sao **Thiên (dùng 60 quẻ = 360 hào) nhân 360 = 129.600**, trong khi **Địa (dùng đủ 64 quẻ = 384 hào) nhân 360 = 138.240** (chia 16 vị mỗi vị 8.640 — **hai vị bằng 17.280, chính bằng Động Thực Dụng Số 17.024 + 256**)!
 - **Tam Số Thực Thể Trong Q.26–28:** Lần lượt phân tích ba điểm khởi phát của chuỗi siêu số *Quan Vật*: **Thiên Số 1** (*từ Càn khởi 1, bỏ 2 giữ 8 quẻ*), **Địa Số 12** (*từ Quải khởi 12, ứng Địa khởi ở 2*), và **Nhân Số 360** (*từ Đại Hữu khởi 360, ứng Vận khởi ở 3*) — tạo thành cầu nối định lượng liền mạch giữa *Quan Vật Ngoại Thiên* và *Dịch Thông Biến*.
 
 ---
@@ -102,13 +102,13 @@ Trương Hành Thành so sánh rành mạch phép bói của cả **4 kinh đi�
 | **Chu Dịch (Hậu Thiên)** | **49** *(từ 50 hư 1)* | Hư 1 · Quải 1 (phân 3) | 3 lần chia nửa, dùng 7/8/9/6 (biến 18 lần → **4.096 quẻ**) | **Thiên** (Nhân lý) |
 | **Nguyên Bao (Vệ Nguyên Tung)** | **36** *(6×6 Lão Âm)* | Không hư · Không quải | Dùng cả hai nửa (Tứ Doanh giữ Khôn → **64 quẻ**) | **Vật** |
 | **Thái Huyền (Dương Hùng)** | **33** *(5+6)×3* | Hư 3 · Quải 1 | Chia 3 lấy 81 Thủ / 729 Tán (**Liên Sơn**) | **Nhân / Khí** |
-| **Tiềm Hư (Tư Mã Quang)** | **70** *(Thể 10 · Dụng 7)* | Hư 5 · Quải 2 | Chia nửa 55 Danh / 70 Hành (**Quy Tàng**) | **Địa** |
+| **Tiềm Hư (Tư Mã Quang)** | **70** *(Thể 10 · Dụng 7)* | Hư 5 · Quải 2 | 55 Danh · 70 Sách · 162 Điệp (**Quy Tàng**) | **Địa** |
 | **Hoàng Cực Kinh Thế** | **72** *(4×9 Thể + 6×6 Dụng)* | **Không hư · Không quải** | **4 bước dùng nửa giao chéo → 512 quẻ / 1.536 hào** | **Đất & Trời giao** |
 
 - **Bốn bước thực hành «Kinh Thế Phệ Thi Pháp» (72 cọng):** **(1)** Chia đôi, bỏ trái giữ nguyên, **đếm phải theo bội 4** (dư 1 = Nguyên · 2 = Hội · 3 = Vận · 4 = Thế); **(2)** Hợp lại, **lấy 4 cọng bên trái nhập sang phải**, bỏ trái, **đếm phải theo bội 8** lấy **Thượng Quái** (theo số Tiên Thiên Càn 1 tới Khôn 8); **(3)** Hợp lại, **lấy 4 cọng bên phải nhập sang trái**, bỏ phải, **đếm trái theo bội 8** lấy **Hạ Quái**; **(4)** Hợp lại, bỏ phải, **đếm trái theo bội 6** tìm **Hào Đương Thế** (1→6)!
 
 ### Toán Học Nhuận Số «365 1/4 Độ = 63 Thời» & Thước Đo «Lưu Bị với Vương Mãng» (Q.30–35)
-- **Định Lượng Lẻ Độ Chu Thiên (Q.33):** Trời dư 5° 1/4 = **63 Thời** (với 1 Thời = 30 Phân × 12 Miểu → mỗi ngày dư **21 Phân / 252 Miểu**, tích 1 năm thành **90.720 Miểu = 252 × 360 = Dùng Số Chi Dụng**)! Từ đó dựng cặp chu kỳ: **Tiểu Vận (252 năm/vận)** cứ 3.600 miểu tiến 1 ngày; **Đại Vận (420 năm/vận)** cứ 2.160 miểu tiến 1 ngày!
+- **Định Lượng Lẻ Độ Chu Thiên (Q.33):** Trời dư 5° 1/4 = **63 Thời** (với 1 Thời = 30 Phân × 12 Miểu → mỗi ngày dư **21 Phân / 252 Miểu**, tích 1 năm thành **90.720 Miểu = 252 × 360 = Dụng Số Chi Dụng**)! Từ đó dựng cặp chu kỳ: **Tiểu Vận (252 năm/vận)** cứ 3.600 miểu tiến 1 ngày; **Đại Vận (420 năm/vận)** cứ 2.160 miểu tiến 1 ngày!
 - **Lấy Lịch Số Luận Chính Thống Sử (Q.33):** Vì Thiên Dư Phân (6 ngày) vốn là ngày có thật của Trời, còn Tháng Nhuận (12) là tháng mượn bù của Đất, Trương Hành Thành ví **Lưu Huyền Đức (Lưu Bị)** như **Dư Phân** (chính thống nhưng gãy đoạn), còn **Vương Mãng** chỉ là **Nhuận Vị** (ngụy xen vào chu kỳ)!
 
 ---
@@ -129,7 +129,7 @@ Trương Hành Thành so sánh rành mạch phép bói của cả **4 kinh đi�
 | Hệ Dịch Kinh Điển | Thể / Dụng | Giới Hạn Cực | Quy về Tác Phẩm Thế Hệ Sau | Địa Vị Trong «Dịch Thông Biến» |
 | :--- | :--- | :--- | :--- | :--- |
 | **Liên Sơn** *(Nhà Hạ)* | **Thể 4 · Dụng 3** | **Cực ở 9** (*Địa pháp Thiên*) | **Dương Hùng · Thái Huyền Kinh** | **Thiên Dịch** (729 Tán, còn 271) |
-| **Quy Tàng** *(Nhà Thương)* | **Thể 10 · Dụng 5** | **Cực ở 7** (*Nhân pháp Địa*) | **Tư Mã Quang · Tiềm Hư / Vệ Nguyên Tung** | **Địa Dịch** (55 Danh / 70 Hành) |
+| **Quy Tàng** *(Nhà Thương)* | **Thể 10 · Dụng 5** | **Cực ở 7** (*Nhân pháp Địa*) | **Tư Mã Quang · Tiềm Hư / Vệ Nguyên Tung** | **Địa Dịch** (55 Danh · 70 Sách) |
 | **Chu Dịch** *(Nhà Chu)* | **Thể 8 · Dụng 6** | **Cực ở 12** (*Thiên pháp Đạo*) | **Văn Vương · Khổng Tử Thập Dực** | **Nhân Dịch** (Hậu Thiên Dụng số) |
 | **Tiên Thiên** *(Phục Hy · Thiệu Ung)* | **Thể 4 · Dụng 3 / Kiêm Lưỡng** | **Hợp Trời Đất** | **Hoàng Cực Kinh Thế & 14 Đồ** | **Thái Cực Dịch** (Bao dung cả 3 Dịch + 127 sách trung bình 1 hào) |
 
@@ -140,7 +140,7 @@ Trương Hành Thành so sánh rành mạch phép bói của cả **4 kinh đi�
 <!-- page 9 -->
 ## 9. Đặt «Dịch Thông Biến (40Q)» Cạnh «Quan Vật Ngoại Thiên Diễn Nghĩa (9Q)»
 
-| Chiều đối chiếu | Quan Vật Ngoại Thiên Diễn Nghĩa (9 Quyển · Tập 807) | Dịch Thông Biến (40 Quyển · Tập 804) | Bổ khuyết lẫn nhau |
+| Chiều đối chiếu | Quan Vật Ngoại Thiên Diễn Nghĩa (9 Quyển · Tập 804) | Dịch Thông Biến (40 Quyển · Tập 804) | Bổ khuyết lẫn nhau |
 | :--- | :--- | :--- | :--- |
 | **Trọng tâm chính** | Diễn giải lời ký lục của môn nhân *Thiệu Ung*, sửa thứ tự Nội–Ngoại thiên | Tự giải mã **14 Tiên Thiên Đồ** của *Trần Đoàn – Thiệu Ung* bằng phép tính tường minh | *Ngoại Thiên* (Lý hiển) cần *Thông Biến* (Toán đồ tường minh) mới kiểm toán hết! |
 | **Điểm nhấn độc bản** | Chú thích *Ngũ Đại Ngũ Hành · Tâm Bảo Lạc · Mệnh Môn* và ngưỡng **7/10** | Bảng **Thanh Âm 122.880 / 68.096**, **Kinh Thế Phệ Thi Pháp 72 cọng**, **Trung–Chung Thiên 32.768 quẻ** | Khép kín phần toán học Hoàng Đạo mà *Ngoại Thiên Q.5* tự chỉ dẫn *đồ nằm trong Thông Biến*! |
@@ -159,10 +159,10 @@ Trương Hành Thành so sánh rành mạch phép bói của cả **4 kinh đi�
 
 | Thuật ngữ gốc | Nghĩa phổ thông | Nghĩa chuyên môn trong Dịch Thông Biến | Ý nghĩa hệ thống Hà Lạc – Hoàng Cực |
 | :--- | :--- | :--- | :--- |
-| **Thập Tứ Tiên Thiên Đồ** *(Trần–Thiệu)* | Bộ mười bốn bức đồ nền tảng của Thiệu Ung | Gồm *Hữu Cực, Phân Lưỡng, Giao Thái, Ký Tế, Quái Nhất, Tứ Tượng Vận Hành* và *8 Đồ Bát Quái Biến Hóa* | Khung đồ họa toán học gốc của toàn bộ *Hoàng Cực Kinh Thế* |
+| **Thập Tứ Tiên Thiên Đồ** *(Trần–Thiệu)* | Bộ mười bốn bức đồ nền tảng của Thiệu Ung | Gồm *Hữu Cực, Phân Lưỡng, Giao Thái, Ký Tế, Quải Nhất, Tứ Tượng Vận Hành* và *8 Đồ Bát Quái Biến Hóa* | Khung đồ họa toán học gốc của toàn bộ *Hoàng Cực Kinh Thế* |
 | **Giao Thái Đồ và Ký Tế Đồ** | Hai đồ đối cực của Tượng và Số | **Giao Thái** (129.600 Thể / 86.400 Dụng) chủ *Thiên thời vận hành*; **Ký Tế** (122.880 Thể / 34.048 Dụng) chủ *Vạn vật sinh hóa* | Chia đôi hai nửa vũ trụ học động qua trục **Quái Khí Đồ (256 quẻ)** |
 | **Kinh Thế Phệ Thi Pháp (72 Cọng)** | Phép bói cỏ thi riêng của Hoàng Cực | Dùng 72 cọng (4×9 + 6×6) chia 4 lần lấy *Nguyên/Hội/Vận/Thế*, *Thượng/Hạ Quái*, và *Hào Đương Thế* (512 quẻ) | Bổ sung phương pháp chiêm nghiệm thực thụ bên cạnh phép 49 cọng *Chu Dịch* |
-| **Hữu Xướng Hòa Song Toàn (68.096)** | Tổng thanh–âm kết hợp đầy đủ trong Ký Tế | Trên 512 vị, **68.096** (lấy nửa = **34.048**) là lớp âm–thanh giao hòa trọn vẹn, khác lớp khuyết vế (23.552) và vô thanh (3.840) | Giải mã bài toán *Luật Lữ Thanh Âm* mà bản *Nội Thiên* để mở |
+| **Hữu Xướng Hòa Song Toàn (68.096)** | Tổng thanh–âm kết hợp đầy đủ trong Ký Tế | Trên 512 vị, **68.096** (lấy nửa = **34.048**) là lớp âm–thanh giao hòa trọn vẹn, khác lớp khuyết vế (23.552) và vô thanh (**7.680**) | Giải mã bài toán *Luật Lữ Thanh Âm* mà bản *Nội Thiên* để mở |
 | **Tứ Dịch Bản Nguyên** *(Thể–Dụng)* | Cách phân loại 4 kinh điển Dịch học | *Liên Sơn* (Thái Huyền 4–3→9), *Quy Tàng* (Tiềm Hư 10–5→7), *Chu Dịch* (8–6→12), *Tiên Thiên* (bao trọn cả 3) | Khép lại bộ **Thất Dịch** của Trương Hành Thành trong tư duy thống nhất |
 | **Phép Quy Nhuận 63 Thời (90.720)** | Phép quy đổi 5° 1/4 dư mỗi năm | 5° 1/4 = **63 Thời** = 21 phân/ngày → 90.720 miểu/năm (= 252 × 360), tách *Dư Phân* (chính) với *Nhuận Vị* (phụ) | Chứng minh gốc số **252** bằng lịch pháp mặt trời thật |
 
