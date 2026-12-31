@@ -287,6 +287,8 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     expect(src).toMatch(/\.cm-mode-btn\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toMatch(/\.cm-chip\s*\{[^}]*min-height:\s*44px;/);
     expect(src).toMatch(/\.cm-search\s*\{[^}]*min-height:\s*44px;/);
+    expect(src).toMatch(/\.cm-clear-btn\s*\{[^}]*min-width:\s*44px;/);
+    expect(src).toMatch(/\.cm-action-btn\s*\{[^}]*min-height:\s*44px;/);
 
     const coreInput = host.querySelector("input.cm-search");
     coreInput.value = "bang giam";
@@ -296,5 +298,86 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
 
     app.unmount();
     host.remove();
+  });
+
+  it("hiện nút Thử lại khi lỗi mạng và nút Đặt lại bộ lọc 1 chạm ở cả 2 thẻ khi rỗng", async () => {
+    const origFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls += 1;
+      if (calls === 1) return { ok: false, status: 503 };
+      return {
+        ok: true,
+        json: async () => ({
+          total_books: 1,
+          dong_books: 1,
+          tay_books: 0,
+          total_chapters_all: 1,
+          books: [{ book_id: "nhan-tuong-linh-khu-ngu-sac-pd", tradition: "dong", label_vi: "Linh Khu", chapter_count: 1 }],
+          chapters: [
+            {
+              book_id: "nhan-tuong-linh-khu-ngu-sac-pd",
+              tradition: "dong",
+              book_label_vi: "Linh Khu",
+              slug: "lk-01",
+              title_vi: "Ngũ Quan",
+              summary_vi: "Sắc diện theo mùa.",
+            },
+          ],
+        }),
+      };
+    };
+
+    try {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(ClassicalMonographShelf, { monographs: SAMPLES });
+      app.mount(host);
+      await nextTick();
+
+      // Thẻ chuyên khảo chọn lọc: lọc rỗng rồi bấm Đặt lại bộ lọc
+      const bgBtn = [...host.querySelectorAll("button.cm-chip")].find((b) => b.textContent.includes("Băng Giám"));
+      bgBtn.click();
+      const coreInput = host.querySelector('input[aria-label="Tìm trong chuyên khảo cổ tịch"]');
+      coreInput.value = "khong-ton-tai";
+      coreInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      expect(host.querySelectorAll(".cm-item").length).toBe(0);
+      host.querySelector(".cm-empty-box .cm-action-btn").click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-item").length).toBe(SAMPLES.length);
+
+      // Thẻ mục lục sách cổ: lỗi lần đầu -> role="alert" + nút Thử lại -> tải thành công
+      host.querySelector(".cm-mode-books").click();
+      await Promise.resolve();
+      await nextTick();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      expect(host.querySelector('[role="alert"]')?.textContent).toContain("Chưa tải được mục lục sách cổ");
+      host.querySelector('[role="alert"] button.cm-action-btn').click();
+      await Promise.resolve();
+      await nextTick();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+      expect(calls).toBe(2);
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(1);
+
+      // Lọc rỗng nhiều tầng ở thẻ sách -> 1 chạm Đặt lại bộ lọc trả đủ chương
+      const tayBtn = [...host.querySelectorAll(".cm-chip")].find((b) => b.textContent.includes("Phương Tây"));
+      tayBtn.click();
+      const bookInput = host.querySelector('input[aria-label="Tìm trong mục lục chương sách cổ"]');
+      bookInput.value = "khong-co";
+      bookInput.dispatchEvent(new Event("input"));
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(0);
+      host.querySelector(".cm-empty-box .cm-action-btn").click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(1);
+
+      app.unmount();
+      host.remove();
+    } finally {
+      globalThis.fetch = origFetch;
+    }
   });
 });

@@ -222,6 +222,27 @@ function setTradition(trad) {
   bookTradition.value = trad;
   selectedBookId.value = "";
 }
+
+const hasCoreFilters = computed(() => activeGroup.value !== "all" || Boolean(query.value.trim()));
+const hasBookFilters = computed(
+  () =>
+    bookTradition.value !== "all" ||
+    bookPillar.value !== "all" ||
+    Boolean(selectedBookId.value) ||
+    Boolean(bookQuery.value.trim()),
+);
+
+function resetCoreFilters() {
+  activeGroup.value = "all";
+  query.value = "";
+}
+
+function resetBookFilters() {
+  bookTradition.value = "all";
+  bookPillar.value = "all";
+  selectedBookId.value = "";
+  bookQuery.value = "";
+}
 </script>
 
 <template>
@@ -287,7 +308,17 @@ function setTradition(trad) {
         </p>
       </div>
 
-      <p v-if="!filtered.length" class="cm-empty">Không có chuyên khảo khớp từ khóa hiện tại.</p>
+      <div v-if="!filtered.length" class="cm-empty-box">
+        <p class="cm-empty">Không có chuyên khảo khớp từ khóa hiện tại.</p>
+        <button
+          v-if="hasCoreFilters"
+          type="button"
+          class="cm-action-btn"
+          @click="resetCoreFilters"
+        >
+          Đặt lại bộ lọc
+        </button>
+      </div>
 
       <ul v-else class="cm-list">
         <li v-for="m in filtered" :key="m.slug" class="cm-item">
@@ -319,7 +350,10 @@ function setTradition(trad) {
 
     <template v-else>
       <p v-if="bookLoading" class="cm-empty">Đang tải mục lục toàn bộ sách cổ Đông – Tây…</p>
-      <p v-else-if="bookError" class="cm-empty">{{ bookError }}</p>
+      <div v-else-if="bookError" class="cm-empty-box" role="alert">
+        <p class="cm-empty">{{ bookError }}</p>
+        <button type="button" class="cm-action-btn" @click="openBookIndex">Thử lại</button>
+      </div>
       <template v-else-if="bookData">
         <div class="cm-controls">
           <div class="cm-chips" role="group" aria-label="Lọc truyền thống Đông hoặc Tây">
@@ -395,7 +429,17 @@ function setTradition(trad) {
           </p>
         </div>
 
-        <p v-if="!filteredChapters.length" class="cm-empty">Không có chương sách khớp bộ lọc hiện tại.</p>
+        <div v-if="!filteredChapters.length" class="cm-empty-box">
+          <p class="cm-empty">Không có chương sách khớp bộ lọc hiện tại.</p>
+          <button
+            v-if="hasBookFilters"
+            type="button"
+            class="cm-action-btn"
+            @click="resetBookFilters"
+          >
+            Đặt lại bộ lọc
+          </button>
+        </div>
         <ul v-else class="cm-list">
           <li v-for="ch in filteredChapters" :key="`${ch.book_id}-${ch.slug}`" class="cm-item cm-book-item">
             <div class="cm-item-head">
@@ -469,7 +513,8 @@ function setTradition(trad) {
 .cm-chip:focus-visible,
 .cm-select:focus-visible,
 .cm-search:focus-visible,
-.cm-clear-btn:focus-visible {
+.cm-clear-btn:focus-visible,
+.cm-action-btn:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
   outline-offset: 2px;
 }
@@ -536,12 +581,31 @@ function setTradition(trad) {
 }
 .cm-clear-btn {
   flex: 0 0 auto;
+  min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   background: var(--read-surface, #1c1611);
   color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cm-empty-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cm-action-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  color: var(--read-heading, #f3e6c8);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
