@@ -32,9 +32,11 @@ def test_chinh_tinh_va_data_path() -> None:
     assert {k: v for k, v in ct.items() if k != "code_hygiene"} == {
         k: v for k, v in snap["chinh_tinh"].items() if k != "code_hygiene"
     }
-    # Sau Đợt 185: đã gỡ import pathlib.Path thừa
+    # Sau Đợt 185: đã gỡ import pathlib.Path thừa, giữ nguyên các bất biến còn lại
     assert ct["code_hygiene"]["has_path_import"] is False
+    assert ct["code_hygiene"]["uses_path_name"] == 0
     assert ct["code_hygiene"]["uses_resolve_tu_vi_data"] is True
+    assert ct["code_hygiene"]["docstring_has_adr_token"] == snap["chinh_tinh"]["code_hygiene"]["docstring_has_adr_token"]
     assert dp == snap["data_path"]
     assert ct["stars_count"] == 14
     assert ct["empty_lac_dia_count"] == 12
@@ -52,9 +54,11 @@ def test_toan_thu_q1_q3_sau_va_tan_bien() -> None:
         assert {k: v for k, v in live.items() if k != "code_hygiene"} == {
             k: v for k, v in saved.items() if k != "code_hygiene"
         }
-        # Sau Đợt 185: gỡ Path thừa và dùng chung resolve_tu_vi_data
+        # Sau Đợt 185: gỡ Path thừa và dùng chung resolve_tu_vi_data, giữ nguyên bất biến docstring
         assert live["code_hygiene"]["has_path_import"] is False
+        assert live["code_hygiene"]["uses_path_name"] == 0
         assert live["code_hygiene"]["uses_resolve_tu_vi_data"] is True
+        assert live["code_hygiene"]["docstring_has_adr_token"] == saved["code_hygiene"]["docstring_has_adr_token"]
     assert q1["y_count"] == 289
     assert q1["has_trich_count"] == 289
     assert q1["self_harm_hits_count"] == 0
