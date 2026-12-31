@@ -1,0 +1,22 @@
+{
+  "book_id": "kinh-dich-tieu-cat-ngu-hanh-dai-nghia-pd",
+  "title_vi": "Ngũ Hành Đại Nghĩa — Tiêu Cát (Trọn Bộ 5 Quyển · 24 Thiên Bách Khoa Ngũ Hành)",
+  "title_orig": "五行大義 (五卷 · 隋蕭吉撰 · 二十四篇四十段)",
+  "author": "Tiêu Cát [Thành Dương Công] (Triều Tùy)",
+  "school": "dich_hoc",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%BA%94%E8%A1%8C%E5%A4%A7%E7%BE%A9",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 50216,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng trọn bộ 5 Quyển (24 Thiên / 40 Tiết mục) Ngũ Hành Đại Nghĩa của Tiêu Cát đời Tùy: giải nghĩa Can Chi & Thể Tính, toán học Đại Diễn–Thái Huyền–Nạp Âm–Cửu Cung, hai hệ Trường Sinh & Thổ Mộ Thìn, Hưu Vượng–Không Vong–Tứ Đức–Hình Xung Phá Hại, Luật Lữ 81, Thất Chính–28 Tú, Dực Phụng Lục Tình, Thái Ất 16 Thần–Lục Nhâm–Độn Giáp, Nhân Tướng Ngũ Nhạc, Du Niên Bát Quái và 36 Cầm Thú."
+}
