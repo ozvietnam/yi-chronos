@@ -247,7 +247,7 @@ def _ensure_blank_before_lists(md: str) -> str:
             continue
         if not in_fence and out and re.match(r"^\s*[-*]\s+", ln):
             prev = out[-1]
-            if prev.strip() and not re.match(r"^\s*(?:[-*]|\d+\.|#|>)", prev):
+            if prev.strip() and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", prev):
                 out.append("")
         out.append(ln)
     return "\n".join(out)
