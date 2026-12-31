@@ -580,7 +580,7 @@ async function runXongDat() {
         <br />
         <span class="pt-muted">Tỷ lệ nền cả năm: Hoàng Đạo 179/354 (50,56%) · có cờ kỵ 133/354 (37,57%) · Hoàng Đạo sạch cờ 107/354 (30,23%, 79 ngày điểm dương).</span>
         <br />
-        <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc); 23,45% số ngày Hạc Thần trùng phương Hỷ/Tài — hệ thống luôn nhắc song song.</span>
+        <span class="pt-muted" data-test="hy-tai-hac-base-rate">Đối chiếu nền 151 năm (55.152 ngày): Hoàng Đạo 50,01% · Hoàng Đạo sạch cờ 30,98% (năm 2027 bình thường). Hỷ Thần chỉ ở 5/8 hướng (0% Bắc/Tây/Đông), Tài Thần ở 7/8 hướng (0% Đông Bắc, theo dị bản Lịch Vạn Sự); Hạc Thần trùng phương Hỷ/Tài 23,33% chu kỳ 60 Hoa Giáp (23,45% năm 2027) — khi xem chi tiết ngày, hệ thống nhắc song song.</span>
       </div>
 
       <div v-if="tetScanItems.length" class="pt-results pt-tet-scan">
