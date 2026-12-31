@@ -95,8 +95,12 @@ def _flu(mat_so: int) -> str | None:
 
 
 _ADR0002_KHAO_KHAC_NOTE = (
-    "Lưu ý học thuật: ở sơ khắc (đơn nhất trụ năm, chưa dò ±khắc), bốn chi "
-    "Dần/Mão/Thân/Dậu thường không xuất hiện từ hào hiện — thuộc bước dò sâu ±khắc."
+    "Lưu ý học thuật: ở sơ khắc (đơn nhất trụ năm, chưa dò ±khắc), "
+    "48/60 trụ năm dùng hào hiện (bốn chi Dần/Mão/Thân/Dậu đều bằng 0/48), "
+    "12/60 trụ năm bổ sung bằng Phục Thần giúp Mão đạt 3/60 (5,00%) nhưng ba chi Dần/Thân/Dậu "
+    "vẫn bằng 0/60; riêng Tỵ/Ngọ/Hợi chiếm 30/60 (50,00%). Với phân bố đều độc lập 1/12, "
+    "tỷ lệ khớp ngẫu nhiên 1 trong 2 phụ huynh là 23/144 (15,97%), và 9/144 (6,25%) gia đình "
+    "có cả cha mẹ thuộc Dần/Thân/Dậu sẽ cần dò sâu ±khắc."
 )
 
 

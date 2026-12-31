@@ -665,4 +665,68 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(winter).toContain("8,33% ngẫu nhiên");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("hiện lưu ý thực chứng Cách đặc biệt (4,83%) và chỗ sách để ngỏ (46,97%) đúng điều kiện", async () => {
+    const mountWith = async (patch) => {
+      const cloned = structuredClone(MAU.bat_tu_state);
+      Object.assign(cloned, patch(cloned));
+      vi.stubGlobal("fetch", vi.fn(async (url) => {
+        const duong = Object.keys(DUONG).find((d) => String(url).endsWith(d));
+        const payload = String(url).endsWith("/api/bat-tu/cast")
+          ? { bat_tu_state: cloned }
+          : (duong ? DUONG[duong]() : {});
+        return { ok: true, status: 200, headers: new Headers({ "content-type": "application/json" }),
+                 json: async () => payload, text: async () => JSON.stringify(payload) };
+      }));
+      const { default: BatTuPanel } = await import("./BatTuPanel.vue");
+      const h = document.createElement("div");
+      document.body.appendChild(h);
+      const a = createApp(BatTuPanel);
+      a.config.warnHandler = (msg) => canhBao.push(msg);
+      a.config.errorHandler = (err) => canhBao.push(String(err));
+      a.mount(h);
+      await cho();
+      const res = {
+        sp: h.querySelector('[data-test="special-pattern-base-rate-note"]')?.textContent || "",
+        oc: h.querySelector('[data-test="cach-cuc-open-choice-note"]')?.textContent || "",
+      };
+      a.unmount();
+      h.remove();
+      return res;
+    };
+
+    const clean = await mountWith((c) => ({
+      extreme_pattern: null,
+      cach_cuc: { ...c.cach_cuc, thau: true, cung_lo: [] },
+    }));
+    expect(clean.sp).toBe("");
+    expect(clean.oc).toBe("");
+
+    const special = await mountWith((c) => ({
+      extreme_pattern: {
+        name: "Cách tòng tài",
+        essence: "Thử nghiệm cách đặc biệt.",
+        ten_khac: [],
+        nguon: "Thiệu Vĩ Hoa, tr. 373",
+        dieu_kien: [],
+        notes: "",
+      },
+      cach_cuc: { ...c.cach_cuc, thau: false, cung_lo: [] },
+    }));
+    expect(special.sp).toContain("7,87%");
+    expect(special.sp).toContain("1,73%");
+    expect(special.sp).toContain("2.296 / 47.490");
+    expect(special.sp).toContain("4,83%");
+    expect(special.oc).toContain("46,97%");
+    expect(special.oc).toContain("40,83%");
+    expect(special.oc).toContain("6,14%");
+
+    const cungLo = await mountWith((c) => ({
+      extreme_pattern: null,
+      cach_cuc: { ...c.cach_cuc, thau: true, cung_lo: [{ can: "Ất", cach: "Thiên Tài" }] },
+    }));
+    expect(cungLo.sp).toBe("");
+    expect(cungLo.oc).toContain("46,97%");
+    expect(canhBao, canhBao.join("\n")).toEqual([]);
+  });
 });

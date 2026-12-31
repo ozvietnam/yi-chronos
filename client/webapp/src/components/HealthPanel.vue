@@ -376,6 +376,13 @@ const sk = computed(() => data.value?.suc_khoe_sau);
           <div><small>Nhiệt/Hàn</small><strong>{{ dongYData.am_duong.result.nhiet_count }} / {{ dongYData.am_duong.result.han_count }}</strong>
             <em>{{ dongYData.am_duong.result.nhiet_han_balance }}</em></div>
         </div>
+        <p class="hp-ad-base-rate" data-test="am-duong-base-rate-note">
+          <b>Lưu ý tỷ lệ nền (không phải chẩn đoán y khoa):</b> bộ đếm <em>Nhiệt/Hàn</em> hiện chỉ xét 4 Địa Chi
+          (<code>8/12</code> chi ấm/nóng gồm Hỏa, Thổ, Mộc vs <code>4/12</code> chi mát/lạnh gồm Thủy, Kim), nên trên
+          <code>20.736</code> tổ hợp chi, nhãn <em>“thiên nhiệt (nóng)”</em> chiếm <code>19,75%</code> — gấp
+          <code>16,00×</code> nhãn <em>“thiên hàn (lạnh)”</em> (<code>1,23%</code>). Với <em>Âm/Dương</em>, do Can–Chi
+          luôn cùng chẵn–lẻ, có <code>62,50%</code> mẫu lá số 4 trụ mang nhãn lệch (chỉ <code>37,50%</code> cân bằng).
+        </p>
         <p><b>Nguyên âm / Nguyên dương:</b> {{ dongYData.am_duong.result.nguyen_am_vs_nguyen_duong }}</p>
         <div class="hp-ad-cols">
           <div><h5>🍵 Thực phẩm</h5>
@@ -658,6 +665,25 @@ const sk = computed(() => data.value?.suc_khoe_sau);
 .hp-ad-grid small { display: block; color: var(--read-text-dim); font-size: 11px; }
 .hp-ad-grid strong { display: block; color: var(--read-heading); font-size: 16px; margin: 4px 0; }
 .hp-ad-grid em { font-size: 12px; color: var(--read-text-soft); }
+.hp-ad-base-rate {
+  margin: 0 0 10px 0;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--read-text-soft);
+  background: var(--read-overlay-subtle);
+  border: 1px solid var(--read-border);
+  border-left: 3px solid var(--read-border-strong);
+  border-radius: 5px;
+}
+.hp-ad-base-rate b { color: var(--read-heading); }
+.hp-ad-base-rate code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--read-cite-bg);
+  color: var(--read-text);
+  font-size: 11.5px;
+}
 .hp-ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .hp-ad-cols h5 { color: var(--read-jade-soft); font-size: 13px; margin: 4px 0; }
 .hp-ad-cols ul { font-size: 12px; }
