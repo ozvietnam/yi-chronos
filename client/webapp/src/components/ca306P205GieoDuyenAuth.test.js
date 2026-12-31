@@ -46,18 +46,30 @@ describe("YICHRONOS-306-P2-05 — GieoDuyenPanel gửi _authHeaders/credentials 
       await vm.$.setupState.openSongPhai();
       expect(vm.$.setupState.spErr).toContain("Đăng nhập");
 
+      await vm.$.setupState.runTinhDuyen();
+      expect(vm.$.setupState.tdErr).toContain("Đăng nhập");
+
       expect(fetchMock).not.toHaveBeenCalled();
     } finally {
       cleanup();
     }
   });
 
-  it("khi đã đăng nhập thì cả 3 tuyến require_caller đều kèm X-Session-Token và credentials: include", async () => {
-    const fetchMock = vi.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => ({ narrative: "Lời tâm tình thử", khia_canh: [] }),
-    }));
+  it("khi đã đăng nhập thì cả 4 tuyến require_caller đều kèm X-Session-Token và credentials: include", async () => {
+    const fetchMock = vi.fn(async (url) => {
+      if (String(url).includes("/api/auth/me")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ status: "ok", user: { id: 1, role: "user" }, person: null }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ narrative: "Lời tâm tình thử", khia_canh: [] }),
+      };
+    });
     vi.stubGlobal("fetch", fetchMock);
     const { auth, vm, cleanup } = await mountPanel();
     try {
@@ -74,17 +86,20 @@ describe("YICHRONOS-306-P2-05 — GieoDuyenPanel gửi _authHeaders/credentials 
       await vm.$.setupState.runSoSanh();
 
       await vm.$.setupState.openSongPhai();
+      await vm.$.setupState.runTinhDuyen();
 
       const targetCalls = fetchMock.mock.calls.filter(
         ([url]) => String(url).startsWith("/api/tu-vi/") || String(url).startsWith("/api/cross-paradigm/"),
       );
-      expect(targetCalls).toHaveLength(3);
+      expect(targetCalls).toHaveLength(4);
       expect(targetCalls.map((c) => c[0])).toEqual([
         "/api/tu-vi/duyen-tho",
         "/api/tu-vi/so-sanh-duyen",
         "/api/cross-paradigm/hon-nhan",
+        "/api/cross-paradigm/tinh-duyen",
       ]);
       for (const [, opts] of targetCalls) {
+        expect(opts.method).toBe("POST");
         expect(opts.credentials).toBe("include");
         expect(opts.headers["X-Session-Token"]).toBe("tok-p2-05");
         expect(opts.headers["Content-Type"]).toBe("application/json");

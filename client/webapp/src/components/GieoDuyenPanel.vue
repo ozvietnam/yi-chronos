@@ -714,6 +714,10 @@ function catHungLabel(c) {
 }
 
 async function runTinhDuyen() {
+  if (authReady.value && !isAuthenticated.value) {
+    tdErr.value = "Đăng nhập để xem tình duyên trên lá số của bạn.";
+    return;
+  }
   tdLoading.value = true; tdErr.value = ""; tdRes.value = null; tdNarr.value = "";
   try {
     const r = await fetch("/api/cross-paradigm/tinh-duyen", {
