@@ -240,7 +240,53 @@ class SectionSummary(BaseModel):
     n_commentaries: int = 0
     n_verified: int = 0
     n_rejected: int = 0
+    n_disputed: int = 0
     status: str = "todo"  # 'todo' | 'in_progress' | 'done' | 'verified'
+
+
+_PAGE_BUCKET_PREFIX = "__pages_"
+_PAGE_BUCKET_SIZE = 20
+_NOI_BO_HINTS = ("tiktok", "synth", "tianji", "lht", "tuvi-bon-ba", "nguyet-do", "huy-tuan")
+_DISPUTED_GHIM_SET = ("khong_thay", "mat_neo", "rong")
+
+
+def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table_name,)
+    ).fetchone()
+    return row is not None
+
+
+def _parse_json_manifest(book: str) -> dict | None:
+    path = PROJECT_ROOT / "data" / "restored_books" / book / "manifest.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _classify_license_scope(book_id: str, json_meta: dict | None) -> tuple[str, bool]:
+    """Tách vách bản quyền: PUBLIC-DOMAIN (có SPDX rõ ràng) vs NOI-BO (khóa API khách)."""
+    if json_meta:
+        spdx = str(json_meta.get("source_license_spdx") or "").strip().upper()
+        if json_meta.get("public_domain") is True and spdx == "PUBLIC-DOMAIN":
+            return "PUBLIC-DOMAIN", True
+    low = book_id.lower()
+    if any(h in low for h in _NOI_BO_HINTS):
+        return "NOI-BO", False
+    return "NOI-BO", False
+
+
+def _parse_page_bucket(section_id: str) -> tuple[int, int] | None:
+    if not section_id.startswith(_PAGE_BUCKET_PREFIX):
+        return None
+    parts = section_id[len(_PAGE_BUCKET_PREFIX):].split("_")
+    if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
+        return None
+    return int(parts[0]), int(parts[1])
 
 
 def _parse_manifest(book: str) -> list[dict]:
@@ -287,52 +333,105 @@ def _parse_manifest(book: str) -> list[dict]:
 
 
 @router.get("/books")
-def list_books() -> list[dict]:
-    """List restored_books có manifest.yaml."""
+def list_books(include_pd_catalog: bool = Query(default=True)) -> list[dict]:
+    """Liệt kê trọn 23+ nguồn trong DB (gồm cả nguồn chưa có manifest.yaml) + sách PD manifest.json."""
     base = PROJECT_ROOT / "data" / "restored_books"
+    db_counts: dict[str, dict] = {}
+    conn = _open_db()
+    try:
+        for row in conn.execute("""
+            SELECT c.book_corpus_id AS book,
+                   COUNT(DISTINCT c.chunk_id) AS n_chunks,
+                   COUNT(DISTINCT aq.atom_id) AS n_atoms,
+                   COUNT(DISTINCT CASE WHEN aq.founder_verified = 1 THEN aq.atom_id END) AS n_verified,
+                   COUNT(DISTINCT CASE WHEN aq.founder_verified = -1 THEN aq.atom_id END) AS n_rejected,
+                   COUNT(DISTINCT CASE WHEN c.section_id IS NULL OR c.section_id = '' THEN c.chunk_id END) AS n_unassigned_chunks
+            FROM chunks_v2 c
+            LEFT JOIN atomic_questions aq ON aq.chunk_id = c.chunk_id
+            GROUP BY c.book_corpus_id
+        """).fetchall():
+            db_counts[row["book"]] = dict(row)
+        has_ghim = _table_exists(conn, "atom_ghim")
+        disputed_by_book: dict[str, int] = {}
+        if has_ghim:
+            for row in conn.execute("""
+                SELECT c.book_corpus_id AS book, COUNT(DISTINCT aq.atom_id) AS n_disp
+                FROM atomic_questions aq
+                JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
+                LEFT JOIN atom_ghim g ON g.atom_id = aq.atom_id
+                WHERE aq.founder_verified = -1 OR g.ghim IN ('khong_thay', 'mat_neo', 'rong')
+                GROUP BY c.book_corpus_id
+            """).fetchall():
+                disputed_by_book[row["book"]] = int(row["n_disp"])
+    finally:
+        conn.close()
+
+    all_ids = set(db_counts.keys())
+    if base.exists():
+        for book_dir in base.iterdir():
+            if not book_dir.is_dir():
+                continue
+            if (book_dir / "manifest.yaml").exists():
+                all_ids.add(book_dir.name)
+            elif include_pd_catalog and (book_dir / "manifest.json").exists():
+                meta = _parse_json_manifest(book_dir.name)
+                scope, _ = _classify_license_scope(book_dir.name, meta)
+                if scope == "PUBLIC-DOMAIN":
+                    all_ids.add(book_dir.name)
+
     out = []
-    for book_dir in base.iterdir():
-        if not book_dir.is_dir():
-            continue
-        manifest = book_dir / "manifest.yaml"
-        if not manifest.exists():
-            continue
-        sections = _parse_manifest(book_dir.name)
-        # Count atoms
-        conn = _open_db()
-        try:
-            n_atoms = conn.execute(
-                "SELECT COUNT(*) FROM atomic_questions aq "
-                "JOIN chunks_v2 c ON c.chunk_id=aq.chunk_id "
-                "WHERE c.book_corpus_id=?", (book_dir.name,)
-            ).fetchone()[0]
-            n_chunks = conn.execute(
-                "SELECT COUNT(*) FROM chunks_v2 WHERE book_corpus_id=?", (book_dir.name,)
-            ).fetchone()[0]
-        finally:
-            conn.close()
+    for book_id in sorted(
+        all_ids,
+        key=lambda bid: (-int(db_counts.get(bid, {}).get("n_atoms", 0)), bid),
+    ):
+        stats_row = db_counts.get(book_id, {})
+        yaml_sections = _parse_manifest(book_id)
+        json_meta = _parse_json_manifest(book_id)
+        scope, public_safe = _classify_license_scope(book_id, json_meta)
+        has_yaml = bool(yaml_sections)
+        has_json = json_meta is not None
+        manifest_kind = "yaml" if has_yaml else ("json" if has_json else "db_only")
+        n_sections = len(yaml_sections)
+        if not n_sections and stats_row.get("n_chunks", 0) > 0:
+            n_sections = max(1, (int(stats_row["n_chunks"]) + _PAGE_BUCKET_SIZE - 1) // _PAGE_BUCKET_SIZE)
+        title_vi = ""
+        if json_meta:
+            title_vi = str(json_meta.get("title_vi") or json_meta.get("title") or "").strip()
+        n_disp = disputed_by_book.get(book_id, int(stats_row.get("n_rejected", 0)))
         out.append({
-            "book": book_dir.name,
-            "n_sections": len(sections),
-            "n_chunks": n_chunks,
-            "n_atoms": n_atoms,
+            "book": book_id,
+            "title_vi": title_vi,
+            "manifest_kind": manifest_kind,
+            "license_scope": scope,
+            "public_safe": public_safe,
+            "n_sections": n_sections,
+            "n_chunks": int(stats_row.get("n_chunks", 0)),
+            "n_atoms": int(stats_row.get("n_atoms", 0)),
+            "n_verified": int(stats_row.get("n_verified", 0)),
+            "n_rejected": int(stats_row.get("n_rejected", 0)),
+            "n_disputed": n_disp,
+            "n_unassigned_chunks": int(stats_row.get("n_unassigned_chunks", 0)),
         })
     return out
 
 
 @router.get("/books/{book}/sections", response_model=list[SectionSummary])
 def list_sections(book: str) -> list[SectionSummary]:
-    """List all sections of book + progress stats."""
+    """Liệt kê mục từ manifest.yaml + gom tự động các chunk section_id IS NULL theo dải 20 trang."""
     sections = _parse_manifest(book)
-    if not sections:
-        raise HTTPException(404, f"Book {book} not found or no manifest")
-
     conn = _open_db()
     try:
-        out = []
+        has_ghim = _table_exists(conn, "atom_ghim")
+        disp_sql = (
+            "COUNT(DISTINCT CASE WHEN aq.founder_verified = -1 OR g.ghim IN ('khong_thay', 'mat_neo', 'rong') THEN aq.atom_id END)"
+            if has_ghim
+            else "COUNT(DISTINCT CASE WHEN aq.founder_verified = -1 THEN aq.atom_id END)"
+        )
+        ghim_join = "LEFT JOIN atom_ghim g ON g.atom_id = aq.atom_id" if has_ghim else ""
+
+        out: list[SectionSummary] = []
         for s in sections:
             sid = s["id"]
-            # Count via section_id tag
             n_chunks = conn.execute(
                 "SELECT COUNT(*) FROM chunks_v2 WHERE book_corpus_id=? AND section_id=?",
                 (book, sid),
@@ -343,26 +442,22 @@ def list_sections(book: str) -> list[SectionSummary]:
                 "WHERE c.book_corpus_id=? AND c.section_id=?",
                 (book, sid),
             ).fetchone()[0]
-            n_atoms = conn.execute(
-                "SELECT COUNT(*) FROM atomic_questions WHERE section_id=?",
-                (sid,),
-            ).fetchone()[0]
-            n_commentaries = conn.execute(
-                "SELECT COUNT(*) FROM atom_commentaries ac "
-                "JOIN atomic_questions aq ON aq.atom_id=ac.atom_id "
-                "WHERE aq.section_id=?",
-                (sid,),
-            ).fetchone()[0]
-            n_verified = conn.execute(
-                "SELECT COUNT(*) FROM atomic_questions WHERE section_id=? AND founder_verified=1",
-                (sid,),
-            ).fetchone()[0]
-            n_rejected = conn.execute(
-                "SELECT COUNT(*) FROM atomic_questions WHERE section_id=? AND founder_verified=-1",
-                (sid,),
-            ).fetchone()[0]
-
-            # Determine status
+            agg = conn.execute(
+                f"""SELECT COUNT(DISTINCT aq.atom_id) AS n_atoms,
+                           COUNT(DISTINCT ac.atom_id) AS n_commentaries,
+                           COUNT(DISTINCT CASE WHEN aq.founder_verified=1 THEN aq.atom_id END) AS n_verified,
+                           COUNT(DISTINCT CASE WHEN aq.founder_verified=-1 THEN aq.atom_id END) AS n_rejected,
+                           {disp_sql} AS n_disputed
+                    FROM atomic_questions aq
+                    JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
+                    LEFT JOIN atom_commentaries ac ON ac.atom_id = aq.atom_id
+                    {ghim_join}
+                    WHERE aq.section_id=? AND c.book_corpus_id=?""",
+                (sid, book),
+            ).fetchone()
+            n_atoms = int(agg["n_atoms"] or 0)
+            n_verified = int(agg["n_verified"] or 0)
+            n_rejected = int(agg["n_rejected"] or 0)
             if n_chunks == 0:
                 status = "todo"
             elif n_cls < n_chunks:
@@ -383,25 +478,115 @@ def list_sections(book: str) -> list[SectionSummary]:
                 n_chunks=n_chunks,
                 n_classifications=n_cls,
                 n_atoms=n_atoms,
-                n_commentaries=n_commentaries,
+                n_commentaries=int(agg["n_commentaries"] or 0),
                 n_verified=n_verified,
                 n_rejected=n_rejected,
+                n_disputed=int(agg["n_disputed"] or 0),
                 status=status,
             ))
+
+        # Gom tự động mọi chunk section_id IS NULL hoặc rỗng theo dải 20 trang (mở mù 85,4%)
+        unassigned_rows = conn.execute(
+            f"""SELECT ((c.page_start - 1) / ?) * ? + 1 AS bucket_start,
+                       COUNT(DISTINCT c.chunk_id) AS n_chunks,
+                       COUNT(DISTINCT cc.cc_id) AS n_cls,
+                       COUNT(DISTINCT aq.atom_id) AS n_atoms,
+                       COUNT(DISTINCT ac.atom_id) AS n_commentaries,
+                       COUNT(DISTINCT CASE WHEN aq.founder_verified=1 THEN aq.atom_id END) AS n_verified,
+                       COUNT(DISTINCT CASE WHEN aq.founder_verified=-1 THEN aq.atom_id END) AS n_rejected,
+                       {disp_sql} AS n_disputed
+                FROM chunks_v2 c
+                LEFT JOIN chunk_classifications cc ON cc.chunk_id = c.chunk_id
+                LEFT JOIN atomic_questions aq ON aq.chunk_id = c.chunk_id
+                LEFT JOIN atom_commentaries ac ON ac.atom_id = aq.atom_id
+                {ghim_join}
+                WHERE c.book_corpus_id = ?
+                  AND (c.section_id IS NULL OR c.section_id = ''
+                       OR aq.section_id IS NULL OR aq.section_id = '')
+                GROUP BY bucket_start
+                ORDER BY bucket_start""",
+            (_PAGE_BUCKET_SIZE, _PAGE_BUCKET_SIZE, book),
+        ).fetchall()
+        for r in unassigned_rows:
+            b_start = max(1, int(r["bucket_start"] or 1))
+            b_end = b_start + _PAGE_BUCKET_SIZE - 1
+            n_atoms = int(r["n_atoms"] or 0)
+            n_verified = int(r["n_verified"] or 0)
+            n_rejected = int(r["n_rejected"] or 0)
+            n_chunks = int(r["n_chunks"] or 0)
+            if n_chunks == 0:
+                status = "todo"
+            elif n_verified > 0 and n_verified + n_rejected >= max(1, n_atoms) * 0.8:
+                status = "verified"
+            elif n_atoms > 0:
+                status = "done"
+            else:
+                status = "in_progress"
+            label_suffix = " (chưa gắn mục)" if sections else ""
+            out.append(SectionSummary(
+                id=f"{_PAGE_BUCKET_PREFIX}{b_start}_{b_end}",
+                title=f"Trang {b_start}–{b_end}{label_suffix}",
+                page_start=b_start,
+                page_end=b_end,
+                n_pages=_PAGE_BUCKET_SIZE,
+                n_chunks=n_chunks,
+                n_classifications=int(r["n_cls"] or 0),
+                n_atoms=n_atoms,
+                n_commentaries=int(r["n_commentaries"] or 0),
+                n_verified=n_verified,
+                n_rejected=n_rejected,
+                n_disputed=int(r["n_disputed"] or 0),
+                status=status,
+            ))
+
+        if not out:
+            if sections or _parse_json_manifest(book) is not None:
+                return []
+            raise HTTPException(404, f"Book {book} not found or no chunks/manifest")
         return out
     finally:
         conn.close()
 
 
 @router.get("/books/{book}/sections/{section_id}/atoms")
-def section_atoms(book: str, section_id: str, include_chunk: bool = False) -> list[dict]:
-    """All atoms in section with details for review."""
+def section_atoms(
+    book: str,
+    section_id: str,
+    include_chunk: bool = False,
+    disputed_only: bool = Query(default=False),
+    limit: int = Query(default=100, ge=1, le=500),
+) -> list[dict]:
+    """Liệt kê atoms theo section hoặc dải 20 trang, kèm nhãn `atom_ghim` & bộ lọc tranh biện."""
     conn = _open_db()
     try:
-        rows = conn.execute("""
+        has_ghim = _table_exists(conn, "atom_ghim")
+        ghim_select = "g.ghim AS atom_ghim_loai, g.diem AS atom_ghim_diem," if has_ghim else "NULL AS atom_ghim_loai, NULL AS atom_ghim_diem,"
+        ghim_join = "LEFT JOIN atom_ghim g ON g.atom_id = aq.atom_id" if has_ghim else ""
+        bucket = _parse_page_bucket(section_id)
+        params: list[Any] = []
+        if bucket is not None:
+            b_start, b_end = bucket
+            where_clause = (
+                "c.book_corpus_id = ? AND c.page_start BETWEEN ? AND ? "
+                "AND (c.section_id IS NULL OR c.section_id = '' OR aq.section_id IS NULL OR aq.section_id = '')"
+            )
+            params.extend([book, b_start, b_end])
+        else:
+            where_clause = "aq.section_id = ? AND c.book_corpus_id = ?"
+            params.extend([section_id, book])
+
+        if disputed_only:
+            if has_ghim:
+                where_clause += " AND (aq.founder_verified = -1 OR g.ghim IN ('khong_thay', 'mat_neo', 'rong'))"
+            else:
+                where_clause += " AND aq.founder_verified = -1"
+
+        params.append(limit)
+        rows = conn.execute(f"""
             SELECT aq.atom_id, aq.question_text, aq.from_category, aq.from_template,
                    aq.subject_identifiers, aq.source_quote,
                    aq.confidence, aq.founder_verified,
+                   {ghim_select}
                    c.page_start, c.text as chunk_text, c.chunk_id,
                    cc.format_style, cc.is_chu_the, cc.is_cong_thuc,
                    cc.is_luan_giai, cc.is_to_hop, cc.is_kinh_nghiem,
@@ -412,9 +597,11 @@ def section_atoms(book: str, section_id: str, include_chunk: bool = False) -> li
             JOIN chunks_v2 c ON c.chunk_id = aq.chunk_id
             LEFT JOIN chunk_classifications cc ON cc.cc_id = aq.cc_id
             LEFT JOIN atom_commentaries ac ON ac.atom_id = aq.atom_id
-            WHERE aq.section_id = ? AND c.book_corpus_id = ?
+            {ghim_join}
+            WHERE {where_clause}
             ORDER BY c.page_start, aq.atom_id
-        """, (section_id, book)).fetchall()
+            LIMIT ?
+        """, params).fetchall()
 
         out = []
         for r in rows:
@@ -424,7 +611,6 @@ def section_atoms(book: str, section_id: str, include_chunk: bool = False) -> li
             except json.JSONDecodeError:
                 pass
             if not include_chunk:
-                # truncate for list view
                 d["chunk_text"] = (d["chunk_text"] or "")[:300] + "..." if len(d["chunk_text"] or "") > 300 else d["chunk_text"]
             out.append(d)
         return out
