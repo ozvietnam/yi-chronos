@@ -6,7 +6,7 @@ Chu Dịch Thiển Thuật là **bộ chú giải Kinh Dịch rõ ràng, trọng
 ## Ba điểm làm nên giá trị riêng của Chu Dịch Thiển Thuật
 - **Hoàn thành trong hoàn cảnh thiếu sách giữa biên ải (1694):** *Đề yếu d.6–11* ghi rõ khi mới tới *Thượng Dương bảo*, hành trang ít sách nên *Trần Mộng Lôi* chỉ bám vào *Bản nghĩa* (*Chu Hy*) cùng một số sách cốt lõi (*Vương Bật chú, Khổng Dĩnh Đạt sớ, Tô Thức truyện, Hồ Quảng Đại toàn, Lai Tri Đức chú*). Chính sự giới hạn ấy lại giúp ông **nói thật, giản gọn, không phô trương trích dẫn**.
 - **Tôn Chu Hy nhưng không mù quáng, lấy Tượng làm chìa khóa:** *Phàm lệ d.2–7* khẳng định đạo *Dịch* gói gọn trong **Lý — Số — Tượng — Chiêm**, nhưng *Số không tự hiển, Lý khó cùng tận*, nên phải **gửi vào Tượng**. Biết rõ *Tượng* thì *Lý* và *Số* đều ở trong đó! Ông theo *Bản nghĩa* nhưng **bỏ thuyết quái biến**, tham khảo *Lai thị* nhưng **bỏ lối thác tổng quá rườm rà**.
-- **Cẩn trọng phân biệt 30 đồ thuyết của người bạn Dương Đạo Thanh:** *Đề yếu d.18–22* nhắc rõ tệp phụ lục *30 đồ thuyết* cuối sách là do bạn ông là *Dương Đạo Thanh* vẽ (*thậm chí tiêu đề đồ số 5 bị chép lặp một chữ Hà*), có chỗ cầu kỳ khác với văn phong thực tế của *Trần Mộng Lôi*, nên *Tứ Khố* vẫn giữ nguyên bản cũ để đối chiếu chứ không trộn vào chính văn!
+- **Cẩn trọng phân biệt 30 đồ thuyết của người bạn Dương Đạo Thanh:** *Đề yếu d.19–22* nhắc rõ tệp phụ lục *30 đồ thuyết* cuối sách là do bạn ông là *Dương Đạo Thanh* vẽ (*thậm chí tiêu đề đồ số 5 bị chép lặp một chữ Hà*), có chỗ cầu kỳ khác với văn phong thực tế của *Trần Mộng Lôi*, nên *Tứ Khố* vẫn giữ nguyên bản cũ để đối chiếu chứ không trộn vào chính văn!
 
 ---
 
@@ -17,7 +17,7 @@ Ba đoạn đầu của *Phàm lệ* là một bản hướng dẫn nhập môn 
 - **Lý — Số — Tượng — Chiêm hợp nhất qua Tượng (d.2–9):** Mọi kinh điển khác chủ yếu nói *Lý*, riêng *Kinh Dịch* kiêm cả *Số*. Nhưng thay vì bàn số huyền bí xa rời đời sống, *Trần Mộng Lôi* khuyên người đọc **giữ Tượng làm trung tâm**, vì ngay lời *Khổng tử* (*lập tượng dĩ tận ý*) cũng cho thấy lý và số nằm trọn trong *Tượng*.
 - **Chiêm nằm sẵn trong Tượng (d.10–15):** Khác với *Bản nghĩa* tách rạch ròi lời *long mã nhật nguyệt* là *Tượng* còn lời *cát hung hối lận* là *Chiêm*, *Trần Mộng Lôi* cho rằng **bình thường xét kỹ Tượng, khi bói mới sáng Chiêm**, luôn đối chiếu thực tế việc mình hỏi để linh hoạt biến thông chứ không cứng nhắc.
 - **Thành thật với phần kiến giải riêng (d.16–21):** Chỗ nào *Chú sớ, Đại toàn* chưa nói rõ hoặc *Bản nghĩa* còn nghi vấn, ông ghi rõ **ý riêng khác hoặc giống Bản nghĩa thế nào**, tuyệt đối không mạo nhận ý cá nhân là lời cổ nhân!
-- **Phê bình giới hạn của phép thác tổng (d.22–25):** Nhận xét thẳng nếu một quẻ đã xét *nội quái, ngoại quái, hai hỗ quái, sáu biến quái* mà còn cộng thêm *thác tổng* thì **tượng lan man quá mức** (*tượng dĩ thái phiếm!*).
+- **Phê bình giới hạn của phép thác tổng (d.22–26):** Nhận xét thẳng nếu một quẻ đã xét *nội quái, ngoại quái, hai hỗ quái, sáu biến quái* mà còn cộng thêm *thác tổng* thì **tượng lan man quá mức** (*tượng dĩ thái phiếm!*).
 
 ---
 
@@ -38,14 +38,15 @@ Kiểm tra trực tiếp ký hiệu quẻ mở đầu từng phần xác nhận 
 
 <!-- page 4 -->
 # Bản đồ định lượng 8 quyển chính văn (tách 8/8 tên quyển cuối tệp)
-Quét trực tiếp trên **8 quyển chính văn** (*167.524 chữ Hán sạch / 9.760 dòng, đã tách trọn 8/8 dòng tên quyển cuối tệp và gộp liền tối đa 4 ký tự*):
+Quét trực tiếp trên **8 quyển chính văn** (*167.476 chữ Hán sạch / 9.752 dòng sau khi tách trọn 8/8 dòng tên quyển cuối tệp, cộng lại đúng 167.524 chữ / 9.760 dòng trước khi tách; gộp liền nối tiếp tối đa 4 ký tự*):
 
-- **Âm dương:** **176 lượt** (*182 lượt gốc*) — mạch khí hóa nền tảng toàn kinh.
+- **Âm dương:** **175 lượt** (*182 lượt gốc, 176 nếu không gộp nối tiếp*) — mạch khí hóa nền tảng toàn kinh.
 - **Chu Hy / Bản nghĩa:** **150 lượt** (*gồm Bản nghĩa 140 và Chu tử 10*) — chứng thực tuyệt đối lời *Đề yếu* rằng sách lấy *Bản nghĩa* làm trụ chính!
-- **Bát quái:** **66 lượt** (*71 lượt gốc*); **Trình tử / Trình truyện:** **48 lượt** (*lượt gốc 48*); **Nhân sự:** **40 lượt** (*41 lượt gốc*).
-- **Hồ Quảng / Đại toàn:** **32 lượt** (*đối chiếu trực tiếp nguồn Đại toàn đời Minh*); **Thái cực:** **14 lượt**.
-- **Quái biến:** **10 lượt** (*11 lượt gốc*); **Hà Đồ:** **10 lượt** (*11 lượt gốc*); **Thác tổng:** **7 lượt**; **Tô Thức / Đông Pha:** **4 lượt**; **Lạc Thư:** **2 lượt**.
-- **Dấu vết trích dẫn trực tiếp khác:** *Lai chú* (**31 lượt** — chứng tỏ tham chiếu trực tiếp chú giải *Lai Tri Đức*), *Tô thị* (**4 lượt**), *Chú sớ* (**2 lượt**, gồm cả hai lối viết chữ *chú*), *Khổng thị* (**1 lượt**), *Vương Bật / Vương thị / Phụ Tự* (**0 lượt** gọi thẳng trong 8 quyển) — cho thấy *Trần Mộng Lôi* chủ yếu lấy tinh ý tổng hợp chứ không bê nguyên văn cổ sớ dài dòng!
+- **Bát quái:** **66 lượt** (*71 lượt gốc*); **Trình tử / Trình truyện:** **48 lượt** (*gồm Trình truyện 29, dị tự 16 và Trình tử 3*); **Nhân sự:** **40 lượt** (*41 lượt gốc*).
+- **Đại toàn:** **32 lượt** (*đối chiếu trực tiếp nguồn Đại toàn đời Minh; riêng chữ Hồ Quảng 0 lượt*); **Thái cực:** **14 lượt**.
+- **Lai chú:** **30 lượt** (*gồm 29 chữ chính thể và 1 chữ giản thể*) — chứng tỏ *Trần Mộng Lôi* vẫn tham chiếu trực tiếp chú giải *Lai Tri Đức*.
+- **Vương chú (Vương Bật):** **14 lượt** (*cộng 1 lượt khắc nhầm chữ Ngọc chú thành 15; riêng các chuỗi Vương Bật, Vương thị, Phụ Tự bằng 0*); **Tô Thức / Đông Pha:** **13 lượt** (*gồm 4 Tô thị và 9 Tô truyện tính cả dị tự*).
+- **Quái biến:** **10 lượt** (*11 lượt gốc*); **Hà Đồ:** **10 lượt** (*11 lượt gốc*); **Thác tổng:** **7 lượt**; **Lạc Thư:** **2 lượt**; **Chú sớ:** **2 lượt** (*gồm hai lối viết chữ chú*); **Khổng thị:** **1 lượt**.
 
 ---
 
@@ -53,7 +54,7 @@ Quét trực tiếp trên **8 quyển chính văn** (*167.524 chữ Hán sạch 
 # Hai tầng tư tưởng tương phản trong cùng một bộ sách: Trần Mộng Lôi và Dương Đạo Thanh
 Đây là điểm cực kỳ thú vị cho người học trên kệ **Hà Lạc — Hoàng Cực**:
 
-- **Tầng chính văn (Q.1–Q.8, 167.524 chữ — Trần Mộng Lôi):** Thực tế, tiết chế, **gần với nhân sự** (*40 lượt Nhân sự*), dè dặt với *quái biến (10)* và *thác tổng (7)*, đúng tinh thần *giải Dịch không rơi vào nói tâm nói trời mơ hồ* (*Đề yếu d.14–16*).
+- **Tầng chính văn (Q.1–Q.8, 167.476 chữ sau khi tách 8 chân trang — Trần Mộng Lôi):** Thực tế, tiết chế, **gần với nhân sự** (*40 lượt Nhân sự*), dè dặt với *quái biến (10)* và *thác tổng (7)*, đúng tinh thần *giải Dịch không rơi vào nói tâm nói trời mơ hồ* (*Đề yếu d.14–16*).
 - **Tầng phụ lục (30 đồ thuyết, 9.102 chữ / 471 dòng — Dương Đạo Thanh):** Say mê cấu trúc toán — hình học phức tạp gồm ba cụm lớn:
 - *Nhóm nền tảng và phối Hà Đồ — Lạc Thư* (**9 đồ:** số 1–9, mở từ *Hà Đồ, Lạc Thư* đến *Tiên thiên chủ sinh Hậu thiên chủ khắc*).
 - *Nhóm Viên đồ xoay trái — xoay phải và 6 hào* (**11 đồ:** số 10–20, chi tiết từ *Sơ hào* đến *Thượng hào* và *Viên đồ tạp soạn*).
@@ -116,19 +117,19 @@ So sánh hai bộ sách giải trọn **64 quẻ** trên cùng kệ **Hà Lạc 
 | *Viên đồ tạp soạn và Phương đồ đầu* | 4 | d.322–373 | Viên đồ tạp soạn, Phương đồ tổng luận, Tung hoành, Kinh vĩ |
 | *Cấu trúc Phương đồ và 36 thác tổng* | 7 | d.381–457 | Tương giao, Trinh hối, Dương trinh âm hối, Nội ngoại, Hợp đồ, 36 thác tổng |
 
-- **Ghi chú đối chiếu:** Đúng **30 đồ thuyết** (*4 + 5 + 4 + 6 + 4 + 7 = 30*), khớp tuyệt đối con số ghi trong *Đề yếu d.18*.
+- **Ghi chú đối chiếu:** Đúng **30 đồ thuyết** (*4 + 5 + 4 + 6 + 4 + 7 = 30*), khớp tuyệt đối con số ghi trong *Đề yếu d.19*.
 
-## Bảng đối chiếu bốn nguồn học thuật được nêu trong Đề yếu so với tần suất gọi tên trực tiếp
+## Bảng đối chiếu bảy nguồn học thuật được nêu trong Đề yếu so với tần suất gọi tên trực tiếp
 
 | Học giả hoặc bộ sách nguồn | Ghi nhận tại *Đề yếu* | Lượt nhắc trong 8 quyển | Nhận xét biên khảo |
 | --- | --- | ---: | --- |
 | *Chu Hy / Bản nghĩa* | Trụ cột chính của bộ sách | 150 | Gồm 140 lượt *Bản nghĩa* và 10 lượt *Chu tử* |
-| *Trình Di / Trình truyện* | Nền nghĩa lý *Bắc Tống* | 48 | Đối chiếu song song cùng *Bản nghĩa* |
-| *Hồ Quảng / Đại toàn* | Nguồn tổng hợp thời *Minh* | 32 | Bổ sung trích dẫn khi *Bản nghĩa* để mở |
-| *Lai Tri Đức / Lai chú* | Tham khảo tượng nhưng bỏ thác tổng | 31 | Gọi thẳng *Lai chú* 31 lần, *thác tổng* chỉ 7 |
-| *Tô Thức / Tô thị* | Tham khảo văn nghĩa *Đông Pha* | 4 | Nhắc gọn khi bàn ý nghĩa nhân sự |
-| *Khổng Dĩnh Đạt / Khổng thị* | Cổ sớ thời *Đường* | 1 | Đã được chắt lọc thay vì trích dài |
-| *Vương Bật / Phụ Tự* | Chú giải *Ngụy — Tấn* | 0 | Nền lịch sử ẩn sau chú sớ gián tiếp |
+| *Trình Di / Trình truyện* | Nền nghĩa lý *Bắc Tống* | 48 | Gồm *Trình truyện* 29, dị tự 16 và *Trình tử* 3 |
+| *Đại toàn* | Nguồn tổng hợp thời *Minh* | 32 | Chữ *Hồ Quảng* là 0; *Hồ thị* (6) chỉ nhiều học giả họ Hồ khác |
+| *Lai chú (Lai Tri Đức)* | Tham khảo tượng nhưng bỏ thác tổng | 30 | Gồm 29 chữ chính thể và 1 giản thể; *thác tổng* chỉ 7 |
+| *Vương chú (Vương Bật)* | Chú giải *Ngụy — Tấn* | 14 | Cộng 1 khắc nhầm *Ngọc chú* là 15 (*Vương Bật / Phụ Tự* = 0) |
+| *Tô Thức (Tô thị / Tô truyện)* | Tham khảo văn nghĩa *Đông Pha* | 13 | Gồm 4 *Tô thị* và 9 *Tô truyện* (tính cả dị tự) |
+| *Khổng Dĩnh Đạt / Khổng thị* | Cổ sớ thời *Đường* | 1 | Đã được chắt lọc thay vì trích dài (*Chú sớ* 2) |
 
 ## Bảng chi tiết 6 đồ thuyết riêng cho từng hào trên Viên đồ (tệp Chu Dịch Thiển Thuật Đồ)
 
@@ -142,7 +143,7 @@ So sánh hai bộ sách giải trọn **64 quẻ** trên cùng kệ **Hà Lạc 
 | Đồ 19 | *Viên đồ thượng hào đồ thuyết* | d.316 | Đóng chu kỳ biến dịch trên cùng của 64 quẻ |
 
 ## Ghi chú cuối cùng về lỗi chép lặp trong phụ lục đồ thuyết
-- **Giữ nguyên chứng tích nguyên bản:** Ở đồ thuyết số **5** (*d.123*, phối *Tiên thiên quái* với *Hà Đồ*), bản khắc số hóa lặp đôi một chữ *Hà*. Chi tiết nhỏ này cùng lời bình thẳng thắn trong *Đề yếu d.18–22* nhắc người đọc luôn phân tách rạch ròi **phần chú giải thực tiễn nhân sự của Trần Mộng Lôi** khỏi **30 đồ thuyết đối xứng của Dương Đạo Thanh**.
+- **Giữ nguyên chứng tích nguyên bản:** Ở đồ thuyết số **5** (*d.123*, phối *Tiên thiên quái* với *Hà Đồ*), bản khắc số hóa lặp đôi một chữ *Hà*. Chi tiết nhỏ này cùng lời bình thẳng thắn trong *Đề yếu d.19–22* nhắc người đọc luôn phân tách rạch ròi **phần chú giải thực tiễn nhân sự của Trần Mộng Lôi** khỏi **30 đồ thuyết đối xứng của Dương Đạo Thanh**.
 
 ---
 
@@ -158,16 +159,16 @@ So sánh hai bộ sách giải trọn **64 quẻ** trên cùng kệ **Hà Lạc 
 
 | Từ khóa hoặc nguồn dẫn | Số lượt (đã gộp liền) | Ý nghĩa trong sách |
 | --- | ---: | --- |
-| *Âm dương* | 176 | Quy luật vận hành đối đãi cơ bản nhất |
+| *Âm dương* | 175 | Quy luật vận hành đối đãi cơ bản nhất (182 gốc, nối tiếp tối đa 4 ký tự) |
 | *Bản nghĩa / Chu tử* | 150 | Hệ trục giải nghĩa chính (Bản nghĩa 140, Chu tử 10) |
 | *Bát quái* | 66 | Tám đơn quái gốc cấu tạo 64 trùng quái |
 | *Trình tử / Trình truyện* | 48 | Đối chiếu mạch nghĩa lý Bắc Tống |
 | *Nhân sự* | 40 | Xu hướng gắn Dịch lý vào việc người thiết thực |
-| *Đại toàn / Hồ Quảng* | 32 | Nguồn tham khảo tổng hợp thời Minh |
-| *Lai chú (Lai Tri Đức)* | 31 | Tham khảo lấy tượng nhưng tiết chế thác tổng |
+| *Đại toàn* | 32 | Nguồn tham khảo tổng hợp thời Minh |
+| *Lai chú (Lai Tri Đức)* | 30 | Tham khảo lấy tượng nhưng tiết chế thác tổng |
+| *Vương chú (Vương Bật)* | 14 | Tham chiếu trực tiếp (cộng 1 khắc nhầm thành 15) |
 | *Thái cực* | 14 | Gốc chung trước khi phân hai cực âm dương |
-| *Quái biến* | 10 | Giữ ở mức tiết chế so với lối cũ |
-| *Hà Đồ* | 10 | Nhắc gọn ở những đoạn gốc số học |
+| *Tô Thức (Tô thị / Tô truyện)* | 13 | Văn nghĩa *Đông Pha* (4 Tô thị, 9 Tô truyện) |
 
 ## Tóm tắt định vị học thuật
 - **Tác phẩm:** *Chu Dịch Thiển Thuật* (8 quyển chính văn + 30 đồ thuyết, *Tứ Khố Toàn Thư*, 11 tệp số hóa).

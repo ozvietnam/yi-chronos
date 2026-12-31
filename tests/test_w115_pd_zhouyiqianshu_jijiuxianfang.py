@@ -174,12 +174,14 @@ def test_w115_pd_zhouyiqianshu_and_jijiuxianfang() -> None:
 def test_w115_domain_accuracy_and_scholarly_notes() -> None:
     zy = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-thien-thuat-tran-mong-loi-pd" / "content.md").read_text(encoding="utf-8")
     zy_m = (_ROOT / "data" / "restored_books" / "ha-lac-chu-dich-thien-thuat-tran-mong-loi-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("177.795", "10.298", "Trần Mộng Lôi", "30 đồ thuyết", "Dương Đạo Thanh", "176", "150", "64 quẻ"):
+    for req in ("177.795", "10.298", "167.476", "Trần Mộng Lôi", "30 đồ thuyết", "Dương Đạo Thanh", "175", "150", "30", "14", "13", "64 quẻ"):
         assert req in zy, req
+    assert "Hồ Quảng / Đại toàn" not in zy
     jj = (_ROOT / "data" / "restored_books" / "kinh-dich-cap-cuu-tien-phuong-pd" / "content.md").read_text(encoding="utf-8")
     jj_m = (_ROOT / "data" / "restored_books" / "kinh-dich-cap-cuu-tien-phuong-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("14.259", "1.074", "Truy Đinh Đoạt Mệnh Thang", "Vĩnh Lạc Đại Điển", "Đạo tạng", "83", "82", "77", "75", "70", "61", "58"):
+    for req in ("14.259", "1.074", "Truy Đinh Đoạt Mệnh Thang", "Vĩnh Lạc Đại Điển", "Đạo tạng", "Nội thác thiên kim tán", "83", "76", "77", "75", "70", "61", "58", "53"):
         assert req in jj, req
+    assert "Thiên kim* (*Tôn Tư Mạc*)" not in jj
     assert "Trần Mộng Lôi" in zy_m and "Vĩnh Lạc Đại Điển" in jj_m
     assert "ha_lac_hoang_cuc" not in zy and "dong_y_van_khi" not in jj
     assert ".txt" not in zy and ".txt" not in jj

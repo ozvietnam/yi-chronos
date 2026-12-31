@@ -15,9 +15,9 @@ Cấp Cứu Tiên Phương là **cẩm nang cấp cứu ngoại khoa, đinh nh�
 *Quyển 1* mở đầu bằng chuyên luận **Bối sang trị pháp** (*bệnh nhọt hậu bối nguy hiểm nhất thời cổ vì thiếu kháng sinh*), chia rõ từng hình thái để nhận diện sớm và xử trí kịp thời:
 
 - **Bốn hình thái cốt lõi được Đề yếu khen ngợi (d.11–13):** *Liên tử phát* (*mụn tụ như gương sen*), *Phong oa phát* (*đục lỗ như tổ ong*), *Tán tẩu lưu chú phát* (*lan tỏa chạy khắp mô mềm*) và *Thận du phát* (*mọc trúng vùng huyệt Thận du*).
-- **Các biến thể vị trí nguy kịch:** *Thận du song phát cập giáp ung, Hữu đáp kiên phát, Tả đáp kiên phát, Đối tâm phát* và *Phát bối lưỡng đầu* (*hai đầu nhọt lan ngược nhau*).
+- **Các biến thể vị trí nguy kịch:** *Thận du song phát cập giáp ung, Hữu đáp kiên phát, Tả đáp kiên phát, Đối tâm phát* và *Phát bối lưỡng đầu* (*hai đầu nhỏ, bốn phía lan rộng*).
 - **Dấu hiệu cảnh báo nặng:** *Phát bối nhược hắc bất đông thống giả tức vi âm* — nhắc người trị bệnh tuyệt đối không được chủ quan khi ổ nhọt sẫm đen mà lại **không thấy đau**, vì đó là **âm chứng** suy kiệt nguy kịch!
-- **Phương pháp xử trí tại chỗ:** Từ phép *rút mủ bằng ống hút*, *gia giảm tạo giác thích khi nhọt chưa vỡ*, *thuốc rửa vết thương (tẩy dược phương)*, *thuốc xóa sẹo sau khi lành* đến bài phương kinh nghiệm bổ sung gắn tên *Dụ Gia Ngôn*.
+- **Phương pháp xử trí tại chỗ:** Từ phép *hút độc bằng ống trúc*, *gia giảm tạo giác thích khi nhọt chưa vỡ*, *thuốc rửa vết thương (tẩy dược phương)*, *thuốc xóa sẹo sau khi lành* đến bài phương kinh nghiệm bổ sung gắn tên *Dụ Gia Ngôn*.
 
 ---
 
@@ -55,10 +55,10 @@ Hai quyển cuối khép lại bộ cẩm nang cấp cứu dù *Đề yếu d.17
 # Bản đồ định lượng toàn bộ 6 quyển chính văn (0/6 chân trang)
 Quét trực tiếp trên **6 quyển chính văn** (*13.910 chữ Hán sạch / 1.050 dòng, gộp liền tối đa 4 ký tự*) vẽ ra **đặc trưng của một cuốn cẩm nang bào chế ngoại khoa**:
 
-- **Dạng bào chế dẫn đầu tuyệt đối:** **Tán (bột)** **83** lượt (*90 gốc*), **Phương** **82** lượt, **Hoàn (viên)** **75** lượt (*82 gốc*), **Thang (sắc)** **70** lượt (*71 gốc*), **Tửu (rượu dẫn)** **61** lượt (*64 gốc*), **Cao** **38** lượt (*39 gốc*).
-- **Thao tác ngoại khoa tại chỗ:** **Dán (thiếp)** **22** lượt (*24 gốc*), **Đắp (phu)** **21** lượt (*22 gốc*), **Cứu ngải** **16** lượt (*18 gốc*).
-- **Ba cặp yếu tố bệnh sinh nổi trội:** **Độc** **77** lượt, **Phong** **55** lượt (*56 gốc*), **Huyết** **55** lượt (*58 gốc*), **Hỏa** **41** lượt.
-- **Đối chiếu nguồn trích dẫn cổ:** Chỉ nhắc *Thiên kim* **1 lượt** và *Tiên phương* **7 lượt**; hoàn toàn **0 lượt** dẫn *Nội kinh, Trọng Cảnh, Hoa Đà, Tôn Chân Nhân, Đạo tạng* — đúng bản chất một tập **phương nghiệm truyền tay** cô đặc, ít trích dẫn kinh viện!
+- **Dạng bào chế dẫn đầu tuyệt đối (đã tách 6 tiêu đề quyển khỏi thân bài):** **Tán (bột)** **83** lượt (*90 gốc*), **Phương** **76** lượt (*82 nếu cộng 6 tiêu đề quyển*), **Hoàn (viên)** **75** lượt (*82 gốc*), **Thang (sắc)** **70** lượt (*71 gốc*), **Tửu (rượu dẫn)** **61** lượt (*64 gốc*), **Cao** **38** lượt (*39 gốc*).
+- **Thao tác ngoại khoa tại chỗ:** **Đắp / bôi (gộp cả hai chữ phú / phu)** **33** lượt (*34 gốc: gồm 21 chữ phu từ 22 gốc và 12 chữ phó*), **Dán (thiếp)** **22** lượt (*24 gốc*), **Cứu ngải** **15** lượt (*18 gốc, 16 nếu không gộp nối tiếp*).
+- **Bốn yếu tố bệnh sinh nổi trội:** **Độc** **77** lượt, **Phong** **55** lượt (*56 gốc*), **Huyết** **55** lượt (*58 gốc*), **Hỏa** **41** lượt.
+- **Đối chiếu nguồn trích dẫn cổ:** Trong thân bài chỉ nhắc *Tiên phương* đúng **1 lượt** (*ở Quyển 6; 7 nếu tính cả 6 dòng tiêu đề đầu quyển*), **0 lượt** trích sách của *Tôn Tư Mạc* (*1 chữ Thiên kim duy nhất ở Q.1 d.7 nằm trong tên bài Nội thác thiên kim tán!*); hoàn toàn **0 lượt** dẫn *Nội kinh, Trọng Cảnh, Hoa Đà, Tôn Chân Nhân, Đạo tạng* — đúng bản chất một tập **phương nghiệm truyền tay** cô đặc, ít trích dẫn kinh viện!
 
 ---
 
@@ -97,7 +97,7 @@ Trên kệ **Đông y — Vận khí**, việc đặt *Cấp Cứu Tiên Phươn
 | Hạng mục thống kê | Số lượt (đã gộp liền) | Nhóm chức năng trong cấp cứu ngoại khoa |
 | --- | ---: | --- |
 | *Tán (thuốc bột)* | 83 | Dạng bào chế nhanh nhất để bôi hoặc uống cấp tốc |
-| *Phương (đơn thuốc)* | 82 | Mật độ công thức rất cao trên nền 13.910 chữ |
+| *Phương (thân bài, tách 6 tiêu đề)* | 76 | Mật độ công thức rất cao (82 nếu gồm 6 tiêu đề quyển) |
 | *Độc* | 77 | Yếu tố bệnh sinh cần bài trừ đầu tiên |
 | *Hoàn (thuốc viên)* | 75 | Dự trữ sẵn như viên ngậm giải độc ở Quyển 5 |
 | *Thang (thuốc sắc)* | 70 | Trọng tâm nội trị tiêu biểu là Truy đinh đoạt mệnh thang |
@@ -107,9 +107,9 @@ Trên kệ **Đông y — Vận khí**, việc đặt *Cấp Cứu Tiên Phươn
 | *Huyết* | 55 | Gốc ứ trệ gây đau nhức, vỡ mủ và xuất huyết |
 | *Hỏa* | 41 | Độc nhiệt bùng phát ở đinh sang và mắt đỏ |
 | *Cao (thuốc dán mềm)* | 38 | Đắp kín rút mủ và làm dịu ổ viêm tại chỗ |
-| *Dán / Đắp (thiếp / phu)* | 43 | Tổng hai thao tác trực tiếp ngoài da (22 + 21) |
+| *Dán / Đắp (thiếp + hai chữ đắp)* | 53 | Tổng gộp liền 3 thao tác trực tiếp ngoài da (58 gốc) |
 
-- **Ghi chú biên khảo:** Các số liệu được quét sau khi xác nhận **0/6 quyển có chân trang tên quyển**; các cặp trùng cách tối đa *4 ký tự* được gộp còn 1 lượt (*thiếp 22 + phu 21 = 43 lượt cộng rời*).
+- **Ghi chú biên khảo:** Các số liệu được quét sau khi xác nhận **0/6 quyển có chân trang tên quyển** và tách sạch **6 dòng tiêu đề đầu quyển** khi đếm *Phương / Tiên phương*; các cặp trùng nối tiếp cách tối đa *4 ký tự* được gộp còn 1 lượt.
 
 ---
 
@@ -160,12 +160,12 @@ Trên kệ **Đông y — Vận khí**, việc đặt *Cấp Cứu Tiên Phươn
 
 | Nhóm kiểm tra nguyên bản | Lượt gốc | Lượt sau gộp (tối đa 4 ký tự) | Kết luận đọc đối chiếu |
 | --- | ---: | ---: | --- |
-| *Tiên phương* (*kể cả dị tự chữ tiên ở Q.3*) | 7 | 7 | Nhắc đúng tên sách trong chính văn |
-| *Thiên kim* (*Tôn Tư Mạc*) | 1 | 1 | Duy nhất 1 lượt nhắc cổ phương ngoài |
+| *Tiên phương* (*thân bài, tách 6 tiêu đề*) | 1 | 1 | Xuất hiện ở *Q.6* (7 nếu cộng 6 tiêu đề gồm dị tự *Q.3*) |
+| *Nội thác thiên kim tán* (*Q.1 d.7*) | 1 | 1 | Tên bài thuốc, không phải trích sách *Tôn Tư Mạc* |
 | *Nội kinh / Trọng Cảnh / Hoa Đà / Đạo tạng* | 0 | 0 | Xác nhận tính thực dụng không kinh viện |
 | *Tiểu nhi* (*dồn ở Quyển 6*) | 4 | 4 | Phù hợp tiêu đề phụ phương trẻ nhỏ |
-| *Cứu ngải* (*thao tác ngoại khoa*) | 18 | 16 | Kết hợp cứu ấm song hành đắp thuốc |
-| *Truy đinh đoạt mệnh thang* (*Q.2*) | 2 | 2 | Danh phương nổi bật nhất được *Đề yếu* nêu tên |
+| *Cứu ngải* (*thao tác ngoại khoa*) | 18 | 15 | Gộp nối tiếp 4 ký tự (16 nếu không nối tiếp) |
+| *Truy đinh đoạt mệnh thang* (*Q.1 d.7 và Q.2 d.154*) | 2 | 2 | Danh phương nổi bật nhất được *Đề yếu* nêu tên |
 
 ## Tóm tắt định vị học thuật
 - **Tác phẩm:** *Cấp Cứu Tiên Phương* (6 quyển *Tứ Khố Toàn Thư*, 8 tệp số hóa).
