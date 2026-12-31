@@ -245,15 +245,12 @@ def get_wiki_12_tang_tan_bien_guard(response: Response) -> dict[str, Any]:
 
 @router.get("/cjk-search")
 def search_wiki_12_tang_cjk(
-    response: Response,
     q: str = Query(default="", max_length=120),
     school: str = Query(default="", max_length=40),
     limit: int = 20,
 ) -> dict[str, Any]:
     """Tìm Hán tự GĐ 2 xuyên từ điển 4 cột PUBLIC-DOMAIN, bảng `passages` và `tabular_verses` (0-LLM)."""
-    payload = search_cjk_unified(query=q, school=school, limit=limit)
-    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
-    return payload
+    return search_cjk_unified(query=q, school=school, limit=limit)
 
 
 @router.post("/simulate-route")

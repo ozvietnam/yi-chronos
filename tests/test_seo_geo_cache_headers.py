@@ -137,26 +137,46 @@ def test_wiki12_static_endpoints_set_cache_control_on_200_only(monkeypatch) -> N
 
     monkeypatch.setattr(ws, "list_polyphonic_topics", lambda **_kw: {"items": []})
     monkeypatch.setattr(ws, "get_tan_bien_benh_nang_guard", lambda: {"enabled": True})
-    monkeypatch.setattr(ws, "search_cjk_unified", lambda **_kw: {"items": []})
+    monkeypatch.setattr(
+        ws,
+        "search_cjk_unified",
+        lambda **_kw: {"lexicon_items": [], "passages": [], "tabular_verses": []},
+    )
     monkeypatch.setattr(ws, "search_lexicon_4col", lambda **_kw: {"items": []})
     monkeypatch.setattr(ws, "lookup_char_etymology_safe", lambda *_a, **_kw: [])
     monkeypatch.setattr(ws, "extract_particles_safe", lambda *_a, **_kw: [])
     monkeypatch.setattr(ws, "list_kinh_truyen_160_safe", lambda **_kw: {"items": []})
-    monkeypatch.setattr(ws, "search_shuowen_safe", lambda **_kw: {"items": []})
-    monkeypatch.setattr(ws, "get_shuowen_overview_safe", lambda: {"total": 540})
-    monkeypatch.setattr(ws, "build_debate_graph", lambda slug: None if slug == "missing" else {"nodes": []})
     monkeypatch.setattr(
         ws,
-        "render_monograph_pdf",
-        lambda slug: (_ for _ in ()).throw(PermissionError("locked")) if slug == "locked" else (b"%PDF-1.4", "ok.pdf"),
+        "search_shuowen_safe",
+        lambda **_kw: {"radicals": [], "entries": []},
     )
+    monkeypatch.setattr(ws, "get_shuowen_overview_safe", lambda: {"total": 540})
+
+    def _fake_graph(slug: str):
+        if slug == "missing":
+            return None
+        if slug == "locked":
+            raise PermissionError("locked")
+        return {"nodes": []}
+
+    def _fake_pdf(slug: str):
+        if slug == "missing":
+            return None
+        if slug == "locked":
+            raise PermissionError("locked")
+        if slug == "broken":
+            raise RuntimeError("pdf down")
+        return (b"%PDF-1.4\n%%EOF\n", "ok.pdf")
+
+    monkeypatch.setattr(ws, "build_debate_graph", _fake_graph)
+    monkeypatch.setattr(ws, "render_monograph_pdf", _fake_pdf)
 
     client = TestClient(app_main.app)
     expected_cc = ws._STATIC_CATALOG_CACHE_CONTROL
     for url in (
         "/api/wiki-12-tang/adr0002/polyphonic",
         "/api/wiki-12-tang/adr0002/tan-bien-guard",
-        "/api/wiki-12-tang/cjk-search?q=a",
         "/api/wiki-12-tang/lexicon/search?q=a",
         "/api/wiki-12-tang/kinh-truyen-160",
         "/api/wiki-12-tang/thuyet-van-540",
@@ -166,7 +186,23 @@ def test_wiki12_static_endpoints_set_cache_control_on_200_only(monkeypatch) -> N
         r = client.get(url)
         assert r.status_code == 200, url
         assert r.headers.get("cache-control") == expected_cc, url
+        if url.endswith("/export-pdf"):
+            assert r.headers.get("content-disposition") == 'attachment; filename="ok.pdf"'
+            assert r.headers.get("x-content-type-options") == "nosniff"
 
-    # 404 / 403 không được gắn Cache-Control public.
-    assert client.get("/api/wiki-12-tang/monographs/missing/debate-graph").headers.get("cache-control") is None
-    assert client.get("/api/wiki-12-tang/monographs/locked/export-pdf").headers.get("cache-control") is None
+    # cjk-search trả passages từ wiki.sqlite3 nên TUYỆT ĐỐI không gắn Cache-Control public.
+    r_cjk = client.get("/api/wiki-12-tang/cjk-search?q=a")
+    assert "public" not in (r_cjk.headers.get("cache-control") or "")
+
+    # 403 / 404 / 503 / 422 không được gắn Cache-Control public.
+    for err_url, code in (
+        ("/api/wiki-12-tang/monographs/missing/debate-graph", 404),
+        ("/api/wiki-12-tang/monographs/locked/debate-graph", 403),
+        ("/api/wiki-12-tang/monographs/missing/export-pdf", 404),
+        ("/api/wiki-12-tang/monographs/locked/export-pdf", 403),
+        ("/api/wiki-12-tang/monographs/broken/export-pdf", 503),
+        ("/api/wiki-12-tang/thuyet-van-540?volume=99", 422),
+    ):
+        r_err = client.get(err_url)
+        assert r_err.status_code == code, err_url
+        assert "public" not in (r_err.headers.get("cache-control") or ""), err_url
