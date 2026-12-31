@@ -1,6 +1,6 @@
-"""Chiếu Đởm Kinh — An Sao 18 Phi Tinh.
+"""Chiếu Đởm Kinh — An Sao 19 sao (12 nhóm A + 4 nhóm B + Hình, Khốc, Diêu).
 
-Engine PARALLEL với engine.tu_vi.an_sao chính thống (14 chính tinh).
+Hệ thống song song với engine.tu_vi.an_sao chính thống (14 chính tinh).
 
 Theo Q4 p0272-p0273 (Phase A Batch 4 thâm nhuần 2026-05-20):
 
@@ -28,7 +28,7 @@ Theo Q4 p0272-p0273 (Phase A Batch 4 thâm nhuần 2026-05-20):
 **Khởi Đại Hạn / Tiểu Vận lệ** (p0273 r010-r012):
 > Dương nam Âm nữ thuận, Âm nam Dương nữ nghịch.
 
-Iron Rule: KHÔNG conflict với main an_sao.py — engine namespace riêng.
+Quy tắc tách biệt: KHÔNG xung đột với an_sao.py chính — giữ không gian tên riêng.
 Convention âm-dương ĐẢO của Chiếu Đởm Kinh (Q4 p0273): Giáp Bính Mậu Canh Nhâm = ÂM.
 """
 from __future__ import annotations
@@ -195,7 +195,7 @@ def cast_chieu_dom_kinh(
 
     Returns:
         {
-          "stars": {17 stars → branch},
+          "stars": {19 sao → địa chi},
           "menh_branch": str,
           "dai_han_cycles": [...],
           "source_refs": [...]
@@ -222,7 +222,7 @@ def cast_chieu_dom_kinh(
     # Step 7: An Đại Hạn
     dai_han = an_dai_han_cdk(menh, year_stem, gender)
 
-    # Combine all 17 stars (18 if include Tử Vi as Group A "Tử")
+    # Gộp đủ 19 sao: 12 nhóm A (gồm Tử) + 4 nhóm B + Hình, Khốc, Diêu
     all_stars = {**group_a, **group_b, "Hình": hinh, "Khốc": khoc, "Diêu": dieu}
 
     return {
@@ -257,7 +257,7 @@ if __name__ == "__main__":
     )
     print("=== Chiếu Đởm Kinh chart — mẫu kiểm thử (Giáp Tý, tháng 4, Ngọ) ===")
     print(f"\nMệnh CDK: {result['menh_branch']}")
-    print(f"\n18 sao positions:")
+    print("\n19 sao positions:")
     for star, branch in result["stars"].items():
         print(f"  {star:10s} tại {branch}")
     print(f"\nĐại Hạn cycles ({len(result['dai_han_cycles'])}):")

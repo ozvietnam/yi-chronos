@@ -292,4 +292,96 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
       Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
     }
   });
+
+  it("đóng ctx và dừng micro sạch khi resume lỗi đồng thời với getUserMedia hoặc bị abort sau getUserMedia", async () => {
+    const origNav = globalThis.navigator;
+    const origWin = globalThis.window;
+
+    // Ca A: resume() ném đồng bộ -> vẫn đóng ctx, không gọi getUserMedia
+    let closedA = 0;
+    let gumA = 0;
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { mediaDevices: { getUserMedia: async () => { gumA += 1; throw new Error("should-not-run"); } } },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class SyncThrowResumeCtx {
+          constructor() { this.state = "suspended"; this.sampleRate = 16000; }
+          resume() { throw new Error("sync-resume-boom"); }
+          async close() { closedA += 1; }
+        },
+      },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      await expect(measureMicrophone5s({ durationMs: 100 })).rejects.toThrow("sync-resume-boom");
+      expect(closedA).toBe(1);
+      expect(gumA).toBe(0);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+
+    // Ca B: getUserMedia reject đồng thời resume() reject -> không rò promise, vẫn đóng ctx
+    let closedB = 0;
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: { mediaDevices: { getUserMedia: async () => { throw new Error("MicDenied"); } } },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class RejectBothCtx {
+          constructor() { this.state = "suspended"; this.sampleRate = 16000; }
+          resume() { return Promise.reject(new Error("ResumeFailed")); }
+          async close() { closedB += 1; }
+        },
+      },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      await expect(measureMicrophone5s({ durationMs: 100 })).rejects.toThrow("MicDenied");
+      expect(closedB).toBe(1);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+
+    // Ca C: signal.aborted ngay sau khi getUserMedia trả stream -> dừng track và đóng ctx
+    let stoppedC = 0;
+    let closedC = 0;
+    const ac = new AbortController();
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        mediaDevices: {
+          getUserMedia: async () => {
+            ac.abort();
+            return { getTracks: () => [{ stop: () => { stoppedC += 1; } }] };
+          },
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        AudioContext: class AbortAfterGumCtx {
+          constructor() { this.state = "suspended"; this.sampleRate = 16000; }
+          resume() { return Promise.resolve(); }
+          async close() { closedC += 1; }
+        },
+      },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      await expect(measureMicrophone5s({ durationMs: 100, signal: ac.signal })).rejects.toThrow("Đã hủy");
+      expect(stoppedC).toBe(1);
+      expect(closedC).toBe(1);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+  });
 });

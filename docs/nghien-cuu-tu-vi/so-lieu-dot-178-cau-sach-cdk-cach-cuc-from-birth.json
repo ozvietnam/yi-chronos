@@ -1,0 +1,192 @@
+{
+  "dot": 178,
+  "chuyen_khao": 76,
+  "cau_sach": {
+    "co_dinh_keys": [
+      "mo",
+      "canh",
+      "ket"
+    ],
+    "bo_cuc_totals": {
+      "phe_menh": 10,
+      "phe_menh_sau": 18
+    },
+    "brightness_cells_checked": 168,
+    "tan_bien_vs_toan_thu_bucket_diffs": 63,
+    "tan_bien_vs_toan_thu_bucket_diff_pct": 37.5,
+    "toan_thu_bat_dac_cells_count": 6,
+    "sang_vs_ham_or_bat_dac_inversions_count": 14,
+    "sang_vs_ham_or_bat_dac_inversions": [
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Sửu",
+        "tan_bien": "đắc",
+        "toan_thu": "hãm"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Dần",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Sửu",
+        "tan_bien": "đắc",
+        "toan_thu": "bất đắc"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Thân",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Tý",
+        "tan_bien": "hãm",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Mão",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Ngọ",
+        "tan_bien": "hãm",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Thân",
+        "tan_bien": "vượng",
+        "toan_thu": "hãm"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Dậu",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Mão",
+        "tan_bien": "hãm",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Thìn",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Dậu",
+        "tan_bien": "hãm",
+        "toan_thu": "vượng"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Tuất",
+        "tan_bien": "hãm",
+        "toan_thu": "miếu"
+      },
+      {
+        "sao": "Phá Quân",
+        "chi": "Dần",
+        "tan_bien": "hãm",
+        "toan_thu": "đắc"
+      }
+    ],
+    "co_nang_probes": {
+      "plain_tu_sat": true,
+      "zw_plus_punct_tu_sat": false,
+      "underscore_tu_sat": true,
+      "star_tu_sat": true,
+      "zw_only_tu_sat": true,
+      "normal_sentence": false
+    },
+    "docstring_has_adr_token": true
+  },
+  "chieu_dom_kinh_an_sao": {
+    "total_combos_checked": 1728,
+    "star_counts_seen": [
+      19
+    ],
+    "uniform_144_each": {
+      "menh_branch": true,
+      "hinh": true,
+      "dieu": true,
+      "khoc": true
+    },
+    "dai_han_polarity_sample": {
+      "Giap_nam_am_nghich": [
+        "Tý",
+        "Hợi",
+        "Tuất"
+      ],
+      "At_nam_duong_thuan": [
+        "Tý",
+        "Sửu",
+        "Dần"
+      ]
+    },
+    "docstring_has_iron_rule": true,
+    "docstring_claims_18_phi_tinh": true
+  },
+  "cach_cuc_sach": {
+    "rules_count": 134,
+    "khong_the_co_count": 6,
+    "chua_dung_count": 10,
+    "da_thanh_adr_0002_count": 1,
+    "loai_distribution": {
+      "cat": 89,
+      "hung": 9,
+      "trung": 36
+    },
+    "sample_total": 1728,
+    "sample_scope": "12_hoa_giap_dau_x_12_thang_x_12_gio_day15_nam",
+    "sample_nonzero_count": 1637,
+    "sample_nonzero_pct": 94.7338,
+    "sample_avg_hits_per_chart": 3.1383,
+    "sample_unique_ma_hit": 99,
+    "sample_top5": [
+      {
+        "ma": "loc_ton_dien_tai",
+        "count": 288
+      },
+      {
+        "ma": "loc_cu_no_boc",
+        "count": 216
+      },
+      {
+        "ma": "ta_huu_trieu_vien",
+        "count": 216
+      },
+      {
+        "ma": "hoa_cach",
+        "count": 192
+      },
+      {
+        "ma": "toa_quy_huong_quy",
+        "count": 160
+      }
+    ]
+  },
+  "from_birth": {
+    "hour_branch_uniform_2_each": true,
+    "leap_month_boundary": {
+      "m1_d15_leap": 1,
+      "m1_d16_leap": 2,
+      "m12_d16_leap": 1,
+      "m6_d20_non_leap": 6
+    },
+    "cast_la_so_has_early_zi": true,
+    "cast_chieu_dom_has_early_zi": false,
+    "cast_la_so_has_tu_hoa_phai": true
+  }
+}

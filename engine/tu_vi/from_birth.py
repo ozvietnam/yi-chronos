@@ -138,9 +138,10 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
                               timezone: str = "Asia/Ho_Chi_Minh",
                               gender: str = "nam",
                               birth_longitude: Optional[float] = None,
-                              birth_province: Optional[str] = None) -> dict:
-    """Cast lá số Chiếu Đởm Kinh (Bắc phái / 18 Phi Tinh) từ giờ sinh dương lịch.
-    Hệ PARALLEL với Tử Vi chính thống → namespace riêng cho sage chieu_dom."""
+                              birth_province: Optional[str] = None,
+                              early_zi: Optional[bool] = None) -> dict:
+    """Cast lá số Chiếu Đởm Kinh (Bắc phái / 19 sao) từ giờ sinh dương lịch.
+    Hệ song song với Tử Vi chính thống → namespace riêng cho sage chieu_dom."""
     from core.true_solar_time import gio_mat_troi
     from engine.yi_wiki.lich_conversion import SolarDateTime, solar_to_lunar
     from engine.tu_vi.chieu_dom_kinh_an_sao import cast_chieu_dom_kinh
@@ -149,7 +150,7 @@ def cast_chieu_dom_from_birth(*, birth_datetime_local: str,
     local_dt = _dt.fromisoformat(bdt)
     solar = SolarDateTime(year=local_dt.year, month=local_dt.month, day=local_dt.day,
                           hour=local_dt.hour, minute=local_dt.minute)
-    lunar = solar_to_lunar(solar)
+    lunar = solar_to_lunar(solar, early_zi=early_zi)
     year_stem, year_branch = _nam_can_chi(lunar.lunar_year)  # Bắc phái cũng là Tử Vi → năm âm lịch
     return cast_chieu_dom_kinh(
         year_stem=year_stem,

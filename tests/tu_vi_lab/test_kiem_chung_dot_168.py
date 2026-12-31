@@ -36,14 +36,28 @@ def test_dang_son_truc_144_cap_thang_gio() -> None:
 def test_partner_traits_va_phu_the_signals() -> None:
     pt_live, ps_live = k168.audit_partner_traits_and_signals()
     snap = _snap()
-    assert pt_live == snap["phu_the_partner_traits"]
+    pt_snap = snap["phu_the_partner_traits"]
     assert ps_live == snap["phu_the_signals"]
-    assert pt_live["registries_count"] == 14
-    assert pt_live["keys_count"] == 37
-    assert pt_live["trait_dicts_count"] == 104
-    assert pt_live["missing_or_empty_trait_dicts"] == 28
-    assert pt_live["self_harm_hits_count"] == 0
-    assert pt_live["single_keys_unique_count"] == 12
+    # Các bất biến kho không đổi khóa theo ảnh chụp lịch sử Đợt 168
+    for field in (
+        "registries_count",
+        "keys_count",
+        "trait_dicts_count",
+        "missing_or_empty_trait_dicts",
+        "missing_or_empty_trait_pct",
+        "self_harm_hits_count",
+        "sample_total",
+        "sample_scope",
+        "vcd_count",
+    ):
+        assert pt_live[field] == pt_snap[field]
+    # Sau Đợt 176: *_single chỉ khớp cung độc tọa và Thiên Đồng+Thiên Lương về đúng Dần/Thân (2_8)
+    assert pt_live["multi_key_count"] == 0
+    assert pt_live["multi_key_pct"] == 0.0
+    assert pt_live["single_keys_unique_count"] == 0
+    assert pt_live["single_keys_firing_on_two_star_palaces"] == {}
+    assert pt_live["empty_non_vcd_count"] == 120
+    assert pt_live["empty_traits_count"] == 348
     assert ps_live["sample_total"] == 1728
     assert sum(v["count"] for v in ps_live["dao_hoa_field"].values()) == 1728
     assert sum(v["count"] for v in ps_live["doc_than_risk"].values()) == 1728
