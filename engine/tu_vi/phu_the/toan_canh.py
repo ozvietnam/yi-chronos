@@ -109,7 +109,7 @@ def _Q15_tham_lang_loc_cung_sang_lap(la_so: dict) -> dict[str, Any]:
             "✅ Tham Lang Hóa Lộc ở Sự Nghiệp + Phu Thê có Tử-Tham/Vũ-Tham → "
             "vợ chồng cùng nhau SÁNG LẬP sự nghiệp"
             if detected
-            else "Không có pattern Tham Lang Lộc-Sự Nghiệp + Tham combo Phu Thê"
+            else "Không có tổ hợp Tham Lang Lộc-Sự Nghiệp + Tham hội Phu Thê"
         ),
     }
 
@@ -276,7 +276,7 @@ def _Q18_thien_ma_da_la_sat_phu(la_so: dict, gender: str) -> dict[str, Any]:
             "⚠ Thiên Mã + Đà La + sát tinh ở Mệnh hoặc Phu Thê (nữ mệnh) → "
             "sách: dễ chọn lầm người, cần cẩn trọng"
             if detected
-            else "Không có pattern lầm lạc"
+            else "Không có tổ hợp lầm lạc"
         ),
     }
 
@@ -306,7 +306,7 @@ def _Q19_cu_mon_menh_thi_phi(la_so: dict) -> dict[str, Any]:
         "severity": severity,
         "paradigm": (
             f"⚠ Cự Môn tọa Mệnh → 'tiếng thị phi' suốt đời, "
-            f"cross Phu Thê mức độ {severity}"
+            f"liên cung Phu Thê mức độ {severity}"
             if detected
             else "Không có Cự Môn Mệnh"
         ),
@@ -376,9 +376,9 @@ def _Q21_tham_lang_dao_hoa_tu_tuc(la_so: dict) -> dict[str, Any]:
         "detected": detected,
         "paradigm": (
             "⚠ Tham Lang + sao đào hoa tại Tử Tức + Tham Lang ở Phu Thê → "
-            "cross-bind: tình ái rối ren có thể lan sang con cái"
+            "liên cung: tình ái rối ren có thể lan sang con cái"
             if detected
-            else "Không có pattern Tham Lang đào hoa Tử Tức-Phu Thê"
+            else "Không có tổ hợp Tham Lang đào hoa Tử Tức-Phu Thê"
         ),
     }
 
@@ -435,7 +435,7 @@ def _Q23_lien_trinh_ki_huynh_de_pha_phu(la_so: dict) -> dict[str, Any]:
             "⚠ Liêm Trinh Hóa Kỵ ở Huynh Đệ + Phá Quân ở Phu Thê → "
             "bạn đời bất hòa với anh chị em mệnh tạo"
             if detected
-            else "Không có pattern Liêm Hóa Kỵ-Huynh × Phá Phu"
+            else "Không có tổ hợp Liêm Hóa Kỵ-Huynh × Phá Phu"
         ),
     }
 
@@ -457,7 +457,7 @@ def _Q24_cu_mon_phu_mau_phu_the(la_so: dict) -> dict[str, Any]:
             "⚠ Cự Môn ở CẢ Phụ Mẫu + Phu Thê → "
             "bất hòa lớn giữa gia đình mình và gia đình bạn đời"
             if detected
-            else "Không có pattern Cự Môn cross Phụ Mẫu-Phu Thê"
+            else "Không có tổ hợp Cự Môn liên cung Phụ Mẫu-Phu Thê"
         ),
     }
 
@@ -562,7 +562,6 @@ def _Q27_meta_aggregate(v3_result: dict, v4_rules: dict) -> dict[str, Any]:
         elif paradigm.startswith("✅"):
             diem_cat.append(f"{key}: {paradigm}")
 
-    total = len(canh_bao) + len(diem_cat)
     score_cat = len(diem_cat)
     score_hung = len(canh_bao)
     net = score_cat - score_hung
