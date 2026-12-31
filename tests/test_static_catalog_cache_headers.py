@@ -59,3 +59,51 @@ def test_restored_books_list_has_cache_header_and_private_routes_do_not() -> Non
     priv_post = client.post("/api/yi-lexicon/concepts", json={})
     assert priv_post.status_code == 401
     assert "public" not in (priv_post.headers.get("cache-control") or "")
+
+
+def test_restored_book_export_pdf_cache_headers_and_error_guards(monkeypatch) -> None:
+    from engine.yi_library import restored_books
+
+    client = TestClient(app)
+
+    monkeypatch.setattr(
+        restored_books,
+        "render_restored_book_pdf",
+        lambda book_id: (b"%PDF-1.4\n%%EOF\n", f"yi-chronos-{book_id}.pdf"),
+    )
+    ok = client.get("/api/library/restored-books/sach-pd-mau/export-pdf")
+    assert ok.status_code == 200
+    assert ok.headers.get("cache-control") == "public, max-age=300, stale-while-revalidate=600"
+    assert ok.headers.get("x-content-type-options") == "nosniff"
+    assert ok.content.startswith(b"%PDF-")
+
+    def _raise_perm(_book_id: str):
+        raise PermissionError("non-PD locked")
+
+    monkeypatch.setattr(restored_books, "render_restored_book_pdf", _raise_perm)
+    locked = client.get("/api/library/restored-books/sach-khoa/export-pdf")
+    assert locked.status_code == 403
+    assert locked.headers.get("cache-control") == "private, no-store"
+    assert "Cookie" in (locked.headers.get("vary") or "")
+
+    monkeypatch.setattr(restored_books, "render_restored_book_pdf", lambda _book_id: None)
+    missing = client.get("/api/library/restored-books/khong-ton-tai/export-pdf")
+    assert missing.status_code == 404
+    assert missing.headers.get("cache-control") == "no-store"
+
+    def _raise_rt(_book_id: str):
+        raise RuntimeError("missing weasyprint")
+
+    monkeypatch.setattr(restored_books, "render_restored_book_pdf", _raise_rt)
+    err = client.get("/api/library/restored-books/sach-loi/export-pdf")
+    assert err.status_code == 503
+    assert err.headers.get("cache-control") == "no-store"
+
+    def _raise_content_perm(_book_id: str, page=None, public_only=True):
+        raise PermissionError("non-PD locked")
+
+    monkeypatch.setattr(restored_books, "get_book_content", _raise_content_perm)
+    locked_content = client.get("/api/library/restored-books/sach-khoa/content")
+    assert locked_content.status_code == 403
+    assert locked_content.headers.get("cache-control") == "private, no-store"
+    assert "public" not in (locked_content.headers.get("cache-control") or "")

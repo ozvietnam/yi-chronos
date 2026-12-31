@@ -366,6 +366,16 @@ def _build_2027_empirical_part7_section() -> list[str]:
     d10 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-10.json").read_text(encoding="utf-8"))
     d11 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-11.json").read_text(encoding="utf-8"))
     d12 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-12.json").read_text(encoding="utf-8"))
+    pt180 = json.loads((ROOT / "docs/nghien-cuu-phong-thuy/so-lieu-phi-tinh-180y.json").read_text(encoding="utf-8"))
+    pt180_y0, pt180_y1 = pt180["cycle_years"]
+    pt180_charts = pt180["total_charts"]
+    pt180_dirty = pt180["pt4_flag_base_rates"]["dirty_outer_palaces_per_chart"]
+    pt180_clean = pt180_charts - sum(v["count"] for v in pt180_dirty.values())
+    pt180_palaces = pt180["pt5_palace_asymmetry_and_2027"]["by_palace"]
+    pt180_top = max(pt180_palaces.values(), key=lambda p: p["dirty_charts"])
+    pt180_nn = pt180["pt4_flag_base_rates"]["nhi_ngu_events_per_year"]
+    pt180_nn_years = sum(v["years"] for v in pt180_nn.values())
+    pt180_nn_min, pt180_nn_max = min(int(k) for k in pt180_nn), max(int(k) for k in pt180_nn)
 
     lx_block = d10["lap_xuan_vs_tet_2020_2030"]
     lx27 = lx_block["year_2027"]
@@ -413,11 +423,11 @@ def _build_2027_empirical_part7_section() -> list[str]:
         f"kiểm định độc lập giữa ngũ hành ngày và Hoàng Đạo cho χ² = {str(nc['element_vs_hoang_dao_chi2_df4']).replace('.', ',')}, "
         f"p = {str(nc['element_vs_hoang_dao_p_approx']).replace('.', ',')} (không có bằng chứng hành nào ưu thế hơn).",
         "",
-        "### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 36 năm (47,22%)",
+        "### 7.2. Tỷ lệ nền Bát Trạch (5/9 Tây Tứ) & cảnh báo Phi Tinh 180 năm (47,22%)",
         "",
         f"- **Cung Phi không chia 50/50:** Trong mọi chu kỳ 9 năm đầy đủ, quy ước ánh xạ Trung Cung 5 → *Khôn* (nam) "
         f"và 5 → *Cấn* (nữ) khóa cứng **5/9 ({_vn_pct(t27['exact_9_year_cycle_2020_2028']['nam']['tay_pct'])})** "
-        f"dân số thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* "
+        f"năm sinh thuộc *Tây Tứ Mệnh* và **4/9 (44,44%)** thuộc *Đông Tứ Mệnh* "
         f"(quét {t27['range']}: nam {t27['by_gender']['nam']['tay_tu_count']}/{t27['by_gender']['nam']['n_years']}, "
         f"nữ {t27['by_gender']['nữ']['tay_tu_count']}/{t27['by_gender']['nữ']['n_years']}).",
         f"- **Năm Đinh Mùi 2027 (sao {t28['year_center_star']} Cửu Tử nhập Trung Cung, Vận {t28['van']}):** "
@@ -425,10 +435,12 @@ def _build_2027_empirical_part7_section() -> list[str]:
         f"Nhóm *Đông Tứ* còn **{t28['dong_tu_clean_cat_of_16']}/16** cặp hướng hợp sạch cờ (3/4 hướng mỗi quái), "
         f"trong khi *Tây Tứ* chỉ còn **{t28['tay_tu_clean_cat_of_16']}/16** (1/4, duy nhất *Tây Bắc*). "
         f"Có đúng **{t28['nhi_ngu_giao_gia_2027_count']} lần** *Nhị Ngũ giao gia* (tháng tiết khí 3, 9, 12).",
-        f"- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ đủ {t29['cycle_len_lcm_9_12']} năm "
-        f"({t29['years']}), mọi năm đều có từ **{t29['min_flagged_of_8']}/8 đến {t29['max_flagged_of_8']}/8** hướng mang cờ cảnh báo "
-        f"(trung bình **{str(round(t29['mean_flagged_of_8'], 2)).replace('.', ',')}/8 = {_vn_pct(t29['mean_flagged_pct'])}**). "
-        f"Không có năm nào sạch cả 8/8 hướng — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.",
+        f"- **Vì sao không nên hoang mang khi hướng hợp dính cờ:** Qua trọn chu kỳ Đại Tam Nguyên **{pt180['total_years']} năm ({pt180_y0}–{pt180_y1}, "
+        f"{_vn_int(pt180_charts)} đồ bàn tháng)** lẫn chu kỳ con {t29['cycle_len_lcm_9_12']} năm ({t29['years']}), mọi năm và tháng đều có "
+        f"từ **{t29['min_flagged_of_8']}/8 đến {t29['max_flagged_of_8']}/8** hướng mang cờ cảnh báo "
+        f"(trung bình **{str(round(t29['mean_flagged_of_8'], 2)).replace('.', ',')}/8 = {_vn_pct(t29['mean_flagged_pct'])}**, "
+        f"**{pt180_clean}/{_vn_int(pt180_charts)}** đồ bàn sạch cả 8/8 hướng; riêng hướng **{pt180_top['phuong_vi']} ({pt180_top['quai']})** chịu cờ nhiều nhất: **{_vn_int(pt180_top['dirty_charts'])}/{_vn_int(pt180_charts)} = {_vn_pct(pt180_top['dirty_pct'])}**). "
+        f"Cả **{pt180_nn_years}/{pt180['total_years']}** năm đều có {pt180_nn_min}–{pt180_nn_max} lần *Nhị Ngũ giao gia* — chỉ nên xem là gợi ý giữ gọn gàng, sạch thoáng và giảm ồn.",
         "",
         "### 7.3. Thần Số Học năm 2027 (Số Chủ 11/2) & phân bố nền 1900–2050",
         "",

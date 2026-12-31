@@ -359,6 +359,9 @@ const ARC = {
           <p v-if="lifePathPlain" class="ts-hero-plain">{{ lifePathPlain }}</p>
           <p class="ts-hero-name">{{ result.input.name_raw }} · {{ result.input.birth_date }}</p>
           <p v-if="lifePathCore.karmic_debt" class="ts-kd">{{ karmicShort(lifePathCore.karmic_debt) }}</p>
+          <p class="ts-meta" data-test="lp-200y-base-rate">
+            Tỷ lệ nền 200 năm (1900–2099 · 73.049 ngày): số chủ 11/22/33 chiếm 10,02% (11: 6,11% · 22: 3,37% · 33: 0,54%); rút từng thành phần lệch cộng gộp thô 11,30% (cộng gộp thô có 0 ngày số 33).
+          </p>
         </div>
         <div v-if="result.cycles?.personal_year" class="ts-hero-cycle">
           <span class="ts-hero-cycle-label">Năm CN {{ result.cycles.personal_year.target_year }}</span>
@@ -931,6 +934,9 @@ const ARC = {
         <p v-if="compatResult.overall?.base_rate_note" class="ts-disclaimer ts-base-rate">
           {{ compatResult.overall.base_rate_note }}
         </p>
+        <p class="ts-disclaimer ts-base-rate" data-test="compat-digit4-note">
+          Lưu ý bất đối xứng bảng tra gốc: số 4 (gồm 22) đạt trung bình 62,96/100 (4/9 cặp mức thấp), thấp hơn 11,11 điểm so với nhóm 1, 2, 3, 6, 9 (74,07/100) — phản ánh quy ước trọng số bảng tra, không phải bất lợi định mệnh.
+        </p>
         <div class="ts-note ts-note-teal">
           <p>{{ compatResult.paradigm_note }}</p>
           <p class="ts-disclaimer">{{ compatResult.disclaimer }}</p>
@@ -968,7 +974,7 @@ const ARC = {
 
     <div class="ts-pdf-box" aria-label="Ấn phẩm PDF tư liệu công cộng">
       <p class="ts-pdf-note">
-        Tư liệu gốc phạm vi công cộng (bản phục chế trọn 36 chương, có thể tải trực tiếp dạng PDF):
+        Ấn phẩm phạm vi công cộng (sách gốc Balliett 36 chương và Tổng tập thực chứng v1.0, tải trực tiếp dạng PDF):
       </p>
       <div class="ts-pdf-quicklinks">
         <a
@@ -976,6 +982,11 @@ const ARC = {
           target="_blank"
           rel="noopener noreferrer"
         >PDF: Triết Học Về Các Con Số — Balliett (bản tiếng Anh)</a>
+        <a
+          href="/api/library/restored-books/than-so-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Tổng tập Thần Số Học Thực Chứng v1.0 (7 tr A4)</a>
       </div>
     </div>
   </div>

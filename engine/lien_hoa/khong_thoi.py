@@ -104,11 +104,11 @@ def build_khong_thoi(
     #           Lục thân = quan hệ của TA quái KTS này với TA reference (= TA của Tiên đề).
     if is_tien_de:
         chu_su = "TA"
-        chu_su_display = "TA"
+        chu_su_display = "Quẻ Chủ"
     elif ta_reference_trigram and ta_trigram == ta_reference_trigram:
         # TA quái giành lại quyền chủ sự (đơn quái bất động = TA original).
         chu_su = "TA"
-        chu_su_display = "TA"
+        chu_su_display = "Quẻ Chủ"
     else:
         chu_su = luc_than_of_trigram(ta_reference_element, ta_trigram)
         chu_su_display = luc_than_name(chu_su)
@@ -132,7 +132,7 @@ def build_khong_thoi(
         if element == ta_reference_element:
             # Same element as TA reference → Huynh Đệ. But if it's literally the TA quái of this KTS, mark "TA".
             key = "TA" if is_ta_of_this and is_tien_de else "H"
-            name = "TA" if key == "TA" else luc_than_name("H")
+            name = "Quẻ Chủ" if key == "TA" else luc_than_name("H")
         else:
             key = luc_than_of_trigram(ta_reference_element, tg)
             name = luc_than_name(key)

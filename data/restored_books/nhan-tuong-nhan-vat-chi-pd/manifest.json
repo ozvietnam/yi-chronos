@@ -1,0 +1,26 @@
+{
+  "book_id": "nhan-tuong-nhan-vat-chi-pd",
+  "title_vi": "Nhân Vật Chí · Chín Dấu Hiệu & Năm Phép Thử",
+  "title_orig": "人物志 (Liu Shao, ~240 CE)",
+  "author": "Lưu Thiệu (~240 CN · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=1783931",
+    "https://zh.wikisource.org/w/index.php?oldid=499858",
+    "https://zh.wikisource.org/w/index.php?oldid=499857",
+    "https://zh.wikisource.org/w/index.php?oldid=499859",
+    "https://zh.wikisource.org/w/index.php?oldid=499861",
+    "https://zh.wikisource.org/w/index.php?oldid=499855"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 351939,
+  "chars": 7050
+}
