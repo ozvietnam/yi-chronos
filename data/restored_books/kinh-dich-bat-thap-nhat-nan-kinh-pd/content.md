@@ -145,13 +145,13 @@
 
 1. **Đệ 42 Nạn — Chiều Dài Ruột Dạ Dày & Trọng Lượng Dung Tích Tạng Phủ (Số Đo Cổ Điển):**
 * **Dạ dày (Vị):** chu vi 1 thước 5 tấc, kính 5 tấc, dài 2 thước 6 tấc, chứa **3 đấu 5 thăng** *(2 đấu cơm + 1 đấu 5 thăng nước)*; nặng **2 cân 2 lạng**.
-* **Tiểu Trường:** chu vi 2 tấc rưỡi, kính **8 phân 1/3**, dài **3 trượng 2 thước**, xoắn trái 16 khúc, chứa 2 đấu 4 thăng cơm + 6 thăng 3 hợp nước; nặng **2 cân 14 lạng**.
+* **Tiểu Trường:** chu vi 2 tấc rưỡi, kính **8 phân 1/3**, dài **3 trượng 2 thước**, xoắn trái 16 khúc, chứa 2 đấu 4 thăng cơm + 6 thăng 3 hợp rưỡi quá *(nguyên văn: lục thăng tam hợp, hợp chi đại bán)* nước; nặng **2 cân 14 lạng**.
 * **Hồi Trường & Đại Trường:** chu vi 4 tấc, dài **2 trượng 1 thước**, xoắn phải 16 khúc; nặng **2 cân 12 lạng**.
 * **Quảng Trường (Trực Tràng):** dài 2 thước 8 tấc. Tổng chiều dài ống tiêu hóa bằng **5 trượng 8 thước 4 tấc**, sức chứa tổng cộng **8 đấu 7 thăng 6 hợp 1/8**.
 * **Ngũ Tạng & Khí Quan phụ:** **Can** nặng *4 cân 4 lạng* *(trái 3 lá, phải 4 lá = 7 lá, tàng Hồn)*; **Tâm** nặng *12 lạng* *(7 lỗ 3 sợi lông, đựng 3 hợp tinh dịch, tàng Thần)*; **Tỳ** nặng *2 cân 3 lạng* *(có tán cao nửa cân, tàng Ý)*; **Phế** nặng *3 cân 3 lạng* *(6 lá 2 tai = 8 lá, tàng Phách)*; **Thận** 2 quả nặng *1 cân 1 lạng* *(tàng Chí)*; **Đởm** *3 lạng 3 thù* *(chứa 3 hợp tinh dịch)*; **Bàng Quang** *9 lạng 2 thù* *(đựng 9 thăng 9 hợp nước tiểu)*; **Lưỡi** *10 lạng* dài 7 tấc; **Hầu Lung** *(thanh quản)* dài 1 thước 2 tấc **9 đốt**.
 2. **Đệ 43 Nạn — Tại Sao Nhịn Ăn Uống 7 Ngày Thì Tử Vong:** Dạ dày người bình thường trữ sẵn **3 đấu 5 thăng** thủy cốc; mỗi ngày đi ngoài hai lượt hết **5 thăng**, nhân **7 ngày** vừa vặn cạn sạch 3 đấu 5 thăng tân dịch nên lìa đời.
 3. **Đệ 44 Nạn — Thất Xung Môn (7 Cửa Khẩu Đường Tiêu Hóa):**
-* **Phi Môn:** môi *(cửa bay mở)*. **Hộ Môn:** răng *(cửa khép đóng)*. **Hấp Môn:** nắp thanh quản Hội Yếm *(cửa hít nuốt)*. **Bí Môn:** thượng khẩu dạ dày tâm vị *(cửa chạy vào)*. **U Môn:** hạ khẩu Thái Thương môn vị *(cửa tối khuất)*. **Lan Môn:** chỗ giao Tiểu Trường và Đại Trường manh tràng *(cửa gạn lọc)*. **Phách Môn:** hậu môn *(cửa cuối đẩy cặn)*.
+* **Phi Môn:** môi *(cửa bay mở)*. **Hộ Môn:** răng *(cửa khép đóng)*. **Hấp Môn:** nắp thanh quản Hội Yếm *(cửa hít nuốt)*. **Bí Môn (thường gọi Bôn Môn):** thượng khẩu dạ dày tâm vị *(cửa chạy vào)*. **U Môn:** hạ khẩu Thái Thương môn vị *(cửa tối khuất)*. **Lan Môn:** chỗ giao Tiểu Trường và Đại Trường manh tràng *(cửa gạn lọc)*. **Phách Môn:** hậu môn *(cửa cuối đẩy cặn)*.
 4. **Đệ 45 Nạn — Bát Hội Đại Huyệt Trị Nhiệt Bệnh Bên Trong:**
 
 | Tên Hội Huyệt | Tám huyệt đại hội | Chủ trị lâm sàng khi nhiệt ẩn bên trong |
