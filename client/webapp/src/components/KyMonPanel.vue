@@ -898,7 +898,7 @@ const catHungClass = (label) => {
 .km-insight-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .km-insight-num {
   width: 24px; height: 24px; border-radius: 50%;
-  background: var(--read-vermilion); color: var(--read-heading);
+  background: var(--read-vermilion); color: #fff;
   display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
   flex-shrink: 0;
 }
@@ -1068,7 +1068,7 @@ const catHungClass = (label) => {
   border: 1px solid var(--read-border-strong);
   background: var(--read-art-mat);
 }
-.km-row-lbl { color: var(--read-text-faint); font-size: 0.7rem; }
+.km-row-lbl { color: var(--read-text-soft); font-size: 0.7rem; }
 .km-row-val { color: var(--read-text); }
 .km-row-cat { font-size: 0.65rem; color: var(--read-text-dim); }
 .km-row-tag { font-size: 0.6rem; padding: 1px 4px; border-radius: 2px; background: var(--read-btn-bg); color: var(--read-btn-fg); }
