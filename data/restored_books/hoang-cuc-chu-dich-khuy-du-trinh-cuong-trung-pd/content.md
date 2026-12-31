@@ -27,8 +27,8 @@ Chu Dịch Khuy Dư là **tác phẩm Dung Hợp Hán — Tống xuất sắc b�
 <!-- page 3 -->
 # Thực chứng dung hợp Hán — Tống qua thống kê trích dẫn 15 quyển
 - **Số lượt trích dẫn đo trực tiếp trên toàn bộ 15 quyển (108.939 chữ Hán):**
-- Khối **Tống học**: *Tập truyện* (*Hán Thượng Dịch truyện* của *Chu Chấn*) xuất hiện **106 lượt**, *Dịch truyện* (*Y Xuyên* của *Trình Di*) xuất hiện **47 lượt** — hai trụ cột chính làm khung *nghĩa lý kèm tượng biến*.
-- Khối **Hán — Đường tượng số**: *Ngu Phiên* đứng đầu tuyệt đối với **94 lượt**, theo sau là *Lý Đỉnh Tộ* (**75 lượt** gồm 21 lượt đủ họ tên và 54 lượt *Đỉnh Tộ*), *Tuân Sảng* (**38 lượt**), *Vương Bật* (**30 lượt**), *Khang Thành* (*Trịnh Huyền*) (**24 lượt**), *Cửu gia* (**24 lượt**), *Mã Dung* (**11 lượt**), *Thục Tài* (**9 lượt**), *Lục Tích* (**7 lượt**), *Trịnh thị* (**3 lượt**) và *Can Bảo* (**1 lượt**).
+- Khối **Tống học** (tính đủ cả dị tự *truyện* mở rộng trong bản *Tứ Khố*): *Tập truyện* (*Hán Thượng Dịch truyện* của *Chu Chấn*) xuất hiện **143 lượt** (106 chính tự và 37 dị tự, cộng thêm **2 lượt** gọi thẳng tên *Chu Chấn* thành **145 lượt**), *Dịch truyện* (*Y Xuyên* của *Trình Di*) xuất hiện **58 lượt** (47 chính tự và 11 dị tự) — hai trụ cột chính làm khung *nghĩa lý kèm tượng biến*.
+- Khối **Hán — Đường tượng số** (không cộng đôi và tính đủ dị tự *Đỉnh, Bảo, Tuân*): *Ngu Phiên* dẫn đầu với **94 lượt**, theo sau là *Lý Đỉnh Tộ* (**58 lượt**, gồm 25 lượt đủ họ tên kể cả 4 lượt dị tự và 33 lượt gọi tắt *Đỉnh Tộ*), *Tuân Sảng* (**40 lượt**, gồm 38 chính tự và 2 dị tự mặt chữ), *Vương Bật* (**30 lượt**), *Khang Thành* (*Trịnh Huyền*) (**24 lượt**), *Cửu gia* (**24 lượt**), *Can Bảo* (**16 lượt**, gồm 1 chính tự và 15 dị tự), *Mã Dung* (**11 lượt**), *Thục Tài* (**9 lượt**), *Lục Tích* (**7 lượt**) và *Trịnh thị* (**3 lượt**).
 - **Vì sao số liệu này chứng minh nhận xét Đề yếu (d.30–32) là hoàn toàn xác thực:** Kể từ thời Đường tôn *Chính nghĩa* của *Khổng Dĩnh Đạt* chuyên theo *Vương Bật*, tượng số Hán học bị gạt bỏ suốt bốn trăm năm. Đến *Trịnh Cương Trung*, ông giữ được bản lĩnh **đọc rộng nhưng không lệ thuộc một nhà** (*bất chủ nhất gia*), lấy tượng của *Ngu Phiên, Tuân Sảng* soi rõ lý của *Trình Di* — chuẩn mực mẫu về phương pháp *hội thông Hán — Tống*.
 
 ---
@@ -37,7 +37,7 @@ Chu Dịch Khuy Dư là **tác phẩm Dung Hợp Hán — Tống xuất sắc b�
 # Bốn điểm giải kinh đặc sắc được kiểm chứng tận dòng nguồn
 - **Truân quẻ khởi đầu (Q.1 d.114–123):** Sau khi giữ nguyên văn *Càn — Khôn* không bình giải (*d.3–113*), *Trịnh Cương Trung* mở màn bằng *Truân*. Cương nhu mới giao chưa thông mà dám mạo hiểm hành động trong chốn hiểm nên gọi là *Truân*; về tượng biến, hào *Cửu nhị* của *Lâm* đi lên thành *Cửu ngũ*, hào *Lục ngũ* đi xuống thành *Lục nhị* — âm dương giao thoa tạo thành cấu trúc *Chấn dưới Khảm trên* (*d.122–123*).
 - **Tụng cửu nhị — Phép ngắt câu tài tình cứu cả đoạn kinh văn (Q.2 d.139–143):** Đời trước thường đọc liền *bất khắc tụng, quy nhi bô*. *Trịnh Cương Trung* ngắt lại thành **bất khắc tụng quy / nhi bô kỳ ấp nhân tam bách hộ** (*d.143*): kiện không thắng thì tự lùi về và phân tán luôn ba trăm hộ ấp của mình, vì sợ kẻ cậy đông dựa hiểm mà dấy loạn, nhằm giữ nghiêm trên dưới. Rồi sang *Cửu tứ*, ông đối chiếu rạch ròi: *Nhị* là *kiện mà không thắng*, còn *Tứ* là *muốn kiện mà không được nên quay về theo mệnh* (*d.169–173*).
-- **Tỷ sơ lục — Hóa giải câu hỏi khó của Chu Hy (Q.2 d.336–344):** *Chu Hy* từng than câu *chung lai hữu tha cát* khó hiểu. *Trịnh Cương Trung* bám sát tượng *Khôn thổ Khảm thủy* tạo hình bình gốm **phữu** (*chậu đất mộc mạc đựng nước, d.338–343*): đất là gốc của chữ **tín**, tích lâu ngày thành đầy ắp như bình tràn nước thì ngay cả những người vốn không ứng với mình (*như hào Tứ*) cũng tự bên ngoài tìm đến thân cận.
+- **Tỷ sơ lục — Hóa giải câu hỏi khó của Chu Hy (Q.2 d.336–344):** *Chu Hy* từng than câu *chung lai hữu tha cát* khó hiểu. *Trịnh Cương Trung* bám sát tượng *Khôn thổ Khảm thủy* tạo hình bình gốm **phẫu** (*chậu đất mộc mạc đựng nước, d.338–343*): đất là gốc của chữ **tín**, tích lâu ngày thành đầy ắp như bình tràn nước thì ngay cả những người vốn không ứng với mình (*như hào Tứ*) cũng tự bên ngoài tìm đến thân cận.
 - **Thái cửu nhị và Đại hữu đại tượng — Đỉnh cao tư tưởng trị quốc (Q.3 d.283–300; Q.4 d.158–173):** Ở *Thái cửu nhị*, bốn đức *bao hoang, dụng bằng hà, bất hà di, bằng vong* là phép dùng người của bậc hiền thời thịnh; ông giải thích ngay lý do *Tượng truyện* chỉ nhắc *bao hoang* mà lược ba vế sau (*d.299–300*). Ở *Đại hữu*, lửa sáng trên trời soi khắp muôn người giàu thịnh, phải lấy **át ác dương thiện, thuận thiên hưu mệnh** giữ kỷ cương công bằng (*d.158–165*).
 
 ---
@@ -67,7 +67,7 @@ Chu Dịch Khuy Dư là **tác phẩm Dung Hợp Hán — Tống xuất sắc b�
 | *Khuy dư* | Ghé nhìn phần dư rộng của đạo Dịch | *Tự tự d.2, d.48*: khiêm nhường lấy phần còn dư của cổ nhân | Không tự nhận độc quyền chân lý, luôn mở rộng đối chiếu |
 | *Tượng nghĩa tương tư* | Hình tượng và nghĩa lý nâng đỡ nhau | *Tự tự d.43–44*: bỏ tượng luận nghĩa như nói bóng quên hình | Lập luận phải bám sát dữ liệu gốc, tránh suy diễn rỗng |
 | *Bất khắc tụng quy* | Ngắt câu mới ở hào *Cửu nhị* quẻ *Tụng* | *Q.2 d.139–143*: tự lui về rồi giải tán 300 hộ ấp | Dám hạ quy mô để tránh leo thang xung đột lớn hơn |
-| *Doanh phữu* | Đổ nước đầy bình đất mộc mạc | *Q.2 d.338–343*: chữ tín đầy ắp khiến người xa cũng tìm về | Uy tín tích lũy lâu dài có sức hút vượt quan hệ sẵn có |
+| *Doanh phẫu* | Đổ nước đầy bình đất mộc mạc | *Q.2 d.338–343*: chữ tín đầy ắp khiến người xa cũng tìm về | Uy tín tích lũy lâu dài có sức hút vượt quan hệ sẵn có |
 | *Bao hoang* | Lòng rộng dung nạp cả chỗ hoang sơ | *Q.3 d.283–300*: phép dùng người bao dung ở *Thái cửu nhị* | Quản trị thời hưng thịnh cần độ lượng trước khi cầu toàn |
 | *Át ác dương thiện* | Chặn điều ác, nâng điều thiện | *Q.4 d.158–165*: *Đại hữu đại tượng* | Giữ trật tự công minh mới bảo vệ được sự thịnh vượng |
 
@@ -117,7 +117,7 @@ Chu Dịch Khuy Dư là **tác phẩm Dung Hợp Hán — Tống xuất sắc b�
 - **Thứ hai — Lấy tượng và dữ liệu gốc làm neo cho nghĩa lý:** Câu ví von sắc bén của *Tự tự* (*bỏ tượng luận nghĩa như suốt ngày bàn cái bóng mà quên mất hình thể*) áp dụng chuẩn xác cho cả nghiên cứu cổ học lẫn phân tích hiện đại.
 - **Thứ ba — Tôn trọng khoảng trắng khiêm cung của học giả:** Việc *Trịnh Cương Trung* không dám bình giải *Càn — Khôn* mà khởi từ *Truân — Mông* không phải kiêng kỵ yếu đuối mà là thái độ thận trọng trước chiều sâu gốc rễ.
 - **Thứ tư — Đọc thẳng câu kinh để tự kiểm chứng dấu ngắt câu:** Cách ngắt *bất khắc tụng quy / nhi bô kỳ ấp nhân tam bách hộ* ở *Q.2 d.143* chứng minh chỉ lệch một dấu phẩy đã đổi hẳn triết lý ứng xử khi lui bước.
-- **Thứ năm — Biết dung hợp đa nguồn thay vì đóng khung một môn phái:** Nhờ không sa vào định kiến Hán chống Tống hay Tống bác Hán, *Chu Dịch Khuy Dư* giữ được hơn **380 lượt đối thoại trực tiếp** giữa *Ngu Phiên, Tuân Sảng, Lý Đỉnh Tộ, Vương Bật, Trình Di* và *Chu Chấn* trong một văn bản duy nhất.
+- **Thứ năm — Biết dung hợp đa nguồn thay vì đóng khung một môn phái:** Nhờ không sa vào định kiến Hán chống Tống hay Tống bác Hán, *Chu Dịch Khuy Dư* giữ được **425 lượt đối thoại trực tiếp** giữa *Ngu Phiên, Tuân Sảng, Lý Đỉnh Tộ, Vương Bật, Trình Di* và *Chu Chấn* trong một văn bản duy nhất.
 
 # Ghi chú ứng dụng học thuật
 - Bản phục dựng giữ đúng số liệu và trích dẫn từ 18 tệp *Văn Uyên Các Tứ Khố Toàn Thư*, không chen bình luận suy diễn ngoài nguồn, phục vụ tra cứu và nghiên cứu so sánh thuộc kho *Public Domain*.
