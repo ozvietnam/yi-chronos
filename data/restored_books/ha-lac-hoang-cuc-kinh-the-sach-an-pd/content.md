@@ -2,26 +2,26 @@
 
 # Hoàng Cực Kinh Thế Sách Ẩn — Trương Hành Thành (Khâm Định Tứ Khố Toàn Thư)
 
-**Nguyên tác:** *Hoàng Cực Kinh Thế Sách Ẩn* (hai quyển Thượng · Hạ — *Tổng Yếu · Cơ Yếu Đồ · Quan Vật Nội Thiên I–XII*) · **Tác giả:** Trương Hành Thành (Nam Tống, hiệu *Quán Vật Cư Sĩ*) · **Thể loại:** Hà Lạc Hoàng Cực · Triết Học Toán Số Vũ Trụ
+**Nguyên tác:** *Hoàng Cực Kinh Thế Sách Ẩn* (hai quyển Thượng · Hạ — *Tổng Yếu · Cơ Yếu Đồ · Quan Vật Nội Thiên I–XII*) · **Tác giả:** Trương Hành Thành (Nam Tống, tự *Văn Nhiêu* — cũng chép *Tử Nhiêu*, người Lâm Cung) · **Thể loại:** Hà Lạc Hoàng Cực · Triết Học Toán Số Vũ Trụ
 
 ## Khâm Định Tứ Khố Đề Yếu & Độc Lập Học Thuật Của Trương Hành Thành
 
 Khác với chính văn *Hoàng Cực Kinh Thế Thư* của **Thiệu Ung** *(Bắc Tống)* vốn trình bày hệ thống quẻ số và biên niên vĩ mô, bộ **Hoàng Cực Kinh Thế Sách Ẩn** của **Trương Hành Thành** *(Nam Tống)* đóng vai trò **cuốn chìa khóa giải mã cấu trúc logic và phép rút gọn thuật toán** ẩn sau *Quan Vật Nội Thiên*:
 
 - **Công trình phục hồi từ Vĩnh Lạc Đại Điển (1781):** Theo **Khâm Định Tứ Khố Toàn Thư — Tử Bộ · Thuật Số Loại** (tổng soạn thần **Kỷ Quân** biên tập năm 1781), bản nguyên khắc thời Tống Càn Đạo gồm hai quyển đã thất truyền từ lâu; hội đồng Tứ Khố đã **trích lục toàn văn từ Vĩnh Lạc Đại Điển** để tái lập trọn hai quyển Thượng và Hạ giữ nguyên mạch chú thích cặn kẽ của Trương Hành Thành.
-- **Vị thế trong hệ tác phẩm Trương Hành Thành:** Ngoài *Sách Ẩn* chuyên bóc tách **12 thiên Quan Vật Nội Thiên**, Trương Hành Thành còn soạn các bộ *Thông Biến* và *Dịch Thông Biến*, coi đây là mạng lưới bổ trợ lẫn nhau nhằm chứng minh phép suy diễn *Nguyên · Hội · Vận · Thế* và *Thanh Âm Luật Lữ* của Thiệu Khang Tiết có quy luật toán học khép kín chứ không phải lời sấm bí hiểm vô căn cứ.
-- **Giá trị đối chiếu cho người đọc hiện đại:** Khi đặt *Hoàng Cực Kinh Thế Sách Ẩn* bên cạnh chính văn *Quan Vật Nội Ngoại Thiên*, người học nhìn thấy rõ từng bước nhân chia số liệu: từ **129.600 năm** trong một Nguyên, **138.240 vật** và **122.880 động thực**, tới phép hợp thanh âm **17.024 tổ hợp** làm nền cho mọi tầng luận đoán thời vận và nhân sự.
+- **Vị thế trong hệ tác phẩm Trương Hành Thành:** Theo *Tứ Khố Đề Yếu*, Trương Hành Thành từng dâng bộ **Dịch thuyết gồm bảy tác phẩm** (triều Càn Đạo năm thứ 2 — 1166 — được bổ làm *Trực Huy Du Các*); riêng quyển *Hoàng Cực Kinh Thế Sách Ẩn* chuyên khơi sâu phần **tượng số** mà chú giải của *Thiệu Bá Ôn* chưa tường minh, làm sáng rõ phép suy diễn *Nguyên · Hội · Vận · Thế* và *Thanh Âm Luật Lữ* mà **Chu Hy** gọi là **«Dịch ngoại biệt truyền»** *(tách bạch với lối giải Dịch thuần Nho lý của Nhị Trình)*.
+- **Giá trị đối chiếu cho người đọc hiện đại:** Khi đặt *Hoàng Cực Kinh Thế Sách Ẩn* bên cạnh chính văn *Quan Vật Nội Ngoại Thiên*, người học thấy rõ toàn bộ mạch số học từ lời **Nguyên Tự** tới cuối **Nội Thiên 12**: Trời vận hành **129.600 năm** *(1 Nguyên)*, Đất sinh hóa **138.240 vật** *(4.320 × 32 vị ở Nội Thiên 10)*, Động Thực của vật có số **122.880** *(theo Nguyên Tự)*, cùng hệ xướng họa **112 × 152 = 17.024** làm nền cho mọi tầng luận đoán thời vận và nhân sự.
 
 ---
 
 <!-- page 2 -->
 
-## Quyển Thượng · Tổng Yếu & Cơ Yếu Đồ *(Giải Mã Ma Trận Thời Gian Và Thanh Âm)*
+## Quyển Thượng · Tổng Yếu & Cơ Yếu Đồ — Giải Mã Ma Trận Thời Gian Và Thanh Âm
 
 Mở đầu Quyển Thượng bằng **Tổng Yếu** và **Cơ Yếu Đồ**, Trương Hành Thành đặt toàn bộ mô hình vũ trụ của Thiệu Ung trên bốn thước đo **Nhật · Nguyệt · Tinh · Thần** tương ứng với **Nguyên · Hội · Vận · Thế**:
 
-- **Chu kỳ thời gian 129.600 năm (Một Đại Nguyên):** Cấu trúc bội số **12 và 30** nối tiếp luân phiên: **1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế = 129.600 Năm** *(mỗi Thế 30 năm · mỗi Vận 12 Thế tức 360 năm · mỗi Hội 30 Vận tức 10.800 năm · mỗi Nguyên 12 Hội)*. Dưới Năm lại chia nhỏ theo 12 Tháng · 30 Ngày · 12 Thời thành cấp độ lịch pháp hằng ngày.
-- **Biện chứng số Vật và số Động Thực:** Thông qua phép nhân đảo giữa vị trí **Thể và Dụng** của Vận · Hội · Thế, *Cơ Yếu Đồ* tính ra tổng không gian tổ hợp **138.240 vật**, trong đó loại trừ các ngôi tĩnh bất biến thì khối **động thực biến hóa thực tế là 122.880**.
+- **Chu kỳ thời gian 129.600 năm (Một Đại Nguyên):** Cấu trúc bội số **12 và 30** nối tiếp luân phiên: **1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế = 129.600 Năm** *(mỗi Thế 30 năm · mỗi Vận 12 Thế tức 360 năm · mỗi Hội 30 Vận tức 10.800 năm · mỗi Nguyên 12 Hội)*. Trong *Cơ Yếu Đồ*, khoảng *Dĩ Hội Kinh Vận* chạy từ **Khai Vật** *(giữa Dần — Tinh 76)* đến **Bế Vật** *(giữa Tuất — Tinh 315)* gồm **8 Hội · 240 Vận · 2.880 Thế = 86.400 năm**, cộng thêm 75 Vận trước Khai Vật *(27.000 năm)* và 45 Vận sau Bế Vật *(16.200 năm)* thành tròn **129.600 năm**; còn *Dĩ Vận Kinh Thế* ghi biên niên **3.316 năm** từ năm Giáp Thìn Nghiêu lên ngôi *(Hội Tỵ 6 · Thế 2.156)* tới cuối đời Chu Cung Đế Ngũ Đại.
+- **Đối chiếu số Sinh Vật 138.240 và Động Thực 122.880:** Theo **Nguyên Tự** mở đầu sách, Trời chủ *Nguyên Hội Vận Thế* có **129.600 năm**, Đất chủ *Thanh Âm Luật Lữ* sinh hóa **138.240 vật** *(về sau Nội Thiên 10 chứng minh do 4.320 × 32 vị = 138.240 nhất nguyên sinh vật số, bỏ 2 vị còn 129.600 năm)*, và số **Động Thực** của muôn vật là **122.880**.
 - **Hệ Thanh Âm Toán Học (112 × 152 = 17.024):**
 - **Thiên Thanh 10 bộ × 16 âm vị = 160**, trừ đi **48 vị vô thanh** *(vị trí khuyết không phát tiếng)* còn đúng **112 Thanh Dụng** ứng với 10 Thiên Can dương vận động trên trời.
 - **Địa Âm 12 bộ × 16 thanh vị = 192**, trừ đi **40 vị vô âm** *(vị trí đóng tĩnh)* còn đúng **152 Âm Dụng** ứng với 12 Địa Chi âm hóa sinh dưới đất.
@@ -47,13 +47,13 @@ Trong ba thiên đầu (*Quan Vật Nội Thiên I–III*), Trương Hành Thàn
 
 <!-- page 4 -->
 
-## Quan Vật Nội Thiên 3 (Tiếp) · Thang Bảy Bậc Nguyên Hội Vận Thế & Phê Phán Vọng Tri
+## Quan Vật Nội Thiên 2 (Tiếp) & Nội Thiên 3 — Thang Bảy Bậc, Vọng Tri & Tứ Phủ Của Thánh Nhân
 
-Phần kết *Nội Thiên 3* lập **thước đo bảy bậc năng lực** cho cả Người lẫn Vật dựa trên ma trận 16 vị *(1 · 10 · 100 · 1.000)* nhưng dùng tối đa **7 bậc** *(Thiên biến doanh ư thất)*:
+Nửa sau **Nội Thiên 2** tiếp tục dựng **thước đo bảy bậc năng lực** cho cả Người lẫn Vật từ ma trận 16 vị *(1 · 10 · 100 · 1.000)* nhưng dùng tối đa **7 bậc** *(Thiên biến doanh ư thất)* rồi sang **Nội Thiên 3** quy về Lý · Tính · Mệnh và Tứ Phủ:
 
-- **Thất Đẳng Của Vật và Người:** Bắt đầu từ **Thế chi Thế** *(bậc 1 — Nhất Vật chi Vật / Nhất Nhân chi Nhân)* → qua **Thập · Bách · Thiên · Vạn · Ức** → lên tới **Nguyên chi Nguyên** *(bậc 7 — Triệu Vật chi Vật / Triệu Nhân chi Nhân)*. Kết luận của sách: **«Nhất chí vật nhi đương Nhất chí nhân»** — sinh vật cực linh trong muôn loài là **Con Người**, bậc tột đỉnh trong muôn người là **Thánh Nhân** *(Thái Cực chi Nhất)*.
-- **Bốn phép quan sát vĩ mô của Thánh nhân:** Thánh nhân không cần sống qua triệu năm mà biết được vạn đại nhờ bốn phép quán chiếu: **«Dĩ nhất tâm quán vạn tâm · dĩ nhất thân quán vạn thân · dĩ nhất vật quán vạn vật · dĩ nhất thế quán vạn thế»** *(lấy một lòng xét vạn lòng, một thân xét vạn thân, một vật xét vạn vật, một đời xét vạn đời)*, trên biết thiên thời, dưới thông địa lý, giữa hiểu vật tình, thấu suốt nhân sự.
-- **Triết lý nhận thức «Bất Vọng Tri · Bất Vọng Ngôn»:** Trương Hành Thành nhấn mạnh một câu hỏi đầy tính khoa học luận — nếu có người bảo ngoài trời đất này còn một thế giới khác lạ hẳn quy luật này, thì chẳng những ta không biết mà Thánh nhân cũng **không thể biết**. **«Tri»** là cái tâm thật sự cảm thấu được, **«Ngôn»** là cái miệng diễn đạt hợp lý được; tâm chưa thấu mà đòi biết là **Vọng Tri**, miệng không đạt mà cưỡng nói là **Vọng Ngôn**. Trọn *Sách Ẩn* giữ lập trường thực chứng: lý vũ trụ gói trọn trong phép biến dịch *Nhất Thiên Địa*, bác bỏ mọi đồn đoán huyễn hoặc vô bằng chứng!
+- **Thất Đẳng Của Vật và Người (Nội Thiên 2):** Bắt đầu từ **Thế chi Thế** *(bậc 1 — Nhất Vật chi Vật / Nhất Nhân chi Nhân)* → qua **Thập · Bách · Thiên · Vạn · Ức** → lên tới **Nguyên chi Nguyên** *(bậc 7 — Triệu Vật chi Vật / Triệu Nhân chi Nhân)*. Chính văn viết: **«Dĩ nhất chí vật nhi đương nhất chí nhân tắc phi Thánh nhi hà»** — trong muôn vật thì **Con Người** là cực linh (*Chí Vật*), còn bậc tương xứng ngôi tột đỉnh trong muôn người (*Chí Nhân · Thái Cực chi Nhất*) ắt là **Thánh Nhân**.
+- **Tứ Quán & Bất Vọng Tri · Bất Vọng Ngôn (Nội Thiên 2):** Thánh nhân thấu suốt vạn đại nhờ **«Dĩ nhất tâm quán vạn tâm · dĩ nhất thân quán vạn thân · dĩ nhất vật quán vạn vật · dĩ nhất thế quán vạn thế»**. Nếu có người bảo ngoài trời đất này còn một thế giới khác lạ hẳn quy luật ấy thì chẳng những ta không biết mà Thánh nhân cũng không thể biết: tâm chưa thấu mà đòi biết là **Vọng Tri**, miệng chưa đạt mà gượng nói là **Vọng Ngôn**.
+- **Lý · Tính · Mệnh · Đạo & Tứ Phủ (Nội Thiên 3):** Khởi từ *«Cùng lý tận tính dĩ chí ư mệnh»*, Trương Hành Thành chỉ rõ chuỗi **Đạo → Thiên → Địa → Vật → Nhân**: **Hạo Thiên tận vật** và **Thánh nhân tận dân** hợp thành một Đạo duy nhất; Trời có **Tứ Phủ** gồm *Xuân sinh · Hạ trưởng · Thu thu · Đông tàng* *(4 Thể cộng Âm Dương 2 Dụng)* ứng với **Tứ Phủ của Thánh Nhân** là *Dịch sinh dân · Thư trưởng dân · Thi thu dân · Xuân Thu tàng dân* *(4 Thể Kinh cộng Lễ Nhạc 2 Dụng)*, và trong Kinh Thế lấy **Khảm · Ly làm chủ bốn tượng Tiên Thiên** còn **Càn · Khôn làm chủ sáu hào Hậu Thiên**.
 
 ---
 
@@ -85,58 +85,54 @@ Trong *Nội Thiên 4–5*, **Trương Hành Thành** giải minh trục **Thì 
 - **Thụ Mệnh** *(Nhân nhi Cách — tiếp nhận nhượng ngôi như Nghiêu Thuấn truyền Thiện)* → Trường nhi Tiêu, nghiệp **Bách Thế** *(trăm đời)*.
 - **Cải Mệnh** *(Cách nhi Nhân — cách mạng lập triều như Thang Võ)* → Tiêu nhi Trường, nghiệp **Thập Thế** *(mười đời)*.
 - **Nhiếp Mệnh** *(Cách nhi Cách — cường quyền Ngũ Bá đoạt thế)* → Tiêu nhi Tiêu, nghiệp **Nhất Thế** *(một đời)*; thấp hơn nữa là kẻ bất đạo man di cướp bóc, thánh nhân chẳng xét vào mệnh!
-- **«Thiên Nhất · Địa Nhị · Nhân Tam» — Nhân Sự Biến Được Số Mệnh:** Nếu hỏi sách *Hoàng Cực Kinh Thế* chỉ nói Số hay có đổi được không, Trương Hành Thành trả lời rành mạch: **Số vốn thuận** — Thiên có 1 *(hữu thuận hữu nghịch)*, Địa có 2 *(nghịch khả thuận · thuận khả nghịch)*, còn Người đứng ngôi 3 *(Nhân chi tam — chính là quẻ bói Quải Nhất Chi Thi đại diện Thái Cực vận hành lên xuống giữa Trời Đất)* nên **Nhân sự luôn có đạo xoay chuyển trị loạn** *(Đường Ngu đổi ngôi mà càng trị, U Lệ mất thân mà nghiệp nối dài chính là lực dùng Dịch của Nghiêu · Thuấn · Chu Công)*.
+- **«Thiên Nhất · Địa Nhị · Nhân Tam» — Nhân Sự Biến Được Số Mệnh:** Nếu hỏi sách *Hoàng Cực Kinh Thế* chỉ nói Số hay có đổi được không, Trương Hành Thành trả lời rành mạch: **Số vốn thuận** — Thiên có 1 *(hữu thuận hữu nghịch)*, Địa có 2 *(nghịch khả thuận · thuận khả nghịch)*, còn Người đứng ngôi 3 (Nhân chi tam — chính là cọng cỏ thi giắt riêng **Quải Nhất Chi Thi** thay cho Hư Nhất, đại diện Thái Cực Nhất vận hành lên xuống giữa Trời Đất) nên **Nhân sự luôn có đạo xoay chuyển trị loạn** *(Đường Ngu đổi ngôi mà càng trị, U Lệ mất thân mà nghiệp nối dài chính là lực dùng Dịch của Nghiêu · Thuấn · Chu Công)*.
 
 ---
 
 <!-- page 7 -->
 
-## Quan Vật Nội Thiên 6–11 · Sử Luận Chu · Tần · Hán · Sở & Quyền Biến Lưu Hầu · Lương Công
+## Quan Vật Nội Thiên 6–8 · Sử Luận Chiến Quốc · Tâm Học Y Chu & Quyền Biến Lưu Hầu · Lương Công
 
-Sáu thiên giữa (*Nội Thiên VI–XI*) áp dụng trực tiếp *Tiên · Hậu Thiên Nhân Sự Luật* để thẩm định các bước ngoặt lịch sử Trung Hoa:
+Ba thiên giữa (*Nội Thiên VI–VIII*) vận dụng trực tiếp *Thể · Dụng · Tâm · Tích* để thẩm định các bước ngoặt lịch sử và tiết tháo quân thần:
 
-- **Bài Học Bảy Nước Chiến Quốc & Kế Sách Thủ Đức Của Nước Yên:** Khi **Sở** xưng Vương dự hội minh Trung Quốc, Khổng Tử chê là lộng xưng (*Bác tử*); kẻ lấy sức thắng người ắt bị người lấy sức thắng lại *(Ngô phá Việt rồi khinh Sở bị Việt diệt · Việt diệt Ngô lại bị Sở diệt · Sở bị Tần diệt · Tần bị Hán phạt — cậy mạnh lấn yếu khác gì sài lang)*. Riêng nước **Yên** cùng họ Chu ở đất Bắc Lục xa Trung Nguyên: nếu biết giữ đức đợi thời, không chạy theo **Hàn · Triệu · Ngụy · Tề · Sở** tranh hư danh tất còn có cơ kéo dài vận nước 15–16 năm sau!
-- **Luận Thiện Ác Chu · Tần · Hán · Sở (Chủ Hiếu Sinh đối lập Chủ Hiếu Sát):** Mọi công thủ lớn nhỏ quy về **Hiếu Sinh** *(đồ đệ của Sống)* hoặc **Hiếu Sát** *(đồ đệ của Chết)*: nhà **Chu** hiếu sinh bằng **Nghĩa**, nhà **Hán** cũng hiếu sinh bằng Nghĩa *(tuy còn thua Chu)*; nhà **Tần** hiếu sát bằng **Lợi** *(giết chóc tàn khốc nên ngôi ngắn dù nuốt gọn thiên hạ)*, nước **Sở** còn hiếu sát hơn cả Tần. Lòng trời tình người chẳng thiên vị riêng họ nào, chỉ lựa chọn đúng **Thiện và Ác**: *Thiện thì vô địch trong thiên hạ vì thiên hạ cùng thiện với nó; Ác thì cũng cô độc vì cả thiên hạ cùng ghét nó* — đây là điểm bản lề khiến *Hoàng Cực Kinh Thế* **thuộc chính mạch Dịch học chứ không phải thuật âm dương gia câu nệ số chết**.
-- **Luận Trung · Trí & Đạt Tiết Trong Thời Lữ Hậu · Võ Tắc Thiên:** *Nội Thiên 11* nêu nguyên lý thực tiễn sắc bén: *gánh việc thiên hạ dễ, chết vì thiên hạ khó; chết vì thiên hạ dễ, làm thành việc thiên hạ mới khó*. Nếu chết vô ích mà hỏng việc nước thì chẳng bằng **sống giữ chính đạo để bảo toàn xã tắc** — điển hình tối cao là **Hán Lưu Hầu** *(Trương Lương)* và **Đường Lương Công** *(Địch Nhân Kiệt)*! Thiếu hai bậc **Trung kiêm Trí** ấy thì cơ đồ Hán Đường suýt đứt mạch — hoàn toàn khác kẻ háo danh chết suông như cỏ dại.
+- **Bài Học Bảy Nước Chiến Quốc & Kế Sách Thủ Đức Của Nước Yên (Nội Thiên 6):** Khi **Sở** xưng Vương dự hội minh Trung Quốc, Khổng Tử mới tiến tước chép là **[Sở] Tử** *(«Thủy tiến tước vi chi Tử, kỳ tiếm Vương dã bất diệc lậu hồ» — ngầm biếm thói tiếm vương)*; kẻ lấy sức thắng người ắt bị người lấy sức thắng lại *(Ngô phá Việt rồi khinh Sở bị Việt diệt · Việt diệt Ngô lại bị Sở diệt · Sở bị Tần diệt · Tần bị Hán phạt — cậy mạnh lấn yếu khác gì sài lang)*. Riêng nước **Yên** cùng họ Chu ở đất Bắc Lục xa Trung Nguyên: nếu biết giữ đức đợi thời, không chạy theo **Hàn · Triệu · Ngụy · Tề · Sở** tranh hư danh tất còn có cơ kéo dài vận nước 15–16 năm sau! Mọi công thủ đều chia làm **Hiếu Sinh** *(Chu · Hán chuộng Nghĩa)* và **Hiếu Sát** *(Tần · Sở chuộng Lợi)*; lòng trời chỉ chọn **Thiện và Ác**, khiến *Hoàng Cực Kinh Thế* đứng hẳn trong chính mạch Dịch học chứ không phải thuật âm dương gia câu nệ số chết.
+- **Đế Đức · Vương Công & Tâm Học Vô Quá (Nội Thiên 7):** Nghiêu nhường Thuấn bằng **Đức**, Thuấn nhường Vũ bằng **Công**; Thang phóng Kiệt là đạo Nghịch mà Thuận của Vương. Vua chuộng Đức thì thời Nghiêu tuy có *Tứ Hung* vẫn không làm loạn được; vua chuộng nịnh thì thời Trụ tuy có *Tam Nhân* vẫn chẳng cứu nổi. Chú giải gắn **Y Doãn** nhiếp chính **3 năm** với quẻ *Khảm hữu phu*, gắn **Chu Công** nhiếp chính **7 năm** với quẻ *Do Dự*; đồng thời lập thang tu dưỡng: **Không lỗi miệng thì dễ, không lỗi thân đã khó, không lỗi tâm mới cực khó** *(chỉ bậc Thánh nhân biết khéo giữ tâm mới đứng ở đất vô quá)*.
+- **Vua Tôi Đạt Tiết & Thời Lữ Hậu · Võ Tắc Thiên (Nội Thiên 8):** Đặt Thiều bên cạnh Vũ, Quản Trọng bên cạnh Hoàn Công, coi **Hán Cao Tổ là Thang Võ của dân nhà Tần** vì vạn thừa và thất phu có thể đổi ngôi khi lợi hại thiên hạ xoay chiều *(ứng thế biến từ Thường sang Biến trong Tiên Thiên Đồ)*. Sang phần cuối **Nội Thiên 8**, sách nêu nguyên lý kinh điển: **«Nhậm thiên hạ sự dị, tử thiên hạ sự nan; tử thiên hạ sự dị, thành thiên hạ sự nan»**. Nếu chết suông như cỏ dại (*Tiêu Ngải*) mà hỏng đại sự thì chẳng bằng **sống giữ chính đạo để bảo toàn xã tắc** — điển hình tối cao là **Hán Lưu Hầu** *(Trương Lương)* và **Đường Lương Công** *(Địch Nhân Kiệt)*! Thiếu hai bậc **Trung kiêm Trí** ấy thì cơ đồ Hán Đường suýt đứt mạch.
 
 ---
 
 <!-- page 8 -->
 
-## Quan Vật Nội Thiên 12 · Ma Trận 16 Loại Vật × 16 Hạng Dân & Tông Quy Nhất Thiên
+## Quan Vật Nội Thiên 9–12 · Chính Tà Đạo, 16 Đại Vị, Toán Số 289.816.576 & Tông Quy Nhất Thiên
 
-Thiên kết thúc (*Quan Vật Nội Thiên XII*) thu gọn toàn bộ cơ cấu vạn vật và xã hội loài người thành **hai bảng tổ hợp 4 × 4 = 16** đối xứng tuyệt đối dưới **Nhất Thiên**:
+Bốn thiên cuối (*Nội Thiên IX–XII*) hoàn chỉnh cả triết lý trị loạn, bảng tính **16 đại vị Nguyên Hội Vận Thế**, hệ toán số **10/12 Âm Dương Cương Nhu** và ma trận **16 loại vật × 16 hạng dân**:
 
-- **16 Hạng Vật (Ghép Đôi Nhật · Nguyệt · Tinh · Thần Thành Phi · Tẩu · Mộc · Thảo):**
-- **Hàng Nhật** *(Phi)*: *Nhật Nhật = Phi Phi · Nhật Nguyệt = Phi Tẩu · Nhật Tinh = Phi Mộc · Nhật Thần = Phi Thảo*.
-- **Hàng Nguyệt** *(Tẩu)*: *Nguyệt Nhật = Tẩu Phi · Nguyệt Nguyệt = Tẩu Tẩu · Nguyệt Tinh = Tẩu Mộc · Nguyệt Thần = Tẩu Thảo*.
-- **Hàng Tinh** *(Mộc)*: *Tinh Nhật = Mộc Phi · Tinh Nguyệt = Mộc Tẩu · Tinh Tinh = Mộc Mộc · Tinh Thần = Mộc Thảo*.
-- **Hàng Thần** *(Thảo)*: *Thần Nhật = Thảo Phi · Thần Nguyệt = Thảo Tẩu · Thần Tinh = Thảo Mộc · Thần Thần = Thảo Thảo*.
-- **16 Hạng Dân (Ghép Đôi Hoàng · Đế · Vương · Bá Thành Sĩ · Nông · Công · Thương):**
-- **Hàng Hoàng** *(Sĩ)*: *Hoàng Hoàng = Sĩ Sĩ · Hoàng Đế = Sĩ Nông · Hoàng Vương = Sĩ Công · Hoàng Bá = Sĩ Thương*.
-- **Hàng Đế** *(Nông)*: *Đế Hoàng = Nông Sĩ · Đế Đế = Nông Nông · Đế Vương = Nông Công · Đế Bá = Nông Thương*.
-- **Hàng Vương** *(Công)*: *Vương Hoàng = Công Sĩ · Vương Đế = Công Nông · Vương Vương = Công Công · Vương Bá = Công Thương*.
-- **Hàng Bá** *(Thương)*: *Bá Hoàng = Thương Sĩ · Bá Đế = Thương Nông · Bá Vương = Thương Công · Bá Bá = Thương Thương*.
-- **Tại Sao Quy Toàn Bộ Về Bốn Tượng Trời** *(Tôn Ư Nhất Thiên)*: Vì trời đất hợp nhị khí sinh vật thì **vật theo Trời**, cha mẹ hợp nhị khí sinh con thì **con theo Cha**; do đó thiên 12 không kể *Thủy · Hỏa · Thổ · Thạch* mà chuyên quy về *Nhật · Nguyệt · Tinh · Thần* — cũng là lý do người và vật cùng dùng chung **bảy bậc Thiên** với hai cực đối ngẫu **Càn · Đoài · Ly · Chấn** đối **Tốn · Khảm · Cấn · Khôn**!
+- **Chính Đạo · Tà Đạo & Lý Dương Một Âm Hai (Nội Thiên 9):** Dẫn lời Khổng Tử *«Thiện nhân vi bang bách niên diệc khả dĩ thắng tàn khứ sát»*, Thiệu Ung đối ứng Tam Hoàng = Xuân · Ngũ Đế = Hạ · Tam Vương = Thu · Ngũ Bá = Đông, rồi định nghĩa **Chính Đạo** *(vua · tôi · cha · con · chồng · vợ đều giữ đúng phận)* đối lập **Tà Đạo** *(lấn phận đảo ngôi)*; đồng thời giải đáp vì sao đời trị · quân tử ít hơn đời loạn · tiểu nhân: vì **Dương chỉ 1 mà Âm tới 2** *(trên 512 quẻ, Dương 128 quẻ lớn nhưng ít, Âm 256 quẻ nhỏ mà nhiều)*.
+- **16 Đại Vị, Sinh Vật Số 138.240 & Lịch Sử Thất Quốc Tới Ngũ Đại (Nội Thiên 10):** Ghép 4 tượng **Nhật · Nguyệt · Tinh · Thần** qua **16 đại vị** (*Nguyên chi Nguyên = 1* xuống *Thế chi Thế = 18.662.400*), chỉ ra phép tính 4.320 × 32 vị = 138.240 là số sinh vật của một Nguyên *(bỏ 2 vị còn 129.600 năm)*, rồi chấm sử Trung Hoa theo **Hoàng · Đế · Vương · Bá × Đạo · Đức · Công · Lực**: *Thất Quốc* là dư hàn mùa Đông, *Hán* làm Vương chưa đủ, *Tấn* làm Bá có dư, *Tam Quốc · Thập Lục Quốc · Nam Bắc Triều* đều ở ngôi Bá, *Tùy* là con của Tấn, *Đường* là em của Hán, còn *Hậu Ngũ Đại* ví như sao sớm khi mặt trời chưa mọc.
+- **Toán Số Âm Dương Cương Nhu & Động Thực Thông Số 289.816.576 (Nội Thiên 11):** Quy Thiên **Thái Dương · Thiếu Dương · Thái Cương · Thiếu Cương** dùng số **10** (10 × 16 = 160 thể số, trừ 48 thành **112 dụng số**); Địa **Thái Âm · Thiếu Âm · Thái Nhu · Thiếu Nhu** dùng số **12** (12 × 16 = 192 thể số, trừ 40 thành **152 dụng số**); nhân xướng họa thành **17.024 động số** và **17.024 thực số**, hợp thành **Động Thực Thông Số 289.816.576** *(bằng 17.024 × 17.024, tức nửa số sinh vật của Trời Đất)*!
+- **16 Hạng Vật × 16 Hạng Dân & Tại Sao Quy Về Nhất Thiên (Nội Thiên 12):**
+- **16 Hạng Vật** *(Phi · Tẩu · Mộc · Thảo phối Nhật · Nguyệt · Tinh · Thần)*: *Nhật Nhật = Phi Phi · Nhật Nguyệt = Phi Tẩu · Nhật Tinh = Phi Mộc · Nhật Thần = Phi Thảo* trải đủ tới *Thần Tinh = Thảo Mộc · Thần Thần = Thảo Thảo*.
+- **16 Hạng Dân** *(Sĩ · Nông · Công · Thương phối Hoàng · Đế · Vương · Bá)*: *Hoàng Hoàng = Sĩ Sĩ · Hoàng Đế = Sĩ Nông · Hoàng Vương = Sĩ Công · Hoàng Bá = Sĩ Thương* trải đủ tới *Bá Vương = Thương Công · Bá Bá = Thương Thương*.
+- **Tôn Ư Nhất Thiên:** Trời đất hợp nhị khí sinh vật thì **vật theo Trời**, cha mẹ hợp nhị khí sinh con thì **con theo Cha**; bởi vậy thiên kết chỉ kể *Nhật · Nguyệt · Tinh · Thần* mà chẳng kể *Thủy · Hỏa · Thổ · Thạch* — cùng tôn **bảy bậc Thiên** với hai cực đối ngẫu **Càn · Đoài · Ly · Chấn** đối **Tốn · Khảm · Cấn · Khôn**!
 
 ---
 
 <!-- page 9 -->
 
-## Bảng Tổng Kết Thuật Toán Sách Ẩn · Từ Siêu Chu Kỳ 129.600 Năm Tới 512 Luật Lữ
+## Bảng Tổng Kết Thuật Toán Sách Ẩn · Từ Siêu Chu Kỳ 129.600 Năm Tới 289.816.576 Thông Số
 
-Để người học tra cứu nhanh toàn bộ hệ số xuất hiện trong **Quyển Thượng** *(Cơ Yếu Đồ)* và **Quyển Hạ** *(Nội Thiên 1–12)*, bảng dưới chốt lại chuỗi biến số cốt lõi đã kiểm chứng theo văn bản *Sách Ẩn*:
+Để người học tra cứu nhanh toàn bộ hệ số xuất hiện trong **Nguyên Tự**, **Cơ Yếu Đồ** và **Nội Thiên 1–12**, bảng dưới chốt lại chuỗi biến số cốt lõi đã kiểm chứng theo chính văn *Sách Ẩn*:
 
-| Tầng Cấu Trúc | Công Thức Tổ Hợp Trong *Sách Ẩn* | Kết Quả Chuẩn | Ý Nghĩa Vận Hành Trong Hoàng Cực |
+| Tầng Cấu Trúc | Công Thức Tổ Hợp Trong *Sách Ẩn* | Kết Quả Chuẩn | Nguồn Đích Danh Trong *Sách Ẩn* |
 | :--- | :--- | :--- | :--- |
-| **Đại Chu Kỳ Vũ Trụ** | 1 Nguyên × 12 Hội × 30 Vận × 12 Thế × 30 Năm | **129.600 Năm** | Một chu kỳ tổng thể sinh — trưởng — thu — tàng của Trời Đất. |
-| **Không Gian Vật Số** | Tổ hợp Vận Hội Thế trừ các ngôi tĩnh bất biến | **138.240 / 122.880** | 138.240 tổng vật số và 122.880 số động thực biến hóa thực tế. |
-| **Hệ Thiên Thanh** | 10 Thanh bộ × 16 âm vị − 48 vô thanh | **112 Thanh Dụng** | Phối hợp 10 Thiên Can chủ phần Khí vận động dương tính trên Trời. |
-| **Hệ Địa Âm** | 12 Âm bộ × 16 thanh vị − 40 vô âm | **152 Âm Dụng** | Phối hợp 12 Địa Chi chủ phần Hình chất âm sinh trưởng dưới Đất. |
-| **Thanh Âm Tương Xướng** | 112 Thanh Dụng × 152 Âm Dụng | **17.024 Tổ Hợp** | Toàn bộ bảng phiên âm quy chuẩn ánh xạ vạn vật & sự biến lịch sử. |
-| **Quái Khí & Luật Lữ** | Quái Khí Đồ (Nhất Thiên) & Luật Lữ (8 Khối) | **256 & 512 Vị** | 256 quẻ chuyên dùng Thiên tượng; 512 vị triển khai trọn Thủy Hỏa Thổ Thạch. |
-| **Tứ Mệnh Lịch Sử** | Chính (Nhân-Nhân) · Thụ · Cải · Nhiếp (Cách-Cách) | **1.000→100→10→1 Thế** | Độ bền nghiệp chính trị tỷ lệ thuận với mức kế thừa chính đạo & hiếu sinh. |
-| **Nhân Sự Quyền Biến** | Thiên (1) · Địa (2) · Nhân (3 = Quải Nhất Chi Thi) | **Biến Được Số Mệnh** | Con người giữ vai trò Thái Cực Nhất ở trung tâm xoay chuyển trị loạn. |
+| **Đại Chu Kỳ Vũ Trụ** | 1 Nguyên × 12 Hội × 30 Vận × 12 Thế × 30 Năm | **129.600 Năm** | *Cơ Yếu Đồ* (gồm *Khai–Bế Vật 86.400 năm*). |
+| **Sinh Vật Số & Động Thực** | 4.320 × 32 vị & động thực số ở *Nguyên Tự* | **138.240 / 122.880** | *Nguyên Tự* & *Nội Thiên 10* (không phải phép trừ ở Cơ Yếu Đồ). |
+| **Hệ Thiên Thanh** | 10 Thanh bộ × 16 âm vị − 48 vô thanh | **112 Thanh Dụng** | *Nội Thiên 11* (Thái/Thiếu Dương · Cương). |
+| **Hệ Địa Âm** | 12 Âm bộ × 16 thanh vị − 40 vô âm | **152 Âm Dụng** | *Nội Thiên 11* (Thái/Thiếu Âm · Nhu). |
+| **Thanh Âm Tương Xướng** | 112 × 152 và 17.024 × 17.024 | **17.024 / 289.816.576** | *Nội Thiên 11* (*Động số · Thực số · Động Thực Thông Số*). |
+| **Quái Khí & Luật Lữ** | Quái Khí Đồ (Nhất Thiên) & Luật Lữ (8 Khối) | **256 & 512 Vị** | *Nội Thiên 9–12* (256 quẻ Thiên; 512 vị Địa-Vật). |
+| **Tứ Mệnh Lịch Sử** | Chính (Nhân-Nhân) · Thụ · Cải · Nhiếp (Cách-Cách) | **1.000→100→10→1 Thế** | *Nội Thiên 6* (độ bền ngôi thuận theo Hiếu Sinh). |
+| **Nhân Sự Quyền Biến** | Thiên (1) · Địa (2) · Nhân (3 = Quải Nhất Chi Thi) | **Biến Được Số Mệnh** | *Nội Thiên 6* (cọng cỏ thi *Quải Nhất Chi Thi*). |
 
 ---
 

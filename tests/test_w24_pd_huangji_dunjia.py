@@ -175,8 +175,21 @@ def test_w24_domain_accuracy_and_scholarly_notes() -> None:
         "Vọng Tri",
         "Địch Nhân Kiệt",
         "Trương Lương",
+        "Văn Nhiêu",
+        "Dĩ nhất chí vật nhi đương nhất chí nhân",
+        "Tứ Phủ của Thánh Nhân",
+        "Dịch sinh dân",
+        "Sở] Tử",
+        "Nội Thiên 7",
+        "Nội Thiên 8",
+        "Nội Thiên 9",
+        "Nội Thiên 10",
+        "Nội Thiên 11",
+        "289.816.576",
     ):
         assert req in hj, f"Missing marker in Huangji Suoyin: {req}"
+    for bad in ("Quán Vật Cư Sĩ", "Thông Biến và", "Bác tử", "quẻ bói Quải Nhất Chi Thi"):
+        assert bad not in hj, f"Unexpected stale marker in Huangji Suoyin: {bad}"
 
     qm = (
         _ROOT / "data" / "restored_books" / "ky-mon-ngu-dinh-bao-giam-tu-dao-phu-pd" / "content.md"
@@ -197,5 +210,14 @@ def test_w24_domain_accuracy_and_scholarly_notes() -> None:
         "Bạch Gian",
         "Hỗn Hợp Bách Thần",
         "Chuyên Chinh Phú",
+        "Thiên Bảo thứ 3",
+        "Giáp Thìn",
+        "Bính Ngọ",
+        "Cung 1–2–3 lưới thấp",
+        "Thanh Long Đào Tẩu",
+        "Đầu Giang · Yêu Kiểu thì KHÔNG cần kiêng",
+        "hữu thỉ vô chung",
     ):
         assert req in qm, f"Missing marker in Qimen Baojian: {req}"
+    for bad in ("Độc Tỵ", "Đảo Tẩu", "Đoài Khích", "Tiểu Trung Nguyên", "hửu thỉ", "Giáp Tý · Kỷ Tỵ"):
+        assert bad not in qm, f"Unexpected stale marker in Qimen Baojian: {bad}"
