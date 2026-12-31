@@ -9,7 +9,7 @@
 
 > 君子求諸己，小人求諸人
 
-**Dẫn đọc & Dịch ý tiếng Việt:** Câu nói sáu chữ đặt lại hướng của mọi phép quan sát: thay vì vội vàng đánh giá người khác qua ánh mắt hay giọng điệu, hãy quay về kiểm tra nếp nghỉ ngơi, **Thần cốt** và cách ứng xử của chính mình trước.
+**Dẫn đọc & Dịch ý tiếng Việt:** Câu nói ngắn gọn đặt lại hướng của mọi phép quan sát: thay vì vội vàng đánh giá người khác qua ánh mắt hay giọng điệu, hãy quay về kiểm tra nếp nghỉ ngơi, **Thần cốt** và cách ứng xử của chính mình trước.
 
 **Từ điển 4 cột**
 
