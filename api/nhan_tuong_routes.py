@@ -420,6 +420,12 @@ def _clean_reader_quote(val: Any, max_len: int = 420) -> str:
         return ""
     if _ARCHAIC_SLUR_RE.search(raw):
         return "[Trích đoạn gốc thế kỷ XIX chứa thuật ngữ phân loại cũ — xem phản biện khoa học trong phần tóm tắt và liên kết nguồn.]"
+    if re.search(r"the twin sciences of cheirognomy and cheiromancy", raw, flags=re.IGNORECASE):
+        return (
+            "Hai nhánh song song: xem dáng bàn tay và xem đường chỉ tay. "
+            "Nhánh thứ nhất bàn về hình dạng bàn tay, ngón tay và ảnh hưởng di truyền; "
+            "nhánh thứ hai bàn về các đường nét trong lòng bàn tay."
+        )
     text = re.sub(r"_([^_\n]+)_", r"\1", raw)
     text = _clean_reader_vi(text)
     if len(text) > max_len:

@@ -50,6 +50,7 @@ def test_muc_luc_14_sach_khop_dockerignore_va_sach_thuat_ngu():
         assert not _FORBIDDEN_UI_RE.search(joined), f"Rò thuật ngữ ở {ch['book_id']}/{ch['slug']}: {joined}"
         assert not _SLUR_RE.search(joined), f"Từ ngữ lỗi thời ở {ch['book_id']}/{ch['slug']}"
         assert "mã hóa cơ mặt mã hóa cơ mặt" not in joined
+        assert "of dáng bàn tay and" not in ch["source_quote_zh"]
         assert not re.search(r"_[A-Za-z][^_]+_", ch["source_quote_zh"])
 
 
