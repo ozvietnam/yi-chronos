@@ -1,6 +1,6 @@
 {
   "book_id": "bat-tu-thuc-chung-tong-hop",
-  "title_vi": "Bát Tự Thực Chứng — Tổng Tập 35 Chuyên Khảo (v13.0)",
+  "title_vi": "Bát Tự Thực Chứng — Tổng Tập 37 Chuyên Khảo (v14.0)",
   "author": "Viện Bát Tự Thực Chứng · YI-Chronos",
   "year": 2026,
   "school": "bat_tu",
@@ -10,6 +10,6 @@
   "extractor": "lop_chu",
   "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
   "paradigm": "Thực chứng thiên văn JPL DE440s, tỷ lệ nền Wilson 95% & kiểm định bác bỏ — không tiên tri cứng.",
-  "bytes_utf8": 360202,
-  "published_pdf": "data/published/bat-tu-thuc-chung-tong-hop-v13.0.pdf"
+  "bytes_utf8": 381735,
+  "published_pdf": "data/published/bat-tu-thuc-chung-tong-hop-v14.0.pdf"
 }
