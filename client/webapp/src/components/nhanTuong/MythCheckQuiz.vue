@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Ba mươi câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
-// phủ kín trọn vẹn 20 cặp đối thoại Đông–Tây trên 40 ấn phẩm cổ điển (lưới cân xứng 2×15).
+// Ba mươi sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng,
+// phủ kín trọn vẹn 23 cặp đối thoại Đông–Tây trên 46 ấn phẩm cổ điển (lưới cân xứng 2×18).
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -245,6 +245,54 @@ const QUESTIONS = [
     explainVi:
       "Đúng. Bản dịch 1849 ghi rõ tiêu chí tốt nhất là diện mạo 'giống như chính nó khi khỏe mạnh' (if like itself), đồng thời cần hỏi giấc ngủ và bữa ăn trước khi kết luận.",
   },
+  {
+    id: "khucle-cung-nhac-tao-uy",
+    prompt: "Theo Lễ Ký · Khúc Lễ Thượng, có phải giữ vẻ mặt và dáng ngồi càng cứng nhắc càng tốt để tạo uy thế trước người đối diện không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Khúc Lễ Thượng",
+    explainVi:
+      "Không. Khúc Lễ đặt lòng tôn trọng chân thành và lời nói an ổn làm gốc ('vô bất kính, nghiễm nhược tư, an định từ'), linh hoạt theo hoàn cảnh và quy về việc rèn mình giữ lời ('tu thân tiễn ngôn').",
+  },
+  {
+    id: "montaigne-khong-xet-qua-vet-da",
+    prompt: "Theo Montaigne trong chương Of Physiognomy (bản dịch 1877), có phải phán xét người khác chỉ qua sắc da, nốt nhỏ hay nét mặt góc cạnh là thói quen thiếu căn cứ không?",
+    answer: true,
+    sourceVi: "Montaigne · Diện Mạo (Cotton dịch, 1877)",
+    explainVi:
+      "Đúng. Montaigne chỉ rõ việc gán định kiến theo sắc da, nốt nhỏ hay nét mặt gồ ghề chẳng có cơ sở xác đáng, đồng thời nhắc giai thoại Socrates tự rèn tâm qua học vấn và giáo dục.",
+  },
+  {
+    id: "huongdang-mot-giong-cung-nhac",
+    prompt: "Theo Luận Ngữ · Hương Đảng Đệ Thập, có phải người có nội lực luôn giữ nguyên một giọng nói và vẻ mặt nghiêm nghị y hệt nhau cả ở nhà lẫn lúc họp hành không?",
+    answer: false,
+    sourceVi: "Luận Ngữ · Hương Đảng Đệ Thập",
+    explainVi:
+      "Không. Thiên sách chép rõ khi rời việc nghiêm trang thì thư giãn cơ mặt tươi ấm ('sính nhan sắc, di di như dã'), ở nhà không gồng dáng ('cư bất dung') và đổi nhịp nói theo người nghe.",
+  },
+  {
+    id: "bacon-tong-the-va-cu-dong",
+    prompt: "Theo Francis Bacon trong tiểu luận Of Beauty (bản in 1909), có phải những gương mặt nhìn lẻ từng nét đều chưa nổi bật vẫn có thể hài hòa khi ngắm tổng thể và cử động tự nhiên không?",
+    answer: true,
+    sourceVi: "Francis Bacon · Essays (Harvard Classics, 1909)",
+    explainVi:
+      "Đúng. Bacon khẳng định nhìn rời từng bộ phận khó thấy hết giá trị nhưng gộp chung vẫn hài hòa, và phần cốt lõi của vẻ đẹp nằm ở cử động tự nhiên khoan thai.",
+  },
+  {
+    id: "tantam-moi-truong-khong-doi-khi-sac",
+    prompt: "Theo Mạnh Tử · Tận Tâm Thượng, hoàn cảnh sống và nếp ăn ngủ hoàn toàn không thể làm thay đổi khí sắc hay thể trạng của con người phải không?",
+    answer: false,
+    sourceVi: "Mạnh Tử · Tận Tâm Thượng",
+    explainVi:
+      "Không. Mạnh Tử nêu rõ 'cư di khí, dưỡng di thể' — môi trường sống nuôi đổi khí chất, ăn ngủ điều độ nuôi đổi thể trạng, còn lòng chân thành tự tỏa ra nét mặt ('túy nhiên hiện ư diện').",
+  },
+  {
+    id: "marcus-nep-nghi-nhuom-than-thai",
+    prompt: "Theo Marcus Aurelius trong Meditations (bản dịch 1876), có phải những suy nghĩ lặp lại hằng ngày âm thầm nhuộm màu cho tâm trí trước khi hiện ra nơi nét mặt không?",
+    answer: true,
+    sourceVi: "Marcus Aurelius · Suy Tưởng (George Long dịch, 1876)",
+    explainVi:
+      "Đúng. Ông viết tâm hồn được nhuộm màu bởi chính những suy nghĩ thường ngày (the soul is dyed by the thoughts), và khuyên nên điều tiết chính tâm trí trước khi mong nét mặt nghe theo.",
+  },
 ];
 
 const answers = reactive({});
@@ -264,10 +312,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 30 câu về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 36 câu về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 30 câu về Nhân Tướng Học (4 phút)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 36 câu về Nhân Tướng Học (5 phút)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">
