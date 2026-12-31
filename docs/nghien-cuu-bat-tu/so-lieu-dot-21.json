@@ -1,0 +1,269 @@
+{
+  "dot": 21,
+  "scope": "Đại số Vòng Trường Sinh 12 cung, tương quan với Tàng Can 30° & đảo pha Hỏa–Thổ vs Thủy–Thổ đồng cung",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn48_algebra_and_tang_can": {
+    "phase_strength_sum": 3,
+    "phase_strength_mean": 0.25,
+    "positive_phases_count": 6,
+    "zero_phases_count": 1,
+    "negative_phases_count": 5,
+    "de_vuong_by_branch": {
+      "Dần": 1,
+      "Dậu": 1,
+      "Hợi": 1,
+      "Mão": 1,
+      "Ngọ": 2,
+      "Thân": 1,
+      "Tý": 1,
+      "Tỵ": 2
+    },
+    "lam_quan_by_branch": {
+      "Dần": 1,
+      "Dậu": 1,
+      "Hợi": 1,
+      "Mão": 1,
+      "Ngọ": 2,
+      "Thân": 1,
+      "Tý": 1,
+      "Tỵ": 2
+    },
+    "mo_by_branch": {
+      "Mùi": 2,
+      "Sửu": 3,
+      "Thìn": 2,
+      "Tuất": 3
+    },
+    "tuyet_by_branch": {
+      "Dần": 1,
+      "Dậu": 1,
+      "Hợi": 2,
+      "Mão": 1,
+      "Ngọ": 1,
+      "Thân": 1,
+      "Tý": 2,
+      "Tỵ": 1
+    },
+    "tu_kho_de_vuong_count": 0,
+    "tu_chinh_de_vuong_count": 5,
+    "correlation_vs_tang_can_30deg": {
+      "all_120_cells": {
+        "pearson_r": 0.4466,
+        "r_squared": 0.1995
+      },
+      "yang_60_cells": {
+        "pearson_r": 0.683,
+        "r_squared": 0.4665
+      },
+      "yin_60_cells": {
+        "pearson_r": 0.2103,
+        "r_squared": 0.0442
+      },
+      "per_stem": {
+        "Giáp": {
+          "polarity": "dương",
+          "element": "mộc",
+          "start_branch": "Hợi",
+          "pearson_r": 0.7512,
+          "r_squared": 0.5643
+        },
+        "Ất": {
+          "polarity": "âm",
+          "element": "mộc",
+          "start_branch": "Ngọ",
+          "pearson_r": 0.0064,
+          "r_squared": 0.0
+        },
+        "Bính": {
+          "polarity": "dương",
+          "element": "hỏa",
+          "start_branch": "Dần",
+          "pearson_r": 0.6423,
+          "r_squared": 0.4125
+        },
+        "Đinh": {
+          "polarity": "âm",
+          "element": "hỏa",
+          "start_branch": "Dậu",
+          "pearson_r": -0.0664,
+          "r_squared": 0.0044
+        },
+        "Mậu": {
+          "polarity": "dương",
+          "element": "thổ",
+          "start_branch": "Dần",
+          "pearson_r": 0.6318,
+          "r_squared": 0.3992
+        },
+        "Kỷ": {
+          "polarity": "âm",
+          "element": "thổ",
+          "start_branch": "Dậu",
+          "pearson_r": 0.5346,
+          "r_squared": 0.2858
+        },
+        "Canh": {
+          "polarity": "dương",
+          "element": "kim",
+          "start_branch": "Tỵ",
+          "pearson_r": 0.7167,
+          "r_squared": 0.5137
+        },
+        "Tân": {
+          "polarity": "âm",
+          "element": "kim",
+          "start_branch": "Tý",
+          "pearson_r": 0.4977,
+          "r_squared": 0.2477
+        },
+        "Nhâm": {
+          "polarity": "dương",
+          "element": "thủy",
+          "start_branch": "Thân",
+          "pearson_r": 0.6866,
+          "r_squared": 0.4714
+        },
+        "Quý": {
+          "polarity": "âm",
+          "element": "thủy",
+          "start_branch": "Mão",
+          "pearson_r": 0.1094,
+          "r_squared": 0.012
+        }
+      }
+    },
+    "jiazi_60_self_seated": {
+      "phase_counts": {
+        "Bệnh": 6,
+        "Dưỡng": 4,
+        "Lâm Quan": 4,
+        "Mộ": 6,
+        "Mộc Dục": 4,
+        "Quan Đới": 6,
+        "Suy": 4,
+        "Thai": 6,
+        "Trường Sinh": 6,
+        "Tuyệt": 4,
+        "Tử": 4,
+        "Đế Vượng": 6
+      },
+      "mean_score": 0.3667,
+      "positive_count": 30,
+      "zero_count": 4,
+      "negative_count": 26,
+      "mo_or_tuyet_count": 10,
+      "mo_or_tuyet_pct": 16.67
+    }
+  },
+  "tn49_hoa_tho_vs_thuy_tho": {
+    "n_cells_checked": 120,
+    "changed_cells_120": 24,
+    "changed_pct_120": 20.0,
+    "sign_flipped_cells_of_24_earth": 20,
+    "sign_flipped_pct_of_24_earth": 83.33,
+    "max_abs_score_delta": 7,
+    "phase_shift_steps_mod12": 6,
+    "earth_jiazi_count": 12,
+    "earth_jiazi_sign_flipped_count": 12,
+    "earth_jiazi_sign_flipped_pct": 100.0,
+    "earth_jiazi_rows": [
+      {
+        "pillar": "Mậu Thìn",
+        "hoa_tho": "Quan Đới",
+        "hoa_tho_score": 2,
+        "thuy_tho": "Mộ",
+        "thuy_tho_score": -1,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Tỵ",
+        "hoa_tho": "Đế Vượng",
+        "hoa_tho_score": 4,
+        "thuy_tho": "Thai",
+        "thuy_tho_score": -1,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Mậu Dần",
+        "hoa_tho": "Trường Sinh",
+        "hoa_tho_score": 3,
+        "thuy_tho": "Bệnh",
+        "thuy_tho_score": -2,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Mão",
+        "hoa_tho": "Bệnh",
+        "hoa_tho_score": -2,
+        "thuy_tho": "Trường Sinh",
+        "thuy_tho_score": 3,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Mậu Tý",
+        "hoa_tho": "Thai",
+        "hoa_tho_score": -1,
+        "thuy_tho": "Đế Vượng",
+        "thuy_tho_score": 4,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Sửu",
+        "hoa_tho": "Mộ",
+        "hoa_tho_score": -1,
+        "thuy_tho": "Quan Đới",
+        "thuy_tho_score": 2,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Mậu Tuất",
+        "hoa_tho": "Mộ",
+        "hoa_tho_score": -1,
+        "thuy_tho": "Quan Đới",
+        "thuy_tho_score": 2,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Hợi",
+        "hoa_tho": "Thai",
+        "hoa_tho_score": -1,
+        "thuy_tho": "Đế Vượng",
+        "thuy_tho_score": 4,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Mậu Thân",
+        "hoa_tho": "Bệnh",
+        "hoa_tho_score": -2,
+        "thuy_tho": "Trường Sinh",
+        "thuy_tho_score": 3,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Dậu",
+        "hoa_tho": "Trường Sinh",
+        "hoa_tho_score": 3,
+        "thuy_tho": "Bệnh",
+        "thuy_tho_score": -2,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Mậu Ngọ",
+        "hoa_tho": "Đế Vượng",
+        "hoa_tho_score": 4,
+        "thuy_tho": "Thai",
+        "thuy_tho_score": -1,
+        "sign_flipped": true
+      },
+      {
+        "pillar": "Kỷ Mùi",
+        "hoa_tho": "Quan Đới",
+        "hoa_tho_score": 2,
+        "thuy_tho": "Mộ",
+        "thuy_tho_score": -1,
+        "sign_flipped": true
+      }
+    ]
+  }
+}
