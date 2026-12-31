@@ -13,7 +13,7 @@
 
 | # | Ấn phẩm | Nguồn gốc công cộng trước 1912 | Trang A5 | Byte | Chương | PR |
 |---:|---|---|---:|---:|---:|---|
-| 27 | `nhan-tuong-le-ky-ngoc-tao-v1.0.pdf` | *Lễ Ký · Ngọc Tảo (Cửu Dung)* (`zh.wikisource.org`, `oldid=12723542`) | 8 | 299.887 | 6 | `#1116` (`8a8d6b3e8` area) |
+| 27 | `nhan-tuong-le-ky-ngoc-tao-v1.0.pdf` | *Lễ Ký · Ngọc Tảo (Cửu Dung)* (`zh.wikisource.org`, `oldid=12723542`) | 8 | 299.887 | 6 | `#1116` (`8a8d6b3e8`) |
 | 28 | `nhan-tuong-mosso-1896-v1.0.pdf` | *Angelo Mosso (1896) · Fear* (`archive.org/details/fearange00moss`, `NOT_IN_COPYRIGHT`) | 8 | 199.048 | 6 | `#1115` (`3b3f56a60`) |
 | 29 | `nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf` | *Quản Tử · Nội Nghiệp* (`zh.wikisource.org`, `oldid=2326052`) | 8 | 311.656 | 6 | `#1118` (`eab8cb984`) |
 | 30 | `nhan-tuong-titchener-1896-v1.0.pdf` | *Edward B. Titchener (1896) · An Outline of Psychology* (`cu31924032305306`, Cornell Univ.) | 8 | 199.556 | 6 | `#1120` (`645a7c776`) |
@@ -25,11 +25,11 @@
 
 | Đợt | PR / Commit | Nội dung |
 |---:|---|---|
-| 144 | `#1116` | Biên soạn & nhúng tường minh **#27 *Lễ Ký · Ngọc Tảo*** (`8 tr A5`, `299.887 B`, `6` chương). |
+| 144 | `#1116` (`8a8d6b3e8`) | Biên soạn & nhúng tường minh **#27 *Lễ Ký · Ngọc Tảo*** (`8 tr A5`, `299.887 B`, `6` chương). |
 | 146 | `#1118` (`eab8cb984`) | Biên soạn & nhúng tường minh **#29 *Quản Tử · Nội Nghiệp*** (`8 tr A5`, `311.656 B`, `6` chương). |
 | 147 | `#1120` (`645a7c776`) | Biên soạn & nhúng tường minh **#30 *Edward B. Titchener (1896)*** (`8 tr A5`, `199.556 B`, `6` chương). |
 | 148 | `#1131` (`cc11e1948`) | Chuẩn hóa tương phản `FourLayerBalanceSvg.vue` (`6,08–10,19:1` cả 3 theme). |
-| 149 | `#1130` (`736e62189`) | Thêm báo cáo `37` mốc `26/26` và cập nhật `README.md`. |
+| 149 | `#1130` (`26e728b8d`) | Thêm báo cáo `37` mốc `26/26` và cập nhật `README.md`. |
 | 150 | `#1137` (`675ed67a2`) | Nối trọn `28/28` (`14Đ · 14T · 427 tr A5 · 221 chương · 14 cặp`). |
 | 151 | `#1138` (`c33d61444`) | Nâng `MythCheckQuiz.vue` `16 → 18` câu (`2×9`). |
 | 152 | `#1140` (`71cf0c1ae`) | Nút 1 chạm **"Về tiết hiện hành"** & biến ngũ hành `--hanh-*` trong `TietKhiCompass.vue`. |
