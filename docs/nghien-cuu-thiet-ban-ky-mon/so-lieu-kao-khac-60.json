@@ -1,0 +1,316 @@
+{
+  "dot": 166,
+  "monograph": 4,
+  "experiments": [
+    "TB6",
+    "TB7"
+  ],
+  "zero_pii": true,
+  "zero_llm": true,
+  "tb6_hoa_giap_60": {
+    "total_pairs": 60,
+    "odd_mod10": {
+      "0": 4,
+      "1": 6,
+      "2": 5,
+      "3": 6,
+      "4": 5,
+      "5": 12,
+      "6": 5,
+      "7": 6,
+      "8": 5,
+      "9": 6
+    },
+    "even_mod10": {
+      "0": 14,
+      "2": 12,
+      "4": 11,
+      "6": 12,
+      "8": 11
+    },
+    "distinct_mod_pairs": 40,
+    "upper_trigrams": {
+      "Khôn": 17,
+      "Chấn": 6,
+      "Khảm": 6,
+      "Đoài": 6,
+      "Cấn": 9,
+      "Ly": 6,
+      "Tốn": 5,
+      "Càn": 5
+    },
+    "lower_trigrams": {
+      "Khôn": 12,
+      "Cấn": 25,
+      "Tốn": 11,
+      "Càn": 12
+    },
+    "reachable_upper_count": 8,
+    "reachable_lower_count": 4,
+    "missing_lower_trigrams": [
+      "Chấn",
+      "Khảm",
+      "Đoài",
+      "Ly"
+    ],
+    "distinct_hexagrams": 27,
+    "hexagram_coverage_pct": 42.19,
+    "parity_allowed_hexagrams": 32,
+    "unreachable_within_parity_allowed": [
+      {
+        "binary": "010111",
+        "name_vi": "Nhu"
+      },
+      {
+        "binary": "011000",
+        "name_vi": "Tụy"
+      },
+      {
+        "binary": "101110",
+        "name_vi": "Đỉnh"
+      },
+      {
+        "binary": "110110",
+        "name_vi": "Tốn"
+      },
+      {
+        "binary": "111111",
+        "name_vi": "Kiền"
+      }
+    ],
+    "palace_elements": {
+      "kim": 24,
+      "thổ": 21,
+      "mộc": 12,
+      "hỏa": 3
+    },
+    "missing_palace_elements": [
+      "thủy"
+    ],
+    "sources": {
+      "hien": 48,
+      "phuc_than": 12
+    },
+    "hien_zodiac": {
+      "Tý": 2,
+      "Sửu": 6,
+      "Dần": 0,
+      "Mão": 0,
+      "Thìn": 8,
+      "Tỵ": 6,
+      "Ngọ": 7,
+      "Mùi": 3,
+      "Thân": 0,
+      "Dậu": 0,
+      "Tuất": 7,
+      "Hợi": 9
+    },
+    "phuc_than_zodiac": {
+      "Tý": 1,
+      "Sửu": 0,
+      "Dần": 0,
+      "Mão": 3,
+      "Thìn": 0,
+      "Tỵ": 6,
+      "Ngọ": 2,
+      "Mùi": 0,
+      "Thân": 0,
+      "Dậu": 0,
+      "Tuất": 0,
+      "Hợi": 0
+    },
+    "total_zodiac": {
+      "Tý": 3,
+      "Sửu": 6,
+      "Dần": 0,
+      "Mão": 3,
+      "Thìn": 8,
+      "Tỵ": 12,
+      "Ngọ": 9,
+      "Mùi": 3,
+      "Thân": 0,
+      "Dậu": 0,
+      "Tuất": 7,
+      "Hợi": 9
+    },
+    "hien_zero_zodiac": [
+      "Dần",
+      "Mão",
+      "Thân",
+      "Dậu"
+    ],
+    "total_zero_zodiac": [
+      "Dần",
+      "Thân",
+      "Dậu"
+    ],
+    "top3_ty_ngo_hoi_count": 30,
+    "top3_ty_ngo_hoi_pct": 50.0,
+    "uniform_expected_per_zodiac": 5.0,
+    "chi2_vs_uniform_df11": 36.4,
+    "chi2_p_value": 0.000145,
+    "random_single_parent_match_pct": 8.33,
+    "random_either_parent_match_pct": 15.97,
+    "zero_match_parent_pairs_out_of_144": 9,
+    "zero_match_parent_pairs_pct": 6.25,
+    "multi_hien_cases": 35,
+    "multi_hien_distinct_chi_cases": 28,
+    "multi_phuc_cases": 0,
+    "phuc_than_pillars": [
+      {
+        "pillar": "Nhâm Thân",
+        "hex_name_vi": "Lữ",
+        "binary": "101100",
+        "phu_mau_chi": "Mão"
+      },
+      {
+        "pillar": "Giáp Tuất",
+        "hex_name_vi": "Thái",
+        "binary": "000111",
+        "phu_mau_chi": "Tỵ"
+      },
+      {
+        "pillar": "Tân Tỵ",
+        "hex_name_vi": "Quải",
+        "binary": "011111",
+        "phu_mau_chi": "Tỵ"
+      },
+      {
+        "pillar": "Giáp Thân",
+        "hex_name_vi": "Lữ",
+        "binary": "101100",
+        "phu_mau_chi": "Mão"
+      },
+      {
+        "pillar": "Đinh Hợi",
+        "hex_name_vi": "Đại Súc",
+        "binary": "100111",
+        "phu_mau_chi": "Ngọ"
+      },
+      {
+        "pillar": "Mậu Tý",
+        "hex_name_vi": "Thái",
+        "binary": "000111",
+        "phu_mau_chi": "Tỵ"
+      },
+      {
+        "pillar": "Tân Mão",
+        "hex_name_vi": "Dự",
+        "binary": "001000",
+        "phu_mau_chi": "Tý"
+      },
+      {
+        "pillar": "Nhâm Thìn",
+        "hex_name_vi": "Thái",
+        "binary": "000111",
+        "phu_mau_chi": "Tỵ"
+      },
+      {
+        "pillar": "Kỷ Hợi",
+        "hex_name_vi": "Đại Súc",
+        "binary": "100111",
+        "phu_mau_chi": "Ngọ"
+      },
+      {
+        "pillar": "Giáp Thìn",
+        "hex_name_vi": "Thái",
+        "binary": "000111",
+        "phu_mau_chi": "Tỵ"
+      },
+      {
+        "pillar": "Tân Dậu",
+        "hex_name_vi": "Lữ",
+        "binary": "101100",
+        "phu_mau_chi": "Mão"
+      },
+      {
+        "pillar": "Nhâm Tuất",
+        "hex_name_vi": "Thái",
+        "binary": "000111",
+        "phu_mau_chi": "Tỵ"
+      }
+    ]
+  },
+  "tb6_unrestricted_120_summary": {
+    "total_pairs": 120,
+    "sources": {
+      "hien": 96,
+      "phuc_than": 24
+    },
+    "distinct_hexagrams": 27,
+    "total_zodiac": {
+      "Tý": 6,
+      "Sửu": 12,
+      "Dần": 0,
+      "Mão": 6,
+      "Thìn": 16,
+      "Tỵ": 24,
+      "Ngọ": 18,
+      "Mùi": 6,
+      "Thân": 0,
+      "Dậu": 0,
+      "Tuất": 14,
+      "Hợi": 18
+    },
+    "total_zero_zodiac": [
+      "Dần",
+      "Thân",
+      "Dậu"
+    ],
+    "exact_2x_hoa_giap_60": true
+  },
+  "tb6_all_64_hexagrams": {
+    "total_hexagrams": 64,
+    "sources": {
+      "hien": 54,
+      "phuc_than": 10
+    },
+    "selected_zodiac": {
+      "Tý": 9,
+      "Sửu": 3,
+      "Dần": 3,
+      "Mão": 5,
+      "Thìn": 4,
+      "Tỵ": 10,
+      "Ngọ": 6,
+      "Mùi": 5,
+      "Thân": 5,
+      "Dậu": 3,
+      "Tuất": 4,
+      "Hợi": 7
+    },
+    "selected_zero_zodiac": [],
+    "any_visible_zodiac": {
+      "Tý": 10,
+      "Sửu": 4,
+      "Dần": 5,
+      "Mão": 3,
+      "Thìn": 8,
+      "Tỵ": 10,
+      "Ngọ": 4,
+      "Mùi": 12,
+      "Thân": 5,
+      "Dậu": 3,
+      "Tuất": 8,
+      "Hợi": 10
+    },
+    "any_visible_zero_zodiac": []
+  },
+  "tb6_entropy_bits": {
+    "observed_60": 3.0152,
+    "uniform_12_max": 3.585,
+    "efficiency_pct": 84.11
+  },
+  "tb7_luu_do_tables": {
+    "can_formula": "9003 + 50 * chi_idx",
+    "khon_formula": "9605 + 50 * chi_idx",
+    "can_min": 9003,
+    "can_max": 9553,
+    "khon_min": 9605,
+    "khon_max": 10155,
+    "constant_offset_khon_minus_can": 602,
+    "all_12_offset_constant": true,
+    "overlap_between_can_and_khon": false,
+    "parity_step_all_50": true
+  }
+}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 64 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 69 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -46,7 +46,9 @@ _EXPECTED_PDFS = (
     "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
     "nhan-tuong-duchenne-1862-v1.0.pdf",
     "nhan-tuong-francis-warner-1885-v1.0.pdf",
+    "nhan-tuong-helmholtz-1895-v1.0.pdf",
     "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
+    "nhan-tuong-le-ky-nhac-ky-v1.0.pdf",
     "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
     "nhan-tuong-mantegazza-1890-v1.0.pdf",
@@ -57,13 +59,16 @@ _EXPECTED_PDFS = (
     "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "nhan-tuong-william-james-1890-v1.0.pdf",
     "phong-thuy-thoi-quan-thien-v1.0.pdf",
+    "phong-thuy-thuc-chung-tong-hop-v1.0.pdf",
     "quy-coc-tu-toan-ban-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
     "thai-huyen-kinh-81-thu-v1.0.pdf",
+    "than-so-thuc-chung-tong-hop-v1.0.pdf",
     "thanh-nang-tang-thu-v1.0.pdf",
     "thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf",
     "thien-ngoc-kinh-tu-kho-v1.0.pdf",
+    "thiet-ban-ky-mon-thuc-chung-tong-hop-v1.0.pdf",
     "thuong-han-luan-luc-kinh-v1.0.pdf",
     "tiem-hu-phat-vi-luan-v1.0.pdf",
     "tieu-thi-dich-lam-v1.0.pdf",
@@ -190,7 +195,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 64
+    assert len(_EXPECTED_PDFS) == 69
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore
