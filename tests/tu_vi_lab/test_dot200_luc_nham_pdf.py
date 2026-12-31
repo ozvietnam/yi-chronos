@@ -67,5 +67,15 @@ def test_luc_nham_chi_nam_pdf_clean_full_width_and_ext_cjk() -> None:
     # Khóa vá lỗi #754: nhãn trích đoạn 20/36, Ngũ Hợp chuẩn & sạch từ sót tiếng Anh/dịch máy
     assert "20/36" in full_txt, "Thiếu nhãn trích đoạn 20/36 trên PDF"
     assert "Giáp–Kỷ" in full_txt and "Ất–Canh" in full_txt and "Mậu–Quý" in full_txt, "Thiếu bảng Ngũ Hợp chuẩn"
-    for bad in ("Palm", "Tháng Will", "Thần Will", "thần Will", "Nhị Fan", "Chính Fan", "Thiên Fan", "Địa Fan", "Dan She", "Cấp Khom", "Lục Nhị", "Đại Lục Nhân", "Trung Chính (Giáp Ất)"):
+    for bad in (
+        "Palm", "Tháng Will", "Thần Will", "thần Will", "Nhị Fan", "Chính Fan",
+        "Thiên Fan", "Địa Fan", "Dan She", "Cấp Khom", "Lục Nhị", "Đại Lục Nhân",
+        "Trung Chính (Giáp Ất)", "Giáp - Ất là hợp trung chính",
+        "Bính - Đinh là hợp nhân nghĩa", "Mậu - Kỷ là hợp uy quyền",
+        "Canh - Tân là hợp dâm dật", "Nhâm - Quý là hợp vô tình",
+        "Kỷ - Dậu - Sửu hợp về Kim", "Teng Xa", "Teng Đằng Xà", "tháng sẽ",
+        "file://",
+    ):
         assert bad not in full_txt, f"Còn sót lỗi dịch máy {bad!r} trong PDF"
+    assert "Tỵ–Dậu–Sửu" in full_txt, "Thiếu sửa Tam Hợp Kim Tỵ–Dậu–Sửu"
+    assert b"beginbfchar\nendbfchar" not in _PDF_PATH.read_bytes(), "PDF chứa /ToUnicode <> rỗng"

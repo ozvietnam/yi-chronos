@@ -14,10 +14,10 @@ Phương pháp đặt cục (nhập thức): Ngày Giáp thì đặt tại Dần
 
 Việc đặt Nguyệt Tướng (Tháng Tướng) lên trên giờ đoán tạo nên Thiên Bàn: Nguyệt Tướng chính là nhật tượng (mặt trời) trong ngày tiết. Ví dụ, tháng Giêng sau tiết Vũ Thủy, mặt trời đến cung Hợi gọi là Đăng Minh; tháng Hai sau tiết Xuân Phân, mặt trời đến cung Tuất gọi là Hà Quái; tháng Ba sau tiết Cốc Vũ, mặt trời đến cung Dậu gọi là Từ Khôi... cứ thế cho đến tháng Chạp sau tiết Đại Hanh, mặt trời đến cung Tý gọi là Thần Hậu. Lấy Nguyệt Tướng này đặt lên giờ đoán của người hỏi, rồi thuận chiều bố trí mười hai cung, chính là Thiên Bàn.
 
-Từ đó phân chia Âm Dương để lập Tứ Cục: Trên Can (dương) lấy được thần dương gọi là khóa thứ nhất (bài học đầu), tức dương trong dương; trên Chi (âm) lấy được thần dương gọi là bài học ba (bài học ba), tức dương trong âm. Ngược lại, trên Can lấy được thần âm là bài học hai (bài học hai), tức âm trong dương; trên Chi lấy được thần âm là bài học tư (bài học tư), tức âm trong âm. Việc đặt tháng sẽ lên giờ tạo ra cực vô cực sinh ra Thái Cực; khi có Thiên Bàn động thì sinh ra Dương, Địa bàn tĩnh thì sinh ra Âm, chính là Thái Cực sinh lưỡng nghi. Khi phân chia Can Chi và bố trí Tứ Cục, chẳng phải là lưỡng nghi sinh tứ tượng sao?
+Từ đó phân chia Âm Dương để lập Tứ Cục: Trên Can (dương) lấy được thần dương gọi là khóa thứ nhất (bài học đầu), tức dương trong dương; trên Chi (âm) lấy được thần dương gọi là bài học ba (bài học ba), tức dương trong âm. Ngược lại, trên Can lấy được thần âm là bài học hai (bài học hai), tức âm trong dương; trên Chi lấy được thần âm là bài học tư (bài học tư), tức âm trong âm. Việc đặt Nguyệt Tướng lên giờ tạo ra cực vô cực sinh ra Thái Cực; khi có Thiên Bàn động thì sinh ra Dương, Địa bàn tĩnh thì sinh ra Âm, chính là Thái Cực sinh lưỡng nghi. Khi phân chia Can Chi và bố trí Tứ Cục, chẳng phải là lưỡng nghi sinh tứ tượng sao?
 
 **Điểm cốt lõi:**
-- **Nguyên tắc lập cục:** Ngày giờ là gốc rễ; Thiên Can đại diện cho dương (thiên), Địa Chi đại diện cho âm (địa). Việc đặt tháng sẽ (nhật tượng) lên giờ đoán tạo thành Thiên Bàn, kết hợp với Địa bàn tĩnh để sinh ra Âm Dương và Tứ Cục.
+- **Nguyên tắc lập cục:** Ngày giờ là gốc rễ; Thiên Can đại diện cho dương (thiên), Địa Chi đại diện cho âm (địa). Việc đặt Nguyệt Tướng (nhật tượng) lên giờ đoán tạo thành Thiên Bàn, kết hợp với Địa bàn tĩnh để sinh ra Âm Dương và Tứ Cục.
 - **Quy tắc chọn phát dụng:** Nếu trong Tứ Cục có thần dưới khắc thần trên gọi là "Thọ" (trộm), thần trên khắc thần dưới gọi là "Khắc". Ưu tiên lấy "Thọ" làm đầu truyền nếu chỉ có một trường hợp; nếu nhiều trường hợp thì dùng quy tắc "Tỷ Dụng" (so sánh âm dương) hoặc "Xâm Hại" (xâm hại sâu).
 - **Ý nghĩa triết học:** Cấu trúc từ vô cực đến Thái Cực, rồi lưỡng nghi sinh tứ tượng phản ánh đạo lý Âm Dương biến hóa khôn lường, trong đó "Thọ" và "Khắc" là khởi điểm của sự vận động và xung khắc.
 
@@ -121,7 +121,7 @@ Việc bói toán về "Xa Khắc" thường khó thành công: Thần khắc xa
 
 "Biệt Trách" là trường hợp bốn khóa không đầy đủ mà lại không có sự xa khắc: Đây là tình huống cực kỳ thiếu lực lượng, nên mọi việc bói toán chỉ lợi cho việc giữ gìn chứ không thể làm gì khác.
 
-Con rắn mùa đông che mắt (quẻ "Đông Đằng Xà Che Mắt"): Trong quẻ Bào Tinh, nếu có Thần Teng Xa phát dụng thì gọi là quẻ này. Đã gọi là rắn che mắt thì con người sẽ bị nó hại, còn nó không thể hại được con người; chỉ là hung khí giả vờ chứ không gây thiệt hại thực tế.
+Con rắn mùa đông che mắt (quẻ "Đông Đằng Xà Che Mắt"): Trong quẻ Bào Tinh, nếu có Thần Đằng Xà phát dụng thì gọi là quẻ này. Đã gọi là rắn che mắt thì con người sẽ bị nó hại, còn nó không thể hại được con người; chỉ là hung khí giả vờ chứ không gây thiệt hại thực tế.
 
 Hổ nhìn vào cỏ bay (quẻ "Hổ Thị Chuyển Phong"): Trong quẻ Bào Tinh, nếu có Thần Bạch Hổ phát dụng thì gọi là quẻ này. Đã gọi là hổ nhìn thì hung khí không thể ngăn cản, nhưng giống như cỏ bay mà tránh nó được; đi ra ngoài chắc chắn sẽ bị lưu lại và không quay về.
 
@@ -754,12 +754,12 @@ Hổ ngồi ở cửa Nhị bát, tám nạn nổi lên và ba tai ương phát 
 Quý lập tại đất Thiên Môn, lục thần ẩn náu và tứ sát tiêu tan.
 Mão Dậu là cửa Nhị bát, mọi sự nhất định phải đi qua. Nay Hổ ngồi trấn giữ, tai nạn tự nhiên nổi lên. Chỉ có Sửu Quý thêm Hợi mới nói được tứ sát tiêu tan và lục thần ẩn náu; tứ sát chính là Thìn Tuất Sửu Mùi khi thêm vào bốn tháng đầu (tứ mông), thì hóa hung thành cát. Lục thần ẩn náu nghĩa là: Sa lâm Tử, Chu lâm Sửu, Cẩu lâm Mão, Không lâm Tỵ, Hổ lâm Vũ, Huyền lâm Thân.
 
-Thái Thường là vỡ nát (Phá Toại) và tang phục; nếu Thiên Ngục Teng Đằng Xà chủ tai ương gây kiện tụng;
+Thái Thường là vỡ nát (Phá Toại) và tang phục; nếu Thiên Ngục Đằng Xà chủ tai ương gây kiện tụng;
 Không Khổng gặp Cẩu Trần gọi là tranh đấu, gặp Phục Yếu hóa thành quỷ gia phá nhân ly.
 Hậu Thiên lâm Mão Dậu một cử mà nổi tiếng (một cử mà nổi tiếng), Nguyệt Tướng cưỡi Thanh Long một lời ngắn mà vào làm tướng (một lời ngắn mà vào làm quan).
 Cẩu Long cùng cư vượng địa, tài bảo như ruộng;
 Thường Quý cùng nhập quan hương, đương triều trị quốc.
-Tứ mông Kim gà, tứ trung Sa, tứ mùa Sửu ngày là Hồng Sa, đây là sát Phá Toại. Thái Thường chủ áo quần mà gặp Phá Toại, chẳng phải là tượng tang phục sao? Thiên Ngục chính là Sát Thiên Ngục; hoặc giá Thiên Ngục Quái cũng thường cưỡi điều này, lại gặp thần kinh hoàng Teng Đằng Xà, tai ương kiện tụng nhất định rồi. Không Khổng chính là Tuất, Cẩu Trần chính là Thìn; Thìn tranh nhau lại Thái Tuế (Thái Hổ) lay động, chẳng phải là tranh đấu sao? Phục Yếu chính là Dậu nghịch tứ trung, tất cả tứ trung là địa ngũ âm, âm thịnh hóa thành quỷ gia phá nhân ly. Lại Hậu Thiên là thần ân Đức Trạch, Nguyệt Tướng gần quân tướng; văn Thanh Long là ân sủng, Thái Âm thuộc Kim là thần tài Bát, Cẩu Trần tích tụ nhiều người, diệu ở cùng cư vượng địa, bốn chữ hỏi công danh sự nghiệp đại Đại (về cơ bản) cần sao tinh đắc địa, nếu Thái Thường Thiên Ất nhập quan hương mà nơi khác không có khắc hại, chính là cát tượng thăng quan tiến chức.
+Tứ mông Kim gà, tứ trung Sa, tứ mùa Sửu ngày là Hồng Sa, đây là sát Phá Toại. Thái Thường chủ áo quần mà gặp Phá Toại, chẳng phải là tượng tang phục sao? Thiên Ngục chính là Sát Thiên Ngục; hoặc giá Thiên Ngục Quái cũng thường cưỡi điều này, lại gặp thần kinh hoàng Đằng Xà, tai ương kiện tụng nhất định rồi. Không Khổng chính là Tuất, Cẩu Trần chính là Thìn; Thìn tranh nhau lại Thái Tuế (Thái Hổ) lay động, chẳng phải là tranh đấu sao? Phục Yếu chính là Dậu nghịch tứ trung, tất cả tứ trung là địa ngũ âm, âm thịnh hóa thành quỷ gia phá nhân ly. Lại Hậu Thiên là thần ân Đức Trạch, Nguyệt Tướng gần quân tướng; văn Thanh Long là ân sủng, Thái Âm thuộc Kim là thần tài Bát, Cẩu Trần tích tụ nhiều người, diệu ở cùng cư vượng địa, bốn chữ hỏi công danh sự nghiệp đại Đại (về cơ bản) cần sao tinh đắc địa, nếu Thái Thường Thiên Ất nhập quan hương mà nơi khác không có khắc hại, chính là cát tượng thăng quan tiến chức.
 
 Năm lâm Cô Oa tự nguyện nửa đời đèn đơn,
 Ngày gặp Không Vong đa chủ đầu dương đói chết.
@@ -999,8 +999,8 @@ Mỗi ngày giờ Dần thuộc kinh Phế; giờ Mão chảy vào Đại tràng
 **Dịch nghĩa:**
 
 Hợp là thần chủ về sự hòa thuận. Khi gặp ngày nhập vào truyền (cột thứ ba của bài toán), nó báo hiệu niềm vui thành tựu nhờ sự kết hợp âm dương, lẻ đôi giao tiếp, nên mọi việc đều thành công. Tên gọi của nó có ba loại:
-* **Tam Hợp:** Hợi - Mão - Mùi hợp về Mộc, chủ sự phồn vinh nhưng phức tạp; Dần - Ngọ - Tuất hợp về Hỏa, chủ sự bè đảng không chính đáng; Kỷ - Dậu - Sửu hợp về Kim, chủ sự cải cách và ly dị; Thân - Tý - Thìn hợp về Thủy, chủ sự lưu động không bị ứ trệ.
-* **Ngũ Hợp (Một Can hợp):** Giáp - Ất là hợp trung chính; Bính - Đinh là hợp nhân nghĩa; Mậu - Kỷ là hợp uy quyền; Canh - Tân là hợp dâm dật; Nhâm - Quý là hợp vô tình.
+* **Tam Hợp:** Hợi - Mão - Mùi hợp về Mộc, chủ sự phồn vinh nhưng phức tạp; Dần - Ngọ - Tuất hợp về Hỏa, chủ sự bè đảng không chính đáng; Tỵ–Dậu–Sửu hợp về Kim *(nguyên bản chép `己酉丑`, nhầm tự của `巳酉丑`)*, chủ sự cải cách và ly dị; Thân - Tý - Thìn hợp về Thủy, chủ sự lưu động không bị ứ trệ.
+* **Ngũ Hợp (Một Can hợp):** Giáp–Kỷ là hợp trung chính *(nguyên bản chép `甲巳`, nhầm tự của `甲己`)*; Ất–Canh là hợp nhân nghĩa; Bính–Tân là hợp uy quyền; Đinh–Nhâm là hợp dâm dật; Mậu–Quý là hợp vô tình.
 * **Nhất Chi Hợp (Lục Hợp):** Tý với Sửu, Dần với Hợi, Mão với Tuất, Thìn với Dậu,Tỵ với Thân, Ngọ với Mùi.
 
 Về ý nghĩa chi tiết:
