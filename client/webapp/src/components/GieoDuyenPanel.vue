@@ -631,6 +631,25 @@
       </details>
     </section>
 
+    <section class="gd-base-rate" data-test="gieo-duyen-base-rate-note" aria-label="Lưu ý thực chứng ghép cặp">
+      <p class="gd-br-copy">
+        <em>Lưu ý thực chứng (10.000 cặp &amp; 600 lá):</em> Phép chấm cặp đạt đối xứng tuyệt đối
+        (<code>0,00%</code> lệch khi đổi thứ tự hai người); mức căng thẳng cao (L4–L5) chỉ chiếm
+        <code>2,82%</code> cặp (<code>1,00%</code> nữ, <code>2,00%</code> nam); cờ giáp ranh ở mức
+        <code>35,67%</code> (<code>214/600</code> lá). Đối chiếu song phái Bát Tự × Tử Vi báo trung thực
+        <em>một phía</em> khi thiếu tín hiệu thay vì gán đồng thuận giả.
+      </p>
+      <p class="gd-br-pdf">
+        Ấn phẩm nghiên cứu mở:
+        <a
+          data-test="gieo-duyen-pdf-link"
+          href="/api/library/restored-books/tinh-duyen-lien-mon-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Tình Duyên &amp; Kiểm Định Liên Môn Thực Chứng v1.0 (PDF)</a>
+      </p>
+    </section>
+
     <details class="gd-book-toggle">
       <summary>📖 Đọc sách <b>"Gieo Duyên"</b> — đúc kết đầy đủ qua 3 hệ (một ca điển hình)</summary>
       <article class="gd-body reading-surface" v-html="rendered"></article>
@@ -1555,4 +1574,18 @@ const rendered = computed(() => renderMarkdown(manuscript));
 
 /* cta_gieo_que độc lập */
 .gd-gieo-cta { text-align: left; }
+
+.gd-base-rate {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--read-border);
+  border-radius: 10px;
+  background: var(--read-surface-elevated, var(--read-surface));
+  color: var(--read-text-dim);
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+.gd-br-copy, .gd-br-pdf { margin: 0; }
+.gd-br-pdf { margin-top: 6px; }
+.gd-br-pdf a { color: var(--read-han, var(--read-heading)); font-weight: 600; text-decoration: underline; }
 </style>
