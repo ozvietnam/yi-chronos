@@ -73,7 +73,7 @@ CSS = """
   @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: Georgia, "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
+body { font-family: Georgia, "Noto Serif", "Noto Sans CJK SC", serif;
   color:#2b2b2b; line-height:1.48; font-size:9.3pt; text-align:left; }
 h1 { color:#ba4d00; font-size:15pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.2em; margin:1.1em 0 .5em; page-break-before: always; break-after: avoid; }

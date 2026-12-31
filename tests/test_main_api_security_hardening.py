@@ -676,3 +676,47 @@ def test_313_auth19_and_cd314_pbc_xuan_cang_filter() -> None:
         {"concept_id": 9999, "school": "tu_vi", "canonical_vi": "Bí danh", "aliases": '["Xuân Cang chú"]', "short_note": "Bình thường."},
     ])
     assert [c["concept_id"] for c in cleaned] == [1]
+
+
+def test_remaining_auth_before_422_sweep() -> None:
+    """Quét dứt điểm 29 tuyến auth-trước-422 cuối cùng (auth, buoc_di, topup, tu_vi_3layer, main)."""
+    from unittest.mock import patch
+
+    with patch("api.auth.get_current_user", return_value=None):
+        probes = (
+            ("POST", "/api/auth/register", {}),
+            ("GET", "/api/auth/my/castings?limit=bad", None),
+            ("GET", "/api/admin/buoc?so_ngay=bad", None),
+            ("GET", "/api/admin/buoc/report?so_ngay=bad", None),
+            ("GET", "/api/topup/orders/abc", None),
+            ("POST", "/api/topup/orders/abc/demo-confirm", {}),
+            ("GET", "/api/hermes/van-nam-nhanh/latest?target_year=bad", None),
+            ("POST", "/api/hermes/van-nam-nhanh", {"target_year": "bad"}),
+            ("POST", "/api/tu-vi/3-layer/feedback", {}),
+            ("POST", "/api/hermes/deep-reading/enqueue", {}),
+            ("GET", "/api/wallet/transactions?limit=bad", None),
+            ("PUT", "/api/yi-hermes/soul/u1", {}),
+            ("GET", "/api/yi-hermes/memory/u1/facts?limit=bad", None),
+            ("GET", "/api/yi-hermes/memory/u1/summaries?limit=bad", None),
+            ("GET", "/api/yi-hermes/memory/u1/top-terms?limit=bad", None),
+            ("GET", "/api/yi-wiki/nhat-ky/list?limit=bad", None),
+            ("GET", "/api/yi-hermes/persons?limit=bad", None),
+            ("PUT", "/api/yi-hermes/persons/p1", {}),
+            ("GET", "/api/yi-hermes/persons/p1/notes?limit=bad", None),
+            ("GET", "/api/yi-hermes/relationships?limit=bad", None),
+            ("GET", "/api/yi-lexicon/conflicts?limit=bad", None),
+            ("POST", "/api/yi-lexicon/conflicts/bad/resolve", {}),
+            ("GET", "/api/yi-research/jobs?limit=bad", None),
+            ("GET", "/api/yi-publishing/books?hide_test=bad", None),
+            ("GET", "/api/yi-publishing/pages/b1/bad", None),
+            ("GET", "/api/yi-publishing/pages/b1/bad/image", None),
+            ("POST", "/api/yi-publishing/pages/b1/bad/auto-translate", {}),
+            ("GET", "/api/yi-publishing/jobs?limit=bad", None),
+            ("GET", "/api/admin/users-list-for-vip", None),
+        )
+        for method, path, body in probes:
+            r = client.request(method, path, json=body) if body is not None else client.request(method, path)
+            assert r.status_code == 401, f"{method} {path} expected 401 before 422, got {r.status_code}"
+
+    with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
+        assert client.get("/api/admin/users-list-for-vip").status_code == 403

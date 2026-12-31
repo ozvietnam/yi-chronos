@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import sqlite3
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from api.auth import rate_limit_ip, require_owner
@@ -57,13 +57,18 @@ def gop_y(g: GopYIn, request: Request) -> dict:
     return {"status": "ok"}
 
 
-@router.get("/api/admin/buoc")
+def _dep_require_owner(request: Request) -> dict:
+    # Gọi qua biến module để monkeypatch api.buoc_di.require_owner vẫn có hiệu lực.
+    return require_owner(request)
+
+
+@router.get("/api/admin/buoc", dependencies=[Depends(_dep_require_owner)])
 def xem_buoc(request: Request, so_ngay: int = 30) -> dict:
     require_owner(request)
     return buoc_di.tong_ket(so_ngay)
 
 
-@router.get("/api/admin/buoc/report")
+@router.get("/api/admin/buoc/report", dependencies=[Depends(_dep_require_owner)])
 def bao_cao_pheu_khach(request: Request, so_ngay: int = 30) -> dict:
     """Báo cáo phễu 0-PII 'Khách dừng ở đâu' (`Free -> 19 xu -> 99 xu + PDF`, chỉ Chủ trang)."""
     require_owner(request)

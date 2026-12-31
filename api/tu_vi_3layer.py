@@ -524,7 +524,12 @@ class FeedbackInput(BaseModel):
     free_text: str | None = None    # kể thêm trải nghiệm
 
 
-@router.post("/3-layer/feedback")
+def _dep_require_user(request: Request) -> dict:
+    import api.auth
+    return api.auth.require_user(request)
+
+
+@router.post("/3-layer/feedback", dependencies=[Depends(_dep_require_user)])
 async def save_user_feedback(fb: FeedbackInput, request: Request) -> dict:
     """Lưu phản hồi cá nhân của người dùng (yêu cầu đăng nhập) để cải thiện độ phù hợp gợi mở."""
     from api.auth import require_user
