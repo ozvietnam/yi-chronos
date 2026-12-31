@@ -88,6 +88,43 @@ describe("MaiHoaCastPanel", () => {
     nut("Đọc liền").click(); await cho();
     expect(host.textContent).toContain("Phần này cần tài khoản");
   });
+
+  it("sao chép tóm tắt quẻ không kèm câu hỏi hay giờ gieo và xóa trạng thái khi gieo lại", async () => {
+    const origClip = navigator.clipboard;
+    const copied = [];
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+      const oHoi = host.querySelector("textarea, input[type='text']");
+      if (oHoi) {
+        oHoi.value = "Câu hỏi riêng tư không được lộ";
+        oHoi.dispatchEvent(new Event("input"));
+      }
+      nut("Gieo quẻ").click(); await cho();
+
+      const btn = host.querySelector('[data-test="mh-copy-btn"]');
+      expect(btn).toBeTruthy();
+      btn.click(); await cho();
+
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain(MAU.interpret.bai_doc.loi_kinh.que.ten);
+      expect(copied[0]).toContain(MAU.interpret.bai_doc.loi_kinh.bien.ten);
+      expect(copied[0]).toContain("kinhdich.online");
+      expect(copied[0]).not.toContain("Câu hỏi riêng tư không được lộ");
+      expect(copied[0]).not.toContain(MAU.interpret.cast.inputs.luc);
+
+      const status = host.querySelector('[data-test="mh-copy-status"]');
+      expect(status?.getAttribute("role")).toBe("status");
+      expect(status?.getAttribute("aria-live")).toBe("polite");
+
+      nut("Gieo quẻ").click(); await cho();
+      expect(host.querySelector('[data-test="mh-copy-status"]')).toBeNull();
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
 });
 
 describe("CrossCastPanel", () => {
