@@ -9,7 +9,9 @@ from engine.ky_mon.wiki import WIKI
 
 _LEAK_RE = re.compile(
     r"\b(?:em\s+đã|đã\s+bias|corrected|commit\s+batch|per\s+đàm\s+liên|"
-    r"lập\s+tức\s+gặp\s+xấu|mọi\s+việc\s+thất\s+bại|tách\s+bổ|page\s+\d+)\b",
+    r"lập\s+tức\s+gặp\s+xấu|mọi\s+việc\s+thất\s+bại|tách\s+bổ|page\s+\d+|"
+    r"support\s+full|kinqimen\s+library|ui\s+tooltip\s+cho\s+user|"
+    r"chữa\s+bệnh\s+nhanh\s+chóng)\b",
     re.I,
 )
 
