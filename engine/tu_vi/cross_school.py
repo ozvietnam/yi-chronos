@@ -338,20 +338,22 @@ _BENH_NANG_RE = re.compile(r"(?<!\w)(?:(?<!quyết )(?<!mãnh )(?<!cương )(?<!
                            r"|tàn tật|đột quỵ|nhồi máu|angina|chết|chết non|chết yểu|yểu|yểu tử|đoản thọ|đoản mệnh|giảm thọ|tử vong|trúng độc|dùng độc|lầm thuốc"
                            r"|tự sát|tự tử|tự hại|(?<!trật )tự vẫn|tự ải|tự hủy|tự huỷ|gieo mình|đầu sông|nhảy sông|trầm hà|chán sống|ác bệnh|ác tật|tù tội|tù đày|hình ngục|bất đắc kỳ tử|bạo tử|bạo vong)(?!\w)", re.IGNORECASE)
 _SELF_HARM_NO_SPACE_RE = re.compile(
-    r"(?<!\w)(?:tự(?:sát|tử|hại|ải|hủy|huỷ)|(?<!trật)tựvẫn)(?!\w)",
+    r"(?<!\w)(?:tự(?:sát|tử|hại|ải|hủy|huỷ)|(?<!trật )tựvẫn|gieomình|chánsống|nhảysông|trầmhà|đầusông)(?!\w)",
     re.IGNORECASE,
 )
 _TU_TU_CON_NUOI_RE = re.compile(
-    r"(?<!\w)(?:tự\s+tử\s*\(\s*(?:嗣子\s*\)\s*(?:=|:)\s*con\s+nuôi|嗣子\s*(?:=|:)\s*con\s+nuôi\s*\))|làm\s+tự\s+tử\s+kế\s+nghiệp)(?!\w)",
+    r"(?<!\w)(?:tự\s*tử\s*\(\s*(?:嗣子\s*\)\s*(?:=|:)\s*con\s+nuôi|嗣子\s*(?:=|:)\s*con\s+nuôi\s*\))|làm\s+tự\s*tử\s+kế\s+nghiệp)(?!\w)",
     re.IGNORECASE,
 )
-_INVISIBLE_RE = re.compile(r"[\u034f\u180e\u200b-\u200f\u202a-\u202e\u2060\ufeff\ufe0f\u00ad]+")
+_INVISIBLE_CLS = r"\u034f\u180e\u200b-\u200f\u202a-\u202e\u2060\ufeff\ufe0f\u00ad"
+_INVISIBLE_RE = re.compile(f"[{_INVISIBLE_CLS}]+")
 _UNICODE_SPACE_RE = re.compile(r"[\u00a0\u2000-\u200a\u202f\u3000]+")
 _ZW_RE = _INVISIBLE_RE
 
 
 def _normalize_safety_raw(chu: str) -> str:
-    return _UNICODE_SPACE_RE.sub(" ", unicodedata.normalize("NFC", unicodedata.normalize("NFKC", chu or "")))
+    s = unicodedata.normalize("NFC", unicodedata.normalize("NFKC", chu or ""))
+    return re.sub(r"\s+", " ", _UNICODE_SPACE_RE.sub(" ", s))
 
 
 def _safety_forms_all(chu: str) -> tuple[str, ...]:
@@ -360,8 +362,8 @@ def _safety_forms_all(chu: str) -> tuple[str, ...]:
     de_zw = _INVISIBLE_RE.sub("", raw)
     zw_space = _INVISIBLE_RE.sub(" ", raw)
     candidates = (
-        de_zw.replace("*", "").replace("_", ""),                              # (del, del, del)
-        re.sub(r"[\u034f\u180e\u200b-\u200f\u202a-\u202e\u2060\ufeff\ufe0f\u00ad*_\s]+", " ", raw),  # (sp, sp, sp)
+        re.sub(r"\s+", " ", de_zw.replace("*", "").replace("_", "")),          # (del, del, del)
+        re.sub(rf"[{_INVISIBLE_CLS}*_\s]+", " ", raw),                         # (sp,  sp,  sp)
         re.sub(r"[\s_]+", " ", de_zw.replace("*", "")),                       # (del, del, sp)
         re.sub(r"[\s*]+", " ", de_zw.replace("_", "")),                       # (del, sp,  del)
         re.sub(r"\s+", " ", zw_space.replace("*", "").replace("_", "")),      # (sp,  del, del)
@@ -374,18 +376,15 @@ def _safety_forms_all(chu: str) -> tuple[str, ...]:
 
 
 def _has_compact_self_harm(forms: tuple[str, ...]) -> bool:
-    """Chặn biến thể ghép liền do ký tự ẩn tách từ (`t\\u180eự\\u200esát`, `t\\u200bự\\u200bs*át`), bảo toàn `trật tự vẫn còn`."""
-    return bool(_SELF_HARM_NO_SPACE_RE.search(re.sub(r"[\s*_]+", "", forms[0])))
+    """Chặn biến thể ghép liền do ký tự ẩn tách từ (`nguy cơ t\\u180eự\\u200esát`), giữ nguyên biên từ và `trật tự vẫn còn`."""
+    return bool(_SELF_HARM_NO_SPACE_RE.search(forms[0]))
 
 
 def _safety_forms(chu: str) -> tuple[str, str]:
     raw = _normalize_safety_raw(chu)
     de_zw = _INVISIBLE_RE.sub("", raw)
-    joined = _TU_TU_CON_NUOI_RE.sub(" ", de_zw.replace("*", "").replace("_", ""))
-    spaced = _TU_TU_CON_NUOI_RE.sub(
-        " ",
-        re.sub(r"[\u034f\u180e\u200b-\u200f\u202a-\u202e\u2060\ufeff\ufe0f\u00ad*_\s]+", " ", raw),
-    )
+    joined = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(r"\s+", " ", de_zw.replace("*", "").replace("_", "")))
+    spaced = _TU_TU_CON_NUOI_RE.sub(" ", re.sub(rf"[{_INVISIBLE_CLS}*_\s]+", " ", raw))
     return joined, spaced
 
 
