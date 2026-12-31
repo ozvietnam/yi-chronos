@@ -186,6 +186,6 @@ def test_w14_nankinh_and_kymon_domain_markers() -> None:
         "ba người đồng lòng bắt gọn giặc",
         "Gặp mây mưa dầm dề muốn tạnh chẳng tạnh",
         "**Đại Vận** *(mỗi hào 10 năm)*, **Đại Hạn** *(mỗi hào 5 năm)*",
-        "**2** mục khuyết trọn",
+        "gồm 2 mục khuyết trọn",
     ):
         assert req in km, req
