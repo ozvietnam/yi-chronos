@@ -20,7 +20,7 @@
 | *Thực thương + Tỉ kiếp + Tài* (**mã cũ bị lỗi `"Tỉ Kiên"`**) | **`13.898`** | **`2,68%`** | Đang chạy sống trên sản phẩm |
 | *Thực thương + Tỷ kiếp + Tài* (**sau khi sửa sang `"Tỷ Kiên"`**) | **`50.009`** | **`9,65%`** | **Bỏ sót `36.111` bộ (`72,21%` số ca đúng!)** |
 
-- Trên mẫu **`2.000` bộ ngẫu nhiên** có tính `tinh_do_vuong` thật: *tài giải Ấn khắc* (`nhieu_con`) chiếm **`22,50%`** (`450/2.000`), *Ấn trọng Thực Thương khinh* (`it_con`) **`8,80%`**, *Quan quá vượng thân nhược* **`5,20%`**, *nhược có Ấn không Thực* **`4,50%`**, *nhược Thực Thương vượng không Ấn* **`2,15%`**. *(Đã kiểm lại: khóa sai `"Tỉ Kiên"` chỉ ảnh hưởng duy nhất nhánh `phong_luu`, không làm lệch các nhánh còn lại.)*
+- Trên mẫu **`2.000` bộ ngẫu nhiên** có tính `tinh_do_vuong` thật: *tài giải Ấn khắc* (`nhieu_con`) chiếm **`22,50%`** (`450/2.000`), *Ấn trọng Thực Thương khinh* (`it_con`) **`8,80%`**, *Quan quá vượng thân nhược* **`5,20%`**, *nhược có Ấn không Thực* **`4,50%`**, *nhược Thực Thương vượng không Ấn* **`2,15%`**. *(Đã cập nhật sau Đợt 151 sửa `"Tỉ Kiên"` → `"Tỷ Kiên"`: `thuc_thuong_ti_kiep_tai` tăng từ `48/2.000 = 2,40%` lên **`201/2.000 = 10,05%`**, sát mức lý thuyết `9,65%` trên `518.400` bộ; ngoài `phong_luu`, lỗi cũ cũng ảnh hưởng trường tóm tắt `counts.ti_kiep`.)*
 
 ### 1.2. Tuyến *Tòng cách* (`tong_cach_route`, `518.400` bộ)
 
@@ -70,7 +70,7 @@
 
 | Mô-đun / Tập *TTT* | Số dòng (số lá) | Khớp hành đề xuất → tốt | Không khớp → tốt | Chênh lệch | `Fisher p` thô |
 |---|---:|---:|---:|---:|---:|
-| *Tòng cách* · `386` dòng | `38` (`17` lá) | `15/20` (`75,00%`) | `4/18` (`22,22%`) | `+52,78` điểm `%` | `0,002918` |
+| *Tòng cách* · `386` dòng | `38` (`17` lá) | `15/18` (`83,33%`) | `4/20` (`20,00%`) | `+63,33` điểm `%` | `0,000234` |
 | *Tòng cách* · `219` câu đầu | `17` (`17` lá) | `11/14` (`78,57%`) | `0/3` (`0,00%`) | `+78,57` điểm `%` | `0,029412` |
 | *Vượng–Suy Điên Đảo* · `386` dòng | `70` (`32` lá) | `17/20` (`85,00%`) | `19/50` (`38,00%`) | `+47,00` điểm `%` | `0,000463` |
 | ***Vượng–Suy Điên Đảo* · `219` câu đầu** | `32` (`32` lá) | `9/11` (`81,82%`) | `11/21` (`52,38%`) | `+29,44` điểm `%` | **`0,138850`** |

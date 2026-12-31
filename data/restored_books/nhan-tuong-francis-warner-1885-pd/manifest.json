@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-francis-warner-1885-pd",
+  "title_vi": "Francis Warner (1885) · Tư Thế & Ba Tầng Mặt",
+  "title_orig": "Physical Expression: Its Modes and Principles (London, 1885)",
+  "author": "Francis Warner, M.D. (1847–1926 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-francis-warner-1885-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/physicalexpressi00warnrich",
+    "https://archive.org/download/physicalexpressi00warnrich/physicalexpressi00warnrich_djvu.txt"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 202961,
+  "chars": 9555
+}

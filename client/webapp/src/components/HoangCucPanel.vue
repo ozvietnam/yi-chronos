@@ -640,7 +640,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-atom blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 3px solid var(--read-han); font-size: .85rem; color: var(--read-text-soft); }
 .hc-me { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); font-size: .92rem; }
 .hc-me-note { display: block; font-size: .78rem; color: var(--read-text-dim); margin-top: 2px; font-style: italic; }
-.hc-sel { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); box-sizing: border-box; }
+.hc-sel { min-width: 120px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--read-border); background: var(--read-bg-soft); color: var(--read-text); box-sizing: border-box; }
 .hc-sel option { background: var(--read-surface); color: var(--read-text); }
 .hc-lapso { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .hc-bm-head { font-size: .9rem; padding: 8px 12px; border-radius: 10px; background: var(--read-cite-bg); border: 1px solid var(--read-border-strong); line-height: 1.7; }

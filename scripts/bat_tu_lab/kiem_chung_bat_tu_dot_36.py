@@ -484,8 +484,9 @@ def _enumerate_valid_518400_audit() -> dict[str, Any]:
             for j in range(6):
                 f_nm[j] += bk[j]
         has_pl = any(pt["type"] == "thuc_thuong_ti_kiep_tai" for pt in nm_res["patterns"])
-        assert has_pl == (f_nm[1] >= 2.0 and f_nm[4] >= 1.5 and f_nm[2] >= 1.5)
-        if has_pl:
+        # Sau Đợt 151 (sửa 'Tỉ Kiên' → 'Tỷ Kiên'), hàm sống phải khớp nhánh fixed (f_nm[5])
+        assert has_pl == (f_nm[1] >= 2.0 and f_nm[5] >= 1.5 and f_nm[2] >= 1.5)
+        if f_nm[1] >= 2.0 and f_nm[4] >= 1.5 and f_nm[2] >= 1.5:
             sample_nm_bug += 1
 
     # Kiểm chứng chéo các ngưỡng phụ thuộc Tỷ Kiên của nu_menh trên 2.000 mẫu dùng tinh_do_vuong thật
