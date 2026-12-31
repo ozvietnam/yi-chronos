@@ -8,7 +8,7 @@
 Khác với lối hiểu thô thiển coi *Quỷ Cốc Tử* chỉ là mưu mẹo chốn quan trường, văn bản gốc từ **Tự của Tần Ân Phục** đến **Bạt của Chu Quảng Nghiệp · Lô Văn Siêu · Nguyễn Nguyên** xác lập ba lớp giá trị khoa học cổ đại:
 
 - **Tên gọi & Niên đại:** *Hán Thư · Nghệ Văn Chí* từng chép *Tô Tử 32 thiên* nhưng văn phong không giống *Quỷ Cốc Tử*, đến *Tùy Thư · Kinh Tịch Chí* và *Đường Chí* mới định danh chính thức 3 Quyển *Quỷ Cốc Tử* với các bản chú của **Hoàng Phủ Mật**, **Nhạc Nhất**, **Đào Hoằng Cảnh** và **Doãn Tri Chương** (Chu Quảng Nghiệp chỉ ra lời chú *Quỷ Cốc Tử* kiêng húy đời Đường như đổi *dân* thành *nhân*, *thế* thành *đại*, *trị* thành *lý*, lại có bút pháp giống chú *Quản Tử*, nên phần chú rất có thể do **Doãn Tri Chương** soạn rồi đời sau gán tên Đào Hoằng Cảnh, trong khi **Nguyễn Nguyên** chứng minh lời cổ thanh huấn *Hí giả, há dã* trong thiên *Để Hí* khớp âm cổ thời Chu–Hán chứ không phải ngụy tác đời sau).
-- **Lục Thần Xuất Xứ (Quỷ = Quy, Cốc = Tàng Ẩn):** Lưu Kính nói: *Hấp trương của Lão Tử, hạp tịch của Nho Gia đến Quỷ Cốc thì qua lại như vòng tròn — Quỷ là chỗ sâu kín rồi lộ ra, Cốc là tiếng gõ rồi vang ứng; tàng ẩn mà hiển lộ, một gõ một đáp, quả đúng như tên gọi.* Còn *Thuyết Uyển* dẫn lời Quỷ Cốc Tử tổng kết thuật thuyết phục: *Nói không lọt tai, lời không được theo là bởi biện chưa sáng; đã sáng mà chưa thông là bởi giữ chưa bền; đã bền mà chưa thấu là bởi chưa đánh trúng chỗ tâm người ấy ưa — biện cho sáng, giữ cho bền, lại gõ đúng chỗ tâm ưa, thì lời đi sâu vào lòng người mà chưa từng thấy không hành được.*
+- **Xuất Xứ Tên Gọi Quỷ Cốc Tử (Bản Vương Ứng Lân Khảo Chứng):** Lưu Kinh nói: *Hấp trương của Lão Tử, hạp tịch của Nho Gia đến Quỷ Cốc thì qua lại như vòng tròn — Quỷ là chỗ sâu kín rồi lộ ra, Cốc là tiếng gõ rồi vang ứng; tàng ẩn mà hiển lộ, một gõ một đáp, quả đúng như tên gọi.* Còn *Thuyết Uyển* dẫn lời Quỷ Cốc Tử tổng kết thuật thuyết phục: *Nói không lọt tai, lời không được theo là bởi biện chưa sáng; đã sáng mà chưa thông là bởi giữ chưa bền; đã bền mà chưa thấu là bởi chưa đánh trúng chỗ tâm người ấy ưa — biện cho sáng, giữ cho bền, lại gõ đúng chỗ tâm ưa, thì lời đi sâu vào lòng người mà chưa từng thấy không hành được.*
 - **Kết Cấu 3 Quyển Đủ 14 + 3 Thiên (Chuyển Hoàn & Khư Khiếp Đã Thất Truyền):**
 
 | Quyển & Tầng | Danh Mục Thiên Chữ Cổ | Nội Hàm Thực Hành & Tham Chiếu Kinh Dịch |
@@ -24,19 +24,20 @@ Thiên **Bãi Hạp** mở đầu bằng câu *Việt nhược kê cổ* (thuậ
 
 ### 1. Bảy Nguyên Tắc Bãi Hạp Trong Giao Tiếp & Tổ Chức
 
-1. **Đo Quyền Lượng Năng (Cân Lực – Đo Tài):** Thánh nhân trị người tất cân đo *mưu lược cao thấp*, so *kỹ xảo dài ngắn*; chia bậc *hiền bất tiếu, trí ngu, dũng khiếp, nhân nghĩa* để quyết định: người hiền thì *bãi* (mở lòng kéo về cùng hội), kẻ bất tiếu thì *hạp* (khép cửa tách riêng), bậc trí dũng thì tiến lên, kẻ ngu khiếp thì lùi xuống, vô vi mà chăn dắt muôn người đúng vị trí.
-2. **Vi Bài Bãi Phản (Đẩy Nhẹ Để Thử Thực Hư):** Khi kẻ dưới trình bày một việc, người trên khẽ *gạt nhẹ đẩy lại* (*bãi*) để xem ý thực ẩn bên dưới; biết ý thực rồi lại *khép mình mở thử bên kia* (*hạp nhi bãi chi*) xem lợi hại thực sự ra sao.
-3. **Khai Dĩ Đồng Tình · Hạp Dĩ Dị Thành:** Mở lời bày tỏ để hòa đồng tình ý (*khai nhi thị chi*); khép kín giữ im để kiểm nghiệm độ chân thành thực sự (*hạp nhi bế chi*).
-4. **Chu · Mật · Vi (Ba Chuẩn Của Đóng Mở):** Muốn *Bãi* (gợi mở) phải **Chu** (chu toàn khắp chốn kẻo sót); muốn *Hạp* (giữ kín) phải **Mật** (kín kẽ không hở); cả hai đều phải đạt đến **Vi** (tinh tế khớp lẽ Đạo tự nhiên). Bãi là để *chọn lọc chân tình*; Hạp là để *buộc chặt lòng thành*, tất cả quy về **Quyền Hoành** (cân nặng nhẹ) và **Độ Số** (khuôn thước) — trúng chuẩn thì *bãi* ra dùng, sai chuẩn thì *hạp* lại bỏ đi.
-5. **Khẩu Giả Tâm Chi Môn Hộ (Miệng Là Cửa Ngõ Của Tâm):** **Tâm là chủ của Thần**; tám thứ **Chí, Ý, Hỷ, Dục, Tư, Lự, Trí, Mưu** đều đi ra đi vào qua cửa miệng. Cho nên phải khóa bằng **Bãi Hạp** để điều tiết xuất nhập: **Bãi** là Mở · Lời nói · **Dương**; **Hạp** là Đóng · Im lặng · **Âm**.
-6. **Bảng Phân Loại Ngôn Ngữ Theo Khí Âm Dương:**
+- **1. Đo Quyền Lượng Năng (Cân Lực – Đo Tài):** Thánh nhân trị người tất cân đo *mưu lược cao thấp*, so *kỹ xảo dài ngắn*; chia bậc *hiền bất tiếu, trí ngu, dũng khiếp, nhân nghĩa* để quyết định: người hiền thì *bãi* (mở lòng kéo về cùng hội), kẻ bất tiếu thì *hạp* (khép cửa tách riêng), bậc trí dũng thì tiến lên, kẻ ngu khiếp thì lùi xuống, vô vi mà chăn dắt muôn người đúng vị trí.
+- **2. Vi Bài Bãi Phản (Đẩy Nhẹ Để Thử Thực Hư):** Khi kẻ dưới trình bày một việc, người trên khẽ *gạt nhẹ đẩy lại* (*bãi*) để xem ý thực ẩn bên dưới; biết ý thực rồi lại *khép mình mở thử bên kia* (*hạp nhi bãi chi*) xem lợi hại thực sự ra sao.
+- **3. Khai Dĩ Đồng Tình · Hạp Dĩ Dị Thành:** Mở lời bày tỏ để hòa đồng tình ý (*khai nhi thị chi*); khép kín giữ im để kiểm nghiệm độ chân thành thực sự (*hạp nhi bế chi*).
+- **4. Chu · Mật · Vi (Ba Chuẩn Của Đóng Mở):** Muốn *Bãi* (gợi mở) phải **Chu** (chu toàn khắp chốn kẻo sót); muốn *Hạp* (giữ kín) phải **Mật** (kín kẽ không hở); cả hai đều phải đạt đến **Vi** (tinh tế khớp lẽ Đạo tự nhiên). Bãi là để *chọn lọc chân tình*; Hạp là để *buộc chặt lòng thành*, tất cả quy về **Quyền Hoành** (cân nặng nhẹ) và **Độ Số** (khuôn thước) — trúng chuẩn thì *bãi* ra dùng, sai chuẩn thì *hạp* lại bỏ đi.
+- **5. Khẩu Giả Tâm Chi Môn Hộ (Miệng Là Cửa Ngõ Của Tâm):** **Tâm là chủ của Thần**; tám thứ **Chí, Ý, Hỷ, Dục, Tư, Lự, Trí, Mưu** đều đi ra đi vào qua cửa miệng. Cho nên phải khóa bằng **Bãi Hạp** để điều tiết xuất nhập: **Bãi** là Mở · Lời nói · **Dương**; **Hạp** là Đóng · Im lặng · **Âm**.
+
+**6. Bảng Phân Loại Ngôn Ngữ Theo Khí Âm Dương:**
 
 | Nhóm | Thuộc Tính Khí | Danh Mục Chủ Đề Ngôn Từ Khi Đối Thoại | Chiến Lược Thử Tâm (*Dĩ Âm Dương Thí Chi*) |
 | --- | --- | --- | --- |
 | **Pháp Dương (Thủy — Bắt Đầu)** | Sinh · Sáng · Tiến | *Trường sinh, an lạc, phú quý, tôn vinh, hiển danh, ái hiếu, tài lợi, đắc ý, hỷ dục* | Với người chuộng Dương: nương cái **Sùng Cao** mà dẫn lên, dùng **Lớn** để cầu *Đại Sự* |
 | **Pháp Âm (Chung — Kết Thúc)** | Tử · Đóng · Thoái | *Tử vong, ưu hoạn, bần tiện, khổ nhục, khí tổn, vong lợi, thất ý, hữu hại, hình lục, tru phạt* | Với người chuộng Âm: nương cái **Ti Tiểu** mà dò xuống, dùng **Dưới** để nắm *Tiểu Lỗi* |
 
-7. **Viên Phương Chi Môn Hộ (Cửa Tròn Vuông Của Vua Tôi):** Trời tròn (*Dương · Vua · Đức*) lấy **Đức** làm sinh phát, Đất vuông (*Âm · Tôi · Hình*) lấy **Sức** mà thành hình. Dương động thì đi ra, Âm tĩnh thì tàng ẩn; Dương quay vòng hết thì vào Âm, Âm cực cùng thì phản sang Dương — nguyên văn *Quỷ Cốc Tử* chốt câu khớp quẻ Khôn–Càn trong *Chu Dịch Hệ Từ*: **Hạp hộ vị chi Khôn, Tịch hộ vị chi Càn** (*đóng cửa gọi là Khôn, mở cửa gọi là Càn*).
+**7. Viên Phương Chi Môn Hộ (Cửa Tròn Vuông Của Vua Tôi):** Trời tròn (*Dương · Vua · Đức*) lấy **Đức** làm sinh phát, Đất vuông (*Âm · Tôi · Hình*) lấy **Sức** mà thành hình. Dương động thì đi ra, Âm tĩnh thì tàng ẩn; Dương quay vòng hết thì vào Âm, Âm cực cùng thì phản sang Dương — nguyên văn *Quỷ Cốc Tử* chốt câu khớp quẻ Khôn–Càn trong *Chu Dịch Hệ Từ*: **Hạp hộ vị chi Khôn, Tịch hộ vị chi Càn** (*đóng cửa gọi là Khôn, mở cửa gọi là Càn*).
 
 <!-- page 3 -->
 ## Quyển Thượng (Phần 2): Phản Ứng · Nội Kiện & Để Hí (Đệ Nhị Đến Đệ Tứ)
@@ -45,29 +46,30 @@ Thiên **Bãi Hạp** mở đầu bằng câu *Việt nhược kê cổ* (thuậ
 
 *Phản ứng* là lấy cái **Tĩnh** của mình để bắt lấy cái **Động** của lời người: kẻ nói ra thì gọi là Động, ta giữ im lặng thì gọi là Tĩnh; hễ lời đối phương chưa khớp lý, khoan bác bỏ vội mà *phản lại để hỏi khó* (*phản nhi cầu chi*), ép họ tự suy nghĩ thêm thì câu trả lời thật ắt tự khắc lộ ra.
 
-- **Tám Phép Dẫn Lưới** (*Điếu Ngữ Chi Võng*):
-  1. **Phản dĩ quan vãng, phúc dĩ nghiệm lai:** Ngược xét việc đã qua để nghiệm việc sắp tới; ngược biết cổ để soi kim, ngược biết người để lượng mình.
-  2. **Tượng · Tỷ · Vô Hình Cầu Hữu Thanh:** *Tượng* là mô hình sự việc (*pháp tượng*), *Tỷ* là tỷ lệ đối chiếu ngôn từ (*tỷ lệ*). Lý Đạo vốn vô hình nên phải lấy vô hình mà câu lấy tiếng nói hữu hình.
-  3. **Dục văn kỳ thanh phản mặc:** Muốn nghe tiếng nó thì mình càng **im lặng**; muốn nó giương ra thì mình càng **khép lại** (*kiểm liễm*); muốn nó lên cao thì mình **hạ mình xuống**; muốn lấy của nó thì mình **cho đi trước**.
-  4. **Động tác ngôn mặc & Hỷ nộ hữu thức:** Chỉ 6 biểu hiện *động, tĩnh, nói, nín, mừng, giận* đều đi ra từ nội tâm thực; khi biết *Bắt đầu từ mình* (**Tri chi thủy kỷ, tự tri nhi hậu tri nhân** — biết người là trí, tự biết mình là sáng), lúc đó *biết nhau như cá Tỉ Mục, thấy hình như bóng theo ánh sáng*, xem lời không sai khác nào **nam châm hút kim, lưỡi nếm xương nướng**, nhanh chẳng kịp dời một tấc bóng!
-  5. **Vị kiến hình viên dĩ đạo chi, ký kiến hình phương dĩ sự chi:** Khi tài năng người hiền còn ẩn chưa lộ thì dùng đạo Tròn bao dung dẫn dắt; khi tài năng đã lộ thành hình thì dùng phép Vuông giao đúng chức phận.
+**Năm Phép Dẫn Lưới Cốt Lõi** (*Điếu Ngữ Chi Võng*):
+
+- **1. Phản dĩ quan vãng, phúc dĩ nghiệm lai:** Ngược xét việc đã qua để nghiệm việc sắp tới; ngược biết cổ để soi kim, ngược biết người để lượng mình.
+- **2. Tượng · Tỷ · Vô Hình Cầu Hữu Thanh:** *Tượng* là mô hình sự việc (*pháp tượng*), *Tỷ* là tỷ lệ đối chiếu ngôn từ (*tỷ lệ*). Lý Đạo vốn vô hình nên phải lấy vô hình mà câu lấy tiếng nói hữu hình.
+- **3. Dục văn kỳ thanh phản mặc:** Muốn nghe tiếng nó thì mình càng **im lặng**; muốn nó giương ra thì mình càng **khép lại** (*kiểm liễm*); muốn nó lên cao thì mình **hạ mình xuống**; muốn lấy của nó thì mình **cho đi trước**.
+- **4. Động tác ngôn mặc & Hỷ nộ hữu thức:** Chỉ 6 biểu hiện *động, tĩnh, nói, nín, mừng, giận* đều đi ra từ nội tâm thực; khi biết *Bắt đầu từ mình* (**Tri chi thủy kỷ, tự tri nhi hậu tri nhân** — biết người là trí, tự biết mình là sáng), lúc đó *biết nhau như cá Tỉ Mục, thấy hình như bóng theo ánh sáng*, xem lời không sai khác nào **nam châm hút kim, lưỡi nếm xương nướng**, nhanh chẳng kịp dời một tấc bóng!
+- **5. Vị kiến hình viên dĩ đạo chi, ký kiến hình phương dĩ sự chi:** Khi tài năng người hiền còn ẩn chưa lộ thì dùng đạo Tròn bao dung dẫn dắt; khi tài năng đã lộ thành hình thì dùng phép Vuông giao đúng chức phận.
 
 ### 2. Nội Kiện Đệ Tam (Khóa Chặt Bên Trong — Giao Kết Tâm Ý)
 
 *Kiện* là chốt cửa giữ cho khỏi lìa: có người ở xa vạn dặm mà thân thiết như tri kỷ, người đứng kề bên ngày ngày mà lòng lạnh như băng — cốt lõi nằm ở bốn kiểu dây buộc trong *Nội Kiện*: **Đạo Đức** (bậc Đế dùng thầy) · **Đảng Hữu** (bậc Vương dùng bạn) · **Tài Hóa** & **Thái Sắc** (bậc tối dùng nịnh thần).
 
-- **Nhện Điệt Mẫu Nắp Hang** (*Điệt Mẫu Tùng Kỳ Tử*): Như nhện điệt mẫu đóng nắp tổ nuôi con, *ra không khe hở, vào không dấu vết*, một mình đi về không ai ngăn nổi; bên ngoài thì *Tự suy ẩn ý, thuận chiều thời thế*, bên trong thì **Vi nhi khứ chi, tắc khiếu nặc đoan** (vi tế rút tên khỏi công trạng để nhường danh cho chủ, dứt mầm ghen ghét).
+- **Nhện Điệt Mẫu Nắp Hang** (*Điệt Mẫu Tùng Kỳ Tử*): Như nhện điệt mẫu đóng nắp tổ nuôi con, *ra không khe hở, vào không dấu vết*, một mình đi về không ai ngăn nổi; bên ngoài thì *tự suy ẩn ý, thuận chiều thời thế*, vào ra kín kẽ khiến ngoại nhân không tài nào dò nổi đầu mối.
 - **Tam Hợp & Hoàn Chuyển Thoái Vi Đại Nghi:** *Không thấy loại của nó mà nói bừa ắt bị nghịch; không nắm được tình của nó mà khuyên bừa ắt bị chê.* Khi cần rút lui thì thuận theo nguy cơ để thoái êm, xoay chuyển theo biến hóa như vòng tròn, người giỏi mấy cũng không dò nổi tung tích — gọi là **Thoái vi đại nghi** (lui là phép lớn bảo toàn toàn thân).
 
 ### 3. Để Hí Đệ Tứ (Vá Lấp Hoặc Bổ Nứt Khe Hở Tổ Chức)
 
 *Để* là đánh cho thực chắc (hoặc đánh vào chỗ hở), *Hí* (hay *Hạ*) là khe nứt: tường đổ từ vết nứt, đồ vỡ từ đường rạn. Năm tầng xử lý khe hở từ mầm vi nhỏ nhất (*Trẫm — Hí — Khước — Khích*):
 
-1. **Để nhi tắc chi** *(khe tự trong phát ra khi thế đời còn trị được: vá kín lại)*.
-2. **Để nhi khước chi** *(khe từ ngoài đánh vào: đẩy bật lui)*.
-3. **Để nhi tức chi** *(khe từ dưới nảy lên: dập tắt từ mầm)*.
-4. **Để nhi nặc chi** *(mầm còn quá nhỏ: che giữ kín đừng cho vỡ toác)*.
-5. **Để nhi đắc chi** *(thế cũ đã nát không thể cứu vãn như thời Tam Vương thay Ngũ Đế: đánh vào vết rạn để lập trật tự mới hoàn toàn)*.
+- **1. Để nhi tắc chi** *(khe tự trong phát ra khi thế đời còn trị được: vá kín lại)*.
+- **2. Để nhi khước chi** *(khe từ ngoài đánh vào: đẩy bật lui)*.
+- **3. Để nhi tức chi** *(khe từ dưới nảy lên: dập tắt từ mầm)*.
+- **4. Để nhi nặc chi** *(mầm còn quá nhỏ: che giữ kín đừng cho vỡ toác)*.
+- **5. Để nhi đắc chi** *(thế cũ đã nát không thể cứu vãn như thời Tam Vương thay Ngũ Đế: đánh vào vết rạn để lập trật tự mới hoàn toàn)*.
 
 *Kẻ Biện Sĩ Thánh Nhân khi đời không có khe hở khả dĩ sửa hay đánh thì **Thâm ẩn nhi đãi thời** (ẩn mình thật sâu chờ thời cơ), tuyệt đối không tạo loạn vô cớ.*
 
@@ -76,7 +78,7 @@ Thiên **Bãi Hạp** mở đầu bằng câu *Việt nhược kê cổ* (thuậ
 
 ### 1. Phi Kiềm Đệ Ngũ (Tung Tiếng Thơm Để Gạn Tình Rồi Khóa Chặt)
 
-*Phi* là tung tiếng vang khen ngợi cho bay xa (*dẫn họ dốc cạn tâm sự*), *Kiềm* là cái kềm kẹp giữ chặt không cho đổi dời. Hai mũi song song là **Câu** (gài gợi từ bên trong) và **Phi** (đề cao từ bên ngoài). Gặp người quá kín tiếng khó lay chuyển: hoặc gọi đến rồi **trưng hết tài họ có để buộc tự bộc lộ ngắn dài** (*trọng lụy vi hủy*), hoặc khen cái nhỏ để dò chỗ tham **tiền tài, châu ngọc, thái sắc**, rồi đợi đúng vết nứt (*cơ hậu kiến khích*) mà kềm lại; nhờ vậy **Không vãng nhi thực lai** (mình chỉ bỏ lời danh không tốn tấc sắt mà thu về toàn bộ thực chất bên kia).
+*Phi* là tung tiếng vang khen ngợi cho bay xa (*dẫn họ dốc cạn tâm sự*), *Kiềm* là cái kềm kẹp giữ chặt không cho đổi dời. Hai mũi song song là **Câu** (gài gợi từ bên trong) và **Phi** (đề cao từ bên ngoài). Gặp người quá kín tiếng khó lay chuyển: hoặc gọi đến rồi **trưng hết tài họ có để buộc tự bộc lộ ngắn dài** (*trọng lụy vi hủy*), hoặc khen cái nhỏ để dò chỗ tham **tiền tài, châu ngọc, thái sắc**, rồi đợi đúng vết nứt (*tứ hậu kiến khích*, dị bản đọc *tý hậu*) mà kềm lại; nhờ vậy **Không vãng nhi thực lai** (mình chỉ bỏ lời danh không tốn tấc sắt mà thu về toàn bộ thực chất bên kia).
 
 ### 2. Ngỗ Hợp Đệ Lục (Trái Bên Này Để Hợp Bên Kia — Thế Giới Không Có Hai Lòng Trung Cùng Lúc)
 
@@ -96,21 +98,28 @@ Trước khi thuyết phục phải **Lượng Quyền** trên 8 mặt: *lớn n
 
 - **Mười Đường Ma:** *Bình* (lấy tĩnh) · *Chính* (lấy ngay thẳng) · *Hỷ* (lấy niềm vui) · *Nộ* (lấy cơn giận) · *Danh* (lấy tiếng tăm) · *Hành* (lấy việc làm) · *Liêm* (lấy sự thanh sạch) · *Tín* (lấy chữ tín) · *Lợi* (lấy lợi lộc) · *Ty* (lấy khiêm hạ).
 - **Tam Nan Của Thánh Nhân:** *Mưu không gì khó bằng Chu Mật · Thuyết không gì khó bằng Được Nghe Hết · Việc không gì khó bằng Chắc Thành.*
+- **Vi Nhi Khứ Chi · Tắc Khiếu Nặc Đoan:** Khi đã khẽ chạm đúng sở thích để *nội phù* của đối phương tự ứng và tự ra tay hành động, người mưu sâu lập tức **vi tế rút mình khỏi công trạng** (*Vi nhi khứ chi, thị vị tắc khiếu nặc đoan* — giấu diện mạo, trốn tâm tình, đẩy trọn danh công về cho chủ), nhờ đó dứt mầm ghen ghét gièm pha mà đại sự thành vẹn không vướng họa.
 
 <!-- page 5 -->
 ## Quyển Trung (Phần 2): Quyền · Mưu · Quyết · Phù Ngôn & Hai Thiên Khuyết (Đệ Cửu Đến Đệ Thập Tứ)
 
 ### 1. Quyền Thiên Đệ Cửu (Cân Đo Ngôn Ngữ — Ngũ Ngôn Bệnh & Bảng Giao Tiếp 9 Hạng Người)
 
-*Cổ nhân viết: Miệng có thể ăn, không thể nói bừa — miệng là cơ quan đóng mở tình ý; tai mắt là phụ tá soi gian tà của tâm.* Quỷ Cốc Tử chia **Ngũ Bệnh Của Lời Nói** (*Bệnh · Oán/Khủng · Ưu · Nộ · Hỷ* khiến lời mất trung hòa) và **Ma Trận 9 Hạng Đối Thoại Thực Chiến**:
+*Cổ nhân viết: Miệng có thể ăn, không thể nói bừa — miệng là cơ quan đóng mở tình ý; tai mắt là phụ tá soi gian tà của tâm.* Quỷ Cốc Tử chia **Ngũ Bệnh Của Lời Nói** (*Bệnh · Oán/Khủng · Ưu · Nộ · Hỷ* khiến lời mất trung hòa) và **Đúng 9 Hạng Đối Thoại Thực Chiến**:
 
-| Hạng Người Đối Diện | Chìa Khóa Vào Lời (*Cố Quyền Thiên*) | Hạng Người Đối Diện | Chìa Khóa Vào Lời (*Cố Quyền Thiên*) |
-| --- | --- | --- | --- |
-| **Người Trí** | Nương vào **Bác** (rộng kiến văn) | **Người Bần** | Nương vào **Lợi** (thiết thực ích lợi) |
-| **Người Bác (Hoặc Chuyết)** | Nương vào **Biện** (mạch lạc rõ) | **Người Tiện (Hạ Vị)** | Nương vào **Khiêm** (tôn trọng lễ độ) |
-| **Người Giỏi Biện** | Nương vào **Yếu** (cô đọng cốt lõi) | **Người Dũng** | Nương vào **Cảm** (khí phách dám làm) |
-| **Người Quý** | Nương vào **Thế** (đại cục danh vị) | **Người Ngu (Quá)** | Nương vào **Nhuệ** (dứt khoát bén gọn) |
-| **Người Phú** | Nương vào **Cao** (hào sảng tầm nhìn) | **Người Có Tâm Đang Loạn** | Nương vào **Trí · Thông · Kỳ** (nghe thông minh, nhìn sáng, lời sắc lạ mà không mất loại) |
+| Hạng Người Đối Diện | Chìa Khóa Vào Lời (*Quyền Thiên*) |
+| --- | --- |
+| **1. Người Trí** | Nương vào **Bác** (rộng kiến văn mà dẫn) |
+| **2. Người Bác (Hoặc Chuyết)** | Nương vào **Biện** (mạch lạc phân minh) |
+| **3. Người Giỏi Biện** | Nương vào **Yếu** (cô đọng cốt lõi) |
+| **4. Người Quý** | Nương vào **Thế** (đại cục danh vị) |
+| **5. Người Phú** | Nương vào **Cao** (hào sảng tầm nhìn) |
+| **6. Người Bần** | Nương vào **Lợi** (thiết thực ích lợi) |
+| **7. Người Tiện (Hạ Vị)** | Nương vào **Khiêm** (tôn trọng lễ độ) |
+| **8. Người Dũng** | Nương vào **Cảm** (khí phách dám làm) |
+| **9. Người Ngu (Quá)** | Nương vào **Nhuệ** (dứt khoát bén gọn) |
+
+*Châm ngôn kết thiên:* **Thính quý thông · Trí quý minh · Từ quý kỳ** (*Nghe chuộng sáng tỏ để khỏi lẫn thật giả · Trí chuộng rành mạch để tự phân nên chăng · Lời chuộng lạ sắc để làm bằng chứng đúng sai; nói muôn vẻ không lìa khuôn loại thì việc không loạn*).
 
 *Khẩu quyết vàng:* **Người trí không dùng chỗ ngắn của mình để đấu với chỗ dài của người thường, mà biết dùng chính chỗ giỏi nhất của người thường nên không bao giờ khốn cùng** (*Tri giả bất dụng kỳ sở đoản, nhi dụng ngu giả chi sở trường*).
 
@@ -123,11 +132,11 @@ Trước khi thuyết phục phải **Lượng Quyền** trên 8 mặt: *lớn n
 ### 3. Quyết Thiên Đệ Thập Nhất (Nghệ Thuật Quyết Đoán Trước Mọi Ngã Ba)
 
 Không ai quyết việc rõ ràng mà chỉ quyết việc còn **nghi ngờ**. Có **5 cách quyết việc** (*Dương Đức · Âm Tặc · Tín Thành · Tế Nặc · Bình Tố*) và **5 loại việc NÊN quyết** theo nguyên văn:
-1. **Nguy nhi mỹ danh giả** *(việc cao hiểm nhưng danh chính tiếng thơm: quyết làm)*.
-2. **Bất dụng phí lực nhi dị thành giả** *(tốn ít công mà dễ thành: quyết làm)*.
-3. **Dụng lực phạm cần khổ nhiên bất đắc dĩ nhi vi chi giả** *(khó nhọc cực thân nhưng buộc phải gánh lấy theo phận: quyết làm)*.
-4. **Khứ hoạn giả** *(việc giúp trừ bỏ tai họa đang treo: quyết làm)*.
-5. **Tùng phúc giả** *(việc thuận theo phúc lành: quyết làm)*.
+- **1. Nguy nhi mỹ danh giả** *(việc cao hiểm nhưng danh chính tiếng thơm: quyết làm)*.
+- **2. Bất dụng phí lực nhi dị thành giả** *(tốn ít công mà dễ thành: quyết làm)*.
+- **3. Dụng lực phạm cần khổ nhiên bất đắc dĩ nhi vi chi giả** *(khó nhọc cực thân nhưng buộc phải gánh lấy theo phận: quyết làm)*.
+- **4. Khứ hoạn giả** *(việc giúp trừ bỏ tai họa đang treo: quyết làm)*.
+- **5. Tùng phúc giả** *(việc thuận theo phúc lành: quyết làm)*.
 *Cẩn trọng cuối cùng:* Ngay cả bậc Thánh vương thông suốt mọi lẽ vẫn **dùng Cỏ Thi và Mai Rùa** (*Thi Quy*) **để tự soi lại lần cuối trước khi chốt đại sự**, tuyệt không tự phụ một mình!
 
 ### 4. Phù Ngôn Đệ Thập Nhị (9 Lời Thề Quân Vương Khớp Lời Với Việc) & Hai Thiên Khuyết (Chuyển Hoàn 13 · Khư Khiếp 14)
@@ -147,12 +156,13 @@ Không ai quyết việc rõ ràng mà chỉ quyết việc còn **nghi ngờ**.
 
 ### 2. Dưỡng Chí Pháp Linh Quy (Nuôi Chí Bền Như Rùa Thiêng Biết Trước Lành Dữ)
 
-- **Bệnh Mất Thần Vì Tham Dục:** *Chí là sai khiến của Dục; tham dục quá nhiều thì Tâm tán, Tâm tán thì Chí suy, Chí suy thì suy nghĩ tắc nghẽn không thông.* Tám bước sa sút dây chuyền trong nguyên văn:
-  1. Không nuôi Chí → Tâm khí không vững.
-  2. Tâm khí không vững → Tư lự không thông suốt.
-  3. Tư lự tắc → Chí ý không thực.
-  4. Chí ý không thực → Ứng đối hèn yếu không mạnh mẽ (*ứng đối bất mãnh*).
-  5. Mất Chí và Tâm khí rỗng → **Mất Thần** (*Táng kỳ Thần hỹ*), mắt mờ thần hoảng (*phảng phất*), **Tâm – Chí – Thần ba mối không hội làm một**.
+**Bệnh Mất Thần Vì Tham Dục:** *Chí là sai khiến của Dục; tham dục quá nhiều thì Tâm tán, Tâm tán thì Chí suy, Chí suy thì suy nghĩ tắc nghẽn không thông.* Năm nấc sa sút dây chuyền trong nguyên văn:
+
+- **1. Không nuôi Chí:** Tâm khí không vững.
+- **2. Tâm khí không vững:** Tư lự không thông suốt.
+- **3. Tư lự tắc:** Chí ý không thực.
+- **4. Chí ý không thực:** Ứng đối hèn yếu không mạnh mẽ (*ứng đối bất mãnh*).
+- **5. Mất Chí và Tâm khí rỗng:** **Mất Thần** (*Táng kỳ Thần hỹ*), mắt mờ thần hoảng (*phảng phất*), **Tâm – Chí – Thần ba mối không hội làm một**.
 - **Bí Quyết Dưỡng Chí Phản Lại:** Bắt đầu từ chữ **An Kỷ** (*giảm dục cho lòng yên ổn*). Mình đã yên rồi thì chí ý rắn chắc, uy thế không tản mác, Thần minh thường ở giữ vững — lúc đó mới dùng mắt **Chí** bên trong mà soi biết mức **thịnh suy của người ngoài**, chọn chỗ người ấy thấy yên ổn (*sát kỳ sở an*) để giao việc không sai một ly.
 
 <!-- page 7 -->
@@ -163,10 +173,10 @@ Năm phép tiếp theo đưa tâm lực **Thịnh Thần · Dưỡng Chí** thà
 | Phép Thứ & Pháp Tượng | Cơ Chế Thực Hành Cốt Lõi Theo Nguyên Văn | Thước Đo Thành Bại |
 | --- | --- | --- |
 | **3. Thực Ý Pháp Đằng Xà** *(Ý khéo co duỗi như Rắn Bay)* | *Thực Ý là chỗ lo lắng sâu của Khí.* Tâm yên tĩnh thì **Thần Sách sinh**, lo xa sâu thì **Mưu Kế thành**; nếu *Thức Khí gửi tạm* từ ngoài dễ bị tà gian dựa vào làm loạn lời nói. Phải lắng yên Ngũ Tạng, thông hòa Lục Phủ, **nội thị phản thính**, gửi chí nơi Thái Hư đợi Thần đi về → đạt **Đạo Tri** (*không ra khỏi cửa mà biết thiên hạ*). | Mưu lược là then chốt sống còn; *Tâm Thuật không thực* thì nghe chẳng tinh, chẳng tinh thì đoán sai mất hết uy tín. |
-| **4. Phân Uy Pháp Phục Hùng** *(Chia Uy Như Gấu Phục Rồi Vồ)* | Gấu trước khi vồ tất ẩn mình thật tĩnh. Phải **Tĩnh Ý Cố Chí** cho Thần về nhà thì **Uy Phủ** mới đầy, bên trong đặc kín không gì phá nổi mới phát uy chấn động bên ngoài — lấy cái **Thực Có** của ta mà lấy cái **Hư Không** của địch nhẹ như **lấy cân Dật cân hạt Thù** (*1 lượng 24 thù, 1 dật 24 lượng*). | Giữ kín chỗ đặc của mình gọi là *tự nuôi*, nhường nhịn người gọi là *nuôi người*: **Thần còn trong lòng mà binh biến lặng bên ngoài** mới bày hình thế. |
-| **5. Tán Thế Pháp Chí Điểu** (*Tung Thế Như Chim Ưng Cắt Mồi*) | Thế do Thần phát, chỉ đánh ra đúng lúc thấy **khe hở** (*Tuần Gián Nhi Động*): *Tâm Hư (bao dung mọi vật) · Chí Dật (quyết liệt dứt khoát)*. Thế vỡ là do thiếu **Thần Túc Sát** (con mắt soi sáng uy nghiêm). Phải tinh Ngũ Khí bên trong, soi rõ Hư Thực bên ngoài rồi đẩy đúng khe hở là thế tự tán khắp. | Không có khe hở thì tuyệt đối **không tung thế**; tung ra phải lấy kích thước đo lường (*cương phương tề đoản trường*). |
+| **4. Phân Uy Pháp Phục Hùng** *(Chia Uy Như Gấu Phục Rồi Vồ)* | Gấu trước khi vồ tất ẩn mình thật tĩnh. Phải **Tĩnh Ý Cố Chí** cho Thần về nhà thì **Uy Phúc** (*che phủ bao trùm*) mới đầy, bên trong đặc kín không gì phá nổi mới phát uy chấn động bên ngoài — lấy cái **Thực Có** của ta mà lấy cái **Hư Không** của địch nhẹ như **lấy cân Dật cân hạt Thù** (*1 lượng 24 thù, 1 dật 24 lượng*). | Giữ kín chỗ đặc của mình gọi là *tự nuôi*, nhường nhịn người gọi là *nuôi người*: **Thần còn trong lòng mà binh biến lặng bên ngoài** mới bày hình thế. |
+| **5. Tán Thế Pháp Chí Điểu** (*Tung Thế Như Chim Ưng Cắt Mồi*) | Thế do Thần phát, chỉ đánh ra đúng lúc thấy **khe hở** (*Tuần Gián Nhi Động*): *Tâm Hư (bao dung mọi vật) · Chí Dật (quyết liệt dứt khoát)*. Thế vỡ là do thiếu **Thần Túc Sát** (con mắt soi sáng uy nghiêm). Phải tinh Ngũ Khí bên trong, soi rõ Hư Thực bên ngoài rồi đẩy đúng khe hở là thế tự tán khắp. | Không có khe hở thì tuyệt đối **không tung thế**; tung ra phải lấy kích thước đo lường (*tận viên phương, tề đoản trường*). |
 | **6. Chuyển Viên Pháp Mãnh Thú** *(Xoay Tròn Như Mãnh Thú Không Cùng)* | *Chuyển Viên* là **mưu kế vô cùng vô tận** của bậc Thánh Tâm như gương soi muôn biến (*Tròn hay Vuông, Âm hay Dương, Cát hay Hung*): *Chuyển cát chuyển hung đều đã thấu từ gốc Đạo*, nên xoay tròn hết biến cố để đưa về thế **Vuông ngay ngắn** nơi thắng lợi. | *Tròn để hợp lời · Vuông để đặt việc · Chuyển hóa để xem mưu · Tiếp vật để xem tiến thoái.* |
-| **7. Tổn Đoài Pháp Linh Thi** *(Giảm Lo Nghĩ Tập Trung Nhãn Tâm Như Cỏ Thi)* | *Đoài là con mắt của Tâm; Tổn là bớt tạp niệm để dồn toàn lực vào Con Mắt Tâm ấy* soi cái máy nguy nan nhỏ nhất còn chưa thành hình (**Kỷ Nguy Chi Quyết**). Địch dùng mưu Tròn thì phá cho **không đi được**; địch giữ thế Vuông thì khích cho **không đứng yên được** — sức bung như **phá đê ngàn trượng, lăn đá tròn xuống khe vạn trượng**. | Trí giả *không vì mình biết nói mà bỏ mất lời người*: lời không rườm, lòng không hư giả, thuận Đạo tự nhiên làm thực thể. |
+| **7. Tổn Đoài Pháp Linh Thi** *(Giảm Lo Nghĩ Tập Trung Nhãn Tâm Như Cỏ Thi)* | *Đoài là con mắt của Tâm; Tổn là bớt tạp niệm để dồn toàn lực vào Con Mắt Tâm ấy* soi cái máy nguy nan nhỏ nhất còn chưa thành hình (**Cơ Nguy Chi Quyết**). Địch dùng mưu Tròn thì phá cho **không đi được**; địch giữ thế Vuông thì khích cho **không đứng yên được** — sức bung như **phá đê ngàn trượng, lăn đá tròn xuống khe vạn trượng**. | Trí giả *không vì mình biết nói mà bỏ mất lời người*: lời không rườm, lòng không hư giả, thuận Đạo tự nhiên làm thực thể. |
 
 <!-- page 8 -->
 ## Quyển Hạ (Phần 3): Trì Xu · Trung Kinh & Thất Yếu Dư Văn Kinh Điển
@@ -175,25 +185,29 @@ Hai thiên cuối Quyển Hạ kết nối thuật mưu lược với **Luật B
 
 ### 1. Trì Xu Thiên (Xu = Chốt Bản Lề Cửa Đóng Mở Của Cả Cỗ Máy)
 
-- **Thiên Chính & Nhân Xu:** *Xuân sinh · Hạ trưởng · Thu thu · Đông tàng* là **Chính Đạo của Trời**, tuyệt đối không được can thiệp đi ngược; kẻ đi ngược mùa *dù có làm thành rồi cuối cùng cũng tất bại*. Đấng nhân quân cũng có **Thiên Xu** (*Sinh · Dưỡng · Thành · Tàng*): làm trái thứ tự ấy thì *đang thịnh cũng tất suy*. (Đoạn chú cổ ghi chú rõ bài *Trì Xu* ngắn gọn do thẻ trúc xưa bị thất lạc một phần, đồng thời giải thích thuyết *Hư Thực Sinh Tử* tự nhiên của Âm Dương).
+- **Thiên Chính & Nhân Xu:** *Xuân sinh · Hạ trưởng · Thu thu · Đông tàng* là **Chính Đạo của Trời**, tuyệt đối không được can thiệp đi ngược; kẻ đi ngược mùa *dù có làm thành rồi cuối cùng cũng tất bại*. Đấng nhân quân cũng có **Thiên Xu** (*Sinh · Dưỡng · Thành · Tàng*): làm trái thứ tự ấy thì *đang thịnh cũng tất suy*. (Đoạn chú cổ giải thích **Xu** là cái chốt cửa vận hành từ trung tâm tới chỗ xa như Bắc Thần trên trời; bài *Trì Xu* lưu truyền ngắn gọn vì khuyết phần sau).
 
 ### 2. Trung Kinh Thiên (Từ Trung Tâm Trong Lòng Mà Kinh Lý Ra Ngoài Đời)
 
 Mở đầu bằng tinh thần cứu thế: *Chấn cùng xu cấp* (nâng người khốn, chạy tới chỗ nguy cấp) trao cho người nói giỏi có đức dày; người giữ được người đang bị trói buộc khốn cùng thì họ trọn đời không quên ơn; nhưng **Đạo quý chế ngự được người, chứ không quý bị người chế ngự** (*Chế nhân giả ác quyền, chế ư nhân giả thất mệnh*). Từ đó lập ra **Năm Thuật Giao Tế Thực Chiến Của Trung Kinh**:
 
-1. **Kiến Hình Vi Dung · Tượng Thể Vi Mạo:** Người không có đức giữ mình thì nhìn vẻ mặt hình hài cũng đoán trọn tâm ý; riêng **Bậc Hữu Thủ (Người Chính Trực Giữ Đạo)** *mắt không nhìn bậy, tai không nghe tà, nói theo Kinh Thi Kinh Thư, lấy Đạo làm hình lấy Đức làm dung, sắc ôn hòa trang trọng* — loại người ấy thì dùng thuyết *tượng mạo* không thể dò hay khuất phục nổi, phải **ẩn tình lấp khe mà rút lui kính trọng** (chữ vàng Lô Văn Siêu khen hết mực!).
-2. **Văn Thanh Tri Âm:** Thương (Kim) và Giác (Mộc) không hòa, Chủy (Hỏa) và Vũ (Thủy) không hợp, chỉ **Cung (Thổ)** làm chủ bốn thanh. Tiếng tản, tiếng thương, tiếng thô đều nghịch tai — khí không hợp thì *chim liền cánh cá Tỉ Mục cũng chẳng sánh đôi được*.
-3. **Giải Cừu Đấu Khích:** Kẻ thù nhỏ yếu (*luy*) mà có hiềm khích thì *gỡ giúp hòa giải*; kẻ cường đại đang có vết nứt (*cường khích*) thì khéo khích đối trọng hoặc thu lợi lúc thắng kiêu bại phẫn — nhưng nhớ cảnh báo: kẻ thắng nghe tâng bốc dễ khinh tiến mà chuốc **Kháng Long hữu hối**, kẻ thua bị chạm tự ái nhục nhã lại liều chết gấp bội sức!
-4. **Chuyết Khứ · Khước Ngữ:** Khi phải chia tay (*chuyết khứ*), khéo dệt lại công hạnh người tri kỷ, dẫn tấm gương xưa để họ mãi nhớ mà quy về sau; khi người lỡ để lộ sở đoản (*khước ngữ*), ta ngầm ghi nhớ rồi nhắc khéo điều cấm kỵ khiến họ e sợ, đoạn **dùng chữ Tín vỗ yên mà thu cất giấu kín giùm họ suốt đời** (*Thu ngữ cái tàng nhi khước chi*) — ơn sâu này cột chặt lòng người hơn mọi vàng bạc, lại dặn thêm *chớ bộc lộ chỗ vụng của mình trước người đa đoan*.
-5. **Nhiếp Tâm · Thủ Nghĩa:** Với người ham học kỹ thuật kỳ tài thì tung danh giúp họ rồi lấy diệu lý — sự lạ thu phục tâm quy về mình; với kẻ đắm tửu sắc thì mượn âm nhạc vui thú thanh tao gợi nỗi lo yểu mạng mà chuyển dần ý thích (*nhưng Lô Văn Siêu phê bình sắc sảo: người đắm say nghe nhã nhạc chỉ muốn ngủ, phải tỉnh táo kẻo chính thứ nhạc buông thả lại kích dục thêm!*). Chốt toàn bộ Quyển Hạ bằng câu **Thủ Nghĩa**: *Tiểu nhân học thuật nhiếp tâm theo tả đạo ắt hại nhà cướp nước; chỉ bậc Hiền Trí biết giữ nhà bằng Nghĩa, giữ nước bằng Đạo mới biến nguy thành an, cứu vong thành tồn*.
+- **1. Kiến Hình Vi Dung · Tượng Thể Vi Mạo:** Người không có đức giữ mình thì nhìn vẻ mặt hình hài cũng đoán trọn tâm ý; riêng **Bậc Hữu Thủ (Người Chính Trực Giữ Đạo)** *mắt không nhìn bậy, tai không nghe tà, nói theo Kinh Thi Kinh Thư, lấy Đạo làm hình lấy Đức làm dung, sắc ôn hòa trang trọng* — loại người ấy thì dùng thuyết *tượng mạo* không thể dò hay khuất phục nổi, phải **ẩn tình lấp khe mà rút lui kính trọng** (chữ vàng Lô Văn Siêu khen hết mực!).
+- **2. Văn Thanh Tri Âm:** Thương (Kim) và Giác (Mộc) không hòa, Chủy (Hỏa) và Vũ (Thủy) không hợp, chỉ **Cung (Thổ)** làm chủ bốn thanh. Tiếng tản, tiếng thương, tiếng thô đều nghịch tai — khí không hợp thì *chim liền cánh cá Tỉ Mục cũng chẳng sánh đôi được*.
+- **3. Giải Cừu Đấu Khích:** Kẻ thù nhỏ yếu (*luy*) mà có hiềm khích thì *gỡ giúp hòa giải*; kẻ cường đại đang có vết nứt (*cường khích*) thì khéo khích đối trọng hoặc thu lợi lúc thắng kiêu bại phẫn — nhưng nhớ cảnh báo: kẻ thắng nghe tâng bốc dễ khinh tiến mà chuốc **Kháng Long hữu hối**, kẻ thua bị chạm tự ái nhục nhã lại liều chết gấp bội sức!
+- **4. Chuyết Khứ · Khước Ngữ:** Khi phải chia tay (*chuyết khứ*), khéo dệt lại công hạnh người tri kỷ, dẫn tấm gương xưa để họ mãi nhớ mà quy về sau; khi người lỡ để lộ sở đoản (*khước ngữ*), ta ngầm ghi nhớ rồi nhắc khéo điều cấm kỵ khiến họ e sợ, đoạn **dùng chữ Tín vỗ yên mà thu cất giấu kín giùm họ suốt đời** (*Thu ngữ cái tàng nhi khước chi*) — ơn sâu này cột chặt lòng người hơn mọi vàng bạc, lại dặn thêm *chớ bộc lộ chỗ vụng của mình trước người đa đoan*.
+- **5. Nhiếp Tâm · Thủ Nghĩa:** Với người ham học kỹ thuật kỳ tài thì tung danh giúp họ rồi lấy diệu lý — sự lạ thu phục tâm quy về mình; với kẻ đắm tửu sắc thì mượn âm nhạc vui thú thanh tao gợi nỗi lo yểu mạng mà chuyển dần ý thích (*nhưng Lô Văn Siêu phê bình sắc sảo: người đắm say nghe nhã nhạc chỉ muốn ngủ, phải tỉnh táo kẻo chính thứ nhạc buông thả lại kích dục thêm!*). Chốt toàn bộ Quyển Hạ bằng câu **Thủ Nghĩa**: *Tiểu nhân học thuật nhiếp tâm theo tả đạo ắt hại nhà cướp nước; chỉ bậc Hiền Trí biết giữ nhà bằng Nghĩa, giữ nước bằng Đạo mới biến nguy thành an, cứu vong thành tồn*.
 
 ### 3. Bảy Đoạn Dật Văn Cổ Trong Quỷ Cốc Tử Khảo (Thất Điều Dật Văn)
 
-| Nguồn Cổ Thư Lưu Giữ | Nội Dung Tinh Hoa Còn Truyền Lại |
+| Nguồn Cổ Thư Lưu Giữ Đủ 7 Điều | Nội Dung Tinh Hoa Còn Truyền Lại |
 | --- | --- |
-| **Sử Ký · Thái Sử Công Tự Tự** | *Thánh nhân bất hủ, thời biến tự thủ. Hư giả Đạo chi thường dã, Nhân giả Quân chi cương dã* (*Nương theo thời biến mà giữ mình; Hư là lẽ thường của Đạo, Nương thuận là giềng mối của Vua*). |
-| **Thái Bình Ngự Lãm · Trị Đạo Bộ** | *Thờ Thánh Quân có vâng theo không can gián tranh cãi; thờ Trung Quân có can gián ngay thẳng không xu nịnh; thờ Bạo Quân có vá sửa khéo léo không uốn bẻ đối đầu.* |
-| **Ý Lâm** | *Người động ta tĩnh, người nói ta nghe. Giữ được hay bỏ được là tự ở ta mà hỏi. Biết Tính thì ít lụy, biết Mệnh thì hết lo; lo lụy tan rồi thì Tâm phẳng, Tâm phẳng thì Nhân Nghĩa tự sáng; lấy Đức nuôi dân như cỏ cây gặp đúng thời, lấy Nhân hóa người như Trời sinh cỏ cây lấy mưa móc thấm nhuần.* |
+| **1 · Thuyết Uyển · Thiện Thuyết** | *Nói không lọt tai, lời không được theo là bởi biện chưa sáng; đã sáng mà chưa thông là bởi giữ chưa bền; đã bền mà chưa thấu là bởi chưa đánh trúng chỗ tâm người ấy ưa.* |
+| **2 · Sử Ký · Thái Sử Công Tự Tự** | *Thánh nhân bất hủ, thời biến tự thủ. Hư giả Đạo chi thường dã, Nhân giả Quân chi cương dã* (*Nương theo thời biến mà giữ mình; Hư là lẽ thường của Đạo, Nương thuận là giềng mối của Vua*). |
+| **3 · Sử Ký · Điền Thế Gia Sách Ẩn** | *Điền Thành Tử sát Tề quân, thập nhị đại nhi hữu Tề quốc* (*lời giống Trang Tử · Khư Khiếp, Tư Mã Trinh dẫn chứng văn Dật cổ*). |
+| **4 · Thái Bình Ngự Lãm · Trị Đạo Bộ (Điều 1)** | *Thờ Thánh Quân có vâng theo không can gián tranh cãi; thờ Trung Quân có can gián ngay thẳng không xu nịnh; thờ Bạo Quân có vá sửa khéo léo không uốn bẻ đối đầu.* |
+| **5 · Thái Bình Ngự Lãm · Trị Đạo Bộ (Điều 2)** | *Quân đắc danh tắc quần thần thị chi* (*Vua giữ được danh chính thì quần thần tự nương tựa vào đó*). |
+| **6 · Ý Lâm (Điều 1)** | *Người động ta tĩnh, người nói ta nghe; giữ được hay bỏ được là tự ở ta mà hỏi. Biết Tính thì ít lụy, biết Mệnh thì hết lo; lo lụy tan rồi thì Tâm phẳng, Tâm phẳng thì Nhân Nghĩa tự sáng.* |
+| **7 · Ý Lâm (Điều 2)** | *Dĩ đức dưỡng dân do thảo mộc chi đắc thời; dĩ nhân hóa nhân do thiên sinh thảo mộc dĩ vũ nhuận trạch chi* (*Lấy Đức nuôi dân như cỏ cây gặp đúng thời; lấy Nhân hóa người như Trời lấy mưa móc thấm nhuần*). |
 
 <!-- page 9 -->
 ## Giải Mã Ngữ Nghĩa Cổ & Đối Chiếu Sáu Chiếc Cầu Sang Thuật Số — Nhân Sự Hiện Đại
@@ -218,20 +232,20 @@ Mở đầu bằng tinh thần cứu thế: *Chấn cùng xu cấp* (nâng ngư�
 | **Tựa Tần Ân Phục (1805)** | Mở Đầu Bộ Sách | Xác lập 3 nguồn Tiền Tuân Vương · Đạo Tạng · Tôn Uyên Như và phản bác thuyết Tô Tần ngụy tác đơn thuần | Còn nguyên văn |
 | **1 · Bãi Hạp Đệ Nhất** | Quyển Thượng (1/4) | *Khẩu giả tâm chi môn hộ; Hạp hộ vị chi Khôn, Tịch hộ vị chi Càn; Dữ Dương ngôn y sùng cao, dữ Âm ngôn y ti tiểu* | Còn nguyên văn + chú thích đầy đủ |
 | **2 · Phản Ứng Đệ Nhị** | Quyển Thượng (2/4) | *Phản dĩ quan vãng, phúc dĩ nghiệm lai; Dục văn kỳ thanh phản mặc; Nhược từ thạch chi thủ châm* | Còn nguyên văn + chú giải *Thái Bình Ngự Lãm* |
-| **3 · Nội Kiện Đệ Tam** | Quyển Thượng (3/4) | *Nhược điệt mẫu chi tùng kỳ tử; Vi nhi khứ chi, tắc khiếu nặc đoan; Thoái vi đại nghi* | Bổ đủ 412 chữ từng khuyết theo bản Tiền Tuân Vương |
+| **3 · Nội Kiện Đệ Tam** | Quyển Thượng (3/4) | *Nhược điệt mẫu chi tùng kỳ tử; Bất kiến kỳ loại nhi thuyết chi giả nghịch; Thoái vi đại nghi* | Bổ đủ 412 chữ từng khuyết theo bản Tiền Tuân Vương |
 | **4 · Để Hí Đệ Tứ** | Quyển Thượng (4/4) | Năm phép vá/lấy khe hở: *Tắc · Khước · Tức · Nặc · Đắc; Thế vô khả để tắc thâm ẩn nhi đãi thời* | Còn nguyên văn + Thanh huấn Nguyễn Nguyên |
 | **5 · Phi Kiềm Đệ Ngũ** | Quyển Trung (1/8) | *Không vãng nhi thực lai; Dẫn câu kiềm chi từ, phi nhi kiềm chi* | Còn nguyên văn |
 | **6 · Ngỗ Hợp Đệ Lục** | Quyển Trung (2/8) | *Thế vô thường quý, sự vô thường sư; Kế mưu bất lưỡng trung; Tự độ tài năng bất như thục* | Còn nguyên văn |
 | **7 · Sủy Đệ Thất** | Quyển Trung (3/8) | *Sủy kỳ hỷ cụ chi cực; Cánh vấn sở thân tri kỳ sở an; Sủy tình tối nan thủ ti* | Còn nguyên văn |
-| **8 · Ma Đệ Bát** | Quyển Trung (4/8) | *Như thao câu nhi lâm thâm uyên; Mưu bất như chu mật, Thuyết bất như tất thính, Sự bất như tất thành* | Còn nguyên văn |
-| **9 · Quyền Đệ Cửu** | Quyển Trung (5/8) | *Khẩu khả dĩ thực bất khả dĩ ngôn; Bất dụng sở đoản nhi dụng ngu giả chi sở trường* + Bảng 9 hạng người | Bổ đủ 8 chữ đầu *Ngôn hoặc phản phúc dục tương khước dã* từ *Đạo Tạng* |
+| **8 · Ma Đệ Bát** | Quyển Trung (4/8) | *Như thao câu nhi lâm thâm uyên; Vi nhi khứ chi, thị vị tắc khiếu nặc đoan; Mưu bất như chu mật* | Còn nguyên văn |
+| **9 · Quyền Đệ Cửu** | Quyển Trung (5/8) | *Khẩu khả dĩ thực bất khả dĩ ngôn; Bất dụng sở đoản nhi dụng ngu giả chi sở trường* + 9 hạng người | Bổ đủ 8 chữ đầu *Ngôn hoặc phản phúc dục tương khước dã* từ *Đạo Tạng* |
 | **10 · Mưu Đệ Thập** | Quyển Trung (6/8) | *Độ tài lượng năng vi sự chi Tư Nam; Công bất như tư, tư bất như kết; Chính bất như kỳ* | Còn nguyên văn |
 | **11 · Quyết Đệ Thập Nhất** | Quyển Trung (7/8) | *Bất do nghi giả bất quyết* + 5 tiêu chuẩn chọn việc + *Tiên vương nãi dụng Thi Quy dĩ tự quyết* | Còn nguyên văn |
-| **12 · Phù Ngôn Đệ Thập Nhị** | Quyển Trung (8/8) | *Chủ Vị · Chủ Minh (Phúc thấu tịnh tiến) · Chủ Đức · Chủ Thưởng · Chủ Vấn · Chủ Nhân · Chủ Chu · Chủ Cung · Chủ Danh* | Còn nguyên văn (*Đạo Tạng* chép là *Hữu*) |
+| **12 · Phù Ngôn Đệ Thập Nhị** | Quyển Trung (8/8) | *Chủ Vị · Chủ Minh (Phúc thấu tịnh tiến) · Chủ Đức · Chủ Thưởng · Chủ Vấn · Chủ Nhân · Chủ Chu · Chủ Cung · Chủ Danh* | Còn nguyên văn (*Đạo Tạng* chép nhầm ký hiệu kết đoạn **Hữu** [bên phải/kể trên] thành chữ **Hữu** [có], nội dung 9 đoạn vẫn đủ) |
 | **13 · Chuyển Hoàn & 14 · Khư Khiếp** | Quyển Trung (Khuyết) | Đều đã thất truyền từ trước thời Đường–Tống (ghi chú đầy đủ đoạn dẫn tương đồng trong *Trường Đoản Kinh* của Triệu Nhuy) | Thất truyền có khảo chứng |
 | **15–21 · Bản Kinh Âm Phù Thất Thuật** | Quyển Hạ (Phần Chính) | *Thịnh Thần Ngũ Long · Dưỡng Chí Linh Quy · Thực Ý Đằng Xà · Phân Uy Phục Hùng · Tán Thế Chí Điểu · Chuyển Viên Mãnh Thú · Tổn Đoài Linh Thi* | Còn nguyên văn trọn 7 thuật |
 | **22 · Trì Xu & 23 · Trung Kinh** | Quyển Hạ (Phần Kết) | *Xuân sinh hạ trưởng thu thu đông tàng bất khả nghịch; Chế nhân giả ác quyền; Hữu thủ chi nhân bất khả tượng mạo nhi đắc* | Còn nguyên văn (*Trì Xu* ngắn, *Trung Kinh* đủ) |
 | **Phụ Lục · Bạt & Thiên Mục Khảo** | Cuối Sách | Khảo biện của Chu Quảng Nghiệp · Lô Văn Siêu · Nguyễn Nguyên + 7 Dật Văn từ *Thuyết Uyển · Sử Ký · Ý Lâm · Ngự Lãm* | Đầy đủ văn bản khảo chứng cổ học |
 
 ---
-*Phục dựng toàn văn chú giải Quyển Thượng, Quyển Trung, Quyển Hạ và Khảo Chứng Quỷ Cốc Tử (Bản Hiệu Đính Gia Khánh Ất Sửu 1805 · Đạo Tạng — Thuộc phạm vi công cộng).*
+*Tổng hợp & chú giải trọn bộ Quyển Thượng, Quyển Trung, Quyển Hạ và Khảo Chứng Quỷ Cốc Tử (Bản Hiệu Đính Gia Khánh Ất Sửu 1805 · Đạo Tạng — Thuộc phạm vi công cộng).*

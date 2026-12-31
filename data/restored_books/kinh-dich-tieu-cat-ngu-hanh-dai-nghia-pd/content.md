@@ -26,7 +26,7 @@ Trong bài Tựa, Tiêu Cát đặt ra định đề tổng quát nối liền t
 | --- | --- | --- | --- |
 | **Mộc** | *Xúc* (chạm đất nảy) · *Mạo* (đội đất vươn lên); chữ *Mộc* gồm phần trên tỏa cành dưới rễ | **Xuân:** *Xuẩn* (khí ấm làm muôn vật cựa mình sinh nở) | **Đông:** *Động* (khí Chấn phát động) |
 | **Hỏa** | *Hóa* (dương khí làm muôn vật biến hóa) · *Viêm Thượng* (bốc sáng lên cao) | **Hạ:** *Giả* (khoan dung rộng lớn nuôi muôn vật trưởng thành) | **Nam:** *Nhậm* (nâng đỡ gánh vác muôn vật) |
-| **Thổ** | *Thổ* (ngậm nhả khí tinh để sinh vật); chữ 2 gạch ngang là đất dưới & giữa, sổ dọc là mầm mới nhú | **Quý Hạ (Mùa Quá Lão):** giữ trung ương thành tựu bốn mùa (*vượng ở cuối 4 mùa*) | **Nội (Trung Ương):** *Thông* (bao trùm thông suốt, Đức Hoàng Cực) |
+| **Thổ** | *Thổ* (ngậm nhả khí tinh để sinh vật); chữ 2 gạch ngang là đất dưới & giữa, sổ dọc là mầm mới nhú | **Quý Hạ (Quý = Lão):** giữ trung ương thành tựu bốn mùa (*vượng ở cuối 4 mùa*) | **Nội (Trung Ương):** *Thông* (bao trùm thông suốt, Đức Hoàng Cực) |
 | **Kim** | *Cấm* (âm khí mới khởi ngăn giữ cấm túc muôn vật thu liễm); chữ gồm chữ Thổ và 2 chấm bên trong là quặng vàng nằm trong đất | **Thu:** *Sầu* (thu lại giữ nghiêm nghĩa lý) · *Túc* (trang nghiêm ngay ngắn) | **Tây:** *Tiên / Tấn* (vật thu vào trong mà chỉnh đốn mới) |
 | **Thủy** | *Chuẩn* (làm bằng phẳng chuẩn mực) · *Diễn* (thấm nhuận chảy ngầm); hai nét cong kẹp một nét thẳng là Âm Dương giao mà sinh Một (*Thủy đứng đầu 5 Hành*) | **Đông:** *Chung* (kết thúc) · *Trung* (tàng chứa kín ở trong) | **Bắc:** *Phục* (ẩn nấp quy phục như nhau) |
 
@@ -35,8 +35,9 @@ Trong bài Tựa, Tiêu Cát đặt ra định đề tổng quát nối liền t
 Sách dẫn *Nguyệt Lệnh Chương Cú* của Thái Ung: thời Hoàng Đế Hiên Viên, **Đại Nhiêu** xem tình Ngũ Hành, chiêm cán Sao Đẩu chỉ mà đặt 10 **Can** (*Cán* = thân gỗ cây, *Can Tế* = đảm đương gánh vác việc Trời/Ngày) và 12 **Chi** (*Nhánh* cành, *Chi Nhậm* = chống đỡ giữ việc Đất/Tháng):
 
 - **Mười Thiên Can** (*Trịnh Huyền & Thi Vĩ*): **Giáp** là mở bóc vỏ hạt · **Ất** là cong mình lách mầm lên · **Bính** là nắm cán rõ rệt · **Đinh** là dừng ngọn trưởng thành vững · **Mậu** là um tùm đổi hình cũ · **Kỷ** là giữ kỷ cương bắt đầu thành · **Canh** là thay đổi kiên cố · **Tân** là thu hái mới mẻ · **Nhâm** là hoài thai gánh giữ Dương bên dưới · **Quý** là lường đo nảy mầm lại chuẩn bị chu kỳ mới.
-- **Mười Hai Địa Chi & Tên Cổ Tuế Thứ** (*Nhĩ Nhã · Hoài Nam Tử*):
-  - **Dần** (*Di/Dẫn*, kéo mầm ra; Tuế thứ: *Nhiếp Đề Cách*) · **Mão** (*Mạo/Mậu*, mọc phủ um tùm; *Đơn Át*) · **Thìn** (*Chấn*, chấn động bỏ vỏ cũ; *Chấp Từ*) · **Tỵ** (*Dĩ/Khởi*, hết cũ dứt sạch; *Đại Hoang Lạc*) · **Ngọ** (*Ngỗ/Ngạc*, xòe cành lớn mạnh; *Đôn Táng*) · **Mùi** (*Muội/Vị*, âm dài vật có mùi vị; *Hiệp Hiệp*) · **Thân** (*Thân/Thân*, duỗi dài thân thể thành; *Thôn Than*) · **Dậu** (*Lão/Thục*, chín muồi thu nhỏ gọn; *Tác Ngạc*) · **Tuất** (*Diệt/Sát*, sát khí tột cùng; *Yểm Mậu*) · **Hợi** (*Hạch/Ngại*, thu hết vào hạt kín; *Đại Uyên Hiến*) · **Tý** (*Tư*, dương khí động dưới suối vàng sinh mầm; *Khốn Đôn*) · **Sửu** (*Nữu*, buộc thắt nối ranh giới cũ–mới; *Xích Phấn Nhược*).
+**Mười Hai Địa Chi & Tên Cổ Tuế Thứ** (*Nhĩ Nhã · Hoài Nam Tử*):
+
+- **Dần** (*Di/Dẫn*, kéo mầm ra; Tuế thứ: *Nhiếp Đề Cách*) · **Mão** (*Mạo/Mậu*, mọc phủ um tùm; *Đơn Át*) · **Thìn** (*Chấn*, chấn động bỏ vỏ cũ; *Chấp Từ*) · **Tỵ** (*Dĩ/Khởi*, hết cũ dứt sạch; *Đại Hoang Lạc*) · **Ngọ** (*Ngỗ/Ngạc*, xòe cành lớn mạnh; *Đôn Táng*) · **Mùi** (*Muội/Vị*, âm dài vật có mùi vị; *Hiệp Hiệp*) · **Thân** (*Thân/Thân*, duỗi dài thân thể thành; *Thôn Than*) · **Dậu** (*Lão/Thục*, chín muồi thu nhỏ gọn; *Tác Ngạc*) · **Tuất** (*Diệt/Sát*, sát khí tột cùng; *Yểm Mậu*) · **Hợi** (*Hạch/Ngại*, thu hết vào hạt kín; *Đại Uyên Hiến*) · **Tý** (*Tư*, dương khí động dưới suối vàng sinh mầm; *Khốn Đôn*) · **Sửu** (*Nữu*, buộc thắt nối ranh giới cũ–mới; *Xích Phấn Nhược*).
 
 ### 3. Biện Thể Tính (Chất Bên Trong Khác Công Dụng Bên Ngoài)
 
@@ -71,11 +72,14 @@ Tiêu Cát phân biệt rạch ròi **Thể** (*hình chất thật*) và **Tín
 
 Tiêu Cát lưu giữ chứng minh gốc rễ tại sao 60 Hoa Giáp ra đúng Ngũ Hành Nạp Âm — điều hàng ngàn thợ Bát Tự ngày nay chỉ học vẹt bài ca mà không biết chứng minh:
 
-1. **Ba Loại Số** (*Sinh · Tráng · Lão*) **Và Ngũ Âm** (*Nhạc Vĩ*): Mỗi Hành có 3 số: **Thổ** (Sinh 5 · Tráng 10 · **Lão 1**), **Hỏa** (Sinh 2 · Tráng 7 · **Lão 3**), **Thủy** (Sinh 1 · Tráng 6 · **Lão 5**), **Kim** (Sinh 4 · Tráng 9 · **Lão 7**), **Mộc** (Sinh 3 · Tráng 8 · **Lão 9**). Nạp Âm tính theo bản mệnh nhân sinh (*phân biệt ngũ đức Quân – Thần – Phu – Phụ – Hiếu*) nên dùng trọn bộ **Lão Số lẻ 1 · 3 · 5 · 7 · 9** (những con số mà chính Khổng Tử dạy: *Nhất ngôn đắc Thổ viết Cung = 1 · Tam ngôn đắc Hỏa viết Chủy = 3 · Ngũ ngôn đắc Thủy viết Vũ = 5 · Thất ngôn đắc Kim viết Thương = 7 · Cửu ngôn đắc Mộc viết Giác = 9*).
-2. **Tại Sao Nạp Âm Lấy Gốc Ở Tý Ngọ Thuộc Canh Trấn · Dần Thân Thuộc Mậu Khảm:** Cha **Càn** quản Giáp (3 hào dưới) · Nhâm (3 hào trên) · 6 Chi Dương (Tý Dần Thìn Ngọ Thân Tuất); Mẹ **Khôn** quản Ất · Quý · 6 Chi Âm (Sửu Mão Tỵ Mùi Dậu Hợi). Sáu quẻ con chia nhau 6 Can giữa và mang Chi đối xung:
-   - **Tý Ngọ thuộc Canh** (Trấn) · **Sửu Mùi thuộc Tân** (Tốn) · **Dần Thân thuộc Mậu** (Khảm) · **Mão Dậu thuộc Kỷ** (Ly) · **Thìn Tuất thuộc Bính** (Cấn) · **Tỵ Hợi thuộc Đinh** (Đoài).
-   - *Ví dụ tính thực chứng khớp sách:* **Canh Tý:** Tý thuộc Canh → từ Canh đếm tới Canh = **1** → Nhất ngôn đắc Thổ (**Bích Thượng Thổ**)! **Bính Dần:** Dần thuộc Mậu → đếm Bính, Đinh, Mậu = **3** → Tam ngôn đắc Hỏa (**Lư Trung Hỏa**)! **Nhâm Tuất:** Tuất thuộc Bính → Nhâm, Quý, Giáp, Ất, Bính = **5** → Ngũ ngôn đắc Thủy (**Đại Hải Thủy**)! **Nhâm Thân:** Thân thuộc Mậu → Nhâm đến Mậu = **7** → Thất ngôn đắc Kim (**Kiếm Phong Kim**)! **Kỷ Tỵ:** Tỵ thuộc Đinh → Kỷ đến Đinh = **9** → Cửu ngôn đắc Mộc (**Đại Lâm Mộc**)!
-   *(Giáp Ất Nhâm Quý tuy thuộc cha mẹ Càn Khôn đứng ngoài 6 Can nạp âm trực tiếp, nhưng vẫn được tính vào vòng đếm — một sự phân công Hư và Thực tuyệt đẹp giữa Cha Mẹ và 6 Con).*
+**1. Ba Loại Số** (*Sinh · Tráng · Lão*) **Và Ngũ Âm** (*Nhạc Vĩ*): Mỗi Hành có 3 số: **Thổ** (Sinh 5 · Tráng 10 · **Lão 1**), **Hỏa** (Sinh 2 · Tráng 7 · **Lão 3**), **Thủy** (Sinh 1 · Tráng 6 · **Lão 5**), **Kim** (Sinh 4 · Tráng 9 · **Lão 7**), **Mộc** (Sinh 3 · Tráng 8 · **Lão 9**). Nạp Âm tính theo bản mệnh nhân sinh (*phân biệt ngũ đức Quân – Thần – Phu – Phụ – Hiếu*) nên dùng trọn bộ **Lão Số lẻ 1 · 3 · 5 · 7 · 9** (những con số mà chính Khổng Tử dạy: *Nhất ngôn đắc Thổ viết Cung = 1 · Tam ngôn đắc Hỏa viết Chủy = 3 · Ngũ ngôn đắc Thủy viết Vũ = 5 · Thất ngôn đắc Kim viết Thương = 7 · Cửu ngôn đắc Mộc viết Giác = 9*).
+
+**2. Tại Sao Nạp Âm Lấy Gốc Ở Tý Ngọ Thuộc Canh Trấn · Dần Thân Thuộc Mậu Khảm:** Cha **Càn** quản Giáp (3 hào dưới) · Nhâm (3 hào trên) · 6 Chi Dương (Tý Dần Thìn Ngọ Thân Tuất); Mẹ **Khôn** quản Ất · Quý · 6 Chi Âm (Sửu Mão Tỵ Mùi Dậu Hợi). Sáu quẻ con chia nhau 6 Can giữa và mang Chi đối xung:
+
+- **Tý Ngọ thuộc Canh** (Trấn) · **Sửu Mùi thuộc Tân** (Tốn) · **Dần Thân thuộc Mậu** (Khảm) · **Mão Dậu thuộc Kỷ** (Ly) · **Thìn Tuất thuộc Bính** (Cấn) · **Tỵ Hợi thuộc Đinh** (Đoài).
+- *Ví dụ tính thực chứng khớp sách:* **Canh Tý:** Tý thuộc Canh → từ Canh đếm tới Canh = **1** → Nhất ngôn đắc Thổ (**Bích Thượng Thổ**)! **Bính Dần:** Dần thuộc Mậu → đếm Bính, Đinh, Mậu = **3** → Tam ngôn đắc Hỏa (**Lư Trung Hỏa**)! **Nhâm Tuất:** Tuất thuộc Bính → Nhâm, Quý, Giáp, Ất, Bính = **5** → Ngũ ngôn đắc Thủy (**Đại Hải Thủy**)! **Nhâm Thân:** Thân thuộc Mậu → Nhâm đến Mậu = **7** → Thất ngôn đắc Kim (**Kiếm Phong Kim**)! **Kỷ Tỵ:** Tỵ thuộc Đinh → Kỷ đến Đinh = **9** → Cửu ngôn đắc Mộc (**Đại Lâm Mộc**)!
+
+*(Giáp Ất Nhâm Quý tuy thuộc cha mẹ Càn Khôn đứng ngoài 6 Can nạp âm trực tiếp, nhưng vẫn được tính vào vòng đếm — một sự phân công Hư và Thực tuyệt đẹp giữa Cha Mẹ và 6 Con).*
 
 ### 5. Cửu Cung Hà Lạc · Cửu Châu · Cửu Thiên & Bắc Đẩu Cửu Tinh
 
@@ -87,13 +91,15 @@ Tiêu Cát lưu giữ chứng minh gốc rễ tại sao 60 Hoa Giáp ra đúng N
 ### 1. Hai Luận Thuyết Lớn Về Vòng 12 Trường Sinh & Tứ Quý Thổ
 
 Tiêu Cát trình bày đồng thời hai dòng cổ điển về sinh tử Ngũ Hành (*Lục Nhâm · Bát Tự · Bốc Phệ*), giải quyết tận gốc câu hỏi **vì sao Thổ cùng Thủy nhập Mộ ở Thìn**:
-- **Thuyết 1** (*Ký sinh Hỏa hương · Hầu Thủy Thổ cộng mộ ở Thìn*):
-  - **Mộc** Thụ Khí (Tuyệt) ở Thân → Thai Dậu → Dưỡng Tuất → Sinh Hợi → Mộc Dục Tý → Quan Đới Sửu → Lâm Quan Dần → Vượng Mão → Suy Thìn → Bệnh Tỵ → Tử Ngọ → Táng (Mộ) Mùi.
-  - **Hỏa** Thụ Khí Hợi → Sinh Dần → Vượng Ngọ → Táng Tuất.
-  - **Kim** Thụ Khí Dần → Sinh Tỵ *(Kim sinh trong Hỏa ở Tỵ vì Tỵ chứa Thổ tráng đang sinh Kim, lại có Kỷ Thổ mang Thủy khí như mẹ kế che Kim khỏi cháy)* → Vượng Dậu → Táng Sửu.
-  - **Thủy** Thụ Khí Tỵ → Sinh Thân → Vượng Tý → Táng Thìn.
-  - **Thổ** Ký hành ở Dần, Sinh Mão, Mộc Dục Thìn, Quan Đới Tỵ, Lâm Quan Ngọ, Vượng **Mùi** (cuối hạ tháng 6 giữa năm, Khôn ở Mùi), Suy Bệnh Thân, Tử Dậu; đáng lẽ táng ở Tuất nhưng Tuất là mộ mẹ Hỏa (*vợ không hợp táng cùng mẹ*), sang Sửu là mộ con Kim, lùi Mùi là mộ kẻ khắc Mộc, nên nghỉ lại **Thìn** (*mộ vợ Thủy, hợp nghĩa vợ chồng cùng quy về một huyệt*) — cũng giải thích vì sao lễ tục cổ *ngày Thìn kỵ khóc*.
-- **Thuyết 2** (*Quy Kinh & Ngũ Hành Thư — 4 Thổ Riêng 4 Mùa*): Trong Bốc Phệ dùng riêng từng phần **Thìn Thổ** (thụ khí Thân Dậu, sinh Tý, vượng Thìn, mộ Mùi), **Mùi Thổ** (sinh Mão, vượng Mùi, mộ Tuất), **Tuất Thổ** (sinh Ngọ, vượng Tuất, mộ Sửu), **Sửu Thổ** (sinh Dậu, vượng Sửu, mộ Thìn); mỗi hành vượng 72 ngày, 4 mùa Thổ mỗi quý 18 ngày cộng đúng **72 ngày × 5 = 360 ngày**.
+**Thuyết 1** (*Ký sinh Hỏa hương · Hầu Thủy Thổ cộng mộ ở Thìn*):
+
+- **Mộc** Thụ Khí (Tuyệt) ở Thân → Thai Dậu → Dưỡng Tuất → Sinh Hợi → Mộc Dục Tý → Quan Đới Sửu → Lâm Quan Dần → Vượng Mão → Suy Thìn → Bệnh Tỵ → Tử Ngọ → Táng (Mộ) Mùi.
+- **Hỏa** Thụ Khí Hợi → Sinh Dần → Vượng Ngọ → Táng Tuất.
+- **Kim** Thụ Khí Dần → Sinh Tỵ *(Kim sinh trong Hỏa ở Tỵ vì Tỵ chứa Thổ tráng đang sinh Kim, lại có Kỷ Thổ mang Thủy khí như mẹ kế che Kim khỏi cháy)* → Vượng Dậu → Táng Sửu.
+- **Thủy** Thụ Khí Tỵ → Sinh Thân → Vượng Tý → Táng Thìn.
+- **Thổ** Ký hành ở Dần, Sinh Mão, Mộc Dục Thìn, Quan Đới Tỵ, Lâm Quan Ngọ, Vượng **Mùi** (cuối hạ tháng 6 giữa năm, Khôn ở Mùi), Suy Bệnh Thân, Tử Dậu; đáng lẽ táng ở Tuất nhưng Tuất là mộ mẹ Hỏa (*vợ không hợp táng cùng mẹ*), sang Sửu là mộ con Kim, lùi Mùi là mộ kẻ khắc Mộc, nên nghỉ lại **Thìn** (*mộ vợ Thủy, hợp nghĩa vợ chồng cùng quy về một huyệt*) — cũng giải thích vì sao lễ tục cổ *ngày Thìn kỵ khóc*.
+
+**Thuyết 2** (*Quy Kinh & Ngũ Hành Thư — 4 Thổ Riêng 4 Mùa*): Trong Bốc Phệ dùng riêng từng phần **Thìn Thổ** (thụ khí Thân Dậu, sinh Tý, vượng Thìn, mộ Mùi), **Mùi Thổ** (sinh Mão, vượng Mùi, mộ Tuất), **Tuất Thổ** (sinh Ngọ, vượng Tuất, mộ Sửu), **Sửu Thổ** (sinh Dậu, vượng Sửu, mộ Thìn); mỗi hành vượng 72 ngày, 4 mùa Thổ mỗi quý 18 ngày cộng đúng **72 ngày × 5 = 360 ngày**.
 
 ### 2. Bảng Hưu Vượng 5 Hành · 10 Can 12 Chi & 8 Quái Theo 8 Tiết (Mỗi Tiết 45 Ngày)
 
@@ -110,11 +116,12 @@ Nguyên lý thống nhất: **Mình Vượng → Con sinh ra làm Tướng** (*k
 
 - **Một Hành Tự Chứa Năm Khí:** Ví dụ trong **Mộc** có *uốn thẳng* (Mộc), *chất cháy ẩn* (Hỏa), *cứng làm binh khí* (Kim), *nhựa ẩm* (Thủy), *hoa quả hạt trái* (Thổ). Quy tắc vật lý cổ: *chất yếu dễ thấm chất cứng, chất cứng không dễ thấm vào chất yếu* (nước thấm đá gỗ nhưng vàng không hòa làm nước; cây san hô/cây đất Viêm Châu sống trong lửa là *lửa không đốt nổi chứ không phải lửa sinh cây*).
 - **Thiên Can Tương Tạp** (*Ngũ Thê Giáp Ất Cưới Em Gái Cho Chồng Khác Hành*): Giáp gả em gái Ất cho Canh (Kim) nên **Ất có tạp Kim**; Bính gả Đinh cho Nhâm nên **Đinh tạp Thủy**; Mậu gả Kỷ cho Giáp nên **Kỷ tạp Mộc**; Canh gả Tân cho Bính nên **Tân tạp Hỏa**; Nhâm gả Quý cho Mậu nên **Quý tạp Thổ**; do đó 5 Can Âm có khí lai tạp (như cây tề mạch nở hoa mùa thu, tang thầm chín đen mùa hạ), còn 4 Chính (*Mão Ngọ Dậu Tý*) là **Thuần Khí**, 4 Mạnh (*Dần Thân Tỵ Hợi*) là **Hoài Nhậm Tạp Khí Mới Sinh**, 4 Quý (*Thìn Tuất Sửu Mùi*) chứa **12 ngày dư khí** của mùa trước để thu tàng.
-- **Ba Đời Đức Trong Dịch Thuật** (*Đức Là Phúc Đức Giải Trăm Tai*):
-  1. **Can Đức:** *Giáp Mậu Canh Bính Nhâm* tự ở ngôi mình; 5 Can Âm (*Ất ở Canh, Đinh ở Nhâm, Kỷ ở Giáp, Tân ở Bính, Quý ở Mậu*) lấy Đức theo chồng.
-  2. **Chi Đức** (*Theo Ngôi Sinh Trợ Của Chồng*): Tý ở Tỵ · Sửu Ngọ · Dần Mùi · Mão Thân · Thìn Dậu · Tỵ Tuất · Ngọ Hợi · Mùi Tý · Thân Sửu · Dậu Dần · Tuất Mão · Hợi Thìn.
-  3. **Can Chi Hợp Đức** (*Đức Theo Con Hiếu Phụng Mẹ*): Tý ở Giáp · Sửu Tân · Dần Bính · Mão Đinh · Thìn Canh · Tỵ Kỷ · Ngọ Mậu · Mùi Tân · Thân Nhâm · Dậu Quý · Tuất Canh · Hợi Ất.
-  4. **Đức – Hình Theo Khí Càn Khôn 12 Quẻ Bích:** Từ tháng Tý (Phục) Đức ở *Thất* và Hình ở *Dã* tiến dần ra ngoài gặp nhau ở **Mão (Đức Hình hội tại Môn)** rồi ngược trở vào gặp lại ở **Dậu (Hội tại Môn)**.
+**Ba Đời Đức Trong Dịch Thuật** (*Đức Là Phúc Đức Giải Trăm Tai*):
+
+- **1. Can Đức:** *Giáp Mậu Canh Bính Nhâm* tự ở ngôi mình; 5 Can Âm (*Ất ở Canh, Đinh ở Nhâm, Kỷ ở Giáp, Tân ở Bính, Quý ở Mậu*) lấy Đức theo chồng.
+- **2. Chi Đức** (*Theo Ngôi Sinh Trợ Của Chồng*): Tý ở Tỵ · Sửu Ngọ · Dần Mùi · Mão Thân · Thìn Dậu · Tỵ Tuất · Ngọ Hợi · Mùi Tý · Thân Sửu · Dậu Dần · Tuất Mão · Hợi Thìn.
+- **3. Can Chi Hợp Đức** (*Đức Theo Con Hiếu Phụng Mẹ*): Tý ở Giáp · Sửu Tân · Dần Bính · Mão Đinh · Thìn Canh · Tỵ Kỷ · Ngọ Mậu · Mùi Tân · Thân Nhâm · Dậu Quý · Tuất Canh · Hợi Ất.
+- **4. Đức – Hình Theo Khí Càn Khôn 12 Quẻ Bích:** Từ tháng Tý (Phục) Đức ở *Thất* và Hình ở *Dã* tiến dần ra ngoài gặp nhau ở **Mão (Đức Hình hội tại Môn)** rồi ngược trở vào gặp lại ở **Dậu (Hội tại Môn)**.
 - **Can Hợp & Chi Lục Hợp (12 Nguyệt Tướng Nhập Nhật Triền):** Trái Đất quay dưới 12 Cung tinh tượng (*Tưu Tỉ Hợi · Hàng Lâu Tuất · Đại Lương Dậu · Thực Trầm Thân · Thuần Thủ Mùi · Thuần Hỏa Ngọ · Thuần Vĩ Tỵ · Thọ Tinh Thìn · Đại Hỏa Mão · Tích Mộc Dần · Tinh Kỷ Sửu · Huyền Hiêu Tý*), tháng nào sao Đẩu Kiến tới đâu mà Mặt Trời đang hội ở cung nào thì hai Chi ấy kết **Lục Hợp**: Dần Hợi · Mão Tuất · Thìn Dậu · Tỵ Thân · Ngọ Mùi · Tý Sửu *(kèm Ngũ Hợp – Ngũ Ly trong Hà Đồ: Mão Dần là sinh hợp · Thân Dậu là sát ly)*.
 
 <!-- page 5 -->
@@ -136,7 +143,7 @@ Trong bói quẻ Quy Phệ (*Liễu Thế Long Quy Kinh*): *Mẹ được con đ
 | **Chi Tự Tương Hình** | **Tý↔Mão** *(Vô lễ)* · **Sửu→Tuất→Mùi** *(Thế)* · **Dần→Tỵ→Thân** *(Ân)* · **Thìn Ngọ Dậu Hợi** tự hình | Chứng minh của *Dực Phụng* (*Hán Thư*): *Mộc lạc quy bản* (Hợi Mão Mùi quy Bắc Thủy Hợi tự hình, Mão hình Tý, Mùi hình Sửu); *Thủy lưu hướng mạt* (Thân Tý Thìn quy Đông Mộc Thân hình Dần, Tý hình Mão, Thìn tự hình); Kim Hỏa quy bản phương (*Tỵ Dậu Sửu → Thân Dậu Tuất; Dần Ngọ Tuất → Tỵ Ngọ Mùi*) |
 | **Can Hình Chi & Chi Hình Can** | *Can hình Chi:* Dần ở Canh, Mão ở Tân, Thìn ở Giáp, Tỵ ở Quý, Ngọ ở Nhâm, Mùi ở Ất, Thân ở Bính, Dậu ở Đinh, Tuất ở Giáp, Hợi ở Kỷ, Tý ở Mậu, Sửu ở Ất. *Chi hình Can* lấy ngôi khắc làm hình (*Giáp hình Thân, Ất hình Dậu đến Quý hình Sửu Mùi*) | Lấy **Kẻ Thắng (Sát/Quan)** làm Hình; lưu ý trong Kinh Dịch & Binh Thư: *Hình Thượng* (Dần hình ở Tỵ thì Tỵ là **Thượng**, Dần là **Hạ**) — gió thổi từ cung Hình Thượng tới thì quân phải đứng dậy phòng ngay |
 | **Lục Hại (Hợp Với Kẻ Xung Phá)** | **Tuất–Dậu · Hợi–Thân · Tý–Mùi · Sửu–Ngọ · Dần–Tỵ · Mão–Thìn** | Ví dụ **Mão Thìn hại:** Thìn là vợ Mộc, Mão đi hợp Tuất (Tuất xung phá Thìn); hoặc Thìn hợp Dậu (Dậu xung khắc Mão); lại có lý **Tương Sinh Phản Tương Hại** (cây bốc cháy sinh sấm mưa) và **Tương Hại Phản Tương Sinh** (dầu thấm lửa đèn sáng hơn dù Thủy vốn khắc Hỏa) |
-| **Xung với Phá (Khác Biệt Tầng Tử Sinh)** | *Can xung phá:* Giáp Canh · Ất Tân · Bính Nhâm · Đinh Quý · Mậu Nhâm · Giáp Tuất · Ất Kỷ. *Chi xung phá:* Tý Ngọ · Sửu Mùi · Dần Thân · Mão Dậu · Thìn Tuất · Tỵ Hợi | **Tứ Mạnh** (*Dần Thân Tỵ Hợi*) có Khí Sinh không có Khí Tử nên chỉ **Xung Nhẹ không Phá**; **Tứ Quý** (*Thìn Tuất Sửu Mùi*) chỉ có Khí Tử (mộ) nên **Phá Nặng không Xung**; **Tứ Trọng** (*Tý Ngọ Mão Dậu*) có cả Vượng lẫn Tử nên **vừa Xung vừa Phá**! |
+| **Xung với Phá (Khác Biệt Tầng Tử Sinh)** | *Can xung phá:* Giáp Canh · Ất Tân · Bính Nhâm · Đinh Quý · Mậu Nhâm · Giáp Tuất *(bản khắc cổ Tri Bất Túc Trai chép nhầm tự dạng từ Giáp Mậu)* · Ất Kỷ. *Chi xung phá:* Tý Ngọ · Sửu Mùi · Dần Thân · Mão Dậu · Thìn Tuất · Tỵ Hợi | **Tứ Mạnh** (*Dần Thân Tỵ Hợi*) có Khí Sinh không có Khí Tử nên chỉ **Xung Nhẹ không Phá**; **Tứ Quý** (*Thìn Tuất Sửu Mùi*) chỉ có Khí Tử (mộ) nên **Phá Nặng không Xung**; **Tứ Trọng** (*Tý Ngọ Mão Dậu*) có cả Vượng lẫn Tử nên **vừa Xung vừa Phá**! |
 
 <!-- page 6 -->
 ## Quyển 3 (Thiên 14): Tạp Phối — Ngũ Sắc · Ngũ Thanh · Khí Vị · Tạng Phủ Hồn Phách · Ngũ Thường · Ngũ Sự
@@ -145,7 +152,7 @@ Phần Quyển 3 mở rộng hệ tọa độ Ngũ Hành thành **Bách Khoa Nh�
 
 ### 1. Chính Sắc với Gián Sắc & Khí Sắc Bốn Mùa (Châm Cứu Giáp Ất Kinh & Tướng Kinh)
 
-- **Năm Chính Sắc (Dương Phu):** *Mộc Xanh · Hỏa Đỏ · Thổ Vàng · Kim Trắng · Thủy Đen* (*Nhân Phủ Liễu Thế Long gán Càn Tím · Khảm Đen · Cấn Đỏ · Chấn Xanh · Tốn Lục · Ly Đỏ · Khôn Vàng · Đoài Trắng*).
+- **Năm Chính Sắc (Dương Phu):** *Mộc Xanh · Hỏa Đỏ · Thổ Vàng · Kim Trắng · Thủy Đen* (*Liễu Thế Long gán Càn Tím · Khảm Đen · Cấn Hồng · Chấn Xanh · Tốn Lục · Ly Đỏ · Khôn Vàng · Đoài Trắng*).
 - **Năm Gián Sắc (Âm Thê — Trộn Màu Chồng Với Màu Vợ):** Ất (Mộc pha Kim) = **Phiếu (Trắng Xanh Nhạt)**; Kỷ (Thổ pha Mộc) = **Lục** (*Kinh Thi chê Lục y loạn chính sắc*); Tân (Kim pha Hỏa) = **Hồng** (*Luận Ngữ dạy Hồng Tử bất dĩ vi tiết phục*); Đinh (Hỏa pha Thủy) = **Tử (Tím)** (*Khổng Tử ghét màu Tím cướp mất màu Chu Đỏ*); Quý (Thủy pha Thổ) = **Ly Hoàng (Vàng Đen Đục)**.
 - **Sinh Khí Sắc (Sống/Cát) với Tử Khí Sắc (Nguy/Bệnh):** Xanh như *lông chim trả* (sinh) đối *cỏ héo* (tử); Đỏ như *mào gà* đối *máu bầm*; Vàng như *bụng cua* đối *quả chỉ thực*; Trắng như *mỡ lợn* đối *xương khô*; Đen như *lông quạ* đối *rêu nước*. Sắc giận đỏ, sắc mừng vàng, sắc lo xanh, sắc tang trắng, sắc bi thương đen.
 
@@ -153,7 +160,7 @@ Phần Quyển 3 mở rộng hệ tọa độ Ngũ Hành thành **Bách Khoa Nh�
 
 | Thanh & Tạng | Quẻ & Nhạc Khí | Dáng Thanh Khi Hành Quân (*Hoàng Đế Binh Quyết* Nghe Cách 120 Bước) | Tính Khí Của Chủ Tướng Địch |
 | --- | --- | --- | --- |
-| **Giác (Mộc · Gan)** | *Chấn* (Trống) · *Tốn* (Khánh sành/Sáo sinh) — thanh Hô | Tiếng xào xạc vút lên như **rừng cây lay động** hoặc tiếng người than sầu | Chủ tướng **Nhân Thứ khoan hậu**, chẳng nỡ lừa dối |
+| **Giác (Mộc · Gan)** | *Chấn* (Trống) · *Tốn* (Sáo sinh) — thanh Hô | Tiếng xào xạc vút lên như **rừng cây lay động** hoặc tiếng người than sầu | Chủ tướng **Nhân Thứ khoan hậu**, chẳng nỡ lừa dối |
 | **Chủy (Hỏa · Tim)** | *Ly* (Đàn tơ) — thanh Tiếu | Tiếng rào rào mạnh như **ngựa phi, lửa pháo nổ rách** | Chủ tướng **Mãnh Liệt dũng cảm**, khó đối đầu trực diện |
 | **Cung (Thổ · Tỳ)** | *Cấn* (Huân đất) · Trung Ương — thanh Ca | Tiếng trầm ầm ầm như **xe lăn, sấm rền, trống lớn** | Chủ tướng **Khoan Hòa có Chữ Tín** |
 | **Thương (Kim · Phổi)** | *Đoài* (Chuông) · *Khôn* (Khánh đá) — thanh Khóc | Tiếng va kim loại rầm rầm như **chuông khánh gõ sấm sét** | Chủ tướng **Uy Nộ thích sát phạt**, hay nổi cơn giận |
@@ -187,11 +194,12 @@ Dẫn *Sử Ký · Lịch Thư* và *Hán Thư · Luật Lịch Chí*: Linh Luâ
 
 ### 2. Ba Loại Thất Chính (Nhật Nguyệt Ngũ Tinh · Bắc Đẩu 7 Sao · 28 Tú)
 
-- **Nhật Nguyệt & 5 Hành Tinh** (*Sử Ký · Lịch Thư · Khảo Linh Diệu*):
-  - *Nhật* = Tinh dương ngoài nóng trong âm (*chữ Nhật bốn nét hợp một, đi quanh 365 độ 1/4*); *Nguyệt* = Tinh âm ngoài sáng nhờ ánh mặt trời (*Hối thấy phía Tây gọi **Thiếu**, Sóc thấy phía Đông gọi **Nục**, nhật thực vua sửa Đức, nguyệt thực vua sửa Hình*).
-  - **Tuế Tinh** (Mộc · Đông · 6 tên · *Nhiếp Đề* · *Cân*) · **Huỳnh Hoặc** (Hỏa · Nam · *Phạt Tinh/Chấp Pháp*) · **Trấn Tinh** (Thổ · Trung · *Địa Hầu*, 4 sao mất độ thì Trấn Tinh động) · **Thái Bạch** (Kim · Tây · *Khải Minh/Trường Canh*) · **Thần Tinh** (Thủy · Bắc · *An Điều/Tế Cực*).
+**Nhật Nguyệt & 5 Hành Tinh** (*Sử Ký · Lịch Thư · Khảo Linh Diệu*):
+
+- *Nhật* = Tinh dương ngoài nóng trong âm (*chữ Nhật bốn nét hợp một, đi quanh 365 độ 1/4*); *Nguyệt* = Tinh âm ngoài sáng nhờ ánh mặt trời (*Hối thấy phía Tây gọi **Thiếu**, Sóc thấy phía Đông gọi **Nục**, nhật thực vua sửa Đức, nguyệt thực vua sửa Hình*).
+- **Tuế Tinh** (Mộc · Đông · 6 tên: *Nhiếp Đề · Trùng Hoa · Ứng Tinh · Triền Tinh · Kỷ Tinh · Tu Nhân Tinh*) · **Huỳnh Hoặc** (Hỏa · Nam · *Phạt Tinh/Chấp Pháp*) · **Trấn Tinh** (Thổ · Trung · *Địa Hầu*, 4 sao mất độ thì Trấn Tinh động) · **Thái Bạch** (Kim · Tây · *Khải Minh/Trường Canh*) · **Thần Tinh** (Thủy · Bắc · *An Điều/Tế Cực*).
 - **Bắc Đẩu 7 Sao & Bản Mệnh 12 Chi** (*Hoàng Đế Đẩu Đồ & Độn Giáp Kinh*): **Khôi (1–4)** + **Tiêu (5–7)**: **1 Tham Lang** (Tý · Khôi Chân) · **2 Cự Môn** (Sửu Hợi · Khôi Nguyên) · **3 Lộc Tồn** (Dần Tuất · Quyền Cửu Cực) · **4 Văn Khúc** (Mão Dậu · Khôi Tế) · **5 Liêm Trinh** (Thìn Thân · Bật Cương) · **6 Vũ Khúc** (Tỵ Mùi · Phủ Kỷ) · **7 Phá Quân** (Ngọ · Phiêu Huyền Dương). Giải thích rõ **vì sao Tý Ngọ mỗi cung 1 sao mà 10 Chi kia đi đôi**: Tý Ngọ là trục Kinh Bắc–Nam của Trời Đất!
-- **28 Tú Chia 4 Tượng & Độ Số (365,25 độ):** **Đông Thanh Long** (Giác Cang Đê Phòng Tâm Vĩ Cơ — **75 độ**, Thổ ở Giác Cang) · **Nam Chu Tước** (Đông Tỉnh Dư Quỷ Liễu Thất Tinh Trương Dực Chẩn — **105 độ**, Thổ ở Tỉnh Quỷ) · **Tây Bạch Hổ** (Khuê Lâu Vị Mão Tất Chủy Sâm — **80 độ**, Thổ ở Khuê Lâu) · **Bắc Huyền Vũ** (Đẩu Ngưu Nữ Hư Nguy Thất Bích — **98 độ**, Thổ ở Đẩu Ngưu) + đủ phân dã Châu Quốc & Ngũ Hành từng Tú theo Xuân Hạ với Thu Đông.
+- **28 Tú Chia 4 Tượng & Độ Số (Chu Thiên 365,25 độ):** **Đông Thanh Long** (Giác Cang Đê Phòng Tâm Vĩ Cơ — **75 độ**, Thổ ở Giác Cang) · **Nam Chu Tước** (Đông Tỉnh Dư Quỷ Liễu Thất Tinh Trương Dực Chẩn — **105 độ**, Thổ ở Tỉnh Quỷ) · **Tây Bạch Hổ** (Khuê Lâu Vị Mão Tất Chủy Sâm — **80 độ**, Thổ ở Khuê Lâu) · **Bắc Huyền Vũ** (Đẩu Ngưu Nữ Hư Nguy Thất Bích — **98 độ**, Thổ ở Đẩu Ngưu) + đủ phân dã Châu Quốc & Ngũ Hành từng Tú theo Xuân Hạ với Thu Đông *(ghi chú dị bản: cộng bốn số trong nguyên bản Tri Bất Túc Trai bằng 75 + 105 + 80 + 98 = 358 độ do Nam Phương Chu Tước chép 105 độ)*.
 
 ### 3. Bát Quái Hậu Thiên & Bát Phong 45 Ngày (Khí Hậu – Binh Gia Hầu Phong)
 
@@ -218,9 +226,10 @@ Giải thích cực sắc lý do 8 Quái đứng ngôi *Đế Xuất Hồ Chấn
 
 - **Chính Trị Theo 72 Ngày Ngũ Hành** (*Xuân Thu Phồn Lộ · Hoài Nam Tử*): Vua cầm 5 Đức hành 5 Mùa — Xuân tha tù nhẹ cấm chặt cây (thương Mộc → Rồng ẩn · Cá Kình hại); Hạ tuyển hiền cấm đốt rừng (thương Hỏa → chim hồng nhạn không về); Thu sửa tường thành diệt gian cấm hủy đồng sắt; Đông đóng cửa ải giữ nước; Tứ Quý cấm xây dựng động thổ vô độ (*Tâm quân vương là gốc Đạo trị quốc*).
 - **Chư Thần Thái Ất · Cửu Cung · Lục Nhâm · Độn Giáp (Thiên 20):** Tiêu Cát đối chiếu rạch ròi sự khác nhau giữa **Thiên Nhất / Thái Nhất ngoài Tử Vi** với **Bắc Thần Đại Đế trong Tử Vi** (*chỉ rõ Trịnh Huyền nhầm hai ngôi làm một!*), đồng thời chép trọn vẹn cả 4 bộ thần cổ:
-  1. **Thái Ất Thập Lục Thần:** *Địa Chủ (Tý) · Dương Đức (Sửu) · Hòa Đức (Đông Bắc) · Lã Thân (Dần) · Cao Tùng (Mão) · Thái Dương (Thìn) · Thái Hạo (Đông Nam) · Đại Thần (Tỵ) · Đại Uy (Ngọ) · Thiên Đạo (Mùi) · Đại Vũ (Tây Nam) · Vũ Đức (Thân) · Đại Thốc (Dậu) · Âm Chủ (Tuất) · Âm Đức (Tây Bắc) · Đại Nghĩa (Hợi)*.
-  2. **Lục Nhâm Huyền Nữ Thức Kinh — 12 Nguyệt Tướng & 12 Thần Tướng:** **Thần Hậu (Tý Thủy) · Đại Cát (Sửu Thổ) · Công Tào (Dần Mộc) · Thái Xung (Mão Mộc) · Thiên Cương (Thìn Thổ) · Thái Ất (Tỵ Hỏa) · Thắng Tiên (Ngọ Hỏa) · Tiểu Cát (Mùi Thổ) · Truyền Tống (Thân Kim) · Tòng Khôi (Dậu Kim) · Hà Khôi (Tuất Thổ) · Đăng Minh (Hợi Thủy)**; và **12 Quý Thần** (*Thiên Nhất · Đằng Xà · Chu Tước · Lục Hợp · Câu Trần · Thanh Long · Thiên Hậu · Thái Âm · Huyền Vũ · Thái Thường · Bạch Hổ · Thiên Không*).
-  3. **Độn Giáp Cửu Tinh (Tử Kinh Tên Cổ):** **Thiên Bồng** (*Khảm · Mộc · Phá Quân · Tử Kinh*) · **Thiên Nhuế** (*Khôn · Thủy · Phá Quân · Tử Thành*) · **Thiên Xung** (*Chấn · Kim · Phá Quân · Tử Kiều*) · **Thiên Phụ** (*Tốn · Thổ · Vũ Khúc · Tử Văn*) · **Thiên Cầm** (*Khôn/Trung · Hỏa · Liêm Trinh · Tử Công*) · **Thiên Tâm** (*Càn · Mộc · Văn Khúc · Tử Suy*) · **Thiên Trụ** (*Đoài · Thủy · Lộc Tồn · Tử Vi*) · **Thiên Nhậm** (*Cấn · Kim · Cự Môn · Tử Kim*) · **Thiên Anh** (*Ly · Thổ · Tham Lang · Tử Sát*) + Ngũ Đế (*Linh Uy Ngưỡng → Hiệp Quang Kỷ*) + **120 Quan Đời Hạ Thương** (*Tam Công · Cửu Khanh · Nhị Thập Thất Đại Phu · Bát Thập Nhất Nguyên Sĩ*).
+
+- **1. Thái Ất Thập Lục Thần:** *Địa Chủ (Tý) · Dương Đức (Sửu) · Hòa Đức (Đông Bắc) · Lã Thân (Dần) · Cao Tùng (Mão) · Thái Dương (Thìn) · Thái Hạo (Đông Nam) · Đại Thần (Tỵ) · Đại Uy (Ngọ) · Thiên Đạo (Mùi) · Đại Vũ (Tây Nam) · Vũ Đức (Thân) · Đại Thốc (Dậu) · Âm Chủ (Tuất) · Âm Đức (Tây Bắc) · Đại Nghĩa (Hợi)*.
+- **2. Lục Nhâm Huyền Nữ Thức Kinh — 12 Nguyệt Tướng & 12 Thần Tướng:** **Thần Hậu (Tý Thủy) · Đại Cát (Sửu Thổ) · Công Tào (Dần Mộc) · Thái Xung (Mão Mộc) · Thiên Cương (Thìn Thổ) · Thái Ất (Tỵ Hỏa) · Thắng Tiên (Ngọ Hỏa) · Tiểu Cát (Mùi Thổ) · Truyền Tống (Thân Kim) · Tòng Khôi (Dậu Kim) · Hà Khôi (Tuất Thổ) · Vi Minh (Hợi Thủy)** *(bản Tùy Đường Ngũ Hành Đại Nghĩa chép Vi Minh, khác tên Đăng Minh ở Lục Nhâm đời sau)*; và **12 Quý Thần** (*Thiên Nhất · Đằng Xà · Chu Tước · Lục Hợp · Câu Trần · Thanh Long · Thiên Hậu · Thái Âm · Huyền Vũ · Thái Thường · Bạch Hổ · Thiên Không*).
+- **3. Độn Giáp Cửu Tinh (Kèm Biệt Hiệu Cổ Khởi Bằng Chữ Tử):** **Thiên Bồng** (*Khảm · Mộc · Phá Quân · tên cổ Tử Kinh*) · **Thiên Nhuế** (*Khôn · Thủy · Phá Quân · Tử Thành*) · **Thiên Xung** (*Chấn · Kim · Phá Quân · Tử Kiều*) · **Thiên Phụ** (*Tốn · Thổ · Vũ Khúc · Tử Văn*) · **Thiên Cầm** (*Khôn/Trung · Hỏa · Liêm Trinh · Tử Công*) · **Thiên Tâm** (*Càn · Mộc · Văn Khúc · Tử Suy*) · **Thiên Trụ** (*Đoài · Thủy · Lộc Tồn · Tử Vi*) · **Thiên Nhậm** (*Cấn · Kim · Cự Môn · Tử Kim*) · **Thiên Anh** (*Ly · Thổ · Tham Lang · Tử Sát*) + Ngũ Đế (*Linh Uy Ngưỡng → Hiệp Quang Kỷ*) + **120 Quan Đời Hạ Thương** (*Tam Công · Cửu Khanh · Nhị Thập Thất Đại Phu · Bát Thập Nhất Nguyên Sĩ*).
 
 <!-- page 9 -->
 ## Quyển 5 (Thiên 23–24): Chư Nhân (25 Hạng Người · Du Niên Bát Quái) & Ngũ Linh – 36 Cầm Thú
@@ -229,11 +238,13 @@ Hai thiên cuối nối Ngũ Hành trực tiếp sang **Nhân Tướng Học, Ph
 
 ### 1. Chư Nhân (Thiên 23): Tướng Ngũ Hành – Ngũ Nhạc · 25 Bậc Nhân Phẩm & Du Niên Bát Quái
 
-- **Tương Ứng Thân Người Với Trời Đất** (*Tố Vấn · Tả Từ · Văn Tử*): Đầu tròn tượng Trời, Chân vuông tượng Đất; 10 tháng thành thai (1 tháng cao, 2 mạch, 3 bào, 4 cơ, 5 gân, 6 xương, 7 hình, 8 động, 9 táo, 10 sinh); **Đảm = Mây · Phổi = Khí · Tỳ = Gió · Thận = Mưa · Gan = Sấm**; **Tả Từ Tướng Quyết** định **Thân Ngũ Nhạc** (*Trán = Hoành Sơn · Đỉnh sau = Hằng Sơn · Mũi = Tung Sơn · Mày = Thái Sơn/Đại Sơn · Quyền = Côn Lôn*) & **Tứ Thần** (*Tả Mi Thanh Long · Hữu Mi Bạch Hổ · Mũi Câu Trần · Phục Tê Chu Tước · Ngọc Chẩm Huyền Vũ*).
+- **Tương Ứng Thân Người Với Trời Đất** (*Tố Vấn · Tả Từ · Văn Tử*): Đầu tròn tượng Trời, Chân vuông tượng Đất; 10 tháng thành thai (1 tháng cao, 2 mạch, 3 bào, 4 cơ, 5 gân, 6 xương, 7 hình, 8 động, 9 táo, 10 sinh); **Đởm = Mây · Phổi = Khí · Tỳ = Gió · Thận = Mưa · Gan = Chớp/Điện** (*còn Tố Vấn ghép Lôi khí thông Tâm*); **Tả Từ Tướng Quyết** xếp **Tứ Thể** (*Tiền Chu Tước · Hậu Huyền Vũ · Tả Thanh Long · Hữu Bạch Hổ*, tách riêng **Đầu là Câu Trần** làm chủ thân), ghép năm bộ mặt (*Tả Mi Thanh Long · Hữu Mi Bạch Hổ · Mũi Câu Trần · Phục Tê Chu Tước · Ngọc Chẩm Huyền Vũ*), và định **Thân Ngũ Nhạc** (*Trán = Hành Sơn · Đỉnh sau = Hằng Sơn · Mũi = Tung Sơn · Sau tai trái = Thái Sơn · Sau tai phải = Hoa Sơn*; còn *Tướng Bí Quyết* mới đặt *Mày = Đại Sơn · Quyền = Côn Lôn*).
 - **Tướng Ngũ Hành Bản Chất:** Người **Mộc** *mảnh cao thân thẳng* (xanh kỵ trắng) · **Hỏa** *đầu nhỏ dưới nở thấp người* (đỏ kỵ đen) · **Thổ** *mặt tròn bụng lớn* (vàng kỵ xanh) · **Kim** *mặt vuông miệng khéo* (trắng kỵ đỏ) · **Thủy** *mặt mỏng thân nghiêng bước rắn* (đen kỵ vàng). Kèm 5 sắc bệnh tương khắc và **25 Bậc Người Trong Văn Tử** chia làm 4 Khí (*Vương Khí 7 bậc Thần–Chân–Đạo–Chí–Thánh–Đức–Hiền · Tướng Khí 8 bậc Thiện–Trung–Biện–Nhân–Lễ–Tín–Nghĩa–Trí · Hưu Khí 5 bậc Sĩ–Thứ–Nông–Thương–Công · Tù Khí 5 bậc Chúng–Tiểu–Nô–Ngu–Nhục*).
-- **Du Niên với Hành Niên Lục Giáp:**
-  - *Hành Niên (Lục Giáp xem bệnh):* Nam khởi **Bính Dần** đi thuận (*cộng 2 toán vào tuổi thực*); Nữ khởi **Nhâm Thân** đi nghịch (*cộng 1 toán*).
-  - *Du Niên (Bát Quái):* **Nam 1 tuổi khởi Ly đi thuận** qua Khôn Đoài Càn Khảm Cấn Chấn Tốn (*Tốn không nhận 8 → nhảy Ly là 8, Khôn không nhận 1 → lùi Ly*); **Nữ 1 tuổi khởi Khảm đi nghịch** (*Cấn không nhận 8, Càn không nhận 1 → quy Khảm*). Sau đó phối **Tam Biến Bát Quái**: Biến 1 = **Họa Hại**, Biến 2 = **Tuyệt Mệnh**, Biến 3 = **Sinh Khí** (ứng với phép chế hóa theo Ngũ Hành tương khắc).
+
+**Du Niên với Hành Niên Lục Giáp:**
+
+- *Hành Niên (Lục Giáp xem bệnh):* Nam khởi **Bính Dần** đi thuận (*cộng 2 toán vào tuổi thực*); Nữ khởi **Nhâm Thân** đi nghịch (*cộng 1 toán*).
+- *Du Niên (Bát Quái):* **Nam 1 tuổi khởi Ly đi thuận** qua Khôn Đoài Càn Khảm Cấn Chấn Tốn (*Tốn không nhận 8 → nhảy Ly là 8, Khôn không nhận 1 → lùi Ly*); **Nữ 1 tuổi khởi Khảm đi nghịch** (*Cấn không nhận 8, Càn không nhận 1 → quy Khảm*). Sau đó phối **Tam Biến Bát Quái**: Biến 1 = **Họa Hại**, Biến 2 = **Tuyệt Mệnh**, Biến 3 = **Sinh Khí** (ứng với phép chế hóa theo Ngũ Hành tương khắc).
 
 ### 2. Ngũ Linh & Hệ Sinh Thái 36 Cầm Thú Trong Thức Kinh (Thiên 24)
 
@@ -249,8 +260,8 @@ Phân rõ vì sao *Thái Ất / Lục Nhâm* dùng 12 Con Giáp và mở rộng 
 | **Luận Ngũ Hành Thể Tính & 5 Khí Tương Tạp** (*Thủy nội minh / Hỏa nội ám / Kỷ tạp Mộc / Tân tạp Hỏa*) | **Kinh Dịch · Bát Tự** | Giải thích tại sao *Bính Đinh*, *Giáp Ất*, hay *Tứ Quý (Thìn Tuất Sửu Mùi)* mang sắc thái hóa hợp hoàn toàn khác nhau thay vì đọc vẹt *Thổ là Thổ* |
 | **Chứng Minh Lão Số Nạp Âm & Tam Phân Tổn Ích 12 Luật Lữ** | **Bát Tự · Hà Lạc · Trạch Nhật** | Chứng minh nguồn gốc toán học của bảng 60 Nạp Âm Hải Trung Kim đến Đại Hải Thủy và 12 Bích Quái phục nguyên từ âm thanh Hoàng Chung 81 |
 | **Hai Hệ Trường Sinh & Thổ Mộ Thìn · 8 Tiết Quái Hưu Vượng** | **Bát Tự · Lục Nhâm · Phong Thủy** | Trình bày rạch ròi lý do *Thủy Thổ đồng mộ Thìn* đối chiếu với hệ *4 Thổ phân mùa Bốc Phệ*, tránh tranh cãi mù quáng giữa hai phái |
-| **Bác Bỏ Nhầm Lẫn Thiên Nhất Với Bắc Thần & Phục Nguyên Dực Phụng Lục Tình** | **Thái Ất · Độn Giáp · Lục Nhâm · Bát Tự** | Giữ đủ bản gốc **Thái Ất 16 Thần**, **Độn Giáp Cửu Tinh (tên Tử Kinh)**, **Lục Nhâm 12 Quý Thần** và lý luận *Tham Lang / Âm Tặc / Liêm Trinh / Khoan Đại* |
+| **Bác Bỏ Nhầm Lẫn Thiên Nhất Với Bắc Thần & Phục Nguyên Dực Phụng Lục Tình** | **Thái Ất · Độn Giáp · Lục Nhâm · Bát Tự** | Giữ đủ bản gốc **Thái Ất 16 Thần**, **Độn Giáp Cửu Tinh (Khởi Chữ Tử)**, **Lục Nhâm 12 Quý Thần** và lý luận *Tham Lang / Âm Tặc / Liêm Trinh / Khoan Đại* |
 | **Nhân Tướng Ngũ Nhạc – 25 Bậc Người – Du Niên & 36 Cầm** | **Nhân Tướng · Phong Thủy Trạch Nhật** | Nối chuẩn xác *Tả Từ Tướng Quyết* sang Bát Quái Du Niên (*Nam khởi Ly · Nữ khởi Khảm*) và 36 Cầm Thức Kinh |
 
 ---
-*Phục dựng toàn văn chú giải 5 Quyển · 24 Thiên Ngũ Hành Đại Nghĩa của Tiêu Cát (bản Tri Bất Túc Trai Tùng Thư / Tứ Khố Toàn Thư · Triều Tùy — Thuộc phạm vi công cộng).*
+*Tổng hợp & chú giải trọn bộ 5 Quyển · 24 Thiên Ngũ Hành Đại Nghĩa của Tiêu Cát (bản Tri Bất Túc Trai Tùng Thư / Tứ Khố Toàn Thư · Triều Tùy — Thuộc phạm vi công cộng).*

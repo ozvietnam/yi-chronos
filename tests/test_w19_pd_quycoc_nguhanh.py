@@ -91,7 +91,8 @@ def test_w19_pd_quycoc_and_nguhanh() -> None:
             assert ln.count("(") == ln.count(")"), (bid, lno, ln)
             assert ln.count("**") % 2 == 0, (bid, lno, ln)
             assert "***" not in ln, (bid, lno, ln)
-            assert not re.match(r"^\s+\*\s+", ln), (bid, lno, ln)
+            assert not re.match(r"^\s+[-*]\s+", ln), (bid, lno, ln)
+            assert not re.match(r"^\s+\d+\.\s+", ln), (bid, lno, ln)
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
@@ -161,6 +162,7 @@ def test_w19_quycoc_and_nguhanh_domain_markers() -> None:
         "Đào Hoằng Cảnh",
         "Doãn Tri Chương",
         "Tần Ân Phục",
+        "Lưu Kinh",
         "Hạp hộ vị chi Khôn, Tịch hộ vị chi Càn",
         "Khẩu giả tâm chi môn hộ",
         "Để Hí Đệ Tứ",
@@ -168,6 +170,8 @@ def test_w19_quycoc_and_nguhanh_domain_markers() -> None:
         "Ngỗ Hợp Đệ Lục",
         "Sủy Thiên Đệ Thất",
         "Ma Thiên Đệ Bát",
+        "Vi nhi khứ chi, thị vị tắc khiếu nặc đoan",
+        "Thính quý thông · Trí quý minh · Từ quý kỳ",
         "Phù Ngôn Đệ Thập Nhị",
         "Thịnh Thần Pháp Ngũ Long",
         "Dưỡng Chí Pháp Linh Quy",
@@ -179,8 +183,16 @@ def test_w19_quycoc_and_nguhanh_domain_markers() -> None:
         "Trì Xu Thiên",
         "Trung Kinh Thiên",
         "Thoái vi đại nghi",
+        "Sử Ký · Điền Thế Gia Sách Ẩn",
+        "Thái Bình Ngự Lãm · Trị Đạo Bộ (Điều 2)",
     ):
         assert req in qct, req
+    for forbidden in (
+        "Lục Thần Xuất Xứ",
+        "Người Có Tâm Đang Loạn",
+        "Hư Thực Sinh Tử",
+    ):
+        assert forbidden not in qct, forbidden
 
     nh = (_ROOT / "data" / "restored_books" / "kinh-dich-tieu-cat-ngu-hanh-dai-nghia-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -203,6 +215,10 @@ def test_w19_quycoc_and_nguhanh_domain_markers() -> None:
         "Huyền Nữ Thức Kinh",
         "Độn Giáp Cửu Tinh",
         "Tả Từ Tướng Quyết",
+        "Tứ Thể",
+        "Gan = Chớp/Điện",
         "36 Cầm",
     ):
         assert req in nh, req
+    for forbidden in ("Nhân Phủ Liễu Thế Long", "*Cân*", "Khánh sành/Sáo sinh"):
+        assert forbidden not in nh, forbidden
