@@ -104,3 +104,29 @@ def test_resolve_category_handles_unknown_slug_without_khac():
     assert restored_books.resolve_category("ghi-chep-bat-tu-moi") == "Tứ Trụ — Bát Tự"
     assert restored_books.resolve_category("chu-dich-giai-ma") == "Chu Dịch — Dự Đoán"
     assert restored_books.resolve_category("chuyen-de-chua-gan-nhan") == "Chuyên Đề"
+
+
+def test_markdown_to_safe_pdf_html_strips_html_comments():
+    md = (
+        "# Tiêu đề\n\n"
+        "<!-- page 1 --> <!-- trang trống -->\n"
+        "Đoạn một.\n"
+        "<!-- ghi chú\nnhiều dòng --> Đoạn sau đóng.\n"
+        "<!-- page 2 --> > Trích dẫn sau chú thích\n"
+        "<!-- page 3 --> - Mục danh sách\n"
+        "<!-- page 4 --> * Mục sao\n"
+        "Đoạn giữ <!-- chưa đóng\nPhần bị cắt"
+    )
+    html_out = restored_books._markdown_to_safe_pdf_html("Sách thử", "Phụ đề", md)
+    assert "<!--" not in html_out
+    assert "&lt;!--" not in html_out
+    assert "page 1" not in html_out
+    assert "trang trống" not in html_out
+    assert "nhiều dòng" not in html_out
+    assert "Phần bị cắt" not in html_out
+    assert "Đoạn một." in html_out
+    assert "Đoạn sau đóng." in html_out
+    assert "<blockquote>Trích dẫn sau chú thích</blockquote>" in html_out
+    assert "<li>Mục danh sách</li>" in html_out
+    assert "<li>Mục sao</li>" in html_out
+    assert "Đoạn giữ" in html_out

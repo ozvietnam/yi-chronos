@@ -164,6 +164,45 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b6_pdf.is_file() and b6_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b6_pdf.read_bytes()) == b6_man["pdf_bytes"]
 
+    # Kiểm riêng ấn phẩm thứ 7 (Nguyệt Ba Đỗng Trung Ký — Khâm Định Tứ Khố Toàn Thư)
+    b7 = BOOKS_ROOT / "nhan-tuong-nguyet-ba-dong-trung-ky-pd"
+    b7_man = json.loads((b7 / "manifest.json").read_text(encoding="utf-8"))
+    b7_idx = json.loads((b7 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b7_md = (b7 / "content.md").read_text(encoding="utf-8")
+    assert b7_man["public_domain"] is True
+    assert b7_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert len(b7_man["sources_http_200"]) == 3
+    assert b7_idx["schema"] == "strata12-v1"
+    assert b7_idx["monograph_count"] == 10
+    assert len(b7_idx["monographs"]) == 10
+    assert len({m["slug"] for m in b7_idx["monographs"]}) == 10
+    assert "không bằng một tấc tâm" in b7_md.lower()
+    assert b7_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 10
+    _walk(b7_idx, path="nhan-tuong-nguyet-ba-dong-trung-ky-pd")
+    b7_pdf = ROOT / b7_man["published_pdf"]
+    assert b7_pdf.is_file() and b7_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b7_pdf.read_bytes()) == b7_man["pdf_bytes"]
+
+    # Kiểm riêng ấn phẩm khoa học thứ 8 (Charles Darwin 1872 / Gutenberg #1227)
+    b8 = BOOKS_ROOT / "nhan-tuong-darwin-bieu-cam-1872-pd"
+    b8_man = json.loads((b8 / "manifest.json").read_text(encoding="utf-8"))
+    b8_idx = json.loads((b8 / "index_12_tang.json").read_text(encoding="utf-8"))
+    b8_md = (b8 / "content.md").read_text(encoding="utf-8")
+    assert b8_man["public_domain"] is True
+    assert b8_man["source_license_spdx"] == "PUBLIC-DOMAIN"
+    assert b8_man["language_orig"] == "en"
+    assert b8_idx["schema"] == "strata12-v1"
+    assert b8_idx["monograph_count"] == 10
+    assert len(b8_idx["monographs"]) == 10
+    assert len({m["slug"] for m in b8_idx["monographs"]}) == 10
+    assert "cả đứa trẻ đang khóc lẫn người đang cười" in b8_md.lower()
+    assert "kafir" not in b8_md.lower() and "hindoo" not in b8_md.lower()
+    assert b8_md.count("**Dẫn đọc & Dịch ý tiếng Việt:**") == 10
+    _walk(b8_idx, path="nhan-tuong-darwin-bieu-cam-1872-pd")
+    b8_pdf = ROOT / b8_man["published_pdf"]
+    assert b8_pdf.is_file() and b8_pdf.read_bytes()[:5] == b"%PDF-"
+    assert len(b8_pdf.read_bytes()) == b8_man["pdf_bytes"]
+
 
 def test_bon_svg_giai_phau_hop_le_va_sach_tim_ai():
     expected = (

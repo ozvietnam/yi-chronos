@@ -1,0 +1,212 @@
+<script setup>
+import { computed, ref } from "vue";
+
+// Bảng đối chiếu tương tác Đông – Tây giữa cổ thư Nhân Tướng (phạm vi công cộng)
+// và các công trình khoa học biểu cảm – sinh trắc nền tảng trước năm 1912.
+// Thuần đọc trong bộ nhớ: không lưu trữ, không gửi mạng, không phán định mệnh.
+
+const BRIDGES = [
+  {
+    id: "fold",
+    short: "Rãnh mũi–má",
+    eastSource: "Tâm Tướng Thiên · Thần Tướng Toàn Biên",
+    eastQuote: "“Lòng người kín đáo khó đo qua vẻ mặt tĩnh.”",
+    eastView: "Cổ thư đã sớm cảnh báo một nét mặt trầm lặng hay một nếp da cố định vẫn có thể che hai động cơ hoàn toàn ngược nhau.",
+    westSource: "Charles Darwin (1872 · Ch.VI)",
+    westQuote: "“Rãnh mũi–má hiện rõ cả khi trẻ khóc lẫn khi người cười.”",
+    westView: "Quan sát giải phẫu xác nhận cùng một đường rãnh trên má sinh ra từ co cơ khi khóc và khi cười — không thể gán nhãn vận mệnh duy nhất.",
+    action: "Đọc biểu cảm trong bối cảnh câu chuyện và cả khuôn mặt, không bao giờ soi riêng một nếp nhăn tĩnh.",
+  },
+  {
+    id: "gaze",
+    short: "Ánh mắt & Cau mày",
+    eastSource: "Băng Giám (ch.1) · Nguyệt Ba Đỗng Trung Ký",
+    eastQuote: "“Bảy tấc gương mặt không bằng một tấc tấm lòng.”",
+    eastView: "Đặt sự sáng rõ của ánh mắt và bản lĩnh hành vi lên trên đường nét tĩnh; người chăm rèn nội tâm vượt ngoài khuôn đoán cũ.",
+    westSource: "Charles Darwin (1872 · Ch.IX)",
+    westQuote: "“Con người ở mọi nền văn hóa đều nhíu mày khi đang suy tư.”",
+    westView: "Cau mày thường là phản ứng tập trung gỡ việc khó chứ không phải tức giận; Darwin còn tự nhận câu hỏi khảo sát của mình chưa thật chuẩn.",
+    action: "Trước khi tự nhận xét ánh mắt mệt hay căng, hãy kiểm tra giấc ngủ đêm qua và cho mắt nghỉ 2 phút.",
+  },
+  {
+    id: "voice",
+    short: "Thanh âm & Hơi thở",
+    eastSource: "Băng Giám (ch.6) · Nguyệt Ba Đỗng Trung Ký",
+    eastQuote: "“Lời nói là tiếng của tâm; tâm tĩnh thì lời cô đọng.”",
+    eastView: "Nghe đồng thời lực phát (Thanh), độ thu gọn (Âm) và nhịp hơi liền mạch thay vì phán xét giọng cao hay trầm bẩm sinh.",
+    westSource: "Charles Darwin (1872 · Ch.VIII & X)",
+    westQuote: "“Tiếng cười bắt đầu bằng một nhịp hít sâu qua cơ hoành.”",
+    westView: "Cả niềm vui lẫn cơn nóng giận đều biến đổi trực tiếp nhịp thở và độ phập phồng lồng ngực — chứng tỏ hơi thở là chìa khóa điều tiết cảm xúc.",
+    action: "Giữ lưng thẳng, thở ra chậm 2 nhịp trước khi cất lời để giọng nói tròn chữ và bình tĩnh hơn.",
+  },
+  {
+    id: "hand",
+    short: "Chỉ tay & Hoa tay",
+    eastSource: "Tuân Tử · Phi Tướng Thiên · Nhân Luân Phú",
+    eastQuote: "“Hình tướng không thắng được tâm; hành vi mới là gốc.”",
+    eastView: "Khẳng định mọi dấu hiệu khớp tay hay hình dáng bẩm sinh chỉ đứng sau trí tuệ, kỷ luật và cách đối nhân xử thế thực tế.",
+    westSource: "Francis Galton (1892 · N = 5.000 ngón)",
+    westQuote: "“Không tìm thấy dấu hiệu tính khí hay năng lực trong hoa tay.”",
+    westView: "Thống kê ba họ vân Núi (6,5%), Móc (67,5%), Xoáy (26,0%) chỉ mô tả hình thái da ngón tay — bác bỏ mọi suy diễn tính cách hay số phận.",
+    action: "Ghi nhận 3 hành vi nhất quán của chính mình tuần này thay vì lo lắng về đường chỉ tay hay số lượng hoa tay.",
+  },
+];
+
+const selectedId = ref("fold");
+const active = computed(
+  () => BRIDGES.find((b) => b.id === selectedId.value) || BRIDGES[0],
+);
+</script>
+
+<template>
+  <section class="ewb-card" role="region" aria-label="Đối chiếu Đông Tây giữa cổ thư và khoa học biểu cảm">
+    <div class="ewb-header">
+      <div class="ewb-title-row">
+        <svg class="ewb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="8" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="16" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <h4 class="ewb-title">Đối chiếu Đông – Tây: Cổ thư gặp Khoa học</h4>
+      </div>
+      <div class="ewb-tabs" role="group" aria-label="Chọn cặp đối chiếu">
+        <button
+          v-for="item in BRIDGES"
+          :key="item.id"
+          type="button"
+          class="ewb-tab"
+          :class="{ 'is-active': selectedId === item.id }"
+          :aria-pressed="selectedId === item.id"
+          @click="selectedId = item.id"
+        >
+          {{ item.short }}
+        </button>
+      </div>
+    </div>
+
+    <div class="ewb-grid">
+      <article class="ewb-col ewb-east">
+        <span class="ewb-badge">Á Đông · {{ active.eastSource }}</span>
+        <p class="ewb-quote">{{ active.eastQuote }}</p>
+        <p class="ewb-body">{{ active.eastView }}</p>
+      </article>
+      <article class="ewb-col ewb-west">
+        <span class="ewb-badge ewb-badge-west">Thực chứng · {{ active.westSource }}</span>
+        <p class="ewb-quote">{{ active.westQuote }}</p>
+        <p class="ewb-body">{{ active.westView }}</p>
+      </article>
+    </div>
+
+    <p class="ewb-action">
+      <strong>Tự quán sát hôm nay:</strong> {{ active.action }}
+    </p>
+  </section>
+</template>
+
+<style scoped>
+.ewb-card {
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ewb-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ewb-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ewb-icon {
+  color: var(--read-han, #e8be5a);
+  flex-shrink: 0;
+}
+.ewb-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--read-heading, #f3e6c8);
+}
+.ewb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ewb-tab {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.ewb-tab:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 2px;
+}
+.ewb-tab.is-active {
+  border-color: var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.12));
+  color: var(--read-heading, #f3e6c8);
+  font-weight: 600;
+}
+.ewb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+@media (max-width: 640px) {
+  .ewb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.ewb-col {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-bg-soft, #16110d);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ewb-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--read-han, #e8be5a);
+}
+.ewb-badge-west {
+  color: var(--read-jade, #6fa388);
+}
+.ewb-quote {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.42;
+  font-style: italic;
+  color: var(--read-heading, #f3e6c8);
+}
+.ewb-body {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.46;
+  color: var(--read-text-soft, #e0d2bc);
+}
+.ewb-action {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.1));
+  font-size: 0.77rem;
+  line-height: 1.42;
+  color: var(--read-text, #f0e6d5);
+}
+.ewb-action strong {
+  color: var(--read-heading, #f3e6c8);
+}
+</style>

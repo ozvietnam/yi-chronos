@@ -10,5 +10,6 @@
   "extractor": "lop_chu",
   "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
   "paradigm": "Khảo lục cổ văn Quyển 4 Toàn Thư (Chiếu Đởm Kinh 18 Phi Tinh + Nhập Cốt Tiên Kinh) kèm đối chiếu trực giao thống kê — không tiên tri cứng.",
-  "bytes_utf8": 63606
+  "bytes_utf8": 63606,
+  "published_pdf": "data/published/chieu-dom-nhap-cot-q4-v1.0.pdf"
 }

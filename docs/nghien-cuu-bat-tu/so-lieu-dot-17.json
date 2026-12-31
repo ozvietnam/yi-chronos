@@ -1,0 +1,272 @@
+{
+  "dot": 17,
+  "scope": "Tỷ lệ nền 3 mục đích Tết (354 ngày 2027 & 3.653 ngày 2020–2029) và bất đối xứng/đụng độ hướng Hỷ–Tài–Hạc",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn40_purposes_2027": {
+    "start_date": "2027-02-06",
+    "n_days": 354,
+    "purposes": {
+      "xuat_hanh": {
+        "label_vi": "Xuất hành đầu xuân",
+        "tier_counts": {
+          "binh_hoa": 81,
+          "can_nhac": 133,
+          "rat_thuan": 92,
+          "thuan": 48
+        },
+        "tier_pcts": {
+          "binh_hoa": 22.88,
+          "can_nhac": 37.57,
+          "rat_thuan": 25.99,
+          "thuan": 13.56
+        },
+        "label_counts": {
+          "Bình hòa": 81,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 133,
+          "Rất thuận (tham khảo)": 92,
+          "Thuận lợi (tham khảo)": 48
+        },
+        "score_min": -7,
+        "score_max": 5,
+        "score_mean": 0.3588,
+        "clean_hd_rat_thuan_count": 58,
+        "clean_hd_rat_thuan_pct": 16.38,
+        "rat_thuan_pct": 25.99
+      },
+      "khai_truong": {
+        "label_vi": "Khai trương đầu năm",
+        "tier_counts": {
+          "binh_hoa": 98,
+          "can_nhac": 133,
+          "rat_thuan": 79,
+          "thuan": 44
+        },
+        "tier_pcts": {
+          "binh_hoa": 27.68,
+          "can_nhac": 37.57,
+          "rat_thuan": 22.32,
+          "thuan": 12.43
+        },
+        "label_counts": {
+          "Bình hòa": 98,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 133,
+          "Rất thuận (tham khảo)": 79,
+          "Thuận lợi (tham khảo)": 44
+        },
+        "score_min": -7,
+        "score_max": 5,
+        "score_mean": 0.0367,
+        "clean_hd_rat_thuan_count": 53,
+        "clean_hd_rat_thuan_pct": 14.97,
+        "rat_thuan_pct": 22.32
+      },
+      "mo_hang": {
+        "label_vi": "Mở hàng lấy vía",
+        "tier_counts": {
+          "binh_hoa": 84,
+          "can_nhac": 133,
+          "rat_thuan": 74,
+          "thuan": 63
+        },
+        "tier_pcts": {
+          "binh_hoa": 23.73,
+          "can_nhac": 37.57,
+          "rat_thuan": 20.9,
+          "thuan": 17.8
+        },
+        "label_counts": {
+          "Bình hòa": 84,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 133,
+          "Rất thuận (tham khảo)": 74,
+          "Thuận lợi (tham khảo)": 63
+        },
+        "score_min": -7,
+        "score_max": 5,
+        "score_mean": 0.1836,
+        "clean_hd_rat_thuan_count": 52,
+        "clean_hd_rat_thuan_pct": 14.69,
+        "rat_thuan_pct": 20.9
+      }
+    },
+    "tier_agree_all3_count": 291,
+    "tier_agree_all3_pct": 82.2,
+    "tier_agree_khai_truong_mo_hang_count": 321,
+    "tier_agree_khai_truong_mo_hang_pct": 90.68
+  },
+  "tn40_purposes_10y": {
+    "start_date": "2020-01-01",
+    "n_days": 3653,
+    "purposes": {
+      "xuat_hanh": {
+        "label_vi": "Xuất hành đầu xuân",
+        "tier_counts": {
+          "binh_hoa": 816,
+          "can_nhac": 1386,
+          "rat_thuan": 871,
+          "thuan": 580
+        },
+        "tier_pcts": {
+          "binh_hoa": 22.34,
+          "can_nhac": 37.94,
+          "rat_thuan": 23.84,
+          "thuan": 15.88
+        },
+        "label_counts": {
+          "Bình hòa": 816,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 1386,
+          "Rất thuận (tham khảo)": 871,
+          "Thuận lợi (tham khảo)": 580
+        },
+        "score_min": -8,
+        "score_max": 5,
+        "score_mean": 0.334,
+        "clean_hd_rat_thuan_count": 619,
+        "clean_hd_rat_thuan_pct": 16.94,
+        "rat_thuan_pct": 23.84
+      },
+      "khai_truong": {
+        "label_vi": "Khai trương đầu năm",
+        "tier_counts": {
+          "binh_hoa": 984,
+          "can_nhac": 1386,
+          "rat_thuan": 730,
+          "thuan": 553
+        },
+        "tier_pcts": {
+          "binh_hoa": 26.94,
+          "can_nhac": 37.94,
+          "rat_thuan": 19.98,
+          "thuan": 15.14
+        },
+        "label_counts": {
+          "Bình hòa": 984,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 1386,
+          "Rất thuận (tham khảo)": 730,
+          "Thuận lợi (tham khảo)": 553
+        },
+        "score_min": -8,
+        "score_max": 5,
+        "score_mean": 0.0022,
+        "clean_hd_rat_thuan_count": 518,
+        "clean_hd_rat_thuan_pct": 14.18,
+        "rat_thuan_pct": 19.98
+      },
+      "mo_hang": {
+        "label_vi": "Mở hàng lấy vía",
+        "tier_counts": {
+          "binh_hoa": 926,
+          "can_nhac": 1386,
+          "rat_thuan": 716,
+          "thuan": 625
+        },
+        "tier_pcts": {
+          "binh_hoa": 25.35,
+          "can_nhac": 37.94,
+          "rat_thuan": 19.6,
+          "thuan": 17.11
+        },
+        "label_counts": {
+          "Bình hòa": 926,
+          "Nên cân nhắc / ưu tiên gọn nhẹ": 1386,
+          "Rất thuận (tham khảo)": 716,
+          "Thuận lợi (tham khảo)": 625
+        },
+        "score_min": -8,
+        "score_max": 5,
+        "score_mean": 0.1686,
+        "clean_hd_rat_thuan_count": 506,
+        "clean_hd_rat_thuan_pct": 13.85,
+        "rat_thuan_pct": 19.6
+      }
+    },
+    "tier_agree_all3_count": 2968,
+    "tier_agree_all3_pct": 81.25,
+    "tier_agree_khai_truong_mo_hang_count": 3277,
+    "tier_agree_khai_truong_mo_hang_pct": 89.71
+  },
+  "tn41_directions_60d": {
+    "start_date": "2027-02-06",
+    "n_days": 60,
+    "hy_than_counts": {
+      "Chính Nam": 12,
+      "Tây Bắc": 12,
+      "Tây Nam": 12,
+      "Đông Bắc": 12,
+      "Đông Nam": 12
+    },
+    "tai_than_counts": {
+      "Chính Bắc": 6,
+      "Chính Nam": 6,
+      "Chính Tây": 6,
+      "Chính Đông": 12,
+      "Tây Bắc": 6,
+      "Tây Nam": 12,
+      "Đông Nam": 12
+    },
+    "hac_than_counts": {
+      "Chính Bắc": 5,
+      "Chính Nam": 5,
+      "Chính Tây": 5,
+      "Chính Đông": 5,
+      "Tây Bắc": 6,
+      "Tây Nam": 6,
+      "Tại Thiên (lên trời)": 16,
+      "Đông Bắc": 6,
+      "Đông Nam": 6
+    },
+    "hac_in_heaven_days": 16,
+    "hac_in_heaven_pct": 26.67,
+    "overlap_hy_days": 7,
+    "overlap_hy_pct": 11.67,
+    "overlap_tai_days": 8,
+    "overlap_tai_pct": 13.33,
+    "overlap_any_days": 14,
+    "overlap_any_pct": 23.33,
+    "overlap_both_same_days": 1,
+    "overlap_note_present_days": 14,
+    "overlap_note_present_pct": 23.33
+  },
+  "tn41_directions_2027": {
+    "start_date": "2027-02-06",
+    "n_days": 354,
+    "hy_than_counts": {
+      "Chính Nam": 71,
+      "Tây Bắc": 70,
+      "Tây Nam": 71,
+      "Đông Bắc": 71,
+      "Đông Nam": 71
+    },
+    "tai_than_counts": {
+      "Chính Bắc": 36,
+      "Chính Nam": 36,
+      "Chính Tây": 35,
+      "Chính Đông": 72,
+      "Tây Bắc": 35,
+      "Tây Nam": 70,
+      "Đông Nam": 70
+    },
+    "hac_than_counts": {
+      "Chính Bắc": 30,
+      "Chính Nam": 30,
+      "Chính Tây": 30,
+      "Chính Đông": 29,
+      "Tây Bắc": 36,
+      "Tây Nam": 36,
+      "Tại Thiên (lên trời)": 96,
+      "Đông Bắc": 31,
+      "Đông Nam": 36
+    },
+    "hac_in_heaven_days": 96,
+    "hac_in_heaven_pct": 27.12,
+    "overlap_hy_days": 41,
+    "overlap_hy_pct": 11.58,
+    "overlap_tai_days": 48,
+    "overlap_tai_pct": 13.56,
+    "overlap_any_days": 83,
+    "overlap_any_pct": 23.45,
+    "overlap_both_same_days": 6,
+    "overlap_note_present_days": 83,
+    "overlap_note_present_pct": 23.45
+  }
+}

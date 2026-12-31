@@ -506,6 +506,101 @@ def _build_full_year_2027_part8_section() -> list[str]:
     return lines
 
 
+def _build_empirical_part9_section() -> list[str]:
+    d14 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-14.json").read_text(encoding="utf-8"))
+    d15 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-15.json").read_text(encoding="utf-8"))
+    d16 = json.loads((ROOT / "docs/nghien-cuu-bat-tu/so-lieu-dot-16.json").read_text(encoding="utf-8"))
+    t34 = d14["tn34_true_solar_2027"]
+    t35 = d14["tn35_doi_gio_1943_1975"]
+    t36 = d15["tn36_lap_xuan_51y"]
+    t37 = d15["tn37_four_seasons_kepler"]
+    t38 = d16["tn38_base_rates_151y"]
+    t39 = d16["tn39_independence_tests"]
+    cmp27 = t38["compare_2027_vs_151y"]
+
+    def _vn_f(v: float, nd: int = 2) -> str:
+        return f"{v:.{nd}f}".replace(".", ",")
+
+    def _vn_signed(v: int) -> str:
+        return f"+{v}" if v > 0 else str(v)
+
+    lines = [
+        "## Phần 9 — Giờ Mặt Trời Thật 6 Mốc Dịp Tết 2027, Đổi Giờ 1943–1975 & Nền Trạch Nhật 151 Năm",
+        "",
+        "### 9.1. Giờ Mặt Trời thật tại 6 mốc kinh độ Việt Nam năm 2027",
+        "",
+        f"Năm 2027 (**{_vn_int(t34['total_minutes'])} phút**), Phương trình thời gian dao động từ "
+        f"**{_vn_f(t34['eot_repo_min'])} phút** ({t34['eot_repo_min_date']}) đến "
+        f"**+{_vn_f(t34['eot_repo_max'])} phút** ({t34['eot_repo_max_date']}); riêng đúng ngày "
+        f"**Lập Xuân 04/02/2027** là **{_vn_f(t34['eot_lap_xuan_2027_min'])} phút** và "
+        f"**Mùng 1 Tết 06/02/2027** là **{_vn_f(t34['eot_tet_2027_min'])} phút**. "
+        "Nhờ độ lệch âm đầu tháng 2, cả 6/6 mốc Việt Nam đều **giữ nguyên giờ Thìn** lúc giao Lập Xuân 2027:",
+        "",
+        "| Địa danh | Kinh độ (°E) | Biên độ cả năm (phút) | Đổi Chi giờ (%) | Lập Xuân 08:45:59 → Mặt Trời thật | Lệch Mùng 1 Tết |",
+        "|---|---:|---:|---:|---|---:|",
+    ]
+    for s in t34["sites"]:
+        lines.append(
+            f"| {s['label']} | {_vn_f(s['longitude_e'])} | "
+            f"{_vn_signed(s['total_offset_min_min'])}..{_vn_signed(s['total_offset_min_max'])} | "
+            f"{_vn_pct(s['chi_hour_flip_pct'])} | {s['lap_xuan_2027_tst']} ({s['lap_xuan_2027_chi_tst']}) | "
+            f"{_vn_signed(s['tet_2027_offset_min'])} phút |"
+        )
+
+    lines.extend([
+        "",
+        "### 9.2. Chu kỳ 51 kỳ Lập Xuân (2000–2050) & 4 mùa thiên văn Kepler",
+        "",
+        f"Trong **{t36['n_years']} năm (2000–2050)**, có **{t36['lap_xuan_before_tet_count']}/{t36['n_years']} "
+        f"({_vn_pct(t36['lap_xuan_before_tet_pct'])})** năm Lập Xuân đến trước Tết, "
+        f"**{t36['lap_xuan_same_day_tet_count']}/{t36['n_years']}** năm trùng đúng ngày Tết, và "
+        f"**{t36['lap_xuan_after_tet_count']}/{t36['n_years']} ({_vn_pct(t36['lap_xuan_after_tet_pct'])})** "
+        "năm đến sau Tết. Khi đổi sang Giờ Mặt Trời thật, **Điện Biên** lật Chi giờ Lập Xuân "
+        f"**{next(x for x in t36['sites'] if x['key'] == 'dien_bien')['chi_flip_count']}/51 "
+        f"({_vn_pct(next(x for x in t36['sites'] if x['key'] == 'dien_bien')['chi_flip_pct'])})** năm, "
+        "còn **Đà Nẵng** là **0/51 (0,00%)**. Trên **50 chu kỳ mùa trọn (2000–2049)**, mùa Hạ dài "
+        f"**{_vn_f(t37['seasons']['ha']['mean_days'], 4)} ngày** so với mùa Đông "
+        f"**{_vn_f(t37['seasons']['dong']['mean_days'], 4)} ngày** "
+        f"(chênh **+{_vn_f(t37['summer_minus_winter_days'], 4)} ngày**, tức "
+        f"**+{_vn_pct(t37['summer_longer_than_winter_pct'])}**; năm nhiệt đới trung bình "
+        f"**{_vn_f(t37['mean_tropical_year_days'], 4)} ngày**).",
+        "",
+        "### 9.3. Lưu ý đổi giờ lịch sử Việt Nam 1943–1975",
+        "",
+        f"Trên **{_vn_int(t35['n_days'])} ngày (1943–1975)**, đồng hồ pháp định miền Nam chạy sớm +1 hoặc +2 giờ "
+        f"tới **{_vn_int(t35['nam']['affected_days'])} ngày ({_vn_pct(t35['nam']['affected_pct'])})** "
+        f"(quên lùi làm lệch **{_vn_pct(t35['nam']['expected_chi_hour_flip_pct_if_ignored'])}** khung giờ), "
+        f"miền Bắc **{_vn_int(t35['bac']['affected_days'])} ngày ({_vn_pct(t35['bac']['affected_pct'])})** "
+        f"(lệch **{_vn_pct(t35['bac']['expected_chi_hour_flip_pct_if_ignored'])}** khung giờ). "
+        f"Có **{_vn_int(t35['north_south_differ_days'])} ngày ({_vn_pct(t35['north_south_differ_pct'])})** "
+        "hai miền dùng múi giờ khác nhau và "
+        f"**{_vn_int(t35['nam']['tzdb_vs_book_differ_days'])} ngày ({_vn_pct(t35['nam']['tzdb_vs_book_differ_pct'])})** "
+        "ở miền Nam sổ múi giờ quốc tế khác bảng sách cổ — vì vậy người sinh 1943–1975 cần chọn đúng tỉnh sinh Bắc hay Nam.",
+        "",
+        "### 9.4. Đối chiếu năm Đinh Mùi 2027 với nền Trạch Nhật 151 năm (55.152 ngày)",
+        "",
+        f"Quét trọn **1900–2050 ({_vn_int(t38['n_days'])} ngày)** cho thấy năm Đinh Mùi 2027 hoàn toàn bình thường, "
+        "không hề hiếm ngày lành: Hoàng Đạo "
+        f"**{_vn_pct(t38['hoang_dao_pct'])}** vs 2027 **{_vn_pct(cmp27['hoang_dao_2027_pct'])}** "
+        f"(z = +{_vn_f(cmp27['hoang_dao_z'], 3)}), có cờ kỵ "
+        f"**{_vn_pct(t38['flagged_any_pct'])}** vs 2027 **{_vn_pct(cmp27['flagged_2027_pct'])}** "
+        f"(z = {_vn_f(cmp27['flagged_z'], 3)}), Hoàng Đạo sạch cờ "
+        f"**{_vn_pct(t38['clean_hoang_dao_pct'])}** vs 2027 **{_vn_pct(cmp27['clean_hd_2027_pct'])}** "
+        f"(z = {_vn_f(cmp27['clean_hd_z'], 3)}). Điểm tổng hợp trung bình 151 năm là "
+        f"**{_vn_f(t38['summary_score_mean'], 4)}** và nhãn *Thuận lợi (tham khảo)* chỉ chiếm "
+        f"**{_vn_pct(round(100.0 * t38['summary_label_counts']['Thuận lợi (tham khảo)'] / t38['n_days'], 2))}**. "
+        "Ba vòng lịch độc lập rõ rệt: Hoàng Đạo với cờ kỵ "
+        f"(χ² = {_vn_f(t39['hoang_dao_vs_flagged_ky']['chi2_df1'], 3)}, có cờ "
+        f"{_vn_pct(t39['hoang_dao_vs_flagged_ky']['flagged_rate_on_hoang_dao_pct'])} vs "
+        f"{_vn_pct(t39['hoang_dao_vs_flagged_ky']['flagged_rate_on_hac_dao_pct'])}), "
+        f"với 28 Tú (χ² = {_vn_f(t39['hoang_dao_vs_28tu_cat']['chi2_df1'], 3)}) và "
+        f"với 12 Trực (χ² = {_vn_f(t39['hoang_dao_vs_12_truc']['chi2_df11'], 2)}) — "
+        "do hai vòng tất định mod 12 / mod 28 lệch pha đều.",
+        "",
+    ])
+    return lines
+
+
 def main() -> int:
     base, appendix = _split_base_and_appendix()
     full_parts = [base, ""]
@@ -515,6 +610,7 @@ def main() -> int:
     full_parts.extend(_build_ky_mon_da_ty_section())
     full_parts.extend(_build_2027_empirical_part7_section())
     full_parts.extend(_build_full_year_2027_part8_section())
+    full_parts.extend(_build_empirical_part9_section())
     if appendix:
         full_parts.extend([appendix, ""])
     content = "\n".join(full_parts).strip() + "\n"
@@ -524,7 +620,7 @@ def main() -> int:
     manifest = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))
     manifest["bytes_utf8"] = byte_size
     manifest["bookflow_stage"] = (
-        "6/6 (Cẩm nang 30 ngày Giêng 2027 + 60/60 tuổi xông đất + 8 Cung Phi + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân/Phi Tinh/Thần Số + Phần 8 Toàn cảnh 354 ngày Đinh Mùi 2027 + PDF v1.0 A4)"
+        "6/6 (Cẩm nang 30 ngày Giêng 2027 + 60/60 tuổi xông đất + 8 Cung Phi + Phần 6 Kỳ Môn & Dạ Tý + Phần 7 Lập Xuân/Phi Tinh/Thần Số + Phần 8 Toàn cảnh 354 ngày + Phần 9 Giờ Mặt Trời thật/Đổi giờ 1943–1975/Nền 151 năm + PDF v1.0 A4)"
     )
     manifest["published_pdf"] = "data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf"
     OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

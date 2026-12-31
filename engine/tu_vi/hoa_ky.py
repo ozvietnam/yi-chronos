@@ -14,16 +14,9 @@ CHO_SANG = {"Thái Dương": ("Dần", "Mão", "Thìn", "Tỵ", "Ngọ"), "Thái
 
 def _muc(sao: str, chi: str) -> str | None:
     """Độ sáng theo «Toàn Thư» quyển 2 (ưu tiên hình vẽ, bổ sung 7 ô hình trống từ lời quyển 2)."""
-    from .mieu_vuong_ham import _CHI_MA, _load_hinh, muc_theo_sach
+    from .mieu_vuong_ham import muc_toan_thu_co_bu
 
-    val = muc_theo_sach(sao, chi, "toan_thu")
-    if val is not None:
-        return val
-    chi_ma = _CHI_MA.get(chi, chi)
-    for row in (_load_hinh().get("loi_quyen_2") or {}).get("bu") or []:
-        if row.get("sao") == sao and row.get("chi") == chi_ma:
-            return row.get("muc")
-    return None
+    return muc_toan_thu_co_bu(sao, chi)
 
 
 def hanh_menh_tu_la(la_so_input: dict) -> str | None:

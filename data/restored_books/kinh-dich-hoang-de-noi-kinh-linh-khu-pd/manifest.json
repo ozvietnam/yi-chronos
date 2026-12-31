@@ -1,0 +1,22 @@
+{
+  "book_id": "kinh-dich-hoang-de-noi-kinh-linh-khu-pd",
+  "title_vi": "Hoàng Đế Nội Kinh Linh Khu — Khâm Định Tứ Khố Toàn Thư (Trọn 12 Quyển · 81 Thiên)",
+  "title_orig": "欽定四庫全書靈樞經 (宋史崧音釋 · 卷一至十二 · 八十一篇)",
+  "author": "Hoàng Đế · Kỳ Bá · Sử Tung (Tống, 1155) hiệu đính và âm thích",
+  "school": "dong_y_van_khi",
+  "subject_id": "kinh_dich",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E9%9D%88%E6%A8%9E%E7%B6%93_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 73498,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng học thuật đầy đủ từ Nguyên Tự (mã 11688505) đến trọn 12 quyển (81 thiên, mã 265333–265346) bộ Khâm Định Tứ Khố Toàn Thư Linh Khu Kinh bản Sử Tung hiệu đính năm Thiệu Hưng Ất Hợi 1155: Cửu Châm, Ngũ Du Lục Hợp, 12 Kinh Mạch và 15 Biệt Lạc, Ngũ Thập Doanh 16 trượng 2 thước / 810 trượng, Cốt Độ, Tứ Hải, Bản Thần, Âm Dương Nhị Thập Ngũ Nhân, Ngũ Sắc Minh Đường, Cửu Cung Bát Phong Thái Nhất và Từ điển 4 cột; giữ nguyên nhận xét văn bản về việc Quyển 10 khắc trùng số hiệu Đệ Lục Thập Lục cho Thiên 65 và Thiên 66."
+}
