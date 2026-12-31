@@ -57,7 +57,7 @@ Phần Quyển 3 (*Luận số thập tứ thiên*) là **đóng góp phương p
 
 | Tầng con số | Tên gọi nguyên bản | Số phổ minh họa | Bản chất và ứng dụng |
 | --- | --- | --- | --- |
-| Tầng 1 | **Bản số** | **2 phổ** | Con số tự thân tồn tại trong *Hà Đồ – Lạc Thư* từ 1 đến 9 (*lấy bản số cư bản vị*) |
+| Tầng 1 | **Bản số** | **2 phổ** | Mười số toàn vẹn của Trời Đất từ 1 đến 10 (*Thiên Địa chi thập toàn số*, đồng thời ứng các vị *Hà Đồ – Lạc Thư* lấy bản số cư bản vị) |
 | Tầng 2 | **Dụng số** | **3 phổ** | Con số được đưa vào vận hành khi biến hóa tượng quẻ và âm dương |
 | Tầng 3 | **Thiết số** | **7 phổ** | Con số được *giả lập* hoặc *thiết kế* để phục vụ thao tác tính toán chiêm bốc |
 
@@ -99,7 +99,7 @@ Trình Đại Xương mổ xẻ trọn vẹn câu kinh *Thiên nhất Địa nh�
 
 # Quyển 7: Phản biện phép chia cỏ thi của Khổng Dĩnh Đạt (5.452 chữ)
 
-Mở đầu Quyển 7 là đồ hình rất sắc bén mang tiêu đề **Khổng Dĩnh Đạt điệp đồ**, kèm lời tuyên bố thẳng thắn: *phép điệp của Khổng không khớp với Dịch, nay dùng thuyết ông vẽ thành đồ là để chỉ rõ chỗ làm sai Dịch*. Tiếp đó là bảy tiết phân tích chi tiết từng động tác bốc phệ:
+Mở đầu Quyển 7 là đồ hình rất sắc bén mang tiêu đề **Khổng Dĩnh Đạt điệp đồ**, kèm lời tuyên bố thẳng thắn: *phép điệp của Khổng không khớp với Dịch, nay dùng thuyết ông vẽ thành đồ là để chỉ rõ chỗ làm sai Dịch*. Tiếp đó là **14 tiết** đánh số chi tiết từng động tác bốc phệ (bảy tiết đầu phân tích cốt lõi *Đại diễn – quy kỳ – lặc*, bảy tiết sau bàn *ngũ tuế tái nhuận*, *tam đại điệp*, *chuẩn sách họa hào*, *tứ doanh nhi thành Dịch*, *thập hữu bát biến*, phản biện cách hiểu *quải lặc* của Khổng Dĩnh Đạt và dẫn phép điệp của **Tất Trung Hòa** do **Lưu Vũ Tích** truyền):
 - **Tiết 1:** *Đại diễn chi số ngũ thập, kỳ dụng tứ thập hữu cửu, phân nhi vi nhị* (chia đôi 49 cọng cỏ).
 - **Tiết 2:** *Quải nhất dĩ tượng tam* (gài 1 cọng tượng Tam tài).
 - **Tiết 3:** *Điệp chi dĩ tứ dĩ tượng tứ thời* (đếm bốn một tượng bốn mùa).
@@ -114,9 +114,9 @@ Mở đầu Quyển 7 là đồ hình rất sắc bén mang tiêu đề **Khổn
 Quyển cuối cùng (*Luận quái*) mang dấu ấn rõ nhất của cuộc phục dựng gian nan từ *Vĩnh Lạc Đại Điển*: trên nguyên mục **26 thiên**, phần lớn đã thất lạc, **chỉ còn sót đúng 6 thiên** (thiên 1, 2, 20, 24, 25 và 26). Ban biên soạn *Tứ Khố* còn cẩn thận kéo thiên 20 (bị đóng nhầm ra sau thiên 24) về đúng vị trí cũ.
 
 Nội dung tiêu biểu ngay ở các thiên đầu tiên gồm:
-- **Thiên 1 — Trùng quái phi Văn Vương** (*Không phải Văn Vương mới trùng quái*): Trình Đại Xương phản bác trực diện câu nói của **Dương Hùng** (*Dương Tử Vân nói Phục Hy vẽ 8 quẻ, Văn Vương mới chồng thành 64*). Bằng chứng lấy thẳng từ *Hệ Từ*: việc làm *chày cối* (*chữ cữu*) và *văn tự khế ước* (*thư khế*) vốn mô phỏng hai quẻ **Ích** và **Quải** — mà cả *Ích* lẫn *Quải* đều là **quẻ 6 vạch**. Nếu đợi tới Văn Vương mới chồng quẻ thì trước nhà Chu chẳng lẽ không có chày cối và khế ước sao.
+- **Thiên 1 — Trùng quái phi Văn Vương** (*Không phải Văn Vương mới trùng quái*): Trình Đại Xương phản bác trực diện câu nói của **Dương Hùng** (*Dương Tử Vân nói Phục Hy vẽ 8 quẻ, Văn Vương mới chồng thành 64*). Bằng chứng lấy thẳng từ *Hệ Từ*: việc làm *chày cối* (*chử cữu*) và *văn tự khế ước* (*thư khế*) vốn mô phỏng hai quẻ **Ích** và **Quải** — mà cả *Ích* lẫn *Quải* đều là **quẻ 6 vạch**. Nếu đợi tới Văn Vương mới chồng quẻ thì trước nhà Chu chẳng lẽ không có chày cối và khế ước sao.
 - **Thiên 2 — Thiết quái chiêm quái chi biệt:** Tách biệt rành mạch giữa **việc đặt lập quẻ** (*thiết quái*) và **việc chiêm đoán quẻ** (*chiêm quái*).
-- **Các thiên còn sót lại phía sau:** Phản biện cách xếp quẻ theo số đồng loại khác với **Trịnh Huyền** và **Thiệu Ung** (*Thiệu Trịnh dị đồng*), và chỉ ra điểm bất nhất khi họ dựa vào **chi quái** (*biến quẻ*) mà lại không dùng đúng phép chi quái (*Thiệu Trịnh bản chi quái nhi bất dụng chi quái*).
+- **Mục Biện nghi cuối quyển** (*Thiệu Trịnh Phục Cấu sinh quái*): Phản biện cách xếp quẻ theo số đồng loại khác với **Trịnh Phu** (*Trịnh thị Phu*, đời Tống — không phải *Trịnh Huyền* Đông Hán) và **Thiệu Ung** (*Thiệu Trịnh dị đồng*), chỉ ra điểm bất nhất khi họ dựa vào **chi quái** (*biến quẻ*) mà lại không dùng đúng phép chi quái (*Thiệu Trịnh bản chi quái nhi bất dụng chi quái*).
 
 ---
 
@@ -139,7 +139,7 @@ Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trích thẳng 
 | Khổng Dĩnh Đạt điệp đồ | Quyển 7 | Vẽ đồ giải phép bốc của họ Khổng để chỉ rõ chỗ sai Dịch | Tiết 7 khen Trương Tải – Trình Di đính chính lỗi *lặc* và *sách* |
 | Quy kỳ và Lặc | Quyển 7 | Phần số lẻ dư ra (*quy kỳ*) và thao tác kẹp kẽ ngón (*lặc*) | Chống sai lầm đời Đường nhầm *lặc* thành que *sách* |
 | Trùng quái phi Văn Vương | Quyển 8 | Bác Dương Hùng bằng chứng cứ quẻ Ích – Quải ở *Hệ Từ* | Khẳng định quẻ 6 vạch đã có trước đời Chu |
-| Thiết quái và Chiêm quái | Quyển 8 | Tách việc thiết lập hệ thống quẻ khỏi thao tác chiêm đoán | Làm sáng sủa cuộc tranh luận với Trịnh Huyền – Thiệu Ung |
+| Thiết quái và Chiêm quái | Quyển 8 | Tách việc thiết lập hệ thống quẻ khỏi thao tác chiêm đoán | Làm sáng sủa cuộc tranh luận với Trịnh Phu và Thiệu Ung (đời Tống) |
 | Khuyết thiên Quyển 8 | Đề mục Quyển 8 | Trên 26 thiên *Luận quái* gốc chỉ còn sót 6 thiên (1, 2, 20, 24, 25, 26) | Thiên 20 từng đặt nhầm sau thiên 24 đã được *Tứ Khố* hiệu chính |
 
 ---
@@ -158,10 +158,10 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 4 | 8.543 chữ | 441 dòng | *Luận Nhất* (7 thiên — *Tứ Khố* hiệu bổ tổng mục) và *Luận Nhị* (5 thiên); *Vương Bật thuyết hư nhất* |
 | Quyển 5 | 9.272 chữ | 467 dòng | *Thái Cực sinh Lưỡng Nghi* (7 thiên), *Nhất phi số*, *Dịch thư vô Thái Cực*, bác Lưu Mục và *7–8–9–6 phi Tứ tượng* |
 | Quyển 6 | 3.637 chữ | 206 dòng | *Thiên Địa chi số ngũ thập hữu ngũ* (cầu nối 55 sang 50/49) |
-| Quyển 7 | 5.452 chữ | 286 dòng | *Khổng Dĩnh Đạt điệp đồ*, 7 tiết *Đại Diễn* – *quy kỳ* – *lặc*, khen Trương Tải và Trình Di |
+| Quyển 7 | 5.452 chữ | 286 dòng | *Khổng Dĩnh Đạt điệp đồ*, **14 tiết** (*Đại Diễn* – *quy kỳ* – *lặc*, *Tất Trung Hòa*), khen Trương Tải và Trình Di |
 | Quyển 8 | 4.964 chữ | 277 dòng | *Luận quái 26 thiên* (chỉ còn sót 6 thiên: 1, 2, 20, 24, 25, 26); *Trùng quái phi Văn Vương*, *Thiệu Trịnh dị đồng* |
 | **Tổng cộng** | **49.866 chữ** | **2.630 dòng** | Trọn bộ 8 quyển và Đề yếu bản Văn Uyên Các |
 
 # Đánh giá biện chứng và giá trị tra cứu
 
-Điều quý giá nhất ở *Dịch Nguyên* không phải là mọi giả thuyết của Trình Đại Xương đều trở thành chân lý tuyệt đối, mà là **kỷ luật tư duy phân tách rạch ròi ba tầng số** (*Bản số – Dụng số – Thiết số*) **và bản lĩnh dám nghi ngờ uy quyền** (*Dương Hùng, Khổng Dĩnh Đạt, Lưu Mục, Trịnh Huyền, Thiệu Ung*) bằng chứng cứ trích ngay từ văn bản gốc *Hệ Từ*. Đặt tác phẩm lên kệ *Kinh Dịch & Triết học* giúp bạn đọc cân bằng giữa *Tượng số* và *Biện chứng*.
+Điều quý giá nhất ở *Dịch Nguyên* không phải là mọi giả thuyết của Trình Đại Xương đều trở thành chân lý tuyệt đối, mà là **kỷ luật tư duy phân tách rạch ròi ba tầng số** (*Bản số – Dụng số – Thiết số*) **và bản lĩnh dám nghi ngờ uy quyền** (*Dương Hùng, Khổng Dĩnh Đạt, Lưu Mục, Trịnh Huyền, Trịnh Phu, Thiệu Ung*) bằng chứng cứ trích ngay từ văn bản gốc *Hệ Từ*. Đặt tác phẩm lên kệ *Kinh Dịch & Triết học* giúp bạn đọc cân bằng giữa *Tượng số* và *Biện chứng*.

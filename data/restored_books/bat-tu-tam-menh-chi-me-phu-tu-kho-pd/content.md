@@ -4,7 +4,7 @@
 Tam Mệnh Chỉ Mê Phú là bản cổ phú mệnh lý đặc sắc đời Tống, được ban biên soạn *Tứ Khố Toàn Thư* **tập lục trọn vẹn từ** *Vĩnh Lạc Đại Điển* để đưa vào *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thuật số loại, Mệnh thư Tướng thư chi thuộc. Toàn văn gồm **15.741 chữ Hán thuộc dải chuẩn** (sau khi loại dòng điều hướng đầu tệp, thanh điều hướng và dòng bản quyền cuối trang), gồm **429 dòng** sau khi lược bỏ dòng trống.
 
 Trong bản cũ từng lưu hành, sách mang tên **Nhạc Kha** đời Tống bổ chú. Tuy nhiên, bài *Đề yếu* (tháng 9 năm Càn Long thứ 46, **1781**) khảo chứng cực kỳ chặt chẽ:
-- Nhạc Kha viết hàng loạt sách lớn như *Cửu Kinh Tam Truyện Duyên Cách Lệ*, *Quý Đan Lục*, *Trình Sử*, *Kim Đà Túy Biên*, *Bảo Chân Trai Pháp Thư Tán*, *Ngọc Chử Tập*, song **không hề thấy sách này**, và *Tống sử · Nghệ văn chí* cũng không chép.
+- Nhạc Kha viết hàng loạt sách lớn như *Cửu Kinh Tam Truyện Duyên Cách Lệ*, *Quý Đàm Lục*, *Trình Sử*, *Kim Đà Túy Biên*, *Bảo Chân Trai Pháp Thư Tán*, *Ngọc Chử Tập*, song **không hề thấy sách này**, và *Tống sử · Nghệ văn chí* cũng không chép.
 - Trong *Trình Sử* chỉ có một điều Nhạc Kha luận lộc mệnh của Hàn Thác Trụ và Viên Thiều cùng ông thầy mù Dương Trường, nên hậu thế có thể dựa vào đó để gán tên (*thác danh*). Vì vậy *Tứ Khố* **lược bỏ tên Nhạc Kha**, chỉ giữ danh tác phẩm là vô danh đời Tống (bởi các sách mệnh từ Nguyên–Minh trở lại đều dẫn đúng nguyên văn).
 
 # Hai điểm mạnh và một giới hạn do Tứ Khố Đề yếu chỉ rõ
@@ -86,7 +86,7 @@ Ghi nhận phân biệt rạch ròi giữa *Tý – Dần vô thổ* (tầm thư
 Phần giữa bài phú hệ thống hóa các **trục thời gian** và **điểm nguy cơ** khi xét lưu niên – đại vận:
 - **Tam chủ và Tứ trụ:** *Biệt sinh suy ư Tam chủ, định căn bản ư Tứ trụ* — kết hợp **Tam chủ** (*Niên, Nguyệt, Nhật/Nạp âm* theo cổ pháp) với **Tứ trụ** (*Năm, Tháng, Ngày, Giờ*) để định gốc thọ yểu.
 - **Nhóm sát tinh xung kích:** Phối hợp kiểm tra *Âm thác Dương sai*, *Thiên la Địa võng*, *Thiên xung Địa kích*, *Phục ngâm – Phản ngâm*, *Lục hại – Tứ sát*, *Ngũ quỷ – Tam hình*.
-- **Phân biệt Âm nhận và Dương nhận:** Sách tách bạch công năng của **Âm nhận** (*thường liên quan trở ngại hôn nhân*) với **Dương nhận** (*đại diện sát khí binh đao, xung đột*).
+- **Phân biệt Âm nhận và Dương nhận:** Sách tách bạch công năng của **Âm nhận** (*sát phương chồng — nguyên văn phòng phu chi sát*) với **Dương nhận** (*đại diện sát khí binh đao, xung đột*).
 - **Chuyển vận hung thành cát hay cát thành hung:** Lưu ý câu châm ngôn sâu sắc: *Tưởng mừng chưa mừng ấy là phước của nghênh vận; tưởng qua chưa qua ấy là lộc của vị giao*; lúc vừa chạm đất *Mộc dục* có khi gặp phúc bất ngờ, còn mới bước vào *Trường sinh* lại lắm lo âu gian truân. Đó là cái nhìn **động và thận trọng** tránh phán sớm theo tên gọi cứng.
 
 ---
@@ -98,7 +98,7 @@ Những dòng kết thúc (dòng 400–429) chuyển từ cách cục sang **kh�
 - **Tướng tinh:** Dẫn lời *Viên Thiên Cang* và *Lan Đài phú* luận *Tướng tinh* văn võ đều hay, lộc trọng quyền cao (lại dẫn *Lạc Lục Tử*: *Sùng là bảo, Kỳ là quý, Tướng tinh phò đức Thiên Ất gia lâm*).
 - **Khí chất con người theo Ngũ hành:**
 - **Hỏa thịnh:** Văn chương minh mẫn (nhưng phải xét mùa — ví như *Ất Tỵ* lâm quan, *Mậu Ngọ* thịnh viêm: thu đông tác đức cát, xuân hạ tác hình hung).
-- **Kim nhiều:** Uy vũ cương liệt (ví như người sinh *Giáp Ngọ* nạp âm Sa Trung Kim cứng rắn mạnh mẽ).
+- **Kim nhiều:** Uy vũ cương liệt (ví như người sinh *Giáp Ngọ* nạp âm *Sa Thạch chi Kim* cứng rắn mạnh mẽ).
 - **Mộc thịnh:** Khiêm nhường, giàu lòng trắc ẩn (tính ôn nhu đủ nhân, nhưng lâm đất tử tuyệt thì hóa hung).
 - **Thủy nhiều:** Thông minh, cơ xảo, linh hoạt quyền biến (lắm tài trí song quá thịnh dễ trôi dạt chìm nổi).
 - **Thổ trọng:** Vốn là chúa quần luân, dầy nặng chở muôn vật (*Khôn hậu tải vật*), đắc thời sinh vượng chủ đại quý, tử tuyệt chủ bần.
@@ -118,18 +118,18 @@ Một giá trị phụ nhưng **cực kỳ đồ sộ** của *Tam Mệnh Chỉ 
 | --- | --- | --- |
 | Thẩm Chi (đời Đường) | 33 lượt | Dẫn nhiều câu quyết thực chiến về *Củng ấn*, *Củng khố*, *Ngũ hành vô xung* |
 | *Thái Chân ca* | 24 lượt | Luận khí hít thở Âm Dương, *bát tự định bình sinh*, Hà Lạc tiêu trưởng |
-| *Lạc Lục Tử* | 21 lượt | Đối chiếu khái niệm *Sùng bảo, Kỳ quý*, Tướng tinh, Lộc mã |
-| *Tạo Vi phú* | 20 lượt | Giải nghĩa Lưỡng nghi, Nhị diệu, Tam nguyên, Ngũ hành sinh khắc |
+| *Lạc Lục Tử* | 22 lượt | Đối chiếu khái niệm *Sùng bảo, Kỳ quý*, Tướng tinh, Lộc mã |
+| *Tạo Vi phú* | 21 lượt | Giải nghĩa Lưỡng nghi, Nhị diệu, Tam nguyên, Ngũ hành sinh khắc |
 | Viên Thiên Cang | 19 lượt | Biện luận Tướng tinh văn võ, phú quý cân bằng |
 | *Quỷ Cốc Tử* | 18 lượt | Triết lý Tam tài, Ngũ hành vận hóa nhân luân |
-| *Lý Ngu ca* | 16 lượt | Quyết đoán *Giáp lộc Giáp mã*, hưu vượng Ngũ hành |
-| *Lan Đài phú* | 12 lượt | Hình tượng hóa thần sát và cách cục cao cấp |
-| *Tiêu Tức phú* | 7 lượt | Nền tảng khí hóa tiên thiên, đồng vị *Giáp lộc* |
+| *Lý Ngu ca* | 17 lượt | Quyết đoán *Giáp lộc Giáp mã*, hưu vượng Ngũ hành (thêm 1 biến thể *Lý Ngộ ca* là 18) |
+| *Lan Đài phú* | 12 lượt | Hình tượng hóa thần sát và cách cục cao cấp (thêm 2 *Lan Đài Diệu Tuyển phú* và 1 *Lan Đài Diệu Tuyển vân*) |
+| *Tiêu Tức phú* | 8 lượt | Nền tảng khí hóa tiên thiên, đồng vị *Giáp lộc* |
 | *Hỗn Nguyên phú* | 5 lượt | Khí vượng Ngũ hành tạo quý cách |
-| *Chúc Thần kinh* | 3 lượt | Bản chất Thủy sinh vạn vật, Hỏa thành vạn vật |
+| *Chúc Thần kinh* | 4 lượt | Bản chất Thủy sinh vạn vật, Hỏa thành vạn vật |
 | Lý Hư Trung | 1 lượt | Nhấn mạnh quy nạp Tam tài vào Ngũ hành |
 
-Kho trích dẫn **179 lượt từ 12 nguồn kinh điển** này biến *Tam Mệnh Chỉ Mê Phú* thành **từ điển nguồn gốc** nối liền trường phái cổ pháp *Lý Hư Trung – Lạc Lục Tử* với trường phái *Tử Bình* đời Tống–Nguyên–Minh.
+Kho trích dẫn **184 lượt khớp chính xác từ 12 nguồn kinh điển** (gộp cả 5 lượt bị ngắt dòng chú giải; nếu tính thêm 1 biến thể *Lý Ngộ ca* là 185, thêm 2 *Lan Đài Diệu Tuyển phú* là 187) này biến *Tam Mệnh Chỉ Mê Phú* thành **từ điển nguồn gốc** nối liền trường phái cổ pháp *Lý Hư Trung – Lạc Lục Tử* với trường phái *Tử Bình* đời Tống–Nguyên–Minh.
 
 ---
 
@@ -149,7 +149,7 @@ Bảng dưới đây đối chiếu 14 thuật ngữ nòng cốt trích thẳng 
 | Giáp mã | Cách cục nổi trội | Hai chi kẹp gọi Dịch mã ẩn giữa (ví dụ Hợi Mão Mùi mã ở Tỵ) | Dẫn chứng qua *Lý Ngu ca* và *Tiêu Tức phú* |
 | Củng khố | Cách cục tinh nhất | Hư củng một trong bốn mộ khố Thìn Tuất Sửu Mùi | Đặc biệt lưu ý trường hợp *Hoàn hồn chi cách* |
 | Hoàn hồn chi cách | Biến lệ *Củng khố* | Kim ấn khố Sửu vắng, gặp Canh Tý – Mậu Dần có Thổ phục sinh | Khác hẳn Tý – Dần không có Thổ phục sinh |
-| Âm nhận và Dương nhận | Hệ sát tinh | Phân biệt trở ngại hôn nhân (*Âm nhận*) với binh thương (*Dương nhận*) | Vận vào Dương nhận dễ hao tán tài vật |
+| Âm nhận và Dương nhận | Hệ sát tinh | Phân biệt sát phương chồng (*Âm nhận*) với binh thương (*Dương nhận*) | Vận vào Dương nhận dễ hao tán tài vật |
 | Nghênh vận và Vị giao | Động lực đại vận | Tưởng mừng chưa mừng, tưởng qua chưa qua tại ranh chuyển vận | Tránh phán cứng theo tên *Mộc dục* hay *Trường sinh* |
 | Tam xá | Quy túc cuối sách | Ba chốn quay về của Tam nguyên (ví dụ Giáp Tý: Hợi, Thân, Tỵ) | Đánh giá độ bền của Thổ khí và quý khí |
 | Nhất sinh chi địa | Trường sinh cuối sách | Ba trụ tháng–ngày–giờ cùng chiếm đất Trường sinh của nạp âm | Ví dụ Ất Sửu nạp âm Kim gặp đủ ba chữ Tỵ |
@@ -167,8 +167,8 @@ Toàn văn được phục dựng thành **1 quyển duy nhất** từ *Vĩnh L�
 | Đề yếu (1781) | Dòng 1–28 | Khảo chứng bác bỏ gán tên Nhạc Kha, xác nhận gốc *Vĩnh Lạc Đại Điển*, khen *Củng khố*, phê phán khóa cứng *thai nguyên* 10 tháng |
 | Mở đầu và Tam nguyên | Dòng 29–75 | *Nhất khí, Lưỡng nghi, Ngũ hành, Nhân sự, Quân thần, Phu thê, Huynh đệ, Xung Hình Phá Hại* |
 | Cách cục cát hung | Dòng 76–177 | *Tài Quan Ấn, Học đường, Tam kỳ, Thiên Ất trú dạ, Lộc Mã, Không vong, Bát bại, Dương nhận* |
-| Đỉnh cao Hư giáp – Hư củng | Dòng 178–190 | *Giáp lộc, Giáp mã, Củng khố, Củng quý, Hoàn hồn chi cách* kèm 2 mệnh lệ cụ thể |
-| Tam chủ, Hình sát, Đại vận | Dòng 191–399 | *Tam chủ Tứ trụ, Âm thác Dương sai, Thiên la Địa võng, Phục ngâm Phản ngâm, Mộc dục – Trường sinh*, *nguyệt kiến* |
+| Đỉnh cao Hư giáp – Hư củng | Dòng 178–186 | *Giáp lộc, Giáp mã, Củng khố, Củng quý, Hoàn hồn chi cách* kèm 2 mệnh lệ cụ thể |
+| Tam chủ, Hình sát, Đại vận | Dòng 187–399 | *Tài cư Bát bại, Dương nhận, Tam chủ Tứ trụ, Âm thác Dương sai, Thiên la Địa võng, Phục ngâm Phản ngâm, Mộc dục – Trường sinh*, *nguyệt kiến* |
 | Tướng tinh, Ngũ hành, Tam xá | Dòng 400–429 | *Tướng tinh, Hỏa/Kim/Mộc/Thủy/Thổ* tính tình, *Tam xá* và *Nhất sinh chi địa* |
 
 # Vị trí độc đáo trên kệ Tứ Trụ — Bát Tự
