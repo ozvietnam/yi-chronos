@@ -522,9 +522,9 @@ describe("NhanTuongPanel", () => {
     expect(sent.face.thieu_ngu).toBe(true);
     expect(sent.face.mode).toBe("svg");
 
-    // Đủ 12 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
+    // Đủ 13 liên kết tải PDF công cộng trong phần tài liệu, có mô tả ngắn sạch mã máy
     const pdfLinks = [...host.querySelectorAll(".nt-pdf-quicklinks a")];
-    expect(pdfLinks.length).toBe(12);
+    expect(pdfLinks.length).toBe(13);
     for (const a of pdfLinks) {
       expect(a.querySelector(".nt-pdf-title")?.textContent.trim().length).toBeGreaterThan(5);
       expect(a.querySelector(".nt-pdf-sub")?.textContent.trim().length).toBeGreaterThan(10);
@@ -849,6 +849,10 @@ describe("NhanTuongPanel", () => {
     expect(drawer).not.toBeNull();
     expect(drawer.open).toBe(false);
     expect(drawer.textContent).toContain("Vì sao ảnh chụp gần làm lệch tỷ lệ mũi?");
+    const fingerDrawer = host.querySelector(".nt-finger-ratio-drawer");
+    expect(fingerDrawer).not.toBeNull();
+    expect(fingerDrawer.open).toBe(false);
+    expect(fingerDrawer.textContent).toContain("84,15%");
     const submitBtn = host.querySelector('button[type="submit"].nt-btn-primary');
     expect(submitBtn.textContent.trim()).toBe("Phân tích: Hình < Khí < Thần < Tâm");
   });
