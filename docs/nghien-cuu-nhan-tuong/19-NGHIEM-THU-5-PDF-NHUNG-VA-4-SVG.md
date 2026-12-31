@@ -2,7 +2,7 @@
 
 **Cập nhật:** 31/12/2026 · **Nền tảng:** `decisions/0049` (chỉ cổ bản trước năm 1912) · `decisions/0051` (Chủ Sản Phẩm Viện Nhân Tướng Thực Chứng).
 
-## 1. Bảng 8 Pull Request đã gộp sau `#622` (mốc 48): `#632 → #642` (nâng tổng lên **56 PR** `decisions/0051`)
+## 1. Bảng 9 Pull Request đã gộp sau `#622` (mốc 48): `#632 → #644` (nâng tổng lên **57 PR** `decisions/0051`)
 
 | Đợt | PR | Mã gộp | Nội dung | Kiểm chứng |
 |---|---|---|---|---|
@@ -14,8 +14,7 @@
 | 60 | `#638` | `ad5193ad8` | Đóng trọn 3/3 P2 `#637`: ký hiệu tắt không trùng (`N/Đ/Tr/T/B`, `Gi/Ho/Tế/Hà`), viền `:focus-visible` cho bàn phím, đổi `<svg role="group">`. | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
 | 61 | `#639` | `fc0ff96e5` | Thêm `index_12_tang.json` chuẩn `strata12-v1` (10 chuyên khảo `nldt-sk-01..10`, **100% nguyên văn** từ Chinese Wikisource `rev=762464`/`762468`) cho sách #5 + khóa hồi quy. | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
 | 62 | `#642` | `8ea031f98` | Biến 3 thẻ lộ trình 7 ngày thành ô chạm đánh dấu thực hành hôm nay trong RAM tạm (`0/N → N/N`, không `localStorage`, tự reset khi đổi bản đọc). | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
-
-*(Đang chờ CI xanh trên bản đã kiểm toán `ĐẠT`: `#644` — gia cố `X-Content-Type-Options: nosniff` và `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'` cho `/api/nhan-tuong/svg/{kind}` và 3 cổng `POST`.)*
+| 63 | `#644` | `a692ec9f1` | Gia cố bảo mật: thêm `X-Content-Type-Options: nosniff` (cả 3 route `POST` + `/svg/*`) và `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'` cho `/api/nhan-tuong/svg/{kind}`. | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
 
 ## 2. Tổng kiểm kê 5/5 ấn phẩm PDF A5 nhúng sẵn (**202 trang · 4.748.161 B · 65 chuyên khảo `index_12_tang.json`**)
 
@@ -30,4 +29,4 @@
 ## 3. Ghi chú kỹ thuật phát hiện & xử lý
 - Cả 4 sơ đồ giải phẫu SVG (`tam-dinh-ngu-quan.svg`, `thap-hinh-khi-than-tam.svg`, `long-ban-tay-cheiro.svg`, `ba-ho-van-tay-galton.svg`) đã được kiểm trực tiếp bằng ảnh render WeasyPrint: **0 tràn viền, 0 chồng chữ, 0 màu tím AI, 0 mã máy nội bộ**.
 - Toàn bộ 5/5 sách đều khớp byte-for-byte với `data/published/` qua `tests/test_unified_library_catalog.py` và tự động đóng gói vào Docker bằng quy tắc `nhan-tuong-*.pdf` (không còn trễ khởi động nguội WeasyPrint cho sách #5).
-- Lượt triển khai máy chủ thật `kinhdich.online` tiếp theo sẽ đồng bộ gói `#632 → #642` (cùng `#644` sau khi gộp) để thay nốt chữ `A/L/W` trên `/api/nhan-tuong/meta` và phục vụ trực tiếp bản PDF nhúng 34 trang cho *Nhân Luân Đại Thống Phú*.
+- Lượt triển khai máy chủ thật `kinhdich.online` tiếp theo sẽ đồng bộ trọn gói `#632 → #644` để thay nốt chữ `A/L/W` trên `/api/nhan-tuong/meta`, phục vụ trực tiếp bản PDF nhúng 34 trang cho *Nhân Luân Đại Thống Phú*, và bật tiêu đề bảo mật `nosniff` + `CSP` trên `/api/nhan-tuong/svg/*`.
