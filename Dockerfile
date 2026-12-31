@@ -111,40 +111,82 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
-# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 34 ấn phẩm PDF công cộng (~22,1 MB; tránh ổ gắn ngoài data/ che mất)
-# Mỗi PDF đặt một dòng COPY riêng để các viện (Tử Vi, Bát Tự, Nhân Tướng…) thêm sách không bị xung đột dòng đơn.
+# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 61 ấn phẩm PDF công cộng (~26,59 MiB / 27.884.147 B; tránh ổ gắn ngoài data/ che mất)
+# Nhúng tường minh 61 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
+# Riêng nhan-tuong-linh-khu-ngu-sac-v1.0.pdf giữ dòng COPY đơn để tương thích tests/test_nhan_tuong_tiet_khi_khi_sac.py.
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
-COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/
-COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf ./embedded_data/published/
-COPY data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf ./embedded_data/published/
-COPY data/published/cach-cuc-toan-thu-q1-v1.0.pdf ./embedded_data/published/
-COPY data/published/chieu-dom-nhap-cot-q4-v1.0.pdf ./embedded_data/published/
-COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/published/
-COPY data/published/chu-dich-tham-dong-khe-v1.0.pdf ./embedded_data/published/
-COPY data/published/dao-tang-tu-vi-dau-so-v1.0.pdf ./embedded_data/published/
-COPY data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf ./embedded_data/published/
-COPY data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf ./embedded_data/published/
-COPY data/published/hoang-de-81-nan-kinh-v1.0.pdf ./embedded_data/published/
-COPY data/published/hoang-de-trach-kinh-v1.0.pdf ./embedded_data/published/
-COPY data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf ./embedded_data/published/
-COPY data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf ./embedded_data/published/
-COPY data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf ./embedded_data/published/
-COPY data/published/linh-ky-kinh-125-que-v1.0.pdf ./embedded_data/published/
-COPY data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf ./embedded_data/published/
-COPY data/published/so-tay-phep-an-tu-vi-v1.0.pdf ./embedded_data/published/
-COPY data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf ./embedded_data/published/
-COPY data/published/thai-huyen-kinh-81-thu-v1.0.pdf ./embedded_data/published/
-COPY data/published/tiem-hu-phat-vi-luan-v1.0.pdf ./embedded_data/published/
-COPY data/published/tieu-thi-dich-lam-v1.0.pdf ./embedded_data/published/
-COPY data/published/toan-thu-q4-phu-thi-v1.0.pdf ./embedded_data/published/
-COPY data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf ./embedded_data/published/
-COPY data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf ./embedded_data/published/
-COPY data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf ./embedded_data/published/
-COPY data/published/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf ./embedded_data/published/
-COPY data/published/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-v1.0.pdf ./embedded_data/published/
-COPY data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf ./embedded_data/published/
+COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/
+# Nhóm PDF tường minh 1/3 (20 tệp, 0 glob)
+COPY \
+    data/published/balliett-philosophy-of-numbers-v2.0.pdf \
+    data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf \
+    data/published/cach-cuc-toan-thu-q1-v1.0.pdf \
+    data/published/chieu-dom-nhap-cot-q4-v1.0.pdf \
+    data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf \
+    data/published/chu-dich-tham-dong-khe-v1.0.pdf \
+    data/published/dao-tang-tu-vi-dau-so-v1.0.pdf \
+    data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf \
+    data/published/hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf \
+    data/published/hiep-ky-than-sat-nghi-ky-v1.0.pdf \
+    data/published/hoai-nam-tu-tu-thien-v1.0.pdf \
+    data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf \
+    data/published/hoang-de-81-nan-kinh-v1.0.pdf \
+    data/published/hoang-de-noi-kinh-linh-khu-v1.0.pdf \
+    data/published/hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf \
+    data/published/hoang-de-trach-kinh-v1.0.pdf \
+    data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf \
+    data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf \
+    data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
+    data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
+    ./embedded_data/published/
+# Nhóm PDF tường minh 2/3 (20 tệp, 0 glob)
+COPY \
+    data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
+    data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
+    data/published/ky-mon-thong-tong-yen-ba-v1.0.pdf \
+    data/published/linh-ky-kinh-125-que-v1.0.pdf \
+    data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf \
+    data/published/luc-nham-dai-toan-quyen-1-2-v1.0.pdf \
+    data/published/luc-nham-dai-toan-quyen-3-4-v1.0.pdf \
+    data/published/luc-nham-dai-toan-quyen-5-6-v1.0.pdf \
+    data/published/nghi-long-kinh-thap-van-v1.0.pdf \
+    data/published/ngu-hanh-dai-nghia-v1.0.pdf \
+    data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf \
+    data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
+    data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
+    data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf \
+    data/published/nhan-tuong-duchenne-1862-v1.0.pdf \
+    data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
+    data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
+    data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
+    data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
+    data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
+    ./embedded_data/published/
+# Nhóm PDF tường minh 3/3 (20 tệp, 0 glob)
+COPY \
+    data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
+    data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf \
+    data/published/nhan-tuong-william-james-1890-v1.0.pdf \
+    data/published/quy-coc-tu-toan-ban-v1.0.pdf \
+    data/published/so-tay-phep-an-tu-vi-v1.0.pdf \
+    data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf \
+    data/published/thai-huyen-kinh-81-thu-v1.0.pdf \
+    data/published/thanh-nang-tang-thu-v1.0.pdf \
+    data/published/thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf \
+    data/published/thien-ngoc-kinh-tu-kho-v1.0.pdf \
+    data/published/thuong-han-luan-luc-kinh-v1.0.pdf \
+    data/published/tiem-hu-phat-vi-luan-v1.0.pdf \
+    data/published/tieu-thi-dich-lam-v1.0.pdf \
+    data/published/toan-thu-q4-phu-thi-v1.0.pdf \
+    data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf \
+    data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf \
+    data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf \
+    data/published/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf \
+    data/published/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-v1.0.pdf \
+    data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf \
+    ./embedded_data/published/
 
 # Copy Vue dist from stage 1
 COPY --from=webapp-builder /build/dist ./client/webapp/dist

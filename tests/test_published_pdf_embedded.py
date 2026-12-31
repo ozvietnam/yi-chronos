@@ -1,44 +1,67 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 38 ấn phẩm PDF công cộng (10 Nhân Tướng + 28 PDF tên tường minh) vào Docker."""
+"""Khóa nhúng đủ 61 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
 
-from engine.yi_library import restored_books
-
 _ROOT = Path(__file__).resolve().parents[1]
+
 _EXPECTED_PDFS = (
-    "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
-    "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
-    "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
-    "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
-    "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
-    "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
-    "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
-    "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
-    "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
-    "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v8.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v12.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
     "chu-dich-tham-dong-khe-v1.0.pdf",
     "dao-tang-tu-vi-dau-so-v1.0.pdf",
     "ham-long-kinh-duong-quan-tung-v1.0.pdf",
+    "hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf",
+    "hiep-ky-than-sat-nghi-ky-v1.0.pdf",
+    "hoai-nam-tu-tu-thien-v1.0.pdf",
     "hoang-cuc-kinh-the-quan-vat-v1.0.pdf",
     "hoang-de-81-nan-kinh-v1.0.pdf",
+    "hoang-de-noi-kinh-linh-khu-v1.0.pdf",
+    "hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf",
     "hoang-de-trach-kinh-v1.0.pdf",
+    "hong-pham-hoang-cuc-noi-thien-v1.0.pdf",
+    "hua-chan-quan-ngoc-hap-ky-v1.0.pdf",
     "kinh-dich-kinh-truyen-thich-tu-v1.0.pdf",
     "kinh-dich-thuyet-van-giai-tu-v1.0.pdf",
     "kinh-thi-dich-truyen-bat-cung-v1.0.pdf",
+    "ky-mon-don-giap-dien-nghia-v1.0.pdf",
+    "ky-mon-thong-tong-yen-ba-v1.0.pdf",
     "linh-ky-kinh-125-que-v1.0.pdf",
     "luc-nham-chi-nam-dai-toan-v1.0.pdf",
+    "luc-nham-dai-toan-quyen-1-2-v1.0.pdf",
+    "luc-nham-dai-toan-quyen-3-4-v1.0.pdf",
+    "luc-nham-dai-toan-quyen-5-6-v1.0.pdf",
+    "nghi-long-kinh-thap-van-v1.0.pdf",
+    "ngu-hanh-dai-nghia-v1.0.pdf",
+    "nhan-tuong-bang-giam-co-dien-v1.0.pdf",
+    "nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf",
+    "nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf",
+    "nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf",
+    "nhan-tuong-duchenne-1862-v1.0.pdf",
+    "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
+    "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
+    "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
+    "nhan-tuong-mantegazza-1890-v1.0.pdf",
+    "nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf",
+    "nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
+    "nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf",
+    "nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf",
+    "nhan-tuong-william-james-1890-v1.0.pdf",
+    "quy-coc-tu-toan-ban-v1.0.pdf",
     "so-tay-phep-an-tu-vi-v1.0.pdf",
     "thai-at-kim-kinh-thuc-kinh-v1.0.pdf",
     "thai-huyen-kinh-81-thu-v1.0.pdf",
+    "thanh-nang-tang-thu-v1.0.pdf",
+    "thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf",
+    "thien-ngoc-kinh-tu-kho-v1.0.pdf",
+    "thuong-han-luan-luc-kinh-v1.0.pdf",
     "tiem-hu-phat-vi-luan-v1.0.pdf",
     "tieu-thi-dich-lam-v1.0.pdf",
     "toan-thu-q4-phu-thi-v1.0.pdf",
@@ -51,54 +74,190 @@ _EXPECTED_PDFS = (
 )
 
 
-def test_thirty_eight_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
+def _normalize_docker_dest(dest: str) -> str:
+    """Chuẩn hóa đích COPY trong Dockerfile (bỏ './' đầu và '/' thừa)."""
+    cleaned = dest.strip()
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    while "//" in cleaned:
+        cleaned = cleaned.replace("//", "/")
+    return cleaned.rstrip("/")
+
+
+def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
+    """Đọc mọi tệp PDF từ lệnh COPY vào embedded_data/published (hỗ trợ đa dòng \\).
+
+    Gia cố theo kiểm toán #901:
+    - Bỏ qua dòng comment ``#`` ngay cả khi nằm giữa khối ``COPY \\``.
+    - Không phân biệt hoa/thường với từ khoá ``COPY``.
+    - Chuẩn hóa đường dẫn đích (bỏ ``./`` đầu và ``/`` thừa).
+    - Hỗ trợ cả cú pháp JSON exec ``COPY [...]`` nếu chạm ``data/published/``.
+    - Chặn ký tự đại diện (``*``, ``?``, ``[``) trên mọi nguồn ``data/published/``.
+    """
+    logical_lines: list[str] = []
+    buf = ""
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.endswith("\\"):
+            buf += stripped[:-1] + " "
+        else:
+            buf += stripped
+            logical_lines.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        logical_lines.append(buf.strip())
+
+    found: list[str] = []
+    for line in logical_lines:
+        parts = line.split(None, 1)
+        if len(parts) < 2 or parts[0].upper() != "COPY":
+            continue
+        rest = parts[1].strip()
+        # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=...
+        tokens: list[str]
+        if rest.startswith("["):
+            parsed = json.loads(rest)
+            assert isinstance(parsed, list) and len(parsed) >= 2, line
+            tokens = [str(x) for x in parsed]
+        else:
+            raw_tokens = rest.split()
+            tokens = [t for t in raw_tokens if not t.startswith("--")]
+        if len(tokens) < 2:
+            continue
+        sources = tokens[:-1]
+        dest_norm = _normalize_docker_dest(tokens[-1])
+        for src in sources:
+            src_norm = _normalize_docker_dest(src)
+            if src_norm.startswith("data/published"):
+                assert "*" not in src and "?" not in src and "[" not in src, src
+                if dest_norm == "embedded_data/published":
+                    found.append(src_norm.removeprefix("data/published/"))
+    return found
+
+
+def _count_stage2_layers(dockerfile: str) -> int:
+    stage = 0
+    layers = 0
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        kw = stripped.split(None, 1)[0].upper()
+        if kw == "FROM":
+            stage += 1
+        elif stage >= 2 and kw in {"COPY", "RUN", "ADD"}:
+            layers += 1
+    return layers
+
+
+def test_extract_embedded_pdf_copies_edge_cases() -> None:
+    sample = "\n".join(
+        [
+            "FROM node:20-alpine AS builder",
+            "RUN echo build",
+            "FROM python:3.14-slim AS runtime",
+            "copy \\",
+            "  # comment xen giữa dòng",
+            "  data/published/a.pdf \\",
+            "  ./data/published/b.pdf \\",
+            "  embedded_data/published//",
+            'COPY ["data/published/c.pdf", "./embedded_data/published"]',
+            "COPY data/published/d.pdf ./embedded_data/other/",
+        ]
+    )
+    assert _extract_embedded_pdf_copies(sample) == ["a.pdf", "b.pdf", "c.pdf"]
+    assert _count_stage2_layers(sample) == 3
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/published/")
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/other/")
+
+
+def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 38
+    assert len(_EXPECTED_PDFS) == 61
+    # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
+    assert "nhan-tuong-*.pdf" not in dockerfile
+    assert "nhan-tuong-*.pdf" not in dockerignore
+    copied = _extract_embedded_pdf_copies(dockerfile)
+    assert len(copied) == len(set(copied)) == len(_EXPECTED_PDFS), len(copied)
+    assert set(copied) == set(_EXPECTED_PDFS)
+    # Khóa dư địa layer Stage 2 xa trần 127 layer của Docker overlay2
+    assert _count_stage2_layers(dockerfile) <= 50
+    pd_map: dict[str, tuple[bool, str | None]] = {}
+    for mp in (_ROOT / "data/restored_books").glob("*/manifest.json"):
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        pub_pdf = m.get("published_pdf")
+        if isinstance(pub_pdf, str):
+            pd_map[Path(pub_pdf).name] = (m.get("public_domain") is True, m.get("source_license_spdx"))
     for name in _EXPECTED_PDFS:
         pdf_path = _ROOT / "data/published" / name
         assert pdf_path.is_file(), name
         assert pdf_path.read_bytes()[:5] == b"%PDF-", name
-    for name in _EXPECTED_PDFS[10:]:
+        assert pd_map.get(name) == (True, "PUBLIC-DOMAIN"), (name, pd_map.get(name))
         assert f"!data/published/{name}" in dockerignore, name
-        assert f"COPY data/published/{name} ./embedded_data/published/" in dockerfile, name
-    assert "COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/" in dockerfile
-    assert "!data/published/nhan-tuong-*.pdf" in dockerignore
+    assert "COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/" in dockerfile
     assert "- 'data/published/**'" not in deploy_yml
 
 
 def test_render_published_pdf_prefers_embedded_and_blocks_traversal_and_non_pd(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    book_dir = tmp_path / "embedded_data/restored_books/demo-pd"
-    book_dir.mkdir(parents=True)
-    (book_dir / "content.md").write_text("# Demo", encoding="utf-8")
-    (book_dir / "manifest.json").write_text(
-        '{"public_domain": true, "source_license_spdx": "PUBLIC-DOMAIN", '
-        '"published_pdf": "data/published/demo.pdf"}',
+    from engine.yi_library import restored_books
+
+    lib = tmp_path / "restored_books"
+    pub = tmp_path / "data" / "published"
+    emb = tmp_path / "embedded_data" / "published"
+    pub.mkdir(parents=True)
+    emb.mkdir(parents=True)
+    (lib / "pd-book").mkdir(parents=True)
+    (lib / "pd-book" / "content.md").write_text("# Sách PD", encoding="utf-8")
+    (lib / "pd-book" / "manifest.json").write_text(
+        json.dumps(
+            {
+                "public_domain": True,
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "published_pdf": "data/published/pd-book.pdf",
+            }
+        ),
         encoding="utf-8",
     )
-    emb_pub = tmp_path / "embedded_data/published"
-    mnt_pub = tmp_path / "data/published"
-    emb_pub.mkdir(parents=True)
-    mnt_pub.mkdir(parents=True)
-    (emb_pub / "demo.pdf").write_bytes(b"%PDF-1.7 embedded-fresh")
-    (mnt_pub / "demo.pdf").write_bytes(b"%PDF-1.7 stale-mount")
+    (emb / "pd-book.pdf").write_bytes(b"%PDF-1.7-EMB")
+    (pub / "pd-book.pdf").write_bytes(b"%PDF-1.7-DATA")
 
     monkeypatch.setattr(restored_books, "_PROJECT_ROOT", tmp_path)
-    out = restored_books.render_restored_book_pdf("demo-pd")
-    assert out is not None
-    pdf_bytes, filename = out
-    assert pdf_bytes == b"%PDF-1.7 embedded-fresh"
-    assert filename == "yi-chronos-demo-pd.pdf"
+    monkeypatch.setattr(restored_books, "_resolve_library_root", lambda: lib)
+    data, fname = restored_books.render_restored_book_pdf("pd-book")
+    assert data == b"%PDF-1.7-EMB"
+    assert fname == "yi-chronos-pd-book.pdf"
 
-    non_pd = tmp_path / "embedded_data/restored_books/demo-nonpd"
-    non_pd.mkdir(parents=True)
-    (non_pd / "content.md").write_text("# Lock", encoding="utf-8")
-    (non_pd / "manifest.json").write_text(
-        '{"public_domain": false, "published_pdf": "data/published/demo.pdf"}',
+    # Non-PD book must still raise PermissionError
+    (lib / "locked-book").mkdir(parents=True)
+    (lib / "locked-book" / "content.md").write_text("# Locked", encoding="utf-8")
+    (lib / "locked-book" / "manifest.json").write_text(
+        json.dumps({"public_domain": False, "published_pdf": "data/published/pd-book.pdf"}),
         encoding="utf-8",
     )
     with pytest.raises(PermissionError):
-        restored_books.render_restored_book_pdf("demo-nonpd")
+        restored_books.render_restored_book_pdf("locked-book")
+
+    # Path traversal in published_pdf must be ignored and fall back to safe render
+    (lib / "trav-book").mkdir(parents=True)
+    (lib / "trav-book" / "content.md").write_text("# Safe", encoding="utf-8")
+    (lib / "trav-book" / "manifest.json").write_text(
+        json.dumps(
+            {
+                "public_domain": True,
+                "source_license_spdx": "PUBLIC-DOMAIN",
+                "published_pdf": "data/published/../secret.pdf",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "data" / "secret.pdf").write_bytes(b"%PDF-1.7-SECRET")
+    out, _ = restored_books.render_restored_book_pdf("trav-book")
+    assert out.startswith(b"%PDF-") and out != b"%PDF-1.7-SECRET"

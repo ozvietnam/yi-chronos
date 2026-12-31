@@ -50,7 +50,10 @@ def test_redrawn_and_extracted_images_block_traversal(tmp_path: Path) -> None:
     escape_link = book_dir / "escape.png"
     escape_link.symlink_to(secret)
 
-    with patch.object(main_mod, "REDRAWN_ROOT", redrawn_root):
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch.object(main_mod, "REDRAWN_ROOT", redrawn_root),
+    ):
         res_ok = client.get("/api/yi-publishing/redrawn/sample-book/p0001-r1-v01.png")
         assert res_ok.status_code == 200
         assert res_ok.headers.get("x-content-type-options") == "nosniff"
@@ -71,7 +74,10 @@ def test_redrawn_and_extracted_images_block_traversal(tmp_path: Path) -> None:
     (img_dir / "escape.jpg").symlink_to(secret)
     (img_dir / "ok.jpg").write_bytes(b"\xff\xd8\xff\xe0")
 
-    with patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root):
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root),
+    ):
         res_img_ok = client.get("/api/yi-publishing/images/sample-book/ok.jpg")
         assert res_img_ok.status_code == 200
         assert res_img_ok.headers.get("x-content-type-options") == "nosniff"
@@ -108,6 +114,7 @@ def test_cover_endpoints_block_traversal_and_escape(tmp_path: Path) -> None:
     )
 
     with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
         patch.object(main_mod, "PUBLISHING_PROJECT_ROOT", proj_root),
         patch.object(main_mod, "COVERS_ROOT", covers_root),
         patch.object(main_mod, "UPLOAD_TEMP_ROOT", upload_root),
@@ -147,7 +154,10 @@ def test_public_and_publishing_endpoints_mask_raw_exceptions(tmp_path: Path) -> 
     book_dir = mineru_root / "bad-book"
     book_dir.mkdir(parents=True)
     (book_dir / "bad_content_list_v2.json").write_text("{not-json", encoding="utf-8")
-    with patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root):
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root),
+    ):
         res_pages = client.get("/api/yi-publishing/books/bad-book/pages")
         assert res_pages.json()["status"] == "error"
         assert "Expecting property name" not in res_pages.json()["message"]
@@ -231,7 +241,10 @@ def test_page_image_blocks_cached_png_symlink_and_middle_json_escape(tmp_path: P
     (page_images / "p0001.png").symlink_to(secret)
     (ocr_dir / "b1_middle.json").symlink_to(secret)
 
-    with patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root):
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root),
+    ):
         res = client.get("/api/yi-publishing/pages/b1/1/image")
         assert "EXT_SECRET_CONTENT" not in res.text
         assert res.json().get("status") == "error"
@@ -314,3 +327,36 @@ def test_main_uses_portable_project_root_and_hides_pdf_abs_paths(tmp_path: Path)
         r_patch = client.patch("/api/yi-publishing/books/demo", json={"title_vi": "X"})
         assert r_patch.status_code == 400
         assert "INTERNAL_VAL_SECRET" not in r_patch.json()["detail"]
+
+
+def test_yi_publishing_internal_get_routes_require_owner() -> None:
+    """Phiếu [YICHRONOS-306-P2-01]: 13 tuyến GET xưởng biên tập nội bộ bắt buộc require_owner."""
+    owner_only_gets = (
+        "/api/yi-publishing/books",
+        "/api/yi-publishing/books/tuvidauso-zh/pages",
+        "/api/yi-publishing/pages/tuvidauso-zh/1",
+        "/api/yi-publishing/pages/tuvidauso-zh/1/image",
+        "/api/yi-publishing/images/tuvidauso-zh/a.png",
+        "/api/yi-publishing/redrawn/tuvidauso-zh/a.png",
+        "/api/yi-publishing/regions/tuvidauso-zh/1/r1/redrawn",
+        "/api/yi-publishing/translator/status",
+        "/api/yi-publishing/uploads/t1/cover",
+        "/api/yi-publishing/books/tuvidauso-zh/cover",
+        "/api/yi-publishing/books/tuvidauso-zh/plan",
+        "/api/yi-publishing/jobs",
+        "/api/yi-publishing/jobs/j1",
+    )
+    for path in owner_only_gets:
+        resp = client.get(path)
+        assert resp.status_code in (401, 403), f"{path} leaked with HTTP {resp.status_code}"
+
+    # Các tuyến từ điển / phú công khai vẫn hoạt động khi chưa đăng nhập
+    no_raise_client = TestClient(main_mod.app, raise_server_exceptions=False)
+    for public_path in (
+        "/api/yi-publishing/wiki/lookup?zh=紫微",
+        "/api/yi-publishing/wiki/all-tuvi",
+        "/api/yi-publishing/wiki/search?q=",
+        "/api/yi-publishing/phu/phu-thai-vi",
+    ):
+        resp = no_raise_client.get(public_path)
+        assert resp.status_code not in (401, 403), f"{public_path} unexpectedly blocked ({resp.status_code})"

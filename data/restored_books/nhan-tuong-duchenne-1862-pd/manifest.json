@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-duchenne-1862-pd",
+  "title_vi": "Cơ chế Biểu cảm (Duchenne, 1862)",
+  "title_orig": "Mécanisme de la physionomie humaine (Paris, 1862)",
+  "author": "G.-B. Duchenne de Boulogne (1806–1875) · Paris 1862 · Internet Archive",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "fr",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-duchenne-1862-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/b2491941x_0001",
+    "https://archive.org/download/b2491941x_0001/b2491941x_0001_djvu.txt"
+  ],
+  "monograph_count": 6,
+  "total_pages": 9,
+  "pdf_pages": 9,
+  "pdf_bytes": 301549,
+  "chars": 8634
+}

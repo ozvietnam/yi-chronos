@@ -287,3 +287,50 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 ### 10.3. Ghi chú bản quyền & mở rộng kế tiếp
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean`, `0` vi phạm).
 - Đã tách dòng `Dockerfile` mỗi PDF `1` dòng `COPY` (`#783`) và gộp `Hoàng Đế Trạch Kinh` (`#787`), `Hám Long Kinh` (`#796`), `81 Nạn Kinh` (`#797`); tiếp tục hoàn tất các PDF & vá nối tiếp.
+
+---
+
+## 11. Mốc `237` PR, `79` Chuyên Khảo & `41` Ấn Phẩm PDF A4 Mới Đã Gộp (bổ sung `+28` PR `#783..#872` sau mốc `209`)
+
+> **Quy ước kiểm đếm:** `209` (Mục 10) `+ 28` PR chuỗi `yi-tu-vi` đã gộp (`#783, #787, #796, #797, #803, #808, #809, #813, #815, #817, #824, #826, #831, #834, #840, #842, #845, #847, #849, #851, #855, #856, #857, #865, #867, #871, #872, #873`; ghi chú `#810` @ `f8dcafc7` sửa lỗi `test_w14` cho `#796`/`#797`, `#843` hợp nhất vào `#832` @ `f5ab6ca9`, `#854` @ `04d781bd` & `#859` @ `73ce1d5a` vá `/ToUnicode` Pinyin cho `#842` & `#847`) `= 237` PR đã gộp; **`79`** chuyên khảo (`01..79`); **`41`** ấn phẩm PDF A4 mới (`20` từ Mục 10 — đã lên `366` trang sau khi `#856` thêm `+3` trang chuẩn hóa bìa/phân trang `+ 21` mới `255` trang = **`621` trang A4** đo live bằng PyMuPDF trên `origin/main` @ `c2f631cde`). Riêng bộ `tests/test_w*.py` khi bật `fitz` đã sạch **`67/67`** nhờ `#832` (*Hồng Phạm*), `#855` (*Tiềm Hư*), và `#856` (*Trương Quả*, *Tinh Học Đại Thành* Q1–3 & Q4–10).
+
+### 11.1. `21` ấn phẩm PDF A4 mới bổ sung (`255` trang · nâng tổng lên `41` PDF / `621` trang)
+
+| STT | Tệp PDF (`data/published/`) | Trang | Dung lượng | PR gộp |
+| ---: | --- | ---: | ---: | --- |
+| 21 | `hoang-de-trach-kinh-v1.0.pdf` | 10 | `188.595 B` | `#787` (`5783eba7`) |
+| 22 | `ham-long-kinh-duong-quan-tung-v1.0.pdf` | 10 | `190.671 B` | `#796` / `#810` (`d43eb3ca`) |
+| 23 | `hoang-de-81-nan-kinh-v1.0.pdf` | 12 | `115.009 B` | `#797` / `#810` (`0d4192b1`) |
+| 24 | `thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf` | 6 | `144.606 B` | `#808` (`d0443401`) |
+| 25 | `nghi-long-kinh-thap-van-v1.0.pdf` | 6 | `163.359 B` | `#809` (`69367c4c`) |
+| 26 | `hong-pham-hoang-cuc-noi-thien-v1.0.pdf` | 10 | `109.455 B` | `#815` / `#832` (`f5ab6ca9`) |
+| 27 | `thien-ngoc-kinh-tu-kho-v1.0.pdf` | 11 | `114.856 B` | `#817` (`baba25aa`) |
+| 28 | `ky-mon-don-giap-dien-nghia-v1.0.pdf` | 9 | `228.832 B` | `#824` (`5a1b0eea`) |
+| 29 | `thanh-nang-tang-thu-v1.0.pdf` | 18 | `209.664 B` | `#826` (`0fcfad8c`) |
+| 30 | `ngu-hanh-dai-nghia-v1.0.pdf` | 10 | `109.105 B` | `#831` (`80912c98`) |
+| 31 | `quy-coc-tu-toan-ban-v1.0.pdf` | 10 | `97.268 B` | `#834` (`d5614b58`) |
+| 32 | `hua-chan-quan-ngoc-hap-ky-v1.0.pdf` | 12 | `118.491 B` | `#842` / `#854` (`04d781bd`) |
+| 33 | `hoai-nam-tu-tu-thien-v1.0.pdf` | 12 | `119.356 B` | `#845` (`b93298e6`) |
+| 34 | `thuong-han-luan-luc-kinh-v1.0.pdf` | 10 | `110.776 B` | `#847` / `#859` (`73ce1d5a`) |
+| 35 | `ky-mon-thong-tong-yen-ba-v1.0.pdf` | 11 | `108.112 B` | `#849` (`f1bcf340`) |
+| 36 | `hoang-de-noi-kinh-linh-khu-v1.0.pdf` | 12 | `117.094 B` | `#851` (`8a215b39`) |
+| 37 | `hiep-ky-bien-phuong-ban-nguyen-v1.0.pdf` | 19 | `670.702 B` | `#857` (`a75eb270`) |
+| 38 | `hiep-ky-than-sat-nghi-ky-v1.0.pdf` | 24 | `210.081 B` | `#865` (`68de641d`) |
+| 39 | `luc-nham-dai-toan-quyen-3-4-v1.0.pdf` | 11 | `102.684 B` | `#871` (`920a9387`) |
+| 40 | `hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf` | 22 | `551.383 B` | `#873` (`b23024dc`) |
+| 41 | `luc-nham-dai-toan-quyen-5-6-v1.0.pdf` | 10 | `91.269 B` | `#872` (`c2f631cd`) |
+
+### 11.2. `7` PR hạ tầng Docker, mục lục & sửa PDF thuần Việt (`#783..#867`)
+
+- `#783` (Đợt 210 R2, `a456dbfe`): tách mỗi PDF `1` dòng `COPY` riêng trong `Dockerfile` (`24` dòng tường minh + `1` dòng glob `12` tệp = **`36` PDF duy nhất**, `23.230.941 B`).
+- `#803` (Đợt 215, `3ef902c4`): cập nhật Tổng Mục Lục mốc `209` PR, `79` chuyên khảo & `20` PDF A4 mới.
+- `#813` (Đợt 218, `c69cb6ef`): nhúng thêm `4` PDF (`#787/#789/#796/#797`) (`28` dòng tường minh + `1` dòng glob `12` tệp = **`40` PDF duy nhất**, `24.008.958 B`).
+- `#840` (Đợt 225, `39d76130`): nhúng thêm `6` PDF (`#808/#809/#815/#817/#824/#826`) (`34` dòng tường minh + `1` dòng glob `13` tệp = **`47` PDF duy nhất**, `25.537.625 B`). *(Sau đó `#814` @ `0382d7630` gỡ glob `nhan-tuong-*.pdf` lên `52/52` PDF tường minh `25.994.100 B`; `#863` @ `ddd138ba5` giữ `52/52` nâng `bat-tu` lên `v11.0`, `26.018.877 B`.)*
+- `#855` (Đợt 232, `873b39ff`): bỏ chữ Hán trên bìa *Tiềm Hư Luận* (`11` trang, `108.473 B`, `0` CJK, xanh `test_w16`).
+- `#856` (Đợt 233, `0042e569`): bìa thuần Việt, bỏ `Times New Roman` và đẩy *Tinh Học Đại Thành Q4–10* đủ `10` trang (`test_w10/w12/w13` xanh `6/6`; giảm `510.795 B` tổng 3 sách sao).
+- `#867` (Đợt 236, `b9399434`): nhúng tường minh thêm `3` PDF (`#849/#851/#857`) lên **`55/55` PDF công cộng** (`26.403.990 B = 25,18 MiB` tại `#867`; sau `#854`/`#859` trên `c2f631cde` là **`26.419.823 B = 25,20 MiB`**).
+
+### 11.3. Chốt giữ khóa & hàng đợi cuối năm
+- *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | violations=0`, `scanned=137` tại `c2f631cde`).
+- Ấn phẩm PD cuối của cụm Lục Nhâm (*Lục Nhâm Q1–2*, `#874`), chuyên khảo 80 sẵn sàng Campbell 1931 (`#878`), và bản vá 5 chữ Hán lẻ *Lục Nhâm Chỉ Nam* (`#881`) đang mở chờ kiểm toán & CI hoàn tất.
+

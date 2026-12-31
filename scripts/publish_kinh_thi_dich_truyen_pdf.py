@@ -54,7 +54,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.68em 0; }
 
 
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lstrip().lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -63,7 +63,7 @@ def _blocked_url_fetcher(url: str, *args, **kwargs):
 def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
     txt = re.sub(r"\n-{3,}\s*\n+(?=#{1,3} )", "\n\n", txt)
-    txt = txt.replace(" -> ", " → ")
+    txt = txt.replace(" <-> ", " ↔ ").replace(" -> ", " → ")
     out: list[str] = []
     for ln in txt.splitlines():
         if (
@@ -98,7 +98,7 @@ def main() -> int:
         'toc-title: "Mục lục"\n'
         "---\n\n"
         "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản phục dựng từ *Kinh Thị Dịch Truyện* thuộc "
-        "**phạm vi công cộng** (`PUBLIC-DOMAIN`, Tây Hán). Hệ thống Bát Cung 64 quẻ, Thế–Ứng và Nạp Giáp "
+        "**phạm vi công cộng** (thời Tây Hán). Hệ thống Bát Cung 64 quẻ, Thế–Ứng và Nạp Giáp "
         "của Kinh Phòng được giữ trung thực như cội nguồn cấu trúc Dịch số cổ đại phục vụ nghiên cứu học thuật.\n\n"
     )
     body = _clean_md((book_dir / "content.md").read_text(encoding="utf-8"))
@@ -126,7 +126,10 @@ def main() -> int:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', html_text)
+        head_part, sep, body_part = html_text.partition("<body")
+        if sep:
+            body_part = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', body_part)
+            html_text = head_part + sep + body_part
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML
