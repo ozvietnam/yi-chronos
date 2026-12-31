@@ -415,13 +415,21 @@ def _resolve_book_index_path(book_id: str) -> Path | None:
     return None
 
 
+@lru_cache(maxsize=24)
+def _load_book_index_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    del mtime_ns  # dùng để tự vô hiệu cache khi tệp mục lục đổi trên đĩa
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
+
+
 @router.get("/muc-luc-14-sach", dependencies=[Depends(_han_muc)])
 def nhan_tuong_muc_luc_14_sach(
+    response: Response,
     tradition: str = Query("all", pattern="^(all|dong|tay)$"),
     book_id: str | None = Query(None, max_length=80),
     keyword: str | None = Query(None, max_length=80),
 ) -> dict[str, Any]:
     """Trả mục lục các chương song ngữ từ danh sách tường minh 14 bộ sách cổ (7 Đông · 7 Tây)."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
     books_meta: list[dict[str, Any]] = []
     chapters: list[dict[str, Any]] = []
     kw = (keyword or "").strip().lower()
@@ -431,7 +439,7 @@ def nhan_tuong_muc_luc_14_sach(
         path = _resolve_book_index_path(bid)
         if path is None:
             continue
-        data = _load_pack_cached(str(path), path.stat().st_mtime_ns)
+        data = _load_book_index_cached(str(path), path.stat().st_mtime_ns)
         monos = data.get("monographs") or []
         books_meta.append(
             {

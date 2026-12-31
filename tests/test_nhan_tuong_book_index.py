@@ -36,6 +36,7 @@ def test_muc_luc_14_sach_khop_dockerignore_va_sach_thuat_ngu():
 
     resp = _client.get("/api/nhan-tuong/muc-luc-14-sach")
     assert resp.status_code == 200
+    assert resp.headers.get("x-content-type-options") == "nosniff"
     body = resp.json()
     assert body["total_books"] >= 13
     assert body["dong_books"] == 7
