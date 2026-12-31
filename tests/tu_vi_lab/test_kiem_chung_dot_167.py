@@ -38,24 +38,31 @@ def test_hoa_linh_phai_288_to_hop() -> None:
 
 
 def test_chu_de_hinh_hoc_va_set_khong_thu_tu() -> None:
+    snap = _snap()["chu_de"]
+    # Ảnh chụp lịch sử Đợt 167 ghi nhận duyệt set trực tiếp trước Đợt 170
+    assert snap["iterates_tru_chinh_directly"] is True
+    assert snap["iterates_gia_vi_directly"] is True
+
     live = k167.audit_chu_de()
-    assert live == _snap()["chu_de"]
     assert live["topic_count"] == 5
     assert live["misaligned_with_true_chom_count"] == 5
     assert live["tru_chinh_is_unordered_set"] is True
     assert live["gia_vi_is_unordered_set"] is True
-    assert live["iterates_tru_chinh_directly"] is True
-    assert live["iterates_gia_vi_directly"] is True
+    assert live["iterates_tru_chinh_directly"] is False
+    assert live["iterates_gia_vi_directly"] is False
 
 
 def test_loi_han_va_doc_sau_nen() -> None:
+    snap_lh = _snap()["loi_han"]
+    # Ảnh chụp lịch sử Đợt 167 ghi nhận lỗi ValueError trước Đợt 170
+    assert snap_lh["four_digit_birth_error"] == "ValueError: Invalid isoformat string: '1990'"
+
     lh = k167.audit_loi_han()
-    assert lh == _snap()["loi_han"]
     assert lh["ham_so_han_total_rows"] == 122
     assert lh["unique_stars"] == 43
     assert lh["nang_counts"] == {"": 77, "benh_nang": 44, "loi_che": 1}
     assert lh["self_harm_hits_count"] == 0
-    assert lh["four_digit_birth_error"] == "ValueError: Invalid isoformat string: '1990'"
+    assert lh["four_digit_birth_error"] is None
 
     ds = k167.audit_doc_sau_nen()
     assert ds == _snap()["doc_sau_nen"]
