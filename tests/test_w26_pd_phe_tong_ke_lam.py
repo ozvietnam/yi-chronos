@@ -248,7 +248,7 @@ def test_w26_domain_accuracy_and_scholarly_notes() -> None:
     tn_names = [
         tok.strip()
         for ln in tn_lines
-        for chunk in re.findall(r"\*([^*]+)\*", ln)
+        for chunk in re.findall(r"\*([^*]+)\*", ln.split(":**", 1)[1])
         for tok in chunk.split("→")
     ]
     assert len(tn_names) == 60, len(tn_names)
