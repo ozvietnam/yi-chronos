@@ -647,7 +647,7 @@ def build_html(pack: dict) -> str:
         items = buckets[b]
         cards = "".join(_render_entry_card(c, is_tv=False) for c in items)
         kh_blocks.append(
-            f'<h2 class="bucket-head" id="kh-{b}">Mục chữ {html.escape(b)} — {len(items)} chữ</h2>'
+            f'<h2 class="bucket-head" id="kh-{html.escape(b, quote=True)}">Mục chữ {html.escape(b)} — {len(items)} chữ</h2>'
             f"{cards}"
         )
 

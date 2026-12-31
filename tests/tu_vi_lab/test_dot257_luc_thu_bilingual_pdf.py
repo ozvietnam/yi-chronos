@@ -61,3 +61,19 @@ def test_luc_thu_bilingual_pdf_complete_and_clean() -> None:
     assert "https://zh.wikisource.org/wiki/說文解字" in joined
     assert "https://zh.wikisource.org/wiki/經傳釋詞" in joined
     assert "https://zh.wikisource.org/wiki/康熙字典" in joined
+
+
+def test_luc_thu_book_served_by_restored_books_api() -> None:
+    from engine.yi_library.restored_books import (
+        get_book_content,
+        list_books,
+        render_restored_book_pdf,
+    )
+
+    bid = "tu-dien-luc-thu-hu-tu-song-ngu-pd"
+    assert any(b.get("book_id") == bid for b in list_books())
+    content = get_book_content(bid)
+    assert content["status"] == "ok" and len(content["content_md"]) >= 1000
+    pdf_bytes, fname = render_restored_book_pdf(bid)
+    assert fname.endswith(".pdf")
+    assert pdf_bytes[:5] == b"%PDF-" and len(pdf_bytes) == PDF_PATH.stat().st_size
