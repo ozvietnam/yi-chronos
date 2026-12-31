@@ -146,6 +146,7 @@ it("Kỳ Môn Đàm Liên dùng hồ sơ sinh activePerson thay vì giờ hiện
     await cho();
     const call = goi.find(([u]) => u === "/api/ky-mon/personal-reading");
     expect(call[1]).toMatchObject({ year: 1988, month: 6, day: 5, hour: 23, minute: 30, timezone: "Asia/Ho_Chi_Minh" });
+    expect(host.querySelector('a[href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"]')?.textContent).toContain("Thiết Bản & Kỳ Môn Thực Chứng v1.0");
   } finally {
     vi.doUnmock("../stores/userDataStore.js");
   }

@@ -170,6 +170,11 @@ it("có liên kết PDF Tết 2027, xóa lỗi khi đổi tab và hiện thông 
       target: "_blank",
       rel: "noopener noreferrer",
     },
+    {
+      href: "/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf",
+      target: "_blank",
+      rel: "noopener noreferrer",
+    },
   ]);
 
   // Giả lập lỗi rồi đổi tab -> lỗi cũ phải biến mất
@@ -441,6 +446,7 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(note).toContain("10,00%");
   expect(note).toContain("31,37%");
   expect(note).toContain("5,75%");
+  expect(host.querySelector('a[href="/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf"]')?.textContent).toContain("Phong Thủy Thực Chứng v1.0");
   const ptNote = host.querySelector('[data-test="duong-trach-phi-tinh-base-rate"]')?.textContent || "";
   expect(ptNote).toContain("1864–2043");
   expect(ptNote).toContain("2.160 đồ bàn tháng");

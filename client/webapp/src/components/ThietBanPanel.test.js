@@ -287,4 +287,5 @@ it("Ca 304d: hiển thị nhãn Việt cho nguon_phu_mau và ghi chú chờ dị
   host.querySelector("button.tb-run-btn")?.click();
   await cho();
   expect(host.textContent).toContain("Bản dịch tiếng Việt đang chờ đối chiếu");
+  expect(host.querySelector('a[href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"]')?.textContent).toContain("Thiết Bản & Kỳ Môn Thực Chứng v1.0");
 });

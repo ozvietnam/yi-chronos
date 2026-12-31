@@ -828,6 +828,11 @@ async function runXongDat() {
           target="_blank"
           rel="noopener noreferrer"
         >PDF: Trạch Nhật &amp; Xông Đất Tết 2027</a>
+        <a
+          href="/api/library/restored-books/phong-thuy-thuc-chung-tong-hop/export-pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >PDF: Tổng tập Phong Thủy Thực Chứng v1.0 (7 tr A4)</a>
       </div>
     </div>
   </section>
