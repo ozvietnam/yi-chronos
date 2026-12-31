@@ -29,7 +29,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Càn": {
         "ban_chat": "Thời TỰ CƯỜNG, không ngừng nghỉ — như rồng lên cuồn cuộn",
         "nen_the_nao": "Tự rèn nội lực không ngừng. Việc bản thân, việc nhà, việc lớn đều như vậy.",
-        "paradigm_keyword": "tự_cường",
+        "tu_khoa_cot_loi": "tự_cường",
         "nguyet_lenh_thang": 4,
         "tu_duc": ["Nguyên", "Hành", "Lợi", "Trinh"],
         "yeu_dieu_canh_bao": (
@@ -40,7 +40,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Khôn": {
         "ban_chat": "Thời NHU THUẬN, bao dung — như đất dày bao bọc",
         "nen_the_nao": "KHÔNG khởi xướng (việc khởi xướng để Càn). Chờ người khác khởi rồi thuận theo + góp công.",
-        "paradigm_keyword": "nhu_thuan",
+        "tu_khoa_cot_loi": "nhu_thuan",
         "nguyet_lenh_thang": 10,
         "tu_duc": ["Nguyên", "Hành", "Lợi", "Trinh (chính + bền + thuận)"],
         "phuong_huong": "Tây Nam được bạn, Đông Bắc mất bạn",
@@ -58,7 +58,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Truân": {
         "ban_chat": "Thời GIAN TRUÂN — khó khăn nhưng có cơ hội (vạn vật mới sinh, hỗn mang)",
         "nen_the_nao": "Cần tài + chí + bạn hiền tài. Quẻ Ngoại Khảm (hiểm) trên quẻ Nội Chấn (động) — hành động trong hiểm, phải mạo hiểm có chí.",
-        "paradigm_keyword": "gian_truan_co_co",
+        "tu_khoa_cot_loi": "gian_truan_co_co",
         "nguyet_lenh_thang": 6,
         "tu_duc": ["Nguyên", "Hành", "Lợi", "Trinh"],
         "tuong": "Trên trời có Mây + Sấm — chưa có Mưa. Cơ trời đang vận động.",
@@ -71,7 +71,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Mông": {
         "ban_chat": "Thời MÔNG MUỘI — non yếu, cần được hướng dẫn (như trẻ thơ + suối mới chảy)",
         "nen_the_nao": "Trò cầu thầy, KHÔNG phải thầy cầu trò. Hỏi 1 lần thì bảo. 2-3 lần là nhàm, KHÔNG bảo.",
-        "paradigm_keyword": "mong_muoi_can_day",
+        "tu_khoa_cot_loi": "mong_muoi_can_day",
         "nguyet_lenh_thang": 8,
         "tu_duc": ["Hành", "Lợi", "Trinh"],
         "tuong": "Trên Cấn (núi), dưới Khảm (nước sâu) — tối tăm. Dưới chân núi có suối nhỏ.",
@@ -85,11 +85,11 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Nhu": {
         "ban_chat": "Thời CHỜ ĐỢI — kiên cứng cần tiến nhưng gặp Khảm hiểm, phải đợi",
         "nen_the_nao": "Ăn uống vui vẻ, dưỡng thân, tỉnh thản chờ. Sắp đặt sẵn sàng trước, chứa trữ đầy đủ.",
-        "paradigm_keyword": "cho_doi",
+        "tu_khoa_cot_loi": "cho_doi",
         "nguyet_lenh_thang": 8,
         "tuong": "Mây bao kín bầu trời — thế nào cũng mưa. Cứ chờ.",
         "tu_duc": ["3 nghĩa: Cần thiết / Chờ đợi / Do dự (không dùng nghĩa do dự)"],
-        "key_paradigm": (
+        "goc_nhin": (
             "**Nhận định chữ TRUNG hào 2 Nhu (Phan Bội Châu)**: "
             "Nhiệt tâm mà không quá nóng / Trầm tĩnh mà không quá nguội / "
             "Cẩn thận mà không hồ nghi / Thung dung mà không chậm trễ. "
@@ -100,10 +100,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tụng": {
         "ban_chat": "Thời TRANH TỤNG — Trời (Càn) trên + Nước (Khảm) dưới = trái ngược, sinh kiện",
         "nen_the_nao": "Cẩn thận từ bước đầu. Mưu sự lúc ban đầu — mối kiện không gây ra thì tai họa tự tiêu diệt.",
-        "paradigm_keyword": "tranh_tung",
+        "tu_khoa_cot_loi": "tranh_tung",
         "nguyet_lenh_thang": 2,
         "tuong": "Trời với Nước đi trái ngược nhau — như 2 người bất đồng đạo tranh nhau.",
-        "key_paradigm": (
+        "goc_nhin": (
             "**PBC phụ chú quẻ Tụng**: Không chỉ kiện cáo — mọi việc tan nát trong thiên hạ "
             "(gia đình tan, vợ chồng la, bạn bè xa, chiến tranh các nước, viết 1 hàng chữ một lời nói) "
             "đều vì KHÔNG biết mưu sự lúc ban đầu. Tục ngữ Việt: 'Cái sảy nảy cái ung'."
@@ -117,10 +117,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Sư": {
         "ban_chat": "Thời QUÂN ĐỘI / ĐÁM ĐÔNG — Đất trên Nước, giấu cái hiểm trong cái thuận",
         "nen_the_nao": "Xuất quân vì chính nghĩa, trừ bạo an dân → dân theo (Khôn thuận), điều khiển được ba quân.",
-        "paradigm_keyword": "quan_doi_dam_dong",
+        "tu_khoa_cot_loi": "quan_doi_dam_dong",
         "nguyet_lenh_thang": 7,
         "tuong": "Khôn trên Khảm dưới: gửi việc binh trong việc nông — thời bình làm ruộng, thời loạn làm lính.",
-        "key_paradigm": (
+        "goc_nhin": (
             "Hào 2 = TƯỚNG (dương duy nhất, đắc trung). "
             "Hào 5 = VUA/CHÍNH ỦY giao toàn quyền. "
             "Sứ mạng chỉ huy thuộc về hào 2."
@@ -133,7 +133,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tỷ": {
         "ban_chat": "Thời SÁNH VAI / GẦN GŨI — Nước thấm Đất, đất hút nước, thân thiết giúp nhau",
         "nen_the_nao": "Hào 5 cương kiện đắc trung chính, thống lĩnh hào âm. Người trên cao được toàn thể dân chúng tín cậy quy phục.",
-        "paradigm_keyword": "tỷ_quy_phuc",
+        "tu_khoa_cot_loi": "tỷ_quy_phuc",
         "nguyet_lenh_thang": 7,
         "tuong": "Khảm trên Khôn dưới (khác Sư) — nước thấm xuống đất, đất hút nước.",
         "key_rule_BAO_TOAN_NHAN_CACH": (
@@ -152,10 +152,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Lý": {
         "ban_chat": "Thời LỄ / DẪM LÊN — Càn (trời) trên + Đoài (đầm) dưới = trật tự âm dương",
         "nen_the_nao": "Mới ra đời: giữ chất phác (hào 1). Giữ vững đường chính (hào 2). Biết sức mình, đừng tự phụ (hào 3). Thận trọng sợ hãi (hào 4). Đừng ý thế quyết liệt quá ở ngôi chí tôn (hào 5).",
-        "paradigm_keyword": "le_dam_len",
+        "tu_khoa_cot_loi": "le_dam_len",
         "nguyet_lenh_thang": 3,
         "tuong": "Trên dưới phân minh — tài đức ở trên, kém đức ở dưới → dân không hoang mang, không tranh giành.",
-        "key_paradigm_QUE_CUOC_DOI": (
+        "goc_nhin_QUE_CUOC_DOI": (
             "Toàn quẻ Lý DIỄN Ý NGHĨA CUỘC ĐỜI người (như Tiểu Súc — ngoại lệ). "
             "6 hào = 5 chặng đời: chất phác → giữ chính → biết sức → thận trọng → "
             "không quyết liệt quá → nhìn lại cuộc đời. Đây là 'sách đời người' nén trong 1 quẻ."
@@ -164,7 +164,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Thái": {
         "ban_chat": "Thời HANH THÔNG — Khôn (đất) TRÊN + Càn (trời) DƯỚI = ĐẢO VỊ tự nhiên → giao thoa",
         "nen_the_nao": "Khí dương dưới THĂNG, khí âm trên GIÁNG → hai khí giao hòa → vạn vật yên ổn. Đạo quân tử lớn lên, đạo tiểu nhân tiêu lần. Nhưng PHẢI biết GIAN TRINH (lo trước khi còn bằng).",
-        "paradigm_keyword": "thai_dao_vi_giao_thoa",
+        "tu_khoa_cot_loi": "thai_dao_vi_giao_thoa",
         "nguyet_lenh_thang": 1,
         "tuong": "Trời Đất giao cảm. Đạo trời đạo người giao thoa.",
         "key_rule_GIAN_TRINH": (
@@ -188,7 +188,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Bĩ": {
         "ban_chat": "Thời BẾ TẮC — Càn (trời) TRÊN + Khôn (đất) DƯỚI = ĐÚNG VỊ tự nhiên → KHÔNG giao",
         "nen_the_nao": "Dương đi lên, âm đi xuống → không giao → bế tắc. Quân tử THU ĐỨC, không hành động, không màng danh lợi, chờ thời.",
-        "paradigm_keyword": "bi_dung_vi_cach_tuyet",
+        "tu_khoa_cot_loi": "bi_dung_vi_cach_tuyet",
         "nguyet_lenh_thang": 7,
         "tuong": "Trời Đất chẳng giao thông — 'phi nhân'.",
         "key_rule_BI_CO_HOI": (
@@ -218,10 +218,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đồng Nhân": {
         "ban_chat": "Thời ĐẠI ĐỒNG — Lửa (Ly) dưới + Trời (Càn) trên → lửa bốc lên trời, soi sáng khắp thế giới",
         "nen_the_nao": "Cần đức TRUNG CHÍNH. Phân biệt loài/tộc TRƯỚC để bất đồng cũng hòa đồng được. Đừng ép buộc kẻ bất đồng lại — sẽ làm nhiễu loạn thiên hạ.",
-        "paradigm_keyword": "dong_nhan_dai_dong",
+        "tu_khoa_cot_loi": "dong_nhan_dai_dong",
         "nguyet_lenh_thang": 1,
         "tuong": "Văn minh (Ly) ở trong + Cương kiện (Càn) ở ngoài → quân tử thông suốt được tâm trí của thiên hạ.",
-        "key_paradigm_TIEU_DONG_xau_ho": (
+        "goc_nhin_TIEU_DONG_xau_ho": (
             "**Hào 2 Đồng Nhân — PBC phụ chú**: 'Toàn quẻ = Đại đồng (cùng người rộng lớn, tốt). "
             "Riêng hào 2 = Tiểu đồng (cùng người trong tông phái, thẹn). "
             "Nghĩa quẻ + nghĩa hào ĐẮP ĐỔI CHO NHAU — học Dịch phải nhận kỹ CẢ HAI BÊN.' "
@@ -232,7 +232,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đại Hữu": {
         "ban_chat": "Thời CÓ LỚN / SỞ HỮU LỚN — Ly (lửa) trên + Càn (trời) dưới = lửa trên trời, chiếu khắp",
         "nen_the_nao": "Văn minh (Ly) phát triển bên ngoài + Cương kiện (Càn) hàm súc bên trong = hanh thông. Hễ người ác (dù chưa rõ) → NGĂN ĐÓN ngay. Hễ người thiện (còn ẩn ức) → BIỂU DƯƠNG ngay.",
-        "paradigm_keyword": "dai_huu_so_huu_lon",
+        "tu_khoa_cot_loi": "dai_huu_so_huu_lon",
         "nguyet_lenh_thang": 1,
         "tuong": "Cùng cặp với Đồng Nhân: phân loại trước → đại đồng. Loại biệt = quy mô; át/dương = phương pháp; Đồng Nhân/Đại Hữu = mục đích.",
         "case_study_HAO_2_Y_DOAN_CAVOUR": (
@@ -246,7 +246,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Khiêm": {
         "ban_chat": "Thời KHIÊM HẠ — Đất TRÊN + Núi DƯỚI, núi cao chịu ở dưới đất = nhún nhường",
         "nen_the_nao": "Bớt chỗ nhiều, bù chỗ ít, để sự vật cân bằng. Trong 64 quẻ, KHIÊM là quẻ duy nhất 6 hào đều TỐT (không hung, không hối, không lận).",
-        "paradigm_keyword": "khiem_lao_khiem",
+        "tu_khoa_cot_loi": "khiem_lao_khiem",
         "nguyet_lenh_thang": 9,
         "tuong": "Trong Đất có Núi — núi cao mà chịu ở dưới đất là tượng khiêm hạ.",
         "key_rule_LAO_KHIEM": (
@@ -264,7 +264,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Dự": {
         "ban_chat": "Thời HÒA VUI — Sấm (Chấn) trên + Đất (Khôn) dưới, sấm ra khỏi đất, vạn vật nảy nở",
         "nen_the_nao": "Hào 4 dương duy nhất làm chủ — mọi người vui theo. Nhưng 'Tri cơ' (biết thời cơ ở lúc lờ mờ) là cốt yếu.",
-        "paradigm_keyword": "du_hoa_vui_tri_co",
+        "tu_khoa_cot_loi": "du_hoa_vui_tri_co",
         "nguyet_lenh_thang": 5,
         "tuong": "Sấm vang lên từ đất — khí dương phát động, muôn vật vui vẻ phát sinh.",
         "key_rule_TRI_CO": (
@@ -282,7 +282,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tùy": {
         "ban_chat": "Thời THUẬN THEO — Đoài (đầm) trên + Chấn (sấm) dưới, sấm động trong đầm, nước theo",
         "nen_the_nao": "Theo nhưng phải CHÍNH ĐÁNG + BỀN BỈ + ĐÚNG THỜI. 'Khi chưa Tùy phải hết sức cẩn thận lựa chọn. Khi đã Tùy rồi, phải tự thủy chí chung.'",
-        "paradigm_keyword": "tuy_thoi",
+        "tu_khoa_cot_loi": "tuy_thoi",
         "nguyet_lenh_thang": 7,
         "tuong": "Đoài (vui vẻ) trên + Chấn (động) dưới — hành động mà mọi người vui theo.",
         "key_rule_KHONG_TU_TUY_THOI": (
@@ -313,10 +313,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Cổ": {
         "ban_chat": "Thời ĐỔ NÁT — Núi (Cấn) trên + Gió (Tốn) dưới, gió đụng núi quật lại = loạn, phải làm lại",
         "nen_the_nao": "ĐỔ NÁT mà sửa được = NGUYÊN HANH (lớn + thông). Cần GAN LỚN + TÀI CAO + TẤM LÒNG + TRÍ LO LIỆU.",
-        "paradigm_keyword": "co_do_nat_ma_sua",
+        "tu_khoa_cot_loi": "co_do_nat_ma_sua",
         "nguyet_lenh_thang": 1,
         "tuong": "Gió đụng núi quật lại — đổ nát phải làm lại.",
-        "key_paradigm_TRI_CO": (
+        "goc_nhin_TRI_CO": (
             "**Phan Bội Châu bình quẻ Cổ**: 'Thời Cổ là thời ĐỔ NÁT, RẤT XẤU, mà Lời Kinh "
             "lại cho hai chữ NGUYÊN HANH là vì sao? Người đời không lo việc đại loạn — "
             "LO KHÔNG NGƯỜI DẸP LOẠN. Không lo cảnh hiểm — LO KHÔNG CÓ TÀI VƯỢT HIỂM. "
@@ -336,7 +336,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Lâm": {
         "ban_chat": "Thời TỚI / LỚN THỊNH — Đất (Khôn) trên + Đầm (Đoài) dưới, đất tới sát nước",
         "nen_the_nao": "Dương dần lớn, âm dần tiêu. Quân tử dạy dân, giáo hóa không ngừng, bao dung + bảo vệ. Hai dương phải HỢP LỰC (Hàm Lâm — Cùng tới).",
-        "paradigm_keyword": "lam_cung_toi",
+        "tu_khoa_cot_loi": "lam_cung_toi",
         "nguyet_lenh_thang": 12,
         "tuong": "Trên Đầm có Đất — đất tới sát nước, quân tử tới dân.",
         "key_rule_HAM_LAM": (
@@ -345,7 +345,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "Case: Đông Hán Từ Tử + Trần Phồn + Quách Thái + Lý Ung — quân tử không kết với nhau, "
             "Thập Thường Thị tiểu nhân đắc chí. → Quân tử chia phe = tiểu nhân thắng."
         ),
-        "key_paradigm_TIEU_NHAN_HOA_QUAN_TU": (
+        "goc_nhin_TIEU_NHAN_HOA_QUAN_TU": (
             "**Hào 6 Đôn Lâm — PBC mơ ước**: 'Quân tử mà quân tử là sự thường. "
             "TIỂU NHÂN MÀ HÓA QUÂN TỬ mới là HẠNH PHÚC cho nhân loại. "
             "Vì vậy quẻ Lâm không có chữ xấu (hung), ăn năn (hối), đáng tiếc (lận). "
@@ -355,10 +355,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Quan": {
         "ban_chat": "Thời QUAN SÁT — Gió (Tốn) trên + Đất (Khôn) dưới, gió thổi trên đất, cổ động mọi loài",
         "nen_the_nao": "Người trên BIỂU THỊ (Quán) làm gương + người dưới XEM XÉT (Quan) bắt chước. Cùng 1 chữ Hán đọc 2 cách.",
-        "paradigm_keyword": "quan_bieu_thi_xem_xet",
+        "tu_khoa_cot_loi": "quan_bieu_thi_xem_xet",
         "nguyet_lenh_thang": 8,
         "tuong": "Gió thổi trên đất — biểu thị khắp mọi loài.",
-        "key_paradigm_QUAN_vs_QUAN": (
+        "goc_nhin_QUAN_vs_QUAN": (
             "**NHL key**: Tên quẻ đọc QUÁN = người TRÊN (hào 5) biểu thị làm gương. "
             "Tên từng hào đọc QUAN = người DƯỚI xem xét tư cách người trên. "
             "Cùng 1 chữ Hán, 2 cách đọc, 2 tầng nghĩa song hành. Học Dịch phải nắm cả hai bên."
@@ -372,7 +372,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Phệ Hạp": {
         "ban_chat": "Thời TRỪ GIÁN — Lửa (Ly) trên + Sấm (Chấn) dưới, miệng há ra có vật chắn → phải cắn",
         "nen_the_nao": "Trừ kẻ gian tà sàm nịnh bưng bít trên-dưới. Hình ngục cần UY (Chấn) + SÁNG SUỐT (Ly).",
-        "paradigm_keyword": "phe_hap_tru_gian",
+        "tu_khoa_cot_loi": "phe_hap_tru_gian",
         "nguyet_lenh_thang": 9,
         "tuong": "Hàm trên + hàm dưới, ở giữa có cục cản → cắn cho hợp lại.",
         "key_rule_TAI_VI_PBC": (
@@ -387,10 +387,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Bí": {
         "ban_chat": "Thời TRANG SỨC — Núi (Cấn) trên + Lửa (Ly) dưới, lửa chiếu núi đẹp lên",
         "nen_the_nao": "Có CHẤT + có VĂN. Trang sức làm cho đẹp thêm, nhưng nếu CHỈ trang sức thì lợi ít.",
-        "paradigm_keyword": "bi_van_chat_can_bang",
+        "tu_khoa_cot_loi": "bi_van_chat_can_bang",
         "nguyet_lenh_thang": 12,
         "tuong": "Lửa chiếu núi đẹp lên — văn vẻ làm chất tăng giá trị.",
-        "key_paradigm_VAN_CHAT_KHONG_TU": (
+        "goc_nhin_VAN_CHAT_KHONG_TU": (
             "**Khổng Tử về VĂN-CHẤT (Bí p176)**: 'Chất phác > Văn → người QUÊ MÙA. "
             "Văn hoa > Chất → người VIẾT SỬ (sử quan, hư văn). "
             "Chỉ duy CHẤT vừa xứng VĂN, VĂN vừa xứng CHẤT. "
@@ -411,10 +411,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Bác": {
         "ban_chat": "Thời TIÊU MÒN — Núi (Cấn) trên + Đất (Khôn) dưới, 5 âm + 1 dương trên cùng",
         "nen_the_nao": "Quân tử CHỜ THỜI, làm bằng TÂM TRÍ — âm thầm kín đáo, KHÔNG loè loẹt. 'Có óc khôn mà làm như người ngu' (Lão Tử).",
-        "paradigm_keyword": "bac_tieu_mon_cho_thoi",
+        "tu_khoa_cot_loi": "bac_tieu_mon_cho_thoi",
         "nguyet_lenh_thang": 9,
         "tuong": "Núi đặt trên đất — đất là nền móng của núi. Đất đầy thì núi mới vững → người trên phải lo cho dân an cư.",
-        "key_paradigm_cho_thoi": (
+        "goc_nhin_cho_thoi": (
             "**PBC bình quẻ Bác**: 'Cơ SUY thường nấp ở lúc THỊNH, cơ THỊNH thường nấp ở lúc SUY. "
             "Quân tử ở thời đại Bác KHÔNG phải không việc làm — làm bằng cách TINH THẦN (tâm trí). "
             "Nên âm thầm chớ loè loẹt, kín đáo chớ nhố nhãn.' "
@@ -429,10 +429,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Phục": {
         "ban_chat": "Thời TRỞ LẠI — Đất (Khôn) trên + Sấm (Chấn) dưới, 1 dương đầu tiên sinh sau Khôn cực âm",
         "nen_the_nao": "Đóng cửa tĩnh dưỡng (như tiên vương ngày Đông Chí), không kiểm tra biên giới — để mạch lặng cho khí dương sinh.",
-        "paradigm_keyword": "phuc_trở_lại",
+        "tu_khoa_cot_loi": "phuc_trở_lại",
         "nguyet_lenh_thang": 11,
         "tuong": "Sấm trong đất — khí dương phục sinh ở dưới sau khi âm cực thịnh ở trên.",
-        "key_paradigm_DUC_NHAN": (
+        "goc_nhin_DUC_NHAN": (
             "**Hào 2 Phục — nhận định cốt lõi (Phan Bội Châu)**: 'Quẻ Phục miêu tả TÂM SINH VẬT của Trời đất "
             "= đức NHÂN. Lời Tượng 384 hào DUY NHẤT hào 2 quẻ Phục có chữ Nhân. "
             "Hạt cây gọi bằng nhân (đào nhân, hạnh nhân) — chính từ lẽ ấy.' "
@@ -449,10 +449,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Vô Vọng": {
         "ban_chat": "Thời KHÔNG DỤC VỌNG — Trời (Càn) trên + Sấm (Chấn) dưới, hành động hợp lẽ trời",
         "nen_the_nao": "Khi cày KHÔNG nghĩ tới lúc gặt. Hễ nghĩa lý đáng làm thì làm, KHÔNG kể công mưu lợi. 'Đã VÔ VỌNG thì phúc, lợi tự nhiên đến.'",
-        "paradigm_keyword": "vo_vong_khong_ky_vong",
+        "tu_khoa_cot_loi": "vo_vong_khong_ky_vong",
         "nguyet_lenh_thang": 2,
         "tuong": "Sấm chạy dưới trời — âm dương giao hòa, vạn vật phát sinh tự nhiên.",
-        "key_paradigm_BIET_THOI": (
+        "goc_nhin_BIET_THOI": (
             "**Nhận định chữ thời từng hào (Phan Bội Châu)**: "
             "Hào 1, 2 — thời nên ĐỘNG → động là Vô Vọng (tốt). "
             "Hào 4, 5 — thời nên TĨNH → tĩnh là Vô Vọng (tốt). "
@@ -469,10 +469,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đại Súc": {
         "ban_chat": "Thời TÍCH TRỮ LỚN — Núi (Cấn) trên + Trời (Càn) dưới, núi chứa được trời",
         "nen_the_nao": "Quân tử coi LỜI + VIỆC đời trước đã tổng kết — để NUÔI ĐỨC. ĐỐC THỰC (dày dặn) + UY QUANG (sáng sủa). Đốc thực mà nảy ra huy quang = chân chính huy quang.",
-        "paradigm_keyword": "dai_suc_tich_tru_loi_xua",
+        "tu_khoa_cot_loi": "dai_suc_tich_tru_loi_xua",
         "nguyet_lenh_thang": 12,
         "tuong": "Núi chứa Trời — sức chứa lớn vô cùng. Tài đức uẩn súc, mỗi ngày một mới.",
-        "key_paradigm_DOC_THUC_HUY_QUANG": (
+        "goc_nhin_DOC_THUC_HUY_QUANG": (
             "**PBC bình Đại Súc**: 'ĐỐC THỰC + UY QUANG. Người trong thiên hạ — nhiều hạng có "
             "huy quang mà không đốc thực = loè loẹt vỏ bọc, văn minh giả → đạo TIỂU NHÂN tuy rực rỡ "
             "mà ngày càng mất. ĐỐC THỰC mà nảy ra HUY QUANG = đạo đức trong + văn thái ngoài = chân chính.' "
@@ -491,7 +491,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Khảm": {
         "ban_chat": "Thời TẬP KHẢM (HAI LẦN HIỂM) — Thủy trên + Thủy dưới, 1 dương hãm giữa 2 âm, lặp 2 lần",
         "nen_the_nao": "TÂM CHÍ THÀNH — hoàn cảnh hiểm + thời hiểm nhưng TÂM hanh thông. Hành động được trọng, tai nạn qua khỏi, có công.",
-        "paradigm_keyword": "kham_tap_kham_hai_lan_hiem",
+        "tu_khoa_cot_loi": "kham_tap_kham_hai_lan_hiem",
         "nguyet_lenh_thang": 10,
         "tuong": "Một dương hãm giữa hai âm = HIỂM. Hai lần = TẬP HIỂM. Lời Thoán KHẢM thêm chữ DỤNG (khác mọi quẻ).",
         "key_rule_HIEM_CO_THOI_CO_DUNG": (
@@ -500,7 +500,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "Trong nước có họa loạn, trong nhà có tai biến = thời hiểm. Việc binh, hình, dạy dân để "
             "ngăn ngừa họa loạn = DỤNG HIỂM. Tích thuốc thang để phòng tai nạn = DỤNG HIỂM.'"
         ),
-        "key_paradigm_TAP_RÈN_TAP_QUAN": (
+        "goc_nhin_TAP_RÈN_TAP_QUAN": (
             "**Hai nghĩa chữ TẬP (PBC)**: "
             "(1) TẬP RÈN — ôn đi tập lại không ngừng → trau dồi đức hạnh. "
             "(2) TẬP QUÁN — ngày đêm rót sâu đúc chín thành thói quen → giáo dục dân. "
@@ -521,10 +521,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tiết": {
         "ban_chat": "Thời TIẾT CHẾ — Thủy (Khảm) trên + Đầm (Đoài) dưới, bờ đầm hạn chế số nước = chừng mực",
         "nen_the_nao": "Cái gì cũng VỪA PHẢI mới tốt — thái quá cũng như bất cập đều xấu. Nhưng tiết chế quá → không ai chịu được lâu → không hanh thông.",
-        "paradigm_keyword": "tiet_che_chung_muc",
+        "tu_khoa_cot_loi": "tiet_che_chung_muc",
         "nguyet_lenh_thang": 11,
         "tuong": "Trên đầm có nước — bờ đầm hạn chế số nước chứa. 3 cương + 3 nhu cân bằng. Hào 2 + Hào 5 đều dương cương đắc trung.",
-        "key_paradigm_KE_HOACH_HOA": (
+        "goc_nhin_KE_HOACH_HOA": (
             "**Đại Tượng Truyện**: 'Đặt ra SỐ + ĐỘ — hạn định chừng mực cho sự làm việc + hưởng thụ "
             "của dân, tùy đạo đức tài nghệ của mỗi người.' "
             "→ Chữ TIẾT có tác dụng lớn, gần như chữ KẾ HOẠCH HÓA hiện nay, mục đích thực hiện CÔNG BẰNG xã hội."
@@ -554,10 +554,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Di": {
         "ban_chat": "Thời NUÔI DƯỠNG — Núi (Cấn) trên + Sấm (Chấn) dưới, miệng dưới hàm trên",
         "nen_the_nao": "3 hào dưới CẦU NGƯỜI nuôi mình. 3 hào trên có TRÁCH NHIỆM nuôi người. Nuôi về tinh thần, không chỉ về thể xác.",
-        "paradigm_keyword": "di_nuoi_duong",
+        "tu_khoa_cot_loi": "di_nuoi_duong",
         "nguyet_lenh_thang": 11,
         "tuong": "Núi trên Sấm dưới — hàm trên với miệng dưới ăn vào nuôi thân.",
-        "key_paradigm_LO_TRUOC_VUI_SAU": (
+        "goc_nhin_LO_TRUOC_VUI_SAU": (
             "**Hào 6 Di — Phạm Văn Chính**: 'Kẻ LO TRƯỚC cái lo của thiên hạ, "
             "VUI SAU cái vui của thiên hạ.' "
             "→ Tâm sự thánh hiền: lấy họa phúc thiên hạ làm họa phúc mình. "
@@ -572,10 +572,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đại Quá": {
         "ban_chat": "Thời QUÁ LỚN — Đầm (Đoài) trên + Gió (Tốn) dưới, 4 dương giữa + 2 âm 2 đầu = cột cong",
         "nen_the_nao": "Người PHI THƯỜNG mới làm việc PHI THƯỜNG. Phải TIỀM TÀNG ẨN SÚC tích lũy lâu rồi mới làm nổi.",
-        "paradigm_keyword": "dai_qua_phi_thuong",
+        "tu_khoa_cot_loi": "dai_qua_phi_thuong",
         "nguyet_lenh_thang": 2,
         "tuong": "Đầm ngập cây — nước lớn quá. Cột giữa to ngọn-chân nhỏ, chống không nổi phải cong.",
-        "key_paradigm_PHI_THUONG": (
+        "goc_nhin_PHI_THUONG": (
             "**Nhận định quẻ Đại Quá (Phan Bội Châu)**: 'Sách Sử Ký: Tất có người PHI THƯỜNG mới làm nên việc "
             "phi thường. Những việc phi thường không phải hạng người thường làm nổi.' "
             "→ Y Doãn cày Hữu Sàn nửa đời, ngâm thơ đọc sách Nghiêu Thuấn rồi giúp vua Thang. "
@@ -598,10 +598,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Ly": {
         "ban_chat": "Thời SÁNG TỎ — Lửa trên + Lửa dưới (Thuần Ly), văn minh + phụ thuộc",
         "nen_the_nao": "Văn minh đẹp đẽ — nhưng phải bám vào (phụ thuộc) đạo chính. Đắc trung như Hào 2 (sắc vàng giữa).",
-        "paradigm_keyword": "ly_van_minh_phu_thuoc",
+        "tu_khoa_cot_loi": "ly_van_minh_phu_thuoc",
         "nguyet_lenh_thang": 4,
         "tuong": "Lửa chiếu liên tục — sáng rực rỡ. Quẻ giữa rỗng, trên dưới đặc.",
-        "key_paradigm_HAO_2_SAC_VANG": (
+        "goc_nhin_HAO_2_SAC_VANG": (
             "**Hào 2 Ly — hào tốt nhất**: 'Sắc vàng ở giữa, rất tốt.' "
             "Vàng là màu ở giữa ngũ hành = đắc trung. Uyển chuyển, khiêm nhường, giúp người trên + "
             "hòa người dưới → thành nếp văn minh."
@@ -620,10 +620,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Hàm": {
         "ban_chat": "Thời CẢM (giao cảm) — Đầm (Đoài thiếu nữ) trên + Núi (Cấn thiếu nam) dưới",
         "nen_the_nao": "Thiếu nam HẠ MÌNH cầu thiếu nữ → mới đạo Hàm. Lòng phải TRỐNG KHÔNG (vô ngã, vô tư) mới dung nạp được người.",
-        "paradigm_keyword": "ham_cam_trong_khong",
+        "tu_khoa_cot_loi": "ham_cam_trong_khong",
         "nguyet_lenh_thang": 1,
         "tuong": "Trên núi có đầm — núi rỗng giữa mới đựng được nước. Lòng rỗng mới chứa được đạo.",
-        "key_paradigm_TAM_LY_TRONG_KHONG": (
+        "goc_nhin_TAM_LY_TRONG_KHONG": (
             "**Nhận định tâm lý (Phan Bội Châu)**: 'Bản chất tâm lý phải TRUNG THỰC (chứa chí thành). "
             "Cách ứng dụng phải TRỐNG RỖNG bên trong (không ham muốn riêng tư) mới dung nạp "
             "đạo lý cổ kim. Nghiên cứu Tâm lý học phải đủ HAI phương diện.' "
@@ -645,10 +645,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Hằng": {
         "ban_chat": "Thời BỀN LÂU — Sấm (Chấn) trên + Gió (Tốn) dưới, trưởng nam ở trên + trưởng nữ ở dưới",
         "nen_the_nao": "Giữ vững CHỖ ĐỨNG, KHÔNG đổi hướng — nhưng VẪN PHẢI THEO THỜI. Hằng không phải cứng nhắc.",
-        "paradigm_keyword": "hang_ben_lau_theo_thoi",
+        "tu_khoa_cot_loi": "hang_ben_lau_theo_thoi",
         "nguyet_lenh_thang": 1,
         "tuong": "Sấm Gió giúp nhau — Chấn động trước, Tốn theo sau = thuận đạo.",
-        "key_paradigm_DICH_HANG_TUONG_DOI": (
+        "goc_nhin_DICH_HANG_TUONG_DOI": (
             "**Nhận định Dịch và Hằng (Phan Bội Châu)**: 'DỊCH (biến đổi) với HẰNG (bền) là "
             "TƯƠNG ĐỐI. Tuyệt đối Dịch không ra Hằng. Tuyệt đối Hằng không ra Dịch. "
             "Vũ trụ cổ kim KHÔNG GÌ TUYỆT ĐỐI. Nóng tuyệt đối thì không có lạnh, không thành "
@@ -656,7 +656,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "lớn như loạn lâu phải trị → cũng chỉ tương đối thay đổi.' "
             "→ Nguyên tắc cốt lõi: KHÔNG có trạng thái tuyệt đối — mọi việc đều vận động tương đối."
         ),
-        "key_rule_TAM_GUONG_PARADIGM": (
+        "key_rule_TAM_GUONG_SOI_CHIEU": (
             "**Tượng tấm gương treo lên (PBC)**: 'BẢN THỂ quang minh không bao giờ đổi → "
             "không đổi phương hướng (Hằng). Khi gặp vật soi vào, TÁC DỤNG tùy vật — tròn thì "
             "tròn, vuông thì vuông (Dịch/Thời).' "
@@ -666,10 +666,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đoài": {
         "ban_chat": "Thời VUI VẺ — Đầm trên + Đầm dưới (Thuần Đoài), 2 lần vui",
         "nen_the_nao": "Trong THÀNH THỰC + ngoài NHU HÒA. Vui phải hợp đạo CHÍNH (đoan chính, ngay thẳng).",
-        "paradigm_keyword": "doai_vui_chinh",
+        "tu_khoa_cot_loi": "doai_vui_chinh",
         "nguyet_lenh_thang": 10,
         "tuong": "Nước đầm tươi vui cây cỏ, thiếu nữ tươi vui người. 2 dương trong + 1 âm ngoài.",
-        "key_paradigm_DAO_VUI_QUEN": (
+        "goc_nhin_DAO_VUI_QUEN": (
             "**Nhận định chữ «Quên» (Phan Bội Châu)**: 'Đạo Vui đến chỗ: VIỆC NHỌC mà dân VUI làm, "
             "ĐƯỜNG CHẾT mà dân VUI đi — tinh thần 2 chữ QUÊN mới cho ta hình dung được "
             "hiệu quả của Đạo Vui. Đâu phải cưỡng bức dân? Vì thánh nhân muốn LỢI ÍCH cho dân "
@@ -693,10 +693,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Hoán": {
         "ban_chat": "Thời TAN TÁN — Gió (Tốn) trên + Nước (Khảm) dưới, gió thổi nước tung tóe",
         "nen_the_nao": "Vua tới Thái miếu (lòng chí thành). Vượt sông lớn (mạo hiểm). Giữ đạo chính.",
-        "paradigm_keyword": "hoan_tan_tan_nhan_tai",
+        "tu_khoa_cot_loi": "hoan_tan_tan_nhan_tai",
         "nguyet_lenh_thang": 3,
         "tuong": "Gió trên nước/mây = nước tung mây tan. Lễ lên bề trên, dựng miếu thờ để dân không tán.",
-        "key_paradigm_NHAN_TAI": (
+        "goc_nhin_NHAN_TAI": (
             "**Nhận định «thuyền là nhân tài» (Phan Bội Châu)**: 'Lời quẻ nói Lợi qua sông lớn. "
             "Thoán giải thích: Dùng THUYỀN GỖ qua sông. Vậy chỉ nói chèo thuyền hay sao? "
             "Không. Làm việc cứu thời HOÁN phải MẠO HIỂM như vượt sông, muốn vượt phải cậy "
@@ -709,10 +709,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Trung Phu": {
         "ban_chat": "Thời CHÍ THÀNH — Gió (Tốn) trên + Đầm (Đoài) dưới, giữa 2 âm + ngoài 4 dương",
         "nen_the_nao": "Hư tâm (trong rỗng) + thực ngoài (đặc). Cảm hóa được cả heo + cá ngu si. Lội qua sông lớn được bằng thuyền TRỐNG KHÔNG (an toàn).",
-        "paradigm_keyword": "trung_phu_chi_thanh",
+        "tu_khoa_cot_loi": "trung_phu_chi_thanh",
         "nguyet_lenh_thang": 8,
         "tuong": "Gió trên đầm = gió làm nước động, như lòng thành thực cảm động người.",
-        "key_paradigm_TRUNG_TIN_PHAI_CHINH": (
+        "goc_nhin_TRUNG_TIN_PHAI_CHINH": (
             "**Nhận định Trung Phu — Hư, Thực và Chính (Phan Bội Châu)**: 'Nghĩa Trung Phu gồm HƯ (rỗng) + "
             "THỰC (đặc): Lòng trung HƯ thì mới đặt lòng thành tín vào, trung THỰC thì giả dối không "
             "lọt. Hai chữ trung tín kết lại ở chữ CHÍNH. Có hạng trung tín mà KHÔNG CHÍNH: "
@@ -744,10 +744,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tiểu Quá": {
         "ban_chat": "Thời NHỎ QUÁ — Sấm (Chấn) trên + Núi (Cấn) dưới, sấm trên núi bị nghẹt thu hẹp",
         "nen_the_nao": "Chỉ nên QUÁ trong việc NHỎ — quá cung kính, quá thương cảm, quá tiết kiệm. KHÔNG được quá việc lớn.",
-        "paradigm_keyword": "tieu_qua_chim_bay_thap",
+        "tu_khoa_cot_loi": "tieu_qua_chim_bay_thap",
         "nguyet_lenh_thang": 2,
         "tuong": "Trên Núi có Sấm, bị núi nghẹt. Chim bay nên xuống thấp, không nên bay cao.",
-        "key_paradigm_QUA_NHO_KHONG_QUA_LON": (
+        "goc_nhin_QUA_NHO_KHONG_QUA_LON": (
             "**Lời Thoán Tiểu Quá**: 'Quá trong việc nhỏ hậu quả không tai hại. Quá trong việc lớn "
             "một ly đi một dặm — hậu quả nặng (chiến tranh, sụp đổ kinh tế).' "
             "Tả truyện: 'Quân tử hay KIÊNG SỢ ở việc nhỏ, mới không hoạn nạn lớn.' "
@@ -763,10 +763,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Ký Tế": {
         "ban_chat": "Thời ĐÃ THÀNH — Nước (Khảm) trên + Lửa (Ly) dưới, hai khí giao = thành công",
         "nen_the_nao": "Việc lớn đã xong — còn việc nhỏ cũng phải làm cho xong. PHÒNG LOẠN ngay từ lúc trị, phòng suy ngay lúc thịnh.",
-        "paradigm_keyword": "ky_te_da_thanh_phong_loan",
+        "tu_khoa_cot_loi": "ky_te_da_thanh_phong_loan",
         "nguyet_lenh_thang": 1,
         "tuong": "Nước trên Lửa = nồi nước trên bếp lửa: lửa bốc lên, nước nóng sôi → thành công.",
-        "key_paradigm_THUY_HOA_GIAO": (
+        "goc_nhin_THUY_HOA_GIAO": (
             "**Nhận định Kinh Dịch khép bằng Khảm – Ly hợp thể (Phan Bội Châu)**: "
             "'Vũ trụ lớn nhất là TRỜI ĐẤT (Càn-Khôn đầu Kinh). Công dụng tạo hóa lớn nhất là "
             "THỦY-HỎA (Khảm-Ly cuối Kinh Thượng). KẾT Kinh bằng Ký Tế (Khảm trên Ly dưới) + "
@@ -774,7 +774,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "biểu hiện được. Khoa học ngày càng phát triển không trật ngoài đạo lý ấy. "
             "Than đá nấu nước thành hơi nước, hơi nước phát động máy điện = Nước-Lửa tác động.'"
         ),
-        "key_paradigm_4_QUE_TUAN_HOAN": (
+        "goc_nhin_4_QUE_TUAN_HOAN": (
             "**4 quẻ tuần hoàn vũ trụ-nhân sự**: "
             "Thái + Bĩ (Thiên-Địa giao/không giao). Ký Tế + Vị Tế (Thủy-Hỏa giao/không giao). "
             "Thái trước → Ký Tế sau. Bĩ trước → Vị Tế sau. "
@@ -783,7 +783,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
             "→ 'Đạo trời như bánh xe lăn, việc người như bàn tay lật. "
             "Tất cả là do CHÚNG TA — chớ vì Thái-Ký Tế mà kiêu, chớ vì Bĩ-Vị Tế mà buồn.'"
         ),
-        "key_paradigm_TAM_THAN_GIAO": (
+        "goc_nhin_TAM_THAN_GIAO": (
             "**Phụ chú y học (PBC)**: 'Quẻ Ký Tế gắn với y học + vận khí: thân người là "
             "TRỜI ĐẤT THU NHỎ. Tâm hỏa GIÁNG (xuống) giao với Thận thủy THĂNG (lên) — "
             "tâm-thận giao = thân thể KHỎE KIỆN. Nếu hỏa không thăng + thủy không giáng → "
@@ -799,10 +799,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Vị Tế": {
         "ban_chat": "Thời CHƯA THÀNH — Lửa (Ly) trên + Nước (Khảm) dưới, không giao, MÂT THĂNG BẰNG",
         "nen_the_nao": "Chớ bi quan — VẪN CÓ HY VỌNG. Cẩn thận phân biệt mọi sự, đặt vào đúng phương (chỗ).",
-        "paradigm_keyword": "vi_te_chua_thanh_hy_vong",
+        "tu_khoa_cot_loi": "vi_te_chua_thanh_hy_vong",
         "nguyet_lenh_thang": 7,
         "tuong": "Lửa trên Nước = Nước-Lửa không giao, không giúp nhau. Cả 6 hào đều ở TRÁI NGÔI.",
-        "key_paradigm_KINH_DICH_KET_BANG_VI_TE": (
+        "goc_nhin_KINH_DICH_KET_BANG_VI_TE": (
             "**Nhận định Kinh Dịch khép bằng quẻ Vị Tế (Phan Bội Châu)**: "
             "'Hanh ở KÝ TẾ = con đã TRƯỞNG THÀNH, việc dĩ vãng, hanh có HẠN. "
             "Hanh ở VỊ TẾ = con còn THƠ BÉ, phúc tương lai, hanh VÔ CÙNG. "
@@ -815,10 +815,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Đại Tráng": {
         "ban_chat": "Thời CHÍ LỚN MẠNH — Sấm (Chấn) trên + Trời (Càn) dưới, 4 dương + 2 âm",
         "nen_the_nao": "Mạnh phải hợp đạo CHÍNH BỀN (Trinh). 'Đại' là kết quả, 'Trinh' là nguyên nhân. Phải biết NÉN LÒNG RIÊNG — không nén thì sinh hung tợn.",
-        "paradigm_keyword": "dai_trang_chinh_ben",
+        "tu_khoa_cot_loi": "dai_trang_chinh_ben",
         "nguyet_lenh_thang": 2,
         "tuong": "Sấm động trên trời, tiếng vang xa. Khí dương đang lên.",
-        "key_paradigm_DAC_Y_LO_THAT_Y": (
+        "goc_nhin_DAC_Y_LO_THAT_Y": (
             "**Phan Bội Châu nhận định**: 'Cổ nhân: Hồi đã ĐẮC Ý, càng nên phải nghĩ đến khi THẤT Ý. "
             "Tiểu nhân ấm hại quân tử thường RÌNH NGÓ ở lúc quân tử đắc chí mà vạch lá tìm sâu, "
             "ngậm cát phun vào mặt — nên quân tử càng phải LO SỢ, TÍNH TOÁN lắm.' "
@@ -835,7 +835,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tấn": {
         "ban_chat": "Thời TIẾN — Lửa (Ly) trên + Đất (Khôn) dưới, mặt trời mọc lên đất",
         "nen_the_nao": "Tiến với đức SÁNG SUỐT. Hào 5 âm đắc trung, sáng — nguyên thủ giỏi giấu mình mà sáng. KHÔNG lo được mất, cứ giữ đức sáng thì thành công.",
-        "paradigm_keyword": "tan_tien_voi_sang",
+        "tu_khoa_cot_loi": "tan_tien_voi_sang",
         "nguyet_lenh_thang": 3,
         "tuong": "Mặt trời mọc lên khỏi đất — khí dương phát sinh, vạn vật sáng tỏ.",
         "key_rule_THANH_BAI_CHANG_MANG": (
@@ -847,7 +847,7 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Minh Di": {
         "ban_chat": "Thời ÁNH SÁNG BỊ TỔN — Đất (Khôn) trên + Lửa (Ly) dưới, mặt trời lặn vào đất",
         "nen_the_nao": "Trong giữ ĐỨC SÁNG, ngoài tỏ NHU THUẬN để chống hoạn nạn. Có khi nên GIẤU SỰ SÁNG SUỐT của mình.",
-        "paradigm_keyword": "minh_di_giau_sang",
+        "tu_khoa_cot_loi": "minh_di_giau_sang",
         "nguyet_lenh_thang": 8,
         "tuong": "Mặt trời lặn vào đất — sáng bị tổn. Ly trong + Khôn ngoài.",
         "case_study_VAN_VUONG_DUU_LY": (
@@ -874,10 +874,10 @@ THOI_QUE_TABLE: dict[str, dict] = {
     "Tiểu Súc": {
         "ban_chat": "Thời CHỨA NHỎ / NGĂN CẢN NHỎ — gió bay trên trời, sức ngăn còn nhỏ",
         "nen_the_nao": "TRAU DỒI VĂN ĐỨC. Chưa thể giương đôi cánh lớn → soạn sách, lập ngôn, tích lũy.",
-        "paradigm_keyword": "tieu_suc_lap_ngon",
+        "tu_khoa_cot_loi": "tieu_suc_lap_ngon",
         "nguyet_lenh_thang": 11,
         "tuong": "Càn (cương kiện) dưới + Tốn (nhu thuận) trên. 1 hào âm chế ngự 5 hào dương.",
-        "key_paradigm_LAP_NGON": (
+        "goc_nhin_LAP_NGON": (
             "**Phụ chú Lời Tượng (p114)**: 'Người quân tử trau dồi văn đức.' "
             "Hoàn cảnh gay go, thời thế bắt buộc chưa thể giương đôi cánh lớn → "
             "quay đầu SOẠN SÁCH, LẬP NGÔN. Khổng Tử, Mạnh Tử không gặp thời mà viết sách thành kinh muôn đời. "
