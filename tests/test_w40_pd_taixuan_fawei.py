@@ -192,6 +192,8 @@ def test_w40_domain_accuracy_and_scholarly_notes() -> None:
         "Kỷ Thiện Ác",
         "tự tự Chu Dịch",
         "Châu, Hàm, Đề",
+        "sách Phụ Quảng",
+        "ba bó đã xé",
     ):
         assert bad_tx not in tx, f"Stale regression in TaixuanBenzhi: {bad_tx}"
 
@@ -223,5 +225,6 @@ def test_w40_domain_accuracy_and_scholarly_notes() -> None:
         "Tằng Văn Xuyên",
         "nghiên si sửu hảo",
         "tâm bất thiện thì có gặp minh sư cũng vô ích",
+        "lưu ý bản Tứ Khố ghi thiếu câu chốt cuối đoạn so với bản Địa Lý Đại Toàn",
     ):
         assert bad_fw not in fw, f"Stale regression in Faweilun: {bad_fw}"
