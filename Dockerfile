@@ -167,6 +167,7 @@ COPY \
     data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf \
     data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
+    data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \
     data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf \
