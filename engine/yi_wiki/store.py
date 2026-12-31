@@ -496,6 +496,12 @@ def _normalize_public_concept_text(raw: str) -> str:
         )
     if "vn-specific" in low:
         s = _VN_SPECIFIC_RE.sub("đặc thù Việt Nam", s)
+    if "hoàng tuấn" in low:
+        s = s.replace("Hoàng Tuấn trích để nhấn:", "Ý chính:")
+        s = s.replace("Hoàng Tuấn trích p37:", "Trích cổ văn:")
+        s = s.replace("mà Hoàng Tuấn dùng khi tính quẻ Hà Lạc:", "dùng trong phép tính quẻ Hà Lạc:")
+        s = s.replace("— Hoàng Tuấn trích", "").replace("— Hoàng Tuấn p37", "").replace("— Hoàng Tuấn", "")
+        s = s.replace("Hoàng Tuấn", "tư liệu tham khảo")
     if any(tok in low for tok in _CONCEPT_JARGON_TRIGGERS):
         for pat, rep_lo, rep_hi in _CONCEPT_JARGON_REPLACEMENTS:
             s = pat.sub(lambda m, lo=rep_lo, hi=rep_hi: hi if m.group(0)[0].isupper() else lo, s)
@@ -503,7 +509,18 @@ def _normalize_public_concept_text(raw: str) -> str:
 
 
 _DROP_ALIAS_EXACT = frozenset({"day master"})
-_DROP_TAG_EXACT = frozenset({"dataset"})
+_DROP_TAG_EXACT = frozenset({"dataset", "hoang-tuan"})
+
+
+def _strip_hoang_tuan_title_suffix(title: str) -> str:
+    """Bỏ tên tác giả hiện đại '— Hoàng Tuấn...' khỏi tiêu đề khái niệm công khai (O(n))."""
+    if "hoàng tuấn" not in title.lower():
+        return title
+    out = title
+    for suf in (" — Hoàng Tuấn trích", " — Hoàng Tuấn p37", " — Hoàng Tuấn"):
+        if suf in out:
+            out = out.replace(suf, "")
+    return re.sub(r"[ \t]{2,}", " ", out).strip()
 
 
 def _should_drop_list_item(val: object, drop_exact: frozenset[str]) -> bool:
@@ -673,7 +690,8 @@ def filter_public_concepts(items: list[dict]) -> list[dict]:
         for title_field in ("canonical_vi", "vi"):
             if title_field in copy and isinstance(copy[title_field], str):
                 cleaned_title = _strip_key_doc_bang_paren(copy[title_field])
-                copy[title_field] = _strip_dataset_title_suffix(cleaned_title)
+                cleaned_title = _strip_dataset_title_suffix(cleaned_title)
+                copy[title_field] = _strip_hoang_tuan_title_suffix(cleaned_title)
         had_primary = False
         cleaned_empty = False
         for field in ("short_note", "note"):

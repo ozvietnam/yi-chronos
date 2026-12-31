@@ -187,9 +187,9 @@ def test_filter_public_concepts_cleans_all_ca321_p2_patterns() -> None:
     assert "thiết kế hệ thống, xử lý tình huống biên" in by_id[9148]["short_note"]
     assert "đánh đổi" in by_id[9148]["short_note"]
     assert "xung đột lợi ích" in by_id[9148]["short_note"]
-    assert by_id[9149]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"
+    assert by_id[9149]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc"
     assert by_id[9149]["category"] == "bieu-tuong"
-    assert by_id[9149]["tags_json"] == '["ha-lac", "hoang-tuan", "bieu-tuong", "ngon-ngu-doan"]'
+    assert by_id[9149]["tags_json"] == '["ha-lac", "bieu-tuong", "ngon-ngu-doan"]'
     assert by_id[9149]["short_note"] == "Cụm từ Hán-Việt\n- Bàn thuyên tại liễu: Con én sầu đậu trên cành liễu"
     assert by_id[9150]["short_note"] == "Xuân Phân: 21/3\nHạ Chí: 21/6\nThu Phân: 23/9\nĐông Chí: 22/12"
     assert by_id[8458]["thuan_viet_giai"] == "Phái VN phổ thông (Học Năng): mặc định Ly (dương)/Đoài (âm)."
@@ -254,7 +254,7 @@ def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
     assert r_raw.status_code == 200 and r_raw.json()["status"] == "ok"
     assert r_clean.status_code == 200 and r_clean.json()["status"] == "ok"
     assert r_raw.json()["concept"] == r_clean.json()["concept"]
-    assert r_clean.json()["concept"]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"
+    assert r_clean.json()["concept"]["canonical_vi"] == "Cụm từ biểu tượng Hà Lạc"
     assert r_clean.json()["concept"]["category"] == "bieu-tuong"
     assert r_stub.status_code == 200 and r_stub.json() == {"status": "not_found"}
     assert r_nonpd.status_code == 200 and r_nonpd.json() == {"status": "not_found"}
