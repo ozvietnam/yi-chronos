@@ -3704,7 +3704,7 @@ class DeepReadingWebRequest(BaseModel):
     force: bool = False   # True = luận LẠI (trừ xu mới); False = dùng bản đã lưu nếu có (miễn phí)
 
 
-@app.post("/api/hermes/deep-reading/enqueue")
+@app.post("/api/hermes/deep-reading/enqueue", dependencies=[Depends(_dep_require_user)])
 def hermes_deep_reading_enqueue(req: DeepReadingWebRequest, http_request: Request) -> dict:
     """Luận Sâu Trọn Đời ASYNC (web, login) — phê mệnh DeepSeek chạy ngầm 30-90s (99 xu).
     Precheck (sync/giờ sinh/quyền) trả sớm → enqueue → job_id; frontend poll /job/{id}.
@@ -3843,7 +3843,7 @@ def wallet_redeem(req: PromoRedeemRequest, http_request: Request) -> dict:
     return {"status": "ok", **r}
 
 
-@app.get("/api/wallet/transactions")
+@app.get("/api/wallet/transactions", dependencies=[Depends(_dep_require_user)])
 def wallet_me_transactions(http_request: Request, limit: int = 30) -> dict:
     """Lịch sử cộng/trừ xu (sổ cái riêng) của USER WEB đang đăng nhập."""
     from api.auth import require_user
@@ -4088,7 +4088,7 @@ def yi_hermes_soul_get(user_id: str, request: Request) -> dict:
     return {"status": "ok", "soul": soul.to_dict()}
 
 
-@app.put("/api/yi-hermes/soul/{user_id}")
+@app.put("/api/yi-hermes/soul/{user_id}", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_soul_update(user_id: str, req: YiHermesSoulUpdateRequest, request: Request) -> dict:
     """Partial update to Soul (only non-None fields are applied)."""
     from engine.yi_hermes import update_soul
@@ -4109,7 +4109,7 @@ def yi_hermes_soul_reset(user_id: str, request: Request) -> dict:
     return {"status": "ok", "soul": soul.to_dict()}
 
 
-@app.get("/api/yi-hermes/memory/{user_id}/facts")
+@app.get("/api/yi-hermes/memory/{user_id}/facts", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_list_facts(user_id: str, request: Request, category: str | None = None, limit: int = 50) -> dict:
     """List facts about user. Self-or-owner only."""
     from engine.yi_hermes import fact_categories_summary, list_facts
@@ -4152,7 +4152,7 @@ def yi_hermes_memory_delete_fact(fact_id: int, request: Request) -> dict:
     return {"status": "ok" if deleted else "not_found", "fact_id": fact_id}
 
 
-@app.get("/api/yi-hermes/memory/{user_id}/summaries")
+@app.get("/api/yi-hermes/memory/{user_id}/summaries", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_list_summaries(user_id: str, request: Request, limit: int = 20) -> dict:
     from engine.yi_hermes import list_summaries
 
@@ -4194,7 +4194,7 @@ def yi_hermes_memory_search(user_id: str, q: str, request: Request, limit: int =
     }
 
 
-@app.get("/api/yi-hermes/memory/{user_id}/top-terms")
+@app.get("/api/yi-hermes/memory/{user_id}/top-terms", dependencies=[Depends(_dep_require_user)])
 def yi_hermes_memory_top_terms(user_id: str, request: Request, limit: int = 10) -> dict:
     from engine.yi_hermes import top_viewed_terms
 
@@ -4357,7 +4357,7 @@ def yi_hermes_create_person(req: PersonCreateRequest, request: Request) -> dict:
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.get("/api/yi-hermes/persons")
+@app.get("/api/yi-hermes/persons", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_list_persons(
     request: Request,
     relationship_to_founder: str | None = None,
@@ -4387,7 +4387,7 @@ def yi_hermes_get_person(person_id: str, request: Request) -> dict:
     return {"status": "ok", "person": p.to_dict()}
 
 
-@app.put("/api/yi-hermes/persons/{person_id}")
+@app.put("/api/yi-hermes/persons/{person_id}", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_update_person(person_id: str, req: PersonUpdateRequest, request: Request) -> dict:
     from api.auth import require_owner
     from engine.yi_hermes.persons import update_person
@@ -4426,7 +4426,7 @@ def yi_hermes_add_person_note(person_id: str, req: PersonNoteRequest, request: R
     return {"status": "ok", "note_id": note_id}
 
 
-@app.get("/api/yi-hermes/persons/{person_id}/notes")
+@app.get("/api/yi-hermes/persons/{person_id}/notes", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_list_person_notes(person_id: str, request: Request, layer_hint: str | None = None, limit: int = 50) -> dict:
     from api.auth import require_owner
     from engine.yi_hermes.persons import list_notes
@@ -4476,7 +4476,7 @@ def yi_hermes_add_relationship(req: RelationshipCreateRequest, request: Request)
     return {"status": "ok", "relationship": rel.to_dict()}
 
 
-@app.get("/api/yi-hermes/relationships")
+@app.get("/api/yi-hermes/relationships", dependencies=[Depends(_dep_require_owner)])
 def yi_hermes_list_relationships(
     request: Request,
     person_id: str | None = None,
@@ -4673,7 +4673,7 @@ def yi_lexicon_resolve_distill(item_id: int, req: LexiconResolveItemRequest, req
 # ─── Lexicon conflict resolver (anh arbiter) ─────────────────────────────────
 
 
-@app.get("/api/yi-lexicon/conflicts")
+@app.get("/api/yi-lexicon/conflicts", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_list_conflicts(request: Request, status: str = "open", limit: int = 50) -> dict:
     """List conflict groups — mappings that disagree on (concept, dim_type, school)."""
     from api.auth import require_owner
@@ -4682,7 +4682,7 @@ def yi_lexicon_list_conflicts(request: Request, status: str = "open", limit: int
     return {"status": "ok", "conflicts": list_conflicts(status=status, limit=limit)}
 
 
-@app.post("/api/yi-lexicon/conflicts/{conflict_group_id}/resolve")
+@app.post("/api/yi-lexicon/conflicts/{conflict_group_id}/resolve", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_resolve_conflict(conflict_group_id: int, req: LexiconResolveConflictRequest, request: Request) -> dict:
     """Anh chốt conflict — 'resolved' (chọn primary) | 'kept_all' | 'dismissed'."""
     from api.auth import require_owner
@@ -5652,7 +5652,7 @@ def yi_research_job_status(job_id: str, request: Request) -> dict:
     return {"status": "ok", "job": job.to_dict()}
 
 
-@app.get("/api/yi-research/jobs")
+@app.get("/api/yi-research/jobs", dependencies=[Depends(_dep_require_owner)])
 def yi_research_list_jobs(request: Request, limit: int = 30, status: str | None = None) -> dict:
     """List recent jobs. Newest first."""
     from api.auth import require_owner
@@ -6737,7 +6737,7 @@ def yi_wiki_nhat_ky_create(req: NhatKyCreateRequest, request: Request) -> dict:
     return {"status": "ok", "entry": entry_to_dict(entry)}
 
 
-@app.get("/api/yi-wiki/nhat-ky/list")
+@app.get("/api/yi-wiki/nhat-ky/list", dependencies=[Depends(_dep_require_user)])
 def yi_wiki_nhat_ky_list(request: Request, limit: int = 100) -> dict:
     """Liệt kê nhật ký user (latest first). Login required."""
     from api.auth import require_user
@@ -7244,7 +7244,7 @@ RAW_PDFS_ROOT = PUBLISHING_PROJECT_ROOT / "data" / "raw_pdfs"
 UPLOAD_TEMP_ROOT = PUBLISHING_PROJECT_ROOT / "tmp_uploads"
 
 
-@app.get("/api/yi-publishing/books")
+@app.get("/api/yi-publishing/books", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_books(request: Request, hide_test: bool = False) -> dict:
     """List all books from books_store, merged with MinerU output detection. Owner-only.
 
@@ -7449,7 +7449,7 @@ def _build_lines_for_block(block: dict, region_id: str) -> list[dict]:
     return out
 
 
-@app.get("/api/yi-publishing/pages/{book_id}/{page_num}")
+@app.get("/api/yi-publishing/pages/{book_id}/{page_num}", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_page_layout(book_id: str, page_num: int, request: Request) -> dict:
     """Get layout JSON for a specific page (1-indexed). Owner-only.
 
@@ -7561,7 +7561,7 @@ def yi_publishing_page_layout(book_id: str, page_num: int, request: Request) -> 
     }
 
 
-@app.get("/api/yi-publishing/pages/{book_id}/{page_num}/image")
+@app.get("/api/yi-publishing/pages/{book_id}/{page_num}/image", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_page_image(book_id: str, page_num: int, request: Request):
     """Return page image (PNG rendered from origin PDF). Owner-only."""
     from api.auth import require_owner
@@ -8005,7 +8005,7 @@ class AutoTranslatePageRequest(BaseModel):
     luangiai_mode: bool = False  # if True, produce 2-layer translation (hanviet + luangiai)
 
 
-@app.post("/api/yi-publishing/pages/{book_id}/{page_num}/auto-translate")
+@app.post("/api/yi-publishing/pages/{book_id}/{page_num}/auto-translate", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_auto_translate_page(
     book_id: str, page_num: int, req: AutoTranslatePageRequest, request: Request,
 ) -> dict:
@@ -8936,7 +8936,7 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
     return {"status": "ok", "job": job}
 
 
-@app.get("/api/yi-publishing/jobs")
+@app.get("/api/yi-publishing/jobs", dependencies=[Depends(_dep_require_owner)])
 def yi_publishing_list_jobs(
     request: Request,
     active: bool = False,
@@ -9243,7 +9243,7 @@ def yi_admin_revoke_subscription(req: dict, request: Request) -> dict:
     return {"status": "ok", **result}
 
 
-@app.get("/api/admin/users-list-for-vip")
+@app.get("/api/admin/users-list-for-vip", dependencies=[Depends(_dep_require_owner)])
 def yi_admin_users_list_for_vip(request: Request) -> dict:
     """Admin: list all users (for picking who to grant VIP)."""
     from api.auth import get_current_user, AUTH_DB

@@ -78,7 +78,7 @@ def topup_create_order(req: CreateTopupOrderRequest, http_request: Request) -> d
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@router.get("/api/topup/orders/{order_code}")
+@router.get("/api/topup/orders/{order_code}", dependencies=[Depends(_dep_require_user)])
 def topup_get_order(order_code: str, http_request: Request) -> dict:
     from api.auth import require_user
     user = require_user(http_request)
@@ -88,7 +88,7 @@ def topup_get_order(order_code: str, http_request: Request) -> dict:
     return order
 
 
-@router.post("/api/topup/orders/{order_code}/demo-confirm")
+@router.post("/api/topup/orders/{order_code}/demo-confirm", dependencies=[Depends(_dep_require_user)])
 def topup_demo_confirm(order_code: str, http_request: Request) -> dict:
     from api.auth import require_user
     user = require_user(http_request)
@@ -209,7 +209,7 @@ def _dung_van_nam_12_thang(person: dict, target_year: int) -> dict:
     }
 
 
-@router.get("/api/hermes/van-nam-nhanh/latest")
+@router.get("/api/hermes/van-nam-nhanh/latest", dependencies=[Depends(_dep_require_user)])
 def van_nam_nhanh_latest(http_request: Request, person_key: str = "self", target_year: Optional[int] = None) -> dict:
     from api.auth import require_user
     user = require_user(http_request)
@@ -218,7 +218,7 @@ def van_nam_nhanh_latest(http_request: Request, person_key: str = "self", target
     return saved or {"status": "empty", "target_year": year}
 
 
-@router.post("/api/hermes/van-nam-nhanh")
+@router.post("/api/hermes/van-nam-nhanh", dependencies=[Depends(_dep_require_user)])
 def van_nam_nhanh_unlock(req: VanNamNhanhRequest, http_request: Request) -> dict:
     from api.auth import require_user
     from engine.deep_reading import _resolve

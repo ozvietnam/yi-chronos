@@ -879,7 +879,15 @@ def me(request: Request) -> dict:
     }
 
 
-@router.post("/register")
+def _dep_require_user(request: Request) -> dict:
+    return require_user(request)
+
+
+def _dep_require_owner(request: Request) -> dict:
+    return require_owner(request)
+
+
+@router.post("/register", dependencies=[Depends(_dep_require_owner)])
 def register(req: RegisterRequest, request: Request) -> dict:
     owner = require_owner(request)
     if req.role not in ("owner", "user"):
@@ -985,14 +993,6 @@ def signup(req: SignupRequest, request: Request, response: Response) -> dict:
         "person": None,
         "session_token": token,
     }
-
-
-def _dep_require_user(request: Request) -> dict:
-    return require_user(request)
-
-
-def _dep_require_owner(request: Request) -> dict:
-    return require_owner(request)
 
 
 @router.post("/setup-profile", dependencies=[Depends(_dep_require_user)])
@@ -1501,7 +1501,7 @@ def save_casting(req: CastingSave, request: Request) -> dict:
     return {"status": "ok", "id": new_id, "algo_version": av}
 
 
-@router.get("/my/castings")
+@router.get("/my/castings", dependencies=[Depends(_dep_require_user)])
 def list_castings(request: Request, method: Optional[str] = None,
                   limit: int = 50, offset: int = 0) -> dict:
     """List user's casting history (newest first), optional filter by method."""
