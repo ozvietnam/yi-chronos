@@ -207,7 +207,7 @@ const current = computed(
 .tk-active-dot {
   fill: var(--read-heading, #fffaf0);
   stroke: var(--read-bg, #0e0b09);
-  stroke-width: 1.2;
+  stroke-width: 1.8;
 }
 .tk-center {
   fill: var(--read-surface, #1c1611);
@@ -243,12 +243,13 @@ const current = computed(
   color: var(--read-text-dim, #bfa98b);
 }
 .tk-home-btn {
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--read-han, #e8be5a);
   background: var(--read-cite-bg, rgba(232, 190, 90, 0.1));
   color: var(--read-han, #e8be5a);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
 }

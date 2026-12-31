@@ -68,6 +68,8 @@ describe("TietKhiCompass", () => {
     expect(src).toContain("var(--hanh-moc");
     expect(src).toContain("var(--hanh-thuy");
     expect(src).toContain("prefers-reduced-motion: reduce");
+    expect(src).toMatch(/\.tk-home-btn\s*\{[^}]*min-height:\s*44px/);
+    expect(src).toMatch(/\.tk-active-dot\s*\{[^}]*stroke-width:\s*1\.8/);
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-/);
 
     app.unmount();
