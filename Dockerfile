@@ -111,8 +111,8 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
-# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 102 ấn phẩm PDF công cộng (tránh ổ gắn ngoài data/ che mất)
-# Nhúng tường minh 102 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
+# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 104 ấn phẩm PDF công cộng (tránh ổ gắn ngoài data/ che mất)
+# Nhúng tường minh 104 PDF công cộng (0 glob): 1 lệnh COPY đơn + 3 khối COPY đa tệp (4 lệnh COPY tổng) giữ Stage 2 xa trần 127 layer Docker.
 # Riêng nhan-tuong-linh-khu-ngu-sac-v1.0.pdf giữ dòng COPY đơn để tương thích tests/test_nhan_tuong_tiet_khi_khi_sac.py.
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (43 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (45 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -182,7 +182,9 @@ COPY \
     data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf \
     data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf \
     data/published/nhan-tuong-mantegazza-1890-v1.0.pdf \
+    data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf \
     data/published/nhan-tuong-mengzi-duong-khi-v1.0.pdf \
+    data/published/nhan-tuong-mengzi-tan-tam-v1.0.pdf \
     data/published/nhan-tuong-montaigne-1877-v1.0.pdf \
     data/published/nhan-tuong-mosso-1896-v1.0.pdf \
     data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf \

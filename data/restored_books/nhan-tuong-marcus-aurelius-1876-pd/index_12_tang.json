@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-marcus-aurelius-1876-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Meditations (Marcus Aurelius, George Long dịch 1876) về khiêm cung, tĩnh tâm, nếp nghĩ nhuộm màu thần thái và điều tiết tâm trước nét mặt.",
+  "monographs": [
+    {
+      "slug": "marcus-01-modesty-character",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khiêm cung và bản lĩnh điềm đạm",
+      "title_zh": "Book I · §2 (Remembrance)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "modesty and a manly character.",
+      "summary_vi": "Mở đầu quyển Suy tưởng, Marcus Aurelius không nhắc quyền lực hay dung mạo mà nhớ về nét khiêm cung và khí phách vững vàng (Thần cốt — 神骨). Hai phẩm chất ấy giúp ánh mắt và giọng nói luôn giữ thế cân bằng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dùng chuẩn mực đạo đức để tự rèn, không gán nhãn yếu hay mạnh lên đường nét bẩm sinh.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    },
+    {
+      "slug": "marcus-02-inner-retreat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Khoảng lặng ngay trong lòng mình",
+      "title_zh": "Book IV · §3 (Inner Retreat)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "For nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul",
+      "summary_vi": "Người ta thường tưởng phải đi thật xa mới thấy nhẹ lòng, nhưng Marcus nhắc khoảng lặng phục hồi nằm sẵn ở khả năng dừng lại hai nhịp thở và tự thu tâm về hiện tại. Giảm ồn trong tâm giúp dịu hẳn nét căng quanh mắt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trước khi bước vào cuộc họp khó, nghỉ hai nhịp thở êm giúp giọng nói giảm gấp gáp rõ rệt.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    },
+    {
+      "slug": "marcus-03-promontory-poise",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Vững như mũi đá trước sóng vỗ",
+      "title_zh": "Book IV · §49 (Steadiness)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.",
+      "summary_vi": "Hình ảnh đẹp về sự vững vàng không cứng nhắc: đứng yên vững trước tiếng ồn bên ngoài nhưng làm dịu cơn sóng quanh mình chứ không phản đòn gay gắt. Rất gần lý tưởng Bất động tâm của Mạnh Tử (#39, #45).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vững vàng là biết đặt giới hạn ôn hòa, không phải kìm nén cảm xúc rồi căng cứng cả người.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    },
+    {
+      "slug": "marcus-04-soul-dyed-thoughts",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nếp nghĩ nhuộm màu cho thần thái",
+      "title_zh": "Book V · §16 (Habitual Thoughts)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Such as are thy habitual thoughts, such also will be the character of thy mind ; for the soul is dyed by the thoughts.",
+      "summary_vi": "Câu song sinh kỳ diệu với Mạnh Tử · Tận Tâm (#45): những suy nghĩ lặp đi lặp lại mỗi ngày tự động nhuộm màu cho tâm trí, từ đó hiện ra thành Tình thái (情態) và ánh mắt trong giao tiếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không thể giả vờ thân thiện mãi bằng cơ mặt nếu trong lòng giữ đầy sự ngờ vực hay mệt mỏi.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    },
+    {
+      "slug": "marcus-05-look-within",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Quay vào trong xét giá trị thật",
+      "title_zh": "Book VI · §3 (Look Within)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Look within. Let neither the peculiar quality of anything nor its value escape thee.",
+      "summary_vi": "Một nhắc nhở thực chứng hiếm có: nhìn xuyên qua lớp vỏ trình diễn để thấy đúng tính chất và giá trị thật của sự việc — đúng thứ bậc Tâm & Ngôn hành cao hơn Hình tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng để ấn tượng 3 giây đầu từ một tấm ảnh thay thế thời gian tìm hiểu thực chất.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    },
+    {
+      "slug": "marcus-06-countenance-obeys-mind",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Chỉnh tâm trước khi chỉnh nét mặt",
+      "title_zh": "Book VII · §37 (Mind & Face)",
+      "primary_source_url": "https://archive.org/details/meditationsofmar00cara",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is a base thing for the countenance to be obedient and to regulate and compose itself as the mind commands, and for the mind not to be regulated and composed by itself.",
+      "summary_vi": "Lời khép hoàn mỹ cho cặp 23 (46 ấn phẩm · 23 Đông + 23 Tây): nếu nét mặt còn biết nghe lời tâm trí điều tiết, sao ta lại không tự điều tiết chính tâm trí trước tiên? (Âm chủ liễm — 音主斂 cũng khởi từ tâm yên).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Marcus Aurelius, George Long dịch 1876, Internet Archive). Chỉ dùng để tự quán sát nếp nghĩ, sự điềm tĩnh nội tâm và thái độ khoan hòa trong giao tiếp — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi lần muốn chỉnh vẻ mặt cho tươi, hãy thở chậm ba hơi và buông nhẹ hai vai trước.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (~170 CN), bản dịch Anh văn George Long (1876 · Internet Archive)",
+        "authors_vi": "Marcus Aurelius Antoninus (Meditations)",
+        "foundational_axioms_vi": "Sắc mặt tự nhiên nghe theo trạng thái bên trong; tâm trí được nhuộm màu bởi những suy nghĩ lặp lại hằng ngày.",
+        "polemical_target_vi": "Thói cố chỉnh biểu cảm bên ngoài trong khi bỏ mặc sự bồn chồn, nóng vội đang vận hành bên trong."
+      }
+    }
+  ]
+}

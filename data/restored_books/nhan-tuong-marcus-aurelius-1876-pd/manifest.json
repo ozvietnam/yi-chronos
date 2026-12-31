@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-marcus-aurelius-1876-pd",
+  "title_vi": "Marcus Aurelius",
+  "title_orig": "Meditations (Marcus Aurelius Antoninus, George Long trans., 1876)",
+  "author": "Marcus Aurelius · George Long dịch (1876 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-marcus-aurelius-1876-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/meditationsofmar00cara"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 261544,
+  "chars": 6282
+}
