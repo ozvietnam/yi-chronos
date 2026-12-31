@@ -726,6 +726,9 @@ const doiGio1943Note = computed(() => {
           </div>
         </div>
       </div>
+      <p class="dv-note" data-test="ngu-hanh-base-rate-note">
+        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành). Khuyết Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng khuyết Thổ chỉ 7,72% (do 4/12 địa chi mang hành Thổ). Thiếu hành ở 8 chữ gốc rất thường gặp — bảng trên tính theo số độ có cộng Tàng Can để đọc sát hơn.</em>
+      </p>
 
       <!-- ── Cách Cục ────────────────────────────────────────────── -->
       <template v-if="batTuData.cach_cuc">
