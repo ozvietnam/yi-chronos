@@ -720,3 +720,58 @@ def test_remaining_auth_before_422_sweep() -> None:
 
     with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
         assert client.get("/api/admin/users-list-for-vip").status_code == 403
+
+
+def test_317_chu_de_catalog_owner_only() -> None:
+    """Ca 317 (CD317-P1-01): khóa owner-only cho /api/chu-de-catalog và /{id}."""
+    from unittest.mock import patch
+
+    with patch("api.auth.get_current_user", return_value=None):
+        assert client.get("/api/chu-de-catalog").status_code == 401
+        assert client.get("/api/chu-de-catalog/bat-tu-can-ban").status_code == 401
+    with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
+        assert client.get("/api/chu-de-catalog").status_code == 403
+        assert client.get("/api/chu-de-catalog/bat-tu-can-ban").status_code == 403
+    with patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}):
+        assert client.get("/api/chu-de-catalog").status_code == 200
+        assert client.get("/api/chu-de-catalog/ha_do_lac_thu").status_code == 200
+
+
+def test_317_glossary_and_battu_markdown_clean() -> None:
+    """Ca 317 (CD317-P2-01): sạch thuật ngữ kỹ thuật ở glossary công khai và mã thô ở markdown Bát Tự."""
+    from engine.bat_tu.phu_uc_route import PATH_TRUNG_HOA, PhuUcResult, render_phu_uc_markdown
+    from engine.bat_tu.tong_cach_route import ALL_TONG_PATHS, TongResult, render_tong_markdown
+    from engine.yi_hermes.glossary import clean_public_glossary_dict
+
+    cleaned = clean_public_glossary_dict({
+        "term_vi": "Cách Cục",
+        "short_def": "Hành tinh chuyển động hiện tại tác động lên natal",
+        "long_def": "Nhật chủ (còn gọi Day Master). Đặt vào framework Tượng-Số-Lý-Chiêm, là layer 'bản chất tinh thần', overlay lên natal chart (real-time).",
+        "example": "Day Master Kỷ + bản khí Trụ Tháng Mùi.",
+    })
+    joined = f"{cleaned['short_def']} {cleaned['long_def']} {cleaned['example']}"
+    for bad in ("Pattern", "framework", "layer", "overlay", "natal", "chart", "real-time", "Day Master", "còn gọi là Nhật chủ"):
+        assert bad not in joined, (bad, joined)
+
+    md_pu = render_phu_uc_markdown(PhuUcResult(
+        day_master_stem="Giáp", day_master_element="mộc", strength_tag="trung_hòa",
+        pressure_dominant="quan_sát", path_id=PATH_TRUNG_HOA["path_id"],
+        dung_than=PATH_TRUNG_HOA["dung_than"], dung_than_elements=["mộc"],
+        ky_than=PATH_TRUNG_HOA["ky_than"], ky_than_elements=["kim"],
+        ly_do_sach=PATH_TRUNG_HOA["ly_do_sach"], trich_dan=PATH_TRUNG_HOA["trich_dan"],
+        hanh_dong=PATH_TRUNG_HOA["hanh_dong"], sach_nguon=["Trích Thiên Tủy"],
+    ))
+    assert "TRUNG_HÒA_LƯU_THÔNG" not in md_pu and "Trung hòa lưu thông" in md_pu
+    assert "quan_sát" not in md_pu and "Quan Sát" in md_pu
+    assert "trace" not in md_pu.lower()
+
+    p0 = ALL_TONG_PATHS[0]
+    md_tc = render_tong_markdown(TongResult(
+        is_tong=True, day_master_stem="Giáp", day_master_element="mộc",
+        path_id=p0["path_id"], ten_viet=p0["ten_viet"], condition=p0["condition"],
+        dung_than=p0["dung_than"], dung_than_elements=["hỏa"],
+        ky_than=p0["ky_than"], ky_than_elements=["thủy"],
+        ly_do_sach=p0["ly_do_sach"], trich_dan=p0["trich_dan"],
+        hanh_dong=p0["hanh_dong"], sach_nguon=["Trích Thiên Tủy"],
+    ))
+    assert p0["path_id"] not in md_tc and p0["ten_viet"] in md_tc

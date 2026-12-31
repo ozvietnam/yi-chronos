@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-mosso-1896-pd",
+  "title_vi": "Angelo Mosso (1896) · Sinh Lý Cảm Xúc",
+  "title_orig": "Fear (1896 · Translated by E. Lough & F. Kiesow)",
+  "author": "Angelo Mosso (1846–1910 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-mosso-1896-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/fearange00moss"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 199048,
+  "chars": 7323
+}
