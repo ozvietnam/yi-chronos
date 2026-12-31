@@ -1750,10 +1750,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Văn Vương Quan Nhân · Trang Tử Đức Sung Phù · Mạnh Tử Ly Lâu Thượng · Luận Ngữ Thái Bá · Lễ Ký Ngọc Tảo · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895 · Alexander Bain 1859 · Théodule Ribot 1897 · James Sully 1902 · Edward Scripture 1902 · Angelo Mosso 1896).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Nhân Vật Chí · Lễ Ký Nhạc Ký · Văn Vương Quan Nhân · Trang Tử Đức Sung Phù · Mạnh Tử Ly Lâu Thượng · Luận Ngữ Thái Bá · Lễ Ký Ngọc Tảo · Quản Tử Nội Nghiệp · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890 · Francis Warner 1885 · Hermann von Helmholtz 1895 · Alexander Bain 1859 · Théodule Ribot 1897 · James Sully 1902 · Edward Scripture 1902 · Angelo Mosso 1896 · Edward Titchener 1896).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 28 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 30 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
               <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
@@ -1865,6 +1865,14 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-mosso-1896-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Angelo Mosso (1896)</span>
               <span class="nt-pdf-sub">8 tr A5 · Vi mạch da mặt, hơi thở, ánh mắt &amp; giấc ngủ</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-quan-tu-noi-nghiep-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Quản Tử · Nội Nghiệp</span>
+              <span class="nt-pdf-sub">8 tr A5 · Dáng ngay, định tâm, hơi thở &amp; sắc diện an hòa</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-titchener-1896-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Edward Titchener (1896)</span>
+              <span class="nt-pdf-sub">8 tr A5 · Ánh mắt theo chú ý, mạch–thở &amp; nhịp cảm xúc</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
