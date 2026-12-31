@@ -31,6 +31,9 @@ def test_safe_child_path_blocks_traversal_and_symlink(tmp_path: Path) -> None:
     assert main_mod._safe_child_path(base, "book/../../secret.txt") is None
     assert main_mod._safe_child_path(base, "book\\..\\secret.txt") is None
     assert main_mod._safe_child_path(base, "bad\x00.png") is None
+    assert main_mod._safe_child_path(base, "bad:name.png") is None
+    assert main_mod._safe_child_path(base, "bad\rname.png") is None
+    assert main_mod._safe_child_path(base, "bad*glob.png") is None
     assert main_mod._safe_child_path(base, ".") is None
     assert main_mod._safe_child_path(base, "escape.png") is None
 
@@ -89,8 +92,18 @@ def test_cover_endpoints_block_traversal_and_escape(tmp_path: Path) -> None:
     (covers_root / "ok.jpg").write_bytes(b"\xff\xd8\xff\xe0")
     (upload_root / "u1-cover.jpg").write_bytes(b"\xff\xd8\xff\xe0")
 
+    (proj_root / "data").mkdir(parents=True)
+    (proj_root / "data" / "ai_keys.json").write_text('{"demo":"NOT_REAL"}', encoding="utf-8")
+
+    def _fake_get_book(bid: str):
+        if bid == "escaped-book":
+            return {"cover_path": str(secret)}
+        if bid == "root-secret-book":
+            return {"cover_path": "data/ai_keys.json"}
+        return None
+
     fake_store = SimpleNamespace(
-        get_book=lambda bid: {"cover_path": str(secret)} if bid == "escaped-book" else None,
+        get_book=_fake_get_book,
         book_exists=lambda bid: bid == "ok",
     )
 
@@ -100,15 +113,20 @@ def test_cover_endpoints_block_traversal_and_escape(tmp_path: Path) -> None:
         patch.object(main_mod, "UPLOAD_TEMP_ROOT", upload_root),
         patch("engine.yi_publishing.books_store.get_store", return_value=fake_store),
     ):
-        assert client.get("/api/yi-publishing/books/ok/cover").status_code == 200
-        assert client.get("/api/yi-publishing/books/ok/cover").headers.get("x-content-type-options") == "nosniff"
+        res_ok = client.get("/api/yi-publishing/books/ok/cover")
+        assert res_ok.status_code == 200
+        assert res_ok.headers.get("x-content-type-options") == "nosniff"
         res_esc = client.get("/api/yi-publishing/books/escaped-book/cover")
         assert res_esc.status_code == 404
         assert "PRIVATE_KEY_DATA" not in res_esc.text
+        res_root = client.get("/api/yi-publishing/books/root-secret-book/cover")
+        assert res_root.status_code == 404
+        assert "NOT_REAL" not in res_root.text
 
         assert client.get("/api/yi-publishing/uploads/u1/cover").status_code == 200
         assert client.get("/api/yi-publishing/uploads/../cover").status_code == 404
         assert client.get("/api/yi-publishing/uploads/..%2Fsecret/cover").status_code == 404
+        assert client.get("/api/yi-publishing/uploads/..%2f..%2fsecret/cover").status_code == 404
 
 
 def test_public_and_publishing_endpoints_mask_raw_exceptions(tmp_path: Path) -> None:
@@ -151,3 +169,72 @@ def test_public_and_publishing_endpoints_mask_raw_exceptions(tmp_path: Path) -> 
         res_recompute = client.post("/api/yi-publishing/books/demo/recompute-progress")
         assert res_recompute.status_code == 500
         assert sentinel not in res_recompute.json()["detail"]
+
+
+def test_page_image_blocks_cached_png_symlink_and_middle_json_escape(tmp_path: Path) -> None:
+    secret = tmp_path / "ext_secret.txt"
+    secret.write_text("EXT_SECRET_CONTENT", encoding="utf-8")
+    mineru_root = tmp_path / "mineru"
+    ocr_dir = mineru_root / "b1" / "ocr"
+    page_images = ocr_dir / "page_images"
+    page_images.mkdir(parents=True)
+    (ocr_dir / "b1_content_list_v2.json").write_text("[]", encoding="utf-8")
+    (page_images / "p0001.png").symlink_to(secret)
+    (ocr_dir / "b1_middle.json").symlink_to(secret)
+
+    with patch.object(main_mod, "MINERU_OUTPUT_ROOT", mineru_root):
+        res = client.get("/api/yi-publishing/pages/b1/1/image")
+        assert "EXT_SECRET_CONTENT" not in res.text
+        assert res.json().get("status") == "error"
+        assert main_mod._find_middle_json("b1") is None
+        assert main_mod._find_middle_json("../b1") is None
+
+
+def test_finalize_handles_symlinked_project_root_and_preserves_429_retry(tmp_path: Path) -> None:
+    real_root = tmp_path / "real_root"
+    (real_root / "uploads").mkdir(parents=True)
+    (real_root / "raw_pdfs").mkdir(parents=True)
+    (real_root / "covers").mkdir(parents=True)
+    link_root = tmp_path / "link_root"
+    link_root.symlink_to(real_root)
+    (real_root / "uploads" / "t1.pdf").write_bytes(b"%PDF-1.4\n")
+    saved_books: dict[str, dict] = {}
+    fake_store = SimpleNamespace(
+        book_exists=lambda bid: bid in saved_books,
+        add_book=lambda **kw: saved_books.setdefault(kw["book_id"], kw),
+    )
+    with (
+        patch.object(main_mod, "PUBLISHING_PROJECT_ROOT", link_root),
+        patch.object(main_mod, "UPLOAD_TEMP_ROOT", link_root / "uploads"),
+        patch.object(main_mod, "RAW_PDFS_ROOT", link_root / "raw_pdfs"),
+        patch.object(main_mod, "COVERS_ROOT", link_root / "covers"),
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch("engine.yi_publishing.books_store.get_store", return_value=fake_store),
+        patch("engine.yi_publishing.cover_extractor.extract_pdf_metadata", return_value={"page_count": 3}),
+    ):
+        res = client.post(
+            "/api/yi-publishing/books/finalize",
+            json={"temp_id": "t1", "book_id": "sym-book", "title_vi": "Demo"},
+        )
+        assert res.status_code == 200
+        assert res.json()["book"]["pdf_path"] == "raw_pdfs/sym-book.pdf"
+
+    def rate_boom(*_args, **_kwargs):
+        raise RuntimeError("HTTP 429 rate limit exceeded secret_token_xyz")
+
+    with (
+        patch("api.auth.require_owner", return_value={"user_id": 1, "role": "owner"}),
+        patch.object(main_mod, "yi_publishing_page_layout", return_value={
+            "status": "ok",
+            "regions": [{"region_id": "r001", "type": "text", "lines": [{"line_id": "l1", "source_text": "道"}]}],
+        }),
+        patch.object(main_mod, "TRANSLATIONS_ROOT", tmp_path / "trans"),
+        patch("engine.yi_publishing.translator.translate_page_lines", side_effect=rate_boom),
+    ):
+        res_tr = client.post("/api/yi-publishing/pages/sym-book/1/auto-translate", json={})
+        assert res_tr.status_code == 200
+        out = res_tr.json()
+        assert out["status"] == "error"
+        assert out["rate_limited"] is True
+        assert "429" in out["message"]
+        assert "secret_token_xyz" not in out["message"]

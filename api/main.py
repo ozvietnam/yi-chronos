@@ -6999,23 +6999,38 @@ def yi_publishing_books(hide_test: bool = False) -> dict:
 
 
 def _safe_path_segment(value: str) -> bool:
-    """Validate a single URL/path segment (no separators, null bytes, or dot segments)."""
-    return bool(value) and "\x00" not in value and "/" not in value and "\\" not in value and value not in (".", "..")
+    """Validate a single URL/path segment (no separators, null bytes, dot segments, control, glob, or drive chars)."""
+    if not value or value in (".", ".."):
+        return False
+    return not any(ch in value for ch in ("\x00", "/", "\\", "\r", "\n", ":", "*", "?", "[", "]"))
 
 
 def _safe_child_path(base: Path, *parts: str) -> Optional[Path]:
     """Resolve child path strictly inside base directory; return None on traversal or symlink escape."""
     if not parts or any(not _safe_path_segment(p) for p in parts):
         return None
-    base_resolved = base.resolve()
-    candidate = (base_resolved / Path(*parts)).resolve()
     try:
+        base_resolved = base.resolve()
+        candidate = (base_resolved / Path(*parts)).resolve()
         candidate.relative_to(base_resolved)
-    except ValueError:
+    except (OSError, ValueError):
         return None
     if candidate == base_resolved:
         return None
     return candidate
+
+
+def _is_within(path: Path, base: Path) -> Optional[Path]:
+    """Resolve path and return it if strictly inside base, else None."""
+    try:
+        base_resolved = base.resolve()
+        resolved = path.resolve()
+        resolved.relative_to(base_resolved)
+    except (OSError, ValueError):
+        return None
+    if resolved == base_resolved:
+        return None
+    return resolved
 
 
 def _resolve_book_content(book_id: str) -> Optional[dict]:
@@ -7023,14 +7038,15 @@ def _resolve_book_content(book_id: str) -> Optional[dict]:
     book_dir = _safe_child_path(MINERU_OUTPUT_ROOT, book_id)
     if book_dir is None or not book_dir.is_dir():
         return None
-    v2_files = list(book_dir.rglob("*_content_list_v2.json"))
-    if not v2_files:
-        return None
-    return {
-        "v2_path": v2_files[0],
-        "book_dir": book_dir,
-        "ocr_dir": v2_files[0].parent,
-    }
+    for v2_file in book_dir.rglob("*_content_list_v2.json"):
+        v2_resolved = _is_within(v2_file, book_dir)
+        if v2_resolved is not None and v2_resolved.is_file():
+            return {
+                "v2_path": v2_resolved,
+                "book_dir": book_dir,
+                "ocr_dir": v2_resolved.parent,
+            }
+    return None
 
 
 @app.get("/api/yi-publishing/books/{book_id}/pages")
@@ -7058,11 +7074,14 @@ def yi_publishing_pages(book_id: str) -> dict:
 
 def _find_middle_json(book_id: str) -> Optional[Path]:
     """Find middle.json (has line-level structure)."""
-    book_dir = MINERU_OUTPUT_ROOT / book_id
-    if not book_dir.exists():
+    book_dir = _safe_child_path(MINERU_OUTPUT_ROOT, book_id)
+    if book_dir is None or not book_dir.is_dir():
         return None
-    candidates = list(book_dir.rglob("*_middle.json"))
-    return candidates[0] if candidates else None
+    for candidate in book_dir.rglob("*_middle.json"):
+        resolved = _is_within(candidate, book_dir)
+        if resolved is not None and resolved.is_file():
+            return resolved
+    return None
 
 
 def _pages_meta_for_book(book_id: str) -> list:
@@ -7123,7 +7142,7 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
     try:
         middle = json.loads(middle_path.read_text())
     except Exception:  # noqa: BLE001
-        logger.exception("yi_publishing_page_detail failed for book_id=%s", book_id)
+        logger.exception("yi_publishing_page_layout failed for book_id=%s", book_id)
         return {"status": "error", "message": "Failed to load page metadata"}
 
     pdf_info = middle.get("pdf_info", [])
@@ -7148,7 +7167,9 @@ def yi_publishing_page_layout(book_id: str, page_num: int) -> dict:
                         break
 
     # Translations dir
-    trans_dir = TRANSLATIONS_ROOT / book_id / f"p{page_num:04d}"
+    trans_dir = _safe_child_path(TRANSLATIONS_ROOT, book_id, f"p{page_num:04d}")
+    if trans_dir is None:
+        return {"status": "error", "message": "Invalid book or page identifier"}
 
     enriched_regions = []
     for idx, block in enumerate(blocks, start=1):
@@ -7227,26 +7248,38 @@ def yi_publishing_page_image(book_id: str, page_num: int):
         return {"status": "error", "message": "Page out of range"}
 
     # Cache: render PNG once on demand
-    cache_dir = info["ocr_dir"] / "page_images"
+    cache_dir = _safe_child_path(info["ocr_dir"], "page_images")
+    if cache_dir is None or _is_within(cache_dir, info["book_dir"]) is None:
+        return {"status": "error", "message": "Invalid cache path"}
     cache_dir.mkdir(exist_ok=True)
-    cached_png = cache_dir / f"p{page_num:04d}.png"
-    if not cached_png.exists():
-        # Render from origin PDF
-        origin_pdfs = list(info["ocr_dir"].glob("*_origin.pdf"))
-        if not origin_pdfs:
+    cached_png = _safe_child_path(cache_dir, f"p{page_num:04d}.png")
+    if cached_png is None or _is_within(cached_png, info["book_dir"]) is None:
+        return {"status": "error", "message": "Invalid page image path"}
+    if not cached_png.is_file():
+        # Render from origin PDF (containment-checked)
+        origin_pdf = None
+        for cand in info["ocr_dir"].glob("*_origin.pdf"):
+            resolved = _is_within(cand, info["book_dir"])
+            if resolved is not None and resolved.is_file():
+                origin_pdf = resolved
+                break
+        if origin_pdf is None:
             return {"status": "error", "message": "Origin PDF not found"}
+        tmp_png = cache_dir / f".p{page_num:04d}.tmp.png"
         try:
             import fitz
-            doc = fitz.open(str(origin_pdfs[0]))
+            doc = fitz.open(str(origin_pdf))
             try:
                 if page_num > doc.page_count:
                     return {"status": "error", "message": f"Page {page_num} out of range"}
                 page = doc[page_num - 1]
                 pix = page.get_pixmap(matrix=fitz.Matrix(150/72, 150/72))
-                pix.save(str(cached_png))
+                pix.save(str(tmp_png))
             finally:
                 doc.close()
+            tmp_png.replace(cached_png)
         except Exception:  # noqa: BLE001
+            tmp_png.unlink(missing_ok=True)
             logger.exception("yi_publishing_page_image render failed for book_id=%s page=%s", book_id, page_num)
             return {"status": "error", "message": "Failed to render page image"}
 
@@ -7289,9 +7322,15 @@ def yi_publishing_save_translation(
     """Save translation for whole region (legacy). Owner-only."""
     from api.auth import require_owner
     require_owner(request)
-    trans_dir = TRANSLATIONS_ROOT / book_id / f"p{page_num:04d}"
+    if page_num < 1 or not _safe_path_segment(region_id):
+        raise HTTPException(status_code=400, detail="Invalid page or region identifier")
+    trans_dir = _safe_child_path(TRANSLATIONS_ROOT, book_id, f"p{page_num:04d}")
+    if trans_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book or page identifier")
     trans_dir.mkdir(parents=True, exist_ok=True)
-    trans_path = trans_dir / f"{region_id}.json"
+    trans_path = _safe_child_path(trans_dir, f"{region_id}.json")
+    if trans_path is None:
+        raise HTTPException(status_code=400, detail="Invalid region identifier")
 
     # Load existing (preserve lines if present)
     existing = {}
@@ -7349,7 +7388,9 @@ def yi_publishing_redraw_region(
     prefix = f"p{page_num:04d}-{region_id}"
     existing = list(book_dir.glob(f"{prefix}-*.png"))
     seq = len(existing) + 1
-    out_path = book_dir / f"{prefix}-v{seq:02d}.png"
+    out_path = _safe_child_path(book_dir, f"{prefix}-v{seq:02d}.png")
+    if out_path is None:
+        raise HTTPException(status_code=400, detail="Invalid output identifier")
 
     # Build prompt
     prompt = build_redraw_prompt(
@@ -7368,7 +7409,9 @@ def yi_publishing_redraw_region(
             timeout=600,
         )
         # Save metadata
-        meta_path = out_path.with_suffix(".json")
+        meta_path = _safe_child_path(book_dir, f"{prefix}-v{seq:02d}.json")
+        if meta_path is None:
+            raise HTTPException(status_code=400, detail="Invalid metadata identifier")
         meta_path.write_text(json.dumps({
             **result,
             "book_id": book_id, "page_num": page_num, "region_id": region_id,
@@ -7399,15 +7442,19 @@ def yi_publishing_redrawn_image(book_id: str, filename: str):
 @app.get("/api/yi-publishing/regions/{book_id}/{page_num}/{region_id}/redrawn")
 def yi_publishing_list_redrawn(book_id: str, page_num: int, region_id: str) -> dict:
     """List all redrawn versions for a region."""
+    if page_num < 1 or not _safe_path_segment(region_id):
+        return {"status": "ok", "versions": []}
     book_dir = _safe_child_path(REDRAWN_ROOT, book_id)
     if book_dir is None or not book_dir.is_dir():
         return {"status": "ok", "versions": []}
     prefix = f"p{page_num:04d}-{region_id}"
     versions = []
     for png in sorted(book_dir.glob(f"{prefix}-*.png")):
-        meta_path = png.with_suffix(".json")
+        if _is_within(png, book_dir) is None:
+            continue
+        meta_path = _is_within(png.with_suffix(".json"), book_dir)
         meta = {}
-        if meta_path.exists():
+        if meta_path is not None and meta_path.is_file():
             try:
                 meta = json.loads(meta_path.read_text())
             except Exception:
@@ -7649,7 +7696,11 @@ def yi_publishing_auto_translate_page(
         return layout_resp
 
     regions = layout_resp["regions"]
-    trans_dir = TRANSLATIONS_ROOT / book_id / f"p{page_num:04d}"
+    if page_num < 1:
+        return {"status": "error", "message": "Page out of range"}
+    trans_dir = _safe_child_path(TRANSLATIONS_ROOT, book_id, f"p{page_num:04d}")
+    if trans_dir is None:
+        return {"status": "error", "message": "Invalid book or page identifier"}
     trans_dir.mkdir(parents=True, exist_ok=True)
 
     # Collect ALL lines from text-like regions into one batch
@@ -7720,13 +7771,16 @@ def yi_publishing_auto_translate_page(
             allow_paid_fallback=req.allow_paid_fallback,
             two_layer=req.luangiai_mode,
         )
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         logger.exception("yi_publishing_auto_translate failed for book_id=%s page=%s", book_id, page_num)
+        err_text = str(e)
+        is_rate_limit = "429" in err_text or "rate" in err_text.lower()
         return {
             "status": "error",
             "book_id": book_id,
             "page_num": page_num,
-            "message": "Translation failed",
+            "rate_limited": is_rate_limit,
+            "message": "Translation rate limited (429)" if is_rate_limit else "Translation failed",
         }
 
     translations_by_id = result["translations_by_line_id"]
@@ -7893,17 +7947,20 @@ def yi_publishing_auto_batch(book_id: str, req: AutoBatchRequest, request: Reque
             try:
                 result = yi_publishing_auto_translate_page(book_id, page_num, sub_req)
                 msg = result.get("message", "") if result.get("status") == "error" else ""
-                if "429" in (msg or "") or "rate" in (msg or "").lower():
-                    last_err = msg
+                if result.get("rate_limited") or "429" in (msg or "") or "rate" in (msg or "").lower():
+                    last_err = msg or "Translation rate limited (429)"
                     time.sleep(5 + attempt * 5)  # backoff
                     continue
                 break
-            except Exception as e:
-                last_err = str(e)
-                if attempt < req.retry_on_429 and ("429" in last_err or "rate" in last_err.lower()):
+            except Exception as e:  # noqa: BLE001
+                err_text = str(e)
+                is_rate_limit = "429" in err_text or "rate" in err_text.lower()
+                logger.exception("yi_publishing_auto_batch failed for book_id=%s page=%s", book_id, page_num)
+                last_err = "Translation rate limited (429)" if is_rate_limit else "Translation batch failed"
+                if attempt < req.retry_on_429 and is_rate_limit:
                     time.sleep(5 + attempt * 5)
                     continue
-                result = {"status": "error", "message": last_err}
+                result = {"status": "error", "rate_limited": is_rate_limit, "message": last_err}
                 break
 
         if result is None:
@@ -8031,9 +8088,15 @@ def yi_publishing_save_line_translation(
     """Save translation for a single line within a region. Owner-only."""
     from api.auth import require_owner
     require_owner(request)
-    trans_dir = TRANSLATIONS_ROOT / book_id / f"p{page_num:04d}"
+    if page_num < 1 or not _safe_path_segment(region_id):
+        raise HTTPException(status_code=400, detail="Invalid page or region identifier")
+    trans_dir = _safe_child_path(TRANSLATIONS_ROOT, book_id, f"p{page_num:04d}")
+    if trans_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book or page identifier")
     trans_dir.mkdir(parents=True, exist_ok=True)
-    trans_path = trans_dir / f"{region_id}.json"
+    trans_path = _safe_child_path(trans_dir, f"{region_id}.json")
+    if trans_path is None:
+        raise HTTPException(status_code=400, detail="Invalid region identifier")
 
     # Load existing
     existing = {}
@@ -8168,6 +8231,7 @@ async def yi_publishing_upload_pdf(request: Request, file: UploadFile = File(...
         extract_cover(temp_pdf, temp_cover)
     except Exception:  # noqa: BLE001
         temp_pdf.unlink(missing_ok=True)
+        temp_cover.unlink(missing_ok=True)
         logger.exception("yi_publishing_upload_book failed to parse PDF")
         raise HTTPException(status_code=422, detail="Cannot parse PDF file")
 
@@ -8229,7 +8293,7 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
     if final_pdf is None or final_cover is None:
         raise HTTPException(status_code=400, detail="Invalid book identifier")
     temp_pdf.replace(final_pdf)
-    if temp_cover.exists():
+    if temp_cover.is_file():
         temp_cover.replace(final_cover)
 
     # Extract page_count from final PDF
@@ -8239,6 +8303,7 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
     except Exception:
         page_count = 0
 
+    pub_root = PUBLISHING_PROJECT_ROOT.resolve()
     try:
         book = store.add_book(
             book_id=req.book_id,
@@ -8249,8 +8314,8 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
             language=req.language,
             school=req.school,
             notes=req.notes,
-            pdf_path=str(final_pdf.relative_to(PUBLISHING_PROJECT_ROOT)),
-            cover_path=str(final_cover.relative_to(PUBLISHING_PROJECT_ROOT)) if final_cover.exists() else "",
+            pdf_path=str(final_pdf.relative_to(pub_root)),
+            cover_path=str(final_cover.relative_to(pub_root)) if final_cover.is_file() else "",
             cover_custom=False,
             page_count=page_count,
         )
@@ -8273,12 +8338,8 @@ def yi_publishing_book_cover(book_id: str):
         cp = Path(book["cover_path"])
         if not cp.is_absolute():
             cp = PUBLISHING_PROJECT_ROOT / cp
-        try:
-            cp_resolved = cp.resolve()
-            cp_resolved.relative_to(PUBLISHING_PROJECT_ROOT.resolve())
-        except ValueError:
-            cp_resolved = None
-        if cp_resolved is not None and cp_resolved.is_file():
+        cp_resolved = _is_within(cp, COVERS_ROOT)
+        if cp_resolved is not None and cp_resolved.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and cp_resolved.is_file():
             return FileResponse(cp_resolved, media_type="image/jpeg", headers={"X-Content-Type-Options": "nosniff"})
     # Default location guess
     default_cover = _safe_child_path(COVERS_ROOT, f"{book_id}.jpg")
@@ -8320,7 +8381,7 @@ async def yi_publishing_upload_custom_cover(book_id: str, request: Request, file
 
     updated = store.update_book(
         book_id,
-        cover_path=str(final_cover.relative_to(PUBLISHING_PROJECT_ROOT)),
+        cover_path=str(final_cover.relative_to(PUBLISHING_PROJECT_ROOT.resolve())),
         cover_custom=True,
     )
     return {"status": "ok", "book": updated}
