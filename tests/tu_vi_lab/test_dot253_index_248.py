@@ -68,11 +68,12 @@ def test_dot253_index_248_prs_81_monographs_43_pdfs() -> None:
     text = INDEX.read_text(encoding="utf-8")
     assert "## 11. Mốc `237` PR, `79` Chuyên Khảo & `41` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
     assert "## 12. Mốc `248` PR, `81` Chuyên Khảo & `43` Ấn Phẩm PDF A4 Mới Đã Gộp" in text
+    sec12 = text.split("## 12.", 1)[1]
 
     prs_11 = ("#874", "#876", "#878", "#881", "#888", "#893", "#901", "#902", "#903", "#906", "#910")
     assert len(prs_11) == 11
     for tag in prs_11:
-        assert tag in text, f"Thiếu PR {tag} trong Mục 12"
+        assert tag in sec12, f"Thiếu PR {tag} trong Mục 12"
 
     numbered = [p for p in DOC_DIR.glob("[0-9][0-9]-*.md") if not p.name.startswith("00-")]
     assert len(numbered) == 81, len(numbered)
@@ -88,7 +89,7 @@ def test_dot253_index_248_prs_81_monographs_43_pdfs() -> None:
         with fitz.open(p) as doc:
             total_pages += len(doc)
     assert total_pages == 667, total_pages
-    assert f"{total_bytes:,}".replace(",", ".") in text
+    assert f"{total_bytes:,}".replace(",", ".") in sec12
 
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts/check_campbell_1931_gate.py"), "--json"],
