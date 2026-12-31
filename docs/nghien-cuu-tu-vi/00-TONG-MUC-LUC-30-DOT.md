@@ -364,3 +364,30 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - *Florence Campbell 1931* giữ khóa sạch tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py`: `locked_clean | violations=0`).
 - **PR `#913`** (Đợt 252, nhúng `phong-thuy-thoi-quan-thien-v1.0.pdf` lên **`62/62` PDF công cộng**: `28.116.699 B` tại `#905` `54eaef78a`, hoặc `28.118.717 B` / `26,82 MiB` trên `add076862` sau `#900` `+2.018 B`; giữ **`35` layer Stage 2**) đã qua kiểm toán độc lập R2 nội bộ và đang chờ CI xanh (chưa tính vào tổng `248` cho tới khi gộp xong).
 
+---
+
+## 13. Mốc `257` PR, `85` Chuyên Khảo, `44` Ấn Phẩm PDF A4 (`805` Trang) & `70/70` PDF Docker (bổ sung `+9` PR `#913..#1022` sau mốc `248`)
+
+> **Quy ước kiểm đếm:** `248` (Mục 12) `+ 9` PR chuỗi `yi-tu-vi` đã gộp (`#913, #919, #924, #927, #938, #1015, #1016, #1020, #1022`) `= 257` PR đã gộp; **`85`** chuyên khảo (`01..85`, chưa kể tệp mục lục `00-`); **`44`** ấn phẩm PDF A4 mới (`667` trang / `12.556.628 B` từ Mục 12 `+ 138` trang / `5.038.744 B` = **`805` trang A4**, **`17.595.372 B` = `16,78 MiB`**). Trên `origin/main @ 956918ed9`, Docker nhúng tường minh **`70` PDF công cộng** (`35.708.139 B` / `34,05 MiB`, giữ nguyên **`35` layer Stage 2**).
+
+### 13.1. Ấn phẩm PDF song ngữ A4 mới bổ sung (`+138` trang · nâng tổng lên `44` PDF / `805` trang)
+
+| STT | Tệp PDF (`data/published/`) | Trang | Dung lượng | Nội dung chính | PR gộp |
+| ---: | --- | ---: | ---: | --- | --- |
+| 44 | `tu-dien-luc-thu-hu-tu-song-ngu-v1.0.pdf` | 138 | `5.038.744 B` | Trọn bộ **2.948 chữ Hán cổ** (`248` gốc *Thuyết Văn* Q.`01–14` + `2.700` *Khang Hi* A–Z tách **Đ**) & **36 hư tự** (*Kinh Truyện Thích Từ*, 1798); nhúng trực tiếp API thư viện (`content.md` + `manifest.json`) & Docker `70` PDF | `#1020` (`1e4990e6`) |
+
+### 13.2. `4` chuyên khảo mới (`82–85`) & `4` PR hạ tầng / kiểm định / vá hội tụ (`#913..#1022`)
+
+- `#913` (Đợt 252, `b3cfec7e`): nhúng tường minh `phong-thuy-thoi-quan-thien-v1.0.pdf` (`#903`) lên `62/62` PDF công cộng trong Docker, giữ `35` layer Stage 2.
+- `#919` (Đợt 253, `ea7c246d`): cập nhật Tổng Mục Lục Mục 12 mốc `248` PR, `81` chuyên khảo & `43` PDF A4 (`667` trang).
+- `#924` (Đợt 254, `513eadf4`): Việt hóa chuỗi `"KHÔNG predict"` trong đầu ra *Hôn Nhân Song Phái* (`engine/cross_paradigm/hon_nhan_song_phai.py`).
+- `#927` (Đợt 255, `88ba4581`): **Chuyên khảo 82** — thiên lệch nhân khẩu học `14` họ phổ biến Việt Nam (`89,1%` thô) trên bảng tần suất `1–9` (điểm bất động `83` tệp / `175.836` chữ cái).
+- `#938` (Đợt 256, `68ea1cd5`): **Chuyên khảo 83** — phân tích độ nhạy tên đệm truyền thống `Văn` (`{1,4,5}`) vs `Thị` (`{2,8,9}`) trên bảng `1–9` (điểm bất động `84` tệp / `177.051` chữ cái).
+- `#1015` (Đợt 258, `8f2a6de1`): **Chuyên khảo 84** — kiểm định độ lệch hội tụ *So Đôi* (`400` cặp: `60/182` nhãn `đồng_tham` do ép hòa trung tính thành *"thuận"*; đếm đôi `3×net` lệch `-24..+15` điểm) và *Trang Hội Tụ 12 Môn* (`96` lượt: hòa `75,0%` ở 2 môn & `25,0%` ở 3 môn, `100%` phá hòa theo `bat_tu`; bất đối xứng `can_tiet_giam`).
+- `#1016` (Đợt 259, `f0a4ef54`): chặn `bool`/`nan`/`inf` trong `_pano_net` và `is_pct`; bỏ ép phiếu `"can_boi_duong"` & chặn `divergences` giả khi Bát Tự thiếu `self_party_pct`; công khai `concordance_tied` / `concordance_tied_directions` / `concordance_tie_note_vi`.
+- `#1022` (Đợt 260, `956918ed`): **Chuyên khảo 85** — tỷ lệ nền *Inclusion Table* (`1–9`) trên `1.120` tổ hợp tên Việt mô phỏng chuẩn bị chống *Barnum* trước mốc `2027-01-01` (`97,49%–100,00%` thiếu `>= 1` chữ số; số `5` nổi trội `67,24%–84,99%`).
+
+### 13.3. Trạng thái giữ khóa *Campbell 1931* & hàng đợi
+- *Florence Campbell 1931* vẫn **khóa sạch** tới `2027-01-01T00:00:00Z` (`scripts/check_campbell_1931_gate.py --json`: `locked_clean | scanned_files=151 | violations=[]`).
+- **PR `#1024`** (Đợt 261, đồng bộ chặn `bool`/`nan`/`inf`/`None` & nhãn `một_phía` trong `engine/cross_paradigm/ban_hoi_tu_1_trang.py`) đã đạt kiểm toán độc lập `ĐẠT (0/0/0)` và đang chờ CI hoàn tất (chưa tính vào tổng `257` cho tới khi gộp xong).
+
