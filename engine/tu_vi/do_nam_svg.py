@@ -2,28 +2,22 @@
 
 do_nam_svg(birth, gender, year) → SVG 12 cung + tứ hóa năm rọi lên cung của người đó
 + header 3 lớp (Hoàng Cực năm-quẻ · Đại Vận · Lưu Niên). Paradigm đọc-đồng-dạng:
-đọc CẤU TRÚC của năm để HÀNH cho thuận, KHÔNG phán việc (Iron Rule #4/#6/#8).
+đọc CẤU TRÚC của năm để HÀNH cho thuận, KHÔNG phán việc.
 SVG chạy thẳng trên trình duyệt (sao tiếng Việt; CJK năm-quẻ qua font hệ thống).
 """
 from __future__ import annotations
 
+from engine.tu_vi.an_sao import TU_HOA_TABLE as _TU_HOA_TABLE
+
 CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"]
 
-# Tứ hóa theo CAN năm (Bắc phái chuẩn): (Lộc, Quyền, Khoa, Kỵ) — tên sao tiếng Việt
-TU_HOA = {
-    "Giáp": ("Liêm Trinh", "Phá Quân", "Vũ Khúc", "Thái Dương"),
-    "Ất":   ("Thiên Cơ", "Thiên Lương", "Tử Vi", "Thái Âm"),
-    "Bính": ("Thiên Đồng", "Thiên Cơ", "Văn Xương", "Liêm Trinh"),
-    "Đinh": ("Thái Âm", "Thiên Đồng", "Thiên Cơ", "Cự Môn"),
-    "Mậu":  ("Tham Lang", "Thái Âm", "Hữu Bật", "Thiên Cơ"),
-    "Kỷ":   ("Vũ Khúc", "Tham Lang", "Thiên Lương", "Văn Khúc"),
-    "Canh": ("Thái Dương", "Vũ Khúc", "Thái Âm", "Thiên Đồng"),
-    "Tân":  ("Cự Môn", "Thái Dương", "Văn Khúc", "Văn Xương"),
-    "Nhâm": ("Thiên Lương", "Tử Vi", "Tả Phụ", "Vũ Khúc"),
-    "Quý":  ("Phá Quân", "Cự Môn", "Thái Âm", "Tham Lang"),
-}
 HOA_LABEL = ["Lộc", "Quyền", "Khoa", "Kỵ"]
+# Tứ hóa theo CAN năm — lấy trực tiếp từ an_sao.TU_HOA_TABLE làm nguồn chuẩn duy nhất
+TU_HOA = {
+    stem: tuple(row[lab] for lab in HOA_LABEL)
+    for stem, row in _TU_HOA_TABLE.items()
+}
 HOA_COLOR = {"Lộc": "#2f8a4a", "Quyền": "#2f5d8a", "Khoa": "#8a6a1a", "Kỵ": "#c0392b"}
 # vị trí cung trên lưới 4×4 (chuẩn Tử Vi: 巳午未申 trên, 寅丑子亥 dưới)
 POS = {"Tỵ": (0, 0), "Ngọ": (0, 1), "Mùi": (0, 2), "Thân": (0, 3),
