@@ -36,11 +36,12 @@ BOOKS: tuple[tuple[str, str, str], ...] = (
     ),
 )
 
-# Times New Roman + Courier New giữ nguyên 100% bảng ánh xạ ToUnicode CMap tiếng Việt.
+# Be Vietnam Pro + Helvetica Neue .arrow-sym đảm bảo ToUnicode tiếng Việt sạch & loại bỏ U+FE0E của Pandoc.
 CSS = """
-@page { size: A4; margin: 1.5cm 1.3cm 1.65cm 1.3cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
+@page { size: A4; margin: 1.4cm 1.2cm 1.55cm 1.2cm;
+  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.3pt; } }
 @page :first { @bottom-center { content: ""; } }
+html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
   color:#2b2b2b; line-height:1.46; font-size:8.6pt; text-align:left; }
 h1 { color:#ba4d00; font-size:13.8pt; border-bottom:2px solid #ba4d00;
@@ -141,7 +142,7 @@ def build_one(book_id: str, rel_pdf: str, subtitle: str) -> None:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = html_text.replace("↔", '<span class="arrow-sym">↔</span>')
+        html_text = re.sub(r"↔[\ufe0e\ufe0f]?", '<span class="arrow-sym">↔</span>', html_text)
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML

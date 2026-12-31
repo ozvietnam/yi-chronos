@@ -38,7 +38,7 @@ def test_pd_star_pdf_valid_clean_and_wired(book_id: str, rel_pdf: str, _subtitle
     assert rel_pdf in dockerfile
     dockerignore = (ROOT / ".dockerignore").read_text(encoding="utf-8")
     fname = Path(rel_pdf).name
-    assert (f"!data/published/{fname}" in dockerignore) or ("!data/published/tu-vi-tinh-hoc-dai-thanh-*.pdf" in dockerignore and fname.startswith("tu-vi-tinh-hoc-dai-thanh-"))
+    assert f"!data/published/{fname}" in dockerignore
 
     if shutil.which("pdftotext") is None:
         pytest.skip("pdftotext không có sẵn trong môi trường này")
@@ -56,7 +56,7 @@ def test_pd_star_pdf_valid_clean_and_wired(book_id: str, rel_pdf: str, _subtitle
     fitz = pytest.importorskip("fitz")
     with fitz.open(pdf) as doc:
         ftxt = "\n".join(pg.get_text("text") for pg in doc)
-    bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x25CC, 0xFFFD)]
+    bad = [f"U+{ord(c):04X}" for c in ftxt if ord(c) in (0x0B09, 0x0A71, 0x07A1, 0x082F, 0x25CC, 0xFFFD, 0xFE0E, 0xFE0F)]
     assert not bad, f"{book_id} lỗi ký tự/glyph sau mũi tên: {bad[:8]}"
 
     client = TestClient(app)
