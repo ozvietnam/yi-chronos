@@ -190,7 +190,7 @@ onUnmounted(stopTimers);
     </div>
     <p v-if="loading" class="dr-progress">Đang mở sách và viết, thường mất <b>một đến hai phút</b>.
       Bạn có thể xem mục khác rồi quay lại, bài sẽ <b>tự hiện</b>. Bài hỏng thì không trừ xu.</p>
-    <p v-if="err" class="dr-err">⚠ {{ err }}</p>
+    <p v-if="err" class="dr-err" role="alert">⚠ {{ err }}</p>
 
     <div v-if="result" class="dr-result">
       <div v-if="result.status === 'insufficient_xu' || result.code === 402" class="dr-err">

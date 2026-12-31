@@ -213,7 +213,7 @@ onMounted(() => { loadStats(); loadBooks(); });
       </div>
     </header>
 
-    <p v-if="err" class="av-err">⚠ {{ err }}</p>
+    <p v-if="err" class="av-err" role="alert">⚠ {{ err }}</p>
 
     <!-- Bộ lọc vách bản quyền + Chọn sách -->
     <div v-if="books.length" class="av-license-filter" role="tablist" aria-label="Lọc theo phạm vi bản quyền">

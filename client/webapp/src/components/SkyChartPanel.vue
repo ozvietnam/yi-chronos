@@ -332,7 +332,7 @@ onMounted(() => {
       </p>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
     <div v-if="loading && !sky" class="skeleton-block"></div>
 
     <template v-if="sky">

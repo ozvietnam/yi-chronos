@@ -160,7 +160,7 @@ onUnmounted(stopPolling);
     </header>
 
     <p v-if="message" class="msg ok">{{ message }}</p>
-    <p v-if="error" class="msg error">{{ error }}</p>
+    <p v-if="error" class="msg error" role="alert">{{ error }}</p>
 
     <!-- Query form -->
     <section class="query-section">

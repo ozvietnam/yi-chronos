@@ -34,7 +34,7 @@
       <button class="gd-run" :disabled="!db || dloading" @click="runDuyen">
         {{ dloading ? '⏳ Đang xem...' : '💗 Xem duyên của tôi' }}
       </button>
-      <p v-if="derr" class="gd-err">{{ derr }}</p>
+      <p v-if="derr" class="gd-err" role="alert">{{ derr }}</p>
 
       <div v-if="dres" class="gd-result">
         <!-- Chân dung nửa kia -->
@@ -520,7 +520,7 @@
       <button class="gd-run" :disabled="!b1 || !b2 || loading" @click="run">
         {{ loading ? '⏳ Đang soi ba hệ...' : '✨ Xem tương ứng' }}
       </button>
-      <p v-if="err" class="gd-err">{{ err }}</p>
+      <p v-if="err" class="gd-err" role="alert">{{ err }}</p>
 
       <!-- Kết quả -->
       <div v-if="res" class="gd-result">
