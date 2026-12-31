@@ -172,16 +172,6 @@ _PD_TU_VI_SOURCES = frozenset({
     "Tử Vi Đẩu Số Toàn Thư (bản Hán)",
     "Tử Vi Đẩu Số Toàn Thư (cổ văn)",
 })
-_NON_PD_TU_VI_RE = re.compile(
-    r"trung-chau-tu-vi-dau-so-2|tu-vi-dau-so-toan-thu-vu-tai-luc|"
-    r"tu-vi-nghiem-ly-toan-thu-thien-luong|tu-vi-nghiem-ly-cu-thien-luong|"
-    r"tu-vi-ham-so|hoc-thuyet-am-duong-ngu-hanh-le-van-suu|can-chi-thong-luan|"
-    r"ly-thuyet-tuong-so-hoang-tuan|ly thuyet tuong so hoang tuan|tuvifull-|"
-    r"tu-vi-huy-tuan-tiktok|tuvi-bon-ba-tiktok|nguyet-do-so-menh-tiktok|tu-vi-dau-so-tuong-te|"
-    r"Trung Châu|Vũ Tài Lục|Nghiệm Lý Toàn Thư|cụ Thiên Lương|Tử Vi Hàm Số|Can Chi Thống Luận|"
-    r"Tử Vi Đẩu Số Tường Tế|Tử Vi Bôn Ba|Nguyệt Đồ Số Mệnh|Huy Tuấn Tử Vi",
-    re.IGNORECASE,
-)
 
 
 def _is_owner_safe(request: Request) -> bool:
@@ -210,27 +200,6 @@ def _filter_pd_items(items: object, source_keys: tuple[str, ...]) -> list:
         if src in _PD_TU_VI_SOURCES:
             out.append(item)
     return out
-
-
-def _strip_non_pd_tu_vi_public(obj: object) -> object:
-    """Lọc bản trích/slug sách hiện đại không phải PUBLIC-DOMAIN cho khách ẩn danh."""
-    if isinstance(obj, str):
-        return "" if _NON_PD_TU_VI_RE.search(obj) else obj
-    if isinstance(obj, list):
-        out = []
-        for v in obj:
-            cv = _strip_non_pd_tu_vi_public(v)
-            if cv is None or cv == "":
-                continue
-            out.append(cv)
-        return out
-    if isinstance(obj, dict):
-        for sk in ("source", "nguon", "book", "book_corpus_id", "corpus", "corpus_id", "nguon_book"):
-            val = obj.get(sk)
-            if isinstance(val, str) and _NON_PD_TU_VI_RE.search(val):
-                return None
-        return {k: _strip_non_pd_tu_vi_public(v) for k, v in obj.items()}
-    return obj
 
 
 @router.get("/than-menh")
@@ -483,13 +452,15 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
     from engine.hermes_guard import DISCLAIMER
     _set_private_headers(response)
     if not _is_owner_safe(request):
+        # Fail-closed theo allowlist: khách ẩn danh chỉ nhận thuộc tính cơ bản & bảng miếu hãm 12 chi,
+        # không trả nguồn hiện đại (tuvibonba, tu_vi_star_deep, l3_atoms_nguon, sao_noi_dung_synth).
         profiles = [
             {
-                **p,
-                "ngu_uan": _strip_non_pd_tu_vi_public(p.get("ngu_uan")),
-                "v3": _strip_non_pd_tu_vi_public(p.get("v3")),
-                "sao_o_dau_thi": _strip_non_pd_tu_vi_public(p.get("sao_o_dau_thi")),
-                **({"luan_giai_sau": _strip_non_pd_tu_vi_public(p.get("luan_giai_sau"))} if "luan_giai_sau" in p else {}),
+                "co_ban": p["co_ban"],
+                "ngu_uan": None,
+                "v3": None,
+                "sao_o_dau_thi": None,
+                "mieu_ham_12_chi": p["mieu_ham_12_chi"],
             }
             for p in profiles
         ]

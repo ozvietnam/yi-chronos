@@ -836,16 +836,45 @@ def test_319_tu_vi_pd_wall_and_restored_download_owner_only() -> None:
         assert r_tm.json()["dong_cung"]["luan"] == []
         assert r_tm.json()["khac_cung"]["vi_tri"][0]["chua_co_nguon"] is True
 
-    r_sp = client.get("/api/tu-vi/star-profiles")
+    fake_ngu_uan = {
+        "school": "tu_vi_bon_ba_extended",
+        "source": {"video_idx": 64, "url": "https://www.tiktok.com/@tuvibonba/video/123"},
+        "quotes": ["trích dẫn TikTok"],
+    }
+    fake_v3 = {
+        "sao": "Tử Vi",
+        "l3_atoms_nguon": [{"corpus": "sao_noi_dung_synth", "text": "trích non-PD"}],
+    }
+    with (
+        patch("api.auth.get_current_user", return_value=None),
+        patch("engine.tu_vi.ngu_uan.get_star_profile", return_value=fake_ngu_uan),
+        patch("engine.tu_vi.ngu_uan.get_star_v3", return_value=fake_v3),
+        patch("engine.tu_vi.ngu_uan.sao_o_dau_thi", return_value="Bôn Ba p.83"),
+    ):
+        r_sp = client.get("/api/tu-vi/star-profiles")
     assert r_sp.status_code == 200
     assert r_sp.headers.get("cache-control") == "private, no-store"
-    assert "vòng đọc sâu" not in r_sp.text
-    assert "trung-chau-tu-vi-dau-so-2" not in r_sp.text
-    assert "tu-vi-dau-so-toan-thu-vu-tai-luc" not in r_sp.text
+    for bad in ("vòng đọc sâu", "@tuvibonba", "sao_noi_dung_synth", "trung-chau-tu-vi-dau-so-2", "Bôn Ba", "Vương Đình Chỉ", "Hàm Số", "Trần Đoàn VN"):
+        assert bad not in r_sp.text, bad
+    p0 = r_sp.json()["profiles"][0]
+    assert p0["co_ban"]["ten_vi"] and p0["mieu_ham_12_chi"]
+    assert p0["ngu_uan"] is None and p0["v3"] is None and p0["sao_o_dau_thi"] is None
+    assert "luan_giai_sau" not in p0
+
+    # Owner vẫn nhận đủ dữ liệu nghiên cứu.
+    with (
+        patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}),
+        patch("engine.tu_vi.ngu_uan.get_star_profile", return_value=fake_ngu_uan),
+        patch("engine.tu_vi.ngu_uan.get_star_v3", return_value=fake_v3),
+    ):
+        r_sp_own = client.get("/api/tu-vi/star-profiles")
+    assert r_sp_own.status_code == 200
+    assert r_sp_own.json()["profiles"][0]["ngu_uan"] is not None
+    assert r_sp_own.json()["profiles"][0]["v3"] is not None
 
     r_dh = client.get("/api/tu-vi/do-hinh-co")
     assert r_dh.status_code == 200
-    assert "vòng đọc sâu" not in r_dh.text and "(attribution)" not in r_dh.text
+    assert "vòng đọc sâu" not in r_dh.text and "(attribution)" not in r_dh.text and "p146-178" not in r_dh.text
 
     r_tq = client.get("/api/tu-vi/q4/thien-quan-archetype/Ty/1")
     assert r_tq.status_code == 404
