@@ -229,8 +229,36 @@ def test_phan_tich_json_chan_base64_va_landmark_tho():
     for m in ad["monographs"]:
         assert set(m.keys()) == allowed_keys
         blob = " ".join(str(m.get(k) or "") for k in allowed_keys)
-        for bad in ("ORD-", "sha256=", "t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W"):
-            assert bad not in blob
+        for bad in (
+            "ORD-", "sha256=", "t_now", "Iron Rule", "Zero-Storage", "PII", "ADR-", "A/L/W",
+            "Arch (6,5%)", "Loop (67,5%)", "Whorl (26,0%)", "Cheirognomy", "Cheiromancy",
+        ):
+            assert bad not in blob, f"scope=all monograph {m['slug']} còn lọt {bad!r}"
+
+    # /phan-tich (mẫu 4 kênh) không rò thuật ngữ kỹ thuật hay nhãn tiếng Anh thừa ra văn bản đọc
+    rp_demo = client.post(
+        "/api/nhan-tuong/phan-tich",
+        json={"mode": "demo", "pillars": ["face", "palm", "fingerprint", "voice"]},
+    )
+    assert rp_demo.status_code == 200
+    dp = rp_demo.json()
+    card_texts = [
+        str(c.get(f) or "")
+        for c in dp.get("strata12_cards_matched", [])
+        for f in ("title_vi", "active_statement_vi", "why_root_vi")
+    ]
+    note_texts = [
+        str(dp["channels"]["face"]["facs_observation"].get("note_vi") or ""),
+        " ".join(dp["channels"]["face"].get("source_refs") or ()),
+        " ".join(dp["channels"]["fingerprint"].get("source_refs") or ()),
+    ]
+    reader_blob = " || ".join(card_texts + note_texts)
+    for bad in (
+        "t_now", "t_0", "Iron Rule", "Zero-Storage", "PII", "A/L/W", "FACS",
+        "Arch 6,5%", "Loop 67,5%", "Whorl 26,0%", "vector", "Cheirognomy", "Cheiromancy",
+        "PUBLIC-DOMAIN", "HTTP 200", "ADR-", "ORD-", "sha256=",
+    ):
+        assert bad not in reader_blob, f"/api/nhan-tuong/phan-tich còn lọt {bad!r}"
 
     rk = client.get("/api/nhan-tuong/sach-12-tang?scope=all&keyword=Tu%C3%A2n%20T%E1%BB%AD&limit=40")
     assert rk.status_code == 200

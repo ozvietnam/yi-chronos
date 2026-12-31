@@ -24,9 +24,9 @@ GALTON_BASELINE_PCT: dict[str, float] = {
 }
 
 PATTERN_LABELS_VI: dict[str, str] = {
-    "arch": "Arch (Vân cung / Núi)",
-    "loop": "Loop (Vân móc / Đẩu)",
-    "whorl": "Whorl (Vân xoáy / Hoa tay)",
+    "arch": "Vân cung (Núi)",
+    "loop": "Vân móc (Đẩu)",
+    "whorl": "Vân xoáy (Hoa tay)",
     "unknown": "Chưa rõ",
     "chua_du_chat_luong": "Ảnh chưa đủ chất lượng",
 }
@@ -257,6 +257,6 @@ def analyze_fingerprint(fp_in: FingerprintInput, image: Image.Image | None = Non
             "Hệ thống chỉ mô tả hình thái Núi / Móc / Xoáy và không suy diễn tính cách, năng lực hay số phận."
         ),
         "source_refs": [
-            "Francis Galton, Finger Prints (1892) — Project Gutenberg #36979 (HTTP 200 PUBLIC-DOMAIN)",
+            "Francis Galton, Finger Prints (1892) — Project Gutenberg #36979 (phạm vi công cộng)",
         ],
     }
