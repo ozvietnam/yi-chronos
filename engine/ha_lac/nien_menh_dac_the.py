@@ -27,6 +27,8 @@ Convention "sinh nhập / sinh xuất" theo góc nhìn NIÊN MỆNH:
 
 from __future__ import annotations
 
+import unicodedata
+
 
 # ── Hành của 10 Thiên Can + 12 Địa Chi (Hoàng Tuấn p70) ──────────────────
 HANH_THIEN_CAN: dict[str, str] = {
@@ -164,6 +166,40 @@ def quan_he_ngu_hanh(hanh_a: str, hanh_b: str) -> str:
     return "unknown"
 
 
+_CAN_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", c).casefold(): c for c in HANH_THIEN_CAN
+}
+_CHI_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", z).casefold(): z for z in HANH_DIA_CHI
+}
+_CHI_NORM_MAP["tị"] = "Tỵ"
+
+
+def _norm_can(raw: str) -> str:
+    return _CAN_NORM_MAP.get(unicodedata.normalize("NFC", raw).strip().casefold(), raw) if isinstance(raw, str) else raw
+
+
+def _norm_can_chi(raw: str) -> str:
+    if not isinstance(raw, str):
+        return raw
+    parts = unicodedata.normalize("NFC", raw).strip().split()
+    if len(parts) != 2:
+        return raw
+    c = _CAN_NORM_MAP.get(parts[0].casefold(), parts[0])
+    z = _CHI_NORM_MAP.get(parts[1].casefold(), parts[1])
+    return f"{c} {z}"
+
+
+def _norm_que(raw: str) -> str:
+    if not isinstance(raw, str):
+        return raw
+    s = unicodedata.normalize("NFC", raw).strip().casefold()
+    for q in HANH_QUE:
+        if unicodedata.normalize("NFC", q).casefold() == s:
+            return q
+    return raw
+
+
 def evaluate_nien_menh_vs_que_tien_thien(
     can_chi_nam: str,
     que_tien_thien_upper: str,
@@ -177,6 +213,8 @@ def evaluate_nien_menh_vs_que_tien_thien(
     - Khắc nhập (Quẻ TT khắc Niên Mệnh) = bất lợi
     - Khắc xuất (Niên Mệnh khắc Quẻ TT) = thuận
     """
+    can_chi_nam = _norm_can_chi(can_chi_nam)
+    que_tien_thien_upper = _norm_que(que_tien_thien_upper)
     nm = NIEN_MENH_60.get(can_chi_nam)
     if not nm:
         return {"_error": f"Không có Niên Mệnh cho {can_chi_nam}"}
@@ -211,6 +249,8 @@ def evaluate_dac_the(can_nam: str, can_chi_nam: str) -> dict:
 
     Đắc thể = Niên Mệnh đồng hành/sinh nhập với Quẻ cung Lạc Thư của Thiên Can.
     """
+    can_nam = _norm_can(can_nam)
+    can_chi_nam = _norm_can_chi(can_chi_nam)
     nm = NIEN_MENH_60.get(can_chi_nam)
     if not nm:
         return {"_error": f"Không có Niên Mệnh cho {can_chi_nam}"}

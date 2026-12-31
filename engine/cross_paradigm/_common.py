@@ -21,6 +21,14 @@ def norm(s: str) -> str:
     return "".join(c for c in s if unicodedata.category(c) != "Mn").lower().replace("đ", "d")
 
 
+def norm_gender(gender: Optional[str], *, default: str = "nam") -> str:
+    """Chuẩn hóa giới tính (NFC + trim + lower) về 'nam' hoặc 'nữ'."""
+    g = unicodedata.normalize("NFC", str(gender or "")).strip().lower()
+    if not g:
+        return default
+    return "nữ" if g in ("nữ", "nu", "female", "f") else "nam"
+
+
 def concord(lead_dir: Optional[str], cross_dir: Optional[str]) -> str:
     """Đồng-tham nếu cùng hướng; dị-tham nếu lệch; một-phía nếu thiếu 1 phía."""
     if lead_dir is None or cross_dir is None:

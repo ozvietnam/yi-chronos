@@ -154,3 +154,14 @@ it("Kỳ Môn Đàm Liên dùng hồ sơ sinh activePerson thay vì giờ hiện
     vi.doUnmock("../stores/userDataStore.js");
   }
 });
+
+it("hiển thị lưu ý thực chứng 240 tiết khí, Sách Bổ vs Trí Nhuận và Phi Điểu Trật Huyệt trên Kỳ Môn", async () => {
+  await dung();
+  const note = host.querySelector('[data-test="ky-mon-base-rate-note"]');
+  expect(note).toBeTruthy();
+  expect(note.textContent).toContain("18,72 giây");
+  expect(note.textContent).toContain("57,11 giây");
+  expect(note.textContent).toContain("39,35%");
+  expect(note.textContent).toContain("8,94%");
+  expect(note.textContent).toContain("5,93×");
+});

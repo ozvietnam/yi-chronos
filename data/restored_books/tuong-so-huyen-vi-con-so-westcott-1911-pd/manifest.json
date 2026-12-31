@@ -1,0 +1,20 @@
+{
+  "book_id": "tuong-so-huyen-vi-con-so-westcott-1911-pd",
+  "title_vi": "Huyền Vi Con Số — Pythagoras, Kabalah & Tượng Số Cổ (1911) — William Wynn Westcott",
+  "title_orig": "Numbers: Their Occult Power and Mystic Virtues (3rd Edition, 1911)",
+  "author": "William Wynn Westcott (Supreme Magus, Soc. Rosic. in Anglia, 1848–1925)",
+  "school": "than_so",
+  "subject_id": "ha_lac_hoang_cuc",
+  "year": 1911,
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_url": "https://archive.org/details/numberstheiroccu1911west",
+  "bytes_utf8": 36936
+}
