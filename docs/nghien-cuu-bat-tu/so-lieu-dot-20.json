@@ -1,0 +1,523 @@
+{
+  "dot": 20,
+  "scope": "Vật lý kiến trúc 360° tại 3 vĩ độ Việt Nam & đối chiếu trực diện Đông Tứ vs Tây Tứ Mệnh (Bát Trạch)",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn46_sites_360": [
+    {
+      "key": "ha_noi",
+      "label": "Hà Nội",
+      "lat_deg": 21.03,
+      "lon_deg": 105.85,
+      "mean_360_score": 44.99,
+      "best": {
+        "deg": 135,
+        "score": 90.0
+      },
+      "worst": {
+        "deg": 258,
+        "score": 5.3
+      },
+      "spread_best_minus_worst": 84.7,
+      "grade_counts_360": {
+        "chiu_tai_cao": 223,
+        "thuan_khi_hau": 84,
+        "trung_binh": 53
+      },
+      "grade_pcts_360": {
+        "chiu_tai_cao": 61.94,
+        "thuan_khi_hau": 23.33,
+        "trung_binh": 14.72
+      },
+      "solar_cardinal_points": [
+        {
+          "label": "Xuân phân (20/03)",
+          "day_of_year": 79,
+          "declination_deg": -0.81,
+          "altitude_deg": 68.16,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Hạ chí (21/06)",
+          "day_of_year": 172,
+          "declination_deg": 23.44,
+          "altitude_deg": 87.59,
+          "sun_side": "Bắc"
+        },
+        {
+          "label": "Thu phân (22/09)",
+          "day_of_year": 265,
+          "declination_deg": -0.61,
+          "altitude_deg": 68.36,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Đông chí (21/12)",
+          "day_of_year": 355,
+          "declination_deg": -23.44,
+          "altitude_deg": 45.53,
+          "sun_side": "Nam"
+        }
+      ],
+      "south_winter_sun_depth_per_m": 0.53,
+      "ideal_summer_overhang_ratio": 0.04,
+      "summer_solstice_sun_side": "Bắc",
+      "by_quai": {
+        "Khảm": {
+          "phuong_vi": "Bắc",
+          "center_deg": 0.0,
+          "group": "dong_tu",
+          "center_climate_score": 41.8,
+          "band45_mean_climate_score": 40.96,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Cấn": {
+          "phuong_vi": "Đông Bắc",
+          "center_deg": 45.0,
+          "group": "tay_tu",
+          "center_climate_score": 36.4,
+          "band45_mean_climate_score": 40.25,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 100.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Chấn": {
+          "phuong_vi": "Đông",
+          "center_deg": 90.0,
+          "group": "dong_tu",
+          "center_climate_score": 66.6,
+          "band45_mean_climate_score": 66.29,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Tốn": {
+          "phuong_vi": "Đông Nam",
+          "center_deg": 135.0,
+          "group": "dong_tu",
+          "center_climate_score": 90.0,
+          "band45_mean_climate_score": 86.14,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 100.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Ly": {
+          "phuong_vi": "Nam",
+          "center_deg": 180.0,
+          "group": "dong_tu",
+          "center_climate_score": 69.9,
+          "band45_mean_climate_score": 67.31,
+          "afternoon_heat_risk": 3.3,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Khôn": {
+          "phuong_vi": "Tây Nam",
+          "center_deg": 225.0,
+          "group": "tay_tu",
+          "center_climate_score": 15.4,
+          "band45_mean_climate_score": 19.85,
+          "afternoon_heat_risk": 68.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 100.0
+        },
+        "Đoài": {
+          "phuong_vi": "Tây",
+          "center_deg": 270.0,
+          "group": "tay_tu",
+          "center_climate_score": 6.7,
+          "band45_mean_climate_score": 8.34,
+          "afternoon_heat_risk": 99.5,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Càn": {
+          "phuong_vi": "Tây Bắc",
+          "center_deg": 315.0,
+          "group": "tay_tu",
+          "center_climate_score": 33.4,
+          "band45_mean_climate_score": 30.8,
+          "afternoon_heat_risk": 53.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        }
+      },
+      "dong_tu_vs_tay_tu": {
+        "dong_tu_center_mean": 67.08,
+        "tay_tu_center_mean": 22.97,
+        "center_gap_dong_minus_tay": 44.1,
+        "dong_tu_band_mean": 65.17,
+        "tay_tu_band_mean": 24.81,
+        "band_gap_dong_minus_tay": 40.36,
+        "dong_tu_thuan_band_pct": 46.67,
+        "tay_tu_thuan_band_pct": 0.0,
+        "dong_tu_cat_thuan_centers_of_4": 1,
+        "tay_tu_cat_thuan_centers_of_4": 0
+      }
+    },
+    {
+      "key": "da_nang",
+      "label": "Đà Nẵng",
+      "lat_deg": 16.05,
+      "lon_deg": 108.22,
+      "mean_360_score": 47.26,
+      "best": {
+        "deg": 135,
+        "score": 90.0
+      },
+      "worst": {
+        "deg": 258,
+        "score": 5.3
+      },
+      "spread_best_minus_worst": 84.7,
+      "grade_counts_360": {
+        "chiu_tai_cao": 213,
+        "thuan_khi_hau": 92,
+        "trung_binh": 55
+      },
+      "grade_pcts_360": {
+        "chiu_tai_cao": 59.17,
+        "thuan_khi_hau": 25.56,
+        "trung_binh": 15.28
+      },
+      "solar_cardinal_points": [
+        {
+          "label": "Xuân phân (20/03)",
+          "day_of_year": 79,
+          "declination_deg": -0.81,
+          "altitude_deg": 73.14,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Hạ chí (21/06)",
+          "day_of_year": 172,
+          "declination_deg": 23.44,
+          "altitude_deg": 82.61,
+          "sun_side": "Bắc"
+        },
+        {
+          "label": "Thu phân (22/09)",
+          "day_of_year": 265,
+          "declination_deg": -0.61,
+          "altitude_deg": 73.34,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Đông chí (21/12)",
+          "day_of_year": 355,
+          "declination_deg": -23.44,
+          "altitude_deg": 50.51,
+          "sun_side": "Nam"
+        }
+      ],
+      "south_winter_sun_depth_per_m": 0.37,
+      "ideal_summer_overhang_ratio": 0.13,
+      "summer_solstice_sun_side": "Bắc",
+      "by_quai": {
+        "Khảm": {
+          "phuong_vi": "Bắc",
+          "center_deg": 0.0,
+          "group": "dong_tu",
+          "center_climate_score": 46.9,
+          "band45_mean_climate_score": 45.86,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Cấn": {
+          "phuong_vi": "Đông Bắc",
+          "center_deg": 45.0,
+          "group": "tay_tu",
+          "center_climate_score": 43.5,
+          "band45_mean_climate_score": 47.18,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 100.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Chấn": {
+          "phuong_vi": "Đông",
+          "center_deg": 90.0,
+          "group": "dong_tu",
+          "center_climate_score": 71.6,
+          "band45_mean_climate_score": 71.2,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Tốn": {
+          "phuong_vi": "Đông Nam",
+          "center_deg": 135.0,
+          "group": "dong_tu",
+          "center_climate_score": 90.0,
+          "band45_mean_climate_score": 86.84,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 100.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Ly": {
+          "phuong_vi": "Nam",
+          "center_deg": 180.0,
+          "group": "dong_tu",
+          "center_climate_score": 69.9,
+          "band45_mean_climate_score": 67.31,
+          "afternoon_heat_risk": 3.3,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Khôn": {
+          "phuong_vi": "Tây Nam",
+          "center_deg": 225.0,
+          "group": "tay_tu",
+          "center_climate_score": 15.4,
+          "band45_mean_climate_score": 19.85,
+          "afternoon_heat_risk": 68.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 100.0
+        },
+        "Đoài": {
+          "phuong_vi": "Tây",
+          "center_deg": 270.0,
+          "group": "tay_tu",
+          "center_climate_score": 6.7,
+          "band45_mean_climate_score": 8.34,
+          "afternoon_heat_risk": 99.5,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Càn": {
+          "phuong_vi": "Tây Bắc",
+          "center_deg": 315.0,
+          "group": "tay_tu",
+          "center_climate_score": 33.4,
+          "band45_mean_climate_score": 31.5,
+          "afternoon_heat_risk": 53.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        }
+      },
+      "dong_tu_vs_tay_tu": {
+        "dong_tu_center_mean": 69.6,
+        "tay_tu_center_mean": 24.75,
+        "center_gap_dong_minus_tay": 44.85,
+        "dong_tu_band_mean": 67.8,
+        "tay_tu_band_mean": 26.72,
+        "band_gap_dong_minus_tay": 41.08,
+        "dong_tu_thuan_band_pct": 51.11,
+        "tay_tu_thuan_band_pct": 0.0,
+        "dong_tu_cat_thuan_centers_of_4": 2,
+        "tay_tu_cat_thuan_centers_of_4": 0
+      }
+    },
+    {
+      "key": "tphcm",
+      "label": "TP.HCM",
+      "lat_deg": 10.82,
+      "lon_deg": 106.63,
+      "mean_360_score": 49.64,
+      "best": {
+        "deg": 135,
+        "score": 90.0
+      },
+      "worst": {
+        "deg": 258,
+        "score": 5.3
+      },
+      "spread_best_minus_worst": 84.7,
+      "grade_counts_360": {
+        "chiu_tai_cao": 142,
+        "thuan_khi_hau": 103,
+        "trung_binh": 115
+      },
+      "grade_pcts_360": {
+        "chiu_tai_cao": 39.44,
+        "thuan_khi_hau": 28.61,
+        "trung_binh": 31.94
+      },
+      "solar_cardinal_points": [
+        {
+          "label": "Xuân phân (20/03)",
+          "day_of_year": 79,
+          "declination_deg": -0.81,
+          "altitude_deg": 78.37,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Hạ chí (21/06)",
+          "day_of_year": 172,
+          "declination_deg": 23.44,
+          "altitude_deg": 77.38,
+          "sun_side": "Bắc"
+        },
+        {
+          "label": "Thu phân (22/09)",
+          "day_of_year": 265,
+          "declination_deg": -0.61,
+          "altitude_deg": 78.57,
+          "sun_side": "Nam"
+        },
+        {
+          "label": "Đông chí (21/12)",
+          "day_of_year": 355,
+          "declination_deg": -23.44,
+          "altitude_deg": 55.74,
+          "sun_side": "Nam"
+        }
+      ],
+      "south_winter_sun_depth_per_m": 0.23,
+      "ideal_summer_overhang_ratio": 0.22,
+      "summer_solstice_sun_side": "Bắc",
+      "by_quai": {
+        "Khảm": {
+          "phuong_vi": "Bắc",
+          "center_deg": 0.0,
+          "group": "dong_tu",
+          "center_climate_score": 52.2,
+          "band45_mean_climate_score": 51.02,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Cấn": {
+          "phuong_vi": "Đông Bắc",
+          "center_deg": 45.0,
+          "group": "tay_tu",
+          "center_climate_score": 51.0,
+          "band45_mean_climate_score": 54.47,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 100.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Chấn": {
+          "phuong_vi": "Đông",
+          "center_deg": 90.0,
+          "group": "dong_tu",
+          "center_climate_score": 76.9,
+          "band45_mean_climate_score": 76.35,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 70.7,
+          "hot_sw_exposure": 0.0
+        },
+        "Tốn": {
+          "phuong_vi": "Đông Nam",
+          "center_deg": 135.0,
+          "group": "dong_tu",
+          "center_climate_score": 90.0,
+          "band45_mean_climate_score": 87.56,
+          "afternoon_heat_risk": 0.0,
+          "cool_breeze_score": 100.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        },
+        "Ly": {
+          "phuong_vi": "Nam",
+          "center_deg": 180.0,
+          "group": "dong_tu",
+          "center_climate_score": 69.9,
+          "band45_mean_climate_score": 67.31,
+          "afternoon_heat_risk": 3.3,
+          "cool_breeze_score": 70.7,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Khôn": {
+          "phuong_vi": "Tây Nam",
+          "center_deg": 225.0,
+          "group": "tay_tu",
+          "center_climate_score": 15.4,
+          "band45_mean_climate_score": 19.85,
+          "afternoon_heat_risk": 68.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 100.0
+        },
+        "Đoài": {
+          "phuong_vi": "Tây",
+          "center_deg": 270.0,
+          "group": "tay_tu",
+          "center_climate_score": 6.7,
+          "band45_mean_climate_score": 8.34,
+          "afternoon_heat_risk": 99.5,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 70.7
+        },
+        "Càn": {
+          "phuong_vi": "Tây Bắc",
+          "center_deg": 315.0,
+          "group": "tay_tu",
+          "center_climate_score": 33.4,
+          "band45_mean_climate_score": 32.22,
+          "afternoon_heat_risk": 53.9,
+          "cool_breeze_score": 0.0,
+          "cold_wind_exposure": 0.0,
+          "hot_sw_exposure": 0.0
+        }
+      },
+      "dong_tu_vs_tay_tu": {
+        "dong_tu_center_mean": 72.25,
+        "tay_tu_center_mean": 26.62,
+        "center_gap_dong_minus_tay": 45.62,
+        "dong_tu_band_mean": 70.56,
+        "tay_tu_band_mean": 28.72,
+        "band_gap_dong_minus_tay": 41.84,
+        "dong_tu_thuan_band_pct": 57.22,
+        "tay_tu_thuan_band_pct": 0.0,
+        "dong_tu_cat_thuan_centers_of_4": 2,
+        "tay_tu_cat_thuan_centers_of_4": 0
+      }
+    }
+  ],
+  "tn47_bat_trach_group": {
+    "z2_cubed": {
+      "pairs_checked": 64,
+      "symmetry_errors": 0,
+      "all_quai_have_4_cat_4_hung": true,
+      "cat_counts_by_quai": {
+        "Càn": 4,
+        "Khôn": 4,
+        "Khảm": 4,
+        "Ly": 4,
+        "Chấn": 4,
+        "Tốn": 4,
+        "Cấn": 4,
+        "Đoài": 4
+      },
+      "base_rate_cat": 0.5
+    },
+    "du_nien_count": 8,
+    "all_8_cung_phi_verified": 8,
+    "dong_tu_cat_directions": [
+      "Bắc",
+      "Nam",
+      "Đông",
+      "Đông Nam"
+    ],
+    "tay_tu_cat_directions": [
+      "Tây",
+      "Tây Bắc",
+      "Tây Nam",
+      "Đông Bắc"
+    ]
+  }
+}
