@@ -775,3 +775,37 @@ def test_317_glossary_and_battu_markdown_clean() -> None:
         hanh_dong=p0["hanh_dong"], sach_nguon=["Trích Thiên Tủy"],
     ))
     assert p0["path_id"] not in md_tc and p0["ten_viet"] in md_tc
+
+
+def test_318_cau_noi_and_lap_la_bat_tu_422() -> None:
+    """Ca 318 (CD318-P2-01): cau-noi-suc-khoe trả 422 (không 200 error) & 7 tuyến _lap_la_bat_tu báo đúng lỗi giới tính."""
+    r_bad_dt = client.post(
+        "/api/dong-y/cau-noi-suc-khoe",
+        json={"birth_datetime_local": "bad", "gender": "nam", "timezone": "Asia/Ho_Chi_Minh"},
+    )
+    assert r_bad_dt.status_code == 422
+    assert r_bad_dt.json()["detail"] == "Ngày giờ sinh hoặc múi giờ không hợp lệ."
+
+    r_bad_g = client.post(
+        "/api/dong-y/cau-noi-suc-khoe",
+        json={"birth_datetime_local": "1990-06-05T01:30", "gender": "nu", "timezone": "Asia/Ho_Chi_Minh"},
+    )
+    assert r_bad_g.status_code == 422
+    assert r_bad_g.json()["detail"] == "Giới tính chỉ nhận 'nam' hoặc 'nữ'."
+
+    for slug in ("luan-giai", "luu-nien", "hon-nhan", "su-nghiep", "tai-van", "luc-than", "suc-khoe"):
+        r = client.post(
+            f"/api/bat-tu/{slug}",
+            json={"birth_datetime_local": "1990-06-05T01:30", "gender": "nu", "timezone": "Asia/Ho_Chi_Minh"},
+        )
+        assert r.status_code == 422, (slug, r.status_code)
+        assert r.json()["detail"] == "Giới tính chỉ nhận 'nam' hoặc 'nữ'.", (slug, r.json())
+
+    # mat_bat_tu không được lộ repr(exception) khi gặp lỗi nội bộ
+    from unittest.mock import patch
+    from engine.dong_y.cau_noi_suc_khoe import mat_bat_tu
+
+    with patch("engine.bat_tu.cast_bat_tu", side_effect=RuntimeError("SECRET_PATH=/internal/db")):
+        out = mat_bat_tu("1990-06-05T01:30", gender="nam", timezone="Asia/Ho_Chi_Minh", year=2026)
+    assert out["available"] is False
+    assert "SECRET_PATH" not in str(out.get("error") or "")
