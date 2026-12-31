@@ -178,7 +178,10 @@ def test_w17_hoainam_and_thuonghan_domain_markers() -> None:
         "Cửu Cửu Bát Thập Nhất",
         "Tráng · Lão · Sinh · Tù · Tử",
         "12 Nguyệt Lệnh",
-        "Ngũ Bảo" if "Ngũ Bảo" in hnz else "Lục Hợp",
+        "Lục Hợp",
+        "Đông Tỉnh (30 độ trong bản truyền; cổ lịch chuẩn là 33 độ)",
+        "362,25 độ",
+        "635 ngày",
         "366 Khớp",
     ):
         assert req in hnz, req
