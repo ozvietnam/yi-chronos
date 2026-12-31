@@ -185,6 +185,8 @@ it("dựng đủ 5 khối đúng schema v2.0.0: 3 trục SVG, 5 mặt, trích c�
   host.querySelector(".ht-cite-toggle").click();
   await flush();
   expect(host.textContent).toContain("Giữ gốc vững trước khi phát.");
+  expect(host.textContent).toContain("Đo kiểm trên kho cổ thư");
+  expect(host.textContent).not.toContain("TIER_B_MEASURED_CORPUS");
 
   host.querySelector(".ht-inline-jump").click();
   await flush();

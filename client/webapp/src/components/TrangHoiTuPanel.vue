@@ -741,7 +741,7 @@ onBeforeUnmount(() => {
                   <p v-if="c.statement_vi" class="ht-cite-vi">{{ cleanNote(c.statement_vi) }}</p>
                   <footer class="ht-cite-src">
                     <span>{{ schoolLabel(c.school) }}</span>
-                    <span v-if="c.epistemic_tier"> · {{ tierText(c.epistemic_tier) }}</span>
+                    <span v-if="tierText(c.epistemic_tier)"> · {{ tierText(c.epistemic_tier) }}</span>
                     <span v-if="c.is_reversed"> · góc đảo chiều</span>
                     <span v-if="c.cts_urn"> · {{ c.cts_urn }}</span>
                   </footer>
