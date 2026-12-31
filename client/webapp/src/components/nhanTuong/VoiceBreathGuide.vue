@@ -23,6 +23,28 @@ let timerId = null;
 const currentStep = computed(() => STEPS[stepIdx.value]);
 const remaining = computed(() => Math.max(1, currentStep.value.seconds - elapsed.value));
 const progressPct = computed(() => Math.min(100, Math.round((elapsed.value / currentStep.value.seconds) * 100)));
+const RING_RADIUS = 45;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const ringDashOffset = computed(() => {
+  if (!running.value) return RING_CIRCUMFERENCE;
+  const fraction = Math.min(1, (elapsed.value + 1) / currentStep.value.seconds);
+  return Math.max(0, Number((RING_CIRCUMFERENCE * (1 - fraction)).toFixed(2)));
+});
+const ringPhaseClass = computed(() => (running.value ? `phase-${currentStep.value.id}` : "phase-idle"));
+const ringShortLabel = computed(() => {
+  if (!running.value) return rounds.value > 0 ? `${rounds.value} vòng` : "Sẵn sàng";
+  if (currentStep.value.id === "inhale") return "Hít vào";
+  if (currentStep.value.id === "hold") return "Giữ hơi";
+  return "Thở ra";
+});
+const orbScale = computed(() => {
+  if (!running.value) return 0.84;
+  if (currentStep.value.id === "inhale") {
+    return Number((0.76 + 0.24 * Math.min(1, (elapsed.value + 1) / currentStep.value.seconds)).toFixed(3));
+  }
+  if (currentStep.value.id === "hold") return 1;
+  return Number((1 - 0.28 * Math.min(1, (elapsed.value + 1) / currentStep.value.seconds)).toFixed(3));
+});
 
 function stopTimer() {
   if (timerId !== null) {
@@ -92,16 +114,54 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="vb-steps">
-      <div
-        v-for="(step, idx) in STEPS"
-        :key="step.id"
-        :class="['vb-step', { 'is-current': running && stepIdx === idx }]"
-      >
-        <span class="vb-step-num">{{ idx + 1 }}</span>
-        <div class="vb-step-body">
-          <strong>{{ step.label }} ({{ step.seconds }} giây)</strong>
-          <span>{{ step.tip }}</span>
+    <div class="vb-main">
+      <div class="vb-ring-box" :class="ringPhaseClass">
+        <svg class="vb-ring-svg" viewBox="0 0 104 104" width="104" height="104" aria-hidden="true">
+          <circle
+            class="vb-ring-track"
+            cx="52"
+            cy="52"
+            :r="RING_RADIUS"
+            fill="none"
+            stroke-width="6"
+          />
+          <circle
+            class="vb-ring-orb"
+            cx="52"
+            cy="52"
+            r="34"
+            stroke-width="1.5"
+            :style="{ transform: `scale(${orbScale})` }"
+          />
+          <circle
+            class="vb-ring-arc"
+            cx="52"
+            cy="52"
+            :r="RING_RADIUS"
+            fill="none"
+            stroke-width="6"
+            stroke-linecap="round"
+            :stroke-dasharray="RING_CIRCUMFERENCE.toFixed(2)"
+            :stroke-dashoffset="ringDashOffset"
+          />
+        </svg>
+        <div class="vb-ring-center" aria-hidden="true">
+          <span class="vb-ring-num">{{ running ? remaining : "4·4·6" }}</span>
+          <span class="vb-ring-label">{{ ringShortLabel }}</span>
+        </div>
+      </div>
+
+      <div class="vb-steps">
+        <div
+          v-for="(step, idx) in STEPS"
+          :key="step.id"
+          :class="['vb-step', { 'is-current': running && stepIdx === idx }]"
+        >
+          <span class="vb-step-num">{{ idx + 1 }}</span>
+          <div class="vb-step-body">
+            <strong>{{ step.label }} ({{ step.seconds }} giây)</strong>
+            <span>{{ step.tip }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -176,14 +236,93 @@ onBeforeUnmount(() => {
   border-color: var(--read-btn-bg, #e5b74c);
   font-weight: 600;
 }
+.vb-main {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.vb-ring-box {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vb-ring-svg {
+  width: 104px;
+  height: 104px;
+  display: block;
+}
+.vb-ring-track {
+  stroke: var(--read-border, rgba(232, 190, 90, 0.21));
+}
+.vb-ring-orb {
+  fill: var(--read-bg-soft, #16110d);
+  stroke: var(--read-border, rgba(232, 190, 90, 0.21));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 950ms ease-in-out, stroke 250ms ease;
+}
+.vb-ring-box.phase-inhale .vb-ring-orb,
+.vb-ring-box.phase-exhale .vb-ring-orb {
+  stroke: var(--read-jade, #6fa388);
+}
+.vb-ring-box.phase-hold .vb-ring-orb {
+  stroke: var(--read-han, #e8be5a);
+}
+.vb-ring-arc {
+  stroke: var(--read-jade, #6fa388);
+  transform: rotate(-90deg);
+  transform-origin: 52px 52px;
+  transition: stroke-dashoffset 900ms linear, stroke 250ms ease;
+}
+.vb-ring-box.phase-hold .vb-ring-arc {
+  stroke: var(--read-han, #e8be5a);
+}
+.vb-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.vb-ring-num {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--read-heading, #f3e6c8);
+  font-variant-numeric: tabular-nums;
+}
+.vb-ring-label {
+  margin-top: 2px;
+  font-size: 0.68rem;
+  color: var(--read-text-dim, #bfa98b);
+}
 .vb-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 @media (max-width: 640px) {
+  .vb-main {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
   .vb-steps {
     grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-ring-orb,
+  .vb-ring-arc,
+  .vb-fill {
+    transition: none;
   }
 }
 .vb-step {
