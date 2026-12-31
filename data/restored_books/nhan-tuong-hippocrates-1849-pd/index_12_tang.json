@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-hippocrates-1849-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn phương pháp quan sát sạch từ tập I The Genuine Works of Hippocrates (Francis Adams dịch, 1849) về mùa, đường nền cá nhân, giấc ngủ, dáng nghỉ và hơi thở êm.",
+  "monographs": [
+    {
+      "slug": "hippocrates-01-seasons-context",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Xét mùa và khí hậu trước tiên",
+      "title_zh": "Airs, Waters, and Places · §1",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "in the first place to consider the seasons of the year, and what effects each of them produces (for they are not at all alike, but differ much from themselves in regard to their changes).",
+      "summary_vi": "Ngay câu mở đầu sách Khí, Nước và Chỗ ở, Hippocrates yêu cầu xét mùa, gió và môi trường sống trước tiên. Điều này tương hợp hoàn toàn với học thuyết Tứ thời khí sắc của Á Đông: sắc da và sinh lực luôn biến chuyển theo tiết trời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Trước khi nhận xét sắc mặt ai, hãy xét thêm thời tiết, độ ẩm và ánh sáng tại nơi họ đang đứng.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    },
+    {
+      "slug": "hippocrates-02-like-itself",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · So khuôn mặt với nền thường ngày",
+      "title_zh": "Book of Prognostics · §2",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "first, the countenance of the patient, if it be like those of persons in health, and more so, if like itself, for this is the best of all",
+      "summary_vi": "Nguyên tắc vàng hiếm thấy trong cổ thư: so gương mặt với chính vẻ thường ngày khỏe mạnh của người ấy (if like itself), không áp lên khuôn mẫu đẹp–xấu đồng loạt. Mỗi gương mặt đều có đường nền riêng đáng tôn trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không chấm điểm đẹp–xấu theo khuôn chung; quan sát lành mạnh nhất là tự nhận ra sự thay đổi của chính mình.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    },
+    {
+      "slug": "hippocrates-03-sleep-deprivation",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Hỏi giấc ngủ trước khi vội đoán",
+      "title_zh": "Book of Prognostics · §2 (Regimen Check)",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whether the patient has long wanted sleep; whether his bowels have been very loose; and whether he has suffered from want of food",
+      "summary_vi": "Hippocrates dặn người quan sát phải loại trừ thiếu ngủ, mệt đường ruột và bỏ bữa trước khi lo ngại về vẻ ngoài hốc hác. Sau một ngày đêm nghỉ ngơi đủ, sắc diện thường đổi khác rõ rệt — đúng tinh thần Hằng thái ≠ Thời thái.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng bao giờ gắn ý nghĩa vận hạn lên một gương mặt chỉ vừa trải qua chuyến bay đêm hay đợt chạy hạn chót.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    },
+    {
+      "slug": "hippocrates-04-relaxed-posture",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Dáng nghỉ tự nhiên là dáng êm nhất",
+      "title_zh": "Book of Prognostics · §3",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "these are the best of postures which most resemble those of healthy persons.",
+      "summary_vi": "Trong Dự liệu §3, tư thế tốt không phải gồng thẳng cứng như tượng mà là dáng buông lỏng êm ái giống lúc khỏe mạnh tự nhiên. Đối chiếu Mạnh Tử (#39): nuôi khí tự nhiên thay vì nóng vội gượng ép.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Một dáng ngồi thoải mái, vững vàng và tự nhiên luôn bền hơn tư thế ép thẳng gây mỏi cổ vai.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    },
+    {
+      "slug": "hippocrates-05-free-respiration",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Hơi thở thông thoáng nuôi thần sắc",
+      "title_zh": "Book of Prognostics · §5",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Free respiration is to be looked upon as contributing much to the safety of the patient in all acute diseases",
+      "summary_vi": "Nhịp thở nhẹ nhàng, không gấp gáp là chỉ dấu tích cực bậc nhất về sức phục hồi của cơ thể. Nối trực tiếp sang Mạnh Tử (#39): chí dẫn khí, khí làm đầy cơ thể — giữ hơi thở êm là cách thiết thực nuôi thần sắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Khi thấy tim đập nhanh hay giọng căng, dừng 3 nhịp thở chậm bằng bụng trước khi tiếp tục trao đổi.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    },
+    {
+      "slug": "hippocrates-06-preservation-regimen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Quan sát để giữ gìn sức sống",
+      "title_zh": "Regimen in Acute Diseases · Preserving Health",
+      "primary_source_url": "https://archive.org/details/genuineworksofhi01hippuoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "contribute much to the recovery of the sick, and to the preservation of health in the case of those who use it well",
+      "summary_vi": "Lời khép viên mãn cho bộ 40 ấn phẩm (20 Á Đông + 20 Phương Tây): mục đích tối hậu của việc quan sát tỉ mỉ không phải để đoán tương lai hay gắn nhãn con người, mà để giữ gìn nếp sống lành mạnh và hiểu mình hơn mỗi ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu lịch sử y học Hy Lạp cổ đại phạm vi công cộng (Hippocrates, bản dịch Francis Adams 1849, Internet Archive). Chỉ dùng để hiểu nguyên tắc quan sát theo bối cảnh mùa, giấc ngủ, hơi thở thông thoáng và đường nền cá nhân — không thay thế chẩn đoán hay điều trị y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi chiều dành 5 phút đối chiếu hơi thở, giấc ngủ và nét mặt của chính mình hôm nay.",
+      "author_context": {
+        "era_vi": "Hy Lạp cổ đại (~TK V–IV TCN, bản dịch Anh văn 1849 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Hippocrates (Francis Adams dịch, Sydenham Society, tập I, 1849)",
+        "foundational_axioms_vi": "Quan sát con người phải gắn với mùa, môi trường, giấc ngủ và đối chiếu khuôn mặt với chính nền tự nhiên thường ngày của người đó.",
+        "polemical_target_vi": "Cách nhìn rời rạc từng nét mặt tĩnh mà bỏ qua sức ngủ, hơi thở, thời tiết và sự khác biệt cá nhân."
+      }
+    }
+  ]
+}
