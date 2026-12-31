@@ -168,11 +168,26 @@ def test_w42_domain_accuracy_and_scholarly_notes() -> None:
         "Lục Tích",
         "Trịnh Chúng",
         "Tử Hạ Truyện",
+        "36 dòng Khẩu Quyết",
         "56 dòng",
+        "Giải Nhi Mẫu",
+        "con ếch / con cóc",
+        "Quẻ Tỷ",
+        "Ích (Tổn Kỷ Lợi Nhân — Tống Trung)",
+        "trầm hú",
+        "tam tuế bất đắc",
         "Giải",
         "Từ Điển 4 Cột",
     ):
         assert req in kq, f"Missing marker in Koujueyi: {req}"
+    for bad_kq in (
+        "tôm cua cá nhỏ",
+        "Phệ Nhi Mẫu",
+        "trầm hủ",
+        "tỉnh ngộ trong 3 năm",
+        "Đệ Tử là kẻ bất tài ở Lục Tam/Lục Ngũ",
+    ):
+        assert bad_kq not in kq, f"Stale regression in Koujueyi: {bad_kq}"
 
     zz = (_ROOT / "data" / "restored_books" / "kinh-dich-trinh-khang-thanh-chu-vuong-ung-lan-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -184,6 +199,11 @@ def test_w42_domain_accuracy_and_scholarly_notes() -> None:
         "Hào Thần",
         "Hỗ Thể",
         "Ngưu vô thủ cố dĩ túc ngôn chi",
+        "Kiến Tinh",
+        "Bất Kích Phẫu Nhi Ca",
+        "Lục Xuất",
+        "Trắc Thiếp",
+        "Lợi Trinh giả tình tính dã",
         "2.500 người",
         "Tam Bách Hộ",
         "Đại Diễn",
@@ -193,3 +213,11 @@ def test_w42_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in zz, f"Missing marker in ZhengZhouyi: {req}"
+    for bad_zz in (
+        "Thất xuất",
+        "Cốc Chi Cương",
+        "Nguyên = Thiện",
+        "bản tâm bất động",
+        "Lục Nhị tại Mùi",
+    ):
+        assert bad_zz not in zz, f"Stale regression in ZhengZhouyi: {bad_zz}"
