@@ -1082,7 +1082,7 @@ function cdkPriceLabel(kind) {
     </header>
 
     <p v-if="loading" class="cdk-loading">Đang tải...</p>
-    <p v-if="error" class="cdk-error">⚠ {{ error }}</p>
+    <p v-if="error" class="cdk-error" role="alert">⚠ {{ error }}</p>
 
     <!-- Anh's chart CDK -->
     <section v-if="cdkChart" class="cdk-chart">
@@ -1113,7 +1113,7 @@ function cdkPriceLabel(kind) {
               : (noiTamLuan ? `Luận lại (${cdkPriceLabel('noi_tam')})` : `Luận nội tâm (${cdkPriceLabel('noi_tam')})`) }}
           </button>
         </div>
-        <p v-if="noiTamError" class="cdk-error">⚠ {{ noiTamError }}</p>
+        <p v-if="noiTamError" class="cdk-error" role="alert">⚠ {{ noiTamError }}</p>
         <p v-if="noiTamCached" class="cdk-cache-note">✅ Bản đã lưu — xem lại miễn phí</p>
         <div v-if="noiTamLuan" class="cdk-noitam-body">{{ noiTamLuan }}</div>
       </div>
@@ -1422,7 +1422,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
                     🚀 Luận TOÀN BỘ 12 cung Chiếu Đởm Kinh ({{ cdkPriceLabel('toan_bo') }} · ~3-5 phút · tự động lưu lại)
                   </span>
                 </button>
-                <p v-if="cdkBulkError" class="cdk-deep-error" style="margin-top: 8px;">
+                <p v-if="cdkBulkError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
                   ⚠ {{ cdkBulkError }}
                 </p>
                 <p v-if="cdkBulkSummary" class="cdk-bulk-summary">
@@ -1564,7 +1564,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               🌟 Luận sâu 8 vòng Đại Hạn ({{ cdkPriceLabel('dai_han') }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
-          <p v-if="cdkDaiHanError" class="cdk-deep-error" style="margin-top: 8px;">
+          <p v-if="cdkDaiHanError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
             ⚠ {{ cdkDaiHanError }}
           </p>
         </div>
@@ -1659,7 +1659,7 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
               📅 Luận sâu 10 năm Lưu Niên ({{ cdkPriceLabel('luu_nien') }} · ~5 phút · tự động lưu lại)
             </span>
           </button>
-          <p v-if="cdkLuuNienError" class="cdk-deep-error" style="margin-top: 8px;">
+          <p v-if="cdkLuuNienError" class="cdk-deep-error" role="alert" style="margin-top: 8px;">
             ⚠ {{ cdkLuuNienError }}
           </p>
         </div>

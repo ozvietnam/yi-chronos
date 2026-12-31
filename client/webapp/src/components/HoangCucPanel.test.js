@@ -107,4 +107,19 @@ describe("HoangCucPanel", () => {
     await flush();
     expect(host.querySelector('[data-test="hc-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
   });
+
+  it("gắn role='alert' cho thông báo lỗi định vị Hoàng Cực", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: false,
+      status: 500,
+      json: async () => ({ detail: "Lỗi máy chủ" }),
+    })));
+    const { default: HoangCucPanel } = await import("./HoangCucPanel.vue");
+    app = createApp(HoangCucPanel);
+    app.mount(host);
+    await flush();
+    const errEl = host.querySelector('p.hc-err[role="alert"]');
+    expect(errEl).toBeTruthy();
+    expect(errEl?.textContent.trim().length).toBeGreaterThan(0);
+  });
 });
