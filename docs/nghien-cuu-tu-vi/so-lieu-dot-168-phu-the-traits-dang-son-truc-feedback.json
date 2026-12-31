@@ -1,0 +1,110 @@
+{
+  "dot": 168,
+  "chuyen_khao": 72,
+  "phu_the_partner_traits": {
+    "registries_count": 14,
+    "keys_count": 37,
+    "trait_dicts_count": 104,
+    "missing_or_empty_trait_dicts": 28,
+    "missing_or_empty_trait_pct": 26.9231,
+    "self_harm_hits_count": 0,
+    "sample_total": 1728,
+    "sample_scope": "12_hoa_giap_dau_x_12_thang_x_12_gio_day15_nam",
+    "vcd_count": 228,
+    "empty_traits_count": 276,
+    "empty_traits_pct": 15.9722,
+    "empty_non_vcd_count": 48,
+    "empty_non_vcd_examples": {
+      "Thái Dương@Tỵ": 24,
+      "Vũ Khúc@Thìn": 24
+    },
+    "multi_key_count": 468,
+    "multi_key_pct": 27.0833,
+    "single_keys_firing_on_two_star_palaces": {
+      "Cự Môn_X_single": 84,
+      "Liêm Trinh_X_single": 72,
+      "Phá Quân_X_single": 36,
+      "Tham Lang_X_single": 24,
+      "Thiên Cơ_X_single": 60,
+      "Thiên Lương_X_single": 72,
+      "Thiên Phủ_X_single": 108,
+      "Thiên Tướng_X_single": 120,
+      "Thiên Đồng_X_single": 60,
+      "Thái Âm_X_single": 60,
+      "Thất Sát_X_single": 36,
+      "Tử Vi_X_single": 120
+    },
+    "single_keys_unique_count": 12
+  },
+  "dang_son_truc": {
+    "total_month_hour_pairs": 144,
+    "year_or_gender_changes_balance": false,
+    "balance_distribution": {
+      "lưỡng cực giao": {
+        "count": 45,
+        "pct": 31.25
+      },
+      "thiên âm": {
+        "count": 49,
+        "pct": 34.0278
+      },
+      "thiên dương": {
+        "count": 47,
+        "pct": 32.6389
+      },
+      "tĩnh": {
+        "count": 3,
+        "pct": 2.0833
+      }
+    }
+  },
+  "phu_the_signals": {
+    "sample_total": 1728,
+    "dao_hoa_field": {
+      "none": {
+        "count": 1533,
+        "pct": 88.7153
+      },
+      "vừa": {
+        "count": 81,
+        "pct": 4.6875
+      },
+      "mạnh": {
+        "count": 114,
+        "pct": 6.5972
+      }
+    },
+    "doc_than_risk": {
+      "0": {
+        "count": 722,
+        "pct": 41.7824
+      },
+      "1": {
+        "count": 778,
+        "pct": 45.0231
+      },
+      "2": {
+        "count": 226,
+        "pct": 13.0787
+      },
+      "3": {
+        "count": 2,
+        "pct": 0.1157
+      }
+    },
+    "duyen_xa_true": {
+      "count": 408,
+      "pct": 23.6111
+    }
+  },
+  "feedback_store": {
+    "answers": [
+      "chua",
+      "dung",
+      "khong"
+    ],
+    "empty_user_id_save_error": "ValueError: save_feedback yêu cầu user_id (privacy)",
+    "empty_user_id_get_returns": [],
+    "uses_private_db_name": "user_feedback.sqlite3"
+  }
+}
