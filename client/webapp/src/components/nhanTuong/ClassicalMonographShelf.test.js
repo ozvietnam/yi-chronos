@@ -218,6 +218,32 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
       await nextTick();
       expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
       expect(host.textContent).toContain("Duchenne (1862)");
+      expect(host.querySelector(".cm-count")?.getAttribute("aria-live")).toBe("polite");
+      expect(host.querySelector(".cm-count")?.textContent).toContain("2/3 chương sách");
+
+      // Nút xóa từ khóa tìm chương sách (44px)
+      const bookSearch = host.querySelector('input[aria-label="Tìm trong mục lục chương sách cổ"]');
+      bookSearch.value = "khong-ton-tai";
+      bookSearch.dispatchEvent(new Event("input"));
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(0);
+      expect(host.querySelector(".cm-count")?.textContent).toContain("0/3 chương sách");
+      host.querySelector('button[aria-label="Xóa từ khóa tìm chương sách"]').click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
+
+      // Quay lại thẻ chuyên khảo chọn lọc: kiểm nút xóa từ khóa + đếm aria-live
+      host.querySelector(".cm-mode-btn").click();
+      await nextTick();
+      const coreSearch = host.querySelector('input[aria-label="Tìm trong chuyên khảo cổ tịch"]');
+      coreSearch.value = "khong-khop";
+      coreSearch.dispatchEvent(new Event("input"));
+      await nextTick();
+      expect(host.querySelector(".cm-count")?.getAttribute("aria-live")).toBe("polite");
+      expect(host.querySelector(".cm-count")?.textContent).toContain("0/");
+      host.querySelector('button[aria-label="Xóa từ khóa tìm chuyên khảo"]').click();
+      await nextTick();
+      expect(host.querySelector(".cm-count")?.textContent).toContain(`${SAMPLES.length}/${SAMPLES.length} chuyên khảo`);
 
       app.unmount();
       host.remove();

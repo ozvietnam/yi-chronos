@@ -264,13 +264,27 @@ function setTradition(trad) {
             {{ g.label }} ({{ groupCount(g.id) }})
           </button>
         </div>
-        <input
-          v-model="query"
-          type="search"
-          class="cm-search"
-          placeholder="Tìm từ khóa (vd: thanh âm, ánh mắt, Galton…)"
-          aria-label="Tìm trong chuyên khảo cổ tịch"
-        />
+        <div class="cm-search-row">
+          <input
+            v-model="query"
+            type="search"
+            class="cm-search"
+            placeholder="Tìm từ khóa (vd: thanh âm, ánh mắt, Galton…)"
+            aria-label="Tìm trong chuyên khảo cổ tịch"
+          />
+          <button
+            v-if="query.trim()"
+            type="button"
+            class="cm-clear-btn"
+            aria-label="Xóa từ khóa tìm chuyên khảo"
+            @click="query = ''"
+          >
+            Xóa
+          </button>
+        </div>
+        <p class="cm-count" aria-live="polite">
+          Đang hiện <strong>{{ filtered.length }}</strong>/{{ monographs.length }} chuyên khảo
+        </p>
       </div>
 
       <p v-if="!filtered.length" class="cm-empty">Không có chuyên khảo khớp từ khóa hiện tại.</p>
@@ -357,14 +371,28 @@ function setTradition(trad) {
                 {{ b.label_vi }} ({{ b.chapter_count }} chương)
               </option>
             </select>
-            <input
-              v-model="bookQuery"
-              type="search"
-              class="cm-search"
-              placeholder="Tìm chương (vd: nụ cười, khí sắc…)"
-              aria-label="Tìm trong mục lục chương sách cổ"
-            />
+            <div class="cm-search-row">
+              <input
+                v-model="bookQuery"
+                type="search"
+                class="cm-search"
+                placeholder="Tìm chương (vd: nụ cười, khí sắc…)"
+                aria-label="Tìm trong mục lục chương sách cổ"
+              />
+              <button
+                v-if="bookQuery.trim()"
+                type="button"
+                class="cm-clear-btn"
+                aria-label="Xóa từ khóa tìm chương sách"
+                @click="bookQuery = ''"
+              >
+                Xóa
+              </button>
+            </div>
           </div>
+          <p class="cm-count" aria-live="polite">
+            Đang hiện <strong>{{ filteredChapters.length }}</strong>/{{ (bookData.chapters || []).length }} chương sách
+          </p>
         </div>
 
         <p v-if="!filteredChapters.length" class="cm-empty">Không có chương sách khớp bộ lọc hiện tại.</p>
@@ -440,7 +468,8 @@ function setTradition(trad) {
 .cm-mode-btn:focus-visible,
 .cm-chip:focus-visible,
 .cm-select:focus-visible,
-.cm-search:focus-visible {
+.cm-search:focus-visible,
+.cm-clear-btn:focus-visible {
   outline: 2px solid var(--read-han, #e8be5a);
   outline-offset: 2px;
 }
@@ -495,6 +524,35 @@ function setTradition(trad) {
   background: var(--read-bg-soft, #16110d);
   color: var(--read-text, #f0e6d5);
   font-size: 0.82rem;
+}
+.cm-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.cm-search-row .cm-search {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cm-clear-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text-soft, #e0d2bc);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cm-count {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--read-text-dim, #bfa98b);
+}
+.cm-count strong {
+  color: var(--read-heading, #f3e6c8);
 }
 .cm-list {
   list-style: none;
