@@ -2,7 +2,7 @@
 
 # Phệ Tông Toàn Tập — Toán Học Đại Diễn, Thuật Phệ & Khảo Tả Truyện (Triệu Nhữ Môi)
 
-**Nguyên tác:** *Khâm Định Tứ Khố Toàn Thư · Phệ Tông (Nguyên Tự · Thích Bản · Thuật Phệ · Tiên Nho Khảo)* · **Tác giả:** Triệu Nhữ Môi *(Biện Thủy — danh gia Dịch học đời Nam Tống, tác giả bộ Chu Dịch Tập Văn)* · **Thể loại:** Chu Dịch Kinh Điển · Toán Học Xác Suất Cỏ Thi & Phản Biện Đa Phái
+**Nguyên tác:** *Khâm Định Tứ Khố Toàn Thư · Phệ Tông (Nguyên Tự · Thích Bản · Thuật Phệ · Tiên Truyện Khảo)* · **Tác giả:** Triệu Nhữ Môi *(Biện Thủy — danh gia Dịch học đời Nam Tống, tác giả bộ Chu Dịch Tập Văn)* · **Thể loại:** Chu Dịch Kinh Điển · Toán Học Xác Suất Cỏ Thi & Phản Biện Đa Phái
 
 ## Vị Trí Đặc Biệt Của Phệ Tông Trong Nghiên Cứu Dịch Học Toán Lý
 
@@ -12,7 +12,7 @@ Ra đời vào thế kỷ XIII bởi nhà Dịch học **Triệu Nhữ Môi** (*
 - **Ba Chương Quy Chuẩn Rành Mạch:**
 - **Chương 1 · Thích Bản:** Giải phẫu từng chữ kinh văn *Hệ Từ Thượng* từ **Đại Diễn 50 → Dùng 49 → Phân Nhị → Quải Nhất → Sơ Tứ → Quy Kỳ Ư Lặc → Ngũ Tuế Tái Nhuận → Tứ Doanh Thập Bát Biến**.
 - **Chương 2 · Thuật Phệ:** Dựng đủ nghi thức phòng bói (*Phệ Thất · Phệ Sàng · Phệ Độc*), phổ **3 Biến Dùng Cỏ & Quải Lặc Phổ** của trọn **64 tổ hợp (12 · 4 · 20 · 28)** và **Đồ Càn Biến 64 Quẻ** (1-6-15-20-15-6-1).
-- **Chương 3 · Tiên Nho Khảo & Thị Phổ:** Thẩm định hơn **25 học giả từ Hán tới Nam Tống**, bác bỏ nhiều ngụy thuyết của *Quách Ung · Trình Đại Xương · Dương Trung Phụ · Lưu Vũ Tích*, phân giới rạch ròi giữa **Chu Dịch Cổ Phệ** và **Hỏa Châu Lâm Ném Tiền**, và khảo kiểm thực nghiệm mọi quẻ bói trong **Tả Truyện · Quốc Ngữ**!
+- **Chương 3 · Tiên Truyện Khảo & Thị Phổ:** Thẩm định hơn **25 học giả từ Hán tới Nam Tống**, bác bỏ nhiều ngụy thuyết của *Quách Ung · Trình Đại Xương · Dương Trung Phụ · Lưu Vũ Tích*, phân giới rạch ròi giữa **Chu Dịch Cổ Phệ** và **Hỏa Châu Lâm Ném Tiền**, và khảo kiểm thực nghiệm mọi quẻ bói trong **Tả Truyện · Quốc Ngữ**!
 
 ---
 
@@ -71,15 +71,15 @@ Nửa sau **Chương 1** kết nối thao tác **Sơ Tứ (đếm 4)** với **h
 
 <!-- page 5 -->
 
-## Chương 3 · Tiên Nho Khảo (Phần 1) — Tranh Luận Về Số 50 Và 49 Của Hai Mươi Danh Gia
+## Chương 3 · Tiên Truyện Khảo (Phần 1) — Tranh Luận Về Số 50 Và 49 Của Hai Mươi Danh Gia
 
-Bước sang **Chương 3 · Tiên Nho Khảo**, Triệu Nhữ Môi lập một bàn tròn đối thoại học thuật xuyên suốt 1.400 năm, chia làm **hai đại luận đề lớn** về câu *«Đại Diễn chi số 50, kỳ dụng 49»*:
+Bước sang **Chương 3 · Tiên Truyện Khảo**, Triệu Nhữ Môi lập một bàn tròn đối thoại học thuật xuyên suốt 1.400 năm, chia làm **hai đại luận đề lớn** về câu *«Đại Diễn chi số 50, kỳ dụng 49»*:
 
 - **Bác Ba Thuyết Lệch Về Nguồn Gốc Số 50:**
 - *Nhóm cộng từ Thiên Địa 55 trừ 5* (*Trịnh Huyền · Vương Bật · Khổng Dĩnh Đạt · Quan Tử Minh · Lưu Mục · Lâm Chí*): Triệu Nhữ Môi bác thẳng vì **Thiên Địa 55 là Tích Số (cộng 1 tới 10 luôn lẻ/dư)** khác bản chất với **Đại Diễn 50 là Diễn Số (diễn từ 5 luôn chẵn phẳng)** — chẳng thể lấy hai phương pháp khác tên cưỡng bớt thành một!
 - *Nhóm ghép từ Tuổi Thọ, Số Bát Quái hay Bày Hà Đồ* (*Trần Đoàn lấy nửa 100 năm đời người tiến thoái; Dịch Số Đại Lược lấy 48+2; Thẩm Quát lấy số sinh 5 thành 5 của Thổ; Tư Mã Quang diễn từ 1 thành 3 rồi 6 thành 50; Kiêm Sơn Quách thị bày Hà Đồ ngang dọc thành 15 rồi thiên 5 tiềm vận ở giữa; Ban Cố lấy 5 × 10 thành 50*): Chỉ công nhận trục **Trình Di & Lã Đại Lâm & Dương Thời**: từ 5 diễn thành 10 và 50!
 - **Phê Bình 4 Trường Phái Về «Kỳ Dụng 49»:**
-- **Loại 1 — Bỏ 6 từ 55 thành 49** (*Hồ Viên · Diêu Tín · Đổng Ngộ · Lý Thái Bá*): Sai nguyên văn kinh nói lấy 49 *trong 50* chứ không phải trong 55!
+- **Loại 1 — Bỏ 6 từ 55 thành 49** (*Hồ Viện · Diêu Tín · Đổng Ngộ · Lý Thái Bá*): Sai nguyên văn kinh nói lấy 49 *trong 50* chứ không phải trong 55!
 - **Loại 2 — Dùng 50 bỏ đi 1 thực tế** (*Trịnh Huyền · Khổng Dĩnh Đạt · Tư Mã Quang*): Đúng chữ Kinh hơn nhóm 1, nhưng *tâm lý bỏ 1* còn gượng nếu không rõ vì sao phải dừng ở 49.
 - **Loại 3 — Hư 1 để tượng Thái Cực / Bắc Thần / Đạo** (*Kinh Phòng · Mã Dung · Vương Bật · Ban Cố · Tô Thức*): Hay về triết lý nhưng Triệu Nhữ Môi hỏi ngược rất sắc: **vừa nắm bó 50 cây cỏ lên chia, biết sao được cây nào là cây đầu số 1 hay cây cuối số 50 mà chỉ định đó là Bắc Thần!** Còn Ma Y (Đái Sư Dũ) dùng 48 cây thì bỏ luôn 2 cây là trái kinh văn!
 - **Loại 4 — Không có cây thứ 50 ở trong tay dùng (Nhiệm Kỳ Tử Nhiên)** cộng thêm tinh thần của **Trình Di** (*50 là số thành bất động*): Kết luận sáng suốt rằng **cây 1 không dùng chính là chỗ giới hạn thực tiễn của phép đếm 4** — bởi nếu cầm đủ 50, số dư không thể xuất hiện số 6!
@@ -88,9 +88,9 @@ Bước sang **Chương 3 · Tiên Nho Khảo**, Triệu Nhữ Môi lập một 
 
 <!-- page 6 -->
 
-## Chương 3 · Tiên Nho Khảo (Phần 2) — Lật Tẩy Các Phép Bói Cải Biên Sai Của Bạch Vân Quách Ung & Dương Trung Phụ
+## Chương 3 · Tiên Truyện Khảo (Phần 2) — Lật Tẩy Các Phép Bói Cải Biên Sai Của Bạch Vân Quách Ung & Dương Trung Phụ
 
-Phần giữa **Tiên Nho Khảo** là màn **kiểm định xác suất phản biện cực kỳ hiện đại** của Triệu Nhữ Môi nhằm vào hàng loạt nhà Dịch học đời Đường – Tống tự ý sửa bớt thao tác **Quải Nhất** hoặc sửa công thức cho đẹp sổ:
+Phần giữa **Tiên Truyện Khảo** là màn **kiểm định xác suất phản biện cực kỳ hiện đại** của Triệu Nhữ Môi nhằm vào hàng loạt nhà Dịch học đời Đường – Tống tự ý sửa bớt thao tác **Quải Nhất** hoặc sửa công thức cho đẹp sổ:
 
 - **Đánh Đổ Phép «Biến 2–3 Bất Quải» Của Quách Ung · Trình Đại Xương & Dịch Số Đại Lược:**
 - Những học giả này bảo chỉ cần Quải Nhất ở biến đầu, hai biến sau *không Quải nữa*. Triệu Nhữ Môi tính xác suất ra ngay hậu quả nghiêm trọng: nếu bỏ Quải ở biến 2 và 3 thì chỉ còn **3 doanh**, tỷ lệ 64 biến sẽ lệch méo thành **Số 9 = 27 · Số 8 = 27 · Số 7 = 9 · Số 6 = 1/64 (cực hiếm — gần như cả ván 18 biến không ra nổi hào Lão Âm nào!)**. Chưa kể Kinh Dịch đòi hỏi đủ **Tứ Doanh nhi thành Dịch**!
@@ -105,12 +105,12 @@ Phần giữa **Tiên Nho Khảo** là màn **kiểm định xác suất phản 
 
 <!-- page 7 -->
 
-## Chương 3 · Tiên Nho Khảo (Phần 3) — Phê Phán Ném Tiền «Hỏa Châu Lâm» & Soi Thật Phép Bói Tả Truyện · Quốc Ngữ
+## Chương 3 · Tiên Truyện Khảo (Phần 3) — Phê Phán Ném Tiền «Hỏa Châu Lâm» & Soi Thật Phép Bói Tả Truyện · Quốc Ngữ
 
 Khúc chốt đầy giá trị học thuật của **Phệ Tông** là hai bài khảo cứu đối chiếu **Chu Dịch Cổ Phệ** với **lối ném tiền Lục Hào** và **thực tế sử liệu Xuân Thu**:
 
 - **Phân Giới Dứt Khoát Giữa «Phệ Cỏ Thi Chu Dịch» Và «Ném Tiền Hỏa Châu Lâm» (Giao · Trọng · Đơn · Sách):**
-- Từ đời Đường Lưu Vũ Tích · Trịnh Khắc lấy cách ký hiệu **Trọng (9 · □) · Giao (6 · ✕) · Đơn (7 · —) · Sách (8 · --)** đặt ngang với cỏ thi, Triệu Nhữ Môi vạch rành rọt xuất xứ của ném tiền từ **Quỷ Cốc Tử / Hỏa Châu Lâm**: phép *Hỏa Châu Lâm* bỏ hẳn tượng 8 quái Phục Hy và lời hào Chu Công, đổi sang dùng **1 quẻ đơn duy nhất định cát hung bằng Thế Ứng · Nạp Giáp · Ngũ Hành · Lục Thú** nên mới cần ký hiệu *Giao Trọng* để đánh dấu điểm biến trên 1 quẻ!
+- Khi các học giả từ **Trương Viên đời Đường** (*dùng chữ Hạ Trù*) rồi **Lưu Mục** (*đặt tên Trọng · Giao · Đơn · Sách*) và **Trịnh Khắc đời Tống** đem cách ký hiệu **Trọng (9 · □) · Giao (6 · ✕) · Đơn (7 · —) · Sách (8 · --)** đặt ngang với cỏ thi, Triệu Nhữ Môi vạch rành rọt xuất xứ của ném tiền từ **Quỷ Cốc Tử / Hỏa Châu Lâm**: phép *Hỏa Châu Lâm* bỏ hẳn tượng 8 quái Phục Hy và lời hào Chu Công, đổi sang dùng **1 quẻ đơn duy nhất định cát hung bằng Thế Ứng · Nạp Giáp · Ngũ Hành · Lục Thú** nên mới cần ký hiệu *Giao Trọng* để đánh dấu điểm biến trên 1 quẻ!
 - Trái lại, **Chu Dịch cổ pháp** bắt buộc vẽ đủ **hai quẻ song hành: Bản Quái + Chi Quái (tức Quẻ Biến)**! Nếu vẽ gộp chỉ một quẻ với ký hiệu □ hay ✕, ta mất hẳn ngoại quái, nội quái và Hỗ Thể (như ca **Chu Sử bói Trần Kính Trọng được Quán chi Bĩ** phải thấy *Khôn Thổ + Tốn Phong ở Bản Quái* chuyển sang *Càn Thiên trên Khôn Thổ ở Chi Quái* cùng *Hỗ Thể Cấn Sơn + Tốn Mộc* mới giảng ra tượng *«vật liệu trên núi được ánh sáng Trời soi rọi»*!).
 - **Bác Bỏ Công Thức Đóng Khung 7 Tầng Của Sa Tùy (Trình Quýnh) & Dịch Số Đại Lược Qua Tả Truyện · Quốc Ngữ (18 Ca Riêng Biệt · 22 Lượt Đối Chiếu Chính):**
 - Các nhà đời Tống đặt khuôn cứng: *6 hào không động xem Thoán Từ; 1 hào động xem Hào Từ; 2 hào động xem hào trên; 3 hào động xem 2 Thoán; 4 hào động xem hào dưới bất biến; 5 hào động xem hào bất biến; 6 hào động dùng Cửu/Lục*. Triệu Nhữ Môi đối chiếu từng ca thực lịch sử trong **Tả Truyện · Quốc Ngữ** thấy **luật cứng này sai liên tiếp**:
@@ -167,6 +167,6 @@ Kết thúc bộ **Phệ Tông**, Triệu Nhữ Môi lập bản **Phệ Tông T
 
 ### Tuyên Bố Văn Bản Công Cộng & Giá Trị Kết Nối Toàn Hệ Thống
 
-- **Mục 1 · Nguyên bản công cộng đối chiếu:** Trọn vẹn bộ **Phệ Tông** *(Nguyên Tự · Thích Bản · Thuật Phệ · Tiên Nho Khảo · Thị Phổ)* của **Triệu Nhữ Môi** (*Biện Thủy*, đời Nam Tống — bản **Khâm Định Tứ Khố Toàn Thư**, nguồn cổ văn công cộng toàn cầu xuất bản trước 1931).
+- **Mục 1 · Nguyên bản công cộng đối chiếu:** Trọn vẹn bộ **Phệ Tông** *(Nguyên Tự · Thích Bản · Thuật Phệ · Tiên Truyện Khảo · Thị Phổ)* của **Triệu Nhữ Môi** (*Biện Thủy*, đời Nam Tống — bản **Khâm Định Tứ Khố Toàn Thư**, nguồn cổ văn công cộng toàn cầu xuất bản trước 1931).
 - **Mục 2 · Trung thực sử liệu & đối chứng toán học:** Trình bày nguyên văn các chứng minh xác suất tổ hợp 12 : 4 : 20 : 28, bảng *Càn Biến 64 Quẻ* (1-6-15-20-15-6-1), các phân số lịch mẫu số 940, và giữ trọn 18 ca điển tích riêng biệt (22 lượt đối chiếu chính trong *Tả Truyện · Quốc Ngữ*) cùng danh sách 44 danh gia & điển tịch trong *Thị Phổ*.
 - **Mục 3 · Ý nghĩa nghiên cứu hiện đại:** *Phệ Tông* là mảnh ghép then chốt nối **Dịch Học Cổ Điển (Chu Dịch · Tả Truyện)** với **Mai Hoa / Lục Hào Hỏa Châu Lâm** và **Hoàng Cực Kinh Thế**, giúp người học hiểu rõ nguồn gốc xác suất bất đối xứng của cỏ thi, lý do ném 3 đồng tiền tách hẳn khỏi bốc cỏ thi, và lịch sử toán học tổ hợp Trung Hoa thế kỷ XIII.

@@ -80,7 +80,7 @@ Mở đầu **Quyển Hạ**, văn bản liệt kê danh sách **60 Quẻ Trực
 - **Chiết Số (Sách Số):** Hào Dương lấy **9 × 4 mùa = 36** *(192 hào dương × 36 = 6.912)*; Hào Âm lấy **6 × 4 mùa = 24** *(192 hào âm × 24 = 4.608)* → Cộng chung toàn kinh thành **11.520 Chiết**!
 - **Quỹ Số (Độ Số Sống):** Hào Dương hợp cả **Lão Dương (9) + Thiếu Dương (7) = 16**, nhân 4 mùa thành 64, gấp đôi thành **128 quỹ/hào** *(192 × 128 = 24.576)*; Hào Âm hợp cả **Lão Âm (6) + Thiếu Âm (8) = 14**, nhân 4 mùa thành 56, gấp đôi thành **112 quỹ/hào** *(192 × 112 = 21.504)*! Hai quẻ **Càn (768) + Khôn (672) = 1.440 Quỹ**, và tổng hợp toàn 64 quẻ lẽ toán đạt **46.080 Quỹ** *(chính văn bản khắc Tứ Khố tại đoạn tổng kết chép lầm là 41.080, thiếu 5.000 — độc giả đối chiếu tổng 24.576 + 21.504 = 46.080 sẽ nhận ra ngay chỗ khắc sai của cổ bản!)*.
 - **Cấu Trúc 32 Cặp Quái Quỹ (Đối Xứng Thuận Nghịch 64 Quẻ):**
-- Từng cặp một được gắn **Ngôi Thế** và **Sơ Thần**, như **1. Càn (Thế Tuất Sơ Tý) – Khôn (Thế Dậu Sơ Mùi)** *(hợp chiết 360, quỹ 1.440)*; **2. Truân (Thế Dần · Sơ Dần) – Mông (Thế Tuất · Sơ Tỵ)** *(theo nguyên văn Kê Lãm Đồ Quyển Hạ, khác lệ Nạp Giáp Hào 1 thông thường Tý/Dần ở Khảm Cung; quỹ 1.408)*; **5. Tiểu Súc – Lý** *(quỹ 1.504)*; **6. Thái – Bĩ** *(chiết 560 — dương tăng âm giảm bất thường trong bản cổ, quỹ 1.440)*; **15. Khảm – Ly** *(chiết 360, quỹ 1.440)*; **31. Trung Phu – Tiểu Quá** *(quỹ 1.440)*; **32. Ký Tế – Vị Tế** *(chiết 360, quỹ 1.440)*.
+- Từng cặp một được gắn **Ngôi Thế** và **Sơ Thần**, như **1. Càn (Thế Tuất Sơ Tý) – Khôn (Thế Dậu Sơ Mùi)** *(hợp chiết 360, quỹ 1.440)*; **2. Truân (Thế Dần · Sơ Dần) – Mông (Thế Tuất · Sơ Tỵ)** *(theo nguyên văn Kê Lãm Đồ Quyển Hạ, khác lệ Nạp Giáp Hào 1 thông thường Tý/Dần thuộc Khảm Cung (Truân) và Ly Cung có nội quái Khảm (Mông); quỹ 1.408)*; **5. Tiểu Súc – Lý** *(quỹ 1.504)*; **6. Thái – Bĩ** *(chiết 560 — dương tăng âm giảm bất thường trong bản cổ, quỹ 1.440)*; **15. Khảm – Ly** *(chiết 360, quỹ 1.440)*; **31. Trung Phu – Tiểu Quá** *(quỹ 1.440)*; **32. Ký Tế – Vị Tế** *(chiết 360, quỹ 1.440)*.
 
 ---
 
@@ -99,7 +99,7 @@ Phần giữa **Quyển Hạ** ghi lại **lớp thuật số Đế Vương tri�
 - **Mậu · Kỷ:** Vận **Trung Hưng**!
 - **Canh · Tân:** Nạn **Binh đao (Binh)** — *ví dụ Bính Dần gặp Canh Dần, Tân Mão gặp Tân Mão ứng binh khởi*!
 - **Nhâm · Quý:** Nạn **Lũ lụt (Thủy)** — *ví dụ Canh Dần gặp Nhâm ứng đại thủy*!
-- **Định Danh Vị Sơ Đếm Cho Khí Sáu Mùa (Bốn Câu Chốt Thực Nghiệm Theo Tống Bản):** Khởi *Khảm sơ lục từ Đông Chí* làm chuẩn rồi *Tứ Chính (Khảm · Chấn · Ly · Đoài)* xoay bốn mùa *Tý · Mão · Ngọ · Dậu*, phối hợp **Dịch Tính 42 (36 Tiêu Tức + 6 Tử Quái)** để người đọc thấy cách cổ nhân dùng *Chu Dịch* làm đồng hồ lịch sử chứ không hề mê tín cầu may!
+- **Định Danh Vị Sơ Đếm Cho Sáu Dương/Âm Thìn Bốn Mùa (Bốn Câu Chốt Thực Nghiệm Theo Tống Bản):** Khởi *Khảm sơ lục từ Đông Chí* làm chuẩn rồi *Tứ Chính (Khảm · Chấn · Ly · Đoài)* xoay bốn mùa *Tý · Mão · Ngọ · Dậu*, phối hợp **Dịch Tính 42 (36 Tiêu Tức + 6 Tử Quái)** để người đọc thấy cách cổ nhân dùng *Chu Dịch* làm đồng hồ lịch sử chứ không hề mê tín cầu may!
 
 ---
 
