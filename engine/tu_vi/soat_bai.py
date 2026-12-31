@@ -32,10 +32,14 @@ def _chuan(ten: str) -> str:
 
 
 def vi_tri(ls: dict) -> dict[str, int]:
-    """Tên sao → số thứ tự cung, gồm cả sao nhỏ. Hai sao cùng tên "Đại Hao" thì không so được, nên bỏ."""
+    """Tên sao → số thứ tự cung, gồm đủ 8 bảng sao (tách riêng 'Quan Phủ' khỏi vòng Bác Sĩ, bỏ 'Đại Hao' trùng tên)."""
     ra: dict[str, int] = {}
-    for bang in ("sao_q2", "sat_tinh", "phu_tinh", "chinh_tinh"):
-        ra.update({_chuan(k): v for k, v in (ls.get(bang) or {}).items() if isinstance(v, int) and not k.startswith("Đại Hao")})
+    for bang in ("tuong_tinh_belt", "thai_tue_belt", "bac_si_belt", "sao_le", "sao_q2", "sat_tinh", "phu_tinh", "chinh_tinh"):
+        for k, v in (ls.get(bang) or {}).items():
+            if not isinstance(v, int) or k.startswith("Đại Hao"):
+                continue
+            ten = "Quan Phủ" if bang == "bac_si_belt" and k == "Quan Phù" else _chuan(k)
+            ra[ten] = v
     return ra
 
 
@@ -245,7 +249,7 @@ def loi_can_chi(cau: str) -> list[str]:
         a, b, qh = m.group("a"), m.group("b"), m.group("qh")
         if CHI_VN.count(a) == CHI_VN.count(b) and qh not in _quan_he(a, b):
             ra.append(f"{a} với {b} không {qh}")
-    if re.search(r"tam hợp thổ(?!\w)", cau):
+    if re.search(r"tam hợp thổ(?!\w)", cau, re.I):
         ra.append("không có tam hợp thổ; bốn nhóm tam hợp là thủy, mộc, hỏa, kim")
     return ra
 
