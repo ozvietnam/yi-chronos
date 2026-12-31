@@ -473,6 +473,8 @@ def test_all_fourteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-linh-khu-ngu-sac-pd",
         "nhan-tuong-william-james-1890-pd",
         "nhan-tuong-duchenne-1862-pd",
+        "nhan-tuong-nhan-vat-chi-pd",
+        "nhan-tuong-francis-warner-1885-pd",
     ):
         body = restored_books.get_book_content(slug)
         assert body["status"] == "ok"
@@ -496,6 +498,8 @@ def test_all_fourteen_nhan_tuong_pd_books_are_free_of_raw_machine_jargon():
         "nhan-tuong-linh-khu-ngu-sac-pd": "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
         "nhan-tuong-william-james-1890-pd": "nhan-tuong-william-james-1890-v1.0.pdf",
         "nhan-tuong-duchenne-1862-pd": "nhan-tuong-duchenne-1862-v1.0.pdf",
+        "nhan-tuong-nhan-vat-chi-pd": "nhan-tuong-nhan-vat-chi-v1.0.pdf",
+        "nhan-tuong-francis-warner-1885-pd": "nhan-tuong-francis-warner-1885-v1.0.pdf",
     }
     for slug, pdf_name in expected_pdfs.items():
         pdf_r = client.get(f"/api/library/restored-books/{slug}/export-pdf")
