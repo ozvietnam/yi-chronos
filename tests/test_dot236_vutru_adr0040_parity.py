@@ -23,8 +23,10 @@ def test_vutru_luc_flips_hour_and_lunar_year_on_adr0040_dates() -> None:
     assert j_gmt8["luc"]["mai_hoa"]["phep_tinh"]["moving_line"] == 5
 
     # 2. Mốc giao thừa Tết 1970 (1970-02-05T23:30): lật cả năm, tháng, ngày âm & quẻ Mai Hoa
-    t_hcm = client.post("/api/vu-tru/luc", json={"at": "1970-02-05T23:30", "timezone": "Asia/Ho_Chi_Minh"}).json()
-    t_gmt8 = client.post("/api/vu-tru/luc", json={"at": "1970-02-05T23:30", "timezone": "Etc/GMT-8"}).json()
+    tr_hcm = client.post("/api/vu-tru/luc", json={"at": "1970-02-05T23:30", "timezone": "Asia/Ho_Chi_Minh"})
+    tr_gmt8 = client.post("/api/vu-tru/luc", json={"at": "1970-02-05T23:30", "timezone": "Etc/GMT-8"})
+    assert tr_hcm.status_code == 200 and tr_gmt8.status_code == 200
+    t_hcm, t_gmt8 = tr_hcm.json(), tr_gmt8.json()
     mh_hcm = t_hcm["luc"]["mai_hoa"]["phep_tinh"]
     mh_gmt8 = t_gmt8["luc"]["mai_hoa"]["phep_tinh"]
     assert (mh_hcm["lunar_day"], mh_hcm["lunar_month"], mh_hcm["year_branch_idx"]) == (1, 1, 11)
