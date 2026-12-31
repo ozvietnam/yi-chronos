@@ -227,6 +227,39 @@ const BRIDGES = [
     westView: "Gắn quan sát với bối cảnh thời tiết, nhịp thở êm ái, dáng nghỉ tự nhiên và đường nền riêng của từng cá nhân.",
     action: "Mỗi tối dành 5 phút đối chiếu hơi thở, giấc ngủ và cảm giác thư giãn vai gáy của chính mình so với hôm qua.",
   },
+  {
+    id: "courtesy-bias",
+    short: "Lễ độ & Phản biện",
+    eastSource: "Lễ Ký · Khúc Lễ Thượng",
+    eastQuote: "“Giữ lòng tôn trọng làm gốc, nét mặt tĩnh như suy ngẫm, lời nói an ổn; tu thân và giữ trọn lời hứa là thiện hạnh.”",
+    eastView: "Chú trọng tư thế vững vàng dễ thở, giọng đáp rõ ấm và sự nhất quán giữa lời nói với việc làm hơn dáng vẻ gượng gạo.",
+    westSource: "Montaigne (Cotton dịch, 1877)",
+    westQuote: "“Đừng gán định kiến qua sắc da, nốt nhỏ hay nét mặt góc cạnh; chính học vấn và tự rèn mới chuyển hóa nhân cách.”",
+    westView: "Cảnh giác mọi nhận xét mượn từ lời đồn, tách biệt vẻ bề ngoài với chuỗi hành động thật và tôn trọng nét giản dị.",
+    action: "Hôm nay bỏ qua một lời phán xét ngoại hình thoáng qua và ghi nhận một việc tử tế cụ thể của người quanh mình.",
+  },
+  {
+    id: "harmony-motion",
+    short: "Động thái & Tổng thể",
+    eastSource: "Luận Ngữ · Hương Đảng",
+    eastQuote: "“Ở gần thân quen thì dịu dàng ít phô trương; rời việc nghiêm trang thì thả lỏng mặt vui ấm, ở nhà không gồng cứng.”",
+    eastView: "Biết điều tiết nhịp nói theo người nghe, ngồi ngay ngắn trước khi làm việc và buông lỏng khi nghỉ ngơi để dưỡng khí.",
+    westSource: "Francis Bacon (Harvard Classics, 1909)",
+    westQuote: "“Có những gương mặt xét lẻ từng nét đều chưa nổi bật nhưng nhìn tổng thể lại hài hòa; vẻ đẹp cốt ở cử động tự nhiên.”",
+    westView: "Không soi rời mũi–mắt–cằm hay tin vẻ làm bộ nghiêm nghị; chỉ thói quen lặp lại đều đặn mới nuôi đổi tính nết.",
+    action: "Sau khi kết thúc một buổi họp căng thẳng, đứng vươn vai thả lỏng cơ hàm 30 giây trước khi bước sang việc kế.",
+  },
+  {
+    id: "inner-dye",
+    short: "Dưỡng tâm & Nếp nghĩ",
+    eastSource: "Mạnh Tử · Tận Tâm",
+    eastQuote: "“Phẩm chất lắng sâu tự hiện nét mặt trong sáng, lưng vai vững; môi trường sống đổi khí chất, ăn ngủ đổi thể trạng.”",
+    eastView: "Quan sát người qua cả quá trình vận động dài ngày chứ không nhìn một khung hình tĩnh, đồng thời chủ động giữ nơi ở sáng gọn.",
+    westSource: "Marcus Aurelius (Long dịch, 1876)",
+    westQuote: "“Tâm hồn được nhuộm màu bởi chính những suy nghĩ lặp lại hằng ngày; hãy điều tiết tâm trí trước khi mong nét mặt nghe theo.”",
+    westView: "Trở về khoảng lặng nội tâm qua hai nhịp thở êm, giữ vững trước sóng ồn và xét giá trị thật xuyên qua lớp vỏ.",
+    action: "Mỗi sáng mở cửa đón ánh sáng tự nhiên 5 phút và chọn một suy nghĩ xây dựng để nuôi suốt buổi đầu ngày.",
+  },
 ];
 
 const selectedId = ref("fold");
@@ -236,7 +269,9 @@ const filteredBridges = computed(() => {
   const q = foldVi(query.value.trim());
   if (!q) return BRIDGES;
   return BRIDGES.filter((b) =>
-    foldVi(`${b.short} ${b.eastSource} ${b.westSource} ${b.eastView} ${b.westView}`).includes(q),
+    foldVi(
+      `${b.short} ${b.eastSource} ${b.westSource} ${b.eastQuote} ${b.westQuote} ${b.eastView} ${b.westView} ${b.action}`,
+    ).includes(q),
   );
 });
 
