@@ -45,7 +45,7 @@ Thứ tự tông tộc Âm Dương của Bát Quái làm nền cho việc xét t
 - **Thức 7 — Trạch Hỏa Cách Hỗ Kim Mộc biến Cấn:** Nhắc lại ca Cách biến Hàm, phối đầy đủ lệ *Thuyết Quái* gồm hai nhánh đối chiếu chuẩn của *Hệ Từ*:
 - **Cận thủ chư thân (gần lấy nơi thân người):** Càn là đầu · Khôn là bụng · Chấn là chân · Tốn là đùi · Khảm là tai · Ly là mắt · Đoài là miệng · Cấn là tay.
 - **Viễn thủ chư vật (xa lấy nơi loài vật):** Càn là ngựa · Khôn là trâu · Chấn là rồng · Tốn là gà · Khảm là lợn · Ly là chim trĩ · Cấn là chó · Đoài là dê.
-- **Thức 8 — Thiên Thủy Tụng biến Đoài (cầu tài):** Đoài Kim hay Càn sinh Thủy là *Thể sinh Dụng*, tiết hao khí mình nên cầu tài uổng công; kế gặp Ly Hỏa hay khắc Kim, ứng vào giờ Ngọ ngày đó có khách tới ăn hết rượu thịt, ngược lại tự mình hao tổn.
+- **Thức 8 — Thiên Thủy Tụng biến Đoài (cầu tài):** Đoài Kim hay Càn sinh Thủy là *Thể sinh Dụng*, tiết hao khí mình nên cầu tài uổng công; kế gặp Ly Hỏa hay khắc Kim, ứng vào giờ Ngọ ngày đó có khách tới uống hết rượu, ngược lại tự mình hao tổn.
 
 ### Chiêm Quái Quyết — Sinh Thể, Khắc Thể Và Định Số Ngày Trở Ngại
 
@@ -64,7 +64,7 @@ Thứ tự tông tộc Âm Dương của Bát Quái làm nền cho việc xét t
 Phàm xem bói lấy **Thể** làm chủ, còn **Dụng · Hỗ · Biến** đều là **Ứng**:
 - **Dụng quái** gấp gáp nhất (ứng ngay trước mắt); **Hỗ quái** đứng thứ nhì (ứng ở chặng giữa); **Biến quái** đứng thứ ba (ứng ở kết cục sau cùng).
 - **Phân định Thể Hỗ và Dụng Hỗ:** Nếu quẻ Thể ở **trên** thì **Thượng Hỗ** là Hỗ của Thể, **Hạ Hỗ** là Hỗ của Dụng; nếu quẻ Thể ở **dưới** thì **Hạ Hỗ** là Hỗ của Thể, **Thượng Hỗ** là Hỗ của Dụng. Trong hai lớp Hỗ, **Thể Hỗ** thiết thân gấp nhất, còn Dụng Hỗ đứng sau.
-- **Ví dụ quẻ Hằng khi xem hoa mai:** Quẻ Trạch Thiên/Lôi Phong Hằng có Hỗ quái là **Đoài** và **Càn**; khi **Đoài** làm Thể/Thể Hỗ thì gặp ngoại ứng *cô gái bẻ hoa*; nếu **Càn** vào vị trí đó thì ứng *ông lão bẻ hoa*. Tuy Đoài và Càn đều thuộc Kim khắc Thể Mộc, nhưng xét đúng nhánh *Thể Hỗ* mà lấy Đoài không lấy Càn.
+- **Ví dụ quẻ Hằng khi xem hoa mai:** Quẻ Lôi Phong Hằng có Hỗ quái là **Đoài** và **Càn**; khi **Đoài** làm Thể/Thể Hỗ thì gặp ngoại ứng *cô gái bẻ hoa*; nếu **Càn** vào vị trí đó thì ứng *ông lão bẻ hoa*. Tuy Đoài và Càn đều thuộc Kim khắc Thể Mộc, nhưng xét đúng nhánh *Thể Hỗ* mà lấy Đoài không lấy Càn.
 - **Kết cục nơi Biến quái:** Biến quái khắc Thể thì việc đến cuối ắt bất cát; Biến sinh Thể hoặc Tỷ Hòa với Thể thì mọi việc về sau có lợi lành.
 
 ### Thể Dụng Sinh Khắc Chi Quyết — Chân Sinh Chân Khắc Và Hình Sắc Bề Ngoài
@@ -107,7 +107,7 @@ Lấy chỗ ta ngồi làm trung tâm, bày tám quẻ ra tám phương, hư tâ
 | **Càn** | Được Thổ sinh hoặc điềm cát → trưởng lão tôn trưởng có đại sự mừng | Gặp Hỏa khắc hoặc hung triệu → trưởng lão ưu lo | Đầu |
 | **Khôn** | Được Hỏa sinh → mẹ hoặc nữ nhân có hỉ khánh | Bị khắc / hung triệu → lão mẫu, âm nhân gặp tai ách | Bụng |
 | **Chấn** (Đông) | Được Thủy sinh / điềm cát → trưởng nam, trưởng tôn có mừng | Bị khắc / thấy hung → bất lợi trưởng nam, trưởng tôn | Chân |
-| **Tốn** | [Đoạn nhân đinh không tách đoạn riêng; phần bệnh ghép rõ ở cuối bài] | Dự báo bất lợi cho trưởng nữ, thương tổn đùi | Đùi (cổ) |
+| **Tốn** | [Bản gốc khuyết mục nhân đinh riêng cho Tốn] | [Chỉ nêu thương tổn đùi ở câu kết bệnh tật cuối bài] | Đùi (cổ) |
 | **Khảm** | Gặp ngũ kim hoặc sấm cát → trung nam có mừng | Bị Thổ khắc / thấy hung → lo cho trung nam | Tai và huyết |
 | **Ly** | Mừng gặp Mộc sinh → trung nữ có hỉ | Bị khắc / thấy hung → trung nữ gặp nạn | Mắt |
 | **Cấn** | Ưa Hỏa sinh → thiếu nam có hỉ | Bị khắc / thấy hung → họa tới thiếu nam; hỏi sinh nở ắt không nuôi được | Ngón tay |
@@ -171,7 +171,7 @@ Trước hết định ngôi **Thể · Dụng · Hỗ · Biến** cho tiệc r�
 - **Ly:** Giao dịch văn thư, thân thích thầy Nho, trong tiệc toàn người lễ độ anh tài. Đồ ăn nướng chiên quay thui, xen trà muối; buổi tối thắp nến, tiết xuân hạ. Phàm vật có hoa, người già chớ ăn; tâm sự bất an, người trẻ lại hợp; bàn việc thì có ích. Là gà, trĩ, cua, rắn; sắc đỏ vị đắng, tính nóng mùi thơm; gặp Khảm rượu mời sinh tranh cãi; gặp Tốn chỉ ăn rau xào.
 - **Đoài:** Thuộc Bạch Kim, vị cay sắc trắng; khách xa chợt tới hoặc bạn gần tranh nhau tới; phàm vật động dao thớt, vị cay nồng, đồ gói ướp muối; về quả có củ ấu, về rau có hành hẹ; thịnh thì có mùi tanh, vượng thì có thịt dê ngỗng. Trong chiếu có người lấn vượt hoặc ca nữ; đơn quẻ tất khẩu thiệt, trùng quẻ tất hoan hỉ; sinh xuất ăn nhiều, khắc xuất việc lành.
 
-> **Ghi chú biên mục:** Trong bản *Quyển Ba · Ẩm Thực Thiên*, tác giả ghép thẳng câu đầu đoạn của **Cấn** ngay nối dưới đoạn **Càn** (*Cấn vi thổ vật đồng phanh*), tổng đủ 8 quẻ. Sang phần kế tiếp *Quan Vật Huyền Diệu Ca Quyết*, bản in hiện hành lần lượt nêu **7 quẻ Càn · Khôn · Chấn · Tốn · Khảm · Ly · Đoài** (bị khuyết mục **Cấn** riêng) và có một chữ in sai ở cuối mục Đoài (*trường ư khải tát chi nội* vốn là vùng ao đầm *trạch lỗ*), luận chất hình vuông tròn huyền vàng của vạn vật.
+> **Ghi chú biên mục:** Trong bản *Quyển Ba · Ẩm Thực Thiên*, tác giả chỉ ghép câu *Cấn vi thổ vật đồng phanh...* ngay trong đoạn luận sự phối hợp của quẻ **Càn** (*Hữu Khảm... Cấn... Ly...*), nên thực tế **Cấn** khuyết mục đứng tên riêng ở cả *Ẩm Thực Thiên* lẫn *Quan Vật Huyền Diệu Ca Quyết* kế tiếp (mỗi thiên chỉ có 7 mục quẻ riêng). Riêng cuối mục Đoài của *Quan Vật Huyền Diệu* còn có chữ in sai (*trường ư khải tát chi nội*, vốn là vùng ao đầm *trạch lỗ*), luận chất hình vuông tròn huyền vàng của vạn vật.
 
 ---
 
@@ -297,7 +297,7 @@ Mười tư thế và trạng thái thân thể của khách lúc bước vào h
 | 1 | **Nhất Hành** (Đi tới) | Mộc vượng có văn thư; Hỏa có quan ty | Kim có tài tới; có khách tới | Nhập Hỏa triều nhiệt; Kim Thủy lo gạo cháo |
 | 2 | **Nhị Lập** (Đứng) | Quan ty không phát; Mộc Thổ không Kim cãi vã nhỏ | Thủy Thổ có quý nhân tới, văn thư phát động | Bệnh không hung |
 | 3 | **Tam Tọa** (Ngồi) | Hỏi kiện có kiện mà không thành | Hỏa chủ hòa khuyên; Kim phá tài; Mộc đắc tài | Bệnh qua tháng, có phạm thần cây rừng, họa không hung |
-| 4 | **Tứ Ngọa** (Nằm) | Kiện nằm nghiêng sắp dậy ắt khởi kiện, chủ việc âm nhân | Kim có tài; Hỏa phát tán phá tài; Thổ Thủy vô tài; Thổ Mộc có tài | Trợ theo quái khí bản mệnh |
+| 4 | **Tứ Ngọa** (Nằm) | Kiện nằm nghiêng sắp dậy ắt khởi kiện, chủ việc âm nhân | Kim có tài; Hỏa phát tán phá tài; Thổ Thủy vô tài; Thổ Mộc có tài | [Bản gốc không ghi riêng mục bệnh] |
 | 5 | **Ngũ Đảm** (Gánh vác) | Bị người tự làm kinh sợ, tranh cãi mặt đối mặt | Hỏi tin gặp Thủy Thổ đắc tài; Kim Mộc khách tới | Bệnh có phạm, tứ chi nặng nề chẳng dậy nổi |
 | 6 | **Lục Khoán** (Cầm khế ước) | Quan ty không thành, lòng chẳng yên | Hỏa có tài; Thủy Thổ hữu tai; có quý nhân, khẩu thiệt không hung | Chẳng hung nặng |
 | 7 | **Thất Khỏa Đầu** (Quấn đầu) | Quan ty lập tức thấy khẩu thiệt; Hỏa thành kiện lớn; Thủy Thổ tỷ hòa | Tài vô, ở phần tiểu nhân; cãi vã bực tức | Bệnh chủ âm nhân tiểu khẩu gặp tai |
@@ -307,4 +307,4 @@ Mười tư thế và trạng thái thân thể của khách lúc bước vào h
 
 ### Quái Ứng — Loại Tượng Bổ Sung Cho 8 Quẻ
 
-Cuối *Quyển Ba* chép mục *Quái Ứng* tham chiếu chéo với *Bát Quái Loại Tượng* ở quyển đầu: riêng quẻ **Càn** mở rộng **11 mục chi tiết** (*Thiên văn* tuyết lão dương; *Thiên khí* hàn; *Hung đạo* quân cung thủ · giặc · hung bạo · xác dừng; *Quan quý* triều quý · diêm ty · thái thú · tọa chủ; *Thân thể* đỉnh · má gò; *Tính tình* cương kiện chính trực · hiếu cao · chiến cát; *Thanh âm* chính thanh Thương; *Tín âm* triều tín · triệu mệnh · tiến cử · thăng cấp; *Sự ý* thượng quái nhà hình tượng, hạ quái kẻ cường hoành; *Tật bệnh* mạch Thái Dương huyền khẩn · mắt mờ · hàn nhiệt; *Phụ dược* thuốc hoàn) cùng dẫn *Cửu Gia Dịch* và phân 7 quẻ Càn trên (*Cấu · Độn · Bĩ · Lý · Vô Vọng · Tụng · Đồng Nhân* — cương ở ngoài) với 7 quẻ Càn dưới (*Đại Hữu · Thái · Đại Tráng · Quải · Nhu · Đại Súc · Tiểu Súc* — cương ở trong). Bảy quẻ **Khôn · Chấn · Tốn · Khảm · Ly · Cấn · Đoài** còn lại chép gọn theo *Thuyết Quái Truyện* (ở mục Chấn bản in hiện khuyết một chữ hiếm nơi thuật ngữ *chủ túc*).
+Cuối *Quyển Ba* chép mục *Quái Ứng* tham chiếu chéo với *Bát Quái Loại Tượng* ở quyển đầu: riêng quẻ **Càn** mở rộng **11 mục chi tiết** (*Thiên văn* tuyết lão dương; *Thiên khí* hàn; *Hung đạo* quân cung thủ · giặc · hung bạo · xác dừng; *Quan quý* triều quý · diêm ty · thái thú · tọa chủ; *Thân thể* đỉnh · má gò; *Tính tình* cương kiện chính trực · hiếu cao · chiến cát; *Thanh âm* chính · thanh · Thương; *Tín âm* triều tín · triệu mệnh · tiến cử · thăng cấp; *Sự ý* thượng quái nhà hình tượng, hạ quái kẻ cường hoành; *Tật bệnh* mạch Thái Dương huyền khẩn · mắt mờ · hàn nhiệt; *Phụ dược* thuốc hoàn) cùng dẫn *Cửu Gia Dịch* và phân 7 quẻ Càn trên (*Cấu · Độn · Bĩ · Lý · Vô Vọng · Tụng · Đồng Nhân* — cương ở ngoài) với 7 quẻ Càn dưới (*Đại Hữu · Thái · Đại Tráng · Quải · Nhu · Đại Súc · Tiểu Súc* — cương ở trong). Bảy quẻ **Khôn · Chấn · Tốn · Khảm · Ly · Cấn · Đoài** còn lại chép gọn theo *Thuyết Quái Truyện* (ở mục Chấn bản in hiện khuyết một chữ hiếm nơi thuật ngữ *chủ túc*).
