@@ -311,6 +311,23 @@ PATH_TRUNG_HOA = {
 }
 
 
+# Nhánh dự phòng khi Nhật chủ nhược nhưng Tài/Quan/Thực đều chưa vượt ngưỡng (>2.0 / >1.5)
+PATH_NHUOC_THIEU_TRO = {
+    "path_id": "NHƯỢC_THIẾU_TRỢ_CHUNG",
+    "condition": "Nhật chủ nhược, chưa có nhóm Tài/Quan/Thực trội vượt ngưỡng cổ điển (Tài/Quan > 2,0; Thực > 1,5)",
+    "dung_than": ["Tỷ Kiên", "Kiếp Tài"],
+    "ky_than": ["Tài"],
+    "ly_do_sach": (
+        "Nhật chủ thiếu gốc/nhược nhưng áp lực từng nhóm riêng lẻ đều chưa vượt ngưỡng trùng điệp "
+        "(Tài ≤ 2,0; Quan Sát ≤ 2,0; Thực Thương ≤ 1,5); xem xét trợ thân (Tỷ Kiếp) như gợi ý dự phòng trung tính."
+    ),
+    "trich_dan": [],
+    "hanh_dong": [
+        "Củng cố nền tảng và tìm người đồng hành tin cậy thay vì gồng đơn độc",
+        "Đọc đối chiếu thêm phép tính điểm và bảng điều hầu trước khi chốt hướng",
+    ],
+}
+
 ALL_PATHS = [
     PATH_NHUOC_TAI_KHAC_AN,
     PATH_NHUOC_QUAN_VUONG,
@@ -391,7 +408,7 @@ def _route_path(strength: str, pressure: dict, thong_can_score: float) -> dict:
         elif thuc > 1.5:
             return PATH_NHUOC_THUC_THUONG_TIET
         else:
-            return PATH_NHUOC_TAI_KHAC_AN  # default cho nhược
+            return PATH_NHUOC_THIEU_TRO  # fallback trung tính khi Tài/Quan ≤ 2.0, Thực ≤ 1.5
     elif strength == "vượng":
         an = pressure.get("ấn", 0)
         ty = pressure.get("tỷ", 0)
@@ -405,6 +422,27 @@ def _route_path(strength: str, pressure: dict, thong_can_score: float) -> dict:
             return PATH_VUONG_TAI_QUAN_LO
     else:
         return PATH_TRUNG_HOA
+
+
+def resolve_thap_than_element(label: str, day_master_element: str) -> str:
+    """Ánh xạ nhãn Thập Thần sang ngũ hành.
+
+    Cắt phần chú thích trong ngoặc đơn và kiểm 'Thực'/'Thương' trước 'Quan'/'Sát'
+    để tránh khớp nhầm chuỗi con ('Thương Quan' → quan_sát, 'Tài (vì bị Tỷ Kiếp đoạt)' → tỷ).
+    """
+    rel = ELEMENT_RELATION.get(day_master_element, {})
+    head = (label or "").split("(", 1)[0].strip()
+    if "Thực" in head or "Thương" in head:
+        return rel.get("thực_thương", "")
+    if "Tỷ" in head or "Kiếp" in head:
+        return rel.get("tỷ", "")
+    if "Ấn" in head or "Kiêu" in head:
+        return rel.get("ấn", "")
+    if "Tài" in head:
+        return rel.get("tài", "")
+    if "Quan" in head or "Sát" in head:
+        return rel.get("quan_sát", "")
+    return ""
 
 
 def route_phu_uc(tu_tru: dict) -> PhuUcResult:
@@ -443,32 +481,8 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
     path = _route_path(strength, pressure, thong_can_score)
 
     # 6. Resolve dung/ky thần elements (Hán-Việt → element)
-    rel = ELEMENT_RELATION.get(day_master_element, {})
-    dung_elements = []
-    for dt in path["dung_than"]:
-        if "Tỷ" in dt or "Kiếp" in dt:
-            dung_elements.append(rel.get("tỷ"))
-        elif "Ấn" in dt or "Kiêu" in dt:
-            dung_elements.append(rel.get("ấn"))
-        elif "Tài" in dt:
-            dung_elements.append(rel.get("tài"))
-        elif "Quan" in dt or "Sát" in dt:
-            dung_elements.append(rel.get("quan_sát"))
-        elif "Thực" in dt or "Thương" in dt:
-            dung_elements.append(rel.get("thực_thương"))
-
-    ky_elements = []
-    for kt in path["ky_than"]:
-        if "Tỷ" in kt or "Kiếp" in kt:
-            ky_elements.append(rel.get("tỷ"))
-        elif "Ấn" in kt or "Kiêu" in kt:
-            ky_elements.append(rel.get("ấn"))
-        elif "Tài" in kt:
-            ky_elements.append(rel.get("tài"))
-        elif "Quan" in kt or "Sát" in kt:
-            ky_elements.append(rel.get("quan_sát"))
-        elif "Thực" in kt or "Thương" in kt:
-            ky_elements.append(rel.get("thực_thương"))
+    dung_elements = [resolve_thap_than_element(dt, day_master_element) for dt in path["dung_than"]]
+    ky_elements = [resolve_thap_than_element(kt, day_master_element) for kt in path["ky_than"]]
 
     return PhuUcResult(
         day_master_stem=day_master_stem,
@@ -477,9 +491,9 @@ def route_phu_uc(tu_tru: dict) -> PhuUcResult:
         pressure_dominant=pressure_dominant,
         path_id=path["path_id"],
         dung_than=path["dung_than"],
-        dung_than_elements=[e for e in dung_elements if e],
+        dung_than_elements=list(dict.fromkeys(e for e in dung_elements if e)),
         ky_than=path["ky_than"],
-        ky_than_elements=[e for e in ky_elements if e],
+        ky_than_elements=list(dict.fromkeys(e for e in ky_elements if e)),
         ly_do_sach=path["ly_do_sach"],
         trich_dan=path["trich_dan"],
         hanh_dong=path["hanh_dong"],

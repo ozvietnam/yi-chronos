@@ -160,7 +160,7 @@
   --read-grain-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
   --hanh-moc: #2b684b;
   --hanh-hoa: #a62b1a;
-  --hanh-tho: #8a5a14;
+  --hanh-tho: #7a4c0f;
   --hanh-kim: #5c5245;
   --hanh-thuy: #235778;
   --bg-app-gradient:
@@ -1869,6 +1869,15 @@ html[data-reading="dark"] .app-shell:has(.workspace-editorial) {
     margin-inline: -14px;
     margin-bottom: 14px;
     width: calc(100% + 28px);
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-editorial .main-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 4px;
+    padding: 4px 10px 6px;
   }
 }
 

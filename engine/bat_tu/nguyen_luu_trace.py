@@ -10,11 +10,10 @@ Logic:
 2. Trace sinh xuất từ vượng thần → đến đâu (theo chuỗi sinh Ngũ Hành)
 3. Đối chiếu Hỉ thần Day Master xem dòng chảy có đến đích cát không
 
-Vd founder Mậu Thìn / Đinh Tỵ / Giáp Tuất / Giáp Tý:
-- Vượng nhất: Thổ (Mậu Thìn + Tuất + có Đinh Hỏa sinh Thổ)
-- Khởi: Thổ → sinh Kim → Kim sinh Thủy → Thủy sinh Mộc (Day Master Giáp)
-- Đích: Mộc = Day Master + Tỷ Kiếp = HỈ THẦN của DM nhược
-→ Dòng chảy ĐẾN ĐÚNG hỉ thần = CÁT (Trời bù cho founder)
+Ví dụ minh họa tổng quát (giả lập, không dùng dữ liệu cá nhân):
+- Vượng nhất: Thổ
+- Khởi: Thổ → sinh Kim → Kim sinh Thủy → Thủy sinh Mộc (Nhật chủ hành Mộc)
+- Đích: Mộc = cùng hành Nhật chủ (gợi ý dòng chảy tương sinh quay về bồi dưỡng bản mệnh)
 
 Pattern khởi-đích (4 ý nghĩa):
 - a. Năm-tháng = Thực Ấn + ngày-giờ = Tài Quan → tổ phụ che, con cháu hưởng
@@ -292,5 +291,9 @@ def render_nguyen_luu_markdown(result: NguyenLuuResult) -> str:
         dong_str = f" (dòng {td['dong']})" if td.get("dong") else ""
         lines.append(f"\n> _{td['noi_dung']}_  ")
         lines.append(f"> — **{td['sach']}**{dong_str}")
-    lines.append("\n🪷 _Nguyên tắc đọc đồng dạng: Nguyên Lưu phản chiếu dòng chảy khí — không khẳng định 'tiền vận - hậu vận' cố định._")
+    lines.append(
+        "\n🪷 _Nguyên tắc đọc đồng dạng: Nguyên Lưu phản chiếu dòng chảy khí — không khẳng định 'tiền vận - hậu vận' cố định. "
+        "Lưu ý thực chứng trên 518.400 bộ hợp lệ: 69,43% có tắc mạch (trùng đúng tỷ lệ thiếu ít nhất 1 hành bề mặt); "
+        "điểm cát–hung nội bộ không tương quan với lời bình Trích Thiên Tủy (219 câu đầu sạch cụm: r = −0,0009, p = 0,99)._"
+    )
     return "\n".join(lines)
