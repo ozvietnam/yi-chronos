@@ -331,7 +331,7 @@ def test_hai_bo_sach_phuc_dung_day_du():
     assert b14_pdf.is_file() and b14_pdf.read_bytes()[:5] == b"%PDF-"
     assert len(b14_pdf.read_bytes()) == b14_man["pdf_bytes"]
 
-    # Kiểm ấn phẩm #15–#28 (Nhân Vật Chí, Warner, Nhạc Ký, Helmholtz, Văn Vương Quan Nhân, Bain, Trang Tử, Ribot, Mạnh Tử, Sully, Luận Ngữ, Scripture, Ngọc Tảo, Mosso)
+    # Kiểm ấn phẩm #15–#30 (Nhân Vật Chí, Warner, Nhạc Ký, Helmholtz, Văn Vương Quan Nhân, Bain, Trang Tử, Ribot, Mạnh Tử, Sully, Luận Ngữ, Scripture, Ngọc Tảo, Mosso, Quản Tử, Titchener)
     for bid, lang, exp_pages in (
         ("nhan-tuong-nhan-vat-chi-pd", "zh", 9),
         ("nhan-tuong-francis-warner-1885-pd", "en", 9),
@@ -347,6 +347,8 @@ def test_hai_bo_sach_phuc_dung_day_du():
         ("nhan-tuong-scripture-1902-pd", "en", 8),
         ("nhan-tuong-le-ky-ngoc-tao-pd", "zh", 8),
         ("nhan-tuong-mosso-1896-pd", "en", 8),
+        ("nhan-tuong-quan-tu-noi-nghiep-pd", "zh", 8),
+        ("nhan-tuong-titchener-1896-pd", "en", 8),
     ):
         bd = BOOKS_ROOT / bid
         bm = json.loads((bd / "manifest.json").read_text(encoding="utf-8"))

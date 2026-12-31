@@ -229,7 +229,7 @@ def do_hinh_payload() -> dict:
     ]
     skch = sinh_khac_che_hoa_payload()
     return {
-        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, p21-40 (vòng đọc sâu 2, 2026-06-13)",
+        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, tr. 21–40 (lược thuật học thuật)",
         "truc_chinh": "thời gian — mọi đồ hình đọc theo nhịp vận động của vũ trụ tính bằng đơn vị thời gian (nhịp thời sinh học)",
         "thai_cuc": {
             "mo_ta": "Hình tròn 2 nửa đen-trắng, ranh giới chữ S; trắng=dương, đen=âm; "
@@ -303,10 +303,10 @@ def do_hinh_payload() -> dict:
                        "DƯƠNG (mạnh, dọc). Sâu hơn: mỗi thanh ánh xạ một NGŨ HÀNH qua độ cao + tâm sinh "
                        "lý + tạng phủ (Thượng=Hỏa/vui, Khứ=Mộc/giận, Đoản+Trường=Thổ/bình thản-lo, "
                        "Hồi=Kim/buồn, Hạ=Thủy/kinh hãi) → 6 thanh nối thẳng vào hệ ngũ hành. Tô màu "
-                       "theo hành. LƯU Ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu (attribution).",
+                       "theo hành. Lưu ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu.",
             "thanh": SAU_THANH,
             "tieng_vung_mien": TIENG_VUNG_MIEN,
-            "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 p146-178 (luận điểm tác giả)",
+            "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 tr. 146–178 (luận điểm tác giả)",
         },
         "ngu_hanh_tao_hinh": {
             "ten": "Ngũ Hành trong Nghệ thuật Tạo hình (hình · màu · đường nét · độ cao · dáng người)",
@@ -326,7 +326,7 @@ def do_hinh_payload() -> dict:
                        "chính-phụ). VD nét thẳng + màu trắng + đi chéo lên = thổ+kim+mộc. (Bảng 4-17→4-21)",
             "bang": NGU_HANH_TAO_HINH,
             "danh_gia_tac_pham": {
-                "y_nghia": "Phương pháp dùng ngũ hành ĐÁNH GIÁ tác phẩm tạo hình (Lê Văn Sửu p243-244): "
+                "y_nghia": "Phương pháp dùng ngũ hành ĐÁNH GIÁ tác phẩm tạo hình (Lê Văn Sửu tr. 243–244): "
                            "(1) xem KHUÔN HÌNH giới hạn — hành của khung có hợp hành nội dung không "
                            "(tĩnh vật→khung vuông/Thổ, niềm vui→khung tròn/Hỏa, chiến đấu→chữ nhật/Mộc, "
                            "buồn→góc nhọn/Kim, sợ hãi→uốn khúc kéo dài/Thủy); (2) chia chính-phụ, xét "
@@ -343,14 +343,14 @@ def do_hinh_payload() -> dict:
                 "vừa phải": "Vuông · Vàng · Thổ (lo)", "hơi lớn": "Tam giác · Trắng · Kim (buồn)",
                 "rất lớn": "Gấp nhiều khúc · Đen · Thủy (sợ)",
             },
-            "vn_khac_tq": "LƯU Ý (attribution): bảng hình thể người Việt KHÁC người Trung Quốc — "
+            "vn_khac_tq": "Lưu ý: bảng hình thể người Việt KHÁC người Trung Quốc — "
                           "3 hành Thủy/Mộc/Thổ trùng, nhưng HỎA↔KIM HOÁN VỊ (Kim người Việt = tam "
                           "giác = Hỏa người TQ). Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, "
-                          "bảng TQ chỉ là quy ước. (p198, Địa lý ngũ quyết)",
+                          "bảng TQ chỉ là quy ước. (tr. 198, Địa lý ngũ quyết)",
             "khi_hoa_mau": "Tuệ Tĩnh (Hồng nghĩa giác tư y thư, 'Khí hóa âm dương' tr.66): khí đen → "
                            "thủy sinh, khí đỏ → hỏa sinh, khí xanh → mộc sinh, khí trắng → kim sinh, "
                            "khí vàng → thổ sinh.",
-            "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 p190-200 (Bảng 4-11, 4-13, Hình 4-19)",
+            "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 tr. 190–200 (Bảng 4-11, 4-13, Hình 4-19)",
         },
         "dong_ho_12_canh": {
             "ten": "Đồng hồ sinh học 12 canh giờ (Thập nhị kinh nạp địa chi)",
@@ -360,6 +360,6 @@ def do_hinh_payload() -> dict:
                        "(gan); thứ tự hoạt động tạng phủ trùng chu kỳ 12 địa chi. Bằng chứng: "
                        "thí nghiệm cách xa hàng ngàn dặm + hàng ngàn năm vẫn cho tương ứng như nhau.",
             "kinh": THAP_NHI_KINH,
-            "nguon": "Dương Kế Châu — Châm cứu đại thành (in 1601) tr.153, Lê Văn Sửu dẫn p136-137",
+            "nguon": "Dương Kế Châu — Châm cứu đại thành (in 1601) tr. 153, Lê Văn Sửu dẫn tr. 136–137",
         },
     }

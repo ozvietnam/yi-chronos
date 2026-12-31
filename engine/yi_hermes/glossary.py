@@ -222,7 +222,52 @@ _PUBLIC_GLOSSARY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("tác động lên natal", "tác động lên lá số gốc"),
     ("5 aspect chính:", "5 góc chiếu chính:"),
     ("Aspects định tâm lý", "Các góc chiếu phác họa tâm lý"),
+    ("Day stem", "Can ngày"),
+    ("Secondary progressions:", "Tiến vận thứ cấp:"),
+    ("progressions là ", "tiến vận là "),
+    ("Conjunction (0°", "Hội hợp (0°"),
+    ("Sextile (60°", "Lục hợp (60°"),
+    ("Square (90°", "Vuông góc (90°"),
+    ("Trine (120°", "Tam hợp (120°"),
+    ("Opposition (180°", "Đối xung (180°"),
+    ("Saturn return", "Chu kỳ Thổ Tinh quay lại"),
+    ("Uranus opposition", "Thiên Vương đối xung"),
+    ("Sun trine Jupiter", "Mặt Trời tam hợp Mộc Tinh"),
+    ("Sun square Saturn", "Mặt Trời vuông góc Thổ Tinh"),
 )
+_PUBLIC_TERM_LABELS_VI: dict[str, str] = {
+    "Aspect": "Góc chiếu",
+    "Progressions": "Tiến vận",
+    "Transit": "Quá cảnh",
+    "Natal chart": "Lá số gốc",
+    "Solar return": "Hồi quy Mặt Trời",
+}
+_PUBLIC_TERM_LABELS_RAW: dict[str, str] = {
+    vi.casefold(): raw for raw, vi in _PUBLIC_TERM_LABELS_VI.items()
+}
+
+
+def public_term_label(term_vi: str) -> str:
+    """Trả nhãn tiếng Việt công khai cho `term_vi` / `see_also`."""
+    return _PUBLIC_TERM_LABELS_VI.get(term_vi, term_vi)
+
+
+def resolve_public_glossary_key(term_vi: str) -> str:
+    """Ánh xạ ngược nhãn tiếng Việt công khai (không phân biệt hoa/thường) về khóa gốc trong SQLite."""
+    return _PUBLIC_TERM_LABELS_RAW.get(term_vi.strip().casefold(), term_vi)
+
+
+def expand_public_glossary_queries(query: str) -> list[str]:
+    """Trả danh sách truy vấn gồm `query` gốc và các khóa gốc SQLite có nhãn Việt khớp chuỗi con."""
+    q_clean = query.strip()
+    if not q_clean:
+        return []
+    q_cf = q_clean.casefold()
+    out = [q_clean]
+    for raw, vi in _PUBLIC_TERM_LABELS_VI.items():
+        if q_cf in vi.casefold() and raw not in out:
+            out.append(raw)
+    return out
 
 
 def _clean_public_glossary_text(text: str) -> str:
@@ -236,6 +281,12 @@ def _clean_public_glossary_text(text: str) -> str:
 def clean_public_glossary_dict(entry: dict) -> dict:
     """Làm sạch thuật ngữ tiếng Anh kỹ thuật ở bản đọc công khai (không sửa DB gốc)."""
     cleaned = dict(entry)
+    tv = cleaned.get("term_vi")
+    if isinstance(tv, str):
+        cleaned["term_vi"] = public_term_label(tv)
+    sa = cleaned.get("see_also")
+    if isinstance(sa, list):
+        cleaned["see_also"] = [public_term_label(x) if isinstance(x, str) else x for x in sa]
     for field in ("short_def", "long_def", "example"):
         val = cleaned.get(field)
         if isinstance(val, str):

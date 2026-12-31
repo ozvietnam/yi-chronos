@@ -105,8 +105,9 @@ it("phân tích Dương Trạch gửi POST và hiển thị đủ 3 tầng + L�
   await mountPanel();
   host.querySelector(".pt-btn-primary").click();
   await flush();
-  expect(calls[0][0]).toBe("/api/phong-thuy/duong-trach");
-  expect(calls[0][1].facing_deg).toBe(180);
+  const dtCall = calls.find(([u]) => u === "/api/phong-thuy/duong-trach");
+  expect(dtCall?.[0]).toBe("/api/phong-thuy/duong-trach");
+  expect(dtCall?.[1].facing_deg).toBe(180);
   expect(host.textContent).toContain("ĐỒNG THUẬN TỐT");
   expect(host.textContent).toContain("72,5 / 100");
   expect(host.querySelectorAll(".pt-loshu-cell").length).toBe(9);
@@ -120,7 +121,8 @@ it("chuyển tab Trạch Nhật Hiệp Kỷ hiển thị bảng ngày và tỷ l
   expect(host.querySelectorAll('[role="tab"]')[1].getAttribute("aria-selected")).toBe("true");
   host.querySelector(".pt-btn-primary").click();
   await flush();
-  expect(calls[0][0]).toContain("/api/phong-thuy/trach-nhat");
+  const tnCall = calls.find(([u]) => u.includes("/api/phong-thuy/trach-nhat"));
+  expect(tnCall?.[0]).toContain("/api/phong-thuy/trach-nhat");
   expect(host.textContent).toContain("50,0%");
   expect(host.textContent).toContain("Thanh Long");
   expect(host.textContent).toContain("Giác Mộc Giao");
@@ -133,8 +135,9 @@ it("chuyển tab Xuất Hành Tết 2027 hiển thị Hỷ/Tài/Hạc Thần và
   expect(host.querySelectorAll('[role="tab"]')[2].getAttribute("aria-selected")).toBe("true");
   host.querySelector(".pt-btn-primary").click();
   await flush();
-  expect(calls[0][0]).toContain("/api/phong-thuy/tet-xuat-hanh");
-  expect(calls[0][0]).toContain("target_date=2027-02-06");
+  const tetCall = calls.find(([u]) => u.includes("/api/phong-thuy/tet-xuat-hanh"));
+  expect(tetCall?.[0]).toContain("/api/phong-thuy/tet-xuat-hanh");
+  expect(tetCall?.[0]).toContain("target_date=2027-02-06");
   expect(host.textContent).toContain("Bính Thìn");
   expect(host.textContent).toContain("Tây Nam");
   expect(host.textContent).toContain("Hạc Thần");
@@ -148,8 +151,9 @@ it("chuyển tab Xông Đất Tết 2027 hiển thị top tuổi khách và tỷ
   expect(host.querySelectorAll('[role="tab"]')[3].getAttribute("aria-selected")).toBe("true");
   host.querySelector(".pt-btn-primary").click();
   await flush();
-  expect(calls[0][0]).toContain("/api/phong-thuy/xong-dat");
-  expect(calls[0][0]).toContain("include_base_rate=true");
+  const xdCall = calls.find(([u]) => u.includes("/api/phong-thuy/xong-dat"));
+  expect(xdCall?.[0]).toContain("/api/phong-thuy/xong-dat");
+  expect(xdCall?.[0]).toContain("include_base_rate=true");
   expect(host.querySelectorAll(".pt-xd-row").length).toBe(1);
   expect(host.textContent).toContain("1983");
   expect(host.textContent).toContain("Đại Hải Thủy");
@@ -493,4 +497,47 @@ it("bảng quét 10 ngày Tết hiện nút xuất gói .ics và cảnh báo tr�
   expect(btnIcs).toBeTruthy();
   expect(btnIcs?.textContent).toContain("ngày (.ics)");
   expect(host.querySelector('[data-test="scan-overlap-warn"]')?.textContent).toContain("Trùng Hỷ/Tài");
+});
+
+it("tự đồng bộ năm sinh/giới tính từ hồ sơ đang chọn và sao chép gợi ý Xông Đất sạch dữ liệu riêng", async () => {
+  const { persons, activePersonId } = await import("../stores/profileStore.js");
+  persons.value = [{
+    id: "pt1",
+    role: "self",
+    name: "Tên Riêng Không Lộ",
+    birth_datetime_local: "1992-08-15T09:00",
+    gender: "nữ",
+  }];
+  activePersonId.value = "pt1";
+
+  const writeText = vi.fn(() => Promise.resolve());
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+
+  await mountPanel();
+  const xdTab = Array.from(host.querySelectorAll('[role="tab"]')).find((el) => el.textContent.includes("Xông Đất"));
+  xdTab.click();
+  await flush();
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  const xdCall = calls.find(([u]) => u.includes("/api/phong-thuy/xong-dat"));
+  expect(xdCall?.[0]).toContain("host_year=1992");
+
+  const copyBtn = host.querySelector('[data-test="xong-dat-copy-btn"]');
+  expect(copyBtn).toBeTruthy();
+  copyBtn.click();
+  await flush();
+  expect(writeText).toHaveBeenCalledTimes(1);
+  const copied = writeText.mock.calls[0][0];
+  expect(copied).toContain("Gợi ý tuổi Xông Đất Tết 2027 (Đinh Mùi)");
+  expect(copied).toContain("1983 (Quý Hợi · Đại Hải Thủy)");
+  expect(copied).toContain("tham khảo văn hóa truyền thống");
+  expect(copied).not.toContain("Tên Riêng Không Lộ");
+  expect(copied).not.toContain("1992-08-15");
+  expect(host.querySelector('[data-test="xong-dat-copy-status"]')?.textContent).toContain("Đã sao chép");
+
+  persons.value = [];
+  activePersonId.value = null;
 });

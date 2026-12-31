@@ -117,3 +117,33 @@ def test_runtime_outputs_clean_vietnamese() -> None:
 
     comp = resolve_compound(29)
     assert comp is not None and not _FORBIDDEN_RE.search(comp.get("dong_dang", ""))
+
+
+def test_tong_cach_detect_tong_no_dm_score_condition_tokens() -> None:
+    from engine.bat_tu.tong_cach_route import _detect_tong
+
+    cases = [
+        (3.0, {"tài": 0.0, "quan_sát": 0.0, "ấn": 3.0, "tỷ": 3.0, "thực_thương": 0.0}, (True, "TÒNG_CƯỜNG")),
+        (0.0, {"tài": 4.0, "quan_sát": 0.5, "ấn": 0.0, "tỷ": 0.0, "thực_thương": 0.0}, (True, "TÒNG_TÀI")),
+        (0.0, {"tài": 0.5, "quan_sát": 4.0, "ấn": 0.0, "tỷ": 0.0, "thực_thương": 0.0}, (True, "TÒNG_SÁT")),
+        (3.0, {"tài": 0.0, "quan_sát": 0.0, "ấn": 0.5, "tỷ": 4.0, "thực_thương": 0.0}, (True, "TÒNG_VƯỢNG")),
+        (2.0, {"tài": 1.0, "quan_sát": 1.0, "ấn": 1.0, "tỷ": 1.0, "thực_thương": 1.0}, (False, "")),
+        (0.0, {"tài": 4.0, "quan_sát": 0.0, "ấn": 2.0, "tỷ": 0.0, "thực_thương": 0.0}, (False, "")),
+        (0.0, {"tài": 0.0, "quan_sát": 4.0, "ấn": 2.5, "tỷ": 0.0, "thực_thương": 0.0}, (False, "")),
+    ]
+    for score, pressure, expected in cases:
+        is_tong, path_id, reason = _detect_tong(score, pressure)
+        assert (is_tong, path_id) == expected, (score, pressure, is_tong, path_id, reason)
+        assert "DM" not in reason, reason
+        assert "score=" not in reason, reason
+        assert "condition" not in reason.lower(), reason
+    # Ca cuối phải đi đúng nhánh fallback cuối cùng
+    assert _detect_tong(0.0, {"tài": 0.0, "quan_sát": 4.0, "ấn": 2.5, "tỷ": 0.0, "thực_thương": 0.0})[2] == (
+        "Không khớp điều kiện Tòng cách"
+    )
+
+
+def test_nhan_tuong_book_index_cache_maxsize() -> None:
+    from api.nhan_tuong_routes import _load_book_index_cached
+
+    assert _load_book_index_cached.cache_info().maxsize == 64

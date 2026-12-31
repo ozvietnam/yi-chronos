@@ -2,13 +2,14 @@
 import { ref, computed, watch } from "vue";
 import { loiDeHieu } from "../lib/loiDeHieu.js";
 import { downloadTetDayIcs, downloadTetMultiDayIcs } from "../lib/tetIcsExport.js";
+import { activePerson } from "../stores/userDataStore.js";
 
 const activeTab = ref("duong_trach");
 const form = ref({
   facing_deg: 180,
   birth_year: 1988,
   gender: "nam",
-  survey_year: 2026,
+  survey_year: Math.min(2100, Math.max(2026, new Date().getFullYear())),
   solar_month_index: 1,
   lat_deg: 21.03,
   magnetic_declination_deg: 0.0,
@@ -52,8 +53,37 @@ const tetScanItems = ref([]);
 const tetPhongViResult = ref(null);
 const tetQueResult = ref(null);
 const xdResult = ref(null);
+const xdCopyStatus = ref("");
 const loading = ref(false);
 const error = ref("");
+
+// Tự đồng bộ năm sinh & giới tính từ hồ sơ đang chọn (khách hoặc tài khoản) để khỏi sửa tay 4 ô.
+watch(
+  () => [activePerson.value?.birth_datetime_local, activePerson.value?.gender],
+  ([birth, g]) => {
+    const m = /^(\d{4})/.exec(String(birth || "").trim());
+    if (m) {
+      const y = Number(m[1]);
+      if (y >= 1900 && y <= 2100) {
+        form.value.birth_year = y;
+        tnForm.value.birth_year = y;
+        tetForm.value.birth_year = y;
+        xdForm.value.host_year = y;
+      }
+    }
+    if (g != null && String(g).trim()) {
+      const low = String(g).toLowerCase();
+      const norm = low.includes("nữ") || low.includes("nu") ? "nữ" : "nam";
+      form.value.gender = norm;
+      tetForm.value.gender = norm;
+    }
+  },
+  { immediate: true },
+);
+
+watch(activeTab, () => {
+  xdCopyStatus.value = "";
+});
 
 const TET_2027_DATES = Array.from({ length: 10 }, (_, idx) => {
   const d = 6 + idx;
@@ -282,6 +312,7 @@ function exportTetScanIcs() {
 async function runXongDat() {
   loading.value = true;
   error.value = "";
+  xdCopyStatus.value = "";
   try {
     const qs = new URLSearchParams({
       host_year: String(xdForm.value.host_year),
@@ -301,6 +332,39 @@ async function runXongDat() {
     error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   } finally {
     loading.value = false;
+  }
+}
+
+function buildXongDatShareText(res) {
+  if (!res?.host) return "";
+  const lines = [
+    `Gợi ý tuổi Xông Đất Tết ${res.target_year} (${res.target_can_chi})`,
+    `Gia chủ: ${res.host_year} (${res.host.can_chi} · ${res.host.nap_am})`,
+    `Không lục xung: ${res.clean_no_clash_count}/${res.total_evaluated} năm khách`,
+    "",
+  ];
+  (res.top_guests || []).forEach((g, idx) => {
+    lines.push(`${idx + 1}. ${g.guest_year} (${g.guest.can_chi} · ${g.guest.nap_am}) — ${g.total_score}đ · ${bandLabelVi(g.band)}`);
+  });
+  lines.push(
+    "",
+    "Gợi ý mang tính tham khảo văn hóa truyền thống đầu xuân tại kinhdich.online (ưu tiên người vui vẻ, hòa hợp).",
+  );
+  return lines.join("\n");
+}
+
+async function copyXongDatSummary() {
+  const txt = buildXongDatShareText(xdResult.value);
+  if (!txt) return;
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(txt);
+      xdCopyStatus.value = "Đã sao chép gợi ý Xông Đất để gửi gia đình.";
+    } else {
+      xdCopyStatus.value = "Trình duyệt không hỗ trợ sao chép tự động.";
+    }
+  } catch {
+    xdCopyStatus.value = "Không sao chép được — vui lòng chọn văn bản thủ công.";
   }
 }
 </script>
@@ -813,6 +877,18 @@ async function runXongDat() {
             ưu tiên cao {{ fmtNum(xdResult.base_rate_3600.bands.uu_tien_cao.pct, 2) }}%.
           </template>
         </p>
+        <div class="pt-actions pt-scan-actions">
+          <button
+            v-if="(xdResult.top_guests || []).length"
+            type="button"
+            class="pt-tab pt-btn-tet-ics"
+            data-test="xong-dat-copy-btn"
+            @click="copyXongDatSummary"
+          >
+            Sao chép gợi ý gửi gia đình
+          </button>
+          <span v-if="xdCopyStatus" class="pt-muted" data-test="xong-dat-copy-status">{{ xdCopyStatus }}</span>
+        </div>
         <div class="pt-table-wrap">
           <table class="pt-table">
             <thead>

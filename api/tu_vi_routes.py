@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, field_validator
 
 from api.schemas import TuViCastRequest, normalize_gender_nfc
@@ -160,28 +160,114 @@ def tu_vi_cuc_list() -> dict[str, object]:
     return {"status": "ok", **list_cuc()}
 
 
+_PRIVATE_VARY_HEADERS = {
+    "Vary": "Cookie, Authorization, X-Session-Token",
+    "Cache-Control": "private, no-store",
+}
+_PD_TU_VI_SOURCES = frozenset({
+    "tuvi-dao-tang-zh",
+    "tuvi-toan-thu-lht-zh",
+    "tu-vi-dau-so-toan-thu-zh",
+    "Tử Vi Đạo Tạng (Hán)",
+    "Tử Vi Đẩu Số Toàn Thư (bản Hán)",
+    "Tử Vi Đẩu Số Toàn Thư (cổ văn)",
+})
+
+
+def _is_owner_safe(request: Request) -> bool:
+    try:
+        from api.auth import get_current_user
+
+        user = get_current_user(request)
+        return isinstance(user, dict) and user.get("role") == "owner"
+    except Exception:
+        return False
+
+
+def _set_private_headers(response: Response) -> None:
+    response.headers["Vary"] = _PRIVATE_VARY_HEADERS["Vary"]
+    response.headers["Cache-Control"] = _PRIVATE_VARY_HEADERS["Cache-Control"]
+
+
+def _filter_pd_items(items: object, source_keys: tuple[str, ...]) -> list:
+    if not isinstance(items, list):
+        return []
+    out = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        src = next((str(item.get(k) or "").strip() for k in source_keys if item.get(k)), "")
+        if src in _PD_TU_VI_SOURCES:
+            out.append(item)
+    return out
+
+
 @router.get("/than-menh")
-def tu_vi_than_menh() -> dict[str, object]:
+def tu_vi_than_menh(request: Request, response: Response) -> dict[str, object]:
     """Quan hệ Thân↔Mệnh (đồng cung so với khác cung) cho Thư viện Tử Vi.
 
-    "Mệnh" ở đây là quan hệ Thân–Mệnh, không phải tên 12 cung; chỉ dùng nội dung
-    đã đối chiếu sách gốc (Vũ Tài Lục, Nghiệm Lý và 6 Thân cư).
+    Khách ẩn danh chỉ nhận phần cấu trúc / tư liệu PUBLIC-DOMAIN; nguyên văn sách hiện đại
+    chỉ hiển thị cho chủ trang (`role == 'owner'`).
     """
     from engine.tu_vi.than_cu import list_than_menh
 
-    return {"status": "ok", **list_than_menh()}
+    _set_private_headers(response)
+    data = list_than_menh()
+    if _is_owner_safe(request):
+        return {"status": "ok", **data}
+    dc = dict(data.get("dong_cung") or {})
+    nt = dc.get("nguyen_tac")
+    if isinstance(nt, dict) and str(nt.get("source") or "").strip() not in _PD_TU_VI_SOURCES:
+        dc["nguyen_tac"] = None
+    dc["luan"] = _filter_pd_items(dc.get("luan"), ("source",))
+    kc = dict(data.get("khac_cung") or {})
+    new_vt = []
+    for v in kc.get("vi_tri") or ():
+        if not isinstance(v, dict):
+            continue
+        nv = dict(v)
+        ym = _filter_pd_items(nv.get("y_nghia"), ("source",))
+        nv["y_nghia"] = ym
+        nv["chua_co_nguon"] = len(ym) == 0
+        new_vt.append(nv)
+    kc["vi_tri"] = new_vt
+    return {"status": "ok", "dong_cung": dc, "khac_cung": kc}
 
 
 @router.get("/vong-sao")
-def tu_vi_vong_sao() -> dict[str, object]:
-    """Vòng sao và phụ tinh (danh sách đầy đủ) cho Thư viện Tử Vi.
+def tu_vi_vong_sao(request: Request, response: Response) -> dict[str, object]:
+    """Vòng sao và phụ tinh cho Thư viện Tử Vi.
 
-    Chỉ lấy các dòng định nghĩa đã kiểm chứng nguyên văn trong sách gốc và dịch sát nghĩa,
-    loại trừ 14 chính tinh (đã có bảng riêng).
+    Khách ẩn danh chỉ nhận các mục thuộc nguồn PUBLIC-DOMAIN; trích dẫn nguyên văn từ
+    sách hiện đại chỉ hiển thị cho chủ trang (`role == 'owner'`).
     """
     from engine.tu_vi.vong_sao import list_vong_sao
 
-    return {"status": "ok", **list_vong_sao()}
+    _set_private_headers(response)
+    data = list_vong_sao()
+    if _is_owner_safe(request):
+        return {"status": "ok", **data}
+    filtered_stars = []
+    for st in data.get("stars") or ():
+        if not isinstance(st, dict):
+            continue
+        items = _filter_pd_items(st.get("items"), ("nguon", "source"))
+        cung_items = _filter_pd_items(st.get("cung_items"), ("nguon", "source"))
+        ket_hop_items = _filter_pd_items(st.get("ket_hop_items"), ("nguon", "source"))
+        if not (items or cung_items or ket_hop_items):
+            continue
+        filtered_stars.append({
+            **st,
+            "items": items,
+            "cung_items": cung_items,
+            "ket_hop_items": ket_hop_items,
+        })
+    return {
+        "status": "ok",
+        "stars": filtered_stars,
+        "total": len(filtered_stars),
+        "disclaimer": data.get("disclaimer"),
+    }
 
 
 class TuViVanHanRequest(BaseModel):
@@ -273,7 +359,7 @@ def tu_vi_do_hinh_co() -> dict[str, object]:
 
 
 @router.get("/star-profiles")
-def tu_vi_star_profiles() -> dict[str, object]:
+def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, object]:
     """Hồ sơ sâu 14 chính tinh (cùng thế Vô Chính Diệu) và kiến thức nền Âm Dương Ngũ Hành.
 
     Gộp 3 tầng: (1) thuộc tính cổ truyền (hành, âm dương, hóa khí, chủ về,
@@ -364,6 +450,20 @@ def tu_vi_star_profiles() -> dict[str, object]:
             "mieu_ham_12_chi": {},
         })
     from engine.hermes_guard import DISCLAIMER
+    _set_private_headers(response)
+    if not _is_owner_safe(request):
+        # Fail-closed theo allowlist: khách ẩn danh chỉ nhận thuộc tính cơ bản & bảng miếu hãm 12 chi,
+        # không trả nguồn hiện đại (tuvibonba, tu_vi_star_deep, l3_atoms_nguon, sao_noi_dung_synth).
+        profiles = [
+            {
+                "co_ban": p["co_ban"],
+                "ngu_uan": None,
+                "v3": None,
+                "sao_o_dau_thi": None,
+                "mieu_ham_12_chi": p["mieu_ham_12_chi"],
+            }
+            for p in profiles
+        ]
     return {
         "status": "ok",
         "nen_tang": vong_sinh_khac(),
@@ -729,7 +829,7 @@ def yi_tuvi_thien_quan_archetype(hour: str, khac: str) -> dict:
     from engine.tu_vi.thien_quan_typology import get_archetype
     a = get_archetype(hour, khac)
     if not a:
-        return {"status": "error", "message": f"Không tìm thấy hình mẫu cho ({hour}, {khac})"}
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy hình mẫu cho ({hour}, {khac}).")
     return {"status": "ok", "archetype": a}
 
 
