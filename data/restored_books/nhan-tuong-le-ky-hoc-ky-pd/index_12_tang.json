@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-hoc-ky-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Học Ký (Lễ Ký) về tự soi chỗ thiếu, cân bằng học–nghỉ, dẫn đường không gò ép và lắng nghe trọn vẹn.",
+  "monographs": [
+    {
+      "slug": "xueji-01-hoc-de-biet-minh-thieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Học rồi mới thấy chỗ thiếu để tự sửa",
+      "title_zh": "學然後知不足",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故學然後知不足，教然後知困",
+      "summary_vi": "Học Ký coi sự khiêm tốn nhìn lại chính mình là khởi đầu của mọi trưởng thành. Thay vì phán xét ngoại hình người khác, người thực hành Tình thái (情態) luôn quan sát xem hôm nay mình còn thiếu kỹ năng gì để bình tĩnh bồi đắp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không bao giờ dùng nhãn cố định bẩm sinh để gán rằng ai đó không thể tiến bộ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    },
+    {
+      "slug": "xueji-02-nghi-ngoi-song-hanh-ren-luyen",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Rèn luyện phải đi cùng chốn nghỉ ngơi",
+      "title_zh": "藏焉脩焉息焉遊焉",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "故君子之於學也，藏焉，脩焉，息焉，遊焉",
+      "summary_vi": "Thiên sách nhắc rằng người học bền bỉ biết sắp xếp đủ bốn nhịp: cất giữ kiến thức, trau dồi thực hành, nghỉ ngơi phục hồi và thư giãn mở mang. Nhịp sống điều độ ấy nuôi dưỡng trực tiếp Khí sắc và giữ Thần cốt (神骨) luôn tươi sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Vẻ mệt mỏi sau nhiều giờ làm việc không nghỉ chỉ phản ánh thiếu ngủ, không nói lên bản tính.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    },
+    {
+      "slug": "xueji-03-dan-duong-khong-go-ep",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Dẫn đường dịu dàng, không gượng ép",
+      "title_zh": "道而弗牽 · 開而弗達",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "道而弗牽，強而弗抑，開而弗達",
+      "summary_vi": "Nghệ thuật hướng dẫn nằm ở việc mở hướng mà không kéo ép, khích lệ mà không đè nén, gợi mở mà để đối phương tự suy nghĩ. Cách ứng xử ôn hòa ấy khiến ánh mắt người nghe dịu xuống và giữ sự tôn trọng hai chiều.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Góp ý nhân tướng học không bao giờ dùng lời dọa nạt hay áp đặt phán quyết một chiều.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    },
+    {
+      "slug": "xueji-04-boi-diem-sang-do-diem-thieu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nuôi điểm mạnh, đỡ điểm chưa tròn",
+      "title_zh": "長善而救其失",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "教也者，長善而救其失者也",
+      "summary_vi": "Mỗi người đều có thói quen thiên lệch khác nhau — quá vội, quá ngại, quá dễ dãi hay sớm bỏ cuộc. Phẩm chất của người đồng hành là nhận ra điểm sáng để bồi đắp và nhẹ nhàng đỡ phần thiếu sót, hoàn toàn ngược với thói chê bai ngoại hình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh dán nhãn nhược điểm tạm thời thành đặc tính cố định của cả một đời người.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    },
+    {
+      "slug": "xueji-05-cho-tieng-chuong-ngan-het",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lắng nghe như chờ tiếng chuông ngân hết",
+      "title_zh": "如撞鐘 · 盡其聲",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "善待問者如撞鐘，叩之以小者則小鳴，叩之以大者則大鳴，待其從容，然後盡其聲",
+      "summary_vi": "Học Ký ví cách lắng nghe và đáp lời như đánh chuông đồng: gõ nhẹ tiếng nhỏ, gõ lớn tiếng vang, và phải chờ đủ khoan thai để dư âm lắng trọn vẹn. Đó chính là gốc của Âm chủ liễm (音主斂) — giữ nhịp nói thong thả, không cắt ngang.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Người nói chậm hay ngập ngừng khi suy nghĩ không đồng nghĩa với thiếu năng lực.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    },
+    {
+      "slug": "xueji-06-ngoc-khong-mai-khong-thanh-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ngọc không mài không thành vật quý",
+      "title_zh": "玉不琢不成器",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117416",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "玉不琢，不成器。人不學，不知道。",
+      "summary_vi": "Câu mở đầu kinh điển cũng là lời nhắc khép lại toàn bộ bài đọc: không ai sinh ra đã trọn vẹn. Phong thái điềm đạm, lời nói rõ ấm và uy tín sống đều là thành quả của quá trình tự rèn bền bỉ từng ngày, không phải món quà may rủi trên gương mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu giáo dục kinh điển phạm vi công cộng (Lễ Ký · Học Ký, zh.wikisource.org). Chỉ dùng để tự quán sát nhịp học–nghỉ, sự kiên nhẫn lắng nghe và cách rèn thói quen bền vững — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nhận xét chỉ mang tính gợi mở tự rèn trong hiện tại, không định đoạt tương lai.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Học Ký (禮記·學記)",
+        "foundational_axioms_vi": "Học rồi mới biết mình thiếu; dẫn dắt nhẹ nhàng không gò ép, nghỉ ngơi đúng chỗ và lắng nghe trọn âm vang giúp người học tiến bộ bền lâu.",
+        "polemical_target_vi": "Lối dạy vội vàng nhồi nhét không xét sự an tâm hay thói đánh giá phẩm chất vội qua bề ngoài."
+      }
+    }
+  ]
+}

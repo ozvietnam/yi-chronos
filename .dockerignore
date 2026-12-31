@@ -72,6 +72,8 @@ data/
 !data/restored_books/nhan-tuong-seneca-1889-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-nho-hanh-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-cicero-1892-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-le-ky-hoc-ky-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-quintilian-1903-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-duong-khi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-hippocrates-1849-pd/index_12_tang.json
@@ -232,6 +234,7 @@ data/published/*
 !data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
 !data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf
 !data/published/nhan-tuong-le-ky-dai-hoc-v1.0.pdf
+!data/published/nhan-tuong-le-ky-hoc-ky-v1.0.pdf
 !data/published/nhan-tuong-le-ky-khuc-le-v1.0.pdf
 !data/published/nhan-tuong-le-ky-nho-hanh-v1.0.pdf
 !data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf
@@ -256,6 +259,7 @@ data/published/*
 !data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
 !data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf
 !data/published/nhan-tuong-quan-tu-noi-nghiep-v1.0.pdf
+!data/published/nhan-tuong-quintilian-1903-v1.0.pdf
 !data/published/nhan-tuong-seneca-1889-v1.0.pdf
 !data/published/nhan-tuong-sherrington-1906-v1.0.pdf
 !data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
