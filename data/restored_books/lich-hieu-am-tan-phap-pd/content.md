@@ -44,7 +44,7 @@ Hai quyển đầu (**8.697 chữ Hán**, **717 dòng**) xây dựng **lõi hìn
 
 Hai quyển ngắn gọn nhất toàn thư (**3.840 chữ Hán**, **296 dòng**) tập trung giải quyết **những hiệu chỉnh quang học và tọa độ tinh vi nhất trước khi tính giao thực**:
 - **Quyển 4 — Trú dạ vĩnh đoản (1.912 chữ / 146 dòng — ngắn nhất toàn bộ 6 quyển):** Khởi từ *Xích đạo nhật chu* và phép tính **Thăng giáng sai** (*chung cho cả Mặt Trời, Mặt Trăng lẫn hằng tinh*). Lấy **50 khắc** làm mốc trung bình ngày đêm tại Xuân – Thu phân; sau Xuân phân thì cộng thêm ngày (*dương ích*), sau Thu phân thì trừ bớt ngày (*âm tổn*), lấy 100 trừ đi được đúng khắc đêm (*d.17–21*), từ đó xác lập giờ **Nhật xuất – Nhật nhập** chính xác theo vĩ độ từng vùng. Ngoài ra quyển này còn bao quát trọn mảng *Nguyệt tinh quang thể doanh khuy* (*pha sáng của Mặt Trăng và hành tinh*), *Ám hư* (*bóng tối địa cầu*) và *Thị kính* (*Mục lục d.51–56*).
-- **Quyển 5 — Khí sai và Thị sai (1.928 chữ / 150 dòng):** Xử lý phép hiệu chỉnh *Khí sai* (*cộng trừ khắc phân chân thực — nếu rơi vào ngày cuối tháng thì dời nhuận sang tháng sau*, *d.16–20*) và **Thị sai** (*sai số thị sai do người quan sát đứng trên mặt đất chứ không phải tâm trái đất*), cộng *Thần hôn nhật nguyệt kính* (*đường kính biểu kiến khi bình minh – hoàng hôn*) và *Nguyệt thể quang phách định hướng* (*góc nghiêng lưỡi liềm trăng*, *Mục lục d.59–64*). Toàn bộ các phép tính kinh – vĩ về sau đều bắt buộc dùng **chân khắc phân** đã qua hiệu chỉnh này.
+- **Quyển 5 — Khí sai và Thị sai (1.928 chữ / 150 dòng):** Xử lý phép hiệu chỉnh *Khí sai*, đổi **chân khắc phân** thành **định khắc phân** (*d.14*; nếu sóc lùi làm Trung khí rơi vào ngày sóc thì **dời nhuận về tháng trước**, còn sóc tháng sau tiến làm Trung khí rơi vào ngày hối thì **dời nhuận sang tháng sau**, *d.18–20*) và **Thị sai** (*sai số thị sai do người quan sát đứng trên mặt đất chứ không phải tâm trái đất*), cộng *Thần hôn nhật nguyệt kính* (*đường kính biểu kiến khi bình minh – hoàng hôn*) và *Nguyệt thể quang phách định hướng* (*góc nghiêng lưỡi liềm trăng*, *Mục lục d.59–64*). Lưu ý rạch ròi (*d.23–28*; *Q.6 d.385*): mọi phép tính **kinh – vĩ** giữ dùng **chân khắc phân**, còn các phép tính **thị sai mặt đất** và **mệnh nhật, mệnh thời** đều dùng **định khắc phân**.
 
 ---
 
@@ -53,7 +53,7 @@ Hai quyển ngắn gọn nhất toàn thư (**3.840 chữ Hán**, **296 dòng**)
 
 Đỉnh cao chói sáng nhất của **Hiểu Am Tân Pháp** nằm trọn trong **Quyển 6** (**10.097 chữ Hán**, **753 dòng — chiếm gần 1/3 toàn bộ chữ Hán của sách**):
 - **Nhật thực và Nguyệt thực (d.7–366):** Mở đầu bằng **Nam Bắc giác sai** (*hiệu chỉnh vĩ độ thị sai*) và **Đông Tây giác sai** (*hiệu chỉnh kinh độ thị sai*), tính *Thực thậm định thời, Nhật thực phân giây, Sơ khuy – Phục minh*, kể cả hiện tượng **nhật thực hình khuyên** (*ký nội kim hoàn*, *Mục lục d.66*). Như *Mai Văn Đỉnh* đã khen ở *Đề yếu*, đây là nơi Vương Tích Xiển khai sinh **phép chia biên 360 độ** để tính rõ hướng góc khuyết của đĩa Mặt Trời – Mặt Trăng tại từng địa phương (*không chỉ dừng ở phần trăm che phủ*).
-- **Thái Bạch thực Nhật và Nhật trung hắc tử (d.367–440):** Kỳ tích hiếm có trong cổ thiên văn Á Đông. Vương Tích Xiển xây dựng trọn thuật toán tính hiện tượng **Sao Kim đi qua trước đĩa Mặt Trời** (*Thái Bạch thực Nhật*, *d.367*). Đặc biệt tại mục **Nhật trung hắc tử** (*d.430–440*), ông định nghĩa cực kỳ chuẩn xác: *khi giới hạn giữa lớn hơn đường kính biểu kiến Sao Kim nên toàn bộ thân Sao Kim lọt hẳn vào trong đĩa Mặt Trời, hiện lên thành đốm đen giữa mặt trời* (*nhật trung hắc tử*). Ông tính chi tiết cả bốn thời điểm: *sơ nhập, toàn nhập, sơ xuất, toàn xuất* (*nội hạn – ngoại hạn*).
+- **Thái Bạch thực Nhật và Nhật trung hắc tử (d.367–482):** Kỳ tích hiếm có trong cổ thiên văn Á Đông. Vương Tích Xiển xây dựng trọn thuật toán tính hiện tượng **Sao Kim đi qua trước đĩa Mặt Trời** (*Thái Bạch thực Nhật*, *d.367*). Đặc biệt tại mục **Nhật trung hắc tử** (*d.430–440*), ông định nghĩa cực kỳ chuẩn xác: *khi giới hạn giữa lớn hơn đường kính biểu kiến Sao Kim nên toàn bộ thân Sao Kim lọt hẳn vào trong đĩa Mặt Trời, hiện lên thành đốm đen giữa mặt trời* (*nhật trung hắc tử*). Ông tính chi tiết cả bốn thời điểm: *sơ nhập, toàn nhập, sơ xuất, toàn xuất* (*nội hạn – ngoại hạn*), rồi bàn tiếp trường hợp không thành điểm đen cùng phương vị – đái thực tới *d.482*.
 - **Lăng phạm ngũ tinh và hằng tinh (d.483–510+):** Đóng trọn *Mục lục d.73–78* bằng hệ thống công thức dự báo các hiện tượng **ngũ tinh che khuất hoặc áp sát nhau và hằng tinh** (*yểm thực nông sâu, lăng phạm xa gần, phương vị góc, chuyển thời biến sai*), sau đó khép lại bằng bảng độ số *giao hội thần thứ* của cả xích đạo lẫn hoàng đạo. Ngay mở đầu *d.485–491*, Vương Tích Xiển thiết lập **ba quy tắc định Chủ – Khách** rất sáng rõ: khi Mặt Trăng gặp sao thì **sao là chủ, Trăng là khách**; khi sao cố định (*kinh tinh*) gặp hành tinh (*vĩ tinh*) thì **kinh tinh là chủ, vĩ tinh là khách**; khi hai hành tinh gặp nhau thì **bên đi chậm là chủ, bên đi nhanh là khách — nếu một thuận một nghịch thì bên thuận hành là chủ, bên nghịch hành là khách**. Từ đó ông tính *thứ vĩ, thứ cự* và *định cự* sau khi cộng trừ sai số thị sai Bắc – Nam và Đông – Tây (*d.492–510*).
 
 ---
@@ -98,7 +98,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | *Thiên chu 365,25655932* | Quyển 2, d.28 | Nửa vòng **182,62827966**, tượng hạn **91,31413983** | Khớp chia đôi chính xác tới chữ số thứ 8 |
 | *Doanh hư – Khí sóc* | Quyển 3, d.8–37 | Tính đại dư, tiểu dư, 24 tiết khí, 72 hậu, nhuận dư | Gắn sát *Đông Chí, Hạ Chí, Tiết khí* |
 | *Trú dạ 50 khắc* | Quyển 4, d.17–21 | Xuân phân thêm ngày, Thu phân bớt ngày, trừ 100 | Giải bài toán độ dài ngày đêm theo vĩ độ |
-| *Khí sai – Thị sai* | Quyển 5, d.8–35 | Hiệu chỉnh *chân khắc phân* và thị sai mặt đất | Tiền đề bắt buộc trước khi tính giao thực |
+| *Khí sai – Thị sai* | Quyển 5, d.8–35 | Đổi *chân khắc phân* thành *định khắc phân* cho thị sai | Kinh – vĩ giữ *chân khắc phân*; mệnh thời dùng *định khắc phân* |
 | *Thái Bạch thực Nhật* | Quyển 6, d.367–376 | Tính toán **Sao Kim đi qua đĩa Mặt Trời** | Thành tựu hiếm gặp trong cổ lịch pháp Đông Á |
 | *Nhật trung hắc tử* | Quyển 6, d.430–440 | *Thân Sao Kim lọt hẳn vào trong đĩa Mặt Trời* | Đừng nhầm với vết đen mặt trời hiện đại |
 
@@ -118,7 +118,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | *Quyển 2* (*Pháp số – Hằng số*) | 6.557 chữ | 548 dòng | **Dày #2:** Hệ 100, **365,25655932**, 5 hành tinh |
 | *Quyển 3* (*Khí sóc*) | 5.896 chữ | 431 dòng | **Dày #3:** 24 tiết khí, 72 hậu, *Doanh hư* |
 | *Quyển 4* (*Ngày đêm*) | 1.912 chữ | 146 dòng | **Ngắn nhất:** *Thăng giáng sai*, *50 khắc* |
-| *Quyển 5* (*Khí sai – Thị sai*) | 1.928 chữ | 150 dòng | *Chân khắc phân*, dời nhuận, thị sai mặt đất |
+| *Quyển 5* (*Khí sai – Thị sai*) | 1.928 chữ | 150 dòng | *Định khắc phân*, dời nhuận hai chiều, thị sai mặt đất |
 | *Quyển 6* (*Giao thực – Lăng phạm*) | **10.097 chữ** | **753 dòng** | **Dày nhất:** biên khuyết 360 độ, *Sao Kim qua Mặt Trời* |
 | **Tổng cộng (9 tệp)** | **31.971 chữ** | **2.402 dòng** | **Kiệt tác thiên văn toán học độc lập đầu Thanh** |
 
