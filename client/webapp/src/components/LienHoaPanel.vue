@@ -711,5 +711,20 @@ h5 {
   .lh-actions .secondary-btn {
     min-height: 44px;
   }
+  .kt-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 8px;
+  }
+  .kt-chanh {
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kt-chu-su {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 }
 </style>
