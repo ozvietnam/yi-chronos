@@ -816,11 +816,11 @@ describe("NhanTuongPanel", () => {
     expect(tkDrawer.textContent).toContain("Bốn chu kỳ động của Khí Sắc");
     expect(tkDrawer.textContent).toContain("早透、晝滿、晚停、暮靜");
 
-    // Ngăn 16 câu tự kiểm mặc định đóng, đủ 16 câu
+    // Ngăn 18 câu tự kiểm mặc định đóng, đủ 18 câu
     const quizDrawer = host.querySelector(".nt-quiz-drawer");
     expect(quizDrawer).not.toBeNull();
     expect(quizDrawer.open).toBe(false);
-    expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(16);
+    expect(quizDrawer.querySelectorAll(".mq-item").length).toBe(18);
 
     // Đánh dấu tự rèn 7 ngày ngay trong bộ nhớ tạm (không lưu đĩa)
     const habitSteps = [...host.querySelectorAll("button.nt-plan-step")];
