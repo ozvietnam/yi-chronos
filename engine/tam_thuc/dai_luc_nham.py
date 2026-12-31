@@ -16,6 +16,7 @@ và trình bày cấu trúc; KHÔNG phán định số phận hay cát hung th�
 from __future__ import annotations
 
 from collections import Counter
+import unicodedata
 from typing import Any
 
 DAI_LUC_NHAM_SOURCE = {
@@ -314,6 +315,24 @@ def _solve_tam_truyen(
     return (c1, s1, s3), "Mão Tinh", "Tứ khóa đủ & vô khắc — Can âm nhìn Dậu dưới Địa bàn."
 
 
+def _norm_stem(raw: str) -> str:
+    s = unicodedata.normalize("NFC", raw or "").strip().casefold()
+    for st in STEMS:
+        if unicodedata.normalize("NFC", st).casefold() == s:
+            return st
+    return raw
+
+
+def _norm_branch(raw: str) -> str:
+    s = unicodedata.normalize("NFC", raw or "").strip().casefold()
+    if s == "tị":
+        return "Tỵ"
+    for br in BRANCHES:
+        if unicodedata.normalize("NFC", br).casefold() == s:
+            return br
+    return raw
+
+
 def cast_dai_luc_nham(
     day_stem: str,
     day_branch: str,
@@ -321,6 +340,10 @@ def cast_dai_luc_nham(
     nguyet_tuong: str,
 ) -> dict[str, Any]:
     """Lập trọn bàn Đại Lục Nhâm từ (Can ngày, Chi ngày, Giờ chiêm, Nguyệt Tướng)."""
+    day_stem = _norm_stem(day_stem)
+    day_branch = _norm_branch(day_branch)
+    hour_branch = _norm_branch(hour_branch)
+    nguyet_tuong = _norm_branch(nguyet_tuong)
     if day_stem not in STEMS:
         raise ValueError(f"Thiên can không hợp lệ: {day_stem!r}")
     if day_branch not in BRANCHES or hour_branch not in BRANCHES or nguyet_tuong not in BRANCHES:

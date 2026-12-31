@@ -15,6 +15,7 @@ Rào chắn nhận thức (`ADR-0002`, `ADR-0040`, Iron Rule #4/#6/#8):
 from __future__ import annotations
 
 import math
+import unicodedata
 from datetime import date, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -134,11 +135,23 @@ def _the_dung_relation(e_the: int, e_dung: int) -> tuple[str, str]:
     return "THE_SINH_DUNG", "Thể sinh Dụng — hao lực đầu tư ra ngoài, cần dự phòng nguồn hồi phục."
 
 
+_BRANCH_NORM_MAP: dict[str, str] = {
+    unicodedata.normalize("NFC", b).casefold(): b for b in BRANCHES
+}
+_BRANCH_NORM_MAP["tị"] = "Tỵ"
+
+
+def _normalize_branch_vi(raw: str) -> str:
+    s = unicodedata.normalize("NFC", raw or "").strip().casefold()
+    return _BRANCH_NORM_MAP.get(s, raw)
+
+
 def get_auspicious_hours_for_day(day_branch: str) -> list[dict[str, Any]]:
     """Tính đủ 12 canh giờ Hoàng Đạo / Hắc Đạo theo địa chi ngày (bất biến đúng 6/12 = 50%)."""
-    if day_branch not in BRANCHES:
+    norm_branch = _normalize_branch_vi(day_branch)
+    if norm_branch not in BRANCHES:
         raise ValueError(f"Địa chi ngày không hợp lệ: {day_branch!r}")
-    b_idx = BRANCHES.index(day_branch)
+    b_idx = BRANCHES.index(norm_branch)
     # Thanh Long khởi theo cặp chi lục hợp (khớp bảng *Ngọc Hạp Ký* & `trach_nhat.py`)
     tl_start = _THANH_LONG_START_BY_MONTH_BRANCH[b_idx]
     out: list[dict[str, Any]] = []
