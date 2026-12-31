@@ -7,7 +7,7 @@
 import { ref, onMounted, computed, watch } from "vue";
 import { tuviPersonKey, tuviPersonBirth, tuviPersonGender, tuviPersonName } from "../stores/tuviPersonStore.js";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { kemMui } from "../lib/dongHo.js";
+import { kemMui, muiCua } from "../lib/dongHo.js";
 import LuatVan from "./LuatVan.vue"
 
 const viewMode = ref("year");      // 'year' | 'month'
@@ -98,7 +98,7 @@ async function genLuan() {
 }
 
 async function init() { await Promise.all([loadYears(), loadDauQuan()]); await loadBlock(); }
-watch(tuviPersonBirth, init);
+watch([tuviPersonBirth, () => muiCua(tuviPersonBirth.value)], init);
 watch([viewMode, activeYear, activeMonth], loadBlock);
 watch(activeYear, loadDauQuan);
 onMounted(init);

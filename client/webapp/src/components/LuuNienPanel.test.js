@@ -83,6 +83,13 @@ describe("LuuNienPanel — năm mặc định động & Đẩu Quân kèm ngày 
           luu_nguyet_year: 2027,
         });
         expect(host.textContent).toContain("Đẩu Quân (斗君) năm 2027 (Mùi)");
+
+        // Đổi múi giờ ADR-0040 trong phiên cho cùng ngày sinh → tự tải lại Đẩu Quân & Lưu Niên
+        goi.length = 0;
+        nhoMui("1970-06-15T01:30", "Etc/GMT-7");
+        await flush();
+        const dqRefetch = goi.find((g) => g.url === "/api/tu-vi/dau-quan");
+        expect(dqRefetch?.body?.timezone).toBe("Etc/GMT-7");
       } finally {
         app.unmount();
         host.remove();
