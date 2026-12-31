@@ -216,12 +216,102 @@ def test_api_yi_hermes_glossary_list():
     payload = r.json()
     assert payload["count"] >= 50
     bad_re = re.compile(
-        r"\b(pattern|phase|tagged|overlay|natal|chart|real-time|framework|layer|day master|transit|aspects?)\b",
+        r"\b(pattern|phase|tagged|overlay|natal|chart|real-time|framework|layer|day master|day stem|"
+        r"transit|aspects?|progressions?|secondary|conjunction|sextile|square|trine|opposition|"
+        r"saturn return|uranus opposition|sun trine jupiter|sun square saturn|solar return)\b",
         re.IGNORECASE,
     )
     for term in payload["terms"]:
+        assert not bad_re.search(str(term.get("term_vi") or "")), ("term_vi", term["term_vi"])
+        for rel in term.get("see_also") or []:
+            assert not bad_re.search(str(rel)), (term["term_vi"], "see_also", rel)
         for f in ("short_def", "long_def", "example"):
             assert not bad_re.search(str(term.get(f) or "")), (term["term_vi"], f, term.get(f))
+
+
+def test_public_glossary_labels_and_reverse_lookup(monkeypatch):
+    import urllib.parse
+    from fastapi.testclient import TestClient
+    from api.main import app
+    import engine.yi_hermes as yi_hermes_pkg
+    from engine.yi_hermes.chat import _format_related
+    from engine.yi_hermes.glossary import GlossaryTerm, clean_public_glossary_dict, resolve_public_glossary_key
+
+    cleaned = clean_public_glossary_dict({
+        "term_vi": "Progressions",
+        "module": "western",
+        "short_def": "Bản đồ sao tiến triển",
+        "long_def": "Secondary progressions: Khác transit (real-time astronomy), progressions là tiến triển nội tâm.",
+        "example": "Sun trine Jupiter; Conjunction (0°); Day stem.",
+        "see_also": ["Transit", "Solar return", "Aspect", "Natal chart"],
+    })
+    assert cleaned["term_vi"] == "Tiến vận"
+    assert cleaned["see_also"] == ["Quá cảnh", "Hồi quy Mặt Trời", "Góc chiếu", "Lá số gốc"]
+    assert "progressions" not in cleaned["long_def"].lower()
+    assert "Tiến vận thứ cấp:" in cleaned["long_def"]
+    assert "tiến vận là" in cleaned["long_def"]
+    assert "Mặt Trời tam hợp Mộc Tinh" in cleaned["example"]
+    assert "Hội hợp (0°)" in cleaned["example"]
+    assert "Can ngày" in cleaned["example"]
+    assert resolve_public_glossary_key("Góc chiếu") == "Aspect"
+    assert resolve_public_glossary_key("góc chiếu") == "Aspect"
+    rel_text = _format_related([
+        GlossaryTerm("Aspect", "相位", "western", "s", "l"),
+        GlossaryTerm("Progressions", "推運", "western", "s", "l"),
+    ])
+    assert rel_text == "**Có thể anh cũng tìm:** Góc chiếu, Tiến vận"
+
+    aspect_term = GlossaryTerm(
+        "Aspect",
+        "相位",
+        "western",
+        "Góc quan hệ giữa 2 hành tinh",
+        "5 aspect chính: Conjunction (0°, hòa hợp).",
+        see_also=["Transit", "Natal chart"],
+    )
+
+    class _StubStore:
+        def get(self, key: str):
+            return aspect_term if key == "Aspect" else None
+
+        def list_all(self):
+            return [aspect_term]
+
+        def search(self, query: str, limit: int = 30):
+            q = query.casefold()
+            if q in aspect_term.term_vi.casefold() or q in aspect_term.short_def.casefold():
+                return [aspect_term][:limit]
+            return []
+
+    monkeypatch.setattr(yi_hermes_pkg, "get_glossary_store", lambda: _StubStore())
+    monkeypatch.setattr("engine.yi_hermes.chat.get_glossary_store", lambda: _StubStore())
+
+    client = TestClient(app)
+    enc_vi = urllib.parse.quote("Góc chiếu")
+    r = client.get(f"/api/yi-hermes/glossary/term/{enc_vi}")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["term"]["term_vi"] == "Góc chiếu"
+    assert body["term"]["see_also"] == ["Quá cảnh", "Lá số gốc"]
+    assert "5 góc chiếu chính:" in body["term"]["long_def"]
+
+    # Tương thích ngược khóa gốc và ca not_found
+    r_raw = client.get("/api/yi-hermes/glossary/term/Aspect")
+    assert r_raw.status_code == 200 and r_raw.json()["term"]["term_vi"] == "Góc chiếu"
+    r_miss = client.get("/api/yi-hermes/glossary/term/KhongTonTai")
+    assert r_miss.status_code == 200 and r_miss.json()["status"] == "not_found"
+
+    # Tìm kiếm theo nhãn tiếng Việt và hỏi Hermes chat
+    r_search = client.get(f"/api/yi-hermes/glossary/search?q={urllib.parse.quote('góc chiếu')}")
+    assert r_search.status_code == 200
+    sb = r_search.json()
+    assert sb["count"] == 1 and sb["terms"][0]["term_vi"] == "Góc chiếu"
+
+    from engine.yi_hermes.chat import _try_glossary_lookup
+
+    ans = _try_glossary_lookup("Góc chiếu là gì?")
+    assert ans is not None and ans.startswith("**Góc chiếu**")
 
 
 def test_api_yi_hermes_glossary_list_by_module():

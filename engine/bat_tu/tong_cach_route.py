@@ -231,20 +231,20 @@ def _detect_tong(thong_can_score: float, pressure: dict) -> tuple[bool, str, str
         return True, "TÒNG_CƯỜNG", (
             f"Ấn ({an:.1f}) + Kiếp ({ty:.1f}) = {pho_tro_total:.1f}, "
             f"Tài+Quan+Thực Thương = {chong_pho_total:.1f}. "
-            f"Cường thần đẩy DM lên cực vượng."
+            f"Cường thần đẩy Nhật chủ lên cực vượng."
         )
 
     # Path 1: Tòng Tài — DM hư phù + Tài cực vượng
     if dm_too_weak and tai >= 3.5 and tai > quan:
         # Verify Ấn không đủ cứu
         if an < 1.5:
-            return True, "TÒNG_TÀI", f"DM hư phù (score={thong_can_score}) + Tài áp lực {tai:.1f} ≥ 3.5"
+            return True, "TÒNG_TÀI", f"Nhật chủ hư phù (điểm thông căn {thong_can_score}) + Tài áp lực {tai:.1f} ≥ 3.5"
 
     # Path 2: Tòng Sát — DM hư phù + Quan Sát cực vượng
     if dm_too_weak and quan >= 3.5 and quan > tai:
         # Verify Ấn không đủ hóa Quan
         if an < 2.0:
-            return True, "TÒNG_SÁT", f"DM cô yếu (score={thong_can_score}) + Quan Sát áp lực {quan:.1f} ≥ 3.5"
+            return True, "TÒNG_SÁT", f"Nhật chủ cô yếu (điểm thông căn {thong_can_score}) + Quan Sát áp lực {quan:.1f} ≥ 3.5"
 
     # Path 3: Tòng Vượng — Kiếp vượng + không có Tài Quan (Ấn ít)
     # Khác Tòng Cường: ở đây chỉ Kiếp vượng, Ấn không vượng
@@ -254,12 +254,12 @@ def _detect_tong(thong_can_score: float, pressure: dict) -> tuple[bool, str, str
     # Không phải Tòng
     reasons = []
     if not dm_too_weak:
-        reasons.append(f"DM có gốc (score={thong_can_score})")
+        reasons.append(f"Nhật chủ có gốc (điểm thông căn {thong_can_score})")
     if tai < 3.5 and quan < 3.5 and ty < 3.5 and an < 2.5:
         reasons.append("không có hành nào cực vượng")
     if an >= 1.5 and tai >= 3.5:
         reasons.append("Ấn còn đủ cứu thân (không đến mức Tòng Tài)")
-    return False, "", "; ".join(reasons) or "Không khớp condition Tòng"
+    return False, "", "; ".join(reasons) or "Không khớp điều kiện Tòng cách"
 
 
 def _resolve_element(thap_than: str, day_master_element: str) -> str:
