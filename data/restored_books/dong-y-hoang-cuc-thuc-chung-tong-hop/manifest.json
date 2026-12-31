@@ -1,0 +1,15 @@
+{
+  "book_id": "dong-y-hoang-cuc-thuc-chung-tong-hop",
+  "title_vi": "Đông Y · Sức Khỏe · Hoàng Cực — Tổng Tập Thực Chứng (v1.0)",
+  "author": "Viện Nghiên Cứu Thực Chứng · YI-Chronos",
+  "year": 2026,
+  "school": "dong_y_van_khi",
+  "language_orig": "vi",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "bookflow_stage": "6/6 (xuất bản trực tiếp trên Thư viện web + export-pdf WeasyPrint)",
+  "paradigm": "Thực chứng tất định trên 300 tổ hợp Ngũ Vận Lục Khí, 200 lá tạng phủ, 20.736 tổ hợp Nhiệt/Hàn và 84 năm Hoàng Cực — không chẩn đoán y khoa, không tiên tri cứng.",
+  "bytes_utf8": 12163,
+  "published_pdf": "data/published/dong-y-hoang-cuc-thuc-chung-tong-hop-v1.0.pdf"
+}
