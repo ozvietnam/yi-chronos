@@ -32,10 +32,13 @@ const BRANCH_INFO = {
   "Hợi": { conGiap: "Lợn", phuongVi: "Bắc-Tây Bắc", nguHanh: "Thủy", amDuong: "Âm" },
 };
 
+let loadSeq = 0;
 async function loadCharts() {
+  const seq = ++loadSeq;
   const person = activePerson.value;
   if (!person?.birth_datetime_local && !person?.person_key) {
     error.value = "Chưa có thông tin sinh thần.";
+    loading.value = false;
     return;
   }
   loading.value = true;
@@ -66,17 +69,22 @@ async function loadCharts() {
       fetch('/api/tu-vi/q4/cdk/eval-cach-cuc', cdkOpts).then(r => r.json()),
     ]);
     // TVĐS response = {la_so: {...}} (no status field). CDK = {status: "ok", ...}
+    if (seq !== loadSeq) return;
     if (tuviResp.la_so) tuviChart.value = tuviResp.la_so;
     if (cdkResp.status === 'ok') cdkChart.value = cdkResp;
     if (evalResp.status === 'ok') cdkEval.value = evalResp;
   } catch (e) {
+    if (seq !== loadSeq) return;
     error.value = String(e.message || e);
   } finally {
-    loading.value = false;
+    if (seq === loadSeq) loading.value = false;
   }
 }
 
-watch(activePerson, loadCharts);
+watch(
+  [activePerson, () => resolvePersonTimezone(activePerson.value, activePerson.value?.birth_datetime_local)],
+  loadCharts,
+);
 onMounted(loadCharts);
 
 const tuviMenh = computed(() => {

@@ -601,7 +601,9 @@ export function batTuSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDateti
   });
 }
 
-export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = 2026 }) {
+const defaultHealthYear = () => Math.max(2026, new Date().getFullYear());
+
+export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = defaultHealthYear() }) {
   return request(`/api/dong-y/monthly-health`, {
     method: "POST",
     body: JSON.stringify({
@@ -612,7 +614,7 @@ export function dongYMonthlyHealth({ birthDatetimeLocal, timezone = muiCua(birth
 }
 
 // Cầu nối hai mắt: Tử Vi (CÁI GÌ — tạng/bệnh) × Bát Tự/Đông y (KHI NÀO — thời điểm)
-export function dongYCauNoiSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = 2026 }) {
+export function dongYCauNoiSucKhoe({ birthDatetimeLocal, timezone = muiCua(birthDatetimeLocal), gender = "nam", year = defaultHealthYear() }) {
   return request(`/api/dong-y/cau-noi-suc-khoe`, {
     method: "POST",
     body: JSON.stringify({
