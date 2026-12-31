@@ -2050,12 +2050,13 @@ def bat_tu_luan_giai(request: BatTuLuanGiaiRequest) -> dict[str, object]:
     if age is None:
         age = (state.get("dai_van") or {}).get("current_age")
 
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = compose_luan_giai(state, current_age=age)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "luan_giai": luan,
-    }
+    })
 
 
 @app.post("/api/bat-tu/luu-nien")
@@ -2076,11 +2077,12 @@ def bat_tu_luu_nien(request: BatTuLuuNienRequest) -> dict[str, object]:
         timezone=request.timezone,
         include_luu_nguyet=request.include_luu_nguyet,
     )
-    return {
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "luu_nien": luu,
-    }
+    })
 
 
 @app.post("/api/bat-tu/hon-nhan")
@@ -2093,12 +2095,13 @@ def bat_tu_hon_nhan(request: BatTuLifeDomainRequest) -> dict[str, object]:
     from engine.bat_tu import analyze_hon_nhan, cast_bat_tu
 
     state = _lap_la_bat_tu(request)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     hn = analyze_hon_nhan(state)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "hon_nhan": hn,
-    }
+    })
 
 
 class GieoDuyenProfileRequest(BaseModel):
@@ -2235,12 +2238,13 @@ def bat_tu_su_nghiep(request: BatTuLifeDomainRequest) -> dict[str, object]:
     from engine.bat_tu import analyze_su_nghiep, cast_bat_tu
 
     state = _lap_la_bat_tu(request)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     sn = analyze_su_nghiep(state)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "su_nghiep": sn,
-    }
+    })
 
 
 @app.post("/api/bat-tu/tai-van")
@@ -2254,12 +2258,13 @@ def bat_tu_tai_van(request: BatTuLifeDomainRequest) -> dict[str, object]:
     from engine.bat_tu import analyze_tai_van, cast_bat_tu
 
     state = _lap_la_bat_tu(request)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     tv = analyze_tai_van(state)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "tai_van": tv,
-    }
+    })
 
 
 @app.post("/api/bat-tu/suc-khoe")
@@ -2268,12 +2273,13 @@ def bat_tu_suc_khoe(request: BatTuLifeDomainRequest) -> dict[str, object]:
     from engine.bat_tu import analyze_suc_khoe, cast_bat_tu
 
     state = _lap_la_bat_tu(request)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     sk = analyze_suc_khoe(state)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "suc_khoe": sk,
-    }
+    })
 
 
 class BatTuCompatibilityRequest(BaseModel):
@@ -2433,12 +2439,13 @@ def bat_tu_luc_than(request: BatTuLifeDomainRequest) -> dict[str, object]:
     from engine.bat_tu import analyze_luc_than, cast_bat_tu
 
     state = _lap_la_bat_tu(request)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     lt = analyze_luc_than(state)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": state,
         "luc_than": lt,
-    }
+    })
 
 
 class BatTuAIChatRequest(BaseModel):
@@ -2519,12 +2526,13 @@ def ha_lac_luan_giai_endpoint(request: HaLacLuanGiaiRequest) -> dict[str, object
     if age is None:
         from engine.ha_lac import tuoi_ha_lac
         age = tuoi_ha_lac(state)          # năm sinh là tuổi 1, như sách đếm («Tám chữ Hà Lạc», tr. 40, 43)
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = compose_ha_lac_luan_giai(state, current_age=age)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": state,
         "luan_giai": luan,
-    }
+    })
 
 
 @app.post("/api/ha-lac/cast")
@@ -2603,13 +2611,14 @@ def bat_tu_luan_giai_soi_nhieu_sach(request: HaLacCastRequest) -> dict[str, obje
         tu_tru = extract_tu_tru(request.birth_datetime_local, _normalize_timezone(request.timezone))
     except (ValueError, KeyError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = luan_giai_tu_tru_soi_nhieu_sach(tu_tru)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "tu_tru": tu_tru,
         "luan_giai_soi_nhieu_sach": luan,
         "markdown": render_full_markdown(luan),
-    }
+    })
 
 
 @app.get("/api/bat-tu/glossary")
@@ -3068,13 +3077,14 @@ def bat_tu_phu_uc_route(request: HaLacCastRequest) -> dict[str, object]:
     except (ValueError, KeyError, OverflowError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     tu_tru = {"pillars": base["pillars"]}
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     result = route_phu_uc(tu_tru)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "tu_tru": base,
         "phu_uc": result.to_dict(),
         "markdown": render_phu_uc_markdown(result),
-    }
+    })
 
 
 @app.post("/api/bat-tu/khong-gio-sinh")
@@ -3119,12 +3129,13 @@ def ha_lac_luan_giai_sau(request: HaLacCastRequest) -> dict[str, object]:
         )
     except (ValueError, OverflowError, KeyError) as exc:
         raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     luan = render_full_luan_giai(cast_result)
-    return {
+    return sanitize_bat_tu_public({
         "algorithm_version": ALGORITHM_VERSION,
         "ha_lac_state": cast_result,
         "luan_giai_sau": luan,
-    }
+    })
 
 
 def _gio_ky_mon(request: KyMonCastRequest) -> dict[str, int]:
