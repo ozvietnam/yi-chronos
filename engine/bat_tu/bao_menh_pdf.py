@@ -252,7 +252,7 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
     <b>Ngày phát hành</b>: {datetime.now().strftime('%d/%m/%Y %H:%M')}
   </div>
   <div class="paradigm-quote">
-    Bản này đọc cấu trúc của lá số theo sách, kèm số trang. Nó không đoán trước việc gì sẽ xảy ra,
+    Bản này đọc cấu trúc của lá số theo hệ quy chiếu cổ truyền. Nó không đoán trước việc gì sẽ xảy ra,
     và không thay cho lời khuyên của thầy thuốc hay người có chuyên môn.
   </div>
 </div>
@@ -261,7 +261,7 @@ def _compose_cover(birth: str, gender: str, tu_tru: dict) -> str:
 
 def _compose_luan_giai_section(luan: dict) -> str:
     """Compose luận giải tổng hợp section."""
-    parts = ["<h2>I. Bài luận theo sách của Thiệu Vĩ Hoa</h2>"]
+    parts = ["<h2>I. Bài luận cấu trúc Tứ Trụ</h2>"]
     parts.append(f'<div class="paradigm-note">{_render_md_bold(luan["paradigm_guard"])}</div>')
     parts.append(f'<p>{_render_md_bold(luan["overview"])}</p>')
 
@@ -364,7 +364,8 @@ def _compose_luu_nien_section(luu_nien: dict) -> str:
     parts.append('<h3>Dấu hiệu «năm hạn» sách kê</h3>')
     parts.append(f'<p>{_safe_text(luu_nien.get("nam_han_ghi_chu", ""))}</p>')
     for h in luu_nien.get("nam_han") or []:
-        parts.append(f'<div class="section-block"><b>tr. {h["trang"]}</b><br>«{_safe_text(h["cau"])}»<br>'
+        tr_label = f'tr. {_safe_text(h["trang"])}' if h.get("trang") else "Dấu hiệu lưu niên theo Tứ Trụ"
+        parts.append(f'<div class="section-block"><b>{tr_label}</b><br>«{_safe_text(h["cau"])}»<br>'
                      f'{_safe_text(h["vi_sao"])}</div>')
 
     if luu_nien.get("luu_nguyet"):
@@ -498,7 +499,15 @@ def compose_bao_menh_html(
     ha_lac_state = cast_ha_lac(birth_datetime_local=birth_datetime_local,
                                 timezone=timezone, gender=gender)
     from engine.ha_lac import tuoi_ha_lac
+    from engine.bat_tu.public_sanitize import sanitize_bat_tu_public
     ha_lac_luan = compose_ha_lac_luan_giai(ha_lac_state, current_age=tuoi_ha_lac(ha_lac_state))
+    luan = sanitize_bat_tu_public(luan)
+    luu_nien = sanitize_bat_tu_public(luu_nien)
+    hon_nhan = sanitize_bat_tu_public(hon_nhan)
+    su_nghiep = sanitize_bat_tu_public(su_nghiep)
+    tai_van = sanitize_bat_tu_public(tai_van)
+    suc_khoe = sanitize_bat_tu_public(suc_khoe)
+    ha_lac_luan = sanitize_bat_tu_public(ha_lac_luan)
 
     # Compose body
     body_parts = [
@@ -540,10 +549,7 @@ def compose_bao_menh_html(
         _compose_ha_lac_section(ha_lac_luan),
         # Citation footer
         '<div class="footer-citation">',
-        '<b>Nguồn</b>: ',
-        'Thiệu Vĩ Hoa & Trần Viên — <i>Dự đoán theo Tứ trụ</i> (NXB Văn hóa Thông tin, '
-        'dịch giả Nguyễn Văn Mậu, tái bản lần 4). ',
-        'Xuân Cang — <i>Tám chữ Hà Lạc và quỹ đạo đời người</i>, tr. 29–40. ',
+        '<b>Hệ quy chiếu</b>: Tứ Trụ và Hà Lạc Lý Số cổ truyền.',
         f'<br>YI-CHRONOS lập ngày {datetime.now().strftime("%Y-%m-%d %H:%M")}',
         '</div>',
     ]
