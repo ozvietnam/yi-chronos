@@ -83,7 +83,7 @@ def _dir_compat(out: Optional[dict]) -> Optional[str]:
 def _pano_net(o: Optional[dict]) -> Optional[int]:
     p = (o or {}).get("panorama_hon_nhan") or {}
     n = p.get("net")
-    return n if isinstance(n, (int, float)) else None
+    return n if isinstance(n, (int, float)) and not isinstance(n, bool) else None
 
 
 def _dir_phu_the(a_out: Optional[dict], b_out: Optional[dict]) -> Optional[str]:
