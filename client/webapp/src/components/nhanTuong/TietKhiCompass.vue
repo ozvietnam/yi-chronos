@@ -231,7 +231,8 @@ const current = computed(
   font-size: 0.92rem;
   color: var(--read-text, #f0e6d5);
 }
-.tk-head {
+.tk-head,
+.tk-head-info {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
