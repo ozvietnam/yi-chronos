@@ -138,8 +138,10 @@ const current = computed(
         <button type="button" class="tk-step-btn" aria-label="Tiết sau" @click="stepTerm(1)">›</button>
       </div>
       <div class="tk-head">
-        <strong>{{ current.term_vi }} ({{ current.term_zh }})</strong>
-        <span class="tk-badge">{{ current.season }} · Hành {{ current.dominant_element }} · Tháng {{ current.bat_tu_month_branch }}</span>
+        <div class="tk-head-info" aria-live="polite">
+          <strong>{{ current.term_vi }} ({{ current.term_zh }})</strong>
+          <span class="tk-badge">{{ current.season }} · Hành {{ current.dominant_element }} · Tháng {{ current.bat_tu_month_branch }}</span>
+        </div>
         <button
           v-if="activeTerm && selectedIndex !== activeTerm.index"
           type="button"
@@ -229,7 +231,8 @@ const current = computed(
   font-size: 0.92rem;
   color: var(--read-text, #f0e6d5);
 }
-.tk-head {
+.tk-head,
+.tk-head-info {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

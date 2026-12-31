@@ -40,6 +40,7 @@ describe("ThanhAmQuadrant", () => {
     const waveD = host.querySelector(".taq-wave-path")?.getAttribute("d") || "";
     expect(waveD.startsWith("M8,")).toBe(true);
     expect(waveD.split("L").length).toBeGreaterThan(50);
+    expect(host.querySelector(".taq-reading")?.getAttribute("aria-live")).toBe("polite");
 
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|RMS|F0|PCM|RAM|\bHz\b/);
     const src = readFileSync(resolve(__dirname, "ThanhAmQuadrant.vue"), "utf-8").toLowerCase();

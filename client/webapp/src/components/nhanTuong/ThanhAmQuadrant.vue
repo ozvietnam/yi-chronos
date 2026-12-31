@@ -255,7 +255,7 @@ function applyPreset(preset) {
       <p class="taq-wave-cap">{{ waveCaption }}</p>
     </div>
 
-    <div class="taq-reading">
+    <div class="taq-reading" aria-live="polite">
       <p class="taq-reading-head">
         <strong>{{ activeQuadrant.title }}</strong>
         <span class="taq-sub">{{ activeQuadrant.shortLabel }}</span>
