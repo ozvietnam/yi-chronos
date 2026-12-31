@@ -285,7 +285,11 @@ _PASSAGE_ONLY_DEV_RE = re.compile(
     r"chống\s+spam|không\s+retry|founder\b|advisor\s+đồng\s+ý|"
     r"bớt\s+data\s+thu\s+thập|bớt\s+llm|nhảy\s+phase|"
     r"thông\s+báo\s+ngay\s+cho\s+user|học\s+trò\s+thiệu\s+khang\s+tiết|"
-    r"kẻ\s+cắt\s+cỏ\s+kiếm\s+củi.*user|feedback\s+user|"
+    r"kẻ\s+cắt\s+cỏ\s+kiếm\s+củi|feedback\s+user|"
+    r"\bskim\b|em\s+đọc\s+64\s+quẻ|"
+    r"không\s+bỏ\s+project|project\s+này|nhảy\s+version|\bfeature\b|"
+    r"phase\s+1\s*→|\bcommit\s+cũ\b|\bab167d0\b|em\s*\(học\s+trò\)|"
+    r"q3\s+v1\.0|\brewrite\b|stub\s*→\s*deep|đẩy\s+thành\s+final|"
     r"áp\s+dụng\s+modern|áp\s+dụng\s+engineering|"
     r"đầu\s+tư\s+(?:mạnh\s+ở\s+)?core|promote\b|code\s+rác|code\s+cũ"
     r")",
