@@ -2,7 +2,7 @@
 
 > **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
 
-## 1. Bộ 12 ấn phẩm PDF A5 nhúng sẵn (`271` trang · `8.791.867 B` · `125` chuyên khảo)
+## 1. Bộ 12 ấn phẩm PDF A5 nhúng sẵn (`295` trang · `8.791.867 B` · `125` chuyên khảo)
 
 | # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
 |---:|---|---|---:|---:|---|---:|
@@ -11,7 +11,7 @@
 | 3 | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | *Ma Y · Toàn Biên · Thái Thanh · Thủy Kính* | 78 | 1.479.716 | `nhan-tuong-ma-y-toan-bien-thai-thanh` | 7 |
 | 4 | `nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf` | *Ngọc Quản Chiếu Thần Cục* (Tứ Khố) | 27 | 1.359.830 | `nhan-tuong-ngoc-quan-chieu-than-cuc-pd` | 12 |
 | 5 | `nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf` | *Nguyệt Ba Đỗng Trung Ký* (Tứ Khố) | 13 | 795.116 | `nhan-tuong-nguyet-ba-dong-trung-ky-pd` | 10 |
-| 6 | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | *Nhân Luân Đại Thống Phú* (Tứ Khố) | 10 | 472.755 | `nhan-tuong-nhan-luan-dai-thong-phu-pd` | 10 |
+| 6 | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | *Nhân Luân Đại Thống Phú* (Tứ Khố) | 34 | 472.755 | `nhan-tuong-nhan-luan-dai-thong-phu-pd` | 10 |
 | 7 | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | *Thiết Quan Đao & Hứa Phụ* | 28 | 1.083.396 | `nhan-tuong-than-tuong-thiet-quan-dao-hua-phu` | 20 |
 | 8 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | *Cheiro (1900) & Galton (1892)* | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
 | 9 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.898 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |

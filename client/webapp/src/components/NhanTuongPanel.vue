@@ -1753,7 +1753,7 @@ onBeforeUnmount(() => {
             </a>
             <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
-              <span class="nt-pdf-sub">10 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
+              <span class="nt-pdf-sub">34 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>
