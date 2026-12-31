@@ -625,3 +625,44 @@ def test_muoi_than_tru_khac_nhau_giua_cac_la_va_noi_ro_cho_de_lai(nhieu_la):
     assert len(bo) >= 60 and bo.most_common(1)[0][1] <= 12, bo.most_common(3)
     mt = compose_luan_giai(nhieu_la[0][2])["muoi_than_tru"]
     assert "tr. 90" in mt["cach_xet"] and "thương quan (sách không có mục này)" in mt["chua_chep"]
+
+
+def test_phan_tram_giu_hai_chu_so_thap_phan_duoi_1_phan_tram():
+    from engine.bat_tu.so_doi_song import _phan_tram
+    assert _phan_tram(0.05) == "0,05%"
+    assert _phan_tram(0.31) == "0,31%"
+    assert _phan_tram(0.0) == "0,0%"
+    assert _phan_tram(1.5) == "1,5%"
+    assert _phan_tram(12.4) == "12%"
+
+
+def test_nhom_dieu_kien_cung_muc_va_dem_doc_lap(nhieu_la):
+    from engine.bat_tu.so_doi_song import NHOM_DIEU_KIEN_CUNG_MUC
+    theo_ma = {l.ma: l for l in SO}
+    assert len(NHOM_DIEU_KIEN_CUNG_MUC) == 7
+    for nhom, ds in NHOM_DIEU_KIEN_CUNG_MUC.items():
+        assert len(ds) >= 2, nhom
+        mucs = {theo_ma[m].muc for m in ds}
+        assert len(mucs) == 1, (nhom, mucs)
+    thay_trung = 0
+    for _dt, g, st, _muc in nhieu_la:
+        for muc_ten in {theo_ma[ds[0]].muc for ds in NHOM_DIEU_KIEN_CUNG_MUC.values()}:
+            goi = goi_muc(st, muc_ten, BoiCanh(st), "")
+            chinh = goi["loi_sach"]
+            ma_chinh = {x["ma"] for x in chinh}
+            td = goi["tom_dem"]
+            assert td["so_nhom_doc_lap"] + td["so_cau_trung_dieu_kien"] == len(chinh)
+            for nhom, ds in NHOM_DIEU_KIEN_CUNG_MUC.items():
+                if theo_ma[ds[0]].muc != muc_ten:
+                    continue
+                hop_gioi = [m for m in ds if theo_ma[m].gioi in ("", g)]
+                if len(hop_gioi) >= 2:
+                    khop_ds = [m in ma_chinh for m in hop_gioi]
+                    assert len(set(khop_ds)) == 1, (nhom, g, dict(zip(hop_gioi, khop_ds)))
+            if td["so_cau_trung_dieu_kien"] > 0:
+                thay_trung += 1
+                assert "điều kiện gốc khác nhau" in td["narrative"]
+                assert any(x["cung_dieu_kien_voi"] for x in chinh)
+            else:
+                assert "điều kiện gốc khác nhau" not in td["narrative"]
+    assert thay_trung >= 10, thay_trung
