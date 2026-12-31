@@ -10,9 +10,11 @@ Charles Darwin — Biểu cảm Cảm xúc ở Người (1872, ấn bản 1899, 
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,6 +64,14 @@ AUTHOR_CTX = {
 }
 
 
+def _resolve_source_path(cli_src: str | None) -> Path:
+    path = Path(cli_src) if cli_src else SRC_TXT
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve("https://www.gutenberg.org/cache/epub/1227/pg1227.txt", path)
+    return path
+
+
 def _extract_verbatim(body: str, start_marker: str, max_chars: int = 440) -> str:
     idx = body.find(start_marker)
     assert idx >= 0, f"Không tìm thấy trích đoạn gốc: {start_marker!r}"
@@ -75,6 +85,7 @@ def _extract_verbatim(body: str, start_marker: str, max_chars: int = 440) -> str
     if m and m[-1].end() >= 140:
         cut = cut[: m[-1].end()].strip()
     assert len(cut) >= 120, f"Trích đoạn quá ngắn ({len(cut)}): {start_marker!r}"
+    assert cut[-1] in ".!?", f"Trích đoạn bị cắt giữa câu ({cut[-25:]!r}): {start_marker!r}"
     return cut
 
 
@@ -118,11 +129,16 @@ def _patch_compact_css() -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Biên soạn ấn phẩm khoa học Charles Darwin 1872 (Gutenberg #1227).")
+    parser.add_argument("--src", help="Đường dẫn tệp văn bản nguồn Gutenberg #1227 (mặc định /tmp/darwin_1227.txt; tự tải nếu thiếu).")
+    args = parser.parse_args()
+
     b4.ROOT = ROOT
     b4.SVG_DIR = ROOT / "docs" / "nghien-cuu-nhan-tuong" / "hinh"
     _patch_compact_css()
 
-    raw = SRC_TXT.read_text(encoding="utf-8").replace("\r\n", "\n")
+    src_path = _resolve_source_path(args.src)
+    raw = src_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     starts = [m.start() for m in re.finditer(r"^CHAPTER I\. GENERAL PRINCIPLES OF EXPRESSION\.$", raw, re.M)]
     assert starts, "Không tìm thấy phần thân Chương I trong darwin_1227.txt"
     body = re.sub(r"\s+", " ", raw[starts[-1] :])
@@ -145,7 +161,7 @@ def main() -> int:
             "darwin-02-antithesis",
             "Chương 2 · Nguyên lý 2: Đối lập trạng thái & cử chỉ",
             "Chapter II · The Principle of Antithesis",
-            _extract_verbatim(body, "II. _The principle of Antithesis_.", 420),
+            _extract_verbatim(body, "II. _The principle of Antithesis_.", 393),
             "Khi tâm trí chuyển sang trạng thái hoàn toàn ngược lại, cơ thể có xu hướng vô thức thực hiện chuỗi cử động đối nghịch (như đang co vai phòng thủ chuyển sang buông lỏng tay mở rộng khi yên tâm). Quan sát độ mở – khép của tư thế giúp nhận ra người đối diện đang thấy an toàn hay căng thẳng ngay lúc đó.",
             [
                 ("Principle of Antithesis", "Nguyên lý đối lập", "Song hành với trục *Cương – Nhu* (*Băng Giám* ch.2)", "Nhận diện nhịp co giãn của cơ thể theo bối cảnh giao tiếp"),
@@ -197,7 +213,7 @@ def main() -> int:
             "darwin-06-laughter-and-breathing",
             "Chương 6 · Tiếng cười, hơi thở & độ sáng ánh mắt",
             "Chapter VIII · Joy, Laughter & Diaphragm Breathing",
-            _extract_verbatim(body, "The sound of laughter is produced by a deep inspiration", 430),
+            _extract_verbatim(body, "The sound of laughter is produced by a deep inspiration", 395),
             "Không chỉ quan sát gương mặt, Darwin mô tả tiếng cười bằng **cơ chế hô hấp thực thụ**: một nhịp hít sâu rồi từng đợt co nhịp nhàng ở lồng ngực và cơ hoành. Niềm vui tự nhiên làm cả nhịp thở, thanh âm lẫn nếp cơ quanh mắt đồng bộ — rất gần với cách *Băng Giám* chương 6 nghe *Thanh* và *Âm* cùng hơi thở.",
             [
                 ("Deep inspiration", "Hít thở sâu", "Khớp *Tiền hậu quân hưởng* (*Nguyệt Ba*)", "Giọng nói sáng và dễ nghe bắt đầu từ cơ hoành vững"),
@@ -210,7 +226,7 @@ def main() -> int:
             "darwin-07-frown-and-humility",
             "Chương 7 · Cau mày suy tư & sự khiêm tốn khoa học",
             "Chapter IX · Reflection, Frowning & Honest Method",
-            _extract_verbatim(body, "Men of all races frown when they are in any way perplexed in thought", 215),
+            _extract_verbatim(body, "Men of all races frown when they are in any way perplexed in thought", 225),
             "Nét cau mày không hề đồng nghĩa với tức giận: con người ở mọi nền văn hóa đều nhíu mày khi đang **tập trung gỡ một câu hỏi khó**. Đáng quý hơn, ngay giữa sách, Darwin công khai thừa nhận mình *đã đặt câu hỏi khảo sát chưa chuẩn* — một tấm gương sáng của tư duy thực chứng khi biết tự nhận sai số.",
             [
                 ("Perplexed reflection", "Suy tư giải việc khó", "Nhắc không hiểu lầm người trầm tư là khó tính", "Quan sát bối cảnh công việc trước khi đọc cơ trán"),
@@ -294,7 +310,7 @@ def main() -> int:
             "title_zh": title_en,
             "primary_source_url": SRC_URL,
             "source_license_spdx": "PUBLIC-DOMAIN",
-            "source_quote_zh": en_quote[:360],
+            "source_quote_zh": en_quote,
             "summary_vi": guide_vi,
             "epistemic_stop_boundary_vi": f"{STOP_BOUNDARY} {note_vi}",
             "author_context": AUTHOR_CTX,
@@ -363,6 +379,12 @@ def main() -> int:
         "editorial_filter_note": "Lọc bỏ nhãn dân tộc học lỗi thời thế kỷ XIX; giữ nguyên văn tiếng Anh sạch từ bản Project Gutenberg #1227 kèm đối chiếu Đông – Tây và khung đạo đức.",
         "monographs": monos,
     }
+    prose_blobs = [idx["editorial_filter_note"]]
+    for m in monos:
+        prose_blobs.extend([m["title_vi"], m["title_zh"], m["source_quote_zh"], m["summary_vi"], m["epistemic_stop_boundary_vi"]])
+    idx_prose = "\n".join(prose_blobs)
+    for bad in FORBIDDEN_IN_PROSE:
+        assert bad not in idx_prose, f"index_12_tang.json prose còn lọt chuỗi cấm {bad!r}"
     idx_text = json.dumps(idx, ensure_ascii=False, indent=2) + "\n"
     (BOOK_DIR / "index_12_tang.json").write_text(idx_text, encoding="utf-8")
 
