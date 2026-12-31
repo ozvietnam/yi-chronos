@@ -498,7 +498,7 @@ def _normalize_public_concept_text(raw: str) -> str:
         s = _VN_SPECIFIC_RE.sub("đặc thù Việt Nam", s)
     if "hoàng tuấn" in low:
         s = s.replace("Hoàng Tuấn trích để nhấn:", "Ý chính:")
-        s = s.replace("Hoàng Tuấn trích p37:", "Trích cổ văn:")
+        s = s.replace("Hoàng Tuấn trích p37:", "trích cổ văn:")
         s = s.replace("mà Hoàng Tuấn dùng khi tính quẻ Hà Lạc:", "dùng trong phép tính quẻ Hà Lạc:")
         s = s.replace("— Hoàng Tuấn trích", "").replace("— Hoàng Tuấn p37", "").replace("— Hoàng Tuấn", "")
         s = s.replace("Hoàng Tuấn", "tư liệu tham khảo")
@@ -510,6 +510,18 @@ def _normalize_public_concept_text(raw: str) -> str:
 
 _DROP_ALIAS_EXACT = frozenset({"day master"})
 _DROP_TAG_EXACT = frozenset({"dataset", "hoang-tuan"})
+
+_PUBLIC_CONCEPT_TITLE_ALIASES: dict[str, str] = {
+    "Khổng Minh 7 cách phối hợp đánh giá người": "Khổng Minh 7 cách phối hợp đánh giá người — Hoàng Tuấn trích",
+    "Cụm từ biểu tượng Hà Lạc": "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn dataset",
+    "Số Mùa cụ thể (Xuân Phân/Hạ Chí/Thu Phân/Đông Chí)": "Số Mùa cụ thể — Hoàng Tuấn (Xuân Phân/Hạ Chí/Thu Phân/Đông Chí)",
+    "ĐỨC NĂNG THẮNG SỐ": "ĐỨC NĂNG THẮNG SỐ — Hoàng Tuấn p37",
+}
+
+
+def resolve_public_concept_name(name: str) -> str:
+    """Ánh xạ ngược tên hiển thị công khai đã chuẩn hóa về `canonical_vi` gốc trong SQLite."""
+    return _PUBLIC_CONCEPT_TITLE_ALIASES.get(name.strip(), name)
 
 
 def _strip_hoang_tuan_title_suffix(title: str) -> str:

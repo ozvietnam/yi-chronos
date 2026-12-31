@@ -242,7 +242,7 @@ def test_concepts_and_by_name_http_endpoints_clean_and_roundtrip() -> None:
         )
         r_clean = client.get(
             "/api/yi-wiki/concepts/by-name",
-            params={"name": "Cụm từ biểu tượng Hà Lạc — Hoàng Tuấn"},
+            params={"name": "Cụm từ biểu tượng Hà Lạc"},
         )
         r_stub = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Miếu Vượng Hãm"})
         r_nonpd = client.get("/api/yi-wiki/concepts/by-name", params={"name": "Khái niệm nội bộ"})
