@@ -124,10 +124,21 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 34 ấn phẩm PDF công cộng (~22,1 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 40 ấn phẩm PDF công cộng (tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
-!data/published/nhan-tuong-*.pdf
+!data/published/nhan-tuong-bang-giam-co-dien-v1.0.pdf
+!data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
+!data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf
+!data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf
+!data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
+!data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf
+!data/published/nhan-tuong-ma-y-thai-thanh-v1.0.pdf
+!data/published/nhan-tuong-mantegazza-1890-v1.0.pdf
+!data/published/nhan-tuong-ngoc-quan-chieu-than-cuc-v1.0.pdf
+!data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf
+!data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf
+!data/published/nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf
 !data/published/balliett-philosophy-of-numbers-v2.0.pdf
 !data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf
 !data/published/cach-cuc-toan-thu-q1-v1.0.pdf
@@ -135,10 +146,14 @@ data/published/*
 !data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf
 !data/published/chu-dich-tham-dong-khe-v1.0.pdf
 !data/published/dao-tang-tu-vi-dau-so-v1.0.pdf
+!data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf
 !data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf
+!data/published/hoang-de-81-nan-kinh-v1.0.pdf
+!data/published/hoang-de-trach-kinh-v1.0.pdf
 !data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf
 !data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf
 !data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf
+!data/published/linh-ky-kinh-125-que-v1.0.pdf
 !data/published/luc-nham-chi-nam-dai-toan-v1.0.pdf
 !data/published/so-tay-phep-an-tu-vi-v1.0.pdf
 !data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf
