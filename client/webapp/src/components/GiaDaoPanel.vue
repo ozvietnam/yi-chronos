@@ -201,7 +201,7 @@ async function runPhuc() {
       body: JSON.stringify(kemMui({ birth: pbirth.value, gender: pgender.value })),
     });
     const d = await r.json();
-    if (d.error) perr.value = d.error; else phuc.value = d;
+    if (!r.ok || d.error) perr.value = d?.detail || d?.error || "Không lập được lá số."; else phuc.value = d;
   } catch (e) { perr.value = "Lỗi kết nối."; } finally { ploading.value = false; }
 }
 

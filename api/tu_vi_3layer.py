@@ -647,7 +647,10 @@ async def cung_sau_endpoint(inp: CungSauInput) -> dict:
             birth_datetime_local=inp.birth, timezone=inp.timezone, gender=g))
     except Exception:
         logger.exception("cung_sau: lỗi lập lá số")
-        return {"error": "Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được lá số, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        )
     ls = base["la_so_input"]
     return {"phuc_duc": doc_phuc_duc(ls), "no_boc": doc_no_boc(ls)}
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,22 @@ from core.hexagram import list_hexagrams
 SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "seeds" / "hexagram_texts_ngotatto.json"
 TAM_THIEN_SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "seeds" / "hexagram_insights_tam_thien.json"
 INTERPRET_V2_SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "seeds" / "hexagram_interpretation_v2.json"
+
+
+def _public_source_label(value: Any) -> str:
+    """Chuẩn hóa nhãn nguồn công khai: bỏ đường dẫn thư viện, tên tệp .pdf và URL bản số hóa."""
+    if not value:
+        return ""
+    s = unicodedata.normalize("NFC", str(value)).strip()
+    low = s.casefold()
+    if "ngô tất tố" in low or "khoahoctamlinh" in low:
+        return "Chu Dịch (bản cổ văn đối chiếu)"
+    if "tam thiên dịch số" in low:
+        return "Tam Thiên Dịch Số (tham chiếu diễn giải cổ)"
+    s = re.sub(r"thư viện sách[/\\]", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*-\s*khoahoctamlinh\.vn", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\.pdf\b", "", s, flags=re.IGNORECASE)
+    return s.strip()
 
 
 @lru_cache(maxsize=1)
@@ -136,7 +153,13 @@ def explain_by_policy(
         policy=moving_line_policy,
         tam_thien_plain_vi=tam_thien.get("plain_vi", ""),
     )
-    source_refs = [value for value in {_load_seed().get("source_book"), tam_thien.get("source_ref")} if value]
+    source_refs = sorted(
+        {
+            _public_source_label(value)
+            for value in (_load_seed().get("source_book"), tam_thien.get("source_ref"))
+            if value
+        }
+    )
     interpret_v2 = get_hexagram_interpretation_v2(name_vi=hexagram_name)
 
     return {
@@ -151,7 +174,7 @@ def explain_by_policy(
         "tam_thien_plain_vi": tam_thien.get("plain_vi", ""),
         "interpretation_v2": interpret_v2,
         "source_refs": source_refs,
-        "source_book": _load_seed().get("source_book"),
+        "source_book": _public_source_label(_load_seed().get("source_book")),
     }
 
 
@@ -165,8 +188,8 @@ def get_source_coverage() -> dict[str, Any]:
     missing_tam_thien = sorted(name for name in main_names if name and name not in tam_thien_names)
 
     return {
-        "main_source": _load_seed().get("source_book"),
-        "tam_thien_source": _load_tam_thien_seed().get("source_book"),
+        "main_source": _public_source_label(_load_seed().get("source_book")),
+        "tam_thien_source": _public_source_label(_load_tam_thien_seed().get("source_book")),
         "main_count": len(main_names),
         "tam_thien_count": len(tam_thien_names),
         "coverage_ratio_tam_thien_vs_main": round(len(tam_thien_names) / len(main_names), 4) if main_names else 0.0,
@@ -189,15 +212,15 @@ def get_source_matrix() -> dict[str, Any]:
                 "name_vi": hx.name_vi,
                 "in_main_source": in_main,
                 "in_tam_thien_source": in_tam_thien,
-                "main_source_ref": main_by_name.get(key, {}).get("source_ref"),
-                "tam_thien_source_ref": tam_thien_by_name.get(key, {}).get("source_ref"),
+                "main_source_ref": _public_source_label(main_by_name.get(key, {}).get("source_ref")),
+                "tam_thien_source_ref": _public_source_label(tam_thien_by_name.get(key, {}).get("source_ref")),
                 "tam_thien_plain_vi": tam_thien_by_name.get(key, {}).get("plain_vi", ""),
             }
         )
 
     return {
-        "main_source": _load_seed().get("source_book"),
-        "tam_thien_source": _load_tam_thien_seed().get("source_book"),
+        "main_source": _public_source_label(_load_seed().get("source_book")),
+        "tam_thien_source": _public_source_label(_load_tam_thien_seed().get("source_book")),
         "count": len(rows),
         "rows": rows,
     }
