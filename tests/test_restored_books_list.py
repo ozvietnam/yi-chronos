@@ -104,3 +104,21 @@ def test_resolve_category_handles_unknown_slug_without_khac():
     assert restored_books.resolve_category("ghi-chep-bat-tu-moi") == "Tứ Trụ — Bát Tự"
     assert restored_books.resolve_category("chu-dich-giai-ma") == "Chu Dịch — Dự Đoán"
     assert restored_books.resolve_category("chuyen-de-chua-gan-nhan") == "Chuyên Đề"
+
+
+def test_markdown_to_safe_pdf_html_strips_html_comments():
+    md = (
+        "# Tiêu đề\n\n"
+        "<!-- page 1 -->\n"
+        "Đoạn một.\n"
+        "<!-- trang trống -->\n"
+        "<!-- ghi chú\nnhiều dòng -->\n"
+        "<!-- page 2 --> Đoạn hai.\n"
+    )
+    html_out = restored_books._markdown_to_safe_pdf_html("Sách thử", "Phụ đề", md)
+    assert "<!--" not in html_out
+    assert "page 1" not in html_out
+    assert "trang trống" not in html_out
+    assert "nhiều dòng" not in html_out
+    assert "Đoạn một." in html_out
+    assert "Đoạn hai." in html_out

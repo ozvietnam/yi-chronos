@@ -1862,7 +1862,7 @@ class BatTuLuuNienRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None
-    target_year: int | None = None  # default = current year
+    target_year: int | None = Field(default=None, ge=1900, le=2100)  # default = current year
     include_luu_nguyet: bool = True
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
@@ -8695,13 +8695,10 @@ def yi_publishing_cancel_job(job_id: str, request: Request) -> dict:
 def yi_user_my_vip(request: Request) -> dict:
     """Get all VIP subscriptions for current user (UI uses to show/hide buttons)."""
     from api.auth import get_current_user
-    from engine.subscriptions import list_user_subscriptions, list_features
+    from engine.subscriptions import list_user_subscriptions, list_features, list_features_public
     user = get_current_user(request)
     is_admin = bool(user and user.get("role") in ("owner", "admin"))
-    catalog = [
-        f if is_admin else {k: v for k, v in f.items() if k != "cost_estimate_usd"}
-        for f in list_features()
-    ]
+    catalog = list_features() if is_admin else list_features_public()
     if not user:
         return {"status": "ok", "subscriptions": [], "catalog": catalog, "user_role": None}
     subs = list_user_subscriptions(user["user_id"])

@@ -678,9 +678,23 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
-        if not line.strip():
+        stripped = line.strip()
+        if not stripped:
             i += 1
             continue
+        if stripped.startswith("<!--"):
+            if "-->" in stripped:
+                rest = stripped.split("-->", 1)[1].strip()
+                if not rest:
+                    i += 1
+                    continue
+                line = rest
+            else:
+                i += 1
+                while i < len(lines) and "-->" not in lines[i]:
+                    i += 1
+                i += 1
+                continue
         if line.startswith("# "):
             blocks.append(f"<h1>{_escape_inline_md(line[2:].strip())}</h1>")
             i += 1
@@ -721,7 +735,7 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         para_lines = [line.strip()]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", ">", "|", "- ", "* ")):
+        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ", "<!--")):
             para_lines.append(lines[i].strip())
             i += 1
         blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")
