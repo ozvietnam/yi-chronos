@@ -58,6 +58,7 @@ data/
 !data/restored_books/nhan-tuong-le-ky-trung-dung-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-carpenter-1881-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-sherrington-1906-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-wundt-1902-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
 # Seed JSON — paradigm engines load runtime (cung Phu Thê, Mai Hoa, Bát Tự...)
@@ -231,6 +232,7 @@ data/published/*
 !data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf
 !data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf
 !data/published/nhan-tuong-william-james-1890-v1.0.pdf
+!data/published/nhan-tuong-wundt-1902-v1.0.pdf
 !data/published/phong-thuy-thoi-quan-thien-v1.0.pdf
 !data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf
 !data/published/quy-coc-tu-toan-ban-v1.0.pdf

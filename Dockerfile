@@ -182,7 +182,7 @@ COPY \
     data/published/nhan-tuong-ribot-1897-v1.0.pdf \
     data/published/nhan-tuong-scripture-1902-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 3/3 (34 tệp, 0 glob)
+# Nhóm PDF tường minh 3/3 (35 tệp, 0 glob)
 COPY \
     data/published/nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf \
     data/published/nhan-tuong-nhan-vat-chi-v1.0.pdf \
@@ -194,6 +194,7 @@ COPY \
     data/published/nhan-tuong-tuan-tu-tu-than-v1.0.pdf \
     data/published/nhan-tuong-van-vuong-quan-nhan-v1.0.pdf \
     data/published/nhan-tuong-william-james-1890-v1.0.pdf \
+    data/published/nhan-tuong-wundt-1902-v1.0.pdf \
     data/published/phong-thuy-thoi-quan-thien-v1.0.pdf \
     data/published/phong-thuy-thuc-chung-tong-hop-v1.0.pdf \
     data/published/quy-coc-tu-toan-ban-v1.0.pdf \

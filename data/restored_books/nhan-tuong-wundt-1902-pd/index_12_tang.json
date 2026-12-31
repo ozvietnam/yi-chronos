@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-wundt-1902-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Outlines of Psychology (Wilhelm Wundt, 1902) về 3 trục cảm nhận, cảm xúc đa chiều, cử động biểu cảm tự nhiên, nhịp nhanh–chậm và vòng phản hồi thân–tâm.",
+  "monographs": [
+    {
+      "slug": "wundt-01-three-dimensions",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ba trục nền tảng của mọi cảm nhận",
+      "title_zh": "§ 7 · Affective Feelings",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We call them the series of pleasurable and unpleasurable feelings, that of arousing and subduing (exciting and depressing) feelings, and finally that of feelings of strain and relaxation.",
+      "summary_vi": "Wundt mở rộng cách nhìn cảm xúc từ một trục vui–buồn sang ba chiều đồng thời: dễ chịu–khó chịu, sôi nổi–trầm lắng, và căng thẳng–thư giãn. Đối chiếu Trung Dung (#35): thế cân bằng Trung–Hòa bao gồm cả độ thư giãn của cơ thể lẫn nhịp tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Vì sắc diện chịu tác động của cả 3 trục, một nét mặt căng chưa chắc là giận dữ — có thể chỉ là tập trung sâu.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    },
+    {
+      "slug": "wundt-02-flexible-mix",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không gò ép cảm xúc vào một khung cứng",
+      "title_zh": "§ 7 · Multi-Dimensional Feeling",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Any concrete feeling may belong to all of these dimensions, or it may belong to only two, or even to only one of them.",
+      "summary_vi": "Mỗi trạng thái đời thường đều là tổ hợp linh hoạt — có khi vừa hơi căng vừa phấn khởi, có khi lặng lẽ nhưng ấm áp. Đó là lý do tuyệt đối tránh dán một nhãn đơn giản lên gương mặt đang giao tiếp.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Hãy hỏi thăm thẳng bối cảnh thay vì suy đoán từ một bức ảnh tĩnh.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    },
+    {
+      "slug": "wundt-03-mimetic-threshold",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nét mặt chỉ lộ rõ khi cảm xúc dâng lên",
+      "title_zh": "§ 13 · Mimetic Movements",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "The mimetic movements appear clearly only when the feelings pass into emotions",
+      "summary_vi": "Wundt nhắc rằng cơ mặt biểu cảm chỉ hiện rõ khi cảm nhận đủ mạnh thành cơn xúc động. Còn ở trạng thái nền yên ổn, gương mặt có thể rất ít biến động mà bên trong vẫn tỉnh táo và sâu sắc (Bất động nhi kính #35).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Gương mặt điềm tĩnh ít biểu lộ không đồng nghĩa với lạnh lùng hay thiếu chân thành.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    },
+    {
+      "slug": "wundt-04-involuntary-expression",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Cử động biểu cảm phần lớn là tự nhiên",
+      "title_zh": "§ 13 · Symptomatic Movements",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "As a rule they are entirely involuntary, being either reflexes following emotional excitations, or else impulsive acts prompted by the affective components of the emotion.",
+      "summary_vi": "Phần lớn nét nhíu mày hay thở dài diễn ra hoàn toàn tự động như phản xạ, trước cả khi ta kịp cân nhắc. Bởi vậy không nên phán xét đạo đức của ai đó chỉ qua một phản xạ nhất thời.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Biết dừng một nhịp thở giúp ta nhận ra phản xạ tự động để phản hồi chín chắn hơn.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    },
+    {
+      "slug": "wundt-05-emotion-tempo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Nhịp nhanh–chậm định hình màu sắc cảm xúc",
+      "title_zh": "§ 13 · Rapid and Sluggish Emotions",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is the distinction between rapid and sluggish emotions, based upon the greater or less rapidity with which the increase or inhibition of the innervation appears.",
+      "summary_vi": "Không chỉ cường độ, tốc độ bùng lên và lắng xuống của cảm xúc cũng làm mỗi người có phong thái khác nhau — người nhanh nhạy, người điềm đạm từ tốn. Cả hai nhịp đều quý khi được cân bằng đúng lúc (Trung tiết #35).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Không chấm điểm người phản ứng chậm hay nhanh; quan trọng là sự nhất quán trong hành động.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    },
+    {
+      "slug": "wundt-06-body-feedback",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Phản hồi giữa thân thể và cảm xúc",
+      "title_zh": "§ 13 · Physical Concomitants",
+      "primary_source_url": "https://archive.org/details/outlinesofpsycho00wunduoft",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Both in natural and in voluntarily aroused emotions the physical concomitants have, besides their symptomatical significance, the important psychological attribute of being able to intensify the emotion.",
+      "summary_vi": "Lời khép tuyệt đẹp nối liền Trung Dung (#35) động tắc biến, biến tắc hóa: biểu hiện cơ thể không chỉ phản ánh cảm xúc mà còn làm cảm xúc mạnh lên. Giữ lưng ngay, hàm dịu và hơi thở đều chủ động đưa tâm trí trở về trạng thái bình an (Thần cốt vững vàng).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu tâm lý học thực nghiệm lịch sử phạm vi công cộng (Wilhelm Wundt, 1902, Internet Archive). Chỉ dùng để hiểu 3 chiều cảm xúc, cử động biểu cảm vô thức và vòng phản hồi cơ thể–tâm trạng — không thay thế chẩn đoán lâm sàng, không dùng để dán nhãn tính cách cố định từ một khoảnh khắc. Thực hành 7 ngày: khi thấy lo lắng, mở rộng vai nhẹ nhàng và thở ra chậm 3 nhịp để vòng phản hồi thân–tâm tự dịu lại.",
+      "author_context": {
+        "era_vi": "Đầu thế kỷ XX (Leipzig / New York, 1902 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Wilhelm Max Wundt (1832–1920) — nhà tâm lý học thực nghiệm (bản dịch C. H. Judd)",
+        "foundational_axioms_vi": "Mọi cảm nhận biến động trên 3 trục (dễ chịu–khó chịu, sôi nổi–trầm lắng, căng–giãn) và cử động cơ thể có thể khuếch đại ngược lại cảm xúc.",
+        "polemical_target_vi": "Lối gán ghép đơn giản một nét mặt thoáng qua với một nhãn tính cách duy nhất."
+      }
+    }
+  ]
+}
