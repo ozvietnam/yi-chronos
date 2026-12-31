@@ -17,10 +17,10 @@ Mở đầu quyển Thượng, Đới Khởi Tông tuyên bố mục đích rõ 
 
 Trong *Mạch Kinh* thật của Vương Thúc Hòa, **hai bộ Xích trái phải đều thuộc Thận và Bàng quang**. Thế nhưng *Mạch Quyết* ngụy thác lại gán **Mệnh môn** vào hữu Xích, rồi người chú giải *Thông Chân Tử* (Lưu Nguyên Tân) còn gộp luôn **Tam tiêu** vào Mệnh môn ở hữu Xích. Đới Khởi Tông phản bác sắc bén bằng đúng **4 căn cứ kinh điển**:
 
-* **Nạn 18:** viết rõ *Thủ tâm chủ Thiếu dương hỏa sinh Túc Thái âm Dương minh thổ*, Thổ ở trung cung nên nằm bộ giữa, hoàn toàn không hề xếp Thủ tâm chủ vào hữu Xích.
-* **Nạn 25:** khẳng định **Tâm chủ (Tâm bào lạc)** làm biểu lý với **Tam tiêu** (thống nhất với *Linh Khu* và *Đồng Nhân*), tuyệt không hề ghép Tam tiêu với Mệnh môn.
-* **Bản chất đường kinh:** bắt mạch phải dựa trên **động mạch thật của đường kinh đi qua**. Nếu coi hữu Thận là Mệnh môn mà bên ngoài không có đường kinh riêng thì làm gì có động mạch để bắt! Cả *Nội Kinh* cũng không chia Thận làm hai tạng riêng biệt.
-* **Lỗ hổng của Tam Nhân Phương:** Trần Ngôn gán kinh Thủ Quyết âm (Tâm bào) và Thủ Thiếu dương (Tam tiêu) vào hữu Xích cũng sai luôn vì kinh Thủ Quyết âm khởi từ trong tim đi ra đầu ngón tay giữa chứ **không hề chảy qua dưới bộ Xích**.
+- **Nạn 18:** viết rõ *Thủ tâm chủ Thiếu dương hỏa sinh Túc Thái âm Dương minh thổ*, Thổ ở trung cung nên nằm bộ giữa, hoàn toàn không hề xếp Thủ tâm chủ vào hữu Xích.
+- **Nạn 25:** khẳng định **Tâm chủ (Tâm bào lạc)** làm biểu lý với **Tam tiêu** (thống nhất với *Linh Khu* và *Đồng Nhân*), tuyệt không hề ghép Tam tiêu với Mệnh môn.
+- **Bản chất đường kinh:** bắt mạch phải dựa trên **động mạch thật của đường kinh đi qua**. Nếu coi hữu Thận là Mệnh môn mà bên ngoài không có đường kinh riêng thì làm gì có động mạch để bắt! Cả *Nội Kinh* cũng không chia Thận làm hai tạng riêng biệt.
+- **Lỗ hổng của Tam Nhân Phương:** Trần Ngôn gán kinh Thủ Quyết âm (Tâm bào) và Thủ Thiếu dương (Tam tiêu) vào hữu Xích cũng sai luôn vì kinh Thủ Quyết âm khởi từ trong tim đi ra đầu ngón tay giữa chứ **không hề chảy qua dưới bộ Xích**.
 
 Sau khi dẹp bỏ các suy diễn rắc rối, Đới Khởi Tông khôi phục nguyên văn chuẩn tắc từ *Tố Vấn — Mạch yếu tinh vi luận*: **Xích nội** hai bên hầu Thận, **Xích ngoại** hầu bụng dưới; **phụ thượng trái** ngoài hầu Can trong hầu cách mô; **phụ thượng phải** ngoài hầu Vị trong hầu Tỳ; **thượng phụ thượng phải** ngoài hầu Phế trong hầu ngực; **thượng phụ thượng trái** ngoài hầu Tâm trong hầu Chiên Trung (*trên tận cùng hầu ngực họng, dưới tận cùng hầu bụng dưới lưng đùi chân*).
 
@@ -30,9 +30,9 @@ Sau khi dẹp bỏ các suy diễn rắc rối, Đới Khởi Tông khôi phục
 
 Sai lầm lớn thứ hai bị Đới Khởi Tông công kích quyết liệt nhất trong quyển Thượng chính là **bảng phân loại 24 mạch mang tên Thất biểu (7 dương), Bát lý (8 âm) và Cửu đạo (9 đạo)** của *Mạch Quyết*:
 
-* **Thất biểu (7 mạch dương):** *Phù, Khâu, Hoạt, Thực, Huyền, Khẩn, Hồng*.
-* **Bát lý (8 mạch âm):** *Vi, Trầm, Hoãn, Sáp, Trì, Phục, Nhu, Nhược*.
-* **Cửu đạo:** các mạch còn lại bị gán gượng vào danh sách thứ ba.
+- **Thất biểu (7 mạch dương):** *Phù, Khâu, Hoạt, Thực, Huyền, Khẩn, Hồng*.
+- **Bát lý (8 mạch âm):** *Vi, Trầm, Hoãn, Sáp, Trì, Phục, Nhu, Nhược*.
+- **Cửu đạo:** các mạch còn lại bị gán gượng vào danh sách thứ ba.
 
 Đới Khởi Tông khẳng định thẳng: **không thể lấy biểu và lý để định tên cứng cho mạch được!** Trong toàn bộ mạch pháp, chỉ duy nhất **hai mạch Phù (nổi) và Trầm (chìm)** mới thực sự ứng với nông – sâu (biểu – lý). Từ Hoàng Đế, Kỳ Bá, Tần Việt Nhân, Trương Trọng Cảnh đến Vương Thúc Hòa đều **không hề có tên gọi Thất biểu, Bát lý, Cửu đạo**. Ngay cả Vương Thường soạn *Xiển Vi Luận* dù thấy chỗ bất hợp lý vẫn cố tình thêm mạch *Sác* và *Trường* để nặn ra *Cửu biểu*, thêm *Đoản* và *Tế* nặn ra *Thập lý* vì chạy theo con số đẹp 9 và 10 — Đới Khởi Tông phê bình đó chỉ là lối **lấy con số chết trói buộc biến hóa vô cùng của mạch sống** (*an khả dĩ danh sổ câu chi tai*).
 
@@ -44,11 +44,11 @@ Sai lầm lớn thứ hai bị Đới Khởi Tông công kích quyết liệt nh
 
 Nếu quyển Thượng làm nhiệm vụ *phá ngụy* (dẹp sai lầm), thì **quyển Hạ** là đóng góp lý thuyết sáng tạo bậc nhất của Đới Khởi Tông: gom toàn bộ kỹ thuật phân biệt mạch học vào **5 chữ cương lĩnh** (*Ngũ tự*): **Phân, Hợp, Ngẫu, Tỷ, Loại** — biến việc học mạch từ thuộc vẹt ca quyết sang tư duy logic hệ thống.
 
-* **Phân (Tách hình, tách chứng):** trước hết phải rạch ròi hình dạng từng mạch đơn lẻ ở mức li ti không lẫn lộn (*nhấc lên có mà ấn xuống mất là Phù; ấn xuống có mà nhấc lên mất là Trầm*). Tiếp đó tách chứng riêng của từng mạch đơn lẻ (*một mình mạch Phù chủ phong, đau đầu*).
-* **Hợp (Gộp nhiều mạch thành một hình, gộp nhiều mạch thành một chứng):** trên lâm sàng hiếm khi chỉ có 1 mạch đơn độc! Một số mạch là **tổ hợp của nhiều thuộc tính**: ví dụ *tựa trầm tựa phục + thực + đại + trường* hợp lại thành mạch **Lao**; *cực mềm + nổi + nhỏ* hợp lại thành mạch **Nhu**. Tương tự, **một bệnh chứng** thường xuất hiện từ chùm mạch (*phù hoãn* là bất nhân tê dại, *phù hoạt* là đàm ẩm, *phù hồng đại trường* là điên phong). Ngay cả một mạch Phù cũng phải xét bối cảnh vì Phù có thể là *phong*, là *hư*, hoặc là *khí*. Ông trích thêm *Y Học Khải Nguyên* của Khiết Cổ minh họa 3 lớp ấn tay ở hữu Thốn (*3 hạt đậu tới bì mao là Phù, ấn thêm chút không thông lợi là Sáp, ấn thêm rút ngắn là Đoản* — mạch bình thường của Phế).
-* **Ngẫu (Cặp đối ngẫu âm dương):** ghép mạch theo cặp đối lập tự nhiên như *Phù – Trầm* (thăng – giáng), giúp dễ nhớ và thấy ngay chiều dịch chuyển của khí.
-* **Tỷ (So sánh các cặp mạch dễ nhầm):** trích *Nội Kinh* cảnh báo ba cặp dễ loạn (*Tỳ hư phù giống Phế, Thận tiểu phù giống Tỳ, Can cấp trầm giống Thận*) và lập danh sách **các cặp dễ nhầm nhất khi bắt tay**: *Phù với Khâu* (Khâu: biên có giữa rỗng như ống hành), *Nhu với Khâu* (Nhu: ấn vào như không có), *Hồng với Tán* (cùng lớn nhưng Tán vô lực), *Trầm – Phục – Lao* (Trầm: ấn có dư; Lao: thực đại trường; Phục: đi sát dưới gân), *Trì với Hoãn* (khác số nhịp 3 hay 4 chí trên một hơi thở). Đặc biệt ông bác bỏ nhận định cũ ghép *Lao với Thực* hay *Cách với Thực* là dễ nhầm.
-* **Loại (Quy nạp theo Âm Dương và Tứ cương):** dẫn lời cực tinh túy của **Thái Tây Sơn** (*không to không nhỏ, không dài không ngắn, êm ái dưới tay là Vị khí*) và quy về 4 chữ cương lĩnh thực hành của *Tam Nhân Phương* và **Lưu Lập Chi**: **Phù (phong/biểu/hư) – Trầm (khí/lý/thực) – Trì (hàn/lãnh) – Sác (nhiệt/táo)** làm cửa ngõ vỡ lòng, sau đó phải học rộng rồi mới thu gọn trở lại (*bác học phản ước*).
+- **Phân (Tách hình, tách chứng):** trước hết phải rạch ròi hình dạng từng mạch đơn lẻ ở mức li ti không lẫn lộn (*nhấc lên có mà ấn xuống mất là Phù; ấn xuống có mà nhấc lên mất là Trầm*). Tiếp đó tách chứng riêng của từng mạch đơn lẻ (*một mình mạch Phù chủ phong, đau đầu*).
+- **Hợp (Gộp nhiều mạch thành một hình, gộp nhiều mạch thành một chứng):** trên lâm sàng hiếm khi chỉ có 1 mạch đơn độc! Một số mạch là **tổ hợp của nhiều thuộc tính**: ví dụ *tựa trầm tựa phục + thực + đại + trường* hợp lại thành mạch **Lao**; *cực mềm + nổi + nhỏ* hợp lại thành mạch **Nhu**. Tương tự, **một bệnh chứng** thường xuất hiện từ chùm mạch (*phù hoãn* là bất nhân tê dại, *phù hoạt* là đàm ẩm, *phù hồng đại trường* là điên phong). Ngay cả một mạch Phù cũng phải xét bối cảnh vì Phù có thể là *phong*, là *hư*, hoặc là *khí*. Ông trích thêm *Y Học Khải Nguyên* của Khiết Cổ minh họa 3 lớp ấn tay ở hữu Thốn (*3 hạt đậu tới bì mao là Phù, ấn thêm chút không thông lợi là Sáp, ấn thêm rút ngắn là Đoản* — mạch bình thường của Phế).
+- **Ngẫu (Cặp đối ngẫu âm dương):** ghép mạch theo cặp đối lập tự nhiên như *Phù – Trầm* (thăng – giáng), giúp dễ nhớ và thấy ngay chiều dịch chuyển của khí.
+- **Tỷ (So sánh các cặp mạch dễ nhầm):** trích *Nội Kinh* cảnh báo ba cặp dễ loạn (*Tỳ hư phù giống Phế, Thận tiểu phù giống Tỳ, Can cấp trầm giống Thận*) và lập danh sách **các cặp dễ nhầm nhất khi bắt tay**: *Phù với Khâu* (Khâu: biên có giữa rỗng như ống hành), *Nhu với Khâu* (Nhu: ấn vào như không có), *Hồng với Tán* (cùng lớn nhưng Tán vô lực), *Trầm – Phục – Lao* (Trầm: ấn có dư; Lao: thực đại trường; Phục: đi sát dưới gân), *Trì với Hoãn* (khác số nhịp 3 hay 4 chí trên một hơi thở). Đặc biệt ông bác bỏ nhận định cũ ghép *Lao với Thực* hay *Cách với Thực* là dễ nhầm.
+- **Loại (Quy nạp theo Âm Dương và Tứ cương):** dẫn lời cực tinh túy của **Thái Tây Sơn** (*không to không nhỏ, không dài không ngắn, êm ái dưới tay là Vị khí*) và quy về 4 chữ cương lĩnh thực hành của *Tam Nhân Phương* và **Lưu Lập Chi**: **Phù (phong/biểu/hư) – Trầm (khí/lý/thực) – Trì (hàn/lãnh) – Sác (nhiệt/táo)** làm cửa ngõ vỡ lòng, sau đó phải học rộng rồi mới thu gọn trở lại (*bác học phản ước*).
 
 Cuối quyển Hạ là phần giải thích các bài ca quyết chẩn **đoán sống chết tạp bệnh** (như *50 đập không ngưng là khỏe; 41 đập ngưng 1 lần là 1 tạng tuyệt, ước khoảng 4 năm; 31 đập ngưng 1 lần khoảng 3 năm; 21 đập ngưng 1 lần khoảng 2 năm*), bạo bệnh và mạch nghịch với hình dáng.
 
@@ -68,9 +68,9 @@ Phần sau của phụ lục hệ thống lại **định vị Thốn Quan Xích
 
 Bước sang **nửa thứ hai của tập sách** — **Thương Hàn Minh Lý Luận** của **Thành Vô Kỷ** (đời Kim, bài tựa 1142) — ta gặp một phương pháp phân tích triệu chứng lâm sàng sắc lạnh như dao mổ. **Quyển 1** gồm trọn **18 thiên đầu tiên** (từ thiên 1 đến thiên 18):
 
-* **Nhóm nhiệt chứng (thiên 1–5 & 18):** *Phát nhiệt (1)*, *Ố hàn (2)*, *Ố phong (3)*, *Hàn nhiệt (4)*, *Triều nhiệt (5)* và *Phiền nhiệt (18)*. Ngay bài **Phát nhiệt thứ nhất**, Thành Vô Kỷ dựng khung tách 3 khái niệm cực gọn: **Phát nhiệt** (*nóng bừng ngoài da liên tục không ngừng*), **Triều nhiệt** (*nóng theo giờ nhất định như nước triều lên xuống*) và **Hàn nhiệt** (*lạnh rồi nóng luân phiên tiếp nối*), khác hẳn **Phiền táo** (*nóng bức bứt rứt từ bên trong*).
-* **Nhóm mồ hôi (thiên 6–10):** *Tự hãn (6)*, *Đạo hãn (7)*, *Đầu hãn (8)*, *Thủ túc hãn (9)* và *Vô hãn (10)*. Mỗi vị trí hay thời điểm ra mồ hôi (tự ra ban ngày, trộm ra lúc ngủ, chỉ ra ở đầu, chỉ ra tay chân, hay không có mồ hôi) đều phản ánh chính xác **thực – hư, biểu – lý, nhiệt kết hay thấp trệ** khác nhau hoàn toàn nên tuyệt đối không thể quy chung một bài thuốc phát hãn.
-* **Nhóm đau và đầy tức (thiên 11–17):** *Đầu thống (11)*, *Hạng cường (12)*, *Đầu huyễn (13)*, *Hung hiếp mãn (14)*, *Tâm hạ mãn (15)*, *Phúc mãn (16)* và *Thiểu phúc mãn (17)*. Cách chia theo **đúng 4 vùng giải phẫu** (ngực sườn — dưới tim — bụng giữa — bụng dưới) giúp người học xác định tức thời vị trí tà khí dừng ở *Thiếu dương*, *Tâm hạ bĩ*, *Thái âm/Dương minh* hay *hạ tiêu huyết súc*.
+- **Nhóm nhiệt chứng (thiên 1–5 & 18):** *Phát nhiệt (1)*, *Ố hàn (2)*, *Ố phong (3)*, *Hàn nhiệt (4)*, *Triều nhiệt (5)* và *Phiền nhiệt (18)*. Ngay bài **Phát nhiệt thứ nhất**, Thành Vô Kỷ dựng khung tách 3 khái niệm cực gọn: **Phát nhiệt** (*nóng bừng ngoài da liên tục không ngừng*), **Triều nhiệt** (*nóng theo giờ nhất định như nước triều lên xuống*) và **Hàn nhiệt** (*lạnh rồi nóng luân phiên tiếp nối*), khác hẳn **Phiền táo** (*nóng bức bứt rứt từ bên trong*).
+- **Nhóm mồ hôi (thiên 6–10):** *Tự hãn (6)*, *Đạo hãn (7)*, *Đầu hãn (8)*, *Thủ túc hãn (9)* và *Vô hãn (10)*. Mỗi vị trí hay thời điểm ra mồ hôi (tự ra ban ngày, trộm ra lúc ngủ, chỉ ra ở đầu, chỉ ra tay chân, hay không có mồ hôi) đều phản ánh chính xác **thực – hư, biểu – lý, nhiệt kết hay thấp trệ** khác nhau hoàn toàn nên tuyệt đối không thể quy chung một bài thuốc phát hãn.
+- **Nhóm đau và đầy tức (thiên 11–17):** *Đầu thống (11)*, *Hạng cường (12)*, *Đầu huyễn (13)*, *Hung hiếp mãn (14)*, *Tâm hạ mãn (15)*, *Phúc mãn (16)* và *Thiểu phúc mãn (17)*. Cách chia theo **đúng 4 vùng giải phẫu** (ngực sườn — dưới tim — bụng giữa — bụng dưới) giúp người học xác định tức thời vị trí tà khí dừng ở *Thiếu dương*, *Tâm hạ bĩ*, *Thái âm/Dương minh* hay *hạ tiêu huyết súc*.
 
 ---
 <!-- page 7 -->
@@ -78,11 +78,11 @@ Bước sang **nửa thứ hai của tập sách** — **Thương Hàn Minh Lý 
 
 **Quyển 2** (thiên 19 đến thiên 36) chứa những **màn biện chứng sắc sảo bậc nhất** của toàn bộ *Thương Hàn Minh Lý Luận* — nhiều cặp triệu chứng được Nghiêm Khí Chi ca ngợi trực tiếp trong lời tựa năm 1142:
 
-* **Phiền và Táo (thiên 19–21):** tách *Hư phiền (19)*, *Phiền táo (20)* và *Áo nùng (21)*. Ở thiên 20, Thành Vô Kỷ chỉ rõ **Phiền thuộc Dương (nhẹ)**, **Táo thuộc Âm (nặng)**! Thậm chí phân biệt thứ tự thời gian: *từ phiền dần sang táo* khác với *táo trước rồi mới phiền* (do hỏa kiếp). Nặng nhất là **không phiền mà chỉ táo** (*vật vật tác táo muộn*, muốn nằm xuống bùn nước nhưng uống nước không vào cổ họng) — dấu hiệu **Âm thịnh cách Dương** cực nguy! Ông kê rõ 5 nguyên nhân khác nhau (tại biểu: *Đại Thanh Long thang*; tại lý táo phân; hỏa kiếp; dương hư: *Càn Khương Phụ Tử thang* / *Phục Linh Tứ Nghịch thang*; âm thịnh: *Ngô Thù Du thang*).
-* **Chứng hô hấp, rêu lưỡi và tiêu hóa (thiên 22–30):** *Thiệt thượng thai (22)* (rêu lưỡi trắng–vàng–đen biết thuận nghịch), *Nục huyết (23)*, *Uế (24)*, *Khái (25)*, *Suyễn (26)*, *Ẩu thổ (27)*, *Quý (28)*, *Khát (29)* và *Chấn (30)*.
-* **Chấn, Chiến và Lật (thiên 30–31):** tách cực chuẩn giữa **Chấn** (*nhẹ, thân run khẽ*), **Chiến** (*nặng, thân run mạnh do chính khí tranh với tà khí ở ngoài — ra mồ hôi rồi thường giải bệnh!*) và **Lật** (*tim run cầm cập, cằm đánh lập cập mà thân không run — tà khí thắng chính khí ở bên trong, thường nghịch nặng khó giải!*).
-* **Tứ nghịch và Quyết (thiên 32–33):** **bài học kinh điển cứu mạng** của lâm sàng! **Tứ nghịch** (*tay chân không ấm, mức độ nhẹ hơn*) khác **Quyết** (*tay chân lạnh buốt từ đầu ngón trở vào, âm dương khí không thuận tiếp*). Trong *Tứ nghịch* lại có hai trường hợp trái ngược hoàn toàn: nếu lúc mới phát **nóng trước rồi dần thành lạnh** (*truyền kinh nhiệt tà uất ở trong*) thì dùng **Tứ Nghịch Tán** (Sài hồ, Chỉ thực, Thược dược, Cam thảo — toàn thuốc mát!); ngược lại nếu **mới mắc bệnh tay chân đã lạnh ngắt** (*âm kinh trúng hàn dương hư*) thì phải dùng **Tứ Nghịch Thang** (Can khương, Phụ tử — đại nhiệt!). Dùng ngược hai bài này hậu quả khôn lường.
-* **Trịnh thanh và Chiêm ngữ (thiên 34–35) + Đoản khí (36):** phân tách nói lặp lại thì thào mất sức (**Trịnh thanh — hư**) với nói sảng lớn tiếng loạn ngữ (**Chiêm ngữ — thực nhiệt**).
+- **Phiền và Táo (thiên 19–21):** tách *Hư phiền (19)*, *Phiền táo (20)* và *Áo nùng (21)*. Ở thiên 20, Thành Vô Kỷ chỉ rõ **Phiền thuộc Dương (nhẹ)**, **Táo thuộc Âm (nặng)**! Thậm chí phân biệt thứ tự thời gian: *từ phiền dần sang táo* khác với *táo trước rồi mới phiền* (do hỏa kiếp). Nặng nhất là **không phiền mà chỉ táo** (*vật vật tác táo muộn*, muốn nằm xuống bùn nước nhưng uống nước không vào cổ họng) — dấu hiệu **Âm thịnh cách Dương** cực nguy! Ông kê rõ 5 nguyên nhân khác nhau (tại biểu: *Đại Thanh Long thang*; tại lý táo phân; hỏa kiếp; dương hư: *Càn Khương Phụ Tử thang* / *Phục Linh Tứ Nghịch thang*; âm thịnh: *Ngô Thù Du thang*).
+- **Chứng hô hấp, rêu lưỡi và tiêu hóa (thiên 22–30):** *Thiệt thượng thai (22)* (rêu lưỡi trắng–vàng–đen biết thuận nghịch), *Nục huyết (23)*, *Uế (24)*, *Khái (25)*, *Suyễn (26)*, *Ẩu thổ (27)*, *Quý (28)*, *Khát (29)* và *Chấn (30)*.
+- **Chấn, Chiến và Lật (thiên 30–31):** tách cực chuẩn giữa **Chấn** (*nhẹ, thân run khẽ*), **Chiến** (*nặng, thân run mạnh do chính khí tranh với tà khí ở ngoài — ra mồ hôi rồi thường giải bệnh!*) và **Lật** (*tim run cầm cập, cằm đánh lập cập mà thân không run — tà khí thắng chính khí ở bên trong, thường nghịch nặng khó giải!*).
+- **Tứ nghịch và Quyết (thiên 32–33):** **bài học kinh điển cứu mạng** của lâm sàng! **Tứ nghịch** (*tay chân không ấm, mức độ nhẹ hơn*) khác **Quyết** (*tay chân lạnh buốt từ đầu ngón trở vào, âm dương khí không thuận tiếp*). Trong *Tứ nghịch* lại có hai trường hợp trái ngược hoàn toàn: nếu lúc mới phát **nóng trước rồi dần thành lạnh** (*truyền kinh nhiệt tà uất ở trong*) thì dùng **Tứ Nghịch Tán** (Sài hồ, Chỉ thực, Thược dược, Cam thảo — toàn thuốc mát!); ngược lại nếu **mới mắc bệnh tay chân đã lạnh ngắt** (*âm kinh trúng hàn dương hư*) thì phải dùng **Tứ Nghịch Thang** (Can khương, Phụ tử — đại nhiệt!). Dùng ngược hai bài này hậu quả khôn lường.
+- **Trịnh thanh và Chiêm ngữ (thiên 34–35) + Đoản khí (36):** phân tách nói lặp lại thì thào mất sức (**Trịnh thanh — hư**) với nói sảng lớn tiếng loạn ngữ (**Chiêm ngữ — thực nhiệt**).
 
 ---
 <!-- page 8 -->
@@ -90,13 +90,13 @@ Bước sang **nửa thứ hai của tập sách** — **Thương Hàn Minh Lý 
 
 **Quyển 3** khép lại trọn bộ **50 thiên** của *Thương Hàn Minh Lý Luận* với **14 chứng trạng biến hóa sâu và nguy hiểm** (thiên 37 đến thiên 50):
 
-* *Dao đầu (37)* — lắc đầu do dương mạch không hòa; Thành Vô Kỷ tách đủ **3 trường hợp** (*lắc đầu khi nói* là đau bên trong, *chỉ lắc đầu không nói*, vv.).
-* *Khế túng (38)* — co giật gân cơ (báo hiệu giai đoạn nguy cấp *xúc mệnh kỳ*).
-* *Bất nhân (39)* — tê bì mất cảm giác; *Trực thị (40)* — mắt nhìn đờ đẫn không chớp; *Uất mạo (41)* — choáng váng tối sầm.
-* *Động khí (42)* — mạch đập bất thường quanh rốn theo 4 hướng trái–phải–trên–dưới, cấm phát hãn bừa bãi!
-* *Tự lợi (43)* — tiêu chảy tự phát; *Cân dịch nhục nhuẫn (44)* — gân giật thịt rung do phát hãn quá đà hao tân dịch và dương khí.
-* *Nhiệt nhập huyết thất (45)* — nhiệt tà lọt vào huyết thất (kinh nguyệt/phụ khoa); *Phát hoàng (46)* — vàng da (thấp nhiệt uất chưng hoặc hàn thấp); *Phát cuồng (47)* — cuồng loạn; *Hoắc loạn (48)* — nôn mửa tiêu chảy dữ dội.
-* *Súc huyết (49)* — huyết ứ hạ tiêu và *Lao phục (50)* — bệnh tái phát do làm việc quá sức khi mới khỏi bệnh.
+- *Dao đầu (37)* — lắc đầu do dương mạch không hòa; Thành Vô Kỷ tách đủ **3 trường hợp** (*lắc đầu khi nói* là đau bên trong, *chỉ lắc đầu không nói*, vv.).
+- *Khế túng (38)* — co giật gân cơ (báo hiệu giai đoạn nguy cấp *xúc mệnh kỳ*).
+- *Bất nhân (39)* — tê bì mất cảm giác; *Trực thị (40)* — mắt nhìn đờ đẫn không chớp; *Uất mạo (41)* — choáng váng tối sầm.
+- *Động khí (42)* — mạch đập bất thường quanh rốn theo 4 hướng trái–phải–trên–dưới, cấm phát hãn bừa bãi!
+- *Tự lợi (43)* — tiêu chảy tự phát; *Cân dịch nhục nhuẫn (44)* — gân giật thịt rung do phát hãn quá đà hao tân dịch và dương khí.
+- *Nhiệt nhập huyết thất (45)* — nhiệt tà lọt vào huyết thất (kinh nguyệt/phụ khoa); *Phát hoàng (46)* — vàng da (thấp nhiệt uất chưng hoặc hàn thấp); *Phát cuồng (47)* — cuồng loạn; *Hoắc loạn (48)* — nôn mửa tiêu chảy dữ dội.
+- *Súc huyết (49)* — huyết ứ hạ tiêu và *Lao phục (50)* — bệnh tái phát do làm việc quá sức khi mới khỏi bệnh.
 
 Nhìn chung, **Thành Vô Kỷ** giải quyết cùng lúc hai căn bệnh kinh niên của việc học y: bệnh **đồng hóa triệu chứng** (cứ thấy lạnh tay chân là cho thuốc nóng, cứ thấy nói sảng là công hạ) và bệnh **học rời rạc từng bài thuốc**. Khi ghép *Mạch Quyết San Ngộ* cạnh *Thương Hàn Minh Lý Luận*, ta sở hữu một cặp đôi phương pháp hoàn chỉnh: **bắt mạch chuẩn xác** (không bị con số 7–8–9 đánh lừa, biết phối hợp 5 chữ *Phân–Hợp–Ngẫu–Tỷ–Loại*) đi đôi với **tách bạch triệu chứng** (luôn hỏi xem triệu chứng thuộc ngoài hay trong, hư hay thực, trước nóng sau lạnh hay phát bệnh đã lạnh).
 
@@ -129,17 +129,17 @@ Bộ hợp biên gồm trọn vẹn **hai kiệt tác y học độc lập** thu
 
 **Phần I — Mạch Quyết San Ngộ (Đới Khởi Tông đời Nguyên, 2 quyển + Phụ lục Uông Cơ đời Minh):**
 
-* *Đầu sách:* *Tứ Khố Đề Yếu* (tháng 10 năm Càn Long thứ 46, 1781) khảo chứng nguồn gốc ngụy thác của *Cao Dương Sinh* trước đời Tống (Hy Ninh).
-* *Quyển Thượng:* Tuyên ngôn chính danh bỏ tên Vương Thúc Hòa; chỉnh lại định vị hai bộ Xích (*bác bỏ gán Mệnh môn và Tam tiêu vào hữu Xích*); bác bỏ khung số gò ép *Thất biểu, Bát lý, Cửu đạo*; khẳng định vai trò trung tâm của *Vị khí*.
-* *Quyển Hạ:* Hệ thống *Ngũ tự cương lĩnh* (**Phân – Hợp – Ngẫu – Tỷ – Loại**), trích *Y Học Khải Nguyên* (3–6–9–12 tầng ấn tay), dẫn *Thái Tây Sơn* và *Tam Nhân Phương* (4 cương *Phù–Trầm–Trì–Sác*), cùng giải thích các ca quyết mạch tử sinh.
-* *Phụ lục (Uông Cơ, đời Minh):* *Chư gia mạch thư yếu ngữ* và *Kiều thế hoặc mạch luận* — mở đầu bằng *Chẩn mạch tảo án pháp* (giải thích đúng tinh thần *bình đán*), bảng mạch bình 5 tạng 6 phủ 4 mùa và *Tam bộ cửu hậu*.
+- *Đầu sách:* *Tứ Khố Đề Yếu* (tháng 10 năm Càn Long thứ 46, 1781) khảo chứng nguồn gốc ngụy thác của *Cao Dương Sinh* trước đời Tống (Hy Ninh).
+- *Quyển Thượng:* Tuyên ngôn chính danh bỏ tên Vương Thúc Hòa; chỉnh lại định vị hai bộ Xích (*bác bỏ gán Mệnh môn và Tam tiêu vào hữu Xích*); bác bỏ khung số gò ép *Thất biểu, Bát lý, Cửu đạo*; khẳng định vai trò trung tâm của *Vị khí*.
+- *Quyển Hạ:* Hệ thống *Ngũ tự cương lĩnh* (**Phân – Hợp – Ngẫu – Tỷ – Loại**), trích *Y Học Khải Nguyên* (3–6–9–12 tầng ấn tay), dẫn *Thái Tây Sơn* và *Tam Nhân Phương* (4 cương *Phù–Trầm–Trì–Sác*), cùng giải thích các ca quyết mạch tử sinh.
+- *Phụ lục (Uông Cơ, đời Minh):* *Chư gia mạch thư yếu ngữ* và *Kiều thế hoặc mạch luận* — mở đầu bằng *Chẩn mạch tảo án pháp* (giải thích đúng tinh thần *bình đán*), bảng mạch bình 5 tạng 6 phủ 4 mùa và *Tam bộ cửu hậu*.
 
 **Phần II — Thương Hàn Minh Lý Luận (Thành Vô Kỷ đời Kim, 3 quyển thực tế trên tập 0734 Văn Uyên Các — trọn 50 thiên):**
 
-* *Đầu sách:* Bài *Tự* của lão y **Nghiêm Khí Chi** (núi Cẩm Bình, năm Nhâm Tuất 1142).
-* *Quyển 1 (Thiên 1–18):* *Phát nhiệt (1), Ố hàn (2), Ố phong (3), Hàn nhiệt (4), Triều nhiệt (5), Tự hãn (6), Đạo hãn (7), Đầu hãn (8), Thủ túc hãn (9), Vô hãn (10), Đầu thống (11), Hạng cường (12), Đầu huyễn (13), Hung hiếp mãn (14), Tâm hạ mãn (15), Phúc mãn (16), Thiểu phúc mãn (17), Phiền nhiệt (18)*.
-* *Quyển 2 (Thiên 19–36):* *Hư phiền (19), Phiền táo (20), Áo nùng (21), Thiệt thượng thai (22), Nục huyết (23), Uế (24), Khái (25), Suyễn (26), Ẩu thổ (27), Quý (28), Khát (29), Chấn (30), Chiến lật (31), Tứ nghịch (32), Quyết (33), Trịnh thanh (34), Chiêm ngữ (35), Đoản khí (36)*.
-* *Quyển 3 (Thiên 37–50):* *Dao đầu (37), Khế túng (38), Bất nhân (39), Trực thị (40), Uất mạo (41), Động khí (42), Tự lợi (43), Cân dịch nhục nhuẫn (44), Nhiệt nhập huyết thất (45), Phát hoàng (46), Phát cuồng (47), Hoắc loạn (48), Súc huyết (49), Lao phục (50)*.
+- *Đầu sách:* Bài *Tự* của lão y **Nghiêm Khí Chi** (núi Cẩm Bình, năm Nhâm Tuất 1142).
+- *Quyển 1 (Thiên 1–18):* *Phát nhiệt (1), Ố hàn (2), Ố phong (3), Hàn nhiệt (4), Triều nhiệt (5), Tự hãn (6), Đạo hãn (7), Đầu hãn (8), Thủ túc hãn (9), Vô hãn (10), Đầu thống (11), Hạng cường (12), Đầu huyễn (13), Hung hiếp mãn (14), Tâm hạ mãn (15), Phúc mãn (16), Thiểu phúc mãn (17), Phiền nhiệt (18)*.
+- *Quyển 2 (Thiên 19–36):* *Hư phiền (19), Phiền táo (20), Áo nùng (21), Thiệt thượng thai (22), Nục huyết (23), Uế (24), Khái (25), Suyễn (26), Ẩu thổ (27), Quý (28), Khát (29), Chấn (30), Chiến lật (31), Tứ nghịch (32), Quyết (33), Trịnh thanh (34), Chiêm ngữ (35), Đoản khí (36)*.
+- *Quyển 3 (Thiên 37–50):* *Dao đầu (37), Khế túng (38), Bất nhân (39), Trực thị (40), Uất mạo (41), Động khí (42), Tự lợi (43), Cân dịch nhục nhuẫn (44), Nhiệt nhập huyết thất (45), Phát hoàng (46), Phát cuồng (47), Hoắc loạn (48), Súc huyết (49), Lao phục (50)*.
 
 *(Đính chính biên mục: toàn bộ 50 bài biện chứng đều có mặt đầy đủ trong 3 quyển 1–3; phần Phương luận không nằm trong văn bản tập này).*
 
