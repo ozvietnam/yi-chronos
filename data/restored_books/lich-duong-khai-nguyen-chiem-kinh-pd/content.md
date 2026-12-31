@@ -133,7 +133,7 @@ Tiếp tục **Quyển 1–2**, Cù Đàm Tất Đạt ghi lại ba cuộc tranh
 | **Đại Hỏa** *(Mão)* | **Đê 5° → Vĩ 9°** | **Đê 11° → Vĩ 8°** | **Kháng 8° → Vĩ 4°** | **Tống · Dự Châu** · Vị Ương (*Phòng Tâm*) |
 | **Tích Mộc** *(Dần)* | **Vĩ 10° → Nam Đẩu 11°** | **Vĩ 9° → Nam Đẩu 9°** | **Vĩ 4° → Nam Đẩu 6°** | **Yên · U Châu** · Vị Ương (*Vĩ Cơ*) |
 
-- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng · **Giao Chỉ · Cửu Chân · Nhật Nam**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*. *(Lưu ý biên tập: ở mục Tinh Kỷ chính văn Q.64, chữ đầu hàng `Dương Châu` có tự dạng Tứ Khố khuyết mã chữ SK, đọc chuẩn là Dương Châu).*
+- **Khẳng Định Rõ Ràng Về Địa Giới Việt Nam Cổ (Q.64):** Tại mục **Tinh Kỷ**, văn bản ghi nguyên chữ cổ truyền: *Dương Châu cũng gồm Đan Dương · Cối Kê · Dự Chương · Lư Giang · Cửu Giang · Lục An · Lâm Hoài · Quảng Lăng · **Giao Chỉ · Cửu Chân · Nhật Nam**!* Kèm quy tắc *Nguyệt Sở Chủ Quốc* *(Xuân Hạ Thu Đông · 10 Can Nhật Thìn · Ngũ Sắc · Nghịch Thuận Kỳ Ứng)*. *(Lưu ý biên tập: ở mục Tinh Kỷ chính văn Q.64, chữ đầu hàng Dương Châu có tự dạng Tứ Khố khuyết mã chữ, đọc chuẩn là Dương Châu).*
 
 ---
 
