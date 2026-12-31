@@ -133,9 +133,9 @@ def main() -> int:
             "We cannot say that a mood lasts for a week, and an emotion for a day",
             "Một cảnh báo thực nghiệm sắc sảo: **không tồn tại chiếc đồng hồ cố định để phân định tâm trạng, cảm xúc hay tính khí**. Mỗi người phục hồi với nhịp độ riêng tùy sức khỏe, giấc ngủ và câu chuyện đời sống — do đó tuyệt đối không dán nhãn một ngày khó ở thành bản tính cả đời.",
             [
-                ("mood", "lingering tone", "Tâm cảnh", "Sắc thái cảm xúc nền có thể kéo dài rồi dịu dần"),
+                ("mood", "lingering tone", "Khí sắc & tâm cảnh", "Sắc thái cảm xúc nền có thể kéo dài rồi dịu dần"),
                 ("emotion", "short surge", "Cảm xúc", "Phản ứng rõ nét trước một sự kiện cụ thể"),
-                ("exhausts", "energy drain", "Hao thần", "Trạng thái mệt tạm thời sau khi căng thẳng kéo dài"),
+                ("exhausts", "energy drain", "Hao thần khí", "Trạng thái mệt tạm thời sau khi căng thẳng kéo dài"),
             ],
             "Hãy quan sát xu hướng qua nhiều tuần và lắng nghe câu chuyện thật thay vì kết luận trong một buổi gặp ngắn.",
         ),
@@ -147,7 +147,7 @@ def main() -> int:
             "The observation of the various forms of expression is of psychological value",
             "Titchener đặt lại đúng vai trò khiêm tốn của quan sát biểu cảm: nó **không dùng để bói toán hay phán xét**, mà giúp ta nhận ra những cảm giác cơ thể (hơi thở gấp, vai co, hàm nghiến) để tự hiểu trạng thái mình rõ hơn và chăm sóc kịp thời.",
             [
-                ("forms of expression", "visible cues", "Biểu thái", "Các dấu hiệu nét mặt và dáng điệu mang tính gợi ý"),
+                ("forms of expression", "visible cues", "Tình thái", "Các dấu hiệu nét mặt và dáng điệu mang tính gợi ý"),
                 ("psychological value", "practical insight", "Thực ích", "Giúp nhận diện sớm căng thẳng để nghỉ ngơi đúng lúc"),
                 ("organic sensations", "body signals", "Nội cảm", "Cảm nhận bên trong về nhịp thở, độ mỏi và nhiệt độ"),
             ],

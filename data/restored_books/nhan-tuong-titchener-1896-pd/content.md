@@ -50,9 +50,9 @@
 
 | Thuật ngữ gốc | Bình giải gốc | Đối chiếu Á Đông | Giải nghĩa hiện đại |
 | --- | --- | --- | --- |
-| mood | lingering tone | Tâm cảnh | Sắc thái cảm xúc nền có thể kéo dài rồi dịu dần |
+| mood | lingering tone | Khí sắc & tâm cảnh | Sắc thái cảm xúc nền có thể kéo dài rồi dịu dần |
 | emotion | short surge | Cảm xúc | Phản ứng rõ nét trước một sự kiện cụ thể |
-| exhausts | energy drain | Hao thần | Trạng thái mệt tạm thời sau khi căng thẳng kéo dài |
+| exhausts | energy drain | Hao thần khí | Trạng thái mệt tạm thời sau khi căng thẳng kéo dài |
 
 **Lưu ý đọc phản biện:** Hãy quan sát xu hướng qua nhiều tuần và lắng nghe câu chuyện thật thay vì kết luận trong một buổi gặp ngắn.
 
@@ -68,7 +68,7 @@
 
 | Thuật ngữ gốc | Bình giải gốc | Đối chiếu Á Đông | Giải nghĩa hiện đại |
 | --- | --- | --- | --- |
-| forms of expression | visible cues | Biểu thái | Các dấu hiệu nét mặt và dáng điệu mang tính gợi ý |
+| forms of expression | visible cues | Tình thái | Các dấu hiệu nét mặt và dáng điệu mang tính gợi ý |
 | psychological value | practical insight | Thực ích | Giúp nhận diện sớm căng thẳng để nghỉ ngơi đúng lúc |
 | organic sensations | body signals | Nội cảm | Cảm nhận bên trong về nhịp thở, độ mỏi và nhiệt độ |
 
