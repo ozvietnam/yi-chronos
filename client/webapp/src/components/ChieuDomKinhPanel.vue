@@ -6,6 +6,12 @@
  */
 import { computed, ref, onMounted } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
+import { muiCua } from "../lib/dongHo.js";
+
+function resolvePersonTimezone(person) {
+  const tz = person?.timezone;
+  return tz && tz !== "Asia/Ho_Chi_Minh" ? tz : muiCua(person?.birth_datetime_local);
+}
 
 const cdkChart = ref(null);
 const phiTinh18 = ref(null);
@@ -408,7 +414,7 @@ async function loadAll() {
     : person?.birth_datetime_local
       ? {
           birth_datetime_local: person.birth_datetime_local,
-          timezone: person.timezone || "Asia/Ho_Chi_Minh",
+          timezone: resolvePersonTimezone(person),
           gender: genderText.includes("nữ") || genderText.includes("nu") ? "nữ" : "nam",
           name: person.name || person.label || "Người",
         }
@@ -473,7 +479,7 @@ async function loadNoiTam() {
     : person?.birth_datetime_local
       ? {
           birth_datetime_local: person.birth_datetime_local,
-          timezone: person.timezone || "Asia/Ho_Chi_Minh",
+          timezone: resolvePersonTimezone(person),
           gender: genderText.includes("nữ") || genderText.includes("nu") ? "nữ" : "nam",
           name: person.name || person.label || "Người",
         }
@@ -554,7 +560,7 @@ async function tryLoadCachedBulk12Cung() {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -792,7 +798,7 @@ async function tryLoadCachedLuuNien() {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -824,7 +830,7 @@ async function loadLuuNien(force = false) {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -891,7 +897,7 @@ async function tryLoadCachedDaiHan() {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -924,7 +930,7 @@ async function loadDaiHan(force = false) {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -1005,7 +1011,7 @@ async function loadDeepInterpAll(force = false) {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };
@@ -1080,7 +1086,7 @@ async function loadDeepInterp(branch, force = false) {
         : {
             birth_datetime_local: person.birth_datetime_local,
             gender: genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam',
-            timezone: person.timezone || 'Asia/Ho_Chi_Minh',
+            timezone: resolvePersonTimezone(person),
             name: person.name || 'Người',
           }),
     };

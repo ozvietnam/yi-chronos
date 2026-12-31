@@ -341,7 +341,6 @@ def _clean_reader_pass(md: str) -> str:
             ("Giữ nguyên ở đợt kiểm định này để không làm vỡ hợp đồng đầu ra v1 hiện tại (bộ kiểm thử Lục Hào). Cần một đợt cập nhật riêng khi đội sản phẩm đồng bộ cấu trúc dữ liệu đầu ra Lục Hào.", "Tại kỳ đo gốc được giữ nguyên để bảo toàn tương thích ngược; nay vị trí Thế–Ứng đã được nối trực tiếp từ phép Kinh Phòng trên bản vận hành chính thức."),
             ("gọi bảng tra theo 10 Thiên Can, tức là chỉ tra theo **10 Thiên Can**", "chỉ tra theo **10 Thiên Can**"),
             ("vào bảng hằng Lục Hào tính trực tiếp công thức tìm chi đầu tuần Giáp, trả hai chi cuối cùng của tuần Giáp", "vào bảng hằng Lục Hào để tính trực tiếp chi đầu tuần Giáp rồi lấy hai chi cuối cùng của tuần đó"),
-            ("có ánh xạ sai ở comment ghi chú chờ kiểm cũ", "có ánh xạ sai ở ghi chú cũ"),
             ("Phân Bố Tỷ Lệ Nền bộ chấm cặp", "Phân Bố Tỷ Lệ Nền Bộ Chấm Cặp"),
             ("- bộ chấm cặp sau vá giao hoán", "- Bộ chấm cặp sau vá giao hoán"),
             ("bộ chấm cặp bộ chấm cặp", "bộ chấm cặp"),

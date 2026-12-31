@@ -408,12 +408,12 @@ def _build_full_markdown() -> str:
 
 
 CSS = """
-@page { size: A4; margin: 1.5cm 1.3cm 1.7cm 1.3cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.5pt; } }
+@page { size: A4; margin: 1.45cm 1.25cm 1.6cm 1.25cm;
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", "Arial Unicode MS", sans-serif; color:#9a7b3a; font-size:8.2pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.5; font-size:9.3pt; text-align:left; }
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+  color:#2b2b2b; line-height:1.45; font-size:8.95pt; text-align:left; }
 h1 { color:#ba4d00; font-size:16.5pt; border-bottom:2px solid #ba4d00;
   padding-bottom:.22em; margin:1.2em 0 .5em; break-after: avoid; }
 h2 { color:#ba4d00; font-size:13.5pt; border-bottom:1.5px solid #ba4d00;
@@ -428,7 +428,7 @@ tr { break-inside: avoid; }
 th,td { border:1px solid #d8d0c0; padding:.3em .4em; vertical-align:top; text-align:left; }
 th { background:#fff3d6; color:#806000; }
 em { color:#446690; font-style:italic; } strong { color:#ba4d00; }
-code { background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:8pt; }
+code { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif; background:#f4efe6; padding:.04em .2em; border-radius:2px; font-size:8pt; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { page-break-before: avoid; }
 #TOC ul { list-style:none; padding-left:1em; line-height:1.38; font-size:8.6pt; }

@@ -93,6 +93,13 @@ def test_balliett_export_pdf_public_domain_and_cheiro_locked() -> None:
             assert len(doc) == 46, len(doc)
             rect = doc[0].rect
             assert 590 <= rect.width <= 600 and 838 <= rect.height <= 846, rect
+            forbidden_fonts: list[str] = []
+            for pno, page in enumerate(doc):
+                for f in page.get_fonts():
+                    fname = str(f[3])
+                    if any(bad in fname for bad in ("Times-New-Roman", "Menlo", "Courier", "LastResort")):
+                        forbidden_fonts.append(f"p{pno + 1}:{fname}")
+            assert forbidden_fonts == [], forbidden_fonts[:10]
             pdf_text = "\n".join(page.get_text() for page in doc)
         finally:
             doc.close()

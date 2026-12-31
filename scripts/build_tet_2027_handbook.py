@@ -233,12 +233,12 @@ def _split_base_and_appendix() -> tuple[str, str]:
 
 
 CSS = """
-@page { size: A4; margin: 1.3cm 1.0cm 1.4cm 1.0cm;
-  @bottom-center { content: counter(page); color:#9a7b3a; font-size:8.2pt; } }
+@page { size: A4; margin: 1.2cm 1.0cm 1.3cm 1.0cm;
+  @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", "Arial Unicode MS", sans-serif; color:#9a7b3a; font-size:8.0pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-body { font-family: "Times New Roman", "Arial Unicode MS", "Apple Symbols", serif;
-  color:#2b2b2b; line-height:1.42; font-size:8.8pt; text-align:left; }
+body { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+  color:#2b2b2b; line-height:1.36; font-size:8.2pt; text-align:left; }
 h1 { color:#ba4d00; font-size:16pt; border-bottom:2px solid #ba4d00; padding-bottom:.2em; break-after: avoid; }
 h2 { color:#ba4d00; font-size:12pt; border-bottom:1.5px solid #e6b843; padding-bottom:.1em;
   margin:.95em 0 .35em; page-break-before: always; break-after: avoid; }
@@ -246,14 +246,14 @@ h2.first-section { page-break-before: avoid; }
 h3 { color:#806000; font-size:9.8pt; margin:.65em 0 .25em; break-after: avoid; }
 blockquote { border-left:3.5px solid #d9a449; background:#fff9e3; padding:.35em .65em;
   margin:.35em 0; font-style:italic; color:#5a4a2a; break-inside: avoid; }
-table { display: table !important; border-collapse:collapse; width:100% !important; margin:.30em 0;
-  font-size:6.4pt; table-layout:auto; overflow: visible !important; }
+table { display: table !important; border-collapse:collapse; width:100% !important; margin:.24em 0;
+  font-size:5.7pt; table-layout:auto; overflow: visible !important; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
-th,td { border:1px solid #d8d0c0; padding:.10em .19em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
+th,td { border:1px solid #d8d0c0; padding:.06em .16em; vertical-align:top; text-align:left; overflow-wrap: break-word; }
 th { background:#fff3d6; color:#806000; }
 em { color:#446690; } strong { color:#ba4d00; }
-code { font-family: "Courier New", "Arial Unicode MS", monospace; background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
+code { font-family: "Be Vietnam Pro", "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif; background:#f4efe6; padding:.02em .14em; border-radius:2px; font-size:6.3pt; }
 #TOC { page-break-before: always; page-break-after: always; }
 #TOC h2 { page-break-before: avoid; }
 #TOC ul { list-style:none; padding-left:1em; } #TOC > ul { padding-left:0; }

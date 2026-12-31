@@ -21,8 +21,11 @@ describe("GieoDuyenPanel — ghi chú tỷ lệ nền thực chứng & liên k�
     app.mount(host);
     try {
       const note = host.querySelector('[data-test="gieo-duyen-base-rate-note"]')?.textContent || "";
+      expect(note).toContain("10.000");
       expect(note).toContain("0,00%");
       expect(note).toContain("2,82%");
+      expect(note).toContain("1,00%");
+      expect(note).toContain("2,00%");
       expect(note).toContain("35,67%");
       expect(note).toContain("214/600");
       expect(note).toContain("một phía");

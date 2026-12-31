@@ -30,7 +30,13 @@ describe("AuspiciousDayPanel: lịch ngày theo sách", () => {
     app = createApp(AuspiciousDayPanel);
     app.mount(host);
   });
-  afterEach(() => { app.unmount(); host.remove(); vi.unstubAllGlobals(); });
+  afterEach(async () => {
+    const { nhoMui } = await import("../../lib/dongHo.js");
+    nhoMui("1970-02-05T23:30", "");
+    app.unmount();
+    host.remove();
+    vi.unstubAllGlobals();
+  });
 
   async function lapLich() {
     const o = host.querySelector('input[type="date"]');
@@ -48,6 +54,7 @@ describe("AuspiciousDayPanel: lịch ngày theo sách", () => {
     const [url, than] = goi.find(([u]) => u === "/api/yi-wiki/auspicious-day");
     expect(url).toBe("/api/yi-wiki/auspicious-day");
     expect(Object.keys(than).sort()).toEqual(["birth_iso", "target_month", "target_year"]);
+    expect("timezone" in than).toBe(false);
     expect(goi.some(([u]) => String(u).includes("auspicious-intents"))).toBe(false);
   });
 
