@@ -1,0 +1,458 @@
+{
+  "dot": 165,
+  "chuyen_khao": 70,
+  "do_nam_svg": {
+    "svg_unique_stars": 15,
+    "missing_from_cast_la_so": [
+      "Tả Phụ"
+    ],
+    "has_ta_phu_sac_in_chart": true,
+    "has_ta_phu_nang_in_chart": false,
+    "ten_year_scan_2020_2029": {
+      "2020": {
+        "can": "Canh",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2021": {
+        "can": "Tân",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2022": {
+        "can": "Nhâm",
+        "missing_grid_badges": [
+          "Khoa"
+        ],
+        "has_center_question_mark": true
+      },
+      "2023": {
+        "can": "Quý",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2024": {
+        "can": "Giáp",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2025": {
+        "can": "Ất",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2026": {
+        "can": "Bính",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2027": {
+        "can": "Đinh",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2028": {
+        "can": "Mậu",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      },
+      "2029": {
+        "can": "Kỷ",
+        "missing_grid_badges": [],
+        "has_center_question_mark": false
+      }
+    },
+    "affected_years_2020_2029": [
+      2022
+    ],
+    "vs_tu_hoa_phai": {
+      "mac_dinh": {
+        "diff_stem_count": 1,
+        "diffs": [
+          {
+            "can": "Nhâm",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Tả Phụ",
+                "phai": "Tả Phù"
+              }
+            ]
+          }
+        ]
+      },
+      "toan_thu_gian_the": {
+        "diff_stem_count": 2,
+        "diffs": [
+          {
+            "can": "Canh",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Thái Âm",
+                "phai": "Thiên Đồng"
+              },
+              {
+                "hoa": "Kỵ",
+                "do_nam_svg": "Thiên Đồng",
+                "phai": "Thái Âm"
+              }
+            ]
+          },
+          {
+            "can": "Nhâm",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Tả Phụ",
+                "phai": "Thiên Phủ"
+              }
+            ]
+          }
+        ]
+      },
+      "toan_thu_ban_dich": {
+        "diff_stem_count": 1,
+        "diffs": [
+          {
+            "can": "Nhâm",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Tả Phụ",
+                "phai": "Thiên Phủ"
+              }
+            ]
+          }
+        ]
+      },
+      "trung_chau": {
+        "diff_stem_count": 3,
+        "diffs": [
+          {
+            "can": "Mậu",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Hữu Bật",
+                "phai": "Thái Dương"
+              }
+            ]
+          },
+          {
+            "can": "Canh",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Thái Âm",
+                "phai": "Thiên Phủ"
+              }
+            ]
+          },
+          {
+            "can": "Nhâm",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Tả Phụ",
+                "phai": "Thiên Phủ"
+              }
+            ]
+          }
+        ]
+      },
+      "thien_luong": {
+        "diff_stem_count": 2,
+        "diffs": [
+          {
+            "can": "Canh",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Thái Âm",
+                "phai": "Thiên Đồng"
+              },
+              {
+                "hoa": "Kỵ",
+                "do_nam_svg": "Thiên Đồng",
+                "phai": "Thái Âm"
+              }
+            ]
+          },
+          {
+            "can": "Nhâm",
+            "slots": [
+              {
+                "hoa": "Khoa",
+                "do_nam_svg": "Tả Phụ",
+                "phai": "Tả Phù"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "docstring_mentions_iron_rule": true
+  },
+  "provenance": {
+    "corpus_provenance_count": 10,
+    "db_total_corpora": 23,
+    "in_provenance_missing_from_db": [
+      "tam-hop-phai-quyen-1",
+      "tu-vi-dau-so-tan-bien"
+    ],
+    "thu_vien_books_count": 59,
+    "thu_vien_unique_bo_y_count": 15,
+    "thu_vien_bo_y_in_db": 13,
+    "thu_vien_bo_y_in_provenance": 10,
+    "thu_vien_bo_y_missing_from_provenance": {
+      "tu-vi-huy-tuan-tiktok": {
+        "atoms": 1063,
+        "chunks": 77,
+        "page_min": 1,
+        "page_max": 77
+      },
+      "tu_vi_tianji": {
+        "atoms": 6,
+        "chunks": 169,
+        "page_min": 1,
+        "page_max": 169
+      },
+      "tuvi-toan-thu-lht-zh": {
+        "atoms": 15,
+        "chunks": 1,
+        "page_min": 38,
+        "page_max": 38
+      },
+      "tuvidauso-zh-q1q3q4": {
+        "atoms": 7056,
+        "chunks": 1196,
+        "page_min": 16,
+        "page_max": 299
+      },
+      "tuvifull-tu-vi-dau-so-tuong-te": {
+        "atoms": 1259,
+        "chunks": 101,
+        "page_min": 1,
+        "page_max": 103
+      }
+    },
+    "thu_vien_bo_y_missing_atoms_total": 9399,
+    "neither_tru_chinh_nor_gia_vi": [
+      {
+        "corpus_id": "tu-vi-dau-so-tan-bien",
+        "phai_code": "tan_bien"
+      },
+      {
+        "corpus_id": "nguyet-do-so-menh-tiktok",
+        "phai_code": "nguyet_do_so_menh"
+      }
+    ],
+    "tru_flag_mismatches": [],
+    "toan_thu_han_quyen_split": {
+      "quyen_1": {
+        "rule_bounds": [
+          0,
+          64
+        ],
+        "chunks": 48,
+        "page_min": 17,
+        "page_max": 64,
+        "atoms": 1564
+      },
+      "quyen_2": {
+        "rule_bounds": [
+          65,
+          126
+        ],
+        "chunks": 62,
+        "page_min": 65,
+        "page_max": 126,
+        "atoms": 1388
+      },
+      "quyen_3": {
+        "rule_bounds": [
+          127,
+          9999
+        ],
+        "chunks": 16,
+        "page_min": 127,
+        "page_max": 142,
+        "atoms": 364
+      }
+    }
+  },
+  "danh_muc": {
+    "tong": {
+      "bo": 59,
+      "ban_chep": 11,
+      "theo_buoc": {
+        "đã vào bài luận": 10,
+        "đã tách ý": 2,
+        "đã đọc thành chữ": 47,
+        "chưa đọc": 0
+      },
+      "cau_trong_kho": 27414,
+      "cau_vao_bai": 8264
+    },
+    "step2_books": [
+      {
+        "ma": "tu-vi-dau-so-tuong-te",
+        "vao_bai": 0,
+        "kho": {
+          "y": 1259,
+          "cau": 1155,
+          "duyet": 0,
+          "cho": 1155,
+          "loai": 0
+        }
+      },
+      {
+        "ma": "tu_vi_tianji",
+        "vao_bai": 0,
+        "kho": {
+          "y": 6,
+          "cau": 5,
+          "duyet": 0,
+          "cho": 5,
+          "loai": 0
+        }
+      }
+    ],
+    "step3_without_sqlite_rows": [
+      {
+        "ma": "tam-hop-phai-quyen-1",
+        "vao_bai": 1238,
+        "bo_y": [
+          "tam-hop-phai-quyen-1"
+        ]
+      },
+      {
+        "ma": "tu-vi-dau-so-tan-bienphan2",
+        "vao_bai": 767,
+        "bo_y": [
+          "tu-vi-dau-so-tan-bien"
+        ]
+      }
+    ],
+    "tuvidauso_zh_summary": {
+      "ma": "tuvidauso-zh",
+      "vao_bai": 2053,
+      "kho": {
+        "y": 12386,
+        "cau": 5665,
+        "duyet": 0,
+        "cho": 4119,
+        "loai": 1738
+      }
+    },
+    "uses_raw_file_uri": true,
+    "uses_as_uri": false
+  },
+  "cdk_cach_cuc_matcher": {
+    "total_combinations": 1728,
+    "cdk_star_keys_count": 19,
+    "nhap_cot_entries_count": 18,
+    "nhap_cot_has_kho_quan_combined": true,
+    "has_than_branch_in_chart": false,
+    "stem_or_gender_affects_match": false,
+    "hu_eq_khong_count": 0,
+    "phuc_eq_loc_count": 0,
+    "zero_hy_cung_stars": [],
+    "hy_cung_counts_per_star": {
+      "Diêu": 4,
+      "Dị": 4,
+      "Hình": 4,
+      "Hư": 4,
+      "Không": 4,
+      "Khố": 3,
+      "Khốc": 4,
+      "Loan": 5,
+      "Lộc": 4,
+      "Mao": 5,
+      "Nhận": 4,
+      "Phúc": 4,
+      "Quán": 5,
+      "Quý": 5,
+      "Thọ": 3,
+      "Trượng": 3,
+      "Tử": 5,
+      "Văn": 3,
+      "Ấn": 3
+    },
+    "menh_branch_uniform_144": true,
+    "hoi_ty_breakdown": {
+      "total": 288,
+      "empty": 0,
+      "all_mieu_nonempty": 82,
+      "matched": 206
+    },
+    "rule_rates": {
+      "than_nich_giang_ho": {
+        "count": 206,
+        "pct": 11.9213
+      },
+      "tu_dau_la_vong": {
+        "count": 576,
+        "pct": 33.3333
+      },
+      "than_nhap_ban_dan": {
+        "count": 144,
+        "pct": 8.3333
+      },
+      "ma_chuc_vi_menh": {
+        "count": 144,
+        "pct": 8.3333
+      },
+      "menh_toa_phu_mon": {
+        "count": 2,
+        "pct": 0.1157
+      },
+      "xa_nhap_long_cung": {
+        "count": 12,
+        "pct": 0.6944
+      }
+    },
+    "hit_count_distribution": {
+      "0": {
+        "count": 930,
+        "pct": 53.8194
+      },
+      "1": {
+        "count": 536,
+        "pct": 31.0185
+      },
+      "2": {
+        "count": 238,
+        "pct": 13.7731
+      },
+      "3": {
+        "count": 24,
+        "pct": 1.3889
+      }
+    },
+    "any_hit_count": 798,
+    "any_hit_pct": 46.1806,
+    "menh_toa_phu_mon_cases": [
+      {
+        "year_branch": "Sửu",
+        "lunar_month": 7,
+        "hour_branch": "Dậu",
+        "nhan": "Mão",
+        "hu": "Mùi",
+        "khong": "Mão",
+        "via": "Không"
+      },
+      {
+        "year_branch": "Dậu",
+        "lunar_month": 7,
+        "hour_branch": "Dậu",
+        "nhan": "Mão",
+        "hu": "Mão",
+        "khong": "Hợi",
+        "via": "Hư"
+      }
+    ],
+    "menh_toa_phu_mon_strict_hu_only": 1
+  }
+}
