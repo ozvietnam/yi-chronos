@@ -36,8 +36,10 @@ _FORBIDDEN_TOKENS = (
     "tr. 243",
     "tr. 136",
     "tr. 198",
+    "tr.117",
     "bảng 3-",
     "bảng 4-",
+    "hình 3-",
     "hình 4-",
 )
 
@@ -46,18 +48,20 @@ def test_guest_redacts_modern_ngu_hanh_citations_across_3_routes(monkeypatch) ->
     import api.auth as auth_mod
     from api.main import app
 
-    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: None)
     client = TestClient(app)
 
-    for path in ("/api/tu-vi/cuc-list", "/api/tu-vi/do-hinh-co", "/api/tu-vi/star-profiles"):
-        r = client.get(path)
-        assert r.status_code == 200, (path, r.status_code)
-        assert r.headers.get("cache-control") == "private, no-store", (path, r.headers)
-        assert "Cookie" in (r.headers.get("vary") or ""), (path, r.headers)
-        blob = json.dumps(r.json(), ensure_ascii=False).lower()
-        hits = [tok for tok in _FORBIDDEN_TOKENS if tok in blob]
-        assert not hits, (path, hits)
+    for role_user in (None, {"user_id": "u1", "role": "user"}):
+        monkeypatch.setattr(auth_mod, "get_current_user", lambda _req, _u=role_user: _u)
+        for path in ("/api/tu-vi/cuc-list", "/api/tu-vi/do-hinh-co", "/api/tu-vi/star-profiles"):
+            r = client.get(path)
+            assert r.status_code == 200, (role_user, path, r.status_code)
+            assert r.headers.get("cache-control") == "private, no-store", (path, r.headers)
+            assert "Cookie" in (r.headers.get("vary") or ""), (path, r.headers)
+            blob = json.dumps(r.json(), ensure_ascii=False).lower()
+            hits = [tok for tok in _FORBIDDEN_TOKENS if tok in blob]
+            assert not hits, (role_user, path, hits)
 
+    monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: None)
     # Giữ nguyên cổ văn public-domain (Dương Kế Châu, Tuệ Tĩnh)
     dh_guest = client.get("/api/tu-vi/do-hinh-co").json()
     assert "Dương Kế Châu" in dh_guest["dong_ho_12_canh"]["nguon"]
@@ -65,20 +69,24 @@ def test_guest_redacts_modern_ngu_hanh_citations_across_3_routes(monkeypatch) ->
 
     sp_guest = client.get("/api/tu-vi/star-profiles").json()
     assert sp_guest["nen_tang"]["xuat_xu"]["luan_diem_tac_gia"] is None
+    assert "Sách xác nhận:" not in sp_guest["nen_tang"]["tu_vi_dung_sinh_khac"]
 
-    # Owner vẫn giữ nguyên chú thích học thuật
+    # Owner vẫn giữ nguyên chú thích học thuật trên cả 3 tuyến
     monkeypatch.setattr(auth_mod, "get_current_user", lambda _req: {"user_id": "own1", "role": "owner"})
-    r_own = client.get("/api/tu-vi/cuc-list")
-    assert r_own.status_code == 200
-    assert "Lê Văn Sửu" in r_own.json()["source"]
+    assert "Lê Văn Sửu" in client.get("/api/tu-vi/cuc-list").json()["source"]
+    assert "Lê Văn Sửu" in json.dumps(client.get("/api/tu-vi/do-hinh-co").json(), ensure_ascii=False)
+    assert "Lê Văn Sửu" in json.dumps(client.get("/api/tu-vi/star-profiles").json(), ensure_ascii=False)
 
 
 def test_redact_modern_ngu_hanh_linear_40k() -> None:
     from api.tu_vi_routes import _redact_modern_ngu_hanh_public
 
-    payload = {"text": "Lê Văn Sửu " + "(" * 40000 + "abc"}
-    t0 = time.perf_counter()
-    out = _redact_modern_ngu_hanh_public(payload)
-    dt = time.perf_counter() - t0
-    assert dt < 0.2, dt
-    assert "lê văn sửu" not in out["text"].lower()
+    for payload in (
+        {"text": "Lê Văn Sửu " + "(" * 40000 + "abc"},
+        {"text": "(" + "Lê Văn Sửu " * 4000 + "x"},
+    ):
+        t0 = time.perf_counter()
+        out = _redact_modern_ngu_hanh_public(payload)
+        dt = time.perf_counter() - t0
+        assert dt < 0.05, dt
+        assert "lê văn sửu" not in out["text"].lower()

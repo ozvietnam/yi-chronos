@@ -148,31 +148,75 @@ def tu_vi_luu_nguyet(
     return luu_nguyet_rhythm(dt, lat, lon, year_start, year_end)
 
 
+_LVS_MODERN_MARKERS: tuple[str, ...] = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
+_LVS_INLINE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("Lê Văn Sửu phê phán việc gán ngũ hành làm công cụ định mệnh/chính trị", "không nên gán ngũ hành làm công cụ định mệnh hay chính trị"),
+    ("(lượng hóa của Lê Văn Sửu)", "(mô hình tọa độ nhiệt × ẩm)"),
+    ("Lưu ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu.", "Lưu ý: đây là giả thuyết tham khảo về ngữ âm và ngũ hành."),
+    ("Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, bảng TQ chỉ là quy ước. (tr. 198, Địa lý ngũ quyết)", "Cần lưu ý sự khác biệt quy ước giữa truyền thống Việt và Trung Hoa."),
+    ("Lê Văn Sửu p102-103: số thứ tự", "Quy tắc tham khảo: số thứ tự"),
+    ("Ngũ hành nền (Lê Văn Sửu — khớp cổ thư)", "Ngũ hành nền (khớp cổ thư)"),
+    ("Sách xác nhận: luận Tử Vi", "Cổ pháp xác nhận: luận Tử Vi"),
+    (" (Lê Văn Sửu tr. 243–244)", ""),
+    (" (Lê Văn Sửu p73-74)", ""),
+    (" (Lê Văn Sửu p138-140)", ""),
+    (" (Lê Văn Sửu p127-130)", ""),
+    (" (Lê Văn Sửu p124-125)", ""),
+    (" (Lê Văn Sửu p122,133)", ""),
+    (" (Bảng 4-17→4-21)", ""),
+    (" (Bảng 4-6/4-8)", ""),
+    (" (Hình 3-14)", ""),
+    (" (tr.117-118)", ""),
+)
+_LVS_NAME_RE = re.compile(r"lê văn sửu", flags=re.IGNORECASE)
+_LVS_FIG_TABLE_RE = re.compile(r"\b(?:Bảng|Hình)\s+\d+-\d+\b")
+_LVS_PAGE_P_RE = re.compile(r"\bp\d{1,3}(?:[-–]\d{1,3})?(?:,\d{1,3})*\b")
+_LVS_PAGE_TR_RE = re.compile(r"\btr\.\s*\d{1,3}(?:[-–]\d{1,3})?\b")
+_LVS_MULTI_SPACE_RE = re.compile(r"  +")
+
+
+def _strip_paren_with_marker_linear(text: str, markers: tuple[str, ...]) -> str:
+    """Bỏ cặp ngoặc đơn phẳng `(...)` chứa marker trong thời gian tuyến tính O(n) (chống ReDoS)."""
+    if "(" not in text or ")" not in text:
+        return text
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "(":
+            next_close = text.find(")", i + 1)
+            if next_close == -1:
+                out.append(text[i:])
+                break
+            next_open = text.find("(", i + 1)
+            if next_open != -1 and next_open < next_close:
+                out.append(text[i:next_open])
+                i = next_open
+                continue
+            seg = text[i + 1:next_close]
+            seg_low = seg.lower()
+            if any(m in seg_low for m in markers):
+                i = next_close + 1
+                continue
+            out.append(text[i:next_close + 1])
+            i = next_close + 1
+        else:
+            next_open = text.find("(", i)
+            if next_open == -1:
+                out.append(text[i:])
+                break
+            out.append(text[i:next_open])
+            i = next_open
+    return "".join(out)
+
+
 def _redact_modern_ngu_hanh_public(obj: object) -> object:
     """Ẩn trích dẫn/số trang tác giả hiện đại (Lê Văn Sửu) cho khách ẩn danh; giữ nguyên cổ văn PD."""
-    import re as _re
-
-    _MODERN_MARKERS = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
-    _INLINE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
-        ("Lê Văn Sửu phê phán việc gán ngũ hành làm công cụ định mệnh/chính trị", "không nên gán ngũ hành làm công cụ định mệnh hay chính trị"),
-        ("(lượng hóa của Lê Văn Sửu)", "(mô hình tọa độ nhiệt × ẩm)"),
-        ("Lưu ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu.", "Lưu ý: đây là giả thuyết tham khảo về ngữ âm và ngũ hành."),
-        ("Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, bảng TQ chỉ là quy ước. (tr. 198, Địa lý ngũ quyết)", "Cần lưu ý sự khác biệt quy ước giữa truyền thống Việt và Trung Hoa."),
-        ("Lê Văn Sửu p102-103: số thứ tự", "Quy tắc tham khảo: số thứ tự"),
-        ("Ngũ hành nền (Lê Văn Sửu — khớp cổ thư)", "Ngũ hành nền (khớp cổ thư)"),
-        (" (Lê Văn Sửu tr. 243–244)", ""),
-        (" (Lê Văn Sửu p73-74)", ""),
-        (" (Lê Văn Sửu p138-140)", ""),
-        (" (Lê Văn Sửu p127-130)", ""),
-        (" (Lê Văn Sửu p124-125)", ""),
-        (" (Lê Văn Sửu p122,133)", ""),
-        (" (Bảng 4-17→4-21)", ""),
-        (" (Bảng 4-6/4-8)", ""),
-    )
 
     def _clean_source_str(text: str) -> str:
         low = text.lower()
-        if not any(m in low for m in _MODERN_MARKERS):
+        if not any(m in low for m in _LVS_MODERN_MARKERS):
             return text
         if "châm cứu đại thành" in low:
             return "Dương Kế Châu — Châm cứu đại thành (in 1601) tr. 153"
@@ -184,24 +228,24 @@ def _redact_modern_ngu_hanh_public(obj: object) -> object:
 
     def _clean_text(text: str) -> str:
         out = text
-        for old, new in _INLINE_REPLACEMENTS:
+        for old, new in _LVS_INLINE_REPLACEMENTS:
             if old in out:
                 out = out.replace(old, new)
         low = out.lower()
-        if any(m in low for m in _MODERN_MARKERS):
-            out = _re.sub(r"\([^()]*lê văn sửu[^()]*\)", "", out, flags=_re.IGNORECASE)
-            out = _re.sub(r"lê văn sửu", "học thuật truyền thống", out, flags=_re.IGNORECASE)
-            out = _re.sub(r"\b(?:Bảng|Hình)\s+\d+-\d+\b", "", out)
-            out = _re.sub(r"\bp\d{1,3}(?:[-–]\d{1,3})?(?:,\d{1,3})*\b", "", out)
-            out = _re.sub(r"\btr\.\s*\d{1,3}(?:[-–]\d{1,3})?\b", "", out)
-            out = _re.sub(r"  +", " ", out).strip()
+        if any(m in low for m in _LVS_MODERN_MARKERS):
+            out = _strip_paren_with_marker_linear(out, _LVS_MODERN_MARKERS)
+            out = _LVS_NAME_RE.sub("học thuật truyền thống", out)
+            out = _LVS_FIG_TABLE_RE.sub("", out)
+            out = _LVS_PAGE_P_RE.sub("", out)
+            out = _LVS_PAGE_TR_RE.sub("", out)
+            out = _LVS_MULTI_SPACE_RE.sub(" ", out).strip()
         return out
 
     def _walk(node: object, key: str = "") -> object:
         if isinstance(node, dict):
             out = {}
             for k, v in node.items():
-                if k == "luan_diem_tac_gia" and isinstance(v, str) and "lê văn sửu" in v.lower():
+                if k == "luan_diem_tac_gia" and isinstance(v, str) and any(m in v.lower() for m in _LVS_MODERN_MARKERS):
                     out[k] = None
                 else:
                     out[k] = _walk(v, k)
