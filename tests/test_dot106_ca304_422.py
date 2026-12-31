@@ -38,7 +38,21 @@ def test_ca304_invalid_birth_or_tz_returns_422_without_traceback(route: str) -> 
         assert resp.json().get("detail") == "Ngày giờ sinh hoặc múi giờ không hợp lệ."
 
 
-def test_bat_tu_cast_requires_auth_401_without_credentials() -> None:
+def test_bat_tu_cast_requires_auth_401_and_returns_422_on_bad_input() -> None:
     client = TestClient(app, raise_server_exceptions=False)
     resp = client.post("/api/bat-tu/cast", json={"birth_datetime_local": "bad", "gender": "nam"})
     assert resp.status_code == 401, (resp.status_code, resp.text)
+
+    from api.service_auth import require_caller
+
+    app.dependency_overrides[require_caller] = lambda: {"caller": "test"}
+    try:
+        for payload in (
+            {"birth_datetime_local": "bad", "gender": "nam"},
+            {"birth_datetime_local": "1990-05-15T08:30", "timezone": "Invalid/Zone", "gender": "nam"},
+        ):
+            r422 = client.post("/api/bat-tu/cast", json=payload)
+            assert r422.status_code == 422, (payload, r422.status_code, r422.text)
+            assert r422.json().get("detail") == "Ngày giờ sinh hoặc múi giờ không hợp lệ."
+    finally:
+        app.dependency_overrides.pop(require_caller, None)
