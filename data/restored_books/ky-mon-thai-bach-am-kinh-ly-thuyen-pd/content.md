@@ -2,14 +2,14 @@
 
 # Thần Cơ Chế Địch Thái Bạch Âm Kinh — 10 Quyển 100 Thiên (Lý Thuyên · Triều Đường)
 
-**Nguyên tác:** *Thần Cơ Chế Địch Thái Bạch Âm Kinh* · **Soạn giả:** Lý Thuyên *(nhà lý luận quân sự & thuật số Trung Đường, Lời Tựa ghi Hà Đông Tiết Độ Sứ Đô Ngu Hầu; Tứ Khố Đề Yếu & Tập Tiên Truyện ghi Kinh Nam Tiết Độ Phó Sứ · Tiên Châu Thứ Sử)* · **Bản văn:** *10 Quyển (88 thiên đánh số liên tục ở Quyển 1–8 cùng 2 quyển Độn Giáp · Tạp Thức không đánh số thiên; mục lục Tứ Khố chép 100 thiên gồm phần tổng tựa & 2 thiên đầu hữu lục vô thư)* · **Thể loại:** Kỳ Môn Độn Giáp · Lục Nhâm Huyền Nữ Thức · Thiên Văn Phong Giác & Binh Pháp Cửu Cung
+**Nguyên tác:** *Thần Cơ Chế Địch Thái Bạch Âm Kinh* · **Soạn giả:** Lý Thuyên *(nhà lý luận quân sự & thuật số Trung Đường, Lời Tựa ghi Hà Đông Tiết Độ Sứ Đô Ngu Hầu; Tứ Khố Đề Yếu & Tập Tiên Truyện ghi Kinh Nam Tiết Độ Phó Sứ · Tiên Châu Thứ Sử)* · **Bản văn:** *Bản 10 Quyển 100 thiên (theo Biểu dâng sách của Lý Thuyên, gồm 88 thiên đánh số ở Q.1–8 + 2 quyển Độn Giáp · Tạp Thức; bản Tứ Khố Đề Yếu thu 8 quyển đến Tạp Chiếm, riêng Âm Kinh Tổng Tự & Thiên Địa Vô Âm Dương được chú hữu lục vô thư)* · **Thể loại:** Kỳ Môn Độn Giáp · Lục Nhâm Huyền Nữ Thức · Thiên Văn Phong Giác & Binh Pháp Cửu Cung
 
 ## Duyên Khởi Dâng Sớ & Tích «Tung Sơn Hổ Khẩu» Nối Hoàng Đế Âm Phù Kinh
 
 Mở đầu bản **Tựa** và **Biểu dâng Thái Bạch Âm Kinh** gửi lên Hoàng đế nhà Đường (với tước hiệu *Càn Nguyên Đại Thánh Quang Thiên Văn Vũ Hiếu Túc Hoàng Đế* — Đường Túc Tông), **Lý Thuyên** giải thích tên sách: **Thái Bạch (sao Kim)** làm Đại Tướng Quân chủ binh mã, **Âm** chủ sát phạt quyết đoán, bởi vậy hành binh tất phải lấy Thái Bạch Âm Kinh làm khuôn phép:
 
 - **Truyền thuyết Tung Sơn & Lê Sơn Lão Mẫu:** Lời chú kèm theo Tựa chép rằng thuở hàn vi làm thư sinh ở Thiếu Thất, Lý Thuyên thường du ngoạn danh sơn, đào sâu hang đá *Hổ Khẩu* ở **Tung Sơn** phát hiện quyển **Hoàng Đế Âm Phù Kinh**, rồi gặp **Lê Sơn Lão Mẫu** giảng giải thấu triệt huyền cơ mà soạn thành bộ sách này suốt **10 năm mài giũa**, khởi từ thiên *Thiên Vô Âm Dương* tới cuối là *Binh Gia Tâm Thuật* gồm 10 quyển.
-- **Nhận định của Sử Quan Khâm Định (Tứ Khố Đề Yếu):** Sử gia đời Thanh đối chiếu thấy tuy *Đường Thư* và *Tống Sử* chép 10 quyển (một số bản hợp thành 8 quyển) nhưng từ đầu *Thiên Vô Âm Dương* đến cuối *Tạp Chiếm / Độn Giáp / Tạp Thức* vẫn đầu đuôi hoàn chỉnh, đặc biệt **Đỗ Hữu** khi soạn *Thông Điển* đã trích nguyên hàng loạt thiên kỹ thuật thành chuẩn mực quân giới nhà Đường!
+- **Nhận định của Sử Quan Khâm Định (Tứ Khố Đề Yếu):** Sử gia đời Thanh đối chiếu thấy tuy *Biểu dâng sách* và *Đường Thư · Tống Sử* đều chép 10 quyển 100 thiên, còn bản *Tứ Khố* chép 8 quyển (đến *Tạp Chiếm*, riêng *Âm Kinh Tổng Tự* & *Thiên Địa Vô Âm Dương* ghi *hữu lục vô thư* và thiếu hai quyển cuối) nhưng các bản lưu truyền vẫn giữ đầu đuôi hoàn chỉnh, đặc biệt **Đỗ Hữu** khi soạn *Thông Điển* đã trích nguyên hàng loạt thiên kỹ thuật thành chuẩn mực quân giới nhà Đường!
 
 ## Bức Tranh Tổng Thể 10 Quyển — Tư Tưởng Duy Thực Trước Khi Vận Dụng Tam Thức
 
@@ -48,7 +48,7 @@ Mở đầu bản **Tựa** và **Biểu dâng Thái Bạch Âm Kinh** gửi lê
 
 **Quyển 2** chuyển từ triết lý sang **nhân sự học chiến lược và nghệ thuật cầm quân**, chứa bảng phân loại tài năng và tâm tính quân sự rất thực dụng:
 
-- **Thiên 11–15 (Thiện Sư · Quý Hòa · Miếu Thắng · Trầm Mưu · Tử Tốt):** Nhấn mạnh *thành tựu bậc Thiện Sư bất trận → Thiện Trận bất chiến → Thiện Chiến bất bại → Thiện Bại bất vong*; phân biệt **Thiên Tai** (lũ hạn mưa đá châu chấu), **Địa Ương** (núi lở sông cạn mất mùa), và **Nhân Thất** (thuế nặng sùng nịnh); tổng kết nguyên lý *lấy thực đánh hư, tâm tàng mưu sâu mà dấu hiện nhỏ, như nước ống trên mái nhà dốc xuống hay chẻ tre vài đốt sau tự tách rời*; tướng soái đồng cam cộng khổ *(không mang áo cầu khi rét, không cầm quạt khi nóng, đổ rượu xuống sông uống chung cùng sĩ tốt)*.
+- **Thiên 11–15 (Thiện Sư · Quý Hòa · Miếu Thắng · Trầm Mưu · Tử Tốt):** Nhấn mạnh *thành tựu bậc Thiện Sư bất trận → Thiện Trận bất chiến → Thiện Chiến bất bại → Thiện Bại bất vong*; phân biệt **Thiên Tai** (lũ hạn mưa đá châu chấu), **Địa Ương** (núi lở sông cạn mất mùa), và **Nhân Thất** (thuế nặng sùng nịnh); tổng kết nguyên lý *lấy thực đánh hư, tâm tàng mưu sâu mà dấu hiện nhỏ*; tướng soái đồng cam cộng khổ *(không mang áo cầu khi rét, không cầm quạt khi nóng, đổ rượu xuống sông uống chung cùng sĩ tốt)*.
 - **Thiên 16 (Tuyển Sĩ) — 10 Hạng Tài Năng Quân Trung (Xếp Theo Thưởng Hạng Trên / Trung / Dưới):**
 
 | Tên Hạng Sĩ Tài | Năng Lực Đặc Thù & Chỉ Tiêu Tuyển Chọn | Bậc Thưởng & Nhiệm Vụ Giao Phó |
@@ -64,7 +64,7 @@ Mở đầu bản **Tựa** và **Biểu dâng Thái Bạch Âm Kinh** gửi lê
 | **9. Cự Lực Chi Sĩ** | Vác nặng **630 cân** đi 50 bước *(hạng nhì 240 cân)* | **Thượng/Thứ thưởng** · Phá thành cứng |
 | **10. Kỹ Thuật Chi Sĩ** | **Bộ Ngũ Hành, vận Tam Thức**, luận thiên đạo Âm Dương | **Hạ thưởng** · Dùng đúng thời điểm cần thiết |
 
-- **Thiên 17–24 (Lệ Sĩ · Hình Thưởng · Địa Thế · Binh Hình · Tác Chiến · Công Thủ · Hành Nhân · Giám Tài):** Mô tả nghi thức khao thưởng **3 bậc công lao** *(Thượng công · Thứ công · Hạ công)* trước cửa trung quân; giữ công bằng *thưởng chung thì sinh tranh công, phạt một răn ngàn*; liệt kê **9 Địa** của Tôn Tử, **5 chiến trường** (*bình địa · bán tế thủy · sơn cốc · vây thành nhiều lương đánh/ít lương vây*), **3 quân thủ thành** (*trai tráng · nữ tráng · già yếu tách riêng*); trọng bảo mật **Hành Nhân** (*cào sạch bản nháp, đốt sạch bản thảo*), và phép **Giám Tài Thiên 24**: phân biệt **Anh (Trí)** với **Hùng (Lực)**, **5 hạng thiên lệch** (*nhu nhược · cương mãnh · trinh lương · thanh giới · thâm trầm*) và **8 tính người** (*Nhân · Nghĩa · Trung · Tín · Trí · Dũng · Tham · Ngu*)!
+- **Thiên 17–24 (Lệ Sĩ · Hình Thưởng · Địa Thế · Binh Hình · Tác Chiến · Công Thủ · Hành Nhân · Giám Tài):** Mô tả nghi thức khao thưởng **3 bậc công lao** *(Thượng công · Thứ công · Hạ công)* trước cửa trung quân; giữ công bằng *thưởng chung thì sinh tranh công, phạt một răn ngàn*; liệt kê **9 Địa** của Tôn Tử, **5 chiến trường** (*bình địa · bán tế thủy · sơn cốc · vây thành nhiều lương đánh/ít lương vây* — cùng phép *Tác Chiến Thiên 21* ví thế đánh như *nước ống trên mái nhà dốc xuống* hay *chẻ tre vài đốt sau tự tách rời*), **3 quân thủ thành** (*trai tráng · nữ tráng · già yếu tách riêng*); trọng bảo mật **Hành Nhân** (*cào sạch bản nháp, đốt sạch bản thảo*), và phép **Giám Tài Thiên 24**: phân biệt **Anh (Trí)** với **Hùng (Lực)**, **5 hạng thiên lệch** (*nhu nhược · cương mãnh · trinh lương · thanh giới · thâm trầm*) và **8 tính người** (*Nhân · Nghĩa · Trung · Tín · Trí · Dũng · Tham · Ngu*)!
 
 ---
 
@@ -124,7 +124,7 @@ Từ **Quyển 8** trở đi là **kho tàng thuật số thực thụ** của *
 
 - **Thiên 82–87 (Nhật · Nguyệt · Ngũ Tinh · Lưu Khách Yêu Tinh):**
 - **Nhật Chiếm (Thiên 82) & Nguyệt Chiếm (Thiên 83):** Giải mã các hiện tượng *Nhị · Bão (đội quầng ôm = thắng) · Bối (cong ra ngoài = phản nghịch) · Quyết (chỉa nhánh chữ Sơn = bại) · Quán Đới Anh · Bạch Túc* và **Trăng ôm sao (Ngũ Tinh vào quầng trăng sáng chủ Khách thắng, tối chủ Chủ thắng)**.
-- **Ngũ Tinh (Thiên 84):** Bản thể *Tuế Mộc Xanh · Huỳnh Hoặc Hỏa Đỏ · Trấn Thổ Vàng · Thái Bạch Kim Trắng · Thìn Thủy Đen*; phân tích cực sâu **Thái Bạch** (*xuất Cao đánh sâu thắng, xuất Hạ đánh nông thắng, Bạch giác là Văn/Chủ hòa, Xích giác là Võ/Chủ đánh*) và **Thìn Tinh bọc Thái Bạch** với câu chốt **«Kỳ Gian Khả Dung Kiếm»** *(giữa Kim và Thủy đút vừa lưỡi kiếm: tiểu chiến Khách thắng!)*.
+- **Ngũ Tinh (Thiên 84):** Bản thể *Tuế Mộc Xanh · Huỳnh Hoặc Hỏa Đỏ · Trấn Thổ Vàng · Thái Bạch Kim Trắng · Thìn Thủy Đen*; phân tích cực sâu **Thái Bạch** (*xuất Cao đánh sâu thắng, xuất Hạ đánh nông thắng; Bạch giác có nét Văn là có thể đánh — khả chiến, Xích giác có nét Võ thì chớ giao chiến — bất khả dữ chiến; phần góc màu bên dưới ghi Xích giác ứng binh chiến, Bạch giác ứng quân khởi hay quốc tang, Hắc giác mới là bãi binh*) và **Thìn Tinh bọc Thái Bạch** với câu chốt **«Kỳ Gian Khả Dung Kiếm»** *(giữa Kim và Thủy đút vừa lưỡi kiếm: tiểu chiến Khách thắng!)*.
 - **Lưu Tinh · Khách Tinh · Yêu Tinh (Thiên 85–87):** Phân biệt **Lưu (từ trên xuống) · Phi (từ dưới lên) · Bôn (lớn)**, sao *Thiên Nhạn* làm sứ giả tướng quân, cùng các yêu tinh *Đốn Ngoan · Đại Hoạt · Uổng Thỉ · Thiên Cẩu*.
 - **Thiên 88 (Vân Khí 7 Lớp · Phân Dã 12 Thứ · Phong Giác Ngũ Âm & Điểu Tình):**
 - **Vọng Khí 7 Lớp Thực Chiến:** *Mãnh Tướng Khí* (rồng hổ lồng sát khí, đầu nhọn gốc to như nhà lầu), *Thắng Quân Khí* (cột lửa bụi vàng, gà chọi, lật thuyền), *Bại Quân Khí* (gan ngựa, tro tàn, đứt quãng **1 tuyệt 1 bại**, *Ngõa Giải*, *Thiên Cẩu Thực Huyết*), *Thành Lũy Khí*, *Phục Binh Khí* (cỏ 1 thước = bộ binh, vài thước xoắn = kỵ binh), *Bạo Binh Khí* (Thiên Câu · Xi Vưu Kỳ), *Chiến Trận & Âm Mưu Khí* (Mông 10 ngày trời âm u gió loạn = bề tôi mưu vua; ngày nắng đêm âm = tôi mưu vua, ngày âm đêm nắng = vua mưu tôi!), *Tứ Di Khí*, và cự ly **1.500 → 100 dặm** (*trên 100 người đều có khí; gặp gió mưa lớn 3–7 ngày thì tự tan*).
@@ -152,9 +152,9 @@ Từ **Quyển 8** trở đi là **kho tàng thuật số thực thụ** của *
 | **4 · Tốn** | **Thiên Phụ** *(Mộc · Đại Cát)* | **Đỗ Môn** | **Giáp Ngọ = Lục Tân** | **Trực Phù** gia lên **Thời Can** *(10 giờ đổi 1 lần)* |
 | **5 · Trung** | **Thiên Cầm** *(Thổ · Đại Cát)* | — | — | **Trực Sử** gia lên **Cung** *(10 giờ đổi 1 lần)* |
 | **6 · Càn** | **Thiên Tâm** *(Kim · Đại Cát)* | **Khai Môn** | **Giáp Thìn = Lục Nhâm** | **Phục Ngâm** *(Tý gia Tý)* / **Phản Ngâm** *(Tý gia Ngọ)* |
-| **7 · Đoài** | **Thiên Trụ** *(Kim/Thổ · Tiểu Hung)* | **Kinh Môn** | **Giáp Dần = Lục Quý** | **Thiên Độn** *(Sinh/Khai + Bính)* |
-| **8 · Cấn** | **Thiên Nhậm** *(Thổ · Tiểu Cát)* | **Sinh Môn** | — | **Địa Độn** *(Khai/Hưu + Ất)* |
-| **9 · Ly** | **Thiên Anh** *(Hỏa · Tiểu Hung/Cát tùy vượng)* | **Cảnh Môn** | — | **Nhân Độn** *(Hưu + Đinh hợp Thái Âm)* |
+| **7 · Đoài** | **Thiên Trụ** *(Kim/Thổ · Tiểu Hung)* | **Kinh Môn** | **Giáp Dần = Lục Quý** | **Thiên Độn** *(Q.9 chính văn: Sinh + Lục Ất; thuyết hậu kỳ: Sinh + Bính)* |
+| **8 · Cấn** | **Thiên Nhậm** *(Thổ · Tiểu Cát)* | **Sinh Môn** | — | **Địa Độn** *(Q.9 chính văn: Khai + Lục Bính; thuyết hậu kỳ: Khai + Ất)* |
+| **9 · Ly** | **Thiên Anh** *(Hỏa · Tiểu Hung/Cát tùy vượng)* | **Cảnh Môn** | — | **Nhân Độn** *(Q.9 chính văn: Hưu + Lục Đinh · hợp Thái Âm)* |
 
 ---
 
