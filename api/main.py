@@ -2105,10 +2105,10 @@ class GieoDuyenProfileRequest(BaseModel):
 
 
 class CompatibleYearsRequest(BaseModel):
-    birth_year: int
+    birth_year: int = Field(ge=1800, le=2200)
     gender: Optional[str] = None
-    span: int = 10
-    top: int = 6
+    span: int = Field(default=10, ge=1, le=100)
+    top: int = Field(default=6, ge=1, le=50)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -2117,9 +2117,9 @@ class MarriageYearsRequest(BaseModel):
     birth_datetime_local: str
     gender: str = "nam"
     timezone: str = "Asia/Ho_Chi_Minh"
-    from_year: Optional[int] = None
-    count: int = 3
-    scan: int = 6
+    from_year: Optional[int] = Field(default=None, ge=1800, le=2200)
+    count: int = Field(default=3, ge=1, le=50)
+    scan: int = Field(default=6, ge=1, le=120)
 
     _norm_gender = field_validator("gender", mode="before")(normalize_gender_nfc)
 
@@ -5903,7 +5903,10 @@ def yi_wiki_glossary_tuvi_full() -> dict:
         for item in filter_public_concepts(raw_rows):
             vi = item["canonical_vi"]
             aliases = item["aliases"]
-            entry = {"note": item["short_note"], "zh": item["canonical_zh"], "aliases": []}
+            note = str(item["short_note"] or "")
+            if "Source:" in note or "TVDSTT" in note:
+                note = note.replace("Source:", "Nguồn:").replace("TVDSTT", "Tử Vi Đẩu Số Toàn Thư")
+            entry = {"note": note, "zh": item["canonical_zh"], "aliases": []}
             if aliases:
                 try:
                     import json as _j
