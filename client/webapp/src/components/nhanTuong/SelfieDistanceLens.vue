@@ -158,7 +158,7 @@ const activePoint = computed(() => {
           <polyline :points="curvePoints" class="sdl-polyline" />
           <circle :cx="activePoint.x" :cy="activePoint.y" r="4.2" class="sdl-dot" :class="{ 'is-warn': isDistorted }" />
           <text x="18" y="85" class="sdl-axis-txt">30 cm</text>
-          <text x="115" y="85" class="sdl-axis-txt">115 cm</text>
+          <text x="120" y="85" text-anchor="middle" class="sdl-axis-txt">115 cm</text>
           <text x="196" y="85" class="sdl-axis-txt">200 cm</text>
           <text x="22" y="13" class="sdl-axis-txt">+30%</text>
         </svg>
