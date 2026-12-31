@@ -1,0 +1,21 @@
+{
+  "book_id": "mai-hoa-dich-so-quyen-3-doan-chiem-tong-quyet-pd",
+  "title_vi": "Mai Hoa Dịch Số Quyển Ba — Đoán Chiêm Tổng Quyết & Thập Ứng",
+  "title_orig": "梅花易數·卷三·斷占總訣篇",
+  "author": "Thiệu Khang Tiết (đề danh · Bắc Tống)",
+  "year": "Bắc Tống",
+  "school": "mai_hoa",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8/%E5%8D%B7%E4%B8%89",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 46494
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "phong-thuy-thoi-quan-thien-phat-vi-luan-pd",
+  "title_vi": "Thôi Quan Thiên (Lại Văn Tuấn) & Phát Vi Luận (Thái Nguyên Định)",
+  "title_orig": "催官篇·發微論（欽定四庫全書本）",
+  "author": "Lại Văn Tuấn · Thái Nguyên Định (Tống)",
+  "year": "Tống",
+  "school": "phong_thuy",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "source_of_record": "https://zh.wikisource.org/wiki/%E5%82%AC%E5%AE%98%E7%AF%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "extractor": "lop_chu",
+  "pages": 10,
+  "total_pages": 10,
+  "total_chunks_source": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 50679
+}
