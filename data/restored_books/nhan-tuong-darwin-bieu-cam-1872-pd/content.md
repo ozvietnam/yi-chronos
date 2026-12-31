@@ -115,7 +115,7 @@
 ## Chương 7 · Cau mày suy tư & sự khiêm tốn khoa học
 - **Nguyên đề:** `Chapter IX · Reflection, Frowning & Honest Method` · **Nguồn đối chiếu:** https://www.gutenberg.org/ebooks/1227
 
-> Men of all races frown when they are in any way perplexed in thought, as I infer from the answers which I have received to my queries; but I framed them badly, confounding absorbed meditation with perplexed reflection. Nevertheless, it is clear that the Australians, Malays, Hindoos, and Kafirs of South Africa frown, when they are puzzled.
+> Men of all races frown when they are in any way perplexed in thought, as I infer from the answers which I have received to my queries; but I framed them badly, confounding absorbed meditation with perplexed reflecti
 
 **Dẫn đọc & Dịch ý tiếng Việt:** Nét cau mày không hề đồng nghĩa với tức giận: con người ở mọi nền văn hóa đều nhíu mày khi đang **tập trung gỡ một câu hỏi khó**. Đáng quý hơn, ngay giữa sách, Darwin công khai thừa nhận mình *đã đặt câu hỏi khảo sát chưa chuẩn* — một tấm gương sáng của tư duy thực chứng khi biết tự nhận sai số.
 

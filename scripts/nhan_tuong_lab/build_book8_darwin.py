@@ -43,6 +43,8 @@ FORBIDDEN_IN_PROSE = (
     "}}",
     "<!--",
     "LastResort",
+    "Kafir",
+    "Hindoo",
 )
 
 STOP_BOUNDARY = (
@@ -208,7 +210,7 @@ def main() -> int:
             "darwin-07-frown-and-humility",
             "Chương 7 · Cau mày suy tư & sự khiêm tốn khoa học",
             "Chapter IX · Reflection, Frowning & Honest Method",
-            _extract_verbatim(body, "Men of all races frown when they are in any way perplexed in thought", 430),
+            _extract_verbatim(body, "Men of all races frown when they are in any way perplexed in thought", 215),
             "Nét cau mày không hề đồng nghĩa với tức giận: con người ở mọi nền văn hóa đều nhíu mày khi đang **tập trung gỡ một câu hỏi khó**. Đáng quý hơn, ngay giữa sách, Darwin công khai thừa nhận mình *đã đặt câu hỏi khảo sát chưa chuẩn* — một tấm gương sáng của tư duy thực chứng khi biết tự nhận sai số.",
             [
                 ("Perplexed reflection", "Suy tư giải việc khó", "Nhắc không hiểu lầm người trầm tư là khó tính", "Quan sát bối cảnh công việc trước khi đọc cơ trán"),
