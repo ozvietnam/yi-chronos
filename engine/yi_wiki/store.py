@@ -473,6 +473,10 @@ def _strip_trailing_engine_clause_linear(text: str) -> str:
     return "".join(out_lines)
 
 
+_CONCEPT_QUYEN_RE = re.compile(r"\bQ\.\s*([1-9]\d?)\b")
+_CONCEPT_PAGE_P_RE = re.compile(r"(^|[\s(])p([1-9]\d{0,3}(?:[-–][1-9]\d{0,3})?)(?=[)\s.,;]|$)")
+
+
 def _normalize_public_concept_text(raw: str) -> str:
     """Việt hóa thuật ngữ dev/Markdown thô trong ghi chú khái niệm theo O(n), giữ nguyên nghĩa học thuật."""
     s = raw
@@ -505,6 +509,17 @@ def _normalize_public_concept_text(raw: str) -> str:
     if any(tok in low for tok in _CONCEPT_JARGON_TRIGGERS):
         for pat, rep_lo, rep_hi in _CONCEPT_JARGON_REPLACEMENTS:
             s = pat.sub(lambda m, lo=rep_lo, hi=rep_hi: hi if m.group(0)[0].isupper() else lo, s)
+    if "source:" in low:
+        s = s.replace("Source:", "Nguồn:")
+    if "tvdstt" in low:
+        s = s.replace("TVDSTT", "Tử Vi Đẩu Số Toàn Thư")
+    if "combination" in low:
+        s = s.replace("tùy combination.", "tùy tổ hợp sao.")
+    if "Nguồn:" in s:
+        head, sep, tail = s.partition("Nguồn:")
+        tail = _CONCEPT_QUYEN_RE.sub(r"Quyển \1", tail)
+        tail = _CONCEPT_PAGE_P_RE.sub(r"\1tr. \2", tail)
+        s = head + sep + tail
     return s
 
 

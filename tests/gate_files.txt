@@ -325,4 +325,5 @@ tests/test_yi_narrative.py
 tests/test_yi_publishing_books_store.py
 tests/test_yi_publishing_jobs.py
 tests/test_yi_publishing_plan_generator.py
+tests/test_yichronos_328.py
 tests/test_yolo_e2e.py
