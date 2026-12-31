@@ -324,7 +324,7 @@ const sk = computed(() => data.value?.suc_khoe_sau);
     <template v-if="dongYData">
       <header class="hp-dy-header">
         <h3>☯ Đông Y Chuyên Sâu</h3>
-        <p>📚 Nguồn: <em>"Chữa bệnh theo Chu Dịch"</em> (Lý Ngọc Sơn + Lý Kiện Dân) + Hoàng Đế Nội Kinh</p>
+        <p>📚 Hệ quy chiếu: Tượng Số Bát Quái cổ truyền &amp; Hoàng Đế Nội Kinh (tham khảo dưỡng sinh, không thay thế khám chữa bệnh)</p>
       </header>
 
       <!-- 1. Tạng phủ chẩn đoán -->

@@ -1,4 +1,5 @@
 import { MUI_CHUNG, muiCua } from "./dongHo.js";
+import { loiDeHieu } from "./loiDeHieu.js";
 
 /**
  * VITE_API_BASE = origin backend, KHÔNG thêm /api (path request đã có /api/...).
@@ -116,13 +117,18 @@ async function request(path, options = {}) {
   }
   const text = await response.text();
   if (!response.ok) {
-    let detail = text;
+    let parsedDetail = null;
     try {
-      detail = JSON.stringify(JSON.parse(text));
+      const body = text ? JSON.parse(text) : null;
+      if (body && typeof body === "object") {
+        parsedDetail = typeof body.detail === "string"
+          ? body.detail
+          : (typeof body.message === "string" ? body.message : null);
+      }
     } catch {
       /* plain text body */
     }
-    const err = new Error(`HTTP ${response.status}: ${detail}`);
+    const err = new Error(loiDeHieu(response.status, parsedDetail));
     err.status = response.status;
     throw err;
   }
@@ -130,7 +136,7 @@ async function request(path, options = {}) {
   try {
     return JSON.parse(text);
   } catch {
-    throw new Error(`Phản hồi không phải JSON: ${text.slice(0, 200)}`);
+    throw new Error("Phản hồi từ máy chủ chưa hợp lệ. Xin thử lại sau ít phút.");
   }
 }
 

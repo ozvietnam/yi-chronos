@@ -3,6 +3,22 @@ import { ref, computed, onMounted, watch } from "vue";
 import { activePerson, personLabel } from "../stores/userDataStore.js";
 import ActivePersonBar from "./ActivePersonBar.vue";
 import { kemMui, muiCua } from "../lib/dongHo.js";
+import { loiDeHieu } from "../lib/loiDeHieu.js";
+
+function _hcError(e) {
+  if (e?.status) return loiDeHieu(e.status, e.message);
+  const msg = String(e?.message || e || "");
+  if (e?.name === "AbortError" || /failed to fetch|networkerror|load failed/i.test(msg)) {
+    return loiDeHieu(0);
+  }
+  return msg || loiDeHieu(0);
+}
+
+function _throwHttp(status, detail) {
+  const err = new Error(loiDeHieu(status, detail));
+  err.status = status;
+  throw err;
+}
 
 // ── Thời cuộc Nguyên-Hội-Vận-Thế ─────────────────────────────────────────
 const nowYear = new Date().getFullYear();
@@ -70,7 +86,7 @@ async function locate() {
   try {
     const r = await fetch(`/api/hoang-cuc/the-cuc?year=${year.value}&atoms=true`);
     const d = await r.json();
-    if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi định vị");
+    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail);
     viTri.value = d.vi_tri;
     namQue.value = d.nam_que || null;
     atoms.value = d.atoms_lien_quan || [];
@@ -81,7 +97,7 @@ async function locate() {
       if (tl.ok && td.status === "ok") lifeMarks.value = td.marks || [];
     }
   } catch (e) {
-    errViTri.value = String(e.message || e);
+    errViTri.value = _hcError(e);
     viTri.value = null;
   } finally {
     loadingViTri.value = false;
@@ -106,10 +122,10 @@ async function traSo() {
   try {
     const r = await fetch(`/api/thiet-ban/verse/${tbSeq.value}`);
     const d = await r.json();
-    if (!r.ok) throw new Error(d.detail || "Không tìm thấy");
+    if (!r.ok) _throwHttp(r.status, d.detail || "Không tìm thấy");
     tbVerse.value = d.verse;
   } catch (e) {
-    tbErr.value = String(e.message || e);
+    tbErr.value = _hcError(e);
     tbVerse.value = null;
   } finally {
     loadingTb.value = false;
@@ -124,11 +140,11 @@ async function timKiem() {
   try {
     const r = await fetch(`/api/thiet-ban/search?q=${encodeURIComponent(tbQuery.value)}`);
     const d = await r.json();
-    if (!r.ok) throw new Error(d.detail || "Lỗi tìm kiếm");
+    if (!r.ok) _throwHttp(r.status, d.detail || "Lỗi tìm kiếm");
     tbResults.value = d.results || [];
     tbMode.value = d.mode;
   } catch (e) {
-    tbErr.value = String(e.message || e);
+    tbErr.value = _hcError(e);
   } finally {
     loadingTb.value = false;
   }
@@ -158,10 +174,10 @@ async function lapSo() {
       body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, gender: tbGender.value, max_age: tbMaxAge.value })),
     });
     const d = await r.json();
-    if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi lập số");
+    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail || "Lỗi lập số");
     tbLap.value = d;
   } catch (e) {
-    tbLapErr.value = String(e.message || e);
+    tbLapErr.value = _hcError(e);
   } finally {
     tbLapLoading.value = false;
   }
@@ -194,7 +210,7 @@ async function daPhep() {
       fetch("/api/thiet-ban/luc-hao-can-chi", optG).then((r) => r.json()),
     ]);
     tbMulti.value = { quai_trung: qt, nguyen_hoi: nh, gia_tac: gt, truoc_sau: ts, tien_hau: tht, nhat_chu: nc, thap_nhi: tn, tien_hau_so: tts, luc_hao: lh };
-  } catch (e) { tbLapErr.value = String(e.message || e); }
+  } catch (e) { tbLapErr.value = _hcError(e); }
   finally { tbMultiLoading.value = false; }
 }
 
@@ -210,9 +226,9 @@ async function kaoKhac() {
       })),
     });
     const d = await r.json();
-    if (!r.ok || d.status !== "ok") throw new Error(d.detail || "Lỗi khảo khắc");
+    if (!r.ok || d.status !== "ok") _throwHttp(r.status, d.detail || "Lỗi khảo khắc");
     tbKaoKhac.value = d;
-  } catch (e) { tbLapErr.value = String(e.message || e); }
+  } catch (e) { tbLapErr.value = _hcError(e); }
   finally { tbMultiLoading.value = false; }
 }
 
@@ -234,7 +250,7 @@ async function vanNien() {
         body: JSON.stringify(kemMui({ birth_datetime_local: tbBirth.value, from_age: tbLuuNienAge.value, to_age: tbLuuNienAge.value + 9 })) }).then((r) => r.json()),
     ]);
     tbVanNien.value = { dai_van: dv, luu_nien: ln };
-  } catch (e) { tbLapErr.value = String(e.message || e); }
+  } catch (e) { tbLapErr.value = _hcError(e); }
   finally { tbMultiLoading.value = false; }
 }
 
@@ -260,10 +276,10 @@ async function dichDieuVan() {
       credentials: "include", body: JSON.stringify({ items }),
     });
     const d = await r.json();
-    if (!r.ok) { tbDichErr.value = d.detail || `Lỗi ${r.status}`; return; }
+    if (!r.ok) { tbDichErr.value = loiDeHieu(r.status, d.detail); return; }
     tbDich.value = { ...tbDich.value, ...(d.luan || {}) };
     if (d.error) tbDichErr.value = d.error;          // provider lỗi → báo rõ, không im lặng
-  } catch (e) { tbDichErr.value = String(e.message || e); }
+  } catch (e) { tbDichErr.value = _hcError(e); }
   finally { tbDichLoading.value = false; }
 }
 

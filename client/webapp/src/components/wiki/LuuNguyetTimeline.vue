@@ -12,6 +12,7 @@ import HexagramSvg from "./diagrams/HexagramSvg.vue";
 import { useActivePersonBirth } from "../../stores/useActivePersonBirth.js";
 import ActivePersonBar from "../ActivePersonBar.vue";
 import { kemMui } from "../../lib/dongHo.js";
+import { loiDeHieu } from "../../lib/loiDeHieu.js";
 
 // Birth datetime — user nhập, không hardcode founder (privacy 2026-05-27).
 const birthSolar = ref("");
@@ -57,12 +58,14 @@ async function loadTimeline() {
       })),
     });
     if (!r.ok) {
-      const t = await r.text();
-      throw new Error(`HTTP ${r.status}: ${t}`);
+      const body = await r.json().catch(() => ({}));
+      const err = new Error(loiDeHieu(r.status, body?.detail));
+      err.status = r.status;
+      throw err;
     }
     data.value = await r.json();
   } catch (e) {
-    error.value = String(e.message || e);
+    error.value = e?.status ? e.message : loiDeHieu(0);
   } finally {
     loading.value = false;
   }
