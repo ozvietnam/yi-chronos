@@ -407,7 +407,7 @@ app.include_router(trang_hoi_tu_router)
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path as _Path
-_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi"))
+_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", str(_Path(__file__).resolve().parents[1])))
 _FIGURES_ROOT = _YI_ROOT / "data" / "yi_restored"
 if _FIGURES_ROOT.exists():
     app.mount("/figures", StaticFiles(directory=str(_FIGURES_ROOT)), name="figures")
@@ -6917,7 +6917,7 @@ from fastapi.responses import FileResponse
 
 # Project root — overrideable via env for tests (YI_PROJECT_ROOT)
 PUBLISHING_PROJECT_ROOT = Path(
-    os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi")
+    os.environ.get("YI_PROJECT_ROOT", str(Path(__file__).resolve().parents[1]))
 )
 
 MINERU_OUTPUT_ROOT = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing_mineru"
@@ -8319,8 +8319,9 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
             cover_custom=False,
             page_count=page_count,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_finalize_book rejected invalid book metadata for book_id=%s", req.book_id)
+        raise HTTPException(status_code=400, detail="Invalid book metadata")
 
     return {"status": "ok", "book": book}
 
@@ -8404,8 +8405,9 @@ def yi_publishing_update_book_metadata(book_id: str, req: UpdateBookRequest, req
 
     try:
         updated = store.update_book(book_id, **fields)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_update_book_metadata rejected invalid fields")
+        raise HTTPException(status_code=400, detail="Invalid book update fields")
     return {"status": "ok", "book": updated}
 
 
@@ -8472,10 +8474,12 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
-    output_dir = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding" / book_id
+    output_dir = _safe_child_path(PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding", book_id)
+    if output_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
 
     jobs_store = get_default_store()
     try:
@@ -8486,10 +8490,11 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
             n_sample_pages=req.n_sample_pages,
             skip_thumbnails=req.skip_thumbnails,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_onboard conflict")
+        raise HTTPException(status_code=409, detail="Onboarding job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
@@ -8568,8 +8573,8 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
     jobs_store = get_default_store()
     try:
@@ -8583,10 +8588,11 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
             workers=req.workers,
             formula_enable=req.formula_enable,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_submit_ocr conflict")
+        raise HTTPException(status_code=409, detail="OCR job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
