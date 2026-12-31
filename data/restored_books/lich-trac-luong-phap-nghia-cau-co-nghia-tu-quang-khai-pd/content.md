@@ -67,7 +67,7 @@ Sức mạnh đặc biệt của 15 đề này nằm ở **tính liên thông**:
 
 Bước sang **Câu Cổ Nghĩa** (**6.359 chữ Hán**, **428 dòng**), Từ Quang Khải chuyển trọng tâm từ dụng cụ ngoài trời về **thuần lý thuyết hình học tam giác vuông** (*tam biên trực giác hình*):
 - **Định nghĩa gốc (dòng 8–10):** Cạnh đáy gọi là **Câu**, đường thẳng đứng trên đáy gọi là **Cổ**, cạnh đối diện góc vuông gọi là **Huyền**. Tổng diện tích hai hình vuông dựng trên *Câu* và *Cổ* luôn bằng diện tích hình vuông dựng trên *Huyền* — vì vậy *câu 3, cổ 4 thì huyền ắt bằng 5*. Ngay tại dòng 10 và dòng 11, tác giả ghi chú chuẩn theo lối *Tây học*: dẫn thẳng **Kỷ Hà Nguyên Bản quyển 1, tiết 47** (*chính là định lý Pythagoras*).
-- **Chê thẳng điểm hạn chế của lối cũ:** Từ Quang Khải viết không hề né tránh (dòng 16–17): *các phép câu cổ tự cầu nhau cho tới nội tiếp hình vuông (*dung phương*), nội tiếp hình tròn (*dung viên*), tổng hiệu (*hòa – giác*) trong sách Cửu Chương cũ tuy có nói PHÉP nhưng không nói NGHĨA*, lời lẽ rườm rà khó nắm gốc. Nhiệm vụ của *Câu Cổ Nghĩa* là **viết lại toàn bộ 15 bài toán cốt lõi kèm hình vẽ chứng minh rõ ràng**.
+- **Chê thẳng điểm hạn chế của lối cũ:** Từ Quang Khải viết không hề né tránh (dòng 16–17): *các phép câu cổ tự cầu nhau cho tới nội tiếp hình vuông, nội tiếp hình tròn, tổng hiệu trong sách Cửu Chương cũ tuy có nói PHÉP nhưng không nói NGHĨA* (tức *dung phương*, *dung viên* và *hòa – giác*), lời lẽ rườm rà khó nắm gốc. Nhiệm vụ của *Câu Cổ Nghĩa* là **viết lại toàn bộ 15 bài toán cốt lõi kèm hình vẽ chứng minh rõ ràng**.
 
 ---
 
@@ -130,7 +130,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ trắc địa – hình h�
 <!-- page 10 -->
 # Bản đồ trọn bộ Trắc Lượng Pháp Nghĩa và Câu Cổ Nghĩa (15.530 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các (sau khi loại dòng điều hướng, thanh tiêu đề và bản quyền cuối trang), tổng cộng **15.530 chữ** (**985 dòng** đã lọc):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các (sau khi loại dòng điều hướng, thanh tiêu đề và bản quyền cuối trang; lưu ý bộ lọc giữ lại ~18 chữ khung nhãn đầu trang nguồn trên *Trắc Lượng Pháp Nghĩa* và *Câu Cổ Nghĩa*), tổng cộng **15.530 chữ** (**985 dòng** đã lọc):
 
 | Phần văn bản | Số chữ Hán | Số dòng | Nội dung nguyên bản theo Tứ Khố |
 | --- | --- | --- | --- |
