@@ -124,7 +124,7 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 21 ấn phẩm PDF công cộng (~15,7 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 26 ấn phẩm PDF công cộng (~19,8 MB) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/nhan-tuong-*.pdf
@@ -141,6 +141,9 @@ data/published/*
 !data/published/chieu-dom-nhap-cot-q4-v1.0.pdf
 !data/published/so-tay-phep-an-tu-vi-v1.0.pdf
 !data/published/toan-thu-q4-phu-thi-v1.0.pdf
+!data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf
+!data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf
+!data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf
 
 # Backup / temp
 *.bak
