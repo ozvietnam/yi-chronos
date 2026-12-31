@@ -3,7 +3,7 @@
 # Thiên Nguyên Phát Vi — 5 Quyển · 25 Thiên (Bào Vân Long & Bào Ninh)
 
 **Nguyên tác:** *Thiên Nguyên Phát Vi* (5 quyển · 25 thiên · 384 điều) — Văn Uyên Các Tứ Khố Toàn Thư · Tử Bộ · Thuật Số Loại Nhất · Toán Học Chi Thuộc (Tập 806).
-**Tác giả & Người biện chính:** Bào Vân Long (tự Cảnh Tường, hiệu Lỗ Trai, ẩn cư đất Tử Dương — Hoàng Sơn, Hấp Huyện; theo *Đề Yếu* đậu hương cống tiến sĩ thời Tống — bản khắc in ghi *Cảnh Hựu* nhưng đối chiếu năm sinh hơn Phương Hồi 1 tuổi và mốc 71 tuổi lúc Phương Hồi viết tựa ứng cuối Nam Tống, sang triều Nguyên không ra làm quan, dạy học thanh bần); cùng tộc nhân đời Minh sơ là **Bào Ninh** căn cứ học thuyết Triệu Phảng (Đông Sơn) biên soạn hơn một trăm điều *Biện Chính*, thêm thiên *Thiên Mục Danh Nghĩa* và tập *Vấn Đáp Tiết Yếu* xếp đầu sách.
+**Tác giả & Người biện chính:** Bào Vân Long (tự Cảnh Tường, hiệu Lỗ Trai, ẩn cư đất Tử Dương — Hoàng Sơn, Hấp Huyện; theo *Tứ Khố Đề Yếu* đậu hương cống tiến sĩ niên hiệu *Cảnh Hựu*, còn bản tựa Đới Nguyên Biểu ghi đỗ năm *Bảo Hựu Mậu Ngọ* [1258], hơn Phương Hồi 1 tuổi và 66 tuổi vào năm Chí Nguyên Tân Mão [1291], sang triều Nguyên không ra làm quan, dạy học thanh bần); cùng tộc nhân đời Minh sơ là **Bào Ninh** căn cứ học thuyết Triệu Phảng (Đông Sơn) biên soạn hơn một trăm điều *Biện Chính*, thêm thiên *Thiên Mục Danh Nghĩa* và tập *Vấn Đáp Tiết Yếu* xếp đầu sách.
 **Văn hiến truyền bản:** Sách khắc in lần đầu vào niên hiệu Nguyên Trinh thời Nguyên bởi Trịnh Chiêu Tổ (Học phó đề cử Quảng Tây, biệt hiệu Kính Trai — bạn đồng hương tài trợ san khắc), kèm tự của Phương Hồi (Hư Cốc), tự của Đới Biểu Nguyên (Đới Nguyên Biểu) và tựa của chính Bào Vân Long đề ngày Đông Chí năm Canh Dần (1290), cộng lời bạt của Tào Kính năm Bính Thân (1296). Tứ Khố Toàn Thư kiểm duyệt hoàn tất tháng 2 năm Càn Long 42 (1777) bởi Kỷ Quân, Lục Tích Hùng và Tôn Sĩ Nghị.
 
 ## Kiến Trúc Số Kinh Dịch: 25 Thiên · 384 Điều
@@ -25,13 +25,13 @@ Bào Vân Long thiết kế toàn bộ kết cấu sách mô phỏng trực ti�
 
 <!-- page 2 -->
 
-# Các Loại Đồ Đầu Sách — Mười Hai Biểu Đồ Tiên Thiên & Phương – Viên
+# Các Loại Đồ Đầu Sách — Hệ Thống Đồ Thuyết Tiên Thiên & Phương – Viên
 
 Ngay trước chính văn, phần *Các Loại Đồ* tổng hợp hệ thống biểu đồ hình học của Tống Dịch (kết hợp lời giải của Thiệu Ung, Chu Hy và Vân Phong Hồ Bỉnh Văn) làm chìa khóa đọc năm quyển phía sau.
 
 ## Bốn Quy Luật Hình Học Trong Tiên Thiên Đồ Và Phương Đồ
 
-- **Mật độ giao hào trong 64 quẻ Viên Đồ:** Vì có tám gốc đơn quái, các cặp quẻ không cách quẻ nào giao nhau có **7** cặp ở hai bên (như Càn giao Đoài); cách 1 quẻ có **6** cặp; cách 2 quẻ có **5**; cách 3 quẻ có **4**; cách 4 quẻ có **3**; cách 5 quẻ có **2**; và cách 6 quẻ chỉ có **1** cặp xa nhất (*Càn với Khôn*). Hai góc Tây Bắc và Đông Nam giao biến dày đặc nhất (*Âm Dương gặp nhau — gốc lấy số trong Hoàng Cực Kinh Thế*), còn Tây Nam và Đông Bắc không trực tiếp giao nhau.
+- **Mật độ giao biến trong 64 quẻ Phương Đồ:** Vì có tám gốc đơn quái, trên 64 quẻ **Phương Đồ** các cặp quẻ không cách quẻ nào giao nhau có **7** cặp ở hai bên (như Càn giao Đoài); cách 1 quẻ có **6** cặp; cách 2 quẻ có **5**; cách 3 quẻ có **4**; cách 4 quẻ có **3**; cách 5 quẻ có **2**; và cách 6 quẻ chỉ có **1** cặp xa nhất (*Càn với Khôn*). Hai góc Tây Bắc (Càn) và Đông Nam (Khôn) giao biến dày đặc nhất (*Âm Dương gặp nhau — gốc lấy số trong Hoàng Cực Kinh Thế*), còn Tây Nam và Đông Bắc không trực tiếp giao nhau.
 - **Phương Đồ tự trung khởi — Quy luật 4 · 12 · 20 · 28:** Bốn quẻ ở lõi trung tâm là bốn Chấn và bốn Tốn (*Lôi Phong tương bạc*); bao quanh vòng ngoài lớp 2 gồm **12 quẻ** Khảm — Ly (*Thủy Hỏa bất tương xạ*); vòng lớp 3 gồm **20 quẻ** Cấn — Đoài (*Sơn Trạch thông khí*); vòng ngoài cùng gồm **28 quẻ** Càn — Khôn (*Thiên Địa định vị*). Bốn lớp tăng đều bước **8** (4, 12, 20, 28) phản chiếu nhịp *Cách bát tương sinh*.
 - **Nhịp tiến bất đối xứng của 12 Nguyệt Quái Khí:** Hồ Vân Phong chỉ ra vì sao từ **Phục (1 Dương)** lên **Lâm (2 Dương)** phải đi qua **16 quẻ** (vì vướng Ly và Khảm vốn chia nhỏ thế Dương), trong khi từ **Lâm (2 Dương)** lên **Càn (6 Dương)** chỉ đi qua một dải tổng cộng cũng vừa bằng **16 quẻ** (8 + 4 + 2 + 1 = 15 bước chuyển tới quẻ Càn): Âm sinh trong Dương thì chậm, Dương tụ thành khối thì tiến cực nhanh.
 - **Chuyển từ Tiên Thiên Đối Đãi sang Hậu Thiên Lưu Hành:** Theo Thiệu Ung và Chu Hy, Tiên Thiên đặt *Càn Nam – Khôn Bắc* (giao thành Thái) và *Ly Đông – Khảm Tây* (giao thành Ký Tế); khi chuyển sang Văn Vương Hậu Thiên, Càn lùi về Tây Bắc, Khôn lùi về Tây Nam nhường Trường Nam **Chấn** cầm quyền phương Đông và Trường Nữ **Tốn** thay mẹ ở Đông Nam.
@@ -46,8 +46,8 @@ Năm thiên của Quyển Một đặt nền móng siêu hình cho toàn bộ h�
 
 ## Ba Thiên Đầu: Đạo Thể (Thái Cực) Và Nhịp Hai Chiều (Động Tĩnh · Tĩnh Động)
 
-- **Thiên 1 — Thái Cực (Đạo Thể):** Mở đầu bằng tuyên ngôn nổi tiếng (*Xung Mạc vô thanh vô xú chi trung hữu cá chí cực chi lý*) — Thái Cực không phải khí vật mơ hồ mà là **Lý chí cực** nằm giữa cái trống lặng, làm then cửa cho Trời Đất (*như cánh cửa có ngõng, như áo có khuy*) và làm gốc rễ cho muôn vật (*vật vật nhất Thái Cực, vạn lý thống thể*). Bào Ninh hiệu đính gắt những câu văn thô mộc đời trước ví Thái Cực như cưỡi ngựa hay đánh đồng Vô Cực với chữ Dịch của Thái Tiết Trai.
-- **Thiên 2 — Động Tĩnh (Đạo Dụng tự Nguyên khởi):** Khẳng định *Động — Tĩnh* là **Khí** cưỡi trên **Lý** (*Thái Cực*), Trời Đất chỉ có hai đầu mối Động và Tĩnh xoay vòng bất tận; một Động một Tĩnh ứng với *Đã phát* và *Chưa phát* của Tâm tính.
+- **Thiên 1 — Thái Cực (Đạo Thể):** Mở đầu bằng tuyên ngôn nổi tiếng (*Xung Mạc vô thanh vô xú chi trung hữu cá chí cực chi lý*) — Thái Cực không phải khí vật mơ hồ mà là **Lý chí cực** nằm giữa cái trống lặng, làm then cửa cho Trời Đất (*như cánh cửa có ngõng, như áo có khuy*) và làm gốc rễ cho muôn vật (*vật vật nhất Thái Cực, vạn lý thống thể*). Bào Ninh hiệu đính gắt những câu văn đời trước đánh đồng chữ *Dịch* với *Thái Cực* hay coi *Thái Cực* xuất phát từ Dịch (*như lời Từ Kiệt [Tiết Trai]*).
+- **Thiên 2 — Động Tĩnh (Đạo Dụng tự Nguyên khởi):** Khẳng định *Động — Tĩnh* là **Khí** cưỡi trên **Lý** (*Thái Cực*), Trời Đất chỉ có hai đầu mối Động và Tĩnh xoay vòng bất tận; một Động một Tĩnh ứng với *Đã phát* và *Chưa phát* của Tâm tính. Tại đây, Bào Ninh xóa 15 chữ tóm tắt chưa tròn ý của Bào Vân Long để **khôi phục và giữ nguyên vẹn 27 chữ Chu Tử Ngữ** ví Thái Cực như người và Động Tĩnh như ngựa (*Thái Cực do nhân, Động Tĩnh do mã; ngựa để chở người, người để cưỡi ngựa*).
 - **Thiên 3 — Tĩnh Động (Dụng bản ư Thể, tự Trinh khởi):** Đối lập có chủ ý với Thiên 2: người thường hễ động thì trôi tuột mất gốc tĩnh (*lưu ư động nhi vô tĩnh*), hễ tĩnh thì chìm lịm mất cơ động; duy bậc Thánh Nhân giữ **Chủ Tĩnh lập Nhân Cực**, trong Động vẫn giữ Lý Tĩnh (*hành chi trung, xử chi chính*) để chế ngự dục vọng.
 
 ## Hai Thiên Cuối Quyển 1: Biện Phương & Huyền Hỗn
@@ -74,10 +74,10 @@ Bào Vân Long chấp nhận thẳng hệ thống Tứ Tượng của Thiệu Un
 
 | Ngôi Tượng | Ứng trên Trời (4 Tượng) | Ứng dưới Đất (4 Thể) | Phép biến & Ký hiệu Dịch | Vai trò chuyển thành Ngũ Hành |
 | :--- | :--- | :--- | :--- | :--- |
-| **Thái Dương** | **Mặt Trời (Nhật)** | **Lửa (Hỏa)** | **9** (Lão Dương — Càn đứng tượng Nhật) | Gốc phát sáng nóng sinh Hậu Thiên |
-| **Thái Âm** | **Mặt Trăng (Nguyệt)** | **Nước (Thủy)** | **6** (Lão Âm — Khôn đứng tượng Nguyệt) | Thủy Hỏa tụ thành sinh động |
-| **Thiếu Dương** | **Ngôi Sao (Tinh)** | **Đất (Thổ)** | **7** (Thiếu Dương) | Thổ sinh Mộc tạo chất bề mặt |
-| **Thiếu Âm** | **Thìn Thứ (Thìn)** | **Đá (Thạch)** | **8** (Thiếu Âm) | Kim xuất từ Đá (Thạch) hoàn tất Ngũ Hành |
+| **Thái Dương** | **Mặt Trời (Nhật)** | **Lửa (Hỏa)** | **9** (Lão Dương — Càn ở Nam ứng Nhật, Cấn ở Tây Bắc ứng Hỏa) | Lửa với Mặt Trời cùng một thể Tiên Thiên |
+| **Thái Âm** | **Mặt Trăng (Nguyệt)** | **Nước (Thủy)** | **6** (Lão Âm — Đoài ở Đông Nam ứng Nguyệt, Khôn ở Bắc ứng Thủy) | Nước với Mặt Trăng cùng một thể Tiên Thiên |
+| **Thiếu Dương** | **Ngôi Sao (Tinh)** | **Đá (Thạch)** | **7** (Thiếu Dương — Ly ở Đông ứng Tinh, Tốn ở Tây Nam ứng Thạch) | Sao rơi hóa đá cùng một thể; sinh chất Kim |
+| **Thiếu Âm** | **Thìn Thứ (Thìn)** | **Đất (Thổ)** | **8** (Thiếu Âm — Chấn ở Đông Bắc ứng Thìn, Khảm ở Tây ứng Thổ) | Trời rộng là Thìn, Đất rộng là Thổ cùng một thể; sinh Mộc |
 
 Thiệu Bá Ôn giải thích sự khác biệt giữa hai bộ kinh: *Hoàng Cực Kinh Thế* dùng **Thủy – Hỏa – Thổ – Thạch** là **Bản Thể Tiên Thiên**, còn *Hồng Phạm* dùng **Thủy – Hỏa – Mộc – Kim – Thổ** là **Trí Dụng Hậu Thiên** (vì Kim mọc trong Đá, Mộc mọc từ Đất).
 
@@ -91,7 +91,7 @@ Quyển Ba tập trung trọn vẹn vào **Thiên Văn Lịch Toán Học Cổ �
 
 ## Thiếu Dương (Thiên 11), Thiếu Âm (Thiên 12) & Thiên Xu (Thiên 13)
 
-- **Thiên 11 — Thiếu Dương (Tinh tú & Ba sắc tinh kinh):** Dẫn *Linh Hiến* của Trương Hành: toàn bầu trời có **124** cung tinh sáng thường trực, **320** tên tinh cung, **2.500** ngôi sao lớn và **11.520** vi tinh (*trùng khớp với số sách vạn vật*). Thống kê hệ tinh bàn ba phái cổ: **Thạch Thân (màu đỏ)**, **Cam Đức (màu đen)**, **Vu Hàm (màu vàng)** gồm tổng cộng **383 danh tinh · 783 ngôi sao**, quy gọn về **Ngũ Tinh + 28 Tú + Bắc Đẩu** (5 × 7 = 35 danh hiệu).
+- **Thiên 11 — Thiếu Dương (Tinh tú & Ba sắc tinh kinh):** Dẫn *Linh Hiến* của Trương Hành: toàn bầu trời có **124** cung tinh sáng thường trực, **320** tên tinh cung, **2.500** ngôi sao lớn và **11.520** vi tinh (*trùng khớp với số sách vạn vật*). Thống kê hệ tinh bàn ba phái cổ: **Thạch Thân (màu đỏ)**, **Cam Đức (màu đen)**, **Vu Hàm (màu vàng)** gồm tổng cộng **383 danh tinh · 783 ngôi sao** trong 3 nhà, quy gọn hệ thống quan sát về **28 Tú bốn phương + 7 sao Bắc Đẩu = 35 danh hiệu** gắn cùng **Ngũ Tinh** hành đạo trên trời.
 - **Thiên 12 — Thiếu Âm (12 Thìn Thứ và 28 Tú):** Dẫn lời Bá Hà trong *Tả Truyện* giải thích **Thìn** là chỗ Mặt Trời — Mặt Trăng gặp nhau (*12 Thìn mỗi Thìn hơn 30 độ, cộng 365 độ lẻ*). Vì **28 Tú xoay theo Trời (Tả Toàn)** còn **7 Diệu (Nhật Nguyệt Ngũ Tinh) đi ngược Trời (Hữu Chuyển)**, Mặt Trời đi 1 năm đủ vòng, Mặt Trăng đi 1 tháng đủ vòng, tạo thành 12 lần hội tụ trong một năm.
 - **Thiên 13 — Thiên Xu (Bắc Thần và Đẩu Tiêu):** Phân biệt **Bắc Thần** (ngôi trung tâm bất động làm gốc Khí — nhưng Bào Ninh bổ chính lời Mã Dung: *Thái Cực là Lý vô phương sở, không thể đánh đồng với sao Bắc Thần hữu hình*) và **Đẩu Tiêu (cán sao Bắc Đẩu)** xoay bốn hướng định bốn mùa. Bắc Đẩu có **7 sao (số Lẻ Dương)** đối xứng Nam Đẩu có **6 sao (số Chẵn Âm)**.
 
@@ -110,12 +110,12 @@ Quyển Bốn là điểm hội tụ tinh hoa kỹ thuật của toàn bộ bộ
 
 ## Quái Khí (Thiên 16) & Doanh Súc (Thiên 17)
 
-- **Quái Khí — Toán học 6 Ngày 7 Phần:** Trình bày chi tiết phép của Mạnh Hỷ — Tiêu Duyên Thọ — Kinh Phòng: bỏ **4 Chính Quái** (*Khảm · Ly · Chấn · Đoài* làm *Phương Bá Giám Tư*, mỗi hào giữ **15 ngày** tổng 24 hào ứng 24 Tiết Khí), còn lại **60 quẻ** chia cho 365 + 1/4 ngày. Quy ước **1 ngày = 80 phân**: 60 quẻ mỗi quẻ giữ **6 ngày** (= 360 ngày); phần dư **5 ngày 1/4** đổi thành 5 × 80 + 20 = 420 phân, đem 420 phân ÷ 60 quẻ = 7 phân sang mỗi quẻ đúng **6 ngày 7 phần**! Nêu phản biện của Vương Chiêu Tố thời Tống bác việc *Khôn hết ở tháng 10 nên Dương tuyệt*, chỉ ra *Quái Khí khởi Trung Phu* vì quẻ **Cách** đứng số **49** (*Đại Diễn*) và quẻ **Tiết** đứng số **60** (*Chu Thiên*), nên Trung Phu thuộc tiết khí tháng 11 Đông Chí làm mốc Giáp Tý.
-- **Doanh Súc — Trí Nhuận & Tranh Luận Tả – Hữu:** Một năm Mặt Trời thừa **6 ngày** (*Khí Doanh*: 5 ngày 1/4 làm chẵn), Mặt Trăng thiếu **6 ngày** (*Sóc Hư*: 6 tháng thiếu 29 ngày) sang cộng dư **12 ngày/năm** tạo thành **Tháng Nhuận**. Trong *Hoàng Cực*, 360 lặp qua 6 tầng Dương (1 Nguyên = 360 Vận, 1 Hội = 360 Thế, 1 Vận = 360 Năm, 1 Thế = 360 Tháng, 1 Năm = 360 Ngày, 1 Tháng = 360 Thìn). Đưa hai thuyết vận hành thiên văn đặt cạnh nhau: **Nho gia** (*Thiệu Ung, Trương Tải, Chu Hy*: Trời và Nhật Nguyệt cùng xoay **Tả**, nhưng Nhật tụt lại 1 độ/ngày so với Trời) với **Lịch gia** (*Nhật Nguyệt đi nghịch sang Hữu*).
+- **Quái Khí — Toán học 6 Ngày 7 Phần:** Trình bày chi tiết phép của Mạnh Hỷ — Tiêu Duyên Thọ — Kinh Phòng: bỏ **4 Chính Quái** (*Khảm · Ly · Chấn · Đoài* làm *Phương Bá Giám Tư*, mỗi hào giữ **15 ngày** tổng 24 hào ứng 24 Tiết Khí), còn lại **60 quẻ** chia cho 365 + 1/4 ngày. Quy ước **1 ngày = 80 phân**: 60 quẻ mỗi quẻ giữ **6 ngày** (= 360 ngày); phần dư **5 ngày 1/4** đổi thành 5 × 80 + 20 = 420 phân, đem 420 phân ÷ 60 quẻ = 7 phân cho mỗi quẻ, thành đúng **6 ngày 7 phần**! Nêu tranh luận của **Vương Chiêu Tố** thời Tống (*nghi ngờ phép 6 ngày 7 phần vì thấy tháng 10 thuần Khôn còn cách Đông Chí tới 15 ngày*), được Hồ Đán và Chu Tử Phát phản biện bảo vệ phép tính nhuận số thực tế; kế đó dẫn riêng lời **Sử thị** nêu *Cách* đứng số **49** (*Đại Diễn*) và *Tiết* đứng số **60** (*Chu Thiên*), cho rằng *nói quẻ khởi Trung Phu là sai* mà thực chất Trung Phu vốn khởi từ Giáp Tý tháng 11 Đông Chí làm tiết đầu năm tiếp theo.
+- **Doanh Súc — Trí Nhuận & Tranh Luận Tả – Hữu:** Một năm Mặt Trời thừa **6 ngày** (*Khí Doanh*: 5 ngày 1/4 làm chẵn), Mặt Trăng thiếu **6 ngày** (*Sóc Hư*: 6 tháng thiếu 29 ngày) cộng dồn thành dư khoảng **12 ngày/năm** để đặt **Tháng Nhuận**. Trong *Hoàng Cực*, 360 lặp qua 6 tầng Dương (1 Nguyên = 360 Vận, 1 Hội = 360 Thế, 1 Vận = 360 Năm, 1 Thế = 360 Tháng, 1 Năm = 360 Ngày, 1 Tháng = 360 Thìn). Đưa hai thuyết vận hành thiên văn đặt cạnh nhau: **Nho gia** (*Thiệu Ung, Trương Tải, Chu Hy*: Trời và Nhật Nguyệt cùng xoay **Tả**, nhưng Nhật tụt lại 1 độ/ngày so với Trời) với **Lịch gia** (*Nhật Nguyệt đi nghịch chiều Hữu Chuyển*).
 
 ## Tượng Số (Thiên 18), Tiên Hậu (Thiên 19) & Tả Hữu (Thiên 20)
 
-- **Tượng Số (Thiên 18):** Phê phán Vương Bật và Chung Hội học Lão Trang bỏ sạch Tượng Số từ Tần–Hán (Thương Cù sang Đinh Khoan sang Mạnh Hỷ sang Kinh Phòng sang Nhất Hạnh), đồng thời Bào Ninh chỉnh câu chữ Bào Vân Long: *chữ hỗn luân chưa phân phải gọi là Thái Nhất chứ không gọi Thái Cực*.
+- **Tượng Số (Thiên 18):** Phê phán Vương Bật và Chung Hội học Lão Trang bỏ sạch Tượng Số từ Tần–Hán (mạch truyền qua Thương Cù, Đinh Khoan, Mạnh Hỷ, Kinh Phòng tới Tăng Nhất Hạnh), đồng thời Bào Ninh chỉnh câu chữ Bào Vân Long: *chữ hỗn luân chưa phân phải gọi là Thái Nhất chứ không gọi Thái Cực*.
 - **Tiên Hậu (Thiên 19) & Tả Hữu (Thiên 20):** Tiên Thiên là *Vị phát / Mở vật* (Tứ Tượng **Thủy Hỏa Thổ Thạch**), Hậu Thiên là *Đã phát / Thành vật* (Ngũ Hành **Mộc Hỏa Thổ Kim Thủy**); phán định trước Nghiêu là Tiên Thiên, sau Nghiêu là Hậu Thiên (13 quẻ chế khí từ **Ly** tới **Quải**). Riêng thiên *Tả Hữu* đối sánh **Tuế Tinh (Sao Mộc)** thuộc Dương đi **Hữu (12 Thứ)** trên Trời và **Thái Tuế** thuộc Âm đi **Tả (12 Thìn Tý đến Hợi)** dưới Đất thành **1 Kỷ = 12 năm**, kèm dẫn *Hà Đồ Quát Địa Tượng*: Trời Tả động từ **Khiên Ngưu**, Đất Hữu động từ **Tất**, mỗi vế cách đúng **182,5 độ**.
 
 ---
@@ -138,7 +138,7 @@ Bào Vân Long mở đầu Thiên 21 bằng phát hiện toán học sắc sảo
 ## Dương Phục (Thiên 22) & Số Nguyên (Thiên 23)
 
 - **Dương Phục — Biện giải Thất Nhật Lai Phục:** Bác bỏ cách chú *tuyệt diệt dương khí* của Khổng Dĩnh Đạt và thuyết *mỗi ngày đi 1 tú trong 7 xá* của Vương Thù (vì 1 tháng đi 1 xá, 7 xá là 7 tháng chứ sao đổi ngày thành tháng), Bào Vân Long thống nhất hai cách hiểu chuẩn: **(1)** từ **Cấu (tháng 5, 1 Âm)** qua Độn, Bĩ, Quán, Bác, **Khôn (tháng 10, 6 Âm)** đến **Phục (tháng 11, 1 Dương trở lại)** gồm đúng **7 biến = 7 tháng** (tính theo ngày để biểu dương sự trở lại của khí Dương); **(2)** hoặc đối chiếu quẻ *Khôn* tháng 10 giữ 6 ngày 7 phần trong phép Quái Khí. Tổng hợp ba lập trường: *Chu Đôn Di & Vương Bật* xét Phục tại Tĩnh (*Lợi Trinh*), *Trình Y Xuyên* xét tại đầu Động (*Động chi đoan*), còn *Thiệu Ung* xét ở chỗ giao giữa Động và Tĩnh.
-- **Số Nguyên — Phổ hệ Toán học Dịch & Phép Lũy 24 Vạch:** Dựng cây phả hệ thời gian chính xác: Phục Hy vẽ quẻ theo Hà Đồ sang hơn 700 năm sau Đại Vũ được Lạc Thư sang hơn 1.100 năm sau Cơ Tử viết *Hồng Phạm* sang hơn 570 năm sau Khổng Tử sinh năm Canh Tuất đời Chu Linh Vương (thọ 70 tuổi mới hệ Dịch giảng số 55) sang hơn 1.500 năm sau *Hoàng Cực Kinh Thế* ra đời. Giải thích tiến trình từ *Tam Quái sang Bát Quái (8) sang 64 Quẻ (6 vạch) sang 4.096 Quẻ (12 vạch: 64 × 64) sang 16.777.216 Quẻ (24 vạch: 2^24)*!
+- **Số Nguyên — Phổ hệ Toán học Dịch & Phép Lũy 24 Vạch:** Dựng cây phả hệ thời gian chính xác: Phục Hy vẽ quẻ theo Hà Đồ, hơn 700 năm sau Đại Vũ được Lạc Thư, hơn 1.100 năm sau Cơ Tử viết *Hồng Phạm*, hơn 570 năm sau Khổng Tử sinh năm Canh Tuất đời Chu Linh Vương (thọ 70 tuổi mới hệ Dịch giảng số 55), và hơn 1.500 năm sau *Hoàng Cực Kinh Thế* ra đời. Giải thích tiến trình lũy biến *từ Bát Quái (8) lên 64 Quẻ (6 vạch), lên 4.096 Quẻ (12 vạch: 64 × 64), tới 16.777.216 Quẻ (24 vạch: 2^24)*!
 
 ## Quỷ Thần (Thiên 24) & Biến Hóa (Thiên 25)
 
@@ -174,13 +174,13 @@ Dù *Tứ Khố Đề Yếu* nhận xét bộ sách thỉnh thoảng trích dẫ
 | Mạng công thức / Hệ đếm | Con số chuẩn xác trong sách | Nguyên lý dẫn xuất & Ứng dụng |
 | :--- | :--- | :--- |
 | **Cấu trúc sách Bào Vân Long** | **5 Quyển · 25 Thiên · 384 Điều** | 25 = 1+3+5+7+9 (Thiên số); 384 = 64 × 6 hào Chu Dịch |
-| **Mạng tinh bàn Tam Gia (Q.3)** | **383 Tinh Danh · 783 Ngôi · 11.520 Vi Tinh** | Tổng hợp hệ **Cam Đức (Đen) · Thạch Thân (Đỏ) · Vu Hàm (Vàng)** cộng 28 Tú |
+| **Mạng tinh bàn Tam Gia (Q.3)** | **383 Tinh Danh · 783 Ngôi (Tam Gia)** · *11.520 Vi Tinh (Linh Hiến)* | Tách rạch ròi tinh bàn **Cam Đức · Thạch Thân · Vu Hàm** (3 màu) với thống kê vi tinh Trương Hành |
 | **Chu kỳ Hoàng Cực (Q.3)** | **1 Nguyên = 12 Hội = 360 Vận = 4.320 Thế = 129.600 Năm** | Ánh xạ từ 1 năm = 12 tháng = 360 ngày = 4.320 Thìn (1 Thế = 30 năm) |
 | **Biến số Phương Đồ (Đầu sách)** | **4 · 12 · 20 · 28** (tổng 64 quẻ) | Vòng trong Chấn–Tốn (4), lớp 2 Khảm–Ly (12), lớp 3 Cấn–Đoài (20), lớp ngoài Càn–Khôn (28) |
 | **Công thức Quái Khí (Q.4)** | **6 Ngày 7 Phần** (1 ngày = 80 phân) | 60 quẻ × 6 ngày = 360 ngày; phần dư 5,25 ngày × 80 = 420 phân; 420 ÷ 60 = 7 phân |
 | **Doanh Súc – Trí Nhuận (Q.4)** | **Khí Doanh 6 + Sóc Hư 6 = 12 ngày/năm** | Làm tròn từ 5 ngày 1/4 dư dương lịch + 6 tháng thiếu âm lịch thành tháng nhuận |
 | **Cơ sở Nhị Trung (Q.5)** | **55 − 5 = 50** (Đại Diễn) · **55 − 6 = 49** (Kỳ Dụng) | Lấy 5 làm Dương Trung, 6 làm Âm Trung trên tổng số Thiên Địa 55 |
-| **Chuỗi Lũy Quẻ Số Nguyên (Q.5)** | **8 sang 64 sang 4.096 (12 vạch) sang 16.777.216 (24 vạch)** | Mở rộng phép nhân đôi 8 × 8 = 64, 64 × 64 = 4.096, 2^24 = 16.777.216 quẻ |
+| **Chuỗi Lũy Quẻ Số Nguyên (Q.5)** | **8 → 64 → 4.096 (12 vạch) → 16.777.216 (24 vạch)** | Mở rộng phép nhân đôi 8 × 8 = 64, 64 × 64 = 4.096, 2^24 = 16.777.216 quẻ |
 
 ---
 
@@ -199,7 +199,7 @@ Bảng từ điển chuẩn hóa toàn bộ khái niệm nền tảng thuộc d�
 | **Tứ Thể Tiên Thiên** | *Thủy · Hỏa · Thổ · Thạch* | Bốn vật chất gốc ứng với *Nhật Nguyệt Tinh Thìn* trong *Hoàng Cực Kinh Thế* | Phân biệt với *Mộc Kim Thủy Hỏa Thổ* là Ngũ Hành trí dụng Hậu Thiên |
 | **Tam Gia Tinh Bàn** | *Thạch · Cam · Vu Hàm* | Ba hệ bản đồ tinh tú cổ phân biệt bằng ba sắc Đỏ (Thạch) – Đen (Cam) – Vàng (Vu Hàm) | Gồm 383 danh tinh · 783 ngôi sao, quy hết về Ngũ Hành |
 | **Thiên Xu Bắc Thần** | *Thiên Xu · Bắc Thần* | Ngôi sao giữa Bắc Cực đứng yên xoay cán *Đẩu Tiêu* lập bốn mùa | Phản biện: không gán Bắc Thần hữu hình bằng đồng nhất với *Thái Cực Lý* |
-| **Lục Nhật Thất Phân** | *Quái Khí lục nhật thất phân* | Phép chia 365,25 ngày cho 60 quẻ sau khi trừ 4 Chính Quái (mỗi quẻ 6 ngày 7/80) | Kết hợp Quẻ *Cách (49)* và *Tiết (60)* giải thích *Quải khởi Trung Phu* |
+| **Lục Nhật Thất Phân** | *Quái Khí lục nhật thất phân* | Phép chia 365,25 ngày cho 60 quẻ sau khi trừ 4 Chính Quái (mỗi quẻ 6 ngày 7/80) | Kết hợp trích dẫn Sử thị về *Cách (49)* · *Tiết (60)* và lý giải *Quái khởi Trung Phu* |
 | **Khí Doanh Sóc Hư** | *Doanh Súc · Trí Nhuận* | Chênh lệch +6 ngày của dương lịch và −6 ngày của âm lịch mỗi năm | Cộng dồn thành 12 ngày/năm tạo căn cứ lập tháng nhuận |
 | **Tả Toàn Hữu Chuyển** | *Tả Toàn · Hữu Chuyển* | Tranh luận chuyển động Trời, Mặt Trời, Mặt Trăng và cặp *Tuế Tinh – Thái Tuế* | Tuế Tinh đi Hữu 12 Thứ; Thái Tuế đi Tả 12 Thìn tạo 1 Kỷ 12 năm |
 | **Nhị Trung 55−5 / 55−6** | *Nhị Trung (Thiên Ngũ Địa Lục)* | Dùng Dương Trung 5 rút từ 55 ra **50** (*Đại Diễn*); dùng Âm Trung 6 ra **49** (*Kỳ Dụng*) | Công thức số học độc bản giải mã hai số chuẩn của Kinh Dịch |

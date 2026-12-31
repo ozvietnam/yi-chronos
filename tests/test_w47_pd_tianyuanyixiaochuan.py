@@ -166,7 +166,14 @@ def test_w47_domain_accuracy_and_scholarly_notes() -> None:
         "Bào Ninh",
         "25 Thiên",
         "384",
-        "4, 12, 20, 28",
+        "Phương Đồ",
+        "4 · 12 · 20 · 28",
+        "Chu Tử Ngữ",
+        "Đoài ở Đông Nam ứng Nguyệt",
+        "Tinh, Tốn ở Tây Nam ứng Thạch",
+        "Thìn, Khảm ở Tây ứng Thổ",
+        "Sử thị",
+        "Quái khởi Trung Phu",
         "129.600",
         "6 ngày 7 phần",
         "Khiên Ngưu 1 độ",
@@ -176,6 +183,8 @@ def test_w47_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in ty, f"Missing marker in TianYuan: {req}"
+    for bad in ("Khôn đứng tượng Nguyệt", "Mười Hai Biểu Đồ", "Tam Quái", "Quải khởi Trung Phu", "7 phân sang"):
+        assert bad not in ty, f"Found W47 V1 regression in TianYuan: {bad}"
 
     xc = (_ROOT / "data" / "restored_books" / "kinh-dich-dich-tieu-truyen-tham-cai-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -184,14 +193,38 @@ def test_w47_domain_accuracy_and_scholarly_notes() -> None:
         "Dịch Tiểu Truyện",
         "Thẩm Cai",
         "Thẩm Thừa Tướng",
+        "Gia Vương",
+        "rước Chu Tương Vương",
+        "số nét vạch của đơn quái",
         "4.096",
         "Phủ Ngưỡng",
         "18 biến",
         "Quán chi Bĩ",
         "Đại Hữu chi Khuê",
+        "biến **Càn**",
+        "biến **Vô Vọng**",
+        "biến **Ly**",
+        "Quẻ Di",
+        "biến **Đại Quá**",
+        "chi Kiển",
+        "chớ đậy nắp",
+        "họp chợ **giữa trưa**",
         "Khôn Thổ",
         "Đồn Ngư",
         "Nguyễn Tịch",
         "Từ Điển 4 Cột",
     ):
         assert req in xc, f"Missing marker in YiXiaoChuan: {req}"
+    for bad in (
+        "khoa Vương Gia",
+        "Tần Bá nạp Tấn Văn Công",
+        "9 biến nội + 9 biến ngoại",
+        "Hào Tam Cửu của Vô Vọng",
+        "chiến Đại Tráng",
+        "biến **Đại Tráng**",
+        "xạ phụ chi Cấn",
+        "lập chợ ban chiều",
+        "rụng hoa vợ",
+        "*6/4*",
+    ):
+        assert bad not in xc, f"Found W47 V1 regression in YiXiaoChuan: {bad}"

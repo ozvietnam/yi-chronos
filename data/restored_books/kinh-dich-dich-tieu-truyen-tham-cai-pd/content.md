@@ -3,7 +3,7 @@
 # Dịch Tiểu Truyện — 6 Quyển Biện Chính Thể & Biến Thể (Thẩm Cai)
 
 **Nguyên tác:** *Dịch Tiểu Truyện* (6 quyển · 64 quẻ hoàn chỉnh) — Văn Uyên Các Tứ Khố Toàn Thư · Kinh Bộ · Dịch Loại (Tập 10).
-**Tác giả:** Thẩm Cai (tự Thủ Ước, có sách chép là Nguyên Ước; người Ngô Hưng — Triết Giang; đậu Tiến sĩ khoa Vương Gia; làm quan tới chức **Tả Bộc Xạ kiêm Tu Quốc Sử** đời Tống Cao Tông niên hiệu Thiệu Hưng, nên người đời Tống tôn gọi bộ sách là *Thẩm Thừa Tướng Dịch Truyện*).
+**Tác giả:** Thẩm Cai (tự Thủ Ước, có sách chép là Nguyên Ước; người Ngô Hưng — Triết Giang; đậu Tiến sĩ khoa **Gia Vương** bảng; làm quan tới chức **Tả Bộc Xạ kiêm Tu Quốc Sử** đời Tống Cao Tông niên hiệu Thiệu Hưng, nên người đời Tống tôn gọi bộ sách là *Thẩm Thừa Tướng Dịch Truyện*).
 **Bối cảnh truyền thế & đánh giá của Tứ Khố:** Thẩm Cai dâng sách lên triều đình Nam Tống, được Vua Cao Tông ban sắc chiếu khen ngợi đặc biệt đối với các bài *Luận* đặt cuối mỗi quẻ. Dù *Lâm Chí* viết *Dịch Bỉ Truyện* chê Thẩm Cai quá câu nệ vào lối bói biến của *Tả Truyện* trong bối cảnh Nho gia thời Nam Độ chỉ chuộng Lý học của Trình Di hoặc Số học của Thiệu Ung, các tổng biên tập *Tứ Khố Toàn Thư* (Kỷ Quân, Lục Tích Hùng, Tôn Sĩ Nghị — hoàn tất tháng 8 năm Càn Long 42 [1777]) phản biện đầy sức nặng: *Tả Khưu Minh* sống gần thời cổ, ghi chép chiêm phệ trước thời Khổng Tử, mà Khổng Tử tán Dịch chưa từng chê một lời — biết đâu phép *Chi Quái* này chính là cổ pháp của *Thái Bốc* lưu truyền từ đời Chu Công! Riêng phần *Hệ Từ Bổ Chú* hơn chục điều chép phụ cuối sách theo ghi chép của Trần Chấn Tôn (*Thư Lục Giải Đề*) nay đã thất truyền.
 
 ## Tự Tựa Thẩm Cai — Khiêm Nhường Đặt Tên Tiểu Truyện & Hai Tầng Giải Dịch
@@ -12,7 +12,7 @@ Trong bài *Tự* mở đầu, Thẩm Cai phân định minh bạch triết lý 
 - **Vì sao mang tên Tiểu Truyện:** Ông lấy chính lời *Quán Tượng Ngoạn Từ — Quán Biến Ngoạn Chiêm* làm trục: *Chính Thể* dùng để phát huy ý nghĩa tĩnh của Tượng và Hào (*Đại Thường*), còn *Biến Thể* dùng để suy xét chiều chuyển động khi một hào biến sang quẻ khác (*Chí Biến*). Xem xét biến hóa để chiêm đoán tuy là phần *tiểu đạo* của Dịch, nhưng từ Vương Bật trở về sau các nhà chú giải đều bỏ quên phép **Biến Quái (Chi Quái)** trong Hào Từ — nên ông đặt tên *Dịch Tiểu Truyện* để phân biệt khiêm nhường với *Đại Truyện* và bổ lấp khoảng trống nghìn năm ấy.
 - **Thứ tự cấu trúc thống nhất cho toàn bộ 64 quẻ:**
 - Đầu mỗi quẻ ghi rõ ký hiệu quẻ, hai thể trên dưới và **tên Cung · Thế vị theo Bát Cung Kinh Phòng** (*như Càn Thượng Hạ, Khôn Thượng Hạ, Truân Khảm cung nhị thế, Ly cung tứ thế ở Mông*).
-- Ở từng hào: nêu *Hào Từ + Tượng Truyện*, chỉ ra **Quẻ Chi** khi hào ấy động biến (*như Càn Sơ Cửu Tiềm Long Vật Dùng sang chi Cấu*), bình giải cả *Chính Thể* lẫn *Biến Thể*.
+- Ở từng hào: nêu *Hào Từ + Tượng Truyện*, chỉ ra **Quẻ Chi** khi hào ấy động biến (*như Càn Sơ Cửu Tiềm Long Vật Dùng động biến chi Cấu*), bình giải cả *Chính Thể* lẫn *Biến Thể*.
 - Cuối mỗi quẻ: dành riêng một thiên **Luận viết (Luận viết)** đúc kết trục tư tưởng tổng quát nối quẻ trước với quẻ sau theo mạch *Tự Quái* — phần được Tống Cao Tông đặc biệt tán thưởng.
 
 ---
@@ -29,21 +29,21 @@ Phần *Minh Lệ* sau bài Tự của Thẩm Cai là bản tổng hợp hiếm 
 
 ## Hai — Phổ Hệ Bát Cung (8 Thế) Và 4.096 Quẻ Biến
 
-Khởi từ Thái Cực hỗn thành sang phân Lẻ (Dương) và Chẵn (Âm) sang Tam Tài thành **Càn** và **Khôn**. Càn giao Khôn sinh **Chấn, Khảm, Cấn**; Khôn giao Càn sinh **Tốn, Ly, Đoài**. Tám Cung tuần tự biến 8 cấp để lập đủ **64 quẻ** (*làm chuẩn định vị đầu mỗi quẻ xuyên suốt 6 quyển*):
-- **Hệ Càn Cung (Ví dụ mẫu):** *Nhất Thế Cấu sang Nhị Thế Độn sang Tam Thế Bĩ sang Tứ Thế Quán sang Ngũ Thế Bác sang Du Hồn Tấn sang Quy Hồn Đại Hữu*.
-- **Hệ Khôn Cung (Ví dụ mẫu):** *Nhất Thế Phục sang Nhị Thế Lâm sang Tam Thế Thái sang Tứ Thế Đại Tráng sang Ngũ Thế Quải sang Du Hồn Nhu sang Quy Hồn Tỷ*.
+Khởi từ Thái Cực hỗn thành, phân định Lẻ (Dương) và Chẵn (Âm), lập Tam Tài thành **Càn** và **Khôn**. Càn giao Khôn sinh **Chấn, Khảm, Cấn**; Khôn giao Càn sinh **Tốn, Ly, Đoài**. Tám Cung tuần tự biến 8 cấp để lập đủ **64 quẻ** (*làm chuẩn định vị đầu mỗi quẻ xuyên suốt 6 quyển*):
+- **Hệ Càn Cung (Ví dụ mẫu):** *Nhất Thế Cấu, Nhị Thế Độn, Tam Thế Bĩ, Tứ Thế Quán, Ngũ Thế Bác, Du Hồn Tấn, Quy Hồn Đại Hữu*.
+- **Hệ Khôn Cung (Ví dụ mẫu):** *Nhất Thế Phục, Nhị Thế Lâm, Tam Thế Thái, Tứ Thế Đại Tráng, Ngũ Thế Quải, Du Hồn Nhu, Quy Hồn Tỷ*.
 - **Tổng biến thức toàn hệ:** Trong mỗi quẻ lại chứa khả năng biến sang trọn **64 quẻ**, thành 64 × 64 = 4.096 biến thức phối theo bốn mùa và Ngũ Hành sinh khắc.
 
 ## Ba — Hệ Thống Thí Dụ Cổ Pháp Chi Quái Trong Tả Truyện & Quốc Ngữ
 
-| Điển tích lịch sử | Quẻ gốc sang Quẻ biến | Cách giải mã Tượng biến mẫu mực theo Thẩm Cai |
+| Điển tích lịch sử | Quẻ gốc biến sang Quẻ chi | Cách giải mã Tượng biến mẫu mực theo Thẩm Cai |
 | :--- | :--- | :--- |
-| **Lệ Công sinh Kính Trọng** (*Trang 22*) | **Quán chi Bĩ** (Hào 4) | Tốn (Phong) biến Càn (Thiên), hạ Khôn (Thổ), hỗ 2–4 Cấn (Sơn) sang *Gió làm sáng rọi trên núi đất, dùng làm khách vua* |
-| **Tần Bá nạp Tấn Văn Công** (*Hy 25*) | **Đại Hữu chi Khuê** (Hào 3) | Hào 3 Càn (Thiên) biến Đoài (Trạch) đối Nhật (Ly) sang *Thiên tử hạ mình đón rước công, thắng trận ăn tiệc* |
-| **Bật Vạn bói làm quan Tấn** (*Mẫn 1*) | **Truân chi Bỉ** (Hào Sơ) | Chấn (Xe) biến Khôn (Ngựa · Chúng · Thuận) sang *Xe theo ngựa, dân thuận phục, đánh thắng (sát)* |
-| **Trận Bật đất Bật** (*Tuyên 12*) | **Sư chi Lâm** (Hào Sơ) | Khảm (Sông · Pháp luật) biến Đoài (Đầm) sang *Sông lấp đầy đầm cạn, hiệu lệnh quân pháp bị phá vỡ* |
-| **Thúc Tôn Mục Tử** (*Chiêu 5*) | **Minh Di chi Khiêm** (Hào Sơ) | Ly (Hỏa · Ngôn · Chim) biến Cấn (Sơn) sang *Lửa đốt núi thất bại, rơi xuống mười phần ứng ba ngày không ăn* |
-| **Thôi Vũ Tử cưới Đường Khương** (*Tương 25*) | **Khốn chi Đại Quá** (Hào 3) | Khảm biến Tốn (Phong) sang *Gió làm rụng hoa vợ (Phong vẫn thê), lấy xong tất đại loạn tan nhà* |
+| **Lệ Công sinh Kính Trọng** (*Trang 22*) | **Quán chi Bĩ** (Hào 4) | Tốn (Phong) biến Càn (Thiên), hạ Khôn (Thổ), hỗ 2–4 Cấn (Sơn): *Gió làm sáng rọi trên núi đất, dùng làm khách vua* |
+| **Tần Bá (Tần Mục Công) rước Chu Tương Vương** (*Hy 25*) | **Đại Hữu chi Khuê** (Hào 3) | Hào 3 Càn (Thiên) biến Đoài (Trạch) đối Nhật (Ly): *Thiên tử hạ mình đón rước công, thắng trận ăn tiệc* |
+| **Bật Vạn bói làm quan Tấn** (*Mẫn 1*) | **Truân chi Bỉ** (Hào Sơ) | Chấn (Xe) biến Khôn (Ngựa · Chúng · Thuận): *Xe theo ngựa, dân thuận phục, đánh thắng (sát)* |
+| **Trận Bật đất Bật** (*Tuyên 12*) | **Sư chi Lâm** (Hào Sơ) | Khảm (Sông · Pháp luật) biến Đoài (Đầm): *Sông lấp đầy đầm cạn, hiệu lệnh quân pháp bị phá vỡ* |
+| **Thúc Tôn Mục Tử** (*Chiêu 5*) | **Minh Di chi Khiêm** (Hào Sơ) | Ly (Hỏa · Ngôn · Chim) biến Cấn (Sơn): *Lửa đốt núi thất bại, rơi xuống mười phần ứng ba ngày không ăn* |
+| **Thôi Vũ Tử cưới Đường Khương** (*Tương 25*) | **Khốn chi Đại Quá** (Hào 3) | Khảm biến Tốn (Phong): *Gió làm mất vợ (Phong vẫn thê), lấy xong tất đại loạn tan nhà* |
 | **Đoán nhiều hào hoặc toàn bất động** | **Càn chi Bĩ** / **Thái chi Bát** | Một vài hào biến lấy Quẻ Biến đoán (*3 lần xuất ngoại*); **cả 6 hào không biến** thì lấy nguyên Bản Quái đoán (Tần Bá nạp Trùng Nhĩ) |
 
 ---
@@ -57,7 +57,7 @@ Từ Quyển Một trở đi, Thẩm Cai phân tích từng quẻ một với đ
 ## Phản Biện Thuyết Dương Tam Âm Tứ Bằng Quy Luật Phủ Ngưỡng (Thiên Tự Quái)
 
 Sách *Càn Tạc Độ* từng giảng *Thượng kinh 30 · Hạ kinh 34* là phỏng *Dương 3 Âm 4*. Thẩm Cai trực tiếp phản biện bằng hình học **Phủ Ngưỡng (Lật ngược quẻ)**:
-- Trong 64 quẻ có **8 quẻ bất biến khi lật ngược**: Thượng kinh chiếm **6 quẻ** (*Càn, Khôn, Di, Đại Quá, Khảm, Ly*), Hạ kinh chỉ có **2 quẻ** (*Trung Phu, Tiểu Quá*). Nếu ghép các quẻ lật ngược thành cặp đối ngẫu, **cả Thượng kinh lẫn Hạ kinh đều chia làm đúng 18 đơn vị họa quẻ**, khớp với **18 biến** (9 biến nội + 9 biến ngoại, Càn 6 Lẻ + Khôn 6 Chẵn, và tổng số hào của Chấn Khảm Cấn cộng Càn = 18; Tốn Ly Đoài cộng Khôn = 18).
+- Trong 64 quẻ có **8 quẻ bất biến khi lật ngược**: Thượng kinh chiếm **6 quẻ** (*Càn, Khôn, Di, Đại Quá, Khảm, Ly*), Hạ kinh chỉ có **2 quẻ** (*Trung Phu, Tiểu Quá*). Nếu ghép các quẻ lật ngược thành cặp đối ngẫu, **cả Thượng kinh lẫn Hạ kinh đều chia làm đúng 18 đơn vị họa quẻ**, khớp tượng **18 biến** (Càn 6 nét Lẻ + Khôn 6 nét Chẵn = 18; 9×2 = 18, 6×3 = 18; và tính theo **số nét vạch của đơn quái**: *Chấn, Khảm, Cấn* mỗi quẻ 5 nét vạch [5×3 = 15] cộng *Càn* 3 nét = 18; *Tốn, Ly, Đoài* mỗi quẻ 4 nét vạch [4×3 = 12] cộng *Khôn* 6 nét = 18).
 - Vì sao Thượng kinh giữ phần nhiều các quẻ bất đối (*6 quẻ*) nên số lượng rút lại còn 30, còn Hạ kinh chỉ có 2 quẻ bất đối nên mở ra thành 34 — hoàn toàn là hệ quả tự nhiên của phép *Phủ Ngưỡng*, chứ không gượng ép vì 3–4!
 
 ## Tinh Hoa Giải Quẻ Chính – Biến Trong Quyển Một
@@ -77,7 +77,7 @@ Quyển Hai bao quát các quẻ bản lề của hưng thịnh và suy thoái c
 ## Cơ Chế Biến Quẻ Thành Công Và Suy Bại Trong Chính Sự
 
 - **Thái (Khôn Cung Tam Thế) và Bĩ (Càn Cung Tam Thế):** Sơ Cửu Thái (*Bạt mao như*) biến thành **Thăng** (*lấy Tốn vào hợp Khôn, nhổ cỏ tranh kéo cả rễ*), còn Lục Ngũ (*Đế Ất quy muội*) biến **Nhu** (*Lý ở Trung mà Nhu ở Thuận*). Trái lại quẻ **Bĩ**, Cửu Ngũ (*Hưu Bĩ*) biến thành **Tấn** (*trên Ly sáng suốt chiếu xuống đất*, biết đề phòng *Kỳ vong kỳ vong, hệ vu bao tang*).
-- **Đồng Nhân (Ly Cung Quy Hồn) & Đại Hữu (Càn Cung Quy Hồn):** Trong *Đồng Nhân*, Hào 2 là nội chủ, Hào 5 giữ tôn vị nên cả hai hòa tiếng khóc rồi cười (*chi Vô Vọng — Ly*). Trong *Đại Hữu*, 1 Âm ở Lục Ngũ làm chủ 5 Dương; khi Hào 3 (*Cửu Tam — Công dụng hưởng vu Thiên tử*) biến Đoài sang **Khuê**, ứng đúng điển tích **Tần Bá nạp Tấn Văn Công** trong *Tả Truyện* — giải rõ chữ *Hanh* đọc thông sang *Hưởng* nghĩa là dâng lễ thiết tiệc!
+- **Đồng Nhân (Ly Cung Quy Hồn) & Đại Hữu (Càn Cung Quy Hồn):** Trong *Đồng Nhân*, Hào 2 (*Đồng nhân vu tông* biến **Càn**) giữ ứng với Hào 5, Hào 3 (*Phục nhung vu mãng* biến **Vô Vọng**) rình đoạt ứng nhưng không dám động, còn Hào 5 (*Tiên hiệu đào nhi hậu tiếu* biến **Ly**) giữ trung trực lấy nghĩa thắng nên đại quân hội ngộ. Trong *Đại Hữu*, 1 Âm ở Lục Ngũ làm chủ 5 Dương; khi Hào 3 (*Cửu Tam — Công dụng hưởng vu Thiên tử*) biến Đoài sang **Khuê**, ứng đúng điển tích **Tần Bá (Tần Mục Công) rước Chu Tương Vương về kinh** trong *Tả Truyện* — giải rõ chữ *Hưởng* đồng âm với *Hanh* nghĩa là dâng lễ thiết tiệc!
 - **Lâm (Khôn Cung Nhị Thế) & Quán (Càn Cung Tứ Thế):** Lục Tứ của **Quán** (*Quán quốc chi quang*) động biến sang **Bĩ** chính là quẻ bói của Chu Sử cho Trần Kính Trọng: ngoại quái **Tốn** (Gió) hóa **Càn** (Trời), trên nền **Khôn** (Đất) mang hỗ **Cấn** (Núi), tượng *gió thổi trên núi rọi ánh sáng Trời*.
 
 ---
@@ -90,8 +90,8 @@ Quyển Ba tập trung vào hệ quẻ **Hình Ngục – Văn Trị (Phệ Hạ
 
 ## Phệ Hạp đối Bí & Nguyên Lý Dùng Hình Trong Hỗ Thể
 
-- **Phệ Hạp (Tốn Cung Ngũ Thế) & Bí (Cấn Cung Nhất Thế):** Thẩm Cai đối chiếu tuyệt đẹp hai cặp lấy hình tượng hàm răng (*Di* & *Phệ Hạp*): con người tự dưỡng bằng *ăn uống* và *lời nói*; khi trong miệng vướng vật cản (*tiểu nhân ở giữa quốc gia*) tất phải dùng luật pháp **nhai nát cho hợp** (*Phệ Hạp*: lập ngục công minh ở đầu và lập chợ ban chiều cho vạn vật giao dịch). Sang quẻ **Bí** (Lửa dưới Núi — sáng hẹp mà dừng đứng), *Bí* đối lập trực diện với *Lữ* (Lửa trên Núi — sáng rộng mà đi không ngừng): vì thế *Lữ* nói *bất lưu ngục* còn *Bí* răn **vô cảm chiết ngục** (*không dám tùy tiện xử án gắt*)!
-- **Hào Tam Cửu của Vô Vọng — Đại Súc và Quy Luật Chế Ngự Lòng Tham:** Trong quẻ **Di** (Tốn Cung Quy Hồn, Chấn dưới Cấn trên), cả 3 hào dưới thuộc **Chấn Động** cầu ăn từ người nên đều **Hung** (*Sơ Cửu Xá nhĩ linh quy chi Bác* sang mất sáng suốt rơi vào đất lở; *6/2 Điên Di chi Tổn*; *6/3 Phất Di chi Bí* sang lửa đốt nát gỗ núi); ngược lại 3 hào trên thuộc **Cấn Chỉ** giữ bình tĩnh ban lộc cho dân nên đều **Cát** (*6/4 Chi Phệ Hạp*, *6/5 Chi Ích*, *Thượng Cửu Chi Phục*). Đồng thời dẫn Hán Nho chú *Chấn toại nê* ở hỗ Khảm (3–5) trong quẻ Biến sang **Phục**.
+- **Phệ Hạp (Tốn Cung Ngũ Thế) & Bí (Cấn Cung Nhất Thế):** Thẩm Cai đối chiếu tuyệt đẹp hai cặp lấy hình tượng hàm răng (*Di* & *Phệ Hạp*): con người tự dưỡng bằng *ăn uống* và *lời nói*; khi trong miệng vướng vật cản (*tiểu nhân ở giữa quốc gia*) tất phải dùng luật pháp **nhai nát cho hợp** (*Phệ Hạp*: lập ngục công minh ở đầu và họp chợ **giữa trưa** [*Nhật trung vi thị*] cho vạn vật giao dịch). Sang quẻ **Bí** (Lửa dưới Núi — sáng hẹp mà dừng đứng), *Bí* đối lập trực diện với *Lữ* (Lửa trên Núi — sáng rộng mà đi không ngừng): vì thế *Lữ* nói *bất lưu ngục* còn *Bí* răn **vô cảm chiết ngục** (*không dám tùy tiện xử án gắt*)!
+- **Quẻ Di (Tốn Cung Quy Hồn) và Quy Luật Chế Ngự Lòng Tham:** Trong quẻ **Di** (Chấn dưới Cấn trên), cả 3 hào dưới thuộc **Chấn Động** cầu ăn từ người nên đều **Hung** (*Sơ Cửu Xá nhĩ linh quy chi Bác* khiến mất sáng suốt rơi vào đất lở; *Lục Nhị Điên Di chi Tổn*; *Lục Tam Phất Di chi Bí* ví như lửa đốt nát cây trên núi); ngược lại 3 hào trên thuộc **Cấn Chỉ** giữ bình tĩnh ban lộc cho dân nên đều **Cát** (*Lục Tứ Chi Phệ Hạp*, *Lục Ngũ Chi Ích*, *Thượng Cửu Chi Phục*). Đồng thời dẫn Hán Nho chú *Chấn toại nê* ở hỗ Khảm (3–5) trong quẻ Biến sang **Phục**.
 
 ---
 
@@ -104,7 +104,7 @@ Quyển Bốn mở đầu 34 quẻ Hạ Kinh từ đạo Vợ Chồng (*Hàm —
 ## Căn Nguyên Biến Hóa Từ Bĩ – Thái Sang Hàm – Hằng
 
 - **Khởi điểm của Hạ Kinh (Hàm Đoài Cung Tứ Thế & Hằng Chấn Cung Tam Thế):** Thẩm Cai chỉ ra *Hàm* và *Hằng* chính là **biến thể giao nhau của Thái và Bĩ**: Bĩ vốn tắc nghẽn do *3 Âm dưới · 3 Dương trên*, nay Hào Sơ của Bĩ chạy lên bao trên Dương thành **Hàm (Cảm Thông)**; Hào Thượng của Thái hạ xuống ứng tạo **Hằng (Lâu Bền)**. Toàn bộ sáu hào *Hàm* đều gắn vào thân người (Ngón chân, Bắp chân, Đùi, Lòng, Lưng, Má Miệng) — Hào Thượng biến sang **Độn** thành *Đằng khẩu thuyết* (chỉ còn khua môi múa mép, xa rời chân tình).
-- **Gia Nhân (Tốn Cung Nhị Thế) & Chuỗi Tịnh Gia – Tề Quốc:** Gia Nhân đến sau *Minh Di* để **cứu chữa ánh sáng bị thương**: ánh sáng bị tổn bên ngoài tất phải quay về tu bên trong (*nội Ly minh lễ pháp, ngoại Tốn phong giáo hóa*). Hào Sơ *Nhàn hữu gia chi Tiệm* (*ngăn ngừa từ lúc mới nảy*), tới Thượng Cửu thành *Uy như chung cát* chi **Ký Tế** (*cả 6 hào Cương Nhu đắc vị sạch sẽ sang trị gia mà bình thiên hạ*).
+- **Gia Nhân (Tốn Cung Nhị Thế) & Chuỗi Tịnh Gia – Tề Quốc:** Gia Nhân đến sau *Minh Di* để **cứu chữa ánh sáng bị thương**: ánh sáng bị tổn bên ngoài tất phải quay về tu bên trong (*nội Ly minh lễ pháp, ngoại Tốn phong giáo hóa*). Hào Sơ *Nhàn hữu gia chi Tiệm* (*ngăn ngừa từ lúc mới nảy*), tới Thượng Cửu thành *Uy như chung cát* chi **Ký Tế** (*cả 6 hào Cương Nhu đắc vị sạch sẽ để trị gia và bình thiên hạ*).
 
 ---
 
@@ -116,8 +116,8 @@ Quyển Năm giải mã chuỗi quẻ chuyển biến kịch tính nhất của 
 
 ## Phép Đọc Biến Quẻ Ở Quải – Khốn – Tỉnh – Cách
 
-- **Quải (Khôn Cung Ngũ Thế) & Cấu (Càn Cung Nhất Thế):** Ở Quải, Hào 5 Dương quyết bỏ 1 Âm trên cùng, nhưng phải đi bằng đạo hòa nhã (*Trung Hành Vô Cữu*), không lấy Cương gãy Cương; Hào Sơ *Tráng vu tiền chỉ* biến **Đại Tráng** vì chưa lượng sức mà vội tiến. Sang **Cấu**, Hào Sơ *Hệ vu kim nỉ* biến **Càn** phải dùng chốt hãm bằng đồng ngay lúc 1 Âm vừa chớm.
-- **Tỉnh (Chấn Cung Ngũ Thế) & Cách (Khảm Cung Ngũ Thế):** Ở **Tỉnh**, 6 hào ghi trọn tiến trình khơi giếng cứu dân (Sơ *Tỉnh nê chi Nhu*, Hào 2 *Tỉnh cốc xạ phụ chi Cấn*, Hào 3 *Tỉnh tiết bất thực chi Khảm*, Hào 4 *Tỉnh thu chi Đại Quá*, Hào 5 *Tỉnh liệt hàn tuyền thực chi Thăng*, Thượng *Tỉnh thu vật mạc chi Tốn*). Sang **Cách**, Thẩm Cai phân tích biến quẻ theo mùa giao thời Hỏa — Kim (*Trạch Hỏa Cách* đổi mới lịch pháp và chế độ).
+- **Quải (Khôn Cung Ngũ Thế) & Cấu (Càn Cung Nhất Thế):** Ở Quải, Hào 5 Dương quyết bỏ 1 Âm trên cùng, nhưng phải đi bằng đạo hòa nhã (*Trung Hành Vô Cữu*), không lấy Cương gãy Cương; Hào Sơ *Tráng vu tiền chỉ* biến **Đại Quá** vì chưa lượng sức mà vội tiến (*bản mạt nhược*). Sang **Cấu**, Hào Sơ *Hệ vu kim nỉ* biến **Càn** phải dùng chốt hãm bằng đồng ngay lúc 1 Âm vừa chớm.
+- **Tỉnh (Chấn Cung Ngũ Thế) & Cách (Khảm Cung Ngũ Thế):** Ở **Tỉnh**, 6 hào ghi trọn tiến trình khơi giếng cứu dân (Sơ *Tỉnh nê chi Nhu*, Hào 2 *Tỉnh cốc xạ phụ chi Kiển*, Hào 3 *Tỉnh tiết bất thực chi Khảm*, Hào 4 *Tỉnh thu chi Đại Quá*, Hào 5 *Tỉnh liệt hàn tuyền thực chi Thăng*, Thượng *Tỉnh thu **vật mạc (chớ đậy nắp)** chi Tốn*). Sang **Cách**, Thẩm Cai phân tích biến quẻ theo mùa giao thời Hỏa — Kim (*Trạch Hỏa Cách* đổi mới lịch pháp và chế độ).
 
 ---
 
@@ -141,7 +141,7 @@ Quyển kết *Dịch Tiểu Truyện* xử lý lớp quẻ kết thúc đại c
 
 So với các tác giả Tống Nho thuần nghĩa lý (Trình Di) hay thuần tượng số (Thiệu Ung), công trình của Thẩm Thừa Tướng để lại ba đóng góp thực hành độc đáo giúp người nghiên cứu nối thông **kinh văn 64 quẻ**, **Bát Cung Kinh Phòng** và **Tả Truyện Chiêm Phệ**:
 
-- **Hợp nhất Tam Lớp trên từng hào một (Chính Thể + Biến Thể + Bát Cung):** Mỗi hào trong *Dịch Tiểu Truyện* luôn có đồng thời 4 dữ kiện chuẩn hóa: *(1) Lời hào & Tượng truyện gốc sang (2) Quẻ Chi cụ thể khi hào ấy động sang (3) Tượng Ngũ Hành / Bát Quái trước và sau biến sang (4) Tông chỉ Bát Cung (1–5 Thế, Du Hồn, Quy Hồn)*. Nhờ đó người tra cứu có thể kiểm tra ngay hào biến nào tạo *Cấn Sơn*, *Khảm Pháp*, hay *Ly Ngục* mà không cần đoán mò.
+- **Hợp nhất Tam Lớp trên từng hào một (Chính Thể + Biến Thể + Bát Cung):** Mỗi hào trong *Dịch Tiểu Truyện* luôn có đồng thời 4 dữ kiện chuẩn hóa: *(1) Lời hào & Tượng truyện gốc, (2) Quẻ Chi cụ thể khi hào ấy động, (3) Tượng Ngũ Hành / Bát Quái trước và sau biến, (4) Tông chỉ Bát Cung (1–5 Thế, Du Hồn, Quy Hồn)*. Nhờ đó người tra cứu có thể kiểm tra ngay hào biến nào tạo *Cấn Sơn*, *Khảm Pháp*, hay *Ly Ngục* mà không cần đoán mò.
 - **Lấp khoảng trống từ đời Vương Bật (Ngụy) tới Nam Tống:** Khi Vương Bật quét sạch tượng số Hán Nho, cách đọc *Quẻ Chi* trong *Tả Truyện* bị bỏ quên gần chín trăm năm; bộ sách 6 quyển của Thẩm Cai phục hồi liên kết từng chữ một giữa *Hào Từ Chu Dịch* với hình ảnh **Động Quẻ** sinh ra từ hào đó.
 - **Giải tỏa bài toán Thượng Kinh 30 – Hạ Kinh 34:** Thẩm Cai chứng minh không cần mượn thuyết *Dương 3 Âm 4* của Sấm Vĩ mà chỉ cần phép **Phủ Ngưỡng đối xứng (18 đơn vị = 18 biến mỗi thiên)** — một lập luận toán — tổ hợp sạch sẽ còn đứng vững đến ngày nay.
 
@@ -157,10 +157,10 @@ Tổng hợp các khái niệm cốt lõi giúp phân tích nhanh hào biến (*
 | :--- | :--- | :--- | :--- |
 | **Chính Thể — Biến Thể** | *Chính Thể · Biến Thể* | Song hành hai trục giải nghĩa từng hào: giữ Tượng tĩnh (*Chính Thể*) và xét Quẻ Chi động (*Biến Thể*) | Cốt lõi toàn bộ *Dịch Tiểu Truyện* bổ khuyết cho Vương Bật |
 | **Dương Doanh — Âm Doanh** | *Thất Bát Tĩnh · Cửu Lục Động* | 7, 8 là tĩnh bất biến; 9, 6 là trạng thái doanh mãn nên động biến để sinh chiêm | Lý giải nguyên lý chỉ hào động mới chuyển sang *Quẻ Chi* |
-| **Phủ Ngưỡng Thập Bát** | *Phủ Ngưỡng Tương Thứ (18 Quẻ)* | Lật ngược bất đối ngẫu chia Thượng Kinh (6 quẻ bất đảo sang 30) và Hạ Kinh (2 quẻ bất đảo sang 34) thành **18 cụm mỗi phần** | Phản biện thuyết *Dương 3 Âm 4* trong *Càn Tạc Độ* |
-| **Bát Cung Bát Thế (4.096 Biến)** | *Bát Cung Nhất Thế chi Quy Hồn* | Hệ phân 64 quẻ làm 8 Cung × 8 cấp (Nhất sang Ngũ Thế, Du Hồn, Quy Hồn), tổng 64 × 64 = 4.096 biến | Ghi làm nhãn đầu cho toàn bộ 64 quẻ từ Quyển 1 tới Quyển 6 |
+| **Phủ Ngưỡng Thập Bát** | *Phủ Ngưỡng Tương Thứ (18 Quẻ)* | Lật ngược bất đối ngẫu chia Thượng Kinh (6 quẻ bất đảo cho 30 quẻ) và Hạ Kinh (2 quẻ bất đảo cho 34 quẻ) thành **18 cụm mỗi phần** | Phản biện thuyết *Dương 3 Âm 4* trong *Càn Tạc Độ* |
+| **Bát Cung Bát Thế (4.096 Biến)** | *Bát Cung Nhất Thế chi Quy Hồn* | Hệ phân 64 quẻ làm 8 Cung × 8 cấp (Nhất tới Ngũ Thế, Du Hồn, Quy Hồn), tổng 64 × 64 = 4.096 biến | Ghi làm nhãn đầu cho toàn bộ 64 quẻ từ Quyển 1 tới Quyển 6 |
 | **Chi Quái Tả Truyện** | *Mỗ Quái chi Mỗ Quái* | Phép đọc Tượng quẻ mới nảy ra từ hào động (*Quán chi Bĩ, Đại Hữu chi Khuê, Truân chi Bỉ, Khốn chi Đại Quá*) | Căn cứ cho *Tứ Khố Đề Yếu* nhận xét phép chiêm từ thời Chu Thái Bốc |
-| **Bất Biến Dĩ Bản Quái Chiêm** | *Lục hào giai biến / bất biến* | Nhiều hào biến xem Quẻ Biến (*Càn chi Bĩ*); 6 hào bất động xem nguyên Bản Quái (*Thái chi Bát*) | Quy tắc xử lý ca ngoại lệ từ điển tích Tần Bá – Trùng Nhĩ |
+| **Bất Biến Dĩ Bản Quái Chiêm** | *Lục hào giai vi biến / bất biến* | Nhiều hào biến xem Quẻ Biến (*Càn chi Bĩ*); 6 hào bất động xem nguyên Bản Quái (*Thái chi Bát*) | Quy tắc xử lý ca ngoại lệ từ điển tích Tần Bá – Trùng Nhĩ |
 | **Biệt Thể Hỗ Quái** | *Xả Chính Thể nhi thủ Biệt Thể* | Bỏ hai đơn quái chính mà đọc tượng **Hỗ Thể 2–4 hoặc 3–5** (như *Quán chi Bĩ* có hỗ Cấn Sơn; *Chấn toại nê* có hỗ Khảm) | Nối liền phép *Chi Quái* với truyền thống Hỗ Thể Hán – Đường |
 | **Khôn Vị Tây Nam** | *Khôn vị Tây Nam tàng Hỏa sinh Kim* | Vai trò điều hòa của Thổ Khôn ở giao điểm Hạ–Thu nơi Hỏa khắc Kim | Giải thích vì sao thiếu Khôn Tây Nam thì bốn mùa đứt mạch tương sinh |
 | **Đồn Ngư Chi Tượng** | *Trung Phu Đồn Ngư tượng* | Đoài trên (cái miệng phát hiện) + Tốn dưới (cá ẩn dưới sâu), răn tin thấu vật vô tri và hoãn án tử | Hình tượng sinh thái chính xác nhất của quẻ *Trung Phu* Đông Chí |
