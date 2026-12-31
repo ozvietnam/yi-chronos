@@ -2,7 +2,7 @@
 
 > **Nguyên tắc nền tảng:** **`Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành`**. Toàn bộ ấn phẩm là tư liệu văn hóa và khoa học phạm vi công cộng trước năm 1912 (`decisions/0049`, `decisions/0051`), xử lý ảnh/âm thanh tạm trong RAM rồi xóa sạch ngay, tuyệt đối không lưu dữ liệu sinh trắc cá nhân hay phán định mệnh/y khoa.
 
-## 1. Bộ 8 ấn phẩm PDF A5 nhúng sẵn (`255` trang · `7.325.542 B` · `97` chuyên khảo)
+## 1. Bộ 10 ấn phẩm PDF A5 nhúng sẵn (`275` trang · `8.004.052 B` · `111` chuyên khảo)
 
 | # | Ấn phẩm (`data/published/`) | Nguồn gốc trước 1912 | Trang A5 | Byte | Gói `index_12_tang.json` | Mục |
 |---:|---|---|---:|---:|---|---:|
@@ -13,7 +13,9 @@
 | 5 | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | *Nhân Luân Đại Thống Phú* (Tứ Khố) | 34 | 472.755 | `nhan-tuong-nhan-luan-dai-thong-phu-pd` | 10 |
 | 6 | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | *Thiết Quan Đao & Hứa Phụ* | 28 | 1.083.396 | `nhan-tuong-than-tuong-thiet-quan-dao-hua-phu` | 20 |
 | 7 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | *Cheiro (1900) & Galton (1892)* | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
-| 8 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.928 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |
+| 8 | `nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf` | *Charles Darwin (1872 / 1899 · Gutenberg #1227)* | 13 | 423.898 | `nhan-tuong-darwin-bieu-cam-1872-pd` | 10 |
+| 9 | `nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf` | *Sir Charles Bell (1844 / 1893 · Internet Archive)* | 11 | 363.951 | `nhan-tuong-charles-bell-giai-phau-1844-pd` | 8 |
+| 10 | `nhan-tuong-lavater-pocket-1817-v1.0.pdf` | *Lavater & Porta (1817 · Gutenberg #57030)* | 9 | 314.589 | `nhan-tuong-lavater-pocket-1817-pd` | 6 |
 
 ## 2. Giao diện tương tác (`client/webapp/src/components/nhanTuong/`)
 
@@ -31,9 +33,9 @@
 
 Sinh lại đồng bộ qua `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py`.
 
-## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `21`)
+## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `22`)
 
 - **Nền tảng & thiết kế:** [01](./01-TONG-QUAN-12-TANG-VA-NGUON-PUBLIC-DOMAIN.md) · [02](./02-KIEM-DINH-KHOA-HOC-VA-BAO-MAT-ZERO-STORAGE.md) · [03](./03-NGUON-MO-RONG-VA-CHUAN-THI-GIAC-LA-HAN.md) · [04](./04-KE-HOACH-SAN-PHAM-HOAN-THIEN-CAO.md) · [KE-HOACH-TU-HANH-DON-TET.md](./KE-HOACH-TU-HANH-DON-TET.md)
 - **Thực chứng & quyết định:** [05](./05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md) · [06](./06-NGHIEM-THU-QUYET-DINH-0050.md) · [07](./07-KE-HOACH-CHU-SAN-PHAM-0051.md) · [08](./08-DOT6-BAT-BIEN-ANH-SANG-CU-LY.md) · [09](./09-DOT7-MA-TRAN-24-TIET-KHI-KHI-SAC.md) · [10](./10-DOT8-DANH-GIA-N12-TRANG-HOI-TU.md) · [11](./11-KE-HOACH-DOT9-10-11.md)
 - **Nghiệm thu các mốc sản phẩm:** [12](./12-NGHIEM-THU-QUYET-DINH-0051.md) · [13](./13-NGHIEM-THU-DOT21-26-SONG-NGU.md) · [14](./14-NGHIEM-THU-DOT27-31-HOAN-THIEN-4-TRU-COT.md) · [15](./15-NGHIEM-THU-LIVE-4-TRU-COT.md) · [16](./16-KIEM-TOAN-4-AN-PHAM-VA-CA-302.md) · [17](./17-NGHIEM-THU-MOC-40-PR.md) · [18](./18-NGHIEM-THU-MOC-47-PR-VA-5-AN-PHAM.md) · [19](./19-NGHIEM-THU-5-PDF-NHUNG-VA-4-SVG.md) · [20](./20-NGHIEM-THU-6-AN-PHAM-VOICE-IOS-VA-SACH-JARGON.md)
-- **Mốc 8 ấn phẩm & cầu nối Đông–Tây:** báo cáo `21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md` (gắn kèm PR `#732` đang chờ kiểm tra tự động).
+- **Mốc 8–10 ấn phẩm Đông–Tây:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md)
