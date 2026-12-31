@@ -63,7 +63,7 @@ Dịch Toản Ngôn Ngoại Dực là **bộ chuyên luận lý thuyết cấu t
 
 - **Bảng lũy thừa vĩ mô hiếm thấy nhất thế kỷ XIV (6.479 chữ / 645 dòng, 13,5%):** Đáng tiếc bản *Vĩnh Lạc Đại Điển* đã làm thất truyền ba phần *Thái Huyền, Tiềm Hư, Hồng Phạm*, chỉ giữ lại đúng phần **Thiệu Tử Hoàng Cực Kinh Thế thư** (*Đề yếu d.23–24, Q.8 d.2–3*).
 - **Trình diễn trọn bảng số Nguyên — Hội — Vận — Thế — Tuế — Nguyệt — Nhật — Thần:** Từ số cơ bản **12** và **129.600** (*Nguyên chi tuế*), Ngô Trừng mở rộng ma trận chéo (*Hội chi nguyên, Vận chi thần, Tuế chi nguyên, Nhật chi thế, Thần chi thần*) sang các bậc số thiên văn **ức, triệu, kinh, cai, tỉ, nhưỡng, câu, giản** (*lên tới hàng chục nghìn tỷ tỷ!*) — chứng minh **năng lực tư duy tổ hợp của thuật số Hà Lạc — Hoàng Cực thời Tống – Nguyên**.
-- **Luật thanh âm 12 và phép tự nhân chia 32 quẻ dụng — 32 bất dụng (d.472–599):** Ghi lại các quy tắc *12 âm có 3 vô âm, 12 âm có 7 vô âm* và phép **tự nhân** (*4 quẻ Càn Đoài Ly Chấn tự phối 4 × 4 = 16 dùng cho Thanh, 4 quẻ Khôn Cấn Khảm Tốn tự phối 4 × 4 = 16 dùng cho Âm → **32 quẻ dùng**; còn 32 tổ hợp chéo giữa hai nhóm → **32 không dùng***!).
+- **Luật thanh âm 12 và phép tự nhân chia 32 quẻ dụng — 32 bất dụng (d.472–599):** Ghi lại các quy tắc *12 âm có 3 vô âm, 12 âm có 7 vô âm* và phép **tự nhân** (*4 quẻ Càn Đoài Ly Chấn tự phối 4 × 4 = 16 dùng cho Thanh, 4 quẻ Khôn Cấn Khảm Tốn tự phối 4 × 4 = 16 dùng cho Âm*, tức **32 quẻ dùng**; *còn 32 tổ hợp chéo giữa hai nhóm là* **32 không dùng**!).
 
 ---
 

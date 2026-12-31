@@ -23,7 +23,7 @@ Châm Cứu Tư Sinh Kinh là **bộ bách khoa châm cứu lâm sàng thực ti
 # Quyển 1 — Tổng phổ huyệt vị toàn thân (20.685 chữ / 1.156 dòng, 19,0%)
 
 - **Nền tảng giải phẫu — định vị huyệt vị:** Đúng lời *Đề yếu* (*d.8–9*): *Quyển 1 chép tổng quát các huyệt vị* đóng vai trò **bản đồ kinh vĩ**, còn *Quyển 2 đến 7* chia theo **bệnh chứng** (*kinh vĩ tương tư*; lưu ý bộ lọc dòng sạch bỏ tiêu đề đầu có tên sách trong 12 dòng đầu, giữ dòng tên quyển cuối tệp).
-- **Khởi đầu từ đỉnh đầu với huyệt Thần Đình (Q.1 d.3–6):** Chỉ rõ vị trí (*từ mũi đi thẳng vào chân tóc 5 phân*), số mồi cứu (*cứu 14 tráng đến 49 tráng*), và lời dặn kinh điển của *Kỳ Bá* (*d.3–5*): **trị phong chớ cứu quá nhiều vì tính phong nhẹ, cứu quá lại hại; chỉ nên cứu từ 7 đến 21 tráng (*thất tráng chỉ tam thất tráng*) là vừa!**
+- **Khởi đầu từ đỉnh đầu với huyệt Thần Đình (Q.1 d.3–6):** Chỉ rõ vị trí (*từ mũi đi thẳng vào chân tóc 5 phân*), số mồi cứu (*cứu 14 tráng đến 49 tráng*), và lời dặn kinh điển của *Kỳ Bá* (*d.3–5*): **trị phong chớ cứu quá nhiều vì tính phong nhẹ, cứu quá lại hại; chỉ nên cứu từ 7 đến 21 tráng** (*thất tráng chỉ tam thất tráng*) **là vừa**!
 - **Sức mạnh đối chiếu đa nguồn:** Mỗi huyệt đều ghi chú chéo sách cổ (*Minh Đường*, *Đồng Nhân*, *Thiên Kim*, *Ngoại Đài*) giúp người đọc nhìn thấy ngay **chỗ giống và khác về số mồi cứu cũng như chỉ định** qua từng triều đại.
 
 ---
