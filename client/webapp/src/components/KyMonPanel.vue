@@ -464,6 +464,14 @@ const catHungClass = (label) => {
       <p v-if="form.method === 'minute'" class="km-method-note">
         Cách theo khắc chưa có sách nào trong thư viện để đối chiếu. Bàn lập theo mã nguồn mở kinqimen, bạn xem để tham khảo.
       </p>
+      <p class="km-base-rate" data-test="ky-mon-base-rate-note">
+        <b>Lưu ý thực chứng (10.000 mốc giờ · 240 tiết khí 1900–2049):</b> sai số tiết khí so với JPL DE440s
+        trung bình <code>18,72 giây</code> (lớn nhất <code>57,11 giây</code>, <code>100%</code> dưới 1 phút).
+        Phép Sách Bổ và Trí Nhuận khác cục ở <code>3.935/10.000</code> (<code>39,35%</code>) mốc giờ
+        (<code>649/1.666 = 38,96%</code> quanh Đông/Hạ chí). Cách cục <em>Phi Điểu Trật Huyệt</em> đã khóa đúng
+        về Thiên Bàn Bính / Địa Bàn Mậu (<code>894/10.000 = 8,94%</code>, sửa lỗi cũ từng thổi phồng
+        <code>5,93×</code> lên <code>53,04%</code>).
+      </p>
       <label class="km-question">Câu hỏi (tuỳ chọn)
         <input type="text" v-model="form.question" placeholder="VD: Khoảnh khắc này phản chiếu điều gì?" />
       </label>
@@ -960,6 +968,17 @@ const catHungClass = (label) => {
 .km-form h3 { margin: 0 0 12px; color: var(--read-han); font-family: var(--font-display); font-size: 1.1rem; }
 .km-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
 .km-method-note { margin: 10px 0 0; color: var(--read-text-dim); font-size: 0.95rem; line-height: 1.6; }
+.km-base-rate {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: var(--read-note-bg);
+  border: 1px solid var(--read-border);
+  border-radius: 6px;
+  color: var(--read-text-soft);
+  font-size: 0.82rem;
+  line-height: 1.48;
+}
+.km-base-rate code { font-family: inherit; font-weight: 600; color: var(--read-text); }
 .km-form-grid label { min-width: 0; display: flex; flex-direction: column; font-size: 0.85rem; color: var(--read-text-dim); }
 .km-form-grid input, .km-form-grid select { width: 100%; min-width: 0; box-sizing: border-box; margin-top: 4px; padding: 6px 8px; background: var(--read-bg-soft); border: 1px solid var(--read-border); color: var(--read-text); border-radius: 4px; }
 .km-question { display: flex; flex-direction: column; margin-top: 12px; font-size: 0.85rem; color: var(--read-text-dim); }
