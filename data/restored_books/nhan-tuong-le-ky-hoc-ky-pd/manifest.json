@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-le-ky-hoc-ky-pd",
+  "title_vi": "Lễ Ký · Học Ký",
+  "title_orig": "禮記·學記 (Liji — Xueji)",
+  "author": "Lễ Ký (Kinh điển Nho gia · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-le-ky-hoc-ky-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=11117416"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 308541,
+  "chars": 5029
+}
