@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-manh-tu-ly-lau-thuong-pd",
+  "title_vi": "Mạnh Tử · Ly Lâu Thượng",
+  "title_orig": "孟子·離婁上 (Mencius — Li Lou Part I)",
+  "author": "Mạnh Tử (Thời Chiến Quốc · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-manh-tu-ly-lau-thuong-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=2636988"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 329774,
+  "chars": 6181
+}

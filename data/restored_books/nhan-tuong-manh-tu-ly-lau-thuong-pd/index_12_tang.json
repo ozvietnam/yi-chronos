@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-manh-tu-ly-lau-thuong-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Ly Lâu Thượng (Mạnh Tử) về ánh mắt và lời nói, cảnh báo giọng cười giả tạo, tinh thần tự phản tư, chí thành, linh hoạt theo hoàn cảnh và tu thân.",
+  "monographs": [
+    {
+      "slug": "mencius-01-mau-tu",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Ánh mắt và lời nói",
+      "title_zh": "離婁上 · 存乎人者莫良於眸子",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "存乎人者，莫良於眸子，眸子不能掩其惡。胸中正，則眸子瞭焉；胸中不正，則眸子眊焉。聽其言也，觀其眸子，人焉廋哉？",
+      "summary_vi": "Đoạn kinh điển được Băng Giám và Ma Y Thần Tướng nhắc lại nhiều nhất: Mạnh Tử đặt đôi mắt (Thần) đi liền với lắng nghe lời nói để nhận ra trạng thái trong lòng. Khi lòng ngay thẳng, ánh mắt thường sáng rõ và định tĩnh; khi rối ren lo âu, ánh mắt dễ mệt mỏi mất tập trung.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Thiếu ngủ, ánh sáng chói, khô mắt hay bệnh lý nhẹ đều làm ánh mắt mờ tạm thời — tuyệt đối không phán đạo đức từ một tấm ảnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    },
+    {
+      "slug": "mencius-02-cung-kiem",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Không giả tạo bằng giọng cười",
+      "title_zh": "離婁上 · 聲音笑貌",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "恭者不侮人，儉者不奪人。侮奪人之君，惟恐不順焉，惡得爲恭儉？恭儉豈可以聲音笑貌爲哉？",
+      "summary_vi": "Lời cảnh báo sâu sắc bậc nhất nối sang James Sully (1902) về tiếng cười và giao tiếp xã hội: sự tôn trọng và khiêm nhường thật không bao giờ làm giả được chỉ bằng giọng nói êm tai hay nụ cười xã giao. Nếu hành động vẫn khinh người hay tham lam thì mọi nét mặt đẹp đều vô nghĩa.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Đừng quá dựa vào nụ cười tươi hay lời khen khéo ở lần gặp đầu; hãy nhìn cách họ đối xử với người yếu thế hơn.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    },
+    {
+      "slug": "mencius-03-phan-cau-chu-ky",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gặp vướng mắc hãy quay về soi mình",
+      "title_zh": "離婁上 · 反求諸己",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "愛人不親，反其仁；治人不治，反其智；禮人不答，反其敬。行有不得者，皆反求諸己。",
+      "summary_vi": "Mạnh Tử chuyển hướng toàn bộ nghệ thuật quan sát từ “soi người” về “soi lại chính mình”: thương người mà chưa gần thì xem lại lòng nhân; dẫn dắt mà chưa thuận thì xem lại trí; giữ lễ mà chưa được đáp thì xem lại sự thành kính. Đây là kim chỉ nam đạo đức cho người dùng công cụ tự quán sát.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Dùng mọi kết quả đọc tướng để hiểu và điều chỉnh thói quen mình thay vì soi mói hay phán xét người bên cạnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    },
+    {
+      "slug": "mencius-04-chi-thanh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Chân thành làm lay động lòng người",
+      "title_zh": "離婁上 · 思誠之道",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "是故誠者，天之道也。思誠者，人之道也。至誠而不動者，未之有也。不誠，未有能動者也。",
+      "summary_vi": "Nối liền với Văn Vương Quan Nhân (#19) và Trang Tử (#21): sự chân thành (Chí thành) mới là sức mạnh lay động bền bỉ nhất. Không có kỹ thuật biểu cảm, dáng tay hay góc chụp nào thay thế được một trái tim thành thật và lời hứa được giữ trọn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Trong giao tiếp hiện đại, đôi khi sự mộc mạc chân thành tạo niềm tin cao hơn hẳn vẻ ngoài trau chuốt nhưng xa cách.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    },
+    {
+      "slug": "mencius-05-quyen-bien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giữ nguyên tắc nhưng biết linh hoạt",
+      "title_zh": "離婁上 · 禮與權",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "男女授受不親，禮也。嫂溺援之以手者，權也。",
+      "summary_vi": "Ví dụ nổi tiếng của Mạnh Tử giúp phá bỏ lối đọc máy móc cứng nhắc: lễ nghi là khuôn khổ chung, nhưng khi hoàn cảnh cấp bách thì phải dùng trí phán đoán linh hoạt (Quyền). Cũng vậy, mọi bảng phân loại khuôn mặt, giọng nói hay chỉ tay chỉ là khung tham chiếu mềm, không phải luật cứng áp cho mọi người.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Khi thấy một chỉ số hay quy tắc cổ mâu thuẫn với hoàn cảnh sống thực tế, luôn ưu tiên hoàn cảnh và lòng nhân ái.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    },
+    {
+      "slug": "mencius-06-goc-o-ban-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Mọi gốc rễ đều bắt đầu từ thân mình",
+      "title_zh": "離婁上 · 本在身",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=2636988",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "人有恒言，皆曰『天下國家』，天下之本在國，國之本在家，家之本在身。",
+      "summary_vi": "Khép lại thiên sách là một cấu trúc rất gọn và sáng: mọi sự ổn định bên ngoài đều bắt nguồn từ nếp sống của chính mình. Ngủ đủ giấc, thở đều, ăn uống điều độ, nói năng ôn hòa và giữ lời hứa nhỏ — đó chính là phép dưỡng Khí · Thần · Tâm thiết thực nhất trong đời sống hằng ngày.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Nho gia cổ điển phạm vi công cộng (Mạnh Tử · Ly Lâu Thượng, zh.wikisource.org). Chỉ dùng để tự soi sự chân thành, ánh mắt nghỉ ngơi, giọng nói và tinh thần tự phản tư — không dùng để kết tội, đoán vận mệnh giàu nghèo hay chẩn đoán sức khỏe từ một bức ảnh tĩnh. Thực hành 7 ngày: tối ngủ sớm hơn 20 phút, sáng thả lỏng vai và nở một nụ cười nhẹ tự nhiên khi chào người thân.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~thế kỷ IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子 · Thiên Ly Lâu Thượng)",
+        "foundational_axioms_vi": "Ánh mắt, giọng nói và nụ cười chỉ là cửa sổ tham khảo tạm thời; đức hạnh và sự tự phản tư mới là gốc rễ bền lâu.",
+        "polemical_target_vi": "Lối tô vẽ vẻ mặt, tiếng cười hay lời nói hoa mỹ bề ngoài mà thiếu sự tôn trọng và hành động chân thật."
+      }
+    }
+  ]
+}
