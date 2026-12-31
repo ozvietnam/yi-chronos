@@ -61,6 +61,8 @@ def test_tu_vi_full_glossary_vietnamizes_source_and_tvdstt(monkeypatch, tmp_path
         [
             ("Thái Vi Phú", "太微賦", "Chủ cát hung. Source: Phú Thái Vi (TVDSTT Q.1).", "[]", "tu_vi", "corpus"),
             ("Cung Mệnh", "命宮", "Cung gốc. Source: TVDSTT Q.1 tr.50.", "[]", "tu_vi", "corpus"),
+            ("Cự Nhật Đồng Cung", "巨日同宮", "Cách cục quý. Source: TVDSTT Q.1 Cốt Tủy Phú (p49).", "[]", "tu_vi", "corpus"),
+            ("Đồng Cung", "同宮", "Hai sao cùng tọa 1 cung. Cát/hung tùy combination. Source: TVDSTT.", "[]", "tu_vi", "corpus"),
         ],
     )
     conn.commit()
@@ -77,4 +79,25 @@ def test_tu_vi_full_glossary_vietnamizes_source_and_tvdstt(monkeypatch, tmp_path
     r = TestClient(main_mod.app).get("/api/yi-wiki/glossary/tu-vi-full")
     assert r.status_code == 200
     assert "Source:" not in r.text and "TVDSTT" not in r.text
+    assert "Q.1" not in r.text and "(p49)" not in r.text and "combination" not in r.text
     assert "Nguồn:" in r.text and "Tử Vi Đẩu Số Toàn Thư" in r.text
+    assert "Quyển 1" in r.text and "(tr. 49)" in r.text and "tùy tổ hợp sao." in r.text
+
+
+def test_clean_public_concept_note_handles_multiple_citations_and_linear_time() -> None:
+    import time
+
+    from engine.yi_wiki.store import clean_public_concept_note
+
+    sample = "Ý nghĩa. Source: TVDSTT Q.2 p81."
+    out = clean_public_concept_note(sample)
+    assert out == "Ý nghĩa. Nguồn: Tử Vi Đẩu Số Toàn Thư Quyển 2 tr. 81."
+    # Chống hồi quy: chuỗi sạch không có 'Nguồn:' giữ nguyên Q.1 / p49 / bình thường
+    clean_text = "Ghi chú Q.1 (p49) bình thường."
+    assert clean_public_concept_note(clean_text) == clean_text
+    # Kiểm chứng O(n) trên đầu vào 40k ký tự
+    stress = "Nguồn: " + ("Q.1 p46 " * 5000)
+    t0 = time.perf_counter()
+    res = clean_public_concept_note(stress)
+    assert "Q.1" not in res and "p46" not in res
+    assert (time.perf_counter() - t0) * 1000 < 250.0
