@@ -1,0 +1,189 @@
+{
+  "book_id": "nhan-tuong-nhan-luan-dai-thong-phu-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 10,
+  "source_collection_url": "https://zh.wikisource.org/wiki/%E4%BA%BA%E5%80%AB%E5%A4%A7%E7%B5%B1%E8%B3%A6_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "editorial_filter_note": "Trích nguyên văn đối chiếu hai bản Khâm Định Tứ Khố Toàn Thư (quyển thượng rev=762464, quyển hạ rev=762468); giữ khung đọc phản biện đạo đức cho Phần 9 (định kiến giới, thai sản) và Phần 10 (24 hình khí, ngũ tạng).",
+  "monographs": [
+    {
+      "slug": "nldt-sk-01",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 1 · Đề yếu, Nguyên tự & Cương lĩnh Cốt Pháp",
+      "title_zh": "貴賤定於骨法",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "貴賤定於骨法憂喜見於形容悔吝生於動作之始成敗在乎决斷之中",
+      "summary_vi": "Mở đầu phú biền ngẫu về ba lớp Cốt Pháp, Khí Sắc và Động Tác; khi đọc hiện đại cần đặt khung xương dưới thần thái và ngôn hành.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-02",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 2 · Khí Sắc Ngũ Hành, Cửu Sắc Thiên La & Động Tác",
+      "title_zh": "憂喜見於形容",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "憂喜見於形容悔吝生於動作之始成敗在乎决斷之中",
+      "summary_vi": "Nối biến đổi sắc diện với trạng thái tâm lý và dáng đi đứng, nhấn mạnh không suy đoán chỉ từ một khoảnh khắc tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-03",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 3 · Thần, Khí, Hình & Tính tình",
+      "title_zh": "氣清體羸與神强骨壯",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "氣清體羸雖才高而不久神强骨壯保遐筭以無窮",
+      "summary_vi": "Đặt quan hệ tương hỗ giữa thể chất, khí lực và sự vững vàng tinh thần; rèn luyện nếp sống cân bằng luôn đứng trên nét bẩm sinh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-04",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 4 · Thanh âm Ngũ Hành, Tứ Độc, Ngũ Nhạc, Ngũ Quan & Lục Phủ",
+      "title_zh": "四瀆五嶽五官六府",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "顔如冠玉聲若撞鍾四瀆須宜深且闊五嶽必要穹與隆五官欲其明而正六府欲其實而充一官成十年貴顯一府就十載富豐房𤣥齡龍目鳳睛三台位列班仲昇鷰頷虎頸萬里侯封英眸兮掣電豪氣兮吐虹若賦性麤惡禍必及如修德惕厲祿永終",
+      "summary_vi": "Hệ quy chiếu năm ngọn núi, bốn dòng sông và tiếng vang như chuông — xem sự cân đối tổng thể và khuyên rèn đức tu thân.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-05",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 5 · Thiên Đình (Trán), Nhật Nguyệt Giác & Các danh cốt",
+      "title_zh": "欲察人倫先從額相",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "欲察人倫先從額相偏狹兮賤夭足惡聳闊兮富貴可尚若見伏犀之骨定作元臣如有額道之紋左偏父喪山林豐廣多逸豫邊地缺陷足悽愴覆如肝而立如壁夀福寔繁聳若角而圓若環食祿無量塵而身無所資玉潤而名高先唱豐隆明者生必早達卑薄暗者死無所葬福堂之上氣黯慘㓜歲多迍驛馬之前色黄光壯年受貺色貴恱澤紋宜舒暢貧薄孤獨曲水漫浪居侯伯者偃月之勢處師傅者懸犀之象鼎足三峙列三公以何疑牛角八方厠八位而無妄",
+      "summary_vi": "Khái quát quan niệm cổ về vầng trán và các danh cốt đầu mặt; không dùng hình dạng trán để phán đoán vận hạn gia đạo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-06",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 6 · Lông mày (Mi Vũ) & Đôi mắt (Mục Tình)",
+      "title_zh": "眉宇寛廣與目睛神氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762464",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "觀夫眉宇寛廣心田坦平狠愎者低凹其骨狂狷者陡高其稜麤厚愚魯秀濃慧明短不及目者貧賤長能過眼者寵榮尾散者資財難聚頭交者身命早傾中心直斷惠性少兩頭高仰壯氣横毛直性狠毛逆禍生覆目軟柔而少斷偃月高揭而好爭扣促無閒傷蜉蝣之短晷毛長及寸享龜鶴之遐齡十字高品天文大亨作坤字者祿二千石成土字者将百萬兵。欲察神氣先觀目睛賢良澄澈豪俊精英性端正者平視無頗情流蕩者轉盻不寧黄潤定至於黄髮白乾終至于白丁顧下言徐叔向知其必死視端趨疾魏主見乎得情",
+      "summary_vi": "Đề cao đôi mắt sáng tĩnh và tâm điền rộng mở; cần loại trừ thiếu ngủ hoặc mệt mỏi tạm thời trước khi nhận xét ánh nhìn.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-07",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 7 · Mũi, Nhân Trung, Miệng môi, Răng & Lưỡi",
+      "title_zh": "鼻為嵩嶽・口為語言之鑰",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762468",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "惟鼻者號嵩嶽以居中為天柱而高矗梁貴乎豐隆貫額色貴乎瑩光溢目竅小慳劣頭低孤獨斜如芟藕之狀困乏瓶儲圓若懸膽之形榮食鼎餗。唯口者語言之鑰是非之關禍福之所招利害之所詮端厚寡辭者定免乎辱誹謗多言者必招其愆",
+      "summary_vi": "Nối tướng mũi, miệng và răng lưỡi với khẩu đức và nhịp giao tiếp chừng mực; nhắc cảnh giác góc chụp cận làm biến dạng sống mũi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-08",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 8 · Cổ, Lưng, Tay, Tâm tướng, Ngực, Bụng & Chân",
+      "title_zh": "項背手掌與心宰視聽",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762468",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "允謂瘦人項短致災殃肥人項長必夭横如罌如瓶總非吉似鵝似豕皆不令豐圓厚實多財産。心宰視聽内主魄魂帥六府之氣統五臟之神顔色始變是非已分",
+      "summary_vi": "Đặt tâm làm chủ ngũ tạng và hành vi làm gốc phúc họa; nhấn mạnh tư thế ngay ngắn và sức khỏe thực chất.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-09",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 9 · Quyển Hạ: Tướng nữ nhân & Hỷ tín sinh đẻ (có lưu ý phản biện)",
+      "title_zh": "惟女賦質與男異禎",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762468",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "惟女賦質與男異禎和媚有常者貴重圓凸不秀者賤輕臉薄赤而少節睛瑩澈而多貞",
+      "summary_vi": "Lưu giữ để nghiên cứu văn hóa sử liệu thời Kim–Nguyên, kèm khung đọc phản biện bác bỏ định kiến giới và ranh giới y khoa thai sản.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân. Lưu ý riêng Phần 9: tuyệt đối bác bỏ định kiến giới tính thời cổ; sức khỏe thai sản phải do bác sĩ chuyên khoa theo dõi.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    },
+    {
+      "slug": "nldt-sk-10",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Phần 10 · Khí Hình Đồ (24 hình tướng) & 5 Tạng Tuyệt Mệnh",
+      "title_zh": "氣圖二十四形與五臟",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=762468",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "已上氣圖共二十四形各更用目力精别看首尾上下在何部位何方隅何時日是何色及形部善惡年運如何須内外推究方有應驗。氣色應候黄紅紫氣則同應清明後三日榖雨後五日小暑後三日大暑後九日寒露後四日霜降後八日小寒後八日大寒後十日",
+      "summary_vi": "Bảng ký ức biểu tượng 24 hình khí sắc và dấu hiệu ngũ tạng cổ; tuyệt đối không dự báo ngày xảy ra biến cố hay thay thế khám bệnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu văn hóa cổ điển phạm vi công cộng thời Kim–Nguyên, phục vụ nghiên cứu lịch sử và tự quán sát nếp sống hiện tại; không thay thế chẩn đoán y khoa, không phán tuổi thọ, giàu nghèo hay sang hèn cố định, và không lưu ảnh hay dữ liệu sinh trắc cá nhân. Lưu ý riêng Phần 10: không dùng 24 hình khí sắc để tiên đoán ngày họa phúc và không tự chẩn đoán bệnh qua sắc mặt.",
+      "author_context": {
+        "era_vi": "Thời Kim – Nguyên (Tứ Khố Toàn Thư, cổ bản công cộng)",
+        "authors_vi": "Trương Hành Giản soạn (Kim) · Tiết Diên Niên chú (Nguyên)",
+        "foundational_axioms_vi": "Cốt là khung, khí làm đầy, thần giữ yên; tu đức và dưỡng khí là gốc.",
+        "polemical_target_vi": "Lối phán số mệnh cứng nhắc từ từng nét mặt hay hình dáng rời rạc."
+      }
+    }
+  ]
+}
