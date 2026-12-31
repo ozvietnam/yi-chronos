@@ -209,9 +209,11 @@ def _format_term(term) -> str:
 
 
 def _format_related(terms: list) -> str:
+    from .glossary import public_term_label
+
     if not terms:
         return ""
-    return "**Có thể anh cũng tìm:** " + ", ".join(t.term_vi for t in terms)
+    return "**Có thể anh cũng tìm:** " + ", ".join(public_term_label(t.term_vi) for t in terms)
 
 
 # ─── Greeting + Modules Q&A ──────────────────────────────────────────────────

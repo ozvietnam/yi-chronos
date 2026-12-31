@@ -117,3 +117,22 @@ def test_runtime_outputs_clean_vietnamese() -> None:
 
     comp = resolve_compound(29)
     assert comp is not None and not _FORBIDDEN_RE.search(comp.get("dong_dang", ""))
+
+
+def test_tong_cach_detect_tong_no_dm_score_condition_tokens() -> None:
+    from engine.bat_tu.tong_cach_route import _detect_tong
+    from api.nhan_tuong_routes import _load_book_index_cached
+
+    cases = [
+        (0.0, {"tai": 4.0, "quan": 0.5, "an": 0.0, "ty": 0.0, "thuc": 0.0}),
+        (0.0, {"tai": 0.5, "quan": 4.0, "an": 0.0, "ty": 0.0, "thuc": 0.0}),
+        (3.0, {"tai": 0.0, "quan": 0.0, "an": 3.0, "ty": 3.0, "thuc": 0.0}),
+        (2.0, {"tai": 1.0, "quan": 1.0, "an": 1.0, "ty": 1.0, "thuc": 1.0}),
+    ]
+    for score, pressure in cases:
+        _, _, reason = _detect_tong(score, pressure)
+        assert "DM" not in reason, reason
+        assert "score=" not in reason, reason
+        assert "condition" not in reason.lower(), reason
+
+    assert _load_book_index_cached.cache_info().maxsize == 64

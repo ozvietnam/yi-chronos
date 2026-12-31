@@ -4047,9 +4047,14 @@ def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
 def yi_hermes_glossary_get(term_vi: str) -> dict:
     """Get single term by Vietnamese name (URL-encoded)."""
     from engine.yi_hermes import get_glossary_store
-    from engine.yi_hermes.glossary import clean_public_glossary_dict
+    from engine.yi_hermes.glossary import clean_public_glossary_dict, resolve_public_glossary_key
 
-    t = get_glossary_store().get(term_vi)
+    store = get_glossary_store()
+    t = store.get(term_vi)
+    if t is None:
+        raw_key = resolve_public_glossary_key(term_vi)
+        if raw_key != term_vi:
+            t = store.get(raw_key)
     if t is None:
         return {"status": "not_found", "term_vi": term_vi}
     return {"status": "ok", "term": clean_public_glossary_dict(t.to_dict())}

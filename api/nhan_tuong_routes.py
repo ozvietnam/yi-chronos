@@ -505,7 +505,7 @@ def _resolve_book_index_path(book_id: str) -> Path | None:
     return None
 
 
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=64)
 def _load_book_index_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
     del mtime_ns  # dùng để tự vô hiệu cache khi tệp mục lục đổi trên đĩa
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
