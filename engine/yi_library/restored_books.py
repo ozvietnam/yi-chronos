@@ -247,7 +247,7 @@ BOOK_TITLES = {
     "nhan-tuong-le-ky-ngoc-tao-pd": "Lễ Ký · Ngọc Tảo — Cửu Dung, Ôn Hòa & Ngọc Sắc (Wikisource)",
     "nhan-tuong-mosso-1896-pd": "Sinh Lý Cảm Xúc — Angelo Mosso (1896 · Internet Archive)",
     "nhan-tuong-quan-tu-noi-nghiep-pd": "Quản Tử · Nội Nghiệp — Dáng Ngay, Định Tâm & Khí An (Wikisource)",
-    "nhan-tuong-titchener-1896-pd": "Tâm Lý Chú Ý & Biểu Cảm — Edward W. Titchener (1896 · Internet Archive)",
+    "nhan-tuong-titchener-1896-pd": "Tâm Lý Chú Ý & Biểu Cảm — Edward B. Titchener (1896 · Internet Archive)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
