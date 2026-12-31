@@ -12,11 +12,63 @@
       "phe_menh_sau": 18
     },
     "brightness_cells_checked": 168,
-    "tan_bien_vs_toan_thu_bucket_diffs": 63,
-    "tan_bien_vs_toan_thu_bucket_diff_pct": 37.5,
-    "toan_thu_bat_dac_cells_count": 6,
-    "sang_vs_ham_or_bat_dac_inversions_count": 14,
-    "sang_vs_ham_or_bat_dac_inversions": [
+    "toan_thu_none_cells_count": 7,
+    "toan_thu_none_cells": [
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Mùi",
+        "tan_bien": "đắc",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "toi"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Tỵ",
+        "tan_bien": "miếu",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Cự Môn",
+        "chi": "Tỵ",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Tý",
+        "tan_bien": "miếu",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Mùi",
+        "tan_bien": "đắc",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Phá Quân",
+        "chi": "Mùi",
+        "tan_bien": "vượng",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Phá Quân",
+        "chi": "Thân",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      }
+    ],
+    "comparable_cells_161": 161,
+    "tan_bien_vs_toan_thu_bucket_diffs_161": 56,
+    "tan_bien_vs_toan_thu_bucket_diff_pct_161": 34.7826,
+    "sang_vs_ham_or_bat_dac_inversions_161_count": 14,
+    "sang_vs_ham_or_bat_dac_inversions_161": [
       {
         "sao": "Thiên Cơ",
         "chi": "Sửu",
@@ -102,9 +154,134 @@
         "toan_thu": "đắc"
       }
     ],
+    "tan_bien_vs_toan_thu_nhom_diffs_168_bu": 59,
+    "tan_bien_vs_toan_thu_nhom_diff_pct_168_bu": 35.119,
+    "sang_vs_toi_inversions_168_bu_count": 17,
+    "sang_vs_toi_inversions_168_bu": [
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Sửu",
+        "tan_bien": "đắc",
+        "toan_thu_hinh": "hãm",
+        "toan_thu_nhom_bu": "toi"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Dần",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thiên Cơ",
+        "chi": "Mùi",
+        "tan_bien": "đắc",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "toi"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Sửu",
+        "tan_bien": "đắc",
+        "toan_thu_hinh": "bất đắc",
+        "toan_thu_nhom_bu": "toi"
+      },
+      {
+        "sao": "Thái Dương",
+        "chi": "Thân",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Tý",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "vượng",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Mão",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Tham Lang",
+        "chi": "Ngọ",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "vượng",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Cự Môn",
+        "chi": "Tỵ",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Thân",
+        "tan_bien": "vượng",
+        "toan_thu_hinh": "hãm",
+        "toan_thu_nhom_bu": "toi"
+      },
+      {
+        "sao": "Thiên Lương",
+        "chi": "Dậu",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Mão",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "vượng",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Thìn",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Dậu",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "vượng",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Thất Sát",
+        "chi": "Tuất",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "miếu",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Phá Quân",
+        "chi": "Dần",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": "đắc",
+        "toan_thu_nhom_bu": "sang"
+      },
+      {
+        "sao": "Phá Quân",
+        "chi": "Thân",
+        "tan_bien": "hãm",
+        "toan_thu_hinh": null,
+        "toan_thu_nhom_bu": "sang"
+      }
+    ],
+    "toan_thu_bat_dac_cells_count": 6,
     "co_nang_probes": {
       "plain_tu_sat": true,
-      "zw_plus_punct_tu_sat": false,
+      "zw_plus_punct_tu_sat": true,
       "underscore_tu_sat": true,
       "star_tu_sat": true,
       "zw_only_tu_sat": true,
@@ -135,8 +312,8 @@
         "Dần"
       ]
     },
-    "docstring_has_iron_rule": true,
-    "docstring_claims_18_phi_tinh": true
+    "docstring_has_iron_rule": false,
+    "docstring_claims_18_phi_tinh": false
   },
   "cach_cuc_sach": {
     "rules_count": 134,
@@ -186,7 +363,7 @@
       "m6_d20_non_leap": 6
     },
     "cast_la_so_has_early_zi": true,
-    "cast_chieu_dom_has_early_zi": false,
+    "cast_chieu_dom_has_early_zi": true,
     "cast_la_so_has_tu_hoa_phai": true
   }
 }
