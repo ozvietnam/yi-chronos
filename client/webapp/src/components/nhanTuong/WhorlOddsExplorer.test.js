@@ -32,6 +32,15 @@ describe("WhorlOddsExplorer", () => {
     expect(host.textContent).toContain("10 hoa tay · < 0,01%");
     expect(host.textContent).toContain("di truyền");
 
+    // Thanh trượt di động 0..10 đồng bộ ngược với 11 cột
+    const slider = host.querySelector('input[type="range"]');
+    expect(slider).not.toBeNull();
+    slider.value = "3";
+    slider.dispatchEvent(new Event("input"));
+    await nextTick();
+    expect(host.textContent).toContain("3 hoa tay · 25,63%");
+    expect(cols[3].getAttribute("aria-pressed")).toBe("true");
+
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|PMF|i\.i\.d\./);
     const src = readFileSync(resolve(__dirname, "WhorlOddsExplorer.vue"), "utf-8").toLowerCase();
     expect(src).not.toMatch(/#6366f1|#8b5cf6|#a855f7|#7c3aed|#c4b5fd/);

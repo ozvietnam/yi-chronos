@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Khóa nhúng đủ 59 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
+"""Khóa nhúng đủ 61 ấn phẩm PDF công cộng (tên tường minh, không glob) vào Docker."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 
 _EXPECTED_PDFS = (
     "balliett-philosophy-of-numbers-v2.0.pdf",
-    "bat-tu-thuc-chung-tong-hop-v11.0.pdf",
+    "bat-tu-thuc-chung-tong-hop-v12.0.pdf",
     "cach-cuc-toan-thu-q1-v1.0.pdf",
     "chieu-dom-nhap-cot-q4-v1.0.pdf",
     "chu-dich-luoc-le-vuong-bat-v1.0.pdf",
@@ -24,6 +24,7 @@ _EXPECTED_PDFS = (
     "hoang-cuc-kinh-the-quan-vat-v1.0.pdf",
     "hoang-de-81-nan-kinh-v1.0.pdf",
     "hoang-de-noi-kinh-linh-khu-v1.0.pdf",
+    "hoang-de-noi-kinh-ngu-van-luc-khi-v1.0.pdf",
     "hoang-de-trach-kinh-v1.0.pdf",
     "hong-pham-hoang-cuc-noi-thien-v1.0.pdf",
     "hua-chan-quan-ngoc-hap-ky-v1.0.pdf",
@@ -34,6 +35,7 @@ _EXPECTED_PDFS = (
     "ky-mon-thong-tong-yen-ba-v1.0.pdf",
     "linh-ky-kinh-125-que-v1.0.pdf",
     "luc-nham-chi-nam-dai-toan-v1.0.pdf",
+    "luc-nham-dai-toan-quyen-1-2-v1.0.pdf",
     "luc-nham-dai-toan-quyen-3-4-v1.0.pdf",
     "luc-nham-dai-toan-quyen-5-6-v1.0.pdf",
     "nghi-long-kinh-thap-van-v1.0.pdf",
@@ -72,14 +74,120 @@ _EXPECTED_PDFS = (
 )
 
 
+def _normalize_docker_dest(dest: str) -> str:
+    """Chuẩn hóa đích COPY trong Dockerfile (bỏ './' đầu và '/' thừa)."""
+    cleaned = dest.strip()
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    while "//" in cleaned:
+        cleaned = cleaned.replace("//", "/")
+    return cleaned.rstrip("/")
+
+
+def _extract_embedded_pdf_copies(dockerfile: str) -> list[str]:
+    """Đọc mọi tệp PDF từ lệnh COPY vào embedded_data/published (hỗ trợ đa dòng \\).
+
+    Gia cố theo kiểm toán #901:
+    - Bỏ qua dòng comment ``#`` ngay cả khi nằm giữa khối ``COPY \\``.
+    - Không phân biệt hoa/thường với từ khoá ``COPY``.
+    - Chuẩn hóa đường dẫn đích (bỏ ``./`` đầu và ``/`` thừa).
+    - Hỗ trợ cả cú pháp JSON exec ``COPY [...]`` nếu chạm ``data/published/``.
+    - Chặn ký tự đại diện (``*``, ``?``, ``[``) trên mọi nguồn ``data/published/``.
+    """
+    logical_lines: list[str] = []
+    buf = ""
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.endswith("\\"):
+            buf += stripped[:-1] + " "
+        else:
+            buf += stripped
+            logical_lines.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        logical_lines.append(buf.strip())
+
+    found: list[str] = []
+    for line in logical_lines:
+        parts = line.split(None, 1)
+        if len(parts) < 2 or parts[0].upper() != "COPY":
+            continue
+        rest = parts[1].strip()
+        # Bỏ các cờ tùy chọn --chown=..., --from=..., --chmod=...
+        tokens: list[str]
+        if rest.startswith("["):
+            parsed = json.loads(rest)
+            assert isinstance(parsed, list) and len(parsed) >= 2, line
+            tokens = [str(x) for x in parsed]
+        else:
+            raw_tokens = rest.split()
+            tokens = [t for t in raw_tokens if not t.startswith("--")]
+        if len(tokens) < 2:
+            continue
+        sources = tokens[:-1]
+        dest_norm = _normalize_docker_dest(tokens[-1])
+        for src in sources:
+            src_norm = _normalize_docker_dest(src)
+            if src_norm.startswith("data/published"):
+                assert "*" not in src and "?" not in src and "[" not in src, src
+                if dest_norm == "embedded_data/published":
+                    found.append(src_norm.removeprefix("data/published/"))
+    return found
+
+
+def _count_stage2_layers(dockerfile: str) -> int:
+    stage = 0
+    layers = 0
+    for raw in dockerfile.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        kw = stripped.split(None, 1)[0].upper()
+        if kw == "FROM":
+            stage += 1
+        elif stage >= 2 and kw in {"COPY", "RUN", "ADD"}:
+            layers += 1
+    return layers
+
+
+def test_extract_embedded_pdf_copies_edge_cases() -> None:
+    sample = "\n".join(
+        [
+            "FROM node:20-alpine AS builder",
+            "RUN echo build",
+            "FROM python:3.14-slim AS runtime",
+            "copy \\",
+            "  # comment xen giữa dòng",
+            "  data/published/a.pdf \\",
+            "  ./data/published/b.pdf \\",
+            "  embedded_data/published//",
+            'COPY ["data/published/c.pdf", "./embedded_data/published"]',
+            "COPY data/published/d.pdf ./embedded_data/other/",
+        ]
+    )
+    assert _extract_embedded_pdf_copies(sample) == ["a.pdf", "b.pdf", "c.pdf"]
+    assert _count_stage2_layers(sample) == 3
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/published/")
+    with pytest.raises(AssertionError):
+        _extract_embedded_pdf_copies("COPY data/published/*.pdf ./embedded_data/other/")
+
+
 def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
     dockerfile = (_ROOT / "Dockerfile").read_text(encoding="utf-8")
     deploy_yml = (_ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
-    assert len(_EXPECTED_PDFS) == 59
+    assert len(_EXPECTED_PDFS) == 61
     # Cấm glob cho data/published/*.pdf để tránh lọt sách ngoài PD vào Docker
     assert "nhan-tuong-*.pdf" not in dockerfile
     assert "nhan-tuong-*.pdf" not in dockerignore
+    copied = _extract_embedded_pdf_copies(dockerfile)
+    assert len(copied) == len(set(copied)) == len(_EXPECTED_PDFS), len(copied)
+    assert set(copied) == set(_EXPECTED_PDFS)
+    # Khóa dư địa layer Stage 2 xa trần 127 layer của Docker overlay2
+    assert _count_stage2_layers(dockerfile) <= 50
     pd_map: dict[str, tuple[bool, str | None]] = {}
     for mp in (_ROOT / "data/restored_books").glob("*/manifest.json"):
         m = json.loads(mp.read_text(encoding="utf-8"))
@@ -92,7 +200,7 @@ def test_all_explicit_pd_pdfs_listed_in_dockerignore_and_dockerfile() -> None:
         assert pdf_path.read_bytes()[:5] == b"%PDF-", name
         assert pd_map.get(name) == (True, "PUBLIC-DOMAIN"), (name, pd_map.get(name))
         assert f"!data/published/{name}" in dockerignore, name
-        assert f"COPY data/published/{name} ./embedded_data/published/" in dockerfile, name
+    assert "COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/" in dockerfile
     assert "- 'data/published/**'" not in deploy_yml
 
 

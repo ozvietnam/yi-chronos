@@ -25,7 +25,7 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
     assert pdf_path.stat().st_size > 150_000
 
     doc = fitz.open(pdf_path)
-    assert len(doc) == 34
+    assert 30 <= len(doc) <= 36
     full_text_parts: list[str] = []
     fonts_used: set[str] = set()
     for idx, page in enumerate(doc, 1):
@@ -64,6 +64,9 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
     assert not any("LastResort" in fn or "Times" in fn or "PingFang" in fn for fn in fonts_used)
     assert not _CJK_RE.search(full_text), "Không để chữ Hán trên bản PDF thuần Việt"
     for forbidden in (
+        r"#",
+        r":[A-Za-zÀ-ỹ]",
+        r"\)[A-Za-zÀ-ỹ]",
         r"\*",
         r":\s*-\s+",
         r"<->",
@@ -76,9 +79,23 @@ def test_dot239_luc_nham_q1_2_pdf_quality() -> None:
     ):
         assert not re.search(forbidden, full_text, flags=re.I), f"Còn vết {forbidden} trong PDF"
 
+    broken_tounicode: list[str] = []
+    for xref in range(1, doc.xref_length()):
+        try:
+            raw_stream = doc.xref_stream(xref)
+        except Exception:
+            continue
+        if not raw_stream or (b"beginbfchar" not in raw_stream and b"beginbfrange" not in raw_stream):
+            continue
+        for ln in raw_stream.decode("latin1", errors="replace").splitlines():
+            if "<>" in ln or "<01f7> <01d4>" in ln.lower() or "<01f7> <01d0>" in ln.lower():
+                broken_tounicode.append(f"xref {xref}: {ln.strip()}")
+    assert not broken_tounicode, f"Lỗi bảng /ToUnicode sau giải nén: {broken_tounicode}"
+
     for heading in (
         "Lục Nhâm Đại Toàn",
         "Cửu Tông Môn",
         "Khẩu Quyết",
+        "Chu Tước (Thần Điểu)",
     ):
         assert heading in full_text

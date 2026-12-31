@@ -49,7 +49,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.5em 0; }
 #TOC a { color:#5a4a2a; text-decoration:none; }
 .colophon { margin-top:1.0em; padding-top:.44em; border-top:1px solid #d9c89a;
   font-size:8.0pt; color:#6b5c3e; font-style:italic; break-inside: avoid; }
-.arrow-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
+.arrow-sym, .pinyin-sym { font-family: "Helvetica Neue", "Arial", sans-serif; font-style: normal; font-weight: normal; }
 """
 
 
@@ -162,6 +162,11 @@ def main() -> int:
         head_part, sep, body_part = html_text.partition("<body")
         if sep:
             body_part = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', body_part)
+            body_part = re.sub(
+                r"([ǎǐǒǔěǍǏǑǓĚǖǘǚǜǕǗǙǛ])",
+                r'<span class="pinyin-sym">\1</span>',
+                body_part,
+            )
             html_text = head_part + sep + body_part
         html_path.write_text(html_text, encoding="utf-8")
 
