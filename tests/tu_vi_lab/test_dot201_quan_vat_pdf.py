@@ -51,3 +51,5 @@ def test_hoang_cuc_quan_vat_pdf_clean_full_width() -> None:
 
     for pat in (r"\bADR-\d+", r"founder", r"iron[\s_]rule", r"/Users/", r"\.py\b|\.vue\b|\.json\b", r"`", r"<!--", r"\*\*", r"=="):
         assert not re.search(pat, full_txt, re.I), f"Rò mẫu {pat}"
+    # Khóa chống dẹt danh sách `**Điểm cốt lõi:**` -> `- ...` thành 1 dòng
+    assert "Điểm cốt lõi: -" not in full_txt, "Danh sách Điểm cốt lõi bị dẹt thành đoạn văn"
