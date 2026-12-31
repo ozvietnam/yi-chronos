@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { getHexagramInterpretationV2, saveLucHaoCase, submitLucHaoFeedback } from "../lib/api";
+import { getHexagramInterpretationV2, isAuthError, saveLucHaoCase, submitLucHaoFeedback } from "../lib/api";
 
 const props = defineProps({
   result: {
@@ -100,7 +100,9 @@ async function onSaveCase() {
     savedCaseId.value = response.case_id;
     saveStatus.value = `Đã lưu hồ sơ: ${response.case_id}`;
   } catch (error) {
-    saveError.value = "Không lưu được hồ sơ nghiệm. Kiểm tra backend rồi thử lại.";
+    saveError.value = isAuthError(error)
+      ? "Bạn cần đăng nhập để lưu hồ sơ nghiệm."
+      : "Không lưu được hồ sơ nghiệm. Vui lòng thử lại sau.";
   }
 }
 
@@ -126,7 +128,9 @@ async function onSubmitFeedback() {
     const response = await submitLucHaoFeedback(payload);
     feedbackStatus.value = `Đã lưu phản hồi: ${response.feedback_id}`;
   } catch (error) {
-    feedbackError.value = "Không lưu được phản hồi hậu nghiệm.";
+    feedbackError.value = isAuthError(error)
+      ? "Bạn cần đăng nhập để gửi phản hồi hậu nghiệm."
+      : "Không lưu được phản hồi hậu nghiệm.";
   }
 }
 
@@ -480,6 +484,9 @@ function downloadMarkdown() {
             </div>
           </template>
         </div>
+        <p class="lh-base-rate" data-test="luc-hao-64x60-base-rate">
+          Tỷ lệ nền trên 3.840 bàn (64 quẻ × 60 Nhật Thần): 79,69% quẻ có ít nhất 1 hào Tuần Không (riêng hào Thế hoặc Ứng mỗi hào 16,67%, cả hai cùng Không 2,08%); trên 4.096 cặp biến theo luật 3 đồng xu có 82,20% quẻ động (kỳ vọng 1,5 hào động/quẻ).
+        </p>
       </div>
 
       <div v-if="activeInsightTab === 'advice'" class="analysis-block">
@@ -669,6 +676,9 @@ function downloadMarkdown() {
             </p>
           </li>
         </ul>
+        <p class="lh-base-rate" data-test="luc-hao-phuc-than-base-rate">
+          Tỷ lệ nền 64 quẻ Bát Cung: 68,75% (44/64) quẻ khuyết ít nhất 1 Lục Thân trước khi tìm Phục Thần (32 khuyết 1, 12 khuyết 2; Tử Tôn và Thê Tài mỗi loại vắng 25,00%). Cả 8/8 quẻ thuần cung đủ 5/5 nên Phục Thần luôn khôi phục trọn 64/64 quẻ.
+        </p>
       </div>
     </template>
   </section>
@@ -1175,4 +1185,14 @@ h3 {
 .xiu-pill.spirit   { background: var(--read-cite-bg); color: var(--read-han, #e8c95a); border-color: var(--read-border); }
 .xiu-pill.element  { background: var(--read-vermilion-soft); color: var(--read-han); border-color: color-mix(in srgb, var(--read-vermilion) 36%, transparent); }
 .xiu-pill.animal   { background: var(--read-note-bg); color: var(--read-jade-soft); border-color: color-mix(in srgb, var(--read-jade) 34%, transparent); }
+.lh-base-rate {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-cite-bg);
+  color: var(--read-text-dim);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
 </style>

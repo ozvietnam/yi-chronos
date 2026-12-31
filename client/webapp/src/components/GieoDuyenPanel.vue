@@ -647,7 +647,7 @@ import { activeBirthDatetime, activePerson } from "../stores/userDataStore.js";
 import RefBlock from "./RefBlock.vue";
 import PersonPicker from "./PersonPicker.vue";
 import { kemTuHoaPhai, tenPhaiDangChon } from "../composables/useTuHoaPhai.js";
-import { sessionToken } from "../stores/authStore.js";
+import { authReady, isAuthenticated, sessionToken } from "../stores/authStore.js";
 import { tuviPersonName, tuviPersonBirth, tuviPersonGender } from "../stores/tuviPersonStore.js";
 
 const mode = ref("tim");  // 'tim' | 'cap' | 'so' | 'tinh'
@@ -714,6 +714,10 @@ function catHungLabel(c) {
 }
 
 async function runTinhDuyen() {
+  if (authReady.value && !isAuthenticated.value) {
+    tdErr.value = "Đăng nhập để xem tình duyên trên lá số của bạn.";
+    return;
+  }
   tdLoading.value = true; tdErr.value = ""; tdRes.value = null; tdNarr.value = "";
   try {
     const r = await fetch("/api/cross-paradigm/tinh-duyen", {
@@ -909,14 +913,28 @@ function fmtYeuTo(y) {
 const dtho = ref(""); const dthoLoading = ref(false);
 async function runDuyenTho() {
   if (!db.value) return;
+  if (authReady.value && !isAuthenticated.value) {
+    dtho.value = "Bạn cần đăng nhập để nghe lời tâm tình về duyên của bạn.";
+    return;
+  }
   dthoLoading.value = true; dtho.value = "";
   try {
     const r = await fetch("/api/tu-vi/duyen-tho", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
       body: JSON.stringify(kemTuHoaPhai(kemMui({ birth: db.value, gender: dg.value }))),
     });
-    const d = await r.json();
-    dtho.value = d.narrative || ("Lỗi: " + (d.error || "thử lại"));
+    if (r.status === 401) {
+      dtho.value = "Bạn cần đăng nhập để nghe lời tâm tình về duyên của bạn.";
+      return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
+      return;
+    }
+    dtho.value = d.narrative || "Hiện chưa tạo được lời tâm tình. Vui lòng thử lại sau ít phút.";
   } catch (e) { dtho.value = "Lỗi kết nối."; } finally { dthoLoading.value = false; }
 }
 
@@ -930,13 +948,27 @@ async function runSoSanh() {
   if (!soMe.value.birth) { soErr.value = "Nhập lá số của bạn."; return; }
   const others = soOthers.value.filter(o => o.birth);
   if (!others.length) { soErr.value = "Nhập ít nhất 1 người để so."; return; }
+  if (authReady.value && !isAuthenticated.value) {
+    soErr.value = "Bạn cần đăng nhập để so sánh duyên nhiều người.";
+    return;
+  }
   soLoading.value = true; soErr.value = ""; soRes.value = null;
   try {
     const r = await fetch("/api/tu-vi/so-sanh-duyen", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map(kemMui) })),
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
+      body: JSON.stringify(kemTuHoaPhai({ me: kemMui(soMe.value), others: others.map((o) => kemMui(o)) })),
     });
-    const d = await r.json();
+    if (r.status === 401) {
+      soErr.value = "Bạn cần đăng nhập để so sánh duyên nhiều người.";
+      return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      soErr.value = d.error || "Hiện chưa so sánh được duyên. Vui lòng thử lại sau ít phút.";
+      return;
+    }
     if (d.error) soErr.value = d.error; else soRes.value = d;
   } catch (e) { soErr.value = "Lỗi kết nối."; } finally { soLoading.value = false; }
 }
@@ -1046,10 +1078,16 @@ function concordLabel(c) {
   return c === "đồng_tham" ? "✓ đồng-tham" : c === "dị_tham" ? "⚠ dị-tham" : "• một-phía";
 }
 async function openSongPhai() {
+  if (authReady.value && !isAuthenticated.value) {
+    spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn.";
+    return;
+  }
   spLoading.value = true; spErr.value = "";
   try {
     const r = await fetch("/api/cross-paradigm/hon-nhan", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
+      headers: _authHeaders(),
+      credentials: "include",
       body: JSON.stringify({ person_key: "self" }),
     });
     if (r.status === 401) { spErr.value = "Đăng nhập để mở luận sâu trên lá số của bạn."; return; }

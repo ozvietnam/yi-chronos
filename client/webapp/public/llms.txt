@@ -1,0 +1,20 @@
+# YI-Chronos (kinhdich.online)
+
+> Nền tảng đọc đồng dạng 12 môn Đông phương học và thư viện cổ tịch miền công cộng (`PUBLIC-DOMAIN`) bằng tiếng Việt dễ hiểu, kèm câu sách gốc và số trang làm căn cứ — không phán định số phận tĩnh.
+
+YI-Chronos helps Vietnamese readers explore 12 classical Eastern schools — **Tử Vi Đẩu Số, Bát Tự (Tứ Trụ), Chu Dịch (Kinh Dịch), Kỳ Môn Độn Giáp, Lục Hào, Mai Hoa Dịch Số, Hoàng Cực Kinh Thế, Thiết Bản Thần Số, Hà Lạc Lý Số, Phong Thủy, Nhân Tướng Học** and **Đông Y Vận Khí** (alongside accompanying modules such as *Thái Ất*, *Đại Lục Nhâm* and *Lịch Tết 2027*) — using verifiable classical citations, transparent astronomical math (JPL DE440s), and reproducible empirical audits.
+
+## Nguyên tắc biên soạn
+- **Đọc đồng dạng, không đoán vận:** trình bày cấu trúc, khí chất, xu hướng tương ứng và câu trích sách gốc; quyết định và hành động luôn thuộc về người đọc.
+- **Tôn trọng bản quyền:** thư viện mở chỉ phát hành tác phẩm thuộc miền công cộng (`PUBLIC-DOMAIN`) và chuyên khảo nghiên cứu tự biên soạn; các sách còn bản quyền được khóa chặt ở tầng API.
+- **Tôn trọng quyền riêng tư:** không công bố ngày sinh hay lá số của người thật.
+
+## Trang công khai
+- [Trang chủ YI-Chronos (12 môn & thư viện cổ tịch)](https://kinhdich.online/): xem nhanh cơ bản miễn phí, không cần đăng ký; xem đầy đủ, lưu hồ sơ và các mục luận sâu dùng tài khoản cùng xu.
+- [Trang minh họa Đại Vận](https://kinhdich.online/dai-van.html): tổng quan cấu trúc đọc Đại Vận 10 năm bằng lời thường.
+- [Sơ đồ trang web (sitemap.xml)](https://kinhdich.online/sitemap.xml)
+- [Chính sách thu thập (robots.txt)](https://kinhdich.online/robots.txt)
+
+## Học thuật & nguồn tham chiếu
+- 12 môn học thuật được đối chiếu bằng mã nguồn tất định và dữ liệu cổ thư miền công cộng (như *Trích Thiên Tủy*, *Tử Vi Đẩu Số Toàn Thư*, *Chu Dịch*, *Hoàng Đế Nội Kinh*, *Hiệp Kỷ Biện Phương Thư*, *Ngọc Hạp Ký*, *Nhân Vật Chí*...).
+- Khi trích dẫn nội dung từ YI-Chronos, vui lòng ghi rõ tên nguồn `YI-Chronos (https://kinhdich.online/)` và nêu rõ đây là góc nhìn đọc đồng dạng tham khảo, không phải dự báo tương lai chắc chắn.

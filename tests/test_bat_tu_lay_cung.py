@@ -93,6 +93,8 @@ def _dem(n: int, hat: int):
         for x in lc["thai_nguyen"]["loi_sach"] + lc["cung_menh"]["loi_sach"]:
             ma[x["ma"]] += 1
             assert x["cau"] and x["trang"] in (290, 291) and x["vi_sao"] and x["ty_le"] == L.TY_LE_PHAN_TRAM[x["ma"]]
+            if x["ma"] == "tn_quy_nhan":
+                assert "9,77%" in x["vi_sao"] and "30,00%" in x["vi_sao"]
         cung[lc["cung_menh"]["chi"]] += 1
         tn[(lc["thai_nguyen"]["can"], lc["thai_nguyen"]["chi"])] += 1
         assert set(lc["nap_am"]) == {"year", "month", "day", "hour"}
@@ -104,6 +106,8 @@ def test_ty_le_ghi_canh_cau_khop_so_do_lai_va_khong_giong_nhau_o_moi_la():
     n = 1200
     ma, cung, tn = _dem(n, 99)
     assert set(ma) == set(L.TY_LE_PHAN_TRAM)
+    assert L.TY_LE_PHAN_TRAM == {"tn_sinh_menh": 21.39, "tn_khac_menh": 20.0, "tn_quy_nhan": 30.0, "cm_xung": 29.98}
+    assert L.TY_LE_TN_QUY_NHAN_THIEU_4_TRU == 9.77
     for k, v in L.TY_LE_PHAN_TRAM.items():
         assert abs(100 * ma[k] / n - v) <= 5, (k, 100 * ma[k] / n, v)
     assert set(cung) == set(CHI) and max(cung.values()) < n / 6

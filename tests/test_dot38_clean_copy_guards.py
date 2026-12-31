@@ -22,7 +22,7 @@ def test_vuong_suy_dao_nghich_clean_vietnamese() -> None:
 
 def test_nu_menh_all_branches_clean_vietnamese() -> None:
     cases = [
-        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "weak"}}, "thap_than_distribution": {"visible": {"Thực Thần": 2, "Tỉ Kiên": 2, "Chính Tài": 2}}},
+        {"ngu_hanh": {"day_master_assessment": {"strength_tag": "weak"}}, "thap_than_distribution": {"visible": {"Thực Thần": 2, "Tỷ Kiên": 2, "Chính Tài": 2}}},
         {"ngu_hanh": {"day_master_assessment": {"strength_tag": "strong"}}, "thap_than_distribution": {"visible": {"Chính Quan": 1, "Thương Quan": 2, "Chính Ấn": 0}}},
         {"ngu_hanh": {"day_master_assessment": {"strength_tag": "weak"}}, "thap_than_distribution": {"visible": {"Chính Quan": 2.5, "Chính Ấn": 0}}},
         {"ngu_hanh": {"day_master_assessment": {"strength_tag": "strong"}}, "thap_than_distribution": {"visible": {"Chính Quan": 2, "Chính Ấn": 2}}},

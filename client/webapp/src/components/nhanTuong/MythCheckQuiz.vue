@@ -1,7 +1,7 @@
 <script setup>
 import { computed, reactive } from "vue";
 
-// Sáu câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
+// Tám câu hỏi tự kiểm ngắn giúp người mới gỡ hiểu lầm phổ biến trước khi đọc tướng.
 // Toàn bộ số liệu khớp chính xác nguồn tư liệu công cộng và nghiên cứu đã kiểm chứng.
 const QUESTIONS = [
   {
@@ -52,6 +52,22 @@ const QUESTIONS = [
     explainVi:
       "Không. Hai đường cong tỷ lệ ngón trỏ/áp út chồng lấp tới 81,8%–86,1%; chưa kể sai số khi tự đo bằng thước hay ảnh chụp khiến con số này không dùng để dán nhãn cá nhân.",
   },
+  {
+    id: "giong-khan-van-han",
+    prompt: "Giọng khàn, đứt quãng hoặc cao/trầm bẩm sinh có báo trước vận mệnh giàu nghèo không?",
+    answer: false,
+    sourceVi: "Lễ Ký · Nhạc Ký (~TK I TCN) & Helmholtz (1895)",
+    explainVi:
+      "Không. Cao độ chỉ là số lần dây thanh rung mỗi giây, còn khàn tiếng thường do khô họng, mệt mỏi hoặc viêm nhẹ tạm thời. Cổ học cũng khẳng định sáu sắc thái giọng (buồn, vui, mừng, giận, kính, ái) đều không phải bản tính bẩm sinh.",
+  },
+  {
+    id: "gap-mot-lan-biet-nguoi",
+    prompt: "Chỉ nhìn nét mặt trong một lần gặp đầu tiên có đủ kết luận một người đáng tin hay không?",
+    answer: false,
+    sourceVi: "Lưu Thiệu · Nhân Vật Chí (~240 CN) & Francis Warner (1885)",
+    explainVi:
+      "Không. Nhân Vật Chí khuyên kiểm chứng qua hành vi dài hạn thay vì ấn tượng thoáng qua; y học lâm sàng cũng nhấn mạnh nét mặt nghỉ chịu ảnh hưởng lớn bởi sự mỏi cơ và hoàn cảnh nhất thời.",
+  },
 ];
 
 const answers = reactive({});
@@ -71,10 +87,10 @@ function resetQuiz() {
 </script>
 
 <template>
-  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 6 hiểu lầm thường gặp về Nhân Tướng Học">
+  <section class="mq-wrap" role="region" aria-label="Tự kiểm nhanh 8 hiểu lầm thường gặp về Nhân Tướng Học">
     <div class="mq-head">
       <div>
-        <strong class="mq-title">Tự kiểm nhanh: 6 hiểu lầm thường gặp (60 giây)</strong>
+        <strong class="mq-title">Tự kiểm nhanh: 8 hiểu lầm thường gặp (60 giây)</strong>
         <p class="mq-sub">
           Đã trả lời <strong>{{ answeredCount }}/{{ QUESTIONS.length }}</strong> câu
           <template v-if="answeredCount > 0">

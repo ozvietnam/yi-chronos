@@ -16,11 +16,11 @@ Tương tự cho suy:
 
 20 lý lẽ điên đảo này CỰC CỐT — dụng thần phải đảo ngược lý thông thường.
 
-Threshold tạm tính:
-- Thái vượng: ≥40% Tứ Trụ
-- Cực vượng: ≥50% Tứ Trụ
-- Thái suy: ≤10% Tứ Trụ
-- Cực suy: ≤5% Tứ Trụ (gần 0)
+Ngưỡng thực thi thống nhất (theo tỷ lệ trên `count_elements`, `visible 1.0 + hidden 0.3`):
+- Thái vượng: phe mình (`DM + Ấn`) `≥65%` (và `<80%`) kèm `DM ≥35%`
+- Cực vượng: phe mình (`DM + Ấn`) `≥80%` kèm `DM ≥35%`
+- Thái suy: phe mình (`DM + Ấn`) `≤18%` (và `>10%`)
+- Cực suy: phe mình (`DM + Ấn`) `≤10%`
 """
 
 from __future__ import annotations
@@ -221,10 +221,10 @@ def detect_vuong_suy_paradox(day_element: str, element_counts: dict[str, float])
     dm_share = element_counts.get(day_element, 0) / total
 
     state_vi = {
-        "thai_vuong": "THÁI VƯỢNG (≥50% Tứ Trụ)",
-        "cuc_vuong": "CỰC VƯỢNG (≥75% Tứ Trụ)",
-        "thai_suy": "THÁI SUY (≤18%)",
-        "cuc_suy": "CỰC SUY (≤10%)",
+        "thai_vuong": "THÁI VƯỢNG (phe mình ≥65% và Nhật chủ ≥35%)",
+        "cuc_vuong": "CỰC VƯỢNG (phe mình ≥80% và Nhật chủ ≥35%)",
+        "thai_suy": "THÁI SUY (phe mình ≤18%)",
+        "cuc_suy": "CỰC SUY (phe mình ≤10%)",
     }.get(state, state)
 
     return {
