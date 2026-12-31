@@ -27,7 +27,7 @@ Ngay trong *Nguyên Tự*, Chu Chấn đặt nền móng lý thuyết khổng l�
 | **2. Quái Biến** (*12 Bích Quẻ*) | Càn sinh 3 nam, Khôn sinh 3 nữ; Càn Khôn giao nhau thành **12 Bích Quẻ** (*Cấu tới Bác* và *Phục tới Quải*); 4 Chính quẻ chia 4 mùa | *Phục*: Thất nhật lai phục; *Cách*: Trị lịch minh thời; Càn trinh Tý tả hành, Khôn trinh Mùi hữu hành, 60 quẻ giáp một vòng trời |
 | **3. Hỗ Thể** (*Chứa 4 Quẻ*) | Một quẻ 6 hào chứa sẵn **4 quẻ chồng lên nhau** qua các tầng hào nội ngoại để biến hóa muôn tượng | *Hệ Từ*: 13 tượng chế tác khí cụ (*Ly* làm lưới, *Ích* làm cày, *Phệ Hạp* họp chợ, *Hoán* đóng thuyền, *Tùy* đóng xe, *Khuê* chế cung tên) |
 | **4. Ngũ Hành** (*Sinh Thành 55*) | **Tham Thiên Lưỡng Địa**: Dương sinh thành tại Âm (*1 Thủy thành 6, 3 Mộc thành 8, 5 Thổ thành 10*); Âm sinh thành tại Dương (*2 Hỏa thành 7, 4 Kim thành 9*) | Tổng Thiên 25 + Địa 30 = **55**, hợp **50** số Đại Diễn và hai nửa Sinh Thành của *Hệ Từ* |
-| **5. Nạp Giáp** (*Thiên Can Nguyệt Tướng*) | **Càn nạp Giáp Nhâm**, **Khôn nạp Ất Quý**; 3 nam được *Canh Mậu Bính* từ Càn; 3 nữ được *Tân Kỷ Đinh* từ Khôn | *Cổ*: Tiên Giáp 3 ngày, Hậu Giáp 3 ngày; *Tốn*: Tiên Canh 3 ngày, Hậu Canh 3 ngày; *Ly*: Kỷ nhật nãi phu |
+| **5. Nạp Giáp** (*Thiên Can Nguyệt Thể*) | **Càn nạp Giáp Nhâm**, **Khôn nạp Ất Quý**; 3 nam được *Canh Mậu Bính* từ Càn; 3 nữ được *Tân Kỷ Đinh* từ Khôn | *Cổ*: Tiên Giáp 3 ngày, Hậu Giáp 3 ngày; *Tốn*: Tiên Canh 3 ngày, Hậu Canh 3 ngày; *Ly*: Kỷ nhật nãi phu |
 
 **Tối hậu quy nhất:** Phép biến của *Số* (1·2·3·4), *Tượng* (hữu hình–vô hình), *Chiêm* (suy khảo cát hung) đều trút vào *Từ* (lời quẻ – lời hào); hiểu đến **Thái Cực (Số Một — cội nguồn động tĩnh)** thì *quẻ có thể quên, hào có thể bỏ*.
 
