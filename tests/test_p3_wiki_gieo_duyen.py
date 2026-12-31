@@ -16,6 +16,8 @@ _FORBIDDEN_FRAGMENTS = (
     "hien=48",
     "missing=0",
     "ban_in_khac",
+    "mach_cau",
+    "Sổ sổ dị bản Toàn Thư",
     "tái lập từ (",
     "đối chiếu trong (",
     "trực tiếp từ (",

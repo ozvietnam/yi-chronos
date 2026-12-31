@@ -475,8 +475,8 @@ def marriage_years(birth_datetime_local: str, gender: str,
             "score": score,
             "is_favorable": score > 0,
             "grade": _grade(score),
-            "reason": (_join_notes(notes) if notes
-                       else "Năm trung hòa, không xung không hợp nổi bật."),
+            "reason": (_join_notes(notes)
+                       or "Năm trung hòa, không xung không hợp nổi bật."),
         })
     # Trả đủ top `count` năm mà KHÔNG kiểm duyệt bỏ năm <= 0 (khắc phục thiên kiến dương 100%).
     items.sort(key=lambda it: (it["score"], -it["year"]), reverse=True)
@@ -574,8 +574,8 @@ def compat_batch(anchor: dict, candidates: list[dict]) -> list[dict]:
             "percent": percent,
             "stars": stars,
             "grade": _grade(score),
-            "highlight": (_join_notes(notes) if notes
-                          else "Cấu trúc khí hai bên độc lập, không nổi bật."),
+            "highlight": (_join_notes(notes)
+                          or "Cấu trúc khí hai bên độc lập, không nổi bật."),
         })
     out.sort(key=lambda r: r["score"], reverse=True)
     return out
