@@ -172,6 +172,11 @@ def test_w41_domain_accuracy_and_scholarly_notes() -> None:
         "Bách Lục Tuế",
         "Hoàng Nha Xuất Tý",
         "6.300 Thiên Củ Bưu",
+        "Hùng Thư Khư Ngâm",
+        "Câu Đường · Phòng · Đẩu · Năng",
+        "Bạch Long đấu",
+        "Chim Sẻ Trắng",
+        "Tuế Tinh",
         "Nguyên Bào",
         "Kỳ vương khả gián giả toàn",
         "Thiên vô vân nhi lôi",
@@ -179,6 +184,8 @@ def test_w41_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in dv, f"Missing marker in Dich Vi Tu Bien: {req}"
+    assert "Hùng Thư Cửu Ngâm" not in dv
+    assert "Long đầu xanh" not in dv
 
     zb = (_ROOT / "data" / "restored_books" / "lich-chu-be-toan-kinh-skqs-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -198,7 +205,11 @@ def test_w41_domain_accuracy_and_scholarly_notes() -> None:
         "Thất Hành Lục Gian",
         "238.000 lý",
         "476.000 lý",
-        "Tuyển Ki",
+        "Tuyền Ki",
+        "Hình quỷ nhi lượng quân",
+        "Lương Đại Đồng năm thứ 10",
+        "tháng 3 bắt đầu sinh Phách",
+        "tro bay",
         "Cái Lạp",
         "Phúc Bàn",
         "13 độ 7/19 độ",
@@ -207,3 +218,6 @@ def test_w41_domain_accuracy_and_scholarly_notes() -> None:
         "Từ Điển 4 Cột",
     ):
         assert req in zb, f"Missing marker in Zhoubi: {req}"
+    assert "Tuyển Ki" not in zb
+    assert "tro ngọc" not in zb
+    assert "mùng 3 sinh Minh" not in zb

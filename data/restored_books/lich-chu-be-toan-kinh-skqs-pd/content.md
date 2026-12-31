@@ -10,7 +10,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 - *Đính chính tác giả cổ chú:* *Tùy Thư Kinh Tịch Chí* ghi *Triệu Anh chú 1 quyển*; lời tựa bản *Tứ Khố* tự xưng *«Sảng dĩ ám tế»* nên đính chính **Triệu Anh** là chữ khắc nhầm của **Triệu Sảng (tự Quân Khanh)** — sống sau **Trương Hành** *(Linh Hiến)* và **Lưu Hồng** *(Càn Tượng Lịch)*. Sau đó qua **Chân Loan** (*trọng thuật tính toán*), **Lý Thuần Phong** (*phản biện thực nghiệm*) và **Lý Tịch** (*Âm Nghĩa*).
 - **Hiệu Đính Bản Vĩnh Lạc Đại Điển & Phân Biệt Cái Thiên Với Hồn Thiên:**
 - *Tứ Khố* đối chiếu *Vĩnh Lạc Đại Điển* **bổ khuyết 147 chữ sót, sửa 113 chữ sai, xóa 18 chữ thừa**, và phục dựng 5 đồ hình cổ (*vốn mất 3, sai 1*).
-- **Nhận định học thuật sắc bén của Kỷ Quân:** Đoạn *Vinh Phương hỏi Trần Tử* về phép đo sai lệch bóng nắng theo mặt đất phẳng tuyệt đối là thuyết phụ hội đời sau (*từng bị Từ Quang Khải phê là ngộ nhận*). **Trái lại, tinh hoa đích thực của Chu Bễ** nằm ở *Tuyển Ki Tứ Du · Thất Hành Lục Gian · Địa Pháp Phúc Bàn · 365 1/4 ngày* — chính là khởi nguồn **Cái Thiên Học** *(nhìn trời như nón lạp từ bên trong, ghép hai nửa âm dương thành hình cầu Hồn Thiên)*, soi chiếu cả *Lý Chi Tảo (Hồn Cái Thông Hiến)* lẫn thuyết **Địa Viên (Trái Đất Tròn)** và **Nam Bắc / Đông Tây Lý Sai**!
+- **Nhận định học thuật sắc bén của Kỷ Quân:** Đoạn *Vinh Phương hỏi Trần Tử* về phép đo sai lệch bóng nắng theo mặt đất phẳng tuyệt đối là thuyết phụ hội đời sau (*từng bị Từ Quang Khải phê là ngộ nhận*). **Trái lại, tinh hoa đích thực của Chu Bễ** nằm ở *Tuyền Ki Tứ Du · Thất Hành Lục Gian · Địa Pháp Phúc Bàn · 365 1/4 ngày* — chính là khởi nguồn **Cái Thiên Học** *(nhìn trời như nón lạp từ bên trong, ghép hai nửa âm dương thành hình cầu Hồn Thiên)*, soi chiếu cả *Lý Chi Tảo (Hồn Cái Thông Hiến)* lẫn thuyết **Địa Viên (Trái Đất Tròn)** và **Nam Bắc / Đông Tây Lý Sai**!
 
 ---
 
@@ -18,7 +18,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 ## 2. Quyển Thượng (Phần 1) · Đối Thoại Chu Công – Thương Cao & Chứng Minh «Câu Cổ Viên Phương Đồ»
 
 ### Nguồn Gốc Thuật Số Từ Phục Hy Dựng Chu Thiên Lịch Độ & Lệ «Viên Phương · Quy Củ»
-- **Lời Hỏi Của Chu Công Đán & Trả Lời Của Thương Cao:** Chu Công nghe hiền đại phu **Thương Cao** giỏi số thuật (*với Phục Hy lập Chu Thiên Lịch Độ và Chương Bộ chi pháp*), hỏi trời không thể bắc thang lên đo, đất không thể lấy thước tấc mà đo hết, vậy *thuật số từ đâu ra*
+- **Lời Hỏi Của Chu Công Đán & Trả Lời Của Thương Cao:** Chu Công nghe hiền đại phu **Thương Cao** giỏi số thuật (*với Phục Hy lập Chu Thiên Lịch Độ và Chương Bộ chi pháp*), hỏi trời không thể bắc thang lên đo, đất không thể lấy thước tấc mà đo hết, vậy *thuật số từ đâu ra*.
 - **Định Lý Gốc Của Thương Cao:** *(Số Chi Pháp Xuất Ư Viên Phương)*
 - **Viên kính 1 chu 3 · Phương kính 1 táp 4** (*tỷ lệ ước số nguyên sơ giữa tròn và vuông*); **Viên xuất ư Phương · Phương xuất ư Củ · Củ xuất ư Cửu Cửu Bát Thập Nhất** (hình tròn quy về hình vuông, hình vuông quy về thước Củ, thước Củ lấy bảng **Cửu Cửu 81** làm gốc nhân chia).
 - **Bẻ Thước Củ Lập Tam Giác Vuông Mẫu «Tam – Tứ – Ngũ»:** **Câu quảng 3** (*cạnh ngang ngắn = 3*), **Cổ tu 4** (*cạnh đứng dài = 4*), **Kính ngung 5** (*cạnh xiên = Huyền = 5*). Gộp hai diện tích vuông của Câu (3 × 3 = 9) và Cổ (4 × 4 = 16) lại thành **25** — tức **Lưỡng củ cộng trường 25, thị vị Tích Củ**! Nhờ **Tích Củ** mà **Đại Vũ** trị thủy định hình sông núi, san phẳng cao thấp để cứu thiên hạ khỏi nạn hồng thủy!
@@ -26,7 +26,7 @@ Nguyên bản công cộng hiệu khảo theo *Khâm Định Tứ Khố Toàn Th
 ### Chú Giải «Câu Cổ Viên Phương Đồ» Của Triệu Quân Khanh (Hình – Đại Số Đồng Nhất)
 Ngay sau lời Thương Cao, **Triệu Quân Khanh** dựng đồ hình vuông **Huyền Thực** ghép bốn tam giác vuông quanh ô vuông ở giữa (*Huyền Đồ*), chứng minh định lý Câu Cổ tổng quát bằng biến đổi diện tích thuần túy:
 - **Chứng minh 4 Chu Thực + 1 Trung Hoàng Thực = Huyền Thực:** Lấy diện tích hình chữ nhật Câu × Cổ chia đôi làm 1 tam giác **Chu Thực**; 2 Chu Thực = Câu × Cổ; **4 Chu Thực = 2 × Câu × Cổ**. Khoảng trống chính giữa khi xếp 4 tam giác quay quanh hình vuông lớn là **Trung Hoàng Thực** cạnh bằng (Cổ - Câu) có diện tích (Cổ - Câu) bình phương. Cộng lại: **4 Chu Thực + Trung Hoàng Thực = Câu Thực + Cổ Thực = Huyền Thực**!
-- **Hiệu đính Củ Ngoài / Phương Trong:** *(Sửa Lỗi Truyền Bản Theo Lưu Huy)* Bản khắc cũ chép nhầm *Củ tại nội · Phương tại ngoại*; **Tứ Khố** đối chiếu chú *Cửu Chương Toán Thuật* của **Lưu Huy** chỉnh lại thành **hoặc Củ ở ngoài, hoặc Phương ở trong (Câu thực của Củ ở ngoài bao lấy Cổ thực phương ở trong) — Hình ngụy nhi lượng quân, thể thù nhi số tề**!
+- **Hiệu đính Củ Ngoài / Phương Trong:** *(Sửa Lỗi Truyền Bản Theo Lưu Huy)* Bản khắc cũ chép nhầm *Củ tại nội · Phương tại ngoại*; **Tứ Khố** đối chiếu chú *Cửu Chương Toán Thuật* của **Lưu Huy** chỉnh lại thành **hoặc Củ ở ngoài, hoặc Phương ở trong (Câu thực của Củ ở ngoài bao lấy Cổ thực phương ở trong) — Hình quỷ nhi lượng quân, thể thù nhi số tề**!
 - **Hệ công thức giải ngược Câu – Cổ – Huyền:** Từ tổng Câu Cổ tịnh và hiệu Câu Cổ sai, thiên chú cung cấp trọn bộ các phương trình bậc hai giải thẳng **Câu**, **Cổ**, **Huyền** qua phép trừ khai phương (*khai phương trừ chi — phản ánh trình độ đại số hình học cực sớm trước đời Ngụy Tấn*).
 
 ---
@@ -72,20 +72,20 @@ Toàn bộ các con số trong bảng đều được **Chân Loan** kiểm tín
 | **Ngoại Đệ 7 Hành** *(Đông Chí)* | **476.000 lý** | **1.428.000 lý** | 3.909 lý 195 bộ 405/1461 bộ | Chòm *Khiên Ngưu*; **gấp đúng 2 lần Nội Đệ 1 Hành**! |
 | **Tứ Cực** *(Tầm Chiếu Ánh Sáng)* | **810.000 lý** | **2.430.000 lý** | 6.652 lý 293 bộ 327/1461 bộ | Ngoại Hành 476.000 + hai bên tầm sáng 2 × 167.000 (334.000) |
 
-- **Khoảng Chiếu Sáng 167.000 Lý & Hiện Tượng Ngày Đêm Cực Bắc:** Tại Xuân–Thu Phân, Mặt Trời ở Trung Hành cách Bắc Cực 178.500 lý, ánh sáng Mặt Trời chiếu xa **167.000 lý** (*lệch khỏi tâm Bắc Cực 11.500 lý = chính bán kính Tuyển Ki*); do đó vào Hạ Chí hai vùng **ngày & đêm giao chiếu nối liền 96.000 lý**, còn Đông Chí lại **cách hụt nhau 142.000 lý** (*mỗi bên hụt khỏi tâm Cực 71.000 lý, hụt tới tầm mắt đất Chu 7.000 lý — và Đông Tây ngày Đông Chí dù có Mặt Trời vẫn không thấy vì cách Vương Thành 214.557 1/2 lý > 167.000 lý!*).
+- **Khoảng Chiếu Sáng 167.000 Lý & Hiện Tượng Ngày Đêm Cực Bắc:** Tại Xuân–Thu Phân, Mặt Trời ở Trung Hành cách Bắc Cực 178.500 lý, ánh sáng Mặt Trời chiếu xa **167.000 lý** (*lệch khỏi tâm Bắc Cực 11.500 lý = chính bán kính Tuyền Ki*); do đó vào Hạ Chí hai vùng **ngày & đêm giao chiếu nối liền 96.000 lý**, còn Đông Chí lại **cách hụt nhau 142.000 lý** (*mỗi bên hụt khỏi tâm Cực 71.000 lý, hụt tới tầm mắt đất Chu 7.000 lý — và Đông Tây ngày Đông Chí dù có Mặt Trời vẫn không thấy vì cách Vương Thành 214.557 1/2 lý > 167.000 lý!*).
 
 ---
 
 <!-- page 5 -->
-## 5. Quyển Hạ (Phần 1) · Mô Hình «Cái Lạp · Phúc Bàn» & Phép Ngắm «Tuyển Ki Tứ Du»
+## 5. Quyển Hạ (Phần 1) · Mô Hình «Cái Lạp · Phúc Bàn» & Phép Ngắm «Tuyền Ki Tứ Du»
 
 ### Nguyên Lý «Thiên Tượng Cái Lạp · Địa Pháp Phúc Bàn» & Phép «Nhật Triệu Nguyệt»
 - **Chiều Cao Trung Tâm 60.000 Lý & Đôi Lệ Lạp – Bàn:** Thiên cao giữa **60.000 lý** (cách Đất thường bằng **80.000 lý**) úp xuống như chiếc **Nón Lạp** *(Cái Lạp)*; Đất ở tâm dưới Bắc Cực cũng cao hơn bốn bên Ngoại Hành **60.000 lý**, đổ dốc nghiêng bốn phía như cái **Bàn Úp** *(Phúc Bàn)*. Vì tính chất cao trung tâm nên dù Mặt Trời lui ra Ngoại Hành, nó vẫn cao hơn chân đất dưới Bắc Cực **20.000 lý** chứ không bị che khuất!
 - **Lý Thuyết Phản Chiếu Ánh Sáng «Nhật Triệu Nguyệt»:** *(Trình Bày Sớm Trước Nhiều Thế Kỷ)* Mặt Trời là tinh tú **Dương** ví như ngọn lửa tự phát sáng; Mặt Trăng là tinh tú **Âm** ví như dòng nước chứa bóng — Mặt Trăng **không tự phát sáng** mà mượn ánh sáng Mặt Trời rọi vào để sinh hình trăng tròn (*Vọng*) hay khuyết mất sáng (*Sóc*) khi tiến sát về phía Mặt Trời (*cố viết Nhật Triệu Nguyệt · Phách sinh ư Nhật chi sở tế*)!
 - **Tứ Cực · Tứ Hòa:** *(Tý Ngọ Mão Dậu)* Khi Mặt Trời đi qua bốn hướng Cực Bắc/Đông/Nam/Tây, bên này trưa (*Nhật Trung*) thì đối phương nửa đêm (*Dạ Bán*) — bốn phương giao hòa bốn mùa gió mưa, vạn vật phồn thịnh gọi là **Tứ Hòa**.
 
-### Đĩa Xoay «Tuyển Ki Tứ Du» (ĐK 23.000 Lý) & Cách Thiết Lập Du Nghi Đo 28 Tú
-- **Bốn Điểm Cực Của Tuyển Ki Quanh Thiên Trung:** Bắc Cực xoay theo vòng tròn **Tuyển Ki** bán kính **11.500 lý** (*Đường kính 23.000 lý · Chu vi 69.000 lý*), cách Vương Thành (tâm Đất Chu) trung bình **103.000 lý**:
+### Đĩa Xoay «Tuyền Ki Tứ Du» (ĐK 23.000 Lý) & Cách Thiết Lập Du Nghi Đo 28 Tú
+- **Bốn Điểm Cực Của Tuyền Ki Quanh Thiên Trung:** Bắc Cực xoay theo vòng tròn **Tuyền Ki** bán kính **11.500 lý** (*Đường kính 23.000 lý · Chu vi 69.000 lý*), cách Vương Thành (tâm Đất Chu) trung bình **103.000 lý**:
 - **Đông Chí nửa đêm (Tý vị):** Lên cực Bắc, vượt Thiên Trung 11.500 lý → cách Chu **114.500 lý** *(dây đo từ đầu cọc 8 thước chạm đất dài 1 trượng 1 thước 4 tấc 5 phân)*.
 - **Hạ Chí nửa đêm (Ngọ vị):** Xuống cực Nam, chưa tới Thiên Trung 11.500 lý → cách Chu **91.500 lý** *(dây đo 9 thước 1 tấc 5 phân)*.
 - **Đông Chí giờ Dậu (Tây vị) & giờ Mão (Đông vị):** Ngả sang hai bên Tây–Đông cân bằng Thiên Trung (103.000 lý), hai điểm chạm dây cách nhau đúng **2 thước 3 tấc (= 23.000 lý)**, lấy điểm giữa chia đôi hướng thẳng vào chân cọc làm chuẩn **Chính Nam – Chính Bắc** (*căn cứ quy tắc đồng hồ nước 100 khắc ngày đêm*).
@@ -102,7 +102,7 @@ Toàn bộ các con số trong bảng đều được **Chân Loan** kiểm tín
 - **Góc Chiếu 3 Cung và 9 Cung Tại Hai Tiết Chí:**
 - **Đông Chí (ngày ngắn nhất):** Mặt Trời **mọc tại phương Thìn (Đông Nam) · lặn tại phương Thân (Tây Nam)** → chiếu sáng **3 cung Nam (Tỵ · Ngọ · Mùi)** và **không phủ 9 cung** (*Đông Chí tòng Khảm, Dương tại Tý, xuất Tốn nhập Khôn*); ngày dài 12 khoảnh, đêm dài 24 khoảnh!
 - **Hạ Chí (ngày dài nhất):** Mặt Trời **mọc tại phương Dần (Đông Bắc) · lặn tại phương Tuất (Tây Bắc)** → chiếu sáng **9 cung** và **không phủ 3 cung Bắc (Hợi · Tý · Sửu)** (*Hạ Chí tòng Ly, Âm tại Ngọ, xuất Cấn nhập Càn*); ngày dài 24 khoảnh, đêm dài 12 khoảnh!
-- **36 Khoảnh Theo Thượng Thư Khảo Linh Diệu:** Chia 1 chu kỳ ngày đêm thành **36 Khoảnh** (*mỗi khoảnh quay 10 độ 14/96 độ*, mà Triệu Quân Khanh & Lương Đại Đồng dùng phép 100–108 khắc chia 3 để đối chiếu). Phối trọn câu Hệ Từ *«Vãng giả khuất dã · Lai giả tín dã»*: từ Hạ Chí đi ra Nam ngày ngắn dần là *Khuất (lùi)*, từ Đông Chí đi vào Bắc ngày dài dần là *Tín (duỗi ra)*.
+- **36 Khoảnh Theo Thượng Thư Khảo Linh Diệu:** Chia 1 chu kỳ ngày đêm thành **36 Khoảnh** (*mỗi khoảnh quay 10 độ 14/96 độ*), được Triệu Quân Khanh đối chiếu phép 100 khắc và chú văn dẫn *Tùy Thư Thiên Văn Chí* ghi niên hiệu **Lương Đại Đồng năm thứ 10 (544 CN)** đổi chu thiên thành 108 khắc chia ba để đối chiếu. Phối trọn câu Hệ Từ *«Vãng giả khuất dã · Lai giả tín dã»*: từ Hạ Chí đi ra Nam ngày ngắn dần là *Khuất (lùi)*, từ Đông Chí đi vào Bắc ngày dài dần là *Tín (duỗi ra)*.
 
 ### Tân Thuật «9 Tấc 9 Phân + 1/6 Phân» Của Triệu Sảng & Thẩm Định Thực Chứng Của Lý Thuần Phong
 - **Tân Thuật Của Triệu Quân Khanh:** Thấy cổ lịch chia thô mỗi tiết 15 ngày (1/24 của 360) lệch thực tế 1 tiết = 15 ngày 7/32 ngày làm sai số Xuân Phân / Thu Phân (1 tấc 461 phân) và sai lệch **2–3 ngày** ở hai tiết Chí, Triệu Sảng chia đều hiệu số giữa Đông Chí (13 thước 5 tấc) và Hạ Chí (1 thước 6 tấc) = **11 thước 9 tấc** cho 12 tiết nửa năm → rút ra bước tăng/giảm cố định: **9 tấc 9 phân + 1/6 phân** (tiểu phân 6 ăn 1, cho **Xuân Phân = Thu Phân = 7 thước 5 tấc 5 phân**).
@@ -125,7 +125,7 @@ Toàn bộ các con số trong bảng đều được **Chân Loan** kiểm tín
 Phần kết **Chu Bễ Toán Kinh** dựng bộ hằng số toán học nền tảng của toàn bộ **Cổ Lịch Trung Hoa** (đặc biệt đồng nhất với **Hệ Thống Tứ Phân Lịch** và **Dịch Vĩ**):
 - **1. Chương = 19 Năm (Tập Khởi):** Trong 19 năm có 228 tháng Trung Khí (12 × 19) nhưng có tới **235 tháng Sóc** → chênh lệch **7 tháng nhuận** (*Thập Cửu Niên Thất Nhuận*), suy ra một năm thường có **12 tháng 7/19 tháng** (*bài giải Chân Loan rút ước số chung 1.948 từ phân số 30d 7/16 và 29d 499/940*).
 - **2. Bộ = 4 Chương = 76 Năm (Quý Chung Dư Phân):** Khi nhân lên 4 lần (4 × 19), được **940 tháng** và đúng **27.759 ngày nguyên** (tích của 76 × 365 1/4 = 111.036 / 4): **cả số dư tháng lẫn phần dư 1/4 ngày đều triệt tiêu chẵn**, trở về trạng thái khởi đầu!
-- **3. Toại = 20 Bộ = 1.520 Năm (Ngũ Đức Vận Hành):** Mượn thẳng lời *Dịch Vĩ Càn Tạc Độ*: 5 Hành mỗi hành trị **304 năm (4 Bộ)** theo trật tự **Mộc (Giáp Tý) → Kim (Canh Tý) → Hỏa (Bính Tý) → Thủy (Nhâm Tý) → Thổ (Mậu Tý)** — cộng đúng 1.520 năm quay về gốc Giáp Tý (*lưu ý Chân Loan cũng chỉ ra lỗi khắc bộ Mộc·Hỏa·Thổ trong cổ bản*).
+- **3. Toại = 20 Bộ = 1.520 Năm (Ngũ Đức Vận Hành):** Mượn thẳng lời *Dịch Vĩ Càn Tạc Độ*: 5 Hành mỗi hành trị **304 năm (4 Bộ)** theo trật tự **Mộc (Giáp Tý) → Kim (Canh Tý) → Hỏa (Bính Tý) → Thủy (Nhâm Tý) → Thổ (Mậu Tý)** — cộng đúng 1.520 năm quay về gốc Giáp Tý (*lưu ý trong bản khắc cổ, câu «Thần Loan viết» ở mục Hỏa Đức chép nhầm thành 404 năm thay vì 304 năm*).
 - **4. Thủ = 3 Toại = 4.560 Năm & 5. Cực = 7 Thủ = 31.920 Năm:** **Thủ** (3 × 1.520) là chu kỳ lớn khi **Nhật Nguyệt Hợp Bích · Ngũ Tinh Liên Châu** cùng khởi tại sao **Khiên Ngưu** năm Thanh Long **Giáp Dần Nhiếp Đề Cách** (*Khảo Linh Diệu*); còn **Cực (7 × 4.560 = 31.920 năm)** là điểm tận cùng khi mọi sinh số trở về nguồn khởi thủy!
 
 ### Phép Chứng Minh Mặt Trăng «Hậu Thiên 13° 7/19» & Số «Bất Cập Cố Xá»
@@ -158,11 +158,11 @@ Phần kết **Chu Bễ Toán Kinh** dựng bộ hằng số toán học nền t
 ### Giải Mã Bảy Thuật Ngữ Chuyên Sâu Độc Đáo Bảo Tồn Qua «Âm Nghĩa»
 - **1. Bễ (Bổ Mễ Thiết) & Trọng Thuật (Chân Loan):** *Bễ* là cái cọc/đùi (*Cổ*) dựng vuông góc làm gốc đo bóng; *Trọng thuật* là việc **Chân Loan** (*Bắc Chu Tư Lệ Hiệu Úy*) tính toán triển khai tường tận từng phép nhân chia đằng sau chú giải vắn tắt của Triệu Sảng (*cứ câu có chữ «Thần Loan viết» là một bài thực hành thuật toán cổ!*).
 - **2. Yển Củ & Phúc Củ (Trùng Sai):** **Yển Củ** là ngửa thước đo chiều cao (*vọng cao*); **Phúc Củ** là úp thước đo độ sâu (*trắc sâu*) — cùng gốc phép **Trùng Sai (đặt hai cọc đo hai lần để khử ẩn số)** lưu truyền tới *Hải Đảo Toán Kinh* của Lưu Huy.
-- **3. Dương Tử Phách & Khang Cáo (Phách · Sinh Minh):** Giải chữ **Phách** *(Bạch — phần tối của Mặt Trăng)* dựa trên *Thượng Thư Khang Cáo* (*mùng 3 sinh Minh*) và *Dương Hùng Pháp Ngôn* (*Vọng thì tối sinh từ phương Đông*) để giải thích sự sinh tiêu âm–dương của vầng trăng!
-- **4. Kinh Tuế với Đại Tuế / Tiểu Tuế:** **Tiểu Tuế** = 12 tháng (354 ngày); **Đại Tuế** = năm có tháng nhuận 13 tháng (383 ngày); **Kinh Tuế** = năm mặt trời bình quân 12 7/19 tháng (365 1/4 ngày). Tương tự tách **Tiểu Nguyệt (29 ngày) · Đại Nguyệt (30 ngày) · Kinh Nguyệt (29d 499/940)**.
+- **3. Dương Tử Phách & Khang Cáo (Phách · Sinh Phách):** Giải chữ **Phách** *(Bạch — phần tối của Mặt Trăng)* dựa trên *Thượng Thư Khang Cáo* (*tháng 3 bắt đầu sinh Phách, Khổng An Quốc chú tức ngày 16 khi ánh sáng suy đi và bóng tối sinh ra*) và *Dương Hùng Pháp Ngôn* (*Vọng thì tối sinh từ phương Đông*) để giải thích sự sinh tiêu âm–dương của vầng trăng!
+- **4. Kinh Tuế với Đại Tuế / Tiểu Tuế:** **Tiểu Tuế** = 12 tháng (354 ngày); **Đại Tuế** = năm có tháng nhuận 13 tháng (383 ngày); **Kinh Tuế** = năm mặt trời bình quân 12 7/19 tháng (365 1/4 ngày). Tương tự tách **Tiểu Nguyệt (29 ngày) · Đại Nguyệt (30 ngày) · Kinh Nguyệt (29 ngày 499/940)**.
 - **5. Thanh Đồ với Hoàng Đồ:** Phân minh ngữ âm **Thanh Đồ Họa (Hồ Quái Thiết, ranh giới vẽ)** khỏi chữ *thư họa*, chỉ ranh giới quang học chân trời do giới hạn thị lực mắt người tạo nên.
 - **6. Đốc (Đốc Kinh Vĩ):** Động từ *quan sát kiểm chuẩn* trục **Kinh (Nam–Bắc)** và **Vĩ (Đông–Tây)** khi chia đĩa thiên bàn thành 4 góc vuông 91° 5/16°.
-- **7. Xuy Luật · Hoàng Chung · Thổ Thán:** Dẫn *Tấn Luật Lịch Chí* tả lễ Hoàng Đế dùng **12 ống luật & tro ngọc · than đất** vào Đông Chí – Hạ Chí nghe **Bát Âm** đo khí Dương/Âm — nối thẳng vào thiên *Quan Luật Thính Âm* của *Chu Bễ*.
+- **7. Xuy Luật · Hoàng Chung · Thổ Thán:** Dẫn *Tấn Luật Lịch Chí* tả lễ Hoàng Đế dùng **12 ống luật xem khí tro bay và cân đất than** vào Đông Chí – Hạ Chí nghe **Bát Âm** đo khí Dương/Âm — nối thẳng vào thiên *Quan Luật Thính Âm* của *Chu Bễ*.
 
 ---
 
@@ -194,9 +194,9 @@ Phần kết **Chu Bễ Toán Kinh** dựng bộ hằng số toán học nền t
 | :--- | :--- | :--- | :--- |
 | **Câu Cổ Viên Phương Đồ** | Đồ hình chứng minh định lý tam giác vuông của Triệu Sảng | Xếp 4 tam giác vuông (*Chu Thực*) quanh ô vuông giữa (*Trung Hoàng Thực*) bằng tổng bình phương 2 cạnh góc vuông | Gốc trực tiếp cho giải toán hình học & khai phương cổ đại Trung Hoa |
 | **Thất Hành Lục Gian** | Bảy vòng quỹ đạo và sáu khoảng cách của Mặt Trời | 7 đường tròn đồng tâm (Nội 238.000 lý Hạ Chí → Ngoại 476.000 lý Đông Chí), cách nhau 19.833 1/3 lý mỗi Trung Khí | Mô hình toán học Cái Thiên giải thích độ dài ngày đêm & 24 tiết khí |
-| **Tuyển Ki Tứ Du** | Chu kỳ dịch chuyển ngày/đêm của ngôi sao quanh Bắc Cực | Bắc Cực quay quanh **Thiên Trung** bán kính 11.500 lý (ĐK 23.000 lý), định 4 cực giờ Tý–Ngọ–Mão–Dậu | Giải thích độ lệch sao Cực & cơ sở ngắm **Du Nghi** chia 28 Tú |
+| **Tuyền Ki Tứ Du** | Chu kỳ dịch chuyển ngày/đêm của ngôi sao quanh Bắc Cực | Bắc Cực quay quanh **Thiên Trung** bán kính 11.500 lý (ĐK 23.000 lý), định 4 cực giờ Tý–Ngọ–Mão–Dậu | Giải thích độ lệch sao Cực & cơ sở ngắm **Du Nghi** chia 28 Tú |
 | **Chương · Bộ · Toại · Thủ · Cực** | Năm bậc chu kỳ lịch pháp cổ truyền (19 → 31.920 năm) | **Chương 19 · Bộ 76 (27.759 ngày chẵn) · Toại 1.520 · Thủ 4.560 · Cực 31.920 năm** | Nền tảng toán học hợp nhất **Lịch Âm (Sóc)** và **Lịch Dương (Tiết Khí)** |
-| **Nguyệt Hậu Thiên (13° 7/19)** | Tốc độ Mặt Trăng di chuyển ngược về Đông mỗi ngày | Sau 76 năm Mặt Trăng đi 1.016 vòng so với Mặt Trời 76 vòng → lùi cung 13° 7/19 ngày và Sóc = 29d 499/940 | Chuẩn hóa phép tính hợp sóc, nhật thực & **Sáu Bậc Bất Cập Cố Xá** |
+| **Nguyệt Hậu Thiên (13° 7/19)** | Tốc độ Mặt Trăng di chuyển ngược về Đông mỗi ngày | Sau 76 năm Mặt Trăng đi 1.016 vòng so với Mặt Trời 76 vòng → lùi cung 13° 7/19 ngày và Sóc = 29 ngày 499/940 | Chuẩn hóa phép tính hợp sóc, nhật thực & **Sáu Bậc Bất Cập Cố Xá** |
 | **Yển Củ · Phúc Củ** *(Trùng Sai)* | Hai tư thế dùng thước Củ đo chiều cao và độ sâu vật xa | Đặt cọc Bễ hai điểm đo góc nhìn để tính độ cao/xa (*như phép ống trúc 8 thước tính đường kính Mặt Trời 1.250 lý*) | Tiền đề trực tiếp của kỹ thuật đo đạc **Trùng Sai** trong trắc địa cổ đại |
 
 ### Chuẩn Khảo Chứng Bản Văn Văn Uyên Các Tứ Khố Quyển 786
