@@ -5398,7 +5398,7 @@ def yi_lexicon_restored_wikilinks(corpus_id: int) -> dict:
     }
 
 
-@app.get("/api/yi-lexicon/restored/{corpus_id}/download")
+@app.get("/api/yi-lexicon/restored/{corpus_id}/download", dependencies=[Depends(_dep_require_owner)])
 def yi_lexicon_restored_download(corpus_id: int, fmt: str = "md"):
     """Download restored content.
 

@@ -229,7 +229,7 @@ def do_hinh_payload() -> dict:
     ]
     skch = sinh_khac_che_hoa_payload()
     return {
-        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, p21-40 (vòng đọc sâu 2, 2026-06-13)",
+        "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, tr. 21–40 (lược thuật học thuật)",
         "truc_chinh": "thời gian — mọi đồ hình đọc theo nhịp vận động của vũ trụ tính bằng đơn vị thời gian (nhịp thời sinh học)",
         "thai_cuc": {
             "mo_ta": "Hình tròn 2 nửa đen-trắng, ranh giới chữ S; trắng=dương, đen=âm; "
@@ -303,7 +303,7 @@ def do_hinh_payload() -> dict:
                        "DƯƠNG (mạnh, dọc). Sâu hơn: mỗi thanh ánh xạ một NGŨ HÀNH qua độ cao + tâm sinh "
                        "lý + tạng phủ (Thượng=Hỏa/vui, Khứ=Mộc/giận, Đoản+Trường=Thổ/bình thản-lo, "
                        "Hồi=Kim/buồn, Hạ=Thủy/kinh hãi) → 6 thanh nối thẳng vào hệ ngũ hành. Tô màu "
-                       "theo hành. LƯU Ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu (attribution).",
+                       "theo hành. Lưu ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu.",
             "thanh": SAU_THANH,
             "tieng_vung_mien": TIENG_VUNG_MIEN,
             "nguon": "Lê Văn Sửu — Học Thuyết ÂDNH, Chương 4 p146-178 (luận điểm tác giả)",
@@ -343,7 +343,7 @@ def do_hinh_payload() -> dict:
                 "vừa phải": "Vuông · Vàng · Thổ (lo)", "hơi lớn": "Tam giác · Trắng · Kim (buồn)",
                 "rất lớn": "Gấp nhiều khúc · Đen · Thủy (sợ)",
             },
-            "vn_khac_tq": "LƯU Ý (attribution): bảng hình thể người Việt KHÁC người Trung Quốc — "
+            "vn_khac_tq": "Lưu ý: bảng hình thể người Việt KHÁC người Trung Quốc — "
                           "3 hành Thủy/Mộc/Thổ trùng, nhưng HỎA↔KIM HOÁN VỊ (Kim người Việt = tam "
                           "giác = Hỏa người TQ). Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, "
                           "bảng TQ chỉ là quy ước. (p198, Địa lý ngũ quyết)",

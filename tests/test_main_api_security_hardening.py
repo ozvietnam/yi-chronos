@@ -775,3 +775,80 @@ def test_317_glossary_and_battu_markdown_clean() -> None:
         hanh_dong=p0["hanh_dong"], sach_nguon=["Trích Thiên Tủy"],
     ))
     assert p0["path_id"] not in md_tc and p0["ten_viet"] in md_tc
+
+
+def test_319_tu_vi_pd_wall_and_restored_download_owner_only() -> None:
+    """Ca 319 (CD319-P1-01 + CD319-P2-01): khóa restored download owner-only, lọc non-PD cụm Tử Vi, sạch ghi chú & 404."""
+    from unittest.mock import patch
+
+    with patch("api.auth.get_current_user", return_value=None):
+        assert client.get("/api/yi-lexicon/restored/20/download?fmt=md").status_code == 401
+    with patch("api.auth.get_current_user", return_value={"user_id": 2, "role": "user"}):
+        assert client.get("/api/yi-lexicon/restored/20/download?fmt=md").status_code == 403
+
+    fake_vs = {
+        "stars": [
+            {
+                "sao_vi": "Bác Sĩ",
+                "items": [
+                    {"dich": "x", "quote_goc": "y", "nguon": "Tử Vi Hàm Số"},
+                    {"dich": "ok", "quote_goc": "ok", "nguon": "Tử Vi Đạo Tạng (Hán)"},
+                ],
+                "cung_items": [],
+                "ket_hop_items": [],
+            },
+            {
+                "sao_vi": "Lộc Tồn",
+                "items": [{"dich": "x", "quote_goc": "y", "nguon": "Trung Châu Tử Vi Đẩu Số"}],
+                "cung_items": [],
+                "ket_hop_items": [],
+            },
+        ],
+        "total": 2,
+        "disclaimer": "d",
+    }
+    fake_tm = {
+        "dong_cung": {
+            "nguyen_tac": {"text": "q", "source": "Tử Vi Đẩu Số Toàn Thư (Vũ Tài Lục)"},
+            "luan": [{"text": "q", "source": "Nghiệm Lý Toàn Thư (Thiên Lương)"}],
+        },
+        "khac_cung": {
+            "intro": "i",
+            "vi_tri": [{"palace": "Mệnh", "y_nghia": [{"text": "q", "source": "Nghiệm Lý Toàn Thư (Thiên Lương)"}], "chua_co_nguon": False}],
+        },
+    }
+    with (
+        patch("api.auth.get_current_user", return_value=None),
+        patch("engine.tu_vi.vong_sao.list_vong_sao", return_value=fake_vs),
+        patch("engine.tu_vi.than_cu.list_than_menh", return_value=fake_tm),
+    ):
+        r_vs = client.get("/api/tu-vi/vong-sao")
+        assert r_vs.status_code == 200
+        assert r_vs.headers.get("cache-control") == "private, no-store"
+        body_vs = r_vs.json()
+        assert body_vs["total"] == 1 and len(body_vs["stars"]) == 1
+        assert body_vs["stars"][0]["items"][0]["nguon"] == "Tử Vi Đạo Tạng (Hán)"
+
+        r_tm = client.get("/api/tu-vi/than-menh")
+        assert r_tm.status_code == 200
+        assert r_tm.headers.get("cache-control") == "private, no-store"
+        assert r_tm.json()["dong_cung"]["nguyen_tac"] is None
+        assert r_tm.json()["dong_cung"]["luan"] == []
+        assert r_tm.json()["khac_cung"]["vi_tri"][0]["chua_co_nguon"] is True
+
+    r_sp = client.get("/api/tu-vi/star-profiles")
+    assert r_sp.status_code == 200
+    assert r_sp.headers.get("cache-control") == "private, no-store"
+    assert "vòng đọc sâu" not in r_sp.text
+    assert "trung-chau-tu-vi-dau-so-2" not in r_sp.text
+    assert "tu-vi-dau-so-toan-thu-vu-tai-luc" not in r_sp.text
+
+    r_dh = client.get("/api/tu-vi/do-hinh-co")
+    assert r_dh.status_code == 200
+    assert "vòng đọc sâu" not in r_dh.text and "(attribution)" not in r_dh.text
+
+    r_tq = client.get("/api/tu-vi/q4/thien-quan-archetype/Ty/1")
+    assert r_tq.status_code == 404
+
+    from engine.hoang_cuc import SOURCE_REF
+    assert "Mốc cũ '1980" not in SOURCE_REF

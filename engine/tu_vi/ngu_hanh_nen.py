@@ -417,7 +417,7 @@ def vong_sinh_khac() -> dict:
                 "là sự vận động của vũ trụ tính bằng ĐƠN VỊ THỜI GIAN — đối ứng hiện đại "
                 "là 'nhịp thời sinh học' (chronobiology)."
             ),
-            "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, p4-20 (vòng đọc sâu 1, 2026-06-13)",
+            "nguon": "Lê Văn Sửu — Học Thuyết Âm Dương Ngũ Hành, tr. 4–20 (lược thuật học thuật)",
         },
         "hanh": HANH_VAN_DONG,
         "khi_hoa_mua": KHI_HOA_MUA,

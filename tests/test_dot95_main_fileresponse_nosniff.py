@@ -25,7 +25,10 @@ def test_main_fileresponse_downloads_set_nosniff_and_sanitize_title(tmp_path: Pa
         restored_path=str(restored_dir),
     )
     fake_manifest = SimpleNamespace(book_slug='book"\r\nX-Injected: 1/../evil')
-    with patch("api.main._load_book_manifest", return_value=(fake_corpus, fake_manifest)):
+    with (
+        patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}),
+        patch("api.main._load_book_manifest", return_value=(fake_corpus, fake_manifest)),
+    ):
         resp_lex = client.get("/api/yi-lexicon/restored/999/download?fmt=md")
     assert resp_lex.status_code == 200, (resp_lex.status_code, resp_lex.text)
     assert resp_lex.headers.get("x-content-type-options") == "nosniff"
@@ -35,7 +38,10 @@ def test_main_fileresponse_downloads_set_nosniff_and_sanitize_title(tmp_path: Pa
 
     # Empty slug falls back cleanly to "book"
     fake_manifest_empty = SimpleNamespace(book_slug='"""///..')
-    with patch("api.main._load_book_manifest", return_value=(fake_corpus, fake_manifest_empty)):
+    with (
+        patch("api.auth.get_current_user", return_value={"user_id": 1, "role": "owner"}),
+        patch("api.main._load_book_manifest", return_value=(fake_corpus, fake_manifest_empty)),
+    ):
         resp_lex_empty = client.get("/api/yi-lexicon/restored/999/download?fmt=md")
     assert resp_lex_empty.status_code == 200
     assert resp_lex_empty.headers.get("content-disposition") == 'attachment; filename="book.md"'
