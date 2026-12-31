@@ -6,7 +6,9 @@
 
 | PR | Merge SHA | Ngày (UTC) | Nội dung chính |
 |---|---|---|---|
-| `#664` | `f10abeb9a` | 2026-12-31T00:39:13Z | Đồng bộ `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py` khớp từng byte với 4 SVG sạch + thêm chốt `FORBIDDEN_TOKENS` |
+| `#664` | `f10abeb9a` | 2026-12-31T00:39:13Z | Đồng bộ `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py` và thêm chốt `FORBIDDEN_TOKENS` *(bản này vẫn còn 2 lỗi thị giác P1 ở `tam-dinh-ngu-quan.svg` & `ba-ho-van-tay-galton.svg`, đã được vá ở `#673`)* |
+| `#673` | `0d04a229a` | 2026-12-31T00:52:37Z | Vá 2 lỗi P1 trên SVG (`translate(86,92)` giữ đủ chữ `T` `"Thượng Đình"`, `● 1 Core   ▲ 1 Delta` bằng hình vector nội tuyến), tách `Sinh đạo` khỏi viền tay, thêm `box-sizing: border-box` ở `build_4_editions_0051.py` |
+| `#687` | `9315ea3ca` | 2026-12-31T01:04:19Z | Tái xuất 5/5 PDF A5 nhúng (`4.748.161 B → 4.746.668 B`, giảm `-1.493 B`, `margin_right = 39,69 pt`, `0,00 pt` tràn lề) bằng SVG & CSS đã vá ở `#673` |
 | `#677` | `117d83d6a` | 2026-12-31T00:52:42Z | Chốt kiểm từ cấm không phân biệt hoa–thường (`if tok.lower() in low:`) trong `sinh_svg_giai_phau.py` |
 | `#676` | `a2bdaa68e` | 2026-12-31T00:53:27Z | Sửa lỗi đo giọng 5 giây trên iOS Safari/WebView: tạo `AudioContext` và gọi `resume()` đồng bộ trước `await getUserMedia`, xóa sạch mảng mẫu trong `finally` |
 | `#688` | `b9825108a` | 2026-12-31T01:07:19Z | Đóng 2 P2 của `#676`: bọc `ctx.resume()` trong `try/finally` và khóa thêm 3 ca biên đồng thời trong `nhanTuongVoiceMeter.test.js` |
@@ -25,11 +27,11 @@
 | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | 28 | 255.927 | `nhan-tuong-tay-phuong-cheiro-galton` | 18 |
 | **Tổng cộng (6/6 ấn phẩm)** | **229** | **6.106.498** | **6/6 gói `strata12-v1`** | **77** |
 
-> Số đo byte lấy trực tiếp từ `origin/main` (`a2c5f40f6`) sau khi các đợt biên tập PDF nối tiếp cập nhật dấu thời gian.
+> Số đo byte lấy trực tiếp từ `origin/main` (`a2c5f40f6`) sau khi `#687` tái xuất 5/5 PDF bằng bộ SVG và CSS `box-sizing: border-box` đã vá ở `#673` (`4.748.161 B → 4.746.668 B`, `-1.493 B`).
 
-## 3. Đóng ghi chú P2 & bước tiếp theo
+## 3. Gia cố phòng thủ & bước tiếp theo
 
-- Đã đổi tên `test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon` thành `test_all_six_nhan_tuong_pd_books_are_free_of_raw_machine_jargon` trong `tests/test_unified_library_catalog.py` (đóng P2 `#692`).
-- Đã bổ sung quét `reversed_statement_vi` và `epistemic_stop_boundary_vi` trong `tests/test_nhan_tuong_api.py` (đóng P2 `#695`).
-- Các PR đang chạy kiểm tra tự động (đã đạt kiểm toán độc lập): `#699` (ấn phẩm thứ 7 *Nguyệt Ba Đỗng Trung Ký*, 13 trang A5, 10 chương) và `#707` (3 câu đọc mẫu bình tĩnh 5 giây cạnh nút đo giọng).
-- Bước kế: sau khi `#699` gộp, nối *Nguyệt Ba Đỗng Trung Ký* vào `restored_books.py`, bộ kiểm thử danh mục và `NhanTuongPanel.vue`, đồng thời kiểm chứng trực tiếp trên `https://kinhdich.online`.
+- Đã đổi tên `test_all_four_nhan_tuong_pd_books_are_free_of_raw_machine_jargon` thành `test_all_six_nhan_tuong_pd_books_are_free_of_raw_machine_jargon` trong `tests/test_unified_library_catalog.py` (mở rộng đặt tên khớp 6 ấn phẩm).
+- Đã bổ sung quét phòng thủ `reversed_statement_vi` và `epistemic_stop_boundary_vi` trong `tests/test_nhan_tuong_api.py`. *(Các mục P2 thật của `#695`: `microexpression` đã sửa ở `#701` và `build_pack_and_books.py:751` đã đồng bộ ở `#706`; `scope=core` và payload test còn theo dõi riêng.)*
+- Đã gộp bổ sung: `#699` (`23e7b7039`, ấn phẩm thứ 7 *Nguyệt Ba Đỗng Trung Ký*, 13 trang A5, 10 chương), `#701` (`microexpression`), `#703` (`AudioContext 'interrupted'` + `resume()` lần 2 sau `getUserMedia`), và `#707` (3 câu đọc mẫu bình tĩnh 5 giây).
+- Bước kế: hoàn tất gộp `#718` (đấu nối *Nguyệt Ba Đỗng Trung Ký* vào `restored_books.py`, bộ kiểm thử danh mục và `NhanTuongPanel.vue`), đồng thời kiểm chứng trực tiếp trên `https://kinhdich.online`.

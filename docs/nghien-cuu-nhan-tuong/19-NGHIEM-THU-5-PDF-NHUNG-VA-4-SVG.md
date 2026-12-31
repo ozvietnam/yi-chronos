@@ -16,15 +16,15 @@
 | 62 | `#642` | `8ea031f98` | Biến 3 thẻ lộ trình 7 ngày thành ô chạm đánh dấu thực hành hôm nay trong RAM tạm (`0/N → N/N`, không `localStorage`, tự reset khi đổi bản đọc). | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
 | 63 | `#644` | `a692ec9f1` | Gia cố bảo mật: thêm `X-Content-Type-Options: nosniff` (cả 3 route `POST` + `/svg/*`) và `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'` cho `/api/nhan-tuong/svg/{kind}`. | `oz-pr-auditor ĐẠT` · CI xanh · Đã gộp |
 
-## 2. Tổng kiểm kê 5/5 ấn phẩm PDF A5 nhúng sẵn (**202 trang · 4.748.161 B · 65 chuyên khảo `index_12_tang.json`**)
+## 2. Tổng kiểm kê 5/5 ấn phẩm PDF A5 nhúng sẵn sau `#687` (**202 trang · 4.746.668 B · 65 chuyên khảo `index_12_tang.json`**)
 
 | # | Ấn phẩm | Tệp nhúng (`data/published/`) | Trang A5 | Dung lượng | `index_12_tang.json` |
 |---|---|---|---|---|---|
-| 1 | *Băng Giám · Tâm Tướng · Tuân Tử* | `nhan-tuong-bang-giam-co-dien-v1.0.pdf` | 34 | 1.454.885 B | Có (`10` chuyên khảo) |
-| 2 | *Ma Y · Toàn Biên · Thái Thanh* | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | 78 | 1.479.730 B | Có (`7` chuyên khảo) |
-| 3 | *Nhân Luân Đại Thống Phú (Tứ Khố)* | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | 34 | 472.766 B | Có (`10` chuyên khảo nguyên văn `oldid=762464/762468`) |
-| 4 | *Thiết Quan Đao & Hứa Phụ* | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | 28 | 1.083.386 B | Có (`20` chuyên khảo) |
-| 5 | *Cheiro & Galton (1892)* | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | 28 | 257.394 B | Có (`18` chuyên khảo: `2` gốc + `13` Galton + `3` kiểm định) |
+| 1 | *Băng Giám · Tâm Tướng · Tuân Tử* | `nhan-tuong-bang-giam-co-dien-v1.0.pdf` | 34 | 1.454.874 B | Có (`10` chuyên khảo) |
+| 2 | *Ma Y · Toàn Biên · Thái Thanh* | `nhan-tuong-ma-y-thai-thanh-v1.0.pdf` | 78 | 1.479.716 B | Có (`7` chuyên khảo) |
+| 3 | *Nhân Luân Đại Thống Phú (Tứ Khố)* | `nhan-tuong-nhan-luan-dai-thong-phu-v1.0.pdf` | 34 | 472.755 B | Có (`10` chuyên khảo nguyên văn `oldid=762464/762468`) |
+| 4 | *Thiết Quan Đao & Hứa Phụ* | `nhan-tuong-thiet-quan-dao-hua-phu-v1.0.pdf` | 28 | 1.083.396 B | Có (`20` chuyên khảo) |
+| 5 | *Cheiro & Galton (1892)* | `nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf` | 28 | 255.927 B | Có (`18` chuyên khảo: `2` gốc + `13` Galton + `3` kiểm định) |
 
 ## 3. Ghi chú kỹ thuật phát hiện & xử lý
 - *(Đính chính sau kiểm toán độc lập hậu `#650`/`#664`)*: Bản SVG cũ tại `#634`/`#635` còn **2 lỗi thị giác P1** (`tam-dinh-ngu-quan.svg` cắt mất chữ `T` của `"Thượng Đình"` thành `"hượng Đình"` và `ba-ho-van-tay-galton.svg` chứa ký tự `▲` ra `□` trên CairoSVG), `long-ban-tay-cheiro.svg` nhãn `Sinh đạo (Life)` cắt ngang viền bàn tay, và `build_4_editions_0051.py` thiếu `box-sizing: border-box` cho `.svg-plate img` (`+3,20pt`) cùng đường dẫn tuyệt đối cố định. Toàn bộ mã nguồn SVG, CSS (`#673`) và **cả 5/5 tệp PDF A5 nhúng trong `data/published/`** (`202` trang, `margin_right = 39,69pt` chuẩn `0,00pt` tràn lề, `old_galton_txt = 0`, tái xuất qua `rebuild_pdf_from_content_md.py` & `render_book5_nhan_luan_pdf.py`) đã được vá và nghiệm thu sạch.
