@@ -396,8 +396,10 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).not.toContain("*Hiệp Kỷ");
   expect(host.querySelector(".pt-tet-phongvi")?.textContent).toContain("Hiệp Kỷ Biện Phương Thư");
   expect(host.querySelector('[data-test="cung-phi-base-rate"]')?.textContent).toContain("55,56%");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("180 năm 1864–2043");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("47,22%");
   expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("Tây Bắc");
+  expect(host.querySelector('[data-test="phi-tinh-base-rate"]')?.textContent).toContain("3 lần Nhị Ngũ giao gia");
 
   const xdTab = Array.from(host.querySelectorAll(".pt-tab")).find((el) => el.textContent.includes("Xông Đất"));
   expect(xdTab).toBeTruthy();
@@ -430,4 +432,10 @@ it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng
   expect(note).toContain("10,00%");
   expect(note).toContain("31,37%");
   expect(note).toContain("5,75%");
+  const ptNote = host.querySelector('[data-test="duong-trach-phi-tinh-base-rate"]')?.textContent || "";
+  expect(ptNote).toContain("1864–2043");
+  expect(ptNote).toContain("2.160 đồ bàn tháng");
+  expect(ptNote).toContain("55,56%");
+  expect(ptNote).toContain("44,44%");
+  expect(ptNote).toContain("22,64%");
 });

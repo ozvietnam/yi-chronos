@@ -464,6 +464,12 @@ async function runXongDat() {
             </div>
           </div>
           <p class="pt-muted">{{ dtResult.phi_tinh.epistemic_note }}</p>
+          <p class="pt-muted" data-test="duong-trach-phi-tinh-base-rate">
+            Tỷ lệ nền toàn chu kỳ Đại Tam Nguyên 180 năm (1864–2043 · 2.160 đồ bàn tháng):
+            không có đồ bàn nào sạch 8/8 hướng (luôn có 3–5/8 hướng mang cờ · trung bình 3,78/8 = 47,22%).
+            Theo hướng, Càn (Tây Bắc) mang cờ nhiều nhất (1.200/2.160 = 55,56%), Khảm và Đoài 50,00%, 5 hướng còn lại 44,44%.
+            Mọi năm (180/180) đều có 1–3 lần Nhị Ngũ giao gia (55,56% số năm có 3 lần); 432/1.908 (22,64%) lượt Sao đương vận trùng 2/5.
+          </p>
         </article>
       </div>
     </div>
@@ -703,9 +709,9 @@ async function runXongDat() {
           </article>
         </div>
         <p class="pt-muted" data-test="phi-tinh-base-rate">
-          Tỷ lệ nền cảnh báo năm (chu kỳ 36 năm 2020–2055): mỗi năm luôn có 3–5/8 hướng mang cờ truyền thống (trung bình 3,78/8 = 47,22%).
+          Tỷ lệ nền cảnh báo năm (toàn chu kỳ Đại Tam Nguyên 180 năm 1864–2043): mỗi năm luôn có 3–5/8 hướng mang cờ truyền thống (75/70/35 năm · trung bình 3,78/8 = 47,22%; riêng Càn Tây Bắc cao nhất 55,56%).
           <template v-if="tetPhongViResult.survey_year === 2027">
-            Riêng năm Đinh Mùi 2027 (sao 9 nhập Trung Cung), có 4/8 hướng mang cờ (Bắc, Tây, Tây Nam, Đông Bắc), nên Đông Tứ còn 3/4 hướng hợp sạch cờ và Tây Tứ còn 1/4 (Tây Bắc).
+            Riêng năm Đinh Mùi 2027 (sao 9 nhập Trung Cung), có 4/8 hướng mang cờ (Bắc, Tây, Tây Nam, Đông Bắc) và 3 lần Nhị Ngũ giao gia (tháng tiết khí 3 Tây, 9 Bắc, 12 Tây), nên Đông Tứ còn 3/4 hướng hợp sạch cờ và Tây Tứ còn 1/4 (Tây Bắc).
           </template>
           Không có năm nào sạch cả 8/8 hướng — chỉ nên dùng làm gợi ý giữ sạch thoáng, gọn gàng và giảm ồn.
         </p>
