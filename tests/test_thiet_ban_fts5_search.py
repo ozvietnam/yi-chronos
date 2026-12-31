@@ -1,0 +1,79 @@
+"""Regression tests for Thiết Bản FTS5 search safety, LIKE escaping, and read-only SQLite URI."""
+
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+import api.main as main_mod
+from engine.thiet_ban import verses
+
+client = TestClient(main_mod.app)
+
+
+def _seed_db(db_path: Path) -> None:
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute(
+            """CREATE TABLE tabular_verses (
+                verse_id INTEGER PRIMARY KEY,
+                book_corpus_id TEXT,
+                seq_no INTEGER,
+                volume TEXT,
+                zh TEXT,
+                vi TEXT,
+                age_marks_raw TEXT,
+                seq_confidence TEXT,
+                page_pdf INTEGER
+            )"""
+        )
+        conn.execute(
+            """CREATE VIRTUAL TABLE tabular_verses_fts
+               USING fts5(vi, content='tabular_verses', content_rowid='verse_id')"""
+        )
+        rows = [
+            (1, verses.CORPUS, 1001, "子集", "乾坤定位", "Trời đất định vị bình an", "", "vi-tri-2", 1),
+            (2, verses.CORPUS, 1002, "子集", "100%_龍", "Phụ tử hòa thuận", "", "vi-tri-2", 2),
+        ]
+        conn.executemany(
+            "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            rows,
+        )
+        conn.execute("INSERT INTO tabular_verses_fts(rowid, vi) VALUES (1, 'Trời đất định vị bình an')")
+        conn.execute("INSERT INTO tabular_verses_fts(rowid, vi) VALUES (2, 'Phụ tử hòa thuận')")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def test_search_handles_fts5_operators_punctuation_and_like_wildcards(tmp_path: Path) -> None:
+    special_dir = tmp_path / "dir #1 %20"
+    special_dir.mkdir()
+    db_path = special_dir / "wiki.sqlite3"
+    _seed_db(db_path)
+
+    with patch.object(verses, "DB_PATH", db_path):
+        for bad_q in ("AND", "OR", "NOT", "NEAR", "a:b", "x-y", '""', "()", "!!!", "AND OR NOT"):
+            res = client.get("/api/thiet-ban/search", params={"q": bad_q})
+            assert res.status_code == 200, f"q={bad_q!r} -> {res.status_code}"
+            assert res.json()["status"] == "ok"
+
+        ok_vi = client.get("/api/thiet-ban/search", params={"q": "bình an"})
+        assert ok_vi.status_code == 200
+        assert [r["seq_no"] for r in ok_vi.json()["results"]] == [1001]
+
+        ok_cjk = client.get("/api/thiet-ban/search", params={"q": "龍"})
+        assert ok_cjk.status_code == 200
+        assert [r["seq_no"] for r in ok_cjk.json()["results"]] == [1002]
+
+        # LIKE wildcard must be escaped (should not match 1001)
+        esc_cjk = client.get("/api/thiet-ban/search", params={"q": "%_龍"})
+        assert esc_cjk.status_code == 200
+        assert [r["seq_no"] for r in esc_cjk.json()["results"]] == [1002]
+
+        no_match = client.get("/api/thiet-ban/search", params={"q": "乾%"})
+        assert no_match.status_code == 200
+        assert no_match.json()["results"] == []
