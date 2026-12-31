@@ -2,7 +2,7 @@
   "book_id": "ky-mon-thai-bach-am-kinh-ly-thuyen-pd",
   "title_vi": "Thần Cơ Chế Địch Thái Bạch Âm Kinh — 10 Quyển 100 Thiên (Lý Thuyên · Đường)",
   "title_orig": "神機制敵太白陰經（十卷百篇 · 唐李筌撰）",
-  "author": "Lý Thuyên [Triều Đường, Lời Tựa ghi Hà Đông Tiết Độ Sử Đô Ngu Hầu · Tứ Khố ghi Kinh Nam Tiết Độ Phó Sứ]",
+  "author": "Lý Thuyên [Triều Đường, Lời Tựa ghi Hà Đông Tiết Độ Sứ Đô Ngu Hầu · Tứ Khố ghi Kinh Nam Tiết Độ Phó Sứ]",
   "school": "thai_at",
   "subject_id": "ky_mon_thai_at",
   "pages": 10,
@@ -15,6 +15,6 @@
   "public_domain": true,
   "source_license_spdx": "PUBLIC-DOMAIN",
   "source_url": "https://zh.wikisource.org/wiki/%E5%A4%AA%E7%99%BD%E9%99%B0%E7%B6%93",
-  "bytes_utf8": 38336,
+  "bytes_utf8": 38351,
   "language": "vi"
 }

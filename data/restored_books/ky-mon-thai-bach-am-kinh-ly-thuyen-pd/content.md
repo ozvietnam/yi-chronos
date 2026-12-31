@@ -2,7 +2,7 @@
 
 # Thần Cơ Chế Địch Thái Bạch Âm Kinh — 10 Quyển 100 Thiên (Lý Thuyên · Triều Đường)
 
-**Nguyên tác:** *Thần Cơ Chế Địch Thái Bạch Âm Kinh* · **Soạn giả:** Lý Thuyên *(nhà lý luận quân sự & thuật số Trung Đường, Lời Tựa ghi Hà Đông Tiết Độ Sử Đô Ngu Hầu; Tứ Khố Đề Yếu & Tập Tiên Truyện ghi Kinh Nam Tiết Độ Phó Sứ · Tiên Châu Thứ Sử)* · **Bản văn:** *10 Quyển (88 thiên đánh số liên tục ở Quyển 1–8 cùng 2 quyển Độn Giáp · Tạp Thức không đánh số thiên; mục lục Tứ Khố chép 100 thiên gồm phần tổng tựa & 2 thiên đầu hữu lục vô thư)* · **Thể loại:** Kỳ Môn Độn Giáp · Lục Nhâm Huyền Nữ Thức · Thiên Văn Phong Giác & Binh Pháp Cửu Cung
+**Nguyên tác:** *Thần Cơ Chế Địch Thái Bạch Âm Kinh* · **Soạn giả:** Lý Thuyên *(nhà lý luận quân sự & thuật số Trung Đường, Lời Tựa ghi Hà Đông Tiết Độ Sứ Đô Ngu Hầu; Tứ Khố Đề Yếu & Tập Tiên Truyện ghi Kinh Nam Tiết Độ Phó Sứ · Tiên Châu Thứ Sử)* · **Bản văn:** *10 Quyển (88 thiên đánh số liên tục ở Quyển 1–8 cùng 2 quyển Độn Giáp · Tạp Thức không đánh số thiên; mục lục Tứ Khố chép 100 thiên gồm phần tổng tựa & 2 thiên đầu hữu lục vô thư)* · **Thể loại:** Kỳ Môn Độn Giáp · Lục Nhâm Huyền Nữ Thức · Thiên Văn Phong Giác & Binh Pháp Cửu Cung
 
 ## Duyên Khởi Dâng Sớ & Tích «Tung Sơn Hổ Khẩu» Nối Hoàng Đế Âm Phù Kinh
 
@@ -112,7 +112,7 @@ Hai quyển thực hành kỹ thuật **Quyển 4 & Quyển 5** được học g
 - **Yển Nguyệt Doanh (Thiên 66 — trại hình trăng khuyết dựa lưng núi đồi); Âm Dương Đội (Thiên 67 — mỗi đội 50 người gồm 5 Hỏa trưởng + 45 lính: Tả công Dương đội 1→9, Hữu thủ Âm đội 9→1);** diễn tập **Giáo Kỳ** (trận cờ Trắng hợp/Đỏ tách), **Thảo Giáo** (săn mùa Đông 15 dặm), **Giáo Nỗ** (nỏ xoay vòng trong nạp ngoài bắn) và kết luận sâu sắc: *giáo tập có hình đồ, lâm trận biến hóa vô hình như nước!*
 - **Quyển 7 (Thiên 73–81 · Tế Văn · Lộ Bố & 27 Phương Y Dược):**
 - 8 bài văn tế quân uy nghi (*Mã Nha · Mã Mã · Xi Vưu · Danh Sơn · Đại Xuyên · Phong Bá · Vũ Sư · Tỳ Sa Môn Thiên Vương*) và đặc biệt câu chuyện **Tỳ Sa Môn Thiên Vương** ở Vu Điền / An Tây: Đường Huyền Tông mời **Bất Không Tam Tạng** trì chân ngôn cầu Bắc Phương Thiên Vương cứu thành, ngay lập tức chuột vàng/đen trong trại giặc cắn đứt sạch dây cung giúp giải vây An Tây! Kèm mẫu **Lộ Bố** báo thắng trận.
-- **Thiên 80–81 (27 Phương Thuốc Người & Ngựa):** **20 bài trị bệnh người** (*Nhiệt bệnh · Xích ban tử sang · Thiên hành nhét mũi · Sốt rét Miết Giáp/Thường Sơn kèm Đương Quy Lục Vị Tán · Quỷ Tiễn Hoàn · 4 bài kiết lỵ Ngũ Vị/Cốc/Huyết/Nồng · Hoắc loạn · Chuột rút dùng gừng · Đeo hoàn Hùng Hoàng phòng 5 binh độc · Bị ngựa cắn & mủ độc · 3 bài kim sang lòi ruột/mũi tên Bạch Liễm + Bán Hạ/rách gân · 2 bài ngã ngựa ứ huyết & gãy tay chân*) và **7 bài trị 408 bệnh ngựa** (*Xuân Hạ Thu Đông quán mã · Nhiệt bất thực · Lậu đề · Nội hoàng · Chuyển bào · Kết thảo · Trùng tảng*).
+- **Thiên 80–81 (27 Phương Thuốc Người & Ngựa):** **20 bài trị bệnh người** (*Nhiệt bệnh · Xích ban tử sang · Thiên hành nhét mũi · Sốt rét Miết Giáp/Thường Sơn kèm Đương Quy Lục Vị Tán · Quỷ Tiễn Hoàn · 4 bài kiết lỵ Ngũ Vị/Cốc/Huyết/Nồng · Hoắc loạn · Chuột rút dùng gừng · Đeo hoàn Hùng Hoàng phòng 5 binh độc · Bị ngựa cắn & mủ độc · 3 bài kim sang lòi ruột/mũi tên Bạch Liễm + Bán Hạ/thương trúng phá kinh · 2 bài ngã ngựa ứ huyết & gãy tay chân*) và **7 bài trị 408 bệnh ngựa** (*Xuân Hạ Thu Đông quán mã · Nhiệt bất thực · Lậu đề · Nội hoàng · Chuyển bào · Kết thảo · Trùng tảng*).
 
 ---
 
