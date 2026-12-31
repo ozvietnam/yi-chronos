@@ -163,17 +163,22 @@ def test_w36_domain_accuracy_and_scholarly_notes() -> None:
         "138.240",
         "122.880",
         "289.816.576",
+        "298.598.400",
         "17.024",
         "18.662.400",
         "147.456",
         "294.912",
         "324 Vị",
+        "Đoài Khảm vi Khốn",
+        "ký vô tâm quá",
         "Sáu Vật Câu Cá",
         "Địch Nhân Kiệt",
         "Dĩ Vật Quan Vật",
         "Từ Điển 4 Cột",
     ):
         assert req in sy, f"Missing marker in Suoyin: {req}"
+    for stale in ("Hội Từ", "Sóc Vọng"):
+        assert stale not in sy, f"Stale error in Suoyin: {stale}"
 
     xx = (_ROOT / "data" / "restored_books" / "tu-vi-tinh-hoc-dai-thanh-quyen-11-30-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -190,6 +195,13 @@ def test_w36_domain_accuracy_and_scholarly_notes() -> None:
         "Thiên Tang",
         "Hợp Bích Liên Châu",
         "Định Quang Duật",
+        "Tiên hiền họ Trần",
+        "Trường Canh đáo Quỷ",
+        "Thiên Ất Tử Khí",
+        "10.228",
+        "Phần Thỉ Chi Nha",
+        "cung Tý",
+        "Động Vi",
         "Miếu Vượng",
         "Tam Minh Nhất Ám",
         "Nhị Minh Tam Ám",
@@ -197,3 +209,5 @@ def test_w36_domain_accuracy_and_scholarly_notes() -> None:
         "Thai Nguyên",
     ):
         assert req in xx, f"Missing marker in Xingxue1130: {req}"
+    for stale in ("Trần Hiền Sĩ", "Kim Trầm Thủy", "Phẩn Thỉ", "Định Quang Duệ"):
+        assert stale not in xx, f"Stale error in Xingxue1130: {stale}"
