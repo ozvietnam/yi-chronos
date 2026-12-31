@@ -35,7 +35,7 @@ describe("TietKhiCompass", () => {
     wedges[0].dispatchEvent(new Event("click"));
     await nextTick();
     expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 1");
-    expect(host.querySelector(".tk-head")?.getAttribute("aria-live")).toBe("polite");
+    expect(host.querySelector(".tk-head-info")?.getAttribute("aria-live")).toBe("polite");
     expect(host.querySelector(".tk-detail").textContent).toContain("Thói quen mùa 1");
     expect(host.querySelector(".tk-home-btn")?.textContent.trim()).toBe("Về tiết hiện hành");
 
@@ -62,7 +62,7 @@ describe("TietKhiCompass", () => {
     sel.dispatchEvent(new Event("change"));
     await nextTick();
     expect(host.querySelector(".tk-detail").textContent).toContain("Tiết 1");
-    expect(host.querySelector(".tk-head")?.getAttribute("aria-live")).toBe("polite");
+    expect(host.querySelector(".tk-head-info")?.getAttribute("aria-live")).toBe("polite");
 
     // Sạch màu tím AI và mã máy
     const src = fs.readFileSync(path.resolve(__dirname, "TietKhiCompass.vue"), "utf-8");

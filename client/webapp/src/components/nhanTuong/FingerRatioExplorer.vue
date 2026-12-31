@@ -149,7 +149,7 @@ const verdictVi = computed(() => {
       </div>
     </div>
 
-    <p class="fre-note" role="status" aria-live="polite">{{ verdictVi }}</p>
+    <p class="fre-note" aria-live="polite">{{ verdictVi }}</p>
     <p class="fre-foot">
       Minh họa phân phối chuẩn lý thuyết dựa trên dải chênh lệch thường gặp trong nghiên cứu tổng hợp của Hönekopp và Watson (2010), <em>Am. J. Hum. Biol.</em> — thuần tính cục bộ, không lưu dữ liệu cá nhân.
     </p>
