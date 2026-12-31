@@ -7,11 +7,11 @@ const props = defineProps({
 });
 
 const ELEMENT_COLORS = {
-  Mộc: "#2f6f68",
-  Hỏa: "#c94633",
-  Thổ: "#b08942",
-  Kim: "#8c8375",
-  Thủy: "#3c5a6a",
+  Mộc: "var(--hanh-moc, #6ba583)",
+  Hỏa: "var(--hanh-hoa, #d9644d)",
+  Thổ: "var(--hanh-tho, #deb04c)",
+  Kim: "var(--hanh-kim, #d6cbb8)",
+  Thủy: "var(--hanh-thuy, #6fa1b8)",
 };
 
 const selectedIndex = ref(null);
@@ -53,6 +53,18 @@ function wedgePath(cx, cy, rIn, rOut, a0, a1) {
   return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
 }
 
+const activeTerm = computed(() =>
+  props.terms.find(
+    (t) => t.term_vi && t.term_vi.toLowerCase() === String(props.activeTermVi || "").toLowerCase()
+  ) || null
+);
+
+function resetToActive() {
+  if (activeTerm.value) {
+    selectedIndex.value = activeTerm.value.index;
+  }
+}
+
 const wedges = computed(() =>
   props.terms.map((t, i) => {
     const a0 = i * 15;
@@ -65,7 +77,7 @@ const wedges = computed(() =>
     return {
       ...t,
       d: wedgePath(120, 120, 56, 106, a0 + 0.6, a1 - 0.6),
-      fill: ELEMENT_COLORS[t.dominant_element] || "#8c8375",
+      fill: ELEMENT_COLORS[t.dominant_element] || "var(--hanh-kim, #d6cbb8)",
       dotX: dx.toFixed(1),
       dotY: dy.toFixed(1),
       isActive,
@@ -128,6 +140,14 @@ const current = computed(
       <div class="tk-head">
         <strong>{{ current.term_vi }} ({{ current.term_zh }})</strong>
         <span class="tk-badge">{{ current.season }} · Hành {{ current.dominant_element }} · Tháng {{ current.bat_tu_month_branch }}</span>
+        <button
+          v-if="activeTerm && selectedIndex !== activeTerm.index"
+          type="button"
+          class="tk-home-btn"
+          @click="resetToActive"
+        >
+          Về tiết hiện hành
+        </button>
       </div>
       <p><strong>Khí sắc thuận mùa:</strong> {{ current.classical_tint_vi }}</p>
       <p><strong>Thói quen điều dưỡng:</strong> {{ current.seasonal_habit_vi }}</p>
@@ -157,52 +177,57 @@ const current = computed(
 }
 .tk-ring {
   fill: none;
-  stroke: var(--read-border, rgba(176, 137, 66, 0.35));
+  stroke: var(--read-border, rgba(232, 190, 90, 0.21));
   stroke-width: 1.2;
 }
 .tk-wedge path {
-  opacity: 0.72;
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  opacity: 0.78;
+  transition: opacity 0.16s ease;
   cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-wedge path {
+    transition: none;
+  }
 }
 .tk-wedge:hover path,
 .tk-wedge.is-selected path {
   opacity: 1;
-  stroke: var(--read-surface, #fffdf8);
+  stroke: var(--read-surface, #1c1611);
   stroke-width: 1.6;
 }
 .tk-wedge:focus-visible path {
   opacity: 1;
-  stroke: var(--read-text, #1f1b16);
+  stroke: var(--read-text, #f0e6d5);
   stroke-width: 2.2;
 }
 .tk-wedge:focus-visible {
   outline: none;
 }
 .tk-active-dot {
-  fill: #fffdf8;
-  stroke: #1f1b16;
-  stroke-width: 1.1;
+  fill: var(--read-heading, #fffaf0);
+  stroke: var(--read-bg, #0e0b09);
+  stroke-width: 1.2;
 }
 .tk-center {
-  fill: var(--read-surface, #fbf6ec);
-  stroke: var(--read-border, rgba(176, 137, 66, 0.45));
+  fill: var(--read-surface, #1c1611);
+  stroke: var(--read-border, rgba(232, 190, 90, 0.35));
   stroke-width: 1;
 }
 .tk-center-title {
-  fill: var(--read-text, #1f1b16);
+  fill: var(--read-text, #f0e6d5);
   font-size: 11px;
   font-weight: 700;
 }
 .tk-center-sub {
-  fill: var(--read-text-dim, #5b4d3c);
+  fill: var(--read-text-dim, #bfa98b);
   font-size: 8.5px;
 }
 .tk-detail {
   display: grid;
   gap: 6px;
   font-size: 0.92rem;
-  color: var(--read-text, #1f1b16);
+  color: var(--read-text, #f0e6d5);
 }
 .tk-head {
   display: flex;
@@ -214,8 +239,22 @@ const current = computed(
   font-size: 0.8rem;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
-  color: var(--read-text-dim, #5b4d3c);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  color: var(--read-text-dim, #bfa98b);
+}
+.tk-home-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--read-han, #e8be5a);
+  background: var(--read-cite-bg, rgba(232, 190, 90, 0.1));
+  color: var(--read-han, #e8be5a);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tk-home-btn:focus-visible {
+  outline: 2px solid var(--read-han, #e8be5a);
+  outline-offset: 1px;
 }
 .tk-detail p {
   margin: 0;
@@ -223,7 +262,7 @@ const current = computed(
 }
 .tk-note {
   font-size: 0.82rem;
-  color: var(--read-text-dim, #5b4d3c);
+  color: var(--read-text-dim, #bfa98b);
 }
 .tk-controls {
   display: flex;
@@ -235,17 +274,17 @@ const current = computed(
   min-height: 44px;
   padding: 0;
   border-radius: 8px;
-  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
-  background: var(--read-surface, #fbf6ec);
-  color: var(--read-text, #1f1b16);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
   font-size: 1.2rem;
   cursor: pointer;
 }
 .tk-step-btn:hover,
 .tk-step-btn:focus-visible,
 .tk-select:focus-visible {
-  border-color: var(--read-border-strong, rgba(133, 70, 18, 0.55));
-  outline: 2px solid var(--read-border-strong, rgba(133, 70, 18, 0.4));
+  border-color: var(--read-border-strong, rgba(232, 190, 90, 0.44));
+  outline: 2px solid var(--read-border-strong, rgba(232, 190, 90, 0.4));
   outline-offset: 1px;
 }
 .tk-select {
@@ -254,9 +293,9 @@ const current = computed(
   min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid var(--read-border, rgba(176, 137, 66, 0.45));
-  background: var(--read-surface, #fbf6ec);
-  color: var(--read-text, #1f1b16);
+  border: 1px solid var(--read-border, rgba(232, 190, 90, 0.28));
+  background: var(--read-surface, #1c1611);
+  color: var(--read-text, #f0e6d5);
   font-size: 0.88rem;
 }
 </style>
