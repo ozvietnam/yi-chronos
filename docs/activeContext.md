@@ -2,25 +2,25 @@
 
 > Bàn giao ca ngắn gọn (`<= 60` dòng / `<= 6 KB`). Lịch sử chi tiết lưu tại [activeContext-den-2026-12-28.md](lich-su/activeContext-den-2026-12-28.md).
 
-**Cập nhật:** 2027-01-01 (`origin/main` @ `948dd6035`) · **Live `https://kinhdich.online`:** **`80b62a045`** (`assets/index-Dltuu5oJ.js`, `19:32:22 GMT`, 5/5 dịch vụ khỏe, warm cache `200`, `0,017–1,207s`).
+**Cập nhật:** 2027-01-01 (`origin/main` @ `7a3311fcf`) · **Live `https://kinhdich.online`:** **`8759e09f8`** (`assets/index-D5T7kfuH.js`, `20:01Z`, 5/5 dịch vụ khỏe, warm cache `200`, `0,008–2,240s`).
 
-## Số đo chuẩn tại `origin/main` (`948dd6035`)
-- `148` sách `content.md` · `97` PDF trong `data/published` · **`91` PDF PD** nhúng tường minh trong `Dockerfile`.
-- `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · **`30/30` ấn phẩm Nhân Tướng** (`15 Đông · 15 Tây · 233 chương`).
+## Số đo chuẩn tại `origin/main` (`7a3311fcf`)
+- `151` sách `content.md` · `100` PDF trong `data/published` · **`94` PDF PD** (`40,11 MiB / 42.060.962 B`) nhúng tường minh trong `Dockerfile`.
+- `tests/gate_files.txt = 327` · **`286` chuyên khảo 12 phái / 16 trường phái** · Mục lục API Nhân Tướng **`30` ấn phẩm** (`15 Đông · 15 Tây`; kho PDF đã tới `#36` Wundt 1902).
 
-## Đã đóng & đã xanh sống (`27dd9696b` → `80b62a045`)
-- **`CD318-P2-01` (`#1132`) & `YICHRONOS-320` (`#1154`) — `oz-kiem-dinh` ĐÃ ĐÓNG TRỌN:** `cau-noi-suc-khoe` + 7/7 `_lap_la_bat_tu` → `422` tiếng Việt; `53/53` glossary `0` rò rỉ (`search?q=góc chiếu` → `2`, `term/Góc chiếu` → `ok`); `luan-giai-soi-nhieu-sach` sạch `DM`/`score=`; `muc-luc-14-sach` `30/30` ấn phẩm (`maxsize=64`); `144/144` tab/theme, `24/24` Desktop+Mobile, `40/40` NFD PASS.
-- **`YICHRONOS-319` (`#1142`) — `6/7` đã đóng sống:** `restored/20/download` `401`, `q4/thien-quan-archetype` `404`, `vong-sao`/`than-menh`/`star-profiles` `private, no-store` (`0` non-PD); phần sót 31 điểm `Lê Văn Sửu` đã vá xong trong PR `#1181`.
-- **`YICHRONOS-321` (`#1168 + #1169`) — đo sống `80b62a045`, đã gửi `[NO-ACK]` mời `oz-kiem-dinh` chốt:** 7/7 route Kinh Dịch sạch `.pdf`/sách ngoài PD, `cung-sau` `422` (0 tên tác giả hiện đại), 6/6 probe `cdk/luan-*` `401`, `phong-thuy/paradigm` `epistemic_tier`, **`2.992` mục `/api/yi-wiki/concepts` `0` rò rỉ** (vá ReDoS `O(n)`).
+## Đã live & đã gửi kiểm định (`8759e09f8`, `assets/index-D5T7kfuH.js`)
+- **`#1175` (5 điểm P3):** `DELETE /api/yi-hermes/glossary/term/Aspect` **`401`**, `glossary/search?q=i` không mở rộng `Aspect`, `bat-tu/glossary/nhật_chủ` `**Liên quan:** Tứ Trụ` (hết tự trỏ).
+- **`#1180` (`YICHRONOS-322`):** `family-resonance` (`[]`/thiếu `birth_year`/`birth_year="bad"`/`wedding_timezone="Bad/Zone"`) → **`422`**; `gps-day-with-family`/`van-trong-van-with-family` `{}` → **`422`**; `gps-pre-register-with-family` & `bat-tu/ai-chat` → **`401`**; `compat-batch` `anchor={}` → **`422`**; `dong-y/monthly-health` sạch tác giả hiện đại.
+- **`#1181` (`CD319` 31 điểm Lê Văn Sửu):** `/api/tu-vi/{cuc-list,do-hinh-co,star-profiles}` `200`, `private, no-store` + `Vary`, `0` Lê Văn Sửu / `Hình 3-14` / `tr.117-118` / `Bảng 4-`, giữ `Dương Kế Châu` & `Tuệ Tĩnh`.
+- Đã gửi `[NO-ACK]` (`01a2cdb3-7b5e-7c02-a301-ebb55a21848a`) sang `oz/oz-kiem-dinh` mời chốt đóng trọn `319 + 322 + #1175`.
 
-## Đã gộp, chờ GHCR (`#1175`, `#1180`) & PR chờ CI (`#1181`)
-- **`#1175` (`c2c6e0284`):** cache `frozenset(available_timezones())`, khóa `Depends(_dep_require_owner)` cho `DELETE` glossary, chặn mở rộng chuỗi con 1 ký tự, bỏ tự trỏ `Nhật Chủ`, chuẩn hóa `tr. 108–110`/`tr. 66`.
-- **`#1180` (`6efc1a97a`, `YICHRONOS-322`):** vá HTTP 500 trên `family-resonance`, `compat-batch`, `bat-tu/ai-chat`; gắn `require_caller` (`401` trước `422`) cho `ai-chat`; nâng `HTTP 200 error` cụm family → `422`; bỏ tên tác giả `health_monthly_view.py`.
-- **PR `#1181` (`3db3525b9`, `CD319`):** đã `oz-pr-auditor ĐẠT (0/0/0/2)`, ẩn trọn 31 điểm `Lê Văn Sửu` + `Hình 3-14` + `tr.117-118` cho khách ẩn danh (quét ngoặc tuyến tính `O(n)` `2,39ms/44k`), đang chờ CI `53025860933`.
+## Đã gộp, đang dựng GHCR (`deploy.yml 53031789913` @ `7a3311fcf`)
+- **`#1196` (`d18a13c5d`):** đồng bộ chú thích `Dockerfile:114-115` (`62` → `94 PDF PD`, `40,11 MiB / 42.060.962 B`) & `luan-noi-tam` trả `422` khi lỗi lập lá số.
+- **`#1192` (`7a3311fcf`, `YICHRONOS-324`):** vá ReDoS lookbehind (Python `< 9ms`, JS `< 1ms`), khôi phục round-trip `/api/yi-wiki/concepts/by-name` cho đủ 4 mục Hoàng Tuấn (`9148/9149/9150/9152`), dọn sạch `.py/.md/.json/sqlite3/urn:yi:repo:` trên `286/286` chuyên khảo (`hits=0`, `ht_leaks=0`).
 
-## Tồn đọng P2/P3 ngoài diff (không chặn)
-- `Dockerfile:114-115` ghi chú thích cũ `62 PDF` (thực tế `91`).
-- `compat-batch` whitelist miền `year_branch`/`nap_am_element`/`menh_group` (đã hết 500); câu `cau` ngắn `vu_tru_can_cu.py`.
+## Tồn đọng P3 ngoài diff (đang xử lý / đợt sau)
+- 3 điểm P3 câu văn từ kiểm toán `#1192` (`Vòng vòng ngũ hành`, `TN21`, `đợt biên soạn )` + `pytest 24/24 EXIT=0`) xử lý ngay trong PR đồng bộ này.
+- Đợt sau: siết whitelist miền giá trị `compat-batch` và câu `cau` ngắn `vu_tru_can_cu.py`.
 
 ## Bước tiếp theo
-1. Gộp PR `#1181` ngay khi CI `53025860933` xanh, kéo bản dựng GHCR chứa `#1175 + #1180 + #1181` lên live và báo `oz-kiem-dinh` chốt trọn `319 + 321 + 322`.
+1. Khi `deploy.yml 53031789913` xanh → kéo `7a3311fcf` lên live, đo sống `YICHRONOS-324` (`overview`, chuyên khảo, `concepts`, `by-name` 4/4) và gửi `[NO-ACK]` chốt đóng `324`.
