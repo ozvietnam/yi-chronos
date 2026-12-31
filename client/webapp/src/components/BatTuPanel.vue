@@ -84,6 +84,7 @@ async function runNoHourScan() {
 const batTuData = ref(null);
 const batTuPolyphonic = ref(null);
 const haLacData = ref(null);
+const copyTuTruStatus = ref("");
 
 watch(batTuData, async (val) => {
   if (!val || batTuPolyphonic.value) return;
@@ -165,6 +166,7 @@ async function castAll() {
   errorMsg.value = "";
   batTuData.value = null;
   haLacData.value = null;
+  copyTuTruStatus.value = "";
   try {
     const [bt, hl] = await Promise.all([
       castBatTu({
@@ -225,6 +227,7 @@ function reset() {
   haLacLuanData.value = null;
   haLacLuanError.value = "";
   errorMsg.value = "";
+  copyTuTruStatus.value = "";
 }
 
 async function loadLuanGiai() {
@@ -409,6 +412,52 @@ const orderedPillars = computed(() => {
   return ["year", "month", "day", "hour"].map((pos) => ps[pos]);
 });
 
+function buildBatTuShareText(bt, hl) {
+  const ps = bt?.tu_tru?.pillars;
+  if (!ps) return "";
+  const fmt = (p) => (p?.stem && p?.branch ? `${p.stem} ${p.branch}` : "");
+  const parts = [
+    fmt(ps.year) ? `Năm: ${fmt(ps.year)}` : "",
+    fmt(ps.month) ? `Tháng: ${fmt(ps.month)}` : "",
+    fmt(ps.day) ? `Ngày: ${fmt(ps.day)}` : "",
+    fmt(ps.hour) ? `Giờ: ${fmt(ps.hour)}` : "",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  const dm = bt?.tu_tru?.day_master;
+  const lines = [
+    "Tứ Trụ Bát Tự (không kèm ngày/giờ sinh cá nhân)",
+    parts.join(" · "),
+  ];
+  if (dm?.stem) {
+    const attr = [dm.element, dm.polarity].filter(Boolean).join(" ");
+    lines.push(`Nhật Chủ: ${dm.stem}${attr ? ` (${attr})` : ""}`);
+  }
+  if (bt?.cach_cuc?.cach_name) {
+    lines.push(`Cách cục (theo sách): ${bt.cach_cuc.cach_name}`);
+  }
+  const tt = hl?.tien_thien_quai;
+  const ht = hl?.hau_thien_quai;
+  const hlParts = [
+    tt?.name_vi ? `Tiên Thiên ${tt.name_vi}${tt.nguyen_duong_line ? ` (hào ${tt.nguyen_duong_line})` : ""}` : "",
+    ht?.name_vi ? `Hậu Thiên ${ht.name_vi}${ht.nguyen_duong_line ? ` (hào ${ht.nguyen_duong_line})` : ""}` : "",
+  ].filter(Boolean);
+  if (hlParts.length) lines.push(`Hà Lạc: ${hlParts.join(" · ")}`);
+  lines.push("Tra cứu tại kinhdich.online — đọc đồng dạng theo sách cổ, không đoán vận.");
+  return lines.join("\n");
+}
+
+async function copyTuTru() {
+  const text = buildBatTuShareText(batTuData.value, haLacData.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyTuTruStatus.value = "Đã sao chép Tứ Trụ (không kèm ngày giờ sinh).";
+  } catch {
+    copyTuTruStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
+
 const orderedDecades = computed(() => haLacData.value?.decade_trajectory || []);
 
 function cachCucPolarityClass(polarity) {
@@ -535,9 +584,15 @@ const doiGio1943Note = computed(() => {
         <button class="apply-btn" @click="castAll" :disabled="loading">
           {{ loading ? "Đang luận..." : "Luận Bát Tự + Hà Lạc" }}
         </button>
+        <button v-if="batTuData" class="secondary-btn" @click="copyTuTru" type="button" data-test="btn-copy-tu-tru">
+          Sao chép Tứ Trụ
+        </button>
         <button v-if="batTuData" class="secondary-btn" @click="reset" type="button">
           ✕ Luận lại
         </button>
+        <span v-if="copyTuTruStatus" class="bt-copy-status" role="status" aria-live="polite" data-test="copy-tu-tru-status">
+          {{ copyTuTruStatus }}
+        </span>
       </div>
     </div>
 
@@ -3277,7 +3332,11 @@ const doiGio1943Note = computed(() => {
 }
 .bt-actions {
   grid-column: 1 / -1;
-  display: flex; gap: 8px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.bt-copy-status {
+  font-size: 0.84rem;
+  color: var(--read-text-dim);
 }
 
 .birth-summary {

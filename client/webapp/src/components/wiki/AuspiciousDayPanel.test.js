@@ -105,4 +105,48 @@ describe("AuspiciousDayPanel: lịch ngày theo sách", () => {
     expect(pdf?.getAttribute("target")).toBe("_blank");
     expect(pdf?.getAttribute("rel")).toBe("noopener noreferrer");
   });
+
+  it("hỗ trợ xuất .ics theo tháng đang lọc và sao chép tóm tắt ngày không kèm PII", async () => {
+    const origClip = navigator.clipboard;
+    const origCreateUrl = URL.createObjectURL;
+    const origRevokeUrl = URL.revokeObjectURL;
+    const copied = [];
+    const blobs = [];
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+      URL.createObjectURL = vi.fn((b) => { blobs.push(b); return "blob:test-ics"; });
+      URL.revokeObjectURL = vi.fn();
+
+      await lapLich();
+      const loc = host.querySelector(".ln-loc input");
+      loc.checked = true; loc.dispatchEvent(new Event("change"));
+      await nextTick();
+
+      const monthBtn = host.querySelector('[data-test="auspicious-month-ics-btn"]');
+      expect(monthBtn?.textContent).toContain("Xuất 1 ngày (.ics)");
+      monthBtn.click();
+      await nextTick();
+      expect(blobs.length).toBe(1);
+      expect(host.querySelector('[data-test="auspicious-month-ics-status"]')?.getAttribute("aria-live")).toBe("polite");
+
+      host.querySelector("tbody tr").click();
+      await nextTick();
+      host.querySelector('[data-test="auspicious-day-ics-btn"]').click();
+      await nextTick();
+      expect(blobs.length).toBe(2);
+
+      host.querySelector('[data-test="auspicious-day-copy-btn"]').click();
+      await nextTick();
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain("Minh đường");
+      expect(copied[0]).not.toMatch(/1990-03-15|1990|birth|person_key/i);
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+      URL.createObjectURL = origCreateUrl;
+      URL.revokeObjectURL = origRevokeUrl;
+    }
+  });
 });

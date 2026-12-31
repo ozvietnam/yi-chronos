@@ -54,6 +54,7 @@ data/
 !data/restored_books/nhan-tuong-quan-tu-noi-nghiep-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-titchener-1896-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-tuan-tu-tu-than-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-hoai-nam-tu-tinh-than-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-carpenter-1881-pd/index_12_tang.json
 !data/restored_books/markitdown_batch_summary.json
 
@@ -202,6 +203,7 @@ data/published/*
 !data/published/nhan-tuong-duchenne-1862-v1.0.pdf
 !data/published/nhan-tuong-francis-warner-1885-v1.0.pdf
 !data/published/nhan-tuong-helmholtz-1895-v1.0.pdf
+!data/published/nhan-tuong-hoai-nam-tu-tinh-than-v1.0.pdf
 !data/published/nhan-tuong-james-sully-1902-v1.0.pdf
 !data/published/nhan-tuong-lavater-pocket-1817-v1.0.pdf
 !data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf

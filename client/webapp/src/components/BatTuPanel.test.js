@@ -729,4 +729,36 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(cungLo.oc).toContain("46,97%");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
+
+  it("sao chép Tứ Trụ không kèm ngày/giờ sinh cá nhân, tên hay mã hồ sơ và có aria-live", async () => {
+    const origClip = navigator.clipboard;
+    const copied = [];
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+
+      const btn = host.querySelector('[data-test="btn-copy-tu-tru"]');
+      expect(btn).not.toBeNull();
+      btn.click();
+      await cho();
+
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain("Năm: Canh Ngọ · Tháng: Kỷ Mão · Ngày: Kỷ Mão · Giờ: Mậu Thìn");
+      expect(copied[0]).toContain("Nhật Chủ: Kỷ (thổ âm)");
+      expect(copied[0]).toContain("Thất Sát cách");
+      if (MAU.ha_lac_state?.tien_thien_quai?.name_vi) {
+        expect(copied[0]).toContain(`Tiên Thiên ${MAU.ha_lac_state.tien_thien_quai.name_vi}`);
+      }
+      expect(copied[0]).toContain("kinhdich.online");
+      expect(copied[0]).not.toMatch(/1990-03-15|1990|08:20|Lá mẫu|person_key|Asia\/Ho_Chi_Minh|\bself\b/i);
+
+      const status = host.querySelector('[data-test="copy-tu-tru-status"]');
+      expect(status?.getAttribute("role")).toBe("status");
+      expect(status?.getAttribute("aria-live")).toBe("polite");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
 });

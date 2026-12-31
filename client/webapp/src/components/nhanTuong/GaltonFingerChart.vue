@@ -30,7 +30,7 @@ const GALTON_TABLE_I = {
 const PATTERN_META = {
   arch: { name: "Núi", color: "var(--read-han, #e8be5a)", totalLabel: "6,5%" },
   loop: { name: "Móc", color: "var(--read-jade, #6fa388)", totalLabel: "67,5%" },
-  whorl: { name: "Xoáy", color: "var(--read-vermilion, #b8321f)", totalLabel: "26,0%" },
+  whorl: { name: "Xoáy", color: "var(--read-vermilion-text, #f27e68)", totalLabel: "26,0%" },
 };
 
 const PATTERN_KEYS = ["arch", "loop", "whorl"];
@@ -133,7 +133,7 @@ const focusSummary = computed(() => {
         <svg class="gf-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
           <rect x="0" y="0" :width="r.arch" height="10" fill="var(--read-han, #e8be5a)" :opacity="segmentOpacity(r, 'arch')" />
           <rect :x="r.arch" y="0" :width="r.loop" height="10" fill="var(--read-jade, #6fa388)" :opacity="segmentOpacity(r, 'loop')" />
-          <rect :x="r.arch + r.loop" y="0" :width="r.whorl" height="10" fill="var(--read-vermilion, #b8321f)" :opacity="segmentOpacity(r, 'whorl')" />
+          <rect :x="r.arch + r.loop" y="0" :width="r.whorl" height="10" fill="var(--read-vermilion-text, #f27e68)" :opacity="segmentOpacity(r, 'whorl')" />
         </svg>
       </li>
     </ul>
