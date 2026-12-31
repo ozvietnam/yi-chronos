@@ -108,7 +108,7 @@ Quét trực tiếp trên **7 tệp chính văn** (*136.155 chữ Hán sạch / 
 | *Tiêu trưởng* | 14 | Nhịp tăng giảm thịnh suy theo vị trí hào |
 | *Bát quái* | 13 | Tám đơn quái tổ hợp thành tượng trùng quái |
 | *Hán nho* | 4 | Đối tượng được khảo xét về Thập dực |
-| *Trịnh Khang Thành (gồm kỵ húy 1)* | 3 | Đại diện chú giải Hán học cổ (cộng 5 Trịnh thị, 2 Trịnh chú) |
+| *Trịnh Khang Thành (chưa cộng 1 kỵ húy Trịnh Nguyên)* | 3 | Đại diện chú giải Hán học cổ (cộng 5 Trịnh thị, 2 Trịnh chú) |
 | *Vương Bật (chưa cộng 2 Phụ Tự)* | 2 | Gốc chia phụ truyện vào lời quẻ |
 | *Thái cực* | 2 | Nền thể tĩnh trước khi biến hóa |
 | *Thừa thừa (Tỉ ứng 0)* | 2 | Quan hệ vị trí giữa các hào trong một quẻ |

@@ -35,7 +35,7 @@ Ba mươi ba dòng *Đề yếu* của *Kỷ Quân* và các quan biên tập *T
 # Hệ thống 8 bài thuốc trụ cột (Bát đại phương tễ) trong 77 quyển
 Quét trực tiếp trên **77 quyển chính văn** (*tách trọn 77/77 dòng tên quyển cuối tệp, gộp liền cách tối đa 4 ký tự*) vẽ ra **bản đồ kê đơn độc đáo nhất** từng gặp trên kệ *Đông y — Vận khí*:
 
-- **Bổ trung ích khí thang:** **1.317 lượt** — gấp hơn 1,6 lần phương đứng nhì, minh chứng *Tiết Lập Trai* luôn dựng trung khí *Tỳ — Vị* trước khi chữa cả nội khoa, ngoại khoa, phụ khoa lẫn nhi khoa!
+- **Bổ trung ích khí thang:** **1.317 lượt** — gấp khoảng 1,36 lần phương đứng nhì (*Lục vị hoàn 969*), minh chứng *Tiết Lập Trai* luôn dựng trung khí *Tỳ — Vị* trước khi chữa cả nội khoa, ngoại khoa, phụ khoa lẫn nhi khoa!
 - **Tiêu dao tán:** **801 lượt** (*811 lượt gốc*) — chuyên sơ can giải uất, điều hòa khí huyết (*đặc biệt dày ở Phụ nhân lương phương Q.26–48 và Nội khoa trích yếu*).
 - **Lục vị hoàn (gộp đủ biến thể):** **969 lượt** (*972 lượt gốc: gồm 561 lượt viết gọn Lục vị hoàn và 411 lượt viết đầy đủ Lục vị địa hoàng hoàn với 410 giản thể hoàng + 1 phồn thể hoàng!*) và **Bát vị hoàn (gộp đủ biến thể):** **468 lượt** (*470 lượt gốc: gồm 438 lượt viết gọn và 32 lượt viết đầy đủ Bát vị địa hoàng hoàn*) — bộ đôi tư bổ chân âm và chân dương (**1.437 lượt cộng gộp!**).
 - **Quy tỳ thang:** **524 lượt** (*531 lượt gốc*) — trị tâm tỳ lưỡng hư, mất ngủ và xuất huyết mạn tính.
