@@ -632,8 +632,8 @@ def list_wiki_12_tang_kinh_truyen_160(
     q: str = Query(default="", max_length=120),
     volume: str = Query(default="", max_length=20),
     operator: str = Query(default="", max_length=40),
-    limit: int = 50,
-    offset: int = 0,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     """Tra cứu trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (10 quyển, PUBLIC-DOMAIN, 0-LLM)."""
     payload = list_kinh_truyen_160_safe(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
@@ -647,8 +647,8 @@ def search_wiki_12_tang_thuyet_van_540(
     q: str = Query(default="", max_length=120),
     volume: int | None = Query(default=None, ge=1, le=15),
     radical: str = Query(default="", max_length=16),
-    limit: int = 40,
-    offset: int = 0,
+    limit: int = Query(default=40, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
 ) -> dict[str, Any]:
     """Tra cứu trọn bộ 15 quyển, 540 bộ thủ & 9.823 mục chữ *Thuyết Văn Giải Tự* (PUBLIC-DOMAIN, 0-LLM)."""
     res = search_shuowen_safe(q=q, volume=volume, radical=radical, limit=limit, offset=offset)

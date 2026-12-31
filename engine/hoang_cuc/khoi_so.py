@@ -139,7 +139,7 @@ def year_que_method(year: int) -> dict:
     return {
         "year": year, "han": han, "viet": viet_of(han),
         "value_que": value_que(hoi, van_in), "van_que": van_que(hoi, van_in),
-        "the_que": tq, "nam_trong_the": nam, "he": "经世 (nested, theo phép sách)",
+        "the_que": tq, "nam_trong_the": nam, "he": "Hoàng Cực Kinh Thế (lồng tầng theo phép cổ)",
     }
 
 

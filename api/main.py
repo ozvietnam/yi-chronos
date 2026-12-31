@@ -2908,9 +2908,88 @@ def dong_y_ngu_van_luc_khi(request: MonthlyHealthRequest) -> dict[str, object]:
 
 @app.get("/api/dong-y/paradigm")
 def dong_y_paradigm_overview() -> dict[str, object]:
-    """Paradigm overview Liệu pháp Tượng Số — 5 phương pháp + quy tắc số 0 + 6 lưu ý."""
-    from engine.dong_y.lieu_phap_tuong_so import get_paradigm_overview
-    return get_paradigm_overview()
+    """Tổng quan Tượng Số Bát Quái tham khảo dưỡng sinh (đã lọc nguồn hiện đại & nhãn nội bộ)."""
+    return {
+        "yeu_linh": (
+            "Bát quái vi thể, ngũ hành vi dụng; "
+            "Tỷ loại thủ tướng, dĩ tượng định số; "
+            "Biện chứng thi trị, bình hoành âm dương."
+        ),
+        "yeu_linh_giai": (
+            "Bát quái là thể (gốc), ngũ hành là dụng (cách dùng). "
+            "Lấy tượng theo phân loại, dùng tượng để định số. "
+            "Tham khảo điều hòa lối sống, giữ cân bằng âm dương."
+        ),
+        "phuong_phap_lap_so": [
+            {
+                "phuong_phap": "1. Theo tượng bát quái (bộ phận cơ thể)",
+                "vi_du": "Vùng chân tương ứng quẻ Chấn (4), phối hợp số 0 trước/sau.",
+                "case": "Tài liệu cổ truyền minh họa chuỗi số gắn với tượng quẻ Chấn để thư giãn, không phải bằng chứng điều trị.",
+            },
+            {
+                "phuong_phap": "2. Theo lý luận tàng tượng (tạng chủ)",
+                "vi_du": "Vùng da liên hệ hành Kim / quẻ Đoài (2) theo học thuyết tàng tượng.",
+                "case": "Ví dụ tham khảo cổ truyền mang tính biểu tượng, không thay thế khám da liễu.",
+            },
+            {
+                "phuong_phap": "3. Theo phép quân – thần – tá – sứ",
+                "vi_du": "Chuỗi tượng số phối hợp 640.30.80 theo quy ước ngũ hành tương sinh.",
+                "case": "6 (Khảm/Thận) + 4 (Chấn/Can) + 30 (Ly/Tâm) + 80 (Khôn/Tỳ).",
+            },
+            {
+                "phuong_phap": "4. Theo kinh lạc tuần hành",
+                "vi_du": "Tham khảo tượng quẻ Cấn (7) tương ứng đường kinh Vị theo quy ước Đông Y.",
+                "case": "Chỉ dùng đối chiếu học thuyết kinh lạc, không khẳng định chữa khỏi bệnh.",
+            },
+            {
+                "phuong_phap": "5. Theo quy luật ngũ hành sinh khắc",
+                "vi_du": "650.30.820 minh họa chuỗi tương sinh Thủy → Mộc → Hỏa → Thổ → Kim.",
+                "case": "6 (Thủy) → 5 (Mộc) → 3 (Hỏa) → 8 (Thổ) → 2 (Kim).",
+            },
+        ],
+        "quy_tac_so_0": {
+            "y_nghia": "Trong hệ quy chiếu tượng số, số 0 đại diện cho trạng thái cân bằng trung hòa.",
+            "quy_tac": [
+                "Số 0 chẵn (00, 0000): quy ước thiên âm (làm dịu, thư giãn).",
+                "Số 0 lẻ (0, 000): quy ước thiên ôn dương (khích lệ tinh thần).",
+                "Số 0 đặt trước con số: quy ước thiên về âm.",
+                "Số 0 đặt sau con số: quy ước thiên về dương.",
+            ],
+            "vi_du": [
+                "0002 (000 trước 2): ví dụ cân bằng theo tượng Đoài.",
+                "20.0000 (0000 sau): ví dụ điều tiết theo tượng dương.",
+                "003: ví dụ làm dịu theo quy ước Thủy điều tiết Hỏa.",
+            ],
+            "quy_tac_nang_cao": [
+                "Số 0 đặt sau: cách ghi phổ biến nhất (mặc định).",
+                "Theo quy ước cổ truyền, một số trường hợp lặp 0 ở cả trước và sau để tăng độ tập trung khi thiền định.",
+                "Người cơ địa dễ nóng theo Đông Y thường tránh đặt 0 ở đầu.",
+                "Số 0 chẵn (00, 0000): thiên âm (làm dịu).",
+                "Số 0 lẻ (0, 000): thiên dương (ấm áp).",
+            ],
+        },
+        "luu_y_khi_niem": [
+            "Đây là phương pháp tập trung tinh thần / thư giãn tham khảo; nếu thấy khó chịu ở đầu, dạ dày hoặc tim thì dừng ngay.",
+            "Không gò bó tư thế hay thời gian; phù hợp lúc nghỉ ngơi yên tĩnh.",
+            "Duy trì sinh hoạt điều độ, ngủ đủ giấc và vận động nhẹ song song.",
+            "Nếu xuất hiện triệu chứng bất thường kéo dài, cần đi khám bác sĩ chuyên khoa.",
+            "Không kết hợp với các bài tập thở gắng sức nếu chưa có người hướng dẫn.",
+            "Điều chỉnh nhịp đọc chậm rãi, thoải mái theo thể trạng từng người.",
+            "Tốc độ vừa phải, ngừng nhẹ ở dấu chấm để giữ tâm trí thư thả.",
+            "Mức độ cảm nhận thư giãn khác nhau tùy từng người, không phải thước đo chữa bệnh.",
+            "Nội dung mang tính văn hóa – dưỡng sinh cổ truyền, không khẳng định chữa khỏi bất kỳ bệnh lý nào.",
+            "Mọi bệnh cấp tính hoặc mạn tính cần tuân theo phác đồ y học hiện đại.",
+        ],
+        "chong_chi_dinh": (
+            "Không áp dụng cho người đang rối loạn tâm thần hoặc suy giảm nhận thức. "
+            "Nội dung chỉ mang tính tham khảo dưỡng sinh, không thay thế chẩn đoán hay điều trị y khoa."
+        ),
+        "mien_tru_y_khoa": (
+            "Tuyên bố miễn trừ y khoa: đây là tư liệu văn hóa Đông phương dùng để thư giãn tinh thần, "
+            "KHÔNG phải phương pháp chữa bệnh và KHÔNG thay thế khám chữa bệnh tại cơ sở y tế."
+        ),
+        "source": "Hệ quy chiếu Tượng Số Bát Quái cổ truyền (tham khảo dưỡng sinh)",
+    }
 
 
 @app.post("/api/dong-y/full")
@@ -4115,7 +4194,7 @@ def yi_hermes_glossary_list(module: str | None = None) -> dict:
 
 
 @app.get("/api/yi-hermes/glossary/search")
-def yi_hermes_glossary_search(q: str, limit: int = 30) -> dict:
+def yi_hermes_glossary_search(q: str, limit: int = Query(default=30, ge=1, le=200)) -> dict:
     """Fuzzy search glossary."""
     from engine.yi_hermes import get_glossary_store
     from engine.yi_hermes.glossary import clean_public_glossary_dict, expand_public_glossary_queries

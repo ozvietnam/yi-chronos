@@ -288,6 +288,18 @@ def phong_thuy_xong_dat(
         )
         if include_base_rate:
             res["base_rate_3600"] = audit_xong_dat_base_rates(target_year)
+        def _strip_meta(obj: object) -> object:
+            if isinstance(obj, list):
+                return [_strip_meta(x) for x in obj]
+            if isinstance(obj, dict):
+                return {
+                    k: _strip_meta(v)
+                    for k, v in obj.items()
+                    if k not in ("epistemic_tier", "license_scope")
+                }
+            return obj
+
+        res = _strip_meta(res)
     except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=422, detail=f"Tham số không hợp lệ: {exc}") from exc
     return {"status": "ok", **res}
