@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-epictetus-1877-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Discourses, Encheiridion & Fragments (Epictetus, George Long dịch 1877) về tự chủ, nhận trách nhiệm, rèn thói quen từng bước và lời nói chừng mực.",
+  "monographs": [
+    {
+      "slug": "epictetus-01-within-power",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Phân biệt điều trong tầm chủ động",
+      "title_zh": "Encheiridion · §1",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Of things some are in our power, and others are not.",
+      "summary_vi": "Câu mở đầu gói trọn tinh thần giải phóng khỏi tự ti ngoại hình: xương mặt bẩm sinh hay lời bàn tán của người khác nằm ngoài tầm chủ động; còn giấc ngủ, nhịp thở và thái độ tử tế nằm hoàn toàn trong tay mình (Tâm trên Hình).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đối chiếu Thiếu Nghi (#47): không đoán điều chưa tới, chỉ chăm lo việc thực tế trong ngày.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    },
+    {
+      "slug": "epictetus-02-own-mistakes",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Nhận lỗi nhỏ để tâm luôn nhẹ nhõm",
+      "title_zh": "Fragments · IV",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "It is better to do wrong seldom and to own it",
+      "summary_vi": "Người có thần thái thoải mái không phải người chưa từng sai, mà là người sẵn sàng nhìn nhận thiếu sót nhẹ nhàng rồi sửa ngay (Thần cốt — 神骨 ngay thẳng). Không che giấu thì ánh mắt tự khắc sáng rõ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chấp nhận vẻ mệt hay sai sót nhất thời giúp bạn phục hồi nhanh hơn cố giữ vỏ bọc hoàn hảo.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    },
+    {
+      "slug": "epictetus-03-habit-by-action",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Thói quen lớn lên từ hành động nhỏ",
+      "title_zh": "Discourses · II.18",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the habit of walking by walking, the habit of running by running.",
+      "summary_vi": "Epictetus chỉ rõ nguyên lý rèn luyện rất giản dị: muốn giữ dáng đi vững hay giọng nói điềm đạm thì phải thực hành từng bước mỗi ngày, chứ không có phép màu đọc xong là đổi ngay (Tình thái — 情態 bồi qua tháng ngày).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chọn một thay đổi duy nhất trong 7 ngày thay vì đặt hàng loạt yêu cầu khắt khe rồi bỏ dở.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    },
+    {
+      "slug": "epictetus-04-silence-and-few-words",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Im lặng lắng nghe, nói gọn đúng lúc",
+      "title_zh": "Encheiridion · §33",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "let silence be the general rule, or let only what is necessary be said, and in few words.",
+      "summary_vi": "Song song tuyệt đẹp với Thiếu Nghi (#47): phần lớn thời gian hãy lắng nghe bình tĩnh; khi cất lời, chỉ nói điều cần thiết, gọn rõ và ấm áp (Âm chủ liễm — 音主斂). Bớt lời dư giúp giữ hơi thở đều và giọng chắc.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Hạ nhịp trước câu trả lời đầu tiên giúp giảm hẳn âm điệu gắt hay thở hụt giữa câu.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    },
+    {
+      "slug": "epictetus-05-two-handles",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Mọi sự việc đều có hai quai cầm",
+      "title_zh": "Encheiridion · §43",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Every thing has two handles, the one by which it may be borne, the other by which it may not.",
+      "summary_vi": "Một cách nhìn sâu sắc giúp giảm hẳn vẻ cau mày căng thẳng: cùng một tình huống hay lời góp ý, cầm theo hướng học hỏi thì nhẹ lòng và mở góc nhìn, cầm theo hướng tự ái thì nặng nề cả buổi.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Gặp một lời nhận xét về ngoại hình, hãy giữ góc nhìn tỉnh táo và bỏ qua phần gắn nhãn thiếu căn cứ.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    },
+    {
+      "slug": "epictetus-06-master-of-self",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Tự chủ mới là sự tự do thật sự",
+      "title_zh": "Fragments · Master of Self",
+      "primary_source_url": "https://archive.org/details/discoursesofepic00epicrich",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "No man is free who is not master of himself.",
+      "summary_vi": "Lời khép rực sáng cho trọn 24 cặp ấn phẩm (48 sách · 24 Đông + 24 Tây): tự do không đến từ việc chiều theo mọi lời khen chê ngoại hình, mà từ khả năng làm chủ nhịp nghỉ, lời nói và hành động của chính mình.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học Khắc kỷ phạm vi công cộng (Epictetus, George Long dịch 1877, Internet Archive). Chỉ dùng để tự phân biệt điều mình chủ động rèn được với ngoại hình bẩm sinh và giữ lời nói chừng mực — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mỗi tối ghi một việc nhỏ hôm nay nằm trong tầm chủ động mà mình đã làm tốt.",
+      "author_context": {
+        "era_vi": "Hy Lạp–La Mã (~100 CN), bản dịch Anh văn George Long (1877 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Epictetus (Discourses, Encheiridion & Fragments)",
+        "foundational_axioms_vi": "Chỉ tập trung rèn luyện suy nghĩ, lời nói và thói quen thuộc tầm chủ động của mình thay vì lo lắng về những nét cố định bên ngoài.",
+        "polemical_target_vi": "Sự lo âu quá mức về ấn tượng bề mặt hoặc thói buông lời phán xét người khác thiếu căn cứ."
+      }
+    }
+  ]
+}
