@@ -507,4 +507,22 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     expect(host.textContent).toContain("Bạn vừa thử khá nhiều lần. Xin chờ một lát rồi thử lại.");
     expect(host.textContent).not.toContain("rate_limited");
   });
+
+  it("hiển thị ghi chú tỷ lệ nền 200 năm (1900–2099) cho số chủ 11/22/33", async () => {
+    await dung();
+    const nameInput = host.querySelector('.ts-form input[type="text"]');
+    const dateInput = host.querySelector('.ts-form input[type="date"]');
+    nameInput.value = "Nguyễn Văn An";
+    nameInput.dispatchEvent(new Event("input"));
+    dateInput.value = "1990-05-15";
+    dateInput.dispatchEvent(new Event("input"));
+    await nextTick();
+    host.querySelector(".ts-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    await cho();
+    const lpNote = host.querySelector('[data-test="lp-200y-base-rate"]')?.textContent || "";
+    expect(lpNote).toContain("73.049 ngày");
+    expect(lpNote).toContain("10,02%");
+    expect(lpNote).toContain("11,30%");
+    expect(lpNote).toContain("0 ngày số 33");
+  });
 });
