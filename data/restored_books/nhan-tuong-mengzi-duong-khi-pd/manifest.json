@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-mengzi-duong-khi-pd",
+  "title_vi": "Mạnh Tử · Dưỡng Khí & Bất Động Tâm",
+  "title_orig": "孟子·公孫丑上 (Mengzi — Gongsun Chou I)",
+  "author": "Mạnh Tử (Kinh điển Nho gia · Song ngữ Hán–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-mengzi-duong-khi-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=14260245"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 302567,
+  "chars": 5309
+}

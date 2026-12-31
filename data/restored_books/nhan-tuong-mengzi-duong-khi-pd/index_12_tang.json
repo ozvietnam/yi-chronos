@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-mengzi-duong-khi-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Công Tôn Sửu Thượng (Mạnh Tử) về tâm bất động, ý chí dẫn khí, không nóng vội gượng ép và bốn mầm thiện trong hành vi.",
+  "monographs": [
+    {
+      "slug": "mengzi-01-bat-dong-tam",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Giữ lòng vững trước biến động",
+      "title_zh": "公孫丑上 · 不動心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "我四十不動心",
+      "summary_vi": "Bàn về độ vững của Thần: không phải mặt lạnh vô cảm, mà là sự điềm tĩnh tích lũy qua nhiều năm trải nghiệm khiến trước lời khen chê hay áp lực vẫn giữ được nhịp thở đều và ánh mắt sáng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự bình tĩnh là năng lực học được qua thực hành mỗi ngày, không phải đặc quyền bẩm sinh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    },
+    {
+      "slug": "mengzi-02-chi-vi-khi-suai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Ý chí dẫn đường, khí đầy cơ thể",
+      "title_zh": "公孫丑上 · 志與氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "志，氣之帥也；氣，體之充也",
+      "summary_vi": "Mệnh đề đặt trọn cấu trúc Hình < Khí < Thần < Tâm của Nho gia: ý hướng trong tâm làm người cầm lái, còn khí lực (hơi thở, năng lượng sống) là thứ lấp đầy cơ thể. Đối chiếu Hippocrates (#40): khí sắc đổi ngay theo nhịp thở và sức lực.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mỗi khi cảm thấy uể oải, xem lại giấc ngủ và hơi thở trước khi tự trách mình yếu kém.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    },
+    {
+      "slug": "mengzi-03-tri-ky-chi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Giữ chí ngay, không làm rối khí lực",
+      "title_zh": "公孫丑上 · 無暴其氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "持其志，無暴其氣",
+      "summary_vi": "Lời nhắc thiết thực hai chiều: vừa giữ định hướng tinh thần rõ ràng, vừa đừng cưỡng ép cơ thể bằng thức khuya, giận dữ hay thở gấp. Nuôi khí hài hòa mới giữ được thần thái lâu bền.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Một giấc ngủ sâu và bữa ăn đều đặn hiệu quả hơn mọi lời khuyên gồng mình giữ thần thái.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    },
+    {
+      "slug": "mengzi-04-hao-nhien-chi-khi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nuôi khí lực ngay thẳng khoan thai",
+      "title_zh": "公孫丑上 · 浩然之氣",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "我善養吾浩然之氣",
+      "summary_vi": "Hạo nhiên chi khí không phải phép thần bí, mà là cảm giác vững dạ khi sống ngay thẳng lâu ngày. Không hổ thẹn với lương tâm thì giọng nói đĩnh đạc, vai gáy thả lỏng và ánh mắt dễ gặp ánh nhìn người đối diện.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng hai chữ khí sắc để phân chia sang hèn; sự tử tế luôn nuôi dưỡng vẻ tự tin lành mạnh.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    },
+    {
+      "slug": "mengzi-05-khong-nho-ma-keo",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Đừng nóng vội ép mầm xanh lớn mau",
+      "title_zh": "公孫丑上 · 揠苗助長",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "助之長者，揠苗者也",
+      "summary_vi": "Ẩn dụ nổi tiếng về người nóng ruột kéo lúa lên cho mau cao rồi làm chết cả ruộng. Việc cải thiện giọng nói, tư thế hay thần sắc đều cần thời gian tích lũy tự nhiên — ép gồng quá mức chỉ tạo thêm vẻ căng thẳng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành một điều chỉnh nhỏ vừa sức luôn bền hơn đặt mục tiêu khắc nghiệt rồi bỏ cuộc.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    },
+    {
+      "slug": "mengzi-06-tu-doan-hanh-vi",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Lòng trắc ẩn là gốc phẩm chất",
+      "title_zh": "公孫丑上 · 四端之心",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=14260245",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "惻隱之心，仁之端也",
+      "summary_vi": "Lời khép nhân văn cho cặp sách thứ 20: điều quý giá nhất hiện ra ở con người là bốn mầm thiện trong hành vi — thương cảm, tự trọng, khiêm nhường và phân biệt đúng sai (Tâm & Ngôn hành tối thượng).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Mạnh Tử · Công Tôn Sửu Thượng, zh.wikisource.org). Chỉ dùng để tự quán sát nếp nuôi dưỡng nội lực, giữ bình tĩnh và sự điều độ không gượng ép — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: mở đầu mỗi buổi sáng bằng một nhịp thở chậm và một lời nói tử tế chân thành.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc (~TK IV TCN · zh.wikisource.org)",
+        "authors_vi": "Mạnh Tử (孟子) — Thiên Công Tôn Sửu Thượng",
+        "foundational_axioms_vi": "Ý chí ngay thẳng dẫn dắt khí lực; nuôi dưỡng khí sắc cần sự bền bỉ tự nhiên chứ không nóng vội gượng ép.",
+        "polemical_target_vi": "Lối giữ vẻ ngoài cứng nhắc hoặc nóng vội tìm phép màu làm đổi khí sắc trong chốc lát."
+      }
+    }
+  ]
+}
