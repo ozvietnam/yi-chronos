@@ -48,6 +48,21 @@ def test_phong_thuy_pdf_and_manifest_clean():
     ):
         assert marker in full, marker
 
+    for stale in (
+        "TIER_A",
+        "TIER_C",
+        "W-STRATA",
+        "strata12_ratchet",
+        "image_schema",
+        "source_quote_zh",
+        "source_rule_id",
+        "source_wave",
+        "primary_source_url",
+        "D_4",
+        "Z_2",
+    ):
+        assert stale not in full, stale
+
     manifest = json.loads((BOOK_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["public_domain"] is True
     assert manifest["source_license_spdx"] == "PUBLIC-DOMAIN"
