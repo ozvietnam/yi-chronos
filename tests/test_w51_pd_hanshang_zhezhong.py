@@ -172,6 +172,10 @@ def test_w51_domain_accuracy_and_scholarly_notes() -> None:
         "Lục Nhâm",
         "Độn Giáp",
         "Quách Phác",
+        "Trịnh Huyền",
+        "Sơ âm thừa dương",
+        "12 Cặp — 24 Lượt Hai Chiều",
+        "Thiếp chi nữ",
         "Từ Điển 4 Cột",
     ):
         assert req in hs, f"Missing marker in Hanshang: {req}"
@@ -185,8 +189,10 @@ def test_w51_domain_accuracy_and_scholarly_notes() -> None:
         "Lý Quang Địa",
         "Khang Hy",
         "Ngự Toản Chu Dịch Chiết Trung",
-        "212",
+        "218",
         "12 Thiên Cổ Kinh",
+        "Nguyên Hanh Lợi Trinh",
+        "Tuần Hoàn Hỗ Quái Đồ",
         "Dịch Học Khải Mông",
         "Khải Mông Phụ Luận",
         "Ma Phương 4×4 Tổng 34",

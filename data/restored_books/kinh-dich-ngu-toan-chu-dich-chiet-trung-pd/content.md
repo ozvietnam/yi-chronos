@@ -10,16 +10,16 @@
 Sách *Dịch Kinh Đại Toàn* biên soạn năm Vĩnh Lạc đời Minh bị giới học giả chê là tạp nhạp và chia cắt nguyên bản; *Chiết Trung* đặt ra **8 điều Phàm Lệ** cải tổ toàn diện:
 - **1. Khôi phục 12 Thiên Cổ Kinh tách rời Thập Dực:** Chỉnh lỗi ghép *Thoán – Tượng* vào thẳng kinh văn từ đời **Phí Trực – Vương Bật**, *Chiết Trung* trả lại bản **Kinh 2 thiên** (Thượng–Hạ Kinh) tách biệt **Truyện 10 dực** (Q9–Q18) theo công trình phục cổ của *Lữ Đại Phòng, Triều Thuyết Chi, Lữ Tổ Khiêm* và *Chu Hy*.
 - **2. Đưa Chu Dịch Bản Nghĩa (Chu Hy) lên trước Dịch Truyện (Trình Di):** Vì *Đại Toàn* xếp Trình trước Chu theo niên đại rồi cắt vụn *Bản Nghĩa* ghép vào; *Chiết Trung* đặt **Bản Nghĩa (làm bói phệ)** trước **Trình Truyện (giảng tu tề trị bình)** để bảo toàn gốc bói quẻ cổ điển của Chu Dịch.
-- **3. Thu nạp trọn vẹn 212 Dịch gia suốt hai thiên niên kỷ (Hán tới Minh):** Bên cạnh Chu – Trình, tuyển lọc tinh hoa của Hán – Tấn – Đường – Tống – Nguyên – Minh, lại dành riêng mục **Phụ Lục** cho các giải thích khác biệt với Trình – Chu nhưng sâu sắc để rộng đường học thuật.
+- **3. Thu nạp trọn vẹn 218 Dịch gia suốt hai thiên niên kỷ (Hán tới Minh):** Bên cạnh Chu – Trình, tuyển lọc tinh hoa của Hán – Tấn – Đường – Tống – Nguyên – Minh, lại dành riêng mục **Phụ Lục** cho các giải thích khác biệt với Trình – Chu nhưng sâu sắc để rộng đường học thuật.
 - **4. Bổ sung trọn 4 thiên Dịch Học Khải Mông cùng hai bộ Phụ Luận · Minh Nghĩa (Q19–Q22):** *Đại Toàn* chỉ chép cắt xén 2 thiên đầu của *Khải Mông*; *Chiết Trung* chép đủ cả 4 thiên rồi cộng thêm **Khải Mông Phụ Luận (Q21)** về toán số và **Tự Quái – Tạp Quái Minh Nghĩa (Q22)**.
 
 ---
 
 <!-- page 2 -->
 
-# Phổ Hệ 212 Dịch Gia Qua Mười Triều Đại & Cương Lĩnh Tam Thiên
+# Phổ Hệ 218 Dịch Gia Qua Mười Triều Đại & Cương Lĩnh Tam Thiên
 
-Mục *Dẫn Dụng Tính Thị* ngay đầu sách lập phả hệ chuẩn xác cho **212 tác giả** (gồm 202 học giả xác định rõ triều đại từ Tây Hán tới cuối Minh qua **10 triều đại** — *Hán, Tấn, Tề, Bắc Ngụy, Tùy, Đường, Tống, Kim, Nguyên, Minh* — cùng **10 tác giả khuyết thế thứ** đặt ở cuối bảng).
+Mục *Dẫn Dụng Tính Thị* ngay đầu sách lập phả hệ chuẩn xác cho **218 tác giả** qua **10 triều đại** — *Hán (18), Tấn (3), Tề (1), Bắc Ngụy (1), Tùy (1), Đường (11), Tống (98), Kim (2), Nguyên (22), Minh (61)* — trong đó mỗi triều có phần phụ lục danh gia chưa rõ thế thứ theo nguồn trích (*Địch Tử Huyền* thời Hán, *Vương Khải Xung · Thôi Cảnh* thời Đường, *3 nhà theo Phòng Thẩm Quyền* và *5 vị thời Tống*), khép lại bằng **10 tác giả đời Minh chưa rõ thế thứ hoặc khuyết tên chữ** ở cuối bảng.
 
 ## Quyển Đầu (Quyển Thủ): Nguồn Gốc Tam Dịch Và Bốn Thuyết Trọng Quẻ
 
@@ -42,11 +42,11 @@ Nhờ phục hồi cấu trúc cổ 12 thiên của *Lữ Tổ Khiêm* và *Chu 
 
 | Phân Đoạn Quyển Số | Nội Dung Bao Phủ Theo Cổ Bản 12 Thiên | Cấu Trúc Trình Bày Cố Định Trong Mỗi Điều |
 | :--- | :--- | :--- |
-| **Quyển Thủ** *(1 quyển đầu)* | *Cương Lĩnh (Tam Thiên)* & *Nghĩa Lệ* (phép đọc Thoán – Tượng – Hào – Tỷ – Ứng – Thừa – Thừa) | Tổng hợp đại cương của Châu – Trương – Trình – Thiệu – Chu |
-| **Quyển 1 – 4** *(Thượng Kinh — 30 Quẻ)* | Từ **Quẻ Càn, Khôn** (Q1) tới **Quẻ Khảm, Ly** (Q4) | Kinh văn cổ đi trước, lần lượt theo sau là **Bản Nghĩa** (Chu Hy), **Trình Truyện** (Trình Di), **Tập Thuyết** (212 nhà) và **Ngự Án** |
+| **Quyển Thủ** *(1 quyển đầu)* | *Cương Lĩnh (Tam Thiên)* & *Nghĩa Lệ* (phép đọc Thoán – Tượng – Hào – Tỷ – Ứng – Thừa [vâng đỡ] – Thừa [cưỡi đè]) | Tổng hợp đại cương của Châu – Trương – Trình – Thiệu – Chu |
+| **Quyển 1 – 4** *(Thượng Kinh — 30 Quẻ)* | Từ **Quẻ Càn, Khôn** (Q1) tới **Quẻ Khảm, Ly** (Q4) | Kinh văn cổ đi trước, lần lượt theo sau là **Bản Nghĩa** (Chu Hy), **Trình Truyện** (Trình Di), **Tập Thuyết** (218 nhà) và **Ngự Án** |
 | **Quyển 5 – 8** *(Hạ Kinh — 34 Quẻ)* | Từ **Quẻ Hàm, Hằng** (Q5) qua **Quải – Cấu** tới **Ký Tế – Vị Tế** (Q8) | Tách nguyên văn Quái – Hào từ khỏi lời Thoán/Tượng giải thích |
 | **Quyển 9 – 12** *(Thoán & Tượng Truyện)* | **Q9:** Thoán Thượng; **Q10:** Thoán Hạ; **Q11:** Tượng Thượng; **Q12:** Tượng Hạ | Trả *Đại Tượng* và *Tiểu Tượng* về đúng hai thiên độc lập nguyên thủy |
-| **Quyển 13 – 15** *(Hệ Từ Truyện)* | **Q13:** Hệ Từ Thượng (1–7); **Q14:** Hệ Từ Thượng (8–12); **Q15:** Hệ Từ Hạ | Giảng bản thể Thái Cực, *Đại Diễn 50*, *13 tượng chế khí cụ* và *Tam Tài* |
+| **Quyển 13 – 15** *(Hệ Từ Truyện)* | **Q13:** Hệ Từ Thượng (1–6); **Q14:** Hệ Từ Thượng (7–12); **Q15:** Hệ Từ Hạ | Giảng bản thể Thái Cực, *Đại Diễn 50*, *13 tượng chế khí cụ* và *Tam Tài* |
 | **Quyển 16 – 18** *(Bốn Dực Cuối)* | **Q16:** Văn Ngôn Truyện; **Q17:** Thuyết Quái Truyện; **Q18:** Tự Quái & Tạp Quái | Tổng hợp chú giải cổ của *Khổng Dĩnh Đạt, Trương Tải, Chu Hy, Hạng An Thế* |
 | **Quyển 19 – 22** *(Khải Mông & Phụ Luận)* | **Q19–20:** *Dịch Học Khải Mông* 4 thiên; **Q21:** *Khải Mông Phụ Luận*; **Q22:** *Tự Quái – Tạp Quái Minh Nghĩa* | Đóng góp toán – lịch – dịch lý nguyên tác của triều Khang Hy |
 
@@ -58,9 +58,9 @@ Nhờ phục hồi cấu trúc cổ 12 thiên của *Lữ Tổ Khiêm* và *Chu 
 
 Nét đặc sắc nhất biến *Chiết Trung* vượt lên mọi tuyển tập cổ thư khác chính là hàng trăm đoạn **Ngự Án** (lời phán xét cuối từng quẻ và từng thiên truyện do đích thân Lý Quang Địa và Khang Hy chuẩn định):
 
-- **Không thiên vị mù quáng cho Trình hay Chu:** Khi *Trình Truyện* và *Bản Nghĩa* bất đồng (như chữ **Nghệ Độc** hay quẻ **Thuận – Phục**), *Ngự Án* thường phân định theo hai tầng: *Chu Hy* trúng ở gốc **Bốc Phệ chiêm cát hung**, còn *Trình Di* trúng ở đạo **Quân Tử trị tâm trị quốc** — cả hai bổ sung lẫn nhau như mặt trong và mặt ngoài của một tấm áo.
-- **Trả công bằng cho Hỗ Thể – Biến Hào – Tượng Số:** Dù đề cao Chu – Trình, *Ngự Án* khen ngợi **Thuyết Quái – Hỗ Thể** của Hán nho (*vẫn giữ lấy chỗ hay phát minh kinh văn, không vì bài trừ sấm vĩ mà vứt bỏ cả phép biến hào và hỗ thể*) — giữ cân bằng cực hiếm giữa Hán học và Tống học.
-- **Phân định lại Tượng Tinh – Tượng Uẩn giữa Chu Tử và Thiệu Tử:** Dẫn cuộc đối thoại kinh điển của Chu Hy trả lời môn sinh về *Tự Quái*: cái biến từ *Thái Cực tới Lưỡng Nghi, Tứ Tượng và Bát Quái* là **Tinh (Cội nguồn phát sinh thuần khiết)**, còn thứ tự 64 quẻ đối đãi nhân sự trong *Tự Quái* là **Uẩn (Kho tàng chứa mọi trạng thái vận động)**.
+- **Dung hợp Nghĩa Lý với Chiêm Bốc tại Quẻ Càn (Nguyên Hanh Lợi Trinh):** Khi *Trình Truyện* và chư Nho đọc *Nguyên Hanh Lợi Trinh* làm Bốn Đức, còn *Bản Nghĩa* của Chu Hy đọc làm lời chiếm *đại thông chính cố* thống nhất với mọi quẻ, *Ngự Án* phân tích rạch ròi bốn tầng ý nghĩa (*Nguyên là Lớn, Hanh là Thông, Lợi là Nghi, Trinh là Chính Cố* — cái Lớn đi trước Thông, cái Nghi đi trước Cố) để chứng minh lời **Văn Vương** và **Khổng Tử** tuy góc tiếp cận khác nhau (*chiêm từ* với *Thiên Đạo – Tính Uẩn*) nhưng bổ sung cho nhau trọn vẹn không mâu thuẫn.
+- **Trả công bằng cho Hỗ Thể – Biến Hào – Tượng Số (Khâm Định Tứ Khố Đề Yếu, 1777):** Trong bài *Đề Yếu*, sử quan Tứ Khố khẳng định *Chiết Trung* tuy tôn Trình – Chu làm chủ đạo nhưng **không vì bài trừ sấm vĩ mà vứt bỏ cả phép biến hào và hỗ thể** — mọi chú giải Hán – Đường – Tống hễ thật sự phát minh được kinh nghĩa thì đều được thu nạp song hành trong *Tập Thuyết*, hóa giải chia rẽ môn hộ suốt nhiều thế kỷ.
+- **Phân định lại Tượng Tinh – Tượng Uẩn giữa Chu Hy và Chu Tử (Chu Đôn Di):** Dẫn cuộc đối thoại kinh điển của Chu Hy trả lời môn sinh khi luận về **Chu Tử (Chu Đôn Di)** phân chữ *Tinh* và *Uẩn*: cái biến từ *Thái Cực tới Lưỡng Nghi, Tứ Tượng và Bát Quái* là **Tinh (Cội nguồn phát sinh thuần khiết)**, còn thứ tự 64 quẻ đối đãi nhân sự trong *Tự Quái* là **Uẩn (Kho tàng chứa mọi trạng thái vận động)**.
 
 ---
 
@@ -128,7 +128,7 @@ Trong quyển cuối cùng (Q22), Khang Hy kế thừa ý *Thượng Hạ Thiên
 
 Trước câu hỏi vì sao Thượng Kinh có 30 quẻ mà Hạ Kinh có 34 quẻ (vốn không bằng nhau theo số đếm bề mặt), *Chiết Trung* chứng minh xét theo **cấu trúc Phản Đối** thì hai thiên cân bằng tuyệt đối **18 – 18**:
 - **Thượng Kinh (30 Quẻ thành 18 Khối Phản Đối):** Gồm **6 quẻ bất biến** (*Càn, Khôn, Di, Đại Quá, Khảm, Ly*) cộng với **24 quẻ phản đối** ghép thành 12 cặp (6 + 12 = 18). Toàn thiên chia làm **4 Tiết Dương Quẻ** lấy *Càn Khôn (Tiết 1)*, *Thái Bĩ (Tiết 2)*, *Tùy Cổ Lâm Quan Phệ Hạp Bí Bác Phục (Tiết 3)*, *Vô Vọng Đại Súc qua Khảm Ly (Tiết 4)* làm trục Đạo Trời.
-- **Hạ Kinh (34 Quẻ thành 18 Khối Phản Đối):** Gồm **2 quẻ bất biến** (*Trung Phu, Tiểu Quá*) cộng với **32 quẻ phản đối** ghép thành 16 cặp (2 + 16 = 18). Toàn thiên chia làm **4 Tiết Âm Quẻ** lấy *Hàm Hằng (Tiết 1)*, *Tổn Ích Quải Cấu Tụy Thăng (Tiết 2)*, *Khốn Tỉnh tới Chấn Cấn và Tốn Đoài (Tiết 3)*, *Hoán Tiết tới Ký Vị Tế (Tiết 4)* làm trục Nhân Sự.
+- **Hạ Kinh (34 Quẻ thành 18 Khối Phản Đối):** Gồm **2 quẻ bất biến** (*Trung Phu, Tiểu Quá*) cộng với **32 quẻ phản đối** ghép thành 16 cặp (2 + 16 = 18). Toàn thiên chia làm **4 Tiết Âm Quẻ** lấy *Hàm Hằng (Tiết 1)*, *Tổn Ích Quải Cấu Tụy Thăng (Tiết 2)*, *Khốn Tỉnh tới Chấn Cấn và Tốn Đoài (Tiết 3)*, *Hoán Tiết tới Ký Tế – Vị Tế (Tiết 4)* làm trục Nhân Sự.
 
 ## Phân Tầng Tạp Quái Minh Nghĩa Bằng Thể Hỗ (Từ Càn Khôn Tới Cấu Quải)
 
@@ -136,7 +136,7 @@ Ngoài cặp đầu **Càn – Khôn** bất biến, *Tạp Quái* sắp theo **
 - **Dương Chính (thủ Bác – Phục):** *Tỷ Sư Lâm Quan Truân Mông Chấn Cấn Tổn Ích* (hỗ Bác–Phục), *Đại Súc Vô Vọng Tụy Thăng* (hỗ Tiệm–Quy Muội), *Khiêm Dự Phệ Hạp Bí* (hỗ Giải–Kiển).
 - **Dương Biến (thủ Tiệm – Quy Muội):** *Đoài Tốn*, *Tùy Cổ*, *Bác Phục* rồi *Tấn Minh Di*.
 - **Âm Biến (hỗ Khuê – Gia Nhân · Cấu – Quải · Di):** *Tỉnh Khốn* (hỗ Khuê Gia Nhân), *Hàm Hằng* (hỗ Cấu Quải), *Hoán Tiết* (hỗ Di). Tiếp theo là nhóm thống lĩnh Âm Quẻ quy về **Ký – Vị Tế** (*Giải Kiển Khuê Gia Nhân Bĩ Thái*).
-- **Âm Chính (thủ Cấu – Quải · Đại Quá – Di):** *Đại Tráng Độn Đại Hữu Đồng Nhân Cách Đỉnh* và *Tiểu Quá Trung Phu Phong Lữ Ly Khảm*, cuối cùng đặt **8 quẻ cuối** (*Tiểu Súc, Lý, Nhu, Tụng, Đại Quá, Di, Cấu, Quải*) khép lại bằng sự trở về của **Quân Tử Quyết Tiểu Nhân** (*Quải: Cương quyết nhu*) để Dịch đạo vận hành vô tận!
+- **Âm Chính (thủ Cấu – Quải · Đại Quá – Di · Khuê – Gia Nhân):** *Đại Tráng Độn Đại Hữu Đồng Nhân Cách Đỉnh* (hỗ Cấu–Quải), *Tiểu Quá Trung Phu Phong Lữ Ly Khảm* (hỗ Đại Quá–Di), và *Tiểu Súc Lý Nhu Tụng* (hỗ Khuê–Gia Nhân); sau cùng khép trọn thiên ở **8 quẻ Tuần Hoàn Hỗ Quái Đồ** bất phản đối (*Đại Quá, Cấu, Tiệm, Di, Ký Tế, Quy Muội, Vị Tế, Quải*) — mở đầu từ *Đại Quá (Cương trung)* qua năm bước giao hỗ về lại *Quải (Cương quyết nhu)* và nối liền tới *thuần Càn* ở đầu quyển!
 
 ---
 
@@ -150,7 +150,7 @@ Ngoài cặp đầu **Càn – Khôn** bất biến, *Tạp Quái* sắp theo **
 | :--- | :--- | :--- | :--- |
 | **Quy mô & Cấu trúc Kinh Truyện** | 12 quyển, tóm gọn lời chú 100 nhà từ Ngụy Tấn tới Bắc Tống | Ghép lẫn *Thập Dực* vào kinh văn, cắt nhỏ *Bản Nghĩa* theo *Trình Truyện* | **22 quyển**, trả trọn **12 thiên Cổ Kinh – Truyện tách rời** nguyên bản |
 | **Vị trí Trình – Chu** | Chủ *Tô Thức – Vương Bật – Trình Di*, chưa có Chu Hy | Đặt Trình trước Chu, bỏ mất 2 thiên cuối *Khải Mông* | Đặt **Bản Nghĩa (Bốc Phệ)** trước **Trình Truyện (Nghĩa Lý)** |
-| **Tính học thuật đa nguồn** | Thiên về nghĩa lý văn tự, tinh lọc theo cái nhìn một người | Hẹp gọn trong các học giả Tống – Nguyên quanh triều Minh | Tuyển chọn **212 Dịch gia (Hán tới Minh)**, giữ **Ngự Án** công bằng và mục *Phụ Lục* cho thuyết dị biệt |
+| **Tính học thuật đa nguồn** | Thiên về nghĩa lý văn tự, tinh lọc theo cái nhìn một người | Hẹp gọn trong các học giả Tống – Nguyên quanh triều Minh | Tuyển chọn **218 Dịch gia (Hán tới Minh)**, giữ **Ngự Án** công bằng và mục *Phụ Lục* cho thuyết dị biệt |
 | **Đóng góp nguyên sáng Toán – Dịch** | Chưa đề cập toán số ma phương | Không có phần phụ luận độc lập | Bổ sung trọn **Quyển 21 (Ma Phương 34 · Câu Cổ · 16 Phép Nhân Chia)** và **Quyển 22 (Minh Nghĩa Tự–Tạp Quái)** |
 
 ---
@@ -170,6 +170,6 @@ Tổng hợp các thuật ngữ văn bản học, đồ thư, toán học Lạc 
 | **Tinh – Uẩn Chi Biện** | *Sinh xuất vi Tinh · Bao hàm vi Uẩn* | Phân biệt *Tiên Thiên Đồ* (số sinh thuần khiết — Tinh) với *Tự Quái* (vạn sự hỗn tạp — Uẩn) | Lời đối đáp nổi tiếng của Chu Hy gỡ rối cho *Tự Quái* |
 | **Lạc Thư Nhân Chia Thập Lục Pháp** | *Lạc Thư Thừa Trừ Thập Lục Pháp* | 16 quy luật nhân theo vòng thuận nghịch của các số 1–9 sinh số liên tiếp hoặc đối xứng | Chứng minh trong *Quyển 21 Khải Mông Phụ Luận* |
 | **Tứ Tứ Đồ Tam Thập Tứ** | *Tứ Tứ Ma Phương Tích Tam Thập Tứ* | Ma phương **4×4 (từ 1 tới 16)** hoán vị 4 góc hay 4 biên đều cho hàng – cột – chéo bằng **34** | Cầu nối trực tiếp giữa *Lạc Thư 3×3 (15)* với toán học *Cửu Chương* |
-| **Tam Giác Cầu Tâm (3·5·7)** | *Tam Giác Cầu Tâm (Nhất lục bát việt — Nhị tứ cửu phương)* | Phân 9 số Lạc Thư làm 3 tầng hình học: **1·6·8 Tròn (Trời)**, **2·4·9 Vuông (Đất)**, **3·5·7 Tam Giác (Người)** | Sáng kiến hình học không gian của *Khang Hy – Lý Quang Địa* ở Q21 |
+| **Tam Giác Cầu Tâm (3·5·7)** | *Tam Giác Cầu Tâm (Nhất lục bát viên — Nhị tứ cửu phương)* | Phân 9 số Lạc Thư làm 3 tầng hình học: **1·6·8 Tròn (Trời)**, **2·4·9 Vuông (Đất)**, **3·5·7 Tam Giác (Người)** | Sáng kiến hình học không gian của *Khang Hy – Lý Quang Địa* ở Q21 |
 | **Phiên Phúc Thập Bát — Thập Bát** | *Thượng Hạ Kinh các thập bát đối* | Thượng Kinh 30 quẻ (6 bất biến + 12 cặp) và Hạ Kinh 34 quẻ (2 bất biến + 16 cặp) đều bằng **18 khối** | Giải mã triệt để sự chênh lệch bề mặt 30 đối 34 quẻ |
 | **Tạp Quái Hỗ Thể Tứ Tiết** | *Dương Chính · Dương Biến · Âm Biến · Âm Chính* | Sắp 64 quẻ trong *Tạp Quái* theo quẻ Hỗ (*Bác–Phục, Tiệm–Quy Muội, Giải–Kiển, Khuê–Gia Nhân, Cấu–Quải, Di–Đại Quá*) | Tổng kết độc đáo ở cuối *Quyển 22* |

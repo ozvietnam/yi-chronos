@@ -11,7 +11,7 @@ Trong *Đề Yếu* (tháng 10 năm Càn Long 46 [1781], tổng toản Kỷ Quâ
 - **Dòng Tiên Thiên Đồ (Tượng Số Vận Hành):** Trần Đoàn truyền **Chủng Phóng**, Chủng Phóng truyền **Mục Tu**, Mục Tu truyền **Lý Chi Tài** (Lý Đĩnh Chi), Lý Chi Tài truyền **Thiệu Ung (Khang Tiết)** lập nên bộ *Hoàng Cực Kinh Thế*.
 - **Dòng Hà Đồ – Lạc Thư (Số Học Ngũ Hành):** Trần Đoàn truyền **Chủng Phóng**, Chủng Phóng truyền **Lý Khái**, Lý Khái truyền **Hứa Kiên**, Hứa Kiên truyền **Phạm Ngạc Xương**, Phạm Ngạc Xương truyền **Lưu Mục** soạn *Dịch Số Câu Ẩn Đồ*.
 - **Dòng Thái Cực Đồ & Nghĩa Lý:** **Mục Tu** truyền *Thái Cực Đồ* cho **Chu Đôn Di** (tác giả *Thông Thư*), Chu Đôn Di truyền cho hai anh em **Trình Hạo – Trình Di**; đồng thời **Trương Tải** (tác giả *Thái Hòa – Tam Lưỡng*) xướng họa cùng Trình – Thiệu để mở thời kỳ *Nghĩa Lý Tống Nho*.
-- **Đánh giá lịch sử đa chiều:** Dù *Trần Thiện* và *Tiều Công Vũ* phê phần phụ hội sấm vĩ ở *Quái Biến – Hỗ Thể*, nhưng **Chu Hy**, **Ngụy Liễu Ông** và **Hồ Nhất Quế** đều khẳng định phép *Biến – Hỗ – Phục – Phản – Nạp Giáp* bắt nguồn từ *Tả Truyện* và không thể phế bỏ khi đọc cổ dịch.
+- **Đánh giá lịch sử đa chiều:** Dù *Phùng Y dẫn Mao Bá Ngọc* chê phép *Quái Biến – Hỗ Thể – Phục Quái – Phản Quái*, *Trần Thiện* chê việc tách Dịch Phục Hy với Văn Vương, và *Tiều Công Vũ* chỉ ra nhiều chỗ sai sót, nhưng **Chu Hy**, **Ngụy Liễu Ông** và **Hồ Nhất Quế** đều khẳng định phép *Biến – Hỗ – Phục – Phản – Nạp Giáp* bắt nguồn từ *Tả Truyện* và không thể phế bỏ khi đọc cổ dịch.
 
 ---
 
@@ -41,9 +41,9 @@ Trong sáu quyển giải *Thượng Kinh* (Q1–Q4) và *Hạ Kinh* (Q5–Q6), 
 
 ## Quyển 1–3 — Thượng Kinh: Càn Khôn Chi Thủy Tới Phệ Hạp Hỗ Thể
 
-- **Quẻ Càn (Quyển 1):** Giữ đúng cổ bản chưa ghép *Truyện* lẫn *Kinh* của Vương Bật (nêu rõ Phí Trực rồi Trình Huyền bắt đầu ghép chú vào kinh văn, chỉ riêng Càn còn lưu dấu cổ); phân **Văn Hào 9·6** thành công cụ giải mộng Tả Truyện (*Thái Sử Sái Mặc* luận *tại Càn chi Cấu*, *tại Càn chi Đồng Nhân* ứng hào Sơ biến Tốn phục Chấn, hào Nhị biến Ly hiện văn minh). Trích *Trình Hạo* giảng *Chung nhật càn càn đối việt tại thiên*.
+- **Quẻ Càn (Quyển 1):** Giữ đúng cổ bản chưa ghép *Truyện* lẫn *Kinh* của Vương Bật (nêu rõ Phí Trực, Trần Nguyên – Trịnh Chúng – Mã Dung rồi **Trịnh Huyền [Trịnh Khang Thành]** bắt đầu ghép chú vào kinh văn, chỉ riêng Càn còn lưu dấu cổ); phân **Văn Hào 9·6** thành công cụ giải mộng Tả Truyện (*Thái Sử Sái Mặc* luận *tại Càn chi Cấu*, *tại Càn chi Đồng Nhân* ứng hào Sơ biến Tốn phục Chấn, hào Nhị biến Ly hiện văn minh). Trích *Trình Hạo* giảng *Chung nhật càn càn đối việt tại thiên*.
 - **Quẻ Thái (Quyển 2):** Càn giao Khôn thành *Chấn* vạn vật thông; giải **Cửu Nhị Bao Hoang · Bằng Vong** bằng hình tượng *Đoài Trạch + Chấn Thảo* (đất hoang cỏ rậm) và *Khảm Đại Xuyên* (Chấn túc lội sông không cần thuyền gọi là *Phùng Hà*). Nhắc lời *Quan Tử Minh*: tượng sinh có định số nhưng người biết biến thông thì *Trị Loạn vẫn có thể chuyển đổi*.
-- **Quẻ Phệ Hạp (Quyển 3):** Xuất phát từ *Bĩ* (hào Cửu Ngũ giáng xuống Sơ, Lục Sơ thăng lên Ngũ): Chấn–Ly hợp thành tượng *Hàm vật trong miệng (Di)* nhưng Chu Chấn cảnh báo **không được gò ép ly thành Cấn** (*Kẻ chấp nệ cưỡng ép Cấn–Chấn làm Di chẳng phải tự biến Ly thành Cấn vô lý hay sao*). Nổi bật nhất là bài **Nhân Thứ Dụng Ngục** ở ngôi *Lục Ngũ* — bác bỏ học thuyết hình danh khắc bạc của *Thân Bất Hại – Hàn Phi* bằng lời Cao Dao và Tăng Tử (*Ai căng nhi vật hỷ* — thà mất chứ không giết oan người vô tội!).
+- **Quẻ Phệ Hạp (Quyển 3):** Xuất phát từ *Bĩ* (hào Cửu Ngũ giáng xuống Sơ, Lục Sơ thăng lên Ngũ): Chấn–Ly hợp thành tượng *Hàm vật trong miệng (Di)* nhưng Chu Chấn cảnh báo **không được gò ép Ly thành Cấn** (*Kẻ chấp nệ cưỡng ép Cấn–Chấn làm Di chẳng phải tự biến Ly thành Cấn vô lý hay sao*). Nổi bật nhất là bài **Nhân Thứ Dụng Ngục** ở ngôi *Lục Ngũ* — bác bỏ học thuyết hình danh khắc bạc của *Thân Bất Hại – Hàn Phi* bằng lời Cao Dao và Tăng Tử (*Ai căng nhi vật hỷ* — thà mất chứ không giết oan người vô tội!).
 
 ## Quyển 5 — Quẻ Quải (Hạ Kinh): Chuỗi Ngũ Biến Của Quái Biến & Hiệu Đính Hào Từ
 
@@ -66,7 +66,7 @@ Năm quyển 7–11 khai mở toàn bộ nguyên tắc cấu tạo Kinh Dịch t
 ## Quyển 10–11 — Tự Quái & Tạp Quái: Tứ Chính · Bất Phản Đối & Hiệu Đính Đoạn Cuối
 
 - **Quy luật Thượng – Hạ Kinh (Quyển 10):** Biện hộ mạnh mẽ trước sự nghi ngờ của **Hàn Khang Bá**: Thượng Kinh lấy *Càn Khôn Khảm Ly* làm Thể – Dụng cho Trời Đất; Hạ Kinh lấy *Cấn Đoài Chấn Tốn* làm Thể – Dụng cho Nhân Luân; còn **Di · Đại Quá · Tiểu Quá · Trung Phu** là *Tứ Chính của Hai Thiên* (Di giống Ly, Đại Quá giống Khảm, Trung Phu giống Càn, Tiểu Quá giống Khôn).
-- **Chỉnh lỗi đảo đoạn kinh văn ở cuối Tạp Quái (Quyển 11):** Chu Chấn phát hiện từ câu *Đại Quá Điên dã* trở xuống ở bản phổ thông bị xáo trộn thẻ tre (*giản sách thác loạn*), đồng thời giải **Vô Vọng chi tật** qua lời *Quan Tử Minh* (*Vô vọng mà gặp tai mới là tai khách quan; còn hữu vọng mà gặp tai là lẽ tất nhiên đáng chịu*) và biện chính **Đại Quá** tượng *âm thừa dương* chứ không lỗi vị như Vương Bật suy diễn.
+- **Chỉnh lỗi đảo đoạn kinh văn ở cuối Tạp Quái (Quyển 11):** Chu Chấn phát hiện từ câu *Đại Quá Điên dã* trở xuống ở bản phổ thông bị xáo trộn thẻ tre (*giản sách thác loạn*), đồng thời giải **Vô Vọng chi tật** qua lời *Quan Tử Minh* (*Vô vọng mà gặp tai mới là tai khách quan; còn hữu vọng mà gặp tai là lẽ tất nhiên đáng chịu*) và giảng **Đại Quá** theo tượng *Sơ âm vâng nâng dương* (*Sơ âm thừa dương* — âm ở ngôi dưới vâng theo dương nên không mang hung họa mất vị, bởi lẽ âm vốn nên ở dưới).
 
 ---
 
@@ -89,7 +89,7 @@ Trích trọn phương pháp phân loại toàn bộ 64 quẻ theo số lượng
 | Nhóm Quẻ Theo Cán Cân Âm Dương | Số Lượng & Danh Sách Trong *Quái Đồ Thượng* | Ý Nghĩa Hình Học & Dịch Lý |
 | :--- | :--- | :--- |
 | **8 Quẻ Bất Phản Đối (4 Chính + 4 Tương Tự)** | *Càn, Khôn, Khảm, Ly* (4 Chính) cùng *Di, Đại Quá, Trung Phu, Tiểu Quá* (lật ngược vẫn chính mình) | Càn Khôn Khảm Ly là Thể Dụng Trời Đất; Lục Hi Thanh chứng minh **Di – Đại Quá** đảo toàn bộ 6 hào lẫn nhau |
-| **Nhóm 6 Dương – 6 Âm (12 Quẻ Hai Chiều)** | *Bĩ ↔ Thái, Hằng ↔ Hàm, Phong ↔ Lữ, Quy Muội ↔ Tiệm, Tiết ↔ Hoán, Ký Tế ↔ Vị Tế* (kèm chiều thuận *Thái ↔ Bĩ, Tổn ↔ Ích, Bí ↔ Phệ Hạp, Cổ ↔ Tùy, Tỉnh ↔ Khốn, Ký ↔ Vị*) | Quân bình tuyệt đối giữa Cương và Nhu, nắm chốt mở đầu – kết thúc Thượng Hạ Kinh |
+| **Nhóm 6 Dương – 6 Âm (12 Cặp — 24 Lượt Hai Chiều)** | *Bĩ ↔ Thái, Hằng ↔ Hàm, Phong ↔ Lữ, Quy Muội ↔ Tiệm, Tiết ↔ Hoán, Ký Tế ↔ Vị Tế* (kèm chiều thuận *Thái ↔ Bĩ, Tổn ↔ Ích, Bí ↔ Phệ Hạp, Cổ ↔ Tùy, Tỉnh ↔ Khốn, Ký Tế ↔ Vị Tế*) | Quân bình tuyệt đối giữa Cương và Nhu, nắm chốt mở đầu – kết thúc Thượng Hạ Kinh |
 | **Nhóm 8 Dương – 4 Âm (6 Cặp)** | *Độn ↔ Đại Tráng, Tụng ↔ Nhu, Vô Vọng ↔ Đại Súc, Khuê ↔ Gia Nhân, Đoài ↔ Tốn, Cách ↔ Đỉnh* | Nhóm Dương thịnh hai phần, phối biến từ quẻ hai âm sinh trong bản thể |
 | **Nhóm 8 Âm – 4 Dương (6 Cặp)** | *Lâm ↔ Quan, Minh Di ↔ Tấn, Thăng ↔ Tụy, Kiển ↔ Giải, Cấn ↔ Chấn, Mông ↔ Truân* | Nhóm Âm thịnh hai phần, đối xứng gương hoàn chỉnh với nhóm 8 Dương |
 | **Nhóm 10 Dương – 2 Âm & 10 Âm – 2 Dương (Mỗi Bên 3 Cặp)** | Dương 10: *Cấu ↔ Quải, Đồng Nhân ↔ Đại Hữu, Lý ↔ Tiểu Súc*; Âm 10: *Phục ↔ Bác, Sư ↔ Tỷ, Khiêm ↔ Dự* | Khởi đầu vòng Tiêu Tức 1 âm / 1 dương sinh từ hai Tiểu Phụ Mẫu **Phục và Cấu** |
@@ -112,7 +112,7 @@ Quyển Trung của *Quái Đồ* là tư liệu tối quan trọng nối **Dị
 
 <!-- page 7 -->
 
-# Quái Đồ Quyển Hạ: Nạp Giáp Nguyệt Tướng & Biện Hộ Cho Lục Nhâm – Độn Giáp
+# Quái Đồ Quyển Hạ: Nguyệt Thể Nạp Giáp & Biện Hộ Cho Lục Nhâm – Độn Giáp
 
 Quyển Hạ khôi phục hệ thống *Nguyệt Thể Nạp Giáp* của **Ngu Phiên** kết hợp giải mã trực tiếp nguồn gốc *Lục Nhâm* và *Kỳ Môn Độn Giáp*:
 
@@ -120,7 +120,7 @@ Quyển Hạ khôi phục hệ thống *Nguyệt Thể Nạp Giáp* của **Ngu 
 
 | Ngày Âm Lịch & Phương Vị Trăng | Quẻ Tượng Tương Ứng | Thiên Can Nạp Vào | Chứng Minh Kinh Văn (*Cổ – Tốn – Khôn*) |
 | :--- | :--- | :--- | :--- |
-| **Mùng 3 chiều (Phương Tây, Geng)** | **Chấn** (1 hào Dương mới sinh dưới) | **Canh** (*Canh phương*) | Mầm dương đầu tháng hé sáng sau Sóc |
+| **Mùng 3 chiều (Phương Tây, Canh)** | **Chấn** (1 hào Dương mới sinh dưới) | **Canh** (*Canh phương*) | Mầm dương đầu tháng hé sáng sau Sóc |
 | **Mùng 8 tối (Phương Nam, Đinh)** | **Đoài** (2 hào Dương sáng) | **Đinh** (*Đinh phương*) | Trăng Thượng Huyền sáng nửa vầng trên |
 | **Rằm 15 đầy (Phương Đông, Giáp)** | **Càn** (3 hào Dương viên mãn) | **Giáp · Nhâm** | Mặt trăng tròn rực đối mặt trời buổi chiều |
 | **Ngày 16 sớm (Phương Tây, Tân)** | **Tốn** (1 hào Âm mới sinh dưới) | **Tân** (*Tân phương*) | Khuyết dần từ sáng sớm sau Rằm |
@@ -146,10 +146,10 @@ Thiên cuối *Tùng Thuyết* (1 quyển) ghi lại hàng loạt ca bói cổ t
 - **Hệ Can Chi Lục Thú và Thân Quẻ Của Bát Quái Hán Cổ:** Chu Chấn giữ lại quy tắc *Càn nạp Giáp – Nhâm* (lấy Tý Dần Thìn Ngọ Thân Tuất — Dương hợp Thuần Dương; nhưng Nhâm điền Ngọ Thân Tuất khớp nhau cùng Giáp), *Khôn nạp Ất – Quý*; đồng thời ghi dấu biến hóa **Ngũ Quỷ · Tuyệt Mệnh · Thiên Y · Sinh Khí · Du Hồn · Phúc Đức** của Âm Dương gia đối xứng 8 quẻ cũng theo thứ tự **Tiên Thiên**!
 - **Giải Phẫu Trực Tiếp Các Ca Bói Của Quách Phác Động Lâm:**
 - **Dự chi Tiểu Quá (Lục Tam biến):** Bói thấy *ngày cuối tháng Năm bầy cá kéo vào nha môn*: *Cấn* làm môn khuyết, *Chấn* làm đại lộ, hào 3 biến thành hỗ **Tốn (cá)**, *Khôn* làm **ngày hối (cuối tháng)** — từng chữ đều mọc ra từ *Hỗ Thể*!
-- **Hàm chi Tiệm (Đoài thành Tốn):** Tốn gần chợ lợi lộc, ứng điềm *Tiếp chi nữ làm ca xướng nơi cửa chợ*.
-- **Minh Di chi Ký Tế (Thế tử Đông Hải):** Khôn (Quốc ấp/Mẹ) bị Khảm (Đất khắc Thủy) cắt đứt, cho thấy không nên phong đất phong tước để tránh tai họa mẹ con; lại ứng *Bò đẻ con hai đầu* (*Khôn biến Khảm* trong Ly đối ứng).
+- **Hàm chi Tiệm (Đoài thành Tốn):** Tốn gần chợ lợi lộc, ứng điềm *Thiếp chi nữ làm ca xướng nơi cửa chợ*.
+- **Minh Di chi Ký Tế (Thế tử Đông Hải):** Khôn (Quốc ấp/Mẹ, thuộc Thổ) bị Khảm (Con, thuộc Thủy) cắt đứt (*Thổ khắc Thủy*), cho thấy không nên phong đất phong tước để tránh tai họa mẹ con; lại ứng *Bò đẻ con hai đầu* (*Khôn biến Khảm* trong Ly đối ứng).
 - **Đại Hữu chi Thái:** Tháng 7 có *Rắn trên xà nhà nuốt gà con* (Ly chim bay biến Khôn có hỗ Chấn làm gỗ lớn/xà nhà ở hào trên).
-- **Chỉnh huấn hỗ quan trọng cho Dịch Học Hậu Thế:**
+- **Chỉnh huấn cổ quan trọng cho Dịch Học Hậu Thế:**
 - **Quan Tử Minh giải chữ Tẩy Tâm:** Chữ *Tẩy Tâm* trong *Hệ Từ* là *gột sạch lòng tiếp vật không để nhiễm ô uế*, chứ không phải *tắm rửa lòng vạn vật* như chú sớ đời Đường nhầm lẫn!
 - **Bác Khổng Dĩnh Đạt về Tứ Tượng:** Kim Mộc Thủy Hỏa là vật hữu hình, không thể thay thế cho **Tượng 7·8·9·6 (Thiếu–Lão Âm Dương)** trong câu *Lưỡng Nghi sinh Tứ Tượng*.
 - **Bác Lưu Mục trừ 19 số:** Lưu Mục lấy 55 trừ 9 Trời, 6 Đất và 4 phương còn 36 cho Bát Quái là *bỏ thừa 19 số*, bởi **36 (4×9)** vốn là sách số Lão Dương của *1 quẻ đơn*, nằm sẵn trong **50 số Đại Diễn** chứ không cần trừ 19!
