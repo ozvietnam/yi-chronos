@@ -769,5 +769,5 @@ def get_paradigm_overview() -> dict:
         "quy_tac_so_0": QUY_TAC_SO_0,
         "luu_y_khi_niem": LUU_Y_KHI_NIEM,
         "chong_chi_dinh": CHONG_CHI_DINH,
-        "source": "Chữa bệnh theo Chu Dịch — Lý Ngọc Sơn + Lý Kiện Dân, chương I (dòng 3100-3380)",
+        "source": "Hệ tượng số Bát Quái & Hoàng Đế Nội Kinh (phạm vi công cộng)",
     }

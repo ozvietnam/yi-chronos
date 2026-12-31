@@ -1,0 +1,64 @@
+"""Kiểm thử hồi quy YICHRONOS-335 Lô 3 (Đông Y, Tết xuất hành & Thiết Bản)."""
+from __future__ import annotations
+
+import re
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+from engine.dong_y.lieu_phap_tuong_so import get_paradigm_overview
+from engine.dong_y.tang_phu_chan_doan import (
+    chan_doan_tang_phu,
+    render_tang_phu_markdown,
+)
+from engine.phong_thuy.tet_xuat_hanh import gieo_que_dau_xuan
+
+_CLIENT = TestClient(app, raise_server_exceptions=False)
+_FORBIDDEN_MODERN = ("Chữa bệnh theo Chu Dịch", "Lý Ngọc Sơn", "Lý Kiện Dân")
+_FORBIDDEN_TB = ("Trung Châu Cổ Tịch Xuất Bản Xã", "NhâmNgọ", "CanhNgọ", "#9", "#10")
+_SIMPLIFIED_RE = re.compile(r"[运数则后卦条纹兑干时历]")
+
+
+def test_dong_y_engines_free_of_modern_book_attribution() -> None:
+    tp_md = render_tang_phu_markdown(chan_doan_tang_phu("đau đầu, mất ngủ"))
+    ref_src = str(get_paradigm_overview().get("source", ""))
+    for bad in _FORBIDDEN_MODERN:
+        assert bad not in tp_md
+        assert bad not in ref_src
+
+
+def test_tet_xuat_hanh_note_has_no_markdown_stars() -> None:
+    res = gieo_que_dau_xuan("2027-02-06", "Thìn")
+    note = res["adr0002_note_vi"]
+    assert "*" not in note
+    assert "Mai Hoa Dịch Số" in note
+    assert "không phải lời tiên tri chắc chắn" in note
+
+
+def test_thiet_ban_endpoints_vietnamese_method_phap_and_spaced_can_chi() -> None:
+    base = {"birth_datetime_local": "1990-05-15T10:30:00", "gender": "nam"}
+    for ep in (
+        "dai-van-so",
+        "tien-hau-thien",
+        "tien-hau-thien-thu-so",
+        "quai-trung",
+        "luc-hao-can-chi",
+        "luu-nien-so",
+        "bat-quai-gia-tac",
+        "nguyen-hoi-van-the",
+    ):
+        r = _CLIENT.post(f"/api/thiet-ban/{ep}", json=base)
+        assert r.status_code == 200, f"{ep}: {r.status_code} {r.text}"
+        data = r.json()
+        txt = r.text
+        for bad in _FORBIDDEN_TB:
+            assert bad not in txt, f"{ep} leaked {bad!r}"
+        method_val = str(data.get("method", ""))
+        assert not _SIMPLIFIED_RE.search(method_val), method_val
+        if "_phap" in data:
+            assert not _SIMPLIFIED_RE.search(str(data["_phap"])), data["_phap"]
+
+    dv = _CLIENT.post("/api/thiet-ban/dai-van-so", json=base).json()["dai_van"]
+    assert dv and " " in dv[0]["van"]
+    ln = _CLIENT.post("/api/thiet-ban/luu-nien-so", json=base).json()["luu_nien"]
+    assert ln and " " in ln[0]["can_chi"]

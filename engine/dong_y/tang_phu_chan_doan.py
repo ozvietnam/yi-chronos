@@ -331,7 +331,7 @@ def render_tang_phu_markdown(result: TangPhuChanDoanResult) -> str:
         lines.append(f"- **{r['relation'].upper()}**: {r['tang']} (hành {r['hanh'].title()}) — {r['y_nghia']}")
 
     lines.append(
-        "\n_Source: 'Chữa bệnh theo Chu Dịch' (Lý Ngọc Sơn + Lý Kiện Dân), "
-        "chương I — Cơ sở lý luận Liệu pháp Tượng số Bát quái._"
+        "\n_Nguồn tham khảo: Hoàng Đế Nội Kinh & cơ sở tượng số Bát Quái "
+        "(hệ quy chiếu cổ điển phạm vi công cộng)._"
     )
     return "\n".join(lines)

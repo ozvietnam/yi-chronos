@@ -78,14 +78,15 @@ def nguyen_hoi_van_the(birth_dt: str, timezone: str = "Asia/Ho_Chi_Minh") -> dic
         return out
 
     return {
-        "bat_tu": f"{p['year']['stem']}{p['year']['branch']} {p['month']['stem']}"
-                  f"{p['month']['branch']} {p['day']['stem']}{p['day']['branch']} "
-                  f"{p['hour']['stem']}{p['hour']['branch']}",
+        "bat_tu": " ".join(
+            f"{p[pk]['stem']} {p[pk]['branch']}"
+            for pk in ("year", "month", "day", "hour")
+        ),
         "nguyen_so": nguyen, "hoi_so": hoi, "van_so": van, "the_so": the,
         "nguyen_hoi_co_ban": nh_co_ban, "van_the_co_ban": vt_co_ban,
         "co_ban_mot": co_ban_1, "co_ban_hai": co_ban_2,
         "dieu_van_nguyen_hoi": pack(s["so_nguyen_hoi"]),
         "dieu_van_van_the": pack(s["so_van_the"]),
-        "_phap": "元会运世法(一) — TẤT ĐỊNH giờ sinh. 基本数 là SƠ; chốt cuối qua 考刻 "
-                 "(±30 đối chiếu đời/lục thân). Nối khung Nguyên-Hội-Vận-Thế (Hoàng Cực).",
+        "_phap": "Phép Nguyên hội vận thế (một) — tính theo giờ sinh để lập số cơ bản ban đầu, "
+                 "nối khung Nguyên–Hội–Vận–Thế (Hoàng Cực); cần khảo khắc khi đối chiếu gia đạo.",
     }
