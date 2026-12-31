@@ -28,6 +28,13 @@ TAM_SAT_BY_LUU_NIEN_GROUP: dict[str, tuple[str, ...]] = {
     "moc_cuc": ("Thân", "Dậu", "Tuất"),
 }
 
+_GROUP_LABELS_VI: dict[str, str] = {
+    "thuy_cuc": "Thủy cục",
+    "hoa_cuc": "Hỏa cục",
+    "kim_cuc": "Kim cục",
+    "moc_cuc": "Mộc cục",
+}
+
 LUU_NIEN_TO_GROUP: dict[str, str] = {
     "Thân": "thuy_cuc", "Tý": "thuy_cuc", "Thìn": "thuy_cuc",
     "Dần": "hoa_cuc", "Ngọ": "hoa_cuc", "Tuất": "hoa_cuc",
@@ -102,11 +109,12 @@ def luan_hoa_giai(state: dict, current_luu_nien_chi: str | None = None) -> dict:
         group = LUU_NIEN_TO_GROUP.get(current_luu_nien_chi)
         if group:
             sat_branches = TAM_SAT_BY_LUU_NIEN_GROUP[group]
+            group_label = _GROUP_LABELS_VI.get(group, group)
             phuong_vi_tranh.append({
                 "type": "tam_sat",
                 "branches": list(sat_branches),
                 "narrative": (
-                    f"Năm {current_luu_nien_chi} ({group}): Tam Sát ở 3 chi "
+                    f"Năm {current_luu_nien_chi} ({group_label}): Tam Sát ở 3 chi "
                     f"{', '.join(sat_branches)}. Tránh các phương hướng tương ứng "
                     "khi xây dựng / di chuyển lớn. Không cấm tuyệt đối — cẩn trọng."
                 ),
@@ -118,7 +126,7 @@ def luan_hoa_giai(state: dict, current_luu_nien_chi: str | None = None) -> dict:
             "narrative": (
                 f"Năm {current_luu_nien_chi} là Thái Tuế của bản thân năm đó. "
                 "Tránh đối đầu trực diện, làm việc lớn ngược chiều. "
-                "Hỏi xem có trong Tứ Trụ chi xung với {current_luu_nien_chi} không — "
+                f"Hỏi xem có trong Tứ Trụ chi xung với {current_luu_nien_chi} không — "
                 "nếu có là 'xung Thái Tuế', cần điều chỉnh."
             ),
         })
@@ -134,29 +142,27 @@ def luan_hoa_giai(state: dict, current_luu_nien_chi: str | None = None) -> dict:
     # 3. Dưỡng sinh — tập luyện + nghỉ ngơi phù hợp Dụng Thần
     duong_sinh = []
     if target_hanh == "mộc":
-        duong_sinh = ["Đi bộ trong rừng / công viên xanh", "Yoga giãn cơ", "Ngủ sớm (10pm)"]
+        duong_sinh = ["Đi bộ trong công viên nhiều cây xanh", "Tập giãn cơ nhẹ", "Ngủ sớm (khoảng 22 giờ)"]
     elif target_hanh == "hỏa":
-        duong_sinh = ["Thiền sáng nắng", "Tập cardio nhẹ", "Tránh đồ lạnh"]
+        duong_sinh = ["Tắm nắng sáng sớm nhẹ nhàng", "Vận động nhịp tim nhẹ", "Hạn chế đồ uống quá lạnh"]
     elif target_hanh == "thổ":
-        duong_sinh = ["Làm vườn / chăm cây", "Ăn đúng giờ", "Tránh stress"]
+        duong_sinh = ["Làm vườn hoặc chăm cây", "Ăn uống đúng giờ", "Giữ nhịp nghỉ ngơi điều độ"]
     elif target_hanh == "kim":
-        duong_sinh = ["Tập võ thuật / kỷ luật", "Hít thở sâu", "Sleep 7-8h"]
+        duong_sinh = ["Tập luyện kỷ luật, đều đặn", "Hít thở sâu", "Ngủ đủ 7–8 giờ mỗi đêm"]
     elif target_hanh == "thủy":
-        duong_sinh = ["Bơi lội / tắm nước", "Uống đủ nước", "Du lịch biển/hồ"]
+        duong_sinh = ["Bơi lội hoặc thư giãn gần nước", "Uống đủ nước", "Nghỉ ngơi nơi thoáng mát gần sông hồ"]
 
-    # 4. Phóng sinh = paradigm tu thân
+    # 4. Tu thân tích đức qua việc thiện
     phong_sinh = (
-        "**Phóng sinh** không chỉ là thả cá. Theo Thiệu Vĩ Hoa Tập 2 Ch.24, "
-        "phóng sinh = TÍCH ĐỨC qua việc thiện hàng ngày: giúp người yếu hơn, "
-        "tha thứ kẻ làm sai, không tham đoạt cái không phải của mình. "
-        "Tích đức = chuyển hóa nghiệp = mở vận. Đây là cốt lõi của tinh thần 'tu mệnh'."
+        "Phóng sinh không chỉ là thả cá. Theo Thiệu Vĩ Hoa (Tập 2, chương 24), "
+        "tinh thần cốt lõi là tích đức qua việc thiện hàng ngày: giúp người khó khăn hơn, "
+        "bao dung với người mắc lỗi và giữ sự ngay thẳng trong ứng xử."
     )
 
     paradigm_guard = (
-        "⚠️ Hóa Giải KHÔNG phải bùa phép. Là CHUYỂN HÓA qua hành động cụ thể: "
-        "phương vị cẩn trọng, môi trường bù hành thiếu, dưỡng sinh kỷ luật, "
-        "tích đức qua việc thiện. Quan điểm Tử Bình: 'Mệnh cố kết, vận lưu biến — "
-        "bồi đắp qua hành động là quyền của chính bạn.'"
+        "Hóa giải không phải bùa phép, mà là điều chỉnh qua hành động cụ thể: "
+        "chú ý phương vị, cân bằng môi trường sống, duy trì dưỡng sinh đều đặn "
+        "và bồi đắp việc thiện trong đời sống hàng ngày."
     )
 
     return {

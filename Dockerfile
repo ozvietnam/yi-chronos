@@ -111,12 +111,12 @@ COPY data/than_so/master/ ./embedded_data/than_so/master/
 RUN mkdir -p ./embedded_data/du-lieu-thi-diem
 COPY docs/nghien-cuu/du-lieu-thi-diem/*.json ./embedded_data/du-lieu-thi-diem/
 
-# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 21 ấn phẩm PDF công cộng (~15,7 MB; tránh ổ gắn ngoài data/ che mất)
+# Ma trận 24 tiết khí Khí Sắc, 4 sơ đồ SVG & 26 ấn phẩm PDF công cộng (~19,8 MB; tránh ổ gắn ngoài data/ che mất)
 RUN mkdir -p ./embedded_data/nhan_tuong ./embedded_data/nhan_tuong_svg ./embedded_data/published
 COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/
 COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/
 COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/
-COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf data/published/bat-tu-thuc-chung-tong-hop-v6.0.pdf data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf data/published/dao-tang-tu-vi-dau-so-v1.0.pdf data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf data/published/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf data/published/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-v1.0.pdf data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf data/published/cach-cuc-toan-thu-q1-v1.0.pdf data/published/chieu-dom-nhap-cot-q4-v1.0.pdf data/published/so-tay-phep-an-tu-vi-v1.0.pdf data/published/toan-thu-q4-phu-thi-v1.0.pdf ./embedded_data/published/
+COPY data/published/balliett-philosophy-of-numbers-v2.0.pdf data/published/trach-nhat-xong-dat-tet-2027-v1.0.pdf data/published/bat-tu-thuc-chung-tong-hop-v6.0.pdf data/published/tu-vi-dau-so-toan-thu-viet-v1.0.pdf data/published/dao-tang-tu-vi-dau-so-v1.0.pdf data/published/tu-vi-truong-qua-tinh-tong-v1.0.pdf data/published/tu-vi-tinh-hoc-dai-thanh-quyen-1-3-v1.0.pdf data/published/tu-vi-tinh-hoc-dai-thanh-quyen-4-10-v1.0.pdf data/published/tu-vi-thuc-chung-tong-hop-v2.0.pdf data/published/cach-cuc-toan-thu-q1-v1.0.pdf data/published/chieu-dom-nhap-cot-q4-v1.0.pdf data/published/so-tay-phep-an-tu-vi-v1.0.pdf data/published/toan-thu-q4-phu-thi-v1.0.pdf data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf data/published/thai-at-kim-kinh-thuc-kinh-v1.0.pdf ./embedded_data/published/
 
 # Copy Vue dist from stage 1
 COPY --from=webapp-builder /build/dist ./client/webapp/dist

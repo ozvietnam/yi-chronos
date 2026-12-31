@@ -406,3 +406,28 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="xong-dat-symmetry-note"]')?.textContent).toContain("0,967");
   expect(host.querySelector('[data-test="xong-dat-symmetry-note"]')?.textContent).toContain("91,67%");
 });
+
+it("hiển thị gợi ý độ lệch từ Việt Nam và tỷ lệ nền vùng ranh La bàn 24 Sơn", async () => {
+  await mountPanel();
+  const declRef = host.querySelector('[data-test="la-ban-declination-ref"]')?.textContent || "";
+  expect(declRef).toContain("TP.HCM −0,5°");
+  expect(declRef).toContain("Hà Nội −1,5°");
+
+  vi.stubGlobal("fetch", vi.fn(() => okJson({
+    reconciliation_tier_a_vs_c: "Tách lớp.",
+    la_ban: { son: "Ngọ", han: "午", quai: "Ly", phuong_vi: "Nam", boundary_note: "Chính hướng." },
+    vat_ly_kien_truc: {
+      metrics: { climate_score: 82.0, climate_grade: "Tốt", afternoon_heat_risk: 20.0, cool_breeze_score: 80.0 },
+      ideal_summer_overhang_ratio: 0.45,
+    },
+    bat_trach: { cung_phi: { label: "Khảm (Đông Tứ Mệnh)" }, du_nien: { ten: "Diên Niên", goi_y: "Hợp." }, base_rate_note: "55,56%." },
+    phi_tinh: { van: 9, year: 2027, year_branch: "Mùi", cells: [], epistemic_note: "Ghi chú." },
+  })));
+  host.querySelector(".pt-btn-primary").click();
+  await flush();
+  const note = host.querySelector('[data-test="la-ban-base-rate-note"]')?.textContent || "";
+  expect(note).toContain("40,00%");
+  expect(note).toContain("10,00%");
+  expect(note).toContain("31,37%");
+  expect(note).toContain("5,75%");
+});
