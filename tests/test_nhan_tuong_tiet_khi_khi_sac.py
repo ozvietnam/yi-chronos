@@ -96,9 +96,11 @@ def test_uu_tien_embedded_data_va_cau_hinh_docker_cho_nhan_tuong(tmp_path, monke
     dockerignore = (root / ".dockerignore").read_text(encoding="utf-8")
     assert "COPY data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json ./embedded_data/nhan_tuong/" in dockerfile
     assert "COPY docs/nghien-cuu-nhan-tuong/hinh/*.svg ./embedded_data/nhan_tuong_svg/" in dockerfile
-    assert "COPY data/published/nhan-tuong-*.pdf ./embedded_data/published/" in dockerfile
+    assert "COPY data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf ./embedded_data/published/" in dockerfile
+    assert "nhan-tuong-*.pdf" not in dockerfile
     assert "!data/nhan_tuong/dot7_24_tiet_khi_khi_sac.json" in dockerignore
     assert "!docs/nghien-cuu-nhan-tuong/hinh/*.svg" in dockerignore
-    assert dockerignore.index("!data/published/nhan-tuong-*.pdf") > dockerignore.index("**/*.pdf")
+    assert dockerignore.index("!data/published/nhan-tuong-linh-khu-ngu-sac-v1.0.pdf") > dockerignore.index("**/*.pdf")
+    assert "nhan-tuong-*.pdf" not in dockerignore
 
 

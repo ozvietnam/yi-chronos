@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v8.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v11.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v12.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -47,6 +47,18 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("19-LA-BAN-24-SON-360-DO-VA-XAC-SUAT-NHAY-SON-DO-TU-THIEN.md", "Chương 19 — La Bàn 24 Sơn 360° & Xác Suất Nhảy Sơn Do Từ Thiên"),
     ("20-VAT-LY-KIEN-TRUC-360-DO-VA-CHENH-LECH-DONG-TU-TAY-TU.md", "Chương 20 — Vật Lý Kiến Trúc 360° & Chênh Lệch Đông Tứ vs Tây Tứ"),
     ("21-VONG-TRUONG-SINH-12-CUNG-TUONG-QUAN-TANG-CAN-VA-MAU-THUAN-THO.md", "Chương 21 — Vòng Trường Sinh 12 Cung, Tàng Can 30° & Đảo Pha Thổ"),
+    ("22-PHAN-BO-THAP-THAN-VA-KHUYET-NGU-HANH-518400-BO.md", "Chương 22 — Phân Bố Thập Thần & Khuyết Ngũ Hành Trên 518.400 Bộ"),
+    ("23-KHUYET-NGU-HANH-TANG-CAN-VA-TUAN-KHONG-VONG-518400-BO.md", "Chương 23 — Khuyết Ngũ Hành (Tàng Can 30°) & Tuần Không Vong"),
+    ("24-TY-LE-NEN-XUNG-HOP-HAI-TAM-HOP-TU-HINH-VA-NGU-HOP-518400-BO.md", "Chương 24 — Tỷ Lệ Nền Xung–Hợp–Hại, Tam Hợp, Tự Hình & Ngũ Hợp"),
+    ("25-KIEM-DINH-KHONG-VONG-TAM-HOP-XUNG-VA-TRUONG-SINH-386-LOI-BINH.md", "Chương 25 — Kiểm Định Không Vong, Tam Hợp, Lục Xung & Trường Sinh"),
+    ("26-GIAI-PHAU-CO-CHE-LUC-XUNG-DAI-VAN-VA-LOOCV-353-DONG.md", "Chương 26 — Giải Phẫu Cơ Chế Lục Xung Đại Vận & Kiểm Chứng Ngoài Mẫu"),
+    ("27-KIEM-DINH-THIEN-KHAC-DIA-XUNG-PHUC-NGAM-VA-THAI-TUE-2027.md", "Chương 27 — Kiểm Định TKĐX, Phục Ngâm & Nền Thái Tuế Đinh Mùi 2027"),
+    ("28-KIEM-DINH-8-SAO-THAN-SAT-VA-THONG-CAN-518400-BO.md", "Chương 28 — Kiểm Định 8 Sao Thần Sát & Thông Căn Trên 518.400 Bộ"),
+    ("29-KIEM-TOAN-249-LUAT-SO-DOI-SONG-VA-BO-NGAY-29-31.md", "Chương 29 — Kiểm Toán 249 Luật Sổ Đời Sống & Lỗi Bỏ Ngày 29–31"),
+    ("30-KIEM-DINH-36-SAO-THAN-SAT-VA-NAP-AM-518400-BO.md", "Chương 30 — Khép Kín 36/36 Sao Thần Sát & Kiểm Định Nạp Âm"),
+    ("31-KIEM-DINH-CUM-LA-NAP-AM-NAM-DAI-VAN-VA-LUC-XUNG.md", "Chương 31 — Kiểm Định Cụm Lá Nạp Âm Năm–Đại Vận vs Lục Xung"),
+    ("32-THIEN-LECH-DO-DAI-GHI-CHEP-VA-THU-TU-LOI-BINH-386-DONG.md", "Chương 32 — Thiên Lệch Độ Dài Ghi Chép & Thứ Tự Lời Bình"),
+    ("33-DAU-TRUONG-4-QUY-TAC-SACH-CUM-VA-THU-TU-TIEU-SU.md", "Chương 33 — Đấu Trường 4 Quy Tắc Sạch Cụm & Thứ Tự Tiểu Sử"),
 )
 
 CSS = """
@@ -95,8 +107,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v8.0"
-subtitle: "21 Chuyên Khảo Đo Đạc JPL DE440s, Khởi Vận Kepler, La Bàn 24 Sơn, Vật Lý Kiến Trúc & Vòng Trường Sinh 12 Cung"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v12.0"
+subtitle: "33 Chuyên Khảo Đo Đạc JPL DE440s, Tỷ Lệ Nền 518.400 Bộ, Kiểm Định Trích Thiên Tủy, 36 Sao Thần Sát, Nạp Âm & Đấu Trường 4 Quy Tắc"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi

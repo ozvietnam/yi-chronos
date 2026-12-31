@@ -1,0 +1,477 @@
+{
+  "dot": 33,
+  "scope": "Đấu trường 4 quy tắc cổ điển (Phù ức, Tòng >=80%, Điều hầu, Lục Xung) trên tập sạch cụm (219/202 câu đầu tiên mỗi lá) và từng tầng độ dài n_full (0/1/2+), cùng xác thực thứ tự tiểu sử doc_bo_do()",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn73_four_rule_arena": {
+    "all_386": {
+      "n": 386,
+      "phu_uc": {
+        "n": 386,
+        "correct": 201,
+        "acc_pct": 52.07,
+        "fav_pred1_pct": 53.36,
+        "fav_pred0_pct": 49.69,
+        "diff_pp": 3.67,
+        "fisher_p": 0.536187
+      },
+      "tong80": {
+        "n": 386,
+        "correct": 217,
+        "acc_pct": 56.22,
+        "fav_pred1_pct": 57.56,
+        "fav_pred0_pct": 45.3,
+        "diff_pp": 12.26,
+        "fisher_p": 0.018904
+      },
+      "dieu_hau_primary": {
+        "n": 386,
+        "correct": 172,
+        "acc_pct": 44.56,
+        "fav_pred1_pct": 45.07,
+        "fav_pred0_pct": 55.74,
+        "diff_pp": -10.67,
+        "fisher_p": 0.045464
+      },
+      "dieu_hau_any": {
+        "n": 386,
+        "correct": 164,
+        "acc_pct": 42.49,
+        "fav_pred1_pct": 44.15,
+        "fav_pred0_pct": 59.09,
+        "diff_pp": -14.94,
+        "fisher_p": 0.004275
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 46,
+        "b_only": 30,
+        "p_two_sided": 0.084646
+      }
+    },
+    "branch_353": {
+      "n": 353,
+      "phu_uc": {
+        "n": 353,
+        "correct": 186,
+        "acc_pct": 52.69,
+        "fav_pred1_pct": 54.68,
+        "fav_pred0_pct": 50.0,
+        "diff_pp": 4.68,
+        "fisher_p": 0.390716
+      },
+      "tong80": {
+        "n": 353,
+        "correct": 194,
+        "acc_pct": 54.96,
+        "fav_pred1_pct": 57.22,
+        "fav_pred0_pct": 47.59,
+        "diff_pp": 9.63,
+        "fisher_p": 0.087371
+      },
+      "dieu_hau_primary": {
+        "n": 353,
+        "correct": 156,
+        "acc_pct": 44.19,
+        "fav_pred1_pct": 45.86,
+        "fav_pred0_pct": 56.82,
+        "diff_pp": -10.95,
+        "fisher_p": 0.04848
+      },
+      "dieu_hau_any": {
+        "n": 353,
+        "correct": 155,
+        "acc_pct": 43.91,
+        "fav_pred1_pct": 46.39,
+        "fav_pred0_pct": 58.29,
+        "diff_pp": -11.9,
+        "fisher_p": 0.032546
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 37,
+        "b_only": 29,
+        "p_two_sided": 0.389052
+      },
+      "no_xung": {
+        "n": 353,
+        "correct": 209,
+        "acc_pct": 59.21,
+        "fav_pred1_pct": 59.13,
+        "fav_pred0_pct": 40.65,
+        "diff_pp": 18.48,
+        "fisher_p": 0.00115
+      },
+      "mcnemar_no_xung_vs_phu_uc": {
+        "a_only": 102,
+        "b_only": 79,
+        "p_two_sided": 0.101733
+      },
+      "mcnemar_no_xung_vs_tong80": {
+        "a_only": 94,
+        "b_only": 79,
+        "p_two_sided": 0.287118
+      }
+    },
+    "first_219_clean_cluster": {
+      "n": 219,
+      "phu_uc": {
+        "n": 219,
+        "correct": 121,
+        "acc_pct": 55.25,
+        "fav_pred1_pct": 62.79,
+        "fav_pred0_pct": 55.56,
+        "diff_pp": 7.24,
+        "fisher_p": 0.327299
+      },
+      "tong80": {
+        "n": 219,
+        "correct": 125,
+        "acc_pct": 57.08,
+        "fav_pred1_pct": 65.81,
+        "fav_pred0_pct": 52.94,
+        "diff_pp": 12.87,
+        "fisher_p": 0.054971
+      },
+      "dieu_hau_primary": {
+        "n": 219,
+        "correct": 91,
+        "acc_pct": 41.55,
+        "fav_pred1_pct": 51.81,
+        "fav_pred0_pct": 64.71,
+        "diff_pp": -12.9,
+        "fisher_p": 0.065806
+      },
+      "dieu_hau_any": {
+        "n": 219,
+        "correct": 90,
+        "acc_pct": 41.1,
+        "fav_pred1_pct": 50.94,
+        "fav_pred0_pct": 68.14,
+        "diff_pp": -17.2,
+        "fisher_p": 0.012881
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 20,
+        "b_only": 16,
+        "p_two_sided": 0.617719
+      }
+    },
+    "first_202_branch_clean_cluster": {
+      "n": 202,
+      "phu_uc": {
+        "n": 202,
+        "correct": 111,
+        "acc_pct": 54.95,
+        "fav_pred1_pct": 63.87,
+        "fav_pred0_pct": 57.83,
+        "diff_pp": 6.03,
+        "fisher_p": 0.462882
+      },
+      "tong80": {
+        "n": 202,
+        "correct": 113,
+        "acc_pct": 55.94,
+        "fav_pred1_pct": 66.06,
+        "fav_pred0_pct": 55.91,
+        "diff_pp": 10.14,
+        "fisher_p": 0.149746
+      },
+      "dieu_hau_primary": {
+        "n": 202,
+        "correct": 82,
+        "acc_pct": 40.59,
+        "fav_pred1_pct": 52.63,
+        "fav_pred0_pct": 66.67,
+        "diff_pp": -14.04,
+        "fisher_p": 0.053408
+      },
+      "dieu_hau_any": {
+        "n": 202,
+        "correct": 83,
+        "acc_pct": 41.09,
+        "fav_pred1_pct": 52.69,
+        "fav_pred0_pct": 68.81,
+        "diff_pp": -16.12,
+        "fisher_p": 0.02101
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 18,
+        "b_only": 16,
+        "p_two_sided": 0.864166
+      },
+      "no_xung": {
+        "n": 202,
+        "correct": 126,
+        "acc_pct": 62.38,
+        "fav_pred1_pct": 66.67,
+        "fav_pred0_pct": 48.28,
+        "diff_pp": 18.39,
+        "fisher_p": 0.017202
+      },
+      "mcnemar_no_xung_vs_phu_uc": {
+        "a_only": 61,
+        "b_only": 46,
+        "p_two_sided": 0.17564
+      },
+      "mcnemar_no_xung_vs_tong80": {
+        "a_only": 57,
+        "b_only": 44,
+        "p_two_sided": 0.2323
+      }
+    },
+    "branch_n_full_0_84": {
+      "n": 84,
+      "phu_uc": {
+        "n": 84,
+        "correct": 45,
+        "acc_pct": 53.57,
+        "fav_pred1_pct": 47.92,
+        "fav_pred0_pct": 38.89,
+        "diff_pp": 9.03,
+        "fisher_p": 0.506548
+      },
+      "tong80": {
+        "n": 84,
+        "correct": 49,
+        "acc_pct": 58.33,
+        "fav_pred1_pct": 52.38,
+        "fav_pred0_pct": 35.71,
+        "diff_pp": 16.67,
+        "fisher_p": 0.18697
+      },
+      "dieu_hau_primary": {
+        "n": 84,
+        "correct": 37,
+        "acc_pct": 44.05,
+        "fav_pred1_pct": 36.11,
+        "fav_pred0_pct": 50.0,
+        "diff_pp": -13.89,
+        "fisher_p": 0.267823
+      },
+      "dieu_hau_any": {
+        "n": 84,
+        "correct": 37,
+        "acc_pct": 44.05,
+        "fav_pred1_pct": 39.13,
+        "fav_pred0_pct": 50.0,
+        "diff_pp": -10.87,
+        "fisher_p": 0.379849
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 7,
+        "b_only": 3,
+        "p_two_sided": 0.34375
+      },
+      "no_xung": {
+        "n": 84,
+        "correct": 62,
+        "acc_pct": 73.81,
+        "fav_pred1_pct": 64.71,
+        "fav_pred0_pct": 12.12,
+        "diff_pp": 52.58,
+        "fisher_p": 2e-06
+      },
+      "mcnemar_no_xung_vs_phu_uc": {
+        "a_only": 30,
+        "b_only": 13,
+        "p_two_sided": 0.013718
+      },
+      "mcnemar_no_xung_vs_tong80": {
+        "a_only": 30,
+        "b_only": 17,
+        "p_two_sided": 0.078941
+      }
+    },
+    "branch_n_full_1_199": {
+      "n": 199,
+      "phu_uc": {
+        "n": 199,
+        "correct": 96,
+        "acc_pct": 48.24,
+        "fav_pred1_pct": 47.32,
+        "fav_pred0_pct": 50.57,
+        "diff_pp": -3.25,
+        "fisher_p": 0.670228
+      },
+      "tong80": {
+        "n": 199,
+        "correct": 103,
+        "acc_pct": 51.76,
+        "fav_pred1_pct": 50.45,
+        "fav_pred0_pct": 46.59,
+        "diff_pp": 3.86,
+        "fisher_p": 0.668671
+      },
+      "dieu_hau_primary": {
+        "n": 199,
+        "correct": 92,
+        "acc_pct": 46.23,
+        "fav_pred1_pct": 43.24,
+        "fav_pred0_pct": 52.0,
+        "diff_pp": -8.76,
+        "fisher_p": 0.244161
+      },
+      "dieu_hau_any": {
+        "n": 199,
+        "correct": 90,
+        "acc_pct": 45.23,
+        "fav_pred1_pct": 43.18,
+        "fav_pred0_pct": 53.15,
+        "diff_pp": -9.97,
+        "fisher_p": 0.198876
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 24,
+        "b_only": 17,
+        "p_two_sided": 0.348889
+      },
+      "no_xung": {
+        "n": 199,
+        "correct": 112,
+        "acc_pct": 56.28,
+        "fav_pred1_pct": 53.47,
+        "fav_pred0_pct": 36.36,
+        "diff_pp": 17.11,
+        "fisher_p": 0.03909
+      },
+      "mcnemar_no_xung_vs_phu_uc": {
+        "a_only": 55,
+        "b_only": 39,
+        "p_two_sided": 0.121371
+      },
+      "mcnemar_no_xung_vs_tong80": {
+        "a_only": 47,
+        "b_only": 38,
+        "p_two_sided": 0.385669
+      }
+    },
+    "branch_n_full_ge2_70": {
+      "n": 70,
+      "phu_uc": {
+        "n": 70,
+        "correct": 45,
+        "acc_pct": 64.29,
+        "fav_pred1_pct": 81.4,
+        "fav_pred0_pct": 62.96,
+        "diff_pp": 18.43,
+        "fisher_p": 0.100006
+      },
+      "tong80": {
+        "n": 70,
+        "correct": 42,
+        "acc_pct": 60.0,
+        "fav_pred1_pct": 85.29,
+        "fav_pred0_pct": 63.89,
+        "diff_pp": 21.41,
+        "fisher_p": 0.056187
+      },
+      "dieu_hau_primary": {
+        "n": 70,
+        "correct": 27,
+        "acc_pct": 38.57,
+        "fav_pred1_pct": 69.57,
+        "fav_pred0_pct": 76.6,
+        "diff_pp": -7.03,
+        "fisher_p": 0.568538
+      },
+      "dieu_hau_any": {
+        "n": 70,
+        "correct": 28,
+        "acc_pct": 40.0,
+        "fav_pred1_pct": 65.62,
+        "fav_pred0_pct": 81.58,
+        "diff_pp": -15.95,
+        "fisher_p": 0.172137
+      },
+      "mcnemar_tong80_vs_phu_uc": {
+        "a_only": 6,
+        "b_only": 9,
+        "p_two_sided": 0.607239
+      },
+      "no_xung": {
+        "n": 70,
+        "correct": 35,
+        "acc_pct": 50.0,
+        "fav_pred1_pct": 74.29,
+        "fav_pred0_pct": 74.29,
+        "diff_pp": 0.0,
+        "fisher_p": 1.0
+      },
+      "mcnemar_no_xung_vs_phu_uc": {
+        "a_only": 17,
+        "b_only": 27,
+        "p_two_sided": 0.174171
+      },
+      "mcnemar_no_xung_vs_tong80": {
+        "a_only": 17,
+        "b_only": 24,
+        "p_two_sided": 0.348889
+      }
+    },
+    "tong80_subset_only": {
+      "n_all": 76,
+      "n_first_entry": 36,
+      "phu_uc_all": {
+        "n": 76,
+        "correct": 30,
+        "acc_pct": 39.47,
+        "fav_pred1_pct": 36.17,
+        "fav_pred0_pct": 55.17,
+        "diff_pp": -19.0,
+        "fisher_p": 0.152714
+      },
+      "tong80_all": {
+        "n": 76,
+        "correct": 46,
+        "acc_pct": 60.53,
+        "fav_pred1_pct": 55.17,
+        "fav_pred0_pct": 36.17,
+        "diff_pp": 19.0,
+        "fisher_p": 0.152714
+      },
+      "tong80_first_only": {
+        "n": 36,
+        "correct": 20,
+        "acc_pct": 55.56,
+        "fav_pred1_pct": 66.67,
+        "fav_pred0_pct": 50.0,
+        "diff_pp": 16.67,
+        "fisher_p": 0.481498
+      }
+    }
+  },
+  "tn74_entry_order_biography_check": {
+    "by_entry_idx": {
+      "0": {
+        "n": 219,
+        "fav": 131,
+        "fav_pct": 59.82,
+        "death": 35,
+        "death_pct": 15.98,
+        "n_full_ge2": 42,
+        "n_full_ge2_pct": 19.18
+      },
+      "1": {
+        "n": 113,
+        "fav": 53,
+        "fav_pct": 46.9,
+        "death": 37,
+        "death_pct": 32.74,
+        "n_full_ge2": 23,
+        "n_full_ge2_pct": 20.35
+      },
+      "2+": {
+        "n": 54,
+        "fav": 16,
+        "fav_pct": 29.63,
+        "death": 23,
+        "death_pct": 42.59,
+        "n_full_ge2": 5,
+        "n_full_ge2_pct": 9.26
+      }
+    },
+    "entry_0_vs_ge1_death_diff_pp": 19.95,
+    "entry_0_vs_ge1_death_fisher_p": 9e-06,
+    "entry_0_vs_ge1_n_full_ge2_diff_pp": 2.41,
+    "entry_0_vs_ge1_n_full_ge2_fisher_p": 0.594905
+  }
+}

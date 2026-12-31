@@ -727,7 +727,16 @@ const doiGio1943Note = computed(() => {
         </div>
       </div>
       <p class="dv-note" data-test="ngu-hanh-base-rate-note">
-        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành). Khuyết Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng khuyết Thổ chỉ 7,72% (do 4/12 địa chi mang hành Thổ). Thiếu hành ở 8 chữ gốc rất thường gặp — bảng trên tính theo số độ có cộng Tàng Can để đọc sát hơn.</em>
+        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành); Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng Thổ 7,72%. Khi tính đủ Tàng Can 30°, tỷ lệ thực sự thiếu rơi xuống 18,71% (81,29% đủ cả 5 hành — tức 73,05% ca tưởng khuyết bề mặt đã đủ cả 5 hành; riêng Thổ chỉ 0,44%). Ngoài ra, 42,13% lá tự nhiên có ít nhất 1 trụ (Năm/Tháng/Giờ) phạm Tuần Không Vong (16,67%/trụ).</em>
+      </p>
+      <p class="dv-note" data-test="xung-hop-base-rate-note">
+        <em>Xung–Hợp–Hại trên 518.400 lá: mỗi phép Lục Xung, Lục Hợp hay Lục Hại xuất hiện ở 40,34% lá (liền kề 22,97%), 64,35% lá tự nhiên có ít nhất 1 cặp Xung hoặc Hại, Ngũ Hợp 46,29%, Thuần Dương/Âm 12,50%; chỉ Tam Hợp hoặc Tam Hội đủ 3 chi (4,86%) mới thật sự hiếm. (Tham chiếu trên 386 lời bình cổ thư Trích Thiên Tủy — 353 dòng có địa chi, 283 dòng đơn chi, 269 dòng đủ can–chi: đại vận đơn chi có Lục Xung gắn với tỷ lệ vận thuận thấp hơn 29,14 điểm %, nhưng đây là quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực.)</em>
+      </p>
+      <p class="dv-note" data-test="thai-tue-2027-base-rate-note">
+        <em>Tỷ lệ nền năm Đinh Mùi 2027 (518.400 lá): nếu chỉ xét trụ Năm (tuổi), đã có 33,33% số tuổi (1/3 trên 518.400 tổ hợp) mang nhãn Trực/Xung/Hại/Hình (Mùi, Sửu, Tý, Tuất). Nếu quét cả 4 trụ: 80,25% (4/5) lá có ít nhất 1 trụ liên quan, 51,77% gặp Xung hoặc Hại, 12,63% gặp Thiên Khắc Địa Xung (Quý/Tân Sửu), 6,29% gặp Phục Ngâm. Trên 353 dòng có địa chi đại vận (269 dòng đủ cả can–chi) của cổ thư Trích Thiên Tủy, Phục Ngâm, Tự Hình và Lục Hại chưa thấy lệch có ý nghĩa thống kê (quy ước văn bản cổ, chưa phải bằng chứng đời thực).</em>
+      </p>
+      <p class="dv-note" data-test="thong-can-than-sat-base-rate-note">
+        <em>Thông Căn, Thần Sát &amp; Nạp Âm (518.400 lá): 31,64% lá tự nhiên vô căn (không có Lộc, Trường Sinh hay Kho Mộ; 68,36% có ít nhất 1 gốc), nhóm Mộc/Kim gặp Lộc 35,81% so với Hỏa/Thổ/Thủy 22,97%. Nạp Âm giữa trụ Năm và trụ Ngày chia đều 20,00% tỷ hòa, 40,00% tương sinh và 40,00% tương khắc (độc lập hoàn toàn với Lục Xung). Trên 386 lời bình cổ thư Trích Thiên Tủy (219 lá), trọn bộ 36/36 sao Thần Sát phi giới tính có 0/36 sao vượt kiểm định đa giả thuyết (tổng sao lành/dữ và tương khắc Nạp Âm Năm–Ngày đều không lệch có ý nghĩa; chỉ phản ánh quy chiếu văn hóa – từ điển).</em>
       </p>
 
       <!-- ── Cách Cục ────────────────────────────────────────────── -->

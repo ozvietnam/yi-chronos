@@ -116,4 +116,74 @@ describe("ClassicalMonographShelf — tra cứu chuyên khảo cổ tịch", () 
     app.unmount();
     host.remove();
   });
+
+  it("tải lười mục lục sách cổ Đông – Tây, lọc theo truyền thống và chặn URL pdf không hợp lệ", async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({
+        total_books: 2,
+        dong_books: 1,
+        tay_books: 1,
+        total_chapters_all: 2,
+        books: [
+          { book_id: "nhan-tuong-linh-khu-ngu-sac-pd", tradition: "dong", label_vi: "Linh Khu", chapter_count: 1 },
+          { book_id: "nhan-tuong-duchenne-1862-pd", tradition: "tay", label_vi: "Duchenne (1862)", chapter_count: 1 },
+        ],
+        chapters: [
+          {
+            book_id: "nhan-tuong-linh-khu-ngu-sac-pd",
+            tradition: "dong",
+            book_label_vi: "Linh Khu",
+            slug: "lk-01",
+            title_vi: "Ngũ Quan & Minh Đường",
+            title_zh: "五閱五使",
+            source_quote_zh: "明堂者，鼻也。",
+            summary_vi: "Nền tảng khí sắc và sự điều hòa.",
+            primary_source_url: "https://zh.wikisource.org/wiki/test",
+            pdf_url: "/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf",
+          },
+          {
+            book_id: "nhan-tuong-duchenne-1862-pd",
+            tradition: "tay",
+            book_label_vi: "Duchenne (1862)",
+            slug: "dc-01",
+            title_vi: "Giải mã cơ mặt quanh mắt",
+            title_zh: "Analyse (1862)",
+            source_quote_zh: "",
+            summary_vi: "Cơ chế nụ cười tự nhiên.",
+            primary_source_url: "https://archive.org/details/b2491941x_0001",
+            pdf_url: "javascript:alert(1)",
+          },
+        ],
+      }),
+    });
+
+    try {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp(ClassicalMonographShelf, { monographs: SAMPLES });
+      app.mount(host);
+      await nextTick();
+
+      host.querySelector(".cm-mode-books").click();
+      await Promise.resolve();
+      await nextTick();
+      await new Promise((r) => setTimeout(r, 0));
+      await nextTick();
+
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(2);
+      expect(host.innerHTML).not.toContain("javascript:");
+      const tayBtn = [...host.querySelectorAll(".cm-chip")].find((b) => b.textContent.includes("Phương Tây"));
+      tayBtn.click();
+      await nextTick();
+      expect(host.querySelectorAll(".cm-book-item").length).toBe(1);
+      expect(host.textContent).toContain("Duchenne (1862)");
+
+      app.unmount();
+      host.remove();
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });

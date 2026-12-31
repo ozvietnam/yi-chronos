@@ -8,7 +8,9 @@ defineProps({
 const TEN_LOAI = { khen: "Sách khen", dan: "Sách dặn dè chừng", ta: "Sách mô tả" };
 function phanTram(x) {
   if (x === null || x === undefined) return "";
-  return (x >= 10 ? x.toFixed(0) : x.toFixed(1).replace(".", ",")) + "%";
+  if (x >= 10) return x.toFixed(0) + "%";
+  if (x > 0 && x < 1) return x.toFixed(2).replace(".", ",") + "%";
+  return x.toFixed(1).replace(".", ",") + "%";
 }
 </script>
 
@@ -28,6 +30,9 @@ function phanTram(x) {
       <blockquote>«{{ c.cau }}»</blockquote>
       <p class="sg-vi-sao">{{ c.vi_sao }}</p>
       <p v-if="c.chi_cach_doc_mot" class="sg-mot-cach">Chỉ khớp theo cách đọc thứ nhất của lá ({{ goi.cach_doc_thu_hai.ten }} thì câu này không khớp).</p>
+      <p v-if="c.cung_dieu_kien_voi?.length" class="sg-mot-cach" data-test="cung-dieu-kien-note">
+        Cùng điều kiện gốc với {{ c.cung_dieu_kien_voi.length }} câu khác trong mục này (không phải dấu hiệu độc lập mới).
+      </p>
       <p v-if="c.ty_le !== null && c.ty_le !== undefined" class="sg-ty-le">
         <template v-if="c.chia_nhom">Câu này xếp mọi lá số vào từng nhóm; khoảng {{ phanTram(c.ty_le) }} lá số ở cùng nhóm với lá này.</template>
         <template v-else>Khoảng {{ phanTram(c.ty_le) }} lá số cũng có dấu hiệu này.</template>
