@@ -1267,8 +1267,9 @@ async def duyen_tho_bridge(
         return base
     try:
         return await run_in_threadpool(generate_duyen_narrative, base)
-    except Exception as e:  # noqa: BLE001
-        return {"error": f"Lỗi sinh lời: {e}"}
+    except Exception:  # noqa: BLE001
+        logger.exception("Lỗi sinh lời duyên đồng bộ")
+        return {"error": "Không thể sinh lời luận duyên lúc này. Vui lòng thử lại sau."}
 
 
 class HopHonSyncRequest(BaseModel):

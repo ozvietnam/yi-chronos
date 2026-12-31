@@ -1,0 +1,148 @@
+{
+  "dot": 182,
+  "chuyen_khao": 78,
+  "cung_sau": {
+    "phuc_keys_count": 14,
+    "no_keys_count": 14,
+    "sat_count": 6,
+    "self_harm_hits_count": 0,
+    "sample_total": 144,
+    "phuc_coverage": 144,
+    "no_coverage": 144
+  },
+  "ngu_uan": {
+    "uan_keys": [
+      "sac",
+      "tho",
+      "tuong",
+      "hanh",
+      "thuc"
+    ],
+    "uan_keys_count": 5,
+    "docstring_has_iron_rule": true,
+    "candidates_count": 2,
+    "first_dir": "embedded_data",
+    "fallback_dir": "data"
+  },
+  "paradigm_subpackage": {
+    "modules_count": 8,
+    "modules": [
+      {
+        "file": "ba_vong.py",
+        "lines": 86,
+        "public_funcs": [
+          "ba_vong_lon",
+          "vong_loc_ton",
+          "vong_thai_tue",
+          "vong_trang_sinh"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "bac_tuoi.py",
+        "lines": 89,
+        "public_funcs": [
+          "bac_tuoi"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "bat_phap.py",
+        "lines": 93,
+        "public_funcs": [
+          "bat_phap_classify"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "nhan_cung.py",
+        "lines": 70,
+        "public_funcs": [
+          "is_nhan_cung"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "tam_hop_loc.py",
+        "lines": 78,
+        "public_funcs": [
+          "tam_hop_loc_ton"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "thap_du.py",
+        "lines": 74,
+        "public_funcs": [
+          "thap_du_eval"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "to_hop_cung.py",
+        "lines": 135,
+        "public_funcs": [
+          "giap_cung",
+          "muon_sao",
+          "tam_phuong_tu_chinh",
+          "to_hop_cung"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      },
+      {
+        "file": "trang_sinh.py",
+        "lines": 65,
+        "public_funcs": [
+          "an_trang_sinh"
+        ],
+        "self_harm_hits": 0,
+        "dev_token_hits": 0
+      }
+    ],
+    "total_self_harm_hits": 0,
+    "total_dev_token_hits": 0,
+    "trang_sinh_100_bijective": true,
+    "bac_tuoi_60_hoa_giap": {
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 12
+    },
+    "tam_hop_loc_ton": {
+      "formal_120_hits": 30,
+      "formal_120_pct": 25.0,
+      "valid_60_hits": 12,
+      "valid_60_pct": 20.0,
+      "valid_60_by_can": {
+        "giap": 3,
+        "at": 3,
+        "binh": 0,
+        "dinh": 0,
+        "mau": 0,
+        "ky": 0,
+        "canh": 3,
+        "tan": 3,
+        "nham": 0,
+        "quy": 0
+      }
+    },
+    "nhan_cung_stars_count": 8,
+    "bat_phap_cach_count": 8,
+    "thap_du_names_count": 10,
+    "thap_du_9_has_van_tap_typo": true,
+    "thap_du_all_true_dieu_dac": [
+      9,
+      10
+    ],
+    "thap_du_all_true_both_flags": true,
+    "to_hop_cung_12_chi_ok": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "dot": 180,
+  "chuyen_khao": 77,
+  "chinh_tinh": {
+    "stars_count": 14,
+    "ngu_hanh_counts": {
+      "hỏa": 2,
+      "kim": 1,
+      "kim / hỏa": 1,
+      "mộc": 1,
+      "mộc / thủy": 1,
+      "thổ": 3,
+      "thủy": 4,
+      "thủy / thổ": 1
+    },
+    "am_duong_counts": {
+      "dương": 6,
+      "âm": 8
+    },
+    "empty_dac_dia_count": 0,
+    "empty_lac_dia_count": 12,
+    "populated_lac_dia_stars": [
+      "Thái Dương",
+      "Thái Âm"
+    ],
+    "code_hygiene": {
+      "has_path_import": true,
+      "uses_path_name": 0,
+      "uses_resolve_tu_vi_data": true,
+      "docstring_has_adr_token": false
+    }
+  },
+  "toan_thu_q1": {
+    "y_count": 289,
+    "khong_the_co_count": 4,
+    "cung_count": 12,
+    "menh_count": 181,
+    "menh_pct": 62.6298,
+    "has_trich_count": 289,
+    "has_dong_count": 200,
+    "self_harm_hits_count": 0,
+    "cung_distribution": {
+      "dien_trach": 12,
+      "huynh_de": 7,
+      "menh": 181,
+      "no_boc": 5,
+      "phu_mau": 9,
+      "phu_the": 10,
+      "phuc_duc": 9,
+      "quan_loc": 18,
+      "tai_bach": 12,
+      "tat_ach": 8,
+      "thien_di": 10,
+      "tu_tuc": 8
+    },
+    "code_hygiene": {
+      "has_path_import": true,
+      "uses_path_name": 0,
+      "uses_resolve_tu_vi_data": true,
+      "docstring_has_adr_token": true
+    }
+  },
+  "toan_thu_q3_sau": {
+    "the_count": 60,
+    "nam_count": 100,
+    "nam_with_can_count": 75,
+    "nam_unique_chi_count": 12,
+    "self_harm_hits_the": 0,
+    "self_harm_hits_nam": 0,
+    "code_hygiene": {
+      "has_path_import": true,
+      "uses_path_name": 1,
+      "uses_resolve_tu_vi_data": false,
+      "docstring_has_adr_token": true
+    }
+  },
+  "tan_bien": {
+    "y_count": 767,
+    "cung_count": 11,
+    "has_menh": false,
+    "tuan_or_triet_in_khi_count": 0,
+    "self_harm_hits_count": 0,
+    "cung_distribution": {
+      "dien_trach": 78,
+      "huynh_de": 56,
+      "no_boc": 18,
+      "phu_mau": 120,
+      "phu_the": 80,
+      "phuc_duc": 93,
+      "quan_loc": 72,
+      "tai_bach": 60,
+      "tat_ach": 36,
+      "thien_di": 90,
+      "tu_tuc": 64
+    },
+    "code_hygiene": {
+      "has_path_import": true,
+      "uses_path_name": 0,
+      "uses_resolve_tu_vi_data": true,
+      "docstring_has_adr_token": true
+    }
+  },
+  "data_path": {
+    "candidates_count": 2,
+    "first_dir": "embedded_data",
+    "fallback_dir": "data",
+    "code_hygiene": {
+      "has_path_import": true,
+      "uses_path_name": 4,
+      "uses_resolve_tu_vi_data": true,
+      "docstring_has_adr_token": false
+    }
+  }
+}
