@@ -5,16 +5,18 @@ Quách Thị Truyền Gia Dịch Thuyết là bộ chú giải *Chu Dịch* mang
 
 # Hai thế hệ nối mạch Dịch học Y Xuyên (Trình Di)
 
-- **Từ người cha Quách Trung Hiếu đến người con Quách Ung:** Theo *Đề yếu* (trong *Mục lục*, dòng 28–34), thân phụ tác giả là **Quách Trung Hiếu** từng theo học **Trình Di (Y Xuyên tiên sinh) hơn 20 năm**, soạn bộ *Kiêm Sơn Dịch Giải*, rồi tuẫn nạn trong biến cố *Tĩnh Khang* khiến sách thất lạc. Quách Ung lúc mới bốn tuổi thì Trình Di qua đời; sau loạn lạc ông ẩn cư tại thung lũng núi *Trường Dương* thuộc Hiệp Châu, kiên quyết từ chối triệu vời, được ban hiệu **Xung Hối Xử sĩ** rồi **Di Chính tiên sinh**. Khi triều đình cử quan tới hỏi điều ông muốn dâng, ông liền tiến trình bộ *Truyền Gia Dịch Thuyết* này.
+- **Từ người cha Quách Trung Hiếu đến người con Quách Ung:** Theo *Đề yếu* (trong *Mục lục*, dòng 28–34), thân phụ tác giả là **Quách Trung Hiếu** từng theo học **Trình Di (Y Xuyên tiên sinh)** — bài *Tự tự* (**1151**) của Quách Ung ghi rõ hơn con số **hơn 20 năm** — rồi soạn bộ *Kiêm Sơn Dịch Giải* và tuẫn nạn trong biến cố *Tĩnh Khang* khiến sách thất lạc. Quách Ung lúc mới bốn tuổi thì Trình Di qua đời; sau loạn lạc ông ẩn cư tại thung lũng núi *Trường Dương* thuộc Hiệp Châu, kiên quyết từ chối triệu vời, được ban hiệu **Xung Hối Xử sĩ** rồi **Di Chính tiên sinh**. Khi triều đình cử quan tới hỏi điều ông muốn dâng, ông liền tiến trình bộ *Truyền Gia Dịch Thuyết* này.
 - **Tự tự Thiệu Hưng Tân Mùi (1151):** Trong bài tựa đề **rằm tháng 5 năm Thiệu Hưng Tân Mùi (1151)**, Quách Ung vạch lại phả hệ *Dịch* qua ba thánh nhân (**Phục Hy vẽ quẻ, Văn Vương trùng quẻ, Khổng Tử làm truyện**). Ông phê bình lối học từ chương cầu lợi lộc (*thủ thanh tử*) từ đời Hán và thẳng thắn chê **Vương Bật (Vương Phụ Tự)** đời Ngụy đem tư tưởng *hư vô* làm *Dịch* thành lời nói suông vô dụng cho thiên hạ quốc gia; rồi ca ngợi ba bậc tiền bối **Minh Đạo (Trình Hạo), Y Xuyên (Trình Di) và Hoành Cừ (Trương Tái)** phục hưng thánh học sau hơn 1.500 năm.
 - **Nhận định tinh tế của Tứ Khố Đề yếu (1780):** *Chu Hy* từng nhận xét sách người cha (*Kiêm Sơn Dịch*) nghiêng nặng về *tượng số*, nhưng *Đề yếu* khi đọc thẳng *Truyền Gia Dịch Thuyết* khẳng định sách người con **phân tích nghĩa lý rất gần Trình Truyện**, không hề sa đắm tượng số vụn vặt — xứng danh nhánh truyền thừa chính thống của Trình tử.
 
 ---
 
 <!-- page 2 -->
-# Quyển đầu Tổng luận: Bảy trụ cột đọc Chu Dịch của Quách Ung
+# Quyển đầu Tổng luận: Mười mục dẫn đường đọc Chu Dịch của Quách Ung
 
-Thiên **Tổng luận** (**4.306 chữ Hán**, **232 dòng**) đứng ngay sau *Tự tự* giống như **bản đồ dẫn đường** cho toàn bộ 11 quyển, lần lượt bàn qua bảy mục ngắn gọn mà sắc bén: **Quái, Hào, Tượng, Hệ từ, Thuyết quái, Tự quái và Tạp quái**.
+Thiên **Tổng luận** (**4.306 chữ Hán**, **232 dòng**) đứng ngay sau *Tự tự* giống như **bản đồ dẫn đường** cho toàn bộ 11 quyển, lần lượt bàn qua **mười mục** theo đúng thứ tự: **Dịch, Quái, Hào, Thoán, Tượng, Văn ngôn, Hệ từ, Thuyết quái, Tự quái và Tạp quái**.
+
+- **Ba mục mở lối Dịch, Thoán và Văn ngôn:** Ở mục *Dịch* (dòng 20–45), Quách Ung tách bạch *tên quẻ có từ Phục Hy, tên Dịch có từ Văn Vương*, còn *Liên Sơn* (nhà Hạ, khởi *Cấn*) và *Quy Tàng* (nhà Thương, khởi *Khôn*) chưa mang tên *Dịch*. Ở mục *Thoán* (dòng 169–183), ông biện luận *Thoán là Khổng Tử tự chỉ Thoán truyện của mình*. Đến mục *Văn ngôn* (dòng 217–224), ông giải thích sở dĩ chỉ lập riêng cho *Càn – Khôn* để người học *suy một góc biết ba góc*; ghi chú khảo đính trong nguyên bản còn cho biết bản *Càn – Khôn* này giữ trọn đủ câu không bị khuyết như bản cũ từng bị chủ bạ họ *Tạ* ở Di Lăng bổ sung.
 
 - **Lý luận nổi tiếng về Quên tượng (dòng 136–151):** Quách Ung nói rõ: *đạo và lời của Kinh Dịch đều từ tượng mà ra, chưa từng có ai quên sạch tượng mà hiểu nổi Dịch*. Ông khéo phân hai tầng: các hình ảnh ví von cụ thể như *đầu, bụng, ngựa, trâu* (*thủ, phúc, mã, ngưu*) chỉ là **ngọn của tượng (tượng chi mạt)** — có lúc được phép vượt qua; còn tượng gốc của quẻ và hào (*Âm Dương biến dịch*) thì tuyệt đối không thể bỏ.
 - **Quan điểm riêng gây tranh luận về Thoán từ:** *Đề yếu* (dòng 40–42) ghi nhận một điểm độc đáo bị người đời phản bác: Quách Ung không coi lời quẻ (*Quái từ*) là *Thoán*, mà hiểu câu *quan hồ Thoán từ* là Khổng Tử tự chỉ *Thoán truyện* của mình. Ban biên soạn *Tứ Khố* giải thích minh bạch: sở dĩ Quách Ung nói vậy là do **dựa vào bản chú hợp nhất của Vương Bật** nên chưa tiếp cận *Cổ bản* tách riêng Kinh và Truyện.
@@ -34,7 +36,6 @@ Nửa đầu chính văn trải dài trọn **ba quyển rất dày** (**59.997 
 | Quyển 3 | *Phệ Hạp, Bí, Bác, Phục, Vô Vọng, Đại Súc, Di, Đại Quá, Khảm, Ly* | **22.014 chữ** (**1.184 dòng**) | Quyển dày nhất toàn bộ sách; khép lại Thượng kinh bằng trục *Thủy – Hỏa* |
 
 Ngay dòng mở đầu quẻ *Càn* ở Quyển 1, Quách Ung nêu nguyên tắc nền tảng: **ứng dụng Dịch không tách rời ba ngôi Trời – Đất – Người**. Cách giải thích sáng rõ, không đẩy vào bí thuật hay suy đoán cơ khí, giữ trọn phong thái ung dung *u nhân thản thản* mà *Đề yếu* ngợi khen.
-- **Đặc sắc từng chặng Thượng kinh:** Ở Quyển 1, cặp *Truân – Mông* mở ra đạo lập nền và khai trí; *Sư – Tỷ* bàn việc lãnh đạo và gắn kết nhân tâm; *Tiểu Súc – Lý* rèn phép kiềm chế lễ nghi. Sang Quyển 2, trục *Thái – Bĩ* làm rõ nhịp vận thông – bế, còn *Khiêm – Dự – Lâm – Quan* nhấn mạnh đức khiêm tốn và năng lực soi xét thời thế. Tới Quyển 3, bộ sách chuyển thẳng qua hình luật (*Phệ Hạp*), văn hóa (*Bí*), sinh diệt (*Bác – Phục*) và kết bằng bốn trụ cột lớn *Di – Đại Quá – Khảm – Ly*.
 - **Đặc sắc từng chặng Thượng kinh:** Ở Quyển 1, cặp *Truân – Mông* mở ra đạo lập nền và khai trí; *Sư – Tỷ* bàn việc lãnh đạo và gắn kết nhân tâm; *Tiểu Súc – Lý* rèn phép kiềm chế lễ nghi. Sang Quyển 2, trục *Thái – Bĩ* làm rõ nhịp vận thông – bế, còn *Khiêm – Dự – Lâm – Quan* nhấn mạnh đức khiêm tốn và năng lực soi xét thời thế. Tới Quyển 3, bộ sách chuyển thẳng qua hình luật (*Phệ Hạp*), văn hóa (*Bí*), sinh diệt (*Bác – Phục*) và kết bằng bốn trụ cột lớn *Di – Đại Quá – Khảm – Ly*.
 
 ---
@@ -58,9 +59,8 @@ Gộp cả Thượng kinh (**30 quẻ**, Quyển 1–3) và Hạ kinh (**34 qu�
 # Quyển 7 và Quyển 8: Hệ từ Thượng và Hệ từ Hạ
 
 Hai quyển chuyên giải *Hệ từ truyện* (**24.336 chữ Hán**, **1.309 dòng**) là nơi tài phân biệt khái niệm của Quách Ung tỏa sáng nhất:
-- **Quyển 7 — Hệ từ Thượng (14.702 chữ Hán, 785 dòng):** Ngay câu đầu *Thiên tôn địa ty, Càn Khôn định hỹ*, ông đặt ra một **cặp phân biệt sắc sảo hiếm thấy**: **Trời Đất không phải Càn Khôn, Càn Khôn không phải Trời Đất**! Rồi ông tách bạch thêm hai cặp nữa: *Càn Khôn của đạo sáng rõ* so với *Càn Khôn của Dịch*, và *Trời Đất của Tam Tài* so với *Trời Đất bên trong quẻ*. Cách bóc tách khái niệm chặt chẽ này giúp người đọc khỏi lẫn lộn giữa hiện tượng vật lý và biểu tượng quẻ tượng.
+- **Quyển 7 — Hệ từ Thượng (14.702 chữ Hán, 785 dòng):** Ngay câu đầu *Thiên tôn địa ty, Càn Khôn định hỹ*, ông đặt ra một **cặp phân biệt sắc sảo hiếm thấy**: **Trời Đất không phải Càn Khôn, Càn Khôn không phải Trời Đất**! Rồi ông tách bạch thêm hai cặp nữa khi làm rõ *Càn Khôn của Đạo* và *Càn Khôn của Dịch*, cũng như *Trời Đất của Tam Tài* và *Trời Đất bên trong quẻ*. Cách bóc tách khái niệm chặt chẽ này giúp người đọc khỏi lẫn lộn giữa hiện tượng vật lý và biểu tượng quẻ tượng.
 - **Quyển 8 — Hệ từ Hạ (9.634 chữ Hán, 524 dòng):** Mở đầu bằng *Bát quái thành liệt, tượng tại kỳ trung hỹ*, đối chiếu cấu trúc hai thiên *Hệ từ*: thiên Thượng đi từ *thành quẻ Càn Khôn* sang *dị giản và đức nghiệp hiền nhân*; thiên Hạ đi từ *sắp xếp tám quẻ* rồi chồng lên thành hào, tiếp nối đạo *dị giản*. Hai thiên tuy khác điểm xuất phát nhưng đồng quy về một gốc nhân sinh thực dụng.
-- **Ý nghĩa giáo dục của phép tách tầng khái niệm:** Chính nhờ thói quen hỏi ngược lại nghĩa gốc của từng chữ (*Thiên địa khác Càn Khôn; Tượng gốc khác Tượng ngọn; Quái từ khác Thoán truyện*), người đọc thời nay vẫn học được phương pháp đọc cổ thư tỉnh táo — không bị lệ thuộc mù quáng vào một bản chú duy nhất.
 - **Ý nghĩa giáo dục của phép tách tầng khái niệm:** Chính nhờ thói quen hỏi ngược lại nghĩa gốc của từng chữ (*Thiên địa khác Càn Khôn; Tượng gốc khác Tượng ngọn; Quái từ khác Thoán truyện*), người đọc thời nay vẫn học được phương pháp đọc cổ thư tỉnh táo — không bị lệ thuộc mù quáng vào một bản chú duy nhất.
 
 ---
@@ -108,7 +108,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 
 | Thuật ngữ (âm Hán Việt) | Quyển / vị trí | Định nghĩa trực tiếp từ nguyên văn | Ghi chú học thuật – đối chiếu |
 | --- | --- | --- | --- |
-| Xung Hối / Di Chính tiên sinh | *Mục lục* (*Đề yếu* 1780) | Hiệu triều đình ban cho Quách Ung khi ẩn cư núi Trường Dương | Con trai Quách Trung Hiếu, học trò 20 năm của Trình Di |
+| Xung Hối / Di Chính tiên sinh | *Mục lục* (*Đề yếu* 1780) | Hiệu triều đình ban cho Quách Ung khi ẩn cư núi Trường Dương | Cha là Quách Trung Hiếu theo học Trình Di hơn 20 năm (theo *Tự tự* 1151) |
 | Kiêm Sơn Dịch Giải | *Mục lục* (*Đề yếu* 1780) | Tác phẩm của Quách Trung Hiếu thất lạc sau nạn Tĩnh Khang | Chu Hy nhận xét sách cha nghiêng tượng số hơn sách con |
 | Ba thánh nhân làm Dịch | *Tự tự* (1151) | Phục Hy vẽ quẻ, Văn Vương trùng quẻ, Khổng Tử làm truyện | Nền tảng lịch sử *Dịch* qua ba chặng lớn |
 | Phê bình Vương Bật *hư vô* | *Tự tự* (1151) | Lời văn đẹp nhưng *vô dụng ư thiên hạ quốc gia* | Đối lập với ba thầy *Minh Đạo, Y Xuyên, Hoành Cừ* |
@@ -131,7 +131,7 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Phần / Quyển | Số chữ Hán | Số dòng | Nội dung nguyên bản theo Tứ Khố |
 | --- | --- | --- | --- |
 | *Tự tự* (1151) và *Mục lục* (kèm *Đề yếu* 1780) | 1.113 chữ | 79 dòng | *Tự tự* (645 chữ, 32 dòng) và *Mục lục* kèm *Đề yếu* 7/1780 (468 chữ, 47 dòng) |
-| *Tổng luận* | 4.306 chữ | 232 dòng | Bảy trụ cột: *Quái, Hào, Tượng (tượng chi mạt), Hệ từ, Thuyết, Tự, Tạp* |
+| *Tổng luận* | 4.306 chữ | 232 dòng | Mười mục: *Dịch, Quái, Hào, Thoán, Tượng, Văn ngôn, Hệ từ, Thuyết, Tự, Tạp* |
 | Quyển 1 (*Thượng kinh I*) | 19.543 chữ | 1.090 dòng | 10 quẻ từ *Càn* đến *Lý* |
 | Quyển 2 (*Thượng kinh II*) | 18.440 chữ | 1.009 dòng | 10 quẻ từ *Thái* đến *Quan* |
 | Quyển 3 (*Thượng kinh III*) | 22.014 chữ | 1.184 dòng | 10 quẻ từ *Phệ Hạp* đến *Ly* (quyển dày nhất) |
@@ -142,8 +142,6 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | Quyển 8 (*Hệ từ Hạ*) | 9.634 chữ | 524 dòng | *Bát quái thành liệt*, đối chiếu hai thiên *Hệ từ* |
 | Quyển 9–11 (*Thuyết, Tự, Tạp*) | 8.391 chữ | 511 dòng | Q.9 *Thuyết quái* (4.693 chữ, 254 dòng); Q.10 *Tự quái* (2.206 chữ, 141 dòng); Q.11 *Tạp quái* (1.492 chữ, 116 dòng) |
 | **Tổng cộng** | **153.473 chữ** | **8.477 dòng** | **Trọn bộ 11 quyển nối mạch Dịch học gia đình Trình Di** |
-
-- **Tình trạng bảo toàn trong hệ thống Tứ Khố Toàn Thư:** Dù sách *Kiêm Sơn Dịch Giải* của người cha đã tản lạc sau biến loạn *Tĩnh Khang*, việc Quách Ung giữ lại lời thầy *Y Xuyên* cùng chiêm nghiệm suốt đời tại núi *Trường Dương* đã bảo lưu trọn vẹn một mắt xích cực kỳ quý giá giữa **Bắc Tống (Trình Di – Trương Tái)** và **Nam Tống (Chu Hy)**. Người học Dịch ngày nay đọc song song *Quách Thị Truyền Gia Dịch Thuyết* với *Y Xuyên Dịch Truyện* sẽ thấy ngay sự đối thoại sáng rõ giữa *tình thầy trò* và *tư duy độc lập*.
 
 - **Tình trạng bảo toàn trong hệ thống Tứ Khố Toàn Thư:** Dù sách *Kiêm Sơn Dịch Giải* của người cha đã tản lạc sau biến loạn *Tĩnh Khang*, việc Quách Ung giữ lại lời thầy *Y Xuyên* cùng chiêm nghiệm suốt đời tại núi *Trường Dương* đã bảo lưu trọn vẹn một mắt xích cực kỳ quý giá giữa **Bắc Tống (Trình Di – Trương Tái)** và **Nam Tống (Chu Hy)**. Người học Dịch ngày nay đọc song song *Quách Thị Truyền Gia Dịch Thuyết* với *Y Xuyên Dịch Truyện* sẽ thấy ngay sự đối thoại sáng rõ giữa *tình thầy trò* và *tư duy độc lập*.
 

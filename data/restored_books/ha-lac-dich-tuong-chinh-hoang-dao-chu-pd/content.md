@@ -6,7 +6,8 @@ Dịch Tượng Chính là kiệt tác **Dịch học tượng số và cổ chi
 # Hoàn cảnh ra đời bi tráng trong ngục Tây Khố và Bắc Tự (1640)
 
 - **Viết giữa xiềng xích và thương tật:** Theo bài *Tự thuật* của môn sinh **Mạnh Ứng Xuân** (*Mạnh Trường Dân*) và *Đề yếu* (1781): tháng 8 năm **Sùng Trinh Canh Thìn (1640)**, khi bị giam tại *Tây Khố*, Hoàng Đạo Chu bắt đầu dựng sách, trước thành **24 đồ**; đến khi bị giải qua ngục *Bắc Tự* chịu tra tấn tàn khốc, **lúc đốt ngón tay vừa liền lại** (*chỉ tiết sơ tục*), ông vẫn kiên cường viết tiếp **64 Tượng Chính**! Sinh viên **Chu Vĩnh Minh** người Côn Sơn đã liều hiểm vào ngục chải đầu tắm rửa cho thầy và chép lén bản thảo.
-- **Tâm huyết chỉnh lý đến cùng tại Tây Lâm tự:** Năm Nhâm Ngọ (1642) được thả về chùa *Tĩnh Hải*, dù đã có bốn bản nhưng ông vẫn chê *sơ sài* không muốn truyền rộng (sau vì bệnh nặng sợ thất truyền mới trao bản sơ cho *Dương Đình Lân*). Tới chùa *Tây Lâm* ở Cửu Giang vừa khỏi bệnh sốt rét, ông vội đòi giấy bút dồn sức chỉnh sửa suốt **30 ngày**, khẳng định *tự tay viết từng nét ngay ngắn như khắc gỗ mới dám cáo với thần minh*.
+- **Tâm huyết chỉnh lý đến cùng và lời kể của hai môn sinh:** Theo **Mạnh Ứng Xuân**, năm Nhâm Ngọ (1642) được thả về chùa *Tĩnh Hải*, dù đã có bốn bản nhưng ông vẫn chê *sơ sài* không muốn truyền rộng (sau vì bệnh nặng sợ thất truyền mới trao bản sơ cho *Dương Đình Lân*). Tới chùa *Tây Lâm* ở Cửu Giang vừa khỏi bệnh sốt rét, ông vội đòi giấy bút dồn sức chỉnh sửa suốt **30 ngày** mới tạm có thứ lớp, sau gửi bản hoàn chỉnh cho *Trần Chi Lân (Ngạn Thăng)*. Còn theo **Hà Thụy Đồ**, thầy từng hẹn xong sách sẽ mang lên núi dâng dưới sao Bắc Đẩu, nhưng vì bản sửa còn lẫn nét mực tạp nên *chưa thể cáo với thần minh*, đợi khắc in thật ngay ngắn — mọi bản thảo tự tay thầy chép xưa nay đều nét chữ sắc cứng **như khắc ván gỗ** (*như lâu mộc bản*).
+- **Bảo toàn bản thảo từ Tây Khố đến Đại Địch sơn:** Ngoài *Chu Vĩnh Minh*, lời **Phương Nhân Thực** được *Lưu Lý Đinh* dẫn lại còn kể lúc lính Cẩm y vệ xông vào ngục *Tây Khố* áp giải thầy đi khi bức đồ thứ 20 còn vẽ dở, các tờ đồ hình rơi tung dưới gầm giường nên ông đã lượm cất giữ lại; về sau **Chu Triều Anh** (chữ *Mỹ Chi*) còn cùng thầy luận *Tam Dịch Động Cơ* suốt ba bốn ngày đêm tại núi *Đại Địch* để đối chiếu.
 - **Gốc rễ ba mươi năm:** Theo *Lưu Lý Đinh* dẫn trong *Đề yếu*, trước đó 30 năm Hoàng Đạo Chu đã soạn sẵn *Dịch Bản Tượng* 8 quyển và *Trù Tượng* 8 quyển — chính là tiền thân trực tiếp của *Dịch Tượng Chính*.
 
 ---
@@ -46,7 +47,7 @@ Hai quyển mở đầu (*Sơ Thượng* **11.228 chữ**, *Sơ Hạ* **14.845 c
 <!-- page 5 -->
 # Quyển 1 đến Quyển 12: 64 Tượng Chính theo trục 6 hào chi quái
 
-Khối trung tâm của toàn bộ sách trải dài liền mạch **12 quyển** (**181.309 chữ Hán**. **7.266 dòng** — chiếm hơn hai phần ba tổng dung lượng tác phẩm), mổ xẻ đầy đủ **64 quẻ × 6 hào**:
+Khối trung tâm của toàn bộ sách trải dài liền mạch **12 quyển** (**181.309 chữ Hán**, **7.266 dòng** — chiếm hơn hai phần ba tổng dung lượng tác phẩm), mổ xẻ đầy đủ **64 quẻ × 6 hào**:
 
 | Cụm quyển | Số chữ Hán | Số dòng | Đặc điểm cấu trúc |
 | --- | --- | --- | --- |
@@ -55,7 +56,7 @@ Khối trung tâm của toàn bộ sách trải dài liền mạch **12 quyển*
 | Quyển 7–9 | **38.483 chữ** | **1.573 dòng** | Q.7 (13.633 chữ), Q.8 (11.741 chữ), Q.9 (13.109 chữ) |
 | Quyển 10–12 | **40.626 chữ** | **1.676 dòng** | Q.10 (12.550 chữ), Q.11 (17.652 chữ), Q.12 (10.424 chữ) |
 
-Dưới từng hào của mỗi quẻ, Hoàng Đạo Chu trình bày quy củ đúng **4 tầng đối chiếu**: *(1) Thoán từ bản quẻ, (2) Đại tượng từ bản quẻ, (3) Hào từ và biến quẻ tượng, (4) Tiểu tượng từ của Khổng Tử*. Nhờ cấu trúc đồng nhất này, người tra cứu không cần lật nhiều sách vẫn nhìn thấy ngay mạng lưới liên kết giữa **bản quẻ** và **chi quái**. Cần lưu ý thêm về con số **496.000.000** xuất hiện ngay sau phép nhân 15.625 với 3 ở dòng 6–7 Quyển Chung Hạ: chúng tôi dẫn giữ nguyên văn bản số hóa *Tứ Khố* thay vì tự ý chỉnh sửa, để độc giả tự kiểm chứng mối liên hệ giữa 15.625 nhân 64 bằng 1.000.000 và phép triển khai riêng của Hoàng Đạo Chu.
+Dưới từng hào của mỗi quẻ, Hoàng Đạo Chu trình bày quy củ đúng **4 tầng đối chiếu**: *(1) Thoán từ bản quẻ, (2) Đại tượng từ bản quẻ, (3) Hào từ và biến quẻ tượng, (4) Tiểu tượng từ của Khổng Tử*. Nhờ cấu trúc đồng nhất này, người tra cứu không cần lật nhiều sách vẫn nhìn thấy ngay mạng lưới liên kết giữa **bản quẻ** và **chi quái**.
 
 ---
 
@@ -73,7 +74,7 @@ Hai quyển cuối khép lại *Dịch Tượng Chính* (**34.513 chữ Hán**, 
 # Quyển Chung Hạ: 35 đồ Hà Đồ – Lạc Thư và con số 531.441
 
 Quyển cuối cùng **Chung Hạ** (**16.907 chữ Hán**, **558 dòng**) là kho báu **số học Hà Đồ – Lạc Thư** nối thẳng với bộ *Tam Dịch Động Cơ* nổi tiếng của chính tác giả:
-- **Số nguyên bản Hà Đồ bỏ 10 (dòng 4–14):** Tác giả đặt phép tính ngoạn mục: nếu *Hà Đồ* không bỏ số 10 thì số tròn đạt **1.000.000** (*bách vạn*); khi thánh nhân **bỏ 10 để dùng**, số còn lại đúng bằng **531.441** (*ngũ thập tam vạn nhất thiên tứ bách tứ thập nhất* — chính là **lũy thừa bậc 6 của 9**!), và phần ẩn giấu nằm trong *Mậu – Kỷ đồng nạp* là **468.559** (531.441 + 468.559 = 1.000.000!).
+- **Số nguyên bản Hà Đồ bỏ 10 (dòng 4–14):** Tác giả đặt phép tính ngoạn mục: nếu *Hà Đồ* không bỏ số 10 thì số tròn đạt **1.000.000** (*bách vạn*); khi thánh nhân **bỏ 10 để dùng**, số còn lại đúng bằng **531.441** (*ngũ thập tam vạn nhất thiên tứ bách tứ thập nhất* — chính là **lũy thừa bậc 6 của 9**!), và phần ẩn giấu nằm trong *Mậu – Kỷ đồng nạp* là **468.559** (531.441 + 468.559 = 1.000.000!). Riêng ngay sau đó trong bản số hóa *Chung Hạ* (dòng nguyên bản 24–25) có câu *mỗi quẻ 15.625, nhân 3 thành 496.000.000* — chúng tôi giữ nguyên con số chép trong *Tứ Khố* để độc giả tự đối chiếu với *Chung Thượng* (nơi 15.625 nhân 64 bằng tròn 1.000.000).
 - **Tương tác Hà Đồ – Lạc Thư – Đại Diễn (dòng 170):** Lấy 8 nhân *Lạc Thư*, lấy 9 nhân *Đại Diễn*, và *Hà Đồ trừ Lạc Thư* hay *Đại Diễn trừ Lạc Thư* đều hội về **305** (*tam bách hữu ngũ chi thực*).
 - **Nối Kinh Thi và Xuân Thu vào quỹ đạo lịch số:** Đúng như *Đề yếu* nêu rõ, phần cuối triển khai trọn **35 đồ** gồm *Thi Đẩu sai đồ*, *Thi Đẩu sai thoái hạn đồ*, *Thi Nguyên mệnh đồ* và **Xuân Thu Nguyên mệnh đồ** (dòng 351 — ghi chú *truy Dịch dụng 17 tích thoái 18, truy Thiên dụng 18 tích tiến 13*), mở rộng từ thuyết *Tứ thủy Ngũ tế* của vĩ thư đời Hán sang suy đoán chu kỳ thời vận.
 
@@ -105,7 +106,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ tượng số nòng cốt t
 | Đại tượng 12 đồ | *Sơ Thượng*, dòng 4 | Nhật Nguyệt sinh Thủy Hỏa, Sơn Trạch, Phong Lôi | Chia vòng Tứ tượng Xuân Thu Hạ Đông |
 | 135 năm và 2.125 năm | *Sơ Hạ*, dòng 6–7 | Càn Khôn 1 lịch 135 năm; từ Truân Mông đến Lưỡng Tế 2.125 năm | Nền tảng **Lịch niên 12 đồ** suy thịnh suy |
 | 4.096 quẻ kép (*12 biến*) | *Chung Thượng*, dòng 8 | Từ Tiên thiên 64 quẻ chồng thêm 6 hào biến | Kết nối phép **Tam thừa** 9, 81, 729 |
-| 531.441 (*bỏ 10*) | *Chung Hạ*, dòng 5 | Số *Hà Đồ* sau khi bỏ 10 (9^6), ẩn 468.559 trong Mậu Kỷ | Cộng lại tròn đúng **1.000.000** |
+| 531.441 (*bỏ 10*) | *Chung Hạ*, dòng 5 | Số *Hà Đồ* sau khi bỏ 10 (lũy thừa bậc 6 của 9), ẩn 468.559 trong Mậu Kỷ | Cộng lại tròn đúng **1.000.000** |
 | Số chung 305 | *Chung Hạ*, dòng 170 | *Hà Đồ trừ Lạc Thư* và *Đại Diễn trừ Lạc Thư* đều ra 305 | Giao điểm giữa *Hà – Lạc* và *Đại Diễn* |
 | Xuân Thu Nguyên mệnh đồ | *Chung Hạ*, dòng 351 | Nối thuyết *Tứ thủy Ngũ tế* với lịch số *Thi Đẩu sai* | Phối hợp trực tiếp cùng *Tam Dịch Động Cơ* |
 | 11 hào hơi gượng ép | *Đề yếu*, dòng 27–30 | Nhận xét công tâm về việc ép 11 hào *Đại truyện* vào *chi quái* | Khen xứng là *Ngoại truyện* bên cạnh Thẩm – Đô |
@@ -135,6 +136,5 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 # Dư âm bất khuất phía sau từng con số
 
 - **Cấu trúc bốn tầng chú và giá trị thực hành cổ chiêm:** Ngay cả khi không dùng *Dịch* để đoán trước việc đời, **18 ca Phàm lệ Tả truyện – Quốc ngữ** cùng quy tắc **4 tầng chú mỗi hào** (*Thoán bản quẻ, Tượng bản quẻ, Tượng hào, Tượng Khổng Tử*) vẫn là giáo trình rõ ràng nhất giúp đọc văn bản *Dịch* theo hệ thống *quẻ gốc – hào động – quẻ biến* thay vì tách rời từng câu lẻ.
-- **Ghi chú về phép nhân trong Quyển Chung Hạ:** Sau con số 531.441 (*lũy thừa bậc 6 của 9*) và phần ẩn 468.559 (*Mậu – Kỷ đồng nạp*), nguyên văn dòng 6–7 Quyển Chung Hạ chép tiếp *mỗi quẻ 15.625, nhân 3 thành 496.000.000* — chúng tôi giữ nguyên văn bản *Tứ Khố* thay vì tự ý sửa số liệu.
 
 Ít có bộ sách nào trong *Tứ Khố Toàn Thư* mang số phận bi tráng như *Dịch Tượng Chính*: ra đời giữa ngục tối năm **1640**, từng trang đồ hình được chép tay bằng tất cả lòng kính trọng với cổ học. Dù tiếp cận bằng góc nhìn lịch sử, chiêm pháp hay số học *Hà – Lạc*, đây mãi là tượng đài lớn của truyền thống *Dịch* tượng số Đông Á — kết hợp hiếm có giữa **chí khí trung liệt**, **động hào cổ chiêm** và **cấu trúc đồ hình thiên văn – lịch pháp**.
