@@ -70,6 +70,8 @@ data/
 !data/restored_books/nhan-tuong-epictetus-1877-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-le-ky-tri-y-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-seneca-1889-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-le-ky-nho-hanh-pd/index_12_tang.json
+!data/restored_books/nhan-tuong-cicero-1892-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-jastrow-1900-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-mengzi-duong-khi-pd/index_12_tang.json
 !data/restored_books/nhan-tuong-hippocrates-1849-pd/index_12_tang.json
@@ -217,6 +219,7 @@ data/published/*
 !data/published/nhan-tuong-carpenter-1881-v1.0.pdf
 !data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf
 !data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf
+!data/published/nhan-tuong-cicero-1892-v1.0.pdf
 !data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf
 !data/published/nhan-tuong-duchenne-1862-v1.0.pdf
 !data/published/nhan-tuong-epictetus-1877-v1.0.pdf
@@ -230,6 +233,7 @@ data/published/*
 !data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf
 !data/published/nhan-tuong-le-ky-dai-hoc-v1.0.pdf
 !data/published/nhan-tuong-le-ky-khuc-le-v1.0.pdf
+!data/published/nhan-tuong-le-ky-nho-hanh-v1.0.pdf
 !data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf
 !data/published/nhan-tuong-le-ky-trung-dung-v1.0.pdf
 !data/published/nhan-tuong-le-ky-tri-y-v1.0.pdf

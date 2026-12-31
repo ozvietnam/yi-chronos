@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-le-ky-nho-hanh-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Nho Hạnh (Lễ Ký) về trang phục giản dị hợp nơi ở, cử động điềm đạm, lời nói giữ tín và lòng ôn lương.",
+  "monographs": [
+    {
+      "slug": "ruxing-01-trang-phuc-hop-noi-o",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Trang phục hợp bối cảnh, không rập khuôn",
+      "title_zh": "服也鄉 · 不知儒服",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "君子之學也博，其服也鄉",
+      "summary_vi": "Khi vua Lỗ hỏi chiếc áo Khổng Tử mặc có phải đồng phục riêng của người học hay không, ông đáp rằng người học rộng thì ăn mặc giản dị hợp phong tục nơi mình sống chứ không có một kiểu áo cứng nhắc nào. Tình thái (情態) tự nhiên luôn quan trọng hơn nhãn mác bên ngoài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tuyệt đối không đánh giá năng lực hay nhân cách ai chỉ qua phong cách ăn mặc thường ngày.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    },
+    {
+      "slug": "ruxing-02-y-quan-va-cu-dong-can-than",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Áo mũ ngay ngắn, cử động điềm tĩnh",
+      "title_zh": "衣冠中 · 動作慎",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "儒有衣冠中，動作慎",
+      "summary_vi": "Bề ngoài gọn gàng vừa phải kết hợp với cử động khoan thai, không hấp tấp phô trương giúp tạo cảm giác an tâm cho người đối diện. Đây chính là biểu hiện dung hòa của Thần cốt (神骨) khi tâm ý vững vàng thay vì cố gắng tạo vẻ uy nghiêm gượng gạo.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Cử động cẩn trọng là để tôn trọng người quanh mình, không phải giữ dáng căng cứng gây mỏi cơ.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    },
+    {
+      "slug": "ruxing-03-ngoi-ngay-loi-tin-viec-chinh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Ngồi đứng kính trọng, lời trước chữ tín",
+      "title_zh": "坐起恭敬 · 言必先信",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "儒有居處齊難，其坐起恭敬；言必先信，行必中正",
+      "summary_vi": "Từ dáng đứng ngồi ngay ngắn trong sinh hoạt thường ngày đến nguyên tắc nói trước giữ tín, làm việc ngay thẳng — tất cả tạo nên sự đồng bộ giữa dáng vóc và hành vi. Với Âm chủ liễm (音主斂), lời nói chắc gọn đi liền với việc làm thật mới giữ được uy tín bền lâu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tư thế tốt cần đi kèm sự thả lỏng hơi thở; không gồng lưng hoặc ép vai để tỏ vẻ nghiêm trang.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    },
+    {
+      "slug": "ruxing-04-quy-long-tin-hon-vat-chat",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Trọng chữ tín hơn hình thức bên ngoài",
+      "title_zh": "忠信以為寶",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "儒有不寶金玉，而忠信以爲寶",
+      "summary_vi": "Nho Hạnh đặt lòng chân thành và sự đáng tin lên trên vàng ngọc hay danh tiếng hình thức. Đặt vào hệ thống Nhân Tướng Thực Chứng, điều này củng cố nguyên lý bất biến: mọi nét mặt tĩnh chỉ là lớp vỏ ngoài, giá trị thật nằm ở hành vi kiên định qua thời gian dài.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng chỉ số diện mạo hay ngoại hình để suy đoán ai giàu có hoặc đáng tin về tài chính.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    },
+    {
+      "slug": "ruxing-05-khong-lap-loi-loi-khong-nghe-tin-don",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Lỗi lời không lặp, tin đồn không truy",
+      "title_zh": "過言不再 · 流言不極",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "過言不再，流言不極",
+      "summary_vi": "Người biết tự rèn sẽ không lặp lại câu nói lỡ lời thiếu cẩn trọng và không đào sâu hay lan truyền những lời đồn thất thiệt. Điều này giúp ánh mắt bớt căng thẳng nghi kỵ, đồng thời giữ bầu không khí giao tiếp lành mạnh, minh bạch.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh gán động cơ xấu cho nét mặt thoáng qua khi chưa kiểm chứng sự việc rõ ràng.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    },
+    {
+      "slug": "ruxing-06-on-luong-va-kinh-than-lam-goc",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ôn lương là gốc, lễ tiết là vẻ ngoài",
+      "title_zh": "溫良為本 · 禮節為貌",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11117453",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "温良者，仁之本也。敬慎者，仁之地也。",
+      "summary_vi": "Đoạn kết quy toàn bộ vẻ ngoài về đúng gốc rễ: lòng ôn hòa nhân hậu là nền móng, sự kính trọng cẩn trọng là mảnh đất đứng chân, còn lễ tiết và lời nói nhã nhặn chỉ là biểu hiện bên ngoài nuôi dưỡng mối quan hệ bền chặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Lễ Ký · Nho Hạnh, zh.wikisource.org). Chỉ dùng để tự quán sát nếp sống giản dị, dáng ngồi vững, giọng điệu tôn trọng và sự nhất quán — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Sự dịu dàng thật sự xuất phát từ việc tự lắng nghe mình trước khi yêu cầu người khác thay đổi.",
+      "author_context": {
+        "era_vi": "Thời Chiến Quốc–Hán sơ (zh.wikisource.org)",
+        "authors_vi": "Lễ Ký · Thiên Nho Hạnh (禮記·儒行)",
+        "foundational_axioms_vi": "Phong thái không nằm ở áo mũ cầu kỳ mà ở nếp học rộng, dáng ngồi kính trọng, lời nói đáng tin và lòng ôn lương.",
+        "polemical_target_vi": "Dán nhãn người qua trang phục bên ngoài hay đánh giá vội bằng tin đồn thoảng qua."
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-cicero-1892-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ De Officiis (Cicero, Cyrus R. Edmonds dịch 1892) về nét tự nhiên, vận động nuôi khí sắc, gọn gàng vừa đủ, nhịp bước, giọng nói êm và nhường lời.",
+  "monographs": [
+    {
+      "slug": "cicero-01-tu-nhien-va-gian-di",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Vẻ tự nhiên giản dị luôn tạo thiện cảm",
+      "title_zh": "Book I · XXXVI — Unaffected and simple",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "whatever is unaffected and simple is received with applause",
+      "summary_vi": "Cicero nhận xét các động tác diễn xuất cầu kỳ dễ gây khó chịu, trong khi vẻ tự nhiên giản dị lại luôn được đón nhận chân thành. Đọc đối chiếu với Tình thái (情態) Á Đông, đây là lời nhắc quay về sự ngay thật thay vì gồng mình bắt chước kiểu mẫu.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Mọi nét đẹp bề ngoài cần xét trong tổng thể thoải mái, không rập khuôn giới tính hay vóc dáng.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    },
+    {
+      "slug": "cicero-02-sac-dien-tuoi-nho-van-dong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Sắc diện tươi tắn bắt nguồn từ vận động",
+      "title_zh": "Book I · XXXVI — Freshness of the complexion",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "comeliness in the person is preserved by the freshness of the complexion, and that freshness by the exercises of the body",
+      "summary_vi": "Sắc diện tươi tắn không phải quà tặng bất biến lúc mới sinh mà được nuôi dưỡng trực tiếp bằng vận động thể chất điều độ. Khí sắc là tầng biến động sống động mỗi ngày, luôn chịu tác động mạnh từ thói quen sinh hoạt, giấc ngủ và nắng gió.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng ảnh da xanh xao hay mệt mỏi nhất thời để chẩn đoán sức khỏe hay suy đoán tương lai.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    },
+    {
+      "slug": "cicero-03-gon-gang-khong-cau-ky",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Gọn gàng vừa đủ, tránh cả hai thái cực",
+      "title_zh": "Book I · XXXVI — Neatness in moderation",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "a neatness that is neither troublesome nor too much studied",
+      "summary_vi": "Nguyên tắc giữ gìn trang phục và dáng vẻ của Cicero nằm ở sự cân bằng: sạch sẽ gọn gàng để tôn trọng người đối diện, nhưng không tốn quá nhiều tâm sức cầu kỳ hay chạy theo hình thức. Tinh thần này đồng điệu với chữ y quan trung trong Lễ Ký · Nho Hạnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tránh phán xét giá trị con người qua giá tiền quần áo hay xu hướng thời trang nhất thời.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    },
+    {
+      "slug": "cicero-04-nhip-buoc-va-hoi-tho",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Nhịp bước vừa phải giữ hơi thở và nét mặt êm",
+      "title_zh": "Book I · XXXVI — Pace in walking",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "We must likewise avoid a drawling solemn pace in walking",
+      "summary_vi": "Ngay cả dáng đi cũng cần chừng mực: tránh lê bước nặng nề gượng vẻ trang nghiêm, đồng thời tránh hấp tấp vội vã gây thở gấp và đổi sắc mặt nhất thời. Bước đi đều giúp hơi thở sâu, giữ vẻ điềm tĩnh ổn định trong các cuộc gặp quan trọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Dáng đi chậm hay nhanh còn do sức khỏe, địa hình và tuổi tác; không vội suy diễn tính cách.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    },
+    {
+      "slug": "cicero-05-giong-noi-ro-khong-gang",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Giọng nói rõ ràng, êm và không gắng sức",
+      "title_zh": "Book I · XXXVII — Voice without strain",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "without strain, was neither faint nor shrill",
+      "summary_vi": "Bàn về nghệ thuật trò chuyện, Cicero khen ngợi cách phát âm rõ chữ, ấm áp, không quá yếu đến mức khó nghe nhưng cũng không chói gắt vì gắng sức. Điều này gặp gỡ trực tiếp nguyên tắc Âm chủ liễm (音主斂): giữ âm lượng vừa đủ, để hơi thở nâng lời nói nhẹ nhàng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Giọng nói cao hay trầm bẩm sinh đều có vẻ đẹp riêng; quan trọng là sự rõ ràng và tôn trọng.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    },
+    {
+      "slug": "cicero-06-nhuong-luot-trong-doi-thoai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Luân phiên lắng nghe mới là giao tiếp công bằng",
+      "title_zh": "Book I · XXXVII — Fair participation",
+      "primary_source_url": "https://archive.org/details/cicerosthreebook00ciceiala",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "alternate participation is but fair",
+      "summary_vi": "Khép lại mục giao tiếp, Cicero nhắc đừng biến cuộc trò chuyện thành sân khấu độc diễn của riêng ai; biết lắng nghe và nhường lượt công bằng giúp cuộc trao đổi êm ả, thân thiện. Với quan sát nhân tướng, đây là thước đo hành vi cao nhất vượt xa mọi nét mặt tĩnh.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu đạo đức cổ điển La Mã phạm vi công cộng (Cicero, Cyrus R. Edmonds dịch 1892, Internet Archive). Chỉ dùng để tự quan sát dáng đi, sắc diện nghỉ ngơi, giọng nói rõ ấm và thói quen lắng nghe — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không bao giờ dùng mẹo đọc cử chỉ để lấn át hay thao túng cuộc trò chuyện của người khác.",
+      "author_context": {
+        "era_vi": "La Mã cổ đại (44 TCN), bản dịch Anh văn Cyrus R. Edmonds (1892 · NOT_IN_COPYRIGHT · Internet Archive)",
+        "authors_vi": "Marcus Tullius Cicero (De Officiis, Book I, Ch. XXXVI–XXXVII)",
+        "foundational_axioms_vi": "Nét tự nhiên giản dị, rèn luyện thể chất đều đặn, nhịp bước vừa phải, giọng nói rõ êm và sự nhường lời trong đối thoại nuôi dựng thiện cảm bền vững.",
+        "polemical_target_vi": "Mọi cử chỉ diễn xuất gượng gạo, nhịp sống vội vã gây thở gấp hay thói lấn át lời người khác."
+      }
+    }
+  ]
+}

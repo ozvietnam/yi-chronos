@@ -144,7 +144,7 @@ COPY \
     data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf \
     data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf \
     ./embedded_data/published/
-# Nhóm PDF tường minh 2/3 (48 tệp, 0 glob)
+# Nhóm PDF tường minh 2/3 (50 tệp, 0 glob)
 COPY \
     data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf \
     data/published/ky-mon-don-giap-dien-nghia-v1.0.pdf \
@@ -163,6 +163,7 @@ COPY \
     data/published/nhan-tuong-carpenter-1881-v1.0.pdf \
     data/published/nhan-tuong-charles-bell-giai-phau-1844-v1.0.pdf \
     data/published/nhan-tuong-cheiro-galton-thuc-chung-v1.0.pdf \
+    data/published/nhan-tuong-cicero-1892-v1.0.pdf \
     data/published/nhan-tuong-darwin-bieu-cam-1872-v1.0.pdf \
     data/published/nhan-tuong-duchenne-1862-v1.0.pdf \
     data/published/nhan-tuong-epictetus-1877-v1.0.pdf \
@@ -176,6 +177,7 @@ COPY \
     data/published/nhan-tuong-le-ky-nhac-ky-v1.0.pdf \
     data/published/nhan-tuong-le-ky-dai-hoc-v1.0.pdf \
     data/published/nhan-tuong-le-ky-khuc-le-v1.0.pdf \
+    data/published/nhan-tuong-le-ky-nho-hanh-v1.0.pdf \
     data/published/nhan-tuong-le-ky-ngoc-tao-v1.0.pdf \
     data/published/nhan-tuong-le-ky-trung-dung-v1.0.pdf \
     data/published/nhan-tuong-le-ky-tri-y-v1.0.pdf \
