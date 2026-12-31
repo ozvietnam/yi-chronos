@@ -76,3 +76,27 @@ def test_dot219_hong_pham_hoang_cuc_pdf_quality() -> None:
     # Xác nhận sửa lỗi WeasyPrint bỏ qua <ol start='2'> / <ol start='3'> tại mục Luật Ma Trận.
     p8 = doc[7].get_text("text")
     assert "2. " in p8 and "3. " in p8, "WeasyPrint chưa đánh số 2./3. cho <ol start>"
+
+    # Xác nhận giải nén toàn bộ stream /ToUnicode: không còn mapping rỗng <> hay vỡ glyph Pinyin.
+    broken_tounicode: list[str] = []
+    for xref in range(1, doc.xref_length()):
+        try:
+            raw_stream = doc.xref_stream(xref)
+        except Exception:
+            continue
+        if not raw_stream or b"beginbfchar" not in raw_stream:
+            continue
+        for ln in raw_stream.decode("latin1", errors="replace").splitlines():
+            if "<>" in ln or "<01f7> <01d4>" in ln.lower():
+                broken_tounicode.append(f"xref {xref}: {ln.strip()}")
+    assert not broken_tounicode, f"Lỗi bảng /ToUnicode sau giải nén: {broken_tounicode}"
+
+    # Xác nhận 4 chuỗi Pinyin mang dấu hỏi ngược (caron) ở trang 9 giữ nguyên văn khi copy/trích xuất.
+    p9 = doc[8].get_text("text")
+    for pinyin in (
+        "Hóngfàn Jiǔchóu",
+        "Xiàng yǐ ǒu · Shù yǐ jī",
+        "Lǐshù · Qìshù · Xíngshù",
+        "Xiǎochéng Bāshíyī · Dàchéng",
+    ):
+        assert pinyin in p9, f"Pinyin trang 9 bị vỡ: thiếu {pinyin!r}"
