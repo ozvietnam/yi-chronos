@@ -290,5 +290,8 @@ def hermes_deep_reading_pdf(http_request: Request, person_key: str = "self") -> 
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="so-tay-luan-giai-la-so.pdf"'},
+        headers={
+            "Content-Disposition": 'attachment; filename="so-tay-luan-giai-la-so.pdf"',
+            "X-Content-Type-Options": "nosniff",
+        },
     )
