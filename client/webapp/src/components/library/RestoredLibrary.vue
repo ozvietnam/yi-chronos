@@ -1,6 +1,6 @@
 <script setup>
 /**
- * RestoredLibrary — Thư viện phục chế sách Việt môn Đông phương (7 kệ môn × 4 nấc trưởng thành).
+ * RestoredLibrary — Thư viện phục chế sách Việt môn Đông phương (8 kệ môn × 4 nấc trưởng thành).
  *
  * Hỗ trợ:
  *  - Lọc theo 7 kệ môn chuẩn và lọc chất lượng nguồn (Tất cả / Lớp chữ sạch)
@@ -27,6 +27,7 @@ const SUBJECT_ORDER = [
   { id: "ky_mon_thai_at", label: "Kỳ Môn & Độn Toán" },
   { id: "ha_lac_hoang_cuc", label: "Hà Lạc, Hoàng Cực & Thiết Bản" },
   { id: "lich_phong_thuy", label: "Lịch Pháp & Phong Thủy" },
+  { id: "nhan_tuong", label: "Nhân Tướng Học" },
 ];
 const REFERENCE_SUBJECT_ID = "tham_khao_ngoai_mon";
 
@@ -37,7 +38,7 @@ const loadingList = ref(false);
 const errorList = ref("");
 
 const selectedSubject = ref("all");
-const qualityFilter = ref("all"); // "all" | "clean"
+const qualityFilter = ref("all"); // "all" | "clean" | "pd"
 const showReferenceStubs = ref(false);
 
 const selectedBookId = ref(null);
@@ -115,11 +116,16 @@ const availableSubjects = computed(() => {
   return items;
 });
 
+const pdBookCount = computed(() =>
+  normalizedBooks.value.filter((b) => !isReferenceBook(b) && isPublicDomainBook(b)).length
+);
+
 const filteredBooks = computed(() => {
   return normalizedBooks.value.filter((b) => {
     const isRef = isReferenceBook(b);
     if (isRef && !showReferenceStubs.value) return false;
     if (qualityFilter.value === "clean" && qualityRank(b) < 2) return false;
+    if (qualityFilter.value === "pd" && !isPublicDomainBook(b)) return false;
     if (selectedSubject.value !== "all") {
       if (isRef) return false;
       if (b.subject_id !== selectedSubject.value) return false;
@@ -417,6 +423,14 @@ watch(search, () => {
           Lớp chữ sạch
         </button>
         <button
+          type="button"
+          class="filter-chip"
+          :aria-pressed="qualityFilter === 'pd'"
+          @click="qualityFilter = 'pd'"
+        >
+          Tư liệu công cộng ({{ pdBookCount }})
+        </button>
+        <button
           v-if="referenceCount > 0"
           type="button"
           class="filter-chip filter-chip-ref"
@@ -451,6 +465,9 @@ watch(search, () => {
                 :class="{ active: selectedBookId === b.book_id }"
                 @click="openBook(b.book_id)">
               <div class="book-title">{{ b.title }}</div>
+              <small v-if="b.author || b.title_orig" class="book-submeta">
+                {{ [b.title_orig, b.author].filter(Boolean).join(" · ") }}
+              </small>
               <div class="book-meta">
                 <span class="src-badge" :class="sourceBadgeClass(b)">{{ sourceBadgeLabel(b) }}</span>
                 <small>{{ b.total_pages }} tr · {{ fmtChars(b.chars) }} chữ</small>
@@ -481,6 +498,9 @@ watch(search, () => {
             </button>
             <div class="reader-title-wrap">
               <h3>{{ bookContent.title }}</h3>
+              <p v-if="bookContent.author || bookContent.title_orig" class="reader-submeta">
+                {{ [bookContent.title_orig, bookContent.author].filter(Boolean).join(" · ") }}
+              </p>
               <div class="reader-badges">
                 <span class="src-badge" :class="sourceBadgeClass(bookContent)">
                   {{ sourceBadgeLabel(bookContent) }}
@@ -633,6 +653,19 @@ watch(search, () => {
 .rlib-cat li:hover { background: var(--read-cite-bg, rgba(201, 161, 74, 0.1)); }
 .rlib-cat li.active { background: var(--read-cite-bg, rgba(201, 161, 74, 0.18)); border-left: 3px solid var(--read-rule, #c9a14a); }
 .rlib-cat li .book-title { color: var(--read-heading, #f3e6c8); font-size: calc(0.86rem * var(--reading-scale)); line-height: 1.35; }
+.book-submeta {
+  display: block;
+  margin-top: 0.14rem;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.68));
+  font-size: calc(0.73rem * var(--reading-scale));
+  line-height: 1.3;
+}
+.reader-submeta {
+  margin: 0.18rem 0 0;
+  color: var(--read-text-dim, rgba(233, 220, 198, 0.74));
+  font-size: calc(0.8rem * var(--reading-scale));
+  line-height: 1.35;
+}
 .book-meta {
   display: flex;
   flex-wrap: wrap;
