@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/ozvietnamdesktop/Desktop/yi-nhan-tuong")
+ROOT = Path(__file__).resolve().parents[2]
 SRC = Path("/tmp/nt_0051_sources")
 RB_ROOT = ROOT / "data" / "restored_books"
 PUB_DIR = ROOT / "data" / "published"
@@ -697,7 +697,7 @@ li {{ margin: 2pt 0; }}
 code {{ background: #f3ece0; padding: 0.5pt 2pt; font-size: 7.8pt; }}
 a {{ color: #7a581c; text-decoration: none; word-break: break-all; }}
 .svg-plate {{ margin: 10pt 0; text-align: center; page-break-inside: avoid; }}
-.svg-plate img {{ max-width: 100%; max-height: 11cm; border: 0.6pt solid #d8caa8; background: #fbf8f1; padding: 4pt; }}
+.svg-plate img {{ box-sizing: border-box; max-width: 100%; max-height: 11cm; border: 0.6pt solid #d8caa8; background: #fbf8f1; padding: 4pt; }}
 .svg-plate figcaption {{ font-size: 8pt; color: #634614; margin-top: 4pt; font-style: italic; }}
 </style>
 </head>

@@ -36,8 +36,14 @@ def test_thiet_ban_13_post_endpoints_mask_raw_exceptions() -> None:
     for path, payload, target in cases:
         with patch(target, side_effect=boom):
             res = client.post(path, json=payload)
-            assert res.status_code == 400, f"{path}: {res.status_code}"
+            assert res.status_code == 500, f"{path}: {res.status_code}"
             assert sentinel not in res.json()["detail"], path
+
+    # Real user bad inputs must stay 400 (never 500)
+    r_kao = client.post("/api/thiet-ban/kao-khac", json={"birth_datetime_local": "1990-05-15T10:30", "cha_chi": "INVALID", "me_chi": "Thìn"})
+    assert r_kao.status_code == 400
+    r_ovf = client.post("/api/thiet-ban/lap-so", json={"birth_datetime_local": "0001-01-01T00:00"})
+    assert r_ovf.status_code == 400
 
 
 def test_sync_duyen_tho_and_admin_bulk_mask_raw_exceptions() -> None:

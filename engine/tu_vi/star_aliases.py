@@ -65,14 +65,16 @@ def alias_to_stars() -> dict[str, list[str]]:
     except Exception:
         pass
 
-    # Wiki concept_index.aliases — nguồn sự thật, ghi đè/bổ sung
+    # Wiki concept_index.aliases — nguồn sự thật, mở chỉ-đọc và đóng chắc chắn
     try:
-        conn = sqlite3.connect(DB_PATH)
-        rows = conn.execute(
-            "SELECT canonical_vi, aliases FROM concept_index "
-            "WHERE aliases IS NOT NULL AND aliases != '' AND aliases != '[]'"
-        ).fetchall()
-        conn.close()
+        conn = sqlite3.connect(f"{Path(DB_PATH).resolve().as_uri()}?mode=ro", uri=True)
+        try:
+            rows = conn.execute(
+                "SELECT canonical_vi, aliases FROM concept_index "
+                "WHERE aliases IS NOT NULL AND aliases != '' AND aliases != '[]'"
+            ).fetchall()
+        finally:
+            conn.close()
         for canonical_vi, aliases_json in rows:
             canon = _VI_TO_CANON.get(canonical_vi)
             if not canon:

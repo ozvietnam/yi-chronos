@@ -291,22 +291,34 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
     throw new Error("Thiết bị không hỗ trợ đo nhịp giọng cục bộ.");
   }
 
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-  let ctx = null;
+  // Khởi tạo & mở khóa AudioContext ngay trong cử chỉ chạm (trước await getUserMedia)
+  // để tránh lỗi iOS Safari / WebView giữ trạng thái "suspended" vĩnh viễn.
+  let ctx = new AudioCtx();
+  let resumeErr = null;
+  const resumePromise =
+    ctx.state === "suspended" && typeof ctx.resume === "function"
+      ? Promise.resolve(ctx.resume()).catch((err) => {
+          resumeErr = err;
+        })
+      : null;
+
+  let stream = null;
   let source = null;
   let processor = null;
   let silentGain = null;
   let captureBuf = null;
+  let contiguous = null;
   let onAbort = null;
   let timer = null;
 
   try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
     if (signal?.aborted) {
       throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
     }
-    ctx = new AudioCtx();
-    if (ctx.state === "suspended" && typeof ctx.resume === "function") {
-      await ctx.resume();
+    if (resumePromise) {
+      await resumePromise;
+      if (resumeErr) throw resumeErr;
     }
     if (signal?.aborted) {
       throw new DOMException("Đã hủy đo nhịp giọng.", "AbortError");
@@ -354,7 +366,7 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
 
     const activeSlice = writePos < targetLen ? captureBuf.subarray(0, Math.max(0, writePos)) : captureBuf;
     const copyLen = activeSlice.length;
-    const contiguous = new Float32Array(copyLen);
+    contiguous = new Float32Array(copyLen);
     contiguous.set(activeSlice);
     return analyzePcmVoiceBuffer(contiguous, sampleRate);
   } finally {
@@ -363,12 +375,15 @@ export async function measureMicrophone5s({ durationMs = 5000, signal = null } =
       signal.removeEventListener("abort", onAbort);
     }
     if (captureBuf) captureBuf.fill(0);
+    if (contiguous) contiguous.fill(0);
     try { if (processor) processor.onaudioprocess = null; } catch { /* noop */ }
     try { processor?.disconnect(); } catch { /* noop */ }
     try { silentGain?.disconnect(); } catch { /* noop */ }
     try { source?.disconnect(); } catch { /* noop */ }
-    for (const track of stream.getTracks()) {
-      try { track.stop(); } catch { /* noop */ }
+    if (stream) {
+      for (const track of stream.getTracks()) {
+        try { track.stop(); } catch { /* noop */ }
+      }
     }
     try { if (ctx) await ctx.close(); } catch { /* noop */ }
   }

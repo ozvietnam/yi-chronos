@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sinh 4 sơ đồ giải phẫu SVG cho Viện Nhân Tướng Thực Chứng (0-LLM, thuần stdlib).
 
-Đồng bộ tuyệt đối với 4 tệp chuẩn đã kiểm mắt WeasyPrint tại `docs/nghien-cuu-nhan-tuong/hinh/*.svg`
-(không tràn viền chữ, không chồng nhãn, không mã máy nội bộ, không tím AI).
+Sinh 4 sơ đồ giải phẫu SVG chuẩn cho Viện Nhân Tướng Thực Chứng (0-LLM, thuần stdlib)
+và xuất đồng bộ ra `docs/nghien-cuu-nhan-tuong/hinh/*.svg`.
 
 Bảng màu chuẩn Thư Viện Tống Bản & Giấy Dó (`client/webapp/src/styles/main.css`):
 - Giấy dó ấm: #f5eee0 / #efe4cc
@@ -52,7 +52,7 @@ def build_tam_dinh_ngu_quan_svg() -> str:
     w, h = 760, 480
     body = f"""
   <!-- Khuôn mặt trực diện (chuẩn 1,5 m) -->
-  <g transform="translate(52, 92)">
+  <g transform="translate(86, 92)">
     <text x="150" y="0" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="{PALETTE['jade']}">Ảnh chân dung chuẩn (~1,5 m) — tỷ lệ ít méo</text>
     <ellipse cx="150" cy="182" rx="108" ry="142" fill="#fbf6ec" stroke="{PALETTE['ink']}" stroke-width="2"/>
     <!-- 2 đường chia Tam Đình -->
@@ -88,8 +88,8 @@ def build_tam_dinh_ngu_quan_svg() -> str:
   </g>
 
   <!-- Bảng chú giải Ngũ Quan & Cảnh báo Selfie Ward 2018 -->
-  <g transform="translate(360, 96)">
-    <rect x="0" y="0" width="372" height="196" fill="{PALETTE['bg_soft']}" stroke="{PALETTE['border']}" stroke-width="1.2" rx="8"/>
+  <g transform="translate(376, 96)">
+    <rect x="0" y="0" width="360" height="196" fill="{PALETTE['bg_soft']}" stroke="{PALETTE['border']}" stroke-width="1.2" rx="8"/>
     <text x="14" y="26" font-family="serif" font-size="13.5" font-weight="700" fill="{PALETTE['ink']}">Ngũ Quan (五官) — cấu trúc quan sát</text>
     <text x="14" y="52" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">1. Tai (Thái Thính Quan): thu nhận, lắng nghe</text>
     <text x="14" y="76" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">2. Mày (Bảo Thọ Quan): khí sắc &amp; nét cơ trán</text>
@@ -98,7 +98,7 @@ def build_tam_dinh_ngu_quan_svg() -> str:
     <text x="14" y="148" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink']}">5. Miệng (Xuất Nạp Quan): ngôn hành &amp; biểu cảm</text>
     <text x="14" y="176" font-family="sans-serif" font-size="10.2" fill="{PALETTE['ink_soft']}">Lưu ý: Băng Giám xếp Thần (ánh mắt) trên Hình tĩnh.</text>
 
-    <rect x="0" y="212" width="372" height="130" fill="#fbf0ec" stroke="{PALETTE['vermilion']}" stroke-width="1.3" rx="8"/>
+    <rect x="0" y="212" width="360" height="130" fill="#fbf0ec" stroke="{PALETTE['vermilion']}" stroke-width="1.3" rx="8"/>
     <text x="14" y="236" font-family="sans-serif" font-size="11.2" font-weight="700" fill="{PALETTE['vermilion']}">Cảnh báo méo góc chụp selfie (Ward et al., 2018)</text>
     <rect x="14" y="252" width="110" height="16" fill="{PALETTE['jade']}" rx="4"/>
     <text x="134" y="264" font-family="sans-serif" font-size="10.6" fill="{PALETTE['ink']}">1,5 m (chuẩn): mũi ~100%</text>
@@ -136,7 +136,8 @@ def build_long_ban_tay_svg() -> str:
     <text x="202" y="236" font-family="sans-serif" font-size="11.5" font-weight="700" fill="{PALETTE['jade']}">Trí đạo (Head)</text>
     <!-- Sinh đạo (Life line) -->
     <path d="M 76 198 Q 124 238 116 322" fill="none" stroke="{PALETTE['gold']}" stroke-width="2.8" stroke-linecap="round"/>
-    <text x="128" y="318" font-family="sans-serif" font-size="11.5" font-weight="700" fill="{PALETTE['gold']}">Sinh đạo (Life)</text>
+    <line x1="120" y1="314" x2="196" y2="314" stroke="{PALETTE['gold']}" stroke-width="1.1" stroke-dasharray="3,3"/>
+    <text x="202" y="318" font-family="sans-serif" font-size="11.5" font-weight="700" fill="{PALETTE['gold']}">Sinh đạo (Life)</text>
     <!-- Gò chính -->
     <text x="90" y="170" font-family="sans-serif" font-size="9.5" fill="{PALETTE['ink_soft']}">Mộc</text>
     <text x="116" y="168" font-family="sans-serif" font-size="9.5" fill="{PALETTE['ink_soft']}">Thổ</text>
@@ -197,7 +198,12 @@ def build_ba_ho_van_tay_svg() -> str:
     <path d="M 28 170 Q 107 158 186 172" fill="none" stroke="{PALETTE['ink']}" stroke-width="1.8"/>
     <circle cx="114" cy="126" r="5" fill="{PALETTE['vermilion']}"/>
     <polygon points="56,144 49,156 63,156" fill="{PALETTE['jade']}"/>
-    <text x="107" y="192" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink_soft']}">1 Core (●) · 1 Delta (▲)</text>
+    <g transform="translate(38, 181)">
+      <circle cx="6" cy="7" r="4" fill="{PALETTE['vermilion']}"/>
+      <text x="16" y="11" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink_soft']}">1 Core</text>
+      <polygon points="82,2.5 77,11 87,11" fill="{PALETTE['jade']}"/>
+      <text x="93" y="11" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink_soft']}">1 Delta</text>
+    </g>
     <text x="107" y="210" text-anchor="middle" font-family="sans-serif" font-size="10.8" fill="{PALETTE['ink_soft']}">Poincaré: +180° / −180°</text>
   </g>
 
@@ -284,7 +290,7 @@ def generate_all(out_dir: Path = OUT_DIR) -> list[Path]:
             if bad in low:
                 raise ValueError(f"{name} contains forbidden purple {bad}")
         for tok in FORBIDDEN_TOKENS:
-            if tok in content:
+            if tok.lower() in low:
                 raise ValueError(f"{name} contains forbidden token {tok}")
         path = out_dir / name
         path.write_text(content, encoding="utf-8")
