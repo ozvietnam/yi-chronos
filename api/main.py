@@ -6357,12 +6357,11 @@ class AuspiciousDayRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
 
 
-import re as _auspicious_re
-
-_AUSPICIOUS_TR_RE = _auspicious_re.compile(r",?[ \t]*tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", _auspicious_re.IGNORECASE)
-_AUSPICIOUS_EMPTY_PAREN_RE = _auspicious_re.compile(r"\([ \t]*\)")
-_AUSPICIOUS_PUNCT_SPACE_RE = _auspicious_re.compile(r"(?<=\S)[ \t]+([.,;:])")
-_AUSPICIOUS_MULTI_SPACE_RE = _auspicious_re.compile(r"[ \t]{2,}")
+_AUSPICIOUS_TR_RE = _re.compile(r"tr\.[ \t]*\d+(?:[ \t]*[–-][ \t]*\d+)?", _re.IGNORECASE)
+_AUSPICIOUS_EMPTY_PAREN_RE = _re.compile(r"\([ \t]*\)")
+_AUSPICIOUS_PUNCT_SPACE_RE = _re.compile(r"(?<=\S)[ \t]+([.,;:])")
+_AUSPICIOUS_TRAILING_COMMA_RE = _re.compile(r",[ \t]*([.,;:]|$)")
+_AUSPICIOUS_MULTI_SPACE_RE = _re.compile(r"[ \t]{2,}")
 _AUSPICIOUS_DROP_KEYS = frozenset({"trang", "trang_cau"})
 
 
@@ -6379,9 +6378,11 @@ def _clean_auspicious_public(obj: object) -> object:
         ):
             if old in s:
                 s = s.replace(old, new)
-        s = _AUSPICIOUS_TR_RE.sub("", s)
+        if "tr." in s.lower():
+            s = _AUSPICIOUS_TR_RE.sub("", s)
         s = _AUSPICIOUS_EMPTY_PAREN_RE.sub("", s)
         s = _AUSPICIOUS_PUNCT_SPACE_RE.sub(r"\1", s)
+        s = _AUSPICIOUS_TRAILING_COMMA_RE.sub(r"\1", s)
         return _AUSPICIOUS_MULTI_SPACE_RE.sub(" ", s).strip()
     if isinstance(obj, list):
         return [_clean_auspicious_public(x) for x in obj]

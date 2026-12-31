@@ -57,12 +57,25 @@ def test_gio_sinh_public_routes_hide_modern_books_and_trang_tep() -> None:
     assert "IANA TZDB" in r_gan.json()["doi_gio"]["nguon"][0]["sach"]
 
 
-def test_gio_sinh_sanitize_linear_40k() -> None:
-    for s in ("«" + "a" * 40000, "(" + " " * 40000 + "x"):
+def test_gio_sinh_and_auspicious_sanitize_linear_40k() -> None:
+    from api.main import _clean_auspicious_public
+
+    for s in (
+        "«" + "a" * 40000,
+        "(" + " " * 40000 + "x",
+        "," + " " * 40000 + "x",
+        "a" + " " * 40000 + ".",
+        " " * 40000 + "tr. 12",
+    ):
         t0 = time.perf_counter()
         _sanitize_gio_sinh_text(s)
-        dt = time.perf_counter() - t0
-        assert dt < 0.05, (s[:16], dt)
+        dt1 = time.perf_counter() - t0
+        assert dt1 < 0.05, ("gio_sinh", s[:16], dt1)
+
+        t1 = time.perf_counter()
+        _clean_auspicious_public(s)
+        dt2 = time.perf_counter() - t1
+        assert dt2 < 0.05, ("auspicious", s[:16], dt2)
 
 
 def test_auspicious_day_clean_and_returns_422_on_bad_birth(monkeypatch) -> None:
