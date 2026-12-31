@@ -124,7 +124,7 @@ figures/
 **/*.pdf
 # PDF sách bundle vào frontend (Vite copy public/ → dist) — phải vào Docker context
 !client/webapp/public/*.pdf
-# 49 ấn phẩm PDF công cộng (~25.7 MB, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
+# 52 ấn phẩm PDF công cộng (~26.0 MB, tên tường minh, không glob) phục vụ trực tiếp < 5 ms trong embedded_data/published/
 !data/published/
 data/published/*
 !data/published/balliett-philosophy-of-numbers-v2.0.pdf
@@ -135,10 +135,12 @@ data/published/*
 !data/published/chu-dich-tham-dong-khe-v1.0.pdf
 !data/published/dao-tang-tu-vi-dau-so-v1.0.pdf
 !data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf
+!data/published/hoai-nam-tu-tu-thien-v1.0.pdf
 !data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf
 !data/published/hoang-de-81-nan-kinh-v1.0.pdf
 !data/published/hoang-de-trach-kinh-v1.0.pdf
 !data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf
+!data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf
 !data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf
 !data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf
 !data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf
@@ -167,6 +169,7 @@ data/published/*
 !data/published/thanh-nang-tang-thu-v1.0.pdf
 !data/published/thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf
 !data/published/thien-ngoc-kinh-tu-kho-v1.0.pdf
+!data/published/thuong-han-luan-luc-kinh-v1.0.pdf
 !data/published/tiem-hu-phat-vi-luan-v1.0.pdf
 !data/published/tieu-thi-dich-lam-v1.0.pdf
 !data/published/toan-thu-q4-phu-thi-v1.0.pdf

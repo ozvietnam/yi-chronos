@@ -124,10 +124,12 @@ COPY data/published/chu-dich-luoc-le-vuong-bat-v1.0.pdf ./embedded_data/publishe
 COPY data/published/chu-dich-tham-dong-khe-v1.0.pdf ./embedded_data/published/
 COPY data/published/dao-tang-tu-vi-dau-so-v1.0.pdf ./embedded_data/published/
 COPY data/published/ham-long-kinh-duong-quan-tung-v1.0.pdf ./embedded_data/published/
+COPY data/published/hoai-nam-tu-tu-thien-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-cuc-kinh-the-quan-vat-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-de-81-nan-kinh-v1.0.pdf ./embedded_data/published/
 COPY data/published/hoang-de-trach-kinh-v1.0.pdf ./embedded_data/published/
 COPY data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf ./embedded_data/published/
+COPY data/published/hua-chan-quan-ngoc-hap-ky-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-dich-kinh-truyen-thich-tu-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-dich-thuyet-van-giai-tu-v1.0.pdf ./embedded_data/published/
 COPY data/published/kinh-thi-dich-truyen-bat-cung-v1.0.pdf ./embedded_data/published/
@@ -156,6 +158,7 @@ COPY data/published/thai-huyen-kinh-81-thu-v1.0.pdf ./embedded_data/published/
 COPY data/published/thanh-nang-tang-thu-v1.0.pdf ./embedded_data/published/
 COPY data/published/thanh-nang-tu-ao-ngu-to-thu-v1.0.pdf ./embedded_data/published/
 COPY data/published/thien-ngoc-kinh-tu-kho-v1.0.pdf ./embedded_data/published/
+COPY data/published/thuong-han-luan-luc-kinh-v1.0.pdf ./embedded_data/published/
 COPY data/published/tiem-hu-phat-vi-luan-v1.0.pdf ./embedded_data/published/
 COPY data/published/tieu-thi-dich-lam-v1.0.pdf ./embedded_data/published/
 COPY data/published/toan-thu-q4-phu-thi-v1.0.pdf ./embedded_data/published/

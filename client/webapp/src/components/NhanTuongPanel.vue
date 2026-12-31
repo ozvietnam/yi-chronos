@@ -28,6 +28,7 @@ import VoiceReadingPrompts from "./nhanTuong/VoiceReadingPrompts.vue";
 import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
 import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
+import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1263,6 +1264,10 @@ onBeforeUnmount(() => {
                 :sinh-dao="form.palm.sinh_dao"
               />
             </details>
+            <details class="nt-mini-details nt-finger-ratio-drawer">
+              <summary>Minh họa khoa học: Vì sao tỷ lệ ngón trỏ – áp út không đoán được tính cách?</summary>
+              <FingerRatioExplorer />
+            </details>
           </div>
         </div>
       </div>
@@ -1727,10 +1732,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · The Pocket Lavater 1817 · Paolo Mantegazza 1890).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 12 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 13 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
               <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
@@ -1778,6 +1783,10 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-mantegazza-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Paolo Mantegazza (1890)</span>
               <span class="nt-pdf-sub">11 tr A5 · Bảng chữ cái biểu cảm &amp; yếu tố làm nhiễu</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-william-james-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">William James (1890)</span>
+              <span class="nt-pdf-sub">9 tr A5 · Phản hồi cơ thể – tư thế – giọng nói &amp; cảm xúc</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
