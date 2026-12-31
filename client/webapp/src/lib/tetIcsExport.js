@@ -1,6 +1,9 @@
 // Tiện ích xuất tệp lịch .ics (RFC 5545) cho ngày Xuất Hành / Khai Trương Tết Đinh Mùi 2027.
 // Thuần trình duyệt (0 gọi máy chủ, 0 lưu dữ liệu cá nhân), quy đổi giờ Việt Nam UTC+07:00 chuẩn.
 
+export const TET_2027_MILESTONE =
+  "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30) · Mùng 1 Tết 06/02/2027.";
+
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const UTF8_ENCODER = new TextEncoder();
 
@@ -89,7 +92,7 @@ function _buildTetDayEvents(tetResult, stamp) {
     tai ? `Tài Thần: ${tai}` : "",
     hac ? `Hạc Thần: ${hac}` : "",
     overlapNote ? (overlapNote.startsWith("Lưu ý") ? overlapNote : `Lưu ý trùng hướng: ${overlapNote}`) : "",
-    isoDate.startsWith("2027-") ? "Mốc thiên văn Đinh Mùi 2027: Lập Xuân 04/02/2027 08:45:59 · 29 Chạp là 05/02/2027 (không có đêm 30)." : "",
+    isoDate.startsWith("2027-") ? TET_2027_MILESTONE : "",
     "Đối chiếu Kỳ Môn (Sách Bổ vs Đặt Nhuận): Mùng 1–7 đồng thuận 100%; tính chung 10 ngày đầu Tết phân kỳ cục 26,67% (32/120) / hướng 23,33% (28/120).",
     "Gợi ý tham khảo theo lịch truyền thống, không phải lời khẳng định tương lai.",
   ].filter(Boolean);
@@ -189,6 +192,40 @@ export function buildTetMultiDayIcs(
   lines.push("END:VCALENDAR");
   const folded = lines.flatMap((line) => foldIcsLine(line, 75));
   return `${folded.join("\r\n")}\r\n`;
+}
+
+export function buildTetScanShareText(tetResults) {
+  const seen = new Set();
+  const sorted = (Array.isArray(tetResults) ? tetResults : [])
+    .filter((item) => item && item.date)
+    .map((item) => ({ ...item, date: String(item.date).trim() }))
+    .filter((item) => item.date)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .filter((item) => {
+      if (seen.has(item.date)) return false;
+      seen.add(item.date);
+      return true;
+    });
+  if (!sorted.length) return "";
+  const purpose = sorted[0].purpose_label_vi || "Xuất hành đầu xuân";
+  const lines = [`Lịch ${purpose} (${sorted.length} ngày — tham khảo văn hóa truyền thống)`, ""];
+  for (const item of sorted) {
+    const lunar = item.lunar?.label ? ` (Âm ${item.lunar.label})` : "";
+    const cc = item.can_chi?.day ? ` · ${item.can_chi.day}` : "";
+    const label = item.label_vi ? ` · ${item.label_vi}` : "";
+    const dirs = [];
+    if (item.directions?.hy_than) dirs.push(`Hỷ ${item.directions.hy_than}`);
+    if (item.directions?.tai_than) dirs.push(`Tài ${item.directions.tai_than}`);
+    const hac = item.directions?.hac_than;
+    if (hac) dirs.push(hac.in_heaven ? "Hạc trên trời" : `Hạc ${hac.direction_vi}`);
+    lines.push(`- ${item.date}${lunar}${cc}${label}${dirs.length ? ` · ${dirs.join(" / ")}` : ""}`);
+  }
+  lines.push("");
+  if (sorted.some((item) => item.date.startsWith("2027-"))) {
+    lines.push(TET_2027_MILESTONE);
+  }
+  lines.push("Đối chiếu lịch truyền thống tại kinhdich.online (không phải lời khẳng định tương lai).");
+  return lines.join("\n");
 }
 
 function _triggerIcsDownload(ics, filename) {
