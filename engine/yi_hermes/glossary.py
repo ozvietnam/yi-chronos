@@ -202,7 +202,7 @@ class GlossaryStore:
 _PUBLIC_GLOSSARY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("Pattern / khuôn cách của lá số", "Khuôn cách của lá số"),
     ("Pattern lá số", "Khuôn cách lá số"),
-    ("(còn gọi Day Master)", "(còn gọi là Nhật chủ)"),
+    (" (còn gọi Day Master)", ""),
     ("Day Master ", "Nhật chủ "),
     ("đỉnh phase / điểm uốn", "giai đoạn then chốt / điểm uốn"),
     ("Một đơn vị phase trong chuỗi Liên Hoa", "Một đơn vị chặng thời gian trong chuỗi Liên Hoa"),
@@ -219,6 +219,7 @@ _PUBLIC_GLOSSARY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ),
     ("(real-time)", "(thời gian thực)"),
     ("tạo aspect với vị trí natal", "tạo góc chiếu với vị trí gốc"),
+    ("tác động lên natal", "tác động lên lá số gốc"),
     ("5 aspect chính:", "5 góc chiếu chính:"),
     ("Aspects định tâm lý", "Các góc chiếu phác họa tâm lý"),
 )

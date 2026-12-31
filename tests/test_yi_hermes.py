@@ -216,7 +216,7 @@ def test_api_yi_hermes_glossary_list():
     payload = r.json()
     assert payload["count"] >= 50
     bad_re = re.compile(
-        r"\b(pattern|phase|tagged|overlay|natal chart|real-time|framework|layer|day master)\b",
+        r"\b(pattern|phase|tagged|overlay|natal|chart|real-time|framework|layer|day master|transit|aspects?)\b",
         re.IGNORECASE,
     )
     for term in payload["terms"]:

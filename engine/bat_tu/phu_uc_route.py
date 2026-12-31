@@ -518,14 +518,25 @@ _PATH_LABELS_VI: dict[str, str] = {
 }
 
 
+_PRESSURE_LABELS_VI: dict[str, str] = {
+    "tài": "Tài",
+    "quan_sát": "Quan Sát",
+    "thực_thương": "Thực Thương",
+    "ấn": "Ấn",
+    "tỷ": "Tỷ",
+    "cân_bằng": "Cân bằng",
+}
+
+
 def render_phu_uc_markdown(result: PhuUcResult) -> str:
     """Render PhuUcResult → markdown đầy đủ ánh sáng."""
     path_label = _PATH_LABELS_VI.get(result.path_id, result.path_id.replace("_", " ").capitalize())
+    pressure_label = _PRESSURE_LABELS_VI.get(result.pressure_dominant, result.pressure_dominant.replace("_", " "))
     lines = [
         f"## 🔆 Lộ trình Phù–Ức — {path_label}\n",
         f"**Nhật chủ**: {result.day_master_stem} ({result.day_master_element.title()})  ",
         f"**Cường độ**: **{result.strength_tag.upper()}**  ",
-        f"**Áp lực trội**: {result.pressure_dominant}\n",
+        f"**Áp lực trội**: {pressure_label}\n",
         f"### ✅ Dụng Thần (Hỉ — cần dùng)",
         f"- **{' + '.join(result.dung_than)}** (hành: {' + '.join(result.dung_than_elements)})\n",
         f"### ❌ Kỵ Thần (tránh)",
