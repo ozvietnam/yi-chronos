@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-luan-ngu-huong-dang-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ thiên Hương Đảng Đệ Thập (Luận Ngữ) về giọng nói theo ngữ cảnh, giãn cơ mặt sau công việc, dưỡng khí khi ăn ngủ và thói quen ngồi–nghỉ tự nhiên.",
+  "monographs": [
+    {
+      "slug": "xiangdang-01-khiem-nhuong",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Khiêm nhường nơi làng xóm",
+      "title_zh": "鄉黨第十 · 恂恂如也",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "孔子於鄉黨，恂恂如也，似不能言者",
+      "summary_vi": "Khi trở về nơi thân quen, bậc trí giả giữ dáng dịu dàng, ít phô trương lời nói (Tình thái — 情態 khiêm nhường). Đối chiếu Bacon (#44): vẻ làm bộ thông thái dễ gây ngờ, còn sự bình dị mới bền lòng tin.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Ít nói đúng lúc không phải nhút nhát mà là sự điềm tĩnh giúp mọi người xung quanh thấy thoải mái.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    },
+    {
+      "slug": "xiangdang-02-ngon-ngu-theo-boi-canh",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Đổi nhịp lời nói theo người nghe",
+      "title_zh": "鄉黨第十 · 侃侃與誾誾",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "朝與下大夫言，侃侃如也；與上大夫言，誾誾如也",
+      "summary_vi": "Cùng một con người nhưng khi trao đổi với đồng cấp thì hòa nhã thoải mái, gặp người bề trên thì ôn tồn ngay thẳng (Âm chủ liễm — 音主斂). Ngôn hành khéo điều tiết theo bối cảnh chứ không cố chấp một giọng.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chuyển đổi nhịp nói phù hợp tình huống là kỹ năng giao tiếp lành mạnh, không phải giả tạo hai mặt.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    },
+    {
+      "slug": "xiangdang-03-duong-khi-va-thu-thai",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Nén hơi bước lên, nở mặt bước ra",
+      "title_zh": "鄉黨第十 · 逞顏色",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "出，降一等，逞顏色，怡怡如也",
+      "summary_vi": "Vừa hoàn thành việc nghiêm trang bước xuống bậc, cơ mặt lập tức thư giãn và sắc thái tươi ấm trở lại (Thần cốt — 神骨 vững nên chuyển trạng thái rất nhẹ). Không mang sự căng thẳng ở lại mãi trên gương mặt.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đừng chụp ảnh lúc vừa họp căng thẳng xong rồi tự lo lắng mình trông già hay mệt hơn thường ngày.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    },
+    {
+      "slug": "xiangdang-04-an-ngu-tap-trung",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lúc ăn không bàn, lúc nghỉ không nói",
+      "title_zh": "鄉黨第十 · 食不語",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "食不語，寢不言",
+      "summary_vi": "Hai quy tắc dưỡng khí giản dị: khi ăn giữ tâm yên để tiêu hóa nhẹ nhàng, lúc lên giường buông bỏ chuyện bàn cãi để ngủ sâu. Chính nhịp nghỉ sạch sẽ nuôi dưỡng sắc mặt tươi sáng vào sáng hôm sau.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành nhỏ buổi tối: gác mọi câu chuyện công việc trước giờ ngủ 30 phút để thả lỏng vai hàm.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    },
+    {
+      "slug": "xiangdang-05-ngoi-ngay-ngan",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Chiếu không ngay thì chưa ngồi",
+      "title_zh": "鄉黨第十 · 席不正不坐",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "席不正不坐",
+      "summary_vi": "Chỉ năm chữ ngắn gọn mà nói lên nếp quen chỉnh chu tự nhiên: trước khi bắt đầu một buổi ngồi làm việc hay tiếp khách, sắp xếp chỗ ngồi cân đối ngay ngắn giúp cơ thể vào thế vững chãi và giảm mỏi lưng cổ.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Đây là lời khuyên bố trí chỗ ngồi hợp thể trạng từ thời cổ, không phải thói cầu toàn cứng nhắc.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    },
+    {
+      "slug": "xiangdang-06-nghi-ngoi-tu-nhien",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Ngủ không cứng đơ, ở nhà không gồng",
+      "title_zh": "鄉黨第十 · 居不容",
+      "primary_source_url": "https://zh.wikisource.org/w/index.php?oldid=11118092",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "寢不尸，居不容",
+      "summary_vi": "Câu khép nhân văn cho cặp 22: lúc ngủ không nằm duỗi cứng đơ như tượng, khi ở nhà riêng không cần giữ dáng nghi lễ gượng ép. Biết lúc nào nên tập trung và lúc nào cần buông lỏng mới nuôi được khí sắc lâu bền.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu kinh điển văn hóa phạm vi công cộng (Luận Ngữ · Hương Đảng Đệ Thập, zh.wikisource.org). Chỉ dùng để tự quán sát cách điều tiết giọng nói, dáng đứng–ngồi và sắc mặt theo từng ngữ cảnh giao tiếp — không thay thế tư vấn y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: cuối mỗi buổi chiều, thả lỏng hai vai và để nét mặt về trạng thái nghỉ êm ái.",
+      "author_context": {
+        "era_vi": "Thời Xuân Thu (zh.wikisource.org)",
+        "authors_vi": "Luận Ngữ · Thiên Hương Đảng Đệ Thập (論語·鄉黨第十)",
+        "foundational_axioms_vi": "Người có nội lực tự nhiên thay đổi giọng nói, sắc mặt và tư thế linh hoạt theo ngữ cảnh mà vẫn giữ sự tôn trọng chân thành.",
+        "polemical_target_vi": "Thói giữ một vẻ mặt hay giọng điệu cứng nhắc bất kể nơi chốn và người đối diện."
+      }
+    }
+  ]
+}

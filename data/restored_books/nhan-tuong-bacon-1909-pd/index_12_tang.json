@@ -1,0 +1,116 @@
+{
+  "book_id": "nhan-tuong-bacon-1909-pd",
+  "schema": "strata12-v1",
+  "monograph_count": 6,
+  "editorial_filter_note": "Tuyển chọn 6 đoạn cốt lõi từ Essays, Civil and Moral (Francis Bacon, bản in Harvard Classics 1909) về tổng thể hài hòa, cử động tự nhiên, lời nói chừng mực và thói quen chuyển hóa tính nết.",
+  "monographs": [
+    {
+      "slug": "bacon-01-whole-over-parts",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 1 · Tổng thể hài hòa hơn nét rời rạc",
+      "title_zh": "Essay XLIII · Of Beauty (Whole Face)",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "A man shall see faces, that if you examine them part by part, you shall find never a good; and yet altogether do well.",
+      "summary_vi": "Bacon bẻ gãy hoàn toàn lối soi từng bộ phận rời rạc: có những gương mặt xét riêng từng nét đều không hoàn hảo, nhưng nhìn chung lại rất dễ mến và hài hòa (Tình thái — 情態 tổng thể vượt lên Hình tĩnh).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Không dùng thước đo tách lẻ mũi–mắt–cằm để chấm điểm giá trị hay tính cách của bất kỳ ai.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "bacon-02-decent-motion",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 2 · Vẻ đẹp chính ở cử động tự nhiên",
+      "title_zh": "Essay XLIII · Of Beauty (Decent Motion)",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "the principal part of beauty is in decent motion",
+      "summary_vi": "Điểm gặp trực tiếp với Hương Đảng (#43): thần sắc nằm ở nhịp cử động nhẹ nhàng, khoan thai khi đi đứng, mỉm cười và lắng nghe chứ không ở một khung hình bất động.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Một bức ảnh chụp vội lúc mệt mỏi không phản ánh đúng thần thái tự nhiên ngoài đời thực của bạn.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "bacon-03-seeming-wise",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 3 · Cảnh giác vẻ làm bộ thông thái",
+      "title_zh": "Essay XXVI · Of Seeming Wise",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Seeming wise men may make shift to get opinion; but let no man choose them for employment",
+      "summary_vi": "Bacon thẳng thắn nhắc rằng có người chỉ giữ vẻ mặt nghiêm nghị, im lặng ra vẻ sâu sắc để dễ gây ấn tượng, nhưng năng lực thật lại phải kiểm chứng bằng việc làm và trách nhiệm (Thần cốt — 神骨 vững chứ không diễn).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Chớ nhầm vẻ cau mày ít nói là trí tuệ, cũng chớ xem nụ cười cởi mở là thiếu sâu sắc.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "bacon-04-measured-speech",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 4 · Lời nói ít mà chọn lọc",
+      "title_zh": "Essay XXXII · Of Discourse",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Speech of a man’s self ought to be seldom, and well chosen.",
+      "summary_vi": "Lời khuyên giao tiếp tương đồng Khúc Lễ và Hương Đảng (#43): nói về bản thân nên chừng mực, rõ ý và chọn đúng lúc (Âm chủ liễm — 音主斂). Sự điềm tĩnh này làm tăng sức nặng của từng câu nói.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Tập thói quen lắng nghe trọn câu trước khi đáp lại giúp giọng nói tự nhiên êm và chắc hơn.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "bacon-05-custom-subdues",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 5 · Thói quen uốn nắn khuynh hướng",
+      "title_zh": "Essay XXXVIII · Of Nature in Men",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "custom only doth alter and subdue nature.",
+      "summary_vi": "Bacon phân biệt rất rành mạch: ép buộc nhất thời chỉ khiến phản ứng bật lại mạnh hơn, còn nếp thói quen đều đặn mỗi ngày mới thực sự chuyển hóa tính nết và dáng vẻ — đồng điệu trọn vẹn với Mạnh Tử (#39) và Montaigne (#42).",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Muốn giữ vẻ điềm tĩnh lâu dài, hãy bắt đầu từ giờ ngủ đều và 5 phút thở chậm mỗi sáng.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    },
+    {
+      "slug": "bacon-06-reading-and-deeds",
+      "kind": "CLASSICAL_CHAPTER",
+      "school": "nhan_tuong_hoc",
+      "title_vi": "Chương 6 · Học hỏi mở rộng tư duy và việc làm",
+      "title_zh": "Essay L · Of Studies",
+      "primary_source_url": "https://archive.org/details/harvardclassices0003fran",
+      "source_license_spdx": "PUBLIC-DOMAIN",
+      "source_quote_zh": "Reading maketh a full man; conference a ready man; and writing an exact man.",
+      "summary_vi": "Lời khép trọn 22 cặp ấn phẩm (44 sách): đọc sâu bồi đắp chiều rộng, trao đổi rèn phản xạ linh hoạt, viết ra giúp suy nghĩ chuẩn xác. Đó mới là ba cách thiết thực nhất nuôi dưỡng Thần và Tâm.",
+      "epistemic_stop_boundary_vi": "Khóa thứ bậc Hình < Khí < Thần < Tâm (Hình tĩnh < Khí sắc < Thần thái < Tâm & Ngôn hành). Tư liệu triết học cổ điển phạm vi công cộng (Francis Bacon, Essays, Harvard Classics 1909, Internet Archive). Chỉ dùng để suy ngẫm về vẻ hài hòa tổng thể, lời nói chọn lọc và thói quen tự rèn mỗi ngày — không thay thế chẩn đoán y khoa, không dùng để đoán vận mệnh từ ngoại hình. Thực hành 7 ngày: cuối mỗi ngày viết 2 dòng ghi nhận điều làm mình bình tĩnh và điều nên bớt gồng.",
+      "author_context": {
+        "era_vi": "Anh TK XVII (1625), bản in Harvard Classics tập III (New York, 1909 · Internet Archive)",
+        "authors_vi": "Francis Bacon (Essays, Civil and Moral)",
+        "foundational_axioms_vi": "Cái đẹp nằm ở sự hài hòa tổng thể và chuyển động tự nhiên hơn từng nét tĩnh rời rạc; thói quen bền bỉ chuyển hóa khuynh hướng ban đầu.",
+        "polemical_target_vi": "Cách soi rời từng bộ phận trên khuôn mặt hoặc đánh giá năng lực qua vẻ mặt nghiêm nghị bề ngoài."
+      }
+    }
+  ]
+}
