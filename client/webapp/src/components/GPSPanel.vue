@@ -235,7 +235,7 @@ function isPast(forDate) {
       </label>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
     <p v-if="registerStatus" class="status-message success">{{ registerStatus }}</p>
 
     <template v-if="gpsDay">

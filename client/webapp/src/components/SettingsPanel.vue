@@ -233,7 +233,7 @@ onMounted(() => {
     </header>
 
     <p v-if="message" class="msg ok">{{ message }}</p>
-    <p v-if="error" class="msg error">{{ error }}</p>
+    <p v-if="error" class="msg error" role="alert">{{ error }}</p>
 
     <!-- ───────── Giao diện & Cảnh đọc — ai cũng dùng được ───────── -->
     <section v-if="mode === 'personal'" class="section">
@@ -302,7 +302,7 @@ onMounted(() => {
         <label>Xác nhận mật khẩu mới
           <input v-model="pwForm.confirm" type="password" required minlength="6" />
         </label>
-        <p v-if="pwError" class="msg error">{{ pwError }}</p>
+        <p v-if="pwError" class="msg error" role="alert">{{ pwError }}</p>
         <p v-if="pwSuccess" class="msg ok">{{ pwSuccess }}</p>
         <div class="pw-actions">
           <button type="submit" class="btn-primary" :disabled="pwBusy">

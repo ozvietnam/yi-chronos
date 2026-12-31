@@ -83,7 +83,7 @@ const sao = computed(() => (tam.value?.sao || []).join(", ") || "Vô Chính Di�
     </div>
 
     <p v-if="loading" class="cd-note">⏳ Đang đọc…</p>
-    <p v-if="err" class="cd-err">⚠ {{ err }}</p>
+    <p v-if="err" class="cd-err" role="alert">⚠ {{ err }}</p>
 
     <div v-if="blk && tam" class="cd-result">
       <p class="cd-center">

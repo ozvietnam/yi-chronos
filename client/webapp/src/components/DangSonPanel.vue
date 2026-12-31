@@ -69,7 +69,7 @@ function pal(h) { return h && h.palace ? h.palace : "—"; }
           {{ loading ? "Đang tính…" : data ? "Tính lại" : "Lập hồ sơ tính-được" }}
         </button>
       </div>
-      <p v-if="err" class="ds-err">{{ err }}</p>
+      <p v-if="err" class="ds-err" role="alert">{{ err }}</p>
 
       <div v-if="data" class="ds-struct">
         <p class="ds-meta">
