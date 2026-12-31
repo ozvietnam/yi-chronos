@@ -138,9 +138,10 @@ def interpret_marriage(spread: dict) -> DomainReading:
         domain_vi="Hôn nhân",
         verdict="Bất thành / bất thường",
         explanation=(
-            f"Mệnh cung không có {expected_name} — sự bất thành. Cẩn trọng xét nguyên do: "
-            "ly dị, chết, đi xa lâu năm, ở vậy tu hành, hoặc số phận không có vợ/chồng. "
-            "Sách trang 37."
+            f"Mệnh cung không có {expected_name} — theo quy ước cổ (sách trang 37) xem là chưa quy tụ trực tiếp "
+            "(từng nêu các bối cảnh như xa cách, gián đoạn, sống riêng hoặc muộn duyên). "
+            "Lưu ý thực chứng: trạng thái này gặp ở 101/192 (52,60%) tổ hợp gieo cơ sở — "
+            "không phải kết luận định mệnh về hôn nhân, nên đối chiếu hoàn cảnh thực tế và sự thấu hiểu hiện tại."
         ),
         evidence=evidence,
     )
@@ -175,8 +176,9 @@ def interpret_wealth(spread: dict) -> DomainReading:
             domain_vi="Tài lộc",
             verdict="Hao tổn / khốn cùng",
             explanation=(
-                f"Vắng bóng Tài và Phụ, lại có {c} không thời chi hao + {q} không thời áp lực → "
-                "không có cơ may thu hồi vốn. (Sách trang 32: thí dụ ông A mở quán cà phê thất bại)."
+                f"Vắng bóng Tài và Phụ, lại có {c} không thời chi hao + {q} không thời áp lực — "
+                "cổ thư xem là giai đoạn nên thận trọng dòng tiền và rủi ro vốn (sách trang 32 dẫn ví dụ mở quán chưa thuận). "
+                "Lưu ý thực chứng: mẫu này gặp ở 14/192 (7,29%) tổ hợp gieo cơ sở — không phải kết luận chắc chắn."
             ),
             evidence=evidence,
         )
@@ -193,7 +195,10 @@ def interpret_wealth(spread: dict) -> DomainReading:
             domain="wealth",
             domain_vi="Tài lộc",
             verdict="Hao nhiều, không có cơ may",
-            explanation=f"{c} không thời chi hao mà không có Tài → hao tổn.",
+            explanation=(
+                f"{c} không thời chi hao mà chưa có Tài — cổ thư gợi ý kiểm soát chi tiêu và tránh đầu tư dàn trải. "
+                "Lưu ý thực chứng: mẫu này gặp ở 18/192 (9,38%) tổ hợp gieo cơ sở."
+            ),
             evidence=evidence,
         )
     return DomainReading(
@@ -280,8 +285,8 @@ def interpret_health(spread: dict) -> DomainReading:
             domain_vi="Sức khỏe",
             verdict="Có bệnh nhưng qua khỏi",
             explanation=(
-                f"{q} không–thời sự Quan Quỷ (bệnh/tai) nhưng Phụ Mẫu cư Mệnh — sách trang 49: "
-                "'trường hợp bệnh khốn mà Mệnh được Phụ Mẫu cư thì nguy khốn ắt qua'."
+                f"{q} không–thời sự Quan Quỷ nhưng Phụ Mẫu cư Mệnh — sách trang 49 ví von là có tín hiệu nâng đỡ "
+                "('nguy khốn ắt qua'). Đây là biểu tượng cổ để nhắc giữ nhịp nghỉ ngơi, không thay thế tư vấn y tế."
             ),
             evidence=evidence,
         )
@@ -290,7 +295,11 @@ def interpret_health(spread: dict) -> DomainReading:
             domain="health",
             domain_vi="Sức khỏe",
             verdict="Bệnh nặng, ít cơ may",
-            explanation=f"{q} không–thời sự Quan Quỷ + không có Phụ Mẫu hỗ trợ → tình trạng nguy.",
+            explanation=(
+                f"{q} không–thời sự Quan Quỷ và thiếu Phụ Mẫu nâng đỡ — cổ thư nhắc chú ý giữ gìn sức khỏe và nghỉ ngơi. "
+                "Lưu ý thực chứng: mẫu này gặp ở 28/192 (14,58%) tổ hợp gieo cơ sở; đây không phải chẩn đoán y khoa, "
+                "nếu có dấu hiệu bất ổn nên thăm khám bác sĩ."
+            ),
             evidence=evidence,
         )
     if menh_lt == "C":
@@ -334,9 +343,8 @@ def interpret_life_arc(spread: dict) -> DomainReading:
             domain_vi="Vận đời",
             verdict="Ổn định / ít biến",
             explanation=(
-                "Hào động 3 hoặc 6 → 1 đợt độn → Quẻ Chủ ổn định nhanh — "
-                "'người sang sang mãi, người bần bần cùng hoài' (sách trang 54). "
-                "Cuộc đời ít thay đổi vận lớn."
+                "Hào động 3 hoặc 6 → 1 đợt độn → Quẻ Chủ ổn định nhanh — câu ví von cổ (sách trang 54) "
+                "chỉ gợi nhịp ít biến chuyển lớn, không phải giới hạn cố định về cuộc đời."
             ),
             evidence=evidence,
         )
@@ -387,7 +395,8 @@ def interpret_travel_safety(spread: dict) -> DomainReading:
             domain_vi="Xuất hành",
             verdict="Hiểm nguy",
             explanation=(
-                f"Có {len(q_kts)} không–thời sự Quan Quỷ — Quẻ Chủ nhập vào những phương này dễ gặp hại. Sách trang 56."
+                f"Có {len(q_kts)} không–thời sự Quan Quỷ — cổ thư (sách trang 56) nhắc nên chuẩn bị kỹ, "
+                "dự phòng thời gian và an toàn khi di chuyển. Lưu ý thực chứng: mẫu này gặp ở 44/192 (22,92%) tổ hợp gieo cơ sở."
             ),
             evidence=evidence,
         )

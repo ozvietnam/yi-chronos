@@ -129,7 +129,11 @@ def interpret_children(spread: dict) -> DomainReading:
         return DomainReading(
             domain="children", domain_vi="Con cái",
             verdict="Hiếm con / muộn con",
-            explanation="Vắng bóng Tử Tôn — khả năng có con muộn hoặc hiếm hoi.",
+            explanation=(
+                "Vắng bóng Tử Tôn — theo quy ước cổ là tín hiệu tượng trưng về nhịp muộn hoặc cần thêm chăm sóc. "
+                "Lưu ý thực chứng: mẫu này gặp ở 62/192 (32,29%) tổ hợp gieo cơ sở; "
+                "không phải kết luận y khoa hay tiên đoán về khả năng sinh con."
+            ),
             evidence=evidence,
         )
     if c >= 3:
@@ -174,7 +178,10 @@ def interpret_study(spread: dict) -> DomainReading:
         return DomainReading(
             domain="study", domain_vi="Học vấn",
             verdict="Học vấn hạn chế",
-            explanation="Không có Phụ Mẫu trong chuỗi — thiếu sách / thầy / nền tảng học vấn.",
+            explanation=(
+                "Không có Phụ Mẫu trong chuỗi — cổ thư nhắc nên chủ động tìm người hướng dẫn, tài liệu và nếp học rõ ràng. "
+                "Lưu ý thực chứng: mẫu này gặp ở 62/192 (32,29%) tổ hợp gieo cơ sở; không phản ánh năng lực học tập."
+            ),
             evidence=evidence,
         )
     return DomainReading(
@@ -198,7 +205,10 @@ def interpret_lawsuit(spread: dict) -> DomainReading:
         return DomainReading(
             domain="lawsuit", domain_vi="Kiện tụng",
             verdict="Rủi ro kiện tụng, không có quan bảo hộ",
-            explanation=f"{q} Quan Quỷ + thiếu Phụ Mẫu → dễ vướng kiện, không có người hậu thuẫn pháp lý.",
+            explanation=(
+                f"{q} Quan Quỷ và thiếu Phụ Mẫu — cổ thư gợi ý rà soát kỹ giấy tờ, hợp đồng và tham vấn chuyên môn pháp lý khi cần. "
+                "Lưu ý thực chứng: mẫu này gặp ở 28/192 (14,58%) tổ hợp gieo cơ sở."
+            ),
             evidence=evidence,
         )
     if q >= 1 and p >= 1:
@@ -278,11 +288,20 @@ def composed_synthesis(spread: dict, domain_readings: list[dict]) -> str:
         f"({dot} đợt độn, {spread['khong_thoi_count']} không thời sự). "
     )
 
-    # Paragraph 2: tổng hợp domains
-    favorable = [r for r in domain_readings
-                 if any(kw in r["verdict"].lower() for kw in ("thuận", "tốt", "thành", "lành", "vượng", "mạnh"))]
-    challenging = [r for r in domain_readings
-                   if any(kw in r["verdict"].lower() for kw in ("hao", "nguy", "kém", "thất", "bất thành", "khốn", "hiểm"))]
+    # Paragraph 2: tổng hợp domains (loại trừ nhãn bất lợi chứa chuỗi con trùng như 'Bất thành')
+    challenging = [
+        r for r in domain_readings
+        if any(
+            kw in r["verdict"].lower()
+            for kw in ("hao", "nguy", "kém", "thất", "bất thành", "khốn", "hiểm", "bệnh nặng", "hạn chế", "hiếm")
+        )
+    ]
+    challenging_domains = {r["domain"] for r in challenging}
+    favorable = [
+        r for r in domain_readings
+        if r["domain"] not in challenging_domains
+        and any(kw in r["verdict"].lower() for kw in ("thuận", "tốt", "thành", "lành", "vượng", "mạnh"))
+    ]
 
     p2 = "Điểm mạnh: "
     if favorable:
