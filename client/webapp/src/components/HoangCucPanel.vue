@@ -318,7 +318,7 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
           <input type="number" v-model.number="birthYear" placeholder="vd 1988" /></label>
         <button @click="locate" :disabled="loadingViTri">{{ loadingViTri ? "Đang định vị…" : "Định vị" }}</button>
       </div>
-      <p v-if="errViTri" class="hc-err">{{ errViTri }}</p>
+      <p v-if="errViTri" class="hc-err" role="alert">{{ errViTri }}</p>
 
       <div v-if="age !== null" class="hc-me">
         👤 <strong>{{ personName || "Bạn" }}</strong> · sinh {{ birthYear }} · <strong>{{ age }} tuổi</strong> (năm {{ nowYear }})

@@ -596,7 +596,7 @@ const doiGio1943Note = computed(() => {
       </div>
     </div>
 
-    <p v-if="errorMsg" class="status-message error">{{ errorMsg }}</p>
+    <p v-if="errorMsg" class="status-message error" role="alert">{{ errorMsg }}</p>
 
     <!-- ── Bát Tự results ──────────────────────────────────────────── -->
     <template v-if="batTuData">
@@ -1250,7 +1250,7 @@ const doiGio1943Note = computed(() => {
         @click="loadLuanGiai" :disabled="luanGiaiLoading">
         {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận tổng hợp Tứ Trụ" }}
       </button>
-      <p v-if="luanGiaiError" class="status-message error">{{ luanGiaiError }}</p>
+      <p v-if="luanGiaiError" class="status-message error" role="alert">{{ luanGiaiError }}</p>
     </div>
 
     <template v-if="luanGiaiData">
@@ -1424,7 +1424,7 @@ const doiGio1943Note = computed(() => {
         @click="loadLuuNien" :disabled="luuNienLoading">
         {{ luuNienLoading ? "Đang tính lưu niên..." : "🌀 Lưu niên: năm nay đặt cạnh lá số" }}
       </button>
-      <p v-if="luuNienError" class="status-message error">{{ luuNienError }}</p>
+      <p v-if="luuNienError" class="status-message error" role="alert">{{ luuNienError }}</p>
     </div>
 
     <template v-if="luuNienData">
@@ -1549,7 +1549,7 @@ const doiGio1943Note = computed(() => {
         @click="loadHonNhan" :disabled="honNhanLoading">
         {{ honNhanLoading ? "Đang tính mục hôn nhân..." : "💞 Hôn nhân: cung phối hôn, sao vợ, sao chồng" }}
       </button>
-      <p v-if="honNhanError" class="status-message error">{{ honNhanError }}</p>
+      <p v-if="honNhanError" class="status-message error" role="alert">{{ honNhanError }}</p>
     </div>
 
     <template v-if="honNhanData">
@@ -1643,7 +1643,7 @@ const doiGio1943Note = computed(() => {
         @click="loadSuNghiep" :disabled="suNghiepLoading">
         {{ suNghiepLoading ? "Đang tính mục sự nghiệp..." : "💼 Sự nghiệp: nghề theo dụng thần, quan vận" }}
       </button>
-      <p v-if="suNghiepError" class="status-message error">{{ suNghiepError }}</p>
+      <p v-if="suNghiepError" class="status-message error" role="alert">{{ suNghiepError }}</p>
     </div>
 
     <template v-if="suNghiepData">
@@ -1720,7 +1720,7 @@ const doiGio1943Note = computed(() => {
         @click="loadTaiVan" :disabled="taiVanLoading">
         {{ taiVanLoading ? "Đang tính mục tài vận..." : "💰 Tài vận: tài trong lá và trong đại vận" }}
       </button>
-      <p v-if="taiVanError" class="status-message error">{{ taiVanError }}</p>
+      <p v-if="taiVanError" class="status-message error" role="alert">{{ taiVanError }}</p>
     </div>
 
     <template v-if="taiVanData">
@@ -1771,7 +1771,7 @@ const doiGio1943Note = computed(() => {
         @click="loadSucKhoe" :disabled="sucKhoeLoading">
         {{ sucKhoeLoading ? "Đang tính mục sức khỏe..." : "❤️‍🩹 Sức khỏe: ngũ hành và tạng phủ" }}
       </button>
-      <p v-if="sucKhoeError" class="status-message error">{{ sucKhoeError }}</p>
+      <p v-if="sucKhoeError" class="status-message error" role="alert">{{ sucKhoeError }}</p>
     </div>
 
     <template v-if="sucKhoeData">
@@ -1814,7 +1814,7 @@ const doiGio1943Note = computed(() => {
         @click="loadLucThan" :disabled="lucThanLoading">
         {{ lucThanLoading ? "Đang dò câu sách..." : "👪 Lục thân: cha mẹ, ông cha, anh chị em, con cái" }}
       </button>
-      <p v-if="lucThanError" class="status-message error">{{ lucThanError }}</p>
+      <p v-if="lucThanError" class="status-message error" role="alert">{{ lucThanError }}</p>
     </div>
 
     <template v-if="lucThanData">
@@ -1858,7 +1858,7 @@ const doiGio1943Note = computed(() => {
         @click="loadHaLacLuan" :disabled="haLacLuanLoading">
         {{ haLacLuanLoading ? "Đang luận giải Hà Lạc..." : "🪷 Hà Lạc: hai quẻ và mười hai đại vận" }}
       </button>
-      <p v-if="haLacLuanError" class="status-message error">{{ haLacLuanError }}</p>
+      <p v-if="haLacLuanError" class="status-message error" role="alert">{{ haLacLuanError }}</p>
     </div>
 
     <template v-if="haLacLuanData">
@@ -2042,7 +2042,7 @@ const doiGio1943Note = computed(() => {
           </button>
         </div>
         <p v-if="!noHourUnknown" class="nh-note-sm">Đã chọn giờ cụ thể — hệ thống vẫn quét trọn 12 canh giờ của ngày này để bạn đối chiếu đầy đủ.</p>
-        <p v-if="noHourError" class="status-message error">{{ noHourError }}</p>
+        <p v-if="noHourError" class="status-message error" role="alert">{{ noHourError }}</p>
         <div v-if="noHourData" class="nh-result" data-test="nh-result">
           <p class="nh-warn" role="note">{{ noHourData.naive_noon_warning }}</p>
           <div class="nh-grid">

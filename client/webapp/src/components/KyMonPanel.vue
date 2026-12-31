@@ -416,7 +416,7 @@ const catHungClass = (label) => {
                 class="btn-primary km-personal-btn">
           {{ personalLoading ? "Đang luận…" : "Đọc lá số theo cổ thư" }}
         </button>
-        <p v-if="personalError" class="km-error">⚠️ {{ personalError }}</p>
+        <p v-if="personalError" class="km-error" role="alert">⚠️ {{ personalError }}</p>
       </div>
 
       <div v-if="personalInsights" class="km-personal-result">
@@ -523,7 +523,7 @@ const catHungClass = (label) => {
           {{ loading ? "Đang an cục..." : "An cục KMDG" }}
         </button>
       </div>
-      <p v-if="error" class="km-error">⚠️ {{ error }}</p>
+      <p v-if="error" class="km-error" role="alert">⚠️ {{ error }}</p>
     </section>
 
     <section v-if="state" class="km-result">
