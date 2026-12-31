@@ -127,4 +127,22 @@ describe("buildAuspiciousDaySummary", () => {
     expect(bareSummary).not.toContain("()");
     expect(bareSummary).toContain("kỵ tuổi đang xem");
   });
+
+  it("gắn đúng mốc thiên văn Tết Đinh Mùi 2027 cho tháng 02/2027 và không gắn sang năm/tháng khác", () => {
+    const dayIcs = buildAuspiciousDayIcs(SAMPLE_DAY_WITH_TY, SAMPLE_TUOI, FIXED_NOW).replace(/\r\n /g, "");
+    expect(dayIcs).toContain("Lập Xuân 04/02/2027 08:45:59");
+    expect(dayIcs).toContain("29 Chạp là 05/02/2027 (không có đêm 30)");
+    expect(dayIcs).toContain("Mùng 1 Tết 06/02/2027");
+
+    const monthIcs = buildAuspiciousMonthIcs([SAMPLE_DAY_WITH_TY], SAMPLE_TUOI, "02/2027", FIXED_NOW).replace(/\r\n /g, "");
+    expect(monthIcs).toContain("Lập Xuân 04/02/2027 08:45:59");
+
+    const summary2027 = buildAuspiciousDaySummary(SAMPLE_DAY_WITH_TY, SAMPLE_TUOI);
+    expect(summary2027).toContain("29 Chạp là 05/02/2027");
+
+    const otherDay = { ...SAMPLE_DAY_WITH_TY, date: "2026-08-15" };
+    expect(buildAuspiciousDayIcs(otherDay, SAMPLE_TUOI, FIXED_NOW)).not.toContain("29 Chạp");
+    expect(buildAuspiciousMonthIcs([otherDay], SAMPLE_TUOI, "08/2026", FIXED_NOW)).not.toContain("29 Chạp");
+    expect(buildAuspiciousDaySummary(otherDay, SAMPLE_TUOI)).not.toContain("29 Chạp");
+  });
 });
