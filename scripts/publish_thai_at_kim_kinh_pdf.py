@@ -82,7 +82,7 @@ def _clean_md(raw: str) -> str:
             out
             and re.match(r"^\s*[-*]\s+", ln)
             and out[-1].strip()
-            and not re.match(r"^\s*(?:[-*]|\d+\.|#|>)", out[-1])
+            and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1])
         ):
             out.append("")
         out.append(ln)
