@@ -1,0 +1,24 @@
+{
+  "book_id": "kinh-dich-to-van-huyen-co-nguyen-benh-thuc-pd",
+  "title_vi": "Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Tứ Khố Toàn Thư — 1 Quyển)",
+  "title_orig": "素問玄機原病式 (四庫全書本)",
+  "author": "Lưu Hoàn Tố (tên tự Thủ Chân, người Hà Gian; đời Kim)",
+  "year": null,
+  "subject_id": "kinh_dich",
+  "subject": "kinh_dich",
+  "school": "dong_y_van_khi",
+  "language": "vi",
+  "language_orig": "lzh",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%B4%A0%E5%95%8F%E7%8E%84%E6%A9%9F%E5%8E%9F%E7%97%85%E5%BC%8F_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 24229,
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Tố Vấn Huyền Cơ Nguyên Bệnh Thức (Văn Uyên Các Tứ Khố Toàn Thư tập 0744, Đề yếu 1781, 24.107 chữ Hán thuần): giải thích bệnh cơ 19 điều cuối Tố Vấn Chí chân yếu đại luận (ghi nhận Đề yếu 276 chữ so với Nguyên tự 277 chữ), phân hai khối Ngũ vận chủ bệnh (5 điều) và Lục khí vi bệnh (Phong, Nhiệt, Thấp, Hỏa, Táo, Hàn), quy luật kháng hại thừa chế, tỷ vật lập tượng, phản biện cân bằng với Trương Giới Tân và nguyên tắc Tiêu–Bản Nghịch–Tòng. Kho PD kinh_dich / dong_y_van_khi."
+}
