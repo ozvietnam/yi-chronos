@@ -148,16 +148,88 @@ def tu_vi_luu_nguyet(
     return luu_nguyet_rhythm(dt, lat, lon, year_start, year_end)
 
 
+def _redact_modern_ngu_hanh_public(obj: object) -> object:
+    """Ẩn trích dẫn/số trang tác giả hiện đại (Lê Văn Sửu) cho khách ẩn danh; giữ nguyên cổ văn PD."""
+    import re as _re
+
+    _MODERN_MARKERS = ("lê văn sửu", "học thuyết âm dương", "âdnh", "quảng tây")
+    _INLINE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+        ("Lê Văn Sửu phê phán việc gán ngũ hành làm công cụ định mệnh/chính trị", "không nên gán ngũ hành làm công cụ định mệnh hay chính trị"),
+        ("(lượng hóa của Lê Văn Sửu)", "(mô hình tọa độ nhiệt × ẩm)"),
+        ("Lưu ý: luận điểm khí chất sinh học người Việt của Lê Văn Sửu.", "Lưu ý: đây là giả thuyết tham khảo về ngữ âm và ngũ hành."),
+        ("Lê Văn Sửu cho bảng Việt khớp cảm quan bản năng hơn, bảng TQ chỉ là quy ước. (tr. 198, Địa lý ngũ quyết)", "Cần lưu ý sự khác biệt quy ước giữa truyền thống Việt và Trung Hoa."),
+        ("Lê Văn Sửu p102-103: số thứ tự", "Quy tắc tham khảo: số thứ tự"),
+        ("Ngũ hành nền (Lê Văn Sửu — khớp cổ thư)", "Ngũ hành nền (khớp cổ thư)"),
+        (" (Lê Văn Sửu tr. 243–244)", ""),
+        (" (Lê Văn Sửu p73-74)", ""),
+        (" (Lê Văn Sửu p138-140)", ""),
+        (" (Lê Văn Sửu p127-130)", ""),
+        (" (Lê Văn Sửu p124-125)", ""),
+        (" (Lê Văn Sửu p122,133)", ""),
+        (" (Bảng 4-17→4-21)", ""),
+    )
+
+    def _clean_source_str(text: str) -> str:
+        low = text.lower()
+        if not any(m in low for m in _MODERN_MARKERS):
+            return text
+        if "châm cứu đại thành" in low:
+            return "Dương Kế Châu — Châm cứu đại thành (in 1601) tr. 153"
+        if "tuệ tĩnh" in low:
+            return "Tuệ Tĩnh (khí hóa ngũ hành)"
+        if "ngũ hành nền" in low:
+            return "Ngũ hành nền (khớp cổ thư)"
+        return "Cổ pháp Ngũ hành (kiến thức nền)"
+
+    def _clean_text(text: str) -> str:
+        out = text
+        for old, new in _INLINE_REPLACEMENTS:
+            if old in out:
+                out = out.replace(old, new)
+        low = out.lower()
+        if any(m in low for m in _MODERN_MARKERS):
+            out = _re.sub(r"\([^()]*lê văn sửu[^()]*\)", "", out, flags=_re.IGNORECASE)
+            out = _re.sub(r"lê văn sửu", "học thuật truyền thống", out, flags=_re.IGNORECASE)
+            out = _re.sub(r"\b(?:Bảng|Hình)\s+\d+-\d+\b", "", out)
+            out = _re.sub(r"\bp\d{1,3}(?:[-–]\d{1,3})?(?:,\d{1,3})*\b", "", out)
+            out = _re.sub(r"\btr\.\s*\d{1,3}(?:[-–]\d{1,3})?\b", "", out)
+            out = _re.sub(r"  +", " ", out).strip()
+        return out
+
+    def _walk(node: object, key: str = "") -> object:
+        if isinstance(node, dict):
+            out = {}
+            for k, v in node.items():
+                if k == "luan_diem_tac_gia" and isinstance(v, str) and "lê văn sửu" in v.lower():
+                    out[k] = None
+                else:
+                    out[k] = _walk(v, k)
+            return out
+        if isinstance(node, list):
+            return [_walk(item, key) for item in node]
+        if isinstance(node, str):
+            if key in ("nguon", "dinh_nghia_nguon", "khi_hoa_nguon", "nhiet_am_nguon", "source"):
+                return _clean_source_str(node)
+            return _clean_text(node)
+        return node
+
+    return _walk(obj)
+
+
 @router.get("/cuc-list")
-def tu_vi_cuc_list() -> dict[str, object]:
+def tu_vi_cuc_list(request: Request, response: Response) -> dict[str, object]:
     """5 Cục (Thủy 2 · Mộc 3 · Kim 4 · Thổ 5 · Hỏa 6) cho Thư viện Tử Vi.
 
-    Mọi mục đều bám nguồn trích dẫn: hành nền, tính chất ngũ hành (Lê Văn Sửu) và vai trò cơ học.
+    Mọi mục đều bám nguồn trích dẫn: hành nền, tính chất ngũ hành và vai trò cơ học.
     Phần chưa có sách xác thực sẽ để trống, không suy diễn.
     """
     from engine.tu_vi.than_cu import list_cuc
 
-    return {"status": "ok", **list_cuc()}
+    _set_private_headers(response)
+    data = list_cuc()
+    if not _is_owner_safe(request):
+        data = _redact_modern_ngu_hanh_public(data)  # type: ignore[assignment]
+    return {"status": "ok", **data}
 
 
 _PRIVATE_VARY_HEADERS = {
@@ -352,10 +424,15 @@ def tu_vi_van_han(request: TuViVanHanRequest, caller: dict = Depends(require_cal
 
 
 @router.get("/do-hinh-co")
-def tu_vi_do_hinh_co() -> dict[str, object]:
+def tu_vi_do_hinh_co(request: Request, response: Response) -> dict[str, object]:
     """Bốn đồ hình âm dương cổ (Thái cực, Tiên thiên, Hậu thiên, Hà Đồ) phục vụ minh họa tương tác."""
     from engine.tu_vi.do_hinh_co import do_hinh_payload
-    return {"status": "ok", **do_hinh_payload()}
+
+    _set_private_headers(response)
+    data = do_hinh_payload()
+    if not _is_owner_safe(request):
+        data = _redact_modern_ngu_hanh_public(data)  # type: ignore[assignment]
+    return {"status": "ok", **data}
 
 
 @router.get("/star-profiles")
@@ -451,9 +528,11 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
         })
     from engine.hermes_guard import DISCLAIMER
     _set_private_headers(response)
+    nen_tang = vong_sinh_khac()
     if not _is_owner_safe(request):
         # Fail-closed theo allowlist: khách ẩn danh chỉ nhận thuộc tính cơ bản & bảng miếu hãm 12 chi,
-        # không trả nguồn hiện đại (tuvibonba, tu_vi_star_deep, l3_atoms_nguon, sao_noi_dung_synth).
+        # không trả nguồn hiện đại (tuvibonba, tu_vi_star_deep, l3_atoms_nguon, sao_noi_dung_synth, Lê Văn Sửu).
+        nen_tang = _redact_modern_ngu_hanh_public(nen_tang)  # type: ignore[assignment]
         profiles = [
             {
                 "co_ban": p["co_ban"],
@@ -466,7 +545,7 @@ def tu_vi_star_profiles(request: Request, response: Response) -> dict[str, objec
         ]
     return {
         "status": "ok",
-        "nen_tang": vong_sinh_khac(),
+        "nen_tang": nen_tang,
         "profiles": profiles,
         "paradigm_note": (
             "Sao không tốt không xấu — mỗi sao là một dạng lực sống; "
