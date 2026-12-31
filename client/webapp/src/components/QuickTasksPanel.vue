@@ -233,7 +233,7 @@ defineExpose({ openTask });
         <button class="qt-close" @click="closeTask">✕</button>
         <h2>Hợp tuổi hôn nhân</h2>
         <p class="qt-modal-hint">
-          So ngày sinh hai người theo sách Bát Tự của Thiệu Vĩ Hoa: chỗ nào bù cho nhau, chỗ nào dễ va nhau.
+          So ngày sinh hai người theo hệ quy chiếu Tứ Trụ cổ truyền: chỗ nào bù cho nhau, chỗ nào dễ va nhau.
           Đây là để hiểu nhau hơn, không phải lời phán nên hay không nên cưới.
         </p>
 

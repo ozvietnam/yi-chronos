@@ -25,7 +25,7 @@ function phanTram(x) {
     <article v-for="c in goi.loi_sach" :key="c.ma" class="sg-cau" :data-loai="c.loai">
       <header>
         <span class="sg-loai">{{ TEN_LOAI[c.loai] || c.loai }}</span>
-        <small>tr. {{ c.trang }}</small>
+        <small v-if="c.trang">tr. {{ c.trang }}</small>
       </header>
       <blockquote>«{{ c.cau }}»</blockquote>
       <p class="sg-vi-sao">{{ c.vi_sao }}</p>
@@ -45,7 +45,7 @@ function phanTram(x) {
       <article v-for="c in goi.loi_sach_rong" :key="c.ma" class="sg-cau sg-cau-rong" :data-loai="c.loai">
         <header>
           <span class="sg-loai">{{ TEN_LOAI[c.loai] || c.loai }}</span>
-          <small>tr. {{ c.trang }} · {{ phanTram(c.ty_le) }} lá số</small>
+          <small><template v-if="c.trang">tr. {{ c.trang }} · </template>{{ phanTram(c.ty_le) }} lá số</small>
         </header>
         <blockquote>«{{ c.cau }}»</blockquote>
         <p class="sg-vi-sao">{{ c.vi_sao }}</p>
@@ -57,7 +57,7 @@ function phanTram(x) {
       <article v-for="c in goi.cach_doc_thu_hai.them" :key="'hai-' + c.ma" class="sg-cau sg-cau-hai" :data-loai="c.loai">
         <header>
           <span class="sg-loai">{{ TEN_LOAI[c.loai] || c.loai }} · theo cách đọc thứ hai</span>
-          <small>tr. {{ c.trang }}</small>
+          <small v-if="c.trang">tr. {{ c.trang }}</small>
         </header>
         <blockquote>«{{ c.cau }}»</blockquote>
         <p class="sg-vi-sao">{{ c.vi_sao }}</p>

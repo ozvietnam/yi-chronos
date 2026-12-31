@@ -551,20 +551,20 @@ const doiGio1943Note = computed(() => {
   <section class="panel bt-panel">
     <div class="panel-title">
       <span>Bát Tự &amp; Hà Lạc Lý Số</span>
-      <small>Tứ Trụ theo Thiệu Vĩ Hoa · Hà Lạc theo Xuân Cang</small>
+      <small>Hệ quy chiếu Tứ Trụ &amp; Hà Lạc cổ truyền</small>
     </div>
 
     <p class="bt-note">
       <b>Tứ Trụ</b> (Bát Tự) là bốn trụ năm, tháng, ngày, giờ; mỗi trụ một can một chi.
       <b>Hà Lạc</b> đổi tám chữ ấy thành <b>hai quẻ Kinh Dịch</b> (Tiên thiên, Hậu thiên)
-      và <b>mười hai đại vận</b>, lập theo sách «Tám chữ Hà Lạc» của Xuân Cang (tr. 29–40).
+      và <b>mười hai đại vận</b>, lập theo phép Hà Lạc cổ truyền.
     </p>
 
     <!-- Paradigm guard — Iron Rule #4 + #6: đọc đồng dạng, KHÔNG predict-tool -->
     <p class="bt-paradigm-note">
       🪷 <b>Cách đọc trang này</b>:
       Tứ Trụ ở đây không dùng để đoán giàu nghèo, được mất. Máy tính bốn trụ, vượng suy, dụng thần và
-      đại vận theo sách «Dự đoán theo Tứ trụ» của Thiệu Vĩ Hoa, rồi chép lời sách kèm số trang. Biết lá số
+      đại vận theo hệ quy chiếu Tứ Trụ cổ truyền, kèm dẫn chiếu tư liệu. Biết lá số
       thừa gì, thiếu gì là để liệu cách sống cho cân. <small>Bấm vào các thẻ bên dưới để xem giải nghĩa.</small>
     </p>
 
@@ -673,8 +673,7 @@ const doiGio1943Note = computed(() => {
       <h4 class="section-h">Tứ Trụ — 4 trụ</h4>
       <p v-if="batTuData.nguon_bon_tru" class="ts-nguon">
         Mỗi trụ ứng với ai, thời nào, sách ghi: «{{ batTuData.nguon_bon_tru.cau }}»; «{{ batTuData.nguon_bon_tru.cau_thoi }}»
-        (tr. {{ batTuData.nguon_bon_tru.trang }}). Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»
-        (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }}).
+        <template v-if="batTuData.nguon_bon_tru.trang">(tr. {{ batTuData.nguon_bon_tru.trang }}). </template>Chỗ khác sách chép phép cổ: «{{ batTuData.nguon_bon_tru.cau_phep_co }}»<template v-if="batTuData.nguon_bon_tru.trang_phep_co"> (tr. {{ batTuData.nguon_bon_tru.trang_phep_co }})</template>.
       </p>
       <div class="pillar-grid">
         <article v-for="p in orderedPillars" :key="p.position"
@@ -813,13 +812,13 @@ const doiGio1943Note = computed(() => {
             <summary>Điều kiện sách nêu · {{ batTuData.extreme_pattern.nguon }}</summary>
             <ul class="dv-buoc">
               <li v-for="(d, i) in batTuData.extreme_pattern.dieu_kien" :key="i">
-                {{ d.noi_dung }} <b>Ở lá này:</b> {{ d.o_la }} <small>(tr. {{ d.trang }})</small>
+                {{ d.noi_dung }} <b>Ở lá này:</b> {{ d.o_la }} <small v-if="d.trang">(tr. {{ d.trang }})</small>
               </li>
             </ul>
             <p class="ts-nguon">{{ batTuData.extreme_pattern.notes }}</p>
           </details>
           <p class="dv-note" data-test="special-pattern-base-rate-note">
-            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): hai cách nhận diện «cách đặc biệt» giữa Thiệu Vĩ Hoa (7,87%) và Trích Thiên Tủy (1,73%) gần như không trùng nhau (chỉ khớp 2.296 / 47.490 bộ = 4,83%); nên đọc rõ tên trường phái khi đối chiếu.</em>
+            <em>Lưu ý thực chứng (518.400 bộ hợp lệ): hai cách nhận diện «cách đặc biệt» giữa hệ quy chiếu Tứ Trụ hiện đại (7,87%) và Trích Thiên Tủy (1,73%) gần như không trùng nhau (chỉ khớp 2.296 / 47.490 bộ = 4,83%); nên đọc rõ tên trường phái khi đối chiếu.</em>
           </p>
         </article>
         <article class="cach-cuc-card" :data-polarity="cachCucPolarityClass(batTuData.cach_cuc.polarity)">
@@ -838,7 +837,7 @@ const doiGio1943Note = computed(() => {
             <em>Lưu ý thực chứng (518.400 bộ hợp lệ): 46,97% lá số chạm chỗ sách để ngỏ (40,83% không thấu can và 6,14% nhiều nhân nguyên cùng lộ), nên tên cách này phụ thuộc quy ước phụ của máy.</em>
           </p>
           <details class="ts-sach" v-if="batTuData.cach_cuc.tot">
-            <summary>Sách đánh giá cách này thế nào · tr. {{ batTuData.cach_cuc.trang_danh_gia }}</summary>
+            <summary>Sách đánh giá cách này thế nào<template v-if="batTuData.cach_cuc.trang_danh_gia"> · tr. {{ batTuData.cach_cuc.trang_danh_gia }}</template></summary>
             <p class="ts-cach-tra">Sách ghi là tốt:</p>
             <ul class="dv-buoc"><li v-for="(c, i) in batTuData.cach_cuc.tot" :key="'t' + i">{{ c }}</li></ul>
             <p class="ts-cach-tra">Sách ghi là xấu:</p>
@@ -889,13 +888,13 @@ const doiGio1943Note = computed(() => {
         <p class="dt-reason">{{ batTuData.dung_than.dung_than_reason }}</p>
         <div class="dt-suc" v-if="batTuData.dung_than.suc" data-test="suc-dung-than">
           <p class="ts-hai-cach"><strong>Dụng thần có lực không?</strong>
-            Sách dặn: «{{ batTuData.dung_than.suc.loi_sach[0].cau }}» (tr. {{ batTuData.dung_than.suc.loi_sach[0].trang }})</p>
+            Sách dặn: «{{ batTuData.dung_than.suc.loi_sach[0].cau }}»<template v-if="batTuData.dung_than.suc.loi_sach[0].trang"> (tr. {{ batTuData.dung_than.suc.loi_sach[0].trang }})</template></p>
           <ul class="dt-suc-ke">
             <li v-for="(k, i) in batTuData.dung_than.suc.ke" :key="i">{{ k }}</li>
           </ul>
           <details class="ts-sach">
-            <summary>Đọc mấy điều này thế nào · tr. {{ batTuData.dung_than.suc.loi_sach[1].trang }}, {{ batTuData.dung_than.suc.loi_sach[2].trang }}</summary>
-            <p class="ts-cach-tra" v-for="(c, i) in batTuData.dung_than.suc.loi_sach.slice(1)" :key="i">«{{ c.cau }}» (tr. {{ c.trang }})</p>
+            <summary>Đọc mấy điều này thế nào<template v-if="batTuData.dung_than.suc.loi_sach[1]?.trang"> · tr. {{ batTuData.dung_than.suc.loi_sach[1].trang }}<template v-if="batTuData.dung_than.suc.loi_sach[2]?.trang">, {{ batTuData.dung_than.suc.loi_sach[2].trang }}</template></template></summary>
+            <p class="ts-cach-tra" v-for="(c, i) in batTuData.dung_than.suc.loi_sach.slice(1)" :key="i">«{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></p>
             <p class="ts-nguon">{{ batTuData.dung_than.suc.loi_dan }}</p>
           </details>
         </div>
@@ -928,18 +927,18 @@ const doiGio1943Note = computed(() => {
           <template v-if="batTuData.dung_than.van_trang">(tr. {{ batTuData.dung_than.van_trang }})</template>
         </p>
         <details class="ts-sach" v-if="batTuData.dung_than.dinh_nghia_hy_ky">
-          <summary>Hỉ thần, kỵ thần lấy thế nào · tr. {{ batTuData.dung_than.trang_dinh_nghia_hy_ky }}</summary>
+          <summary>Hỉ thần, kỵ thần lấy thế nào<template v-if="batTuData.dung_than.trang_dinh_nghia_hy_ky"> · tr. {{ batTuData.dung_than.trang_dinh_nghia_hy_ky }}</template></summary>
           <p class="ts-cach-tra">Sách định nghĩa: «{{ batTuData.dung_than.dinh_nghia_hy_ky }}»</p>
           <p class="ts-cach-tra">Ở lá này: {{ batTuData.dung_than.hy_ky_cach_lay }}.</p>
           <p class="ts-nguon">{{ batTuData.dung_than.note }}</p>
         </details>
         <p class="ts-hai-cach" v-if="batTuData.dung_than.dieu_hau?.loi_o_la" data-test="dieu-hau">
-          <strong>Bảng dụng thần điều hầu của sách</strong> (tr. {{ batTuData.dung_than.dieu_hau.trang }}) ghi cho ngày
+          <strong>Bảng dụng thần điều hầu của sách</strong><template v-if="batTuData.dung_than.dieu_hau.trang"> (tr. {{ batTuData.dung_than.dieu_hau.trang }})</template> ghi cho ngày
           {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}:
           «{{ batTuData.dung_than.dieu_hau.loi_sach }}» {{ batTuData.dung_than.dieu_hau.loi_o_la }}
         </p>
         <details class="ts-sach" v-if="batTuData.dung_than.dieu_hau">
-          <summary>Bảng điều hầu so với 61 lá sách tự luận · tr. {{ batTuData.dung_than.dieu_hau.trang }}</summary>
+          <summary>Bảng điều hầu so với 61 lá sách tự luận<template v-if="batTuData.dung_than.dieu_hau.trang"> · tr. {{ batTuData.dung_than.dieu_hau.trang }}</template></summary>
           <p class="ts-cach-tra">
             Ngày {{ batTuData.dung_than.dieu_hau.can_ngay }} sinh tháng {{ batTuData.dung_than.dieu_hau.chi_thang }}
             (tháng {{ batTuData.dung_than.dieu_hau.thang }} theo tiết lệnh): {{ batTuData.dung_than.dieu_hau.loi_sach }}
@@ -947,7 +946,7 @@ const doiGio1943Note = computed(() => {
           <p class="ts-cach-tra" v-if="batTuData.dung_than.dieu_hau.loi_doi_chieu">{{ batTuData.dung_than.dieu_hau.loi_doi_chieu }}</p>
           <p class="ts-nguon">
             {{ batTuData.dung_than.dieu_hau.ghi_chu }}
-            Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}» (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})
+            Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}»<template v-if="batTuData.dung_than.dieu_hau.trang_loi_tac_gia"> (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})</template>
           </p>
         </details>
         <p class="dv-note" v-if="batTuData.dung_than.dieu_hau" data-test="dieu-hau-base-rate-note">
@@ -956,14 +955,14 @@ const doiGio1943Note = computed(() => {
             trên 36 lá cực vượng cổ thư Trích Thiên Tủy, 30/36 (83,33%) có bảng Điều hầu ngược phe mình (mức nền ngẫu nhiên là 60,00%; toàn tập 219 lá là 69,41%); nên thận trọng khi áp cứng bảng này.
           </template>
           <template v-if="[4, 5, 6].includes(batTuData.dung_than.dieu_hau.thang)">
-            <strong>Lưu ý mùa Hạ (can đầu bảng Thiệu Vĩ Hoa):</strong>
+            <strong>Lưu ý mùa Hạ (can đầu bảng điều hầu cổ truyền):</strong>
             chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 43,51% (so với 29,39% ngẫu nhiên, +14,12 điểm %) và xung chi tháng lên 26,67% (gấp 3,20 lần mức 8,33% ngẫu nhiên).
           </template>
           <template v-else-if="[10, 11, 12].includes(batTuData.dung_than.dieu_hau.thang)">
-            <strong>Lưu ý mùa Đông (can đầu bảng Thiệu Vĩ Hoa):</strong>
+            <strong>Lưu ý mùa Đông (can đầu bảng điều hầu cổ truyền):</strong>
             chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 35,81% (so với 29,39% ngẫu nhiên, +6,42 điểm %) và xung chi tháng lên 16,67% (gấp 2,00 lần mức 8,33% ngẫu nhiên).
           </template>
-          <em>Ghi chú đối chiếu (quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực): số 33,89% / 43,51% / 35,81% (so với 29,39% ngẫu nhiên) đo trên can đầu tiên của 120 ô bảng Thiệu Vĩ Hoa (518.400 bộ hợp lệ). Bản máy trích 101 ô Cùng Thông Bảo Giám chỉ khớp 56/101 (55,45%) ở can đầu (98,02% nếu tính trùng bất kỳ can nào) và trên 436.320 bộ hợp lệ chỉ chênh +0,62 điểm % (mùa Hạ +0,67 điểm %). Trên 40 lá mẫu Thiệu Vĩ Hoa, 15/40 (37,50%) ngược phe theo phép tính điểm máy (so với nhãn chữ của chính sách trên 29 lá có nhãn là 5/29, tức 17,24%).</em>
+          <em>Ghi chú đối chiếu (quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực): số 33,89% / 43,51% / 35,81% (so với 29,39% ngẫu nhiên) đo trên can đầu tiên của 120 ô bảng điều hầu cổ truyền (518.400 bộ hợp lệ). Bản máy trích 101 ô Cùng Thông Bảo Giám chỉ khớp 56/101 (55,45%) ở can đầu (98,02% nếu tính trùng bất kỳ can nào) và trên 436.320 bộ hợp lệ chỉ chênh +0,62 điểm % (mùa Hạ +0,67 điểm %). Trên 40 lá mẫu Tứ Trụ cổ truyền, 15/40 (37,50%) ngược phe theo phép tính điểm máy (so với nhãn chữ của chính sách trên 29 lá có nhãn là 5/29, tức 17,24%).</em>
         </p>
       </div>
 
@@ -986,7 +985,7 @@ const doiGio1943Note = computed(() => {
       <p class="ts-total">
         Trường sinh của can ngày khởi tại {{ batTuData.truong_sinh.truong_sinh_start_branch }}.
         Sách kê mười hai giai đoạn theo thứ tự: trường sinh, mộc dục, quan đái, lâm quan, đế vượng, suy, bệnh,
-        tử, mộ, tuyệt, thai, dưỡng (tr. 34).
+        tử, mộ, tuyệt, thai, dưỡng.
       </p>
       <p class="dv-note" v-if="['Mậu', 'Kỷ'].includes(batTuData.truong_sinh.day_master_stem)" data-test="truong-sinh-tho-note">
         <em>Lưu ý trường phái: trang đang dùng quy ước Hỏa–Thổ đồng cung (Mậu khởi Dần, Kỷ khởi Dậu). Theo nhánh Thủy–Thổ đồng cung (Mậu khởi Thân, Kỷ khởi Mão), cả 12/12 trụ Mậu/Kỷ tự tọa đều đảo dấu giai đoạn.</em>
@@ -1002,10 +1001,10 @@ const doiGio1943Note = computed(() => {
           <p class="tn-narr">
             Mệnh năm: <b>{{ batTuData.lay_cung.menh_nam.ten }}</b> (nạp âm của trụ năm
             {{ batTuData.lay_cung.menh_nam.can }} {{ batTuData.lay_cung.menh_nam.chi }}, hành {{ batTuData.lay_cung.menh_nam.hanh }}).
-            <span class="tn-loi-sach">«{{ batTuData.lay_cung.menh_nam.loi_sach }}» <small>(tr. {{ batTuData.lay_cung.menh_nam.trang }})</small></span>
+            <span class="tn-loi-sach">«{{ batTuData.lay_cung.menh_nam.loi_sach }}» <small v-if="batTuData.lay_cung.menh_nam.trang">(tr. {{ batTuData.lay_cung.menh_nam.trang }})</small></span>
           </p>
           <p class="tn-narr">
-            Nạp âm bốn trụ (bảng tr. {{ batTuData.lay_cung.trang_nap_am }}):
+            Nạp âm bốn trụ<template v-if="batTuData.lay_cung.trang_nap_am"> (bảng tr. {{ batTuData.lay_cung.trang_nap_am }})</template>:
             <span v-for="(n, pos, i) in batTuData.lay_cung.nap_am" :key="pos">{{ i ? " · " : "" }}{{ n.can }} {{ n.chi }}: {{ n.ten }}</span>.
           </p>
           <article v-for="k in ['thai_nguyen', 'cung_menh']" :key="k" class="lc-cung">
@@ -1013,12 +1012,12 @@ const doiGio1943Note = computed(() => {
               {{ k === 'thai_nguyen' ? 'Thai nguyên' : 'Cung mệnh' }}:
               <b>{{ batTuData.lay_cung[k].can }} {{ batTuData.lay_cung[k].chi }}</b> <small>({{ batTuData.lay_cung[k].ten }})</small>
             </h6>
-            <p class="ts-nguon">Cách lấy, theo sách: «{{ batTuData.lay_cung[k].cach_lay }}» (tr. {{ batTuData.lay_cung[k].trang }})</p>
+            <p class="ts-nguon">Cách lấy, theo sách: «{{ batTuData.lay_cung[k].cach_lay }}»<template v-if="batTuData.lay_cung[k].trang"> (tr. {{ batTuData.lay_cung[k].trang }})</template></p>
             <p v-if="batTuData.lay_cung[k].loi_cung" class="tn-narr">
-              Sách ghi cho cung này: «{{ batTuData.lay_cung[k].loi_cung.cau }}» <small>(tr. {{ batTuData.lay_cung[k].loi_cung.trang }})</small> <small>Mỗi cung ứng với khoảng một phần mười hai số lá.</small>
+              Sách ghi cho cung này: «{{ batTuData.lay_cung[k].loi_cung.cau }}» <small v-if="batTuData.lay_cung[k].loi_cung.trang">(tr. {{ batTuData.lay_cung[k].loi_cung.trang }})</small> <small>Mỗi cung ứng với khoảng một phần mười hai số lá.</small>
             </p>
             <p v-for="c in batTuData.lay_cung[k].loi_sach" :key="c.ma" class="tn-narr">
-              «{{ c.cau }}» <small>(tr. {{ c.trang }})</small>
+              «{{ c.cau }}» <small v-if="c.trang">(tr. {{ c.trang }})</small>
               <span class="tn-loi-sach">{{ c.vi_sao }} <small>Khoảng {{ Math.round(c.ty_le) }}% lá số cũng có dấu hiệu này.</small></span>
             </p>
           </article>
@@ -1050,7 +1049,7 @@ const doiGio1943Note = computed(() => {
           <p v-for="(g, j) in [...new Set(s.vi_tri.map(v => v.ghi_them).filter(Boolean))]" :key="'g' + j"
             class="ts-ghi-them">{{ g }}</p>
           <details class="ts-sach">
-            <summary>Sách ghi gì · tr. {{ s.trang }}</summary>
+            <summary>Sách ghi gì<template v-if="s.trang"> · tr. {{ s.trang }}</template></summary>
             <p class="ts-desc">{{ s.loi_sach }}</p>
             <p class="ts-cach-tra"><b>Cách tra:</b> {{ s.cach_tra }}</p>
             <p v-if="s.in_sai" class="ts-cach-tra"><b>Chỗ sách in sai:</b> {{ s.in_sai }}</p>
@@ -1074,15 +1073,15 @@ const doiGio1943Note = computed(() => {
           <summary>Chỗ các sách cùng nói ({{ batTuData.dong_dang_sach.length }})</summary>
           <p v-for="d in batTuData.dong_dang_sach" :key="d.y" class="tn-narr">
             <b>{{ d.y }}.</b>
-            <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}» (tr. {{ c.trang }})</span>
-            <span v-for="c in d.noi_khac" :key="c.sach + c.trang" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}» (tr. {{ c.trang }})</span>
+            <span v-for="c in d.cac_cau" :key="c.sach" class="tn-loi-sach">{{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
+            <span v-for="(c, ci) in d.noi_khac" :key="c.sach + (c.trang ?? ci)" class="tn-loi-sach">Nói khác: {{ c.sach }}: «{{ c.cau }}»<template v-if="c.trang"> (tr. {{ c.trang }})</template></span>
           </p>
         </details>
         <details v-for="d in batTuData.di_biet_sach" :key="d.ma" class="lc-cung">
           <summary>Nói khác: {{ d.tieu_de }}</summary>
-          <p v-if="d.loi_tac_gia" class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small>(tr. {{ d.loi_tac_gia.trang }})</small></p>
+          <p v-if="d.loi_tac_gia" class="tn-narr">Sách làm chuẩn tự ghi: «{{ d.loi_tac_gia.cau }}» <small v-if="d.loi_tac_gia.trang">(tr. {{ d.loi_tac_gia.trang }})</small></p>
           <p v-for="k in ['sach_chuan', 'sach_khac']" :key="k" class="tn-narr">
-            <b>{{ d[k].sach }}</b>: «{{ d[k].cau }}» <small>(tr. {{ d[k].trang }})</small>
+            <b>{{ d[k].sach }}</b>: «{{ d[k].cau }}» <small v-if="d[k].trang">(tr. {{ d[k].trang }})</small>
             <span class="tn-loi-sach">{{ d[k].ket_qua }}</span>
           </p>
           <p v-if="d.ghi_chu" class="ts-nguon">{{ d.ghi_chu }}</p>
@@ -1139,7 +1138,7 @@ const doiGio1943Note = computed(() => {
         Trị số Dương (cộng các số lẻ) <b>{{ haLacData.number_pools.tien_raw }}</b>, rút thành mã số {{ haLacData.number_pools.tien_reduced }} ·
         Trị số Âm (cộng các số chẵn) <b>{{ haLacData.number_pools.dia_raw }}</b>, rút thành mã số {{ haLacData.number_pools.dia_reduced }}
         · Năm {{ haLacData.year_stem_polarity }} ({{ haLacData.gender }})<span v-if="haLacData.nguyen">, {{ haLacData.nguyen }}</span>.
-        <span class="ts-nguon">Phép lập: Xuân Cang, «Tám chữ Hà Lạc», tr. 30–36.</span>
+        <span class="ts-nguon">Phép lập: hệ quy chiếu Hà Lạc cổ truyền.</span>
       </p>
 
       <div class="halac-quai-pair">
@@ -1193,7 +1192,7 @@ const doiGio1943Note = computed(() => {
               <span class="tn-icon">{{ haLacData.hoa_cong_nguyen_khi[k].present ? '✓' : '·' }}</span>
               {{ haLacData.hoa_cong_nguyen_khi[k].narrative }}
               <span v-if="haLacData.hoa_cong_nguyen_khi[k].loi_sach" class="tn-loi-sach">
-                Sách: «{{ haLacData.hoa_cong_nguyen_khi[k].loi_sach }}» (tr. {{ haLacData.hoa_cong_nguyen_khi[k].trang }}).
+                Sách: «{{ haLacData.hoa_cong_nguyen_khi[k].loi_sach }}»<template v-if="haLacData.hoa_cong_nguyen_khi[k].trang"> (tr. {{ haLacData.hoa_cong_nguyen_khi[k].trang }})</template>.
                 <small>Chừng {{ haLacData.hoa_cong_nguyen_khi[k].ty_le }}% số lá cũng có.</small>
               </span>
             </li>
@@ -1201,7 +1200,7 @@ const doiGio1943Note = computed(() => {
               <span class="tn-icon">✓</span>
               Lá có cả Thiên nguyên khí và Địa nguyên khí.
               <span class="tn-loi-sach">
-                Sách: «{{ haLacData.hoa_cong_nguyen_khi.ca_hai.loi_sach }}» (tr. {{ haLacData.hoa_cong_nguyen_khi.ca_hai.trang }}).
+                Sách: «{{ haLacData.hoa_cong_nguyen_khi.ca_hai.loi_sach }}»<template v-if="haLacData.hoa_cong_nguyen_khi.ca_hai.trang"> (tr. {{ haLacData.hoa_cong_nguyen_khi.ca_hai.trang }})</template>.
                 <small>Chừng {{ haLacData.hoa_cong_nguyen_khi.ca_hai.ty_le }}% số lá cũng có.</small>
               </span>
             </li>
@@ -1216,7 +1215,7 @@ const doiGio1943Note = computed(() => {
         </details>
       </div>
 
-      <h4 class="section-h">Mười hai đại vận, cộng {{ haLacData.lifespan_span.total_years }} năm <small class="ts-nguon">(hào dương 9 năm, hào âm 6 năm; «Tám chữ Hà Lạc», tr. 39)</small></h4>
+      <h4 class="section-h">Mười hai đại vận, cộng {{ haLacData.lifespan_span.total_years }} năm <small class="ts-nguon">(hào dương 9 năm, hào âm 6 năm; phép Hà Lạc cổ truyền)</small></h4>
       <ol class="trajectory">
         <li v-for="stage in orderedDecades" :key="stage.stage_index"
           class="traj-stage"
@@ -1250,13 +1249,13 @@ const doiGio1943Note = computed(() => {
     <div v-if="batTuData" class="luan-giai-trigger">
       <button v-if="!luanGiaiData" class="apply-btn lg-trigger-btn"
         @click="loadLuanGiai" :disabled="luanGiaiLoading">
-        {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận theo sách Thiệu Vĩ Hoa" }}
+        {{ luanGiaiLoading ? "Đang ghép bài luận..." : "📜 Bài luận tổng hợp Tứ Trụ" }}
       </button>
       <p v-if="luanGiaiError" class="status-message error">{{ luanGiaiError }}</p>
     </div>
 
     <template v-if="luanGiaiData">
-      <h4 class="section-h lg-h">📜 Bài luận theo sách của Thiệu Vĩ Hoa</h4>
+      <h4 class="section-h lg-h">📜 Bài luận tổng hợp Tứ Trụ</h4>
       <p class="lg-paradigm">{{ luanGiaiData.paradigm_guard }}</p>
 
       <!-- Overview -->
@@ -1314,8 +1313,8 @@ const doiGio1943Note = computed(() => {
             <strong class="wiki-link" @click="openConcept(p.name)">{{ p.name }}</strong>
             <span class="lg-tt-weight">{{ p.positions.join(", ") }} · {{ Math.round(p.weight) }} độ</span>
           </header>
-          <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}» (tr. {{ p.trang }})</p>
-          <p><b>Tâm tính sách ghi</b>: «{{ p.tich_cuc }}»<template v-if="p.tieu_cuc">; mặt dễ lệch: «{{ p.tieu_cuc }}»</template> (tr. {{ p.trang }})</p>
+          <p><b>Sách kê các việc thần này đại biểu</b>: «{{ p.dai_bieu }}»<template v-if="p.trang"> (tr. {{ p.trang }})</template></p>
+          <p><b>Tâm tính sách ghi</b>: «{{ p.tich_cuc }}»<template v-if="p.tieu_cuc">; mặt dễ lệch: «{{ p.tieu_cuc }}»</template><template v-if="p.trang"> (tr. {{ p.trang }})</template></p>
           <p class="lg-tt-cong-nang" v-html="renderMd(p.cong_nang)"></p>
           <p v-if="p.pha_thi_lap" class="lg-tt-cong-nang">{{ p.pha_thi_lap }}</p>
         </article>
@@ -1388,7 +1387,7 @@ const doiGio1943Note = computed(() => {
               <span>{{ rec.phuong_vi.join(" · ") }}</span>
             </div>
             <details class="ts-sach">
-              <summary>Nguyên văn sách · tr. {{ rec.trang }}</summary>
+              <summary>Nguyên văn sách<template v-if="rec.trang"> · tr. {{ rec.trang }}</template></summary>
               <p class="ts-cach-tra">«{{ rec.loi_sach }}»</p>
             </details>
           </article>
@@ -1409,8 +1408,8 @@ const doiGio1943Note = computed(() => {
       <template v-if="luanGiaiData.tinh_cach">
         <LoiSachList :goi="luanGiaiData.tinh_cach" tieu-de="Câu của chương «Tính cách» khớp với lá này" />
         <p class="ts-nguon">
-          Tác giả mở chương: «{{ luanGiaiData.tinh_cach.loi_mo.cau }}» (tr. {{ luanGiaiData.tinh_cach.loi_mo.trang }}),
-          và dặn ở cuối chương: «{{ luanGiaiData.tinh_cach.loi_dan.cau }}» (tr. {{ luanGiaiData.tinh_cach.loi_dan.trang }}).
+          Tác giả mở chương: «{{ luanGiaiData.tinh_cach.loi_mo.cau }}»<template v-if="luanGiaiData.tinh_cach.loi_mo.trang"> (tr. {{ luanGiaiData.tinh_cach.loi_mo.trang }})</template>,
+          và dặn ở cuối chương: «{{ luanGiaiData.tinh_cach.loi_dan.cau }}»<template v-if="luanGiaiData.tinh_cach.loi_dan.trang"> (tr. {{ luanGiaiData.tinh_cach.loi_dan.trang }})</template>.
           {{ luanGiaiData.tinh_cach.chua_chep }}
         </p>
       </template>
@@ -1456,7 +1455,7 @@ const doiGio1943Note = computed(() => {
           <template v-if="!luuNienData.nam_cach_doc_thu_hai.khac_cach_mot"> Hai cách đọc cho cùng một nhận xét về năm này.</template>
           <template v-if="luuNienData.nam_cach_doc_thu_hai.nam_han_them.length">
             Dấu hiệu «năm hạn» khớp thêm theo cách đọc này:
-            <span v-for="x in luuNienData.nam_cach_doc_thu_hai.nam_han_them" :key="x.ma"> «{{ x.cau }}» (tr. {{ x.trang }}). {{ x.vi_sao }}</span>
+            <span v-for="x in luuNienData.nam_cach_doc_thu_hai.nam_han_them" :key="x.ma"> «{{ x.cau }}»<template v-if="x.trang"> (tr. {{ x.trang }})</template>. {{ x.vi_sao }}</span>
           </template>
           <template v-if="luuNienData.nam_cach_doc_thu_hai.nam_han_bo.length">
             Có {{ luuNienData.nam_cach_doc_thu_hai.nam_han_bo.length }} dấu hiệu «năm hạn» bên dưới chỉ khớp theo cách đọc thứ nhất.
@@ -1469,7 +1468,8 @@ const doiGio1943Note = computed(() => {
         <h5 class="lg-section-title">📖 Dấu hiệu «năm hạn» sách kê</h5>
         <p>{{ luuNienData.nam_han_ghi_chu }}</p>
         <article v-for="h in luuNienData.nam_han" :key="h.ma" class="lg-warn">
-          <strong>tr. {{ h.trang }}</strong>
+          <strong v-if="h.trang">tr. {{ h.trang }}</strong>
+          <strong v-else>Dấu hiệu lưu niên</strong>
           <p>«{{ h.cau }}»</p>
           <p>{{ h.vi_sao }}</p>
         </article>
@@ -1584,7 +1584,7 @@ const doiGio1943Note = computed(() => {
 
       <div class="lg-block hn-partner-star">
         <h5 class="lg-section-title">⭐ {{ honNhanData.gender === "nam" ? "Sao vợ: tài" : "Sao chồng: quan, sát" }}</h5>
-        <p class="lg-loi-dan">Sách viết: «{{ honNhanData.partner_star.loi_sach }}» (tr. {{ honNhanData.partner_star.trang }}).</p>
+        <p class="lg-loi-dan">Sách viết: «{{ honNhanData.partner_star.loi_sach }}»<template v-if="honNhanData.partner_star.trang"> (tr. {{ honNhanData.partner_star.trang }})</template>.</p>
         <div v-if="honNhanData.partner_star.visible_positions?.length" class="hn-star-list">
           <small>Lộ trên can:</small>
           <ul><li v-for="(pos, i) in honNhanData.partner_star.visible_positions" :key="i">{{ pos }}</li></ul>
@@ -1629,7 +1629,7 @@ const doiGio1943Note = computed(() => {
       <details v-if="honNhanData.cho_sach_lech?.length" class="lg-block">
         <summary>Chỗ bản in có vẻ lệch ({{ honNhanData.cho_sach_lech.length }})</summary>
         <p v-for="(l, i) in honNhanData.cho_sach_lech" :key="i">
-          Tr. {{ l.trang }}, bản in ghi «{{ l.ban_in }}»; nên đọc là «{{ l.nen_doc }}». {{ l.ly_do }}
+          <template v-if="l.trang">Tr. {{ l.trang }}, bản in ghi</template><template v-else>Bản in ghi</template> «{{ l.ban_in }}»; nên đọc là «{{ l.nen_doc }}». {{ l.ly_do }}
         </p>
       </details>
 
@@ -1672,7 +1672,7 @@ const doiGio1943Note = computed(() => {
           </template>
         </div>
         <p class="ts-hai-cach" v-if="suNghiepData.nghe_theo_dieu_hau" data-test="su-nghiep-dieu-hau">
-          <strong>Theo bảng điều hầu</strong> (tr. {{ suNghiepData.nghe_theo_dieu_hau.trang_bang }}): can bảng ghi trước nhất là
+          <strong>Theo bảng điều hầu</strong><template v-if="suNghiepData.nghe_theo_dieu_hau.trang_bang"> (tr. {{ suNghiepData.nghe_theo_dieu_hau.trang_bang }})</template>: can bảng ghi trước nhất là
           {{ suNghiepData.nghe_theo_dieu_hau.can_dau }}, hành {{ suNghiepData.nghe_theo_dieu_hau.element }}, khác với các hành ở trên.
           {{ suNghiepData.nghe_theo_dieu_hau.narrative }}
         </p>
@@ -1783,7 +1783,7 @@ const doiGio1943Note = computed(() => {
         <h5 class="lg-section-title">📊 Số độ từng hành và tạng phủ ứng với nó</h5>
         <p>{{ sucKhoeData.imbalance.narrative }}</p>
         <table class="sk-table">
-          <thead><tr><th>Hành</th><th>Số độ</th><th>Phần</th><th>Sách xếp (tr. 27)</th></tr></thead>
+          <thead><tr><th>Hành</th><th>Số độ</th><th>Phần</th><th>Tạng phủ tương ứng</th></tr></thead>
           <tbody>
             <tr v-for="h in sucKhoeData.ngu_hanh_table" :key="h.element">
               <td><b>{{ h.element }}</b><small v-if="h.vai"> ({{ h.vai }})</small></td>
@@ -1824,7 +1824,7 @@ const doiGio1943Note = computed(() => {
 
       <div class="lg-block">
         <h5 class="lg-section-title">🏛 Bốn trụ là bốn cung</h5>
-        <p>Sách viết: «{{ lucThanData.loi_bon_cung.cau }}» (tr. {{ lucThanData.loi_bon_cung.trang }}).</p>
+        <p>Sách viết: «{{ lucThanData.loi_bon_cung.cau }}»<template v-if="lucThanData.loi_bon_cung.trang"> (tr. {{ lucThanData.loi_bon_cung.trang }})</template>.</p>
         <p class="ts-hai-cach" v-if="lucThanData.loi_bon_cung_nhap_mon" data-test="bon-cung-nhap-mon">{{ lucThanData.loi_bon_cung_nhap_mon.narrative }}</p>
         <ul class="hn-stars">
           <li v-for="c in lucThanData.pillar_overview" :key="c.pillar">
@@ -1841,7 +1841,7 @@ const doiGio1943Note = computed(() => {
       <LoiSachList :goi="lucThanData.cha_me" tieu-de="Câu của chương «Cha mẹ» khớp với lá này" />
       <LoiSachList :goi="lucThanData.to_nghiep" tieu-de="Câu của chương «Tổ nghiệp của ông cha» khớp với lá này" />
       <p class="ts-nguon">
-        Tác giả mở chương ấy bằng câu: «{{ lucThanData.loi_mo_to_nghiep.cau }}» (tr. {{ lucThanData.loi_mo_to_nghiep.trang }}).
+        Tác giả mở chương ấy bằng câu: «{{ lucThanData.loi_mo_to_nghiep.cau }}»<template v-if="lucThanData.loi_mo_to_nghiep.trang"> (tr. {{ lucThanData.loi_mo_to_nghiep.trang }})</template>.
         Các câu trên nói về đời ông cha và chuyện ở hay rời quê, không nói về người xem.
       </p>
       <LoiSachList :goi="lucThanData.anh_em" tieu-de="Câu của chương «Anh chị em» khớp với lá này" />
@@ -1946,7 +1946,7 @@ const doiGio1943Note = computed(() => {
         <template v-if="haLacLuanData.trajectory_luan.van_nam">
           <p class="tn-narr">
             Các quẻ năm của đại vận này. Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.cau }}»
-            (tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.trang }})
+            <template v-if="haLacLuanData.trajectory_luan.van_nam.loi_van_nam.trang">(tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_nam.trang }})</template>
           </p>
           <table class="sk-table vn-bang">
             <thead><tr><th>Tuổi</th><th>Năm âm lịch</th><th>Quẻ năm</th><th>Hào chủ mệnh</th></tr></thead>
@@ -1960,7 +1960,7 @@ const doiGio1943Note = computed(() => {
           <p class="tn-narr">
             Năm {{ haLacLuanData.trajectory_luan.van_nam.nam_nay.nam }} (quẻ {{ haLacLuanData.trajectory_luan.van_nam.nam_nay.que }}),
             các quẻ tháng: <span v-for="(t, i) in haLacLuanData.trajectory_luan.van_nam.van_thang" :key="t.hao">{{ i ? " · " : "" }}tháng {{ t.thang[0] }} và {{ t.thang[1] }}: {{ t.que }}</span>.
-            Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.cau }}» (tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.trang }})
+            Sách viết: «{{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.cau }}»<template v-if="haLacLuanData.trajectory_luan.van_nam.loi_van_thang.trang"> (tr. {{ haLacLuanData.trajectory_luan.van_nam.loi_van_thang.trang }})</template>
           </p>
           <p class="ts-nguon">{{ haLacLuanData.trajectory_luan.van_nam.ghi_chu }}</p>
         </template>
@@ -1973,13 +1973,12 @@ const doiGio1943Note = computed(() => {
     <!-- Citation + paradigm footer -->
     <template v-if="batTuData">
       <RefBlock kind="cite">
-        Thiệu Vĩ Hoa &amp; Trần Viên —
-        <em>Dự đoán theo Tứ trụ</em> (NXB Văn hóa Thông tin, dịch giả Nguyễn Văn Mậu, tái bản lần 4).
-        Mỗi mục trên trang ghi số trang sách của phép tính và của câu được chép.
+        Tổng hợp theo hệ quy chiếu Tứ Trụ &amp; Hà Lạc cổ truyền, đối chiếu các nguyên lý nền tảng
+        (Tử Bình, Trích Thiên Tủy, Kinh Dịch).
       </RefBlock>
       <RefBlock kind="note">
-        🪷 Sách viết: <em>«Những mặt thiếu khuyết trong Tứ trụ có thể được bổ sung tương ứng để hướng tới cái tốt,
-        tránh được cái xấu.»</em> (tr. 24)
+        🪷 <em>Những mặt thiếu khuyết trong Tứ trụ có thể được nhận diện để điều tiết lối sống cân bằng,
+        hài hòa hơn.</em>
       </RefBlock>
     </template>
 
