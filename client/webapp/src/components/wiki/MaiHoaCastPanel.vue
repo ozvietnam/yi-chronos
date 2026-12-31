@@ -34,6 +34,7 @@ const daGhi = ref(false);
 const bai = ref("");
 const baiLoading = ref(false);
 const baiLoi = ref("");
+const copyStatus = ref("");
 const cauChu = ref(null);
 const oKetQua = ref(null);
 
@@ -49,6 +50,33 @@ const nhe = (cau) => cau.filter((c) => !c.nang);
 const nang = computed(() => (d.value ? [...d.value.viec.cau, ...d.value.vi_du].filter((c) => c.nang) : []));
 const hoa = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+function buildMaiHoaShareText(baiDoc) {
+  const lk = baiDoc?.loi_kinh;
+  if (!lk?.que?.ten) return "";
+  const lines = [
+    `Quẻ Mai Hoa: ${lk.que.ten}${lk.hao?.ten_hao ? `, ${lk.hao.ten_hao} động` : ""}`,
+    [lk.ho?.ten ? `Quẻ hỗ: ${lk.ho.ten}` : "", lk.bien?.ten ? `Quẻ biến: ${lk.bien.ten}` : ""].filter(Boolean).join(" · "),
+  ];
+  const td = baiDoc?.the_dung;
+  if (td?.the && td?.dung) {
+    lines.push(`Thể: ${td.the} (${td.the_hanh || ""}) · Dụng: ${td.dung} (${td.dung_hanh || ""})`.replace(/\(\)/g, "").replace(/\s+\)/g, ")"));
+  }
+  lines.push("Tra cứu tại kinhdich.online — quẻ là tấm gương soi lại việc, không kèm câu hỏi hay giờ gieo cá nhân.");
+  return lines.filter(Boolean).join("\n");
+}
+
+async function copyQueSummary() {
+  const text = buildMaiHoaShareText(d.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép tóm tắt quẻ (không kèm câu hỏi/giờ gieo).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
+
 const goi = () => ({ luc: luc.value || null, intent: viec.value, ung: ung.value, posture: tuThe.value || null });
 async function gui(url, body, method = "POST") {
   const r = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -60,6 +88,7 @@ async function gui(url, body, method = "POST") {
 async function gieo(ghiSo = false) {
   loading.value = true;
   error.value = bai.value = baiLoi.value = "";
+  copyStatus.value = "";
   soQue.value = null;
   daGhi.value = false;
   try {
@@ -85,6 +114,7 @@ watch([viec, ung, tuThe], async () => {
     const moi = await gui("/api/yi-wiki/interpret", { ...goi(), luc: kq.value.cast.inputs.luc || luc.value });
     kq.value = moi;
     bai.value = "";
+    copyStatus.value = "";
   } catch (e) {
     error.value = e instanceof TypeError ? loiDeHieu(0) : e.message;
   }
@@ -169,6 +199,10 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
           <HexagramSvg :upper="b.q.upper" :lower="b.q.lower" :moving-line="b.hao" :size="84" :show-label="false" color="var(--read-text)" moving-color="var(--read-vermilion-text)" bg-color="var(--read-bg-soft)" />
           <figcaption><b>{{ b.ten }}</b><br>{{ b.vai }}, {{ b.luc }}</figcaption>
         </figure>
+      </div>
+      <div class="mh-nut mh-copy-row">
+        <button type="button" data-test="mh-copy-btn" @click="copyQueSummary">Sao chép tóm tắt quẻ</button>
+        <span v-if="copyStatus" class="phu" role="status" aria-live="polite" data-test="mh-copy-status">{{ copyStatus }}</span>
       </div>
 
       <section>
@@ -298,7 +332,8 @@ lay("/api/yi-wiki/cau-chu", (v) => { cauChu.value = v; });
 .mh-form .rong { grid-column: 1 / -1; }
 .mh input, .mh select, .mh textarea { width: 100%; min-height: 46px; margin: 0; padding: 8px 10px; box-sizing: border-box; font: inherit; font-size: 16px;
   color: var(--read-text); background: var(--read-bg-soft); border: 1px solid var(--read-border); border-radius: 8px; }
-.mh-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+.mh-nut { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mh-copy-row { margin: 8px 0 12px; }
 .mh button { min-height: 46px; padding: 10px 18px; font: inherit; line-height: 1.3; color: var(--read-text); background: transparent; border: 1px solid var(--read-border);
   border-radius: 8px; cursor: pointer; }
 .mh button.chinh { color: var(--read-btn-fg); background: var(--read-btn-bg); border-color: var(--read-btn-bg); font-weight: 700; }
