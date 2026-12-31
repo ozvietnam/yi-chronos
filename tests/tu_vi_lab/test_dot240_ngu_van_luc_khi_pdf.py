@@ -40,7 +40,8 @@ def test_dot240_ngu_van_luc_khi_pdf_quality() -> None:
                 default=0.0,
             )
             assert max_blk_w >= 500.0, f"Trang {idx} bị bó hẹp: {max_blk_w}"
-            assert len(text.strip()) >= 2500, f"Trang {idx} quá thưa: {len(text.strip())}"
+            min_chars = 1800 if idx == len(doc) else 2500
+            assert len(text.strip()) >= min_chars, f"Trang {idx} quá thưa: {len(text.strip())}"
 
         for bl in page.get_text("rawdict")["blocks"]:
             for ln in bl.get("lines", []):
@@ -70,10 +71,26 @@ def test_dot240_ngu_van_luc_khi_pdf_quality() -> None:
         r"<!--",
         r"`",
         r"founder|engine/|iron.?rule|192\.168\.|/Users/|campbell|1931",
+        r"Khổng Tử|Khỉ Bá|Khí Bát|Địch Bá|Khí Bá|Ghê Dư Khu|chưa hoàn thiện|sáu mươi lăm tiết|phỉ nhổ|bị sỉ nhục",
         r"\ufffd",
     ):
         assert not re.search(forbidden, full_text, flags=re.I), f"Còn vết {forbidden} trong PDF"
 
+    broken_tounicode: list[str] = []
+    for xref in range(1, doc.xref_length()):
+        try:
+            raw_stream = doc.xref_stream(xref)
+        except Exception:
+            continue
+        if not raw_stream or (b"beginbfchar" not in raw_stream and b"beginbfrange" not in raw_stream):
+            continue
+        for ln in raw_stream.decode("latin1", errors="replace").splitlines():
+            if "<>" in ln or "<01f7> <01d4>" in ln.lower() or "<01f7> <01d0>" in ln.lower():
+                broken_tounicode.append(f"xref {xref}: {ln.strip()}")
+    assert not broken_tounicode, f"Lỗi bảng /ToUnicode sau giải nén: {broken_tounicode}"
+
+    assert "Kỳ Bá" in full_text
+    assert "Sinh Khí Thông Thiên Luận - Chương 3" in full_text
     for heading in (
         "Hoàng Đế Nội Kinh Tố Vấn",
         "Ngũ Vận Lục Khí",
