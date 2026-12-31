@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 
-// Năm câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
+// Bảy câu đọc gợi ý dài khoảng 5 giây để người dùng thoải mái khi bấm đo nhịp giọng.
 // Thuần giao diện tạm trong bộ nhớ: không ghi âm, không lưu trữ, không gửi máy chủ.
 const PROMPTS = [
   {
@@ -10,6 +10,7 @@ const PROMPTS = [
     text: "Hôm nay tâm tôi bình tĩnh, hơi thở đều và giọng nói rõ ràng.",
     tip: "Đọc tự nhiên như đang trò chuyện ở khoảng cách 20–30 cm.",
     pace: "Hít nhẹ 1 giây · Đọc chậm đều · Thu hơi êm cuối câu",
+    wave: [0.32, 0.62, 0.68, 0.64, 0.62, 0.58, 0.34],
   },
   {
     id: "wish",
@@ -17,6 +18,7 @@ const PROMPTS = [
     text: "Chúc một năm thân khỏe, trí sáng, gia đạo thuận hòa và công việc vững vàng.",
     tip: "Giữ nhịp đều từ đầu đến cuối câu, không cần cố lên giọng.",
     pace: "Mở vai thả lỏng · Nối nhịp khoan thai · Dứt chữ gọn",
+    wave: [0.3, 0.58, 0.72, 0.66, 0.74, 0.62, 0.32],
   },
   {
     id: "classic",
@@ -24,6 +26,7 @@ const PROMPTS = [
     text: "Bảy tấc gương mặt không bằng một tấc tấm lòng; giữ tâm an thì phong thái sáng.",
     tip: "Gợi ý theo lời kết trong Nguyệt Ba Đỗng Trung Ký.",
     pace: "Ngắt nhẹ sau dấu chấm phẩy · Giữ giọng trầm ấm",
+    wave: [0.28, 0.6, 0.62, 0.24, 0.64, 0.58, 0.28],
   },
   {
     id: "nhac-ky",
@@ -31,6 +34,7 @@ const PROMPTS = [
     text: "Lòng kính trọng thì tiếng ngay ngắn rõ ràng; lòng yêu thương thì lời êm ái dịu dàng.",
     tip: "Gợi ý theo Lễ Ký · Nhạc Ký — sáu sắc thái giọng đều biến đổi theo cảm xúc nhất thời.",
     pace: "Thở sâu trước khi đọc · Tránh ép cao độ cổ họng",
+    wave: [0.3, 0.66, 0.62, 0.26, 0.56, 0.64, 0.3],
   },
   {
     id: "duc-sung-phu",
@@ -38,12 +42,36 @@ const PROMPTS = [
     text: "Không ai soi mình trên dòng nước chảy; giữ lòng phẳng lặng thì nét mặt tự nhiên sáng rõ.",
     tip: "Gợi ý theo Trang Tử · Đức Sung Phù (hình hài lùi sau sự điềm tĩnh nội tâm).",
     pace: "Hạ nhịp 1 nhịp trước chữ cuối · Cảm nhận hơi thở đều",
+    wave: [0.26, 0.56, 0.6, 0.28, 0.58, 0.5, 0.24],
+  },
+  {
+    id: "trung-dung",
+    label: "Trung Dung ôn hòa",
+    text: "Chưa khởi thì ngay ngắn ở trong; biểu lộ ra thì vừa vặn đúng mực và dễ chịu.",
+    tip: "Gợi ý theo Lễ Ký · Trung Dung (cân bằng cảm xúc tự nhiên, không gồng nén).",
+    pace: "Giữ âm lượng vừa phải · Ngắt gọn giữa hai vế · Hạ êm",
+    wave: [0.28, 0.58, 0.56, 0.22, 0.58, 0.54, 0.26],
+  },
+  {
+    id: "quan-tu",
+    label: "Quản Tử tĩnh ngôn",
+    text: "Ngồi đứng ngay ngắn thì lòng lắng dịu; hơi thở đều đặn thì lời nói rõ và ấm.",
+    tip: "Gợi ý theo Quản Tử · Nội Nghiệp (dáng ngay, định tâm và hơi thở làm nền giọng nói).",
+    pace: "Thả lỏng vai trước khi nói · Nối tròn hơi · Dừng nhẹ",
+    wave: [0.3, 0.62, 0.66, 0.3, 0.62, 0.56, 0.28],
   },
 ];
 
 const selectedId = ref("intro");
 const activePrompt = computed(
   () => PROMPTS.find((item) => item.id === selectedId.value) || PROMPTS[0],
+);
+const waveBars = computed(() =>
+  activePrompt.value.wave.map((amp, i) => {
+    const h = Math.round(amp * 24);
+    const x = 18 + i * 38;
+    return { x, y: 27 - h, h, isRest: amp <= 0.3 };
+  }),
 );
 </script>
 
@@ -66,6 +94,27 @@ const activePrompt = computed(
       </div>
     </div>
     <p class="vrp-quote">“{{ activePrompt.text }}”</p>
+    <div class="vrp-cadence" aria-hidden="true">
+      <svg class="vrp-svg" viewBox="0 0 280 34" width="280" height="34">
+        <line x1="10" y1="27" x2="270" y2="27" class="vrp-axis" />
+        <rect
+          v-for="(bar, idx) in waveBars"
+          :key="idx"
+          :x="bar.x"
+          :y="bar.y"
+          width="18"
+          :height="bar.h"
+          rx="4"
+          class="vrp-bar"
+          :class="{ 'is-rest': bar.isRest }"
+        />
+      </svg>
+      <div class="vrp-cadence-lbls">
+        <span>0s · Hít nhẹ</span>
+        <span>1–4s · Đọc đều</span>
+        <span>5s · Thu hơi</span>
+      </div>
+    </div>
     <p class="vrp-pace">
       <span class="vrp-pace-dot" aria-hidden="true" />
       {{ activePrompt.pace }}
@@ -152,5 +201,40 @@ const activePrompt = computed(
   font-size: 0.72rem;
   line-height: 1.38;
   color: var(--read-text-dim, #bfa98b);
+}
+.vrp-cadence {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 280px;
+}
+.vrp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.vrp-axis {
+  stroke: var(--read-border, rgba(232, 190, 90, 0.25));
+  stroke-width: 1;
+}
+.vrp-bar {
+  fill: var(--read-jade, #6fa388);
+  transition: y 180ms ease, height 180ms ease;
+}
+.vrp-bar.is-rest {
+  fill: var(--read-han, #e8be5a);
+  fill-opacity: 0.7;
+}
+.vrp-cadence-lbls {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--read-text-dim, #bfa98b);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vrp-bar {
+    transition: none;
+  }
 }
 </style>
