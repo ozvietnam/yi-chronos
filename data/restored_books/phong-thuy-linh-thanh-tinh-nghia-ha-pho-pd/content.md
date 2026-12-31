@@ -11,7 +11,7 @@ Trong lịch sử văn hiến Phong Thủy Trung Hoa, **Linh Thành Tinh Nghĩa*
 - **Hồ sơ tác giả truyền bản đối chiếu sử liệu:** Bản cổ đề tên *Hà Phổ* (tự *Lệnh Thông*, thời Nam Đường Ngũ Đại) soạn chính văn và *Lưu Cơ (Lưu Bá Ôn)* chú giải. Tuy nhiên sử quán Tứ Khố chỉ ra từ đời Tống trở đi không một thư mục nào chép tên sách này!
 - **Bằng chứng xác thực niên đại biên soạn (Đời Minh):**
 - Chú giải Quyển Thượng nhắc thẳng điển cố Chu Nguyên Chương lập lăng tổ tại Trung Đô (Phượng Dương) và hưng nghiệp ở Trừ Dương (*«Ngã triều tổ lăng chung ư Trung Đô · đại nghiệp khởi ư Trừ Dương»*) — văn phong thần tử nhà Minh!
-- Toàn bộ hệ **Tam Nguyên Cửu Vận (60 năm = 1 Nguyên kiêm 1 Đại Vận · 180 năm = 3 Nguyên · 540 năm = 1 Vận 3 vòng · mỗi Tiểu Vận 20 năm chia Nhất Bạch Khảm Vượng · Chấn Tốn Sinh · Càn Đoài Thoái · Ly Tử · Khôn Cấn Quỷ)** thực chất diễn hóa từ *Hoàng Cực Kinh Thế* và truyền từ **Ninh Ba Mạc Giảng Tăng đầu đời Minh**, hoàn toàn không thể có từ thời Ngũ Đại Nam Đường; cùng **22 thư mục dẫn chứng** ở đầu sách như *Bát Thức Ca* đều thuộc giữa đời Minh trở về sau!
+- Toàn bộ hệ **Tam Nguyên Cửu Vận (60 năm = 1 Nguyên kiêm 1 Đại Vận · 180 năm = 3 Nguyên · 540 năm = 1 Vận 3 vòng · mỗi Tiểu Vận 20 năm chia Nhất Bạch Khảm Vượng · Chấn Tốn Sinh · Càn Đoài Thoái · Ly Tử · Khôn Cấn Quỷ)** thực chất diễn hóa từ *Hoàng Cực Kinh Thế* và truyền từ **Ninh Ba Mạc Giảng Tăng đầu đời Minh**, hoàn toàn không thể có từ thời Ngũ Đại Nam Đường; cùng **22 thư mục dẫn chứng** ở đầu sách gồm cả cổ thư *(như Táng Kinh · Thanh Nang Kinh)* lẫn sách như **Nhập Thức Ca** *(bản khắc chép nhầm thành Bát Thức Ca)*, Tứ Khố đoán định thuộc hậu bán kỳ nhà Minh!
 - **Lý do Tứ Khố vẫn thu lục toàn thư vào Đệ 808 Sách:** Bất chấp sự thác danh Hà Phổ – Lưu Cơ, Hội đồng Tứ Khố đánh giá cực cao cấu trúc biện chứng rõ ràng của sách — đặc biệt các định lý **«Đại địa vô hình khán khí khái, tiểu địa vô thế khán tinh thần; Thủy thành hình sơn thượng chỉ, Sơn thành hình thủy trung chỉ; Long vi Địa khí, Thủy vi Thiên khí»** — văn lý thông suốt, vượt xa thói thô lậu tầm thường nên vẫn trân trọng bảo tồn thành một nhà độc lập!
 
 ---
@@ -151,8 +151,8 @@ Bước sang **Quyển Hạ (Lý Khí Chương Chính Quyết)**, *Linh Thành T
 | :--- | :--- | :--- |
 | **Tố Thư Hỗn Thiên 60 Long** *(Nội Quái)* | Phối quẻ xem sơn thủy nguyên thủy có **Tứ Cát · Tam Kỳ · Quý Nhân · Lộc Mã** để định cát hung của tọa huyệt | Chỉ dùng lấy Tứ Cát Tam Kỳ, **không dùng để Thừa Khí trực tiếp!** |
 | **Bảo Kính Xuyên Sơn 72 Long** *(Bản Quái)* | Xét độ khí từ tọa hướng để suy ngược cát hung của sơn thủy nhập huyệt | Hai đầu giao tiếp giữa 60 Giáp hay bị đứt quãng khe hở *(Bất liên tục)* |
-| **Sái Tây Sơn Bình Phân 60 Long** | Chặt chia từng độ thiên biểu đều đặn **không sai lệch doanh súc**, làm **chuẩn mực tối cao cho Thừa Khí Phân Độ!** | — |
-| **Lại Công Ai Gia & Tố Thư Hỗn Thiên Quái Lệ** | Dùng khi tọa hướng không hợp thiên bàn thì mượn ngoại quái để *Phân Kim · Tước Độ · Nạp Tú · Nghênh Quan* | Dùng lộn 60 long của Tam Bàn thay thế Phép Bình Phân của Sái Tây Sơn! |
+| **Thái Tây Sơn Bình Phân 60 Long** | Chặt chia từng độ thiên biểu đều đặn **không sai lệch doanh súc**, làm **chuẩn mực tối cao cho Thừa Khí Phân Độ!** | — |
+| **Lại Công Ai Gia & Tố Thư Hỗn Thiên Quái Lệ** | Dùng khi tọa hướng không hợp thiên bàn thì mượn ngoại quái để *Phân Kim · Tước Độ · Nạp Tú · Nghênh Quan* | Dùng lộn 60 long của Tam Bàn thay thế Phép Bình Phân của Thái Tây Sơn! |
 
 ---
 
@@ -189,7 +189,7 @@ Từ tổng cương Tiên Hậu Thiên, **Quyển Hạ** đi sâu vào **cơ ch�
 | **1. Lai Lộ Khán Tứ Sinh** *(Thừa Khí Long Mạch)* | **Chính Ngũ Hành** *(Lại Công)* | Khí sinh khởi từ Trường Sinh sang Đế Vượng (*như Thổ Thủy long đi từ Khôn · Thân · Canh · Đoài về Nhâm · Hợi*) phúc lớn bền lâu |
 | **2. Tọa Hạ Khán Tứ Tuyệt** *(Thụ Sơn Tọa Độ)* | **Hồng Phạm Ngũ Hành** *(Đổng Thị Minh Chỉ)* | Bốn cung **Tuyệt Thai = Lộc Tồn** chảy hết ra cửa thủy (*như Cấn long lập Nhâm sơn Bính hướng thoát Càn Hợi*) thì 3 phòng cùng phát; kỵ lập Quý Đinh phạm Lâm Quan! |
 | **3. Cục Nội Khán Tam Hợp** *(Phối Long – Thủy)* | **Song Sơn Ngũ Hành** *(Dương Công)* | Ví dụ Hợi long gặp nước từ Mão Giáp triều vào xuất khẩu Khôn Mùi là trọn mộc cục Hợi Mão Mùi hợp một nhà |
-| **4. Hướng Thượng Khán Song Kim** *(Thu Sơn Xuất Sát)* | **Huyền Không Ngũ Hành** | Thìn Tuất Sửu Mùi là Tứ Kim: **Sửu là Kim Ngưu**, nếu lập **Khôn hướng** *(Khôn thuộc Kim trong Huyền Không)* thì Long Hướng đều mộ hóa **Song Kim Sát** tất tổn đinh! |
+| **4. Hướng Thượng Khán Song Kim** *(Thu Sơn Xuất Sát)* | **Huyền Không Ngũ Hành** | Thìn Tuất Sửu Mùi làm Tứ Kim *(trong sách này gọi cung **Sửu là Kim Ngưu / Ám Kim Sát**, khác với Chính Ngũ Hành coi Sửu thuộc Thổ)*, nếu lập **Khôn hướng** *(Khôn thuộc Kim trong Huyền Không)* thì Long Hướng đều mộ hóa **Song Kim Sát** tất tổn đinh! |
 
 - **Bốn Phép Chế Sát & Dẫn Nhập Khí Âm Dương:** Dùng **Chế Sát (Thừa Vượng) · Thoát Sát (Phù Sinh) · Tòng Sát Vi Quyền · Lưu Sát Nghênh Quan** *(như Tốn long gặp Tân thủy triều chính diện, xét Chính Ngũ Hành bị Kim khắc Mộc nhưng Quái Khí thì Tốn Tân tương nạp và Thiên Tinh là Thiên Ất – Thái Ất song quý nhân nên biến Sát thành Quan Tinh!)*; nhớ nguyên tắc **Âm dụng Dương triều · Dương dụng Âm ứng** (*Sơn quản Sơn · Thủy quản Thủy*, không để thuần Âm hoặc thuần Dương), dùng phép **Khiếu Nội Chú Địa Khí** (dẫn khí cốt mạch sau lưng qua *nội hướng*) phối **Khiếu Ngoại Dẫn Thiên Khí** (hút thanh khí minh đường qua *ngoại hướng* như lỗ mũi hít thở!), phân rõ **Tiên Thiên Vi Thể (Càn Khôn Bất Dịch) · Hậu Thiên Vi Dụng (6 Tử Biến Thông)**!
 - **Giải Mã Cuộc Tranh Luận Ngàn Năm: Địa Bàn «Chính Tý Ngọ» Đối Thiên Bàn «Nhâm Tý Bính Ngọ»:**

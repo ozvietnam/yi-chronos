@@ -224,7 +224,7 @@ def test_w29_wuxingjingji_and_lingcheng_domain_markers() -> None:
         "Ma Trá Hình",
         "Cấn Bính · Đoài Đinh · Tốn Tân",
         "Bảo Kính Xuyên Sơn 72 Long",
-        "Sái Tây Sơn Bình Phân 60 Long",
+        "Thái Tây Sơn Bình Phân 60 Long",
         "Song Kim Sát",
         "Chính Tý Ngọ",
         "Nhâm Tý Bính Ngọ",
