@@ -18,16 +18,16 @@ BOOK_ID = "ha-lac-thai-tram-hong-pham-hoang-cuc-pd"
 REL_PDF = "data/published/hong-pham-hoang-cuc-noi-thien-v1.0.pdf"
 
 CSS = """
-@page { size: A4; margin: 1.18cm 1.06cm 1.32cm 1.06cm;
+@page { size: A4; margin: 1.2cm 1.08cm 1.34cm 1.08cm;
   @bottom-center { content: counter(page); font-family: "Be Vietnam Pro", sans-serif; color:#9a7b3a; font-size:8.2pt; } }
 @page :first { @bottom-center { content: ""; } }
 html, body { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
 body { font-family: "Be Vietnam Pro", "PingFang SC", "Plangothic P1", "Plangothic P2", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
-  color:#2b2b2b; line-height:1.4; font-size:8.2pt; text-align:left; }
-h1 { color:#ba4d00; font-size:13.0pt; border-bottom:2px solid #ba4d00;
-  padding-bottom:.15em; margin:.82em 0 .34em; break-after: avoid; }
-h2 { color:#806000; font-size:10.4pt; border-bottom:1px solid #e6b843;
-  padding-bottom:.09em; margin:.72em 0 .22em; break-after: avoid; }
+  color:#2b2b2b; line-height:1.47; font-size:8.55pt; text-align:left; }
+h1 { color:#ba4d00; font-size:13.2pt; border-bottom:2px solid #ba4d00;
+  padding-bottom:.15em; margin:.86em 0 .34em; break-after: avoid; }
+h2 { color:#806000; font-size:10.6pt; border-bottom:1px solid #e6b843;
+  padding-bottom:.09em; margin:.76em 0 .24em; break-after: avoid; }
 h3 { color:#806000; font-size:9.1pt; margin:.56em 0 .18em; break-after: avoid; }
 blockquote { border-left:3.5px solid #d9a449; background:#fff9e3;
   padding:.38em .66em; margin:.46em 0; color:#5a4a2a; }
@@ -101,12 +101,11 @@ def main() -> int:
         raise RuntimeError(f"Chỉ xuất bản PDF cho sách PUBLIC-DOMAIN: {BOOK_ID}")
 
     title = manifest["title_vi"].replace('"', "'")
-    title_orig = (manifest.get("title_orig") or "洪範皇極內篇").replace('"', "'")
     author = manifest.get("author", "Thái Trầm (Nam Tống)").replace('"', "'")
     cover = (
         "---\n"
         f'title: "{title}"\n'
-        f'subtitle: "{title_orig} (Phạm Vi Công Cộng)"\n'
+        'subtitle: "Khâm Định Tứ Khố Toàn Thư Quyển 805 · Ngũ Quyển · Bát Thập Nhất Số Đồ Toàn (Phạm Vi Công Cộng)"\n'
         f'author: "{author}"\n'
         'date: "12/2026"\n'
         "lang: vi\n"
