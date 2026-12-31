@@ -136,7 +136,7 @@ Sau Thái Ất Cửu Cung, **Càn Tạc Độ Quyển Hạ** đi vào hệ thố
 
 ## Quyển Hạ (Phần 3) · Hệ Lịch 76 Năm Bộ Pháp, Chu Kỳ 291.840 Năm & Long Xà Tam Chính
 
-Chặng giữa **Quyển Hạ** ghi chép phép **Lịch Pháp Tứ Phân Lịch** cực kỳ chuẩn xác về mặt số học cổ đại (*1 năm = 365 + 1/4 ngày*, *1 tháng = 29 + 42/81 hay 499/940 ngày* — Trịnh Huyền đối chiếu luôn với *Càn Tượng Lịch 145/589* của Lưu Hồng đời Đông Hán!):
+Chặng giữa **Quyển Hạ** ghi chép phép **Lịch Pháp Tứ Phân Lịch** cực kỳ chuẩn xác về mặt số học cổ đại (*1 năm = 365 + 1/4 ngày*, *1 tháng = 29 + 43/81 hay 499/940 ngày* — Trịnh Huyền đối chiếu luôn với *Càn Tượng Lịch 145/589* của Lưu Hồng đời Đông Hán!):
 
 - **Thang Lịch 4 Cấp (Chương · Kỷ / Bộ · Bộ Thủ · Nguyên):**
 - **1 Chương = 19 năm** (có **7 tháng nhuận**).
