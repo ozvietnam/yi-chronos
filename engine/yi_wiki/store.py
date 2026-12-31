@@ -474,7 +474,7 @@ def _strip_trailing_engine_clause_linear(text: str) -> str:
 
 
 _CONCEPT_QUYEN_RE = re.compile(r"\bQ\.\s*([1-9]\d?)\b")
-_CONCEPT_PAGE_P_RE = re.compile(r"(^|[\s(])p(\d{1,4})(?=[)\s.,;]|$)")
+_CONCEPT_PAGE_P_RE = re.compile(r"(^|[\s(])p([1-9]\d{0,3}(?:[-–][1-9]\d{0,3})?)(?=[)\s.,;]|$)")
 
 
 def _normalize_public_concept_text(raw: str) -> str:
