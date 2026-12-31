@@ -1,0 +1,120 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { castLucHao, getSkyNow } from "./api.js";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("lib/api.js loiDeHieu formatting", () => {
+  it("chuyển HTTP 429 JSON thô sang câu tiếng Việt thân thiện", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 429,
+        text: async () => '{"ok":false,"error":"rate_limited","retry_after_seconds":12}',
+      })),
+    );
+    await expect(getSkyNow()).rejects.toMatchObject({
+      status: 429,
+      message: expect.stringContaining("thử khá nhiều lần"),
+    });
+    await expect(getSkyNow()).rejects.not.toThrow(/rate_limited|HTTP 429|\{/);
+  });
+
+  it("chuyển HTTP 500 JSON thô sang câu tiếng Việt thân thiện", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 500,
+        text: async () => '{"detail":"Traceback secret"}',
+      })),
+    );
+    await expect(getSkyNow()).rejects.toMatchObject({
+      status: 500,
+      message: expect.stringContaining("Máy chủ đang bận"),
+    });
+    await expect(getSkyNow()).rejects.not.toThrow(/Traceback|HTTP 500|\{/);
+  });
+
+  it("giữ mã lỗi 401 để isAuthError nhận diện và trả câu tiếng Việt", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 401,
+        text: async () => '{"detail":"Authentication required"}',
+      })),
+    );
+    await expect(getSkyNow()).rejects.toMatchObject({
+      status: 401,
+      message: expect.stringContaining("cần tài khoản"),
+    });
+  });
+
+  it("giữ detail tiếng Việt ở 422 và ẩn mảng Pydantic object / HTML non-JSON", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        text: async () => '{"detail":"Ngày giờ sinh không hợp lệ."}',
+      })),
+    );
+    await expect(getSkyNow()).rejects.toMatchObject({
+      status: 422,
+      message: "Ngày giờ sinh không hợp lệ.",
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 422,
+        text: async () => '{"detail":[{"loc":["query","lat"],"msg":"bad"}]}',
+      })),
+    );
+    await expect(getSkyNow()).rejects.not.toThrow(/\[object Object\]|query/);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        status: 502,
+        text: async () => "<html>Bad Gateway</html>",
+      })),
+    );
+    await expect(getSkyNow()).rejects.not.toThrow(/<html>|Bad Gateway/);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        text: async () => "<html>oops</html>",
+      })),
+    );
+    await expect(getSkyNow()).rejects.toThrow("Phản hồi từ máy chủ chưa hợp lệ");
+  });
+
+  it("castLucHao vẫn fallback sang /calculate khi gặp HTTP 404 (không gãy isHttp404)", async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 404,
+        text: async () => '{"detail":"Not Found"}',
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => '{"luc_hao_state":{"ok":true},"calculated_at_utc":"2027-01-01T00:00:00Z"}',
+      });
+    vi.stubGlobal("fetch", mockFetch);
+    const out = await castLucHao({ question_text: "test" });
+    expect(out.luc_hao_state).toEqual({ ok: true });
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(mockFetch.mock.calls[1][0]).toContain("/calculate");
+  });
+});

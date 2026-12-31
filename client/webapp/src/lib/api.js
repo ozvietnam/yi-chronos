@@ -1,4 +1,5 @@
 import { MUI_CHUNG, muiCua } from "./dongHo.js";
+import { loiDeHieu } from "./loiDeHieu.js";
 
 /**
  * VITE_API_BASE = origin backend, KHÔNG thêm /api (path request đã có /api/...).
@@ -93,7 +94,7 @@ export async function probeYiChronosBackend() {
 }
 
 function isHttp404(err) {
-  return err instanceof Error && /HTTP 404\b/.test(err.message);
+  return err?.status === 404 || (err instanceof Error && /HTTP 404\b/.test(err.message));
 }
 
 async function request(path, options = {}) {
@@ -116,13 +117,18 @@ async function request(path, options = {}) {
   }
   const text = await response.text();
   if (!response.ok) {
-    let detail = text;
+    let parsedDetail = null;
     try {
-      detail = JSON.stringify(JSON.parse(text));
+      const body = text ? JSON.parse(text) : null;
+      if (body && typeof body === "object") {
+        parsedDetail = typeof body.detail === "string"
+          ? body.detail
+          : (typeof body.message === "string" ? body.message : null);
+      }
     } catch {
       /* plain text body */
     }
-    const err = new Error(`HTTP ${response.status}: ${detail}`);
+    const err = new Error(loiDeHieu(response.status, parsedDetail));
     err.status = response.status;
     throw err;
   }
@@ -130,7 +136,7 @@ async function request(path, options = {}) {
   try {
     return JSON.parse(text);
   } catch {
-    throw new Error(`Phản hồi không phải JSON: ${text.slice(0, 200)}`);
+    throw new Error("Phản hồi từ máy chủ chưa hợp lệ. Xin thử lại sau ít phút.");
   }
 }
 
@@ -459,10 +465,10 @@ export function lucHaoFailureHint(originalError) {
   const hint = portMismatchSetupHint();
   const base = getApiBaseDisplay();
   const baseLine = hint ? `\n\nĐịa chỉ API: ${base}\n\n${hint}` : "";
-  if (/HTTP 404\b/.test(msg)) {
+  if (originalError?.status === 404 || /HTTP 404\b/.test(msg)) {
     return `${head}\n${msg}\n\nGợi ý (404): Cổng backend đích không có route YI-CHRONOS — thường do process khác đã chiếm cổng (thường :8000) hoặc VITE_API_BASE / VITE_DEV_PROXY_TARGET trỏ nhầm.\nChạy đúng app từ thư mục gốc repo:\n  source .venv/bin/activate && python -m uvicorn api.main:app --host 127.0.0.1 --port 8000${baseLine}`;
   }
-  if (/Phản hồi không phải JSON/i.test(msg) || /not valid JSON/i.test(msg)) {
+  if (/Phản hồi (?:không phải JSON|từ máy chủ chưa hợp lệ)/i.test(msg) || /not valid JSON/i.test(msg)) {
     return `${head}\n${msg}\n\nGợi ý: Phản hồi không phải JSON thường là HTML của app khác trên cùng cổng.${baseLine}`;
   }
   if (/Failed to fetch|Load failed|NetworkError|ECONNREFUSED|Network request failed/i.test(msg)) {
