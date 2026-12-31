@@ -2,31 +2,29 @@
 
 > Bản đồ tiến độ gọn (`<= 80` dòng / `<= 8 KB`). Lịch sử chi tiết lưu tại [roadmap-den-2026-12-28.md](lich-su/roadmap-den-2026-12-28.md).
 
-**Cập nhật:** 2026-12-31 trưa (`origin/main` @ `237e583b4`) · **Live:** `7b3d8acd5` (`/assets/index-COjUBhU8.js`) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` bỏ chạy trùng `push`/`PR` (`#251`).
+**Cập nhật:** 2026-12-31 (`origin/main` @ `d0443401b`) · **Live:** `7b3d8acd5` (`/assets/index-COjUBhU8.js`, đang xếp hàng deploy GHCR mới chứa `#801` P0 bản quyền) · **Tàu Gộp Mode A:** `allow_auto_merge=true`, `ci.yml` chống chạy trùng.
 
 ## 🎯 Bảng Đích Sứ Mệnh 4 Cột
 
-| Cột đích | Trạng thái hiện tại (2026-12-31 trưa) | Đích tiếp theo | Bằng chứng |
+| Cột đích | Trạng thái đo thật (`d0443401b`) | Đích tiếp theo | Bằng chứng |
 | :--- | :--- | :--- | :--- |
-| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`113` thư mục sách** (`114` gồm `by-school/`; `68` manifest `PUBLIC-DOMAIN`) · **`42` PDF** trong `data/published/` (**`26` nhúng Docker**, `19,76 MB`, `#756`) · gồm `10` Nhân Tướng (`#733` *Darwin* `423.898 B`), *Thuyết Văn* (`#739`), *Kinh Truyện* (`#746`), *Thái Ất* (`#763`), *Tham Đồng Khế* (`#760`), *Thái Huyền* (`#762`), *Quan Vật* (`#755`), *Lục Nhâm* (`#754`) | Gộp `#770` (bullet 6 script), `#772` (*Tiềm Hư*), `#773` (*Kinh Thị*); trả nợ `#736` (`Menlo` Bát Tự v7.0), `#743`/`#747` (Bell/Herder), `#754` (*Lục Nhâm* `20/36` & Ngũ Hợp) | `#697`, `#709`, `#724`, `#725`, `#733`, `#739`, `#746`, `#754`, `#755`, `#756`, `#760`, `#762`, `#763` |
-| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `80` tệp (`79` chuyên khảo) · **Bát Tự:** Ch. `17–21` (`#727`, `#750`, `#751`, `#761`, `#765`) · **Nhân Tướng:** `21` báo cáo (`#737`, `#767` Ch. `23` chờ CI) · **Phong Thủy:** gợi ý độ lệch từ (`#757`) · **Ward 2018:** mô phỏng SVG (`#764`) | Đóng `#758` (`Ca 304e`: sạch `64/64` đoạn dev `ngo_tat_to` gồm email/commit nội bộ, bỏ nhãn `(EN)`), nối 10/10 Nhân Tướng (`#759` chờ errata `#743`/`#747`), nâng cấp Bàn duyệt Atoms | `#721`, `#722`, `#727`, `#735`, `#737`, `#740`, `#750`, `#751`, `#753`, `#757`, `#761`, `#764`, `#765` |
-| **3. Live `kinhdich.online`** | **`7b3d8acd5` healthy** (`index-COjUBhU8.js`): `105` sách/`62` PD, `overview` `200`, *Darwin* `423.898 B`, `thiet-ban/stats` sạch `mineru/qwen`, `kao-khac` sạch `ADR-0002`/`(hien)`, `Ca 304b/c` đã lên live | Chờ GHCR mới nhất (`#756` + `#757` + `#761`...) rồi kéo lên VPS; gộp `#768` (`/api/yi-diep-sequence` `HTTP 422`) & `#758` (`Ca 304e`), mời tái kiểm đóng trọn `Ca 304` | `#726`, `#729`, `#735`, `#738`, `#740`, `#752`, `#768` |
-| **4. Kiểm định & Hạ tầng (`317` cổng)** | **`tests/gate_files.txt = 317`**, **`EXPECTED_FILES = 317`** (`#697` `315` → `#709` `316` → `#724` `317`) · `pytest.importorskip("scipy")` sửa sạch `8/8` lỗi collection CI (`#745`, `#752`) · f-string `hoa_giai.py` (`#766`) | Gộp `#723` V5 (Wave 18 → `EXPECTED_FILES = 318`), dọn `lien_cung.py`/`trong_cung.py`/`validate` (`#769`) | `#697`, `#709`, `#724`, `#741`, `#745`, `#752`, `#756`, `#766` |
+| **1. Sách PDF 6/6 (`PUBLIC-DOMAIN`)** | **`115` sách có `content.md` (`72` chuẩn `PUBLIC-DOMAIN`, `43` non-PD)** · **`55` PDF** trong `data/published/` (`36` tệp nhúng Docker qua `25` dòng `COPY`, `#783` đã đổi `v8.0`) · **Bát Tự `v8.0` sạch `Menlo=0`, `/ToUnicode <>=0`, `265→0` ký tự vỡ (`#798`)** · *Lục Nhâm* vá sạch (`#790`), *Bell/Herder* vá sạch (`#782`), *Thanh Nang* (`#808`), *Trạch Kinh* (`#787`), *Linh Kỳ Kinh* (`#789`) | Gộp `#814` (`40/40` PDF tường minh, bỏ glob `nhan-tuong-*.pdf`), `#804` (*Linh Kỳ Kinh* bỏ lặp `1.`), `#809` (*Nghi Long Kinh*), `#810` (vá `test_w14` `#797` + *Hám Long* `#796`); xử lý P1 Pinyin `#815` & `#818` (`v9.0`) | `#782`, `#783`, `#787`, `#789`, `#790`, `#794`, `#798`, `#808` |
+| **2. Wiki Kim Cương & Chuyên khảo** | **Tử Vi:** `79` chuyên khảo (`#803`) · **Bát Tự:** `24` chuyên khảo (`#799` Ch. `23` Tàng Can/Không Vong, `#802` Ch. `24` đang đính chính `#816`) · **Nhân Tướng:** `24` báo cáo (`#785`, `#788`, `#794`, `#800`) · **Bàn duyệt Atoms:** mở mù **`72.364/72.364`** atoms, sạch tím AI (`#781`) | Gộp `#816` (đính chính `46,30%` / `−0,01` điểm % `#802`), `#819` (cập nhật `9.099.894 B` `#803`), `#805` (12/12 Nhân Tướng), `#806` (2D:4D), `#812` (nền Ch. `23` trên UI Bát Tự) | `#781`, `#785`, `#788`, `#793`, `#794`, `#799`, `#800`, `#803` |
+| **3. Bảo mật Bản quyền & Live `kinhdich.online`** | **`#801` đã gộp (`main`):** chặn khách `/list` (`72` PD), `/content` (`43/43` non-PD → `HTTP 403`), `/search` (`0` rò `Sachvui.Com`/`Ngô Tất Tố`/`Vũ Tài Lục`/`Campbell`) · **`#786`** (`Gia đạo 429` + `Escape`/`role="dialog"`) · **`#795`** (`Ca 304f` sạch Markdown search) · **Live:** `robots.txt`/`sitemap.xml`/`/` đều `200` (`~0,20s`) | Gộp `#807` (khóa `passages` `/api/yi-wiki/search` + `9` route đọc `/api/yi-lexicon/restored/*`) & `#811` (khóa `/figures`, `/api/yi-wiki/figures`, `/passages`, `/authors/{id}`) + `#758` (`95→1,5ms`, `Ca 304e`), rồi **deploy live & đo sống khép trọn P0 bản quyền + Ca 304** | `#786`, `#795`, `#801` |
+| **4. Kiểm định & Hạ tầng (`319` cổng)** | **`tests/gate_files.txt = 319`**, **`EXPECTED_FILES = 319`** (`#723` Wave 18 + `#781` Bàn duyệt Atoms) | Kéo xanh lại `origin/main` ngay bằng `#810` (`test_w14` `#797`) và `#819` (`test_dot215` `#803`); tiếp tục chờ tác giả vá `#779/#791/#792` | `#723`, `#781`, `#783` |
 
-## 📚 Kho ấn phẩm & khóa bản quyền
+## 📚 Khoá bản quyền cứng
 
-- **Nhân Tướng `10` PDF A5:** *Ma Y/Thái Thanh*, *Thần Tướng/Thiết Quan Đạo/Hứa Phụ*, *Băng Giám*, *Nhân Luận Đại Thông Phú*, *Cheiro–Galton*, *Ngọc Quản*, *Nguyệt Ba*, *Darwin 1872* (`423.898 B`, `#733`), *Charles Bell 1844* (`#743` — nợ sửa số `Essay` & Ch.4), *Pocket Lavater 1817* (`#747` — nợ sửa quy kết Herder Ch.2–5).
-- **Cổ tịch Đông phương & tổng tập:** `bat-tu-thuc-chung-tong-hop-v6.0`, `trach-nhat-xong-dat-tet-2027-v1.0`, `tu-vi-thuc-chung-tong-hop-v2.0` (`#715`/`#742` — còn nợ dọn `snake_case`), *Thuyết Văn*, *Kinh Truyện Thích Từ*, *Thái Ất Kim Kính*, *Chu Dịch Tham Đồng Khế*, *Thái Huyền Kinh 81 Thủ*, *3 PDF Tinh Mệnh* (`#725`).
-- **Khoá bản quyền cứng:** giữ khóa *Campbell 1931* tới hết `2027-01-01`, giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
+- Giữ khóa *Campbell 1931* tới hết `2027-01-01`, giữ khóa *Cheiro 1959*, cấm dịch *Kim Thuyết*.
+- `43/115` sách non-PD đã khóa cứng phía API (`#801`); đang khóa tiếp tầng `wiki.sqlite3`/`yi-lexicon`/`/figures` (`#807`, `#811`).
 
-## ✅ Các chặng mới gộp (`#724–#766`)
-- [x] **Wave PD & PDF:** Wave 16–17 & 19 (`#697`, `#709`, `#724`), 3 PDF Tinh Mệnh (`#725`), *Darwin* Ch.7 (`#733`), *Thuyết Văn* (`#739`), *Kinh Truyện* (`#746`), *Lục Nhâm* (`#754`), *Quan Vật* (`#755`), *Tham Đồng Khế* (`#760`), *Thái Huyền* (`#762`), vá `#748`/`#749`/`#751` (`#763`), nhúng **`26` PDF Docker** (`#744`, `#756`).
-- [x] **Ca 304b–d & CI:** Liên Hoa di động (`#726`), lọc chú thích PDF `O(n)` + `target_year` + ẩn `str(e)` (`#729`, `#752`), Hà Lạc `paradigm` (`#735`), `429` thân thiện + khử lặp `Cục` + Thiết Bản (`#738`), làm mềm `tinh_duyen` (`#740`), 3 ngưỡng A4 (`#741`), `importorskip("scipy")` (`#745`), Việt hóa Bắc phái Phu Thê (`#753`).
-- [x] **Học thuật & UX:** Chuyên khảo Bát Tự `17–21` (`#727`, `#750`, `#751`, `#761`, `#765`), gợi ý La bàn 24 Sơn (`#757`), mục lục Nhân Tướng (`#737`).
+## ✅ Chặng mới gộp (`#769–#808`)
+- [x] **Vách bản quyền & UX:** `#801` (P0 restored-books), `#786` (`Gia đạo 429` + modal a11y), `#795` (`Ca 304f` snippet), `#775` (`ThanSoPanel 429`), `#781` (Bàn duyệt Atoms `72.364/72.364` + bỏ tím AI), `#793` (nền Khuyết Ngũ Hành `518.400` lá).
+- [x] **PDF & Học thuật:** `#782` (Bell/Herder), `#783` (Docker per-line COPY `v8.0`), `#785` (*Mantegazza 1890*), `#787` (*Trạch Kinh*), `#788` (2D:4D), `#789` (*Linh Kỳ Kinh*), `#790` (*Lục Nhâm* errata), `#794` (*Linh Khu*), `#798` (*Bát Tự v8.0* sạch `Menlo`), `#799` (Ch. `23`), `#800` (đồng bộ 11 Nhân Tướng), `#808` (*Thanh Nang Tự · Áo Ngữ & Tố Thư*).
 
 ## 🟢 0 mục chờ CEO (đã đóng băng toàn bộ ngày 30/12/2026)
 
 ## ⏭️ Việc tiếp theo
-1. Gộp cuốn chiếu nhóm đã `ĐẠT` khi CI xanh: **`#767`**, **`#768`**, **`#769`**, **`#770`**, **`#772`**, **`#723 V5`** (`318`), **`#758 V6`** (`Ca 304e`), và **`#775`** (`ThanSoPanel` `429`).
-2. Chặn gộp tới khi sửa sạch: **`#736`** (bỏ `"Menlo"` & tái xuất Bát Tự v7.0), **`#759`** (bổ sung errata `#743`/`#747`).
-3. Dọn nợ học thuật tồn đọng trên `main`: `#715` (PDF Tử Vi v2.0 `snake_case` + chuyên khảo `58` bullet), `#743` (Bell `Essay` + Ch.4), `#747` (Herder Ch.2–5), `#754` (*Lục Nhâm* `20/36`, Ngũ Hợp & từ sót).
+1. **Gộp ngay khi CI xanh (`12` PR đã `ĐẠT`):** `#807`, `#811`, `#810`, `#819`, `#814`, `#816`, `#804`, `#805`, `#806`, `#809`, `#812` + **`#758`** (`1,52 ms`, chờ kiểm định).
+2. **Deploy live & đo sống `https://kinhdich.online`:** xác nhận `/content` non-PD `403`, `/list` `72` PD, `/search` `0` rò & sạch Markdown, `/api/yi-wiki/search` `passages=[]`, `Bát Tự v8.0` `Menlo=0`, mời tái kiểm khép trọn P0 bản quyền & `Ca 304`.
+3. **Chặn gộp tới khi sửa sạch:** `#779`, `#791`, `#792` (Wave 20–22), `#815` (P1 `/ToUnicode` Pinyin tr.9), `#817`/`#818` (đang kiểm toán).
