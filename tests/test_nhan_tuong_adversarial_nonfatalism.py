@@ -151,12 +151,12 @@ def test_adversarial_t0_cross_ref_matrix_15_states_clean(hanh: str, vn: str):
     assert rep["cross_ref_t0_tnow"]["provided"] is True
 
 
-def test_symmetric_40_book_corpus_totals():
+def test_symmetric_46_book_corpus_totals():
     root = _ROOT / "data" / "restored_books"
     indices = sorted(root.glob("nhan-tuong-*/index_12_tang.json"))
-    assert len(indices) == 40
+    assert len(indices) == 46
     total_monos = 0
     for p in indices:
         data = json.loads(p.read_text(encoding="utf-8"))
         total_monos += len(data.get("monographs") or [])
-    assert total_monos == 293
+    assert total_monos == 329

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiểm thử API mục lục chương của 40 bộ sách cổ Nhân Tướng (20 Đông · 20 Tây)."""
+"""Kiểm thử API mục lục chương của 46 bộ sách cổ Nhân Tướng (23 Đông · 23 Tây)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,7 +8,7 @@ import re
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from api.nhan_tuong_routes import _CURATED_40_BOOKS, router
+from api.nhan_tuong_routes import _CURATED_46_BOOKS, router
 
 _ROOT = Path(__file__).resolve().parents[1]
 _app = FastAPI()
@@ -25,13 +25,13 @@ _SLUR_RE = re.compile(
 )
 
 
-def test_muc_luc_40_sach_khop_dockerignore_va_sach_thuat_ngu():
+def test_muc_luc_46_sach_khop_dockerignore_va_sach_thuat_ngu():
     dockerignore = (_ROOT / ".dockerignore").read_text(encoding="utf-8")
-    assert len(_CURATED_40_BOOKS) == 40
-    assert sum(1 for _, trad, _ in _CURATED_40_BOOKS if trad == "dong") == 20
-    assert sum(1 for _, trad, _ in _CURATED_40_BOOKS if trad == "tay") == 20
+    assert len(_CURATED_46_BOOKS) == 46
+    assert sum(1 for _, trad, _ in _CURATED_46_BOOKS if trad == "dong") == 23
+    assert sum(1 for _, trad, _ in _CURATED_46_BOOKS if trad == "tay") == 23
     assert "nhan-tuong-*/index_12_tang.json" not in dockerignore
-    for bid, _, _ in _CURATED_40_BOOKS:
+    for bid, _, _ in _CURATED_46_BOOKS:
         assert f"!data/restored_books/{bid}/index_12_tang.json" in dockerignore
 
     resp = _client.get("/api/nhan-tuong/muc-luc-14-sach")
@@ -39,10 +39,10 @@ def test_muc_luc_40_sach_khop_dockerignore_va_sach_thuat_ngu():
     assert resp.headers.get("x-content-type-options") == "nosniff"
     assert "max-age=300" in resp.headers.get("cache-control", "")
     body = resp.json()
-    assert body["total_books"] == 40
-    assert body["dong_books"] == 20
-    assert body["tay_books"] == 20
-    assert body["total_chapters_all"] == 293
+    assert body["total_books"] == 46
+    assert body["dong_books"] == 23
+    assert body["tay_books"] == 23
+    assert body["total_chapters_all"] == 329
     assert body["filtered_chapters"] == body["total_chapters_all"]
 
     for ch in body["chapters"]:
@@ -54,7 +54,7 @@ def test_muc_luc_40_sach_khop_dockerignore_va_sach_thuat_ngu():
         assert not re.search(r"_[A-Za-z][^_]+_", ch["source_quote_zh"])
 
 
-def test_muc_luc_40_sach_loc_dong_tay_va_tu_khoa():
+def test_muc_luc_46_sach_loc_dong_tay_va_tu_khoa():
     dong = _client.get("/api/nhan-tuong/muc-luc-14-sach?tradition=dong").json()
     assert all(ch["tradition"] == "dong" for ch in dong["chapters"])
     assert dong["filtered_chapters"] > 50

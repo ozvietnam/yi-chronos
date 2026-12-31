@@ -1,4 +1,4 @@
-// Danh mục tường minh 40 ấn phẩm PDF cổ điển công cộng (20 Á Đông · 20 Phương Tây).
+// Danh mục tường minh 46 ấn phẩm PDF cổ điển công cộng (23 Á Đông · 23 Phương Tây).
 export const PDF_CATALOG = [
   {
     "id": "nhan-tuong-linh-khu-ngu-sac-pd",
@@ -239,5 +239,41 @@ export const PDF_CATALOG = [
     "tradition": "tay",
     "title": "Hippocrates · Khí Sắc (1849)",
     "sub": "8 tr A5 · Mùa, đường nền cá nhân, giấc ngủ & hơi thở êm"
+  },
+  {
+    "id": "nhan-tuong-le-ky-khuc-le-pd",
+    "tradition": "dong",
+    "title": "Lễ Ký · Khúc Lễ Thượng",
+    "sub": "8 tr A5 · Đứng ngồi vững, ánh mắt dịu & giữ trọn lời hứa"
+  },
+  {
+    "id": "nhan-tuong-montaigne-1877-pd",
+    "tradition": "tay",
+    "title": "Montaigne · Diện Mạo (1877)",
+    "sub": "8 tr A5 · Chống định kiến vết da, nét giản dị & tự rèn"
+  },
+  {
+    "id": "nhan-tuong-luan-ngu-huong-dang-pd",
+    "tradition": "dong",
+    "title": "Luận Ngữ · Hương Đảng",
+    "sub": "8 tr A5 · Đổi nhịp nói theo bối cảnh, ngồi ngay & ngủ êm"
+  },
+  {
+    "id": "nhan-tuong-bacon-1909-pd",
+    "tradition": "tay",
+    "title": "Francis Bacon · Hài Hòa (1909)",
+    "sub": "8 tr A5 · Tổng thể hơn nét lẻ, cử động & thói quen bền"
+  },
+  {
+    "id": "nhan-tuong-mengzi-tan-tam-pd",
+    "tradition": "dong",
+    "title": "Mạnh Tử · Tận Tâm Thượng",
+    "sub": "8 tr A5 · Dưỡng tâm tỏa diện mạo, cư di khí & sáng sớm"
+  },
+  {
+    "id": "nhan-tuong-marcus-aurelius-1876-pd",
+    "tradition": "tay",
+    "title": "Marcus Aurelius (1876)",
+    "sub": "8 tr A5 · Nếp nghĩ nhuộm thần thái & chỉnh tâm trước mặt"
   }
 ];
