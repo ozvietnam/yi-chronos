@@ -390,6 +390,10 @@ it("hiển thị nút Thêm vào lịch (.ics) và không còn dấu sao markdow
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,33%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("23,45%");
   expect(host.querySelector('[data-test="hy-tai-hac-base-rate"]')?.textContent).toContain("theo dị bản Lịch Vạn Sự");
+  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("1901–2050");
+  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("8,67%");
+  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("51,33%");
+  expect(host.querySelector('[data-test="tet-150y-base-rate"]')?.textContent).toContain("2024–2031");
 
   host.querySelector(".pt-btn-tet-pv").click();
   await flush();
