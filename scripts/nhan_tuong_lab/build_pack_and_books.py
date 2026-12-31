@@ -748,7 +748,7 @@ def build_rule_cards() -> list[dict[str, Any]]:
             {"op": "EQ", "field": "hanh_vi_nhat_quan", "value": True},
             "Tâm Tướng Thiên cảnh báo: khuôn mặt ít lộ cảm xúc (FACS trung tính) có thể che hai động cơ ngược nhau nên không suy đạo đức từ ảnh.",
             "Khi hành vi thực tế nhất quán trước sau, sự điềm tĩnh mới được hiểu là độ chín nội tâm (Hình < Khí < Thần < Tâm).",
-            "Ngăn bẫy 'đọc tâm qua microexpression' không có kiểm chứng.",
+            "Ngăn bẫy 'đọc tâm qua biểu cảm thoáng qua' không có kiểm chứng.",
             ("chua-biet-hanh-vi", "Chỉ có biểu cảm tĩnh", {"school_active": True, "hanh_vi_nhat_quan": False}),
             ("hanh-vi-nhat-quan", "Hành vi nhất quán", {"school_active": True, "hanh_vi_nhat_quan": True}),
         ),
