@@ -34,7 +34,7 @@ _INTRO_MD = """## Về ấn bản Tổng tập v1.0
 | Chuyên đề | Số đo thực chứng tiêu biểu | Ý nghĩa cho người đọc |
 | --- | --- | --- |
 | **1. Bất đồng Pytago vs Chaldean** | **`108 / 120` (`90,00%`)** tên cho *Số Sứ Mệnh* khác nhau | Hai hệ ra kết quả khác nhau `9/10` lần — phải ghi rõ trường phái khi đọc. |
-| **2. Chống ảo giác Barnum (Jaccard)** | 9 nguyên mẫu **`1..9`**: **`mean = 0,1357`**; `role_matched`: **`0,2768`** (`< 0,45` đạt) | Nội dung phân biệt rõ từng con số; tách riêng phần trùng lặp tự nhiên của tập số. |
+| **2. Chống ảo giác Barnum (Jaccard)** | 9 nguyên mẫu **`1..9`**: **`mean = 0,1357`**; theo từng vai trò (13 mục): **`0,2762`** (`< 0,45` đạt) | Nội dung phân biệt rõ từng con số; tách riêng phần trùng lặp tự nhiên của tập số. |
 | **3. Số chủ `11/22/33` & nghịch lý `33`** | **`7.320 / 73.049` (`10,02%`)** ngày có số chủ; cộng gộp thô **`0`** ngày `33`, lệch **`11,30%`** | Trung bình `1` trong `10` ngày sinh mang số chủ; bắt buộc nêu rõ cách cộng. |
 | **4. Ma trận tương hợp `81⁴` & số `4`** | TB **`71,20 / 100`** (`88,51%` từ *Cần quan sát* trở lên); số `4/22` chỉ **`62,96%`** (`−11,11` điểm %) | Mức `~70–74` là mặt bằng thống kê thông thường, không phải “hợp hiếm”. |
 | **5. Định lý `P3 ≠ 33` & tam giác `C3`** | **`0 / 1.320`** bộ `(m, d, y)` sinh `P3 = 33`; `C3 = 1` gấp **`40,37×`** số `8` (lý thuyết `48,00×`) | `30,77%` gặp số chủ ở Đỉnh Vận; `35,44%` gặp Thử Thách `0` ít nhất 1 lần. |
@@ -141,11 +141,65 @@ def _clean_reader_pass(md: str) -> str:
         ln = ln.replace("dân số", "ngày lịch (1900–2099)")
         ln = ln.replace("gần 1/4 ngày lịch (1900–2099)", "gần 1/4 mẫu ngày kiểm")
         ln = ln.replace("(`ADR-0002`)", "(chuẩn kiểm định)")
+        ln = ln.replace("vết tính `steps` minh bạch", "vết tính minh bạch")
+        ln = ln.replace("rút gọn `describe_compact()`", "chuyển sang chế độ mô tả gọn")
+        ln = ln.replace(" (`varied_names`)", "")
         ln = ln.replace("`warning_gt_0_65 = true`", "cảnh báo độ trùng cao")
         ln = ln.replace("`role_matched_warning_gt_0_65 = false`", "đạt ngưỡng phân biệt")
         ln = ln.replace("`describe_compact()`", "chế độ mô tả gọn")
         ln = ln.replace("`describe_compact`", "chế độ mô tả gọn")
         ln = ln.replace("xoá từ `\"predict\"` ở `cycles_hint`", "lược bỏ từ ngữ tiên tri cứng ở gợi ý chu kỳ")
+        # Chuyển mã trường nội bộ sang tiếng Việt gọn cho độc giả
+        for _src_tok, _dst_tok in (
+            ("Zero-PII", "ẩn danh"),
+            ("`single_number_1_to_9_jaccard`", "độ tương đồng từng cặp số đơn 1–9"),
+            ("`sample_core_value_set_jaccard`", "độ trùng tập 6 số cốt lõi trên mẫu"),
+            ("`string_values_only`", "chỉ xét chuỗi văn bản"),
+            ("`varied_names`", "9 tên khác nhau"),
+            ("`role_matched`", "ghép đúng cùng vai trò"),
+            ("`system_label_vi`", "nhãn tên trường phái tiếng Việt"),
+            ("`thuong_gap`", "thường gặp"),
+            ("`master_note`", "ghi chú số chủ"),
+            ("`name_vi`", "tên tiếng Việt"),
+            ("`reading` JSON", "bản đọc kết quả"),
+            ("`plain_summary`", "tóm tắt chung"),
+            ("`personal_year`", "năm cá nhân"),
+            ("`attitude`", "số thái độ"),
+            ("`core.birthday`", "ngày sinh cốt lõi"),
+            ("`core.life_path`", "đường đời"),
+            ("`core.expression`", "sứ mệnh"),
+            ("`core.maturity`", "trưởng thành"),
+            ("`core.soul_urge`", "nội tâm"),
+            ("`core.personality`", "tính cách bên ngoài"),
+            ("`hidden_passion`", "đam mê ẩn"),
+            ("`karmic_debts`", "nợ nghiệp"),
+            ("`karmic_lessons`", "bài học kèm"),
+            ("`bridges`", "số cầu nối"),
+            ("core.birthday", "ngày sinh cốt lõi"),
+            ("core.life_path", "đường đời"),
+            ("core.expression", "sứ mệnh"),
+            ("core.maturity", "trưởng thành"),
+            ("core.soul_urge", "nội tâm"),
+            ("core.personality", "tính cách bên ngoài"),
+            ("personal_year", "năm cá nhân"),
+            ("plain_summary", "tóm tắt chung"),
+            ("hidden_passion", "đam mê ẩn"),
+            ("karmic_debts", "nợ nghiệp"),
+            ("karmic_lessons", "bài học kèm"),
+            ("role_matched", "ghép đúng cùng vai trò"),
+            ("system_label_vi", "nhãn tên trường phái tiếng Việt"),
+            ("varied_names", "9 tên khác nhau"),
+            ("string_values_only", "chỉ xét chuỗi văn bản"),
+            ("master_note", "ghi chú số chủ"),
+            ("name_vi", "tên tiếng Việt"),
+            ("thuong_gap", "thường gặp"),
+            ("`attitude ", "`số thái độ "),
+            ("`bridges ", "`số cầu nối "),
+            ("`system`", "trường hệ phái"),
+            ("`bullets`", "các gạch đầu dòng"),
+            ("`steps`", "các bước tính"),
+        ):
+            ln = ln.replace(_src_tok, _dst_tok)
         ln = re.sub(r"`?so-lieu-[a-z0-9_-]+\.json`?", "bộ số liệu thực nghiệm", ln)
         ln = re.sub(r"\bADR-\d+\b", "quy ước học thuật", ln)
         ln = re.sub(r"\b([a-z0-9_-]+)\.(?:py|json|sqlite3)\b", r"\1", ln)
