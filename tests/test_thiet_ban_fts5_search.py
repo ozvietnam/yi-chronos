@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import unicodedata
 from pathlib import Path
 from unittest.mock import patch
 
@@ -32,18 +33,18 @@ def _seed_db(db_path: Path) -> None:
         )
         conn.execute(
             """CREATE VIRTUAL TABLE tabular_verses_fts
-               USING fts5(vi, content='tabular_verses', content_rowid='verse_id')"""
+               USING fts5(zh, vi, content='tabular_verses', content_rowid='verse_id', tokenize='unicode61')"""
         )
         rows = [
             (1, verses.CORPUS, 1001, "子集", "乾坤定位", "Trời đất định vị bình an", "", "vi-tri-2", 1),
-            (2, verses.CORPUS, 1002, "子集", "100%_龍", "Phụ tử hòa thuận", "", "vi-tri-2", 2),
+            (2, verses.CORPUS, 1002, "子集", r"100%_\龍", "Phụ tử hòa thuận", "", "vi-tri-2", 2),
         ]
         conn.executemany(
             "INSERT INTO tabular_verses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             rows,
         )
-        conn.execute("INSERT INTO tabular_verses_fts(rowid, vi) VALUES (1, 'Trời đất định vị bình an')")
-        conn.execute("INSERT INTO tabular_verses_fts(rowid, vi) VALUES (2, 'Phụ tử hòa thuận')")
+        conn.execute("INSERT INTO tabular_verses_fts(rowid, zh, vi) VALUES (1, '乾坤定位', 'Trời đất định vị bình an')")
+        conn.execute("INSERT INTO tabular_verses_fts(rowid, zh, vi) VALUES (2, '100%_\\龍', 'Phụ tử hòa thuận')")
         conn.commit()
     finally:
         conn.close()
@@ -61,16 +62,27 @@ def test_search_handles_fts5_operators_punctuation_and_like_wildcards(tmp_path: 
             assert res.status_code == 200, f"q={bad_q!r} -> {res.status_code}"
             assert res.json()["status"] == "ok"
 
+        for empty_q in ('""', "()", "!!!"):
+            res = client.get("/api/thiet-ban/search", params={"q": empty_q})
+            assert res.status_code == 200
+            assert res.json()["mode"] == "empty"
+            assert res.json()["results"] == []
+
         ok_vi = client.get("/api/thiet-ban/search", params={"q": "bình an"})
         assert ok_vi.status_code == 200
         assert [r["seq_no"] for r in ok_vi.json()["results"]] == [1001]
+
+        # NFD Vietnamese (macOS/Safari decomposed accents) must match identically
+        nfd_vi = client.get("/api/thiet-ban/search", params={"q": unicodedata.normalize("NFD", "định vị bình an")})
+        assert nfd_vi.status_code == 200
+        assert [r["seq_no"] for r in nfd_vi.json()["results"]] == [1001]
 
         ok_cjk = client.get("/api/thiet-ban/search", params={"q": "龍"})
         assert ok_cjk.status_code == 200
         assert [r["seq_no"] for r in ok_cjk.json()["results"]] == [1002]
 
-        # LIKE wildcard must be escaped (should not match 1001)
-        esc_cjk = client.get("/api/thiet-ban/search", params={"q": "%_龍"})
+        # LIKE wildcards (%, _, \) must be escaped literally
+        esc_cjk = client.get("/api/thiet-ban/search", params={"q": r"%_\龍"})
         assert esc_cjk.status_code == 200
         assert [r["seq_no"] for r in esc_cjk.json()["results"]] == [1002]
 

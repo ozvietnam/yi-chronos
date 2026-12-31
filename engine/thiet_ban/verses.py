@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import unicodedata
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -24,8 +25,9 @@ def _conn() -> sqlite3.Connection:
 
 
 def _fts_literal_query(raw: str) -> str:
-    """Quote every whitespace token as an FTS5 literal phrase to prevent syntax errors."""
-    tokens = [tok.replace('"', '""') for tok in re.findall(r"\w+", raw, flags=re.UNICODE)]
+    """Normalize NFC then quote each Unicode word token as an FTS5 phrase literal."""
+    normalized = unicodedata.normalize("NFC", raw)
+    tokens = re.findall(r"\w+", normalized, flags=re.UNICODE)
     return " ".join(f'"{tok}"' for tok in tokens if tok)
 
 
@@ -85,7 +87,7 @@ def get_range(start: int, end: int, limit: int = 50) -> list[dict]:
 def search(q: str, limit: int = 20) -> dict:
     """Tìm điều văn: chữ Hán → LIKE trên zh (FTS5 unicode61 không tách CJK);
     tiếng Việt → FTS trên vi (bọc từng từ trong ngoặc kép chống lỗi cú pháp FTS5)."""
-    q = (q or "").strip()
+    q = unicodedata.normalize("NFC", (q or "").strip())
     if not q:
         return {"query": q, "mode": "empty", "results": []}
     is_cjk = bool(RE_CJK.search(q))
