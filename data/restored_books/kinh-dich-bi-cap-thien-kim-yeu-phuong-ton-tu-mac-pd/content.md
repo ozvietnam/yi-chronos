@@ -4,9 +4,9 @@
 Bị Cấp Thiên Kim Yếu Phương là **bộ đại bách khoa phương tễ, đạo y đức, dưỡng sinh và châm cứu lớn nhất của thời Đường**, do danh y đất *Hoa Nguyên* **Tôn Tư Mạc** biên soạn và sau này được các học giả triều Tống (*Lâm Ức, Cao Bảo Hành cùng cộng sự*) hiệu đính. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ 5, Y gia loại (*bản Văn Uyên Các*), *Đề yếu* **tháng 2 âm lịch năm Càn Long thứ 48 (1783)**, gồm **99 tệp số hóa toàn bích** (*6 tệp tiền văn gồm Đề yếu, Phàm lệ, Bản tự, Tự, Hậu tự, Mục lục và trọn đủ 93 quyển chính văn từ Q.1 đến Q.93*), đạt **427.653 chữ Hán thuộc dải chuẩn (kể cả chữ Hán mở rộng)** (**37.867 dòng** theo bộ lọc đồng nhất trên cả 99 tệp: bỏ ký tự khoảng trắng ẩn, số trang, mũi tên điều hướng, ký hiệu chỉnh sửa, thông báo bản quyền cuối trang và tiêu đề đầu có tên sách trong 12 dòng đầu; giữ dòng *Khâm Định Tứ Khố Toàn Thư* và tên quyển cuối tệp).
 
 ## Điểm đặc biệt của bản Tứ Khố Toàn Thư (93 quyển!)
-- **Lý do có tới 93 quyển thay vì 30 quyển:** Theo *Đề yếu d.23–34*, bản gốc *Thiên Kim Yếu Phương* và *Thiên Kim Dực Phương* mỗi bộ chỉ có **30 quyển**, cộng **2 quyển cấm** thành **62 quyển**. Bản *Tứ Khố* này tăng thêm **31 quyển** (thành **93 quyển**), tức là **đã gộp cả hai bộ Yếu Phương và Dực Phương rồi chia nhỏ lại quyển** — điều lý giải trực tiếp vì sao trên *kho văn bản cổ trực tuyến* không tách riêng *Thiên Kim Dực Phương* bản Tứ Khố!
+- **Lý do có tới 93 quyển thay vì 30 quyển:** Theo *Đề yếu d.23–28*, bản gốc *Thiên Kim Yếu Phương* và *Thiên Kim Dực Phương* mỗi bộ chỉ có **30 quyển**, cộng **2 quyển cấm** thành **62 quyển**. Bản *Tứ Khố* này tăng thêm **31 quyển** (thành **93 quyển**), tức là **đã gộp cả hai bộ Yếu Phương và Dực Phương rồi chia nhỏ lại quyển** — điều lý giải trực tiếp vì sao trên *kho văn bản cổ trực tuyến* không tách riêng *Thiên Kim Dực Phương* bản Tứ Khố!
 - **Lời răn y đức vượt thời đại:** Khởi đầu *Q.1* bằng hai thiên bất hủ *Đại y tập nghiệp* và *Đại y tinh thành*, đòi hỏi người làm thuốc vừa tinh thông kinh phương, dịch lý, thiên văn, vừa giữ tâm *đại từ trắc ẩn*.
-- **Vận dụng Thẩm sát bệnh cơ toàn diện:** *Q.1 d.17–21* cảnh báo rõ bệnh có *trong giống ngoài khác* và *trong khác ngoài giống*, buộc người thầy thuốc phải chẩn mạch xét khí huyết thông tắc chứ không đoán vội bằng mắt tai.
+- **Vận dụng Thẩm sát bệnh cơ toàn diện:** *Q.1 d.17–21* dẫn lời *Trương Trạm* cảnh báo rõ bệnh có *trong giống ngoài khác* và *trong khác ngoài giống*, buộc người thầy thuốc phải chẩn mạch xét khí huyết thông tắc chứ không đoán vội bằng mắt tai.
 
 ---
 
@@ -15,7 +15,7 @@ Bị Cấp Thiên Kim Yếu Phương là **bộ đại bách khoa phương tễ,
 Ngay phần mở đầu *Đề yếu*, các học giả *Càn Long* dùng lịch pháp can chi để **bác bỏ sai sót niên đại trong Đường Thư**:
 
 - **Ghi chép mâu thuẫn giữa hai nguồn cổ:**
-- *Đường Thư — Ẩn dật truyện* chép *Tôn Tư Mạc* từ thuở nhỏ đã được *Độc Tín* thời *Bắc Chu* gọi là thánh đồng, suy ra ông sinh từ thời *Bắc Chu*.
+- *Đường Thư — Ẩn dật truyện* chép *Tôn Tư Mạc* từ thuở nhỏ đã được *Độc Tín* (*tức Độc Cô Tín, bản Tứ Khố tỉnh lược chữ Cô*) thời *Bắc Chu* gọi là thánh đồng, suy ra ông sinh từ thời *Bắc Chu*.
 - *Lư Chiếu Lân* (*học trò trực tiếp của Tôn Tư Mạc*) viết trong bài *Bệnh lê thụ phú tự* rằng năm *Quý Dậu* gặp thầy ở *Trường An*, thầy tự nói sinh năm *Khai Hoàng Tân Dậu*, năm ấy *92 tuổi*.
 - **Phép tính kiểm chứng niên biểu của Đề yếu (d.10–19):**
 - *Tùy Thư* ghi niên hiệu *Khai Hoàng* chỉ kéo dài đúng **20 năm** (hết năm *Canh Thân*, sang năm *Tân Dậu* đã đổi sang *Nhân Thọ*!).
@@ -32,7 +32,7 @@ Một trong những đoạn giá trị nhất cho người đọc hiện đại 
 
 - **Quy đổi cân lượng cổ kim rõ ràng:** *Phàm lệ* nhắc *Ngô* có cân kép và cân đơn, *Tùy* có thăng lớn và thăng nhỏ, nhưng *Đào Ẩn Cư* khi soạn *Bản thảo tự lục* đã thống nhất dùng phép *lũy thử* (*đo bằng hạt kê*) theo cân cũ *Thần Nông* — và *Tôn Tư Mạc* theo đúng chuẩn ấy.
 - **Công thức quy đổi của bản hiệu đính:** *Lấy 3 lượng cổ bằng 1 lượng nay, 3 thăng cổ bằng 1 thăng nay* (*Phàm lệ d.12–15*). Đoạn này bác thẳng ý kiến sai lầm rằng người cổ to xác hơn người nay nên uống thuốc nặng gấp ba!
-- *Phân biệt phép sắc thuốc (Thang) với phép tán bột (Tán):* *Phàm lệ d.17–18* nêu rõ phương cổ trị bệnh phần lớn dùng *phép sắc thang*, trăm nghìn phương chưa có một dùng bột tán — nhắc người đời sau đừng lẫn cách chế.
+- **Phân biệt phép sắc thuốc (Thang) với phép tán bột (Tán):** *Phàm lệ d.17–18* nêu rõ phương cổ trị bệnh phần lớn dùng *phép sắc thang*, trăm nghìn phương chưa có một dùng bột tán — nhắc người đời sau đừng lẫn cách chế.
 - **Dấu ấn hiệu đính nhà Tống:** Cả **93 quyển chính văn** đều mở đầu bằng dòng đề danh **Tống Lâm Ức đẳng hiệu chính** (*93 quyển khớp đều tên hiệu đính*), lưu giữ trung thực truyền thống hiệu kham thời *Tống Nhân Tông*.
 
 ---
@@ -57,12 +57,12 @@ Quét trực tiếp trên **93 quyển chính văn** (*421.775 chữ Hán sạch
 - *Thiếu tiểu / Anh nhu / Tiểu nhi* (nhi khoa): **469 lượt**.
 - *Phụ nhân* (phụ khoa): **213 lượt**.
 - *Thương hàn*: **198 lượt** (*đặc biệt dày ở Q.29–35!*).
-- *Trúng phong*: **142 lượt**; *Bị cấp* (cấp cứu): **112 lượt**.
+- *Trúng phong*: **142 lượt**; *Bị cấp* (cấp cứu): **19 lượt trong chính văn** (*cộng 93 dòng tên quyển cuối tệp là 112*).
 - *Châm cứu*: **77 lượt**; *Tiêu khát*: **54 lượt**; *Cước khí*: **44 lượt**; *Phục thạch / Ngũ thạch*: **41 lượt**; *Hồ ma* (vừng đen dưỡng sinh): **25 lượt**.
-- *Đinh thũng*: **18 lượt**; *Dưỡng sinh*: **16 lượt**; *Giải độc*: **11 lượt**; *Thực trị*: **9 lượt**; *Trĩ lậu*: **8 lượt**; *Đạo dẫn*: **7 lượt**.
+- *Đinh thũng*: **18 lượt**; *Dưỡng sinh*: **16 lượt** (*riêng cụm Dưỡng tính trong tiêu đề Q.81–83 là 25 lượt, gộp cả hai là 41*); *Giải độc*: **11 lượt**; *Thực trị*: **9 lượt**; *Trĩ lậu*: **8 lượt**; *Đạo dẫn*: **8 lượt** (*gồm 1 lượt dị tự chữ Đạo*).
 - **Nhóm kinh điển và danh y được dẫn chứng:**
-- *Thiên kim*: **257 lượt**; *Trửu hậu* (*sách Cát Hồng*): **117 lượt**; *Hoàng Đế*: **80 lượt**; *Giáp ất kinh*: **75 lượt**; *Trương Trọng Cảnh*: **45 lượt**; *Biển Thước*: **42 lượt**.
-- *Tập nghiệm*: **30 lượt**; *Thâm Sư*: **30 lượt**; *Tiểu phẩm*: **28 lượt**; *Tố vấn*: **18 lượt**; *Minh đường*: **11 lượt**; *Hoa Đà*: **10 lượt**; *San phồn*: **10 lượt**; *Thương công*: **4 lượt**; *Linh khu*: **4 lượt**; *Thần Nông*: **4 lượt**; *Vương Thúc Hòa*: **3 lượt**; *Phạm Uông*: **3 lượt**; *Nội kinh*: **2 lượt**.
+- *Thiên kim*: **164 lượt trong chính văn** (*đã tách 93 dòng tên quyển cuối tệp; cộng đủ là 257*); *Trửu hậu* (*sách Cát Hồng*): **117 lượt**; *Hoàng Đế*: **80 lượt**; *Giáp ất kinh*: **66 lượt trích sách** (*đã loại 9 lượt thiên can, ngày giờ và hành mộc trong tổng 75 chuỗi Giáp Ất*); *Trương Trọng Cảnh*: **45 lượt**; *Biển Thước*: **42 lượt**.
+- *Tập nghiệm*: **30 lượt**; *Thâm Sư*: **30 lượt**; *Tiểu phẩm*: **28 lượt**; *Tố vấn*: **18 lượt**; *Minh đường*: **11 lượt** (*gồm cả thuật ngữ giải phẫu diện mạo*); *Hoa Đà*: **10 lượt**; *San phồn*: **10 lượt**; *Thương công*: **4 lượt**; *Linh khu*: **4 lượt**; *Thần Nông*: **4 lượt**; *Vương Thúc Hòa*: **3 lượt**; *Phạm Uông*: **3 lượt**; *Nội kinh*: **0 lượt trích đích danh kinh sách** (*2 chuỗi trùng mặt chữ trong chính văn là nhầm chữ Nội điển Phật gia và ghép âm tại nội + kinh mạch*).
 - **Dấu mốc lịch sử huyệt A thị (3 lượt):** Xuất hiện nguyên văn ngay trong bộ *Thiên Kim*, định nghĩa kinh điển phép lấy điểm ấn đau làm huyệt cứu châm hiệu nghiệm.
 
 ---
@@ -145,7 +145,7 @@ Khác với nhiều phương thư chỉ liệt kê đơn thuốc uống, 15 quy�
 | Nguồn dẫn chứng | Số lượt | Đặc trưng lịch sử y học |
 | --- | ---: | --- |
 | *Trửu hậu phương* | 117 | Phương cấp cứu giản tiện thời Tấn |
-| *Giáp ất kinh* | 75 | Nền kinh huyệt châm cứu Hán — Ngụy |
+| *Giáp ất kinh* | 66 | Nền kinh huyệt châm cứu Hán — Ngụy |
 | *Trương Trọng Cảnh* | 45 | Gốc thương hàn và tạp bệnh kinh điển |
 | *Biển Thước* | 42 | Mạch học và nguyên lý trị bệnh sớm |
 | *Tập nghiệm / Thâm Sư / Tiểu phẩm* | 88 | Ba bộ phương Lục triều bảo tồn qua Thiên Kim |

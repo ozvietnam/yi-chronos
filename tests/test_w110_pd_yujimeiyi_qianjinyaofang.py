@@ -172,10 +172,10 @@ def test_w110_pd_yujimeiyi_and_qianjinyaofang() -> None:
 def test_w110_domain_accuracy_and_scholarly_notes() -> None:
     yj = (_ROOT / "data" / "restored_books" / "kinh-dich-ngoc-co-vi-nghia-luu-thuan-pd" / "content.md").read_text(encoding="utf-8")
     yj_m = (_ROOT / "data" / "restored_books" / "kinh-dich-ngoc-co-vi-nghia-luu-thuan-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("Từ Dụng Thành", "Lưu Thuần", "267.521", "18.008", "136", "Dương Sĩ Kỳ", "212", "183", "137"):
+    for req in ("Từ Dụng Thành", "Lưu Thuần", "267.521", "18.008", "136", "Dương Sĩ Kỳ", "212", "182", "137", "68", "46"):
         assert req in yj, req
     qj = (_ROOT / "data" / "restored_books" / "kinh-dich-bi-cap-thien-kim-yeu-phuong-ton-tu-mac-pd" / "content.md").read_text(encoding="utf-8")
     qj_m = (_ROOT / "data" / "restored_books" / "kinh-dich-bi-cap-thien-kim-yeu-phuong-ton-tu-mac-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("Tôn Tư Mạc", "427.653", "37.867", "93 quyển", "1.294", "469", "213", "A thị", "102 tuổi"):
+    for req in ("Tôn Tư Mạc", "427.653", "37.867", "93 quyển", "1.294", "469", "213", "A thị", "102 tuổi", "164", "66"):
         assert req in qj, req
     assert "Từ Dụng Thành" in yj_m and "Tôn Tư Mạc" in qj_m
