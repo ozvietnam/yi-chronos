@@ -9,6 +9,7 @@
  */
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../stores/userDataStore.js";
+import { muiCua } from "../lib/dongHo.js";
 
 const tuviChart = ref(null);     // TVĐS chính thống
 const cdkChart = ref(null);      // Chiếu Đởm Kinh
@@ -44,7 +45,9 @@ async function loadCharts() {
     const gender = genderText.includes('nữ') || genderText.includes('nu') ? 'nữ' : 'nam';
     // Resolve birth_datetime_local if person uses key (lookup from activePerson which has it cached)
     const birth = person.birth_datetime_local;
-    const timezone = person.timezone || 'Asia/Ho_Chi_Minh';
+    const timezone = (person.timezone && person.timezone !== 'Asia/Ho_Chi_Minh')
+      ? person.timezone
+      : muiCua(birth);
     // TVĐS cast: only accept birth_datetime_local direct (no person_key)
     const tuviPayload = { birth_datetime_local: birth, timezone, gender };
     // CDK cast + eval: accept person_key OR birth
