@@ -224,18 +224,23 @@ def get_wiki_12_tang_monograph(slug: str, response: Response) -> dict[str, Any]:
 
 @router.get("/adr0002/polyphonic")
 def get_wiki_12_tang_adr0002_polyphonic(
+    response: Response,
     school: str = Query(default="", max_length=40),
     only_divergent: bool = False,
     limit: int = 50,
 ) -> dict[str, Any]:
     """Danh sách khung Đối chiếu Đa Thanh & tỷ lệ nền `base_rate_pct` theo nguyên tắc đọc đồng dạng (0-LLM)."""
-    return list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
+    payload = list_polyphonic_topics(school=school, only_divergent=only_divergent, limit=limit)
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
+    return payload
 
 
 @router.get("/adr0002/tan-bien-guard")
-def get_wiki_12_tang_tan_bien_guard() -> dict[str, Any]:
+def get_wiki_12_tang_tan_bien_guard(response: Response) -> dict[str, Any]:
     """Cấu hình hiển thị mặc định an toàn theo nguyên tắc tôn trọng cổ tịch cho các luật `benh_nang` trong *Tân Biên*."""
-    return get_tan_bien_benh_nang_guard()
+    payload = get_tan_bien_benh_nang_guard()
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
+    return payload
 
 
 @router.get("/cjk-search")
@@ -280,6 +285,7 @@ def simulate_wiki_12_tang_route(payload: SimulateRouteRequest) -> dict[str, Any]
 
 @router.get("/lexicon/search")
 def search_wiki_12_tang_lexicon(
+    response: Response,
     q: str = Query(default="", max_length=120),
     school: str = Query(default="", max_length=40),
     limit: int = 50,
@@ -289,11 +295,13 @@ def search_wiki_12_tang_lexicon(
     res = search_lexicon_4col(query=q, school=school, limit=limit, offset=offset)
     res["char_etymology_matches"] = lookup_char_etymology_safe(q, limit=6)
     res["classical_particles"] = extract_particles_safe(q)
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     return res
 
 
 @router.get("/kinh-truyen-160")
 def list_wiki_12_tang_kinh_truyen_160(
+    response: Response,
     q: str = Query(default="", max_length=120),
     volume: str = Query(default="", max_length=20),
     operator: str = Query(default="", max_length=40),
@@ -301,11 +309,14 @@ def list_wiki_12_tang_kinh_truyen_160(
     offset: int = 0,
 ) -> dict[str, Any]:
     """Tra cứu trọn bộ 160 hư từ *Kinh Truyện Thích Từ* (10 quyển, PUBLIC-DOMAIN, 0-LLM)."""
-    return list_kinh_truyen_160_safe(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
+    payload = list_kinh_truyen_160_safe(q=q, volume=volume, operator=operator, limit=limit, offset=offset)
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
+    return payload
 
 
 @router.get("/thuyet-van-540")
 def search_wiki_12_tang_thuyet_van_540(
+    response: Response,
     q: str = Query(default="", max_length=120),
     volume: int | None = Query(default=None, ge=1, le=15),
     radical: str = Query(default="", max_length=16),
@@ -315,11 +326,12 @@ def search_wiki_12_tang_thuyet_van_540(
     """Tra cứu trọn bộ 15 quyển, 540 bộ thủ & 9.823 mục chữ *Thuyết Văn Giải Tự* (PUBLIC-DOMAIN, 0-LLM)."""
     res = search_shuowen_safe(q=q, volume=volume, radical=radical, limit=limit, offset=offset)
     res["overview"] = get_shuowen_overview_safe()
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     return res
 
 
 @router.get("/monographs/{slug}/debate-graph")
-def get_wiki_12_tang_debate_graph(slug: str) -> dict[str, Any]:
+def get_wiki_12_tang_debate_graph(slug: str, response: Response) -> dict[str, Any]:
     """Đồ thị lập luận tương tác (`discourse_claims × discourse_edges`, `author_context`, trích dẫn gốc)."""
     try:
         graph = build_debate_graph(slug)
@@ -327,6 +339,7 @@ def get_wiki_12_tang_debate_graph(slug: str) -> dict[str, Any]:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     if graph is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy chuyên khảo: {slug}")
+    response.headers["Cache-Control"] = _STATIC_CATALOG_CACHE_CONTROL
     return graph
 
 
@@ -350,6 +363,7 @@ def export_wiki_12_tang_monograph_pdf(slug: str) -> Response:
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
+            "Cache-Control": _STATIC_CATALOG_CACHE_CONTROL,
             "Content-Disposition": f'attachment; filename="{filename}"',
             "X-Content-Type-Options": "nosniff",
         },
