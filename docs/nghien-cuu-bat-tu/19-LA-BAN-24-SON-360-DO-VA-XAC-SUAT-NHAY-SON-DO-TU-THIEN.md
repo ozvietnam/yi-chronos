@@ -24,7 +24,7 @@ Với nửa dải cảnh báo **Kiêm hướng `±3,0°`** quanh mỗi ranh `15�
 | Đại Không Vong | `2.408` | `6,69%` | `24,0°` | `6,67%` |
 | **Tổng vùng gắn cờ ranh giới** | **`14.424`** | **`40,07%`** | **`144,0°`** | **`40,00%`** |
 
-*(Ghi chú sai số rời rạc hóa: bước `0,01°` đóng biên `≤ 1,5°` và `≥ 4,5°` chạm thêm `8` điểm đúng tại biên so với độ dài giải tích liên tục.)*
+*(Ghi chú sai số rời rạc hóa: bước `0,01°` đóng biên `≤ 1,5°` và `≥ 4,5°` lệch so với độ dài giải tích liên tục: *Đại Không Vong* `+8` điểm [`2.408` vs `2.400`, 8 ranh cung × `+1`], *Kiêm hướng (riêng)* `+16` điểm [`12.016` vs `12.000`, 16 ranh sơn thường đóng 2 đầu], tổng vùng gắn cờ `+24` điểm [`14.424` vs `14.400`], và *Chính hướng* `−24` điểm [`21.576` vs `21.600`].)*
 
 **Đối xứng & bất đối xứng nội tại của `24` sơn:**
 

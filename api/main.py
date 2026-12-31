@@ -10,7 +10,7 @@ from typing import Optional
 from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import FastAPI, Request, Response, HTTPException, Depends
+from fastapi import FastAPI, Request, Response, HTTPException, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -1266,10 +1266,16 @@ def yi_narrative(
 def yi_diep_sequence(
     datetime_local: str | None = None,
     timezone: str = "Asia/Ho_Chi_Minh",
-    diep_count: int = 5,
+    diep_count: int = Query(5, ge=1, le=12),
 ) -> dict[str, object]:
     """Lá/cánh hoa — N sub-hexagrams within an hour (default 5)."""
-    seq = compute_diep_sequence_for_datetime(datetime_local, timezone, diep_count=diep_count)
+    try:
+        seq = compute_diep_sequence_for_datetime(datetime_local, timezone, diep_count=diep_count)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise HTTPException(
+            status_code=422,
+            detail="Ngày giờ, múi giờ hoặc số diệp không hợp lệ (số diệp phải là ước của 60 từ 1 đến 12: 1, 2, 3, 4, 5, 6, 10, 12).",
+        )
     return {
         "timezone": timezone,
         **seq.to_dict(),
