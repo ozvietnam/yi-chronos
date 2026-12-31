@@ -44,6 +44,7 @@ describe("FourCycleKhiSac — 4 chu kỳ động Khí Sắc (Băng Giám ch.7)",
     tabs.find((t) => t.textContent.includes("Nhịp đời")).click();
     await nextTick();
     expect(host.textContent).toContain("少淡、長明、壯艷、老素");
+    expect(host.querySelector(".fc-practice")?.getAttribute("aria-live")).toBe("polite");
 
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN/);
 

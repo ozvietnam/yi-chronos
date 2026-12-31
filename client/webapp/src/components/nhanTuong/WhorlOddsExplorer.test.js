@@ -40,6 +40,7 @@ describe("WhorlOddsExplorer", () => {
     await nextTick();
     expect(host.textContent).toContain("3 hoa tay · 25,63%");
     expect(cols[3].getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector(".woe-note")?.getAttribute("aria-live")).toBe("polite");
 
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|PMF|i\.i\.d\./);
     const src = readFileSync(resolve(__dirname, "WhorlOddsExplorer.vue"), "utf-8").toLowerCase();
