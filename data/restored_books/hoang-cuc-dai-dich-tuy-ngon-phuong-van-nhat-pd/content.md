@@ -66,7 +66,7 @@
 - **Đếm trực tiếp qua toàn bộ 74 tệp văn bản (Quyển thủ cùng Q.1–73):** Bức tranh định lượng cho thấy ai là cột trụ thật sự của *Đại Dịch Túy Ngôn*:
 - **Bạch Vân Quách Ung (813 lượt):** Chiếm mật độ cao nhất toàn bộ, đặc biệt nổi bật ở phần *Hệ từ, Thuyết quái* — bù đắp đúng chỗ *Y Xuyên Dịch truyện* để trống!
 - **Y Xuyên Trình Di (793 lượt):** Trục xương sống toàn thư, gần như mở màn mọi quyển trong 64 quẻ!
-- **Hoành Cừ Trương Tải (556 lượt):** Mạnh mẽ về *khí hóa* và *Tạp quái* (*khởi đầu Q.73*).
+- **Hoành Cừ Trương Tải (556 lượt gọi danh hiệu Hoành Cừ tiên sinh):** Mạnh mẽ về *khí hóa* và *Tạp quái* (*khởi đầu Q.73*).
 - **Quy Sơn Dương Thời (354 lượt)** và **Kiêm Sơn Quách Trung Hiếu (171 lượt — sách gốc đã thất truyền!)**.
 - **Quảng Bình Du Tạc (86 lượt)** và **Minh Đạo Trình Hạo (61 lượt)** — ít số lượt nhưng tinh cô đọng về bản thể tâm tính.
 
@@ -125,7 +125,7 @@
 | *Đề yếu* | 221 | 16 | *Tháng 11/1780, trả công biên soạn cho Phương Văn Nhất* |
 | *Tự (2 bài)* | 352 | 20 | *Tăng Chủng 1175, câu thơ họa tiền nguyên hữu Dịch* |
 | *Bạt (4 bài)* | 802 | 42 | *Trương Tự Cổ 1213 (736 ván), Lý Hựu Chi (75 sách)* |
-| *Quyển thủ* | 1 | 12.108 | *Cẩm nang Học Dịch, Minh quái, Minh hào, Thập Dực* |
+| *Quyển thủ* | 12.108 | 627 | *Cẩm nang Học Dịch, Minh quái, Minh hào, Thập Dực* |
 | *Q.1 Càn* | **17.603** | **957** | *Tệp đơn dày nhất toàn bộ 77 tệp* |
 | *Q.69 Hệ từ hạ 1* | 14.271 | 762 | *Tệp đơn lớn nhì, Bạch Vân mở lời* |
 | *Q.73 Tạp quái* | 1.642 | 125 | *Tệp chính văn gọn nhất, Hoành Cừ mở lời* |
@@ -134,8 +134,8 @@
 # Đối chiếu độ sâu biên tập của 7 nhà trong Đại Dịch Túy Ngôn
 
 - **Vì sao Bạch Vân Quách Ung (813 lượt) vượt cả Y Xuyên Trình Di (793 lượt):** Nhờ lời bạt *Lý Hựu Chi* (*d.32–36*), ta hiểu rõ bí ẩn: *Trình Di* chỉ kịp hoàn tất 64 quẻ mà bỏ ngỏ toàn bộ *Hệ từ, Thuyết quái, Tự quái, Tạp quái*. Khi nối thêm *Q.65–73*, *Bạch Vân Quách Ung* (*truyền nhân trực hệ nhà họ Quách*) trở thành người dẫn lời chủ lực để hoàn tất trọn *Thập Dực*.
-- **Vai trò cân bằng của Hoành Cừ Trương Tải (556 lượt) và Quy Sơn Dương Thời (354 lượt):** Trong khi *Trình Di* thiên về *nghĩa lý nhân sự và đạo đức quân tử*, *Trương Tải* nhấn mạnh *khí hóa âm dương* (nổi bật ngay dòng đầu *Tạp quái Q.73*: *không nói trời đất mà nói Càn Khôn vì chỉ công dụng!*), còn *Dương Thời* giữ nhịp nối từ *Tống Nho đời đầu* sang *Chu Hy*.
-- **Mười hai nguồn ghi chép được chú rõ ngay trong 60 dòng đầu Quyển thủ:** Riêng 60 dòng đầu *Quyển thủ* đã chú rõ từng nguồn ghi chép (*Dương Tuân Đạo lục, Thư tạ công Kim Đường, La thị thập di, Phùng thị thập di, Lưu Nguyên Thừa thủ biên, Du Định Phu lục, Trần thị thập di, Chu Hành Kỷ lục, Trương Dịch sư thuyết, Thời thị thập di, Lã Kiên Trung ký Doãn Hòa Tĩnh ngữ, Nhập Quan ngữ lục*) — chuẩn mực **minh bạch xuất xứ tư liệu hiếm có thế kỷ XII**.
+- **Vai trò cân bằng của Hoành Cừ Trương Tải (556 lượt gọi danh hiệu) và Quy Sơn Dương Thời (354 lượt):** Trong khi *Trình Di* thiên về *nghĩa lý nhân sự và đạo đức quân tử*, *Trương Tải* nhấn mạnh *khí hóa âm dương* (nổi bật ngay dòng đầu *Tạp quái Q.73*: *không nói trời đất mà nói Càn Khôn vì chỉ công dụng!*), còn *Dương Thời* giữ nhịp nối từ *Tống Nho đời đầu* sang *Chu Hy*.
+- **Mười hai nguồn lục chủ đạo trong 14 chú dẫn xuất xứ ở 60 dòng đầu Quyển thủ:** Riêng 60 dòng đầu *Quyển thủ* đã chú rõ từng nguồn ghi chép (*Dương Tuân Đạo lục, Thư Tạ công Kim Đường, La thị thập di, Phùng thị thập di, Lưu Nguyên Thừa thủ biên, Du Định Phu lục, Trần thị thập di, Chu Hành Kỷ lục — bản số hóa in dị tự dĩ, Trương Dịch sư thuyết, Thời thị thập di, Lã Kiên Trung ký Doãn Hòa Tĩnh ngữ, Nhập Quan ngữ lục*, cùng *Ngữ giải* và *Đại toàn tập thập di*) — chuẩn mực **minh bạch xuất xứ tư liệu hiếm có thế kỷ XII**.
 
 # Hành trình bốn lần tu bổ bản in xuyên suốt hai triều Tống — Thanh
 

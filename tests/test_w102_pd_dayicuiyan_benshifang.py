@@ -175,6 +175,6 @@ def test_w102_domain_accuracy_and_scholarly_notes() -> None:
         assert req in dy, req
     bs = (_ROOT / "data" / "restored_books" / "kinh-dich-loai-chung-pho-te-ban-su-phuong-hua-thuc-vi-pd" / "content.md").read_text(encoding="utf-8")
     bs_m = (_ROOT / "data" / "restored_books" / "kinh-dich-loai-chung-pho-te-ban-su-phuong-hua-thuc-vi-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("Hứa Thúc Vi", "44.349", "2.815", "Đổng Sinh", "Long xỉ", "Hổ tình", "quảng lạc nguyên dã", "cấm công hạ"):
+    for req in ("Hứa Thúc Vi", "44.349", "2.815", "Đổng Sinh", "Long xỉ", "Hổ tinh", "Kinh khí viên", "quảng lạc nguyên dã", "cấm công hạ"):
         assert req in bs, req
     assert "Phương Văn Nhất" in dy_m and "Hứa Thúc Vi" in bs_m
