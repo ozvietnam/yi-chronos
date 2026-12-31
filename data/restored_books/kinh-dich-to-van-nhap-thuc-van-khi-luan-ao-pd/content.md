@@ -22,10 +22,10 @@ Theo **Khâm Định Tứ Khố Toàn Thư — Tử Bộ Ngũ · Y Gia Loại** 
 
 Mở đầu Quyển Thượng bằng bài **Ngũ Vận Lục Khí Xu Yếu Đồ**, Lưu Ôn Thư giải minh quy luật *«tại Địa thành hình, tại Thiên vi khí»*: Hành ở đất có **5** *(Thủy · Hỏa · Mộc · Kim · Thổ)* nhưng Khí trên trời có **6** vì Hỏa tách thành **Quân Hỏa** *(chủ cuối xuân đầu hạ, hành lệnh ôn hòa)* và **Tướng Hỏa** *(chủ chính hạ, hành lệnh viêm thử)*. Sáu khí gồm **Phong · Nhiệt · Thử · Thấp · Táo · Hàn** do **Tam Âm Tam Dương** phụng trị ở trên gọi là **Tiêu**. Trong văn kinh, **Thổ** có hai hóa là *Thấp* và *Mưa*, **Kim** có hai hóa là *Táo* và *Thanh*, đều nhằm nêu rõ bản tính của từng khí.
 
-- **Luận 1 · Ngũ Hành Sinh Tử Thuận Nghịch:** Hệ thống hóa vị trí Trường Sinh · Đế Vượng · Mộ Khố của bốn cục Tam Hợp (*Thân Tý Thìn* Thủy, *Hợi Mão Mùi* Mộc, *Dần Ngọ Tuất* Hỏa, *Tỵ Dậu Sửu* Kim), riêng **Thổ** ký vượng cuối bốn mùa *(Thìn · Tuất · Sửu · Mùi)* mỗi mùa 18 ngày cộng thành 72 ngày chủ lệnh trong năm.
-- **Luận 2 · Thập Can Khởi Vận:** Trình bày quy tắc **Ngũ Vận Hóa Khí** theo 10 Thiên Can (*Giáp Kỷ hóa Thổ · Ất Canh hóa Kim · Bính Tân hóa Thủy · Đinh Nhâm hóa Mộc · Mậu Quý hóa Hỏa*), phân biệt năm **Dương can thái quá** và **Âm can bất cập**, cùng cách định **Thái Thủy · Cơ · Bình · Nguyên · Diễn** của khí vận.
-- **Luận 3 · Thập Nhị Chi Tư Thiên Tại Tuyền:** Gắn 12 Địa Chi thành **Lục Khí Tư Thiên** và **Tại Tuyền** đối xứng qua vòng Tý đến Hợi (*Tý Ngọ Thiếu Âm Quân Hỏa · Sửu Mùi Thái Âm Thấp Thổ · Dần Thân Thiếu Dương Tướng Hỏa · Mão Dậu Dương Minh Táo Kim · Thìn Tuất Thái Dương Hàn Thủy · Tỵ Hợi Quyết Âm Phong Mộc*), làm trục định **Tả Hữu Gián Khí** lên xuống hằng năm.
-- **Luận 4 · Nạp Âm:** Phép phối 60 Giáp Tý vào Ngũ Hành Nạp Âm theo quy luật đồng thanh tương ứng của Thập Nhị Luật và Tam Nguyên cửu tinh.
+- **Luận 1 · Ngũ Hành Sinh Tử Thuận Nghịch:** Giải minh bản chất năm hành *(Mộc sinh điều đạt · Hỏa biến hóa · Kim cấm thu · Thủy nhuần hạ · Thổ thổ nạp làm nhà của vạn vật)*, thuận thì tương sinh làm cội khởi đầu *(Tương Sinh làm Thủy)*, nghịch thì tương khắc làm chỗ thành tựu *(Tương Khắc làm Chung)*, và nêu quy luật cốt tử **«tử giai năng vi mẫu phục thù»** *(con đều quay lại báo thù cho mẹ: Mộc khắc Thổ thì Kim con Thổ khắc lại Mộc · Hỏa khắc Kim thì Thủy khắc Hỏa)* cùng 5 phép chế ước tự nhiên *(cường công nhược · thực thắng hư · âm tiêu dương · liệt địch cương · kiên chế nhu)*.
+- **Luận 2 · Thập Can:** Giải thích cội nguồn tượng hình thanh nghĩa của 10 Thiên Can từ *Giáp* *(dương khí còn bọc trong vỏ mầm)* đến *Quý* *(đo lường nảy mầm cuối đông)*, chia rõ năm Can Dương *(Giáp · Bính · Mậu · Canh · Nhâm)* và năm Can Âm *(Ất · Đinh · Kỷ · Tân · Quý)* ghép cùng Địa Chi thành chu kỳ 60 năm và 12 thời trong ngày.
+- **Luận 3 · Thập Nhị Chi:** Trình bày bản nghĩa 12 Địa Chi theo tiết tháng từ *Tý* *(tháng 11, âm cực nhất dương khởi)* đến *Hợi* *(tháng 10, thuần âm tàng giữ)* để phối hợp Can dựng kỷ nguyên khí vận.
+- **Luận 4 · Nạp Âm:** Lý giải vì sao trong Ngũ Hành **chỉ có Kim mới phát thanh rõ** *(Đoài âm ứng Phế chủ thanh âm)*, Thiên Can chi khởi Đông sang Nam mà Ngũ Âm khởi Tây sang Nam; **Dương sinh ở Tý nên Hạ sinh, Âm sinh ở Ngọ nên Thượng sinh** *(tượng Thiên Địa giao Thái)*, sinh ba bước theo *Tam Nguyên* *(«Nhất sinh Nhị, Nhị sinh Tam, Tam sinh vạn vật»)* biến hóa qua 12 Thìn mỗi Thìn hàm 5 âm thành **30 vị / biến khắp 60 Giáp Tý**.
 - **Luận 5 · Lục Hóa:** Phân định mối tương quan sinh khắc chuyển hóa giữa sáu khí trời đất khi khí hậu tiến thoái.
 
 ---
@@ -59,7 +59,7 @@ Mười thiên Quyển Trung chuyển từ lý thuyết vũ trụ sang **hệ th
 - **Luận 15 · Chủ Khí & Luận 16 · Khách Khí:** Mở rộng phép tính bước đi một khí đến sáu khí của cả **Chủ Khí cố định** lẫn **Khách Khí luân chuyển**.
 - **Luận 17–19 · Thiên Phù, Tuế Hội & Đồng Thiên Phù · Đồng Tuế Hội:** Đặt ngưỡng hội tụ đồng pha giữa Trung Vận và Tư Thiên/Tại Tuyền/Chi Năm:
 - **Thiên Phù** *(Luận 17)*: Khí Trung Vận đồng hành với khí Tư Thiên trong năm.
-- **Tuế Hội** *(Luận 18)*: Khí Trung Vận trùng hợp với ngũ hành của Địa Chi năm *(như Đinh Mão Mộc · Mậu Tuất Thổ · Giáp Thìn Thổ)*. Hễ **Thiên Phù kiêm Tuế Hội** tạo thành **Thái Ất Thiên Phù** chủ biến động cực lớn.
+- **Tuế Hội** *(Luận 18)*: Khí Trung Vận trùng hợp với ngũ hành của Địa Chi năm ở 4 tháng Tứ Chính *(Tý · Ngọ · Mão · Dậu)* và 4 tháng Tứ Quý Thổ ký vượng 18 ngày cuối bốn mùa *(Thìn · Tuất · Sửu · Mùi)* — gồm **8 năm Tuế Hội** *(như Đinh Mão Mộc · Mậu Ngọ Hỏa · Giáp Thìn Thổ · Kỷ Sửu Thổ)*; phân biệt rõ 4 năm trùng hành nhưng không ở Tứ Chính nên không gọi Tuế Hội *(Nhâm Dần Mộc · Canh Thân Kim · Quý Tỵ Hỏa · Tân Hợi Thủy — riêng Quý Tỵ và Tân Hợi vẫn thành năm Bình Khí)*. Hễ **Thiên Phù kiêm Tuế Hội** tạo thành **Thái Ất Thiên Phù** *(4 năm trong 60 năm)* chủ biến động cực lớn.
 - **Đồng Thiên Phù & Đồng Tuế Hội** *(Luận 19)*: Mở rộng xét sự đồng pha giữa Trung Vận với khí Tại Tuyền hoặc Chi năm không thái quá.
 - **Luận 20 · Nam Bắc Chính:** Chia năm hành vận theo ngôi **Nam Chính** *(năm Giáp · Kỷ Thổ vận làm tôn chủ, hướng mặt về Nam)* và **Bắc Chính** *(tám can còn lại của bốn vận Thủy · Hỏa · Kim · Mộc hướng Bắc ứng trị)*. Khi **Thiếu Âm Quân Hỏa** làm chủ tại Tư Thiên hay Tại Tuyền, mạch Thốn và mạch Xích có **phép bất ứng cố định** *(thốn tại Bắc · xích tại Nam, bất ứng chứ không phải bệnh tử)* — nếu thầy thuốc không thuộc phép Nam Bắc Chính tất chẩn lầm mạch tuyệt!
 
@@ -70,7 +70,7 @@ Mười thiên Quyển Trung chuyển từ lý thuyết vũ trụ sang **hệ th
 ## Quyển Hạ · Vận Khí Đồng Hóa, Kinh Mạch & Quy Luật Thắng Phục (Luận 21–26)
 
 - **Luận 21 · Đại Thiếu Khí Vận Tương Lâm Đồng Hóa:** Tính tổng hợp khí hậu thực tế khi Vận năm gặp Tư Thiên sinh ra **Thiên Hình · Vận Lâm Thiên · Thuận Hóa · Tiểu Nghịch · Bất Hòa** — nền tảng để cân đo khí năm nào nóng gắt hay ẩm lạnh hơn mức trung bình.
-- **Luận 22 · Kỷ Vận:** Lập biểu **60 năm Hoa Giáp** thành ba kỷ thái quá, bất cập và bình khí *(Phát Sinh · Phù Bố · Bị Hóa · Thẩm Bình · Tĩnh Thuận)*.
+- **Luận 22 · Kỷ Vận:** Lập biểu **60 năm Hoa Giáp** thành **5 Thái Quá Kỷ** *(Phát Sinh · Hách Hy · Đôn Phụ · Kiên Thành · Lưu Diễn)*, **5 Bất Cập Kỷ** *(Ủy Hòa · Phục Minh · Ti Giám · Tòng Cách · Hạc Lưu)* và **5 Bình Khí Kỷ** *(Phu Hòa Mộc · Thăng Minh Hỏa · Bị Hóa Thổ · Thẩm Bình Kim · Tĩnh Thuận Thủy)* — riêng năm Can Âm gặp Chi hoặc Can hợp hóa trợ giúp vẫn chuyển thành Bình Khí chứ không bất cập cứng nhắc.
 - **Luận 23 · Tuế Trung Ngũ Vận:** Phân tách **Chủ Vận** *(khởi từ Mộc sơ vận quanh năm)* và **Khách Vận** *(theo Can năm dịch chuyển)* qua năm mùa Xuân · Hạ · Trưởng Hạ · Thu · Đông.
 - **Luận 24 · Thủ Túc Kinh:** Xác lập đường đi và âm dương biểu lý của **12 Kinh Mạch Thủ Túc** để dẫn khí hậu ngoại cảm về đúng tạng phủ.
 - **Luận 25 · Thắng Phục:** Giải minh cơ chế tự cân bằng của thiên nhiên — hễ một khí **Thái quá lấn át** *(Thắng)* khí khác thì tất yếu có **con của khí bị thua quay lại báo thù** *(Phục)*: thắng nhẹ thì phục nhẹ, thắng dữ thì phục dữ (*«vị hữu thắng nhi bất phục giả dã»*).
@@ -128,19 +128,21 @@ Phần phụ lục **Hoàng Đế Nội Kinh Tố Vấn Di Thiên** gồm hai th
 
 <!-- page 8 -->
 
-## Phụ Lục Tố Vấn Di Thiên · Bản Bệnh Luận Đệ Thất Thập Tam *(Khí Giao Thất Thủ & Ngũ Dịch Ngũ Lệ)*
+## Phụ Lục Di Thiên · Cương Nhu Thất Thủ (Thích Pháp Luận 72) & Luật Lữ Đối Chiếu (Bản Bệnh Luận 73)
 
-### Khái Niệm «Cương Nhu Thất Thủ» Trong Lục Khí Lên Xuống
+### Phép Chẩn Dịch & Châm Cứu Ngũ Gián Thất Thủ Trong *Thích Pháp Luận Đệ 72*
 
-Mở đầu **Bản Bệnh Luận Đệ Thất Thập Tam**, Kỳ Bá dẫn *Thiên Nguyên Ngọc Sách*: trời đất luôn giữ thế **3 Khí tại Thiên · 3 Khí tại Địa** *(1 Khí thăng Thiên làm Tả Gián Khí · 1 Khí nhập Địa làm Hữu Gián Khí · 1 Khí Thiên Chính làm Tư Thiên · 1 Khí Thiên Chính làm Tại Tuyền · 1 Khí Thoái Vị làm Thiên Tả Gián · 1 Khí Thoái Vị làm Địa Hữu Gián)*. Hễ trên dưới lệch pha khiến can Dương *(Cương)* trên trời và can Âm *(Nhu)* dưới đất không chiêu ứng nhau thì gọi là **Cương Nhu Thất Thủ** — khí vận thái quá biến thành suy yếu và **sau 3 năm phát thành Đại Dịch** *(từ Thiên Giáp Tý thất thủ gọi là Dịch, từ Địa Giáp Tý thất thủ gọi là Lệ)*.
+Khi xét các năm **Cương Nhu Thất Thủ** *(Can Dương Tư Thiên trên trời và Can Âm Tại Tuyền dưới đất lệch pha)*, phần đầu **Thích Pháp Luận Đệ 72** giảng rõ **Đại Sai 7 phần** *(105 ngày — dịch phát nhanh trong 3 năm)* và **Tiểu Sai 5 phần** *(75 ngày — phát chậm hơn)*, dẫn chứng ống luật không hòa âm và bài châm giữ nguyên khí kèm chú Ngũ Đế cho đủ **5 cặp Can**:
 
-### Bảng Ngũ Gián Thất Thủ Dự Báo Dịch Bệnh 3 Năm & Phép Châm Dự Phòng
+- **Cặp Giáp — Kỷ** *(Thổ vận — Ví dụ Giáp Tý mất cương, Kỷ Mão trị đất)*: Mộc thừa hư khắc Thổ; ống **Hoàng Chung** *(Đại Cung)* không ứng mà ống **Giáp Chung** *(Thiếu Cung)* độc ứng. Sau 3 năm thành Thổ Dịch *(nhanh Bính Dần)*. Châm bổ **Thận Du**, sau 3 ngày châm Du huyệt Tỳ **Thái Bạch**, tĩnh tâm 7 ngày *(kiêng đi đêm, đi xa)*.
+- **Cặp Bính — Tân** *(Thủy vận — Ví dụ Bính Dần mất cương, Tân Tỵ trị đất)*: Thổ thắng Thủy; ống **Thái Thốc** *(Thái Vũ)* không ứng mà *Thiếu Vũ* độc ứng. Đại Sai tới Mậu Thìn, Tiểu Sai tới Kỷ Tỵ. Châm bổ **Tâm Du**, sau 5 ngày châm Hợp huyệt Thận **Âm Cốc**, **giữ tâm tĩnh 7 ngày** ít suy nghĩ.
+- **Cặp Canh — Ất** *(Kim vận — Ví dụ Canh Thìn mất cương, Ất Mùi cô lập)*: Hỏa khắc Kim; ống **Cô Tẩy** trên *(Canh Thìn Thái Thương)* không ứng mà ống **Lâm Chung** dưới *(Ất Mùi Thiếu Thương)* độc ứng. Phát thành **Kim Dịch / Sát Dịch** *(tới Nhâm Ngọ · Quý Mùi)*. Châm bổ **Can Du**, sau 3 ngày châm **Kinh Cừ** *(Phế)*, kiêng giận dữ suốt 7 ngày.
+- **Cặp Nhâm — Đinh** *(Mộc vận — Ví dụ Nhâm Ngọ mất cương, Đinh Dậu độc trị)*: Táo Kim thắng Mộc; ống **Nhuy Tân** *(Thái Giác)* không ứng mà ống **Nam Lữ** *(Thiếu Giác)* độc ứng. Phát thành **Mộc Dịch / Phong Lệ** *(tới Giáp Thân · Ất Dậu)*. Châm bổ **Tỳ Du**, sau 3 ngày châm Tĩnh huyệt Can **Đại Đôn**, **kiêng say sưa ca hát ăn no và đồ sống lạnh** 7 ngày.
+- **Cặp Mậu — Quý** *(Hỏa vận — Ví dụ Mậu Thân mất cương, Quý Hợi độc trị)*: Thủy phạm Hỏa; ống **Di Tắc** *(Thái Chủy và Thiếu Chủy)* bất hòa không ứng. Phát thành **Hỏa Dịch / Hỏa Lệ** *(tới Canh Tuất · Tân Hợi)*. Riêng cặp này sách chỉ định **châm duy nhất huyệt Phế Du** *(thêm khí trắng nơi huyệt, không châm huyệt thứ hai)* rồi tĩnh thần 7 ngày **kiêng bi thương quá độ và nói nhiều thở gấp**.
 
-- **Cặp Bính — Tân** *(Thủy vận — Ví dụ năm Bính Dần & Tân Tỵ)*: Thượng Bính chưa lên ngôi mà hạ Tân Tỵ trị trước khiến Thủy vận hóa hư bị Thổ thắng; ống luật *Cô Tẩy / Lâm Chung* không hòa âm. Độ sai **Đại Sai 7 phần** *(105 ngày)* thì phát nhanh đầu 3 năm *(tới Mậu Thìn)*, **Tiểu Sai 5 phần** *(75 ngày)* phát chậm cuối 3 năm *(tới Kỷ Tỵ)*. Phép châm giữ nguyên khí: trước bổ **Tâm Du** *(chú Thái Thủy Thượng Thanh)*, sau 5 ngày châm Hợp huyệt Thận **Âm Cốc**, **giữ tâm tĩnh 7 ngày** ít suy nghĩ.
-- **Cặp Canh — Ất** *(Kim vận — Ví dụ năm Canh Thìn & Ất Mùi)*: Canh Kim mất cương bị Ất Mùi cô lập, Hỏa vận thừa cơ khắc Kim; *Thái Thương* trên không ứng *Thiếu Thương* Lâm Chung dưới. Phát thành **Kim Dịch / Sát Dịch** *(tốc độ nhanh tới Nhâm Ngọ, chậm tới Quý Mùi)*. Châm bổ **Can Du**, sau 3 ngày châm **Kinh Cừ** *(Phế)*, giữ tĩnh 7 ngày **kiêng giận dữ** *(nộ tắc chân khí tán)*.
-- **Cặp Nhâm — Đinh** *(Mộc vận — Ví dụ năm Nhâm Ngọ & Đinh Dậu)*: Nhâm Mộc mất cương gặp Đinh Dậu độc trị, Táo Kim thắng Mộc; ống luật *Nhuy Tân / Nam Lữ* hai âm Giác bất hòa. Phát thành **Mộc Dịch / Phong Lệ** *(nhanh Giáp Thân, chậm Ất Dậu)*. Châm bổ **Tỳ Du**, sau 3 ngày châm Tĩnh huyệt Can **Đại Đôn**, **kiêng ca hát say sưa ăn no và đồ sống lạnh** suốt 7 ngày.
-- **Cặp Mậu — Quý** *(Hỏa vận — Ví dụ năm Mậu Thân & Quý Hợi)*: Mậu Hỏa mất cương gặp Quý Hợi độc trị, Thủy khí thừa cơ phạm Hỏa; *Di Tắc* hai âm Chủy không ứng. Phát thành **Hỏa Dịch / Hỏa Lệ** *(tới Canh Tuất · Tân Hợi)*. Châm bổ **Phế Du**, sau 3 ngày châm **Lao Cung / Ngư Tế** điều phế, **kiêng bi thương quá độ và nói nhiều thở gấp**.
-- **Cặp Giáp — Kỷ** *(Thổ vận — Thổ Dịch / Thấp Lệ)*: Tương tự theo chu kỳ sai 105 ngày hay 75 ngày, điều hòa Thận · Tỳ và tiết chế tư lự quá mức.
+### Mở Rộng Sang *Bản Bệnh Luận Đệ 73* · Thiên Địa Lệch Pha *(Không Chép Bài Châm)*
+
+Mở đầu **Bản Bệnh Luận Đệ 73**, Kỳ Bá đối chiếu phép giao khí **3 Khí tại Thiên · 3 Khí tại Địa** theo *Thiên Nguyên Ngọc Sách* *(1 thăng Thiên · 1 nhập Địa · 1 Tư Thiên · 1 Tại Tuyền · 2 Thoái Vị Gián Khí)*. Khác với *Thích Pháp Luận 72*, thiên này **không ghi ngưỡng 105/75 ngày hay bài châm Ngũ Du cụ thể**, mà phân tích hai chiều phát sinh dịch bệnh (từ Thiên Giáp Tý thất thủ gọi là **Dịch**, từ Địa Giáp Tý thất thủ gọi là **Lệ**) ở các cặp năm như Giáp Tý/Kỷ Mão, Bính Dần/Tân Tỵ *(ống Thái Thốc)*, Canh Thìn/Ất Mùi *(ống Cô Tẩy)*, Nhâm Ngọ/Đinh Dậu *(ống Nhuy Tân)* và Mậu Thân/Quý Hợi *(ống Di Tắc)*, đồng thời nhấn mạnh phép tham chiếu **Ngũ Phúc · Thái Nhất** để đo độ nặng nhẹ rồi dẫn thẳng xuống học thuyết *Thập Nhị Quan — Tam Hư*.
 
 ---
 
@@ -156,7 +158,7 @@ Mở đầu **Bản Bệnh Luận Đệ Thất Thập Tam**, Kỳ Bá dẫn *Thi
 - **Bảng đối chiếu Thập Nhị Quan — Tình Chí Thương Tạng — Dấu Hiệu Thần Quang:**
 - **Tâm** *(Quân Chủ chi quan, xuất Thần Minh)*: Ưu sầu tư lự quá độ lại gặp năm Thiếu Âm hư và kinh hãi xuất hãn ở tâm → ba hư họp khiến **Hắc Thi** thừa Hỏa vận bất cập xâm phạm.
 - **Tỳ** *(Gián Nghị chi quan, xuất Trí Chu)*: Ăn uống lao nhọc phòng dục no say làm Tỳ hư gặp năm Thái Âm hư → **Thanh Thi** thừa Thổ vận bất cập xâm phạm.
-- **Thận** *(Tác Cường chi quan, xuất Kỹ Xảo)*: Ngồi ẩm lâu, gắng sức xuống nước quá độ xuất hãn làm Thận hư gặp năm Thủy/Hỏa bất cập → **Hoàng Thi** xâm phạm.
+- **Thận** *(Tác Cường chi quan, xuất Kỹ Xảo)*: Ngồi ẩm lâu, gắng sức xuống nước quá độ xuất hãn làm Thận hư gặp năm **Thủy bất cập** *(hoặc Tân bất hội phù · Thái Dương Tư Thiên hư; chú thích nguyên bản Tứ Khố ghi dị bản Mộc bất cập)* → **Hoàng Thi** xâm phạm *(đầu bò thân vàng)*.
 - **Can** *(Tướng Quân chi quan, xuất Mưu Lự)*: Nổi giận khí nghịch, chạy vội kinh sợ gặp năm Quyết Âm hư → **Bạch Thi** thừa Mộc vận bất cập xâm phạm.
 - **Phế** *(Tướng Phó chi quan, xuất Trị Tiết)*: Bi thương lo âu gặp năm Dương Minh hư làm thất thủ vị trí Phế → **Xích Thi** thừa Kim vận bất cập xâm phạm.
 - **Tâm pháp bảo toàn tinh thần cuối kinh** *(Đắc Thủ Giả Sinh · Đắc Thần Giả Xương)*: Lời sách nhấn mạnh: *«Khí lai nhập thân vị chi Sinh, Thần khứ ư thân vị chi Tử»* — mệnh do Thần giữ; trên đỉnh đầu có **Tam Tôn** *(Đại Nhất Đế Quân ở giữa làm Nê Hoàn Tổng Thần, Vô Anh Quân bên trái chế Tam Hồn thuộc Dương Thần, Bạch Nguyên Quân bên phải giữ Thất Phách thuộc Âm Quỷ)*. Người giữ năm Tạng an đúng bản vị thì Thần Quang tròn sáng, vạn tà bất khả xâm phạm.

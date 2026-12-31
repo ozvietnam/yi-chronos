@@ -166,7 +166,9 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
         "29 đồ",
         "31 luận",
         "87,5 khắc",
+        "tử giai năng vi mẫu phục thù",
         "Tiêu Bản",
+        "Phu Hòa",
         "Nam Chính",
         "Bắc Chính",
         "Hồ Nguyên",
@@ -174,10 +176,21 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
         "Thích Pháp Luận",
         "Bản Bệnh Luận",
         "Cương Nhu Thất Thủ",
+        "Hoàng Chung",
+        "Thái Thốc",
+        "Cô Tẩy",
+        "Lâm Chung",
+        "Nhuy Tân",
+        "Nam Lữ",
+        "Di Tắc",
+        "châm duy nhất huyệt Phế Du",
         "Tam Hư",
+        "Thủy bất cập",
         "Đắc Thủ Giả Sinh",
     ):
         assert req in sw, f"Missing marker in Suwen Yunqi: {req}"
+    assert "Mậu Tuất Thổ" not in sw
+    assert "Lao Cung / Ngư Tế" not in sw
 
     lr = (
         _ROOT / "data" / "restored_books" / "ky-mon-luc-nham-dai-toan-quyen-7-12-pd" / "content.md"
@@ -192,12 +205,33 @@ def test_w23_domain_accuracy_and_scholarly_notes() -> None:
         "Mão Tinh",
         "Hổ Thị Chuyển Bồng",
         "Đông Xà Yểm Mục",
+        "5 ngày Can Chi đồng cung",
+        "Quý Sửu · Giáp Dần · Đinh Mùi · Kỷ Mùi · Canh Thân",
+        "10 ngày",
+        "Mậu Tý · Mậu Ngọ · Nhâm Tý · Nhâm Ngọ · Ất Mão · Ất Dậu · Kỷ Mão · Kỷ Dậu · Tân Mão · Tân Dậu",
+        "Đại Cát",
+        "Tứ Lập",
+        "Tứ Tuyệt",
+        "Tứ Ly",
+        "Nguyệt Túc",
+        "Đẩu Cương Thìn lâm Nhật Bản",
+        "Dương thần",
+        "đứng SAU",
+        "Tha Đà cách",
+        "Dần → Mão → Thìn",
+        "Mão → Dần → Sửu",
         "Tỉnh Lan Xạ",
         "Tất Pháp Phú",
         "100 Pháp",
         "Đệ Ngũ Thập Tam",
+        "chính văn Quyển 11",
+        "chú giải Quyển 12",
+        "Trạch Tỷ",
         "Thụ Hổ Khắc Thần",
         "Chế Quỷ Lương Y",
         "Hợp Trung Phạm Sát",
     ):
         assert req in lr, f"Missing marker in Luren Q7-12: {req}"
+    assert "Dương thần dẫn trước Quý Nhân" not in lr
+    assert "lấy nhầm Thiệp Hại thay cho Tặc Khắc" not in lr
+    assert "Kỷ nhật lấy Ngọ thượng" not in lr
