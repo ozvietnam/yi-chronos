@@ -356,6 +356,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { renderMarkdown, escapeHtml } from '../utils/tuviMarkdown.js'  // XSS-safe (escape-first)
 import MuoiHaiCung from './MuoiHaiCung.vue'
 import { kemTuHoaPhai, phaiTuHoa, tenPhaiDangChon } from '../composables/useTuHoaPhai.js'
+import { kemMui } from '../lib/dongHo.js'
 
 const props = defineProps({
   // "1990-05-15T10:30"; bỏ trống thì báo chưa có ngày giờ sinh
@@ -381,7 +382,11 @@ async function loadThienLuong() {
   try {
     const r = await fetch('/api/tu-vi/thien-luong', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ birth: props.birthDatetimeLocal, gender: props.gender }),
+      body: JSON.stringify(kemMui({
+        birth: props.birthDatetimeLocal,
+        gender: props.gender,
+        ...(props.timezone && props.timezone !== 'Asia/Ho_Chi_Minh' ? { timezone: props.timezone } : {}),
+      })),
     })
     const d = await r.json()
     if (cuaLuot !== luot) return

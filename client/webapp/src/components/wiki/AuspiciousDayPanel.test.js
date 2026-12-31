@@ -79,4 +79,23 @@ describe("AuspiciousDayPanel: lịch ngày theo sách", () => {
     expect(ct).toContain("«Lời sách về Minh đường.» (tr. 36)");
     expect(ct).toContain("Thân (15–17 giờ, Thanh long)");
   });
+
+  it("đính kèm timezone khi sinh 1943–1975 ở miền Nam và hiển thị liên kết PDF Tết 2027 an toàn", async () => {
+    const { nhoMui } = await import("../../lib/dongHo.js");
+    nhoMui("1970-02-05T23:30", "Etc/GMT-8");
+    const o = host.querySelector('input[type="date"]');
+    if (o) { o.value = "1970-02-05"; o.dispatchEvent(new Event("input")); }
+    await nextTick();
+    host.querySelector("button.ln-nut").click();
+    for (let i = 0; i < 5; i++) await nextTick();
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    const [, than] = goi.find(([u]) => u === "/api/yi-wiki/auspicious-day");
+    expect(than.timezone).toBe("Etc/GMT-8");
+
+    const pdf = host.querySelector('[data-test="auspicious-tet-2027-pdf"]');
+    expect(pdf?.getAttribute("href")).toBe("/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf");
+    expect(pdf?.getAttribute("target")).toBe("_blank");
+    expect(pdf?.getAttribute("rel")).toBe("noopener noreferrer");
+  });
 });

@@ -6,6 +6,7 @@
  */
 import { ref, computed, onMounted, watch } from "vue";
 import { activePerson } from "../../stores/userDataStore.js";
+import { kemMui } from "../../lib/dongHo.js";
 
 // Mặc định là tháng tới: người ta xem lịch cho việc sắp làm.
 const _nay = new Date();
@@ -56,7 +57,7 @@ async function compute() {
     const r = await fetch("/api/yi-wiki/auspicious-day", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ birth_iso, target_year: Number(form.value.target_year), target_month: Number(form.value.target_month) }),
+      body: JSON.stringify(kemMui({ birth_iso, target_year: Number(form.value.target_year), target_month: Number(form.value.target_month) })),
     });
     const d = await r.json();
     if (d.status !== "ok") { error.value = d.message || "Chưa lập được lịch tháng."; return; }
@@ -162,6 +163,17 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
         <p class="ln-nho">Nguồn: {{ result.nguon }}. {{ result.ghi_chu }}</p>
       </section>
     </template>
+
+    <p class="ln-pdf-wrap" data-test="auspicious-tet-2027-pdf-wrap">
+      <span>Ấn phẩm nghiên cứu mở (14 trang A4):</span>
+      <a
+        class="ln-pdf-link"
+        data-test="auspicious-tet-2027-pdf"
+        href="/api/library/restored-books/trach-nhat-xong-dat-tet-2027/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Tải Cẩm nang Trạch Nhật &amp; Xông Đất Tết 2027 (PDF)</a>
+    </p>
   </div>
 </template>
 
@@ -193,6 +205,8 @@ const amLich = (a) => `${a.ngay}/${a.thang}${a.nhuan ? " nhuận" : ""}`;
 .ln-chi-tiet td { background: var(--read-bg-soft); cursor: default; }
 .ln-chi-tiet p { margin: 0.2rem 0; font-size: 0.875rem; }
 .ln-nho { font-size: 0.84rem !important; color: var(--read-text-dim) !important; }
+.ln-pdf-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; padding: 0.65rem 0.85rem; border: 1px solid var(--read-border); border-radius: 8px; background: var(--read-surface-elevated, var(--read-bg-soft)); font-size: 0.875rem; color: var(--read-text-dim); }
+.ln-pdf-link { color: var(--read-han, var(--read-heading)); font-weight: 600; text-decoration: underline; }
 @media (max-width: 640px) {
   .ln-bang th:nth-child(5), .ln-bang td:nth-child(5) { display: none; }
 }
