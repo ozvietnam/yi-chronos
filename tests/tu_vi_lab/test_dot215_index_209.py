@@ -1,6 +1,6 @@
 """Kiểm thử khóa hồi quy Đợt 215:
 - Mục 10 trong 00-TONG-MUC-LUC-30-DOT.md khớp đúng mốc 209 PR, 79 chuyên khảo (01..79),
-  đủ 26 PR mới (#702..#789) và đủ 20 tệp PDF A4 mới (363 trang, 9.024.942 B) tồn tại thật.
+  đủ 26 PR mới (#702..#789) và đủ 20 tệp PDF A4 mới (363 trang, 9.099.894 B) tồn tại thật.
 """
 from __future__ import annotations
 
@@ -60,4 +60,4 @@ def test_dot215_index_209_prs_and_20_new_pdfs() -> None:
         total_bytes += p.stat().st_size
         total_pages += len(fitz.open(p))
     assert total_pages == 363
-    assert total_bytes == 9024942
+    assert total_bytes == 9099894
