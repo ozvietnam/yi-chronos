@@ -168,13 +168,22 @@ def test_w50_domain_accuracy_and_scholarly_notes() -> None:
         "Cốc thần",
         "Sắc dĩ Ly kiến, thanh dĩ Chấn văn, xú dĩ Tốn tri, vị dĩ Khảm đạt",
         "Vô vọng chi tật",
+        "muốn vọng động mà không dám vọng",
+        "Luy thỉ",
+        "Trung Phu Sơ Cửu",
+        "Lục Ngũ nhu trung",
         "Lý Đức Dụ",
         "Đông lân chính là hào Thượng Lục",
         "Tây lân chính là hào Lục Tứ",
         "Nhất vật lưỡng thể",
+        "tắc thứ 5",
+        "Trình Hạo",
+        "kỳ công",
         "Từ Điển 4 Cột",
     ):
         assert req in hq, f"Missing marker in HengquYishuo: {req}"
+    for bad in ("Doanh thỉ", "Trình Hiệu", "Thần Thoát Ly Khí", "Quẻ *Cửu Nhị* với *Lục Tứ*"):
+        assert bad not in hq, f"Stale erroneous marker in HengquYishuo: {bad}"
 
     zx = (_ROOT / "data" / "restored_books" / "kinh-dich-tu-ha-dich-truyen-skqs-pd" / "content.md").read_text(
         encoding="utf-8"
@@ -182,15 +191,41 @@ def test_w50_domain_accuracy_and_scholarly_notes() -> None:
     for req in (
         "Bốc Tử Hạ",
         "ngụy trung sinh ngụy",
+        "Tuân Húc",
+        "Truyền Dịch Đường Ký",
         "Trương Hồ",
         "Chu Di Tôn",
         "Tiết Ngu",
+        "Cổ Cửu Nhị",
+        "Lục Tứ *Hổ thị đam đam",
+        "Lão phu đắc kỳ nữ thê",
+        "Lục Tứ *Tôn tửu quỹ nhị",
+        "Phụ nhân trinh cát",
+        "Dĩ nhật nãi phu",
+        "Đỉnh hoàng nhĩ kim lợi trinh",
+        "bả năng lý",
+        "chi mệ",
+        "Hoán kỳ cung vô hối",
+        "Hoán vương cư vô cữu",
         "Nguyên bản khuyết truyện",
         "Ích Lục Tứ",
         "Lữ Cửu Tam",
         "Tản Trai 3 ngày",
         "Lâm đại Khôn chi Nhị",
+        "28 cặp đối lập biện chứng",
         "Tổn là gốc của Thịnh, Ích là mầm của Suy",
         "Từ Điển 4 Cột",
     ):
         assert req in zx, f"Missing marker in ZixiaYizhuan: {req}"
+    for bad in (
+        "Tuân Úc",
+        "Truyện Dịch Đường Ký",
+        "Cổ Lục Nhị",
+        "Lão phụ đắc kỳ nữ thê",
+        "Cửu Tứ *Tôn tửu quỹ nhị",
+        "Phu nhân trinh cát",
+        "Kỷ nhật nãi phu",
+        "Hoán kỳ cung vô cữu",
+        "32 cặp đối lập",
+    ):
+        assert bad not in zx, f"Stale erroneous marker in ZixiaYizhuan: {bad}"
