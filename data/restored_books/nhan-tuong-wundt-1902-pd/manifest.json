@@ -1,0 +1,21 @@
+{
+  "book_id": "nhan-tuong-wundt-1902-pd",
+  "title_vi": "Wilhelm Wundt (1902) · Tâm Lý Học Cảm Xúc",
+  "title_orig": "Outlines of Psychology (Leipzig / New York, 1902)",
+  "author": "Wilhelm Max Wundt (1832–1920 · Song ngữ Anh–Việt)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "en",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-wundt-1902-v1.0.pdf",
+  "sources_http_200": [
+    "https://archive.org/details/outlinesofpsycho00wunduoft"
+  ],
+  "monograph_count": 6,
+  "total_pages": 8,
+  "pdf_pages": 8,
+  "pdf_bytes": 196749,
+  "chars": 6605
+}
