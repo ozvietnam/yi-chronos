@@ -22,6 +22,8 @@ dụ làm sẵn của sách (tr. 346–355) và nói rõ ví dụ nào sách c�
 
 from __future__ import annotations
 
+import unicodedata
+
 from .constants import (
     BRANCH_ELEMENT,
     ELEMENT_CONTROLS,
@@ -170,6 +172,9 @@ def _giup(hanh_chi: str, hanh_can: str) -> bool:
 
 def hanh_nam_lenh_theo_ngay(chi_thang: str, so_ngay_toi_tiet_sau: float | None) -> tuple[str, str]:
     """Hành nắm lệnh theo ngày sinh trong tháng (tr. 346). Trả (hành, lời giải thích)."""
+    if isinstance(chi_thang, str):
+        s = unicodedata.normalize("NFC", chi_thang).strip().casefold()
+        chi_thang = "Tỵ" if s == "tị" else next((b for b in BRANCH_ELEMENT if unicodedata.normalize("NFC", b).casefold() == s), chi_thang)
     if chi_thang in HANH_MUA_CUA_THANG_THO:
         mua = HANH_MUA_CUA_THANG_THO[chi_thang]
         if so_ngay_toi_tiet_sau is None:
