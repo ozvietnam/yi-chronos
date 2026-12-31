@@ -81,4 +81,41 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
     expect(pdfLink?.getAttribute("target")).toBe("_blank");
     expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
   });
+
+  it("copyMarkdown xóa thông báo cũ và gắn role='status'/'alert' đầy đủ khi thành công và khi thiếu clipboard", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify({}), { status: 404 })),
+    );
+    const writeText = vi.fn(async () => {});
+    const prevClip = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    try {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp({ render: () => h(LucHaoResultPage, { result: SAMPLE_RESULT }) });
+      app.mount(host);
+      mounted.push({ app, host });
+      await nextTick();
+
+      const copyBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Copy Markdown"));
+      expect(copyBtn).toBeTruthy();
+      copyBtn.click();
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+      expect(writeText).toHaveBeenCalledTimes(1);
+      expect(host.querySelector('p.ok-msg[role="status"][aria-live="polite"]')?.textContent).toContain("Đã copy");
+
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+      copyBtn.click();
+      await nextTick();
+      await Promise.resolve();
+      await nextTick();
+      expect(host.querySelector("p.ok-msg")).toBeNull();
+      expect(host.querySelector('p.err-msg[role="alert"]')?.textContent).toContain("Không copy được");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: prevClip });
+    }
+  });
 });

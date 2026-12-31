@@ -136,7 +136,10 @@ async function onSubmitFeedback() {
 
 async function copyMarkdown() {
   if (!markdownReport.value) return;
+  saveStatus.value = "";
+  saveError.value = "";
   try {
+    if (!navigator?.clipboard?.writeText) throw new Error("clipboard unavailable");
     await navigator.clipboard.writeText(markdownReport.value);
     saveStatus.value = "Đã copy báo cáo Markdown.";
   } catch (error) {
@@ -175,8 +178,8 @@ function downloadMarkdown() {
         <button type="button" @click="downloadMarkdown">Tải .md cho khách</button>
         <button type="button" @click="onSaveCase">Lưu hồ sơ huấn luyện</button>
       </div>
-      <p v-if="saveStatus" class="ok-msg">{{ saveStatus }}</p>
-      <p v-if="saveError" class="err-msg">{{ saveError }}</p>
+      <p v-if="saveStatus" class="ok-msg" role="status" aria-live="polite">{{ saveStatus }}</p>
+      <p v-if="saveError" class="err-msg" role="alert">{{ saveError }}</p>
 
       <div class="result-header">
         <div>
@@ -581,8 +584,8 @@ function downloadMarkdown() {
           </label>
         </div>
         <button type="button" class="submit-feedback-btn" @click="onSubmitFeedback">Gửi phản hồi hậu nghiệm</button>
-        <p v-if="feedbackStatus" class="ok-msg">{{ feedbackStatus }}</p>
-        <p v-if="feedbackError" class="err-msg">{{ feedbackError }}</p>
+        <p v-if="feedbackStatus" class="ok-msg" role="status" aria-live="polite">{{ feedbackStatus }}</p>
+        <p v-if="feedbackError" class="err-msg" role="alert">{{ feedbackError }}</p>
       </div>
 
       <!-- Tab 4 — 京房 scaffold (8 Cung · Nạp Giáp · Lục thân theo Cung · Phục thần) -->
