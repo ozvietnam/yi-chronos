@@ -70,6 +70,26 @@ def test_resolve_thap_than_element_no_substring_inversion() -> None:
     assert res.ky_than_elements == ["thổ", "kim"]
     assert set(res.dung_than_elements) & set(res.ky_than_elements) == set()
 
+    # Tòng cách end-to-end: không bơm nhầm 'kim' (quan_sát) vào Dụng Thần của TÒNG_TÀI / TÒNG_VƯỢNG và đúng thứ tự ở TÒNG_CƯỜNG
+    from engine.bat_tu.tong_cach_route import route_tong_cach
+
+    tv = route_tong_cach(_pillars("Giáp", "Dần", "Ất", "Mão", "Giáp", "Dần", "Ất", "Mão"))
+    assert tv.is_tong and tv.path_id == "TÒNG_VƯỢNG"
+    assert tv.dung_than_elements == ["mộc", "hỏa"]
+    assert tv.ky_than_elements == ["thổ", "kim"]
+    assert set(tv.dung_than_elements) & set(tv.ky_than_elements) == set()
+
+    tc = route_tong_cach(_pillars("Nhâm", "Tý", "Quý", "Hợi", "Giáp", "Dần", "Giáp", "Dần"))
+    assert tc.is_tong and tc.path_id == "TÒNG_CƯỜNG"
+    assert tc.dung_than_elements == ["thủy", "mộc"]
+    assert tc.ky_than_elements == ["hỏa", "thổ", "kim"]
+
+    tt = route_tong_cach(_pillars("Mậu", "Thìn", "Mậu", "Thìn", "Giáp", "Tuất", "Bính", "Tuất"))
+    assert tt.is_tong and tt.path_id == "TÒNG_TÀI"
+    assert tt.dung_than_elements == ["hỏa", "thổ"]
+    assert tt.ky_than_elements == ["mộc", "thủy"]
+    assert set(tt.dung_than_elements) & set(tt.ky_than_elements) == set()
+
 
 def test_nguyen_luu_docstring_clean_and_markdown_has_base_rate() -> None:
     doc = nguyen_luu_trace.__doc__ or ""

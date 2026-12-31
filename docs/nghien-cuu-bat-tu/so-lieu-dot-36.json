@@ -291,13 +291,13 @@
         "tong_charts": 17,
         "tong_dung_eval": {
           "fav_1": 15,
-          "n_1": 20,
-          "pct_1": 75.0,
+          "n_1": 18,
+          "pct_1": 83.33,
           "fav_0": 4,
-          "n_0": 18,
-          "pct_0": 22.22,
-          "diff_pp": 52.78,
-          "fisher_p": 0.002918
+          "n_0": 20,
+          "pct_0": 20.0,
+          "diff_pp": 63.33,
+          "fisher_p": 0.000234
         },
         "vs_rows": 70,
         "vs_charts": 32,
