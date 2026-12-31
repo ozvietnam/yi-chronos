@@ -31,6 +31,7 @@ describe("FingerRatioExplorer", () => {
     toggle.dispatchEvent(new Event("change"));
     await nextTick();
     expect(host.textContent).toContain("1,00%");
+    expect(host.querySelector(".fre-note")?.getAttribute("aria-live")).toBe("polite");
 
     // Kiểm sạch thuật ngữ máy/Anh và không tím AI
     expect(host.textContent).not.toMatch(/t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|Cohen|AUC|OVL|ICC|r_obs/);
