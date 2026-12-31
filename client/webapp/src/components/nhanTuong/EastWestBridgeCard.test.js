@@ -105,6 +105,8 @@ describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
     ]) {
       expect(src).not.toContain(bad);
     }
+    expect(src).toContain("min-height: 44px");
+    expect(src).toContain("overflow-x: auto");
 
     app.unmount();
     host.remove();
