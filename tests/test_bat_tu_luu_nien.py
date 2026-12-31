@@ -341,3 +341,22 @@ def test_cap_can_ngu_hop_duoc_goi_ten_trong_bang_luu_nien():
     for a in HEAVENLY_STEMS:
         for b in HEAVENLY_STEMS:
             assert ("ngũ hợp" in _stem_interaction(a, b)["narrative"]) == (frozenset((a, b)) in cap)
+
+
+def test_bat_tu_luu_nien_api_rejects_out_of_range_target_year():
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    client = TestClient(app)
+    for bad_year in (99999, 1800, 1899, 2101):
+        r = client.post(
+            "/api/bat-tu/luu-nien",
+            json={"birth_datetime_local": "1990-05-15T10:30:00", "target_year": bad_year},
+        )
+        assert r.status_code == 422, (bad_year, r.status_code, r.text[:200])
+    for ok_year in (1900, 2100, None):
+        r = client.post(
+            "/api/bat-tu/luu-nien",
+            json={"birth_datetime_local": "1990-05-15T10:30:00", "target_year": ok_year},
+        )
+        assert r.status_code == 200, (ok_year, r.status_code, r.text[:200])

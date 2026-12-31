@@ -407,7 +407,7 @@ app.include_router(trang_hoi_tu_router)
 # ⭐ Serve figures from restored books — cho UI hiển thị ảnh minh hoạ
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path as _Path
-_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi"))
+_YI_ROOT = _Path(os.environ.get("YI_PROJECT_ROOT", str(_Path(__file__).resolve().parents[1])))
 _FIGURES_ROOT = _YI_ROOT / "data" / "yi_restored"
 if _FIGURES_ROOT.exists():
     app.mount("/figures", StaticFiles(directory=str(_FIGURES_ROOT)), name="figures")
@@ -540,7 +540,10 @@ def active_ruleset() -> dict[str, str]:
 
 @app.post("/calculate")
 def calculate(request: CalculateRequest) -> dict[str, object]:
-    state = calculate_chronos_state(request.datetime_local, request.timezone)
+    try:
+        state = calculate_chronos_state(request.datetime_local, request.timezone)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không hợp lệ.")
     yi = _derive_hexagram_state(state)
     hexagram = yi["hexagram"]
     transformed = yi["transformed_hexagram"]
@@ -1245,7 +1248,10 @@ def yi_narrative(
     timezone: str = "Asia/Ho_Chi_Minh",
 ) -> dict[str, object]:
     """6-hexagram timeline narrative for the given moment (Mai Hoa NNTT)."""
-    state = calculate_chronos_state(datetime_local, timezone)
+    try:
+        state = calculate_chronos_state(datetime_local, timezone)
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise HTTPException(status_code=422, detail="Ngày giờ hoặc múi giờ không hợp lệ.")
     n = build_narrative(state)
     return {
         "timezone": timezone,
@@ -1823,15 +1829,18 @@ def bat_tu_cast(request: BatTuCastRequest, caller: dict = Depends(require_caller
     from engine.bat_tu import cast_bat_tu
     from core.true_solar_time import province_mien, resolve_longitude
 
-    result = cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(
-            birth_longitude=request.birth_longitude, birth_province=request.birth_province
-        ),
-        birth_mien=province_mien(request.birth_province),
-    )
+    try:
+        result = cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(
+                birth_longitude=request.birth_longitude, birth_province=request.birth_province
+            ),
+            birth_mien=province_mien(request.birth_province),
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "bat_tu_state": result,
@@ -1853,7 +1862,7 @@ class BatTuLuuNienRequest(BaseModel):
     timezone: str = "Asia/Ho_Chi_Minh"
     gender: str = "nam"
     current_age: int | None = None
-    target_year: int | None = None  # default = current year
+    target_year: int | None = Field(default=None, ge=1900, le=2100)  # default = current year
     include_luu_nguyet: bool = True
     # Nơi sinh (tuỳ chọn): có thì trụ giờ tính theo giờ mặt trời thật, như cổng /api/bat-tu/cast.
     birth_province: str | None = None
@@ -1876,13 +1885,16 @@ def _lap_la_bat_tu(request) -> dict:
     from engine.bat_tu import cast_bat_tu
 
     tinh = getattr(request, "birth_province", None)
-    return cast_bat_tu(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
-        birth_mien=province_mien(tinh),
-    )
+    try:
+        return cast_bat_tu(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            birth_longitude=resolve_longitude(birth_longitude=getattr(request, "birth_longitude", None), birth_province=tinh),
+            birth_mien=province_mien(tinh),
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
 
 
 @app.post("/api/bat-tu/luan-giai")
@@ -2011,10 +2023,13 @@ def bat_tu_marriage_years(request: MarriageYearsRequest) -> dict[str, object]:
     from engine.algo_version import algo_version
     from engine.bat_tu.gieo_duyen import PARADIGM_GUARD, marriage_years
 
-    items = marriage_years(
-        request.birth_datetime_local, request.gender, request.timezone,
-        from_year=request.from_year, count=request.count, scan=request.scan,
-    )
+    try:
+        items = marriage_years(
+            request.birth_datetime_local, request.gender, request.timezone,
+            from_year=request.from_year, count=request.count, scan=request.scan,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algo_version": algo_version("marriage_years"),
         "paradigm_guard": PARADIGM_GUARD,
@@ -2521,12 +2536,15 @@ def dong_y_ha_lac_tat_ach(request: MonthlyHealthRequest) -> dict[str, object]:
 def dong_y_synthesis(request: MonthlyHealthRequest) -> dict[str, object]:
     """Health Synthesis — báo cáo tổng hợp 4 trường phái."""
     from engine.dong_y.health_synthesis import build_health_synthesis, render_synthesis_markdown
-    result = build_health_synthesis(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        current_year=request.year,
-    )
+    try:
+        result = build_health_synthesis(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            current_year=request.year,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
@@ -2547,12 +2565,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
     vn_tz = timezone(timedelta(hours=7))
     today_str = request.start_date or datetime.now(vn_tz).strftime("%Y-%m-%d")
 
-    weekly = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=today_str,
-    )
+    try:
+        weekly = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=today_str,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     today_data = weekly.days[0] if weekly.days else None
 
     return {
@@ -2568,12 +2589,15 @@ def dong_y_today_brief(request: WeeklyPlanRequest) -> dict[str, object]:
 def dong_y_weekly_plan(request: WeeklyPlanRequest) -> dict[str, object]:
     """Lịch dưỡng sinh 7 ngày cá nhân hóa."""
     from engine.dong_y.weekly_planner import build_weekly_plan, render_weekly_markdown
-    result = build_weekly_plan(
-        birth_datetime_local=request.birth_datetime_local,
-        timezone=request.timezone,
-        gender=request.gender,
-        start_date=request.start_date,
-    )
+    try:
+        result = build_weekly_plan(
+            birth_datetime_local=request.birth_datetime_local,
+            timezone=request.timezone,
+            gender=request.gender,
+            start_date=request.start_date,
+        )
+    except (ValueError, OverflowError, ZoneInfoNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail="Ngày giờ sinh hoặc múi giờ không hợp lệ.") from exc
     return {
         "algorithm_version": ALGORITHM_VERSION,
         "result": result.to_dict(),
@@ -2935,7 +2959,18 @@ def ky_mon_wiki() -> dict[str, object]:
     """Return full KMDG wiki — categories: cung, mon, tinh, than, structure, to_su."""
     from engine.ky_mon import WIKI
 
-    return {"status": "ok", "wiki": WIKI}
+    def _clean_kmdg(obj):
+        if isinstance(obj, dict):
+            out = {}
+            for k, v in obj.items():
+                nk = "goc_nhin" if k == "paradigm" else ("goc_nhin_dong_dieu" if k == "paradigm_alignment" else k)
+                out[nk] = _clean_kmdg(v)
+            return out
+        if isinstance(obj, list):
+            return [_clean_kmdg(x) for x in obj]
+        return obj
+
+    return {"status": "ok", "wiki": _clean_kmdg(WIKI)}
 
 
 @app.get("/api/ky-mon/tasks")
@@ -5631,6 +5666,7 @@ def yi_wiki_list_authors() -> dict:
     """List toàn bộ Author trong lineage 5-tier."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import _clean_json_str_list, clean_public_concept_note
     s = get_store()
     authors = s.list_authors()
     out = []
@@ -5644,9 +5680,9 @@ def yi_wiki_list_authors() -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
-            "foundational_axioms": a.foundational_axioms,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
         })
     return {"status": "ok", "authors": out}
 
@@ -5656,10 +5692,12 @@ def yi_wiki_get_author(author_id: int) -> dict:
     """Detail 1 author + works + methods + passages."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import _clean_json_str_list, _clean_public_passage_rows, clean_public_concept_note
     s = get_store()
     a = s.get_author(author_id)
     if not a:
         return {"status": "error", "message": "author not found"}
+    p_rows = s.list_passages(author_id=author_id)
     return {
         "status": "ok",
         "author": {
@@ -5671,21 +5709,31 @@ def yi_wiki_get_author(author_id: int) -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
-            "foundational_axioms": a.foundational_axioms,
-            "hermeneutic_style": a.hermeneutic_style,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
+            "foundational_axioms": _clean_json_str_list(a.foundational_axioms),
+            "hermeneutic_style": clean_public_concept_note(a.hermeneutic_style),
         },
-        "works": s.list_works(author_id),
+        "works": [
+            {**w, "notes": clean_public_concept_note(w.get("notes"))}
+            if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+            for w in s.list_works(author_id)
+        ],
         "methods": s.list_methods(author_id),
-        "passages": s.list_passages(author_id=author_id),
+        "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows)),
     }
 
 
 @app.get("/api/yi-wiki/works")
 def yi_wiki_list_works(author_id: int | None = None) -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok", "works": get_store().list_works(author_id)}
+    from engine.yi_wiki.store import clean_public_concept_note
+    works = [
+        {**w, "notes": clean_public_concept_note(w.get("notes"))}
+        if isinstance(w, dict) and isinstance(w.get("notes"), str) else w
+        for w in get_store().list_works(author_id)
+    ]
+    return {"status": "ok", "works": works}
 
 
 @app.get("/api/yi-wiki/methods")
@@ -5698,9 +5746,9 @@ def yi_wiki_list_methods(author_id: int | None = None) -> dict:
 def yi_wiki_list_passages(author_id: int | None = None,
                           corpus_id: str | None = None) -> dict:
     from engine.yi_wiki import get_store
-    return {"status": "ok",
-            "passages": get_store().list_passages(author_id=author_id,
-                                                   corpus_id=corpus_id)}
+    from engine.yi_wiki.store import _clean_public_passage_rows
+    p_rows = get_store().list_passages(author_id=author_id, corpus_id=corpus_id)
+    return {"status": "ok", "passages": _clean_public_passage_rows(p_rows, limit=len(p_rows))}
 
 
 @app.get("/api/yi-wiki/concepts")
@@ -6884,6 +6932,7 @@ def yi_wiki_lineage() -> dict:
     """Group authors theo tier để render lineage tree."""
     from engine.yi_wiki import get_store
     from engine.yi_wiki.models import TIER_NAMES
+    from engine.yi_wiki.store import clean_public_concept_note
     s = get_store()
     authors = s.list_authors()
     groups: dict[int, list[dict]] = {i: [] for i in range(6)}
@@ -6895,8 +6944,8 @@ def yi_wiki_lineage() -> dict:
             "era": a.era,
             "birth_year": a.birth_year,
             "death_year": a.death_year,
-            "worldview_school": a.worldview_school,
-            "bio_summary": a.bio_summary,
+            "worldview_school": clean_public_concept_note(a.worldview_school),
+            "bio_summary": clean_public_concept_note(a.bio_summary),
         })
     return {
         "status": "ok",
@@ -6917,7 +6966,7 @@ from fastapi.responses import FileResponse
 
 # Project root — overrideable via env for tests (YI_PROJECT_ROOT)
 PUBLISHING_PROJECT_ROOT = Path(
-    os.environ.get("YI_PROJECT_ROOT", "/Users/ozvietnamdesktop/Desktop/yi")
+    os.environ.get("YI_PROJECT_ROOT", str(Path(__file__).resolve().parents[1]))
 )
 
 MINERU_OUTPUT_ROOT = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing_mineru"
@@ -8319,8 +8368,9 @@ def yi_publishing_finalize_book(req: FinalizeBookRequest, request: Request) -> d
             cover_custom=False,
             page_count=page_count,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_finalize_book rejected invalid book metadata for book_id=%s", req.book_id)
+        raise HTTPException(status_code=400, detail="Invalid book metadata")
 
     return {"status": "ok", "book": book}
 
@@ -8404,8 +8454,9 @@ def yi_publishing_update_book_metadata(book_id: str, req: UpdateBookRequest, req
 
     try:
         updated = store.update_book(book_id, **fields)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_update_book_metadata rejected invalid fields")
+        raise HTTPException(status_code=400, detail="Invalid book update fields")
     return {"status": "ok", "book": updated}
 
 
@@ -8472,10 +8523,12 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
-    output_dir = PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding" / book_id
+    output_dir = _safe_child_path(PUBLISHING_PROJECT_ROOT / "data" / "yi_publishing" / "onboarding", book_id)
+    if output_dir is None:
+        raise HTTPException(status_code=400, detail="Invalid book identifier")
 
     jobs_store = get_default_store()
     try:
@@ -8486,10 +8539,11 @@ def yi_publishing_submit_onboard_job(book_id: str, req: SubmitOnboardRequest, re
             n_sample_pages=req.n_sample_pages,
             skip_thumbnails=req.skip_thumbnails,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_onboard conflict")
+        raise HTTPException(status_code=409, detail="Onboarding job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
@@ -8568,8 +8622,8 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
     pdf_abs = Path(pdf_rel)
     if not pdf_abs.is_absolute():
         pdf_abs = PUBLISHING_PROJECT_ROOT / pdf_rel
-    if not pdf_abs.exists():
-        raise HTTPException(status_code=404, detail=f"PDF file missing: {pdf_abs}")
+    if not pdf_abs.is_file():
+        raise HTTPException(status_code=404, detail="PDF file missing")
 
     jobs_store = get_default_store()
     try:
@@ -8583,10 +8637,11 @@ def yi_publishing_submit_ocr_job(book_id: str, req: SubmitOcrRequest, request: R
             workers=req.workers,
             formula_enable=req.formula_enable,
         )
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError:
+        logger.warning("yi_publishing_submit_ocr conflict")
+        raise HTTPException(status_code=409, detail="OCR job conflict")
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="PDF file missing")
     return {"status": "ok", "job": job}
 
 
@@ -8640,15 +8695,17 @@ def yi_publishing_cancel_job(job_id: str, request: Request) -> dict:
 def yi_user_my_vip(request: Request) -> dict:
     """Get all VIP subscriptions for current user (UI uses to show/hide buttons)."""
     from api.auth import get_current_user
-    from engine.subscriptions import list_user_subscriptions, list_features
+    from engine.subscriptions import list_user_subscriptions, list_features, list_features_public
     user = get_current_user(request)
+    is_admin = bool(user and user.get("role") in ("owner", "admin"))
+    catalog = list_features() if is_admin else list_features_public()
     if not user:
-        return {"status": "ok", "subscriptions": [], "catalog": list_features(), "user_role": None}
+        return {"status": "ok", "subscriptions": [], "catalog": catalog, "user_role": None}
     subs = list_user_subscriptions(user["user_id"])
     return {
         "status": "ok",
         "subscriptions": subs,
-        "catalog": list_features(),
+        "catalog": catalog,
         "user_role": user.get("role"),
         "user_id": user.get("user_id"),
     }

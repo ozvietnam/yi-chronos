@@ -1,0 +1,22 @@
+{
+  "book_id": "nhan-tuong-nguyet-ba-dong-trung-ky-pd",
+  "title_vi": "Nguyệt Ba Đỗng Trung Ký (Khâm Định Tứ Khố Toàn Thư)",
+  "title_orig": "欽定四庫全書 · 月波洞中記 (提要 · 卷上 · 卷下)",
+  "author": "Khuyết danh (chín thiên cổ) · Kỷ Quân đề yếu (Thanh, 1781)",
+  "subject_id": "nhan_tuong",
+  "school": "nhan_tuong_hoc",
+  "language_orig": "zh",
+  "extractor": "lop_chu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "published_pdf": "data/published/nhan-tuong-nguyet-ba-dong-trung-ky-v1.0.pdf",
+  "sources_http_200": [
+    "https://zh.wikisource.org/w/index.php?oldid=626815",
+    "https://zh.wikisource.org/w/index.php?oldid=786405",
+    "https://zh.wikisource.org/w/index.php?oldid=786408"
+  ],
+  "monograph_count": 10,
+  "total_pages": 13,
+  "pdf_bytes": 795116,
+  "chars": 18928
+}

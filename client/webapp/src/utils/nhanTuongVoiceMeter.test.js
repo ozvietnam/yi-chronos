@@ -384,4 +384,85 @@ describe("nhanTuongVoiceMeter — đo nhịp giọng 5 giây cục bộ (0 lưu 
       Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
     }
   });
+
+  it("gọi resume() khi state là 'interrupted' và resume() lần 2 sau getUserMedia", async () => {
+    const origNav = globalThis.navigator;
+    const origWin = globalThis.window;
+    const calls = [];
+    let closed = 0;
+
+    function makeMockCtx(instanceRef) {
+      return class InterruptedCtx {
+        constructor() {
+          this.state = "interrupted";
+          this.sampleRate = 16000;
+          instanceRef.ctx = this;
+        }
+        resume() {
+          calls.push(`resume:${this.state}`);
+          this.state = "running";
+          return Promise.resolve();
+        }
+        createMediaStreamSource() {
+          return { connect() {}, disconnect() {} };
+        }
+        createScriptProcessor() {
+          const node = {
+            onaudioprocess: null,
+            connect() {
+              setTimeout(() => {
+                if (typeof this.onaudioprocess === "function") {
+                  const buf = new Float32Array(2048);
+                  for (let i = 0; i < buf.length; i += 1) {
+                    buf[i] = 0.2 * Math.sin((2 * Math.PI * 180 * i) / 16000);
+                  }
+                  this.onaudioprocess({ inputBuffer: { getChannelData: () => buf } });
+                }
+              }, 0);
+            },
+            disconnect() {},
+          };
+          return node;
+        }
+        createGain() {
+          return { gain: { value: 0 }, connect() {}, disconnect() {} };
+        }
+        get destination() {
+          return {};
+        }
+        async close() {
+          closed += 1;
+          this.state = "closed";
+        }
+      };
+    }
+
+    const holder = { ctx: null };
+    Object.defineProperty(globalThis, "navigator", {
+      configurable: true,
+      value: {
+        mediaDevices: {
+          getUserMedia: async () => {
+            calls.push("getUserMedia");
+            // Giả lập iOS Safari chuyển lại về interrupted sau khi hiện quyền micro
+            if (holder.ctx) holder.ctx.state = "interrupted";
+            return { getTracks: () => [{ stop() {} }] };
+          },
+        },
+      },
+    });
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: { AudioContext: makeMockCtx(holder) },
+    });
+    try {
+      const { measureMicrophone5s } = await import("./nhanTuongVoiceMeter.js");
+      await measureMicrophone5s({ durationMs: 60 });
+      expect(calls).toEqual(["resume:interrupted", "getUserMedia", "resume:interrupted"]);
+      expect(closed).toBe(1);
+    } finally {
+      Object.defineProperty(globalThis, "navigator", { configurable: true, value: origNav });
+      Object.defineProperty(globalThis, "window", { configurable: true, value: origWin });
+    }
+  });
 });

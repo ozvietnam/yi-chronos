@@ -321,6 +321,33 @@ Trên toàn bộ **3.600** cặp Hoa Giáp (chủ × khách), có **3.025 (84,03
 | Tuất | 250 | 83,33% | 57 (19,00%) | 0,967 |
 | Hợi | 250 | 83,33% | 47 (15,67%) | 0,967 |
 
+## Phần 9 — Giờ Mặt Trời Thật 6 Mốc Dịp Tết 2027, Đổi Giờ 1943–1975 & Nền Trạch Nhật 151 Năm
+
+### 9.1. Giờ Mặt Trời thật tại 6 mốc kinh độ Việt Nam năm 2027
+
+Năm 2027 (**525.600 phút**), Phương trình thời gian dao động từ **-14,60 phút** (2027-02-13) đến **+16,45 phút** (2027-10-30); riêng đúng ngày **Lập Xuân 04/02/2027** là **-14,08 phút** và **Mùng 1 Tết 06/02/2027** là **-14,28 phút**. Nhờ độ lệch âm đầu tháng 2, cả 6/6 mốc Việt Nam đều **giữ nguyên giờ Thìn** lúc giao Lập Xuân 2027:
+
+| Địa danh | Kinh độ (°E) | Biên độ cả năm (phút) | Đổi Chi giờ (%) | Lập Xuân 08:45:59 → Mặt Trời thật | Lệch Mùng 1 Tết |
+|---|---:|---:|---:|---|---:|
+| Điện Biên | 103,02 | -23..+9 | 8,50% | 2027-02-04 08:23:59 (Thìn) | -22 phút |
+| Kinh tuyến chuẩn 105°E | 105,00 | -15..+16 | 6,03% | 2027-02-04 08:31:59 (Thìn) | -14 phút |
+| Hà Nội | 105,85 | -11..+20 | 6,27% | 2027-02-04 08:34:59 (Thìn) | -11 phút |
+| TP.HCM | 106,70 | -8..+23 | 7,38% | 2027-02-04 08:38:59 (Thìn) | -7 phút |
+| Đà Nẵng | 108,22 | -2..+29 | 10,91% | 2027-02-04 08:44:59 (Thìn) | -1 phút |
+| Phú Yên | 109,30 | +3..+34 | 14,34% | 2027-02-04 08:48:59 (Thìn) | +3 phút |
+
+### 9.2. Chu kỳ 51 kỳ Lập Xuân (2000–2050) & 4 mùa thiên văn Kepler
+
+Trong **51 năm (2000–2050)**, có **25/51 (49,02%)** năm Lập Xuân đến trước Tết, **1/51** năm trùng đúng ngày Tết, và **25/51 (49,02%)** năm đến sau Tết. Khi đổi sang Giờ Mặt Trời thật, **Điện Biên** lật Chi giờ Lập Xuân **10/51 (19,61%)** năm, còn **Đà Nẵng** là **0/51 (0,00%)**. Trên **50 chu kỳ mùa trọn (2000–2049)**, mùa Hạ dài **94,0025 ngày** so với mùa Đông **88,6605 ngày** (chênh **+5,3420 ngày**, tức **+6,03%**; năm nhiệt đới trung bình **365,2425 ngày**).
+
+### 9.3. Lưu ý đổi giờ lịch sử Việt Nam 1943–1975
+
+Trên **12.053 ngày (1943–1975)**, đồng hồ pháp định miền Nam chạy sớm +1 hoặc +2 giờ tới **9.630 ngày (79,90%)** (quên lùi làm lệch **40,66%** khung giờ), miền Bắc **3.715 ngày (30,82%)** (lệch **16,12%** khung giờ). Có **5.915 ngày (49,07%)** hai miền dùng múi giờ khác nhau và **636 ngày (5,28%)** ở miền Nam sổ múi giờ quốc tế khác bảng sách cổ — vì vậy người sinh 1943–1975 cần chọn đúng tỉnh sinh Bắc hay Nam.
+
+### 9.4. Đối chiếu năm Đinh Mùi 2027 với nền Trạch Nhật 151 năm (55.152 ngày)
+
+Quét trọn **1900–2050 (55.152 ngày)** cho thấy năm Đinh Mùi 2027 hoàn toàn bình thường, không hề hiếm ngày lành: Hoàng Đạo **50,01%** vs 2027 **50,56%** (z = +0,211), có cờ kỵ **38,06%** vs 2027 **37,57%** (z = -0,191), Hoàng Đạo sạch cờ **30,98%** vs 2027 **30,23%** (z = -0,306). Điểm tổng hợp trung bình 151 năm là **-0,1744** và nhãn *Thuận lợi (tham khảo)* chỉ chiếm **12,60%**. Ba vòng lịch độc lập rõ rệt: Hoàng Đạo với cờ kỵ (χ² = 0,004, có cờ 38,05% vs 38,08%), với 28 Tú (χ² = 0,000) và với 12 Trực (χ² = 0,21) — do hai vòng tất định mod 12 / mod 28 lệch pha đều.
+
 ## Phụ lục — Kiểm Chứng Hiệu Ứng Chung Chung (Barnum) Trên Thần Số Học Pytago & Chaldean
 
 *Lưu ý cho bạn đọc đón Tết:* phần phụ lục ngắn này chỉ ghi lại số liệu đối chứng nhằm minh bạch phương pháp chống lời giải thích chung chung "ai nghe cũng thấy đúng" — không bắt buộc đọc khi tra lịch xuất hành, xông đất hay chọn hướng.

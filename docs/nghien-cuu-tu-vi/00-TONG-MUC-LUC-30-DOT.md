@@ -189,7 +189,7 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 
 | STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
 | ---: | --- | --- | --- |
-| 66 | `66-DAI-SO-SONG-HANH-LUU-TRU-VA-DO-PHU-DOC-TIEN-TRINH.md` | Song ánh `Lộc Tồn ↔ Lưu Văn Xương (+3) ↔ Lưu Văn Khúc (2−x)` (`100/100` cặp Can, `1.368/3.600 = 38,00%`), `song_ky = 10% / 12%`, `76` sao bỏ sót ở `per_cung_reading.py`, độ phủ thực `doc_tien_trinh` (gồm `ma_dong()`): `def 97,09%`, `cung 39,79%`, `165/168` chính tinh | `#616` (`e7688fa0`) |
+| 66 | `66-DAI-SO-SONG-HANH-LUU-TRU-VA-DO-PHU-DOC-TIEN-TRINH.md` | Song ánh `Lộc Tồn ↔ Lưu Văn Xương (+3) ↔ Lưu Văn Khúc (2−Xương mod 12)` (`100/100` cặp Can, `1.368/3.600 = 38,00%`), `song_ky = 10% / 12%`, `76` sao bỏ sót ở `per_cung_reading.py`, độ phủ thực `doc_tien_trinh` (gồm `ma_dong()`): `def 97,09%`, `cung 39,79%`, `165/168` chính tinh | `#616` (`e7688fa0`) |
 | 67 | `67-DAI-SO-DAU-QUAN-THIEN-LECH-VONG-DOI-GIA-DAO-VA-THAN-CU.md` | Đẳng thức Đẩu Quân `(ln + 2 − Mệnh) mod 12` (`1.728/1.728`); `vong_doi.py` có `luu_y` không kèm tích cực Nam `30,56%` / Nữ `54,63%`; `gia_dao.py` `4/12` năm & `51,47%` cặp có `≥ 1` `"cân"`; `than_cu.py` `6/6` cung (`4/6` mới có `1` nguồn) | `#619` (`223db47f`) |
 | 68 | `68-DAI-SO-DV-PHU-THE-NIEN-GIAI-CHET-VA-THIEN-QUAN-36.md` | Nhánh chết chẵn–lẻ `Niên Giải` (`0/240`) trong `dai_van_luu_nien_phu_the.py`, `470.304/518.400 (90,7222%)` lá dính `≥ 1` ĐV `canh_bao` Phu Thê; `thien_quan_typology.py` `24/36` chưa định danh & `36/36` `khac_phu_mau` thô; `cdk_noi_tam.py` `19/19`; `so_sanh_6_phai` `0/240` rơi ô | `#623` (`1863995f`) |
 | 69 | `69-KIEM-TOAN-SOAT-BAI-NGU-HANH-NEN-VA-BIEN-TAP.md` | `soat_bai.py` vùng mù `22/61` sao (`vi_tri()` chỉ phủ `39/61`), va chạm `'quan phu'`, `'Tam hợp Thổ'` hoa/thường (`L248`); `ngu_hanh_nen.py` `25/25`, `5/5`, `45/168` ô lệch độ sáng; `bien_tap.NANG_LOI` `4/6` chặn oan vs `1/6` | `#633` (`98e02864`) |
@@ -202,3 +202,39 @@ Giữ nguyên các mục `1–4` của mốc `100` PR ở trên để tương th
 - `#625` (Đợt 159, `a61f3ce1`): **đóng `[QA Ca 303g]` (`P0/P1`)** — thêm `_SAFETY_REPLACEMENTS` trong `ngu_uan.py:sanitize_public_text()`, bọc `co_ban` và gỡ `27` khóa `founder_verified` trên `/api/tu-vi/star-profiles` (`33 → 0` vết tự hại, bảo toàn `'Tự tử (con nuôi)'`).
 - `#628` (Đợt 160, `1b78825c`): làm sạch hiển thị `get_archetype()` của `thien_quan_typology.py` (giữ nguyên JSON thô và khóa `iron_rule_note`/`paradigm_note`) & ghi chú chẵn–lẻ `0/240` `Niên Giải`.
 - `#629` (Đợt 161, `df6e5a05`): chặn `'gieo mình xuống sông'` (`linh_xuong_da_vu`) và `'thắt cổ'` (`cu_hoa_kinh`, bảo toàn `'thắt cổ chai'`) qua `sanitize_public_text()` ở `cach_cuc_sach.loi_doc()`, `analyzer.py`, `cach_cuc_named.py`.
+
+---
+
+## 9. Mốc `183` PR & `79` Chuyên Khảo Đã Gộp (bổ sung `#643..#698`, đúng `+22` PR & `+10` chuyên khảo sau mốc `161`)
+
+> **Quy ước kiểm đếm:** `161` (Mục 8) `+ 22` PR đã gộp (`10` chuyên khảo `70..79` + `12` bản vá/bảo mật/mục lục) `= 183` PR; **`79`** chuyên khảo (`01..79`). Khép kín **100%** kiểm toán mã nguồn Python không bị khóa của `engine/tu_vi/` (`engine/tu_vi/*.py` + `paradigm/` + `phu_the/`); `2` tệp giữ nguyên chỉ-đọc ngoài phạm vi sửa là `psychological_safety.py` và `report_pdf.py`. Kiểm định live `d12a96c4` xác nhận **`ĐẠT ĐÓNG CA 303` (`0 P0 / 0 P1 / 0 P2`)**.
+
+### 9.1. `10` chuyên khảo mới đã gộp (`70..79`)
+
+| STT | Tệp báo cáo | Chủ đề & phát hiện cốt lõi | PR |
+| ---: | --- | --- | --- |
+| 70 | `70-KIEM-TOAN-DO-NAM-SVG-XUAT-XU-DANH-MUC-VA-CDK-CACH-CUC.md` | `do_nam_svg.py` rơi `▸ Khoa` năm Nhâm (`"Tả Phụ"` vs `"Tả Phù"`), `provenance.py` (`10` mục), `danh_muc.py` (`59` sách), `cdk_cach_cuc_matcher.py` (`19` khóa, `798/1.728 = 46,18%`) | `#647` (`895f771e`) |
+| 71 | `71-KIEM-TOAN-HOA-LINH-CHU-DE-LOI-HAN-VA-DOC-SAU-NEN.md` | `hoa_linh_phai.py` (`288` ca), `chu_de.py` (`5/5` cung tay lệch tam phương), `loi_han.py` (`122` dòng, lỗi `'1990'`), `doc_sau_nen.py` (`flock` + `os.replace`) | `#649` (`a3822ee6`) |
+| 72 | `72-KIEM-TOAN-PHU-THE-TRAITS-DANG-SON-TRUC-VA-FEEDBACK.md` | `phu_the_partner_traits.py` (`28/104` rỗng `"trait"`, `12` `*_X_single` bắn nhầm `468/1.728`), `dang_son_truc.py` (`144` cặp `1:1:1`), `phu_the_signals.py`, `feedback_store.py` | `#655` (`2119216b`) |
+| 73 | `73-KIEM-TOAN-VIET-NAMES-ALIASES-BO-PHU-TINH-VA-VONG-SAO.md` | `viet_names.py` (`108` khóa / `114` sao), `star_aliases.py`/`bo_phu_tinh.py` mở SQLite RW, `vong_sao.py` (`14/11/45`) | `#665` (`c338bb7c`) |
+| 74 | `74-KIEM-TOAN-SUA-CUNG-LUAT-VAN-VA-CONCEPT-DICT.md` | `sua_cung.py` (`7` dòng, `13` ý), `luat_van.py` (`54/54` luật, `96/144`), `concept_dict.py` (`686` mục vs docstring `"320"`, `'Tự tử'` = con nuôi) | `#668` (`2770fc52`) |
+| 75 | `75-KIEM-TOAN-HOA-KY-MIEU-VUONG-HAM-VA-DEEP-PDF.md` | `hoa_ky.py` lệch `44/168` ô giữa *Toàn Thư* Q2 (nguồn trích) và *Tân Biên* (gồm `Thất Sát@Tuất` `miếu ↔ hãm`), `mieu_vuong_ham.py` (`54/161`), `deep_reading_pdf.py` thoát XSS `100%` | `#671` (`315edb13`) |
+| 76 | `76-KIEM-TOAN-CAU-SACH-CHIEU-DOM-CACH-CUC-VA-FROM-BIRTH.md` | `cau_sach.py` (`56/161` lệch nhóm sáng/tối tách `7` ô `None`, hoặc `59/168` có bù `loi_quyen_2.bu`; `14` đảo cực trên `161` ô / `17` trên `168` ô, tách `6` ô `"bất đắc"`, lọt `'t\u200bự_s*át'` — đã đính chính từ bản đầu `63/168` ở `#700`), `chieu_dom_kinh_an_sao.py` (`19` sao đều `144`), `cach_cuc_sach.py` (`134` cách, `94,73%`), `from_birth.py` (thiếu `early_zi` ở Chiếu Đởm) | `#683` (`81482a95`), đính chính `#700` (`671f0681`) |
+| 77 | `77-KIEM-TOAN-5-MO-DUN-GOC-CUOI-ENGINE-TU-VI.md` | Khép kín `78/80` tệp gốc: `chinh_tinh.py` (`14` sao, `12/14` trống `lac_dia`), `toan_thu_q1.py` (`289`), `toan_thu_q3_sau.py` (`60`/`100`), `tan_bien.py` (`767`), `_data_path.py` | `#686` (`7a5db0c4`) |
+| 78 | `78-KIEM-TOAN-CUNG-SAU-NGU-UAN-VA-PARADIGM.md` | Định lý chẵn–lẻ `tam_hop_loc_ton` (`30/120` hình thức vs **`12/60 = 20,00%` Hoa Giáp hợp lệ**, `6` can `0/6`), `cung_sau.py` (`144/144`), `ngu_uan.py`, trọn bộ `8/8` `paradigm/` | `#694` (`855ab222`) |
+| 79 | `79-KIEM-TOAN-PHU-THE-SUBPACKAGE-56-LUAT.md` | Trọn bộ `7` tệp `phu_the/` (`4.429` dòng, `56` luật `v2/v3/v4`, `1` định nghĩa `_PAIR_COMBO_MAP`), phát hiện `"dễ ngoại tình"` bắn sống **`11/32` ca `Tử-Tham`** (`trong_cung.py:172`) | `#698` (`a2c5f40f`) |
+
+### 9.2. `12` bản vá lỗi, an toàn, bảo mật & mục lục đã gộp (`#643..#696`)
+
+- `#643` (Đợt 163, `44bb3fe5`): mở rộng `soat_bai.vi_tri()` `39 → 60/61` sao, `re.I` `"tam hợp thổ"`, siết `bien_tap.NANG_LOI`, né va chạm `"Thiên Y"` Bát Trạch ở `phan_bien_ket_qua_user.py`.
+- `#645` (Đợt 164, `f3fbf272`): cập nhật Tổng Mục Lục mốc `161` PR & `69` chuyên khảo.
+- `#648` (Đợt 166, `bc60b8aa`): lọc lại `cach_cucs` từ cache cũ, `as_uri() + "?mode=ro"` cho `danh_muc.py`.
+- `#659` (Đợt 169, `b4a8084d`): lấy `do_nam_svg.TU_HOA` trực tiếp từ `an_sao.TU_HOA_TABLE` (sửa rơi `▸ Khoa` năm Nhâm).
+- `#662` (Đợt 170, `e9939096`): sửa crash `loi_han.cho_khoi()` năm 4 chữ số & cố định thứ tự `sorted()` ở `chu_de.py`.
+- `#669` (Đợt 173, `38ff63ff`): xóa `11` điểm rò thông điệp lỗi `{e}` ở `api/tu_vi_3layer.py` & `api/tu_vi_routes.py`.
+- `#674` (Đợt 175, `4dfe62ba`): khóa SQLite `?mode=ro` + `as_uri()` + `try/finally` cho `star_aliases.py`, `bo_phu_tinh.py`, `vong_sao.py`.
+- `#679` (Đợt 176, `02fb5470`): khóa `*_single` đúng `len == 1` (`multi_key: 468 → 0`), sửa `Đồng-Lương 4_10 → 2_8` (`36` ca), bỏ `"trait": ""` & `v-if="t.trait"`.
+- `#681` (Đợt 177, `42eaa329`): docstring `concept_dict.py` `320 → 686`, gỡ `Path` thừa & cụm nội bộ ở `dang_son_truc.py`/`feedback_store.py`.
+- `#684` (Đợt 179, `3682f3b7`): `_safety_forms_all()` bịt lách kép `'t\u200bự_s*át'`, truyền `early_zi` ở `cast_chieu_dom_from_birth()`, sửa chú thích `19` sao.
+- `#691` (Đợt 181, `e3b6d5da`): đồng bộ `hoa_ky.py` theo đúng *Toàn Thư* Q2 (`o_van_han`: `40 → 49` ô `miếu`; `o_la_goc` dùng `nhom_sang`).
+- `#696` (Đợt 183, `8e641482`): kín `8/8` tổ hợp `_safety_forms_all()`, chặn `str(e)` ở `yi_tuvi_analyze` & chuẩn `6` nhãn log `api/tu_vi_3layer.py`.

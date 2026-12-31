@@ -224,6 +224,8 @@ BOOK_TITLES = {
     "nhan-tuong-ma-y-toan-bien-thai-thanh": "Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám & Thủy Kính Tập",
     "nhan-tuong-nhan-luan-dai-thong-phu-pd": "Nhân Luân Đại Thống Phú — Khâm Định Tứ Khố Toàn Thư (Trương Hành Giản & Tiết Diên Niên)",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Ngọc Quản Chiếu Thần Cục — Khâm Định Tứ Khố Toàn Thư (Tống Tề Khưu · Kỷ Quân đề yếu)",
+    "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nguyệt Ba Đỗng Trung Ký — Khâm Định Tứ Khố Toàn Thư (Chín thiên cổ · Kỷ Quân đề yếu)",
+    "nhan-tuong-darwin-bieu-cam-1872-pd": "Biểu cảm Cảm xúc ở Người — Charles Darwin (1872 / ấn bản 1899 · Gutenberg #1227)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
     "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
@@ -297,6 +299,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-ma-y-toan-bien-thai-thanh": "Nhân Tướng Học",
     "nhan-tuong-nhan-luan-dai-thong-phu-pd": "Nhân Tướng Học",
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Nhân Tướng Học",
+    "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nhân Tướng Học",
+    "nhan-tuong-darwin-bieu-cam-1872-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }
@@ -668,11 +672,38 @@ def _is_md_table_sep(line: str) -> bool:
     return bool(_re.fullmatch(_TABLE_SEP_RE, line.strip()))
 
 
+def _strip_html_comments(text: str) -> str:
+    """Loại bỏ chú thích HTML <!-- ... --> theo vòng lặp tuyến tính O(n)."""
+    out: list[str] = []
+    pos = 0
+    prev_comment_at_sol = False
+    while True:
+        start = text.find("<!--", pos)
+        if start == -1:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        at_sol = (
+            start == 0
+            or text[start - 1] == "\n"
+            or (start == pos and prev_comment_at_sol)
+        )
+        end = text.find("-->", start + 4)
+        if end == -1:
+            break
+        pos = end + 3
+        if at_sol:
+            while pos < len(text) and text[pos] in (" ", "\t"):
+                pos += 1
+        prev_comment_at_sol = at_sol
+    return "".join(out)
+
+
 def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
     import html as _html
 
     blocks: list[str] = []
-    lines = md_text.splitlines()
+    lines = _strip_html_comments(md_text).splitlines()
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
@@ -719,7 +750,7 @@ def _markdown_to_safe_pdf_html(title: str, subtitle: str, md_text: str) -> str:
             continue
         para_lines = [line.strip()]
         i += 1
-        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", ">", "|", "- ", "* ")):
+        while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ", "* ")):
             para_lines.append(lines[i].strip())
             i += 1
         blocks.append(f"<p>{_escape_inline_md(' '.join(para_lines))}</p>")

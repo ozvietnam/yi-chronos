@@ -169,7 +169,7 @@ def _classify_tu_tham_bias(
         ket_luan = "🎯 THIÊN VẬT CHẤT — bạn đời có CHÍ TIẾN THỦ"
     elif score_dt > score_vc + 1:
         bias = "duc_tinh"
-        ket_luan = "⚠ THIÊN DỤC TÌNH — trước hôn nhân nhiều sóng gió, sau dễ ngoại tình"
+        ket_luan = "⚠ THIÊN DỤC TÌNH — sách cổ lưu ý đường tình cảm nhiều xao động; nên giữ đối thoại cởi mở và ranh giới rõ ràng hai phía"
     else:
         bias = "trung_hoa"
         ket_luan = "⚖ TRUNG HÒA — chưa nghiêng rõ; cần xem kèm đại vận"

@@ -30,7 +30,12 @@ def test_hoa_ky_vs_books_va_mieu_vuong_ham() -> None:
     hk = k174.audit_hoa_ky_vs_books()
     mvh = k174.audit_mieu_vuong_ham()
     assert hk == snap["hoa_ky_vs_books"]
-    assert mvh == snap["mieu_vuong_ham"]
+    # Ảnh chụp lịch sử Đợt 174 ghi nhận chuỗi CLI chứa 'Founder' trước Đợt 190
+    assert snap["mieu_vuong_ham"]["cli_mentions_founder"] is True
+    assert mvh["cli_mentions_founder"] is False
+    assert {k: v for k, v in mvh.items() if k != "cli_mentions_founder"} == {
+        k: v for k, v in snap["mieu_vuong_ham"].items() if k != "cli_mentions_founder"
+    }
     assert hk["total_cells"] == 168
     assert hk["o_van_han_both_mieu_count"] == 22
     assert hk["o_van_han_tan_bien_only_mieu_count"] == 18

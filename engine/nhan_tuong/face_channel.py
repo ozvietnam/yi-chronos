@@ -286,7 +286,7 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
         "facs_observation": {
             "action_units": aus_valid,
             "note_vi": (
-                "Biểu cảm cơ mặt (theo hệ thống mã hóa biểu cảm cơ mặt — FACS — của Ekman & Friesen, 1978) chỉ phản ánh trạng thái tại thời điểm chụp. "
+                "Biểu cảm cơ mặt (theo hệ thống mã hóa biểu cảm cơ mặt của Ekman & Friesen, 1978) chỉ phản ánh trạng thái tại thời điểm chụp. "
                 "Tâm Tướng Thiên nhắc: 'Vui giận không lộ ra sắc mặt... người khéo che cũng có thể giữ vẻ điềm tĩnh', vì vậy không suy diễn đạo đức hay lòng người từ một tấm ảnh."
             ),
         },
@@ -295,6 +295,6 @@ def analyze_face(face_in: FaceInput, image: Image.Image | None = None) -> dict[s
             "Tâm Tướng Thiên — zh.wikisource.org rev=207991",
             "Tuân Tử Phi Tướng Thiên — zh.wikisource.org rev=382201",
             "Ward et al. (2018), JAMA Facial Plastic Surgery",
-            "Ekman & Friesen (1978), FACS",
+            "Ekman & Friesen (1978), hệ thống mã hóa biểu cảm cơ mặt",
         ],
     }

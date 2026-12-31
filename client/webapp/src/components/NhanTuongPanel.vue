@@ -24,7 +24,9 @@ import GaltonFingerChart from "./nhanTuong/GaltonFingerChart.vue";
 import CheiroPalmGuide from "./nhanTuong/CheiroPalmGuide.vue";
 import ClassicalMonographShelf from "./nhanTuong/ClassicalMonographShelf.vue";
 import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
+import VoiceReadingPrompts from "./nhanTuong/VoiceReadingPrompts.vue";
 import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
+import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1188,6 +1190,10 @@ onBeforeUnmount(() => {
               <summary>Bản đồ tương tác: Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân)</summary>
               <NguNhacTuDocGuide />
             </details>
+            <details class="nt-mini-details nt-ngunhac-drawer">
+              <summary>Đối chiếu Đông – Tây: Cổ thư gặp Khoa học biểu cảm (Darwin · Galton)</summary>
+              <EastWestBridgeCard />
+            </details>
           </div>
         </div>
       </div>
@@ -1346,6 +1352,7 @@ onBeforeUnmount(() => {
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
       <div v-show="activeChannel === 'demeanor'" class="nt-panel">
+        <VoiceReadingPrompts />
         <div class="nt-voice-bar">
           <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
             {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
@@ -1469,6 +1476,7 @@ onBeforeUnmount(() => {
               <label>Tỷ lệ phe mình (%) <input v-model="form.t0.self_party_pct" type="number" min="0" max="100" placeholder="tuỳ chọn" aria-label="Phần trăm phe mình Bát Tự (chế độ ảnh)" /></label>
             </div>
           </div>
+          <VoiceReadingPrompts />
           <div class="nt-voice-bar">
             <button type="button" class="nt-btn-secondary" :disabled="voiceMeasuring" @click="runVoiceMeter5s">
               {{ voiceMeasuring ? "Đang đo nhịp giọng (5 giây)…" : "Đo nhịp giọng 5 giây (không lưu ghi âm)" }}
@@ -1714,10 +1722,10 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton).
+            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 6 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 8 ấn phẩm PDF cổ điển">
             <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
               <span class="nt-pdf-sub">Song ngữ Hán–Việt · 11 mục dẫn đọc &amp; phản biện</span>
@@ -1730,6 +1738,10 @@ onBeforeUnmount(() => {
               <span class="nt-pdf-title">Ngọc Quản Chiếu Thần Cục</span>
               <span class="nt-pdf-sub">27 tr A5 · Song ngữ 12 chương Tứ Khố Toàn Thư</span>
             </a>
+            <a href="/api/library/restored-books/nhan-tuong-nguyet-ba-dong-trung-ky-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Nguyệt Ba Đỗng Trung Ký</span>
+              <span class="nt-pdf-sub">13 tr A5 · Cửu Thành, Thanh Âm &amp; Bảy tấc mặt</span>
+            </a>
             <a href="/api/library/restored-books/nhan-tuong-nhan-luan-dai-thong-phu-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Nhân Luân Đại Thống Phú</span>
               <span class="nt-pdf-sub">34 tr A5 · 10 phần &amp; 3 lưu ý đọc phản biện</span>
@@ -1741,6 +1753,10 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Cheiro &amp; Galton (1892)</span>
               <span class="nt-pdf-sub">13 chương vân tay tiếng Việt &amp; 3 kiểm định hiện đại</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Charles Darwin (1872)</span>
+              <span class="nt-pdf-sub">13 tr A5 · Song ngữ Anh–Việt đối chiếu Đông–Tây</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
