@@ -27,7 +27,7 @@ Trong *Phàm lệ (d.17–50)*, Mậu Hy Ung vạch ra **kỷ luật làm từ �
 - **Khởi nguồn Khí – Vị và Thất phương – Thập tễ (d.29–408):** Mở đầu bằng *Nguyên bản dược tính khí vị sinh thành chỉ quy* (*d.29*), tiếp nối **Luận Thất phương bản nghĩa** (*d.93*: Đại, Tiểu, Hoãn, Cấp, Kỳ, Ngẫu, Phục — *kèm phụ lục d.101–230*), **Luận Thập tễ bản nghĩa** (*d.231*: Tuyên, Thông, Bổ, Tiết, Khinh, Trọng, Hoạt, Sáp, Táo, Thấp — *kèm bổ di d.382–408*).
 - **Ngũ tạng khổ dục bổ tả và Chế phương hòa tễ (d.409–684):** Gom hàng loạt chuyên luận lâm sàng đắt giá: *Ngũ tạng khổ dục bổ tả luận* (*d.409*), *Dược tính sai biệt luận* (*d.547*), *Tạng khí pháp thời* (*d.569*), *Chế phương hòa tễ đại pháp* (*d.621*), và *Thông bình hư thực luận* (*d.684*).
 - **Ẩn dụ đường tiếp lương và Bảo hộ vị khí (d.697–712):** Mậu Hy Ung ví **Cốc khí (Vị khí) như đường lương thực của quốc gia** (*hướng đạo*): *đường lương đứt thì vạn quân lập tức tan rã; vị khí bại thì trăm thuốc khó thi hành!* Từ đó ông đặt **10 lằn ranh bảo hộ Vị khí cực sắc nét**: ích âm tránh khổ hàn; ích dương phòng tiết khí; khử phong đừng táo tán quá; tiêu thử chớ hạ thông bừa; tả lỵ cấm gia tiêu đạo; trệ hạ kiêng *Mang tiêu, Ba đậu, Khiên ngưu*; thai tiền tiết tả kiêng *Đương quy*; sản hậu hàn nhiệt kiêng *Cầm, Liên, Chi tử*; đinh thũng ung nhọt sâu chưa vỡ kiêng *Đương quy*; đậu chẩn cấm vọng hạ! Toàn bộ nguyên tắc này giải thích vì sao *Mậu Hy Ung* luôn đòi thầy thuốc cân nhắc ba lần trước khi hạ bút kê bất kỳ vị thuốc nào có nguy cơ thương tổn hậu thiên Tỳ Vị.
-- **Duy hư và hỏa là khó trị — Hỏa tức là Khí (d.713–788):** Dẫn thẳng lời **Lý Đông Viên** (*Đợt 69*): *hỏa và nguyên khí không cùng đứng song song*, đồng thời khẳng định **tâm – khí – hỏa vốn một vật hai trạng thái**: bình thường gọi *thiếu hỏa sinh khí / thủy hỏa ký tế*, lệch quá hóa *tráng hỏa thực khí* (*ví như nước chảy đóng băng dày, tan lại như cũ*). Khép bằng *Thượng thịnh hạ hư gốc ở Thận thủy chân âm bất túc* (*d.768*) và *Âm tinh dương khí bổ ích bất đồng* (*d.788*).
+- **Duy hư và hỏa là khó trị — Hỏa tức là Khí (d.713–788):** Dẫn thẳng lời **Lý Đông Viên** (*Đợt 69*): *hỏa và nguyên khí không cùng đứng song song*, đồng thời khẳng định **hỏa và khí vốn một vật hai trạng thái**: bình thường gọi *thiếu hỏa sinh khí / thủy hỏa ký tế*, lệch quá hóa *tráng hỏa thực khí* (*ví như nước chảy đóng băng dày, tan lại như cũ*). Khép bằng *Thượng thịnh hạ hư gốc ở Thận thủy chân âm bất túc* (*d.768*) và *Âm tinh dương khí bổ ích bất đồng* (*d.788*).
 
 ---
 
@@ -35,7 +35,7 @@ Trong *Phàm lệ (d.17–50)*, Mậu Hy Ung vạch ra **kỷ luật làm từ �
 # Quyển 2 — Chư bệnh ứng kỵ dược tổng lệ (27.704 chữ — Dày nhất toàn thư!)
 
 Chỉ riêng **Quyển 2** (**27.704 chữ Hán**, **2.645 dòng**) đã chiếm gần **10% tổng số chữ và 15% tổng số dòng toàn bộ 33 tệp**, trở thành **bảng tra cứu cấm kỵ dược vật vĩ đại nhất Đông y cổ truyền**:
-- **Nhóm thuốc phân theo công năng (d.20–306):** Mở màn bằng danh mục thuốc *Bổ khí* (*Nhân sâm, Hoàng kỳ, Nhị truật, Nhân bào, Hồng duyên* — *ghi chú hiện đại: chỉ lưu tư liệu lịch sử, tuyệt đối không dùng khoáng chất hay độc vật*), *Ôn bổ*, *Hoạt huyết*, kèm bảng cấm kỵ theo từng cơ chế (*cấm phá khí, thăng phát, tân nhiệt, khổ hàn, thu liễm*).
+- **Nhóm thuốc phân theo công năng (d.20–306):** Mở màn bằng danh mục thuốc *Bổ khí* (*Nhân sâm, Hoàng kỳ, Nhị truật, Nhân bào, Hồng duyên* — *ghi chú hiện đại: chỉ lưu tư liệu lịch sử, tuyệt đối không dùng chế phẩm hay độc vật cổ*), *Ôn bổ*, *Hoạt huyết*, kèm bảng cấm kỵ theo từng cơ chế (*cấm phá khí, thăng phát, tân nhiệt, khổ hàn, thu liễm*).
 - **Ngũ tạng lục phủ hư thực môn (d.307 trở đi):** Lập ma trận **cấm kỵ trực tiếp cho từng tạng phủ hư hay thực** (*tâm hư, can hư, tỳ hư, phế hư, thận hư*) để thầy thuốc tra chéo trước khi kê bất kỳ đơn thuốc nào — **tránh cảnh thuốc tốt thành thuốc độc** mà *Dụ Xương* hết lời tán thưởng!
 
 ---
@@ -47,7 +47,7 @@ Ba quyển khoáng vật (**26.038 chữ Hán**, **1.476 dòng**) khảo cứu k
 - **Quyển 3 — Thượng phẩm (chọn 14 / 73 loài):** Khởi đầu từ *Đan sa, Vân mẫu, Thạch chung nhũ, Phàn thạch, Mang tiêu, Phác tiêu, Huyền minh phấn, Hoạt thạch, Không thanh, Tử thạch anh, Xích thạch chi, Vô danh dị, Lục phàn, Thiết tú*.
 - **Quyển 4 — Trung phẩm (chọn 18 / 87 loài):** *Hùng hoàng, Thạch lưu hoàng, Thực diêm* cùng các khoáng chất trung phẩm thiết yếu.
 - **Quyển 5 — Hạ phẩm (chọn 23 / 93 loài):** *Phục long can, Thạch khôi, Tỳ sương* cùng nhóm khoáng chất công phạt.
-- **Cảnh báo an toàn y khoa tối quan trọng:** Khối Ngọc thạch bộ chứa nhiều chất độc cực mạnh như thủy ngân (**Đan sa**), asen (**Hùng hoàng, Tỳ sương**), lưu huỳnh (**Thạch lưu hoàng**) — bản thân *d.638* Quyển 3 còn chép lời kiêng ăn kiều mạch tới trọn đời! Toàn bộ chỉ phục vụ **nghiên cứu lịch sử dược học thế kỷ XVII**, **tuyệt đối cấm thử nghiệm tự dùng**.
+- **Cảnh báo an toàn y khoa tối quan trọng:** Khối Ngọc thạch bộ chứa nhiều chất độc cực mạnh như thủy ngân (**Đan sa**), asen (**Hùng hoàng, Tỳ sương**), lưu huỳnh (**Thạch lưu hoàng**) — riêng mục **Lục phàn** (*d.638* Quyển 3) còn chép lời kiêng ăn kiều mạch tới trọn đời! Toàn bộ chỉ phục vụ **nghiên cứu lịch sử dược học thế kỷ XVII**, **tuyệt đối cấm thử nghiệm tự dùng**.
 
 ---
 
@@ -55,23 +55,23 @@ Ba quyển khoáng vật (**26.038 chữ Hán**, **1.476 dòng**) khảo cứu k
 # Quyển 6 – 11 (96.340 chữ / 5.476 dòng): Thảo bộ — Khối đồ sộ nhất toàn thư
 
 Riêng **6 quyển Thảo bộ** (**96.340 chữ Hán**, **5.476 dòng**) đã chiếm **33,2% toàn bộ dung lượng sách**, chọn sơ giải **174 vị cốt lõi** từ 447 loài cổ:
-- **Thượng phẩm thượng (Q.6 — 20.724 chữ / 1.147 dòng; chọn 32 / 87 loài):** Mở màn từ *Hoàng tinh, Xương bồ, Cam cúc hoa, Thiên môn đông*, **Nhân sâm** (*d.154–282*) và *Cam thảo*. Riêng mục **Giản ngộ của Nhân sâm (d.259–282)** là bài học mẫu mực đáng đặt cạnh *Từ Đại Xuân* (**Đợt 87, 93**): *kẻ khen chỉ kể cái hay mà quên cái ngắn, kẻ chê vin một vết tỳ mà bỏ cả viên ngọc — dùng trễ khi đáng dùng hoặc dùng bừa khi không đáng dùng đều sai như nhau!* Ông liệt kê đủ chỉ định chuẩn (*dương khí hãm vào âm phận do lao lực, thất huyết, thương thử khí đoản, tỳ vị hư không tiêu cơm, băng hậu khí hư*) đồng thời **cấm dứt khoát khi Phế có nhiệt** (*ho đờm, thổ huyết, chảy máu mũi, nội nhiệt cốt chưng, âm hư hỏa động* — dẫn thẳng lời **Vương Hảo Cổ** ở *Đợt 67*: *Phế nhiệt lại hại Phế!*), cùng lúc ban sởi (*sa chẩn*) mới phát nóng mà chưa nổi đốm!
+- **Thượng phẩm thượng (Q.6 — 20.724 chữ / 1.147 dòng; chọn 32 / 87 loài):** Mở màn từ *Hoàng tinh, Xương bồ, Cam cúc hoa, Thiên môn đông*, **Nhân sâm** (*d.154–282*) và *Cam thảo*. Riêng mục **Giản ngộ của Nhân sâm (d.259–282)** là bài học mẫu mực đáng đặt cạnh *Từ Đại Xuân* (**Đợt 87, 93**): *kẻ khen chỉ kể cái hay mà quên cái ngắn, kẻ chê vin một vết tỳ mà bỏ cả viên ngọc — dùng trễ khi đáng dùng hoặc dùng bừa khi không đáng dùng đều sai như nhau!* Ông liệt kê đủ chỉ định chuẩn (*dương khí hãm vào âm phận do lao lực, thất huyết, thương thử khí đoản, tỳ vị hư không tiêu cơm, sản hậu khí suyễn, đậu hậu khí hư*) đồng thời **cấm dứt khoát khi Phế có nhiệt** (*ho đờm, thổ huyết, chảy máu mũi, nội nhiệt cốt chưng, âm hư hỏa động* — dẫn thẳng lời **Vương Hảo Cổ** ở *Đợt 67*: *Phế nhiệt lại hại Phế!*), cùng lúc ban sởi (*sa chẩn*) mới phát nóng mà chưa nổi đốm!
 - **Thượng phẩm hạ (Q.7 — 9.125 chữ / 548 dòng; chọn 25 / 53 loài):** *Lam thực, Khung cùng*, **Hoàng liên** (kèm hệ thống mục *Giản ngộ* xuyên suốt quyển).
-- **Trung phẩm thượng (Q.8 — 15.140 chữ / 871 dòng; chọn 30 / 62 loài):** *Can khương, Sinh khương, Nhĩ thực* cùng nhóm ôn trung.
-- **Trung phẩm hạ (Q.9 — 24.522 chữ / 1.385 dòng — Dày nhì toàn thư!; chọn 36 / 78 loài):** Chuyển dịch thêm *1 vị sang Mộc bộ, 1 vị sang Quả bộ, 4 vị sang Thái bộ*.
+- **Trung phẩm thượng (Q.8 — 15.140 chữ / 871 dòng; chọn 30 / 62 loài):** *Can khương, Sinh khương, Tỉ nhĩ thực (Thương nhĩ tử)* cùng nhóm ôn trung.
+- **Trung phẩm hạ (Q.9 — 24.522 chữ / 1.385 dòng — Dày nhì toàn thư!; chọn 36 / 78 loài):** Chuyển **vào Q.9** thêm *1 vị từ Mộc bộ (Hoắc hương), 1 vị từ Quả bộ (Đậu khấu), 4 vị từ Thái bộ (Giả tô, Tô, Hương nhu, Bạc hà)*.
 - **Hạ phẩm thượng (Q.10 — 12.343 chữ / 682 dòng; chọn 16 / 62 loài):** *Phụ tử, Bán hạ, Đại hoàng* (*nhóm công phạt hiểm yếu!*).
 - **Hạ phẩm hạ (Q.11 — 14.486 chữ / 843 dòng; chọn 35 / 105 loài):** *Hà thủ ô, Uy linh tiên, Khiên ngưu tử* cùng nhóm thảo dược hạ phẩm.
 
 ---
 
 <!-- page 7 -->
-# Quyển 12 – 30 (96.217 chữ / 5.602 dòng): Mộc, Nhân, Thú, Cầm, Trùng ngư, Quả, Mễ cốc, Thái và Bổ di
+# Quyển 12 – 30 (121.245 chữ / 7.086 dòng): Mộc, Nhân, Thú, Cầm, Trùng ngư, Quả, Mễ cốc, Thái và Bổ di
 
-Nửa sau bộ sách (**96.217 chữ Hán**, **5.602 dòng**) phủ kín **7 bộ tự nhiên còn lại** cùng quyển **Bổ di**:
+Nửa sau bộ sách (**121.245 chữ Hán**, **7.086 dòng — chiếm 41,8% toàn thư**) phủ kín **7 bộ tự nhiên còn lại** cùng quyển **Bổ di**:
 - **Mộc bộ (Q.12–14 — 45.758 chữ / 2.604 dòng; chọn 84 / 263 loài):** *Thượng (Q.12: Quế, Tùng chi, Hòe thực)*, *Trung (Q.13: Tang bạch bì, Trúc diệp, Ngô thù du, Binh lang, Chi tử)*, *Hạ (Q.14: Ba đậu, Thục tiêu, Tạo giáp)*.
 - **Nhân – Thú – Cầm (Q.15–19 — 25.028 chữ / 1.471 dòng):** Gồm *Nhân bộ (Q.15: 11 vị + 3 vị Trần Tàng Khí)*, *Thú bộ 3 phẩm (Q.16–18: Long cốt, Xạ hương, Ngưu hoàng, Lộc nhung, Mi giác)*, và *Cầm bộ (Q.19: 4/56 loài, mở đầu Ô cốt kê)*.
 - **Trùng ngư bộ (Q.20–22 — 19.970 chữ / 1.182 dòng):** Chọn *46 / 187 loài* (*Thạch mật, Mẫu lệ, Vị bì, Miết giáp, Thiềm tô* — lưu ý *Q.22* tiêu đề bản Tứ Khố cũng ghi *Trung phẩm* tương tự *Q.21*).
-- **Quả – Mễ cốc – Thái (Q.23–29 — 25.175 chữ / 1.485 dòng):** Gồm *Quả bộ (Q.23: 20 loài + 3 loài Mộc bộ chuyển sang)*, *Mễ cốc (Q.24–26: Hồ ma, Đại đậu, Xích tiểu đậu, Đậu, Rượu, Giấm/Khổ tửu, Tương)*, và *Thái bộ (Q.27–29: Hồ tuy, Đông qua, Bạch giới, Lai phục, Thông bạch, Cửu thái, Mã xỉ hiện, Tấp/Ngư tinh thảo)*.
+- **Quả – Mễ cốc – Thái (Q.23–29 — 25.175 chữ / 1.485 dòng):** Gồm *Quả bộ (Q.23: 20 loài + 3 loài Mộc bộ chuyển sang)*, *Mễ cốc (Q.24–26: Hồ ma, Đại đậu, Xích tiểu đậu, Đậu thị, Rượu, Giấm/Khổ tửu, Tương)*, và *Thái bộ (Q.27–29: Hồ tuy, Đông qua, Bạch giới, Lai phục, Thông bạch, Cửu thái, Mã xỉ hiện, Tập thái/Ngư tinh thảo)*.
 - **Bổ di (Q.30 — 5.314 chữ / 344 dòng):** Bổ sung các vị thường dùng chưa ghi trong *Bản kinh* (*Hoàng thổ, Khâu dẫn nê*).
 
 ---

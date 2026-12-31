@@ -180,7 +180,7 @@ def test_w96_domain_accuracy_and_scholarly_notes() -> None:
         "153.704",
         "9.038",
         "Vương Khả Nam",
-        "Phổ Đức tự",
+        "Phổ Đức",
         "Lạc Thư vô dự ư Dịch",
         "Phong chi Chấn",
         "Trần Ngạn Thăng",
