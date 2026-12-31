@@ -133,7 +133,7 @@
 * **Đệ 36 & 39 Nạn — Tại Sao Thận Có Hai Quả Mà Nói 6 Tạng 5 Phủ:** Hai quả thận không giống nhau: **quả bên trái là Thận**, **quả bên phải là Mệnh Môn** *(nơi tinh thần trú ngụ, nguyên khí buộc vào; nam giữ tinh, nữ buộc bào thai)*. Vì thế tính Tạng thành 6 *(Ngũ Tạng + Mệnh Môn)*, còn Tam Tiêu thuộc ngoại phủ không nối riêng một Tạng nên xét hệ biểu lý chỉ gọi 5 Phủ *(hoặc cộng Tam Tiêu thành 6 Phủ ở Nạn 38)*.
 * **Đệ 37 Nạn — Ngũ Tạng Thông Cửu Khiếu:** Phế thông **Mũi** *(biết thơm thối)*; Can thông **Mắt** *(biết trắng đen)*; Tỳ thông **Miệng** *(biết vị cơm gạo)*; Tâm thông **Lưỡi** *(biết năm vị)*; Thận thông **Tai** *(biết năm âm)*. Khí Phủ dương tắc thành ung nhọt; khí Tạng âm tắc kết **Quan Cách**.
 * **Đệ 40 Nạn — Mũi Ngửi Mùi (Hỏa Tâm) & Tai Nghe Tiếng (Kim Phế):** Phế Kim sinh ở **Tỵ** *(phương Nam Hỏa Tâm chủ mùi)* nên mũi ngửi được hương vị; Thận Thủy sinh ở **Thân** *(phương Tây Kim Phế chủ tiếng)* nên tai nghe rõ âm thanh! *(Đây là phép Trường Sinh 12 Vòng kinh điển nối Ngũ Hành Tạng Phủ trong Y Dịch!)*.
-* **Đệ 41 Nạn — Can Có Hai Thùy Chính:** Can là Mộc phương Đông ứng mùa Xuân, vạn vật mới nảy mầm còn non gần Thái Âm mà xa Thái Dương nên hình tượng chia hai tâm, ứng hình **hai lá mầm**.
+* **Đệ 41 Nạn — Can Có Hai Thùy Chính:** Can là Mộc phương Đông ứng mùa Xuân, vạn vật mới nảy mầm còn gần Thái Âm mà lìa Thái Dương cũng chẳng xa nên hình tượng chia hai tâm, ứng hình **hai lá mầm**.
 
 ---
 
@@ -145,7 +145,7 @@
 
 1. **Đệ 42 Nạn — Chiều Dài Ruột Dạ Dày & Trọng Lượng Dung Tích Tạng Phủ (Số Đo Cổ Điển):**
 * **Dạ dày (Vị):** chu vi 1 thước 5 tấc, kính 5 tấc, dài 2 thước 6 tấc, chứa **3 đấu 5 thăng** *(2 đấu cơm + 1 đấu 5 thăng nước)*; nặng **2 cân 2 lạng**.
-* **Tiểu Trường:** kính 2 tấc rưỡi, dài **3 trượng 2 thước**, xoắn trái 16 khúc, chứa 2 đấu 4 thăng cơm + 6 thăng 3 hợp nước; nặng **2 cân 14 lạng**.
+* **Tiểu Trường:** chu vi 2 tấc rưỡi, kính **8 phân 1/3**, dài **3 trượng 2 thước**, xoắn trái 16 khúc, chứa 2 đấu 4 thăng cơm + 6 thăng 3 hợp nước; nặng **2 cân 14 lạng**.
 * **Hồi Trường & Đại Trường:** chu vi 4 tấc, dài **2 trượng 1 thước**, xoắn phải 16 khúc; nặng **2 cân 12 lạng**.
 * **Quảng Trường (Trực Tràng):** dài 2 thước 8 tấc. Tổng chiều dài ống tiêu hóa bằng **5 trượng 8 thước 4 tấc**, sức chứa tổng cộng **8 đấu 7 thăng 6 hợp 1/8**.
 * **Ngũ Tạng & Khí Quan phụ:** **Can** nặng *4 cân 4 lạng* *(trái 3 lá, phải 4 lá = 7 lá, tàng Hồn)*; **Tâm** nặng *12 lạng* *(7 lỗ 3 sợi lông, đựng 3 hợp tinh dịch, tàng Thần)*; **Tỳ** nặng *2 cân 3 lạng* *(có tán cao nửa cân, tàng Ý)*; **Phế** nặng *3 cân 3 lạng* *(6 lá 2 tai = 8 lá, tàng Phách)*; **Thận** 2 quả nặng *1 cân 1 lạng* *(tàng Chí)*; **Đởm** *3 lạng 3 thù* *(chứa 3 hợp tinh dịch)*; **Bàng Quang** *9 lạng 2 thù* *(đựng 9 thăng 9 hợp nước tiểu)*; **Lưỡi** *10 lạng* dài 7 tấc; **Hầu Lung** *(thanh quản)* dài 1 thước 2 tấc **9 đốt**.

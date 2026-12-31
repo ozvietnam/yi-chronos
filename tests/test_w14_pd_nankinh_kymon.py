@@ -84,6 +84,7 @@ def test_w14_pd_nankinh_and_kymon() -> None:
             assert not re.match(r"^Quyển\s+\d+", ln.strip()), (bid, lno, ln)
             assert all("*" not in seg for seg in ln.split("**")[1::2]), (bid, lno, ln)
             assert not (not ln.strip().startswith("<!--") and "->" in ln), (bid, lno, ln)
+            assert not (ln.startswith("|") and not ln.rstrip().endswith("|")), (bid, lno, ln)
             assert not ln.startswith("#### "), (bid, lno, ln)
             assert not re.search(r"\*\([^)]*\*[^)]*\*[^)]*\)\*", ln), (bid, lno, ln)
             s_md = re.sub(r"^[-*→]\s+", "", ln.strip())
@@ -124,9 +125,10 @@ def test_w14_pd_nankinh_and_kymon() -> None:
         if fitz is not None:
             doc = fitz.open(stream=r_pdf.content, filetype="pdf")
             try:
-                assert doc.page_count >= 1, bid
+                assert doc.page_count >= expected_pages, (bid, doc.page_count)
                 for pno, p in enumerate(doc):
                     txt = p.get_text()
+                    assert not _CJK_RE.search(txt), (bid, pno + 1, _CJK_RE.findall(txt)[:5])
                     assert "#### " not in txt, (bid, pno + 1)
                     assert "*" not in txt, (bid, pno + 1, [ln for ln in txt.splitlines() if "*" in ln][:3])
                     for lnk in p.get_links():
@@ -157,6 +159,8 @@ def test_w14_nankinh_and_kymon_domain_markers() -> None:
         "Tả Nam Hỏa · Bổ Bắc Thủy",
         "Thượng Công Trị Vị Bệnh",
         "Đệ 81 Nạn",
+        "lìa Thái Dương cũng chẳng xa",
+        "chu vi 2 tấc rưỡi, kính **8 phân 1/3**",
     ):
         assert req in nk, req
 
@@ -177,5 +181,11 @@ def test_w14_nankinh_and_kymon_domain_markers() -> None:
         "Môn Phương Diễn Quái",
         "Huyền Cơ Phú",
         "Quyển 4–9 lược",
+        "ẩn tàng tuyệt tích",
+        "Tinh Môn *(Khách)* sinh Cung *(Chủ)* lợi Chủ",
+        "ba người đồng lòng bắt gọn giặc",
+        "Gặp mây mưa dầm dề muốn tạnh chẳng tạnh",
+        "**Đại Vận** *(mỗi hào 10 năm)*, **Đại Hạn** *(mỗi hào 5 năm)*",
+        "**2** mục khuyết trọn",
     ):
         assert req in km, req
