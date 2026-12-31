@@ -88,7 +88,7 @@ def _clean_md(raw: str) -> str:
     # Tách dòng trống trước danh sách Markdown để tránh xuất `**` thô
     out: list[str] = []
     for ln in txt.splitlines():
-        if out and re.match(r"^\s*[-*]\s+", ln) and out[-1].strip() and not re.match(r"^\s*(?:[-*]|\d+\.|#|>)", out[-1]):
+        if out and re.match(r"^\s*[-*]\s+", ln) and out[-1].strip() and not re.match(r"^\s*(?:[-*]\s+|\d+\.\s+|#|>)", out[-1]):
             out.append("")
         out.append(ln)
     while out and (not out[-1].strip() or re.fullmatch(r"-{3,}", out[-1].strip())):

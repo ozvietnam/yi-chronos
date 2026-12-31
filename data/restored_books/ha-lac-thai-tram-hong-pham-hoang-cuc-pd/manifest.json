@@ -1,0 +1,22 @@
+{
+  "book_id": "ha-lac-thai-tram-hong-pham-hoang-cuc-pd",
+  "title_vi": "Hồng Phạm Hoàng Cực Nội Thiên — Thái Trầm (Trọn 5 Quyển · 81 Số Lạc Thư Cửu Cửu)",
+  "title_orig": "洪範皇極內篇 (欽定四庫全書第0805冊 · 五卷 · 八十一數圖全)",
+  "author": "Thái Trầm [Cửu Phong] (Nam Tống)",
+  "school": "ha_lac",
+  "subject_id": "ha_lac_hoang_cuc",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E6%B4%AA%E7%AF%84%E7%9A%87%E6%A5%B5%E5%85%A7%E7%AF%87_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 47782,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng trọn bộ 5 Quyển Hồng Phạm Hoàng Cực Nội Thiên của Thái Trầm (Tứ Khố Toàn Thư quyển 805, nguồn công cộng Wikisource mã 10496928..10498019): đối chiếu Tượng Dịch (số chẵn 2-4-8-64-4096) với Số Hồng Phạm Lạc Thư (số lẻ 1-3-9-81-6561), hệ Ngũ Hành phối Ngũ Tạng–Lục Khí vật loại, phép gieo 49 sách chia 3 lập Cương–Mục và 12 thẻ gỗ đánh dấu, đủ bảng 81 Trù Số (1-1 Nguyên đến 9-9 Chung) và luật ma trận 81x81 theo 9 cấp Cát Hung."
+}

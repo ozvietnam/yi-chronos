@@ -226,8 +226,10 @@ BOOK_TITLES = {
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Ngọc Quản Chiếu Thần Cục — Khâm Định Tứ Khố Toàn Thư (Tống Tề Khưu · Kỷ Quân đề yếu)",
     "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nguyệt Ba Đỗng Trung Ký — Khâm Định Tứ Khố Toàn Thư (Chín thiên cổ · Kỷ Quân đề yếu)",
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Biểu cảm Cảm xúc ở Người — Charles Darwin (1872 / ấn bản 1899 · Gutenberg #1227)",
+    "nhan-tuong-charles-bell-giai-phau-1844-pd": "Giải phẫu và Triết lý Biểu cảm — Sir Charles Bell (1844 / ấn bản 1893 · Internet Archive)",
+    "nhan-tuong-lavater-pocket-1817-pd": "The Pocket Lavater — Đọc Phản Biện (Lavater & Porta, 1817 · Gutenberg #57030)",
     # Tổng tập thực chứng tự chủ (PUBLIC-DOMAIN, 100% nghiên cứu YI-Chronos — 6/6 PDF)
-    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 16 Chuyên Khảo (v6.0)",
+    "bat-tu-thuc-chung-tong-hop": "Bát Tự Thực Chứng — Tổng Tập 17 Chuyên Khảo (v7.0)",
     "trach-nhat-xong-dat-tet-2027": "Trạch Nhật, Xuất Hành & Xông Đất Tết Đinh Mùi 2027 (Thực Chứng)",
     "tu-vi-thuc-chung-tong-hop": "Tử Vi Thực Chứng — Tổng Tập 79 Chuyên Khảo (v2.0)",
     "chieu-dom-nhap-cot-q4": "Chiếu Đởm Kinh & Nhập Cốt Tiên Kinh — Khảo Lục Quyển 4 (v1.0)",
@@ -301,6 +303,8 @@ BOOK_CATEGORIES = {
     "nhan-tuong-ngoc-quan-chieu-than-cuc-pd": "Nhân Tướng Học",
     "nhan-tuong-nguyet-ba-dong-trung-ky-pd": "Nhân Tướng Học",
     "nhan-tuong-darwin-bieu-cam-1872-pd": "Nhân Tướng Học",
+    "nhan-tuong-charles-bell-giai-phau-1844-pd": "Nhân Tướng Học",
+    "nhan-tuong-lavater-pocket-1817-pd": "Nhân Tướng Học",
     "bat-tu-thuc-chung-tong-hop": "Tứ Trụ — Bát Tự",
     "trach-nhat-xong-dat-tet-2027": "Lịch — Phong Thuỷ",
 }

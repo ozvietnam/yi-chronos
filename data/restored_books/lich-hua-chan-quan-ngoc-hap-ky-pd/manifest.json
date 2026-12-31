@@ -1,0 +1,22 @@
+{
+  "book_id": "lich-hua-chan-quan-ngoc-hap-ky-pd",
+  "title_vi": "Hứa Chân Quân Ngọc Hạp Ký — Toàn Thư Tuyển Trạch Nhật Thần Sát & Phong Thủy Lịch Pháp",
+  "title_orig": "玉匣記 (萬全玉匣記通書 · 理論·民俗·雜占全編)",
+  "author": "Hứa Tốn [Hứa Chân Quân] (tương truyền Đông Tấn; chư gia tăng bổ Minh–Thanh)",
+  "school": "trach_nhat",
+  "subject_id": "lich_phong_thuy",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E7%8E%89%E5%8C%A3%E8%A8%98",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 54658,
+  "language": "vi",
+  "language_orig": "lzh",
+  "notes_vi": "Bản phục dựng có hệ thống các quy tắc Trạch Nhật, Thần Sát, Bát Trạch và Lịch Pháp từ Hứa Chân Quân Ngọc Hạp Ký (nguồn công cộng Wikisource mã 1081809, 2.603 dòng): Cửu Diệu sao hạn nam nữ (11–99 tuổi), 28 Tú trực nhật 28 tướng Vân Đài, Kim Phù Cửu Tinh (Sát Cống · Trực Tinh · Nhân Chuyên), Thập Ác Đại Bại (Không Vong), Dương Công Kỵ · Nguyệt Kỵ · Tứ Ly Tứ Tuyệt · Tứ Phế · Bành Tổ Bách Kỵ, phép khởi 12 giờ Hoàng Đạo Thanh Long, Ngũ Hổ Độn & Ngũ Thử Độn, Lục Đức giải hung, Đại Du Niên Bát Trạch, Tam Nguyên Tử Bạch Cửu Tinh và Xuân Ngưu Mang Thần."
+}
