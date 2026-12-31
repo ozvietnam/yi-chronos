@@ -120,4 +120,8 @@ it("hiển thị lưu ý tỷ lệ nền thực chứng cho Đại Lục Nhâm (
   expect(taNote.textContent).toContain("43,06%");
   expect(taNote.textContent).toContain("6,94%");
   expect(taNote.textContent).toContain("56/72");
+  const pdfLink = host.querySelector('a[href="/api/library/restored-books/tam-thuc-thuc-chung-tong-hop/export-pdf"]');
+  expect(pdfLink?.textContent).toContain("Tam Thức Thực Chứng v1.0");
+  expect(pdfLink?.getAttribute("target")).toBe("_blank");
+  expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
 });

@@ -76,5 +76,9 @@ describe("LucHaoResultPage — ghi chú tỷ lệ nền 3.840 bàn (Đợt 188)"
     expect(ptNote?.textContent).toContain("44/64");
     expect(ptNote?.textContent).toContain("mỗi loại vắng 25,00%");
     expect(ptNote?.textContent).toContain("64/64");
+    const pdfLink = host.querySelector('a[href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"]');
+    expect(pdfLink?.textContent).toContain("Lục Hào · Mai Hoa · Liên Hoa Thực Chứng v1.0");
+    expect(pdfLink?.getAttribute("target")).toBe("_blank");
+    expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
   });
 });

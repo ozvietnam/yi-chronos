@@ -196,6 +196,16 @@ async function runThaiAt() {
     </div>
 
     <p v-if="error" class="tt-error" role="alert">{{ error }}</p>
+
+    <div class="tt-pdf-box" aria-label="Ấn phẩm PDF thực chứng Tam Thức">
+      <span class="tt-muted">Nghiên cứu công cộng (2 chuyên khảo · 4 trang A4):</span>
+      <a
+        class="tt-pdf-link"
+        href="/api/library/restored-books/tam-thuc-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Tam Thức Thực Chứng v1.0</a>
+    </div>
   </section>
 </template>
 
@@ -341,5 +351,23 @@ async function runThaiAt() {
   padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.86rem;
+}
+.tt-pdf-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-surface-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tt-pdf-link {
+  color: var(--read-han);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

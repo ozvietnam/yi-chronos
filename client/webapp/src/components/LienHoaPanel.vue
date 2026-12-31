@@ -424,6 +424,16 @@ const summaryByLucThan = computed(() => {
       :slug="openSlug"
       @close="closeHexagram"
     />
+
+    <div class="lh-pdf-box" aria-label="Ấn phẩm PDF thực chứng Lục Hào, Mai Hoa và Liên Hoa">
+      <span class="lh-pdf-label">Nghiên cứu công cộng (4 chuyên khảo · 7 trang A4):</span>
+      <a
+        class="lh-pdf-link"
+        href="/api/library/restored-books/luc-hao-mai-hoa-lien-hoa-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Lục Hào · Mai Hoa · Liên Hoa Thực Chứng v1.0</a>
+    </div>
   </section>
 </template>
 
@@ -780,5 +790,23 @@ h5 {
     max-width: 100%;
     box-sizing: border-box;
   }
+}
+.lh-pdf-box {
+  padding: 10px 12px;
+  border: 1px solid var(--read-border);
+  border-radius: 8px;
+  background: var(--read-surface-elevated);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.lh-pdf-label { color: var(--read-text-dim); font-size: 0.82rem; }
+.lh-pdf-link {
+  color: var(--read-han);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>
