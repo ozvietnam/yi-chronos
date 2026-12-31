@@ -54,8 +54,8 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
     thuong = cnt("Thương Quan")
     thuc_thuong = thuc + thuong
     tai = cnt("Chính Tài") + cnt("Thiên Tài")
-    an = cnt("Chính Ấn") + cnt("Thiên Ấn") + cnt("Kiêu Thần")
-    tikiep = cnt("Tỉ Kiên") + cnt("Tỉ Kiếp") + cnt("Kiếp Tài")
+    an = cnt("Chính Ấn") + cnt("Thiên Ấn")
+    tikiep = cnt("Tỷ Kiên") + cnt("Kiếp Tài")
 
     strength = state.get("ngu_hanh", {}).get("day_master_assessment", {}).get("strength_tag", "")
     day_strong = strength in ("strong", "very_strong")
@@ -170,7 +170,8 @@ def analyze_nu_menh(state: dict, gender: str = "nu") -> dict | None:
             "severity": "positive",
             "narrative": (
                 "**Quan + Ấn cân bằng** — quan niệm cổ điển = 'nữ mệnh đoan chính, "
-                "có học vấn, sự nghiệp + gia đình hài hòa'."
+                "có học vấn, sự nghiệp + gia đình hài hòa'. "
+                "(Lưu ý tỷ lệ nền: gặp ở 34,34% trên 518.400 bộ hợp lệ — không phải dấu hiệu hiếm.)"
             ),
         })
 
