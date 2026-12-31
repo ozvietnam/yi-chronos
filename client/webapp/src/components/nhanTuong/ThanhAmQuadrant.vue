@@ -2,7 +2,8 @@
 import { computed, ref, watch } from "vue";
 
 // Bản đồ 2 chiều Thanh (lực phát) × Âm (độ lắng cuối câu) theo Băng Giám — Chương 6 (Thanh Âm).
-// Ngưỡng tham chiếu 50 (Thanh) và 60 (Âm) đồng bộ với nhanTuongVoiceMeter.js để gợi ý luyện hơi thở.
+// Ngưỡng tham chiếu 50 (Thanh, giữa thang) và 60 (Âm, khớp thu_gon_deu trong nhanTuongVoiceMeter.js;
+// vùng cần dưỡng hơi trong VoiceMeter bắt đầu từ amScore < 45 hoặc thanhScore < 40).
 // Thuần giao diện trong bộ nhớ: không ghi âm, không lưu trữ và không suy đoán vận hạn hay bệnh lý.
 const props = defineProps({
   thanhScore: {

@@ -25,8 +25,8 @@
 
 - **Diện tướng & Khí sắc:** `FourLayerBalanceSvg.vue`, `SelfieDistanceLens.vue` (mô phỏng méo góc chụp 30–200 cm theo Ward 2018), `NguNhacTuDocGuide.vue`, `TietKhiCompass.vue`, `FourCycleKhiSac.vue`.
 - **Chỉ tay & Vân tay:** `CheiroPalmGuide.vue`, `FingerRatioExplorer.vue` (chồng lấp lý thuyết 2D:4D & suy giảm tự đo), `GaltonFingerChart.vue`, `WhorlOddsExplorer.vue` (giải mã xác suất 0–10 hoa tay theo Galton 1892).
-- **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (3 câu đọc mẫu 5 giây), `VoiceBreathGuide.vue`.
-- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (4 cặp Đông–Tây), `ClassicalMonographShelf.vue`, `MythCheckQuiz.vue`.
+- **Thanh âm & Thở:** `VoiceReadingPrompts.vue` (3 câu đọc mẫu 5 giây), `VoiceBreathGuide.vue`, `ThanhAmQuadrant.vue` (bản đồ 2 chiều *Thanh × Âm* theo *Băng Giám* ch. 6).
+- **Đối chiếu & Cổ tịch:** `EastWestBridgeCard.vue` (4 cặp Đông–Tây), `ClassicalMonographShelf.vue` (2 thẻ: 36 chuyên khảo chọn lọc & mục lục 14 bộ sách Đông–Tây · 137 chương), `MythCheckQuiz.vue`.
 
 ## 3. Bốn sơ đồ giải phẫu chuẩn (`docs/nghien-cuu-nhan-tuong/hinh/`)
 
@@ -37,9 +37,9 @@
 
 Sinh lại đồng bộ qua `scripts/nhan_tuong_lab/sinh_svg_giai_phau.py`.
 
-## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `28`)
+## 4. Chuỗi báo cáo nghiên cứu & nghiệm thu (`01` → `29`)
 
 - **Nền tảng & thiết kế:** [01](./01-TONG-QUAN-12-TANG-VA-NGUON-PUBLIC-DOMAIN.md) · [02](./02-KIEM-DINH-KHOA-HOC-VA-BAO-MAT-ZERO-STORAGE.md) · [03](./03-NGUON-MO-RONG-VA-CHUAN-THI-GIAC-LA-HAN.md) · [04](./04-KE-HOACH-SAN-PHAM-HOAN-THIEN-CAO.md) · [KE-HOACH-TU-HANH-DON-TET.md](./KE-HOACH-TU-HANH-DON-TET.md)
 - **Thực chứng & quyết định:** [05](./05-BAO-CAO-NGHIEM-THU-5-DOT-DON-TET.md) · [06](./06-NGHIEM-THU-QUYET-DINH-0050.md) · [07](./07-KE-HOACH-CHU-SAN-PHAM-0051.md) · [08](./08-DOT6-BAT-BIEN-ANH-SANG-CU-LY.md) · [09](./09-DOT7-MA-TRAN-24-TIET-KHI-KHI-SAC.md) · [10](./10-DOT8-DANH-GIA-N12-TRANG-HOI-TU.md) · [11](./11-KE-HOACH-DOT9-10-11.md)
 - **Nghiệm thu các mốc sản phẩm:** [12](./12-NGHIEM-THU-QUYET-DINH-0051.md) · [13](./13-NGHIEM-THU-DOT21-26-SONG-NGU.md) · [14](./14-NGHIEM-THU-DOT27-31-HOAN-THIEN-4-TRU-COT.md) · [15](./15-NGHIEM-THU-LIVE-4-TRU-COT.md) · [16](./16-KIEM-TOAN-4-AN-PHAM-VA-CA-302.md) · [17](./17-NGHIEM-THU-MOC-40-PR.md) · [18](./18-NGHIEM-THU-MOC-47-PR-VA-5-AN-PHAM.md) · [19](./19-NGHIEM-THU-5-PDF-NHUNG-VA-4-SVG.md) · [20](./20-NGHIEM-THU-6-AN-PHAM-VOICE-IOS-VA-SACH-JARGON.md)
-- **Mốc 8–14 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md)
+- **Mốc 8–14 ấn phẩm Đông–Tây & thực chứng:** [21](./21-NGHIEM-THU-8-AN-PHAM-DARWIN-VA-DONG-TAY.md) · [22](./22-NGHIEM-THU-10-AN-PHAM-DONG-TAY.md) · [23](./23-THUC-CHUNG-GALTON-1892-WARD-2018-VA-LIEN-MON.md) · [24](./24-THUC-CHUNG-2D4D-CHI-TAY-VA-MANTEGAZZA-1890.md) · [25](./25-NGHIEM-THU-12-AN-PHAM-DONG-TAY.md) · [26](./26-NGHIEM-THU-13-AN-PHAM-VA-THUC-CHUNG-2D4D.md) · [27](./27-NGHIEM-THU-LIVE-13-AN-PHAM-VA-THE-TUONG-TAC.md) · [28](./28-NGHIEM-THU-14-AN-PHAM-7-DONG-7-TAY.md) · [29](./29-TONG-KET-100-PR-4-CONG-CU-14-AN-PHAM.md)
