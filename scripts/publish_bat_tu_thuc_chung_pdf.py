@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v6.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v7.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v6.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v7.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -42,6 +42,7 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("14-GIO-MAT-TROI-THAT-6-MOC-VA-LICH-SU-DOI-GIO-1943-1975.md", "Chương 14 — Giờ Mặt Trời Thật 2027 & Lịch Sử Đổi Giờ 1943–1975"),
     ("15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md", "Chương 15 — 51 Kỳ Lập Xuân (2000–2050) & 4 Mùa Kepler"),
     ("16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md", "Chương 16 — Trạch Nhật Hiệp Kỷ 151 Năm (55.152 Ngày) & 3 Kiểm Định Độc Lập"),
+    ("17-TY-LE-NEN-3-MUC-DICH-TET-VA-BAT-DOI-XUNG-8-HUONG-HY-TAI-HAC.md", "Chương 17 — 3 Mục Đích Tết (10 Năm) & Bất Đối Xứng Hỷ–Tài–Hạc Thần"),
 )
 
 CSS = """
@@ -90,8 +91,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v6.0"
-subtitle: "16 Chuyên Khảo Đo Đạc JPL DE440s, Giờ Mặt Trời Thật, Đổi Giờ 1943–1975, Lập Xuân 51 Năm & Trạch Nhật 151 Năm"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v7.0"
+subtitle: "17 Chuyên Khảo Đo Đạc JPL DE440s, Giờ Mặt Trời Thật, Lập Xuân 51 Năm, Trạch Nhật 151 Năm & 3 Mục Đích Tết"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi
