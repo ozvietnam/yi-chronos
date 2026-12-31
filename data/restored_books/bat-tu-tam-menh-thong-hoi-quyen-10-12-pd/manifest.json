@@ -1,0 +1,20 @@
+{
+  "book_id": "bat-tu-tam-menh-thong-hoi-quyen-10-12-pd",
+  "title_vi": "Tam Mệnh Thông Hội — Quyển 10–12 (Khâm Định Tứ Khố Toàn Thư · Vạn Dân Anh)",
+  "title_orig": "欽定四庫全書 · 三命通會 (卷十至卷十二)",
+  "author": "Vạn Dân Anh soạn (Dục Ngô Sơn Nhân, đời Minh)",
+  "subject_id": "bat_tu",
+  "public_domain": true,
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "extractor": "lop_chu",
+  "source_url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "bytes_utf8": 38968,
+  "language": "vi",
+  "notes_vi": "Bản phục dựng trọn ba quyển hậu tập hoàn tất bộ 12 quyển Khâm Định Tứ Khố Toàn Thư Tam Mệnh Thông Hội (Vạn Dân Anh): Khán Mệnh Khẩu Quyết, Tuyệt Xử Phùng Sinh, Trạch Xá – Điền Viên, Vu Hàm Toát Yếu, Ngọc Tỉnh Áo Quyết (Đỗ Khiêm), Khí Tượng Thiên, Lục Thần Thiên, Tăng Ái Phú, Tiêu Tức Phú (tam gia Đàm Oánh · Vương Đình Quang · Từ Tử Bình), Hỷ Kỵ Thiên, Kế Thiện Thiên, Minh Thông Phú Quyển 11, Bát Đại Phú Quyển 12, Ngũ Đại Luận, Cốt Tủy – Sưu Tủy Ca và Tứ – Ngũ Ngôn Độc Bộ."
+}

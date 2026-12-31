@@ -85,6 +85,7 @@ def _han_muc_anh(caller: dict = Depends(optional_caller)) -> None:
 def _set_no_store(response: Response) -> None:
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     response.headers["Pragma"] = "no-cache"
+    response.headers["X-Content-Type-Options"] = "nosniff"
 
 
 def _parse_multipart_ram(raw: bytearray, content_type: str) -> tuple[str, dict[str, bytearray]]:
@@ -202,7 +203,11 @@ def nhan_tuong_svg(kind: str) -> RawResponse:
     return RawResponse(
         content=path.read_text(encoding="utf-8"),
         media_type="image/svg+xml; charset=utf-8",
-        headers={"Cache-Control": "public, max-age=3600"},
+        headers={
+            "Cache-Control": "public, max-age=3600",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+        },
     )
 
 

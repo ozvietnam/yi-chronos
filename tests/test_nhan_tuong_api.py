@@ -51,6 +51,8 @@ def test_meta_svg_va_sach_12_tang():
     rs = client.get("/api/nhan-tuong/svg/van-tay")
     assert rs.status_code == 200
     assert "image/svg+xml" in rs.headers["content-type"]
+    assert rs.headers.get("x-content-type-options") == "nosniff"
+    assert "default-src 'none'" in rs.headers.get("content-security-policy", "")
     assert "<svg" in rs.text
 
     # Chống path traversal
@@ -75,6 +77,7 @@ def test_phan_tich_json_no_store_va_phan_tich_anh_ram():
     )
     assert r.status_code == 200
     assert "no-store" in r.headers.get("cache-control", "")
+    assert r.headers.get("x-content-type-options") == "nosniff"
     data = r.json()
     assert data["zero_storage_receipt"]["bytes_received"] == 0
     assert data["channels"]["face"]["selfie_distortion_warning"]["detected"] is True
@@ -138,6 +141,7 @@ def test_upload_anh_lon_hon_1mb_khong_tran_ra_tmp(monkeypatch):
     )
     assert r.status_code == 200
     assert "no-store" in r.headers.get("cache-control", "")
+    assert r.headers.get("x-content-type-options") == "nosniff"
     rc = r.json()["zero_storage_receipt"]
     assert rc["bytes_received"] == len(raw_big)
     assert rc["bytes_zeroized"] is True
@@ -155,6 +159,7 @@ def test_doi_chieu_t0_endpoint():
     )
     assert r.status_code == 200
     assert "no-store" in r.headers.get("cache-control", "")
+    assert r.headers.get("x-content-type-options") == "nosniff"
     guard = r.json()["cross_ref_t0_tnow"]["adr0042_guard"]
     assert "phe mình 85.0%" in guard
     assert "không tự ý đổi dụng thần" in guard
