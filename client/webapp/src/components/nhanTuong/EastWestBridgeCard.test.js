@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { createApp, nextTick } from "vue";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import EastWestBridgeCard from "./EastWestBridgeCard.vue";
+
+describe("EastWestBridgeCard — Đối chiếu Đông – Tây", () => {
+  it("chuyển đúng 4 cặp cổ thư và khoa học thực chứng, không rò mã máy hay tím AI", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp(EastWestBridgeCard);
+    app.mount(host);
+    await nextTick();
+
+    const tabs = [...host.querySelectorAll("button.ewb-tab")];
+    expect(tabs).toHaveLength(4);
+    expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
+    expect(host.textContent).toContain("Darwin (1872 · Ch.VI)");
+    expect(host.textContent).toContain("Rãnh mũi–má");
+
+    tabs[1].click();
+    await nextTick();
+    expect(tabs[1].getAttribute("aria-pressed")).toBe("true");
+    expect(tabs[0].getAttribute("aria-pressed")).toBe("false");
+    expect(host.textContent).toContain("Bảy tấc gương mặt");
+
+    tabs[2].click();
+    await nextTick();
+    expect(host.textContent).toContain("cơ hoành");
+
+    tabs[3].click();
+    await nextTick();
+    expect(host.textContent).toContain("Galton (1892");
+    expect(host.textContent).toContain("Núi (6,5%)");
+
+    expect(host.textContent).not.toMatch(
+      /t_now|Iron Rule|Zero-Storage|PII|ADR-|PUBLIC-DOMAIN|A\/L\/W|FACS/,
+    );
+
+    const src = readFileSync(resolve(__dirname, "EastWestBridgeCard.vue"), "utf-8");
+    for (const bad of [
+      "#6366f1",
+      "#8b5cf6",
+      "#a855f7",
+      "#7c3aed",
+      "#c4b5fd",
+      "localStorage",
+      "sessionStorage",
+      "fetch(",
+    ]) {
+      expect(src).not.toContain(bad);
+    }
+
+    app.unmount();
+    host.remove();
+  });
+});
