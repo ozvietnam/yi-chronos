@@ -7,7 +7,7 @@
 ## 1. Phạm vi & cảnh báo học thuật
 
 - Mọi kết luận dưới đây chỉ đo **hệ thống bình chú cổ điển của Nhậm Thiết Tiều** (*Trích Thiên Tủy Xiển Vi*, văn bản lịch sử), **không** đồng nhất với xác suất sự kiện đời thực của người đương đại.
-- Để chống dò ngưỡng hậu nghiệm (*p-hacking*), toàn bộ `16` phép thử chính được khai báo trước khi chạy; các phép tách sâu biến nhiễu cho `van_xung_natal` ở mục 3.3 được ghi tách rõ là **kiểm tra độ nhạy hậu nghiệm** (không tính vào `m = 16`).
+- Để chống dò ngưỡng hậu nghiệm (*p-hacking*), toàn bộ `16` phép thử chính được khai báo trước khi chạy; các phép tách sâu biến nhiễu cho đại vận có Lục Xung bản mệnh ở mục 3.3 được ghi tách rõ là **kiểm tra độ nhạy hậu nghiệm** (không tính vào `m = 16`).
 
 ---
 

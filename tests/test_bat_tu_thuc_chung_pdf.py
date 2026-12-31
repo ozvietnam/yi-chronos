@@ -124,5 +124,6 @@ def test_bat_tu_thuc_chung_pdf_v2_quality_and_hygiene() -> None:
         "ADR-0002", "ADR-0040", "Iron Rules", "Iron Rule #", "EXIT=0", "Zero-PII", "agy/", "tzdb",
         "zero_pii", "zero_llm", "Bát Tựthap_than", "vat_ly_kien_truc.py",
         "thap_than.py", "test_kiem_chung_bat_tu_dot_11.py", "2 passed", "so-lieu-dot-",
+        "−0,57", "van_xung_natal", "*",
     ):
         assert bad not in full_text, f"PDF v10.0 còn rò cụm kỹ thuật: {bad!r}"

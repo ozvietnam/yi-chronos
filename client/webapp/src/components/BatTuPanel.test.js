@@ -582,6 +582,11 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(ttNote).toContain("51,77%");
     expect(ttNote).toContain("12,63%");
     expect(ttNote).toContain("6,29%");
+    expect(ttNote).toContain("353");
+    expect(ttNote).toContain("269");
+    expect(ttNote).not.toContain("386 lời bình");
+    expect(ttNote).not.toContain("dân số");
+    expect(ttNote).toContain("chưa thấy lệch có ý nghĩa thống kê");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });
