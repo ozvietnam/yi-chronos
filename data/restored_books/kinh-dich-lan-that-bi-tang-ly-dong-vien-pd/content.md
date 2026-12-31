@@ -35,7 +35,7 @@ Mục rực sáng nhất trong toàn bộ *Lan Thất Bí Tàng* chính là **T�
 - **Tại sao không được dùng thuốc công hạ mãnh liệt (tuấn lợi):** Thuốc xổ mạnh mới trôi qua họng chưa tan hết, người bệnh đã vội reo *nhẹ bụng* vì đồ ứ đã xổ ra; nhưng **chỉ 1–2 canh giờ sau khi thuốc tan hết, tính ác liệt của thuốc sẽ phá nát chân khí, nguyên khí của Tỳ Vị và làm tổn thọ người bệnh!**
 - **Hai vị thuốc kinh điển — Chỉ truật hoàn (dòng 269–276):** *Bạch truật 2 lạng* (*cam ôn bổ nguyên khí Tỳ Vị, vị đắng trừ thấp nhiệt*) phối với **chỉ thực 1 lạng sao cám vàng** (*làm tiêu tích trệ, liều chỉ bằng một nửa bạch truật*). Uống vào tuy không xổ ngay tức thì mà đợi 1–2 canh giờ sau mới tiêu hóa êm ái — **bổ cái hư trước, hóa cái tích sau (tiên bổ kỳ hư nhi hậu hóa kỳ sở thương)!**
 - **Cầu nối tuyệt đẹp với Kinh Dịch — Quẻ Chấn trong lá sen (dòng 277–288):** Lý Đông Viên tự nhận **hồi trẻ chưa hiểu vì sao thầy dặn lấy lá sen gói cơm nướng làm hoàn; về già nghiền ngẫm mới bàng hoàng nhận ra đạo lý!** Lá sen sinh từ bùn lầy nhưng vươn thẳng không nhiễm, **màu xanh mà lõi rỗng — ứng đúng hình tượng quẻ Chấn (Chấn giả động dã), ứng với Túc Thiếu dương Giáp Đởm và Thủ Thiếu dương Tam Tiêu**! Mượn sinh khí mùa xuân đi lên của lá sen phối với *cơm nướng* (*thiêu phạn*) bồi dày vị khí, giúp **dương khí thanh sáng của Tỳ Vị tự thăng phát**! Đây là một trong những ví dụ đẹp nhất của việc **vận dụng tượng quẻ Kinh Dịch vào lý luận bào chế phương tễ**!
-- **Hậu quả khi dùng nhầm thuốc đại nhiệt công hạ (dòng 289–294):** Ngay sau đó Lý Đông Viên cảnh báo tình huống *nội thương thức ăn nóng như rượu thịt*, nếu thầy thuốc không hỏi rõ nguyên nhân mà vội kê *Tập hương hoàn, Tiểu đinh hương hoàn hay Ba đậu đại nhiệt* để xổ thì **đồ ứ tuy đi ra nhưng nhiệt tính của thức ăn và nhiệt tính của thuốc còn lưu lại cùng làm trọng thương nguyên khí** — thất thần không sáng, ứng đúng câu kinh văn **nhiệt thương khí**, khiến tứ chi mỏi rã và chân khí suy từ đó!
+- **Hậu quả khi dùng nhầm thuốc đại nhiệt công hạ (dòng 289–294):** Ngay sau đó Lý Đông Viên cảnh báo tình huống *nội thương thức ăn nóng như rượu thịt*, nếu thầy thuốc không hỏi rõ nguyên nhân mà vội kê *Tập hương hoàn, Tiểu đinh hương hoàn hay Ba đậu đại nhiệt* để xổ thì **đồ ứ tuy đi ra nhưng nhiệt tính của thức ăn và nhiệt tính của thuốc còn lưu lại cùng làm trọng thương nguyên khí** — ứng đúng câu kinh văn **thất thần bất xí** và **nhiệt thương khí**, khiến tứ chi mỏi rã và chân khí suy từ đó!
 
 ---
 
@@ -61,7 +61,7 @@ Quyển Trung (**13.804 chữ Hán**, **1.261 dòng** — **quyển gọn nhất
 | 9 | *Ẩu thổ môn* | Dòng 454 | Nôn mửa trào ngược, điều hòa vị khí giáng nghịch |
 | 10 | *Nục huyết thổ huyết môn* | Dòng 507 | Chảy máu cam và nôn ra máu — mở bằng *Mạch môn đông ẩm tử* |
 | 11 | *Yêu thống môn* | Dòng 591 | Đau lưng do thấp nhiệt, hàn thấp và thận hư |
-| 12 | *Phụ nhân môn* | Dòng 730 | Chiếm **gần 42% quyển** (từ d.730 tới 1261): kinh nguyệt, băng lậu và **bổ Mệnh môn** |
+| 12 | *Phụ nhân môn* | Dòng 730 | Chiếm **47,3% quyển theo dòng** (*655/1.384 dòng thô, từ d.730 tới d.1384*) và **51,8% theo chữ Hán** (*7.153/13.804*): kinh nguyệt, băng lậu và **bổ Mệnh môn** |
 
 Đáng chú ý trong *Phụ nhân môn* (dòng 1045) có câu chốt ngắn gọn nhưng sắc lẹm về **bổ Mệnh môn chi hạ thoát** — cho thấy dù mang danh *Bổ Thổ*, Lý Đông Viên tuyệt đối không bảo thủ khư khư mỗi Tỳ Vị mà luôn linh hoạt phối hợp **khí thanh dương đi lên** với **gốc hỏa Mệnh môn dưới thận**!
 
@@ -119,9 +119,9 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 
 | Thuật ngữ (âm Hán Việt) | Quyển / vị trí | Định nghĩa trực tiếp từ nguyên văn | Ghi chú học thuật – đối chiếu |
 | --- | --- | --- | --- |
-| *Tàng chư Linh Lan chi thất* | *Đề yếu* (5/1779, d.7) | Điển cố *Tố Vấn* về nơi cất giữ bí yếu y học | Nguồn gốc tên sách *Lan Thất Bí Tàng* |
+| *Tàng chư Linh Lan chi thất* | *Đề yếu* (5/1779, d.7–8) | Điển cố *Tố Vấn* về nơi cất giữ bí yếu y học | Nguồn gốc tên sách *Lan Thất Bí Tàng* |
 | *La Thiên Ích* (1276) | *Đề yếu*, d.9–10 | Học trò viết bài tựa năm *Chí Nguyên Bính Tý* | Viết sau khi *Lý Đông Viên* mất **25 năm** |
-| Ví von *người săn thỏ* | *Đề yếu*, d.18–23 | Lời *Hứa Doãn Tông* (*Đường thư*) chê kê thuốc quá nhiều vị | *Đề yếu* đặc cách khen phương 10–20 vị của Đông Viên |
+| Ví von *người săn thỏ* | *Đề yếu*, d.19–25 | Lời *Hứa Doãn Tông* (*Đường thư*) chê kê thuốc quá nhiều vị | *Đề yếu* đặc cách khen phương 10–20 vị của Đông Viên |
 | *Ẩm (khí) – Thực (huyết)* | Quyển Thượng, d.12–17 | *Ẩm* là nước vô hình hại Phế; *Thực* là vật hữu hình hại Trường Vị | Phải phân rạch *thương hàn vật* và *thương nhiệt vật* |
 | *Đại độc thập khứ kỳ lục* | Quyển Thượng, d.28 | Thuốc đại độc chỉ trừ 6/10 bệnh, tiểu độc trừ 7/10 | Lời răn chống xổ tháo quá tay làm kiệt nguyên khí |
 | *Lao giả ôn chi, tổn giả ôn chi* | Quyển Thượng, d.39 | Phép trị mệt nhọc hao tổn khí bằng vị ngọt ấm | Phác đồ 3 bước: *cam hàn – toan thu – cam ôn* |

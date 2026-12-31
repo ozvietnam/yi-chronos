@@ -1,7 +1,7 @@
 <!-- page 1 -->
 # Phụ Nhân Đại Toàn Lương Phương — Tứ Khố Toàn Thư (Trọn Bộ 24 Quyển)
 
-Phụ Nhân Đại Toàn Lương Phương là **bộ đại điển sản phụ khoa hệ thống sớm nhất và đồ sộ bậc nhất cổ đại Đông Á**, do danh y thời Nam Tống **Trần Tự Minh** (tự *Lương Phụ*, người *Lâm Xuyên*, giữ chức *y dụ* tại *Minh Đạo thư viện* phủ *Kiến Khang*) hoàn tất năm **Gia Hy nguyên niên (1237)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại, bản Văn Uyên Các gồm **24 quyển chính**, *Mục lục Thượng – Hạ* (phần *Đề yếu* tháng **3 năm Càn Long thứ 43, 1778** nằm ngay cuối *Mục lục Hạ*), bài *Nguyên tự* (tháng 8/1237) và thiên *Biện thức tu chế dược vật pháp độ* (**28 tệp số hóa**), đạt **182.292 chữ Hán thuộc dải chuẩn** (**15.436 dòng** theo bộ lọc sạch nhất quán).
+Phụ Nhân Đại Toàn Lương Phương là **bộ đại điển sản phụ khoa hệ thống sớm nhất và đồ sộ bậc nhất cổ đại Đông Á**, do danh y thời Nam Tống **Trần Tự Minh** (tự *Lương Phụ*, người *Lâm Xuyên*, giữ chức *y dụ* tại *Minh Đạo thư viện* phủ *Kiến Khang*) hoàn tất năm **Gia Hy nguyên niên (1237)**. Thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Y gia loại, bản Văn Uyên Các gồm **24 quyển chính**, *Mục lục Thượng – Hạ* (phần *Đề yếu* tháng **3 năm Càn Long thứ 43, 1778** nằm ngay cuối *Mục lục Hạ*), bài *Nguyên tự* (tháng 8/1237) và thiên *Biện thức tu chế dược vật pháp độ* (**28 tệp số hóa**), đạt **182.302 chữ Hán thuộc dải chuẩn** (**15.437 dòng** theo bộ lọc sạch nhất quán).
 
 # Sứ mệnh nối mạch các y gia đi trước và bản khắc Kiến Dương
 
@@ -85,16 +85,16 @@ Hai quyển ngắn nhưng mang **tính sinh tử cấp cứu cao nhất** của 
 ---
 
 <!-- page 8 -->
-# Quyển 18 đến Quyển 24 — Sản hậu môn (47.446 chữ): Hậu sản và bảo dưỡng hài nhi
+# Quyển 18 đến Quyển 24 — Sản hậu môn (47.456 chữ): Hậu sản và bảo dưỡng hài nhi
 
-Khép lại trọn chuỗi **8 môn**, **7 quyển cuối** (**Quyển 18 đến Quyển 24**, **47.446 chữ Hán**, **4.249 dòng** — chiếm **27,2%** phần chính văn 24 quyển!) dành trọn cho **Sản hậu môn** (*chăm sóc sản phụ sau sinh tới bảo hộ trẻ sơ sinh*):
+Khép lại trọn chuỗi **8 môn**, **7 quyển cuối** (**Quyển 18 đến Quyển 24**, **47.456 chữ Hán**, **4.250 dòng** — chiếm **27,2%** phần chính văn 24 quyển!) dành trọn cho **Sản hậu môn** (*chăm sóc sản phụ sau sinh tới bảo hộ trẻ sơ sinh*):
 - **Quyển 18 (9.653 chữ / 721 dòng — dày nhất cụm hậu sản):** Xử lý các biến chứng cấp ngay sau sinh (*huyết vựng choáng ngất, băng huyết, sản hậu phát nhiệt, đau bụng ứ huyết*).
 - **Quyển 19 (6.046 chữ / 526 dòng):** Các chứng *hư lao, trúng phong, co giật và bất tỉnh* sau khi mất nhiều huyết lực.
 - **Quyển 20 (7.417 chữ / 700 dòng):** Nhóm bệnh *tiêu hóa, phù thũng, tim ngực và khí trệ* thời kỳ hồi phục.
 - **Quyển 21 (6.203 chữ / 603 dòng):** Bệnh *tuyến vú, tắc tia sữa, ít sữa và viêm nhọt hậu sản*.
 - **Quyển 22 (7.557 chữ / 715 dòng):** Bệnh *đường tiết niệu, đại tiểu tiện bất lợi và huyết lậu kéo dài*.
 - **Quyển 23 (7.864 chữ / 768 dòng):** Các chứng đặc thù sâu như *sản hậu âm thoát ngọc môn bất bế* (*mục 9*) và tạp chứng sau sinh.
-- **Quyển 24 (2.706 chữ / 216 dòng):** Khép lại bằng mục **Sản nhũ tập tương hộ anh nhi phương luận** (*chăm sóc trẻ sơ sinh*, trong đó phương cuối *Diên hồ sách tán* dòng 234–238 trị *trẻ mới sinh đau xoắn ruột bàn tràng mặt xanh khóc không dứt*).
+- **Quyển 24 (2.716 chữ / 217 dòng):** Khép lại bằng mục **Sản nhũ tập tương hộ anh nhi phương luận** (*chăm sóc trẻ sơ sinh*, trong đó phương cuối *Diên hồ sách tán* dòng 234–238 trị *trẻ mới sinh đau xoắn ruột bàn tràng mặt xanh khóc không dứt*).
 
 ---
 
@@ -107,7 +107,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 | --- | --- | --- | --- |
 | *Trần Tự Minh* (*Lương Phụ*) | *Nguyên tự* (1237) | Ba đời làm y, *y dụ* Minh Đạo thư viện phủ Kiến Khang | Quê *Lâm Xuyên*, biên soạn năm *Gia Hy nguyên niên* |
 | *Cần Hữu thư đường họ Dư* | *Đề yếu* (3/1778, d.341) | Nơi khắc in bản gốc tại *Kiến Dương* | Bảo lưu nguyên vẹn văn bản trước bản sửa *Tiết Kỷ* |
-| *Thế vô nan trị chi bệnh* | *Nguyên tự*, d.13 | Không có bệnh khó chữa, chỉ có thầy chưa khéo chữa | Đi kèm triết lý chọn thuốc theo *hiệu quả*, không theo giá |
+| *Thế vô nan trị chi bệnh* | *Nguyên tự*, d.15 | Không có bệnh khó chữa, chỉ có thầy chưa khéo chữa | Đi kèm triết lý chọn thuốc theo *hiệu quả*, không theo giá |
 | *Biện thức tu chế dược vật* | Thiên đầu (3.586/280) | Chuẩn nhận diện, loại giả và bào chế khoáng/thảo dược | Tách bạch kiểm soát nguyên liệu khỏi 24 quyển phương |
 | *Phục long can* / *Ế thạch* | *Biện thức*, d.12 & 35 | Đất giữa bếp; đá đen giả *Hoạt thạch* bị loại bỏ | Ví dụ sinh động về kiểm định chất lượng thế kỷ XIII |
 | *Tam tuần nhất kiến* | Quyển 1, d.15 | Kinh nguyệt bình hòa 30 ngày một lần như trăng tròn khuyết | Nền móng *Điều kinh* đặt đầu toàn bộ 8 môn |
@@ -121,9 +121,9 @@ Bảng dưới đây đối chiếu 12 thuật ngữ nòng cốt trích thẳng 
 ---
 
 <!-- page 10 -->
-# Bản đồ trọn bộ 28 tệp Phụ Nhân Đại Toàn Lương Phương (182.292 chữ Hán)
+# Bản đồ trọn bộ 28 tệp Phụ Nhân Đại Toàn Lương Phương (182.302 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và phần bản quyền cuối trang; các chỉ mục dòng d.xxx trong bài tính theo dòng thô của tệp bản số hóa*), tổng cộng **182.292 chữ** (**15.436 dòng**):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các theo cùng bộ lọc nhất quán (*bỏ dòng trống, điều hướng, ký hiệu chỉnh sửa, dòng tổng toản và phần bản quyền cuối trang; các chỉ mục dòng d.xxx trong bài tính theo dòng thô của tệp bản số hóa*), tổng cộng **182.302 chữ** (**15.437 dòng**):
 
 | Phần / Cụm môn | Số chữ Hán | Số dòng | Quyển & nội dung chính |
 | --- | --- | --- | --- |
@@ -138,8 +138,8 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 | *Thai giáo môn* (Quyển 10–11) | 6.438 chữ | 336 dòng | Q.10 (4.132/197) và Q.11 (2.306/139 — **ngắn nhất**) |
 | *Nhâm thần môn* (Quyển 12–15) | 28.285 chữ | 2.641 dòng | Q.12 (12.492 — **dày nhì**), bệnh lý suốt thai kỳ |
 | *Tọa nguyệt & Sản nạn* (Q.16–17) | 11.158 chữ | 761 dòng | Hộ sản buồng sinh (Q.16) và sinh khó cấp cứu (Q.17) |
-| *Sản hậu môn* (Quyển 18–24) | 47.446 chữ | 4.249 dòng | Biến chứng hậu sản, sữa, âm thoát và sơ sinh (Q.24) |
-| **Tổng cộng (28 tệp)** | **182.292 chữ** | **15.436 dòng** | **Đại điển sản phụ khoa chuẩn mực nhất Nam Tống (1237)** |
+| *Sản hậu môn* (Quyển 18–24) | 47.456 chữ | 4.250 dòng | Biến chứng hậu sản, sữa, âm thoát và sơ sinh (Q.24) |
+| **Tổng cộng (28 tệp)** | **182.302 chữ** | **15.437 dòng** | **Đại điển sản phụ khoa chuẩn mực nhất Nam Tống (1237)** |
 
 # Cảnh báo an toàn sản khoa hiện đại
 

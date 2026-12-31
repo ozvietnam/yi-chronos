@@ -178,8 +178,8 @@ def test_w83_domain_accuracy_and_scholarly_notes() -> None:
     for req in (
         "Trần Tự Minh",
         "1237",
-        "182.292",
-        "15.436",
+        "182.302",
+        "15.437",
         "Tam tuần nhất kiến",
         "Tọa nguyệt môn",
         "Sản nạn môn",
