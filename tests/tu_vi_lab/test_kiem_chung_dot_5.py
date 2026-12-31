@@ -17,7 +17,11 @@ from __future__ import annotations
 
 import math
 
-from scripts.tu_vi_lab import kiem_chung_dot_5 as kc5
+import pytest
+
+pytest.importorskip("scipy")
+
+from scripts.tu_vi_lab import kiem_chung_dot_5 as kc5  # noqa: E402
 
 
 def test_tn16_tam_vong_lattice_and_moc_duc_invariant():
