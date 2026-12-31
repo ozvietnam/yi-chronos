@@ -68,12 +68,12 @@ function selectCycle(id) {
   activePhaseIdx.value = 0;
 }
 
-// 4 cung tròn đồng tâm (gap nhỏ 6° giữa các pha) theo chiều kim đồng hồ bắt đầu từ đỉnh 12h.
+// 4 cung tròn đồng tâm (khe góc ~20,5° giữa 2 tâm đầu cung → hở sáng ~8px cả với đầu tròn) bắt đầu từ đỉnh 12h.
 const QUAD_ARCS = [
-  { idx: 0, d: "M 57.1 9.1 A 45 45 0 0 1 98.9 50.9", lx: 78.7, ly: 29.3 },
-  { idx: 1, d: "M 98.9 57.1 A 45 45 0 0 1 57.1 98.9", lx: 78.7, ly: 78.7 },
-  { idx: 2, d: "M 50.9 98.9 A 45 45 0 0 1 9.1 57.1", lx: 29.3, ly: 78.7 },
-  { idx: 3, d: "M 9.1 50.9 A 45 45 0 0 1 50.9 9.1", lx: 29.3, ly: 29.3 },
+  { idx: 0, d: "M 62.0 9.7 A 45 45 0 0 1 98.3 46.0", lx: 78.7, ly: 29.3 },
+  { idx: 1, d: "M 98.3 62.0 A 45 45 0 0 1 62.0 98.3", lx: 78.7, ly: 78.7 },
+  { idx: 2, d: "M 46.0 98.3 A 45 45 0 0 1 9.7 62.0", lx: 29.3, ly: 78.7 },
+  { idx: 3, d: "M 9.7 46.0 A 45 45 0 0 1 46.0 9.7", lx: 29.3, ly: 29.3 },
 ];
 </script>
 
@@ -256,7 +256,7 @@ const QUAD_ARCS = [
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 26px;
+  padding: 0 28px;
   pointer-events: none;
 }
 .fc-dial-step {
@@ -265,7 +265,7 @@ const QUAD_ARCS = [
   font-variant-numeric: tabular-nums;
 }
 .fc-dial-name {
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   line-height: 1.2;
   color: var(--read-text-dim, #bfa98b);
 }
