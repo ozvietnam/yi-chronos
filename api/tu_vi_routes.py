@@ -1239,9 +1239,12 @@ def yi_tuvi_cdk_luan_noi_tam(req: _AnalyzeRequest, request: Request) -> dict:
         chart = cast_chieu_dom_from_birth(
             birth_datetime_local=person.birth_datetime_local,
             timezone=person.timezone, gender=person.gender)
-    except Exception:
+    except Exception as exc:
         logger.exception("cdk nội tâm: lỗi lập lá số CĐK")
-        return {"status": "error", "message": "Không lập được lá số Chiếu Đởm Kinh, vui lòng kiểm tra lại thông tin ngày giờ sinh."}
+        raise HTTPException(
+            status_code=422,
+            detail="Không lập được lá số Chiếu Đởm Kinh, vui lòng kiểm tra lại thông tin ngày giờ sinh.",
+        ) from exc
 
     try:
         luan = cdk_noi_tam.luan(chart)
