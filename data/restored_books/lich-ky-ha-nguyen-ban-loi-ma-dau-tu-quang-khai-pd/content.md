@@ -1,12 +1,12 @@
 <!-- page 1 -->
 # Kỷ Hà Nguyên Bản — Tứ Khố Toàn Thư (Trọn Bộ 6 Quyển, 1607)
 
-Kỷ Hà Nguyên Bản là bộ sách đặt nền **tư duy tiên đề và chứng minh suy diễn chặt chẽ** cho toàn bộ nền toán học và thiên văn hiện đại Đông Á, do **Lợi Mã Đậu** (*Matteo Ricci*) khẩu dịch từ bản chú giải của thầy mình (*Đinh thị — Christoph Clavius*) và **Từ Quang Khải** (người Ngô Tùng) chấp bút Việt–Hoa hóa bằng văn ngôn chuẩn xác năm **1607**. Sách được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Toán thư chi thuộc*), bản Văn Uyên Các. Tổng dung lượng cả *Đề yếu* (tháng 12 năm Càn Long thứ 46, **1781**), bài tựa *Kỷ Hà Nguyên Bản tự* và **6 quyển** (mỗi quyển kèm phần *Chi thủ* gồm *giới thuyết, công luận*) đạt **95.779 chữ Hán thuộc dải chuẩn** (**5.845 dòng** sau khi loại dòng điều hướng, thanh tiêu đề và dòng bản quyền cuối trang).
+Kỷ Hà Nguyên Bản là bộ sách đặt nền **tư duy tiên đề và chứng minh suy diễn chặt chẽ** cho toàn bộ nền toán học và thiên văn hiện đại Đông Á, do **Lợi Mã Đậu** (*Matteo Ricci*) khẩu dịch từ bản chú giải của thầy mình (*Đinh thị — Christoph Clavius*) và **Từ Quang Khải** (người Ngô Tùng) chấp bút Việt–Hoa hóa bằng văn ngôn chuẩn xác năm **1607**. Sách được thu lục trong *Khâm Định Tứ Khố Toàn Thư*, Tử bộ, Thiên văn toán pháp loại (*Toán thư chi thuộc*), bản Văn Uyên Các. Tổng dung lượng cả *Đề yếu* (tháng 12 năm Càn Long thứ 46, **1781**), bài tựa *Kỷ Hà Nguyên Bản tự* và **6 quyển** (mỗi quyển kèm phần *Chi thủ* gồm *giới thuyết*; riêng **Quyển 1** có thêm **19 điều công luận**) đạt **95.779 chữ Hán thuộc dải chuẩn** (**5.845 dòng** sau khi loại dòng điều hướng, thanh tiêu đề và dòng bản quyền cuối trang, vẫn giữ dòng đầu *Khâm Định Tứ Khố Toàn Thư* và dòng đề tên tổng toản/tổng hiệu quan).
 
 # Vì sao 13 quyển Euclid bản gốc được dịch 6 quyển trước
 
 - **Cấu trúc 15 quyển theo Đề yếu (1781):** Nguyên bản của *Âu Kỷ Lý Đắc* (*Euclid*, không rõ chính xác năm sinh mất theo sách cổ) gồm **13 quyển với hơn 500 định đề**; sau thầy của Lợi Mã Đậu là **Đinh thị** (*Clavius*) tập hợp chú giải và **viết nối thêm 2 quyển thành 15 quyển**. Từ Quang Khải cùng Lợi Mã Đậu ưu tiên dịch trước **6 quyển nền tảng nhất** (*chí yếu*), vì nếu chưa dịch xong sách này thì mọi sách thiên văn và trắc địa khác đều không có điểm tựa chứng minh (*tự viết: độc vị thử thư vị dịch tắc tha thư câu bất khả đắc luận*).
-- **Văn phong nổi tiếng của Từ Quang Khải (Ngô Tùng):** Trong bài tựa mở đầu (**560 chữ Hán, 28 dòng**), Từ Quang Khải dẫn **Khôi hòa trị lịch, ngũ quan thời Đường Ngu** và *Sư Khoáng, Ban, Mặc* để khẳng định: từ thời Hán trở đi mất phép *sư truyền tào tập* nên người sau hay đoán mò như **người mù bắn đích, cầm đom đóm soi con voi được đầu mất đuôi**. Nay đọc *Kỷ Hà Nguyên Bản*, đi từ **hiện sang vi, từ nghi sang tín**, tưởng như *vô dụng* nhưng thật ra là **nền móng cho muôn công dụng** (*bất dụng vi dụng, chúng dụng sở cơ*), giống như vào **rừng Đặng Lâm chặt gỗ** — người chọn làm cột kèo, kẻ chọn làm rui mè đều vừa ý.
+- **Văn phong nổi tiếng của Từ Quang Khải (Ngô Tùng):** Trong bài tựa mở đầu (**560 chữ Hán, 28 dòng**), Từ Quang Khải dẫn **Hi Hòa trị lịch, ngũ quan thời Đường Ngu** và *Sư Tương, Sư Khoáng, Ban, Mặc* để khẳng định: từ thời Hán trở đi mất phép *sư truyền tào tập* nên người sau hay đoán mò như **người mù bắn đích, cầm đom đóm soi con voi được đầu mất đuôi**. Nay đọc *Kỷ Hà Nguyên Bản*, đi từ **hiện sang vi, từ nghi sang tín**, tưởng như *vô dụng* nhưng thật ra là **nền móng cho muôn công dụng** (*bất dụng vi dụng, chúng dụng sở cơ*), giống như vào **rừng Đặng Lâm chặt gỗ** — người chọn làm cột kèo, kẻ chọn làm rui mè đều vừa ý.
 - **Ba tầng học thuật của họ Lợi:** Từ Quang Khải ghi nhận rõ trong bài tựa: học thuyết Lợi Mã Đậu chia ba phần (*lớn nhất là tu thân sự thiên; nhỏ hơn là cách vật cùng lý; một nhánh của vật lý là tượng số*). Ông chọn truyền trước phần tượng số vì đây là phần **chắc chắn rõ ràng nhất, đọc vào khó thể nghi ngờ**.
 
 ---
@@ -16,11 +16,11 @@ Kỷ Hà Nguyên Bản là bộ sách đặt nền **tư duy tiên đề và ch�
 
 *Tứ Khố Đề yếu* (12/1781) tóm tắt sáng tỏ **kiến trúc suy diễn chuẩn mực** lặp lại xuyên suốt cả 6 quyển *Kỷ Hà Nguyên Bản* — mô hình hoàn toàn khác với kiểu liệt kê bài mẫu rồi đọc mẹo tính trong toán học cổ truyền:
 
-- **Ba lớp đầu mỗi quyển (phần Chi thủ):**
+- **Ba lớp nền tảng (phần Chi thủ — lưu ý chỉ Quyển 1 có Công luận, Quyển 2–6 chỉ có Giới thuyết):**
 - **Giới thuyết (định nghĩa):** Giải thích minh bạch mọi thuật ngữ sẽ dùng trước khi lập luận.
-- **Công luận (tiên đề):** Nêu những chân lý hiển nhiên không thể nghi ngờ làm móng xây dựng.
+- **Công luận (tiên đề, 19 điều ở Quyển 1):** Nêu những chân lý hiển nhiên không thể nghi ngờ làm móng xây dựng.
 - **Thiết đề (định lý và bài toán dựng hình):** Xếp chặt theo trình tự từ dễ đến khó, từ đơn giản đến phức tạp, mỗi bước sau chỉ được dựa vào những bước trước đã chứng minh xong.
-- **Năm thành phần chuẩn trong mỗi Thiết đề:** *Pháp* (cách dựng hoặc công dụng), *Giải* (diễn giải ý nghĩa cụ thể trên hình vẽ), *Luận* (chứng minh tận gốc **vì sao bắt buộc đúng**), và *Hệ* (hệ quả suy rộng mở ra các bài toán liên đới).
+- **Bốn thành phần chuẩn trong mỗi Thiết đề:** *Pháp* (cách dựng hoặc công dụng), *Giải* (diễn giải ý nghĩa cụ thể trên hình vẽ), *Luận* (chứng minh tận gốc **vì sao bắt buộc đúng**), và *Hệ* (hệ quả suy rộng mở ra các bài toán liên đới).
 - **Hệ ký hiệu hình vẽ bằng Can – Chi – Bát quái – Bát âm:** Ngay dòng 11 của *Quyển 1 chi thủ*, Lợi Mã Đậu và Từ Quang Khải sáng tạo quy ước đặt tên điểm cực kỳ thông minh cho chữ Hán: **hết 10 Thiên can thì dùng tiếp 12 Địa chi, hết 12 Địa chi dùng tiếp Bát quái và Bát âm**!
 
 ---
@@ -33,7 +33,7 @@ Trong bộ sách này, Quyển 1 gồm **phần Chi thủ** (**2.958 chữ Hán,
 - **Giới 1 — Điểm không có phần (Điểm giả vô phân):** Không dài ngắn, không rộng hẹp, không dày mỏng. Điểm kéo dài thành **đường**, đường mở ra thành **mặt**, mặt chồng chất thành **khối** (*thể*).
 - **Giới 2 — Đường có dài không rộng (Tuyến hữu trường vô quảng):** Ví von cực đẹp và trực quan: *trên mặt phẳng được ánh sáng chiếu, ranh giới giữa vùng sáng và vùng tối không chen lọt vật nào — đó chính là đường*; mặt phẳng thật chạm mặt cầu thật tại **đúng một điểm**, lăn đi vẽ ra **đúng một đường**.
 - **Giới 3 và Giới 4 — Hai đầu đường và Đường thẳng:** Hai đầu giới hạn của đường bắt buộc là điểm; **đường thẳng là đường ngắn nhất giữa hai điểm**, hơi cong là dài thêm, và điểm giữa trên đường thẳng che khuất hai đầu mút (*mọi phép đo xa gần đều dùng đường thẳng*).
-- **Trọng tâm chính văn Quyển 1:** Giải quyết toàn diện lý thuyết **hình tam giác**, ba trường hợp bằng nhau của tam giác, góc kề, đường song song, hình bình hành và khép lại bằng định lý kinh điển **Quyển 1 tiết 47** (*tổng bình phương hai cạnh góc vuông bằng bình phương cạnh huyền*) — định đề mà *Câu Cổ Nghĩa* (Đợt 75) dẫn trực tiếp ở câu đầu tiên!
+- **Trọng tâm chính văn Quyển 1:** Giải quyết toàn diện lý thuyết **hình tam giác**, ba trường hợp bằng nhau của tam giác, góc kề, đường song song, hình bình hành trong trọn **48 đề** — đỉnh cao là định lý kinh điển **Quyển 1 tiết 47** (*tổng bình phương hai cạnh góc vuông bằng bình phương cạnh huyền*, được *Câu Cổ Nghĩa* Đợt 75 dẫn ngay ở câu đầu) và khép lại bằng **tiết 48** (*định lý đảo* của tiết 47)!
 - **Phương pháp dựng hình bằng compa và thước không vạch:** Điểm khiến học giả đời Minh kinh ngạc nhất ở Quyển 1 chính là tính *kiểm chứng bằng tay*: từ *dựng tam giác đều trên đoạn thẳng cho trước*, chia đôi góc, đến kẻ đường vuông góc và song song — mọi bước đều bắt buộc **chỉ dùng thước thẳng không chia độ và compa**, không được phép ướm mắt hay đo lường gần đúng.
 
 ---
@@ -62,8 +62,8 @@ Xét về dung lượng, Quyển 4 tuy ngắn gọn nhất toàn bộ (**6.620 c
 # Quyển 5: Lý thuyết tỷ lệ tổng quát (Đỉnh cao trừu tượng)
 
 Sang tầng trừu tượng hơn, Quyển 5 (**18.032 chữ Hán**, **1.099 dòng** — riêng *Chi thủ* dài tới **6.248 chữ / 384 dòng**, gần bằng cả một quyển chính văn nhỏ!) là **tầng cao tư duy trừu tượng bậc nhất** trong 6 quyển *Kỷ Hà Nguyên Bản*:
-- Xây dựng **lý thuyết tỷ lệ tổng quát (Eudoxus)** áp dụng chung cho mọi đại lượng liên tục — dù độ dài, diện tích, thể tích hay góc độ, dù *hữu tỷ* hay *vô tỷ* (*bất năng thông thước*).
-- Giải thích cặn kẽ các khái niệm **đẳng tỷ lệ, canh tỷ lệ (đổi chéo), phản tỷ lệ (đảo ngược), hợp tỷ lệ (cộng tử mẫu), phân tỷ lệ (trừ tử mẫu)** — chính là bộ từ vựng toán học nền tảng mà *Thiên Bộ Chân Nguyên* (Đợt 72), *Trắc Lượng Pháp Nghĩa* (Đợt 75) và *Đồng Văn Toán Chỉ* (Đợt 76) sử dụng dày đặc.
+- Xây dựng **lý thuyết tỷ lệ tổng quát (Eudoxus)** áp dụng chung cho mọi đại lượng liên tục — dù độ dài, diện tích, thể tích hay góc độ, dù *hữu tỷ* hay *vô tỷ* (*vô tỷ lệ*).
+- Giải thích cặn kẽ các phép biến đổi theo đúng thuật ngữ *Quyển 5 chi thủ* (giới 12–19): **thuộc lý** (*tỉnh viết canh*), **phản lý** (đảo ngược), **hợp lý** (gộp tiền hậu), **phân lý** (trừ tiền hậu), **chuyển lý** và **bình lý** (*bình lý tự, bình lý thác*) — chính là bộ từ vựng toán học nền tảng mà *Thiên Bộ Chân Nguyên* (Đợt 72), *Trắc Lượng Pháp Nghĩa* (Đợt 75) và *Đồng Văn Toán Chỉ* (Đợt 76) sử dụng dày đặc.
 - **Vì sao Chi thủ Quyển 5 dài tới 6.248 chữ:** Từ Quang Khải và Lợi Mã Đậu biết rõ độc giả Trung Hoa quen với số nguyên và phân số cụ thể (*như tam suất*), nhưng chưa quen cách so sánh những cặp đoạn thẳng **không có thước chung (vô tỷ)**. Vì vậy hai ông đầu tư hẳn gần một phần ba quyển để giải thích rõ từng định nghĩa tỷ lệ kèm ví dụ minh họa tường tận, giúp bước nhảy lên hình học hiện đại trở nên êm ái và chắc chắn.
 
 ---
@@ -72,7 +72,7 @@ Sang tầng trừu tượng hơn, Quyển 5 (**18.032 chữ Hán**, **1.099 dòn
 # Quyển 6: Hình đồng dạng và tỷ lệ diện tích (Quyển dày nhất)
 
 Khép lại phần dịch năm 1607, Quyển 6 là **quyển lớn nhất toàn bộ sách** (**28.914 chữ Hán**, **1.705 dòng** — gồm *Chi thủ* **2.624 chữ / 168 dòng** và chính văn **26.290 chữ / 1.537 dòng**), chiếm gần một phần ba tổng dung lượng *Kỷ Hà Nguyên Bản*!
-- Đưa toàn bộ lý thuyết tỷ lệ của Quyển 5 quay trở lại **hình học phẳng thực tế**: **tam giác đồng dạng (tương tự)**, **định lý đường thẳng song song cắt tỉ lệ**, **chia đoạn thẳng theo tỷ lệ vàng** (*trung mạt tỷ lệ*), **so sánh diện tích hình đồng dạng bằng bình phương cạnh tương ứng**.
+- Đưa toàn bộ lý thuyết tỷ lệ của Quyển 5 quay trở lại **hình học phẳng thực tế**: **tam giác đồng dạng (tương tự)**, **định lý đường thẳng song song cắt tỉ lệ**, **chia đoạn thẳng theo tỷ lệ vàng** (*lý phân trung mạt tuyến*), **so sánh diện tích hình đồng dạng bằng bình phương cạnh tương ứng**.
 - Đây chính là **nguồn bảo chứng lý luận trực tiếp** cho toàn bộ 15 bài toán đo chiều cao, đo giếng sâu, đo gương phẳng và 4 cọc tiêu trong *Trắc Lượng Pháp Nghĩa* (Đợt 75) — biến việc *tính tam giác đồng dạng bằng bóng nắng* từ mẹo nghề thành **chân lý toán học không thể phản bác**.
 - **Mạch nối cuối sách sang đại số hình học:** Quyển 6 cũng dạy cách **tìm trung bình nhân** (*đoạn nối vuông góc từ góc vuông lên cạnh huyền*) — chính là nguyên lý đứng sau *Đề 2* của *Trắc Lượng Pháp Nghĩa* (*cọc biểu là trung suất liên tỷ lệ giữa trực cảnh và đảo cảnh*)!
 
@@ -120,7 +120,7 @@ Bảng dưới đây đối chiếu 12 thuật ngữ hình học nòng cốt tr�
 <!-- page 10 -->
 # Bản đồ trọn bộ 6 quyển Kỷ Hà Nguyên Bản (95.779 chữ Hán)
 
-Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các (sau khi loại dòng điều hướng, thanh tiêu đề và bản quyền cuối trang), tổng cộng **95.779 chữ** (**5.845 dòng** đã lọc):
+Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chuẩn** từng phần trên bản số hóa Văn Uyên Các (sau khi loại dòng điều hướng, thanh tiêu đề và bản quyền cuối trang, giữ dòng *Khâm Định Tứ Khố Toàn Thư* và dòng đề tên tổng toản/tổng hiệu quan), tổng cộng **95.779 chữ** (**5.845 dòng** đã lọc):
 
 | Phần / Quyển | Số chữ Hán | Số dòng | Nội dung nguyên bản theo Tứ Khố |
 | --- | --- | --- | --- |
@@ -135,4 +135,4 @@ Bảng dưới đây thống kê chính xác **số chữ Hán thuộc dải chu
 
 # Lời kết về sức mạnh của chứng minh
 
-Điều khiến *Kỷ Hà Nguyên Bản* trở thành cuốn sách khó quên bậc nhất trong lịch sử văn hóa Đông Á nằm ở một câu nói giản dị mà sâu sắc của Từ Quang Khải: **làm cho trí tuệ con người trở nên tinh tế và chính xác** (*tập nhân chi linh tài, lệnh tế nhi xác dã*). Từ *điểm không có phần*, một tòa lâu đài tri thức chặt chẽ đã đứng vững suốt hơn hai thiên niên kỷ.
+Điều khiến *Kỷ Hà Nguyên Bản* trở thành cuốn sách khó quên bậc nhất trong lịch sử văn hóa Đông Á nằm ở câu nói giản dị mà sâu sắc của **Lợi Mã Đậu** (*tiên sinh viết*, được Từ Quang Khải thuật lại trong bài tựa): **làm cho trí tuệ con người trở nên tinh tế và chính xác** (*tập nhân chi linh tài, lệnh tế nhi xác dã*). Từ *điểm không có phần*, một tòa lâu đài tri thức chặt chẽ đã đứng vững suốt hơn hai thiên niên kỷ.
