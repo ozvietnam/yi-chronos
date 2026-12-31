@@ -91,8 +91,10 @@ def test_public_safety_pattern_preserves_crisis_helpline_self_care_tips() -> Non
 
 
 def test_star_profiles_zero_self_harm_and_no_founder_verified_key() -> None:
+    from fastapi import Request, Response
+
     invalidate_cache()
-    payload = tu_vi_star_profiles()
+    payload = tu_vi_star_profiles(Request(scope={"type": "http", "headers": []}), Response())
     assert payload["status"] == "ok"
     assert len(payload["profiles"]) >= 14
 
