@@ -215,9 +215,12 @@ def test_w24_domain_accuracy_and_scholarly_notes() -> None:
         "Bính Ngọ",
         "Cung 1–2–3 lưới thấp",
         "Thanh Long Đào Tẩu",
+        "Bạch Hổ Xương Cuồng",
+        "Mười Điều Phàm Lệ",
+        "mười một thiên/mục",
         "Đầu Giang · Yêu Kiểu thì KHÔNG cần kiêng",
         "hữu thỉ vô chung",
     ):
         assert req in qm, f"Missing marker in Qimen Baojian: {req}"
-    for bad in ("Độc Tỵ", "Đảo Tẩu", "Đoài Khích", "Tiểu Trung Nguyên", "hửu thỉ", "Giáp Tý · Kỷ Tỵ"):
+    for bad in ("Độc Tỵ", "Đảo Tẩu", "Đoài Khích", "Tiểu Trung Nguyên", "hửu thỉ", "Giáp Tý · Kỷ Tỵ", "Thương Khai", "Chín Điều Phàm Lệ", "chín thiên"):
         assert bad not in qm, f"Unexpected stale marker in Qimen Baojian: {bad}"

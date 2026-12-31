@@ -15,7 +15,7 @@ Khác với những tập khẩu quyết ghép vụn lưu hành dân gian, **Ng�
 
 <!-- page 2 -->
 
-## Độn Giáp Tổng Luận & Chín Điều Phàm Lệ Thanh Lọc Pháp Thuật
+## Độn Giáp Tổng Luận & Mười Điều Phàm Lệ Thanh Lọc Pháp Thuật
 
 ### Tại Sao Gọi Là «Độn Giáp» & Mối Quan Hệ Sinh Tử Của Giáp · Ất · Bính · Đinh · Mậu · Canh
 
@@ -25,7 +25,7 @@ Trong **Độn Giáp Tổng Luận**, tác giả nêu bản chất quân sự â
 - **Ghét Canh Kim nên dựng thế «Đỉnh Túc» bảo hộ:** Giáp sợ nhất bị Canh Kim khắc phạt, vì thế lấy **Ất** *(đồng khí âm mộc)* hợp hòa Canh ở bên trong, lại dùng **Bính · Đinh** *(con cháu hỏa đức của Giáp)* uy chế Canh ở bên ngoài tựa tay chân hộ tâm phúc — dựng xong thế kiềng ba chân thì Giáp mới vững vàng như bàn thạch.
 - **Cảnh giới học thuật thoát mê tín:** Tác giả ghi rõ chỉ chép những phần **sinh khắc chế phục hợp lý** để phụ trợ cho Dịch đạo và việc tề gia trị quốc *(biết phòng kẻ gian dối trước mặt, kẻ trộm sau lưng)*, còn các phép **vẽ bùa niệm chú** bị coi là không hợp kinh điển nên dứt khoát lược bỏ khỏi phần chính yếu.
 
-### Chín Điều Phàm Lệ Khống Chế Thực Chiến — Không Chết Câu Nệ Vào Cát Cách
+### Mười Điều Phàm Lệ Khống Chế Thực Chiến — Không Chết Câu Nệ Vào Cát Cách
 
 - **Cát cách vẫn bại khi phạm Canh Trực Phù:** Dù gặp đại cát như *Long Hồi Thủ* hay *Điểu Điệt Huyệt*, nếu rơi vào tuần **Giáp Thân Canh làm Trực Phù** thì biến thành *Cách · Bột*, lập tức không dùng được! Trái lại *Long Tẩu · Tước Đầu* hung với Khách nhưng **không hại Chủ**; *Hổ Cuồng · Xà Kiểu* hung với Chủ nhưng **không hại Khách**.
 - **Suy vượng quyết định cát hung của Bát Môn:** Ví dụ **Khai Môn** bản tính thuộc Kim — đóng đất Thổ Kim vào cuối hạ hay ba tháng thu là *đắc thời đắc địa* đại cát, nhưng nếu vào xuân hạ mà lạc cung Mộc Hỏa thì Kim suy hưu tù chẳng còn cát lực. Ngay cả **Thương · Đỗ · Tử môn** hễ đúng việc săn bắt · trốn tránh · điếu tang mà đắc vượng tướng vẫn là thượng cát!
@@ -100,7 +100,7 @@ Phần cuối của **44 Tắc** đào sâu những điểm toán lịch ít sá
 
 Ba trường ca đối ứng nhau trong phần giữa **Bảo Giám** đóng vai trò ba góc nhìn bổ trợ của cùng một hệ chuẩn Tống – Minh:
 
-- **Chú Thích Yên Ba Điếu Tẩu Ca (Còn Gọi Quỷ Cốc Tam Nguyên Ca):** Giảng giải trọn bài ca từ thời **Hoàng Đế** chiến Xi Vưu tại Trác Lộc *(thần long hà lạc → Phong Hậu 1.080 → Thái Công 72 → Trương Tử Phòng 18 cục)* tới từng kỹ thuật lập bàn thực chiến. Bản chú đặc biệt đính chính trật tự truyền chép sai ở hai câu *Tam Kỳ Du Lục Nghi* và nhấn mạnh khi **Khai · Hưu · Sinh** hợp **Tam Kỳ** mà Trực Phù · Trực Sử hoặc Thời Can tương trợ thì vẫn hóa giải được tiểu tì dư cung; **còn riêng Đầu Giang · Yêu Kiểu thì KHÔNG cần kiêng** *(nhược Đầu Giang Yêu Kiểu, bất tất kỵ hĩ)*, chỉ kỵ nặng khi dùng Ất Kỳ mà dư cung phạm **Thanh Long Đào Tẩu** *(Canh gia Ất, Thương Khai v.v.)*; đồng thời trình bày rành mạch **Thiên Tam Môn (Mão · Dậu · Mùi)** lấy Nguyệt Tướng gia Chính Thời và **Địa Tứ Hộ (Trừ · Nguy · Định · Khai)** lấy Nguyệt Kiến gia Chính Thời cùng **Địa Tư Môn (Lục Hợp · Thái Âm · Thái Thường)**.
+- **Chú Thích Yên Ba Điếu Tẩu Ca (Còn Gọi Quỷ Cốc Tam Nguyên Ca):** Giảng giải trọn bài ca từ thời **Hoàng Đế** chiến Xi Vưu tại Trác Lộc *(thần long hà lạc → Phong Hậu 1.080 → Thái Công 72 → Trương Tử Phòng 18 cục)* tới từng kỹ thuật lập bàn thực chiến. Bản chú đặc biệt đính chính trật tự truyền chép sai ở hai câu *Tam Kỳ Du Lục Nghi* và nhấn mạnh khi **Khai · Hưu · Sinh** hợp **Tam Kỳ** mà Trực Phù · Trực Sử hoặc Thời Can tương trợ thì vẫn hóa giải được tiểu tì dư cung; **còn riêng Đầu Giang · Yêu Kiểu thì KHÔNG cần kiêng** *(nhược Đầu Giang Yêu Kiểu, bất tất kỵ hĩ)*, chỉ kỵ nặng khi dùng Ất Kỳ mà dư cung phạm **Thanh Long Đào Tẩu** *(Ất gia Tân)*, **Bạch Hổ Xương Cuồng** *(Tân gia Ất)* hay *Canh gia Ất* v.v.; đồng thời trình bày rành mạch **Thiên Tam Môn (Mão · Dậu · Mùi)** lấy Nguyệt Tướng gia Chính Thời và **Địa Tứ Hộ (Trừ · Nguy · Định · Khai)** lấy Nguyệt Kiến gia Chính Thời cùng **Địa Tư Môn (Lục Hợp · Thái Âm · Thái Thường)**.
 - **Độn Giáp Ẩn Công Ca (Kèm Nguyên Chú Cổ):** Tổng kết phép rút **21.600 số Độn** *(chữ khắc Lan Đài)* về **1.080 → 72 → 18 cục**, đối chiếu **9 Tinh phân 9 Châu thiên văn** *(Bồng 1 Kinh Châu · Nhuế 2 Ký Châu · Xung 3 Thanh Châu · Phụ 4 Từ Châu · Cầm 5 Dự Châu · Tâm 6 Ung Châu · Trụ 7 Lương Châu · Nhậm 8 Duyện Châu · Anh 9 Dương Châu)*, diễn rõ phép lấy **Thiên Phụ · Thiên Cầm · Thiên Nhậm** khi hợp Mạnh · Trọng · Quý Giáp, và cảnh báo **Tổn Minh Thời** *(giờ khắc cả Thiên Can lẫn Địa Chi ngày)* còn nặng hơn Ngũ Bất Ngộ.
 - **Hán Âm Cư Sĩ Ca:** Khẳng định nguồn gốc *Tiên Thiên thấu Lạc Thư* (Lạc Thư **1 Khảm · 2 Khôn · 3 Chấn · 4 Tốn · 6 Càn Kim · 7 Đoài · 8 Cấn · 9 Ly Hỏa · 5 Thổ**, chia Lập Xuân tại **Thìn**, Xuân Phân **Chấn**, Lập Hạ **Tốn**, Lập Thu **Khôn**, Thu Phân **Đoài**, Lập Đông **Càn**), nhấn mạnh giữ nghiêm **Tôn Giáp Phù Đầu & Trí Nhuận sau Mang Chủng / Đại Tuyết** qua chu kỳ 13–14 tháng *Tiếp Khí → Chính Thụ → Siêu Thần*, tuyệt đối không dùng *Chiết Bổ*. Kết bài lấy ví dụ thực chiến **Trung Nguyên Bạch Lộ Âm 3 cục** ngày Kỷ giờ Bính Dần *(Trực Phù Thiên Xung đến Cấn, Thương Môn đến Khảm, Đinh + Hưu + Lục Hợp lâm Đoài)* làm mẫu phép **Điểu Điệt Huyệt**.
 
@@ -154,6 +154,6 @@ Bài **Hỗn Hợp Bách Thần** mở đầu bằng câu *«Thiên Địa đị
 
 ### Tuyên Bố Trung Thực Văn Bản & Phạm Vi Ứng Dụng
 
-- **Mục 1 · Nguyên bản công cộng đối chiếu:** Trọn văn bản công cộng **Ngự Định Kỳ Môn Bảo Giám** gồm đầy đủ chín thiên: *Kỳ Môn Nguyên Lưu · Độn Giáp Tổng Luận · Phàm Lệ · Thích Nghĩa Tứ Thập Tứ Tắc (kèm Biện Tam Thị) · Chú Yên Ba Điếu Tẩu Ca · Ẩn Công Ca · Hán Âm Cư Sĩ Ca · Thần Cơ Phú · Chỉ Mê Phú · Chuyên Chinh Phú · Hỗn Hợp Bách Thần*.
+- **Mục 1 · Nguyên bản công cộng đối chiếu:** Trọn văn bản công cộng **Ngự Định Kỳ Môn Bảo Giám** gồm đầy đủ mười một thiên/mục: *Kỳ Môn Nguyên Lưu · Độn Giáp Tổng Luận · Phàm Lệ · Thích Nghĩa Tứ Thập Tứ Tắc (kèm Biện Tam Thị) · Chú Yên Ba Điếu Tẩu Ca · Ẩn Công Ca · Hán Âm Cư Sĩ Ca · Thần Cơ Phú · Chỉ Mê Phú · Chuyên Chinh Phú · Hỗn Hợp Bách Thần*.
 - **Mục 2 · Giám định dị bản & lỗi khắc:** Giữ nguyên nhận xét phê bình niên đại (*chỉ ra sự mâu thuẫn khi đầu sách đề Đường Từ Đạo Phù nhưng trong sách dẫn Dương Duy Đức đời Tống và Vương Thủ Nhân đời Minh*); ghi chú đầy đủ câu Giáp gia Đinh (*nhị câu hữu ngộ*), chữ Tốt chép nhầm ở *Tân gia Tân*, và cơ chế *Giáp ký Mậu* gộp thành **Hỗn Hợp Bách Thần** chứ không che giấu khuyết văn của ấn bản cổ.
 - **Mục 3 · Ranh giới nghiên cứu:** Phiên bản tiếng Việt biên soạn nhằm **bảo tồn sử liệu toán lịch và binh thư cổ đại** trong truyền thống Tam Thức Á Đông; mọi hình tượng quân sự, y dược hay tai ách chỉ có ý nghĩa văn hóa — lịch sử, không thay thế phân tích khoa học hay tư vấn thực tiễn hiện đại.
