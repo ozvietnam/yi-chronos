@@ -1,0 +1,23 @@
+{
+  "book_id": "ha-lac-dai-dich-tuong-so-cau-tham-do-truong-ly-pd",
+  "title_vi": "Đại Dịch Tượng Số Câu Thâm Đồ (Tứ Khố Toàn Thư — 3 Quyển)",
+  "author_vi": "Trương Lý (biểu tự Trọng Thuần, người Thanh Giang, đời Nguyên)",
+  "era_vi": "Nhà Nguyên (thế kỷ 14; Đề yếu 12/1781)",
+  "school": "ha_lac_hoang_cuc",
+  "subject_id": "ha_lac_hoang_cuc",
+  "source_edition": "Khâm Định Tứ Khố Toàn Thư (Văn Uyên Các), Kinh bộ 1, Dịch loại, 4 tệp",
+  "source_license_spdx": "PUBLIC-DOMAIN",
+  "public_domain": true,
+  "maturity_rung": "NAC_4_XUAT_BAN",
+  "is_reference_stub": false,
+  "extractor": "lop_chu",
+  "lang": "vi",
+  "pages": 10,
+  "total_pages": 10,
+  "page_range": [
+    1,
+    10
+  ],
+  "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Đại Dịch Tượng Số Câu Thâm Đồ (Văn Uyên Các Tứ Khố Toàn Thư, 4 tệp, 12.733 chữ Hán thuộc dải chuẩn / 737 dòng sạch): phân biệt rõ với Dịch Tượng Đồ Thuyết và Lưu Mục (Đạo tạng gộp nhầm), Bát quái 22, Tứ tượng 15, Thái cực 14, Âm dương 14, Càn Khôn 12, Lưỡng nghi 9, Ngũ hành 8, Hà Đồ 6, Lạc Thư 5, nhịp tiêu trưởng 12 đến 144. Kho PD ha_lac_hoang_cuc / ha_lac_hoang_cuc.",
+  "bytes_utf8": 20756
+}
