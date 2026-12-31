@@ -13,15 +13,15 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 <!-- page 2 -->
 # Bản đồ khảo chứng chữ cổ trong Đề yếu (d.13–36)
 
-- **11 chỗ sửa Kinh văn tiêu biểu có chứng cứ cổ bản:**
+- **9 chỗ sửa Kinh văn tiêu biểu có chứng cứ cổ bản:**
 - *Sư*: *trượng nhân cát* đổi thành **đại nhân cát** (*theo Thôi Cảnh dẫn Tử Hạ truyện*).
 - *Tỷ*: *tỷ chi phỉ nhân* thêm chữ **hung** (*theo bản Vương Túc*).
-- *Tiểu Súc*: *dư thuyết bức* đổi thành **bức trục bánh** (*theo Thuyết Văn*), *thượng đức tải* đổi **đắc tải** (*theo Kinh Phòng, Ngu Phiên, Tử Hạ*).
+- *Tiểu Súc*: *dư thuyết bức* (*nan hoa bánh xe*) đổi thành **dư thuyết phúc** (*thanh gỗ đỡ thùng xe trên trục, theo Thuyết Văn*), *thượng đức tải* đổi **đắc tải** (*theo Kinh Phòng, Ngu Phiên, Tử Hạ*).
 - *Thái*: *bao hoang* đổi **bao hoang cổ thể** (*theo Thuyết Văn, Ngu Phiên*).
 - *Đại Súc*: *viết nhàn dư vệ* đổi **nhật nhàn dư vệ** (*theo Trịnh Huyền, Ngu Phiên, Lục Hy Thanh*).
 - *Tụy*: *Tụy hanh* bỏ chữ **hanh** (*theo Mã Dung, Trịnh Huyền, Ngu Phiên, Lục Tích*).
-- *Khốn*: *nhi ngoạt* đổi **niết ngột** (*theo Tuân Sảng, Vương Túc, Lục Tích*).
-- *Đỉnh*: *kỳ hình ác* đổi **kỳ hình ốc** (*theo bản Trịnh Huyền*).
+- *Khốn*: *tị ngoạt* đổi **niết ngột** (*theo Tuân Sảng, Vương Túc, Lục Tích*).
+- *Đỉnh*: *kỳ hình ốc* (*hình ướt/mặt đỏ*) đổi **kỳ hình ốc** (*chữ hình đổi sang hình phạt, chữ ốc đổi sang chém/giết kín, theo bản Trịnh Huyền*).
 - **Các chỗ sửa Thập Dực đáng chú ý (d.21–35):** Bổ sung 4 chữ *cương nhu giao thác* ở *Thoán Bí* (*theo Vương Bật*), bỏ chữ *nhị* ở *Tượng Khảm* (*theo Lục Đức Minh Thích Văn*, kèm chú thích rất hay của *Tứ Khố* vạch rõ lỗi của *Cố Mi* trong bản *Thông Chí Đường*), bổ sung *hối lận* ở *Hệ từ thượng*, đổi *viết nhân* thành **viết nhân (người)** ở *Hệ từ hạ* (*theo Vương Túc*), và thêm 4 chữ *Lý giả lễ dã* ở *Tự quái* (*theo Hàn Khang Bá*).
 
 ---
@@ -42,7 +42,7 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 
 - **Khối đồ sộ nhất toàn bộ tác phẩm:** Đúng gần một nửa dung lượng *Dịch Toản Ngôn* dành giải trực diện **64 quẻ Kinh văn** (tách riêng hoàn toàn khỏi *Thoán truyện* và *Tượng truyện* theo đúng cổ bản!).
 - **Quyển 1 — Thượng kinh (42.686 chữ / 1.238 dòng — tệp đơn dày nhất toàn bộ 15 tệp!):** Mở đầu từ định nghĩa chữ **Chu Dịch** (*Chu* là đất dưới núi Kỳ nơi Thái Vương dời tới; *Phục Hy* vạch 8 quẻ, *Văn Vương* nơi *Dữu Lý* diễn thành 64 quẻ làm lời *Thoán*, *Chu Công* phò *Thành Vương* làm lời *Hào*). Trọn vẹn **30 quẻ Thượng kinh** (*Càn đến Ly*).
-- **Quyển 2 — Hạ kinh (tách hai tệp: 44.423 chữ / 1.325 dòng — quyển lớn nhất khi gộp!):** *Tệp 1* (**22.069 chữ / 656 dòng**) mở bằng chú thích cấu trúc cực chuẩn: **đối thể 2 quẻ, phản thể 16 quẻ (tính thành 32), cộng lại 34 quẻ** (*Hàm, Hằng* khởi từ quẻ biến *Bĩ* chủ *cửu tam*). *Tệp 2* (**22.354 chữ / 669 dòng**) nối tiếp từ giữa quẻ **Khốn** (*động hối hữu hối, chinh cát* — giải *động hối* là lời nói hư, *chinh* là hành động thực!) cho tới hết **Vị Tế**.
+- **Quyển 2 — Hạ kinh (tách hai tệp: 44.423 chữ / 1.325 dòng — quyển lớn nhất khi gộp!):** *Tệp 1* (**22.069 chữ / 656 dòng**) mở bằng chú thích cấu trúc cực chuẩn: **đối thể 2 quẻ, phản thể 16 quẻ (tính thành 32), cộng lại 34 quẻ** (*Hàm* khởi từ quẻ biến *Bĩ* chủ *cửu tam*, *Hằng* từ quẻ biến *Thái* chủ *sơ lục*). *Tệp 2* (**22.354 chữ / 669 dòng**) nối tiếp từ giữa quẻ **Khốn** (*động hối hữu hối, chinh cát* — giải *động hối* là lời nói hư, *chinh* là hành động thực!) cho tới hết **Vị Tế**.
 
 ---
 
@@ -68,7 +68,7 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 
 - **Quyển 10 — Thuyết quái truyện (8.138 chữ / 243 dòng):** Nhận xét rất tỉnh táo rằng hai chương đầu là *tổng thuyết ý lớn làm Dịch*, còn từ chương 11 trở về sau lời văn *hơi tạp nhạp, không khớp hết với kinh*, có thể do các nho gia cổ lưu truyền lại.
 - **Quyển 11 — Tự quái truyện (3.581 chữ / 115 dòng):** Phân biệt rõ **thứ tự tự nhiên sinh quẻ của Phục Hy** (*2 → 4 → 8 → 16 → 32 → 64*) với **thứ tự nhân sự của Văn Vương** và *Liên Sơn*.
-- **Quyển 12 — Tạp quái truyện (2.352 chữ / 69 dòng — ngắn nhất toàn thư):** Đúc kết sắc gọn: Thượng kinh 30 quẻ, Hạ kinh 34 quẻ — xét theo phản đối đều chẵn thành **18 cặp đối** mỗi bên! *Tạp quái* vẫn giữ cặp phản đối nhưng đảo thứ tự để làm sáng **hào chủ của 64 quẻ**.
+- **Quyển 12 — Tạp quái truyện (2.352 chữ / 69 dòng — ngắn nhất toàn thư):** Đúc kết sắc gọn: Thượng kinh 30 quẻ, Hạ kinh 34 quẻ — xét theo phản đối đều chẵn thành **18 đơn vị đối – phản thể** mỗi bên! *Tạp quái* vẫn giữ cặp phản đối nhưng đảo thứ tự để làm sáng **hào chủ của 64 quẻ**.
 
 ---
 
@@ -79,7 +79,7 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 - **Hứa Hành (1209–1281, Độc Dịch Tư Ngôn):** 1 tệp (*3.863 chữ*) — **chuyên luận ngang theo 6 ngôi hào**, lấy bộ ba *Tài — Vị — Thời* làm kim chỉ nam.
 - **Lý Giản (tựa 1260, Học Dịch Ký):** 15 tệp (*168.696 chữ*) — **bàn hội thảo dọc 64 nhà**, giữ lại di thư đã mất và đảo nhãn *Hà Đồ 45 — Lạc Thư 55*.
 - **Ngô Trừng (1249–1333, Dịch Toản Ngôn):** 15 tệp (*195.659 chữ*) — **phục hồi cổ bản 12 thiên**, khảo chứng văn bản bằng *Thuyết Văn*, *Thích Văn* và đối chiếu *Bĩ*/*Phục* quái biến!
-- **Chiến công giải mã 18 cặp đối phản thể:** Nhờ cách tính *đối thể 2 + phản thể 16 = 18 đơn vị* ở cả Thượng kinh (30 quẻ) lẫn Hạ kinh (34 quẻ) (*Q.2 phần 1, Q.12*), người học hiện đại nắm ngay **logic đối xứng toán học của Chu Dịch** chỉ trong một dòng.
+- **Chiến công giải mã 18 đơn vị đối – phản thể:** Nhờ công thức **6 đối + 12 phản = 18 đơn vị** ở Thượng kinh (30 quẻ) và **2 đối + 16 phản = 18 đơn vị** ở Hạ kinh (34 quẻ) (*Q.1 d.8–9, Q.2 phần 1, Q.12*), người học hiện đại nắm ngay **logic đối xứng toán học của Chu Dịch** chỉ trong một dòng.
 
 ---
 
@@ -130,7 +130,7 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 # Cách ghi chú tượng — chiêm — biến hào chuẩn xác từng dòng (Q.1, Q.2, Q.12)
 
 - **Kỹ thuật phân tầng ngay trong từng hào quẻ Càn (Q.1 d.10–35):** Trước khi vào lời quẻ, Ngô Trừng đặt ký hiệu *nhất chi nhất thượng chi nhất kinh bát thuần phụ lục dương tích chủ thượng cửu* để báo rõ **bài trí quẻ, nguồn biến và hào chủ**. Tới từng hào, ông luôn chỉ thẳng **quẻ biến** (*sơ cửu biến thành Cấu, cửu nhị thành Đồng Nhân, cửu tam thành Lý, cửu tứ thành Tiểu Súc, cửu ngũ thành Đại Hữu*), rồi tách rạch ròi chữ **Tượng** (*tiềm long, hiện long, hoặc dược, phi long*) với chữ **Chiêm** (*lệ, vô cữu, lợi kiến đại nhân*)!
-- **Đối xứng chính xác của Thượng kinh (Q.1 d.8–9):** Bản nguồn ghi rõ *đối thể 6 quẻ, phản thể 12 cặp (tính 24), tổng 30 quẻ* (chú ý bản số hóa *Tứ Khố* có lỗi khắc mặt chữ tại d.9 viết chữ *thập* thành *bặc* ở cụm *tam thập quái*).
+- **Đối xứng chính xác của Thượng kinh (Q.1 d.8–9):** Bản nguồn ghi rõ *đối thể 6 quẻ, phản thể 12 cặp (tính 24), tổng 30 quẻ* (chú ý bản số hóa *Tứ Khố* có lỗi khắc mặt chữ tại d.9 viết chữ *thập* thành *bốc* ở cụm *tam thập quái*).
 - **Chấn động liên môn: 12 quẻ chủ hào trùng khớp hào Thế Nạp Giáp (Q.12 d.8–12):** Ngay trong *Tạp quái truyện*, Ngô Trừng viết rõ một câu hiếm hoi nối liền **Dịch học nghĩa lý — cổ bản** với **thuật số Lục Hào**: Càn – Khôn (6 dương/âm) chủ hào **Thượng**, Quải – Bác (5) chủ hào **Ngũ**, Đại Tráng – Quan (4) chủ hào **Tứ**, Thái – Bĩ (3) chủ hào **Tam**, Lâm – Độn (2) chủ hào **Nhị**, Phục – Cấu (1) chủ hào **Sơ** — chủ hào 12 quẻ tiêu tức này giống hệt **hào Thế của các nhà thuật số**!
 
 # So sánh chi tiết chỗ lỗi và chỗ sáng của Ngô Trừng (Đề yếu d.13–41)
@@ -140,8 +140,8 @@ Dịch Toản Ngôn là **đỉnh cao giải Dịch theo cổ bản của triề
 # Ba nguyên lý đọc Dịch thực dụng rút từ Dịch Toản Ngôn
 
 - **Thứ nhất — tách kinh khỏi truyện để nhìn đúng lời gốc:** Đọc thẳng *Thượng – Hạ kinh* (*Q.1–2*) trước khi đối chiếu *Thoán, Tượng* (*Q.3–6*) giúp nhận diện chính xác nghĩa ban đầu thời Tây Chu mà không bị lời giảng đời sau che khuất.
-- **Thứ hai — dùng chữ cổ kiểm chứng dị bản:** Trước mỗi dị bản chữ *trượng nhân / đại nhân*, *dư thuyết bức*, *nhi ngoạt / niết ngột*, *hình ác / hình ốc* (*Đề yếu d.13–21*), Ngô Trừng đều trích thẳng *Thuyết Văn*, *Thích Văn* và cổ bản thời Hán thay vì suy đoán chủ quan.
-- **Thứ ba — nhận diện cấu trúc 18 cặp đối và 12 quẻ hào Thế:** Kết hợp công thức **6 đối + 12 phản (Thượng)** và **2 đối + 16 phản (Hạ)** với bảng **chủ hào 12 quẻ tiêu tức trùng hào Thế Lục Hào** (*Q.12 d.8–12*) giúp người học nắm chặt cả **kiến trúc toán học lẫn logic biến hào** của toàn bộ 64 quẻ.
+- **Thứ hai — dùng chữ cổ kiểm chứng dị bản:** Trước mỗi dị bản chữ *trượng nhân / đại nhân*, *dư thuyết bức / dư thuyết phúc*, *tị ngoạt / niết ngột*, *hình ốc (hình dạng ướt / hình phạt giết kín)* (*Đề yếu d.13–21*), Ngô Trừng đều trích thẳng *Thuyết Văn*, *Thích Văn* và cổ bản thời Hán thay vì suy đoán chủ quan.
+- **Thứ ba — nhận diện cấu trúc 18 đơn vị đối – phản thể và 12 quẻ hào Thế:** Kết hợp công thức **6 đối + 12 phản (Thượng)** và **2 đối + 16 phản (Hạ)** với bảng **chủ hào 12 quẻ tiêu tức trùng hào Thế Lục Hào** (*Q.12 d.8–12*) giúp người học nắm chặt cả **kiến trúc toán học lẫn logic biến hào** của toàn bộ 64 quẻ.
 
 # Bảng đối chiếu nhanh tam giác Dịch học đời Nguyên
 

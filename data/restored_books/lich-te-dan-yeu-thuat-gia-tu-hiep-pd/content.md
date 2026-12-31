@@ -5,7 +5,7 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 
 # Tứ Khố khảo chứng bốn nghi án văn bản (Đề yếu d.4–24)
 
-- **Từ dưa mắm đến dị vật phương xa (d.5–7):** *Tự tự* nói sách bắt đầu từ *cày cấy*, kết thúc ở *dưa mắm*, gồm **92 thiên**; nhưng bản hiện lưu lại khép ở thiên *Ngũ cốc quả rau không phải sản vật Trung Quốc* (*Quyển 10*).
+- **Từ giấm và mắm thịt đến dị vật phương xa (d.5–7):** *Tự tự* nói sách bắt đầu từ *cày cấy*, kết thúc ở *giấm và mắm thịt* (*hê hải*), gồm **92 thiên**; nhưng bản hiện lưu lại khép ở thiên *Ngũ cốc quả rau không phải sản vật Trung Quốc* (*Quyển 10*).
 - **Mâu thuẫn thiên Hóa thực (d.7–9):** *Tự tự* tuyên bố *không chép chuyện buôn bán*, vậy mà bản hiện lưu lại xếp thiên **Hóa thực** ở số **62** (*mở đầu Quyển 7*).
 - **Hai thiên Tạp thuyết (d.9–13):** Thiên thứ 30 trong chính văn tên là *Tạp thuyết*, nhưng ngay đầu sách lại chép thêm một thiên *Tạp thuyết* riêng không tính vào số 92 thiên. Dù *Tứ Khố* ngờ là đời sau chèn thêm, *Trần Chấn Tôn* (*Thư Lục Giải Đề*) xác nhận bản đời Tống vốn đã có sẵn câu danh ngôn **đạo mưu sinh: không làm quan thì làm nông**.
 - **Tác giả thật của phần chú thích nhỏ (d.13–22):** *Giả Tư Hiệp* không hề nói mình viết chú giải hay phiên âm, mà phần chú thích nhỏ lại dẫn cả *Nhan Sư Cổ* (đời Đường!). Qua *Văn Hiến Thông Khảo*, biên thần dẫn lời *Lý Đảo* chứng minh phần chú âm và giải nghĩa rất có thể do một vị **họ Tôn** đời sau làm (*Tôn thị Yếu thuật âm nghĩa giải thích*), bị bản in đời Minh trộn thành đại tự của tác giả gốc.
@@ -16,7 +16,7 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 # Tuyên ngôn trọng nông trong Tự tự và hành trình bản in 1144
 
 - **Tự tự đầy khí phách của Giả Tư Hiệp (d.1–28, 2.171 chữ / 105 dòng):** Mở đầu từ *Thần Nông, Nghiêu, Thuấn, Vũ*, nhấn mạnh *Kính thụ dân thì* và câu kinh điển *Quản Tử*: **một nông dân không cày thì có người đói, một phụ nữ không dệt thì có người rét; kho lẫm đầy mới biết lễ tiết, cơm áo đủ mới rõ vinh nhục**. Dẫn tiếp *Lý Khôi, Thương Ưởng, Hoài Nam Tử, Triều Thác, Lưu Đào, Trần Tư Vương* để khẳng định: **vàng ngọc đói không ăn được, rét không mặc được; chỉ có ngũ cốc vải lụa mới nuôi sống con người**. Nền tư tưởng thực tiễn ấy biến cả bộ sách thành cẩm nang sinh kế cho bách tính chứ không dừng ở bàn luận lý thuyết.
-- **Hậu tự năm Thiệu Hưng Giáp Tý — 1144 (29 dòng, 565 chữ):** Do **Cát Hựu Chi** (*người Trấn Giang*, quan trông coi khuyến nông doanh điền quân *Vô Vi*) viết ngày **18 tháng 4 năm 1144** theo lời nhờ của thái thú *Long Thư* **Trương Lân** (*tự Ngạn Thanh*, người *Tế Nam*). Bản khắc quý này xuất phát từ **bản in viện Sùng Văn đời Thiên Thánh (Bắc Tống)** do cư sĩ *Hương Lâm* **Hướng Bá Cung** cất giữ — giúp sách thoát nguy cơ thất truyền giữa thời loạn Nam Bắc Tống.
+- **Hậu tự năm Thiệu Hưng Giáp Tý — 1144 (29 dòng, 565 chữ):** Do **Cát Hựu Chi** (*người Trấn Giang*, quan trông coi khuyến nông doanh điền quân *Vô Vi*) viết ngày **18 tháng 4 âm lịch năm 1144** (*Thiệu Hưng Giáp Tý hạ tứ nguyệt thập bát nhật*) theo lời nhờ của thái thú *Long Thư* **Trương Lân** (*tự Ngạn Thanh*, người *Tế Nam*). Bản khắc quý này xuất phát từ **bản in viện Sùng Văn đời Thiên Thánh (Bắc Tống)** do cư sĩ *Hương Lâm* **Hướng Bá Cung** cất giữ — giúp sách thoát nguy cơ thất truyền giữa thời loạn Nam Bắc Tống.
 
 # Tạp thuyết đầu quyển (62 dòng, 1.251 chữ)
 
@@ -29,7 +29,7 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 # Canh nông ngũ cốc (Quyển 1–3: 27.073 chữ / 1.158 dòng, 25,6%)
 
 - **Quyển 1 — Khai canh và giống cốc (8.488 chữ / 334 dòng):** Ba thiên nền tảng: **Canh điền đệ nhất**, **Thu chủng đệ nhị** (*chọn giống*), và **Chủng cốc đệ tam** (*trồng kê/lúa mạch theo thời tiết*). Chính thiên *Canh điền* giữ lại tư liệu quý giá của *Phiếm Thắng Chi thư* thời Hán đã thất truyền.
-- **Quyển 2 — Ngũ cốc và cây lấy củ (9.714 chữ / 425 dòng):** Khởi đầu từ **Thử Tắc (4)**, **Lương Thuật (5)**, **Đại đậu (6)**, **Tiểu đậu (7)** tới các thiên về lúa nước, lúa cạn, mạch và cây lấy sợi — phân biệt rành mạch đất béo đất gầy, cày sâu cày nông, và lịch gieo trồng từng tiết khí.
+- **Quyển 2 — Ngũ cốc và cây lấy củ (9.714 chữ / 425 dòng):** Khởi đầu từ **Thử Tế (4)**, **Lương Thuật (5)**, **Đại đậu (6)**, **Tiểu đậu (7)** tới các thiên về lúa nước, lúa cạn, mạch và cây lấy sợi — phân biệt rành mạch đất béo đất gầy, cày sâu cày nông, và lịch gieo trồng từng tiết khí.
 - **Quyển 3 — Vườn rau và kỹ thuật chăm bón (8.871 chữ / 399 dòng):** Mở màn từ **Chủng quỳ (17)**, **Man thanh (18)**, **Chủng toán (19)**, **Chủng giới (20)** — đặt nền móng cho kỹ thuật luân canh rau màu quanh năm, tưới giữ ẩm và thu trữ giống qua mùa đông (*đặc biệt khép phần đầu tại thiên Tạp thuyết số 30*).
 
 ---
@@ -50,9 +50,9 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 # Hóa thực, lên men rượu và nghệ thuật ẩm thực (Quyển 7–9: 34.133 chữ / 1.721 dòng)
 
 - **Khối lớn nhất toàn bộ 10 quyển (32,3% dung lượng):** Cho thấy *Tề Dân Yếu Thuật* không chỉ dạy *trồng trọt* mà còn là **sách công nghệ vi sinh lên men và chế biến thực phẩm cổ xưa bậc nhất thế giới**.
-- **Quyển 7 — Kinh tế gia đình và men rượu (10.288 chữ / 507 dòng):** Mở bằng thiên gây tranh cãi **Hóa thực (62)**, kế đến **Đồ úng (63)** (*tráng kín vò sành*), **Tạo thần khúc bính tửu (64)** (*kỹ thuật nuôi men rượu nấm mốc*), **Bạch giao tửu (65)**.
+- **Quyển 7 — Kinh tế gia đình và men rượu (10.288 chữ / 507 dòng):** Mở bằng thiên gây tranh cãi **Hóa thực (62)**, kế đến **Đồ úng (63)** (*tráng kín vò sành*), **Tạo thần khúc bính tửu (64)** (*kỹ thuật nuôi men rượu nấm mốc*), **Bạch lao tửu (65)**.
 - **Quyển 8 — Muối, tương, giấm và nước mắm (13.368 chữ / 560 dòng — dày nhất toàn thư):** Khởi từ **Hoàng y hoàng chưng và nghiệt tử (68)** (*mạch nha, mốc vàng*), **Thường mãn diêm — hoa diêm (69)**, **Tác tương (70)**, **Tác thố (71)** — giữ trọn quy trình **lên men đạm thực vật** hàng nghìn năm của Đông Á.
-- **Quyển 9 — Nấu nướng, bánh mì và kẹo mạch nha (10.477 chữ / 654 dòng):** Khởi từ **Chích pháp (80)** (*kỹ thuật quay nướng*), **Tào bào (81)**, **Bính pháp (82)** (*làm bánh bột mì*), **Tống ý (83)** (*gói bánh ú*). Chính các công đoạn *giữ nhiệt, lên men, hong khô, ngâm muối* này đã biến sản vật theo mùa thành **lương thực dự trữ quanh năm**.
+- **Quyển 9 — Nấu nướng, bánh mì và kẹo mạch nha (10.477 chữ / 654 dòng):** Khởi từ **Chích pháp (80)** (*kỹ thuật quay nướng*), **Mục 81 — nấu ủ tao bào** (*phần mở đầu Quyển 9 dùng một chữ cổ hiếm thuộc bộ nhục ghép với chữ áo trước tao bào*), **Bính pháp (82)** (*làm bánh bột mì*), **Tống ý (83)** (*gói bánh ú*). Chính các công đoạn *giữ nhiệt, lên men, hong khô, ngâm muối* này đã biến sản vật theo mùa thành **lương thực dự trữ quanh năm**.
 
 ---
 
@@ -60,7 +60,7 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 # Quyển 10: Bách khoa thực vật ngoại lai (12.457 chữ / 883 dòng, 11,8%)
 
 - **Chuyến du hành địa thực vật học qua cổ thư:** Nhan đề dài đầy khiêm tốn: **Ngũ cốc quả rau không phải sản vật Trung Quốc** (*tạm ghi tên mục, kèm các thảo mộc núi đầm tự mọc không do người trồng*).
-- **Chứa hơn 883 dòng trích dẫn phong phú:** Quyển này có **số dòng cao nhất toàn bộ 14 tệp** (*883 dòng*, nhiều cả hơn *Q.8* 560 dòng!) vì trích ngắn liên tục hàng trăm đầu sách cổ (*Sơn Hải Kinh, Quách Phác chú, Lĩnh Biểu Lục Dị, Quảng Chí, Nam Phương Thảo Mộc Trạng*) để mô tả sản vật **Lĩnh Nam, Giao Chỉ, Tây Vực và Nam Hải**.
+- **Chứa đúng 883 dòng trích dẫn phong phú:** Quyển này có **số dòng cao nhất toàn bộ 14 tệp** (*883 dòng*, nhiều cả hơn *Q.8* 560 dòng!) vì trích ngắn liên tục hàng trăm đầu sách cổ (*Sơn Hải Kinh, Quách Phác chú, Dị Vật Chí, Quảng Châu Ký, Quảng Chí, Nam Phương Thảo Mộc Trạng*) để mô tả sản vật **Lĩnh Nam, Giao Chỉ, Tây Vực và Nam Hải**.
 - **Mở đầu bằng Quảng Đô chi dã (d.5–6):** Dẫn *Sơn Hải Kinh*: *cánh đồng Quảng Đô trăm thứ lúa tự mọc, đông hạ đều gieo* — đối chiếu trực tiếp với lời chú âm *bá cầm* của **Quách Phác**.
 
 ---
@@ -79,8 +79,8 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 # Từ điển thuật ngữ Nông học cổ (Giả Tư Hiệp)
 
 - **Tề dân:** *Bình dân, dân thường ngang nhau* — đối tượng phục vụ trực tiếp của bộ sách (*khác sách lễ nghi quý tộc*).
-- **Văn tự kỳ tự (Tôn thị chú):** Hiện tượng nhiều chữ cổ khó đọc trong nông thư thế kỷ VI, được vị học giả *họ Tôn* đời sau làm chú âm giải nghĩa. (*Đề yếu d.13–22*)
-- **Một đôi bò (Nhất cự ngưu):** Đơn vị năng suất cày cổ trong *Tạp thuyết* (*d.7–8*), tương đương 3 khoảnh tiểu mẫu (1 khoảnh 35 mẫu đất Tề).
+- **Chữ cổ khó đọc (kỳ tự — Tôn thị chú):** Hiện tượng nhiều chữ cổ khó đọc xuất hiện rải rác trong nông thư thế kỷ VI, được vị học giả *họ Tôn* đời sau làm chú âm giải nghĩa. (*Đề yếu d.13–22*)
+- **Một đôi bò (Nhất cụ ngưu):** Đơn vị năng suất cày cổ trong *Tạp thuyết* (*d.7–8*), tương đương 3 khoảnh tiểu mẫu (1 khoảnh 35 mẫu đất Tề).
 - **Thần khúc và hoàng chưng:** Hai dạng **men vi sinh ngũ cốc** dùng trong ủ rượu, làm tương và giấm (*Q.7–8*).
 - **Hóa thực:** Thiên số 62 (*đầu Q.7*) bàn việc tích trữ, buôn bán sinh kế — mâu thuẫn nhẹ với lời *Tự tự* nói không chép việc thương buôn.
 - **Bản Sùng Văn (Thiên Thánh):** Bản khắc cổ đời Bắc Tống được *Hướng Bá Cung* giữ và *Trương Lân* khắc lại năm **1144**. (*Hậu tự d.7–9*)
@@ -105,7 +105,7 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 | Quyển | Thiên mở đầu | Chữ Hán / Dòng | Quyển | Thiên mở đầu | Chữ Hán / Dòng |
 | --- | --- | --- | --- | --- | --- |
 | *Q.1* | *Canh điền 1* | 8.488 / 334 | *Q.6* | *Ngưu mã 56* | 11.930 / 489 |
-| *Q.2* | *Thử tắc 4* | 9.714 / 425 | *Q.7* | *Hóa thực 62* | 10.288 / 507 |
+| *Q.2* | *Thử tế 4* | 9.714 / 425 | *Q.7* | *Hóa thực 62* | 10.288 / 507 |
 | *Q.3* | *Chủng quỳ 17* | 8.871 / 399 | *Q.8* | *Hoàng y 68* | **13.368 / 560** |
 | *Q.4* | *Viên ly 31* | 6.524 / 269 | *Q.9* | *Chích pháp 80* | 10.477 / 654 |
 | *Q.5* | *Tang chá 45* | 9.164 / 403 | *Q.10* | *Phi Trung Quốc* | 12.457 / **883** |
@@ -121,8 +121,8 @@ Tề Dân Yếu Thuật là **bộ bách khoa nông học, thực phẩm và sin
 
 # Danh mục đủ 92 thiên toàn thư (91 thiên đánh số cùng Quyển 10)
 
-- **Chín quyển đầu gồm đúng 91 thiên liên tiếp không sót số nào:** *Q.1* có **3 thiên** (*1–3*: Canh điền, Thu chủng, Chủng cốc); *Q.2* có **13 thiên** (*4–16*: Thử tắc tới Chủng vụ); *Q.3* có **14 thiên** (*17–30*: Chủng quỳ tới Tạp thuyết); *Q.4* có **14 thiên** (*31–44*: Viên ly tới Chủng thù du); *Q.5* có **11 thiên** (*45–55*: Chủng tang chá, cây gỗ, cây nhuộm *hồng hoa, lam, tử thảo* tới Phạt mộc); *Q.6* có **6 thiên** (*56–61*: Ngưu mã, Cừu, Lợn, Gà, Ngỗng vịt, Cá ao); *Q.7* có **6 thiên** (*62–67*: Hóa thực, Đồ úng, các phép ủ rượu tới Pháp tửu); *Q.8* có **12 thiên** (*68–79*: Hoàng y, muối, tương, giấm, tàu xì, gỏi cá, thịt khô, canh hầm tới dưa muối); *Q.9* có **12 thiên** (*80–91*: Quay nướng, bánh, chè, **nấu keo 90**, **làm bút mực 91**!).
-- **Thiên thứ 92 khép trọn Quyển 10:** Chính là mục *Ngũ cốc quả rau không phải sản vật Trung Quốc*, cộng dồn tròn **3 + 13 + 14 + 14 + 11 + 6 + 6 + 12 + 12 + 1 = 92 thiên** đúng lời *Tự tự* (*nhưng lệch tên thiên cuối so với dưa mắm*).
+- **Chín quyển đầu gồm đúng 91 thiên liên tiếp không sót số nào:** *Q.1* có **3 thiên** (*1–3*: Canh điền, Thu chủng, Chủng cốc); *Q.2* có **13 thiên** (*4–16*: Thử tế tới Chủng dụ); *Q.3* có **14 thiên** (*17–30*: Chủng quỳ tới Tạp thuyết); *Q.4* có **14 thiên** (*31–44*: Viên ly tới Chủng thù du); *Q.5* có **11 thiên** (*45–55*: Chủng tang chá, cây gỗ, cây nhuộm *hồng hoa, lam, tử thảo* tới Phạt mộc); *Q.6* có **6 thiên** (*56–61*: Ngưu mã, Cừu, Lợn, Gà, Ngỗng vịt, Cá ao); *Q.7* có **6 thiên** (*62–67*: Hóa thực, Đồ úng, các phép ủ rượu tới Pháp tửu); *Q.8* có **12 thiên** (*68–79*: Hoàng y, muối, tương, giấm, tàu xì, gỏi cá, thịt khô, canh hầm tới dưa muối); *Q.9* có **12 thiên** (*80–91*: Quay nướng, bánh, chè, **nấu keo 90**, **làm bút mực 91**!).
+- **Thiên thứ 92 khép trọn Quyển 10:** Chính là mục *Ngũ cốc quả rau không phải sản vật Trung Quốc*, cộng dồn tròn **3 + 13 + 14 + 14 + 11 + 6 + 6 + 12 + 12 + 1 = 92 thiên** đúng lời *Tự tự* (*nhưng lệch tên thiên cuối so với giấm và mắm thịt*).
 - **Văn phòng phẩm nằm ngay trong nông thư (Q.9: 90–91):** Hai thiên **Chử giao (90)** và **Bút mặc (91)** bảo tồn quy trình nấu keo da thú và chế mực tùng yên sớm bậc nhất thế giới — chứng minh *kinh tế tự cung tự cấp trang viên thế kỷ VI* bao trùm cả công cụ ghi chép tri thức.
 
 # Ghi chú về bản chú giải họ Tôn và sự truyền lưu nghìn năm
