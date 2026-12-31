@@ -1,0 +1,112 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createApp, h, nextTick } from "vue";
+import { castLienHoa } from "../lib/api";
+import LienHoaPanel from "./LienHoaPanel.vue";
+
+vi.mock("../lib/api", () => ({
+  castLienHoa: vi.fn(),
+}));
+
+let mounted = [];
+
+afterEach(() => {
+  mounted.splice(0).forEach(({ app, host }) => {
+    app.unmount();
+    host.remove();
+  });
+  vi.clearAllMocks();
+});
+
+const SAMPLE_SPREAD = {
+  method_id: "lien-hoa-don-phap",
+  source_ref: "Liên Hoa Độn Pháp",
+  question_text: "Kiểm tra hiển thị tỷ lệ nền",
+  gender: "nam",
+  input: { number_right_hand: 3, number_left_hand: 5, right_quai_num: 3, left_quai_num: 5, initial_hao: 2 },
+  ta_reference_trigram: "Ly",
+  ta_reference_element: "Hỏa",
+  dot_count: 3,
+  khong_thoi_count: 13,
+  completed: true,
+  note: "Chuỗi hoàn thành mẫu.",
+  khong_thoi: [
+    {
+      index: 1,
+      label: "Tiên đề",
+      upper_num: 3,
+      lower_num: 5,
+      hao: 2,
+      chanh: { name_vi: "Hỏa Phong Đỉnh", king_wen_index: 50, binary: "101110" },
+      ho: { name_vi: "Trạch Thiên Quải", king_wen_index: 43, binary: "011111" },
+      bien: { name_vi: "Hỏa Sơn Lữ", king_wen_index: 56, binary: "101100" },
+      ta_side: "upper",
+      ta_trigram: "Ly",
+      su_side: "lower",
+      su_trigram: "Tốn",
+      chu_su: "TA",
+      chu_su_name: "Quẻ Chủ",
+      menh_cung: "Đoài",
+      menh_cung_side: "upper",
+      tagged: [],
+    },
+  ],
+  luan_su: {
+    composed_summary: "Tóm tắt mẫu để kiểm tra hiển thị.",
+    menh_cung_lt: "T",
+    menh_cung_lt_name: "Thê Tài",
+    chanh_dang_tien_de: "TA/P",
+    domain_readings: [
+      {
+        domain: "marriage",
+        domain_vi: "Hôn nhân",
+        verdict: "Bất thành / bất thường",
+        explanation: "Mô tả mẫu theo cổ pháp.",
+        evidence: [],
+      },
+    ],
+  },
+  luan_su_deeper: {
+    extra_domain_readings: [],
+    per_kts_narratives: [],
+    composed_synthesis_full: "Tổng kết mẫu.",
+  },
+};
+
+async function flushPromises() {
+  for (let i = 0; i < 4; i++) {
+    await Promise.resolve();
+    await nextTick();
+  }
+}
+
+describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (Đợt 195)", () => {
+  it("hiển thị minh bạch thiên lệch Hổ quái 6,20× và tỷ lệ nền sau khi gieo quẻ", async () => {
+    castLienHoa.mockResolvedValue({ lien_hoa_state: SAMPLE_SPREAD });
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const app = createApp({ render: () => h(LienHoaPanel) });
+    app.mount(host);
+    mounted.push({ app, host });
+    await nextTick();
+
+    const inputs = host.querySelectorAll('input[type="number"]');
+    inputs[0].value = "3";
+    inputs[0].dispatchEvent(new Event("input"));
+    inputs[1].value = "5";
+    inputs[1].dispatchEvent(new Event("input"));
+    await nextTick();
+
+    host.querySelector(".apply-btn").click();
+    await flushPromises();
+
+    const note = host.querySelector('[data-test="lien-hoa-base-rate-note"]');
+    expect(note).not.toBeNull();
+    expect(note.textContent).toContain("192 trạng thái gieo tay");
+    expect(note.textContent).toContain("6,20×");
+    expect(note.textContent).toContain("64,58%");
+    expect(note.textContent).toContain("101/192 (52,60%)");
+    expect(note.textContent).toContain("62/192 (32,29%)");
+    expect(note.textContent).toContain("28/192 (14,58%)");
+    expect(note.textContent).toContain("không phải kết luận định mệnh");
+  });
+});
