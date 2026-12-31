@@ -3,7 +3,7 @@
   "title_vi": "Độc Dịch Đại Chỉ (Tứ Khố Toàn Thư — 5 Quyển & Quyển Thủ)",
   "title_orig": "讀易大旨 (四庫全書本)",
   "author": "Tôn Kỳ Phùng (tên tự Khải Thái, hiệu Chung Nguyên / Hạ Phong; 1584–1675)",
-  "year": 1660,
+  "year": null,
   "subject_id": "kinh_dich",
   "subject": "kinh_dich",
   "school": "dich_hoc",
@@ -19,6 +19,6 @@
     1,
     10
   ],
-  "bytes_utf8": 25816,
+  "bytes_utf8": 27008,
   "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Độc Dịch Đại Chỉ (Tôn Kỳ Phùng, Cảnh Cực hiệu đính, Tứ Khố 1778, gồm quyển thủ + 5 quyển): tinh thần học Dịch thực dụng sạch bóng phương thuật đồ thư, 64 Đại tượng Thời Trung, 384 hào không ai biết lui mà Hung, Cảm ứng quẻ Hàm, 3 nhịp Hệ Từ Thượng, Thuyết–Tự–Tạp Quái, và phụ lục Kiêm Sơn Đường (Nhan Tử tri cơ, Mạnh Tử biết Dịch) cùng thư luận Dịch gửi Tam Vô Đạo Nhân Lý Phong. Kho PD kinh_dich / dich_hoc."
 }

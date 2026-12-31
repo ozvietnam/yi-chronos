@@ -3,7 +3,7 @@
   "title_vi": "Dịch Học Biến Thông (Tứ Khố Toàn Thư — 6 Quyển)",
   "title_orig": "易學變通 (四庫全書本)",
   "author": "Tăng Quán (tên tự Truyền Đạo, người Thái Hòa; đời Nguyên)",
-  "year": 1341,
+  "year": null,
   "subject_id": "kinh_dich",
   "subject": "kinh_dich",
   "school": "dich_hoc",
@@ -19,6 +19,6 @@
     1,
     10
   ],
-  "bytes_utf8": 28515,
+  "bytes_utf8": 29354,
   "notes_vi": "Phục dựng trọn bộ 10 trang chuẩn Việt hóa có biện chứng từ Dịch Học Biến Thông (Tăng Quán đời Nguyên, 6 quyển + 7 bài Dịch thống luận phụ lục, Tứ Khố 1781 khôi phục từ Vĩnh Lạc Đại Điển): bảo lưu trung thực 56 quẻ nguyên vẹn và ghi nhận 8 quẻ khuyết (Dự, Tùy, Vô Vọng, Đại Tráng, Tấn, Khuê, Kiển, Trung Phu); phương pháp vấn đáp đối chiếu chéo (Tụng Cửu Nhị/Tứ, Nguyên Hanh trị Cổ, Lâm bát nguyệt, Hàm–Cấn, Đôn Lâm–Đôn Cấn, Cấn kỳ bối–thân) và 3 tầng quái biến Văn Vương–Chu Công–Khổng Tử. Kho PD kinh_dich / dich_hoc."
 }

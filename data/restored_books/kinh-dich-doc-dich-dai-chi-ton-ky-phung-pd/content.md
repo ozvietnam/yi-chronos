@@ -5,7 +5,7 @@
 
 Chính Tôn Kỳ Phùng khiêm tốn kể lại cơ duyên viết sách: *đến núi Tô Môn mới bắt đầu học Dịch, tuổi cao sức yếu, chỉ tình cờ ghi lại điều mình thấy được để tóm đại ý dạy môn đệ con cháu, vốn không có ý giải từng câu từng chữ — bởi thế mới đặt tên là Đại Chỉ*. Học trò thân tín là **Cảnh Cực** đứng ra hiệu đính toàn bộ văn bản. Cuối sách (quyển 5) còn phụ thêm phần *Kiêm Sơn Đường đáp vấn Dịch* cùng bức thư bàn Dịch gửi **Tam Vô Đạo Nhân Lý Phong** (người huyện Hùng — người mà Tôn Kỳ Phùng từng theo học Kinh Dịch!).
 
-*Tứ Khố Đề Yếu* (tháng 3 năm Càn Long thứ 43, 1778) đánh giá cực kỳ cao lập trường **sạch bóng phương thuật** của *Độc Dịch Đại Chỉ*: ông không hề lớn tiếng công kích đồ thư, **cũng tuyệt nhiên không viết một chữ nào bàn về Hà Đồ Lạc Thư**. Toàn bộ đại ý tập trung phát huy **nghĩa lý thiết cận với nhân sự**, dùng *Thoán/Tượng truyện* thông suốt ý một quẻ, từ một quẻ thông suốt cả 64 quẻ; mỗi mục đều trình bày ý kiến riêng của mình trước rồi mới đính kèm lời các nhà khác để học trò so sánh.
+*Tứ Khố Đề Yếu* (tháng 3 năm Càn Long thứ 43, 1778) đánh giá cực kỳ cao lập trường **xa rời phương thuật** của *Độc Dịch Đại Chỉ*: các quan đề yếu nhận định ông không lớn tiếng công kích đồ thư, **cũng không viết một chữ nào bàn về Hà Đồ Lạc Thư**. Toàn bộ đại ý tập trung phát huy **nghĩa lý thiết cận với nhân sự**, dùng *Tượng truyện* thông suốt ý một quẻ (*dĩ Tượng truyện thông nhất quái chi chỉ*), từ một quẻ thông suốt cả 64 quẻ; mỗi mục đều trình bày ý kiến riêng của mình trước rồi mới đính kèm lời các nhà khác để học trò so sánh. *(Lưu ý văn bản đối chiếu: tuy Đề yếu khen ông không bàn đồ thư, trong chính văn bản Tứ Khố ở các quyển 3–5 vẫn còn 28 lượt nhắc tới Hà Đồ, Lạc Thư hay đồ thư, đặc biệt trong mục Kiêm Sơn Đường đáp vấn Dịch quyển 5 khi trò hỏi về nguồn gốc vẽ quẻ — đọc cả hai lớp giúp ta thấy Tôn Kỳ Phùng chỉ từ chối lối bói toán đồ thư kiểu phương thuật chứ không phủ nhận hoàn toàn diễn giải học thuật ở phần Hệ Từ và đối thoại).*
 
 Lời kết của *Tứ Khố Đề Yếu* tóm đúng cốt lõi của tác phẩm: *bình sinh học thuật của Tôn Kỳ Phùng chủ về thực dụng, nên lời nào cũng gắn với pháp giới răn đời — khác hẳn lối móc nối số lẻ số chẵn, vẽ chấm đen trắng khiến sách dạy đạo của thánh nhân biến thành tinh đồ, phả cờ hay bói toán!*
 
@@ -23,7 +23,7 @@ Tôn Kỳ Phùng khai đề: *trời có việc của trời, đất có việc 
 - *Thái* tài thành phụ tướng để phòng lúc Bĩ; *Bĩ* kiệm đức lánh nạn không ham bổng lộc; *Đồng Nhân* phân loại vật để tìm đại đồng chứ không tư tình bè đảng; *Đại Hữu* chặn ác nêu thiện để thuận mệnh trời; *Khiêm* có công không kể công (*bồi đa ích quả*).
 - *Tùy* tối về nghỉ ngơi thuận nhịp; *Cổ* chấn dân dục đức (*kẻ hào kiệt thường hưng thịnh giữa gian nan!*); *Lâm* dạy không chán chở che vô biên; *Quán* xem phong tục lập giáo hóa; *Phệ Hạp* minh phạt sắc pháp; *Bí* sáng chính sự nhưng **không dám tùy tiện xử án** (*phân biệt rạch ròi với Phệ Hạp — có ngăn cách mới dùng ngục để tìm thực tình, có trang sức phải răn minh sát quá mức!*).
 - *Bác* hậu hạ an trạch giữ gốc nước; *Phục* yên tĩnh dưỡng một hào dương nhỏ; *Đại Súc* nhớ nhiều lời hay việc tốt; *Di* cẩn trọng lời nói ăn uống; *Đại Quá* đứng một mình không sợ, lánh đời không buồn.
-- *Thượng kinh lấy Càn Khôn làm đầu (một cặp vợ chồng lớn của trời đất), Hạ kinh lấy Hàm Hằng làm đầu (một cặp vợ chồng nhỏ của nhân luân).* Từ *Hàm* hư tâm cảm vật, *Hằng* đứng vững chẳng đổi phương, đến câu kết tinh đầy kinh nghiệm đời người về quẻ **Độn**: trong trọn 384 hào Kinh Dịch, chưa từng có hào nào chỉ vì biết lui đúng lúc mà chuốc Hung họa!
+- *Thượng kinh lấy Càn Khôn làm đầu (một cặp vợ chồng lớn của trời đất), Hạ kinh lấy Hàm Hằng làm đầu (gốc nhân luân, một tiểu thiên địa của trời đất).* Từ *Hàm* hư tâm cảm vật, *Hằng* đứng vững chẳng đổi phương, đến câu kết tinh đầy kinh nghiệm đời người về quẻ **Độn**: trong trọn 384 hào Kinh Dịch, chưa từng có hào nào chỉ vì biết lui đúng lúc mà chuốc Hung họa!
 
 ---
 <!-- page 3 -->
@@ -36,7 +36,7 @@ Thay vì liệt kê từng chữ nghĩa cổ hủ, quyển 1 biến mỗi quẻ 
 - **Càn & Khôn:** Khẳng định Càn làm gốc mọi quẻ và *Nguyên Hanh Lợi Trinh* làm gốc mọi lời Kinh; nối thẳng đức *kính* của Khôn (*Lục Nhị trực phương đại*) với câu nói của Mạnh Tử *hành ngô kính nhi dĩ* (làm trọn lòng kính mà thôi).
 - **Nhu & Tụng:** nhấn mạnh nguyên tắc **mưu thủy** (*làm việc tính từ gốc*) để ngọn kiện tụng không bao giờ có chỗ nảy sinh.
 - **Sư & Tỷ:** chỉ rõ hình tượng **một hào Dương làm chủ năm hào Âm**: ở dưới (Sư) là người tướng cầm quân dựa vào *dung dân súc chúng*; ở trên (Tỷ) là bậc quân vương xây dựng thể chế *kiến quốc thân hầu*.
-- **Tiểu Súc & Lý:** gọi thẳng *Tiểu Súc* là cảnh *bất hạnh của quân tử khi tạm bị tiểu nhân kìm giữ*, vì vậy càng phải nuôi giữ văn đức tự tại, vừa không đánh mất cốt cách độc hành vừa không chọc giận đám đông hung dữ; còn *Lý* vạch rõ nguyên nhân thiên hạ loạn là do công khanh sĩ thứ tranh nhau lao vào lợi lộc.
+- **Tiểu Súc & Lý (kết nối với *Tổng luận* quyển thủ):** ngay từ phần *Tổng luận*, ông đã gọi thẳng *Tiểu Súc* là cảnh *bất hạnh của quân tử khi tạm bị tiểu nhân kìm giữ*, vì vậy càng phải nuôi giữ văn đức tự tại, vừa không đánh mất cốt cách độc hành vừa không chọc giận đám đông hung dữ; còn *Lý* vạch rõ nguyên nhân thiên hạ loạn là do công khanh sĩ thứ tranh nhau lao vào lợi lộc.
 - **Thái, Bĩ, Phệ Hạp, Bí, Bác, Phục:** nối mạch nhân quả xã hội rất chặt chẽ — hễ lơ là lúc *Thái* thì trượt xuống *Bĩ*; hễ không *hậu hạ an trạch* thì gốc nước rụng từ dưới lên như *Bác*; hễ còn chút dương thiện nhỏ như *Phục* thì phải biết giữ gìn nuôi nấng.
 
 ---
@@ -66,7 +66,7 @@ Mở đầu **Hệ Từ Thượng Truyện** (*chương 1*), ông vạch ra cấ
 - **Nhịp 2** (*Cương nhu tương ma*): nói về **dụng lưu hành** của trời đất.
 - **Nhịp 3** (*Càn dĩ dịch tri*): khẳng định **con người thành vị ở giữa trời đất**, nên toàn bộ thể và dụng của trời đất đều tụ hội trong chính con người!
 
-Đọc theo mạch đó, ông coi chương đầu *Hệ Từ Thượng* sáng rõ như *một bức đạo tượng sống động của Phục Hy*. Khi đến **chương 8–10** (*tham ngũ phép cỏ thi* và *Đại Diễn*), Tôn Kỳ Phùng tôn trọng phép toán cổ làm công cụ nhập môn nhưng **tuyệt đối không dùng nó để suy đoán vận mệnh máy móc**, luôn kéo trọng tâm về việc **soi chiếu đức hạnh và rèn sự sáng suốt** (*tri*) của người đọc sách. Toàn bộ Hệ Từ Hạ cũng được nối theo đúng trục: *quẻ tượng sinh từ lòng ưu hoạn của thánh nhân để cứu đời* — do đó học Dịch không phải để trốn đời hay khoe trí số mà để **ứng phó tỉnh táo giữa biến động**.
+Đọc theo mạch đó, quyển 3 dẫn lại nhận xét đắt giá của **Lưu Niệm Đài (Lưu Tông Chu)**: chương đầu *Hệ Từ Thượng* sáng rõ như *một bức đạo tượng sống động của Phục Hy*! Khi đến **chương 9–10** (*Đại Diễn* và *tham ngũ phép cỏ thi*), Tôn Kỳ Phùng tôn trọng phép toán cổ làm công cụ nhập môn nhưng **tuyệt đối không dùng nó để suy đoán vận mệnh máy móc**, luôn kéo trọng tâm về việc **soi chiếu đức hạnh và rèn sự sáng suốt** (*tri*) của người đọc sách. Toàn bộ Hệ Từ Hạ cũng được nối theo đúng trục: *quẻ tượng sinh từ lòng ưu hoạn của thánh nhân để cứu đời* — do đó học Dịch không phải để trốn đời hay khoe trí số mà để **ứng phó tỉnh táo giữa biến động**.
 
 ---
 <!-- page 6 -->
@@ -78,7 +78,7 @@ Ngay câu mở đầu *Thuyết Quái Truyện*, ông nhắc lại kiến thức
 
 Ở các chương giữa (chương 4–5 *Thuyết Quái*), ông nêu một câu phản vấn sắc bén về mối quan hệ giữa Phục Hy và Văn Vương rằng *trước thời Văn Vương trời đất đâu thể không có bốn mùa tám tiết!* Qua đó khẳng định **Tiên Thiên và Hậu Thiên không tách rời đối lập cứng nhắc** mà cùng diễn tả một quy luật vận hành sinh hóa tự nhiên.
 
-Cuối quyển 4, ông đọc **Tự Quái** và **Tạp Quái** như hai bài học bổ trợ cho nhau: *Tự Quái* bày ra dòng chảy nhân quả tuần tự giữa 64 giai đoạn lịch sử, còn *Tạp Quái* xáo trộn cặp quẻ để phá bỏ thói quen tư duy lối mòn, mở ra góc nhìn linh hoạt vô cùng (*bản vô cực Dịch đạo chi sở dĩ vô cùng dã*).
+Cuối quyển 4, khép lại **Thuyết Quái Truyện chương 11** bằng lời cảm thán sâu lắng (*Thái cực bản Vô cực, Dịch đạo chi sở dĩ vô cùng dã*), ông đọc tiếp **Tự Quái** và **Tạp Quái** như hai bài học bổ trợ cho nhau: *Tự Quái* bày ra dòng chảy nhân quả tuần tự giữa 64 giai đoạn lịch sử, còn *Tạp Quái* xáo trộn cặp quẻ để phá bỏ thói quen tư duy lối mòn, mở ra góc nhìn linh hoạt vô cùng.
 
 ---
 <!-- page 7 -->
@@ -110,7 +110,7 @@ Bức thư **Dữ Tam Vô Đạo Nhân luận Dịch** khép lại toàn thư *�
 | --- | --- | --- | --- |
 | Tôn Kỳ Phùng (Hạ Phong) | Đề yếu & Quyển thủ | Đại Nho Dung Thành, cử nhân Vạn Lịch Canh Tý (1600), ẩn cư giảng học tại núi Tô Môn. | Nổi tiếng học thuật thực dụng, mở đầu phong trào giải Dịch thanh sạch không nhiễm đồ thư bói toán. |
 | Cảnh Cực & Lý Phong | Đề yếu & Quyển 5 | *Cảnh Cực*: học trò hiệu đính sách; *Lý Phong* (Tam Vô Đạo Nhân): thầy dạy Dịch của tác giả. | Hai mối quan hệ thầy trò xác thực làm nền cho phần đối thoại triết học ở quyển 5. |
-| Không một chữ đồ thư | Tứ Khố Đề Yếu | Đặc điểm nổi bật: tác giả không công kích ồn ào mà hoàn toàn không dùng Hà Đồ Lạc Thư. | Ngăn chặn xu hướng biến kinh điển tu thân thành tinh đồ, bàn cờ hay phả bói. |
+| Không một chữ đồ thư | Tứ Khố Đề Yếu | Lời nhận xét của *Đề yếu*: không công kích ồn ào, không bàn đồ thư (thực tế quyển 3–5 còn 28 lượt nhắc Hà Đồ/Lạc Thư/đồ thư khi giải Hệ Từ và đáp vấn). | Phản ánh rõ thái độ loại bỏ phương thuật bói toán của Tôn Kỳ Phùng, dù phần vấn đáp vẫn còn bàn nguồn gốc đồ tượng. |
 | Dịch tức Thời Trung | Quyển thủ, Tổng luận | Quan niệm xem toàn thân Khổng Tử là Dịch, cốt lõi của Dịch là giữ trung đạo đúng thời. | Biến 64 quẻ từ văn bản chiêm đoán cổ thành thước đo hành xử trong từng hoàn cảnh sống. |
 | 64 / 384 thế giới Càn Khôn | Quyển 1, Quẻ Càn | 64 quẻ là 64 đại thế giới Càn Khôn; 384 hào là 384 tiểu thế giới Càn Khôn. | Gợi ý đọc Dịch đa tầng: mỗi hào đủ trọn vẹn hoàn cảnh riêng nhưng vẫn nối với toàn cục. |
 | Phệ Hạp và Bí về hình ngục | Quyển thủ, Tổng luận | *Phệ Hạp* khuyên dùng ngục để gỡ ngăn cách; *Bí* răn *không dám xử án* do chỉ nhìn bề ngoài. | So sánh sắc bén hai mặt công lý: trừng trị khi đủ chứng cứ, kiềm chế khi dễ sa vào hình thức. |
@@ -129,7 +129,7 @@ Bức thư **Dữ Tam Vô Đạo Nhân luận Dịch** khép lại toàn thư *�
 
 Toàn bộ cấu trúc **Độc Dịch Đại Chỉ** (Tôn Kỳ Phùng, Cảnh Cực hiệu đính, bản *Tứ Khố Toàn Thư* đề yếu năm Càn Long thứ 43, 1778) gồm **quyển thủ** và đúng **5 quyển** cân đối:
 
-- **Phần đầu sách:** *Tứ Khố Đề Yếu* (tháng 3 năm 1778), ca ngợi học phong thực dụng và sự trong sáng tuyệt đối không sa vào đồ thư phương thuật của Tôn Kỳ Phùng.
+- **Phần đầu sách:** *Tứ Khố Đề Yếu* (tháng 3 năm 1778), ca ngợi học phong thực dụng và lập trường tránh xa đồ thư phương thuật của Tôn Kỳ Phùng (ghi chú thêm 28 lượt bàn học thuật về Hà Đồ/Lạc Thư/đồ thư còn lưu trong quyển 3–5).
 - **Quyển thủ — Tổng luận:** Một bài đại luận bao quát toàn bộ **64 Đại tượng** từ *Càn–Khôn* đến *Hàm–Hằng–Độn–Vị Tế*, đặt nền *Dịch tức Thời Trung* và bài học *384 hào chưa có ai biết lui mà gặp Hung*.
 - **Quyển 1 — Thượng kinh (30 quẻ: Càn đến Ly):** Khai mở hình tượng *64 đại thế giới và 384 tiểu thế giới Càn Khôn*, đi sâu vào nghĩa lý nhân sự và răn bảo quân thần, lễ nghĩa, công lý.
 - **Quyển 2 — Hạ kinh (34 quẻ: Hàm đến Vị Tế):** Từ trục *cảm ứng* của *Hàm* và *bền chính* của *Hằng* đến tinh thần *học hỏi không đóng kín* của *Vị Tế*.
