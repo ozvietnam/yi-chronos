@@ -296,11 +296,11 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
     if only_book_ids is None or "bat-tu-thuc-chung-tong-hop" in only_book_ids:
         _build_edition(
             book_id="bat-tu-thuc-chung-tong-hop",
-            title_vi="Bát Tự Thực Chứng — Tổng Tập 37 Chuyên Khảo (v14.0)",
+            title_vi="Bát Tự Thực Chứng — Tổng Tập 40 Chuyên Khảo (v15.0)",
             author="Viện Bát Tự Thực Chứng · YI-Chronos",
             school="bat_tu",
-            description="Tổng hợp 37 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh, đối sánh Cùng Thông Bảo Giám trên 518.400 bộ, kiểm toán 3 mô-đun sống / 61 lá Thiệu Vĩ Hoa và kiểm toán Phù ức / Nguyên Lưu.",
-            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v14.0.pdf",
+            description="Tổng hợp 40 chuyên khảo đo đạc không gian 518.400 bộ, khí hậu, Barnum, kiểm mù giờ sinh, Hà Lạc, Dạ Tý, Kỳ Môn hai phái, Thần Số 1900–2050, Bát Trạch, Phi Tinh, 354 ngày Đinh Mùi 2027, Giờ Mặt Trời thật, đổi giờ 1943–1975, 51 kỳ Lập Xuân, Trạch Nhật 151 năm, 3 mục đích Tết / Hỷ–Tài–Hạc, 12 Tiết Kepler & khởi vận, La bàn 24 Sơn 360°, Vật lý kiến trúc Đông/Tây Tứ, Vòng Trường Sinh 12 cung, Thập Thần / Khuyết Ngũ Hành, Tàng Can 30° / Tuần Không Vong, Xung–Hợp–Hại / Tam Hợp / Ngũ Hợp, kiểm định 386 lời bình Trích Thiên Tủy, giải phẫu cơ chế Lục Xung Đại Vận, nền Thái Tuế Đinh Mùi 2027, Thông Căn, kiểm toán 249 luật Sổ Đời Sống, trọn bộ 36/36 sao Thần Sát phi giới tính, Nạp Âm (kiểm định cụm lá), thiên lệch độ dài ghi chép & thứ tự tiểu sử, đấu trường 4 quy tắc cổ điển sạch cụm, giải mã nghịch lý Điều hầu & định lý va chạm Nguyệt lệnh, đối sánh Cùng Thông Bảo Giám trên 518.400 bộ, kiểm toán 3 mô-đun sống / 61 lá Thiệu Vĩ Hoa, kiểm toán Phù ức / Nguyên Lưu, Cái đầu / Tiết cước / TQGQ–QSHT, Cách cục / Thai nguyên · Cung mệnh & đối chiếu Tòng Cách, Bệnh–Thuốc và giải tích điểm nền Hợp Hôn.",
+            published_pdf="data/published/bat-tu-thuc-chung-tong-hop-v15.0.pdf",
             sources=[
                 ("docs/nghien-cuu-bat-tu/README.md", "Tổng Quan Phương Pháp Luận"),
                 ("docs/nghien-cuu-bat-tu/01-GIAI-PHAU-TOAN-HOC-KHI-HAU-VA-3-PHEP-THU-BAC-BO.md", "Chuyên khảo 1 — Toán Học, Khí Hậu & 3 Phép Thử Bác Bỏ"),
@@ -340,6 +340,9 @@ def main(*, only_book_ids: set[str] | None = None) -> int:
                 ("docs/nghien-cuu-bat-tu/35-DOI-SANH-CUNG-THONG-BAO-GIAM-VA-DINH-LY-518400-BO.md", "Chuyên khảo 35 — Đối Sánh Cùng Thông Bảo Giám & Định Lý 518.400 Bộ"),
                 ("docs/nghien-cuu-bat-tu/36-KIEM-TOAN-3-MO-DUN-SONG-VA-61-LA-THIEU-VI-HOA.md", "Chuyên khảo 36 — Kiểm Toán 3 Mô-đun Sống & 61 Lá Thiệu Vĩ Hoa"),
                 ("docs/nghien-cuu-bat-tu/37-KIEM-TOAN-PHU-UC-ROUTE-VA-NGUYEN-LUU-TRACE.md", "Chuyên khảo 37 — Kiểm Toán Lộ Trình Phù Ức & Nguyên Lưu"),
+                ("docs/nghien-cuu-bat-tu/38-KIEM-DINH-CAI-DAU-TIET-CUOC-TQGQ-QSHT-VA-SUC-DUNG-THAN.md", "Chuyên khảo 38 — Kiểm Định Cái Đầu/Tiết Cước, TQGQ/QSHT & Độ Có Lực Dụng Thần"),
+                ("docs/nghien-cuu-bat-tu/39-KIEM-TOAN-CACH-CUC-LAY-CUNG-VA-DOI-CHIEU-TONG-CACH.md", "Chuyên khảo 39 — Kiểm Toán Cách Cục, Thai Nguyên · Cung Mệnh & Đối Chiếu Tòng Cách"),
+                ("docs/nghien-cuu-bat-tu/40-KIEM-TOAN-BENH-THUOC-VA-GIAI-TICH-HOP-HON.md", "Chuyên khảo 40 — Kiểm Toán Bệnh–Thuốc (518.400 Bộ) & Giải Tích Điểm Nền Hợp Hôn"),
             ],
         )
     if only_book_ids is None or "trach-nhat-xong-dat-tet-2027" in only_book_ids:

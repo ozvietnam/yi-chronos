@@ -18,7 +18,7 @@ Trên `60` Hoa Giáp, cả `5` kiểu quan hệ *Can–Chi* chia đều tuyệt 
 
 - Trên **`179` dòng không dính *Lục Xung***: *Cái đầu* phẳng gần như tuyệt đối (`14/25 = 56,00%` vs `89/154 = 57,79%`, `−1,79` điểm `%`, `p = 1,000000`); *Tiết cước* đạt `16/35 = 45,71%` vs `87/144 = 60,42%` (`−14,70` điểm `%`, `p = 0,129776`).
 - Trên **`173` câu đầu sạch cụm** (*Can–Chi* đầy đủ): gộp *Cái đầu* hoặc *Tiết cước* (`khac_any`) đạt **`31/59` (`52,54%`) vs `78/114` (`68,42%`)** (`−15,88` điểm `%`, `Fisher p thô = 0,047077`), nhưng từng loại riêng lẻ đều trượt (`cai_dau p = 0,111792`, `tiet_cuoc p = 0,334595`). Phân tầng `CMH` theo `n_full` cho kết quả tương tự (`cai_dau p = 0,485322`, `tiet_cuoc p = 0,110115`).
-- **Điểm đáng suy ngẫm:** trong `269` dòng, kiểu ***Can sinh Chi*** (`44,19%`) còn thấp hơn cả *Tiết cước* (`45,61%`) và *Cái đầu* (`50,00%`), nên chưa thể khẳng định riêng *Cái đầu / Tiết cước* là nguyên nhân duy nhất — chênh lệch chủ yếu đến từ nhóm ***Tỷ hòa* (`68,49%`)** cao hơn mặt bằng chung.
+- **Điểm đáng suy ngẫm:** trong `269` dòng, kiểu ***Can sinh Chi*** (`44,19%`) còn thấp hơn cả *Tiết cước* (`45,61%`) và *Cái đầu* (`50,00%`), nên chưa thể khẳng định riêng *Cái đầu / Tiết cước* là nguyên nhân duy nhất — chênh lệch chủ yếu đến từ nhóm ***Tỷ hòa* (`68,49%`)** cao hơn mặt bằng chung. *(Với các dòng có từ `2` trụ đầy đủ trở lên, phép đo lấy quan hệ Can–Chi của trụ đầy đủ đầu tiên.)*
 
 ---
 
