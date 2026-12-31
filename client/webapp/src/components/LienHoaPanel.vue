@@ -76,9 +76,11 @@ const data = ref(null);
 const loading = ref(false);
 const errorMsg = ref("");
 const expandedIdx = ref(null);
+const copyStatus = ref("");
 
 async function gieo() {
   errorMsg.value = "";
+  copyStatus.value = "";
   if (!inputP.value || !inputT.value) {
     errorMsg.value = "Cần nhập đủ số tay Phải và tay Trái.";
     return;
@@ -121,6 +123,41 @@ function resetForm() {
   inputT.value = "";
   inputQuestion.value = "";
   expandedIdx.value = null;
+  copyStatus.value = "";
+}
+
+function buildLienHoaShareText(st) {
+  const first = st?.khong_thoi?.[0];
+  const chanh = first?.chanh;
+  if (!chanh?.name_vi) return "";
+  const lines = [
+    `Quẻ Liên Hoa Độn Pháp: ${chanh.name_vi}${chanh.king_wen_index != null ? ` (quẻ ${chanh.king_wen_index})` : ""}${first.hao != null ? `, hào ${first.hao}` : ""}`,
+  ];
+  if (st.ta_reference_trigram) {
+    lines.push(`Quẻ Chủ tiên đề: ${st.ta_reference_trigram}${st.ta_reference_element ? ` (${st.ta_reference_element})` : ""}`);
+  }
+  const meta = [
+    st.dot_count != null ? `${st.dot_count} đợt độn` : "",
+    st.khong_thoi_count != null ? `${st.khong_thoi_count} không thời sự` : "",
+    typeof st.completed === "boolean" ? (st.completed ? "Quẻ Chủ giành lại chủ sự" : "Chưa hoàn thành") : "",
+  ].filter(Boolean);
+  if (meta.length) lines.push(meta.join(" · "));
+  lines.push("Tra cứu tại kinhdich.online — tham khảo sách Liên Hoa Độn Pháp, không kèm câu hỏi cá nhân.");
+  return lines.join("\n");
+}
+
+const hasLienHoaCopyText = computed(() => Boolean(buildLienHoaShareText(data.value)));
+
+async function copyLienHoaSummary() {
+  const text = buildLienHoaShareText(data.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép tóm tắt quẻ (không kèm câu hỏi).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
 }
 
 const synthesisParagraphs = computed(() => {
@@ -190,9 +227,13 @@ const summaryByLucThan = computed(() => {
         <button class="secondary-btn" @click="randomGieo" type="button" :disabled="loading">
           🎲 Số ngẫu nhiên
         </button>
+        <button v-if="hasLienHoaCopyText" class="secondary-btn" @click="copyLienHoaSummary" type="button" data-test="lh-copy-btn">
+          Sao chép quẻ Liên Hoa
+        </button>
         <button v-if="data" class="secondary-btn" @click="resetForm" type="button">
           ✕ Gieo lại
         </button>
+        <span v-if="copyStatus" class="lh-copy-status" role="status" aria-live="polite" data-test="lh-copy-status">{{ copyStatus }}</span>
       </div>
     </div>
 
@@ -482,6 +523,10 @@ const summaryByLucThan = computed(() => {
 .lh-actions {
   grid-column: 1 / -1;
   display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.lh-copy-status {
+  font-size: 0.84rem;
+  color: var(--read-text-dim);
 }
 
 .apply-btn {

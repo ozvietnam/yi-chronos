@@ -121,4 +121,65 @@ describe("LienHoaPanel — ghi chú tỷ lệ nền 192 trạng thái gieo tay (
     expect(pdfLink?.getAttribute("target")).toBe("_blank");
     expect(pdfLink?.getAttribute("rel")).toBe("noopener noreferrer");
   });
+
+  it("sao chép tóm tắt quẻ Liên Hoa không kèm câu hỏi riêng tư, có aria-live và xóa khi gieo lại", async () => {
+    const origClip = navigator.clipboard;
+    const copied = [];
+    try {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async (t) => { copied.push(t); }) },
+      });
+      castLienHoa.mockResolvedValue({ lien_hoa_state: SAMPLE_SPREAD });
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const app = createApp({ render: () => h(LienHoaPanel) });
+      app.mount(host);
+      mounted.push({ app, host });
+      await nextTick();
+
+      const inputs = host.querySelectorAll('input[type="number"]');
+      inputs[0].value = "3";
+      inputs[0].dispatchEvent(new Event("input"));
+      inputs[1].value = "5";
+      inputs[1].dispatchEvent(new Event("input"));
+      const qInput = host.querySelector('input[type="text"]');
+      expect(qInput).toBeTruthy();
+      qInput.value = "Câu hỏi riêng tư không được lộ";
+      qInput.dispatchEvent(new Event("input"));
+      await nextTick();
+
+      host.querySelector(".apply-btn").click();
+      await flushPromises();
+
+      const copyBtn = host.querySelector('[data-test="lh-copy-btn"]');
+      expect(copyBtn).toBeTruthy();
+      copyBtn.click();
+      await flushPromises();
+
+      expect(copied.length).toBe(1);
+      expect(copied[0]).toContain("Quẻ Liên Hoa Độn Pháp:");
+      expect(copied[0]).toContain("kinhdich.online");
+      expect(copied[0]).not.toContain("Câu hỏi riêng tư không được lộ");
+      const status = host.querySelector('[data-test="lh-copy-status"]');
+      expect(status?.getAttribute("role")).toBe("status");
+      expect(status?.getAttribute("aria-live")).toBe("polite");
+
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: vi.fn(async () => { throw new Error("denied"); }) },
+      });
+      copyBtn.click();
+      await flushPromises();
+      expect(host.querySelector('[data-test="lh-copy-status"]')?.textContent).toContain("chưa cho phép sao chép");
+
+      const resetBtn = [...host.querySelectorAll("button")].find((b) => b.textContent.includes("Gieo lại"));
+      expect(resetBtn).toBeTruthy();
+      resetBtn.click();
+      await nextTick();
+      expect(host.querySelector('[data-test="lh-copy-status"]')).toBeNull();
+    } finally {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: origClip });
+    }
+  });
 });
