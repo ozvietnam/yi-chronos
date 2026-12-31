@@ -31,6 +31,7 @@ const cachCucEval = ref(null);  // personalized eval result for current lá số
 const nhapCot = ref(null);
 const loading = ref(false);
 const error = ref("");
+const cdkCopyStatus = ref("");
 const activeStarId = ref(null);
 const selectedArtCard = ref(null);
 const selectedBranch = ref(null);
@@ -417,6 +418,7 @@ function starMeaningFor(starName, branch) {
 async function loadAll() {
   loading.value = true;
   error.value = "";
+  cdkCopyStatus.value = "";
   const person = activePerson.value;
   const chartPayload = buildCdkPersonPayload(person);
   try {
@@ -444,6 +446,34 @@ async function loadAll() {
     error.value = String(e.message || e);
   } finally {
     loading.value = false;
+  }
+}
+
+function buildCdkShareText(chart) {
+  if (!chart?.menh_branch) return "";
+  const starsAtMenh = Object.entries(chart.stars || {})
+    .filter(([, branch]) => branch === chart.menh_branch)
+    .map(([star]) => star);
+  const lines = [
+    "Tóm tắt Chiếu Đởm Kinh (không kèm ngày/giờ sinh cá nhân)",
+    `Mệnh Chiếu Đởm Kinh: ${chart.menh_branch}`,
+    starsAtMenh.length ? `Phi Tinh tại Mệnh: ${starsAtMenh.join(", ")}` : "",
+    "Tra cứu tại kinhdich.online — đọc đồng dạng 18 Phi Tinh, không tiên tri.",
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+
+const hasCdkCopyText = computed(() => Boolean(buildCdkShareText(cdkChart.value)));
+
+async function copyCdkSummary() {
+  const text = buildCdkShareText(cdkChart.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    cdkCopyStatus.value = "Đã sao chép tóm tắt Chiếu Đởm Kinh (không kèm ngày giờ sinh).";
+  } catch {
+    cdkCopyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
   }
 }
 
@@ -1062,6 +1092,12 @@ function cdkPriceLabel(kind) {
         <span><b>Năm:</b> {{ cdkChart.year_stem }} {{ cdkChart.year_branch }}</span>
         <span><b>Tháng âm:</b> {{ cdkChart.lunar_month }}</span>
         <span><b>Giờ:</b> {{ cdkChart.hour_branch }}</span>
+      </div>
+      <div v-if="hasCdkCopyText" class="cdk-copy-row">
+        <button type="button" class="cdk-copy-btn" data-test="cdk-copy-btn" @click="copyCdkSummary">
+          Sao chép tóm tắt Chiếu Đởm Kinh
+        </button>
+        <span v-if="cdkCopyStatus" class="cdk-copy-status" role="status" aria-live="polite" data-test="cdk-copy-status">{{ cdkCopyStatus }}</span>
       </div>
 
       <!-- 🪞 Luận NỘI TÂM bằng sage Chiếu Đởm Kinh (giọng trầm-sâu, đọc đồng dạng) -->
@@ -1918,6 +1954,21 @@ Tổng đoán: {{ st.meaning.summary }}</title></text>
 .cdk-chart h3 { margin: 0 0 10px; color: var(--read-heading); font-size: 16px; }
 .cdk-meta { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; font-size: 13px; }
 .cdk-meta b { color: var(--read-text-dim); margin-right: 4px; font-weight: 500; }
+.cdk-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 10px; }
+.cdk-copy-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cdk-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
+.cdk-copy-status { font-size: 0.82rem; color: var(--read-text-dim); }
 .cdk-chart-guide {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
