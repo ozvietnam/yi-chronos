@@ -33,11 +33,39 @@ const doNamUrl = computed(() => {
 const loadingViTri = ref(false);
 const errViTri = ref("");
 const lifeMarks = ref([]);
+const copyStatus = ref("");
+
+function buildHoangCucShareText(vt, nq) {
+  if (!vt?.year) return "";
+  const lines = [
+    `Vị trí Hoàng Cực Kinh Thế · Năm ${vt.year}${vt.can_chi ? ` (${vt.can_chi})` : ""}`,
+    vt.nguyen?.label ? `Nguyên: ${vt.nguyen.label}${vt.nguyen.start != null ? ` (${vt.nguyen.start} → ${vt.nguyen.end})` : ""}` : "",
+    vt.hoi?.label ? `Hội: ${vt.hoi.label}` : "",
+    vt.van?.label ? `Vận: ${vt.van.label}${vt.van.start != null ? ` (${vt.van.start} → ${vt.van.end})` : ""}` : "",
+    vt.the?.label ? `Thế: ${vt.the.label}${vt.the.start != null ? ` (${vt.the.start} → ${vt.the.end})` : ""}${vt.the.nam_trong_the != null ? ` — năm thứ ${vt.the.nam_trong_the}/30` : ""}` : "",
+    nq?.viet ? `Năm-quẻ: ${[nq.han, nq.viet].filter(Boolean).join(" ")}${nq.the_que ? ` (thế-quẻ ${nq.the_que})` : ""}` : "",
+    "Tra cứu tại kinhdich.online — tham khảo cổ thư Hoàng Cực Kinh Thế, không kèm năm sinh hay tuổi cá nhân.",
+  ].filter(Boolean);
+  return lines.join("\n");
+}
+
+async function copyHoangCuc() {
+  const text = buildHoangCucShareText(viTri.value, namQue.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép vị trí Hoàng Cực (không kèm năm sinh/tuổi).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
 
 async function locate() {
   loadingViTri.value = true;
   errViTri.value = "";
   lifeMarks.value = [];
+  copyStatus.value = "";
   try {
     const r = await fetch(`/api/hoang-cuc/the-cuc?year=${year.value}&atoms=true`);
     const d = await r.json();
@@ -294,6 +322,12 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
             <strong>{{ namQue.han }} {{ namQue.viet }}</strong>
             <em>(phép Kinh Thế · thế-quẻ {{ namQue.the_que }} · kiểm 10/10 chính văn 304-313)</em></div>
           <div class="hc-pos-line hc-pending" v-else>Năm-quẻ: chưa có trong nguồn (ngoài 304–313 &amp; 2020–2103) — không suy diễn</div>
+          <div class="hc-copy-row">
+            <button type="button" class="hc-copy-btn" data-test="hc-copy-btn" @click="copyHoangCuc">
+              Sao chép vị trí Hoàng Cực
+            </button>
+            <span v-if="copyStatus" class="hc-copy-status" role="status" aria-live="polite" data-test="hc-copy-status">{{ copyStatus }}</span>
+          </div>
         </div>
 
         <div v-if="lifeMarks.length" class="hc-life">
@@ -647,6 +681,21 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-err { color: var(--read-vermilion-text); font-size: .85rem; }
 .hc-pos { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .hc-pos-line { font-size: .95rem; }
+.hc-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.hc-copy-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hc-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
+.hc-copy-status { font-size: 0.82rem; color: var(--read-text-dim); }
 .hc-pending { color: var(--read-text-dim); font-style: italic; font-size: .82rem; }
 .hc-life { margin-top: 14px; }
 .hc-life-track { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
