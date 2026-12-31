@@ -43,6 +43,7 @@ function formatTuTruVi(st) {
 const state = ref(null);
 const loading = ref(false);
 const error = ref("");
+const copyStatus = ref("");
 const wiki = ref(null);
 const tasks = ref([]);
 const selectedCung = ref(null);
@@ -225,6 +226,7 @@ async function cast() {
   loading.value = true;
   error.value = "";
   state.value = null;
+  copyStatus.value = "";
   try {
     const r = await fetch("/api/ky-mon/cast", {
       method: "POST",
@@ -251,6 +253,44 @@ async function cast() {
     loading.value = false;
   }
 }
+
+function buildKyMonShareText(st) {
+  if (!st) return "";
+  const cucParts = [
+    st.bai_cuc?.duong_am && st.bai_cuc?.cuc_so != null ? `${st.bai_cuc.duong_am} ${st.bai_cuc.cuc_so}` : "",
+    st.bai_cuc?.nguyen || "",
+  ].filter(Boolean);
+  const tuTru = formatTuTruVi(st);
+  const lines = [
+    "Tóm tắt bàn Kỳ Môn Độn Giáp (không kèm câu hỏi/thời điểm cá nhân)",
+    [st.tiet_khi_vn ? `Tiết khí: ${st.tiet_khi_vn}` : "", cucParts.length ? cucParts.join(" — ") : ""].filter(Boolean).join(" · "),
+    tuTru ? `Tứ trụ bàn: ${tuTru}` : "",
+  ].filter(Boolean);
+  const ta = st.task_analysis;
+  if (ta?.huong_tot?.length) {
+    lines.push(`Hướng thuận tham khảo: ${ta.huong_tot.map((h) => `${h.cung} (${h.direction})`).join(", ")}`);
+  }
+  if (ta?.huong_tranh?.length) {
+    lines.push(`Hướng nên cân nhắc tránh: ${ta.huong_tranh.map((h) => `${h.cung} (${h.direction})`).join(", ")}`);
+  }
+  if (lines.length <= 1) return "";
+  lines.push("Tra cứu tại kinhdich.online — tham khảo cổ thư Kỳ Môn Độn Giáp, không đoán vận.");
+  return lines.join("\n");
+}
+
+async function copyKyMonSummary() {
+  const text = buildKyMonShareText(state.value);
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    copyStatus.value = "Đã sao chép tóm tắt bàn Kỳ Môn (không kèm câu hỏi).";
+  } catch {
+    copyStatus.value = "Trình duyệt chưa cho phép sao chép tự động.";
+  }
+}
+
+const hasKyMonCopyText = computed(() => Boolean(buildKyMonShareText(state.value)));
 
 function setNow() {
   const d = new Date();
@@ -485,6 +525,12 @@ const catHungClass = (label) => {
     </section>
 
     <section v-if="state" class="km-result">
+      <div v-if="hasKyMonCopyText" class="km-copy-row">
+        <button type="button" class="km-copy-btn" data-test="km-copy-btn" @click="copyKyMonSummary">
+          Sao chép tóm tắt bàn Kỳ Môn
+        </button>
+        <span v-if="copyStatus" class="km-copy-status" role="status" aria-live="polite" data-test="km-copy-status">{{ copyStatus }}</span>
+      </div>
       <!-- 🎯 HERO INSIGHT CARD — Task-oriented analysis (Đàm Liên paradigm) -->
       <div v-if="state.task_analysis" class="km-hero">
         <h3 class="km-hero-title">
@@ -1024,6 +1070,21 @@ const catHungClass = (label) => {
 .km-hero-cc-favored { background: var(--read-note-bg); color: var(--read-text-soft); }
 .km-hero-cc-avoid { background: var(--read-vermilion-soft); color: var(--read-text-soft); }
 .km-hero-empty { font-style: italic; color: var(--read-text-dim); font-size: 0.88rem; }
+.km-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.km-copy-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--read-border);
+  background: var(--read-bg-soft);
+  color: var(--read-text);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.km-copy-btn:hover { background: var(--read-cite-bg); border-color: var(--read-border-strong, var(--read-border)); }
+.km-copy-status { font-size: 0.82rem; color: var(--read-text-dim); }
 .km-hero-note {
   margin-top: 14px; padding: 10px 12px;
   background: var(--read-cite-bg); border-radius: 6px;
