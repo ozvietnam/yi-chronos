@@ -611,6 +611,24 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
         </div>
       </div>
     </div>
+
+    <div class="hc-pdf-box" data-test="hoang-cuc-pdf-links" aria-label="Ấn phẩm PDF thực chứng Hoàng Cực và Thiết Bản">
+      <span class="hc-pdf-label">Ấn phẩm nghiên cứu mở:</span>
+      <a
+        class="hc-pdf-link"
+        data-test="hoang-cuc-pdf-link"
+        href="/api/library/restored-books/dong-y-hoang-cuc-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Đông Y · Sức Khỏe · Hoàng Cực Thực Chứng v1.0 (4 trang A4)</a>
+      <a
+        class="hc-pdf-link"
+        data-test="hoang-cuc-thiet-ban-pdf-link"
+        href="/api/library/restored-books/thiet-ban-ky-mon-thuc-chung-tong-hop/export-pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >PDF: Tổng tập Thiết Bản Thần Số &amp; Kỳ Môn Thực Chứng v1.0 (10 trang A4)</a>
+    </div>
   </div>
 </template>
 
@@ -679,6 +697,14 @@ watch(activePerson, () => { syncBirthFromPerson(); syncTbBirthFromPerson(); loca
 .hc-verse-row { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .hc-verse-row:hover { border-color: var(--read-han); background: var(--read-overlay-hover); }
 .hc-search-results { margin-top: 10px; }
+.hc-pdf-box {
+  margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+  background: var(--read-bg-soft); border: 1px solid var(--read-border);
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  font-size: .85rem; color: var(--read-text-dim);
+}
+.hc-pdf-label { font-weight: 600; color: var(--read-text-dim); }
+.hc-pdf-link { color: var(--read-link); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) {
   .hc-form { flex-direction: column; align-items: stretch; }
   .hc-form label, .hc-grow { width: 100%; min-width: 0; }
