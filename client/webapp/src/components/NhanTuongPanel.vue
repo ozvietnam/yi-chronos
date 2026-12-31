@@ -27,6 +27,10 @@ import VoiceBreathGuide from "./nhanTuong/VoiceBreathGuide.vue";
 import VoiceReadingPrompts from "./nhanTuong/VoiceReadingPrompts.vue";
 import NguNhacTuDocGuide from "./nhanTuong/NguNhacTuDocGuide.vue";
 import EastWestBridgeCard from "./nhanTuong/EastWestBridgeCard.vue";
+import SelfieDistanceLens from "./nhanTuong/SelfieDistanceLens.vue";
+import FingerRatioExplorer from "./nhanTuong/FingerRatioExplorer.vue";
+import WhorlOddsExplorer from "./nhanTuong/WhorlOddsExplorer.vue";
+import ThanhAmQuadrant from "./nhanTuong/ThanhAmQuadrant.vue";
 
 const props = defineProps({
   apiBase: { type: String, default: "/api/nhan-tuong" },
@@ -1186,6 +1190,10 @@ onBeforeUnmount(() => {
                 <li><strong>Cách chụp chuẩn:</strong> Đặt máy cách mặt khoảng <strong>1,5 m</strong> ngang tầm mắt, ánh sáng ban ngày đều hai bên.</li>
               </ul>
             </details>
+            <details class="nt-mini-details nt-selfie-drawer">
+              <summary>Thử thanh trượt: Vì sao ảnh chụp gần làm lệch tỷ lệ mũi?</summary>
+              <SelfieDistanceLens />
+            </details>
             <details class="nt-mini-details nt-ngunhac-drawer">
               <summary>Bản đồ tương tác: Ngũ Nhạc · Tứ Độc · Ngũ Thanh (Nhân Luân)</summary>
               <NguNhacTuDocGuide />
@@ -1257,6 +1265,10 @@ onBeforeUnmount(() => {
                 :tri-dao="form.palm.tri_dao"
                 :sinh-dao="form.palm.sinh_dao"
               />
+            </details>
+            <details class="nt-mini-details nt-finger-ratio-drawer">
+              <summary>Minh họa khoa học: Vì sao tỷ lệ ngón trỏ – áp út không đoán được tính cách?</summary>
+              <FingerRatioExplorer />
             </details>
           </div>
         </div>
@@ -1348,6 +1360,10 @@ onBeforeUnmount(() => {
           <summary>So sánh theo phân bố chuẩn Galton 1892 (5.000 ngón tay)</summary>
           <GaltonFingerChart :fingers="form.fingerprint.fingers" />
         </details>
+        <details class="nt-mini-details nt-whorl-odds-drawer">
+          <summary>Có mấy hoa tay là hiếm? Giải mã lời đồn bằng Galton (1892)</summary>
+          <WhorlOddsExplorer />
+        </details>
       </div>
 
       <!-- Kênh (d): Thanh âm, Thần thái & Nếp sống -->
@@ -1374,6 +1390,14 @@ onBeforeUnmount(() => {
           <p v-if="voiceMetrics.classicalNoteVi" class="nt-vm-note">{{ voiceMetrics.classicalNoteVi }}</p>
           <VoiceBreathGuide :suggested="form.demeanor.am_du_am === 'hut_hoi'" />
         </div>
+        <details class="nt-mini-details nt-thanh-am-drawer">
+          <summary>Bản đồ Thanh × Âm: luyện lực phát &amp; độ lắng cuối câu (Băng Giám, ch. 6)</summary>
+          <ThanhAmQuadrant
+            :thanh-score="voiceMetrics?.thanhScore ?? null"
+            :am-score="voiceMetrics?.amScore ?? null"
+            :has-live-measure="Boolean(voiceMetrics)"
+          />
+        </details>
         <div class="nt-grid-3">
           <label>
             Giọng nói hiện tại
@@ -1523,7 +1547,7 @@ onBeforeUnmount(() => {
 
       <div class="nt-submit-row">
         <button type="submit" class="nt-btn-primary" :disabled="loading">
-          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích theo Hình < Khí < Thần < Tâm" }}
+          {{ loading ? "Đang tổng hợp 4 tầng…" : "Phân tích: Hình < Khí < Thần < Tâm" }}
         </button>
       </div>
     </form>
@@ -1694,7 +1718,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <details class="nt-mini-details nt-quiz-drawer">
-          <summary>Tự kiểm nhanh: 4 hiểu lầm thường gặp về Nhân Tướng Học (30 giây)</summary>
+          <summary>Tự kiểm nhanh: 6 hiểu lầm thường gặp về Nhân Tướng Học (60 giây)</summary>
           <MythCheckQuiz />
         </details>
       </section>
@@ -1722,17 +1746,21 @@ onBeforeUnmount(() => {
           </ul>
           <p class="nt-muted" style="margin: 8px 0 0;">
             Đọc sách cổ gốc (tư liệu công cộng có tải PDF): vào mục <strong>Thư viện → Sách phục chế → Nhân Tướng Học</strong>
-            (Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · The Pocket Lavater 1817).
+            (Linh Khu · Ma Y Thần Tướng · Thần Tướng Toàn Biên · Thái Thanh Thần Giám · Thủy Kính Tập · Băng Giám · Tâm Tướng · Tuân Tử · Nhân Luân · Ngọc Quản · Nguyệt Ba · Thiết Quan Đao · Hứa Phụ · Cheiro &amp; Galton · Charles Darwin 1872 · Charles Bell 1844 · G.-B. Duchenne 1862 · The Pocket Lavater 1817 · Paolo Mantegazza 1890 · William James 1890).
             Xem đủ 36 chuyên khảo phân tích 12 tầng tại <strong>Thư viện → Tháp 12 Tầng → Nhân Tướng Học</strong>.
           </p>
-          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 10 ấn phẩm PDF cổ điển">
+          <div class="nt-pdf-quicklinks" aria-label="Tải nhanh 14 ấn phẩm PDF cổ điển">
+            <a href="/api/library/restored-books/nhan-tuong-linh-khu-ngu-sac-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Linh Khu · Ngũ Quan &amp; Khí Sắc</span>
+              <span class="nt-pdf-sub">9 tr A5 · Gốc y lý Minh Đường, Ngũ Quan &amp; Quân bình</span>
+            </a>
             <a href="/api/library/restored-books/nhan-tuong-bang-giam-tam-tuong-tuan-tu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Băng Giám · Tâm Tướng · Tuân Tử</span>
-              <span class="nt-pdf-sub">Song ngữ Hán–Việt · 11 mục dẫn đọc &amp; phản biện</span>
+              <span class="nt-pdf-sub">34 tr A5 · Song ngữ Hán–Việt &amp; 11 mục phản biện</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-ma-y-toan-bien-thai-thanh/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Ma Y · Toàn Biên · Thái Thanh</span>
-              <span class="nt-pdf-sub">Song ngữ 6 chương · kèm Thủy Kính Tập</span>
+              <span class="nt-pdf-sub">78 tr A5 · Song ngữ 6 chương kèm Thủy Kính Tập</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-ngoc-quan-chieu-than-cuc-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Ngọc Quản Chiếu Thần Cục</span>
@@ -1748,11 +1776,11 @@ onBeforeUnmount(() => {
             </a>
             <a href="/api/library/restored-books/nhan-tuong-than-tuong-thiet-quan-dao-hua-phu/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Thiết Quan Đao &amp; Hứa Phụ</span>
-              <span class="nt-pdf-sub">Tuyển tập đạo đức · 20 mục dẫn đọc &amp; từ điển</span>
+              <span class="nt-pdf-sub">28 tr A5 · Tuyển tập đạo đức &amp; 20 mục từ điển</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-tay-phuong-cheiro-galton/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Cheiro &amp; Galton (1892)</span>
-              <span class="nt-pdf-sub">13 chương vân tay tiếng Việt &amp; 3 kiểm định hiện đại</span>
+              <span class="nt-pdf-sub">28 tr A5 · 13 chương vân tay &amp; 3 kiểm định hiện đại</span>
             </a>
             <a href="/api/library/restored-books/nhan-tuong-darwin-bieu-cam-1872-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Charles Darwin (1872)</span>
@@ -1765,6 +1793,18 @@ onBeforeUnmount(() => {
             <a href="/api/library/restored-books/nhan-tuong-lavater-pocket-1817-pd/export-pdf" target="_blank" rel="noopener noreferrer">
               <span class="nt-pdf-title">Pocket Lavater (1817)</span>
               <span class="nt-pdf-sub">9 tr A5 · Đọc phản biện ẩn dụ châu Âu cổ</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-mantegazza-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Paolo Mantegazza (1890)</span>
+              <span class="nt-pdf-sub">11 tr A5 · Bảng chữ cái biểu cảm &amp; yếu tố làm nhiễu</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-william-james-1890-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">William James (1890)</span>
+              <span class="nt-pdf-sub">9 tr A5 · Phản hồi cơ thể – tư thế – giọng nói &amp; cảm xúc</span>
+            </a>
+            <a href="/api/library/restored-books/nhan-tuong-duchenne-1862-pd/export-pdf" target="_blank" rel="noopener noreferrer">
+              <span class="nt-pdf-title">Duchenne de Boulogne (1862)</span>
+              <span class="nt-pdf-sub">9 tr A5 · Song ngữ Pháp–Việt · Nụ cười bằng mắt &amp; 4 cơ biểu cảm</span>
             </a>
           </div>
           <details class="nt-mini-details nt-monograph-drawer" @toggle="loadMonographs">
@@ -2050,6 +2090,7 @@ onBeforeUnmount(() => {
 .nt-warn-text { color: var(--read-han, #e8be5a); font-size: 0.84rem; margin: 6px 0 0; }
 .nt-submit-row { margin-top: 12px; display: flex; justify-content: flex-end; }
 @media (max-width: 640px) { .nt-submit-row { justify-content: stretch; } .nt-submit-row .nt-btn-primary { width: 100%; } }
+@media (max-width: 440px) { .nt-submit-row .nt-btn-primary { font-size: clamp(0.76rem, 3.6vw, 0.88rem); padding: 11px 10px; white-space: nowrap; } }
 .nt-optional-manual, .nt-channel-details {
   border: 1px solid var(--read-border, rgba(232, 190, 90, 0.21));
   border-radius: 10px;

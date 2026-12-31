@@ -80,3 +80,23 @@ it("hiện ghi chú tỷ lệ nền 20.000 cặp nam–nữ trực tiếp trên 
   expect(host.querySelector(".m-base-rate")?.textContent).toContain("26,2% rất thuận");
   expect(host.querySelector(".m-da-ty-note")?.textContent).toContain("23:00–23:59");
 });
+
+it("đóng .qt-modal khi bấm phím Escape và gắn role=dialog aria-modal", async () => {
+  const { default: QuickTasksPanel } = await import("./QuickTasksPanel.vue");
+  host = document.createElement("div");
+  document.body.appendChild(host);
+  app = createApp(QuickTasksPanel);
+  app.mount(host);
+  await flush();
+
+  host.querySelector(".qt-card.quiz").click();
+  await flush();
+  const modal = host.querySelector(".qt-modal");
+  expect(modal).not.toBeNull();
+  expect(modal?.getAttribute("role")).toBe("dialog");
+  expect(modal?.getAttribute("aria-modal")).toBe("true");
+
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  await flush();
+  expect(host.querySelector(".qt-modal")).toBeNull();
+});

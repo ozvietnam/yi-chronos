@@ -15,7 +15,14 @@
  */
 import { ref, computed, onMounted, watch, nextTick } from "vue";
 import { chiaChuongSach } from "../../lib/chiaChuongSach.js";
+import { sessionToken } from "../../stores/authStore.js";
 import TuDien4CotDrawer from "./TuDien4CotDrawer.vue";
+
+function libFetchOpts() {
+  const headers = {};
+  if (sessionToken.value) headers["X-Session-Token"] = sessionToken.value;
+  return { headers, credentials: "include" };
+}
 
 const emit = defineEmits(["open-chuyen-khao"]);
 
@@ -152,7 +159,7 @@ async function loadList() {
   loadingList.value = true;
   errorList.value = "";
   try {
-    const r = await fetch("/api/library/restored-books/list");
+    const r = await fetch("/api/library/restored-books/list", libFetchOpts());
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     books.value = d.books || [];
@@ -179,7 +186,8 @@ async function openBook(bid) {
     showBookList.value = false;
   }
   try {
-    const r = await fetch(`/api/library/restored-books/${encodeURIComponent(bid)}/content`);
+    const r = await fetch(`/api/library/restored-books/${encodeURIComponent(bid)}/content`, libFetchOpts());
+    if (r.status === 403) throw new Error("Sách này thuộc kho nội bộ — chỉ đọc toàn văn khi có quyền quản trị.");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     if (d.status !== "ok") throw new Error(d.reason || "Không mở được nội dung sách");
@@ -199,7 +207,7 @@ async function doSearch() {
   }
   searchLoading.value = true;
   try {
-    const r = await fetch(`/api/library/restored-books/search?q=${encodeURIComponent(q)}&max_results=30`);
+    const r = await fetch(`/api/library/restored-books/search?q=${encodeURIComponent(q)}&max_results=30`, libFetchOpts());
     const d = await r.json();
     searchHits.value = d.hits || [];
   } catch (e) {

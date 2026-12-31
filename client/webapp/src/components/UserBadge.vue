@@ -102,7 +102,12 @@ function onDocClickCloseMenu(e) {
   showMenu.value = false;
 }
 function onEscCloseMenu(e) {
-  if (e.key === "Escape") showMenu.value = false;
+  if (e.key !== "Escape") return;
+  showMenu.value = false;
+  showLogin.value = false;
+  showPasswordModal.value = false;
+  showResetModal.value = false;
+  showSwitchPersonModal.value = false;
 }
 onMounted(() => {
   window.addEventListener("yi:popover-open", onOtherPopoverOpen);
@@ -335,7 +340,7 @@ async function submitChangePassword() {
     <Teleport to="body"><WalletModal v-if="showWallet" @close="showWallet = false; loadWalletBalance()" /></Teleport>
 
     <Teleport to="body"><div v-if="showLogin" class="ub-modal-backdrop" @click.self="showLogin = false">
-      <div class="ub-modal">
+      <div class="ub-modal" role="dialog" aria-modal="true" aria-label="Đăng nhập hoặc đăng ký tài khoản">
         <div class="ub-tabs">
           <button :class="{ active: loginTab === 'login' }" @click="loginTab = 'login'">🔑 Đăng nhập</button>
           <button :class="{ active: loginTab === 'signup' }" @click="loginTab = 'signup'">✨ Đăng ký</button>
@@ -416,7 +421,7 @@ async function submitChangePassword() {
 
     <!-- Change password modal -->
     <Teleport to="body"><div v-if="showPasswordModal" class="ub-modal-backdrop" @click.self="showPasswordModal = false">
-      <div class="ub-modal">
+      <div class="ub-modal" role="dialog" aria-modal="true" aria-label="Đổi mật khẩu">
         <h3>🔐 Đổi mật khẩu</h3>
         <p v-if="currentUser?.must_change_password" class="ub-warn">
           ⚠️ Lần đăng nhập đầu — bạn nên đổi mật khẩu mặc định.
@@ -455,7 +460,7 @@ async function submitChangePassword() {
 
     <!-- Reset password modal — mở khi URL có ?reset_token=... (link trong email) -->
     <Teleport to="body"><div v-if="showResetModal" class="ub-modal-backdrop" @click.self="showResetModal = false">
-      <div class="ub-modal">
+      <div class="ub-modal" role="dialog" aria-modal="true" aria-label="Đặt lại mật khẩu">
         <h3>Đặt lại mật khẩu</h3>
         <form @submit.prevent="handleResetPassword">
           <label>Mật khẩu mới (≥ 8 ký tự)
@@ -486,7 +491,7 @@ async function submitChangePassword() {
 
     <!-- Switch person modal -->
     <Teleport to="body"><div v-if="showSwitchPersonModal" class="ub-modal-backdrop" @click.self="showSwitchPersonModal = false">
-      <div class="ub-modal">
+      <div class="ub-modal" role="dialog" aria-modal="true" aria-label="Chuyển hồ sơ đang dùng">
         <h3>Chuyển hồ sơ đang dùng</h3>
         <p class="ub-hint">
           Chọn hồ sơ bạn muốn xem lá số.

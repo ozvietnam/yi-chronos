@@ -55,7 +55,7 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.68em 0; }
 
 
 def _blocked_url_fetcher(url: str, *args, **kwargs):
-    if url.startswith("data:"):
+    if url.lstrip().lower().startswith("data:"):
         import weasyprint
         return weasyprint.default_url_fetcher(url, *args, **kwargs)
     raise ValueError(f"Chặn nạp tài nguyên ngoài khi kết xuất PDF: {url}")
@@ -63,6 +63,7 @@ def _blocked_url_fetcher(url: str, *args, **kwargs):
 
 def _clean_md(raw: str) -> str:
     txt = re.sub(r"<!--\s*page\s+\d+\s*-->", "", raw)
+    txt = txt.replace(" <-> ", " ↔ ").replace(" -> ", " → ")
     lines = txt.splitlines()
     for i, ln in enumerate(lines[:5]):
         if ln.startswith("# "):
@@ -110,7 +111,7 @@ def main() -> int:
         'toc-title: "Mục lục"\n'
         "---\n\n"
         "> **Ghi chú biên tập & tôn trọng cổ nhân:** Ấn bản song ngữ Hán–Việt phục dựng từ *Thái Ất Kim Kính Thức Kinh* "
-        "thuộc **phạm vi công cộng** (`PUBLIC-DOMAIN`, thời Đường). Các công thức chu kỳ Thượng Nguyên, Lục Kỷ và "
+        "thuộc **phạm vi công cộng** (thời Đường). Các công thức chu kỳ Thượng Nguyên, Lục Kỷ và "
         "Thiên Mục được bảo lưu như di sản lịch pháp — toán học cổ đại phục vụ nghiên cứu đối chiếu Tam Thức, "
         "không phải công cụ tiên tri định mệnh.\n\n"
     )
@@ -139,7 +140,10 @@ def main() -> int:
         )
         html_text = html_path.read_text(encoding="utf-8")
         html_text = html_text.replace("</head>", f"<style>\n{CSS}\n</style>\n</head>", 1)
-        html_text = re.sub(r"↔[\ufe0e\ufe0f]?", '<span class="arrow-sym">↔</span>', html_text)
+        head_part, sep, body_part = html_text.partition("<body")
+        if sep:
+            body_part = re.sub(r"([↔→])[\ufe0e\ufe0f]?", r'<span class="arrow-sym">\1</span>', body_part)
+            html_text = head_part + sep + body_part
         html_path.write_text(html_text, encoding="utf-8")
 
         from weasyprint import HTML

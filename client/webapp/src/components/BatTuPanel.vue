@@ -726,6 +726,18 @@ const doiGio1943Note = computed(() => {
           </div>
         </div>
       </div>
+      <p class="dv-note" data-test="ngu-hanh-base-rate-note">
+        <em>Tỷ lệ nền trên 518.400 lá Bát Tự (8 chữ gốc): 69,43% lá tự nhiên thiếu ít nhất 1 hành (chỉ 30,57% đủ cả 5 hành); Kim/Mộc 20,37%, Thủy 19,75%, Hỏa 19,14%, riêng Thổ 7,72%. Khi tính đủ Tàng Can 30°, tỷ lệ thực sự thiếu rơi xuống 18,71% (81,29% đủ cả 5 hành — tức 73,05% ca tưởng khuyết bề mặt đã đủ cả 5 hành; riêng Thổ chỉ 0,44%). Ngoài ra, 42,13% lá tự nhiên có ít nhất 1 trụ (Năm/Tháng/Giờ) phạm Tuần Không Vong (16,67%/trụ).</em>
+      </p>
+      <p class="dv-note" data-test="xung-hop-base-rate-note">
+        <em>Xung–Hợp–Hại trên 518.400 lá: mỗi phép Lục Xung, Lục Hợp hay Lục Hại xuất hiện ở 40,34% lá (liền kề 22,97%), 64,35% lá tự nhiên có ít nhất 1 cặp Xung hoặc Hại, Ngũ Hợp 46,29%, Thuần Dương/Âm 12,50%; chỉ Tam Hợp hoặc Tam Hội đủ 3 chi (4,86%) mới thật sự hiếm. (Tham chiếu trên 386 lời bình cổ thư Trích Thiên Tủy — 353 dòng có địa chi, 283 dòng đơn chi, 269 dòng đủ can–chi: đại vận đơn chi có Lục Xung gắn với tỷ lệ vận thuận thấp hơn 29,14 điểm %, nhưng đây là quy ước văn bản cổ, chưa phải bằng chứng nhân quả đời thực.)</em>
+      </p>
+      <p class="dv-note" data-test="thai-tue-2027-base-rate-note">
+        <em>Tỷ lệ nền năm Đinh Mùi 2027 (518.400 lá): nếu chỉ xét trụ Năm (tuổi), đã có 33,33% số tuổi (1/3 trên 518.400 tổ hợp) mang nhãn Trực/Xung/Hại/Hình (Mùi, Sửu, Tý, Tuất). Nếu quét cả 4 trụ: 80,25% (4/5) lá có ít nhất 1 trụ liên quan, 51,77% gặp Xung hoặc Hại, 12,63% gặp Thiên Khắc Địa Xung (Quý/Tân Sửu), 6,29% gặp Phục Ngâm. Trên 353 dòng có địa chi đại vận (269 dòng đủ cả can–chi) của cổ thư Trích Thiên Tủy, Phục Ngâm, Tự Hình và Lục Hại chưa thấy lệch có ý nghĩa thống kê (quy ước văn bản cổ, chưa phải bằng chứng đời thực).</em>
+      </p>
+      <p class="dv-note" data-test="thong-can-than-sat-base-rate-note">
+        <em>Thông Căn, Thần Sát &amp; Nạp Âm (518.400 lá): 31,64% lá tự nhiên vô căn (không có Lộc, Trường Sinh hay Kho Mộ; 68,36% có ít nhất 1 gốc), nhóm Mộc/Kim gặp Lộc 35,81% so với Hỏa/Thổ/Thủy 22,97%. Nạp Âm giữa trụ Năm và trụ Ngày chia đều 20,00% tỷ hòa, 40,00% tương sinh và 40,00% tương khắc (độc lập hoàn toàn với Lục Xung). Trên 386 lời bình cổ thư Trích Thiên Tủy (219 lá), trọn bộ 36/36 sao Thần Sát phi giới tính có 0/36 sao vượt kiểm định đa giả thuyết (tổng sao lành/dữ và tương khắc Nạp Âm Năm–Ngày đều không lệch có ý nghĩa; chỉ phản ánh quy chiếu văn hóa – từ điển).</em>
+      </p>
 
       <!-- ── Cách Cục ────────────────────────────────────────────── -->
       <template v-if="batTuData.cach_cuc">
@@ -875,6 +887,21 @@ const doiGio1943Note = computed(() => {
             Tác giả viết: «{{ batTuData.dung_than.dieu_hau.loi_tac_gia }}» (tr. {{ batTuData.dung_than.dieu_hau.trang_loi_tac_gia }})
           </p>
         </details>
+        <p class="dv-note" v-if="batTuData.dung_than.dieu_hau" data-test="dieu-hau-base-rate-note">
+          <template v-if="Number(batTuData.ngu_hanh?.day_master_assessment?.ty_le_phe_minh ?? 0) >= 80">
+            <strong>Lưu ý lá cực vượng (phe mình {{ Number(batTuData.ngu_hanh.day_master_assessment.ty_le_phe_minh).toFixed(1).replace('.', ',') }}%, từ 80% trở lên):</strong>
+            trên 36 lá cực vượng cổ thư Trích Thiên Tủy, 30/36 (83,33%) có bảng Điều hầu ngược phe mình; nên thận trọng khi áp cứng bảng này.
+          </template>
+          <template v-if="[4, 5, 6].includes(batTuData.dung_than.dieu_hau.thang)">
+            <strong>Lưu ý mùa Hạ:</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 43,51% (so với 29,39% ngẫu nhiên, +14,12 điểm %) và xung chi tháng lên 26,67% (gấp 3,20 lần).
+          </template>
+          <template v-else-if="[10, 11, 12].includes(batTuData.dung_than.dieu_hau.thang)">
+            <strong>Lưu ý mùa Đông:</strong>
+            chọn một địa chi thuộc hành Điều hầu chính tự đẩy xác suất xung ít nhất 1 trong 4 trụ lên 35,81% (so với 29,39% ngẫu nhiên, +6,42 điểm %) và xung chi tháng lên 16,67% (gấp 2,00 lần).
+          </template>
+          <em>Thực chứng trên 518.400 bộ hợp lệ &amp; 120 ô bảng cổ (khớp 98,02% ít nhất một can với 101 ô Cùng Thông Bảo Giám): chọn địa chi thuộc hành Điều hầu chính đẩy xác suất xung ít nhất 1 trụ lên 33,89% (Mùa Hạ 43,51%, Mùa Đông 35,81% so với 29,39% ngẫu nhiên). Khi bỏ nhóm cực vượng (từ 80%) và tách riêng yếu tố Lục Xung trên cổ thư Trích Thiên Tủy, hiệu ứng Điều hầu bằng trung tính (tỷ số chênh 0,97, p = 0,91) — không phải cứ làm ngược bảng là tốt. Trên 40 lá mẫu Thiệu Vĩ Hoa, 15/40 (37,50%) có hành Điều hầu chính ngược phe Phù ức.</em>
+        </p>
       </div>
 
       <!-- ── Vòng Trường Sinh ────────────────────────────────────── -->

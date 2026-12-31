@@ -1,0 +1,230 @@
+{
+  "dot": 35,
+  "scope": "Đối sánh gốc Cùng Thông Bảo Giám (101 ô) vs BANG_DIEU_HAU (120 ô), định lý va chạm Lục Xung trên cả 4 trụ trên toàn bộ 518.400 bộ hợp lệ, và đấu trường 5-fold GroupKFold (nhóm theo lá) trên 353 dòng / 202 câu đầu sạch cụm",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn77_ctbg_vs_bang_and_518400": {
+    "n_cells_bang_dieu_hau": 120,
+    "n_cells_ctbg": 101,
+    "n_missing_in_ctbg": 19,
+    "missing_cells_sample": [
+      "Ất|12",
+      "Đinh|6",
+      "Đinh|8",
+      "Đinh|9",
+      "Đinh|10",
+      "Đinh|12",
+      "Mậu|1",
+      "Mậu|2",
+      "Mậu|11",
+      "Mậu|12",
+      "Kỷ|4",
+      "Kỷ|5",
+      "Kỷ|6",
+      "Kỷ|7",
+      "Kỷ|8",
+      "Kỷ|9",
+      "Kỷ|10",
+      "Kỷ|11",
+      "Kỷ|12"
+    ],
+    "same_first_stem": 56,
+    "same_first_stem_pct": 55.45,
+    "same_first_element": 57,
+    "same_first_element_pct": 56.44,
+    "overlap_any_stem": 99,
+    "overlap_any_stem_pct": 98.02,
+    "ctbg_on_ttt": {
+      "all_covered": {
+        "fav_1": 91,
+        "n_1": 205,
+        "pct_1": 44.39,
+        "fav_0": 90,
+        "n_0": 148,
+        "pct_0": 60.81,
+        "diff_pp": -16.42,
+        "fisher_p": 0.00255
+      },
+      "band_40_80": {
+        "fav_1": 58,
+        "n_1": 103,
+        "pct_1": 56.31,
+        "fav_0": 44,
+        "n_0": 76,
+        "pct_0": 57.89,
+        "diff_pp": -1.58,
+        "fisher_p": 0.879253
+      },
+      "band_ge80": {
+        "fav_1": 10,
+        "n_1": 42,
+        "pct_1": 23.81,
+        "fav_0": 21,
+        "n_0": 32,
+        "pct_0": 65.62,
+        "diff_pp": -41.82,
+        "fisher_p": 0.00039
+      }
+    },
+    "exact_518400_four_pillar_clash": {
+      "total_charts": 518400,
+      "dh_primary_any_pillar_clash_pct": 33.89,
+      "random_branch_any_pillar_clash_pct": 29.39,
+      "diff_pp": 4.49,
+      "by_season": {
+        "xuân": {
+          "dh_pct": 29.28,
+          "rand_pct": 29.39,
+          "diff_pp": -0.12
+        },
+        "hạ": {
+          "dh_pct": 43.51,
+          "rand_pct": 29.39,
+          "diff_pp": 14.12
+        },
+        "thu": {
+          "dh_pct": 26.94,
+          "rand_pct": 29.39,
+          "diff_pp": -2.45
+        },
+        "đông": {
+          "dh_pct": 35.81,
+          "rand_pct": 29.39,
+          "diff_pp": 6.42
+        }
+      }
+    }
+  },
+  "tn78_group_kfold_arena": {
+    "branch_353": {
+      "phu_uc": {
+        "features": [
+          "phu_uc"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.4836,
+        "log_loss": 0.6964,
+        "accuracy_pct": 50.99
+      },
+      "tong80": {
+        "features": [
+          "tong80"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.5166,
+        "log_loss": 0.6919,
+        "accuracy_pct": 54.96
+      },
+      "no_xung": {
+        "features": [
+          "no_xung"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.5494,
+        "log_loss": 0.6798,
+        "accuracy_pct": 59.21
+      },
+      "no_xung_plus_phu_uc": {
+        "features": [
+          "no_xung",
+          "phu_uc"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.5652,
+        "log_loss": 0.6834,
+        "accuracy_pct": 59.21
+      },
+      "no_xung_plus_tong80_exploratory": {
+        "features": [
+          "no_xung",
+          "tong80"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.5776,
+        "log_loss": 0.6785,
+        "accuracy_pct": 59.21
+      },
+      "no_xung_plus_dh_any": {
+        "features": [
+          "no_xung",
+          "dh_any"
+        ],
+        "n_charts": 209,
+        "n_rows": 353,
+        "auroc": 0.5847,
+        "log_loss": 0.6762,
+        "accuracy_pct": 59.21
+      }
+    },
+    "first_202_clean_cluster": {
+      "phu_uc": {
+        "features": [
+          "phu_uc"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.487,
+        "log_loss": 0.6714,
+        "accuracy_pct": 61.39
+      },
+      "tong80": {
+        "features": [
+          "tong80"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.508,
+        "log_loss": 0.6713,
+        "accuracy_pct": 61.39
+      },
+      "no_xung": {
+        "features": [
+          "no_xung"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.5247,
+        "log_loss": 0.6622,
+        "accuracy_pct": 58.42
+      },
+      "no_xung_plus_phu_uc": {
+        "features": [
+          "no_xung",
+          "phu_uc"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.5618,
+        "log_loss": 0.6592,
+        "accuracy_pct": 61.88
+      },
+      "no_xung_plus_tong80_exploratory": {
+        "features": [
+          "no_xung",
+          "tong80"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.5506,
+        "log_loss": 0.6621,
+        "accuracy_pct": 65.84
+      },
+      "no_xung_plus_dh_any": {
+        "features": [
+          "no_xung",
+          "dh_any"
+        ],
+        "n_charts": 202,
+        "n_rows": 202,
+        "auroc": 0.5767,
+        "log_loss": 0.6577,
+        "accuracy_pct": 65.35
+      }
+    }
+  }
+}
