@@ -575,6 +575,10 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(xhNote).toContain("12,50%");
     expect(xhNote).toContain("4,86%");
     expect(xhNote).toContain("29,14 điểm %");
+    expect(xhNote).toContain("386 lời bình");
+    expect(xhNote).toContain("353 dòng");
+    expect(xhNote).toContain("283 dòng");
+    expect(xhNote).toContain("269 dòng");
     const ttNote = host.querySelector('[data-test="thai-tue-2027-base-rate-note"]')?.textContent || "";
     expect(ttNote).toContain("Đinh Mùi 2027");
     expect(ttNote).toContain("33,33%");
@@ -587,6 +591,16 @@ describe("BatTuPanel: năm mục đời sống", () => {
     expect(ttNote).not.toContain("386 lời bình");
     expect(ttNote).not.toContain("dân số");
     expect(ttNote).toContain("chưa thấy lệch có ý nghĩa thống kê");
+    const tcNote = host.querySelector('[data-test="thong-can-than-sat-base-rate-note"]')?.textContent || "";
+    expect(tcNote).toContain("31,64%");
+    expect(tcNote).toContain("68,36%");
+    expect(tcNote).toContain("35,81%");
+    expect(tcNote).toContain("22,97%");
+    expect(tcNote).toContain("20,00%");
+    expect(tcNote).toContain("40,00%");
+    expect(tcNote).toContain("36/36");
+    expect(tcNote).toContain("0/36");
+    expect(tcNote).toContain("văn hóa");
     expect(canhBao, canhBao.join("\n")).toEqual([]);
   });
 });
