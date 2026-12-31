@@ -167,6 +167,7 @@ def _redact_modern_ngu_hanh_public(obj: object) -> object:
         (" (Lê Văn Sửu p124-125)", ""),
         (" (Lê Văn Sửu p122,133)", ""),
         (" (Bảng 4-17→4-21)", ""),
+        (" (Bảng 4-6/4-8)", ""),
     )
 
     def _clean_source_str(text: str) -> str:
