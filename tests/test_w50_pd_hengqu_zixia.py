@@ -200,6 +200,7 @@ def test_w50_domain_accuracy_and_scholarly_notes() -> None:
         "Lục Tứ *Hổ thị đam đam",
         "Lão phu đắc kỳ nữ thê",
         "Lục Tứ *Tôn tửu quỹ nhị",
+        "Phu Tử Chế Nghĩa",
         "Phụ nhân trinh cát",
         "Dĩ nhật nãi phu",
         "Đỉnh hoàng nhĩ kim lợi trinh",
@@ -213,6 +214,7 @@ def test_w50_domain_accuracy_and_scholarly_notes() -> None:
         "Tản Trai 3 ngày",
         "Lâm đại Khôn chi Nhị",
         "28 cặp đối lập biện chứng",
+        "Đại Quá điên",
         "Tổn là gốc của Thịnh, Ích là mầm của Suy",
         "Từ Điển 4 Cột",
     ):
@@ -223,9 +225,11 @@ def test_w50_domain_accuracy_and_scholarly_notes() -> None:
         "Cổ Lục Nhị",
         "Lão phụ đắc kỳ nữ thê",
         "Cửu Tứ *Tôn tửu quỹ nhị",
+        "Phụ Tử Chế Nghĩa",
         "Phu nhân trinh cát",
         "Kỷ nhật nãi phu",
         "Hoán kỳ cung vô cữu",
         "32 cặp đối lập",
+        "Đại Quá đảnh",
     ):
         assert bad not in zx, f"Stale erroneous marker in ZixiaYizhuan: {bad}"

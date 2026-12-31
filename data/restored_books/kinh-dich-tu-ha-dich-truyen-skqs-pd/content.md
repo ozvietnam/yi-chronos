@@ -101,7 +101,7 @@ Ngay phần **Đề Yếu** đầu bộ sách, Kỷ Quân khẳng định đây 
 ### Quẻ Hàm & Quẻ Hằng — Tượng Thân Thể Trong Cảm Ứng & Đức Vợ Chồng Bền Lâu
 
 - **Hàm — Phân biệt Lời Thoán Đạo Lớn Với 6 Hào Vị Lợi:** Thoán từ bàn **cảm ứng vô tư của Trời Đất — Thánh Nhân** (*tịch nhiên hư trung thông thiên hạ chi tình*), nhưng đi xuống từng hào thì kẻ phàm cứ chạy theo hình dáng lợi lộc: Sơ Lục mới động ngón chân cái (*Mẫu*); Lục Nhị bắp chân (*Phi*) tự ý động bậy trước là hung, yên chờ mới cát; Cửu Tam đùi (*Cổ*) chỉ biết đi theo người khác là giữ chí thấp hèn; Cửu Tư phải *trinh cát hối vong* dứt bỏ đuổi bắt hình chất; Cửu Ngũ thịt lưng (*Hối*) gần tim mà chưa phải chí; Thượng Lục *phụ giáp thiệt* chỉ còn lời nói trống rỗng xa rời chân tình.
-- **Hằng — Quân Tử Lập Bất Dịch Phương & Phụ Tử Chế Nghĩa:** Bốn hào đầu phân biệt hai thái cực: Sơ Lục *Tuấn hằng* ở tận đáy sâu mà mới đầu đã đòi hỏi thấu tận cùng ắt kiệt sức hung họa; Lục Ngũ *Phụ nhân trinh cát, phu tử hung* — phụ nữ giữ nết tòng nhất nhi chung thì cát, còn người trượng phu có trách nhiệm quyết đoán nghĩa lý (*chế nghĩa*) mà lại rụt rè nghe theo phép phụ nhân thì hẹp hòi chuốc hung.
+- **Hằng — Quân Tử Lập Bất Dịch Phương & Phu Tử Chế Nghĩa:** Bốn hào đầu phân biệt hai thái cực: Sơ Lục *Tuấn hằng* ở tận đáy sâu mà mới đầu đã đòi hỏi thấu tận cùng ắt kiệt sức hung họa; Lục Ngũ *Phụ nhân trinh cát, phu tử hung* — phụ nữ giữ nết tòng nhất nhi chung thì cát, còn người trượng phu có trách nhiệm quyết đoán nghĩa lý (*chế nghĩa*) mà lại rụt rè nghe theo phép phụ nhân thì hẹp hòi chuốc hung.
 
 ### Độn, Đại Tráng, Tấn & Minh Di — Giữ Mình Lúc Âm Lên & Điển Cố Vương Mẫu — Cơ Tử
 
@@ -204,7 +204,7 @@ Ba quyển cuối cùng hoàn tất toàn bộ hệ thống *Tử Hạ Dịch Tr
 
 ### Quyển 11 — Tạp Quái Truyền Đệ Thập Nhất: Đạo Đối Ngẫu 28 Cặp & 8 Quẻ Cuối
 
-Quyển cuối sắp xếp toàn bộ 64 quẻ thành **28 cặp đối lập biện chứng (56 quẻ)** (*Càn cương Khôn nhu* đến *Tụng bất thân*) kèm **8 quẻ cuối không bắt cặp đối** (*Đại Quá đảnh, Cấu ngộ, Tiệm, Di, Ký Tế, Quy Muội, Vị Tế, Quải quyết*). Từng lời bình cô đọng mạch nhân sự: *Tùy vô cố dã, Cổ tắc sức dã* (*vô chính nhi tùy, khí tư cổ hĩ*); **Tổn là gốc của Thịnh, Ích là mầm của Suy** (*bĩ cực thái lai, thịnh cực tất suy*); **Tỉnh là đức phụ cho người dùng, còn người gặp Khốn tự tu thân mà chẳng trách ai** chính là điều kiện để giếng thông; **Tiệm là thiếu nữ chờ nam mới đi, Quy Muội là thiếu nữ phối trưởng dương cùng đường tự tận**; câu kết *Quải* khẳng định quân tử công khai sửa lỗi từ gốc ngay từ đầu thì thiên hạ mới quy về một mối chính.
+Quyển cuối sắp xếp toàn bộ 64 quẻ thành **28 cặp đối lập biện chứng (56 quẻ)** (*Càn cương Khôn nhu* đến *Tụng bất thân*) kèm **8 quẻ cuối không bắt cặp đối** (*Đại Quá điên, Cấu ngộ, Tiệm, Di, Ký Tế, Quy Muội, Vị Tế, Quải quyết*). Từng lời bình cô đọng mạch nhân sự: *Tùy vô cố dã, Cổ tắc sức dã* (*vô chính nhi tùy, khí tư cổ hĩ*); **Tổn là gốc của Thịnh, Ích là mầm của Suy** (*bĩ cực thái lai, thịnh cực tất suy*); **Tỉnh là đức phụ cho người dùng, còn người gặp Khốn tự tu thân mà chẳng trách ai** chính là điều kiện để giếng thông; **Tiệm là thiếu nữ chờ nam mới đi, Quy Muội là thiếu nữ phối trưởng dương cùng đường tự tận**; câu kết *Quải* khẳng định quân tử công khai sửa lỗi từ gốc ngay từ đầu thì thiên hạ mới quy về một mối chính.
 
 ---
 
