@@ -48,6 +48,7 @@ _EXPECTED_PDFS = (
     "nhan-tuong-francis-warner-1885-v1.0.pdf",
     "nhan-tuong-helmholtz-1895-v1.0.pdf",
     "nhan-tuong-lavater-pocket-1817-v1.0.pdf",
+    "nhan-tuong-le-ky-nhac-ky-v1.0.pdf",
     "nhan-tuong-linh-khu-ngu-sac-v1.0.pdf",
     "nhan-tuong-ma-y-thai-thanh-v1.0.pdf",
     "nhan-tuong-mantegazza-1890-v1.0.pdf",

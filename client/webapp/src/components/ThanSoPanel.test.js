@@ -299,7 +299,7 @@ describe("ThanSoPanel — P0 UI, Việt hóa & token --read-*", () => {
     }
   });
 
-  it("hiện liên kết tải PDF phạm vi công cộng Balliett mà không gắn sách khóa bản quyền", async () => {
+  it("hiện liên kết tải PDF Balliett và Tổng tập Thần Số Học v1.0, không gắn sách khóa bản quyền", async () => {
     await dung();
     const links = [...host.querySelectorAll(".ts-pdf-quicklinks a")].map((a) => ({
       href: a.getAttribute("href"),
