@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v7.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
+"""Xuất bản Tổng Tập Nghiên Cứu Bát Tự Thực Chứng v8.0 -> PDF (WeasyPrint, A4 chuẩn rộng).
 
 Nguồn duy nhất: 100% nghiên cứu thực chứng tự chủ của YI-Chronos tại `docs/nghien-cuu-bat-tu/`
 (tuyệt đối không nhúng bản dịch tiếng Việt hiện đại có bản quyền).
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.build_pd_research_library_editions import _clean_md_for_reader  # noqa: E402
 SRC_DIR = ROOT / "docs/nghien-cuu-bat-tu"
-OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v7.0.pdf"
+OUT_PDF = ROOT / "data/published/bat-tu-thuc-chung-tong-hop-v8.0.pdf"
 EDITION_DATE = "12/2026"
 
 CHAPTERS: tuple[tuple[str, str], ...] = (
@@ -43,6 +43,10 @@ CHAPTERS: tuple[tuple[str, str], ...] = (
     ("15-LAP-XUAN-51-NAM-2000-2050-VA-4-MUA-KEPLER.md", "Chương 15 — 51 Kỳ Lập Xuân (2000–2050) & 4 Mùa Kepler"),
     ("16-TY-LE-NEN-TRACH-NHAT-151-NAM-VA-3-KIEM-DINH-DOC-LAP.md", "Chương 16 — Trạch Nhật Hiệp Kỷ 151 Năm (55.152 Ngày) & 3 Kiểm Định Độc Lập"),
     ("17-TY-LE-NEN-3-MUC-DICH-TET-VA-BAT-DOI-XUNG-8-HUONG-HY-TAI-HAC.md", "Chương 17 — 3 Mục Đích Tết (10 Năm) & Bất Đối Xứng Hỷ–Tài–Hạc Thần"),
+    ("18-KEPLER-12-TIET-TUOI-KHOI-VAN-VA-KIEM-DINH-MCNEMAR-55-LA.md", "Chương 18 — 12 Tiết Kepler, Tuổi Khởi Đại Vận & Kiểm Định McNemar 55 Lá"),
+    ("19-LA-BAN-24-SON-360-DO-VA-XAC-SUAT-NHAY-SON-DO-TU-THIEN.md", "Chương 19 — La Bàn 24 Sơn 360° & Xác Suất Nhảy Sơn Do Từ Thiên"),
+    ("20-VAT-LY-KIEN-TRUC-360-DO-VA-CHENH-LECH-DONG-TU-TAY-TU.md", "Chương 20 — Vật Lý Kiến Trúc 360° & Chênh Lệch Đông Tứ vs Tây Tứ"),
+    ("21-VONG-TRUONG-SINH-12-CUNG-TUONG-QUAN-TANG-CAN-VA-MAU-THUAN-THO.md", "Chương 21 — Vòng Trường Sinh 12 Cung, Tàng Can 30° & Đảo Pha Thổ"),
 )
 
 CSS = """
@@ -91,8 +95,8 @@ hr { border:none; border-top:1px solid #e0d4b8; margin:.9em 0; }
 """
 
 COVER = """---
-title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v7.0"
-subtitle: "17 Chuyên Khảo Đo Đạc JPL DE440s, Giờ Mặt Trời Thật, Lập Xuân 51 Năm, Trạch Nhật 151 Năm & 3 Mục Đích Tết"
+title: "BÁT TỰ THỰC CHỨNG — TỔNG TẬP NGHIÊN CỨU v8.0"
+subtitle: "21 Chuyên Khảo Đo Đạc JPL DE440s, Khởi Vận Kepler, La Bàn 24 Sơn, Vật Lý Kiến Trúc & Vòng Trường Sinh 12 Cung"
 author: "Viện Bát Tự Thực Chứng · YI-CHRONOS"
 date: "{date}"
 lang: vi
