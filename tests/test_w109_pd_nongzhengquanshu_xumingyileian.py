@@ -176,6 +176,6 @@ def test_w109_domain_accuracy_and_scholarly_notes() -> None:
         assert req in nz, req
     xm = (_ROOT / "data" / "restored_books" / "kinh-dich-tuc-danh-y-loai-an-nguy-chi-tu-pd" / "content.md").read_text(encoding="utf-8")
     xm_m = (_ROOT / "data" / "restored_books" / "kinh-dich-tuc-danh-y-loai-an-nguy-chi-tu-pd" / "manifest.json").read_text(encoding="utf-8")
-    for req in ("Ngụy Chi Tú", "644.034", "34.765", "Tiết Lập Trai", "383", "Mậu Trọng Thuần", "119", "940.029"):
+    for req in ("Ngụy Chi Tú", "644.034", "34.765", "Tiết Lập Trai", "384", "Mậu Trọng Thuần", "120", "48", "940.029"):
         assert req in xm, req
     assert "Từ Quang Khải" in nz_m and "Ngụy Chi Tú" in xm_m

@@ -24,19 +24,19 @@ Nông Chính Toàn Thư là **đại bách khoa nông nghiệp, thủy lợi và
 - *Vương Trinh* (*Vương Trinh Nông thư*): **79 lượt** — trụ cột của *Q.17–18* (*đồ phổ thủy lợi*) và *Q.21–24* (*đồ phổ nông cụ*).
 - *Mộc miên* (bông vải): **59 lượt** (*tập trung dày ở Q.35 Tàm tang quảng loại*, tiếp nối làn sóng từ *Nông Tang Tập Yếu*).
 - *Cứu hoang / Cứu hoang bản thảo*: **49 lượt** (*riêng cụm tên sách Cứu hoang bản thảo 21 lượt*, dẫn dắt phần *Hoang chính* đồ sộ *Q.46–59*).
-- *Nông Tang Tập Yếu* (*Đại Tư Nông Ty*, 1273, Đợt 106): **26 lượt** — khung dâu tằm và quy đổi cổ kim.
+- *Nông Tang Tập Yếu* (*Đại Tư Nông Ty*, 1273, Đợt 106): **26 lượt** (*bản gốc còn có 1 lượt dị tự chữ Tập cùng 1 lượt Nông tang toát yếu và 1 lượt Nông tang chỉ yếu*) — khung dâu tằm và quy đổi cổ kim.
 - *Phiếm Thắng Chi*: **22 lượt**.
-- *Cam thử / Phiên thử* (khoai lang): **9 lượt** (*bước tiến lớn về an ninh lương thực cuối Minh!*).
-- *Long vĩ xa* (4 lượt), *Thủy xa* (9 lượt), *Thái Tây / Thái Tây thủy pháp* (2 lượt), *Ngô / Thục thử* (2 lượt).
+- *Cam thử / Phiên thử* (khoai lang): **14 lượt** (*9 lượt cam thử cộng 5 lượt dị tự phiên thử — bước tiến lớn về an ninh lương thực cuối Minh!*).
+- *Long vĩ xa* (4 lượt), *Thủy xa* (9 lượt), *Thái Tây / Thái Tây thủy pháp* (2 lượt), **1 đoạn bàn tên gọi ngô** (*ngọc mễ, ngọc mạch, ngọc thục thuật*), bên cạnh **14 lượt** nhắc riêng *thục thuật / thục thử* (*tức cao lương*).
 - **Quan sát lịch sử nối liền 3 đợt (104, 106, 109):** Dù *Từ Quang Khải* sống ngay vùng *Thượng Hải — Giang Nam*, cụm tên **Trần Phu** vẫn xuất hiện **0 lượt** trong bản trích *Nông Chính Toàn Thư* này — cho thấy luồng truyền thừa lớn nhất vẫn đi theo trục *Phiếm Thắng Chi đến Tề Dân Yếu Thuật đến Nông Tang Tập Yếu đến Vương Trinh đến Từ Quang Khải*.
 
 ---
 
 <!-- page 4 -->
 # Cơ cấu 12 bộ môn và 60 quyển (khớp Đề yếu d.200–216)
-- **Bốn bộ môn nền tảng (Q.1–11):** *Nông bản* (*Q.1–3*: kinh sử điển cố, chư gia tạp luận, chính sách trọng nông đời Minh), *Điền chế* (*Q.4–5*: khảo chứng tỉnh điền và ruộng đất các triều), *Nông sự* (*Q.6–11*: doanh trị, khai khẩn, thụ thời bốn mùa và **chiêm hậu thời tiết 12 tháng** từ mây gió mưa sương đến triều dâng chim cá).
+- **Ba bộ môn nền tảng (Q.1–11):** *Nông bản* (*Q.1–3*: kinh sử điển cố, chư gia tạp luận, chính sách trọng nông đời Minh), *Điền chế* (*Q.4–5*: khảo chứng tỉnh điền và ruộng đất các triều), *Nông sự* (*Q.6–11*: doanh trị, khai khẩn, thụ thời bốn mùa và **chiêm hậu thời tiết 12 tháng** từ mây gió mưa sương đến triều dâng chim cá).
 - **Hai bộ môn công trình và công cụ (Q.12–24):** *Thủy lợi* (*Q.12–20*: tổng luận, Tây Bắc, Đông Nam, Chiết Giang, Điền Nam, đồ phổ *Vương Trinh* và *Thái Tây thủy pháp*) cùng *Nông khí* (*Q.21–24*: 4 quyển đồ phổ nông cụ).
-- **Năm bộ môn sản xuất sinh học (Q.25–42):** *Thụ nghệ* (*Q.25–30*: ngũ cốc, bầu dưa, rau, quả), *Tàm tang* (*Q.31–34*), *Tàm tang quảng loại* (*Q.35–36*: bông vải và gai đay), *Chủng thực* (*Q.37–40*: tre gỗ), *Mục dưỡng* (*Q.41*: chăn nuôi lục súc cá ong) và *Chế tạo* (*Q.42*: thực phẩm thường dùng).
+- **Sáu bộ môn sản xuất sinh học (Q.25–42):** *Thụ nghệ* (*Q.25–30*: ngũ cốc, bầu dưa, rau, quả), *Tàm tang* (*Q.31–34*), *Tàm tang quảng loại* (*Q.35–36*: bông vải và gai đay), *Chủng thực* (*Q.37–40*: tre gỗ), *Mục dưỡng* (*Q.41*: chăn nuôi lục súc cá ong) và *Chế tạo* (*Q.42*: thực phẩm thường dùng).
 - **Một bộ môn an sinh chiến lược chiếm gần một phần ba số quyển (Q.43–60, 18 quyển!):** *Hoang chính* gồm **3 quyển Bị hoang**, **14 quyển Cứu hoang bản thảo** (*trích từ sách Chu Hiến Vương*), và **1 quyển Dã thái phổ** (*60 giống rau dại cứu đói*).
 
 ---
@@ -84,7 +84,7 @@ Nông Chính Toàn Thư là **đại bách khoa nông nghiệp, thủy lợi và
 | *Q.17–18 (Đồ phổ Vương Trinh)* | 6.186 | 318 | *Quán khái đồ phổ và Lợi dụng đồ phổ* |
 | *Q.19–20 (Thái Tây thủy pháp)* | 13.981 | 784 | *Thượng (dụng nước sông) và Hạ (dụng nước mưa tuyết)* |
 | *Q.21–24 (Nông khí)* | 14.871 | 783 | *Bốn quyển đồ phổ nông cụ* |
-| *Q.25–30 (Thụ nghệ)* | 54.828 | 2.302 | *Cốc, Lũa (dưa bầu), Sơ (rau), Quả* |
+| *Q.25–30 (Thụ nghệ)* | 54.828 | 2.302 | *Cốc, Lõa (dưa bầu), Sơ (rau), Quả* |
 | *Q.31–36 (Tàm tang và Quảng loại)* | 43.832 | 1.955 | *4 quyển trồng dâu nuôi tằm và 2 quyển bông gai* |
 | *Q.37–40 (Chủng thực)* | 31.988 | 1.423 | *Bốn quyển kỹ thuật trồng cây gỗ và tre* |
 | *Q.41–42 (Mục dưỡng và Chế tạo)* | 25.885 | 1.161 | *Chăn nuôi lục súc cá ong và chế biến thực phẩm* |
@@ -121,7 +121,7 @@ Nông Chính Toàn Thư là **đại bách khoa nông nghiệp, thủy lợi và
 | *Nông sự* | *Q.06–11* | *6* | *10,0 phần trăm* | *Doanh trị, khai khẩn, thụ thời, chiêm hậu* |
 | *Thủy lợi* | *Q.12–20* | *9* | *15,0 phần trăm* | *Gồm 2 quyển cuối Thái Tây thủy pháp* |
 | *Nông khí* | *Q.21–24* | *4* | *6,7 phần trăm* | *Đồ phổ nông cụ tiếp nối Vương Trinh* |
-| *Thụ nghệ* | *Q.25–30* | *6* | *10,0 phần trăm* | *Cốc, lũa, sơ, quả cùng giống khoai lang* |
+| *Thụ nghệ* | *Q.25–30* | *6* | *10,0 phần trăm* | *Cốc, lõa, sơ, quả cùng giống khoai lang* |
 | *Tàm tang* | *Q.31–34* | *4* | *6,7 phần trăm* | *Tổng luận trồng dâu và nuôi tằm* |
 | *Tàm tang quảng loại* | *Q.35–36* | *2* | *3,3 phần trăm* | *Bông vải mộc miên và gai đay* |
 | *Chủng thực* | *Q.37–40* | *4* | *6,7 phần trăm* | *Tre gỗ và kỹ thuật gây rừng* |
