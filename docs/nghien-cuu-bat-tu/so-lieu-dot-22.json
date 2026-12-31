@@ -1,0 +1,342 @@
+{
+  "dot": 22,
+  "scope": "Phân bố chính xác Thập Thần & Khuyết Ngũ Hành trên toàn không gian 518.400 lá Bát Tự hợp lệ",
+  "zero_pii": true,
+  "zero_llm": true,
+  "tn50_thap_than_518400": {
+    "total_charts": 518400,
+    "year_stem_counts": {
+      "Tỷ Kiên": 51840,
+      "Kiếp Tài": 51840,
+      "Thực Thần": 51840,
+      "Thương Quan": 51840,
+      "Thiên Tài": 51840,
+      "Chính Tài": 51840,
+      "Thất Sát": 51840,
+      "Chính Quan": 51840,
+      "Thiên Ấn": 51840,
+      "Chính Ấn": 51840
+    },
+    "year_stem_pcts": {
+      "Tỷ Kiên": 10.0,
+      "Kiếp Tài": 10.0,
+      "Thực Thần": 10.0,
+      "Thương Quan": 10.0,
+      "Thiên Tài": 10.0,
+      "Chính Tài": 10.0,
+      "Thất Sát": 10.0,
+      "Chính Quan": 10.0,
+      "Thiên Ấn": 10.0,
+      "Chính Ấn": 10.0
+    },
+    "month_stem_counts": {
+      "Tỷ Kiên": 51840,
+      "Kiếp Tài": 51840,
+      "Thực Thần": 51840,
+      "Thương Quan": 51840,
+      "Thiên Tài": 51840,
+      "Chính Tài": 51840,
+      "Thất Sát": 51840,
+      "Chính Quan": 51840,
+      "Thiên Ấn": 51840,
+      "Chính Ấn": 51840
+    },
+    "month_stem_pcts": {
+      "Tỷ Kiên": 10.0,
+      "Kiếp Tài": 10.0,
+      "Thực Thần": 10.0,
+      "Thương Quan": 10.0,
+      "Thiên Tài": 10.0,
+      "Chính Tài": 10.0,
+      "Thất Sát": 10.0,
+      "Chính Quan": 10.0,
+      "Thiên Ấn": 10.0,
+      "Chính Ấn": 10.0
+    },
+    "hour_stem_counts": {
+      "Tỷ Kiên": 51840,
+      "Kiếp Tài": 51840,
+      "Thực Thần": 51840,
+      "Thương Quan": 51840,
+      "Thiên Tài": 51840,
+      "Chính Tài": 51840,
+      "Thất Sát": 51840,
+      "Chính Quan": 51840,
+      "Thiên Ấn": 51840,
+      "Chính Ấn": 51840
+    },
+    "hour_stem_pcts": {
+      "Tỷ Kiên": 10.0,
+      "Kiếp Tài": 10.0,
+      "Thực Thần": 10.0,
+      "Thương Quan": 10.0,
+      "Thiên Tài": 10.0,
+      "Chính Tài": 10.0,
+      "Thất Sát": 10.0,
+      "Chính Quan": 10.0,
+      "Thiên Ấn": 10.0,
+      "Chính Ấn": 10.0
+    },
+    "hour_stem_max_over_min": 1.0,
+    "hour_stem_chi2_vs_uniform_df9": 0.0,
+    "hour_per_dm_counts_of_12": {
+      "Giáp": {
+        "Tỷ Kiên": 2,
+        "Kiếp Tài": 2,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Ất": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 2,
+        "Thương Quan": 2,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Bính": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 2,
+        "Thương Quan": 2,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Đinh": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 2,
+        "Chính Tài": 2,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Mậu": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 2,
+        "Chính Tài": 2,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Kỷ": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 2,
+        "Chính Quan": 2,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Canh": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 2,
+        "Chính Quan": 2,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      },
+      "Tân": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 2,
+        "Chính Ấn": 2
+      },
+      "Nhâm": {
+        "Tỷ Kiên": 1,
+        "Kiếp Tài": 1,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 2,
+        "Chính Ấn": 2
+      },
+      "Quý": {
+        "Tỷ Kiên": 2,
+        "Kiếp Tài": 2,
+        "Thực Thần": 1,
+        "Thương Quan": 1,
+        "Thiên Tài": 1,
+        "Chính Tài": 1,
+        "Thất Sát": 1,
+        "Chính Quan": 1,
+        "Thiên Ấn": 1,
+        "Chính Ấn": 1
+      }
+    },
+    "hour_per_dm_max_min_ratio": 2.0,
+    "all_3_visible_stems_pcts": {
+      "Tỷ Kiên": 10.0,
+      "Kiếp Tài": 10.0,
+      "Thực Thần": 10.0,
+      "Thương Quan": 10.0,
+      "Thiên Tài": 10.0,
+      "Chính Tài": 10.0,
+      "Thất Sát": 10.0,
+      "Chính Quan": 10.0,
+      "Thiên Ấn": 10.0,
+      "Chính Ấn": 10.0
+    }
+  },
+  "tn51_element_missing_518400": {
+    "total_charts": 518400,
+    "total_chars": 4147200,
+    "naive_uniform_missing_pct": 16.78,
+    "branch_element_pct": {
+      "kim": 16.67,
+      "mộc": 16.67,
+      "thủy": 16.67,
+      "hỏa": 16.67,
+      "thổ": 33.33
+    },
+    "element_share_in_8_chars_pct": {
+      "kim": 18.33,
+      "mộc": 18.33,
+      "thủy": 18.33,
+      "hỏa": 18.33,
+      "thổ": 26.67
+    },
+    "missing_element_counts": {
+      "kim": 105600,
+      "mộc": 105600,
+      "thủy": 102400,
+      "hỏa": 99225,
+      "thổ": 40000
+    },
+    "missing_element_pcts": {
+      "kim": 20.37,
+      "mộc": 20.37,
+      "thủy": 19.75,
+      "hỏa": 19.14,
+      "thổ": 7.72
+    },
+    "other_4_vs_tho_missing_ratio": 2.5802,
+    "dominant_ge4_counts": {
+      "kim": 21552,
+      "mộc": 21552,
+      "thủy": 24276,
+      "hỏa": 21019,
+      "thổ": 68496
+    },
+    "dominant_ge4_pcts": {
+      "kim": 4.16,
+      "mộc": 4.16,
+      "thủy": 4.68,
+      "hỏa": 4.05,
+      "thổ": 13.21
+    },
+    "n_missing_elements_distribution": {
+      "0": 158468,
+      "1": 271481,
+      "2": 84030,
+      "3": 4400,
+      "4": 21
+    },
+    "n_missing_elements_pcts": {
+      "0": 30.57,
+      "1": 52.37,
+      "2": 16.21,
+      "3": 0.85,
+      "4": 0.0
+    },
+    "has_all_5_elements_count": 158468,
+    "has_all_5_elements_pct": 30.57,
+    "missing_at_least_1_count": 359932,
+    "missing_at_least_1_pct": 69.43,
+    "count_distribution_by_element": {
+      "kim": {
+        "0": 105600,
+        "1": 178840,
+        "2": 145064,
+        "3": 67344,
+        "4": 18608,
+        "5": 2776,
+        "6": 168
+      },
+      "mộc": {
+        "0": 105600,
+        "1": 178840,
+        "2": 145064,
+        "3": 67344,
+        "4": 18608,
+        "5": 2776,
+        "6": 168
+      },
+      "thủy": {
+        "0": 102400,
+        "1": 188160,
+        "2": 141476,
+        "3": 62088,
+        "4": 19260,
+        "5": 4272,
+        "6": 668,
+        "7": 72,
+        "8": 4
+      },
+      "hỏa": {
+        "0": 99225,
+        "1": 187740,
+        "2": 146764,
+        "3": 63652,
+        "4": 17438,
+        "5": 3172,
+        "6": 380,
+        "7": 28,
+        "8": 1
+      },
+      "thổ": {
+        "0": 40000,
+        "1": 126400,
+        "2": 165456,
+        "3": 118048,
+        "4": 51248,
+        "5": 14336,
+        "6": 2608,
+        "7": 288,
+        "8": 16
+      }
+    },
+    "max_possible_tho_vs_other": {
+      "tho_max": 8,
+      "kim_max": 6
+    },
+    "chi2_check_tho_share": 115200.0
+  }
+}
